@@ -54,3 +54,5 @@ imaginär) benutzen verschiedene Achsen der Scheibe. Sie gehen durch eine Dualit
 ## Grenzen
 Lesart und Darstellung, kein Befund mit Kriterium. HS-Stufen nicht dargestellt. Werkzeug: sympy (exakt); Wolfram und Qiskit
 nicht eingesetzt (kurze Identitäten, keine Schaltung). Kein HDL/MMA-Vergleich (kein RUN_TAPE-Ablauf). OP1 bis OP5 bleiben offen.
+
+Seit 28.11.2026 liegen Rechnung und Zeichnung im QAM-Grafikmodul (`qam/tools/plot_frames.py`, Katalog `qam/tools/plot_figures.py`). Die Skripte hier rufen das Modul auf und erzeugen dieselben Bilder pixelgleich; zusätzlich `--formats svg pgf` und `--style paper` (Schrift der Artikel).
