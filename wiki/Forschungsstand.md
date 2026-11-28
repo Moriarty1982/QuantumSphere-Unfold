@@ -1,5 +1,42 @@
 # Forschungsstand
 
+### Mischung im Spinorbild: exakte Übersetzung, aber keine neue Festlegung (28.11.2026, Test H249/k466)
+**Urteil: trägt teilweise** (wie vorab erwartet). Vorab-Notiz dcdfeab; Python und Wolfram stimmen überein. OP4 bleibt offen, φ bleibt Messzahl.
+- **Exakt (nicht blind):** Mit den Kopien-Überlappen o_k = cos(δ_ν + 2πk/3) aus H247 gilt c = √2·o₁ und b² = −o₀o₂.
+  - Die feste TM1-Spalte v₀ ist genau der Zustand der negativen Neutrino-Wurzel (ν₁).
+  - TM1 heißt: Die Feldrichtung steht senkrecht auf einer Kopie. Der Versatz ist der Überlapp mit dieser Kopie (o₂ = −sin x), daher θ₁₃ ∝ √x.
+- **Blind, trägt:** Die ℤ₃-Symmetrie dreht die θ₁₂-Ebene G_anti aus H246 um genau −120°. Der Datenwinkel −29,5° liegt 0,5° neben dem Halbschritt −30°.
+  Das Vorzeichen wurde gesetzt; bei heutiger Genauigkeit fällt ein Halbschritt zu etwa 40 % zufällig in das 1σ-Fenster.
+- **Mit null Parametern** (Stärke tan x entlang der gedrehten Richtung) verfehlt der Halbschritt θ₁₃ (−3,3σ).
+- **Majorana:** Das Spinorbild legt die relative Parität nicht fest. Im Modell ist m_ββ = 3,9 meV (η = +) bzw. 3,4 meV (Vorzeichen der Wurzeln);
+  α₃₁ liegt nahe 180°.
+- **Stärke als halber Winkel:** Für θ₁₃ passt nur tan(x) (−1,5σ); tan(2x) liegt bei +15σ, tan(3x) bei +34σ.
+- **Nachträglich, kein Test:** Mit a = −30° und gleich bleibendem K₂-Anteil liegen θ₁₃ (−1,1σ), θ₁₂ (+0,1σ), θ₂₃ (+1,4σ) und δ_CP = +101° alle innerhalb
+  1,5σ. Zwei Wahlen sind nach Sicht der Daten getroffen; als Test bräuchte es eine Vorab-Notiz.
+
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/mischung_spinor_h249/`.
+
+### Feldgleichung und ℤ₆: Das Feld dreht auf dem Kreis der Kopien als Spinor mit (28.11.2026, Test H247/k464)
+**Urteil: trägt teilweise.** Vorab-Notiz 9e58ab2; Python und Wolfram (exakt) stimmen überein. φ bleibt Messzahl, OP1–OP5 bleiben offen.
+- **Blind, trägt:** Die Feldgleichungen erster Ordnung D_θ des ganzen Kreises (H237) sind eine einzige Gleichung in einem mitgedrehten Feld:
+  D_θ = S(θ)·D₀·S(θ)ᵀ mit S(θ) = exp(θG) und **G = −½·L(e₈) − R(e₈)**, eindeutig bis aufs Vorzeichen.
+- **Spinor:** S(2π) = −1. Der Kern span{1, e₈} läuft mit Ladung 3/2, die sieben Richtungsebenen mit Ladung ½ (Verhältnis 3 : 1).
+- **ℤ₆ aus der Feldgleichung:** Der Schritt zur nächsten Kopie, S(2π/3), hat Ordnung 6. Sein Quadrat ist der Kopien-Automorphismus (H138), seine dritte
+  Potenz das Spinor-Vorzeichen −1. Das ist das ℤ₆ = ℤ₃ × ℤ₂ aus H244/H245.
+- **Blind, trägt nicht:** Die gemischte Relation zweier Winkel ist auf Operatorebene keine einzelne komplexe Zahl. Die Einheiten Eᵢ = −L(eᵢ)L(e₈₊ᵢ)
+  hängen von der Richtung ab und stimmen nur auf dem Kern überein.
+- **Nachträglich (Startfeld 1 + u₀(p) statt Kern allein):** Mit δ = θ/2 trägt der Richtungsteil genau cos(δ + 2πk/3) (Brannen-Form, halber Winkel)
+  und der Kern cos 3δ, die Größe hinter dem Zweigvorzeichen (H222). Die starr mitgedrehte Familie a_k = cos 3δ + cos(δ + 2πk/3) hat **K = ⅔ genau bei
+  δ = π/12** (Baum des Im-Sektors, kleinste Wurzel 0), ohne gesetzte √2: Die √2 ist cos 45°, der Kern steht zu gleichen Teilen in 1 und e₈.
+- **Was die Daten verlangen:** Abseits des Baums hält nur „Kern bei 45° fest, Richtungen um φ gedreht“ K = ⅔; starr mitgedreht wäre K = 0,603.
+  φ ist in dieser Sprache die Verdrehung des Richtungsteils gegen den Kern. Das ist angepasst, nicht hergeleitet.
+- **φ:** 168 parameterfreie Winkel der Konstruktion, kein Treffer (Erwartung 0,13); 26 liegen genau auf den Baumlagen π/12 und π/6.
+- **Übersetzungen (exakt):** Leck-Energie 42 sin²3θ = 168a²b² für den Kern a + b·e₈. Die Gültigkeitsbereiche aus H245 sind Kernwinkel 0° bis 45°
+  (Im-Sektor) und 0° bis 90° (Re-Sektor). Mit θ = 2δ ist der gemeinsame Versatz eine exakt flache Richtung der Leck-Energie beider Sektoren.
+- **Grenzen:** keine Dynamik gerechnet, Mischung nicht behandelt, Zufallskontrolle eingeschränkt, Kopien = Generationen ungezeigt.
+
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/spin_lift_kreis_h247/`.
+
 ### θ₁₂ (OP4) mit der ℤ₃-Regel: nicht festgelegt, aber mit maximaler CP erreichbar; Korrektur zu H208 (28.11.2026, Test H246/k463)
 
 Erlaubt sind nur rein ℤ₃-geladene Korrekturen im geladenen Sektor; dieser Raum ist 6-dimensional. **Trägt teilweise.**

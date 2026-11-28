@@ -1,5 +1,9 @@
 # Wiki-Pflege
 
+**28.11.2026, Test H249 (Mischung im Spinorbild):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**28.11.2026, Test H247 (Spin-Lift der Feldgleichung auf dem Kopien-Kreis):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise; φ bleibt Messzahl.
+
 **28.11.2026, Test H246 (θ₁₂ mit der ℤ₃-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Korrektur zu H208.
 
 **28.11.2026, Companion-Runde v4.10.0-r76:** Forschungsstand, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs und Versionen-und-Quellen ergänzt: Zweigvorzeichen als Folge geführt, Register-Nachzug.

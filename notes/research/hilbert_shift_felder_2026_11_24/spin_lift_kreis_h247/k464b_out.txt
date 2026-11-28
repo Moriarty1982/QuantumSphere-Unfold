@@ -1,0 +1,21 @@
+k464b_gegenprobe.wl, Wolfram Language (Kernel ueber den Wolfram-Dienst, 28.11.2026), ein Aufruf, exakt/symbolisch.
+Warnung des Dienstes vor der Auswertung: Symbol::undefined2 (betrifft nur die im Skript selbst definierten Namen L, R, Lt, G, S, F, Kd).
+Keine weiteren Meldungen. Print-Ausgaben (zweidimensionale Bruchdarstellung hier einzeilig abgeschrieben):
+
+A  Erzeuger G = -L8/2 - R8: [G, L_i] - L_(8+i), [G, L_(8+i)] + L_i, [G, L8] (Maximalbetrag, exakt): 0, 0
+A  Verflechtung S(t) L_i S(t)^T - L_t(i) symbolisch in t (i = 1..7): 0
+A2 S(2 Pi) + 1 = 0: 0;  S(4 Pi) - 1 = 0: 0
+A3 Eigenwerte von G/I: {-3/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2, 3/2}
+A4 Automorphismus-Defekt: S(4Pi/3): 0, -S(2Pi/3): 0, S(2Pi/3): 2;  S(2Pi/3)^3 + 1: 0
+A4 S(Pi/3) auf dem Kern: 1 -> {0, -1}, e8 -> {1, 0}
+B  K_ii + 2[Cos(a-b) - Sin(a-b) L_i L_(8+i)] = 0 symbolisch: 0
+B  E_1 = E_2 ? False;  K_12 = 0 ? False;  K_12 Beispielwert (Betragsmaximum): Max[0, 2 Abs[Sin[a - b]]]
+C  F(t) = S(t)(1 + u_0(p)): Skalar Cos[3 t/2], e8-Teil -Sin[3 t/2], Ueberlapp mit Kopie k: {Cos[t/2], (-Cos[t/2] - Sqrt[3] Sin[t/2])/2, (-Cos[t/2] + Sqrt[3] Sin[t/2])/2}
+C  Koide der starren Familie: K(d) = (2 + Cos[6 d]) Sec[3 d]^2 / 6;  K(Pi/12) = 2/3;  Wurzeln bei Pi/12 mal Sqrt2 minus Brannen: {0, 0, 0}
+C  Kern bei 45 Grad fest: K = 2/3
+C  Leck: 42 Sin[3t]^2 - 168 Cos[3t/2]^2 Sin[3t/2]^2 = 0
+N3 Sin[Pi/2 - 6f]^2 + Sin[Pi - 6f]^2 = 1
+N1 L8 u_t(p) - u_(t-Pi/2)(p) = 0
+
+Rueckgabewert: Null. Alle Reste sind symbolische Nullreste (exakt 0), keine numerischen Naeherungen.
+Hinweis: Die Ueberlappe mit Kopie k sind Cos[t/2 + 2 Pi k/3]; im Python-Lauf steht dieselbe Groesse als cos(theta/2 +- theta_k).
