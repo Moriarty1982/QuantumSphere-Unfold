@@ -61,12 +61,12 @@ def check_language(lang):
 STYLES = {
     'screen': {},
     'paper': {
-        'font.family': 'serif',
-        'font.serif': ['Latin Modern Roman', 'CMU Serif', 'Computer Modern Roman', 'DejaVu Serif'],
+        # Listing the families directly lets matplotlib fall back glyph by glyph (e.g. double-struck letters).
+        'font.family': ['LM Roman 10', 'DejaVu Serif'],
+        'font.serif': ['LM Roman 10', 'DejaVu Serif'],
         'mathtext.fontset': 'cm',
         'axes.unicode_minus': True,
         'svg.fonttype': 'path',
-        'pdf.fonttype': 42,
     },
 }
 

@@ -34,8 +34,41 @@ def latex_available():
 
 
 def tikz_wrapper(name):
-    return '\n'.join([r'\documentclass{standalone}', plot_style.latex_preamble(), r'\usepackage{pgf}',
-                      r'\begin{document}', r'\input{' + name + '.pgf}', r'\end{document}', ''])
+    """Standalone LaTeX file that sets the PGF picture on a page of exactly its size (base LaTeX only)."""
+    return '\n'.join([
+        r'\documentclass{article}', plot_style.latex_preamble(), r'\usepackage{pgf}',
+        r'\newsavebox\qamfigure', r'\pagestyle{empty}',
+        r'\begin{document}',
+        r'\sbox\qamfigure{\input{' + name + '.pgf}}',
+        r'\pdfpagewidth=\wd\qamfigure \pdfpageheight=\dimexpr\ht\qamfigure+\dp\qamfigure\relax',
+        r'\pdfhorigin=0pt \pdfvorigin=0pt',
+        r'\shipout\box\qamfigure',
+        r'\end{document}', ''])
+
+
+def latex_text(text):
+    """Adapt plain-text parts of a figure string for LaTeX: '~' is a tilde, a double space an en space."""
+    parts = text.split('$')
+    for index in range(0, len(parts), 2):  # even parts are outside math mode
+        parts[index] = parts[index].replace('~', r'\textasciitilde{}').replace('  ', r'\enspace{}')
+    return '$'.join(parts)
+
+
+def save_pgf(fig, path, kwargs):
+    import matplotlib.pyplot as plt
+    from matplotlib.text import Text
+
+    texts = [(artist, artist.get_text()) for artist in fig.findobj(Text) if artist.get_text()]
+    try:
+        for artist, text in texts:
+            if text.count('$') % 2 == 0:
+                artist.set_text(latex_text(text))
+        with plt.rc_context({'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
+                             'pgf.preamble': plot_style.latex_preamble()}):
+            fig.savefig(path, backend='pgf', **kwargs)
+    finally:
+        for artist, text in texts:
+            artist.set_text(text)
 
 
 def save(rendered, out, name, formats=('png', 'pdf'), order=None):
@@ -61,11 +94,12 @@ def save(rendered, out, name, formats=('png', 'pdf'), order=None):
         if ext == 'pgf':
             if not latex_available():
                 raise RuntimeError('PGF/TikZ export needs pdflatex on PATH')
-            with plt.rc_context({'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
-                                 'pgf.preamble': plot_style.latex_preamble()}):
-                fig.savefig(path, backend='pgf', **kwargs)
+            save_pgf(fig, path, kwargs)
             # Raster parts (rasterized bands) are written next to the .pgf and referenced relative to it.
             (out / f'{name}.tikz.tex').write_text(tikz_wrapper(name), encoding='utf-8')
+        elif ext == 'svg':
+            with plt.rc_context({'svg.hashsalt': 'qam-figure'}):  # stable element ids, reproducible bytes
+                fig.savefig(path, **kwargs)
         else:
             fig.savefig(path, **kwargs)
         written[ext] = hashlib.sha256(path.read_bytes()).hexdigest()

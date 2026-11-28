@@ -568,3 +568,32 @@ Der Index analysiert TeX-Quellen ohne Makroexpansion. Externe Links sind
 als Literale erfasst und werden nicht abgerufen. Fehlende Dateien,
 mehrdeutige Ziele und dynamische Makroargumente bleiben abfragbar.
 Dokumentverweise sind keine QAM-Proof-Links.
+
+## Abbildungen als Speicherobjekte (Schema v8, 28.11.2026)
+
+Schema v8 ergänzt den Objekttyp `figure` (`catalogue_v8.json`); bestehende Speicher werden beim Öffnen migriert.
+`qam/store/figures.py` registriert eine Abbildung wie eine Aussage. Die Nutzlast enthält `generator`
+(`modul:funktion`), `params`, `lang`, `style`, `data` (die gezeigten Zahlen), `tolerance`, `inputs` (jede Quelldatei
+mit SHA256), `assumptions` (Setzungen als Text) und `dependencies` (exakte Versionshashes der abgebildeten Aussagen,
+als erklärte `requires`-Kanten gespeichert). Dazu kommen ein Quellnachweis (Erzeugerdatei, Revision, Funktionsname)
+und offene Guards; jede Katalog-Abbildung erhält mindestens den Guard „Depicted content unreviewed“, und eine
+genannte, aber nicht gespeicherte Aussage einen eigenen Guard.
+
+`check_figures` rechnet jede aktuelle Abbildungsversion neu, vergleicht die Zahlen innerhalb der Toleranz, meldet
+geänderte Quelldateien als `blocked` und sammelt die Prämissenspur: die Abhängigkeitshülle über erklärte und
+geprüfte Kanten mit allen offenen Guards (auch geerbte Gegenterm-Guards). Das Ergebnis wird als Quittung
+`qam-figure-check-v1` gespeichert und von `integrity.inspect_snapshot` mitgeprüft. `build_figures` schreibt die
+Dateien und `figures-manifest.json` (`publication_ready` immer false).
+
+    python -m qam.tools.plot_figures list
+    python -m qam.tools.plot_figures register frames_gesamt --lang de --db build/qam.sqlite3 --depicts <object_id> ...
+    python -m qam.tools.plot_figures check --db build/qam.sqlite3
+    python -m qam.tools.plot_figures build --db build/qam.sqlite3 --out build/figures --formats png pdf svg pgf
+    python -m qam.tools.plot_figures render baender_sphaere --lang en --style paper --formats svg pgf --out build/fig
+
+Formate: PNG/PDF wie bisher, SVG mit festen Element-IDs (byte-reproduzierbar), TikZ/PGF über das PGF-Backend von
+matplotlib (`<name>.pgf` zum `\input` und `<name>.tikz.tex` als eigenständige Datei mit der Präambel der Artikel:
+T1, Latin Modern, amssymb; nur Basis-LaTeX, kein `standalone`). Der PGF-Export braucht `pdflatex`. tikzplotlib wird
+nicht verwendet, weil es mit aktuellen matplotlib-Versionen nicht mehr läuft. Abhängigkeiten:
+`qam/tools/plot_requirements.txt`; Tests: `qam/store/test_figures.py`, `qam/tools/test_plot.py` (CI-Job `figures`).
+Eine bestandene Prüfung ist keine Begutachtung der abgebildeten Aussagen und schließt keinen Guard.
