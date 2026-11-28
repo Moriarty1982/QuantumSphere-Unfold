@@ -1,0 +1,36 @@
+{
+  "format": "qsc-prediction-register-corrections/1",
+  "rule": "Append-only. A correction never edits a frozen register; it names the frozen entries it concerns and takes effect only in the next public version (r75.1(c), r75.5(c)). The frozen version stays the test for measurements made before that version.",
+  "corrections": [
+    {
+      "id": "C-r76-branch-sign",
+      "date": "2026-11-28",
+      "frozen_version": "v5.6.0",
+      "targets": ["r75.2:sign of the branch-choice term", "r75.4:H227:set:branch sign (author)"],
+      "entries": ["H227-ordering", "H227-sum-mnu", "H227-masses", "H227-m-beta", "H227-m-betabeta"],
+      "reason": "model progress",
+      "source": "v4.10.0-r76 (r76.9, r76 update of the register r75); H245 (k462), author decision 28 Nov 2026, 22:37",
+      "status": "recorded in round r76; enters the register of the next version",
+      "change": "The branch sign moves from 'set' to 'derived as consequence of the validity conditions' (sqrt m >= 0 in the Im sector, N-hat real in the Re sector, setting H173); phi > 0 now follows. No value, criterion or date changes.",
+      "values_change": false
+    },
+    {
+      "id": "C-H246-theta12-fork",
+      "date": "2026-11-28",
+      "frozen_version": "v5.6.0",
+      "targets": ["r75.3:sin^2 theta_12, structural reading H206-H208", "r75.4:H206-H208"],
+      "entries": ["H206-H208-s12"],
+      "reason": "model progress",
+      "source": "H246 (k463), result note notes/research/hilbert_shift_felder_2026_11_24/theta12_z3_h246/Ergebnis_H246_Theta12_Z3.md, PR #434",
+      "status": "pending; to be entered in the register of the next version",
+      "change": "The floor 0.3155 and the fork theta_12 <-> delta_CP of H208 hold only for single directions and pairs; with more than two directions the central value is reachable with conserved masses and nearly maximal CP. The correlation is no longer a structural prediction. What remains of H208: v_0 is exactly an eigenvector (|U_e1|^2 = 2/3 at tree) and the minimal prediction with K_2 alone, sin^2 theta_12 = 0.3195 (not blind, +2.5 sigma).",
+      "values_change": true,
+      "proposed_entry": {
+        "quantity": "sin^2 theta_12, minimal structural prediction (K_2 alone)",
+        "prediction": {"kind": "value", "value": "0.3195", "sigma": "0"},
+        "blindness": "not blind (H246)",
+        "criterion": "to be fixed in the advance note of the next version; none is set here"
+      }
+    }
+  ]
+}

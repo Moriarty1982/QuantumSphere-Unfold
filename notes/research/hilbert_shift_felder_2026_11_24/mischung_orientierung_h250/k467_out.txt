@@ -1,0 +1,67 @@
+==============================================================================================================
+H250 (k467)  kanonische Orientierungsabbildung Halbwinkel <-> G_anti
+==============================================================================================================
+kanonische Ladungsbasis (Spalten v_k, T v_k = w^k v_k): Kontrolle 4.5e-16
+  v_k*sqrt3 = [[(1+0j), (-1+0j), (1+0j)], [(1-0j), (0.5+0.866025j), (-0.5+0.866025j)], [(1+0j), (0.5-0.866025j), (-0.5-0.866025j)]]
+  K2 in kanonischer Ladungsbasis: (0,1) +0.4330-0.2500j, (0,2) -0.4330-0.2500j, (1,2) -0.0000+0.0000j, Diagonale max 3.4e-16
+  e2 in kanonischer Ladungsbasis: (0,1) +0.2500+0.4330j, (0,2) -0.2500+0.4330j, (1,2) -0.0000+0.0000j, Diagonale max 5.6e-17
+  X(a) in Ladungsbasis: (0,1) = +0.4963+0.0609j bei a = 37 Grad; -(i/2) e^(i a) = +0.3009-0.3993j
+
+Teil A (blind): Wirkungen auf (delta, a)
+  R(t) reell: 2.8e-17;  R(2 pi/3) = T: 6.6e-16
+  Operation                   delta: 0,3 rad ->   C-Rest |  a: -30 -> Anteil G_anti     Rest
+  (1) T X T^T                  17.19 ->    17.19 Grad  0.0e+00 |   -150.000      1.000000  7.1e-16
+  (2) R(t), t = 25 Grad        17.19 ->    17.19 Grad  1.6e-15 |    -55.000      1.000000  3.1e-16
+  (3) Umbenennung k->k+1       17.19 ->  -102.81 Grad  2.0e-15 |   +150.000      0.500000  8.7e-01
+  (4) komplex konjugiert       17.19 ->   -17.19 Grad  0.0e+00 |   +150.000      1.000000  1.6e-16
+  (5) transponiert             17.19 ->   -17.19 Grad  0.0e+00 |   +150.000      1.000000  1.3e-16
+  (6)/(7) siehe Teil B (Fourier, Umeichung)
+  (7) unitaerer Zirkulant U (Phasen 0, 0,4, -1,1): C invariant 1.6e-15; a: -30 -> -72.972, Anteil G_anti 0.9394, Rest 3.4e-01
+     reelle Untergruppe R(t) dreht a um -t (Zeile (2)); allgemeines U verlaesst G_anti, sobald phi_1 + phi_2 != 2 phi_0
+
+Teil B (blind): Kandidaten
+  delta_nu = pi/6 - x = 27.7324 Grad, delta_e = pi/12 - x = 12.7324 Grad, x = 2.2676 Grad
+  B1 Fourier-Dual P(delta) = F Phi(delta) F^-1, Projektion auf G_anti:
+    F (v_k)                 : delta_nu: a = -177.732 (Anteil 0.816); delta_e: a = -162.732 (Anteil 0.816); 0: a = -150.000 (Anteil 0.816); 30 Grad: a = -180.000 (Anteil 0.816);  Steigung da/ddelta = -1.000
+    F' = F Paritaet (v_-k)  : delta_nu: a =  +57.732 (Anteil 0.816); delta_e: a =  +42.732 (Anteil 0.816); 0: a =  +30.000 (Anteil 0.816); 30 Grad: a =  +60.000 (Anteil 0.816);  Steigung da/ddelta = +1.000
+  Zufallskontrolle B1 (1000 Umeichungen der Eigenvektorphasen): a_F bei delta_nu zwischen -179.7 und +179.3 Grad, Standardabweichung 103.7 Grad; Projektionsanteil 0.000..0.816
+    F (v_k)                 : arg(P01 P12 P20) = -83.1972 Grad (3 delta_nu = 83.1972); |P12|/|P01| = 1.0000
+    F' = F Paritaet (v_-k)  : arg(P01 P12 P20) = +83.1972 Grad (3 delta_nu = 83.1972); |P12|/|P01| = 1.0000
+  B2 Nabe (Kopie 0): Abstand des Feldes von der Nabe = delta; Orientierung aus 'Kopplungsphase zu Kopie 1 gleichsinnig mit Lage von Kopie 1':
+    Lesart (a) Feld wandert zu Kopie 1 (delta nimmt ab) <-> Phase zu Kopie 1 waechst: a = -delta  ->  a = -27.7324 (Re), -12.7324 (Im), Baum -30
+    Lesart (b) Phasenlage +2pi/3 von Kopie 1 in o_1 <-> Phase +a:                   a = +delta  ->  a = +27.7324 (Re), +12.7324 (Im), Baum +30
+    Konjugation: (delta, a) -> (-delta, +150.0 bei a = -30), Transposition: (delta, a) -> (-delta, +150.0)
+    Gleichwertigkeit a ~ a+180 (kappa -> -kappa): Konjugation wirkt als (delta, a) -> (-delta, a) bis aufs Vorzeichen von kappa?  True
+  B3 Relativwinkel der Sektoren: a = -/+ 2(delta_nu - delta_e) = -/+30 Grad;  a = -/+(delta_nu - delta_e) = -/+15 Grad (Orientierung wie B2)
+
+Teil C: volles Modell an den Kandidatenwinkeln (Maschinerie k463/k466)
+  a =  -27.732 [-delta_nu (B2a Re); neu, blind] Regel ii : th13 0.02077 (-3.05s), th12 0.30787 (+0.67s), th23 0.49517 (+1.48s), dCP +99.33, J +0.03214, a21 -9.0, a31 +173.6, rho 0.99947  C: nein
+        m_bb (+++) 3.917, (Vorzeichen) 3.418, (Spinor, i fuer nu1) 3.616 meV
+  a =  -27.732 [-delta_nu (B2a Re); neu, blind] Regel iii: th13 0.02180 (-1.22s), th12 0.30587 (+0.36s), th23 0.49446 (+1.44s), dCP +100.26, J +0.03274, a21 -10.2, a31 +172.7, rho 0.99933  C: ja
+        m_bb (+++) 3.940, (Vorzeichen) 3.444, (Spinor, i fuer nu1) 3.632 meV
+  a =  -30.000 [-30 (Baum, B2a/B3); k466c bekannt, nicht blind] Regel ii : th13 0.02065 (-3.26s), th12 0.30703 (+0.54s), th23 0.49526 (+1.49s), dCP +99.97, J +0.03197, a21 -8.7, a31 +173.8, rho 0.99947  C: nein
+        m_bb (+++) 3.899, (Vorzeichen) 3.400, (Spinor, i fuer nu1) 3.597 meV
+  a =  -30.000 [-30 (Baum, B2a/B3); k466c bekannt, nicht blind] Regel iii: th13 0.02187 (-1.09s), th12 0.30451 (+0.14s), th23 0.49443 (+1.44s), dCP +101.16, J +0.03265, a21 -10.1, a31 +172.8, rho 0.99930  C: ja
+        m_bb (+++) 3.924, (Vorzeichen) 3.428, (Spinor, i fuer nu1) 3.613 meV
+  a =  -15.000 [-15 (B3 einfach); neu, blind] Regel ii : th13 0.02130 (-2.10s), th12 0.31305 (+1.48s), th23 0.49473 (+1.45s), dCP +95.59, J +0.03296, a21 -10.2, a31 +172.8, rho 0.99947  C: nein
+        m_bb (+++) 4.008, (Vorzeichen) 3.510, (Spinor, i fuer nu1) 3.712 meV
+  a =  -15.000 [-15 (B3 einfach); neu, blind] Regel iii: th13 0.02159 (-1.60s), th12 0.31270 (+1.42s), th23 0.49453 (+1.44s), dCP +95.73, J +0.03315, a21 -10.6, a31 +172.6, rho 0.99944  C: nein
+        m_bb (+++) 4.017, (Vorzeichen) 3.521, (Spinor, i fuer nu1) 3.720 meV
+  a =  +27.732 [+delta_nu (B2b Re); neu, blind] Regel ii : th13 0.02149 (-1.76s), th12 0.33268 (+4.54s), th23 0.49457 (+1.45s), dCP +82.74, J +0.03352, a21 -10.6, a31 +173.0, rho 0.99947  C: nein
+        m_bb (+++) 4.152, (Vorzeichen) 3.659, (Spinor, i fuer nu1) 3.889 meV
+  a =  +27.732 [+delta_nu (B2b Re); neu, blind] Regel iii: th13 0.02256 (+0.15s), th12 0.33396 (+4.74s), th23 0.49383 (+1.40s), dCP +81.95, J +0.03428, a21 -11.9, a31 +172.1, rho 0.99933  C: nein
+        m_bb (+++) 4.201, (Vorzeichen) 3.711, (Spinor, i fuer nu1) 3.936 meV
+  a =  -12.732 [-delta_e (B2a Im); neu, blind] Regel ii : th13 0.02137 (-1.98s), th12 0.31404 (+1.63s), th23 0.49467 (+1.45s), dCP +94.90, J +0.03308, a21 -10.4, a31 +172.7, rho 0.99947  C: nein
+        m_bb (+++) 4.022, (Vorzeichen) 3.525, (Spinor, i fuer nu1) 3.727 meV
+  a =  -12.732 [-delta_e (B2a Im); neu, blind] Regel iii: th13 0.02158 (-1.61s), th12 0.31381 (+1.60s), th23 0.49453 (+1.44s), dCP +94.99, J +0.03322, a21 -10.7, a31 +172.6, rho 0.99945  C: nein
+        m_bb (+++) 4.029, (Vorzeichen) 3.532, (Spinor, i fuer nu1) 3.733 meV
+  1-sigma-Fenster von sin2th12 in a (kappa gepinnt, Modell i): [-40.0, -18.0] Grad
+
+Teil D (blind): Majorana-Lesarten unter den Operationen aus Teil A
+  Wurzeln r = [-0.195808  0.944044  2.251764]; S(2pi): r -> -r (alle Wurzeln)
+  +++                 : relative Phasen [0. 0. 0.] -> unter r -> -r [0. 0. 0.];  m_bb 3.924 -> 3.924 meV  invariant: True
+  Vorzeichen          : relative Phasen [180.   0.   0.] -> unter r -> -r [-180.   -0.   -0.];  m_bb 3.428 -> 3.428 meV  invariant: True
+  Spinor (i fuer r<0) : relative Phasen [90.  0.  0.] -> unter r -> -r [-90.   0.   0.];  m_bb 3.613 -> 3.753 meV  invariant: False
+  Komplexe Konjugation (Teil A (4)) kehrt alle Majorana-Phasen um: alpha -> -alpha; |m_bb| bleibt fuer jede Lesart gleich.
+
+Ende k467.

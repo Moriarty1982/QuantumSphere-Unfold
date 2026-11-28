@@ -1,0 +1,240 @@
+"""Secure boot for the QAM project chains: a sealed kernel of set premises and a start check.
+
+1. **Kernel.** ``kernel_v1.json`` lists every premise the project chains may rest on: postulates (J, r67.P),
+   settings (field value in the level, Dirac principle, N-hat real, ...), identifications, readings, fitted choices,
+   placeholders, conventions, cited theorems, and the measured inputs.  Its SHA-256 is sealed in ``KERNEL_HASH``;
+   any edit of the kernel fails the boot until a new kernel version is sealed.
+2. **Start check.** ``boot()`` recomputes or verifies, from the kernel outward:
+   - the frozen prediction registers (hash) and their QAM records (``qamhash``): every root claim of a record must
+     be a set-premise claim whose items all map to kernel entries, and every QAM input must be a kernel measured input;
+   - every research recipe in ``qam.recipes``: a fixed probe per recipe is run, its status must be ``continue`` and
+     each declared set premise must map to at least one kernel entry;
+   - the set premises that the statement store registers (frame profiles, PR #436): each postulate object must be a
+     kernel entry;
+   Figure entries (PR #438) are not on main yet; they join the boot list once they declare set premises.
+   Anything that does not lead back to the kernel is rejected and the boot fails.
+3. **Report.** For every statement (register entry, recipe, store postulate) the report lists the kernel entries it
+   rests on, grouped by class (``boot_report_v1.md`` is generated and kept in sync by the tests).
+
+Passing the boot proves bookkeeping only: what rests on the kernel is as good as the kernel, and the kernel is set.
+
+    python -m qam.boot.secure_boot              # run the start check, exit 1 on rejection
+    python -m qam.boot.secure_boot --report     # rewrite boot_report_v1.md
+"""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+KERNEL_FILE = HERE / "kernel_v1.json"
+PROBES_FILE = HERE / "probes_v1.json"
+REPORT_FILE = HERE / "boot_report_v1.md"
+KERNEL_HASH = "116e48bb286237b7939758722d1e7651f7356c4c27964b20e19cbd2c461bcd65"
+STORE_MODULES = ("qam/tools/register_frame_premises.py",)
+STORE_ID = re.compile(r"'object_id':\s*'(postulate-[a-z0-9-]+)'")
+CLASS_ORDER = ("postulate", "setting", "identification", "reading", "fitted", "placeholder", "convention",
+               "cited_theorem")
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def load_kernel(path=KERNEL_FILE):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def kernel_hash(kernel):
+    return hashlib.sha256(canonical(kernel)).hexdigest()
+
+
+def resolve(kernel, premise):
+    """Kernel ids a free-text set premise rests on (exact alias or lower-case pattern)."""
+    text = premise.strip().lower()
+    return sorted({entry["id"] for entry in kernel["set"]
+                   if text in (alias.lower() for alias in entry["exact"])
+                   or any(pattern in text for pattern in entry["match"])})
+
+
+class Boot:
+    def __init__(self, kernel):
+        self.kernel = kernel
+        self.rejections = []
+        self.statements = []
+        self.checked = {}
+
+    def reject(self, where, reason):
+        self.rejections.append({"where": where, "reason": reason})
+
+    def rests_on(self, where, kind, premises, measured=(), derived=()):
+        ids = set()
+        by_id = {entry["id"]: entry for entry in self.kernel["set"]}
+        for item in derived:  # a derivation "from the postulate" rests on that postulate
+            ids.update(kid for kid in resolve(self.kernel, item) if by_id[kid]["class"] == "postulate")
+        for premise in premises:
+            found = resolve(self.kernel, premise)
+            if not found:
+                self.reject(where, f"set premise does not lead back to the kernel: {premise!r}")
+            ids.update(found)
+        for key in measured:
+            if key not in self.kernel["measured"]:
+                self.reject(where, f"measured input {key!r} is not a kernel input")
+        self.statements.append({"statement": where, "kind": kind, "kernel": sorted(ids),
+                                "measured": sorted(set(measured))})
+
+
+def check_seal(boot):
+    digest = kernel_hash(boot.kernel)
+    boot.checked["kernel_hash"] = digest
+    if digest != KERNEL_HASH:
+        boot.reject("kernel", f"kernel hash {digest} differs from the sealed {KERNEL_HASH}")
+    ids = [entry["id"] for entry in boot.kernel["set"]]
+    if len(ids) != len(set(ids)):
+        boot.reject("kernel", "duplicate kernel ids")
+    for entry in boot.kernel["set"]:
+        if entry["class"] not in CLASS_ORDER:
+            boot.reject("kernel", f"{entry['id']}: unknown class {entry['class']}")
+
+
+def check_registers(boot):
+    from qam.recipes import prediction_register as pr
+    from qam.tools.qamhash import verify
+
+    for problem in pr.verify():
+        boot.reject("prediction register", problem)
+    for version, name in pr.REGISTERS.items():
+        register = pr.load_register(version)
+        rows = register["dependencies"]
+        record = pr.DATA / pr.QAM_RECORDS[version]
+        _, claims, record_hash, errors = verify(str(record))
+        for error in errors:
+            boot.reject(record.name, error)
+        boot.checked[record.name] = {"claims": len(claims), "record_hash": record_hash}
+        set_claims = {pr.qam_key("set_" + row): row for row in rows}
+        for claim in claims:
+            if claim["kind"] == "input" and claim["key"] not in boot.kernel["measured"]:
+                boot.reject(record.name, f"QAM input {claim['key']} is not a kernel measured input")
+            if claim["kind"] in ("claim", "thesis") and claim["key"] not in set_claims:
+                boot.reject(record.name, f"root claim {claim['key']} is not a set-premise claim of the register")
+        for entry in register["entries"]:
+            row = rows[entry["depends_on"]]
+            boot.rests_on(f"register {version} {entry['id']}", "prediction", row["set"], row["measured_keys"],
+                          row["derived"])
+
+
+def check_recipes(boot):
+    from qam import recipes
+
+    probes = json.loads(PROBES_FILE.read_text(encoding="utf-8"))
+    table = recipes.registry()
+    missing = sorted(set(table) - set(probes))
+    for name in missing:
+        boot.reject(f"recipe {name}", "no boot probe for this recipe")
+    for name, arguments in probes.items():
+        if name not in table:
+            boot.reject(f"recipe {name}", "probe names a recipe that is not registered")
+            continue
+        module, function = table[name]
+        if name == "register.compare-measurement":
+            from qam.recipes import prediction_register as pr
+            register = pr.load_register(arguments["version"])
+            arguments = dict(arguments, entry_hash=pr.entry_hashes(register)[arguments["entry"]])
+        try:
+            out = function(dict(arguments, recipe=name))
+        except ValueError as error:
+            boot.reject(f"recipe {name}", f"probe rejected: {error}")
+            continue
+        if out["obligations"]:
+            boot.reject(f"recipe {name}", "probe did not continue: " + "; ".join(out["obligations"]))
+        module_hash = hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()
+        boot.checked[f"recipe {name}"] = module_hash
+        label = f" (probe {arguments['entry']})" if "entry" in arguments else ""
+        boot.rests_on(f"recipe {name}{label}", "recipe", out["set_premises"])
+
+
+def check_store(boot):
+    store_ids = {sid: entry["id"] for entry in boot.kernel["set"] for sid in entry.get("store_ids", [])}
+    for path in STORE_MODULES:
+        source = ROOT / path
+        if not source.exists():
+            boot.reject(path, "store module named in the boot list is missing")
+            continue
+        for object_id in STORE_ID.findall(source.read_text(encoding="utf-8")):
+            if object_id not in store_ids:
+                boot.reject(path, f"store postulate {object_id} is not a kernel entry")
+                continue
+            boot.statements.append({"statement": f"store {object_id}", "kind": "store postulate",
+                                    "kernel": [store_ids[object_id]], "measured": []})
+
+
+def boot(kernel=None):
+    state = Boot(kernel or load_kernel())
+    check_seal(state)
+    check_registers(state)
+    check_recipes(state)
+    check_store(state)
+    used = {kid for item in state.statements for kid in item["kernel"]}
+    unused = [entry["id"] for entry in state.kernel["set"] if entry["id"] not in used]
+    return {"format": "qsc-boot-report/1", "kernel": state.kernel["version"],
+            "kernel_hash": state.checked["kernel_hash"], "passed": not state.rejections,
+            "rejections": state.rejections, "checked": state.checked, "statements": state.statements,
+            "unused_kernel_entries": unused}
+
+
+def report_markdown(result, kernel):
+    by_id = {entry["id"]: entry for entry in kernel["set"]}
+
+    def label(kid):
+        return f"{kid} ({by_id[kid]['class']})"
+
+    lines = ["# Boot report (generated)", "",
+             f"Kernel `{result['kernel']}`, SHA-256 `{result['kernel_hash']}`. "
+             f"Boot {'passed' if result['passed'] else 'FAILED'}: {len(result['statements'])} statements, "
+             f"{len(result['rejections'])} rejections.", "",
+             "Generated by `python -m qam.boot.secure_boot --report`. Each line names the kernel entries a statement "
+             "rests on, by class. Passing the boot is bookkeeping, not a derivation; OP1-OP5 stay open.", "",
+             "## Kernel", "", "| id | class | statement | source |", "|---|---|---|---|"]
+    for entry in kernel["set"]:
+        lines.append(f"| `{entry['id']}` | {entry['class']} | {entry['statement']} | {entry['source']} |")
+    lines += ["", "Measured inputs: " + ", ".join(f"`{key}`" for key in kernel["measured"]) + ".", "",
+              "## Statements", "", "| statement | postulates | other set premises | measured |", "|---|---|---|---|"]
+    for item in result["statements"]:
+        post = [k for k in item["kernel"] if by_id[k]["class"] == "postulate"]
+        other = sorted((k for k in item["kernel"] if by_id[k]["class"] != "postulate"),
+                       key=lambda k: (CLASS_ORDER.index(by_id[k]["class"]), k))
+        lines.append(f"| {item['statement']} | {', '.join(post) or '-'} | "
+                     f"{', '.join(label(k) for k in other) or '-'} | "
+                     f"{', '.join(item['measured']) or '-'} |")
+    lines += ["", "## Kernel entries no checked statement uses", "",
+              ", ".join(f"`{k}`" for k in result["unused_kernel_entries"]) or "none", ""]
+    if result["rejections"]:
+        lines += ["## Rejections", ""] + [f"- {r['where']}: {r['reason']}" for r in result["rejections"]] + [""]
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--report", action="store_true", help="rewrite boot_report_v1.md")
+    parser.add_argument("--json", action="store_true", help="print the full boot result as JSON")
+    args = parser.parse_args(argv)
+    kernel = load_kernel()
+    result = boot(kernel)
+    if args.report:
+        REPORT_FILE.write_text(report_markdown(result, kernel), encoding="utf-8", newline="\n")
+    if args.json:
+        print(json.dumps(result, indent=1, ensure_ascii=False))
+    else:
+        print(f"kernel {result['kernel']} {result['kernel_hash'][:16]}: "
+              f"{len(result['statements'])} statements, {len(result['rejections'])} rejections")
+        for item in result["rejections"]:
+            print(f"  REJECT {item['where']}: {item['reason']}")
+    return 0 if result["passed"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

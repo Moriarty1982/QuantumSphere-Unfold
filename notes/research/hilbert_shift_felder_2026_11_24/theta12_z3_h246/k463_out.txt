@@ -1,0 +1,49 @@
+================================================================================================
+H246 (k463)  theta12-Boden im rein Z3-geladenen Stoerraum G (geladener Sektor)
+================================================================================================
+dim G = 6;  max W0 ueber Basis G = 1.5e-30;  dim G_sym = 4, dim G_anti = 2;  dim DIRS = 8
+  S+b : W0 = 0.0000, Abstand zu G = 4.89e-16
+  S+c : W0 = 0.3333, Abstand zu G = 5.77e-01
+  S+d : W0 = 0.3333, Abstand zu G = 5.77e-01
+  S-p : W0 = 0.6667, Abstand zu G = 8.16e-01
+  S-q : W0 = 0.0000, Abstand zu G = 3.67e-16
+  K+  : W0 = 0.6667, Abstand zu G = 8.16e-01
+  K-1 : W0 = 0.3333, Abstand zu G = 5.77e-01
+  K-2 : W0 = 0.0000, Abstand zu G = 5.27e-16
+Kontrolle K2 allein (in G): sin^2 th12 = 0.31951, rho = 0.99936, sin d = +0.9998, kappa = 0.06168
+Klasse-0-Kontrolle (diagonal in Ladungsbasis, 0,05*Z0[1]): sin^2 th13 = 1.43e-02 (bleibt 0)
+
+== Raum G: 1158 Richtungen mit th13 getroffen ==
+  ohne Zwang: min sin^2 th12 = 0.15453 (-23.29 s), rho = 0.9892, sin^2 th23 = 0.4864, |sin d| = 0.2031  [1158 Punkte]
+  Massen (rho=1): min sin^2 th12 = 0.24184 (-9.65 s), rho = 0.9980, sin^2 th23 = 0.5125, |sin d| = 0.8031  [613 Punkte]
+  Massen + |sin d|>0,99: min sin^2 th12 = 0.27664 (-4.21 s), rho = 0.9984, sin^2 th23 = 0.4840, |sin d| = 0.9934  [325 Punkte]
+  verfeinert (Massen + |sin d|>0,99): sin^2 th12 = 0.26373 (-6.23 s), sin^2 th23 = 0.4999 (+1.76 s), th13 -0.00 s, rho = 0.99800, sin d = +0.9900, kappa = 0.10940
+    W0 der besten Stoerung = 7.00e-32;  Anteile auf DIRS: S+b -0.395, S+c -0.404, S+d +0.564, S-p -0.286, S-q +0.178, K+ +0.158, K-1 -0.223, K-2 +0.129
+  Pareto (Massen erhalten): min sin^2 th12 je |sin d|-Untergrenze
+    |sin d| >= 0.00: 0.24184 (-9.65 s) bei |sin d| = 0.8031
+    |sin d| >= 0.50: 0.24184 (-9.65 s) bei |sin d| = 0.8031
+    |sin d| >= 0.80: 0.24184 (-9.65 s) bei |sin d| = 0.8031
+    |sin d| >= 0.90: 0.24331 (-9.42 s) bei |sin d| = 0.9283
+    |sin d| >= 0.95: 0.25723 (-7.25 s) bei |sin d| = 0.9728
+    |sin d| >= 0.99: 0.27664 (-4.21 s) bei |sin d| = 0.9934
+
+== Raum DIRS: 1080 Richtungen mit th13 getroffen ==
+  ohne Zwang: min sin^2 th12 = 0.17156 (-20.63 s), rho = 1.0047, sin^2 th23 = 0.4756, |sin d| = 0.6201  [1080 Punkte]
+  Massen (rho=1): min sin^2 th12 = 0.19561 (-16.87 s), rho = 0.9991, sin^2 th23 = 0.4415, |sin d| = 0.4051  [78 Punkte]
+  Massen + |sin d|>0,99: min sin^2 th12 = 0.27430 (-4.58 s), rho = 0.9996, sin^2 th23 = 0.4590, |sin d| = 0.9986  [40 Punkte]
+  verfeinert (Massen + |sin d|>0,99): sin^2 th12 = 0.21313 (-14.14 s), sin^2 th23 = 0.4868 (+0.99 s), th13 -0.00 s, rho = 0.99834, sin d = +0.9900, kappa = 0.29999
+    W0 der besten Stoerung = 2.70e-01;  Anteile auf DIRS: S+b -0.110, S+c -0.625, S+d +0.643, S-p -0.027, S-q +0.056, K+ +0.314, K-1 -0.220, K-2 +0.181
+
+== Raum G_sym: 216 Richtungen mit th13 getroffen ==
+  ohne Zwang: min sin^2 th12 = 0.14955 (-24.07 s), rho = 0.9770, sin^2 th23 = 0.4694, |sin d| = 0.6007  [216 Punkte]
+  Massen (rho=1): min sin^2 th12 = 0.15332 (-23.48 s), rho = 0.9983, sin^2 th23 = 0.5063, |sin d| = 0.4048  [63 Punkte]
+  Massen + |sin d|>0,99: min sin^2 th12 = 0.27685 (-4.18 s), rho = 1.0002, sin^2 th23 = 0.4666, |sin d| = 0.9903  [49 Punkte]
+
+== Raum G_anti: 316 Richtungen mit th13 getroffen ==
+  ohne Zwang: min sin^2 th12 = 0.24710 (-8.83 s), rho = 0.9908, sin^2 th23 = 0.5021, |sin d| = 0.1427  [316 Punkte]
+  Massen (rho=1): min sin^2 th12 = 0.27262 (-4.84 s), rho = 0.9980, sin^2 th23 = 0.4951, |sin d| = 0.8155  [204 Punkte]
+  Massen + |sin d|>0,99: min sin^2 th12 = 0.30940 (+0.91 s), rho = 0.9993, sin^2 th23 = 0.4939, |sin d| = 0.9912  [65 Punkte]
+
+================================================================================================
+Boden in G (Massen + maximale CP): 0.26373 (-6.23 s);  Urteil nach Vorab: traegt teilweise
+Kontrolle DIRS (gleiche Suche): 0.21313;  H208 (Paare): 0,3155

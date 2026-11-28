@@ -34,6 +34,7 @@ import sys
 
 from sqlalchemy import select
 
+from qam.store.blindness import blindness_findings
 from qam.store.orm import store_session
 from qam.store.registry import canonical, digest, latest_review, require_text, source_record
 
@@ -462,7 +463,10 @@ def store_receipt(session, models, checker, result, receipt, inputs, event):
 
 
 def checker_hash():
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    """SHA-256 of this module and of the shared blindness test it calls."""
+    digest = hashlib.sha256(Path(__file__).read_bytes())
+    digest.update((Path(__file__).parent / 'blindness.py').read_bytes())
+    return digest.hexdigest()
 
 
 def check_residual(path, request):
@@ -704,19 +708,9 @@ def check_blindness(path, request):
     with store_session(path) as (session, models):
         inputs = {request['statement']: version_identity(session, models, request['statement'])}
         resolved = resolve(session, models, request['statement'])
-        findings = []
         for scheme in resolved['counterterms']:
             inputs[scheme['scheme']] = version_identity(session, models, scheme['scheme'])
-            fit = scheme['fitted_on']
-            if fit is None:
-                continue
-            fitted = {(item['source'], item['label']): item for item in fit['data']}
-            for item in data:
-                hit = fitted.get((item['source'], item['label']))
-                if hit is not None:
-                    findings.append({'scheme': scheme['scheme'], 'status': scheme['status'], 'datum': item,
-                                     'fitted_version': hit['version'],
-                                     'same_version': hit['version'] == item['version'], 'scan': fit['scan']})
+        findings = blindness_findings(resolved['counterterms'], data)
         verdict = 'not_blind' if findings else 'blind-with-respect-to-registered-fits'
         result = 'failed' if findings else 'passed'
         receipt = {'format': 'qstore-check-v1', 'checker': BLINDNESS_CHECKER, 'checker_hash': checker_hash(),

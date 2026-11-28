@@ -1,0 +1,28 @@
+h227_masses_gegenprobe.wl, output of the Wolfram kernel (MCP WolframLanguageEvaluator), 2026-11-28.
+Return value: Null. Messages: none (an earlier run with capitalised local names Me, Mn gave the lint warning
+Symbol::undefined2 and machine-float inputs; the script was changed to scE/scN and exact rational inputs, numbers unchanged
+to the printed digits). Print output, verbatim (line breaks of ScientificForm joined):
+
+closed form b^2 = cos d (cos d - Sqrt3 sin d)/2 on [0, pi/3]: max deviation on 301 points = 0. x 10^-29
+phi = 0.0395773407000000000000000000000: admissible Im {pi/12-phi}, Re {pi/6-phi}
+phi = 0.0300000000000000000000000000000: admissible Im {pi/12-phi}, Re {pi/6-phi}
+phi = -0.0200000000000000000000000000000: admissible Im {}, Re {pi/6+phi}
+phi = -0.0600000000000000000000000000000: admissible Im {}, Re {pi/6+phi}
+b^2 at pi/6 -+ x: 0.0350220 / -0.0334564 ; min root pi/4 + x: -0.379438
+roots Im = {0.04035009013, 0.5802116836, 2.379438226} ; roots Re = {-0.1958076966, 0.9440437987, 2.251763898}
+charged masses (MeV) = {0.5109989500, 105.6583755, 1776.969027} ; M_e = 313.8564003 MeV ; M_nu = 9.883028981 meV
+neutrino masses (meV) = {0.3789217952, 8.807940180, 50.11131191} ; Sigma = 59.29817389
+m_beta = 8.867665960 ; m_bb in [1.285284183, 4.003813432] ; Brannen sign reading = 3.490181907
+R = 0.03083880067 ; Delta m^2_21 = 7.7436228 x 10^-5 eV^2
+K Im = 0.666666666666667 ; K Re signed = 0.666666666666667 ; K Re principal roots = 0.521600567211
+K(delta) - 2/3 symbolic: 0
+sigma (meV), 30-digit central differences: Sigma 0.242057 ; m1 0.00154678 ; m2 0.0359544 ; m3 0.204556 ; m_beta 0.0361982
+sigma Sigma from Sqrt scaling alone: 0.242057 meV
+register v5.6.0 (r75.3) rounding: {H227-sum-mnu 59.30 ok, sigma 0.24 ok, m1 0.379 ok, m1 sigma 0.002 ok, m2 8.808 ok, m2 sigma 0.036 ok, m3 50.11 ok, m3 sigma 0.20 ok, m_beta 8.87 ok, m_beta sigma 0.04 ok, m_bb min 1.29 ok, m_bb max 4.00 ok, m_bb sign 3.49 ok}
+ordering normal: True ; all register rows reproduced: True
+
+Comparison with the recipe (python -c "from qam.recipes.h227_masses import evaluate; ...", default request):
+all printed digits agree (m = 0.378922 / 8.807940 / 50.111312 meV, Sigma 59.298174, m_beta 8.867666, m_bb [1.285284, 4.003813],
+sign reading 3.490182, R 0.030839, M_e 313.856400 MeV, M_nu 9.883029 meV, K_principal(Re) 0.521600567211;
+sigmas 0.242057 / 0.001547 / 0.035954 / 0.204556 / 0.036198). Agreement with k441 (H227) and k462 (H245) as in their out files.
+Note: the phi contribution to the sigmas is negligible; the sigmas equal the Sqrt[Delta m^2_31] scaling (H227 Monte Carlo: 0.242).

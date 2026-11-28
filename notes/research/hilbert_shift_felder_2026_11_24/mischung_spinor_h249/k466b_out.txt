@@ -1,0 +1,19 @@
+k466b_gegenprobe.wl, Wolfram Language ueber den Wolfram-Dienst (28.11.2026). Teil A/B und Teil C/D in getrennten Aufrufen
+(der erste Aufruf von C/D lief mit einer fehlerhaften FindRoot-Formulierung: FindRoot::nlnum, Part::partw, Ergebnisse unbrauchbar, verworfen;
+die Datei enthaelt die berichtigte Fassung mit skalaren Residuen fres[..., j]).
+Warnungen: Symbol::undefined2 (nur im Skript definierte Namen). Im C/D-Lauf einmal FindRoot::lstol bei a = -Pi/6, kappa = tan x * Sqrt2
+(Schrittweitensuche an der Genauigkeitsgrenze); rho, delta stimmen dort auf 8 Stellen mit Python (k466c) ueberein. Rueckgabewert jeweils Null.
+
+A  c - Sqrt2 o1 = 0;  b^2 + o0 o2 = 0;  b^2 - (3/4 - o1^2) = 0
+A  N^ v0 - (1 + Sqrt2 o1) v0 = {0, 0, 0}
+A  o2(Pi/6 - x) + Sin[x] = 0
+B  Normen und Orthogonalitaet: {1, 1, 0}
+B  T-Konjugation auf (K2, e2): {{-1/2, Sqrt[3]/2}, {-Sqrt[3]/2, -1/2}};  Drehwinkel (Grad): -120
+B  Rest ausserhalb G_anti: 0
+C/D  Spalten: {rho, delta, sin2th13, sin2th12, sin2th23, J, m_bb(+++) meV, m_bb(Vorzeichen) meV, Sigma m meV}
+C/D  a = 0,     kappa = tan x * Sqrt2:        {0.99947389, 2.3153784, 0.021642, 0.319826, 0.494453, 0.0335574, 4.08838, 3.59279, 59.2982}
+C/D  a = -Pi/6, kappa = tan x * Sqrt2:        {0.99947389, 2.3153784, 0.0206548, 0.30703, 0.495265, 0.0319696, 3.89936, 3.39951, 59.2982}
+C/D  a = -Pi/6, kappa = tan x * Sqrt2/cos a: {0.99929956, 2.3149630, 0.0218693, 0.304512, 0.494429, 0.0326528, 3.92362, 3.42759, 59.2982}
+
+A: symbolische Nullreste (exakt). B: exakte Matrix und exakter Winkel. C/D: numerisch (WorkingPrecision 20), unabhaengiger Massenfit;
+alle Werte stimmen mit k466_out.txt und k466c_out.txt ueberein.

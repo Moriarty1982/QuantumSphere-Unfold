@@ -17,7 +17,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +30,14 @@ jobs:
         run: python -m pip install -r qam/store/requirements.txt
       - name: Check statement store and document editions
         run: python -m unittest discover -s qam/store -p "test_*.py"
+      - name: Research recipes and prediction register
+        run: |
+          python -m qam.recipes.prediction_register verify
+          python -m unittest discover -s qam/recipes -t . -p "test_*.py"
+      - name: Secure boot from the sealed kernel
+        run: |
+          python -m qam.boot.secure_boot
+          python -m unittest qam.boot.test_secure_boot
       - name: Compare both tape controllers against MMA
         if: runner.os == 'Linux'
         run: |

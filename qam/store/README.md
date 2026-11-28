@@ -597,3 +597,15 @@ T1, Latin Modern, amssymb; nur Basis-LaTeX, kein `standalone`). Der PGF-Export b
 nicht verwendet, weil es mit aktuellen matplotlib-Versionen nicht mehr läuft. Abhängigkeiten:
 `qam/tools/plot_requirements.txt`; Tests: `qam/store/test_figures.py`, `qam/tools/test_plot.py` (CI-Job `figures`).
 Eine bestandene Prüfung ist keine Begutachtung der abgebildeten Aussagen und schließt keinen Guard.
+
+## Frames, Frame-Abbildungen und Setzungen im Aussagenspeicher (28.11.2026)
+
+`qam/tools/register_frame_premises.py` legt bei `configure_v5_editions` zusätzlich an (Frame-Spalte in Klammern):
+
+- **Frame-Profile** `frame-profile-R/M/T/P` (Frames `R`, `M`, `T`, `P`): Namen nach r69, Höhen auf der Kompensatorachse nach r70.1, Portlesart nach r69.4. Die Gleichsetzung der Frames mit Beobachtern bleibt Lesart.
+- **Drei getrennte Abbildungen** (Frame `map-convention-f`), je mit einer maschinenlesbaren Zeile `Rule:`: `frame-map-tachyon-quarter-turn` (z ↦ iz, linear, Quadrat −1, also keine Involution), `frame-map-time-reversal` (z ↦ z̄, antilinear, Involution) und `frame-map-exchange-J` (z ↦ i·z̄, antilinear, Involution, M ↔ T). Der Beleg `frame-map-algebra-v1` rechnet Linearität, Antilinearität, Involution und die Komposition J = Tachyon-Abbildung nach Zeitumkehr **exakt aus der gespeicherten Rule-Zeile** nach. Eine vertauschte Abbildung (etwa J mit der Regel z ↦ iz) lässt den Beleg mit `failed` enden (Test `test_mislabelled_map_fails_the_receipt`; Anlass: r51, r81). Grenze: eine komplexe Koordinate; die dreidimensionale Aussage von v4.9.0-r02.3(a),(b) ist nicht maschinengeprüft.
+- **Setzung Frame-Gleichberechtigung** (r63.7, Status `conditional`, offener Guard) mit `requires`-Kante auf J.
+- **Zählpostulat r67.P** (C1 bis C3; Status `conditional`, offener Guard, Frame `M`) und die Samen `seed-gamma-l-r67`, `seed-beta-sym-r67` (0,5494056410), die es auslegt. Der Beleg `counting-postulate-root-v1` rechnet die Wurzel von Σ 2^(1−γ_L c_k) = 1 (60 Stellen, `decimal`) nach und vergleicht mit den Samen auf 10 Stellen; die Hopf-Variante (Fläche j + ½) gibt γ_L = 2 und β² = 1/3. Das rechnet nur die Folge der Setzung aus, es leitet sie nicht her.
+- **Abhängige Aussagen:** neun registrierte Forschungsnotizen, deren Text β_sym einsetzt oder berechnet, haben eine deklarierte (nicht begutachtete) `requires`-Kante auf den Samen bzw. das Postulat. Damit zeigt die vorhandene Abfrage `store_db impact --hash SNAPSHOT --request DATEI` mit `{"roots": ["<Versionshash von postulate-counting-rule-r67-p>"]}` Samen, Notizen, Beleg und offene Guards. Die Kantenliste ist eine Auswahl nach dem Wortlaut der Notizen, keine vollständige Abhängigkeitsanalyse; weitere Kanten kommen mit `link`.
+
+Frames stehen als `frame`-Wert der Version. `select` meldet jede Kante zwischen verschiedenen Frames als `frame-bridge-required`; die Abbildungen sind die erklärten Brücken, ihre Zuordnung zu einer Kante ist noch nicht maschinell. OP1 bis OP5 bleiben offen.
