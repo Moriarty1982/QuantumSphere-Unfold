@@ -818,8 +818,37 @@ def marked_ring_pair_search(db, interface, request, *, trace=None):
     return dict(receipt, receipt_hash=tensor.digest(receipt))
 
 
+def research_mml(db, interface, request, module, function, *, trace=None):
+    """Run an exact research recipe from ``qam.recipes`` after MMA guard checks."""
+    from scripts.qsc_audit import tensor_grammar_check as tensor
+
+    receipt, roots = adapter_receipt(interface, request)
+    attach_premises(db, receipt, roots, trace)
+    receipt["adapter_hash"] = tensor.digest_bytes(Path(__file__).read_bytes())
+    receipt["recipe_hash"] = tensor.digest_bytes(Path(module.__file__).read_bytes())
+    if receipt["mma_status"] != "reject":
+        try:
+            outcome = function(request["arguments"])
+        except ValueError as error:
+            receipt["errors"].append(str(error))
+            receipt["mma_status"] = "reject"
+        else:
+            receipt["result"] = outcome["result"]
+            receipt["set_premises"] = outcome["set_premises"]
+            if outcome["obligations"]:
+                receipt["obligations"].extend(outcome["obligations"])
+                receipt["mma_status"] = "guard"
+    return dict(receipt, receipt_hash=tensor.digest(receipt))
+
+
 def readout_mml(db, interface, request, *, use_cache=True, trace=None):
+    from qam import recipes
+
     arguments = request.get("arguments")
+    name = arguments.get("recipe") if isinstance(arguments, dict) else None
+    research = recipes.registry().get(name) if isinstance(name, str) else None
+    if research is not None:
+        return research_mml(db, interface, request, *research, trace=trace)
     if isinstance(arguments, dict) and arguments.get("recipe") == "em.gram-boost-range":
         return gram_mml(db, interface, request, trace=trace)
     if isinstance(arguments, dict) and arguments.get("recipe") == "op1.marked-ring-pair-certificate":
