@@ -54,7 +54,12 @@ class PlotModuleTests(unittest.TestCase):
             h, w = (img.shape[0] // 10) * 10, (img.shape[1] // 10) * 10
             return img[:h, :w, :3].reshape(h // 10, 10, w // 10, 10, 3).mean(axis=(1, 3))
         diff = float(np.abs(blocks(fresh) - blocks(stored)).max())
-        self.assertLess(diff, 0.04, f'largest 10x10 block difference {diff:.3f}')
+        import matplotlib.ft2font as ft
+        from matplotlib import font_manager
+        env = (f'freetype {ft.__freetype_version__} ({ft.__freetype_build_type__}), '
+               f'DejaVu Sans -> {font_manager.findfont("DejaVu Sans")}, '
+               f'DejaVu Sans:oblique -> {font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans", style="oblique"))}')
+        self.assertLess(diff, 0.04, f'largest 10x10 block difference {diff:.3f}; {env}')
 
     def test_svg_and_paper_style(self):
         from qam.tools.plot_figures import render, write
