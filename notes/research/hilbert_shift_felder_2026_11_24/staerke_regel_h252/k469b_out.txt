@@ -1,0 +1,6 @@
+(* Ausgabe von k469b_gegenprobe.wl ueber den Wolfram-Kernel (MCP-Evaluator), eigener Massenfit.
+   Erster Lauf: Teil A korrekt; Teil B scheiterte, weil FindRoot die Funktion symbolisch auswertete (FindRoot::nlnum, ReplaceAll::reps).
+   Im Skript durch eine numerische Huelle sk[k_?NumericQ] ersetzt und Teil B neu gerechnet (zweiter Lauf, keine Meldungen ausser
+   Symbol::undefined2 zu globalen Namen). *)
+A  s13(0) = 0.014263;  g(K2) = 0.117719, g(e2) = 0.0203219, |g(e2)/g(K2)| = 0.17263
+B  s13(H207) = 0.021642;  kappa*(a = -30) = 0.063074283, kappa_iii = 0.064663292, Abweichung % = -2.4574
