@@ -757,6 +757,8 @@ Eine verletzte Gültigkeitsbedingung ergibt `guard`, eine fehlerhafte Anfrage `r
 
 - **HS-Turm und Abbruch bei 𝕆** (`hs.tower-break`, `hs.radon-hurwitz`, `hs.sedenion-map`): Für jede Cayley-Dickson-Stufe wird ganzzahlig geprüft, ob LᵢLⱼ+LⱼLᵢ = −2δᵢⱼ gilt. Das hält bis 𝕆 und bricht in 𝕊 bei 42 von 120 Paaren, in Stufe 5 bei 294 von 496. Einen vollen Rahmen auf S^(N−1) gibt es nur für N = 1, 2, 4, 8 (zitierter Satz von Radon–Hurwitz/Adams, bei N = 16 sind es 8 Felder). Die H237-Karte stimmt exakt: Unter-Algebren 15/35/15, darunter 8 Oktonionen und 7 Quasi-Oktonionen, und der Kern aller 15 Richtungen ist span{1, e₈}. Gesetzt bleiben „Feldwert in der Stufe“, das Dirac-Prinzip und die Verdrehung g = −1 an jeder Wand. Wer bei n ≥ 4 eine Wurzel der Wellengleichung verlangt, bekommt `guard`.
 
+- **H227-Massenformel** (`lep.h227-masses`): Aus drei Eingaben (φ, μ_e, μ_ν) entstehen die sechs Leptonenmassen, Σm_ν, m_β, der Bereich von m_ββ und die Koide-Werte. Normal gerechnet wird mit μ_e aus m_e und μ_ν aus Δm²₃₁. Das Zweigvorzeichen folgt wie in r76.9 aus √m ≥ 0 und N̂ reell; ist eine der beiden Bedingungen verletzt, gibt das Rezept `guard`. Bei den Default-Eingaben reproduziert es die eingefrorenen Registerwerte, Σm_ν = 59,30 ± 0,24 meV. Der Beleg nennt die Eintragshashes des Registers v5.6.0. φ bleibt gemessen, und die Massen sind nicht blind.
+
 ## Drei Fehler, drei Regeln
 
 | Fehler | Regel | TeX (`qam.sty`) | Lean (`QAM.Provenance`, `QAM.QamFile`) |
