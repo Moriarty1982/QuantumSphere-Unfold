@@ -1,5 +1,21 @@
 # Forschungsstand
 
+### Mischung im Spinorbild: exakte Übersetzung, aber keine neue Festlegung (28.11.2026, Test H249/k466)
+**Urteil: trägt teilweise** (wie vorab erwartet). Vorab-Notiz dcdfeab; Python und Wolfram stimmen überein. OP4 bleibt offen, φ bleibt Messzahl.
+- **Exakt (nicht blind):** Mit den Kopien-Überlappen o_k = cos(δ_ν + 2πk/3) aus H247 gilt c = √2·o₁ und b² = −o₀o₂.
+  - Die feste TM1-Spalte v₀ ist genau der Zustand der negativen Neutrino-Wurzel (ν₁).
+  - TM1 heißt: Die Feldrichtung steht senkrecht auf einer Kopie. Der Versatz ist der Überlapp mit dieser Kopie (o₂ = −sin x), daher θ₁₃ ∝ √x.
+- **Blind, trägt:** Die ℤ₃-Symmetrie dreht die θ₁₂-Ebene G_anti aus H246 um genau −120°. Der Datenwinkel −29,5° liegt 0,5° neben dem Halbschritt −30°.
+  Das Vorzeichen wurde gesetzt; bei heutiger Genauigkeit fällt ein Halbschritt zu etwa 40 % zufällig in das 1σ-Fenster.
+- **Mit null Parametern** (Stärke tan x entlang der gedrehten Richtung) verfehlt der Halbschritt θ₁₃ (−3,3σ).
+- **Majorana:** Das Spinorbild legt die relative Parität nicht fest. Im Modell ist m_ββ = 3,9 meV (η = +) bzw. 3,4 meV (Vorzeichen der Wurzeln);
+  α₃₁ liegt nahe 180°.
+- **Stärke als halber Winkel:** Für θ₁₃ passt nur tan(x) (−1,5σ); tan(2x) liegt bei +15σ, tan(3x) bei +34σ.
+- **Nachträglich, kein Test:** Mit a = −30° und gleich bleibendem K₂-Anteil liegen θ₁₃ (−1,1σ), θ₁₂ (+0,1σ), θ₂₃ (+1,4σ) und δ_CP = +101° alle innerhalb
+  1,5σ. Zwei Wahlen sind nach Sicht der Daten getroffen; als Test bräuchte es eine Vorab-Notiz.
+
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/mischung_spinor_h249/`.
+
 ### Feldgleichung und ℤ₆: Das Feld dreht auf dem Kreis der Kopien als Spinor mit (28.11.2026, Test H247/k464)
 **Urteil: trägt teilweise.** Vorab-Notiz 9e58ab2; Python und Wolfram (exakt) stimmen überein. φ bleibt Messzahl, OP1–OP5 bleiben offen.
 - **Blind, trägt:** Die Feldgleichungen erster Ordnung D_θ des ganzen Kreises (H237) sind eine einzige Gleichung in einem mitgedrehten Feld:
