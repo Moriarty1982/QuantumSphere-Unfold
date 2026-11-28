@@ -1,0 +1,46 @@
+==============================================================================================================
+H253 (k470)  Wirkung mit Kommutator-Kopplung V = ||[M_e, M_nu]||^2 (W1) bzw. ||[M_e^2, M_nu^2]||^2 (W2)
+==============================================================================================================
+Ausgangspunkt (P = 0, Massen gefittet): rho = 0.999997, delta_e = 132.7325 Grad
+H207-Wert sin2th13 = 0.021642
+
+---------------- Variante W1 ----------------
+  Gradientenkontrolle: analytisch -7.21458699e+00, Differenz -7.21458699e+00
+  Teil A: |D| = 9.936990; Anteil ausserhalb G (neutral, im Fit aufgefangen) = 0.6766; in G: f_anti = 0.8108, Rest in G (T-gerade) = 0.1892
+          (Bericht: |Projektion auf die Liste G_sym aus k463|^2/|D_G|^2 = 0.2024; diese Liste liegt nicht ganz in G, daher nicht verwendet)
+  Kriterium A (f_anti >= 0,9): nicht erfuellt
+  Teil B: a_W = +105.9088 Grad; Abstand zu -27,73: 133.64, zu -30: 135.91; Kriterium B (Fenster [-40, -18]): nicht erfuellt
+  Teil C: stetiger Fit-Zweig ab kappa = 0 reicht bis kappa = 0.270 (danach Sprung von rho bzw. kein Fit)
+          V(0) = 6.382784e+00, Minimum auf dem Zweig bei kappa = 0.270, V = 5.353638e+00; V monoton fallend: True
+          -> kein inneres Minimum: V faellt bis zum Zweigende; kappa_W = Zweigende (kein stationaerer Punkt)
+  kappa_W = 0.270000;  kappa*(a_W) = 0.119062;  kappa_H207 = 0.056000
+  Kriterium C (|kappa_W/kappa* - 1| < 5 %): +126.77 % -> nicht erfuellt
+    (a_W, kappa_W)  : th13 0.05813 (+63.66s), th12 0.46660 (+25.47s), th23 0.47516 (+0.30s), dCP +25.55, J +0.02440, rho 0.98777
+    (a_W, kappa*)   : th13 0.02164 (-1.50s), th12 0.38175 (+12.21s), th23 0.49619 (+1.54s), dCP +50.17, J +0.02685, rho 0.99763
+  Kontrolle Vorzeichen von lambda (abstossende Kopplung, Richtung -D): a = -74.0912 Grad, im Fenster: False
+  Kontrolle volle Richtung in G: kappa = 0.60000: th13 0.12145 (+176.72s), th12 0.52403 (+34.44s), th23 0.38576 (-6.02s), dCP -9.84
+  Urteil W1: A False, B False, C False -> widerlegt
+
+---------------- Variante W2 ----------------
+  Gradientenkontrolle: analytisch -7.96376426e+01, Differenz -7.96376426e+01
+  Teil A: |D| = 529.937839; Anteil ausserhalb G (neutral, im Fit aufgefangen) = 0.9895; in G: f_anti = 0.6214, Rest in G (T-gerade) = 0.3786
+          (Bericht: |Projektion auf die Liste G_sym aus k463|^2/|D_G|^2 = 2.5396; diese Liste liegt nicht ganz in G, daher nicht verwendet)
+  Kriterium A (f_anti >= 0,9): nicht erfuellt
+  Teil B: a_W = +108.4606 Grad; Abstand zu -27,73: 136.19, zu -30: 138.46; Kriterium B (Fenster [-40, -18]): nicht erfuellt
+  Teil C: stetiger Fit-Zweig ab kappa = 0 reicht bis kappa = 0.270 (danach Sprung von rho bzw. kein Fit)
+          V(0) = 2.883234e+02, Minimum auf dem Zweig bei kappa = 0.270, V = 2.805365e+02; V monoton fallend: True
+          -> kein inneres Minimum: V faellt bis zum Zweigende; kappa_W = Zweigende (kein stationaerer Punkt)
+  kappa_W = 0.270000;  kappa*(a_W) = 0.124204;  kappa_H207 = 0.056000
+  Kriterium C (|kappa_W/kappa* - 1| < 5 %): +117.38 % -> nicht erfuellt
+    (a_W, kappa_W)  : th13 0.05636 (+60.50s), th12 0.46553 (+25.30s), th23 0.47671 (+0.39s), dCP +24.66, J +0.02329, rho 0.98777
+    (a_W, kappa*)   : th13 0.02164 (-1.50s), th12 0.38399 (+12.56s), th23 0.49638 (+1.55s), dCP +48.53, J +0.02622, rho 0.99742
+  Kontrolle Vorzeichen von lambda (abstossende Kopplung, Richtung -D): a = -71.5394 Grad, im Fenster: False
+  Kontrolle volle Richtung in G: kappa = 0.36095: th13 0.02097 (-2.69s), th12 0.33025 (+4.16s), th23 0.50557 (+2.09s), dCP -0.67
+  Urteil W2: A False, B False, C False -> widerlegt
+
+Urteil nach Vorab:
+  W1: widerlegt
+  W2: widerlegt
+  Gesamt (bessere Variante W1): widerlegt
+
+Ende k470.

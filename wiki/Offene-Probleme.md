@@ -70,6 +70,10 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Test H253/k470, 29.11.2026 (widerlegt):** Die parameterfreie Kommutator-Kopplung ‖[M_e, M_ν]‖² der Sektorfelder legt die θ₁₂-Störung nicht fest:
+f_anti 0,81, Lage a = +106° statt im Fenster [−40°, −18°], kein Minimum der Stärke. Die Nabe von G_anti ist das Elektron (G_anti = geladen und
+T-ungerade). Die Setzungen aus H246–H252 bleiben. OP4 bleibt offen.
+
 **Test H252/k469, 29.11.2026 (trägt teilweise, grob):** Die nachträgliche Stärke-Regel κ = tan x / cos a folgt nicht aus H207 (e₂ trägt zu θ₁₃ bei); sie
 wird durch die gesetzte Regel „θ₁₃ bleibt beim H207-Wert“ ersetzt. Bei a = −30°: θ₁₂ +0,21σ, θ₂₃ +1,45σ, δ_CP ≈ 101°. OP4 bleibt offen.
 
