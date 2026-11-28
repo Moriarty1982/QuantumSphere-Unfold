@@ -112,4 +112,15 @@ Die eine Feldgleichung hinschreiben, die daraus folgt: D₀(∂ + G·∂θ)χ = 
 halten und den Richtungsteil frei lassen (dann wäre „gemeinsamer Versatz“ hergeleitet), und ob eine Wand zwischen zwei Kopien (θ von 0 nach π/3) gebundene
 Zustände mit dem Brannen-Spektrum trägt.
 
-Vergeben: H247, k464. Nächste frei: H248, k465 (parallel vergibt der OP4-Strang; vor Vergabe gegen `main` prüfen).
+## Rückwärtssuche zum nächsten Schritt (ohne Rechnung, nur notwendige Bedingungen)
+Ziel wäre, „Kern fest bei 45°, Richtungen frei drehbar“ herzuleiten. Dafür muss eine Größe existieren, die unter der reinen Richtungsdrehung
+(Erzeuger (L(e₈) − R(e₈))/2) invariant ist, aber nicht unter G.
+- **Potenzen des Feldes allein reichen nicht.** 𝕊 ist potenzassoziativ, ψⁿ liegt in span{1, Im ψ} und hängt nur vom Skalarteil a und von |Im ψ| ab.
+  Solche Terme unterscheiden den e₈-Teil b des Kerns nicht vom Richtungsteil. Sie können K = ⅔ nur als a² = ½|p|² ausdrücken, wenn b = 0 gesetzt wird.
+- **Es braucht einen Term, der e₈ ausdrücklich kennt.** Die Leck-Energie in der starren Form 168a²b² hält den Kern auf den Achsen, nicht auf der
+  Diagonale; sie hat also das falsche Vorzeichen. Die Diagonale wäre das Minimum von (a² − b²)² = [Re κ²]², gleichbedeutend mit κ² = e₈: Der Kern
+  wäre die Wurzel aus der Dual-Abbildung „mal e₈“. Das ist eine Benennung der nötigen Bedingung, keine Herleitung.
+- **Folge:** Eine Wand-Rechnung mit der Leck-Energie allein kann den Kern nicht auf der Diagonale halten. Ein Test lohnt erst mit einem begründeten
+  Term der Form [Re κ²]² (Kandidat: Frame-Gleichberechtigung als Symmetrie 1 ↔ e₈ des Kerns).
+
+Vergeben: H247, k464. H248/k465 sind für den OP4-Strang reserviert; nächste frei danach: H249, k466 (vor Vergabe gegen `main` prüfen).
