@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**28.11.2026, Entscheidung zu H245:** Forschungsstand ergänzt: Zweigvorzeichen wird als Folge der Gültigkeitsbedingungen geführt (Autor, 22:37).
+
 **28.11.2026, Test H245 (ℤ₆ und Zweigvorzeichen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
 
 **28.11.2026, Test H244 (Belegung aus der Kopien-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.

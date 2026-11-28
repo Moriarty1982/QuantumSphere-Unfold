@@ -12,7 +12,7 @@ Sie dreht cos 3δ um, also genau das Zweigvorzeichen, das bisher gesetzt war (H2
 - Von 128 Bedingungsregeln leistet das nur diese eine.
 - Beide Bäume (π/12, π/6) liegen am Rand ihres Bereichs, und φ führt hinein.
 - J (Sektortausch) ist nicht dieses ℤ₂: Es überträgt das Vorzeichen, legt es aber nicht fest.
-- Es entsteht keine neue Setzung. Ob das Vorzeichen damit als hergeleitet gilt, entscheidet der Autor. φ und OP4 bleiben offen.
+- Es entsteht keine neue Setzung. **Entscheidung des Autors (22:37):** Das Zweigvorzeichen wird ab jetzt als Folge dieser Bedingungen geführt, q < 0 entfällt als eigene Setzung. φ und OP4 bleiben offen.
 
 Notiz: `notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245/`.
 

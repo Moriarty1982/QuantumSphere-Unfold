@@ -58,3 +58,12 @@ In Kurzform:
 - φ selbst bleibt offen; die φ-Ruheregel ist unberührt.
 - OP4 bleibt offen.
 - J ist nicht das ℤ₂ der Zweigwahl (D). Das stimmt mit k436 überein: J legt das Vorzeichen nicht fest.
+
+## Entscheidung des Autors (Nachtrag 28.11.2026, 22:37)
+Marc wählte „Als Folge führen“. Das Zweigvorzeichen (cos 3δ, H222) gilt ab jetzt als **Folge** der Gültigkeitsbedingungen √m ≥ 0 (Im-Sektor) und
+N̂ reell (Re-Sektor, H173). Die Setzung q < 0 entfällt als eigene Setzung, und φ > 0 folgt mit. Damit ist die Entscheidung vom 28.11., 03:27
+(„Vorzeichen = Setzung“) abgelöst.
+- Veröffentlichte Fassungen und bestehende Runden werden nicht umgeschrieben (append-only). Das Vorhersage-Register (r75) wird in der nächsten
+  Companion-Runde bzw. Version nachgezogen.
+- φ selbst bleibt die einzige Messzahl des Leptonbilds.
+
