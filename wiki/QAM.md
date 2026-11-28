@@ -12,6 +12,12 @@ Qiskit simulates explicit quantum circuits. Wolfram Language handles symbolic an
 
 ## Ein QAM-Beleg zum Mitlesen
 
+**Messung und Sprung in `RUN_QTAPE`.** Ein Messbefehl projiziert eine gewählte 0- oder 1-Komponente eines Qubits auf einen exakten, unnormierten Zweig. Das letzte Messbit steuert den nächsten Bandkopf-Sprung. Beide Bell-Zweige haben Gewicht $1/2$ und erreichen unterschiedliche Haltpositionen. Die Wahl des Zweigs steht im Auftrag. Das Schrittbudget begrenzt auch Rücksprünge.
+
+**English.** `RUN_QTAPE` can project a selected measurement outcome into an exact, unnormalised branch and route the tape head using the last outcome. The two Bell branches each have weight $1/2$ and reach different halt positions. The request selects the branch. The step budget also bounds backward jumps. [Befehle und Belege / Instructions and receipts](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md#messung-und-sprung)
+
+**FPGA-Emulation.** Yosys bildet den Controller auf ECP5-Zellen ab. In der funktionalen Netzlistensimulation stimmen 151 Läufe und 1.352 Zustände bitgenau mit MMA überein. Platzierung, Routing und reale Taktgrenzen bleiben offen. **English.** The functional simulation of the ECP5-mapped netlist agrees bit-for-bit with MMA in 151 runs and 1,352 states. Placement, routing and device timing remain open. [Simulation und Prüfausgabe / Simulation and output](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md#fpga-netzliste-simulieren)
+
 ![Die in QAM deklarierte Feldfamilie und ihre Prämissen gehen in eine MML-READOUT-Anfrage ein. MMA liefert ein bedingtes Ergebnis mit Prämissenspur und Hash. Fehlt eine gespeicherte Prämisse, meldet der Lauf guard.](https://raw.githubusercontent.com/Moriarty1982/QuantumSphere-Unfold/refs/heads/main/wiki/assets/qam-gram-beleg.png)
 
 1. **QAM.** Die bedingte Regel bindet die Feldfamilie $\mathbf E=2e_x$, $\mathbf B=t e_y+u e_z$, $t^2+u^2=1$ und den Boost $v=1/4$ entlang $z$ an die deklarierte Abbildung vom Labor zum Ziel-Frame.

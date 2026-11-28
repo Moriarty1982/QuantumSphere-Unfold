@@ -15,8 +15,8 @@ from scripts.qsc_audit.framework_interface import FrameworkInterface
 CONTEXT = Path(__file__).parents[1] / "examples" / "zuse_machine" / "mma_context.json"
 
 
-def cell(opcode, target=0, phase_guard=False):
-    return {"opcode": opcode, "target": target, "phase_guard": phase_guard}
+def cell(opcode, target=0, phase_guard=False, **control):
+    return {"opcode": opcode, "target": target, "phase_guard": phase_guard, **control}
 
 
 class QuantumTapeHdlOutputTests(unittest.TestCase):
@@ -122,6 +122,13 @@ class QuantumTapeMmlTests(unittest.TestCase):
             ([cell(0)] * 65, {}),
             ([cell(True)], {}),
             ([cell(16)], {}),
+            ([cell(16, outcome=True)], {}),
+            ([cell(16, phase_guard=True, outcome=0)], {}),
+            ([cell(17, destination=65)], {}),
+            ([cell(17, target=1, destination=2)], {}),
+            ([cell(17, destination=2, outcome=1)], {}),
+            ([cell(15, destination=0)], {}),
+            ([cell(32)], {}),
             ([cell(0, target=False)], {}),
             ([cell(0, phase_guard=1)], {}),
             ([cell(15), cell(-1)], {}),
@@ -134,6 +141,57 @@ class QuantumTapeMmlTests(unittest.TestCase):
                 receipt = self.execute(cells, **args)
                 self.assertEqual(receipt["mma_status"], "reject")
                 self.assertEqual(receipt["result"], {})
+
+    def test_measure_selects_exact_unnormalized_branch_and_controls_jump(self):
+        for outcome, basis, path in [(0, 2, [0, 1, 2, 3, 4]), (1, 1, [0, 1, 2, 5])]:
+            with self.subTest(outcome=outcome):
+                cells = [cell(7), cell(16, outcome=outcome), cell(17, destination=5),
+                         cell(1, target=1), cell(15), cell(15)]
+                receipt = self.execute(cells)
+                result = receipt["result"]
+                self.assertEqual(receipt["mma_status"], "continue")
+                self.assertEqual((result["stop"], result["head"], result["steps"]),
+                                 ("halted", path[-1], len(path) - 1))
+                coeffs = [0] * 16
+                coeffs[4 * basis] = 1
+                self.assertEqual(result["final"], {"coefficients": coeffs, "k": 1,
+                                                   "measurement": outcome})
+                self.assertEqual([row["head"] for row in result["trace"]], path)
+                self.assertEqual([row["measurement"] for row in result["trace"]],
+                                 [None, None] + [outcome] * (len(path) - 2))
+
+    def test_zero_probability_measurement_keeps_state_and_previous_measurement(self):
+        receipt = self.execute([cell(16, outcome=0), cell(16, outcome=1), cell(15)])
+        result = receipt["result"]
+        self.assertEqual(receipt["mma_status"], "guard")
+        self.assertEqual((result["head"], result["steps"]), (1, 1))
+        self.assertEqual(result["final"], {"coefficients": [1] + [0] * 15, "k": 0, "measurement": 0})
+        self.assertEqual(len(result["trace"]), 2)
+        self.assertEqual(receipt["obligations"], ["Quantum tape blocked at cell 1"])
+
+    def test_jump_without_measurement_guards_before_advancing(self):
+        receipt = self.execute([cell(17, destination=0)])
+        result = receipt["result"]
+        self.assertEqual((receipt["mma_status"], result["head"], result["steps"]), ("guard", 0, 0))
+        self.assertIsNone(result["final"]["measurement"])
+        self.assertEqual(len(result["trace"]), 1)
+
+    def test_backward_jump_runs_until_budget_and_boundary_takes_priority(self):
+        prefix = [cell(1), cell(16, outcome=1)]
+        result = self.execute(prefix + [cell(17, destination=2)], max_steps=5)["result"]
+        self.assertEqual((result["stop"], result["head"], result["steps"]), ("step_limit", 2, 5))
+        self.assertEqual([row["head"] for row in result["trace"]], [0, 1, 2, 2, 2, 2])
+        result = self.execute(prefix + [cell(17, destination=64)], max_steps=3)["result"]
+        self.assertEqual((result["stop"], result["head"], result["steps"]), ("boundary", 64, 3))
+
+    def test_reserved_opcode_reports_actual_head_after_jump(self):
+        for opcode in (9, 14, 18, 31):
+            with self.subTest(opcode=opcode):
+                cells = [cell(1), cell(16, outcome=1), cell(17, destination=4), cell(15), cell(opcode)]
+                receipt = self.execute(cells)
+                result = receipt["result"]
+                self.assertEqual((receipt["mma_status"], result["head"], result["steps"]), ("reject", 4, 3))
+                self.assertEqual(receipt["errors"], ["Unknown quantum tape opcode at cell 4"])
 
     def test_hdl_selection_persists_provenance_and_replays_with_same_backend(self):
         cells = [cell(7), cell(5), cell(1, phase_guard=True), cell(15)]
@@ -200,14 +258,24 @@ class QuantumTapeMmlTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"),
                          "native Icarus Verilog executables unavailable")
     def test_hardware_simulator_matches_result_and_full_trace(self):
-        for phase, opcode, budget, want_trace in [
-            (5, 1, 3, True),
-            (6, 1, 3, True),
-            (5, 9, 3, True),
-            (5, 1, 2, False),
-        ]:
-            with self.subTest(phase=phase, opcode=opcode, budget=budget, trace=want_trace):
-                cells = [cell(7), cell(phase), cell(opcode, phase_guard=True), cell(15)]
+        gates_only = [
+            ([cell(7), cell(phase), cell(opcode, phase_guard=True), cell(15)], budget, want_trace)
+            for phase, opcode, budget, want_trace in [
+                (5, 1, 3, True), (6, 1, 3, True), (5, 9, 3, True), (5, 1, 2, False),
+            ]
+        ]
+        controlled = [
+            ([cell(7), cell(8, target=1), cell(16, target=1, outcome=outcome),
+              cell(17, destination=6), cell(1), cell(15), cell(15)], 6, True)
+            for outcome in (0, 1)
+        ] + [
+            ([cell(16, outcome=1)], 1, True),
+            ([cell(17, destination=0)], 1, False),
+            ([cell(1), cell(16, outcome=1), cell(17, destination=2)], 64, True),
+            ([cell(1), cell(16, outcome=1), cell(17, destination=64)], 3, False),
+        ]
+        for cells, budget, want_trace in gates_only + controlled:
+            with self.subTest(cells=cells, budget=budget, trace=want_trace):
                 software = self.execute(cells, max_steps=budget, trace=want_trace, backend="software")
                 hardware = self.execute(cells, backend="hdl")
                 self.assertEqual(hardware["backend"], "hdl")

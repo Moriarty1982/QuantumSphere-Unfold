@@ -6,11 +6,14 @@ halten die spätere Umsetzung fest.
 
 **Nachtrag 28.11.2026.** Der sequentielle Zwei-Qubit-Controller lädt bis zu 64
 Befehlswörter und läuft nach einmaligem Start selbstständig. Er liest einen
-kompakten 6-Bit-Befehl mit optionalem Phasen-Guard. `RUN_QTAPE` ist im lokalen
+kompakten 14-Bit-Befehl mit optionalem Phasen-Guard. `RUN_QTAPE` ist im lokalen
 MMA-Adapter mit den Backends `software` und `hdl` ausführbar. Beide
 erzeugen SQLite-Belege. MMA startet den HDL-Controller in Icarus Verilog
-und protokolliert die Quellhashes. Das 32-Bit-Bandformat, Messungen,
-Sprünge und die Ausführung auf einer FPGA-Platine stehen weiter im Entwurf.
+und protokolliert die Quellhashes. `MEASURE` projiziert exakt auf einen
+gewählten Zweig. `JUMP_IF` nutzt das letzte Messbit. Die ECP5-Netzliste des
+Controllers wurde mit 151 Bändern und 1.352 Zuständen funktional emuliert.
+Das 32-Bit-Bandformat, die Zufallsauswahl des Messergebnisses und ein
+gerätebezogener Timingnachweis stehen weiter im Entwurf.
 [Umsetzung und Prüfung](../../qam/examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
 ## 1. Kurz gesagt
@@ -201,12 +204,12 @@ Projekts in einer dieser Klassen bleiben, ist eine offene Frage und keine Annahm
 | Stufe | Inhalt | Prüfung | Ergebnis |
 |---|---|---|---|
 | **0** (fertig) | exakte Zwei-Qubit-Einheit, Clifford+T, Status-Register | HDL = exakte Python-Referenz, = Qiskit, = Wolfram (Stichprobe) | `qam/examples/coprocessor/` |
-| 1 (sequentieller Teil umgesetzt) | Bandspeicher, Kopfzähler, `HALT`, Schrittbudget und Stopgründe. Der Prototyp nutzt 6-Bit-Befehle und getrennte Startsignale für Länge und Budget. | gleiche Bänder in HDL und MMA, Stopgründe einzeln getestet | Prozessor rechnet selbstständig auf einem endlichen Band |
-| 2 (sequentielle Ausführung umgesetzt) | `RUN_QTAPE` und SQLite-Beleg im lokalen MMA-Adapter, wahlweise exakte Software oder HDL-Simulation. `MEASURE`, `JUMP_IF` und `LOOP`/`RETURN` bleiben geplant. | HDL-Vergleich und Beleg-Replay mit Ausführungsspur | MMA kann das endliche Befehlsband auf beiden Backends ausführen |
+| 1 (Bandsteuerung umgesetzt) | Bandspeicher, Kopfzähler, `HALT`, Schrittbudget und Stopgründe. Der Prototyp nutzt 14-Bit-Befehle und getrennte Startsignale für Länge und Budget. | gleiche Bänder in HDL und MMA, Stopgründe einzeln getestet | Prozessor rechnet selbstständig auf einem endlichen Band |
+| 2 (Projektion und Sprung umgesetzt) | `RUN_QTAPE` und SQLite-Beleg wahlweise aus exakter Software oder HDL-Simulation. `MEASURE` projiziert auf ein angegebenes Ergebnis. `JUMP_IF` unterstützt absolute Vor- und Rücksprünge. Eigene `LOOP`/`RETURN`-Opcodes bleiben geplant. | HDL-Vergleich und Beleg-Replay mit Ausführungsspur | MMA kann das endliche verzweigte Band auf beiden Backends ausführen |
 | 3 | n Qubits als Parameter, Zustand im Speicher statt in Registern, kanonische Form (minimales k), `CCX` | wie Stufe 0, plus Yosys-Zellzahlen | synthetisierbarer Kern bis ~10 Qubits |
 | 4 | GPU-Ausführung: Band und Zustand im Grafikspeicher, Gatter zunächst über Qiskit Aer-GPU, derselbe Bandsatz | Kreuzvergleich GPU ↔ HDL ↔ Wolfram auf denselben Bändern | große Läufe |
 | 5 | Darstellungsmodi (Dixon-Register, Kopien, Symmetrie) mit Modus-Guards | gegen vollen Zustandsvektor | Kompression, wo sie trägt |
-| 6 | FPGA-Platine | gleiche Suite auf echter Hardware | messbare Takte |
+| 6 (Netzliste emuliert) | Abbildung des Controllers auf ECP5-Zellen und funktionale Simulation der Netzliste | gleiche 151 Bänder wie in der RTL-Prüfung, 1.352 Zustände bitgenau mit MMA | Netzlisten-Prüfung vorhanden. Platzierung, Routing und Taktgrenze offen. |
 | optional | eigener exakter GPU-Kern | gegen Stufe 3 | exakte Läufe > 10 Qubits |
 
 ## 7. Die erste Baustufe

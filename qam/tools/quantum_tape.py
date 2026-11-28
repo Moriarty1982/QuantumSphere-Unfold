@@ -8,6 +8,9 @@ NAMES = {opcode: name for name, opcode in OPS.items()}
 ROT = {"z": 4, "s": 2, "sdg": 6, "t": 1, "tdg": 7}
 CONTINUE, GUARD, REJECT = range(3)
 HALT = 15
+MEASURE = 16
+JUMP_IF = 17
+MAX_OPCODE = 31
 WIDTH = 16
 CAPACITY = 64
 
@@ -100,46 +103,93 @@ def validate(program, args):
     if type(args["trace"]) is not bool:
         raise tensor.InputError("trace must be Boolean")
     for cell in cells:
-        tensor._keys(cell, {"opcode", "target", "phase_guard"})
-        if type(cell["opcode"]) is not int or not 0 <= cell["opcode"] <= HALT:
-            raise tensor.InputError("Cell opcode must be an integer in [0, 15]")
+        required = {"opcode", "target", "phase_guard"}
+        tensor._keys(cell, required, {"outcome", "destination"})
+        opcode = cell["opcode"]
+        if type(opcode) is not int or not 0 <= opcode <= MAX_OPCODE:
+            raise tensor.InputError(f"Cell opcode must be an integer in [0, {MAX_OPCODE}]")
         if type(cell["target"]) is not int or cell["target"] not in (0, 1):
             raise tensor.InputError("Cell target must be an integer in [0, 1]")
         if type(cell["phase_guard"]) is not bool:
             raise tensor.InputError("Cell phase_guard must be Boolean")
+        if opcode == MEASURE:
+            tensor._keys(cell, required | {"outcome"})
+            if cell["phase_guard"] or type(cell["outcome"]) is not int or cell["outcome"] not in (0, 1):
+                raise tensor.InputError("MEASURE requires outcome 0 or 1 and phase_guard false")
+        elif opcode == JUMP_IF:
+            tensor._keys(cell, required | {"destination"})
+            destination = cell["destination"]
+            if (cell["target"] != 0 or cell["phase_guard"]
+                    or type(destination) is not int or not 0 <= destination <= CAPACITY):
+                raise tensor.InputError(f"JUMP_IF requires destination in [0, {CAPACITY}], target 0 and phase_guard false")
+        else:
+            tensor._keys(cell, required)
+
+
+def has_control(cells):
+    return any(cell["opcode"] in (MEASURE, JUMP_IF) for cell in cells)
+
+
+def project(coefficients, target, outcome):
+    """Produce the exact unnormalized branch in the same coefficient basis."""
+    return [row if ((index >> target) & 1) == outcome else [0] * 4
+            for index, row in enumerate(coefficients)]
 
 
 def run(program, args):
     """Read gates in order, with the tape head at the next or failed cell."""
     validate(program, args)
     coefficients = initial_coefficients()
-    k, head = 0, 0
+    cells = program["cells"]
+    control = has_control(cells)
+    k, head, steps = 0, 0, 0
+    measurement = None
 
     def snapshot():
-        return {"coefficients": [value for row in coefficients for value in row], "k": k}
+        state = {"coefficients": [value for row in coefficients for value in row], "k": k}
+        if control:
+            state["measurement"] = measurement
+        return state
 
-    trace = [{"head": head, "steps": head, **snapshot()}] if args["trace"] else None
-    while head < len(program["cells"]):
-        cell = program["cells"][head]
-        if cell["opcode"] == HALT:
+    trace = [{"head": head, "steps": steps, **snapshot()}] if args["trace"] else None
+    while head < len(cells):
+        cell = cells[head]
+        opcode = cell["opcode"]
+        if opcode == HALT:
             stop = "halted"
             break
-        if head >= args["max_steps"]:
+        if steps >= args["max_steps"]:
             stop = "step_limit"
             break
-        status, coefficients, k = apply_gate(
-            coefficients, k, cell["opcode"], cell["target"], WIDTH, phase_guard=cell["phase_guard"]
-        )
-        if status != CONTINUE:
-            stop = "guard" if status == GUARD else "reject"
-            break
-        head += 1
+        next_head = head + 1
+        if opcode == MEASURE:
+            projected = project(coefficients, cell["target"], cell["outcome"])
+            if not any(any(row) for row in projected):
+                stop = "guard"
+                break
+            coefficients = projected
+            measurement = cell["outcome"]
+        elif opcode == JUMP_IF:
+            if measurement is None:
+                stop = "guard"
+                break
+            if measurement == 1:
+                next_head = cell["destination"]
+        else:
+            status, coefficients, k = apply_gate(
+                coefficients, k, opcode, cell["target"], WIDTH, phase_guard=cell["phase_guard"]
+            )
+            if status != CONTINUE:
+                stop = "guard" if status == GUARD else "reject"
+                break
+        head = next_head
+        steps += 1
         if trace is not None:
-            trace.append({"head": head, "steps": head, **snapshot()})
+            trace.append({"head": head, "steps": steps, **snapshot()})
     else:
         stop = "boundary"
 
-    result = {"head": head, "steps": head, "stop": stop, "final": snapshot()}
+    result = {"head": head, "steps": steps, "stop": stop, "final": snapshot()}
     if trace is not None:
         result["trace"] = trace
     return result

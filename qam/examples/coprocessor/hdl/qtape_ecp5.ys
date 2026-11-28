@@ -1,0 +1,3 @@
+read_verilog -sv qam/examples/coprocessor/hdl/qstep2.sv qam/examples/coprocessor/hdl/qtape_core.sv
+synth_ecp5 -top qtape_core
+write_verilog -noattr build/qtape-ecp5.v

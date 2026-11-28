@@ -10,7 +10,7 @@
 // Amplitudenindex i: Bit q von i ist Qubit q (Reihenfolge wie Qiskit).
 // Ein Gatter pro Takt. Status wie die MMA-Antwort:
 //   0 continue  Gatter ausgefuehrt
-//   1 guard     Wertebereich oder aktivierte Phasenregel verletzt; Einheit stoppt
+//   1 guard     Wertebereich, Phasenregel oder Projektionszweig verletzt; Einheit stoppt
 //   2 reject    unbekannter Opcode; Zustand bleibt, Einheit stoppt
 module qstep2 #(
     parameter integer W = 16
@@ -44,6 +44,31 @@ module qstep2_guarded #(
     input wire [3:0] opcode,
     input wire target,
     input wire phase_guard_en,
+    output wire [16*W-1:0] coeffs,
+    output wire [7:0] k,
+    output wire [1:0] status,
+    output wire [15:0] gates_done
+);
+    qstep2_projected #(.W(W)) core (
+        .clk(clk), .rst(rst), .load(load), .op_valid(op_valid), .opcode(opcode),
+        .target(target), .phase_guard_en(phase_guard_en), .project(1'b0), .project_outcome(1'b0),
+        .coeffs(coeffs), .k(k), .status(status), .gates_done(gates_done)
+    );
+endmodule
+
+module qstep2_projected #(
+    parameter integer W = 16
+) (
+    input wire clk,
+    input wire rst,
+    input wire load,
+    input wire op_valid,
+    input wire [3:0] opcode,
+    input wire target,
+    input wire phase_guard_en,
+    // Project onto the specified computational-basis outcome, retaining the branch norm.
+    input wire project,
+    input wire project_outcome,
     output reg [16*W-1:0] coeffs,
     output reg [7:0] k,
     output reg [1:0] status,
@@ -62,8 +87,8 @@ module qstep2_guarded #(
     reg signed [TW-1:0] u;
     reg signed [TW-1:0] v;
     reg [8:0] kn;
-    reg bad, ovf, all_even;
-    integer m, i, j, p, r, rr, rot, b;
+    reg bad, ovf, all_even, nonzero;
+    integer m, i, j, p, rot, b;
 
     // Spinorzelle: q1 = 0 und Im(conj(alpha)*beta) > 0, mit alpha=amp[0], beta=amp[1].
     function automatic positive_spinor_phase(input [16*W-1:0] state);
@@ -95,16 +120,21 @@ module qstep2_guarded #(
         end
     endfunction
 
-    // Multipliziert Amplitude a mit w^rot: w*(a0,a1,a2,a3) = (-a3,a0,a1,a2).
+    // Multipliziert Amplitude a mit w^rot durch eine signierte Permutation (w^4 = -1).
     task phase(input integer a, input integer rot_in);
+        reg signed [TW-1:0] c0, c1, c2, c3;
+        reg [4*TW-1:0] rotated;
         begin
-            for (rr = 0; rr < rot_in; rr = rr + 1) begin
-                u = t[4*a+3];
-                t[4*a+3] = t[4*a+2];
-                t[4*a+2] = t[4*a+1];
-                t[4*a+1] = t[4*a];
-                t[4*a] = -u;
-            end
+            {c0, c1, c2, c3} = {t[4*a], t[4*a+1], t[4*a+2], t[4*a+3]};
+            case (rot_in)
+                1: rotated = {-c3, c0, c1, c2};
+                2: rotated = {-c2, -c3, c0, c1};
+                4: rotated = {-c0, -c1, -c2, -c3};
+                6: rotated = {c2, c3, -c0, -c1};
+                7: rotated = {c1, c2, c3, -c0};
+                default: rotated = {c0, c1, c2, c3};
+            endcase
+            {t[4*a], t[4*a+1], t[4*a+2], t[4*a+3]} = rotated;
         end
     endtask
 
@@ -131,7 +161,11 @@ module qstep2_guarded #(
             bad = 1'b0;
             ovf = 1'b0;
             b = target ? 2 : 1;
-            case (opcode)
+            if (project) begin
+                for (i = 0; i < 4; i = i + 1)
+                    if (((i & b) != 0) != project_outcome)
+                        for (j = 0; j < 4; j = j + 1) t[4*i+j] = 0;
+            end else case (opcode)
                 OP_NOP: ;
                 OP_X: for (i = 0; i < 4; i = i + 1) if ((i & b) == 0) swap_amp(i, i | b);
                 OP_CX: for (i = 0; i < 4; i = i + 1)
@@ -165,16 +199,21 @@ module qstep2_guarded #(
             // Kuerzen: sind alle Koeffizienten gerade und k >= 2, durch 2 teilen.
             all_even = 1'b1;
             for (m = 0; m < 16; m = m + 1) if (t[m][0]) all_even = 1'b0;
-            if (all_even && kn >= 2) begin
+            if (!project && all_even && kn >= 2) begin
                 for (m = 0; m < 16; m = m + 1) t[m] = t[m] >>> 1;
                 kn = kn - 9'd2;
             end
 
-            for (m = 0; m < 16; m = m + 1) if (t[m] > MAXV || t[m] < MINV) ovf = 1'b1;
+            nonzero = 1'b0;
+            for (m = 0; m < 16; m = m + 1) begin
+                if (t[m] > MAXV || t[m] < MINV) ovf = 1'b1;
+                if (t[m] != 0) nonzero = 1'b1;
+            end
             if (kn > 9'd255) ovf = 1'b1;
 
             if (bad) status <= REJECT;
-            else if (ovf || (phase_guard_en && !positive_spinor_phase(coeffs))) status <= GUARD;
+            else if (ovf || (project && !nonzero)
+                         || (phase_guard_en && !positive_spinor_phase(coeffs))) status <= GUARD;
             else begin
                 for (m = 0; m < 16; m = m + 1) coeffs[m*W +: W] <= t[m][W-1:0];
                 k <= kn[7:0];

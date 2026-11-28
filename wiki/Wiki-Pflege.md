@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**28.11.2026, Messung, Sprung und FPGA-Emulation:** Ausgewählte Messzweige, exakte Projektionskoeffizienten, Messbit, Schrittbudget für Rücksprünge und den ECP5-Netzlistenvergleich auf `QAM` ergänzt.
+
 **28.11.2026, HDL-Backend für `RUN_QTAPE`:** Direkten MMA-Aufruf des Icarus-Controllers, Ausführungsspur, Quellhashes und Wiederholung mit demselben Backend auf `QAM` ergänzt.
 
 **28.11.2026, Quantenbefehlsband:** Auf `QAM` den 64-Zellen-Controller, `RUN_QTAPE`, SQLite-Beleg und den HDL/MMA-Vergleich beschrieben.

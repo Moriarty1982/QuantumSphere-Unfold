@@ -367,7 +367,12 @@ Set `arguments.backend` to `hdl` to execute the SystemVerilog controller in
 Icarus Verilog. The default `software` executor uses exact Python arithmetic.
 A run starts in the two-qubit state `00` with 16-bit coefficients.
 The receipt records the tape head, completed steps, stop reason and exact
-final state. An enabled phase check or an arithmetic overflow can stop a command
+final state. `MEASURE` projects onto an explicitly selected outcome and
+preserves the exact, unnormalised state. `JUMP_IF` uses the last outcome
+to select the next tape cell. A null projection or jump without a published
+outcome returns `guard`. [Measurement-and-jump example](examples/coprocessor/run_qtape_measure_1.json)
+
+An enabled phase check or an arithmetic overflow can stop a command
 with `guard`. An unsupported opcode stops it with `reject`.
 The last committed state is returned in both cases.
 
