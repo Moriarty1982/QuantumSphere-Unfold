@@ -1,5 +1,17 @@
 # Forschungsstand
 
+### Companion-Runde r76: Wände und drei Kopien in den Sedenionen, ℤ₃-Regel, Zweigvorzeichen als Folge (28.11.2026, k452, H237–H245, k459)
+r76 hält die Erkundungen k452 und k459 und die Tests H237–H245 (PRs #425–#432) im Companion fest; es kommt keine neue Rechnung hinzu. **Kurz:**
+- **Turm als Wände (k452):** Jede höhere Stufe ist eine weitere Wand um alles Bisherige; Division verlangt die Verdrehung an jeder Wand. Der Turm hält bei 𝕆, sobald jede Stufe eine Feldgleichung erster Ordnung mit Quadrat = Wellengleichung haben soll (Clifford-Bedingung exakt bis 𝕆, bei 𝕊 verletzt; volle Rahmen nur für N = 1, 2, 4, 8, Adams). Gesetzt: Verdrehung an jeder Wand, Feldwert in der Stufe, Dirac-Prinzip.
+- **Drei Kopien (H237, H238):** Die drei G₂-Kopien sind auf ganz 𝕊 wellenfähig (volle 8er-Clifford-Menge mit e₈). Die Feldgleichung wählt sie nicht aus (Kreis U_θ); die Leck-Energie L = 42·sin²3θ hat genau dort die drei nicht entarteten Minima. Gemessene Phasen liegen nicht in Minima.
+- **RAID-Lesarten (H239, H240):** Die Kapazität 12/16 passt, die Paritätsstruktur „zweimal RAIDZ2“ nicht; ein Nullteiler teilt 𝕊 in einen ungeschützten Block ℍ_x ⊕ ℍ_x·e₈ und vier Spiegelpaare (trägt teilweise; H239 präzisiert).
+- **ℤ₃-Regel (H241, H242):** Produkt der Kopien k₁ + k₂ + k₃ ≡ 0 (mod 3) (symbolisch bewiesen); die alte Kernel-Definition K₃ = K₁K₂ schließt in 𝕊 genau bei Σα ≡ 0 (mod π). Dass das Generationen sind, ist nicht gezeigt.
+- **Mischung und φ (k459, H243, H244):** φ ist keine kleine ℤ₃-Brechung. Die θ₁₃-Richtungen sind rein ℤ₃-geladen; der TM1-Baum ist nicht ℤ₃-geschlossen, und die Belegung (2/3, 1/6, 1/6) folgt nicht aus H242 (nur eine Lesart von π/6).
+- **Zweigvorzeichen (H245):** folgt aus √m ≥ 0 (Im-Sektor) und N̂ reell (Re-Sektor, H173); φ > 0 folgt mit. **Entscheidung des Autors (28.11., 22:37): als Folge führen.**
+- **Register r75:** Die Zeile „Vorzeichen des Zweigterms“ gilt ab r76 als Folge statt Setzung (Grund: Modellfortschritt, kein Nachjustieren). Kein Wert, Kriterium oder Datum ändert sich; v5.6.0 bleibt der Bezug für H227. Ehrliche Grenze: N̂ reell ist selbst eine Setzung (H173).
+
+Hergeleitet, gesetzt und nachträglich sind im Rundentext getrennt (Abschnitt „derived, set, after the fact“). OP1–OP5 bleiben offen. Ergebnis: `notes/research/v4_10_0_r76_waende_kopien_zweig/`, Text in `sources/research/parts/v4100-post-release-layers.tex`.
+
 ### Zweigvorzeichen aus Gültigkeitsbedingungen statt gesetzt (28.11.2026, Test H245/k462)
 
 Nach H244 brauchen die θ₁₃-Richtungen ℤ₆ = ℤ₃ × ℤ₂ mit ℤ₂ = Gegenphase. Auf dem Spektralparameter ist dieses ℤ₂ die Spiegelung δ → π/3 − δ.
