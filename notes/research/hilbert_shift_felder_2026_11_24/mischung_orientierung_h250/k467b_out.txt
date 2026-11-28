@@ -1,0 +1,16 @@
+(* Ausgabe von k467b_gegenprobe.wl, ausgefuehrt ueber den Wolfram-Kernel (MCP-Evaluator, zwei Bloecke: A/B1 und C/D).
+   Meldungen: Symbol::undefined2 (Warnung des Evaluators zu globalen Symbolen, kein Fehler); General::messages als Folge davon.
+   Keine FindRoot-Warnung in diesem Lauf. Symbolische Reste sind exakte Nullmatrizen. *)
+A  T v_k - w^k v_k = 0: {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+A  G_anti in kanonischer Ladungsbasis, X(a): (0,1) = -(1/2) (-1)^(5/6) E^(I a), (0,2) = -(1/2) (-1)^(1/6) E^(-I a), (1,2) = 0
+A  R(t) reell, R(2Pi/3) = T: {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+A  R(t) X(a) R(t)^T - X(a - t) = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+A  X(a)^* - X(a + Pi) = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};  X(a)^T - X(a + Pi) = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+A  C(delta)^* = C(-delta): {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+B1 Fourier-Dual F Phi F^-1 auf G_anti (cos-, sin-Koeffizient):  F: {-(Sqrt[3] Cos[d]) - Sin[d], -Cos[d] + Sqrt[3] Sin[d]};  F': {Sqrt[3] Cos[d] - Sin[d], Cos[d] + Sqrt[3] Sin[d]}
+B1 Umeichung F diag(e^(i p)): {-(Cos[(p1 + p2)/2] (Sqrt[3] Cos[d + p1/2 - p2/2] + Sin[d + p1/2 - p2/2])), (-Cos[d + p1] - Cos[d - p2] + Sqrt[3] (Sin[d + p1] + Sin[d - p2]))/2}
+B1 F T F^-1 in Ladungsbasis: {{0, 0, 1}, {-1, 0, 0}, {0, -1, 0}}
+C/D Spalten: {sin2th13, sin2th12, sin2th23, m_bb(+++), m_bb(Vorzeichen), m_bb(Spinor), m_bb(Spinor nach r -> -r)} meV
+C/D a = -delta_nu, Regel iii: {0.0217962, 0.305874, 0.494461, 3.94005, 3.44379, 3.63189, 3.76736}
+C/D a = -delta_nu, Regel ii:  {0.0207731, 0.307874, 0.495168, 3.91714, 3.41775, 3.61569, 3.73521}
+C/D a = -Pi/6,     Regel iii: {0.0218693, 0.304512, 0.494429, 3.92362, 3.42759, 3.61337, 3.75323}
