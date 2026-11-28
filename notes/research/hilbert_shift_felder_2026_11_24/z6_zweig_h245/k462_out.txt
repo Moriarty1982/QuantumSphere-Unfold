@@ -1,0 +1,55 @@
+================================================================================================
+H245 (k462)  Z6 = Z3 x Z2 und das Zweigvorzeichen
+================================================================================================
+Kontrolle: k370 DSTAR = pi/12 - x: True;  Nhat(pi/6 - x) b = 0.187142, sqrt(b2) = 0.187142
+
+A (nicht blind): b^2 >= 0 im Fundamentalbereich
+  b^2 >= 0 auf [0.000000, 0.523599];  pi/6 = 0.523599;  zusammenhaengend: True
+
+B (nicht blind): alle Wurzeln r_k >= 0 im Fundamentalbereich
+  r_k >= 0 auf [0.000000, 0.261799];  pi/12 = 0.261799;  zusammenhaengend: True
+  Bei pi/12 verschwindet eine Wurzel: [2.3660254 0.        0.6339746] (leichtestes Teilchen masselos am Rand)
+
+C (nicht blind): zulaessige Zweige je Sektor (Im: Wurzeln >= 0; Re: N-hat reell)
+  phi = -0.0600: Im zulaessig [], Re zulaessig ['anderer'];  cos3d Daten Im/Re = +0.5691/-0.1790
+  phi = -0.0500: Im zulaessig [], Re zulaessig ['anderer'];  cos3d Daten Im/Re = +0.5935/-0.1494
+  phi = -0.0400: Im zulaessig [], Re zulaessig ['anderer'];  cos3d Daten Im/Re = +0.6174/-0.1197
+  phi = -0.0300: Im zulaessig [], Re zulaessig ['anderer'];  cos3d Daten Im/Re = +0.6407/-0.0899
+  phi = -0.0200: Im zulaessig [], Re zulaessig ['anderer'];  cos3d Daten Im/Re = +0.6634/-0.0600
+  phi = -0.0100: Im zulaessig [], Re zulaessig ['anderer'];  cos3d Daten Im/Re = +0.6856/-0.0300
+  phi = +0.0100: Im zulaessig ['Daten'], Re zulaessig ['Daten'];  cos3d Daten Im/Re = +0.7280/+0.0300
+  phi = +0.0200: Im zulaessig ['Daten'], Re zulaessig ['Daten'];  cos3d Daten Im/Re = +0.7482/+0.0600
+  phi = +0.0300: Im zulaessig ['Daten'], Re zulaessig ['Daten'];  cos3d Daten Im/Re = +0.7678/+0.0899
+  phi = +0.0400: Im zulaessig ['Daten'], Re zulaessig ['Daten'];  cos3d Daten Im/Re = +0.7867/+0.1197
+  phi = +0.0500: Im zulaessig ['Daten'], Re zulaessig ['Daten'];  cos3d Daten Im/Re = +0.8048/+0.1494
+  phi = +0.0600: Im zulaessig ['Daten'], Re zulaessig ['Daten'];  cos3d Daten Im/Re = +0.8223/+0.1790
+  phi = +0.0396 (x): Im zulaessig ['Daten'], Re zulaessig ['Daten'];  cos3d Daten Im/Re = +0.7859/+0.1185
+  phi > 0: genau Datenzweige in beiden Sektoren: True;  phi < 0: Im ohne zulaessigen Zweig: True
+  Nur Bericht, verworfener Im-Zweig bei phi = x: Wurzeln [ 1.95965  -0.379438  1.419788] Koide mit |r| = 0.424654 (Datenzweig 0.666667, Messwert-Lesart 2/3)
+  Nur Bericht, Re-Zweige bei phi = x: Wurzeln Daten [ 2.251764 -0.195808  0.944044]  anderer [ 2.195808 -0.251764  1.055956] ; b^2 Daten +0.035022, anderer -0.033456
+
+Z2 = Spiegelung delta -> pi/3 - delta (= delta + pi/3 bis auf Klasse):
+  d = 0.1000: cos3d = +0.955336, gespiegelt -0.955336;  fund(d + pi/3) = 0.947198, pi/3 - d = 0.947198
+  d = 0.2000: cos3d = +0.825336, gespiegelt -0.825336;  fund(d + pi/3) = 0.847198, pi/3 - d = 0.847198
+  d = 0.2618: cos3d = +0.707107, gespiegelt -0.707107;  fund(d + pi/3) = 0.785398, pi/3 - d = 0.785398
+  d = 0.5236: cos3d = +0.000000, gespiegelt +0.000000;  fund(d + pi/3) = 0.523599, pi/3 - d = 0.523599
+  Wurzeln unter d -> d + pi/3: r -> 2 - r (umsortiert): True  => Positivitaet ist nicht spiegelinvariant, sie bricht das Z2
+
+D (nicht blind): J = Sektortausch (d, phi) -> (-d, pi/4 - phi)
+  phi = 0.0100: J(Im Daten) = Re Daten bei pi/4 - phi: True; J(Im anderer) = Re anderer: True
+  phi = 0.0300: J(Im Daten) = Re Daten bei pi/4 - phi: True; J(Im anderer) = Re anderer: True
+  phi = 0.0396: J(Im Daten) = Re Daten bei pi/4 - phi: True; J(Im anderer) = Re anderer: True
+  phi = 0.0600: J(Im Daten) = Re Daten bei pi/4 - phi: True; J(Im anderer) = Re anderer: True
+  J bildet Zweig auf gleichnamigen Zweig ab und laesst cos3d invariant: True  => J traegt das Vorzeichen weiter, legt es nicht fest
+
+E (blind): Zufallskontrolle ueber 128 Bedingungsregeln
+  Regeln: 128;  waehlen Datenzweige und schliessen phi < 0 aus: 1;  Anteil 0.0078
+    Im-Muster (1, 1, 1), Re-Muster (-1, 1, 1), N-hat reell: True
+  Regel H245 (Im (+,+,+), Re (-,+,+) + reell) darunter: True
+
+F (nicht blind, H244): Belegungen unter Z2
+  (1,0,1) in Phase = v0: [0.666667 0.166667 0.166667]
+  (1,0,-1) gegenphasig: [0.  0.5 0.5]
+
+================================================================================================
+A: [0, pi/6] True;  B: [0, pi/12] True;  C phi>0: True;  C phi<0 ausgeschlossen: True;  D: True;  E Anteil 0.0078

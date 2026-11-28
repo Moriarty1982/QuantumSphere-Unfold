@@ -1,5 +1,21 @@
 # Forschungsstand
 
+### Zweigvorzeichen aus Gültigkeitsbedingungen statt gesetzt (28.11.2026, Test H245/k462)
+
+Nach H244 brauchen die θ₁₃-Richtungen ℤ₆ = ℤ₃ × ℤ₂ mit ℤ₂ = Gegenphase. Auf dem Spektralparameter ist dieses ℤ₂ die Spiegelung δ → π/3 − δ.
+Sie dreht cos 3δ um, also genau das Zweigvorzeichen, das bisher gesetzt war (H222, q < 0). **Trägt** (A–D nicht blind, Zufallskontrolle blind).
+- Zwei Gültigkeitsbedingungen brechen das ℤ₂ und wählen in beiden Lepton-Sektoren den Datenzweig:
+  - **Im-Sektor:** Alle Wurzeln der geladenen Leptonen sind ≥ 0, das gilt genau für δ ≤ π/12. Das ist die Lesart √m ≥ 0 der gemessenen Koide-Beziehung;
+    der andere Zweig gäbe Koide 0,42.
+  - **Re-Sektor:** N̂ ist reell (H173), das gilt genau für δ_ν ≤ π/6.
+- Zusätzlich folgt φ > 0, also gleich gerichtete Versätze; das ließ H222 offen.
+- Von 128 Bedingungsregeln leistet das nur diese eine.
+- Beide Bäume (π/12, π/6) liegen am Rand ihres Bereichs, und φ führt hinein.
+- J (Sektortausch) ist nicht dieses ℤ₂: Es überträgt das Vorzeichen, legt es aber nicht fest.
+- Es entsteht keine neue Setzung. Ob das Vorzeichen damit als hergeleitet gilt, entscheidet der Autor. φ und OP4 bleiben offen.
+
+Notiz: `notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245/`.
+
 ### Folgt die Ladungsbelegung des TM1-Baums aus der Kopien-Regel? Nein, nur eine Lesart von π/6 (28.11.2026, Test H244/k461)
 
 Nach H243 hatten Baum N̂(π/6) und feste Spalte v₀ dieselbe ℤ₃-Belegung (2/3, 1/6, 1/6). **Trägt teilweise.**
