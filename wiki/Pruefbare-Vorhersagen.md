@@ -3,7 +3,7 @@
 **Stand:** 28.11.2026. Diese Seite ordnet die offenen, festgeschriebenen Vorhersagen nach den Experimenten, die sie prüfen. Die verbindlichen Kriterien
 stehen in den Vorab-Notizen und auf [Vorhersagen und Tests](Vorhersagen-und-Tests). Die Empfindlichkeiten der Experimente sind **Richtwerte aus der
 Literatur** (Planungsangaben der Kollaborationen), im Repo nicht nachgerechnet. Ehrlicher Status: OP1 bis OP5 bleiben offen. φ = 0,0396 ist eine gemessene
-Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔, Brannen-Form H99, Zweigvorzeichen und andere).
+Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔, Brannen-Form H99 und andere). Das Zweigvorzeichen gilt seit Runde r76 als Folge von √m ≥ 0 und N̂ reell (Autor, 28.11.2026, 22:37) und nicht mehr als eigene Setzung; kein vorhergesagter Wert ändert sich.
 
 **Verbindliches Register:** Companion-Runde v4.10.0-r75 (Stand 28.11.2026, gilt für Version v5.6.0, veröffentlicht 28.11.2026, DOI 10.5281/zenodo.24632437) mit der Einstufung jeder Abhängigkeit. Regel des Autors: Jede öffentliche Version hält ihre Vorhersagen datiert fest; Korrekturen nur in einer neuen Version mit Begründung, nie Nachjustieren nach einer Messung; als Test zählt die vor der Messung festgeschriebene Version.
 
