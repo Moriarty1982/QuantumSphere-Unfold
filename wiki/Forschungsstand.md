@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### θ₁₂-Vorzeichen aus der Chiralität der Feldgleichung (29.11.2026, Test H251/k468)
+**Urteil: trägt teilweise** (wie vorab erwartet; Vorab 189b11b, Schlusskette teils nicht blind). Python und Wolfram stimmen exakt überein.
+- **Exakt:** Unter der Linksmultiplikation L(e₈), mit der die Feldgleichung D = ∂₀ + Σ L(eᵢ)∂ᵢ gebaut ist, trägt der Kern des Feldes die Phase −3δ,
+  der Richtungsteil +δ. Unter R(e₈) wäre es +3δ : +δ.
+- **Folge:** Verlangt man, dass das Fourier-Dual der beiden ℤ₃ dieselbe eichinvariante Kernphase trägt (gesetzt), ist die Orientierung festgelegt:
+  a = −δ + c, das Vorzeichen der Daten. Mit R(e₈) käme das falsche Vorzeichen (θ₁₂ +4,7σ).
+- **Robust und verträglich:** 600 von 600 zufälligen Startwerten geben dasselbe; der chirale Term E_i = L_iL_{8+i} wirkt wie −L(e₈) und wählt dasselbe.
+- **Offen:** Anker −27,7° oder −30° (Daten trennen nicht) und Majorana-Lesart (m_ββ 3,44 oder 3,94 meV). Warum D links- statt rechtshändig ist, bleibt
+  gesetzt; die Händigkeit ist jetzt aber an eine Messgröße gekoppelt.
+
 ### θ₁₂-Vorzeichen aus einer Orientierungsabbildung: nicht festgelegt (28.11.2026, Test H250/k467)
 **Urteil: widerlegt** (Vorab cc9c6e0, erwartet war „trägt teilweise“). Keine kanonische Abbildung zwischen dem Halbwinkel des Feldes und der θ₁₂-Ebene
 G_anti legt das Vorzeichen der θ₁₂-Richtung fest. Python und Wolfram stimmen überein.
