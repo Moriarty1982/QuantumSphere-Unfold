@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**28.11.2026, Test H245 (ℤ₆ und Zweigvorzeichen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
+
 **28.11.2026, Test H244 (Belegung aus der Kopien-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
 
 **28.11.2026, Test H243 (ℤ₃-Ladung an der Mischung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
