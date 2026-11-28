@@ -1,5 +1,11 @@
 # Forschungsstand
 
+### Stärke-Regel der θ₁₂-Störung: nicht aus H207, ersetzt durch „θ₁₃ fest“ (29.11.2026, Test H252/k469)
+**Urteil: trägt teilweise (grob)** (Vorab 3d3377d; eine Annahme der Vorab-Notiz war falsch und ist offen korrigiert). Python und Wolfram stimmen überein.
+- Die nachträgliche Regel κ = tan x / cos a folgt nicht aus H207: Die Richtung e₂ trägt linear 17 % des K₂-Beitrags zu θ₁₃, quadratisch mehr.
+- Sie nähert die Regel „θ₁₃ bleibt beim H207-Wert“ auf 2,5 % an. Diese Regel (gesetzt, nicht nachträglich) ersetzt sie.
+- Damit bei a = −30°: θ₁₃ −1,50σ (H207), θ₁₂ +0,21σ, θ₂₃ +1,45σ, δ_CP ≈ 101°; bei a = −27,7°: θ₁₂ +0,40σ, δ_CP ≈ 100°.
+
 ### Bilanz der Setzungen im Lepton-, Mischungs- und Feldgleichungsbild (29.11.2026, nach H251)
 Gemessen sind drei Zahlen: φ, μ_e, μ_ν. Hergeleitet sind Zweigvorzeichen (H245), Spinor und ℤ₆ (H247), TM1, v₀, K₂ und die θ₁₃-Stärke (H173, H205–H207,
 H249). Das θ₁₂-Vorzeichen ist seit H251 kein Datenbit mehr, hängt aber an einer neuen Setzung (Kernphasen-Bedingung). Getauscht wurden: Autor-Vorzeichen →

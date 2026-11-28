@@ -70,6 +70,9 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Test H252/k469, 29.11.2026 (trägt teilweise, grob):** Die nachträgliche Stärke-Regel κ = tan x / cos a folgt nicht aus H207 (e₂ trägt zu θ₁₃ bei); sie
+wird durch die gesetzte Regel „θ₁₃ bleibt beim H207-Wert“ ersetzt. Bei a = −30°: θ₁₂ +0,21σ, θ₂₃ +1,45σ, δ_CP ≈ 101°. OP4 bleibt offen.
+
 **Test H247/k464, 28.11.2026 (trägt teilweise):** Die Feldgleichungen erster Ordnung des Kopien-Kreises sind eine Gleichung in einem mitgedrehten
 Spinorfeld (S(2π) = −1, Erzeuger −½L(e₈) − R(e₈)); der Kopien-Schritt erzeugt ℤ₆. Kern und Richtungen laufen mit Ladung 3 : 1, daher gehört zur
 Brannen-Phase δ die Kernphase 3δ. Die starre Familie hat K = ⅔ genau am Baum π/12. Der Versatz φ wird dadurch nicht festgelegt (kein Treffer unter
