@@ -1,0 +1,33 @@
+==============================================================================================================
+H252 (k469)  Staerke-Regel kappa = tan x / cos a
+==============================================================================================================
+
+Teil A (blind): theta13-Antwort erster Ordnung
+  Abweichung von der Vorab-Annahme: ohne Stoerung ist sin2th13 = 0.014263 != 0 (TM1-Baum mit Versatz x, b ~ sqrt x, H249 N2).
+  Die Vorab-Groesse 'U_e3 = O(eps)' ist damit falsch angesetzt; gemessen wird stattdessen die erste Ordnung der Aenderung:
+  s13(eps D) = s0 + g(D) eps + h(D) eps^2 + ..., g aus zentraler Differenz bei eps = +-1e-3, h aus +-1e-2.
+  K2: g = +0.117719, h = +0.2486;  e2: g = +0.020322, h = +0.6163
+  A1 |g(e2)/g(K2)| = 0.1726  (Schwelle 0,05);  A2 Kreuzterm (Mischrichtung): g((K2+e2)/sqrt2) = +0.097610 vs (gK+gE)/sqrt2 = +0.097610 (linear additiv)
+  Basisrichtung K+  : g = +0.011733, h = +0.2054, g/g(K2) = +0.0997
+  Basisrichtung K-1 : g = -0.016593, h = +0.4109, g/g(K2) = -0.1410
+  Basisrichtung K-2 : g = +0.117719, h = +0.2486, g/g(K2) = +1.0000
+  Zufallskontrolle (200 Richtungen in G senkrecht zu K2): |g/g(K2)| Median 0.586, 5%-Quantil 0.0497, Minimum 0.0039;  Anteil <= e2-Wert: 0.155
+  Bei kappa = 0,056 entlang e2 allein: s13 = 0.01734 (Aenderung +0.00307); entlang K2: +0.00738
+
+Teil B (blind): kappa*(a) mit sin2th13 = H207-Wert
+  H207 (a = 0, kappa = tan x |K-2|): sin2th13 = 0.021642
+  a = -30                 : kappa* = 0.063074, kappa_iii = 0.064663, kappa_ii = 0.056000;  kappa*/kappa_iii - 1 = -2.457 %
+     K2-Anteil von kappa* = 0.038625 (tan x = 0.039598); e2-Anteil = -0.022300 (tan x tan a = -0.022862)
+  a = -27,73 (-delta_nu)  : kappa* = 0.062191, kappa_iii = 0.063268, kappa_ii = 0.056000;  kappa*/kappa_iii - 1 = -1.702 %
+     K2-Anteil von kappa* = 0.038924 (tan x = 0.039598); e2-Anteil = -0.020464 (tan x tan a = -0.020818)
+
+Teil C (blind in den Zahlen): Regel (iv) kappa = kappa*(a)
+  a = -30                  Regel iv : th13 0.02164 (-1.50s), th12 0.30497 (+0.21s), th23 0.49458 (+1.45s), dCP +100.94, J +0.03253, m_bb 3.919/3.422 meV, rho 0.99933
+  a = -30                  Regel iii: th13 0.02187 (-1.09s), th12 0.30451 (+0.14s), th23 0.49443 (+1.44s), dCP +101.16, J +0.03265, m_bb 3.924/3.428 meV, rho 0.99930
+  a = -27,73 (-delta_nu)   Regel iv : th13 0.02164 (-1.50s), th12 0.30617 (+0.40s), th23 0.49457 (+1.45s), dCP +100.12, J +0.03265, m_bb 3.937/3.440 meV, rho 0.99935
+  a = -27,73 (-delta_nu)   Regel iii: th13 0.02180 (-1.22s), th12 0.30587 (+0.36s), th23 0.49446 (+1.44s), dCP +100.26, J +0.03274, m_bb 3.940/3.444 meV, rho 0.99933
+
+Urteil nach Vorab:
+  |g(e2)/g(K2)| = 0.1726 (Schwelle 0,05), max |kappa*/kappa_iii - 1| = 2.457 % (Schwellen 1 %, 3 %)  ->  traegt teilweise (grob)
+
+Ende k469.
