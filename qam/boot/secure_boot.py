@@ -1,6 +1,6 @@
 """Secure boot for the QAM project chains: a sealed kernel of set premises and a start check.
 
-1. **Kernel.** The current kernel (``kernel_v2.json``; ``kernel_v1.json`` stays sealed as history) lists every premise the project chains may rest on: postulates (J, r67.P),
+1. **Kernel.** The current kernel (``kernel_v3.json``; ``kernel_v1.json`` and ``kernel_v2.json`` stay sealed as history) lists every premise the project chains may rest on: postulates (J, r67.P),
    settings (field value in the level, Dirac principle, N-hat real, ...), identifications, readings, fitted choices,
    placeholders, conventions, cited theorems, and the measured inputs.  Each kernel's SHA-256 is sealed in ``SEALS``;
    any edit of a kernel fails the boot until a new kernel version is sealed.  Overtaken entries carry ``only_for``
@@ -12,15 +12,17 @@
      each declared set premise must map to at least one kernel entry;
    - the set premises that the statement store registers (frame profiles, PR #436): each postulate object must be a
      kernel entry;
-   Figure entries (PR #438) are not on main yet; they join the boot list once they declare set premises.
+   - from kernel v3 on, every catalogue figure of the graphics module (PR #438): its source files must exist (their
+     hashes are recorded) and each assumption must map to a kernel entry; a line that says it "is display only"
+     describes the drawing and is no premise;
    Anything that does not lead back to the kernel is rejected and the boot fails.
-3. **Report.** For every statement (register entry, recipe, store postulate) the report lists the kernel entries it
-   rests on, grouped by class (``boot_report_v2.md``, and ``boot_report_v1.md`` for the old kernel, are generated and kept in sync by the tests).
+3. **Report.** For every statement (register entry, recipe, store postulate, figure) the report lists the kernel entries it
+   rests on, grouped by class (``boot_report_v3.md``, and the reports of the older kernels, are generated and kept in sync by the tests).
 
 Passing the boot proves bookkeeping only: what rests on the kernel is as good as the kernel, and the kernel is set.
 
     python -m qam.boot.secure_boot              # run the start check, exit 1 on rejection
-    python -m qam.boot.secure_boot --report     # rewrite boot_report_v2.md
+    python -m qam.boot.secure_boot --report     # rewrite boot_report_v3.md
     python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel
 """
 
@@ -36,11 +38,15 @@ ROOT = HERE.parents[1]
 # Append-only: a new kernel gets a new file and a new seal; older kernels and their seals are never changed.
 SEALS = {
     "kernel-v1": "116e48bb286237b7939758722d1e7651f7356c4c27964b20e19cbd2c461bcd65",
+    "kernel-v3": "2fb116b64d775e057b39b61c7e1eeed4e12e37b7cb7c928e26e2517dbdc0fe33",
     "kernel-v2": "5de99618cbb8409f15ac4cf138203831ce13fb289b4a060cd3bbcac8af1f0ae0",
 }
-KERNEL_FILES = {"kernel-v1": HERE / "kernel_v1.json", "kernel-v2": HERE / "kernel_v2.json"}
-REPORT_FILES = {"kernel-v1": HERE / "boot_report_v1.md", "kernel-v2": HERE / "boot_report_v2.md"}
-CURRENT = "kernel-v2"
+KERNEL_FILES = {"kernel-v1": HERE / "kernel_v1.json", "kernel-v2": HERE / "kernel_v2.json",
+                "kernel-v3": HERE / "kernel_v3.json"}
+REPORT_FILES = {"kernel-v1": HERE / "boot_report_v1.md", "kernel-v2": HERE / "boot_report_v2.md",
+                "kernel-v3": HERE / "boot_report_v3.md"}
+CURRENT = "kernel-v3"
+DISPLAY_ONLY = "is display only"  # a figure assumption that only describes the drawing is no premise
 KERNEL_FILE = KERNEL_FILES[CURRENT]
 REPORT_FILE = REPORT_FILES[CURRENT]
 KERNEL_HASH = SEALS[CURRENT]
@@ -192,12 +198,32 @@ def check_store(boot):
                                     "kernel": [store_ids[object_id]], "measured": []})
 
 
+def check_figures(boot):
+    """Every catalogue figure (qam.tools.plot_figures, PR #438): sources present and hashed, each assumption on the kernel."""
+    from qam.tools import plot_figures
+
+    for figure_id, spec in plot_figures.FIGURES.items():
+        where = f"figure {figure_id}"
+        hashes = {}
+        for path in dict.fromkeys(spec["sources"] + plot_figures.COMMON):
+            source = ROOT / path
+            if not source.exists():
+                boot.reject(where, f"figure source {path} is missing")
+                continue
+            hashes[path] = hashlib.sha256(source.read_bytes()).hexdigest()
+        boot.checked[where] = hashes
+        premises = [text for text in spec["assumptions"] if DISPLAY_ONLY not in text.lower()]
+        boot.rests_on(where, "figure", premises)
+
+
 def boot(kernel=None):
     state = Boot(kernel or load_kernel())
     check_seal(state)
     check_registers(state)
     check_recipes(state)
     check_store(state)
+    if "figures" in state.kernel.get("covers", []):
+        check_figures(state)
     used = {kid for item in state.statements for kid in item["kernel"]}
     unused = [entry["id"] for entry in state.kernel["set"] if entry["id"] not in used]
     return {"format": "qsc-boot-report/1", "kernel": state.kernel["version"],
