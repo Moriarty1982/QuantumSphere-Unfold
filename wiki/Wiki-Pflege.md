@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**28.11.2026, HDL-Backend für `RUN_QTAPE`:** Direkten MMA-Aufruf des Icarus-Controllers, Ausführungsspur, Quellhashes und Wiederholung mit demselben Backend auf `QAM` ergänzt.
+
 **28.11.2026, Quantenbefehlsband:** Auf `QAM` den 64-Zellen-Controller, `RUN_QTAPE`, SQLite-Beleg und den HDL/MMA-Vergleich beschrieben.
 
 **28.11.2026, QAM-Werkzeuge und Phasen-Guard:** Auf `QAM` die Rollen von LaTeX, Lean, MML/MMA, Qiskit, Wolfram und dem Coprozessor beschrieben. Den lokalen HDL-Status und die geplante Anbindung von Quantenbändern eingeordnet.

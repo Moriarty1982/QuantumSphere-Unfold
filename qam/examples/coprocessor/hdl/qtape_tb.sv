@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 // +stim=FILE reads B length budget, G encoded_word per cell, then E to run.
+// +trace also prints the initial state and each committed step.
 module qtape_tb;
     reg clk = 0, rst = 1, write_en = 0, start = 0;
     reg [5:0] write_addr = 0, write_data = 0;
@@ -18,10 +19,30 @@ module qtape_tb;
 
     always #5 clk = ~clk;
 
-    integer fd, parsed, input_length, input_budget, word, loaded, cases, cycle, coeff;
+    integer fd, parsed, input_length, input_budget, word, loaded, cases, cycle;
     reg in_case;
+    reg trace_enabled;
+    reg [6:0] last_steps;
     reg [8*8-1:0] command;
     reg [8*512-1:0] path;
+
+    task print_state;
+        integer coeff;
+        begin
+            $write(" head %0d steps %0d k %0d c", head, steps, k);
+            for (coeff = 0; coeff < 16; coeff = coeff + 1)
+                $write(" %0d", $signed(coeffs[coeff*16 +: 16]));
+            $write("\n");
+        end
+    endtask
+
+    task print_trace;
+        begin
+            $write("trace %0d", cases);
+            print_state();
+        end
+    endtask
+
     initial begin
         if (!$value$plusargs("stim=%s", path))
             $fatal(1, "Missing +stim");
@@ -30,6 +51,7 @@ module qtape_tb;
             $fatal(1, "Cannot open stimulus");
         cases = 0;
         in_case = 0;
+        trace_enabled = $test$plusargs("trace");
         @(negedge clk) rst = 0;
         parsed = $fscanf(fd, "%s", command);
         while (parsed == 1) begin
@@ -60,14 +82,20 @@ module qtape_tb;
                         $fatal(1, "Incomplete stimulus tape");
                     start = 1;
                     @(negedge clk) start = 0;
-                    for (cycle = 0; !done && cycle < 132; cycle = cycle + 1)
+                    last_steps = steps;
+                    if (trace_enabled)
+                        print_trace();
+                    for (cycle = 0; !done && cycle < 132; cycle = cycle + 1) begin
                         @(negedge clk);
+                        if (trace_enabled && steps != last_steps) begin
+                            print_trace();
+                            last_steps = steps;
+                        end
+                    end
                     if (!done || busy)
                         $fatal(1, "Tape did not stop");
-                    $write("case %0d stop %0d head %0d steps %0d k %0d c", cases, stop, head, steps, k);
-                    for (coeff = 0; coeff < 16; coeff = coeff + 1)
-                        $write(" %0d", $signed(coeffs[coeff*16 +: 16]));
-                    $write("\n");
+                    $write("case %0d stop %0d", cases, stop);
+                    print_state();
                     cases = cases + 1;
                     in_case = 0;
                 end
@@ -78,6 +106,6 @@ module qtape_tb;
         if (in_case)
             $fatal(1, "Missing end of stimulus case");
         $fclose(fd);
-        $finish;
+        $finish(0);
     end
 endmodule

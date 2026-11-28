@@ -893,9 +893,14 @@ def quantum_tape_mml(db, interface, request, *, trace=None):
 
     args = request.get("arguments")
     guards = ()
+    backend = None
     argument_errors = []
     try:
-        tensor._keys(args, {"program", "max_steps", "trace"})
+        tensor._keys(args, {"program", "max_steps", "trace"}, {"backend"})
+        selected_backend = args.get("backend", "software")
+        if selected_backend not in ("software", "hdl"):
+            raise tensor.InputError("RUN_QTAPE backend must be software or hdl")
+        backend = selected_backend
         program = tensor._object(interface.context["qam"], args["program"])
         if program["kind"] != "operator":
             raise tensor.InputError("RUN_QTAPE requires a QAM operator")
@@ -907,12 +912,24 @@ def quantum_tape_mml(db, interface, request, *, trace=None):
     attach_premises(db, receipt, roots, trace)
     receipt["quantum_tape_solver_hash"] = tensor.digest_bytes(Path(quantum_tape.__file__).read_bytes())
     receipt["adapter_hash"] = tensor.digest_bytes(Path(__file__).read_bytes())
+    if backend is not None:
+        receipt["backend"] = backend
     if argument_errors:
         receipt["errors"].extend(argument_errors)
         receipt["mma_status"] = "reject"
     if receipt["mma_status"] == "continue":
         try:
-            result = quantum_tape.run(program["payload"], args)
+            if backend == "hdl":
+                from qam.tools import quantum_tape_hdl
+
+                quantum_tape.validate(program["payload"], args)
+                source_hashes = quantum_tape_hdl.source_hashes()
+                result = quantum_tape_hdl.run(program["payload"], args)
+                if quantum_tape_hdl.source_hashes() != source_hashes:
+                    raise quantum_tape_hdl.ExecutionError("HDL sources changed during RUN_QTAPE")
+                receipt["hdl_source_hashes"] = source_hashes
+            else:
+                result = quantum_tape.run(program["payload"], args)
         except tensor.InputError as error:
             receipt["mma_status"] = "reject"
             receipt["errors"].append(str(error))
@@ -1278,8 +1295,11 @@ def receipt_summary(receipt, instruction, request):
     }
     if instruction == "RUN_TAPE" and receipt["mma_status"] == "continue":
         summary.update({key: receipt["result"][key] for key in ("mode", "steps", "stop", "final")})
-    if instruction == "RUN_QTAPE" and receipt["result"]:
-        summary.update({key: receipt["result"][key] for key in ("steps", "stop", "head", "final")})
+    if instruction == "RUN_QTAPE":
+        if "backend" in receipt:
+            summary["backend"] = receipt["backend"]
+        if receipt["result"]:
+            summary.update({key: receipt["result"][key] for key in ("steps", "stop", "head", "final")})
     if "failed_pair_indices" in receipt["result"]:
         for key in ("failed_pair_indices", "first_six_pairs_preserved", "seventh_pair_yes_preserved"):
             if key in receipt["result"]:
@@ -1508,7 +1528,7 @@ def main():
                 if args.tex_output:
                     output.parent.mkdir(parents=True, exist_ok=True)
                     output.write_text(readout_tex(receipt, request["instruction"]), encoding="utf-8")
-            except (ValueError, TypeError, KeyError, OSError) as error:
+            except (ValueError, TypeError, KeyError, OSError, RuntimeError) as error:
                 parser.exit(2, f"Framework input/report error: {error}\n")
             if args.summary:
                 instruction = request.get("instruction") if isinstance(request, dict) else None
@@ -1566,7 +1586,10 @@ def main():
                 elif instruction == "RUN_TAPE":
                     current = tape_mml(db, interface, request, trace=receipt.get("premise_trace"))
                 elif instruction == "RUN_QTAPE":
-                    current = quantum_tape_mml(db, interface, request, trace=receipt.get("premise_trace"))
+                    try:
+                        current = quantum_tape_mml(db, interface, request, trace=receipt.get("premise_trace"))
+                    except (OSError, RuntimeError) as error:
+                        parser.exit(2, f"RUN_QTAPE replay failed: {error}\n")
                 else:
                     current = interface.execute(request)
                 response["replay"] = {

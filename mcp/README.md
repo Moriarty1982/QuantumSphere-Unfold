@@ -73,6 +73,10 @@ summary supports `replay=true` and adds the result and receipt comparisons,
 the new hash and changed field names. Request the trace separately.
 Use `run_qam_mml(context, request, summary=true)` for the same concise
 diagnostics on execution. SQLite stores the full receipt in either mode.
+For `RUN_QTAPE`, set `arguments.backend` to `hdl` to run the bounded
+SystemVerilog tape controller through Icarus. The receipt records the
+selected backend and the source hashes for an HDL execution. Replay uses
+the same backend. [Example request](../qam/examples/coprocessor/run_qtape_hdl.json)
 For route searches, the summary also reports the number of candidates and
 the distinct open guards across them. It also lists the operations and guards
 for the candidates with the fewest open guards, including ties.

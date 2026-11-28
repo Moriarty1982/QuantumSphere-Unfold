@@ -5,15 +5,12 @@ from contextlib import closing
 import json
 from pathlib import Path
 import random
-import subprocess
 from tempfile import TemporaryDirectory
 
-from qam.tools import readout_db
+from qam.tools import quantum_tape_hdl, readout_db
 
 
 ROOT = Path(__file__).resolve().parent
-HDL = ROOT / "hdl"
-STOPS = ("running", "halted", "boundary", "step_limit", "guard", "reject")
 MMA_STOPS = {"guard": "guard", "reject": "reject"}
 
 
@@ -45,53 +42,27 @@ def examples(context):
     return cases
 
 
-def write_stimulus(path, cases):
-    lines = []
-    for tape, budget in cases:
-        lines.append(f"B {len(tape)} {budget}")
-        for c in tape:
-            word = c["opcode"] | c["target"] << 4 | c["phase_guard"] << 5
-            lines.append(f"G {word}")
-        lines.append("E")
-    path.write_text("\n".join(lines) + "\n", encoding="ascii")
-
-
-def run_iverilog(stimulus, executable):
-    subprocess.run(
-        ["iverilog", "-g2012", "-s", "qtape_tb", "-o", str(executable),
-         *(str(HDL / filename) for filename in ("qstep2.sv", "qtape_core.sv", "qtape_tb.sv"))],
-        check=True,
-    )
-    return subprocess.check_output(["vvp", "-n", str(executable), f"+stim={stimulus}"], text=True)
-
-
-def compare(output, cases, context, check_qiskit=False):
+def compare(output, cases, context, check_qiskit=False, *, trace=None):
     if check_qiskit:
         from qam.examples.coprocessor.check import decode, qiskit_state
 
-    rows = [line.split() for line in output.splitlines() if line.startswith("case ")]
-    if len(rows) != len(cases):
-        raise AssertionError(f"Expected {len(cases)} HDL cases, got {len(rows)}")
-    counts = {stop: 0 for stop in STOPS[1:]}
+    if trace is None:
+        trace = any(row.startswith("trace ") for row in output.splitlines())
+    results = quantum_tape_hdl.parse_output(output, len(cases), trace=trace)
+    counts = {stop: 0 for stop in quantum_tape_hdl.STOPS[1:]}
     max_error = 0.0
     with closing(readout_db.connect(":memory:")) as db:
-        for index, (row, (tape, budget)) in enumerate(zip(rows, cases, strict=True)):
-            if int(row[1]) != index:
-                raise AssertionError(f"Unexpected HDL case number in row {row}")
+        for index, (observed, (tape, budget)) in enumerate(zip(results, cases, strict=True)):
             context["qam"]["objects"]["comparison"] = {
                 "kind": "operator", "payload": {"cells": tape}, "indices": {},
                 "guards": [], "source": "RUN_QTAPE HDL comparison",
             }
             request = {
                 "id": f"comparison_{index}", "instruction": "RUN_QTAPE", "guards": [],
-                "arguments": {"program": "comparison", "max_steps": budget, "trace": False},
+                "arguments": {"program": "comparison", "max_steps": budget, "trace": trace},
             }
             receipt = readout_db.execute_mml(db, context, request)
-            stop = STOPS[int(row[3])]
-            observed = {
-                "stop": stop, "head": int(row[5]), "steps": int(row[7]),
-                "final": {"k": int(row[9]), "coefficients": list(map(int, row[11:]))},
-            }
+            stop = observed["stop"]
             if receipt["result"] != observed or receipt["mma_status"] != MMA_STOPS.get(stop, "continue"):
                 raise AssertionError(f"Case {index}: HDL {observed}, MMA {receipt}")
             counts[stop] += 1
@@ -102,7 +73,9 @@ def compare(output, cases, context, check_qiskit=False):
                 if error > 1e-12:
                     raise AssertionError(f"Case {index}: Qiskit state error {error:.3e}")
                 max_error = max(max_error, error)
-    print(f"HDL and MMA matched exactly in {len(rows)} cases: {counts}")
+    print(f"HDL and MMA matched exactly in {len(results)} cases: {counts}")
+    if trace:
+        print(f"Compared {sum(len(result['trace']) for result in results)} initial and committed states.")
     if check_qiskit:
         print(f"Maximum decoded HDL / Qiskit state difference: {max_error:.3e}")
 
@@ -117,15 +90,15 @@ def main():
     context = json.loads((ROOT / "mma_context.json").read_text(encoding="utf-8"))
     cases = examples(context)
     if args.write_stimulus:
-        write_stimulus(args.write_stimulus, cases)
+        quantum_tape_hdl.write_stimulus(args.write_stimulus, cases)
     elif args.hdl_output:
         compare(args.hdl_output.read_text(encoding="utf-8"), cases, context, args.qiskit)
     else:
         with TemporaryDirectory() as directory:
             stimulus = Path(directory) / "stimulus.txt"
-            write_stimulus(stimulus, cases)
-            output = run_iverilog(stimulus, Path(directory) / "qtape.vvp")
-            compare(output, cases, context, args.qiskit)
+            quantum_tape_hdl.write_stimulus(stimulus, cases)
+            output = quantum_tape_hdl.simulate(stimulus, trace=True)
+            compare(output, cases, context, args.qiskit, trace=True)
 
 
 if __name__ == "__main__":

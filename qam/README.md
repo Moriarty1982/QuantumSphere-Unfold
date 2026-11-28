@@ -363,6 +363,8 @@ the Companion's spinor transport remains open.
 
 The local MMA adapter accepts `RUN_QTAPE`. The request names a QAM operator
 carrying up to 64 instructions and supplies `max_steps` and `trace`.
+Set `arguments.backend` to `hdl` to execute the SystemVerilog controller in
+Icarus Verilog. The default `software` executor uses exact Python arithmetic.
 A run starts in the two-qubit state `00` with 16-bit coefficients.
 The receipt records the tape head, completed steps, stop reason and exact
 final state. An enabled phase check or an arithmetic overflow can stop a command
@@ -371,14 +373,18 @@ The last committed state is returned in both cases.
 
 ```sh
 python -m qam.tools.readout_db mma qam/examples/coprocessor/mma_context.json qam/examples/coprocessor/run_qtape_negative_phase.json --summary
+python -m qam.tools.readout_db mma qam/examples/coprocessor/mma_context.json qam/examples/coprocessor/run_qtape_hdl.json --summary
 python -m qam.tools.readout_db receipts --instruction RUN_QTAPE
 python -m qam.tools.readout_db receipt RECEIPT_HASH --replay --summary
 ```
 
-The first example command stores a `guard` receipt and exits with code 1.
-The receipt identifies the software executor. The autonomous HDL controller
-runs equivalent tape words in a separate simulation, with a comparison test
-against MMA. [Tape format and test](examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
+Both example requests stop at the phase guard and exit with code 1.
+The summary identifies the requested backend. A full HDL receipt records
+the source hashes of the HDL execution path. With `trace: true`, its
+initial and committed states come from the simulator. Replay uses the
+stored backend. Missing or failed simulator tools cause an execution error
+with code 2. Receipt storage requires a completed execution or a QAM
+decision. [Tape format and test](examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
 ### Bounded readout recipes
 

@@ -71,13 +71,25 @@ Am Bandende hält er mit `boundary`. Eine erreichte `HALT`-Zelle hält mit
 greift dann das Budget mit `step_limit`. Eine gesperrte oder ungültige
 Gatterzelle hält mit `guard` bzw. `reject` und bleibt unter dem Kopf.
 
-Der lokale MMA-Executor nimmt dasselbe Programm als QAM-Operator mit
+Der lokale MMA-Adapter nimmt dasselbe Programm als QAM-Operator mit
 `payload.cells` an. Jede Zelle deklariert `opcode`, `target` und den
 booleschen Schalter `phase_guard`. Der MML-Auftrag `RUN_QTAPE` gibt
 `program`, `max_steps` und `trace` vor. MMA prüft die Kontext-Guards
-und speichert sein Ergebnis mit SHA-512-Kennung in SQLite. Die HDL-Simulation
-läuft als separate Gegenprobe. [Positives Beispiel](run_qtape_positive_phase.json) ·
-[Guard-Beispiel](run_qtape_negative_phase.json) · [QAM-Kontext](mma_context.json)
+und speichert sein Ergebnis mit SHA-512-Kennung in SQLite. Standard ist
+`backend: "software"`. Mit `backend: "hdl"` lädt und startet MMA den
+Controller in Icarus Verilog. Der Beleg enthält dann die SHA-512-Fingerabdrücke
+der HDL-Quellen und des Treibers. Bei `trace: true` liefern beide Backends
+den Anfangszustand und den Zustand nach jedem erfolgreich ausgeführten Gatter.
+[Positives Beispiel](run_qtape_positive_phase.json) ·
+[Guard-Beispiel](run_qtape_negative_phase.json) ·
+[HDL-Anfrage](run_qtape_hdl.json) · [QAM-Kontext](mma_context.json)
+
+Der HDL-Auftrag benötigt `iverilog` und `vvp`. Unter Windows kann der
+Adapter die Werkzeuge über WSL erreichen, auch über die lokalen Starter in
+`build/hdl-tools/`. Ein Simulatorfehler meldet einen Ausführungsfehler
+mit CLI-Code 2. Der Belegabruf per Hash steht auch ohne Simulator zur
+Verfügung. Für eine Wiederholung des HDL-Laufs muss der Simulator erreichbar
+sein. [MCP-Werkzeuge](../../../mcp/README.md#hdl-and-mma-comparison-in-codex)
 
 ```sh
 python -m qam.examples.coprocessor.check_qtape
@@ -89,6 +101,7 @@ Simulationsausgabe vom 28.11.2026:
 
 ```text
 HDL and MMA matched exactly in 140 cases: {'halted': 25, 'boundary': 39, 'step_limit': 16, 'guard': 13, 'reject': 47}
+Compared 1256 initial and committed states.
 Maximum decoded HDL / Qiskit state difference: 9.037e-16
 ```
 

@@ -7,10 +7,11 @@ halten die spätere Umsetzung fest.
 **Nachtrag 28.11.2026.** Der sequentielle Zwei-Qubit-Controller lädt bis zu 64
 Befehlswörter und läuft nach einmaligem Start selbstständig. Er liest einen
 kompakten 6-Bit-Befehl mit optionalem Phasen-Guard. `RUN_QTAPE` ist im lokalen
-MMA-Adapter ausführbar. Der Softwarelauf erzeugt einen SQLite-Beleg. Der
-HDL-Lauf wird separat gegen sein Ergebnis geprüft. Das 32-Bit-Bandformat,
-Messungen, Sprünge und der direkte MMA-Aufruf des HDL-Controllers stehen
-weiter im Entwurf. [Umsetzung und Prüfung](../../qam/examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
+MMA-Adapter mit den Backends `software` und `hdl` ausführbar. Beide
+erzeugen SQLite-Belege. MMA startet den HDL-Controller in Icarus Verilog
+und protokolliert die Quellhashes. Das 32-Bit-Bandformat, Messungen,
+Sprünge und die Ausführung auf einer FPGA-Platine stehen weiter im Entwurf.
+[Umsetzung und Prüfung](../../qam/examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
 ## 1. Kurz gesagt
 
@@ -201,7 +202,7 @@ Projekts in einer dieser Klassen bleiben, ist eine offene Frage und keine Annahm
 |---|---|---|---|
 | **0** (fertig) | exakte Zwei-Qubit-Einheit, Clifford+T, Status-Register | HDL = exakte Python-Referenz, = Qiskit, = Wolfram (Stichprobe) | `qam/examples/coprocessor/` |
 | 1 (sequentieller Teil umgesetzt) | Bandspeicher, Kopfzähler, `HALT`, Schrittbudget und Stopgründe. Der Prototyp nutzt 6-Bit-Befehle und getrennte Startsignale für Länge und Budget. | gleiche Bänder in HDL und MMA, Stopgründe einzeln getestet | Prozessor rechnet selbstständig auf einem endlichen Band |
-| 2 (Softwarepfad umgesetzt) | `RUN_QTAPE` und SQLite-Beleg im lokalen MMA-Adapter. Geplant sind die direkte HDL-Ausführung über den Adapter sowie `MEASURE`, `JUMP_IF` und `LOOP`/`RETURN`. | HDL-Vergleich und Beleg-Replay für den sequentiellen Teil | MMA kann das endliche Befehlsband per Software ausführen |
+| 2 (sequentielle Ausführung umgesetzt) | `RUN_QTAPE` und SQLite-Beleg im lokalen MMA-Adapter, wahlweise exakte Software oder HDL-Simulation. `MEASURE`, `JUMP_IF` und `LOOP`/`RETURN` bleiben geplant. | HDL-Vergleich und Beleg-Replay mit Ausführungsspur | MMA kann das endliche Befehlsband auf beiden Backends ausführen |
 | 3 | n Qubits als Parameter, Zustand im Speicher statt in Registern, kanonische Form (minimales k), `CCX` | wie Stufe 0, plus Yosys-Zellzahlen | synthetisierbarer Kern bis ~10 Qubits |
 | 4 | GPU-Ausführung: Band und Zustand im Grafikspeicher, Gatter zunächst über Qiskit Aer-GPU, derselbe Bandsatz | Kreuzvergleich GPU ↔ HDL ↔ Wolfram auf denselben Bändern | große Läufe |
 | 5 | Darstellungsmodi (Dixon-Register, Kopien, Symmetrie) mit Modus-Guards | gegen vollen Zustandsvektor | Kompression, wo sie trägt |

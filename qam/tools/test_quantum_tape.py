@@ -1,8 +1,13 @@
+from contextlib import redirect_stdout
+import io
+import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from qam.tools import quantum_tape, readout_db
+from qam.tools import quantum_tape, quantum_tape_hdl, readout_db
 from scripts.qsc_audit import tensor_grammar_check as tensor
 from scripts.qsc_audit.framework_interface import FrameworkInterface
 
@@ -14,11 +19,28 @@ def cell(opcode, target=0, phase_guard=False):
     return {"opcode": opcode, "target": target, "phase_guard": phase_guard}
 
 
+class QuantumTapeHdlOutputTests(unittest.TestCase):
+    def test_trace_requires_initial_record_and_must_agree_with_final_state(self):
+        coeffs = " ".join(["1"] + ["0"] * 15)
+        initial = f"trace 0 head 0 steps 0 k 0 c {coeffs}"
+        final = f"case 0 stop 1 head 0 steps 0 k 0 c {coeffs}"
+        output = "\n".join([initial, final])
+        result, = quantum_tape_hdl.parse_output(output, 1, trace=True)
+        self.assertEqual(result["trace"][0]["coefficients"], [1] + [0] * 15)
+
+        with self.assertRaisesRegex(quantum_tape_hdl.ExecutionError, "Incomplete trace"):
+            quantum_tape_hdl.parse_output(final, 1, trace=True)
+        changed_final = final.replace("k 0", "k 1")
+        with self.assertRaisesRegex(quantum_tape_hdl.ExecutionError, "final state mismatch"):
+            quantum_tape_hdl.parse_output("\n".join([initial, changed_final]), 1, trace=True)
+
+
 class QuantumTapeMmlTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.db = readout_db.connect(Path(tmp.name) / "qam.sqlite3")
+        self.db_path = Path(tmp.name) / "qam.sqlite3"
+        self.db = readout_db.connect(self.db_path)
         self.addCleanup(self.db.close)
         self.context = tensor.load_json(CONTEXT)
         self.program = self.context["qam"]["objects"]["unary_increment"]
@@ -38,6 +60,7 @@ class QuantumTapeMmlTests(unittest.TestCase):
         result = receipt["result"]
         status, k, count, coeffs = quantum_tape.reference([(7, 0), (5, 0), (1, 0)], 16)
         self.assertEqual(status, 0)
+        self.assertEqual(receipt["backend"], "software")
         self.assertEqual(receipt["mma_status"], "continue")
         self.assertEqual((result["stop"], result["head"], result["steps"]), ("halted", count, count))
         self.assertEqual(result["final"], {"coefficients": coeffs, "k": k})
@@ -111,3 +134,86 @@ class QuantumTapeMmlTests(unittest.TestCase):
                 receipt = self.execute(cells, **args)
                 self.assertEqual(receipt["mma_status"], "reject")
                 self.assertEqual(receipt["result"], {})
+
+    def test_hdl_selection_persists_provenance_and_replays_with_same_backend(self):
+        cells = [cell(7), cell(5), cell(1, phase_guard=True), cell(15)]
+        expected = quantum_tape.run({"cells": cells}, {"max_steps": 64, "trace": True})
+        source_hashes = {"driver.py": "a" * 128, "core.sv": "b" * 128}
+        with (
+            patch.object(quantum_tape_hdl, "run", return_value=expected) as execute_hdl,
+            patch.object(quantum_tape_hdl, "source_hashes", return_value=source_hashes),
+            patch.object(quantum_tape, "run", side_effect=AssertionError("software fallback")),
+        ):
+            receipt = self.execute(cells, backend="hdl")
+            self.assertEqual(receipt["backend"], "hdl")
+            self.assertEqual(receipt["hdl_source_hashes"], source_hashes)
+            self.assertEqual(receipt["result"], expected)
+            self.assertEqual(execute_hdl.call_count, 1)
+
+            argv = ["readout_db", "--db", str(self.db_path), "receipt",
+                    receipt["receipt_hash"], "--replay", "--summary"]
+            stdout = io.StringIO()
+            with patch("sys.argv", argv), redirect_stdout(stdout):
+                self.assertEqual(readout_db.main(), 0)
+            replay = json.loads(stdout.getvalue())
+            self.assertEqual(replay["backend"], "hdl")
+            self.assertTrue(replay["replay"]["receipt_matches"])
+            self.assertTrue(replay["replay"]["result_matches"])
+            self.assertEqual(execute_hdl.call_count, 2)
+
+    def test_invalid_backend_or_open_guard_does_not_dispatch_to_hdl(self):
+        with patch.object(quantum_tape_hdl, "run") as execute_hdl:
+            for backend in ("auto", True, None, []):
+                with self.subTest(backend=backend):
+                    receipt = self.execute([cell(15)], backend=backend)
+                    self.assertEqual(receipt["mma_status"], "reject")
+                    self.assertEqual(receipt["result"], {})
+            self.context["qam"]["guards"]["pending"] = {"status": None, "evidence": "Pending"}
+            self.program["guards"] = ["pending"]
+            receipt = self.execute([cell(15)], backend="hdl")
+            self.assertEqual(receipt["mma_status"], "guard")
+            self.assertEqual(receipt["result"], {})
+            execute_hdl.assert_not_called()
+
+    def test_hdl_execution_failure_does_not_fall_back_or_save_a_receipt(self):
+        with (
+            patch.object(quantum_tape_hdl, "run",
+                         side_effect=quantum_tape_hdl.ExecutionError("Icarus unavailable")),
+            patch.object(quantum_tape, "run", side_effect=AssertionError("software fallback")),
+        ):
+            with self.assertRaisesRegex(quantum_tape_hdl.ExecutionError, "Icarus unavailable"):
+                self.execute([cell(15)], backend="hdl")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM mma_receipts").fetchone(), (0,))
+
+    def test_changed_hdl_sources_prevent_receipt_persistence(self):
+        cells = [cell(15)]
+        result = quantum_tape.run({"cells": cells}, {"max_steps": 64, "trace": True})
+        with (
+            patch.object(quantum_tape_hdl, "run", return_value=result),
+            patch.object(quantum_tape_hdl, "source_hashes",
+                         side_effect=[{"core.sv": "a" * 128}, {"core.sv": "b" * 128}]),
+        ):
+            with self.assertRaisesRegex(quantum_tape_hdl.ExecutionError, "sources changed"):
+                self.execute(cells, backend="hdl")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM mma_receipts").fetchone(), (0,))
+
+    @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"),
+                         "native Icarus Verilog executables unavailable")
+    def test_hardware_simulator_matches_result_and_full_trace(self):
+        for phase, opcode, budget, want_trace in [
+            (5, 1, 3, True),
+            (6, 1, 3, True),
+            (5, 9, 3, True),
+            (5, 1, 2, False),
+        ]:
+            with self.subTest(phase=phase, opcode=opcode, budget=budget, trace=want_trace):
+                cells = [cell(7), cell(phase), cell(opcode, phase_guard=True), cell(15)]
+                software = self.execute(cells, max_steps=budget, trace=want_trace, backend="software")
+                hardware = self.execute(cells, backend="hdl")
+                self.assertEqual(hardware["backend"], "hdl")
+                self.assertGreaterEqual(len(hardware["hdl_source_hashes"]), 4)
+                for digest in hardware["hdl_source_hashes"].values():
+                    self.assertRegex(digest, r"^[0-9a-f]{128}$")
+                self.assertNotEqual(hardware["receipt_hash"], software["receipt_hash"])
+                self.assertEqual(hardware["mma_status"], software["mma_status"])
+                self.assertEqual(hardware["result"], software["result"])
