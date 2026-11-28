@@ -16,7 +16,7 @@ request and its MMA receipt in SQLite with a SHA-512 receipt identifier.
 | Lean | Checks exported records, including premise links, status, inputs and frame changes. The checker has record-level soundness theorems. | [Lean checker](#checking-the-exported-record-in-lean) |
 | Qiskit | Simulates explicitly encoded circuits and readouts. Its statevector calculations also provide a numerical cross-check for the two-qubit processor. | [QAM simulator](#optional-qiskit-simulation) · [Processor checks](examples/coprocessor/check.py) |
 | Wolfram Language | Computes reference tape traces and checks selected processor outputs independently using exact gate matrices. | [Tape example](examples/zuse_machine/machine.wls) · [Exact two-qubit check](examples/coprocessor/wolfram/qstep2_exakt.wl) |
-| SystemVerilog | Implements the binary tape-machine comparison and the exact two-qubit processor. The processor can enforce a local phase guard. | [Tape-machine comparison](examples/zuse_machine/hdl/README.md) · [Phase-guard status](#two-qubit-processor-and-its-local-guard) |
+| SystemVerilog | Implements the binary tape-machine comparison and the exact two-qubit processor. The processor runs a bounded instruction tape and can enforce a local phase guard. | [Tape-machine comparison](examples/zuse_machine/hdl/README.md) · [Quantum instruction tapes](#execute-a-two-qubit-instruction-tape) |
 
 ## Frame-local physics and ordinary notation
 
@@ -356,12 +356,29 @@ load or reset. The coefficients, exponent and completed-gate count are
 preserved. `qstep2` keeps the phase check disabled.
 [Processor interface and simulation](examples/coprocessor/README.md#phasen-guard-für-eine-spinorzelle)
 
-The status register follows the MMA status convention at the HDL boundary.
-The host-fed command interface is available for simulation. The proposed
-`RUN_QTAPE` instruction, host tape integration and MMA receipt generation for
-this processor remain planned. The phase predicate belongs to the finite
-spinor-cell model. Its derivation from the Companion's spinor transport
-remains open. [Coprocessor plan](../notes/quanten_coprozessor/Bauplan.md)
+The phase predicate belongs to the finite spinor-cell model. Its derivation from
+the Companion's spinor transport remains open.
+
+### Execute a two-qubit instruction tape
+
+The local MMA adapter accepts `RUN_QTAPE`. The request names a QAM operator
+carrying up to 64 instructions and supplies `max_steps` and `trace`.
+A run starts in the two-qubit state `00` with 16-bit coefficients.
+The receipt records the tape head, completed steps, stop reason and exact
+final state. An enabled phase check or an arithmetic overflow can stop a command
+with `guard`. An unsupported opcode stops it with `reject`.
+The last committed state is returned in both cases.
+
+```sh
+python -m qam.tools.readout_db mma qam/examples/coprocessor/mma_context.json qam/examples/coprocessor/run_qtape_negative_phase.json --summary
+python -m qam.tools.readout_db receipts --instruction RUN_QTAPE
+python -m qam.tools.readout_db receipt RECEIPT_HASH --replay --summary
+```
+
+The first example command stores a `guard` receipt and exits with code 1.
+The receipt identifies the software executor. The autonomous HDL controller
+runs equivalent tape words in a separate simulation, with a comparison test
+against MMA. [Tape format and test](examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
 ### Bounded readout recipes
 

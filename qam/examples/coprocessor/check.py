@@ -18,62 +18,11 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from qam.tools.quantum_tape import NAMES, OPS, ROT, reference
+
 HDL = Path(__file__).resolve().parent / "hdl"
-OPS = {"nop": 0, "x": 1, "z": 2, "s": 3, "sdg": 4, "t": 5, "tdg": 6, "h": 7, "cx": 8}
-NAMES = {v: k for k, v in OPS.items()}
-ROT = {"z": 4, "s": 2, "sdg": 6, "t": 1, "tdg": 7}
 STATUS = ("continue", "guard", "reject")
 W8 = cmath.exp(1j * cmath.pi / 4)
-
-
-def reference(gates, width):
-    """Exakte Referenz mit denselben Regeln wie qstep2.sv."""
-    c = [[0] * 4 for _ in range(4)]
-    c[0][0] = 1
-    k, status, done = 0, 0, 0
-    lo, hi = -(1 << (width - 1)), (1 << (width - 1)) - 1
-    for op, tgt in gates:
-        if status:
-            break
-        t = [row[:] for row in c]
-        kn, bad = k, False
-        b = 2 if tgt else 1
-        name = NAMES.get(op)
-        if name is None:
-            bad = True
-        elif name == "x":
-            for i in range(4):
-                if not i & b:
-                    t[i], t[i | b] = t[i | b], t[i]
-        elif name == "cx":
-            for i in range(4):
-                if not i & b and i & (3 ^ b):
-                    t[i], t[i | b] = t[i | b], t[i]
-        elif name in ROT:
-            for i in range(4):
-                if i & b:
-                    for _ in range(ROT[name]):
-                        a = t[i]
-                        t[i] = [-a[3], a[0], a[1], a[2]]
-        elif name == "h":
-            for i in range(4):
-                if not i & b:
-                    p = i | b
-                    t[i], t[p] = ([x + y for x, y in zip(t[i], t[p])],
-                                  [x - y for x, y in zip(t[i], t[p])])
-            kn += 1
-        flat = [x for row in t for x in row]
-        if all(x % 2 == 0 for x in flat) and kn >= 2:
-            t = [[x // 2 for x in row] for row in t]
-            kn -= 2
-        flat = [x for row in t for x in row]
-        if bad:
-            status = 2
-        elif any(x < lo or x > hi for x in flat) or kn > 255:
-            status = 1
-        else:
-            c, k, done = t, kn, done + 1
-    return status, k, done, [x for row in c for x in row]
 
 
 def decode(k, flat):

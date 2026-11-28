@@ -1,7 +1,16 @@
 # Bauplan: ein Quanten-Coprozessor für QAM/MML/MMA
 
-Stand 25.11.2026. Planungsdokument, keine Runde und kein Befund des Companion. Die erste Baustufe (Abschnitt 7)
-ist gebaut und geprüft; alles danach ist Plan.
+Planungsdokument vom 25.11.2026 mit Umsetzungsstand vom 28.11.2026. Abschnitt 7
+beschreibt die erste geprüfte Baustufe. Der Nachtrag und die Etappentabelle
+halten die spätere Umsetzung fest.
+
+**Nachtrag 28.11.2026.** Der sequentielle Zwei-Qubit-Controller lädt bis zu 64
+Befehlswörter und läuft nach einmaligem Start selbstständig. Er liest einen
+kompakten 6-Bit-Befehl mit optionalem Phasen-Guard. `RUN_QTAPE` ist im lokalen
+MMA-Adapter ausführbar. Der Softwarelauf erzeugt einen SQLite-Beleg. Der
+HDL-Lauf wird separat gegen sein Ergebnis geprüft. Das 32-Bit-Bandformat,
+Messungen, Sprünge und der direkte MMA-Aufruf des HDL-Controllers stehen
+weiter im Entwurf. [Umsetzung und Prüfung](../../qam/examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
 ## 1. Kurz gesagt
 
@@ -191,8 +200,8 @@ Projekts in einer dieser Klassen bleiben, ist eine offene Frage und keine Annahm
 | Stufe | Inhalt | Prüfung | Ergebnis |
 |---|---|---|---|
 | **0** (fertig) | exakte Zwei-Qubit-Einheit, Clifford+T, Status-Register | HDL = exakte Python-Referenz, = Qiskit, = Wolfram (Stichprobe) | `qam/examples/coprocessor/` |
-| 1 | Band als Eingabe: Bandformat mit Kopf, Bandspeicher, Kopfzähler, `HALT`, Stopgründe wie `RUN_TAPE`; Rechenwerk weiter mit 2 Qubits | gleiche Bänder in HDL und Python-Referenz, Stopgründe einzeln getestet | Prozessor rechnet selbstständig auf einem Band |
-| 2 | `MEASURE`, `JUMP_IF`, `LOOP`/`RETURN` über die Steuerung aus `tape_core.sv`; MML-Auftrag `RUN_QTAPE`, MMA-Beleg in `readout_db` | HDL-Vergleichssuite mit MMA, Beleg-Replay per Hash | Verbindung zu 19K–19Q, Coprozessor ist ein MMA-Werkzeug |
+| 1 (sequentieller Teil umgesetzt) | Bandspeicher, Kopfzähler, `HALT`, Schrittbudget und Stopgründe. Der Prototyp nutzt 6-Bit-Befehle und getrennte Startsignale für Länge und Budget. | gleiche Bänder in HDL und MMA, Stopgründe einzeln getestet | Prozessor rechnet selbstständig auf einem endlichen Band |
+| 2 (Softwarepfad umgesetzt) | `RUN_QTAPE` und SQLite-Beleg im lokalen MMA-Adapter. Geplant sind die direkte HDL-Ausführung über den Adapter sowie `MEASURE`, `JUMP_IF` und `LOOP`/`RETURN`. | HDL-Vergleich und Beleg-Replay für den sequentiellen Teil | MMA kann das endliche Befehlsband per Software ausführen |
 | 3 | n Qubits als Parameter, Zustand im Speicher statt in Registern, kanonische Form (minimales k), `CCX` | wie Stufe 0, plus Yosys-Zellzahlen | synthetisierbarer Kern bis ~10 Qubits |
 | 4 | GPU-Ausführung: Band und Zustand im Grafikspeicher, Gatter zunächst über Qiskit Aer-GPU, derselbe Bandsatz | Kreuzvergleich GPU ↔ HDL ↔ Wolfram auf denselben Bändern | große Läufe |
 | 5 | Darstellungsmodi (Dixon-Register, Kopien, Symmetrie) mit Modus-Guards | gegen vollen Zustandsvektor | Kompression, wo sie trägt |
@@ -225,7 +234,8 @@ und ist deshalb keine unabhängige Prüfung der Semantik; diese Rolle haben Qisk
 Taktmessung auf Hardware.
 
 **Werkzeugwahl.** Qiskit für die Schaltungssemantik (Statevector), Wolfram für den exakten Vergleich, Icarus Verilog
-für die Simulation. Ein MMA-Lauf entfällt in Stufe 0, weil es noch keinen MML-Auftrag für Bänder mit Quantenbefehlen gibt (`RUN_QTAPE`, Stufe 2).
+für die Simulation. Die ursprüngliche Prüfung der Stufe 0 lief ohne MMA.
+Der Nachtrag vom 28.11.2026 beschreibt den späteren `RUN_QTAPE`-Vergleich.
 
 ## 8. Schritt für Schritt: Wie der Prozessor entsteht (ohne HDL-Vorwissen)
 

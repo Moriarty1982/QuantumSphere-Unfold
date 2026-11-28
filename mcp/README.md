@@ -64,7 +64,7 @@ CLI as the QAM examples.
 | `find_qam_claims(query, limit)` | Finds indexed claims with their frames, status and premises | None |
 | `list_qam_receipts(instruction, status, premise_hash, limit)` | Lists receipts and can follow recorded indirect premise dependencies | None |
 | `get_qam_receipt(receipt_hash, trace, replay)` | Checks stored hashes, optionally returns the premise trace or recomputes without cache | None |
-| `run_qam_mml(context, request)` | Executes a declared MML JSON request, including READOUT and SEARCH_ROUTE, with MMA guards | SQLite |
+| `run_qam_mml(context, request)` | Executes a declared MML JSON request with MMA guards, including READOUT, SEARCH_ROUTE, RUN_TAPE and RUN_QTAPE | SQLite |
 | `run_qam_mml_batch(context, batch, workers)` | Runs a saved MML pair batch in dependency order and returns its report | SQLite |
 
 Use `get_qam_receipt(receipt_hash, summary=true)` for the verified hash,

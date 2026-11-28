@@ -1,0 +1,83 @@
+`timescale 1ns/1ps
+// +stim=FILE reads B length budget, G encoded_word per cell, then E to run.
+module qtape_tb;
+    reg clk = 0, rst = 1, write_en = 0, start = 0;
+    reg [5:0] write_addr = 0, write_data = 0;
+    reg [6:0] length = 0, max_steps = 0;
+    wire busy, done;
+    wire [2:0] stop;
+    wire [6:0] head, steps;
+    wire [255:0] coeffs;
+    wire [7:0] k;
+
+    qtape_core dut (
+        .clk(clk), .rst(rst), .write_en(write_en), .write_addr(write_addr), .write_data(write_data),
+        .start(start), .length(length), .max_steps(max_steps), .busy(busy), .done(done),
+        .stop(stop), .head(head), .steps(steps), .coeffs(coeffs), .k(k)
+    );
+
+    always #5 clk = ~clk;
+
+    integer fd, parsed, input_length, input_budget, word, loaded, cases, cycle, coeff;
+    reg in_case;
+    reg [8*8-1:0] command;
+    reg [8*512-1:0] path;
+    initial begin
+        if (!$value$plusargs("stim=%s", path))
+            $fatal(1, "Missing +stim");
+        fd = $fopen(path, "r");
+        if (fd == 0)
+            $fatal(1, "Cannot open stimulus");
+        cases = 0;
+        in_case = 0;
+        @(negedge clk) rst = 0;
+        parsed = $fscanf(fd, "%s", command);
+        while (parsed == 1) begin
+            case (command)
+                "B": begin
+                    if (in_case || $fscanf(fd, "%d %d", input_length, input_budget) != 2)
+                        $fatal(1, "Invalid case header");
+                    if (input_length < 0 || input_length > 64 || input_budget < 0 || input_budget > 64)
+                        $fatal(1, "Length and budget must each be in 0..64");
+                    length = input_length[6:0];
+                    max_steps = input_budget[6:0];
+                    loaded = 0;
+                    in_case = 1;
+                end
+                "G": begin
+                    if (!in_case || loaded >= input_length || $fscanf(fd, "%d", word) != 1)
+                        $fatal(1, "Unexpected or invalid tape cell");
+                    if (word < 0 || word > 63)
+                        $fatal(1, "Tape word outside 0..63");
+                    write_addr = loaded[5:0];
+                    write_data = word[5:0];
+                    write_en = 1;
+                    @(negedge clk) write_en = 0;
+                    loaded = loaded + 1;
+                end
+                "E": begin
+                    if (!in_case || loaded != input_length)
+                        $fatal(1, "Incomplete stimulus tape");
+                    start = 1;
+                    @(negedge clk) start = 0;
+                    for (cycle = 0; !done && cycle < 132; cycle = cycle + 1)
+                        @(negedge clk);
+                    if (!done || busy)
+                        $fatal(1, "Tape did not stop");
+                    $write("case %0d stop %0d head %0d steps %0d k %0d c", cases, stop, head, steps, k);
+                    for (coeff = 0; coeff < 16; coeff = coeff + 1)
+                        $write(" %0d", $signed(coeffs[coeff*16 +: 16]));
+                    $write("\n");
+                    cases = cases + 1;
+                    in_case = 0;
+                end
+                default: $fatal(1, "Unknown stimulus command %s", command);
+            endcase
+            parsed = $fscanf(fd, "%s", command);
+        end
+        if (in_case)
+            $fatal(1, "Missing end of stimulus case");
+        $fclose(fd);
+        $finish;
+    end
+endmodule

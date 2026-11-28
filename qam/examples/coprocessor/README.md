@@ -36,7 +36,7 @@ Bei `guard` bleiben Koeffizienten, Exponent und Gatterzähler stehen. Der Status
 bleibt bis `load` oder Reset gesetzt, auch wenn `phase_guard_en` wieder deaktiviert
 wird. `qstep2` verwendet den Kern mit deaktivierter Phasenprüfung.
 Die Regel gehört zum endlichen Spinorzellen-Modell. Ihre Herleitung aus der
-Transportlinie des Companion und die Anbindung an MMA bleiben offen.
+Transportlinie des Companion bleibt offen.
 
 ```sh
 iverilog -g2012 -s qstep2_guarded_tb -o build/qstep2_guarded.vvp \
@@ -55,3 +55,48 @@ W=16: phase guard, status latch, load and reset passed
 Die bestehende Suite mit deaktiviertem Phasen-Guard stimmte erneut in 2005
 Fällen je Wortbreite bitgenau mit der Referenz überein. Die maximale
 Abweichung zu Qiskit in den `continue`-Fällen betrug $3{,}28\cdot10^{-15}$.
+
+## Quantenbefehlsband und MMA-Beleg
+
+In `qtape_core.sv` lädt der Host bis zu 64 Befehlswörter, übergibt die
+Bandlänge und ein Budget von 0 bis 64 Gattern und startet den Lauf einmalig.
+Das Befehlswort ist sechs Bit breit und enthält von links nach rechts
+`phase_guard`, `target` und `opcode[3:0]`. Die Opcodes 0–8 bezeichnen die
+Gatter wie in `qstep2`. Opcode 15 ist `HALT`. Der Controller startet bei
+`00` mit 16-Bit-Koeffizienten. Er gibt Kopfposition, Schrittzähler,
+Stoppgrund und den exakten Zustand aus.
+
+Am Bandende hält er mit `boundary`. Eine erreichte `HALT`-Zelle hält mit
+`halted`, auch bei ausgeschöpftem Budget. Vor jeder weiteren Gatterzelle
+greift dann das Budget mit `step_limit`. Eine gesperrte oder ungültige
+Gatterzelle hält mit `guard` bzw. `reject` und bleibt unter dem Kopf.
+
+Der lokale MMA-Executor nimmt dasselbe Programm als QAM-Operator mit
+`payload.cells` an. Jede Zelle deklariert `opcode`, `target` und den
+booleschen Schalter `phase_guard`. Der MML-Auftrag `RUN_QTAPE` gibt
+`program`, `max_steps` und `trace` vor. MMA prüft die Kontext-Guards
+und speichert sein Ergebnis mit SHA-512-Kennung in SQLite. Die HDL-Simulation
+läuft als separate Gegenprobe. [Positives Beispiel](run_qtape_positive_phase.json) ·
+[Guard-Beispiel](run_qtape_negative_phase.json) · [QAM-Kontext](mma_context.json)
+
+```sh
+python -m qam.examples.coprocessor.check_qtape
+# Optional mit Qiskit für die dekodierten Amplituden
+python -m qam.examples.coprocessor.check_qtape --qiskit
+```
+
+Simulationsausgabe vom 28.11.2026:
+
+```text
+HDL and MMA matched exactly in 140 cases: {'halted': 25, 'boundary': 39, 'step_limit': 16, 'guard': 13, 'reject': 47}
+Maximum decoded HDL / Qiskit state difference: 9.037e-16
+```
+
+Wolfram Language vergleicht zusätzlich die ersten beiden HDL-Ausgaben
+mit exakten Gattermatrizen. Die Ausgabe enthält Phasenrichtung, Prüfwert
+und Differenz der beiden Amplituden. [Wolfram-Skript](wolfram/qtape_exakt.wl)
+
+```text
+{1, 1/(2*Sqrt[2]), {0, 0}}
+{-1, -1/2*1/Sqrt[2], {0, 0}}
+```
