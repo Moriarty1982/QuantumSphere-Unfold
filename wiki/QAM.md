@@ -755,6 +755,8 @@ Eine verletzte Gültigkeitsbedingung ergibt `guard`, eine fehlerhafte Anfrage `r
 - **Vorhersage-Register** (`register.compare-measurement`): siehe [Vorhersagen und Tests](Vorhersagen-und-Tests).
 - **ℤ₃/ℤ₆-Regel der Kopien** (`z3.copy-rule`, `z3.product-rule`, `z6.branch-reflection`): Die Produktregel H241 wird exakt durch Sedenion-Multiplikation in ℚ(√3) geprüft. Beim Kopien-Schluss H242 schließen 9 von 27 Belegungen, genau die mit g₁+g₂+g₃ ≡ 0 mod 3. Die Spiegelung δ → π/3 − δ (H245) dreht das Vorzeichen von cos 3δ. Die Gültigkeitsbedingungen sind Guards: √m ≥ 0 im Im-Sektor (δ ≤ π/12) und N̂ reell im Re-Sektor (δ ≤ π/6). N̂ reell bleibt eine Setzung (H173). Die Rezepte sind nicht blind, die Wolfram-Gegenprobe liegt in `qam/recipes/checks/`.
 
+- **HS-Turm und Abbruch bei 𝕆** (`hs.tower-break`, `hs.radon-hurwitz`, `hs.sedenion-map`): Für jede Cayley-Dickson-Stufe wird ganzzahlig geprüft, ob LᵢLⱼ+LⱼLᵢ = −2δᵢⱼ gilt. Das hält bis 𝕆 und bricht in 𝕊 bei 42 von 120 Paaren, in Stufe 5 bei 294 von 496. Einen vollen Rahmen auf S^(N−1) gibt es nur für N = 1, 2, 4, 8 (zitierter Satz von Radon–Hurwitz/Adams, bei N = 16 sind es 8 Felder). Die H237-Karte stimmt exakt: Unter-Algebren 15/35/15, darunter 8 Oktonionen und 7 Quasi-Oktonionen, und der Kern aller 15 Richtungen ist span{1, e₈}. Gesetzt bleiben „Feldwert in der Stufe“, das Dirac-Prinzip und die Verdrehung g = −1 an jeder Wand. Wer bei n ≥ 4 eine Wurzel der Wellengleichung verlangt, bekommt `guard`.
+
 ## Drei Fehler, drei Regeln
 
 | Fehler | Regel | TeX (`qam.sty`) | Lean (`QAM.Provenance`, `QAM.QamFile`) |
