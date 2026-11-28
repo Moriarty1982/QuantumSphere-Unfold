@@ -45,8 +45,11 @@ class PlotModuleTests(unittest.TestCase):
             write('frames_B_schnitt', folder, 'de', formats=('png',))
             fresh = image.imread(Path(folder) / 'frames_B_schnitt_de.png')
         stored = image.imread(FRAMES / 'frames_B_schnitt_de.png')
+        # Same layout exactly; pixels may differ slightly with the system's font and FreeType setup
+        # (bit-identical on the machine that made the stored PNG, a few antialiased glyph pixels elsewhere).
         self.assertEqual(fresh.shape, stored.shape)
-        self.assertEqual(float(np.abs(fresh - stored).max()), 0.0)
+        changed = float((np.abs(fresh - stored).max(axis=-1) > 0.02).mean())
+        self.assertLess(changed, 0.01, f'{changed:.2%} of the pixels differ')
 
     def test_svg_and_paper_style(self):
         from qam.tools.plot_figures import render, write
