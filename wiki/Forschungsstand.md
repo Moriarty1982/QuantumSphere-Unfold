@@ -1,5 +1,16 @@
 # Forschungsstand
 
+### Wirkung für die θ₁₂-Störung: Kommutator-Kopplung der Sektorfelder trägt nicht (29.11.2026, Test H253/k470)
+**Urteil: widerlegt** (Vorab d33b77b; Python und Wolfram stimmen überein). Die parameterfreie Kopplung ‖[M_e, M_ν]‖², das Matrix-Gegenstück zum
+Kommutatorterm K₂ der Feldgleichung (k290), sollte G_anti, die Lage a und die Stärke zugleich festlegen.
+- Ihr Gradient liegt nur zu 81 % in G_anti und zeigt nach a = +106°, weit weg vom Datenfenster [−40°, −18°].
+- Entlang dieser Richtung hat die Kopplungsenergie kein Minimum. Die Massenebene (‖[M_e², M_ν²]‖²) trägt ebenso wenig.
+- Exakt geklärt (nicht blind): Die Nabe von G_anti ist das Elektron. G_anti heißt „ℤ₃-geladen und T-ungerade“: e koppelt gleich stark an μ und τ,
+  und die T-Konjugation tauscht μ ↔ τ. Eine Eichkopplung scheidet aus, weil sie stets eine μτ-Kopplung hat.
+- Die Zwei-Feld-Form (eigene neutrale Störung) ist eingeordnet, nicht gerechnet: Sie bringt mindestens zwei neue Setzungen für drei ersetzte, nur mit
+  einem Prinzip für die neutrale Richtung ein Gewinn.
+- Keine Setzung aus H246–H252 wird ersetzt. Ein nächster Kandidat müsste an einen Strom koppeln (T-ungerade) und eine Skala in φ tragen. OP4 bleibt offen.
+
 ### Stärke-Regel der θ₁₂-Störung: nicht aus H207, ersetzt durch „θ₁₃ fest“ (29.11.2026, Test H252/k469)
 **Urteil: trägt teilweise (grob)** (Vorab 3d3377d; eine Annahme der Vorab-Notiz war falsch und ist offen korrigiert). Python und Wolfram stimmen überein.
 - Die nachträgliche Regel κ = tan x / cos a folgt nicht aus H207: Die Richtung e₂ trägt linear 17 % des K₂-Beitrags zu θ₁₃, quadratisch mehr.

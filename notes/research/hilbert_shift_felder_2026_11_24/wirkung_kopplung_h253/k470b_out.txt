@@ -1,0 +1,30 @@
+k470b Gegenprobe H253 (Wolfram Language, ausgefuehrt im Wolfram-Evaluator; Teil 1 mit 30 Stellen, Teil 2 in Maschinengenauigkeit).
+Hinweis: Die Meldungen "Symbol::undefined2" und "General::messages" des Evaluators sind Lint-Hinweise auf globale Symbole, keine Rechenfehler.
+Erster Gesamtlauf mit 30 Stellen auch in Teil 2: Zeitlimit 60 s ueberschritten, daher Teil 2 in Maschinengenauigkeit neu gerechnet.
+Teil 1 rechnet bei rho = 1 exakt (Python: gefittet rho = 0,999997), daher |D| in der 5. Stelle verschieden.
+
+--- Teil 1 ---
+Basis: <e1,e2> = 0, |e2| = 1.
+Kontrolle: e1, e2 in G: {0.*10^-28, 0.*10^-28}
+W1: |D| = 9.9370416, Anteil ausserhalb G = 0.676585, f_anti = 0.810775, a_W = 105.90882 Grad
+W2: |D| = 529.94185, Anteil ausserhalb G = 0.989519, f_anti = 0.621391, a_W = 108.46055 Grad
+
+--- Teil 2: W1 entlang X(a_W), eigener Massenfit {kappa, rho, delta/Grad, V} ---
+0.     0.9999967   132.7325   6.382784
+0.02   0.99993     132.7235   6.28297
+0.04   0.99973     132.6963   6.187036
+0.06   0.9993965   132.6509   6.094941
+0.08   0.9989295   132.5869   6.00665
+0.1    0.9983286   132.5042   5.922131
+0.12   0.9975938   132.4024   5.841356
+0.14   0.9967247   132.2809   5.764305
+0.16   0.9957209   132.1392   5.69096
+0.18   0.994582    131.9764   5.62131
+0.2    0.9933076   131.7918   5.55535
+0.22   0.9918972   131.5843   5.49308
+0.24   0.9903501   131.3526   5.43451
+0.26   0.9886658   131.0953   5.37966
+V monoton fallend: True
+
+Abgleich mit Python (k470_out.txt): f_anti 0,8108 / 0,6214, a_W +105,9088 / +108,4606 Grad, Anteil ausserhalb G 0,6766 / 0,9895 stimmen;
+V(0) = 6,382784 und V(0,2) = 5,555350 bei rho 0,99331, delta 131,792 Grad stimmen auf alle Stellen.

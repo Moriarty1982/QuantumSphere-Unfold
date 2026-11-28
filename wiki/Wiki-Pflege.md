@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H253 (Wirkung, Kommutator-Kopplung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt.
+
 **29.11.2026, Test H252 (Stärke-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise (grob).
 
 **29.11.2026, Bilanz der Setzungen (Lepton, Mischung, Feldgleichung):** Forschungsstand ergänzt; Abgleich mit Secure-Boot-Kern v1.
