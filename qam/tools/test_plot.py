@@ -48,12 +48,13 @@ class PlotModuleTests(unittest.TestCase):
         # Same layout exactly; pixels may differ slightly with the system's font and FreeType setup
         # (bit-identical on the machine that made the stored PNG, a few antialiased glyph pixels elsewhere).
         self.assertEqual(fresh.shape, stored.shape)
-        mask = np.abs(fresh - stored).max(axis=-1) > 0.02
-        changed = float(mask.mean())
-        rows, cols = np.nonzero(mask)
-        where = (f'rows {rows.min()}-{rows.max()}, cols {cols.min()}-{cols.max()}, '
-                 f'row histogram {np.bincount(rows // 100).tolist()}') if len(rows) else 'none'
-        self.assertLess(changed, 0.01, f'{changed:.2%} of the pixels differ; {where}')
+        # Glyph rasterisation differs between machines (GitHub runner vs. the PC that made the PNG), so the
+        # comparison is made on 10x10 block averages: a moved or missing element shows, antialiasing does not.
+        def blocks(img):
+            h, w = (img.shape[0] // 10) * 10, (img.shape[1] // 10) * 10
+            return img[:h, :w, :3].reshape(h // 10, 10, w // 10, 10, 3).mean(axis=(1, 3))
+        diff = float(np.abs(blocks(fresh) - blocks(stored)).max())
+        self.assertLess(diff, 0.04, f'largest 10x10 block difference {diff:.3f}')
 
     def test_svg_and_paper_style(self):
         from qam.tools.plot_figures import render, write
