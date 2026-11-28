@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H251 (Chiralität der Feldgleichung und θ₁₂-Vorzeichen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
 **28.11.2026, Test H250 (Orientierung der θ₁₂-Richtung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt; Spinor-Lesart der Majorana-Phase ausgeschlossen.
 
 **28.11.2026, Test H249 (Mischung im Spinorbild):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
