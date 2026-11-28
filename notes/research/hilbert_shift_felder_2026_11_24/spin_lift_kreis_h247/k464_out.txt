@@ -1,0 +1,92 @@
+==============================================================================================================
+H247 (k464)  Spin-Lift der Kreisdrehung: traegt das Feld den halben Winkel?
+==============================================================================================================
+
+N1 (nicht blind): L(e8) u_t(p) = u_(t-pi/2)(p), R(e8) u_t(p) = u_(t+pi/2)(p)
+  Rest L: 4.4e-16, Rest R: 4.4e-16
+
+Teil A (blind): Spin-Lift S(theta) mit S gamma_a(0) S^T = gamma_a(theta), a = 1..7, und gamma_8 = L(e8) fest
+  A1: Dimension des Intertwiner-Raums (1 = eindeutig bis auf Faktor)
+     theta =  10 Grad, gamma_8 -> +1 gamma_8: dim = 1, orthogonal: 1.1e-15, det = +1.000
+     theta =  10 Grad, gamma_8 -> -1 gamma_8: dim = 1, orthogonal: 1.1e-15, det = +1.000
+     theta =  60 Grad, gamma_8 -> +1 gamma_8: dim = 1, orthogonal: 1.1e-15, det = +1.000
+     theta =  60 Grad, gamma_8 -> -1 gamma_8: dim = 1, orthogonal: 1.1e-15, det = +1.000
+     theta =  90 Grad, gamma_8 -> +1 gamma_8: dim = 1, orthogonal: 8.9e-16, det = +1.000
+     theta =  90 Grad, gamma_8 -> -1 gamma_8: dim = 1, orthogonal: 8.9e-16, det = +1.000
+     theta = 120 Grad, gamma_8 -> +1 gamma_8: dim = 1, orthogonal: 1.8e-15, det = +1.000
+     theta = 120 Grad, gamma_8 -> -1 gamma_8: dim = 1, orthogonal: 1.8e-15, det = +1.000
+     theta = 180 Grad, gamma_8 -> +1 gamma_8: dim = 1, orthogonal: 8.9e-16, det = +1.000
+     theta = 180 Grad, gamma_8 -> -1 gamma_8: dim = 1, orthogonal: 8.9e-16, det = +1.000
+     theta = 360 Grad, gamma_8 -> +1 gamma_8: dim = 1, orthogonal: 1.3e-15, det = +1.000
+     theta = 360 Grad, gamma_8 -> -1 gamma_8: dim = 1, orthogonal: 1.3e-15, det = +1.000
+  Erzeuger G bei theta = 0 aus [G, gamma_a] = gamma_a': Rest 1.7e-15, antisymmetrisch: 2.5e-15
+  G = a L(e8) + b R(e8): a = -0.500000, b = -1.000000, Rest 1.6e-15
+  Einparametergruppe: S(theta) = exp(theta G). Verflechtung max_a |S gamma_a(0) S^T - gamma_a(theta)|:
+     theta =  17: 5.9e-16 (gamma_8: 4.8e-16)
+     theta =  60: 1.9e-15 (gamma_8: 1.3e-15)
+     theta = 120: 2.6e-15 (gamma_8: 2.2e-15)
+     theta = 240: 4.4e-15 (gamma_8: 3.7e-15)
+     theta = 360: 1.1e-14 (gamma_8: 1.8e-14)
+     theta = 720: 2.1e-14 (gamma_8: 3.6e-14)
+  A2: Holonomie S(2 pi): |S - 1| = 2.0e+00, |S + 1| = 9.1e-15  ->  S(2 pi) = -1
+  A3: Ladungen (Eigenwerte von G/i): [-1.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5  0.5  0.5  0.5  0.5  0.5  0.5
+  0.5  1.5]
+      auf dem Kern span{1, e8}: G = +1.5000 * (Drehung), auf jeder Ebene (e_i, e_(8+i)): +0.50, +0.50, +0.50, +0.50, +0.50, +0.50, +0.50
+  A4: Automorphismus-Defekt von S(theta) und -S(theta) (0 = Algebra-Automorphismus von S)
+     theta =  60: S: 1.37e+00, -S: 1.37e+00
+     theta = 120: S: 2.00e+00, -S: 3.57e-15
+     theta = 180: S: 1.00e+00, -S: 1.00e+00
+     theta = 240: S: 5.33e-15, -S: 2.00e+00
+     theta = 360: S: 2.00e+00, -S: 1.31e-14
+     theta = 480: S: 9.55e-15, -S: 2.00e+00
+     theta = 720: S: 2.62e-14, -S: 2.00e+00
+     Ordnung von S(2 pi/3): 6;  S(2pi/3)^3 = -1: 4.7e-15
+     S(pi/3) auf dem Kern: 1 -> [ 0. -1.], e8 -> [1. 0.] (Vierteldrehung im Kern)
+     [G, L(e8)] = 1.6e-15
+     [G, R(e8)] = 1.5e-15
+
+Teil B (blind): gemischte Relation K_ij = L_b(e_i) L_a(e_j) + L_b(e_j) L_a(e_i), a = 0.7, b = 0.2
+  Diagonale: K_ii = -2[cos(a-b) + sin(a-b) E_i] mit E_i^2 = -1: 0.0e+00
+  E_i fuer alle i gleich? max |E_1 - E_i| = 2.000
+  E_i = -L(e_i) L(e_(8+i)): 0.0e+00
+  Nebendiagonale max |K_ij|, i != j: 0.9589 (0 waere 'komplexe Zahl')
+  Summe E_i im Vergleich: |sum E_i - (-6 L8 ... )|: sum E_i = a L8 + b R8 mit a = +1.0000, b = +6.0000, Rest 8.9e-16
+  alle E_i auf dem Kern gleich: 1 -> +1e8, +1e8, +1e8, +1e8, +1e8, +1e8, +1e8
+  Elementebene (H241): Skalarteil von u_b(p) u_a(q) = -(p.q)[cos(a-b) + sin(a-b) e8]: Rest 4.4e-16
+
+Teil C (blind): Auslese der drei Kopien fuer das mitgedrehte Feld F(theta) = S(theta) F0
+  C-Wortlaut: F0 = 1 (Kern). F(theta) = (Skalar, e8, Kopien-Ueberlappe)
+     theta =   0: Skalar +1.000000 (cos(3 theta/2) = +1.000000), e8 +0.000000, Kopien [0. 0. 0.]
+     theta =  30: Skalar +0.707107 (cos(3 theta/2) = +0.707107), e8 -0.707107, Kopien [ 0. -0. -0.]
+     theta =  60: Skalar +0.000000 (cos(3 theta/2) = +0.000000), e8 -1.000000, Kopien [ 0. -0. -0.]
+     theta =  90: Skalar -0.707107 (cos(3 theta/2) = -0.707107), e8 -0.707107, Kopien [ 0. -0. -0.]
+     theta = 180: Skalar +0.000000 (cos(3 theta/2) = -0.000000), e8 +1.000000, Kopien [ 0. -0.  0.]
+  => Der Kern bleibt im Kern (Ladung 3/2); aus F0 im Kern entsteht keine k-abhaengige Auslese. Kriterium C nach Wortlaut: nicht erfuellt.
+  Abweichung von der Vorab-Notiz (nachtraeglich): F0 = 1 + u_0(p), Einheitsfeld der Kopie 1
+     Skalar = cos(3 theta/2), e8-Teil = -+sin(3 theta/2), Kopien-Ueberlapp k = cos(theta/2 +- theta_k): Rest 3.0e-13
+     => mit delta = theta/2: Auslese a_k = cos(3 delta) + cos(delta + 2 pi k/3)  (Halbwinkel fuer den Richtungsteil, dreifache Ladung fuer den Kern)
+     starre Familie a_k(delta), Koide K = sum a^2/(sum a)^2 = 1/3 + 1/(6 cos^2 3 delta):
+       delta = pi/12 (Im-Baum)   : a = [1.673033 0.       0.448288], K = 0.666667
+       delta = pi/12 - x         : a = [1.761298 0.107313 0.489052], K = 0.603187
+       delta = pi/6 (Re-Baum)    : a = [ 0.866025 -0.866025  0.      ], K = 18518517328675968.000000
+       delta = 0                 : a = [2.  0.5 0.5], K = 0.500000
+     bei pi/12: sqrt2 * a_k = Brannen-Wurzeln 1 + sqrt2 cos(pi/12 + 2 pi k/3): Rest 1.6e-16; kleinste Wurzel 0.0e+00
+     Kern bei 45 Grad festgehalten, nur der Richtungsteil gedreht: a_k = 1/sqrt2 + cos(delta + 2 pi k/3) => K = 2/3 fuer jedes delta:
+       delta = 0.2222221: K = 0.666666666667, Wurzeln*sqrt2 = [2.379438 0.04035  0.580212]
+       delta = 0.4840215: K = 0.666666666667, Wurzeln*sqrt2 = [ 2.251764 -0.195808  0.944044]
+       delta = 0.3000000: K = 0.666666666667, Wurzeln*sqrt2 = [ 2.35105  -0.037462  0.686412]
+     Erzeuger der reinen Richtungsdrehung: (L8 - R8)/2; auf dem Kern null: 0.0e+00; Ladungen [-1.  0.  1.]
+  Leck-Energie (H238) in Kern-Sprache: 42 sin^2(3 theta) = 168 a^2 b^2 mit Kern a + b e8 = exp(3 theta/2): Rest 1.4e-14
+  Gueltigkeitsbereiche (H245) in Kern-Sprache, Kernwinkel chi = 3 delta: Im-Sektor delta in [0, pi/12] <=> chi in [0, 45 Grad]; Re-Sektor delta in [0, pi/6] <=> chi in [0, 90 Grad]
+  N3 (nicht blind): Leck beider Sektoren mit theta = 2 delta, Versatz phi: sin^2(pi/2 - 6 phi) + sin^2(pi - 6 phi) = 1: Rest 8.9e-16
+
+Teil D (blind): parameterfreie ausgezeichnete Winkel gegen delta_Im = pi/12 - x und delta_Re = pi/6 - x (Fenster 1 % von x)
+  Kandidatenwinkel: 168; Zufallserwartung fuer Treffer: 0.13; Treffer: 0
+  zum Vergleich: Kandidaten genau auf den Baumlagen pi/12 oder pi/6 (mod 2 pi/3): 26
+
+Zufallskontrolle: andere Paarungen e_i -> s_i e_(8+sigma(i)) (vorzeichenbehaftete Permutationen) als Kreis von Richtungsraeumen
+  3000 zufaellige Paarungen: 0 erfuellen die Clifford-Bedingung fuer theta = 0,61 (mit e8)
+  Kontrolle 2: zufaellige Einheitsrichtung n in Im S statt e8 als feste achte Richtung, gleiche Rechnung fuer G
+    Clifford-Menge mit zufaelliger achter Richtung: 0 von 200 (e8 ist ausgezeichnet)
+
+Gesamturteil nach Vorab: A2 erfuellt (S(2 pi) = -1), C nach Wortlaut nicht erfuellt => traegt teilweise. D: kein Treffer.

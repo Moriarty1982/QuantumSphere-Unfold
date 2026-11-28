@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**28.11.2026, Test H247 (Spin-Lift der Feldgleichung auf dem Kopien-Kreis):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise; φ bleibt Messzahl.
+
 **28.11.2026, Companion-Runde v4.10.0-r76:** Forschungsstand, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs und Versionen-und-Quellen ergänzt: Zweigvorzeichen als Folge geführt, Register-Nachzug.
 
 **28.11.2026, Entscheidung zu H245:** Forschungsstand ergänzt: Zweigvorzeichen wird als Folge der Gültigkeitsbedingungen geführt (Autor, 22:37).
