@@ -17,6 +17,7 @@ from qam.store.snapshots import create_snapshot
 from qam.tools.store_koide_branch import run as store_koide
 from qam.tools.store_example import run as matrix_example
 from qam.tools.register_v5_research_notes import register_research_notes
+from qam.tools.register_frame_premises import register_frame_premises
 from qam.tools.document_index import build_index
 
 
@@ -132,6 +133,8 @@ def configure(database, destination):
         source_files[path] = hashlib.sha256((repo / path).read_bytes()).hexdigest()
     research_notes, research_sources = register_research_notes(database, repo)
     source_files.update(research_sources)
+    frame_premises, frame_sources = register_frame_premises(database, repo, research_notes)
+    source_files.update(frame_sources)
     snapshot = create_snapshot(database, 'v5-dual-document-assemblies')['snapshot_hash']
     # Importer source order follows the manuscript's literal input traversal.
     # Include files without theorem environments too (preamble, opening, etc.).
@@ -164,7 +167,7 @@ def configure(database, destination):
     document_index = build_index(repo, database, physics_root / physics_entry)
     result = {'snapshot_hash': snapshot, 'physics': physics, 'full': full, 'exports': exports,
               'physics_sections': len(sections), 'full_statements': sum(len(s['members']) for s in full_sections),
-              'research_notes': research_notes, 'document_index': document_index}
+              'research_notes': research_notes, 'frame_premises': frame_premises, 'document_index': document_index}
     (destination / 'editions.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     for name, key in [('physics', physics), ('full', full)]:
         edition = read_edition(database, key)
