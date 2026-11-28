@@ -48,8 +48,12 @@ class PlotModuleTests(unittest.TestCase):
         # Same layout exactly; pixels may differ slightly with the system's font and FreeType setup
         # (bit-identical on the machine that made the stored PNG, a few antialiased glyph pixels elsewhere).
         self.assertEqual(fresh.shape, stored.shape)
-        changed = float((np.abs(fresh - stored).max(axis=-1) > 0.02).mean())
-        self.assertLess(changed, 0.01, f'{changed:.2%} of the pixels differ')
+        mask = np.abs(fresh - stored).max(axis=-1) > 0.02
+        changed = float(mask.mean())
+        rows, cols = np.nonzero(mask)
+        where = (f'rows {rows.min()}-{rows.max()}, cols {cols.min()}-{cols.max()}, '
+                 f'row histogram {np.bincount(rows // 100).tolist()}') if len(rows) else 'none'
+        self.assertLess(changed, 0.01, f'{changed:.2%} of the pixels differ; {where}')
 
     def test_svg_and_paper_style(self):
         from qam.tools.plot_figures import render, write
