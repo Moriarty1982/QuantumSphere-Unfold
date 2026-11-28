@@ -11,7 +11,6 @@ import unittest
 
 PLOTTING = all(importlib.util.find_spec(name) for name in ('matplotlib', 'scipy', 'sympy'))
 REPO = Path(__file__).resolve().parents[2]
-FRAMES = REPO / 'notes/research/frames_kugelbild_2026_11_26'
 
 
 @unittest.skipUnless(PLOTTING, 'matplotlib, scipy and sympy are needed for the graphics module')
@@ -35,31 +34,27 @@ class PlotModuleTests(unittest.TestCase):
         self.assertEqual(latex_text('a ~ b $x~y$'), r'a \textasciitilde{} b $x~y$')
         self.assertEqual(latex_text('R  Ruheframe'), r'R\enspace{}Ruheframe')
 
-    @unittest.skipUnless(sys.platform.startswith('linux'), 'pixel comparison against the Linux-built PNG')
-    def test_module_reproduces_research_figure(self):
+    def test_module_reproduces_research_figures(self):
+        """All five frame figures: module output equals the pre-module script, pixel for pixel, same machine.
+
+        The comparison runs against a verbatim copy of the old script (testdata/) rather than the stored PNGs,
+        because glyph rasterisation depends on the FreeType build (pip wheels vs. system FreeType).
+        """
         from qam.tools.plot_figures import write
         import matplotlib.image as image
         import numpy as np
 
-        with TemporaryDirectory() as folder:
-            write('frames_B_schnitt', folder, 'de', formats=('png',))
-            fresh = image.imread(Path(folder) / 'frames_B_schnitt_de.png')
-        stored = image.imread(FRAMES / 'frames_B_schnitt_de.png')
-        # Same layout exactly; pixels may differ slightly with the system's font and FreeType setup
-        # (bit-identical on the machine that made the stored PNG, a few antialiased glyph pixels elsewhere).
-        self.assertEqual(fresh.shape, stored.shape)
-        # Glyph rasterisation differs between machines (GitHub runner vs. the PC that made the PNG), so the
-        # comparison is made on 10x10 block averages: a moved or missing element shows, antialiasing does not.
-        def blocks(img):
-            h, w = (img.shape[0] // 10) * 10, (img.shape[1] // 10) * 10
-            return img[:h, :w, :3].reshape(h // 10, 10, w // 10, 10, 3).mean(axis=(1, 3))
-        diff = float(np.abs(blocks(fresh) - blocks(stored)).max())
-        import matplotlib.ft2font as ft
-        from matplotlib import font_manager
-        env = (f'freetype {ft.__freetype_version__} ({ft.__freetype_build_type__}), '
-               f'DejaVu Sans -> {font_manager.findfont("DejaVu Sans")}, '
-               f'DejaVu Sans:oblique -> {font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans", style="oblique"))}')
-        self.assertLess(diff, 0.04, f'largest 10x10 block difference {diff:.3f}; {env}')
+        legacy = Path(__file__).resolve().parent / 'testdata' / 'frames_kugelbild_legacy.py'
+        with TemporaryDirectory() as old, TemporaryDirectory() as new:
+            run = subprocess.run([sys.executable, str(legacy), '--lang', 'en', '--out', old],
+                                 capture_output=True, text=True, timeout=300)
+            self.assertEqual(run.returncode, 0, run.stderr[-2000:])
+            for name in ('frames_A_kugel', 'frames_B_schnitt', 'frames_C_je_frame', 'frames_D_hc', 'frames_gesamt'):
+                write(name, new, 'en', formats=('png',))
+                a = image.imread(Path(old) / f'{name}_en.png')
+                b = image.imread(Path(new) / f'{name}_en.png')
+                self.assertEqual(a.shape, b.shape, name)
+                self.assertEqual(float(np.abs(a - b).max()), 0.0, name)
 
     def test_svg_and_paper_style(self):
         from qam.tools.plot_figures import render, write
