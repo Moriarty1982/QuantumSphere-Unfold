@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### Bilanz der Setzungen im Lepton-, Mischungs- und Feldgleichungsbild (29.11.2026, nach H251)
+Gemessen sind drei Zahlen: φ, μ_e, μ_ν. Hergeleitet sind Zweigvorzeichen (H245), Spinor und ℤ₆ (H247), TM1, v₀, K₂ und die θ₁₃-Stärke (H173, H205–H207,
+H249). Das θ₁₂-Vorzeichen ist seit H251 kein Datenbit mehr, hängt aber an einer neuen Setzung (Kernphasen-Bedingung). Getauscht wurden: Autor-Vorzeichen →
+Folge (−1), H176-Fit → K₂ + φ (−1), w = √2 → Normierung, Zusatzterm S+d → G_anti-Familie. Sieben neue Setzungen (H246–H251) fehlen im Secure-Boot-Kern v1
+(PR #443) und brauchen Kern v2. Größter Hebel: eine Wirkung für die Kopplung Störung ↔ Spinorfeld (bis zu 5 Setzungen); nächster klar umrissener Schritt:
+die nachträgliche Stärke-Regel κ = tan x / cos a herleiten. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/bilanz_setzungen_2026_11_29/`.
+
 ### θ₁₂-Vorzeichen aus der Chiralität der Feldgleichung (29.11.2026, Test H251/k468)
 **Urteil: trägt teilweise** (wie vorab erwartet; Vorab 189b11b, Schlusskette teils nicht blind). Python und Wolfram stimmen exakt überein.
 - **Exakt:** Unter der Linksmultiplikation L(e₈), mit der die Feldgleichung D = ∂₀ + Σ L(eᵢ)∂ᵢ gebaut ist, trägt der Kern des Feldes die Phase −3δ,
