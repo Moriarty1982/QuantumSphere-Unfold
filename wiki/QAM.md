@@ -759,6 +759,10 @@ Eine verletzte Gültigkeitsbedingung ergibt `guard`, eine fehlerhafte Anfrage `r
 
 - **H227-Massenformel** (`lep.h227-masses`): Aus drei Eingaben (φ, μ_e, μ_ν) entstehen die sechs Leptonenmassen, Σm_ν, m_β, der Bereich von m_ββ und die Koide-Werte. Normal gerechnet wird mit μ_e aus m_e und μ_ν aus Δm²₃₁. Das Zweigvorzeichen folgt wie in r76.9 aus √m ≥ 0 und N̂ reell; ist eine der beiden Bedingungen verletzt, gibt das Rezept `guard`. Bei den Default-Eingaben reproduziert es die eingefrorenen Registerwerte, Σm_ν = 59,30 ± 0,24 meV. Der Beleg nennt die Eintragshashes des Registers v5.6.0. φ bleibt gemessen, und die Massen sind nicht blind.
 
+## Secure Boot: versiegelter Kern der Setzungen (28.11.2026)
+
+Unter `qam/boot/` liegt eine Startschicht. Ihr Kern `kernel_v1.json` listet alle Setzungen, auf denen Aussagen des Projekts beruhen dürfen: Frame-Gleichberechtigung (Tausch J), Zählpostulat r67.P, Feldwert in der Stufe, Dirac-Prinzip, N̂ reell (H173) und die übrigen Setzungen, dazu die gemessenen Eingaben. Der Kern ist per SHA-256 versiegelt (`KERNEL_HASH` in `secure_boot.py`). Beim Start (`python -m qam.boot.secure_boot`) prüft die Schicht das Siegel und das eingefrorene Register samt seiner QAM-Akte. Die Forschungsrezepte prüft sie über Proben (`probes_v1.json`) und die Postulat-Kennungen der Aussagen-Datenbank. Jede gesetzte Prämisse muss auf einen Kerneintrag zurückgehen, sonst wird die Aussage abgewiesen. Der Bericht `boot_report_v1.md` (`--report`) nennt für jede Aussage die Setzungen, auf denen sie ruht. Stand: 33 Aussagen, keine Abweisung. Eine neue Setzung in einem Rezept braucht einen neuen Kerneintrag, also eine neue Kernversion mit neuem Siegel; still kann keine Setzung hinzukommen. Die Figureneinträge (PR #438) sind noch nicht auf `main` und deshalb noch nicht im Boot.
+
 ## Drei Fehler, drei Regeln
 
 | Fehler | Regel | TeX (`qam.sty`) | Lean (`QAM.Provenance`, `QAM.QamFile`) |
