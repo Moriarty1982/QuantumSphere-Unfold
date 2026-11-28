@@ -823,6 +823,9 @@ def research_mml(db, interface, request, module, function, *, trace=None):
     from scripts.qsc_audit import tensor_grammar_check as tensor
 
     receipt, roots = adapter_receipt(interface, request)
+    linked = getattr(module, "premise_roots", lambda arguments: [])(request.get("arguments"))
+    if isinstance(roots, list) and linked:
+        roots = [*linked, *(root for root in roots if root not in linked)]
     attach_premises(db, receipt, roots, trace)
     receipt["adapter_hash"] = tensor.digest_bytes(Path(__file__).read_bytes())
     receipt["recipe_hash"] = tensor.digest_bytes(Path(module.__file__).read_bytes())
