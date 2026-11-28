@@ -1,0 +1,424 @@
+{
+ "format": "qsc-boot-kernel/1",
+ "version": "kernel-v1",
+ "date": "2026-11-28",
+ "rule": "Every statement of the project chains must rest on these entries only. A set premise that matches no entry is rejected at boot. Changing an entry changes the kernel hash; the new kernel needs a new version.",
+ "scope": "The kernel lists what is set, not what is true: postulates, settings, identifications, readings, fitted choices, placeholders, conventions and cited theorems, plus the measured inputs. OP1-OP5 stay open.",
+ "set": [
+  {
+   "id": "J",
+   "class": "postulate",
+   "statement": "Equal standing of the frames: the exchange J is a symmetry; K = 2/3 follows under J",
+   "source": "r63.7, adopted 26 Nov 2026",
+   "match": [
+    "postulate j",
+    "equal standing of the frames",
+    "k = 2/3",
+    "k=2/3"
+   ],
+   "exact": [],
+   "store_ids": [
+    "postulate-frame-equality-r63-7"
+   ]
+  },
+  {
+   "id": "r67.P",
+   "class": "postulate",
+   "statement": "Counting rule: weight 2 per spin, Casimir area sqrt(j(j+1)), one bit in T; beta_sym and gamma_L are computed from it",
+   "source": "r67, adopted 26 Nov 2026 (OP1: derive it)",
+   "match": [
+    "counting postulate",
+    "counting rule",
+    "counting equation",
+    "beta_sym^2 from the postulate"
+   ],
+   "exact": [],
+   "store_ids": [
+    "postulate-counting-rule-r67-p"
+   ]
+  },
+  {
+   "id": "field-value-in-level",
+   "class": "setting",
+   "statement": "The field value lives in the HS level itself (not in a general Clifford algebra)",
+   "source": "k452, r76.1a",
+   "match": [
+    "field value lives in the level"
+   ],
+   "exact": []
+  },
+  {
+   "id": "dirac-principle",
+   "class": "setting",
+   "statement": "Dirac principle: every level has a first-order field equation whose square is the wave equation",
+   "source": "k452, r76.1a",
+   "match": [
+    "dirac principle"
+   ],
+   "exact": []
+  },
+  {
+   "id": "twist-every-wall",
+   "class": "setting",
+   "statement": "Twist g = -1 at every wall (division tower)",
+   "source": "k449, k452, r76.1a",
+   "match": [
+    "twist g = -1"
+   ],
+   "exact": []
+  },
+  {
+   "id": "N-hat-real",
+   "class": "setting",
+   "statement": "N-hat real in the Re sector",
+   "source": "H173",
+   "match": [
+    "n-hat real"
+   ],
+   "exact": []
+  },
+  {
+   "id": "sqrt-m-nonneg",
+   "class": "reading",
+   "statement": "sqrt(m) >= 0 for the charged leptons (reading of the measured quantity)",
+   "source": "H245, r76.9",
+   "match": [
+    "sqrt(m) >= 0"
+   ],
+   "exact": []
+  },
+  {
+   "id": "brannen-H99",
+   "class": "setting",
+   "statement": "Brannen form in both lepton sectors with the H99 sector assignment (negative lightest neutrino root)",
+   "source": "r73, r75.2, H99",
+   "match": [
+    "brannen form",
+    "h99",
+    "sector assignment re"
+   ],
+   "exact": []
+  },
+  {
+   "id": "q-to-0-minus",
+   "class": "setting",
+   "statement": "The coefficient q of the branch-choice term carries only a sign, q -> 0^-",
+   "source": "H236, r74.10",
+   "match": [
+    "q -> 0^-"
+   ],
+   "exact": []
+  },
+  {
+   "id": "branch-sign-author",
+   "class": "setting",
+   "statement": "Sign of the branch-choice term set by the author",
+   "source": "r73.6 (v5.6.0)",
+   "match": [
+    "branch sign (author)"
+   ],
+   "exact": [],
+   "note": "From r76.9 a consequence of N-hat-real and sqrt-m-nonneg; kept in the kernel because the frozen register v5.6.0 lists it as set"
+  },
+  {
+   "id": "scales-fitted",
+   "class": "fitted",
+   "statement": "Lepton scales fitted: mu_e from the electron pole mass, mu_nu from Delta m^2_31",
+   "source": "H227, r75.2",
+   "match": [
+    "scale mu_nu fitted",
+    "scales fitted"
+   ],
+   "exact": []
+  },
+  {
+   "id": "mbb-sign-reading",
+   "class": "reading",
+   "statement": "Brannen sign reading of m_betabeta",
+   "source": "H227",
+   "match": [
+    "sign reading"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H100-B-one-scale",
+   "class": "setting",
+   "statement": "Candidate B of H100: one scale",
+   "source": "H100",
+   "match": [
+    "one scale (b)"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H100-C-sumino",
+   "class": "setting",
+   "statement": "Candidate C of H100: Sumino c = 1",
+   "source": "H100",
+   "match": [
+    "sumino"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H9-reading",
+   "class": "identification",
+   "statement": "Reading |U_e2|^2 = beta_sym^2",
+   "source": "H9",
+   "match": [
+    "reading |u_e2|",
+    "identifications of h9 and h96"
+   ],
+   "exact": []
+  },
+  {
+   "id": "one-field-form",
+   "class": "setting",
+   "statement": "One-field form of the mixing model",
+   "source": "H176, H206-H208",
+   "match": [
+    "one-field form"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H176-fit",
+   "class": "fitted",
+   "statement": "Direction (K_1+K_2)/sqrt2 and x = 0.04478 fitted",
+   "source": "H176",
+   "match": [
+    "x=0.04478 fitted"
+   ],
+   "exact": []
+  },
+  {
+   "id": "extra-term-Sd",
+   "class": "setting",
+   "statement": "Extra term S+d allowed, not derived",
+   "source": "H208",
+   "match": [
+    "extra term s+d"
+   ],
+   "exact": []
+  },
+  {
+   "id": "TM2-reading",
+   "class": "reading",
+   "statement": "TM2 reading of r55",
+   "source": "r55, H42/H46",
+   "match": [
+    "tm2 reading"
+   ],
+   "exact": []
+  },
+  {
+   "id": "mask-W",
+   "class": "setting",
+   "statement": "Mask W_l of r57",
+   "source": "r57",
+   "match": [
+    "mask w_l"
+   ],
+   "exact": []
+  },
+  {
+   "id": "forms-SK",
+   "class": "setting",
+   "statement": "Forms S/K of r55",
+   "source": "r55",
+   "match": [
+    "forms s/k"
+   ],
+   "exact": []
+  },
+  {
+   "id": "CT-004",
+   "class": "placeholder",
+   "statement": "Counter-term placeholder CT-004 (counting rule per frame as string endpoints)",
+   "source": "counter-term register",
+   "match": [
+    "ct-004"
+   ],
+   "exact": []
+  },
+  {
+   "id": "CT-001-002",
+   "class": "placeholder",
+   "statement": "Counter-term placeholders CT-001, CT-002",
+   "source": "counter-term register (H102)",
+   "match": [
+    "ct-001",
+    "ct-002"
+   ],
+   "exact": []
+  },
+  {
+   "id": "S1",
+   "class": "setting",
+   "statement": "Setting S1: CP from the family structure in both sectors",
+   "source": "H125",
+   "match": [
+    "setting s1"
+   ],
+   "exact": []
+  },
+  {
+   "id": "V1",
+   "class": "setting",
+   "statement": "Setting V1: each horizon crossing is a T quantum",
+   "source": "H105",
+   "match": [
+    "setting v1"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H96-identification",
+   "class": "identification",
+   "statement": "Identification Omega_M = beta_sym^2",
+   "source": "H96",
+   "match": [
+    "omega_m=beta^2",
+    "identifications of h9 and h96"
+   ],
+   "exact": []
+  },
+  {
+   "id": "epoch-today",
+   "class": "setting",
+   "statement": "Epoch 'today' for the cosmological readout",
+   "source": "H96",
+   "match": [
+    "epoch today"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H15-relation",
+   "class": "identification",
+   "statement": "Relation cot(theta_W) = gamma_L",
+   "source": "H15",
+   "match": [
+    "cot(theta_w)=gamma_l"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H102-relation",
+   "class": "identification",
+   "statement": "Relation Phi_e = pi/4 - gamma_M/2",
+   "source": "H102",
+   "match": [],
+   "exact": [
+    "relation"
+   ]
+  },
+  {
+   "id": "circulant-tree",
+   "class": "setting",
+   "statement": "Circulant sector, tree level, pole-mass scheme, no running",
+   "source": "H214, r75.2",
+   "match": [
+    "circulant sector",
+    "tree level"
+   ],
+   "exact": []
+  },
+  {
+   "id": "common-rotation",
+   "class": "setting",
+   "statement": "The common offset is a rotation angle phi (not a scale)",
+   "source": "H221, r73.4",
+   "match": [
+    "common rotation phi"
+   ],
+   "exact": []
+  },
+  {
+   "id": "H138-copies",
+   "class": "setting",
+   "statement": "Three octonion (G2) copies of H138 with phases g*2pi/3",
+   "source": "H138",
+   "match": [
+    "of h138",
+    "taken from h138"
+   ],
+   "exact": []
+  },
+  {
+   "id": "cayley-dickson-k457",
+   "class": "convention",
+   "statement": "Cayley-Dickson convention (a,b)(c,d) = (ac - conj(d) b, da + b conj(c)), e8 the fourth wall",
+   "source": "k457/k458",
+   "match": [
+    "cayley-dickson convention"
+   ],
+   "exact": []
+  },
+  {
+   "id": "xor-reading",
+   "class": "reading",
+   "statement": "Reading 'XOR' for the linear parity and the product law",
+   "source": "H241",
+   "match": [
+    "reading 'xor'"
+   ],
+   "exact": []
+  },
+  {
+   "id": "embedding-e8",
+   "class": "convention",
+   "statement": "Embedding i -> wall e8",
+   "source": "H242",
+   "match": [
+    "i -> wall e8"
+   ],
+   "exact": []
+  },
+  {
+   "id": "kernel-e3",
+   "class": "convention",
+   "statement": "Kernel directions e1, e2, e3 = e1 e2 in O",
+   "source": "H242",
+   "match": [
+    "kernel directions e1, e2, e3"
+   ],
+   "exact": []
+  },
+  {
+   "id": "spectral-class-k462",
+   "class": "convention",
+   "statement": "Spectral class delta -> -delta, delta -> delta + 2pi/3, fundamental domain [0, pi/3]",
+   "source": "k462",
+   "match": [
+    "spectral class"
+   ],
+   "exact": []
+  },
+  {
+   "id": "radon-hurwitz-adams",
+   "class": "cited_theorem",
+   "statement": "Radon-Hurwitz count of vector fields on spheres (Adams 1962)",
+   "source": "k452",
+   "match": [
+    "cited theorem"
+   ],
+   "exact": []
+  }
+ ],
+ "measured": {
+  "phi": "common rotation angle phi = 0.0395773 (r73, r74)",
+  "dm2_31": "Delta m^2_31",
+  "dm2_21": "Delta m^2_21",
+  "mixing_data": "mixing data for m_beta, m_betabeta",
+  "pole_masses": "charged-lepton pole masses",
+  "nufit_6_1": "NuFIT 6.1",
+  "theta13": "theta_13",
+  "r57_window_data": "data of the r57 windows",
+  "sign_J_CKM": "sign of J_CKM",
+  "m_Z": "Z mass",
+  "m_e": "electron pole mass",
+  "m_mu": "muon pole mass"
+ }
+}
