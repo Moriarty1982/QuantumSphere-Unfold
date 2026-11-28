@@ -62,6 +62,10 @@ $\beta_{\mathrm{sym}} \approx 0{,}549$ wird aus zwei veröffentlichten Barbero�
 Neutrino-Wurzel; TM1 heißt „Feldrichtung senkrecht auf einer Kopie“, mit θ₁₃ ∝ √x. ℤ₃ dreht die θ₁₂-Ebene um −120°, und der Halbschritt −30° liegt neben
 dem Datenwinkel, das Vorzeichen ist aber gesetzt. Majorana-Parität und φ werden nicht festgelegt; m_ββ = 3,4 bzw. 3,9 meV. OP4 bleibt offen.
 
+**Test H250/k467, 28.11.2026 (widerlegt):** Keine kanonische Orientierungsabbildung zwischen Halbwinkel und G_anti legt das Vorzeichen der θ₁₂-Richtung
+fest; das Fourier-Dual der beiden ℤ₃ ist nicht eichinvariant. Neuer Kandidat a = −δ_ν = −27,7° (Vorzeichen gesetzt) mit θ₁₂ +0,4σ, θ₁₃ −1,2σ.
+Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 meV. OP4 bleibt offen.
+
 **Test H247/k464, 28.11.2026 (trägt teilweise):** Die Feldgleichungen erster Ordnung des Kopien-Kreises sind eine Gleichung in einem mitgedrehten
 Spinorfeld (S(2π) = −1, Erzeuger −½L(e₈) − R(e₈)); der Kopien-Schritt erzeugt ℤ₆. Kern und Richtungen laufen mit Ladung 3 : 1, daher gehört zur
 Brannen-Phase δ die Kernphase 3δ. Die starre Familie hat K = ⅔ genau am Baum π/12. Der Versatz φ wird dadurch nicht festgelegt (kein Treffer unter

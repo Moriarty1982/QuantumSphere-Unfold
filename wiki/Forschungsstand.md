@@ -1,5 +1,16 @@
 # Forschungsstand
 
+### θ₁₂-Vorzeichen aus einer Orientierungsabbildung: nicht festgelegt (28.11.2026, Test H250/k467)
+**Urteil: widerlegt** (Vorab cc9c6e0, erwartet war „trägt teilweise“). Keine kanonische Abbildung zwischen dem Halbwinkel des Feldes und der θ₁₂-Ebene
+G_anti legt das Vorzeichen der θ₁₂-Richtung fest. Python und Wolfram stimmen überein.
+- **Exakt:** G_anti koppelt nur Kopie 0 (Nabe) an die Kopien 1 und 2; der Winkel a ist eine Kopplungsphase. Die zwei ℤ₃ (Uhr T, Kopien-Verschiebung)
+  sind Fourier-dual. Das Fourier-Dual des Feldes hängt von den Phasen der Ladungsbasis ab; eichinvariant ist nur der Kern 3δ.
+- **Neuer Kandidat (Vorzeichen gesetzt):** a = −δ_ν = −27,7° (Feld relativ zur Nabe). Mit der Stärke-Regel „K₂-Anteil = tan x“: θ₁₃ −1,2σ,
+  θ₁₂ +0,4σ, θ₂₃ +1,4σ, δ_CP ≈ 100° (blind gerechnet, Regel gesetzt).
+- **Majorana:** Die Spinor-Lesart (Phase π/2 für ν₁) ist unter S(2π) nicht invariant und fällt weg. Offen bleiben m_ββ = 3,44 meV (Vorzeichen) und
+  3,94 meV (+,+,+).
+- Das offene Bit ist die Orientierung der Fourier-Dualität. Es könnte aus einer Feldgleichung folgen, die die beiden ℤ₃ ungleich behandelt.
+
 ### Mischung im Spinorbild: exakte Übersetzung, aber keine neue Festlegung (28.11.2026, Test H249/k466)
 **Urteil: trägt teilweise** (wie vorab erwartet). Vorab-Notiz dcdfeab; Python und Wolfram stimmen überein. OP4 bleibt offen, φ bleibt Messzahl.
 - **Exakt (nicht blind):** Mit den Kopien-Überlappen o_k = cos(δ_ν + 2πk/3) aus H247 gilt c = √2·o₁ und b² = −o₀o₂.
