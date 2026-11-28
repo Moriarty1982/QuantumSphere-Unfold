@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**28.11.2026, Test H246 (θ₁₂ mit der ℤ₃-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Korrektur zu H208.
+
 **28.11.2026, Companion-Runde v4.10.0-r76:** Forschungsstand, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs und Versionen-und-Quellen ergänzt: Zweigvorzeichen als Folge geführt, Register-Nachzug.
 
 **28.11.2026, Entscheidung zu H245:** Forschungsstand ergänzt: Zweigvorzeichen wird als Folge der Gültigkeitsbedingungen geführt (Autor, 22:37).
