@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 import sqlite3
 
+LATEST = 8
+CATALOGUE_ADDITIONS = (7, 8)
+
 
 def apply_sql(db, path):
     # Execute complete statements without executescript's implicit commit.
@@ -30,29 +33,38 @@ def initialize(path):
         db.execute('BEGIN IMMEDIATE')
         exists = db.execute("SELECT 1 FROM sqlite_master WHERE name='qstore_schema'").fetchone()
         versions = db.execute('SELECT version FROM qstore_schema ORDER BY version').fetchall() if exists else []
-        if len(versions) > 7 or versions != [(n,) for n in range(1, len(versions) + 1)]:
+        if len(versions) > LATEST or versions != [(n,) for n in range(1, len(versions) + 1)]:
             raise ValueError(f'Unsupported store schema versions: {versions}')
         if not versions:
             apply_sql(db, resources / 'schema_v1.sql')
             db.executemany('INSERT INTO qstore_object_types VALUES (?,?)', catalogue.items())
             db.execute('INSERT INTO qstore_ledger(event_type,payload_json) VALUES (?,?)',
                        ('schema-initialized', json.dumps({'schema': 1, 'catalogue': 'catalogue_v1.json'})))
-        # Schema v7 adds the counterterm types; earlier stores must still hold exactly catalogue v1.
-        additions = json.loads((resources / 'catalogue_v7.json').read_text(encoding='utf-8'))
-        expected = {**catalogue, **additions} if (7,) in versions else catalogue
+        # Later schemas add object types (v7: counterterms, v8: figures); a store must hold exactly
+        # catalogue v1 plus the additions of the schemas it has already applied.
+        additions = {version: json.loads((resources / f'catalogue_v{version}.json').read_text(encoding='utf-8'))
+                     for version in CATALOGUE_ADDITIONS}
+
+        def expected_types(applied):
+            result = dict(catalogue)
+            for version, names in additions.items():
+                if (version,) in applied:
+                    result.update(names)
+            return result
+
         stored = dict(db.execute('SELECT name,description FROM qstore_object_types'))
-        if stored != expected:
-            raise ValueError('Stored type catalogue differs from catalogue_v1.json/catalogue_v7.json')
-        for version in range(2, 8):
+        if stored != expected_types(versions):
+            raise ValueError('Stored type catalogue differs from the catalogue files of its schema versions')
+        for version in range(2, LATEST + 1):
             if (version,) not in versions:
                 apply_sql(db, resources / f'schema_v{version}.sql')
                 db.execute('INSERT INTO qstore_ledger(event_type,payload_json) VALUES (?,?)',
                            ('schema-migrated', json.dumps({'schema': version})))
         stored = dict(db.execute('SELECT name,description FROM qstore_object_types'))
-        if stored != {**catalogue, **additions}:
-            raise ValueError('Migrated type catalogue differs from catalogue_v1.json/catalogue_v7.json')
+        if stored != expected_types([(n,) for n in range(1, LATEST + 1)]):
+            raise ValueError('Migrated type catalogue differs from the catalogue files')
         db.commit()
-        return {'schema': 7, 'object_types': len(stored),
+        return {'schema': LATEST, 'object_types': len(stored),
                 'objects': db.execute('SELECT count(*) FROM qstore_objects').fetchone()[0]}
     except Exception:
         db.rollback()
