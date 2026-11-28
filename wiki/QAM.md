@@ -1,5 +1,15 @@
 # QAM – Buchführungsprüfung für Forschungstexte
 
+## Wie die Werkzeuge zusammenarbeiten
+
+**Stand: 28. November 2026.** QAM beschreibt Aussagen, Prämissen, Frames und Guards. Das LaTeX-Paket `qam.sty` prüft diese Angaben beim Satz und exportiert sie als `.qam`. Lean prüft den exportierten Datensatz unabhängig und beweist Eigenschaften der Prüfregeln. MML formuliert Ausführungsaufträge. MMA prüft deren Kontext, führt unterstützte Operationen aus und hält Status und Prämissenspur im Beleg fest.
+
+Qiskit simuliert explizite Quantenschaltungen. Wolfram Language rechnet symbolisch und exakt. Beim SystemVerilog-Coprozessor dienen beide als Gegenprobe für die Zustandsentwicklung. Der Coprozessor simuliert Clifford+T-Gatter auf zwei Qubits mit exakten Koeffizienten. Sein optionaler Phasen-Guard prüft vor einem Befehl eine modellierte Spinorzelle. Bei einer Sperre bleibt der Zustand erhalten und der Kern meldet `guard` (Status 1) bis zum erneuten Laden oder Reset. Die MML-Anbindung für solche Quantenbänder und der entsprechende MMA-Belegpfad stehen im Bauplan. [Werkzeuge und Schnittstellen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/README.md) · [Coprozessor](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md)
+
+**English.** QAM records claims, premises, frames and guards. The LaTeX package checks these declarations during compilation and exports a `.qam` record. Lean independently checks that record and proves properties of the checking rules. MML expresses execution requests. MMA checks their context, executes supported operations and records the status and premise trace in a receipt.
+
+Qiskit simulates explicit quantum circuits. Wolfram Language handles symbolic and exact calculations. Both cross-check state evolution in the SystemVerilog coprocessor, which simulates two-qubit Clifford+T gates with exact coefficients. Its optional phase guard checks a model spinor cell before an instruction. When blocked, the core preserves the state and reports `guard` (status 1) until reload or reset. MML submission of quantum tapes and the corresponding MMA receipt path are planned. [Tools and interfaces](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/README.md) · [Coprocessor](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md)
+
 ## Ein QAM-Beleg zum Mitlesen
 
 ![Die in QAM deklarierte Feldfamilie und ihre Prämissen gehen in eine MML-READOUT-Anfrage ein. MMA liefert ein bedingtes Ergebnis mit Prämissenspur und Hash. Fehlt eine gespeicherte Prämisse, meldet der Lauf guard.](https://raw.githubusercontent.com/Moriarty1982/QuantumSphere-Unfold/refs/heads/main/wiki/assets/qam-gram-beleg.png)

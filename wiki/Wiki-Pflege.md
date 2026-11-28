@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**28.11.2026, QAM-Werkzeuge und Phasen-Guard:** Auf `QAM` die Rollen von LaTeX, Lean, MML/MMA, Qiskit, Wolfram und dem Coprozessor beschrieben. Den lokalen HDL-Status und die geplante Anbindung von Quantenbändern eingeordnet.
+
 **22.11.2026, QAM-Streaming-Guard:** Zweischritt-Filter, Rückstauprüfung und am MMA-Vergleich gemessene Ausgabemenge eingetragen.
 
 **22.11.2026, QAM-Kontextfilter:** Suche nach Beleg-IDs über MMA-Kontext, Frame und Status samt anschließendem Belegabruf beschrieben.

@@ -10,7 +10,7 @@
 // Amplitudenindex i: Bit q von i ist Qubit q (Reihenfolge wie Qiskit).
 // Ein Gatter pro Takt. Status wie die MMA-Antwort:
 //   0 continue  Gatter ausgefuehrt
-//   1 guard     Ergebnis passt nicht in W Bit; Zustand bleibt, Einheit stoppt
+//   1 guard     Wertebereich oder aktivierte Phasenregel verletzt; Einheit stoppt
 //   2 reject    unbekannter Opcode; Zustand bleibt, Einheit stoppt
 module qstep2 #(
     parameter integer W = 16
@@ -22,6 +22,28 @@ module qstep2 #(
     input wire op_valid,
     input wire [3:0] opcode,
     input wire target,
+    output wire [16*W-1:0] coeffs,
+    output wire [7:0] k,
+    output wire [1:0] status,
+    output wire [15:0] gates_done
+);
+    qstep2_guarded #(.W(W)) core (
+        .clk(clk), .rst(rst), .load(load), .op_valid(op_valid), .opcode(opcode),
+        .target(target), .phase_guard_en(1'b0), .coeffs(coeffs), .k(k),
+        .status(status), .gates_done(gates_done)
+    );
+endmodule
+
+module qstep2_guarded #(
+    parameter integer W = 16
+) (
+    input wire clk,
+    input wire rst,
+    input wire load,
+    input wire op_valid,
+    input wire [3:0] opcode,
+    input wire target,
+    input wire phase_guard_en,
     output reg [16*W-1:0] coeffs,
     output reg [7:0] k,
     output reg [1:0] status,
@@ -33,6 +55,8 @@ module qstep2 #(
     localparam integer TW = W + 2;  // Arbeitsbreite mit Reserve fuer Summen
     localparam signed [TW-1:0] MAXV = (1 <<< (W - 1)) - 1;
     localparam signed [TW-1:0] MINV = -(1 <<< (W - 1));
+    localparam integer PHASE_SUM_W = 2*W + 3;
+    localparam integer PHASE_SQUARE_W = 2*PHASE_SUM_W + 1;
 
     reg signed [TW-1:0] t [0:15];
     reg signed [TW-1:0] u;
@@ -40,6 +64,36 @@ module qstep2 #(
     reg [8:0] kn;
     reg bad, ovf, all_even;
     integer m, i, j, p, r, rr, rot, b;
+
+    // Spinorzelle: q1 = 0 und Im(conj(alpha)*beta) > 0, mit alpha=amp[0], beta=amp[1].
+    function automatic positive_spinor_phase(input [16*W-1:0] state);
+        reg signed [W-1:0] a [0:3], c [0:3];
+        reg signed [PHASE_SUM_W-1:0] axis, diagonal;
+        reg signed [PHASE_SQUARE_W-1:0] twice_axis_squared, diagonal_squared;
+        integer digit;
+        begin
+            for (digit = 0; digit < 4; digit = digit + 1) begin
+                a[digit] = state[digit*W +: W];
+                c[digit] = state[(digit+4)*W +: W];
+            end
+            axis = a[0]*c[2] - a[2]*c[0] + a[1]*c[3] - a[3]*c[1];
+            diagonal = a[0]*c[1] - a[1]*c[0] + a[1]*c[2] - a[2]*c[1]
+                     + a[2]*c[3] - a[3]*c[2] + a[0]*c[3] - a[3]*c[0];
+
+            // Der gemeinsame Nenner ist positiv. Bei entgegengesetzten
+            // Vorzeichen entscheidet der exakte Vergleich von 2*axis^2 und diagonal^2.
+            twice_axis_squared = (axis * axis) <<< 1;
+            diagonal_squared = diagonal * diagonal;
+            if (state[16*W-1:8*W] != 0)
+                positive_spinor_phase = 1'b0;
+            else if (axis >= 0 && diagonal >= 0)
+                positive_spinor_phase = axis > 0 || diagonal > 0;
+            else if (axis > 0)
+                positive_spinor_phase = twice_axis_squared > diagonal_squared;
+            else
+                positive_spinor_phase = diagonal > 0 && diagonal_squared > twice_axis_squared;
+        end
+    endfunction
 
     // Multipliziert Amplitude a mit w^rot: w*(a0,a1,a2,a3) = (-a3,a0,a1,a2).
     task phase(input integer a, input integer rot_in);
@@ -120,7 +174,7 @@ module qstep2 #(
             if (kn > 9'd255) ovf = 1'b1;
 
             if (bad) status <= REJECT;
-            else if (ovf) status <= GUARD;
+            else if (ovf || (phase_guard_en && !positive_spinor_phase(coeffs))) status <= GUARD;
             else begin
                 for (m = 0; m < 16; m = m + 1) coeffs[m*W +: W] <= t[m][W-1:0];
                 k <= kn[7:0];

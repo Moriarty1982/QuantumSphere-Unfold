@@ -1,5 +1,23 @@
 # QAM — frame interfaces and checks for research records
 
+## QAM, MML and MMA in practice
+
+**QAM** declares the mathematical objects, frames, premises, guards and
+provenance. **MML** specifies a bounded request against that context.
+**MMA** applies the available checks and runs the supported instruction,
+returning `continue`, `guard` or `reject`. The local adapter stores the
+request and its MMA receipt in SQLite with a SHA-512 receipt identifier.
+[Framework interface](../scripts/qsc_audit/FRAMEWORK_INTERFACE.md) ·
+[Run an MML request](#mml-requests-and-mma-receipts)
+
+| Tool | Role | Entry point |
+|---|---|---|
+| LaTeX | Declares and checks document-level QAM records, exports `.qam` files and displays generated MMA receipt fragments. | [QAM package](tex/qam.sty) · [Receipt display](#latex-display-of-mma-readouts) |
+| Lean | Checks exported records, including premise links, status, inputs and frame changes. The checker has record-level soundness theorems. | [Lean checker](#checking-the-exported-record-in-lean) |
+| Qiskit | Simulates explicitly encoded circuits and readouts. Its statevector calculations also provide a numerical cross-check for the two-qubit processor. | [QAM simulator](#optional-qiskit-simulation) · [Processor checks](examples/coprocessor/check.py) |
+| Wolfram Language | Computes reference tape traces and checks selected processor outputs independently using exact gate matrices. | [Tape example](examples/zuse_machine/machine.wls) · [Exact two-qubit check](examples/coprocessor/wolfram/qstep2_exakt.wl) |
+| SystemVerilog | Implements the binary tape-machine comparison and the exact two-qubit processor. The processor can enforce a local phase guard. | [Tape-machine comparison](examples/zuse_machine/hdl/README.md) · [Phase-guard status](#two-qubit-processor-and-its-local-guard) |
+
 ## Frame-local physics and ordinary notation
 
 `qam/tex/qam-physics.sty` implements declared physics profiles and scoped default
@@ -326,6 +344,24 @@ and cells. Setting `trace` to `true` saves each visited configuration in
 the full receipt. The tape's stop reason is reported separately from
 MMA's guard decision. See the [reference example](examples/zuse_machine/README.md)
 for the input format and stop reasons.
+
+### Two-qubit processor and its local guard
+
+`qstep2_guarded` is the SystemVerilog entry point for the optional exact
+phase check on one encoded spinor cell. With `phase_guard_en` set on a
+command, the core requires the `q1 = 0` encoding and
+`Im(conj(alpha) * beta) > 0` on the stored amplitudes of `00` and `01`.
+If the check blocks a recognised command, status `guard` (1) latches until
+load or reset. The coefficients, exponent and completed-gate count are
+preserved. `qstep2` keeps the phase check disabled.
+[Processor interface and simulation](examples/coprocessor/README.md#phasen-guard-für-eine-spinorzelle)
+
+The status register follows the MMA status convention at the HDL boundary.
+The host-fed command interface is available for simulation. The proposed
+`RUN_QTAPE` instruction, host tape integration and MMA receipt generation for
+this processor remain planned. The phase predicate belongs to the finite
+spinor-cell model. Its derivation from the Companion's spinor transport
+remains open. [Coprocessor plan](../notes/quanten_coprozessor/Bauplan.md)
 
 ### Bounded readout recipes
 
