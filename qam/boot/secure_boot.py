@@ -1,9 +1,10 @@
 """Secure boot for the QAM project chains: a sealed kernel of set premises and a start check.
 
-1. **Kernel.** ``kernel_v1.json`` lists every premise the project chains may rest on: postulates (J, r67.P),
+1. **Kernel.** The current kernel (``kernel_v2.json``; ``kernel_v1.json`` stays sealed as history) lists every premise the project chains may rest on: postulates (J, r67.P),
    settings (field value in the level, Dirac principle, N-hat real, ...), identifications, readings, fitted choices,
-   placeholders, conventions, cited theorems, and the measured inputs.  Its SHA-256 is sealed in ``KERNEL_HASH``;
-   any edit of the kernel fails the boot until a new kernel version is sealed.
+   placeholders, conventions, cited theorems, and the measured inputs.  Each kernel's SHA-256 is sealed in ``SEALS``;
+   any edit of a kernel fails the boot until a new kernel version is sealed.  Overtaken entries carry ``only_for``
+   (they hold only for the frozen register that used them); settings found after the data carry ``post_hoc``.
 2. **Start check.** ``boot()`` recomputes or verifies, from the kernel outward:
    - the frozen prediction registers (hash) and their QAM records (``qamhash``): every root claim of a record must
      be a set-premise claim whose items all map to kernel entries, and every QAM input must be a kernel measured input;
@@ -14,12 +15,13 @@
    Figure entries (PR #438) are not on main yet; they join the boot list once they declare set premises.
    Anything that does not lead back to the kernel is rejected and the boot fails.
 3. **Report.** For every statement (register entry, recipe, store postulate) the report lists the kernel entries it
-   rests on, grouped by class (``boot_report_v1.md`` is generated and kept in sync by the tests).
+   rests on, grouped by class (``boot_report_v2.md``, and ``boot_report_v1.md`` for the old kernel, are generated and kept in sync by the tests).
 
 Passing the boot proves bookkeeping only: what rests on the kernel is as good as the kernel, and the kernel is set.
 
     python -m qam.boot.secure_boot              # run the start check, exit 1 on rejection
-    python -m qam.boot.secure_boot --report     # rewrite boot_report_v1.md
+    python -m qam.boot.secure_boot --report     # rewrite boot_report_v2.md
+    python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel
 """
 
 import argparse
@@ -31,10 +33,18 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-KERNEL_FILE = HERE / "kernel_v1.json"
+# Append-only: a new kernel gets a new file and a new seal; older kernels and their seals are never changed.
+SEALS = {
+    "kernel-v1": "116e48bb286237b7939758722d1e7651f7356c4c27964b20e19cbd2c461bcd65",
+    "kernel-v2": "ed3e97e4806bb95ef90ba6103ef521b0572ea16f4079e18ee1371f9afa37d3cf",
+}
+KERNEL_FILES = {"kernel-v1": HERE / "kernel_v1.json", "kernel-v2": HERE / "kernel_v2.json"}
+REPORT_FILES = {"kernel-v1": HERE / "boot_report_v1.md", "kernel-v2": HERE / "boot_report_v2.md"}
+CURRENT = "kernel-v2"
+KERNEL_FILE = KERNEL_FILES[CURRENT]
+REPORT_FILE = REPORT_FILES[CURRENT]
+KERNEL_HASH = SEALS[CURRENT]
 PROBES_FILE = HERE / "probes_v1.json"
-REPORT_FILE = HERE / "boot_report_v1.md"
-KERNEL_HASH = "116e48bb286237b7939758722d1e7651f7356c4c27964b20e19cbd2c461bcd65"
 STORE_MODULES = ("qam/tools/register_frame_premises.py",)
 STORE_ID = re.compile(r"'object_id':\s*'(postulate-[a-z0-9-]+)'")
 CLASS_ORDER = ("postulate", "setting", "identification", "reading", "fitted", "placeholder", "convention",
@@ -80,6 +90,10 @@ class Boot:
             found = resolve(self.kernel, premise)
             if not found:
                 self.reject(where, f"set premise does not lead back to the kernel: {premise!r}")
+            for kid in found:
+                scope = by_id[kid].get("only_for")
+                if scope and not any(where.startswith(prefix) for prefix in scope):
+                    self.reject(where, f"kernel entry {kid} is overtaken and only holds for {', '.join(scope)}")
             ids.update(found)
         for key in measured:
             if key not in self.kernel["measured"]:
@@ -91,8 +105,14 @@ class Boot:
 def check_seal(boot):
     digest = kernel_hash(boot.kernel)
     boot.checked["kernel_hash"] = digest
-    if digest != KERNEL_HASH:
-        boot.reject("kernel", f"kernel hash {digest} differs from the sealed {KERNEL_HASH}")
+    sealed = SEALS.get(boot.kernel.get("version"))
+    if sealed is None:
+        boot.reject("kernel", f"kernel version {boot.kernel.get('version')!r} has no seal")
+    elif digest != sealed:
+        boot.reject("kernel", f"kernel hash {digest} differs from the sealed {sealed}")
+    for version, path in KERNEL_FILES.items():  # older kernels stay as sealed
+        if version != boot.kernel.get("version") and kernel_hash(load_kernel(path)) != SEALS[version]:
+            boot.reject("kernel", f"sealed {version} ({path.name}) was changed")
     ids = [entry["id"] for entry in boot.kernel["set"]]
     if len(ids) != len(set(ids)):
         boot.reject("kernel", "duplicate kernel ids")
@@ -192,6 +212,14 @@ def report_markdown(result, kernel):
     def label(kid):
         return f"{kid} ({by_id[kid]['class']})"
 
+    def flags(entry):
+        marks = []
+        if entry.get("post_hoc"):
+            marks.append("**post hoc**")
+        if entry.get("only_for"):
+            marks.append("only for " + ", ".join(entry["only_for"]) + " (overtaken)")
+        return f"{entry['class']}" + ("; " + "; ".join(marks) if marks else "")
+
     lines = ["# Boot report (generated)", "",
              f"Kernel `{result['kernel']}`, SHA-256 `{result['kernel_hash']}`. "
              f"Boot {'passed' if result['passed'] else 'FAILED'}: {len(result['statements'])} statements, "
@@ -200,7 +228,7 @@ def report_markdown(result, kernel):
              "rests on, by class. Passing the boot is bookkeeping, not a derivation; OP1-OP5 stay open.", "",
              "## Kernel", "", "| id | class | statement | source |", "|---|---|---|---|"]
     for entry in kernel["set"]:
-        lines.append(f"| `{entry['id']}` | {entry['class']} | {entry['statement']} | {entry['source']} |")
+        lines.append(f"| `{entry['id']}` | {flags(entry)} | {entry['statement']} | {entry['source']} |")
     lines += ["", "Measured inputs: " + ", ".join(f"`{key}`" for key in kernel["measured"]) + ".", "",
               "## Statements", "", "| statement | postulates | other set premises | measured |", "|---|---|---|---|"]
     for item in result["statements"]:
@@ -219,13 +247,14 @@ def report_markdown(result, kernel):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--report", action="store_true", help="rewrite boot_report_v1.md")
+    parser.add_argument("--kernel", choices=sorted(KERNEL_FILES), default=CURRENT, help="kernel version to boot")
+    parser.add_argument("--report", action="store_true", help="rewrite the boot report of that kernel")
     parser.add_argument("--json", action="store_true", help="print the full boot result as JSON")
     args = parser.parse_args(argv)
-    kernel = load_kernel()
+    kernel = load_kernel(KERNEL_FILES[args.kernel])
     result = boot(kernel)
     if args.report:
-        REPORT_FILE.write_text(report_markdown(result, kernel), encoding="utf-8", newline="\n")
+        REPORT_FILES[args.kernel].write_text(report_markdown(result, kernel), encoding="utf-8", newline="\n")
     if args.json:
         print(json.dumps(result, indent=1, ensure_ascii=False))
     else:

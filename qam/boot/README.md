@@ -5,11 +5,28 @@ that verifies every chain from the kernel outward, and a **report** on which set
 
 ```sh
 python -m qam.boot.secure_boot            # start check; exit code 1 if anything is rejected
-python -m qam.boot.secure_boot --report   # rewrite boot_report_v1.md
+python -m qam.boot.secure_boot --report   # rewrite boot_report_v2.md
+python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel, still sealed
 python -m qam.boot.secure_boot --json     # full result
 ```
 
-## Kernel (`kernel_v1.json`)
+## Kernel versions
+
+Kernels are append-only, like the prediction register: a change makes a new file with a new seal, and older kernels stay
+unchanged and still boot. `SEALS` in `secure_boot.py` holds one hash per version; the boot fails if any sealed kernel file
+was changed.
+
+- `kernel_v1.json` (28 Nov 2026): 38 set entries, 12 measured inputs.
+- `kernel_v2.json` (29 Nov 2026, current, from the Bilanz der Setzungen after H251, PR #445): 45 set entries. New:
+  `z3-charged-perturbation` (θ₁₂ correction only from G_anti, H246), `kernel-start-F0` (start value span{1, e₈}, H247),
+  `brannen-normalization` (scalar and superposition weighted equally, H247 N4), `copy-index-labeling` (copy k ↔ charge
+  index k), `dual-kernel-phase` (kernel-phase condition, H251), `anchor-hub-or-tree` (a = −27.7° or −30°, H249/H250) and
+  `strength-rule-iii` (κ = tan x / cos a, marked `post_hoc`; H252 tests it). `dirac-principle` now names the left
+  multiplication. `branch-sign-author`, `H176-fit` and `extra-term-Sd` are overtaken and carry
+  `only_for: ["register v5.6.0"]`: any other statement that rests on them is rejected. The seven new entries are not yet
+  used by a checked statement; a v5.7.0 register with θ₁₂ predictions must name them.
+
+## Kernel (content)
 
 The kernel lists what the project chains may assume, each entry with class, statement, source and the patterns
 used to recognise it in free-text premises:
@@ -19,10 +36,10 @@ used to recognise it in free-text premises:
 - identifications, readings, fitted choices, counter-term placeholders, conventions and one cited theorem;
 - the measured inputs (φ, Δm², pole masses, …).
 
-The SHA-256 of the kernel is sealed in `KERNEL_HASH`. Editing the kernel fails the boot until a new kernel version is
+The SHA-256 of each kernel is sealed in `SEALS`. Editing the kernel fails the boot until a new kernel version is
 sealed on purpose. The store postulates of the frame profiles (#436) are tied in through `store_ids`. `branch-sign-author`
 stays in the kernel because the frozen register v5.6.0 lists it as set; since r76.9 it is a consequence of `N-hat-real`
-and `sqrt-m-nonneg`.
+and `sqrt-m-nonneg` (kernel v2 limits it to that register).
 
 ## Start check
 
