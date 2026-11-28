@@ -1,5 +1,6 @@
 # Forschungsstand
 
+<<<<<<< HEAD
 ### Feldgleichung und ℤ₆: Das Feld dreht auf dem Kreis der Kopien als Spinor mit (28.11.2026, Test H247/k464)
 **Urteil: trägt teilweise.** Vorab-Notiz 9e58ab2; Python und Wolfram (exakt) stimmen überein. φ bleibt Messzahl, OP1–OP5 bleiben offen.
 - **Blind, trägt:** Die Feldgleichungen erster Ordnung D_θ des ganzen Kreises (H237) sind eine einzige Gleichung in einem mitgedrehten Feld:
@@ -20,6 +21,19 @@
 - **Grenzen:** keine Dynamik gerechnet, Mischung nicht behandelt, Zufallskontrolle eingeschränkt, Kopien = Generationen ungezeigt.
 
 Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/spin_lift_kreis_h247/`.
+=======
+### θ₁₂ (OP4) mit der ℤ₃-Regel: nicht festgelegt, aber mit maximaler CP erreichbar; Korrektur zu H208 (28.11.2026, Test H246/k463)
+
+Erlaubt sind nur rein ℤ₃-geladene Korrekturen im geladenen Sektor; dieser Raum ist 6-dimensional. **Trägt teilweise.**
+- Bei erhaltenen Massen und |sin δ| > 0,99 reicht sin²θ₁₂ bis 0,264 hinunter, also unter die Daten. Die Regel legt θ₁₂ nicht fest.
+- **Korrektur zu H208:** Der dort genannte Boden 0,3155 und die Weggabel „zentrales θ₁₂ nur mit |sin δ| ≈ 0,65“ galten nur für Einzelrichtungen und Paare.
+  Mit mehr Richtungen fallen beide.
+- **Nachträglich:** In der Ebene aus K₂ und e₂ = 0,577 K+ − 0,816 K₁ (rein geladen, antisymmetrisch wie K₂) trifft eine Ein-Parameter-Familie
+  sin²θ₁₂ = 0,3036 mit |sin δ| = 0,98, θ₂₃ = 0,494 und erhaltenen Massen (Wolfram nachgerechnet). Der Winkel a = −29,5° ist nicht hergeleitet.
+- Von H208 bleibt die Minimalvorhersage mit K₂ allein, 0,3195. OP4 bleibt offen.
+
+Notiz: `notes/research/hilbert_shift_felder_2026_11_24/theta12_z3_h246/`.
+>>>>>>> origin/main
 
 ### Companion-Runde r76: Wände und drei Kopien in den Sedenionen, ℤ₃-Regel, Zweigvorzeichen als Folge (28.11.2026, k452, H237–H245, k459)
 r76 hält die Erkundungen k452 und k459 und die Tests H237–H245 (PRs #425–#432) im Companion fest; es kommt keine neue Rechnung hinzu. **Kurz:**
