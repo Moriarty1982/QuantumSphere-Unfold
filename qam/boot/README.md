@@ -21,7 +21,9 @@ was changed.
   `z3-charged-perturbation` (θ₁₂ correction only from G_anti, H246), `kernel-start-F0` (start value span{1, e₈}, H247),
   `brannen-normalization` (scalar and superposition weighted equally, H247 N4), `copy-index-labeling` (copy k ↔ charge
   index k), `dual-kernel-phase` (kernel-phase condition, H251), `anchor-hub-or-tree` (a = −27.7° or −30°, H249/H250) and
-  `strength-rule-iii` (κ = tan x / cos a, marked `post_hoc`; H252 tests it). `dirac-principle` now names the left
+  `theta13-fixed-by-phi` (strength rule (iv): θ₁₃ stays at its H207 value; set, not post hoc). H252 (PR #447) rejected
+  the post-hoc rule κ = tan x / cos a that the Bilanz had listed, so it is not in the kernel. The field `post_hoc`
+  stays available for such settings. `dirac-principle` now names the left
   multiplication. `branch-sign-author`, `H176-fit` and `extra-term-Sd` are overtaken and carry
   `only_for: ["register v5.6.0"]`: any other statement that rests on them is rejected. The seven new entries are not yet
   used by a checked statement; a v5.7.0 register with θ₁₂ predictions must name them.

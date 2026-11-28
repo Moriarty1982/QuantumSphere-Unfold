@@ -36,7 +36,7 @@ ROOT = HERE.parents[1]
 # Append-only: a new kernel gets a new file and a new seal; older kernels and their seals are never changed.
 SEALS = {
     "kernel-v1": "116e48bb286237b7939758722d1e7651f7356c4c27964b20e19cbd2c461bcd65",
-    "kernel-v2": "ed3e97e4806bb95ef90ba6103ef521b0572ea16f4079e18ee1371f9afa37d3cf",
+    "kernel-v2": "5de99618cbb8409f15ac4cf138203831ce13fb289b4a060cd3bbcac8af1f0ae0",
 }
 KERNEL_FILES = {"kernel-v1": HERE / "kernel_v1.json", "kernel-v2": HERE / "kernel_v2.json"}
 REPORT_FILES = {"kernel-v1": HERE / "boot_report_v1.md", "kernel-v2": HERE / "boot_report_v2.md"}

@@ -30,13 +30,14 @@ class SecureBoot(unittest.TestCase):
         new = {e["id"]: e for e in sb.load_kernel()["set"]}
         self.assertEqual(set(new) - old, {"z3-charged-perturbation", "kernel-start-F0", "brannen-normalization",
                                           "copy-index-labeling", "dual-kernel-phase", "anchor-hub-or-tree",
-                                          "strength-rule-iii"})
-        self.assertTrue(new["strength-rule-iii"]["post_hoc"])
+                                          "theta13-fixed-by-phi"})
+        self.assertFalse(any(entry.get("post_hoc") for entry in new.values()))
         self.assertIn("left multiplication", new["dirac-principle"]["statement"])
         for kid in ("branch-sign-author", "H176-fit", "extra-term-Sd"):
             self.assertEqual(new[kid]["only_for"], ["register v5.6.0"])
         kernel = sb.load_kernel()
-        self.assertEqual(sb.resolve(kernel, "strength rule kappa = tan x / cos a"), ["strength-rule-iii"])
+        self.assertEqual(sb.resolve(kernel, "theta_13 stays at the H207 value"), ["theta13-fixed-by-phi"])
+        self.assertEqual(sb.resolve(kernel, "strength rule kappa = tan x / cos a"), [])
         self.assertEqual(sb.resolve(kernel, "theta_12 correction only from G_anti"), ["z3-charged-perturbation"])
 
     def test_overtaken_entry_is_rejected_outside_its_register(self):
