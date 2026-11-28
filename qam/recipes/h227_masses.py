@@ -287,6 +287,16 @@ def register_check(inputs):
     return rows
 
 
+def _frozen_entry_hashes():
+    """SHA-256 of the frozen register entries (qam.recipes.prediction_register, v5.6.0)."""
+    from qam.recipes import prediction_register
+
+    register = prediction_register.load_register("v5.6.0")
+    prediction_register.check_frozen(register)
+    hashes = prediction_register.entry_hashes(register)
+    return {rid: hashes[rid] for rid in REGISTER_V5_6_0}
+
+
 def default_inputs():
     return parse({"recipe": RECIPE})
 
@@ -463,6 +473,7 @@ def evaluate(arguments):
         },
         "post_hoc": POST_HOC,
         "register_entry": list(REGISTER_V5_6_0),
+        "register_entry_hashes": _frozen_entry_hashes(),
         "register_source": REGISTER_SOURCE,
         "open": ["value of phi not derived (r74.D; OP3 open)", "scale ratio M_nu/M_e free (r73.10)",
                  "tree level, no running; Majorana phases free"],

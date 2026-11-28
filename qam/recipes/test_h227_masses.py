@@ -196,5 +196,23 @@ class ThroughMMA(unittest.TestCase):
                 db.close()
 
 
+
+class FrozenRegisterBinding(unittest.TestCase):
+    def test_constants_match_frozen_register(self):
+        from qam.recipes import prediction_register as pr
+        entries = {e["id"]: e for e in pr.load_register("v5.6.0")["entries"]}
+        c = h227.REGISTER_V5_6_0
+        self.assertEqual(entries["H227-ordering"]["prediction"]["value"], c["H227-ordering"]["ordering"])
+        for rid in ("H227-sum-mnu", "H227-m-beta"):
+            self.assertEqual(entries[rid]["prediction"]["value"], c[rid]["value"])
+            self.assertEqual(entries[rid]["prediction"]["sigma"], c[rid]["sigma"])
+        values = entries["H227-masses"]["prediction"]["values"]
+        for k in ("1", "2", "3"):
+            self.assertEqual(values[f"m_{k}"], f"{c['H227-masses']['m' + k]} +- {c['H227-masses']['m' + k + '_sigma']}")
+        bb = entries["H227-m-betabeta"]["prediction"]
+        self.assertEqual((bb["low"], bb["high"]), (c["H227-m-betabeta"]["min"], c["H227-m-betabeta"]["max"]))
+        self.assertEqual(set(h227._frozen_entry_hashes()), set(c))
+
+
 if __name__ == "__main__":
     unittest.main()
