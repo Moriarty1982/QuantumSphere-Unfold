@@ -743,6 +743,18 @@ Als **gesetzte Prämissen** (Status `conditional`, je mit offenem Guard) stehen 
 
 **Frames, frame maps and set premises in the statement store (28 Nov 2026).** The store now holds the **frame profiles R, M, T, P** and keeps the **three easily confused maps apart**: the tachyon map z ↦ iz (linear, square −1, not an involution), time reversal z ↦ z̄ (antilinear involution) and the exchange J, z ↦ i·z̄ (antilinear involution, M ↔ T). Each map carries a machine-readable rule, and the receipt `frame-map-algebra-v1` recomputes its properties exactly from that rule, so a mislabelled map fails the receipt (cf. r51, r81). Limit: one complex coordinate. The frame-equality postulate (r63.7) and the counting postulate r67.P are stored as `conditional` premises with open guards; γ_L and β_sym are seeds computed from the counting postulate, and nine registered notes that insert β_sym depend on them through declared edges, so the existing `impact` query on the postulate lists what depends on it. Bookkeeping, not derivation: both postulates stay open (OP1 reads "derive the counting postulate").
 
+## Forschungsrezepte im MMA (28.11.2026)
+
+Unter `qam/recipes/` liegen exakte Rezepte für den MMA-Befehl `READOUT`. Jeder Beleg hält fest:
+- den Hash des Rezeptmoduls;
+- die gesetzten Prämissen (`set_premises`);
+- die Prämissenspur.
+
+Eine verletzte Gültigkeitsbedingung ergibt `guard`, eine fehlerhafte Anfrage `reject`.
+
+- **Vorhersage-Register** (`register.compare-measurement`): siehe [Vorhersagen und Tests](Vorhersagen-und-Tests).
+- **ℤ₃/ℤ₆-Regel der Kopien** (`z3.copy-rule`, `z3.product-rule`, `z6.branch-reflection`): Die Produktregel H241 wird exakt durch Sedenion-Multiplikation in ℚ(√3) geprüft. Beim Kopien-Schluss H242 schließen 9 von 27 Belegungen, genau die mit g₁+g₂+g₃ ≡ 0 mod 3. Die Spiegelung δ → π/3 − δ (H245) dreht das Vorzeichen von cos 3δ. Die Gültigkeitsbedingungen sind Guards: √m ≥ 0 im Im-Sektor (δ ≤ π/12) und N̂ reell im Re-Sektor (δ ≤ π/6). N̂ reell bleibt eine Setzung (H173). Die Rezepte sind nicht blind, die Wolfram-Gegenprobe liegt in `qam/recipes/checks/`.
+
 ## Drei Fehler, drei Regeln
 
 | Fehler | Regel | TeX (`qam.sty`) | Lean (`QAM.Provenance`, `QAM.QamFile`) |
