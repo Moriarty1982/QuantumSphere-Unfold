@@ -34,6 +34,10 @@ jobs:
         run: |
           python -m qam.recipes.prediction_register verify
           python -m unittest discover -s qam/recipes -t . -p "test_*.py"
+      - name: Secure boot from the sealed kernel
+        run: |
+          python -m qam.boot.secure_boot
+          python -m unittest qam.boot.test_secure_boot
       - name: Compare both tape controllers against MMA
         if: runner.os == 'Linux'
         run: |
