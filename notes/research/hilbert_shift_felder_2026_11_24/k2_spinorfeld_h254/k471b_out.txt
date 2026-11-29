@@ -1,0 +1,38 @@
+(Ausgabe von k471b_gegenprobe.wl, ausgefuehrt am 2026-11-29 ueber den Wolfram-MCP-Kernel (Inhalt der Datei als ein Aufruf, Zeitlimit 300 s);
+ Print-Ausgaben wortgetreu, 2D-Formeln wie vom Kernel gesetzt.)
+
+Symbol::undefined2: Warning: Global symbols "Lm, Rm, W, Ps, Am, ... Am2, W" are undefined.
+   [Warnung des MCP-Kernels zur statischen Pruefung vor der Ausfuehrung; die Symbole werden im Skript definiert, kein Rechenfehler]
+N1 Jordan-Kern - o_k:            {0, 0, 0}
+N2 Kommutator-Kern + i oh_k:     {0, 0, 0}
+N3 <e8, A w_k> + 4 b o_k (b=1/sqrt2): {0, 0, 0}
+N4 K2(Psi,w_k) - (4b^2 + 4(1-o_k^2)): {0, 0, 0}
+                                                                 d1 - d2 2
+N5 Sektor-Sektor: K2(Psi(d1),Psi(d2)) = 8 (2 + Cos[d1 - d2]) Sin[-------]
+                                                                    2
+R1 e1 - (-j01 + j12)/2: 0;  e2 - (j01 + j12 - 2 j02)/(2 sqrt3): 0
+R2 <U,e1>, <U,e2>: {0, 0}
+B: Kandidat, a_W (Grad), kappa_W
+W2    -122.267614586   2.44948974278
+
+W1    147.732385414    2.44948974278
+
+W2D   148.866192707    0.0969379631223
+   Soll von Hand: W2 = -150 + delta_nu = -122.267614586;  W1 = 150 - x = 147.732385414 (gegenueber -30 - x = -32.2676145865);  W2D = 150 - x/2 = 148.866192707
+                                                                                     1                                            Pi + 3 y
+   W2D symbolisch: kappa_W(x) = 2 Sqrt[3 - 3 Cos[y]];  tan(a_W) = ---------------------------------------;  tan(150 - y/2) = -Tan[--------]
+                                                                     1                4 Sin[y]                                       6
+                                                                  ------- - -----------------------------
+                                                                  Sqrt[3]   3 - 3 Cos[y] + Sqrt[3] Sin[y]
+                                                                 2
+                                              6 - Sqrt[3] y - 3 y
+   C: kappa_W2D / kappa_iii(-30 - x/2): Reihe --------------------; bei x = phi: 1.481699072
+                                                       4
+   W1/W2 Betrag: Sqrt[6], Sqrt[6] (Ordnung 1, unabhaengig von delta)
+                                                                 -30
+B2: W2 mit p2: a_W = -122.267614586;  Abweichung zu p = e1: 0. 10
+Ende k471b.
+General::messages: Messages were generated which may indicate errors.   [Sammelmeldung zur obigen Symbol-Warnung]
+
+Nachtrag (Python/sympy, 30 Stellen): tan(a_W) aus der symbolischen Form minus tan(150 Grad - y/2) bei y = 0,1 / 0,3 / 0,7:
+  -8e-16 / 1.6e-16 / 7e-18 (Rest aus der Gleitkomma-Eingabe von y); die beiden Ausdruecke sind gleich: a_W(W2D) = 150 Grad - x/2 exakt.
