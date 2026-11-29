@@ -1,5 +1,32 @@
 # QAM store – erster Aufbauschritt
 
+## Dokumentsatz je Version: ab v5.7.0 nur der volle Companion
+
+Entscheidung des Autors vom 28.11.2026: Die Pakete v5.0.0 bis v5.6.0 enthalten
+zwei englische Dokumente, den vollen Companion und die Physik-Ausgabe
+„Graded carriers and physical readouts“ (`qsc-v5-physics`). Ab v5.7.0 baut
+das Paket nur noch den vollen Companion
+(`Quantum_Sphaera_Companion_vX_Y_Z_full.pdf`); das englische Physik-Paper ist
+dann allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener
+Zenodo-Record).
+
+Die Regel steht in `qam/tools/v5_document_set.py` und richtet sich nach der
+Version in `qam/editions/v5_release.json` (Physik-Ausgabe genau dann, wenn
+die Version höchstens 5.6.0 ist). Ein Checkout eines älteren Release-Commits
+baut damit genau den damals veröffentlichten Satz; die Quellen der
+Physik-Ausgabe (`qam/editions/v5_physics_article.tex`, `v5_expanded_*.tex`,
+`v5_physics_references.tex`) bleiben dafür im Repository. Ohne Physik-Ausgabe
+registriert `configure_v5_editions` deren Textblöcke nicht, legt keine
+Edition `qsc-v5-physics` an und pinnt ihre Quellen nicht; die Edition
+`qsc-v5-full` (2468 Aussagen) ist inhaltlich unverändert.
+`build_v5_documents`, `configure_v5_editions` und `document_index` verhalten
+sich sonst wie unten beschrieben. `--physics-edition include|omit` (Standard
+`auto`) setzt die Regel für Prüfbauten außer Kraft und wird im Buildmanifest
+vermerkt (`expected_documents`, `physics_edition`, `physics_edition_choice`);
+`package_v5_documents` prüft den Satz immer gegen die Versionsregel und lehnt
+abweichende Pakete ab. Die folgenden Abschnitte beschreiben den gepaarten
+Bau bis v5.6.0.
+
 ## Gemeinsamer Bau beider Dokumente
 
 `python -m qam.tools.build_v5_documents --out build/v5-paired-new` erzeugt
@@ -77,7 +104,7 @@ weiterhin 2468 Mitglieder. Die Runden-Einträge sind Objekte des Speichers, kein
 ## Zwei Dokumentzusammenstellungen (Schema v6)
 
 `python -m qam.tools.configure_v5_editions --out build/v5-editions-new`
-legt die vollständige und die Physikfassung reproduzierbar an. Der Zielordner
+legt die vollständige und (bis v5.6.0) die Physikfassung reproduzierbar an. Der Zielordner
 muss neu sein; die Datenbank bleibt standardmäßig `build/qam.sqlite3`.
 Ein erneuter Lauf mit unveränderten Eingaben behält dieselben Editionshashes.
 Geänderte Inhalte erzeugen eine neue Revision mit geprüftem Vorgänger.
@@ -553,7 +580,8 @@ Auswahl der PDF-Abschnitte wird über die bestehenden Editionsregeln gesteuert.
 Langfassung und den eigenständigen Historical Witness. Mit `--physics`
 kann der erzeugte LaTeX-Einstieg des Physik-Papers angegeben werden.
 Der Zwei-PDF-Build indexiert alle drei Dokumente und gibt Quellhashes und
-Zählungen im Buildmanifest aus.
+Zählungen im Buildmanifest aus; ab v5.7.0 sind es Langfassung und
+Historical Witness.
 
 - `document_sources` enthält die vollständigen Quellbytes mit SHA-256.
 - `document_targets` erfasst Labels, Hyperlink-Anker und Literaturziele

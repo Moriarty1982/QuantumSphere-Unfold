@@ -178,11 +178,9 @@ $\phi=\operatorname{sech}2\eta_R$ of Proposition~\ref{prop:A-classes}(d). The nu
 the question whether a field is null at the lowest level, is the horizon end of the main-text coordinate,
 not its origin.
 
-The same split resolves where the main-text ``cascade'' leads (\rnd{r23}). Two cascades carry one name.
-The compensator cascade ends at R: every image $Cz$ with $\mathbf E+\mathbf B\neq0$ has $\phi=1$
-(Section~\ref{sec:A-field-example}). The transport of the null axis keeps null fields null and so carries
-P without leading there. No finite cascade in the source leads to P; only limits (boosts, dephasing over
-many frequencies, weak coupling to a reservoir) or, for an instant, free time evolution reach it.
+Of the two cascades that carry one name in the main text (\rnd{r23}), the compensator cascade ends at R (every image $Cz$ with
+$\mathbf E+\mathbf B\neq0$ has $\phi=1$, Section~\ref{sec:A-field-example}), while the transport of the null axis carries P without leading
+there; only limits or, for an instant, free time evolution reach P.
 
 \subsection{Frame maps give equalities, not values}
 \label{sec:A-equalities}
@@ -190,13 +188,9 @@ many frequencies, weak coupling to a reservoir) or, for an instant, free time ev
 A symmetry between frames can show that two frames agree. It cannot supply the number on which they
 agree. The clearest example in the Companion concerns gravity.
 
-Dorau and Much gave arguments that the semiclassical Einstein equations follow from quantum relative entropy
-\cite{A-DorauMuch2026}, a quantum field theoretic form of Jacobson's argument
-\cite{A-Jacobson1995}, for a real scalar field at leading order. Near a point, with a local Rindler horizon, the relative entropy of a coherent
-excitation equals an energy flux; with the Raychaudhuri equation and the area law $S_{\rm rel}=\delta A/4$,
-which is assumed, one obtains $G_{ab}+\Lambda g_{ab}=8\pi\langle{:}T_{ab}{:}\rangle$, with $\Lambda$ an
-integration constant. Round \rnd{r06} recorded this; round \rnd{r07} mapped the chain onto the frames
-\Exploration{} (not blind):
+Dorau and Much derive the semiclassical Einstein equations from quantum relative entropy for a real scalar field at leading order
+\cite{A-DorauMuch2026}, a quantum field theoretic form of Jacobson's argument \cite{A-Jacobson1995}; the area law $S_{\rm rel}=\delta A/4$ is
+assumed and $\Lambda$ is an integration constant. Round \rnd{r07} mapped the chain onto the frames \Exploration{} (not blind):
 
 \begin{proposition}[Frame-blind gravity for the Maxwell field; \rnd{r07}, r07.2]
 \label{prop:A-frameblind}
@@ -205,16 +199,9 @@ frame M, with the same coupling, sign and inputs. That the chain, shown by its a
 field in frame M is assumed.
 \end{proposition}
 
-\begin{proof}[Sketch]
-The duality rotation is a symmetry of the free Maxwell field: it maps the algebra of the Rindler wedge
-onto itself and fixes the vacuum. It commutes with boosts (Proposition~\ref{prop:A-maps}(b)), hence with
-the modular group of the vacuum. Relative entropy is invariant under such an automorphism. The
-energy--momentum tensor is Hermitian in $z$ (energy density $\tfrac12|z|^2$, Poynting vector
-$(\bar z\times z)/2i$), so the null flux $T_{ab}\xi^a\xi^b$ is unchanged, while the bilinear invariants
-$|\mathbf E|^2-|\mathbf B|^2$ and $\mathbf E\cdot\mathbf B$ change sign. The commutation and the invariance of
-the tensor were checked numerically on 2000 random fields and boosts (script
-\texttt{k217\_dualitaet\_gravitation.py}).
-\end{proof}
+\noindent The duality rotation maps the algebra of the Rindler wedge onto itself, fixes the vacuum and commutes with boosts, hence with the
+modular group; relative entropy is invariant, and the Hermitian energy--momentum tensor, hence the null flux, is unchanged while the bilinear
+invariants change sign (checked numerically on 2000 fields, script \texttt{k217\_dualitaet\_gravitation.py}).
 
 Gravity couples to the Hermitian tensor; the frames differ in the bilinear invariants. For the Maxwell
 field gravity is therefore frame-blind. This is textbook duality invariance in a new bookkeeping, not
@@ -240,16 +227,10 @@ research notes of 25 and 26 November 2026; recorded in Companion rounds \rnd{r63
 \subsection{Orientation of the octant}
 \label{sec:A-orientation}
 
-One further property of the maps is used in Section~\ref{sec:B-koide}. On the Lorentz-invariant doublet
-$\chi=(\sqrt{s_+},\sqrt{s_-})$ built from the helicity parts $F_\pm=\mathbf E\pm i\mathbf B$ of a field with
-complex amplitudes (\rnd{r16}), the eigenstates of the frame maps form octant triples of three states with
-pairwise overlap $\tfrac12$; the eight triples split into two orbits, one for each sign of the Bargmann phase
-$\pm\pi/4$. The pre-registered test H118 (\rnd{r31}, partly not blind) found that the three frame maps, acting
-linearly on the complex amplitudes, preserve this orientation, and so does parity, which exchanges $s_+$
-and $s_-$. Time reversal of the complex field amplitudes, $\mathbf E\mapsto\bar{\mathbf E}$,
-$\mathbf B\mapsto-\bar{\mathbf B}$, acts on $\chi$ as complex conjugation and reverses it. None of nine candidates listed beforehand
-selects one orientation. The sign of the octant step is therefore a time orientation of the readout and is
-not fixed by the construction \Open. Section~\ref{sec:B-koide} returns to this.
+On the Lorentz-invariant doublet $\chi=(\sqrt{s_+},\sqrt{s_-})$ of a field with complex amplitudes (\rnd{r16}) the eigenstates of the frame
+maps form octant triples with Bargmann phase $\pm\pi/4$. The three frame maps and parity preserve this orientation; time reversal of the complex
+amplitudes reverses it, and no candidate selects one orientation (H118, \rnd{r31}). The sign of the octant step is a time orientation of the
+readout \Open\ (Section~\ref{sec:B-koide-orientation}).
 
 \subsection{Summary}
 \label{sec:A-frames-summary}

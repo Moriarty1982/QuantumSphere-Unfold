@@ -1,11 +1,13 @@
 # Prüfbare Vorhersagen nach Experiment
 
-**Stand:** 28.11.2026. Diese Seite ordnet die offenen, festgeschriebenen Vorhersagen nach den Experimenten, die sie prüfen. Die verbindlichen Kriterien
+**Stand:** 29.11.2026. Diese Seite ordnet die offenen, festgeschriebenen Vorhersagen nach den Experimenten, die sie prüfen. Die verbindlichen Kriterien
 stehen in den Vorab-Notizen und auf [Vorhersagen und Tests](Vorhersagen-und-Tests). Die Empfindlichkeiten der Experimente sind **Richtwerte aus der
 Literatur** (Planungsangaben der Kollaborationen), im Repo nicht nachgerechnet. Ehrlicher Status: OP1 bis OP5 bleiben offen. φ = 0,0396 ist eine gemessene
 Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔, Brannen-Form H99 und andere). Das Zweigvorzeichen gilt seit Runde r76 als Folge von √m ≥ 0 und N̂ reell (Autor, 28.11.2026, 22:37) und nicht mehr als eigene Setzung; kein vorhergesagter Wert ändert sich.
 
-**Verbindliches Register:** Companion-Runde v4.10.0-r75 (Stand 28.11.2026, gilt für Version v5.6.0, veröffentlicht 28.11.2026, DOI 10.5281/zenodo.24632437) mit der Einstufung jeder Abhängigkeit. Regel des Autors: Jede öffentliche Version hält ihre Vorhersagen datiert fest; Korrekturen nur in einer neuen Version mit Begründung, nie Nachjustieren nach einer Messung; als Test zählt die vor der Messung festgeschriebene Version.
+**Verbindliches Register:** Companion-Runde v4.10.0-r80 (Stand 29.11.2026, gilt für Version v5.7.0, in Vorbereitung, DOI noch nicht reserviert). Das Register r75 (Stand 28.11.2026, Version v5.6.0, DOI 10.5281/zenodo.24632437) bleibt sichtbar und ist für Messungen, die vor v5.7.0 erscheinen, der Test. Regel des Autors: Jede öffentliche Version hält ihre Vorhersagen datiert fest; Korrekturen nur in einer neuen Version mit Begründung, nie Nachjustieren nach einer Messung; als Test zählt die vor der Messung festgeschriebene Version.
+
+**Änderungen r75 → r80:** (1) Strukturlesart sin²θ₁₂ nur noch Minimalwert 0,3195 mit K₂ allein (0,3198 mit Stärke tan φ); der „Boden“ 0,3155 und die θ₁₂–CP-Korrelation aus H208 sind **zurückgezogen** (Grund: Fehler, H208 hatte nur Einzelrichtungen und Paare abgesucht; Korrektur in r77.1a durch H246). (2) **Neu, volles Mischungsmodell** (Grund: Modellfortschritt, θ₁₂-Strang H254–H269, r77/r78): sin²θ₁₂ = 0,30405, sin²θ₁₃ = 0,02180 (jetzt Vorhersage, keine Eingabe mehr), sin²θ₂₃ = 0,49449, |δ_CP| = 101,5° (Vorzeichen vom Modell nicht festgelegt; mit H125 ≈ 258,5°). Gesetzt: Ebene G_anti, Wörterbuch Kopie↔Kante, „Kopie = Generation“, Kopien-Anteil 2/3; das Vorzeichenbit ist offen und von heutigen θ₁₃-Daten gewählt. Diese Zeilen sind **nicht blind** und zählen nur gegen Daten nach v5.7.0. Kriterium: Abweichung > 3σ (in r80 festgelegt). Alle übrigen Zeilen, auch H227, unverändert.
 
 ## Auf einen Blick
 | Größe | Vorhersage | heute | prüft | was sie trennt |
@@ -17,12 +19,15 @@ Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔,
 | m_ββ | 1,3 bis 4,0 meV (H227; 3,49 meV in der Brannen-Lesart) | < 28–122 meV (KamLAND-Zen) | LEGEND-1000, nEXO (≈ 9–20 meV) | Vorhersage: **kein Signal** in der nächsten Generation; ein Signal oberhalb ≈ 10 meV widerlegt |
 | R = Δm²₂₁/Δm²₃₁ | 0,030839 (H99/H100 A) | 0,030016 ± 0,000457 (+1,8σ) | nächster NuFIT-Fit, JUNO | H100: Varianten A, B, C trennen |
 | sin²θ₂₃ | 0,494–0,495 (H176, H207); ≤ 0,54 (H42); [0,49; 0,50] (H46) | 0,470 mit SK, 0,561 ohne | DUNE, Hyper-K, globale Fits | 0,45 oder 0,55 mit Fehler 0,01 widerlegt H176 und H46 |
-| sin²θ₁₂ | drei Lesarten, siehe unten | 0,3036 ± 0,0064 | **JUNO** (Ziel σ ≈ 0,002) | JUNO trennt die drei Lesarten |
-| sin²θ₁₃ | 0,0223 (H176); 0,0216 ohne Parameter (H207) | 0,02248 ± 0,00056 | Reaktoren, globale Fits | 3σ-Kriterium in H176 |
-| δ_CP | \|sin δ\| ≈ 1 (H176: ±77,7°), sin δ < 0 (H125), zusammen ≈ 282° | NuFIT (normal) um 212° ± 34°, nicht gaußisch | DUNE, Hyper-K (σ ≈ 10–20°) | \|sin δ\| < 0,8 mit 3σ widerlegt H176; sin δ > 0 mit 3σ widerlegt H125 |
+| sin²θ₁₂ | vier Lesarten, siehe unten (volles Modell r80: 0,30405) | 0,3036 ± 0,0064 | **JUNO** (Ziel σ ≈ 0,002) | JUNO trennt die Lesarten |
+| sin²θ₁₃ | 0,0223 (H176); 0,0216 ohne Parameter (H207); 0,02180 volles Modell (r80) | 0,02248 ± 0,00056 | Reaktoren, globale Fits | 3σ-Kriterium in H176 |
+| δ_CP | \|sin δ\| ≈ 1 (H176: ±77,7°), sin δ < 0 (H125), zusammen ≈ 282°; volles Modell (r80) \|δ\| = 101,5° | NuFIT (normal) um 212° ± 34°, nicht gaußisch | DUNE, Hyper-K (σ ≈ 10–20°) | \|sin δ\| < 0,8 mit 3σ widerlegt H176; sin δ > 0 mit 3σ widerlegt H125 |
 | Ω_m | 0,30185 = β_sym² (H96) | DESI/Planck um 0,30–0,31 | DESI DR3 (BAO allein), Euclid | Abweichung > 2σ |
 | m_W | 80,3615 ± 0,0018 GeV (H15) | PDG 2026: 80,3625 ± 0,0077 | nächste Weltmittelung | Kriterium in der Vorab-Notiz |
 | m_τ | 1776,969 MeV (Koide, H227) gegen 1777,134 MeV (H102) | 1776,93 ± 0,09 | Belle II, BESIII, später STCF | trennt erst bei σ ≲ 0,05 MeV |
+
+## Korrektur (r77/r80, 29.11.2026)
+Der folgende Abschnitt gibt den Stand von r75 wieder und bleibt als Teil der Fassung v5.6.0 stehen. Die darin beschriebene Korrelation und der Boden 0,3155 sind seit H246 zurückgezogen: Mit mehr als zwei Richtungen ist der zentrale Wert 0,3036 bei erhaltenen Massen und |sin δ| = 0,98 erreichbar. Als vierte Lesart kommt das volle Modell (0,30405, r80) hinzu; Minimalwert (Winkel a = 0) und volles Modell (a = −31,13°) sind zwei Punkte derselben Familie.
 
 ## Die θ₁₂-CP-Korrelation (JUNO und DUNE zusammen)
 Im Repo stehen drei Lesarten für sin²θ₁₂. Sie schließen sich gegenseitig aus, deshalb entscheidet JUNO zwischen ihnen:

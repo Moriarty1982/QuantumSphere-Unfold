@@ -8,6 +8,7 @@ Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematisch
 Sphaera“. Die öffentliche Baseline ist **v5.6.0** vom 2026-11-28
 (Version-DOI 10.5281/zenodo.24632437, Concept-DOI 10.5281/zenodo.19210728;
 Vorgänger v5.5.0, 10.5281/zenodo.24563811; davor v5.4.0, 10.5281/zenodo.24500009, v5.3.0, 10.5281/zenodo.24434403, und v5.2.0, 10.5281/zenodo.24294648).
+In Vorbereitung (29.11.2026, Freigabe des Autors zur Vorbereitung, nichts reserviert): v5.7.0 mit den Runden v4.10.0-r76 bis r80 (r76 Wände/Kopien/Zweigvorzeichen H237–H245, r77/r78 θ₁₂-Strang H246–H269 mit Korrektur zu H208 in r77.1a, r79 OP2-Erkundung H270, r80 Vorhersage-Register v5.7.0), erstmals nur der volle Companion (ohne Physik-Ausgabe); dazu deutscher Preprint 0.6.0 und „One Object, Three Frames“ 1.3.0 (`release/v5.7.0/README.md`).
 v5.6.0 bringt die Runden v4.10.0-r69 bis r75 mit dem ersten datierten Vorhersage-Register (r75) (1604/41 Seiten); Paketquellstand
 2635e037ef0e5d377c7bb2ca2ef229ba186f230f, Tag v5.6.0 (legt der Autor an). Am selben Tag veröffentlicht: deutscher Preprint 0.5.0
 (10.5281/zenodo.24632440) und Physik-Artikel „One Object, Three Frames“ 1.2.0 (10.5281/zenodo.24632621; Concept-DOI des Records 10.5281/zenodo.24539643).
@@ -118,7 +119,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   geschlossen darstellen.
 - **Artikel vor jeder Übergabe nachziehen** (Dauerauftrag des Autors vom 22.11.2026): Vor jeder Übergabe alle Artikel auf den
   Forschungsstand bringen, soweit seit dem letzten Abgleich neue Befunde dazugekommen sind: das Physik-Paper
-  (`qam/editions/v5_physics_article.tex` mit `v5_expanded_*.tex`), die Wiki-Seiten Gesamtbild und Forschungsstand sowie den deutschen
+  „One Object, Three Frames“ (`paper/physics-standalone/`; bis v5.6.0 auch die Physik-Ausgabe `qam/editions/v5_physics_article.tex`), die Wiki-Seiten Gesamtbild und Forschungsstand sowie den deutschen
   Preprint (`paper/preprint-de/`, Zenodo-Concept-DOI 10.5281/zenodo.24405552). Inhaltliche Änderungen über Zweig und PR; eine neue
   Zenodo-Version des Preprints nur mit Freigabe. In der Übergabe vermerken, welcher Artikel auf welchem Stand ist.
 - **Hauptpaper bleibt Quelle** (Dauerauftrag des Autors vom 22.11.2026): Wird in einem Artikel (Physik-Paper, deutscher Preprint)
@@ -134,7 +135,8 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   Companion und `references` das jeweils andere; im Text nennt jeder Artikel den Companion und den anderen Artikel mit DOI.
 - **Physik-Ausgabe im Companion-Paket** (Entscheidung des Autors vom 28.11.2026): v5.6.0 erscheint noch mit beiden Ausgaben (Companion und
   Physik-Ausgabe „Graded carriers and physical readouts“). Ab v5.7.0 wird die Physik-Ausgabe nicht mehr mitgebaut; das englische Physik-Paper ist dann
-  allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener Record). Build, Tests und Anleitungen dafür vor v5.7.0 umstellen.
+  allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener Record). Umgestellt am 29.11.2026: Regel in `qam/tools/v5_document_set.py` (Physik-Ausgabe nur bis Version 5.6.0 laut
+  `qam/editions/v5_release.json`; Prüfbau-Override `--physics-edition include|omit`), Quellen der Physik-Ausgabe bleiben für v5.0.0–v5.6.0.
 - **Vorhersagen je Version** (Dauerauftrag des Autors vom 28.11.2026): Jede öffentliche Version (Companion, Physik-Paper, deutscher Preprint)
   enthält einen datierten Abschnitt mit dem Modellstand und seinen Vorhersagen (Datum, DOI; ältere Versionen bleiben sichtbar). Für jede Vorhersage
   offen kennzeichnen, was hergeleitet, was gesetzt (Postulat, Setzung), was gemessene Eingabe und was nachträglich gefunden ist. Korrekturen nur in

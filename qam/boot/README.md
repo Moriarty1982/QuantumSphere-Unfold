@@ -5,7 +5,7 @@ that verifies every chain from the kernel outward, and a **report** on which set
 
 ```sh
 python -m qam.boot.secure_boot            # start check; exit code 1 if anything is rejected
-python -m qam.boot.secure_boot --report   # rewrite boot_report_v3.md
+python -m qam.boot.secure_boot --report   # rewrite boot_report_v4.md
 python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel, still sealed
 python -m qam.boot.secure_boot --json     # full result
 ```
@@ -17,7 +17,7 @@ unchanged and still boot. `SEALS` in `secure_boot.py` holds one hash per version
 was changed.
 
 - `kernel_v1.json` (28 Nov 2026): 38 set entries, 12 measured inputs.
-- `kernel_v2.json` (29 Nov 2026, current, from the Bilanz der Setzungen after H251, PR #445): 45 set entries. New:
+- `kernel_v2.json` (29 Nov 2026, from the Bilanz der Setzungen after H251, PR #445): 45 set entries. New:
   `z3-charged-perturbation` (θ₁₂ correction only from G_anti, H246), `kernel-start-F0` (start value span{1, e₈}, H247),
   `brannen-normalization` (scalar and superposition weighted equally, H247 N4), `copy-index-labeling` (copy k ↔ charge
   index k), `dual-kernel-phase` (kernel-phase condition, H251), `anchor-hub-or-tree` (a = −27.7° or −30°, H249/H250) and
@@ -27,11 +27,24 @@ was changed.
   multiplication. `branch-sign-author`, `H176-fit` and `extra-term-Sd` are overtaken and carry
   `only_for: ["register v5.6.0"]`: any other statement that rests on them is rejected. The seven new entries are not yet
   used by a checked statement; a v5.7.0 register with θ₁₂ predictions must name them.
-- `kernel_v3.json` (29 Nov 2026, current): 52 set entries and `covers: [registers, recipes, store, figures]`. It adds
+- `kernel_v3.json` (29 Nov 2026): 52 set entries and `covers: [registers, recipes, store, figures]`. It adds
   the settings of the figure catalogue of the graphics module (PR #438): `bands-rigid-circles`, `bands-weights-repulsion`,
   the tension laws `bands-S1-max-length` to `bands-S4-coupling-free` (k420) and the reading `frames-doublet-F`
   (frames as states of one field doublet of Convention F). The frame figures also rest on `r67.P` (β_sym inserted from
   the counting postulate). Kernels v1 and v2 do not cover figures and boot as before.
+- `kernel_v4.json` (29 Nov 2026, current, for v5.7.0): 63 set entries and the new field `registers: [v5.6.0, v5.7.0]`
+  (kernels v1–v3 boot the register v5.6.0 only, as sealed). New from the θ₁₂ strand (rounds r77, r78) and the register
+  r80: `share-two-thirds` (currents see c_k = (2/3) o_k, H261), `copy-edge-dictionary` (copy k ↔ edge opposite site k,
+  H263/H264), `copy-generation` (H264/H265), `node-copy-rule` (H255), `N-hat-placement` (s_b = +1, H173), `delta-e-positive`
+  (δ_e > 0 as model choice, H245), `K2-alone` (minimal reading of θ₁₂) and `sign-bit-open` (s·sign δ_e = +1, chosen by
+  today's θ₁₃, H268/H269; `post_hoc: true`, open). From the OP2 exploration H270 (round r79): `J-grading-OP2`
+  (J = −L(e₈)R(e₈)), `compression-OP2` (D₋ = A L₀ A) and the reading `kernel-symmetric-sector`. Changed against v3:
+  `theta13-fixed-by-phi` (strength rule (iv)) is overtaken by H261 and limited to the intermediate state H249–H258, so
+  any checked statement resting on it is rejected; `z3-charged-perturbation` now matches "plane G_anti" (not every
+  mention of G_anti), so the minimal reading "K_2 alone (no G_anti part)" does not rest on it; `H176-fit` and
+  `extra-term-Sd` hold for the registers v5.6.0 and v5.7.0, since r80 takes the H176 and H207 rows over unchanged.
+  Not used by any checked statement yet: `sign-bit-open` (r80.4 lists it under post hoc, not as a set premise of a row)
+  and the three H270 entries (no recipe for H270).
 
 ## Kernel (content)
 
@@ -51,7 +64,7 @@ and `sqrt-m-nonneg` (kernel v2 limits it to that register).
 ## Start check
 
 1. **Seal**: the kernel hash, unique ids, known classes.
-2. **Registers**: the frozen register hash, the QAM record hashes (`qamhash`). Every root claim must be a set-premise claim
+2. **Registers** (the versions the kernel lists in `registers`): the frozen register hash, the QAM record hashes (`qamhash`). Every root claim must be a set-premise claim
    whose items all map to kernel entries, and every QAM input must be a kernel measured input. A register entry that
    derives "from the postulate" also rests on that postulate.
 3. **Recipes**: every recipe in `qam.recipes` must have a probe in `probes_v1.json`. Each probe must end in `continue`,

@@ -1,0 +1,188 @@
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r79 Source-Only: A Self-Adjoint Dirac Operator on the \texorpdfstring{\(J\)}{J}-Antisymmetric Sector from the Field Equation of the Copies; the Native Spectral Offset Is \texorpdfstring{\(\tfrac12\)}{1/2} (H270, k487)}
+\addcontentsline{toc}{section}{v4.10.0-r79 Source-Only: A Self-Adjoint Dirac Operator on the \(J\)-Antisymmetric Sector from the Field Equation of the Copies; the Native Spectral Offset Is \(\tfrac12\) (H270, k487)}
+\label{sec:v4100-r79-op2-dirac}
+% ============================================================================
+
+\paragraph{Purpose.}
+On 29 November 2026 the author asked whether one of the open problems OP1--OP5 can be moved with the present stock of results.  OP2 was chosen
+because the field equation of the copies (k452, H237; r76.1, r76.2) and the spin lift on the circle of copies (H247) bear on it most directly.
+Test H270 (script k487, Wolfram cross-check k487b) was fixed in an advance note before the computation (commit \texttt{f1763ae}).  It is an
+\emph{exploration with fixed criteria}: P0, P1 and P5 followed beforehand from H237, H247 and H266, and P3, P4 were estimated analytically in the
+advance note, so no part is blind in the strict sense; all numbers were fixed before the computation and occurred exactly.  The outcome in one
+sentence: from the field equation of the copies one obtains, without any imported spectral input, a self-adjoint operator on the
+\(J\)-antisymmetric sector, as a \emph{compression} of the Dirac Hamiltonian (the old route via a restriction does not exist), with an explicit
+rank-two correction in (D2); its native spectral offset is \(\tfrac12\), not \(\beta_{\rm sym}\).  Verdict by the advance criteria: \emph{partly holds}.
+OP2 stays open.  Names follow r69: rest frame R (formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P
+(formerly photon eigenframe).  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r79 layer is source-only.  It does not build a PDF, does not assign a new DOI,
+and does not authorize a public release.  The v5.6.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24632437}{10.5281/zenodo.24632437} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+
+\subsection*{v4.10.0-r79 setting}
+\label{subsec:v4100-r79-setting}
+
+\paragraph{OP2 in its old form.}
+Definition~\ref{def:dirac-op-Hplusminus} asks for an operator \(D_-\) on the \(J\)-antisymmetric sector \(\mathcal H_-=\operatorname{im}A\),
+\(A=\tfrac12(1-J)\), with (D1) preservation of the sector, (D2) \(D_-^2=L_0|_{\mathcal H_-}+(\text{correction})\), (D3) \(\beta_{\rm sym}\) as a distinguished
+spectral value or offset, and (D4) compatibility with the cascade.  The old closure of existence (T1) and self-adjointness (T2) used an operator
+\(L_0\) with a prescribed spectrum and \([J,L_0]=0\), both taken from earlier work that has not been a proof source since v4.8.0-r04 (the
+corresponding note stays dormant, r72).  The question of H270 is whether a native counterpart exists.
+
+\paragraph{Settings of H270 (fixed before the computation).}
+(S1) \(J:=-L(e_8)R(e_8)\) on \(\mathbb S\), with \(L,R\) left and right multiplication; it is the only map built from \(e_8\) that acts as a scalar on the
+kernel and on the directions (H266), with \(i\mapsto e_8\) as in H242.  Other involutions are not meant.  This \(J\) is the involution of OP2; it is not
+identified with the frame exchange \(J\) of r63.7, nor with the dual map \(z\mapsto iz\) or with time reversal \(z\mapsto\bar z\).
+(S2) \(L_0\) is the Dirac Hamiltonian of the field equation of the copies (k452, H237): symbol
+\(H_\theta(k)=\sum_{\mu=1}^{8}k_\mu\,i\Gamma_\mu\) with \(\Gamma_i=L(u_\theta(e_i))\) (\(i=1,\dots,7\)) and \(\Gamma_8=L(e_8)\), acting on
+\(L^2(\mathbb R^8,\mathbb C\otimes\mathbb S)\).
+(S3) \(D_-:=A\,L_0\,A\), the compression to \(\mathcal H_-\), because the restriction does not exist (r79.2).
+
+\subsection*{v4.10.0-r79 results}
+\label{subsec:v4100-r79-results}
+
+\paragraph{Theoremlet v4.10.0-r79.1 (P0, P1, P2, not blind: \(L_0\) is self-adjoint, and \(J\) splits kernel and directions).}
+(a) \(\{\Gamma_\mu,\Gamma_\nu\}=-2\delta_{\mu\nu}\) and \(\Gamma_\mu^{\mathsf T}=-\Gamma_\mu\) (real) for every \(\theta\); hence \(H_\theta(k)\) is Hermitian and
+\(H_\theta(k)^2=|k|^2\).  With constant coefficients the Fourier transform makes \(L_0\) self-adjoint on the domain \(H^1\), essentially self-adjoint
+on \(C_c^\infty\); no imported spectral input enters.  (b) \(J^2=1\), \(J\) is diagonal with \(+1\) on the kernel \(\operatorname{span}\{1,e_8\}\) and \(-1\)
+on the fourteen copy directions; \([J,G]=[J,S(\theta)]=[J,L(e_8)]=0\) with \(G=-\tfrac12L(e_8)-R(e_8)\), \(S(\theta)=\exp(\theta G)\) (H247).
+(c) \(\operatorname{rank}C=2\), \(\operatorname{rank}A=14\) for \(C=\tfrac12(1+J)\): the compensator \(C\) is exactly the projection onto the kernel of H237.
+Python: residuals \(\le2.2\cdot10^{-16}\) (Clifford), \(8.9\cdot10^{-16}\) (\(H^2-|k|^2\)), \(0\) (\(J\)); Wolfram: symbolic zero in \(\theta\).
+
+\paragraph{Theoremlet v4.10.0-r79.2 (P3, estimated beforehand: \(L_0\) does not commute with \(J\)).}
+Each \(\Gamma_i\) (\(i=1,\dots,7\)) is \(J\)-odd (kernel \(\leftrightarrow\) directions) to exactly one quarter of its squared Frobenius norm, \(\Gamma_8\) is
+\(J\)-even; the odd share of \(\sum_\mu\|\Gamma_\mu\|_F^2\) is \(7\cdot\tfrac14/8=\tfrac{7}{32}=0.21875\) (Wolfram exact, Python to all digits, for
+every \(\theta\)).  So \([J,L_0]\neq0\) (\(\|[J,H(k)]\|=3.449\) at a random \(k\)): the old route ``\(L_0\) commutes with \(J\), \(D_-=L_0|_{\mathcal H_-}\)''
+has no native counterpart.
+
+\paragraph{Theoremlet v4.10.0-r79.3 (P4, estimated beforehand: the compression, its square and its spectrum).}
+\(D_-(k)=A\,H_\theta(k)\,A\) is Hermitian on \(\mathcal H_-\) and satisfies exactly
+\[
+D_-^2=|k|^2\,\mathbf 1_{\mathcal H_-}-K(k),\qquad K=A\,H\,C\,H\,A,\qquad \operatorname{rank}K(k)=2
+\]
+for every momentum with a directional part (\(K=0\) for a pure \(e_8\) momentum).  The characteristic polynomial (Wolfram, factorized) is
+\[
+(x-k_8)(x+k_8)(x^2-|k|^2)^6 ,
+\]
+so the spectrum is \(\pm|k|\), each six times, and two modes \(\pm k_8\) that propagate only along \(e_8\); these two lie in the plane
+\(\operatorname{span}\{u_\theta(\hat k),u_{\theta+\pi/2}(\hat k)\}\) of the spatial momentum direction.  The compression depends on \(\theta\) only through
+\(S(\theta)\): \(D_-(\theta_2)=S\,D_-(\theta_1)\,S^{\mathsf T}\).  Python: \(\|D_--D_-^\dagger\|=0\), square identity \(1.1\cdot10^{-14}\), spectrum
+\(6.2\cdot10^{-15}\), plane \(1.2\cdot10^{-15}\), \(\theta\) dependence \(2.2\cdot10^{-16}\) (400 random momenta and angles); Wolfram: square identity zero at three
+rational points of the circle and symbolically in \(\theta\), polynomial also at \(k=(1,-2,3,\tfrac12,-1,2,\tfrac53,\tfrac74)\).
+Since \(A H^2 A=|k|^2A\) and \(A H A H A=A H(1-C)HA\), the identity reads \(D_-^2=A\,L_0^2\,A-A\,L_0\,C\,L_0\,A\): the correction asked for in (D2) is the
+detour through the kernel, of rank two per momentum, with \(L_0^2\) the Laplacian.
+
+\paragraph{Theoremlet v4.10.0-r79.4 (P5, not blind: the native offset is \(\tfrac12\); no candidate number hits \(\beta_{\rm sym}\)).}
+On the circle of copies (field coupled through \(S(\theta)\)) \(\mathcal H_-\) carries charge \(\tfrac12\) and the kernel charge \(\tfrac32\), and
+\(S(2\pi)=-1\) (H247); the modes on \(\mathcal H_-\) are \(e^{i(n+\frac12)\theta}\), so the spectral offset on \(\mathcal H_-\) is \(\tfrac12\).
+None of the parameter-free numbers listed in the advance note (\(\tfrac12,\tfrac32,\tfrac13,\tfrac17,\tfrac67,\tfrac18,\tfrac78,\tfrac34,\tfrac7{32},\tfrac{25}{32}\) and
+their square roots) lies within \(1\%\) of \(\beta_{\rm sym}=0.5494056\); the nearest is \(\sqrt{1/3}\) at \(5.09\%\); \(\beta_{\rm sym}-\tfrac12=0.0494056\).
+
+\paragraph{Remark v4.10.0-r79.5 (reading for OP2).}
+(T1) existence and (T2) self-adjointness hold natively, without imported spectral input, but in another form than in the old text: \(D_-\) is the compression of
+the Dirac Hamiltonian of the field equation of the copies to the fourteen directions, not its restriction.  It is self-adjoint because a Hermitian symbol with
+constant coefficients stays Hermitian between constant projectors.  (D1): \(D_-\) maps \(\mathcal H_-\) to itself; note (elementary, observed in this
+layer) that the gloss ``preserves the sector'' and the literal wording ``\(D_-J=-JD_-\)'' of (D1) do not agree for a grading \(J\); the compression satisfies the
+first and commutes with \(J\).  (D2) has an explicit correction, \(K=A L_0 C L_0 A\), of rank two.  (D3) does not hold for this operator: the native offset is the spinor
+holonomy \(\tfrac12\); the earlier assignment ``spectral offset of OP2 \(=\beta_{\rm sym}\)'' is, for this operator, a setting, and the gap \(\beta_{\rm sym}-\tfrac12\) is the same open
+residue as in OP1 (HC loop with fixed point \(\tfrac12\), k394--k396; no common fine step, H234; \(\beta_{\rm sym}\) from the counting postulate, r67).  (D4): the cascade
+projections of the old text have no native counterpart here; \(D_-\) is compatible with the rotation of the copies (\(S(\theta)\) commutes with \(J\) and carries
+the compressions into each other).  \emph{Noticed after the computation (not part of the verdict):} the two \(e_8\) modes are exactly the directions that couple to
+the kernel, and the kernel itself carries only the \(e_8\) part (\(C L_0 C=k_8\,iL(e_8)\)), so the compensator sector also propagates only along \(e_8\).
+
+\paragraph{Remark v4.10.0-r79.6 (open points, stated explicitly).}
+(a) \emph{Uniqueness of \(J\).}  Whether (S1) is the only admissible involution is not shown; in the commutant of \(G\) only the signs and \(J\) itself were checked.
+(b) \emph{Compression against Schur complement.}  Whether the compression \(A L_0 A\) or another definition, for example the Schur complement
+\(A L_0 A+A L_0 C(\lambda-C L_0 C)^{-1}C L_0 A\), is the physically right operator on \(\mathcal H_-\) is open; the two differ exactly by the rank-two detour
+through the kernel.  (c) \emph{Offset \(\tfrac12\) instead of \(\beta_{\rm sym}\).}  A reason why the observed offset should be \(\beta_{\rm sym}\) rather than \(\tfrac12\)
+would need a new principle; with the present stock it is not reachable, and it is the residue of OP1.  (d) The reading ``kernel \(=\) \(J\)-symmetric sector of the old
+text'' is set.
+
+\subsection*{v4.10.0-r79 derived, set, after the fact}
+\label{subsec:v4100-r79-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+derived (exact, two tools) & set & after the fact / blindness\\
+\midrule
+Clifford set and self-adjointness of \(L_0\); action of \(J\); odd share \(\tfrac7{32}\); \(D_-^2=|k|^2-K\), \(\operatorname{rank}K=2\); spectrum \((x-k_8)(x+k_8)(x^2-|k|^2)^6\); offset \(\tfrac12\)
+& \(J=-L(e_8)R(e_8)\) as the involution of OP2 (S1); field value in \(\mathbb S\) and Dirac principle (k452); \(e_8\) as fixed eighth direction; compression as definition of \(D_-\) (S3); kernel read as the \(J\)-symmetric sector
+& no number fitted; P0, P1, P5 not blind, P3, P4 estimated beforehand; \(e_8\) modes \(=\) kernel-coupled directions noticed afterwards\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r79 frames}
+\label{subsec:v4100-r79-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+\(L_0\), \(J\), \(D_-\), \(K\) (r79.1--r79.3) & no frame & operator structure on \(L^2(\mathbb R^8,\mathbb C\otimes\mathbb S)\); no comparison with data\\
+offset \(\tfrac12\) against \(\beta_{\rm sym}\) (r79.4) & no frame & numbers only; \(\beta_{\rm sym}\) as computed in r67\\
+\bottomrule
+\end{tabular}
+\end{center}
+The involution \(J\) of OP2, the frame exchange \(J\) of r63.7, the dual map \(z\mapsto iz\) and time reversal \(z\mapsto\bar z\) are kept apart (r51, r81).
+
+\subsection*{v4.10.0-r79 register entries}
+\label{subsec:v4100-r79-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r79\\
+\midrule
+self-adjoint \(L_0\) from the field equation of the copies (r79.1) & derived under set premises (k452)\\
+\([J,L_0]\neq0\), odd share \(\tfrac7{32}\) (r79.2) & derived; the restriction route of (T1) does not exist natively\\
+compression \(D_-=A L_0 A\), \(D_-^2=|k|^2-K\), \(\operatorname{rank}K=2\) (r79.3) & derived; (T1), (T2) natively satisfied in the compression form\\
+offset of \(D_-\) (r79.4) & \(\tfrac12\); (D3) does not hold; \(\beta_{\rm sym}-\tfrac12\) is the residue of OP1\\
+uniqueness of \(J\); compression or Schur complement (r79.6) & open\\
+H270 & partly holds (exploration with fixed criteria)\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r79 notes}
+\label{subsec:v4100-r79-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak op2\_\allowbreak dirac\_\allowbreak nativ\_\allowbreak h270/}:
+advance note \texttt{Vorab\_\allowbreak H270\_\allowbreak OP2\_\allowbreak Dirac\_\allowbreak nativ.md} (commit \texttt{f1763ae}), result note, script \texttt{k487\_\allowbreak test\_\allowbreak h270.py} with output
+\texttt{k487\_\allowbreak out.txt}, Wolfram cross-check \texttt{k487b\_\allowbreak gegenprobe.wl} with the actual outputs in \texttt{k487b\_\allowbreak out.txt} (four blocks; the service reports
+\texttt{Symbol::undefined2} for local names, which concerns only its name analysis; a first reduction attempt with a non-zero remainder is recorded there as an error of the
+reduction approach, the identity being checked directly in block 3).
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r79\_\allowbreak op2\_\allowbreak dirac/}.
+Tools: Python (Cayley--Dickson sedenions, independent) and Wolfram Language (exact, symbolic in \(\theta\) and \(k\)); no Qiskit (no circuit); no HDL/MMA comparison
+(no finite search or selection procedure of \texttt{RUN\_TAPE} involved).
+\par}
+
+\subsection*{v4.10.0-r79 ledger and guard update}
+\label{subsec:v4100-r79-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r79}=(1,1,0)
+\]
+for (status recorded; computations checked in the cited scripts with an independent Wolfram cross-check; no comparison with data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r79,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r79}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
