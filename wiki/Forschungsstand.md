@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP3: φ durch die HC-Schleife (29.11.2026, Test H279/k496)
+**Widerlegt** (Vorab 2410b8a; Teile A1/A2, B0, B1 nicht blind; Python mit Qiskit und Wolfram stimmen überein).
+- Frage: Folgt der gemeinsame Versatz φ = 0,0395773 aus dem HC (der selbstjustierenden HC-Schleife aus k395/k396)?
+- Schleife: Die Schleife vergisst φ. Ihr Fixpunkt ist b*(α) = 1/(1 + 2 sin α), und der einzige Winkel-Fixpunkt ist α = π/6. Wie man φ auch einspeist, heraus kommen nur π/24, π/12, π/8, π/6. Als kleine Störung eingespeist trifft φ auch β_sym nicht (bestenfalls +1,1 %).
+- Tausch: Ein HC entlang der Sektor-Achse erhält den Sektortausch. Nur ein selektiver Kollaps auf einer anderen Achse bricht ihn, über Gewichte ≥ 0. Dann liegt das Minimum zwischen π/12 und π/6 (den freien Endpunkten aus H273). Für φ bräuchte es das Gewicht −1,606, also eine Überlagerung mit Gegenphase statt einer Messung.
+- Bindung: Der Überlapp der Sektor-Vakua ist cos²((δ_Im − δ_Re)/2). Er ist bei gleichen Spektren am größten und verstärkt damit die Drift. Ein gesetzter Bindeterm cos 2Δ bindet erst ab etwa 35|q| und führt dann wieder auf π/8.
+- φ bleibt die eine Messzahl des Leptonbilds; für Fable notiert: Gibt es eine Interferenz der Sektor-Vakua mit Gegenvorzeichen? OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_schleife_phi_h279/Ergebnis_H279_phi_durch_HC_Schleife.md)
 ### OP1: Gekräuselte Spiegelwand (29.11.2026, Test H280/k497)
 **Trägt teilweise** (Vorab 48bda9c; teilweise nicht blind; Python und Wolfram stimmen überein).
 - Frage des Autors: Was passiert, wenn die Spiegelwand nicht glatt, sondern gekräuselt ist?
