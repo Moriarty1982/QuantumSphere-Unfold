@@ -70,6 +70,9 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Test H268/k485, 29.11.2026 (widerlegt nach Vorab):** Von 24 diskreten Vorzeichen-Kombinationen passen nur die mit s · sign(δ_e) = +1. Das Bit ist die relative
+Orientierung der geladenen Brannen-Phase gegen die Kopien-Ströme, physikalisch und mit den vorhandenen Bausteinen nicht wählbar. OP4 offen.
+
 **Test H267/k484, 29.11.2026 (trägt teilweise):** Die Feldgleichung dreht Kern und Richtungen gegensinnig (−3 : 1, Linksmultiplikation). Ob die Flavor-Ströme
 dieser Hand folgen, hängt daran, ob die Brannen-Phase der Eigenwerte oder die Kantenphase von C die Richtungsphase ist (für Fable). OP4 offen.
 

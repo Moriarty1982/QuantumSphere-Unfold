@@ -1,0 +1,56 @@
+==============================================================================================================
+H268 (k485)  Vorzeichenbit: Eingaben einzeln (S1), alle 24 Kombinationen (S2), Konjugation K (A2)
+==============================================================================================================
+
+A2-Vorpruefung: P rein imaginaer: max|Re P| = 0.0e+00  => conj(P) = -P: True
+  conj(C(rho,d)) = C(rho,-d): True
+
+S1 (blind): Grundeinstellung und jede Eingabe einzeln umgeklappt
+  Grund (s+, s_b+, id, ohne K)       Lage   -31.134  delta_e +132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  J +0.03255  passt True
+  s -> -1                            Lage  +148.866  delta_e +132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   +71.96  J +0.02250  passt False
+  s_b -> -1                          Lage   -31.134  delta_e +132.638  s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  -104.09  J -0.02030  passt False
+  pi -> (0 2)                        Lage  -148.866  delta_e +132.638  s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  +104.09  J +0.02030  passt False
+  pi -> (0 1)                        Lage   -28.866  delta_e +132.638  s12 0.30501 ( +0.22s)  s23 0.49438 ( +1.43s)  s13 0.02193 (  -0.98s)  dCP  +100.79  J +0.03275  passt True
+  K an                               Lage   -31.134  delta_e -132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  -101.51  J -0.03255  passt True
+
+S2 (blind): alle 24 Kombinationen
+  s+1 s_b+1 id    K=aus              Lage   -31.134  delta_e +132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  J +0.03255  passt True
+  s+1 s_b+1 id    K=an               Lage   -31.134  delta_e -132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  -101.51  J -0.03255  passt True
+  s+1 s_b+1 (0 2) K=aus              Lage  -148.866  delta_e +132.638  s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  +104.09  J +0.02030  passt False
+  s+1 s_b+1 (0 2) K=an               Lage  -148.866  delta_e -132.638  s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  -104.09  J -0.02030  passt False
+  s+1 s_b+1 (0 1) K=aus              Lage   -28.866  delta_e +132.638  s12 0.30501 ( +0.22s)  s23 0.49438 ( +1.43s)  s13 0.02193 (  -0.98s)  dCP  +100.79  J +0.03275  passt True
+  s+1 s_b+1 (0 1) K=an               Lage   -28.866  delta_e -132.638  s12 0.30501 ( +0.22s)  s23 0.49438 ( +1.43s)  s13 0.02193 (  -0.98s)  dCP  -100.79  J -0.03275  passt True
+  s+1 s_b-1 id    K=aus              Lage   -31.134  delta_e +132.638  s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  -104.09  J -0.02030  passt False
+  s+1 s_b-1 id    K=an               Lage   -31.134  delta_e -132.638  s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  +104.09  J +0.02030  passt False
+  s+1 s_b-1 (0 2) K=aus              Lage  -148.866  delta_e +132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  -101.51  J -0.03255  passt True
+  s+1 s_b-1 (0 2) K=an               Lage  -148.866  delta_e -132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  J +0.03255  passt True
+  s+1 s_b-1 (0 1) K=aus              Lage   -28.866  delta_e +132.638  s12 0.31468 ( +1.73s)  s23 0.50559 ( +2.09s)  s13 0.00813 ( -25.62s)  dCP  -102.98  J -0.02024  passt False
+  s+1 s_b-1 (0 1) K=an               Lage   -28.866  delta_e -132.638  s12 0.31468 ( +1.73s)  s23 0.50559 ( +2.09s)  s13 0.00813 ( -25.62s)  dCP  +102.98  J +0.02024  passt False
+  s-1 s_b+1 id    K=aus              Lage  +148.866  delta_e +132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   +71.96  J +0.02250  passt False
+  s-1 s_b+1 id    K=an               Lage  +148.866  delta_e -132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   -71.96  J -0.02250  passt False
+  s-1 s_b+1 (0 2) K=aus              Lage   +31.134  delta_e +132.638  s12 0.33592 ( +5.05s)  s23 0.49377 ( +1.40s)  s13 0.02267 (  +0.34s)  dCP   +80.73  J +0.03430  passt False
+  s-1 s_b+1 (0 2) K=an               Lage   +31.134  delta_e -132.638  s12 0.33592 ( +5.05s)  s23 0.49377 ( +1.40s)  s13 0.02267 (  +0.34s)  dCP   -80.73  J -0.03430  passt False
+  s-1 s_b+1 (0 1) K=aus              Lage  +151.134  delta_e +132.638  s12 0.34343 ( +6.22s)  s23 0.50420 ( +2.01s)  s13 0.00986 ( -22.53s)  dCP   +72.71  J +0.02229  passt False
+  s-1 s_b+1 (0 1) K=an               Lage  +151.134  delta_e -132.638  s12 0.34343 ( +6.22s)  s23 0.50420 ( +2.01s)  s13 0.00986 ( -22.53s)  dCP   -72.71  J -0.02229  passt False
+  s-1 s_b-1 id    K=aus              Lage  +148.866  delta_e +132.638  s12 0.33592 ( +5.05s)  s23 0.49377 ( +1.40s)  s13 0.02267 (  +0.34s)  dCP   -80.73  J -0.03430  passt False
+  s-1 s_b-1 id    K=an               Lage  +148.866  delta_e -132.638  s12 0.33592 ( +5.05s)  s23 0.49377 ( +1.40s)  s13 0.02267 (  +0.34s)  dCP   +80.73  J +0.03430  passt False
+  s-1 s_b-1 (0 2) K=aus              Lage   +31.134  delta_e +132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   -71.96  J -0.02250  passt False
+  s-1 s_b-1 (0 2) K=an               Lage   +31.134  delta_e -132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   +71.96  J +0.02250  passt False
+  s-1 s_b-1 (0 1) K=aus              Lage  +151.134  delta_e +132.638  s12 0.33478 ( +4.87s)  s23 0.49371 ( +1.39s)  s13 0.02274 (  +0.46s)  dCP   -81.44  J -0.03438  passt False
+  s-1 s_b-1 (0 1) K=an               Lage  +151.134  delta_e -132.638  s12 0.33478 ( +4.87s)  s23 0.49371 ( +1.39s)  s13 0.02274 (  +0.46s)  dCP   +81.44  J +0.03438  passt False
+
+Passende Kombinationen: 6
+  (1, 1, 'id', False): dCP +101.511, Winkel [0.304046 0.494488 0.021797]
+  (1, 1, 'id', True): dCP -101.511, Winkel [0.304046 0.494488 0.021797]
+  (1, 1, '(0 1)', False): dCP +100.788, Winkel [0.305009 0.494379 0.021929]
+  (1, 1, '(0 1)', True): dCP -100.788, Winkel [0.305009 0.494379 0.021929]
+  (1, -1, '(0 2)', False): dCP -101.511, Winkel [0.304046 0.494488 0.021797]
+  (1, -1, '(0 2)', True): dCP +101.511, Winkel [0.304046 0.494488 0.021797]
+  gleiche Winkel: False (max Abweichung 9.6e-04); dCP-Werte [np.float64(-101.5106), np.float64(-100.7878), np.float64(100.7878), np.float64(101.5106)]; in +-Paaren: True
+  dCP +101.5106: [(1, 1, 'id', False), (1, -1, '(0 2)', True)]
+  dCP -101.5106: [(1, 1, 'id', True), (1, -1, '(0 2)', False)]
+  dCP +100.7878: [(1, 1, '(0 1)', False)]
+  dCP -100.7878: [(1, 1, '(0 1)', True)]
+
+Urteil nach Vorab: widerlegt
+Ende k485.
