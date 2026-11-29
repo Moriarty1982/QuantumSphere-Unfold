@@ -1,0 +1,46 @@
+k502b (Gegenprobe H285), Wolfram Language, gelaufen am 29.11.2026 ueber den Wolfram-Language-Evaluator in zwei Bloecken (W1-W3, W4-W8).
+Im Evaluator wurden die Zeilen als Zeichenketten gesammelt und als Rueckgabewert ausgegeben; im abgelegten Skript stehen dieselben Ausdruecke
+in Print-Befehlen. Zweidimensionale Zahlenausgabe in eine Zeile uebertragen. Warnungen am Ende.
+
+W1 Meridian-Vertreter: Hoehe - (1-t^2)/(1+t^2) = 0; b_S = 0
+   Schub laengs n = +z: Hoehe' - h((t + tanh eta)/(1 + t tanh eta)) = 0; b_S' = 0
+   Poynting z-Komponente des Meridian-Vertreters: -Sin[2 ArcTan[t]]
+   Rand-Vertreter: Hoehe - (1-t^2)/(1+t^2) = 0; Poynting = {0, 0, 0}
+   Dualitaetsdrehung: Hoehe' - h((t + tan a)/(1 - t tan a)) = 0; Poynting' = {0, 0, 0}
+   numerisch (t = 0.3, eta = 0.4, al = 0.2): {0.*10^-59, 0.*10^-58}
+W2 Kommutatoren auf g[t]: [Vi,Vk]+Vj = 0; [Vj,Vi]+Vk = 0; [Vj,Vk]+Vi = 0
+   Matrizen (halbe Einheiten): [i/2,k/2] - j/2 = {{0, 0}, {0, 0}}; [j/2,i/2] - k/2 = {{0, 0}, {0, 0}}; [j/2,k/2] - i/2 = {{0, 0}, {0, 0}}
+   [Vj, d/dt] + d/dt = 0; [Vj, t^2 d/dt] - t^2 d/dt = 0
+W3 Riccati: d/ds - (A + B t^2) = 0; Grenzwert B -> 0: A s
+W4 gamma_L = 1.8646998, beta_sym = 0.54940564, x = 0.3018466, 1/beta = 1.820149, 1/gamma_L = 0.536279, (1-x)/(1+x) = 0.536279
+W5 Wechsel bei s = p0, gleiche Gewichte, N = 10, 100, 1000, 10000: Fehler t - s = {-0.004109, -0.0004140, -0.00004143, -4.144*10^-6}
+   Gewichte a = 0.3, 0.5, 0.7, N = 2000: Wechsel {0.528208, 0.549285, 0.572508}; Formel t' = 1 + (2a - 1) t^2: {0.528224, 0.549306, 0.572527}
+W6 Zaehlpostulat: t(p0) = beta_sym verlangt B/A = 0.0018005; Gegenpol bei s = 37.0189 (67.39 Wandtiefen)
+   Fenster B/A aus beta in [0.549074; 0.549784]: {-0.00420394, 0.00864015}
+   Gegenpol bei B = 0.0086, 0.5: {16.9383, 2.22144}; T (t = 1/beta) erreicht bei B = 0.0018, 0.0086, 0.5 in s = {1.81654, 1.80315, 1.28729}
+   fester Punkt 1/Sqrt[-B] bei B = -0.5, -x, -0.0042: {1.41421, 1.82015, 15.4303}; (Pi/2L)^2 fuer L = 1/beta, 5, 10, 16.94, 37, 100: {0.744777, 0.0986960, 0.0246740, 0.00859831, 0.00180234, 0.000246740}
+   L mit (Pi/2L)^2 = 0.0086: 16.9383 = 30.8359 Wandtiefen
+W7 Casimir: geschlossene Form gegen Summe cos(n al)/n^4 bei al = 1, 3: {5.09*10^-6, 2.14*10^-8} und ueber PolyLog bei al = 1, 3, 4: {0, 0, 0}
+   S(0) = Pi^4/90, S(Pi) = (-7*Pi^4)/720, S'(Pi) = 0, S''(Pi) = Pi^2/12, S''(0) = -1/6*Pi^2
+   S(Pi + d) - S(Pi) = -1/48*d^4 + (d^2*Pi^2)/24; bei d = 0.1, 0.5, 1: {0.0041103, 0.10151, 0.39040}
+W8 Gewichtsliste a : b, B/A = (a - b)/(a + b), t(p0): {{0, 0.549306}, {0.536279, 0.580987}, {-0.536279, 0.521477}, {0.500000, 0.578706}, {-0.500000, 0.523253}, {-0.333333, 0.531602}, {0.333333, 0.568495}}
+   im Fenster [0.549074; 0.549784]: {True, False, False, False, False, False, False}
+
+Einordnung der Ausgaben:
+- Symbolische Nullreste (exakt): alle Zeilen in W1 bis W3 mit "= 0" und die Matrizen {{0, 0}, {0, 0}} in W2.
+- Zahlen: W4 bis W8. Die PolyLog-Kontrolle in W7 gibt 0 nach Chop auf 12 Stellen.
+
+Warnungen:
+- Symbol::undefined2 (Vorab-Pruefer des Evaluators): globale Symbole A, B undefiniert. Sie sind in W3 absichtlich symbolisch.
+- N::meprec in W1 (numerische Zeile): Der Ausdruck ist exakt 0; N kann fuer eine exakte Null keine 10 gueltigen Stellen liefern und meldet die
+  Grenze $MaxExtraPrecision = 50. Die Ausgabe 0.*10^-59 ist die Null mit Genauigkeitsangabe.
+- Power::infy und Infinity::indet in W3: Zwischenschritte von Limit[..., B -> 0] (Teilen durch Sqrt[0]). Das Ergebnis A s ist richtig
+  (Reihenentwicklung von tan).
+- Infinity::indet und NSum::nsnum in W4: Der Vorab-Pruefer und NSum werten den Summanden fuer symbolisches g bzw. sehr grosses n aus. FindRoot
+  gibt denselben Wert gamma_L = 1.8646998 wie in k501b und im Python-Lauf.
+- W7: Die direkte Summe mit Method -> "AlternatingSigns" ist ungenau (Reste 5*10^-6 und 2*10^-8), weil cos(n al) nicht streng alterniert.
+  Massgeblich ist die PolyLog-Kontrolle (Rest 0).
+- General::messages als Sammelhinweis.
+
+Abweichung zum Python-Lauf: Die Tiefe des Gegenpols fuer das Zaehlpostulat ist hier mit B/A = 0.0018005 gerechnet (37.0189); k502 rechnet mit
+dem gerundeten Wert 0.0018 (37.0240). Alle anderen gemeinsamen Zahlen stimmen auf die gezeigten Stellen ueberein.

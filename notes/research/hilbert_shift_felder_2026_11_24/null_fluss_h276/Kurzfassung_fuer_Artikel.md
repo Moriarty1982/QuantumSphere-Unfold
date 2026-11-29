@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282 und H284 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 und H285 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -98,6 +98,18 @@ nicht im Bestand, und bei der Wandtiefe ½ ln 3 allein greift es nicht (H284).
 for a long, uniformly rotating wall lies exactly there and without fine tuning, but this minimal principle is not part of the existing
 framework, and it does not apply at the wall depth ½ ln 3 alone (H284).
 
+## Ergänzung H285 (29.11.2026, trägt teilweise)
+Ein Satz, anzuhängen nach der Ergänzung H284. Er berichtigt zugleich die Angabe „Routen aus r70.2(d) vertauschen“: Sie gilt im Feldraum, nicht
+auf der Höhenlinie.
+
+**Deutsch:** Auf der Höhenlinie des Zustands wirken die beiden Routen aus r70, Schub und Dualitätsdrehung, als genau die zwei Einheiten der
+Wand; der Null-Fluss ist dort der Fluss, in dem beide Routen gleich zählen, doch dieses gleiche Gewicht folgt weder aus der endlichen Wandtiefe
+noch aus Casimir-Energie, G oder Zählregel und bleibt gesetzt (H285).
+
+**English:** On the height line of the state the two routes of r70, boost and duality rotation, act as exactly the two units of the wall; the
+null flow is the flow in which both routes count equally, but this equal weight follows neither from the finite wall depth nor from Casimir
+energy, G or the counting rule and remains a postulate (H285).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -112,10 +124,14 @@ framework, and it does not apply at the wall depth ½ ln 3 alone (H284).
   Anschluss 1 und die Zulässigkeitsbedingungen (keine Wahl nach φ, Amplitudenverhältnis).
 - H284: hergeleitet Rand der Stabilität als Knick-Minimum (b > 4am), ruhender Zustand ⇔ u² = 0, Routen aus r70.2(d) vertauschen; gesetzt die
   Kosten der Verdrehung und die lange Kreis-Wendel.
+- H285: hergeleitet Schub und Dualitätsdrehung als Möbius-Gruppen auf der Höhenlinie mit den Kommutatoren der Wandalgebra, Null-Fluss =
+  gleich gewichtete Routen (t = s), aus den Frames nur B/A > −x; gesetzt „Frame = Höhe“ als Dynamik und das gleiche Gewicht.
+  Berichtigung zu H284: Die Routen vertauschen im Feldraum, nicht auf der Höhenlinie.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
   `../kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md`,
   `../sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md`,
   `../normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md`,
-  `../k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md`.
+  `../k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md`,
+  `../rand_der_stabilitaet_h285/Ergebnis_H285_Rand_der_Stabilitaet_Hoehenlinie.md`.
