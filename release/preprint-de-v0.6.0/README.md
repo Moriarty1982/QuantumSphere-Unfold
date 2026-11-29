@@ -6,6 +6,7 @@
 
 **Neu gebaut am 29.11.2026 mit r81 bis H280:** Abschnitt 5.13 jetzt mit H271–H280 (H277 Wand ohne Rückweg widerlegt, H278 G erzwingt sie nicht, H279 HC-Schleife widerlegt, H280 gekräuselte Wand); Links auf die Schichtdatei und die Ergebnisordner auf Commit `123fa6a9f17ffcf358b7e49ed33fb5070ebe256c` gepinnt. PDF: 74 Seiten, 0 overfull, 0 undefinierte Verweise; SHA-256 `696f8b93f2466342fb1be32ca036f727aa232b7e4fe50d4c5ef95272b2f4e5d4` (`SHA256SUMS.txt`).
 
+**Umgebaut am 29.11.2026 (Regel des Autors: Haupttext zeigt den aktuellen Stand):** Befunde in die passenden Abschnitte eingearbeitet, Korrekturen (H208 → H246, Vorzeichenbit → SÂ) und das Register von 0.5.0 in den neuen Anhang D „Änderungen je Version“. PDF: 75 Seiten, 0 overfull, 0 undefinierte Verweise; SHA-256 `41d488089caceb43e4c0a207e24b5dfe5862697fb1b094515e886fcf28e81912`.
 
 **Status (29.11.2026): Entwurf; vorbereitet, nicht reserviert, nicht hochgeladen, nicht veröffentlicht.** Es gibt keinen Zenodo-Entwurf und keine
 Version-DOI für 0.6.0. Jeder Zenodo-Schritt (Reservierung, Upload, Veröffentlichung) und die Entscheidung, dass diese Fassung erscheint, brauchen die
