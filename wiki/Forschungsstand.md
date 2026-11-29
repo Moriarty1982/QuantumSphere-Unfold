@@ -38,13 +38,13 @@ Dualitätsdrehung folgt. Überwiegend nicht blind. **Urteil: trägt teilweise.**
 - Register bleibt beim Zählpostulat, OP1 offen. Welche Achse Konvention F meint, war hier nicht entschieden; seit H297 und Runde r83 ist sie per Konvention festgelegt (siehe oben). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
 
 ### Companion-Runde v4.10.0-r82 (29.11.2026): Stand H281 bis H295 festgehalten
-Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält vierzehn Tests und Erkundungen (H281, H282, H284 bis H295) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.
+Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält fünfzehn Tests und Erkundungen (H281 bis H295, H283 als Nachtrag r82.16) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.
 - **Null-Wand (OP1):** Für die Setzung u² = 0 gibt es weiter keinen Grund; H284 bis H287 sind vier Umformulierungen (kleinste Verdrehung, gleiche Gewichte der zwei Routen aus r70, Haftung, Leck). Die Eingabe ½ ist das Gewicht des Spin-Lifts in G (H288); dass die Wand zu M sie trägt, bleibt gesetzt. m_W bleibt beim Zählpostulat.
 - **Sektoren als Seiten der Wand:** Die Struktur trägt (H281), die Zahl nicht (H282, widerlegt).
 - **Sprache ℂ ⊕ ℂ⁷:** Eine Produktformel für die Sedenionen trägt die Kopien, ihr S₃, den Erzeuger G und die Leck-Scherung (H289, H290). Messbar im Kern ist genau, was die 24 diagonalen Automorphismen fest lassen (H291).
 - **Versatz φ:** bleibt Messzahl. Er folgt nicht aus Phasensummen (H290, H291) und ist keine Streuung von Kern oder Richtung (H292, H294, beide widerlegt).
 - **Vorzeichenbit (OP4):** Mit Strömen als Kommutatoren der Generationsfelder und einem ℂ-linearen Wörterbuch ist s = +1 gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“ (H293, H295). Diese Lage ist gesetzt, nicht hergeleitet; ob ein späteres Register sie statt SÂ nennt, entscheidet der Autor.
-- H283 ist nicht enthalten (Notizen beim Schreiben nicht auf main).
+- **Nachtrag r82.16 (H283, widerlegt):** Die Ganghöhe der gekräuselten Wand ist π mal die Einheit der Wand (1/Spiegelstärke), keine eigene Länge und keine Skala für Massen oder Λ; 0 von 36 Hierarchie-Vergleichen trifft. r56 bleibt.
 OP1 bis OP5 bleiben offen. [Runde](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r82_wand_sprache_lage/README.md)
 
 ### OP4: Lage der Generationen ist mit dem Bestand verträglich; i = ±2G keine eigene Wahl (29.11.2026, Test H295/k512)
