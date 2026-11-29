@@ -1,6 +1,10 @@
 # Wiki-Pflege
 
+**29.11.2026, Erkundung H274 (Eindeutigkeit von J, Schur-Komplement) und Setzung SÂ (Vorzeichenbit, Entscheidung des Autors):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: H274 trägt teilweise; Â = +1 als benannte Setzung.
+
 **29.11.2026, Test H273 (auseinanderdriftende Sektoren):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
+
+**29.11.2026, Test H272 (Vorzeichenbit, Spiegel und Kopienprodukt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
 
 **29.11.2026, Test H269 (eine Drehung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt nach Vorab.
 

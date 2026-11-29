@@ -1,0 +1,37 @@
+# Kurzfassung H275/H276 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde r81)
+
+Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
+Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
+
+## Deutsch (Preprint)
+**Wand, Rapidität und drei Lesarten einer Tiefe (H275, H276).** Im Wandbild (ein inneres und ein äußeres Feld, getrennt durch eine Wand mit
+V = λ(φ²−1)²) ist die Wandgleichung φ′ = (1−φ²)/w dieselbe Gleichung wie die für einen Schub, dβ/dη = 1−β². Die Tiefe in der Wand ist also eine
+Rapidität, der Feldwert die zugehörige Geschwindigkeit. Ein Übergang zwischen zwei Wellenzahlen ist ein Schub mit η = ½ ln(k₁/k₂) und Reflexion
+tanh η; ohne Zwischenphase addieren sich die η. Die Casimir-Energie im Spalt hängt dagegen nur vom Produkt der Reflexionen ab. Wendet man die
+Feldregel ψ′ = u w ψ auf eine Spiegelwand an (Einheit j mit j² = +1), so wächst das Verhältnis der beiden Anteile wie tanh der Tiefe, an einer
+Verdrehung (i² = −1) wie tan. Der Wechsel zwischen den Basen (1, j) und ½(1 ± j) ist die Regel x = (1−b)/(1+b), die bisher gesetzt war; die
+Frames P, M, R und T liegen dann auf einem Fluss mit der Rapidität −ln β_sym. Sind Spiegel und Verdrehung gleich stark, so ist u² = 0, und das
+Verhältnis ist exakt gleich der Tiefe. Dieselbe Tiefe ½ ln 3 liest sich so auf drei Arten: ½ (Spiegel), 0,5493 (gleich stark), 0,6122
+(Verdrehung). Nur die mittlere liegt im Fenster, das die W-Masse für β_sym lässt. Dass für uns gerade dieser Fall gilt und dass die
+Spiegel-Lesart ½ ist, ist gesetzt, nicht hergeleitet; die Zahl ½ ln 3 war vor beiden Tests bekannt. Das Zählpostulat (β_sym = 0,5494056,
+m_W = 80,3615 GeV) und diese Lesart (β = ½ ln 3, m_W = 80,3572 GeV) unterscheiden sich um 4,3 MeV in der W-Masse.
+
+## English (One Object, Three Frames)
+**Wall, rapidity, and three readings of one depth (H275, H276).** In the wall picture (an inner and an outer field separated by a wall with
+V = λ(φ²−1)²) the wall equation φ′ = (1−φ²)/w is the boost equation dβ/dη = 1−β². Depth inside the wall is therefore a rapidity, and the field
+value is the corresponding velocity. A step between two wave numbers is a boost with η = ½ ln(k₁/k₂) and reflection amplitude tanh η; without an
+intermediate phase the η add. The Casimir energy of the gap depends only on the product of the reflection amplitudes. Applying the field rule
+ψ′ = u w ψ to a mirror wall (unit j with j² = +1), the ratio of the two components grows as tanh of the depth; at a twist (i² = −1) it grows as
+tan. The change between the bases (1, j) and ½(1 ± j) is the rule x = (1−b)/(1+b), which had been posited before; the frames P, M, R and T then
+lie on one flow with rapidity −ln β_sym. If mirror and twist have equal strength, then u² = 0 and the ratio equals the depth exactly. The same
+depth ½ ln 3 thus has three readings: ½ (mirror), 0.5493 (equal strength), 0.6122 (twist). Only the middle one lies in the window that the W mass
+leaves for β_sym. That this case applies to our frame, and that the mirror reading is ½, is posited, not derived; the number ½ ln 3 was known
+before both tests. The counting postulate (β_sym = 0.5494056, m_W = 80.3615 GeV) and this reading (β = ½ ln 3, m_W = 80.3572 GeV) differ by
+4.3 MeV in the W mass.
+
+## Status je Aussage
+- Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
+  u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
+- Gesetzt: Wand als φ⁴-Kink, Phasenanschluss, Kompensator-Einheit = Spiegeleinheit, u² = 0 für unseren Frame, Eingabe ½.
+- Nachträglich: Nähe von ½ ln 3 zum Fenster (H271).
+- Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`.

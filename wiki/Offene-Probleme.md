@@ -73,6 +73,15 @@ Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt off
 **Test H269/k486, 29.11.2026 (widerlegt nach Vorab):** Mit dem Flavor-i als Erzeuger der Kopien-Drehung gilt die Flavor-Algebra nur bei δ = π/6 + nπ/3 (Baumwert).
 Das Vorzeichen folgt aus der Händigkeit des Kopien-Tripels; die naheliegende (H242) gibt den verworfenen Zweig. OP4 offen.
 
+**Test H272/k489, 29.11.2026 (trägt teilweise):** Weder die Asymmetrie von G noch √m ≥ 0 legen das Vorzeichenbit fest. Das Spektrum ist exakt gerade in s;
+G vertauscht mit einer Ebenen-Spiegelung, die die Händigkeit umkehrt. Die Feldgleichungen haben 16 Vorzeichen-Symmetrien, keine kehrt die Händigkeit um.
+Das Bit ist das Vorzeichen Â von ⟨Kern, geordnetes Produkt der drei Kopien-Anteile⟩ (exakt (X₀X₁)X₂ = −τκ(ψ), σ = Â); Daten: Â = +1, messbar als |U_e1|² > 2/3.
+Â = +1 ist nachträglich und nicht hergeleitet. OP4 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Ergebnis_H272_Bit_Spiegel.md)
+
+**Setzung SÂ, 29.11.2026 (Entscheidung des Autors):** Das Vorzeichenbit wird als benannte Setzung Â = +1 geführt (Händigkeit des geordneten
+Kopienprodukts relativ zum Kern). Gesetzt und nachträglich an den Daten abgelesen, nicht hergeleitet; die H242-Orientierung gäbe Â = −1. Platzhalter,
+bis die Feldgleichung das Vorzeichen liefert. OP4 bleibt offen. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Setzung_Haendigkeit_2026_11_29.md)
+
 **Test H268/k485, 29.11.2026 (widerlegt nach Vorab):** Von 24 diskreten Vorzeichen-Kombinationen passen nur die mit s · sign(δ_e) = +1. Das Bit ist die relative
 Orientierung der geladenen Brannen-Phase gegen die Kopien-Ströme, physikalisch und mit den vorhandenen Bausteinen nicht wählbar. OP4 offen.
 
@@ -227,9 +236,20 @@ Minima. Generationen weiter offen.
 
 ## OP2: Dirac-Operator auf dem antisymmetrischen Sektor
 
+**Rapidität aus der Wand, H275 (29.11.2026, trägt teilweise, überwiegend nicht blind):** Geprüft wurde, ob die Kopplung von innerem und äußerem Feld (Wand aus k449, Wand je Stufe aus k452, Casimir-Spalt) die Lorentz-Lesart aus H271 begründet. Hergeleitet ist die Additivität: Die Wandgleichung φ′ = (1−φ²)/w ist die Boost-Gleichung, die Tiefe in der Wand ist eine Rapidität, und gestapelte Wände ohne Zwischenphase addieren ihre η = ½ ln(k₁/k₂) bei Reflexion r = tanh η. Der Casimir-Spalt hängt nur vom Produkt der Reflexionen ab und trägt nichts bei. Im Bestand gilt bereits 1/γ_L = tanh(−ln β); der glatte Fall (b = ½, β = 1/√3) ist eine Wand 3 : 1 mit η = ½ ln 3. Nicht hergeleitet ist die Richtung: β_sym ist im Modell ein Amplitudenverhältnis, und als solches gibt die Wand nur ½ oder 1/√3 (beide weit außerhalb). Dass wir die Tiefe η selbst ablesen, verlangt die neue Setzung „innerer Feldwert = Lage in der äußeren Wand, in Wandbreiten“. Das Zählpostulat erreicht der Mechanismus nicht; ½ ln 3 bleibt Alternativlesart (m_W 80,3572 gegen 80,3615 GeV). OP1 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)
+
+**Feldregel und Null-Einheit, H276 (29.11.2026, trägt teilweise, überwiegend nicht blind):** Geprüft wurde, ob die Setzung aus H275 aus der Feldregel ψ′ = u w ψ folgt. An einer Spiegelwand (j² = +1) gibt die Regel tanh der Tiefe, an einer Verdrehung tan; der Wechsel zwischen den Basen (1, j) und ½(1 ± j) ist die bisher gesetzte Regel x = (1−b)/(1+b). Sind Spiegel und Verdrehung gleich stark, ist u² = 0 und das Verhältnis exakt gleich der Tiefe; solche Null-Einheiten gibt es genau bei mindestens zwei Wänden mit mindestens einem Spiegel. Die Lorentz-Lesart aus H271 ist damit der Fall u² = 0 mit Spiegel-Lesart ½ (gleichwertig tanh β_sym = ½). Dass dieser Fall für den Materie-Frame gilt, ist im Bestand nicht ausgezeichnet und bleibt gesetzt; die Daten verlangen die Gleichheit auf besser als ein Prozent (q² ∈ [−0,0086; +0,0042], Zählpostulat bei −0,0018). OP1 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/null_fluss_h276/Ergebnis_H276_Feldregel_Lage_in_der_Wand.md)
+
 Die alte Fassung markiert Existenz und Selbstadjungiertheit von $`D_- = L_0\vert_{H^+_-}`$ als geschlossen. Beide Beweise stützen sich aber auf die Riemann-Arbeit, die seit v4.8.0-r04 keine Beweisquelle mehr ist. Der letzte Schritt, den Versatz aus dem Spektrum abzulesen, ist dasselbe Problem wie OP1.
 
 **Erkundung H270/k487, 29.11.2026 (trägt teilweise, Kriterien vorab, nicht blind):** OP2 ohne die Riemann-Arbeit. Als L₀ dient der Dirac-Hamiltonian der Kopien-Feldgleichung (k452/H237), Symbol Σ k_μ iΓ_μ mit Γᵢ = L(u_θ(eᵢ)), Γ₈ = L(e₈); er ist selbstadjungiert (Clifford-Menge, konstante Koeffizienten). Als J dient −L(e₈)R(e₈) (gesetzt): +1 auf dem Kern span{1, e₈}, −1 auf den 14 Kopien-Richtungen, der Kompensator ist also die Projektion auf den Kern. L₀ vertauscht nicht mit J (ungerader Anteil exakt 7/32), die alte Einschränkung D₋ = L₀|_{H₋} gibt es nativ nicht. Die Kompression D₋ = A L₀ A ist selbstadjungiert und erfüllt D₋² = |k|² − K mit K = A L₀ C L₀ A vom Rang 2; Spektrum (x − k₈)(x + k₈)(x² − |k|²)⁶, also zwölf Moden ±|k| und zwei, die nur entlang e₈ laufen. Damit sind Existenz und Selbstadjungiertheit (T1, T2) nativ erfüllt, mit expliziter Korrektur für (D2). (D3) trägt nicht: Der Spektralversatz auf H₋ ist ½ (Spinor-Holonomie S(2π) = −1), nicht β_sym; der Rest β_sym − ½ ist derselbe wie in OP1. OP2 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)
+
+**Erkundung H274/k491, 29.11.2026 (trägt teilweise, nicht blind):** J = −G² − 5/4 ist eine Funktion von G und die einzige nichttriviale Involution
+in ℝ[G] (Zentrum des Kommutanten von G; Kommutant von G und g₂). Mit den 16 Spiegeln der Feldgleichung allein bleiben 256 Involutionen, 16 davon mit
+derselben kleinsten Kopplung 7/32 wie J. Die Setzung S1 aus H270 lautet jetzt schwächer „Involution aus G allein“, bleibt aber Setzung. Das
+Schur-Komplement gibt genau ±|k| (je achtfach); die ±k₈-Moden der Kompression sind Artefakte, die Kompression bleibt die selbstadjungierte Definition.
+Der Versatz ist für jede Wahl ½; (D3) bleibt beim Rest von OP1. OP2 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md)
 
 ## OP3: Zulässige Hüllen-Übergänge
 

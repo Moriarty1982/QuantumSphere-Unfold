@@ -1,0 +1,59 @@
+==============================================================================================================
+H272 (k489c)  Folgetest: alle Spiegel der Feldgleichung; Kopienprodukt und Kern
+==============================================================================================================
+
+C1 (blind): Vorzeichenmuster eps in {+-1}^7 mit Theta L(e_i) = eps_i L(e_i) Theta, Theta L(e_{8+i}) = eps_i L(e_{8+i}) Theta, [Theta, L(e8)] = 0
+  Muster mit Loesung: 16 von 128
+   eps = +++++++  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: +++++++ | +++++++  Automorphismus-Rest 8e-16
+   eps = +++----  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: +++---- | +++----  Automorphismus-Rest 8e-16
+   eps = ++-+--+  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+   eps = ++--++-  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+   eps = +-++-+-  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+   eps = +-+-+-+  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+   eps = +--++--  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: +--++-- | +--++--  Automorphismus-Rest 8e-16
+   eps = +----++  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: +----++ | +----++  Automorphismus-Rest 8e-16
+   eps = -++++--  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+   eps = -++--++  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+   eps = -+-+-+-  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: -+-+-+- | -+-+-+-  Automorphismus-Rest 8e-16
+   eps = -+--+-+  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: -+--+-+ | -+--+-+  Automorphismus-Rest 8e-16
+   eps = --++--+  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: --++--+ | --++--+  Automorphismus-Rest 8e-16
+   eps = --+-++-  Dim 1  eps1 eps2 eps3 = +1  det(eps) = +1  orthogonal 2e-16  [Theta,G] 9e-16  Kern (+1,+1)  Richtungen e1..e7 | e9..e15: --+-++- | --+-++-  Automorphismus-Rest 8e-16
+   eps = ---++++  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+   eps = -------  Dim 1  eps1 eps2 eps3 = -1  det(eps) = -1  orthogonal 1e-15  [Theta,G] 2e-15  nicht diagonal  Richtungen e1..e7 | e9..e15:   Automorphismus-Rest 1e+00
+  Muster mit eps1 eps2 eps3 = -1: 8;  davon mit det(eps) = -1: 8
+  Muster mit det(eps) = -1 (uneigentlich): 8;  alle Automorphismus-frei: True;  gerade Muster alle Automorphismen: True
+  Gesamtspiegelung = J = diag(Kern +, 14 Richtungen -): False
+  Jedes uneigentliche Muster = Gesamtspiegelung mal Vorzeichen-Automorphismus (eps -> -eps): True
+  Gesamtspiegelung Theta_alle = +-L(e8): Rest 1.3e-15;  = +-J R(e8): Rest 1.3e-15
+    (Vierteldrehung jeder Ebene (e_i, e_{8+i}) und des Kerns; keine Spiegelung der Richtungen gegen den Kern. Erwartung im Nachtrag 'Theta_alle = J' trifft nicht zu.)
+  J = diag(Kern +, Richtungen -) ist selbst kein Spiegel der Feldgleichung: J L(e_1) J = +-L(e_1)? Rest 2.0e+00
+
+C2 (nicht blind): (X0 X1) X2 gegen den mitgedrehten Kern kappa(psi) = exp(theta G) 1, psi = -theta/2
+  (X0X1)X2 + tau kappa(psi): 1.2e-13;  X0(X1X2) + tau conj-kappa: 1.3e-15;  zyklisch gleich: 1.2e-13;  Transposition dreht um: 1.2e-13
+  kappa(psi) = cos 3psi + sin 3psi e8 (gegen exp(theta G) 1 geprueft)
+
+C3 (nicht blind): A = sign <kappa, (F0 F1) F2>, F_k = (2/3) o_k X_k; Vorzeichen einzelner n_k und J
+  Im-Baum pi/12 - x    tau = +1: <kappa,(F0F1)F2> = -0.041163 (Formel -tau (2/3)^3 cos3d/(4 sqrt2) = -0.041163);  Umbenennen der n_k: Rest 0.0e+00;  nach J: +0.041163
+  Im-Baum pi/12 - x    tau = -1: <kappa,(F0F1)F2> = +0.041163 (Formel -tau (2/3)^3 cos3d/(4 sqrt2) = +0.041163);  Umbenennen der n_k: Rest 0.0e+00;  nach J: -0.041163
+  Re-Baum pi/6 - x     tau = +1: <kappa,(F0F1)F2> = -0.006204 (Formel -tau (2/3)^3 cos3d/(4 sqrt2) = -0.006204);  Umbenennen der n_k: Rest 0.0e+00;  nach J: +0.006204
+  Re-Baum pi/6 - x     tau = -1: <kappa,(F0F1)F2> = +0.006204 (Formel -tau (2/3)^3 cos3d/(4 sqrt2) = +0.006204);  Umbenennen der n_k: Rest 0.0e+00;  nach J: -0.006204
+  Gegenzweig pi/6 + x  tau = +1: <kappa,(F0F1)F2> = +0.006204 (Formel -tau (2/3)^3 cos3d/(4 sqrt2) = +0.006204);  Umbenennen der n_k: Rest 0.0e+00;  nach J: -0.006204
+  Gegenzweig pi/6 + x  tau = -1: <kappa,(F0F1)F2> = -0.006204 (Formel -tau (2/3)^3 cos3d/(4 sqrt2) = -0.006204);  Umbenennen der n_k: Rest 0.0e+00;  nach J: +0.006204
+  Invarianz von <kappa,(F0F1)F2> unter allen 16 Spiegeln/Automorphismen aus C1 (Feld und Kern mit Theta abgebildet):
+    max Abweichung 2.1e-17  => A ist unter keiner dieser Abbildungen umkehrbar
+    Ebenen-Spiegelung Pi_3 (kein Spiegel der Feldgleichung, vertauscht aber mit G): A -> -1.0 A
+
+C5 (nicht blind): K-invariante Form  A^ = sign <kappa, (F_a F_b) F_c>, (a, b, c) nach wachsendem Ueberlapp o geordnet
+  delta =  +27.732 Grad, tau = +1: Reihenfolge (np.int64(1), np.int64(2), np.int64(0)), A^ = -1;  sigma aus H269 bei delta_Baum = +30 Grad: [-1];  -tau sign(delta) = -1
+  delta =  +27.732 Grad, tau = -1: Reihenfolge (np.int64(1), np.int64(2), np.int64(0)), A^ = +1;  sigma aus H269 bei delta_Baum = +30 Grad: [1];  -tau sign(delta) = +1
+  delta =  -27.732 Grad, tau = +1: Reihenfolge (np.int64(2), np.int64(1), np.int64(0)), A^ = +1;  sigma aus H269 bei delta_Baum = -30 Grad: [1];  -tau sign(delta) = +1
+  delta =  -27.732 Grad, tau = -1: Reihenfolge (np.int64(2), np.int64(1), np.int64(0)), A^ = -1;  sigma aus H269 bei delta_Baum = -30 Grad: [-1];  -tau sign(delta) = -1
+  delta =  +12.732 Grad, tau = +1: Reihenfolge (np.int64(1), np.int64(2), np.int64(0)), A^ = -1;  sigma aus H269 bei delta_Baum = +30 Grad: [-1];  -tau sign(delta) = -1
+  delta =  +12.732 Grad, tau = -1: Reihenfolge (np.int64(1), np.int64(2), np.int64(0)), A^ = +1;  sigma aus H269 bei delta_Baum = +30 Grad: [1];  -tau sign(delta) = +1
+  delta =  -12.732 Grad, tau = +1: Reihenfolge (np.int64(2), np.int64(1), np.int64(0)), A^ = +1;  sigma aus H269 bei delta_Baum = -30 Grad: [1];  -tau sign(delta) = +1
+  delta =  -12.732 Grad, tau = -1: Reihenfolge (np.int64(2), np.int64(1), np.int64(0)), A^ = -1;  sigma aus H269 bei delta_Baum = -30 Grad: [-1];  -tau sign(delta) = -1
+
+C4 (nicht blind): Kette A = +1 => tau = -1 => sigma (H269 bei delta = +pi/6) => Gesamtmodell
+  tau = +1: A = -1, sigma = [-1];   s = -1                            Lage  +148.866  delta_e +132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   +71.96  J +0.02250  passt False
+  tau = -1: A = +1, sigma = [1];   s = +1                            Lage   -31.134  delta_e +132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  J +0.03255  passt True
+Ende k489c.

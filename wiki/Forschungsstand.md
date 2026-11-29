@@ -1,5 +1,23 @@
 # Forschungsstand
 
+### OP1: Feldregel an den Wänden, Null-Einheit und linearer Fluss (29.11.2026, Test H276/k493)
+**Trägt teilweise** (Vorab b119f60; überwiegend nicht blind; Python und Wolfram stimmen exakt).
+- Frage: Folgt die Setzung aus H275 („innerer Feldwert = Lage in der äußeren Wand“) aus der Feldregel ψ′ = u w ψ?
+- Hergeleitet: An einer Spiegelwand (j² = +1) gibt die Regel tanh der Tiefe, an einer Verdrehung (i² = −1) tan. Der Wechsel zwischen den Basen (1, j) und ½(1 ± j) ist die bisher gesetzte Regel x = (1−b)/(1+b); die Frames P, M, R, T liegen auf einem Fluss mit der Rapidität −ln β_sym (unter der Lesart, dass die Kompensator-Einheit die Spiegeleinheit ist).
+- Hergeleitet: Sind Spiegel und Verdrehung gleich stark, ist u² = 0 und das Verhältnis ist exakt gleich der Tiefe. Solche Null-Einheiten gibt es genau dann, wenn der Turm mindestens zwei Wände und darunter mindestens einen Spiegel hat; der reine Divisionsturm hat keine. Zwei Spiegelwände geben von selbst eine Verdrehung, (e₁e₂)² = −1.
+- Dieselbe Tiefe ½ ln 3 liest sich als ½ (Spiegel), 0,5493 (gleich stark) oder 0,6122 (Verdrehung); nur die mittlere liegt im Korridor. Die Daten lassen für die Abweichung von „gleich stark“ nur q² ∈ [−0,0086; +0,0042]; das Zählpostulat entspräche q² = −0,0018.
+- Nicht hergeleitet: dass an der Wand zu M gerade u² = 0 gilt und dass die Spiegel-Lesart ½ ist. Das ist die verbleibende Setzung in schärfster Form (gleichwertig tanh β_sym = ½).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/null_fluss_h276/Ergebnis_H276_Feldregel_Lage_in_der_Wand.md)
+
+### OP1: Rapidität aus der Wand zwischen innerem und äußerem Feld (29.11.2026, Test H275/k492)
+**Trägt teilweise** (Vorab 18d612f, Nachtrag db94761; überwiegend nicht blind; Python und Wolfram stimmen).
+- Frage des Autors: Erklärt die Wechselwirkung von innerem und äußerem Feld, warum die Rapidität der übergeordneten Stufe bei uns als Geschwindigkeit gilt (H271, β_sym ≈ ½ ln 3)?
+- Hergeleitet: Die Wandgleichung aus k449, φ′ = (1−φ²)/w, ist die Boost-Gleichung. Die Tiefe in der Wand ist eine Rapidität, der Feldwert die zugehörige Geschwindigkeit. Eine Stufe zwischen zwei Wellenzahlen ist ein Boost mit η = ½ ln(k₁/k₂) und Reflexion r = tanh η; über Wände ohne Zwischenphase addieren sich die η. Der Casimir-Spalt (−7/8) hängt dagegen nur vom Produkt der Reflexionen ab und kennt keine Rapidität.
+- Im Bestand steckt schon eine zweite Rapidität: 1/γ_L = tanh(−ln β). Der glatte Fall (b = ½, β = 1/√3, k395/k396) ist genau eine Wand mit Verhältnis 3 : 1 und η = ½ ln 3.
+- Nicht hergeleitet: dass wir η selbst als β_sym ablesen. β_sym ist im Modell ein Amplitudenverhältnis; als solches gibt die Wand nur ½ (−275σ) oder 1/√3 (+152σ). Linear gleich η ist allein die Tiefe in der Wand. Dafür braucht es die neue Setzung „innerer Feldwert = Lage in der äußeren Wand, in Wandbreiten“.
+- Von elf vorab festen Kandidaten liegt nur ½ ln 3 im Korridor (seit H271 bekannt, kein neuer Beleg). Eine Sinus-Gordon-Wand gäbe 0,561 oder 0,881. Das Zählpostulat erreicht der Mechanismus nicht. Zufallskontrolle: ln(1+√2) trifft m_W/m_Z auf 1,0σ ohne Grund.
+- Das Register v5.7.0 bleibt beim Zählpostulat (m_W 80,3615 GeV); ½ ln 3 (80,3572 GeV) bleibt Alternativlesart. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)
+
 ### Auseinanderdriftende Sektoren: Winkel laufen auseinander, Spektren werden gleich (29.11.2026, Test H273/k490)
 **Trägt** (Vorab 381edfd; führende Ordnung q → 0⁻ nach H236; Endpunkte nicht blind; Python und Wolfram stimmen).
 - Bekommen Im-Sektor (geladene Leptonen) und Re-Sektor (Neutrinos) je einen eigenen Drehwinkel, laufen sie zu π/12 und π/6 auseinander (Abstand 0,26 statt 0,0038). Der Mittelwert ist genau π/8. Dieser Zustand liegt tiefer als das gemeinsame Minimum, und π/8 ist bei freiem Abstand kein Gleichgewicht.
@@ -23,6 +41,38 @@
 - D₋ = A L₀ A ist selbstadjungiert, D₋² = |k|² − K mit Rang K = 2 (Umweg über den Kern); Spektrum (x − k₈)(x + k₈)(x² − |k|²)⁶. Existenz und Selbstadjungiertheit
   von OP2 sind damit nativ erfüllt.
 - Der Spektralversatz ist ½ (Spinor-Holonomie), nicht β_sym: Teil (D3) bleibt beim Rest von OP1. OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)
+
+### OP2: J ist die einzige Involution aus G allein; Schur-Komplement statt Kompression (29.11.2026, Erkundung H274/k491)
+Fortsetzung von H270. **Trägt teilweise** (nicht blind, alle sechs vorab festgeschriebenen Erwartungen exakt eingetreten; Python und Wolfram).
+- **J = −G² − 5/4** ist eine Funktion des Erzeugers G = −½L(e₈) − R(e₈). Die Algebra ℝ[G] (gleich der Algebra aus L(e₈), R(e₈), Gestalt ℂ ⊕ ℂ) hat nur
+  die Involutionen ±1 und ±J. Sie ist zugleich das Zentrum des Kommutanten von G (Dimension 100) und der ganze Kommutant von G zusammen mit den
+  g₂-Drehungen der sieben Richtungen (Dimension 4).
+- Mit den 16 Spiegeln der Feldgleichung (H272) allein bleiben **256 Involutionen** (ein Vorzeichen je Ebene span{e_i, e_{8+i}}); ihr ungerader Anteil
+  an L₀ ist f(8 − f)/32, und 16 von ihnen teilen den kleinsten Wert 7/32 mit J. Die kleinste Kopplung zeichnet J also nicht aus. Die Setzung aus H270
+  wird damit schwächer, aber nicht hergeleitet: gefordert ist nur noch „Involution aus der Dynamik G allein“.
+- Das **Schur-Komplement** D_eff(λ) = A L₀ A + A L₀ C (λ − C L₀ C)⁻¹ C L₀ A erfüllt det(λ − D_eff)(λ² − k₈²) = (λ² − |k|²)⁸: nur ±|k|, je achtfach. Die
+  ±k₈-Moden der Kompression sind keine Lösungen der vollen Gleichung; die Kompression ist der Grenzfall λ → ∞ und bleibt die Definition im Sinn von
+  T1/T2 (selbstadjungiert).
+- Der Versatz ist für jede dieser Wahlen ½ (Holonomie −1). β_sym − ½ kann nicht aus der Wahl von J oder D₋ kommen; (D3) bleibt beim Rest von OP1.
+  OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md)
+
+### θ₁₂-Störung: Vorzeichenbit als benannte Setzung Â = +1 (Entscheidung des Autors, 29.11.2026)
+Nach H272 führt der Autor das letzte Vorzeichenbit als **Setzung SÂ**: Das nach wachsendem Überlapp geordnete Produkt der drei Kopien-Anteile hat einen
+positiven Anteil entlang der Kernrichtung (Â = +1). Gesetzt und **nachträglich** an den Daten abgelesen, nicht hergeleitet; die H242-Orientierung gäbe
+Â = −1. Platzhalter, bis die Feldgleichung das Vorzeichen liefert. OP4 bleibt offen. Ins Vorhersage-Register kommt SÂ ab der Fassung nach v5.7.0.
+[Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Setzung_Haendigkeit_2026_11_29.md)
+
+### θ₁₂-Störung: das Vorzeichenbit als Händigkeit des Kopienprodukts (29.11.2026, Test H272/k489)
+**Trägt teilweise** (Vorab 419bb49, Nachtrag 7f72a64; Python und Wolfram stimmen exakt).
+- Frage: Legt die Asymmetrie von G oder √m ≥ 0 das letzte Vorzeichen der θ₁₂-Störung fest? Antwort: nein.
+- Das Spektrum der geladenen Leptonen ist exakt gerade im Vorzeichen s (charakteristisches Polynom). Keine Bedingung an die Massen kann s wählen.
+- Messbare Form des Bits: |U_e1|² = 0,681 (s = +1, Daten) gegen 0,649 (s = −1); TM1-Wert 2/3. θ₁₃ allein unterscheidet nicht.
+- In der Basis ohne die Vorzeichen von T ist die Störung ein reines Querfeld P = s·(2√2/3)·Δo·L auf einem Spin 1; das Elektron ist die Achse (1,1,1).
+- Blind: Die Familie der Feldgleichungen D_θ hat genau 16 Vorzeichen-Symmetrien (8 Automorphismen, je mit L(e₈)); keine spiegelt eine einzelne Richtung.
+- Exakt: (X₀X₁)X₂ = −τ·κ(ψ). Das geordnete Produkt der drei Kopien ist bis aufs Vorzeichen der mitgedrehte Kern. Das Bit ist das Vorzeichen Â von
+  ⟨Kern, Produkt der drei Kopien-Anteile⟩; unter den Setzungen von H269 gilt σ = Â. Die Daten verlangen Â = +1, die H242-Orientierung hat Â = −1.
+- Â = +1 ist nachträglich gefunden und ein einzelnes Bit, also keine Herleitung. Weggabel beim Autor (als Setzung führen oder ruhen). OP4 bleibt offen.
+  [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Ergebnis_H272_Bit_Spiegel.md)
 
 ### θ₁₂-Störung: eine Drehung für Brannen-Phase und Kopien-Ströme (29.11.2026, Test H269/k486)
 **Widerlegt nach Vorab** (Vorab 9177e36; Python und Wolfram stimmen).
