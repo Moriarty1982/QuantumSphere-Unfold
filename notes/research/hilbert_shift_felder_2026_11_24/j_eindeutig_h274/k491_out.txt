@@ -1,0 +1,54 @@
+====================================================================================================
+H274 (k491)  Eindeutigkeit von J = -L(e8)R(e8); Schur-Komplement statt Kompression
+====================================================================================================
+
+E1: J als Funktion von G
+  |R8 - L8 J| = 0.0e+00;  |G + L8(1/2 + J)| = 0.0e+00
+  |(G^2 + 9/4)(G^2 + 1/4)| = 0.0e+00;  |G^2 + 9/4| = 2.00, |G^2 + 1/4| = 2.00 (beide != 0)
+  |J - (-G^2 - 5/4)| = 0.0e+00
+  dim R[G] = 4;  dim Algebra aus (1, L8, R8, L8R8) = 4;  gemeinsam = 4
+  Struktur C+C: Basis (C, L8C, A, L8A): Rang 4;  |(L8C)^2 + C| = 0.0e+00;  |(L8A)^2 + A| = 0.0e+00;  |CA| = 0.0e+00
+  X^2 - 1 in Koordinaten (a,b,c,d) = (a^2-b^2-1, 2ab | c^2-d^2-1, 2cd): max Abweichung der Norm 1.1e-14
+  => reelle Loesungen: b = d = 0, a = +-1, c = +-1, also genau die 4 Involutionen +-1, +-J.
+
+E2: Kommutant von G allein
+  dim Kommutant(G) = 100  (Vorhersage 100)
+  dim Bikommutant = 4;  Rang(Bikommutant + R[G]) = 4  (Vorhersage 4 und 4: Zentrum = R[G])
+  Beispiel Involution 1 - 2 P(e1,e9): |[.,G]| = 0.0e+00, Quadrat-Rest 0.0e+00; drehbar mit jedem U aus U(7): Kontinuum
+
+E3: Kommutant von G und den 16 Spiegeln aus H272
+  Oktonion-Vorzeichenautomorphismen: 8  (Vorhersage 8)
+  16 Spiegel erfuellen Theta L(e_i) Theta^T = +-L(e_i) fuer alle i = 1..15: True;  vertauschen mit G: 0.0e+00
+  dim Kommutant(G, 16 Spiegel) = 16  (Vorhersage 16);  kommutativ: max |[X,Y]| = 1.8e-15
+  aufgespannt von P_i und L8 P_i (i = 0..7): Rang 16
+  f = 0:   2 Involutionen, ungerader Anteil [np.float64(0.0)]  (Vorhersage 0.000000)
+  f = 1:  16 Involutionen, ungerader Anteil [np.float64(0.21875)]  (Vorhersage 0.218750)
+  f = 2:  56 Involutionen, ungerader Anteil [np.float64(0.375)]  (Vorhersage 0.375000)
+  f = 3: 112 Involutionen, ungerader Anteil [np.float64(0.46875)]  (Vorhersage 0.468750)
+  f = 4:  70 Involutionen, ungerader Anteil [np.float64(0.5)]  (Vorhersage 0.500000)
+  J selbst (nur Ebene 0 abweichend): Anteil 0.218750 = 7/32; gleicher Anteil bei allen 16 Ein-Ebenen-Involutionen
+  theta-Unabhaengigkeit (Beispiel f = 2): [np.float64(0.375), np.float64(0.375), np.float64(0.375)]
+
+E4: g2 (Ableitungen der Oktonionen, diagonal auf S) und Kommutant
+  dim span(D_ab) = 14  (Vorhersage 14)
+  Ableitung von S: max |D(xy) - D(x)y - xD(y)| = 0.0e+00;  |D e8| = 0.0e+00;  |[D,L8]|, |[D,R8]|, |[D,G]| = 0.0e+00, 0.0e+00, 0.0e+00
+  dim Kommutant(G, g2) = 4  (Vorhersage 4);  Rang(Kommutant + R[G]) = 4  (4 => Kommutant = R[G])
+  dim Kommutant(g2 allein) = 8  (M2(R) + M2(R) = 8)
+  Kovarianz [D, Gamma_i] = sum_j D_ji Gamma_j, [D, Gamma_8] = 0: max Rest 0.0e+00
+  Zwischenstufe (nicht vorab festgelegt): Stabilisator von e7 in g2 hat dim 8; dim Kommutant(G, Stabilisator) = 8
+
+E5: Schur-Komplement (Feshbach) auf H_-
+  Eigenwerte von C H C = +-k8: max Abweichung 0.0e+00
+  det_14(lam - D_eff(lam)) (lam^2 - k8^2) = (lam^2 - |k|^2)^8: max rel. Rest 7.8e-14
+  D_eff(+-|k|) hermitesch: 4.6e-16;  Vielfachheit des Eigenwerts +-|k| in D_eff(+-|k|): [8]  (Vorhersage {8})
+  Grenzfall lam -> unendlich: |D_eff(1e9) - A H A| = 2.1e-08
+  kleinster Abstand | |k8| - |k| | ueber 300 Zufallsimpulse: 0.477  (> 0: +-k8 liegt nie im Spektrum von H)
+
+E6: Versatz bei Kompression, Schur-Komplement und allen Involutionen aus E3
+  |S(2 pi) + 1| = 7.5e-15
+  Schur-Komplement kovariant: |D_eff(th2) - S D_eff(th1) S^T| = 1.3e-15
+  alle 256 Involutionen vertauschen mit S: 0.0e+00;  ihre Kompressionen sind kovariant: 2.2e-15
+  => Holonomie -1, Moden e^{i(n+1/2)theta}, Versatz 1/2 fuer jede dieser Definitionen.
+
+Urteil nach Vorab: siehe Ergebnis-Notiz
+Ende k491.

@@ -1,0 +1,41 @@
+k491b: Gegenprobe zu H274 in Wolfram Language (exakt), ausgefuehrt ueber den Wolfram-Dienst am 2026-11-29 in vier Laeufen.
+Print-Ausgaben woertlich (Brueche einzeilig umgeschrieben). Symbolische Nullreste sind als 0 bzw. {0} gedruckt.
+
+--- Lauf 1 (E1, E2) ---
+E1 Reste: {0, 0, 0}
+E1 Minimalpolynom G: (1 + 4 x^2)(9 + 4 x^2)/16
+E1 dim R[G]: 4  dim <1,L8,R8,L8R8>: 4  gemeinsam: 4
+E1 Involutionen in R[G]: {{a -> -1, b -> 0, c -> -1, d -> 0}, {a -> 1, b -> 0, c -> -1, d -> 0}, {a -> -1, b -> 0, c -> 1, d -> 0}, {a -> 1, b -> 0, c -> 1, d -> 0}}
+E2 dim Kommutant(G): 100
+[erster Versuch] E2 dim Kommutant von (G und 12 Elementen des Kommutanten) >= Zentrum: 6  Rang mit R[G]: 6
+   (12 einzelne Basiselemente des Nullraums erzeugen den Kommutanten nicht; die Zahl ist nur eine obere Schranke fuer das Zentrum.
+    Wiederholt mit Zufallskombinationen, Lauf 2.)
+
+--- Lauf 2 (E2 wiederholt, E3) ---
+E2 dim Kommutant(G) = 100;  Kommutant von (G und 3 zufaelligen ganzzahligen Kombinationen aus dem Kommutanten), enthaelt das Zentrum: dim 4  Rang mit R[G]: 4
+E3 Vorzeichenautomorphismen: 8
+E3 dim Kommutant(G,16 Spiegel): 16  Rang mit P_i, L8 P_i: 16
+E3 Anteile f -> {Anzahl, Werte} (alle 256, exakt bei cos/sin theta = 4/5, 3/5): {0 -> {2, {0}}, 1 -> {16, {7/32}}, 2 -> {56, {3/8}}, 3 -> {112, {15/32}}, 4 -> {70, {1/2}}}
+E3 Anteile symbolisch in theta (je ein Vertreter f = 1..4, dazu J): {7/32, 3/8, 15/32, 1/2, 7/32}
+
+--- Lauf 3 (E4) ---
+E4 dim g2: 14  Ableitungsrest auf S: 0  D e8: 0  [D,G]: 0
+E4 dim Kommutant(G,g2): 4  Rang mit R[G]: 4  dim Kommutant(g2): 8
+E4 Kovarianz-Rest (symbolisch in theta): {0}  [D,Gamma8]: 0
+Zwischenstufe: dim Stabilisator(e7) = 8  dim Kommutant(G, Stabilisator) = 8
+
+--- Lauf 4 (E5, E6) ---
+E5 Eigenwerte C H C: {-6/5, 6/5}  k8 = 6/5
+E5 det-Identitaet, Rest (symbolisch in lambda; rationales k, cos/sin theta = 4/5, 3/5): 0
+E5 Vielfachheit von +|k| in D_eff(+|k|): 8  von -|k| in D_eff(-|k|): 8
+E5 Grenzfall lambda -> unendlich, Rest zur Kompression: 0
+E6 S(2Pi)+1: 0
+E6 Kovarianz H(t2) - S H(t1) S^T (symbolisch): {0}  [J,S]: {0}  [P_i,S]: {0}
+
+Warnungen (keine Ergebnisse):
+- Symbol::undefined2 in jedem Lauf: Hinweis des Dienstes auf neu definierte globale Symbole, ohne Wirkung.
+- N::meprec (achtmal) in Lauf 4 bei MatrixRank mit Wurzelausdruecken (Vielfachheit 8): interne Praezisionsgrenze der Nulltests erreicht.
+  Die Vielfachheit 8 ist deshalb in Wolfram nicht streng symbolisch gesichert. Sie folgt aber exakt so: Der Eigenraum von H zu +-|k| ist
+  8-dimensional (H^2 = |k|^2, Spur 0) und projiziert injektiv auf H_-, weil C H C nur die Eigenwerte +-k8 != +-|k| hat; jeder projizierte
+  Vektor loest D_eff(lam) psi = lam psi. Python bestaetigt 8 bei 300 Zufallsimpulsen.
+- Ein erster Gesamtlauf und ein erster Lauf von Block 2 liefen in die Zeitgrenze (60 s bzw. 55 s) und gaben kein Ergebnis; deshalb die Teilung.
