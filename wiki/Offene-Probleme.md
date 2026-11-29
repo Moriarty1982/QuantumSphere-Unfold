@@ -218,6 +218,15 @@ Setzung „eine Drehung“, gleichbedeutend mit „die Generationen stehen nicht
 Verträglichkeit mit der Kern-Definition aus H242 ist nicht geprüft. Register unverändert, SÂ bleibt Setzung, OP4 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
 
+**Test H298, 29.11.2026 (k515, trägt teilweise; allgemeine Lage blind, Paritäts-Satz nicht blind):** Für OP4. Gesucht war ein Grund für die
+Lage „keine Gerade“ aus H293/H295. Die Prüfgleichung erzwingt orthonormale Richtungen (600 von 600 Suchläufen; bisher gesetzt) und lässt
+nur „keine Gerade“ und „Gerade“ übrig. Die Lage „keine Gerade“ ist exakt gleichwertig zu: Jede Generation hat ihr eigenes Vorzeichen frei
+(Einzel-Paritäten sind Automorphismen); im Kern steht kein Wort mit ungerader Felderzahl; Summenfeld mal Summenstrom ist null. Abschluss
+spricht dagegen für die Gerade (Oktonion-Algebra aus Kern, Feldern und Strömen, Kernterm dritter Ordnung). Der Bestand entscheidet nicht:
+Die Forderung „Vorzeichen jeder Generation ist Konvention“ wählt die Lage eindeutig, ist aber neu und nicht hergeleitet. Register
+unverändert, SÂ bleibt Setzung, OP4 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_grund_h298/Ergebnis_H298_Lage_Grund.md)
+
 **Test H295, 29.11.2026 (k512, trägt im Sinn von verträglich; überwiegend nicht blind):** Für OP4. Geprüft wurde die Lage „keine Gerade“ aus
 H293 gegen den Bestand. Bei einem ℂ-linearen Wörterbuch (dasselbe i für Brannen-Phase und Flavor-Algebra) ist das Vorzeichen unabhängig von
 L(e₈) oder R(e₈); die Wahl i := −2G aus H293 war ein antilineares Wörterbuch. Die Bijektion Ort → Kopie (H265) hat keinen Einfluss. Die alte
