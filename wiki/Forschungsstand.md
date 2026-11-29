@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP4: Gibt es einen Grund für die Lage der Generationen? (29.11.2026, Test H298/k515)
+**Trägt teilweise** (Vorab 1123828; allgemeine Lage, Wirkung der Ströme und Nullteiler blind, Paritäts-Satz und Abschluss nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H295, vom Autor gewählt.
+- **Orthogonalität folgt:** Lässt man beliebige Einheitsvektoren zu, hat die Prüfgleichung aus H293 nur orthonormale Lösungen. 600 von 600 Suchläufen aus schiefer Lage enden bei einem orthonormalen Tripel, entweder ohne Gerade (Vorzeichen +1) oder auf einer Geraden (−1), nichts dazwischen. „Orthonormal“ war in H293 gesetzt. Das ist ein numerischer Befund, kein Beweis.
+- **Paritäts-Satz (exakt):** Die Lage „keine Gerade“ ist genau die Lage, in der jede Generation ihr eigenes Vorzeichen frei hat (U_a ↦ −U_a bei festen übrigen Feldern ist ein Automorphismus von 𝕊). Die Felder tragen dann die Einheitsvektoren von 𝔽₂³, die Ströme die Summen zweier, die vierte Richtung (1, 1, 1), der Kern 0. Gleichwertig: Im Kern steht kein Wort mit ungerader Felderzahl (exakt 0 bis Grad 7), und Summenfeld mal Summenstrom ist null für jede Phase (allgemein 3·|cos χ|).
+- **Gegenkandidat:** Abschluss spricht für die Gerade. Dort bilden Kern, Felder und Ströme eine abgeschlossene Oktonion-Algebra mit einem Kernterm dritter Ordnung (Phase 3δ); ohne Gerade erzeugen die Felder ganz 𝕊. Parität und Abschluss schließen sich aus. Die Daten (H268) stehen auf der Seite der Parität.
+- **Unentschieden:** ℤ₃ der Kopien, „Kopie = Generation“, die Wirkung der Ströme auf die Felder (die Operator-Fassung der Prüfgleichung gilt in keiner Lage) und die Entsprechung von Feld und Strom zu Im- und Re-Baum (nur am Baum exakt, Unterschied φ).
+- **Stand:** Keine Forderung, die im Bestand schon gestellt ist, wählt die Lage. Die Forderung „das Vorzeichen jeder Generation ist eine Konvention“ wählt sie eindeutig, ist aber neu und zur Lage gleichwertig (Umformulierung mit physikalischem Namen). Register unverändert, SÂ bleibt Setzung, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_grund_h298/Ergebnis_H298_Lage_Grund.md)
+
 ### Companion-Runde v4.10.0-r83 (29.11.2026): Frames elektrisch bzw. magnetisch dominant, als Konvention (Test H297/k514)
 Entscheidung des Autors vom 29.11.2026: Die Frames liegen auf der Achse „elektrisch gegen magnetisch“ der Zustandsscheibe (R reines
 E-Feld, M sieht |B|/|E| = β_sym, P Nullfeld, T magnetisch dominiert). r70 hatte die Achse offen gelassen. H297 hat geprüft, was das

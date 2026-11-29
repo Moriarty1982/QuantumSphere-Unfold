@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H298 (Grund für die Lage der Generationen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Orthogonalität folgt aus der Prüfgleichung, Lage gleichwertig zu Einzel-Paritäten, Register unverändert.
+
 **29.11.2026, Test H297 und Companion-Runde v4.10.0-r83 (Achse der Frames als Konvention):** Forschungsstand, Offene-Probleme, Vorhersagen-und-Tests, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: trägt teilweise, Umsetzung V1 (Wahl des Autors), Register unverändert, keine Veröffentlichung.
 
 **29.11.2026, Test H296 (Frames als elektrisch bzw. magnetisch dominante Felder):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Register unverändert, Achsenfrage aus r70 offen.
