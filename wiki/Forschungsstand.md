@@ -1,5 +1,16 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Kopien-Amplituden als eigener Freiheitsgrad (29.11.2026, Test H258/k475)
+**Urteil: trägt teilweise** (Vorab c5742dc; Python und Wolfram stimmen). Marcs Wahl nach H257.
+- Die Kopien-Amplituden koppeln über eine S₃-äquivariante lineare Abbildung an die Kantenströme. Damit ist die Wurzel aus H257 weg: beide Anteile der Störung
+  sind linear in x.
+- Schur: Für jede der 12 zulässigen Zuordnungen der Dreier-Symmetrien (Kopien ↔ Orte) ist die Kopplung bis auf eine Konstante eindeutig. Die Lage hängt aber an
+  der Zuordnung: Geraden auf allen Vielfachen von 30°. Zwei Zuordnungen treffen das Fenster, exakt bei −30° − x/2 (= W2Δ aus H254) und −30° + x/2.
+- Ganzes o statt Versatz gibt genau K₂ im Wortlaut (+57,7°, Stärke √6). Die Kopien-Kopplung ist also der K₂-Term; H254–H256 waren Schnitte durch diese Familie.
+- Die mit der Baum-Symmetrie verträglichen Zuordnungen liegen auf 0° oder ±90°, also außerhalb. Die Stärke braucht wieder den Rahmenfaktor 2/3.
+- Für Fable festgehalten: Kopplung an den Strom der Kopien statt an ihre Lage (schlösse den Baum-Anteil aus) und eine Herleitung der Zuordnung aus der
+  Chiralität der Feldgleichung. OP4 bleibt offen.
+
 ### θ₁₂-Störung: warum Vorzeichen, Stärke und 2/3 nicht schließen (29.11.2026, Test H257/k474)
 **Urteil: trägt teilweise** (Vorab cdda22b; Python und Wolfram stimmen). Diagnose nach drei Runden H254–H256 mit „trägt teilweise“.
 - Spektrum-Blindheit (exakt): G_anti liegt im Tangentialraum der unitären Bahn des geladenen Sektors. Bei festen Massen ist jede Störung dort eine reine
