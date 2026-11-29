@@ -34,7 +34,7 @@ zeigen den Grund: **Die Massenmatrix N̂ enthält die Knotenkopie nur unter eine
 - Schur-Unterraum zum Charakter der x-Quellen (+1): eindimensional, Gerade **±90°** (e₂). Stärke innerhalb Σ frei (Rest 2·10⁻¹⁷).
 - Korrektur am Skript während der Rechnung (offen benannt): Im ersten Lauf war Σ trivial, weil `Nhat` am Baum b = √(Rundungsrest) ≈ 1·10⁻⁸ statt exakt 0
   liefert; außerdem existiert dB/dx am Baum nicht (b ∝ √x). B₀ wurde auf das exakte b = 0 gesetzt und dB/dx in c-Teil (∝ x) und b-Teil getrennt.
-  Toleranz und Kriterien blieben unverändert. Beide Läufe sind im Commit-Verlauf.
+  Toleranz und Kriterien blieben unverändert. Erster Lauf: Stabilisator 2 Elemente (nur ±1), Schur-Dimension 2, Rang 4/4, Urteil damals „widerlegt“.
 
 **D3 (blind, nicht erfüllt):**
 - Rang der Gradienten der gemeinsamen Invarianten (I₁…I₆) in den 6 Orientierungsrichtungen: **4** am Datenpunkt (Singulärwerte 38,7 / 5,2 / 1,8 / 0,92 /

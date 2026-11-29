@@ -70,6 +70,11 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Test H257/k474, 29.11.2026 (trägt teilweise, Diagnose):** Warum Vorzeichen, Stärke und 2/3 der θ₁₂-Störung nicht schließen: Wirkungen eines Sektors sind
+bei festen Massen blind (G_anti liegt in der unitären Bahn); die Restsymmetrie am Baum tauscht s_b, nicht x; N̂ enthält die Knotenkopie nur als
+b = √(cos(π/6 − x) sin x), sodass analytische Kopplungen e₂ ∝ √x und Lagen um ±80° geben. Linear in x steht die Information nur auf der Kopien-Ebene.
+Weggabel: Strang ruhen lassen oder Kopien-Amplituden als eigenen Freiheitsgrad. OP4 offen.
+
 **Test H256/k473, 29.11.2026 (trägt teilweise):** Das Vorzeichen der θ₁₂-Störung folgt bei festem Vakuum aus der Stabilität (Kopplung c·‖C + P‖², c > 0):
 Gegenumlauf zum geladenen Sektor, gebunden an den hergeleiteten Zweig sin δ_e > 0, gibt a = −30°. Nach dem Nachfitten der Massen sind beide Vorzeichen
 energiegleich (‖C + P‖² = Σm²), also bleibt es eine Regel. OP4 bleibt offen.
