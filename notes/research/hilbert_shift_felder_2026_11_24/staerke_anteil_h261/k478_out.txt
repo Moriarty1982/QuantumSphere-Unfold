@@ -1,0 +1,26 @@
+====================================================================================================
+H261 (k478)  Staerke aus dem Anteil der Kopien am Feld: c = (2/3) o, ohne Regel (iv)
+====================================================================================================
+
+T1 (nicht blind): straffer Rahmen
+  sum w_k w_k^T = [[1.5, -0.0], [-0.0, 1.5]] (Soll 3/2 * 1)
+  u = (2/3) sum o_k w_k und o_k = cos(d + 2pi k/3): Rest 6.7e-16
+  T1: erfuellt
+
+Volles Modell, Staerke aus der Anteils-Lesart (Faktor 2/3 auf die H258-Normierung), Vorzeichen fuers Fenster
+  V1 Versatz Z01 (nicht blind): Lage -31.1338 Grad, kappa 0.064625, kappa*(iv) 0.063541, Verhaeltnis 1.0171
+    Anteils-Staerke: th13 0.02180 (-1.22s), th12 0.30405 (+0.07s), th23 0.49449 (+1.44s), dCP +101.51
+  V2 Versatz Z11 (blind): Lage -28.8662 Grad, kappa 0.064625, kappa*(iv) 0.062624, Verhaeltnis 1.0320
+    Anteils-Staerke: th13 0.02193 (-0.98s), th12 0.30501 (+0.22s), th23 0.49438 (+1.43s), dCP +100.79
+    Kriterium: True
+  V3 Kraft Z01 (blind): Lage -32.2676 Grad, kappa 0.064024, kappa*(iv) 0.064025, Verhaeltnis 1.0000
+    Anteils-Staerke: th13 0.02164 (-1.50s), th12 0.30376 (+0.02s), th23 0.49460 (+1.45s), dCP +101.78
+    Kriterium: True
+  V4 Kraft Z11 (blind): Lage -27.7324 Grad, kappa 0.064024, kappa*(iv) 0.062191, Verhaeltnis 1.0295
+    Anteils-Staerke: th13 0.02191 (-1.03s), th12 0.30567 (+0.32s), th23 0.49439 (+1.43s), dCP +100.35
+    Kriterium: True
+  V5 Knotenkopie (nicht blind): Lage -30.0000 Grad, kappa 0.064613, kappa*(iv) 0.063074, Verhaeltnis 1.0244
+    Knotenkopie: th13 0.02186 (-1.10s), th12 0.30453 (+0.14s), th23 0.49443 (+1.44s), dCP +101.15
+
+Blinde Varianten im Kriterium: 3 von 3.  Urteil nach Vorab: trägt
+Ende k478.
