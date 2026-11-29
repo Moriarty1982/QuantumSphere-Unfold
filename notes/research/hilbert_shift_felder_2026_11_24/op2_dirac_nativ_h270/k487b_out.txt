@@ -1,0 +1,28 @@
+k487b – tatsaechliche Ausgaben des Wolfram-Dienstes (vier Aufrufe, Bloecke 1–4 wie im Skript), 2026-11-29.
+Warnung in jedem Aufruf: Symbol::undefined2 (lokale Namen Lm, Rm, L8, J, ... als "undefined" gemeldet) – betrifft nur die Namensanalyse des Dienstes,
+nicht das Ergebnis (wie in k464b). Symbolische Nullreste sind als {0} ausgegeben.
+
+Block 1
+P0 Clifford (symbolisch in t): {0}
+P0 Antisymmetrie: {0}
+P1 J^2-1: {0};  diag(J) = {1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1};  offdiag = {0}
+P1 [J,G] = {0};  Rang C = 2, Rang A = 14
+P3 ungerader Anteil je Gamma: {1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 0};  gesamt: 7/32
+
+Block 2
+P4 hermitesch (k, cos, sin reell): {0}
+P4 Rang K: generisch 2, bei k8=0: 2, nur k8: 0
+P4 char. Polynom D_- (cos=1, sin=0), faktorisiert: (x - k[8]) (x + k[8]) (x^2 - k[1]^2 - k[2]^2 - k[3]^2 - k[4]^2 - k[5]^2 - k[6]^2 - k[7]^2 - k[8]^2)^6
+(Ein erster Versuch der Quadrat-Identitaet mit PolynomialReduce modulo cos^2+sin^2-1 gab einen Rest {0, k1^2+...+k7^2}; das ist ein Fehler
+ des Reduktionsansatzes (Vorzeichen-/Ordnungsfall), nicht der Identitaet – Block 3 prueft sie direkt bei drei rationalen Punkten des Kreises und
+ symbolisch in t, jeweils exakt 0.)
+
+Block 3
+P4 D^2 - |k|^2 A + K bei (cos,sin) = (3/5,4/5): {0}
+... bei (cos,sin) = (1,0): {0};  bei (-5/13, 12/13): {0}
+... symbolisch in t: {0}
+
+Block 4
+P4 char. Polynom bei k = {1, -2, 3, 1/2, -1, 2, 5/3, 7/4}, t symbolisch: ((-7 + 4 x) (7 + 4 x) (-3613 + 144 x^2)^6)/142657607172096;  |k|^2 = 3613/144, k8^2 = 49/16
+P5 S(2pi) + 1 = 0: {0};  |Ladungen| auf H_-: {1/2}, Kern: {3/2}
+P5 beta_sym = 0.549406;  Kandidaten innerhalb 1 %: {};  kleinster Abstand: 0.0508634

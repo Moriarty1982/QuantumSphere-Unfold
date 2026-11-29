@@ -1,0 +1,37 @@
+====================================================================================================
+H270 (k487)  OP2 ohne Riemann: Dirac-Hamiltonian der Kopien-Feldgleichung, J = -L(e8)R(e8), D_- = A H A
+====================================================================================================
+
+P0 (nicht blind): Clifford und Antisymmetrie der Gamma_mu
+  theta = 0.0000: max |{G_m,G_n} + 2 delta| = 0.0e+00;  max |G + G^T| = 0.0e+00
+  theta = 0.3700: max |{G_m,G_n} + 2 delta| = 4.5e-17;  max |G + G^T| = 0.0e+00
+  theta = 2.0944: max |{G_m,G_n} + 2 delta| = 2.2e-16;  max |G + G^T| = 0.0e+00
+  H hermitesch: 0.0e+00;  H^2 - |k|^2: 8.9e-16
+
+P1/P2 (nicht blind): J = -L(e8)R(e8)
+  J^2 - 1: 0.0e+00;  [L8,R8]: 0.0e+00
+  J diagonal? Abweichung 0.0e+00;  diag(J) = [1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1]
+  [J,G] = 0.0e+00;  [J,S(0.9)] = 0.0e+00;  [J,L8] = 0.0e+00
+  Rang C = 2, Rang A = 14
+
+P3: J-gerader und J-ungerader Teil der Gamma_mu
+  theta = 0.00: Anteil ungerade je Gamma = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.0];  gesamt = 0.218750 (Vorhersage 7/32 = 0.218750)
+  theta = 0.37: Anteil ungerade je Gamma = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.0];  gesamt = 0.218750 (Vorhersage 7/32 = 0.218750)
+  [J, H(k)] fuer Zufalls-k: 3.449  (ungleich 0 -> Einschraenkung von L0 nicht moeglich)
+
+P4: Kompression D_- = A H A auf H_- (Basis: 14 Richtungen)
+  max |D_- - D_-^dagger| = 0.0e+00
+  max |D_-^2 - |k|^2 A + K| = 1.1e-14
+  Rang K bei Richtungsanteil != 0: [np.int64(2)]  (Vorhersage {2})
+  max Abweichung Spektrum von (+-|k| je 6, +-|k8|) = 6.2e-15
+  Zweier-Moden in span{u_th(khat), u_th+pi/2(khat)}: max Rest 1.2e-15
+  theta-Unabhaengigkeit: |D_-(th2) - S D_-(th1) S^T| = 2.2e-16
+
+P5 (nicht blind): Ladungen auf dem Kopien-Kreis und Kandidatenzahlen
+  |Ladung| auf H_-: [np.float64(0.5)];  auf dem Kern: [np.float64(1.5)]
+  S(2pi) auf H_-: [-1.0, -1.0, -1.0]...  -> Moden e^{i(n+1/2)theta}, Versatz 1/2
+  Treffer innerhalb 1 % von beta_sym = 0.549405641: keine;  naechster: sqrt(1/3) = 0.577350 (5.09 %)
+  beta_sym - 1/2 = 0.0494056
+
+Urteil nach Vorab: siehe Ergebnis-Notiz
+Ende k487.
