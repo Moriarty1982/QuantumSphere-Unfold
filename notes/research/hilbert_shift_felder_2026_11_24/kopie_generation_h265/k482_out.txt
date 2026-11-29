@@ -1,0 +1,39 @@
+====================================================================================================
+H265 (k482)  Kopie = Generation: Bijektionen pi (Ort k -> Kopie pi(k)) im Woerterbuch; N-hat; sigma; Kernphase
+====================================================================================================
+
+T1 (blind): alle 6 Bijektionen, s = +-1
+  pi = (0, 1, 2) (pi(1) = 1: True), s +1: Umlauf 0.0e+00, Zuordnung ['+Z01'], Lage  -31.1338 Grad, kappa 0.064625, Fenster True
+  pi = (0, 1, 2) (pi(1) = 1: True), s -1: Umlauf 0.0e+00, Zuordnung ['+Z01'], Lage +148.8662 Grad, kappa 0.064625, Fenster False
+  pi = (0, 2, 1) (pi(1) = 1: False), s +1: Umlauf 0.0e+00, Zuordnung ['-Z07'], Lage  +91.1338 Grad, kappa 0.064625, Fenster False
+  pi = (0, 2, 1) (pi(1) = 1: False), s -1: Umlauf 0.0e+00, Zuordnung ['-Z07'], Lage  -88.8662 Grad, kappa 0.064625, Fenster False
+  pi = (1, 0, 2) (pi(1) = 1: False), s +1: Umlauf 0.0e+00, Zuordnung ['+Z11'], Lage  -28.8662 Grad, kappa 0.064625, Fenster True
+  pi = (1, 0, 2) (pi(1) = 1: False), s -1: Umlauf 0.0e+00, Zuordnung ['+Z11'], Lage +151.1338 Grad, kappa 0.064625, Fenster False
+  pi = (1, 2, 0) (pi(1) = 1: False), s +1: Umlauf 0.0e+00, Zuordnung ['-Z03'], Lage  +88.8662 Grad, kappa 0.064625, Fenster False
+  pi = (1, 2, 0) (pi(1) = 1: False), s -1: Umlauf 0.0e+00, Zuordnung ['-Z03'], Lage  -91.1338 Grad, kappa 0.064625, Fenster False
+  pi = (2, 0, 1) (pi(1) = 1: False), s +1: Umlauf 0.0e+00, Zuordnung ['+Z05'], Lage -151.1338 Grad, kappa 0.064625, Fenster False
+  pi = (2, 0, 1) (pi(1) = 1: False), s -1: Umlauf 0.0e+00, Zuordnung ['+Z05'], Lage  +28.8662 Grad, kappa 0.064625, Fenster False
+  pi = (2, 1, 0) (pi(1) = 1: True), s +1: Umlauf 0.0e+00, Zuordnung ['+Z09'], Lage -148.8662 Grad, kappa 0.064625, Fenster False
+  pi = (2, 1, 0) (pi(1) = 1: True), s -1: Umlauf 0.0e+00, Zuordnung ['+Z09'], Lage  +31.1338 Grad, kappa 0.064625, Fenster False
+
+T2 (blind): Fenster-Bijektionen: [((0, 1, 2), 1, np.float64(-31.1338)), ((1, 0, 2), 1, np.float64(-28.8662))]
+  genau die mit pi(1) = 1 (N-hat-vertraeglich): False
+
+T3 (blind): volles Modell, sigma-Aequivalenz
+  s_b=+1, pi=id, Vorzeichen +1 (Lage -31.134): s12 0.30405 (+0.07s), s23 0.49449 (+1.44s), s13 0.02180 (-1.22s), dCP +101.51
+  s_b=+1, pi=id, Vorzeichen -1 (Lage +148.866): s12 0.34434 (+6.37s), s23 0.50399 (+2.00s), s13 0.01012 (-22.07s), dCP +71.96
+  s_b=+1, pi=(0 2), Vorzeichen +1 (Lage -148.866): s12 0.31353 (+1.55s), s23 0.50547 (+2.09s), s13 0.00828 (-25.36s), dCP +104.09
+  s_b=+1, pi=(0 2), Vorzeichen -1 (Lage +31.134): s12 0.33592 (+5.05s), s23 0.49377 (+1.40s), s13 0.02267 (+0.34s), dCP +80.73
+  s_b=-1, pi=id, Vorzeichen +1 (Lage -31.134): s12 0.31353 (+1.55s), s23 0.50547 (+2.09s), s13 0.00828 (-25.36s), dCP -104.09
+  s_b=-1, pi=id, Vorzeichen -1 (Lage +148.866): s12 0.33592 (+5.05s), s23 0.49377 (+1.40s), s13 0.02267 (+0.34s), dCP -80.73
+  s_b=-1, pi=(0 2), Vorzeichen +1 (Lage -148.866): s12 0.30405 (+0.07s), s23 0.49449 (+1.44s), s13 0.02180 (-1.22s), dCP -101.51
+  s_b=-1, pi=(0 2), Vorzeichen -1 (Lage +31.134): s12 0.34434 (+6.37s), s23 0.50399 (+2.00s), s13 0.01012 (-22.07s), dCP -71.96
+  [s_b=-1, id] gegen [s_b=+1, (0 2)]: Vorzeichen +: max|Delta Winkel| 9.4e-16, dCP-Summe +0.0000;  Vorzeichen -: 2.2e-02, +23.3594
+  [s_b=-1, (0 2)] gegen [s_b=+1, id]: Vorzeichen +: max|Delta Winkel| 5.0e-16, dCP-Summe +0.0000;  Vorzeichen -: 4.0e-02, +29.5490
+  T3 (sigma-Aequivalenz, gleiche Winkel): True
+
+T4 (nicht blind): Kernphase des Ladungssektors
+  arg(C01 C12 C20) = -38.197623 Grad, -3 delta_e (mod 360) = -38.197623 Grad, Differenz +3.6e-14
+
+Urteil nach Vorab: trägt teilweise  (T2 False, T3 True)
+Ende k482.

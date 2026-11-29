@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### θ₁₂-Störung: „Kopie = Generation“ und Vorzeichenbit (29.11.2026, Test H265/k482)
+**Trägt teilweise** (Vorab 99989ea; Python und Wolfram stimmen).
+- Von den 6 Bijektionen Ort → Kopie liegen zwei im Fenster (id = Z01, (0 1) = Z11): die mit der Knotenkopie (H255) verträglichen. N̂ (H173) lässt id und (0 2)
+  zu. Beide Bedingungen zusammen legen „Kopie = Generation“ eindeutig fest (π = id, Z01).
+- Exakt: Die Wahl, die N̂ offenlässt, ist dasselbe wie das Vorzeichen s_b von N̂ mit δ_CP → −δ_CP (σ-Spiegel).
+- Die Kernphase des Ladungssektors ist −3δ_e, wie die des Feldes unter L(e₈); i ↔ ±e₈ und L/R sind eine Wahl. Für das Vorzeichenbit ist ein **neues
+  Prinzip** nötig (Kandidat für Fable: Händigkeitsregel für Kopien-Ströme). OP4 bleibt offen.
+
 ### θ₁₂-Störung: Wörterbuch aus der Produktregel der G₂-Kopien (29.11.2026, Erkundung H264/k481)
 **Erkundung, nicht blind** (Vorab 879fff5; Python und Wolfram stimmen).
 - Exakt: [u_a(p), u_b(q)] = 2·u_c(p × q) − 2(p·q) sin(θ_b − θ_a)·e₈, c die dritte Kopie. Der antisymmetrische Teil zweier Kopien (die Kantengröße) liegt in
