@@ -1,0 +1,124 @@
+======================================================================================================================
+H288 (k505)  Herkunft der Eingabe 1/2: Spin-Lift G = -L(e8)(1/2 + J), Turm, Zaehlregeln, Trefferdichte
+======================================================================================================================
+
+Teil A (nicht blind): Identitaeten in den Sedenionen (alle Waende g = -1)
+  Rest J^2 - 1                      = 0.00e+00
+  Rest [J, L(e8)]                   = 0.00e+00
+  Rest G + L(e8)(1/2 + J)           = 0.00e+00
+  Rest J + G^2 + 5/4                = 0.00e+00
+  Rest g - (sqrt3/2) J exp(p0 J)    = 5.55e-17
+  Rest J g - (sqrt3/2) exp(p0 J)    = 5.55e-17
+  Rest g^2 - (5/4 + J)              = 0.00e+00
+  Rang C = (1+J)/2: 2, Rang 1-C: 14;  C traegt span(1, e8): True
+  g auf C: [0.  1.5]   g auf 1-C: [-0.5  0. ]
+  => Portgewichte von g: 3/2 (Kern, J = +1) und -1/2 (Richtungen, J = -1); Betragsverhaeltnis 3 : 1 = e^(2 p0)
+  1-Anteil : J-Anteil von g = 1/2 = tanh(p0): 0.500000000000000;  Norm von g in (1,J): 1/4 - 1 = -3/4, Betrag sqrt(3)/2 = 0.866025403784
+  Spektrum G: +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  Hinweis zur Vorab-Notiz: 'psi(s) = exp(sJ) 1' ist in der Algebra R[J] gemeint (1 = Einheit der Ebene (1,J)), nicht als Vektor 1 in S;
+  als Vektor liegt 1 im Kern (J 1 = 1: Rest 0.0e+00), dort ist exp(sJ) nur der Faktor e^s.
+  Kontrollen aus dem Bestand:
+   k395 Schleife L3 b' = 2b^2 - 2b + 1 aus b = 0,3 nach 8 Runden: b = 0.500000000000; dort x = (1-b)/(1+b) = 0.333333333333, alpha = arctan sqrt(x) = 30.000000 Grad
+   Winkel: gd(p0) = arcsin(tanh p0) = 30.000000000 Grad (pi/6); tan(pi/12) - tanh(p0/2) = -5.55e-17
+   cosh 2p0 = 1.666666666667 (5/3), sinh 2p0 = 1.333333333333 (4/3), sech p0 = 0.866025403784 (sqrt3/2), e^(-p0) = 0.577350269190 (1/sqrt3)
+
+Teil B (blind): Spin-Lift im Turm.  Gesucht G mit [G, L(e_i)] = L(e_i'), [G, L(e)] = 0  (e aeussere Einheit, e_i' = (0, e_i))
+  Spalten: Muster (innen zuerst) | e^2 | Rest allgemein | dim Kommutant | (a, b) in span{L(e), R(e)} | Rest | zweite Ordnung [G,L(e_i')] = s L(e_i) | Spektrum von G_ab
+
+  --- 2 Waende, Dimension 4 ---
+  (-,-)       | -1 | 6.7e-16 |    4 | a = -0.5000, b = +0.0000 (Rang 1) | 0.0e+00 | s = [-1.0] (Rest 0.0e+00) | +0.0000±0.5000i (x4)
+  (-,+)       | +1 | 6.7e-16 |    4 | a = -0.5000, b = +0.0000 (Rang 1) | 0.0e+00 | s = [1.0] (Rest 0.0e+00) | -0.5000 (x2), +0.5000 (x2)
+  (+,-)       | -1 | 3.3e-16 |    4 | a = -0.5000, b = +0.0000 (Rang 1) | 0.0e+00 | s = [-1.0] (Rest 0.0e+00) | +0.0000±0.5000i (x4)
+  (+,+)       | +1 | 3.3e-16 |    4 | a = -0.5000, b = +0.0000 (Rang 1) | 0.0e+00 | s = [1.0] (Rest 0.0e+00) | -0.5000 (x2), +0.5000 (x2)
+
+  --- 3 Waende, Dimension 8 ---
+  (-,-,-)     | -1 | 1.3e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [-1.0] (Rest 2.2e-16) | +0.0000±0.5000i (x6), +0.0000±1.5000i (x2)
+  (-,-,+)     | +1 | 1.3e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [1.0] (Rest 2.2e-16) | -1.5000 (x1), -0.5000 (x3), +0.5000 (x3), +1.5000 (x1)
+  (-,+,-)     | -1 | 1.3e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [-1.0] (Rest 2.2e-16) | +0.0000±0.5000i (x6), +0.0000±1.5000i (x2)
+  (-,+,+)     | +1 | 1.3e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [1.0] (Rest 2.2e-16) | -1.5000 (x1), -0.5000 (x3), +0.5000 (x3), +1.5000 (x1)
+  (+,-,-)     | -1 | 1.4e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [-1.0] (Rest 2.2e-16) | +0.0000±0.5000i (x6), +0.0000±1.5000i (x2)
+  (+,-,+)     | +1 | 1.4e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [1.0] (Rest 2.2e-16) | -1.5000 (x1), -0.5000 (x3), +0.5000 (x3), +1.5000 (x1)
+  (+,+,-)     | -1 | 1.4e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [-1.0] (Rest 2.2e-16) | +0.0000±0.5000i (x6), +0.0000±1.5000i (x2)
+  (+,+,+)     | +1 | 1.4e-15 |    4 | a = -0.5000, b = -1.0000 (Rang 2) | 6.7e-16 | s = [1.0] (Rest 2.2e-16) | -1.5000 (x1), -0.5000 (x3), +0.5000 (x3), +1.5000 (x1)
+
+  --- 4 Waende, Dimension 16 ---
+  (-,-,-,-)   | -1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (-,-,-,+)   | +1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+  (-,-,+,-)   | -1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (-,-,+,+)   | +1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+  (-,+,-,-)   | -1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (-,+,-,+)   | +1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+  (-,+,+,-)   | -1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (-,+,+,+)   | +1 | 1.7e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+  (+,-,-,-)   | -1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (+,-,-,+)   | +1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+  (+,-,+,-)   | -1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (+,-,+,+)   | +1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+  (+,+,-,-)   | -1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (+,+,-,+)   | +1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+  (+,+,+,-)   | -1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [-1.0] (Rest 6.7e-16) | +0.0000±0.5000i (x14), +0.0000±1.5000i (x2)
+  (+,+,+,+)   | +1 | 1.3e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 4.4e-16 | s = [1.0] (Rest 6.7e-16) | -1.5000 (x1), -0.5000 (x7), +0.5000 (x7), +1.5000 (x1)
+
+  --- 5 Waende, Dimension 32 (innere Vorzeichen alle - bzw. alle +, aeusseres +/-) ---
+  (-,-,-,-,-) | -1 | 1.3e-14 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 8.9e-16 | s = [-1.0] (Rest 1.3e-15) | +0.0000±0.5000i (x30), +0.0000±1.5000i (x2)
+  (-,-,-,-,+) | +1 | 1.3e-14 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 8.9e-16 | s = [1.0] (Rest 1.3e-15) | -1.5000 (x1), -0.5000 (x15), +0.5000 (x15), +1.5000 (x1)
+  (+,+,+,+,-) | -1 | 3.2e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 8.9e-16 | s = [-1.0] (Rest 1.3e-15) | +0.0000±0.5000i (x30), +0.0000±1.5000i (x2)
+  (+,+,+,+,+) | +1 | 3.2e-15 |    1 | a = -0.5000, b = -1.0000 (Rang 2) | 8.9e-16 | s = [1.0] (Rest 1.3e-15) | -1.5000 (x1), -0.5000 (x15), +0.5000 (x15), +1.5000 (x1)
+
+  Auszaehlung: Muster gesamt 32, davon eindeutig |a| = 1/2, |b| = 1: 28; nicht assoziativ (>= 3 Waende) 28, davon 28
+  Ausnahmen (>= 3 Waende): keine
+
+  Verflechtung der ganzen Familie durch exp(tG) (t = 0,37) und Ebene (1, J) je Muster mit 3 Waenden:
+  (-,-,-) e^2 = -1: Rest Familie 2.2e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+  (-,-,+) e^2 = +1: Rest Familie 4.4e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+  (-,+,-) e^2 = -1: Rest Familie 2.2e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+  (-,+,+) e^2 = +1: Rest Familie 4.4e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+  (+,-,-) e^2 = -1: Rest Familie 2.2e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+  (+,-,+) e^2 = +1: Rest Familie 4.4e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+  (+,+,-) e^2 = -1: Rest Familie 2.2e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+  (+,+,+) e^2 = +1: Rest Familie 4.4e-16; J^2 - 1 = 0.0e+00; Rang (1+J)/2 = 2; G = L(e)(a + bJ), a/b = +0.5000; Eigenwerte von a + bJ: [-1.5  0.5]
+
+Teil C (blind): Zaehlgleichung  sum_k w 2^(-gamma a_k) = 1  fuer feste Flaechenlisten
+  Flaechen                              w          gamma    b = 1/gamma          x  beta=sqrt x     artanh b im Fenster
+  Casimir sqrt(k(k+2)/3), k>=1          1    1.268493255    0.788336868  0.1183575   0.34403129    1.0670227       nein
+  Casimir sqrt(k(k+2)/3), k>=1          2    1.864699765    0.536279362  0.3018466   0.54940564   0.59891824       nein
+  glatt (k+1)/2, k>=1 (Flaeche j+1/2)   1    1.388483827   0.7202100452  0.1626487    0.4032973   0.90808126       nein
+  glatt (k+1)/2, k>=1 (Flaeche j+1/2)   2            2.0            0.5  0.3333333   0.57735027   0.54930614         ja
+  linear k, k>=1                        1            1.0            1.0        0.0          0.0          nan       nein
+  linear k, k>=1                        2    1.584962501   0.6309297536  0.2262944   0.47570409   0.74295927       nein
+  Dirac-Kreis 2n+1, n>=0                1   0.6942419136     1.44042009  -0.180469          nan          nan       nein
+  Dirac-Kreis 2n+1, n>=0                2    1.271553303   0.7864397014  0.1195452    0.3457531    1.0620304       nein
+  G-Ladungen {1 (x7), 3 (x1)}           1    2.811530703   0.3556781361  0.4752764   0.68940295   0.37192934       nein
+  G-Ladungen {1 (x7), 3 (x1)}           2    3.808404538   0.2625771475  0.5840616   0.76423924    0.2688744       nein
+  G-Ladungen {1, 3} einfach             1   0.5514630897     1.81335799 -0.2891058          nan          nan       nein
+  G-Ladungen {1, 3} einfach             2    1.238361377    0.807518725  0.1064892   0.32632687    1.1198557       nein
+  aequidistant 1+(k-1)*1/4              1    1.859833669    0.537682491  0.3006586   0.54832347   0.60088989       nein
+  aequidistant 1+(k-1)*1/4              2    2.505528562   0.3991173819  0.4294726   0.65534161   0.42259864       nein
+  aequidistant 1+(k-1)*1/3              1    1.654389269   0.6044526633   0.246531   0.49651889   0.70013374       nein
+  aequidistant 1+(k-1)*1/3              2    2.285440629   0.4375523858  0.3912536   0.62550272   0.46919961       nein
+  aequidistant 1+(k-1)*1/2              1    1.388483827   0.7202100452  0.1626487    0.4032973   0.90808126       nein
+  aequidistant 1+(k-1)*1/2              2            2.0            0.5  0.3333333   0.57735027   0.54930614         ja
+  aequidistant 1+(k-1)*1                1            1.0            1.0        0.0          0.0          nan       nein
+  aequidistant 1+(k-1)*1                2    1.584962501   0.6309297536  0.2262944   0.47570409   0.74295927       nein
+  b = 1/2 exakt bei: [('glatt (k+1)/2, k>=1 (Flaeche j+1/2)', 2), ('aequidistant 1+(k-1)*1/2', 2)]
+
+Teil D (blind in der Auszaehlung): Trefferdichte fuer 1/2, 1/3, 3 aus Verhaeltnissen des Bestands
+  Gewicht 2 je Spin            r =   2.0000: ['1/r', '(r-1)/(r+1)']
+  Raenge 14 : 2                r =   7.0000: -
+  Vielfachheiten 7 : 1         r =   7.0000: -
+  drei Kopien                  r =   3.0000: ['r', '1/r', '(r-1)/(r+1)']
+  G^2-Eigenwerte 9/4 : 1/4     r =   9.0000: ['sqrt r', '1/sqrt r']
+  J = -G^2 - 5/4               r =   1.2500: -
+  Leck 42                      r =  42.0000: -
+  Leck 168                     r = 168.0000: -
+  Holonomie-Ordnung 2          r =   2.0000: ['1/r', '(r-1)/(r+1)']
+  Ordnung 3                    r =   3.0000: ['r', '1/r', '(r-1)/(r+1)']
+  Ordnung 6                    r =   6.0000: -
+  Casimir 3/4                  r =   0.7500: -
+  Quellen mit mindestens einem Treffer: 5 von 12; Treffer-Paare: 12 von 72
+
+Pruefgroessen
+  K1 (Quelle, Operator-Identitaeten Rest < 1e-12): erfuellt (groesster Rest 5.6e-17)
+  K2 (Robustheit, alle nicht assoziativen Muster eindeutig 1/2 : 1): erfuellt (28 von 28)
+  K3 (Anbindung an M): Zaehlpostulat (Casimir, w = 2) gibt 1/gamma_L = 0.536279362, nicht 1/2; Abstand 0.0362794;
+      Fenster der Spiegel-Lesart [0.499826; 0.500358] (H276) enthaelt 1/2 nur fuer die glatte Flaeche. Bewertung in der Ergebnis-Notiz (Teil E).
