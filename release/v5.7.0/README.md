@@ -15,7 +15,8 @@ publication each need the author's explicit approval (`AGENTS.md`). The author a
 
 ## What is new
 
-- Research layers v4.10.0-r77 to r80 (in `sources/research/parts/v4100-post-release-layers.tex`):
+- Research layers v4.10.0-r76 to r80 (in `sources/research/parts/v4100-post-release-layers.tex`):
+  - r76 (written after the v5.6.0 package, first published here): walls and three G₂ copies in the sedenions, ℤ₃ rule, mixing charge, branch sign as a consequence (k452, H237–H245, k459).
   - r77: θ₁₂ strand I, H246–H257. Remark r77.1a corrects H208 (floor 0.3155 and θ₁₂–CP fork held only for single directions and pairs;
     reason: error of search scope, found through model progress). Minimal prediction with K₂ alone, sin²θ₁₂ = 0.3195, stays. H248 was
     reserved and never assigned.
