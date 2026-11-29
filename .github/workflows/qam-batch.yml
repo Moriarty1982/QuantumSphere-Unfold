@@ -48,6 +48,7 @@ jobs:
           python -m qam.examples.zuse_machine.hdl.guard_stream_check --rows 4096
           python -m pip install mcp==2.3.0
           python mcp/check_hdl_stdio.py
+          python mcp/check_recipe_requests.py
 
   figures:
     runs-on: ubuntu-latest

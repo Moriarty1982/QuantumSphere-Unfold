@@ -114,9 +114,12 @@ running single requests and batches (it does not offer the pair batches, the bat
 other two).
 \end{itemize}
 All servers run only fixed modules under a time limit. They add receipts and offer no operation that changes an existing one, raises a
-status, rewrites a record or deletes a receipt. Two gaps are recorded. No server yet exposes the prediction register, the secure boot or
-the figure check; a model has to ask for them to be run. And the request files of the research recipes lie in a directory that the full
-server does not accept as a source of requests, so they cannot be passed to it as they are.
+status, rewrites a record or deletes a receipt. One gap is recorded: no server yet exposes the prediction register, the secure boot or the figure check, so a model has to
+ask for them to be run. A second gap was closed while this version was prepared: the full server reads requests only from listed
+directories, and the directory holding the example requests of the research recipes was not among them. It now is, and a check in
+continuous integration runs all four example requests through the server and requires \cont\ for each (after the index has been
+rebuilt; without it the register comparison ends in \guard, because the premise it links is missing), while a file outside the listed
+directories is still refused.
 
 A model asked about a stored result is expected to retrieve the receipt, verify it by its hash and state its open guards, rather than
 rely on an earlier conversation. The receipt summary is designed for this: it gives the verified hash, the instruction, the outcome,

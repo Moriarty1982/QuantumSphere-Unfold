@@ -88,7 +88,7 @@ response includes the candidate count and, when the count is zero, the
 conflicting constraint and a witness from the preceding step. Retrieve the
 same summary by hash using `get_qam_receipt` on the full server or
 `read_qam_receipt` on the read-only server.
-MML inputs must be existing JSON files under `qam/examples/`,
+MML inputs must be existing JSON files under `qam/examples/`, `qam/recipes/examples/`,
 `scripts/qsc_audit/examples/`, or `notes/research/`. These tools run a
 fixed Python module with a 60-second timeout. Search limits range from
 one to 50. The response preserves the MMA status and exit code, so
