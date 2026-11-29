@@ -45,6 +45,15 @@
 - Von elf vorab festen Kandidaten liegt nur ½ ln 3 im Korridor (seit H271 bekannt, kein neuer Beleg). Eine Sinus-Gordon-Wand gäbe 0,561 oder 0,881. Das Zählpostulat erreicht der Mechanismus nicht. Zufallskontrolle: ln(1+√2) trifft m_W/m_Z auf 1,0σ ohne Grund.
 - Das Register v5.7.0 bleibt beim Zählpostulat (m_W 80,3615 GeV); ½ ln 3 (80,3572 GeV) bleibt Alternativlesart. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)
 
+### Auseinanderdriftende Sektoren: Winkel laufen auseinander, Spektren werden gleich (29.11.2026, Test H273/k490)
+**Trägt** (Vorab 381edfd; führende Ordnung q → 0⁻ nach H236; Endpunkte nicht blind; Python und Wolfram stimmen).
+- Bekommen Im-Sektor (geladene Leptonen) und Re-Sektor (Neutrinos) je einen eigenen Drehwinkel, laufen sie zu π/12 und π/6 auseinander (Abstand 0,26 statt 0,0038). Der Mittelwert ist genau π/8. Dieser Zustand liegt tiefer als das gemeinsame Minimum, und π/8 ist bei freiem Abstand kein Gleichgewicht.
+- An den Endpunkten ist in beiden Sektoren δ = 0, die zwei leichten Massen sind gleich. Die Vakuumenergie will gleiche Spektren, die Daten zeigen verschiedene.
+- Am Datenpunkt zieht sie am Neutrino-Winkel 1,6-mal stärker: Der Abstand wächst zuerst. Der gemeinsame Versatz (H168) ist also eine Setzung, kein Gleichgewicht.
+- Heute: Im-Sektor durch Atomuhren auf < 2·10⁻¹⁸ pro Jahr eingefroren; Re-Sektor 10⁷-mal freier (Kosmologie bei festem Δm²₃₁ 2·10⁻¹¹ pro Jahr; bei fester Skala bleibt Σm_ν exakt gleich, dann nur Labor 6·10⁻⁴ pro Jahr, für JUNO prüfbar).
+- H271-Lesart: Wächst die Stufengeschwindigkeit v über ½, gleichen sich W und Z an; harte Grenze v = tanh 1 (γ_L → ∞); heute |Δv| < 3·10⁻⁴.
+- Neue offene Frage: Was hält die Sektoren zusammen? φ nicht angepasst; OP3/OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sektor_drift_h273/Ergebnis_H273_Sektor_Drift.md)
+
 ### OP1: Fehlerkorridor von β_sym und Lorentz-Lesart von ½ (29.11.2026, Test H271/k488)
 **Trägt teilweise** (Vorab 66be8de; artanh ½ nicht blind; Python und Wolfram stimmen).
 - Das m_W-Fenster (PDG 2026, 2σ) erlaubt nur β ∈ [0,549074; 0,549784], also ±0,06 % um β_sym. 2^(1−γ_L) liegt bei −1,47σ darin.

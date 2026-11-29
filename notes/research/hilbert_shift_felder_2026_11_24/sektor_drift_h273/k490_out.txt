@@ -1,0 +1,78 @@
+====================================================================================================
+H273 (k490)  Sektor-Drift: getrennte Drehwinkel phi_Im, phi_Re im Modell H225 (q = -0.0852, r = 0)
+====================================================================================================
+Kontrolle Tausch max|e_Re(phi) - e_Im(pi/4 - phi)| = 2.22e-16
+
+Datenpunkt bei endlichem q = -0.0852 (globale delta-Minimierung, Definition der Vorab-Notiz):
+  off_Re(phi) >= 0.062931 fuer alle phi: x_nu = 0.04336 ist im Re-Sektor bei q = -0.0852 NICHT erreichbar (-9.2 sigma(x_nu)); off_Im(0) = 0.039558 (= x_l bei phi = 0, H167-Fit)
+  -> Teil A wird in fuehrender Ordnung q -> 0- ausgewertet (wie H225a/H228B, dort off_S = phi_S exakt); endliches q nur als Bericht.
+
+Kontrolle fuehrende Ordnung gegen exakte Minimierung bei q = -1e-4 (Tausch-Spiegel, phi in (0, pi/4)):
+  phi = 0.03: e_Im exakt -1.0000767845 vs LO -1.0000767799;  e_Re exakt -1.0000089990 vs LO -1.0000089879;  off_Im 0.030048, off_Re 0.030075
+  phi = 0.1: e_Im exakt -1.0000884514 vs LO -1.0000884489;  e_Re exakt -1.0000295623 vs LO -1.0000295520;  off_Im 0.100035, off_Re 0.100072
+  phi = 0.2: e_Im exakt -1.0000982867 vs LO -1.0000982863;  e_Re exakt -1.0000564719 vs LO -1.0000564642;  off_Im 0.200014, off_Re 0.200062
+
+Datenpunkt (LO): phi_Im = x_l = 0.0395773407, phi_Re = x_nu = 0.04336
+
+Teil A1  Kraefte am Datenpunkt (F = -e'), q = -0.0852 als Groesse der Kopplung
+  F_Im = +0.158055 (analytisch +0.158055), F_Re = +0.253441 (analytisch +0.253441)
+  F_Delta = (F_Im - F_Re)/2 = -0.047693;  F_Sigma = F_Im + F_Re = +0.411496
+  d(phi_Re - phi_Im)/dt im Gradientenfluss = F_Re - F_Im = +0.095385 > 0: Abstand waechst
+  zum Vergleich gemeinsamer Winkel bei phi = x_nu: F_Im = +0.155766, F_Re = +0.253441 (Setzung phi_Im = phi_Re haelt sie nur durch Zwangskraft (F_Re - F_Im)/2 = +0.048837 zusammen)
+
+Teil A2  getrennte Minima in fuehrender Ordnung (analytisch: |cos(pi/4 - 3phi)| = 1 -> phi = pi/12; |sin 3phi| = 1 -> phi = pi/6, je mod pi/3)
+  phi_Im* = 0.261799 (pi/12 = 0.261799), phi_Re* = 0.523599 (pi/6 = 0.523599); Mittel = 0.392699 (pi/8 = 0.392699)
+  Endpunkt-Abstand |phi_Re* - phi_Im*| = 0.261799 (= pi/12; heute 0.003783, Faktor 69)
+  Im: delta = +0.000000, m/m3 = [0.014719 0.014719 1.      ]  (m1 = m2: entartet)
+  Re: delta = +0.000000, m/m3 = [0.014719 0.014719 1.      ]  (m1 = m2: entartet)
+  heute Im: m/m3 = [2.880e-04 5.946e-02 1.000e+00]
+  heute Re: m/m3 = [0.007326 0.173401 1.      ]
+  Energien LO: Datenpunkt -2.078009, gemeinsam pi/8 -2.157429, getrennt -2.170400
+
+Teil A2b  endliches q = -0.0852, exakte globale Minimierung (Bericht)
+  Im: phi* = 0.26179939, e = -1.08520000, delta-Klasse = 0.000000, m/m3 = [0.014719 0.014719 1.      ]
+  Im: phi* = 1.30899694, e = -1.08520000, delta-Klasse = 0.000000, m/m3 = [0.014719 0.014719 1.      ]
+  Im: phi* = 2.35619449, e = -1.08520000, delta-Klasse = 0.000000, m/m3 = [0.014719 0.014719 1.      ]
+  Re: phi* = 0.52359878, e = -1.08520000, delta-Klasse = 0.000000, m/m3 = [0.014719 0.014719 1.      ]
+  Re: phi* = 1.57079633, e = -1.08520000, delta-Klasse = 0.000000, m/m3 = [0.014719 0.014719 1.      ]
+  Re: phi* = 2.61799388, e = -1.08520000, delta-Klasse = 0.000000, m/m3 = [0.014719 0.014719 1.      ]
+  Summe der getrennten Minima -2.17040000 gegen gemeinsames Minimum (pi/8) -2.15945880
+  Mittel der getrennten Winkel (Im, Re global) = 0.39269908 mod pi/2 -> 0.39269908
+
+Teil A3  Hesse in (Sigma, Delta) am LO-Endpunkt (Knick: |.|-Form, einseitige Kruemmung)
+  Im: e''(phi*) = +0.76680  (analytisch -9 q = +0.76680)
+  Re: e''(phi*) = +0.76680  (analytisch -9 q = +0.76680)
+  Eigenwerte [0.3834 1.5336] -> stabil
+  gemeinsames Minimum pi/8, Delta freigegeben: F_Im = -0.097814, F_Re = +0.097814, F_Delta = -0.097814 (nicht null: pi/8 ist nur bei gebundenem Winkel ein Gleichgewicht)
+
+Entscheid A: |F_Delta| > 1e-3: True;  Endpunkt-Abstand > heute: True  ->  traegt
+
+Teil B1  Empfindlichkeiten am Datenpunkt (Ableitung nach phi_S, Kette ueber off_S)
+  d ln m_e/d phi_Im = +51.4886;  d ln(m_mu/m_e)/d phi_Im = -56.1437
+  d ln R/d phi_Re = -7.1635;  d ln dm21/d phi_Re = -6.0032;  d ln Sum m_nu/d phi_Re = +0.0000 (feste Skala), -0.5801 (fest dm31)
+  Sum m_nu (fest dm31) am Datenpunkt = 59.168 meV, bei x_l = 59.298 meV
+
+Teil B2/B3  erlaubte Raten (Schranken gesetzt)
+  Im: |d phi_Im/dt| < 1.942e-18 /Jahr (Atomuhr 1e-16/Jahr)
+  Re: Labor |d phi_Re/dt| < 5.830e-04 /Jahr; Kosmologie (fest dm31) < 2.424e-11 /Jahr, (feste Skala) < 1.267e-01 /Jahr
+  Verhaeltnis erlaubte Re-Rate / Im-Rate = 1.248e+07  ->  Marke 'Re-Drift frei': True
+  Abstand x_nu - x_l in 10 Jahren bei maximaler Re-Rate: 2.424e-10  (JUNO sigma ~ 6e-4)
+  ueber das Weltalter bei maximaler Re-Rate: Delta phi_Re = 0.3345 (heute Abstand 0.0038)
+  nur Laborschranke (feste Skala, Sum m_nu konstant): Abstand in 10 Jahren bis 5.83e-03 (JUNO-sichtbar: True)
+  Re bei phi_Re = heute x_nu    : Sum m_nu (fest dm31) =   59.168 meV, R = 0.03002
+  Re bei phi_Re = x_l           : Sum m_nu (fest dm31) =   59.298 meV, R = 0.03084
+  Re bei phi_Re = pi/8          : Sum m_nu (fest dm31) =   52.106 meV, R = 0.00132
+  Re bei phi_Re = Endpunkt pi/6 : Sum m_nu (fest dm31) =   51.591 meV, R = 0.00000
+  ueber das Weltalter bei maximaler Im-Rate: Delta phi_Im = 2.680e-08
+
+Teil C  Rapiditaets-Drift (H271-Lesart), nicht blind
+  v = 1/2: beta = 0.549306144, d beta/dv = 1.333333, m_W = 80.35717 GeV, d m_W/dv = 57.8709 GeV
+  m_W-Messung 80,3625 +- 0,0077 GeV -> erlaubtes |Delta v| (2 sigma) ~ 2.66e-04
+   v = 0.500000: beta = 0.549306, m_W = 80.35717 GeV, m_W/m_Z = 0.881225
+   v = 0.600000: beta = 0.693147, m_W = 86.04336 GeV, m_W/m_Z = 0.943582
+   v = 0.700000: beta = 0.867301, m_W = 90.28965 GeV, m_W/m_Z = 0.990148
+   v = 0.750000: beta = 0.972955, m_W = 91.15376 GeV, m_W/m_Z = 0.999625
+   v = 0.760000: beta = 0.996215, m_W = 91.18734 GeV, m_W/m_Z = 0.999993
+   v = 0.761593: beta = 0.999998, m_W = 91.18800 GeV, m_W/m_Z = 1.000000
+  Grenze: beta -> 1 bei v = tanh 1 = 0.761594156; dort gamma_L -> unendlich, m_W -> m_Z = 91.188
+  v -> 0: beta -> 0, gamma_L -> 1, m_W -> m_Z/sqrt2 = 64.47965 GeV
