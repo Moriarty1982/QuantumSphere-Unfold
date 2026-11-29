@@ -9,6 +9,14 @@
 - Das Vorzeichenbit ist das globale Vorzeichen des Wörterbuchs (Orientierung Kopie → Strom). Die N̂-Vorzeichen (+, −, +) scheitern, weil N̂-Einträge keine
   Stromrichtungen sind (deshalb „trägt teilweise“).
 - Für die Feldgleichung (Fable) offen: warum Kopie k zur Kante gegenüber Ort k gehört (G₂-Kopien, H237) und die Orientierung L(e₈)/R(e₈). OP4 bleibt offen.
+### θ₁₂-Störung: Vorzeichen und Zuordnung, Bilanz (29.11.2026, Erkundung H262/k479)
+**Erkundung, nicht blind** (Vorab ef467b6; Python und Wolfram stimmen).
+- Die Kernphase des Ladungssektors hängt exakt (alle Ordnungen) nur über sin 3a von der Richtung der Störung ab; sin 3a ist spiegelsymmetrisch um −30°.
+  Z01 und Z11 sind genau Spiegelbilder um −30° mit gleicher Stärke (H261), also kernphasengleich. Die Anteils-Lesart ändert daran nichts.
+- Das Vorzeichen trennt die Kernphase (sin 3a wechselt das Vorzeichen), aber welches gilt, hängt an der gesetzten Orientierung L(e₈)/R(e₈).
+- Bilanz H254–H262: Lage und Stärke sind ohne Datenanpassung; offen sind nur ein Vorzeichenbit und die Zweierwahl Z01/Z11 (beide im Fenster,
+  θ₁₂ +0,07…+0,32σ). Die Zuordnung entsteht aus der Trennung von Kopien- und Orts-S₃; eine feste Kopie↔Kante-Verbindung aus der Feldgleichung würde sie
+  auflösen. OP4 bleibt offen.
 
 ### θ₁₂-Störung: Stärke aus dem Anteil der Kopien (29.11.2026, Test H261/k478)
 **Trägt** (Vorab 6659300; Python und Wolfram stimmen). Erster offener Punkt aus H260.

@@ -26,5 +26,4 @@ Zweierwahl (Z01/Z11)**, die beide im Fenster liegen. Kein Ein-Sektor-Prinzip (H2
 
 ## Werkzeuge und Grenzen
 Python (k475-Maschinerie), Wolfram exakt. Qiskit und HDL nicht einschlägig. Grenze: geprüft wurde nur die Kernphase des Ladungssektors; eine Größe, die
-die Spiegelung um die Kante (0,1) bricht, ist nicht ausgeschlossen (die Ortsgruppe des Vakuums enthält diese Spiegelung nicht; das σ = (0↔2)K aus H257/H258
-spiegelt um eine andere Achse).
+die Spiegelung um die −30°-Gerade (Kante (0,1)) bricht, ist nicht ausgeschlossen; ob das Vakuum selbst diese Spiegelung bricht, wurde hier nicht geprüft.
