@@ -1,0 +1,90 @@
+H286 (k503)  Stroemungslehre an der Wand
+p0 = ln(3)/2 = 0.549306144; Fenster beta [0.549074; 0.549784]
+
+Teil S1: Woerterbuch
+  k = j i = [[0, 1], [1, 0]] ; i antisymmetrisch: True ; j, k symmetrisch: True
+  u = a i + b j + c k: Spur = 0 ; u^2 = [[b**2 - (a - c)*(a + c), 0], [0, b**2 - (a - c)*(a + c)]]
+  Wirbelstaerke omega = -2*a ; Verzerrungsrate^2 = 2 S:S = 4*b**2 + 4*c**2 ; Q = (omega^2 - sigma^2)/4 = a**2 - b**2 - c**2 ; Q + u^2-Koeffizient = 0
+  Killing-Form: B(i,i) = -8 , B(j,j) = 8 , B(k,k) = 8 , B(i,j) = 0 , B(i,k) = 0 , B(j,k) = 0
+  => genau eine Richtung mit negativer Killing-Form (i, kompakt: Wirbel), zwei mit positiver (j, k: Verzerrung). Die Zuordnung
+     Drehung <-> Wirbel, Schub/Spiegel <-> Verzerrung ist eine Eigenschaft der Algebra. Auf der Hoehenlinie (H285): V_i ohne reellen
+     festen Punkt (elliptisch), V_k mit zwei festen Punkten t = +-1 (hyperbolisch).
+  Typen der Stroemung x' = u x: u^2 < 0 geschlossene Bahnen (Wirbel ueberwiegt), u^2 > 0 Staupunkt mit Streckung, u^2 = 0 einfache
+     Scherstroemung (Couette): Wirbelstaerke = Verzerrungsrate, Q = 0.
+
+Teil S2: Haftbedingung
+  v = y (f1, f2) (verschwindet auf der Wand y = 0): Gradient an der Wand = [[0, f1(x, 0)], [0, f2(x, 0)]]
+  Divergenz an der Wand = f2(x, 0) ; mit Divergenz 0 (f2(x,0) = 0): Gradient^2 = [[0, 0], [0, 0]]
+  ohne Volumentreue: Gradient^2 - Divergenz * Gradient = [[0, 0], [0, 0]]
+  drei Dimensionen, Gradient tau (x) n: M^2 - (n.tau) M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  => M^2 = 0 bei n.tau = 0
+  Umkehrung fuer lineare ebene Stroemungen: det u = a**2 - b**2 - c**2 = -u^2; eine Linie ruhender Punkte (Kern) gibt es genau bei u^2 = 0.
+  Kern bei a = c, b = 0 (u = a (i + k)): [[1, 0]] ; das ist H284 B (ruhender Zustand <=> u^2 = 0) in der
+  Sprache der Stroemung: 'die Stroemung haftet an einer Wand'. Neu ist nur der Grund der Haftung (Zaehigkeit); er ist nicht im Bestand.
+
+Teil S3: gedrehte Verzerrung, Rayleigh-Kriterium, Relaxation auf den Rand
+  (a) Verzerrung der Staerke m, Hauptachsen drehen sich mit Winkelgeschwindigkeit K/2 (Erzeuger j cos Ks + k sin Ks):
+      im mitgedrehten Rahmen: y' = [[m, K/2], [-K/2, -m]] y  (m j + (K/2) i = [[m, K/2], [-K/2, -m]] ); Differenz: [[0, 0], [0, 0]]
+      Quadrat: [[-K**2/4 + m**2, 0], [0, -K**2/4 + m**2]] => u^2 = m^2 - K^2/4: Verzerrung gegen Drehung der Hauptachsen (H280 als Stroemung).
+  (b) Rayleigh: Stoerung in rotierender Scherstroemung, A = [[0, 2*Omega], [-2*Omega + S, 0]] ; A^2 = -2*Omega*(2*Omega - S) (mal Einheit) = -kappa^2
+      A - (a i + b k) mit a = 2 Omega - S/2, b = S/2: [[0, 0], [0, 0]] ; b^2 - a^2 + kappa^2 = 0
+      Rand kappa^2 = 0: S = 2 Omega (a = b; keine absolute Wirbelstaerke, konstanter Drehimpuls) oder Omega = 0 (a = -b; reine Scherung).
+      Der Rayleigh-Rand ist u^2 = 0 mit a = Drehanteil, b = Scheranteil, also 'gleiches Gewicht' im Sinn von H285.
+  (c) Relaxation: psi' = (m j + (K/2) i - nu) psi, m' = gamma (m0 - m) - eps psi^T j psi; K = 2, Lauf bis s = 20000
+      Erhaltung ohne Antrieb und Daempfung (m0 = 2, eps = 1): |psi|^2 + m^2/eps schwankt um 7.3e-12; m laeuft zwischen -0.000001 und 2.000000 (kein Stillstand am Rand m = 1)
+      m0    gamma  eps    nu     Schwelle sqrt(1+nu^2)   m_Ende        Schwankung  |psi|
+      0.5   0.1    0.1    0.3    1.044030651             0.500000000   0.0e+00     8.9840e-35
+      0.5   0.1    0.1    0.1    1.004987562             0.500000000   0.0e+00     4.7262e-31
+      0.5   0.1    0.1    0.03   1.000449899             0.500000000   0.0e+00     1.0939e-33
+      0.5   0.1    0.1    0.01   1.000049999             0.500000000   0.0e+00     5.1998e-33
+      0.5   1      10     0.3    1.044030651             0.500000000   0.0e+00     4.2006e-32
+      0.5   1      10     0.1    1.004987562             0.500000000   0.0e+00     3.4794e-33
+      0.5   1      10     0.03   1.000449899             0.500000000   0.0e+00     2.2545e-33
+      0.5   1      10     0.01   1.000049999             0.500000000   0.0e+00     2.8114e-33
+      1.2   0.1    0.1    0.3    1.044030651             1.044030651   0.0e+00     7.3674e-01
+      1.2   0.1    0.1    0.1    1.004987562             1.004987562   0.0e+00     1.3999e+00
+      1.2   0.1    0.1    0.03   1.000449899             1.000449899   0.0e+00     2.5797e+00
+      1.2   0.1    0.1    0.01   1.000049999             1.000049999   2.2e-16     4.4717e+00
+      1.2   1      10     0.3    1.044030651             1.044030651   0.0e+00     2.3298e-01
+      1.2   1      10     0.1    1.004987562             1.004987562   0.0e+00     4.4270e-01
+      1.2   1      10     0.03   1.000449899             1.000449899   0.0e+00     8.1576e-01
+      1.2   1      10     0.01   1.000049999             1.000049999   1.1e-15     1.4141e+00
+      2     0.1    0.1    0.3    1.044030651             1.044030651   0.0e+00     1.8240e+00
+      2     0.1    0.1    0.1    1.004987562             1.004987562   0.0e+00     3.1622e+00
+      2     0.1    0.1    0.03   1.000449899             1.000449899   0.0e+00     5.7735e+00
+      2     0.1    0.1    0.01   1.000049999             1.000049999   1.6e-08     1.0000e+01
+      2     1      10     0.3    1.044030651             1.044030651   0.0e+00     5.7679e-01
+      2     1      10     0.1    1.004987562             1.004987562   0.0e+00     9.9999e-01
+      2     1      10     0.03   1.000449899             1.000449899   0.0e+00     1.8257e+00
+      2     1      10     0.01   1.000049999             1.000049999   0.0e+00     3.1623e+00
+      5     0.1    0.1    0.3    1.044030651             1.044030651   0.0e+00     3.7104e+00
+      5     0.1    0.1    0.1    1.004987562             1.004987562   1.6e-08     6.3364e+00
+      5     0.1    0.1    0.03   1.000449899             1.000449899   1.7e-08     1.1549e+01
+      5     0.1    0.1    0.01   1.000049999             1.000049999   3.2e-08     2.0000e+01
+      5     1      10     0.3    1.044030651             1.044030651   0.0e+00     1.1733e+00
+      5     1      10     0.1    1.004987562             1.004987562   0.0e+00     2.0037e+00
+      5     1      10     0.03   1.000449899             1.000449899   0.0e+00     3.6521e+00
+      5     1      10     0.01   1.000049999             1.000049999   2.2e-16     6.3247e+00
+      (96 Laeufe; gezeigt sind die Ecken (gamma, eps) = (0.1, 0.1) und (1, 10); alle Zeilen in der Auswertung)
+      m0 ueber der Schwelle (72 Laeufe): max |m_Ende - sqrt(K^2/4 + nu^2)| = 4.27e-12; max Schwankung = 3.24e-08
+      m0 unter der Schwelle (24 Laeufe): max |m_Ende - m0| = 0.00e+00; max |psi| = 4.7e-31
+      u^2 im Endzustand = nu^2: nu = 0.3, 0.1, 0.03, 0.01 -> Lesart t(p0) = 0.544387 (ausserhalb Fenster), 0.548754 (ausserhalb Fenster), 0.549256 (im Fenster), 0.549301 (im Fenster)
+      Das Fenster verlangt nu/m <= 0.0648 (u^2/m^2 <= 0.0042); der Endzustand liegt bei B/A <= 0, das Zaehlpostulat bei B/A = +0.0018.
+      Anfachung ueber die Wandtiefe p0 bei m0 = 1.2, nu = 0.01: exp((sqrt(m0^2 - 1) - nu) p0) = 1.432; Relaxationszeit des Modells >> p0 (Lauf 20000 = 36410 Wandtiefen).
+
+Teil S4: Beltrami-Stroemung
+  v = m (cos Kz, sin Kz, 0): rot v + K v = [[0, 0, 0]] ; v x rot v = [[0, 0, 0]] ; Helizitaetsdichte v.rot v = -K*m**2
+  Gradient^2 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] (nilpotent fuer jedes m und K)
+  => stationaere Loesung fuer jedes Paar (m, K); keine Bedingung, die K an m bindet. Die Helizitaet -K m^2 hat kein Extremum bei K = 2m.
+
+Teil S5: Kelvin-Helmholtz an der Wand U = tanh(m s), m = 1
+  Rayleigh-Gleichung bei c = 0, alpha = 1, psi = sech y: Rest = 0
+  groesste Anfachung (finite Differenzen, L = 12, N = 801): alpha_max = 0.4454, Rate alpha c_i = 0.1897; Kontrolle am Rand: Rate bei alpha = 0.98: 0.0098, bei alpha = 1.05: 0.0e+00
+  K = alpha_c = 1             : u^2 = +0.750000, Lesart t(p0) = 0.511306, im Fenster: False
+  K = 2 alpha_c = 2           : u^2 = +0.000000, Lesart t(p0) = 0.549306, im Fenster: True
+  K = alpha_max = 0.4454      : u^2 = +0.950414, Lesart t(p0) = 0.502194, im Fenster: False
+  K = 2 alpha_max = 0.8907    : u^2 = +0.801658, Lesart t(p0) = 0.508919, im Fenster: False
+  Nur K = 2 alpha_c liegt im Fenster; der Faktor 2 ist nach der Vorab-Notiz eine Wahl und zaehlt als gesetzt.
+
+Pruefgroessen K1: Q + u^2 = 0 exakt: True ; Killing-Form trennt i von j, k: True
+Pruefgroessen K2: S3 (c) auf dem Gitter ueber der Schwelle |m_Ende - sqrt(K^2/4 + nu^2)| < 1e-4: True (max 4.27e-12); S2 exakt fuer jede volumentreue Stroemung mit Haftung
+Pruefgroessen K3 (Feststellung, keine Rechnung): Zutaten (Zaehigkeit bzw. Antrieb, Rueckwirkung, Daempfung) im Bestand: nein (Suche in der Vorab-Notiz); Mechanismus bei Tiefe p0: nein (Anfachung ueber p0 klein, Relaxation braucht viele Wandtiefen)
