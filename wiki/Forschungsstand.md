@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### θ₁₂-Störung: eine Drehung für Brannen-Phase und Kopien-Ströme (29.11.2026, Test H269/k486)
+**Widerlegt nach Vorab** (Vorab 9177e36; Python und Wolfram stimmen).
+- Prinzip: Das Flavor-i ist der Erzeuger der Kopien-Drehung (i = 2G, G u = −½ ∂_φ u). Damit gibt es keine freie L/R-Wahl mehr.
+- Exakt: Der Kopien-Kommutator stellt die Flavor-Algebra [j_ab, j_bc] = i·j_ac nur bei δ = π/6 + nπ/3 dar (Rest² = 24(1 ∓ sin 3δ)). Die Baumphase π/6
+  (H173) ist genau die Darstellungsphase, ein zweiter Weg zu π/6 (analytisch erwartet, nicht blind).
+- Das Vorzeichen hängt an der Händigkeit des Kopien-Tripels: Mit n₂ = n₀n₁ (wie H242) folgt σ = −1, der verworfene Zweig (θ₁₃ −22σ); die Daten verlangen das
+  gespiegelte Tripel. Das Bit ist auf diese Händigkeit verschoben. Empfehlung: ruhen. OP4 bleibt offen.
+
 ### θ₁₂-Störung: Vorzeichenbit noch einmal gesucht (29.11.2026, Test H268/k485)
 **Widerlegt nach Vorab** (Vorab 17d94ee; Python und Wolfram stimmen).
 - Alle 24 Kombinationen aus Störungsvorzeichen s, N̂-Vorzeichen s_b, Zuordnung π (Kopie = Generation) und komplexer Konjugation K blind gerechnet: 6 passen,
