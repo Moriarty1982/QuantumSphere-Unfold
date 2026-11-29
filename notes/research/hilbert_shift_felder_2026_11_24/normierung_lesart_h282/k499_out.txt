@@ -1,0 +1,76 @@
+====================================================================================================
+Kontrollen
+====================================================================================================
+  i^2 = -1.0, j^2 = 1.0, k^2 = 1.0, k - ji = 0.0
+  E2 bei phi = 0: psi + (i + j) = 0.0, psi^2 = 0.0
+  skalarer Anteil faellt aus jeder Auslese heraus: groesster Unterschied 2.3e-41
+
+====================================================================================================
+Teil A  Beziehung der Lesarten aus H276 (von P, k-Anteil/1) und H277 (von der Seite) fuer u = t i + m k
+====================================================================================================
+  200 Zufallspunkte: von P = m T, von e+ = (t - m) T = A T, von e- = (t + m) T = B T, von P = (B T - A T)/2;  T = tanh(q s)/q, q^2 = m^2 - t^2
+  groesster Rest 4.59e-41 (Schranke 1e-12); Vorzeichen der Seitenlesart nach der Konvention des Skripts (Anteil an P- i P+)
+  symbolisch: u^2 = (m - t)*(m + t) (mal Einheit), u e+ -> Eintrag (2,1) = -m + t, u e- -> Eintrag (1,2) = -m - t
+  reiner Spiegel (t=0, m=1)              Tiefe (1/2)ln3 ungeeicht: von P k/1 =          0.5, i/1 =          0.0; von e+ =         -0.5; von e- =          0.5
+  u^2 = 0 mit Spiegel 1 (t=1, m=1)       Tiefe (1/2)ln3 ungeeicht: von P k/1 =   0.54930614, i/1 =   0.54930614; von e+ =          0.0; von e- =    1.0986123
+  u^2 = 0 mit Hinweg 1 (t=1/2, m=-1/2)   Tiefe (1/2)ln3 ungeeicht: von P k/1 =  -0.27465307, i/1 =   0.27465307; von e+ =   0.54930614; von e- =          0.0
+  reine Verdrehung (t=1, m=0)            Tiefe (1/2)ln3 ungeeicht: von P k/1 =          0.0, i/1 =   0.61215094; von e+ =   0.61215094; von e- =   0.61215094
+  K1: erfuellt, wenn der Rest oben <= 1e-12: True
+
+====================================================================================================
+Teil B  Sieben Auslesen an E2 (psi_phi = -e^{-2i phi}(i + j)), geeicht mit Anschluss 1
+====================================================================================================
+  P: i/1         Steigung phi=0:       -1.0, phi=x:   -0.9968689; Z1 ja   Z2 ja   (Abw. bei phi=0: 0.0); beta(x) = 0.5489587983, m_W = 80.34209, z = -2.584, im Korridor: nein
+  P: j/1         Steigung phi=0:       -1.0, phi=x:   -0.9968689; Z1 ja   Z2 ja   (Abw. bei phi=0: 1.15e-41); beta(x) = 0.5489587983, m_W = 80.34209, z = -2.584, im Korridor: nein
+  P: k/1         Steigung phi=0:        0.0, phi=x: -0.079072051; Z1 nein Z2 nein (Abw. bei phi=0: nicht pruefbar); beta(x) = 0.5, m_W = 78.19306, z = -275.0, im Korridor: nein
+  Seite e+ (j)   Steigung phi=0:       -1.0, phi=x:  -0.91779685; Z1 ja   Z2 nein (Abw. bei phi=0: 0.5); beta(x) = 0.3438799562, m_W = 71.60567, z = -1114.0, im Korridor: nein
+  Seite e- (j)   Steigung phi=0:       -1.0, phi=x:    -1.075941; Z1 ja   Z2 nein (Abw. bei phi=0: +inf); beta(x) = 1.11737045, m_W = -90.63609, z = -2.15e+4, im Korridor: nein
+  Seite f+ (k)   Steigung phi=0:       -2.0, phi=x:   -1.9937378; Z1 ja   Z2 ja   (Abw. bei phi=0: 1.15e-41); beta(x) = 0.5375111115, m_W = 79.84337, z = -65.74, im Korridor: nein
+  Seite f- (k)   Steigung phi=0:        0.0, phi=x:          0.0; Z1 nein Z2 nein (Abw. bei phi=0: nicht pruefbar); beta(x) nicht definiert (Steigung 0)
+  Z3 und Z4 gelten fuer alle sieben nach Bauart (feste Einheiten, Verhaeltnis zweier linearer Koeffizienten).
+  Geschlossene Formen:
+    von P (i/1, j/1): tanh(p tan 2x)/tan 2x = 0.5489587983; q^2 = tan^2 2x = 0.0062917275;  Differenz zur Rechnung: 1.15e-41, 1.15e-41
+    Seite f+ (k): p(1 - e^-y)/y = 0.5375111115, p(e^y - 1)/y = 0.5614488199, y = p tan 2x = 0.043571189; Rechnung 0.5375111115 (Differenzen 5.74e-41, 0.0239)
+  zulaessig (Z1 bis Z4): ['P: i/1', 'P: j/1', 'Seite f+ (k)']
+
+====================================================================================================
+Teil C  Vergleichswerte ausserhalb der Wertung
+====================================================================================================
+  N1 (Betrag des Spiegelanteils / 1, von P)                  q^2 = 0.0062523892, beta = 0.5489609684, z = -2.572, im Korridor: nein; verletzt Z4 (Betrag statt Koeffizient)
+  N3 (euklidischer Betrag aller Anteile / 1, von P)          q^2 = 0.0031359983, beta = 0.54913295, z = -1.627, im Korridor: ja; verletzt Z4
+  N2 (Hinweg-Rate 1, Seiten senkrecht zum Spiegelanteil)     q^2 = 0.001568003, beta = 0.5492195306, z = -1.151, im Korridor: ja; verletzt Z3 (Seiten drehen mit phi)
+  Richtung des Spiegelanteils von psi_x in der (j, k)-Ebene: 0.079154681 rad = 2x = 0.079154681 (4.5352 Grad)
+  mitgedrehte Seiten (Vorzeichen +1): Steigung -1.9968689, geeichte Lesart 0.5492195306; tanh(p tan x)/tan x = 0.5492195306, tanh(p cot x)/cot x = 0.03959801788
+  mitgedrehte Seiten (Vorzeichen -1): Steigung 0.0031310965, geeichte Lesart 0.03959801788; tanh(p tan x)/tan x = 0.5492195306, tanh(p cot x)/cot x = 0.03959801788
+
+====================================================================================================
+Teil D  (blind) Fenster fuer phi; Kontrolle an E2' (Tauschpartner) und E1
+====================================================================================================
+  P: i/1         beta(0) = 0.5493061443; untere Grenze bei phi = ['-0.032373575', '0.032373575']; obere Grenze bei phi = keine Loesung nahe 0; x = 0.039577341
+  P: j/1         beta(0) = 0.5493061443; untere Grenze bei phi = ['-0.032373575', '0.032373575']; obere Grenze bei phi = keine Loesung nahe 0; x = 0.039577341
+  Seite f+ (k)   beta(0) = 0.5493061443; untere Grenze bei phi = ['0.00076957547']; obere Grenze bei phi = ['-0.0015827584']; x = 0.039577341
+  Kontrolle E2':
+     P: i/1         Steigung  0.079072051, Z2 bei phi=0: nein, beta(x) = 0.0793202572, im Korridor: nein
+     P: j/1         Steigung -0.079072051, Z2 bei phi=0: nein, beta(x) = 0.0793202572, im Korridor: nein
+     P: k/1         Steigung    0.9968689, Z2 bei phi=0: nein, beta(x) = 0.5, im Korridor: nein
+     Seite e+ (j)   Steigung  -0.91779685, Z2 bei phi=0: nein, beta(x) = 0.472213672, im Korridor: nein
+     Seite e- (j)   Steigung     1.075941, Z2 bei phi=0: nein, beta(x) = 0.488162331, im Korridor: nein
+     Seite f+ (k)   Steigung          0.0, Z2 bei phi=0: nein, beta(x) =    -   , im Korridor: nein
+     Seite f- (k)   Steigung    0.1581441, Z2 bei phi=0: nein, beta(x) = 80.6333278, im Korridor: nein
+  Kontrolle E1:
+     P: i/1         Steigung  -0.45889843, Z2 bei phi=0: nein, beta(x) = 0.484162076, im Korridor: nein
+     P: j/1         Steigung   0.45889843, Z2 bei phi=0: nein, beta(x) = 0.484162076, im Korridor: nein
+     P: k/1         Steigung   0.53797048, Z2 bei phi=0: nein, beta(x) = 0.5, im Korridor: nein
+     Seite e+ (j)   Steigung   -0.9968689, Z2 bei phi=0: nein, beta(x) = 0.707636843, im Korridor: nein
+     Seite e- (j)   Steigung  0.079072051, Z2 bei phi=0: nein, beta(x) = 0.992334285, im Korridor: nein
+     Seite f+ (k)   Steigung          0.0, Z2 bei phi=0: nein, beta(x) =    -   , im Korridor: nein
+     Seite f- (k)   Steigung  -0.91779685, Z2 bei phi=0: nein, beta(x) = 0.405003951, im Korridor: nein
+
+====================================================================================================
+Urteil nach den vorab festen Kriterien
+====================================================================================================
+  K1 True;  K2 (mindestens eine zulaessige Auslese): True -> ['P: i/1', 'P: j/1', 'Seite f+ (k)']
+     P: i/1: beta = 0.5489587983, z = -2.584, im 2-sigma-Korridor: nein, |z| > 3: nein
+     P: j/1: beta = 0.5489587983, z = -2.584, im 2-sigma-Korridor: nein, |z| > 3: nein
+     Seite f+ (k): beta = 0.5375111115, z = -65.74, im 2-sigma-Korridor: nein, |z| > 3: ja
+  Gesamt: widerlegt

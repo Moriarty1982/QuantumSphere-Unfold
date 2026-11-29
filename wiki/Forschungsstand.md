@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1/OP3: Welche Lesart gilt bei u² ≠ 0? (29.11.2026, Test H282/k499)
+**Widerlegt** (Vorab 3ba0ede; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: H281 gab für die Zuordnung „Im = Verdrehung, Re = Spiegel“ zwei Zahlen, eine knapp außerhalb und eine innerhalb des Fensters der W-Masse. Welche gilt?
+- Hergeleitet (exakt): Es sind keine zwei Normierungen, sondern zwei Auslesen. H276 liest vom Lichtpunkt P aus, H277 von einer Seite aus. Für u = t i + m k gibt die erste m·T, die zweite (t − m)·T. Beim reinen Spiegel stimmen sie überein, bei u² = 0 unterscheiden sie sich um den Faktor 2.
+- Sieben feste Auslesen, Bedingungen vorab: Anschluss 1 (H275), bei φ = 0 Lesart gleich Tiefe, keine Wahl nach φ, Verhältnis zweier Amplituden. Drei sind zulässig.
+- Ergebnis mit dem gemessenen φ: von P aus β = tanh(p tan 2φ)/tan 2φ = 0,548959 (m_W = 80,3421 GeV, −2,58σ); von der Seite aus β = 0,537511 (Abweichung erster Ordnung in φ, −66σ). Keine zulässige Auslese liegt im 2σ-Korridor. Von P aus fehlen 0,6σ bis zur Grenze; ein Ausschluss bei 3σ ist das nicht.
+- Die Lesart im Fenster aus H281 (0,549220) verlangt Seiten, die sich um 2φ mitdrehen.
+- Folge: Die Struktur aus H281 bleibt stehen. Wer sie annimmt, muss die Lesart ½ ln 3 aufgeben oder die mitgedrehten Seiten begründen. Register bleibt beim Zählpostulat, φ bleibt Messzahl. OP1 und OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md)
 ### OP1/OP3: Sektortausch und Seitentausch der Wand (29.11.2026, Test H281/k498)
 **Trägt teilweise** (Vorab b816735; überwiegend nicht blind; Python und Wolfram stimmen überein).
 - Frage des Autors: Was ist, wenn man das Linke über das Rechte legt, also den Tausch der beiden Lepton-Sektoren (H225) und den Seitentausch der Wand (H277) als dieselbe Symmetrie liest?

@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 und H281 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278 und H280 bis H282 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -76,6 +76,17 @@ mirror plane), the sector exchange is multiplication by the mirror unit, and the
 "mirror and twist of equal strength"; the offset φ would then be the remainder with K = 2 cos 2φ, whose reading lies just inside or just outside
 the W-mass window depending on the normalisation (H281, reading posited).
 
+## Ergänzung H282 (29.11.2026, widerlegt)
+Ersetzt in der Ergänzung H281 den Halbsatz „je nach Normierung knapp innerhalb oder außerhalb des Fensters“.
+
+**Deutsch:** Legt man fest, wie die Zahl abgelesen wird, ohne auf φ zu schauen, so liegt diese Lesart mit dem gemessenen φ außerhalb des
+2σ-Fensters der W-Masse: vom Lichtpunkt aus bei β = 0,548959 (−2,6σ), von einer Seite aus bei 0,5375 (H282). Die Lesart im Fenster verlangt
+Seiten, die sich mit φ mitdrehen.
+
+**English:** Once the readout is fixed without reference to φ, this reading lies outside the 2σ window of the W mass for the measured φ:
+β = 0.548959 (−2.6σ) when read from the light point, 0.5375 when read from one side (H282). The reading inside the window requires sides that
+rotate with φ.
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -86,8 +97,11 @@ the W-mass window depending on the normalisation (H281, reading posited).
 - H280: hergeleitet gedrehter Spiegel = Verdrehung K/2, u² = 1 − K²/4; gesetzt K = 2.
 - H281: hergeleitet Sektortausch = Ad(k) (Sektoren als Seiten) bzw. L_j (Im = Verdrehung, Re = Spiegel), Familie mit Norm 0, K = 2 cos 2φ;
   gesetzt die Einbettung, die Lesart als Erzeuger und die Normierung.
+- H282: hergeleitet die Beziehung der Auslesen aus H276 (von P) und H277 (von der Seite) und die Lesarten von E2 je Auslese; gesetzt der
+  Anschluss 1 und die Zulässigkeitsbedingungen (keine Wahl nach φ, Amplitudenverhältnis).
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
   `../kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md`,
-  `../sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md`.
+  `../sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md`,
+  `../normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md`.
