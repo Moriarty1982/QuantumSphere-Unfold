@@ -73,6 +73,11 @@ Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt off
 **Test H269/k486, 29.11.2026 (widerlegt nach Vorab):** Mit dem Flavor-i als Erzeuger der Kopien-Drehung gilt die Flavor-Algebra nur bei δ = π/6 + nπ/3 (Baumwert).
 Das Vorzeichen folgt aus der Händigkeit des Kopien-Tripels; die naheliegende (H242) gibt den verworfenen Zweig. OP4 offen.
 
+**Test H272/k489, 29.11.2026 (trägt teilweise):** Weder die Asymmetrie von G noch √m ≥ 0 legen das Vorzeichenbit fest. Das Spektrum ist exakt gerade in s;
+G vertauscht mit einer Ebenen-Spiegelung, die die Händigkeit umkehrt. Die Feldgleichungen haben 16 Vorzeichen-Symmetrien, keine kehrt die Händigkeit um.
+Das Bit ist das Vorzeichen Â von ⟨Kern, geordnetes Produkt der drei Kopien-Anteile⟩ (exakt (X₀X₁)X₂ = −τκ(ψ), σ = Â); Daten: Â = +1, messbar als |U_e1|² > 2/3.
+Â = +1 ist nachträglich und nicht hergeleitet. OP4 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Ergebnis_H272_Bit_Spiegel.md)
+
 **Test H268/k485, 29.11.2026 (widerlegt nach Vorab):** Von 24 diskreten Vorzeichen-Kombinationen passen nur die mit s · sign(δ_e) = +1. Das Bit ist die relative
 Orientierung der geladenen Brannen-Phase gegen die Kopien-Ströme, physikalisch und mit den vorhandenen Bausteinen nicht wählbar. OP4 offen.
 

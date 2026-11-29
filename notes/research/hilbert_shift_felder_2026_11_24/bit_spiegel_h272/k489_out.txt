@@ -1,0 +1,68 @@
+==============================================================================================================
+H272 (k489)  Vorzeichenbit: Spektrum, Spin-1-Form, Spiegel der Feldgleichung, Kantenbetraege gegen Ortsphasen
+==============================================================================================================
+
+A1 (nicht blind, symbolisch): charakteristisches Polynom von C(rho, delta) + s (v.L), v beliebig mit v0+v1+v2 = 0
+  ungerader Teil in s: 0
+  s^2-Koeffizient: -(2*lambda + sqrt(2)*rho*cos(delta) - 2)*(v0**2 + v0*v1 + v1**2)
+  Kontrolle mit Umlauf-Anteil (v0+v1+v2 != 0), ungerader Teil: rho*s*(v0 + v1 + v2)*(-sqrt(2)*lambda + 2*rho*cos(delta) + sqrt(2))*sin(delta)
+
+A2 (nicht blind): Spin-1-Form in der Basis D = diag(1,-1,1)
+  P - kappa * (Delta o . L), kappa = 2 sqrt2/3: max Rest 3.5e-18
+  C - [1 + rho/sqrt2 (cos d (S+S^T) + sin d (1,1,1).L)]: max Rest 0.0e+00;  rho = 0.9993004, delta_e = 132.6377 Grad
+  Massenfit s = +1: rho = 0.9993003786, delta_e = 132.63772011 Grad;  Spektrum [0.04035  0.580217 2.379433]
+  Massenfit s = -1: rho = 0.9993003786, delta_e = 132.63772011 Grad;  Spektrum [0.04035  0.580217 2.379433]
+  Elektron-Vektor (exakt)        : Re(b^, e1perp) = -0.02794 -0.01688;  Im = -0.02696 +0.04464
+  Elektron-Vektor (1. Ordnung)   : Re(b^, e1perp) = -0.02815 -0.01700;  Im = -0.02712 +0.04489
+  Formel de = -Dg B + i gbar (B x n^): gbar = -1.14766, Dg = +0.71962, max Rest gegen 1. Ordnung 7.1e-17
+  reelle Kippung des Elektrons entlang -B = -kappa Delta o: (b^, e1perp)-Anteile von B: +0.03911 +0.02363
+
+A3 (nicht blind): |U_e1|^2 und Fenster fuer die vier Vorzeichenpaare (pi = id, ohne K)
+  s = +1, s_b = +1                       s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  |Ue1|^2 0.68078  passt True
+  s = +1, s_b = -1                       s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  -104.09  |Ue1|^2 0.68078  passt False
+  s = -1, s_b = +1                       s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   +71.96  |Ue1|^2 0.64902  passt False
+  s = -1, s_b = -1                       s12 0.33592 ( +5.05s)  s23 0.49377 ( +1.40s)  s13 0.02267 (  +0.34s)  dCP   -80.73  |Ue1|^2 0.64902  passt False
+  ohne Stoerung (s = 0)                  s12 0.32369 ( +3.14s)  s23 0.50000 ( +1.76s)  s13 0.01426 ( -14.67s)  dCP   +90.00  |Ue1|^2 0.66667  passt False
+  TM1-Wert |U_e1|^2 = 2/3 = 0.66667
+
+A4 (nicht blind): sektoruebergreifende Groessen
+  s = +1: ||[M_e, N]||^2 = 6.637280;  Im det[M_e, N] = +0.539570;  tr(M_e^2 N) = 8.373310
+  s = +0: ||[M_e, N]||^2 = 6.384012;  Im det[M_e, N] = +0.452747;  tr(M_e^2 N) = 8.383562
+  s = -1: ||[M_e, N]||^2 = 6.155547;  Im det[M_e, N] = +0.372947;  tr(M_e^2 N) = 8.399752
+
+B1 (blind): Spiegel der Feldgleichung auf den Sedenionen
+  Kontrolle Clifford bei theta = 0,37: max Rest 4.5e-17 (untereinander), 0.0e+00 (gegen L(e8))
+  Spiegelung nur Richtung 1 (alle theta)         Dimension 0
+  Spiegelung nur Richtung 2 (alle theta)         Dimension 0
+  Spiegelung nur Richtung 3 (alle theta)         Dimension 0
+  Spiegelung nur Richtung 4 (alle theta)         Dimension 0
+  Spiegelung nur Richtung 5 (alle theta)         Dimension 0
+  Spiegelung nur Richtung 6 (alle theta)         Dimension 0
+  Spiegelung nur Richtung 7 (alle theta)         Dimension 0
+  Spiegelung aller sieben Richtungen (alle theta) Dimension 1;  orthogonal: Rest 9.3e-16;  Theta G = +1 G Theta: Rest 1.3e-15;  Kern -> Kern: Rest 9.0e-16
+  Kontrolle: keine Spiegelung (Kommutant)        Dimension 1;  orthogonal: Rest 8.9e-16;  Theta G = +1 G Theta: Rest 2.8e-16;  Kern -> Kern: Rest 3.9e-18
+  nur Richtung 3, nur theta = 0 (ohne L(e_{8+i})) Dimension 1;  orthogonal: Rest 1.4e-15;  Theta G = -1 G Theta: Rest 1.0e+00;  Kern -> Kern: Rest 1.0e+00
+  Richtungen 1 und 2 (gerade, Drehung um pi)     Dimension 0
+  Zusatz (nicht blind): Ebenen-Spiegelung Pi_3 = -1 auf span{e3, e11}
+    [Pi_3, G]: 0.0e+00;  [Pi_3, L(e8)]: 0.0e+00;  [Pi_3, R(e8)]: 0.0e+00
+    Pi_3 L(e_i) Pi_3 = +-L(e_i) fuer alle i: False
+    e1 e2 = +e3;  Pi_3(e1) Pi_3(e2) = e1 e2, Pi_3(e3) = -e3: Tripel (e1, e2, e3) -> (e1, e2, -e3), tau -> -tau
+
+B2 (blind): C + P = Omega [1 + H(r, Phi)] Omega^+ ; nur Betraege (M) gegen nur Ortsphasen (Omega); s = +1, s_b = +1
+  Kantenbetraege r_k = [0.719967 0.720922 0.679639], ungestoert 0.706612;  relative Aenderung [ 0.018899  0.020252 -0.038172]
+  Kantenphasen (Grad) = [-131.666697 -131.599134 -134.768414], ungestoert -132.6377;  Fluss Phi = -398.03425, ungestoert -397.91316
+  Ortsphasen alpha (Grad) = [0.       2.090333 1.078948];  Rekonstruktion: max Rest 4.3e-16
+  Verhaeltnisse: Delta r_k / (kappa sin(d) Delta o_k) = [1.007803 1.008345 0.982878]
+  voll (Kontrolle)                       s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  |Ue1|^2 0.68078  passt True
+  Variante M (nur Betraege)              s12 0.30412 ( +0.08s)  s23 0.49398 ( +1.41s)  s13 0.02116 (  -2.36s)  dCP   +97.21  |Ue1|^2 0.68116  passt False
+  Variante Omega (nur Ortsphasen)        s12 0.32367 ( +3.14s)  s23 0.50074 ( +1.81s)  s13 0.01437 ( -14.49s)  dCP   +95.32  |Ue1|^2 0.66661  passt False
+  Spektren: voll [0.04035  0.580217 2.379433], M [0.04035  0.580217 2.379433], Omega [0.042738 0.578276 2.378986]
+  Bericht: dieselben Varianten fuer s = -1
+  s = -1: Variante M                     s12 0.34442 ( +6.38s)  s23 0.50494 ( +2.06s)  s13 0.00951 ( -23.16s)  dCP   +77.84  |Ue1|^2 0.64935  passt False
+  s = -1: Variante Omega                 s12 0.32368 ( +3.14s)  s23 0.49926 ( +1.72s)  s13 0.01436 ( -14.50s)  dCP   +84.87  |Ue1|^2 0.66661  passt False
+  gemischt: Betraege s=+1, Phasen s=-1   s12 0.30416 ( +0.09s)  s23 0.49347 ( +1.38s)  s13 0.02074 (  -3.10s)  dCP   +92.97  |Ue1|^2 0.68140  passt False
+  gemischt: Betraege s=-1, Phasen s=+1   s12 0.34446 ( +6.39s)  s23 0.50591 ( +2.11s)  s13 0.00909 ( -23.91s)  dCP   +84.26  |Ue1|^2 0.64958  passt False
+
+B2: trägt nicht (M im Fenster: False, Omega im Fenster: False)
+Urteil nach Vorab: kein Spiegel: trägt teilweise (Folgetest noetig)
+Ende k489.
