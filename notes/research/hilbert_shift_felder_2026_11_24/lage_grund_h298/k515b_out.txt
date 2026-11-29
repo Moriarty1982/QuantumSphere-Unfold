@@ -1,0 +1,24 @@
+k515b (H298): Gegenprobe Wolfram, exakt
+A1 acht Vorzeichenmuster s_i = (-1)^(c.i) sind Automorphismen von S: {True, True, True, True, True, True, True, True}
+A1 Muster auf (e1, e2, e4 | e3, e6, e5 | e7) fuer c = 1, 2, 4, 7: {{-1, 1, 1, -1, 1, -1, -1}, {1, -1, 1, -1, -1, 1, -1}, {1, 1, -1, 1, -1, -1, -1}, {-1, -1, -1, 1, 1, 1, -1}}
+A1 Gegenprobe: e1, e2, e3 alle -1 (sonst +1) ist kein Automorphismus: True
+A2 schiefes Tripel e1, (3e1+4e2)/5, (3e2+4e4)/5: Paar-Skalarprodukte {3/5, 0, 12/25}, phi_3 = 0, P (c = 7) n_k = -n_k: True
+B Grad 3, (N): Summe der Quadrate aller Kernanteile (54 Woerter) = 0
+B Grad 3, (G): Summe der Quadrate aller Kernanteile (54 Woerter) = 12
+B Grad 3, Zwischenlage chi: Summe der Quadrate aller Kernanteile (54 Woerter) = 12 Cos[chi]^2
+B Grad 3, schief, phi_3 = 0: Summe der Quadrate aller Kernanteile (54 Woerter) = 0
+B (G): Kern von (U0U1)U2 = {-Cos[3 d], Sin[3 d]};  von U0(U1U2) = {-Cos[3 d], -Sin[3 d]}
+C (N): F J = 0 (alle 16 Komponenten);  J F Norm^2 = 0
+C (G): F J = {-3 Cos[3 d], 0, 0, 0, 0, 0, 0, 0, -3 Sin[3 d], 0, 0, 0, 0, 0, 0, 0};  J F Norm^2 = 9
+C Zwischenlage chi: |F J|^2 = 9 Cos[chi]^2
+C (G), delta = 1/7: Spann von Kern, Feldern, Stroemen hat Rang 8; alle 64 Produkte liegen im Spann: True
+C (N): L(Y01) U2 hat Komponenten nur auf e7, e15: True; Werte {-Sin[d + Pi/6], -Cos[d + Pi/6]};  L(Y01) U0 - U1 = 0
+D (N) orthonormal: Rest^2 = Cos[6 d]^2, sigma lambda = 2 Sin[6 d]
+D n0 = e1, n1 im Winkel 85 Grad, n2 = e4: kleinster Rest = 0.165592 bei delta = 15.0000 Grad (mod 30)
+D n0 = e1, n1 im Winkel 75 Grad, n2 = e4: kleinster Rest = 0.464109 bei delta = 15.0000 Grad (mod 30)
+D n0 = e1, n1 im Winkel 60 Grad, n2 = e4: kleinster Rest = 0.770951 bei delta = 15.0000 Grad (mod 30)
+
+Hinweise zur Ausgabe: Lauf im Wolfram-Cloud-Kern am 29.11.2026 (ein Aufruf). Der Kern gab Brueche und Potenzen zweizeilig aus
+(3/5, 12/25, Cos[chi]^2, Cos[6 d]^2, Pi/6); sie sind hier einzeilig geschrieben, sonst unveraendert.
+Warnung des Kerns: Symbol::undefined2 (globale Namen T, U, W, F, J, Y, L, R, Gm "undefined"); betrifft nur lokale Namen, keine Rechenwarnung.
+Symbolische Nullreste: B (N) und B (schief) = 0; C (N) F J = 0 in allen 16 Komponenten; L(Y01) U0 - U1 = 0. Rueckgabewerte: alle uebrigen Zeilen.
