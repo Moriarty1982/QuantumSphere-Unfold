@@ -1,7 +1,7 @@
 % Section 9 (group D): open problems and testable statements.
 % Sources: Companion rounds v4.10.0-r05, r08, r18, r21, r28, r30, r31, r55, r56, r59, r60, r72--r81;
 % wiki/Vorhersagen-und-Tests.md, wiki/Offene-Probleme.md, wiki/Gesamtbild.md.
-% Version 1.3.0: the long table of single tests (1.2.0, Table 6) is folded into the dated table of Section 9.3;
+% The open single tests are folded into the dated table of Section 9.3 (changes by version: Appendix C, sections/C-changes.tex);
 % deciding data, refutation criteria and deadlines stay in the advance notes and in the Companion registers r75 and r80 (with addendum r81.8).
 \section{Open problems and testable statements}
 \label{sec:open}
@@ -20,15 +20,15 @@ duality rotation and the non-unitary frame map $J_B$ do not produce a frame-depe
 reads ``derive the counting postulate''; a solution would supply the number but none of the identifications (\rnd{r55}, r55.1;
 Section~\ref{sec:beta}). The rapidity $\tfrac12\ln3$ in the $m_W$ window rests on two settings and is post hoc (H271--H276; Section~\ref{sec:beta-rapidity}).
 
-\paragraph{OP2: the Dirac operator on the antisymmetric sector.} \Open\ Existence and self-adjointness of $D_-$ were first derived from an
-earlier manuscript of the author, which has not been a source of proof since v4.8.0-r04. An exploration of 29 November 2026 (H270,
-\rnd{r79}; not blind, carries partly) builds the operator natively: with $J=-L(e_8)R(e_8)$ the compensator projects onto the kernel
+\paragraph{OP2: the Dirac operator on the antisymmetric sector.} \Open\ Existence and self-adjointness of $D_-$ originally rested on an
+earlier manuscript of the author, which has not been a source of proof since v4.8.0-r04. The operator can be built natively (H270,
+\rnd{r79}; exploration, not blind, carries partly): with $J=-L(e_8)R(e_8)$ the compensator projects onto the kernel
 $\operatorname{span}\{1,e_8\}$ of the field equation of the three octonion copies, and $J=-1$ on the 14 copy directions. The Dirac Hamiltonian
 $L_0$ of that field equation is self-adjoint, but it does not commute with $J$ (an odd part $7/32$), so the old route ``restrict $L_0$ to the
 antisymmetric sector'' does not exist natively. The compression $D_-=AL_0A$, $A=\tfrac12(1-J)$, is self-adjoint and satisfies exactly
 $D_-^2=|k|^2-K$ with a correction $K=AL_0CL_0A$ of rank two \Established\ (for this definition, which is set). The native spectral offset is
 the spinor holonomy $\tfrac12$, not $\bsym$; the identification ``spectral offset $=\bsym$'' stays one of the set translations.
-In \rnd{r81} (H274, exploration, exact) $J=-G^2-\tfrac54$ is the only non-trivial involution built from the generator $G$ of the copy equation
+Moreover (H274, \rnd{r81}; exploration, exact) $J=-G^2-\tfrac54$ is the only non-trivial involution built from the generator $G$ of the copy equation
 alone; the full equation has only the modes $\pm|k|$, so the modes $\pm k_8$ of the compression are unphysical, and every definition tried gives
 offset $\tfrac12$. That OP2 asks for such an involution is not derived. The gap $\bsym-\tfrac12$ cannot come from the
 choice of $J$ or of $D_-$; it is the remainder of OP1.
@@ -44,10 +44,11 @@ measured input (\rnd{r73}, \rnd{r74}); the sign of the branch follows from two v
 \paragraph{OP4: the origin of the mixing angles.} \Open\ The translations of the number are $|U_{e2}|^2=\bsym^2$ (H9) and the mask
 parameter $\varepsilon=\eta$ (H46); the own remainder is the $\mathbb Z_2$ of the neutrinos (TM2), $\delta_{\mathrm{CP}}$, the CKM matrix and
 the gauge charges (\rnd{r55}). One relative sign follows once the same side of the multiplication carries the family in both sectors
-(\rnd{r65}); under setting S1 it becomes $\sin\delta_{\mathrm{PMNS}}<0$ (\rnd{r59}). Version 1.2.0 listed a $\theta_{12}$--CP correlation
-from H208; it is withdrawn as an error (H246, \rnd{r77}), and the solar angle has since been placed on the circle of the three copies with
-a strength set by the copy fraction $\tfrac23$; its sign bit is spectrally blind and is carried since \rnd{r81} as setting S$\hat A$, read
-off the data (H272; Section~\ref{sec:B-theta12}).
+(\rnd{r65}); under setting S1 it becomes $\sin\delta_{\mathrm{PMNS}}<0$ (\rnd{r59}). The solar angle is placed on the circle of the three copies, with a
+position from the dictionary copy $\leftrightarrow$ edge and a strength set by the copy fraction $\tfrac23$, which makes $\theta_{13}$ a
+prediction (\rnd{r77}, \rnd{r78}); its sign bit is spectrally blind and is carried as setting S$\hat A$, read off the data (H272, \rnd{r81}).
+$\theta_{12}$ and $\delta_{\mathrm{CP}}$ are not structurally correlated (H246; Section~\ref{sec:B-theta12}; change from 1.2.0:
+Appendix~\ref{sec:changes-130}).
 
 \paragraph{OP5: the cosmological constant and the vacuum balance.} \Open\ OP5 has three parts (\rnd{r05}, r05.3): the core closure of the
 source--return route, locally closed under the guards and not claimed globally; the readout $\Omega_M=\bsym^2$ (H96, open); and the frozen
@@ -69,8 +70,8 @@ C6/T2, no global photon-clock theorem (wording of \rnd{r72}) and no global all-r
 \label{sec:open-tests}
 
 Each prediction of the Companion is fixed in a pre-registration note (hypothesis, data, decision criterion) committed before the decisive
-data exist; a value counts as tested only with a measurement after the stated cutoff. Version 1.2.0 printed the open tests one by one; they
-are now folded into Table~\ref{tab:open-predictions}, which gives value, source and inputs. Deciding data, refutation criteria and deadlines
+data exist; a value counts as tested only with a measurement after the stated cutoff. The open tests are collected in
+Table~\ref{tab:open-predictions}, which gives value, source and inputs. Deciding data, refutation criteria and deadlines
 are those of the advance notes, collected in the registers \rnd{r75} and \rnd{r80} (with \rnd{r81}.8). The older single tests that stay open are H2 (ordering
 and $\sum m_\nu$, \rnd{r18}), H9 ($\sin^2\theta_{12}=0.3086$, JUNO), H15 ($m_W$, first world average after 21.10.2026), H42 and H46
 ($\theta_{23}$, \rnd{r08}), H96 ($\Omega_m$, DESI DR3 or Euclid), H100 (three values of $R$ for the next NuFIT version, \rnd{r12}), H102
@@ -113,7 +114,7 @@ $m_1$, $m_2$, $m_3$ & $0.379$, $8.81$, $50.11$\,meV & H227 & as for $\sum m_\nu$
 $m_\beta$; $m_{\beta\beta}$ & $8.87$\,meV; $1.3$ to $4.0$\,meV (Majorana phases free) & H227 & as for $\sum m_\nu$; mixing data measured\\
 $R=\Delta m^2_{21}/\Delta m^2_{31}$ & A $0.030839$ (not blind); B $0.030087$; C $0.030375$ & H99, H100 & A derived from $\varphi_\ell$ with H99 and form set; B, C other readings\\
 $\sin^2\theta_{12}$ & copy model $0.30405$; minimal $0.3195$ ($K_2$ alone; $0.3198$ with strength $\tan\varphi_\ell$); $0.3086$ (H9); $0.3019$ (H176) & H261, H263; H246; H9; H176 & copy model: Z01 and dictionary, ``copy $=$ generation'', share $\tfrac23$ set, sign bit set (S$\hat A$, read off the data), not blind; minimal: tree and $K_2$ set; H9: $\bsym^2$ (postulate), post hoc; H176 fitted direction\\
-$\sin^2\theta_{13}$ & copy model $0.02180$, now a prediction; $0.0223$ (H176); $0.0216$ (H207) & H261; H176; H207 & as above; the share $\tfrac23$ replaces the rule under which $\theta_{13}$ was an input; H207 partly not blind\\
+$\sin^2\theta_{13}$ & copy model $0.02180$ (a prediction); $0.0223$ (H176); $0.0216$ (H207) & H261; H176; H207 & as above; $\theta_{13}$ an output of the share $\tfrac23$, not an input; H207 partly not blind\\
 $\sin^2\theta_{23}$ & copy model $0.49449$; $0.4954$ (H176); $0.4945$ (H207); $\le0.54$ (H42); $[0.49,0.50]$ (H46) & H261; H176, H207; H42, H46 & set readouts; $\bsym$ from the postulate (H46)\\
 $\delta_{\rm CP}$ & copy model $|\delta|=101.5^\circ$, sign not fixed (with H125 about $258.5^\circ$); H176 $|\sin\delta|\approx0.977$, with H125 about $282^\circ$; $\sin\delta<0$ (H125) & H261, H268; H176; H125 & the sign of $\delta$ follows only from setting S1 and the same-side setting (H125)\\
 $\Omega_m$ (flat $\Lambda$CDM) & $\bsym^2=0.30185$ & H96 & $\bsym$ from the postulate; $\Omega_M=\bsym^2$ set\\
@@ -128,19 +129,10 @@ and the copy-model value of $\theta_{12}$ are two points of one family, $a=0$ an
 \label{tab:open-predictions}
 \end{table}
 
-\paragraph{Changes against version 1.2.0.} The previous version of this article, 1.2.0 of 28~November 2026
-(\href{https://doi.org/10.5281/zenodo.24632621}{10.5281/zenodo.24632621}; Companion v5.6.0, register \rnd{r75}), stays visible under its DOI
-with its table as printed, and for measurements published before this version it remains the test. No row changes after a new measurement.
-(i) \emph{Withdrawn, error:} the $\theta_{12}$--CP correlation ``$\sin^2\theta_{12}\gtrsim0.315$ with $|\sin\delta|\approx1$, or near $0.304$ with
-$|\sin\delta|\approx0.65$'' of H208 holds only for single directions and pairs of corrections; with three directions the central value is reached
-at nearly maximal CP and unchanged masses, so it is no structural prediction (H246, \rnd{r77}). \emph{Changed, error:} the structural reading
-``$0.318$ to $0.3195$'' becomes the minimal value $0.3195$ with $K_2$ alone. (ii) \emph{New, model progress:} the copy-model values of
-$\theta_{12}$, $\theta_{13}$, $\theta_{23}$ and $|\delta|$ (\rnd{r77}, \rnd{r78}); the refutation criterion ($>3\sigma$) is fixed in \rnd{r80}.
-(iii) \emph{Reclassified, model progress:} the sign of the branch choice is no longer a setting of its own but a consequence of $\sqrt m\ge0$ and
-$\hat N$ real (\rnd{r76}); no number moves. (iv) \emph{Reclassified, model progress} (\rnd{r81}.8): the sign bit, in \rnd{r80} ``open; chosen by today's data'', is now setting
-S$\hat A$ (H272 identifies it as the sign of the copy product against the kernel; author decision of 29~November 2026); set and post hoc, no value
-moves. The $m_W$ row stays with the counting postulate; $\beta=\tfrac12\ln3$, $m_W=80.3572$\,GeV, is recorded only as an alternative reading, not
-registered, since H271, H275 and H276 carry only partly. All other values of 1.2.0 are unchanged.
+\paragraph{Earlier register.} The previous version of this article, 1.2.0 of 28~November 2026
+(\href{https://doi.org/10.5281/zenodo.24632621}{10.5281/zenodo.24632621}; Companion v5.6.0, register \rnd{r75}), stays visible under its DOI;
+its table is reproduced as printed in Appendix~\ref{sec:changes-register120}, and for measurements published before this version it remains the
+test. The changes against it, each with its reason, are listed in Appendix~\ref{sec:changes-130}. No row changes after a new measurement.
 
 \paragraph{Version rule.} By a standing rule of the author (28 November 2026; \rnd{r75}.1) every public version records its predictions with
 date and DOI. The numbers are not readjusted after a new measurement; a correction appears only in a later version with its reason (progress

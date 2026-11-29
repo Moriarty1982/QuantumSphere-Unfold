@@ -82,6 +82,16 @@ Register“: die Zeile Vorzeichenbit ist Setzung SÂ (Â = +1; Modellfortschritt
 Zählpostulat, β = ½ ln 3 (80,3572 GeV) nur Alternativlesart, nicht registriert. Neuer Literatureintrag `layerr81`. Build: 74 Seiten, 0 overfull,
 0 undefinierte Verweise.
 
+Umbau 29.11.2026 (Fassung 0.6.0, Regel des Autors vom 29.11.2026 „Artikel zeigen den aktuellen Stand“): Der Haupttext zeigt den aktuellen Stand.
+Die bisherigen Abschnitte 5.11 (θ₁₂-Störung) und 5.13 (Nachtrag r81) sind eingearbeitet: H245 (Zweigvorzeichen als Folge), H273 und H279 in
+5.9 „Die Leptonphase: ein Winkel, ein Zweig, eine gemessene Zahl“; H246–H269 und die Setzung SÂ (H272) in 5.10 „Die Neutrinomischung: Lage,
+Stärke und Vorzeichen der θ₁₂-Störung“; die Rapiditäts-Lesart (H271, H275–H278, H280) als Absatz in 5.4; H270 und H274 als OP2-Absatz in
+5.12 „Was nach dieser Fassung offen bleibt“; die Nachrechnung k358 in 5.5. Abschnitt 5.11 „Vorhersagen dieser Fassung (Stand 29. November 2026)“
+enthält nur die aktuellen Zeilen (Register r80 mit Nachtrag r81.8), je mit Art hergeleitet / gesetzt / gemessene Eingabe / nachträglich. Neuer
+Anhang D „Änderungen je Version“: D.1 neu und korrigiert gegenüber 0.5.0 mit Begründung (H208 → H246 Fehler; Zweigvorzeichen und Vorzeichenbit
+Modellfortschritt), D.2 das Register der Fassung 0.5.0 unverändert, D.3 kurze Angaben zu 0.1.0–0.5.0 mit DOIs. Build: 75 Seiten, 0 Overfull,
+0 undefinierte Verweise.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.

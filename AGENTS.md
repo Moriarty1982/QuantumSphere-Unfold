@@ -137,6 +137,10 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   Physik-Ausgabe „Graded carriers and physical readouts“). Ab v5.7.0 wird die Physik-Ausgabe nicht mehr mitgebaut; das englische Physik-Paper ist dann
   allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener Record). Umgestellt am 29.11.2026: Regel in `qam/tools/v5_document_set.py` (Physik-Ausgabe nur bis Version 5.6.0 laut
   `qam/editions/v5_release.json`; Prüfbau-Override `--physics-edition include|omit`), Quellen der Physik-Ausgabe bleiben für v5.0.0–v5.6.0.
+- **Artikel zeigen den aktuellen Stand** (Dauerauftrag des Autors vom 29.11.2026, ab Preprint 0.6.0 und „One Object, Three Frames“ 1.3.0): Der Haupttext der
+  Artikel gibt immer den aktuellen Stand wieder; neue Befunde werden in die passenden Kapitel eingearbeitet, nicht als Nachtrag angehängt. Zurückgezogene oder
+  korrigierte Aussagen stehen nicht mehr mitten im Text. Hinten steht ein Anhang „Änderungen je Version“ (neu; korrigiert mit Begründung; frühere
+  Vorhersage-Register und Verweis auf die frühere DOI). Der Companion bleibt append-only.
 - **Vorhersagen je Version** (Dauerauftrag des Autors vom 28.11.2026): Jede öffentliche Version (Companion, Physik-Paper, deutscher Preprint)
   enthält einen datierten Abschnitt mit dem Modellstand und seinen Vorhersagen (Datum, DOI; ältere Versionen bleiben sichtbar). Für jede Vorhersage
   offen kennzeichnen, was hergeleitet, was gesetzt (Postulat, Setzung), was gemessene Eingabe und was nachträglich gefunden ist. Korrekturen nur in
