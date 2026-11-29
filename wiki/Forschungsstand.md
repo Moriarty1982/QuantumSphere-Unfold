@@ -9,6 +9,7 @@
 - Das Vorzeichenbit ist das globale Vorzeichen des Wörterbuchs (Orientierung Kopie → Strom). Die N̂-Vorzeichen (+, −, +) scheitern, weil N̂-Einträge keine
   Stromrichtungen sind (deshalb „trägt teilweise“).
 - Für die Feldgleichung (Fable) offen: warum Kopie k zur Kante gegenüber Ort k gehört (G₂-Kopien, H237) und die Orientierung L(e₈)/R(e₈). OP4 bleibt offen.
+
 ### θ₁₂-Störung: Vorzeichen und Zuordnung, Bilanz (29.11.2026, Erkundung H262/k479)
 **Erkundung, nicht blind** (Vorab ef467b6; Python und Wolfram stimmen).
 - Die Kernphase des Ladungssektors hängt exakt (alle Ordnungen) nur über sin 3a von der Richtung der Störung ab; sin 3a ist spiegelsymmetrisch um −30°.

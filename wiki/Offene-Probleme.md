@@ -70,6 +70,10 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Test H263/k480, 29.11.2026 (trägt teilweise):** Das Wörterbuch „Kopie k ↔ Kante gegenüber Ort k“ (aus N̂ und der Knotenkopie) wählt die Zuordnung Z01
+eindeutig (nur gleichförmige Vorzeichen sind umlauffrei). Offen bleiben das globale Vorzeichen (Orientierung) und die Herkunft des Wörterbuchs aus der
+Feldgleichung (für Fable). OP4 offen.
+
 **Erkundung H262/k479 und Bilanz H254–H262, 29.11.2026:** Die Kernphase wählt die Zuordnung Z01/Z11 nicht (exakt spiegelsymmetrisch um −30°), das
 Vorzeichen nur über die gesetzte Orientierung. Offen bleiben ein Vorzeichenbit und die Zuordnung (Vorhersageband ±x/2 im Fenster); beide gehören zur
 Feldgleichung (Kopie↔Kante-Verbindung, Orientierung). OP4 offen.
