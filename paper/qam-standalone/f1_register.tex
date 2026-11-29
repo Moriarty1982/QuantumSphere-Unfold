@@ -1,0 +1,176 @@
+\section{Fascicle 1: Frozen predictions, research recipes and a secure boot}\label{sec:f1}
+
+\noindent\emph{Assumes from Part~I: entries and status (Section~\ref{sec:model}), requests, the three outcomes and receipts
+(Section~\ref{sec:requests}). The examples come from the research project~\cite{repo}; their physics is quoted, not derived.}
+
+\medskip
+Part~I protects a record against silent transitions \emph{inside} a chain of reasoning. Two further transitions happen at its edges. At
+the far end, a model makes predictions, a measurement arrives, and the predictions are quietly adjusted, so that what was a test becomes
+a fit. At the near end, a chain rests on something that was simply set (a postulate, a convention, a fitted choice) and the setting is
+forgotten. This fascicle describes three layers built for these two edges: research recipes that report the set premises they use, a
+prediction register that is frozen by hash, and a secure boot that refuses to start when a chain rests on a set premise that no one has
+listed.
+
+\subsection{Research recipes}\label{sec:f1-recipes}
+
+A \emph{recipe} is an allowlisted calculation that the executor runs for a \texttt{READOUT} request. The gram-boost recipe of
+Section~\ref{sec:requests} is built into the executor. Research recipes are separate modules in \texttt{qam/recipes/}. Each module
+registers one or more recipe names and implements a single contract: given the arguments of a request, it returns
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item a \emph{result} (exact numbers, tables, verdicts),
+\item a list of \emph{obligations}, which is empty if the calculation could be carried out under the stated conditions, and
+\item the list of \emph{set premises} it relied on, each named in words.
+\end{itemize}
+An inadmissible argument raises an error. The executor maps the three cases onto the outcomes of Part~I: an error gives \reject, a
+non-empty obligation list gives \guard, and otherwise the result is stored under \cont. The receipt stores the SHA-512 hash of the recipe
+module and of the adapter that called it, so that a later change of either is visible in every new receipt. The contract states
+explicitly that passing a recipe closes none of the project's open problems.
+
+Eight research recipes exist (Table~\ref{tab:recipes}). They are covered by 74 tests, and three of the four recipe modules have an independent cross-check
+in Wolfram Language whose output is stored next to it.
+
+\begin{table}[ht]\centering\small
+\caption{The research recipes in \texttt{qam/recipes/} (29 November 2026).}\label{tab:recipes}
+\begin{tabular}{@{}p{0.33\textwidth}p{0.6\textwidth}@{}}
+\toprule
+Recipe & What it computes\\
+\midrule
+\texttt{register.compare-measurement} & compares a measurement with a frozen register entry (Section~\ref{sec:f1-register})\\
+\texttt{z3.copy-rule} & enumerates the $27$ assignments of three phase labels and returns the $9$ that close modulo $3$\\
+\texttt{z3.product-rule} & checks a modulo-3 product law on all $49$ pairs of basis elements\\
+\texttt{z6.branch-reflection} & reduces a phase to a fundamental domain, forms its mirror and states which of the two branches is admissible\\
+\texttt{hs.tower-break} & finds where a Clifford condition first fails in a tower of doubled algebras\\
+\texttt{hs.radon-hurwitz} & tabulates the Radon--Hurwitz numbers (cited theorem, not proved)\\
+\texttt{hs.sedenion-map} & maps the basis subalgebras of a 16-dimensional algebra (15 of dimension eight: 8 octonion, 7 quasi-octonion)\\
+\texttt{lep.h227-masses} & evaluates a mass formula from three inputs and reproduces a frozen register row\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The obligation list is where the recipes earn their place. The tower recipe, asked at level~4 for a physical reading that needs the
+Clifford condition on the whole algebra, does not return a number:
+\begin{lstlisting}
+{ "instruction": "READOUT",
+  "arguments": { "recipe": "hs.tower-break", "level": 4, "require_wave_root": true } }
+-> guard. Obligation: the Clifford condition fails on the whole algebra
+   (42 of 120 pairs violated); a wave-capable reading needs fewer directions
+   or a field value outside the level; neither is supplied by this request.
+\end{lstlisting}
+Without \texttt{require\_wave\_root} the same request ends in \cont\ and reports the failing pairs as a mathematical fact. The difference
+between the two runs is exactly the difference between a computation and an interpretation of it, and the receipt keeps them apart.
+
+\subsection{A frozen prediction register}\label{sec:f1-register}
+
+A model that makes predictions should be tested on what it said before a measurement, not on what it says after. This is the idea of
+preregistration~\cite{prereg}, and the register makes it mechanical. A \emph{register version} is a JSON file of entries. Each entry
+names the predicted quantity, its value or interval, the date on which it was fixed, the criterion under which it counts as refuted,
+the data that would decide it, and, separately, which of its inputs are derived, which are set, which are measured and which were found
+after the fact. Every entry is hashed (SHA-256) together with the register's version, DOI and round and the
+model state it depends on, and the register hash covers the header fields together with the table that maps each entry name to its
+entry hash. Unlike a record (Section~\ref{sec:model}), a register is a set of entries, not a sequence: the order of the entries does
+not enter its hash.
+
+The register hashes are \emph{frozen} in the source of the recipe: a fixed table maps each register version to its hash (version~5.7.0 was frozen when it was reserved, before its publication). A register
+file whose hash does not match is refused, and so is a request that names an entry by a hash that does not match. Two versions exist.
+Version~5.6.0 has 23 entries; version~5.7.0 has 27, of which 22 are unchanged, 5 are new and one earlier entry is listed as withdrawn
+with the reason \emph{error}. The old file is never edited. Corrections are kept in a separate, append-only file, each with its reason
+(an error or progress of the model) and the version from which it applies; a correction never changes what an earlier version said, it
+only explains why the next version says something else. Each register is also exported as a QAM record in which every prediction is a
+derivation with status \st{conditional}, and the Lean checker of Appendix~\ref{app:lean} runs on these records in continuous
+integration.
+
+A comparison with a measurement is a request to \texttt{register.compare-measurement}. We ran it with an illustrative (not real)
+measurement of a mass that the register predicts as $80.3615\pm0.0018$ in its units, and then changed one thing at a time:
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.1\textwidth}p{0.46\textwidth}@{}}
+\toprule
+Request & Outcome & Receipt states\\
+\midrule
+measurement $80.3640\pm0.0050$, dated after fixing & \cont & $z=0.47$, verdict \emph{compatible}; counts as a test\\
+the same, dated before the fixing date & \guard & obligation: not after the fixing date, does not count as a test\\
+entry named by a wrong hash & \reject & error: hash does not match the frozen entry\\
+\bottomrule
+\end{tabular}
+\end{center}
+The successful receipt also lists the inputs of the entry by kind, including one relation that is marked as found after the fact, and a
+blindness check of the entry against data known when it was fixed. The possible verdicts are \emph{refuted}, \emph{partly refuted},
+\emph{tension}, \emph{compatible} and \emph{undecided}. A measurement that predates the fixing date, comes after a stated deadline,
+does not meet the stated data requirement, or concerns an entry without a numerical criterion yields \guard, not a verdict. Correlated
+rows are not combined; each comparison is a single test.
+
+\subsection{Set premises and the secure boot}\label{sec:f1-boot}
+
+A recipe names the premises it sets. A register entry names its set inputs. Neither guarantees that the same setting is called by the
+same name everywhere, or that a new setting does not slip in unnoticed. The \emph{secure boot} closes this gap. The name is borrowed
+from firmware, where a machine starts only from signed components~\cite{uefi}; here the research chains start only from listed premises.
+
+A \emph{kernel} is a JSON list of everything that is \emph{set} in the project: postulates, settings, identifications, readings, fitted
+choices, placeholders, conventions and cited theorems, plus the measured inputs. It lists what is set, not what is true. Each entry has
+a class, a statement, a source, and patterns by which it is recognised in the text of register entries and recipe outputs. Two fields
+make the kernel compatible with the append-only rule: \texttt{only\_for} keeps an entry that has been overtaken (for instance, a sign that
+was first set and later derived) valid only for the frozen register that still lists it as set, and \texttt{post\_hoc} marks a setting
+that was read off the data and may not be counted as a test. Each kernel version is sealed by its SHA-256 hash, and the seals are fixed
+in the source; a changed kernel needs a new version.
+
+The boot runs five stages in order: the seal of the kernel; the registers (frozen hash, QAM hash, and every set input of every entry must
+match a kernel entry); the recipes (every recipe has a probe request, the probe must end in \cont, and every set premise it reports must
+match a kernel entry); the stored postulates; and, from kernel version~3, the assumptions of every catalogued figure
+(Fascicle~4). A single unmatched setting rejects the boot. Five kernels exist, all from 28 and 29 November 2026; each later one
+supersedes but does not change the earlier ones:
+\begin{center}\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Kernel & set entries & new in this version & statements checked\\
+\midrule
+v1 & 38 & first kernel, plus 12 measured inputs & 33\\
+v2 & 45 & seven settings named in a review of one research strand & 33\\
+v3 & 52 & stage 5: figures & 40\\
+v4 & 63 & boots both registers, 5.6.0 and 5.7.0 (see below) & 67\\
+v5 & 63 & one open sign replaced by a named, post-hoc setting & 67\\
+\bottomrule
+\end{tabular}
+\end{center}
+Today kernels v1, v2, v3 and v5 boot with zero rejections. Kernel~v4 booted cleanly when it was sealed, but it now rejects four
+entries of register~5.7.0, and this is the rule at work. A sign that the project could not derive had been listed in v4 as an open
+setting. The author then decided to carry it as a named setting instead, and the register entries that depend on it were written with
+that name. Kernel~v4 does not know the name, so its boot reports each of those four entries as resting on an unlisted setting. Kernel~v5
+replaces the open entry by the named one (still marked \texttt{post\_hoc}, because the chosen sign was read off a measured angle, and
+described as a placeholder until a field equation fixes the sign), its seal is new, and it boots without rejections. A later derivation
+of the sign would again need a new kernel version, and the frozen registers would keep naming the setting under which they were made.
+
+What the boot does not do is equally precise. It recognises premises by patterns, not by understanding; a setting described in words that
+match no pattern is reported as unmatched, but a setting hidden in a formula without words is not found. A successful boot is
+bookkeeping. It says that every chain rests only on listed premises; it does not say that the premises are right.
+
+\subsection{Frames and postulates as stored objects}\label{sec:f1-frames}
+
+In Part~I frames are names. The project's document store (Fascicle~3) goes one step further for its own four frames. Each frame has a
+profile object, and the maps between them are three typed objects, each with a machine-readable rule line: a quarter turn
+$z\mapsto iz$ (linear, its square is $-1$, so it is not an involution), a time reversal $z\mapsto\bar z$ (antilinear, an involution), and
+an exchange $z\mapsto i\bar z$ (antilinear, an involution). A receipt recomputes linearity, antilinearity, the involution property and the
+composition of the exchange from the two others \emph{from the stored rule lines}. If the rule of one map is swapped for another, the
+receipt ends as failed; a test does exactly this. The check concerns one complex coordinate only.
+
+Two postulates of the project are stored as \st{conditional} objects with open guards: the equal standing of the frames, linked to the
+exchange map, and a counting rule from which a constant $\beta_{\mathrm{sym}}=0.5494056410$ follows. A receipt solves the counting
+equation to sixty digits and compares the result with the stored seed; it computes the consequence of the postulate, it does not derive
+the postulate. Nine research notes that use the constant carry declared edges to the seed or to the postulate, so the
+impact query of the document store, the counterpart of the query of Section~\ref{sec:graph}, lists everything that would be affected if the postulate were dropped. The edge list is a selection by wording,
+not a complete dependency analysis, and edges between different frames are flagged as needing a declared bridge until one is assigned.
+
+\exsection
+\begin{exercises}
+\item \rate{10}\label{ex:f1-outcomes} Which outcome does a register comparison receive when the measurement is dated before the fixing
+date, and why is that not a verdict?
+\item \rate{15} Why is a correction to a register kept in a separate file instead of in the register itself?
+\item \rate{P15}\label{ex:f1-verify} Verify that the register files, their frozen hashes and their QAM records agree.
+\item \rate{P20}\label{ex:f1-boot} Run the secure boot with the current kernel. How many statements are checked and how many rejected?
+\item \rate{20} A recipe starts to use a new setting and reports it as a set premise. What happens at the next boot, and what must be done
+before the boot passes again?
+\item \rate{25} The boot recognises premises by patterns. Construct a register entry that rests on an unlisted setting and still passes,
+and explain which part of the system would have to change to catch it.
+\item \rate{P20}\label{ex:f1-z3} Run the example request of \texttt{z3.copy-rule}. How many assignments close?
+\item \rate{M30} Show that the register hash detects the removal of an entry, the insertion of an entry and any change inside an entry,
+but not the exchange of two entries, and state the assumption about the hash function that this needs. Why is the last point harmless
+for a register but would not be for a record?
+\end{exercises}

@@ -118,6 +118,17 @@ model's. Its behaviour is supported by tests of the tape instruction, of batches
 instruction, the hardware comparison of Section~\ref{sec:tape} checks the adapter's results against other implementations,
 which supports the results of that instruction but not the guard semantics as such.
 
+\subsection{The instruction set of the running executor}
+
+The running executor accepts five instructions. \texttt{EXPORT} writes the framework view of the context (its declared concepts); \texttt{SCRUB} checks a view
+(the framework view or the tensor-role view) for references the context does not support; \texttt{READOUT} runs an allowlisted recipe,
+as in the example; \texttt{SEARCH\_ROUTE} runs a bounded search over declared operations and reports the routes found, the routes
+excluded and their open guards; and \texttt{RUN\_TAPE} executes the tape machine of Section~\ref{sec:tape}. Any other instruction or view
+is rejected (\reject) with the message that it is unsupported; nothing is executed implicitly. Recipes are not hard-wired into the executor. Since November 2026 a research recipe is a module that registers
+itself under a name and returns a result, a list of obligations and the list of set premises it used; the executor turns a non-empty
+obligation list into \guard\ and an inadmissible argument into \reject, and stores the hash of the recipe module in the receipt.
+Fascicle~1 (Section~\ref{sec:f1}) describes the recipes that exist and how their set premises are checked.
+
 \subsection{Batches}
 
 For the finite permutation search used in one of the project's recipes, up to 64 requests can be run as a batch on one to four worker
@@ -126,3 +137,11 @@ graph is checked for cycles before the start. If a predecessor ends with \guard\
 not executed but listed as \emph{blocked}, with the predecessor that blocked them. A batch produces a hashed report in input order,
 stored in the same database transaction as the individual receipts. Reports can be rerun, compared with earlier reports and audited for
 consistent links without being rerun.
+
+\exsection
+\begin{exercises}
+\item \rate{10} Which of the three outcomes does a request receive whose premise is not in the database?
+\item \rate{15} Why does a successful receipt carry \texttt{"closure\_proved": false}?
+\item \rate{M20} Prove that a sequence of requests that all end in \guard\ leaves the store content unchanged.
+\item \rate{P20}\label{ex:replay} Run the example request, then replay its receipt. Which two things does the replay report separately?
+\end{exercises}

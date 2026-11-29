@@ -34,6 +34,13 @@
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\tr}{\operatorname{tr}}
 
+% Exercises in the manner of Knuth: rating in brackets ([10] easy ... [40] research; M = mathematical, P = needs the repository).
+\newlist{exercises}{enumerate}{1}
+\setlist[exercises]{label=\textbf{\thesection.\arabic*.},ref=\thesection.\arabic*,leftmargin=3.2em,itemsep=2pt}
+\newcommand{\exsection}{\subsection*{Exercises}\addcontentsline{toc}{subsection}{Exercises}}
+\newcommand{\rate}[1]{\textup{[#1]}\ }
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{\ref{#1}.}\ }
+
 \title{What a Conclusion Rests On:\\[2pt]
 \large Checked Bookkeeping of Status, Inputs and Frames in Long Research Records}
 \author{Marc Brendecke\\ \small Independent researcher, Bochum}
@@ -49,17 +56,23 @@ When a research project is carried out over months with the help of language mod
 can check the dependencies inside it. The costly mistakes are then rarely wrong calculations. They are silent transitions: a result
 that holds only under a condition is later cited as proved, a value that was put in by hand is later presented as derived, or two
 quantities from different frames of reference are compared as if they were the same kind of thing. This article presents QAM, a small
-typed bookkeeping language for such records, together with the tools that check it. Every statement in a QAM record carries a frame,
-a status on a five-step scale from \st{open} to \st{proved}, the inputs it rests on and the exact versions of its premises. Four rules
-guarantee, as the article proves, that no conclusion is stronger than what it rests on and that no input disappears along
-a chain of reasoning; that frames change only through declared maps is enforced on every line and proved for a tree model of
-derivations. Calculations are submitted as requests to an executor that
-answers with one of three outcomes (\cont, \guard\ or \reject) and stores a hashed receipt; a premise graph in SQLite answers what
-a result rests on and what depends on a given premise. A single worked example from elementary electrodynamics, a field
-configuration observed before and after a Lorentz boost, runs through the whole article. QAM secures the form of a record. It does
-not make its content true, and it replaces neither a proof assistant nor an experiment.
+typed bookkeeping language for such records, together with the tools that check it. Part~I is the core. Every statement in a QAM record
+carries a frame, a status on a five-step scale from \st{open} to \st{proved}, the inputs it rests on and the exact versions of its
+premises. Four rules guarantee, as the article proves, that no conclusion is stronger than what it rests on and that no input
+disappears along a chain of reasoning; that frames change only through declared maps is enforced on every line and proved for a tree
+model of derivations. Calculations are submitted as requests to an executor that answers with one of three outcomes (\cont, \guard\ or
+\reject) and stores a hashed receipt; a premise graph answers what a result rests on and what depends on a given premise. A single
+worked example from elementary electrodynamics, a field configuration observed before and after a Lorentz boost, runs through Part~I.
+Part~II consists of four fascicles that can be read on their own: frozen prediction registers, research recipes and a secure boot of
+the set premises; circuits, from a hardware tape core to an exact two-qubit coprocessor, used as independent executors; the bindings of
+QAM to \LaTeX, Python, Lean, Qiskit, Wolfram Language and the Model Context Protocol; and figures stored and checked like statements.
+Every section ends with graded exercises, and the answers name the commands and receipts that check them. QAM secures the form of a
+record. It does not make its content true, and it replaces neither a proof assistant nor an experiment.
 \end{abstract}
 
+\tableofcontents
+
+\part{The core}
 \input{s1_introduction}
 \input{s2_example}
 \input{s3_model}
@@ -69,13 +82,21 @@ not make its content true, and it replaces neither a proof assistant nor an expe
 \input{s7_requests}
 \input{s8_graph}
 \input{s9_tape}
-\input{s10_llm}
 \input{s11_related}
+
+\part{Fascicles}
+\input{f1_register}
+\input{f2_circuits}
+\input{f3_bindings}
+\input{f4_figures}
+\input{s12_conclusion}
 
 \appendix
 \input{a_lean}
 \input{a_reproduction}
 \input{a_record}
+\input{a_answers}
+\input{a_changes}
 
 \input{references}
 \end{document}
