@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Feldregel an den Wänden, Null-Einheit und linearer Fluss (29.11.2026, Test H276/k493)
+**Trägt teilweise** (Vorab b119f60; überwiegend nicht blind; Python und Wolfram stimmen exakt).
+- Frage: Folgt die Setzung aus H275 („innerer Feldwert = Lage in der äußeren Wand“) aus der Feldregel ψ′ = u w ψ?
+- Hergeleitet: An einer Spiegelwand (j² = +1) gibt die Regel tanh der Tiefe, an einer Verdrehung (i² = −1) tan. Der Wechsel zwischen den Basen (1, j) und ½(1 ± j) ist die bisher gesetzte Regel x = (1−b)/(1+b); die Frames P, M, R, T liegen auf einem Fluss mit der Rapidität −ln β_sym (unter der Lesart, dass die Kompensator-Einheit die Spiegeleinheit ist).
+- Hergeleitet: Sind Spiegel und Verdrehung gleich stark, ist u² = 0 und das Verhältnis ist exakt gleich der Tiefe. Solche Null-Einheiten gibt es genau dann, wenn der Turm mindestens zwei Wände und darunter mindestens einen Spiegel hat; der reine Divisionsturm hat keine. Zwei Spiegelwände geben von selbst eine Verdrehung, (e₁e₂)² = −1.
+- Dieselbe Tiefe ½ ln 3 liest sich als ½ (Spiegel), 0,5493 (gleich stark) oder 0,6122 (Verdrehung); nur die mittlere liegt im Korridor. Die Daten lassen für die Abweichung von „gleich stark“ nur q² ∈ [−0,0086; +0,0042]; das Zählpostulat entspräche q² = −0,0018.
+- Nicht hergeleitet: dass an der Wand zu M gerade u² = 0 gilt und dass die Spiegel-Lesart ½ ist. Das ist die verbleibende Setzung in schärfster Form (gleichwertig tanh β_sym = ½).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/null_fluss_h276/Ergebnis_H276_Feldregel_Lage_in_der_Wand.md)
+
 ### OP1: Rapidität aus der Wand zwischen innerem und äußerem Feld (29.11.2026, Test H275/k492)
 **Trägt teilweise** (Vorab 18d612f, Nachtrag db94761; überwiegend nicht blind; Python und Wolfram stimmen).
 - Frage des Autors: Erklärt die Wechselwirkung von innerem und äußerem Feld, warum die Rapidität der übergeordneten Stufe bei uns als Geschwindigkeit gilt (H271, β_sym ≈ ½ ln 3)?
