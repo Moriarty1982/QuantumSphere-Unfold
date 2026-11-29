@@ -1,0 +1,21 @@
+====================================================================================================
+H264 (k481)  Erkundung: Kommutator der G2-Kopien, Woerterbuch Kante -> Kopie, Orientierung
+====================================================================================================
+
+E1: [u_a(p), u_b(q)] = 2 u_c(p x q) - 2 (p.q) sin(th_b - th_a) e8, c = die dritte Kopie
+  max Rest ueber alle 6 geordneten Paare x 200 Stichproben: 1.8e-14
+  Kontrolle: c = -(a+b) mod 3 ist fuer a != b immer die dritte Kopie: True
+
+E2: Woerterbuch Kante {a,b} (Orte) -> Kopie, zwei Zuordnungen Generation -> Kopie
+  Kopie k = Generation k (Winkel 2 pi k/3): Kante (0,1) -> Kopie von Ort 2 (gegenueber);  Kante (1,2) -> Kopie von Ort 0 (gegenueber);  Kante (0,2) -> Kopie von Ort 1 (gegenueber)
+  Halbwinkel H247 (Winkel 4 pi k/3, Kopie -k): Kante (0,1) -> Kopie von Ort 2 (gegenueber);  Kante (1,2) -> Kopie von Ort 0 (gegenueber);  Kante (0,2) -> Kopie von Ort 1 (gegenueber)
+
+E3: Vorzeichen der Kopien-Stroeme (Ordnung a < b, 'kleinerer Index links') und unter L <-> R; e8-Kernteil
+  Kopie k = Generation k, links (u_a u_b)  : Kopien-Anteil Vorzeichen (01,12,02) = (1, 1, 1);  Vorzeichen sin(th_b - th_a) im e8-Teil = (1, 1, -1)
+  Kopie k = Generation k, rechts (u_b u_a) : Kopien-Anteil Vorzeichen (01,12,02) = (-1, -1, -1);  Vorzeichen sin(th_b - th_a) im e8-Teil = (-1, -1, 1)
+  Halbwinkel            , links (u_a u_b)  : Kopien-Anteil Vorzeichen (01,12,02) = (1, 1, 1);  Vorzeichen sin(th_b - th_a) im e8-Teil = (-1, -1, 1)
+  Halbwinkel            , rechts (u_b u_a) : Kopien-Anteil Vorzeichen (01,12,02) = (-1, -1, -1);  Vorzeichen sin(th_b - th_a) im e8-Teil = (1, 1, -1)
+
+  Lesart: Der Kopien-Anteil ist fuer a<b gleichfoermig (+,+,+) = umlauffreie Klasse aus H263 (Z01); L <-> R kehrt alle drei um (Vorzeichenbit).
+  Welche Multiplikationsrichtung zur Flavor-Konvention j_ab = i(E_ab - E_ba) gehoert, legt die Rechnung nicht fest.
+Ende k481.
