@@ -1,5 +1,25 @@
 # Forschungsstand
 
+### Companion-Runde v4.10.0-r83 (29.11.2026): Frames elektrisch bzw. magnetisch dominant, als Konvention (Test H297/k514)
+Entscheidung des Autors vom 29.11.2026: Die Frames liegen auf der Achse „elektrisch gegen magnetisch“ der Zustandsscheibe (R reines
+E-Feld, M sieht |B|/|E| = β_sym, P Nullfeld, T magnetisch dominiert). r70 hatte die Achse offen gelassen. H297 hat geprüft, was das
+erzwingt. Nicht blind. **Urteil: trägt teilweise.** Kein Wert ändert sich, das Register von v5.7.0 bleibt unverändert.
+- **Was die Konvention ist:** die Wahl des Dualitätsrahmens, die r07 offen gelassen hatte. M steht beim Dualitätswinkel 0, T bei 90°; in
+  r70 standen dieselben vier Zustände bei ±45°.
+- **Erzwungen:** Die Gewichte 1 : x aus Konvention F sind die Gewichte auf den Ports von ½(1 + T), also die Energieanteile von E und B.
+  Der Kompensator ½(1 + J_B) zeigt für alle vier Frames ½ : ½. J_B (E ↔ B) und die Tachyon-Abbildung D tauschen M und T; die Zeitumkehr T
+  und die Parität lassen die Frames fest. J_B und D unterscheiden sich an den Frames nur in der Richtung des Energieflusses.
+- **Umsetzung V1 (Wahl des Autors):** Der Port der Frames ist ½(1 + T). Alle Sätze aus r04.3, r27.1, r28.1, r70.1 und r70.2 gelten dann
+  mit denselben Zahlen (Hopf-Zustand, Kickwinkel 28,78°, Überleben 0,7681). In r28.1 tauschen J_B und T die Rollen: Das Tachyon misst
+  ideal über J_B (als Zwei-Qubit-Schaltung mit Qiskit nachgestellt).
+- **Gewinn (nachträglich gefunden):** J_B tauscht M und T wieder, wie der Hauptkorpus es von J verlangt (r02.3). In r70 ließ J_B die
+  Frames fest, und r28 hatte es deshalb durch D ersetzt. Der Kompensator bildet unter V1 den gemeinsamen Teil von M und T.
+- **Preis:** Zwei Lesarten verlieren Inhalt: die Zuordnung der C5-Anteile zu M und T (v4.10.0-r20.4, r21.1; für alle Frames ½) und die
+  Verbindung von C5-Schritt und Frame-Schritt in r27 (zwei Projektoren, 45° auseinander). Kein hergeleiteter Satz ist betroffen.
+- **Alternativen:** V2 (Kompensator bleibt Port, Frames auf der neuen Achse) verliert Sätze und scheidet aus. V3 (nur die Namen drehen)
+  ist dieselbe Mathematik mit r70 Wort für Wort, aber J_B ließe die Frames fest.
+- OP1 ist nicht berührt: Die Konvention legt keine Zahl fest. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/achse_konvention_h297/Ergebnis_H297_Achse_Konvention.md), [Runde](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r83_achse_e_b/README.md)
+
 ### OP1: β_sym als Verhältnis |B|/|E| der Frames (29.11.2026, Test H296/k513)
 Idee des Autors: Die Frames sind elektrisch bzw. magnetisch dominant. Geprüft wurde, ob β_sym dann aus einer Feldinvarianten oder aus der
 Dualitätsdrehung folgt. Überwiegend nicht blind. **Urteil: trägt teilweise.**
@@ -15,7 +35,7 @@ Dualitätsdrehung folgt. Überwiegend nicht blind. **Urteil: trägt teilweise.**
   Nullfeld ist der Querimpuls linear in der Tiefe, nicht die Geschwindigkeit.
 - Nachträgliche Lesart: Das Bild „ein Zustand, zwei Beobachter“ passt zum reinen Schub des Bestands (M bei der Rapidität
   ε = artanh β_sym) und gibt keinen Anlass für den Null-Fluss der Lesart ½ ln 3.
-- Register bleibt beim Zählpostulat, OP1 offen. Welche Achse Konvention F meint, ist nicht entschieden. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
+- Register bleibt beim Zählpostulat, OP1 offen. Welche Achse Konvention F meint, war hier nicht entschieden; seit H297 und Runde r83 ist sie per Konvention festgelegt (siehe oben). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
 
 ### Companion-Runde v4.10.0-r82 (29.11.2026): Stand H281 bis H295 festgehalten
 Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält vierzehn Tests und Erkundungen (H281, H282, H284 bis H295) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.

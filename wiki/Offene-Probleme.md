@@ -373,6 +373,14 @@ u² = 0 heißt „der Übergang wird vom Feld des Lichtpunkts erzeugt“: eine w
 der festen Liste liegt im Fenster der W-Masse. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
 
+**Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
+Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
+Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,
+und J_B tauscht M und T wieder, wie r02.3 es von J verlangt. Mit der Umsetzung V1 (Wahl des Autors) gelten r04.3, r27.1, r28.1, r70.1 und
+r70.2 mit denselben Zahlen; in r28.1 tauschen J_B und T die Rollen. Preis: Die Zuordnung der C5-Anteile zu M und T (r20.4, r21.1) und die
+Verbindung von C5-Schritt und Frame-Schritt in r27 verlieren ihren Inhalt als Lesarten. OP1 (Wert von β_sym) bleibt offen und unberührt.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/achse_konvention_h297/Ergebnis_H297_Achse_Konvention.md)
+
 **Leck-Scherung im Turm, H289 (29.11.2026, Erkundung, trägt teilweise, teils blind):** Der Durchgang M = L_x L_y aus H287 bildet mit seiner
 Transponierten ein exaktes sl(2)-Tripel; 𝕊 zerfällt in zweimal Spin 1, viermal Spin ½ und den ruhenden Rest span{1, e₈}. Der Spin-½-Anteil
 und M² sind Scherungen erster Stufe und tragen die Wandalgebra (+, −) mit Spiegel- und Verdrehungs-Element, ohne dass eine Wand gespiegelt
