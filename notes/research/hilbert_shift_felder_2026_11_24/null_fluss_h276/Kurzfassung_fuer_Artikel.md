@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282 und H284 bis H287 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282 und H284 bis H288 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -132,6 +132,19 @@ auslöschen, ist dort eine Scherung, nämlich das Leck der fehlenden Assoziativi
 zero divisors of the sedenions are instead rotations with a subspace at rest, and only the passage through two walls that annihilate each
 other is a shear there, namely the leak of the missing associativity, which the existing framework does not prescribe as a wall (H287).
 
+## Ergänzung H288 (29.11.2026, trägt teilweise)
+Ein Satz, anzuhängen nach der Ergänzung H287.
+
+**Deutsch:** Die Eingabe ½ der Wandtiefe hat eine Herkunft in der Feldgleichung: Sie ist das Gewicht, mit dem der Kopienwechsel
+G = −L(e₈)(½ + J) von links gegen rechts wirkt (die Spinor-Hälfte), ½ ln 3 ist die Rapidität von G in der Ebene (1, J), und dieses Gewicht
+folgt in jeder nicht assoziativen Stufe des Turms eindeutig, auch an einer Spiegelwand; dass die Wand zu unserem Frame diese Rapidität
+trägt, bleibt gesetzt und ist gleichwertig zur Wahl der Fläche j + ½ statt der Casimir-Fläche in der Zählregel (H288).
+
+**English:** The input ½ of the wall depth has an origin in the field equation: it is the weight with which the copy change
+G = −L(e₈)(½ + J) acts from the left relative to the right (the spinor half), ½ ln 3 is the rapidity of G in the plane (1, J), and this
+weight follows uniquely at every non-associative level of the tower, also at a mirror wall; that the wall to our frame carries this rapidity
+remains an assumption and is equivalent to choosing the area j + ½ instead of the Casimir area in the counting rule (H288).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -154,6 +167,10 @@ other is a shear there, namely the leak of the missing associativity, which the 
 - H287: hergeleitet Kern ⇔ u² = 0 ⇔ L_u² = 0 bis drei Wände in allen Mustern, Sedenion-Nullteiler als Drehung mit ruhendem Unterraum,
   L_x L_y nilpotent (Exponent 3) für alle 336 Nullteiler-Paare und gleich dem negativen Assoziator; gesetzt ein Durchgang durch zwei Wände
   als Erzeuger. Die Notiz enthält die Bilanz der Setzungen H284 bis H287.
+- H288: hergeleitet g = ½ + J = (√3/2)·J·exp(p₀J) mit p₀ = ½ ln 3, Gewichte ½ : 1 des Spin-Lifts eindeutig in allen 28 nicht assoziativen
+  Wandmustern (auch an Spiegelwänden; damit ist die Übertragung aus H278 ab drei Wänden Folge), −G² = 2C + ¼ (nachträglich); gesetzt bleibt,
+  dass die Wand zu M diese Rapidität trägt (gleichwertig: Fläche j + ½ statt Casimir), und u² = 0. „Eingabe ½“ in der Zeile „Gesetzt“ oben
+  ist damit durch diese Anbindung ersetzt.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -163,4 +180,5 @@ other is a shear there, namely the leak of the missing associativity, which the 
   `../k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md`,
   `../rand_der_stabilitaet_h285/Ergebnis_H285_Rand_der_Stabilitaet_Hoehenlinie.md`,
   `../stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md`,
-  `../nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md`.
+  `../nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md`,
+  `../eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md`.

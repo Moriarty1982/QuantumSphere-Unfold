@@ -1,0 +1,40 @@
+k505b (Test H288), Gegenprobe in Wolfram Language (exakt), ein Aufruf ueber den Wolfram-Dienst am 29.11.2026.
+Die Ausgabe kam im zweidimensionalen Textformat; Brueche und Listen sind hier einzeilig umgeschrieben, Werte unveraendert.
+
+Warnungen des Laufs (aendern keinen Wert):
+  Solve::svars (viermal, dann unterdrueckt): in Dimension 4 bleibt b frei (das ist der Befund, kein Fehler).
+  Infinity::indet, NSum::nsnum: aus FindRoot/NSum der Casimir-Zaehlsumme bei symbolischem g im ersten Schritt; das Ergebnis gamma_L stimmt
+  auf alle Stellen mit k505 und k488 ueberein.
+
+A  J^2 = 1: True; [J, L(e8)] = 0: True; G = -L(e8)(1/2 + J): True; J = -G^2 - 5/4: True
+A  exp(p0 J) = cosh p0 + J sinh p0 (J^2 = 1); g - (Sqrt[3]/2) J exp(p0 J) = 0: True; J g = 1 + J/2: True
+A  p0 = ArcTanh[1/2] = Log[3]/2: True; Tanh, Sech, Exp[-p0], Cosh[2p0], Sinh[2p0] = {1/2, Sqrt[3]/2, 1/Sqrt[3], 5/3, 4/3}; Gudermann = Pi/6; Tan[Pi/12] - Tanh[p0/2] = 0
+A  Rang C, 1-C = 2, 14; Eigenwerte g: {{3/2, 2}, {-1/2, 14}}; Eigenwerte G: {{3I/2, 1}, {-3I/2, 1}, {I/2, 7}, {-I/2, 7}}
+A  Nachtrag: -G^2 = 2C + 1/4: True; Hand getauscht -(L + R/2) = -L(e8) J g: True
+A  k395: Fixpunkte von b -> 2b^2 - 2b + 1: {1/2, 1}; Steigung bei 1/2: 0
+B  Spalten: Muster | e^2 | (a, b) | [G, L(e)] = 0 | zweite Ordnung | Spektrum
+B  {{-1,-1}, -1, {-1/2, b frei}, True, {-1}, b frei}
+B  {{-1, 1},  1, {-1/2, b frei}, True, { 1}, b frei}
+B  {{ 1,-1}, -1, {-1/2, b frei}, True, {-1}, b frei}
+B  {{ 1, 1},  1, {-1/2, b frei}, True, { 1}, b frei}
+B  {{-1,-1,-1}, -1, {-1/2, -1}, True, {-1}, {{-I/2, 3}, {I/2, 3}, {-3I/2, 1}, {3I/2, 1}}}
+B  {{-1,-1, 1},  1, {-1/2, -1}, True, { 1}, {{-3/2, 1}, {-1/2, 3}, {1/2, 3}, {3/2, 1}}}
+B  {{-1, 1,-1}, -1, {-1/2, -1}, True, {-1}, {{-I/2, 3}, {I/2, 3}, {-3I/2, 1}, {3I/2, 1}}}
+B  {{-1, 1, 1},  1, {-1/2, -1}, True, { 1}, {{-3/2, 1}, {-1/2, 3}, {1/2, 3}, {3/2, 1}}}
+B  {{ 1,-1,-1}, -1, {-1/2, -1}, True, {-1}, {{-I/2, 3}, {I/2, 3}, {-3I/2, 1}, {3I/2, 1}}}
+B  {{ 1,-1, 1},  1, {-1/2, -1}, True, { 1}, {{-3/2, 1}, {-1/2, 3}, {1/2, 3}, {3/2, 1}}}
+B  {{ 1, 1,-1}, -1, {-1/2, -1}, True, {-1}, {{-I/2, 3}, {I/2, 3}, {-3I/2, 1}, {3I/2, 1}}}
+B  {{ 1, 1, 1},  1, {-1/2, -1}, True, { 1}, {{-3/2, 1}, {-1/2, 3}, {1/2, 3}, {3/2, 1}}}
+B  {{-1,-1,-1,-1}, -1, {-1/2, -1}, True, {-1}, {{-I/2, 7}, {I/2, 7}, {-3I/2, 1}, {3I/2, 1}}}
+B  {{-1,-1,-1, 1},  1, {-1/2, -1}, True, { 1}, {{-3/2, 1}, {-1/2, 7}, {1/2, 7}, {3/2, 1}}}
+B  {{ 1,-1, 1,-1}, -1, {-1/2, -1}, True, {-1}, {{-I/2, 7}, {I/2, 7}, {-3I/2, 1}, {3I/2, 1}}}
+B  {{-1, 1, 1, 1},  1, {-1/2, -1}, True, { 1}, {{-3/2, 1}, {-1/2, 7}, {1/2, 7}, {3/2, 1}}}
+B  {{ 1, 1, 1, 1},  1, {-1/2, -1}, True, { 1}, {{-3/2, 1}, {-1/2, 7}, {1/2, 7}, {3/2, 1}}}
+C  glatt (k+1)/2, w = 2: q = 2^(-gamma/2), 2 q^2/(1-q) = 1: q = {1/2} => gamma = 2, b = 1/2, x = 1/3
+C  Casimir, w = 2: gamma_L = 1.86469976461, 1/gamma_L = 0.536279361954, beta_sym = 0.549405640975
+C  Dirac-Kreis w = 2: 2q/(1-q^2) = 1: q = {-1 + Sqrt[2]}, gamma = 1.271553303
+C  aequidistant d = 1/4, w = 1: gamma = 1.859833669
+
+Umfang: Teil A vollstaendig; Teil B Dimension 4 und 8 alle Muster, Dimension 16 fuenf Muster (Python: alle 16, dazu vier in Dimension 32);
+Teil C vier Faelle geschlossen bzw. numerisch; Teil D (reine Auszaehlung) nur in Python.
+Uebereinstimmung mit k505_out.txt in allen gemeinsamen Aussagen und Zahlen.
