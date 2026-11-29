@@ -251,13 +251,17 @@ def _qam_limit(limit):
     return str(limit)
 
 
+# Directories from which MML contexts, requests and batches may be read. qam/recipes/examples holds the
+# example requests of the research recipes (register comparison, Z3 copies, HS tower, H227 masses).
+QAM_JSON_ROOT_NAMES = ("qam/examples", "qam/recipes/examples", "scripts/qsc_audit/examples", "notes/research")
+QAM_JSON_ROOTS = tuple(PROJECT_ROOT / name for name in QAM_JSON_ROOT_NAMES)
+
+
 def _qam_json_path(path):
     candidate = (PROJECT_ROOT / path).resolve()
-    roots = (PROJECT_ROOT / "qam/examples", PROJECT_ROOT / "scripts/qsc_audit/examples",
-             PROJECT_ROOT / "notes/research")
     if (candidate.suffix != ".json" or not candidate.is_file()
-            or not any(root.resolve() in candidate.parents for root in roots)):
-        raise AuditError("Use an existing JSON file under qam/examples, scripts/qsc_audit/examples or notes/research.")
+            or not any(root.resolve() in candidate.parents for root in QAM_JSON_ROOTS)):
+        raise AuditError("Use an existing JSON file under " + ", ".join(QAM_JSON_ROOT_NAMES) + ".")
     return str(candidate)
 
 
