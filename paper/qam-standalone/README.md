@@ -2,7 +2,7 @@
 
 *What a Conclusion Rests On: Checked Bookkeeping of Status, Inputs and Frames in Long Research Records*
 
-Entwurf vom 25.11.2026, am 26.11.2026 nach einer Richtigkeitsprüfung gegen das Repo berichtigt (28 Seiten). Am 29.11.2026 auf Fassung 1.0.0 nachgezogen: Aufbau nach Knuth mit Teil I (Kern) und Teil II (vier Faszikel: Register/Rezepte/Secure Boot, Schaltungen, Anbindungen, Grafik), Übungen je Abschnitt mit Lösungen und Anhang „Changes by version“ (49 Seiten). Noch nicht auf Zenodo. Der Artikel stellt die QAM vollständig in sich dar: Modell, Regeln, Beweise ihrer
+Entwurf vom 25.11.2026, am 26.11.2026 nach einer Richtigkeitsprüfung gegen das Repo berichtigt (28 Seiten). Am 29.11.2026 auf Fassung 1.0.0 nachgezogen: Aufbau nach Knuth mit Teil I (Kern) und Teil II (vier Faszikel: Register/Rezepte/Secure Boot, Schaltungen, Anbindungen, Grafik), Übungen je Abschnitt mit Lösungen und Anhang „Changes by version“ (50 Seiten). Veröffentlicht am 29.11.2026 als eigener Zenodo-Record: DOI [10.5281/zenodo.24655030](https://doi.org/10.5281/zenodo.24655030), zusammen mit Companion v5.7.0 (10.5281/zenodo.24648448), Preprint 0.6.0 und „One Object, Three Frames“ 1.3.0. Der Artikel stellt die QAM vollständig in sich dar: Modell, Regeln, Beweise ihrer
 Eigenschaften, LaTeX-Paket, Lean-Prüfer, MML/MMA mit Belegen, Prämissengraph, Bandmaschine mit HDL-Vergleich und MCP. Man muss
 weder den Companion noch das Physik-Paper kennen. Als durchgehendes Beispiel dient ein Gram-Register unter einem Lorentz-Boost
 (E = 2e_x, v = 1/4, Intervall [121/162, 961/1202]), das im Text vollständig hergeleitet wird. Das Spinorband steht in Abschnitt 9 als
