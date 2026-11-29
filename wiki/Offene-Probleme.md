@@ -78,6 +78,10 @@ G vertauscht mit einer Ebenen-Spiegelung, die die Händigkeit umkehrt. Die Feldg
 Das Bit ist das Vorzeichen Â von ⟨Kern, geordnetes Produkt der drei Kopien-Anteile⟩ (exakt (X₀X₁)X₂ = −τκ(ψ), σ = Â); Daten: Â = +1, messbar als |U_e1|² > 2/3.
 Â = +1 ist nachträglich und nicht hergeleitet. OP4 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Ergebnis_H272_Bit_Spiegel.md)
 
+**Setzung SÂ, 29.11.2026 (Entscheidung des Autors):** Das Vorzeichenbit wird als benannte Setzung Â = +1 geführt (Händigkeit des geordneten
+Kopienprodukts relativ zum Kern). Gesetzt und nachträglich an den Daten abgelesen, nicht hergeleitet; die H242-Orientierung gäbe Â = −1. Platzhalter,
+bis die Feldgleichung das Vorzeichen liefert. OP4 bleibt offen. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Setzung_Haendigkeit_2026_11_29.md)
+
 **Test H268/k485, 29.11.2026 (widerlegt nach Vorab):** Von 24 diskreten Vorzeichen-Kombinationen passen nur die mit s · sign(δ_e) = +1. Das Bit ist die relative
 Orientierung der geladenen Brannen-Phase gegen die Kopien-Ströme, physikalisch und mit den vorhandenen Bausteinen nicht wählbar. OP4 offen.
 
@@ -232,6 +236,13 @@ Minima. Generationen weiter offen.
 Die alte Fassung markiert Existenz und Selbstadjungiertheit von $`D_- = L_0\vert_{H^+_-}`$ als geschlossen. Beide Beweise stützen sich aber auf die Riemann-Arbeit, die seit v4.8.0-r04 keine Beweisquelle mehr ist. Der letzte Schritt, den Versatz aus dem Spektrum abzulesen, ist dasselbe Problem wie OP1.
 
 **Erkundung H270/k487, 29.11.2026 (trägt teilweise, Kriterien vorab, nicht blind):** OP2 ohne die Riemann-Arbeit. Als L₀ dient der Dirac-Hamiltonian der Kopien-Feldgleichung (k452/H237), Symbol Σ k_μ iΓ_μ mit Γᵢ = L(u_θ(eᵢ)), Γ₈ = L(e₈); er ist selbstadjungiert (Clifford-Menge, konstante Koeffizienten). Als J dient −L(e₈)R(e₈) (gesetzt): +1 auf dem Kern span{1, e₈}, −1 auf den 14 Kopien-Richtungen, der Kompensator ist also die Projektion auf den Kern. L₀ vertauscht nicht mit J (ungerader Anteil exakt 7/32), die alte Einschränkung D₋ = L₀|_{H₋} gibt es nativ nicht. Die Kompression D₋ = A L₀ A ist selbstadjungiert und erfüllt D₋² = |k|² − K mit K = A L₀ C L₀ A vom Rang 2; Spektrum (x − k₈)(x + k₈)(x² − |k|²)⁶, also zwölf Moden ±|k| und zwei, die nur entlang e₈ laufen. Damit sind Existenz und Selbstadjungiertheit (T1, T2) nativ erfüllt, mit expliziter Korrektur für (D2). (D3) trägt nicht: Der Spektralversatz auf H₋ ist ½ (Spinor-Holonomie S(2π) = −1), nicht β_sym; der Rest β_sym − ½ ist derselbe wie in OP1. OP2 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)
+
+**Erkundung H274/k491, 29.11.2026 (trägt teilweise, nicht blind):** J = −G² − 5/4 ist eine Funktion von G und die einzige nichttriviale Involution
+in ℝ[G] (Zentrum des Kommutanten von G; Kommutant von G und g₂). Mit den 16 Spiegeln der Feldgleichung allein bleiben 256 Involutionen, 16 davon mit
+derselben kleinsten Kopplung 7/32 wie J. Die Setzung S1 aus H270 lautet jetzt schwächer „Involution aus G allein“, bleibt aber Setzung. Das
+Schur-Komplement gibt genau ±|k| (je achtfach); die ±k₈-Moden der Kompression sind Artefakte, die Kompression bleibt die selbstadjungierte Definition.
+Der Versatz ist für jede Wahl ½; (D3) bleibt beim Rest von OP1. OP2 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md)
 
 ## OP3: Zulässige Hüllen-Übergänge
 

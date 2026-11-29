@@ -15,6 +15,26 @@
   von OP2 sind damit nativ erfüllt.
 - Der Spektralversatz ist ½ (Spinor-Holonomie), nicht β_sym: Teil (D3) bleibt beim Rest von OP1. OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)
 
+### OP2: J ist die einzige Involution aus G allein; Schur-Komplement statt Kompression (29.11.2026, Erkundung H274/k491)
+Fortsetzung von H270. **Trägt teilweise** (nicht blind, alle sechs vorab festgeschriebenen Erwartungen exakt eingetreten; Python und Wolfram).
+- **J = −G² − 5/4** ist eine Funktion des Erzeugers G = −½L(e₈) − R(e₈). Die Algebra ℝ[G] (gleich der Algebra aus L(e₈), R(e₈), Gestalt ℂ ⊕ ℂ) hat nur
+  die Involutionen ±1 und ±J. Sie ist zugleich das Zentrum des Kommutanten von G (Dimension 100) und der ganze Kommutant von G zusammen mit den
+  g₂-Drehungen der sieben Richtungen (Dimension 4).
+- Mit den 16 Spiegeln der Feldgleichung (H272) allein bleiben **256 Involutionen** (ein Vorzeichen je Ebene span{e_i, e_{8+i}}); ihr ungerader Anteil
+  an L₀ ist f(8 − f)/32, und 16 von ihnen teilen den kleinsten Wert 7/32 mit J. Die kleinste Kopplung zeichnet J also nicht aus. Die Setzung aus H270
+  wird damit schwächer, aber nicht hergeleitet: gefordert ist nur noch „Involution aus der Dynamik G allein“.
+- Das **Schur-Komplement** D_eff(λ) = A L₀ A + A L₀ C (λ − C L₀ C)⁻¹ C L₀ A erfüllt det(λ − D_eff)(λ² − k₈²) = (λ² − |k|²)⁸: nur ±|k|, je achtfach. Die
+  ±k₈-Moden der Kompression sind keine Lösungen der vollen Gleichung; die Kompression ist der Grenzfall λ → ∞ und bleibt die Definition im Sinn von
+  T1/T2 (selbstadjungiert).
+- Der Versatz ist für jede dieser Wahlen ½ (Holonomie −1). β_sym − ½ kann nicht aus der Wahl von J oder D₋ kommen; (D3) bleibt beim Rest von OP1.
+  OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md)
+
+### θ₁₂-Störung: Vorzeichenbit als benannte Setzung Â = +1 (Entscheidung des Autors, 29.11.2026)
+Nach H272 führt der Autor das letzte Vorzeichenbit als **Setzung SÂ**: Das nach wachsendem Überlapp geordnete Produkt der drei Kopien-Anteile hat einen
+positiven Anteil entlang der Kernrichtung (Â = +1). Gesetzt und **nachträglich** an den Daten abgelesen, nicht hergeleitet; die H242-Orientierung gäbe
+Â = −1. Platzhalter, bis die Feldgleichung das Vorzeichen liefert. OP4 bleibt offen. Ins Vorhersage-Register kommt SÂ ab der Fassung nach v5.7.0.
+[Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Setzung_Haendigkeit_2026_11_29.md)
+
 ### θ₁₂-Störung: das Vorzeichenbit als Händigkeit des Kopienprodukts (29.11.2026, Test H272/k489)
 **Trägt teilweise** (Vorab 419bb49, Nachtrag 7f72a64; Python und Wolfram stimmen exakt).
 - Frage: Legt die Asymmetrie von G oder √m ≥ 0 das letzte Vorzeichen der θ₁₂-Störung fest? Antwort: nein.
