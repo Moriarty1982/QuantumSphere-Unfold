@@ -1,5 +1,17 @@
 # Forschungsstand
 
+### OP3: Sitzt der Kern nur mit einer gewissen Wahrscheinlichkeit bei 45°? (29.11.2026, Test H292/k509)
+**Widerlegt** (Vorab 1094980 mit Nachtrag 30a28d8; Kandidaten blind, Sätze nicht blind; Python und Wolfram stimmen überein). Anlass: Fragen des Autors vom 29.11.2026, auch ob β_sym die Wahrscheinlichkeit sein könnte.
+- Aufbau: Kernwinkel κ = π/4 − ε mit einer Verteilung; die Richtungsphase folgt mit der Kopplung m (⅓ starre Familie aus H247; 1, 2, 3 Monome der Produktformel aus H290). Drei Lesarten: Feldmittel, Überlagerung mit Amplituden (auch Gegenvorzeichen), Mischung der Massen.
+- Symmetrische Streuung um 45° erzeugt im Feldmittel und in der Überlagerung exakt kein φ. Die Verteilung müsste einseitig sein.
+- Koide hält den Kern scharf: Aus |K − ⅔| ≤ 2σ_K folgt eine Streuung von höchstens 0,32° (Überlagerung) oder 0,08° (Mischung). Der Versatz der Richtung beträgt 2,27°.
+- Einseitig heißt Koide verletzen: Nimmt die Richtung den Kern mit, dann ist K − ⅔ = −(2/(3m))·φ in führender Ordnung, also 1700 bis 12 500 σ_K. Für m = 1 hängt K exakt nur von φ ab (K = 0,6422 bei φ = x), für jede Verteilung.
+- Festgeschriebene Kandidaten (blind): 5984 Verteilungen aus 16 Lagen (anderes Vakuum, Achsen, Raster π/12, Koide-Zahlen, ½ + J, Zählregel) und 23 Gewichten (Spinor-Hälfte, ℤ₃, G, HS-Stufen, Zählregel, β_sym). Kein Treffer; kein Kandidat in beiden weiten Fenstern. 14 liegen im 1-%-Fenster für φ (erwartet 9 bis 10), alle mit K zwischen 0,49 und 0,65.
+- β_sym als Wahrscheinlichkeit (2560 Kandidaten mit β_sym, β_sym², (1 ± β_sym)/2, p₁, 1/γ_L und Komplementen): kein Treffer. Am nächsten in φ: β_sym² mit cos²κ₁ = ⅔ (−0,08 %, K = 0,605) und β_sym mit κ₁ = 30° (−0,65 %, K = 0,608).
+- Rückwärts: Zwei-Punkt-Lösungen für φ = x und K = ⅔ gibt es nur mit einem Gewicht weit weg von 45° (zum Beispiel 7,3 % bei −52,9°), nie „leicht daneben“, und keine stimmt mit einem Strukturwert überein.
+- Folge: φ bleibt Messzahl, die Ruheregel gilt wieder. Neu als notwendige Bedingung: Was φ erzeugt, muss den Kern auf 0,3° bei 45° lassen, also eine reine Richtungsdrehung sein.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_streuung_h292/Ergebnis_H292_Kern_Streuung.md)
+
 ### OP3: Kopien als reelle Formen von ℂ⁷, und was das für φ heißt (29.11.2026, Test H290/k507)
 **Trägt teilweise** (Vorab 70fee28; Teil A nicht blind, Phasen-Teil und φ-Teil blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H289, vom Autor gewählt.
 - Sprache: Der Kern span{1, e₈} ist ℂ, die 14 übrigen Richtungen von 𝕊 sind ℂ⁷ = Im 𝕆 ⊗ ℂ (H289). Das ganze Produkt ist eine Formel: (z₁ + w₁)(z₂ + w₂) = [z₁z₂ − h(w₁, w₂)] + [z̄₁w₂ + z₂w₁ + conj(w₁ × w₂)], mit der hermiteschen Form h und dem komplex fortgesetzten Kreuzprodukt von Im 𝕆.
