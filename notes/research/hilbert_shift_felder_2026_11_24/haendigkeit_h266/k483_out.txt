@@ -1,0 +1,24 @@
+====================================================================================================
+H266 (k483)  Haendigkeitsregel: L(e8) und R(e8) auf Kern und Kopien-Richtungen
+====================================================================================================
+
+T1 (blind)
+  Kern: L(e8) 1 = [0. 1.], R(e8) 1 = [0. 1.];  L(e8) e8 = [-1.  0.], R(e8) e8 = [-1.  0.]  (Komponenten e0, e8)
+  Kern: L(e8) = R(e8): True
+  Richtungen u_th(p): max Rest L=-R: 0.0e+00
+  Richtungen u_th(p): max Rest L->u(th+90)(+p): 6.4e+00
+  Richtungen u_th(p): max Rest L->u(th-90)(+p): 4.4e-16
+  Richtungen u_th(p): max Rest L->u(th+90)(-p): 1.3e-15
+  => auf den Richtungen L(e8) = -R(e8): True; L(e8) dreht u_th um -90 Grad im Kopien-Kreis, R(e8) in die Gegenrichtung
+
+T2: Vorzeichenkette
+  Gleiche Hand (Flavor-i als L(e8), wie die Masse nach H265 T4): P <-> sum Delta o_c L(e8) u_c, per Konstruktion s = +1 der Matrix-Konvention (Fenster, H263).
+  Haendigkeitsregel (Flavor-i als R(e8) auf den Richtungen): R = -L dort, also s = -1 -> verworfener Zweig (+148,87 Grad, th13 -22s)
+
+T3 (blind): Matrix-Konvention E_ab E_bc = E_ac ueber das Woerterbuch (Kante (a,b) <-> Kopie c = dritte)
+  (Kante 01)(Kante 12): Anteil auf Kopie 1 (= Kante 02) = +1.000000 * u_1(p x q);  umgekehrt (Kante 12)(Kante 01): -1.000000 * u_1(p x q)
+  Matrizen: E_01 E_12 = +E_02, E_12 E_01 = 0. Die Kopien geben beide Reihenfolgen mit Gewicht 1 und entgegengesetztem Vorzeichen (p x q = -q x p);
+  das Vorzeichen relativ zu E_02 haengt an der Wahl des Vektors von Kante 02 (p x q oder q x p). T3 entscheidet die Konvention also nicht.
+
+Urteil nach Vorab: trägt teilweise  (T1: Kern L=R True, Richtungen L=-R True; T2: Haendigkeitsregel s = -1; T3 stuetzt Konvention: False)
+Ende k483.
