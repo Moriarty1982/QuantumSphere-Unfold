@@ -1,4 +1,4 @@
-# Kurzfassung H275/H276 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde r81)
+# Kurzfassung H275/H276/H277 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde r81)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -29,9 +29,26 @@ leaves for β_sym. That this case applies to our frame, and that the mirror read
 before both tests. The counting postulate (β_sym = 0.5494056, m_W = 80.3615 GeV) and this reading (β = ½ ln 3, m_W = 80.3572 GeV) differ by
 4.3 MeV in the W mass.
 
+## Ergänzung H277 (29.11.2026, widerlegt: kein Grund im Bestand)
+Anzuhängen an den jeweiligen Absatz oben.
+
+**Deutsch:** Der Fall u² = 0 hat eine einfache Bedeutung: Zerlegt man den Erzeuger an der Wand in Hinweg und Rückweg, u = A n₊ + B n₋, so ist
+u² = −AB, und u² = 0 heißt, dass es keinen Rückweg gibt (H277). Ein Grund dafür fand sich im Bestand nicht. Stabilität verlangt nur AB ≥ 0;
+die Gleichberechtigung der beiden Seiten und die Erhaltung der Intensität verlangen dagegen |A| = |B|, also Spiegel oder Verdrehung. Die Lesart
+½ ln 3 setzt deshalb eine Wand ohne Rückweg als eigene Annahme voraus, die die beiden Seiten unterscheidet. Die W-Masse lässt für den Rückweg nur
+B/A zwischen −0,004 und +0,009.
+
+**English:** The case u² = 0 has a simple meaning: splitting the generator at the wall into a forward and a return part, u = A n₊ + B n₋, gives
+u² = −AB, so u² = 0 means that there is no return path (H277). No reason for this was found in the existing framework. Stability only requires
+AB ≥ 0, whereas equality of the two sides and conservation of intensity require |A| = |B|, that is, mirror or twist. The reading ½ ln 3
+therefore presupposes a wall without return path as a separate assumption that distinguishes the two sides. The W mass leaves only
+B/A between −0.004 and +0.009 for the return path.
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
 - Gesetzt: Wand als φ⁴-Kink, Phasenanschluss, Kompensator-Einheit = Spiegeleinheit, u² = 0 für unseren Frame, Eingabe ½.
 - Nachträglich: Nähe von ½ ln 3 zum Fenster (H271).
-- Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`.
+- H277: hergeleitet u² = 0 ⇔ kein Rückweg; kein Grund im Bestand (widerlegt); gesetzt bleibt die Wand ohne Rückweg.
+- Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
+  `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`.

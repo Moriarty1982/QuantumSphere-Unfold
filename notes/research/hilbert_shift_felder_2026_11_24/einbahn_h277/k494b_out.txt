@@ -1,0 +1,29 @@
+k494b_gegenprobe.wl, ausgefuehrt am 2026-11-29 ueber den Wolfram-Dienst (ein Block, zustandsloser Kernel).
+
+Warnungen des Laufs (aendern keinen Wert):
+- Symbol::undefined2 (A, B, L, J als freie Symbole bzw. lokale Namen; Hinweis des Dienstes)
+- Infinity::indet (1^Infinity), dreimal, aus Limit[Cos[2 p/n]^n] in G5 (ii); der Grenzwert 1 wird zurueckgegeben
+- NSum::precw (Startwert 1.8647 in Maschinengenauigkeit), Infinity::indet (-Infinity + Infinity) aus der NSum-Restabschaetzung
+- General::stop, General::messages
+
+Rueckgabewert (Zeilen gesammelt, Anfuehrungszeichen der InputForm entfernt):
+Quadrate j, i, k: {1, -1, 1}
+n+ = e- i e+ = {{0, 0}, {1, 0}}, n- = e+ i e- = {{0, -1}, {0, 0}};  n+ + n- - i = {{0, 0}, {0, 0}};  (n+ - n-)^2 = {{1, 0}, {0, 1}}
+A u^2 + A B 1 = {{0, 0}, {0, 0}}
+A Fluss von R = (1,0): {Cos[Sqrt[A*B]*s], (A*Sin[Sqrt[A*B]*s])/Sqrt[A*B]};  Verhaeltnis minus A Tan[Sqrt[A B] s]/Sqrt[A B] = 0
+A B = 0: MatrixExp[s A n+].(1,0) = {1, A*s}
+A e- u e+ - A n+ = {{0, 0}, {0, 0}};  e+ u e- - B n- = {{0, 0}, {0, 0}}
+G1 Eigenwerte von u: {(-I)*Sqrt[A]*Sqrt[B], I*Sqrt[A]*Sqrt[B]}
+G2 (a) j u j - (-u) = {{0, 0}, {0, 0}};  (b) k u k = {{0, A}, {-B, 0}} = -(B n+ + A n-): {{0, 0}, {0, 0}};  (b') i u i^-1 - (B n+ + A n-) = {{0, 0}, {0, 0}};  k e+ k - e- = {{0, 0}, {0, 0}}
+G3 u + u^T = {{0, A - B}, {A - B, 0}}  (null nur fuer B = A)
+G4 Exp[-ArcSinh[1]] - (Sqrt[2]-1) = 0, N = 0.4142135624
+G5 (i e+)^2 = {{0, 0}, {0, 0}}, (k e+)^2 = {{0, 0}, {0, 0}};  i e+ - n+ = {{0, 0}, {0, 0}};  k e+ + n+ = {{0, 0}, {0, 0}}
+G5 (ii) Limit cos(2 p/n)^n, n -> Infinity = 1
+C (e1+e10)(e4-e15) = {0};  L + L^T = {0};  Rang L = 12, Rang L^2 = 12;  Eigenwerte (Tally): {{2*I, 2}, {-2*I, 2}, {I*Sqrt[2], 4}, {(-I)*Sqrt[2], 4}, {0, 4}}
+D {1, 1, 1}: J-ungerade {1, 2, 3, 5, 6, 7};  alle (L_X L_e+)^2 = 0: True
+D {1, -1, 1}: J-ungerade {1, 2, 3, 5, 6, 7};  alle (L_X L_e+)^2 = 0: True
+D {-1, 1, 1}: J-ungerade {1, 2, 3, 5, 6, 7};  alle (L_X L_e+)^2 = 0: True
+D {-1, -1, 1}: J-ungerade {1, 2, 3, 5, 6, 7};  alle (L_X L_e+)^2 = 0: True
+E B/A-Fenster: -0.0042039 bis 0.0086402;  Zaehlpostulat B/A = 0.0018005;  f(1) = 0.6121509445, f(-1) = 0.5
+
+Vergleich mit k494_out.txt: alle Aussagen der Teile A bis E stimmen ueberein (Python numerisch mit Resten <= 9e-16, Wolfram exakt).
