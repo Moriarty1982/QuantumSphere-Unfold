@@ -103,4 +103,4 @@ Interferenz der beiden Sektor-Vakua mit Gegenvorzeichen, und was wäre ihr Gewic
 ## Grenzen
 Ein Qubit je Sektor; Baumniveau; Zirkulantensektor; nur die k395-Runde und ihre Regeln. Kein Guard berührt. OP3 (φ) und OP1 bleiben offen.
 
-Vergeben: H279, k496. Nächste frei: H280, k497 (vor Vergabe gegen `main` und offene Zweige prüfen).
+Vergeben: H279, k496. Nächste frei: H281, k498 (H280/k497 vergeben in PR #479) (vor Vergabe gegen `main` und offene Zweige prüfen).
