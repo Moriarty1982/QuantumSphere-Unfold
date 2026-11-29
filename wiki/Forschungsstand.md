@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP1: Fehlerkorridor von β_sym und Lorentz-Lesart von ½ (29.11.2026, Test H271/k488)
+**Trägt teilweise** (Vorab 66be8de; artanh ½ nicht blind; Python und Wolfram stimmen).
+- Das m_W-Fenster (PDG 2026, 2σ) erlaubt nur β ∈ [0,549074; 0,549784], also ±0,06 % um β_sym. 2^(1−γ_L) liegt bei −1,47σ darin.
+- artanh ½ = ½ ln 3 = 0,549306 (Rapidität von c/2, bei uns als Geschwindigkeit gelesen) liegt bei −0,68σ. Zufallsbasis 3,5 % (kleinste Grammatik) bis 23 %.
+- Keine andere Frame-, Boost-, Versatz- oder verschachtelte Lorentz-Lesart von ½ trifft. Die Lesart ist gesetzt, mit dem Zählpostulat überbestimmt (1,8·10⁻⁴).
+- Festgeschrieben: m_W 80,3572 GeV (½ ln 3) gegen 80,3615 GeV (Zählpostulat). OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_lorentz_h271/Ergebnis_H271_Beta_sym_Lorentz.md)
+
 ### OP2 ohne Riemann: Dirac-Operator auf dem antisymmetrischen Sektor aus der Kopien-Feldgleichung (29.11.2026, Erkundung H270/k487)
 **Trägt teilweise** (Kriterien vorab, Commit f1763ae; nicht blind; Python und Wolfram stimmen exakt).
 - L₀ = Dirac-Hamiltonian der Feldgleichung aus H237 ist selbstadjungiert, ohne die zurückgezogene Riemann-Arbeit.
