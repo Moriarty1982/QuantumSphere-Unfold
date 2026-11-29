@@ -1,0 +1,26 @@
+====================================================================================================
+H263 (k480)  Woerterbuch Kopie k <-> Kante gegenueber Ort k: (1,2)<-o0, (0,2)<-o1, (0,1)<-o2
+====================================================================================================
+
+D1/D3 (blind): Vorzeichenklassen (s01, s12, s02); Einschraenkung auf das Dublett, Vergleich mit den 12 Zuordnungen
+  s = (1, 1, 1): Umlauf-Anteil 0.00e+00, gleich Zuordnung ['+Z01'], Lage von P(Delta o)  -31.1338 Grad, Fenster True
+  s = (1, 1, -1): Umlauf-Anteil 2.83e+00, gleich Zuordnung keine, Lage von P(Delta o)  +11.3842 Grad, Fenster False
+  s = (1, -1, 1): Umlauf-Anteil 2.83e+00, gleich Zuordnung keine, Lage von P(Delta o)  -70.4121 Grad, Fenster False <- N-hat-Vorzeichen
+  s = (1, -1, -1): Umlauf-Anteil 3.27e+00, gleich Zuordnung keine, Lage von P(Delta o)  -26.6021 Grad, Fenster True
+  s = (-1, 1, 1): Umlauf-Anteil 3.27e+00, gleich Zuordnung keine, Lage von P(Delta o) +153.3979 Grad, Fenster False
+  s = (-1, 1, -1): Umlauf-Anteil 2.83e+00, gleich Zuordnung keine, Lage von P(Delta o) +109.5879 Grad, Fenster False
+  s = (-1, -1, 1): Umlauf-Anteil 2.83e+00, gleich Zuordnung keine, Lage von P(Delta o) -168.6158 Grad, Fenster False
+  s = (-1, -1, -1): Umlauf-Anteil 0.00e+00, gleich Zuordnung ['-Z01'], Lage von P(Delta o) +148.8662 Grad, Fenster False
+
+D2 (blind): N-hat-Vorzeichen (s01, s12, s02) = (+, -, +)
+  Lage -70.4121 Grad, Fenster False, Zuordnung keine
+
+Vorzeichenklassen, die Z01 oder Z11 treffen: [((1, 1, 1), ['+Z01']), ((-1, -1, -1), ['-Z01'])]
+  davon mit Lage im Fenster (ohne globales Vorzeichen zu waehlen): [((1, 1, 1), ['+Z01'], np.float64(-31.1338))]
+
+Urteil nach Vorab: trägt teilweise
+
+Volles Modell (Anteils-Staerke 2/3, H258-Normierung), Treffer im Fenster:
+  s = (1, 1, 1) (+Z01): Lage -31.1338 Grad, kappa 0.064625, kappa/kappa* 1.0171
+    s = (1, 1, 1): th13 0.02180 (-1.22s), th12 0.30405 (+0.07s), th23 0.49449 (+1.44s), dCP +101.51
+Ende k480.

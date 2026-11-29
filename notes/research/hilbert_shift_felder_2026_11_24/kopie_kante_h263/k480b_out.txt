@@ -1,0 +1,5 @@
+(Lauf über den Wolfram-Kernel des MCP-Evaluators, 2026-11-29; wolframscript fehlt im Container. Print per Sow/Reap. Warnung "Global symbols ... undefined" ist ein Evaluator-Hinweis, keine Rechenwarnung. Umlauf-Anteil 0 ist eine symbolische Null.)
+s = {1, 1, 1}: Umlauf-Anteil <U,P> = 0; Lage = ArcTan[-Sqrt[3] + Sqrt[3]*Cos[x] + 3*Sin[x], -3 + 3*Cos[x] - Sqrt[3]*Sin[x]] ; numerisch -31.133807293230669561`8.
+s = {1, -1, 1}: Umlauf-Anteil <U,P> = 2*(Sqrt[3] - Re[Sqrt[3]*Cos[x] + Sin[x]]); Lage = - ; numerisch -70.4121387132227379895`8.
+s = {-1, -1, -1}: Umlauf-Anteil <U,P> = 0; Lage = ArcTan[Sqrt[3] - Sqrt[3]*Cos[x] - 3*Sin[x], 3 - 3*Cos[x] + Sqrt[3]*Sin[x]] ; numerisch 148.8661927067693304387`8.
+Kontrolle: -Pi/6 - x/2 bei x = phi in Grad: -31.133807293230669561`8.
