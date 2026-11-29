@@ -418,5 +418,128 @@ def replay_qam_batch_report(report_hash: str, workers: int = 2) -> dict[str, Any
     return _qam_command(["replay-batch", digest, "--workers", str(workers)])
 
 
+# ---------------------------------------------------------------------------- research tools: registers, boot, frames
+# Read-only checks of qam.tools.research_mcp, run as a fixed module under a time limit.  They read the frozen prediction
+# registers, boot the sealed kernels and check the typed frame maps; none of them writes to the repository.
+
+RESEARCH_TIMEOUT_SECONDS = 180
+
+
+def _research(command: str, **kwargs: Any) -> dict[str, Any]:
+    arguments = json.dumps({key: value for key, value in kwargs.items() if value is not None}, ensure_ascii=False)
+    if len(arguments) > 20_000:
+        raise AuditError("Research tool arguments must fit in 20,000 JSON characters.")
+    result = subprocess.run(
+        [sys.executable, "-X", "utf8", "-m", "qam.tools.research_mcp", command, arguments],
+        cwd=PROJECT_ROOT, capture_output=True, text=True, encoding="utf-8",
+        timeout=RESEARCH_TIMEOUT_SECONDS, check=False,
+    )
+    output = result.stdout.strip()
+    if len(output) > MAX_QAM_OUTPUT_CHARS:
+        return {"returncode": result.returncode, "error": "Response exceeds MCP limit; use a narrower query or limit."}
+    try:
+        data = json.loads(output)
+    except ValueError:
+        return {"returncode": result.returncode, "output": output[-MAX_OUTPUT_CHARS:],
+                "error": result.stderr.strip()[-MAX_OUTPUT_CHARS:]}
+    return {"returncode": result.returncode, "data": data}
+
+
+@mcp.tool()
+def list_prediction_registers() -> dict[str, Any]:
+    """List the frozen prediction registers (v5.6.0, v5.7.0, ...) with recomputed and frozen hashes, the check of
+    their QAM records and the append-only corrections. Read only."""
+    return _research("list-registers")
+
+
+@mcp.tool()
+def list_prediction_register_entries(version: str = "v5.7.0", query: str | None = None, limit: int = 50) -> dict[str, Any]:
+    """List the entries of one frozen register (id, quantity, prediction, fixing date, change label, entry hash),
+    optionally filtered by a text query. Read only."""
+    return _research("register-entries", version=version, query=query, limit=limit)
+
+
+@mcp.tool()
+def read_prediction_register_entry(version: str, entry: str) -> dict[str, Any]:
+    """Read one register entry with its dependency row (derived / set / measured / post hoc), entry hash, QAM claim
+    hash and the corrections that concern it. A withdrawn entry is reported with its reason. Read only."""
+    return _research("register-entry", version=version, entry=entry)
+
+
+@mcp.tool()
+def compare_prediction_registers(previous: str = "v5.6.0", current: str = "v5.7.0") -> dict[str, Any]:
+    """Compare two register versions entry by entry: unchanged / changed / new / withdrawn, changed dependency rows,
+    the table of changes with reasons, and any mismatch with the labels the newer register gives itself. Read only."""
+    return _research("compare-registers", previous=previous, current=current)
+
+
+@mcp.tool()
+def compare_register_measurement(version: str, entry: str, measurement_json: str, store: bool = False) -> dict[str, Any]:
+    """Compare one new measurement with a frozen register entry (recipe register.compare-measurement).
+
+    `measurement_json` is the measurement object, e.g. {"type": "value", "quantity": "m_W", "source": "...",
+    "label": "...", "version": "...", "date": "2027-06-01", "value": "80.3640", "sigma": "0.0050"}. The frozen
+    entry hash is filled in by the tool. Without `store` this is a dry run without a receipt; with `store=true` the
+    request runs through MMA and its receipt is saved in build/qam.sqlite3 (rebuild the index first so the receipt
+    links the premise)."""
+    try:
+        measurement = json.loads(measurement_json)
+    except ValueError as error:
+        raise AuditError(f"measurement_json is not valid JSON: {error}") from error
+    if not store:
+        return _research("compare-measurement", version=version, entry=entry, measurement=measurement)
+    built = _research("measurement-request", version=version, entry=entry, measurement=measurement)
+    if "data" not in built or "error" in built["data"]:
+        return built
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        request = Path(folder) / "register_compare_mml.json"
+        request.write_text(json.dumps(built["data"], ensure_ascii=False), encoding="utf-8")
+        context = _qam_json_path("scripts/qsc_audit/examples/framework_context.json")
+        return _qam_command(["mma", context, str(request), "--summary"], read_only=False)
+
+
+@mcp.tool()
+def list_boot_kernels() -> dict[str, Any]:
+    """List the sealed secure-boot kernels with seal check, size, covered parts, booted register versions, post-hoc
+    and overtaken entries. Read only."""
+    return _research("list-kernels")
+
+
+@mcp.tool()
+def read_boot_kernel_entries(kernel: str = "kernel-v5", query: str | None = None, limit: int = 50) -> dict[str, Any]:
+    """Read the set premises and measured inputs of one sealed kernel, optionally filtered by a text query. Read only."""
+    return _research("kernel-entries", kernel=kernel, query=query, limit=limit)
+
+
+@mcp.tool()
+def run_secure_boot(kernel: str = "kernel-v5", statement: str | None = None, limit: int = 20) -> dict[str, Any]:
+    """Boot one sealed kernel (start check): pass or fail, every rejection, counts per kind, the kernel entries the
+    statements matching `statement` rest on, unused kernel entries and whether the stored boot report is in sync.
+    Older kernels may reject newer statements by design. Read only; the report file is not rewritten."""
+    return _research("boot", kernel=kernel, statement=statement, limit=limit)
+
+
+@mcp.tool()
+def list_frame_maps() -> dict[str, Any]:
+    """List the frame profiles R/M/T/P (Convention F, naming r69) and the three typed maps (quarter turn z -> iz,
+    time reversal z -> conj z, exchange J z = i conj z) with exact matrices, properties and declared domains. Read only."""
+    return _research("frames")
+
+
+@mcp.tool()
+def check_frame_maps() -> dict[str, Any]:
+    """Recompute linearity, antilinearity, involution and the composition J = quarter turn after time reversal from the
+    stored rule lines (checker frame-map-algebra-v1) in a temporary store and return the check receipt. Read only."""
+    return _research("check-frame-maps")
+
+
+@mcp.tool()
+def apply_frame_maps(maps: list[str], frame: str, re: str = "1", im: str = "0") -> dict[str, Any]:
+    """Apply typed frame maps in order to z = re + i*im (exact rationals as strings) starting in `frame`; a map used
+    outside its declared domain is refused (e.g. the quarter turn twice, or any map from R or P). Read only."""
+    return _research("apply-frame-maps", maps=maps, frame=frame, re_part=re, im_part=im)
+
+
 if __name__ == "__main__":
     mcp.run()

@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, MCP-Werkzeuge für Register, Secure Boot und Frame-Abbildungen:** QAM und Hinweise-fuer-LLMs ergänzt; QAM-Paper (nächste Fassung) vorgemerkt.
+
 **29.11.2026, Erkundung H274 (Eindeutigkeit von J, Schur-Komplement) und Setzung SÂ (Vorzeichenbit, Entscheidung des Autors):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: H274 trägt teilweise; Â = +1 als benannte Setzung.
 
 **29.11.2026, Test H273 (auseinanderdriftende Sektoren):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
