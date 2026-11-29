@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H267 (Hand aus der Feldgleichung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
 **29.11.2026, Test H266 (Händigkeitsregel) und Bilanz H263–H265:** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
 
 **29.11.2026, Test H265 (Kopie = Generation, Vorzeichenbit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.

@@ -1,0 +1,22 @@
+====================================================================================================
+H267 (k484)  Hand des Flavor-i: G = -1/2 L(e8) - R(e8) auf Kern und Richtungen; Vergleich mit C
+====================================================================================================
+
+T1 (blind): G = c * L(e8) auf Kern bzw. Richtungen
+  Kern: c_K = -1.500000 (Rest 0.0e+00);  Richtungen: c_R = +0.500000 (Streuung 0.0e+00, Rest 0.0e+00);  Verhaeltnis c_K/c_R = -3.0000
+
+T2 (blind): Phasen bei theta = 2 delta (H247), Flavor-i auf dem Kern = e8 (eindeutig, L = R dort)
+  Flavor-i auf Richtungen = L(e8) (gleiche Hand): Kern -3.000 delta, Richtungen +1.000 delta, Verhaeltnis -3.0
+  Flavor-i auf Richtungen = R(e8) = -L(e8) (Haendigkeitsregel): Kern -3.000 delta, Richtungen -1.000 delta, Verhaeltnis +3.0
+
+T3 (nicht blind): Ladungssektor C(rho, delta) mit einem i
+  delta = 0.7: Kernphase arg(C01 C12 C20) = -3.0000 delta;  Kantenphasen entlang 0->1->2->0 (mit Vorzeichen der T-Eintraege): [np.float64(2.4416), np.float64(2.4416), np.float64(-0.7)]
+  Eigenwerte von C: [-0.196845, 1.223359, 1.973485];  Brannen-Menge mit +delta: [-0.196845, 1.223359, 1.973485];  mit -delta: [-0.196845, 1.223359, 1.973485]
+  -> die Eigenwert-MENGE ist fuer +delta und -delta gleich (k <-> -k); das Vorzeichen der Brannen-Phase steckt nur in der Zuordnung Eigenvektor <-> k.
+  Kantenphasen: mit den T-Vorzeichen (-1, -1, +1) sind es (pi - delta, pi - delta, -delta), ohne sie je -delta; Summe -3 delta (mod 2 pi).
+  Lesart A (Richtungsphase = Brannen-Phase der Eigenwerte): Kern -3 delta, Richtungen +delta, Verhaeltnis -3 -> passt zu gleicher Hand.
+  Lesart B (Richtungsphase = Phase je Kante im Flavor-Ort, ohne T-Vorzeichen): je Kante -delta, Kern = Summe -3 delta, Verhaeltnis +3 -> passt zur Haendigkeitsregel.
+  Das Vorzeichen der Brannen-Phase in Lesart A haengt an der Benennung der Fourier-Moden (k <-> -k); Lesart B an der Umlaufrichtung. Keine ist erzwungen.
+
+Urteil nach Vorab: trägt teilweise (beide Lesarten von C treffen je eine Hand)
+Ende k484.
