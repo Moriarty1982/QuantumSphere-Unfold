@@ -91,3 +91,10 @@ Bestand (Geschwindigkeit, Amplitudenverhältnis, Feldwert), nicht ein additives 
 ## Werkzeugwahl
 Python (mpmath, numpy, scipy) für die Hauptrechnung, Wolfram Language für exakte Identitäten und unabhängige Zahlen. Qiskit nicht: keine
 Schaltung, keine Messsimulation. HDL-Vergleich nicht einschlägig (kein RUN_TAPE, kein endlicher Such- oder Guard-Ablauf).
+
+## Nachtrag 29.11.2026, vor dem ersten Lauf (Präzisierung, kein Kriterium geändert)
+- C7 und C8 werden je in zwei Einheiten angegeben: (i) in der eigenen Flusseinheit der Wand (s mit ψ′ = W′(ψ), ψ auf [−1, 1] normiert) und
+  (ii) mit Anschluss-Normierung (dψ/ds = 1 in der Wandmitte). Für Sinus-Gordon sind beide Werte schon überschlagen (0,8814 und 0,5611); für φ⁶
+  ist nur (i) überschlagen (½ ln 3, gemessen von der Stelle φ² = ½).
+- Teil B wird in beiden Einfallsrichtungen gerechnet. Die Flusskontrolle lautet für Einfall von innen (k₁) |r|² + (k₂/k₁)|t|² = 1, für Einfall
+  von außen |r|² + (k₁/k₂)|t|² = 1. „Amplitudenverhältnis 3^(−1/2)“ meint |t| bei Einfall von außen im glatten Grenzfall.
