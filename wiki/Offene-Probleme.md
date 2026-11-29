@@ -70,6 +70,11 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Test H258/k475, 29.11.2026 (trägt teilweise):** Kopien-Amplituden als eigener Freiheitsgrad mit S₃-äquivarianter Kopplung an die Kantenströme: Wurzel aus H257
+beseitigt, Kopplung bis auf eine Konstante eindeutig, aber die Lage hängt an der Zuordnung der Dreier-Symmetrien (12 Möglichkeiten, Geraden alle 30°, zwei im
+Fenster bei −30° ∓ x/2). Ganzes o gibt K₂ im Wortlaut; Baum-Symmetrie wählt gegen das Fenster; Stärke wieder mit Faktor 2/3. Offen für Fable: Strom-Kopplung,
+Zuordnung aus der Feldgleichung. OP4 offen.
+
 **Test H257/k474, 29.11.2026 (trägt teilweise, Diagnose):** Warum Vorzeichen, Stärke und 2/3 der θ₁₂-Störung nicht schließen: Wirkungen eines Sektors sind
 bei festen Massen blind (G_anti liegt in der unitären Bahn); die Restsymmetrie am Baum tauscht s_b, nicht x; N̂ enthält die Knotenkopie nur als
 b = √(cos(π/6 − x) sin x), sodass analytische Kopplungen e₂ ∝ √x und Lagen um ±80° geben. Linear in x steht die Information nur auf der Kopien-Ebene.

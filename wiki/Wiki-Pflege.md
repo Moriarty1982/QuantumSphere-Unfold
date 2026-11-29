@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H258 (Kopien-Amplituden als Freiheitsgrad):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
 **29.11.2026, Test H257 (Diagnose, warum die Werte nicht schließen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
 
 **29.11.2026, Test H256 (Vorzeichen aus Stabilität):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
