@@ -1,0 +1,48 @@
+==============================================================================================================
+H257 (k474)  Diagnose: Spektrum-Blindheit (D1), Restsymmetrie und Schur-Unterraum (D2), Rang gemeinsamer Invarianten (D3)
+==============================================================================================================
+Vakuum (Massenfit, P = 0): rho0 = 0.99999670, delta_e = 132.732541 Grad (Soll pi/12 - x + 2pi/3 = 132.732385)
+
+D1 (nicht blind): Invarianten eines Sektors entlang kappa * dirn(a) mit Massen-Nachfit
+  a =  -30.0, kappa = 0.0200: max. rel. Aenderung mit Nachfit 4.22e-15, ohne Nachfit 5.31e-03
+  a =  -30.0, kappa = 0.0646: max. rel. Aenderung mit Nachfit 1.33e-15, ohne Nachfit 5.54e-02
+  a =  -30.0, kappa = 0.1500: max. rel. Aenderung mit Nachfit 3.33e-15, ohne Nachfit 2.99e-01
+  a =  +60.0, kappa = 0.0200: max. rel. Aenderung mit Nachfit 7.55e-15, ohne Nachfit 5.31e-03
+  a =  +60.0, kappa = 0.0646: max. rel. Aenderung mit Nachfit 8.88e-16, ohne Nachfit 5.54e-02
+  a =  +60.0, kappa = 0.1500: max. rel. Aenderung mit Nachfit 8.88e-16, ohne Nachfit 2.99e-01
+  a = +150.0, kappa = 0.0200: max. rel. Aenderung mit Nachfit 4.88e-15, ohne Nachfit 5.31e-03
+  a = +150.0, kappa = 0.0646: max. rel. Aenderung mit Nachfit 2.66e-15, ohne Nachfit 5.54e-02
+  a = +150.0, kappa = 0.1500: max. rel. Aenderung mit Nachfit 3.33e-15, ohne Nachfit 2.99e-01
+  D1: mit Nachfit max 7.55e-15 (< 1e-9), ohne Nachfit min 5.31e-03 (>= 1e-4) -> erfuellt
+
+D2 (blind): Restsymmetrie am Baum und Schur-Unterraum in G_anti
+  Baum N^: b numerisch 1.39e-08 (exakt 0, sqrt eines Rundungsrests) -> auf 0 gesetzt
+  Quellen: dA/dx (geladen, ~x), dc/dx-Teil von N^ (~x): [[0.0, 0.0, 0.707107], [0.0, 0.0, 0.0], [0.707107, 0.0, 0.0]], b-Teil von N^ (~ sb sqrt x)
+  Stabilisator (vorzeichenbeh. Permutationen x {1, K}): 4 Elemente, 2 bis auf globales Vorzeichen
+  g = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], K = False: chi(dA/dx) = +1.000000 (Rest 0.0e+00), chi(c-Teil N^) = +1.000000 (Rest 0.0e+00), chi(b-Teil N^) = +1.000000 (Rest 0.0e+00)
+    Familie: g A(x) = A(x)? 0.0e+00, = A(-x)? 5.6e-02;  g N^(x, +) = N^(x, +)? 0.0e+00, = N^(x, -)? 3.7e-01
+    F3-Stoerung P = -sqrt2 sin x j01: g P = +P? 0.0e+00, = -P? 1.1e-01; Lage von g P in G_anti: -30.0000 Grad
+  g = [[0, 0, 1], [0, 1, 0], [1, 0, 0]], K = True: chi(dA/dx) = +1.000000 (Rest 0.0e+00), chi(c-Teil N^) = +1.000000 (Rest 0.0e+00), chi(b-Teil N^) = -1.000000 (Rest 0.0e+00)
+    Familie: g A(x) = A(x)? 0.0e+00, = A(-x)? 5.6e-02;  g N^(x, +) = N^(x, +)? 3.7e-01, = N^(x, -)? 0.0e+00
+    F3-Stoerung P = -sqrt2 sin x j01: g P = +P? 5.6e-02, = -P? 5.6e-02; Lage von g P in G_anti: -150.0000 Grad
+  Sigma nicht trivial: True; x unter Sigma ungerade: False
+    Bild von e1: <e1> -1.0000, <e2> -0.0000, <U>/|U|^2 +0.0000
+    Bild von e2: <e1> +0.0000, <e2> +1.0000, <U>/|U|^2 -0.0000
+    Bild von U: <e1> +0.0000, <e2> -0.0000, <U>/|U|^2 +1.0000
+  Schur in G_anti: Singulaerwerte [2. 0.], Dimension 1
+    Gerade: a0 = -90.000000 Grad bzw. +90.000000 Grad
+  Kontrolle: Schur im ganzen Raum der Kantenstroeme (j01, j12, j02): Dimension 2; Basis [[0.0, 0.0, 1.0], [0.707107, 0.707107, 0.0]]
+  Staerke frei: Rest fuer c in (-1.7, -0.3, 0.3, 1.7): 1.7e-17
+  D2: nicht erfuellt
+  Kandidaten der Kette (Lage in G_anti): F3 -30 Grad, W2D -30 - x/2 = -31.1338 Grad, W1 -30 - x = -32.2676 Grad, H251-Anker -27,7 Grad
+
+D3 (blind): Rang der Gradienten gemeinsamer Invarianten in den 6 Orientierungsrichtungen
+  Datenpunkt (C_fit + P_F3, N^(pi/6 - x)): Rang 4, Singulaerwerte [3.870e+01 5.159e+00 1.814e+00 9.202e-01 9.966e-11 3.236e-11]
+    nur I1..I4: Rang 4;  stationaere Kombination braucht 5 Invarianten, also 4 abgestimmte Verhaeltnisse
+  Baum (C(rho0, pi/12 + 2pi/3), N^(pi/6)): Rang 4, Singulaerwerte [3.646e+01 5.078e+00 2.250e+00 1.084e+00 1.247e-10 4.051e-11]
+  Baum: 3 Sigma-ungerade, 3 gerade Richtungen; reelle Invarianten I1..I5: Gradient ungerade 2.53e-10, gerade 3.16e+01
+  ungerader Gradient (Basis vom Baum) bei x: 8.6185e+00, bei x/2: 6.1009e+00, Exponent 0.4984
+  D3: nicht erfuellt
+
+Urteil nach Vorab: trägt teilweise
+Ende k474.
