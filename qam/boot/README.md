@@ -5,7 +5,7 @@ that verifies every chain from the kernel outward, and a **report** on which set
 
 ```sh
 python -m qam.boot.secure_boot            # start check; exit code 1 if anything is rejected
-python -m qam.boot.secure_boot --report   # rewrite boot_report_v4.md
+python -m qam.boot.secure_boot --report   # rewrite boot_report_v5.md
 python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel, still sealed
 python -m qam.boot.secure_boot --json     # full result
 ```
@@ -32,7 +32,11 @@ was changed.
   the tension laws `bands-S1-max-length` to `bands-S4-coupling-free` (k420) and the reading `frames-doublet-F`
   (frames as states of one field doublet of Convention F). The frame figures also rest on `r67.P` (β_sym inserted from
   the counting postulate). Kernels v1 and v2 do not cover figures and boot as before.
-- `kernel_v4.json` (29 Nov 2026, current, for v5.7.0): 63 set entries and the new field `registers: [v5.6.0, v5.7.0]`
+- `kernel_v5.json` (29 Nov 2026, current, for v5.7.0 with the register addendum r81): as v4, but `sign-bit-open` is replaced by
+  the setting `sign-bit-SAhat` (Â = +1, copy product along the kernel; H272, author decision; `post_hoc: true`), and `J-grading-OP2`
+  names H274 (J = −G² − 5/4, the only involution built from G). The full-model rows of the register v5.7.0 now rest on `sign-bit-SAhat`.
+  Kernel v4 stays sealed as history.
+- `kernel_v4.json` (29 Nov 2026, sealed, superseded by v5): 63 set entries and the new field `registers: [v5.6.0, v5.7.0]`
   (kernels v1–v3 boot the register v5.6.0 only, as sealed). New from the θ₁₂ strand (rounds r77, r78) and the register
   r80: `share-two-thirds` (currents see c_k = (2/3) o_k, H261), `copy-edge-dictionary` (copy k ↔ edge opposite site k,
   H263/H264), `copy-generation` (H264/H265), `node-copy-rule` (H255), `N-hat-placement` (s_b = +1, H173), `delta-e-positive`

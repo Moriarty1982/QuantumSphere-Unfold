@@ -1,6 +1,6 @@
 """Secure boot for the QAM project chains: a sealed kernel of set premises and a start check.
 
-1. **Kernel.** The current kernel (``kernel_v4.json``; ``kernel_v1.json`` to ``kernel_v3.json`` stay sealed as history) lists every premise the project chains may rest on: postulates (J, r67.P),
+1. **Kernel.** The current kernel (``kernel_v5.json``; ``kernel_v1.json`` to ``kernel_v4.json`` stay sealed as history) lists every premise the project chains may rest on: postulates (J, r67.P),
    settings (field value in the level, Dirac principle, N-hat real, ...), identifications, readings, fitted choices,
    placeholders, conventions, cited theorems, and the measured inputs.  Each kernel's SHA-256 is sealed in ``SEALS``;
    any edit of a kernel fails the boot until a new kernel version is sealed.  Overtaken entries carry ``only_for``
@@ -19,12 +19,12 @@
      describes the drawing and is no premise;
    Anything that does not lead back to the kernel is rejected and the boot fails.
 3. **Report.** For every statement (register entry, recipe, store postulate, figure) the report lists the kernel entries it
-   rests on, grouped by class (``boot_report_v4.md``, and the reports of the older kernels, are generated and kept in sync by the tests).
+   rests on, grouped by class (``boot_report_v5.md``, and the reports of the older kernels, are generated and kept in sync by the tests).
 
 Passing the boot proves bookkeeping only: what rests on the kernel is as good as the kernel, and the kernel is set.
 
     python -m qam.boot.secure_boot              # run the start check, exit 1 on rejection
-    python -m qam.boot.secure_boot --report     # rewrite boot_report_v4.md
+    python -m qam.boot.secure_boot --report     # rewrite boot_report_v5.md
     python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel
 """
 
@@ -43,12 +43,15 @@ SEALS = {
     "kernel-v3": "2fb116b64d775e057b39b61c7e1eeed4e12e37b7cb7c928e26e2517dbdc0fe33",
     "kernel-v2": "5de99618cbb8409f15ac4cf138203831ce13fb289b4a060cd3bbcac8af1f0ae0",
     "kernel-v4": "a60458bb5c3930fb7b08411ffd07414b0ab11bee69a7acdf5bdc53c16e800a31",
+    "kernel-v5": "cab318da88001fcb71323dcee73ededd03910b4aa07ae72ad172b95017a37b8b",
 }
 KERNEL_FILES = {"kernel-v1": HERE / "kernel_v1.json", "kernel-v2": HERE / "kernel_v2.json",
-                "kernel-v3": HERE / "kernel_v3.json", "kernel-v4": HERE / "kernel_v4.json"}
+                "kernel-v3": HERE / "kernel_v3.json", "kernel-v4": HERE / "kernel_v4.json",
+                "kernel-v5": HERE / "kernel_v5.json"}
 REPORT_FILES = {"kernel-v1": HERE / "boot_report_v1.md", "kernel-v2": HERE / "boot_report_v2.md",
-                "kernel-v3": HERE / "boot_report_v3.md", "kernel-v4": HERE / "boot_report_v4.md"}
-CURRENT = "kernel-v4"
+                "kernel-v3": HERE / "boot_report_v3.md", "kernel-v4": HERE / "boot_report_v4.md",
+                "kernel-v5": HERE / "boot_report_v5.md"}
+CURRENT = "kernel-v5"
 # Register versions a kernel boots when it does not list them (kernels v1-v3 were sealed before v5.7.0).
 DEFAULT_REGISTERS = ("v5.6.0",)
 DISPLAY_ONLY = "is display only"  # a figure assumption that only describes the drawing is no premise

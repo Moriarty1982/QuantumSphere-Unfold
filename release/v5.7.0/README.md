@@ -18,7 +18,7 @@ publication each need the author's explicit approval (`AGENTS.md`). The author a
 
 ## What is new
 
-- Research layers v4.10.0-r76 to r80 (in `sources/research/parts/v4100-post-release-layers.tex`):
+- Research layers v4.10.0-r76 to r81 (in `sources/research/parts/v4100-post-release-layers.tex`):
   - r76 (written after the v5.6.0 package, first published here): walls and three G₂ copies in the sedenions, ℤ₃ rule, mixing charge, branch sign as a consequence (k452, H237–H245, k459).
   - r77: θ₁₂ strand I, H246–H257. Remark r77.1a corrects H208 (floor 0.3155 and θ₁₂–CP fork held only for single directions and pairs;
     reason: error of search scope, found through model progress). Minimal prediction with K₂ alone, sin²θ₁₂ = 0.3195, stays. H248 was
@@ -28,9 +28,16 @@ publication each need the author's explicit approval (`AGENTS.md`). The author a
   - r79: H270, OP2 without spectral input: Dirac operator compressed onto the J-antisymmetric sector (exploration, partly holds;
     uniqueness of J, compression vs Schur complement and offset ½ instead of β_sym open).
   - r80: dated prediction register of v5.7.0 (as of 29 November 2026), successor of r75 (which stays visible).
+  - r81: addendum before publication, H271–H280. Sign bit as the named setting SÂ (copy product along the kernel; set and read off
+    after the fact; H272: spectrum blind, no mirror, (X₀X₁)X₂ = −τκ); J = −G² − 5/4 the only involution built from G, compression
+    = limit of the Schur complement, offset ½ (H274); drifting lepton sectors, minima π/12 and π/6 (H273); the self-adjusting HC loop neither binds the
+    sectors nor yields φ (H279, refuted); rapidity reading
+    β = ½ ln 3 (H271, H275, H276 partly hold; it rests on the settings u² = 0 at the wall to M and mirror reading ½; H277: u² = 0 means a wall
+    without return path, and the stock gives no reason for it, refuted; H278: the copy-change generator G does not enforce it, partly holds; H280: a rippled
+    wall gives u² = 0 only at the set rotation rate K = 2, partly holds).
 - Package: only the full Companion; build, tests, workflows and guides switched (physics edition sources kept for v5.0.0–v5.6.0).
 
-## Predictions of this version (summary of r80)
+## Predictions of this version (summary of r80 with addendum r81)
 
 Unchanged from r75: normal ordering; Σm_ν = 59.30 ± 0.24 meV; m₁,₂,₃ = 0.379 / 8.808 / 50.11 meV; m_β = 8.87 meV; m_ββ 1.29–4.00 meV;
 R; sin²θ₁₂ readings H9 (0.30862) and H176 (0.3019); θ₂₃, θ₁₃, δ_CP readings of r75; Ω_m = 0.30185; m_W = 80.3615 GeV; m_τ.
@@ -44,7 +51,10 @@ R; sin²θ₁₂ readings H9 (0.30862) and H176 (0.3019); θ₂₃, θ₁₃, δ
 | sin²θ₂₃, full model | 0.49449 | new | model progress |
 | δ_CP, full model | \|δ_CP\| = 101.5°, sign not fixed (≈258.5° with H125) | new | model progress |
 
-Full-model rows are not blind and count only against data published after v5.7.0. The binding table is layer r80.
+| sign bit of the copy currents (input) | setting SÂ (Â = +1), set and post hoc | was "open; chosen by today's data" | model progress (H272; author decision 29 Nov 2026; r81.8) |
+| m_W | 80.3615 ± 0.0018 GeV (counting postulate), unchanged | alternative reading β = ½ ln 3, m_W = 80.3572 GeV recorded, not registered | — (H271, H275, H276 partly hold) |
+
+Full-model rows are not blind and count only against data published after v5.7.0. The binding table is layer r80 with its addendum r81.8.
 
 ## Validation done in the preparation
 

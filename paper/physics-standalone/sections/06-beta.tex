@@ -208,6 +208,40 @@ are one statement, which holds identically in $\beta$ and derives no value. With
 $\sum_j2|\langle j;K_1|j;S\rangle|^2=2\beta^2/(1-\beta^2)=1$ holds exactly at $\beta=1/\sqrt3$, the Hopf value, not at $\bsym$; H165 is \Refuted.
 A survey made for this test lists $37$ attempts in the Companion to derive $\bsym$; none succeeds.
 
+\subsection{The error corridor and a rapidity reading (H271, H275, H276)}
+\label{sec:beta-rapidity}
+
+\paragraph{Corridor (H271).} With $m_W=m_Z\gamma_L/\sqrt{1+\gamma_L^2}$ and PDG 2026 ($80.3625\pm0.0077$\,GeV) the frame offset lies in
+$[0.549252,0.549606]$ at $1\sigma$, $\pm0.06\%$ around $\bsym$ \Established. The rapidity of half the speed of light,
+$\operatorname{artanh}\tfrac12=\tfrac12\ln3=0.5493061$, lies inside ($m_W=80.3572$\,GeV, $-0.68\sigma$); no other Lorentz, frame or offset image of
+$\tfrac12$ lies in the $2\sigma$ window. The number was found after the fact (chance level $3.5$ to $23\%$ by grammar) and differs from the counting postulate
+by $1.0\cdot10^{-4}$ (\rnd{r81}.5).
+
+\paragraph{Wall and field rule (H275, H276).} For a wall $V=\lambda(\phi^2-1)^2$ between an inner and an outer field, the wall equation
+$\phi'=(1-\phi^2)/w$ is the boost equation $d\beta/d\eta=1-\beta^2$: depth in the wall is a rapidity, the field value the velocity, and a
+lossless step between wave numbers is a boost with $\eta=\tfrac12\ln(k_1/k_2)$ whose rapidities add at joined phases. With the field rule
+$\psi'=u\,w\,\psi$ the ratio of the two components grows as $\tanh$ of the depth at a mirror wall ($u^2=+1$) and as $\tan$ at a twist
+($u^2=-1$); the change of basis at the mirror is exactly the rule $x=(1-b)/(1+b)$ of Convention~F, which had been set, so that P, M, R and T lie on
+one flow, M at rapidity $-\ln\bsym$. For $u^2=0$, which exists exactly for at least two walls with at least one mirror, the ratio equals the depth.
+The depth $\tfrac12\ln3$ thus reads $\tfrac12$ (mirror), $0.549306$ ($u^2=0$) or $0.612151$ (twist); only the middle value lies in the window
+\Established{} (exact, Python and Wolfram; \rnd{r81}.6, .7).
+
+The case $u^2=0$ has a simple meaning: splitting the generator at the wall into a forward and a return part, $u=A\,n_++B\,n_-$, gives
+$u^2=-AB$, so $u^2=0$ means that there is no return path (H277, \rnd{r81}.7a). No reason for this was found in the existing framework: stability
+only requires $AB\ge0$, whereas equality of the two sides and conservation of intensity require $|A|=|B|$, that is, mirror or twist. The reading
+$\tfrac12\ln3$ therefore presupposes a wall without return path as a separate assumption that distinguishes the two sides; the W mass leaves only
+$B/A$ between $-0.004$ and $+0.009$ for the return path.
+The copy-change generator $G$ of the field equation does not help either: it distinguishes the two sides only at a mirror wall; there the
+forward and return parts are exactly its eigendirections (eigenvalues $\mp\tfrac12$, sides $\mp\tfrac32$), but $G$ conserves $u^2$ and does not
+enforce a wall without return path (H278, \rnd{r81}.7b; partly holds). If the mirror direction of the wall rotates uniformly at rate $K$
+(a rippled wall with a sense of rotation), this acts as a twist of strength $K/2$, and $u^2=1-K^2/4$ vanishes exactly at $K=2$; a ripple
+without a sense of rotation only weakens the mirror, and nothing fixes $K$ (H280, \rnd{r81}.7c; partly holds).
+
+\paragraph{Status.} That $u^2=0$ holds at the wall through which M is reached, and that its mirror reading is $\tfrac12$, is \emph{set}; the data
+allow $|u^2|\lesssim0.005$, a fine tuning while no reason is known. Neither mechanism gives the counting postulate, H271, H275 and H276 carry only partly, H277 finds no reason for $u^2=0$ (refuted), H278 shows that $G$ does not enforce it, H280 needs the set rate $K=2$,
+and the register stays with it ($m_W=80.3615$\,GeV); the rapidity reading ($m_W=80.3572$\,GeV, $4.3$\,MeV lower) is recorded in
+\rnd{r81}.8 as an alternative, not registered, before the next world average. OP1 stays \Open.
+
 \subsection{One number, five translations}
 \label{sec:beta-translations}
 
@@ -234,6 +268,6 @@ None of the candidates in the Companion meets this profile (\rnd{r30}, Remark~30
 
 \paragraph{Status.}
 \Established: the algebra of Proposition~\ref{prop:beta-symmetric}, the counting roots, Proposition~\ref{prop:beta-saturation},
-the Holst no-go and the Bargmann invariant of the ordered octant readout.  \Conditional: $\bsym=0.5494$ as a frame offset, on the U(1) counting per frame, and the
-equivalence with a frame-dependent area quantum.  \Reading: saturation, irreducibility, crossings, dimension.  \Refuted: H104, H121c, H123b (separation at every $j$), H123d.
+the Holst no-go, the Bargmann invariant of the ordered octant readout, the corridor of H271 and the wall and field-rule identities of H275, H276.  \Conditional: $\bsym=0.5494$ as a frame offset, on the U(1) counting per frame, and the
+equivalence with a frame-dependent area quantum.  \Reading: saturation, irreducibility, crossings, dimension, the rapidity reading $\tfrac12\ln3$ (post hoc, on two settings).  \Refuted: H104, H121c, H123b (separation at every $j$), H123d.
 \Open: OP1, i.e.\ why M counts all spins with weight two and T only $j=\tfrac12$, and why with the Casimir area; since \rnd{r67} this rule is a named postulate, which closes nothing.  The predictions H15, H46 and H96 inherit this status.

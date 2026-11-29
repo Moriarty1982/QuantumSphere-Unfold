@@ -56,6 +56,20 @@
       "new_entries": ["Full-s12", "Full-s13", "Full-s23", "Full-delta"],
       "change": "New rows, no frozen v5.6.0 entry is changed: sin^2 theta_12 = 0.30405, sin^2 theta_13 = 0.02180 (a prediction again: H261 replaces rule (iv), under which theta_13 was an input), sin^2 theta_23 = 0.49449, |delta_CP| = 101.5 deg with sign not fixed (258.5 deg only together with H125). Not blind (Z01 and the factor 2/3 known since H254, sign bit chosen by today's theta_13); criteria (> 3 sigma; for delta_CP both signs excluded at >= 3 sigma) fixed in r80.3; they count only against data published after v5.7.0.",
       "values_change": false
+    },
+    {
+      "id": "C-r81-sign-bit",
+      "date": "2026-11-29",
+      "frozen_version": "v5.6.0",
+      "targets": ["r80.2 (register v5.7.0 before publication): sign bit of the copy currents, from 'open; chosen by today's data' to setting S-A-hat"],
+      "entries": [],
+      "reason": "model progress",
+      "source": "H272 (k489, k489b, k489c): spectrum even in s, 16 symmetries and no mirror, (X0 X1) X2 = -tau kappa, sigma = A-hat; setting note Setzung_Haendigkeit_2026_11_29.md; round r81 (r81.1, r81.2, r81.8)",
+      "status": "entered in the register v5.7.0 (addendum r81.8)",
+      "entered_in": "v5.7.0",
+      "new_entries": [],
+      "change": "Status change only: the sign bit is now the named setting S-A-hat (A-hat=+1, copy product along the kernel), set and read off after the fact; no value and no criterion changes.",
+      "values_change": false
     }
   ]
 }

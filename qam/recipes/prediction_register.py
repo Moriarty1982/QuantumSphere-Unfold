@@ -45,7 +45,7 @@ CORRECTIONS = "register_corrections.json"
 # 29 Nov 2026 (r80) with "to be reserved" as DOI; filling in the reserved DOI and the
 # package commit before publication changes the hash once and is a release step.
 FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d",
-          "v5.7.0": "34f5800a1cf94e0a74a425e679ca8b12db3ceb387f5f1badc99ef8a4177364bf"}
+          "v5.7.0": "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes")
 CHANGE_STATES = ("unchanged", "changed", "new")

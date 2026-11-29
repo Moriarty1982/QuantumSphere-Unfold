@@ -11,7 +11,7 @@ from qam.tools.qamhash import verify
 ROOT = Path(__file__).resolve().parents[2]
 CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
-FROZEN_V570 = "34f5800a1cf94e0a74a425e679ca8b12db3ceb387f5f1badc99ef8a4177364bf"
+FROZEN_V570 = "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -79,7 +79,7 @@ class RegisterV570(unittest.TestCase):
         self.assertEqual(pr.FROZEN["v5.7.0"], FROZEN_V570)
         self.assertEqual(pr.check_frozen(self.new), FROZEN_V570)
         self.assertEqual(pr.check_frozen(self.old), FROZEN_V560)
-        self.assertEqual((self.new["round"], self.new["published"]), ("v4.10.0-r80", "2026-11-29"))
+        self.assertEqual((self.new["round"], self.new["published"]), ("v4.10.0-r80 with addendum v4.10.0-r81", "2026-11-29"))
         self.assertEqual(self.new["predecessor"]["doi"], self.old["doi"])
         self.assertEqual(len(self.new["entries"]), 27)
 

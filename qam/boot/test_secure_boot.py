@@ -59,8 +59,9 @@ class SecureBoot(unittest.TestCase):
 
     def test_kernel_v4_carries_the_theta12_strand_and_register_v570(self):
         v3 = {e["id"] for e in sb.load_kernel(sb.KERNEL_FILES["kernel-v3"])["set"]}
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v4"])
         self.assertEqual(kernel["version"], "kernel-v4")
+        self.assertEqual(sb.kernel_hash(kernel), sb.SEALS["kernel-v4"])
         self.assertEqual(kernel["registers"], ["v5.6.0", "v5.7.0"])
         new = {e["id"]: e for e in kernel["set"]}
         self.assertEqual(set(new) - v3, {"K2-alone", "share-two-thirds", "copy-edge-dictionary", "copy-generation",
@@ -68,10 +69,22 @@ class SecureBoot(unittest.TestCase):
                                          "J-grading-OP2", "compression-OP2", "kernel-symmetric-sector"})
         self.assertTrue(new["sign-bit-open"]["post_hoc"])
         self.assertIn("H261", new["theta13-fixed-by-phi"]["overtaken"])
+
+    def test_kernel_v5_carries_setting_SAhat_and_register_v570(self):
+        v4 = {e["id"] for e in sb.load_kernel(sb.KERNEL_FILES["kernel-v4"])["set"]}
+        kernel = sb.load_kernel()
+        self.assertEqual(kernel["version"], "kernel-v5")
+        self.assertEqual(kernel["registers"], ["v5.6.0", "v5.7.0"])
+        new = {e["id"]: e for e in kernel["set"]}
+        self.assertEqual(set(new) - v4, {"sign-bit-SAhat"})
+        self.assertEqual(v4 - set(new), {"sign-bit-open"})
+        self.assertTrue(new["sign-bit-SAhat"]["post_hoc"])
+        self.assertIn("H274", new["J-grading-OP2"]["source"])
         result = sb.boot(kernel)
         statements = {item["statement"]: item["kernel"] for item in result["statements"]}
         full = statements["register v5.7.0 Full-s13"]
-        for kid in ("share-two-thirds", "copy-edge-dictionary", "copy-generation", "z3-charged-perturbation"):
+        for kid in ("share-two-thirds", "copy-edge-dictionary", "copy-generation", "z3-charged-perturbation",
+                    "sign-bit-SAhat"):
             self.assertIn(kid, full)
         self.assertEqual(statements["register v5.7.0 K2-min-s12"], ["K2-alone", "N-hat-real", "one-field-form"])
         self.assertNotIn("branch-sign-author", statements["register v5.7.0 H227-sum-mnu"])
