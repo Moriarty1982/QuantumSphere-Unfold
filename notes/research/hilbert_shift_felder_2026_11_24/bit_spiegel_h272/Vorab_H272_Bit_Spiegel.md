@@ -64,3 +64,21 @@ Kriterium wie H268 (|z₁₃| < 2, |z₁₂| < 1, |z₂₃| < 2).
 ## Werkzeuge
 Python (eigene Cayley-Dickson-Sedenionen wie k486; Modell über k485) als Hauptrechnung; Wolfram als Gegenprobe (A1 symbolisch, B1 Lösungsraum exakt).
 Qiskit und HDL nicht einschlägig (keine Schaltung, kein RUN_TAPE-Ablauf).
+
+## Nachtrag zur Vorab-Notiz (29.11.2026, nach k489, vor k489c): Folgetest zu B1
+**Stand nach k489 (Commit dieser Notiz enthält k489 und k489_out.txt):** Keine der sieben Einzelspiegelungen hat eine Lösung; die Spiegelung **aller** sieben
+Richtungen hat genau eine (orthogonal, vertauscht mit G, erhält den Kern). B2 nach Kriterium: trägt nicht (Variante M verfehlt das Fenster bei θ₁₃ mit −2,36σ).
+Die Urteilsregel der Vorab-Notiz sah diesen Mischfall nicht vor. Der dort offen gelassene Folgetest wird hier festgelegt.
+
+**Nicht blind:** Die folgenden Aussagen sind vor der Rechnung von Hand hergeleitet; das nötige Vorzeichen (τ = −1 aus H269) ist bekannt. k489c prüft sie nur nach.
+- **C1 (blind):** Alle 128 Vorzeichenmuster ε ∈ {±1}⁷: Für welche gibt es Θ? Erwartung: 16 Muster (8 Vorzeichen-Automorphismen der Oktonionen, je mit und ohne
+  Gesamtspiegelung). Für jedes: ε₁ε₂ε₃, Wirkung auf den Kern, Vertauschen mit G. Frage: Gibt es ein Muster mit ε₁ε₂ε₃ = −1, das die Richtungsanteile **nicht**
+  insgesamt gegen den Kern umdreht? Wenn nein, ist die Gesamtspiegelung J (Kern +, Richtungen −) der einzige Spiegel, und er dreht zugleich die Amplituden o_k um.
+- **C2 (nicht blind):** Für Kopien X_k = u(2πk/3 + ψ, n_k) mit n₀n₁ = τn₂ gilt (X₀X₁)X₂ = −τ·(cos 3ψ + sin 3ψ·e₈) = −τ·κ(ψ), wobei κ(ψ) der mit exp(θG),
+  ψ = −θ/2, mitgedrehte Kern ist (H247). Die rechte Klammerung X₀(X₁X₂) gibt die konjugierte Kernphase. Zyklische Vertauschung ändert nichts, eine Transposition
+  dreht das Vorzeichen um.
+- **C3 (nicht blind):** Für die Feldanteile F_k = (2/3)·o_k·X_k ist A := sign⟨κ, (F₀F₁)F₂⟩ = −τ·sign(cos 3δ)·sign(Re κ) unabhängig von den Vorzeichen der einzelnen
+  n_k; J dreht A um. Mit cos 3δ ≥ 0 (H245) und Re κ > 0 ist A = −τ.
+- **C4 (nicht blind):** Kette A = +1 ⇒ τ = −1 ⇒ σ = +1 (H269, δ = +π/6) ⇒ s = +1 im Gesamtmodell (H268).
+**Wertung:** Auch wenn C1–C4 gelten, ist „A = +1“ (Kopienprodukt gleichgerichtet zum Kern) eine nachträglich gefundene Lesart für ein einzelnes Bit und zählt
+nicht als Herleitung. Gesamturteil dann **trägt teilweise**.
