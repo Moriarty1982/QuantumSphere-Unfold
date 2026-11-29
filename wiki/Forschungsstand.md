@@ -1,6 +1,5 @@
 # Forschungsstand
 
-<<<<<<< HEAD
 ### Turm: Welche Struktur hat die Leck-Scherung? (29.11.2026, Erkundung H289/k506)
 **Trägt teilweise** (Vorab fd668ba; Erkundung mit festen Fragen, teils blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H287, vom Autor gewählt. Die Erkundung sucht keinen weiteren Grund für K = 2.
 - Ausgangspunkt (H287): Für zwei Nullteiler von 𝕊 mit x·y = 0 ist der Durchgang M = L_x L_y nilpotent (M³ = 0) und gleich dem negativen Assoziator.
@@ -12,7 +11,6 @@
 - Kein Stabilitätsrand: Auf dem Weg von einer Kopie zum Nullteiler ist das Maß q = 2(1 − t²)²/(2 − t² + 2t⁴) nie negativ und berührt die Null nur. Der Überschuss der Drehung über die Verzerrung ist 32 ‖x·y‖². Bei K = 2 (H280, H284, H286) wechselt u² dagegen das Vorzeichen.
 - Was der Bestand vorgibt: nichts, was diese Scherung zur Wand zu M macht. Der lineare Fluss des Spin-½-Anteils bei der Tiefe ½ ln 3 gibt 0,549306; das ist die Lesart aus H276 und zählt nach der Vorab-Notiz nicht als Herleitung.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel in der Notiz (Empfehlung: anhalten). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/leck_scherung_h289/Ergebnis_H289_Leck_Scherung.md)
-=======
 ### OP1: Woher kommt die Eingabe ½ der Wandtiefe? (29.11.2026, Test H288/k505)
 **Trägt teilweise** (Vorab 6d49b0d; Identität nicht blind, Turm und Zählregeln blind; Python und Wolfram stimmen überein).
 - Anlass: Die Lesart β = ½ ln 3 braucht zwei Setzungen, u² = 0 und die Eingabe ½ (tanh der Tiefe = ½). Die zweite war seit H271 ohne Herkunft.
@@ -23,7 +21,6 @@
 - Was fehlt: Der Bestand legt M über das Zählpostulat mit Casimir-Fläche fest (1/γ_L = 0,5363, nicht ½). Dass die Wand zu M die Rapidität von G trägt, bleibt gesetzt. Die beiden Setzungen treten nur paarweise auf: Im Fenster liegen „Casimir + Regel des Bestands“ und „j + ½ + Null-Fluss“, die gemischten Paare nicht.
 - Trefferdichte: 5 von 12 Verhältnissen des Bestands liefern ½, ⅓ oder 3; es zählt der Typ der Quelle, nicht die Zahl.
 - Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md)
->>>>>>> origin/main
 ### OP1: Ist die Haftung eine Nullteiler-Eigenschaft, die der Turm vorgibt? (29.11.2026, Test H287/k504)
 **Trägt teilweise** (Vorab 7343bce; teils blind; Python und Wolfram stimmen überein). Die Erwartung war „widerlegt“; ein blinder Teil ging anders aus.
 - Anlass: H286 las u² = 0 als „die Strömung haftet“, algebraisch „u hat einen Kern“. Nullteiler stehen im Turm (H239, H240). Berichtigung vorweg: Die einfache Fassung war schon in H277 verneint (Kontrolle am Sedenion-Nullteiler e₁ + e₁₀); der Vorschlag in H286 hatte das übersehen.
