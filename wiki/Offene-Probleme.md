@@ -193,6 +193,14 @@ den Sektortausch; nur ein selektiver Kollaps auf anderer Achse bricht ihn, mit G
 φ bräuchte es das Gewicht −1,606 (Gegenphase statt Messung). Die HC-Kohärenz bindet die Sektoren nicht, der Überlapp cos²((δ_Im − δ_Re)/2) verstärkt
 die Drift aus H273. φ bleibt Messzahl. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_schleife_phi_h279/Ergebnis_H279_phi_durch_HC_Schleife.md)
 
+**Test H290, 29.11.2026 (k507, trägt teilweise; Teil A nicht blind, Phasen und φ blind):** Für OP3. In der Sprache ℂ ⊕ ℂ⁷ (Kern = ℂ,
+Richtungen = Im 𝕆 ⊗ ℂ) ist das Produkt von 𝕊 eine Formel: (z₁ + w₁)(z₂ + w₂) = [z₁z₂ − h(w₁, w₂)] + [z̄₁w₂ + z₂w₁ + conj(w₁ × w₂)].
+Daraus folgen exakt die Kopien als reelle Formen bei θ = kπ/3 (H237), die Leck-Energie 42 sin² 3θ (H238), das S₃ aus Phase e^{2πi/3} und
+Konjugation (H241), der Spin-Lift als Phase −i/2 und −3i/2 (H247) und die Nullteiler als Nullvektoren (H289). Messbar im Kern sind nur
+geschlossene Phasensummen (Tripel; nachträglich auch Vierer). Für φ ist die vorab festgeschriebene Kandidatenmenge leer: Jede Richtung
+trägt eine feste Phase, Nullstellen und Extrema liegen nur bei π/12, π/8, π/6 und um π/4 verschoben. φ bleibt Messzahl, OP3 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md)
+
 **Test H236, 28.11.2026 (k451):** Für OP3. Doppelzählung geklärt: φ trägt den Lepton-Versatz, q (H167) ist nur das Vorzeichen der Zweigwahl (2σ-Bereich q ∈ [−0,029; 0]); kein Urteil aus H221–H235 kippt, H227-Vorhersagen unverändert — trägt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/doppelzaehlung_h236/`.
 
 **Test H235, 28.11.2026 (k450):** Für OP3. Casimir-Verdrehung mit Zählgewichten (Im 2, Re 1) bricht den Sektortausch, aber ein reiner φ-Term lässt x_ν,pred = 0,0630 (+9,2σ) unverändert, und x ist nur lokal stabil — widerlegt. Nachträglich: q-Fit (H167) und φ tragen den Versatz im H225-Modell doppelt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/casimir_verdrehung_h235/`.
