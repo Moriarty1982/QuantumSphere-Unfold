@@ -1,0 +1,55 @@
+Ausgabe von k506b_gegenprobe.wl (Wolfram Language, Cloud-Kern, zustandslos; Kopf + Teil 1 und Kopf + Teil 2 je in einem Aufruf, 29.11.2026).
+Warnungen: "Symbol::undefined2" (betrifft nur lokale Namen T, T4, T5, LL, MM in Funktionsruempfen) und die Sammelmeldung
+"General::messages". Keine weiteren Meldungen. Alle Vergleiche sind exakt (ganze oder rationale Zahlen, symbolisch in t, phi, theta).
+
+H289 (k506b) Gegenprobe, exakt
+Basis-Nullteiler: 84 (alle mit a in 1..7, b in 9..15, b != a+8: True); Paare mit x y = 0: 336
+Teil 1
+A0 M^T = L_y L_x fuer alle: True
+A1 Eigenwerte von M^T M (Quadrate der Singulaerwerte), Tally ueber alle Paare: {{{0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2}, 336}}
+   Eigenwerte von (M^2)^T M^2: {{{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4}, 336}}
+A2 [[M, M^T], M] = 2 M fuer alle: True
+   Raenge von M, M^2, M^3 (Tally): {{{8, 2, 0}, 336}}
+   Eigenwerte von H = [M, M^T] (Tally): {{{-2, -2, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2}, 336}}
+A3 M verschwindet auf span(1, e8) und bildet nicht dorthin ab: True
+   Casimir H^2/4 + (M M^T + M^T M)/2, Eigenwerte (Tally): {{{0, 0, 3/4, 3/4, 3/4, 3/4, 3/4, 3/4, 3/4, 3/4, 2, 2, 2, 2, 2, 2}, 336}}
+A4 tr(M^2) = 0 fuer alle: True
+D1 M^2: Rang, Rang des Quadrats (Tally): {{{2, 0}, 336}}
+D2 L_x L_y L_x: {{{4, 4}, 336}}
+D3 M + M^T: {{{12, 12}, 336}}
+   Kontrolle R: R_x z = z x am Beispiel: True
+D5a R_x R_y: {{{8, 2, 0}, 336}}
+D5b L_x L_y R_x R_y: {{{2, 0}, 336}}
+E1 N = M^2: N N^T N = 4 N fuer alle: True
+   Wandalgebra am Beispiel: j = n+n- - n-n+, i = n+ - n-, k = n+ + n-: j^2 = 1': True, i^2 = -1': True, k^2 = 1': True, i j + j i = 0: True, Rang von 1': 4
+N1 [J, M] = 0 fuer alle: True; tr(J M) = 0: True; verschiedene Abbildungen: 252; Rang der linearen Huelle: 63
+   L_e8 = -J und R_e8 = +J auf den 14 Richtungen: True
+N2 Lie-Abschluss der 48 Scherungen einer Komponente (48 Paare): Dimensionen je Schritt {18, 68, 96, 96}; alle Elemente vertauschen mit J: True; komplex spurfrei: True
+   Rang zusammen mit allen 336 Scherungen: 96 (sl(7, C): 96)
+E2 symbolisch: -tr(T^2) = 32 (-1 + t)^2 (1 + t)^2; ||T||^2 = 32 - 16 t^2 + 32 t^4; ||x y||^2 = (-1 + t)^2 (1 + t)^2
+   q(t) = 2 (-1 + t^2)^2 / (2 - t^2 + 2 t^4); q'(1) = 0; q''(1) = 16/3
+F1 symbolisch in phi: psi(x) psi(y) = 0: True; L_psi(x) L_psi(y) = M: True; psi M psi^T = M: True
+F2 symbolisch in theta: Assoziator-Energie A(theta) = 1344; Summe tr(T^2) = -1344
+N3 Bild von M^2 am Beispiel aufgespannt von: {{0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0}, {0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0}}; w = e6 + e13: w y = 0: True, w x = 0: False
+
+Teil 2
+C2 Muster {1, 1, 1}: Paare 72; (Rang M, Rang M^2): {{{0, 0}, 24}, {{2, 0}, 48}}
+C2 Muster {1, 1, -1}: Paare 72; (Rang M, Rang M^2): {{{0, 0}, 24}, {{2, 0}, 48}}
+C2 Muster {1, -1, 1}: Paare 72; (Rang M, Rang M^2): {{{0, 0}, 24}, {{2, 0}, 48}}
+C2 Muster {1, -1, -1}: Paare 72; (Rang M, Rang M^2): {{{0, 0}, 24}, {{2, 0}, 48}}
+C2 Muster {-1, 1, 1}: Paare 72; (Rang M, Rang M^2): {{{0, 0}, 24}, {{2, 0}, 48}}
+C2 Muster {-1, 1, -1}: Paare 72; (Rang M, Rang M^2): {{{0, 0}, 24}, {{2, 0}, 48}}
+C2 Muster {-1, -1, 1}: Paare 72; (Rang M, Rang M^2): {{{0, 0}, 24}, {{2, 0}, 48}}
+C2 Muster {-1, -1, -1}: Paare 0; (Rang M, Rang M^2): {}
+C3 HS(5): Kandidaten 930; Nullteiler 588; Kern-Dimensionen {{8, 168}, {12, 252}, {4, 168}}
+   Paare mit x y = 0: 5040
+   (Kern L_x, Kern L_y, Rang M, Rang M^2, Rang M^3, Einordnung), Anzahl:
+   {{8, 8, 16, 4, 0, Scherung}, 1344}
+   {{12, 12, 12, 2, 0, Scherung}, 1344}
+   {{12, 12, 14, 4, 0, Scherung}, 672}
+   {{4, 4, 24, 18, 16, nicht nilpotent}, 336}
+   {{4, 12, 16, 10, 8, nicht nilpotent}, 336}
+   {{12, 4, 16, 10, 8, nicht nilpotent}, 336}
+   {{12, 12, 8, 2, 0, Scherung}, 336}
+   {{12, 12, 16, 10, 8, nicht nilpotent}, 336}
+   Scherungen (M^3 = 0): 3696 von 5040
