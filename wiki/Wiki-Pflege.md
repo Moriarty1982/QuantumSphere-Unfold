@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H295 (Lage der Generationen gegen H242/H265):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: verträglich, Lage bleibt Setzung.
+
 **29.11.2026, Test H293 (Lage der Generationen, Vorzeichenbit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, SÂ bleibt Setzung.
 
 **29.11.2026, Test H294 (Kern scharf, Richtungsphase gemischt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt, φ bleibt Messzahl.

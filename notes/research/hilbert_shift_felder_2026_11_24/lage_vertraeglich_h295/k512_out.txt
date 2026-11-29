@@ -1,0 +1,49 @@
+====================================================================================================
+H295 (k512)  Lage 'keine Gerade' gegen H242 und H265; i = +-2G; vierte Richtung
+====================================================================================================
+
+Vorpruefung: auf den 14 Richtungen  max|L(e8) - 2G| = 0.0e+00,  max|R(e8) + 2G| = 0.0e+00,  max|R(e8) + L(e8)| = 0.0e+00
+  Kontrolle H293: (N) [1], (G) [-1]
+
+T1 (epsilon): Felder exp(delta I) U_k(0), Flavor-i = I_alg; loesende sigma bei delta = pi/12, alle Faelle
+  Phase mit L(e8), Algebra mit L(e8) (C-linear (eine Drehung)): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  Phase mit L(e8), Algebra mit R(e8) (antilinear): (N) {'[-1]': 1344};  (G) {'[1]': 336}
+  Phase mit R(e8), Algebra mit L(e8) (antilinear): (N) {'[-1]': 1344};  (G) {'[1]': 336}
+  Phase mit R(e8), Algebra mit R(e8) (C-linear (eine Drehung)): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  Kontrolle: exp(delta L(e8)) u(phi, n) = u(phi - delta, n): True;  exp(delta R(e8)) u(phi, n) = u(phi + delta, n): True
+
+T2 (pi): loesende sigma fuer alle 6 Bijektionen Ort -> Kopie, alle Faelle, delta = pi/12
+  pi = (0, 1, 2): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  pi = (0, 2, 1): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  pi = (1, 0, 2): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  pi = (1, 2, 0): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  pi = (2, 0, 1): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  pi = (2, 1, 0): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+
+T3 (H242): Kern-Relationen fuer die Stroeme von (N) und fuer die Felder
+  Stroeme (N) am Baum: paarweise Skalarprodukte [0.0, 0.0, 0.0]
+  Schlussrest span{1, K1, K2, K3} der Stroeme ueber delta: (N) max|Rest - |sin 6 delta|| = 3.2e-15;  (G) max|Rest - |sin 6 delta|| = 3.2e-15;  am Baum pi/12: (N) 1.000000, (G) 1.000000
+  Schlussrest der Felder selbst: (G) max|Rest - |sin 3 delta|| = 1.6e-15 (H242);  (N) kleinster Rest ueber delta = 1.000000 (Produkte verlassen den Spann)
+  (N) am Baum, gedrehte Kern-Relation: K1K2 = +1.000000 (2G)K3 [Rest 1e-15; Anteil an K3: -1.4e-15];  K2K3 = +1.000000 (2G)K1 [Rest 1e-15; Anteil an K1: -1.3e-15];  K3K1 = +1.000000 (2G)K2 [Rest 1e-15; Anteil an K2: -1.4e-15];  K2K1 = -1.000000 (2G)K3 [Rest 1e-15; Anteil an K3: +1.4e-15];  K3K2 = -1.000000 (2G)K1 [Rest 1e-15; Anteil an K1: +1.3e-15];  K1K3 = -1.000000 (2G)K2 [Rest 1e-15; Anteil an K2: +1.4e-15]
+  (G) am Baum, gedrehte Kern-Relation: K1K2 = -1.000000 (2G)K3 [Rest 1e-15; Anteil an K3: +1.4e-15];  K2K3 = -1.000000 (2G)K1 [Rest 1e-15; Anteil an K1: +1.3e-15];  K3K1 = -1.000000 (2G)K2 [Rest 1e-15; Anteil an K2: +1.4e-15];  K2K1 = +1.000000 (2G)K3 [Rest 1e-15; Anteil an K3: -1.4e-15];  K3K2 = +1.000000 (2G)K1 [Rest 1e-15; Anteil an K1: -1.3e-15];  K1K3 = +1.000000 (2G)K2 [Rest 1e-15; Anteil an K2: -1.4e-15]
+  alle 1344 Faelle (N): Koeffizienten (K1K2, K2K3, K3K1) gegen (2G)K3, (2G)K1, (2G)K2: {(1.0, 1.0, 1.0): 1344}
+  alle 336 Faelle (G): {(-1.0, -1.0, -1.0): 336}
+
+T4 (vierte Richtung): n3 = (n0 n1) n2, viertes Feld u(alpha3, n3); so(4)-Pruefgleichung bei delta = pi/12
+  n3 = +e7;  Komplement der Strom-Geraden: e1, e2, e4, e7
+  kleinster Rest ueber alpha3 (Schritt 0,25 Grad) und sigma: 0.971825 bei alpha3 = 3 Grad, sigma +1, lambda 0.5000;  groesster: 0.971825
+  Kontrolle: die drei alten Relationen allein: Rest 1.4e-15
+  Vergleich: vier Felder mit gleicher Phase alpha: kleinster Rest 2.99e-16 bei alpha = 15 Grad, sigma -1, lambda 2.0000
+
+T5 (Kernphase, Bericht): niedrigste Kernwoerter der drei Felder; Winkel im Kern (Grad, mod 180) je Grad
+  (G), delta = Baum pi/12: Grad 2: [0.0];  Grad 3: [45.0, 135.0];  Grad 4: [0.0];  Grad 5: [45.0, 135.0];  Grad 6: [0.0, 90.0]
+  (G), delta = pi/12 - phi: Grad 2: [0.0];  Grad 3: [38.1972, 141.8028];  Grad 4: [0.0];  Grad 5: [38.1972, 141.8028];  Grad 6: [0.0, 76.3943, 103.6057]
+  (N), delta = Baum pi/12: Grad 2: [0.0];  Grad 4: [0.0];  Grad 6: [0.0, 60.0, 90.0, 120.0]
+  (N), delta = pi/12 - phi: Grad 2: [0.0];  Grad 4: [0.0];  Grad 6: [0.0, 60.0, 76.3943, 103.6057, 120.0]
+  zum Vergleich: 3 delta = 45 bzw. 38.1972 Grad; 6 delta = 90 bzw. 76.3943 Grad; 4 pi/3 = 240 = 60 mod 180
+
+T6 (nicht blind): Gesamtmodell (k485), s = +1, Bijektionen aus H265
+  s = +1, pi = id                    Lage   -31.134  delta_e +132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  J +0.03255  passt True
+  s = +1, pi = (0 1)                 Lage   -28.866  delta_e +132.638  s12 0.30501 ( +0.22s)  s23 0.49438 ( +1.43s)  s13 0.02193 (  -0.98s)  dCP  +100.79  J +0.03275  passt True
+  s = +1, pi = (0 2)                 Lage  -148.866  delta_e +132.638  s12 0.31353 ( +1.55s)  s23 0.50547 ( +2.09s)  s13 0.00828 ( -25.36s)  dCP  +104.09  J +0.02030  passt False
+Ende k512.

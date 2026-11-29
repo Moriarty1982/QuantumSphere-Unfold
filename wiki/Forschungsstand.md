@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP4: Lage der Generationen ist mit dem Bestand verträglich; i = ±2G keine eigene Wahl (29.11.2026, Test H295/k512)
+**Trägt** im Sinn von „verträglich“ (Vorab b8dac7e; überwiegend nicht blind, Erwartungen vorab notiert; Python und Wolfram exakt stimmen überein). Die Lage selbst bleibt gesetzt.
+- Auf den Richtungen ist L(e₈) = 2G = −R(e₈). Erzeugt derselbe Operator die Brannen-Phase und das Flavor-i (ℂ-lineares Wörterbuch), dann ist das Vorzeichen unabhängig von L/R: +1 für „keine Gerade“, −1 für „Gerade“. Die Wahl i := −2G aus H293 entsprach einem antilinearen Wörterbuch.
+- Das Vorzeichen hängt nicht an der Zuordnung Ort → Kopie (alle sechs Bijektionen gleich); H265 bleibt unverändert.
+- Die alte Kern-Definition K₃ = K₁K₂ (H242) gilt für die Ströme, um 6δ gedreht: K_aK_b = ℓ·exp(6δ·2G)K_c. Bei δ = 0 ist das die alte Definition, am Baum π/12 steht das Flavor-i davor. Die Kern-Gerade ist in dieser Lage die Gerade der Ströme; die Generationen stehen auf drei der vier Richtungen ihres Komplements.
+- Die vierte Richtung des Komplements kann nicht als vierte Generation eintreten: so(4)-Rest² = 17/18 für jede Phase.
+- Bericht: Im Kern zeigt eine Gerade am Baum den Winkel 3δ = 45° ab Grad 3, die Lage ohne Gerade erst ab Grad 6 den Winkel 6δ = 90°.
+- Stand nach H293/H295: Sind die Ströme Kommutatoren der Generationsfelder und ist das Wörterbuch ℂ-linear, dann ist SÂ gleichbedeutend mit „keine Gerade“. Es bleibt eine einzige geometrische Setzung. Register unverändert, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_vertraeglich_h295/Ergebnis_H295_Lage_Vertraeglich.md)
+
 ### OP4: Lage der Generationen und Vorzeichenbit (29.11.2026, Test H293/k510)
 **Trägt teilweise** (Vorab 3b8ba3f; Lösbarkeit und erwartetes Vorzeichen nicht blind, Robustheit, Zwischenlagen und verbleibende Wahlen blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H291, vom Autor gewählt.
 - Aufbau: Generationsfelder U_k = u(2πk/3 − δ, n_k); Kantenströme als Kommutatoren Y_ab = ½[U_a, U_b] (H264); Prüfgleichung aus H269 (Flavor-Algebra mit i := 2G).
