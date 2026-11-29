@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Händigkeitsregel (29.11.2026, Test H266/k483, mit Bilanz H263–H265)
+**Trägt teilweise** (Vorab 4dfe13f; Python und Wolfram stimmen).
+- Exakt: L(e₈) = R(e₈) auf dem Kern, L(e₈) = −R(e₈) auf den Kopien-Richtungen (L dreht um −90° im Kopien-Kreis). Die Hand ist nur auf den Richtungen sichtbar.
+- Unter der Matrix-Konvention „Zeile = linker Faktor“ gibt **gleiche Hand** für Masse und Strom das Daten-Vorzeichen (−31,13°); die Händigkeitsregel
+  (entgegengesetzte Hand) gibt den verworfenen Zweig (+148,87°, θ₁₃ −22σ).
+- Die Kopien-Algebra legt die Matrix-Konvention nicht fest. Das Bit ist damit die eine Frage, ob Flavor-Matrizen auf die Oktonion-Richtungen von links oder
+  rechts wirken. Hinweis für Fable (ungeprüft): In D_θ wirken die Richtungen über L(u_θ(eᵢ)) (H247). OP4 bleibt offen.
+
 ### θ₁₂-Störung: „Kopie = Generation“ und Vorzeichenbit (29.11.2026, Test H265/k482)
 **Trägt teilweise** (Vorab 99989ea; Python und Wolfram stimmen).
 - Von den 6 Bijektionen Ort → Kopie liegen zwei im Fenster (id = Z01, (0 1) = Z11): die mit der Knotenkopie (H255) verträglichen. N̂ (H173) lässt id und (0 2)
