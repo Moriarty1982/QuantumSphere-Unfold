@@ -1,0 +1,37 @@
+k492b_gegenprobe.wl, ausgefuehrt am 2026-11-29 ueber den Wolfram-Dienst (ein Block, zustandsloser Kernel).
+
+Warnungen des Laufs (aendern keinen Wert):
+- Symbol::undefined2 (Vorab-Pruefer: lokale Symbole L, A, B des Module als "undefiniert" gemeldet)
+- NSum::precw (Startwert 1.8647 in Maschinengenauigkeit; die Wurzel wird danach mit WorkingPrecision 30 verfeinert)
+- Infinity::indet (-Infinity + Infinity) aus der NSum-Restabschaetzung, mehrfach
+- General::stop, General::messages
+
+Rueckgabewert (Print-Zeilen, gesammelt):
+A1 DSolve phi' = 1 - phi^2, phi(0) = 0: Tanh[s]
+A1 Rest tanh(a+s) - (tanh a + tanh s)/(1 + tanh a tanh s) = 0
+A1 ArcTanh[1/2] - Log[3]/2 = 0
+A2 Stufe - Boost(1/2 ln(k1/k2)) = {{0, 0}, {0, 0}}
+A2 zwei Stufen - Boost(eta1+eta2) = {{0, 0}, {0, 0}}
+A2 Det = 1;  r bei 3:1 = 1/2
+A3 gamma_L = 1.86469976461  beta_sym = 0.549405640975
+A3 symbolisch: (1-x)/(1+x) - Tanh[-Log[x]/2] = 0
+A3 symbolisch: Sinh[2 ArcTanh[b]] Sinh[-Log[b]] = 1
+A3 1/x = 3.312941534  e^(2 beta_sym) = 3.000597039
+A4 symbolisch: Integrate[k^2 Exp[-2 n k]]/n summiert = -PolyLog[4,p]/4; Verhaeltnis bei p = -1: -(7/8)
+A4 numerisch p = -1: -0.875000000000;  p = 1/4: 0.234787707435 gegen 0.234787707435
+A4 gleiche Summe ln3, eta1 = ln3/4: 0.1696319801
+B a = 0.00100: |r| ODE = 0.499990130558  Eckart = 0.499990130558  |t| aussen->innen = 0.5000032898
+B a = 0.100: |r| ODE = 0.415292019165  Eckart = 0.415292019165  |t| aussen->innen = 0.5252087010
+B a = 1.00: |r| ODE = 0.00186743621932  Eckart = 0.00186743621932  |t| aussen->innen = 0.5773492625
+B Grenzwerte: Limit a->0 Eckart = 1/2;  1/Sqrt[3] = 0.5773502692
+C Omega = 0.5671432904  ln(1+sqrt2) = 0.8813735870  (2/Pi) ln(1+sqrt2) = 0.5610998523  tanh(1/2) = 0.4621171573
+C phi^6: DSolve-Probe phi = Sqrt[(1+Tanh[s])/2]: Rest phi' - phi(1-phi^2) = 0
+C phi^6 Anschluss: 0.1942090498;  Sinus-Gordon: psi = (4 ArcTan[E^x])/Pi - 1 = 1/2 bei x = Log[Cot[Pi/8]]
+C Zaehlsumme bei gamma(ln3/2) = 0.000472478;  beta_sym - ln3/2 = 0.0000994966
+E Turm innen: {0.500000000, 0.549306144, 0.617387082, 0.720771697, 0.909249196, 1.52317401}
+E Turm aussen: {0.500000000, 0.462117157, 0.431808181, 0.406831323, 0.385778885, 0.367715549, 0.351991912}
+E artanh(ln3/2) - artanh(beta_sym) = -0.0001425;  tanh(beta_sym) = 0.5000746188
+Kontrolle: ln(1+sqrt2)/cos(theta_W) - 1 = 0.0001146
+
+Hinweis: Brueche (1/2, -(7/8), Log[Cot[Pi/8]]) erschienen in der Dienstausgabe zweizeilig gesetzt und sind hier einzeilig wiedergegeben.
+Log[Cot[Pi/8]] = Log[1 + Sqrt[2]].

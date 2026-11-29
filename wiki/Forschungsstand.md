@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Rapidität aus der Wand zwischen innerem und äußerem Feld (29.11.2026, Test H275/k492)
+**Trägt teilweise** (Vorab 18d612f, Nachtrag db94761; überwiegend nicht blind; Python und Wolfram stimmen).
+- Frage des Autors: Erklärt die Wechselwirkung von innerem und äußerem Feld, warum die Rapidität der übergeordneten Stufe bei uns als Geschwindigkeit gilt (H271, β_sym ≈ ½ ln 3)?
+- Hergeleitet: Die Wandgleichung aus k449, φ′ = (1−φ²)/w, ist die Boost-Gleichung. Die Tiefe in der Wand ist eine Rapidität, der Feldwert die zugehörige Geschwindigkeit. Eine Stufe zwischen zwei Wellenzahlen ist ein Boost mit η = ½ ln(k₁/k₂) und Reflexion r = tanh η; über Wände ohne Zwischenphase addieren sich die η. Der Casimir-Spalt (−7/8) hängt dagegen nur vom Produkt der Reflexionen ab und kennt keine Rapidität.
+- Im Bestand steckt schon eine zweite Rapidität: 1/γ_L = tanh(−ln β). Der glatte Fall (b = ½, β = 1/√3, k395/k396) ist genau eine Wand mit Verhältnis 3 : 1 und η = ½ ln 3.
+- Nicht hergeleitet: dass wir η selbst als β_sym ablesen. β_sym ist im Modell ein Amplitudenverhältnis; als solches gibt die Wand nur ½ (−275σ) oder 1/√3 (+152σ). Linear gleich η ist allein die Tiefe in der Wand. Dafür braucht es die neue Setzung „innerer Feldwert = Lage in der äußeren Wand, in Wandbreiten“.
+- Von elf vorab festen Kandidaten liegt nur ½ ln 3 im Korridor (seit H271 bekannt, kein neuer Beleg). Eine Sinus-Gordon-Wand gäbe 0,561 oder 0,881. Das Zählpostulat erreicht der Mechanismus nicht. Zufallskontrolle: ln(1+√2) trifft m_W/m_Z auf 1,0σ ohne Grund.
+- Das Register v5.7.0 bleibt beim Zählpostulat (m_W 80,3615 GeV); ½ ln 3 (80,3572 GeV) bleibt Alternativlesart. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)
+
 ### OP1: Fehlerkorridor von β_sym und Lorentz-Lesart von ½ (29.11.2026, Test H271/k488)
 **Trägt teilweise** (Vorab 66be8de; artanh ½ nicht blind; Python und Wolfram stimmen).
 - Das m_W-Fenster (PDG 2026, 2σ) erlaubt nur β ∈ [0,549074; 0,549784], also ±0,06 % um β_sym. 2^(1−γ_L) liegt bei −1,47σ darin.
