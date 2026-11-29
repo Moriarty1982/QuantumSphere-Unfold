@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278 und H280 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde r81)
+# Kurzfassung H275 bis H278, H280 und H281 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -63,6 +63,19 @@ legt K fest (H280).
 **English:** If the mirror direction of the wall rotates uniformly at rate K (a rippled wall with a sense of rotation), this acts as a twist of
 strength K/2, and u² = 1 − K²/4 vanishes exactly at K = 2; a ripple without a sense of rotation only weakens the mirror, and nothing fixes K (H280).
 
+## Ergänzung H281 (29.11.2026, trägt teilweise)
+Ein Satz, anzuhängen nach der Ergänzung H280. Nur verwenden, wenn der Autor die Lesart annimmt (Weggabel in der Ergebnis-Notiz).
+
+**Deutsch:** Liest man die Kopplungen der beiden Lepton-Sektoren als ein Element der Wandalgebra (Im-Sektor in der Verdrehungsebene, Re-Sektor in
+der Spiegelebene), so ist der Sektortausch die Multiplikation mit der Spiegeleinheit, und die Struktur „Im = i · Re bei gleicher Stärke“ ist
+dieselbe Aussage wie „Spiegel und Verdrehung gleich stark“; der Versatz φ wäre dann der Rest mit K = 2 cos 2φ, dessen Lesart je nach Normierung
+knapp innerhalb oder außerhalb des Fensters der W-Masse liegt (H281, Lesart gesetzt).
+
+**English:** Reading the couplings of the two lepton sectors as one element of the wall algebra (Im sector in the twist plane, Re sector in the
+mirror plane), the sector exchange is multiplication by the mirror unit, and the structure "Im = i · Re at equal strength" is the same statement as
+"mirror and twist of equal strength"; the offset φ would then be the remainder with K = 2 cos 2φ, whose reading lies just inside or just outside
+the W-mass window depending on the normalisation (H281, reading posited).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -71,7 +84,10 @@ strength K/2, and u² = 1 − K²/4 vanishes exactly at K = 2; a ripple without 
 - H277: hergeleitet u² = 0 ⇔ kein Rückweg; kein Grund im Bestand (widerlegt); gesetzt bleibt die Wand ohne Rückweg.
 - H278: hergeleitet G-Eigenrichtungen = Einbahn-Richtungen an einer Spiegelwand, u² erhalten; gesetzt die Übertragung von G auf eine Spiegelwand.
 - H280: hergeleitet gedrehter Spiegel = Verdrehung K/2, u² = 1 − K²/4; gesetzt K = 2.
+- H281: hergeleitet Sektortausch = Ad(k) (Sektoren als Seiten) bzw. L_j (Im = Verdrehung, Re = Spiegel), Familie mit Norm 0, K = 2 cos 2φ;
+  gesetzt die Einbettung, die Lesart als Erzeuger und die Normierung.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
-  `../kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md`.
+  `../kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md`,
+  `../sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md`.

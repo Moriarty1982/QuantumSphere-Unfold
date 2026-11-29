@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1/OP3: Sektortausch und Seitentausch der Wand (29.11.2026, Test H281/k498)
+**Trägt teilweise** (Vorab b816735; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage des Autors: Was ist, wenn man das Linke über das Rechte legt, also den Tausch der beiden Lepton-Sektoren (H225) und den Seitentausch der Wand (H277) als dieselbe Symmetrie liest?
+- Aufbau: Die Kopplungen der beiden Sektoren (c_Im = i c_Re bei gleicher Stärke) werden als ein Element der Zwei-Wand-Algebra gelesen. Der Sektortausch ist dann in allen 16 geprüften Einbettungen eine einfache Operation der Wand.
+- Sektoren als Seiten: Der Sektortausch ist genau ein Seitentausch (Ad(k)). Der Fixpunkt π/8 ist dann der reine Spiegel, und der Datenpunkt liegt weit von der Wand ohne Rückweg (Lesart 0,519 bzw. 0,538 statt 0,549).
+- Im-Sektor als Verdrehung, Re-Sektor als Spiegel: Der Sektortausch ist die Multiplikation mit der Spiegeleinheit. Die Sektorstruktur aus H170 ist dieselbe Aussage wie „Spiegel und Verdrehung gleich stark“ (H276). φ ist der Rest: K = 2 cos 2φ, bei φ = 0 ist u² = 0. Mit dem gemessenen φ gibt die Normierung aus H276 β = 0,548961 (außerhalb, −2,6σ), die aus H277 β = 0,549220 (innerhalb, −1,2σ). Nach dem vorab festen Kriterium zählt das nicht.
+- Bindung: Der gemeinsame Winkel ist eine Linksmultiplikation, der Winkelabstand eine Rechtsmultiplikation. G mit seinem Rechtsgewicht würde die Sektoren im Verhältnis −3 : 1 auseinanderdrehen, gegen die Daten. Ein Zusammenhang erster Ordnung zwischen φ und β_sym besteht nicht.
+- Gesetzt: die Einbettung, die Lesart als Erzeuger an der Wand, die Normierung. Register bleibt beim Zählpostulat, φ bleibt Messzahl. OP1 und OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md)
 ### OP3: φ durch die HC-Schleife (29.11.2026, Test H279/k496)
 **Widerlegt** (Vorab 2410b8a; Teile A1/A2, B0, B1 nicht blind; Python mit Qiskit und Wolfram stimmen überein).
 - Frage: Folgt der gemeinsame Versatz φ = 0,0395773 aus dem HC (der selbstjustierenden HC-Schleife aus k395/k396)?
