@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Kopie↔Kante-Wörterbuch wählt die Zuordnung (29.11.2026, Test H263/k480)
+**Trägt teilweise** (Vorab 721773c; Python und Wolfram stimmen). Weg 2 nach der Bilanz H254–H262.
+- Das Wörterbuch „Kopie k ↔ Kante gegenüber Ort k“ fasst zwei Setzungen zusammen: N̂ setzt Kopie 1 auf Kante (0,2) (H173), die Knotenkopie Kopie 2 auf
+  Kante (0,1) (H255). Vervollständigt: Kopie 0 ↔ Kante (1,2).
+- Nur mit gleichförmigen Vorzeichen ist es umlauffrei, und dann ist es genau Z01 (−30° − x/2). Z11 ist ausgeschlossen. Volles Modell mit Anteils-Stärke:
+  θ₁₃ −1,22σ, θ₁₂ +0,07σ, θ₂₃ +1,44σ, δ_CP 101,5°.
+- Das Vorzeichenbit ist das globale Vorzeichen des Wörterbuchs (Orientierung Kopie → Strom). Die N̂-Vorzeichen (+, −, +) scheitern, weil N̂-Einträge keine
+  Stromrichtungen sind (deshalb „trägt teilweise“).
+- Für die Feldgleichung (Fable) offen: warum Kopie k zur Kante gegenüber Ort k gehört (G₂-Kopien, H237) und die Orientierung L(e₈)/R(e₈). OP4 bleibt offen.
+
 ### θ₁₂-Störung: Stärke aus dem Anteil der Kopien (29.11.2026, Test H261/k478)
 **Trägt** (Vorab 6659300; Python und Wolfram stimmen). Erster offener Punkt aus H260.
 - Die drei Kopien bilden einen straffen Rahmen: u = (2/3)·Σ o_k w_k. Massen sehen den Überlapp o_k, Ströme den Anteil c_k = (2/3)·o_k (gesetzt). Damit ist
