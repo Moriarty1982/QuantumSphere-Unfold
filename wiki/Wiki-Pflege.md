@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H257 (Diagnose, warum die Werte nicht schließen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
 **29.11.2026, Test H256 (Vorzeichen aus Stabilität):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
 
 **29.11.2026, Test H255 (Faktor 2/3, Vorzeichenbit, Bilanz):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.

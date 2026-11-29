@@ -1,5 +1,17 @@
 # Forschungsstand
 
+### θ₁₂-Störung: warum Vorzeichen, Stärke und 2/3 nicht schließen (29.11.2026, Test H257/k474)
+**Urteil: trägt teilweise** (Vorab cdda22b; Python und Wolfram stimmen). Diagnose nach drei Runden H254–H256 mit „trägt teilweise“.
+- Spektrum-Blindheit (exakt): G_anti liegt im Tangentialraum der unitären Bahn des geladenen Sektors. Bei festen Massen ist jede Störung dort eine reine
+  Drehung; Wirkungen aus Invarianten eines Sektors ändern sich nicht (relativ 10⁻¹⁵). Das erklärt H256.
+- Restsymmetrie am Baum: σ = (Orte 0 ↔ 2) mit komplexer Konjugation. Sie hält den geladenen Sektor für jedes x fest und tauscht das Vorzeichen s_b von N̂,
+  also nicht x → −x. Auf G_anti spiegelt sie an der e₂-Achse (−30° → −150°).
+- Grund: Am Baum ist b² = −o₀o₂ = cos(π/6 − x)·sin x, also b ∝ √x. Analytische Kopplungen der Massenmatrizen geben e₂ ∝ s_b√x und e₁ ∝ x, Lagen ±76° bis
+  ±93°, nie −30°. Linear in x steht die Knotenkopie (o₂ = −sin x) nur auf der Ebene der Kopien-Amplituden. N̂ verliert, welche Kopie die Null trägt und mit
+  welchem Vorzeichen; genau das mussten H254–H256 als Wörterbuch und Bit setzen.
+- Eine am Datenpunkt stationäre Wirkung aus gemeinsamen Invarianten braucht 4 abgestimmte Verhältnisse (Rang 4). Weggabel beim Autor: Strang ruhen lassen
+  (empfohlen) oder die Kopien-Amplituden als eigenen Freiheitsgrad einführen. OP4 bleibt offen, φ Messzahl.
+
 ### θ₁₂-Störung: Vorzeichen aus der Stabilität (29.11.2026, Test H256/k473)
 **Urteil: trägt teilweise** (Vorab 3a760c4; Python und Wolfram stimmen). Vom Autor gewählter Ast nach der Bilanz in H255.
 - Prinzip: Die Störung koppelt über c·‖C + P‖² mit c > 0 an den geladenen Sektor und läuft daher gegen dessen Umlauf. Der Umlauf hat das Vorzeichen von
