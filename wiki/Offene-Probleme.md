@@ -70,6 +70,10 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Erkundung H264/k481, 29.11.2026:** Das Kopie↔Kante-Wörterbuch folgt aus der Produktregel der G₂-Kopien (Kommutator zweier Kopien liegt in der dritten),
+mit gleichförmigen relativen Vorzeichen, also Z01; gesetzt bleibt „Kopie = Generation“. Das Vorzeichenbit ist die Multiplikationsrichtung L/R und braucht
+eine Abbildung Flavor-i ↔ ±e₈ (für Fable). OP4 offen.
+
 **Test H263/k480, 29.11.2026 (trägt teilweise):** Das Wörterbuch „Kopie k ↔ Kante gegenüber Ort k“ (aus N̂ und der Knotenkopie) wählt die Zuordnung Z01
 eindeutig (nur gleichförmige Vorzeichen sind umlauffrei). Offen bleiben das globale Vorzeichen (Orientierung) und die Herkunft des Wörterbuchs aus der
 Feldgleichung (für Fable). OP4 offen.

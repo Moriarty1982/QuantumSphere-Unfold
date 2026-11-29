@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Erkundung H264 (Wörterbuch aus den G₂-Kopien):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **29.11.2026, Test H263 (Kopie↔Kante-Wörterbuch):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
 
 **29.11.2026, Erkundung H262 und Bilanz H254–H262 (Vorzeichen, Zuordnung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
