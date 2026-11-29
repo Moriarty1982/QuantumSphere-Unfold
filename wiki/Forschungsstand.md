@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Trägt der Rand der Stabilität bei endlicher Wandtiefe, und folgt das gleiche Gewicht aus Bekanntem? (29.11.2026, Test H285/k502)
+**Trägt teilweise** (Vorab fc54a17; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: H284 gab K = 2m als Rand zwischen exponentiellem und beschränktem Fluss, aber nur für eine unendlich lange Wendel und mit einem neuen Minimalprinzip. Überträgt sich das auf die Tiefe ½ ln 3, und folgt „kleinste Verdrehung“ aus G, Casimir-Energie oder Zählregel?
+- Neuer Befund: Auf der Höhenlinie des Zustands (t = tan(θ/2), Frames R 0, M β_sym, P 1, T 1/β_sym) wirken die beiden Routen aus r70.2(d) als Möbius-Abbildungen: der Schub als t ↦ (t + tanh η)/(1 + t tanh η), die Dualitätsdrehung als t ↦ (t + tan α)/(1 − t tan α). Ihre Erzeuger bilden mit der Dehnung genau die Wandalgebra aus H276 bis H280 (eine Drehung, zwei Spiegel). Der Null-Fluss (u² = 0, K = 2) ist dort der Fluss, in dem beide Routen gleich gewichtet sind: t = s, also Lesart gleich Tiefe.
+- **Berichtigung zu H284:** Die Aussage „der Schub aus r70.2(d) ist nicht die Einheit k der Wand, die Spur aus H277 ist geschlossen“ gilt nur im Feldraum (dort vertauschen die Routen). Auf der Höhenlinie sind Schub und Drehung die Einheiten k und i. Offen ist das Gewicht der Routen.
+- Voraussetzung dabei: Nach jedem Schritt wird wieder ein reiner Zustand derselben Höhe genommen („ein Frame ist eine Höhe“). Ohne das friert die Drehung ein. Als Dynamik ist das gesetzt.
+- Endliche Tiefe: keine scharfe Bedingung. Aus den vier Frames folgt nur B/A > −0,3018 (T muss erreichbar sein); das Fenster der W-Masse [−0,0042; +0,0086] liegt ganz darin. Eine obere Schranke käme erst von einer Leiter länger als 30,8 Wandtiefen.
+- Gewicht aus Bekanntem: nein. Die Casimir-Summe macht eine Verdrehung nur mit Fermionen-Vorzeichen teuer, und die Statistik je Frame ist OP1 selbst. G erhält u² (H278). Die Zählregel enthält keine Größe für das Gewicht. Von sieben festen Gewichten liegt nur 1 : 1 im Fenster, und das ist die Setzung aus H276 in neuer Gestalt.
+- Stand: Die Setzung „K = 2“ heißt jetzt „die zwei Routen aus r70 zählen gleich“. Sie ist an den Bestand angeschlossen, aber nicht begründet. Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rand_der_stabilitaet_h285/Ergebnis_H285_Rand_der_Stabilitaet_Hoehenlinie.md)
 ### OP1: Was bindet die Drehrate der gekräuselten Wand an die Spiegelstärke? (29.11.2026, Test H284/k501)
 **Trägt teilweise** (Vorab f4ab274; überwiegend nicht blind; Python und Wolfram stimmen überein).
 - Frage: H280 gab u² = m² − K²/4 für eine Wand, deren Spiegelrichtung sich mit der Rate K dreht. Null ist das genau bei K = 2m. Gibt es einen Grund für K = 2m?
