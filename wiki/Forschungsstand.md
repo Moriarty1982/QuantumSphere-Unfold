@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Gekräuselte Spiegelwand (29.11.2026, Test H280/k497)
+**Trägt teilweise** (Vorab 48bda9c; teilweise nicht blind; Python und Wolfram stimmen überein).
+- Frage des Autors: Was passiert, wenn die Spiegelwand nicht glatt, sondern gekräuselt ist?
+- Hergeleitet (exakt): Dreht sich die Spiegelrichtung gleichmäßig mit der Rate K, so ist der Erzeuger im mitgeführten Rahmen u = j + (K/2) i mit u² = 1 − K²/4. Die Kräuselung wirkt wie eine Verdrehung der Stärke K/2. Bei K = 2 ist u² = 0 und das Verhältnis gleich der Tiefe (½ ln 3 = 0,5493).
+- Eine Kräuselung ohne Drehsinn tut das nicht: Sinusförmig bleibt u² ≥ 0 auf der ganzen Karte, und wo es null wird, wirkt die Wand gar nicht. Schwankung der Tiefe quer zur Wand senkt die Spiegel-Lesart (½ − (3/8)σ²). Zufällige Rauigkeit lässt den Spiegel bestehen, nur schwächer.
+- Kandidaten für K aus dem Bestand (fünf, vorab fest): ½, 1, 3/2, 3 liegen außerhalb; K = 2 trifft, ist aber die Setzung „Verdrehung so stark wie der Spiegel“ aus H276 in anderer Gestalt. Die W-Masse lässt K ∈ [1,9958; 2,0086].
+- Offen in neuer Gestalt: Was bindet die Drehrate der Spiegelrichtung an die Spiegelstärke? Die Ganghöhe wäre 5,72 Wandtiefen (Bezug zu OP5 ungeprüft).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md)
+
 ### OP1: Links-Asymmetrie von G und die Wand ohne Rückweg (29.11.2026, Test H278/k495)
 **Trägt teilweise** (Vorab ef9f1f8, Nachtrag 400f244; überwiegend nicht blind; Python und Wolfram stimmen überein).
 - Frage: Unterscheidet der Kopienwechsel-Erzeuger G = −½ L(e₈) − R(e₈) (H267, −3 : 1) die beiden Seiten der Wand, und erzwingt er B = 0?

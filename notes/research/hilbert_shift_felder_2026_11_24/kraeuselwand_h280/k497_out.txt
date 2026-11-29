@@ -1,0 +1,64 @@
+H280 (k497)  Gekraeuselte Spiegelwand
+Einheiten (2x2): j^2 = +1, i^2 = -1, k = j i, k^2 = +1;  exp(-th i/2) j exp(th i/2) - j(th), th = 0.7: 1.1e-16
+
+Teil A  M1, gleichmaessig gedreht: theta = K s
+  psi(s) = exp(-K s i/2) exp(s (j + K/2 i)): Rest 4.7e-10;  u_eff^2 = 1 - K^2/4;  Verhaeltnis j-Anteil/1-Anteil im mitgefuehrten Rahmen = tanh(q s)/q bzw. tan: Rest 9.1e-14
+  K = 2: exp(s(j+i)) - (1 + s(j+i)) = 1.1e-16;  Verhaeltnis bei Tiefe 1/2 ln 3 = 0.549306144334
+  Fenster aus dem Korridor: K in [1.9957916, 2.0086216] (Breite 0.641 % von 2);  Zaehlpostulat entspraeche K = 2.00179969
+  Drehwinkel der Spiegelrichtung ueber die Tiefe 1/2 ln 3 bei K = 2: 1.098612 rad = ln 3 = 62.946 Grad;  Periode der Kraeuselung (volle Drehung) = pi = 5.7192 Wandtiefen
+
+Teil B  M2, sinusfoermig: theta = eps sin(K s)
+  Karte 38 x 30 (eps in [0.25, 3 pi], K in [0.2, 6]): u_eff^2 in [0.0000, 0.9997];  elliptische Punkte (u_eff^2 < 0): 0 von 1140
+  schnelle Kraeuselung, K = 60: u_eff^2 gegen J0(eps)^2
+    eps = 0.5000: u_eff^2 = +0.880844, J0(eps)^2 = 0.880726, Differenz +1.2e-04
+    eps = 1.5000: u_eff^2 = +0.262238, J0(eps)^2 = 0.261968, Differenz +2.7e-04
+    eps = 2.4048: u_eff^2 = +0.000000, J0(eps)^2 = 0.000000, Differenz +2.8e-08
+    eps = 3.5000: u_eff^2 = +0.144479, J0(eps)^2 = 0.144497, Differenz -1.9e-05
+    eps = 5.0000: u_eff^2 = +0.031567, J0(eps)^2 = 0.031541, Differenz +2.6e-05
+  Bandkanten (u_eff^2 = 0, |Sp M|/2 = 1) entlang eps bei festem K:
+    K =   0.5: Vorzeichenwechsel bei eps = [];  min(|Sp M|/2 - 1) = +7.938e-05 bei eps = 5.1486
+    K =   1.0: Vorzeichenwechsel bei eps = [];  min(|Sp M|/2 - 1) = +6.340e-06 bei eps = 6.1354
+    K =   2.0: Vorzeichenwechsel bei eps = [];  min(|Sp M|/2 - 1) = +8.411e-06 bei eps = 8.7669
+    K =   4.0: Vorzeichenwechsel bei eps = [];  min(|Sp M|/2 - 1) = +1.020e-05 bei eps = 8.6729
+    K =   6.0: Vorzeichenwechsel bei eps = [];  min(|Sp M|/2 - 1) = +1.468e-06 bei eps = 8.6729
+    K =  20.0: Vorzeichenwechsel bei eps = [];  min(|Sp M|/2 - 1) = +4.359e-08 bei eps = 5.5245
+  erste Nullstelle von J0: 2.404826 (Grenzfall K -> inf: u_eff^2 = J0(eps)^2 beruehrt 0, wird nicht negativ)
+  Stichproben u_eff^2: (eps = 0.5, K = 2.0): +0.938001, (eps = 1.0, K = 2.0): +0.758664, (eps = 2.0, K = 2.0): +0.193450, (eps = 1.0, K = 0.5): +0.970504
+  Beruehrpunkte (Minimum von |Sp M|/2 - 1 entlang eps): ist M dort die Einheit (kein Fluss) oder ein Jordan-Block (linearer Fluss)?
+    K =   2.0: eps = 2.678117, |Sp M|/2 - 1 = +2.44e-10, max|M - 1| = 6.23e-09
+    K =   6.0: eps = 2.436903, |Sp M|/2 - 1 = +7.30e-11, max|M - 1| = 1.71e-08
+    K =  60.0: eps = 2.405149, |Sp M|/2 - 1 = -6.56e-13, max|M - 1| = 2.66e-09
+  Direkte Lesart bei Tiefe 1/2 ln 3 (j-Anteil/1-Anteil von psi(p0), j = mittlere Spiegelrichtung; ersetzt die Formel tanh(q p)/q, die nur bei Hinweg-Rate 1 gilt):
+    eps = 0.0, K = 2.0: Lesart = 0.50000000, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = 0.50000000
+    eps = 0.5, K = 2.0: Lesart = 0.48174334, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = 0.47422505
+    eps = 1.0, K = 2.0: Lesart = 0.42885507, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = 0.39720654
+    eps = 2.0, K = 2.0: Lesart = 0.24446389, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = 0.12236825
+    eps = 1.0, K = 0.5: Lesart = 0.49426965, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = 0.39720654
+    eps = 1.0, K = 20.0: Lesart = 0.39825769, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = 0.39720654
+    eps = 2.4048, K = 60.0: Lesart = 0.00044540, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = 0.00000729
+    eps = 3.5, K = 60.0: Lesart = -0.20555951, im Korridor: False;  zum Vergleich tanh(J0(eps) p0) = -0.20582384
+  => Eine symmetrische Kraeuselung schwaecht den Spiegel (Lesart unter 1/2) und erzeugt keine Verdrehung.
+
+Teil C  M3, Kraeuselung quer zur Wand: p = p0 + sigma z, z normalverteilt
+  Reihe: <tanh> = tanh p0 - sigma^2 tanh p0 (1 - tanh^2 p0) + O(sigma^4) = 1/2 - (3/8) sigma^2;  <tan> = tan p0 + sigma^2 tan p0 (1 + tan^2 p0) + ...
+    sigma = 0.05: <tanh> = 0.49906542 (Reihe 0.4990625), <p> = 0.549306144, <tan> = 0.614271435
+    sigma = 0.1: <tanh> = 0.496296276 (Reihe 0.49625), <p> = 0.549306144, <tan> = 0.620843071
+    sigma = 0.2: <tanh> = 0.485712414 (Reihe 0.485), <p> = 0.549306144, <tan> = divergiert (Pol von tan in Reichweite)
+    sigma = 0.3: <tanh> = 0.46963671 (Reihe 0.46625), <p> = 0.549306144, <tan> = divergiert (Pol von tan in Reichweite)
+  => Spiegel-Lesart sinkt unter 1/2, Verdrehungs-Lesart steigt ueber 0.612; beide entfernen sich vom Korridor; die lineare Lesart bleibt.
+
+Teil D  M4, zufaellige Rauigkeit laengs der Tiefe: theta Zufallsweg, <dtheta^2> = 2 D ds
+    D =    0.1: Ljapunow-Exponent = 0.9745  (glatte Wand: 1;  1/D = 10.0000)
+    D =    1.0: Ljapunow-Exponent = 0.6895  (glatte Wand: 1;  1/D = 1.0000)
+    D =    4.0: Ljapunow-Exponent = 0.2158  (glatte Wand: 1;  1/D = 0.2500)
+    D =   10.0: Ljapunow-Exponent = 0.1082  (glatte Wand: 1;  1/D = 0.1000)
+    D =  100.0: Ljapunow-Exponent = 0.0139  (glatte Wand: 1;  1/D = 0.0100)
+  => im Mittel exponentiell mit kleinerer Rate (fuer grosses D etwa 1/D): eine rauhe Spiegelwand bleibt ein Spiegel, schwaecher; kein linearer Fluss.
+
+Teil E  Kandidaten fuer K aus dem Bestand (Liste fest), Tiefe 1/2 ln 3
+  Korridor [0.549074, 0.549784];  Zaehlpostulat 0.549405640975
+    K = 1/2 (G auf Richtungen)    : u_eff^2 =   0.9375, Lesart = 0.5027692001, im Korridor: False
+    K = 1 (Rechtsgewicht von G)   : u_eff^2 =     0.75, Lesart = 0.5113057817, im Korridor: False
+    K = 3/2 (G auf Kern)          : u_eff^2 =   0.4375, Lesart = 0.526346442, im Korridor: False
+    K = 2 (Spinor-Verdopplung)    : u_eff^2 =      0.0, Lesart = 0.5493061443, im Korridor: True
+    K = 3 (Verhaeltnis 3:1)       : u_eff^2 =    -1.25, Lesart = 0.6306637607, im Korridor: False
