@@ -73,3 +73,9 @@ Die Übertragung von G aus 𝕊 (äußere Einheit e₈, Quadrat −1) auf eine W
 ## Werkzeugwahl
 Python (numpy, scipy, mpmath) für die Hauptrechnung; Wolfram Language für exakte Algebra (Eigenwerte, Kommutant, Matrixexponential). Qiskit nicht
 einschlägig (keine Schaltung, keine Messsimulation). HDL nicht einschlägig.
+
+## Nachtrag vor der Rechnung (29.11.2026): Präzisierung von K1
+„Seitentausch“ heißt: jeder Automorphismus der Wandalgebra, der e₊ und e₋ vertauscht. K1 ist erfüllt, wenn **kein** Seitentausch G_X festlässt
+(G_X ↦ −G_X zählt als „nicht fest“: die Seiten sind dann bis auf die Flussrichtung unterschieden, und die Flussrichtung ist durch das Vorzeichen
+von G gegeben). Gibt es einen Seitentausch, der G_X festlässt, scheitert K1 in dieser Lesart. In Teil D ist der geprüfte Seitentausch der
+Graduierungs-Automorphismus (a, b) ↦ (a, −b) der äußeren Wand.
