@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Was bindet die Drehrate der gekräuselten Wand an die Spiegelstärke? (29.11.2026, Test H284/k501)
+**Trägt teilweise** (Vorab f4ab274; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: H280 gab u² = m² − K²/4 für eine Wand, deren Spiegelrichtung sich mit der Rate K dreht. Null ist das genau bei K = 2m. Gibt es einen Grund für K = 2m?
+- Fünf Kandidaten, Liste vorab fest. Windungszahl: scheitert (ein fester Drehwinkel über die Tiefe gibt K = 2,86; 5,72; 11,44). Stationarität: Ein im mitgedrehten Rahmen ruhender Zustand existiert genau bei K = 2m, das ist aber dieselbe Aussage wie u² = 0. Selbstkonsistenz mit G: Der Fluss ist genau bei gleichem Gewicht beider Wandeinheiten linear; G legt das Gewicht nicht fest. Zwei Routen aus r70.2(d): In der Darstellung von r70 vertauschen Schub und Dualitätsdrehung, ihre Summe ist eine Schraube und kein Null-Element.
+- Rand der Stabilität: K = 2m trennt exponentiellen von beschränktem Fluss. Mit einer beliebigen wachsenden Kosten der Verdrehung und einer Strafe für exponentielles Wachstum liegt das Minimum exakt bei K = 2m, mit Knick, für ein offenes Gebiet der Parameter (b/a > 4m). Das ist keine Feinabstimmung mehr.
+- Grenzen dieses Mechanismus: Er gilt für die unendlich lange Kreis-Wendel. Bei der Wandtiefe ½ ln 3 (0,17 Ganghöhen) gibt es keinen Knick. Bei elliptischer Wendel liegt der Rand woanders (2,0985 bei 1 : 1,1), und die Lesart ist nicht mehr gleich der Tiefe. „Kleinste Verdrehung“ ist ein neues Prinzip.
+- Nachträglich: Stabilität allein verlangt K ≥ 2m, also mit der Tiefe ½ ln 3 eine Lesart ≥ 0,549306 (m_W ≥ 80,3572 GeV). Einseitige Schranke unter den Setzungen des Strangs, kein Test.
+- Die Notiz enthält eine Bilanz der Setzungen von H271 bis H284. Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md)
 ### OP1/OP3: Welche Lesart gilt bei u² ≠ 0? (29.11.2026, Test H282/k499)
 **Widerlegt** (Vorab 3ba0ede; überwiegend nicht blind; Python und Wolfram stimmen überein).
 - Frage: H281 gab für die Zuordnung „Im = Verdrehung, Re = Spiegel“ zwei Zahlen, eine knapp außerhalb und eine innerhalb des Fensters der W-Masse. Welche gilt?
