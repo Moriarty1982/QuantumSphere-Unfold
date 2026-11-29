@@ -4,7 +4,7 @@ Runde ohne eigene Rechnung; sie fasst vierzehn am 29.11.2026 nach der Veröffent
 Das Register von v5.7.0 (r80 mit r81.8) ist veröffentlicht und bleibt unverändert: keine Zeile und kein Wert bewegt sich.
 Rundentext: `rounds/v4100_r82_round.tex` (an `sources/research/parts/v4100-post-release-layers.tex` angehängt, Label
 `sec:v4100-r82-wall-language-position`). Entscheidung des Autors vom 29.11.2026 („weiter“ auf die Empfehlung aus H295).
-H283 (Ganghöhe als Skala) ist nicht enthalten, weil seine Notizen beim Schreiben nicht auf `main` lagen (PR #490 offen).
+H283 (Ganghöhe als Skala) lag beim Schreiben noch nicht auf `main` (PR #490) und ist als Nachtrag r82.16 ergänzt.
 
 | Teil | Test | Inhalt | Urteil |
 |---|---|---|---|
@@ -23,10 +23,11 @@ H283 (Ganghöhe als Skala) ist nicht enthalten, weil seine Notizen beim Schreibe
 | r82.13 | H293 (k510) | Ströme als Kommutatoren der Generationsfelder: Rest² = cos² 6δ; keine Gerade σ = +1 (1344/1344), Gerade σ = −1 (336/336) | trägt teilweise |
 | r82.14 | H295 (k512) | ℂ-lineares Wörterbuch: σ unabhängig von L/R und von π; K_aK_b = ℓ·exp(6δ·2G)K_c; keine vierte Generation | trägt (verträglich) |
 | r82.15 | Bemerkung | s = +1 (Setzung SÂ) ist unter den genannten Voraussetzungen gleichbedeutend mit der Lage „keine Gerade“; diese ist gesetzt, nicht hergeleitet; keine Registeränderung | – |
+| r82.16 | H283 (k500), Nachtrag | Ganghöhe der gekräuselten Wand = π × Einheit der Wand (1/Spiegelstärke), keine eigene Länge; 0 von 36 Hierarchie-Vergleichen; r56 bleibt | widerlegt |
 
 Prüfung: Guard-Linter (`scripts/qsc_audit/guard_linter.py`) meldet 18 Treffer, alle vom Muster „W_all“ am Wort „wall“ (falsche Treffer wie in r81 mit 20);
 keine der fünf gesperrten Aussagen wird behauptet. Der Bau läuft in der CI („paired-documents“).
-Quellen: Ordner `sektor_seite_h281/`, `normierung_lesart_h282/`, `k_gleich_2_h284/`, `rand_der_stabilitaet_h285/`, `stroemungslehre_h286/`,
+Quellen: Ordner `sektor_seite_h281/`, `normierung_lesart_h282/`, `ganghoehe_skala_h283/`, `k_gleich_2_h284/`, `rand_der_stabilitaet_h285/`, `stroemungslehre_h286/`,
 `nullteiler_haftung_h287/`, `eingabe_halb_h288/`, `leck_scherung_h289/`, `komplexe_sprache_h290/`, `vierer_summen_h291/`, `kern_streuung_h292/`,
 `lage_generationen_h293/`, `richtung_mischung_h294/`, `lage_vertraeglich_h295/` unter `notes/research/hilbert_shift_felder_2026_11_24/`.
 Guards unverändert; OP1–OP5, C5, C6/T2 offen.

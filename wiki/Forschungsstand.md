@@ -38,13 +38,13 @@ Dualitätsdrehung folgt. Überwiegend nicht blind. **Urteil: trägt teilweise.**
 - Register bleibt beim Zählpostulat, OP1 offen. Welche Achse Konvention F meint, war hier nicht entschieden; seit H297 und Runde r83 ist sie per Konvention festgelegt (siehe oben). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
 
 ### Companion-Runde v4.10.0-r82 (29.11.2026): Stand H281 bis H295 festgehalten
-Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält vierzehn Tests und Erkundungen (H281, H282, H284 bis H295) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.
+Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält fünfzehn Tests und Erkundungen (H281 bis H295, H283 als Nachtrag r82.16) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.
 - **Null-Wand (OP1):** Für die Setzung u² = 0 gibt es weiter keinen Grund; H284 bis H287 sind vier Umformulierungen (kleinste Verdrehung, gleiche Gewichte der zwei Routen aus r70, Haftung, Leck). Die Eingabe ½ ist das Gewicht des Spin-Lifts in G (H288); dass die Wand zu M sie trägt, bleibt gesetzt. m_W bleibt beim Zählpostulat.
 - **Sektoren als Seiten der Wand:** Die Struktur trägt (H281), die Zahl nicht (H282, widerlegt).
 - **Sprache ℂ ⊕ ℂ⁷:** Eine Produktformel für die Sedenionen trägt die Kopien, ihr S₃, den Erzeuger G und die Leck-Scherung (H289, H290). Messbar im Kern ist genau, was die 24 diagonalen Automorphismen fest lassen (H291).
 - **Versatz φ:** bleibt Messzahl. Er folgt nicht aus Phasensummen (H290, H291) und ist keine Streuung von Kern oder Richtung (H292, H294, beide widerlegt).
 - **Vorzeichenbit (OP4):** Mit Strömen als Kommutatoren der Generationsfelder und einem ℂ-linearen Wörterbuch ist s = +1 gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“ (H293, H295). Diese Lage ist gesetzt, nicht hergeleitet; ob ein späteres Register sie statt SÂ nennt, entscheidet der Autor.
-- H283 ist nicht enthalten (Notizen beim Schreiben nicht auf main).
+- **Nachtrag r82.16 (H283, widerlegt):** Die Ganghöhe der gekräuselten Wand ist π mal die Einheit der Wand (1/Spiegelstärke), keine eigene Länge und keine Skala für Massen oder Λ; 0 von 36 Hierarchie-Vergleichen trifft. r56 bleibt.
 OP1 bis OP5 bleiben offen. [Runde](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r82_wand_sprache_lage/README.md)
 
 ### OP4: Lage der Generationen ist mit dem Bestand verträglich; i = ±2G keine eigene Wahl (29.11.2026, Test H295/k512)
@@ -179,6 +179,14 @@ OP1 bis OP5 bleiben offen. [Runde](https://github.com/Moriarty1982/QuantumSphere
 - Ergebnis mit dem gemessenen φ: von P aus β = tanh(p tan 2φ)/tan 2φ = 0,548959 (m_W = 80,3421 GeV, −2,58σ); von der Seite aus β = 0,537511 (Abweichung erster Ordnung in φ, −66σ). Keine zulässige Auslese liegt im 2σ-Korridor. Von P aus fehlen 0,6σ bis zur Grenze; ein Ausschluss bei 3σ ist das nicht.
 - Die Lesart im Fenster aus H281 (0,549220) verlangt Seiten, die sich um 2φ mitdrehen.
 - Folge: Die Struktur aus H281 bleibt stehen. Wer sie annimmt, muss die Lesart ½ ln 3 aufgeben oder die mitgedrehten Seiten begründen. Register bleibt beim Zählpostulat, φ bleibt Messzahl. OP1 und OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md)
+### OP1/OP5: Ganghöhe der gekräuselten Wand als Skala (29.11.2026, Test H283/k500)
+**Widerlegt** (Vorab 41500c4; Teil A nicht blind, Teil B eingeschränkt blind; Python und Wolfram stimmen überein).
+- Frage: H280 gibt bei K = 2 eine Ganghöhe von 5,72 Wandtiefen, die erste Länge im Modell. Folgt daraus eine Skala für Massen oder für Λ?
+- Hergeleitet (exakt): Alle Lesarten der Wand bleiben gleich, wenn man Länge, Spiegelstärke und Drehrate zusammen umskaliert. Die Ganghöhe ist π mal die Einheit der Wand (1/Spiegelstärke), und diese Einheit hat im Bestand keinen Wert. Die Ganghöhe ist also keine eigene Länge und enthält keine neue Zahl (sie ist die Setzung K = 2 als Länge).
+- Dimensionslose Hierarchien (36 Vergleiche, Liste vorab fest: Potenzen und Exponentiale von π und 2π/ln 3 gegen Lepton-Massenverhältnisse, ln(M_Pl/v), ln(Λℓ_P²)): kein Treffer; am nächsten R³ = 187 gegen m_μ/m_e = 207. Moden längs der Wendel haben nur Massenverhältnisse 2n.
+- Nachträglich: 49 Windungen träfen ln(Λℓ_P²) nur mit K = 2,00276; das ist einstellbar (freie ganze Zahl), keine Vorhersage.
+- r56 bleibt (keine eigene Skala im Bestand), Register beim Zählpostulat, OP1 und OP5 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/ganghoehe_skala_h283/Ergebnis_H283_Ganghoehe_als_Skala.md)
+
 ### OP1/OP3: Sektortausch und Seitentausch der Wand (29.11.2026, Test H281/k498)
 **Trägt teilweise** (Vorab b816735; überwiegend nicht blind; Python und Wolfram stimmen überein).
 - Frage des Autors: Was ist, wenn man das Linke über das Rechte legt, also den Tausch der beiden Lepton-Sektoren (H225) und den Seitentausch der Wand (H277) als dieselbe Symmetrie liest?

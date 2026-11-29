@@ -38,12 +38,13 @@ doublet appear in the literature \cite{A-Golat2024}.
 Since round \rndold{r22} every round of the Companion states for its results the frame in which they hold. The
 convention, completed in \rndold{r24} and corrected in \rndold{r28}, names four frames.
 \begin{itemize}
-\item \textbf{M}, the matter frame: the doublet state with eigenvalues $p_+=1/(1+x)$ in the compensator
-  port and $p_-=x/(1+x)$ in the partner port, where $x=\bsym^2$.
+\item \textbf{M}, the matter frame: the doublet state with weights $p_+=1/(1+x)$ on the port of $C_\vartheta=\tfrac12(1+\vartheta)$ and
+  $p_-=x/(1+x)$ on its partner port, where $x=\bsym^2$ and $\vartheta$ is the time reversal of \eqref{eq:A-maps} ($C_T$ in the Companion); $p_+=|\mathbf E|^2/2u$ is
+  the electric share of the energy density (\rnd{r83}).
 \item \textbf{T}, the tachyon frame: the image of M under the tachyon map $z\mapsto iz$. It exchanges
   $p_+$ and $p_-$, sends $x\mapsto1/x$ and the frame factor $\gamma=(1+x)/(1-x)$ to $-\gamma$.
 \item \textbf{P}, the photon eigenframe: the fixed point $b=0$, $p_+=p_-=\tfrac12$.
-\item \textbf{R}, the reference frame: the pure state $|b|=1$, offset $\bsym=0$. It is the frame in
+\item \textbf{R}, the reference frame: the pure state $|b|=1$, offset $\bsym=0$, here the pure electric field. It is the frame in
   which the Companion main text works; where older chapters say ``photon frame'' they mostly mean R.
 \end{itemize}
 A statement is \emph{frame-free} if M and T give the same value; otherwise it carries its frame. At P
@@ -55,17 +56,35 @@ statement. Quantities that depend on the state only through $|b|$ or the unorder
 
 \paragraph{Names from \rnd{r69} on.}
 By a decision of the author of 26 November 2026 the frames also carry names that say what they are: R is the \emph{rest frame}
-(of the field, $\mathbf E\parallel\mathbf B$), M stays the \emph{matter frame}, T is the \emph{dual frame} (the map $z\mapsto iz$ is the
+(of the field, $\mathbf E\parallel\mathbf B$; for real $s>0$ the pure electric field), M stays the \emph{matter frame}, T is the \emph{dual frame} (the map $z\mapsto iz$ is the
 electromagnetic duality) and P the \emph{light point} (a point of the disk, not the frame of an observer). The letters are unchanged, and
-this article keeps the older names where they stand. In terms of the compensator of Section~\ref{sec:A-compensator} a frame is the
-distribution of one doublet state over the two ports, $1:0$ (R), $1:x$ (M), $x:1$ (T), $1:1$ (P); the frames are not species of particles,
-and the words ``bosonic'' and ``fermionic'' do not apply to them (\rnd{r17}, \rnd{r24}, \rnd{r69}). This is a convention and a \Reading{}.
+this article keeps the older names where they stand. A frame is the distribution of one doublet state over the two ports of $C_\vartheta$, that is,
+over the electric and the magnetic share of the energy, $1:0$ (R), $1:x$ (M), $x:1$ (T), $1:1$ (P); the frames are not species of particles,
+and the words ``bosonic'' and ``fermionic'' do not apply to them (\rnd{r17}, \rnd{r24}, \rnd{r69}, \rnd{r83}). This is a convention and a \Reading{}.
 For leptons only, and as a reading under the sector assignment H99, the neutral leptons ($c=0$) form the \emph{Re sector} and the charged
-leptons ($c=1$) the \emph{Im sector}; quarks keep up and down sector. On the hemisphere of field states $b_S^2+b_C^2+b_3^2=1$, with
-$b_3=|\mathbf E\times\mathbf B|/u$, the compensator sees only the height $b_C=\mathbf E\cdot\mathbf B/u$ ($b_S$, $b_C$ are $b_1$, $b_2$ of \eqref{eq:A-disk}): R lies at the pole $b_C=1$, M at
-$b_C=1/\gamma_L$ (angle $57.57^\circ$), P at $b_3=1$ and T at $b_C=-1/\gamma_L$ \Established{} for the inserted $\bsym$ (\rnd{r70}.1, .2).
-The same round corrects a reading of \rnd{r69}: port weights $1:x$ and an amplitude ratio $x$ are different states, and the
+leptons ($c=1$) the \emph{Im sector}; quarks keep up and down sector.
+Round \rnd{r70} corrects a reading of \rnd{r69}: port weights $1:x$ and an amplitude ratio $x$ are different states, and the
 quasiconformal dilatation $\gamma_L$ belongs to the second, not to the matter frame (\rnd{r70}.4); no verdict changes.
+
+\paragraph{The frames as field states (\rnd{r83}).}
+On the hemisphere of field states $b_S^2+b_C^2+b_3^2=1$ ($b_S$, $b_C$ the $b_1$, $b_2$ of \eqref{eq:A-disk}, $b_3=|\mathbf E\times\mathbf B|/u$) the
+frames lie on the meridian $b_C=0$, the axis of electric against magnetic dominance of \eqref{eq:A-assignment}: R is the pure electric field
+($b_S=1$); M has $\mathbf E\perp\mathbf B$, $|\mathbf B|/|\mathbf E|=\bsym$ ($b_S=1/\gamma_L=0.536279$, energy shares $76.81\,\%:23.19\,\%$); P is the
+null field ($b_3=1$); T has $|\mathbf E|/|\mathbf B|=\bsym$ ($b_S=-1/\gamma_L$) \Established{} for the inserted $\bsym$ (H296, Python and Wolfram;
+not blind). A boost of rapidity $\eta$ transverse to the pure electric field gives $|\mathbf B|/|\mathbf E|=\tanh\eta$: R and M have the same $s$,
+they are one state for two observers, $\bsym$ is the velocity of M against the rest system of the field, and $\gamma_L=u_M/u_R$. T is reached by no
+Lorentz transformation, only by the duality rotation: R$\to$M changes the observer, M$\to$T the state. No function of $s$ fixes $\bsym$ (H296,
+partly holds).
+
+That the frames lie on this axis, with the port $C_\vartheta$ (variant V1), is a \emph{convention} fixed by the author on 29~November 2026
+(\rnd{r83}.3); it fixes the duality frame left open since v4.8.0-r07 and no number. The compensator $C_{\rm HC}=\tfrac12(1+J_B)$ of
+Section~\ref{sec:A-compensator} keeps its definition and theorems but is not the port of the frames: it shows $\tfrac12:\tfrac12$ at all four
+and keeps their $J_B$-even part, what M and T have in common. The positions of \rnd{r70} (R at $b_C=1$, M at $b_C=1/\gamma_L$) are the same states
+at duality angle $\pm\pi/4$; with $C_\vartheta$ in place of $C_{\rm HC}$ the frame results of \rndold{r04}, \rndold{r27}, \rndold{r28} and \rnd{r70} hold with
+the same numbers (H297, Python, Qiskit and Wolfram; not blind). On the frames $J_B$ exchanges M and T, as the requirement behind $J_B$ in \rndold{r02}
+asks, and differs from $D$ only in the direction of $\mathbf E\times\mathbf B$; $\vartheta$ and parity fix all four. The price: two
+readings lose their content, the C5 shares ``read by M'' and ``by T'' (\rnd{r20}, \rnd{r21}; Section~\ref{sec:open-problems}) and the link of the C5
+step with the frame step (\rndold{r27}); neither was derived (H297, partly holds; Appendix~\ref{sec:changes-next}).
 
 \subsection{Three maps on the frame plane}
 \label{sec:A-maps}
@@ -110,7 +129,8 @@ Three consequences need to be stated plainly, because earlier text of the Compan
 \paragraph{The tachyon map is not time reversal.}
 Both $D$ and $J_B$ reverse $\operatorname{Re}s$ and so send matter-type to tachyon-type configurations;
 $\vartheta$ keeps $\operatorname{Re}s$. Convention~F as first written used $J_B$; round \rndold{r28}
-corrected the tachyon map to $z\mapsto iz$, which in addition exchanges the compensator ports, and round \rndold{r51} showed that the charges $Q$ and $B-L$ and the chirality projectors of
+corrected the tachyon map to $z\mapsto iz$, which in addition exchanges the ports of $C_{\rm HC}$ (on the frames of \rnd{r83} $J_B$ exchanges M and T
+as well, and the two maps differ there only in the direction of the energy flow), and round \rndold{r51} showed that the charges $Q$ and $B-L$ and the chirality projectors of
 the Dixon construction are fixed by $D$, so under the reading of \rndold{r33} they are the same in M and T, whereas charge
 conjugation is the time-reversal part $\vartheta$ \Established{} (as algebra). Where earlier layers wrote ``frame T'' for charge conjugation,
 time reversal was meant. The two maps must not be interchanged.
@@ -178,8 +198,8 @@ $\phi=\operatorname{sech}2\eta_R$ of Proposition~\ref{prop:A-classes}(d). The nu
 the question whether a field is null at the lowest level, is the horizon end of the main-text coordinate,
 not its origin.
 
-Of the two cascades that carry one name in the main text (\rnd{r23}), the compensator cascade ends at R (every image $Cz$ with
-$\mathbf E+\mathbf B\neq0$ has $\phi=1$, Section~\ref{sec:A-field-example}), while the transport of the null axis carries P without leading
+Of the two cascades that carry one name in the main text (\rnd{r23}), the compensator cascade ends on the rim $\phi=1$ at the point $\mathbf E=\mathbf B$
+(every image $Cz$ with $\mathbf E+\mathbf B\neq0$, Section~\ref{sec:A-field-example}), the duality image of R by $45^\circ$, while the transport of the null axis carries P without leading
 there; only limits or, for an instant, free time evolution reach P.
 
 \subsection{Frame maps give equalities, not values}
@@ -245,7 +265,9 @@ natural norm $N(q)=-t^2+s(z)$; Lorentz action on $z$ (Reading~B) & \Established 
 compensator $C=\tfrac12(1+J)$ is an orthogonal projection & \Established & v4.8.0-r04\\
 orbits and sector rule by the sign of $s$ & \Established & v4.8.0-r06, r07\\
 names matter / light / tachyon for $s>0$, $=0$, $<0$ & \Reading & v4.8.0-r07\\
-image of $C$ never light-like; lies at R & \Established & \rnd{r23}\\
+image of $C$ never light-like; lies on the rim at $\mathbf E=\mathbf B$ & \Established & \rnd{r23}\\
+frames on the axis $b_S$, port $C_\vartheta$ (V1); compensator not the port & convention (author) & \rnd{r83}\\
+R, M one state for two observers; no function of $s$ fixes $\bsym$ & \Established{} (H296) & \rnd{r83}\\
 $z\mapsto iz$ is duality, commutes with boosts; not a Wick rotation & \Established & \rnd{r07}\\
 tachyon map $\neq$ time reversal; charges fixed by the tachyon map & \Established & \rndold{r28}, \rndold{r51}\\
 two classes of non-zero fields, representatives P and R & \Established & \rnd{r21}\\

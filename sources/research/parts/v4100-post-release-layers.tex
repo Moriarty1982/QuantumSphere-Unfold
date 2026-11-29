@@ -12327,7 +12327,7 @@ H284--H287 (four candidate reasons for the setting \(u^2=0\) of r81.7), H288 (or
 \(\mathbb C\oplus\mathbb C^7\)), H291 (which phase combinations are measurable in the kernel), H292 and H294 (whether the offset \(\varphi\) is a spread of the kernel or of the direction
 phase), and H293, H295 (the sign bit of r81.2 and the position of the generations).  The author decided on 29 November 2026 to record this state as a layer.  The layer has no computation
 of its own: it records the results in short form with their status.  Every advance note was committed before its computation; computations, outputs and Wolfram cross-checks are in the
-folders cited in the notes subsection of this layer.  H283 (pitch of the rippled wall as a scale) is not part of this layer: its notes were not in the main line of the repository when the layer was written.
+folders cited in the notes subsection of this layer.  H283 (pitch of the rippled wall as a scale) was run on the same day; its notes reached the main line of the repository only after the layer was written, and it is recorded in the addendum r82.16.
 Names follow r69: rest frame R (formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe); Re sector (neutral leptons)
 and Im sector (charged leptons), under H99.  Earlier layers are not rewritten; one statement of the note H284 is corrected in r82.4.
 
@@ -12540,6 +12540,18 @@ equation.
 \emph{Register.}  The register of v5.7.0 is published and unchanged.  Whether a later register names ``position (N)'' in place of S\(\hat A\) as the setting behind \(s=+1\) is a decision of
 the author for that version; values would not move.  OP4 stays open.
 
+\paragraph{Addendum v4.10.0-r82.16 (H283, k500; Python and Wolfram; part A not blind, part B blind only in a restricted sense; refuted: the pitch of the rippled wall gives no scale).}
+Added to the layer after it was written; the advance note was committed before the computation.  Question: the rippled wall of r81.7c at \(K=2\) has a pitch of \(2\pi/\ln3=5.72\) wall depths,
+the first length in the model.  Does it give a scale for masses or for \(\Lambda\)?
+(a) \emph{Exact (sympy and Wolfram, null residue).}  With mirror strength \(m\) the reading of the wall is \(m\tanh(qs)/q\) with \(q^2=m^2-K^2/4\).  Under \(s\mapsto\lambda s\), \(m\mapsto m/\lambda\),
+\(K\mapsto K/\lambda\) the ratio, \(u_{\rm eff}^2/m^2\), the turning angle and pitch times \(m\) stay exactly the same.  The pitch is \(\pi/m\): \(\pi\) times the unit of the wall, which has no value
+in the stock (r56, r64).  It is no length of its own and contains no new number (\(\pi\) is the setting \(K=2\) written as a length; \(2\pi/\ln3\) joins it with the depth \(\tfrac12\ln3\) of r81.5).
+The limit of r56 is not touched.
+(b) \emph{Dimensionless hierarchies (list of \(36\) comparisons fixed beforehand).}  Powers and exponentials of \(\pi\) and \(2\pi/\ln3\) against lepton mass ratios, \(\ln(M_{\rm Pl}/v)\) and
+\(\ln(\Lambda\ell_P^2)\): no hit (closest \((2\pi/\ln3)^3=187\) against \(m_\mu/m_e=207\)); modes along the helix have mass ratios \(2n\) only.
+\emph{After the fact:} \(49\) turns would meet \(\ln(\Lambda\ell_P^2)\) only with \(K=2.00276\); a free integer, adjustable, no prediction.
+\emph{Verdict:} refuted.  r56 stands; the open question of r81.7c (what ties the turning rate to the mirror strength) is unchanged.
+
 \subsection*{v4.10.0-r82 derived, set, after the fact}
 \label{subsec:v4100-r82-status}
 
@@ -12556,6 +12568,7 @@ H285 & routes of r70 as M\"obius maps; their generators are the wall algebra; \(
 H286 & wall algebra \(=\) velocity gradients, \(Q=-u^2\); no-slip gives \(u^2=0\); relaxation to \(u^2=\nu^2\) & flow reading; viscosity, drive, damping (not in the stock) & mostly not blind; relaxation blind\\
 H287 & equivalence up to three walls; sedenion zero divisor \(=\) rotation with resting subspace; \(M^3=0\) for \(336\) pairs & a zero divisor as the wall to M (not given) & expectation ``refuted''; (c) blind\\
 H288 & \(G=-L(e_8)(\tfrac12+J)\), rapidity \(\tfrac12\ln3\); weights \(\tfrac12:1\) unique in \(28\) patterns; \(-G^2=2C+\tfrac14\) & the wall to M carries the rapidity of \(G\); \(u^2=0\) & identity not blind\\
+H283 & invariance of all wall readings under rescaling; pitch \(=\pi/m\); no hit in \(36\) comparisons & model of r81.7c; \(K=2\); depth \(\tfrac12\ln3\); bridge mechanisms & part A not blind; \(K=2.00276\) after the fact\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -12610,6 +12623,7 @@ setting \(u^2=0\) (r81.7) & not founded: H284--H287 give four restatements, no r
 input \(\tfrac12\) & identified with the weight of the spin lift in \(G\) (H288); that the wall to M carries it stays set\\
 H281, H282 & partly holds; refuted (read-out independent of \(\varphi\) misses the corridor)\\
 H289 (leak shear) & structure derived (exact); not the wall to M\\
+H283 (pitch as a scale) & refuted; the pitch is \(\pi\) times the unit of the wall, no scale; r56 unchanged\\
 H290 (product formula), H291 (visibility theorem) & derived (exact)\\
 offset \(\varphi\) & measured number; not a spread of kernel or direction (H292, H294 refuted); not fixed by phase sums (H290, H291)\\
 setting S\(\hat A\) (\(s=+1\)) & set; under r82.15 equivalent to position (N), which is set as well\\
@@ -12625,6 +12639,7 @@ OP1--OP5 & open\\
 \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
 \texttt{sektor\_\allowbreak seite\_\allowbreak h281/} (\texttt{k498\_\allowbreak out.txt}, \texttt{k498b\_\allowbreak out.txt}, \texttt{k498c\_\allowbreak out.txt}),
 \texttt{normierung\_\allowbreak lesart\_\allowbreak h282/} (\texttt{k499\_\allowbreak out.txt}, \texttt{k499b\_\allowbreak out.txt}),
+\texttt{ganghoehe\_\allowbreak skala\_\allowbreak h283/} (\texttt{k500\_\allowbreak out.txt}, \texttt{k500b\_\allowbreak out.txt}),
 \texttt{k\_\allowbreak gleich\_\allowbreak 2\_\allowbreak h284/} (\texttt{k501\_\allowbreak out.txt}, \texttt{k501b\_\allowbreak out.txt}),
 \texttt{rand\_\allowbreak der\_\allowbreak stabilitaet\_\allowbreak h285/} (\texttt{k502\_\allowbreak out.txt}, \texttt{k502b\_\allowbreak out.txt}),
 \texttt{stroemungslehre\_\allowbreak h286/} (\texttt{k503\_\allowbreak out.txt}, \texttt{k503b\_\allowbreak out.txt}),
@@ -12637,7 +12652,7 @@ OP1--OP5 & open\\
 \texttt{lage\_\allowbreak generationen\_\allowbreak h293/} (\texttt{k510\_\allowbreak out.txt}, \texttt{k510b\_\allowbreak out.txt}),
 \texttt{richtung\_\allowbreak mischung\_\allowbreak h294/} (\texttt{k511\_\allowbreak out.txt}, \texttt{k511b\_\allowbreak out.txt}, \texttt{k511c\_\allowbreak out.txt}),
 \texttt{lage\_\allowbreak vertraeglich\_\allowbreak h295/} (\texttt{k512\_\allowbreak out.txt}, \texttt{k512b\_\allowbreak out.txt}).
-Each folder holds the advance note (committed before the computation), the result note and the scripts.  Tools: Python with Wolfram Language cross-checks in all fourteen tests; Qiskit
+Each folder holds the advance note (committed before the computation), the result note and the scripts.  Tools: Python with Wolfram Language cross-checks in all fifteen tests; Qiskit
 and the HDL/MMA comparison are not applicable (no circuit, no RUN\_TAPE, no finite search procedure of the fixed suite).  Balances of the settings are in the result notes of H284, H287,
 H291 and H295.
 Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r82\_\allowbreak wand\_\allowbreak sprache\_\allowbreak lage/}.

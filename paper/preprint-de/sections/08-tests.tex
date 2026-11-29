@@ -45,7 +45,9 @@ Beobachter, der sich relativ zum Ruhesystem eines Feldes mit parallelem
 elektrischem und magnetischem Teil bewegt. OP1 fragt dann, warum er sich mit
 \(\beta=0{,}5494\) bewegt; \(\gamma_L\) ist in dieser Lesart das Verhältnis
 der Energiedichten des Feldes, gemessen von M und im Ruhesystem (Runde
-v4.10.0-r29 \cite{companion}).
+v4.10.0-r29 \cite{companion}). Seit Runde v4.10.0-r83 ist diese Lesart Teil der Konvention, nach der die Frames
+elektrisch oder magnetisch dominierte Feldzustände sind (Abschnitt~\ref{sec:frames}); keine Invariante des Feldes legt dort \(\beta\) fest
+(H296) \cite{layerr83}.
 
 Seit dem 26. November 2026 ist die Zählregel als \emph{Postulat} angenommen (Runde v4.10.0-r67 \cite{countingpostulate}), im selben Sinn
 wie die Gleichberechtigung der Frames: benannt, nicht hergeleitet. Es hat drei Teile. Im Materie-Frame zählt jeder Spin mit dem Gewicht 2
@@ -138,8 +140,9 @@ die zugehörige Geschwindigkeit. Ein verlustfreier Übergang zwischen zwei Welle
 \(\tanh\eta\); bei anschließenden Phasen addieren sich die \(\eta\). Die Casimir-Energie im Spalt hängt dagegen nur vom Produkt der Reflexionen ab
 (H275, trägt teilweise). Wendet man die Feldregel \(\psi'=u\,w\,\psi\) auf eine Spiegelwand an (Einheit \(j\) mit \(j^2=+1\)), so wächst das Verhältnis
 der beiden Anteile wie \(\tanh\) der Tiefe, an einer Verdrehung (\(i^2=-1\)) wie \(\tan\). Der Wechsel zwischen den Basen \((1,j)\) und
-\(\tfrac12(1\pm j)\) ist genau die bisher gesetzte Regel \(x=(1-b)/(1+b)\); unter der Lesart \glqq Kompensator-Einheit \(=\) Spiegeleinheit der
-Wand\grqq{} liegen Lichtpunkt P, Materie-Frame M, Ruheframe R und Dual-Frame T auf einem Fluss, M bei der Rapidität \(-\ln\beta_{\rm sym}\). Sind Spiegel
+\(\tfrac12(1\pm j)\) ist genau die bisher gesetzte Regel \(x=(1-b)/(1+b)\); unter der Lesart \glqq Port-Einheit der Frames \(=\) Spiegeleinheit der
+Wand\grqq{} (die Port-Einheit ist nach der Konvention aus Abschnitt~\ref{sec:frames} \(\sigma_z\); Runde r81 nannte sie nach r70 die
+Kompensator-Einheit \(\sigma_x\), die Zahlen sind dieselben) liegen Lichtpunkt P, Materie-Frame M, Ruheframe R und Dual-Frame T auf einem Fluss, M bei der Rapidität \(-\ln\beta_{\rm sym}\). Sind Spiegel
 und Verdrehung gleich stark, so ist \(u^2=0\), und das Verhältnis ist exakt gleich der Tiefe; solche Null-Einheiten gibt es genau ab zwei Wänden
 mit mindestens einem Spiegel (blinde Klassifikation). Dieselbe Tiefe \(\tfrac12\ln3\) liest sich so dreifach: \(\tfrac12\) (Spiegel), \(0{,}5493\)
 (gleich stark), \(0{,}6122\) (Verdrehung); nur die mittlere liegt im Fenster der W-Masse (H276, trägt teilweise).
@@ -159,8 +162,28 @@ Wand ohne Rückweg nicht (H278, k495; Urteil: trägt teilweise). Dreht sich die 
 (gekräuselte Wand mit Drehsinn), so wirkt das wie eine Verdrehung der Stärke \(K/2\), und \(u^2=1-K^2/4\) verschwindet genau bei \(K=2\); eine
 Kräuselung ohne Drehsinn schwächt den Spiegel nur, und nichts legt \(K\) fest (H280, k497; Urteil: trägt teilweise).
 Hergeleitet (exakt, mit zwei Werkzeugen) sind dabei Wandgleichung \(=\) Schubgleichung, das Wachstum wie \(\tanh\) und \(\tan\) und die
-Identität bei \(u^2=0\). Gesetzt sind \glqq Kompensator-Einheit \(=\) Spiegeleinheit\grqq{}, \(u^2=0\) an der Wand zu M und die Spiegel-Lesart
+Identität bei \(u^2=0\). Gesetzt sind \glqq Port-Einheit \(=\) Spiegeleinheit\grqq{}, \(u^2=0\) an der Wand zu M und die Spiegel-Lesart
 \(\tfrac12\); nachträglich ist die Nähe von \(\tfrac12\ln3\) zum Fenster. OP1 bleibt offen.
+
+\paragraph{Gründe für \texorpdfstring{\(u^2=0\)}{u2=0} gesucht (H281 bis H289, H296).}
+Runde v4.10.0-r82 hält die Suche nach einem Grund für die Wand ohne Rückweg fest \cite{layerr82}. Vier vorab festgelegte Kandidaten führen je auf
+eine Umbenennung der Setzung: die kleinste Verdrehung, denn \(u^2=m^2-K^2/4\) trennt bei \(K=2m\) exponentielles von beschränktem Wachstum,
+ein Minimum mit Knick gibt es aber nur für die unendlich lange Kreiswendel (H284); gleiche Gewichte der beiden Wege von \(R\) zu \(M\), Schub und
+Dualitätsdrehung, die auf der Höhenlinie \(t=\tan(\theta/2)\) der Frames als Möbius-Abbildungen genau die Wandalgebra erzeugen (H285); die
+Haftbedingung einer volumenerhaltenden Strömung, deren Geschwindigkeitsgradienten die Wandalgebra bilden, mit Zähigkeit, Antrieb und Dämpfung,
+die nicht im Bestand stehen (H286); und die Nullteiler der Sedenionen, deren Durchgang durch zwei sich aufhebende Paare blind als nilpotente
+Scherung gefunden ist, \(M^3=0\) für alle 336 Paare, die aber nichts zur Wand zu M macht (H287, H289). Als fünfte Umbenennung kommt aus Runde r83:
+Der Feldtensor in Spinorform erzeugt die Wandalgebra mit \(u^2=\tfrac14(|\mathbf E|^2-|\mathbf B|^2)\), und \(u^2=0\) heißt \glqq der Übergang
+von R nach M wird vom Feld des Lichtpunkts erzeugt\grqq{} (H296) \cite{layerr83}. Alle fünf tragen teilweise; \(u^2=0\) ist nicht begründet, und das
+Ziel \(\tfrac12\ln3\) ist selbst gesetzt. Nachträglich und einseitig verlangt Stabilität allein \(K\ge2m\), also \(\beta\ge0{,}549306\) unter den
+Setzungen dieses Strangs; das ist eine Schranke, kein Test. Geklärt ist dagegen die Eingabe \(\tfrac12\) (H288, trägt teilweise): Der Erzeuger
+des Kopienwechsels ist \(G=-L(e_8)(\tfrac12+J)\), und \(\tfrac12+J\) hat in der Ebene \((1,J)\) genau die Rapidität \(\tfrac12\ln3\). Die
+\(\tfrac12\) ist das Gewicht der Links- gegen die Rechtsmultiplikation im Spin-Lift; der Spektralversatz \(\tfrac12\) aus
+Abschnitt~\ref{sec:open-points}, die Ladungen \(3:1\) aus Abschnitt~\ref{sec:theta12} und die Spiegel-Lesart sind eine Zahl, und in allen 28
+nicht-assoziativen Wandmustern sind die Gewichte \(\tfrac12:1\) erzwungen (blind). Liest man die beiden Lepton-Sektoren als die zwei Seiten der
+Wand, wird der Sektortausch eine Operation der Wand (H281, trägt teilweise), aber jede zulässige Auslese, die nicht vom Leptonwinkel abhängt,
+verfehlt das \(2\sigma\)-Fenster der W-Masse (bestenfalls \(0{,}548959\), \(-2{,}58\sigma\); H282, widerlegt). Die Lesart \(\tfrac12\ln3\) ruht damit
+weiter auf zwei Setzungen, \(u^2=0\) und \glqq die Wand zu M trägt die Rapidität von \(G\)\grqq; das Register bleibt beim Zählpostulat.
 
 \subsection{Welche Messungen die Zahl prüfen}
 \label{sec:data}
@@ -328,7 +351,8 @@ die Definition der Kopie, die Ladungsachse, die Seite der Multiplikation, die Au
 \label{sec:lepton-phase}
 
 Dieser Abschnitt gibt die Companion-Runden v4.10.0-r73 und v4.10.0-r74 wieder \cite{layersr69r75}, dazu aus Runde v4.10.0-r76 das
-Zweigvorzeichen (H245) \cite{branchsign} und aus Runde v4.10.0-r81 die Drift der Sektoren (H273, H279) \cite{layerr81}. Alle Tests darin
+Zweigvorzeichen (H245) \cite{branchsign}, aus Runde v4.10.0-r81 die Drift der Sektoren (H273, H279) \cite{layerr81} und aus Runde
+v4.10.0-r82 die komplexe Sprache der Sedenionen und die Frage, ob der Winkel eine Streuung ist (H290 bis H292, H294) \cite{layerr82}. Alle Tests darin
 waren vor der Rechnung in Vorab-Notizen festgelegt, gerechnet in Python mit unabhängiger Gegenprobe in Wolfram Language; H279 ist mit Qiskit
 gerechnet. Maßgeblich sind die Runden und die Ergebnis-Notizen \cite{leptonphase,phiopen}. Die beiden Lepton-Sektoren heißen nach Runde r69
 Re-Sektor (bisher Sektor der neutralen Leptonen, \(c=0\)) und Im-Sektor (bisher Sektor der geladenen Leptonen, \(c=1\)). Diese Namen gelten
@@ -383,6 +407,20 @@ prüft nichts. Test H236 klärt eine Doppelzählung: Mehrere dieser Rechnungen h
 Träger des Versatzes mitgeführt. \(\varphi\) trägt den Versatz, \(q\) nur das Vorzeichen (\(q\to0^-\)); kein früheres Urteil ändert sich, und die
 Vorhersagen von H227 bleiben unverändert. Der Autor hat am 28.~November 2026 festgehalten: \(\varphi\) bleibt offen, und dieser Strang ruht.
 
+\paragraph{Komplexe Sprache und Schärfe des Winkels (H290 bis H292, H294).}
+Schreibt man den Kern \(\mathrm{span}\{1,e_8\}\) als \(\mathbb C\) und die 14 Kopien-Richtungen als \(\mathbb C^7\), so ist das Produkt der
+Sedenionen exakt \((z_1+w_1)(z_2+w_2)=[z_1z_2-h(w_1,w_2)]+[\bar z_1w_2+z_2w_1+\overline{w_1\times w_2}]\) mit der hermiteschen Form \(h\) und dem
+Kreuzprodukt der imaginären Oktonionen (H290, trägt teilweise). Die drei Kopien aus Abschnitt~\ref{sec:family-copies-koide} sind darin die reellen
+Formen \(e^{i\theta}\mathbb R^7\) bei \(\theta=k\pi/3\), \(G\) ist \(-\tfrac i2\) auf \(\mathbb C^7\), und die Nullteiler sind Nullvektoren. Im Kern
+sichtbar sind nur geschlossene Phasensummen, und zwar genau die, die die 24 diagonalen Automorphismen \(\mathbb Z_3\times(\mathbb Z_2)^3\) festlassen
+(H291, Satz, nachträglich gefunden, exakt; die Vorab-Vermutung ist widerlegt). Summen ohne Ladung, darunter alle Vierersummen, hängen nicht von
+\(\varphi\) ab, und für die Lepton-Felder am Registerpunkt ist die Kandidatenmenge für \(\varphi\) leer (blind); der gemeinsame Versatz heißt in dieser
+Sprache nur \glqq eine Phase von \(\mathbb C^7\) gegen den Kern\grqq. Auch eine Unschärfe gibt \(\varphi\) nicht: Eine Streuung des Kernwinkels um
+\(45^\circ\) erzeugt kein \(\varphi\), und Koide hält den Kern auf \(0{,}3^\circ\) scharf, während der Versatz der Richtung \(2{,}27^\circ\) beträgt
+(H292, widerlegt); das Spektrum der geladenen Leptonen ist ein Eckpunkt der Menge aller Mischungen über die Richtungsphase, also keine solche
+Mischung (H294, exakt und nachträglich; widerlegt). Kein Kandidat aus vorab festgelegten Listen trifft. \(\varphi\) ist ein fester Drehwinkel der
+Richtung, keine Streuung.
+
 \paragraph{Die Sektoren driften auseinander (H273, H279).}
 Gibt man dem Im-Sektor (geladene Leptonen) und dem Re-Sektor (neutrale Leptonen) eigene Drehwinkel statt des gemeinsamen \(\varphi\), eine gesetzte
 Lesart, und lässt die Vakuumenergie aus H225 sie treiben, so laufen sie in führender Ordnung auseinander. Die getrennten Minima liegen bei
@@ -407,16 +445,19 @@ Rahmenzahl (Erkundung, nicht blind). Ob \(\varphi\) mit \(\beta\) zusammenhängt
 über dem Zufall (H234).
 
 Hergeleitet sind die gleiche Verschiebung beider Minima unter der Drehung, die Zweigwahl durch \(\cos3\delta\), ihr Vorzeichen aus \(\sqrt m\ge0\)
-und \(\hat N\) reell (H245), die getrennten Minima der Sektoren (H273) und die Massen aus den drei Eingaben. Gesetzt bleiben \(K=\tfrac23\)
+und \(\hat N\) reell (H245), die getrennten Minima der Sektoren (H273), die Produktformel und der Sichtbarkeitssatz (H290, H291), die Koide-Schranke für eine
+Streuung (H292) und die Massen aus den drei Eingaben. Gesetzt bleiben \(K=\tfrac23\)
 (Postulat), die Brannen-Form, die Sektorzuordnung H99, das Polmassen-Schema, \(\hat N\) reell (H173), die getrennten Sektorwinkel als Lesart von
 H273, der gemeinsame Versatz beider Sektoren und die Skalen; gemessen ist \(\varphi\). Neben \(\beta\) aus Abschnitt~\ref{sec:one-number} ist
-\(\varphi\) die eine gemessene Zahl des Leptonbilds. OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
+\(\varphi\) die eine gemessene Zahl des Leptonbilds; es ist ein fester Drehwinkel, keine Streuung (H292, H294), und keine Phasensumme legt ihn fest
+(H290, H291). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
 
 \subsection{Die Neutrinomischung: Lage, Stärke und Vorzeichen der \texorpdfstring{\(\theta_{12}\)}{theta12}-Störung}
 \label{sec:theta12}
 
 Dieser Abschnitt gibt den \(\theta_{12}\)-Strang des Companion wieder, die Runden v4.10.0-r77 und v4.10.0-r78 (H246 bis H269; die Nummer H248
-ist nicht vergeben) \cite{layersr76r80}, und aus Runde v4.10.0-r81 die Setzung des Vorzeichenbits (H272) \cite{layerr81}. Runde v4.10.0-r76 hält
+ist nicht vergeben) \cite{layersr76r80}, aus Runde v4.10.0-r81 die Setzung des Vorzeichenbits (H272) \cite{layerr81} und aus Runde v4.10.0-r82 die Lage der Generationen
+(H293, H295) \cite{layerr82}. Runde v4.10.0-r76 hält
 außerdem die drei Kopien in den Sedenionen und eine \(\mathbb Z_3\)-Regel fest; aus ihr übernimmt dieser Artikel nur das Zweigvorzeichen
 (H245, Abschnitt~\ref{sec:lepton-phase}). Alle Tests waren vor der Rechnung in Vorab-Notizen festgelegt und sind in Python mit unabhängiger
 Gegenprobe in Wolfram Language gerechnet; Erkundungen sind als nicht blind gekennzeichnet. Maßgeblich sind die Runden und die Ergebnis-Notizen
@@ -484,10 +525,26 @@ der Kopien an den Kern das Vorzeichen festlegt. Urteil: trägt teilweise; OP4 bl
 angenommen (Änderung gegenüber dem Register r80: Anhang~\ref{app:changes-0-6}). Bilanzen der Setzungen nach H262 und nach H265 halten fest,
 wohin die offene Wahl gewandert ist \cite{theta12strand}.
 
+\paragraph{Das Vorzeichenbit als Lage der Generationen (H293, H295).}
+Runde v4.10.0-r82 führt das Bit auf eine geometrische Aussage zurück \cite{layerr82}. Die drei Generationsfelder tragen die Brannen-Phase und je
+eine von drei orthonormalen Richtungen der imaginären Oktonionen, die Kanten-Ströme sind ihre Kommutatoren, und geprüft wird die Testgleichung aus
+H269. Die Richtungen liegen entweder auf einer Geraden der Fano-Ebene (Lage G, die bisher stillschweigende Wahl) oder auf keiner (Lage N). Exakt ist
+das Quadrat des Rests \(\cos^26\delta\), lösbar genau bei \(\delta=\pi/12+n\pi/6\), darunter der Baum des Im-Sektors; dort gilt blind \(\sigma=+1\) in
+allen 1344 Fällen von N und \(\sigma=-1\) in allen 336 Fällen von G, und die Händigkeit fällt heraus (H293, trägt teilweise). Mit einem
+\(\mathbb C\)-linearen Wörterbuch bleibt kein weiteres Vorzeichen, Links- und Rechtsmultiplikation und die Zuordnung der Plätze ändern nichts, und
+eine vierte Generation lässt sich nicht darstellen (H295, verträglich). Unter den Voraussetzungen \glqq Ströme sind Kommutatoren der
+Generationsfelder\grqq{} und \glqq das Wörterbuch ist \(\mathbb C\)-linear\grqq{} ist S\(\hat A\) (\(s=+1\)) damit gleichwertig mit der Lage N:
+\emph{Die drei Generationen liegen auf keiner Geraden der Fano-Ebene} (Bemerkung r82.15). Diese Lage ist selbst gesetzt und, weil \(s=+1\) an den
+Daten abgelesen ist, an dieselben Daten angepasst; sie zählt nicht als bestandene Vorhersage. Gemeinsam ist beiden der Wert \(s=+1\), nicht die Formel
+für \(\hat A\), und die Testgleichung ist ein Kriterium aus H269, kein Teil der Feldgleichung. Zur Spannung mit H242 bietet H295 eine Lesart an: In
+Lage N ist die Gerade aus H242 die Gerade der Ströme. Ob ein späteres Register die Lage N statt S\(\hat A\) nennt, entscheidet der Autor.
+
 Hergeleitet sind in diesen Runden die Reichweite der Ebene \(G_{\rm anti}\) (H246), die Eindeutigkeit der Zuordnung unter dem Wörterbuch, die
-Stärke in führender Ordnung und, exakt mit zwei Werkzeugen, die Spektrumsblindheit, die 16 Symmetrien und die Produktformel der Kopien (H272).
+Stärke in führender Ordnung und, exakt mit zwei Werkzeugen, die Spektrumsblindheit, die 16 Symmetrien und die Produktformel der Kopien (H272) sowie der Rest \(\cos^26\delta\) und die
+Vorzeichen je Lage (H293, H295).
 Gesetzt bleiben \(\hat N\) reell (H173), die Störebene \(G_{\rm anti}\), die Knotenkopie-Regel, das Wörterbuch Kopie\(\leftrightarrow\)Kante und mit
-ihm \glqq Kopie = Generation\grqq{}, die Anteils-Lesart \(\tfrac23\) und S\(\hat A\); nachträglich gefunden sind die Familie in \(G_{\rm anti}\), die
+ihm \glqq Kopie = Generation\grqq{}, die Anteils-Lesart \(\tfrac23\) und S\(\hat A\), unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N der Generationen;
+nachträglich gefunden sind die Familie in \(G_{\rm anti}\), die
 Fensterlage \(-30^\circ\), der Faktor \(\tfrac23\) und \(\hat A=+1\). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
 
 \subsection{Vorhersagen dieser Fassung (Stand 29.~November 2026)}
@@ -588,7 +645,10 @@ H125, keine eigenen Modellausgaben.
 Die Zeile \(m_W\) steht beim Zählpostulat. Die Rapiditäts-Lesart \(\beta=\tfrac12\ln3\) aus Abschnitt~\ref{sec:one-number} gibt
 \(m_W=80{,}3572\)\,GeV; sie ist nur als Alternativlesart festgehalten, \emph{nicht registriert}: H271, H275 und H276 tragen nur teilweise, und
 \(\tfrac12\ln3\) war nachträglich gefunden. Der Wert steht hier, damit er vor dem nächsten Weltmittel fest ist; beide Lesarten liegen
-\(4{,}3\)\,MeV auseinander.
+\(4{,}3\)\,MeV auseinander. Die nach dieser Fassung festgehaltenen Runden v4.10.0-r82 und v4.10.0-r83 ändern keine Zeile und
+keinen Wert des Registers \cite{layerr82,layerr83}: Sie begründen keine der beiden Setzungen, auf denen \(\tfrac12\ln3\) ruht, \(u^2=0\) und die
+Rapidität von \(G\) an der Wand zu M (Abschnitt~\ref{sec:one-number}); die Setzung S\(\hat A\) ist unter den Voraussetzungen von r82.15
+gleichwertig mit der gesetzten Lage N der Generationen (Abschnitt~\ref{sec:theta12}); die Konvention der Frames legt keine Zahl fest.
 
 Heute entscheidet keine Messung einen dieser Tests. Zum Vergleich, ohne Testwert: JUNO 2026 misst \(\sin^2\theta_{12}=0{,}3036\pm0{,}0064\)
 \cite{juno2026}; die Kombination von DESI DR2 mit dem kosmischen Mikrowellenhintergrund begrenzt \(\sum m_\nu\) auf weniger als
@@ -616,7 +676,7 @@ geschlossen, und kein Guard ist aufgehoben \cite{companion,layers}.
 OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M und T die Horizontzustände nach verschiedenen Regeln? & Abschnitt~\ref{sec:one-number}\\
 OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; Erkundungen H270 und H274 in diesem Abschnitt\\
 OP3 & Welche Übergänge der Hülle sind zulässig, woher kommen drei Generationen, und was legt Phase und Vorzeichen der Leptonphase fest? & Abschnitte~\ref{sec:charged-multiplicity}, \ref{sec:octant-sign}, \ref{sec:handedness-tower}, \ref{sec:family-copies-koide}, \ref{sec:lepton-phase} und \ref{sec:theta12}\\
-OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; \(\theta_{12}\)-Strang und Setzung S\(\hat A\) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-6}, frühere Register in Anhang~\ref{sec:predictions-0-5}\\
+OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-6}, frühere Register in Anhang~\ref{sec:predictions-0-5}\\
 OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}\\
 C5 & Kann die verbleibende Obstruktion in endlich vielen Schritten exakt null werden, statt nur unter eine Detektorschwelle zu fallen? & nicht behandelt\\
 C6/T2 & Schließen alle Auslesungen zugleich, global und nicht nur lokal? & nicht behandelt; durch Guards gesperrt\\
@@ -662,6 +722,10 @@ enthält und dass die Auslesung \(\Omega_M=\beta^2\) für jeden Wert von \(\Lamb
 \(\Lambda=3(1-\beta^2)H^2\) an dieser Epoche \cite{lambdainput}. Der Wert von \(\Lambda\) ist dort also eine Eingabe, gleichwertig die Wahl
 der Epoche \glqq heute\grqq{}. Das ist ein Ausschluss für den vorhandenen Bestand, nicht für jede Erweiterung; OP5 bleibt offen, und die
 Vorhersage \(\Omega_M=\beta^2\) wartet auf die Messung (Abschnitt~\ref{sec:one-number}).
+Auch die Ganghöhe der gekräuselten Wand aus Abschnitt~\ref{sec:one-number}, \(2\pi/\ln3=5{,}72\) Wandtiefen, gibt keine Skala: Sie ist \(\pi\) mal
+die Einheit der Wand, die im Bestand keinen Wert hat, alle Auslesen der Wand sind unter gemeinsamer Umskalierung exakt invariant, und keiner von 36
+vorab festgelegten Vergleichen mit Massenverhältnissen, \(\ln(M_{\rm Pl}/v)\) oder \(\ln(\Lambda\ell_P^2)\) trifft (H283, Nachtrag r82.16,
+widerlegt) \cite{layerr82}; der Schluss von r56 bleibt.
 Der andere Weg wäre eine Dynamik mit \(\Omega_M=\beta^2\) als Attraktor. Die einzige Dynamik des Companion für das Verhältnis, die Kaskade,
 in der Vakuum mit der Rate \(\beta^2\varepsilon H\) in Materie zerfällt, hat den Attraktor \(\varepsilon\beta^2/3\); gleich \(\beta^2\) ist er genau für
 \(\varepsilon=3\). Gegen die BAO-Daten von DESI DR2 ist dieses Modell nach einem vorab festgelegten, nicht blinden Vergleich nicht

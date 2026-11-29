@@ -92,6 +92,20 @@ Anhang D „Änderungen je Version“: D.1 neu und korrigiert gegenüber 0.5.0 m
 Modellfortschritt), D.2 das Register der Fassung 0.5.0 unverändert, D.3 kurze Angaben zu 0.1.0–0.5.0 mit DOIs. Build: 75 Seiten, 0 Overfull,
 0 undefinierte Verweise.
 
+Nachtrag 29.11.2026 (nach 0.6.0, Entwurf): Grundlage zusätzlich die Companion-Runden v4.10.0-r82 (H281–H295, Nachtrag r82.16 = H283) und
+v4.10.0-r83 (H296, H297), eingearbeitet nach der Regel „Artikel zeigen den aktuellen Stand“, ohne Nachtrags-Kapitel. 1.3: Frames nach der
+Konvention des Autors (r83, Umsetzung V1) auf der Achse b_S (R reines E-Feld, M mit |B|/|E| = β_sym, P Nullfeld, T magnetisch dominiert); Port der
+Frames ½(1 + σ_z), der Kompensator ist nicht mehr der Port der Frames (zeigt ½ : ½, bildet den gemeinsamen Teil von M und T); Zahlen unverändert.
+5.4: Beobachterlesart mit H296; Absatz „Gründe für u² = 0 gesucht“ (H281–H289, H296: fünf Umbenennungen, kein Grund; Eingabe ½ = Gewicht des
+Spin-Lifts, H288); in der Rapiditäts-Lesart heißt die Lesart jetzt „Port-Einheit der Frames = Spiegeleinheit“. 5.9: komplexe Sprache ℂ ⊕ ℂ⁷,
+Sichtbarkeitssatz, φ keine Streuung (H290–H292, H294). 5.10: Vorzeichenbit als Lage der Generationen (H293, H295; SÂ unter r82.15 gleichwertig mit
+der gesetzten Lage N). 5.11: ein Satz, dass r82/r83 keine Registerzeile ändern. 5.12: H283 (Ganghöhe keine Skala) beim Schluss von r56; OP4-Zeile
+nennt die Lage der Generationen. Anhang D.1 „Nächste Fassung (in Vorbereitung, nicht veröffentlicht)“ mit Neu / Korrigiert (zwei Stellen,
+Konvention des Autors r83, H297) / Zurückgezogen (keine). Zusammenfassung um einen Satz ergänzt. Neue Literatureinträge `layerr82`, `layerr83`
+(Schichtdatei und Ergebnisordner gepinnt auf 705e7f1c, Merge von PR #505; der Nachtrag r82.16 liegt noch nicht auf `main` in einem gepinnten
+Stand und ist auf `main` verlinkt, vor dem Release pinnen). Version, Titelzeile, DOIs und das Register der Fassung 0.6.0 unverändert. Build:
+78 Seiten (vorher 75), 0 Overfull, keine undefinierten Verweise.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.
