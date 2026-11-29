@@ -1,7 +1,7 @@
 \section{Fascicle 2: Circuits as independent executors}\label{sec:f2}
 
 \noindent\emph{Assumes from Part~I: the three outcomes (Section~\ref{sec:requests}) and the tape machine with its hardware comparison
-(Section~\ref{sec:tape}). Development of the coprocessor described here is paused; the fascicle records what exists and what it has
+(Section~\ref{sec:tape}). Development of the coprocessor described here is paused by decision of the author (28 November 2026); the fascicle records what exists and what it has
 been checked against, and plans nothing.}
 
 \medskip
@@ -32,14 +32,15 @@ which includes starting the simulator; the circuit path exists as a second imple
 \subsection{An exact two-qubit coprocessor}\label{sec:f2-coprocessor}
 
 The second line of circuits is a coprocessor that executes quantum gates. Its design rule is the same as that of the executor: no
-silent rounding, and every step ends in one of the three outcomes. The core holds the state of two qubits. Every amplitude is stored
+silent rounding, and no step ends without a stated status. The core holds the state of two qubits. Every amplitude is stored
 exactly as
 \[
 \frac{c_0+c_1\omega+c_2\omega^2+c_3\omega^3}{\sqrt2^{\,k}},\qquad c_j\in\mathbb Z,\quad \omega=e^{i\pi/4},
 \]
 with one exponent $k$ for the whole state. In this ring all Clifford$+T$ gates act without rounding~\cite{giles}. The core accepts the
 gates $X$, $Z$, $S$, $S^\dagger$, $T$, $T^\dagger$, $H$ and CNOT. It answers \cont\ when the gate was applied, \guard\ when a
-coefficient would overflow the word width (the old state is kept), and \reject\ for an unknown or disallowed opcode. The outcomes imitate
+coefficient would overflow the word width (the old state is kept), and \reject\ for an unknown or disallowed opcode; with a gate budget set, a fourth status \textsf{step\_limit}
+reports an exhausted budget, as for the tape machine. The outcomes imitate
 those of the executor; the core produces no receipt and is not reached by any MML instruction.
 
 Around this core a small machine was built in stages, each checked against a Python reference with the same exact arithmetic:
@@ -47,8 +48,8 @@ Around this core a small machine was built in stages, each checked against a Pyt
 \item a bank of 32 configuration registers, read once per run so that a run sees a fixed set; one part of the bank holds values that
 the research project has set rather than derived, and the exact core does not read that part at all;
 \item a canonical form that also cancels factors of $\sqrt2$, so that equal states have equal representations;
-\item a four-stage pipeline with alternating independent runs (70.5\,MHz with four runs against 41.0\,MHz for one gate per clock, on a
-mid-size FPGA after place and route, one seed);
+\item a four-stage pipeline with alternating independent runs (about 70\,MHz with four runs against about 41--43\,MHz for one gate per clock, on a mid-size FPGA after place and route; the
+values vary by a few per cent between runs and placement seeds);
 \item a band register of 128 cells that divides into up to 16 bands of power-of-two length, with a guard for any invalid division, and
 parallel lanes that serve one band each;
 \item a norm watchdog that stops a run whose norm leaves its exact value;
@@ -63,8 +64,8 @@ state format and exact Wolfram Language expressions.
 \end{itemize}
 
 Table~\ref{tab:coprocessor} lists the comparisons. All are bit-exact against the reference except where floating point is involved by
-nature (Qiskit). For the canonical form, the watchdog, the feedback unit, the store block, the band register, the lanes, the boot
-monitor and the bridge, the comparison was also shown to fail on a deliberately broken variant, as for the tape core.
+nature (Qiskit). For the canonical form, the watchdog, the feedback unit, the store block, the band register, the lanes and the boot
+monitor, the comparison was also shown to fail on a deliberately broken variant, as for the tape core; for the bridge, the Wolfram check was shown to fail on a deliberately wrong state.
 
 \begin{table}[ht]\centering\small
 \caption{Checks of the coprocessor (runs of 25--27 November 2026, simulator unless stated).}\label{tab:coprocessor}
@@ -72,7 +73,7 @@ monitor and the bridge, the comparison was also shown to fail on a deliberately 
 \toprule
 Part & Check\\
 \midrule
-core & 2005 cases for three word widths bit-exact against the reference; all \cont\ cases equal to Qiskit within $3\cdot10^{-15}$; six
+core & 2005 cases for three word widths bit-exact against the reference; all \cont\ cases equal to Qiskit within $3.2\cdot10^{-15}$; six
 cases exactly equal to Wolfram Language\\
 canonical form & 505 cases\\
 pipeline & 1200 cases each for 1, 4 and 8 alternating runs\\

@@ -26,7 +26,7 @@ non-empty obligation list gives \guard, and otherwise the result is stored under
 module and of the adapter that called it, so that a later change of either is visible in every new receipt. The contract states
 explicitly that passing a recipe closes none of the project's open problems.
 
-Eight research recipes exist (Table~\ref{tab:recipes}). They are covered by 74 tests, and three of them have an independent cross-check
+Eight research recipes exist (Table~\ref{tab:recipes}). They are covered by 74 tests, and three of the four recipe modules have an independent cross-check
 in Wolfram Language whose output is stored next to it.
 
 \begin{table}[ht]\centering\small
@@ -65,10 +65,12 @@ A model that makes predictions should be tested on what it said before a measure
 preregistration~\cite{prereg}, and the register makes it mechanical. A \emph{register version} is a JSON file of entries. Each entry
 names the predicted quantity, its value or interval, the date on which it was fixed, the criterion under which it counts as refuted,
 the data that would decide it, and, separately, which of its inputs are derived, which are set, which are measured and which were found
-after the fact. Every entry is hashed (SHA-256), and the register hash is the hash of the sequence of entry hashes, as for records in
-Section~\ref{sec:model}.
+after the fact. Every entry is hashed (SHA-256) together with the register's version, DOI and round and the
+model state it depends on, and the register hash covers the header fields together with the table that maps each entry name to its
+entry hash. Unlike a record (Section~\ref{sec:model}), a register is a set of entries, not a sequence: the order of the entries does
+not enter its hash.
 
-The register hashes are \emph{frozen} in the source of the recipe: a fixed table maps each published version to its hash. A register
+The register hashes are \emph{frozen} in the source of the recipe: a fixed table maps each register version to its hash (version~5.7.0 was frozen when it was reserved, before its publication). A register
 file whose hash does not match is refused, and so is a request that names an entry by a hash that does not match. Two versions exist.
 Version~5.6.0 has 23 entries; version~5.7.0 has 27, of which 22 are unchanged, 5 are new and one earlier entry is listed as withdrawn
 with the reason \emph{error}. The old file is never edited. Corrections are kept in a separate, append-only file, each with its reason
@@ -123,15 +125,18 @@ Kernel & set entries & new in this version & statements checked\\
 v1 & 38 & first kernel, plus 12 measured inputs & 33\\
 v2 & 45 & seven settings named in a review of one research strand & 33\\
 v3 & 52 & stage 5: figures & 40\\
-v4 & 63 & boots both registers, 5.6.0 and 5.7.0 & 67\\
-v5 & 63 & one placeholder replaced by a named, post-hoc setting & 67\\
+v4 & 63 & boots both registers, 5.6.0 and 5.7.0 (see below) & 67\\
+v5 & 63 & one open sign replaced by a named, post-hoc setting & 67\\
 \bottomrule
 \end{tabular}
 \end{center}
-All five boot with zero rejections. The last line illustrates the rule. A sign that the project could not derive had been listed as an
-open placeholder. The author decided to carry it as a named setting instead; kernel~v5 replaces the placeholder by that setting, marked
-\texttt{post\_hoc} because the chosen sign was read off a measured angle, and the seal changes. A later derivation of the sign would
-again need a new kernel version, and the frozen registers would keep naming the setting under which they were made.
+Today kernels v1, v2, v3 and v5 boot with zero rejections. Kernel~v4 booted cleanly when it was sealed, but it now rejects four
+entries of register~5.7.0, and this is the rule at work. A sign that the project could not derive had been listed in v4 as an open
+setting. The author then decided to carry it as a named setting instead, and the register entries that depend on it were written with
+that name. Kernel~v4 does not know the name, so its boot reports each of those four entries as resting on an unlisted setting. Kernel~v5
+replaces the open entry by the named one (still marked \texttt{post\_hoc}, because the chosen sign was read off a measured angle, and
+described as a placeholder until a field equation fixes the sign), its seal is new, and it boots without rejections. A later derivation
+of the sign would again need a new kernel version, and the frozen registers would keep naming the setting under which they were made.
 
 What the boot does not do is equally precise. It recognises premises by patterns, not by understanding; a setting described in words that
 match no pattern is reported as unmatched, but a setting hidden in a formula without words is not found. A successful boot is
@@ -149,8 +154,8 @@ receipt ends as failed; a test does exactly this. The check concerns one complex
 Two postulates of the project are stored as \st{conditional} objects with open guards: the equal standing of the frames, linked to the
 exchange map, and a counting rule from which a constant $\beta_{\mathrm{sym}}=0.5494056410$ follows. A receipt solves the counting
 equation to sixty digits and compares the result with the stored seed; it computes the consequence of the postulate, it does not derive
-the postulate. Nine research notes that use the constant carry declared edges to the postulate, so the impact query of
-Section~\ref{sec:graph} lists everything that would be affected if the postulate were dropped. The edge list is a selection by wording,
+the postulate. Nine research notes that use the constant carry declared edges to the seed or to the postulate, so the
+impact query of the document store, the counterpart of the query of Section~\ref{sec:graph}, lists everything that would be affected if the postulate were dropped. The edge list is a selection by wording,
 not a complete dependency analysis, and edges between different frames are flagged as needing a declared bridge until one is assigned.
 
 \exsection
@@ -165,6 +170,7 @@ before the boot passes again?
 \item \rate{25} The boot recognises premises by patterns. Construct a register entry that rests on an unlisted setting and still passes,
 and explain which part of the system would have to change to catch it.
 \item \rate{P20}\label{ex:f1-z3} Run the example request of \texttt{z3.copy-rule}. How many assignments close?
-\item \rate{M30} Show that the register hash detects the removal of an entry, the insertion of an entry and the exchange of two entries,
-and state the assumption about the hash function that this needs.
+\item \rate{M30} Show that the register hash detects the removal of an entry, the insertion of an entry and any change inside an entry,
+but not the exchange of two entries, and state the assumption about the hash function that this needs. Why is the last point harmless
+for a register but would not be for a record?
 \end{exercises}

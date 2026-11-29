@@ -124,7 +124,7 @@ The running executor accepts five instructions. \texttt{EXPORT} writes the frame
 (the framework view or the tensor-role view) for references the context does not support; \texttt{READOUT} runs an allowlisted recipe,
 as in the example; \texttt{SEARCH\_ROUTE} runs a bounded search over declared operations and reports the routes found, the routes
 excluded and their open guards; and \texttt{RUN\_TAPE} executes the tape machine of Section~\ref{sec:tape}. Any other instruction or view
-is rejected by name. Recipes are not hard-wired into the executor. Since November 2026 a research recipe is a module that registers
+is rejected (\reject) with the message that it is unsupported; nothing is executed implicitly. Recipes are not hard-wired into the executor. Since November 2026 a research recipe is a module that registers
 itself under a name and returns a result, a list of obligations and the list of set premises it used; the executor turns a non-empty
 obligation list into \guard\ and an inadmissible argument into \reject, and stores the hash of the recipe module in the receipt.
 Fascicle~1 (Section~\ref{sec:f1}) describes the recipes that exist and how their set premises are checked.

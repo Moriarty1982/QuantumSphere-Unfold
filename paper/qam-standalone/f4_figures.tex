@@ -18,8 +18,8 @@ A figure is an object of its own type in the document store. Its stored payload 
 \item the \emph{inputs}: every source file the generator reads, each with its SHA-256 hash;
 \item the \emph{assumptions}: every setting the figure depends on, in words;
 \item the \emph{dependencies}: the exact versions of the statements it depicts, stored as declared edges of the premise graph;
-\item open guards. Every figure carries at least the guard that its depicted content is unreviewed, and a depicted statement that is
-named but not stored adds a guard of its own.
+\item open guards. Every catalogued figure carries at least the guard that its depicted content is unreviewed, and a depicted statement
+that is named but not stored adds a guard of its own.
 \end{itemize}
 The type is defined as ``a depiction, never evidence''. By this definition a figure may rest on statements, but no statement should rest
 on a figure. The store records the definition; it does not yet reject an edge from a statement to a figure.
@@ -35,7 +35,7 @@ It is not a review of the depicted statements and closes no guard.
 
 Figures are exported as PNG and PDF, as SVG with fixed element identifiers so that the file is byte-for-byte reproducible, and as PGF/TikZ
 with the preamble of the papers, so that they are typeset in the document's own fonts. One practical lesson is worth recording: pixel
-comparisons against images committed to the repository failed in continuous integration because rasterisation differs between machines.
+comparisons against images committed to the repository are unreliable, because font rasterisation differs between machines and library versions.
 The tests therefore compare a rendering with the output of the original script in the same run, never with a stored image.
 
 \subsection{The catalogue}

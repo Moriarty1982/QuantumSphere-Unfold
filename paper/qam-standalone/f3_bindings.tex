@@ -49,10 +49,11 @@ hash, so that text and origin stay bound together. Macros and bibliography entri
 objects from a frozen snapshot is exported to a new \LaTeX{} document with a manifest of all hashes; before anything is written, a
 static check refuses the export if a label is duplicated, a reference has no target or a citation has no entry, and it refuses dynamic
 references it cannot check. The export starts no compiler, and a successful export is a technical statement about references, not a
-review of content. The project's main document is assembled this way: its current edition consists of 2468 stored statements, and the
-build reports overfull lines and open guards instead of hiding them; its manifest always says \texttt{publication\_ready: false},
-because publication is a decision of the author, not of a tool. Figures (Fascicle~4) enter the same documents as PGF/TikZ files with the
-preamble of the papers.
+review of content. The project's main document is assembled from such an edition: 2468 stored statements from 61 source files, exported
+together with the hashed complete source tree, because the store is not yet a fully verified replacement for the long text. The build
+reports overfull lines and open guards instead of hiding them; its manifest always says \texttt{publication\_ready: false},
+because publication is a decision of the author, not of a tool. Figures (Fascicle~4) can be exported as PGF/TikZ files with the preamble of the
+papers; the editions do not yet take catalogued figures from the store.
 
 \subsection{Python}\label{sec:f3-python}
 
@@ -80,7 +81,7 @@ does not check receipts, recipes, the secure boot or figures, and the parser it 
 
 \subsection{Qiskit}\label{sec:f3-qiskit}
 
-Qiskit~\cite{qiskit} enters in three places, always as a second implementation, never as the source of a stored result. Ten small
+Qiskit~\cite{qiskit} enters in three places, always as a second implementation, never as the source of a stored result. Thirteen small
 example programs build circuits for readouts that the research project discusses (flux pointers, modulo-12 selections, transport on
 spin rings) and compare them with the analytic expectation. The tape machine of Section~\ref{sec:tape} has a Qiskit version that builds
 each step as a reversible circuit (at most 18 qubits); it is the circuit examined in Section~\ref{sec:f2-outlook}. The coprocessor of
@@ -91,8 +92,8 @@ with Qiskit is therefore evidence about an implementation, not a stored result.
 \subsection{Wolfram Language}\label{sec:f3-wolfram}
 
 Wolfram Language~\cite{wolfram} is the project's tool for exact symbolic recomputation. In the QAM code it appears in seven scripts: the
-tape machine, the cross-checks of three research recipes, and three exact checks of the coprocessor and its bridge (Kronecker products of
-the gate matrices, differences exactly zero, plus a control with a deliberately wrong state). Each script's actual output is stored with
+tape machine, the cross-checks of three research recipes, and three exact checks of the coprocessor and its bridge (two with Kronecker products of
+the gate matrices, differences exactly zero, plus a control with a deliberately wrong state; one of the exact $\sqrt2$ reduction). Each script's actual output is stored with
 it, and warnings, symbolic zero remainders and returned values are kept apart in those outputs. Continuous integration runs a Wolfram
 script only where a Wolfram kernel is available. There is no path from Wolfram Language into the executor: a Wolfram result supports a
 receipt, it does not replace one.
@@ -108,7 +109,9 @@ mounted read-only: it finds entries, lists and reads receipts (with premise trac
 (optionally on the circuit of Section~\ref{sec:f2-guards}), and lists, reads, compares and audits batch reports;
 \item a \emph{batch} server that runs batches and stored pair batches, replays batch reports and runs the hardware comparison of
 Section~\ref{sec:tape};
-\item a \emph{full} server that adds rebuilding the index and single requests, together with the project's audit tools.
+\item a \emph{full} server with the project's audit tools, rebuilding the index, searching entries, reading and selecting receipts, and
+running single requests and batches (it does not offer the pair batches, the batch-report tools or the hardware comparison of the
+other two).
 \end{itemize}
 All servers run only fixed modules under a time limit. They add receipts and offer no operation that changes an existing one, raises a
 status, rewrites a record or deletes a receipt. Two gaps are recorded. No server yet exposes the prediction register, the secure boot or

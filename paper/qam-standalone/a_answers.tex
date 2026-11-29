@@ -122,8 +122,11 @@ hidden in a formula without words, passes. Catching it needs structured premise 
 text.
 \item \emph{Check:} the example request \texttt{qam/recipes/examples/z3\_copy\_rule\_mml.json} ends in \cont; 9 of the 27 assignments
 close, exactly those with $g_1+g_2+g_3\equiv0\pmod3$. The receipt marks the result as not blind.
-\item Removal, insertion and exchange each change the sequence of entry hashes, hence its hash, unless two different sequences collide.
-The assumption is collision resistance of SHA-256 on the sequences that occur.
+\item Removal and insertion change the set of names in the hashed table, and a change inside an entry changes its entry hash, so the
+register hash changes unless two different inputs collide; the assumption is collision resistance of SHA-256. The table is serialised
+with sorted keys, so exchanging two entries leaves the hash unchanged (we checked this by swapping the first two entries of v5.6.0).
+For a register this is harmless, because its entries are independent predictions identified by name. In a record the order carries
+meaning: rule (R1) requires every premise to come before its use.
 \anslistend
 
 \anslist{sec:f2}
