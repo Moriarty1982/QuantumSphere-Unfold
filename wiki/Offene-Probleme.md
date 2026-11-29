@@ -218,6 +218,14 @@ Setzung „eine Drehung“, gleichbedeutend mit „die Generationen stehen nicht
 Verträglichkeit mit der Kern-Definition aus H242 ist nicht geprüft. Register unverändert, SÂ bleibt Setzung, OP4 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
 
+**Test H295, 29.11.2026 (k512, trägt im Sinn von verträglich; überwiegend nicht blind):** Für OP4. Geprüft wurde die Lage „keine Gerade“ aus
+H293 gegen den Bestand. Bei einem ℂ-linearen Wörterbuch (dasselbe i für Brannen-Phase und Flavor-Algebra) ist das Vorzeichen unabhängig von
+L(e₈) oder R(e₈); die Wahl i := −2G aus H293 war ein antilineares Wörterbuch. Die Bijektion Ort → Kopie (H265) hat keinen Einfluss. Die alte
+Kern-Definition (H242) gilt für die Ströme in der Form K_aK_b = ℓ·exp(6δ·2G)K_c; die Kern-Gerade ist die Gerade der Ströme, die
+Generationen stehen in ihrem Komplement, und dessen vierte Richtung kann nicht als vierte Generation eintreten. Damit ist SÂ gleichbedeutend
+mit einer einzigen geometrischen Angabe, der Lage. Sie ist verträglich, aber nicht hergeleitet. Register unverändert, OP4 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_vertraeglich_h295/Ergebnis_H295_Lage_Vertraeglich.md)
+
 **Test H292, 29.11.2026 (k509, widerlegt; Kandidaten blind, Sätze nicht blind):** Für OP3. Idee des Autors: Der Kern sitzt nur mit einer
 gewissen Wahrscheinlichkeit bei 45° und sonst daneben, vielleicht mit β_sym als Wahrscheinlichkeit. Symmetrische Streuung erzeugt kein φ.
 Koide begrenzt die Streuung des Kerns auf 0,32° (Überlagerung) oder 0,08° (Mischung); der Versatz der Richtung beträgt 2,27°. Eine
