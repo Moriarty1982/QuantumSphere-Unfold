@@ -1,0 +1,53 @@
+==============================================================================================================
+H256 (k473)  Vorzeichen der theta12-Stoerung aus der Stabilitaet: E = ||C + P||^2, c > 0 => <C, P> < 0
+==============================================================================================================
+Vakuum ohne Stoerung (Massenfit): rho = 0.999997, delta_e = 132.7325 Grad, sin delta_e = +0.734529
+  Soll delta_e = pi/12 - x + 2pi/3 = 132.7324 Grad
+  T-ungerader Teil von C: Im-antisymmetrisch = (rho/sqrt2) sin delta_e * U?  Rest 0.0e+00
+  <C, j01> = +1.03877789;  sqrt2 rho sin delta_e = +1.03877789;  <C^2, j01> = +3.07441852
+  <C, j12> = +1.03877789;  sqrt2 rho sin delta_e = +1.03877789;  <C^2, j12> = +3.07441852
+  <C, j02> = +1.03877789;  sqrt2 rho sin delta_e = +1.03877789;  <C^2, j02> = +3.07441852
+
+B (nicht blind): F3 = s * sqrt2 sin x * j01
+  E(+1) = 6.1224944932, E(-1) = 5.8899902341 -> gewaehlt s = -1;  <C, s P3> = -0.05812606
+  Lage a = -30.0000 Grad, kappa = 0.064613, im Fenster [-40, -18]: True
+
+R1 (blind): Stoerung anlegen, (rho, delta_e) nachfitten
+  s = +1: rho 0.980059, delta_e 133.6824 (Verschiebung +0.9498); <C_fit, sP> = +0.05608690; ||C_fit + sP||^2 = 5.9999801707; ||C_fit||^2 = 5.8815441783
+  s = -1: rho 1.018862, delta_e 131.6329 (Verschiebung -1.0996); <C_fit, sP> = -0.06026170; ||C_fit + sP||^2 = 5.9999801707; ||C_fit||^2 = 6.1142413679
+  Energiedifferenz gewaehlt - andere = -4.441e-15 (relativ -7.4e-16)
+  Spektralkontrolle: ||C_fit + sP||^2 = Summe der Eigenwerte^2 (Massen fest) -> 5.9999801707
+  R1: <C_fit, P> < 0 fuer gewaehltes s: True; Energie gewaehlt < andere (ueber Toleranz): False  ->  nicht erfuellt
+
+R2 (blind): Massenebene M = C^2 (C hermitesch, also = C C^dagger)
+  C hermitesch: 0.0e+00
+  <M, P3> = +0.17203278; E(+1) = 32.5185177371, E(-1) = 31.8303866093 -> gewaehlt s = -1
+  Variante ||(C + sP)^2||^2: E(+1) = 33.9476891615, E(-1) = 30.5149637962 -> gewaehlt s = -1
+  R2: erfuellt
+
+R3 (blind): Zweig mit sin delta_e < 0 (delta_e -> -delta_e, gleiche Massen)
+  sin(-delta_e) = -0.734529; gewaehlt s = +1; Lage +150.0000 Grad; im Fenster: False
+  -> das Vorzeichen haengt am hergeleiteten Zweig (H222/H245), nicht an einer neuen Wahl
+
+R4 (Bericht): Auswahl fuer alle Kandidaten aus H254/H255
+  W1   d4 : <C,P> = -3.33e-16 -> keine Auswahl
+  W1   O+ : <C,P> = +1.568581 -> s = -1, Lage   +11.885, im Fenster: False
+  W1   O- : <C,P> = -1.568581 -> s = +1, Lage   +11.885, im Fenster: False
+  W2D  d4 : <C,P> = +1.60e-16 -> keine Auswahl
+  W2D  O+ : <C,P> = +0.060119 -> s = -1, Lage   +11.384, im Fenster: False
+  W2D  O- : <C,P> = -0.060119 -> s = +1, Lage   +11.384, im Fenster: False
+  F1   d4 : <C,P> = +1.11e-16 -> keine Auswahl
+  F1   O+ : <C,P> = +0.040079 -> s = -1, Lage   +11.384, im Fenster: False
+  F1   O- : <C,P> = -0.040079 -> s = +1, Lage   +11.384, im Fenster: False
+  F3   d4 : <C,P> = +0.058126 -> s = -1, Lage   -30.000, im Fenster: True
+  F3   O+ : <C,P> = +0.058126 -> s = -1, Lage   -30.000, im Fenster: True
+  F3   O- : <C,P> = -0.058126 -> s = +1, Lage   -30.000, im Fenster: True
+
+R5 (Bericht): volles Modell, F3 mit gewaehltem Vorzeichen
+    F3, s gewaehlt, eigene Staerke: th13 0.02186 (-1.10s), th12 0.30453 (+0.14s), th23 0.49443 (+1.44s), dCP +101.15, J +0.03265, m_bb 3.923/3.427 meV, rho 1.01886
+    F3, s gewaehlt, Regel (iv)    : th13 0.02164 (-1.50s), th12 0.30497 (+0.21s), th23 0.49458 (+1.45s), dCP +100.94, J +0.03253, m_bb 3.919/3.422 meV, rho 0.99933
+
+Urteil nach Vorab:
+  B True, R1 False, R2 True  ->  traegt teilweise
+
+Ende k473.
