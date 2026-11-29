@@ -11,6 +11,8 @@ Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔,
 
 **Nachtrag r81 (29.11.2026, vor der Veröffentlichung von v5.7.0):** (3) Das Vorzeichenbit ist jetzt die benannte **Setzung SÂ** (das nach wachsendem Überlapp geordnete Produkt der drei Kopien-Anteile steht gleichgerichtet zum Kern, Â = +1). Grund: Modellfortschritt (H272: Spektrum blind, kein Spiegel der Feldgleichung, eine einzige Invariante) und Entscheidung des Autors. Der Wert ist **gesetzt und nachträglich** an den Daten abgelesen; messbare Form |U_e1|² = 0,68078 (anderer Zweig 0,64902), kein eigener Test. Kein Wert ändert sich. (4) **m_W bleibt beim Zählpostulat** (80,3615 ± 0,0018 GeV). Die Rapiditätslesart β = artanh ½ = ½ ln 3 (m_W = 80,3572 GeV, 4,3 MeV darunter) ist nur als Alternativlesart festgehalten, nicht registriert: H271, H275 und H276 tragen teilweise, die Lesart braucht die Setzungen u² = 0 an der Wand zu M (eine Wand ohne Rückweg, für die H277 im Bestand keinen Grund findet und die auch der Kopienwechsel-Erzeuger G nicht erzwingt, H278, und die eine gekräuselte Wand nur bei der gesetzten Drehrate K = 2 gibt, H280) und Spiegel-Lesart ½.
 
+**Schicht r82 (29.11.2026, nach der Veröffentlichung von v5.7.0):** keine Änderung am Register, keine Zeile und kein Wert bewegt sich. Festgehalten ist nur eine Lesart der Setzung SÂ: Unter den Voraussetzungen „Ströme sind Kommutatoren der Generationsfelder“ und „ℂ-lineares Wörterbuch“ ist s = +1 gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“ (H293, H295). Die Lage ist gesetzt und an denselben Daten abgelesen; sie zählt nicht als bestandene Vorhersage.
+
 ## Auf einen Blick
 | Größe | Vorhersage | heute | prüft | was sie trennt |
 |---|---|---|---|---|
