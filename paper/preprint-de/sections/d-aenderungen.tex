@@ -8,6 +8,49 @@ gegenüber der vorigen Fassung geändert hat, mit Begründung, und gibt die frü
 Alle Fassungen bleiben unter der Concept-DOI \href{https://doi.org/10.5281/zenodo.24405552}{doi:10.5281/zenodo.24405552} sichtbar. Maßgeblich bleibt
 der Companion; er ist append-only, Korrekturen stehen dort in neuen Runden.
 
+\subsection{Nächste Fassung (in Vorbereitung, nicht veröffentlicht)}
+\label{app:changes-next}
+
+Vorgänger ist Fassung 0.6.0 vom 29.~November 2026 (\href{https://doi.org/10.5281/zenodo.24648449}{doi:10.5281/zenodo.24648449}). Die nächste
+Fassung baut zusätzlich auf den Companion-Runden v4.10.0-r82 (H281 bis H295, mit dem Nachtrag r82.16 zu H283) und v4.10.0-r83 (H296, H297) auf,
+die nach der Veröffentlichung von v5.7.0 am 29.~November 2026 gerechnet und festgehalten wurden \cite{layerr82,layerr83}. Alle Tests waren vor
+der Rechnung in Vorab-Notizen festgelegt; gerechnet ist in Python mit unabhängiger Gegenprobe in Wolfram Language, die Schaltungen von H297 mit
+Qiskit. Das Register der Fassung 0.6.0 (Abschnitt~\ref{sec:predictions-0-6}) bleibt unverändert: Keine Zeile und kein Wert bewegt sich.
+
+\paragraph{Neu.}
+\begin{itemize}
+\item \emph{Gründe für \(u^2=0\) gesucht} (H281 bis H289, Runde r82; H296, Runde r83): fünf Umbenennungen der Setzung, kein Grund; die Eingabe
+\(\tfrac12\) als Gewicht des Spin-Lifts (H288); Sektoren als Seiten der Wand (H281, H282 widerlegt); nachträglich die einseitige Schranke
+\(\beta\ge0{,}549306\); Abschnitt~\ref{sec:one-number}.
+\item \emph{Komplexe Sprache \(\mathbb C\oplus\mathbb C^7\)}, Produktformel und Sichtbarkeitssatz (H290, H291) und der Leptonwinkel als feste
+Drehung, keine Streuung (H292, H294 widerlegt), Runde r82; \(\varphi\) bleibt gemessene Eingabe; Abschnitt~\ref{sec:lepton-phase}.
+\item \emph{Das Vorzeichenbit als Lage der Generationen} (H293, H295, Bemerkung r82.15): S\(\hat A\) ist unter zwei benannten Voraussetzungen
+gleichwertig mit der gesetzten Lage N; Abschnitt~\ref{sec:theta12}.
+\item \emph{Ganghöhe der gekräuselten Wand} (H283, Nachtrag r82.16, widerlegt): keine Skala, r56 bleibt; Abschnitt~\ref{sec:open-points}.
+\item \emph{Frames als elektrisch und magnetisch dominierte Feldzustände} (H296, H297, Konvention des Autors, Runde r83); \(\gamma_L\) als Verhältnis
+der Energiedichten, keine Invariante legt \(\beta_{\rm sym}\) fest; Abschnitte~\ref{sec:frames} und \ref{sec:one-number}.
+\end{itemize}
+
+\paragraph{Korrigiert.}
+\begin{itemize}
+\item \emph{Lage der Frames auf der Kugel der Feldzustände} (Abschnitt~\ref{sec:frames}). Fassung 0.6.0 legte die Frames nach Runde r70 auf die Achse
+\(b_C=\mathbf E\cdot\mathbf B/u_F\) des Kompensators: \(R\) am Pol mit \(\mathbf E=\mathbf B\), die Gewichte von \(M\) als Anteile im
+Kompensator-Port \((1+b_C)/2\), ein Frame als \glqq Höhe\grqq{}, die der Kompensator sieht. Jetzt liegen sie auf der Achse \(b_S\): \(R\) ist das
+reine elektrische Feld, der Port der Frames ist \(\tfrac12(I_2+\sigma_z)\) mit dem elektrischen Energieanteil \((1+b_S)/2\), und der Kompensator
+zeigt an allen Frames \(\tfrac12:\tfrac12\) und bildet den gemeinsamen Teil von \(M\) und \(T\). Begründung: \emph{Konvention des Autors} (Runde
+r83, H297; Umsetzung V1, gesetzt und umkehrbar); r70 hatte die Achse offengelassen. Die Zahlen bleiben: \(57{,}57^\circ\) vom Pol,
+\(0{,}768:0{,}232\), \(b=\pm1/\gamma_L\); die Winkel sind Winkel vom Pol, nicht mehr der Winkel zwischen \(\mathbf E\) und \(\mathbf B\).
+\item \emph{Lesart \glqq Kompensator-Einheit \(=\) Spiegeleinheit der Wand\grqq{}} in der Rapiditäts-Lesart (Abschnitt~\ref{sec:one-number}) heißt
+jetzt \glqq Port-Einheit der Frames \(=\) Spiegeleinheit\grqq; die Port-Einheit ist \(\sigma_z\) statt \(\sigma_x\). Begründung: \emph{Konvention des
+Autors} (r83, H297), Folge der vorigen Zeile; die Zahlen und der Status (gesetzt) bleiben.
+\end{itemize}
+Der Preis der Konvention liegt im Companion: Zwei dort als Lesarten geführte Aussagen verlieren ihren Inhalt, die C5-Anteile je Frame (Runden
+v4.10.0-r20.4 und r21.1) und die Verbindung des C5-Schritts mit dem Frame-Schritt (Runde v4.9.0-r27). Dieser Artikel hat keine der beiden verwendet.
+
+\paragraph{Zurückgezogen.}
+Keine Aussage der Fassung 0.6.0. Die Berichtigung zur Notiz H284 (Runde r82.4) und die widerlegte Vorab-Vermutung von H291 betreffen
+Forschungsnotizen, nicht diesen Artikel.
+
 \subsection{Fassung 0.6.0 gegenüber Fassung 0.5.0}
 \label{app:changes-0-6}
 
