@@ -1,0 +1,62 @@
+H271 (k488)  Fehlerkorridor von beta_sym, Lorentz-Lesarten von 1/2
+gamma_L = 1.8646997646094  beta_sym = 0.54940564097453
+Kontrolle gamma_L = (1+b^2)/(1-b^2): 1.8646997646094
+m_W-Fenster (PDG 2026 80.3625 +- 0.0077): 1sigma beta in [0.549251606; 0.549606447], 2sigma [0.549074216; 0.549783899], Breite w = 0.000709683
+relativ: 2sigma-Fenster = beta_sym -0.06032 % / +0.06885 %
+
+A1 / B: Kandidaten
+beta_sym (Zaehlpostulat r67)       beta =   0.549405640975  m_W =  80.3614855  z = -0.128  1s:ja  2s:ja   Schritte      0.0  
+2^(1-gamma_L)                      beta =   0.549160679357  m_W =  80.3508532  z =  -1.47  1s:nein 2s:ja   Schritte   -4.268  nachtraeglich k396
+F1 b = 2^(1-gamma(b))              beta =    0.54931545192  m_W =  80.3575712  z = -0.624  1s:ja  2s:ja   Schritte   -1.571  
+F3 b = 1/gamma(b+b)                beta =   0.543689012692  m_W =   80.112927  z =  -31.6  1s:nein 2s:nein  Schritte   -99.59  = sqrt(2)-1? 0.129
+L1 artanh(1/2) = ln3/2             beta =   0.549306144334  m_W =  80.3571672  z = -0.675  1s:ja  2s:ja   Schritte   -1.733  NICHT BLIND
+L2 tanh(1/2)                       beta =    0.46211715726  m_W =  76.5239611  z = -487.0  1s:nein 2s:nein  Schritte  -1521.0  
+L3 1/2 (+) 1/2 = 4/5               beta =              0.8  m_W =  89.0673632  z = 1.1e+3  1s:nein 2s:nein  Schritte   4366.0  
+L4 tanh(artanh(1/2)/2)             beta =   0.267949192431  m_W =  68.9316487  z = -1.46e+3  1s:nein 2s:nein  Schritte  -4903.0  
+L5 gamma(1/2) = 2/sqrt3            beta =    1.15470053838  m_W = -90.2715144  z = -2.15e+4  1s:nein 2s:nein  Schritte 1.055e+4  
+L5 1/gamma(1/2) = sqrt3/2          beta =   0.866025403784  m_W =  90.2715144  z = 1.25e+3  1s:nein 2s:nein  Schritte   5516.0  
+L6 sqrt((2-1)/(2+1)) = 1/sqrt3     beta =    0.57735026919  m_W =  81.5610267  z =  152.0  1s:nein 2s:nein  Schritte    486.8  
+L7 Doppler(1/2) = sqrt3            beta =    1.73205080757  m_W = -81.5610267  z = -2.05e+4  1s:nein 2s:nein  Schritte  2.06e+4  
+L7 1/Doppler(1/2) = 1/sqrt3        beta =    0.57735026919  m_W =  81.5610267  z =  152.0  1s:nein 2s:nein  Schritte    486.8  
+L8 arctan(1/2)                     beta =   0.463647609001  m_W =  76.5910702  z = -479.0  1s:nein 2s:nein  Schritte  -1494.0  
+V1 tanh(artanh(1/2) + phi)         beta =   0.529092093735  m_W =   79.474678  z = -112.0  1s:nein 2s:nein  Schritte   -353.9  
+V2 (1/2 + phi)/(1 + phi/2)         beta =   0.529106987021  m_W =  79.4753315  z = -112.0  1s:nein 2s:nein  Schritte   -353.6  
+V1 tanh(artanh(1/2) - phi)         beta =   0.469733900666  m_W =  76.8583416  z = -445.0  1s:nein 2s:nein  Schritte  -1388.0  
+V2 (1/2 - phi)/(1 - phi/2)         beta =   0.469717780762  m_W =  76.8576329  z = -445.0  1s:nein 2s:nein  Schritte  -1388.0  
+V3 tanh(artanh(1/2) gamma_L^1)     beta =   0.771608533946  m_W =  88.3895538  z = 1.01e+3  1s:nein 2s:nein  Schritte   3871.0  
+V3 tanh(artanh(1/2) gamma_L^-1)    beta =   0.286346196599  m_W =  69.5332613  z = -1.38e+3  1s:nein 2s:nein  Schritte  -4583.0  
+
+Frame-Liste Fr (Bild von 1/2 je Frame):
+  R  (Ruheframe): 1/2 direkt -> m_W 78.193065 GeV
+  M  (Materie-Frame, Rapiditaet <-> Geschwindigkeit wie Maske H45): artanh(1/2) = 0.549306144334 (= L1); Gegenrichtung tanh(1/2) = 0.46211715726 (= L2)
+  T  (Dual-Frame, z -> iz, Rapiditaet <-> Winkel): arctan(1/2) = 0.463647609001 (= L8); tan(1/2) = 0.546302489844
+  P  (Lichtpunkt, v = 1): artanh(1) divergent, kein endliches Bild
+  Zeitumkehr z -> conj(z): reelle Werte unveraendert (1/2)
+
+Konsistenz L1 gegen Zaehlpostulat:
+  ln3/2 - beta_sym = -9.94966e-5 (relativ -0.0001811), Delta m_W = -4.318 MeV
+  e^(2 beta_sym) = 3.000597039 (L1 hiesse e^(2 beta) = 3)
+  gamma_L bei beta = ln3/2: 1.86425127495 gegen 1.86469976461
+  Abstand L1 - F1 = -9.308e-6
+  Zaehlsumme bei gamma(ln3/2): 0.000472478 (0 waere exakt)
+
+A2: Zufallsbasis (Grammatik vorab fest; Dichte in [0.50; 0.60], Fenster w = 0.000709683)
+  Stufe a, Tiefe 1:     20 Werte,     5 in [0.5;0.6], lambda = 0.0355, p = 0.0349, Treffer 1: artanh(1/2) = 0.54930614
+  Stufe a, Tiefe 2:    344 Werte,    36 in [0.5;0.6], lambda = 0.2555, p = 0.2255, Treffer 1: artanh(1/2) = 0.54930614
+  Stufe b, Tiefe 1:    130 Werte,    12 in [0.5;0.6], lambda = 0.0852, p = 0.0816, Treffer 1: artanh(1/2) = 0.54930614
+  Stufe b, Tiefe 2:   2115 Werte,   161 in [0.5;0.6], lambda = 1.1426, p = 0.6810, Treffer 1: artanh(1/2) = 0.54930614
+  Stufe c, Tiefe 1:    284 Werte,    30 in [0.5;0.6], lambda = 0.2129, p = 0.1918, Treffer 3: two1m(gL) = 0.54916068; artanh(1/2) = 0.54930614; invdopp(1/gL) = 0.54940564
+  Stufe c, Tiefe 2:   4798 Werte,   413 in [0.5;0.6], lambda = 2.9310, p = 0.9467, Treffer 5: sin(artanh(pi/6)) = 0.54909835; two1m(gL) = 0.54916068; artanh(1/2) = 0.54930614; invdopp(1/gL) = 0.54940564; arctan(twom(1/sqrt2)) = 0.54959443
+
+N: verschachtelte Boosts aus 1/2 (Tiefe 1..3, 8 Lorentz-Operationen)
+  584 Ausdruecke, 244 verschiedene Werte, 17 in [0.5;0.6], lambda = 0.1206, p = 0.1137
+  Treffer: artanh(1/2) = 0.5493061443
+  naechste Werte zu beta_sym: artanh(1/2) = 0.54930614; invdopp(invdopp(artanh(1/2))) = 0.54703574; tanh(invdopp(tanh(1/2))) = 0.54168033; invdopp(artanh(1/2)) = 0.53935188; invdopp(tanh(invdopp(1/2))) = 0.56138391; tanh(invgamma(dbl(1/2))) = 0.53704957
+  nur genau Tiefe 1: 8 Werte, 2 in [0.5;0.6], p = 0.0141
+  nur genau Tiefe 2: 46 Werte, 6 in [0.5;0.6], p = 0.0417
+
+Festschreibung m_W (fuer kuenftige Messung, kein Nachjustieren):
+  Zaehlpostulat  beta = 0.549405641  m_W = 80.361486 GeV  (Unsicherheit aus m_Z 1.76 MeV)
+  F1             beta = 0.5493154519  m_W = 80.357571 GeV  (Unsicherheit aus m_Z 1.76 MeV)
+  L1             beta = 0.5493061443  m_W = 80.357167 GeV  (Unsicherheit aus m_Z 1.76 MeV)
+  Spanne Zaehlpostulat - L1: 4.318 MeV; Zaehlpostulat - F1: 3.914 MeV
