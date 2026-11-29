@@ -1,0 +1,154 @@
+====================================================================================================
+Kontrollen
+====================================================================================================
+  Einheiten: i^2 = [-1. -0. -0. -0.], j^2 = [ 1. -0. -0. -0.], k^2 = [ 1. -0. -0. -0.], ij + k = 0.0e+00
+  Assoziator (Matrizen): 1.9e-16
+  n+ - i e+ = 0.0e+00, n- - i e- = 0.0e+00, (i+j)^2 = 0.0e+00
+  Tausch V_Re(-d; pi/4-phi) - V_Im(d; phi) und Form -Re(c e^(2id)): groesster Rest 8.9e-16 (Schranke 1e-12)
+  S fam(phi) - fam(pi/4 - phi): 4.4e-16;  Raenge der 16 Einbettungen: [4]
+
+====================================================================================================
+Teil A  Welche Operation der Wandalgebra ist der Sektortausch S? (Liste: +-L_x R_y, auch mit Transposition T)
+====================================================================================================
+  (1, j) links       [E2]  S = ['L_j'];  Familie bleibt in sich unter: ['Ad(k)']
+  (1, j) rechts            S = ['R_j'];  Familie bleibt in sich unter: ['Ad(k)']
+  (j, 1) links             S = ['L_j'];  Familie bleibt in sich unter: ['Ad(k)']
+  (j, 1) rechts            S = ['R_j'];  Familie bleibt in sich unter: ['Ad(k)']
+  (1, k) links             S = ['L_k'];  Familie bleibt in sich unter: ['Ad(j)']
+  (1, k) rechts            S = ['R_k'];  Familie bleibt in sich unter: ['Ad(j)']
+  (k, 1) links             S = ['L_k'];  Familie bleibt in sich unter: ['Ad(j)']
+  (k, 1) rechts            S = ['R_k'];  Familie bleibt in sich unter: ['Ad(j)']
+  (e+, e-) links     [E1]  S = ['Ad(k)'];  Familie bleibt in sich unter: ['Ad(k)']
+  (e+, e-) rechts          S = ['Ad(k)'];  Familie bleibt in sich unter: ['Ad(k)']
+  (e-, e+) links           S = ['Ad(k)'];  Familie bleibt in sich unter: ['Ad(k)']
+  (e-, e+) rechts          S = ['Ad(k)'];  Familie bleibt in sich unter: ['Ad(k)']
+  (f+, f-) links           S = ['Ad(j)'];  Familie bleibt in sich unter: ['Ad(j)']
+  (f+, f-) rechts          S = ['Ad(j)'];  Familie bleibt in sich unter: ['Ad(j)']
+  (f-, f+) links           S = ['Ad(j)'];  Familie bleibt in sich unter: ['Ad(j)']
+  (f-, f+) rechts          S = ['Ad(j)'];  Familie bleibt in sich unter: ['Ad(j)']
+  K1: E1 True (Seitentausch: ['Ad(k)']), E2 True (Seitentausch: [])
+
+====================================================================================================
+Teil B  Familie psi_phi je Einbettung: Skalar s, Verdrehung c_t, Spiegelstaerke c_m, Norm; q^2 in N1 und N2
+====================================================================================================
+  (1, j) links       [E2]  s = -sin(2*phi), c_t = -cos(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = 1/2 - cos(4*phi)/2
+                           bei phi = x: N1: q^2 = 0.0062523892, beta = 0.548960968, m_W = 80.34218, z = -2.572, im Korridor: nein;  N2: q^2 = 0.001568003, beta = 0.549219531, m_W = 80.35341, z = -1.151, im Korridor: ja
+  (1, j) rechts            s = -sin(2*phi), c_t = -cos(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = 1/2 - cos(4*phi)/2
+                           bei phi = x: N1: q^2 = 0.0062523892, beta = 0.548960968, m_W = 80.34218, z = -2.572, im Korridor: nein;  N2: q^2 = 0.001568003, beta = 0.549219531, m_W = 80.35341, z = -1.151, im Korridor: ja
+  (j, 1) links             s = -cos(2*phi), c_t = sin(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = cos(4*phi)/2 + 1/2
+                           bei phi = x: N1: q^2 = 0.99374761, beta = 0.500275354, m_W = 78.20522, z = -273.5, im Korridor: nein;  N2: q^2 = 0.85344435, beta = 0.506552959, m_W = 78.48236, z = -238.3, im Korridor: nein
+  (j, 1) rechts            s = -cos(2*phi), c_t = sin(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = cos(4*phi)/2 + 1/2
+                           bei phi = x: N1: q^2 = 0.99374761, beta = 0.500275354, m_W = 78.20522, z = -273.5, im Korridor: nein;  N2: q^2 = 0.85344435, beta = 0.506552959, m_W = 78.48236, z = -238.3, im Korridor: nein
+  (1, k) links             s = -sin(2*phi), c_t = -cos(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = 1/2 - cos(4*phi)/2
+                           bei phi = x: N1: q^2 = 0.0062523892, beta = 0.548960968, m_W = 80.34218, z = -2.572, im Korridor: nein;  N2: q^2 = 0.001568003, beta = 0.549219531, m_W = 80.35341, z = -1.151, im Korridor: ja
+  (1, k) rechts            s = -sin(2*phi), c_t = -cos(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = 1/2 - cos(4*phi)/2
+                           bei phi = x: N1: q^2 = 0.0062523892, beta = 0.548960968, m_W = 80.34218, z = -2.572, im Korridor: nein;  N2: q^2 = 0.001568003, beta = 0.549219531, m_W = 80.35341, z = -1.151, im Korridor: ja
+  (k, 1) links             s = -cos(2*phi), c_t = sin(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = cos(4*phi)/2 + 1/2
+                           bei phi = x: N1: q^2 = 0.99374761, beta = 0.500275354, m_W = 78.20522, z = -273.5, im Korridor: nein;  N2: q^2 = 0.85344435, beta = 0.506552959, m_W = 78.48236, z = -238.3, im Korridor: nein
+  (k, 1) rechts            s = -cos(2*phi), c_t = sin(2*phi), c_m^2 = 1, Norm = 0, q^2(N1) = cos(4*phi)/2 + 1/2
+                           bei phi = x: N1: q^2 = 0.99374761, beta = 0.500275354, m_W = 78.20522, z = -273.5, im Korridor: nein;  N2: q^2 = 0.85344435, beta = 0.506552959, m_W = 78.48236, z = -238.3, im Korridor: nein
+  (e+, e-) links     [E1]  s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+  (e+, e-) rechts          s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+  (e-, e+) links           s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+  (e-, e+) rechts          s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+  (f+, f-) links           s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+  (f+, f-) rechts          s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+  (f-, f+) links           s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+  (f-, f+) rechts          s = -sqrt(2)*sin(2*phi + pi/4)/2, c_t = -sqrt(2)*cos(2*phi + pi/4)/2, c_m^2 = -sin(4*phi)/4 + sin(2*phi + pi/4)**2/2 + 1/4, Norm = 0, q^2(N1) = 2*sin(2*phi + pi/4)**2/(-sin(4*phi) + 2*sin(2*phi + pi/4)**2 + 1)
+                           bei phi = x: N1: q^2 = 0.57882447, beta = 0.519413455, m_W = 79.04929, z = -166.4, im Korridor: nein;  N2: q^2 = 0.21287071, beta = 0.537839821, m_W = 79.85773, z = -63.92, im Korridor: nein
+
+  Haupt-Einbettungen bei phi = x und beim Tauschpartner pi/4 - x:
+    E1 phi = x       : N1 q^2 = 0.5788244683, beta = 0.5194134555 (nein), z = -166.4;  N2 q^2 = 0.2128707085, beta = 0.5378398206 (nein), z = -63.92
+    E1 phi = pi/4 - x: N1 q^2 = 0.5788244683, beta = 0.5194134555 (nein), z = -166.4;  N2 q^2 = 0.2128707085, beta = 0.5378398206 (nein), z = -63.92
+    E2 phi = x       : N1 q^2 = 0.006252389178, beta = 0.5489609684 (nein), z = -2.572;  N2 q^2 = 0.00156800302, beta = 0.5492195306 (ja), z = -1.151
+    E2 phi = pi/4 - x: N1 q^2 = 0.9937476108, beta = 0.5002753535 (nein), z = -273.5;  N2 q^2 = 0.8534443543, beta = 0.506552959 (nein), z = -238.3
+  Vergleich: (1/2) ln 3 = 0.5493061443 (z = -0.6751), Zaehlpostulat 0.5494056 (z = -0.1287)
+  E2 N1: beta - Zaehlpostulat = -0.0004446 (Treffer nur bei |.| < 1e-6: nein); beta - (1/2)ln3 = -0.0003452
+  E2 N2: beta - Zaehlpostulat = -0.0001861 (Treffer nur bei |.| < 1e-6: nein); beta - (1/2)ln3 = -8.661e-5
+  E2 geschlossen: sin^2(2x) = 0.006252389178, tan^2(x) = 0.00156800302; K/2 = cos 2x = 0.9968689035, K = 1.993737807 (Fenster H280: [1,99579; 2,00862])
+  K2 (beide Normierungen im Korridor): E1 False, E2 False
+
+====================================================================================================
+Teil C  Gemeinsamer Winkel, Winkelabstand und die Wirkung von G_X = -1/2 L_X - R_X
+====================================================================================================
+  E1: d/dphi (gemeinsam) = 2 x ['-L_i R_1'];  d/dDelta (Im gegen Re) = 2 x ['-L_i R_j']
+     G_i nicht aus d/dphi, d/dDelta allein (Rest 1.00)
+        Familie bei x: dphi_Im/dt = +0.250000, dphi_Re/dt = +0.250000, dln|c_Im|/dt = -1.000000, dln|c_Re|/dt = +1.000000
+        Datenpunkt (x, x_nu): dphi_Im/dt = +0.246217, dphi_Re/dt = +0.246217, dln|c_Im|/dt = -0.999971, dln|c_Re|/dt = +0.999971
+     G_j nicht aus d/dphi, d/dDelta allein (Rest 1.50)
+        Familie bei x: dphi_Im/dt = -0.039412, dphi_Re/dt = -0.039412, dln|c_Im|/dt = -0.506252, dln|c_Re|/dt = +1.493748
+        Datenpunkt (x, x_nu): dphi_Im/dt = -0.039412, dphi_Re/dt = -0.043143, dln|c_Im|/dt = -0.506252, dln|c_Re|/dt = +1.492498
+     G_j in Sektorsprache = -1.000 [Vorzeichen Re] (Rest 5.0e-01)
+  E2: d/dphi (gemeinsam) = 2 x ['-L_i R_1'];  d/dDelta (Im gegen Re) = 2 x ['-L_1 R_i']
+     G_i = +0.2500 d/dphi +0.5000 d/dDelta (Rest 0.0e+00)
+        Familie bei x: dphi_Im/dt = +0.750000, dphi_Re/dt = -0.250000, dln|c_Im|/dt = -0.000000, dln|c_Re|/dt = -0.000000
+        Datenpunkt (x, x_nu): dphi_Im/dt = +0.750000, dphi_Re/dt = -0.250000, dln|c_Im|/dt = -0.000000, dln|c_Re|/dt = -0.000000
+     G_j nicht aus d/dphi, d/dDelta allein (Rest 1.50)
+        Familie bei x: dphi_Im/dt = -0.746874, dphi_Re/dt = +0.253126, dln|c_Im|/dt = -0.078824, dln|c_Re|/dt = -0.078824
+        Datenpunkt (x, x_nu): dphi_Im/dt = -0.746554, dphi_Re/dt = +0.253417, dln|c_Im|/dt = -0.074992, dln|c_Re|/dt = -0.074992
+     G_j in Sektorsprache = -0.500 [S] -1.000 [Tausch ohne Konjugation] (Rest 0.0e+00)
+
+  Daten gegen das Verhaeltnis aus G_i (Kriterium K3, zweiter Teil): (x - phi0) : (x_nu - phi0)
+    E2: G_i dreht phi_Im mit +0.7500, phi_Re mit -0.2500, Verhaeltnis phi_Im : phi_Re = -3.0000
+       phi0 = 0    : Daten 0.912762; aus G waere x_nu = -0.0131924, Abstand -26.55 sigma
+       phi0 = pi/8 : Daten 1.01083; aus G waere x_nu = 0.510406, Abstand 219.27 sigma
+
+====================================================================================================
+Teil D  (blind) Trefferdichte, ausgezeichnete Punkte, Fenster fuer phi, getrennte Winkel
+====================================================================================================
+  Lesarten bei phi = x: 32 definierte, davon im Korridor 4: [('(1, j) links', 'N2', '0.54921953'), ('(1, j) rechts', 'N2', '0.54921953'), ('(1, k) links', 'N2', '0.54921953'), ('(1, k) rechts', 'N2', '0.54921953')]
+  verschiedene beta-Werte (auf 8 Stellen): ['0.50027535', '0.50655296', '0.51941346', '0.53783982', '0.54896097', '0.54921953']
+  E1: ausgezeichnete Punkte (gemeinsamer Winkel)
+     phi = 0                  s =       -0.5, c_t =       -0.5, c_m =  0.707107; q^2 N1 =        0.5 (K = 1.41421), N2 =   0.171573; beta N1 = 0.5232529, N2 = 0.5400192
+     phi = x                  s =   -0.53797, c_t =  -0.458898, c_m =  0.707107; q^2 N1 =   0.578824 (K = 1.29796), N2 =   0.212871; beta N1 = 0.5194135, N2 = 0.5378398
+     phi = pi/24              s =  -0.612372, c_t =  -0.353553, c_m =  0.707107; q^2 N1 =       0.75 (K = 1.0), N2 =   0.333333; beta N1 = 0.5113058, N2 = 0.5316018
+     phi = pi/12 (Im frei)    s =  -0.683013, c_t =  -0.183013, c_m =  0.707107; q^2 N1 =   0.933013 (K = 0.517638), N2 =   0.588791; beta N1 = 0.5029695, N2 = 0.5189329
+     phi = pi/8 (Fixpunkt)    s =  -0.707107, c_t =        0.0, c_m =  0.707107; q^2 N1 =        1.0 (K = 0.0), N2 =        1.0; beta N1 = 0.5, N2 = 0.5
+     phi = pi/6 (Re frei)     s =  -0.683013, c_t =   0.183013, c_m =  0.707107; q^2 N1 =   0.933013 (K = 0.517638), N2 =   0.588791; beta N1 = 0.5029695, N2 = 0.5189329
+     phi = 5pi/24             s =  -0.612372, c_t =   0.353553, c_m =  0.707107; q^2 N1 =       0.75 (K = 1.0), N2 =   0.333333; beta N1 = 0.5113058, N2 = 0.5316018
+     phi = pi/4               s =       -0.5, c_t =        0.5, c_m =  0.707107; q^2 N1 =        0.5 (K = 1.41421), N2 =   0.171573; beta N1 = 0.5232529, N2 = 0.5400192
+     phi = 7pi/24 (Fixpunkt)  s =  -0.353553, c_t =   0.612372, c_m =  0.707107; q^2 N1 =       0.25 (K = 1.73205), N2 =  0.0717968; beta N1 = 0.5358984, N2 = 0.5453735
+     phi = 3pi/8              s =        0.0, c_t =   0.707107, c_m =  0.707107; q^2 N1 =        0.0 (K = 2.0), N2 =        0.0; beta N1 = 0.5493061, N2 = 0.5493061
+  E2: ausgezeichnete Punkte (gemeinsamer Winkel)
+     phi = 0                  s =        0.0, c_t =       -1.0, c_m =       1.0; q^2 N1 =        0.0 (K = 2.0), N2 =        0.0; beta N1 = 0.5493061, N2 = 0.5493061
+     phi = x                  s = -0.0790721, c_t =  -0.996869, c_m =       1.0; q^2 N1 = 0.00625239 (K = 1.99374), N2 =   0.001568; beta N1 = 0.548961, N2 = 0.5492195
+     phi = pi/24              s =  -0.258819, c_t =  -0.965926, c_m =       1.0; q^2 N1 =  0.0669873 (K = 1.93185), N2 =  0.0173324; beta N1 = 0.5456349, N2 = 0.5483506
+     phi = pi/12 (Im frei)    s =       -0.5, c_t =  -0.866025, c_m =       1.0; q^2 N1 =       0.25 (K = 1.73205), N2 =  0.0717968; beta N1 = 0.5358984, N2 = 0.5453735
+     phi = pi/8 (Fixpunkt)    s =  -0.707107, c_t =  -0.707107, c_m =       1.0; q^2 N1 =        0.5 (K = 1.41421), N2 =   0.171573; beta N1 = 0.5232529, N2 = 0.5400192
+     phi = pi/6 (Re frei)     s =  -0.866025, c_t =       -0.5, c_m =       1.0; q^2 N1 =       0.75 (K = 1.0), N2 =   0.333333; beta N1 = 0.5113058, N2 = 0.5316018
+     phi = 5pi/24             s =  -0.965926, c_t =  -0.258819, c_m =       1.0; q^2 N1 =   0.933013 (K = 0.517638), N2 =   0.588791; beta N1 = 0.5029695, N2 = 0.5189329
+     phi = pi/4               s =       -1.0, c_t = 1.68998e-33, c_m =       1.0; q^2 N1 =        1.0 (K = 3.37996e-33), N2 =        1.0; beta N1 = 0.5, N2 = 0.5
+     phi = 7pi/24 (Fixpunkt)  s =  -0.965926, c_t =   0.258819, c_m =       1.0; q^2 N1 =   0.933013 (K = 0.517638), N2 =   0.588791; beta N1 = 0.5029695, N2 = 0.5189329
+     phi = 3pi/8              s =  -0.707107, c_t =   0.707107, c_m =       1.0; q^2 N1 =        0.5 (K = 1.41421), N2 =   0.171573; beta N1 = 0.5232529, N2 = 0.5400192
+  Fenster fuer phi nahe 0, das die W-Masse in E2 laesst (beta >= untere Korridorgrenze):
+     N1: |phi| <= 0.032441648  (x = 0.039577341, x/Grenze = 1.22); q^2 an der Grenze = 0.00420394
+     N2: |phi| <= 0.064747151  (x = 0.039577341, x/Grenze = 0.61126); q^2 an der Grenze = 0.00420394
+  Getrennte Winkel (phi_Im, phi_Re): Abhaengigkeit der Lesart
+     E1 (x, x)      : Norm =  -4.93e-32, q^2 N1 =   0.57882447, N2 =   0.21287071, beta N1 = 0.51941346, N2 = 0.53783982
+     E1 (x, x_nu)   : Norm =  -0.007565, q^2 N1 =   0.58882622, N2 =   0.21859948, beta N1 = 0.51893115, N2 = 0.53753917
+     E1 (x_nu, x)   : Norm =   0.007565, q^2 N1 =   0.57619328, N2 =   0.21138381, beta N1 = 0.51954052, N2 = 0.53791792
+     E1 (x, pi/6)   : Norm =    -0.8238, q^2 N1 =   0.99530644, N2 =   0.87176612, beta N1 = 0.50020667, N2 = 0.50572231
+     E1 (pi/12, x)  : Norm =       0.43, q^2 N1 =   0.45680015, N2 =    0.1513966, beta N1 = 0.52538644, N2 = 0.54109175
+     E2 (x, x)      : Norm = -3.544e-32, q^2 N1 = 0.0062523892, N2 =  0.001568003, beta N1 = 0.54896097, N2 = 0.54921953
+     E2 (x, x_nu)   : Norm = -8.012e-32, q^2 N1 = 0.0062523892, N2 =  0.001568003, beta N1 = 0.54896097, N2 = 0.54921953
+     E2 (x_nu, x)   : Norm = -3.544e-32, q^2 N1 = 0.0075015254, N2 = 0.0018824486, beta N1 = 0.54889207, N2 = 0.54920217
+     E2 (x, pi/6)   : Norm = -9.861e-32, q^2 N1 = 0.0062523892, N2 =  0.001568003, beta N1 = 0.54896097, N2 = 0.54921953
+     E2 (pi/12, x)  : Norm = -3.544e-32, q^2 N1 =         0.25, N2 =   0.07179677, beta N1 = 0.53589838, N2 = 0.54537354
+
+  K3, erster Teil: Anteil des Winkelabstands d/dDelta in den Kopplungen des Bestands (Frobenius-Projektion)
+    E1: L_i: +0.0000, L_j: +0.0000, L_k: +0.0000, G_i: +0.0000, G_j: +0.0000  -> kommt nicht vor: True
+    E2: L_i: +0.0000, L_j: +0.0000, L_k: +0.0000, G_i: +0.5000, G_j: +0.0000  -> kommt nicht vor: False
+
+====================================================================================================
+Urteil nach den vorab festen Kriterien
+====================================================================================================
+  E1: K1 True, K2 False, K3 (Winkelabstand kommt in Feldregel, G_i, G_j nicht vor) True
+  E2: K1 True, K2 False, K3 (Winkelabstand kommt in Feldregel, G_i, G_j nicht vor) False
+  Gesamt: traegt teilweise
