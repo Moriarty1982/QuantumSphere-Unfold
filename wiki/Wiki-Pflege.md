@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H273 (auseinanderdriftende Sektoren):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
+
 **29.11.2026, Test H269 (eine Drehung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt nach Vorab.
 
 **29.11.2026, Test H268 (Bit noch einmal gesucht):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt nach Vorab.
