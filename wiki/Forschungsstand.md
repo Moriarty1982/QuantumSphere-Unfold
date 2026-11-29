@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP2 ohne Riemann: Dirac-Operator auf dem antisymmetrischen Sektor aus der Kopien-Feldgleichung (29.11.2026, Erkundung H270/k487)
+**Trägt teilweise** (Kriterien vorab, Commit f1763ae; nicht blind; Python und Wolfram stimmen exakt).
+- L₀ = Dirac-Hamiltonian der Feldgleichung aus H237 ist selbstadjungiert, ohne die zurückgezogene Riemann-Arbeit.
+- J = −L(e₈)R(e₈) (gesetzt) ist +1 auf dem Kern {1, e₈} und −1 auf den 14 Kopien-Richtungen; L₀ vertauscht nicht mit J (ungerader Anteil 7/32).
+- D₋ = A L₀ A ist selbstadjungiert, D₋² = |k|² − K mit Rang K = 2 (Umweg über den Kern); Spektrum (x − k₈)(x + k₈)(x² − |k|²)⁶. Existenz und Selbstadjungiertheit
+  von OP2 sind damit nativ erfüllt.
+- Der Spektralversatz ist ½ (Spinor-Holonomie), nicht β_sym: Teil (D3) bleibt beim Rest von OP1. OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)
+
 ### θ₁₂-Störung: eine Drehung für Brannen-Phase und Kopien-Ströme (29.11.2026, Test H269/k486)
 **Widerlegt nach Vorab** (Vorab 9177e36; Python und Wolfram stimmen).
 - Prinzip: Das Flavor-i ist der Erzeuger der Kopien-Drehung (i = 2G, G u = −½ ∂_φ u). Damit gibt es keine freie L/R-Wahl mehr.
