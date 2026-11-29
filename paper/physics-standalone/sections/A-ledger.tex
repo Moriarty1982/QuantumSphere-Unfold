@@ -1,10 +1,9 @@
 \section{Status ledger}
 \label{sec:ledger}
 
-The status of each statement is given where it is made. Four sections close with a status table:
-Table~\ref{tab:A-summary} (carrier and frames), Table~\ref{tab:B-koide-tests} (tests on the Koide geometry),
-Table~\ref{tab:act-status} (action W1/W2) and the summary of Section~\ref{sec:lop5}; the open predictions are collected in
-Table~\ref{tab:open-tests} and, dated for this version, in Table~\ref{tab:open-predictions}. Table~\ref{tab:ledger} adds the main statements of Sections~\ref{sec:B-particles},
+The status of each statement is given where it is made. Three sections close with a status table:
+Table~\ref{tab:A-summary} (carrier and frames), Table~\ref{tab:act-status} (action W1/W2) and the summary of Section~\ref{sec:lop5}; the
+predictions of this version are collected, dated, in Table~\ref{tab:open-predictions}. Tables~\ref{tab:ledger} and~\ref{tab:ledger-new} add the main statements of Sections~\ref{sec:B-particles},
 \ref{sec:B-koide} and~\ref{sec:beta} in the same form. ``Not blind'' means that the result or the data were known before the
 pre-registration note was committed.
 
@@ -45,13 +44,35 @@ $\bsym$ as overlap of two readouts; closure fixing $\bsym$ (H165) & \Reading; \R
 names rest frame, dual frame, light point; Re and Im sector (leptons, under H99) & convention & \rnd{r69}\\
 frames as points of the hemisphere of field states & \Established{} (inserted $\bsym$) & \rnd{r70}\\
 common lepton offset as a rotation angle $\varphi_\ell$ & \Established{} within the phase potential & \rnd{r73}\\
-branch of the data by the sign of $\cos3\delta$ & \Conditional{} (sign set by the author) & \rnd{r73}\\
+branch of the data by the sign of $\cos3\delta$ & sign: consequence of $\sqrt m\ge0$, $\hat N$ real (H245) & \rnd{r73}, \rnd{r76}\\
 value $\varphi_\ell=0.0395773$ & measured input; not derived (H224--H226, H228--H235) & \rnd{r73}, \rnd{r74}\\
-mass balance; $\sum m_\nu$, $m_\beta$, $m_{\beta\beta}$ & \Conditional{}; predictions \Open & \rnd{r73}, \rnd{r75}\\
+mass balance; $\sum m_\nu$, $m_\beta$, $m_{\beta\beta}$ & \Conditional{}; predictions \Open & \rnd{r73}, \rnd{r75}, \rnd{r80}\\
+
 \midrule
 blind prediction confirmed against measurement data & none so far & \rnd{r05}, Section~\ref{sec:open}\\
 \bottomrule
 \end{tabularx}
-\caption{Ledger of the main statements of Sections~\ref{sec:B-particles}--\ref{sec:beta}.}
+\caption{Ledger of the main statements of Sections~\ref{sec:B-particles}--\ref{sec:beta}; rounds \rnd{r76}--\rnd{r80} in Table~\ref{tab:ledger-new}.}
 \label{tab:ledger}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.36\textwidth}l@{}}
+\toprule
+statement & status & source\\
+\midrule
+three $G_2$ copies wave-capable on $\mathbb S$; $\mathbb Z_3$ product rule; field a spinor on the copy circle & \Established{} (H237, H241, H247) & \rnd{r76}, \rnd{r77}\\
+$\theta_{12}$--CP correlation of H208 & withdrawn: holds only for single directions and pairs (H246, correction) & \rnd{r77}\\
+minimal value $\sin^2\theta_{12}=0.3195$ with $K_2$ alone; $|U_{e1}|^2=\tfrac23$ at the tree & \Conditional{} (tree and $K_2$ set) & \rnd{r77}\\
+position $a=-30^\circ-\varphi_\ell/2$ (Z01, dictionary copy $\leftrightarrow$ edge) & \Conditional{} (``copy $=$ generation'', H263--H265) & \rnd{r78}\\
+strength from the copy fraction $\tfrac23$; $\theta_{13}$ a prediction again & \Conditional{} (share $\tfrac23$ set; H261 carries) & \rnd{r78}\\
+sign bit of the $\theta_{12}$ perturbation & \Open{} (H256, H266--H269) & \rnd{r78}\\
+native $D_-$ on the antisymmetric sector: self-adjoint, $D_-^2=|k|^2-K$, rank $K=2$ & \Established{} for the set compression; offset $\tfrac12$ (H270) & \rnd{r79}\\
+dated register of v5.7.0 & record; no derivation, no guard spent & \rnd{r80}\\
+\bottomrule
+\end{tabularx}
+\caption{Ledger of the statements added in version 1.3.0 (Companion rounds \rnd{r76}--\rnd{r80}; Sections~\ref{sec:B-theta12}, \ref{sec:B-lepton-phase},
+\ref{sec:open-problems} and~\ref{sec:open-predictions}).}
+\label{tab:ledger-new}
 \end{table}
