@@ -1,5 +1,16 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Faktor 2/3 und Vorzeichenbit (29.11.2026, Test H255/k472, mit Bilanz der Setzungen)
+**Urteil: trägt teilweise** (Vorab 6883c6c; Python und Wolfram stimmen, Wolfram exakt in x).
+- Der Faktor 2/3 aus H254 folgt nicht aus der dualen Rahmenbasis der drei Kopien: Liest man N̂ ebenso, liegt das Massenverhältnis Δm²₂₁/Δm²₃₁ 55σ daneben.
+- Was trägt, ist die **Knotenkopie-Regel**: Nur die Kopie, deren Überlapp am TM1-Baum null ist, legt ihre Änderung −sin x auf ihre Kante. Das gibt genau
+  a = −30° und die Stärke 2√(2/3)·sin x, 2,4 % über κ*; im vollen Modell θ₁₃ −1,10σ, θ₁₂ +0,14σ, θ₂₃ +1,44σ, δ_CP 101°. Das ist eine neue Setzung und
+  in der Sache die alte Regel (iii) (Verhältnis exakt cos x), ersetzt aber Halbschritt-Lage und θ₁₃-Regel durch eine Setzung.
+- Das Vorzeichenbit ist **nicht** die L(e₈)-Wahl aus H251: Die dort benutzte zyklische Orientierung bringt keinen Kandidaten ins Fenster, nur die
+  Gegenrichtung.
+- **Bilanz:** Die genaue Lage (−27,7° bis −32,3°) legt heute keine Messung fest (θ₁₂ trennt sie um < 0,4σ), und das Bit entsteht erst im Wörterbuch
+  Kopie ↔ Kante. Weggabel beim Autor: Knotenkopie übernehmen und den Strang ruhen lassen, oder weiter ein Orientierungsprinzip suchen. OP4 bleibt offen.
+
 ### θ₁₂-Störung: K₂-Term am Spinorfeld der drei Kopien (29.11.2026, Test H254/k471)
 **Urteil: trägt teilweise; K₂ im Wortlaut widerlegt** (Vorab b74d63b; Python und Wolfram stimmen, Wolfram exakt). Der Kommutatorterm K₂ der
 Feldgleichung (k290) wurde direkt am Spinorfeld der Kopien gebildet statt an den 3×3-Matrizen (H253).

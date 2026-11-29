@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H255 (Faktor 2/3, Vorzeichenbit, Bilanz):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
 **29.11.2026, Test H254 (K₂-Term am Spinorfeld):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise (K₂ im Wortlaut widerlegt).
 
 **29.11.2026, Test H253 (Wirkung, Kommutator-Kopplung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt.
