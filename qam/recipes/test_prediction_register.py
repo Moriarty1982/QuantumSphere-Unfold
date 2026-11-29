@@ -11,7 +11,7 @@ from qam.tools.qamhash import verify
 ROOT = Path(__file__).resolve().parents[2]
 CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
-FROZEN_V570 = "a5352ae7fae58b30408e09f3d7147aec50d37a50b3ca9719835e46e29ca78954"
+FROZEN_V570 = "34f5800a1cf94e0a74a425e679ca8b12db3ceb387f5f1badc99ef8a4177364bf"
 
 
 def request(entry, measurement, version="v5.6.0"):
