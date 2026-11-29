@@ -1,0 +1,94 @@
+==============================================================================================================
+H254 (k471)  K2-Term direkt am Spinorfeld der drei Kopien
+==============================================================================================================
+x = phi = 0.0395773; delta_nu = 27.7324 Grad, delta_e = 12.7324 Grad; H207-Wert sin2th13 = 0.021642
+
+R (nicht blind): G_anti in Kantenstroemen der Ortsbasis
+  e1 = K-2/|K-2|  = -0.500000 j01 +0.500000 j12 +0.000000 j02   (Rest 2.2e-16)
+  e2              = +0.288675 j01 +0.288675 j12 -0.577350 j02   (Rest 2.3e-16)
+  Soll: e1 = (-j01 + j12)/2 -> (-0.500000, +0.500000, 0); e2 = (j01 + j12 - 2 j02)/(2 sqrt3) -> (+0.288675, +0.288675, -0.577350)
+  Umlauf senkrecht zu G_anti: <U,e1> = +8.3e-16, <U,e2> = -4.4e-16; dim span{j01,j12,j02} = 3 = G_anti + Umlauf
+  Kante +j12: a =  +30.000 Grad, |G_anti-Teil| = 1.154701
+  Kante -j01: a =  -30.000 Grad, |G_anti-Teil| = 1.154701
+  Kante +j02: a =  -90.000 Grad, |G_anti-Teil| = 1.154701
+  Kante -j12: a = -150.000 Grad, |G_anti-Teil| = 1.154701
+  Kante +j01: a = +150.000 Grad, |G_anti-Teil| = 1.154701
+  Kante -j02: a =  +90.000 Grad, |G_anti-Teil| = 1.154701
+  P = -sqrt2 tan x j01: a = -30.0000 Grad, kappa = 0.064663; Regel (iii) kappa_iii(-30) = 0.064663
+  P01 = -i sqrt2 tan x = 0.000000-0.056000j; sqrt2 o_2 = -sqrt2 sin x = -0.055956
+  Regel (iv): kappa*(-30) = 0.063074 -> P01 = -i 0.051500
+
+  B4 (blind): -kappa (sqrt3/2) j01 ohne Abzug des Umlaufs gegen kappa X(-30)
+  G_anti-Teil von -j01: a = -30.0000, Betrag 1.154701 (= 2/sqrt3: 1.154701; Massstab e1 = (-j01 + j12)/2); max||V_a| - |V_b|| = 5.6e-16, Jarlskog-Diff 6.9e-17
+
+N/B1: Kernanteile am Spinorfeld (Richtung p zufaellig, Einheitsvektor in Im O)
+  nu (Vakuum): b = 0.707107
+    k=0: Jordan-Kern +0.885131+0.000000j (o_k +0.885131);  Kommutator-Kern +0.000000-0.465342j (-i oh_k +0.000000-0.465342j);  <e8,A w_k> -2.503528 (-4b o_k -2.503528);  K2(Psi,w_k) 2.866174 (4b^2+4(1-o_k^2) 2.866174)
+    k=1: Jordan-Kern -0.845564+0.000000j (o_k -0.845564);  Kommutator-Kern +0.000000-0.533874j (-i oh_k +0.000000-0.533874j);  <e8,A w_k> +2.391615 (-4b o_k +2.391615);  K2(Psi,w_k) 3.140088 (4b^2+4(1-o_k^2) 3.140088)
+    k=2: Jordan-Kern -0.039567+0.000000j (o_k -0.039567);  Kommutator-Kern +0.000000+0.999217j (-i oh_k +0.000000+0.999217j);  <e8,A w_k> +0.111912 (-4b o_k +0.111912);  K2(Psi,w_k) 5.993738 (4b^2+4(1-o_k^2) 5.993738)
+  e (Vakuum): b = 0.707107
+    k=0: Jordan-Kern +0.975410+0.000000j (o_k +0.975410);  Kommutator-Kern +0.000000-0.220398j (-i oh_k +0.000000-0.220398j);  <e8,A w_k> -2.758876 (-4b o_k -2.758876);  K2(Psi,w_k) 2.194300 (4b^2+4(1-o_k^2) 2.194300)
+    k=1: Jordan-Kern -0.678575+0.000000j (o_k -0.678575);  Kommutator-Kern +0.000000-0.734531j (-i oh_k +0.000000-0.734531j);  <e8,A w_k> +1.919300 (-4b o_k +1.919300);  K2(Psi,w_k) 4.158144 (4b^2+4(1-o_k^2) 4.158144)
+    k=2: Jordan-Kern -0.296835+0.000000j (o_k -0.296835);  Kommutator-Kern +0.000000+0.954929j (-i oh_k +0.000000+0.954929j);  <e8,A w_k> +0.839577 (-4b o_k +0.839577);  K2(Psi,w_k) 5.647556 (4b^2+4(1-o_k^2) 5.647556)
+  Richtung q senkrecht p: max |Kernanteil von <., A u_t(q)>| = 3.3e-16; Kommutator 1.8e-16
+  Sektor-Sektor: K2(Psi_e, Psi_nu) = 0.40424589; bei x = 0: 0.40424589 (haengt nur an delta_nu - delta_e)
+     Kernanteil von [Psi_e, Psi_nu]: +0.00e+00+5.18e-01j
+
+Tests A, B, C je Kandidat (Hauptfall: nu-Feld, Kern bei 45 Grad, Gegenueber-Regel, Feld zuerst)
+  [nu, Kern 45, gegenueber]          W2 : z = [+0.00000-1.25176j, +0.00000+1.19581j, +0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a = -122.268 (gegen:  +57.732), kappa 2.449490
+      -> B nicht erfuellt (weder a noch a+180 im Fenster)
+  [nu, Kern 45, gegenueber]          W1 : z = [+0.00000-0.65809j, +0.00000-0.75501j, +0.00000+1.41311j]  f_anti 1.000000, Umlauf -0.00000, a = +147.732 (gegen:  -32.268), kappa 2.449490
+      -> B erfuellt nur mit Vorzeichenwechsel (c2 bzw. Reihenfolge); kappa*(a_W) = 0.064025; kappa_W/kappa* = 38.2583 (+3725.83 %), mit Faktor 2/3: 25.5055 (+2450.55 %) [nachtraeglich]
+  [nu, Kern 45, gegenueber]          W2D: z = [+0.00000-0.02702j, +0.00000-0.02894j, +0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a = +148.866 (gegen:  -31.134), kappa 0.096938
+      -> B erfuellt nur mit Vorzeichenwechsel (c2 bzw. Reihenfolge); kappa*(a_W) = 0.063541; kappa_W/kappa* = 1.5256 (+52.56 %), mit Faktor 2/3: 1.0171 (+1.71 %) [nachtraeglich]
+  [nu, Kern 45, andere]              W2 : z = [+0.00000-1.25176j, +0.00000+1.19581j, +0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a =  -57.732 (gegen: +122.268), kappa 2.449490
+  [nu, Kern 45, andere]              W1 : z = [+0.00000-0.65809j, +0.00000-0.75501j, +0.00000+1.41311j]  f_anti 1.000000, Umlauf -0.00000, a =  +32.268 (gegen: -147.732), kappa 2.449490
+  [nu, Kern 45, andere]              W2D: z = [+0.00000-0.02702j, +0.00000-0.02894j, +0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a =  +31.134 (gegen: -148.866), kappa 0.096938
+  [nu, Kern starr, gegenueber]       W2 : z = [+0.00000-1.25176j, -0.00000+1.19581j, -0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a = -122.268 (gegen:  +57.732), kappa 2.449490
+  [nu, Kern starr, gegenueber]       W1 : z = [+0.00000-0.65809j, +0.00000-0.75501j, +0.00000+1.41311j]  f_anti 1.000000, Umlauf -0.00000, a = +147.732 (gegen:  -32.268), kappa 2.449490
+      -> B erfuellt nur mit Vorzeichenwechsel (c2 bzw. Reihenfolge); kappa*(a_W) = 0.064025; kappa_W/kappa* = 38.2583 (+3725.83 %), mit Faktor 2/3: 25.5055 (+2450.55 %) [nachtraeglich]
+  [nu, Kern starr, gegenueber]       W2D: z = [+0.00000-0.02702j, +0.00000-0.02894j, +0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a = +148.866 (gegen:  -31.134), kappa 0.096938
+      -> B erfuellt nur mit Vorzeichenwechsel (c2 bzw. Reihenfolge); kappa*(a_W) = 0.063541; kappa_W/kappa* = 1.5256 (+52.56 %), mit Faktor 2/3: 1.0171 (+1.71 %) [nachtraeglich]
+  [nu, Kern starr, andere]           W2 : z = [+0.00000-1.25176j, -0.00000+1.19581j, -0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a =  -57.732 (gegen: +122.268), kappa 2.449490
+  [nu, Kern starr, andere]           W1 : z = [+0.00000-0.65809j, +0.00000-0.75501j, +0.00000+1.41311j]  f_anti 1.000000, Umlauf -0.00000, a =  +32.268 (gegen: -147.732), kappa 2.449490
+  [nu, Kern starr, andere]           W2D: z = [+0.00000-0.02702j, +0.00000-0.02894j, +0.00000+0.05596j]  f_anti 1.000000, Umlauf +0.00000, a =  +31.134 (gegen: -148.866), kappa 0.096938
+  [e, Kern 45, gegenueber]           W2 : z = [+0.00000-1.37944j, +0.00000+0.95965j, +0.00000+0.41979j]  f_anti 1.000000, Umlauf +0.00000, a = -137.268 (gegen:  +42.732), kappa 2.449490
+  [e, Kern 45, gegenueber]           W1 : z = [+0.00000-0.31169j, +0.00000-1.03878j, +0.00000+1.35047j]  f_anti 1.000000, Umlauf -0.00000, a = +132.732 (gegen:  -47.268), kappa 2.449490
+  [e, Kern 45, gegenueber]           W2D: z = [+0.00000-0.01341j, +0.00000-0.04035j, +0.00000+0.05376j]  f_anti 1.000000, Umlauf +0.00000, a = +133.866 (gegen:  -46.134), kappa 0.096938
+  [e, Kern 45, andere]               W2 : z = [+0.00000-1.37944j, +0.00000+0.95965j, +0.00000+0.41979j]  f_anti 1.000000, Umlauf +0.00000, a =  -42.732 (gegen: +137.268), kappa 2.449490
+  [e, Kern 45, andere]               W1 : z = [+0.00000-0.31169j, +0.00000-1.03878j, +0.00000+1.35047j]  f_anti 1.000000, Umlauf -0.00000, a =  +47.268 (gegen: -132.732), kappa 2.449490
+  [e, Kern 45, andere]               W2D: z = [+0.00000-0.01341j, +0.00000-0.04035j, +0.00000+0.05376j]  f_anti 1.000000, Umlauf +0.00000, a =  +46.134 (gegen: -133.866), kappa 0.096938
+  [e, Kern starr, gegenueber]        W2 : z = [+0.00000-1.37944j, -0.00000+0.95965j, -0.00000+0.41979j]  f_anti 1.000000, Umlauf +0.00000, a = -137.268 (gegen:  +42.732), kappa 2.449490
+  [e, Kern starr, gegenueber]        W1 : z = [+0.00000-0.31169j, +0.00000-1.03878j, +0.00000+1.35047j]  f_anti 1.000000, Umlauf -0.00000, a = +132.732 (gegen:  -47.268), kappa 2.449490
+  [e, Kern starr, gegenueber]        W2D: z = [+0.00000-0.01341j, +0.00000-0.04035j, +0.00000+0.05376j]  f_anti 1.000000, Umlauf -0.00000, a = +133.866 (gegen:  -46.134), kappa 0.096938
+  [e, Kern starr, andere]            W2 : z = [+0.00000-1.37944j, -0.00000+0.95965j, -0.00000+0.41979j]  f_anti 1.000000, Umlauf +0.00000, a =  -42.732 (gegen: +137.268), kappa 2.449490
+  [e, Kern starr, andere]            W1 : z = [+0.00000-0.31169j, +0.00000-1.03878j, +0.00000+1.35047j]  f_anti 1.000000, Umlauf -0.00000, a =  +47.268 (gegen: -132.732), kappa 2.449490
+  [e, Kern starr, andere]            W2D: z = [+0.00000-0.01341j, +0.00000-0.04035j, +0.00000+0.05376j]  f_anti 1.000000, Umlauf -0.00000, a =  +46.134 (gegen: -133.866), kappa 0.096938
+
+B2 (blind): 200 zufaellige p; Streuung von a_W und kappa_W je Kandidat (Hauptfall)
+  W2 : a_W -122.267615 +- 0.0e+00 (Spannweite), kappa_W 2.449490 +- 2.7e-15, f_anti min 1.000000000
+  W1 : a_W +147.732385 +- 2.8e-14 (Spannweite), kappa_W 2.449490 +- 1.8e-15, f_anti min 1.000000000
+  W2D: a_W +148.866193 +- 9.4e-13 (Spannweite), kappa_W 0.096938 +- 8.6e-16, f_anti min 1.000000000
+  Kontrolle |p| = 1,7 (Feld nicht mehr Einheitsnorm): W2 a = -122.2676
+
+B5 (blind): Kopie-Kopie-Block <w_k, A_nu w_l> in der Ladungsbasis -> Ortsbasis, Anteil in G_anti
+  Block (reell symmetrisch): [[2.866174, -0.006262, -2.859912], [-0.006262, 3.140088, -3.133826], [-2.859912, -3.133826, 5.993738]]
+  |D| = 9.486833, |D_G| = 6.000000, Anteil von D_G in G_anti = 0.226203
+
+B3 (blind in den Zahlen): volles Modell mit Regel (iv) bei den Fensterwinkeln (Hauptfall)
+    Referenz a = -30,00 (H252): th13 0.02164 (-1.50s), th12 0.30497 (+0.21s), th23 0.49458 (+1.45s), dCP +100.94, J +0.03253, m_bb 3.919/3.422 meV, rho 0.99933
+    W1  a = -32.27 (Vz. gesetzt): th13 0.02164 (-1.50s), th12 0.30376 (+0.02s), th23 0.49460 (+1.45s), dCP +101.78, J +0.03240, m_bb 3.900/3.404 meV, rho 0.99931
+    W1  a = -32.27 mit kappa_W  : kein Massenfit
+    W1  a = -32.27 mit 2/3 kappa_W: kein Massenfit
+    W2D a = -31.13 (Vz. gesetzt): th13 0.02164 (-1.50s), th12 0.30437 (+0.12s), th23 0.49459 (+1.45s), dCP +101.36, J +0.03246, m_bb 3.910/3.413 meV, rho 0.99932
+    W2D a = -31.13 mit kappa_W  : th13 0.02686 (+7.82s), th12 0.29452 (-1.42s), th23 0.49112 (+1.24s), dCP +105.40, J +0.03504, m_bb 4.016/3.541 meV, rho 0.99843
+    W2D a = -31.13 mit 2/3 kappa_W: th13 0.02180 (-1.22s), th12 0.30405 (+0.07s), th23 0.49449 (+1.44s), dCP +101.51, J +0.03255, m_bb 3.913/3.417 meV, rho 0.99930
+
+Urteil nach Vorab:
+  W2 : A (f_anti = 1) True, B ohne gesetztes Bit False, B mit gesetztem Bit False, C False
+  W1 : A (f_anti = 1) True, B ohne gesetztes Bit False, B mit gesetztem Bit True, C False
+  W2D: A (f_anti = 1) True, B ohne gesetztes Bit False, B mit gesetztem Bit True, C False
+  K2 im Wortlaut (W2): widerlegt
+  Gesamt: traegt teilweise
+
+Ende k471.

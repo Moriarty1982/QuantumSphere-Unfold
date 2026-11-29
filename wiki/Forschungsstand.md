@@ -1,5 +1,18 @@
 # Forschungsstand
 
+### θ₁₂-Störung: K₂-Term am Spinorfeld der drei Kopien (29.11.2026, Test H254/k471)
+**Urteil: trägt teilweise; K₂ im Wortlaut widerlegt** (Vorab b74d63b; Python und Wolfram stimmen, Wolfram exakt). Der Kommutatorterm K₂ der
+Feldgleichung (k290) wurde direkt am Spinorfeld der Kopien gebildet statt an den 3×3-Matrizen (H253).
+- G_anti ist genau der Raum der Kantenströme ohne Umlauf in der Ortsbasis. Die Lage a = −30° heißt: ein Strom auf der einzelnen Kante (0,1),
+  P₀₁ = −i·√2·tan x, bis auf den Faktor i der Wert √2·o₂ der Kopie 2.
+- Jede Kopien-Amplitude cos/sin(δ + 2πk/3) liegt auf den Kanten exakt in G_anti (f_anti = 1).
+- K₂ im Wortlaut zeigt nach a = −150° + δ_ν = −122,3° (bzw. +57,7°) mit Stärke √6: widerlegt. K₂ zwischen den Sektoren hängt nur an π/12, trägt also
+  keine Skala in φ.
+- Die Stromvariante (a = −30° − x = −32,27°) und die Antwort des K₂-Terms auf den Versatz (a = −30° − x/2 = −31,13°, Stärke 2√6·sin(x/2)) liegen im
+  Datenfenster, aber nur mit einem gesetzten Vorzeichenbit (Vorzeichen von c₂). Die Stärke der Versatz-Antwort stimmt erst mit einem nachträglichen
+  Faktor 2/3 (1,7 %). Im vollen Modell: θ₁₂ +0,02σ bzw. +0,12σ, θ₂₃ +1,45σ, δ_CP ≈ 101–102°.
+- Offen: Vorzeichenbit (vielleicht dieselbe Wahl wie L(e₈) in H251) und der Faktor 2/3 (Kehrwert des Rahmenfaktors dreier Kopien). OP4 bleibt offen.
+
 ### Wirkung für die θ₁₂-Störung: Kommutator-Kopplung der Sektorfelder trägt nicht (29.11.2026, Test H253/k470)
 **Urteil: widerlegt** (Vorab d33b77b; Python und Wolfram stimmen überein). Die parameterfreie Kopplung ‖[M_e, M_ν]‖², das Matrix-Gegenstück zum
 Kommutatorterm K₂ der Feldgleichung (k290), sollte G_anti, die Lage a und die Stärke zugleich festlegen.
