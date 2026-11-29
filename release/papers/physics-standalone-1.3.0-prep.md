@@ -1,4 +1,6 @@
-# Physik-Artikel „One Object, Three Frames“, Fassung 1.3.0: Vorbereitung
+# Physik-Artikel „One Object, Three Frames“, Fassung 1.3.0
+
+**Veröffentlicht am 29.11.2026 (Freigabe des Autors, Entscheidungskarte 15:41 UTC):** [Record 24648450](https://zenodo.org/records/24648450), Version-DOI 10.5281/zenodo.24648450, Concept-DOI des Records 10.5281/zenodo.24539643 (Workflow „Paper release (standalone papers)“, stage publish, Lauf 46279836830; 52 Seiten, Payload `release/physics-standalone-v1.3.0/`, umgebaut nach der Regel „Haupttext zeigt den aktuellen Stand“ mit Anhang C „Changes by version“). Vorschau nach dem Veröffentlichen geprüft: `Quantum_Sphaera_One_Object_Three_Frames_v1.3.0.pdf`. Zusammen veröffentlicht mit Companion v5.7.0 (10.5281/zenodo.24648448), Preprint 0.6.0 (10.5281/zenodo.24648449) und QAM-Paper 1.0.0 (10.5281/zenodo.24655030). Tag `physics-paper-v1.3.0` auf `bd7f54b3`. Die Vorbereitungsnotizen unten bleiben stehen.
 
 **Reserviert am 29.11.2026 (Freigabe des Autors):** Zenodo-Entwurf 24648450, Version-DOI 10.5281/zenodo.24648450 (Workflow „Zenodo Release“, Lauf 46248616992, neue Version von 24632621). Gestempelt mit `tools/paper_release.py stamp`; Payload mit `build --final` (48 Seiten, 0 overfull) unter `release/physics-standalone-v1.3.0/`. Ab jetzt nur `deposition_id=24648450`. DOIs gegenseitig verlinkt: Companion v5.7.0 (10.5281/zenodo.24648448) `isSupplementedBy` diesen Artikel und den Preprint 0.6.0 (10.5281/zenodo.24648449); dieser Artikel `isSupplementTo` den Companion und `references` den Preprint.
 
