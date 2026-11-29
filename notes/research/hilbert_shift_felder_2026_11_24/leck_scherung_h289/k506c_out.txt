@@ -1,0 +1,55 @@
+H289 (k506c)  Nachtrag (nachtraeglich, nicht vorab festgelegt)
+Paare: 336
+
+N1  Komplexe Struktur auf den 14 Richtungen ausserhalb von span(1, e8)
+    J: (a, b) -> (-b, a); J^2 = -1 auf den 14 Richtungen: True; J = psi(90 Grad) dort
+    L_e8 auf den 14 Richtungen = -J; R_e8 = +J
+    [J, M] = 0 fuer alle 336: groesste Abweichung 4.5e-17; M verschwindet auf span(1, e8) und bildet nicht dorthin ab: 4.5e-17
+    komplexe Spur: max |tr M| = 0.0e+00, max |tr(J M)| = 0.0e+00
+    Phaseninvarianz M(e^(i phi) x, e^(i phi) y) = M(x, y): groesste Abweichung 2.2e-16
+    getrennte Phasen (0.5, 0.0) fuer (x, y): |x y| = 0.0e+00; beste Anpassung M -> e^(i g) M: g = -0.4992, Rest 4.8e-01 (kein blosser Phasenfaktor; nur die gemeinsame Phase laesst M fest)
+    getrennte Phasen (0.0, 0.5) fuer (x, y): |x y| = 0.0e+00; beste Anpassung M -> e^(i g) M: g = +0.0000, Rest 4.8e-01 (kein blosser Phasenfaktor; nur die gemeinsame Phase laesst M fest)
+    getrennte Phasen (0.5, -0.5) fuer (x, y): |x y| = 0.0e+00; beste Anpassung M -> e^(i g) M: g = -0.9992, Rest 8.4e-01 (kein blosser Phasenfaktor; nur die gemeinsame Phase laesst M fest)
+    verschiedene Abbildungen unter den 336: 252
+    komplexe Raenge von M, M^2, M^3 auf C^7: [4, 1, 0] => komplexer Jordan-Typ (3, 2, 2)
+    (w.w = 0 als komplexe quadratische Form, L_w hat Kern): {(True, True): 991, (False, False): 1009}  => Nullteiler = Nullvektoren (Moreno, H139, hier in komplexer Sprache)
+
+N2  Die von den Scherungen erzeugte Lie-Algebra
+    Dimension 96; alle Elemente vertauschen mit J: 3.8e-16; komplex spurfrei: 4.4e-16; verschwinden auf span(1, e8): 1.0e-16
+    sl(7, C) hat die reelle Dimension 2 * 48 = 96. Enthalten und gleiche Dimension => die Lie-Algebra ist sl(7, C) auf C^7 = Im(O) (x) C.
+    antisymmetrischer Teil (kompakt, su(7)): Dimension 48; symmetrischer Teil: 48
+    Ableitungen von O (D_ab): Dimension der Huelle 14 (g2 = 14)
+    g2 (x) C auf C^7: reelle Dimension 28; in der Lie-Algebra enthalten: True
+    Scherungen M, die selbst in g2 (x) C liegen: 0 von 336; lineare Huelle der 336 M: 63; Huelle zusammen mit g2 (x) C: 63
+    Scherungen in so(7, C) (erhalten die komplexe quadratische Form): 0 von 336
+    Zum Vergleich (Literatur, nicht gerechnet): die nilpotenten Bahnen von g2 haben in der 7-dimensionalen Darstellung die Jordan-Typen
+    (2,2,1,1,1), (3,2,2), (3,3,1), (7). Der Typ (3,2,2) der Leck-Scherung ist der Typ der Bahn zur kurzen Wurzel.
+
+N3  Bild und Quelle von M^2 als Nullteiler
+    336 Paare: ('Bild ist Nullteiler: True', 'w y = 0: True', 'w x = 0: False', "Quelle w' mit w' x = 0: True", "w' y = 0: False", "w' = konjugiert zu w (b -> -b): True")
+
+N4  Der Spin-1/2-Anteil von M als Einbahn-Teil einer Wandalgebra (ohne Projektor von aussen: Projektor ist ein Polynom in M, M^T)
+    (n+^2 = 0, n+ n+^T n+ = n+ mit Faktor 1, Rang, Projektor vertauscht mit M): {(True, True, 4, True): 336}
+    => auf dem Spin-1/2-Traeger (8 reelle = 4 komplexe Richtungen) ist M selbst der Einbahn-Teil n+ mit Singulaerwert 1 bei N(x) = N(y) = 1.
+
+N5  Drei Waende mit Spiegel (C2): traegt die Scherung erster Stufe dort ebenfalls eine Wandalgebra?
+    +++: (Singulaerwerte von M, M M^T M = c M, M^T = L_y L_x): {((4.0, 4.0), True, False): 48}
+    ++-: (Singulaerwerte von M, M M^T M = c M, M^T = L_y L_x): {((4.0, 4.0), True, False): 48}
+    +-+: (Singulaerwerte von M, M M^T M = c M, M^T = L_y L_x): {((4.0, 4.0), True, False): 48}
+    +--: (Singulaerwerte von M, M M^T M = c M, M^T = L_y L_x): {((4.0, 4.0), True, False): 48}
+    -++: (Singulaerwerte von M, M M^T M = c M, M^T = L_y L_x): {((4.0, 4.0), True, False): 48}
+    -+-: (Singulaerwerte von M, M M^T M = c M, M^T = L_y L_x): {((4.0, 4.0), True, False): 48}
+    --+: (Singulaerwerte von M, M M^T M = c M, M^T = L_y L_x): {((4.0, 4.0), True, False): 48}
+
+N6  HS(5): wo die Scherung verloren geht
+    Nullteiler e_a +- e_b nach Lage der Indizes (i innen 1..15, a aussen 17..31) und Kern-Dimension: {('ii', 8): 84, ('ia', 12): 252, ('ia', 4): 168, ('aa', 8): 84}
+    ('ia', 'ia', 12, 12, 'Scherung'): 2352
+    ('ii', 'ii', 8, 8, 'Scherung'): 336
+    ('ii', 'aa', 8, 8, 'Scherung'): 336
+    ('aa', 'ii', 8, 8, 'Scherung'): 336
+    ('aa', 'aa', 8, 8, 'Scherung'): 336
+    ('ia', 'ia', 12, 12, 'keine Scherung'): 336
+    ('ia', 'ia', 12, 4, 'keine Scherung'): 336
+    ('ia', 'ia', 4, 4, 'keine Scherung'): 336
+    ('ia', 'ia', 4, 12, 'keine Scherung'): 336
+    zusammen: 3696 von 5040 Paaren geben eine Scherung (M^3 = 0), 1344 nicht

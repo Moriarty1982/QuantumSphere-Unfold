@@ -1,0 +1,176 @@
+H289 (k506)  Erkundung der Leck-Scherung im Turm
+Basis-Nullteiler (mit Vorzeichen s, ohne Gesamtvorzeichen): 84; geordnete Paare mit x y = 0: 336; Norm N(x) = 1
+  alle Nullteiler haben a in 1..7 und b in 9..15, b != a + 8: True
+
+Teil A: Aufbau der einzelnen Scherung M = L_x L_y (alle Paare)
+  A0  M^T = L_y L_x: groesste Abweichung 0.0e+00
+  A1  Singulaerwerte von M (ungleich 0), Haeufigkeit: {(1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0, 1.0, 1.0): 336}
+      Singulaerwerte von M^2: {(2.0, 2.0): 336}
+  A2  [H, M] = c M mit H = [M, M^T]: Werte von c {2.0: 336}, groesster Rest 8.9e-17
+      Jordan-Typ zur 0 (Groesse: Anzahl): {'{1: 2, 2: 4, 3: 2}': 336}
+      Eigenwerte von h = 2H/c (Gewichte, Vielfachheit): {'{-2.0: 2, -1.0: 4, -0.0: 4, 1.0: 4, 2.0: 2}': 336}
+  A3  Lage (Dimensionen der Schnitte), Haeufigkeit je Muster:
+      336 Paare:
+         Bild M2 in span(1,e8): 0
+         Kern M enthaelt span(1,e8): 2
+         Bild M in Bx/By: 6/2
+         Bild M2 in Bx/By: 0/0
+         Kern M in Bx/By: 6/2
+         Bx mit By: 4
+         Bild M2 in V1,V2,V3: [0, 0, 0]
+         Bild M in V1,V2,V3: [3, 3, 3]
+         dim Alg(x,y): 3
+         Bild M2 in Alg(x,y): 0
+         Bild M in Alg(x,y): 1
+         Alg(x,y) mit span(1,e8): 1
+  A4  |tr(M^2)| / ||M||^2 hoechstens 5.1e-34  => Gewichte von symmetrischem und antisymmetrischem Teil gleich
+  Beispiel x = (e1 + e10)/sqrt2, y = (e4 - e15)/sqrt2: Ketten von M auf der Basis (z -> M z -> M^2 z):
+      e0  -> 0                            -> 0
+      e1  -> 0                            -> 0
+      e2  -> 0                            -> 0
+      e3  -> -1e6 -1e13                   -> 0
+      e4  -> -1e10                        -> 0
+      e5  -> +1e11                        -> +1e5 -1e14
+      e6  -> +1e3                         -> -1e6 -1e13
+      e7  -> -1e9                         -> 0
+      e8  -> 0                            -> 0
+      e9  -> 0                            -> 0
+      e10 -> 0                            -> 0
+      e11 -> +1e5 -1e14                   -> 0
+      e12 -> +1e2                         -> 0
+      e13 -> -1e3                         -> +1e6 +1e13
+      e14 -> +1e11                        -> +1e5 -1e14
+      e15 -> +1e1                         -> 0
+
+Teil B: Gruppen
+  B1  Grad jedes Nullteilers (Partner mit festem Vorzeichen des Partners bis auf Gesamtvorzeichen): {4: 84}
+      Komponenten des Graphen: 7 mit Groessen [12, 12, 12, 12, 12, 12, 12]
+      Dreiecke (paarweise ausloeschende Tripel, ungeordnet): 0
+      Komponente 1: 6 Ebenen; fehlende Einheit unten [3], oben [11]; Index-XOR a^b der Ebenen: [11]; Dreiecke: 0
+      Komponente 2: 6 Ebenen; fehlende Einheit unten [2], oben [10]; Index-XOR a^b der Ebenen: [10]; Dreiecke: 0
+      Komponente 3: 6 Ebenen; fehlende Einheit unten [5], oben [13]; Index-XOR a^b der Ebenen: [13]; Dreiecke: 0
+      Komponente 4: 6 Ebenen; fehlende Einheit unten [4], oben [12]; Index-XOR a^b der Ebenen: [12]; Dreiecke: 0
+      Komponente 5: 6 Ebenen; fehlende Einheit unten [7], oben [15]; Index-XOR a^b der Ebenen: [15]; Dreiecke: 0
+      Komponente 6: 6 Ebenen; fehlende Einheit unten [6], oben [14]; Index-XOR a^b der Ebenen: [14]; Dreiecke: 0
+      Komponente 7: 6 Ebenen; fehlende Einheit unten [1], oben [9]; Index-XOR a^b der Ebenen: [9]; Dreiecke: 0
+  B2  lineare Huelle der 336 M: Dimension 63; erzeugte Lie-Algebra: Dimension 96 (gl(16) hat 256, sl(16) 255, so(16) und so(8,8) 120, sp(16) 136)
+      alle spurfrei: True; Kommutant: Dimension 6; invariante Bilinearformen: 4
+      Form: symmetrisch False, antisymmetrisch False, Signatur (+, -, 0) = (1, 1, 14)
+      Form: symmetrisch False, antisymmetrisch False, Signatur (+, -, 0) = (1, 1, 14)
+      Form: symmetrisch True, antisymmetrisch False, Signatur (+, -, 0) = (0, 1, 15)
+      Form: symmetrisch False, antisymmetrisch False, Signatur (+, -, 0) = (1, 1, 14)
+      Komponente 1: 48 Scherungen, Huelle 18, Lie-Algebra 96, Kommutant 6, invariante Formen 4, gemeinsamer Kern 2, gemeinsames Bild 14
+      Komponente 2: 48 Scherungen, Huelle 18, Lie-Algebra 96, Kommutant 6, invariante Formen 4, gemeinsamer Kern 2, gemeinsames Bild 14
+      Komponente 3: 48 Scherungen, Huelle 18, Lie-Algebra 96, Kommutant 6, invariante Formen 4, gemeinsamer Kern 2, gemeinsames Bild 14
+      Komponente 4: 48 Scherungen, Huelle 18, Lie-Algebra 96, Kommutant 6, invariante Formen 4, gemeinsamer Kern 2, gemeinsames Bild 14
+      Komponente 5: 48 Scherungen, Huelle 18, Lie-Algebra 96, Kommutant 6, invariante Formen 4, gemeinsamer Kern 2, gemeinsames Bild 14
+      Komponente 6: 48 Scherungen, Huelle 18, Lie-Algebra 96, Kommutant 6, invariante Formen 4, gemeinsamer Kern 2, gemeinsames Bild 14
+      Komponente 7: 48 Scherungen, Huelle 18, Lie-Algebra 96, Kommutant 6, invariante Formen 4, gemeinsamer Kern 2, gemeinsames Bild 14
+      Killing-Form der ganzen Lie-Algebra: Signatur (+, -, 0) = (48, 48, 0)
+  B3  psi(120 Grad) ist Automorphismus: Abweichung 1.0e-14; psi(60 Grad): Abweichung 19.22 (kein Automorphismus)
+      Bilder der Basis-Nullteiler unter psi(120 Grad), die wieder Basis-Nullteiler sind: 0 von 84
+      Mittel von M ueber die drei Kopienlagen (Rang, Jordan-Typ): {(8, '{1: 2, 2: 4, 3: 2}'): 336}
+      Singulaerwerte des Mittels: {(1.41421, 1.41421, 1.41421, 1.41421, 1.0, 1.0, 1.0, 1.0): 336}
+      Beispiel: Abweichung des Mittels von M selbst: 1.1e-16; psi(120) M psi(120)^-1 - M: 1.1e-16
+
+Teil C: Stufen
+  C1  200 allgemeine Paare (Kern-Dimension von L_x, y rein imaginaer ohne e8-Anteil, Jordan-Typ): {(4, True, '{1: 2, 2: 4, 3: 2}'): 200}
+      Singulaerwerte von M: {(1.41421, 1.41421, 1.41421, 1.41421, 1.0, 1.0, 1.0, 1.0): 200}; groesster Rest der sl(2)-Bedingung 1.8e-14
+  C2  Turm darunter: Paare x = e_a +- e_b, y = e_c +- e_d (imaginaere Basiseinheiten) mit x y = 0
+      ++  : Paare    4; (Rang von M, Jordan-Typ): {(0, '{1: 4}'): 4}
+      +-  : Paare    4; (Rang von M, Jordan-Typ): {(0, '{1: 4}'): 4}
+      -+  : Paare    4; (Rang von M, Jordan-Typ): {(0, '{1: 4}'): 4}
+      --  : Paare    0; (Rang von M, Jordan-Typ): {}
+      +++ : Paare   72; (Rang von M, Jordan-Typ): {(0, '{1: 8}'): 24, (2, '{1: 4, 2: 2}'): 48}
+      ++- : Paare   72; (Rang von M, Jordan-Typ): {(0, '{1: 8}'): 24, (2, '{1: 4, 2: 2}'): 48}
+      +-+ : Paare   72; (Rang von M, Jordan-Typ): {(0, '{1: 8}'): 24, (2, '{1: 4, 2: 2}'): 48}
+      +-- : Paare   72; (Rang von M, Jordan-Typ): {(0, '{1: 8}'): 24, (2, '{1: 4, 2: 2}'): 48}
+      -++ : Paare   72; (Rang von M, Jordan-Typ): {(0, '{1: 8}'): 24, (2, '{1: 4, 2: 2}'): 48}
+      -+- : Paare   72; (Rang von M, Jordan-Typ): {(0, '{1: 8}'): 24, (2, '{1: 4, 2: 2}'): 48}
+      --+ : Paare   72; (Rang von M, Jordan-Typ): {(0, '{1: 8}'): 24, (2, '{1: 4, 2: 2}'): 48}
+      --- : Paare    0; (Rang von M, Jordan-Typ): {}
+  C3  HS(5): Kandidaten e_a +- e_b: 930; davon Nullteiler: 588; Kern-Dimensionen: {8: 168, 12: 252, 4: 168}
+      geordnete Paare mit x y = 0: 5040
+      (Kern von L_x, Kern von L_y, Rang von M, Jordan-Typ; None = nicht nilpotent): Haeufigkeit
+         (8, 8, 16, '{1: 4, 2: 8, 3: 4}'): 1344
+         (12, 12, 12, '{1: 10, 2: 8, 3: 2}'): 1344
+         (12, 12, 14, '{1: 8, 2: 6, 3: 4}'): 672
+         (12, 12, 16, 'None'): 336
+         (12, 4, 16, 'None'): 336
+         (12, 12, 8, '{1: 18, 2: 4, 3: 2}'): 336
+         (4, 4, 24, 'None'): 336
+         (4, 12, 16, 'None'): 336
+      verschiedene Singulaerwerte von M: {(1.0, 1.41421): 2688, (1.0, 1.41421, 2.0): 2352}
+      sl(2)-Bedingung [[M, M^T], M] = c M erfuellt: {True: 1680, False: 3360}
+
+Teil D: Scherung erster Stufe (feste Liste)
+  D1 M^2 = L_x L_y L_x L_y           (Rang, Rang des Quadrats, Jordan-Typ): {(2, 0, '{1: 12, 2: 2}'): 336}  => Scherung erster Stufe bei allen: True
+  D2 L_x L_y L_x                     (Rang, Rang des Quadrats, Jordan-Typ): {(4, 4, 'None'): 336}  => Scherung erster Stufe bei allen: False
+  D3 M + M^T                         (Rang, Rang des Quadrats, Jordan-Typ): {(12, 12, 'None'): 336}  => Scherung erster Stufe bei allen: False
+  D4 L_x L_y L_z: keine Dreiecke vorhanden, entfaellt
+  D5a R_x R_y                        (Rang, Rang des Quadrats, Jordan-Typ): {(8, 2, '{1: 2, 2: 4, 3: 2}'): 336}  => Scherung erster Stufe bei allen: False
+  D5b L_x L_y R_x R_y                (Rang, Rang des Quadrats, Jordan-Typ): {(2, 0, '{1: 12, 2: 2}'): 336}  => Scherung erster Stufe bei allen: True
+  Zweiter Rang (Bericht): Casimir j(j+1) des Tripels am Beispiel, Vielfachheiten: {0.0: 2, 0.75: 8, 2.0: 6}
+      Spin-1/2-Anteil von M: Rang 4, Quadrat null: True; Traeger (Dimension 8) im Block B_x: 4, in B_y: 4, in span(1,e8): 0
+      Spin-1-Traeger (Dimension 6): in B_x 2, in B_y 2, mit span(1,e8) 0; Spin-0-Traeger (Dimension 2): in B_x 2, in B_y 2, mit span(1,e8) 2
+      Spin-0-Traeger am Beispiel aufgespannt von: ['-1e8', '+1e0']
+      Bild von M^2 am Beispiel: ['-0.707e6 -0.707e13', '+0.707e5 -0.707e14']; Quelle (Bild von (M^T)^2): ['-0.707e6 +0.707e13', '-0.707e5 -0.707e14']
+
+Teil E: Verbindung zur Wand
+  E1  N = M^2: N N^T N = c N mit c {4.0: 336}, groesster Rest 8.9e-17
+      Wandalgebra am Beispiel (n+ = N/sqrt(c), n- = N^T/sqrt(c), Einheit 1' = n+n- + n-n+ mit Rang 4):
+         j = n+n- - n-n+: j^2 = 1' Rest 5.0e-34, symmetrisch True   (Spiegel)
+         i = n+ - n-:     i^2 = -1' Rest 5.0e-34, antisymmetrisch True   (Verdrehung)
+         k = n+ + n-:     k^2 = 1' Rest 5.0e-34, symmetrisch True;  i j + j i Rest 6.6e-83; k = j i Rest 2.2e-17
+         n+ = (k + i)/2: Rest 1.5e-33; n+^2 = 0: True; Traeger von 1' im Block B_x: 0, in B_y: 0
+      Zum Vergleich M selbst: M M^T M = c M? Rest 6.67e-01 (nicht null: M ist kein Einbahn-Teil einer 2x2-Algebra, sondern Spin 1 + Spin 1/2)
+  E2  Weg von einer Kopie zum Nullteiler: x_t = (a, t b), y_t = (c, t d); T_t = L_x L_y - L_{xy}; q(t) = -tr(T^2)/||T||^2
+      Basis-Beispiel:   t | q(t) | ||x_t y_t|| | -tr(T^2) | ||T||^2
+          0.00 | +1.000000 | 1.0000 | +32.0000 | 32.0000
+          0.25 | +0.903614 | 0.9375 | +28.1250 | 31.1250
+          0.50 | +0.600000 | 0.7500 | +18.0000 | 30.0000
+          0.75 | +0.184906 | 0.4375 | +6.1250 | 33.1250
+          0.90 | +0.028855 | 0.1900 | +1.1552 | 40.0352
+          0.99 | +0.000269 | 0.0199 | +0.0127 | 47.0575
+          1.00 | -0.000000 | 0.0000 | -0.0000 | 48.0000
+          1.01 | +0.000264 | 0.0201 | +0.0129 | 48.9777
+          1.10 | +0.023721 | 0.2100 | +1.4112 | 59.4912
+          1.25 | +0.118943 | 0.5625 | +10.1250 | 85.1250
+          1.50 | +0.316456 | 1.2500 | +50.0000 | 158.0000
+          2.00 | +0.600000 | 3.0000 | +288.0000 | 480.0000
+          4.00 | +0.903614 | 15.0000 | +7200.0000 | 7968.0000
+      50 allgemeine Paare: q(t) je t (kleinster, groesster Wert):
+         t=0: [+1.0000, +1.0000]; t=0.25: [+0.9036, +0.9036]; t=0.5: [+0.6000, +0.6000]; t=0.75: [+0.1849, +0.1849]; t=0.9: [+0.0289, +0.0289]; t=0.99: [+0.0003, +0.0003]; t=1: [-0.0000, +0.0000]; t=1.01: [+0.0003, +0.0003]; t=1.1: [+0.0237, +0.0237]; t=1.25: [+0.1189, +0.1189]; t=1.5: [+0.3165, +0.3165]; t=2: [+0.6000, +0.6000]; t=4: [+0.9036, +0.9036]
+      Kontrolle Winkelweg: x_w = (cos w a, sin w b) sqrt2, y_w = (cos w c, sin w d) sqrt2 (Nullteiler bei w = 45 Grad)
+         w =  0: q = +1.000000, ||x y|| = 2.0000, ||T||^2 = 128.0000
+         w = 15: q = +0.888889, ||x y|| = 1.7321, ||T||^2 = 108.0000
+         w = 30: q = +0.470588, ||x y|| = 1.0000, ||T||^2 = 68.0000
+         w = 40: q = +0.076562, ||x y|| = 0.3473, ||T||^2 = 50.4123
+         w = 44: q = +0.003241, ||x y|| = 0.0698, ||T||^2 = 48.0974
+         w = 45: q = +0.000000, ||x y|| = 0.0000, ||T||^2 = 48.0000
+         w = 46: q = +0.003241, ||x y|| = 0.0698, ||T||^2 = 48.0974
+         w = 50: q = +0.076562, ||x y|| = 0.3473, ||T||^2 = 50.4123
+         w = 60: q = +0.470588, ||x y|| = 1.0000, ||T||^2 = 68.0000
+         w = 75: q = +0.888889, ||x y|| = 1.7321, ||T||^2 = 108.0000
+         w = 90: q = +1.000000, ||x y|| = 2.0000, ||T||^2 = 128.0000
+  E3  Lesart des Flusses exp(s M) bei s = ln(3)/2 = 0.549306, N(x) = N(y) = 1 (nur Bericht):
+         linearer Eintrag Singulaerwert 1.000000 * s = 0.549306, im Fenster: True
+         linearer Eintrag Singulaerwert 1.414214 * s = 0.776836, im Fenster: False
+         quadratischer Eintrag s^2/2 * 2.000000 = 0.301737
+         in der Wandalgebra aus E1 (n+ normiert): Verhaeltnis = Tiefe = 0.549306 (das ist H276 mit u = n+, per Normierung von n+; keine neue Zahl)
+
+Teil F: Leck-Energie und Scherung
+  F1  f(phi) = ||psi(x) psi(y)||^2: groesster Wert ueber 42 Paare und 360 Winkel: 0.0e+00  => die ganze Kreisdrehung erhaelt x y = 0
+      D(phi) = ||L_psi(x) L_psi(y) - psi M psi^-1||^2: vorkommende Fourier-Moden {'[]': 42}
+      Betraege der Moden: {'{}': 42}
+      Beispiel: D bei 0, 60, 120, 180, 240 Grad: [0.0, 0.0, 0.0, 0.0, 0.0]; beste Anpassung c sin^2(3 phi/2): c = 0.000000, groesster Rest 1.00e-30
+      L_psi(x) L_psi(y) bei phi = 10, 37, 60, 90, 180 Grad: Jordan-Typ {'{1: 2, 2: 4, 3: 2}': 5} (psi(x), psi(y) sind wieder ein Nullteiler-Paar)
+  F2  Kreis der Richtungsraeume U_theta (180 Winkel): Assoziator-Energie A(theta) zwischen 1344.000000 und 1344.000000; Summe tr(T^2) zwischen -1344.000000 und -1344.000000
+      Kontrolle H238: Leck-Energie L(theta) = 42 sin^2(3 theta): groesster Rest 6.4e-14
+      => der Assoziator ist auf dem Kreis konstant (Verhaeltnis -tr(T^2)/||T||^2 = 1.000000); er unterscheidet die Kopien nicht.
+
+Pruefgroessen
+  K1 (einheitlicher Aufbau, sl(2) schliesst): True
+  K2 (Scherung erster Stufe in Liste D): D1 True, D2 False, D3 False, D4 False, D5a False, D5b True; E1 fuer D1: True
+  K3: E1 True; E4 ist eine Zuordnung nach Sichtung (siehe Ergebnis-Notiz)
+  K4 (D(phi) = c sin^2(3 phi/2) mit einem c > 0): False   (D ist identisch null: c = 2.3e-31)
