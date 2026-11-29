@@ -1,0 +1,70 @@
+k507 (H290): komplexe Sprache C^7 = Im O (x) C
+======================================================================
+TEIL A: eine Formel (nicht blind)
+A1  Formel (z1+w1)(z2+w2) = [z1 z2 - h(w1,w2)] + [conj(z1) w2 + z2 w1 + conj(w1 x w2)]
+    groesste Abweichung ueber 2000 Zufallspaare: 7.11e-15  -> gilt
+A2  Leck = 0 genau bei theta/(pi/3) = [0.0, 1.0, 2.0, 3.0] (Gitter 0..pi, Schritt 0,25 Grad)
+A3  max |Leck(theta) - 42 sin^2(3 theta)| = 6.39e-14
+A4  Phase e^(2 pi i/3) auf C^7 (Kern fest): Abweichung vom Automorphismus 5.55e-16
+    Konjugation (w->conj w, z->conj z):      Abweichung 0.00e+00
+    erzeugte Gruppe: Ordnung 6; C W C = W^-1: True  (S3)
+    Phasen e^(2 pi i/n), n=1..12, Automorphismus bei n = [1, 3]
+A5  G = -1/2 L(e8) - R(e8) = (-i/2 auf C^7) + (-3i/2 auf dem Kern): Abweichung 0.00e+00
+A6  84 Basis-Nullteiler, 336 geordnete Paare x.y = 0
+    max |h(x,y)| = 0.0e+00, max |x x y| = 0.0e+00, max |q(x)| = 0.0e+00
+    200 zufaellige Nullvektoren q(w)=0: dim Kern von L_w = {4: 200}; 200 allgemeine w: {0: 200}
+A7  F = z + u_delta(p), Kern bei 45 Grad: max |(F/sqrt2)^3 + 1| ueber delta und p: 7.77e-16
+    ebenso Kern bei -45 Grad: 3.33e-16; Kern bei 30 Grad (Gegenprobe, soll nicht null sein): 0.338
+K1 (A1 bis A6 exakt): True
+
+======================================================================
+TEIL B: welche Phasen sind messbar?
+B1  ein Feld F = z + u_delta(p), alle Woerter bis Grad 6, 20 Zufallsfelder:
+    Kernanteil und Koeffizient vor u_delta(p) haengen nicht von delta ab: max Abweichung 5.46e-12
+B3  (blind) Fourier-Moden des Kernanteils; Felder a,b,c,d entlang der genannten Einheiten, '8' = Buchstabe e8
+    S1 = e[1, 2]      bis Grad 4: 100 Woerter, 0 mit phasenabhaengigem Kern; Moden {} -> wie erwartet
+    S1 = e[1, 2] + e8 bis Grad 4: 468 Woerter, 0 mit phasenabhaengigem Kern; Moden {} -> wie erwartet
+    S2 = e[1, 2, 3]      bis Grad 4: 468 Woerter, 12 mit phasenabhaengigem Kern; Moden {(1, 1, 1): 12} Beispiel {(1, 1, 1): '(a(bc))'} -> wie erwartet
+    S2 = e[1, 2, 3] + e8 bis Grad 4: 1424 Woerter, 132 mit phasenabhaengigem Kern; Moden {(1, 1, 1): 132} Beispiel {(1, 1, 1): '(a(bc))'} -> wie erwartet
+    S3 = e[1, 2, 4]      bis Grad 4: 468 Woerter, 0 mit phasenabhaengigem Kern; Moden {} -> wie erwartet
+    S3 = e[1, 2, 4] + e8 bis Grad 4: 1424 Woerter, 0 mit phasenabhaengigem Kern; Moden {} -> wie erwartet
+    S4 = e[1, 2, 3, 4]      bis Grad 3: 144 Woerter, 12 mit phasenabhaengigem Kern; Moden {(1, 1, 1, 0): 12} Beispiel {(1, 1, 1, 0): '(a(bc))'} -> wie erwartet
+    S4 = e[1, 2, 3, 4] + e8 bis Grad 3: 275 Woerter, 12 mit phasenabhaengigem Kern; Moden {(1, 1, 1, 0): 12} Beispiel {(1, 1, 1, 0): '(a(bc))'} -> wie erwartet
+    S5 = e[1, 2, 4, 7]      bis Grad 3: 144 Woerter, 0 mit phasenabhaengigem Kern; Moden {} -> wie erwartet
+    S5 = e[1, 2, 4, 7] + e8 bis Grad 3: 275 Woerter, 0 mit phasenabhaengigem Kern; Moden {} -> wie erwartet
+K2 (im festgeschriebenen Umfang genau die erwarteten Kombinationen): True
+B3+ (ueber die Vorab-Notiz hinaus, nicht Teil von K2): ein Grad hoeher
+    S1 = e[1, 2] bis Grad 5: 548 Woerter, 0 mit phasenabhaengigem Kern; Moden {}
+    S2 = e[1, 2, 3] bis Grad 5: 3870 Woerter, 852 mit phasenabhaengigem Kern; Moden {(1, 1, 1): 852} Beispiel {(1, 1, 1): '(a(bc))'}
+    S3 = e[1, 2, 4] bis Grad 5: 3870 Woerter, 0 mit phasenabhaengigem Kern; Moden {}
+    S4 = e[1, 2, 3, 4] bis Grad 4: 1424 Woerter, 12 mit phasenabhaengigem Kern; Moden {(1, 1, 1, 0): 12} Beispiel {(1, 1, 1, 0): '(a(bc))'}
+    S5 = e[1, 2, 4, 7] bis Grad 4: 1424 Woerter, 120 mit phasenabhaengigem Kern; Moden {(1, 1, -1, -1): 40, (1, -1, 1, -1): 40, (1, -1, -1, 1): 40} Beispiel {(1, 1, -1, -1): '(a(b(cd)))', (1, -1, 1, -1): '(a(c(bd)))', (1, -1, -1, 1): '(a(d(bc)))'}
+
+======================================================================
+TEIL C: der Versatz phi (blind festgeschrieben)
+V+: 548 Woerter (Grad 2 bis 5); 2200 nicht konstante Komponenten, 6568 konstante;
+    Flachheit: groesste phi-Abhaengigkeit des Kernanteils ueber alle Woerter = 2.22e-15
+    Kandidaten (Nullstellen und Extrema in (0, pi/12)): 0 Funde, 0 verschiedene Winkel
+    im engen Fenster x +- 1,56e-6: 0;  im weiten Fenster x +- 1 %: 0 verschiedene Winkel []
+    nur Woerter bis Grad 3 (Vergleich mit k507b): []
+    Harmonische in phi je nicht konstanter Komponente (Menge der vorkommenden Ordnungen: Anzahl): {(1,): 1672, (2,): 528}
+    zur Einordnung (nicht Teil der Regel): alle Nullstellen und Extrema in [0, pi/2), in Einheiten pi/24: [2.0, 3.0, 4.0, 8.0, 9.0, 10.0]
+V-: 548 Woerter (Grad 2 bis 5); 2200 nicht konstante Komponenten, 6568 konstante;
+    Flachheit: groesste phi-Abhaengigkeit des Kernanteils ueber alle Woerter = 2.22e-15
+    Kandidaten (Nullstellen und Extrema in (0, pi/12)): 0 Funde, 0 verschiedene Winkel
+    im engen Fenster x +- 1,56e-6: 0;  im weiten Fenster x +- 1 %: 0 verschiedene Winkel []
+    nur Woerter bis Grad 3 (Vergleich mit k507b): []
+    Harmonische in phi je nicht konstanter Komponente (Menge der vorkommenden Ordnungen: Anzahl): {(1,): 1672, (2,): 528}
+    zur Einordnung (nicht Teil der Regel): alle Nullstellen und Extrema in [0, pi/2), in Einheiten pi/24: [2.0, 3.0, 4.0, 8.0, 9.0, 10.0]
+Beide Varianten: 0 verschiedene Winkel; Zufallserwartung lambda = 0 * 3,12e-6 / (pi/12) = 0.0000
+    davon Vielfache von pi/48: 0 -> [] (in Einheiten pi/48)
+Treffer im engen Fenster: 0; lambda < 0,05: True
+K3 (Treffer nach der Trefferregel): False
+
+Nicht blind (auf Papier, zaehlt nicht): Schliessbedingung delta_I + delta_R + alpha_3 = 0 (mod pi), alpha_3 = k pi/3
+    k=0: phi = pi/8 - k pi/6 (mod pi/2) -> 0.392699
+    k=1: phi = pi/8 - k pi/6 (mod pi/2) -> 1.439897
+    k=2: phi = pi/8 - k pi/6 (mod pi/2) -> 0.916298
+    invarianter Versatz 3 phi = 6.803 Grad; pi/4 - 2/3 = 6.803 Grad
+
+URTEIL nach Vorab-Notiz: K1=True, K2=True, K3=False -> traegt teilweise

@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### OP3: Kopien als reelle Formen von ℂ⁷, und was das für φ heißt (29.11.2026, Test H290/k507)
+**Trägt teilweise** (Vorab 70fee28; Teil A nicht blind, Phasen-Teil und φ-Teil blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H289, vom Autor gewählt.
+- Sprache: Der Kern span{1, e₈} ist ℂ, die 14 übrigen Richtungen von 𝕊 sind ℂ⁷ = Im 𝕆 ⊗ ℂ (H289). Das ganze Produkt ist eine Formel: (z₁ + w₁)(z₂ + w₂) = [z₁z₂ − h(w₁, w₂)] + [z̄₁w₂ + z₂w₁ + conj(w₁ × w₂)], mit der hermiteschen Form h und dem komplex fortgesetzten Kreuzprodukt von Im 𝕆.
+- Ein Bild für fünf Befunde (exakt): Die drei Kopien sind die reellen Formen e^{iθ}ℝ⁷ mit θ = kπ/3, die das konjugierte Kreuzprodukt erhält (H237); der Anteil außerhalb gibt die Leck-Energie 42 sin² 3θ (H238); die Phase e^{2πi/3} und die Konjugation sind Automorphismen und erzeugen das S₃ (H241; unter den Phasen bis n = 12 nur n = 3); der Spin-Lift G ist −i/2 auf ℂ⁷ und −3i/2 auf dem Kern (H247); Nullteiler sind die Nullvektoren w·w = 0 (H289).
+- Am Rand (nicht blind): Ein Feld F = z + u_δ(p) erfüllt (F/√2)³ = −1 für jede Phase δ genau dann, wenn der Kern bei ±45° steht. Die Lage, die H247 aus K = ⅔ abliest, heißt in dieser Sprache: Das Feld ist eine sechste Einheitswurzel. Das ist eine andere Schreibweise, keine Herleitung von K = ⅔.
+- Messbare Phasen (blind): Eine einzelne Brannen-Phase ist in keinem Wort eines Feldes sichtbar. Im Kern erscheint nur die Summe α₁ + α₂ + α₃ über ein Quaternion-Tripel. Über den festgeschriebenen Umfang hinaus (nachträglich) kommen bei vier Feldern ab Grad 4 Vierer-Summen der Art α₁ + α₂ − α₃ − α₄ dazu; die Erwartung „nur Tripel“ war unvollständig.
+- Versatz φ (blind, mit Trefferregel): Für die Sektorfelder mit δ_Im = π/12 − φ und δ_Re = π/6 − φ und Kern bei ±45° ist die festgeschriebene Kandidatenmenge (Nullstellen und Extrema aller 548 Wörter bis Grad 5 je Variante in (0, π/12)) leer. Der Kernanteil ist flach. Jede Richtung trägt genau eine Harmonische mit fester Phase; Nullstellen und Extrema liegen nur bei π/12, π/8, π/6 und um π/4 verschoben. Nachträglich bis Grad 7 geprüft (20132 Wörter), ebenfalls leer.
+- Folge: φ bleibt Messzahl, die Ruheregel gilt wieder. Register unverändert, OP3 offen, keine Companion-Runde.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md)
+
 ### Turm: Welche Struktur hat die Leck-Scherung? (29.11.2026, Erkundung H289/k506)
 **Trägt teilweise** (Vorab fd668ba; Erkundung mit festen Fragen, teils blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H287, vom Autor gewählt. Die Erkundung sucht keinen weiteren Grund für K = 2.
 - Ausgangspunkt (H287): Für zwei Nullteiler von 𝕊 mit x·y = 0 ist der Durchgang M = L_x L_y nilpotent (M³ = 0) und gleich dem negativen Assoziator.

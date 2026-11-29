@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H290 (Kopien als reelle Formen von ℂ⁷, Versatz φ):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, φ bleibt Messzahl.
+
 **29.11.2026, Erkundung H289 (Leck-Scherung im Turm):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
 
 **29.11.2026, MCP-Werkzeuge für Register, Secure Boot und Frame-Abbildungen:** QAM und Hinweise-fuer-LLMs ergänzt; QAM-Paper (nächste Fassung) vorgemerkt.
