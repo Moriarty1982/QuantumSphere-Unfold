@@ -209,6 +209,15 @@ Registerpunkt geben sie nur Vielfache von π/12. φ steht nur in Summen mit Ladu
 Phase von ℂ⁷ gegen den Kern (Umformulierung, keine Begründung). φ bleibt Messzahl; OP3 und OP4 bleiben offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierer_summen_h291/Ergebnis_H291_Vierer_Summen.md)
 
+**Test H293, 29.11.2026 (k510, trägt teilweise; teils blind):** Für OP4 (Setzung SÂ). Nimmt man die Kantenströme als Kommutatoren der
+Generationsfelder (H264) und prüft die Flavor-Algebra wie in H269 (i := 2G), dann gibt es die Darstellung genau bei δ = π/12 + n·π/6
+(Rest² = cos² 6δ, exakt). Das Vorzeichen hängt nicht mehr an einer Händigkeit: Jede Lage der drei Generationen, die keine Gerade der
+Fano-Ebene ist, gibt σ = +1 (1344 von 1344 Fällen, der Zweig der Daten), jede Gerade σ = −1 (336 von 336). Zwischenlagen haben keine Lösung.
+Nummerierung der Kopien und Gegenalgebra bei festem G drehen das Vorzeichen nicht; δ → −δ und i := −2G drehen es. Damit ist SÂ, unter der
+Setzung „eine Drehung“, gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“. Diese Lage ist nicht hergeleitet, und ihre
+Verträglichkeit mit der Kern-Definition aus H242 ist nicht geprüft. Register unverändert, SÂ bleibt Setzung, OP4 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
+
 **Test H292, 29.11.2026 (k509, widerlegt; Kandidaten blind, Sätze nicht blind):** Für OP3. Idee des Autors: Der Kern sitzt nur mit einer
 gewissen Wahrscheinlichkeit bei 45° und sonst daneben, vielleicht mit β_sym als Wahrscheinlichkeit. Symmetrische Streuung erzeugt kein φ.
 Koide begrenzt die Streuung des Kerns auf 0,32° (Überlagerung) oder 0,08° (Mischung); der Versatz der Richtung beträgt 2,27°. Eine

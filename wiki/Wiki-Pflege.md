@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H293 (Lage der Generationen, Vorzeichenbit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, SÂ bleibt Setzung.
+
 **29.11.2026, Test H294 (Kern scharf, Richtungsphase gemischt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt, φ bleibt Messzahl.
 
 **29.11.2026, Test H292 (Kern um 45° gestreut, β_sym als Wahrscheinlichkeit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt, φ bleibt Messzahl.
