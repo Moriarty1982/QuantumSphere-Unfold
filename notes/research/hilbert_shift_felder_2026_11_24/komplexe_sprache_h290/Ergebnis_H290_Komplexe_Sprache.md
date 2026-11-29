@@ -128,3 +128,7 @@ erreichbar; keine gespeicherten Belege benutzt.
    Phase, Nullteiler als Nullvektoren, sechste Einheitswurzel), ohne Aussage zu φ. Braucht die Entscheidung des Autors.
 3. **Vierer-Kombinationen.** Erkundung, ob die neu gesehenen Vierer-Summen in der Mischung (drei Generationen und eine Bezugsrichtung)
    eine Rolle haben. Das wäre ein neuer Strang ohne Vorbefund.
+
+## Nummern
+Vergeben: H290, k507 (k507, k507b, k507c). k507 war in H288/H289 für den Parallel-Thread vorgemerkt, wurde dort aber nicht benutzt.
+Nächste frei nach diesem Thread: H291, k508 (vor Vergabe gegen `main` und offene Zweige prüfen).
