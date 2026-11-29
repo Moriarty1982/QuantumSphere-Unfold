@@ -272,13 +272,13 @@ $\tfrac12$, and the step to the next copy generates $\mathbb Z_6=\mathbb Z_3\tim
 \rnd{r77} and \rnd{r78} use this circle for the solar angle $\theta_{12}$. They start from the mixing machinery of the Companion: a TM1 tree with
 $|U_{e1}|^2=\tfrac23$ exact, the masses refitted, and the lepton offset $x=\varphi_\ell$ of Section~\ref{sec:B-lepton-phase}.
 
-\paragraph{A correction.} Test H208 (register \rnd{r75}) had searched corrections to the tree along single directions and pairs and found a floor
-$\sin^2\theta_{12}\approx0.3155$ and a correlation ``central $\theta_{12}$ only with $|\sin\delta|\approx0.65$''. Both hold only for single
-directions and pairs. In the plane $G_{\mathrm{anti}}$ of purely $\mathbb Z_3$-charged antisymmetric corrections, spanned by $K_2$ and one further
-direction, a one-parameter family reaches $\sin^2\theta_{12}=0.3036$ with $|\sin\delta|=0.980$ and unchanged masses (H246, found after the
-fact; Wolfram cross-check). The correlation is therefore no structural prediction and is withdrawn (\rnd{r77}; Section~\ref{sec:open-predictions}).
-What remains is $|U_{e1}|^2=\tfrac23$ at the tree and the minimal value $\sin^2\theta_{12}=0.3195$ with $K_2$ alone; with one direction more,
-$\theta_{12}$ becomes a free angle $a$ in $G_{\mathrm{anti}}$.
+\paragraph{The plane of corrections.} With the antisymmetric correction $K_2$ alone the tree gives the minimal value
+$\sin^2\theta_{12}=0.3195$. The purely $\mathbb Z_3$-charged antisymmetric corrections span a plane $G_{\mathrm{anti}}$, spanned by $K_2$ and one
+further direction; in it $\theta_{12}$ is a free angle $a$, and the minimal value is the point $a=0$. The plane contains a one-parameter family
+that reaches $\sin^2\theta_{12}=0.3036$ with $|\sin\delta|=0.980$ and unchanged masses (H246, found after the fact; Wolfram cross-check). The
+solar angle and the CP phase are therefore not structurally correlated: corrections along single directions and pairs alone suggest such a
+correlation, which disappears once the plane is used (\rnd{r77}; change from 1.2.0: Appendix~\ref{sec:changes-130}). What the tree fixes is
+$|U_{e1}|^2=\tfrac23$; the angle $a$ is fixed by a position on the circle of copies and a strength.
 
 \paragraph{Position.} Read as currents on the edges of the triangle of copies, a perturbation in $G_{\mathrm{anti}}$ has no circulating part
 (H254). An $S_3$-equivariant coupling of the copy amplitudes to the edge currents fixes its form but not its position: there are twelve
@@ -294,18 +294,21 @@ $[u_a(p),u_b(q)]=2u_c(p\times q)-2(p\cdot q)\sin(\theta_b-\theta_a)\,e_8$ with $
 \paragraph{Strength.} The three copies form a tight frame, $\sum_kw_kw_k^{\mathsf T}=\tfrac32\mathbf 1$, so the share of copy $k$ in the field is
 $c_k=\tfrac23o_k$ of its overlap. If the masses see the overlap and the currents the share, the strength is $\kappa=2\sqrt{2/3}\,\varphi_\ell+O(\varphi_\ell^3)$
 for all three couplings tried (H261, carries; three blind variants within the criterion). The share $\tfrac23$ is a setting: the asymmetry
-between masses and currents is not derived. It replaces the earlier rule by which $\theta_{13}$ was put in, so $\theta_{13}$ is a prediction
-again. The full model (variant V1, not blind) gives $\sin^2\theta_{13}=0.02180$ ($-1.22\sigma$), $\sin^2\theta_{12}=0.30405$ ($+0.07\sigma$),
+between masses and currents is not derived. With the share, $\theta_{13}$ is an output of the model and not an input, so it is a prediction
+(Appendix~\ref{sec:changes-130}). The full model (variant V1, not blind) gives $\sin^2\theta_{13}=0.02180$ ($-1.22\sigma$), $\sin^2\theta_{12}=0.30405$ ($+0.07\sigma$),
 $\sin^2\theta_{23}=0.49449$ ($+1.44\sigma$) and $|\delta_{\mathrm{CP}}|=101.5^\circ$; the blind variants lie within $-1.50\sigma$ to $-0.98\sigma$
 in $\theta_{13}$ and $+0.02\sigma$ to $+0.32\sigma$ in $\theta_{12}$ (\rnd{r78}).
 
-\paragraph{The sign bit.} One bit is not fixed by the settings above: the global sign of the dictionary, the orientation of the currents
-relative to the copies. It separates the data ($-31.13^\circ$) from the rejected branch ($+148.87^\circ$, $\theta_{13}$ at $-22\sigma$). Stability (H256), handedness (H266), the field equation (H267), a renewed search (H268) and a single rotation for Brannen phase and copy
-currents (H269) do not fix it. Round \rnd{r81} (H272, exact in Python and Wolfram) shows why: the characteristic polynomial of the perturbed mass matrix is even in the
-sign, so the masses, $\sqrt m\ge0$ included, are blind to it, and no reflection of a direction pair is a symmetry of the copy field equation.
-For copy elements $X_k$ at angles $2\pi k/3+\psi$ the ordered product is exactly a kernel phase, $(X_0X_1)X_2=\mp(\cos3\psi+\sin3\psi\,e_8)$,
-and the sign $\hat A$ of the product of the copy parts $\tfrac23o_kX_k$ against it equals the dictionary sign in all eight cases checked \Established{} (verdict: partly holds). By a decision of the author of 29 November 2026 the bit is carried as the named \emph{setting} S$\hat A$, $\hat A=+1$:
-the product of the copies points the same way as the kernel (\rnd{r81}.2). It is set and was read off the data, so it is no passed prediction;
+\paragraph{The sign bit: setting S$\hat A$.} One bit is not fixed by the settings above: the global sign of the dictionary, the orientation of the currents
+relative to the copies. It separates the data ($-31.13^\circ$) from the rejected branch ($+148.87^\circ$, $\theta_{13}$ at $-22\sigma$). The masses
+are blind to it: the characteristic polynomial of the perturbed mass matrix is even in the sign, so the masses, $\sqrt m\ge0$ included, do not see
+it, and no reflection of a direction pair is a symmetry of the copy field equation (H272, exact in Python and Wolfram). Stability (H256),
+handedness (H266), the field equation (H267), a renewed search (H268) and a single rotation for Brannen phase and copy currents (H269) do not
+fix it either. The bit has a structural meaning. For copy elements $X_k$ at angles $2\pi k/3+\psi$ the ordered product is exactly a kernel phase,
+$(X_0X_1)X_2=\mp(\cos3\psi+\sin3\psi\,e_8)$, and the sign $\hat A$ of the product of the copy parts $\tfrac23o_kX_k$ against it equals the
+dictionary sign in all eight cases checked \Established{} (H272, verdict: partly holds). The bit is carried as the named \emph{setting} S$\hat A$,
+$\hat A=+1$: the product of the copies points the same way as the kernel (author decision of 29 November 2026; \rnd{r81}.2; reclassification:
+Appendix~\ref{sec:changes-130}). It is set and was read off the data, so it is no passed prediction;
 it contradicts the orientation of H242 ($\hat A=-1$), a tension that stays open, and it is a placeholder until a coupling of the copies to the
 kernel fixes the sign. Its measurable form, $|U_{e1}|^2=0.68078$ ($0.64902$ for $\hat A=-1$), follows from $\theta_{12}$ and $\theta_{13}$ and is no
 new test. H269 adds, not blind, that the tree phase $\pi/6$ is exactly the phase at which the copy

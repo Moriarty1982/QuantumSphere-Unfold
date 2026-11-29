@@ -27,15 +27,10 @@ Sections~\ref{sec:A-carrier} and~\ref{sec:A-frames} make this precise.
 \subsection{What this article does}
 \label{sec:A-what}
 
-This article reports the construction as it stands at Companion round v4.10.0-r60, with the formula corrections of round r61.
-Tests made after that round (H128--H156, 25 and 26 November 2026) are cited through the collecting rounds \rnd{r62}--\rnd{r64} where they
-change a statement. Version 1.2.0 added the state of Companion v5.6.0 (rounds \rnd{r69}--\rnd{r75}): the new names of the frames, the lepton phase
-and a dated section with predictions. Version 1.3.0 adds the state of Companion v5.7.0 (rounds \rnd{r76}--\rnd{r81}): the branch sign of the
-lepton phase as a consequence (Section~\ref{sec:B-lepton-phase}), the solar angle on the circle of copies with a correction to the
-$\theta_{12}$--CP correlation of 1.2.0 and the sign bit as a named setting (Section~\ref{sec:B-theta12}), a native exploration of OP2
-(Section~\ref{sec:open-problems}), the error corridor of $\bsym$ with a rapidity reading (Section~\ref{sec:beta-rapidity}) and the
-predictions of this version as of 29 November 2026 (Section~\ref{sec:open-predictions}); for length, single tests and proofs that the
-Companion states in full are given in short form with the round that holds them. It does not present a deductive framework. For each result it says which of five kinds it is:
+This article reports the construction as it stands in Companion v5.7.0, which contains the research rounds up to v4.10.0-r81
+(Appendix~\ref{sec:repro}). The main text gives the current state only. What changed against earlier versions of this article, with the
+reason for each correction, and the dated predictions of version 1.2.0 as printed there are collected in Appendix~\ref{sec:changes}. For
+length, single tests and proofs that the Companion states in full are given in short form with the round that holds them. It does not present a deductive framework. For each result it says which of five kinds it is:
 \begin{itemize}
 \item \Established: mathematics with a proof, or a computation that anyone can repeat.
 \item \Conditional: holds under named choices, settings or assumptions, which are stated with it.
@@ -66,9 +61,9 @@ We state this up front because it shapes every later section. The construction d
 mass, no absolute scale and no value of the cosmological constant $\Lambda$. Where a number appears,
 such as the frame offset $\bsym\approx0.549$, it is inserted or rests on a named postulate, and we say so. The Koide value $K=2/3$
 is not derived: Section~\ref{sec:B-koide} shows that it is equivalent to an overlap $\tfrac12$ between three states,
-and that overlap is an input. Tests made after round r60 locate this input without removing it: $K=\tfrac23$ holds at the
-fixed point of an exchange of matter and tachyon frame if a scale is set and that exchange is postulated as a symmetry of the
-potential, which the algebra does not supply (Section~\ref{sec:A-equalities}); the Koide phase $\delta=2/9$ remains a fit, now reduced to one measured rotation angle (\rnd{r73}, \rnd{r74}), and the number of generations
+and that overlap is an input. Later tests locate this input without removing it: $K=\tfrac23$ holds at the
+fixed point of an exchange of matter frame and dual frame (tachyon frame) if a scale is set and that exchange is postulated as a symmetry of the
+potential, which the algebra does not supply (Section~\ref{sec:A-equalities}); the Koide phase $\delta=2/9$ remains a fit, reduced to one measured rotation angle (\rnd{r73}, \rnd{r74}), and the number of generations
 an input (tests H140, H149, H155, H156, research notes of 25 and 26 November 2026; recorded in Companion rounds \rnd{r62}, \rnd{r63}). Against
 external measurements there is, so far, no confirmed blind prediction. A review at round \rnd{r05} (status of 6 November 2026) counted about 20 confirmed, 19 refuted, 9 invalid, 4 open and
 28 mixed test outcomes since v4.8.0, 29 of them marked not blind; the confirmed tests without that
@@ -102,4 +97,4 @@ common action W1/W2, which holds under author decisions and supplies no scale, t
 exploration of the Big Bang as a transition. Section~\ref{sec:lop5} collects the negative results on $\Lambda$ and
 the open problem OP5. Section~\ref{sec:open} lists the open problems and the testable statements with their status and the dated predictions of this version,
 and Section~\ref{sec:concl} concludes. Appendix~\ref{sec:ledger} gives the status ledger of every statement, Appendix~\ref{sec:repro} the scripts
-that reproduce the numbers.
+that reproduce the numbers, and Appendix~\ref{sec:changes} the changes by version.
