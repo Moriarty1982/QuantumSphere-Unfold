@@ -1,0 +1,73 @@
+H275 (k492)  Rapiditaet aus der Wand innen/aussen
+gamma_L = 1.86469976461  beta_sym = 0.549405640975  (1/2)ln3 = 0.549306144334  artanh(1/2)-(1/2)ln3 = 0.0
+
+Teil A: Additivitaet
+  A1 Kink phi' = (1-phi^2)/w: Verschiebung = Moebius/Einstein-Addition, max. Rest (200 Proben) = 3.77e-15
+  A1 BPS-Fluss von der Wandmitte bis s = (1/2)ln3 numerisch: phi = 0.5000000000000 (soll 0.5)
+  A2 Stufe = Boost in SU(1,1), det = 1, M^+ s3 M = s3: max. Rest = 4.44e-15
+  A2 zwei Stufen ohne Zwischenphase: eta addiert sich, max. Rest = 2.43e-15; r12 = (r1+r2)/(1+r1 r2), max. Rest = 1.63e-15
+  A2 Verhaeltnis 3:1: r = (3-1)/(3+1) = 0.500000000000000, eta = (1/2)ln3
+  A3 Bestand: 1/gamma_L = 0.536279361954, tanh(-ln beta) = 0.536279361954, Rest = 9.86e-32
+  A3 eps = artanh(beta) = 0.617529584913, eta_b = -ln(beta) = 0.598918237855, eta_b + ln tanh(eps) = 0.0; sinh(2 eps) sinh(eta_b) = 1.0 (Kramers-Wannier-Form: 1)
+  A3 glatter Fall (k395/k396): b = 1/2 -> eta_b = (1/2)ln3, x = e^(-2 eta_b) = 0.333333333333, beta = 0.57735026919 = 1/sqrt3
+  A3 gemessen (Zaehlpostulat): Wellenzahlverhaeltnis 1/x = 3.312941534; in der Lesart L1 e^(2 beta) = 3.000597039  (Korridor e^(2 beta) in [2.9986075; 3.0028685])
+  A4 Casimir-Spalt mit konstanten Reflexionsamplituden (Lifshitz): E/E_ideal
+     r1 r2 =   -1.0: Integral -0.875   Li4(r1 r2)/zeta(4) = -0.875
+     r1 r2 =   0.25: Integral 0.234787707435   Li4(r1 r2)/zeta(4) = 0.234787707435
+     r1 r2 =    0.5: Integral 0.478118777788   Li4(r1 r2)/zeta(4) = 0.478118777788
+     eta1+eta2 = ln3 fest, eta1 = 0.54931: r1 r2 = 0.25, E/E_ideal = 0.2347877074
+     eta1+eta2 = ln3 fest, eta1 = 0.27465: r1 r2 = 0.1814603, E/E_ideal = 0.1696319801
+     eta1+eta2 = ln3 fest, eta1 = 0.10986: r1 r2 = 0.08281329, E/E_ideal = 0.07691705833
+     r1 r2 = 1/4 fest, r1 = 0.5: eta1+eta2 = 1.09861, E/E_ideal = 0.2347877074
+     r1 r2 = 1/4 fest, r1 = 0.25: eta1+eta2 = inf, E/E_ideal = 0.2347877074
+     r1 r2 = 1/4 fest, r1 = 0.3333: eta1+eta2 = 1.31953, E/E_ideal = 0.2347877074
+
+Teil B: glatte Wand zwischen Wellenzahlen k1 : k2 = 3 : 1 (innen : aussen), Breite a
+   a*k2    |r| ODE         |r| Eckart      Rest      |t| innen->aussen  Fluss-Rest   |t| aussen->innen  Fluss-Rest
+   0.001  0.499990130558  0.499990130558  6.7e-16   1.5000098693      +0.0e+00     0.5000032898      -1.1e-16
+   0.010  0.499014660442  0.499014660442  6.1e-14   1.5009840459      +6.9e-15     0.5003280153      -1.1e-14
+   0.100  0.415292019165  0.415292019165  9.5e-14   1.5756261030      +1.7e-13     0.5252087010      +8.0e-14
+   0.300  0.148414243571  0.148414243571  2.2e-14   1.7128688324      +6.0e-13     0.5709562775      +3.5e-13
+   1.000  0.001867436219  0.001867436219  5.9e-15   1.7320477875      +1.8e-12     0.5773492625      +1.2e-12
+   3.000  0.000000006512  0.000000006512  2.3e-15   1.7320508076      +5.6e-12     0.5773502692      +3.5e-12
+  Grenzfaelle: scharf |r| = 1/2, |t| = 3/2 bzw. 1/2;  glatt (WKB) |r| -> 0, |t| -> sqrt3 = 1.7320508076 bzw. 1/sqrt3 = 0.5773502692
+
+Teil C: Kandidaten einer Wand mit Verhaeltnis 3 : 1, als beta gelesen (Liste vorab fest)
+  C1 Reflexionsamplitude r = 1/2                       beta =           0.5  m_W = 78.193065  z =   -275.0  2s: nein 
+  C2 glatte Amplitude e^(-eta) = 1/sqrt3               beta =  0.5773502692  m_W = 81.561027  z =    151.6  2s: nein 
+  C3 eta = (1/2)ln3 (Tiefe in w, Anschluss 1 in der Mitte) beta =  0.5493061443  m_W = 80.357167  z =  -0.6751  2s: ja   nicht blind (H271)
+  C4 Tiefe in Compton-Einheiten 1/m: ln3               beta =   1.098612289  m_W =         -  z =        -  2s: nein 
+  C5 Gegenrichtung tanh(1/2)                           beta =  0.4621171573  m_W = 76.523961  z =   -487.1  2s: nein 
+  C6 Wechselschleife beta = e^(-beta) (Omega)          beta =  0.5671432904  m_W = 81.126252  z =    96.64  2s: nein 
+  C7 Sinus-Gordon, psi = 1/2, eigene Flusseinheit      beta =   0.881373587  m_W = 90.477062  z =   1272.0  2s: nein 
+  C7 Sinus-Gordon, Anschluss-Normierung (2/pi)         beta =  0.5610998523  m_W = 80.866897  z =    63.83  2s: nein 
+  C8 phi^6-Wand, phi = 1/2, eigene Flusseinheit        beta =  0.5493061443  m_W = 80.357167  z =  -0.6751  2s: ja   
+  C8 phi^6-Wand, Anschluss-Normierung                  beta =  0.1942090498  m_W = 66.864099  z =  -1722.0  2s: nein 
+  C9 Zaehlpostulat (Vergleich)                         beta =   0.549405641  m_W = 80.361486  z =  -0.1284  2s: ja   
+  Abstand C3 - C9 = -9.94966e-5 (-1.733 Schritte)
+  Zaehlsumme bei gamma((1/2)ln3) = 0.000472478 (0 waere das Zaehlpostulat)
+
+Teil D: Grenze der Additivitaet (N gleiche Stufen, Summe (1/2)ln3, zufaellige Zwischenphasen, 2000 Ziehungen)
+  N = 2: artanh|r| Mittel 0.35922, Median 0.40085, min 0.00124, max 0.549306; Summe = 0.549306; Anteil innerhalb 1e-3 der Summe: 0.0450
+  N = 4: artanh|r| Mittel 0.24997, Median 0.24495, min 0.00713, max 0.545095; Summe = 0.549306; Anteil innerhalb 1e-3 der Summe: 0.0000
+  N = 8: artanh|r| Mittel 0.17800, Median 0.17234, min 0.00781, max 0.490937; Summe = 0.549306; Anteil innerhalb 1e-3 der Summe: 0.0000
+  Phase 0 (Anschluss): artanh|r| = 0.549306144334055
+
+Teil E: Turm v_(n+1) = artanh v_n (nach innen), tanh nach aussen, Start 1/2
+  nach innen: 0.5, 0.549306144, 0.617387082, 0.720771697, 0.909249196, 1.52317401
+  Zahl der Werte < 1 ab 1/2: 5; erster Wert > 1 im Schritt 5
+  nach aussen: 0.462117157, 0.431808181, 0.406831323, 0.385778885, 0.367715549, 0.351991912
+    Treffer innen 1 = 0.549306144 ~ beta_sym = 0.549405641: rel. 0.000181
+    Treffer innen 1 = 0.549306144 ~ p1 = 2^(1-gamma_L) = 0.549160679: rel. 0.000265
+  Treffer gesamt (rel. < 1e-3): 2
+  Stufe unter beta: artanh((1/2)ln3) = 0.6173870821 gegen eps = artanh(beta_sym) = 0.6175295849 (Differenz -0.000143)
+  Stufe ueber beta: tanh(beta_sym) = 0.5000746188; Korridor tanh(beta) in [0.49982587; 0.50035831]
+    Start 0.45: 6 Werte < 1
+    Start 0.48: 5 Werte < 1
+    Start 0.5: 5 Werte < 1
+    Start 0.52: 4 Werte < 1
+    Start 0.55: 4 Werte < 1
+    Start 0.6: 3 Werte < 1
+
+Kontrolle der Trefferdichte
+  ln(1+sqrt2) = 0.881373587, cos theta_W (Zaehlpostulat) = 0.8812725965, rel. 0.000115; als m_W: 80.370695 GeV, z = 1.04
