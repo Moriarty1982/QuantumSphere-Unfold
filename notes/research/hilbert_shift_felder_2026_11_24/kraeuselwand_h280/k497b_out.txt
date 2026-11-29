@@ -1,0 +1,23 @@
+k497b_gegenprobe.wl, ausgefuehrt am 2026-11-29 ueber den Wolfram-Dienst (ein Block, zustandsloser Kernel).
+
+Warnungen des Laufs (aendern keinen Wert):
+- NSum::precw (Startwert 1.8647 in Maschinengenauigkeit), Infinity::indet (-Infinity + Infinity) aus der NSum-Restabschaetzung
+- General::stop, General::messages
+
+Rueckgabewert (Zeilen gesammelt, Anfuehrungszeichen der InputForm entfernt, Zahlen auf die angeforderte Stellenzahl gekuerzt):
+Einheiten: True;  Exp[-th i/2] j Exp[th i/2] - j(th) = {{0, 0}, {0, 0}}
+A M1: psi' - j(K s) psi = {{0, 0}, {0, 0}};  u_eff^2 - (1 - K^2/4) 1 = {{0, 0}, {0, 0}}
+A Verhaeltnis j-Anteil/1-Anteil von Exp[s(j + K/2 i)], K/2 = Sqrt[1-q^2], minus Tanh[q s]/q = 0
+A K = 2: Exp[s(j+i)] - (1 + s(j+i)) = {{0, 0}, {0, 0}}
+A Fenster K: 1.9957916 bis 2.0086216;  Zaehlpostulat K = 2.00179969
+B u_eff^2 fuer (eps, K) = (1/2, 2), (1, 2), (2, 2), (1, 1/2): {0.9380008, 0.7586640, 0.1934496, 0.9705035}
+B Beruehrpunkt eps = 2.678117, K = 2: Sp M/2 - 1 = 1.13*^-13, max|M - 1| = 6.73*^-7
+B direkte Lesart (eps, K) = (1/2, 2), (1, 2), (2, 2), (1, 20): {0.48174334, 0.42885507, 0.24446389, 0.39825769}
+B schnelle Kraeuselung: Mittel von j(eps Sin[x]) ueber eine Periode = {{BesselJ[0, eps], 0}, {0, -BesselJ[0, eps]}}
+C Reihe <tanh(p0 + sig z)> bis sig^2: (1 - sig^2*Sech[Log[3]/2]^2)*Tanh[Log[3]/2]  (= 1/2 - (3/8) sig^2);  <tan> bis sig^2: 0.61215094 + 0.84154152*sig^2
+C <tanh> exakt fuer sig = 0.05, 0.1, 0.2, 0.3: {0.4990654203, 0.4962962762, 0.4857124144, 0.4696367099}
+E Lesart fuer K = 1/2, 1, 3/2, 2, 3: {0.5027692001, 0.5113057817, 0.5263464420, 0.5493061443, 0.6306637607}
+
+Vergleich mit k497_out.txt: Teile A, B (Stichproben, Beruehrpunkt, direkte Lesart), C und E stimmen ueberein. Am Beruehrpunkt ist max|M - 1|
+bei Python 6e-9, bei Wolfram 7e-7 (eps nur auf sechs Stellen eingesetzt); beide zeigen M = 1 im Rahmen der Genauigkeit. Teil D (Zufallsweg) ist
+nur in Python gerechnet, die Karte von Teil B ebenfalls.
