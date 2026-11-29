@@ -1,0 +1,49 @@
+k501b (Gegenprobe H284), Wolfram Language, gelaufen am 29.11.2026 in vier Bloecken. Ausgaben der Print-Befehle, zweidimensionale
+Formelausgabe in eine Zeile uebertragen. Warnungen und ersetzte Zeilen stehen am Ende.
+
+W0 Algebra: j^2 = True, i^2 = -1: True, k = j i, k^2 = 1: True, i k + k i = 0: True
+W1 A1: K fuer K p0 = Pi/2, Pi, 2 Pi: {2.8596009, 5.7192017, 11.438403}; Kettenbruch ln(3)/Pi: {0, 2, 1, 6, 8, 6, 3, 1}
+       Lesarten bei p0: {0.615340, 3.75130, -0.00860109}
+W2 Laborsystem: psi' - m (j cos Ks + k sin Ks) psi = {{0, 0}, {0, 0}}
+   u_eff^2 = {{-K^2/4 + m^2, 0}, {0, -K^2/4 + m^2}} (mal Einheit)
+   Monodromie bei K = 2 m (m = 1): {{-1 - Pi, -Pi}, {Pi, -1 + Pi}}; Eigenwerte {-1, -1}; Jordan-Form: {{-1, 1}, {0, -1}}
+   Spur der Monodromie fuer K > 2 (m = 1): -2 Cos[Sqrt[-4 + K^2] Pi/K]; Grenzwert K -> 2: -2; Werte bei K = 2.1, 3, 8, 100: {-1.15047, 1.39343, 1.99006, 2.00000}
+W3 B: Det[u_eff] = K^2/4 - m^2; Kern fuer K = 2 m: {{1, -1}}; Kern bei m = 1, K = 21/10: {}
+   (j + i).(1 - k)/2 = {{0, 0}, {0, 0}}; f-^2 = f-: True
+W4 C1: lambda'(K) = -K/(4 Sqrt[-K^2/4 + m^2]); bei K = 2 m - d, m = 1, d = 10^-2, 10^-4, 10^-6: {-4.98123, -49.9981, -500.000}
+   innerer stationaerer Punkt K^2 = 4 m^2 - b^2/(16 a^2): Ableitung von a K^2 + b lambda dort: 0; E dort - E(2m) = b^2/(16 a) (> 0: Maximum)
+   E(0) - E(2m) = b m - 4 a m^2: Minimum am Rand genau fuer b > 4 a m
+   Kontrolle b/a = 3.9, 4.1, 10 (m = 1), Minimum auf Gitter 0..6, Schritt 1/1000: {0, 2, 2}
+W5 C2: Rand (Spur = -2) Kreis: 2.; elliptisch 1:1,1: 2.09851; elliptisch 1:1,5: 2.4684; Zusatzwelle 0,3: 1.95569
+W6 C3: |MatrixExp[p u].1| gegen geschlossene Form (K = 1.3, p = 0.8; K = 3.1, p = 2): {-2.22045*10^-16, 5.55112*10^-17}
+   erste Rueckkehr K = 2 Sqrt[1 + (Pi/p)^2]: p0: 11.611937; 10 Pi: 2.0099751; 100 Pi: 2.0001000
+   argmin K^2 p + b ln|psi(p)| bei p = p0: b = 10: 0.001; b = 10^6: 11.6095
+W7 D1: X^2 = {{-a^2 + b^2, 0}, {0, -a^2 + b^2}}; G_X 1 = True (= -3/2 X); G_X X = {{3 (a - b) (a + b)/2, 0}, {0, 3 (a - b) (a + b)/2}} (= -3/2 X^2)
+   D1 (a = b): exp(-3/2 t X) = {{1 - 3 a t/2, -3 a t/2}, {3 a t/2, 1 + 3 a t/2}}; minus (1 - 3/2 t X): {{0, 0}, {0, 0}}
+   D4: (m j - g/2 i)^2 = {{-g^2/4 + m^2, 0}, {0, -g^2/4 + m^2}}; bei m = g = 1: Lesart 0.511306
+W8 E1: (a i + b k)^2 = {{(-a + b) (a + b), 0}, {0, (-a + b) (a + b)}}
+   E2: [Dualitaetsdrehung, Schub laengs (n1, n2, n3)] = 0: True
+   b_C(s) = Cos[2 s] Sech[2 s]; b_S(s) = Sech[2 s] Sin[2 s]; Eigenwerte D + N: {-((-1)^(1/4) Sqrt[2]), (-1)^(1/4) Sqrt[2], (-1)^(3/4) Sqrt[2], -((-1)^(3/4) Sqrt[2]), I, -I}
+   gamma_L = 1.8646998, beta_sym = 0.54940564; s* mit cos 2s / cosh 2s = 1/gamma_L: 0.39130976878648793306; Fenster [0.549074; 0.549784]
+W9 nachtraeglich: Lesart bei K = 2, 2.0018, 2.00862: {0.5493061, 0.549406, 0.549784}
+
+Rueckgabewert jedes Blocks: Null (nur Print-Ausgaben).
+
+Warnungen:
+- Symbol::undefined2 (Vorab-Pruefer des Evaluators): globale Symbole "X" undefiniert. Aendert keinen Wert.
+- Power::infy und Infinity::indet (zweimal) in W6: der Gitterpunkt K = 2 der geschlossenen Form (Teilen durch q = 0). Der Punkt faellt aus dem
+  Vergleich; das Minimum liegt nicht dort.
+- General::messages als Sammelhinweis.
+
+Ersetzte Zeilen (nachgerechnet, im abgelegten Skript steht die laufende Fassung):
+- W2: Die Monodromie bei K = 2 wurde zuerst durch Einsetzen in die allgemeine Formel gebildet; der Block lief dabei in ein Bad Gateway des
+  Evaluators. Ersetzt durch die direkte Auswertung MatrixExp[-Pi i].MatrixExp[Pi (j + i)] und die Spur fuer K > 2.
+- W3/W4: Der erste gemeinsame Block (symbolischer NullSpace fuer allgemeines K, Limit und Solve fuer den stationaeren Punkt) lief nach 60 s in die
+  Zeitgrenze. Ersetzt durch Det und NullSpace an festen Werten, die Ableitung an drei Punkten und das Einsetzen des von Hand bestimmten
+  stationaeren Punkts (Ableitung dort 0, exakt).
+- W7: MatrixExp fuer allgemeines X mit nachtraeglichem Einsetzen b -> a gab Indeterminate (1/Sqrt[0]). Ersetzt durch Einsetzen vor MatrixExp.
+
+Vergleich mit Python (k501_out.txt): alle gemeinsamen Zahlen stimmen auf die gezeigten Stellen ueberein (K der Windungswinkel, Lesarten,
+Raender 2,09851 / 2,4684 / 1,95569, erste Rueckkehr, argmin 11,6095 gegen 11,60925, Lesart 0,511306, s* = 0,391310, gamma_L, beta_sym).
+Abweichung in der Darstellung: Python gibt fuer lambda die Sekantensteigung (-10, -100, -1000), Wolfram die Ableitung an denselben Stellen
+(-4,98, -50,0, -500); beide laufen gegen -unendlich.
