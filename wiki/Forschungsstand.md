@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1/OP5: Ganghöhe der gekräuselten Wand als Skala (29.11.2026, Test H283/k500)
+**Widerlegt** (Vorab 41500c4; Teil A nicht blind, Teil B eingeschränkt blind; Python und Wolfram stimmen überein).
+- Frage: H280 gibt bei K = 2 eine Ganghöhe von 5,72 Wandtiefen, die erste Länge im Modell. Folgt daraus eine Skala für Massen oder für Λ?
+- Hergeleitet (exakt): Alle Lesarten der Wand bleiben gleich, wenn man Länge, Spiegelstärke und Drehrate zusammen umskaliert. Die Ganghöhe ist π mal die Einheit der Wand (1/Spiegelstärke), und diese Einheit hat im Bestand keinen Wert. Die Ganghöhe ist also keine eigene Länge und enthält keine neue Zahl (sie ist die Setzung K = 2 als Länge).
+- Dimensionslose Hierarchien (36 Vergleiche, Liste vorab fest: Potenzen und Exponentiale von π und 2π/ln 3 gegen Lepton-Massenverhältnisse, ln(M_Pl/v), ln(Λℓ_P²)): kein Treffer; am nächsten R³ = 187 gegen m_μ/m_e = 207. Moden längs der Wendel haben nur Massenverhältnisse 2n.
+- Nachträglich: 49 Windungen träfen ln(Λℓ_P²) nur mit K = 2,00276; das ist einstellbar (freie ganze Zahl), keine Vorhersage.
+- r56 bleibt (keine eigene Skala im Bestand), Register beim Zählpostulat, OP1 und OP5 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/ganghoehe_skala_h283/Ergebnis_H283_Ganghoehe_als_Skala.md)
+
 ### OP1/OP3: Sektortausch und Seitentausch der Wand (29.11.2026, Test H281/k498)
 **Trägt teilweise** (Vorab b816735; überwiegend nicht blind; Python und Wolfram stimmen überein).
 - Frage des Autors: Was ist, wenn man das Linke über das Rechte legt, also den Tausch der beiden Lepton-Sektoren (H225) und den Seitentausch der Wand (H277) als dieselbe Symmetrie liest?

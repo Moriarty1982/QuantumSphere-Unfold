@@ -1,0 +1,45 @@
+H283 (k500)  Ganghoehe der gekraeuselten Wand als Skala
+
+Teil A  Umskalierung s -> lam s, Spiegelstaerke m -> m/lam, Drehrate K -> K/lam
+  Verhaeltnis   : Rest nach Umskalierung = 0
+  u_eff^2/m^2   : Rest nach Umskalierung = 0
+  Drehwinkel    : Rest nach Umskalierung = 0
+  Ganghoehe*m   : Rest nach Umskalierung = 0
+  Ganghoehe als Laenge: 2 pi/K -> 2*pi*lam/K  (skaliert mit lam: keine feste Laenge)
+  K = 2m: Verhaeltnis = m*s;  bei s = p0/m: log(3)/2
+  Ganghoehe bei K = 2m in Wandtiefen p0/m: 2*pi/log(3) = 5.719202
+  numerisch (200 Stichproben, Matrix-Exponential): max |Lesart - Lesart umskaliert| = 8.9e-16
+  numerisch K = 2m, s = p0/m (m = 0.37, 4.2): 0.549306144334, 0.549306144334
+  => Alle Lesarten haengen nur von m s und K/m ab; die Ganghoehe ist pi/m, m hat im Bestand keinen Wert.
+
+Teil B  feste Kandidaten gegen feste Ziele
+  L = pi = 3.14159265359;  R = 2 pi/ln 3 = 5.71920173476
+  R im W-Fenster von K: [5.6946532, 5.7312615]  (relativ 0.6401 %)
+  Ziel m_mu/m_e     = 206.768283
+  Ziel m_tau/m_mu   = 16.81769184
+  Ziel m_tau/m_e    = 3477.365267
+  Ziel ln(M_Pl/v)       = 38.44247284  (sigma 1.0e-5)
+  Ziel ln(Mbar_Pl/v)    = 36.83038705  (sigma 1.0e-5)
+  Ziel ln(Lambda l_P^2) = -279.8547697  (sigma 0.0296)
+  B1 linear: R^n
+    R^1 =    5.719201735  naechstes Ziel m_tau/m_mu : rel. Abw.    -0.6599  Treffer: False
+    R^2 =    32.70926848  naechstes Ziel m_tau/m_mu : rel. Abw.     0.9449  Treffer: False
+    R^3 =    187.0709051  naechstes Ziel m_mu/m_e   : rel. Abw.   -0.09526  Treffer: False
+    R^4 =    1069.896245  naechstes Ziel m_tau/m_e  : rel. Abw.    -0.6923  Treffer: False
+    Moden laengs der Wendel: Massen K n = 2n (Einheit Spiegelstaerke): 2, 4, 6, ... nur ganzzahlige O(1)-Verhaeltnisse
+  B2 exponentiell: e^{nR}, e^{n pi}
+    e^(1R) =    304.6616251  naechstes Ziel m_mu/m_e   : rel. Abw.     0.4734;  im K-Fenster e^{nR} in [297.274, 308.358]
+    e^(2R) =    92818.70579  naechstes Ziel m_tau/m_e  : rel. Abw.      25.69;  im K-Fenster e^{nR} in [88371.6, 95084.7]
+    e^(3R) =    28278297.74  naechstes Ziel m_tau/m_e  : rel. Abw.     8131.0;  im K-Fenster e^{nR} in [2.62706e+7, 2.93201e+7]
+    e^(1pi) =    23.14069263  naechstes Ziel m_tau/m_mu : rel. Abw.      0.376
+    e^(2pi) =    535.4916555  naechstes Ziel m_mu/m_e   : rel. Abw.       1.59
+    e^(3pi) =    12391.64781  naechstes Ziel m_tau/m_e  : rel. Abw.      2.564
+  B3 Windungszahl n = Ziel/b
+    ln(M_Pl/v)       / pi =   12.236619, n =   12, Ziel - n b =   0.74336, Toleranz 0.01, Treffer: False
+    ln(M_Pl/v)       / R  =   6.7216501, n =    7, Ziel - n b =   -1.5919, Toleranz 0.01, Treffer: False;  n R im K-Fenster [39.862573, 40.11883]
+    ln(Mbar_Pl/v)    / pi =   11.723476, n =   12, Ziel - n b =  -0.86872, Toleranz 0.01, Treffer: False
+    ln(Mbar_Pl/v)    / R  =   6.4397776, n =    6, Ziel - n b =    2.5152, Toleranz 0.01, Treffer: False;  n R im K-Fenster [34.167919, 34.387569]
+    ln(Lambda l_P^2) / pi =   -89.08054, n =  -89, Ziel - n b =  -0.25302, Toleranz 0.0887, Treffer: False
+    ln(Lambda l_P^2) / R  =  -48.932488, n =  -49, Ziel - n b =   0.38612, Toleranz 0.0887, Treffer: False;  n R im K-Fenster [-279.03801, -280.83181]
+  Treffer insgesamt (36 Vergleiche): 0
+  Look-elsewhere B3: erwartete Zufallstreffer = 0.107
