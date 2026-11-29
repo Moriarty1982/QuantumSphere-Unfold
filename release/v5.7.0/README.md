@@ -1,4 +1,8 @@
-# Quantum Sphaera Companion v5.7.0 — PREPARATION
+# Quantum Sphaera Companion v5.7.0
+
+**Published on 29 November 2026 with the author's approval** (decision card, 15:41 UTC): record https://zenodo.org/records/24648448, version DOI 10.5281/zenodo.24648448, concept DOI 10.5281/zenodo.19210728. Workflow `zenodo-v5-candidate.yml`, run 46279855470 (paired run 46278162774, package source commit `5ffa9429c734993414353fa45847d92496f46d53`, 1650 pages, full Companion only). Preview checked after publication (`zenodo-fix-preview.yml`, run 46280023961): `Quantum_Sphaera_Companion_v5_7_0_full.pdf`, nothing to fix. Published together and cross-linked: German preprint 0.6.0 (10.5281/zenodo.24648449), "One Object, Three Frames" 1.3.0 (10.5281/zenodo.24648450), QAM paper 1.0.0 (10.5281/zenodo.24655030). Tag `v5.7.0` on the package source commit. The register `qam/recipes/data/register_v5_7_0.json` stays as published in the package (its `package_source_commit` field keeps the placeholder; the commit is recorded here).
+
+The preparation notes below are kept as they were.
 
 **Reserved on 29 November 2026 with the author's approval:** Zenodo draft 24648448, version DOI 10.5281/zenodo.24648448 (workflow "Zenodo Release", run 46248613309, new version of 24632437). From now on use `deposition_id=24648448`, never `new_version_of`. Nothing uploaded yet. DOI stamped in `qam/editions/v5_release.json` (version 5.7.0, so the paired build now produces only the full Companion), the metadata description and `isSupplementedBy` entries (preprint 0.6.0 10.5281/zenodo.24648449, One Object, Three Frames 1.3.0 10.5281/zenodo.24648450), `.zenodo.json`, `CITATION.cff`, `working-preamble.tex`, `DOI_ROLES` in `tools/qs.py`, the register `qam/recipes/data/register_v5_7_0.json` (frozen hash renewed) and `AGENTS.md`. `package_source_commit` of the register is set after publication.
 
