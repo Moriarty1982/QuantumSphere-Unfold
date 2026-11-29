@@ -1,0 +1,57 @@
+H277 (k494)  Grund fuer u^2 = 0: Einbahn-Zerlegung
+Zwei-Wand-Produkt (+1, -1): j^2 = +1, i^2 = -1, k = j i, k^2 = +1; e+ = (1+j)/2, e- = (1-j)/2
+n+ = [ 0.   0.   0.5 -0.5], n- = [0.  0.  0.5 0.5]  (Komponenten 1, j, i, k)
+  n+ e+ - n+ = 0.0e+00, e- n+ - n+ = 0.0e+00, n+ e- = 0.0e+00, n+^2 = 0.0e+00, n-^2 = 0.0e+00
+  n+ n- + n- n+ = [-1.  0.  0.  0.],  n- n+ = [-0.5 -0.5  0.   0. ] (= -e+),  n+ n- = [-0.5  0.5  0.   0. ] (= -e-)
+
+Teil A: Satz
+  u = A n+ + B n-: u^2 = -A B, max. Rest = 4.4e-16
+  Fluss von R: beta(s) = A tan(sqrt(AB) s)/sqrt(AB) bzw. tanh fuer AB < 0, max. Rest (300 Proben) = 3.3e-16
+  B = 0: beta = A s exakt, max. Rest (100 Proben) = 8.9e-16
+  Sonderfaelle: B = A: u = A i (Dualitaetsdrehung), B = -A: u = A k (Schub): True, True
+  e- u e+ = A n+ und e+ u e- = B n-, max. Rest = 1.1e-16  (u^2 = 0 <=> u = e- u e+ oder u = e+ u e-)
+
+Teil B: Kandidaten fuer den Grund
+  G1 Stabilitaet (Wachstum der euklidischen Norm von psi(s), Start R, s = 0 .. 20, A = 1):
+     B = +1.0 (u^2 = -1.0): |psi|/|psi0| bei s = 5, 10, 20: 1, 1, 1  -> beschraenkt
+     B = +0.1 (u^2 = -0.1): |psi|/|psi0| bei s = 5, 10, 20: 3.162, 1.002, 1.008  -> beschraenkt
+     B = +0.0 (u^2 = -0.0): |psi|/|psi0| bei s = 5, 10, 20: 5.099, 10.05, 20.02  -> linear
+     B = -0.1 (u^2 = +0.1): |psi|/|psi0| bei s = 5, 10, 20: 7.784, 39.12, 925.5  -> exponentiell
+     B = -1.0 (u^2 = +1.0): |psi|/|psi0| bei s = 5, 10, 20: 104.9, 1.558e+04, 3.431e+08  -> exponentiell
+     Beschraenkt nur fuer A B > 0 (u^2 < 0). u^2 = 0 ist der Rand, dort waechst der Fluss linear. Ergebnis: Ungleichung, kein B = 0.
+  G2 (a) Konjugation mit j (Ports fest): n+ -> -1 n+ +0 n-,  n- -> +0 n+ -1 n-;  e+ <-> e-: False
+  G2 (b) Konjugation mit k (Ports getauscht): n+ -> +0 n+ -1 n-,  n- -> -1 n+ +0 n-;  e+ <-> e-: True
+  G2 (b') Konjugation mit i (Ports getauscht): n+ -> +0 n+ +1 n-,  n- -> +1 n+ +0 n-;  e+ <-> e-: True
+     (a) laesst jedes (A, B) bis aufs Gesamtvorzeichen fest: keine Bedingung. (b), (b') vertauschen Hin- und Rueckweg:
+     invariant bis aufs Vorzeichen nur |A| = |B|, also u^2 = -+A^2 (reine Drehung oder reiner Schub). B = 0 ist nicht invariant.
+  G3 Intensitaetserhaltung: L_u + L_u^T fuer u = A n+ + B n- (A = 1):
+     B = +1: max|L + L^T| = 0.00
+     B = +0: max|L + L^T| = 1.00
+     B = -1: max|L + L^T| = 2.00
+     Antisymmetrisch (Norm erhalten) nur fuer B = A, die reine Dualitaetsdrehung.
+  G4 Selbstdualer Punkt 2 eps = eta_b: sinh^2 = 1, eta_b = arsinh 1 = 0.881373587, beta = exp(-eta_b) = 0.4142135624 (= sqrt2 - 1), im Korridor: nein
+  G5 (i) Erzeuger X C mit X = i, C = e+: max|(X C)^2| = 0.0e+00; X e+ = [ 0.   0.   0.5 -0.5] = +1 n+ +0 n-
+  G5 (i) Erzeuger X C mit X = k, C = e+: max|(X C)^2| = 0.0e+00; X e+ = [ 0.   0.  -0.5  0.5] = -1 n+ +0 n-
+     Jede J-ungerade Einheit, hinter den Kompensator geschaltet, ist eine reine Einbahn (nilpotent). Das ist B = 0, aber als Annahme ueber die Regel (psi' = w X C psi).
+  G5 (ii) HC als Dephasierung nach jedem Drehschritt delta (Tiefe s = n delta = (1/2)ln3):
+     delta = 0.1: n = 5, Hoehe b_C = cos(2 delta)^n = 0.904228, beta = sqrt((1-b_C)/(1+b_C)) = 0.224264
+     delta = 0.01: n = 55, Hoehe b_C = cos(2 delta)^n = 0.989060, beta = sqrt((1-b_C)/(1+b_C)) = 0.074164
+     delta = 0.001: n = 549, Hoehe b_C = cos(2 delta)^n = 0.998903, beta = sqrt((1-b_C)/(1+b_C)) = 0.023431
+     Mit feinerem Schritt friert der Zustand bei R ein (Zeno); kein linearer Fluss. Die Messlesart gibt B = 0 nicht.
+
+Teil C: Lecks des Divisionsturms (Sedenionen, vier Waende, alle -1)
+  (e1 + e10)(e4 - e15) = max 0.0e+00  (Nullteiler)
+  L_u: max|L + L^T| = 0.0e+00 (antisymmetrisch), Rang = 12, Kern-Dimension = 4
+  Eigenwerte: rein imaginaer, Betraege [np.float64(0.0), np.float64(1.4142135624), np.float64(2.0)], max|Re| = 3.2e-25
+  Rang(L^2) = 12 = Rang(L): keine Jordan-Kette, kein linearer Fluss. Ein Leck des Divisionsturms friert Richtungen ein (Kern), es schiebt nichts einseitig.
+
+Teil D: drei Waende mit aeusserer Spiegelwand; J = e4, C = e+ = (1 + e4)/2; N = L_X L_e+ fuer jede J-ungerade Einheit X
+  Muster (+1, +1, +1): J-ungerade Einheiten e[1, 2, 3, 5, 6, 7]; max|N^2| = 0.0e+00; exp(N s) - (1 + N s): 1.1e-16
+  Muster (+1, -1, +1): J-ungerade Einheiten e[1, 2, 3, 5, 6, 7]; max|N^2| = 0.0e+00; exp(N s) - (1 + N s): 1.1e-16
+  Muster (-1, +1, +1): J-ungerade Einheiten e[1, 2, 3, 5, 6, 7]; max|N^2| = 0.0e+00; exp(N s) - (1 + N s): 5.6e-17
+  Muster (-1, -1, +1): J-ungerade Einheiten e[1, 2, 3, 5, 6, 7]; max|N^2| = 0.0e+00; exp(N s) - (1 + N s): 5.6e-17
+
+Teil E: Zahlen
+  Tiefe A s = (1/2)ln3: beta im 2-sigma-Korridor fuer Rueckweg B/A in [-0.0042039; 0.0086402]; Zaehlpostulat: B/A = 0.0018005
+  B/A = +1 (Dualitaetsdrehung): beta = 0.6121509445;  B/A = -1 (Schub): beta = 0.5;  B/A = 0: 0.5493061443
+  Bestand, Frame M von R aus: Schub eps = 0.6175295849, Dualitaetsdrehung alpha = 0.5023867747, Einbahn-Tiefe = beta_sym = 0.549405641
