@@ -3,14 +3,14 @@
   "version": "v5.7.0",
   "doi": "10.5281/zenodo.24648448",
   "concept_doi": "10.5281/zenodo.19210728",
-  "round": "v4.10.0-r80",
+  "round": "v4.10.0-r80 with addendum v4.10.0-r81",
   "published": "2026-11-29",
   "package_source_commit": "to be set at release (tag v5.7.0)",
   "companion_records": {
     "physics_article_1.3.0": "10.5281/zenodo.24648450",
     "german_preprint_0.6.0": "10.5281/zenodo.24648449"
   },
-  "source": "sources/research/parts/v4100-post-release-layers.tex, section v4.10.0-r80 (r80.2-r80.5); values copied from r80.3 and the output files cited there (k417, k463, k478, k480, k485)",
+  "source": "sources/research/parts/v4100-post-release-layers.tex, section v4.10.0-r80 (r80.2-r80.5); values copied from r80.3 and the output files cited there (k417, k463, k478, k480, k485); addendum v4.10.0-r81 (r81.2, r81.8): setting S-A-hat for the sign bit (H272, author decision 29 Nov 2026); m_W row unchanged, rapidity reading 1/2 ln 3 recorded only as an alternative reading (H271, H275, H276)",
   "rule": "r80.1 (= r75.1): corrections only in a new version with a stated reason (model progress or error), never a readjustment after a new measurement; the version fixed before the measurement counts as the test",
   "predecessor": {
     "version": "v5.6.0",
@@ -33,7 +33,7 @@
     {"input": "dictionary copy k <-> edge opposite site k", "class": "set", "kind": "setting", "source": "H263; the relative signs follow from the product rule (H264); it selects the position Z01, a=-30deg-x/2"},
     {"input": "copy = generation", "class": "set", "kind": "setting", "source": "H264; in H265 it follows from the placement of N-hat (H173) together with the node-copy rule (H255), both set"},
     {"input": "share 2/3: masses see the overlap o_k, currents the share c_k=(2/3)o_k", "class": "set", "kind": "setting", "source": "H261; replaces the strength rules (iii) (post hoc, k466c) and (iv) (H252); the asymmetry mass/current is not derived"},
-    {"input": "sign bit: orientation of the copy currents relative to the Brannen phase of the Im sector, s*sign(delta_e)=+1", "class": "post_hoc", "kind": "open; chosen by today's data", "source": "H268, H269; the other orientation misses theta_13 by about 22 sigma; not derived"},
+    {"input": "sign bit: orientation of the copy currents relative to the Brannen phase of the Im sector; setting S-A-hat: A-hat = sign<kappa,(F0 F1)F2> = +1 (copy product along the kernel)", "class": "set", "kind": "setting (S-A-hat), read off after the fact", "source": "H272 (r81.1, r81.2): the bit is one invariant, the sign of the ordered copy product against the kernel; spectrum blind, no mirror of the field equation reverses it; author decision 29 Nov 2026; value read off today's data (other branch misses theta_13 by about 22 sigma); measurable form |U_e1|^2 = 0.68078 (0.64902 for A-hat=-1), no separate test; contradicts the H242 orientation (open); placeholder until the field equation fixes the sign"},
     {"input": "sign of sin delta_CP in the full mixing model", "class": "open", "kind": "not fixed by the model", "source": "H265, H268 (carried by N-hat sign and conjugation at equal angles); setting S1 of H125 stays the only sign statement"},
     {"input": "placeholders CT-001, CT-002 (H102), CT-004 (H15, H46, H96); setting S1 (H125); setting V1 (H105)", "class": "set", "kind": "settings / placeholders", "source": "unchanged"}
   ],
@@ -81,10 +81,10 @@
     "full-model": {
       "frame": "M",
       "derived": ["tight frame of the copies, u=(2/3) sum o_k w_k", "equal factor in offset and force readings", "kappa=2 sqrt(2/3) x + O(x^3) (H261)", "only uniform signs circulation-free, hence Z01 (H263)", "relative signs from the product rule (H264)"],
-      "set": ["one-field form", "plane G_anti (H246)", "dictionary copy <-> opposite edge (H263)", "copy = generation (H264, H265)", "share 2/3 (H261)", "N-hat placement s_b=+1 (H173)", "node-copy rule (H255)", "delta_e > 0 (H245)"],
+      "set": ["one-field form", "plane G_anti (H246)", "dictionary copy <-> opposite edge (H263)", "copy = generation (H264, H265)", "share 2/3 (H261)", "N-hat placement s_b=+1 (H173)", "node-copy rule (H255)", "delta_e > 0 (H245)", "setting S-A-hat, A-hat=+1 (H272, r81.2)"],
       "measured": ["phi", "pole masses", "Delta m^2_21", "Delta m^2_31"],
       "measured_keys": ["phi", "pole_masses", "dm2_21", "dm2_31"],
-      "post_hoc": ["not blind: Z01 is the window position known since H254", "factor 2/3 known since H254", "V1 not blind (V2-V4 blind, all in the window)", "sign bit chosen by today's theta_13", "sign of delta open", "counts only against future data"]
+      "post_hoc": ["not blind: Z01 is the window position known since H254", "factor 2/3 known since H254", "V1 not blind (V2-V4 blind, all in the window)", "S-A-hat chosen by today's theta_13 (measurable form |U_e1|^2=0.68078, no separate test)", "sign of delta open", "counts only against future data"]
     },
     "H207": {
       "frame": "M",
@@ -631,6 +631,7 @@
     {"row": "sin^2 theta_13, full model", "in_v5_6_0": null, "in_v5_7_0": "0.02180, a prediction (Full-s13)", "reason": "model progress", "source": "H261 replaces rule (iv), under which theta_13 was an input of the strand", "correction": "C-r78-full-model"},
     {"row": "sin^2 theta_23, full model", "in_v5_6_0": null, "in_v5_7_0": "0.49449 (Full-s23)", "reason": "model progress", "source": "H261, H263", "correction": "C-r78-full-model"},
     {"row": "delta_CP, full model", "in_v5_6_0": null, "in_v5_7_0": "|delta|=101.5 deg, sign open (Full-delta)", "reason": "model progress", "source": "H261, H263; sign not fixed (H265, H268)", "correction": "C-r78-full-model"},
-    {"row": "r75.2: new inputs", "in_v5_6_0": null, "in_v5_7_0": "G_anti, dictionary, copy = generation, share 2/3, sign bit (open)", "reason": "model progress", "source": "they enter only the full-model rows", "correction": "C-r78-full-model"}
+    {"row": "r75.2: new inputs", "in_v5_6_0": null, "in_v5_7_0": "G_anti, dictionary, copy = generation, share 2/3, sign bit (open)", "reason": "model progress", "source": "they enter only the full-model rows", "correction": "C-r78-full-model"},
+    {"row": "r80.2: sign bit of the copy currents", "in_v5_6_0": null, "in_v5_7_0": "setting S-A-hat (A-hat=+1), set and read off after the fact (r81.2, r81.8); r80 listed it as open, chosen by today's data", "reason": "model progress", "source": "H272 (k489, k489c); author decision 29 Nov 2026; addendum r81.8 before the publication of v5.7.0; no value moves", "correction": "C-r81-sign-bit"}
   ]
 }

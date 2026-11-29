@@ -11992,3 +11992,252 @@ R_{\rm glob}^{(v4100\text{-}r80,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+% ============================================================================
+\section*{v4.10.0-r81 Source-Only: The Sign Bit as a Named Setting, the Uniqueness of \texorpdfstring{\(J\)}{J}, Drifting Sectors and the Rapidity Reading of \texorpdfstring{\(\beta_{\rm sym}\)}{beta\_sym} (H271--H276); Addendum to the Register of v5.7.0}
+\addcontentsline{toc}{section}{v4.10.0-r81 Source-Only: The Sign Bit as a Named Setting, the Uniqueness of \(J\), Drifting Sectors and the Rapidity Reading of \(\beta_{\rm sym}\) (H271--H276); Addendum to the Register of v5.7.0}
+\label{sec:v4100-r81-addendum}
+% ============================================================================
+
+\paragraph{Purpose.}
+After the register r80 had been written and the three records of version v5.7.0 had been reserved (29 November 2026), six further tests were run on the same day
+before publication: H271 (error corridor of \(\beta_{\rm sym}\) and the Lorentz images of \(\tfrac12\)), H272 (sign bit of the \(\theta_{12}\) perturbation), H273 (drifting
+lepton sectors), H274 (uniqueness of the involution \(J\) of OP2 and the Schur complement), H275 (rapidity from the wall between inner and outer field) and H276
+(whether the setting of H275 follows from the field rule \(\psi'=u\,w\,\psi\) at the walls of the tower).  The author decided on 29 November 2026 to carry the sign bit as a named setting (setting S\(\hat A\), r81.2) and to let the results enter the
+articles of the same version.  This layer records the six results in short form with their status and completes the register of v5.7.0 (r81.8).  Every advance
+note was committed before its computation; the computations, outputs and Wolfram cross-checks are in the folders cited in r81.11.  r80 is not rewritten: the rows
+that r81.8 changes are listed there with their reason, and the register of v5.7.0 consists of r80 together with r81.8.  Names follow r69: rest frame R
+(formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe); Re sector (neutral leptons,
+\(c=0\)) and Im sector (charged leptons, \(c=1\)), under H99.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r81 layer is source-only.  It does not build a PDF and does not authorize a public release.  The v5.6.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24632437}{10.5281/zenodo.24632437} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The addendum r81.8 belongs to the register of version v5.7.0
+(reserved Version DOI \href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448}); v5.7.0 was not published when it was written, so no
+published register is corrected.
+
+\subsection*{v4.10.0-r81 the sign bit (H272)}
+\label{subsec:v4100-r81-sign-bit}
+
+\paragraph{Theoremlet v4.10.0-r81.1 (H272, k489, k489c; exact in Python and Wolfram: the sign bit is a handedness that neither \(G\) nor \(\sqrt m\ge0\) fixes).}
+(a) \emph{Spectrum blind.}  The characteristic polynomial of \(C(\rho,\delta)+s\,P\) is exactly even in \(s\) for every perturbation \(P\) built from edge currents without
+circulation; the charged-lepton masses are the same for \(s=\pm1\).  No condition that sees only the spectrum, \(\sqrt m\ge0\) included, can fix \(s\).
+(b) \emph{Spin-one form.}  In the basis \(D=\operatorname{diag}(1,-1,1)\) one has \(C=1+(\rho/\sqrt2)[\cos\delta\,(S+S^{\mathsf T})+\sin\delta\,(1,1,1)\cdot L]\) and
+\(P=s\,(2\sqrt2/3)\,\Delta o\cdot L\) with the spin-one matrices \(L_k\): the electron is the axis \((1,1,1)/\sqrt3\), and the perturbation is a transverse field that tilts it.
+(c) \emph{Measurable form.}  \(s\) alone fixes \(|U_{e1}|^2\): \(0.68078\) for \(s=+1\) (data side: \(\sin^2\theta_{12}=0.30405\), \(\sin^2\theta_{13}=0.02180\)) and \(0.64902\) for
+\(s=-1\) (\(\theta_{13}\) at \(-22.1\sigma\)); the TM1 value is \(\tfrac23\).  In words: the electron axis tilts towards the fixed neutrino column \(v_0\) (data) or away from it.
+(d) \emph{No mirror.}  No single reflection of a direction pair is a symmetry of the field equation of the copies for all \(\theta\) (solution space of dimension \(0\)); of the
+\(128\) sign patterns exactly \(16\) are symmetries (the eight sign automorphisms of the octonions and the same times the total reflection \(\Theta=L(e_8)\)).
+(e) \emph{One invariant.}  For copies \(X_k=u(2\pi k/3+\psi,n_k)\) with \(n_0n_1=\tau n_2\),
+\[
+(X_0X_1)X_2=-\tau\,\kappa(\psi),\qquad \kappa(\psi)=\cos3\psi+\sin3\psi\,e_8=\exp(\theta G)\cdot1,\quad \psi=-\theta/2 ,
+\]
+exactly and for every rotation angle; the right bracketing gives the conjugate kernel phase.  For the field parts \(F_k=\tfrac23o_kX_k\) ordered by growing overlap the
+sign \(\hat A=\operatorname{sign}\langle\kappa,(F_0F_1)F_2\rangle\) does not depend on the signs of the individual \(n_k\), is invariant under all \(16\) symmetries of (d), and equals
+the dictionary sign \(\sigma\) of H269 in all eight cases checked.  Hence \(\hat A=+1\Rightarrow\sigma=+1\Rightarrow s=+1\); the H242 orientation \(n_2=n_0n_1\) has \(\hat A=-1\).
+\emph{Verdict} by the advance note: partly holds (part B1 blind, no mirror; part B2 does not hold by its criterion; the invariant of (e) is a follow-up, not blind).
+
+\paragraph{Definition v4.10.0-r81.2 (setting S\(\hat A\); decision of the author, 29 November 2026).}
+For the three copy parts \(F_k=\tfrac23o_kX_k\), ordered by growing overlap, the ordered product \((F_0F_1)F_2\) has a positive part along the kernel direction
+\(\kappa(\psi)=\exp(\theta G)\cdot1\):
+\[
+\hat A=\operatorname{sign}\langle\kappa,(F_0F_1)F_2\rangle=+1 .
+\]
+Equivalently \(\sigma=+1\) in H269, perturbation sign \(s=+1\) in the convention of k485/k489.  In words: the product of the copies points the same way as the kernel.
+\emph{Status.}  Set, not derived.  The value was read off the data after the fact (\(\theta_{12}\) \(+0.07\sigma\), \(\theta_{13}\) \(-1.22\sigma\), \(\theta_{23}\) \(+1.44\sigma\); the other
+branch misses \(\theta_{13}\) by \(22\sigma\)) and does not count as a passed prediction.  It contradicts the H242 orientation (\(\hat A=-1\)); that tension stays open.  The rule of the
+author that open signs should follow from the final field equation still applies: S\(\hat A\) is a placeholder until a coupling of the copies to the kernel fixes the sign.
+\(|U_{e1}|^2=0.68078>\tfrac23\) is its measurable form, but no new test, since it follows from \(\theta_{12}\) and \(\theta_{13}\) and the data already lie there.  OP4 stays open.
+
+\subsection*{v4.10.0-r81 the involution of OP2 (H274)}
+\label{subsec:v4100-r81-involution}
+
+\paragraph{Theoremlet v4.10.0-r81.3 (H274, k491; exact, two tools; exploration, not blind: \(J\) is the only involution built from \(G\) alone; the compression is the limit of the Schur complement).}
+(a) \(J=-G^2-\tfrac54\); the algebra \(\mathbb R[G]\cong\mathbb C\oplus\mathbb C\) (kernel and directions, each with \(L(e_8)\) as \(i\)) is four-dimensional, and its only
+involutions are \(\pm1\) and \(\pm J\).  (b) The commutant of \(G\) has dimension \(100\) and contains a continuum of involutions, but its centre is exactly \(\mathbb R[G]\):
+\(J\) is the only non-trivial central involution.  (c) The \(16\) mirrors of r81.1(d) alone do not single out \(J\): their commutant (dimension \(16\)) contains \(256\)
+involutions; the smallest non-trivial odd share at \(L_0\), \(\tfrac{7}{32}\), is shared by \(16\) of them, \(J\) among them.  (d) With the \(14\) derivations of the octonions
+(\(\mathfrak g_2\), continued diagonally to \(\mathbb S\)) the commutant of \(G\) and \(\mathfrak g_2\) is \(\mathbb R[G]\), with involutions exactly \(\pm1,\pm J\).
+(e) \(\det_{14}(\lambda-D_{\rm eff}(\lambda))\,(\lambda^2-k_8^2)=(\lambda^2-|k|^2)^8\) for the Schur complement \(D_{\rm eff}\) (symbolic in \(\lambda\)): the full equation has only
+\(\pm|k|\), each eightfold; the two modes \(\pm k_8\) of the compression of r79.3 are not solutions of the full equation.  The compression is the limit \(\lambda\to\infty\).
+(f) Every definition checked (compression, Schur complement, the compressions to all \(256\) involutions of (c)) is covariant under the rotation of the copies and has
+holonomy \(-1\), hence offset \(\tfrac12\).
+\emph{Reading for OP2.}  Setting (S1) of r79 can be weakened to either of two equivalent demands: the involution is built from the dynamics \(G\) alone (central in the
+commutant of \(G\)), or it commutes with \(G\) and treats the seven directions alike (\(\mathfrak g_2\)-invariant); both admit only \(\pm J\).  That OP2 asks for an involution of
+this kind is not derived.  For a self-adjoint operator the compression stays the fitting definition, with the remark that its \(\pm k_8\) modes are not physical.  This answers
+Remark r79.6(a) and (b).  (D3) is narrower now: the gap \(\beta_{\rm sym}-\tfrac12\) cannot come from the choice of \(J\) or of the definition of \(D_-\); it is the residue of OP1.
+\emph{Verdict:} partly holds.  OP2 stays open.
+
+\subsection*{v4.10.0-r81 drifting sectors (H273)}
+\label{subsec:v4100-r81-drift}
+
+\paragraph{Theoremlet v4.10.0-r81.4 (H273, k490; Python and Wolfram; leading order \(q\to0^-\)): left free, the sector angles run apart and the spectra become equal.}
+Reading (set): the Im and Re sectors get separate rotation angles \(\varphi_{\rm Im}\), \(\varphi_{\rm Re}\) instead of the common \(\varphi\) of H168; the vacuum energy of H225 drives
+them.  To leading order \(e_{\rm Im}(\varphi)=-1+q|\cos(\pi/4-3\varphi)|\), \(e_{\rm Re}(\varphi)=-1+q|\sin3\varphi|\).
+(a) At today's point the forces are \(F_{\rm Im}=1.855|q|\), \(F_{\rm Re}=2.975|q|\), difference \(F_\Delta=-0.560|q|\): the gap \(\varphi_{\rm Re}-\varphi_{\rm Im}\) grows first.
+(b) The separate minima lie at \(\varphi_{\rm Im}^*=\pi/12\) and \(\varphi_{\rm Re}^*=\pi/6\) (mod \(\pi/3\)), with mean exactly the common minimum \(\pi/8\) (exchange, H225); at both ends
+\(\delta=0\) and the two light masses coincide.  The ends are stable; \(\pi/8\) is an equilibrium only for bound angles.
+(c) \emph{Bounds (orders of magnitude, set).}  Through \(m_e\) atomic clocks allow \(|\dot\varphi_{\rm Im}|<1.9\cdot10^{-18}\) per year; the Re sector is \(10^7\) times freer
+(\(<2.4\cdot10^{-11}\) per year from cosmology at fixed \(\Delta m^2_{31}\), only the laboratory bound \(<5.8\cdot10^{-4}\) per year at fixed scale, where \(\sum m_\nu\) is exactly constant
+because the Brannen sum is fixed at \(K=\tfrac23\)).
+\emph{Reading.}  The binding ``common offset'' of the two lepton sectors is a setting, not an equilibrium.  If the sectors drift today, then through the neutrino angle; at fixed
+scale a drift of \(R\) would be visible to JUNO within ten years.  What holds the sectors together is a new open question.  \emph{Verdict:} holds (part A, leading order; end points not
+blind).  Not part of the register: the drift rates are bounds under set readings, not predictions.
+
+\subsection*{v4.10.0-r81 the rapidity reading of \texorpdfstring{\(\beta_{\rm sym}\)}{beta\_sym} (H271, H275, H276)}
+\label{subsec:v4100-r81-rapidity}
+
+\paragraph{Theoremlet v4.10.0-r81.5 (H271, k488; Python \(30\) digits, Wolfram: the error corridor of \(\beta_{\rm sym}\) and the Lorentz images of \(\tfrac12\)).}
+(a) From \(m_W=m_Z\gamma_L/\sqrt{1+\gamma_L^2}\), \(\gamma_L=(1+\beta^2)/(1-\beta^2)\) and PDG 2026 (\(80.3625\pm0.0077\) GeV) the corridor is
+\(\beta\in[0.549252,0.549606]\) at \(1\sigma\) and \([0.549074,0.549784]\) at \(2\sigma\), relative \(\pm0.06\%\) around \(\beta_{\rm sym}=0.5494056\).
+(b) \(\operatorname{artanh}\tfrac12=\tfrac12\ln3=0.5493061\) lies in the \(1\sigma\) window (\(m_W=80.3572\) GeV, \(-0.68\sigma\)); no other Lorentz, frame or offset image of \(\tfrac12\)
+(\(\tanh\tfrac12\), \(\tfrac12\oplus\tfrac12\), half boost, \(1/\gamma(\tfrac12)\), \(1/\sqrt3\), \(\arctan\tfrac12\), \(\tanh(\operatorname{artanh}\tfrac12\pm\varphi)\), nested boosts to depth three)
+lies in the \(2\sigma\) window.  The fixed point \(\beta=2^{1-\gamma(\beta)}\) lies \(9.3\cdot10^{-6}\) from \(\tfrac12\ln3\) (no identity).
+(c) Chance level: \(p=3.5\%\) in the smallest grammar containing the candidate, \(8\)--\(23\%\) in the next larger ones.
+(d) Counting postulate and \(\tfrac12\ln3\) are overdetermined: they differ by \(9.95\cdot10^{-5}\); the counting sum at \(\gamma(\tfrac12\ln3)\) is \(4.7\cdot10^{-4}\), not \(0\).
+\emph{Verdict:} partly holds (corridor and chance level met; the reading ``the rapidity of \(c/2\) is measured by us as a velocity'' is new and set).  Not blind.
+
+\paragraph{Theoremlet v4.10.0-r81.6 (H275, k492; exact in two tools: the wall makes the rapidity additive, but not our measured quantity).}
+(a) The BPS equation of the kink of k449, \(\phi'=(1-\phi^2)/w\), is the boost equation \(d\beta/d\eta=1-\beta^2\): depth in the wall is rapidity, field value is velocity, and a
+shift along the wall is Einstein addition.  (b) A lossless step \(k_1\to k_2\) is exactly a boost in \(SU(1,1)\) with \(\eta=\tfrac12\ln(k_1/k_2)\), \(r=\tanh\eta\); two steps add their
+rapidities if the phases join (with random intermediate phases \(\operatorname{artanh}|r|\) stays below the sum).  (c) The Casimir energy of a gap depends only on the product
+\(r_1r_2\), \(E/E_{\rm ideal}=\mathrm{Li}_4(r_1r_2)/\zeta(4)\), not on the sum of rapidities.  (d) In the stock, \(1/\gamma_L=\tanh(-\ln\beta)\), and with
+\(\varepsilon=\operatorname{artanh}\beta\) one has \(\sinh2\varepsilon\,\sinh\eta_b=1\).  (e) A wall \(3:1\) gives reflection \(\tfrac12\) (sharp) and amplitude \(1/\sqrt3\) (smooth) with the
+same \(\eta=\tfrac12\ln3\): the smooth case of k395/k396 is exactly such a wall, and H271 reads \(\eta\) itself where the stock reads \(e^{-\eta}\).  Of eleven candidate numbers fixed in
+advance only \(\tfrac12\ln3\) lies in the corridor besides the counting postulate.
+\emph{Verdict:} partly holds.  That we read the additive quantity itself as \(\beta_{\rm sym}\) needs a new setting: ``the field value of the inner stage is the position in the
+wall of the outer stage, in wall widths, with first-order joining at the centre''.  The counting postulate is not reached by the mechanism.
+
+\paragraph{Theoremlet v4.10.0-r81.7 (H276, k493; exact in Python and Wolfram: the field rule knows a flow in which the ratio equals the depth; that it holds for us stays set).}
+With the field rule \(\psi'=u\,w\,\psi\) (k253), left multiplication and \(\psi_0=1\), on the wall products of k452 with a sign \(g=\pm1\) per wall, up to three walls:
+(a) At a mirror wall (\(j^2=+1\)) \(\psi=\cosh s+j\sinh s\): the ratio of the \(j\) part to the \(1\) part is \(\tanh s\), and the parts on \(e_\mp=\tfrac12(1\mp j)\) stand in the
+ratio \(e^{-2s}\); at a twist (\(i^2=-1\)) the ratio is \(\tan s\).  The change of basis \((1,j)\leftrightarrow(e_+,e_-)\) is exactly the rule \(x=(1-b)/(1+b)\) of k395, which had
+been set; under the reading ``compensator unit \(\sigma_x\) (r70) \(=\) mirror unit \(j\) of the wall'' the frames P (\(\eta=0\)), M (\(\eta_b=-\ln\beta_{\rm sym}=0.598918\),
+\(b=\tanh\eta_b=1/\gamma_L\)), R (\(\eta\to\infty\)) and T (\(-\eta_b\)) lie on one flow, with \(\gamma_L=\coth\eta_b\).
+(b) \emph{Null unit.}  Units with \(u^2=0\) exist exactly for at least two walls with at least one mirror (blind classification: signature \((2,1)\) for two walls,
+\((4,3)\) for the seven three-wall patterns with a mirror, null cones of dimension \(2\) and \(6\); the pure division tower \(\mathbb H\), \(\mathbb O\) has none; \(L_u^2=u^2\) throughout).
+Then \(\exp(us)=1+us\) exactly and the ratio of the components equals the depth \(s\).  Two mirror walls already contain a twist: \(e_1^2=e_2^2=+1\), \((e_1e_2)^2=-1\).
+(c) \emph{Family.}  For \(u=c_mj+c_ti\), \(q^2=c_m^2-c_t^2\), the ratio is \(\rho(p)=\tanh(qp)/q\), with slope \(1\) at \(p=0\) for every \(q\).  At \(p=\tfrac12\ln3\) the ratio lies in
+the \(2\sigma\) corridor of r81.5(a) for \(q^2\in[-0.00864,+0.00420]\); the counting postulate corresponds to \(q^2=-0.00180\).  The same depth reads \(\tfrac12\) (mirror, outside),
+\(0.549306\) (null, inside) and \(0.612151\) (twist, outside).
+\emph{Verdict:} partly holds.  The setting of H275 is the case \(u^2=0\) of the field rule (mirror and twist equally strong).  What stays set, in its sharpest form: at the wall
+through which M is reached \(u^2=0\), and the mirror reading of the same depth is \(\tfrac12\); equivalently \(\tanh\beta_{\rm sym}=\tfrac12\).  No quantity of the stock is
+independently defined as \(\tfrac12\) at M, and the data ask for \(|q^2|\lesssim0.5\%\), a fine tuning as long as no reason for \(u^2=0\) is known.  The counting postulate is not
+delivered by the rule.
+
+\subsection*{v4.10.0-r81 addendum to the register of v5.7.0}
+\label{subsec:v4100-r81-register-addendum}
+
+\paragraph{Register v4.10.0-r81.8 (rows of r80 changed or added before the publication of v5.7.0).}
+Under r80.1(c) each change needs a reason.  The changes below are made before v5.7.0 is published; they complete its register and correct nothing that was published.
+No measurement published after 28 November 2026 enters, and no value moves.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+row & in r80 & in r81 (register of v5.7.0) & reason\\
+\midrule
+r80.2: sign bit of the copy currents & open; chosen by today's data & setting S\(\hat A\) (\(\hat A=+1\), r81.2): set, read off after the fact & model progress: H272 identifies the bit as one invariant, the sign of the copy product against the kernel; author decision, 29 Nov 2026\\
+r80.4: full model, ``set'' & \dots; \(\delta_e>0\) (H245) & adds S\(\hat A\) & as above; no value moves\\
+r80.4: full model, ``post hoc'' & sign bit chosen by today's \(\theta_{13}\) & S\(\hat A\) chosen by today's \(\theta_{13}\); measurable form \(|U_{e1}|^2=0.68078\) (\(0.64902\) for \(\hat A=-1\)), no separate test & as above\\
+r80.3: \(m_W\) & \(80.3615\pm0.0018\) GeV (counting postulate) & unchanged: \(80.3615\pm0.0018\) GeV (counting postulate); alternative reading recorded, not registered: \(\beta=\tfrac12\ln3\), \(m_W=80.3572\) GeV & no change; H271, H275, H276 partly hold, so by their advance notes the register stays with the counting postulate\\
+all other rows of r80 & as printed & unchanged & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Honest limits.}  S\(\hat A\) is one bit fitted to \(\theta_{12}\); it moves the sign bit from ``open'' to ``set'', not to ``derived''.  The full-model rows keep their values and criteria and
+count only against data published after v5.7.0.  The rapidity reading \(\beta=\tfrac12\ln3\) is not a register row: it rests on the settings \(u^2=0\) at the wall to M and mirror reading \(\tfrac12\) (H276), and \(\tfrac12\ln3\) was found after the fact (H271).  Its value \(m_W=80.3572\) GeV is recorded here so that it is fixed before the next world average; the two readings differ by \(4.3\) MeV.  OP1, OP2 and OP4 stay open.
+
+\subsection*{v4.10.0-r81 derived, set, after the fact}
+\label{subsec:v4100-r81-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+H271 & corridor in \(\beta\); \(\operatorname{artanh}\tfrac12=\tfrac12\ln3\) in it; chance level; overdetermination & reading ``rapidity measured as velocity'' & \(\tfrac12\ln3\) found after the fact (not blind)\\
+H272 & spectrum even in \(s\); spin-one form; \(16\) symmetries, no mirror; \((X_0X_1)X_2=-\tau\kappa\); \(\sigma=\hat A\) & dictionary (H263, H264), \(i:=2G\), \(s=\sigma\) (H269), share \(\tfrac23\), kernel at \(45^\circ\); now S\(\hat A\) & \(\hat A=+1\) read off the data; the B2 reading\\
+H273 & separate minima \(\pi/12\), \(\pi/6\), mean \(\pi/8\); forces and ratio; stability; constancy of \(\sum m_\nu\) at fixed scale & separate angles; model H225; \(q\to0^-\); bounds as orders of magnitude & end points not blind; leading-order evaluation\\
+H274 & \(J=-G^2-\tfrac54\); involutions of \(\mathbb R[G]\); commutant dimensions \(100\), \(16\), \(4\); Schur identity; offset \(\tfrac12\) for all definitions & the involution is built from \(G\) (or \(\mathfrak g_2\)-invariant); compression as definition & exploration, all expectations fixed beforehand\\
+H275 & wall flow \(=\) boost flow; step \(=\) boost; additivity at joined phases; Casimir depends on the product; identities of the stock & \(\phi^4\) wall per stage, joined phases; new: inner field value \(=\) position in the outer wall & \(\tfrac12\ln3\) known from H271; wall \(3:1\) noticed with the target known\\
+H276 & tanh, tan and \(e^{-2s}\) at mirror and twist walls; \(x=(1-b)/(1+b)\) as change of basis; null units exactly for \(\ge2\) walls with \(\ge1\) mirror; ratio \(=\) depth for \(u^2=0\); \((e_1e_2)^2=-1\) & compensator unit \(=\) mirror unit; \(u^2=0\) at the wall to M; mirror reading \(\tfrac12\) & \(\tfrac12\ln3\) known from H271; classification and window numbers blind\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r81 frames}
+\label{subsec:v4100-r81-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+mixing, \(|U_{e1}|^2\), lepton masses, drift bounds, \(m_W\) & M & compared with data in M, as in the source notes\\
+copy product, \(J\), Schur complement (structure of \(\mathbb S\)) & no frame & enter M only through the mixing model\\
+Lorentz images of \(\tfrac12\) (H271) & R \(\to\) M (rapidity \(\leftrightarrow\) velocity, the map of the mask H45); T by \(z\mapsto iz\) & declared in H271; time reversal \(z\mapsto\bar z\) fixes real values and is not used\\
+P & not used & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r81 register entries}
+\label{subsec:v4100-r81-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r81\\
+\midrule
+setting S\(\hat A\) & set (author, 29 Nov 2026), after the fact; placeholder until the field equation fixes the sign\\
+H272 (spectrum blind, no mirror, copy-product invariant) & derived (exact); verdict partly holds\\
+H274 (\(J\) unique from \(G\); Schur complement) & derived (exact); OP2 open\\
+H273 (drifting sectors) & derived to leading order under set readings; verdict holds; no register row\\
+H271, H275 (rapidity reading \(\tfrac12\ln3\)) & partly holds; alternative reading, not derived\\
+H276 & partly holds; the rapidity reading reduces to \(u^2=0\) and mirror reading \(\tfrac12\), both set\\
+register of v5.7.0 & r80 together with r81.8\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r81 notes}
+\label{subsec:v4100-r81-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{beta\_\allowbreak lorentz\_\allowbreak h271/} (\texttt{k488\_\allowbreak out.txt}, \texttt{k488b\_\allowbreak out.txt}),
+\texttt{bit\_\allowbreak spiegel\_\allowbreak h272/} (\texttt{k489\_\allowbreak out.txt}, \texttt{k489b\_\allowbreak out.txt}, \texttt{k489c\_\allowbreak out.txt}; setting note \texttt{Setzung\_\allowbreak Haendigkeit\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 29.md}),
+\texttt{sektor\_\allowbreak drift\_\allowbreak h273/} (\texttt{k490\_\allowbreak out.txt}, \texttt{k490b\_\allowbreak out.txt}),
+\texttt{j\_\allowbreak eindeutig\_\allowbreak h274/} (\texttt{k491\_\allowbreak out.txt}, \texttt{k491b\_\allowbreak out.txt}),
+\texttt{rapiditaet\_\allowbreak wand\_\allowbreak h275/} (\texttt{k492\_\allowbreak out.txt}, \texttt{k492b\_\allowbreak out.txt}),
+\texttt{null\_\allowbreak fluss\_\allowbreak h276/} (\texttt{k493\_\allowbreak out.txt}, \texttt{k493b\_\allowbreak out.txt}).
+Each folder holds the advance note (committed before the computation), the result note and the scripts.  Tools: Python with Wolfram Language cross-checks in all six
+tests; Qiskit and the HDL/MMA comparison are not applicable (no circuit, no RUN\_TAPE, no finite search procedure).
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r81\_\allowbreak nachtrag\_\allowbreak register/}.
+\par}
+
+\subsection*{v4.10.0-r81 ledger and guard update}
+\label{subsec:v4100-r81-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r81}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r81,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r81}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

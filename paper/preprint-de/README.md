@@ -76,6 +76,12 @@ und `\oneobjectvdoi` („One Object, Three Frames“ 1.3.0) leer bis zur Reservi
 der Preprint zitiert sie nur als Teil von v5.3.0. Kein lokaler Build (kein pdfLaTeX verfügbar); Seitenzahl offen. Jeder Zenodo-Schritt nur mit
 Freigabe des Autors.
 
+Nachtrag 29.11.2026 (Fassung 0.6.0, vor dem Upload): Companion-Runde v4.10.0-r81 (H271–H276) als neuer Abschnitt 5.13 „Nachtrag r81:
+Vorzeichenbit, Involution J, Sektordrift, Rapidität“; der Abschnitt zu den offenen Punkten ist jetzt 5.14. In 5.12 ein Absatz „Nachtrag r81 zum
+Register“: die Zeile Vorzeichenbit ist Setzung SÂ (Â = +1; Modellfortschritt H272, Entscheidung des Autors vom 29.11.2026), m_W bleibt beim
+Zählpostulat, β = ½ ln 3 (80,3572 GeV) nur Alternativlesart, nicht registriert. Neuer Literatureintrag `layerr81`. Build: 74 Seiten, 0 overfull,
+0 undefinierte Verweise.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.

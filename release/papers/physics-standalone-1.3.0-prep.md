@@ -13,6 +13,27 @@ H246–H269 mit der Korrektur zu H208, r79 OP2-Erkundung H270, r80 datiertes Vor
 auf derselben Companion-Version und wird im Artikel und in den Metadaten genannt (Dauerauftrag vom 28.11.2026, gegenseitige Verlinkung).
 Ab v5.7.0 wird die Physik-Ausgabe des Companion-Pakets nicht mehr gebaut; der Artikel nennt sie nicht als Teil von v5.7.0.
 
+## Nachtrag r81 (29.11.2026, nach der Reservierung, vor der Veröffentlichung)
+
+Grundlage jetzt Companion v5.7.0 mit den Runden v4.10.0-r76 bis **r81** (r81: H271–H276 und Register-Nachtrag r81.8, Label
+`sec:v4100-r81-addendum`; maßgeblich ist die Runde). Keine DOI geändert, kein Zenodo-Schritt.
+
+| Datei | Änderung |
+|---|---|
+| `sections/04-particles` | Absatz „The sign bit“: H272 (Spektrum blind, kein Spiegel, Kopienprodukt = Kernphase, Â = Wörterbuchvorzeichen), Bit als **Setzung SÂ** (Â = +1; Entscheidung des Autors 29.11.2026), gesetzt und nachträglich, Spannung zu H242 offen, messbare Form \|U_e1\|² = 0,68078 (0,64902), kein neuer Test; Zusammenfassung angepasst |
+| `sections/05-koide` | neuer Absatz „Drifting sectors (H273)“: Minima π/12, π/6, Mittel π/8; gemeinsamer Versatz Setzung; heute höchstens Re-Sektor driftbar; keine Vorhersage |
+| `sections/06-beta` | neuer Unterabschnitt `sec:beta-rapidity` (H271 Fehlerkorridor, ½ ln 3 im 1σ-Fenster, nicht blind; H275 Wand = Schub, Rapidität additiv; H276 Feldregel tanh/tan, u² = 0 Verhältnis = Tiefe; gesetzt: u² = 0 an der Wand zu M und Spiegel-Lesart ½); Status-Absatz ergänzt |
+| `sections/09-open` | OP1 (Verweis Rapiditätslesart), OP2 (H274: J = −G² − 5/4 einzige Involution aus G, ±k₈ unphysikalisch, Versatz ½), OP4 (Bit als SÂ); Register = r80 mit r81.8; Tabellenzeile θ₁₂ „sign bit set (SÂ)“; m_W-Zeile unverändert (80,3615 GeV, Zählpostulat) mit Alternativlesart 80,3572 GeV „recorded, not registered“; „Changes“ Punkt (iv); Guards/Tests „bis r81“ |
+| `00-abstract`, `01-introduction`, `10-conclusion` | Vorzeichenbit „als benannte Setzung, aus den Daten abgelesen“ statt „offen“; Runden r76–r81; Rapiditätslesart in einem Satz |
+| `A-ledger`, `B-reproduction`, `refs/references` | Ledger-Zeile Vorzeichenbit (H272 etabliert, Bit gesetzt) und zwei neue Zeilen r81; Runden bis r81, H213–H276, k426–k493 |
+
+Probe-Build (Container, `build --paper physics-standalone` ohne `--final`): 50 Seiten (vorher 48; inhaltlich etwa +1,45 Seiten, letzte Seite
+13 Zeilen), 0 overfull, 3 underfull (wie vorher), 0 undefinierte Verweise; die Warnung „Float too large … line 57“ (`tab:ledger`) bestand schon
+vorher. Guard-Linter (`tools/qs.py guards`) auf allen Abschnitten: 0 Kandidaten. `check`: „Result: ok“.
+**Payload unter `release/physics-standalone-v1.3.0/` ist noch der Stand vor r81:** `build --final` verlangt committete Quellen
+(`git status` sauber in `paper/physics-standalone/`) und nimmt das Quellarchiv aus dem letzten Commit. Nach dem Commit:
+`python tools/paper_release.py build --paper physics-standalone --final`, dann `check --paper physics-standalone --final`, Payload committen.
+
 ## Was neu ist (1.2.0 → 1.3.0)
 
 | Datei | Änderung |
