@@ -114,7 +114,7 @@ Schranken, Liste. Wolfram Language (`k502b_gegenprobe.wl`, `k502b_out.txt`): eig
 mit symbolischem Nullrest, Wechsel mit 30 Stellen, Casimir-Summe über PolyLog. Alle gemeinsamen Zahlen stimmen auf die gezeigten Stellen
 überein. Eine Abweichung in der vierten Stelle: Tiefe des Gegenpols für das Zählpostulat 37,02 (Wolfram mit B/A = 0,0018005: 37,019; Python
 mit dem gerundeten 0,0018: 37,024). Warnungen des Wolfram-Laufs stehen in `k502b_out.txt`; keine ändert einen Wert. Qiskit und HDL-Vergleich
-nicht einschlägig. Grenzen: nur die Höhenlinie (eine Koordinate), nur reine Vertreter; die Wahl der Vertreter (Meridian für den Schub, Rand
-für die Drehung) ist die einzige, bei der die jeweilige Abbildung die Vertreterklasse erhält; andere Vertreter sind nicht untersucht.
+nicht einschlägig. Grenzen: nur die Höhenlinie (eine Koordinate), nur reine Vertreter; die Vertreter sind so gewählt, dass die jeweilige Abbildung ihre Klasse erhält (Meridian
+für den Schub, Rand für die Drehung); andere Vertreter sind nicht untersucht.
 
 Vergeben: H285, k502. Nächste frei: H286, k503 (vor Vergabe gegen `main` und offene Zweige prüfen).
