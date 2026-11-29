@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282 und H284 bis H286 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282 und H284 bis H287 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -121,6 +121,17 @@ der Stabilität relaxiert, doch Zähigkeit, Antrieb und Dämpfung stehen nicht i
 is simple shear; it arises without fine tuning if the flow adheres to a wall or relaxes to marginal stability, but viscosity, driving and
 damping are not part of the existing framework (H286).
 
+## Ergänzung H287 (29.11.2026, trägt teilweise)
+Ein Satz, anzuhängen nach der Ergänzung H286.
+
+**Deutsch:** Dass der Erzeuger einen ruhenden Zustand hat, ist bis zur Stufe der Oktonionen dasselbe wie der Null-Fluss und verlangt eine
+Spiegelwand; die Nullteiler der Sedenionen sind dagegen Drehungen mit ruhendem Unterraum, und erst der Durchgang durch zwei Wände, die sich
+auslöschen, ist dort eine Scherung, nämlich das Leck der fehlenden Assoziativität, das der Bestand nicht als Wand vorgibt (H287).
+
+**English:** That the generator has a state at rest is, up to the octonion level, the same as the null flow and requires a mirror wall; the
+zero divisors of the sedenions are instead rotations with a subspace at rest, and only the passage through two walls that annihilate each
+other is a shear there, namely the leak of the missing associativity, which the existing framework does not prescribe as a wall (H287).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -140,6 +151,9 @@ damping are not part of the existing framework (H286).
   Berichtigung zu H284: Die Routen vertauschen im Feldraum, nicht auf der Höhenlinie.
 - H286: hergeleitet Wandalgebra = ebene volumentreue Geschwindigkeitsgradienten, Q = −u², Haftung ⇒ u² = 0, Rayleigh-Rand = u² = 0, stabiler
   Fixpunkt des Relaxationsmodells bei u² = ν²; gesetzt die Lesart als Strömung, Haftung bzw. Zähigkeit, Antrieb und Dämpfung.
+- H287: hergeleitet Kern ⇔ u² = 0 ⇔ L_u² = 0 bis drei Wände in allen Mustern, Sedenion-Nullteiler als Drehung mit ruhendem Unterraum,
+  L_x L_y nilpotent (Exponent 3) für alle 336 Nullteiler-Paare und gleich dem negativen Assoziator; gesetzt ein Durchgang durch zwei Wände
+  als Erzeuger. Die Notiz enthält die Bilanz der Setzungen H284 bis H287.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -148,4 +162,5 @@ damping are not part of the existing framework (H286).
   `../normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md`,
   `../k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md`,
   `../rand_der_stabilitaet_h285/Ergebnis_H285_Rand_der_Stabilitaet_Hoehenlinie.md`,
-  `../stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md`.
+  `../stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md`,
+  `../nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md`.

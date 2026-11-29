@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### OP1: Ist die Haftung eine Nullteiler-Eigenschaft, die der Turm vorgibt? (29.11.2026, Test H287/k504)
+**Trägt teilweise** (Vorab 7343bce; teils blind; Python und Wolfram stimmen überein). Die Erwartung war „widerlegt“; ein blinder Teil ging anders aus.
+- Anlass: H286 las u² = 0 als „die Strömung haftet“, algebraisch „u hat einen Kern“. Nullteiler stehen im Turm (H239, H240). Berichtigung vorweg: Die einfache Fassung war schon in H277 verneint (Kontrolle am Sedenion-Nullteiler e₁ + e₁₀); der Vorschlag in H286 hatte das übersehen.
+- Bis drei Wände, alle Vorzeichenmuster: „L_u hat einen Kern“, u² = 0 und L_u² = 0 sind dasselbe (keine Ausnahme; symbolisch für alle acht Muster bei drei Wänden). Das gibt es nur mit einer Spiegelwand.
+- Sedenionen: Ein Nullteiler ist dort eine Drehung mit ruhendem Unterraum (L_x antisymmetrisch, Kern 4, Drehraten √2 und 2), also Haftung ohne Scherung, wie eine Drehung um eine Achse. Die Gleichwertigkeit endet bei vier Wänden, zusammen mit der Alternativität.
+- Blind, neu: Der Durchgang durch zwei Wände, die sich auslöschen (x·y = 0), ist in 𝕊 immer nilpotent: M = L_x L_y hat Rang 8, M² Rang 2, M³ = 0, für alle 336 Paare von Basis-Nullteilern (exakt). M ist der negative Assoziator, also das Leck aus k452 als Abbildung. Der Fluss ist auf einem Teil linear, auf einem Teil quadratisch in der Tiefe.
+- Was der Bestand vorgibt: nichts davon. Eine Spiegelwand kommt nur aus der stabilen Trennung (k449); die Leck-Energie (H238) wird im Bestand minimiert, nicht verlangt; ein Produkt zweier Multiplikationen als Erzeuger der Feldregel steht nirgends.
+- Nebenbefund: „u ist Nullteiler“ allein gibt in der Zwei-Wand-Algebra nur u² ≥ 0 (Lesart ≤ ½ ln 3); u² = 0 folgt erst mit „u rein imaginär“.
+- Die Notiz enthält die Bilanz der Setzungen H284 bis H287: Die Setzung u² = 0 hat viermal den Namen gewechselt (kleinste Verdrehung, gleiche Gewichte, Haftung, Leck) und ist nicht begründet; das Ziel ½ ln 3 ist selbst gesetzt. Empfehlung an den Autor: den Strang „Grund für K = 2“ anhalten.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md)
 ### OP1: Folgt das gleiche Gewicht von Schub und Drehung aus der Strömungslehre? (29.11.2026, Test H286/k503)
 **Trägt teilweise** (Vorab e790a0c; überwiegend nicht blind; Python und Wolfram stimmen überein). Anlass: Frage des Autors nach H285.
 - Wörterbuch (exakt): Liest man die Feldregel ψ′ = u ψ als ebene, volumentreue Strömung, so ist die Wandalgebra die Algebra der Geschwindigkeitsgradienten. Die Drehung i ist der Wirbel, Spiegel und Schub (j, k) sind die Verzerrung. Das Okubo-Weiss-Maß ist Q = −u². Die Zuordnung ist keine Wahl: Die Killing-Form ist auf i negativ, auf j und k positiv.
