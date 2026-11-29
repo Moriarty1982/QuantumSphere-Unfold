@@ -1,0 +1,37 @@
+== N1: Kruemmung der Kurve c(delta) = 2A e^{i delta} + (1/2) e^{-2i delta} ==
+  A = 0.707107: max |Im(conj(c')c'') - (4A^2 - 2 + 2A cos 3 delta)| = 4.4e-16; Wendepunkte bei cos 3 delta = +0.000000, also delta = 30.0000 Grad
+  A = 0.600000: max |Im(conj(c')c'') - (4A^2 - 2 + 2A cos 3 delta)| = 4.4e-16; Wendepunkte bei cos 3 delta = +0.466667, also delta = 20.7273 Grad
+  A = 0.800000: max |Im(conj(c')c'') - (4A^2 - 2 + 2A cos 3 delta)| = 8.9e-16; Wendepunkte bei cos 3 delta = -0.350000, also delta = 36.8291 Grad
+  Bei A = 1/sqrt(2) (Kern bei 45 Grad, K = 2/3): Kruemmung = sqrt(2) cos 3 delta, Wendepunkt genau bei delta = pi/6 (Re-Baum).
+
+== N2: konvexe Huelle; ist c* ein Randpunkt, der nur von einer Phase erreicht wird? ==
+  Stuetzgerade bis delta_t = 0.261799 rad = 15.0000 Grad (Doppeltangente zum Nachbarbogen); Wendepunkt bei 30 Grad
+  Im: delta* = pi/12 - x   = 12.7324 Grad: Ueberstand ueber die Tangente = -0.000000 -> Eckpunkt der Huelle, keine Mischung moeglich
+  Re: delta* = pi/6 - x    = 27.7324 Grad: Ueberstand ueber die Tangente = +0.267258 -> im Inneren der Huelle, Mischungen moeglich
+  Im-Baum pi/12            = 15.0000 Grad: Ueberstand ueber die Tangente = -0.000000 -> Eckpunkt der Huelle, keine Mischung moeglich
+  Re-Baum pi/6             = 30.0000 Grad: Ueberstand ueber die Tangente = +0.270526 -> im Inneren der Huelle, Mischungen moeglich
+  Versatz, ab dem der Re-Sektor im Inneren liegt: phi > pi/6 - delta_t = 0.261799 (x = 0.0395773)
+  Versatz, ab dem der Im-Sektor im Inneren laege: delta < -delta_t oder > delta_t, also nie fuer 0 < phi < pi/12 + delta_t
+
+== N3: Re-Sektor, Schar der Zwei-Punkt-Mischungen mit c = c* ==
+  erste Lage delta_a (Raster pi/24) -> (p bei delta_a, delta_b):
+    1pi/24: p=0.82459, delta_b=+76.314 Grad = +10.175 pi/24; p=0.87809, delta_b=+125.723 Grad = +16.763 pi/24
+    2pi/24: p=0.76970, delta_b=+54.635 Grad = +7.285 pi/24; p=0.90575, delta_b=+135.160 Grad = +18.021 pi/24
+    3pi/24: p=0.76939, delta_b=+41.547 Grad = +5.540 pi/24; p=0.95302, delta_b=+138.463 Grad = +18.462 pi/24
+    5pi/24: p=0.16345, delta_b=+25.518 Grad = +3.402 pi/24
+    6pi/24: p=0.24360, delta_b=+20.221 Grad = +2.696 pi/24
+    7pi/24: p=0.23561, delta_b=+16.031 Grad = +2.137 pi/24
+    8pi/24: p=0.21563, delta_b=+12.675 Grad = +1.690 pi/24
+    9pi/24: p=0.19556, delta_b=+9.977 Grad = +1.330 pi/24
+    10pi/24: p=0.17814, delta_b=+7.826 Grad = +1.043 pi/24
+    11pi/24: p=0.16386, delta_b=+6.156 Grad = +0.821 pi/24
+    12pi/24: p=0.15254, delta_b=+4.936 Grad = +0.658 pi/24
+    13pi/24: p=0.14380, delta_b=+4.174 Grad = +0.557 pi/24
+    14pi/24: p=0.13714, delta_b=+3.921 Grad = +0.523 pi/24
+    15pi/24: p=0.13195, delta_b=+4.300 Grad = +0.573 pi/24
+    16pi/24: p=0.12709, delta_b=+5.573 Grad = +0.743 pi/24
+  Zufallserwartung fuer den Sehnentest im Re-Sektor (10^5 zufaellige Paare, weite Fenster phi 1 %, K 1e-3):
+    beide weite Fenster: 1068 von 100000; erwartet fuer 300 Paare: 3.20; gefunden im Raster: 2
+
+== N4: der eine Kandidat aus A im 1-%-Fenster ohne die Normierung ==
+  p = 1 - beta^2 bei pi/12, Rest bei pi/24: B = 0.998196, K - 2/3 = -1.20e-03 = -237 sigma_K; phi_eff = 0.0394804 (-124 sigma)

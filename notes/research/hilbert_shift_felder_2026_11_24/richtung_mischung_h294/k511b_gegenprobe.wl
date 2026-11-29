@@ -1,0 +1,31 @@
+(* k511b: unabhaengige Gegenprobe zu k511/k511c (H294) in Wolfram Language. Eigene Formeln; symbolisch, wo moeglich. *)
+out = {}; pr[a___] := AppendTo[out, StringJoin[ToString[#, InputForm] & /@ {a}]];
+x = 0.0395773; beta = 0.5494056410;
+th[k_] := 2 Pi k/3;
+amp[d_] := Table[1/Sqrt[2] + Cos[d + th[k]], {k, 0, 2}];
+koide[a_] := Total[a^2]/Total[a]^2;
+cc[d_] := Sqrt[2] Exp[I d] + Exp[-2 I d]/2;
+ausc[c_, d0_, sg_] := Module[{a = sg Sqrt[Table[1 + Re[c Exp[I th[k]]], {k, 0, 2}]], bc}, bc = (2/3) Sum[a[[k + 1]] Exp[-I th[k]], {k, 0, 2}]; {d0 - Arg[bc], koide[a]}];
+sgIm = Sign[amp[Pi/12 - x]]; sgRe = Sign[amp[Pi/6 - x]];
+pr["T2 symbolisch: a_k^2 - (1 + Re[c e^{i th_k}]) fuer k = 0,1,2: ", FullSimplify[Table[(1/Sqrt[2] + Cos[d + th[k]])^2 - (1 + ComplexExpand[Re[cc[d] Exp[I th[k]]]]), {k, 0, 2}]]];
+pr["T1 symbolisch (zwei Punkte p, 1-p bei d1, d2): K - 2/3 + (1 - B^2)/3 = ", FullSimplify[koide[p amp[d1] + (1 - p) amp[d2] ] - 2/3 + (1 - (p^2 + (1 - p)^2 + 2 p (1 - p) Cos[d1 - d2]))/3]];
+pr["N1 symbolisch: Im[conj(c') c''] fuer c = 2A e^{id} + e^{-2id}/2: ", FullSimplify[ComplexExpand[Im[Conjugate[D[2 A Exp[I d] + Exp[-2 I d]/2, d]] D[2 A Exp[I d] + Exp[-2 I d]/2, {d, 2}]]], Element[{A, d}, Reals]]];
+pr["N2 symbolisch: m_1(d) = (1/Sqrt2 + Cos[d + 2Pi/3])^2 bei d = Pi/12: Wert und Ableitung: ", FullSimplify[{(1/Sqrt[2] + Cos[d + 2 Pi/3])^2, D[(1/Sqrt[2] + Cos[d + 2 Pi/3])^2, d]} /. d -> Pi/12]];
+pr["N2: zweite Beruehrstelle derselben Geraden m_1 = 0: ", Solve[1/Sqrt[2] + Cos[d + 2 Pi/3] == 0 && -Pi < d <= Pi, d]];
+pr["N2: Minimum von m_1 ueber alle d: ", N[Minimize[{(1/Sqrt[2] + Cos[d + 2 Pi/3])^2, 0 <= d <= 2 Pi}, d]]];
+phiA[p_, da_, db_, s_] := da - Arg[Sqrt[p] Exp[I da] + s Sqrt[1 - p] Exp[I db]];
+phiN[p_, da_, db_] := da - Arg[p Exp[I da] + (1 - p) Exp[I db]];
+pr["A Stichprobe M1n, pi/24, p = 1 - beta^2: ", phiN[1 - beta^2, Pi/12, Pi/24]];
+pr["A Stichprobe M2n+, pi/24, p = 7/8: ", N[phiA[7/8, Pi/12, Pi/24, 1], 10]];
+pr["A Stichprobe M2n-, 3pi/24, p = 15/16: ", N[phiA[15/16, Pi/12, Pi/8, -1], 10]];
+pr["T3: noetiges q fuer die Baeume, M2n-: ", q /. FindRoot[phiA[1 - q, Pi/12, Pi/6, -1] == x, {q, 0.02}], "; b/a = ", Sin[x]/Sin[Pi/12 + x]];
+pr["R zu A: noetiges p, M1n, pi/24: ", p /. FindRoot[phiN[p, Pi/12, Pi/24] == x, {p, 0.7}]];
+pr["B2 Stichprobe Im, pi/24, p = (1+beta)/2: ", ausc[(1 + beta)/2 cc[Pi/12] + (1 - beta)/2 cc[Pi/24], Pi/12, sgIm]];
+pr["B2 Stichprobe Re, 3pi/24, p = 2/3: ", N[ausc[2/3 cc[Pi/6] + 1/3 cc[Pi/8], Pi/6, sgRe], 10]];
+pr["B1 Stichprobe Re, 3pi/24 und 4pi/24, p = 0.32559 bei 3pi/24: ", ausc[0.32559 cc[Pi/8] + (1 - 0.32559) cc[Pi/6], Pi/6, sgRe]];
+pr["B3 Stichprobe Im, gleichverteilt [-pi/24, 5pi/24]: ", ausc[NIntegrate[cc[d], {d, -Pi/24, 5 Pi/24}]/(Pi/4), Pi/12, sgIm]];
+g[p_?NumericQ, db_?NumericQ, i_] := {Re[#], Im[#]}[[i]] &[p cc[Pi/8] + (1 - p) cc[db] - cc[Pi/6 - x]];
+pr["N3 Re-Schar, erste Lage 3pi/24: ", {p, db/Degree} /. FindRoot[{g[p, db, 1] == 0, g[p, db, 2] == 0}, {p, 0.77}, {db, 0.72}]];
+pr["N2 numerisch: groesster Ueberstand der Kurve ueber die Tangente bei delta* (Im): ", NMaximize[{Re[(cc[d] - cc[Pi/12 - x]) Conjugate[-I (cc'[Pi/12 - x])/Abs[cc'[Pi/12 - x]]]], -Pi <= d <= Pi}, d, Method -> "DifferentialEvolution"][[1]]];
+pr["N2 numerisch: dasselbe bei delta* (Re): ", NMaximize[{Re[(cc[d] - cc[Pi/6 - x]) Conjugate[-I (cc'[Pi/6 - x])/Abs[cc'[Pi/6 - x]]]], -Pi <= d <= Pi}, d, Method -> "DifferentialEvolution"][[1]]];
+Print[StringRiffle[out, "\n"]]
