@@ -1,0 +1,30 @@
+(* k497b: unabhaengige Gegenprobe zu H280 (Wolfram Language). M1 exakt symbolisch, M2 mit NDSolve (25 Stellen), M3 Reihe und Integral. M4 (Zufallsweg) nur in Python. *)
+out = {};
+pr[s__] := AppendTo[out, StringJoin[ToString[#, InputForm] & /@ {s}]];
+id = IdentityMatrix[2]; j = {{1, 0}, {0, -1}}; i = {{0, -1}, {1, 0}}; k = j . i;
+jth[th_] := j Cos[th] + k Sin[th];
+pr["Einheiten: ", {j . j, i . i, k . k} == {id, -id, id}, ";  Exp[-th i/2] j Exp[th i/2] - j(th) = ", FullSimplify[MatrixExp[-th i/2] . j . MatrixExp[th i/2] - jth[th]]];
+ue = j + K/2 i;
+psi = MatrixExp[-K s i/2] . MatrixExp[s ue];
+pr["A M1: psi' - j(K s) psi = ", FullSimplify[D[psi, s] - jth[K s] . psi], ";  u_eff^2 - (1 - K^2/4) 1 = ", Simplify[ue . ue - (1 - K^2/4) id]];
+mc = MatrixExp[s (j + Sqrt[1 - q^2] i)];
+pr["A Verhaeltnis j-Anteil/1-Anteil von Exp[s(j + K/2 i)], K/2 = Sqrt[1-q^2], minus Tanh[q s]/q = ", FullSimplify[Tr[j . mc]/Tr[mc] - Tanh[q s]/q, 0 < q < 1]];
+pr["A K = 2: Exp[s(j+i)] - (1 + s(j+i)) = ", Simplify[MatrixExp[s (j + i)] - (id + s (j + i))]];
+p0 = Log[3]/2;
+f[r_?NumericQ] := Which[r > 0, Tan[Sqrt[r] p0]/Sqrt[r], r < 0, Tanh[Sqrt[-r] p0]/Sqrt[-r], True, p0];
+zs[g_?NumericQ] := NSum[2^(1 - g Sqrt[kk (kk + 2)/3]), {kk, 1, Infinity}, WorkingPrecision -> 40] - 1;
+gL = g /. FindRoot[zs[g], {g, 1.8647}, WorkingPrecision -> 30]; bs = Sqrt[(gL - 1)/(gL + 1)];
+kof[r_] := 2 Sqrt[1 + r];
+pr["A Fenster K: ", N[kof[r /. FindRoot[f[r] == 549074/10^6, {r, -0.004}, WorkingPrecision -> 20]], 8], " bis ", N[kof[r /. FindRoot[f[r] == 549784/10^6, {r, 0.008}, WorkingPrecision -> 20]], 8], ";  Zaehlpostulat K = ", N[kof[r /. FindRoot[f[r] == bs, {r, 0.002}, WorkingPrecision -> 20]], 9]];
+mono[eps_, kk_, send_] := Module[{sol, m}, sol = NDSolveValue[{m'[s] == jth[eps Sin[kk s]] . m[s], m[0] == id}, m, {s, 0, send}, WorkingPrecision -> 25, PrecisionGoal -> 14, AccuracyGoal -> 14, MaxSteps -> 10^6]; sol[send]];
+u2[eps_, kk_] := Module[{t = 2 Pi/kk, tr}, tr = Tr[mono[eps, kk, t]]/2; If[Abs[tr] >= 1, (ArcCosh[Abs[tr]]/t)^2, -(ArcCos[tr]/t)^2]];
+pr["B u_eff^2 fuer (eps, K) = (1/2, 2), (1, 2), (2, 2), (1, 1/2): ", N[{u2[1/2, 2], u2[1, 2], u2[2, 2], u2[1, 1/2]}, 7]];
+mt = mono[2678117/10^6, 2, Pi];
+pr["B Beruehrpunkt eps = 2.678117, K = 2: Sp M/2 - 1 = ", N[Tr[mt]/2 - 1, 3], ", max|M - 1| = ", N[Max[Abs[mt - id]], 3]];
+rd[eps_, kk_] := With[{m = mono[eps, kk, N[p0, 25]]}, Tr[j . m]/Tr[m]];
+pr["B direkte Lesart (eps, K) = (1/2, 2), (1, 2), (2, 2), (1, 20): ", N[{rd[1/2, 2], rd[1, 2], rd[2, 2], rd[1, 20]}, 8]];
+pr["B schnelle Kraeuselung: Mittel von j(eps Sin[x]) ueber eine Periode = ", Simplify[Integrate[jth[eps Sin[x]], {x, 0, 2 Pi}]/(2 Pi), eps > 0]];
+pr["C Reihe <tanh(p0 + sig z)> bis sig^2: ", Simplify[Tanh[p0] + sig^2/2 D[Tanh[p], {p, 2}] /. p -> p0], ";  <tan> bis sig^2: ", N[Tan[p0] + sig^2/2 D[Tan[p], {p, 2}] /. p -> p0, 8]];
+pr["C <tanh> exakt fuer sig = 0.05, 0.1, 0.2, 0.3: ", Table[NIntegrate[Tanh[p0 + sg z] Exp[-z^2/2]/Sqrt[2 Pi], {z, -Infinity, Infinity}, WorkingPrecision -> 20, PrecisionGoal -> 10], {sg, {1/20, 1/10, 1/5, 3/10}}]];
+pr["E Lesart fuer K = 1/2, 1, 3/2, 2, 3: ", N[f[#^2/4 - 1] & /@ {1/2, 1, 3/2, 2, 3}, 10]];
+StringRiffle[out, "\n"]

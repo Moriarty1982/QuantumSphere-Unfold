@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde r81)
+# Kurzfassung H275 bis H278 und H280 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde r81)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -53,6 +53,16 @@ Rückweg genau seine Eigenrichtungen (Eigenwerte ∓½, Seiten ∓3/2), aber G e
 **English:** The copy-change generator G of the field equation distinguishes the two sides only at a mirror wall; there the forward and return
 parts are exactly its eigendirections (eigenvalues ∓½, sides ∓3/2), but G conserves u² and does not enforce a wall without return path (H278).
 
+## Ergänzung H280 (29.11.2026, trägt teilweise)
+Ein Satz, anzuhängen nach der Ergänzung H278.
+
+**Deutsch:** Dreht sich die Spiegelrichtung der Wand gleichmäßig mit der Rate K (gekräuselte Wand mit Drehsinn), so wirkt das wie eine
+Verdrehung der Stärke K/2, und u² = 1 − K²/4 verschwindet genau bei K = 2; eine Kräuselung ohne Drehsinn schwächt den Spiegel nur, und nichts
+legt K fest (H280).
+
+**English:** If the mirror direction of the wall rotates uniformly at rate K (a rippled wall with a sense of rotation), this acts as a twist of
+strength K/2, and u² = 1 − K²/4 vanishes exactly at K = 2; a ripple without a sense of rotation only weakens the mirror, and nothing fixes K (H280).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -60,6 +70,8 @@ parts are exactly its eigendirections (eigenvalues ∓½, sides ∓3/2), but G c
 - Nachträglich: Nähe von ½ ln 3 zum Fenster (H271).
 - H277: hergeleitet u² = 0 ⇔ kein Rückweg; kein Grund im Bestand (widerlegt); gesetzt bleibt die Wand ohne Rückweg.
 - H278: hergeleitet G-Eigenrichtungen = Einbahn-Richtungen an einer Spiegelwand, u² erhalten; gesetzt die Übertragung von G auf eine Spiegelwand.
+- H280: hergeleitet gedrehter Spiegel = Verdrehung K/2, u² = 1 − K²/4; gesetzt K = 2.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
-  `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`.
+  `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
+  `../kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md`.
