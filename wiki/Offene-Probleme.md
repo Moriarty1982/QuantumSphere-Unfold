@@ -187,6 +187,12 @@ Minima. Generationen weiter offen.
 
 **Test H237, 28.11.2026 (k453):** Zur Generationsfrage (Kopien aus H138). Die drei G₂-stabilen Oktonion-Kopien sind auf ganz 𝕊 wellenfähig (D̄D = Δ, mit e₈ volle 8er-Clifford-Menge) — trägt; die Dreizahl kommt aber aus der Abgeschlossenheit, nicht aus der Feldgleichung (ganzer Kreis wellenfähiger Richtungsräume). Kopien = Generationen weiter offen; `notes/research/hilbert_shift_felder_2026_11_24/sedenion_bereiche_h237/`.
 
+**Test H279, 29.11.2026 (k496, widerlegt, teils nicht blind):** Für OP3. φ durch die HC-Schleife: Die selbstjustierende Schleife aus k395
+vergisst φ und läuft immer zum Hopf-Punkt α = π/6 (Fixpunkte nur π/24 … π/6); als Störung trifft φ β_sym nicht. Ein HC entlang der Sektor-Achse erhält
+den Sektortausch; nur ein selektiver Kollaps auf anderer Achse bricht ihn, mit Gewichten ≥ 0, und schiebt das Minimum nur zwischen π/12 und π/6. Für
+φ bräuchte es das Gewicht −1,606 (Gegenphase statt Messung). Die HC-Kohärenz bindet die Sektoren nicht, der Überlapp cos²((δ_Im − δ_Re)/2) verstärkt
+die Drift aus H273. φ bleibt Messzahl. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_schleife_phi_h279/Ergebnis_H279_phi_durch_HC_Schleife.md)
+
 **Test H236, 28.11.2026 (k451):** Für OP3. Doppelzählung geklärt: φ trägt den Lepton-Versatz, q (H167) ist nur das Vorzeichen der Zweigwahl (2σ-Bereich q ∈ [−0,029; 0]); kein Urteil aus H221–H235 kippt, H227-Vorhersagen unverändert — trägt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/doppelzaehlung_h236/`.
 
 **Test H235, 28.11.2026 (k450):** Für OP3. Casimir-Verdrehung mit Zählgewichten (Im 2, Re 1) bricht den Sektortausch, aber ein reiner φ-Term lässt x_ν,pred = 0,0630 (+9,2σ) unverändert, und x ist nur lokal stabil — widerlegt. Nachträglich: q-Fit (H167) und φ tragen den Versatz im H225-Modell doppelt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/casimir_verdrehung_h235/`.
