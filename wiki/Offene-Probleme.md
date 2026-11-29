@@ -201,6 +201,14 @@ geschlossene Phasensummen (Tripel; nachträglich auch Vierer). Für φ ist die v
 trägt eine feste Phase, Nullstellen und Extrema liegen nur bei π/12, π/8, π/6 und um π/4 verschoben. φ bleibt Messzahl, OP3 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md)
 
+**Erkundung H291, 29.11.2026 (k508, widerlegt nach Vorab-Regel; teils blind):** Für OP3 und OP4. Die Vermutung „im Kern messbar sind nur
+Tripel- und Vierer-Summen der Phasen“ fällt. Richtig ist (exakt, alle 127 Teilmengen der sieben Richtungen): Sobald drei Felder nicht auf
+einer Geraden liegen, ist genau das messbar, was die 24 diagonalen Automorphismen von 𝕊 (ℤ₃ × (ℤ₂)³) fest lassen; auf einer Geraden nur
+die Tripel-Summe. Vierer-Summen sind Differenzen zweier Tripel-Summen, haben Ladung 0 und sind vom gemeinsamen Versatz φ unabhängig; am
+Registerpunkt geben sie nur Vielfache von π/12. φ steht nur in Summen mit Ladung 3 oder 6. Der gemeinsame Versatz (H273) ist eine einzige
+Phase von ℂ⁷ gegen den Kern (Umformulierung, keine Begründung). φ bleibt Messzahl; OP3 und OP4 bleiben offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierer_summen_h291/Ergebnis_H291_Vierer_Summen.md)
+
 **Test H236, 28.11.2026 (k451):** Für OP3. Doppelzählung geklärt: φ trägt den Lepton-Versatz, q (H167) ist nur das Vorzeichen der Zweigwahl (2σ-Bereich q ∈ [−0,029; 0]); kein Urteil aus H221–H235 kippt, H227-Vorhersagen unverändert — trägt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/doppelzaehlung_h236/`.
 
 **Test H235, 28.11.2026 (k450):** Für OP3. Casimir-Verdrehung mit Zählgewichten (Im 2, Re 1) bricht den Sektortausch, aber ein reiner φ-Term lässt x_ν,pred = 0,0630 (+9,2σ) unverändert, und x ist nur lokal stabil — widerlegt. Nachträglich: q-Fit (H167) und φ tragen den Versatz im H225-Modell doppelt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/casimir_verdrehung_h235/`.
