@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### OP1: Folgt das gleiche Gewicht von Schub und Drehung aus der Strömungslehre? (29.11.2026, Test H286/k503)
+**Trägt teilweise** (Vorab e790a0c; überwiegend nicht blind; Python und Wolfram stimmen überein). Anlass: Frage des Autors nach H285.
+- Wörterbuch (exakt): Liest man die Feldregel ψ′ = u ψ als ebene, volumentreue Strömung, so ist die Wandalgebra die Algebra der Geschwindigkeitsgradienten. Die Drehung i ist der Wirbel, Spiegel und Schub (j, k) sind die Verzerrung. Das Okubo-Weiss-Maß ist Q = −u². Die Zuordnung ist keine Wahl: Die Killing-Form ist auf i negativ, auf j und k positiv.
+- K = 2 (u² = 0) ist damit die einfache Scherströmung (Couette), bei der Wirbelstärke und Verzerrungsrate gleich groß sind.
+- Haftbedingung (Satz): Haftet eine volumentreue Strömung an einer Wand, so ist dort u² = 0, ohne Feinabstimmung, in zwei und drei Dimensionen. Für die lineare Feldregel ist das der ruhende Zustand aus H284 in anderer Sprache; der Grund der Haftung (Zähigkeit) steht nicht im Bestand.
+- Rayleigh-Kriterium: Der Rand der Stabilität aus H284 ist das Rayleigh-Kriterium einer rotierenden Scherströmung; H280 ist eine Verzerrung mit gedrehten Hauptachsen, der Anteil K/2 ist der Coriolis-Anteil des mitgedrehten Rahmens.
+- Relaxation auf den Rand (blind): In einem Minimalmodell mit Antrieb, Rückwirkung und Dämpfung ν endet die Wand auf allen 72 Gitterpunkten über der Schwelle bei u² = ν² (Abweichung 4·10⁻¹²), unabhängig von den übrigen Parametern; darunter bleibt sie, wo sie ist. Die frei gewählten Kosten der Verdrehung aus H284 entfallen. Die Lesart läge dann bei oder knapp unter ½ ln 3 (im Fenster für ν/m ≤ 0,065), auf der anderen Seite als das Zählpostulat.
+- Scheitern: Beltrami-Strömung bindet K nicht an m. Kelvin-Helmholtz an der tanh-Wand gibt die neutrale Wellenzahl α_c = m; ein Treffer verlangt einen gewählten Faktor 2.
+- Grenzen: Zähigkeit, Antrieb und Dämpfung stehen nicht im Bestand; die Relaxation braucht viele Wandtiefen. Möglicher Anschluss an den Bestand: Haftung heißt „u ist Nullteiler“, und Nullteiler stehen im Turm (H239, H240); nicht geprüft.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md)
 ### OP1: Trägt der Rand der Stabilität bei endlicher Wandtiefe, und folgt das gleiche Gewicht aus Bekanntem? (29.11.2026, Test H285/k502)
 **Trägt teilweise** (Vorab fc54a17; überwiegend nicht blind; Python und Wolfram stimmen überein).
 - Frage: H284 gab K = 2m als Rand zwischen exponentiellem und beschränktem Fluss, aber nur für eine unendlich lange Wendel und mit einem neuen Minimalprinzip. Überträgt sich das auf die Tiefe ½ ln 3, und folgt „kleinste Verdrehung“ aus G, Casimir-Energie oder Zählregel?

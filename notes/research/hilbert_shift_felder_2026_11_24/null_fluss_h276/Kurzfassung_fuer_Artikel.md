@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 und H285 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282 und H284 bis H286 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -110,6 +110,17 @@ noch aus Casimir-Energie, G oder Zählregel und bleibt gesetzt (H285).
 null flow is the flow in which both routes count equally, but this equal weight follows neither from the finite wall depth nor from Casimir
 energy, G or the counting rule and remains a postulate (H285).
 
+## Ergänzung H286 (29.11.2026, trägt teilweise)
+Ein Satz, anzuhängen nach der Ergänzung H285.
+
+**Deutsch:** Liest man die Feldregel als ebene, volumentreue Strömung, so ist die Drehung der Wirbel und der Schub die Verzerrung, und der
+Null-Fluss ist die einfache Scherströmung; sie stellt sich ohne Feinabstimmung ein, wenn die Strömung an einer Wand haftet oder auf den Rand
+der Stabilität relaxiert, doch Zähigkeit, Antrieb und Dämpfung stehen nicht im Bestand (H286).
+
+**English:** Read as a planar, volume-preserving flow, the field rule has the rotation as vorticity and the boost as strain, and the null flow
+is simple shear; it arises without fine tuning if the flow adheres to a wall or relaxes to marginal stability, but viscosity, driving and
+damping are not part of the existing framework (H286).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -127,6 +138,8 @@ energy, G or the counting rule and remains a postulate (H285).
 - H285: hergeleitet Schub und Dualitätsdrehung als Möbius-Gruppen auf der Höhenlinie mit den Kommutatoren der Wandalgebra, Null-Fluss =
   gleich gewichtete Routen (t = s), aus den Frames nur B/A > −x; gesetzt „Frame = Höhe“ als Dynamik und das gleiche Gewicht.
   Berichtigung zu H284: Die Routen vertauschen im Feldraum, nicht auf der Höhenlinie.
+- H286: hergeleitet Wandalgebra = ebene volumentreue Geschwindigkeitsgradienten, Q = −u², Haftung ⇒ u² = 0, Rayleigh-Rand = u² = 0, stabiler
+  Fixpunkt des Relaxationsmodells bei u² = ν²; gesetzt die Lesart als Strömung, Haftung bzw. Zähigkeit, Antrieb und Dämpfung.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -134,4 +147,5 @@ energy, G or the counting rule and remains a postulate (H285).
   `../sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md`,
   `../normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md`,
   `../k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md`,
-  `../rand_der_stabilitaet_h285/Ergebnis_H285_Rand_der_Stabilitaet_Hoehenlinie.md`.
+  `../rand_der_stabilitaet_h285/Ergebnis_H285_Rand_der_Stabilitaet_Hoehenlinie.md`,
+  `../stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md`.
