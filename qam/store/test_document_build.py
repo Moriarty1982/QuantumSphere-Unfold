@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -20,7 +21,7 @@ def write_bundle(root, names):
     tag = 'v' + release['version'].replace('.', '_')
     sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     documents = {}
-    with sqlite3.connect(root / 'qam.sqlite3') as db:
+    with closing(sqlite3.connect(root / 'qam.sqlite3')) as db, db:
         db.execute('CREATE TABLE qstore_editions (edition_hash TEXT, snapshot_hash TEXT)')
         for name in names:
             entry = 'source/sources/research/v480-companion.tex' if name == 'full' else 'paper.tex'

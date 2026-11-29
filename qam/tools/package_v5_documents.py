@@ -9,6 +9,7 @@ import json
 from pathlib import Path, PurePosixPath
 import shutil
 import sqlite3
+from contextlib import closing
 import zipfile
 
 from qam.tools.v5_document_set import expected_documents
@@ -80,7 +81,7 @@ def package(bundle, output, expected_commit):
         from qam.tools.build_v5_documents import verify_export
         verify_export(bundle / 'editions' / name)
     database = contained(bundle, 'qam.sqlite3')
-    with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True) as db:
+    with closing(sqlite3.connect(database.as_uri() + '?mode=ro', uri=True)) as db:
         if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
             raise ValueError('Database integrity check failed')
         for doc in manifest['documents'].values():
