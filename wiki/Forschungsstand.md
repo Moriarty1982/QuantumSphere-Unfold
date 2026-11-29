@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Hand des Flavor-i aus der Feldgleichung (29.11.2026, Test H267/k484)
+**Trägt teilweise** (Vorab a6fabbb; Python und Wolfram stimmen).
+- Exakt: Der Kopienwechsel-Erzeuger G = −½L(e₈) − R(e₈) ist auf dem Kern −(3/2)L(e₈), auf den Richtungen +(1/2)L(e₈): Kern und Richtungen laufen −3 : 1,
+  als Linksmultiplikation.
+- Gleiche Hand für das Flavor-i gibt −3 : 1, die Händigkeitsregel +3 : 1. Der Ladungssektor C trifft beide: Brannen-Phase der Eigenwerte (−3 : 1) oder
+  Kantenphase im Flavor-Ort (+3 : 1). Die Eigenwert-Menge ist für ±δ gleich; das Vorzeichen steckt nur in der Benennung Eigenvektor ↔ k.
+- Das Vorzeichenbit ist damit auf die Frage verdichtet, welche Phase von C die Richtungsphase der Kopien ist (für Fable). OP4 bleibt offen.
+
 ### θ₁₂-Störung: Händigkeitsregel (29.11.2026, Test H266/k483, mit Bilanz H263–H265)
 **Trägt teilweise** (Vorab 4dfe13f; Python und Wolfram stimmen).
 - Exakt: L(e₈) = R(e₈) auf dem Kern, L(e₈) = −R(e₈) auf den Kopien-Richtungen (L dreht um −90° im Kopien-Kreis). Die Hand ist nur auf den Richtungen sichtbar.
