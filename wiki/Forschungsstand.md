@@ -1,6 +1,5 @@
 # Forschungsstand
 
-<<<<<<< HEAD
 ### OP3: Sitzt der Kern nur mit einer gewissen Wahrscheinlichkeit bei 45°? (29.11.2026, Test H292/k509)
 **Widerlegt** (Vorab 1094980 mit Nachtrag 30a28d8; Kandidaten blind, Sätze nicht blind; Python und Wolfram stimmen überein). Anlass: Fragen des Autors vom 29.11.2026, auch ob β_sym die Wahrscheinlichkeit sein könnte.
 - Aufbau: Kernwinkel κ = π/4 − ε mit einer Verteilung; die Richtungsphase folgt mit der Kopplung m (⅓ starre Familie aus H247; 1, 2, 3 Monome der Produktformel aus H290). Drei Lesarten: Feldmittel, Überlagerung mit Amplituden (auch Gegenvorzeichen), Mischung der Massen.
@@ -12,7 +11,7 @@
 - Rückwärts: Zwei-Punkt-Lösungen für φ = x und K = ⅔ gibt es nur mit einem Gewicht weit weg von 45° (zum Beispiel 7,3 % bei −52,9°), nie „leicht daneben“, und keine stimmt mit einem Strukturwert überein.
 - Folge: φ bleibt Messzahl, die Ruheregel gilt wieder. Neu als notwendige Bedingung: Was φ erzeugt, muss den Kern auf 0,3° bei 45° lassen, also eine reine Richtungsdrehung sein.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_streuung_h292/Ergebnis_H292_Kern_Streuung.md)
-=======
+
 ### OP3/OP4: Welche Phasen sind messbar? Vierer-Summen in der Mischung (29.11.2026, Erkundung H291/k508)
 **Widerlegt** nach der Vorab-Regel (Vorab d7c2cd8; Erkundung mit festen Fragen, teils blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H290, vom Autor gewählt. Gefallen ist die Vermutung „Tripel und Vierer sind alles“; sie wurde nach der Vorab-Notiz, aber vor dem Lauf auf Papier als falsch erkannt.
 - Aufbau: Felder entlang der sieben Einheiten von Im 𝕆 mit freien Phasen α_a. Jedes Wort ist ein Monom; „sichtbar“ heißt, die Kombination erscheint im Kern span{1, e₈}.
@@ -25,7 +24,6 @@
 - Die Mischung des Modells liest über die Kopien-Amplituden mehr, als im Kern messbar ist (N̂ aus H173 hängt von δ_ν mit den Ordnungen 1 und 2 ab); dafür braucht sie eine Kopie als Bezugsrichtung.
 - Folge: φ bleibt Messzahl. Register unverändert, OP3 und OP4 offen. Die Notiz enthält die Bilanz der Setzungen zu H290/H291.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierer_summen_h291/Ergebnis_H291_Vierer_Summen.md)
->>>>>>> origin/main
 
 ### OP3: Kopien als reelle Formen von ℂ⁷, und was das für φ heißt (29.11.2026, Test H290/k507)
 **Trägt teilweise** (Vorab 70fee28; Teil A nicht blind, Phasen-Teil und φ-Teil blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H289, vom Autor gewählt.
