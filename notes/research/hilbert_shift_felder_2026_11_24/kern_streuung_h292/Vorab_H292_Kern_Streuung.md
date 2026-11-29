@@ -97,3 +97,19 @@ Qiskit: nicht nötig (keine Schaltung; die Überlagerung zweier Kernlagen ist ei
 - Kein Treffer: φ bleibt Messzahl, die Ruheregel gilt wieder; Register unverändert; OP3 offen; keine Companion-Runde.
 - Treffer: Der Wert wird so festgehalten, wie die Regel ihn liefert, ohne Nachjustieren; Entscheidung über Register und Runde beim Autor.
 - In jedem Fall: Wiki und OP-Register nachziehen.
+
+## Nachtrag vom 29.11.2026, 20:40 Uhr, vor der Rechnung (noch kein Lauf): β_sym als Wahrscheinlichkeit
+Ergänzung des Autors (20:37 Uhr): „prüfe bitte ob diese wahrscheinlichkeit mit unserem beta sym zusammenhängen könnte, denn die zahl könnte
+auch einfach eine wahrscheinlichkeit sein in manchen kontexten“.
+- β_sym und 1 − β_sym standen schon in der Gewichtsliste von C1. **Neu festgeschrieben** (vier Gewichte): p = β_sym² = 0,3018466 und
+  1 − β_sym²; p = (1 + β_sym)/2 = 0,7747028 und (1 − β_sym)/2 = 0,2252972. Die Liste hat damit 23 Gewichte, C1 hat 16 · 23 · 4 · 4 = 5888
+  Kandidaten. In E3 kommen als Gewicht bei 45° β_sym und (1 + β_sym)/2 dazu.
+- **Teilfrage β (eigener Bericht in der Ergebnis-Notiz):** die zehn Gewichte aus der Zählregel (β_sym, 1 − β_sym, β_sym², 1 − β_sym²,
+  (1 ± β_sym)/2, p₁, 1 − p₁, 1/γ_L, 1 − 1/γ_L) über alle Lagen, Kopplungen und Lesarten, mit derselben Trefferregel. Dazu in Teil R je
+  Lesart und Kopplung: Welches κ₁ wäre nötig, wenn p = β_sym (und die drei verwandten Werte) fest ist und φ_eff = x gelten soll, und
+  welches K ergibt sich dann? Das ist eine Gleichung für eine Unbekannte; K ist dann eine Vorhersage ohne Freiheit und wird gegen ⅔
+  geprüft (enges und weites K-Fenster).
+- k396 dazu: Dort ist p₁ = 2^{1−γ_L} = 0,5491607 der Anteil der Spin-½-Durchstoßpunkte und liegt 0,045 % neben β_sym. „β_sym als
+  Wahrscheinlichkeit“ hat also im Bestand schon eine Lesart; E2 (Zählregel über Spins mit Vektormodell-Winkeln) setzt sie hier um.
+- Hinweis zur Blindheit: Der Überschlag aus T3 (q ≈ 0,24 bei ε₁ ≈ 0,5 rad) war vor diesem Nachtrag bekannt. (1 − β_sym)/2 = 0,225 liegt
+  in dieser Nähe; die Kandidaten mit q = (1 − β_sym)/2 und κ₁ = 15° sind deshalb ebenfalls **nicht blind**.
