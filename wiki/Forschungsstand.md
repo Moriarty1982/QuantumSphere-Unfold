@@ -1,5 +1,23 @@
 # Forschungsstand
 
+### OP1: Links-Asymmetrie von G und die Wand ohne Rückweg (29.11.2026, Test H278/k495)
+**Trägt teilweise** (Vorab ef9f1f8, Nachtrag 400f244; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: Unterscheidet der Kopienwechsel-Erzeuger G = −½ L(e₈) − R(e₈) (H267, −3 : 1) die beiden Seiten der Wand, und erzwingt er B = 0?
+- Äußere Einheit als Verdrehung (der Fall von H267): keine Unterscheidung. G ist antisymmetrisch, hat keinen Jordan-Block, und ein Seitentausch lässt es fest.
+- Äußere Einheit als Spiegel (Lesart der Wand zu M aus H276): G hat die Eigenwerte ∓3/2 auf den beiden Seiten und ∓½ auf Hinweg und Rückweg. Die Einbahn-Richtungen sind genau die Eigenrichtungen von G; bei drei Wänden bestehen beide Eigenräume (je dreidimensional) ganz aus Null-Elementen. Jeder Seitentausch schickt G auf −G.
+- Kein Zwang: G erhält u² = −AB. Der Rückweg skaliert relativ zum Hinweg wie e^t, wird aber nie exakt null; welche Richtung bleibt, hängt an der Flussrichtung, die nicht im Bestand steht.
+- Zahlen: Die wörtliche Lesart −3 : 1 (B/A = −1/3 oder −3) liegt weit außerhalb des Korridors. Bis ins Fenster der W-Masse braucht es mindestens 4,75 e-Falten. t = 2π läge 3,7·10⁻⁶ neben dem Zählpostulat; nach dem vorab festgelegten Kriterium kein Treffer, und vier von zehn Kontrollwerten liegen im Korridor.
+- Gesetzt: die Übertragung von G auf eine Wand mit Spiegeleinheit. Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md)
+
+### OP1: Kein Grund im Bestand für u² = 0; Wand ohne Rückweg (29.11.2026, Test H277/k494)
+**Widerlegt** (Vorab 23d4452; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: Gibt es einen Grund dafür, dass an der Wand zu M gerade u² = 0 gilt (verbleibende Setzung aus H276)?
+- Hergeleitet: Der Erzeuger an der Wand zerfällt in Hinweg und Rückweg, u = A n₊ + B n₋ mit u² = −AB. u² = 0 heißt: kein Rückweg. Dann ist das Verhältnis exakt gleich der Tiefe. Die drei Lesarten der Tiefe ½ ln 3 sind B/A = −1 (½), 0 (0,5493) und +1 (0,6122).
+- Kandidaten: Stabilität gibt nur die Ungleichung AB ≥ 0 (u² = 0 ist ihr Rand). Selbstdualität liegt bei √2 − 1, außerhalb. Dephasierung friert den Fluss ein. Eine Regel mit Projektor gibt B = 0 nur als Annahme.
+- Dagegen: Die Frame-Gleichberechtigung (als Tausch der beiden Seiten) und die Erhaltung der Intensität verlangen |A| = |B|, also Spiegel oder Verdrehung, nicht den Einbahn-Fall. Diese Übertragung der beiden Prinzipien auf den Erzeuger an der Wand ist eine Lesart.
+- Folge: Die Lesart β_sym = ½ ln 3 braucht eine Wand ohne Rückweg als eigene, symmetriebrechende Annahme. Die W-Masse lässt B/A ∈ [−0,0042; +0,0086]; das Zählpostulat entspräche B/A = +0,0018 (Umrechnung, keine Herleitung).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md)
+
 ### OP1: Feldregel an den Wänden, Null-Einheit und linearer Fluss (29.11.2026, Test H276/k493)
 **Trägt teilweise** (Vorab b119f60; überwiegend nicht blind; Python und Wolfram stimmen exakt).
 - Frage: Folgt die Setzung aus H275 („innerer Feldwert = Lage in der äußeren Wand“) aus der Feldregel ψ′ = u w ψ?
