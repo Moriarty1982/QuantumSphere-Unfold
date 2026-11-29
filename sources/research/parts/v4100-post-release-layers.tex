@@ -11994,8 +11994,8 @@ The layer does not imply exact finite \(C5\) zero closure, exact all-readout ter
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 
 % ============================================================================
-\section*{v4.10.0-r81 Source-Only: The Sign Bit as a Named Setting, the Uniqueness of \texorpdfstring{\(J\)}{J}, Drifting Sectors and the Rapidity Reading of \texorpdfstring{\(\beta_{\rm sym}\)}{beta\_sym} (H271--H277); Addendum to the Register of v5.7.0}
-\addcontentsline{toc}{section}{v4.10.0-r81 Source-Only: The Sign Bit as a Named Setting, the Uniqueness of \(J\), Drifting Sectors and the Rapidity Reading of \(\beta_{\rm sym}\) (H271--H277); Addendum to the Register of v5.7.0}
+\section*{v4.10.0-r81 Source-Only: The Sign Bit as a Named Setting, the Uniqueness of \texorpdfstring{\(J\)}{J}, Drifting Sectors and the Rapidity Reading of \texorpdfstring{\(\beta_{\rm sym}\)}{beta\_sym} (H271--H278); Addendum to the Register of v5.7.0}
+\addcontentsline{toc}{section}{v4.10.0-r81 Source-Only: The Sign Bit as a Named Setting, the Uniqueness of \(J\), Drifting Sectors and the Rapidity Reading of \(\beta_{\rm sym}\) (H271--H278); Addendum to the Register of v5.7.0}
 \label{sec:v4100-r81-addendum}
 % ============================================================================
 
@@ -12003,8 +12003,8 @@ or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 After the register r80 had been written and the three records of version v5.7.0 had been reserved (29 November 2026), six further tests were run on the same day
 before publication: H271 (error corridor of \(\beta_{\rm sym}\) and the Lorentz images of \(\tfrac12\)), H272 (sign bit of the \(\theta_{12}\) perturbation), H273 (drifting
 lepton sectors), H274 (uniqueness of the involution \(J\) of OP2 and the Schur complement), H275 (rapidity from the wall between inner and outer field), H276
-(whether the setting of H275 follows from the field rule \(\psi'=u\,w\,\psi\) at the walls of the tower) and H277 (whether the stock gives a reason for \(u^2=0\) at the wall to M).  The author decided on 29 November 2026 to carry the sign bit as a named setting (setting S\(\hat A\), r81.2) and to let the results enter the
-articles of the same version.  This layer records the seven results in short form with their status and completes the register of v5.7.0 (r81.8).  Every advance
+(whether the setting of H275 follows from the field rule \(\psi'=u\,w\,\psi\) at the walls of the tower) H277 (whether the stock gives a reason for \(u^2=0\) at the wall to M) and H278 (whether the left asymmetry of \(G\) distinguishes the sides of the wall and enforces it).  The author decided on 29 November 2026 to carry the sign bit as a named setting (setting S\(\hat A\), r81.2) and to let the results enter the
+articles of the same version.  This layer records the eight results in short form with their status and completes the register of v5.7.0 (r81.8).  Every advance
 note was committed before its computation; the computations, outputs and Wolfram cross-checks are in the folders cited in r81.11.  r80 is not rewritten: the rows
 that r81.8 changes are listed there with their reason, and the register of v5.7.0 consists of r80 together with r81.8.  Names follow r69: rest frame R
 (formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe); Re sector (neutral leptons,
@@ -12085,7 +12085,7 @@ because the Brannen sum is fixed at \(K=\tfrac23\)).
 scale a drift of \(R\) would be visible to JUNO within ten years.  What holds the sectors together is a new open question.  \emph{Verdict:} holds (part A, leading order; end points not
 blind).  Not part of the register: the drift rates are bounds under set readings, not predictions.
 
-\subsection*{v4.10.0-r81 the rapidity reading of \texorpdfstring{\(\beta_{\rm sym}\)}{beta\_sym} (H271, H275--H277)}
+\subsection*{v4.10.0-r81 the rapidity reading of \texorpdfstring{\(\beta_{\rm sym}\)}{beta\_sym} (H271, H275--H278)}
 \label{subsec:v4100-r81-rapidity}
 
 \paragraph{Theoremlet v4.10.0-r81.5 (H271, k488; Python \(30\) digits, Wolfram: the error corridor of \(\beta_{\rm sym}\) and the Lorentz images of \(\tfrac12\)).}
@@ -12140,6 +12140,16 @@ a reason.  The W mass leaves \(B/A\in[-0.0042,+0.0086]\); the counting postulate
 \emph{Verdict:} refuted by the advance rule.  The reading \(\beta=\tfrac12\ln3\) needs a wall without return path as a separate assumption that distinguishes the two sides, against the two
 principles that ask for \(|A|=|B|\).
 
+\paragraph{Theoremlet v4.10.0-r81.7b (H278, k495; Python and Wolfram; partly holds: \(G\) separates the sides only at a mirror wall and does not enforce a wall without return path).}
+(a) If the outer unit of the wall is a twist (\(e_8^2=-1\), the case of H267), \(G\) does not distinguish the sides: its spectrum is \(\pm\tfrac32 i\), \(\pm\tfrac12 i\), it has no nilpotent
+part, and forward and return blocks carry the same frequencies under \(\operatorname{ad}_G\).  (b) If the outer unit is a mirror (\(X^2=+1\), the reading of the wall to M in H276), then
+\(G_je_\pm=\mp\tfrac32e_\pm\) and \(G_jn_\pm=\mp\tfrac12n_\pm\): ``kernel \(-\tfrac32\), directions \(+\tfrac12\)'' becomes ``sides \(\mp\tfrac32\), one-way directions \(\mp\tfrac12\)'', and every exchange of
+the sides maps \(G_j\) to \(-G_j\); with three walls and an outer mirror (blind, all four patterns) the two threefold eigenspaces of \(\pm\tfrac12\) consist of null elements.
+(c) \(\exp(tG_j)(An_++Bn_-)=Ae^{-t/2}n_++Be^{t/2}n_-\): \(u^2=-AB\) is conserved, only the two one-way rays are invariant, and which one survives depends on the direction of the flow,
+which the stock does not fix.  The literal reading ``forward : return \(=-3:1\)'' gives \(\beta=0.5316\) or \(0.4275\), outside the corridor; \(t=2\pi\) lands \(3.7\cdot10^{-6}\) from the counting
+postulate, no hit by the advance criterion (\(10^{-6}\)), and four of ten control values lie in the corridor.
+\emph{Verdict:} partly holds.  The transfer of \(G\) to a mirror wall is set; the wall without return path stays a separate setting.
+
 \subsection*{v4.10.0-r81 addendum to the register of v5.7.0}
 \label{subsec:v4100-r81-register-addendum}
 
@@ -12156,7 +12166,7 @@ row & in r80 & in r81 (register of v5.7.0) & reason\\
 r80.2: sign bit of the copy currents & open; chosen by today's data & setting S\(\hat A\) (\(\hat A=+1\), r81.2): set, read off after the fact & model progress: H272 identifies the bit as one invariant, the sign of the copy product against the kernel; author decision, 29 Nov 2026\\
 r80.4: full model, ``set'' & \dots; \(\delta_e>0\) (H245) & adds S\(\hat A\) & as above; no value moves\\
 r80.4: full model, ``post hoc'' & sign bit chosen by today's \(\theta_{13}\) & S\(\hat A\) chosen by today's \(\theta_{13}\); measurable form \(|U_{e1}|^2=0.68078\) (\(0.64902\) for \(\hat A=-1\)), no separate test & as above\\
-r80.3: \(m_W\) & \(80.3615\pm0.0018\) GeV (counting postulate) & unchanged: \(80.3615\pm0.0018\) GeV (counting postulate); alternative reading recorded, not registered: \(\beta=\tfrac12\ln3\), \(m_W=80.3572\) GeV & no change; H271, H275, H276 partly hold and H277 is refuted, so by their advance notes the register stays with the counting postulate\\
+r80.3: \(m_W\) & \(80.3615\pm0.0018\) GeV (counting postulate) & unchanged: \(80.3615\pm0.0018\) GeV (counting postulate); alternative reading recorded, not registered: \(\beta=\tfrac12\ln3\), \(m_W=80.3572\) GeV & no change; H271, H275, H276 partly hold H277 is refuted and H278 partly holds, so by their advance notes the register stays with the counting postulate\\
 all other rows of r80 & as printed & unchanged & ---\\
 \bottomrule
 \end{tabular}
@@ -12179,6 +12189,7 @@ H273 & separate minima \(\pi/12\), \(\pi/6\), mean \(\pi/8\); forces and ratio; 
 H274 & \(J=-G^2-\tfrac54\); involutions of \(\mathbb R[G]\); commutant dimensions \(100\), \(16\), \(4\); Schur identity; offset \(\tfrac12\) for all definitions & the involution is built from \(G\) (or \(\mathfrak g_2\)-invariant); compression as definition & exploration, all expectations fixed beforehand\\
 H275 & wall flow \(=\) boost flow; step \(=\) boost; additivity at joined phases; Casimir depends on the product; identities of the stock & \(\phi^4\) wall per stage, joined phases; new: inner field value \(=\) position in the outer wall & \(\tfrac12\ln3\) known from H271; wall \(3:1\) noticed with the target known\\
 H277 & \(u=An_++Bn_-\), \(u^2=-AB\); \(u^2=0\) iff no return path; stability gives \(AB\ge0\); side exchange and intensity give \(|A|=|B|\) & wall without return path (needed for \(\tfrac12\ln3\), not derived) & part A known analytically beforehand\\
+H278 & \(G\) separates the sides only at a mirror wall; one-way directions are its eigendirections; \(u^2\) conserved & transfer of \(G\) to a mirror wall & assoc.\ cases known beforehand; three-wall case and numbers blind\\
 H276 & tanh, tan and \(e^{-2s}\) at mirror and twist walls; \(x=(1-b)/(1+b)\) as change of basis; null units exactly for \(\ge2\) walls with \(\ge1\) mirror; ratio \(=\) depth for \(u^2=0\); \((e_1e_2)^2=-1\) & compensator unit \(=\) mirror unit; \(u^2=0\) at the wall to M; mirror reading \(\tfrac12\) & \(\tfrac12\ln3\) known from H271; classification and window numbers blind\\
 \bottomrule
 \end{tabular}
@@ -12216,6 +12227,7 @@ H274 (\(J\) unique from \(G\); Schur complement) & derived (exact); OP2 open\\
 H273 (drifting sectors) & derived to leading order under set readings; verdict holds; no register row\\
 H271, H275 (rapidity reading \(\tfrac12\ln3\)) & partly holds; alternative reading, not derived\\
 H277 & refuted as a reason for \(u^2=0\); a wall without return path stays a separate setting\\
+H278 & partly holds; \(G\) does not enforce a wall without return path\\
 H276 & partly holds; the rapidity reading reduces to \(u^2=0\) and mirror reading \(\tfrac12\), both set\\
 register of v5.7.0 & r80 together with r81.8\\
 OP1--OP5 & open\\
@@ -12234,8 +12246,9 @@ OP1--OP5 & open\\
 \texttt{j\_\allowbreak eindeutig\_\allowbreak h274/} (\texttt{k491\_\allowbreak out.txt}, \texttt{k491b\_\allowbreak out.txt}),
 \texttt{rapiditaet\_\allowbreak wand\_\allowbreak h275/} (\texttt{k492\_\allowbreak out.txt}, \texttt{k492b\_\allowbreak out.txt}),
 \texttt{null\_\allowbreak fluss\_\allowbreak h276/} (\texttt{k493\_\allowbreak out.txt}, \texttt{k493b\_\allowbreak out.txt}),
-\texttt{einbahn\_\allowbreak h277/} (\texttt{k494\_\allowbreak out.txt}, \texttt{k494b\_\allowbreak out.txt}).
-Each folder holds the advance note (committed before the computation), the result note and the scripts.  Tools: Python with Wolfram Language cross-checks in all seven
+\texttt{einbahn\_\allowbreak h277/} (\texttt{k494\_\allowbreak out.txt}, \texttt{k494b\_\allowbreak out.txt}),
+\texttt{einbahn\_\allowbreak g\_\allowbreak h278/} (\texttt{k495\_\allowbreak out.txt}, \texttt{k495b\_\allowbreak out.txt}).
+Each folder holds the advance note (committed before the computation), the result note and the scripts.  Tools: Python with Wolfram Language cross-checks in all eight
 tests; Qiskit and the HDL/MMA comparison are not applicable (no circuit, no RUN\_TAPE, no finite search procedure).
 Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r81\_\allowbreak nachtrag\_\allowbreak register/}.
 \par}

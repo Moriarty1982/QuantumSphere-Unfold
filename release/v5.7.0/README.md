@@ -28,11 +28,11 @@ publication each need the author's explicit approval (`AGENTS.md`). The author a
   - r79: H270, OP2 without spectral input: Dirac operator compressed onto the J-antisymmetric sector (exploration, partly holds;
     uniqueness of J, compression vs Schur complement and offset ½ instead of β_sym open).
   - r80: dated prediction register of v5.7.0 (as of 29 November 2026), successor of r75 (which stays visible).
-  - r81: addendum before publication, H271–H277. Sign bit as the named setting SÂ (copy product along the kernel; set and read off
+  - r81: addendum before publication, H271–H278. Sign bit as the named setting SÂ (copy product along the kernel; set and read off
     after the fact; H272: spectrum blind, no mirror, (X₀X₁)X₂ = −τκ); J = −G² − 5/4 the only involution built from G, compression
     = limit of the Schur complement, offset ½ (H274); drifting lepton sectors, minima π/12 and π/6 (H273); rapidity reading
     β = ½ ln 3 (H271, H275, H276 partly hold; it rests on the settings u² = 0 at the wall to M and mirror reading ½; H277: u² = 0 means a wall
-    without return path, and the stock gives no reason for it, refuted).
+    without return path, and the stock gives no reason for it, refuted; H278: the copy-change generator G does not enforce it, partly holds).
 - Package: only the full Companion; build, tests, workflows and guides switched (physics edition sources kept for v5.0.0–v5.6.0).
 
 ## Predictions of this version (summary of r80 with addendum r81)
