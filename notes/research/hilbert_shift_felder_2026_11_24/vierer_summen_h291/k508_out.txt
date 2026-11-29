@@ -1,0 +1,71 @@
+k508 (H291): Vierer-Summen der Phasen
+==============================================================================
+TEIL A: das Gitter der messbaren Phasen
+Geraden der Fano-Ebene (aus dem Produkt, a, b, a XOR b): [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]
+A2  Vierer-Summen chi_L - chi_L': 21; Vierer-Mengen: 7, jede das Komplement einer Geraden: True; je Menge 3 Paarungen, eine je Punkt der Komplement-Geraden
+    Beispiel Menge (4, 5, 6, 7): Austausch von e1: a4 + a5 - a6 - a7; Austausch von e2: a4 - a5 + a6 - a7; Austausch von e3: a4 - a5 - a6 + a7
+A3  Ladung (Summe der Koeffizienten): Geraden [3], Vierer [0]
+A5  (blind) Z^7 / Lambda: Elementarteiler [1, 1, 1, 1, 2, 2, 6], Ordnung 24  (Erwartung 1,1,1,1,2,2,6; Ordnung 24)
+    (Summe m = 0) / Lambda_0 (Vierer allein): Elementarteiler [1, 1, 1, 2, 2, 2], Ordnung 8  (Erwartung (Z2)^3)
+    Vierer erzeugen genau den Teil von Lambda mit Ladung 0: True
+A4  Umeichungen alpha_a -> alpha_a + psi_a mit festem Lambda (psi in Vielfachen von pi/3): 24; alle sind Automorphismen von S (max Abweichung 1.6e-15);
+    Gegenprobe mit 2000 zufaelligen psi (Vielfache von pi/3): keine davon laesst Lambda fest, keine ist Automorphismus (0 Treffer)
+
+A6  (blind laut Vorab; vor dem Lauf auf Papier als falsch erkannt) Sichtbares Gitter K_S je Teilmenge S
+    K_S exakt ueber alle Grade (Nebenklassen-Rechnung), Vergleich mit der Vermutung Lambda_S (Geraden und Vierer in S)
+  1 Feld, S = (1,): Rang 0; Basis (Hermite): leer
+      Elementarteiler von Z^S / K_S (freier Teil Rang 1): []; ggT der Ladungen: 0 -> sieht vom Kopien-Kreis nichts
+      gleich Lambda_S (Geraden und Vierer in S): True;  Aufzaehlung bis Grad 8: alle 0 Kern-Moden in K_S: True; erzeugt K_S ab Grad 0
+  2 Felder, S = (1, 2): Rang 0; Basis (Hermite): leer
+      Elementarteiler von Z^S / K_S (freier Teil Rang 2): []; ggT der Ladungen: 0 -> sieht vom Kopien-Kreis nichts
+      gleich Lambda_S (Geraden und Vierer in S): True;  Aufzaehlung bis Grad 8: alle 0 Kern-Moden in K_S: True; erzeugt K_S ab Grad 0
+  3 auf einer Geraden, S = (1, 2, 3): Rang 1; Basis (Hermite): ['a1 + a2 + a3']
+      Elementarteiler von Z^S / K_S (freier Teil Rang 2): [1]; ggT der Ladungen: 3 -> sieht vom Kopien-Kreis Z_3
+      gleich Lambda_S (Geraden und Vierer in S): True;  Aufzaehlung bis Grad 8: alle 4 Kern-Moden in K_S: True; erzeugt K_S ab Grad 3
+  3 nicht auf einer Geraden, S = (1, 2, 4): Rang 3; Basis (Hermite): ['2a1 + 4a4', '2a2 + 4a4', '6a4']
+      Elementarteiler von Z^S / K_S (freier Teil Rang 0): [2, 2, 6]; ggT der Ladungen: 6 -> sieht vom Kopien-Kreis Z_6
+      gleich Lambda_S (Geraden und Vierer in S): False;  Aufzaehlung bis Grad 8: alle 20 Kern-Moden in K_S: True; erzeugt K_S ab Grad 6
+      NICHT in Lambda_S, Beispiel: - 2a1 + 2a2 (Ladung 0, erscheint bei Grad 6)
+  4 = Komplement einer Geraden, S = (1, 2, 4, 7): Rang 4; Basis (Hermite): ['a1 + a2 + a4 + 3a7', '2a2 + 4a7', '2a4 + 4a7', '6a7']
+      Elementarteiler von Z^S / K_S (freier Teil Rang 0): [1, 2, 2, 6]; ggT der Ladungen: 6 -> sieht vom Kopien-Kreis Z_6
+      gleich Lambda_S (Geraden und Vierer in S): False;  Aufzaehlung bis Grad 7: alle 34 Kern-Moden in K_S: True; erzeugt K_S ab Grad 6
+      NICHT in Lambda_S, Beispiel: - 3a1 - a2 - a4 - a7 (Ladung -6, erscheint bei Grad 6)
+  4 mit einer Geraden, S = (1, 2, 3, 4): Rang 4; Basis (Hermite): ['a1 + a2 + a3', '2a2 + 4a4', '2a3 + 4a4', '6a4']
+      Elementarteiler von Z^S / K_S (freier Teil Rang 0): [1, 2, 2, 6]; ggT der Ladungen: 3 -> sieht vom Kopien-Kreis Z_3
+      gleich Lambda_S (Geraden und Vierer in S): False;  Aufzaehlung bis Grad 7: alle 52 Kern-Moden in K_S: True; erzeugt K_S ab Grad 5
+      NICHT in Lambda_S, Beispiel: a1 - a2 - a3 - 2a4 (Ladung -3, erscheint bei Grad 5)
+  5 Felder, S = (1, 2, 3, 4, 5): Rang 5; Basis (Hermite): ['a1 + a4 + a5', 'a2 + a3 + a4 + 3a5', '2a3 + 4a5', '2a4 + 4a5', '6a5']
+      Elementarteiler von Z^S / K_S (freier Teil Rang 0): [1, 1, 2, 2, 6]; ggT der Ladungen: 3 -> sieht vom Kopien-Kreis Z_3
+      gleich Lambda_S (Geraden und Vierer in S): False;  Aufzaehlung bis Grad 6: alle 92 Kern-Moden in K_S: True; erzeugt K_S ab Grad 5
+      NICHT in Lambda_S, Beispiel: a1 - 2a2 - a4 - a5 (Ladung -3, erscheint bei Grad 5)
+  6 Felder, S = (1, 2, 3, 4, 5, 6): Rang 6; Basis (Hermite): ['a1 + a4 + a5', 'a2 + a4 + a6', 'a3 + a5 + a6', '2a4 + 4a6', '2a5 + 4a6', '6a6']
+      Elementarteiler von Z^S / K_S (freier Teil Rang 0): [1, 1, 1, 2, 2, 6]; ggT der Ladungen: 3 -> sieht vom Kopien-Kreis Z_3
+      gleich Lambda_S (Geraden und Vierer in S): True;  Aufzaehlung bis Grad 5: alle 98 Kern-Moden in K_S: True; erzeugt K_S ab Grad 4
+  7 Felder, S = (1, 2, 3, 4, 5, 6, 7): Rang 7; Basis (Hermite): ['a1 + a6 + a7', 'a2 + a5 + a7', 'a3 + a5 + a6', 'a4 + a5 + a6 + 3a7', '2a5 + 4a7', '2a6 + 4a7', '6a7']
+      Elementarteiler von Z^S / K_S (freier Teil Rang 0): [1, 1, 1, 1, 2, 2, 6]; ggT der Ladungen: 3 -> sieht vom Kopien-Kreis Z_3
+      gleich Lambda_S (Geraden und Vierer in S): True;  Aufzaehlung bis Grad 5: alle 224 Kern-Moden in K_S: True; erzeugt K_S ab Grad 3
+A6 gilt fuer alle Vertreter: False
+A7  2000 zufaellige Woerter (Grad 2 bis 8, sieben Felder), echtes Produkt gegen +- e^(i m.alpha) am vorhergesagten Ort: max Abweichung 5.0e-15 (270 Woerter enden im Kern)
+K1 (A1 bis A7): False
+
+==============================================================================
+TEIL B: die Mischung
+B1  ein Sektor auf einer Geraden, Generation k mit Phase -delta + 2 pi k/3 (Grad bis 6):
+    Moden in delta: [3, 6]  (nur Vielfache von 3: True)
+B4  (blind) zwei Sektoren; Moden (m_Im, m_Re) des Kernanteils in (delta_Im, delta_Re)
+  dieselbe Gerade (6 Zuordnungen, Grad bis 3): Moden [(0, 3), (1, -1), (1, 2), (2, 1), (3, 0)]
+      Ladungen m_Im + m_Re: [0, 3] -> nur 0 oder Vielfache von 3: True; verschiedene Modenmengen ueber die Zuordnungen: 1
+  B5  am Registerpunkt: Woerter mit Kernanteil, nach Koeffizient j von phi in arg(Kern) = Baumzahl + j phi: {-3: 288, 0: 72, 3: 288}
+      Baumzahl ist immer ein Vielfaches von pi/12: True
+  zwei Geraden mit gemeinsamem Punkt e1 (36 Zuordnungen, Grad bis 4): Moden [(0, 3), (1, -1), (1, 2), (2, -2), (2, 1), (3, 0)]
+      Ladungen m_Im + m_Re: [0, 3] -> nur 0 oder Vielfache von 3: True; verschiedene Modenmengen ueber die Zuordnungen: 1
+  B5  am Registerpunkt: Woerter mit Kernanteil, nach Koeffizient j von phi in arg(Kern) = Baumzahl + j phi: {-3: 864, 0: 31968, 3: 864}
+      Baumzahl ist immer ein Vielfaches von pi/12: True
+K2 (B4: nur Ladung 0 oder Vielfache von 3): True
+K3 (ein Vierer-Wert, der kein Vielfaches von pi/12 ist, oder eine Bedingung an phi): False
+
+B3  gemeinsamer Versatz = eine Phase e^(i phi) auf ganz C^7 (Kern fest), angewandt auf die Baumfelder beider Sektoren: Abweichung 3.3e-16
+    diese Phase ist kein Automorphismus; ihr Leck (H238) ist 42 sin^2(3 phi) = 0.5893
+    Tripel-Summen am Registerpunkt: 3 delta_Im = pi/4 - 3 phi = 38.197 Grad, 3 delta_Re = pi/2 - 3 phi = 83.197 Grad; Vierer zwischen den Sektoren: 3 (delta_Re - delta_Im) = 45.0 Grad, ohne phi
+
+URTEIL nach Vorab-Notiz: K1=False (A5=True, A6=False), K2=True, K3=False -> widerlegt
