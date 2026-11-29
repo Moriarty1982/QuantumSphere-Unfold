@@ -1,5 +1,16 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Vorzeichen aus der Stabilität (29.11.2026, Test H256/k473)
+**Urteil: trägt teilweise** (Vorab 3a760c4; Python und Wolfram stimmen). Vom Autor gewählter Ast nach der Bilanz in H255.
+- Prinzip: Die Störung koppelt über c·‖C + P‖² mit c > 0 an den geladenen Sektor und läuft daher gegen dessen Umlauf. Der Umlauf hat das Vorzeichen von
+  sin δ_e, und das ist seit H222/H245 hergeleitet.
+- Am ungestörten Vakuum wählt das Prinzip genau das Daten-Vorzeichen (a = −30°), auch auf der Massenebene. Auf dem verworfenen Zweig wählte es das andere.
+  Für den Einzelkantenstrom der Knotenkopie ist die Orientierungsfrage aus H255 damit gegenstandslos.
+- Grenze: Nach dem Nachfitten der Massen ist ‖C + P‖² = Σ(Wurzeln)² für beide Vorzeichen gleich. Die Energie wählt dann nichts mehr; „Gegenumlauf“
+  bleibt eine Regel mit klarer Lesart, kein Minimum.
+- Bilanz-Nachtrag: Ein echtes Minimum bräuchte eine Energie, die nicht nur vom Spektrum abhängt, also eine neue Wirkung. Empfehlung: Strang ruhen lassen.
+  OP4 bleibt offen.
+
 ### θ₁₂-Störung: Faktor 2/3 und Vorzeichenbit (29.11.2026, Test H255/k472, mit Bilanz der Setzungen)
 **Urteil: trägt teilweise** (Vorab 6883c6c; Python und Wolfram stimmen, Wolfram exakt in x).
 - Der Faktor 2/3 aus H254 folgt nicht aus der dualen Rahmenbasis der drei Kopien: Liest man N̂ ebenso, liegt das Massenverhältnis Δm²₂₁/Δm²₃₁ 55σ daneben.
