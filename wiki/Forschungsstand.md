@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Vorzeichenbit noch einmal gesucht (29.11.2026, Test H268/k485)
+**Widerlegt nach Vorab** (Vorab 17d94ee; Python und Wolfram stimmen).
+- Alle 24 Kombinationen aus Störungsvorzeichen s, N̂-Vorzeichen s_b, Zuordnung π (Kopie = Generation) und komplexer Konjugation K blind gerechnet: 6 passen,
+  alle mit s = +1; von den 12 mit s = −1 passt keine (θ₁₃ −22σ…−26σ).
+- Exakt: Konjugation bildet (δ_e, s) auf (−δ_e, −s) ab, bei gleichen Winkeln und δ_CP → −δ_CP. Die Daten verlangen s · sign(δ_e) = +1.
+- Das Bit ist damit physikalisch: die relative Orientierung der Brannen-Phase der geladenen Leptonen gegen die Kopien-Ströme, nicht das Vorzeichen von δ_CP.
+  „Widerlegt“, weil auch die schon ausgeschlossene Zuordnung Z11 passt (leicht andere Winkel). Empfehlung: ruhen; Frage an die Feldgleichung. OP4 bleibt offen.
+
 ### θ₁₂-Störung: Hand des Flavor-i aus der Feldgleichung (29.11.2026, Test H267/k484)
 **Trägt teilweise** (Vorab a6fabbb; Python und Wolfram stimmen).
 - Exakt: Der Kopienwechsel-Erzeuger G = −½L(e₈) − R(e₈) ist auf dem Kern −(3/2)L(e₈), auf den Richtungen +(1/2)L(e₈): Kern und Richtungen laufen −3 : 1,
