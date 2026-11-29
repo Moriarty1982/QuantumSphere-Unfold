@@ -217,6 +217,14 @@ einseitige Verschiebung, die die Richtung mitnimmt, verletzt Koide um 1700 bis 1
 φ bleibt Messzahl, OP3 bleibt offen. Notwendige Bedingung für später: eine reine Richtungsdrehung, die den Kern bei 45° lässt.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_streuung_h292/Ergebnis_H292_Kern_Streuung.md)
 
+**Test H294, 29.11.2026 (k511, widerlegt; Kandidaten blind, Sätze nicht blind):** Für OP3. Umgekehrte Variante zu H292: Der Kern bleibt
+scharf, die Richtungsphase ist gemischt. Das Feldmittel verletzt Koide (höchstens 0,32° zwischen zwei Phasen). Als Mischung der Massen
+gibt es keinen Treffer, und nachträglich exakt: Jede Phase mit |δ| < π/12 ist ein Eckpunkt der Menge aller Mischungen; das Spektrum der
+geladenen Leptonen lässt sich durch keine Verteilung der Richtungsphase darstellen. Die normierte Überlagerung ist eine Drehung mit
+freiem Gewicht; unter 1656 Kandidaten (auch β_sym als Wahrscheinlichkeit) kein Treffer. Kern und Richtung sind scharf, φ ist ein fester
+Drehwinkel. φ bleibt Messzahl, OP3 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/richtung_mischung_h294/Ergebnis_H294_Richtung_Mischung.md)
+
 **Test H236, 28.11.2026 (k451):** Für OP3. Doppelzählung geklärt: φ trägt den Lepton-Versatz, q (H167) ist nur das Vorzeichen der Zweigwahl (2σ-Bereich q ∈ [−0,029; 0]); kein Urteil aus H221–H235 kippt, H227-Vorhersagen unverändert — trägt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/doppelzaehlung_h236/`.
 
 **Test H235, 28.11.2026 (k450):** Für OP3. Casimir-Verdrehung mit Zählgewichten (Im 2, Re 1) bricht den Sektortausch, aber ein reiner φ-Term lässt x_ν,pred = 0,0630 (+9,2σ) unverändert, und x ist nur lokal stabil — widerlegt. Nachträglich: q-Fit (H167) und φ tragen den Versatz im H225-Modell doppelt. OP3 offen; `notes/research/hilbert_shift_felder_2026_11_24/casimir_verdrehung_h235/`.
