@@ -1,5 +1,8 @@
 # Physik-Artikel „One Object, Three Frames“, Fassung 1.3.0: Vorbereitung
 
+**Reserviert am 29.11.2026 (Freigabe des Autors):** Zenodo-Entwurf 24648450, Version-DOI 10.5281/zenodo.24648450 (Workflow „Zenodo Release“, Lauf 46248616992, neue Version von 24632621). Gestempelt mit `tools/paper_release.py stamp`; Payload mit `build --final` (48 Seiten, 0 overfull) unter `release/physics-standalone-v1.3.0/`. Ab jetzt nur `deposition_id=24648450`. DOIs gegenseitig verlinkt: Companion v5.7.0 (10.5281/zenodo.24648448) `isSupplementedBy` diesen Artikel und den Preprint 0.6.0 (10.5281/zenodo.24648449); dieser Artikel `isSupplementTo` den Companion und `references` den Preprint.
+
+
 **Status (29.11.2026): Entwurf, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt. Vorfassung: 1.2.0, Record 24632621,
 Version-DOI 10.5281/zenodo.24632621 (veröffentlicht 28.11.2026); Concept-DOI des Records 10.5281/zenodo.24539643.
 Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“.

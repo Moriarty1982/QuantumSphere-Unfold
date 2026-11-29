@@ -1,5 +1,8 @@
 # Quantum Sphaera Companion v5.7.0 — PREPARATION
 
+**Reserved on 29 November 2026 with the author's approval:** Zenodo draft 24648448, version DOI 10.5281/zenodo.24648448 (workflow "Zenodo Release", run 46248613309, new version of 24632437). From now on use `deposition_id=24648448`, never `new_version_of`. Nothing uploaded yet. DOI stamped in `qam/editions/v5_release.json` (version 5.7.0, so the paired build now produces only the full Companion), the metadata description and `isSupplementedBy` entries (preprint 0.6.0 10.5281/zenodo.24648449, One Object, Three Frames 1.3.0 10.5281/zenodo.24648450), `.zenodo.json`, `CITATION.cff`, `working-preamble.tex`, `DOI_ROLES` in `tools/qs.py`, the register `qam/recipes/data/register_v5_7_0.json` (frozen hash renewed) and `AGENTS.md`. `package_source_commit` of the register is set after publication.
+
+
 Status (29 November 2026): release files prepared on branch and PR. **No Zenodo step has been taken.** Reservation, upload and
 publication each need the author's explicit approval (`AGENTS.md`). The author approved the preparation of this version on
 29 November 2026 ("ja, bereite es vor").

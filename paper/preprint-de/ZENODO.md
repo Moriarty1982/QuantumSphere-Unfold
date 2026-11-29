@@ -1,3 +1,5 @@
+**Reserviert am 29.11.2026:** Version-DOI 10.5281/zenodo.24648449; Companion v5.7.0 10.5281/zenodo.24648448 (isSupplementTo), „One Object, Three Frames“ 1.3.0 10.5281/zenodo.24648450 (references). Die Platzhalter weiter unten sind damit ersetzt; Links auf 9381927 gepinnt.
+
 # Zenodo-Angaben zur Fassung 0.6.0
 
 **Status:** vorbereitet am 29.11.2026 (Entwurf); nicht reserviert, nicht hochgeladen, nicht veröffentlicht. Es gibt keinen Zenodo-Entwurf und
