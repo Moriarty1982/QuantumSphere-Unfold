@@ -1,0 +1,28 @@
+N1 V3: dieselben Zustände, um 45 Grad gedrehte Namen
+  [ok] (b_S', b_C') = (b_C, b_S): die Achsen tauschen die Namen
+  [ok] r70-Frames in den neuen Namen: E' steht senkrecht auf B'
+  [ok] |B'|^2/|E'|^2 = (1 - cos theta)/(1 + cos theta) = tan^2(theta/2)
+  [ok] bei M (cos theta = 1/gamma_L): |B'|/|E'| = beta_sym
+    Lesart: r70 und H296 beschreiben dieselben vier Zustände; H296 nennt den Inhalt des Kompensator-Ports elektrisch.
+  [ok] J_B in den neuen Namen: E' -> E', B' -> -B' (wirkt dort wie z -> konj z)
+N2 Forderung des Hauptkorpus (r02.3): J ist eine Involution, die Materie und Tachyon tauscht
+  [ok] J_B: s -> -konj(s) (Re s wechselt das Vorzeichen, Im s bleibt)
+  [ok] T:   s ->  konj(s) (Re s bleibt, Im s wechselt das Vorzeichen)
+    Mit der Arbeitszuordnung r07 (Materie s > 0, Tachyon s < 0) tauscht nur J_B die Sektoren.
+    Frames auf b_S (V1): J_B tauscht M und T (k514 A2)  -> Forderung an den Frames erfüllt.
+    Frames auf b_C (r70, V3): J_B lässt M und T fest (k514 A2, r70.1(d)) -> Forderung an den Frames nicht erfüllt;
+    r28 hatte deshalb die Tachyon-Abbildung durch D ersetzt (D^2 = -1, keine Involution auf dem Feld).
+N3 V1: was der Kompensator C_HC = 1/2(1 + J_B) an den b_S-Frames tut
+    R: Anteil im Kompensator-Port 1/2, im Partner-Port 1/2; behaltener Teil (b_S, b_C) = (0, 1), entfernter Teil = (0, -1)
+  [ok] R: C5_M = C5_T = 1/2 (Anteile im Sinn von v4.10.0-r21.1); behaltener Teil bei b_C = +1, entfernter bei b_C = -1
+    M: Anteil im Kompensator-Port 1/2, im Partner-Port 1/2; behaltener Teil (b_S, b_C) = (0, 1), entfernter Teil = (0, -1)
+  [ok] M: C5_M = C5_T = 1/2 (Anteile im Sinn von v4.10.0-r21.1); behaltener Teil bei b_C = +1, entfernter bei b_C = -1
+    P: Anteil im Kompensator-Port 1/2, im Partner-Port 1/2; behaltener Teil (b_S, b_C) = (0, 1), entfernter Teil = (0, -1)
+  [ok] P: C5_M = C5_T = 1/2 (Anteile im Sinn von v4.10.0-r21.1); behaltener Teil bei b_C = +1, entfernter bei b_C = -1
+    T: Anteil im Kompensator-Port 1/2, im Partner-Port 1/2; behaltener Teil (b_S, b_C) = (0, 1), entfernter Teil = (0, -1)
+  [ok] T: C5_M = C5_T = 1/2 (Anteile im Sinn von v4.10.0-r21.1); behaltener Teil bei b_C = +1, entfernter bei b_C = -1
+    Lesart: Der Kompensator bildet den unter J_B geraden Teil, also das, was M und T gemeinsam haben.
+    Er unterscheidet die Frames nicht; die Typung 'C5_M liest M, C5_T liest T' (v4.10.0-r21.1) gilt unter V1 nicht mehr,
+    die Anteile heißen dann 'J_B-gerade' und 'J_B-ungerade'. Die Sätze über 1/2(1 +- b_C) selbst bleiben.
+
+Prüfungen: 11/11 ok
