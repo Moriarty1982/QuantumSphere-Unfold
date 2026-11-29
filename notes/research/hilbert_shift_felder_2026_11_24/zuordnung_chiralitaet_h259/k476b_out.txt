@@ -1,0 +1,7 @@
+(Lauf über den Wolfram-Kernel des MCP-Evaluators, 2026-11-29; wolframscript fehlt im Container. Print per Sow/Reap, gemeinsamer Lauf mit der Gegenprobe des Parallel-Tests. Warnung "Global symbols ... undefined" ist ein Evaluator-Hinweis.)
+H259: Kernphase(eps) - Kernphase(0), Reihe (r = 1, delta_e = 133 Grad): (13*Pi)/60 + Arg[-9*(-1)^(47/180)*Sqrt[2]*(2*(-1)^(47/90) + eps^2*k^2) + (2*I)*Sqrt[3]*eps^3*k^3*Sin[3*a]]
+H259 allgemein (r, delta_e beliebig): Im log(Produkt/Produkt0) bis eps^2 = Arg[9*Sqrt[2]*r*(E^((2*I)*d)*eps^2*k^2 + 2*r^2) + (2*I)*Sqrt[3]*E^((3*I)*d)*eps^3*k^3*Sin[3*a]];  haengt von a ab? False
+   (Lesart: Das Dreierprodukt ist exakt 9√2 r (2r² + e^{2id} eps² k²) + 2i√3 e^{3id} eps³ k³ sin 3a. Die Richtung a tritt erst in dritter Ordnung auf, über sin 3a;
+    Achtung Beschriftung: Gedruckt wird FreeQ[s2, a]; "False" heißt also „nicht frei von a“. Die a-Abhängigkeit steckt allein im mitgeführten eps³-Term
+    (sin 3a); bis eps² ist der Ausdruck frei von a.)
+Kontrolle Umlauf: erste Ordnung = (((-3*I)/2)*r^2*Derivative[1][Arg][r^3/(2*Sqrt[2]*E^((3*I)*d))])/E^((2*I)*d)   (≠ 0: der Umlauf ändert die Kernphase in erster Ordnung)

@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Zuordnung aus der Chiralität? Kraftkopplung (29.11.2026, Tests H259/k476 und H260/k477)
+**H259 widerlegt, H260 trägt teilweise** (Vorab 0386134; Python und Wolfram stimmen). Die zwei offenen Prinzipien aus H258.
+- H259: Die Kernphase der Feldgleichung (Dreierprodukt im Ladungssektor) ist in erster und zweiter Ordnung blind für die Richtung der Störung in G_anti;
+  die Richtung tritt exakt erst in dritter Ordnung über sin 3a auf. Sie wählt nicht zwischen den Fenster-Zuordnungen. Nachträglich: Der sin 3a-Term sieht das
+  Vorzeichenbit; das Datenvorzeichen läuft gegen die L(e₈)-Kernphase (wie H255).
+- H260: Koppelt die Störung an die Kraft des symmetrischen Kopien-Potentials (V = cos 6δ), fällt der Baum-Anteil von selbst weg; Lage −30° ∓ x im Fenster,
+  θ₁₂ +0,02σ bzw. +0,40σ (Regel iv). Die Kraft ist Versatz mal Steifigkeit 36; mit λ = 1/V″ wird daraus die Versatzkopplung mit Faktor 2/3.
+- Knotenkopie (−30°), Versatz (−30° ∓ x/2) und Kraft (−30° ∓ x) sind dieselbe Kopplung an Baum, Mittelpunkt und Vakuum. Offen: Stärke, Vorzeichen,
+  Zuordnung. OP4 bleibt offen.
+
 ### θ₁₂-Störung: Kopien-Amplituden als eigener Freiheitsgrad (29.11.2026, Test H258/k475)
 **Urteil: trägt teilweise** (Vorab c5742dc; Python und Wolfram stimmen). Marcs Wahl nach H257.
 - Die Kopien-Amplituden koppeln über eine S₃-äquivariante lineare Abbildung an die Kantenströme. Damit ist die Wurzel aus H257 weg: beide Anteile der Störung
