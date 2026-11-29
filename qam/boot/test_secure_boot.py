@@ -18,16 +18,32 @@ class SecureBoot(unittest.TestCase):
         self.assertIn("r67.P", statements["register v5.6.0 H96-Omega-m"]["kernel"])
         self.assertEqual(statements["store postulate-frame-equality-r63-7"]["kernel"], ["J"])
 
-    def test_old_kernel_stays_sealed_and_boots(self):
-        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v1"])
+    def test_old_kernels_stay_sealed_and_boot(self):
+        for version in ("kernel-v1", "kernel-v2"):
+            kernel = sb.load_kernel(sb.KERNEL_FILES[version])
+            result = sb.boot(kernel)
+            self.assertTrue(result["passed"], result["rejections"])
+            self.assertEqual(result["kernel_hash"], sb.SEALS[version])
+            self.assertEqual(sb.REPORT_FILES[version].read_text(encoding="utf-8"),
+                             sb.report_markdown(result, kernel))
+            self.assertFalse(any(item["kind"] == "figure" for item in result["statements"]))
+
+    def test_figures_rest_on_the_kernel(self):
+        result = sb.boot()
+        figures = {item["statement"]: item["kernel"] for item in result["statements"] if item["kind"] == "figure"}
+        from qam.tools import plot_figures
+        self.assertEqual(set(figures), {f"figure {name}" for name in plot_figures.FIGURES})
+        self.assertEqual(figures["figure frames_gesamt"], ["frames-doublet-F", "r67.P"])
+        self.assertIn("bands-S4-coupling-free", figures["figure baender_verformung"])
+        kernel = copy.deepcopy(sb.load_kernel())
+        kernel["set"] = [e for e in kernel["set"] if e["id"] != "frames-doublet-F"]
         result = sb.boot(kernel)
-        self.assertTrue(result["passed"], result["rejections"])
-        self.assertEqual(result["kernel_hash"], sb.SEALS["kernel-v1"])
-        self.assertEqual(sb.REPORT_FILES["kernel-v1"].read_text(encoding="utf-8"), sb.report_markdown(result, kernel))
+        self.assertTrue(any(r["where"] == "figure frames_A_kugel" and "Convention F" in r["reason"]
+                            for r in result["rejections"]))
 
     def test_kernel_v2_adds_the_bilanz_settings(self):
         old = {e["id"] for e in sb.load_kernel(sb.KERNEL_FILES["kernel-v1"])["set"]}
-        new = {e["id"]: e for e in sb.load_kernel()["set"]}
+        new = {e["id"]: e for e in sb.load_kernel(sb.KERNEL_FILES["kernel-v2"])["set"]}
         self.assertEqual(set(new) - old, {"z3-charged-perturbation", "kernel-start-F0", "brannen-normalization",
                                           "copy-index-labeling", "dual-kernel-phase", "anchor-hub-or-tree",
                                           "theta13-fixed-by-phi"})
