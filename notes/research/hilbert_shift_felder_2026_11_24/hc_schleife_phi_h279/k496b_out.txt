@@ -1,0 +1,23 @@
+Tatsaechliche Ausgabe (Wolfram-Kernel ueber das Wolfram-MCP, 29.11.2026; in drei Aufrufen ausgefuehrt, Inhalt wie k496b_gegenprobe.wl).
+Warnungen: Power::infy / Infinity::indet beim Solve in W1 (Randwerte b = -1 bzw. a = 0 in den Zwischenausdruecken; das Ergebnis selbst ist endlich);
+ein erster Versuch von W3 V3 mit N[..., 30] innerhalb von Nest verlor die Genauigkeit (Indeterminate) und wurde mit Maschinengenauigkeit wiederholt.
+
+W1 L2-Fixpunkt: {{b -> ConditionalExpression[Piecewise[{{1/(1 + 2 Sin[a]), 2 Cos[2 a] > 1}}, 1/(1 - 2 Sin[a])], a > 0 && 6 a < Pi]},
+                 {b -> ConditionalExpression[1/(-1 + 2 Cos[2 a]) + 2 Sin[a]/Abs[1 - 2 Cos[2 a]], Pi/6 < a < Pi/4]}}
+   (beide Zweige sind auf ihrem Bereich gleich 1/(1 + 2 Sin[a]))
+W1b b*=1/(1+2 Sin a) Rest: 0
+W2 R1 Fixpunkt alpha (0,pi/2): a == Pi/6
+W2 R2 Fixpunkt alpha (0,pi/2): a == Pi/6
+W3 V1: b* = 0.498955573959, beta = 0.5781542691, beta/bsym-1 = 0.0523268
+W3 V2+: b* = 0.478896390616, beta = 0.5935990075, beta/bsym-1 = 0.0804385
+W3 V2-: b* = 0.524979280379, beta = 0.5581157842, beta/bsym-1 = 0.0158538
+W3 V4+: b* = 0.528369163484, beta = 0.5555037090, beta/bsym-1 = 0.0110994
+W3 V4-: b* = 0.472412996458, beta = 0.5985938124, beta/bsym-1 = 0.0895298
+W3 V3: b* = 0.484175031526 (Start 0,9: 0.484175031526), beta = 0.5895336776, beta/bsym-1 = 0.073039
+W4 B1 w fuer x: -1.605770994
+W4b phi*(w) Grenzen: w->0 Pi/6, w->Inf Pi/12
+W5 C1 Ueberlapp: 0
+W5b Norm^2 = 6: 6
+W6 C2 lambda=35,5: {-39.352267850560850933, {a -> 0.38877175043440444155, b -> 0.39662641116365554318}} Mittel 0.3926990808 Delta 0.00785466 pi/8 = 0.3926990817
+W6b C2 lambda=10: Delta 0.0259905 Mittel 0.3926990814
+W7 C1 Maximum von O1 bei b - a = {{b -> (12 a + Pi)/12}}
