@@ -11,6 +11,7 @@ from qam.tools.qamhash import verify
 ROOT = Path(__file__).resolve().parents[2]
 CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
+FROZEN_V570 = "a5352ae7fae58b30408e09f3d7147aec50d37a50b3ca9719835e46e29ca78954"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -64,6 +65,90 @@ class RegisterIntegrity(unittest.TestCase):
         entry = next(e for e in pr.load_register("v5.6.0")["entries"] if e["id"] == "H206-H208-s12")
         self.assertIn("0.3036", entry["refuted_if"])
         self.assertFalse(corrections["C-r76-branch-sign"]["values_change"])
+
+
+class RegisterV570(unittest.TestCase):
+    """Register r80 (v5.7.0): successor of r75; v5.6.0 stays frozen and unchanged."""
+
+    def setUp(self):
+        self.old = pr.load_register("v5.6.0")
+        self.new = pr.load_register("v5.7.0")
+        self.entries = {e["id"]: e for e in self.new["entries"]}
+
+    def test_frozen_and_successor(self):
+        self.assertEqual(pr.FROZEN["v5.7.0"], FROZEN_V570)
+        self.assertEqual(pr.check_frozen(self.new), FROZEN_V570)
+        self.assertEqual(pr.check_frozen(self.old), FROZEN_V560)
+        self.assertEqual((self.new["round"], self.new["published"]), ("v4.10.0-r80", "2026-11-29"))
+        self.assertEqual(self.new["predecessor"]["doi"], self.old["doi"])
+        self.assertEqual(len(self.new["entries"]), 27)
+
+    def test_unchanged_rows_are_copies_of_r75(self):
+        old = {e["id"]: e for e in self.old["entries"]}
+        unchanged = [e for e in self.new["entries"] if e["change"] == "unchanged"]
+        self.assertEqual(len(unchanged), 22)
+        for entry in unchanged:
+            self.assertEqual({k: v for k, v in entry.items() if k != "change"}, old[entry["id"]])
+        # H227 values are unchanged; only the class of the branch sign moves (r76.9, r80.5).
+        self.assertEqual(self.entries["H227-sum-mnu"]["prediction"], {"kind": "value", "value": "59.30", "sigma": "0.24"})
+        row = self.new["dependencies"]["H227"]
+        self.assertNotIn("branch sign (author)", row["set"])
+        self.assertIn("N-hat real (H173)", row["set"])
+        self.assertTrue(any("branch sign as consequence" in item for item in row["derived"]))
+
+    def test_withdrawn_and_new_rows_with_reasons(self):
+        self.assertNotIn("H206-H208-s12", self.entries)
+        (withdrawn,) = self.new["withdrawn"]
+        self.assertEqual((withdrawn["id"], withdrawn["reason"]), ("H206-H208-s12", "error"))
+        self.assertEqual(withdrawn["reason_text"],
+                         "error of scope in H208 (incomplete search), found through progress of the model (H246)")
+        values = {i: self.entries[i]["prediction"].get("value") or self.entries[i]["prediction"]["values"]
+                  for i in ("K2-min-s12", "Full-s12", "Full-s13", "Full-s23", "Full-delta")}
+        self.assertEqual(values, {"K2-min-s12": {"kappa_pinned_theta13": "0.3195", "strength_tan_phi": "0.3198"},
+                                  "Full-s12": "0.30405", "Full-s13": "0.02180", "Full-s23": "0.49449",
+                                  "Full-delta": {"plus": "101.5", "with_H125": "258.5"}})
+        for ident in values:
+            self.assertEqual((self.entries[ident]["change"], self.entries[ident]["fixed"]), ("new", "2026-11-29"))
+        reasons = {c["row"]: c["reason"] for c in self.new["changes"]}
+        self.assertEqual(reasons["r75.3: sin^2 theta_12, structural reading H206-H208"], "error")
+        self.assertEqual(reasons["sin^2 theta_12, full model"], "model progress")
+        self.assertIn("share 2/3 (H261)", self.new["dependencies"]["full-model"]["set"])
+
+    def test_corrections_entered_in_v570(self):
+        corrections = {item["id"]: item for item in pr.load_corrections()}
+        self.assertEqual(corrections["C-r76-branch-sign"]["entered_in"], "v5.7.0")
+        fork = corrections["C-H246-theta12-fork"]
+        self.assertEqual((fork["reason"], fork["entered_in"], fork["new_entries"]), ("error", "v5.7.0", ["K2-min-s12"]))
+        self.assertEqual(fork["status_history"][0]["reason"], "model progress")
+        full = corrections["C-r78-full-model"]
+        self.assertEqual((full["reason"], full["entries"]), ("model progress", []))
+
+    def test_qam_record_v570(self):
+        path = pr.DATA / "register_v5_7_0.qam"
+        _, claims, _, errors = verify(str(path))
+        self.assertEqual(errors, [])
+        text, claim_hashes = pr.qam_record(self.new)
+        self.assertEqual(path.read_text(encoding="utf-8"), text)
+        claim = {c["key"]: c for c in claims}["pred_Full_s13"]
+        self.assertEqual(set(claim["inputs"]), {"phi", "pole_masses", "dm2_21", "dm2_31"})
+        self.assertEqual(claim["status"], "conditional")
+        self.assertEqual(claim_hashes["Full-s13"], claim["hash"])
+
+    def test_compare_new_rows(self):
+        def run(entry, measurement):
+            return pr.compare_measurement(request(entry, measurement, version="v5.7.0"))
+        ok = run("Full-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO"))
+        self.assertEqual(ok["result"]["verdict"], "compatible")
+        self.assertEqual(ok["result"]["entry"]["introduced_by"][0]["id"], "C-r78-full-model")
+        minimal = run("K2-min-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO"))
+        self.assertEqual(minimal["result"]["verdict"], "refuted")
+        delta = run("Full-delta", value("delta_CP_deg", "250", "10"))
+        self.assertEqual(delta["result"]["verdict"], "partly refuted")
+        before = run("Full-s13", value("sin2_theta13", "0.0220", "0.0005", day="2026-11-01"))
+        self.assertFalse(before["result"]["counts_as_test"])
+        # The same measurement still runs against the frozen v5.6.0 row of H206-H208 (r75.1(d)).
+        frozen = pr.compare_measurement(request("H206-H208-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO")))
+        self.assertEqual(frozen["result"]["verdict"], "undecided")
 
 
 class Comparison(unittest.TestCase):

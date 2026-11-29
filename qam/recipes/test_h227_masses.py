@@ -213,6 +213,16 @@ class FrozenRegisterBinding(unittest.TestCase):
         self.assertEqual((bb["low"], bb["high"]), (c["H227-m-betabeta"]["min"], c["H227-m-betabeta"]["max"]))
         self.assertEqual(set(h227._frozen_entry_hashes()), set(c))
 
+    def test_h227_rows_unchanged_in_v570(self):
+        # r80.3/r80.5: the H227 rows of the v5.7.0 register are the v5.6.0 rows (only the branch-sign class moves).
+        from qam.recipes import prediction_register as pr
+        old = {e["id"]: e for e in pr.load_register("v5.6.0")["entries"]}
+        new = {e["id"]: e for e in pr.load_register("v5.7.0")["entries"]}
+        for rid in h227.REGISTER_V5_6_0:
+            self.assertEqual(new[rid]["change"], "unchanged")
+            self.assertEqual({k: v for k, v in new[rid].items() if k != "change"}, old[rid])
+        self.assertTrue(all(row["match"] for row in h227.register_check(h227.default_inputs()).values()))
+
 
 if __name__ == "__main__":
     unittest.main()

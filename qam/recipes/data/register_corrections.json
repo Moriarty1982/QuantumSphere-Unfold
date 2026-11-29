@@ -10,9 +10,13 @@
       "entries": ["H227-ordering", "H227-sum-mnu", "H227-masses", "H227-m-beta", "H227-m-betabeta"],
       "reason": "model progress",
       "source": "v4.10.0-r76 (r76.9, r76 update of the register r75); H245 (k462), author decision 28 Nov 2026, 22:37",
-      "status": "recorded in round r76; enters the register of the next version",
+      "status": "recorded in round r76; entered in the register v5.7.0 (r80.2, r80.4, r80.5)",
       "change": "The branch sign moves from 'set' to 'derived as consequence of the validity conditions' (sqrt m >= 0 in the Im sector, N-hat real in the Re sector, setting H173); phi > 0 now follows. No value, criterion or date changes.",
-      "values_change": false
+      "values_change": false,
+      "entered_in": "v5.7.0",
+      "status_history": [
+        {"date": "2026-11-28", "status": "recorded in round r76; enters the register of the next version"}
+      ]
     },
     {
       "id": "C-H246-theta12-fork",
@@ -20,9 +24,9 @@
       "frozen_version": "v5.6.0",
       "targets": ["r75.3:sin^2 theta_12, structural reading H206-H208", "r75.4:H206-H208"],
       "entries": ["H206-H208-s12"],
-      "reason": "model progress",
+      "reason": "error",
       "source": "H246 (k463), result note notes/research/hilbert_shift_felder_2026_11_24/theta12_z3_h246/Ergebnis_H246_Theta12_Z3.md, PR #434",
-      "status": "pending; to be entered in the register of the next version",
+      "status": "recorded in round r77 (r77.1a); entered in the register v5.7.0 (r80.3, r80.5): H206-H208-s12 withdrawn, K2-min-s12 new",
       "change": "The floor 0.3155 and the fork theta_12 <-> delta_CP of H208 hold only for single directions and pairs; with more than two directions the central value is reachable with conserved masses and nearly maximal CP. The correlation is no longer a structural prediction. What remains of H208: v_0 is exactly an eigenvector (|U_e1|^2 = 2/3 at tree) and the minimal prediction with K_2 alone, sin^2 theta_12 = 0.3195 (not blind, +2.5 sigma).",
       "values_change": true,
       "proposed_entry": {
@@ -30,7 +34,28 @@
         "prediction": {"kind": "value", "value": "0.3195", "sigma": "0"},
         "blindness": "not blind (H246)",
         "criterion": "to be fixed in the advance note of the next version; none is set here"
-      }
+      },
+      "reason_text": "error of scope in H208 (incomplete search), found through progress of the model (H246)",
+      "reason_source": "r77.1a (reason under r75.1(c)) and r80.5 (classified as error: H208 searched only single directions and pairs)",
+      "entered_in": "v5.7.0",
+      "new_entries": ["K2-min-s12"],
+      "status_history": [
+        {"date": "2026-11-28", "status": "pending; to be entered in the register of the next version", "reason": "model progress", "superseded": "2026-11-29: reason classified as error found through model progress, uniform with r77.1a and r80.5"}
+      ]
+    },
+    {
+      "id": "C-r78-full-model",
+      "date": "2026-11-29",
+      "frozen_version": "v5.6.0",
+      "targets": ["r75.2: new inputs (G_anti, dictionary, copy = generation, share 2/3, sign bit open)", "r75.3: new rows sin^2 theta_12, sin^2 theta_13, sin^2 theta_23, delta_CP of the full mixing model"],
+      "entries": [],
+      "reason": "model progress",
+      "source": "theta_12 strand H254-H269, rounds r77 and r78 (position Z01, H263; strength from the share 2/3, H261; H264, H265, H268); k478_out.txt, k480_out.txt, k485_out.txt",
+      "status": "entered in the register v5.7.0 (r80.2-r80.5)",
+      "entered_in": "v5.7.0",
+      "new_entries": ["Full-s12", "Full-s13", "Full-s23", "Full-delta"],
+      "change": "New rows, no frozen v5.6.0 entry is changed: sin^2 theta_12 = 0.30405, sin^2 theta_13 = 0.02180 (a prediction again: H261 replaces rule (iv), under which theta_13 was an input), sin^2 theta_23 = 0.49449, |delta_CP| = 101.5 deg with sign not fixed (258.5 deg only together with H125). Not blind (Z01 and the factor 2/3 known since H254, sign bit chosen by today's theta_13); criteria (> 3 sigma; for delta_CP both signs excluded at >= 3 sigma) fixed in r80.3; they count only against data published after v5.7.0.",
+      "values_change": false
     }
   ]
 }

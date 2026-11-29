@@ -1,14 +1,16 @@
-"""Machine-checkable prediction register (round v4.10.0-r75, version v5.6.0).
+"""Machine-checkable prediction registers (v4.10.0-r75 for v5.6.0, v4.10.0-r80 for v5.7.0).
 
 The register in ``data/register_v5_6_0.json`` copies r75.2-r75.4 of the
-Companion: every prediction is its own entry with version, DOI, fixing date,
+Companion, ``data/register_v5_7_0.json`` copies r80.2-r80.5 (successor; r75 stays
+frozen and visible): every prediction is its own entry with version, DOI, fixing date,
 deciding data, refutation criterion and the classification of its inputs
 (derived / set / measured / post hoc).  Each entry has a SHA-256 hash over its
 content, its dependency row and the version identity; the register hash covers
 all entry hashes.  The frozen hash is a constant of this module, so any
 readjustment of a published register changes the hash and is refused.
 Corrections live in ``data/register_corrections.json`` (append-only) and take
-effect only in the next version (r75.1(c)).
+effect only in the next version (r75.1(c)); the v5.7.0 register lists the rows it
+changes against v5.6.0 with their reason (``changes``, ``withdrawn``, r80.5).
 
 Recipe ``register.compare-measurement`` compares a new measurement with the
 frozen entry: it checks the hash, the date (the version fixed before the
@@ -19,6 +21,7 @@ Criteria without a numerical form are returned as guards, never decided.
     python -m qam.recipes.prediction_register verify
     python -m qam.recipes.prediction_register qam        # rewrite the QAM record
     python -m qam.recipes.prediction_register show H227-sum-mnu
+    python -m qam.recipes.prediction_register show Full-s12 --version v5.7.0
 """
 
 import argparse
@@ -34,12 +37,19 @@ from qam.recipes import outcome
 from qam.store.blindness import blindness_findings
 
 DATA = Path(__file__).resolve().parent / "data"
-REGISTERS = {"v5.6.0": "register_v5_6_0.json"}
-QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam"}
+REGISTERS = {"v5.6.0": "register_v5_6_0.json", "v5.7.0": "register_v5_7_0.json"}
+QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam", "v5.7.0": "register_v5_7_0.qam"}
 CORRECTIONS = "register_corrections.json"
 # Frozen register hashes.  Changing a published register must fail here; a new
-# version gets a new file and a new line (r75.1(c)).
-FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"}
+# version gets a new file and a new line (r75.1(c)).  v5.7.0 is frozen at its Stand of
+# 29 Nov 2026 (r80) with "to be reserved" as DOI; filling in the reserved DOI and the
+# package commit before publication changes the hash once and is a release step.
+FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d",
+          "v5.7.0": "a5352ae7fae58b30408e09f3d7147aec50d37a50b3ca9719835e46e29ca78954"}
+# Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged).
+OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes")
+CHANGE_STATES = ("unchanged", "changed", "new")
+REASONS = ("model progress", "error")
 FORMAT = "qsc-prediction-register/1"
 CLASSES = ("derived", "set", "measured", "post_hoc")
 RULE_KINDS = {"z", "band_z", "category", "limit_below", "detection_above", "interval_above",
@@ -114,6 +124,8 @@ def validate(register):
         if ident in seen:
             raise ValueError(f"Duplicate entry {ident}")
         seen.add(ident)
+        if "change" in entry and entry["change"] not in CHANGE_STATES:
+            raise ValueError(f"{ident}: change must be one of {', '.join(CHANGE_STATES)}")
         if entry["depends_on"] not in rows:
             raise ValueError(f"{ident}: unknown dependency row {entry['depends_on']}")
         iso_date(entry["fixed"], f"{ident}.fixed")
@@ -138,6 +150,12 @@ def validate(register):
         for item in entry["known_data"]:
             if set(item) != {"source", "label", "version"}:
                 raise ValueError(f"{ident}: known data need source, label and version")
+    for item in register.get("withdrawn", []):
+        if item["id"] in seen:
+            raise ValueError(f"Withdrawn entry {item['id']} is still listed")
+    for item in register.get("withdrawn", []) + register.get("changes", []):
+        if item["reason"] not in REASONS:
+            raise ValueError(f"Change reason must be one of {', '.join(REASONS)} (r75.1(c))")
 
 
 def entry_identity(register, entry):
@@ -152,7 +170,8 @@ def entry_hashes(register):
 def register_hash(register):
     return sha256({key: register[key] for key in (
         "format", "version", "doi", "concept_doi", "round", "published", "package_source_commit",
-        "companion_records", "rule", "model_state")} | {"entry_hashes": entry_hashes(register)})
+        "companion_records", "rule", "model_state") + tuple(k for k in OPTIONAL_HASHED if k in register)}
+        | {"entry_hashes": entry_hashes(register)})
 
 
 def check_frozen(register):
@@ -384,15 +403,20 @@ def compare_measurement(arguments):
     order = ("refuted", "partly refuted", "tension", "compatible")
     verdict = min((item["verdict"] for item in decided), key=order.index) if decided else "undecided"
     row = register["dependencies"][entry["depends_on"]]
+    corrections = load_corrections()
     pending = [{key: item[key] for key in ("id", "reason", "status", "change", "values_change")}
-               for item in load_corrections() if entry["id"] in item["entries"]
+               for item in corrections if entry["id"] in item["entries"]
                and item["frozen_version"] == register["version"]]
+    introduced_by = [{key: item[key] for key in ("id", "reason", "source")}
+                     for item in corrections if entry["id"] in item.get("new_entries", [])
+                     and item.get("entered_in") == register["version"]]
     result = {
         "register": {"version": register["version"], "doi": register["doi"], "round": register["round"],
                      "published": register["published"], "register_hash": digest},
         "entry": {"id": entry["id"], "quantity": entry["quantity"], "unit": entry["unit"],
                   "prediction": entry["prediction"], "fixed": entry["fixed"], "refuted_if": entry["refuted_if"],
                   "deciding_data": entry["deciding_data"], "entry_hash": arguments["entry_hash"],
+                  "change": entry.get("change"), "introduced_by": introduced_by,
                   "qam_claim_hash": qam_record(register)[1][entry["id"]]},
         "inputs": {key: row[key] for key in CLASSES},
         "measurement": measurement,
@@ -425,11 +449,17 @@ def verify(data=DATA):
         path = Path(data) / QAM_RECORDS[version]
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             problems.append(f"{path.name} is not the QAM record of {REGISTERS[version]}; run the qam command")
-    entries = {e["id"] for v in REGISTERS for e in load_register(v, data)["entries"]}
+    by_version = {v: {e["id"] for e in load_register(v, data)["entries"]} for v in REGISTERS}
     for item in load_corrections(data):
-        missing = set(item["entries"]) - entries
+        missing = set(item["entries"]) - by_version.get(item["frozen_version"], set())
         if missing or item["frozen_version"] not in REGISTERS:
             problems.append(f"Correction {item['id']} names unknown entries or versions: {sorted(missing)}")
+        if "entered_in" in item:
+            unknown = set(item.get("new_entries", [])) - by_version.get(item["entered_in"], set())
+            if item["entered_in"] not in REGISTERS or unknown:
+                problems.append(f"Correction {item['id']} names unknown new entries or versions: {sorted(unknown)}")
+        if item["reason"] not in REASONS:
+            problems.append(f"Correction {item['id']}: reason must be one of {', '.join(REASONS)}")
     return problems
 
 

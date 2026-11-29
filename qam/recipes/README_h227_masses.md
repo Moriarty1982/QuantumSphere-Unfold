@@ -74,6 +74,10 @@ m_β = 8.87 ± 0.04 meV; m_ββ 1.29–4.00 meV, 3.49 meV in the sign reading; n
 default inputs and compares with the printed rounding: `reproduces_register_v5_6_0` (true) and
 `register_check_at_defaults`; `inputs_are_register_defaults` says whether the request itself used the defaults.
 
+The register v5.7.0 (r80) takes these five rows over unchanged (same values, criteria and dates); only its H227
+dependency row lists the branch sign as a consequence (r76.9) instead of "set (author)". The recipe therefore matches
+both registers; `test_h227_rows_unchanged_in_v570` checks this. The entry hashes the recipe returns stay those of v5.6.0.
+
 ## Set, measured, derived
 
 - **Set premises** (returned as `set_premises`): K = 2/3 (postulate J); Brannen form with the H99 sector assignment;

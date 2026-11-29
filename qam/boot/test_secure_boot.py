@@ -19,14 +19,15 @@ class SecureBoot(unittest.TestCase):
         self.assertEqual(statements["store postulate-frame-equality-r63-7"]["kernel"], ["J"])
 
     def test_old_kernels_stay_sealed_and_boot(self):
-        for version in ("kernel-v1", "kernel-v2"):
+        for version in ("kernel-v1", "kernel-v2", "kernel-v3"):
             kernel = sb.load_kernel(sb.KERNEL_FILES[version])
             result = sb.boot(kernel)
             self.assertTrue(result["passed"], result["rejections"])
             self.assertEqual(result["kernel_hash"], sb.SEALS[version])
             self.assertEqual(sb.REPORT_FILES[version].read_text(encoding="utf-8"),
                              sb.report_markdown(result, kernel))
-            self.assertFalse(any(item["kind"] == "figure" for item in result["statements"]))
+            self.assertEqual(any(item["kind"] == "figure" for item in result["statements"]), version == "kernel-v3")
+            self.assertFalse(any("v5.7.0" in item["statement"] for item in result["statements"]))
 
     def test_figures_rest_on_the_kernel(self):
         result = sb.boot()
@@ -51,10 +52,33 @@ class SecureBoot(unittest.TestCase):
         self.assertIn("left multiplication", new["dirac-principle"]["statement"])
         for kid in ("branch-sign-author", "H176-fit", "extra-term-Sd"):
             self.assertEqual(new[kid]["only_for"], ["register v5.6.0"])
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v2"])
         self.assertEqual(sb.resolve(kernel, "theta_13 stays at the H207 value"), ["theta13-fixed-by-phi"])
         self.assertEqual(sb.resolve(kernel, "strength rule kappa = tan x / cos a"), [])
         self.assertEqual(sb.resolve(kernel, "theta_12 correction only from G_anti"), ["z3-charged-perturbation"])
+
+    def test_kernel_v4_carries_the_theta12_strand_and_register_v570(self):
+        v3 = {e["id"] for e in sb.load_kernel(sb.KERNEL_FILES["kernel-v3"])["set"]}
+        kernel = sb.load_kernel()
+        self.assertEqual(kernel["version"], "kernel-v4")
+        self.assertEqual(kernel["registers"], ["v5.6.0", "v5.7.0"])
+        new = {e["id"]: e for e in kernel["set"]}
+        self.assertEqual(set(new) - v3, {"K2-alone", "share-two-thirds", "copy-edge-dictionary", "copy-generation",
+                                         "node-copy-rule", "N-hat-placement", "delta-e-positive", "sign-bit-open",
+                                         "J-grading-OP2", "compression-OP2", "kernel-symmetric-sector"})
+        self.assertTrue(new["sign-bit-open"]["post_hoc"])
+        self.assertIn("H261", new["theta13-fixed-by-phi"]["overtaken"])
+        result = sb.boot(kernel)
+        statements = {item["statement"]: item["kernel"] for item in result["statements"]}
+        full = statements["register v5.7.0 Full-s13"]
+        for kid in ("share-two-thirds", "copy-edge-dictionary", "copy-generation", "z3-charged-perturbation"):
+            self.assertIn(kid, full)
+        self.assertEqual(statements["register v5.7.0 K2-min-s12"], ["K2-alone", "N-hat-real", "one-field-form"])
+        self.assertNotIn("branch-sign-author", statements["register v5.7.0 H227-sum-mnu"])
+        self.assertIn("branch-sign-author", statements["register v5.6.0 H227-sum-mnu"])
+        state = sb.Boot(kernel)
+        state.rests_on("register v5.7.0 Full-s13", "prediction", ["strength rule (iv)"])
+        self.assertIn("theta13-fixed-by-phi is overtaken", state.rejections[0]["reason"])
 
     def test_overtaken_entry_is_rejected_outside_its_register(self):
         state = sb.Boot(sb.load_kernel())
