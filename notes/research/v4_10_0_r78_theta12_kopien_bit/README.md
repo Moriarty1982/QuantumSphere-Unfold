@@ -2,7 +2,7 @@
 
 Register-/Berichtsrunde ohne neue Rechnung (29.11.2026). Hält H258–H269 (k475–k486) und die beiden Bilanzen der Setzungen
 (`Bilanz_H254_H262.md` im Ordner `vorzeichen_zuordnung_h262/`, `Bilanz_H263_H265.md` im Ordner `haendigkeit_h266/`) fest.
-Vorgänger im Strang: r77 (H246–H257, Label `sec:v4100-r77-theta12`). Das Vorhersage-Register r75 wird hier **nicht** geändert;
+Vorgänger im Strang: r77 (H246–H257, Label `sec:v4100-r77-theta12-strand-one`; H208-Korrektur dort als Remark r77.1a, Bilanz r77.11a, Autor wählte Weg 2 → r78). Das Vorhersage-Register r75 wird hier **nicht** geändert;
 der Nachzug steht in r80. Label des Abschnitts: `sec:v4100-r78-theta12-copies`.
 
 | Teil | Inhalt | Urteil |
