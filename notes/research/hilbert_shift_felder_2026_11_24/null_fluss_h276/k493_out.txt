@@ -1,0 +1,52 @@
+H276 (k493)  Feldregel an den Waenden, Null-Einheit
+gamma_L = 1.86469976461  beta_sym = 0.549405640975  p0 = (1/2)ln3 = 0.549306144334
+
+Teil A: eine Wand, Regel psi(s) = exp(u s) psi0 mit psi0 = 1
+  Spiegel (j^2 = +1): j-Anteil/1-Anteil = tanh(s); Verdrehung (i^2 = -1): tan(s); max. Rest = 5.68e-14
+  Spiegel: Anteil e_- / Anteil e_+ = exp(-2s), max. Rest = 2.13e-13;  Woerterbuch x = (1-b)/(1+b), max. Rest = 4.97e-14
+  Frame-Leiter (Portgewichte 1 : x, x = exp(-2 eta)): P eta = 0 (1:1, b = 0), M eta = -ln(beta_sym) = 0.5989182379 (b = tanh eta = 0.536279362, 1/gamma_L = 0.536279362), R eta -> inf (1:0, b = 1), T eta = -0.5989182379 (j -> -j)
+  gamma_L = (1+x)/(1-x) = coth(eta_b): 1.86469976461
+  Drei lineare Parameter desselben Frames M: eta_b = -ln(beta) = 0.5989182379 (Spiegel, von P), alpha = arctan(beta) = 0.5023867747 (Verdrehung, von R), eps = artanh(beta) = 0.6175295849 (Schub, von R)
+
+Teil B: zwei Waende (g1, g2), Einheiten e1, e2, e3 = e1 e2; Null-Einheit und linearer Fluss
+  (g1, g2) = (+1, +1): e1^2, e2^2, e3^2 = [1, 1, -1]; Antikommutator-Rest 0.0e+00; Assoziator-Rest 3.6e-15; Null-Einheit u = e1 + e3: |u^2| = 0.0e+00, exp(L_u s) - (1 + L_u s): 1.8e-15, Verhaeltnis - s: 3.6e-15
+  (g1, g2) = (+1, -1): e1^2, e2^2, e3^2 = [1, -1, 1]; Antikommutator-Rest 0.0e+00; Assoziator-Rest 3.6e-15; Null-Einheit u = e1 + e2: |u^2| = 0.0e+00, exp(L_u s) - (1 + L_u s): 1.8e-15, Verhaeltnis - s: 4.4e-15
+  (g1, g2) = (-1, +1): e1^2, e2^2, e3^2 = [-1, 1, 1]; Antikommutator-Rest 0.0e+00; Assoziator-Rest 5.3e-15; Null-Einheit u = e2 + e1: |u^2| = 0.0e+00, exp(L_u s) - (1 + L_u s): 1.8e-15, Verhaeltnis - s: 3.1e-15
+  (g1, g2) = (-1, -1): e1^2, e2^2, e3^2 = [-1, -1, -1]; Antikommutator-Rest 0.0e+00; Assoziator-Rest 3.6e-15; keine Null-Einheit (alle Quadrate gleich)
+
+Teil C: Klassifikation ueber alle Wandmuster (1 bis 3 Waende)
+   Muster (innen ... aussen)   #(e^2=+1)  #(e^2=-1)  u^2 skalar (Rest)  L_u^2 = u^2 (Rest)  Null-Kegel
+   ('+1',)                           1          0          0.0e+00            0.0e+00     nein
+   ('-1',)                           0          1          0.0e+00            0.0e+00     nein
+   ('+1', '+1')                      2          1          2.2e-16            8.9e-16     ja, Dimension 2
+   ('+1', '-1')                      2          1          1.8e-15            1.8e-15     ja, Dimension 2
+   ('-1', '+1')                      2          1          4.4e-16            1.8e-15     ja, Dimension 2
+   ('-1', '-1')                      0          3          1.8e-15            1.8e-15     nein
+   ('+1', '+1', '+1')                4          3          3.6e-15            3.6e-15     ja, Dimension 6
+   ('+1', '+1', '-1')                4          3          1.8e-15            2.2e-15     ja, Dimension 6
+   ('+1', '-1', '+1')                4          3          1.8e-15            1.8e-15     ja, Dimension 6
+   ('+1', '-1', '-1')                4          3          1.8e-15            1.8e-15     ja, Dimension 6
+   ('-1', '+1', '+1')                4          3          3.6e-15            3.6e-15     ja, Dimension 6
+   ('-1', '+1', '-1')                4          3          1.8e-15            1.8e-15     ja, Dimension 6
+   ('-1', '-1', '+1')                4          3          1.8e-15            2.7e-15     ja, Dimension 6
+   ('-1', '-1', '-1')                0          7          1.8e-15            3.6e-15     nein
+   reiner Divisionsturm = alle -1; reiner Spiegelturm = alle +1
+
+Teil D: Familie u = c_m j + c_t i, q^2 = c_m^2 - c_t^2; rho(p) = tanh(q p)/q bzw. tan(|q| p)/|q|, Steigung 1 bei p = 0
+  Kontrolle am Wandprodukt (+1, -1), 100 Proben: max. Rest = 4.44e-16
+  p = (1/2)ln3: rho im 2-sigma-Korridor fuer q^2 in [-0.00864015; 0.00420394]  (q^2 = 0: rho = 0.5493061443)
+  Zaehlpostulat braeuchte q^2 = -0.00180049 (Verdrehung leicht staerker, c_t^2/c_m^2 - 1 in dieser Groessenordnung)
+     q^2 =      1: rho(p0) = 0.5
+     q^2 =   0.25: rho(p0) = 0.5358983849
+     q^2 =   0.01: rho(p0) = 0.5487543233
+     q^2 =      0: rho(p0) = 0.5493061443
+     q^2 =  -0.01: rho(p0) = 0.549859299
+     q^2 =  -0.25: rho(p0) = 0.5635482121
+     q^2 =     -1: rho(p0) = 0.6121509445
+
+Teil E: drei Lesarten derselben Tiefe (Liste vorab fest)
+  p = (1/2)ln3: Spiegel tanh p = 0.5, Null p = 0.549306144334, Verdrehung tan p = 0.612150944462
+  im Korridor: Spiegel nein, Null ja, Verdrehung nein
+  umgekehrt, Tiefe = beta_sym (Null-Lesart): Spiegel-Lesart tanh(beta_sym) = 0.5000746188  (Korridor [0.49982587; 0.50035831]), Verdrehungs-Lesart tan(beta_sym) = 0.6122877337
+  Bestandsgroessen von M zum Vergleich mit 1/2: 1/gamma_L = 0.53627936, p1 = 2^(1-gamma_L) = 0.54916068, arctan(beta_sym) = 0.50238677, x = 0.30184656, sin^2(theta_W) = 0.22335861
+  davon im Korridor der Spiegel-Lesart: keine
