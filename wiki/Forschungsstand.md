@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### Companion-Runde v4.10.0-r82 (29.11.2026): Stand H281 bis H295 festgehalten
+Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält vierzehn Tests und Erkundungen (H281, H282, H284 bis H295) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.
+- **Null-Wand (OP1):** Für die Setzung u² = 0 gibt es weiter keinen Grund; H284 bis H287 sind vier Umformulierungen (kleinste Verdrehung, gleiche Gewichte der zwei Routen aus r70, Haftung, Leck). Die Eingabe ½ ist das Gewicht des Spin-Lifts in G (H288); dass die Wand zu M sie trägt, bleibt gesetzt. m_W bleibt beim Zählpostulat.
+- **Sektoren als Seiten der Wand:** Die Struktur trägt (H281), die Zahl nicht (H282, widerlegt).
+- **Sprache ℂ ⊕ ℂ⁷:** Eine Produktformel für die Sedenionen trägt die Kopien, ihr S₃, den Erzeuger G und die Leck-Scherung (H289, H290). Messbar im Kern ist genau, was die 24 diagonalen Automorphismen fest lassen (H291).
+- **Versatz φ:** bleibt Messzahl. Er folgt nicht aus Phasensummen (H290, H291) und ist keine Streuung von Kern oder Richtung (H292, H294, beide widerlegt).
+- **Vorzeichenbit (OP4):** Mit Strömen als Kommutatoren der Generationsfelder und einem ℂ-linearen Wörterbuch ist s = +1 gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“ (H293, H295). Diese Lage ist gesetzt, nicht hergeleitet; ob ein späteres Register sie statt SÂ nennt, entscheidet der Autor.
+- H283 ist nicht enthalten (Notizen beim Schreiben nicht auf main).
+OP1 bis OP5 bleiben offen. [Runde](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r82_wand_sprache_lage/README.md)
+
 ### OP4: Lage der Generationen ist mit dem Bestand verträglich; i = ±2G keine eigene Wahl (29.11.2026, Test H295/k512)
 **Trägt** im Sinn von „verträglich“ (Vorab b8dac7e; überwiegend nicht blind, Erwartungen vorab notiert; Python und Wolfram exakt stimmen überein). Die Lage selbst bleibt gesetzt.
 - Auf den Richtungen ist L(e₈) = 2G = −R(e₈). Erzeugt derselbe Operator die Brannen-Phase und das Flavor-i (ℂ-lineares Wörterbuch), dann ist das Vorzeichen unabhängig von L/R: +1 für „keine Gerade“, −1 für „Gerade“. Die Wahl i := −2G aus H293 entsprach einem antilinearen Wörterbuch.
