@@ -1,0 +1,97 @@
+H285 (k502)  Rand der Stabilitaet bei endlicher Tiefe; zwei Routen auf der Hoehenlinie
+p0 = ln(3)/2 = 0.549306144; gamma_L = 1.8646998, beta_sym = 0.5494056, x = beta^2 = 0.3018466; Fenster beta [0.549074; 0.549784], Fenster B/A [-0.0042; 0.0086]
+Frames auf der Hoehenlinie t = tan(theta/2): R 0, M 0.549406, P 1, T 1.820149, Gegenpol unendlich; h = (1 - t^2)/(1 + t^2), bei M: 0.536279 = 1/gamma_L = 0.536279
+
+Teil A: Algebra auf der Hoehenlinie
+  A1 Vertreter: Meridian (b_S = 0) und Rand (b_3 = 0) haben die Hoehe t, max. Rest 4.2e-15
+     Schub quer zum Feld (Richtung n, Energiefluss nach -n) auf Meridian-Vertretern: t -> (t + tanh eta)/(1 + t tanh eta), bleibt auf dem Meridian; max. Rest (400 Proben) 1.3e-15
+     Dualitaetsdrehung auf Rand-Vertretern: theta -> theta + 2 alpha, bleibt auf dem Rand; max. Rest 4.2e-16; als t -> (t + tan a)/(1 - t tan a): 8.5e-12
+  A2 Vektorfelder V_i = (1 + t^2)/2 d/dt (Drehung), V_k = (1 - t^2)/2 d/dt (Schub), V_j = t d/dt (Dehnung, Frame-Leiter H276):
+     [V_i, V_k] + V_j = 0   [V_j, V_i] + V_k = 0   [V_j, V_k] + V_i = 0   (angewandt auf f(t))
+     Wandalgebra als 2x2-Matrizen (halbe Einheiten i/2, j/2, k/2): Vergleich der Strukturkonstanten
+       [i/2, k/2] = +0 i/2 +1 j/2 +0 k/2
+       [j/2, i/2] = +0 i/2 -0 j/2 +1 k/2
+       [j/2, k/2] = +1 i/2 -0 j/2 -0 k/2
+     Matrizen: [i, k]/2 = +j, [j, i]/2 = +k, [j, k]/2 = +i (je in halben Einheiten). Vektorfelder: [V_i, V_k] = -V_j, [V_j, V_i] = -V_k,
+     [V_j, V_k] = -V_i. Alle drei Vorzeichen sind umgekehrt: X -> -V_X ist ein Isomorphismus (Vektorfelder einer Linkswirkung). Es ist
+     dieselbe Algebra sl(2, R) mit denselben Typen: eine Drehung (i), zwei Spiegel (j, k).
+     V_i + V_k = d/dt: 0;  V_i - V_k = t^2 d/dt: 0
+     [V_j, d/dt] + d/dt = 0;  [V_j, t^2 d/dt] - t^2 d/dt = 0
+     => Die Einbahn-Richtungen (H277) sind d/dt (verschiebt R, fest ist nur der Gegenpol) und t^2 d/dt (fest ist nur R); beide sind
+        Eigenrichtungen der Dehnung, wie n+ und n- unter j.
+  A3 t' = A + B t^2 von R aus = A tan(sqrt(AB) s)/sqrt(AB) (H277), max. Rest (200 Proben) 4.0e-14; A = a + b, B = a - b
+
+Teil B: drei Arten 'beide Routen zugleich' von R aus, gleiche Gewichte
+  B1 Feldraum (ein gemeinsamer Fluss, H284 E2):
+     s = 0.200000: b_C = 0.851988 (cos 2s / cosh 2s = 0.851988), t = 0.282702
+     s = 0.549406: b_C = 0.272750 (cos 2s / cosh 2s = 0.272750), t = 0.755911
+     s = 0.549306: b_C = 0.272899 (cos 2s / cosh 2s = 0.272899), t = 0.755788
+  B2 Hoehenlinie mit Wechsel (N Doppelschritte: Drehung s/2N am Rand-Vertreter, Schub s/2N am Meridian-Vertreter):
+     s = 0.549405641: N = 10: 0.545294218 (Fehler -4.11e-03); N = 100: 0.548991398 (Fehler -4.14e-04); N = 1000: 0.549364185 (Fehler -4.15e-05); N = 10000: 0.549401495 (Fehler -4.15e-06)
+     s = 0.549306144: N = 10: 0.545196943 (Fehler -4.11e-03); N = 100: 0.548892126 (Fehler -4.14e-04); N = 1000: 0.549264711 (Fehler -4.14e-05); N = 10000: 0.549302001 (Fehler -4.14e-06)
+     Fehlerordnung: Fehler(N = 100)/Fehler(N = 1000) = 9.99 (1/N); Grenzwert t(s) = s
+     M (t = beta_sym) wird bei s = beta_sym erreicht; bei s = p0 ist t = 0.549306 (im Fenster: True).
+     Andere Gewichte a : b (Drehung : Schub), a + b = 1, N = 2000, gegen die Riccati-Loesung:
+       a = 0.3: Wechsel 0.528208, Formel 0.528224
+       a = 0.5: Wechsel 0.549285, Formel 0.549306
+       a = 0.7: Wechsel 0.572508, Formel 0.572527
+  B3 fortlaufende Projektion ohne neuen Vertreter (Drehung um alpha in N Schritten, nach jedem Schritt (b_S, b_C) -> (0, b_C)):
+       N =     1: Hoehe nach Drehung um alpha = arctan beta: 0.536279  (ohne Projektion 0.536279)
+       N =    10: Hoehe nach Drehung um alpha = arctan beta: 0.950693  (ohne Projektion 0.536279)
+       N =   100: Hoehe nach Drehung um alpha = arctan beta: 0.994965  (ohne Projektion 0.536279)
+       N =  1000: Hoehe nach Drehung um alpha = arctan beta: 0.999495  (ohne Projektion 0.536279)
+     Die Drehung friert ein (Hoehe -> 1): Ohne neuen Vertreter am Rand gibt es keine Drehroute auf der Hoehe. B2 setzt also voraus, dass
+     nach jedem Schritt wieder ein reiner Zustand derselben Hoehe genommen wird ('ein Frame ist eine Hoehe').
+
+Teil C: endliche Tiefe (A = 1)
+  C1 feste Punkte von t' = 1 + B t^2 auf dem Kreis (t und Gegenpol): B < 0: t* = +-1/sqrt(-B) (zwei); B = 0: nur der Gegenpol (einer);
+     B > 0: keiner, der Gegenpol wird in der Tiefe pi/(2 sqrt(B)) erreicht und durchlaufen.
+     B = -0.5000: t* = 1.4142; T (t = 1.8201) erreichbar: False; P erreichbar: True
+     B = -0.3018: t* = 1.8201; T (t = 1.8201) erreichbar: False; P erreichbar: True
+     B = -0.0042: t* = 15.4303; T (t = 1.8201) erreichbar: True; P erreichbar: True
+     B = +0.0000: t = s; T bei s = 1/beta = 1.8201; Gegenpol erst bei unendlicher Tiefe
+     B = +0.0018: Gegenpol bei s = 37.0240; T bei s = 1.8165
+     B = +0.0086: Gegenpol bei s = 16.9383; T bei s = 1.8032
+     B = +0.5000: Gegenpol bei s = 2.2214; T bei s = 1.2873
+  C2 Schranken aus den vier Frames des Bestands:
+     T erreichbar von R aus  <=>  B > -beta^2 = -x = -0.301847
+     Gegenpol nicht vor T: fuer jedes B > 0 erfuellt (T liegt bei endlichem t vor dem Gegenpol). Keine obere Schranke aus den Frames allein.
+     Intervall aus den Frames: B/A in (-0.3018; +unendlich). Fenster der W-Masse: [-0.0042; 0.0086]. Das Fenster liegt ganz im Intervall: keine Einschraenkung.
+     Leiter der Laenge L =   1.820: Gegenpol nicht erreicht  <=>  B < (pi/2L)^2 = 0.744777
+     Leiter der Laenge L =   5.000: Gegenpol nicht erreicht  <=>  B < (pi/2L)^2 = 0.098696
+     Leiter der Laenge L =  10.000: Gegenpol nicht erreicht  <=>  B < (pi/2L)^2 = 0.024674
+     Leiter der Laenge L =  16.940: Gegenpol nicht erreicht  <=>  B < (pi/2L)^2 = 0.008598
+     Leiter der Laenge L =  37.000: Gegenpol nicht erreicht  <=>  B < (pi/2L)^2 = 0.001802
+     Leiter der Laenge L = 100.000: Gegenpol nicht erreicht  <=>  B < (pi/2L)^2 = 0.000247
+     Die obere Schranke schneidet das Fenster erst ab L > 16.94 Tiefeneinheiten (30.8 Wandtiefen p0). Der Fluss des Zaehlpostulats (B/A = +0,0018)
+     erreicht den Gegenpol bei s = 37.02 (67.4 Wandtiefen).
+  C3 ohne Laengenangabe: 'jede Hoehe unterhalb des Gegenpols wird erreicht' <=> B >= 0; 'der Gegenpol wird in keiner endlichen Tiefe
+     erreicht' <=> B <= 0. Zusammen B = 0. Gleichwertig: Der Fluss hat genau einen festen Punkt (den Gegenpol).
+     Im Bestand steht keine der beiden Aussagen: r70 nennt vier Frames bei endlichem t; der Gegenpol ist dort der entfernte Teil (r70.2(b)),
+     kein Frame und kein fester Punkt eines Flusses.
+
+Teil D: 'kleinste Verdrehung' oder 'gleiche Gewichte' aus Bekanntem
+  D1 Casimir (k449): S(0) = pi**4/90, S(pi) = -7*pi**4/720, S(pi)/S(0) = -7/8
+     S'(pi) = 0, S''(pi) = pi**2/12, S''(0) = -pi**2/6
+     S(pi + delta) - S(pi) = -delta**4/48 + pi**2*delta**2/24
+       delta = 0.1: S(pi + delta) - S(pi) = +0.00411  => Bosonen-Vorzeichen (E = -S): -0.00411 (Verdrehung senkt die Energie); Fermionen-Vorzeichen (E = +S): +0.00411 (Verdrehung kostet)
+       delta = 0.5: S(pi + delta) - S(pi) = +0.10151  => Bosonen-Vorzeichen (E = -S): -0.10151 (Verdrehung senkt die Energie); Fermionen-Vorzeichen (E = +S): +0.10151 (Verdrehung kostet)
+       delta = 1.0: S(pi + delta) - S(pi) = +0.39040  => Bosonen-Vorzeichen (E = -S): -0.39040 (Verdrehung senkt die Energie); Fermionen-Vorzeichen (E = +S): +0.39040 (Verdrehung kostet)
+     Der Spiegel (alpha = pi) ist mit Bosonen-Vorzeichen ein Maximum, mit Fermionen-Vorzeichen ein Minimum der Casimir-Energie.
+     'Verdrehung kostet' gilt also nur mit Fermionen-Vorzeichen. Die Statistik je Frame ist OP1 selbst (r24); dazu ist alpha - pi <-> K gesetzt.
+  D2 G: siehe H278 (G erhaelt u^2; B/A -> e^t B/A; Richtung und Tiefe nicht im Bestand). Keine neue Rechnung.
+  D3 Zaehlregel: Die Zaehlsumme haengt nur an gamma_L; eine Groesse fuer K oder fuer die Gewichte der Routen enthaelt sie nicht.
+     Lage des Zaehlpostulats: t(p0) = beta_sym verlangt B/A = +0.001800 (Drehung ueberwiegt leicht; H277: +0,0018).
+  D4 Gewichte aus dem Bestand (a : b = Drehung : Schub, Normierung a + b = 1), Lesart t(p0):
+     1 : 1 (Gleichgewichtung)                 B/A = +0.000000, t(p0) = 0.549306, im Fenster: True
+     1 : x (Portgewichte)                     B/A = +0.536279, t(p0) = 0.580987, im Fenster: False
+     x : 1 (Portgewichte, umgekehrt)          B/A = -0.536279, t(p0) = 0.521477, im Fenster: False
+     3 : 1 (H267 ohne Vorzeichen)             B/A = +0.500000, t(p0) = 0.578706, im Fenster: False
+     1 : 3                                    B/A = -0.500000, t(p0) = 0.523253, im Fenster: False
+     1 : 2 (Links- zu Rechtsgewicht von G)    B/A = -0.333333, t(p0) = 0.531602, im Fenster: False
+     2 : 1                                    B/A = +0.333333, t(p0) = 0.568495, im Fenster: False
+     Nur 1 : 1 liegt im Fenster; das ist die Setzung aus H276 in neuer Gestalt (vorab: zaehlt nicht als Treffer).
+
+Pruefgroessen K1: Moebius-Wirkung an Feldvektoren (Rest < 1e-10): True; Kommutatoren exakt: True; Wechsel -> t = s mit Fehler ~ 1/N: True
+Pruefgroessen K2: Intervall aus den Frames (-x; unendlich) liegt im Fenster [-0.0042; 0.0086]: False
+Pruefgroessen K3: Casimir-Vorzeichen eindeutig: False (haengt an der Statistik); Eintrag der Liste D4 ausser 1 : 1 im Fenster: False
