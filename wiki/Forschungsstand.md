@@ -1,5 +1,28 @@
 # Forschungsstand
 
+### OP3: Kern scharf, Richtungsphase gemischt? (29.11.2026, Test H294/k511)
+**Widerlegt** (Vorab dd144d4; Kandidaten blind, Sätze nicht blind; Python und Wolfram stimmen überein). Anlass: offene Frage aus H292, vom Autor gewählt, mit β_sym als Wahrscheinlichkeit.
+- Aufbau: Kern fest bei 45°, die Richtungsphase δ ist verteilt. Lesarten: Feldmittel, normierte Überlagerung, Mischung der Massen. Lagen im Raster π/24, 23 Gewichte wie in H292.
+- Feldmittel: K − ⅔ = −(1 − B²)/3; zwei Phasen dürfen höchstens 0,32° auseinanderliegen.
+- Mischung der Massen: Das Spektrum hängt nur an c = √2⟨e^{iδ}⟩ + ½⟨e^{−2iδ}⟩. Kein Treffer im Sehnentest (300 Rasterpaare), mit festen Gewichten (552) und mit Gleichverteilungen (300).
+- Nachträglich und exakt: Die Kurve der reinen Phasen berührt das Dreieck m_k ≥ 0 genau an den Im-Bäumen ±π/12 und ist dazwischen nach außen gewölbt (Krümmung √2·cos 3δ). Jeder Punkt mit |δ| < π/12 ist ein Eckpunkt der Menge aller Mischungen. Das Spektrum der geladenen Leptonen (δ = 12,73°) lässt sich deshalb durch keine Verteilung der Richtungsphase als Mischung darstellen. Der Wendepunkt der Kurve liegt genau dann beim Re-Baum π/6, wenn K = ⅔ (andere Schreibweise, keine Herleitung).
+- Normierte Überlagerung (1656 Kandidaten): kein Treffer; ein Kandidat im 1-%-Fenster (Gewicht 1 − β_sym² am Baum, Rest bei π/24, −0,24 %, 124σ), bei einer Zufallserwartung von 0,4 bis 5. Für jede zweite Lage gibt es ein passendes Gewicht; keines ist ein Strukturwert, der sich vom Zufall abhebt.
+- Die Vorab-Notiz erwartete eine Schar exakter Mischungen; das war für den Im-Sektor falsch und ist in der Ergebnis-Notiz berichtigt. Im Re-Sektor gibt es solche Mischungen, aber keine zwischen Rasterlagen (2 nahe Paare bei 3,2 erwarteten).
+- Zusammen mit H292: Kern und Richtung der geladenen Leptonen sind scharf. φ ist keine Unschärfe, sondern ein fester Drehwinkel. φ bleibt Messzahl, die Ruheregel gilt wieder.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/richtung_mischung_h294/Ergebnis_H294_Richtung_Mischung.md)
+
+### OP3: Sitzt der Kern nur mit einer gewissen Wahrscheinlichkeit bei 45°? (29.11.2026, Test H292/k509)
+**Widerlegt** (Vorab 1094980 mit Nachtrag 30a28d8; Kandidaten blind, Sätze nicht blind; Python und Wolfram stimmen überein). Anlass: Fragen des Autors vom 29.11.2026, auch ob β_sym die Wahrscheinlichkeit sein könnte.
+- Aufbau: Kernwinkel κ = π/4 − ε mit einer Verteilung; die Richtungsphase folgt mit der Kopplung m (⅓ starre Familie aus H247; 1, 2, 3 Monome der Produktformel aus H290). Drei Lesarten: Feldmittel, Überlagerung mit Amplituden (auch Gegenvorzeichen), Mischung der Massen.
+- Symmetrische Streuung um 45° erzeugt im Feldmittel und in der Überlagerung exakt kein φ. Die Verteilung müsste einseitig sein.
+- Koide hält den Kern scharf: Aus |K − ⅔| ≤ 2σ_K folgt eine Streuung von höchstens 0,32° (Überlagerung) oder 0,08° (Mischung). Der Versatz der Richtung beträgt 2,27°.
+- Einseitig heißt Koide verletzen: Nimmt die Richtung den Kern mit, dann ist K − ⅔ = −(2/(3m))·φ in führender Ordnung, also 1700 bis 12 500 σ_K. Für m = 1 hängt K exakt nur von φ ab (K = 0,6422 bei φ = x), für jede Verteilung.
+- Festgeschriebene Kandidaten (blind): 5984 Verteilungen aus 16 Lagen (anderes Vakuum, Achsen, Raster π/12, Koide-Zahlen, ½ + J, Zählregel) und 23 Gewichten (Spinor-Hälfte, ℤ₃, G, HS-Stufen, Zählregel, β_sym). Kein Treffer; kein Kandidat in beiden weiten Fenstern. 14 liegen im 1-%-Fenster für φ (erwartet 9 bis 10), alle mit K zwischen 0,49 und 0,65.
+- β_sym als Wahrscheinlichkeit (2560 Kandidaten mit β_sym, β_sym², (1 ± β_sym)/2, p₁, 1/γ_L und Komplementen): kein Treffer. Am nächsten in φ: β_sym² mit cos²κ₁ = ⅔ (−0,08 %, K = 0,605) und β_sym mit κ₁ = 30° (−0,65 %, K = 0,608).
+- Rückwärts: Zwei-Punkt-Lösungen für φ = x und K = ⅔ gibt es nur mit einem Gewicht weit weg von 45° (zum Beispiel 7,3 % bei −52,9°), nie „leicht daneben“, und keine stimmt mit einem Strukturwert überein.
+- Folge: φ bleibt Messzahl, die Ruheregel gilt wieder. Neu als notwendige Bedingung: Was φ erzeugt, muss den Kern auf 0,3° bei 45° lassen, also eine reine Richtungsdrehung sein.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_streuung_h292/Ergebnis_H292_Kern_Streuung.md)
+
 ### OP3/OP4: Welche Phasen sind messbar? Vierer-Summen in der Mischung (29.11.2026, Erkundung H291/k508)
 **Widerlegt** nach der Vorab-Regel (Vorab d7c2cd8; Erkundung mit festen Fragen, teils blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H290, vom Autor gewählt. Gefallen ist die Vermutung „Tripel und Vierer sind alles“; sie wurde nach der Vorab-Notiz, aber vor dem Lauf auf Papier als falsch erkannt.
 - Aufbau: Felder entlang der sieben Einheiten von Im 𝕆 mit freien Phasen α_a. Jedes Wort ist ein Monom; „sichtbar“ heißt, die Kombination erscheint im Kern span{1, e₈}.

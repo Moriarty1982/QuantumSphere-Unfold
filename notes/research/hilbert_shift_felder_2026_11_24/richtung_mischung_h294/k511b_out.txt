@@ -1,0 +1,27 @@
+k511b_gegenprobe.wl, Lauf vom 29.11.2026 ueber den Wolfram-Dienst (zwei Aufrufe: der zweite hat die Zeilen "B2 Stichprobe Re" und
+"N2: Minimum von m_1" numerisch ausgewertet, die im ersten Aufruf als unausgewertete exakte Ausdruecke zurueckkamen).
+Warnungen: "Symbol::undefined2" (freies Symbol A in der symbolischen Zeile N1, beabsichtigt) und "Minimize::ztest1" (Wolfram konnte
+symbolisch nicht entscheiden, ob das Minimum exakt 0 ist, und nimmt es an; numerisch 0 auf 258 Stellen). Keine Rechenfehler.
+Symbolische Nullreste: T2, T1, N2 (Wert und Ableitung). Symbolische Formel: N1. Rueckgabewerte: alle uebrigen Zeilen.
+
+T2 symbolisch: a_k^2 - (1 + Re[c e^{i th_k}]) fuer k = 0,1,2: {0, 0, 0}
+T1 symbolisch (zwei Punkte p, 1-p bei d1, d2): K - 2/3 + (1 - B^2)/3 = 0
+N1 symbolisch: Im[conj(c') c''] fuer c = 2A e^{id} + e^{-2id}/2: -2 + 4*A^2 + 2*A*Cos[3*d]
+N2 symbolisch: m_1(d) = (1/Sqrt2 + Cos[d + 2Pi/3])^2 bei d = Pi/12: Wert und Ableitung: {0, 0}
+N2: zweite Beruehrstelle derselben Geraden m_1 = 0: {{d -> Pi/12}, {d -> (7*Pi)/12}}
+N2: Minimum von m_1 ueber alle d: {0., {d -> 1.8325957145940461}}
+A Stichprobe M1n, pi/24, p = 1 - beta^2: 0.039480361121070784
+A Stichprobe M2n+, pi/24, p = 7/8: 0.03587109328
+A Stichprobe M2n-, 3pi/24, p = 15/16: 0.04526645370
+T3: noetiges q fuer die Baeume, M2n-: 0.0174576686194096; b/a = 0.13329611369173122
+R zu A: noetiges p, M1n, pi/24: 0.6974134438010599
+B2 Stichprobe Im, pi/24, p = (1+beta)/2: {0.03946287986230915, 0.6495731379850376}
+B2 Stichprobe Re, 3pi/24, p = 2/3: {0.04024741336, 0.66742672699}
+B1 Stichprobe Re, 3pi/24 und 4pi/24, p = 0.32559 bei 3pi/24: {0.03928385391815503, 0.6674100068164353}
+B3 Stichprobe Im, gleichverteilt [-pi/24, 5pi/24]: {0.039655365165598006, 0.5608930008881442}
+N3 Re-Schar, erste Lage 3pi/24: {0.769392369068704, 41.54741485433642}
+N2 numerisch: groesster Ueberstand der Kurve ueber die Tangente bei delta* (Im): 1.6401790944996854*^-16
+N2 numerisch: dasselbe bei delta* (Re): 0.26725793181420654
+
+Alle Zahlen stimmen mit k511_out.txt und k511c_out.txt auf die gezeigten Stellen ueberein. Die zweite Beruehrstelle 7 Pi/12 ist
+Pi/12 nach der Spiegelung am Bogen (delta -> 2 Pi/3 - delta); das Minimum bei d = 1,8326 = 7 Pi/12.
