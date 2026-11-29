@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Stärke aus dem Anteil der Kopien (29.11.2026, Test H261/k478)
+**Trägt** (Vorab 6659300; Python und Wolfram stimmen). Erster offener Punkt aus H260.
+- Die drei Kopien bilden einen straffen Rahmen: u = (2/3)·Σ o_k w_k. Massen sehen den Überlapp o_k, Ströme den Anteil c_k = (2/3)·o_k (gesetzt). Damit ist
+  die Stärke (2/3)·H258-Normierung, in Versatz- und Kraftlesart derselbe Faktor (Kraft 3/2, Steifigkeit 9/4).
+- Exakt: Versatz κ = 4√(2/3) sin(x/2), Kraft κ = (1/3)√(2/3) sin 6x, Knotenkopie κ = 2√(2/3) sin x; alle gleich 2√(2/3)·x in führender Ordnung.
+- Ohne Regel (iv) liegen alle drei blinden Varianten im Kriterium: θ₁₃ −0,98σ bis −1,50σ (jetzt Vorhersage), θ₁₂ +0,02σ bis +0,32σ, θ₂₃ +1,43σ.
+- Die Anteils-Lesart ersetzt Regel (iv) als Setzung (für N̂ selbst scheitert sie, H255). Offen: Vorzeichen, Zuordnung Z01/Z11. OP4 bleibt offen.
+
 ### θ₁₂-Störung: Zuordnung aus der Chiralität? Kraftkopplung (29.11.2026, Tests H259/k476 und H260/k477)
 **H259 widerlegt, H260 trägt teilweise** (Vorab 0386134; Python und Wolfram stimmen). Die zwei offenen Prinzipien aus H258.
 - H259: Die Kernphase der Feldgleichung (Dreierprodukt im Ladungssektor) ist in erster und zweiter Ordnung blind für die Richtung der Störung in G_anti;

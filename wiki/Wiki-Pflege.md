@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H261 (Stärke aus dem Anteil der Kopien):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
+
 **29.11.2026, Tests H259 und H260 (Zuordnung aus Chiralität, Kraftkopplung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt bzw. trägt teilweise.
 
 **29.11.2026, Test H258 (Kopien-Amplituden als Freiheitsgrad):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
