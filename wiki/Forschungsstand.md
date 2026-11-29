@@ -15,6 +15,18 @@
   von OP2 sind damit nativ erfüllt.
 - Der Spektralversatz ist ½ (Spinor-Holonomie), nicht β_sym: Teil (D3) bleibt beim Rest von OP1. OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)
 
+### θ₁₂-Störung: das Vorzeichenbit als Händigkeit des Kopienprodukts (29.11.2026, Test H272/k489)
+**Trägt teilweise** (Vorab 419bb49, Nachtrag 7f72a64; Python und Wolfram stimmen exakt).
+- Frage: Legt die Asymmetrie von G oder √m ≥ 0 das letzte Vorzeichen der θ₁₂-Störung fest? Antwort: nein.
+- Das Spektrum der geladenen Leptonen ist exakt gerade im Vorzeichen s (charakteristisches Polynom). Keine Bedingung an die Massen kann s wählen.
+- Messbare Form des Bits: |U_e1|² = 0,681 (s = +1, Daten) gegen 0,649 (s = −1); TM1-Wert 2/3. θ₁₃ allein unterscheidet nicht.
+- In der Basis ohne die Vorzeichen von T ist die Störung ein reines Querfeld P = s·(2√2/3)·Δo·L auf einem Spin 1; das Elektron ist die Achse (1,1,1).
+- Blind: Die Familie der Feldgleichungen D_θ hat genau 16 Vorzeichen-Symmetrien (8 Automorphismen, je mit L(e₈)); keine spiegelt eine einzelne Richtung.
+- Exakt: (X₀X₁)X₂ = −τ·κ(ψ). Das geordnete Produkt der drei Kopien ist bis aufs Vorzeichen der mitgedrehte Kern. Das Bit ist das Vorzeichen Â von
+  ⟨Kern, Produkt der drei Kopien-Anteile⟩; unter den Setzungen von H269 gilt σ = Â. Die Daten verlangen Â = +1, die H242-Orientierung hat Â = −1.
+- Â = +1 ist nachträglich gefunden und ein einzelnes Bit, also keine Herleitung. Weggabel beim Autor (als Setzung führen oder ruhen). OP4 bleibt offen.
+  [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Ergebnis_H272_Bit_Spiegel.md)
+
 ### θ₁₂-Störung: eine Drehung für Brannen-Phase und Kopien-Ströme (29.11.2026, Test H269/k486)
 **Widerlegt nach Vorab** (Vorab 9177e36; Python und Wolfram stimmen).
 - Prinzip: Das Flavor-i ist der Erzeuger der Kopien-Drehung (i = 2G, G u = −½ ∂_φ u). Damit gibt es keine freie L/R-Wahl mehr.
