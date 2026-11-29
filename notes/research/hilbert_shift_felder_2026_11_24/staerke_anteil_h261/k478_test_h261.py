@@ -17,7 +17,7 @@ def dodd(d): return np.array([-np.sin(d + 2 * np.pi * k / 3) for k in range(3)])
 def force(d): return 6 * np.sin(6 * d) * dodd(d)
 
 print("=" * 100); print("H261 (k478)  Staerke aus dem Anteil der Kopien am Feld: c = (2/3) o, ohne Regel (iv)"); print("=" * 100)
-# T1: straffer Rahmen auf der Kopien-Ebene (2-dim Darstellung der Kopien w_k = (cos 2pi k/3, -sin 2pi k/3), u = (cos d, -sin d))
+# T1: straffer Rahmen auf der Kopien-Ebene (2-dim Darstellung der Kopien w_k = (cos 2pi k/3, -sin 2pi k/3), u = (cos d, sin d); Vorzeichen im ersten Lauf falsch gesetzt, korrigiert)
 print("\nT1 (nicht blind): straffer Rahmen")
 W = np.array([[np.cos(2 * np.pi * k / 3), -np.sin(2 * np.pi * k / 3)] for k in range(3)])
 print(f"  sum w_k w_k^T = {np.round(W.T @ W, 12).tolist()} (Soll 3/2 * 1)")
