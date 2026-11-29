@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H296 (Frames als elektrisch bzw. magnetisch dominante Felder):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Register unverändert, Achsenfrage aus r70 offen.
+
 **29.11.2026, Companion-Runde v4.10.0-r82 (H281 bis H295):** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Stand festgehalten, Register unverändert, keine Veröffentlichung.
 
 **29.11.2026, Test H295 (Lage der Generationen gegen H242/H265):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: verträglich, Lage bleibt Setzung.

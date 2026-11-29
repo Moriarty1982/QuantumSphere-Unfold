@@ -1,5 +1,22 @@
 # Forschungsstand
 
+### OP1: β_sym als Verhältnis |B|/|E| der Frames (29.11.2026, Test H296/k513)
+Idee des Autors: Die Frames sind elektrisch bzw. magnetisch dominant. Geprüft wurde, ob β_sym dann aus einer Feldinvarianten oder aus der
+Dualitätsdrehung folgt. Überwiegend nicht blind. **Urteil: trägt teilweise.**
+- Die Lesart ist mit r70 verträglich (andere Achse der Zustandsscheibe, 45° Dualitätsdrehung) und gibt dieselben Zahlen: R ist das reine
+  E-Feld, M sieht |B|/|E| = β_sym exakt, P ist das Nullfeld, T ist das magnetische Gegenstück. Die Portgewichte 1 : x sind die
+  Energieanteile von E und B (76,8 % zu 23,2 %).
+- R und M haben dieselben Invarianten. Sie sind ein Zustand für zwei Beobachter, und β_sym ist die Geschwindigkeit zwischen ihnen. Keine
+  Invariante kann β_sym deshalb festlegen. T ist von R aus nur mit der Dualitätsdrehung erreichbar, nicht mit einem Schub.
+- Der Feldtensor ist ein Erzeuger der Wandalgebra: E erzeugt Schübe, B Drehungen, u² = ¼(E² − B²). Die Feldregel ψ′ = uψ ist die
+  Bewegungsgleichung einer Ladung in Spinorform. Die Setzung u² = 0 heißt in dieser Sprache „der Übergang wird vom Feld des Lichtpunkts
+  erzeugt“. Das ist eine Umbenennung, kein Grund.
+- Von 30 festen Kandidaten (Erzeuger = Feldzustand eines Frames) liegt nur diese Umbenennung im Fenster der W-Masse. Für eine Ladung im
+  Nullfeld ist der Querimpuls linear in der Tiefe, nicht die Geschwindigkeit.
+- Nachträgliche Lesart: Das Bild „ein Zustand, zwei Beobachter“ passt zum reinen Schub des Bestands (M bei der Rapidität
+  ε = artanh β_sym) und gibt keinen Anlass für den Null-Fluss der Lesart ½ ln 3.
+- Register bleibt beim Zählpostulat, OP1 offen. Welche Achse Konvention F meint, ist nicht entschieden. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
+
 ### Companion-Runde v4.10.0-r82 (29.11.2026): Stand H281 bis H295 festgehalten
 Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält vierzehn Tests und Erkundungen (H281, H282, H284 bis H295) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.
 - **Null-Wand (OP1):** Für die Setzung u² = 0 gibt es weiter keinen Grund; H284 bis H287 sind vier Umformulierungen (kleinste Verdrehung, gleiche Gewichte der zwei Routen aus r70, Haftung, Leck). Die Eingabe ½ ist das Gewicht des Spin-Lifts in G (H288); dass die Wand zu M sie trägt, bleibt gesetzt. m_W bleibt beim Zählpostulat.

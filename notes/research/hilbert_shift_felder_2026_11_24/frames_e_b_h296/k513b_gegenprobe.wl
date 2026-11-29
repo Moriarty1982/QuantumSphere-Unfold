@@ -1,9 +1,11 @@
 (* k513b (Gegenprobe zu H296/k513): Feldtensor als Erzeuger, Frames auf der Achse b_S, Kandidatenliste. Wolfram Language, exakt/symbolisch,
    eigene Darstellung (komplexe Spinorform und 4x4-Erzeuger; keine reellen 2x2-Matrizen wie in k513). *)
 out = {};
-pr[x__] := AppendTo[out, StringJoin[ToString /@ {x}]];
+pr[x__] := AppendTo[out, StringJoin[If[StringQ[#], #, ToString[#, InputForm]] & /@ {x}]];
 fmt[x_] := ToString[NumberForm[N[x, 12], 10]];
 
+(* Lauf 1 hatte einen Namenskonflikt (c2 zugleich Feldkomponente und Matrix) und eine nicht greifende Ersetzung in A3; beides hier berichtigt,
+   keine Zahl hing daran. Ausgabe k513b_out.txt stammt aus dem berichtigten Lauf. *)
 (* Konstanten *)
 gL = g /. FindRoot[NSum[2^(1 - g Sqrt[k (k + 2)/3]), {k, 1, Infinity}, WorkingPrecision -> 40, NSumTerms -> 60] == 1, {g, 186/100}, WorkingPrecision -> 30];
 beta = Sqrt[(gL - 1)/(gL + 1)]; p0 = Log[3]/2;
@@ -20,10 +22,10 @@ sig = PauliMatrix /@ {1, 2, 3};
 spin[e_, b_] := Sum[(e[[n]] + I b[[n]]) sig[[n]], {n, 3}]/2;
 feld[f_] := Module[{zz = Table[Tr[f . sig[[n]]], {n, 3}]}, {ComplexExpand[Re[zz]], ComplexExpand[Im[zz]]}];
 e1 = {a1, a2, a3}; b1 = {c1, c2, c3}; e2 = {d1, d2, d3}; b2 = {h1, h2, h3};
-c4 = gen4[e1, b1] . gen4[e2, b2] - gen4[e2, b2] . gen4[e1, b1];
-c2 = spin[e1, b1] . spin[e2, b2] - spin[e2, b2] . spin[e1, b1];
-{e3, b3} = feld[c2];
-pr["A1 Homomorphie [F1,F2] <-> [f1,f2] (symbolisch, alle sechs Feldkomponenten frei): Rest = ", Simplify[c4 - gen4[e3, b3]] // Flatten // Union];
+cm4 = gen4[e1, b1] . gen4[e2, b2] - gen4[e2, b2] . gen4[e1, b1];
+cm2 = spin[e1, b1] . spin[e2, b2] - spin[e2, b2] . spin[e1, b1];
+{e3, b3} = feld[cm2];
+pr["A1 Homomorphie [F1,F2] <-> [f1,f2] (symbolisch, alle sechs Feldkomponenten frei): Rest = ", Simplify[cm4 - gen4[e3, b3]] // Flatten // Union];
 pr["A1 f^2 - s/4: ", Simplify[spin[e1, b1] . spin[e1, b1] - (e1 . e1 - b1 . b1 + 2 I e1 . b1)/4 IdentityMatrix[2]] // Flatten // Union];
 pr["A1 Einschraenkung E in der Ebene, B laengs z: f^2 = ", Simplify[spin[{a1, a2, 0}, {0, 0, c3}] . spin[{a1, a2, 0}, {0, 0, c3}]] // Flatten // Union, " (= (E^2 - B^2)/4 mal 1 und 0)"];
 
@@ -43,7 +45,7 @@ eS = {0, 1, 0}; bS = {0, Cos[th], Sin[th]};
 e45 = (eS + bS)/Sqrt[2]; b45 = (bS - eS)/Sqrt[2];
 ratio2 = Simplify[(b45 . b45)/(e45 . e45)];
 pr["A3 nach Drehung um 45 Grad: E'.B' = ", Simplify[e45 . b45], "; |B'|^2/|E'|^2 = ", ratio2, "; b_S' - cos(theta) = ", Simplify[(e45 . e45 - b45 . b45)/(e45 . e45 + b45 . b45) - Cos[th]]];
-pr["A3 mit cos(theta) = 1/gamma_L, gamma_L = (1+b^2)/(1-b^2): |B'|^2/|E'|^2 - b^2 = ", Simplify[(ratio2 /. Cos[th] -> (1 - bb^2)/(1 + bb^2)) - bb^2]];
+pr["A3 mit cos(theta) = 1/gamma_L, gamma_L = (1+b^2)/(1-b^2): |B'|^2/|E'|^2 - b^2 = ", FullSimplify[(ratio2 /. th -> ArcCos[(1 - bb^2)/(1 + bb^2)]) - bb^2, 0 < bb < 1]];
 pr["A3 Zahlen fuer M: |B|/|E| = ", fmt[beta], ", E^2-Anteil = ", fmt[1/(1 + beta^2)], ", b_3 = ", fmt[2 beta/(1 + beta^2)], ", Tanh[2 ArcTanh[b]] - 2b/(1+b^2) = ", FullSimplify[TrigToExp[Tanh[2 ArcTanh[bb]]] - 2 bb/(1 + bb^2)]];
 
 (* A4 *)
@@ -91,7 +93,7 @@ pr["C1 Spinorverhaeltnis = Sinh[zeta/2] mit Cosh[zeta] = 1 + tau^2/2: ", FullSim
 (* C2 *)
 t1[s_] := Tan[Sqrt[bq] s]/Sqrt[bq];
 sol = Solve[{2 b/(1 - bq b^2) == 1, (1 + b)/(1 - bq b) == 1/b, 0 < b < 1}, {b, bq}, Reals];
-pr["C2 gleiche Schritte (Additionssatz fuer t' = 1 + B t^2): ", sol, "; beta = ", fmt[b /. First[sol]]];
+pr["C2 gleiche Schritte (Additionssatz fuer t' = 1 + B t^2): ", FullSimplify[sol], "; beta = ", fmt[b /. First[sol]]];
 
 (* C3 *)
 bz = bb2 /. FindRoot[Tan[Sqrt[bb2] p0]/Sqrt[bb2] == beta, {bb2, 2/1000}, WorkingPrecision -> 25];
