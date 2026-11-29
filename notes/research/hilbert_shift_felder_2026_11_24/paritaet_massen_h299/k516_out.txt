@@ -1,0 +1,100 @@
+==============================================================================================================
+H299 (k516)  Paritaets-Forderung gegen Massen-Lesart (H247) und N-Hut (H173)
+==============================================================================================================
+
+T1 (nicht blind): Vorzeichenmuster als Automorphismen, je Lage
+  (N) e1, e2, e4         phi_3 = +0.0000   +++:ja  ++-:ja  +-+:ja  +--:ja  -++:ja  -+-:ja  --+:ja  ---:ja
+  (G) e1, e2, e1e2       phi_3 = +1.0000   +++:ja  ++-:nein  +-+:nein  +--:ja  -++:nein  -+-:ja  --+:ja  ---:nein
+  Zwischenlage 45 Grad   phi_3 = +0.7071   +++:ja  ++-:nein  +-+:nein  +--:ja  -++:nein  -+-:ja  --+:ja  ---:nein
+  Matrix-Seite: Stroeme sind bilinear, Y_ab -> eps_a eps_b Y_ab; D und -D wirken gleich:
+     Muster (1, 1, 1): Stroeme (Y01, Y12, Y02) -> [1, 1, 1];  gleiche Wirkung wie Muster (-1, -1, -1)
+     Muster (1, 1, -1): Stroeme (Y01, Y12, Y02) -> [1, -1, -1];  gleiche Wirkung wie Muster (-1, -1, 1)
+     Muster (1, -1, 1): Stroeme (Y01, Y12, Y02) -> [-1, -1, 1];  gleiche Wirkung wie Muster (-1, 1, -1)
+     Muster (1, -1, -1): Stroeme (Y01, Y12, Y02) -> [-1, 1, -1];  gleiche Wirkung wie Muster (-1, 1, 1)
+     Muster (-1, 1, 1): Stroeme (Y01, Y12, Y02) -> [-1, 1, -1];  gleiche Wirkung wie Muster (1, -1, -1)
+     Muster (-1, 1, -1): Stroeme (Y01, Y12, Y02) -> [-1, -1, 1];  gleiche Wirkung wie Muster (1, -1, 1)
+     Muster (-1, -1, 1): Stroeme (Y01, Y12, Y02) -> [1, -1, -1];  gleiche Wirkung wie Muster (1, 1, -1)
+     Muster (-1, -1, -1): Stroeme (Y01, Y12, Y02) -> [1, 1, 1];  gleiche Wirkung wie Muster (1, 1, 1)
+  => Die vier Wirkungen auf die Stroeme werden schon von den geraden Mustern erzeugt; diese sind in jeder orthonormalen Lage Automorphismen.
+
+T2: Massen-Lesart a_k = 1/sqrt2 + eps_k o_k, o_k = cos(delta + 2 pi k/3), delta* = pi/12 - phi
+  o = [ 0.97541  -0.678575 -0.296835]; Sum o = 1.1e-16; 4 o0 o1 o2 = 0.785887586 = cos 3 delta* = 0.785887586
+  Muster (1, 1, 1): Koide K = 0.666667; m1/m3 = 2.875677e-04, m2/m3 = 0.059460   (gemessen 2.875740e-04, 0.059461)
+  Muster (1, 1, -1): Koide K = 0.520891; m1/m3 = 2.875677e-04, m2/m3 = 0.356040   (gemessen 2.875740e-04, 0.059461)
+  Muster (1, -1, 1): Koide K = 0.406562; m1/m3 = 5.945989e-02, m2/m3 = 0.678279   (gemessen 2.875740e-04, 0.059461)
+  Muster (1, -1, -1): Koide K = 0.347290; m1/m3 = 3.560396e-01, m2/m3 = 0.678279   (gemessen 2.875740e-04, 0.059461)
+  Muster (-1, 1, 1): Koide K = 8.294503; m1/m3 = 4.836332e-03, m2/m3 = 0.427670   (gemessen 2.875740e-04, 0.059461)
+  Muster (-1, 1, -1): Koide K = 1.850652; m1/m3 = 8.076846e-04, m2/m3 = 0.071422   (gemessen 2.875740e-04, 0.059461)
+  Muster (-1, -1, 1): Koide K = 0.925744; m1/m3 = 3.749084e-02, m2/m3 = 0.087663   (gemessen 2.875740e-04, 0.059461)
+  Muster (-1, -1, -1): Koide K = 0.666667; m1/m3 = 3.749084e-02, m2/m3 = 0.524916   (gemessen 2.875740e-04, 0.059461)
+  Bild unter gemeinsamer Paritaet = Phase pi/3 - delta*: Spektren gleich: True
+  Kernwoerter der drei Felder (alle Klammerungen) bis Grad 6: welche Grad-Paritaeten (d0, d1, d2 mod 2) tragen einen Kern?
+  (N)                    Paritaetsklassen mit Kern (erster Grad): {(np.int64(0), np.int64(0), np.int64(0)): 2}
+                         Muster, die alle Kernwoerter fest lassen: 8 von 8 => die Algebra legt 0 der 3 Vorzeichen fest
+  (G)                    Paritaetsklassen mit Kern (erster Grad): {(np.int64(0), np.int64(0), np.int64(0)): 2, (np.int64(1), np.int64(1), np.int64(1)): 3}
+                         Muster, die alle Kernwoerter fest lassen: 4 von 8 => die Algebra legt 1 der 3 Vorzeichen fest
+  Zwischenlage 45 Grad   Paritaetsklassen mit Kern (erster Grad): {(np.int64(0), np.int64(0), np.int64(0)): 2, (np.int64(1), np.int64(1), np.int64(1)): 3}
+                         Muster, die alle Kernwoerter fest lassen: 4 von 8 => die Algebra legt 1 der 3 Vorzeichen fest
+  (Anzahl der Woerter je Grad: {1: 3, 2: 9, 3: 54, 4: 405, 5: 3402, 6: 30618})
+  (G): Kern von (U0 U1) U2 = -0.785888+0.618369j; cos 3 delta* = 0.785888, sin 3 delta* = 0.618369
+
+T3: N-Hut in den Amplituden und sein Bild unter P
+  o(delta_nu) = [ 0.885131 -0.845564 -0.039567], l = [ 2.251764 -0.195808  0.944044]; betragskleinster Eigenwert bei Kopie 1
+  c = -1.195807697, sqrt2 o_j = -1.195807697;  b^2 = 0.035021976, -o_i o_k = 0.035021976
+  Dreieck N01 N12 N20 = 0.041879549; -b^2 c = sqrt2 o0 o1 o2 = 0.041879549 = (sqrt2/4) cos 3 delta_nu = 0.041879549
+  Bild unter P: l' = 2 - l = [-0.251764  2.195808  1.055956]; Regel 'c zum betragskleinsten Eigenwert' gibt Kopie 0, b^2 = -0.033456  (reelle Form: False)
+  2 - N-Hut (das ist N-Hut mit b -> -b, c -> -c): Eigenwerte [-0.251764  1.055956  2.195808]; gleiche Eigenvektoren wie N-Hut: True
+  R = Dm21/Dm31 (m ~ l^2): Urbild bei x = phi: 0.03084; Bild unter P: 0.05332; gemessen 0.03002 +- 0.00046  => Bild 50.9 sigma entfernt (Urbild 1.8 sigma; Urbild-Abstand ist der bekannte Versatz x_R gegen x, H227)
+  Reihenfolge der Massen im Bild: l'^2 = [0.06339 4.82157 1.11504] (Kopie mit kleinster Masse: 0; im Urbild: 1)
+
+T4 (blind): volles Mischungsmodell unter P_nu, P_e und beiden
+  gemessen: sqrt(m_e/m_tau) = 0.01696, sqrt(m_mu/m_tau) = 0.24385
+  Register (Grund)                             s12 0.30405 (   +0.07s)  s23 0.49449 (   +1.44s)  s13 0.02180 (   -1.22s)  dCP  +101.51   sqrt-Massen e/tau 0.01696, mu/tau 0.24385
+  nur s -> -s (H268)                           s12 0.34434 (   +6.37s)  s23 0.50399 (   +2.00s)  s13 0.01012 (  -22.07s)  dCP   +71.96   sqrt-Massen e/tau 0.01696, mu/tau 0.24385
+  N-Hut -> 2 - N-Hut (ohne s)                  s12 0.93172 (  +98.14s)  s23 0.46254 (   -0.53s)  s13 0.68078 (+1175.54s)  dCP  -100.71   sqrt-Massen e/tau 0.01696, mu/tau 0.24385
+  P_nu: 2 - N-Hut und s -> -s                  s12 0.97116 ( +104.31s)  s23 0.53833 (   +4.02s)  s13 0.64902 (+1118.82s)  dCP   -72.48   sqrt-Massen e/tau 0.01696, mu/tau 0.24385
+  P_e: C - 1 -> -(C - 1)                       s12 0.68167 (  +59.07s)  s23 0.98012 (  +30.01s)  s13 0.49099 ( +836.63s)  dCP   -75.90   sqrt-Massen e/tau 0.19362, mu/tau 0.72451
+  P_nu und P_e                                 s12 0.40310 (  +15.55s)  s23 0.17823 (  -20.84s)  s13 0.17157 ( +266.23s)  dCP   +30.35   sqrt-Massen e/tau 0.19362, mu/tau 0.72451
+  P_e und nur 2 - N-Hut                        s12 0.41407 (  +17.26s)  s23 0.22548 (  -17.47s)  s13 0.16204 ( +249.21s)  dCP   +18.90   sqrt-Massen e/tau 0.19362, mu/tau 0.72451
+
+T5: Kernanteil von V_c * Y_ab (Re-Feld mal Kantenstrom der Im-Felder), drei Platzierungen der Re-Felder
+  (N) am Baum (pi/12, pi/6): |Y_ab| = [1. 1. 1.]
+     (i) auf den Richtungen der Im-Felder     von null verschieden: nichts; Woerterbuch 'Kopie c <-> Kante gegenueber c': False
+     (ii) auf der Strom-Geraden gegenueber    von null verschieden: [(0, (1, 2)), (1, (0, 2)), (2, (0, 1))]; Woerterbuch 'Kopie c <-> Kante gegenueber c': True
+                                              Kernzahlen (Kanten 01, 12, 02): -0.500000-0.866025i, -0.500000-0.866025i, +0.500000+0.866025i
+     (iii) auf der vierten Richtung           von null verschieden: nichts; Woerterbuch 'Kopie c <-> Kante gegenueber c': False
+  (N) am Registerpunkt (pi/12 - phi, pi/6 - phi): |Y_ab| = [1. 1. 1.]
+     (i) auf den Richtungen der Im-Felder     von null verschieden: nichts; Woerterbuch 'Kopie c <-> Kante gegenueber c': False
+     (ii) auf der Strom-Geraden gegenueber    von null verschieden: [(0, (1, 2)), (1, (0, 2)), (2, (0, 1))]; Woerterbuch 'Kopie c <-> Kante gegenueber c': True
+                                              Kernzahlen (Kanten 01, 12, 02): -0.599063-0.800702i, -0.599063-0.800702i, +0.599063+0.800702i
+     (iii) auf der vierten Richtung           von null verschieden: nichts; Woerterbuch 'Kopie c <-> Kante gegenueber c': False
+  (G) am Baum (pi/12, pi/6): |Y_ab| = [1. 1. 1.]
+     (i) auf den Richtungen der Im-Felder     von null verschieden: [(0, (1, 2)), (1, (0, 2)), (2, (0, 1))]; Woerterbuch 'Kopie c <-> Kante gegenueber c': True
+                                              Kernzahlen (Kanten 01, 12, 02): -0.500000-0.866025i, -0.500000-0.866025i, +0.500000+0.866025i
+     (ii) auf der Strom-Geraden gegenueber    von null verschieden: [(0, (1, 2)), (1, (0, 2)), (2, (0, 1))]; Woerterbuch 'Kopie c <-> Kante gegenueber c': True
+                                              Kernzahlen (Kanten 01, 12, 02): -0.500000-0.866025i, -0.500000-0.866025i, +0.500000+0.866025i
+  (G) am Registerpunkt (pi/12 - phi, pi/6 - phi): |Y_ab| = [1. 1. 1.]
+     (i) auf den Richtungen der Im-Felder     von null verschieden: [(0, (1, 2)), (1, (0, 2)), (2, (0, 1))]; Woerterbuch 'Kopie c <-> Kante gegenueber c': True
+                                              Kernzahlen (Kanten 01, 12, 02): -0.599063-0.800702i, -0.599063-0.800702i, +0.599063+0.800702i
+     (ii) auf der Strom-Geraden gegenueber    von null verschieden: [(0, (1, 2)), (1, (0, 2)), (2, (0, 1))]; Woerterbuch 'Kopie c <-> Kante gegenueber c': True
+                                              Kernzahlen (Kanten 01, 12, 02): -0.599063-0.800702i, -0.599063-0.800702i, +0.599063+0.800702i
+  Vergleich am Registerpunkt, Lage (N), Platzierung (ii): Kernzahl gegen o_c(delta_nu) und Delta o_c
+     Kopie 0, Kante (1, 2): Kern = -0.599063-0.800702i, Betrag 1.000000, Phase -126.8028 Grad;  o_c = +0.885131, Delta o_c = +0.019105
+     Kopie 1, Kante (0, 2): Kern = +0.599063+0.800702i, Betrag 1.000000, Phase +53.1972 Grad;  o_c = -0.845564, Delta o_c = +0.020462
+     Kopie 2, Kante (0, 1): Kern = -0.599063-0.800702i, Betrag 1.000000, Phase -126.8028 Grad;  o_c = -0.039567, Delta o_c = -0.039567
+
+T6 (blind): starke Fassung 'Re-Felder sind die Im-Stroeme'
+  Baum: Phase des Stroms gegenueber Kopie c auf seiner Geraden: c=0 (1, 2): +30.0000 Grad; c=1 (0, 2): -30.0000 Grad; c=2 (0, 1): -90.0000 Grad
+     daraus delta_nu (mod pi) je Kopie: [150. 150. 150.] Grad
+     (mit Umnummerierung der Kopien, d. h. modulo pi/3: [30.0] Grad)
+  Registerpunkt: Phase des Stroms gegenueber Kopie c auf seiner Geraden: c=0 (1, 2): +25.4648 Grad; c=1 (0, 2): -34.5352 Grad; c=2 (0, 1): -94.5352 Grad
+     daraus delta_nu (mod pi) je Kopie: [154.5352 154.5352 154.5352] Grad
+     (mit Umnummerierung der Kopien, d. h. modulo pi/3: [34.5352] Grad)
+  Registerpunkt: delta_nu modulo pi/3 je Kopie = [34.53523 34.53523 34.53523] Grad; einheitlich: True
+  Kandidat delta_nu = 25.46477 Grad (x_nu = pi/6 - delta_nu = +0.0791547; phi = 0.0395773, 2 phi = 0.0791547): R = 0.02313 (-15.1 sigma)
+       Mischung mit x_nu = +0.079155           s12 0.27220 (   -4.91s)  s23 0.48423 (   +0.84s)  s13 0.04867 (  +46.76s)  dCP  +105.96   sqrt-Massen e/tau 0.01696, mu/tau 0.24385
+  Kandidat delta_nu = 34.53523 Grad (x_nu = pi/6 - delta_nu = -0.0791547; phi = 0.0395773, 2 phi = 0.0791547): R = 0.06930 (+85.9 sigma)
+       Mischung mit x_nu = -0.079155           s12 0.36534 (   +9.65s)  s23 0.49805 (   +1.65s)  s13 0.00576 (  -29.85s)  dCP   -46.52   sqrt-Massen e/tau 0.01696, mu/tau 0.24385
+  Zum Vergleich: R bei x_nu = phi: 0.03084; bei x_R = 0.043359: 0.03002; gemessen 0.03002 +- 0.00046
+
+Fertig.
