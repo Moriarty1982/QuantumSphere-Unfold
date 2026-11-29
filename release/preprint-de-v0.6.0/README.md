@@ -4,6 +4,8 @@
 
 **Neu gebaut am 29.11.2026 mit dem Nachtrag r81:** neuer Abschnitt 5.13 „Nachtrag r81: Vorzeichenbit, Involution J, Sektordrift, Rapidität“ (H271–H276), Nachtrag zum Register in 5.12 (Vorzeichenbit jetzt Setzung SÂ; m_W unverändert, ½ ln 3 nur Alternativlesart, nicht registriert), Literatureintrag `layerr81` (Link auf `main`, vor dem Upload pinnen). PDF: 74 Seiten, 0 overfull, 0 undefinierte Verweise; SHA-256 `c2cd0ad644f644298b1a8e7393d6f78374eb048ea2b3871e5f7eaa2a21c105c3` (`SHA256SUMS.txt`). Die Offene-Punkte-Tabelle ist jetzt 5.14.
 
+**Neu gebaut am 29.11.2026 mit r81 bis H280:** Abschnitt 5.13 jetzt mit H271–H280 (H277 Wand ohne Rückweg widerlegt, H278 G erzwingt sie nicht, H279 HC-Schleife widerlegt, H280 gekräuselte Wand); Links auf die Schichtdatei und die Ergebnisordner auf Commit `123fa6a9f17ffcf358b7e49ed33fb5070ebe256c` gepinnt. PDF: 74 Seiten, 0 overfull, 0 undefinierte Verweise; SHA-256 `696f8b93f2466342fb1be32ca036f727aa232b7e4fe50d4c5ef95272b2f4e5d4` (`SHA256SUMS.txt`).
+
 
 **Status (29.11.2026): Entwurf; vorbereitet, nicht reserviert, nicht hochgeladen, nicht veröffentlicht.** Es gibt keinen Zenodo-Entwurf und keine
 Version-DOI für 0.6.0. Jeder Zenodo-Schritt (Reservierung, Upload, Veröffentlichung) und die Entscheidung, dass diese Fassung erscheint, brauchen die
