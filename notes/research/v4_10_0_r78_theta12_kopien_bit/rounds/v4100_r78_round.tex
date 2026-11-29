@@ -1,0 +1,349 @@
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r78 Source-Only: The \(\theta_{12}\) Strand II: Copy Amplitudes, the Strength from the Copy Share, the Copy--Edge Dictionary and the Sign Bit}
+\addcontentsline{toc}{section}{v4.10.0-r78 Source-Only: The \(\theta_{12}\) Strand II: Copy Amplitudes, the Strength from the Copy Share, the Copy--Edge Dictionary and the Sign Bit}
+\label{sec:v4100-r78-theta12-copies}
+% ============================================================================
+
+\paragraph{Purpose.}
+On 29 November 2026, after the first part of the \(\theta_{12}\) strand (r77, Section~\ref{sec:v4100-r77-theta12-strand-one}: H246--H257), twelve further
+tests followed, H258--H269 (scripts k475--k486), each fixed in an advance note and committed before the computation, together with two balances of the
+settings (H254--H262 and H263--H265).  This layer records them.  It adds no new computation.  The question of the strand is the perturbation in the plane
+\(G_{\rm anti}\) (the purely \(\mathbb Z_3\)-charged antisymmetric edge currents of r77) that moves \(\theta_{12}\) away from the TM1 value \(\tfrac13\) of the tree onto
+the data: its position (angle \(a\) in \(G_{\rm anti}\), data window \(a\in[-40^\circ,-18^\circ]\)), its strength \(\kappa\) and its sign.  The outcome in one sentence:
+treating the three copy amplitudes as a degree of freedom of their own removes the square root of H257 and fixes the form of the coupling up to an assignment
+between two \(S_3\) actions (H258); the strength follows from the share of the copies in the field, \(\kappa=2\sqrt{2/3}\,x+O(x^3)\), with the share \(\tfrac23\) set
+(H261, holds), so that \(\theta_{13}\) is again a prediction and no longer an input; the dictionary ``copy \(k\) \(\leftrightarrow\) edge opposite site \(k\)'' selects the
+assignment Z01 uniquely (H263) and follows from the product rule of the \(G_2\) copies once ``copy \(=\) generation'' is set (H264, H265); the remaining sign bit
+is a physical relative orientation, \(s\cdot\operatorname{sign}\delta_e=+1\), which none of the present inputs can choose (H266--H269).  Names follow r69: rest frame R
+(formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe); Re sector (neutral leptons,
+\(c=0\)) and Im sector (charged leptons, \(c=1\)), under H99.  Earlier layers are not rewritten.  The register update for the published predictions is made in r80,
+not here.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r78 layer is source-only.  It does not build a PDF, does not assign a new DOI,
+and does not authorize a public release.  The v5.6.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24632437}{10.5281/zenodo.24632437} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+
+\subsection*{v4.10.0-r78 setting}
+\label{subsec:v4100-r78-setting}
+
+Throughout, \(x=\varphi=0.0395773\) is the one measured angle of the lepton picture (r73), the neutral tree sits at \(\delta_\nu=\pi/6\) (H173), the
+\(\theta_{13}\) direction is \(K_2\) with strength \(\tan x\) (H206, H207), and the perturbation \(P\) lies in \(G_{\rm anti}\) with polar angle \(a\) and length \(\kappa\).
+Until H260 the strength was set by rule (iv) of H252 (``\(\theta_{13}\) stays at the H207 value \(\sin^2\theta_{13}=0.021642\)''); this value is called \(\kappa^\ast(a)\).
+The three copy overlaps are \(o_k=\cos(\delta+2\pi k/3)\) with the copy vectors \(w_k=(\cos\tfrac{2\pi k}{3},-\sin\tfrac{2\pi k}{3})\) in the doublet plane; the tree value is
+\(o_{\rm tree}=o(\pi/6)\) and the vacuum value \(o(\pi/6-x)\).  Deviations in \(\sigma\) refer to the same data windows as in r77.
+All numbers below are read from the actual outputs \texttt{k475\_\allowbreak out.txt} to \texttt{k486\_\allowbreak out.txt}; Python and an independent Wolfram
+Language cross-check (\texttt{k475b}--\texttt{k486b}) agree on every common number.
+
+\subsection*{v4.10.0-r78 results}
+\label{subsec:v4100-r78-results}
+
+\paragraph{Theoremlet v4.10.0-r78.1 (H258, k475, partly holds: copy amplitudes as a degree of freedom, \(S_3\)-equivariant coupling).}
+(a) Every \(S_3\)-equivariant coupling \(P=\lambda\,L(o-o_{\rm tree})\) of the copy amplitudes to the edge currents is linear in \(x\) in both \(G_{\rm anti}\)
+directions; the square root that H257 found in \(\hat N\) disappears.  (b) The site group that maps \(C(\rho,\cdot)\) to itself has \(12\) elements; there are
+\(12\) admissible assignments copy-\(S_3\) \(\leftrightarrow\) site-\(S_3\), and for each the space of equivariant \(L\) is one-dimensional and free of a circulation part.
+The lines lie on all multiples of \(30^\circ\) (\(0^\circ,\pm30^\circ,\pm60^\circ,\pm90^\circ,120^\circ,150^\circ\)).  (c) Exactly two assignments meet the window:
+Z01 at \(a=-30^\circ-x/2=-31.13^\circ\) (the offset variant W2\(\Delta\) of H254) and Z11 at \(a=-30^\circ+x/2=-28.87^\circ\); they differ in the orientation of the
+\(\mathbb Z_3\) (copy step \(\leftrightarrow T\) or \(T^{-1}\)) and in the reflection of the sites.  (d) Without subtracting the tree, \(P=\lambda L(o)\) lies at \(+57.73^\circ\)
+with strength \(\sqrt6\): exactly the term \(K_2\) of H254, which destroys the mass fit; ``only the offset couples'' is therefore a setting of its own.
+(e) The residual symmetry of the tree (\(o_k\to-o_{1-k}\) \(\leftrightarrow\) \((0\leftrightarrow2)\circ K\)) is compatible with only \(4\) assignments, all at \(0^\circ\) or \(\pm90^\circ\):
+a symmetric choice leads out of the window.  (f) Strength with the node-copy normalisation \(\|Lu\|=2\): \(\kappa=2\sqrt{3-3\cos x}=2\sqrt6\sin(x/2)=0.0969=1.53\,\kappa^\ast\).
+With rule (iv), Z01 gives \(\theta_{13}\) \(-1.50\sigma\), \(\theta_{12}\) \(+0.12\sigma\), \(\theta_{23}\) \(+1.45\sigma\), \(\delta_{CP}=101.4^\circ\).
+\emph{Verdict by the advance note (commit c5742dc):} criteria C1 met, C2 for \(2\) of \(12\) assignments, C3 and C4 not met, C5 as expected: partly holds.
+\emph{Derived (exact, twice):} (a)--(f) as statements.  \emph{Set:} the assignment, the sign of \(\lambda\), the reference to \(o_{\rm tree}\), the normalisation of \(L\).
+\emph{After the fact:} H254--H256 were already sections through this one family.
+
+\paragraph{Theoremlet v4.10.0-r78.2 (H259, k476, refuted after pre-registration: chirality does not choose the assignment).}
+The kernel phase \(\arg(M_{01}M_{12}M_{20})\) of the charged sector is blind to the direction in \(G_{\rm anti}\) in first order (change \(\le10^{-9}\), not blind, K1 met)
+and in second order (\(-0.268^\circ\) at \(\kappa=0.0969\) for every assignment and sign, K2 not met).  Exactly (Wolfram), the triple product is
+\[
+9\sqrt2\,r\bigl(2r^2+e^{2i\delta}\varepsilon^2\kappa^2\bigr)+2i\sqrt3\,e^{3i\delta}\varepsilon^3\kappa^3\sin3a ,
+\]
+so \(a\) enters only in third order.  The relabelling \(k\to-k\) maps Z01 to Z07 (line \(\pm90^\circ\)), not to Z11 (K3 not met).
+\emph{After the fact (k476c, read off the Wolfram series):} the term \(\propto\sin3a\) separates \(a\) from \(a+180^\circ\); it sees the sign bit, not the assignment
+(Z01 and Z11 both \(-0.00154^\circ\)).  The data window (\(\sin3a=-1\)) lies \emph{against} the kernel phase \(+3x\) of the field under \(L(e_8)\), as in H255.
+\emph{Verdict (advance note commit 0386134):} refuted.
+
+\paragraph{Theoremlet v4.10.0-r78.3 (H260, k477, partly holds: coupling to the force of the copy field).}
+For the symmetric copy potential \(V=\cos6\delta\) the force \(F=-V'(\delta)\,\partial o/\partial\delta\) vanishes exactly at the tree (\(1.8\cdot10^{-15}\)) and is linear in
+\(x\) at the vacuum (S1, not blind): the tree part that H258 had to subtract by hand drops out by itself.  Exactly
+\(F=6\sin6x\,\partial_\delta o(\pi/6-x)\), \(\Delta o=-2\sin(x/2)\,\partial_\delta o(\pi/6-x/2)\), \(|F|/|\Delta o|=3\sin6x/\sin(x/2)=36-214.5\,x^2\).
+Positions (S2, blind): Z01 \(-32.27^\circ=-30^\circ-x\) (current variant W1 of H254), Z11 \(-27.73^\circ=-30^\circ+x\) (hub anchor of H251).  With rule (iv) (S3, blind):
+Z01 \(\theta_{13}\) \(-1.50\sigma\), \(\theta_{12}\) \(+0.02\sigma\), \(\theta_{23}\) \(+1.45\sigma\), \(\delta_{CP}=101.8^\circ\).  Without adjustment (\(\lambda=1\)) \(\kappa\) is \(54\) times \(\kappa^\ast\) (S4, blind, not met);
+with \(\lambda=1/V''\) (linear response) the force coupling becomes the offset coupling of H258 and the factor \(\tfrac23\) remains (\(54=36\cdot\tfrac32\)).
+\emph{Verdict (commit 0386134):} S1--S3 met, S4 not: partly holds.  \emph{Set:} \(V=\cos6\delta\), assignment, sign and size of \(\lambda\).
+\emph{After the fact:} node copy (\(-30^\circ\)), offset (\(-30^\circ\mp x/2\)) and force (\(-30^\circ\mp x\)) are one coupling evaluated at the tree, the midpoint and the vacuum;
+\(\theta_{12}\) separates them by at most \(0.4\sigma\).
+
+\paragraph{Theoremlet v4.10.0-r78.4 (H261, k478, holds: the strength from the share of the copies in the field).}
+(T1, not blind, exact) The three copies form a tight frame, \(\sum_k w_kw_k^{\mathsf T}=\tfrac32\,\mathbf 1\), hence \(u=\tfrac23\sum_k o_kw_k\).  In share coordinates
+\(c=\tfrac23\,o\) the force is \(\tfrac32\)-fold and the stiffness \(\tfrac94\)-fold, the displacement \(F/K\) therefore \(\tfrac23\)-fold; offset and force reading give the same factor
+(Python residual \(6.7\cdot10^{-16}\), Wolfram symbolic zero).  Exact strengths: offset \(\kappa=4\sqrt{2/3}\sin(x/2)\), force \(\kappa=\tfrac13\sqrt{2/3}\sin6x\), node copy
+\(\kappa=2\sqrt{2/3}\sin x\); all three agree to first order,
+\[
+\kappa=2\sqrt{2/3}\;x+O(x^3),
+\]
+and differ below \(1\,\%\).  Full model without rule (iv):
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}@{}}
+\toprule
+variant & \(a\) & \(\kappa/\kappa^\ast\) & \(\theta_{13}\) & \(\theta_{12}\) & \(\theta_{23}\) & \(\delta_{CP}\)\\
+\midrule
+V1 offset Z01 (not blind) & \(-31.13^\circ\) & \(1.017\) & \(-1.22\sigma\) & \(+0.07\sigma\) & \(+1.44\sigma\) & \(101.5^\circ\)\\
+V2 offset Z11 (blind) & \(-28.87^\circ\) & \(1.032\) & \(-0.98\sigma\) & \(+0.22\sigma\) & \(+1.43\sigma\) & \(100.8^\circ\)\\
+V3 force Z01 (blind) & \(-32.27^\circ\) & \(1.000\) & \(-1.50\sigma\) & \(+0.02\sigma\) & \(+1.45\sigma\) & \(101.8^\circ\)\\
+V4 force Z11 (blind) & \(-27.73^\circ\) & \(1.030\) & \(-1.03\sigma\) & \(+0.32\sigma\) & \(+1.43\sigma\) & \(100.4^\circ\)\\
+V5 node copy (not blind) & \(-30^\circ\) & \(1.024\) & \(-1.10\sigma\) & \(+0.14\sigma\) & \(+1.44\sigma\) & \(101.2^\circ\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Verdict (commit 6659300):} T1 met, \(3\) of \(3\) blind variants within the criterion: holds.  Rule (iv) is dropped; \(\theta_{13}\) is a prediction again
+(\(-0.98\sigma\) to \(-1.50\sigma\) over the variants).  \emph{Derived:} tight frame, equality of the factor in both readings, agreement to leading order.
+\emph{Set (new, replaces rule (iv)):} the share reading, masses see the overlap \(o_k\) (\(\hat N\) unchanged), currents see the share \(c_k=\tfrac23 o_k\); this asymmetry is not
+derived, and H255 showed that the share reading fails for \(\hat N\) itself.  Further set as before: the single-copy rule (amplitude \(\to\sqrt2\cdot\)amplitude on the edge,
+normalisation of F3/H258), the sign for the window, the assignment.  \emph{After the fact:} the number \(\tfrac23\) had been known since H254 as a fitting factor; V1 and V5 were not blind.
+Code correction in the not-blind T1 (sign of the test vector, recorded in the result note); the model numbers do not depend on T1.  Honest limit: the criterion (window and
+\(5\,\%\) to \(\kappa^\ast\)) checks compatibility, not uniqueness.
+
+\paragraph{Theoremlet v4.10.0-r78.5 (H262, k479, exploration, not blind: sign and assignment from the share reading and \(\sin3a\)).}
+Exactly, in all orders,
+\[
+M_{01}M_{12}M_{20}=\tfrac1{72}\Bigl(9\sqrt2\,r\bigl(2r^2+e^{2i\delta}\kappa^2\bigr)e^{-3i\delta}+2i\sqrt3\,\kappa^3\sin3a\Bigr),
+\]
+so the kernel phase depends on \(a\) only through \(\sin3a\), which is invariant under \(a\mapsto-60^\circ-a\).  Z01 and Z11 are mirror images about \(-30^\circ\) and have the same
+\(\kappa\) under the share reading; their kernel phases are identical (difference \(0\) resp.\ \(3\cdot10^{-14}\) degrees).  The sign (\(a\mapsto a+180^\circ\)) is separated by
+\(\pm0.0016^\circ\); in the window the third-order term works against the change of the field's kernel phase under \(L(e_8)\).  Read as a rule (``the perturbation screens the
+kernel phase of the field'') this gives the data sign; the reading is formulated after the data and is not a derivation.  \emph{Derived:} the exact product and the mirror invariance.
+\emph{Set (unchanged):} assignment, orientation (\(L(e_8)\) vs.\ \(R(e_8)\)), share reading.  The assignment becomes a prediction band \(\pm x/2\) (offset) or \(\pm x\) (force) about \(-30^\circ\),
+inside the window.
+
+\paragraph{Remark v4.10.0-r78.5a (balance of the settings H254--H262).}
+Required by the balance rule after repeated ``partly holds'' on the same open assumption (position, sign and strength of the \(\theta_{12}\) perturbation).
+Per test, the open choice moved as follows: H254 (partly) set the sign \(c_2\) and, after the fact, the frame factor \(\tfrac23\), derived \(G_{\rm anti}=\) edge currents and
+\(-30^\circ=\) current on edge \((0,1)\); H255 (partly) set the node-copy rule and the sign bit, derived \(a=-30^\circ\) exactly; H256 (partly) set the coupling \(c\|C+P\|^2\), \(c>0\);
+H257 (diagnosis) derived that one-sector actions are spectrum-blind and that \(\hat N\) carries the node copy only under a square root; H258 (partly) moved the choice to the
+assignment (\(12\), two in the window) and a strength \(1.53\,\kappa^\ast\); H259 (refuted) left the assignment open and located the sign against \(L(e_8)\); H260 (partly) set
+\(V=\cos6\delta\) and \(\lambda\), giving the strength as \(\tfrac23\) after \(1/V''\); H261 (holds) set the share reading and fixed the strength; H262 (exploration) showed
+Z01 \(\equiv\) Z11 for every kernel-phase quantity.  \emph{Is the target itself a set input?}  Partly: the window is data, and \(-30^\circ\) has been understood since H254
+as the current on edge \((0,1)\); the assignment shifts only by \(\pm x/2\) inside the window.  \emph{Does the question arise only in a chosen decomposition?}  For the
+assignment yes: it arises because copy-\(S_3\) and site-\(S_3\) are treated as separate groups; a fixed link copy \(\leftrightarrow\) edge would leave one assignment (taken up
+in H263).  The sign arises from the orientation \(L(e_8)/R(e_8)\) and belongs to the field equation.  \emph{Silently chosen fork:} in H254--H260 the strength was always set by
+rule (iv); H261 replaced it.  No further silent fork was found.  Fork put to the author: let the strand rest, or derive the copy--edge link and the orientation from the field equation.
+
+\paragraph{Theoremlet v4.10.0-r78.6 (H263, k480, partly holds: the copy--edge dictionary selects Z01).}
+Under the dictionary ``copy \(k\) \(\leftrightarrow\) edge opposite site \(k\)'' (\((1,2)\leftarrow o_0\), \((0,2)\leftarrow o_1\), \((0,1)\leftarrow o_2\)), of the eight sign classes
+\((s_{01},s_{12},s_{02})\) only the uniform ones \(\pm(1,1,1)\) are free of circulation (Wolfram: circulation part symbolically \(0\)); both are exactly Z01, Z11 is reached by none.
+\((+,+,+)\) gives \(a=-31.1338^\circ\) in the window, \((-,-,-)\) the discarded branch \(+148.87^\circ\).  Full model (share strength of H261): \(\theta_{13}\) \(-1.22\sigma\),
+\(\theta_{12}\) \(+0.07\sigma\), \(\theta_{23}\) \(+1.44\sigma\), \(\delta_{CP}=101.5^\circ\), equal to V1.  The \(\hat N\) signs \((+,-,+)\) fail (\(-70.41^\circ\), circulation \(\neq0\)):
+\(\hat N\) has real symmetric entries, not currents.  \emph{Verdict (commit 721773c):} the dictionary hits a window assignment, but not with the \(\hat N\) signs fixed in the advance
+note: partly holds.  \emph{Derived:} only uniform signs are circulation-free, and these are exactly Z01.  \emph{Set:} the dictionary (it combines the placement of the copy with smallest
+\(|l|\) on edge \((0,2)\) in \(\hat N\), H173, with the node-copy rule F3, H255; only the completion copy \(0\leftrightarrow\) edge \((1,2)\) is new and follows by symmetry); the global sign.
+\emph{After the fact:} Z01 is W2\(\Delta\) of H254.  The dictionary ``copy \(k\) \(\leftrightarrow\) an edge through site \(k\)'' was not tested.
+
+\paragraph{Theoremlet v4.10.0-r78.7 (H264, k481, exploration, not blind: the dictionary from the product rule of the \(G_2\) copies).}
+(a) Exactly (Python \(1.8\cdot10^{-14}\) on \(1200\) samples; Wolfram exact zero in \(30\) integer cases), for distinct copies \(a\neq b\) and \(c\) the third,
+\[
+[u_a(p),u_b(q)]=2\,u_c(p\times q)-2(p\cdot q)\sin(\theta_b-\theta_a)\,e_8 .
+\]
+The antisymmetric part of the product of two copies, the edge quantity, lies in the \emph{third} copy, plus a kernel part in \(e_8\).  With ``copy \(k=\) site \(k\)'' this is the dictionary of
+H263, for both assignments generation \(\to\) copy (direct and half-angle, H247).  Since \(j_{ab}=-j_{ba}\) and \([u_a,u_b]=-[u_b,u_a]\), the copy coefficient is \(+2\) for every ordered pair: the uniform
+signs \((+,+,+)\), the circulation-free class, Z01.  What H263 chose through circulation freedom now follows from the algebra.  (b) The orientation stays open: reversing the multiplication
+(\(L\leftrightarrow R\)) reverses all three copy currents; the sign bit is exactly the choice \(j_{ab}\leftrightarrow\pm[u_a,u_b]\), and fixing it needs a map between the flavour unit \(i\) and \(\pm e_8\),
+which the model does not contain.  \emph{Set:} ``copy \(k=\) generation \(k\)'' (H242/H247, not shown); the identification of the edge current with the commutator up to sign.
+\emph{After the fact, observed only:} the pattern of the \(e_8\) kernel part over the edges depends on the generation \(\to\) copy assignment.
+
+\paragraph{Theoremlet v4.10.0-r78.8 (H265, k482, partly holds: ``copy \(=\) generation'' and the sign bit).}
+(T1) All \(6\) bijections \(\pi\) (site \(k\to\) copy \(\pi(k)\)) are circulation-free, each one of the \(12\) assignments of H258; exactly two lie in the window, \(\pi=\mathrm{id}\) (Z01) and
+\(\pi=(0\,1)\) (Z11).  (T2, not met) The window bijections are those with \(\pi(2)=2\) (compatible with the node copy, H255), not the \(\hat N\)-compatible ones (\(\pi(1)=1\)); the intersection
+of both conditions is exactly \(\pi=\mathrm{id}\).  So \(\hat N\) (H173) and the node copy (H255) together fix ``copy \(=\) generation'' uniquely, and that is Z01; \(\pi=(0\,2)\) gives
+\(\theta_{13}\) \(-25\sigma\) or \(\theta_{12}\) \(+5\sigma\).  (T3, met, exact) \([s_b=-1,\pi=\mathrm{id}]\equiv[s_b=+1,\pi=(0\,2)]\) and vice versa, with equal angles (residual \(10^{-15}\)) and
+\(\delta_{CP}\to-\delta_{CP}\).  (T4, not blind, exact) \(C_{01}C_{12}C_{20}=\tfrac{r^3}{2\sqrt2}e^{-3i\delta}\): the kernel phase of the charged sector is \(-3\delta_e\), the kernel phase of the field under
+\(L(e_8)\) (H251); the map \(i\leftrightarrow\pm e_8\) and the choice \(L/R\) are one choice.  \emph{Verdict (commit 99989ea):} T2 not met, T3 met: partly holds; a new principle is needed for the bit.
+\emph{After the fact:} that the window bijections are exactly the node-copy-compatible ones.  \emph{Consequence:} ``copy \(=\) generation'' is not an independent setting but the conjunction of
+two settings already in the model (H173, H255).
+
+\paragraph{Remark v4.10.0-r78.8a (balance of the settings H263--H265, before H266).}
+H263 (partly) set the dictionary and the global sign, derived that only uniform signs are circulation-free (Z01); the assignment is settled and the bit becomes the global sign of the dictionary.
+H264 (exploration) set ``copy \(=\) generation'' and \(j_{ab}\leftrightarrow\pm[u_a,u_b]\), derived the dictionary and the relative signs; the bit becomes the direction of multiplication \(L/R\).
+H265 (partly) set \(\hat N\) (H173) and the node copy (H255), derived ``copy \(=\) generation'' from both, the equivalence of the \(\hat N\) residual choice with \(s_b\) and a \(\delta_{CP}\) mirror, and the
+kernel phase \(-3\delta_e\); the bit becomes \(i\leftrightarrow\pm e_8\), equivalently \(L/R\).  \emph{Target a set input?}  No: the bit separates \(-31^\circ\) (data) from \(+149^\circ\) (\(\theta_{13}\) \(-22\sigma\)).
+\emph{Only in a chosen decomposition?}  Partly: the bit appears when flavour matrices (with \(i\)) and octonion products (with \(e_8\)) are described separately; jointly, it is the question whether the flavour
+matrices act from the left or the right, which is not empty, since on the kernel \(L(e_8)=R(e_8)\) but on the directions not.  \emph{Silent fork:} H263--H265 used the matrix convention
+``row \(=\) left factor'' (\(E_{ab}\leftrightarrow u_au_b\)) without saying so; H266 carries it openly as a setting.
+
+\paragraph{Theoremlet v4.10.0-r78.9 (H266, k483, partly holds: a handedness rule for copy currents).}
+(T1, exact) On the kernel \(\operatorname{span}\{1,e_8\}\) one has \(L(e_8)=R(e_8)\); on the copy directions \(L(e_8)=-R(e_8)\), with \(L(e_8)\) turning \(u_\theta(p)\) into \(u_{\theta-90^\circ}(p)\) and
+\(R(e_8)\) into \(u_{\theta+90^\circ}(p)\).  (T2, chain of signs) With the matrix convention (i) \(E_{ab}\leftrightarrow u_au_b\) and flavour \(i\) as \(e_8\): \emph{same hand} (flavour \(i\) acts on the
+directions like the mass, as \(L(e_8)\)) gives \(s=+1\), the window (\(-31.13^\circ\)); the \emph{handedness rule} (flavour \(i\) acts on the directions as \(R(e_8)\)) gives \(s=-1\), the discarded branch
+(\(+148.87^\circ\), \(\theta_{13}\) \(-22\sigma\)).  (T3, blind) Copy multiplication gives \((\text{edge }01)(\text{edge }12)=\pm u_1(p\times q)\) for the two orders, matrices give \(E_{01}E_{12}=E_{02}\),
+\(E_{12}E_{01}=0\); the sign of \(E_{02}\) depends on the choice of vector for edge \(02\), so T3 does not decide convention (i).  \emph{Verdict (commit 4dfe13f):} T3 does not support the matrix
+convention: partly holds.  Under (i) the data require that flavour currents and mass have the \emph{same} hand; the handedness rule (a weak-current reading) gives the discarded branch.
+The model contains no chirality projector that links flavour currents with a direction of multiplication.  \emph{Set:} convention (i), flavour \(i\leftrightarrow e_8\), ``copy \(=\) generation''.
+
+\paragraph{Theoremlet v4.10.0-r78.10 (H267, k484, partly holds: the hand of the flavour \(i\) from the field equation and the charged sector).}
+(T1, exact) The copy-change generator of the field equation is \(G=-\tfrac32L(e_8)\) on the kernel and \(G=+\tfrac12L(e_8)\) on the copy directions; kernel and directions turn in the ratio
+\(-3:+1\) (oppositely), as a left multiplication.  (T2) At \(\theta=2\delta\) (H247) with flavour \(i=e_8\) on the kernel: same hand gives kernel \(-3\delta\), directions \(+\delta\) (ratio \(-3\)); the
+handedness rule gives directions \(-\delta\) (ratio \(+3\)).  (T3, not blind) \(C_{01}C_{12}C_{20}\propto e^{-3i\delta}\) admits two readings of the ``direction phase'' of \(C\): A (Brannen phase of the
+eigenvalues, \(+\delta\), ratio \(-3\), same hand; but the eigenvalue set is the same for \(\pm\delta\), the sign sits only in the labelling eigenvector \(\leftrightarrow k\)) and B (phase per edge in
+flavour space, \(-\delta\), ratio \(+3\), handedness rule).  Neither is forced by \(C\) alone.  \emph{Verdict (commit a6fabbb):} each reading hits one hand: partly holds.  The field equation fixes its own hand
+(left); that the flavour currents follow it is not fixed.  \emph{Set:} flavour \(i=e_8\) on the kernel, \(\theta=2\delta\), convention (i).  A first run compared with Fourier vectors that are not
+eigenvectors of \(C\); only the corrected run is kept (stated in the result note).
+
+\paragraph{Theoremlet v4.10.0-r78.11 (H268, k485, refuted after pre-registration: the sign bit searched once more).}
+(S1, blind, each input flipped from \(s=+1\), \(s_b=+1\), \(\pi=\mathrm{id}\), conjugation \(K\) off) Base: \(\theta_{12}\) \(+0.07\sigma\), \(\theta_{23}\) \(+1.44\sigma\), \(\theta_{13}\) \(-1.22\sigma\),
+\(\delta_{CP}=+101.51^\circ\), fits; \(s\to-1\): \(+6.37\sigma\), \(+2.00\sigma\), \(-22.07\sigma\), no; \(s_b\to-1\) and \(\pi\to(0\,2)\): \(+1.55\sigma\), \(+2.09\sigma\), \(-25.36\sigma\), no;
+\(\pi\to(0\,1)\) (Z11): \(+0.22\sigma\), \(+1.43\sigma\), \(-0.98\sigma\), fits; \(K\) on: same angles, \(\delta_{CP}=-101.51^\circ\), fits.  (S2, blind, all \(24\) combinations) \(6\) fit, all with \(s=+1\):
+four with exactly the same angles and \(\delta_{CP}=\pm101.51^\circ\) (\((s_b,\pi,K)=(+,\mathrm{id},\text{off})\), \((-,(0\,2),\text{on})\) give \(+\), the other two \(-\)), and Z11 with \(\pm100.79^\circ\);
+none of the \(12\) combinations with \(s=-1\) fits.  (A2, Wolfram exact) \(\overline{C(\rho,\delta)}=C(\rho,-\delta)\), \(\bar P=-P\), and the characteristic polynomials of \(C(\rho,\delta)+sP\) and
+\(C(\rho,-\delta)-sP\) agree (same eigenvalues and \(|V|^2\), \(J\to-J\)).  \emph{Verdict (commit 17d94ee):} the fitting combinations do not all have the same angles (Z11 differs by up to \(10^{-3}\)): refuted.
+This is a weakness of the advance list, which admitted Z11 although H263/H265 had excluded it.  \emph{After the fact, restricted to \(\pi\in\{\mathrm{id},(0\,2)\}\):} equal angles, \(\delta_{CP}\) in \(\pm\) pairs;
+the sign of \(\delta_{CP}\) is carried by \(K\) and the \(\sigma\) equivalence of H265, not by the bit.  \emph{What the bit is:} \(K\) maps \((\delta_e,s)\) to \((-\delta_e,-s)\); in all \(24\) cases the data require
+\[
+s\cdot\operatorname{sign}(\delta_e)=+1 ,
+\]
+a relative orientation between the Brannen phase of the charged leptons and the copy dictionary.  No discrete input (\(s_b,\pi,K\)) can reverse it; the wrong orientation costs \(\theta_{13}\) about \(22\sigma\).
+The leak energy \(42\sin^23\theta\), the \(\mathbb Z_3\) law, the half angle (H247) and the mask (H45) do not change it (A1, not blind).
+
+\paragraph{Theoremlet v4.10.0-r78.12 (H269, k486, refuted after pre-registration: one rotation for Brannen phase and copy currents).}
+(Pre-check, exact) \(\exp(\theta G)\,u(\phi,n)=u(\phi-\theta/2,n)\), so \(Gu=-\tfrac12\partial_\phi u\); the flavour \(i\) as generator of the same rotation is \(i:=2G\) on the directions.  (T1, exact, not blind)
+The copy commutator represents the flavour algebra \([j_{ab},j_{bc}]=i\,j_{ac}\) with \(i=2G\) \emph{only} at \(\delta=30^\circ+n\cdot60^\circ\) (squared residual \(24(1\mp\sin3\delta)\), Wolfram; common scale
+\(\lambda=2\) for all three relations; maximal residual at \(\delta=0\)).  The tree phase \(\delta=\pi/6\) of H173 is thus exactly the phase at which the copy currents with the rotation \(i\) form a representation
+of the flavour algebra: a second, independent route to \(\pi/6\) (fixed analytically beforehand, therefore not blind).  (T2, blind) At \(\delta=+\pi/6\): with the triple orientation \(n_2=n_0n_1\) (as
+\(e_3:=e_1e_2\) in H242) only \(\sigma=-1\) solves; with \(n_2=-n_0n_1\) only \(\sigma=+1\); at \(\delta=-\pi/6\) both reverse, so \(\sigma\cdot\operatorname{sign}\delta=-\tau\), \(\tau=\pm1\) the triple orientation.
+(T3, blind) \(s=\sigma=-1\) in the full model: \(\theta_{12}\) \(+6.37\sigma\), \(\theta_{23}\) \(+2.00\sigma\), \(\theta_{13}\) \(-22.07\sigma\), \(\delta_{CP}=+72.0^\circ\); no fit.  \emph{Verdict (commit 9177e36):} with the
+H242 orientation ``one rotation'' gives the discarded branch: refuted.  \emph{After the fact:} the invariant of H268 becomes the condition \(\tau=-1\) (the quaternion triple of the copy directions runs against the
+order of the copies, \(n_1n_0=n_2\)); \(\tau\) is fixed only together with the sign of the copy amplitudes (reversing all \(n_k\) reverses \(\tau\) and \(o_k\) and leaves the field unchanged), an automorphism of
+\(\mathbb O\) does not change it, and \(G=-\tfrac12L(e_8)-R(e_8)\) is not \(L/R\) symmetric, so the opposite algebra is not available.  \emph{Set:} \(i:=2G\), the dictionary (H263/H264), the copy directions as a
+quaternion triple with \(n_0,n_1,n_2=e_1,e_2,\pm e_1e_2\), the order of the sedenion product.
+
+\paragraph{Theoremlet v4.10.0-r78.13 (state of the \(\theta_{12}\) strand after H269).}
+\emph{Derived} (exact, Python and Wolfram, under the settings listed below): (a) the position \(a=-30^\circ-x/2=-31.13^\circ\) as the \(S_3\)-equivariant offset coupling of the copy amplitudes
+under assignment Z01 (H258), with the force and node-copy readings as evaluations of the same coupling at vacuum and tree (H260); (b) the strength \(\kappa=2\sqrt{2/3}\,x+O(x^3)\) from the tight frame of
+the copies \emph{given the set share \(\tfrac23\)} (H261), without rule (iv), so that \(\theta_{13}\) is a prediction again; (c) the assignment Z01 from the dictionary ``copy \(k\) \(\leftrightarrow\) edge opposite \(k\)''
+(H263), and the dictionary with its uniform relative signs from the product rule \([u_a,u_b]=2u_c(p\times q)-\dots\) of the \(G_2\) copies (H264); (d) ``copy \(=\) generation'' as the conjunction of the \(\hat N\)
+placement and the node-copy rule (H265); (e) the bit as the invariant \(s\cdot\operatorname{sign}\delta_e=+1\), not reversible by \(s_b\), \(\pi\) or \(K\) (H268), equivalently \(\tau=-1\) for the copy triple (H269);
+(f) \(\delta=\pi/6\) as the representation condition of the flavour algebra (H269, not blind).
+\emph{Set:} ``copy \(=\) generation'' (H264; reduced in H265 to \(\hat N\) placement H173 and node-copy rule F3 H255, both set); the share \(\tfrac23\) (currents see \(c_k=\tfrac23o_k\), masses \(o_k\), H261);
+\(\hat N\) real and its placement with \(s_b=+1\) (H173); the single-copy rule (amplitude \(\to\sqrt2\cdot\)amplitude on the edge, F3/H258 normalisation); the identification edge current \(\leftrightarrow\) copy
+commutator (H264); the plane \(G_{\rm anti}\) as \(\mathbb Z_3\)-rule reading (H246, r77); the matrix convention ``row \(=\) left factor'' and flavour \(i\leftrightarrow e_8\) (H265, H266, used only in the
+discussion of the bit); \(\theta=2\delta\) (H247).  The branch sign and \(\varphi>0\) are consequences of \(\sqrt m\ge0\) and \(\hat N\) real (H245, r76.9).  \(V=\cos6\delta\) enters only the force variants.
+\emph{Measured inputs:} \(x=\varphi=0.0395773\), \(\mu_e\), \(\mu_\nu\).
+\emph{Open:} the sign bit, i.e.\ the relative orientation between the charged Brannen phase and the copy currents (\(s=+1\) chosen for the window; \(s=-1\) gives \(\theta_{13}\) \(-22\sigma\)); it is physical,
+not a convention, and not choosable from the present building blocks (H266--H269); the natural H242 triple orientation gives the wrong sign.  Also open: a derivation of the share asymmetry (masses \(o\),
+currents \(\tfrac23o\)) and of ``copy \(=\) generation'' from the field equation.  OP4 stays open.
+\emph{Absolute values of the full model} (variant V1, offset coupling, Z01, share strength, \(s=+1\), \(s_b=+1\), \(\pi=\mathrm{id}\), \(K\) off; \texttt{staerke\_\allowbreak anteil\_\allowbreak h261/\allowbreak k478\_\allowbreak out.txt}
+line 12, identical in \texttt{kopie\_\allowbreak kante\_\allowbreak h263/\allowbreak k480\_\allowbreak out.txt} line 25 and \texttt{bit\_\allowbreak suche\_\allowbreak h268/\allowbreak k485\_\allowbreak out.txt} line 9):
+\[
+\sin^2\theta_{12}=0.30405\ (+0.07\sigma),\quad
+\sin^2\theta_{13}=0.02180\ (-1.22\sigma),\quad
+\sin^2\theta_{23}=0.49449\ (+1.44\sigma),\quad
+\delta_{CP}=+101.51^\circ,
+\]
+with \(a=-31.1338^\circ\), \(\kappa=0.064625\) (\(1.017\,\kappa^\ast\)) and \(J=+0.03255\).  The variant band of H261 (V1--V5) is \(\sin^2\theta_{12}=0.30376\)--\(0.30567\), \(\sin^2\theta_{13}=0.02164\)--\(0.02193\),
+\(\sin^2\theta_{23}=0.49438\)--\(0.49460\), \(\delta_{CP}=100.35^\circ\)--\(101.78^\circ\) (\texttt{k478\_\allowbreak out.txt} lines 12--23).  Honest limits: the sign of \(\delta_{CP}\) is fixed only together with
+\(K\) off; complex conjugation gives \(-101.51^\circ\) with identical angles (H268), so only \(|\delta_{CP}|\) is free of a convention.  V1 was not blind (H261).  The minimal statement with \(K_2\) alone stays
+\(\sin^2\theta_{12}=0.3195\) (r77).  Whether and how these values enter the dated register is decided in r80; this layer changes no entry of r75.
+
+\subsection*{v4.10.0-r78 derived, set, after the fact}
+\label{subsec:v4100-r78-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+item & derived (checked twice) & set & after the fact\\
+\midrule
+H258 & equivariant coupling linear in \(x\); \(12\) assignments, dim \(1\); lines every \(30^\circ\); Z01/Z11 at \(-30^\circ\mp x/2\); full \(o\) gives \(K_2\) & assignment, sign of \(\lambda\), reference \(o_{\rm tree}\), normalisation & H254--H256 are sections of this family\\
+H259 & kernel phase blind to \(a\) up to second order; \(\sin3a\) in third & --- & \(\sin3a\) sees the bit; data against \(L(e_8)\)\\
+H260 & \(F(\text{tree})=0\); \(|F|/|\Delta o|=3\sin6x/\sin(x/2)\) & \(V=\cos6\delta\), \(\lambda\) & three readings, one coupling\\
+H261 & tight frame; factor \(\tfrac23\) in both readings; \(\kappa=2\sqrt{2/3}\,x\) leading & share reading (replaces rule (iv)) & \(\tfrac23\) known since H254; V1, V5 not blind\\
+H262 & exact kernel-phase product; Z01 \(\equiv\) Z11 & orientation; share reading & screening (Lenz-like) reading\\
+H263 & only uniform signs circulation-free \(\Rightarrow\) Z01 & dictionary; global sign & Z01 \(=\) W2\(\Delta\)\\
+H264 & commutator in the third copy; uniform relative signs & copy \(=\) generation; current \(\leftrightarrow\) commutator & \(e_8\) pattern per edge\\
+H265 & \(6\) bijections; \(\sigma\) equivalence; kernel phase \(-3\delta_e\) & \(\hat N\) (H173), node copy (H255) & window bijections \(=\) node-copy compatible\\
+H266 & \(L=R\) on the kernel, \(L=-R\) on the directions & matrix convention (i); \(i\leftrightarrow e_8\) & ---\\
+H267 & \(G=-\tfrac32L(e_8)\) / \(+\tfrac12L(e_8)\) & \(i=e_8\) on the kernel; \(\theta=2\delta\) & ---\\
+H268 & identity A2; \(s\cdot\operatorname{sign}\delta_e=+1\) in all \(24\) cases & dictionary, \(\hat N\), share \(\tfrac23\) & restriction to \(\pi\in\{\mathrm{id},(0\,2)\}\); relative-orientation reading\\
+H269 & \(Gu=-\tfrac12\partial_\phi u\); representation only at \(\pi/6+n\pi/3\); \(\sigma\operatorname{sign}\delta=-\tau\) & \(i:=2G\); quaternion triple; product order & \(\tau=-1\) as data requirement\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r78 frames}
+\label{subsec:v4100-r78-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+r78.1--r78.6, r78.11, r78.13 (mixing angles, \(\delta_{CP}\)) & M & mixing matrix of the tree with \(K_2\) and \(P\); data windows as in r77\\
+r78.7, r78.9, r78.10, r78.12 (copy commutators, hand, rotation) & no frame & structure of \(\mathbb S\); no comparison with data\\
+r78.2, r78.5, r78.8 (kernel phase) & M, charge basis of the \(T\) eigenvectors & phases only; no new comparison\\
+\bottomrule
+\end{tabular}
+\end{center}
+The conjugation \(K\) (\(\delta\to-\delta\), \(P\to-P\)) of r78.11, the sector exchange (Im \(\leftrightarrow\) Re), the frame exchange \(J\), the dual map \(z\mapsto iz\) and time reversal
+\(z\mapsto\bar z\) are kept apart (r51, r81); \(K\) acts inside the M frame and is not a change of frame.
+
+\subsection*{v4.10.0-r78 register entries}
+\label{subsec:v4100-r78-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r78\\
+\midrule
+equivariant copy coupling; position \(-30^\circ\mp x/2\) (r78.1, r78.3) & partly holds; assignment then open\\
+chirality chooses the assignment (r78.2) & refuted\\
+strength from the copy share, \(\kappa=2\sqrt{2/3}\,x\) (r78.4) & holds under the set share \(\tfrac23\); \(\theta_{13}\) a prediction again\\
+dictionary copy \(\leftrightarrow\) opposite edge selects Z01 (r78.6, r78.7, r78.8) & partly holds; follows from the product rule under ``copy \(=\) generation''\\
+handedness rule and hand of the flavour \(i\) (r78.9, r78.10) & partly hold; same hand gives the data under convention (i)\\
+sign bit from the present inputs (r78.11) & refuted; invariant \(s\cdot\operatorname{sign}\delta_e=+1\)\\
+one rotation with the H242 triple (r78.12) & refuted; \(\pi/6\) as representation condition (not blind)\\
+full model V1 (r78.13) & \(\sin^2\theta_{12}=0.30405\), \(\sin^2\theta_{13}=0.02180\), \(\sin^2\theta_{23}=0.49449\), \(\delta_{CP}=+101.51^\circ\); register entry decided in r80\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r78 notes}
+\label{subsec:v4100-r78-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{kopien\_\allowbreak freiheitsgrad\_\allowbreak h258/}, \texttt{zuordnung\_\allowbreak chiralitaet\_\allowbreak h259/}, \texttt{kraftkopplung\_\allowbreak h260/},
+\texttt{staerke\_\allowbreak anteil\_\allowbreak h261/}, \texttt{vorzeichen\_\allowbreak zuordnung\_\allowbreak h262/} (with \texttt{Bilanz\_\allowbreak H254\_\allowbreak H262.md}),
+\texttt{kopie\_\allowbreak kante\_\allowbreak h263/}, \texttt{woerterbuch\_\allowbreak g2\_\allowbreak h264/}, \texttt{kopie\_\allowbreak generation\_\allowbreak h265/},
+\texttt{haendigkeit\_\allowbreak h266/} (with \texttt{Bilanz\_\allowbreak H263\_\allowbreak H265.md}), \texttt{hand\_\allowbreak feldgleichung\_\allowbreak h267/},
+\texttt{bit\_\allowbreak suche\_\allowbreak h268/}, \texttt{eine\_\allowbreak drehung\_\allowbreak h269/}: advance notes, result notes, scripts \texttt{k475} to \texttt{k486}
+(each with a Wolfram cross-check \texttt{b}; post hoc addendum \texttt{k476c}) and their actual outputs.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r78\_\allowbreak theta12\_\allowbreak kopien\_\allowbreak bit/}.
+Tools: Python and Wolfram Language for every test, exact where stated; no Qiskit (no circuit); no HDL/MMA comparison (no finite search or selection procedure of \texttt{RUN\_TAPE} involved;
+the finite searches of H258, H265 and H268 are enumerations checked twice, Python and Wolfram).
+\par}
+
+\subsection*{v4.10.0-r78 ledger and guard update}
+\label{subsec:v4100-r78-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r78}=(1,1,0)
+\]
+for (status recorded; computations checked in the cited scripts with independent Wolfram cross-checks; no new entry in the dated register: that is r80).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r78,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r78}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
