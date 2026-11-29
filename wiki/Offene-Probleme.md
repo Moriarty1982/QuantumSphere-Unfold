@@ -309,6 +309,13 @@ als Wand zu M vor; er minimiert die Leck-Energie (H238). Die Bilanz der Setzunge
 Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md)
 
+**Herkunft der Eingabe ½, H288 (29.11.2026, trägt teilweise, Turm blind):** Die ½ der Spiegel-Lesart ist das Gewicht des Spin-Lifts
+G = −L(e₈)(½ + J): In der Ebene (1, J) hat ½ + J genau die Rapidität ½ ln 3, und die Ladungen von Kern und Richtungen stehen 3 : 1. Das
+Gewicht folgt in allen 28 nicht assoziativen Wandmustern eindeutig, auch an Spiegelwänden. Nachträglich: −G² = 2C + ¼, also |G| = j + ½.
+Nicht im Bestand steht, dass die Wand zu M diese Rapidität trägt; das ist gleichwertig zur Fläche j + ½ statt der Casimir-Fläche im
+Zählpostulat und bleibt gesetzt, ebenso u² = 0. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md)
+
 Die alte Fassung markiert Existenz und Selbstadjungiertheit von $`D_- = L_0\vert_{H^+_-}`$ als geschlossen. Beide Beweise stützen sich aber auf die Riemann-Arbeit, die seit v4.8.0-r04 keine Beweisquelle mehr ist. Der letzte Schritt, den Versatz aus dem Spektrum abzulesen, ist dasselbe Problem wie OP1.
 
 **Erkundung H270/k487, 29.11.2026 (trägt teilweise, Kriterien vorab, nicht blind):** OP2 ohne die Riemann-Arbeit. Als L₀ dient der Dirac-Hamiltonian der Kopien-Feldgleichung (k452/H237), Symbol Σ k_μ iΓ_μ mit Γᵢ = L(u_θ(eᵢ)), Γ₈ = L(e₈); er ist selbstadjungiert (Clifford-Menge, konstante Koeffizienten). Als J dient −L(e₈)R(e₈) (gesetzt): +1 auf dem Kern span{1, e₈}, −1 auf den 14 Kopien-Richtungen, der Kompensator ist also die Projektion auf den Kern. L₀ vertauscht nicht mit J (ungerader Anteil exakt 7/32), die alte Einschränkung D₋ = L₀|_{H₋} gibt es nativ nicht. Die Kompression D₋ = A L₀ A ist selbstadjungiert und erfüllt D₋² = |k|² − K mit K = A L₀ C L₀ A vom Rang 2; Spektrum (x − k₈)(x + k₈)(x² − |k|²)⁶, also zwölf Moden ±|k| und zwei, die nur entlang e₈ laufen. Damit sind Existenz und Selbstadjungiertheit (T1, T2) nativ erfüllt, mit expliziter Korrektur für (D2). (D3) trägt nicht: Der Spektralversatz auf H₋ ist ½ (Spinor-Holonomie S(2π) = −1), nicht β_sym; der Rest β_sym − ½ ist derselbe wie in OP1. OP2 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)

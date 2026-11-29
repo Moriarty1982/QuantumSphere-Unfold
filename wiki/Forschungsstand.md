@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### OP1: Woher kommt die Eingabe ½ der Wandtiefe? (29.11.2026, Test H288/k505)
+**Trägt teilweise** (Vorab 6d49b0d; Identität nicht blind, Turm und Zählregeln blind; Python und Wolfram stimmen überein).
+- Anlass: Die Lesart β = ½ ln 3 braucht zwei Setzungen, u² = 0 und die Eingabe ½ (tanh der Tiefe = ½). Die zweite war seit H271 ohne Herkunft.
+- Quelle: Der Kopienwechsel der Feldgleichung ist G = −L(e₈)(½ + J) (H247, H274). In der Ebene (1, J) hat ½ + J genau die Rapidität artanh ½ = ½ ln 3 und den Betrag √3/2. Die ½ ist das Gewicht von Links- gegen Rechtsmultiplikation im Spin-Lift, also die Spinor-Hälfte; 3 : 1 ist das Verhältnis der Ladungen von Kern und Richtungen.
+- Damit sind der Spektralversatz ½ (H270), die Ladungen 3/2 : ½ (H247) und die Spiegel-Lesart ½ (H276) dieselbe Zahl. Der Fixpunkt b = ½ aus k395 und die glatte Zählregel (k396) geben sie auf einem zweiten Weg.
+- Blind: In allen 28 nicht assoziativen Wandmustern (Dimension 8, 16, 32; auch mit Spiegelwand außen) erzwingt die Verflechtung eindeutig die Gewichte ½ : 1. Nur in Dimension 4 bleibt das zweite Gewicht frei. Die Übertragung auf die Spiegelwand, in H278 gesetzt, ist ab drei Wänden Folge.
+- Nachträglich: −G² = 2C + ¼ mit dem Kompensator C, also |G| = j + ½ (j = 1 auf dem Kern, j = 0 auf den Richtungen). Die Weggabel „glatte Fläche j + ½ oder Casimir-Fläche“ ist die Weggabel „Dirac-artig oder Laplace-artig“.
+- Was fehlt: Der Bestand legt M über das Zählpostulat mit Casimir-Fläche fest (1/γ_L = 0,5363, nicht ½). Dass die Wand zu M die Rapidität von G trägt, bleibt gesetzt. Die beiden Setzungen treten nur paarweise auf: Im Fenster liegen „Casimir + Regel des Bestands“ und „j + ½ + Null-Fluss“, die gemischten Paare nicht.
+- Trefferdichte: 5 von 12 Verhältnissen des Bestands liefern ½, ⅓ oder 3; es zählt der Typ der Quelle, nicht die Zahl.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md)
 ### OP1: Ist die Haftung eine Nullteiler-Eigenschaft, die der Turm vorgibt? (29.11.2026, Test H287/k504)
 **Trägt teilweise** (Vorab 7343bce; teils blind; Python und Wolfram stimmen überein). Die Erwartung war „widerlegt“; ein blinder Teil ging anders aus.
 - Anlass: H286 las u² = 0 als „die Strömung haftet“, algebraisch „u hat einen Kern“. Nullteiler stehen im Turm (H239, H240). Berichtigung vorweg: Die einfache Fassung war schon in H277 verneint (Kontrolle am Sedenion-Nullteiler e₁ + e₁₀); der Vorschlag in H286 hatte das übersehen.
