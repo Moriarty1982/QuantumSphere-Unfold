@@ -70,6 +70,10 @@ Die Spinor-Lesart der Majorana-Phase fällt weg; m_ββ bleibt 3,44 oder 3,94 me
 Richtungen +δ, und die gesetzte Bedingung „gleiche Kernphase im Fourier-Dual“ wählt dann die Orientierung der Daten (mit R(e₈) das falsche Vorzeichen).
 Anker (−27,7° oder −30°) und Majorana-Lesart bleiben offen. OP4 bleibt offen.
 
+**Test H255/k472, 29.11.2026 (trägt teilweise, Bilanz der Setzungen):** Der Faktor 2/3 folgt nicht aus der dualen Rahmenbasis (auf N̂ 55σ). Die
+Knotenkopie-Regel (nur die Kopie mit Überlapp null am Baum trägt ihre Änderung) gibt a = −30° und die Stärke auf 2,4 %, als neue Setzung. Das
+Vorzeichenbit ist nicht die L(e₈)-Wahl aus H251. Weggabel beim Autor. OP4 bleibt offen.
+
 **Test H254/k471, 29.11.2026 (trägt teilweise; K₂ im Wortlaut widerlegt):** Der K₂-Term am Spinorfeld der drei Kopien gibt im Wortlaut a = −122°
 (Stärke √6). Seine Antwort auf den Versatz zeigt nach −30° − x/2 = −31,13° und die Stromvariante nach −32,27°, beide im Fenster, aber nur mit
 gesetztem Vorzeichen von c₂; die Stärke stimmt erst mit nachträglichem Faktor 2/3. G_anti = Kantenströme ohne Umlauf, a = −30° = Strom auf Kante (0,1).
