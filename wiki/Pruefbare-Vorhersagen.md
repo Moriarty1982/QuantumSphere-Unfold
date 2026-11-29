@@ -13,6 +13,8 @@ Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔,
 
 **Schicht r82 (29.11.2026, nach der Veröffentlichung von v5.7.0):** keine Änderung am Register, keine Zeile und kein Wert bewegt sich. Festgehalten ist nur eine Lesart der Setzung SÂ: Unter den Voraussetzungen „Ströme sind Kommutatoren der Generationsfelder“ und „ℂ-lineares Wörterbuch“ ist s = +1 gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“ (H293, H295). Die Lage ist gesetzt und an denselben Daten abgelesen; sie zählt nicht als bestandene Vorhersage.
 
+**Schicht r83 (29.11.2026):** keine Änderung am Register. Festgelegt ist nur eine Konvention (Frames elektrisch bzw. magnetisch dominant, Port der Frames ½(1 + T)); sie ist die Wahl des Dualitätsrahmens und legt keinen Wert fest (H296, H297).
+
 ## Auf einen Blick
 | Größe | Vorhersage | heute | prüft | was sie trennt |
 |---|---|---|---|---|

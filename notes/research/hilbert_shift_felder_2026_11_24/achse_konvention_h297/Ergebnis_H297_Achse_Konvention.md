@@ -122,7 +122,7 @@ Lichtpunkt. Das Überleben des ersten selektiven Schritts ist ½(1 + sin 2α), n
 1. **V1 bestätigen** (Empfehlung): Port der Frames ist ½(1 + T); Kompensator bildet den gemeinsamen Teil von M und T.
 2. **V3 wählen:** Kompensator bleibt Port der Frames, „elektrisch“ heißt der Inhalt des Kompensator-Ports. Dann bleibt r70 unverändert,
    und J lässt die Frames fest.
-Runde r83 hält V1 als umkehrbare Arbeitsumsetzung fest; eine Entscheidung für V3 wäre eine kurze weitere Runde, keine Korrektur von Zahlen.
+**Entscheidung des Autors (29.11.2026, 22:32 MEZ, nach Vorlage dieser Weggabel): V1.** Runde r83 hält V1 als Wahl des Autors fest (gesetzt, umkehrbar); ein späterer Wechsel zu V3 wäre eine kurze weitere Runde, keine Korrektur von Zahlen.
 
 ## Folge (wie vorab festgelegt)
 Companion-Runde v4.10.0-r83 mit der Entscheidung des Autors, V1 als Arbeitsumsetzung, der Liste der Umdeutungen und den Sätzen aus H296.

@@ -1,0 +1,276 @@
+
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r83 Source-Only: The Frames as Electrically and Magnetically Dominated Field States; the Duality Frame of Convention~F Fixed by Convention; the Role of the Compensator (H296, H297)}
+\addcontentsline{toc}{section}{v4.10.0-r83 Source-Only: The Frames as Electrically and Magnetically Dominated Field States; the Duality Frame of Convention~F Fixed by Convention; the Role of the Compensator (H296, H297)}
+\label{sec:v4100-r83-axis-electric-magnetic}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v4.10.0-r70 placed the four frames on the axis \(b_C\) of the compensator and left open which axis of the state disk Convention~F means (r70.2, reading: ``Open; not decided
+here'').  On 29 November 2026 the author proposed to read the frames as electrically and magnetically dominated field states (test H296) and then decided to fix this as a convention
+(decision of 29 November 2026 on the fork of H296).  Test H297 checked what the convention forces, which statements of the stock are re-read, and whether a derived result contradicts
+it.  This layer records the convention, its implementation V1 as chosen by the author, the list of re-readings, and the theoremlets of H296.  Both advance notes were committed before
+their computations; H297 is not blind (linear algebra on the doublet, on paper before the run), H296 is mostly not blind (ten equations of its candidate list were blind).
+Names follow r69: rest frame R (formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe).  Earlier layers are not
+rewritten.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r83 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.7.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.7.0 (r80 together with r81.8) is published and is not changed: no row
+moves, no value moves.
+
+\subsection*{v4.10.0-r83 setting}
+\label{subsec:v4100-r83-setting}
+
+As in v4.9.0-r04: \(F=[\mathbf E\,|\,\mathbf B]\), \(z=\mathbf E+i\mathbf B\), \(s=z\cdot z=\mathbf E^2-\mathbf B^2+2i\,\mathbf E\cdot\mathbf B\), \(2u=\mathbf E^2+\mathbf B^2\),
+\(\rho=F^{\mathsf T}F/2u=\tfrac12(\mathbf 1+b_S\sigma_z+b_C\sigma_x)\) with \(b_S=\operatorname{Re}s/2u\), \(b_C=\operatorname{Im}s/2u\), and \(b_3=|\mathbf E\times\mathbf B|/u\) (r70.1).
+On \(F\): \(J_B\) (\(z\mapsto i\bar z\), \(\mathbf E\leftrightarrow\mathbf B\)) is \(\sigma_x\); \(T\) (\(z\mapsto\bar z\), \(\mathbf B\mapsto-\mathbf B\)) is \(\sigma_z\); the duality
+rotation \(z\mapsto e^{i\alpha}z\) is the rotation \(R_\alpha\), and \(D\) denotes the quarter turn \(z\mapsto iz\), on states \(\rho\mapsto\sigma_y\rho\sigma_y\) (v4.9.0-r28).
+The compensator is \(C_{\rm HC}=\tfrac12(\mathbf 1+\sigma_x)=\tfrac12(\mathbf 1+J_B)\) with partner \(A=\mathbf 1-C_{\rm HC}\).  Put
+\[
+C_T:=\tfrac12(\mathbf 1+\sigma_z)=\tfrac12(\mathbf 1+T),\qquad A_T:=\mathbf 1-C_T .
+\]
+\(x=\beta_{\rm sym}^2\), \(\gamma_L=(1+x)/(1-x)\), \(\varepsilon=\operatorname{artanh}\beta_{\rm sym}\); numbers are given for the counting postulate, \(\beta_{\rm sym}=0.5494056\).
+The tachyon map \(D\) and time reversal \(T\) are different maps and are kept apart throughout.
+
+\subsection*{v4.10.0-r83 the frames as field states (H296)}
+\label{subsec:v4100-r83-frames-fields}
+
+\paragraph{Theoremlet v4.10.0-r83.1 (H296, k513; Python and Wolfram; not blind; the frames on the axis \(b_S\)).}
+Apply the duality rotation by \(45^\circ\) to the positions of r70.1(c).  The frames then lie on the meridian \(b_C=0\):
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] R is the pure electric field (\(b_S=1\)); M has \(\mathbf E\perp\mathbf B\) and \(|\mathbf B|/|\mathbf E|=\beta_{\rm sym}\) (\(b_S=1/\gamma_L=0.536279\),
+\(b_3=2\beta_{\rm sym}/(1+x)=\tanh2\varepsilon=0.844041\)); P is the null field (\(\mathbf E\perp\mathbf B\), \(|\mathbf E|=|\mathbf B|\), \(b_3=1\)); T has \(|\mathbf E|/|\mathbf B|=\beta_{\rm sym}\)
+(\(b_S=-1/\gamma_L\)); the antipode of R is the pure magnetic field.
+\item[(b)] The port weights \(1:x\) of Convention~F are the shares of \(\mathbf E^2\) and \(\mathbf B^2\) in the energy density: \(p_+=\mathbf E^2/2u\), for M \(76.81\,\%:23.19\,\%\).
+\item[(c)] A boost of rapidity \(\eta\) transverse to the pure electric field gives \(b_S=\operatorname{sech}2\eta\), \(b_C=0\), \(b_3=\tanh2\eta\) and \(|\mathbf B|/|\mathbf E|=\tanh\eta\).
+R and M have the same invariant \(s\): they are one state for two observers, and \(\beta_{\rm sym}\) is the velocity of M against the rest system of the field.  At fixed \(s\),
+\(\gamma_L=u_M/u_R\).
+\item[(d)] No function of \(s\) fixes \(\beta_{\rm sym}\).  P is reached from R by no finite boost, and T (\(s<0\)) by no Lorentz transformation, only by the duality rotation.  The ladder
+of frames has two kinds of steps: \(\mathrm R\to\mathrm M\) changes the observer, \(\mathrm M\to\mathrm T\) changes the state.
+\end{enumerate}
+
+\paragraph{Proof sketch.}
+(a), (b) r70.1(c) with \(b_C\) and \(b_S\) exchanged; \(\operatorname{tr}(F^{\mathsf T}F\,C_T)=\mathbf E^2\).  (c) \(\mathbf E'=\gamma\mathbf E\), \(\mathbf B'=-\gamma\,\mathbf v\times\mathbf E\).
+(d) \(s\) is the same at R and M; boosts fix \(s\).  Sympy and Wolfram Language (k513, k513b; again in k514, k514b).  \(\square\)
+
+\paragraph{Theoremlet v4.10.0-r83.2 (H296; not blind; the field tensor generates the wall algebra).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] In spinor form \(f=\tfrac12(\mathbf E+i\mathbf B)\cdot\boldsymbol\sigma\) one has \(f^2=\tfrac14s\).  With \(\mathbf B\) along one axis and \(\mathbf E\) in the plane across it this
+is the wall algebra of r81.7: the twist unit corresponds to \(\mathbf B\), the two mirror units to \(\mathbf E\), and \(u^2=\tfrac14(\mathbf E^2-\mathbf B^2)\).  Mirror walls
+(\(u^2>0\)) are electrically dominated fields (R, M), the null unit (\(u^2=0\)) is the null field (P), twists (\(u^2<0\)) are magnetically dominated fields (T, antipode).
+\item[(b)] The field rule \(\psi'=u\psi\) is the Lorentz force law \(dU/d\tau=FU\) in spinor form.  In the null field the spinor solution is exactly linear, \(1+f\tau\), and
+\(U(\tau)=(1+\tau^2/2,\ \tau^2/2,\ \tau,\ 0)\): the transverse momentum grows linearly with the depth, the velocity does not.
+\item[(c)] In this language the setting \(u^2=0\) at the wall to M (r81.7) reads ``the passage from R to M is generated by the field of the light point''.  This is a fifth
+restatement of the setting (after r82.3--r82.6), not a reason.
+\item[(d)] Candidate list (generator \(=\) field state of a frame, three normalisations, two depths; \(30\) fixed numbers, ten blind): none except the restatement (c),
+\(0.549306\), lies in the corridor \([0.549074,\ 0.549784]\); with M or T as generator the values are \(0.533076\), \(0.565187\), \(0.747719\), \(0.790021\).  The counting postulate
+corresponds to a generator \(0.36\,\%\) more magnetic than the null field (\(B/A=+0.0018005\)); this is a conversion, not a derivation.
+\end{enumerate}
+
+\paragraph{Proof sketch.}
+(a) \((\mathbf a\cdot\boldsymbol\sigma)^2=\mathbf a\cdot\mathbf a\) for complex \(\mathbf a\).  (b) standard; \(f^2=0\) in the null field.  (c), (d) by computation (k513, k513b).  \(\square\)
+
+\paragraph{Verdict of H296.}
+Partly holds: the reading carries and reproduces the numbers of r70; no invariant and no candidate fixes \(\beta_{\rm sym}\).  OP1 reads in this language: why does M move with
+\(0.5494\,c\) against the rest system of the field?  After the fact (reading, not part of the verdict): one state for two observers fits the pure boost of the stock, rapidity
+\(\varepsilon\), rather than the mixed null flow of the reading \(\tfrac12\ln3\).
+
+\subsection*{v4.10.0-r83 the convention}
+\label{subsec:v4100-r83-convention}
+
+\paragraph{Convention v4.10.0-r83.3 (decision of the author, 29 November 2026; set).}
+In the dictionary \(z=\mathbf E+i\mathbf B\) of Reading~B (v4.8.0-r06) and with the working assignment of v4.8.0-r07, the frames of Convention~F lie on the axis \(b_S\): R and M are
+electrically dominated, T is magnetically dominated, P is the null field (r83.1).  By v4.8.0-r07.1 this places M at the duality angle \(0\) and T at \(\pi/2\); the positions of r70.1(c)
+are the same four states at the duality angles \(\pm\pi/4\).  The convention fixes the duality frame that v4.8.0-r07 (``whether the duality angle is physical, or a gauge freedom to be
+fixed, is not decided here'') and r70.2 left open.  It fixes no number.
+
+\paragraph{Implementation V1 (chosen by the author on 29 November 2026 after H297, against the alternative V3 of r83.6(b); set; reversible, like the working assignment of v4.8.0-r07).}
+The port of Convention~F is the port of \(C_T=\tfrac12(\mathbf 1+T)\): \(p_+=(1+b_S)/2\) is the electric share of the energy.  The compensator
+\(C_{\rm HC}=\tfrac12(\mathbf 1+J_B)\) keeps its definition and its theoremlets; it is not the port that tells the frames apart.  The theoremlets below are stated so that a later
+reversal to the bookkeeping V3 of r83.6(b) would change names, not numbers.
+
+\subsection*{v4.10.0-r83 what the convention forces (H297)}
+\label{subsec:v4100-r83-forced}
+
+\paragraph{Theoremlet v4.10.0-r83.4 (H297, k514; Python, Qiskit and Wolfram; not blind; exact).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] For the frames on \(b_S\) the weights \(1:0\), \(1:x\), \(1:1\), \(x:1\) of Convention~F are the weights on the ports of \(C_T\).  On the ports of \(C_{\rm HC}\) all four frames
+have the weights \(\tfrac12:\tfrac12\).  For the frames on \(b_C\) (r70) the two projectors exchange these roles.
+\item[(b)] \(J_B\) acts as \((b_S,b_C)\mapsto(-b_S,b_C)\), \(T\) as \((b_S,-b_C)\), \(D\) as \((-b_S,-b_C)\), parity (\(\mathbf E\mapsto-\mathbf E\)) as \((b_S,-b_C)\).  On the frames on \(b_S\):
+\(J_B\) and \(D\) exchange M and T, fix P and send R to its antipode; \(T\) and parity fix all four.  On the frames on \(b_C\): \(J_B\) fixes all four (r70.1(d)); \(T\), \(D\) and parity
+exchange M and T.
+\item[(c)] On the frames on \(b_S\) the maps \(J_B\) and \(D\) agree on the state.  They differ in the direction of the energy flow \(\mathbf E\times\mathbf B\): \(J_B\) and \(T\)
+reverse it, \(D\) keeps it.
+\item[(d)] \(C_T=R^{\mathsf T}C_{\rm HC}R\) for the duality rotation \(R\) by \(45^\circ\) (one sense).  The same rotation takes \(J_B\) to \(T\), \(T\) to \(-J_B\), and fixes \(\sigma_y\).
+\end{enumerate}
+
+\paragraph{Proof sketch.}
+Direct; (b) on \(2000\) random fields and symbolically; (d) \(R^{\mathsf T}\sigma_xR=\sigma_z\).  k514 part A (\(38\) checks), k514b W1--W4.  \(\square\)
+
+\paragraph{Theoremlet v4.10.0-r83.5 (H297; not blind; the stock with \(C_T\) in place of \(C_{\rm HC}\)).}
+With \(C_T\), \(A_T\) in place of \(C_{\rm HC}\), \(A\) and with the frames on \(b_S\), the following hold with the same numbers as in the stock:
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] v4.9.0-r04.3: the port difference is \(D(\varphi)=\operatorname{Im}(e^{i\varphi}s)\) at \(\varphi=\pi/2\), that is \(\mathbf E^2-\mathbf B^2\); the compensator is \(\varphi=0\).
+\item[(b)] v4.9.0-r27.1(a)--(c): \(C_TR_\alpha C_T=\cos\alpha\,C_T\); survival \(\cos^2\alpha\), \(\tfrac34\) at \(\pi/6\), \((\tfrac34)^n<\tfrac1{256}\) first at \(n=20\).  One non-selective
+step at \(\pi/6\) takes R to the Hopf state (\(|b|=\tfrac12\), eigenvalues \(\tfrac34\), \(\tfrac14\), entropy \(0.8113\) bit).  The kick angle \(\arctan\beta_{\rm sym}=28.7846^\circ\) gives
+\(b_S=1/\gamma_L\) and survival \(1/(1+x)=0.768140\).  Further steps multiply \(|b|\) by \(|\cos2\alpha|\).
+\item[(c)] v4.9.0-r28.1 (controlled-\(W\) circuit on two qubits): a tachyon in its reference state, now \(b_S=-1\) (pure magnetic field), is an ideal measuring device when it
+couples through \(J_B\) (coherence factor \(0\)); through \(T\) or through \(C=-1\) it does not measure (factor \(1\)); the port weights stay \(\tfrac34\), \(\tfrac14\).  As the image of
+the system it gives \(0.50\) through \(T\) and \(0.87\) through \(J_B\).  Compared with r28.1(a), (b) the maps \(J_B\) and \(T\) have exchanged their roles.  The partial swap of
+r28.1(c), \(b\mapsto\cos2\theta\,b\), is unchanged.
+\item[(d)] r70.1(b)--(d) and r70.2(a)--(d): r83.1(c); \(p_+=(1+b_S)/2=\mathbf E^2/2u\); the kept part \(FC_T=[\mathbf E\,|\,0]\) lies at the pole R, the removed part at its antipode;
+the non-selective step is the projection \((b_S,b_C)\mapsto(b_S,0)\); the two routes of r70.2(d) reach \(b_S=1/\gamma_L\), the boost at \(b_3=0.844041\), the rotation with the
+non-selective step in a mixed state.
+\end{enumerate}
+
+\paragraph{Proof sketch.}
+Covariance under the rotation of r83.4(d); each formula was also computed separately (k514 part B, \(22\) checks; the circuits with Qiskit density matrices and partial trace;
+k514b W4--W7 exactly).  \(\square\)
+
+\paragraph{Theoremlet v4.10.0-r83.6 (H297; the alternatives).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{V2: the compensator stays the port of the frames, the frames lie on \(b_S\).}  This loses theoremlets.  One non-selective step at \(\pi/6\) from R gives
+\(|b|=\sqrt3/2\), not the Hopf state; the second route of r70.2(d) ends at \(|b_C|=2\beta_{\rm sym}/(1+x)=0.844041\) on the other axis; without a rotation the step takes R directly to
+\(b=0\).  The survival of the first selective step from R is \(\tfrac12(1+\sin2\alpha)\).  V2 is excluded.
+\item[(b)] \emph{V3: only the names turn (after the fact).}  Call the content of the compensator port electric, \(\mathbf E'=(\mathbf E+\mathbf B)/\sqrt2\), and that of the partner port
+magnetic, \(\mathbf B'=(\mathbf E-\mathbf B)/\sqrt2\).  Then \((b_S',b_C')=(b_C,b_S)\), and the frames of r70.1(c) have \(\mathbf E'\perp\mathbf B'\) and
+\(|\mathbf B'|/|\mathbf E'|=\tan(\theta/2)\), which is \(\beta_{\rm sym}\) at M.  r70 and r83.1 describe the same four states in two duality frames.  Under V3 the layers v4.9.0-r20 to
+r28 and v4.10.0-r70 stand word for word; \(J_B\) acts in the new names as \(\mathbf B'\mapsto-\mathbf B'\).
+\item[(c)] \emph{The requirement of the main body (after the fact).}  v4.9.0-r02.3 derives \(J_Bz=i\bar z\) from the requirement that \(J\) is an involution exchanging matter and
+tachyon, with the sectors of v4.8.0-r07; \(J_B\) sends \(s\) to \(-\bar s\), \(T\) sends \(s\) to \(\bar s\).  With the frames on \(b_S\) (V1), \(J_B\) exchanges M and T, and the original wording
+of v4.9.0-r22 (``T is the \(J_B\) image'') holds at the frames.  With the frames on \(b_C\) (r70, V3), \(J_B\) fixes M and T; v4.9.0-r28 therefore replaced it by \(D\), which is not an
+involution on the field (\(D^2=-1\)).
+\item[(d)] \emph{The compensator under V1.}  At each of the four frames \(C_{\rm HC}\) keeps half of the content; the kept part lies at \(b_C=+1\) (\(\mathbf E=\mathbf B\)), the removed
+part at \(b_C=-1\).  The compensator forms the \(J_B\)-even part, that is what M and T have in common, in line with v4.9.0-r02.4.
+\end{enumerate}
+
+\paragraph{Proof sketch.}
+(a) k514 part C, k514b W8.  (b)--(d) k514c (\(11\) checks) with its Wolfram cross-check (\(10\) checks).  \(\square\)
+
+\subsection*{v4.10.0-r83 re-readings under V1}
+\label{subsec:v4100-r83-rereadings}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement of the stock & under the convention with V1\\
+\midrule
+v4.9.0-r04.2(a), v4.8.0-r07: matter \(b_S>0\), tachyon \(b_S<0\), light at the centre & unchanged; now the same axis as the frames\\
+v4.9.0-r04.3 & unchanged; the port of the frames is \(\varphi=\pi/2\) instead of \(\varphi=0\)\\
+v4.9.0-r22 Convention~F: weights \(1:x\), \(x\mapsto1/x\), P at \(b=0\) & numbers unchanged; ``compensator port holding \(p_+\)'' is read as ``port of \(\tfrac12(\mathbf 1+T)\), electric share''\\
+v4.9.0-r21, r22, r27: ``T is the \(J_B\) image'' & holds at the frames again\\
+v4.9.0-r28 correction (the tachyon map is \(D\); \(J_B\) fixes the ports) & true for the ports of \(C_{\rm HC}\); the ports of \(C_T\) are exchanged by \(J_B\) and by \(D\); at the frames the correction is not needed\\
+v4.9.0-r27.1(a): C5 factor \(\tfrac34\) as a selective step & same algebra; belongs to \(C_{\rm HC}\)\\
+v4.9.0-r27.1(b), (c) & same numbers with \(C_T\) (loss of the phase between \(\mathbf E\) and \(\mathbf B\))\\
+v4.9.0-r27, reading ``the dynamics joins three earlier results'' & \textbf{loses content}: the C5 step (\(C_{\rm HC}\)) and the step from R to the Hopf state (\(C_T\)) use two projectors \(45^\circ\) apart\\
+v4.9.0-r28.1(a), (b) & roles of \(J_B\) and \(T\) exchanged (r83.5(c))\\
+v4.10.0-r20.4, r21.1: \(C5_M\) ``read by the matter frame'', \(C5_T\) ``read by the tachyon frame'' & \textbf{loses content}: \(C5_M=C5_T=\tfrac12\) at all four frames; the shares are the \(J_B\)-even and \(J_B\)-odd parts; the statements about \(\tfrac12(1\pm b_C)\) stand\\
+v4.10.0-r69.4 & ports of \(\tfrac12(\mathbf 1+T)\) instead of the compensator\\
+v4.10.0-r70.1(b), (c) & meridian \(b_S\); R is the pure electric field instead of \(\mathbf E=\mathbf B\); the angles \(0^\circ\), \(57.57^\circ\), \(90^\circ\), \(122.43^\circ\) stay angles from the pole and are no longer the angle between \(\mathbf E\) and \(\mathbf B\)\\
+v4.10.0-r70.1(d) & replaced at the frames by r83.4(b)\\
+v4.10.0-r70.2 & stands as a statement about \(C_{\rm HC}\); for the frames r83.5(d)\\
+v4.10.0-r70.1(a), r70.3, r66, v4.9.0-r24 & unchanged\\
+parity & new: the frames are parity invariant one by one; on \(b_C\), M and T were parity images\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Verdict of H297.}
+Partly holds.  The convention can be implemented with no change of a number (criteria K1 and K2 of the advance note), and no derived result contradicts it.  The criterion ``only
+renamings'' is not met: two readings of the stock lose their content under V1 (bold rows).  Both were carried as readings (r21 is conditional on the reading of v4.9.0-r10), neither
+is a derived theoremlet.  The search for affected statements covered the layer files, not every passage of the main body.
+
+\subsection*{v4.10.0-r83 derived, set, after the fact}
+\label{subsec:v4100-r83-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+H296 & frames on \(b_S\) as field states; port weights \(=\) energy shares; \(\gamma_L=u_M/u_R\); no invariant fixes \(\beta_{\rm sym}\); field tensor \(=\) generator of the wall algebra; field rule \(=\) Lorentz force & frames on \(b_S\) (then a reading); generator of the passage as a frame state; \(u^2=0\); depth \(\tfrac12\ln3\) & mostly not blind; ten candidate equations blind; \(\tfrac12\ln3\) in the corridor after the fact (H271)\\
+H297 & r83.4; transfer of r04.3, r27.1, r28.1, r70.1, r70.2 to \(C_T\); V2 excluded & the axis \(b_S\) (convention of the author); V1 (choice of the author); dictionary \(z=\mathbf E+i\mathbf B\) and the working assignment of r07 (stock) & not blind; V3 and r83.6(c), (d) after the fact\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Balance of the settings.}
+H296 and H297 both end ``partly holds'', on different questions.  The setting \(u^2=0\) is where it was (five restatements, no reason); the target \(\tfrac12\ln3\) is itself set.
+Newly set are the axis and V1, both by the author.  The open choice of r70 (``which axis does Convention~F mean'') became the choice between V1 and V3, that is, which statements
+are re-read; the author chose V1 with the price named in the list of re-readings.  OP1, the value of \(\beta_{\rm sym}\), is not touched by the convention.
+
+\subsection*{v4.10.0-r83 frames}
+\label{subsec:v4100-r83-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+positions on the meridian \(b_S\) (r83.1) & R, M, P, T & one doublet state per frame; R and M related by a boost (same \(s\)), M and T by the duality quarter turn \(D\) or by \(J_B\)\\
+port weights \(1:x\) & each frame on the ports of \(C_T\) & energy shares of \(\mathbf E\) and \(\mathbf B\) in that frame; not compared across frames without the map of r83.1(c)\\
+\(m_W\), corridor of \(\beta_{\rm sym}\) (r83.2(d)) & M & compared with data in M, as in the source note\\
+tachyon map \(D\): \(z\mapsto iz\); \(J_B\): \(z\mapsto i\bar z\); time reversal \(T\): \(z\mapsto\bar z\) & maps between frames & kept apart: \(D\) and \(J_B\) exchange M and T and differ in the energy flow; \(T\) fixes the four frames (r83.4)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r83 register entries}
+\label{subsec:v4100-r83-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r83\\
+\midrule
+register of v5.7.0 (r80 with r81.8) & unchanged; no row and no value moves\\
+\(\beta_{\rm sym}\), \(x\), \(\gamma_L\), \(m_W\) & unchanged: counting postulate; the convention fixes no number\\
+axis of Convention~F (open in r70.2) & set by convention of the author: \(b_S\), frames electrically and magnetically dominated (r83.3)\\
+port of the frames & V1, chosen by the author: \(\tfrac12(\mathbf 1+T)\); set, reversible\\
+compensator \(C_{\rm HC}\) & definition and theoremlets unchanged; under V1 it forms the common part of M and T (r83.6(d))\\
+setting \(u^2=0\) (r81.7) & not founded; fifth restatement (r83.2(c))\\
+H296, H297 & partly holds; partly holds\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r83 notes}
+\label{subsec:v4100-r83-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{frames\_\allowbreak e\_\allowbreak b\_\allowbreak h296/} (\texttt{k513\_\allowbreak out.txt}, \texttt{k513b\_\allowbreak out.txt}) and
+\texttt{achse\_\allowbreak konvention\_\allowbreak h297/} (\texttt{k514\_\allowbreak out.txt}, \texttt{k514b\_\allowbreak out.txt}, \texttt{k514c\_\allowbreak out.txt},
+\texttt{k514c\_\allowbreak gegenprobe\_\allowbreak out.txt}).
+Each folder holds the advance note (committed before the computation), the result note with the balance of the settings, and the scripts.  First runs with a simplification that did
+not reduce a true identity to zero are kept next to the outputs and described in the result notes.  Tools: Python with Wolfram Language cross-checks in both tests; Qiskit for the
+two-qubit circuits of v4.9.0-r28.1 in H297; the HDL/MMA comparison is not applicable (no RUN\_TAPE, no finite search procedure of the fixed suite).
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r83\_\allowbreak achse\_\allowbreak e\_\allowbreak b/}.
+\par}
+
+\subsection*{v4.10.0-r83 ledger and guard update}
+\label{subsec:v4100-r83-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r83}=(1,1,0)
+\]
+for (convention and status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r83,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r83}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
