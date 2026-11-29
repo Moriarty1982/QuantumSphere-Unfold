@@ -1,0 +1,99 @@
+====================================================================================================
+H293 (k510)  Lage der Generationen: Kantenstroeme Y_ab = 1/2 [U_a, U_b]; Gerade (G) gegen Nicht-Gerade (N)
+====================================================================================================
+
+Vorpruefung: 7 Geraden [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]; 28 Basis-Tripel, die keine Gerade sind
+  e1 e2 = +e3
+  (N) e1, e2, e4: Y01: Richtung +e3, Rest gegen u(2 pi 2/3 + 2 delta, n_a n_b) = 1e-15; Y12: Richtung +e6, Rest gegen u(2 pi 0/3 + 2 delta, n_a n_b) = 6e-16; Y02: Richtung +e5, Rest gegen u(2 pi 1/3 + 2 delta, n_a n_b) = 4e-16;  (n1 n2)(n0 n2) = + n0 n1
+  (G) n2 = +n0 n1: Y01: Richtung +e3, Rest gegen u(2 pi 2/3 + 2 delta, n_a n_b) = 1e-15; Y12: Richtung +e1, Rest gegen u(2 pi 0/3 + 2 delta, n_a n_b) = 6e-16; Y02: Richtung -e2, Rest gegen u(2 pi 1/3 + 2 delta, n_a n_b) = 4e-16;  (n1 n2)(n0 n2) = - n0 n1
+  (G) n2 = -n0 n1: Y01: Richtung +e3, Rest gegen u(2 pi 2/3 + 2 delta, n_a n_b) = 1e-15; Y12: Richtung -e1, Rest gegen u(2 pi 0/3 + 2 delta, n_a n_b) = 6e-16; Y02: Richtung +e2, Rest gegen u(2 pi 1/3 + 2 delta, n_a n_b) = 4e-16;  (n1 n2)(n0 n2) = - n0 n1
+
+T1 (nicht blind): delta in [0, 360) Grad, Schritt 0,25, bei denen die Pruefgleichung loesbar ist (Rest < 1e-9, lambda > 0)
+  (N) e1, e2, e4: 12 Loesungen (delta, sigma, lambda):
+     (15,+1,2) (45,-1,2) (75,+1,2) (105,-1,2) (135,+1,2) (165,-1,2) (195,+1,2) (225,-1,2) (255,+1,2) (285,-1,2) (315,+1,2) (345,-1,2)
+     Rest bei delta = 0: sigma +1 1.000, sigma -1 1.000;  bei 30 Grad: 1.000, 1.000
+  (G) n2 = +n0 n1: 12 Loesungen (delta, sigma, lambda):
+     (15,-1,2) (45,+1,2) (75,-1,2) (105,+1,2) (135,-1,2) (165,+1,2) (195,-1,2) (225,+1,2) (255,-1,2) (285,+1,2) (315,-1,2) (345,+1,2)
+     Rest bei delta = 0: sigma +1 1.000, sigma -1 1.000;  bei 30 Grad: 1.000, 1.000
+  (G) n2 = -n0 n1: 12 Loesungen (delta, sigma, lambda):
+     (15,-1,2) (45,+1,2) (75,-1,2) (105,+1,2) (135,-1,2) (165,+1,2) (195,-1,2) (225,+1,2) (255,-1,2) (285,+1,2) (315,-1,2) (345,+1,2)
+     Rest bei delta = 0: sigma +1 1.000, sigma -1 1.000;  bei 30 Grad: 1.000, 1.000
+
+T2 (Vorzeichen, Erwartung notiert: (N) +1, (G) -1): sigma bei delta = +pi/12
+  (N) e1, e2, e4: sigma +1: Rest 1.4e-15, lambda +2.0000;  sigma -1: Rest 1.4e-15, lambda -2.0000  -> loesend [1];  bei delta = -pi/12: [-1]
+  (G) n2 = +n0 n1: sigma +1: Rest 1.4e-15, lambda -2.0000;  sigma -1: Rest 1.4e-15, lambda +2.0000  -> loesend [-1];  bei delta = -pi/12: [1]
+  (G) n2 = -n0 n1: sigma +1: Rest 1.4e-15, lambda -2.0000;  sigma -1: Rest 1.4e-15, lambda +2.0000  -> loesend [-1];  bei delta = -pi/12: [1]
+
+T3 (blind): alle Basis-Tripel, 6 Reihenfolgen, 8 Vorzeichenmuster; sigma bei delta = +pi/12
+  (N) 1344 Faelle: Verteilung der loesenden sigma {'[1]': 1344}
+  (G) 336 Faelle: Verteilung der loesenden sigma {'[-1]': 336}
+  (N) Tripel mit gemischtem Vorzeichen: 0 von 28;  (G): 0 von 7
+  (N) (Paritaet der Reihenfolge, Produkt der Vorzeichen, (n0 n1) n2, loesende sigma): Anzahl
+       (-1, -1, 0, (1,)): 336
+       (-1, 1, 0, (1,)): 336
+       (1, -1, 0, (1,)): 336
+       (1, 1, 0, (1,)): 336
+  (G) (Paritaet der Reihenfolge, Produkt der Vorzeichen, (n0 n1) n2, loesende sigma): Anzahl
+       (-1, -1, -1, (-1,)): 60
+       (-1, -1, 1, (-1,)): 24
+       (-1, 1, -1, (-1,)): 24
+       (-1, 1, 1, (-1,)): 60
+       (1, -1, -1, (-1,)): 24
+       (1, -1, 1, (-1,)): 60
+       (1, 1, -1, (-1,)): 60
+       (1, 1, 1, (-1,)): 24
+
+T4 (blind): Zwischenlagen n2 = cos(chi) tau n0 n1 + sin(chi) e4; kleinster Rest ueber delta (Schritt 0,25 Grad) und sigma
+  tau = +1:
+     chi 0: Rest 1.11e-16 (delta 315, sigma -1), bei 15 Grad loesend [-1]
+     chi 1: Rest 3.49e-02 (delta 285, sigma +1), bei 15 Grad loesend []
+     chi 5: Rest 1.74e-01 (delta 135, sigma -1), bei 15 Grad loesend []
+     chi 15: Rest 5.00e-01 (delta 45, sigma +1), bei 15 Grad loesend []
+     chi 30: Rest 8.66e-01 (delta 15, sigma -1), bei 15 Grad loesend []
+     chi 45: Rest 1.00e+00 (delta 223.5, sigma +1), bei 15 Grad loesend []
+     chi 60: Rest 8.66e-01 (delta 15, sigma +1), bei 15 Grad loesend []
+     chi 75: Rest 5.00e-01 (delta 75, sigma +1), bei 15 Grad loesend []
+     chi 85: Rest 1.74e-01 (delta 15, sigma +1), bei 15 Grad loesend []
+     chi 89: Rest 3.49e-02 (delta 315, sigma +1), bei 15 Grad loesend []
+     chi 90: Rest 1.65e-16 (delta 315, sigma +1), bei 15 Grad loesend [1]
+  tau = -1:
+     chi 0: Rest 1.11e-16 (delta 315, sigma -1), bei 15 Grad loesend [-1]
+     chi 1: Rest 3.49e-02 (delta 285, sigma +1), bei 15 Grad loesend []
+     chi 5: Rest 1.74e-01 (delta 135, sigma -1), bei 15 Grad loesend []
+     chi 15: Rest 5.00e-01 (delta 45, sigma +1), bei 15 Grad loesend []
+     chi 30: Rest 8.66e-01 (delta 15, sigma -1), bei 15 Grad loesend []
+     chi 45: Rest 1.00e+00 (delta 223.5, sigma +1), bei 15 Grad loesend []
+     chi 60: Rest 8.66e-01 (delta 15, sigma +1), bei 15 Grad loesend []
+     chi 75: Rest 5.00e-01 (delta 75, sigma +1), bei 15 Grad loesend []
+     chi 85: Rest 1.74e-01 (delta 15, sigma +1), bei 15 Grad loesend []
+     chi 89: Rest 3.49e-02 (delta 315, sigma +1), bei 15 Grad loesend []
+     chi 90: Rest 1.65e-16 (delta 315, sigma +1), bei 15 Grad loesend [1]
+
+T5 (blind): was dreht sigma um? Loesende sigma bei delta = +pi/12 (in Klammern bei -pi/12)
+  Grundfall: (N) e1, e2, e4: [1] ([-1]); (G) n2 = +n0 n1: [-1] ([1]); (G) n2 = -n0 n1: [-1] ([1])
+  (a) Kopien im Gegensinn (Phasen -2 pi k/3): (N) e1, e2, e4: [1] ([-1]); (G) n2 = +n0 n1: [-1] ([1]); (G) n2 = -n0 n1: [-1] ([1])
+  (c) i := -2G: (N) e1, e2, e4: [-1] ([1]); (G) n2 = +n0 n1: [1] ([-1]); (G) n2 = -n0 n1: [1] ([-1])
+  (d) Gegenalgebra, G unveraendert: (N) e1, e2, e4: [1] ([-1]); (G) n2 = +n0 n1: [-1] ([1]); (G) n2 = -n0 n1: [-1] ([1])
+  (e) Gegenalgebra, L und R in G vertauscht: (N) e1, e2, e4: [-1] ([1]); (G) n2 = +n0 n1: [1] ([-1]); (G) n2 = -n0 n1: [1] ([-1])
+  (b) delta -> -delta: die Klammerwerte der Zeile Grundfall
+  Kontrolle: G der Gegenalgebra mit Vertauschung gegen G: Eigenwerte i/2-Sorte gleich? max |G_swap - G| = 1.00; G_swap^2 = G^2: True
+     (N) alle Faelle, Grundfall: {'[1]': 1344}
+     (N) alle Faelle, (a) Kopien im Gegensinn (Phasen -2 pi k/3): {'[1]': 1344}
+     (N) alle Faelle, (c) i := -2G: {'[-1]': 1344}
+     (N) alle Faelle, (d) Gegenalgebra, G unveraendert: {'[1]': 1344}
+     (N) alle Faelle, (e) Gegenalgebra, L und R in G vertauscht: {'[-1]': 1344}
+     (G) alle Faelle, Grundfall: {'[-1]': 336}
+     (G) alle Faelle, (a) Kopien im Gegensinn (Phasen -2 pi k/3): {'[-1]': 336}
+     (G) alle Faelle, (c) i := -2G: {'[1]': 336}
+     (G) alle Faelle, (d) Gegenalgebra, G unveraendert: {'[-1]': 336}
+     (G) alle Faelle, (e) Gegenalgebra, L und R in G vertauscht: {'[1]': 336}
+
+T6 (nicht blind): Gesamtmodell (k485) fuer s = +1 und s = -1
+  s = +1 (s_b +1, pi = id, ohne K)   Lage   -31.134  delta_e +132.638  s12 0.30405 ( +0.07s)  s23 0.49449 ( +1.44s)  s13 0.02180 (  -1.22s)  dCP  +101.51  J +0.03255  passt True  im Fenster: True
+  s = -1 (s_b +1, pi = id, ohne K)   Lage  +148.866  delta_e +132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   +71.96  J +0.02250  passt False  im Fenster: False
+
+T7 (blind): gemessene Phase delta_e = pi/12 - phi, phi = 0,0395773
+  (N) e1, e2, e4: Rest sigma +1 0.235238 (lambda +1.94388); sigma -1 0.235238 (lambda -1.94388); sigma mit lambda > 0: +1;  Vergleich sin(6 phi) = 0.235238, sin(3 phi) = 0.118453, tan(6 phi) = 0.242030
+  (G) n2 = +n0 n1: Rest sigma +1 0.235238 (lambda -1.94388); sigma -1 0.235238 (lambda +1.94388); sigma mit lambda > 0: -1;  Vergleich sin(6 phi) = 0.235238, sin(3 phi) = 0.118453, tan(6 phi) = 0.242030
+  (G) n2 = -n0 n1: Rest sigma +1 0.235238 (lambda -1.94388); sigma -1 0.235238 (lambda +1.94388); sigma mit lambda > 0: -1;  Vergleich sin(6 phi) = 0.235238, sin(3 phi) = 0.118453, tan(6 phi) = 0.242030
+Ende k510.

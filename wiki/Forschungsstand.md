@@ -1,5 +1,16 @@
 # Forschungsstand
 
+### OP4: Lage der Generationen und Vorzeichenbit (29.11.2026, Test H293/k510)
+**Trägt teilweise** (Vorab 3b8ba3f; Lösbarkeit und erwartetes Vorzeichen nicht blind, Robustheit, Zwischenlagen und verbleibende Wahlen blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H291, vom Autor gewählt.
+- Aufbau: Generationsfelder U_k = u(2πk/3 − δ, n_k); Kantenströme als Kommutatoren Y_ab = ½[U_a, U_b] (H264); Prüfgleichung aus H269 (Flavor-Algebra mit i := 2G).
+- Exakt: Rest² = cos² 6δ. Die Darstellung gibt es genau bei δ = π/12 + n·π/6, also am Baum π/12 der geladenen Leptonen.
+- Stehen die drei Generationen auf Richtungen, die keine Gerade der Fano-Ebene bilden, ist das Wörterbuch-Vorzeichen σ = +1 (Datenzweig), in allen 1344 Fällen (28 Tripel, jede Reihenfolge, jedes Vorzeichenmuster). Stehen sie auf einer Geraden (Quaternion-Tripel, die bisherige stillschweigende Wahl), ist σ = −1, in allen 336 Fällen. Die freie Händigkeit aus H269 fällt heraus.
+- Zwischenlagen haben keine Lösung (kleinster Rest |sin 2χ|).
+- Nicht drehend: Nummerierung der Kopien, Gegenalgebra bei festem G. Drehend: δ → −δ (bekannt aus H268) und i := −2G. Zusammen σ · sign(δ) · ε · ℓ = +1 (ε aus i = ε·2G, ℓ = +1 keine Gerade, −1 Gerade).
+- Folge: Mit der Setzung „eine Drehung“ (H269) ist SÂ gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“. Diese Lage ist nicht hergeleitet; sie wäre die Setzung, die an die Stelle des Vorzeichens tritt, mit einer zweiten prüfbaren Folge (6δ statt 3δ im Kern, H291).
+- Grenzen: Die alte Kern-Definition (H242, e₃ := e₁e₂) ist eine Gerade; in der neuen Lage bilden die Ströme, nicht die Generationen, das Quaternion-Tripel. Verträglichkeit nicht geprüft. Nachträglich beobachtet: Felder bei π/12 haben Ströme bei π/6 (die zwei Baumphasen wie Feld zu Strom); bei der gemessenen Phase ist der Rest sin 6φ.
+- Register unverändert, SÂ bleibt Setzung, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
+
 ### OP3: Kern scharf, Richtungsphase gemischt? (29.11.2026, Test H294/k511)
 **Widerlegt** (Vorab dd144d4; Kandidaten blind, Sätze nicht blind; Python und Wolfram stimmen überein). Anlass: offene Frage aus H292, vom Autor gewählt, mit β_sym als Wahrscheinlichkeit.
 - Aufbau: Kern fest bei 45°, die Richtungsphase δ ist verteilt. Lesarten: Feldmittel, normierte Überlagerung, Mischung der Massen. Lagen im Raster π/24, 23 Gewichte wie in H292.
