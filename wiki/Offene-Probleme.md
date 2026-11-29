@@ -365,6 +365,14 @@ Nicht im Bestand steht, dass die Wand zu M diese Rapidität trägt; das ist glei
 Zählpostulat und bleibt gesetzt, ebenso u² = 0. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md)
 
+**Frames als elektrisch bzw. magnetisch dominante Felder, H296 (29.11.2026, trägt teilweise, überwiegend nicht blind):** Idee des Autors.
+In der Lesart mit der Achse b_S (in r70 offen gelassen) ist R das reine E-Feld, P das Nullfeld, T magnetisch dominiert, und M sieht exakt
+|B|/|E| = β_sym; die Portgewichte sind die Energieanteile von E und B. R und M haben dieselben Invarianten (ein Zustand, zwei Beobachter),
+deshalb legt keine Invariante β_sym fest. Der Feldtensor ist ein Erzeuger der Wandalgebra (E Schub, B Drehung, u² = ¼(E² − B²)), und
+u² = 0 heißt „der Übergang wird vom Feld des Lichtpunkts erzeugt“: eine weitere Umbenennung der Setzung, kein Grund. Kein anderer Kandidat
+der festen Liste liegt im Fenster der W-Masse. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
+
 **Leck-Scherung im Turm, H289 (29.11.2026, Erkundung, trägt teilweise, teils blind):** Der Durchgang M = L_x L_y aus H287 bildet mit seiner
 Transponierten ein exaktes sl(2)-Tripel; 𝕊 zerfällt in zweimal Spin 1, viermal Spin ½ und den ruhenden Rest span{1, e₈}. Der Spin-½-Anteil
 und M² sind Scherungen erster Stufe und tragen die Wandalgebra (+, −) mit Spiegel- und Verdrehungs-Element, ohne dass eine Wand gespiegelt

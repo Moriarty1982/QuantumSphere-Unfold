@@ -1,0 +1,43 @@
+Ausgabe von k513b_gegenprobe.wl (Wolfram Language über den Wolfram-Dienst, 29.11.2026; berichtigter Lauf, siehe Kommentar im Skript).
+Warnungen des Laufs (alle aus der Nullstellensuche der Zählsumme, sie ändern keinen Wert):
+  Infinity::indet (2^DirectedInfinity[-Sign[g]]), mehrfach; NSum::nsnum (Summand bei k = 46707 nicht numerisch); Infinity::indet (-Infinity + Infinity).
+Rückgabewert (Zeilen der Liste out):
+
+Konstanten: gamma_L = 1.864699765, beta_sym = 0.5494056410, z(beta_sym) = -0.1317494682, z(p0) = -0.6925715991
+A1 Homomorphie [F1,F2] <-> [f1,f2] (symbolisch, alle sechs Feldkomponenten frei): Rest = {0}
+A1 f^2 - s/4: {0}
+A1 Einschraenkung E in der Ebene, B laengs z: f^2 = {0, (a1^2 + a2^2 - c3^2)/4} (= (E^2 - B^2)/4 mal 1 und 0)
+A2 Nullfeld: F^3 = 0: True; U(tau) = {(2 + t^2)/2, t^2/2, t, 0}
+A2 Nullfeld: Spinorloesung = 1 + f tau: {0}
+A2 Spinor gegen 4x4 (elektrisch, magnetisch, Null; symbolisch in tau): Rest = {0}
+A3 nach Drehung um 45 Grad: E'.B' = 0; |B'|^2/|E'|^2 = Tan[th/2]^2; b_S' - cos(theta) = 0
+A3 mit cos(theta) = 1/gamma_L, gamma_L = (1+b^2)/(1-b^2): |B'|^2/|E'|^2 - b^2 = 0
+A3 Zahlen fuer M: |B|/|E| = 0.5494056410, E^2-Anteil = 0.7681396810, b_3 = 0.8440405476, Tanh[2 ArcTanh[b]] - 2b/(1+b^2) = 0
+A4 Schub des reinen E-Felds: E^2 - B^2 = 1, E.B = 0, |B|^2/|E|^2 = v^2, u/u_R = (1 + v^2)/(1 - v^2)
+A4 u/u_R bei v = beta_sym minus gamma_L: 0. x 10^-29
+A5 Schub auf E senkrecht B: t' - (t + tanh)/(1 + t tanh) = 0
+A5 Dualitaetsdrehung auf E parallel B: t' - (t + tan)/(1 - t tan) = 0
+A5 Riccati t' = A + B t^2, t(0) = 0: Rest = 0; mit A = a + b, B = a - b ist u^2 = -AB = b^2 - a^2
+B M | NA | p0 | 0.5330755752 (z = -92.62, Fenster: False)
+B M | NA | 1 | keine Loesung
+B M | NE | p0 | 0.7477189326 (z = 959., Fenster: False)
+B M | NE | 1 | keine Loesung
+B M | NI | p0 | keine Loesung
+B M | NI | 1 | keine Loesung
+B T | NA | p0 | 0.5651870654 (z = 88.31, Fenster: False)
+B T | NA | 1 | keine Loesung
+B T | NE | p0 | 0.7900210935 (z = 1101., Fenster: False)
+B T | NE | 1 | keine Loesung
+B T | NI | p0 | keine Loesung
+B T | NI | 1 | keine Loesung
+B feste Erzeuger bei p0: R 0.5000000000 (exakt 1/2), P/NA 0.5493061443 (Fenster: True), P/NE 0.7768361992, P/NI 1.098612289, Gegenpol 0.6121509445
+B feste Erzeuger bei 1: R 0.7615941560, P/NA 1, P/NE 1.414213562, P/NI 2, Gegenpol 1.557407725
+C1 Vektorparameter p0: {|v|, v_quer, v_laengs, gamma v_quer, tanh(zeta/2), Spinorverhaeltnis} = {0.4949720229, 0.4772970040, 0.1310910885, 0.5493061443, 0.2648454507, 0.2746530722}; im Fenster: {False, False, False, True, False, False}
+C1 Spinorparameter p0 (tau = 2 p0): {0.7817071149, 0.6851448539, 0.3763542780, 1.098612289, 0.4814517750, 0.5493061443}; im Fenster: {False, False, False, False, False, True}
+C1 Spinorverhaeltnis = Sinh[zeta/2] mit Cosh[zeta] = 1 + tau^2/2: 0
+C2 gleiche Schritte (Additionssatz fuer t' = 1 + B t^2): {{b -> -1 + Sqrt[2], bq -> 1}}; beta = 0.4142135624
+C3 Zaehlpostulat: B/A = 0.001800494975, tau = 1.003607485
+C3 Fenster B/A in [-0.004203937720; 0.008640154130]
+
+Lauf 1 (vor der Berichtigung): A1-Zeilen 1 und 2 meldeten TerminatedEvaluation[RecursionLimit] (Namenskonflikt c2), die zweite A3-Zeile blieb
+unvereinfacht (-bb^2 + Tan[th/2]^2); alle übrigen Zeilen waren identisch mit den hier gezeigten.
