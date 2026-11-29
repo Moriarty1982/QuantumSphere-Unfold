@@ -38,7 +38,7 @@ müssen. Für den Im-Sektor gibt es keine einzige (N2).
 - Teilfrage β in A (720 Kandidaten): eng 0, weit 1 (der oben genannte).
 - Rückwärts (Bericht): Für jede zweite Lage gibt es ein Gewicht, das φ_eff = x trifft (eine Gleichung, eine Unbekannte). Es liegt je
   nach Lage zwischen 0,70 und 0,998; am nächsten an Listenwerten: 1 − β_sym² (−0,11 %, Lage π/24), 15/16 (−0,18 %, Lage −π/8), 9/10
-  (−0,30 %, Lage −π/24). Bei 57 Paaren aus Lage und Lesart und 23 Gewichten sind drei Abstände unter 0,5 % kein Befund.
+  (−0,30 %, Lage −π/24). Bei 34 solchen Lösungen und 23 Gewichten sind drei Abstände unter 0,5 % kein Befund.
 
 **B (blind): Mischung der Massen, Im-Sektor.**
 
@@ -94,7 +94,7 @@ nicht: Der gemeinsame Versatz müsste im Im-Sektor aus derselben Quelle kommen, 
 
 ## Kontrollen
 - Auslese am Datenpunkt: φ = 0,0395773, K = ⅔ (10⁻¹⁵).
-- Python und Wolfram stimmen in T1, T2, N1, N2, elf Stichproben aus A, B1, B2, B3 und zwei Rückwärtslösungen überein.
+- Python und Wolfram stimmen in T1, T2, N1, N2, den Stichproben aus A, B1, B2, B3 und zwei Rückwärtslösungen überein.
 - Wolfram-Warnungen: „Symbol::undefined2“ (freies Symbol in einer symbolischen Zeile) und „Minimize::ztest1“ (exakte Null nicht
   entscheidbar; numerisch 0). Kein Rechenfehler; in `k511b_out.txt` vermerkt.
 
