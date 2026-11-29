@@ -265,6 +265,14 @@ mit der Rate K, so wirkt das wie eine Verdrehung der Stärke K/2, und u² = 1 �
 ist die Setzung aus H276 in anderer Gestalt. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md)
 
+**Sektortausch und Seitentausch, H281 (29.11.2026, trägt teilweise, überwiegend nicht blind):** Liest man die Kopplungen der beiden
+Lepton-Sektoren als ein Element der Wandalgebra, so ist der Sektortausch eine Operation der Wand. Als Seiten gelesen ist er ein Seitentausch,
+aber der Datenpunkt liegt dann weit von der Wand ohne Rückweg. Mit dem Im-Sektor als Verdrehung und dem Re-Sektor als Spiegel ist die
+Sektorstruktur dieselbe Aussage wie „Spiegel und Verdrehung gleich stark“, und φ ist der Rest (K = 2 cos 2φ). Die Lesart der Tiefe ½ ln 3 liegt
+dann je nach Normierung knapp außerhalb (0,548961) oder innerhalb (0,549220) des Fensters. Das zählt nach dem Kriterium nicht. G würde die
+Sektoren im Verhältnis −3 : 1 auseinanderdrehen. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md)
+
 Die alte Fassung markiert Existenz und Selbstadjungiertheit von $`D_- = L_0\vert_{H^+_-}`$ als geschlossen. Beide Beweise stützen sich aber auf die Riemann-Arbeit, die seit v4.8.0-r04 keine Beweisquelle mehr ist. Der letzte Schritt, den Versatz aus dem Spektrum abzulesen, ist dasselbe Problem wie OP1.
 
 **Erkundung H270/k487, 29.11.2026 (trägt teilweise, Kriterien vorab, nicht blind):** OP2 ohne die Riemann-Arbeit. Als L₀ dient der Dirac-Hamiltonian der Kopien-Feldgleichung (k452/H237), Symbol Σ k_μ iΓ_μ mit Γᵢ = L(u_θ(eᵢ)), Γ₈ = L(e₈); er ist selbstadjungiert (Clifford-Menge, konstante Koeffizienten). Als J dient −L(e₈)R(e₈) (gesetzt): +1 auf dem Kern span{1, e₈}, −1 auf den 14 Kopien-Richtungen, der Kompensator ist also die Projektion auf den Kern. L₀ vertauscht nicht mit J (ungerader Anteil exakt 7/32), die alte Einschränkung D₋ = L₀|_{H₋} gibt es nativ nicht. Die Kompression D₋ = A L₀ A ist selbstadjungiert und erfüllt D₋² = |k|² − K mit K = A L₀ C L₀ A vom Rang 2; Spektrum (x − k₈)(x + k₈)(x² − |k|²)⁶, also zwölf Moden ±|k| und zwei, die nur entlang e₈ laufen. Damit sind Existenz und Selbstadjungiertheit (T1, T2) nativ erfüllt, mit expliziter Korrektur für (D2). (D3) trägt nicht: Der Spektralversatz auf H₋ ist ½ (Spinor-Holonomie S(2π) = −1), nicht β_sym; der Rest β_sym − ½ ist derselbe wie in OP1. OP2 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)

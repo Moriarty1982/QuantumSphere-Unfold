@@ -1,0 +1,30 @@
+k498b: Gegenprobe zu H281, Wolfram Language (Wolfram-Kernel ueber den Wolfram-Dienst, 29.11.2026), exakt, eigene Darstellung (j = sigma_x).
+Warnung des Laufs: Symbol::undefined2 (Global symbols "X, X, X" are undefined) - betrifft nur das Muster X_ in gg[X_]; kein Wert betroffen.
+Eine Zeile ersetzt und nachgerechnet: "C E1 Fluss G_j" hatte im ersten Lauf fuer phi_Im das falsche Vorzeichen in der Ableseformel
+(-Re c/Im c statt Re c/Im c; Ausgabe -(Tan[2*q]/E^t)). Unten steht die berichtigte Zeile aus dem Nachlauf.
+
+Einheiten: i.i = {{-1, 0}, {0, -1}}, j.j = {{1, 0}, {0, 1}}, k.k = {{1, 0}, {0, 1}}, i.j + k = {{0, 0}, {0, 0}}, n+ - i.e+ = {{0, 0}, {0, 0}}, (i+j)^2 = {{0, 0}, {0, 0}}
+A E1: Ad(k) psi - psi(S c) = {{0, 0}, {0, 0}};  Ad(i) psi - psi(S c) = {{bI - bR, -bI - bR}, {bI + bR, -bI + bR}}
+A E1: Ad(i) psi - psi(Tausch ohne Konjugation) = {{0, 0}, {0, 0}}
+A E2: j.psi - psi(S c) = {{0, 0}, {0, 0}};  Ad(k) psi - psi(S c) = {{aI - aR - bI - bR, -aI - aR + bI - bR}, {-aI - aR - bI + bR, aI - aR + bI + bR}}
+B E2: Koeffizienten (s, c_t, c_j, c_k) = {-Sin[2*p], -Cos[2*p], -Cos[2*p], -Sin[2*p]};  Det (Norm) = 0;  psi.psi + 2 Sin[2p] psi = {{0, 0}, {0, 0}}
+B E2: psi + Exp(-2 p i).(i + j) = {{0, 0}, {0, 0}}
+B E2: q^2(N1) - Sin[2p]^2 = 0;  q^2(N2) - Tan[p]^2 = 0
+B E1: Koeffizienten = {(-Cos[2*p] - Sin[2*p])/2, (-Cos[2*p] + Sin[2*p])/2, (Cos[2*p] - Sin[2*p])/2, (Cos[2*p] + Sin[2*p])/2};  Det = 0;  q^2(N1) - (1 + Sin[4p])/2 = 0
+B E1: psi + Exp(-2 p i).(e- + n+) = {{0, 0}, {0, 0}}
+B E1 N1 bei x: q^2 = 0.5788244683, beta = 0.5194134555, m_W = 79.04929, z = -166.4, im Korridor: False
+B E1 N2 bei x: q^2 = 0.2128707085, beta = 0.5378398206, m_W = 79.85773, z = -63.92, im Korridor: False
+B E2 N1 bei x: q^2 = 0.006252389178, beta = 0.5489609684, m_W = 80.34218, z = -2.572, im Korridor: False
+B E2 N2 bei x: q^2 = 0.001568003020, beta = 0.5492195306, m_W = 80.35341, z = -1.151, im Korridor: True
+B Vergleich: (1/2)ln3 = 0.5493061443 z = -0.6751;  K = 2 Cos[2x] = 1.993737807
+D Fenster E2: N1 |phi| <= 0.032441648, N2 |phi| <= 0.064747151;  x = 0.039577341
+D E2 getrennte Winkel: q^2(N1) haengt nur von phi_Im ab: 0;  Det = 0
+C E2: G_i psi = dI d/dphi_Im + dR d/dphi_Re mit {{dI -> 3/4, dR -> -1/4}}
+C E2: gemeinsamer Winkel: d/dp psi + 2 i.psi = {{0, 0}, {0, 0}};  Winkelabstand: (d/dpI - d/dpR) psi + 2 psi.i = {{0, 0}, {0, 0}}
+C E2: G_j psi + (1/2) psi(S c) + psi(Tausch) = {{0, 0}, {0, 0}}
+C E1: G_j psi - psi(-aI 3/2, -bI/2, 3 aR/2, bR/2) = {{0, 0}, {0, 0}}
+C E1: G_i psi - psi(bI/2 + bR, -aI/2 - aR, bR/2 + bI, -aR/2 - aI) = {{0, 0}, {0, 0}} (auf der Familie c_Im = i c_Re: c_Im -> (-1 - i/2) c_Im, c_Re -> (+1 - i/2) c_Re)
+C E1 Fluss G_j: Tan[2 phi_Im(t)] = Tan[2*q]/E^t (c_Im = -i e^(-2i phi): Tan[2phi] = Re c/Im c);  Tan[2 phi_Re(t)] = Tan[2*q]/E^t
+C Daten: -Log[Tan[2x]] = 2.5342598;  G_i in E2 mit 3 : -1 und phi0 = 0: x_nu waere -0.0131924 (Abstand -26.550 sigma)
+
+Zahlen sind auf die im Skript verlangte Stellenzahl gekuerzt wiedergegeben (der Dienst gibt N[..., n] mit Praezisionsmarke aus).
