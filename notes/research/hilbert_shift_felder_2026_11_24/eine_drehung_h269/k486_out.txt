@@ -1,0 +1,26 @@
+====================================================================================================
+H269 (k486)  Eine Drehung: Flavor-i = Erzeuger der Kopien-Drehung; Kopien-Kommutator gegen Flavor-Algebra
+====================================================================================================
+
+Vorpruefung: e1 e2 = Basis [3] mit Vorzeichen [1.]
+  exp(theta G) u(phi, n) = u(phi - theta/2, n): max Rest 1.1e-16  (Phase Lesart A: delta = theta/2)
+  Flavor-Algebra [j_e, j_f] = sum_g c_g i j_g: {'(0, 1)(1, 2)': [0, 0, 1], '(0, 1)(0, 2)': [0, -1, 0], '(1, 2)(0, 1)': [0, 0, -1], '(1, 2)(0, 2)': [1, 0, 0], '(0, 2)(0, 1)': [0, 1, 0], '(0, 2)(1, 2)': [-1, 0, 0]}
+
+T1 (nicht blind): Phasen delta, bei denen die Pruefgleichung loesbar ist (Rest < 1e-9, lambda > 0)
+  H242: n2 = n0 n1: Loesungen (delta Grad, sigma, lambda) = [(np.float64(30.0), -1, np.float64(2.0)), (np.float64(90.0), 1, np.float64(2.0)), (np.float64(150.0), -1, np.float64(2.0)), (np.float64(210.0), 1, np.float64(2.0)), (np.float64(270.0), -1, np.float64(2.0)), (np.float64(330.0), 1, np.float64(2.0))]
+     kleinster Rest ueber das Gitter: 1.7e-16;  Rest bei delta = 0 (sigma +-): 1.000, 1.000
+  gespiegelt: n2 = -n0 n1: Loesungen (delta Grad, sigma, lambda) = [(np.float64(30.0), 1, np.float64(2.0)), (np.float64(90.0), -1, np.float64(2.0)), (np.float64(150.0), 1, np.float64(2.0)), (np.float64(210.0), -1, np.float64(2.0)), (np.float64(270.0), 1, np.float64(2.0)), (np.float64(330.0), -1, np.float64(2.0))]
+     kleinster Rest ueber das Gitter: 1.7e-16;  Rest bei delta = 0 (sigma +-): 1.000, 1.000
+
+T2 (blind): Vorzeichen sigma bei delta = +pi/6 (Baum, positiver Zweig)
+  H242: n2 = n0 n1: sigma +1: Rest 2.9e-16, lambda -2.0000;  sigma -1: Rest 2.9e-16, lambda +2.0000  -> loesend: [-1]
+  gespiegelt: n2 = -n0 n1: sigma +1: Rest 2.9e-16, lambda +2.0000;  sigma -1: Rest 2.9e-16, lambda -2.0000  -> loesend: [1]
+  Kontrolle delta = -pi/6, H242: n2 = n0 n1: loesend [1]
+  Kontrolle delta = -pi/6, gespiegelt: n2 = -n0 n1: loesend [-1]
+
+T3 (blind): Gesamtmodell mit s = sigma (H242-Orientierung)
+  s = -1 (s_b +1, pi = id, ohne K)   Lage  +148.866  delta_e +132.638  s12 0.34434 ( +6.37s)  s23 0.50399 ( +2.00s)  s13 0.01012 ( -22.07s)  dCP   +71.96  J +0.02250  passt False
+
+sigma (H242) = [-1], sigma (gespiegelt) = [1]
+Urteil-Vorschlag nach Vorab (Orientierungsfrage im Ergebnis zu bewerten): widerlegt (H242-Orientierung gibt sigma = -1)
+Ende k486.
