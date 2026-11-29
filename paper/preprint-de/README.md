@@ -76,7 +76,7 @@ und `\oneobjectvdoi` („One Object, Three Frames“ 1.3.0) leer bis zur Reservi
 der Preprint zitiert sie nur als Teil von v5.3.0. Kein lokaler Build (kein pdfLaTeX verfügbar); Seitenzahl offen. Jeder Zenodo-Schritt nur mit
 Freigabe des Autors.
 
-Nachtrag 29.11.2026 (Fassung 0.6.0, vor dem Upload): Companion-Runde v4.10.0-r81 (H271–H278) als neuer Abschnitt 5.13 „Nachtrag r81:
+Nachtrag 29.11.2026 (Fassung 0.6.0, vor dem Upload): Companion-Runde v4.10.0-r81 (H271–H280) als neuer Abschnitt 5.13 „Nachtrag r81:
 Vorzeichenbit, Involution J, Sektordrift, Rapidität“; der Abschnitt zu den offenen Punkten ist jetzt 5.14. In 5.12 ein Absatz „Nachtrag r81 zum
 Register“: die Zeile Vorzeichenbit ist Setzung SÂ (Â = +1; Modellfortschritt H272, Entscheidung des Autors vom 29.11.2026), m_W bleibt beim
 Zählpostulat, β = ½ ln 3 (80,3572 GeV) nur Alternativlesart, nicht registriert. Neuer Literatureintrag `layerr81`. Build: 74 Seiten, 0 overfull,

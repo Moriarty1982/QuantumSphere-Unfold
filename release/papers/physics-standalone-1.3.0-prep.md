@@ -15,7 +15,7 @@ Ab v5.7.0 wird die Physik-Ausgabe des Companion-Pakets nicht mehr gebaut; der Ar
 
 ## Nachtrag r81 (29.11.2026, nach der Reservierung, vor der Veröffentlichung)
 
-Grundlage jetzt Companion v5.7.0 mit den Runden v4.10.0-r76 bis **r81** (r81: H271–H278 und Register-Nachtrag r81.8, Label
+Grundlage jetzt Companion v5.7.0 mit den Runden v4.10.0-r76 bis **r81** (r81: H271–H280 und Register-Nachtrag r81.8, Label
 `sec:v4100-r81-addendum`; maßgeblich ist die Runde). Keine DOI geändert, kein Zenodo-Schritt.
 
 | Datei | Änderung |
