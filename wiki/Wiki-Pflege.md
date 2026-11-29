@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**29.11.2026, Test H292 (Kern um 45° gestreut, β_sym als Wahrscheinlichkeit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt, φ bleibt Messzahl.
+
 **29.11.2026, Erkundung H291 (Vierer-Summen, messbare Phasen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: Vermutung widerlegt, Messbarkeits-Satz, φ bleibt Messzahl.
 
 **29.11.2026, Test H290 (Kopien als reelle Formen von ℂ⁷, Versatz φ):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, φ bleibt Messzahl.
