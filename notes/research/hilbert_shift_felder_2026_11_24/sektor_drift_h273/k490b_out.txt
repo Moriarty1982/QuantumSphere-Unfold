@@ -1,0 +1,29 @@
+k490b (Wolfram, Wolfram-Cloud-Kernel ueber MCP), 29.11.2026. Ausgefuehrt in zwei Bloecken (Zeitlimit 60 s je Aufruf); Inhalt wie k490b_gegenprobe.wl.
+
+Erster Versuch (verworfen): mit NMinimize/DifferentialEvolution blieben Minima haengen
+  (LO-Kontrolle e_Im(0.1) = -0.999912 statt -1.0000884; gemeinsam Pi/8 = -2.00246 statt -2.15946).
+  Ein Lauf mit WorkingPrecision 30 brach am Zeitlimit ab. Danach FindMinimum aus 25 Startwerten (Datei).
+
+--- Block 1 ---
+Tausch e_Re(p) - e_Im(Pi/4-p), symbolisch: 0
+LO gegen exakt bei q=-1e-4, phi=0.1: {-1.00008844893, -1.00008845137}  {-1.00002955202, -1.00002956229}
+F_Im = 0.158055216117, F_Re = 0.253440568464, F_Delta = -0.0476926761735, F_Sigma = 0.411495784580
+bei Pi/8: F_Im = -0.0978138853125, F_Re = 0.0978138853125, F_Delta = -0.0978138853125
+LO Minima: Im {{p -> Pi/12}}, Re {{p -> Pi/6}}, Mittel = Pi/8
+e'' am Endpunkt (Im) = 0.7668000000 = -9q = 0.7668000000
+Energien LO: Daten -2.078009210, Pi/8 -2.157429072, getrennt -2.170400000
+endliches q: e_Im(Pi/12) = -1.0852000000000000000, e_Re(Pi/6) = -1.0852000000000000000, Summe -2.1704000000000000000, gemeinsam Pi/8: -2.1594587997105561847
+Minimalwert e_Im ueber phi (Gitter 0..Pi, 61 Punkte): -1.0852000000000000000  (-1 + q = -1.085200000)
+min_phi off_Re bei q=-0.0852 (Gitter -Pi/3..Pi/3, 41): 0.062930621
+
+--- Block 2 ---
+Warnung: Symbol::undefined2 "Rr" (Hinweis des Cloud-Kernels vor der Definition; Werte unten berechnet)
+Endpunkt delta = 0: sqrt m ~ {1 + Sqrt[2], 1 - 1/Sqrt[2], 1 - 1/Sqrt[2]}, m/m3 = {0.014718626, 0.014718626, 1.0000000}
+d ln m_e/d phi_Im = 51.48855552
+d ln R/d phi = -7.1634554, d ln dm21/d phi = -6.0032170, d ln Sum(fest dm31)/d phi = -0.58011922
+Sum m_nu (fest dm31) [meV]: x_nu 59.167648, Pi/8 52.106217, Pi/6 51.590565
+Brannen-Summe feste Skala konstant: 6
+Raten: Im < 1.94218*10^-18 /Jahr; Re kosm. < 2.424*10^-11 /Jahr
+Warnung: Power::infy (0^(-2)), mehrfach, aus der symbolischen Limit-Auswertung bei v = Tanh[1] (gamma_L divergiert); Grenzwert dennoch:
+m_W(1/2) = 80.35716720, d m_W/dv = 57.87094194, Grenze v = Tanh[1] = 0.7615941560, Limit m_W -> 22797/250 (= m_Z), v->0: 22797/(250 Sqrt[2])
+Symbolische Nullreste: Tausch 0; e'' = -9q exakt; Brannen-Summe 6 exakt.

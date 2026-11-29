@@ -7,6 +7,23 @@
 - Tausch: Ein HC entlang der Sektor-Achse erhält den Sektortausch. Nur ein selektiver Kollaps auf einer anderen Achse bricht ihn, über Gewichte ≥ 0. Dann liegt das Minimum zwischen π/12 und π/6 (den freien Endpunkten aus H273). Für φ bräuchte es das Gewicht −1,606, also eine Überlagerung mit Gegenphase statt einer Messung.
 - Bindung: Der Überlapp der Sektor-Vakua ist cos²((δ_Im − δ_Re)/2). Er ist bei gleichen Spektren am größten und verstärkt damit die Drift. Ein gesetzter Bindeterm cos 2Δ bindet erst ab etwa 35|q| und führt dann wieder auf π/8.
 - φ bleibt die eine Messzahl des Leptonbilds; für Fable notiert: Gibt es eine Interferenz der Sektor-Vakua mit Gegenvorzeichen? OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_schleife_phi_h279/Ergebnis_H279_phi_durch_HC_Schleife.md)
+### OP1: Gekräuselte Spiegelwand (29.11.2026, Test H280/k497)
+**Trägt teilweise** (Vorab 48bda9c; teilweise nicht blind; Python und Wolfram stimmen überein).
+- Frage des Autors: Was passiert, wenn die Spiegelwand nicht glatt, sondern gekräuselt ist?
+- Hergeleitet (exakt): Dreht sich die Spiegelrichtung gleichmäßig mit der Rate K, so ist der Erzeuger im mitgeführten Rahmen u = j + (K/2) i mit u² = 1 − K²/4. Die Kräuselung wirkt wie eine Verdrehung der Stärke K/2. Bei K = 2 ist u² = 0 und das Verhältnis gleich der Tiefe (½ ln 3 = 0,5493).
+- Eine Kräuselung ohne Drehsinn tut das nicht: Sinusförmig bleibt u² ≥ 0 auf der ganzen Karte, und wo es null wird, wirkt die Wand gar nicht. Schwankung der Tiefe quer zur Wand senkt die Spiegel-Lesart (½ − (3/8)σ²). Zufällige Rauigkeit lässt den Spiegel bestehen, nur schwächer.
+- Kandidaten für K aus dem Bestand (fünf, vorab fest): ½, 1, 3/2, 3 liegen außerhalb; K = 2 trifft, ist aber die Setzung „Verdrehung so stark wie der Spiegel“ aus H276 in anderer Gestalt. Die W-Masse lässt K ∈ [1,9958; 2,0086].
+- Offen in neuer Gestalt: Was bindet die Drehrate der Spiegelrichtung an die Spiegelstärke? Die Ganghöhe wäre 5,72 Wandtiefen (Bezug zu OP5 ungeprüft).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md)
+
+### OP1: Links-Asymmetrie von G und die Wand ohne Rückweg (29.11.2026, Test H278/k495)
+**Trägt teilweise** (Vorab ef9f1f8, Nachtrag 400f244; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: Unterscheidet der Kopienwechsel-Erzeuger G = −½ L(e₈) − R(e₈) (H267, −3 : 1) die beiden Seiten der Wand, und erzwingt er B = 0?
+- Äußere Einheit als Verdrehung (der Fall von H267): keine Unterscheidung. G ist antisymmetrisch, hat keinen Jordan-Block, und ein Seitentausch lässt es fest.
+- Äußere Einheit als Spiegel (Lesart der Wand zu M aus H276): G hat die Eigenwerte ∓3/2 auf den beiden Seiten und ∓½ auf Hinweg und Rückweg. Die Einbahn-Richtungen sind genau die Eigenrichtungen von G; bei drei Wänden bestehen beide Eigenräume (je dreidimensional) ganz aus Null-Elementen. Jeder Seitentausch schickt G auf −G.
+- Kein Zwang: G erhält u² = −AB. Der Rückweg skaliert relativ zum Hinweg wie e^t, wird aber nie exakt null; welche Richtung bleibt, hängt an der Flussrichtung, die nicht im Bestand steht.
+- Zahlen: Die wörtliche Lesart −3 : 1 (B/A = −1/3 oder −3) liegt weit außerhalb des Korridors. Bis ins Fenster der W-Masse braucht es mindestens 4,75 e-Falten. t = 2π läge 3,7·10⁻⁶ neben dem Zählpostulat; nach dem vorab festgelegten Kriterium kein Treffer, und vier von zehn Kontrollwerten liegen im Korridor.
+- Gesetzt: die Übertragung von G auf eine Wand mit Spiegeleinheit. Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md)
 
 ### OP1: Kein Grund im Bestand für u² = 0; Wand ohne Rückweg (29.11.2026, Test H277/k494)
 **Widerlegt** (Vorab 23d4452; überwiegend nicht blind; Python und Wolfram stimmen überein).
@@ -34,6 +51,15 @@
 - Nicht hergeleitet: dass wir η selbst als β_sym ablesen. β_sym ist im Modell ein Amplitudenverhältnis; als solches gibt die Wand nur ½ (−275σ) oder 1/√3 (+152σ). Linear gleich η ist allein die Tiefe in der Wand. Dafür braucht es die neue Setzung „innerer Feldwert = Lage in der äußeren Wand, in Wandbreiten“.
 - Von elf vorab festen Kandidaten liegt nur ½ ln 3 im Korridor (seit H271 bekannt, kein neuer Beleg). Eine Sinus-Gordon-Wand gäbe 0,561 oder 0,881. Das Zählpostulat erreicht der Mechanismus nicht. Zufallskontrolle: ln(1+√2) trifft m_W/m_Z auf 1,0σ ohne Grund.
 - Das Register v5.7.0 bleibt beim Zählpostulat (m_W 80,3615 GeV); ½ ln 3 (80,3572 GeV) bleibt Alternativlesart. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)
+
+### Auseinanderdriftende Sektoren: Winkel laufen auseinander, Spektren werden gleich (29.11.2026, Test H273/k490)
+**Trägt** (Vorab 381edfd; führende Ordnung q → 0⁻ nach H236; Endpunkte nicht blind; Python und Wolfram stimmen).
+- Bekommen Im-Sektor (geladene Leptonen) und Re-Sektor (Neutrinos) je einen eigenen Drehwinkel, laufen sie zu π/12 und π/6 auseinander (Abstand 0,26 statt 0,0038). Der Mittelwert ist genau π/8. Dieser Zustand liegt tiefer als das gemeinsame Minimum, und π/8 ist bei freiem Abstand kein Gleichgewicht.
+- An den Endpunkten ist in beiden Sektoren δ = 0, die zwei leichten Massen sind gleich. Die Vakuumenergie will gleiche Spektren, die Daten zeigen verschiedene.
+- Am Datenpunkt zieht sie am Neutrino-Winkel 1,6-mal stärker: Der Abstand wächst zuerst. Der gemeinsame Versatz (H168) ist also eine Setzung, kein Gleichgewicht.
+- Heute: Im-Sektor durch Atomuhren auf < 2·10⁻¹⁸ pro Jahr eingefroren; Re-Sektor 10⁷-mal freier (Kosmologie bei festem Δm²₃₁ 2·10⁻¹¹ pro Jahr; bei fester Skala bleibt Σm_ν exakt gleich, dann nur Labor 6·10⁻⁴ pro Jahr, für JUNO prüfbar).
+- H271-Lesart: Wächst die Stufengeschwindigkeit v über ½, gleichen sich W und Z an; harte Grenze v = tanh 1 (γ_L → ∞); heute |Δv| < 3·10⁻⁴.
+- Neue offene Frage: Was hält die Sektoren zusammen? φ nicht angepasst; OP3/OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sektor_drift_h273/Ergebnis_H273_Sektor_Drift.md)
 
 ### OP1: Fehlerkorridor von β_sym und Lorentz-Lesart von ½ (29.11.2026, Test H271/k488)
 **Trägt teilweise** (Vorab 66be8de; artanh ½ nicht blind; Python und Wolfram stimmen).

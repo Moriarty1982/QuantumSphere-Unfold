@@ -237,6 +237,9 @@ die Drift aus H273. φ bleibt Messzahl. [Ergebnis](https://github.com/Moriarty19
 
 
 **Fehlerkorridor und Lorentz-Lesart, H271 (29.11.2026, trägt teilweise, nicht blind):** m_W (PDG 2026) lässt nur β ∈ [0,549074; 0,549784] zu (2σ, ±0,06 %). Darin liegen β_sym aus dem Zählpostulat (−0,13σ), 2^(1−γ_L) (−1,47σ, nur 2σ), der Fixpunkt β = 2^(1−γ(β)) (−0,62σ) und artanh ½ = ½ ln 3 = 0,549306 (−0,68σ): die Rapidität von v = c/2, bei uns als Geschwindigkeit gelesen (Abbildung der Maske H45, eine Stufe höher; gleichwertig e^(2β) = 3). γ_L = cosh 2η ist schon der Lorentzfaktor des Doppelboosts β ⊕ β. Zufallsbasis: p = 3,5 % in der kleinsten Grammatik (20 Ausdrücke aus ½), 8–23 % in den nächstgrößeren, 11 % für verschachtelte Boosts bis Tiefe 3. Alle anderen Frame-, Boost- und Versatzbilder von ½ (tanh, ⊕, γ(½), Doppler, arctan im Dual-Frame, Versatz φ) verfehlen weit. Die Lesart „Rapidität als Geschwindigkeit gemessen“ ist gesetzt, der Wert nachträglich gefunden, und mit dem Zählpostulat zusammen überbestimmt (Abstand 1,8·10⁻⁴). Festgeschrieben: m_W = 80,3572 GeV (½ ln 3) gegen 80,3615 GeV (Zählpostulat), Abstand 4,3 MeV, durch eine künftige m_W-Messung trennbar. OP1 offen. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/beta_lorentz_h271/Ergebnis_H271_Beta_sym_Lorentz.md).
+
+**Auseinanderdriftende Sektoren, H273 (29.11.2026, trägt, führende Ordnung q → 0⁻ nach H236, Endpunkte nicht blind):** Für OP3. Mit eigenem Drehwinkel je Lepton-Sektor laufen die Winkel zu π/12 (Im) und π/6 (Re) auseinander; der Mittelwert ist genau π/8, beide Spektren werden gleich und entartet (δ = 0). π/8 ist bei freiem Abstand kein Gleichgewicht, der gemeinsame Versatz (H168) ist eine Setzung. Am Datenpunkt zieht die Vakuumenergie am Re-Winkel 1,6-mal stärker. Heute: Im-Drift durch Atomuhren < 2·10⁻¹⁸ pro Jahr, Re-Drift 10⁷-mal freier (Kosmologie bei festem Δm²₃₁; bei fester Skala nur Labor, dann JUNO-prüfbar). Rapiditäts-Lesart aus H271: Grenze v = tanh 1, dort m_W = m_Z. Neue offene Frage: Was bindet die Sektoren? OP3 offen. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/sektor_drift_h273/Ergebnis_H273_Sektor_Drift.md).
+
 ## OP2: Dirac-Operator auf dem antisymmetrischen Sektor
 
 **Rapidität aus der Wand, H275 (29.11.2026, trägt teilweise, überwiegend nicht blind):** Geprüft wurde, ob die Kopplung von innerem und äußerem Feld (Wand aus k449, Wand je Stufe aus k452, Casimir-Spalt) die Lorentz-Lesart aus H271 begründet. Hergeleitet ist die Additivität: Die Wandgleichung φ′ = (1−φ²)/w ist die Boost-Gleichung, die Tiefe in der Wand ist eine Rapidität, und gestapelte Wände ohne Zwischenphase addieren ihre η = ½ ln(k₁/k₂) bei Reflexion r = tanh η. Der Casimir-Spalt hängt nur vom Produkt der Reflexionen ab und trägt nichts bei. Im Bestand gilt bereits 1/γ_L = tanh(−ln β); der glatte Fall (b = ½, β = 1/√3) ist eine Wand 3 : 1 mit η = ½ ln 3. Nicht hergeleitet ist die Richtung: β_sym ist im Modell ein Amplitudenverhältnis, und als solches gibt die Wand nur ½ oder 1/√3 (beide weit außerhalb). Dass wir die Tiefe η selbst ablesen, verlangt die neue Setzung „innerer Feldwert = Lage in der äußeren Wand, in Wandbreiten“. Das Zählpostulat erreicht der Mechanismus nicht; ½ ln 3 bleibt Alternativlesart (m_W 80,3572 gegen 80,3615 GeV). OP1 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)
@@ -249,6 +252,18 @@ AB ≥ 0, Selbstdualität liegt bei √2 − 1, Dephasierung friert den Fluss ei
 Intensität verlangen dagegen |A| = |B| (Spiegel oder Verdrehung). Im Bestand gibt es damit keinen Grund; die Lesart ½ ln 3 braucht eine eigene,
 symmetriebrechende Annahme. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md)
+
+**G und die Wand ohne Rückweg, H278 (29.11.2026, trägt teilweise, überwiegend nicht blind):** Geprüft wurde, ob die Links-Asymmetrie des
+Kopienwechsel-Erzeugers G (H267) die Seiten der Wand unterscheidet. Als Verdrehung (e₈² = −1) tut G das nicht. An einer Spiegelwand hat G die
+Eigenwerte ∓3/2 auf den Seiten und ∓½ auf Hinweg und Rückweg; die Einbahn-Richtungen sind genau seine Eigenrichtungen. G erhält aber u² und
+erzwingt B = 0 nicht. Die Übertragung von G auf eine Spiegelwand ist gesetzt. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md)
+
+**Gekräuselte Spiegelwand, H280 (29.11.2026, trägt teilweise, teilweise nicht blind):** Dreht sich die Spiegelrichtung der Wand gleichmäßig
+mit der Rate K, so wirkt das wie eine Verdrehung der Stärke K/2, und u² = 1 − K²/4 verschwindet genau bei K = 2. Eine Kräuselung ohne Drehsinn
+(sinusförmig, zufällig oder quer zur Wand) schwächt den Spiegel nur und führt von der Lesart ½ ln 3 weg. Im Bestand legt nichts K fest; K = 2
+ist die Setzung aus H276 in anderer Gestalt. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md)
 
 Die alte Fassung markiert Existenz und Selbstadjungiertheit von $`D_- = L_0\vert_{H^+_-}`$ als geschlossen. Beide Beweise stützen sich aber auf die Riemann-Arbeit, die seit v4.8.0-r04 keine Beweisquelle mehr ist. Der letzte Schritt, den Versatz aus dem Spektrum abzulesen, ist dasselbe Problem wie OP1.
 
