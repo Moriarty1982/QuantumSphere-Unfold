@@ -1,0 +1,45 @@
+==============================================================================================================
+H255 (k472)  Faktor 2/3 (Rahmenbasis) und Vorzeichenbit (Orientierung H251)
+==============================================================================================================
+x = 0.0395773; o_Baum = [ 0.8660254 -0.8660254 -0.       ]; o_Vakuum = [ 0.8851307 -0.8455637 -0.039567 ]; Delta o = [ 0.0191053  0.0204617 -0.039567 ]
+  erste Ordnung: (x/2, x/2, -x) = (0.0197887, 0.0197887, -0.0395773); Summe Delta o = -3.1e-16
+
+Rahmenmetrik der Kopien (nicht blind)
+  g = [[1.0, -0.5, -0.5], [-0.5, 1.0, -0.5], [-0.5, -0.5, 1.0]]; Eigenwerte [-0.   1.5  1.5]
+  Feld-Richtung: Ueberlappe o = [ 0.8851307 -0.8455637 -0.039567 ] (= o_k: 2.2e-16); Koeffizienten c = g+ o = [ 0.5900872 -0.5637092 -0.026378 ]; c/o = [0.66666667 0.66666667 0.66666667]
+  Rekonstruktion sum c_k w_k - u: 1.7e-16; g g+ o - o: 4.4e-16  (F2: Faktor 1 in Ueberlapp-Einheiten)
+
+Knotenkopie (argmin |o_k^Baum|): k = 2 (|o| = 1.8e-16); z_W2D = [0.-0.027019j 0.-0.028937j 0.+0.055956j]; z_F3 = [0.+0.j       0.+0.j       0.+0.055956j]
+  z_F3 = i*sqrt2*sin x? 0.0000000+0.0559562j vs 0.0000000+0.0559562j
+
+Teile A und B: Lage, f_anti, Staerke je Orientierung
+  W1                   | d4 (i<j, H254)                : a =  +147.732, kappa = 2.449490, f_anti (nach Umlauf) = 1.000000, Umlauf -0.00000
+  W1                   | O+ zyklisch 0->1->2 (L, H251) : a =  -168.115, kappa = 2.116573, f_anti (nach Umlauf) = 1.000000, Umlauf +0.50334
+  W1                   | O- antizyklisch 0->2->1 (R)   : a =   +11.885, kappa = 2.116573, f_anti (nach Umlauf) = 1.000000, Umlauf -0.50334
+  W2D (F2, Faktor 1)   | d4 (i<j, H254)                : a =  +148.866, kappa = 0.096938, f_anti (nach Umlauf) = 1.000000, Umlauf -0.00000
+  W2D (F2, Faktor 1)   | O+ zyklisch 0->1->2 (L, H251) : a =  -168.616, kappa = 0.084640, f_anti (nach Umlauf) = 1.000000, Umlauf +0.01929
+  W2D (F2, Faktor 1)   | O- antizyklisch 0->2->1 (R)   : a =   +11.384, kappa = 0.084640, f_anti (nach Umlauf) = 1.000000, Umlauf -0.01929
+  F1 = 2/3 W2D         | d4 (i<j, H254)                : a =  +148.866, kappa = 0.064625, f_anti (nach Umlauf) = 1.000000, Umlauf -0.00000
+  F1 = 2/3 W2D         | O+ zyklisch 0->1->2 (L, H251) : a =  -168.616, kappa = 0.056427, f_anti (nach Umlauf) = 1.000000, Umlauf +0.01286
+  F1 = 2/3 W2D         | O- antizyklisch 0->2->1 (R)   : a =   +11.384, kappa = 0.056427, f_anti (nach Umlauf) = 1.000000, Umlauf -0.01286
+  F3 Knotenkopie       | d4 (i<j, H254)                : a =  +150.000, kappa = 0.064613, f_anti (nach Umlauf) = 1.000000, Umlauf +0.01865
+  F3 Knotenkopie       | O+ zyklisch 0->1->2 (L, H251) : a =  +150.000, kappa = 0.064613, f_anti (nach Umlauf) = 1.000000, Umlauf +0.01865
+  F3 Knotenkopie       | O- antizyklisch 0->2->1 (R)   : a =   -30.000, kappa = 0.064613, f_anti (nach Umlauf) = 1.000000, Umlauf -0.01865  IM FENSTER; kappa*(a) = 0.063074, kappa/kappa* = 1.0244 (+2.44 %)
+
+A, F1-Konsistenz: dieselbe Koeffizienten-Lesart auf N^ (Nebendiagonale x 2/3)
+  N^ (Ueberlapp, H249)    : Wurzeln [-0.195808  0.944044  2.251764], Dm21/Dm31 = 0.03084 (Daten 0.02955 +- 0.00084, Abstand +1.5 s), Zweig: Vorzeichen der Wurzeln [-1, 1, 1]
+  N^ x 2/3 (Koeffizient)  : Wurzeln [0.202795 0.962696 1.834509], Dm21/Dm31 = 0.07570 (Daten 0.02955 +- 0.00084, Abstand +55.2 s), Zweig: Vorzeichen der Wurzeln [1, 1, 1]
+
+B2: volles Modell bei den Lagen im Fenster (Regel (iv) und eigene Staerke)
+    Referenz a = -30 (H252), Regel (iv): th13 0.02164 (-1.50s), th12 0.30497 (+0.21s), th23 0.49458 (+1.45s), dCP +100.94, J +0.03253, m_bb 3.919/3.422 meV, rho 0.99933
+  F3 Knotenkopie | O- antizyklisch 0->2->1 (R):
+       a = -30.00, Regel (iv)       : th13 0.02164 (-1.50s), th12 0.30497 (+0.21s), th23 0.49458 (+1.45s), dCP +100.94, J +0.03253, m_bb 3.919/3.422 meV, rho 0.99933
+       a = -30.00, eigene Staerke   : th13 0.02186 (-1.10s), th12 0.30453 (+0.14s), th23 0.49443 (+1.44s), dCP +101.15, J +0.03265, m_bb 3.923/3.427 meV, rho 0.99930
+
+Urteil nach Vorab:
+  W1                  : Staerke im Fenster < 5 %: -;  B mit O+ (L): False;  mit O- (R): False
+  W2D (F2, Faktor 1)  : Staerke im Fenster < 5 %: -;  B mit O+ (L): False;  mit O- (R): False
+  F1 = 2/3 W2D        : Staerke im Fenster < 5 %: -;  B mit O+ (L): False;  mit O- (R): False
+  F3 Knotenkopie      : Staerke im Fenster < 5 %: [np.True_];  B mit O+ (L): False;  mit O- (R): True
+
+Ende k472.
