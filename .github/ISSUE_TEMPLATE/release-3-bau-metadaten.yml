@@ -19,7 +19,7 @@ body:
     attributes:
       label: Fertig, wenn
       value: |
-        - `python -m qam.tools.build_v5_documents --out build/<neu>`: build_complete, harte Werte 0, Seitenzahlen im PR
+        - `python -m qam.tools.build_v5_documents --out build/<neu>`: build_complete, harte Werte 0, Seitenzahlen im PR (ab v5.7.0 nur der volle Companion, ohne Physik-Ausgabe)
         - `release/zenodo/metadata_vX_Y_Z.json` nach Muster der Vorversion, isNewVersionOf = Version-DOI des Vorgängers, Version-DOI „pending reservation“
         - Guard-Linter auf die Metadaten: 0 Kandidaten
         - `python tools/zenodo_publish.py --metadata … --reserve-only --dry-run` ohne Fehler

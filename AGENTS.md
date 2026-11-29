@@ -119,7 +119,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   geschlossen darstellen.
 - **Artikel vor jeder Übergabe nachziehen** (Dauerauftrag des Autors vom 22.11.2026): Vor jeder Übergabe alle Artikel auf den
   Forschungsstand bringen, soweit seit dem letzten Abgleich neue Befunde dazugekommen sind: das Physik-Paper
-  (`qam/editions/v5_physics_article.tex` mit `v5_expanded_*.tex`), die Wiki-Seiten Gesamtbild und Forschungsstand sowie den deutschen
+  „One Object, Three Frames“ (`paper/physics-standalone/`; bis v5.6.0 auch die Physik-Ausgabe `qam/editions/v5_physics_article.tex`), die Wiki-Seiten Gesamtbild und Forschungsstand sowie den deutschen
   Preprint (`paper/preprint-de/`, Zenodo-Concept-DOI 10.5281/zenodo.24405552). Inhaltliche Änderungen über Zweig und PR; eine neue
   Zenodo-Version des Preprints nur mit Freigabe. In der Übergabe vermerken, welcher Artikel auf welchem Stand ist.
 - **Hauptpaper bleibt Quelle** (Dauerauftrag des Autors vom 22.11.2026): Wird in einem Artikel (Physik-Paper, deutscher Preprint)
@@ -135,7 +135,8 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   Companion und `references` das jeweils andere; im Text nennt jeder Artikel den Companion und den anderen Artikel mit DOI.
 - **Physik-Ausgabe im Companion-Paket** (Entscheidung des Autors vom 28.11.2026): v5.6.0 erscheint noch mit beiden Ausgaben (Companion und
   Physik-Ausgabe „Graded carriers and physical readouts“). Ab v5.7.0 wird die Physik-Ausgabe nicht mehr mitgebaut; das englische Physik-Paper ist dann
-  allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener Record). Build, Tests und Anleitungen dafür vor v5.7.0 umstellen.
+  allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener Record). Umgestellt am 29.11.2026: Regel in `qam/tools/v5_document_set.py` (Physik-Ausgabe nur bis Version 5.6.0 laut
+  `qam/editions/v5_release.json`; Prüfbau-Override `--physics-edition include|omit`), Quellen der Physik-Ausgabe bleiben für v5.0.0–v5.6.0.
 - **Vorhersagen je Version** (Dauerauftrag des Autors vom 28.11.2026): Jede öffentliche Version (Companion, Physik-Paper, deutscher Preprint)
   enthält einen datierten Abschnitt mit dem Modellstand und seinen Vorhersagen (Datum, DOI; ältere Versionen bleiben sichtbar). Für jede Vorhersage
   offen kennzeichnen, was hergeleitet, was gesetzt (Postulat, Setzung), was gemessene Eingabe und was nachträglich gefunden ist. Korrekturen nur in

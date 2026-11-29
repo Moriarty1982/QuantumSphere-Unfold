@@ -16,7 +16,9 @@ Datei: `llm/Uebergabe.md`. Sie muss für jedes Modell lesbar sein, also keine mo
 ## 1a. Artikel nachziehen (Dauerauftrag vom 22.11.2026)
 Vor dem Schreiben der Übergabe prüfen, ob seit dem letzten Abgleich neue Befunde dazugekommen sind. Wenn ja, im selben Arbeitsblock
 nachziehen (Zweig und PR):
-- Physik-Paper: `qam/editions/v5_physics_article.tex` und `v5_expanded_*.tex`; danach `python -m unittest qam.store.test_editions`.
+- Physik-Paper: „One Object, Three Frames“ in `paper/physics-standalone/` (Bau nach `paper-release.md`). Die Physik-Ausgabe
+  `qam/editions/v5_physics_article.tex` mit `v5_expanded_*.tex` gehört nur zu den Companion-Paketen v5.0.0–v5.6.0 und wird ab v5.7.0
+  nicht mehr mitgebaut (Entscheidung des Autors vom 28.11.2026); sie nicht mehr nachziehen.
 - Wiki: `wiki/Gesamtbild.md` (Stand-Zeile, Werdegang) und `wiki/Forschungsstand.md`.
 - Deutscher Preprint: `paper/preprint-de/` (Zenodo 10.5281/zenodo.24405552); Bau nach `paper/preprint-de/README.md`, Seiten mit neuen
   Abschnitten ansehen.

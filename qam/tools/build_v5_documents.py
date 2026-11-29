@@ -1,4 +1,8 @@
-"""Build both pinned v5 document editions as one auditable draft package."""
+"""Build the pinned v5 document editions as one auditable draft package.
+
+Up to v5.6.0 the package pairs the full Companion with the physics edition; from v5.7.0 on it
+contains the full Companion only (qam.tools.v5_document_set, author decision of 28 November 2026).
+"""
 import argparse
 import hashlib
 import json
@@ -9,6 +13,7 @@ import subprocess
 import sys
 
 from qam.tools.configure_v5_editions import configure
+from qam.tools.v5_document_set import CHOICES, expected_documents
 
 
 def digest(path):
@@ -70,22 +75,27 @@ def compile_document(entry, output):
 
 
 def finalize_package(output, result):
-    """Never identify one successful document as a complete two-document build."""
+    """Complete only if every expected document (default: the historical pair) built and passed."""
     output = Path(output)
     documents = result.get('documents', {})
-    result['build_complete'] = (not result.get('error') and set(documents) == {'full', 'physics'} and
+    expected = set(result.get('expected_documents', ('full', 'physics')))
+    result['build_complete'] = (not result.get('error') and bool(expected) and set(documents) == expected and
         all(d.get('technical_check_passed') and (output / d.get('package_pdf', '')).is_file()
             for d in documents.values()))
     result['publication_ready'] = False
     result['status'] = 'candidate-built' if result['build_complete'] else 'candidate-build-failed'
     result['scope'] = 'Technical document build only; unresolved scientific guards and argument reviews remain open.'
     (output / 'build-manifest.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    lines = ['# Quantum Sphaera: paired document candidate', '',
+    paired = 'physics' in expected
+    lines = ['# Quantum Sphaera: ' + ('paired document' if paired else 'full Companion') + ' candidate', '',
              'This package is a release candidate, not a publication confirmation or proof certificate.', '',
              'Build status: ' + result['status'],
-             'Both PDFs technically complete: ' + str(result['build_complete']),
+             ('Both PDFs' if paired else 'Full Companion PDF') + ' technically complete: ' + str(result['build_complete']),
              'Publication ready: False', '',
-             'The full Companion preserves its complete source tree. The physics paper is a selected narrative edition.',
+             'The full Companion preserves its complete source tree. ' + (
+                 'The physics paper is a selected narrative edition.' if paired else
+                 'From v5.7.0 the physics edition is no longer part of this package; the English physics paper '
+                 'is the separate record "One Object, Three Frames".'),
              'See build-manifest.json and editions/*/assembly.json for exact snapshots, source hashes, findings and open review state.',
              'Overfull boxes are counted as layout findings; they still require editorial assessment.',
              'No DOI reservation, upload or publication is performed by this builder.', '']
@@ -95,12 +105,15 @@ def finalize_package(output, result):
     return result['build_complete']
 
 
-def build(output):
+def build(output, physics_edition='auto'):
     repo = Path(__file__).resolve().parents[2]
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     release = json.loads((repo / 'qam/editions/v5_release.json').read_text(encoding='utf-8'))
-    result = {'format': 'qsc-dual-document-build-v1', 'version': release['version'], 'release': release, 'documents': {}}
+    names = expected_documents(release['version'], physics_edition)
+    result = {'format': 'qsc-dual-document-build-v1', 'version': release['version'], 'release': release,
+              'expected_documents': list(names), 'physics_edition': 'physics' in names,
+              'physics_edition_choice': physics_edition, 'documents': {}}
     try:
         result['git_commit'] = git_metadata(repo, 'rev-parse', 'HEAD')
         result['tracked_changes'] = bool(git_metadata(repo, 'status', '--porcelain', '--untracked-files=no'))
@@ -108,24 +121,30 @@ def build(output):
         result['editions_builder_sha256'] = digest(repo / 'qam/tools/configure_v5_editions.py')
         research_importer = repo / 'qam/tools/register_v5_research_notes.py'
         result['research_importer_sha256'] = digest(research_importer)
-        index_tools = ('qam/tools/document_index.py', 'qam/tools/manuscript_inventory.py')
+        index_tools = ('qam/tools/document_index.py', 'qam/tools/manuscript_inventory.py',
+                       'qam/tools/v5_document_set.py')
         result['document_index_tools'] = {name: digest(repo / name) for name in index_tools}
         provenance = output / 'provenance'
         provenance.mkdir()
         for relative in ('qam/tools/build_v5_documents.py', 'qam/tools/configure_v5_editions.py',
                          'qam/tools/register_v5_research_notes.py',
-                         'qam/store/physics_paper.py', 'qam/store/requirements.txt', *index_tools):
+                         *(('qam/store/physics_paper.py',) if 'physics' in names else ()),
+                         'qam/store/requirements.txt', *index_tools):
             shutil.copyfile(repo / relative, provenance / Path(relative).name)
-        editions = configure(output / 'qam.sqlite3', output / 'editions')
+        editions = configure(output / 'qam.sqlite3', output / 'editions', 'include' if 'physics' in names else 'omit')
+        if tuple(editions['documents']) != names:
+            raise ValueError('Configured editions differ from the expected document set')
         result['snapshot_hash'] = editions['snapshot_hash']
         result['research_notes'] = editions['research_notes']
         result['document_index'] = editions['document_index']
-        manifests = {name: verify_export(output / 'editions' / name) for name in ('full', 'physics')}
-        full, physics = [manifests[n][0] for n in ('full', 'physics')]
-        if full['snapshot_hash'] != physics['snapshot_hash'] or full['source_files'] != physics['source_files']:
-            raise ValueError('The two editions do not share one source state')
+        manifests = {name: verify_export(output / 'editions' / name) for name in names}
+        full = manifests['full'][0]
+        for name in names:
+            other = manifests[name][0]
+            if full['snapshot_hash'] != other['snapshot_hash'] or full['source_files'] != other['source_files']:
+                raise ValueError('The editions do not share one source state')
         result['source_files'] = full['source_files']
-        for name in ('full', 'physics'):
+        for name in names:
             manifest, entry = manifests[name]
             print('Compiling ' + name + ' edition', flush=True)
             report, pdf = compile_document(entry, output / 'compile' / name)
@@ -155,7 +174,7 @@ def build(output):
             raise ValueError('Build implementation changed during compilation')
     except Exception as error:
         result['error'] = type(error).__name__ + ': ' + str(error)
-        # Even two existing PDFs cannot override a failed source or provenance check.
+        # Even existing PDFs cannot override a failed source or provenance check.
         for report in result['documents'].values():
             report['technical_check_passed'] = False
     complete = finalize_package(output, result)
@@ -166,5 +185,8 @@ def build(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True, help='New directory for the complete draft package')
+    parser.add_argument('--physics-edition', choices=CHOICES, default='auto',
+                        help='auto (default): physics edition only for releases up to v5.6.0; include/omit override '
+                             'it for inspection builds, which the Zenodo packager rejects if they break the rule')
     args = parser.parse_args()
-    sys.exit(build(args.out))
+    sys.exit(build(args.out, args.physics_edition))

@@ -1,4 +1,8 @@
-"""Package an authenticated English paired-document package without publishing it."""
+"""Package an authenticated English document package without publishing it.
+
+The document set follows the release version (qam.tools.v5_document_set): the full Companion
+and the physics edition up to v5.6.0, the full Companion alone from v5.7.0 on.
+"""
 import argparse
 import hashlib
 import json
@@ -6,6 +10,8 @@ from pathlib import Path, PurePosixPath
 import shutil
 import sqlite3
 import zipfile
+
+from qam.tools.v5_document_set import expected_documents
 
 
 def sha(path):
@@ -30,13 +36,18 @@ def package(bundle, output, expected_commit):
     manifest = json.loads((bundle / 'build-manifest.json').read_text(encoding='utf-8'))
     if manifest.get('git_commit') != expected_commit or manifest.get('tracked_changes'):
         raise ValueError('Bundle is not the requested clean source revision')
-    if not manifest.get('build_complete') or set(manifest.get('documents', {})) != {'full', 'physics'}:
-        raise ValueError('Incomplete paired build')
     release = manifest.get('release', {})
     expected = json.loads((Path(__file__).resolve().parents[2] / 'qam/editions/v5_release.json')
                           .read_text(encoding='utf-8'))
     if release.get('version') != expected['version'] or release.get('version_doi') != expected['version_doi']:
         raise ValueError('Unexpected release identity')
+    # The version rule decides; a build override (--physics-edition) never reaches a payload.
+    names = expected_documents(expected['version'])
+    if not manifest.get('build_complete') or set(manifest.get('documents', {})) != set(names):
+        raise ValueError('Incomplete build or unexpected document set for v' + expected['version']
+                         + ' (expected: ' + ', '.join(names) + ')')
+    if set(manifest.get('expected_documents', ('full', 'physics'))) != set(names):
+        raise ValueError('Build manifest declares a different document set')
     tag = 'v' + expected['version'].replace('.', '_')
     label = 'v' + expected['version']
     version_doi = expected['version_doi']
@@ -50,7 +61,7 @@ def package(bundle, output, expected_commit):
               if p.is_file() and p.relative_to(bundle).as_posix() != 'SHA256SUMS.txt'}
     if set(verified) != actual:
         raise ValueError('Bundle checksum manifest does not cover exactly its files')
-    for name in ('full', 'physics'):
+    for name in names:
         doc = manifest['documents'][name]
         if doc.get('package_pdf') != 'Quantum_Sphaera_Companion_' + tag + '_' + name + '.pdf':
             raise ValueError('Unexpected English document filename: ' + name)
@@ -80,8 +91,8 @@ def package(bundle, output, expected_commit):
     selected = {}
     for name in sorted(verified):
         # No German reader templates, narrative notes, logs or copied review reports.
-        if name in {'editions/physics/paper.tex', 'editions/physics/assembly.json',
-                    'editions/full/assembly.json', 'build-manifest.json'}:
+        if name in {'editions/full/assembly.json', 'build-manifest.json'} or (
+                'physics' in names and name in {'editions/physics/paper.tex', 'editions/physics/assembly.json'}):
             selected[name] = contained(bundle, name)
         elif name.startswith('editions/full/source/') and not name.endswith('.md'):
             selected[name] = contained(bundle, name)
@@ -95,14 +106,18 @@ def package(bundle, output, expected_commit):
     shutil.copyfile(database, output / 'qam.sqlite3')
     shutil.copyfile(bundle / 'build-manifest.json', output / 'build-manifest.json')
     archive = output / ('Quantum_Sphaera_' + tag + '_english_sources.zip')
+    physics_note = ("""Compile the physics edition from editions/physics/ with the same command
+using paper.tex. The exported entrypoints require an installed LaTeX system.
+""" if 'physics' in names else """The exported entrypoint requires an installed LaTeX system. From v5.7.0
+this package no longer contains the physics edition; the English physics
+paper is the separate record "One Object, Three Frames".
+""")
     archive_readme = """# English document sources
 
 This is a source-bound """ + label + """ package; publication status is recorded on Zenodo.
 Compile the full edition from editions/full/source/sources/research/
 with pdflatex -no-shell-escape v480-companion.tex until references settle.
-Compile the physics edition from editions/physics/ with the same command
-using paper.tex. The exported entrypoints require an installed LaTeX system.
-
+""" + physics_note + """
 Assembly records retain the original source hashes and open review state.
 German narrative review notes are deliberately omitted; their historical
 source identities may remain in the manifests. For their originals and
@@ -128,16 +143,21 @@ There is no German reader edition or translation template in this archive.
                 raise ValueError('Archived source mismatch: ' + name)
     report = {'format': 'qsc-english-payload-v1', 'source_commit': expected_commit,
               'snapshot_hash': manifest['snapshot_hash'], 'documents': manifest['documents'],
+              'physics_edition_included': 'physics' in names,
               'input_checksums_verified': len(verified), 'source_archive_entries': len(selected) + 1,
               'excluded_narrative_reports': sorted(n for n in verified if n.endswith('.md')),
               'german_reader_included': False, 'publication_ready': False,
               'doi_reserved': True, 'version_doi': version_doi, 'uploaded': False,
               'database_integrity': 'ok'}
     (output / 'package-manifest.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    paired = 'physics' in names
     (output / 'README.md').write_text(
-        '# Quantum Sphaera: English paired-document package\n\n'
-        'Two English PDFs, compilable exported sources and the machine-readable database.\n'
-        'No German reader edition or German narrative reports are supplied.\n'
+        '# Quantum Sphaera: English ' + ('paired-document' if paired else 'full Companion') + ' package\n\n'
+        + ('Two English PDFs' if paired else 'The English full Companion PDF')
+        + ', compilable exported sources and the machine-readable database.\n'
+        + ('' if paired else 'The physics edition is no longer part of this package; the English physics paper\n'
+           'is the separate record "One Object, Three Frames".\n')
+        + 'No German reader edition or German narrative reports are supplied.\n'
         'Reserved version DOI: ' + version_doi + '. Package creation does not publish it.\n'
         'The full Companion is the proposed preview. Source and snapshot identities, technical\n'
         'checks and remaining argument-review flags are in the two manifests.\n'

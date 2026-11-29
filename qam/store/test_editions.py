@@ -77,13 +77,15 @@ class EditionTests(unittest.TestCase):
             self.assertFalse((root / 'blocked').exists())
 
     def test_actual_two_editions_and_repeat_without_new_versions(self):
+        # Historical paired assembly (packages v5.0.0 to v5.6.0), forced so the check survives the version bump.
         with TemporaryDirectory() as folder:
             root = Path(folder)
             db = root / 'store.sqlite3'
-            first = configure(db, root / 'first')
+            first = configure(db, root / 'first', 'include')
             with store_session(db) as (session, models):
                 count = session.scalar(select(func.count()).select_from(models.qstore_editions))
-            second = configure(db, root / 'second')
+            second = configure(db, root / 'second', 'include')
+            self.assertEqual(first['documents'], ['full', 'physics'])
             self.assertEqual((first['physics'], first['full']), (second['physics'], second['full']))
             self.assertEqual(first['physics_sections'], 7)
             self.assertEqual(first['full_statements'], 2468)
@@ -122,3 +124,25 @@ class EditionTests(unittest.TestCase):
             audit = (root / 'first/physics/audit.md').read_text(encoding='utf-8')
             self.assertIn('thm:SM', audit)
             self.assertIn('candidate', audit)
+
+    def test_full_companion_only_from_v5_7_0(self):
+        # Author decision of 28 November 2026: from v5.7.0 the package carries the full Companion only.
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            db = root / 'store.sqlite3'
+            result = configure(db, root / 'only', 'omit')
+            self.assertFalse(result['physics_edition'])
+            self.assertEqual(result['documents'], ['full'])
+            self.assertIsNone(result['physics'])
+            self.assertEqual(result['physics_sections'], 0)
+            self.assertEqual(result['full_statements'], 2468)
+            self.assertFalse((root / 'only/physics').exists())
+            self.assertFalse((root / 'only/physics-outline.md').exists())
+            self.assertNotIn('physics', result['document_index'])
+            edition = read_edition(db, result['full'])
+            self.assertEqual(edition['entrypoint'], 'sources/research/v480-companion.tex')
+            self.assertFalse(any(name.startswith('qam/editions/v5_physics') or name.startswith('qam/editions/v5_expanded_')
+                                 for name in edition['source_files']))
+            with store_session(db) as (session, models):
+                ids = set(session.scalars(select(models.qstore_editions.edition_id)))
+            self.assertEqual(ids, {'qsc-v5-full'})

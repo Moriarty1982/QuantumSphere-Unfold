@@ -1,4 +1,8 @@
-"""Assemble the personal German translation, preserving all source math verbatim."""
+"""Assemble the personal German translation, preserving all source math verbatim.
+
+Input is the exported physics edition (editions/physics/paper.tex), which release builds contain
+only up to v5.6.0; from v5.7.0 use --physics-edition include for an inspection build.
+"""
 import argparse
 from collections import Counter
 import hashlib
