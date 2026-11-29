@@ -5,7 +5,7 @@ that verifies every chain from the kernel outward, and a **report** on which set
 
 ```sh
 python -m qam.boot.secure_boot            # start check; exit code 1 if anything is rejected
-python -m qam.boot.secure_boot --report   # rewrite boot_report_v2.md
+python -m qam.boot.secure_boot --report   # rewrite boot_report_v3.md
 python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel, still sealed
 python -m qam.boot.secure_boot --json     # full result
 ```
@@ -27,6 +27,11 @@ was changed.
   multiplication. `branch-sign-author`, `H176-fit` and `extra-term-Sd` are overtaken and carry
   `only_for: ["register v5.6.0"]`: any other statement that rests on them is rejected. The seven new entries are not yet
   used by a checked statement; a v5.7.0 register with θ₁₂ predictions must name them.
+- `kernel_v3.json` (29 Nov 2026, current): 52 set entries and `covers: [registers, recipes, store, figures]`. It adds
+  the settings of the figure catalogue of the graphics module (PR #438): `bands-rigid-circles`, `bands-weights-repulsion`,
+  the tension laws `bands-S1-max-length` to `bands-S4-coupling-free` (k420) and the reading `frames-doublet-F`
+  (frames as states of one field doublet of Convention F). The frame figures also rest on `r67.P` (β_sym inserted from
+  the counting postulate). Kernels v1 and v2 do not cover figures and boot as before.
 
 ## Kernel (content)
 
@@ -52,9 +57,12 @@ and `sqrt-m-nonneg` (kernel v2 limits it to that register).
 3. **Recipes**: every recipe in `qam.recipes` must have a probe in `probes_v1.json`. Each probe must end in `continue`,
    and every declared `set_premises` item must map to at least one kernel entry.
 4. **Store**: every `postulate-*` object that `register_frame_premises.py` registers must be a kernel entry.
+5. **Figures** (from kernel v3): every entry of `qam.tools.plot_figures.FIGURES` must have its source files (their
+   SHA-256 is recorded), and each of its `assumptions` must map to a kernel entry. A line that says it "is display only"
+   describes the drawing and is no premise. The boot reads the catalogue and does not render; recomputing a drawing is
+   the job of `qam.store.figures.check_figure`.
 
-Anything that does not lead back to the kernel is rejected. Figure entries (#438) join once they are on main and
-declare set premises.
+Anything that does not lead back to the kernel is rejected.
 
 ## Limits
 
