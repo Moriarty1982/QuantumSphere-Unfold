@@ -41,3 +41,32 @@ python -m qam.tools.readout_db mma qam/examples/zuse_machine/mma_context.json \
     qam/examples/zuse_machine/run_tape_mml.json --summary
 python -m qam.examples.zuse_machine.hdl.check --report build/hdl-comparison.md
 \end{lstlisting}
+
+\paragraph{Fascicle 1: recipes, registers, secure boot.}
+\begin{lstlisting}
+python -m qam.recipes.prediction_register verify
+python -m qam.recipes.prediction_register show Full-s12 --version v5.7.0
+python -m qam.boot.secure_boot --report
+python -m qam.tools.readout_db mma scripts/qsc_audit/examples/framework_context.json \
+    qam/recipes/examples/register_compare_mml.json --summary
+python -m pytest qam/recipes qam/boot qam/store/test_frame_premises.py
+\end{lstlisting}
+The guarded and rejected comparisons of Section~\ref{sec:f1-register} change the \texttt{date} of the measurement to
+\texttt{2026-10-01}, or the \texttt{entry\_hash} to any other value; the guarded tower request adds \texttt{"require\_wave\_root": true}
+to \texttt{qam/recipes/examples/hs\_tower\_mml.json}.
+
+\paragraph{Fascicle 2: circuits} (Icarus Verilog, Yosys and Qiskit~2.x needed).
+\begin{lstlisting}
+python -m qam.examples.zuse_machine.hdl.guard_stream_check --rows 65536
+python -m qam.examples.coprocessor.check --cases 2000 --seed 1
+python -m qam.examples.coprocessor.bridge_check --cases 300 --seed 7
+python -m qam.examples.coprocessor.synth_check
+\end{lstlisting}
+The commands for the further checks of Table~\ref{tab:coprocessor} are listed in the README of
+\texttt{qam/examples/coprocessor}.
+
+\paragraph{Fascicle 4: figures.}
+\begin{lstlisting}
+python -m qam.tools.plot_figures list
+python -m qam.tools.plot_figures check --db build/qam.sqlite3
+\end{lstlisting}

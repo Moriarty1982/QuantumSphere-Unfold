@@ -160,3 +160,11 @@ script must reject an entry whose statement was edited after export, which the L
 with the deleted input cannot be produced by the \TeX{}
 package at all. It ensures that the Lean checker does more than repeat what the package already prevents. The \TeX{} package has its
 own test suite of 34 small documents: 12 must compile, and 22 must fail with a package error, 12 of them with a specific message.
+
+\exsection
+\begin{exercises}
+\item \rate{10} Name the three checkers of a record and the rules each of them checks.
+\item \rate{P15} Run the \TeX{} test suite. How many files are expected to pass and how many to fail?
+\item \rate{25} The compiler has a warning mode. Why is a record typeset in warning mode not evidence that it is well formed, and how
+does the Lean checker close this gap?
+\end{exercises}

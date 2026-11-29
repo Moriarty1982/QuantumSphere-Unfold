@@ -8,7 +8,7 @@ ever been computed from this premise?} QAM answers them with a local SQLite data
 
 Indexing reads the exported records under a project's record directories into the database; the deliberately broken examples are excluded by name, and the record of this article lies outside the default directories. It recomputes and verifies every entry hash and record hash on the
 way, and checks the hash of the source file where it is available. A record that fails this verification is skipped as a whole, with a message. For every entry
-the database stores the edges to its premises, indexed in both directions. In the repository from which the examples are taken, indexing reports 81
+the database stores the edges to its premises, indexed in both directions. In the repository from which the examples are taken, indexing reported 184 (on 29 November 2026; 81 when this section was first written)
 hash-verified entries, among them the two entries of the example rule.
 
 Re-indexing rebuilds the entries and edges in one transaction but leaves stored receipts, the calculation cache and recorded replacements
@@ -43,3 +43,10 @@ declarations (the preparation and the boost) and one optional declaration (the m
 answers that the recipe is ready for validation and that its rule is indexed; the concrete values and the full premise chain are then
 checked by the executor at run time. The division of labour is deliberate: the database answers questions about structure, and only
 the executor computes.
+
+\exsection
+\begin{exercises}
+\item \rate{10} Which query answers ``what does this result rest on'', and which ``what depends on this premise''?
+\item \rate{20} Why are receipts kept when the record is re-indexed?
+\item \rate{P20} Ask the database whether the interval recipe is ready to run when only the preparation is given. What does it answer?
+\end{exercises}

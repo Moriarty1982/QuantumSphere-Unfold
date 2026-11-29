@@ -1,0 +1,171 @@
+\section{Fascicle 2: Circuits as independent executors}\label{sec:f2}
+
+\noindent\emph{Assumes from Part~I: the three outcomes (Section~\ref{sec:requests}) and the tape machine with its hardware comparison
+(Section~\ref{sec:tape}). Development of the coprocessor described here is paused; the fascicle records what exists and what it has
+been checked against, and plans nothing.}
+
+\medskip
+A calculation that has only one implementation can only be checked against a hand calculation. In the project in which QAM was developed
+every research calculation is done twice, a main calculation in Python and an independent cross-check in Wolfram Language. Circuits add
+a third kind of executor that shares neither language nor arithmetic with the other two: a hardware description, simulated cycle by cycle,
+whose results are compared with the reference bit for bit. Section~\ref{sec:tape} introduced the first such circuit, the tape core. This
+fascicle describes the circuits that followed, says what each comparison covers, and records one test that asked whether the tape
+circuit could act as a quantum computer.
+
+\subsection{Guards in hardware}\label{sec:f2-guards}
+
+Two small circuits move parts of the guard logic of the executor into hardware without changing its semantics.
+
+The \emph{guard stream} checks candidates of a finite search one per clock. Each candidate carries an identifier and two two-bit masks
+of admissible orientations; the circuit forms their intersection and passes the candidate on only if exactly one orientation remains,
+counting blocked and ambiguous candidates separately. The reference for every decision comes from the executor: the four possible input
+pairs of a single orientation are run as ordinary requests, and every expected decision is built from those receipts. On a synthetic
+stream of 65\,536 candidates in which all 16 mask pairs occur equally often, the circuit passed 24\,576, blocked 36\,864 and marked
+4\,096 as ambiguous, identically with a receiver that is always ready and one that is blocked three clocks out of five. The stream
+leaving the circuit has 62.5\,\% fewer records than the stream entering it. These are simulator figures; no board was measured.
+
+The \emph{context filter} selects stored receipts by context hash, frame and outcome. The database query is the default; on request the
+same selection runs on a circuit that receives only interned metadata and row numbers and returns the matching rows. It handles snapshots
+of up to 4096 receipts. On 130 receipts the median selection time was 2.6\,ms for the database and 39\,ms for the simulated circuit,
+which includes starting the simulator; the circuit path exists as a second implementation, not as an acceleration.
+
+\subsection{An exact two-qubit coprocessor}\label{sec:f2-coprocessor}
+
+The second line of circuits is a coprocessor that executes quantum gates. Its design rule is the same as that of the executor: no
+silent rounding, and every step ends in one of the three outcomes. The core holds the state of two qubits. Every amplitude is stored
+exactly as
+\[
+\frac{c_0+c_1\omega+c_2\omega^2+c_3\omega^3}{\sqrt2^{\,k}},\qquad c_j\in\mathbb Z,\quad \omega=e^{i\pi/4},
+\]
+with one exponent $k$ for the whole state. In this ring all Clifford$+T$ gates act without rounding~\cite{giles}. The core accepts the
+gates $X$, $Z$, $S$, $S^\dagger$, $T$, $T^\dagger$, $H$ and CNOT. It answers \cont\ when the gate was applied, \guard\ when a
+coefficient would overflow the word width (the old state is kept), and \reject\ for an unknown or disallowed opcode. The outcomes imitate
+those of the executor; the core produces no receipt and is not reached by any MML instruction.
+
+Around this core a small machine was built in stages, each checked against a Python reference with the same exact arithmetic:
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item a bank of 32 configuration registers, read once per run so that a run sees a fixed set; one part of the bank holds values that
+the research project has set rather than derived, and the exact core does not read that part at all;
+\item a canonical form that also cancels factors of $\sqrt2$, so that equal states have equal representations;
+\item a four-stage pipeline with alternating independent runs (70.5\,MHz with four runs against 41.0\,MHz for one gate per clock, on a
+mid-size FPGA after place and route, one seed);
+\item a band register of 128 cells that divides into up to 16 bands of power-of-two length, with a guard for any invalid division, and
+parallel lanes that serve one band each;
+\item a norm watchdog that stops a run whose norm leaves its exact value;
+\item a feedback unit that varies an input value until a target is met and marks every result obtained this way as \emph{adjusted}, the
+circuit counterpart of the distinction between derived and fitted values in Section~\ref{sec:model};
+\item a store block modelled on the ZFS file system~\cite{zfs} (checksums, deduplication, snapshots and clones, self-repair from a
+mirror), which deduplicates exactly only because of the canonical form; it is not connected to the core;
+\item a boot monitor that runs a program image only after checking its header and checksum, and otherwise rejects it without executing
+anything;
+\item a bridge that translates between OpenQASM~2 and~3~\cite{openqasm3}, Qiskit~\cite{qiskit} circuits, the core's command tape, a JSON
+state format and exact Wolfram Language expressions.
+\end{itemize}
+
+Table~\ref{tab:coprocessor} lists the comparisons. All are bit-exact against the reference except where floating point is involved by
+nature (Qiskit). For the canonical form, the watchdog, the feedback unit, the store block, the band register, the lanes, the boot
+monitor and the bridge, the comparison was also shown to fail on a deliberately broken variant, as for the tape core.
+
+\begin{table}[ht]\centering\small
+\caption{Checks of the coprocessor (runs of 25--27 November 2026, simulator unless stated).}\label{tab:coprocessor}
+\begin{tabular}{@{}p{0.3\textwidth}p{0.6\textwidth}@{}}
+\toprule
+Part & Check\\
+\midrule
+core & 2005 cases for three word widths bit-exact against the reference; all \cont\ cases equal to Qiskit within $3\cdot10^{-15}$; six
+cases exactly equal to Wolfram Language\\
+canonical form & 505 cases\\
+pipeline & 1200 cases each for 1, 4 and 8 alternating runs\\
+band register & 6000 random commands, including invalid divisions\\
+norm watchdog & 800 cases\\
+feedback unit & 403 runs; every adjusted result flagged\\
+store block & 3000 commands, 407 deduplications, 51 repairs\\
+boot monitor & 600 runs from 20 images; seven faulty images rejected\\
+bridge & 300 random circuits round-trip loss-free; simulated core equal to the Qiskit state vector within $7\cdot10^{-16}$; eight states
+exactly equal in Wolfram Language\\
+synthesis & every module synthesised with Yosys~\cite{yosys} in continuous integration\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The limits are as plain as the results. The core has two qubits and no measurement. Programs have no jumps. No clock was measured on
+real hardware; all frequencies come from place and route. A software reference for a second stage with measurement, conditional jumps
+and loops exists in floating point, but it has no circuit, no MML instruction and no receipt. The feedback unit was planned as a third route for one test,
+written down in advance, of whether a short loop of the project's frame operations attracts the counting constant of Fascicle~1; the
+software search refuted the hypothesis, and since no candidate had the form the unit can evaluate, the hardware route was not used.
+
+\subsection{Algebraic structure as a code}\label{sec:f2-codes}
+
+Some results of the research project have the shape of circuits or codes without being circuits. Two are worth recording here because
+they show the line between what QAM checks and what it only stores. The multiplication table of a basis of the octonions can be written
+as $e_ie_j=\pm e_{i\oplus j}$, with $\oplus$ the bitwise exclusive or of the indices, and a modulo-3 law on labels follows from it. This
+statement is computed by a recipe (\texttt{z3.product-rule}, Table~\ref{tab:recipes}) and its reading is a listed setting of the secure
+boot. A second result compares the zero divisors of a 16-dimensional algebra with erasure codes of disk arrays: the zero-divisor code
+splits into unprotected disks and mirror pairs, and no arrangement gives two independent parity groups. That result is stored as a
+research note with its own scripts and cross-checks, but no recipe computes it and no kernel entry names it. In a QAM record it is
+therefore an entry without receipt, and a reader can see that.
+
+\subsection{Outlook: a quantum computer in the carrier?}\label{sec:f2-outlook}
+
+\emph{This subsection is speculation about the carrier. What is established concerns the present circuit only and is mostly negative;
+QAM would record every positive claim made here as \st{open}.}
+
+If a mathematical structure can carry a classical tape (Section~\ref{sec:tape}), one may ask whether it could carry a quantum computer:
+a machine whose tape holds superpositions of configurations and whose steps act on them coherently. The question is natural for a
+carrier built from spinors, because the states of a qubit are the two-component spinors, up to normalisation and phase. It also has a long history: Feynman
+proposed simulating physics with quantum systems~\cite{feynman82}, and Deutsch defined a universal quantum computer as a quantum generalisation of Turing's machine~\cite{deutsch85}.
+
+What exists today is modest, and one test has made it more precise. The tape machine is classical and deterministic. Its Qiskit version
+builds each step as a circuit that keeps the input configuration $x$ and writes the successor $f(x)$ into a separate register,
+$|x,0\rangle\mapsto|x,f(x)\rangle$. A logically irreversible step must dissipate information~\cite{landauer61}, and any computation can be
+made reversible by keeping such a record of its input~\cite{bennett73}; this is the form the circuit has. A test in the
+repository~\cite{repo} (H137, with its expected outcome written down before the calculation; Qiskit with an exact Wolfram Language
+cross-check, for tapes of two and three cells) examined how this circuit acts on superpositions. The findings are:
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item The circuit is unitary and maps $\sum_c a_c|c\rangle$ to $\sum_c a_c|c,f(c)\rangle$, linearly and with the phases intact.
+\item The successor register alone is not coherent. Because the input stays behind as a copy, a superposition of inputs appears there as a
+mixture.
+\item For the example program, a unitary step on the tape alone does not exist: the step map is not injective (16 configurations are
+mapped to 12 for two cells, 48 to 36 for three).
+\item For a program with a reversible rule table, a step that computes, swaps and uncomputes does act coherently on the tape.
+\item The circuit only permutes basis states. It never turns a definite configuration into a superposition, and it can entangle the tape
+with the head but not one cell with another.
+\end{itemize}
+In the machine runs, finally, every step is read out and the result fed into the next one, so no superposition survives from step to
+step. The spinor tape hypothesis, as stated, concerns classical reading and writing along the carrier.
+
+At least five further conditions would be needed, each of which would be an open obligation in a QAM record:
+\begin{enumerate}[label=\arabic*.,nosep,leftmargin=2em]
+\item the carrier admits superpositions of distinct tape configurations as states, not only definite ones;
+\item each machine step acts on those states as a unitary map, including head movement and control, which requires a reversible rule
+table or a log that is uncomputed afterwards;
+\item at least one step mixes amplitudes instead of permuting basis states; the present circuit has none, and the test names this as
+the ingredient that is actually missing;
+\item no step implicitly reads out the state: branch predicates must be applied coherently, as controlled operations, not as
+measurements;
+\item the coherence survives long enough, or can be protected well enough, for a computation of useful length.
+\end{enumerate}
+Which part of the structure could supply the third has not been examined. The fourth conflicts directly with the present design, in
+which branch predicates are \emph{read} (Section~\ref{sec:tape}); a quantum version would need a different branching primitive. The
+fifth is a central difficulty of experimental quantum computing, and we see no reason why it should be easier in a mathematical carrier
+that is meant to describe physics.
+
+What QAM can contribute here is bookkeeping, not an answer. It would hold ``the carrier supports a quantum computer'' as an \st{open}
+entry with these five conditions, separate from the conditional classical claim and from the executable checks of the classical plan, and
+it would prevent any successful classical run from being cited as evidence for the quantum claim.
+
+\exsection
+\begin{exercises}
+\item \rate{10} Which of the three outcomes does the coprocessor give when a coefficient would overflow, and what happens to the state?
+\item \rate{15} The coprocessor's outcomes imitate those of the executor. Name two things a receipt contains that the coprocessor does
+not produce.
+\item \rate{M20}\label{ex:f2-ring} Show that the set of numbers $(c_0+c_1\omega+c_2\omega^2+c_3\omega^3)/\sqrt2^{\,k}$ is closed under the
+gates $H$ and $T$, and explain why a common exponent $k$ for the whole state is enough.
+\item \rate{20} Why does exact deduplication in the store block need the canonical form?
+\item \rate{25} The feedback unit marks its results as adjusted. Write the QAM entry that such a result should become, and state which
+rule of Section~\ref{sec:model} it must satisfy.
+\item \rate{20}\label{ex:f2-h137} According to the test reported in Section~\ref{sec:f2-outlook}, which ingredient is missing for the tape
+circuit to act as a quantum computer?
+\item \rate{40} Find a part of a mathematical carrier that could supply an amplitude-mixing step, or show that a carrier of the kind
+described cannot supply one.
+\end{exercises}
