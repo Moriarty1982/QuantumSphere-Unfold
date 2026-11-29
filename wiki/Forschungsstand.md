@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### θ₁₂-Störung: Wörterbuch aus der Produktregel der G₂-Kopien (29.11.2026, Erkundung H264/k481)
+**Erkundung, nicht blind** (Vorab 879fff5; Python und Wolfram stimmen).
+- Exakt: [u_a(p), u_b(q)] = 2·u_c(p × q) − 2(p·q) sin(θ_b − θ_a)·e₈, c die dritte Kopie. Der antisymmetrische Teil zweier Kopien (die Kantengröße) liegt in
+  der dritten Kopie, der symmetrische im Kern span{1, e₈}.
+- Mit „Kopie k = Generation k“ (gesetzt) folgt daraus das Wörterbuch „Kopie k ↔ Kante gegenüber Ort k“ aus H263, auch unter der Halbwinkel-Zuordnung (H247),
+  und die gleichförmigen relativen Vorzeichen (j_ab ↔ [u_a, u_b]), also Z01. Die Zuordnung ist damit algebraisch erklärt.
+- Das Vorzeichenbit ist die Multiplikationsrichtung (L ↔ R). Es festzulegen braucht eine Abbildung Flavor-i ↔ ±e₈, die es im Modell nicht gibt (für Fable).
+  OP4 bleibt offen.
+
 ### θ₁₂-Störung: Kopie↔Kante-Wörterbuch wählt die Zuordnung (29.11.2026, Test H263/k480)
 **Trägt teilweise** (Vorab 721773c; Python und Wolfram stimmen). Weg 2 nach der Bilanz H254–H262.
 - Das Wörterbuch „Kopie k ↔ Kante gegenüber Ort k“ fasst zwei Setzungen zusammen: N̂ setzt Kopie 1 auf Kante (0,2) (H173), die Knotenkopie Kopie 2 auf
