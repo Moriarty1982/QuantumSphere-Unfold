@@ -36,6 +36,13 @@ was changed.
   the setting `sign-bit-SAhat` (Â = +1, copy product along the kernel; H272, author decision; `post_hoc: true`), and `J-grading-OP2`
   names H274 (J = −G² − 5/4, the only involution built from G). The full-model rows of the register v5.7.0 now rest on `sign-bit-SAhat`.
   Kernel v4 stays sealed as history.
+  **Register v5.8.0 (r85, 30 Nov 2026)** brings no new setting: every row of v5.7.0 is carried over unchanged, and its
+  restated inputs (SÂ ⇔ position (N), numerical orthonormality, axis of Convention F as convention) map onto entries kernel v5
+  already has (`sign-bit-SAhat`, `copy-generation`, …). Kernel v5 stays sealed with `registers: [v5.6.0, v5.7.0]`; the boot
+  still checks the frozen hash and the QAM record of v5.8.0 through `prediction_register.verify()`, but does not trace its
+  rows to the kernel. Tracing them needs a new sealed kernel (v6) that differs from v5 only in `registers` (adding v5.8.0)
+  and in `only_for` of the overtaken entries `H176-fit` and `extra-term-Sd` (adding "register v5.8.0", since r85 takes the
+  H176 and H207 rows over unchanged); a dry run with these two changes boots with no rejection besides the seal.
 - `kernel_v4.json` (29 Nov 2026, sealed, superseded by v5): 63 set entries and the new field `registers: [v5.6.0, v5.7.0]`
   (kernels v1–v3 boot the register v5.6.0 only, as sealed). New from the θ₁₂ strand (rounds r77, r78) and the register
   r80: `share-two-thirds` (currents see c_k = (2/3) o_k, H261), `copy-edge-dictionary` (copy k ↔ edge opposite site k,

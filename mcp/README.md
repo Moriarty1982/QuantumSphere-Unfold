@@ -102,10 +102,10 @@ full server and on the read-only research server `qam_research_server.py`.
 
 | Tool | What it returns |
 |---|---|
-| `list_prediction_registers()` | the frozen registers (v5.6.0, v5.7.0) with DOI, recomputed and frozen hash, the check of their QAM records and the append-only corrections |
-| `list_prediction_register_entries(version, query, limit)` | entries of one register: id, quantity, prediction, fixing date, change label, entry hash |
+| `list_prediction_registers()` | the frozen registers (v5.6.0, v5.7.0, v5.8.0) with DOI, recomputed and frozen hash, the check of their QAM records and the append-only corrections |
+| `list_prediction_register_entries(version, query, limit)` | entries of one register (default: the latest, v5.8.0): id, quantity, prediction, fixing date, change label, entry hash |
 | `read_prediction_register_entry(version, entry)` | one entry with its dependency row (derived / set / measured / post hoc), entry hash, QAM claim hash and corrections; a withdrawn entry with its reason |
-| `compare_prediction_registers(previous, current)` | unchanged / changed / new / withdrawn per entry, changed dependency rows, the table of changes, and every mismatch with the labels the newer register gives itself |
+| `compare_prediction_registers(previous, current)` | (default v5.7.0 → v5.8.0: 27 unchanged, only the `full-model` dependency row restated) unchanged / changed / new / withdrawn per entry, changed dependency rows, the table of changes, and every mismatch with the labels the newer register gives itself |
 | `compare_register_measurement(version, entry, measurement_json, store)` | recipe `register.compare-measurement` for one measurement; the frozen entry hash is filled in. Dry run without receipt; `store=true` (full server only) runs it through MMA and saves the receipt |
 | `list_boot_kernels()` | the sealed kernels v1–v5 with seal check, size, covered parts, booted register versions, post-hoc and overtaken entries |
 | `read_boot_kernel_entries(kernel, query, limit)` | set premises and measured inputs of one kernel |
@@ -117,7 +117,9 @@ full server and on the read-only research server `qam_research_server.py`.
 Declared domains: the quarter turn goes M → T only (its inverse is not registered), the exchange J swaps M and T,
 time reversal keeps M or T. R and P have no typed map; the boost R → M is described in the profiles, not stored as a
 map. Older kernels reject newer statements by design: `run_secure_boot("kernel-v4")` rejects the four full-model
-rows of register v5.7.0, because the setting SÂ (r81) enters only in kernel v5.
+rows of register v5.7.0, because the setting SÂ (r81) enters only in kernel v5. Register v5.8.0 (r85) brings no new
+setting; kernel v5 stays sealed with the registers v5.6.0 and v5.7.0, so the boot checks v5.8.0 by hash and QAM record
+only (tracing its rows needs a kernel v6, see `qam/boot/README.md`).
 
 Register the read-only research server from the repository root (needs the store dependencies of
 `qam/store/requirements.txt`):
