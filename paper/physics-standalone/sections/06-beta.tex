@@ -11,7 +11,8 @@ the author adopted the counting rule as a \emph{postulate} (\rnd{r67}), in the s
 With it the number is computed from one rule with three named parts instead of being taken as the ratio of two literature values
 (Section~\ref{sec:beta-postulate}).  The measured W mass confines the offset to a corridor of $\pm0.06\%$, which also contains the
 rapidity $\tfrac12\ln3$ of half the speed of light; that reading rests on two settings and was found after the fact
-(Section~\ref{sec:beta-rapidity}).  The reason for the rule is still missing, and OP1 stays \Open.
+(Section~\ref{sec:beta-rapidity}). Solved back from today's data, the offset is pulled towards that rapidity only through a set reading, and a
+Higgs-sector origin of the number was tested and refuted (Section~\ref{sec:beta-data-higgs}).  The reason for the rule is still missing, and OP1 stays \Open.
 
 \subsection{The number and its algebra}
 \label{sec:beta-number}
@@ -97,6 +98,15 @@ $\tfrac12|\langle J_z\rangle|=\tfrac12|m|$.  The difference is $\tfrac12(j-|m|)(
 
 The weight two of the M rule thus counts the extremal doublet $|j,\pm j\rangle$ at every $j$; Meissner's counting of labels $\pm m$ matches this
 \cite{Meissner2004} (\rndold{r68}).  This is a reinterpretation of the U(1) counting, not part of its derivation \Reading.
+
+\paragraph{A Planck length per frame (H304, \rnd{r86}.7).} For a horizon of fixed area the two rules give state densities whose ratio is
+exactly $\gamma_L=\gamma_{\mathrm{BI}}/\gamma_{\mathrm{string}}$; a Planck area per frame therefore scales with $\gamma_L^{\pm1}$ and a Planck length with
+$\gamma_L^{\pm1/2}$ \Established{} (Python count, exponent $0.50009$; at finite area $0.474$ from $A/4\ell_P^2=50$ on, approaching $\tfrac12$ from
+below; Wolfram cross-check through the pole of the Laplace transform; limits known in advance, mostly not blind). The sign is a reading: as the
+smallest area gap (own $\gamma$ per frame) the dual-frame length is $\ell_T=\ell_M/\sqrt{\gamma_L}=1.18\times10^{-35}$\,m, as an entropy cell
+(common $\gamma$) it is $\sqrt{\gamma_L}$ times larger \Reading. Only M and T carry a count; the rest frame and the light point get no value. The
+exponent $-\tfrac32$ of the Companion's earlier photon-frame Planck length (\texttt{thm:planck-photon}) is not supported by the count, which
+settles the conflict with H82 ($\pm\tfrac12$) in favour of $\tfrac12$ (Appendix~\ref{sec:changes-140}). No register row contains $\ell_P$.
 
 \subsection{What depends on the rule}
 \label{sec:beta-dependence}
@@ -262,6 +272,46 @@ it, H280 needs the set rate $K=2$, and H284--H287 and \rnd{r83}.2 give five rest
 $\tfrac12\ln3$ (a reading, \rnd{r83}). The register stays with the counting postulate ($m_W=80.3615$\,GeV); the rapidity reading ($m_W=80.3572$\,GeV, $4.3$\,MeV lower) is recorded in
 \rnd{r81}.8 as an alternative, not registered, before the next world average. OP1 stays \Open.
 
+\subsection{The offset asked of the data, and the Higgs sector}
+\label{sec:beta-data-higgs}
+
+\paragraph{The offset solved back from the measurements (k527, \rnd{r86}.6; exploration).} With all other inputs as in the register, $\bsym$ was
+treated as the only free quantity and solved back from each measurement through the differentiable map of the register rows
+(Section~\ref{sec:open-map}) \Exploration. $m_W$ alone asks for $\beta=0.549429\pm0.000182$ (counting postulate $-0.13\sigma$, $\tfrac12\ln3$
+$-0.67\sigma$); $m_\tau$ through the reading H102 asks for $0.549257\pm0.000065$ (counting postulate $+2.27\sigma$, $\tfrac12\ln3$ $+0.75\sigma$);
+$\Omega_m$ and $\theta_{12}$ (H9) are $30$ to $100$ times weaker, and Planck and DESI disagree in $\Omega_m$ (a known tension). Jointly, without
+Planck, $\beta=0.549276\pm0.000062$ with $\chi^2=1.6$ for $4$ degrees of freedom: counting postulate $+2.1\sigma$, $\tfrac12\ln3$ $+0.5\sigma$; without
+H102, $\beta=0.549422\pm0.000182$ (counting postulate $-0.1\sigma$). The measurements do not contradict one another; the pull towards
+$\tfrac12\ln3$ comes only from the set reading H102. A more precise $m_W$ measurement separates the two values ($4.3$\,MeV apart). Nothing is
+readjusted: the back-solved values are recorded, not registered (\rnd{r86}.14), and the register stays with the counting postulate.
+
+\paragraph{The Higgs vacuum as a read-out of a field seen from M (H301, \rnd{r86}.1; refuted as a source of numbers).} Could $\bsym$ be the motion
+of M against a fundamental field whose read-out is the Higgs vacuum? A vacuum has no rest frame: for a medium $p=w\rho$ an observer at velocity
+$\beta$ reads the density $\gamma^2(1+w\beta^2)\rho$, unchanged at $w=-1$; $\gamma_L=\rho'/\rho$ would require $w=+1$ \Established. In a rotating
+condensate of one complex field with positive mass $m_0$ (model K, state $\propto e^{-i\omega t}$) the negative mass square is a read-out of the
+motion, $-\mu^2=m_0^2-\omega^2$; with sound speed $c_s=\tanh\eta$ one has exactly $m_{\rm gap}=2\omega\cosh\eta$, $\sqrt{2\lambda_0}\,v=2\omega\sinh\eta$
+and $m_0^2/\omega^2=2-\cosh2\eta$, and the scale-free case gives the Hopf value $c_s=1/\sqrt3$ \Established{} (Python and Wolfram, exact). But
+$c_s=\bsym$ only trades $\bsym$ for $m_0^2/\omega^2=2-\gamma_L=0.1353$, with $\lambda_0$ free, and as a field in spacetime model K would give a
+momentum-dependent reconstructed Higgs mass ($144.6$\,GeV at $100$\,GeV momentum), which is excluded; the picture fits at most an inner direction.
+Of twelve Higgs-mass values from three mechanisms and four set relations one hits, $\sqrt{\gamma_L}\,m_Z=124.52$\,GeV ($-0.54\%$); it was not
+blind and lies at chance level ($18\%$ of random offsets give a hit) \Refuted.
+
+\paragraph{The hit has no reason and depends on the scale (H302, \rnd{r86}.2; refuted).} The relation behind the hit,
+$\lambda^0=(g^{0\,2}+g'^{0\,2})/8$, is exactly the square of the gauge charge densities, but nothing in the stock produces it. With the measured
+couplings at one loop, $\lambda=\gamma_L(g_2^2+g_Y^2)/8$ holds exactly at $158.9$\,GeV, no scale of the model; at the scale $M_Z$ fixed in advance
+it gives $M_h=119.58$\,GeV, and across the electroweak scale the prediction runs by $10.8$\,GeV. For $13\%$ of random offsets some scale between
+$M_W$ and $v$ makes the relation exact (blind control) \Refuted. The value $124.52$\,GeV is recorded, not registered (\rnd{r86}.14), and not
+pursued.
+
+\paragraph{The Hopf gap as a rotation in the depth (H303, \rnd{r86}.3; partly holds, largely not blind).} The counting equation contains a term of
+the form of a mass term: the Casimir area is $a(j)^2=(j+\tfrac12)^2-\tfrac14$. A field whose phase rotates along the depth with gradient $q$ has
+static solutions with decay rate $\kappa^2=m_h^2-(2q)^2$ and $c^2=\kappa^2/m_h^2$; with $m_h=j+\tfrac12$ and $2q=\tfrac12$, $\kappa$ is the Casimir
+area, the Lorentz factor is $2j+1$, and the mode $j=0$ sits at the Landau threshold \Established. The roles are reversed, however: the Hopf value
+$\gamma_L=2$ is the case without rotation, and the negative mass square has to be set. No number follows: in the family
+$\sqrt{(j+\tfrac12)^2-\mu^2}$, $2-\gamma_L$ is not proportional to $\mu^2$ (coefficient $(7-8\ln2)/3=0.4849$ against $0.5412$, $+11.6\%$), and nine
+averages over the weights of the counting equation meet none of nine targets from $\bsym$ (blind). The $-\tfrac14$ is the square of the
+weight $\tfrac12$ of the spin lift in $G$ (H288), a second way of writing it rather than a reason for the Casimir area; why M counts with that area stays open, and OP1 with it.
+
 \subsection{One number, five translations}
 \label{sec:beta-translations}
 
@@ -289,6 +339,6 @@ None of the candidates in the Companion meets this profile (\rnd{r30}, Remark~30
 \paragraph{Status.}
 \Established: the algebra of Proposition~\ref{prop:beta-symmetric}, the counting roots, Proposition~\ref{prop:beta-saturation},
 the Holst no-go, the Bargmann invariant of the ordered octant readout, the corridor of H271, the wall and field-rule identities of H275, H276 and the
-identities of H284--H288.  \Conditional: $\bsym=0.5494$ as a frame offset, on the U(1) counting per frame, and the
-equivalence with a frame-dependent area quantum.  \Reading: saturation, irreducibility, crossings, dimension, the rapidity reading $\tfrac12\ln3$ (post hoc, on two settings; $u^2=0$ not founded, \rnd{r82}).  \Refuted: H104, H121c, H123b (separation at every $j$), H123d.
+identities of H284--H288, the exponent $\tfrac12$ of a Planck length per frame (H304) and the condensate identities of H301 and H303.  \Conditional: $\bsym=0.5494$ as a frame offset, on the U(1) counting per frame, and the
+equivalence with a frame-dependent area quantum.  \Reading: saturation, irreducibility, crossings, dimension, the rapidity reading $\tfrac12\ln3$ (post hoc, on two settings; $u^2=0$ not founded, \rnd{r82}).  \Refuted: H104, H121c, H123b (separation at every $j$), H123d, H301 and H302 (the Higgs read-out and the hit $\sqrt{\gamma_L}\,m_Z$). \Exploration: $\bsym$ solved back from the data (k527).
 \Open: OP1, i.e.\ why M counts all spins with weight two and T only $j=\tfrac12$, and why with the Casimir area; since \rnd{r67} this rule is a named postulate, which closes nothing.  The predictions H15, H46 and H96 inherit this status.

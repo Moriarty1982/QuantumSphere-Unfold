@@ -1,8 +1,8 @@
 % Section 9 (group D): open problems and testable statements.
-% Sources: Companion rounds v4.10.0-r05, r08, r18, r21, r28, r30, r31, r55, r56, r59, r60, r72--r85;
+% Sources: Companion rounds v4.10.0-r05, r08, r18, r21, r28, r30, r31, r55, r56, r59, r60, r72--r86;
 % wiki/Vorhersagen-und-Tests.md, wiki/Offene-Probleme.md, wiki/Gesamtbild.md.
 % The open single tests are folded into the dated table of Section 9.3 (changes by version: Appendix C, sections/C-changes.tex);
-% deciding data, refutation criteria and deadlines stay in the advance notes and in the Companion registers r75, r80 (with addendum r81.8) and r85.
+% deciding data, refutation criteria and deadlines stay in the advance notes and in the Companion registers r75, r80 (with addendum r81.8) and r85 (with addendum r86.14).
 \section{Open problems and testable statements}
 \label{sec:open}
 
@@ -19,7 +19,9 @@ the counting postulate of \rnd{r67} (all spins with weight two in M, only $j=\tf
 duality rotation and the non-unitary frame map $J_B$ do not produce a frame-dependent area quantum (\rnd{r30}, \rnd{r31}, \rnd{r52}). OP1 now
 reads ``derive the counting postulate''; a solution would supply the number but none of the identifications (\rnd{r55}, r55.1;
 Section~\ref{sec:beta}). The rapidity $\tfrac12\ln3$ in the $m_W$ window rests on two settings and is post hoc (H271--H288; Section~\ref{sec:beta-rapidity}). With the frames as
-field states OP1 reads: why does M move with $0.5494\,c$ against the rest system of the field (H296)?
+field states OP1 reads: why does M move with $0.5494\,c$ against the rest system of the field (H296)? A Higgs vacuum has no rest frame, and a
+rotating condensate trades $\bsym$ for another input (H301--H303, \rnd{r86}); solved back from the data, the offset leans towards
+$\tfrac12\ln3$ only through the set reading H102 (k527; Section~\ref{sec:beta-data-higgs}).
 
 \paragraph{OP2: the Dirac operator on the antisymmetric sector.} \Open\ Existence and self-adjointness of $D_-$ originally rested on an
 earlier manuscript of the author, which has not been a source of proof since v4.8.0-r04. The operator can be built natively (H270,
@@ -66,7 +68,7 @@ on a codimension-one family); the bridge question $C5_{\mathrm{br}}$ is open, wi
 assertion $C5=0$ is not made.
 
 \paragraph{C6/T2 and the guards.} The global closure of all readouts, C6/T2, is \emph{not claimed}; the Companion asserts only local,
-frame-typed closures (thesis T15). Every round up to \rnd{r85} records $R_{\mathrm{glob}}=(0,1,1,1,1)$, $\Gamma_{\mathrm{guard}}=(1,1,1,1,1)$
+frame-typed closures (thesis T15). Every round up to \rnd{r86} records $R_{\mathrm{glob}}=(0,1,1,1,1)$, $\Gamma_{\mathrm{guard}}=(1,1,1,1,1)$
 and the end bound $\beta_4=1/256$ unspent, and states that it implies no exact finite C5 zero closure, no exact all-readout terminality, no
 C6/T2, no global photon-clock theorem (wording of \rnd{r72}) and no global all-readout closure.
 
@@ -76,7 +78,7 @@ C6/T2, no global photon-clock theorem (wording of \rnd{r72}) and no global all-r
 Each prediction of the Companion is fixed in a pre-registration note (hypothesis, data, decision criterion) committed before the decisive
 data exist; a value counts as tested only with a measurement after the stated cutoff. The open tests are collected in
 Table~\ref{tab:open-predictions}, which gives value, source and inputs. Deciding data, refutation criteria and deadlines
-are those of the advance notes, collected in the registers \rnd{r75}, \rnd{r80} (with \rnd{r81}.8) and \rnd{r85}. The older single tests that stay open are H2 (ordering
+are those of the advance notes, collected in the registers \rnd{r75}, \rnd{r80} (with \rnd{r81}.8) and \rnd{r85} (with \rnd{r86}.14). The older single tests that stay open are H2 (ordering
 and $\sum m_\nu$, \rnd{r18}), H9 ($\sin^2\theta_{12}=0.3086$, JUNO), H15 ($m_W$, first world average after 21.10.2026), H42 and H46
 ($\theta_{23}$, \rnd{r08}), H96 ($\Omega_m$, DESI DR3 or Euclid), H100 (three values of $R$ for the next NuFIT version, \rnd{r12}), H102
 ($m_\tau$, \rnd{r28}), H112 (the same number in $\sin^2\theta_{12}\cos^2\theta_{13}$ and $\Omega_m$, deadline 2029) and H125
@@ -89,7 +91,48 @@ the older predictions form two independent groups (\rnd{r08}). H9 and H102 were 
 future measurements. H112 tests only that the same number stands at both places.
 
 \Open\ \textbf{No blind prediction of the Companion has so far been confirmed against measurement data.} The confirmed tests without the mark
-``not blind'' all check inner mathematics (\rnd{r05}, r05.2), and no later test, up to \rnd{r84}, has changed this.
+``not blind'' all check inner mathematics (\rnd{r05}, r05.2), and no later test, up to \rnd{r86}, has changed this.
+
+\subsection{What the predictions depend on}
+\label{sec:open-map}
+
+\paragraph{The dependency map (k525, \rnd{r86}.4; exploration).} All $25$ numerical rows of the register of v5.7.0 were recomputed as functions of
+$13$ continuous inputs, agreeing to the printed rounding, and their elasticities $\partial\ln y/\partial\ln p$ determined (Python, Wolfram cross-check)
+\Exploration. The rows fall into four blocks: $\bsym$ (H9, H96, H112, H15, H102, H42/H46), the neutrino masses (H227: $K$, $\varphi_\ell$,
+$\Delta m^2_{31}$), the mixing ($\varphi_\ell$, pole masses, settings of the perturbation) and Koide/$R$ ($K$, pole masses). The strongest
+input is $K=\tfrac23$: $\varphi_\ell$ responds with elasticity $20.8$ (it is a small difference, $\pi/12-\theta_e$), $m_1$ with $11.1$, the Koide
+$m_\tau$ with $6.6$ and $\theta_{13}$ through $\varphi_\ell$ with $23.7$; $1\sigma$ of $m_\tau$ corresponds to $\Delta K/K=7.6\times10^{-6}$. Noticed on
+the way (exact): at fixed $\varphi_\ell$ the mixing does not depend on the Brannen weight, so $K$ acts on the mixing only through $\varphi_\ell$.
+Measurement errors of the inputs hardly matter (at the ppm level), except $\Delta m^2_{31}$ ($0.41\%$ on all neutrino masses) and the mixing data;
+the predictions are fixed by the settings. Flipping the discrete settings moves rows far: S$\hat A$ reversed gives $\sin^2\theta_{12}=0.344$
+($+6.4\sigma$), $\tfrac12\ln3$ instead of the counting postulate $m_W$ by $-4.3$\,MeV; Z01 against Z11 is the only weak switch ($0.3041$ against
+$0.3050$).
+
+\paragraph{The map as a network (k526, \rnd{r86}.5; exploration).} Built as a differentiable network of fixed formula layers ($13$ inputs, $25$
+outputs), the map gives all sensitivities exactly by automatic differentiation (deviation from k525 $5\times10^{-7}$) \Exploration. Asked
+backwards, today's data ($m_W$, $\Omega_m$, $\theta_{12}$, $\theta_{13}$, $\theta_{23}$, $m_\tau$) pull no setting by more than $1\sigma$ ($\bsym$
+$-0.12\sigma$, $K$ $+0.43\sigma$, share $\tfrac23$ $-0.76\sigma$, position $-30^\circ$ $+0.16\sigma$); $\theta_{23}$ ($+1.4\sigma$) cannot be moved by any
+setting, it is fixed by the structure. Nothing is readjusted (rule \rnd{r80}.1). A freely trained network learns the map to $10^{-4}$ but its
+sensitivities are off by $7\%$ on average and it invents dependences the map does not have. Section~\ref{sec:beta-data-higgs} solves $\bsym$ back
+in the same way (k527).
+
+\paragraph{No hidden geometry (H305, \rnd{r86}.8; refuted).} Read as a Fisher metric, the map is not a three-dimensional geometry: one direction,
+$K$, carries almost everything (eigenvalues $199$, $8.3$, $5.9$, \dots; participation number $1.26$ against a median of $2.46$ for random maps with the
+same block pattern), and with the measurement errors there are two, $K$ and $\bsym$, followed by a gap of four decades. The surface of the two
+strongest directions is everywhere slightly negatively curved, but neither constantly nor more than random maps ($78\%$ of which are negatively
+curved too); neither the upper half plane nor $H^2\times\mathbb R$ fits \Refuted. The reason, found after the fact: $K$ and $\bsym$ act on separate
+rows, and a map of separate blocks is a product of lines and flat. Along $\beta$ the distance is $ds=2.84\,d\beta/\beta$, invariant under the
+dilation of the frame ladder (not blind); this says nothing against the Teichm\"uller language of the frames in the Companion.
+
+\paragraph{The register in one $\chi^2$ (H306--H308, \rnd{r86}.9--.11; explorations, not blind).} A check qubit compares a hypothesis with a
+measurement: a literal parity comparison sees only weights, a SWAP test reads the overlap $F$ (H306, Qiskit and Wolfram); encoding each measured
+quantity as a Gaussian packet of the width of its error, the SWAP test returns exactly $\chi^2=-4\ln F$ (H307). There is no computational
+advantage; the circuit gives the usual statistics. Applied to all measured rows of the register of v5.7.0 ($m_W$, $\Omega_m$ (DESI), $m_\tau$
+(Koide), $R$, $\sin^2\theta_{12}$, $\sin^2\theta_{13}$, $\sin^2\theta_{23}$, $\delta$ with H125) it gives $\chi^2=9.14$ for $8$ quantities without a
+fitted parameter, $p=0.33$; three quarters come from $R$ ($+1.8\sigma$), $\theta_{23}$ ($+1.4\sigma$) and $\delta$ ($+1.4\sigma$) (H308). All
+variants are compatible (H102 instead of Koide $14.1$, $p=0.08$; Planck instead of DESI $12.4$; $\delta=101.5^\circ$ $17.8$, $p=0.02$). Counting
+postulate against $\tfrac12\ln3$: $\Delta\chi^2=+0.43$ in the core set (undecided), clearly for $\tfrac12\ln3$ only with H102 ($\Delta\chi^2=-4.2$), as in
+k527. Most rows were fixed with known data, so the number summarises the present situation; the tests remain the criteria fixed per row.
 
 \subsection{Predictions of this version (as of 30 November 2026)}
 \label{sec:open-predictions}
@@ -99,7 +142,8 @@ This version of the article (1.4.0) states the model of Companion v5.8.0 (\cite{
 \cite{QS-preprint-de} records the same register. The full dated register, with deciding experiments, deadlines and refutation criteria, is
 round \rnd{r85} of the Companion, which is authoritative. It succeeds the register of v5.7.0 (\rnd{r80} with its addendum \rnd{r81}.8) and carries
 every row of it over unchanged: no row is added or withdrawn and no value moves; the binding wording of each row stays that of \rnd{r80}.3 and
-\rnd{r81}.8. Only the description of some inputs changes (Appendix~\ref{sec:changes-140}). The last column says what each value rests on:
+\rnd{r81}.8. Only the description of some inputs changes (Appendix~\ref{sec:changes-140}). The addendum \rnd{r86}.14 (30~November 2026) takes
+the tests and explorations of round \rnd{r86} into account and changes no row; the date of the register stays 30~November 2026. The last column says what each value rests on:
 \emph{derived} means computed from the stated inputs, \emph{set} a postulate or a setting, \emph{measured} a measured input or a fitted scale,
 \emph{post hoc} found after the data were known. Common to the lepton rows: the Brannen form \eqref{eq:B-brannen-sector} is set,
 $K=\tfrac23$ rests on the postulate of equal standing of the frames, $\varphi_\ell=0.0395773$ is measured (no spread of kernel or direction
@@ -131,7 +175,7 @@ $m_W$ & $80.3615\pm0.0018$\,GeV & H15 & $\gamma_L$ from the postulate; $\cot\the
 $m_\tau$ & $1776.969$\,MeV (Koide; not blind); alternative $1777.134$\,MeV & H227; H102 & $K=\tfrac23$ postulate, $m_e$, $m_\mu$ measured; the alternative post hoc\\
 \bottomrule
 \end{tabularx}
-\caption{Predictions of version 1.4.0, as of 30 November 2026 (Companion v5.8.0, register \rnd{r85}; rows and values those of \rnd{r80} with
+\caption{Predictions of version 1.4.0, as of 30 November 2026 (Companion v5.8.0, register \rnd{r85} with addendum \rnd{r86}.14; rows and values those of \rnd{r80} with
 \rnd{r81}.8; H112 and H105 as in the text). The rows are not independent: H15, H46 and H96 share the counting core; H9, H96 and H112 share
 $\bsym^2$; the readings of each angle exclude one another (the minimal and the copy-model value of $\theta_{12}$ are two points of one family,
 $a=0$ and $a=-31.13^\circ$); the copy-model values come from one computation (variant V1 of H261), are not blind and count only against data
@@ -145,7 +189,11 @@ it stays recorded and is not registered. For the same reason, and so that they a
 \rnd{r82}.2 are recorded: from P $\beta=0.548959$ ($m_W=80.3421$\,GeV) and from one side of the wall $\beta=0.537511$; with the measured
 $\varphi_\ell$ neither lies in the corridor of \rnd{r81}.5(a), so \rnd{r82}.2 is refuted. The one-sided bound $m_W\ge80.3572$\,GeV of
 \rnd{r82}.3 is no test. The measurable form of S$\hat A$, $|U_{e1}|^2=0.68078$ ($0.64902$ for $\hat A=-1$), is a remark, not a separate test
-(\rnd{r81}.8, \rnd{r85}.3). This version brings no new prediction.
+(\rnd{r81}.8, \rnd{r85}.3). Recorded in the addendum \rnd{r86}.14, and likewise not registered: the Higgs-mass hit
+$\sqrt{\gamma_L}\,m_Z=124.52$\,GeV of H301, which has no reason and depends on the scale (H302); the values of $\bsym$ solved back from the data
+(k527; jointly $0.549276\pm0.000062$ without Planck); the $\chi^2=9.14$ of the register for eight measured quantities (H308); the list hit
+$\gamma_L=1+\sqrt3/2$ ($m_W=80.3742$\,GeV) of H303, not founded; and the frame Planck lengths of H304, which are readings. None of them is
+a prediction or a test. The row H105 stays: its area step uses the common $\ell_P$, the premise of the area-gap reading of H304 (\rnd{r86}.14). This version brings no new prediction.
 
 \paragraph{Earlier registers.} Version 1.3.0 of 29~November 2026 (\href{https://doi.org/10.5281/zenodo.24648450}{10.5281/zenodo.24648450};
 Companion v5.7.0, register \rnd{r80} with \rnd{r81}.8) and version 1.2.0 of 28~November 2026
