@@ -410,6 +410,16 @@ r70.2 mit denselben Zahlen; in r28.1 tauschen J_B und T die Rollen. Preis: Die Z
 Verbindung von C5-Schritt und Frame-Schritt in r27 verlieren ihren Inhalt als Lesarten. OP1 (Wert von β_sym) bleibt offen und unberührt.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/achse_konvention_h297/Ergebnis_H297_Achse_Konvention.md)
 
+**Higgs-Vakuum als Ablesung eines Fundamentalfelds, H301 (30.11.2026, widerlegt als Quelle der Zahlen, teilweise nicht blind):** Idee des Autors:
+Das gemessene Higgs-Feld ist die Ablesung eines Fundamentalfelds aus M, und β_sym ist unser Bewegungszustand gegen dieses Feld. Ein Vakuum mit
+konstantem Erwartungswert hat kein Ruhesystem, ein Boost ändert daran nichts. Ein Feld mit Ruhesystem (rotierendes Kondensat) liest sich
+Higgs-artig: Das negative Massenquadrat ist eine Folge der Bewegung, und Higgs-Lücke und Erwartungswert sind die Energie- und Impulskomponente
+einer Grundfrequenz, 2ω(cosh η, sinh η). Skalenfrei folgt der Hopf-Wert 1/√3. Die Gleichsetzung c_s = β_sym tauscht β_sym aber nur gegen
+m₀²/ω² = 2 − γ_L, die Kopplung λ₀ bleibt frei, und weder cot θ_W = γ_L noch ein Anteil β² entsteht. Der eine Zahlentreffer
+(√γ_L · m_Z = 124,52 GeV) war nicht blind, braucht eine neue Setzung und liegt auf Zufallsniveau. In der Raumzeit ist das Modell durch die
+Higgs-Kinematik ausgeschlossen. OP1 bleibt offen, das Register beim Zählpostulat.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_ablesung_h301/Ergebnis_H301_Higgs_Ablesung.md)
+
 **Leck-Scherung im Turm, H289 (29.11.2026, Erkundung, trägt teilweise, teils blind):** Der Durchgang M = L_x L_y aus H287 bildet mit seiner
 Transponierten ein exaktes sl(2)-Tripel; 𝕊 zerfällt in zweimal Spin 1, viermal Spin ½ und den ruhenden Rest span{1, e₈}. Der Spin-½-Anteil
 und M² sind Scherungen erster Stufe und tragen die Wandalgebra (+, −) mit Spiegel- und Verdrehungs-Element, ohne dass eine Wand gespiegelt
