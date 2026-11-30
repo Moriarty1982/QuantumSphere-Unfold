@@ -149,7 +149,7 @@ mit mindestens einem Spiegel (blinde Klassifikation). Dieselbe Tiefe \(\tfrac12\
 Gesetzt bleiben in schärfster Form: An der Wand, durch die M erreicht wird, gilt \(u^2=0\), und die Spiegel-Lesart derselben Tiefe ist \(\tfrac12\);
 gleichwertig \(\tanh\beta_{\rm sym}=\tfrac12\). Keine Größe des Bestands ist unabhängig als \(\tfrac12\) an M definiert, und die Daten verlangen
 \(|q^2|\lesssim0{,}5\,\%\) für die Abweichung von \(u^2=0\), eine Feinabstimmung, solange kein Grund für \(u^2=0\) bekannt ist. Die Feldregel liefert das
-Zählpostulat nicht; das Register bleibt beim Zählpostulat, und \(\tfrac12\ln3\) ist nur Alternativlesart (Abschnitt~\ref{sec:predictions-0-6}). Die Interaktion beider Bilder, Wand und Feldregel, erklärt damit, warum eine Rapidität additiv ist, nicht
+Zählpostulat nicht; das Register bleibt beim Zählpostulat, und \(\tfrac12\ln3\) ist nur Alternativlesart (Abschnitt~\ref{sec:predictions-0-7}). Die Interaktion beider Bilder, Wand und Feldregel, erklärt damit, warum eine Rapidität additiv ist, nicht
 aber, dass gerade sie unsere gemessene Größe ist.
 Der Fall \(u^2=0\) hat eine einfache Bedeutung: Zerlegt man den Erzeuger an der Wand in Hinweg und Rückweg, \(u=A\,n_++B\,n_-\), so ist
 \(u^2=-AB\), und \(u^2=0\) heißt, dass es keinen Rückweg gibt (H277, k494). Ein Grund dafür fand sich im Bestand nicht (Urteil: widerlegt).
@@ -216,7 +216,7 @@ von etwa \(0{,}022\) in \(\beta^2\). Weitere Vorhersagen zum Mischungswinkel \(\
 der Neutrinodaten \cite{predictions}. Die Werte, die von \(\beta\) abhängen, sind mit dem exakten Wert aus dem Zählpostulat nachgerechnet
 (Erkundung k358, kein Test; Runde v4.10.0-r68 \cite{recalc}): Kein Urteil ändert sich; am schärfsten reagiert \(m_W\), dessen Abstand zu
 PDG~2026 von \(-0{,}44\sigma\) beim zuvor geführten, aus gerundeten Eingaben gewonnenen Wert auf \(-0{,}13\sigma\) geht, und \(m_\tau\) aus
-H102 bleibt bei \(+2{,}3\sigma\). Abschnitt~\ref{sec:predictions-0-6} hält alle Vorhersagen dieser Fassung mit Datum und Abhängigkeiten fest;
+H102 bleibt bei \(+2{,}3\sigma\). Abschnitt~\ref{sec:predictions-0-7} hält alle Vorhersagen dieser Fassung mit Datum und Abhängigkeiten fest;
 die Register früherer Fassungen stehen in Anhang~\ref{app:changes}.
 
 \subsection{Welche Rechnung eine Annahme mitführt}
@@ -352,7 +352,8 @@ die Definition der Kopie, die Ladungsachse, die Seite der Multiplikation, die Au
 
 Dieser Abschnitt gibt die Companion-Runden v4.10.0-r73 und v4.10.0-r74 wieder \cite{layersr69r75}, dazu aus Runde v4.10.0-r76 das
 Zweigvorzeichen (H245) \cite{branchsign}, aus Runde v4.10.0-r81 die Drift der Sektoren (H273, H279) \cite{layerr81} und aus Runde
-v4.10.0-r82 die komplexe Sprache der Sedenionen und die Frage, ob der Winkel eine Streuung ist (H290 bis H292, H294) \cite{layerr82}. Alle Tests darin
+v4.10.0-r82 die komplexe Sprache der Sedenionen und die Frage, ob der Winkel eine Streuung ist (H290 bis H292, H294) \cite{layerr82}, aus Runde
+v4.10.0-r84 zwei Befunde zur Bindung der Sektoren und zur Massenauslese (H299, H300) \cite{layerr84}. Alle Tests darin
 waren vor der Rechnung in Vorab-Notizen festgelegt, gerechnet in Python mit unabhängiger Gegenprobe in Wolfram Language; H279 ist mit Qiskit
 gerechnet. Maßgeblich sind die Runden und die Ergebnis-Notizen \cite{leptonphase,phiopen}. Die beiden Lepton-Sektoren heißen nach Runde r69
 Re-Sektor (bisher Sektor der neutralen Leptonen, \(c=0\)) und Im-Sektor (bisher Sektor der geladenen Leptonen, \(c=1\)). Diese Namen gelten
@@ -432,7 +433,9 @@ waren nicht blind). Die Driftgrenzen sind Schranken unter gesetzten Lesarten, ke
 Auch die selbstjustierende HC-Schleife bindet die Sektoren nicht und liefert \(\varphi\) nicht (H279, k496, mit Qiskit gerechnet; Urteil:
 widerlegt). Sie zieht den Winkel \(\pi/6\) an und vergisst \(\varphi\); eine Messung bricht den Sektortausch nur mit positiven Gewichten und hält den
 Winkel damit zwischen \(\pi/12\) und \(\pi/6\), während \(\varphi=0{,}0396\) ein negatives Gewicht verlangte, und die verbleibende Kohärenz verstärkt die
-Drift, statt sie zu bremsen.
+Drift, statt sie zu bremsen. Auch eine feste Kopplung der Sektoren im Verhältnis \(1:2\) trägt nicht: Liest man die Felder des Re-Sektors als
+die Ströme der Felder des Im-Sektors, so folgt \(x_\nu=2\varphi\), und \(R\) wird in beiden Drehsinnen um mindestens \(15\sigma\) verfehlt (H299, blind;
+widerlegt). Die gemessenen Versätze der beiden Sektoren sind gleich, nicht im Verhältnis \(1:2\).
 
 \paragraph{Bilanz der Leptonenmassen (H227).}
 Mit \(K=\tfrac23\), der Brannen-Form und dem Zweig aus H245 tragen drei Zahlen alle sechs Leptonenmassen: der Winkel \(\varphi\) und die beiden
@@ -441,7 +444,8 @@ Sektorskalen \(\mu_e\) und \(\mu_\nu\). Daraus folgen \(m_\tau=1776{,}969\)\,MeV
 \(m_1=0{,}379\)\,meV, \(m_2=8{,}81\)\,meV, \(m_3=50{,}11\)\,meV, \(\sum m_\nu=59{,}30\pm0{,}24\)\,meV, \(m_\beta=8{,}87\)\,meV und \(m_{\beta\beta}\) zwischen
 \(1{,}3\) und \(4{,}0\)\,meV bei freien Majorana-Phasen. Alle Werte liegen unter den heutigen Schranken. Eine gemessene Summe unter \(58\)\,meV oder
 eine festgestellte umgekehrte Ordnung widerlegt das Bild. Das Verhältnis der Skalen, \(\mu_\nu^2/\mu_e^2\approx3\cdot10^{-11}\), ist keine einfache
-Rahmenzahl (Erkundung, nicht blind). Ob \(\varphi\) mit \(\beta\) zusammenhängt, ist offen; die Suche nach einer gemeinsamen Feinstufe fand nichts
+Rahmenzahl (Erkundung, nicht blind). Die Massen lassen sich auch als Spektrum eines Operators lesen, der aus derselben Symmetrie der Ordnung drei
+gebaut ist, die die drei Generationsfelder erzeugt (H300, Abschnitt~\ref{sec:theta12}); das ändert keinen Wert. Ob \(\varphi\) mit \(\beta\) zusammenhängt, ist offen; die Suche nach einer gemeinsamen Feinstufe fand nichts
 über dem Zufall (H234).
 
 Hergeleitet sind die gleiche Verschiebung beider Minima unter der Drehung, die Zweigwahl durch \(\cos3\delta\), ihr Vorzeichen aus \(\sqrt m\ge0\)
@@ -456,8 +460,8 @@ H273, der gemeinsame Versatz beider Sektoren und die Skalen; gemessen ist \(\var
 \label{sec:theta12}
 
 Dieser Abschnitt gibt den \(\theta_{12}\)-Strang des Companion wieder, die Runden v4.10.0-r77 und v4.10.0-r78 (H246 bis H269; die Nummer H248
-ist nicht vergeben) \cite{layersr76r80}, aus Runde v4.10.0-r81 die Setzung des Vorzeichenbits (H272) \cite{layerr81} und aus Runde v4.10.0-r82 die Lage der Generationen
-(H293, H295) \cite{layerr82}. Runde v4.10.0-r76 hält
+ist nicht vergeben) \cite{layersr76r80}, aus Runde v4.10.0-r81 die Setzung des Vorzeichenbits (H272) \cite{layerr81}, aus Runde v4.10.0-r82 die Lage der Generationen
+(H293, H295) \cite{layerr82} und aus Runde v4.10.0-r84 die Suche nach einem Grund für diese Lage (H298 bis H300) \cite{layerr84}. Runde v4.10.0-r76 hält
 außerdem die drei Kopien in den Sedenionen und eine \(\mathbb Z_3\)-Regel fest; aus ihr übernimmt dieser Artikel nur das Zweigvorzeichen
 (H245, Abschnitt~\ref{sec:lepton-phase}). Alle Tests waren vor der Rechnung in Vorab-Notizen festgelegt und sind in Python mit unabhängiger
 Gegenprobe in Wolfram Language gerechnet; Erkundungen sind als nicht blind gekennzeichnet. Maßgeblich sind die Runden und die Ergebnis-Notizen
@@ -527,7 +531,7 @@ wohin die offene Wahl gewandert ist \cite{theta12strand}.
 
 \paragraph{Das Vorzeichenbit als Lage der Generationen (H293, H295).}
 Runde v4.10.0-r82 führt das Bit auf eine geometrische Aussage zurück \cite{layerr82}. Die drei Generationsfelder tragen die Brannen-Phase und je
-eine von drei orthonormalen Richtungen der imaginären Oktonionen, die Kanten-Ströme sind ihre Kommutatoren, und geprüft wird die Testgleichung aus
+eine von drei orthonormalen Richtungen der imaginären Oktonionen (dass sie orthonormal sind, folgt numerisch aus der Testgleichung, H298), die Kanten-Ströme sind ihre Kommutatoren, und geprüft wird die Testgleichung aus
 H269. Die Richtungen liegen entweder auf einer Geraden der Fano-Ebene (Lage G, die bisher stillschweigende Wahl) oder auf keiner (Lage N). Exakt ist
 das Quadrat des Rests \(\cos^26\delta\), lösbar genau bei \(\delta=\pi/12+n\pi/6\), darunter der Baum des Im-Sektors; dort gilt blind \(\sigma=+1\) in
 allen 1344 Fällen von N und \(\sigma=-1\) in allen 336 Fällen von G, und die Händigkeit fällt heraus (H293, trägt teilweise). Mit einem
@@ -537,29 +541,67 @@ Generationsfelder\grqq{} und \glqq das Wörterbuch ist \(\mathbb C\)-linear\grqq
 \emph{Die drei Generationen liegen auf keiner Geraden der Fano-Ebene} (Bemerkung r82.15). Diese Lage ist selbst gesetzt und, weil \(s=+1\) an den
 Daten abgelesen ist, an dieselben Daten angepasst; sie zählt nicht als bestandene Vorhersage. Gemeinsam ist beiden der Wert \(s=+1\), nicht die Formel
 für \(\hat A\), und die Testgleichung ist ein Kriterium aus H269, kein Teil der Feldgleichung. Zur Spannung mit H242 bietet H295 eine Lesart an: In
-Lage N ist die Gerade aus H242 die Gerade der Ströme. Ob ein späteres Register die Lage N statt S\(\hat A\) nennt, entscheidet der Autor.
+Lage N ist die Gerade aus H242 die Gerade der Ströme. Das Register dieser Fassung führt S\(\hat A\) und die Lage N als eine Setzung unter zwei
+Namen (Abschnitt~\ref{sec:predictions-0-7}).
+
+\paragraph{Kein Grund für die Lage; zwei Bilder, eine Bahn (H298 bis H300).}
+Runde v4.10.0-r84 sucht in drei Tests einen Grund für die Lage N \cite{layerr84}; alle drei tragen teilweise, keiner liefert ihn. Lässt man in der
+Testgleichung beliebige Einheitsvektoren zu, so verschwindet der Rest in 600 von 600 Suchläufen nur an orthonormalen Tripeln, in Lage N oder G und
+nirgends dazwischen; die bisher gesetzte Orthonormalität folgt damit numerisch, ohne Beweis (H298, blind). Exakt ist die Lage N gleichwertig damit,
+dass die gemeinsame Parität \(U_a\mapsto-U_a\) aller drei Generationsfelder ein Automorphismus der Sedenionen mit festem Kern ist, dass Produkte aus
+einer ungeraden Zahl von Feldern keinen Kernanteil haben und dass das Summenfeld \(F\) mal dem umlaufenden Strom \(J\) verschwindet, \(FJ=0\); die
+Abgeschlossenheit zu einer Oktonionen-Algebra wählt dagegen G (nicht blind, \(FJ\) nachträglich). Keine Forderung des Bestands wählt die Lage.
+
+Als Symmetrie des Modells trägt die Paritäts-Forderung nicht (H299). Die Ströme sind bilinear in den Feldern, und die vier geraden
+Vorzeichenmuster, die schon alle Umeichungen der Mischungsmatrix auf der Seite der Felder geben, sind in jeder orthonormalen Lage Automorphismen;
+die Lage N unterscheidet nur die ungeraden Muster. Die Auslesen sind unter den Paritäten nicht invariant: Die gemeinsame Parität erhält
+\(K=\tfrac23\), ersetzt aber das Spektrum durch sein Spiegelbild bei der Phase \(\pi/3-\delta\) (\(m_1/m_3=0{,}0375\), \(m_2/m_3=0{,}525\) gegen
+gemessen \(2{,}876\cdot10^{-4}\) und \(0{,}0595\)); im Re-Sektor wird \(R=0{,}05332\) statt \(0{,}03084\), und kein Paritätsbild des vollen
+Mischungsmodells liegt im Fenster der Daten. In Lage N legt die Algebra keines der drei Vorzeichen fest, die Massenauslese braucht alle drei.
+Verträglich ist die Forderung nur als Umbenennung, bei der die Bezugsrichtungen der Auslesen mitdrehen; dann sagt sie über die Massen nichts
+und ist kein Grund für die Lage.
+
+Die beiden Bilder der Generationen sind ein Objekt (H300). Sei \(\psi\) die Multiplikation der Richtungen \(\mathbb C^7\) mit \(e^{2\pi i/3}\) bei
+festem Kern und \(g\) ein Automorphismus der Oktonionen der Ordnung drei mit \(gn_k=n_{k+1}\). Dann ist \(\Theta=\psi\circ g\) ein Automorphismus der
+Ordnung drei, und die drei Generationsfelder sind die Bahn eines Feldes, \(U_k=\Theta^kU_0\), in beiden Lagen und symbolisch in \(\delta\) (exakt,
+nicht blind); das Bild aus H247, eine Richtung mit drei Kopien-Phasen, ist dieselbe Bahn mit \(g=1\). Mit der komplexen Struktur \(I\) der Richtungen
+hat \(C(d)=\mathbf 1+\tfrac1{\sqrt2}\bigl(e^{Id}g+(e^{Id}g)^{-1}\bigr)\) auf den drei Richtungen genau das Spektrum der zirkulanten Massenmatrix,
+\(1+\sqrt2\cos(d+2\pi k/3)\); am Registerpunkt ist \(C\) aus demselben \(\Theta\) gebaut, das die Felder erzeugt, mit den Verhältnissen
+\(0{,}016958\) und \(0{,}243844\) (gemessen \(0{,}016958\) und \(0{,}243847\)). Als Spektrum gelesen brauchen die Massen die beiden relativen Vorzeichen
+nicht mehr von außen; eines bleibt gesetzt, \(d\) oder \(d+\pi\), also Spektrum oder Spiegelbild. Was die zusätzlichen Zustände bedeuten, die
+\(C(d)\) auf allen 14 Richtungen hat, ist offen. Der umlaufende Strom erzeugt die Verschiebung der Generationen nicht (blind; widerlegt). Das
+vereinte Bild wählt keine Lage: In beiden Lagen ist die Bahn mit der Testgleichung verträglich, mit \(\sigma=+1\) in N und \(\sigma=-1\) in G, am
+Registerpunkt mit demselben Rest \(\sin6\varphi=0{,}2352\); die Lage steckt nun in der Wahl von \(g\). Nachträglich gelesen sind \glqq Kopie\grqq{}
+(H247) und \glqq Richtung\grqq{} (r82.13) die beiden Faktoren eines \(\mathbb Z_3\): \(\psi\) dreht die Phase, \(g\) die Richtung; die Massen sehen
+nur \(\psi\), die Ströme nur \(g\). Drei Tests in Folge tragen zur selben Setzung nur teilweise, und der Bestand nennt keinen weiteren Kandidaten;
+der Autor hat diesen Strang am 30.~November 2026 angehalten. Die Lage N bleibt gesetzt, und das Ziel \(s=+1\) ist eine Forderung der Daten (H268),
+weder gesetzt noch hergeleitet.
 
 Hergeleitet sind in diesen Runden die Reichweite der Ebene \(G_{\rm anti}\) (H246), die Eindeutigkeit der Zuordnung unter dem Wörterbuch, die
 Stärke in führender Ordnung und, exakt mit zwei Werkzeugen, die Spektrumsblindheit, die 16 Symmetrien und die Produktformel der Kopien (H272) sowie der Rest \(\cos^26\delta\) und die
-Vorzeichen je Lage (H293, H295).
+Vorzeichen je Lage (H293, H295), der Paritätssatz, die Bahn unter \(\Theta\) und das Spektrum von \(C(d)\) (H298 bis H300); numerisch folgt die
+Orthonormalität der Generationsrichtungen (H298).
 Gesetzt bleiben \(\hat N\) reell (H173), die Störebene \(G_{\rm anti}\), die Knotenkopie-Regel, das Wörterbuch Kopie\(\leftrightarrow\)Kante und mit
-ihm \glqq Kopie = Generation\grqq{}, die Anteils-Lesart \(\tfrac23\) und S\(\hat A\), unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N der Generationen;
+ihm \glqq Kopie = Generation\grqq{}, die Anteils-Lesart \(\tfrac23\) und S\(\hat A\), unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N der Generationen, für die kein Grund gefunden ist;
 nachträglich gefunden sind die Familie in \(G_{\rm anti}\), die
-Fensterlage \(-30^\circ\), der Faktor \(\tfrac23\) und \(\hat A=+1\). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
+Fensterlage \(-30^\circ\), der Faktor \(\tfrac23\), \(\hat A=+1\) und die Lesart der beiden Faktoren eines \(\mathbb Z_3\). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
 
-\subsection{Vorhersagen dieser Fassung (Stand 29.~November 2026)}
-\label{sec:predictions-0-6}
+\subsection{Vorhersagen dieser Fassung (Stand 30.~November 2026)}
+\label{sec:predictions-0-7}
 
 Der Autor hat am 28.~November 2026 eine Regel für die Fassungen festgelegt. Jede öffentliche Fassung hält den Modellstand mit seinen
 Vorhersagen fest, mit Datum und DOI; ältere Fassungen bleiben sichtbar. Korrekturen erscheinen nur in einer neuen Fassung und mit Begründung,
 nämlich Modellfortschritt oder Fehler, nie als Nachjustieren nach einer neuen Messung. Als Test zählt die Fassung, die vor der Messung
-festgeschrieben war. Für die Fassung 0.6.0 gilt der Stand vom 29.~November 2026. Maßgeblich ist das datierte Register des Companion in Runde
-v4.10.0-r80 \cite{layersr76r80} zusammen mit dem Nachtrag r81.8 \cite{layerr81}; Prüfgröße, Stichtag und Entscheidungskriterium jeder
-Vorhersage stehen in ihrer Vorab-Notiz \cite{predictions}. Im Repository gilt als Datum der Festschreibung der Commit der Vorab-Notiz; jede
-Notiz nennt die Daten, die damals schon bekannt waren und deshalb nicht zählen. Das Register der Fassung 0.5.0 (Runde v4.10.0-r75, Stand
-28.~November 2026) steht unverändert in Anhang~\ref{sec:predictions-0-5}; für Messungen, die vor der Veröffentlichung dieser Fassung erscheinen,
-bleibt es der Test. In keine Zeile dieser Fassung geht eine Messung ein, die nach dem 28.~November 2026 veröffentlicht wurde, und kein Wert der
-Fassung 0.5.0 ist zu einem Messwert hin verschoben.
+festgeschrieben war. Für die Fassung 0.7.0 gilt der Stand vom 30.~November 2026. Maßgeblich ist das datierte Register des Companion in Runde
+v4.10.0-r85 \cite{layerr85}. Es übernimmt alle Zeilen des Registers r80 mit dem Nachtrag r81.8 \cite{layersr76r80,layerr81} mit ihren Werten,
+Quellen, entscheidenden Daten und Widerlegungskriterien; keine Zeile kommt hinzu, keine entfällt, und kein Wert ändert sich. Geschärft ist nur die
+Beschreibung einzelner Eingaben nach den Runden v4.10.0-r82 bis v4.10.0-r84 (Anhang~\ref{app:changes-0-7}). Prüfgröße, Stichtag und
+Entscheidungskriterium jeder Vorhersage stehen in ihrer Vorab-Notiz \cite{predictions}. Im Repository gilt als Datum der Festschreibung der Commit
+der Vorab-Notiz; jede Notiz nennt die Daten, die damals schon bekannt waren und deshalb nicht zählen. Das Register der Fassung 0.6.0 (Runde
+v4.10.0-r80 mit dem Nachtrag r81.8, Stand 29.~November 2026) steht unverändert in Anhang~\ref{sec:predictions-0-6}, das der Fassung 0.5.0 (Runde
+v4.10.0-r75, Stand 28.~November 2026) in Anhang~\ref{sec:predictions-0-5}. Für Messungen, die vor der Veröffentlichung dieser Fassung erscheinen,
+bleibt das Register der Fassung 0.6.0 der Test, für Messungen vor dem 29.~November 2026 das der Fassung 0.5.0. In keine Zeile dieser Fassung geht
+eine Messung ein, die nach dem 29.~November 2026 veröffentlicht wurde, und kein Wert ist zu einem Messwert hin verschoben.
 
 Die Tabellen trennen vier Arten der Abhängigkeit. \emph{Hergeleitet} heißt aus den genannten Eingaben gerechnet. \emph{Gesetzt} heißt
 benannt und nicht hergeleitet, als Postulat oder als Setzung. \emph{Gemessene Eingabe} heißt an Daten abgelesen oder angepasst.
@@ -575,14 +617,17 @@ Tabelle nennt die Eingaben des Modellstands.
 \raggedright Zählregel und \(\beta_{\rm sym}\) & \raggedright \(\beta_{\rm sym}=0{,}5494056410\) & \raggedright r67, r68 & \raggedright gesetzt: Postulat vom 26.~November 2026; \(\beta_{\rm sym}\) daraus berechnet, nicht hergeleitet\tabularnewline
 \raggedright \(K=\tfrac23\) & \raggedright Koide-Wert beider Lepton-Sektoren & \raggedright r63 & \raggedright gesetzt: Postulat der Frame-Gleichberechtigung, mit gesetzter Skala\tabularnewline
 \raggedright Brannen-Form, Sektorzuordnung & \raggedright \(\sqrt{m_k}=\mu_s(1+\sqrt2\cos(\delta_s+2\pi k/3))\), H99 & \raggedright H99, r73 & \raggedright gesetzt, ebenso das Polmassen-Schema (H214); das Gewicht \(\sqrt2\) als Normierung gelesen (H247), weiter gesetzt\tabularnewline
-\raggedright Leptonwinkel \(\varphi\) & \raggedright \(0{,}0395773\) & \raggedright r73, r76 & \raggedright gemessene Eingabe (aus den Polmassen der geladenen Leptonen); von keinem Weg hergeleitet (H224--H236); das Vorzeichen \(\varphi>0\) folgt (H245)\tabularnewline
+\raggedright Leptonwinkel \(\varphi\) & \raggedright \(0{,}0395773\) & \raggedright r73, r76, r82 & \raggedright gemessene Eingabe (aus den Polmassen der geladenen Leptonen); von keinem Weg hergeleitet (H224--H236); keine Streuung des Kern- oder Richtungswinkels, von keiner geschlossenen Phasensumme festgelegt (H290--H292, H294); das Vorzeichen \(\varphi>0\) folgt (H245)\tabularnewline
 \raggedright \(\hat N\) reell & \raggedright neutrale Form im Re-Sektor & \raggedright H173 & \raggedright gesetzt; trägt das Zweigvorzeichen\tabularnewline
 \raggedright Zweigvorzeichen & \raggedright größeres \(\cos3\delta\) & \raggedright r76, H245 & \raggedright hergeleitet: Folge von \(\sqrt m\ge0\) und \(\hat N\) reell\tabularnewline
 \raggedright Skalen \(\mu_e\), \(\mu_\nu\) & \raggedright aus \(m_e\) und \(\Delta m^2_{31}\) & \raggedright H227 & \raggedright gemessene Eingaben (angepasst); ihr Verhältnis ist keine Rahmenzahl\tabularnewline
 \raggedright Störebene der \(\theta_{12}\)-Korrektur & \raggedright nur \(G_{\rm anti}\) (rein \(\mathbb Z_3\)-geladen, antisymmetrisch) & \raggedright H246 & \raggedright gesetzt\tabularnewline
 \raggedright Wörterbuch und Zuordnung & \raggedright Kopie \(k\leftrightarrow\) Kante gegenüber Ort \(k\); \glqq Kopie = Generation\grqq{} & \raggedright H263--H265 & \raggedright gesetzt; die relativen Vorzeichen folgen aus der Produktregel (H264); wählt Z01, \(a=-30^\circ-x/2\); Fensterlage nachträglich\tabularnewline
 \raggedright Kopien-Anteil & \raggedright Massen sehen den Überlapp \(o_k\), Ströme den Anteil \(\tfrac23o_k\) & \raggedright H261 & \raggedright gesetzt; der Faktor war seit H254 als passend bekannt (nachträglich); die Asymmetrie ist nicht hergeleitet\tabularnewline
-\raggedright Vorzeichenbit & \raggedright Setzung S\(\hat A\): \(\hat A=+1\), Kopien-Produkt gleichgerichtet mit dem Kern & \raggedright H268, H269, H272; r81 & \raggedright gesetzt; nachträglich von den heutigen Daten gewählt (die andere Orientierung verfehlt \(\theta_{13}\) um etwa \(22\sigma\)); Entscheidung des Autors vom 29.~November 2026\tabularnewline
+\raggedright Vorzeichenbit & \raggedright Setzung S\(\hat A\): \(\hat A=+1\), Kopien-Produkt gleichgerichtet mit dem Kern; gleichwertig: Lage N der Generationen & \raggedright H268, H269, H272; r81, r82, r84 & \raggedright gesetzt; nachträglich von den heutigen Daten gewählt (die andere Orientierung verfehlt \(\theta_{13}\) um etwa \(22\sigma\)); Entscheidung des Autors vom 29.~November 2026; unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N, für die drei Tests keinen Grund finden (H298--H300); Strang vom Autor angehalten\tabularnewline
+\raggedright Generationsrichtungen & \raggedright drei orthonormale Richtungen der imaginären Oktonionen & \raggedright r82, r84 & \raggedright Folge (numerisch): aus der Testgleichung in 600 von 600 Suchläufen (H298); kein Beweis\tabularnewline
+\raggedright Generationen als Bahn & \raggedright \(U_k=\Theta^kU_0\), \(\Theta=\psi\circ g\) & \raggedright r84 & \raggedright gleichwertige Lesart, keine neue Annahme (H300); Massenauslese als Spektrum von \(C(d)\) lesbar, ein Vorzeichen bleibt gesetzt\tabularnewline
+\raggedright Achse der Konvention F & \raggedright Achse \(b_S\), Port der Frames \(\tfrac12(I_2+\sigma_z)\) (V1) & \raggedright r83 & \raggedright Konvention des Autors (H297); r70 ließ die Achse offen; legt keine Zahl fest\tabularnewline
 \raggedright Vorzeichen von \(\sin\delta_{\rm CP}\) & \raggedright im vollen Mischungsmodell & \raggedright H265, H268 & \raggedright vom Modell nicht festgelegt; einzige Vorzeichenaussage bleibt H125 unter der Setzung S1\tabularnewline
 \hline
 \end{tabular}
@@ -607,7 +652,7 @@ Klammern beziehen sich auf die heutigen Daten und zählen nicht als Test.
 \raggedright \(\sin^2\theta_{12}\), H9 & \raggedright \(0{,}30862\) & \raggedright gesetzt; nachträglich & \raggedright \(\beta_{\rm sym}^2\) (Postulat) mit gesetzter Gleichsetzung\tabularnewline
 \raggedright \(\sin^2\theta_{12}\), H176 & \raggedright \(0{,}3019\) & \raggedright gemessene Eingabe & \raggedright angepasster Kandidat der Ein-Feld-Form, dann festgeschrieben\tabularnewline
 \raggedright \(\sin^2\theta_{12}\), minimal (\(K_2\) allein) & \raggedright \(0{,}3195\) (\(0{,}3198\) mit Stärke \(\tan\varphi\)) & \raggedright hergeleitet; nicht blind & \raggedright H206, H207, H246; feste Spalte hergeleitet, Richtung \(K_2\) die einzige massenerhaltende; widerlegt bei mehr als \(3\sigma\)\tabularnewline
-\raggedright \(\sin^2\theta_{12}\), volles Modell & \raggedright \(0{,}30405\) (\(+0{,}07\sigma\)) & \raggedright hergeleitet unter Setzungen; nachträglich & \raggedright H261, H263; gesetzt: Störebene, Wörterbuch, Kopien-Anteil, S\(\hat A\); widerlegt bei mehr als \(3\sigma\)\tabularnewline
+\raggedright \(\sin^2\theta_{12}\), volles Modell & \raggedright \(0{,}30405\) (\(+0{,}07\sigma\)) & \raggedright hergeleitet unter Setzungen; nachträglich & \raggedright H261, H263; gesetzt: Störebene, Wörterbuch, Kopien-Anteil, S\(\hat A\) (\(\Leftrightarrow\) Lage N); widerlegt bei mehr als \(3\sigma\)\tabularnewline
 \raggedright \(\sin^2\theta_{23}\) & \raggedright \(\le0{,}54\) (H42); \([0{,}49;\,0{,}50]\) (H46); \(0{,}4954\) (H176); \(0{,}49445\) (H207) & \raggedright je Lesart & \raggedright H176 angepasst; H207 ohne freien Parameter aus \(\varphi\), teils nicht blind; H46 in der Lesart \(\varepsilon=\eta\)\tabularnewline
 \raggedright \(\sin^2\theta_{23}\), volles Modell & \raggedright \(0{,}49449\) (\(+1{,}44\sigma\)) & \raggedright hergeleitet unter Setzungen; nachträglich & \raggedright H261, H263; von H207 um \(4\cdot10^{-5}\) verschieden, also durch \(\theta_{23}\) nicht trennbar\tabularnewline
 \raggedright \(\sin^2\theta_{13}\) & \raggedright \(0{,}0223\) (H176); \(0{,}02164\) (H207) & \raggedright je Lesart & \raggedright H176 angepasst; H207 ohne freien Parameter aus \(\varphi\), Richtung hergeleitet\tabularnewline
@@ -635,8 +680,9 @@ Klammern beziehen sich auf die heutigen Daten und zählen nicht als Test.
 
 Die Zeilen des vollen Modells sind nicht blind: Die Lage Z01 und der Faktor \(\tfrac23\) waren seit H254 als passend bekannt, die Variante V1 war
 nicht blind (die blinden Varianten V2 bis V4 liegen alle im Fenster), und die Setzung S\(\hat A\) haben die heutigen Daten gewählt; diese Zeilen
-führen S\(\hat A\) unter \glqq gesetzt\grqq{} und \glqq nachträglich\grqq{}. Sie zählen nur gegen Daten, die nach der Veröffentlichung dieser
-Fassung erscheinen. Ihre Kriterien legt das Register r80 am 29.~November 2026 fest. Minimallesart und volles Modell sind zwei Punkte derselben
+führen S\(\hat A\) unter \glqq gesetzt\grqq{} und \glqq nachträglich\grqq{}. Sie zählen nur gegen Daten, die nach der Veröffentlichung der
+Fassung 0.6.0 (Companion v5.7.0) erscheinen; weil ihre Werte unverändert sind, prüft eine Messung zwischen den beiden Fassungen sie unter dem
+Register der Fassung 0.6.0. Ihre Kriterien legt das Register r80 am 29.~November 2026 fest, und r85 übernimmt sie unverändert. Minimallesart und volles Modell sind zwei Punkte derselben
 Familie aus H246 (Winkel \(a=0\) und \(a=-31{,}13^\circ\)): Eine Messung nahe \(0{,}304\) widerlegt die Minimallesart, eine nahe \(0{,}319\) das
 volle Modell. Die Lesarten H9, H176, minimal und volles Modell schließen sich aus. Bei \(\delta_{\rm CP}\) liegt H176 bei \(\cos\delta>0\), das volle
 Modell bei \(\cos\delta<0\), beide mit \(|\sin\delta|\approx0{,}98\); \(282^\circ\) und \(258{,}5^\circ\) sind jeweils Kombinationen zweier Zeilen mit
@@ -645,10 +691,14 @@ H125, keine eigenen Modellausgaben.
 Die Zeile \(m_W\) steht beim Zählpostulat. Die Rapiditäts-Lesart \(\beta=\tfrac12\ln3\) aus Abschnitt~\ref{sec:one-number} gibt
 \(m_W=80{,}3572\)\,GeV; sie ist nur als Alternativlesart festgehalten, \emph{nicht registriert}: H271, H275 und H276 tragen nur teilweise, und
 \(\tfrac12\ln3\) war nachträglich gefunden. Der Wert steht hier, damit er vor dem nächsten Weltmittel fest ist; beide Lesarten liegen
-\(4{,}3\)\,MeV auseinander. Die nach dieser Fassung festgehaltenen Runden v4.10.0-r82 und v4.10.0-r83 ändern keine Zeile und
-keinen Wert des Registers \cite{layerr82,layerr83}: Sie begründen keine der beiden Setzungen, auf denen \(\tfrac12\ln3\) ruht, \(u^2=0\) und die
-Rapidität von \(G\) an der Wand zu M (Abschnitt~\ref{sec:one-number}); die Setzung S\(\hat A\) ist unter den Voraussetzungen von r82.15
-gleichwertig mit der gesetzten Lage N der Generationen (Abschnitt~\ref{sec:theta12}); die Konvention der Frames legt keine Zahl fest.
+\(4{,}3\)\,MeV auseinander. Die Runden v4.10.0-r82 bis v4.10.0-r84 ändern keine Zeile und keinen Wert des Registers
+\cite{layerr82,layerr83,layerr84}: Sie begründen keine der beiden Setzungen, auf denen \(\tfrac12\ln3\) ruht, \(u^2=0\) (fünf Umbenennungen, kein
+Grund) und die Rapidität von \(G\) an der Wand zu M, deren Eingabe \(\tfrac12\) jetzt als Gewicht des Spin-Lifts in \(G\) erkannt ist
+(Abschnitt~\ref{sec:one-number}). Aus demselben Grund hält das Register r85 die beiden Ablesungen aus r82.2 fest, ebenfalls nicht registriert: vom
+Lichtpunkt aus \(\beta=0{,}548959\) (\(m_W=80{,}3421\)\,GeV), von einer Seite der Wand \(\beta=0{,}537511\); mit dem gemessenen \(\varphi\) liegt keine
+im Korridor der W-Masse (H282, widerlegt). Die einseitige Schranke \(m_W\ge80{,}3572\)\,GeV aus r82.3 gilt unter den Setzungen dieses Strangs und
+ist kein Test. Die Setzung S\(\hat A\) und die Lage N der Generationen sind eine Setzung unter zwei Namen, nicht hergeleitet
+(Abschnitt~\ref{sec:theta12}); die Konvention der Frames legt keine Zahl fest. Diese Fassung bringt keine neue Vorhersage.
 
 Heute entscheidet keine Messung einen dieser Tests. Zum Vergleich, ohne Testwert: JUNO 2026 misst \(\sin^2\theta_{12}=0{,}3036\pm0{,}0064\)
 \cite{juno2026}; die Kombination von DESI DR2 mit dem kosmischen Mikrowellenhintergrund begrenzt \(\sum m_\nu\) auf weniger als
@@ -658,7 +708,7 @@ Neutrinogrößen hängen an \(\varphi\) und den Setzungen der Leptonphase, nicht
 Neutrinos und die Bedingungen, aus denen der Zweig folgt, bei \(\Omega_m\) und \(m_W\) zuerst die Zählregel. Die Zeilen sind auch keine
 unabhängigen Tests: \(m_W\), H46 und \(\Omega_m\) ruhen auf demselben Zählkern, H9, \(\Omega_m\) und H112 teilen \(\beta_{\rm sym}^2\), und die
 Neutrinozeilen von H227 fallen zusammen mit dem Ordnungskriterium von H176, falls die umgekehrte Ordnung festgestellt wird. Keine Vorhersage
-dieser Fassung schließt ein offenes Problem; OP4 bleibt offen.
+dieser Fassung schließt ein offenes Problem; OP1, OP2 und OP4, darunter die Lage der Generationen, bleiben offen.
 
 \subsection{Was nach dieser Fassung offen bleibt}
 \label{sec:open-points}
@@ -676,7 +726,7 @@ geschlossen, und kein Guard ist aufgehoben \cite{companion,layers}.
 OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M und T die Horizontzustände nach verschiedenen Regeln? & Abschnitt~\ref{sec:one-number}\\
 OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; Erkundungen H270 und H274 in diesem Abschnitt\\
 OP3 & Welche Übergänge der Hülle sind zulässig, woher kommen drei Generationen, und was legt Phase und Vorzeichen der Leptonphase fest? & Abschnitte~\ref{sec:charged-multiplicity}, \ref{sec:octant-sign}, \ref{sec:handedness-tower}, \ref{sec:family-copies-koide}, \ref{sec:lepton-phase} und \ref{sec:theta12}\\
-OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-6}, frühere Register in Anhang~\ref{sec:predictions-0-5}\\
+OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-7}, frühere Register in den Anhängen~\ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}\\
 OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}\\
 C5 & Kann die verbleibende Obstruktion in endlich vielen Schritten exakt null werden, statt nur unter eine Detektorschwelle zu fallen? & nicht behandelt\\
 C6/T2 & Schließen alle Auslesungen zugleich, global und nicht nur lokal? & nicht behandelt; durch Guards gesperrt\\
