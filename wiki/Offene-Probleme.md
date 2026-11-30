@@ -218,6 +218,14 @@ Setzung „eine Drehung“, gleichbedeutend mit „die Generationen stehen nicht
 Verträglichkeit mit der Kern-Definition aus H242 ist nicht geprüft. Register unverändert, SÂ bleibt Setzung, OP4 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
 
+**Test H299, 30.11.2026 (k516, trägt teilweise; volles Modell und starke Fassung blind):** Für OP4. Geprüft wurde die Paritäts-Forderung
+aus H298 gegen Massen-Lesart (H247), N̂ (H173) und Kopplung. Als Symmetrie trägt sie nicht: Die Ablesungen sind linear in den Amplituden,
+die gemeinsame Parität gibt das Spiegelspektrum (m₂/m₃ = 0,525), R = 0,0533 (51σ) und sin²θ₁₃ = 0,65. Berichtigung zu H298: Die Umeichung
+der Mischungsmatrix braucht nur die geraden Muster, die in jeder Lage Automorphismen sind; die Lesart als Grund für die Lage fällt.
+Ohne Gerade legt die Algebra keines der drei Vorzeichen der Massen-Lesart fest, auf der Geraden eines. Das Wörterbuch aus H265 entsteht
+als Kernzahl nur mit dem Re-Sektor auf der Strom-Geraden; x_ν = 2φ ist widerlegt. SÂ bleibt Setzung, OP4 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/paritaet_massen_h299/Ergebnis_H299_Paritaet_Massen.md)
+
 **Test H298, 29.11.2026 (k515, trägt teilweise; allgemeine Lage blind, Paritäts-Satz nicht blind):** Für OP4. Gesucht war ein Grund für die
 Lage „keine Gerade“ aus H293/H295. Die Prüfgleichung erzwingt orthonormale Richtungen (600 von 600 Suchläufen; bisher gesetzt) und lässt
 nur „keine Gerade“ und „Gerade“ übrig. Die Lage „keine Gerade“ ist exakt gleichwertig zu: Jede Generation hat ihr eigenes Vorzeichen frei
