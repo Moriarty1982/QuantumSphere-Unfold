@@ -1,5 +1,8 @@
 # Forschungsstand
 
+### β_sym aus den Messwerten gesucht (30.11.2026, Erkundung k527)
+**Erkundung, Register unverändert.** Mit dem Netz aus k526 ist β_sym als einzige freie Größe rückwärts aus den Messungen gelöst. m_W allein will β = 0,549429 ± 0,000182 (Zählpostulat −0,13σ, ½ ln 3 −0,67σ); m_τ über die Lesart H102 will 0,549257 ± 0,000065 (Zählpostulat +2,27σ, ½ ln 3 +0,75σ); Ω_m und θ₁₂ (H9) sind 30- bis 100-mal schwächer, Planck gegen DESI widersprechen sich (bekannt). Gemeinsam (ohne Planck) β = 0,549276 ± 0,000062, χ² 1,6/4: Zählpostulat +2,1σ, ½ ln 3 +0,5σ; ohne H102 β = 0,549422 ± 0,000182 (Zählpostulat −0,1σ). Die Messungen widersprechen sich nicht; der Zug zu ½ ln 3 kommt allein aus der gesetzten Lesart H102. Trennen wird eine genauere m_W-Messung (4,3 MeV Abstand). [Notiz, Nachtrag k527](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/abhaengigkeitsnetz_k526/Abhaengigkeitsnetz.md)
+
 ### Abhängigkeitskarte als neuronales Netz (30.11.2026, Erkundung k526)
 **Erkundung, kein Test, Register unverändert.** Auf Wunsch des Autors ist die Karte aus k525 als differenzierbares Netz gebaut (PyTorch): 13 Eingabeknoten, vier feste Formel-Schichten (Postulate, Spektren, Matrizen, Eigen-Schicht), 25 Ausgaben. Autograd gibt alle Empfindlichkeiten exakt (Abweichung zu k525 5·10⁻⁷).
 - **Inverse Frage:** Die heutigen Daten (m_W, Ω_m, θ₁₂, θ₁₃, θ₂₃, m_τ) ziehen an keiner Setzung mehr als 1σ: β_sym −0,12σ, K +0,43σ (durch m_τ auf 5·10⁻⁶ festgelegt), Anteil 2/3 −0,76σ, Lage −30° +0,16σ; χ² 4,03 → 2,25. θ₂₃ (+1,4σ) lässt sich mit keiner Setzung verschieben, es ist durch die Struktur festgelegt. Kein Nachjustieren (Regel r80.1).
