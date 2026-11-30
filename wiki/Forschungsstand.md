@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Ist das Zählpostulat eine Wand mit kleiner Gegenwelle? (30.11.2026, Test H314/k538)
+**Trägt teilweise nach der festen Regel, inhaltlich keine Herleitung** (Vorab fc8f799; im Ansatz nicht blind, Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H313.
+- Bei der Tiefe ½ ln 3 entspricht das Zählpostulat einer Wand mit Gegenwelle B/A = r_Z = +0,0018005. Gefragt war, ob diese Zahl aus der Zählregel folgt.
+- Verbindet man glatte Fläche und Casimir-Fläche durch einen Abzug λ (0 glatt, 1 Casimir), so läuft die Gegenwelle von +0,478 bei λ = 0 durch null bei λ₀ = 1,002954. Sie wächst also nicht als kleine Störung mit dem Abzug. Das Fenster der W-Masse entspricht λ zwischen 0,9887 und 1,0098.
+- Von 114 vorab festgelegten Größen der Zählregel trifft eine, (1/γ_L − ½)·(p₁ − ½) = 0,0017835, auf 0,94 % (Schwelle 1 %). Das ist keine Gleichheit, und die Kontrolle mit 16 verschobenen Zielen zeigt dieselbe Trefferquote. Der Treffer gilt nach der Regel als Kandidat; empfohlen wird, ihn nicht weiterzuführen.
+- Eine Wand mit der Tiefe des Casimir-Pakets (artanh(1/γ_L)) bräuchte u² = 0,7674; ¾ liegt knapp außerhalb des Fensters.
+- r_Z stammt nicht von einem Spin, es ist der Rest einer Summe über viele Spins.
+- Die Notiz enthält die Bilanz der Setzungen H311 bis H314 und eine Weggabel (Empfehlung: Strang anhalten). Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md)
+
 ### OP1: Liefert der Rückweg des Bestands eine eigene Zahl für β? (30.11.2026, Test H313/k537)
 **Widerlegt** (Vorab 4eaecda; Ausgang nicht blind, Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H312.
 - Eingesetzt wurde der Rückweg, den der HC in einer Runde des Bestands hat (Rückweg zu Hinweg wie x), als Rückweg der Wand zu M: B/A = −x, +x, −√x, +√x, je selbstkonsistent (x = β²) und mit dem Fixpunkt x = ⅓.

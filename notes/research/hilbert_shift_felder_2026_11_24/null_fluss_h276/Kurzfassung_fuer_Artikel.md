@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H313 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H314 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -206,6 +206,17 @@ die Runde hat 30 % (H313).
 wall to M, the resulting numbers lie between 0.52 and 0.58 and none falls into the W-mass window; the data allow a return of at most
 0.9 %, the round has 30 % (H313).
 
+## Ergänzung H314 (30.11.2026, trägt teilweise nach der Regel, keine Herleitung)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Liest man das Zählpostulat als Wand der Tiefe ½ ln 3 mit Gegenwelle, so braucht es B/A = +0,0018; diese Zahl folgt nicht aus
+der Zählregel (bei glatter Fläche wäre sie +0,48, und sie geht erst beim Abzug 1,003 durch null), sie ist die Umrechnung zweier naher
+Zahlen (H314).
+
+**English:** Read as a wall of depth ½ ln 3 with a counter-wave, the counting postulate needs B/A = +0.0018; this number does not follow
+from the counting rule (with the smooth area it would be +0.48, and it crosses zero only at subtraction 1.003), it is the conversion
+between two nearby numbers (H314).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -243,6 +254,8 @@ wall to M, the resulting numbers lie between 0.52 and 0.58 and none falls into t
   an der Wand zu M (Formulierung „einseitig“ zurückgenommen).
 - H313: hergeleitet die Zahlen 0,52 bis 0,58 für Rückweg ±x, ±√x (keine im Fenster) und B/A = −x als Rand „Fluss endet bei T“;
   gesetzt und nicht tragend: Rückweg der Runde = Rückweg der Wand.
+- H314: hergeleitet r(λ) von +0,48 (glatt) durch null bei λ₀ = 1,002954 und r_Z als Rest vieler Spins; ein Katalogtreffer
+  (1/γ_L − ½)(p₁ − ½) auf 0,94 %, keine Gleichheit; gesetzt Wandformel, Familie a_k(λ) und Katalog. Zählpostulat bleibt Postulat.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -257,4 +270,5 @@ wall to M, the resulting numbers lie between 0.52 and 0.58 and none falls into t
   `../frames_e_b_h296/Ergebnis_H296_Frames_E_B.md`,
   `../hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md`,
   `../hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md`,
-  `../rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md`.
+  `../rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md`,
+  `../zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md`.
