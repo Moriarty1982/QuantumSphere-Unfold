@@ -127,3 +127,47 @@ als die Karte, lässt sich so nicht prüfen. Deshalb ist das nicht gemacht.
 - `k526b_gegenprobe.wl` → `k526b_out.txt`.
 
 Vergeben: k526, k526b, k526c, k526d.
+
+## Nachtrag k527: β_sym gesucht (Erkundung, 30.11.2026)
+
+Frage des Autors: „Was passiert, wenn man unsere gemessenen Werte aus der Natur als gesuchte Ausgabe einsetzt und β_sym variabel und gesucht setzt?“
+
+**Aufbau.** β_sym ist die einzige freie Größe, alle anderen Eingaben bleiben wie im Register. Das Netz wird rückwärts gelöst: Welches β gibt
+jede Messung genau wieder? Skript `k527_beta_gesucht.py`, Ausgabe `k527_out.txt`, Grafik `k527_profil.png`. Die Wolfram-Gegenprobe
+(`k527b_gegenprobe.wl`, `k527b_out.txt`, dazu k526b W1/W2) stimmt.
+
+| Messung (über welche Zeile) | β, das sie verlangt | Zählpostulat 0,5494056 | ½ ln 3 = 0,5493061 |
+|---|---|---|---|
+| m_W, PDG 2026 (H15) | 0,549429 ± 0,000182 | −0,13σ | −0,67σ |
+| m_τ, PDG (Lesart H102 über γ_M) | **0,549257 ± 0,000065** | **+2,27σ** | +0,75σ |
+| Ω_m, DESI DR2 (H96) | 0,5454 ± 0,0079 | +0,50σ | +0,49σ |
+| Ω_m, Planck 2018 (H96) | 0,5612 ± 0,0062 | −1,90σ | −1,92σ |
+| sin²θ₁₂, JUNO 2026 (Lesart H9) | 0,5448 ± 0,0057 | +0,81σ | +0,79σ |
+| sin²θ₁₂, NuFIT 6.1 (Lesart H9) | 0,5494 ± 0,0060 | 0,00σ | −0,02σ |
+
+**Was β trägt:**
+- Nur zwei Messungen legen β wirklich fest: m_τ über H102 (±0,000065) und m_W (±0,00018).
+- Ω_m und θ₁₂ sind 30- bis 100-mal schwächer.
+- Planck und DESI widersprechen sich in Ω_m (2,0σ). Das ist bekannt und hat mit dem Modell nichts zu tun.
+
+**Gemeinsamer Wert:**
+
+| Auswahl | β | χ²/FG | Zählpostulat | ½ ln 3 |
+|---|---|---|---|---|
+| alle sechs Messungen | 0,549277 ± 0,000062 | 5,3/5 | +2,1σ | +0,5σ |
+| ohne Planck | 0,549276 ± 0,000062 | 1,6/4 | +2,1σ | +0,5σ |
+| ohne m_τ (H102) | 0,549432 ± 0,000182 | 4,5/4 | −0,15σ | −0,7σ |
+| ohne Planck und H102 | 0,549422 ± 0,000182 | 0,9/3 | −0,09σ | −0,6σ |
+
+**Lesart:**
+- Die Messungen widersprechen sich nicht. m_W und m_τ (H102) liegen 0,9σ auseinander, das χ² ist unauffällig.
+- Mit H102 rückt der gemeinsame Wert näher an ½ ln 3 (0,5σ) als an das Zählpostulat (2,1σ). Das kommt allein von m_τ über H102, also von
+  m_τ in der Lesart 3θ_e = π/4 − γ_M/2.
+- Ohne H102 bevorzugt m_W das Zählpostulat leicht.
+- Daraus folgt keine Entscheidung zwischen den beiden Werten:
+  - H102 ist selbst eine gesetzte Lesart.
+  - Die exakte Koide-Lesart braucht für m_τ kein β und liegt bei +0,43σ.
+  - Die beiden Kandidaten liegen nur 1,0·10⁻⁴ auseinander, 0,55 m_W-σ.
+  - ½ ln 3 war nachträglich gefunden (H271).
+- Trennen wird erst eine genauere m_W-Messung: Die Kandidaten liegen 4,3 MeV auseinander. Ebenso trennt eine genauere m_τ-Messung, falls H102 gilt.
+- Das Register bleibt beim Zählpostulat (Regel r80.1). Das ist eine Lageerkundung, kein Test.
