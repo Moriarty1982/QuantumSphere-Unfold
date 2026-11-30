@@ -1,6 +1,6 @@
 % Section 4 (group B): particles from C (x) H (x) O. Sources: Companion thm:SM, thm:octonion-SU3, thm:three-generations,
 % rounds v4.9.0-r34, r35, r37, r40--r43, r48, r49; v4.10.0-r13, r14.4, r18.4, r19, r25--r27, r59, r60;
-% after publication: tests H130, H138, H140, H162 (recorded in v4.10.0-r62, r64 and r65).
+% after publication: tests H130, H138, H140, H162 (recorded in v4.10.0-r62, r64 and r65); H293, H295 (v4.10.0-r82); H298--H300 (v4.10.0-r84).
 \section{Particles from \texorpdfstring{$\mathbb C\otimes\mathbb H\otimes\mathbb O$}{C x H x O}: a conditional construction}
 \label{sec:B-particles}
 
@@ -325,6 +325,27 @@ Under these two premises S$\hat A$ is equivalent to position (N) \Conditional{} 
 data that gave $s=+1$, so it is no passed prediction; it shares with S$\hat A$ the value, not the formula of $\hat A$. For the tension with H242 it
 offers a reading, not a resolution: in (N) the line of H242 is the line of the currents. The register is unchanged.
 
+\paragraph{No reason for the position (\rnd{r84}).} Three further tests looked for a reason for (N); each partly holds and none gives one
+(H298--H300). With arbitrary unit directions the test equation is solved only by orthonormal triples, in (N) or (G) and nothing in between
+($600$ of $600$ searches; numerical, no proof; \rnd{r84}.1), so orthonormality, set so far, follows numerically. Position (N) is equivalent to
+three exact properties: the common parity $U_a\mapsto-U_a$ extends to an automorphism of $\mathbb S$ fixing the kernel, no product of an odd
+number of fields has a kernel part, and the sum field $F=\sum_kU_k$ annihilates the circulating current, $FJ=0$; closure of kernel, fields and
+currents to an octonion algebra selects (G) instead \Established{} (\rnd{r84}.2; Wolfram exact, Python). The currents are bilinear, so the
+freedom to re-gauge the mixing matrix on the field side is carried by the four even sign patterns, which are automorphisms in every orthonormal
+position; (N) distinguishes only the common parity (\rnd{r84}.3). That parity is no symmetry of the model: it keeps $K=\tfrac23$ but replaces the
+charged-lepton spectrum by its mirror image ($m_1/m_3=0.0375$, $m_2/m_3=0.525$ against the measured $2.876\cdot10^{-4}$, $0.0595$), and its images
+of the full mixing model lie outside all data windows (H299, \rnd{r84}.4; blind). Equating the Re fields with the Im currents would give
+$x_\nu=2\varphi_\ell$ and is \Refuted{} (\rnd{r84}.5). The two pictures of the generations, one direction with three copy phases (H247) and three
+fields on three directions (H293), are one object: with $\psi$ the multiplication of the directions $\mathbb C^7$ by $e^{2\pi i/3}$ and $g$ an
+automorphism of order three that cycles the directions, $\Theta=\psi\circ g$ is an automorphism of $\mathbb S$ and $U_k=\Theta^kU_0$; H247 is the
+case $g=1$ \Established{} (H300, \rnd{r84}.6; not blind). The mass operator built from the same $\Theta$ has exactly the spectrum
+$1+\sqrt2\cos(d+2\pi k/3)$ of the circulant of the model, with eigenvalue ratios $0.016958$, $0.243844$ (measured $0.016958$, $0.243847$); one sign, the
+spectrum against its mirror image, stays set (\rnd{r84}.7). The orbit is compatible with the test equation in both positions, and the
+circulating current does not generate the shift (\Refuted, \rnd{r84}.8): joining the pictures moves the position into the choice of $g$ and does not
+deliver it. Read after the fact, copy and direction are the two factors of one $\mathbb Z_3$, the masses seeing only $\psi$, the currents only $g$.
+S$\hat A$ and (N) thus stay one setting under two names; the target $s=+1$ is a requirement of the data (H268). The author stopped the strand
+on 30~November 2026 (\rnd{r84}); OP4 stays open.
+
 \paragraph{Summary of the section.}
 Under named choices one generation with its charges, chirality and anomaly freedom follows from $\mathbb C\otimes\mathbb H
 \otimes\mathbb O$; this is a consistency result in a known line of work. The number of generations is not derived: one
@@ -332,4 +353,4 @@ generation admits no generation qubit, route~A gives two generations (the three 
 readings of one, H140), route~B gives three slots without the Koide
 reference, copies give whatever number is set, and the Albert algebra gives a derived family $SO(3)$ broken to $A_4$ with
 the slots read as generations. Masses and scales are not derived anywhere in this section; the solar angle is placed on the circle of copies under named settings, the
-sign bit among them (S$\hat A$). OP3 and OP4 remain \Open.
+sign bit among them (S$\hat A$), equivalent to a position of the generations for which no reason was found. OP3 and OP4 remain \Open.
