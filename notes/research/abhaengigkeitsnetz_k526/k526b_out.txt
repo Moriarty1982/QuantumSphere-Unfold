@@ -1,0 +1,10 @@
+k526b_gegenprobe.wl, ausgeführt am 30.11.2026 über den Wolfram-Evaluator.
+Warnungen: Symbol::undefined2 (Vorab-Prüfer, KK wird im Lauf definiert); FindRoot::precw bei W1 (Maschinenzahl 91.188 unter
+WorkingPrecision 20, Ergebnis auf Maschinengenauigkeit gültig). Zwei frühere Läufe von W3 waren fehlerhaft (Startintervall am Rand;
+rat ohne NumericQ-Wrapper im FindRoot gab eine falsche Gleichung, m_tau(2/3) = 6896); unten der korrigierte Lauf.
+
+W1 beta aus m_W allein: 0.54942901588178791883 +- 0.000177421
+W2 beta aus Omega_m allein: 0.545436 +- 0.00788361
+W3 K aus m_tau (Koide) allein: 0.6666644634 +- 5.08096 10^-6 ; m_tau(2/3) = 1776.969027
+
+Vergleich k526 (Python/PyTorch): beta(m_W) 0.54942902 +- 0.00018; beta(Omega_m) 0.54543561 +- 0.0079; K(m_tau) 0.66666446 +- 5.1e-06. Übereinstimmung.

@@ -1,5 +1,11 @@
 # Forschungsstand
 
+### Abhängigkeitskarte als neuronales Netz (30.11.2026, Erkundung k526)
+**Erkundung, kein Test, Register unverändert.** Auf Wunsch des Autors ist die Karte aus k525 als differenzierbares Netz gebaut (PyTorch): 13 Eingabeknoten, vier feste Formel-Schichten (Postulate, Spektren, Matrizen, Eigen-Schicht), 25 Ausgaben. Autograd gibt alle Empfindlichkeiten exakt (Abweichung zu k525 5·10⁻⁷).
+- **Inverse Frage:** Die heutigen Daten (m_W, Ω_m, θ₁₂, θ₁₃, θ₂₃, m_τ) ziehen an keiner Setzung mehr als 1σ: β_sym −0,12σ, K +0,43σ (durch m_τ auf 5·10⁻⁶ festgelegt), Anteil 2/3 −0,76σ, Lage −30° +0,16σ; χ² 4,03 → 2,25. θ₂₃ (+1,4σ) lässt sich mit keiner Setzung verschieben, es ist durch die Struktur festgelegt. Kein Nachjustieren (Regel r80.1).
+- **Frei trainiertes MLP:** lernt die Karte auf 10⁻⁴, seine Empfindlichkeiten weichen aber im Mittel 7 % ab und es erfindet Abhängigkeiten, wo die Karte keine hat. An sechs Messwerten allein lässt sich kein Netz sinnvoll trainieren.
+- [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/abhaengigkeitsnetz_k526/Abhaengigkeitsnetz.md)
+
 ### Abhängigkeiten der Modellgrößen (30.11.2026, Erkundung k525)
 **Erkundung, kein Test.** Auf Frage des Autors sind alle 25 Zahlenzeilen des Registers v5.7.0 als Funktionen von 13 stetigen Eingaben nachgerechnet (Abweichung nur in der gedruckten Rundung) und die Elastizitäten ∂ln y/∂ln p bestimmt (Python, Gegenprobe Wolfram).
 - **Vier Blöcke:** β_sym (H9, H96, H112, H15, H102, H42/H46), Neutrinomassen (H227: K, φ, Δm²₃₁), Mischung (φ, Polmassen, Setzungen der Störung), Koide/R (K, Polmassen).
