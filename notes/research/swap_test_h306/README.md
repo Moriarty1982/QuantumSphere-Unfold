@@ -1,4 +1,4 @@
-# H306/H307: Hypothese gegen Messung mit einem Prüf-Qubit (SWAP-Test, Paritätsvergleich, χ²-Kodierung)
+# H306–H308: Hypothese gegen Messung mit einem Prüf-Qubit (SWAP-Test, Paritätsvergleich, χ²-Kodierung, ganzes Register)
 
 Erkundung vom 30.11.2026 (nicht blind), angeregt von Marcs Idee eines „XOR-Qubits“.
 
@@ -12,6 +12,10 @@ Erkundung vom 30.11.2026 (nicht blind), angeregt von Marcs Idee eines „XOR-Qub
 | `k531_chi2_kodierung.py`, `k531_out.txt` | Qiskit: Gauß-Pakete in Messfehler-Einheiten, χ² = −4 ln F |
 | `k531b_gegenprobe.wl`, `k531b_out.txt` | Wolfram: Überlappung symbolisch, Kovarianz, χ² und p |
 | `Ergebnis_H307_Chi2_Kodierung.md` | Ergebnis H307 |
+| `Vorab_H308_Register_Chi2.md` | Vorab-Notiz H308 (Commit a74d267) |
+| `k532_register_chi2.py`, `k532_out.txt` | ganzes Register im χ²-Prüf-Qubit, Zählpostulat gegen ½ ln 3 (importiert k525_modell.py) |
+| `k532b_gegenprobe.wl`, `k532b_out.txt` | Wolfram: χ² aller Varianten, m_W und Ω_m aus β |
+| `Ergebnis_H308_Register_Chi2.md` | Ergebnis H308 |
 
 ```sh
 pip install "qiskit>=2,<3"
