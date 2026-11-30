@@ -70,14 +70,20 @@ model state it depends on, and the register hash covers the header fields togeth
 entry hash. Unlike a record (Section~\ref{sec:model}), a register is a set of entries, not a sequence: the order of the entries does
 not enter its hash.
 
-The register hashes are \emph{frozen} in the source of the recipe: a fixed table maps each register version to its hash (version~5.7.0 was frozen when it was reserved, before its publication). A register
-file whose hash does not match is refused, and so is a request that names an entry by a hash that does not match. Two versions exist.
+The register hashes are \emph{frozen} in the source of the recipe: a fixed table maps each register version to its hash (version~5.7.0 was frozen when it was reserved, before its publication; version~5.8.0 is frozen at its dated state, and filling in its DOI at the reservation changes its hash once, as a recorded release step). A register
+file whose hash does not match is refused, and so is a request that names an entry by a hash that does not match. Three versions exist.
 Version~5.6.0 has 23 entries; version~5.7.0 has 27, of which 22 are unchanged, 5 are new and one earlier entry is listed as withdrawn
-with the reason \emph{error}. The old file is never edited. Corrections are kept in a separate, append-only file, each with its reason
+with the reason \emph{error}. Version~5.8.0 (dated 30 November 2026) carries all 27 entries of 5.7.0 over without changing a single value;
+what it changes is the description of some inputs (a setting restated under a second name, a property now found to follow numerically instead of
+being assumed), each with its reason, and it lists read-outs that were recorded but deliberately not registered, so that they cannot later be
+presented as predictions. A version that changes no value is still a version of its own: a measurement published after it is
+tested against it, while for a measurement published before it the earlier version remains the test. The old files are never edited. Corrections are kept in a separate, append-only file, each with its reason
 (an error or progress of the model) and the version from which it applies; a correction never changes what an earlier version said, it
 only explains why the next version says something else. Each register is also exported as a QAM record in which every prediction is a
 derivation with status \st{conditional}, and the Lean checker of Appendix~\ref{app:lean} runs on these records in continuous
-integration.
+integration. A language model reaches the registers through read-only tools that list them with their recomputed and frozen hashes, read
+single entries with their dependency rows and compare two versions entry by entry (Section~\ref{sec:llm}); none of these tools can write a
+register file or a correction.
 
 A comparison with a measurement is a request to \texttt{register.compare-measurement}. We ran it with an illustrative (not real)
 measurement of a mass that the register predicts as $80.3615\pm0.0018$ in its units, and then changed one thing at a time:
@@ -137,6 +143,8 @@ that name. Kernel~v4 does not know the name, so its boot reports each of those f
 replaces the open entry by the named one (still marked \texttt{post\_hoc}, because the chosen sign was read off a measured angle, and
 described as a placeholder until a field equation fixes the sign), its seal is new, and it boots without rejections. A later derivation
 of the sign would again need a new kernel version, and the frozen registers would keep naming the setting under which they were made.
+The same boot, with every rejection and the kernel entries each statement rests on, is available to a language model as a read-only
+tool (Section~\ref{sec:llm}); asked to boot kernel~v4, it reports the four rejections above as they are.
 
 What the boot does not do is equally precise. It recognises premises by patterns, not by understanding; a setting described in words that
 match no pattern is reported as unmatched, but a setting hidden in a formula without words is not found. A successful boot is
@@ -173,4 +181,9 @@ and explain which part of the system would have to change to catch it.
 \item \rate{M30} Show that the register hash detects the removal of an entry, the insertion of an entry and any change inside an entry,
 but not the exchange of two entries, and state the assumption about the hash function that this needs. Why is the last point harmless
 for a register but would not be for a record?
+\item \rate{P15}\label{ex:f1-oldkernel} Boot kernel~v4 instead of the current kernel. Which statements are rejected, and why is this
+the intended behaviour rather than a fault of the kernel?
+\item \rate{20}\label{ex:f1-novalue} Register version~5.8.0 changes no value of version~5.7.0. Against which version is a
+measurement tested that appears after 5.8.0 has been published, and against which one if it appears in between? What would be lost if an
+unchanged register were not issued as a version of its own?
 \end{exercises}

@@ -1,0 +1,69 @@
+Teil A1: a(j)^2 = (j+1/2)^2 - 1/4
+  Rest: 0
+
+Teil A2: Modell K mit Phasengradient q laengs s (statt Drehung in der Zeit)
+  Tadpole (Koeffizient von h): -v*(lambda*v**2 + m0sq + q**2)
+  Hintergrund: lambda v^2 = -m0sq - q**2  (=: A, verlangt m0^2 < -q^2)
+  Dispersion det = 2*A*k**2 - 2*A*omega**2 + k**4 - 2*k**2*omega**2 - 4*k**2*q**2 + omega**4
+  Rest gegen (w^2-k^2-2A)(w^2-k^2) - 4 q^2 k^2: 0 | Rest gegen -Ziel: 4*A*k**2 - 4*A*omega**2 + 2*k**4 - 4*k**2*omega**2 - 8*k**2*q**2 + 2*omega**4
+  statisch (w = 0, k = i kappa): kappa**2*(-2*A + kappa**2 + 4*q**2)  => kappa^2 = [2*A - 4*q**2]
+  Schall laengs s: omega^2/k^2 (k -> 0) = [oo*sign(A - Abs(A)), oo*sign(A + Abs(A))]  ; mit m_h^2 = 2A: c_par^2 = (m_h^2 - 4 q^2)/m_h^2 = kappa^2/m_h^2
+  Stabilitaet (Landau): c_par^2 > 0 <=> 2|q| < m_h.
+
+Teil A3: Woerterbuch D3 (m_h = j + 1/2, 2q = 1/2)
+  j = 0: kappa^2 = 0 = j(j+1) = 0, c_par^2 = 0, Lorentz-Faktor 1/sqrt(1-c^2) = 1 = 2j+1
+  j = 1/2: kappa^2 = 3/4 = j(j+1) = 3/4, c_par^2 = 3/4, Lorentz-Faktor 1/sqrt(1-c^2) = 2 = 2j+1
+  j = 1: kappa^2 = 2 = j(j+1) = 2, c_par^2 = 8/9, Lorentz-Faktor 1/sqrt(1-c^2) = 3 = 2j+1
+  j = 3/2: kappa^2 = 15/4 = j(j+1) = 15/4, c_par^2 = 15/16, Lorentz-Faktor 1/sqrt(1-c^2) = 4 = 2j+1
+  j = 2: kappa^2 = 6 = j(j+1) = 6, c_par^2 = 24/25, Lorentz-Faktor 1/sqrt(1-c^2) = 5 = 2j+1
+  j = 0: kappa = 0, c_par = 0: die Mode ohne Flaeche sitzt genau an der Landau-Schwelle.
+  Noetig in K je Mode: A = n^2/2, m0^2 = -(A + q^2) = -(n^2/2 + 1/16) < 0 (tachyonischer Massenterm noetig).
+
+Teil A4: D1 (H301, Drehung in der Zeit) gegen D3 (Drehung in der Tiefe)
+  D1: gamma_L = 2 - m0^2/omega^2; Hopf-Wert <=> m0 = 0 bei laufender Drehung.
+  D3: a^2 = n^2 - (2q)^2; Hopf-Wert (Spektrum j+1/2) <=> q = 0, keine Drehung; exaktes Spektrum <=> 2q = 1/2.
+  Die Rollen sind vertauscht: in D3 ist die Luecke die Drehung selbst, nicht eine Masse.
+
+Teil B1: Familie a_mu(j) = sqrt((j+1/2)^2 - mu^2)
+  erste Ordnung (nicht blind): 2 - gamma_L = mu^2 (7 - 8 ln 2)/3, Koeffizient 0.48494085184
+   mu     gamma_M        gamma_T        gamma_L        2-gamma_L      (2-gamma_L)/mu^2   Omega^2
+  0     0.220635600153 0.110317800076 2.0            1.97215e-31   
+  0.05  0.22077786785  0.110455956424 1.9987864394   0.001213560603 0.4854242413       2.060053691
+  0.1   0.221207297581 0.110873560773 1.995131175    0.004868824999 0.4868824999       2.053883638
+  0.2   0.222965659913 0.112592633222 1.98028639647  0.01971360353  0.4928400883       2.02905572
+  0.3   0.22605124278  0.115644477041 1.95470850459  0.04529149541  0.5032388379       1.987128029
+  0.4   0.230740042037 0.120366587941 1.91697751     0.08302249     0.5188905625       1.927188645
+  0.45  0.233829038511 0.123532220176 1.89285870665  0.1071412934   0.5290928067       1.890027586
+  0.5   0.237532957966 0.127384023141 1.86469976461  0.1353002354   0.5412009416       1.847742536
+  gamma_L(1/2) = 1.86469976460937  beta_sym = 0.549405640975
+  Omega^2(1/2) = (1/4)/(2-gamma_L) = 1.84774253554
+  Nichtlinearitaet: (2-gamma_L)/mu^2 waechst von 0.48494085 auf 0.54120094  ( 11.6 % )
+  Liste des Bestands fuer Omega^2 -> gamma_L = 2 - 1/(4 Omega^2), Fenster +-0,003 um 1.8646998
+    Omega^2 = 1             = 1.0        -> gamma_L = 1.75       Abstand    -0.1147 
+    Omega^2 = 3/4           = 0.75       -> gamma_L = 1.6666667  Abstand     -0.198 
+    Omega^2 = 2             = 2.0        -> gamma_L = 1.875      Abstand     0.0103 
+    Omega^2 = 3/2           = 1.5        -> gamma_L = 1.8333333  Abstand   -0.03137 
+    Omega^2 = 3             = 3.0        -> gamma_L = 1.9166667  Abstand    0.05197 
+    Omega^2 = gamma_L       = 1.8646998  -> gamma_L = 1.8659302  Abstand    0.00123 IM FENSTER
+    Omega^2 = 1/beta^2      = 3.3129415  -> gamma_L = 1.9245384  Abstand    0.05984 
+    Omega^2 = 4/3           = 1.3333333  -> gamma_L = 1.8125     Abstand    -0.0522 
+    Omega^2 = 1/(1-beta^2)  = 1.4323499  -> gamma_L = 1.8254616  Abstand   -0.03924 
+    Omega^2 = 3/(7-8 ln2)   = 2.0621072  -> gamma_L = 1.8787648  Abstand    0.01407 
+  nachtraeglich: 2 cos(pi/8) = 1.84775906502 gegen Omega^2 = 1.84774253554 rel. 8.946e-6 ; gamma_L waere 1.86470097496 (Abstand 1.21e-6 )
+
+Teil B2 (blind): Liste Q, Mittel ueber p_j = 2 exp(-2 pi gamma_M a(j))
+  Summe p_j = 1.0  p_(1/2) = 0.5491606794
+  Q1 <c^2>         = 0.8257339247   naechstes Ziel gamma      = 1.196808206    rel.      -0.31 
+  Q2 <c>           = 0.9074724041   naechstes Ziel gamma      = 1.196808206    rel.     -0.242 
+  Q3 <1/(2j+1)>    = 0.4002892844   naechstes Ziel 1/gamma_L  = 0.536279362    rel.     -0.254 
+  Q4 <2j+1>        = 2.843183406    naechstes Ziel gamma_L    = 1.864699765    rel.      0.525 
+  Q5 <a>           = 1.315847842    naechstes Ziel 2eta       = 1.23505917     rel.     0.0654 
+  Q6 <j+1/2>       = 1.421591703    naechstes Ziel 2eta       = 1.23505917     rel.      0.151 
+  Q7 <a>/<j+1/2>   = 0.9256158706   naechstes Ziel gamma      = 1.196808206    rel.     -0.227 
+  Q8 <a>/a(1/2)    = 1.519410212    naechstes Ziel 1/beta     = 1.820148767    rel.     -0.165 
+  Q9 <j+1/2>       = 1.421591703    naechstes Ziel 2eta       = 1.23505917     rel.      0.151 
+  Treffer (rel. < 1e-3): 0
+  Hopf-Grenzfall (mu = 0, p_k = 2^-k): <j+1/2> = 3/2, <2j+1> = 3, <1/(2j+1)> = 2 ln 2 - 1 = 0.3862943611
+
+Teil B3 (Kontrolle): 2000 zufaellige beta' in [0,30; 0,80]
+  Anteil der beta' mit mindestens einem Treffer: 0.0425

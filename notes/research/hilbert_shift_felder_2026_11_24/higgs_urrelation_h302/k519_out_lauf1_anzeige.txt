@@ -1,0 +1,41 @@
+k519 / H302: Urrelation lambda0 = (g0^2 + g'0^2)/8 und Schleifen
+==============================================================================
+gamma_L = 1.8646997646; sqrt(gamma_L) M_Z = 124.5209 GeV (Baumniveau, H301)
+
+Teil A1: Quartik aus dem Quadrat der Eichladungen (exakt)
+  V_D - (g^2 + g'^2)/8 |Phi|^4 = 0
+
+Teil A2: Kandidaten des Bestands
+  (a) HC-Potential eta (B - mu^2 A)^2 laengs der flachen Richtung B = mu^2 A, A = s: 0  -> Quartik 0, nicht (g^2+g'^2)/8
+  (b) Modell K mit geeichter Phase, statisch: L = g^2 q^2 A0^2 f^2 -> A0 = [] , V_eff = 0
+      mit neutralisierender Ladung n0: A0 = n0/(2*f**2*g*q**2) , V_eff = -L = n0**2/(4*f**2*q**2)  (~ 1/f^2, keine Quartik)
+  (c) Gewichts-Abbildung: lambda = P lambda0/K^2; aus lambda0 = 0 folgt lambda = 0
+  (d) W2: mu und lambda sind Eingaben (keine Rechnung)
+  H302a erfuellt: False
+
+Teil B: Schleifen (MS-bar, Startwerte bei mu = M_t nach Buttazzo et al.)
+  Startwerte bei M_t = 172.57: g_Y 0.35843, g_2 0.64764, g_3 1.16516, y_t 0.93286, lambda 0.12617
+  Kontrolle hin und zurueck (M_t -> M_Z -> M_t): groesste Abweichung 3.46e-13
+  Kopplungen bei M_Z (eine Schleife): g_Y 0.35716, g_2 0.65115, y_t 0.96498, lambda 0.13955
+  B1 (eine Schleife): Relation exakt bei mu_0 = 158.89 GeV
+  B1 (mit fuehrenden Zwei-Schleifen-Termen): Relation exakt bei mu_0 = 159.01 GeV
+      M_t + 0,29: mu_0 = 159.11 GeV
+      M_t - 0,29: mu_0 = 158.68 GeV
+      mit dem Fehler des Startwerts von lambda (+-0,0003): mu_0 in [161.5; 156.4] GeV
+  B2: vorhergesagte Polmasse M_h, wenn die Relation am Massstab mu* gilt
+    mu* = M_Z  ( 91.188 GeV): M_h = 119.58 GeV (-5.62 GeV; mit Zwei-Schleifen-Termen 119.52); noetiges lambda0/(g0^2+g'0^2) = 0.13569 statt 0,125
+    mu* = M_W  ( 80.369 GeV): M_h = 118.14 GeV (-7.06 GeV; mit Zwei-Schleifen-Termen 118.06); noetiges lambda0/(g0^2+g'0^2) = 0.13827 statt 0,125
+    mu* = M_h  (125.200 GeV): M_h = 122.92 GeV (-2.28 GeV; mit Zwei-Schleifen-Termen 122.89); noetiges lambda0/(g0^2+g'0^2) = 0.12946 statt 0,125
+    mu* = M_t  (172.570 GeV): M_h = 125.95 GeV (+0.75 GeV; mit Zwei-Schleifen-Termen 125.95); noetiges lambda0/(g0^2+g'0^2) = 0.12350 statt 0,125
+    mu* = v    (246.220 GeV): M_h = 128.93 GeV (+3.73 GeV; mit Zwei-Schleifen-Termen 128.95); noetiges lambda0/(g0^2+g'0^2) = 0.11724 statt 0,125
+  H302b (Hauptmassstab M_Z, Fenster +-0,6 GeV): Abweichung -5.62 GeV -> nicht erfuellt
+  Spanne der Vorhersage ueber die Liste: 118.14 bis 128.93 GeV
+
+Teil B3 (blind): Zufallskontrolle
+  gamma', fuer das die Relation exakt gilt: bei M_W 2.0626, M_Z 2.0241, M_t 1.8423, v 1.7490 (gamma_L = 1.8647)
+  Anteil der beta' in [0,30; 0,80] mit mu_0 in [M_W; v]: 0.1325
+  entspricht beta' in [0.5220; 0.5890]; Fenster der W-Masse fuer beta_sym: [0,549074; 0,549784]
+
+Urteil nach Vorab-Regel
+  H302a (Grund im Bestand): nicht erfuellt
+  H302b (Schleifen am Hauptmassstab): nicht erfuellt

@@ -1,0 +1,31 @@
+k520b, Wolfram Language (Dienst WolframLanguageEvaluator), 30.11.2026. Zahlen auf die angeforderte Stellenzahl gekürzt.
+Ein erster Aufruf mit NSum und WorkingPrecision 30 in FindRoot lief in die Zeitgrenze (60 s) und gab nichts zurück; danach in zwei
+Aufrufen mit endlicher Summe bis k = 300.
+
+Warnungen Teil A: Symbol::undefined2 (R0, T0 sind freie Amplituden), Solve::ivar (kap^2 ist keine gültige Variable; die Gleichung ist
+unausgewertet zurückgegeben, die Lösung kappa^2 = 2a − 4q^2 ist abzulesen), MinValue::lpsub, MaxValue::lpsub (Meldungstext fehlt; aus
+Simplify mit Annahme a > 0). Kein Wert betroffen.
+
+A2 Tadpole: -(v*(m0sq + q^2 + lam*v^2))
+A2 Determinante: v^2*(2*a*k^2 + k^4 - 4*k^2*q^2 - 2*a*w^2 - 2*k^2*w^2 + w^4)
+A2 Rest det/v^2 gegen +-Ziel: 0 | 2*(k^4 + w^4 + 2*a*(k^2 - w^2) - 2*k^2*(2*q^2 + w^2))
+A2 statisch: kappa^2 = Solve[(kap^2*(-2*a + kap^2) + 4*kap^2*q^2)/kap^2 == 0, kap^2]
+A2 Schall: 1 - (2*q^2)/a
+A3: {{1/2, True, 2}, {1, True, 3}, {3/2, True, 4}, {2, True, 5}}
+
+Teil B (keine Warnungen):
+B1 erste Ordnung exakt: (7 - 8*Log[2])/3 = 0.484940851840
+B1 mu=1/20 gamma_L=1.99878643940 (2-gamma_L)/mu^2=0.4854242413
+B1 mu=1/10 gamma_L=1.99513117500 (2-gamma_L)/mu^2=0.4868824999
+B1 mu=1/5 gamma_L=1.98028639647 (2-gamma_L)/mu^2=0.4928400883
+B1 mu=3/10 gamma_L=1.95470850459 (2-gamma_L)/mu^2=0.5032388379
+B1 mu=2/5 gamma_L=1.91697751000 (2-gamma_L)/mu^2=0.5188905625
+B1 mu=9/20 gamma_L=1.89285870665 (2-gamma_L)/mu^2=0.5290928067
+B1 mu=1/2 gamma_L=1.86469976461 (2-gamma_L)/mu^2=0.5412009416
+B1 Omega^2(1/2) = 1.84774253554 ; 2Cos[Pi/8] = 1.84775906502 ; 1+Sqrt[3]/2 = 1.86602540378 Abstand 0.0013256
+B1 Loesung von 2-x = 1/(4x): {{x -> (2 - Sqrt[3])/2}, {x -> (2 + Sqrt[3])/2}}
+B2 Q1..Q6: {0.8257339247, 0.9074724041, 0.4002892844, 2.843183406, 1.315847842, 1.421591703}
+B2 p_(1/2) = 0.5491606794 = 2^(1-gamma_L) = 0.5491606794
+
+Vergleich mit k520_out.txt: Dispersion, Abfallrate, Schallgeschwindigkeit, alle gamma_L(mu), Omega^2 und Q1 bis Q6 stimmen auf alle
+angegebenen Stellen.

@@ -93,6 +93,22 @@ class SecureBoot(unittest.TestCase):
         state.rests_on("register v5.7.0 Full-s13", "prediction", ["strength rule (iv)"])
         self.assertIn("theta13-fixed-by-phi is overtaken", state.rejections[0]["reason"])
 
+    def test_register_v580_needs_no_new_setting(self):
+        """r85 (v5.8.0) is verified by hash and QAM record; kernel v5 stays sealed and does not list it."""
+        from qam.recipes import prediction_register as pr
+        kernel = sb.load_kernel()
+        self.assertNotIn("v5.8.0", kernel["registers"])
+        result = sb.boot(kernel)
+        self.assertTrue(result["passed"], result["rejections"])
+        self.assertFalse(any("v5.8.0" in item["statement"] for item in result["statements"]))
+        self.assertIn("v5.8.0", pr.REGISTERS)
+        self.assertEqual(pr.verify(), [])
+        # Every set premise of v5.8.0 resolves to an entry kernel v5 already has.
+        register = pr.load_register("v5.8.0")
+        for entry in register["entries"]:
+            for premise in register["dependencies"][entry["depends_on"]]["set"]:
+                self.assertTrue(sb.resolve(kernel, premise), premise)
+
     def test_overtaken_entry_is_rejected_outside_its_register(self):
         state = sb.Boot(sb.load_kernel())
         state.rests_on("register v5.7.0 H227-masses", "prediction", ["branch sign (author)"])

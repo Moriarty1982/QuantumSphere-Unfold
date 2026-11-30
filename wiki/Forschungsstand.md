@@ -8,6 +8,19 @@
 - **Messfehler der Eingaben wirken kaum** (φ ≤ 22 ppm, m_Z 22 ppm auf m_W), außer Δm²₃₁ (0,41 % auf alle Neutrinomassen) und den Mischungsdaten (m_ββ min 4,5 %). Die Vorhersagen sind durch die Setzungen bestimmt.
 - **Diskrete Schalter:** SÂ umgeklappt sin²θ₁₂ 0,344 (+6,4σ); N̂-Platzierung θ₁₃ 0,008; Zweig π/6 + φ Σm_ν 62,4 meV; Sektortausch 53,1 meV; ½ ln 3 statt Zählpostulat m_W −4,3 MeV; Z01 ↔ Z11 als einziger schwacher Schalter (θ₁₂ 0,3041 ↔ 0,3050).
 - Register unverändert, kein Status ändert sich. [Notiz mit Graph und Heatmap](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/abhaengigkeiten_modellgroessen_k525/Abhaengigkeiten_Modellgroessen.md)
+### OP1: Die Hopf-Lücke als Drehung in der Tiefe (30.11.2026, Test H303/k520)
+**Trägt teilweise** (Vorab add5445; zum großen Teil nicht blind; Python und Wolfram stimmen überein). Anlass: zweiter Teil der Entscheidung des Autors nach H301 („C dann B“).
+- **Die Zählgleichung enthält einen Term mit der Form eines Massenterms.** Die Casimir-Fläche ist a(j)² = (j + ½)² − ¼. Ein Feld wie in H301, dessen Phase nicht in der Zeit, sondern längs der Tiefe mit dem Gradienten q dreht, hat statische Lösungen mit der Abfallrate κ² = m_h² − (2q)² und die Schallgeschwindigkeit c² = κ²/m_h² (exakt). Mit m_h = j + ½ und 2q = ½ ist κ genau die Casimir-Fläche, der Lorentz-Faktor ist 2j + 1, und die Mode j = 0 sitzt an der Landau-Schwelle.
+- **Die Rollen sind vertauscht.** Der Hopf-Wert γ_L = 2 ist der Fall ohne Drehung (glattes Spektrum j + ½), nicht der masselose Fall. Das negative Massenquadrat muss in dieser Lesart gesetzt werden; die Lesart „Ablesung“ aus H301 überträgt sich nicht.
+- **Keine Zahl.** In der Familie √((j + ½)² − μ²) ist 2 − γ_L nicht proportional zu μ² (Koeffizient von (7 − 8 ln 2)/3 = 0,4849 auf 0,5412, plus 11,6 %). Neun Mittelwerte über die Gewichte der Zählgleichung treffen keines von neun Zielen aus β_sym (blind; Kontrolle 4 %). Ein Listentreffer (γ_L = 1 + √3/2, m_W 80,3742 GeV, +1,5σ) ist nicht begründet und wird nicht geführt.
+- **Stand:** Die −¼ ist dieselbe Zahl wie in −G² = 2C + ¼ (H288). Offen bleibt wie dort, warum M mit der Casimir-Fläche zählt. Register beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Ergebnis_H303_Hopf_Luecke_Massenterm.md)
+
+### OP1: Der Zahlentreffer m_H = √γ_L · m_Z hat keinen Grund und hängt am Maßstab (30.11.2026, Test H302/k519)
+**Widerlegt** (Vorab b51f4b8 mit Bilanz; überwiegend nicht blind, Zufallskontrolle blind; Python und Wolfram stimmen überein). Anlass: Der Autor hat nach H301 entschieden, zuerst den Zahlentreffer zu verfolgen.
+- **Was die Urrelation bedeutet.** λ⁰ = (g⁰² + g′⁰²)/8 ist genau das Quadrat der Eichladungsdichten (exakt). Im Bestand erzeugt das nichts: Das skalenfreie HC-Potential hat längs der flachen Richtung die Quartik 0, das rotierende Feld aus H301 gibt mit geeichter Phase keine Quartik, die Gewichts-Abbildung aus H82 skaliert nur, und in W2 ist λ Eingabe.
+- **Schleifen.** Mit den gemessenen Kopplungen (MS-bar, Startwerte bei M_t, eine Schleife) gilt λ = γ_L (g₂² + g_Y²)/8 genau bei 158,9 GeV, keinem Maßstab des Modells. Am vorab festgelegten Maßstab M_Z folgt M_h = 119,58 GeV (−5,6 GeV), bei M_h 122,92, bei M_t 125,95, bei v 128,93 GeV. Die Vorhersage läuft über die elektroschwache Skala um 10,8 GeV.
+- **Zufall (blind).** Für 13 % der zufälligen β′ gibt es einen Maßstab zwischen M_W und v, an dem die Relation exakt gilt.
+- **Stand:** Der Treffer aus H301 wird nicht weiter geführt. Register beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_urrelation_h302/Ergebnis_H302_Higgs_Urrelation.md)
 
 ### OP1: Das Higgs-Vakuum als Ablesung eines Fundamentalfelds aus M (30.11.2026, Test H301/k518)
 **Widerlegt als Quelle der Zahlen** (Vorab bcc2d8e mit Bilanz; teilweise nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Idee des Autors, das gemessene Higgs-Feld könnte die Ablesung eines anders aussehenden Fundamentalfelds aus unserer Perspektive sein; β_sym wäre dann unser Bewegungszustand gegen dieses Feld.
@@ -17,6 +30,13 @@
 - **Higgs-Masse.** Zwölf Vorhersagen aus drei Mechanismen und vier gesetzten Urrelationen: ein Treffer, √γ_L · m_Z = 124,52 GeV (−0,54 %), mit der Gewichts-Abbildung aus H82 und der neuen Setzung m_H⁰ = m_Z. Er war nicht blind und liegt auf Zufallsniveau (18 % der zufälligen β′ haben einen Treffer).
 - **Nicht in der Raumzeit.** Als Feld in der Raumzeit gäbe Modell K eine impulsabhängige rekonstruierte Higgs-Masse (144,6 GeV bei 100 GeV Impuls, 335,8 GeV bei 1 TeV); das ist ausgeschlossen. Das Bild hätte nur in einer inneren Richtung Platz.
 - **Stand:** Register beim Zählpostulat, OP1 offen. Die Wahl ist gewandert (β_sym ↦ m₀²/ω², dazu λ₀), nicht kleiner geworden. Empfehlung an den Autor: Strang anhalten; als offene Frage bleibt, ob die Lücke zum Hopf-Wert als Massenterm lesbar ist. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_ablesung_h301/Ergebnis_H301_Higgs_Ablesung.md)
+
+### Companion-Runde v4.10.0-r85 (30.11.2026): Register v5.8.0, Version v5.8.0 in Vorbereitung
+Runde r85 ist das datierte Vorhersage-Register der nächsten Version v5.8.0 (Stand 30.11.2026), Nachfolger von r80 mit Nachtrag r81.8. Keine Rechnung.
+- **Alle Vorhersagezeilen von v5.7.0 bleiben unverändert** (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).
+- Schärfer beschrieben sind nur die Eingaben: SÂ ⇔ Lage „keine Gerade“ (gesetzt, r82.15, r84), Orthonormalität numerisch (r84.1), Achse von Konvention F als Konvention (r83.3), φ gemessen (r82.9–r82.12). Die Rapiditätslesart ½ ln 3 bleibt Alternativlesart.
+- Mit v5.8.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): deutscher Preprint 0.7.0, „One Object, Three Frames“ 1.4.0, QAM-Paper 1.1.0.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r85_vorhersage_register_v5_8_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.8.0/README.md)
 
 ### Companion-Runde v4.10.0-r84 (30.11.2026): Lage der Generationen nicht begründet, Strang angehalten (H298, H299, H300)
 Der Autor hat den Strang „Grund für die Lage der Generationen“ am 30.11.2026 angehalten. Die Runde r84 hält die drei Tests im Companion fest
