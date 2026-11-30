@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP1: Die Hopf-Lücke als Drehung in der Tiefe (30.11.2026, Test H303/k520)
+**Trägt teilweise** (Vorab add5445; zum großen Teil nicht blind; Python und Wolfram stimmen überein). Anlass: zweiter Teil der Entscheidung des Autors nach H301 („C dann B“).
+- **Die Zählgleichung enthält einen Term mit der Form eines Massenterms.** Die Casimir-Fläche ist a(j)² = (j + ½)² − ¼. Ein Feld wie in H301, dessen Phase nicht in der Zeit, sondern längs der Tiefe mit dem Gradienten q dreht, hat statische Lösungen mit der Abfallrate κ² = m_h² − (2q)² und die Schallgeschwindigkeit c² = κ²/m_h² (exakt). Mit m_h = j + ½ und 2q = ½ ist κ genau die Casimir-Fläche, der Lorentz-Faktor ist 2j + 1, und die Mode j = 0 sitzt an der Landau-Schwelle.
+- **Die Rollen sind vertauscht.** Der Hopf-Wert γ_L = 2 ist der Fall ohne Drehung (glattes Spektrum j + ½), nicht der masselose Fall. Das negative Massenquadrat muss in dieser Lesart gesetzt werden; die Lesart „Ablesung“ aus H301 überträgt sich nicht.
+- **Keine Zahl.** In der Familie √((j + ½)² − μ²) ist 2 − γ_L nicht proportional zu μ² (Koeffizient von (7 − 8 ln 2)/3 = 0,4849 auf 0,5412, plus 11,6 %). Neun Mittelwerte über die Gewichte der Zählgleichung treffen keines von neun Zielen aus β_sym (blind; Kontrolle 4 %). Ein Listentreffer (γ_L = 1 + √3/2, m_W 80,3742 GeV, +1,5σ) ist nicht begründet und wird nicht geführt.
+- **Stand:** Die −¼ ist dieselbe Zahl wie in −G² = 2C + ¼ (H288). Offen bleibt wie dort, warum M mit der Casimir-Fläche zählt. Register beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Ergebnis_H303_Hopf_Luecke_Massenterm.md)
+
 ### OP1: Der Zahlentreffer m_H = √γ_L · m_Z hat keinen Grund und hängt am Maßstab (30.11.2026, Test H302/k519)
 **Widerlegt** (Vorab b51f4b8 mit Bilanz; überwiegend nicht blind, Zufallskontrolle blind; Python und Wolfram stimmen überein). Anlass: Der Autor hat nach H301 entschieden, zuerst den Zahlentreffer zu verfolgen.
 - **Was die Urrelation bedeutet.** λ⁰ = (g⁰² + g′⁰²)/8 ist genau das Quadrat der Eichladungsdichten (exakt). Im Bestand erzeugt das nichts: Das skalenfreie HC-Potential hat längs der flachen Richtung die Quartik 0, das rotierende Feld aus H301 gibt mit geeichter Phase keine Quartik, die Gewichts-Abbildung aus H82 skaliert nur, und in W2 ist λ Eingabe.
