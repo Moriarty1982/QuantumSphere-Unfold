@@ -1,8 +1,9 @@
-"""Machine-checkable prediction registers (v4.10.0-r75 for v5.6.0, v4.10.0-r80 for v5.7.0).
+"""Machine-checkable prediction registers (v4.10.0-r75 for v5.6.0, v4.10.0-r80 for v5.7.0, v4.10.0-r85 for v5.8.0).
 
 The register in ``data/register_v5_6_0.json`` copies r75.2-r75.4 of the
 Companion, ``data/register_v5_7_0.json`` copies r80.2-r80.5 (successor; r75 stays
-frozen and visible): every prediction is its own entry with version, DOI, fixing date,
+frozen and visible), ``data/register_v5_8_0.json`` copies r85.2-r85.4 (every row of
+v5.7.0 unchanged, inputs restated after r82-r84): every prediction is its own entry with version, DOI, fixing date,
 deciding data, refutation criterion and the classification of its inputs
 (derived / set / measured / post hoc).  Each entry has a SHA-256 hash over its
 content, its dependency row and the version identity; the register hash covers
@@ -10,7 +11,8 @@ all entry hashes.  The frozen hash is a constant of this module, so any
 readjustment of a published register changes the hash and is refused.
 Corrections live in ``data/register_corrections.json`` (append-only) and take
 effect only in the next version (r75.1(c)); the v5.7.0 register lists the rows it
-changes against v5.6.0 with their reason (``changes``, ``withdrawn``, r80.5).
+changes against v5.6.0 with their reason (``changes``, ``withdrawn``, r80.5); the v5.8.0 register lists
+descriptive changes of inputs (``values_change: false``) and read-outs recorded but not registered (``not_registered``).
 
 Recipe ``register.compare-measurement`` compares a new measurement with the
 frozen entry: it checks the hash, the date (the version fixed before the
@@ -22,6 +24,7 @@ Criteria without a numerical form are returned as guards, never decided.
     python -m qam.recipes.prediction_register qam        # rewrite the QAM record
     python -m qam.recipes.prediction_register show H227-sum-mnu
     python -m qam.recipes.prediction_register show Full-s12 --version v5.7.0
+    python -m qam.recipes.prediction_register show Full-s12 --version v5.8.0
 """
 
 import argparse
@@ -37,19 +40,26 @@ from qam.recipes import outcome
 from qam.store.blindness import blindness_findings
 
 DATA = Path(__file__).resolve().parent / "data"
-REGISTERS = {"v5.6.0": "register_v5_6_0.json", "v5.7.0": "register_v5_7_0.json"}
-QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam", "v5.7.0": "register_v5_7_0.qam"}
+REGISTERS = {"v5.6.0": "register_v5_6_0.json", "v5.7.0": "register_v5_7_0.json", "v5.8.0": "register_v5_8_0.json"}
+QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam", "v5.7.0": "register_v5_7_0.qam", "v5.8.0": "register_v5_8_0.qam"}
+LATEST = "v5.8.0"
 CORRECTIONS = "register_corrections.json"
 # Frozen register hashes.  Changing a published register must fail here; a new
 # version gets a new file and a new line (r75.1(c)).  v5.7.0 is frozen at its Stand of
 # 29 Nov 2026 (r80) with "to be reserved" as DOI; filling in the reserved DOI and the
-# package commit before publication changes the hash once and is a release step.
+# package commit before publication changes the hash once and is a release step.  v5.8.0 is frozen at its Stand
+# of 30 Nov 2026 (r85) in the same way: DOI and companion records "to be reserved", package commit to be set.
 FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d",
-          "v5.7.0": "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"}
-# Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged).
-OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes")
+          "v5.7.0": "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e",
+          "v5.8.0": "41b1a597bcc33730ed46fce8b6fafae42b3ddb3b9fc26ead4c662ce9a5738fdd"}
+# Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
+# not_registered, so its hash is unchanged too).
+OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")
 CHANGE_STATES = ("unchanged", "changed", "new")
 REASONS = ("model progress", "error")
+# A change that moves no value (values_change: false) may also rest on a decision of the author, e.g. a convention
+# (r85.4: axis of Convention F, r83.3); a correction of a value needs one of REASONS (r75.1(c)).
+DESCRIPTIVE_REASONS = REASONS + ("author decision",)
 FORMAT = "qsc-prediction-register/1"
 CLASSES = ("derived", "set", "measured", "post_hoc")
 RULE_KINDS = {"z", "band_z", "category", "limit_below", "detection_above", "interval_above",
@@ -154,8 +164,12 @@ def validate(register):
         if item["id"] in seen:
             raise ValueError(f"Withdrawn entry {item['id']} is still listed")
     for item in register.get("withdrawn", []) + register.get("changes", []):
-        if item["reason"] not in REASONS:
-            raise ValueError(f"Change reason must be one of {', '.join(REASONS)} (r75.1(c))")
+        allowed = DESCRIPTIVE_REASONS if item.get("values_change") is False else REASONS
+        if item["reason"] not in allowed:
+            raise ValueError(f"Change reason must be one of {', '.join(allowed)} (r75.1(c))")
+    for item in register.get("not_registered", []):
+        if not {"what", "value", "status"} <= set(item):
+            raise ValueError("A read-out that is not registered needs what, value and status")
 
 
 def entry_identity(register, entry):
@@ -471,7 +485,7 @@ def main(argv=None):
     commands.add_parser("hashes", help="print register and entry hashes")
     show = commands.add_parser("show", help="print one entry with its hash and QAM claim hash")
     show.add_argument("entry")
-    show.add_argument("--version", default="v5.6.0")
+    show.add_argument("--version", default="v5.6.0", choices=sorted(REGISTERS))
     args = parser.parse_args(argv)
     if args.command == "verify":
         problems = verify()

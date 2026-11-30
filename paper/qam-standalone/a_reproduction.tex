@@ -47,6 +47,7 @@ python -m qam.examples.zuse_machine.hdl.check --report build/hdl-comparison.md
 python -m qam.recipes.prediction_register verify
 python -m qam.recipes.prediction_register show Full-s12 --version v5.7.0
 python -m qam.boot.secure_boot --report
+python -m qam.boot.secure_boot --kernel kernel-v4
 python -m qam.tools.readout_db mma scripts/qsc_audit/examples/framework_context.json \
     qam/recipes/examples/register_compare_mml.json --summary
 python -m pytest qam/recipes qam/boot qam/store/test_frame_premises.py
@@ -64,6 +65,17 @@ python -m qam.examples.coprocessor.synth_check
 \end{lstlisting}
 The commands for the further checks of Table~\ref{tab:coprocessor} are listed in the README of
 \texttt{qam/examples/coprocessor}.
+
+\paragraph{Fascicle 3: registers, boot and frame maps through MCP.} The research tools without a model, their tests, and the check
+through the protocol itself (the last needs the MCP Python SDK and the store dependencies of \texttt{qam/store/requirements.txt}):
+\begin{lstlisting}
+python -m qam.tools.research_mcp list-registers
+python -m qam.tools.research_mcp compare-registers \
+    '{"previous": "v5.6.0", "current": "v5.7.0"}'
+python -m qam.tools.research_mcp boot '{"kernel": "kernel-v4"}'
+python -m pytest qam/tools/test_research_mcp.py
+python mcp/check_research_stdio.py
+\end{lstlisting}
 
 \paragraph{Fascicle 4: figures.}
 \begin{lstlisting}

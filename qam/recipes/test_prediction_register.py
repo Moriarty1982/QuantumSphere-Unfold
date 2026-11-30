@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
 FROZEN_V570 = "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"
+FROZEN_V580 = "41b1a597bcc33730ed46fce8b6fafae42b3ddb3b9fc26ead4c662ce9a5738fdd"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -149,6 +150,78 @@ class RegisterV570(unittest.TestCase):
         # The same measurement still runs against the frozen v5.6.0 row of H206-H208 (r75.1(d)).
         frozen = pr.compare_measurement(request("H206-H208-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO")))
         self.assertEqual(frozen["result"]["verdict"], "undecided")
+
+
+class RegisterV580(unittest.TestCase):
+    """Register r85 (v5.8.0): every row of v5.7.0 unchanged; v5.6.0 and v5.7.0 stay frozen and unchanged."""
+
+    def setUp(self):
+        self.old = pr.load_register("v5.7.0")
+        self.new = pr.load_register("v5.8.0")
+
+    def test_frozen_and_successor(self):
+        self.assertEqual(pr.FROZEN["v5.8.0"], FROZEN_V580)
+        self.assertEqual(pr.check_frozen(self.new), FROZEN_V580)
+        self.assertEqual(pr.check_frozen(self.old), FROZEN_V570)
+        self.assertEqual(pr.check_frozen(pr.load_register("v5.6.0")), FROZEN_V560)
+        self.assertEqual(pr.LATEST, "v5.8.0")
+        self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
+        self.assertEqual((self.new["round"], self.new["published"], self.new["doi"]),
+                         ("v4.10.0-r85", "2026-11-30", "to be reserved"))
+        self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
+                         ("v5.7.0", self.old["doi"]))
+        self.assertEqual(set(self.new["companion_records"].values()), {"to be reserved"})
+
+    def test_every_row_of_v570_unchanged(self):
+        old = {e["id"]: e for e in self.old["entries"]}
+        self.assertEqual([e["id"] for e in self.new["entries"]], [e["id"] for e in self.old["entries"]])
+        for entry in self.new["entries"]:
+            self.assertEqual(entry["change"], "unchanged")
+            self.assertEqual({k: v for k, v in entry.items() if k != "change"},
+                             {k: v for k, v in old[entry["id"]].items() if k != "change"})
+        self.assertEqual(self.new["withdrawn"], [])
+        # Only the full-model row is restated (S-A-hat <=> position (N), orthonormality numerical); measured keys stay.
+        changed = sorted(n for n in self.old["dependencies"]
+                         if self.old["dependencies"][n] != self.new["dependencies"][n])
+        self.assertEqual(changed, ["full-model"])
+        row, before = self.new["dependencies"]["full-model"], self.old["dependencies"]["full-model"]
+        self.assertEqual((row["measured_keys"], row["post_hoc"], row["frame"]),
+                         (before["measured_keys"], before["post_hoc"], before["frame"]))
+        self.assertTrue(any("position (N)" in item and "S-A-hat" in item for item in row["set"]))
+
+    def test_descriptive_changes_move_no_value(self):
+        changes = {c["row"]: c for c in self.new["changes"]}
+        self.assertEqual(len(changes), 5)
+        self.assertTrue(all(c["values_change"] is False for c in changes.values()))
+        self.assertEqual(changes["r80.2: axis of Convention F"]["reason"], "author decision")
+        self.assertEqual(changes["r81.8: sign bit S-A-hat"]["reason"], "model progress")
+        broken = copy.deepcopy(self.new)
+        broken["changes"][2]["values_change"] = True
+        with self.assertRaises(ValueError):
+            pr.validate(broken)
+        # No correction is entered in v5.8.0: no value moved.
+        self.assertFalse(any(item.get("entered_in") == "v5.8.0" for item in pr.load_corrections()))
+        mw = [item for item in self.new["not_registered"] if item["what"].startswith("alternative m_W reading")]
+        self.assertEqual([item["value"] for item in mw], ["80.3572 GeV"])
+        self.assertNotIn("80.3572", json.dumps(self.new["entries"]))
+
+    def test_qam_record_v580(self):
+        path = pr.DATA / "register_v5_8_0.qam"
+        _, claims, _, errors = verify(str(path))
+        self.assertEqual(errors, [])
+        text, claim_hashes = pr.qam_record(self.new)
+        self.assertEqual(path.read_text(encoding="utf-8"), text)
+        claim = {c["key"]: c for c in claims}["pred_Full_s13"]
+        self.assertEqual(set(claim["inputs"]), {"phi", "pole_masses", "dm2_21", "dm2_31"})
+        self.assertNotEqual(claim_hashes["Full-s13"], pr.qam_record(self.old)[1]["Full-s13"])
+
+    def test_compare_against_v580(self):
+        ok = pr.compare_measurement(request("Full-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO"),
+                                            version="v5.8.0"))
+        self.assertEqual((ok["result"]["verdict"], ok["result"]["register"]["version"]), ("compatible", "v5.8.0"))
+        self.assertEqual(ok["result"]["entry"]["introduced_by"], [])
+        mw = pr.compare_measurement(request("H15-mW", value("m_W", "80.3800", "0.0050"), version="v5.8.0"))
+        self.assertEqual(mw["result"]["verdict"], "refuted")
 
 
 class Comparison(unittest.TestCase):

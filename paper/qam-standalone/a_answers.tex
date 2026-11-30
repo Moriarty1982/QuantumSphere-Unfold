@@ -1,7 +1,7 @@
 \section{Answers to the exercises}\label{app:answers}
 
-Answers marked \emph{Check} name a command or request and the outcome we obtained on 29 November 2026 with the repository at the state
-of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
+Answers marked \emph{Check} name a command or request and the outcome we obtained on 29 November 2026 (for the checks added in
+version~1.1.0, and for those repeated then, on 30 November 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
 \texttt{--db}. A receipt hash depends on the context and the implementation; the outcome and the result do not.
 
 \newcommand{\anslist}[1]{\par\medskip\noindent\textbf{Section~\ref{#1}.}\begin{enumerate}[label=\textbf{\ref{#1}.\arabic*.},leftmargin=3.2em,itemsep=2pt]}
@@ -127,6 +127,14 @@ register hash changes unless two different inputs collide; the assumption is col
 with sorted keys, so exchanging two entries leaves the hash unchanged (we checked this by swapping the first two entries of v5.6.0).
 For a register this is harmless, because its entries are independent predictions identified by name. In a record the order carries
 meaning: rule (R1) requires every premise to come before its use.
+\item \emph{Check:} \texttt{python3 -m qam.boot.secure\_boot --kernel kernel-v4} reports ``kernel kernel-v4 a60458bb5c3930fb: 67
+statements, 4 rejections'': the four full-model entries \texttt{Full-s12}, \texttt{Full-s13}, \texttt{Full-s23} and \texttt{Full-delta} of
+register~5.7.0, each because its set premise, the named sign setting, does not lead back to the kernel. Kernel~v4 was sealed before that
+setting was named, and a sealed kernel is never changed; the rejection says exactly which listed premise is missing, and kernel~v5, which
+lists it, boots with zero rejections.
+\item Against 5.8.0 if it appears after 5.8.0 has been published, against 5.7.0 if it appears between the two publications: the version
+fixed before the measurement is the test. Without a version of its own, a measurement could not be shown to postdate the latest statement
+of the model, and the descriptive changes of inputs and the read-outs that were deliberately not registered would have no dated place.
 \anslistend
 
 \anslist{sec:f2}
@@ -155,9 +163,23 @@ rejection would mean that a prediction is declared stronger than its premises, l
 \item A \texttt{claim} about the implementation, with status \st{computed}; it says nothing about the status of the physical statement
 the circuit is meant to model.
 \item It may return the kernel version, the seal, the number of statements checked and the list of rejections with reasons. It must not
-change a kernel, write a seal or mark a rejection as accepted.
+change a kernel, write a seal or mark a rejection as accepted. The tool \texttt{run\_secure\_boot} does exactly this: it returns
+whether the boot passed, every rejection, the counts per kind, the kernel entries each statement rests on and whether the stored boot
+report is in sync, and it does not rewrite that report.
 \item For example: export each record a second time through an independent printer and require that the Lean checker's parse, printed
 back, equals the input byte for byte; or run a second parser in another language and compare the parsed entries.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.research_mcp compare-registers \
+    '{"previous": "v5.6.0", "current": "v5.7.0"}'
+\end{lstlisting}
+reports 22 entries unchanged, 5 new and 1 withdrawn, and \texttt{consistent: true}: no entry disagrees with the change label the newer
+register gives it. One dependency row moved while no value moved; the tool compares the rows separately for this reason.
+\item The tool refuses the second step and returns \texttt{ok: false}, naming the map and the frame: the quarter turn is declared only
+from $M$ to $T$, so after the first step the value is in $T$, where the quarter turn is not declared (its inverse is not registered
+either). Multiplying by $i$ twice would give $-z$ as a number, but the record contains no declared map that takes a value from $T$ by a
+quarter turn, so the number would rest on an undeclared frame change; that is what rule (R4) forbids. \emph{Check:} the test
+\texttt{python -m pytest qam/tools/test\_research\_mcp.py} requires this refusal (13 tests passed).
 \anslistend
 
 \anslist{sec:f4}

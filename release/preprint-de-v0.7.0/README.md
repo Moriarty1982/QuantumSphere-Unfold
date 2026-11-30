@@ -1,0 +1,59 @@
+# Deutscher Preprint, Fassung 0.7.0: Release-Paket
+
+**Status (30.11.2026): Entwurf; vorbereitet, nicht reserviert, nicht hochgeladen, nicht veröffentlicht.** Es gibt keinen Zenodo-Entwurf und
+keine Version-DOI für 0.7.0. Jeder Zenodo-Schritt (Reservierung, Upload, Veröffentlichung) und die Entscheidung, dass diese Fassung erscheint,
+brauchen die ausdrückliche Freigabe des Autors (`AGENTS.md`). Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.6.0 vom 29.11.2026,
+[Record 24648449](https://zenodo.org/records/24648449), DOI 10.5281/zenodo.24648449 (75 Seiten). Ältere Fassungen bleiben sichtbar.
+
+- Quelle: `paper/preprint-de/` (Fassung 0.7.0, Entwurf; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` leer bis zur
+  Reservierung, dann erscheint auf Titelseite, Zusammenfassung und Literatur jeweils die DOI statt „Version-DOI wird reserviert“). Seitenzahl nach
+  dem ersten Build eintragen (in der Vorbereitung stand kein pdfLaTeX zur Verfügung).
+- Grundlage: Companion v5.8.0 (Runden v4.10.0-r82 bis r84, H281–H300, und Register r85, Stand 30.11.2026; Version-DOI noch nicht reserviert;
+  Vorgänger v5.7.0, 10.5281/zenodo.24648448). Auf demselben Stand: „One Object, Three Frames“ 1.4.0 (Vorgänger 1.3.0, 10.5281/zenodo.24648450) und
+  das QAM-Paper 1.1.0 (Vorgänger 1.0.0, 10.5281/zenodo.24655030), beide noch nicht reserviert.
+- Metadaten: `release/zenodo/metadata_preprint_de_0_7_0.json` (isVersionOf 24405552, isNewVersionOf 0.6.0 24648449, isSupplementTo Companion
+  v5.8.0, references Companion v5.7.0, „One Object, Three Frames“ 1.4.0, QAM-Paper 1.1.0 und Repository). Die drei noch nicht reservierten DOIs
+  stehen dort als Platzhalter `10.5281/zenodo.RESERVE-COMPANION-V5.8.0`, `10.5281/zenodo.RESERVE-OOTF-1.4.0` und
+  `10.5281/zenodo.RESERVE-QAM-PAPER-1.1.0`; vor dem Upload ersetzen, sonst lehnt Zenodo die Metadaten ab.
+- Payload: `Quantum_Sphaera_Preprint_0.7.0.pdf` (noch zu bauen, nach der Reservierung mit Version-DOI auf der Titelseite) und `SHA256SUMS.txt`.
+- Beschreibung, Kurzfassung und Prüfliste: `paper/preprint-de/ZENODO.md`.
+
+## Änderungen gegenüber 0.6.0
+
+Quelle jeder Änderung ist eine Companion-Runde (`sources/research/parts/v4100-post-release-layers.tex`, r82 bis r85); der Artikel gibt sie
+verkürzt wieder, der Companion ist maßgeblich. Kein offenes Problem ist geschlossen, kein Guard aufgehoben, keine Vorhersage entschieden. Die
+Änderungen stehen mit Begründung im Anhang D.1 des Artikels.
+
+- **Runden r82 und r83** (H281–H297; bereits im Entwurf nach PR #506 eingearbeitet): Gründe für u² = 0 gesucht (fünf Umbenennungen, kein Grund;
+  Eingabe ½ = Gewicht des Spin-Lifts in G, H288); komplexe Sprache ℂ ⊕ ℂ⁷, Sichtbarkeitssatz, φ keine Streuung; Vorzeichenbit SÂ ⇔ Lage N der
+  Generationen (r82.15); Ganghöhe der gekräuselten Wand keine Skala (H283); Frames auf der Achse b_S nach Konvention des Autors (r83, H297).
+- **Runde r84** (H298–H300, je trägt teilweise), neu in 5.10 als Absatz „Kein Grund für die Lage; zwei Bilder, eine Bahn“ und kurz in 5.9:
+  Orthonormalität der Generationsrichtungen folgt numerisch (600 von 600 Suchläufen); Lage N ⇔ gemeinsame Parität als Automorphismus ⇔ keine
+  Kernanteile ungerader Wörter ⇔ FJ = 0, Abgeschlossenheit wählt G; die Paritäten sind als Symmetrie mit den Auslesen unverträglich (Spiegelspektrum
+  0,0375 / 0,525, R = 0,05332, kein Bild des vollen Modells im Fenster); x_ν = 2φ widerlegt; Θ = ψ∘g erzeugt die drei Felder als Bahn, C(d) hat das
+  Spektrum der zirkulanten Massenmatrix (0,016958 / 0,243844 gegen gemessen 0,016958 / 0,243847), ein Vorzeichen bleibt gesetzt; umlaufender Strom
+  als Erzeuger widerlegt; keine Auswahl der Lage (Rest sin 6φ = 0,2352 in beiden Lagen); Strang am 30.11.2026 vom Autor angehalten. Die in r84.3
+  berichtigte Lesart im Urteil von H298 erscheint nicht im Text (nur in D.1 unter „Zurückgezogen“ als Forschungsnotiz genannt).
+- **Register r85** (Stand 30.11.2026): Abschnitt 5.11 „Vorhersagen dieser Fassung (Stand 30. November 2026)“, Label `sec:predictions-0-7`. Alle
+  Zeilen und Werte unverändert, keine neue Vorhersage; Eingabetabelle mit drei neuen Zeilen (Orthonormalität: Folge, numerisch; Bahn unter Θ:
+  gleichwertige Lesart; Achse der Konvention F: Konvention des Autors), Vorzeichenbit ⇔ Lage N ohne Grund, φ mit vier ausgeschlossenen Ursprüngen;
+  Alternativlesart m_W = 80,3572 GeV weiter nicht registriert, Ablesungen aus r82.2 (β = 0,548959, m_W = 80,3421 GeV; β = 0,537511) festgehalten,
+  nicht registriert; Schranke m_W ≥ 80,3572 GeV kein Test.
+- **Anhang D:** D.1 „Fassung 0.7.0 gegenüber Fassung 0.6.0“ (Neu / Korrigiert mit Begründung: Lage der Frames und Port-Einheit nach Konvention
+  des Autors, Beschreibung der Eingaben nach r85.4 / Zurückgezogen: keine Aussage); D.2 unverändert (0.6.0 gegenüber 0.5.0); D.3 neu: Register der
+  Fassung 0.6.0 im Wortlaut des Tags `preprint-de-v0.6.0` (`bd7f54b3`) mit Hinweis auf die DOI 10.5281/zenodo.24648449; D.4 Register der Fassung
+  0.5.0; D.5 frühere Fassungen, neu mit 0.6.0.
+- Titelseite „Fassung 0.7.0 (Entwurf) · 30. November 2026“; Zusammenfassung nennt r84, das Register r85, den Vorgänger 0.6.0, Companion v5.8.0,
+  „One Object, Three Frames“ 1.4.0 und den QAM-Artikel 1.1.0. Abschnitt 1.4 verweist auf den QAM-Artikel. Neue Literatureinträge `layerr84`
+  (gepinnt auf 891c072c), `layerr85` (Link auf `main`, vor dem Release pinnen) und `qampaper`; `oneobject` auf 1.4.0; `layersr76r80` und `layerr81`
+  tragen die DOI von v5.7.0 jetzt fest; `layerr82` und `layerr83` „erscheint mit Companion v5.8.0“.
+
+## Nächste Schritte mit Freigabe des Autors
+
+1. Merge der Vorbereitung (Dauerauftrag: bei grüner CI).
+2. Reservierung als neue Fassung von 24648449, danach nur noch `deposition_id`. Companion v5.8.0, „One Object, Three Frames“ 1.4.0 und das
+   QAM-Paper 1.1.0 reservieren (eigene Records) und die DOIs in `\companionvdoi`, `\oneobjectvdoi`, `\qampapervdoi` und in der Metadaten-Datei
+   eintragen.
+3. `\versiondoi` setzen, `layerr85` und die SOURCES-Zeile zu r85 auf den Merge-Commit pinnen, „(Entwurf)“ entfernen, PDF bauen (0 Overfull,
+   besonders die Tabellen in 5.11 und D.3), Prüfsumme.
+4. Upload, Prüfung des Entwurfs und der Vorschau, Veröffentlichung mit endgültigem Datum, Vorschau erneut prüfen.
