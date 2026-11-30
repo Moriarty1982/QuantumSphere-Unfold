@@ -26,7 +26,7 @@ Ein erster Test dieser Skizze (H48) zeigt eine Grenze: In der einfachsten Redukt
 
 ## OP1: Woher kommt $\beta_{\mathrm{sym}}$?
 
-**Gemeinsame Erkundung mit OP4 (30.11.2026).** Ein Potential für zwei gekoppelte Flavons wählt unter benannten Kopplungen ein stabiles Vakuum. Die Identifikation seiner neutralen Komponenten mit $B$ und $\sqrt{E^2-B^2}$ sowie die Kalibrierung auf den Registerwert bleiben Eingaben. Damit ist der Versatz im Modell reproduzierbar. Seine Herkunft aus dem Companion bleibt offen. [Erkundung](../notes/research/op1_op4_variationsansatz/README.md).
+**Gemeinsame Erkundung mit OP4 (30.11.2026).** Ein Potential für zwei gekoppelte Flavons wählt unter benannten Kopplungen ein stabiles Vakuum. Die Identifikation seiner neutralen Komponenten mit $B$ und $\sqrt{E^2-B^2}$ sowie die Kalibrierung auf den Registerwert bleiben Eingaben. Damit ist der Versatz im Modell reproduzierbar. Seine Herkunft aus dem Companion bleibt offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/417472a62c9ebc5794b63cc6685e6e283de3cfb0/notes/research/op1_op4_variationsansatz/README.md).
 
 $\beta_{\mathrm{sym}} \approx 0{,}549$ wird aus zwei veröffentlichten Barbero–Immirzi-Werten gebildet und eingesetzt. Die Zähl-Lesart (r63) liest es als Verhältnis einer Minimal-Spin-Zählung (Tachyon) zu einer Voll-Spin-Zählung (Materie). Sie trifft das aus der Leptonmischung gewonnene Fenster. Allerdings nur mit der U(1)-Behandlung der Horizontzustände; die besser begründete SU(2)-Behandlung gibt 0,604 (r68).
 
@@ -827,7 +827,7 @@ Die im Zweischritt-Test angegebene geometrische Verschärfung senkt beide Obergr
 
 ## OP4: Herkunft der Mischungswinkel
 
-**Vakuumausrichtung im Zweifamilienmodell (30.11.2026, Erkundung).** Zwei Flavons bestimmen die geladene und neutrale Eigenrichtung desselben Modells. Die Baumordnungs-Auslese lässt sich auf $|U_{e2}|^2=\beta_{\mathrm{sym}}^2$ kalibrieren. Der Überlapp läuft danach mit der Energieskala, und das endliche Seesaw-Matching dreht zusätzlich die geladene Eigenrichtung. Das korrigierte Zahlenbeispiel bleibt eine Kalibrierung. Drei Familien, native Feldzuordnung und vollständige Rückwirkung bleiben offen. [Erkundung](../notes/research/op1_op4_variationsansatz/README.md).
+**Vakuumausrichtung im Zweifamilienmodell (30.11.2026, Erkundung).** Zwei Flavons bestimmen die geladene und neutrale Eigenrichtung desselben Modells. Die Baumordnungs-Auslese lässt sich auf $|U_{e2}|^2=\beta_{\mathrm{sym}}^2$ kalibrieren. Der Überlapp läuft danach mit der Energieskala, und das endliche Seesaw-Matching dreht zusätzlich die geladene Eigenrichtung. Das korrigierte Zahlenbeispiel bleibt eine Kalibrierung. Drei Familien, native Feldzuordnung und vollständige Rückwirkung bleiben offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/417472a62c9ebc5794b63cc6685e6e283de3cfb0/notes/research/op1_op4_variationsansatz/README.md).
 
 **H125, 24.11.2026 (Vorab 76f7a6c):** Die Familien-su(2) aus r14.4 ist auf den Leptonen relativ zum Lorentz-Spin das komplex konjugierte Dublett ([R_e7, R_e8] = −2R_e15), auf den Quarks nicht (+2R_e15); die Bargmann-Invarianten sind 1/4 ∓ i/4 (Stufe A, nicht blind, k252). Das relative Vorzeichen ist frei von der Konvention i ↦ −i. Unter der Setzung S1 folgt sin δ_PMNS < 0 bei J_CKM > 0; offen bis zu einer 3σ-Bestimmung (Frist 2035). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/predictions/Ergebnis_H125_Relatives_CP_Vorzeichen.md)
 
