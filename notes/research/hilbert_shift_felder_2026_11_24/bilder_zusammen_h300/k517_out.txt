@@ -1,0 +1,66 @@
+==============================================================================================================
+H300 (k517)  Die zwei Bilder der Generationen zusammenfuehren
+==============================================================================================================
+
+T1 (nicht blind): psi, g, tau als Automorphismen; Bahn eines Feldes
+  psi = Phase 2pi/3 auf den Richtungen, Kern fest: Automorphismus-Defekt 5.6e-16; psi^3 = 1: True
+     Phase 0.3000: Defekt 0.860     Phase 1.0472: Defekt 1.732     Phase 1.5708: Defekt 1.000     Phase 3.1416: Defekt 2.000
+  Komplexe Struktur I (u(th) -> u(th + pi/2)) gegen G auf den Richtungen: |I - 2G| = 2.0e+00, |I + 2G| = 6.1e-17
+  (N) g: e1 -> e2 -> e4 -> e1 (eindeutig): Defekt g 0.0e+00, g^3 = 1: True, g n_k = n_k+1: True; Eigenwerte auf Im O: {'1': 3, 'w': 2, 'w*': 2}; tau = psi g: Defekt 5.6e-16, Ordnung 3: True; |tau^k U_0 - U_k| = 1.1e-16
+  (G): Suche nach g der Ordnung 3 mit e1 -> e2 -> e1e2 -> e1 (300 Starts): 159 Loesungen; nach Dimension des festen Raums in Im O: dim 1: 18 Loesungen (verschiedene: 1), dim 3: 141 Loesungen (verschiedene: 141)
+  (G) g mit festem Raum der Dimension 1: Defekt g 2.2e-16, g^3 = 1: True, g n_k = n_k+1: True; Eigenwerte auf Im O: {'1': 1, 'w': 3, 'w*': 3}; tau = psi g: Defekt 5.6e-16, Ordnung 3: True; |tau^k U_0 - U_k| = 1.1e-16
+  (G) g mit festem Raum der Dimension 3: Defekt g 2.2e-16, g^3 = 1: True, g n_k = n_k+1: True; Eigenwerte auf Im O: {'1': 3, 'w': 2, 'w*': 2}; tau = psi g: Defekt 7.8e-16, Ordnung 3: True; |tau^k U_0 - U_k| = 1.1e-16
+  Bild aus H247 (g = 1, eine Richtung): tau = psi; |psi^k u(-delta, p) - u(2pi k/3 - delta, p)| = 1.1e-16
+
+T2: Massen-Operator C(1, d) = 1 + (1/sqrt2)(e^{Id} g + (e^{Id} g)^-1) gegen den Zirkulanten des Modells
+  (N): Spann der drei Richtungen ist invariant (Rest 0.0e+00); Eigenwerte [0.04035  0.04035  0.580212 0.580212 2.379438 2.379438]
+  (G), fester Raum 1: Spann der drei Richtungen ist invariant (Rest 0.0e+00); Eigenwerte [0.04035  0.04035  0.580212 0.580212 2.379438 2.379438]
+  (G), fester Raum 3: Spann der drei Richtungen ist invariant (Rest 0.0e+00); Eigenwerte [0.04035  0.04035  0.580212 0.580212 2.379438 2.379438]
+  Zirkulant des Modells bei rho = 1, d = delta* + 2pi/3: [0.04035  0.580212 2.379438]  (jeder Eigenwert oben doppelt: reelle Dimension 6)
+  Verhaeltnisse |l|: 0.016958, 0.243844; gemessen sqrt(m_e/m_tau) = 0.016958, sqrt(m_mu/m_tau) = 0.243847
+  (N): Eigenraum zum betragskleinsten Eigenwert (Elektron) = komplexe Gerade der g-festen Richtung (n0 + n1 + n2)/sqrt3: Anteil 2.000000 von 2
+  Modell-Verschiebung T hat Vorzeichen: T = D S D^-1 mit D = diag(1, -1, 1), S die reine Verschiebung: True
+  Verhalten unter den acht Vorzeichenmustern (Automorphismus E, falls vorhanden): Spektrum von E C E^-1 und Kommutator
+  (N): +++: Spektrum gleich True, vertauscht True; ++-: Spektrum gleich True, vertauscht False; +-+: Spektrum gleich True, vertauscht False; +--: Spektrum gleich True, vertauscht False; -++: Spektrum gleich True, vertauscht False; -+-: Spektrum gleich True, vertauscht False; --+: Spektrum gleich True, vertauscht False; ---: Spektrum gleich True, vertauscht True
+  (G): +++: Spektrum gleich True, vertauscht True; ++-: kein Automorphismus; +-+: kein Automorphismus; +--: Spektrum gleich True, vertauscht False; -++: kein Automorphismus; -+-: Spektrum gleich True, vertauscht False; --+: Spektrum gleich True, vertauscht False; ---: kein Automorphismus
+
+T3 (blind): Erzeugt der Umlauf-Strom J = Y01 + Y12 + Y20 die Verschiebung der Felder?
+  (N): |J| = 1.732051; tau J = J: True; g J = J: False
+     L(J) : Eigenwerte i*[np.float64(0.0), np.float64(1.0), np.float64(1.414214)] (groesster Realteil 1.7e-16); kleinster Rest: U_k -> U_k+1 (tau): 0.7366 bei t = 19.271; U_k -> g U_k (ohne Phase): 1.2616 bei t = 12.218; U_k -> U_k-1: 0.7366 bei t = 2.944; Verschiebung mit freier Phase: 0.6892 bei t = 10.440, Phase 102.52 Grad
+            Anteil von exp(A) U_k ausserhalb des Spanns der drei Richtungen: 0.4712
+     R(J) : Eigenwerte i*[np.float64(0.0), np.float64(1.0), np.float64(1.414214)] (groesster Realteil 4.4e-16); kleinster Rest: U_k -> U_k+1 (tau): 0.7366 bei t = 2.944; U_k -> g U_k (ohne Phase): 1.2616 bei t = 9.997; U_k -> U_k-1: 0.7366 bei t = 19.271; Verschiebung mit freier Phase: 0.6892 bei t = 11.775, Phase 102.52 Grad
+            Anteil von exp(A) U_k ausserhalb des Spanns der drei Richtungen: 0.4712
+     ad J : Eigenwerte i*[np.float64(0.0), np.float64(2.0), np.float64(2.828427)] (groesster Realteil 6.1e-16); kleinster Rest: U_k -> U_k+1 (tau): 0.7366 bei t = 9.635; U_k -> g U_k (ohne Phase): 1.2616 bei t = 14.995; U_k -> U_k-1: 0.7366 bei t = 12.579; Verschiebung mit freier Phase: 0.6892 bei t = 16.327, Phase 102.53 Grad
+            Anteil von exp(A) U_k ausserhalb des Spanns der drei Richtungen: 0.5772
+  (G): |J| = 1.732051; tau J = J: True; g J = J: False
+     L(J) : Eigenwerte i*[np.float64(0.0), np.float64(1.0), np.float64(1.414214)] (groesster Realteil 2.8e-16); kleinster Rest: U_k -> U_k+1 (tau): 0.9194 bei t = 14.137; U_k -> g U_k (ohne Phase): 1.1927 bei t = 23.562; U_k -> U_k-1: 0.9194 bei t = 23.562; Verschiebung mit freier Phase: 0.9194 bei t = 14.137, Phase 120.00 Grad
+            Anteil von exp(A) U_k ausserhalb des Spanns der drei Richtungen: 0.4858
+     R(J) : Eigenwerte i*[np.float64(0.0), np.float64(1.0), np.float64(1.414214)] (groesster Realteil 1.7e-16); kleinster Rest: U_k -> U_k+1 (tau): 0.9194 bei t = 4.712; U_k -> g U_k (ohne Phase): 1.1927 bei t = 1.571; U_k -> U_k-1: 0.9194 bei t = 20.420; Verschiebung mit freier Phase: 0.9194 bei t = 1.571, Phase -60.00 Grad
+            Anteil von exp(A) U_k ausserhalb des Spanns der drei Richtungen: 0.4858
+     ad J : Eigenwerte i*[np.float64(0.0), np.float64(2.0), np.float64(2.828427)] (groesster Realteil 4.4e-16); kleinster Rest: U_k -> U_k+1 (tau): 0.6020 bei t = 19.808; U_k -> g U_k (ohne Phase): 1.3159 bei t = 2.705; U_k -> U_k-1: 0.6020 bei t = 2.183; Verschiebung mit freier Phase: 0.5509 bei t = 19.839, Phase 135.47 Grad
+            Anteil von exp(A) U_k ausserhalb des Spanns der drei Richtungen: 0.3246
+
+T4 (blind): Spektrum von C(1, delta* + 2pi/3) auf allen 14 Richtungen
+  (N): Eigenwerte mit Vielfachheit (reell gezaehlt): {0.04035: 6, 0.580212: 4, 2.379438: 4}
+     g-fester Raum in Im O: Dimension 3
+  (G), fester Raum 1: Eigenwerte mit Vielfachheit (reell gezaehlt): {0.04035: 2, 0.580212: 6, 2.379438: 6}
+     g-fester Raum in Im O: Dimension 1
+  (G), fester Raum 3: Eigenwerte mit Vielfachheit (reell gezaehlt): {0.04035: 6, 0.580212: 4, 2.379438: 4}
+     g-fester Raum in Im O: Dimension 3
+  Vergleich: 1 + sqrt2 cos(d + 2pi k/3) bei d = delta* + 2pi/3: [0.04035  0.580212 2.379438]
+  (N): g-fester Raum enthaelt (e1 + e2 + e4)/sqrt3 (Summe der Feld-Richtungen): 1.000; Summe der Strom-Richtungen: 1.000; e7 (vierte Richtung): 1.000
+
+T5 (blind): Waehlt die Zusammenfuehrung eine Lage?
+  (N): Bahn am Baum: loesende sigma [1]; am Registerpunkt: Rest 0.2352 (sin 6 phi = 0.2352); tau-fester Raum in S: Dimension 6; tau F = F: True; tau J = J: True; |F J| = 0.0000
+  (G): Bahn am Baum: loesende sigma [-1]; am Registerpunkt: Rest 0.2352 (sin 6 phi = 0.2352); tau-fester Raum in S: Dimension 6; tau F = F: True; tau J = J: True; |F J| = 3.0000
+  Bahnen mit gedrehter Zuordnung (g durch g^-1 ersetzt, also U_k = (psi g^-1)^k U_0: Phasen und Richtungen gegenlaeufig):
+     (N): loesende sigma [1]
+     (G): loesende sigma [-1]
+
+T6: Kandidat 'Im ohne Gerade, Re auf der Geraden': die Stroeme der Im-Felder in (N) als zweites Tripel
+  Baum: Richtungen der Stroeme: |phi_3| = 1.0000 (1 = Gerade); Stroeme der Stroeme liegen im komplexen Spann der Stroeme: Anteil ausserhalb 8.5e-17; Pruefgleichung fuer das Strom-Tripel: loesende sigma [], Reste 1.0000 / 1.0000
+     Strom-Tripel ist eine tau-Bahn: |tau W_c - W_c+1| = 8.3e-16
+  Registerpunkt: Richtungen der Stroeme: |phi_3| = 1.0000 (1 = Gerade); Stroeme der Stroeme liegen im komplexen Spann der Stroeme: Anteil ausserhalb 2.4e-16; Pruefgleichung fuer das Strom-Tripel: loesende sigma [], Reste 0.8893 / 0.8893
+     Strom-Tripel ist eine tau-Bahn: |tau W_c - W_c+1| = 6.7e-16
+
+Fertig.
