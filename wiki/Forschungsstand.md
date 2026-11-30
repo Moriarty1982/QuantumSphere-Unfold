@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### Companion-Runde v4.10.0-r85 (30.11.2026): Register v5.8.0, Version v5.8.0 in Vorbereitung
+Runde r85 ist das datierte Vorhersage-Register der nächsten Version v5.8.0 (Stand 30.11.2026), Nachfolger von r80 mit Nachtrag r81.8. Keine Rechnung.
+- **Alle Vorhersagezeilen von v5.7.0 bleiben unverändert** (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).
+- Schärfer beschrieben sind nur die Eingaben: SÂ ⇔ Lage „keine Gerade“ (gesetzt, r82.15, r84), Orthonormalität numerisch (r84.1), Achse von Konvention F als Konvention (r83.3), φ gemessen (r82.9–r82.12). Die Rapiditätslesart ½ ln 3 bleibt Alternativlesart.
+- Mit v5.8.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): deutscher Preprint 0.7.0, „One Object, Three Frames“ 1.4.0, QAM-Paper 1.1.0.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r85_vorhersage_register_v5_8_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.8.0/README.md)
+
 ### Companion-Runde v4.10.0-r84 (30.11.2026): Lage der Generationen nicht begründet, Strang angehalten (H298, H299, H300)
 Der Autor hat den Strang „Grund für die Lage der Generationen“ am 30.11.2026 angehalten. Die Runde r84 hält die drei Tests im Companion fest
 (nur Quelle, keine Veröffentlichung):

@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**30.11.2026, Vorbereitung v5.8.0 (Runde r85, Register v5.8.0):** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Register v5.8.0 übernimmt alle Zeilen unverändert; Companion v5.8.0, Preprint 0.7.0, OOTF 1.4.0 und QAM-Paper 1.1.0 vorbereitet, nicht veröffentlicht.
+
 **30.11.2026, Test H300 (zwei Bilder der Generationen zusammengeführt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, eine Bahn unter τ, Massen-Operator aus τ, keine Auswahl der Lage, Register unverändert.
 
 **30.11.2026, Companion-Runde v4.10.0-r84 (Lage der Generationen, H298 bis H300):** Forschungsstand, Offene-Probleme, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Strang angehalten, Lage bleibt gesetzt, Register unverändert, keine Veröffentlichung.
