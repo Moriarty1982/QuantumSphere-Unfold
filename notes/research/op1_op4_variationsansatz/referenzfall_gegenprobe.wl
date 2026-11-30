@@ -1,0 +1,11 @@
+ClearAll[x, k, g, v, beta, xs, ratio];
+v = k/2 ((1+x)/(1-x) - 1)^2 - g x;
+Print["Ableitung: ", Factor[D[v, x]]];
+Print["Kruemmung: ", Factor[D[v, {x, 2}]]];
+Print["Kruemmung positiv: ", FullSimplify[D[v, {x, 2}] > 0, k > 0 && 0 <= x < 1]];
+ratio = 4 x/(1-x)^3;
+Print["Logarithmische Empfindlichkeit von beta: ", Factor[ratio/(2 x D[ratio, x])]];
+beta = 5494056/10000000;
+xs = beta^2;
+Print["Variationsrest bei angepasst gewaehltem g: ", FullSimplify[D[v, x] /. g -> k (ratio /. x -> xs) /. x -> xs]];
+Print["x, g/K und V''/K: ", N[{x, ratio, D[v, {x, 2}]/k} /. x -> xs, 14]];

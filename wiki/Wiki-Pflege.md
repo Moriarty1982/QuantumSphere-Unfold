@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**30.11.2026, Erkundung zur Vakuumausrichtung (OP1/OP4):** Forschungsstand und Offene-Probleme fassen den kalibrierten Zweifamilienansatz, die Feldzuordnung und den Skalenlauf mit endlichem Seesaw-Matching zusammen. OP1 und OP4 bleiben offen. Das Vorhersageregister ist unverändert.
+
 **30.11.2026, Test H303 (Hopf-Lücke als Drehung in der Tiefe):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: trägt teilweise, a² = (j + ½)² − ¼ als Abfallrate eines Feldes mit Phasendrehung längs der Tiefe, keine Zahl ohne neue Setzung. Register unverändert.
 
 **30.11.2026, Test H302 (Zahlentreffer m_H = √γ_L · m_Z):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: widerlegt, kein Grund für die Urrelation im Bestand, am Maßstab M_Z 119,58 GeV, Relation gilt nur bei 158,9 GeV. Register unverändert.

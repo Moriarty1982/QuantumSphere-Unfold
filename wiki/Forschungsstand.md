@@ -1,5 +1,11 @@
 # Forschungsstand
 
+### OP1 und OP4: Vakuumausrichtung und Neutrino-Auslese (30.11.2026, Erkundung)
+
+Zwei gekoppelte Flavons können in einem elektroschwach eichinvarianten Zweifamilienmodell ein stabiles Vakuum bilden. Ihre relative Ausrichtung bestimmt den Überlapp $|U_{e2}|^2$. Ein schwerer Skalar erzeugt die dafür gewählte gemischte Quartik auf Baumebene. Die Verbindung mit $\beta_{\mathrm{sym}}^2$ setzt die Feldzuordnung $(p,q)\propto(B,\sqrt{E^2-B^2})$ voraus und verwendet eine kalibrierte Kopplung.
+
+Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche Seesaw-Matching den Überlapp beim Übergang zu niedrigeren Skalen. Im Beispiel mit illustrativen Yukawa-Kopplungen sinkt er von 0,3018465 auf 0,3014145. Für den ursprünglichen Zielwert an der unteren Skala verschiebt sich die eingestellte Kopplung $g$ von 0,696490 auf 0,695298. Python und Wolfram stimmen bei den geprüften Formeln überein. Feldzuordnung, vollständige Rückwirkung und Einbettung in drei Familien bleiben offen. [Erkundung und Rechenausgaben](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/417472a62c9ebc5794b63cc6685e6e283de3cfb0/notes/research/op1_op4_variationsansatz/README.md).
+
 ### OP1: Hat die Nähe von Zählpostulat und ½ ln 3 einen Grund? (30.11.2026, Test H316/k540)
 **Widerlegt** (Vorab e93d2c3; Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H314, nach dem Treffer (H315).
 - Das Zählpostulat (0,549406) und die Wand-Lesart ½ ln 3 (0,549306) liegen 0,0001 auseinander (H271, nachträglich). Geprüft wurde, ob die Nähe bleibt, wenn man die gesetzten Eingaben der Zählregel ändert und beide Seiten neu rechnet.
