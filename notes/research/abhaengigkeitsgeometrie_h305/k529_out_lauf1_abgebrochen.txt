@@ -1,0 +1,57 @@
+==============================================================================================================
+k528  Test H304: Geometrie der Abhängigkeitskarte, Vergleich mit Teichmüller-Räumen
+==============================================================================================================
+
+Teil 1 Kontrolle: Elastizitätsmatrix (zentrale Differenzen) gegen k526 (Autograd): größte Abweichung 1.5e-06 (Schranke 1e-5: erfüllt)
+
+Teil 2 Effektive Dimension am Registerpunkt
+  Metrik A (alle 25 Zeilen, gleiches Gewicht, 13 Eingaben): Eigenwerte 199 8.32 5.9 3.62 2.35 1.24 1.18 0.988 0.394 0.232 0.0952 0.0137 0.00822
+     d_gap = 1 (Lücke 1.38 Dekaden), Teilnahmezahl PR = 1.26, N₃ = 10
+     Lücken (Dekaden): 1.38 0.15 0.21 0.19 0.28 0.02 0.08 0.40 0.23 0.39 0.84 0.22
+     Oberste Eigenrichtungen von A (Anteile der Eingaben, Betrag ≥ 0,05):
+       v1 (λ = 198.7): K +0.998, f12 -0.053
+       v2 (λ = 8.32): beta +0.995, mmu +0.086
+       v3 (λ = 5.896): f12 +0.838, dm31 +0.358, f13 -0.278, phi -0.276, mmu +0.110
+       v4 (λ = 3.625): mmu +0.748, phi -0.468, mtau -0.374, f12 -0.208, lam -0.100, xH176 -0.093, dm31 -0.091, beta -0.073, f13 +0.069
+       v5 (λ = 2.352): phi +0.797, mmu +0.525, f12 +0.186, lam +0.156, xH176 -0.106, f13 -0.098, mtau -0.066, dm31 -0.056
+       v6 (λ = 1.242): dm31 +0.745, xH176 -0.496, f13 +0.380, f12 -0.161, mtau -0.126, phi +0.089, mmu -0.054
+  Metrik B (sechs Messzeilen mit Messfehler, 13 Eingaben): Eigenwerte 1.75e+10 1.19e+08 4.53e+03 2.44e+03 7.78 0.0334
+     d_gap = 2 (Lücke 4.42 Dekaden), Teilnahmezahl PR = 1.01, N₃ = 2
+     Lücken (Dekaden): 2.17 4.42 0.27 2.50 2.37
+  Metrik C (sechs Messzeilen, vier Setzungen β, K, λ, a0; φ läuft mit): Eigenwerte 1.72e+10 9.59e+06 290 6.09
+     d_gap = 2 (Lücke 4.52 Dekaden), Teilnahmezahl PR = 1.00, N₃ = 1
+     Lücken (Dekaden): 3.25 4.52 1.68
+       c1 (λ = 1.722e+10): beta +0.000, K +1.000, lam +0.000, a0 -0.000
+       c2 (λ = 9.594e+06): beta +1.000, K +0.000, lam +0.000, a0 +0.000
+       c3 (λ = 290.2): beta +0.000, K +0.000, lam -0.986, a0 +0.169
+       c4 (λ = 6.089): beta +0.000, K +0.000, lam +0.169, a0 +0.986
+
+Teil 3 Zufallskontrolle Dimension (1000 Matrizen, Muster wie E, Nicht-Null-Einträge von E verteilt, Vorzeichen zufällig)
+  Muster: 99 von 325 Einträgen ungleich null
+  Verteilung d_gap: 1: 3.4 %, 2: 4.2 %, 3: 1.9 %, 4: 0.7 %, 5: 0.7 %, 6: 0.6 %, 7: 1.1 %, 8: 2.0 %, 9: 3.8 %, 10: 8.9 %, 11: 17.8 %, 12: 54.9 %
+  PR: Median 2.46 (5–95 %: 1.58–2.70);  N₃: Median 10
+  Anteil mit d_gap = 3 und Lücke ≥ max(Lücke von A, 1 Dekade): 0.0 %
+  Anteil mit demselben d_gap wie A (1) und mindestens so großer Lücke: 0.0 %
+  Anteil mit PR ≤ PR von A (1.26): 0.1 %
+
+Teil 4 Krümmung der effektiven Untermannigfaltigkeiten (Metrik A, oberste Eigenrichtungen von g_A am Registerpunkt)
+
+  S_2: Achsen-Grenzen [0.02, 0.2], Quader L = [0.02, 0.2]; Größe in der Metrik ℓ_i = 0.282, 0.577
+    Registerpunkt: Gauß-Krümmung K_G = -2.771e-05 (halbe Schrittweite -2.77073e-05)
+    Schrittweitenkontrolle auf dem Gitter: größte Abweichung (relativ bzw. auf 1e-6 absolut bezogen) 1.19e-04 (Schranke 2e-2: erfüllt)
+    Gauß-Krümmung auf dem Gitter (Zeilen u1 von −L1 bis +L1, Spalten u2):
+      -0.0003111 -0.0001191 -4.734e-05 -2.227e-05 -1.471e-05  -1.35e-05 -1.434e-05
+      -0.0003143 -0.0001228 -5.025e-05 -2.431e-05 -1.602e-05 -1.424e-05 -1.466e-05
+       -0.000314 -0.0001251 -5.269e-05 -2.615e-05  -1.72e-05 -1.485e-05 -1.482e-05
+      -0.0003099  -0.000126 -5.454e-05 -2.771e-05 -1.819e-05  -1.53e-05 -1.481e-05
+      -0.0003015 -0.0001252 -5.567e-05 -2.892e-05 -1.896e-05 -1.555e-05 -1.461e-05
+      -0.0002884 -0.0001225 -5.595e-05 -2.969e-05 -1.944e-05 -1.556e-05 -1.418e-05
+      -0.0002702 -0.0001176 -5.523e-05 -2.993e-05 -1.958e-05 -1.531e-05 -1.352e-05
+    Mittel -7.8725e-05, Standardabweichung 9.7834e-05, Streuung 1.243; Anteil negativ 100 %; Bereich [-0.0003143; -1.35e-05]
+    |Mittel| · ℓ_max² = 2.62e-05
+    Kriterium obere Halbebene (alle negativ, Streuung ≤ 0,2, |Mittel|·ℓ² ≥ 0,1): nicht erfüllt
+
+  S_3: Achsen-Grenzen [0.02, 0.2, 0.2], Quader L = [0.02, 0.2, 0.2]; Größe in der Metrik ℓ_i = 0.282, 0.577, 0.486
+    Registerpunkt: Ricci-Eigenwerte [0.00494 0.00728 0.01033] (halbe Schrittweite [0.00494 0.00728 0.01033]), Skalarkrümmung +0.0225462
+    Schnittkrümmungen der Koordinatenebenen: K12 = +0.0020005, K13 = +0.0063326, K23 = +0.0029399
+    Haupt-Schnittkrümmungen (S/2 − r_a): [0.00634 0.00399 0.00094]
