@@ -99,3 +99,13 @@ W ist c = 0. Gemessen: erster Schritt mit Abweichung von der Referenz im aktiven
 
 ## Dateien
 `k534_test_h310.py` → `k534_out.txt`; `k534b_gegenprobe.wl` → `k534b_out.txt`.
+
+## Nachtrag 30.11.2026, nach Lauf 2 von k534 und vor k534c (nicht blind, Erkundung)
+Lauf 2 gibt in Teil C2 für alle fünf Umkreise: keine Regel mit Periode > 1, kein umgedrehtes Bit wirkt länger als zwei Umläufe nach,
+der Endzustand hängt nie vom Start ab. Die Übergabe findet statt, aber die Daten werden nicht gehalten. Vermutete Ursache (auf dem
+Papier): Ein Kanal legt den Winkel fest, bei dem S schreiben muss, damit ein Lesekopf die Zelle später trifft. Was S beim Lesen
+dieser Zelle schreibt, steht bei einem anderen Winkel und liegt nur dann wieder auf einem Kanal, wenn Umkreis und Vorschub abgestimmt
+sind (Resonanz). **Zusatz k534c:** Abtastung R/ℓ = 1 … 16 in Schritten von 0,25 und Vorschub 3, 6, 12 Zellen je Umlauf, 256 Regeln,
+ein Start, 140 Umläufe, Bit-Umdrehung in Umlauf 20 an acht verschiedenen Schritten des Umlaufs. Gezählt: Regeln, bei denen das Bit
+bis zum Ende nachwirkt, und Regeln mit Periode > 1. Erwartung: null an den meisten Stellen, einzelne Umkreise mit Nachwirkung. Finden
+sich keine, gilt für dieses Raster: Die Übergabe durch Drehung trägt keinen Speicher. Ausgabe `k534c_out.txt`.
