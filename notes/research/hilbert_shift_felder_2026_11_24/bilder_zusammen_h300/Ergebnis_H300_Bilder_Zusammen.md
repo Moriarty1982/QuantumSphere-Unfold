@@ -13,7 +13,7 @@ Prüfgleichung nicht (T6).
 - ψ = Multiplikation der Richtungen mit e^{2πi/3} bei festem Kern ist ein Automorphismus von 𝕊 (Phasen π/3, π/2, π sind es nicht).
 - g mit g n_k = n_{k+1}: In (N) eindeutig, e₁ → e₂ → e₄ → e₁, dazu e₃ → e₆ → −e₅ → e₃ (bis auf Vorzeichen die Strom-Gerade), e₇ fest.
   Eigenwerte auf Im 𝕆: 1 dreifach, ω und ω̄ je zweifach. In (G) gibt es zwei Klassen: eine einzelne Lösung mit festem Raum der
-  Dimension 1 (Eigenwerte 1, ω³, ω̄³) und eine Schar mit Dimension 3.
+  Dimension 1 (Eigenwerte 1 einfach, ω und ω̄ je dreifach) und eine Schar mit Dimension 3.
 - τ = ψ∘g ist ein Automorphismus der Ordnung 3, und **U_k = τ^k U₀** (symbolisch in δ). Die drei Felder aus H293 sind die Bahn eines
   Feldes. Das Bild aus H247 ist dieselbe Bahn mit g = 1 (eine Richtung, τ = ψ).
 
