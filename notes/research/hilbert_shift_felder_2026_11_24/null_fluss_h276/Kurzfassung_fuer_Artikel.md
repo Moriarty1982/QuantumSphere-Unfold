@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282 und H284 bis H288 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288 und H311 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -169,6 +169,19 @@ Teil, den beide gemeinsam haben; die Konvention wählt den Dualitätsrahmen und 
 and the magnetic field, the exchange E ↔ B takes our frame to the dual frame, and the compensator forms the part the two have in common;
 the convention chooses the duality frame and fixes no number (H297, layer v4.10.0-r83).
 
+## Ergänzung H311 (30.11.2026, trägt teilweise; Idee des Autors)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Die Zwei in K = 2 ist keine eigene Setzung: Der HC ist ein Projektor und teilt deshalb in zwei gleiche Bereiche, und ein
+Erzeuger, der nur in eine Richtung über ihn führt, enthält Verdrehung und Spiegel zwangsläufig zu gleichen Teilen; gesetzt bleibt allein
+diese Einseitigkeit, denn die HC-Runde des Bestands hat ihren aperiodischen Grenzfall zwar genau bei gleicher Teilung, beim scharfen HC aber
+zum Eigenwert null, sodass sich kein Verhältnis längs der Tiefe aufsummiert (H311).
+
+**English:** The two in K = 2 is not a separate assumption: the HC is a projector and therefore splits into two equal parts, and a generator
+that leads across it in one direction only necessarily contains rotation and mirror in equal parts; what remains assumed is this
+one-wayness alone, because the HC round of the existing framework has its critically damped case exactly at the equal split, but for the
+sharp HC at eigenvalue zero, so that no ratio accumulates along the depth (H311).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -198,6 +211,9 @@ the convention chooses the duality frame and fixes no number (H297, layer v4.10.
 - H296: hergeleitet Feldtensor als Erzeuger der Wandalgebra (E Schub, B Drehung, u² = ¼(E² − B²)), Feldregel = Lorentz-Kraft in Spinorform,
   auf der Achse b_S |B|/|E| = β_sym für M und Portgewichte = Energieanteile, keine Invariante legt β_sym fest; gesetzt die Achse b_S
   (in r70 offen) und weiter u² = 0 (Umbenennung: „Feld des Lichtpunkts“).
+- H311: hergeleitet Projektor ⇒ ½ : ½ ⇒ K = 2 im einseitigen Anteil (ab drei Wänden nur bei gleich großen Hälften), Grenzfall der HC-Runde
+  bei sin 2α = d/(2 − d), L3 beim scharfen HC nilpotent am Fixpunkt ½; gesetzt bleibt die Einseitigkeit. OP1 selbst (Zählpostulat) braucht
+  u² = 0 nicht.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -209,4 +225,5 @@ the convention chooses the duality frame and fixes no number (H297, layer v4.10.
   `../stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md`,
   `../nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md`,
   `../eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md`,
-  `../frames_e_b_h296/Ergebnis_H296_Frames_E_B.md`.
+  `../frames_e_b_h296/Ergebnis_H296_Frames_E_B.md`,
+  `../hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md`.
