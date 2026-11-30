@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP1: Der Zahlentreffer m_H = √γ_L · m_Z hat keinen Grund und hängt am Maßstab (30.11.2026, Test H302/k519)
+**Widerlegt** (Vorab b51f4b8 mit Bilanz; überwiegend nicht blind, Zufallskontrolle blind; Python und Wolfram stimmen überein). Anlass: Der Autor hat nach H301 entschieden, zuerst den Zahlentreffer zu verfolgen.
+- **Was die Urrelation bedeutet.** λ⁰ = (g⁰² + g′⁰²)/8 ist genau das Quadrat der Eichladungsdichten (exakt). Im Bestand erzeugt das nichts: Das skalenfreie HC-Potential hat längs der flachen Richtung die Quartik 0, das rotierende Feld aus H301 gibt mit geeichter Phase keine Quartik, die Gewichts-Abbildung aus H82 skaliert nur, und in W2 ist λ Eingabe.
+- **Schleifen.** Mit den gemessenen Kopplungen (MS-bar, Startwerte bei M_t, eine Schleife) gilt λ = γ_L (g₂² + g_Y²)/8 genau bei 158,9 GeV, keinem Maßstab des Modells. Am vorab festgelegten Maßstab M_Z folgt M_h = 119,58 GeV (−5,6 GeV), bei M_h 122,92, bei M_t 125,95, bei v 128,93 GeV. Die Vorhersage läuft über die elektroschwache Skala um 10,8 GeV.
+- **Zufall (blind).** Für 13 % der zufälligen β′ gibt es einen Maßstab zwischen M_W und v, an dem die Relation exakt gilt.
+- **Stand:** Der Treffer aus H301 wird nicht weiter geführt. Register beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_urrelation_h302/Ergebnis_H302_Higgs_Urrelation.md)
+
 ### OP1: Das Higgs-Vakuum als Ablesung eines Fundamentalfelds aus M (30.11.2026, Test H301/k518)
 **Widerlegt als Quelle der Zahlen** (Vorab bcc2d8e mit Bilanz; teilweise nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Idee des Autors, das gemessene Higgs-Feld könnte die Ablesung eines anders aussehenden Fundamentalfelds aus unserer Perspektive sein; β_sym wäre dann unser Bewegungszustand gegen dieses Feld.
 - **Ein Vakuum hat kein Ruhesystem.** Für ein Medium mit p = wρ liest ein Beobachter mit Geschwindigkeit β die Dichte γ²(1 + wβ²)ρ und den strömenden Anteil β(1 + w)/(1 + wβ²). Bei w = −1 (konstanter Erwartungswert) ändert ein Boost nichts. γ_L = ρ′/ρ verlangt w = +1 (das Feld aus H296).

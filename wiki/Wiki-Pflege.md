@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**30.11.2026, Test H302 (Zahlentreffer m_H = √γ_L · m_Z):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: widerlegt, kein Grund für die Urrelation im Bestand, am Maßstab M_Z 119,58 GeV, Relation gilt nur bei 158,9 GeV. Register unverändert.
+
 **30.11.2026, Test H301 (Higgs-Vakuum als Ablesung eines Fundamentalfelds):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: widerlegt als Quelle der Zahlen, keine Higgs-Zahl ohne neue Eingabe, keine zweite Übersetzung; als Lesart das negative Massenquadrat als Ablesung eines rotierenden Feldes. Register unverändert.
 
 **30.11.2026, Test H300 (zwei Bilder der Generationen zusammengeführt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, eine Bahn unter τ, Massen-Operator aus τ, keine Auswahl der Lage, Register unverändert.
