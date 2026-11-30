@@ -1,4 +1,4 @@
-# H306: Hypothese gegen Messung mit einem Prüf-Qubit (SWAP-Test, Paritätsvergleich)
+# H306/H307: Hypothese gegen Messung mit einem Prüf-Qubit (SWAP-Test, Paritätsvergleich, χ²-Kodierung)
 
 Erkundung vom 30.11.2026 (nicht blind), angeregt von Marcs Idee eines „XOR-Qubits“.
 
@@ -7,7 +7,11 @@ Erkundung vom 30.11.2026 (nicht blind), angeregt von Marcs Idee eines „XOR-Qub
 | `Vorab_H306_SWAP_Test.md` | Vorab-Notiz (Commit f4c7d05) |
 | `k530_swap_test.py`, `k530_out.txt` | Qiskit: Schaltungen, PMNS-Zeilen Register v5.7.0 gegen JUNO/NuFIT, diskrete Bits |
 | `k530b_gegenprobe.wl`, `k530b_out.txt` | Wolfram: Identitäten exakt, Überlappungen mit 30 Stellen |
-| `Ergebnis_H306_SWAP_Test.md` | Ergebnis |
+| `Ergebnis_H306_SWAP_Test.md` | Ergebnis H306 |
+| `Vorab_H307_Chi2_Kodierung.md` | Vorab-Notiz H307 (Commit 623f0c8) |
+| `k531_chi2_kodierung.py`, `k531_out.txt` | Qiskit: Gauß-Pakete in Messfehler-Einheiten, χ² = −4 ln F |
+| `k531b_gegenprobe.wl`, `k531b_out.txt` | Wolfram: Überlappung symbolisch, Kovarianz, χ² und p |
+| `Ergebnis_H307_Chi2_Kodierung.md` | Ergebnis H307 |
 
 ```sh
 pip install "qiskit>=2,<3"
