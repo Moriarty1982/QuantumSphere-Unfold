@@ -1,0 +1,45 @@
+k530 (H306): Hypothese gegen Messung mit einem Prüf-Qubit. Startwert 20261130
+====================================================================================================
+Teil 1 (H306a): SWAP-Test, P0 gegen 1/2 + 1/2 |<A|B>|^2, je 200 Zufallspaare
+  Dimension 2 in 1 Qubit(s) je Register, 3 Qubits gesamt: größte Abweichung 6.66e-16
+  Dimension 3 in 2 Qubit(s) je Register, 5 Qubits gesamt: größte Abweichung 5.55e-16
+  Dimension 9 in 4 Qubit(s) je Register, 9 Qubits gesamt: größte Abweichung 5.55e-16
+  Kriterium <= 1e-12: erfüllt
+
+Teil 2 (H306b): Paritätsvergleich (CNOT A->c, CNOT B->c), 200 Zufallspaare
+  größte Abweichung von p_A(1-p_B)+p_B(1-p_A): 8.88e-16  Kriterium <= 1e-12: erfüllt
+  |0>,|0>   Parität P(c=1) = 0.000000   SWAP-Test P0 = 1.000000  (F = 1.000000)
+  |0>,|1>   Parität P(c=1) = 1.000000   SWAP-Test P0 = 0.500000  (F = 0.000000)
+  |+>,|+>   Parität P(c=1) = 0.500000   SWAP-Test P0 = 1.000000  (F = 1.000000)
+  |+>,|->   Parität P(c=1) = 0.500000   SWAP-Test P0 = 0.500000  (F = 0.000000)
+  Lesart: XOR vergleicht nur die Gewichte von |1>; gleiche Überlagerungen sehen aus wie Zufall (1/2). Der SWAP-Test sieht F.
+
+Teil 3 (H306c, nicht blind): Register v5.7.0 gegen Daten, Zeilen der PMNS-Matrix als Zustände
+  Beträge sind blind für das Vorzeichen von δ: max |P(101,5°) − P(258,5°)| = 1.1e-16
+  |U|² Register: [[0.68078 0.29742 0.0218 ] [0.14766 0.36863 0.48371] [0.17156 0.33395 0.49449]]
+  |U|² Daten   : [[0.68074 0.29678 0.02248] [0.10991 0.43066 0.45943] [0.20935 0.27257 0.51809]]
+
+  Abstand D = 1 − F (Register gegen Datenmittel) und Lage in der Datenstreuung (200000 Ziehungen):
+  Zustand                   F          D  Median D_Streu        q  Urteil      Qiskit-F − F   N für σ_D ≤ D/3
+  e              0.9999944261   5.57e-06        2.56e-05   0.1782  verträglich       1.1e-16         3,229,348
+  μ              0.9945019151   5.50e-03        5.80e-04   0.9165  verträglich      -1.1e-16             3,274
+  τ              0.9947383133   5.26e-03        5.05e-04   0.9240  verträglich      -6.7e-16             3,421
+  Matrix         0.9964099402   3.59e-03        3.74e-04   0.9203  verträglich       4.4e-16             5,014
+  θ12 allein     0.9999997607   2.39e-07        2.19e-05   0.0570  verträglich      -1.0e-15        75,205,462
+  Kriterium H306c (alle q <= 0,9973): erfüllt; Kontrolle Qiskit gegen direkte Rechnung 1.0e-15 (<= 1e-12: erfüllt)
+
+  Zum Vergleich die Einzelabstände der Registerzeilen (wie r80/k526):
+    sin²12: Register 0.30405, Daten 0.3036 ± 0.0064 (JUNO 2026): +0.07 σ
+    sin²13: Register 0.02180, Daten 0.02248 ± 0.00056 (NuFIT 6.1): -1.21 σ
+    sin²23: Register 0.49449, Daten 0.47 ± 0.017 (NuFIT 6.1): +1.44 σ
+    δ_CP: Register 258,5° (mit H125) bzw. 101,5°, Daten 212° ± 34°: +1.37 σ bzw. -3.25 σ
+
+  Stichprobe des Prüf-Qubits (Zeile e und Matrix), N = 10^6 Schüsse, Startwert fest:
+    e       P0 gemessen 0.999999, erwartet 0.999997, Abstand +1.07 σ_Schuss; geschätztes D = 2.00e-06 ± 3.3e-06 (wahr 5.57e-06)
+    Matrix  P0 gemessen 0.998170, erwartet 0.998205, Abstand -0.83 σ_Schuss; geschätztes D = 3.66e-03 ± 8.5e-05 (wahr 3.59e-03)
+
+Teil 4: diskrete Bits mit dem Paritätsvergleich (Bit 1 = 'ja'); Hypothese scharf, Messung als Wahrscheinlichkeit
+  θ₂₃ im oberen Oktanten     P(Messung = 1) = 0.0388, Hypothese = 0 -> Parität P(c=1) = 0.0388  (SWAP-Test F = 0.9612); Register 0,49449 < ½ (unten); Daten Gauß-Näherung
+  sin δ < 0 (H125)           P(Messung = 1) = 0.8267, Hypothese = 1 -> Parität P(c=1) = 0.1733  (SWAP-Test F = 0.8267); H125: ja; Daten 212° ± 34° auf (180°, 360°)
+  Massenordnung (H227 NO): Messgröße ist eine Präferenz (Δχ²), kein Zustand; ohne festgelegte Umrechnung nicht kodiert.
+  Lesart: bei scharfer Hypothese gilt P(c=1) = 1 − F; dann sagen Parität und SWAP-Test dasselbe.

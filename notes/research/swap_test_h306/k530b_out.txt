@@ -1,0 +1,11 @@
+k530b_gegenprobe.wl, ausgeführt 30.11.2026 über den Wolfram-Kernel (MCP WolframLanguageEvaluator); Print-Ausgaben wörtlich.
+Keine Warnungen im letzten Lauf. (Ein erster Lauf hatte Global-Symbole H, Id2, U; Paritäts-Rest blieb dort wegen
+ComplexExpand mit komplexen Symbolen unvereinfacht; behoben durch Winkel-/Phasen-Parametrisierung, Ergebnis unten.)
+
+1. SWAP-Test, Rest P0 - (1/2 + 1/2 |<a|b>|^2) (normunabhaengig): 0
+2. Paritaet, Rest P(c=1) - (pa(1-pb) + pb(1-pa)), pa = Sin[x]^2, pb = Sin[y]^2: 0
+3. F (Zeilen e, mu, tau, Matrix): {0.999994426118, 0.994501915125, 0.994738313286, 0.996409940207}
+   groesste Abweichung zu k530_out.txt (dort 10 Stellen gedruckt): 2.46 × 10^-11
+   Vorzeichen von delta unsichtbar: 0
+
+Rückgabewert: Null. Symbolische Reste 1. und 2. exakt 0; 3. numerisch (30 Stellen), Abweichung nur Rundung der Ausgabe.
