@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### Abhängigkeiten der Modellgrößen (30.11.2026, Erkundung k525)
+**Erkundung, kein Test.** Auf Frage des Autors sind alle 25 Zahlenzeilen des Registers v5.7.0 als Funktionen von 13 stetigen Eingaben nachgerechnet (Abweichung nur in der gedruckten Rundung) und die Elastizitäten ∂ln y/∂ln p bestimmt (Python, Gegenprobe Wolfram).
+- **Vier Blöcke:** β_sym (H9, H96, H112, H15, H102, H42/H46), Neutrinomassen (H227: K, φ, Δm²₃₁), Mischung (φ, Polmassen, Setzungen der Störung), Koide/R (K, Polmassen).
+- **Stärkster Stellwert ist K = 2/3 (Postulat J):** φ reagiert mit Elastizität 20,8 (φ = π/12 − θ_e ist eine kleine Differenz), m₁ mit 11,1, Koide-m_τ mit 6,6, θ₁₃ über φ insgesamt mit 23,7. 1σ von m_τ entspricht ΔK/K = 7,6·10⁻⁶.
+- **Neu bemerkt (exakt):** Bei festem φ hängt die Mischung nicht vom Brannen-Gewicht ab (N̂ − 𝟙 homogen in w); K wirkt auf die Mischung nur über φ.
+- **Messfehler der Eingaben wirken kaum** (φ ≤ 22 ppm, m_Z 22 ppm auf m_W), außer Δm²₃₁ (0,41 % auf alle Neutrinomassen) und den Mischungsdaten (m_ββ min 4,5 %). Die Vorhersagen sind durch die Setzungen bestimmt.
+- **Diskrete Schalter:** SÂ umgeklappt sin²θ₁₂ 0,344 (+6,4σ); N̂-Platzierung θ₁₃ 0,008; Zweig π/6 + φ Σm_ν 62,4 meV; Sektortausch 53,1 meV; ½ ln 3 statt Zählpostulat m_W −4,3 MeV; Z01 ↔ Z11 als einziger schwacher Schalter (θ₁₂ 0,3041 ↔ 0,3050).
+- Register unverändert, kein Status ändert sich. [Notiz mit Graph und Heatmap](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/abhaengigkeiten_modellgroessen_k525/Abhaengigkeiten_Modellgroessen.md)
+
 ### OP1: Das Higgs-Vakuum als Ablesung eines Fundamentalfelds aus M (30.11.2026, Test H301/k518)
 **Widerlegt als Quelle der Zahlen** (Vorab bcc2d8e mit Bilanz; teilweise nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Idee des Autors, das gemessene Higgs-Feld könnte die Ablesung eines anders aussehenden Fundamentalfelds aus unserer Perspektive sein; β_sym wäre dann unser Bewegungszustand gegen dieses Feld.
 - **Ein Vakuum hat kein Ruhesystem.** Für ein Medium mit p = wρ liest ein Beobachter mit Geschwindigkeit β die Dichte γ²(1 + wβ²)ρ und den strömenden Anteil β(1 + w)/(1 + wβ²). Bei w = −1 (konstanter Erwartungswert) ändert ein Boost nichts. γ_L = ρ′/ρ verlangt w = +1 (das Feld aus H296).
