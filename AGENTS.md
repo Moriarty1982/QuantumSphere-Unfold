@@ -42,8 +42,11 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 `notes/research/v5_0_0_development.md`.
 
 - `sources/research/`: der modulare Kandidat (`v480-companion.tex` mit Teilen unter `parts/`). Die Runden v4.9.0-r01–r86 stehen in
-  `parts/v490-post-release-layers.tex` (so in v4.10.0 veröffentlicht); neue Runden heißen `v4.10.0-rNN` und kommen in eine neue Schichtdatei
-  (z. B. `parts/v4100-post-release-layers.tex`).
+  `parts/v490-post-release-layers.tex` (so in v4.10.0 veröffentlicht); die Runden `v4.10.0-r01` bis `r86` stehen in
+  `parts/v4100-post-release-layers.tex`. **Ab der nächsten Runde nach r86** (Entscheidung des Autors vom 30.11.2026) heißen neue Runden
+  `v5-rNN`, beginnend mit `v5-r01`, und kommen in die neue Schichtdatei `parts/v5-research-layers.tex` (beim ersten Mal anlegen und in
+  `parts/support-route.tex` direkt nach `v4100-post-release-layers` einbinden). Labels `sec:v5-rNN-…`, Ordner `notes/research/v5_rNN_<thema>/`.
+  Die alten Runden behalten ihre Namen (append-only).
 - `notes/research/v4_10_0_rNN/`: Notizen, Skripte und Rundentext je Runde. Vorab-Notizen liegen in
   `notes/research/predictions/`.
 - `analysis/`: Arbeitsstände, u. a. das OP5-Vergleichsmodell unter `analysis/op5-field-slices/`.
@@ -105,7 +108,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   `git merge-base --is-ancestor <zweig> <remote>/main`. Nicht gemergte Zweige bleiben stehen, auch fremde. Den Zweig
   eines ausgecheckten Worktrees nicht löschen; ungetrackte Dateien in Worktrees vor dem Entfernen sichern.
 - **Versionsverwaltung** (Dauerauftrag des Autors vom 15.11.2026):
-  - **Interne Nummern ohne Rückfrage vergeben:** H-, k-, Runden- (v4.10.0-rNN) und CT-Nummern. Vorher gegen das Repo
+  - **Interne Nummern ohne Rückfrage vergeben:** H-, k-, Runden- (v5-rNN; bis r86 v4.10.0-rNN) und CT-Nummern. Vorher gegen das Repo
     prüfen, damit keine Nummer doppelt vergeben wird, und die vergebene Nummer in der Übergabe nennen.
   - **Buchführungs-Commits ohne Rückfrage auf `main` pushen:** `llm/Uebergabe.md` sowie Stand-Zeilen und
     Änderungsnachweise ohne neuen Inhalt.
@@ -128,7 +131,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   Zenodo-Version des Preprints nur mit Freigabe. In der Übergabe vermerken, welcher Artikel auf welchem Stand ist.
 - **Hauptpaper bleibt Quelle** (Dauerauftrag des Autors vom 22.11.2026): Wird in einem Artikel (Physik-Paper, deutscher Preprint)
   ein Nachweis, eine Herleitung oder ein neuer Befund ergänzt, kommt er im selben Arbeitsgang als Runde in den Companion
-  (`sources/research/parts/v4100-post-release-layers.tex`), mit Beweis und Prüfung. Die Artikel verweisen auf diese Runde und geben
+  (ab v5-r01 `sources/research/parts/v5-research-layers.tex`, davor `v4100-post-release-layers.tex`), mit Beweis und Prüfung. Die Artikel verweisen auf diese Runde und geben
   sie verkürzt wieder; der Companion ist die maßgebliche Fassung.
 - **Wiki:** Jede inhaltliche Änderung zieht `wiki/` im selben PR mit. Das Wiki gibt den Inhalt wieder, nicht nur Links.
 - **Keine festen absoluten Pfade** in Skripten. Datenordner als Argument übergeben oder relativ zum Repo auflösen.
@@ -189,8 +192,9 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 - **Zenodo:** Nur `deposition_id` verwenden, nie `new_version_of`; jeder Zenodo-Schritt und jede neue öffentliche Version nur mit
   Freigabe des Autors; nach jedem Upload/Publish die Vorschau prüfen.
 - **Wiki:** Absätze in `wiki/Offene-Probleme.md` sind mehrzeilig; nie „nach der ersten Zeile“ einfügen, sondern nach dem ganzen Absatz.
-- **Ordner für neue Runden:** `notes/research/v4_10_0_rNN/` gehört zur alten v4.9.0-Serie. Neue v4.10.0-Runden bekommen einen eigenen
-  Ordner `notes/research/v4_10_0_rNN_<thema>/`; der Text kommt nach `sources/research/parts/v4100-post-release-layers.tex`.
+- **Ordner für neue Runden:** `notes/research/v4_10_0_rNN/` gehört zur alten v4.9.0-Serie. Die v4.10.0-Runden r01–r86 haben eigene
+  Ordner `notes/research/v4_10_0_rNN_<thema>/` und stehen in `v4100-post-release-layers.tex`. Neue Runden (ab v5-r01, Entscheidung des Autors
+  vom 30.11.2026) bekommen `notes/research/v5_rNN_<thema>/`; der Text kommt nach `sources/research/parts/v5-research-layers.tex`.
 - **Modellwahl:** Offene, schwere Herleitungen und lange Argumentketten mit dem stärksten verfügbaren Modell; klar umrissene Tests,
   Rechnungen und PRs mit einem starken Standardmodell; Routine (Branches, Wiki, Formatierung) mit einem kleineren Modell. Bei einer
   neuen Aufgabe von sich aus ein passendes Modell vorschlagen.

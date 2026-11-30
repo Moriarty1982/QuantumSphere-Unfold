@@ -37,3 +37,5 @@ Quellen: `notes/research/hilbert_shift_felder_2026_11_24/` (higgs_ablesung_h301,
 `abhaengigkeitsnetz_k526/` (mit k527), `planck_laenge_zaehlung_h304/`, `abhaengigkeitsgeometrie_h305/`, `swap_test_h306/`, `drei_kopf_maschine_h309/`.
 Werkzeuge der Quellen: Python mit Wolfram-Gegenprobe in jedem Teil, Qiskit für H306–H308; HDL/MMA-Vergleich nicht einschlägig. Keine Rechnung in dieser Runde.
 Guards unverändert (R_chk = (1,1,0), R_glob = (0,1,1,1,1), Γ_guard = (1,1,1,1,1), β₄ = 1/256 ungenutzt); OP1–OP5, C5, C6/T2 offen.
+
+**Zählung:** r86 ist die letzte Runde mit dem Namen v4.10.0-rNN. Ab der nächsten Runde heißen neue Runden `v5-rNN` (ab `v5-r01`), Schichtdatei `sources/research/parts/v5-research-layers.tex`, Ordner `notes/research/v5_rNN_<thema>/` (Entscheidung des Autors vom 30.11.2026).
