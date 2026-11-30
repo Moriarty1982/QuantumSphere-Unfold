@@ -425,6 +425,13 @@ im Fenster der W-Masse. B/A = −x ist der Rand, an dem der Fluss bei T endet. D
 30 %. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md)
 
+**Zählpostulat als Wand mit kleiner Gegenwelle, H314 (30.11.2026, trägt teilweise nach der Regel, keine Herleitung):** Bei der Tiefe
+½ ln 3 entspricht das Zählpostulat einer Gegenwelle B/A = +0,0018005. Diese Zahl folgt nicht aus der Zählregel: Mit glatter Fläche wäre
+sie +0,478, und sie geht erst beim Abzug λ₀ = 1,002954 durch null. Ein Katalogwert, (1/γ_L − ½)·(p₁ − ½), trifft auf 0,94 %, ist aber
+keine Gleichheit und nach der Kontrolle als Zufall verträglich. Die Notiz enthält die Bilanz H311 bis H314; empfohlen wird, den Strang
+anzuhalten. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,

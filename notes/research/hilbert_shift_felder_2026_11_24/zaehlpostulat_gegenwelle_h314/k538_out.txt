@@ -1,0 +1,117 @@
+k538 / H314: Zaehlpostulat als Wand mit kleiner Gegenwelle
+==============================================================================
+Grundzahlen: gamma_L = 1.86469976461, 1/gamma_L = 0.536279361954, beta_sym = 0.549405640975
+             p0 = (1/2) ln 3 = 0.549306144334, r_Z = 0.00180049497516
+             Fenster in r (Tiefe p0): [-0.00420394 ; 0.00864015]
+
+Teil A: der Abzug lambda als Parameter (0 glatt, 1 Casimir)
+  lambda   gamma        b = 1/gamma  beta_B       r(lambda) bei Tiefe p0
+  0.0      2.0  0.5  0.5773502692  0.47827625
+  0.25     1.968909729  0.5078953013  0.5712722942  0.37937191
+  0.5      1.936138057  0.5164920943  0.5646530969  0.26876514
+  0.75     1.9014824  0.5259054725  0.5574021709  0.14399065
+  0.9      1.879685615  0.5320038586  0.552702217  0.0610161
+  1.0      1.864699765  0.536279362  0.549405641  0.001800495
+  1.1      1.849327121  0.5407372167  0.5459669332  -0.060883719
+  1.5      1.783503735  0.5606940879  0.5305479385  -0.35402304
+  2.0      1.689206255  0.5919940193  0.5062471003  -0.86018221
+  lambda_0 mit beta_B = p0: 1.002954186
+  Fenster der W-Masse in lambda: [0.9887323 ; 1.0098326] (Reihenfolge: beta faellt mit lambda)
+  Steigung bei lambda = 1: d beta_B/d lambda = -0.033658884, d r/d lambda = -0.60896007
+  lineare Fortsetzung: r = 0 bei lambda = 1.0029567
+  r(lambda = 0) = 0.47827625 (glatte Regel 1/sqrt 3 = 0.57735027) -> K3 nicht erfuellt
+
+Teil B: Katalog fuer r_Z (114 Werte)
+  1/4                  = 0.25
+  1/gL-1/2             = 0.0362793619537
+  2-gL                 = 0.135300235391
+  p1-1/2               = 0.0491606793569
+  <da>                 = 0.114449593005
+  <1/(k+1)^2>_glatt    = 0.16448105293
+  <1/(k+1)^2>_Cas      = 0.174266075279
+  x                    = 0.301846558335
+  beta_sym             = 0.549405640975
+  1/gL                 = 0.536279361954
+  p1                   = 0.549160679357
+  p0                   = 0.549306144334
+  Anzahl Werte: 114
+  die sechs naechsten Werte zu r_Z = 0.001800495:
+    1/gL-1/2 * p1-1/2                  r = 0.0017835181  r/r_Z = 0.990571  beta = 0.5494047026  Delta beta = -9.38e-7
+    <da>^3                             r = 0.001499142  r/r_Z = 0.832628  beta = 0.549388985  Delta beta = -1.67e-5
+    1/gL-1/2^2                         r = 0.0013161921  r/r_Z = 0.731017  beta = 0.5493788738  Delta beta = -2.68e-5
+    p1-1/2^2                           r = 0.0024167724  r/r_Z = 1.34228  beta = 0.5494397068  Delta beta = 3.41e-5
+    2-gL^3                             r = 0.0024768269  r/r_Z = 1.37564  beta = 0.5494430267  Delta beta = 3.74e-5
+    <1/(k+1)^2>_Cas^4                  r = 0.00092225581  r/r_Z = 0.512223  beta = 0.5493571034  Delta beta = -4.85e-5
+  Treffer mit |Delta beta| <= 1e-6: 1 ['1/gL-1/2 * p1-1/2']
+  Werte im Fenster der W-Masse (r in [-0.004204 ; 0.00864]): 25
+    1/4^4                              r = 0.00390625  beta = 0.5495220614
+    1/gL-1/2^2                         r = 0.0013161921  beta = 0.5493788738
+    1/gL-1/2^3                         r = 4.775061e-5  beta = 0.5493087825
+    1/gL-1/2^4                         r = 1.7323617e-6  beta = 0.54930624
+    2-gL^3                             r = 0.0024768269  beta = 0.5494430267
+    2-gL^4                             r = 0.00033511526  beta = 0.5493246598
+    p1-1/2^2                           r = 0.0024167724  beta = 0.5494397068
+    p1-1/2^3                           r = 0.00011881017  beta = 0.5493127085
+    p1-1/2^4                           r = 5.8407888e-6  beta = 0.549306467
+    <da>^3                             r = 0.001499142  beta = 0.549388985
+    <da>^4                             r = 0.00017157619  beta = 0.5493156239
+    <1/(k+1)^2>_glatt^3                r = 0.0044498732  beta = 0.5495521262
+    <1/(k+1)^2>_glatt^4                r = 0.00073191982  beta = 0.5493465855
+    <1/(k+1)^2>_Cas^3                  r = 0.0052922281  beta = 0.54959872
+    <1/(k+1)^2>_Cas^4                  r = 0.00092225581  beta = 0.5493571034
+    x^4                                r = 0.0083012771  beta = 0.5497652391
+    1/gL-1/2 * 2-gL                    r = 0.0049086062  beta = 0.5495774992
+    1/gL-1/2 * p1-1/2                  r = 0.0017835181  beta = 0.5494047026
+    1/gL-1/2 * <da>                    r = 0.0041521582  beta = 0.5495356607
+    1/gL-1/2 * <1/(k+1)^2>_glatt       r = 0.0059672677  beta = 0.5496360658
+    1/gL-1/2 * <1/(k+1)^2>_Cas         r = 0.006322262  beta = 0.5496557079
+    2-gL * p1-1/2                      r = 0.0066514515  beta = 0.5496739237
+    p1-1/2 * <da>                      r = 0.0056264197  beta = 0.549617208
+    p1-1/2 * <1/(k+1)^2>_glatt         r = 0.0080860003  beta = 0.5497533218
+    p1-1/2 * <1/(k+1)^2>_Cas           r = 0.0085670386  beta = 0.5497799521
+
+Teil D: Kontrolle der Trefferdichte (16 verschobene Ziele r_Z * 2^(m/4))
+  m = -8  Ziel r = 0.000450124  Treffer: 0 []
+  m = -7  Ziel r = 0.00053529  Treffer: 0 []
+  m = -6  Ziel r = 0.000636571  Treffer: 0 []
+  m = -5  Ziel r = 0.000757015  Treffer: 0 []
+  m = -4  Ziel r = 0.000900247  Treffer: 0 []
+  m = -3  Ziel r = 0.00107058  Treffer: 0 []
+  m = -2  Ziel r = 0.00127314  Treffer: 0 []
+  m = -1  Ziel r = 0.00151403  Treffer: 1 ['<da>^3']
+  m = +1  Ziel r = 0.00214116  Treffer: 0 []
+  m = +2  Ziel r = 0.00254628  Treffer: 0 []
+  m = +3  Ziel r = 0.00302806  Treffer: 0 []
+  m = +4  Ziel r = 0.00360099  Treffer: 0 []
+  m = +5  Ziel r = 0.00428232  Treffer: 0 []
+  m = +6  Ziel r = 0.00509257  Treffer: 0 []
+  m = +7  Ziel r = 0.00605612  Treffer: 0 []
+  m = +8  Ziel r = 0.00720198  Treffer: 0 []
+  Treffer zusammen: 1
+  K1: erfuellt
+
+Teil C: Wand mit der Tiefe des Casimir-Pakets eta_b = artanh(1/gamma_L)
+  eta_b = 0.598918237855 (= -ln beta_sym = 0.598918237855)
+  u^2 = 1.0    Zahl = 0.536279362  Abstand zu beta_sym = -0.0131  
+  u^2 = 0.75   Zahl = 0.5504219145  Abstand zu beta_sym = 0.00102  
+  u^2 = 0.5    Zahl = 0.5655074814  Abstand zu beta_sym = 0.0161  
+  u^2 = 0.25   Zahl = 0.5816351085  Abstand zu beta_sym = 0.0322  
+  u^2 = 0.0    Zahl = 0.5989182379  Abstand zu beta_sym = 0.0495  
+  u^2 = -0.25  Zahl = 0.6174874226  Abstand zu beta_sym = 0.0681  
+  u^2 = -0.5   Zahl = 0.6374936798  Abstand zu beta_sym = 0.0881  
+  u^2 = -0.75  Zahl = 0.6591126646  Abstand zu beta_sym = 0.11  
+  u^2 = -1.0   Zahl = 0.6825499086  Abstand zu beta_sym = 0.133  
+  genauer Wert: u^2 = 0.7674427469 gibt beta_sym; Fenster in u^2: [0.76093964 ; 0.77315185]
+  K2: nicht erfuellt
+
+Teil E: Spin fuer Spin (Casimir bis k <= K, darueber glatt)
+  K = 1    gamma = 2.0  beta_B = 0.5773502692  r = 0.47827625  Schritt in beta = 0.0
+  K = 2    gamma = 1.959616401  beta_B = 0.5694179039  r = 0.34869445  Schritt in beta = -0.007932
+  K = 3    gamma = 1.925394104  beta_B = 0.5624334906  r = 0.23097846  Schritt in beta = -0.006984
+  K = 4    gamma = 1.901763462  beta_B = 0.5574620574  r = 0.1450371  Schritt in beta = -0.004971
+  K = 5    gamma = 1.8866413  beta_B = 0.5542140968  r = 0.087891327  Schritt in beta = -0.003248
+  K = 10   gamma = 1.865923967  beta_B = 0.5496769781  r = 0.0067066479  Schritt in beta = -0.004537
+  K = 20   gamma = 1.864702161  beta_B = 0.5494061725  r = 0.0018101109  Schritt in beta = -0.0002708
+  K = inf  gamma = 1.864699765  beta_B = 0.549405641  r = 0.001800495  Schritt in beta = -5.315e-7
+
+Zusammenfassung: K1 erfuellt, K2 nicht erfuellt, K3 nicht erfuellt
