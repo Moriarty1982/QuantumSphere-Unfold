@@ -1,4 +1,4 @@
-# Vorab-Notiz H304: Geometrie der Abhängigkeitskarte und Teichmüller-Raum
+# Vorab-Notiz H305: Geometrie der Abhängigkeitskarte und Teichmüller-Raum
 
 **Stand:** 30.11.2026, vor der Rechnung festgelegt. **Teilweise nicht blind** (siehe „Was vorab schon feststeht“).
 Anlass, Autor 30.11.2026, 10:01: „in der graphik hast du ja eine matrix/tabelle gebaut, welcher wert wo eingeht und wie stark. mal angenommen
@@ -59,16 +59,16 @@ Lösbarkeit festgelegt, bevor eine Krümmung angesehen wird. Größe des Gebiets
 - Numerik: Jacobi-Matrix gegen die gespeicherte aus k526 (`k526_jacobi_autograd.npy`), Schranke 10⁻⁵; Krümmung bei halber Schrittweite,
   Schranke 2 % relativ oder 10⁻⁶ absolut.
 
-Skripte: `k528_geometrie.py` (Python, Hauptrechnung), `k528b_gegenprobe.wl` (Wolfram: Eigenwerte aus der Matrix; Gauß-Krümmung eines
+Skripte: `k529_geometrie.py` (Python, Hauptrechnung), `k529b_gegenprobe.wl` (Wolfram: Eigenwerte aus der Matrix; Gauß-Krümmung eines
 geschlossen angebbaren Teilblocks symbolisch gegen das Python-Verfahren). Qiskit und HDL: nicht einschlägig (keine Schaltung, kein endlicher
 Auswahlablauf).
 
 ## Hypothesen und Kriterien
 
-- **H304a (Dimension ≈ 3):** erfüllt, wenn in Metrik A d_gap = 3 mit einer Lücke von mindestens einer Dekade ist **und** höchstens 5 % der
+- **H305a (Dimension ≈ 3):** erfüllt, wenn in Metrik A d_gap = 3 mit einer Lücke von mindestens einer Dekade ist **und** höchstens 5 % der
   Zufallsmatrizen d_gap = 3 mit mindestens so großer Lücke haben. Schwächer („niedrigdimensional“): d_gap ∈ {2, 3} in A und in B oder C.
   Nicht erfüllt sonst. PR und N₃ werden berichtet, entscheiden aber nicht.
-- **H304b (Teichmüller-Geometrie):** Kandidat je Dimension:
+- **H305b (Teichmüller-Geometrie):** Kandidat je Dimension:
   - d = 2: obere Halbebene (Torus). Erfüllt, wenn die Gauß-Krümmung an allen Gitterpunkten negativ ist, ihre Streuung
     (Standardabweichung/|Mittel|) höchstens 0,2 beträgt und |Mittel| · ℓ_max² ≥ 0,1 ist (sonst ist das Gebiet zu klein, um konstant von flach
     zu unterscheiden; das zählt als nicht erfüllt).
@@ -77,22 +77,22 @@ Auswahlablauf).
     H³ (alle Schnittkrümmungen negativ und auf 20 % gleich).
   - d = 4 oder 5: nur berichtet, ob alle Schnittkrümmungen der Koordinatenebenen ≤ 0 sind.
   Dazu muss das Muster seltener als in 5 % der Zufallskarten auftreten.
-- **H304c (Anschluss an H285, nicht blind):** Längs β allein (die β-Zeilen Ω_m, H9, m_W, H102) ist das Linienelement ds² = g_ββ dβ².
+- **H305c (Anschluss an H285, nicht blind):** Längs β allein (die β-Zeilen Ω_m, H9, m_W, H102) ist das Linienelement ds² = g_ββ dβ².
   Geprüft wird, unter welcher der drei Möbius-Gruppen aus H285 es invariant ist: Schub (ds ∝ dβ/(1−β²)), Drehung (ds ∝ dβ/(1+β²)),
   Dehnung (ds ∝ dβ/β). Erfüllt für eine Gruppe, wenn das Verhältnis über β ∈ [0,3; 0,8] um höchstens 10 % schwankt.
   Vorab erwartet: Ω_m = β² und H9 geben ds = 2 dβ/β; also am ehesten die Dehnung, nicht der Schub. Eine eindimensionale Linie hat keine
-  eigene Krümmung; H304c sagt nur etwas über die Parametrisierung.
+  eigene Krümmung; H305c sagt nur etwas über die Parametrisierung.
 - **Modulgruppe:** nicht prüfbar. Eine diskrete Symmetrie des ganzen Raums lässt sich auf einem endlichen Gebiet nicht aus der Metrik lesen.
   Berichtet wird nur, welche diskreten Symmetrien die Karte nachweislich hat (Brannen-Phase: δ ↦ δ + 2π/3, δ ↦ −δ; das ist eine endliche
   Diedergruppe, keine Modulgruppe; nicht blind).
 
-**Urteil:** trägt, wenn H304a und H304b erfüllt sind. Trägt teilweise, wenn genau eines erfüllt ist (auch H304a nur in der schwächeren Form).
-Widerlegt, wenn keines erfüllt ist. H304c wird getrennt berichtet.
+**Urteil:** trägt, wenn H305a und H305b erfüllt sind. Trägt teilweise, wenn genau eines erfüllt ist (auch H305a nur in der schwächeren Form).
+Widerlegt, wenn keines erfüllt ist. H305c wird getrennt berichtet.
 
 ## Was vorab schon feststeht (nicht blind)
 
 - Die Matrix E ist bekannt (k525). Die Eigenwerte von EᵀE sind noch nicht gerechnet, aber die Blockstruktur lässt mehrere unabhängige
-  Richtungen erwarten, und K ist als größter Hebel bekannt. H304a ist deshalb nur eingeschränkt blind.
+  Richtungen erwarten, und K ist als größter Hebel bekannt. H305a ist deshalb nur eingeschränkt blind.
 - Reine Potenzgesetze (Ω_m = β², Massen ∝ √Δm²₃₁, m_W ∝ m_Z) sind in logarithmischen Koordinaten gerade Linien und tragen keine Krümmung bei.
   Die Krümmung kann nur aus den nichtlinearen Teilen kommen: Brannen-Wurzeln nahe der Nullstelle (m₁), Mischung, m_ββ min.
 - Die Krümmung hängt nicht von den Koordinaten ab, wohl aber die Wahl von S_d (oberste Eigenrichtungen in logarithmischen Eingaben) und die
@@ -107,4 +107,11 @@ Widerlegt, wenn keines erfüllt ist. H304c wird getrennt berichtet.
   Frames im Companion (anderer Gegenstand) und ändert keine Registerzeile.
 - In keinem Fall wird eine Setzung nachjustiert (Regel r80.1).
 
-Vergeben: H304, k528 (k521 bis k524 bleiben für den parallelen Strang frei).
+Vergeben: H305, k529.
+
+## Nachtrag 30.11.2026 (nur Nummern, Inhalt unverändert)
+
+Diese Notiz wurde als „H304, k528“ festgeschrieben (Commit 3dc9e57). Beide Nummern hat am selben Vormittag ein paralleler Strang vergeben
+(PR #519, Planck-Länge). Der Test heißt deshalb H305, die Rechnung k529. Hypothesen, Kriterien und Aufbau sind wortgleich geblieben.
+Ein erster Lauf (noch als k528) lief ins Zeitlimit und wurde abgebrochen; seine Teilausgabe liegt als `k529_out_lauf1_abgebrochen.txt` bei.
+Der zweite Lauf rechnet dasselbe, nur parallel auf vier Kernen und mit sofort geschriebener Ausgabe.

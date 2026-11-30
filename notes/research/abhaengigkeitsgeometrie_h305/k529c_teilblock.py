@@ -1,7 +1,7 @@
-"""k528c: Kontrolle des Krümmungsverfahrens (Gauß-Gleichung mit Differenzen) an einem geschlossen angebbaren Teilblock.
+"""k529c: Kontrolle des Krümmungsverfahrens (Gauß-Gleichung mit Differenzen) an einem geschlossen angebbaren Teilblock.
 Fläche: (ln K, ln φ) -> ln(m1, m2, m3, Σm) der Neutrinomassen (H227), Δm²31 fest.  Vergleich mit der symbolischen
-Rechnung in Wolfram (k528b_gegenprobe.wl, Teil W2: Krümmung aus der Metrik über Christoffel-Symbole).
-Aufruf: python3 k528c_teilblock.py > k528c_out.txt
+Rechnung in Wolfram (k529b_gegenprobe.wl, Teil W2: Krümmung aus der Metrik über Christoffel-Symbole).
+Aufruf: python3 k529c_teilblock.py > k529c_out.txt
 """
 import math, os, sys
 import numpy as np
@@ -31,7 +31,7 @@ def KG(x, h):
 
 WOLFRAM = {(0, 0): 0.000779405579998, (0.01, 0.1): 0.0008280233366597, (-0.01, -0.1): 0.000726783068162,
            (0.02, 0): 0.000947718163797, (-0.02, 0.2): 0.000564517525524}
-print("k528c  Teilblock Neutrinomassen: Gauß-Krümmung der Fläche (ln K, ln φ) -> ln(m1, m2, m3, Σ)")
+print("k529c  Teilblock Neutrinomassen: Gauß-Krümmung der Fläche (ln K, ln φ) -> ln(m1, m2, m3, Σ)")
 worst = 0
 for (a, b), w in WOLFRAM.items():
     k, dg = KG(x0 + np.array([a, b]), 1e-3)

@@ -1,13 +1,16 @@
-"""k528 (Test H304): Geometrie der Abhängigkeitskarte (k525/k526) und Vergleich mit Teichmüller-Räumen.
+"""k529 (Test H305): Geometrie der Abhängigkeitskarte (k525/k526) und Vergleich mit Teichmüller-Räumen.
 
 Koordinaten: x = ln(Eingaben), y = ln(Registerzeilen).  Fisher-Metrik = zurückgezogene Metrik g = E^T W E.
 Teile: 1 Numerik-Kontrolle, 2 effektive Dimension (Metriken A, B, C), 3 Zufallskontrolle Dimension,
        4 Gebiet und Krümmung der Untermannigfaltigkeiten S_2, S_3 (Gauß-Gleichung), 5 Zufallskontrolle Krümmung,
-       6 H304c (β-Linie und Möbius-Gruppen aus H285), 7 Urteil nach den Kriterien der Vorab-Notiz.
-Aufruf: python3 k528_geometrie.py > k528_out.txt      (keine festen absoluten Pfade)
+       6 H305c (β-Linie und Möbius-Gruppen aus H285), 7 Urteil nach den Kriterien der Vorab-Notiz.
+Aufruf: python3 k529_geometrie.py > k529_out.txt      (keine festen absoluten Pfade)
 """
-import itertools, json, math, os, sys, warnings
+import functools, itertools, json, math, os, sys, time, warnings
+from multiprocessing import Pool
 import numpy as np
+print = functools.partial(print, flush=True)
+T0 = time.time()
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "abhaengigkeiten_modellgroessen_k525"))
@@ -26,7 +29,7 @@ def ymap(x, comoving=False):
     p = dict(zip(PAR, np.exp(x)))
     if comoving:
         p["phi"] = M.phi_from_masses(p["me"], p["mmu"], p["K"])
-    v = np.array([M.rows(p)[n] for n in NAMES])
+    r_ = M.rows(p); v = np.array([r_[n] for n in NAMES])
     if not np.all(np.isfinite(v)) or np.any(v <= 0):
         raise ValueError("Zeile nicht positiv/endlich")
     return np.log(v)
@@ -79,7 +82,7 @@ def show(name, D):
     print("     Lücken (Dekaden): " + " ".join(f"{v:.2f}" for v in g))
 
 
-print("=" * 110); print("k528  Test H304: Geometrie der Abhängigkeitskarte, Vergleich mit Teichmüller-Räumen"); print("=" * 110)
+print("=" * 110); print("k529  Test H305: Geometrie der Abhängigkeitskarte, Vergleich mit Teichmüller-Räumen"); print("=" * 110)
 
 # ------------------------------------------------------------------------------------------ Teil 1
 E = jac(ymap, X0)
@@ -87,7 +90,7 @@ ref = np.load(os.path.join(HERE, "..", "abhaengigkeitsnetz_k526", "k526_jacobi_a
 dev = abs(E - ref).max()
 print(f"\nTeil 1 Kontrolle: Elastizitätsmatrix (zentrale Differenzen) gegen k526 (Autograd): größte Abweichung {dev:.1e} "
       f"(Schranke 1e-5: {'erfüllt' if dev < 1e-5 else 'NICHT erfüllt'})")
-np.save(os.path.join(HERE, "k528_E.npy"), E)
+np.save(os.path.join(HERE, "k529_E.npy"), E)
 
 # ------------------------------------------------------------------------------------------ Teil 2
 print("\nTeil 2 Effektive Dimension am Registerpunkt")
@@ -170,11 +173,17 @@ def curv_at(f, u, d, h):
     return curvature(T, H)
 
 
+def _two(d, u, h1, h2):
+    f = slice_map(VA[:, :d]); u = np.array(u)
+    return curv_at(f, u, d, h1), curv_at(f, u, d, h2)
+
+
 OUT = {}
 for d, npts in ((2, 7), (3, 5)):
     V = VA[:, :d]; f = slice_map(V)
     La, L, grid = region(f, d, npts)
     ell = [math.sqrt(lamA[i]) * L[i] for i in range(d)]
+    print(f"    [Laufzeit bis hier {time.time() - T0:.0f} s]")
     print(f"\n  S_{d}: Achsen-Grenzen {La}, Quader L = {L}; Größe in der Metrik ℓ_i = " + ", ".join(f"{v:.3f}" for v in ell))
     hstep = [min(L) * 0.02, min(L) * 0.01]
     c0 = curv_at(f, np.zeros(d), d, hstep[0]); c0b = curv_at(f, np.zeros(d), d, hstep[1])
@@ -186,8 +195,9 @@ for d, npts in ((2, 7), (3, 5)):
         print("    Schnittkrümmungen der Koordinatenebenen: " + ", ".join(f"K{i + 1}{j + 1} = {v:+.5g}" for (i, j), v in c0["sec"].items()))
         print("    Haupt-Schnittkrümmungen (S/2 − r_a): " + np.array2string(c0["scalar"] / 2 - c0["ric"], precision=5))
     rows_ = []; worst = 0.0
-    for u in grid:
-        c = curv_at(f, u, d, hstep[0]); c2 = curv_at(f, u, d, hstep[1])
+    with Pool(4) as pool:
+        both = pool.starmap(_two, [(d, tuple(u), hstep[0], hstep[1]) for u in grid])
+    for u, (c, c2) in zip(grid, both):
         a, b = (c["KG"], c2["KG"]) if d == 2 else (c["ric"], c2["ric"])
         err = float(np.max(abs(np.asarray(a) - np.asarray(b)))); scale = float(np.max(abs(np.asarray(a))))
         worst = max(worst, min(err / max(scale, 1e-300), err / 1e-6 * 0.02))
@@ -267,7 +277,7 @@ print(f"  Zufall S_2: Anteil K_G < 0: {np.mean(KGr < 0) * 100:.1f} %; Median |K_
 print(f"  Zufall S_3 am Punkt: Muster H² × ℝ {np.mean(patr) * 100:.1f} %, H³ {np.mean(h3r) * 100:.1f} %, alle Schnittkrümmungen negativ {np.mean(negall) * 100:.1f} %")
 
 # ------------------------------------------------------------------------------------------ Teil 6
-print("\nTeil 6 H304c (nicht blind): Linienelement längs β (Zeilen Ω_m, H9, m_W, H102) gegen die drei Möbius-Gruppen aus H285")
+print("\nTeil 6 H305c (nicht blind): Linienelement längs β (Zeilen Ω_m, H9, m_W, H102) gegen die drei Möbius-Gruppen aus H285")
 rb = [NAMES.index(n) for n in ("H96 Ω_m", "H9 sin²θ₁₂", "H15 m_W [GeV]", "H102 m_τ [MeV]")]
 jb = PAR.index("beta")
 
@@ -300,15 +310,15 @@ for label, rws in (("vier Zeilen", rb), ("ohne H102", rb[:3])):
 print("\nTeil 7 Urteil nach den Kriterien der Vorab-Notiz")
 a_strong = DA["d_gap"] == 3 and DA["gap"] >= 1.0 and p3 <= 0.05
 a_weak = DA["d_gap"] in (2, 3) and (DB["d_gap"] in (2, 3) or DC["d_gap"] in (2, 3))
-print(f"  H304a stark (d_gap = 3, Lücke ≥ 1 Dekade, Zufall ≤ 5 %): {'erfüllt' if a_strong else 'nicht erfüllt'}; "
+print(f"  H305a stark (d_gap = 3, Lücke ≥ 1 Dekade, Zufall ≤ 5 %): {'erfüllt' if a_strong else 'nicht erfüllt'}; "
       f"schwach (d_gap ∈ {{2,3}} in A und in B oder C): {'erfüllt' if a_weak else 'nicht erfüllt'}  "
       f"[A {DA['d_gap']}, B {DB['d_gap']}, C {DC['d_gap']}]")
 dd = DA["d_gap"]
 b_fit = OUT["S2"]["fit"] if dd == 2 else OUT["S3"]["fit"] if dd == 3 else False
-print(f"  H304b (Kandidat zur Dimension d_gap = {dd}): {'erfüllt' if b_fit else 'nicht erfüllt'}; "
+print(f"  H305b (Kandidat zur Dimension d_gap = {dd}): {'erfüllt' if b_fit else 'nicht erfüllt'}; "
       f"unabhängig von d_gap: S_2 obere Halbebene {'erfüllt' if OUT['S2']['fit'] else 'nicht erfüllt'}, "
       f"S_3 H² × ℝ {'erfüllt' if OUT['S3']['fit'] else 'nicht erfüllt'}")
 n = int(a_strong or a_weak) + int(b_fit)
 print("  Urteil: " + ("trägt" if (a_strong and b_fit) else "trägt teilweise" if n == 1 or (a_weak and b_fit) else "widerlegt"))
 json.dump(dict(lamA=lamA.tolist(), dA=DA["d_gap"], gapA=DA["gap"], PRA=DA["PR"], lamB=DB["lam"].tolist(), lamC=lamC.tolist(),
-               S2=OUT["S2"], S3=OUT["S3"]), open(os.path.join(HERE, "k528_out.json"), "w"), indent=1, default=float)
+               S2=OUT["S2"], S3=OUT["S3"]), open(os.path.join(HERE, "k529_out.json"), "w"), indent=1, default=float)
