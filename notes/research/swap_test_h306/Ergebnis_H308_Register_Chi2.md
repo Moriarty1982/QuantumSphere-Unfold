@@ -1,6 +1,6 @@
 # Ergebnis H308: Das ganze Register v5.7.0 im χ²-Prüf-Qubit: χ² = 9,1 bei 8 Größen (p = 0,33); Zählpostulat und ½ ln 3 unentschieden, außer mit H102
 
-**30.11.2026. Vorab-Notiz `Vorab_H308_Register_Chi2.md` (Commit 1b4b9d6). Skript `k532_register_chi2.py`, Ausgabe `k532_out.txt`;
+**30.11.2026. Vorab-Notiz `Vorab_H308_Register_Chi2.md` (Commit a74d267; lokal zuerst als 1b4b9d6 vor der Rechnung committet, danach ungepusht auf main umgesetzt, Autorzeit unverändert). Skript `k532_register_chi2.py`, Ausgabe `k532_out.txt`;
 Gegenprobe `k532b_gegenprobe.wl`, `k532b_out.txt`. Erkundung, nicht blind. Status: H308a erfüllt (mit bekannter H9-Rundung, s. u.),
 H308b alle Varianten verträglich, H308c im Kernsatz unentschieden, mit H102 ½ ln 3 bevorzugt. Register unverändert.**
 
