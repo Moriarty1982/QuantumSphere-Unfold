@@ -1,0 +1,13 @@
+ClearAll[x, ae, am, np, nm, z, k, q, pe, pn, charged, neutral, mixed];
+pe = DiagonalMatrix[{1, 0}];
+pn = {{x, Sqrt[x (1 - x)]}, {Sqrt[x (1 - x)], 1 - x}};
+charged = am IdentityMatrix[2] + (ae - am) pe;
+neutral = nm IdentityMatrix[2] + (np - nm) pn;
+mixed = charged.neutral;
+Print["Projektorrest: ", FullSimplify[pn.pn - pn, 0 <= x <= 1]];
+Print["Neutrales charakteristisches Polynom: ", Factor[Det[z IdentityMatrix[2] - neutral]]];
+Print["Ableitung der gemischten Spur: ", Factor[D[Tr[mixed], x]]];
+Print["Zweite Ableitung der wiederholten Spur: ", Factor[D[Tr[mixed.mixed], {x, 2}]]];
+Print["Rest der quadratischen Spurformel: ", Factor[Tr[mixed.mixed] - Tr[mixed]^2 + 2 ae am np nm]];
+Print["Stationaerer Winkel: ", Solve[k + 2 q x == 0, x]];
+Print["Kruemmung des Winkelpotentials: ", D[k x + q x^2, {x, 2}]];

@@ -1,0 +1,20 @@
+ClearAll[p, q, f2, l, k, h, v, crit, hess, m, d, z];
+v = l (p^2 + q^2 - f2)^2 + k (p^2 - q^2)^2 + h (p^2 - q^2);
+crit = {p -> Sqrt[(f2 - h/(2 k))/2], q -> Sqrt[(f2 + h/(2 k))/2]};
+assumptions = f2 > 0 && l > 0 && k > 0 && -2 k f2 < h < 2 k f2;
+hess = Table[D[v, a, b], {a, {p, q}}, {b, {p, q}}] /. crit;
+Print["Gradientrest: ", FullSimplify[{D[v, p], D[v, q]} /. crit, assumptions]];
+Print["Hesse-Determinante: ", Factor[Det[hess]]];
+Print["Hesse positiv: ", FullSimplify[Det[hess] > 0 && Tr[hess] > 0, assumptions]];
+Print["Quadratische Ergaenzung: ", Expand[v + h^2/(4 k) - l (p^2 + q^2 - f2)^2 - k (p^2 - q^2 + h/(2 k))^2]];
+Print["Auslese: ", FullSimplify[p^2/(p^2 + q^2) /. crit, assumptions]];
+matrix = {{0, 0, d p}, {0, 0, d q}, {d p, d q, m}};
+Print["Seesaw-Polynom: ", Factor[Det[z IdentityMatrix[3] - matrix]]];
+Print["Entkoppelter Vektor: ", matrix.{-q, p, 0}];
+Print["Norm der gekoppelten aktiven Richtung: ", {p,q}.{p,q}];
+family = {{y11, y12}, {y21, y22}};
+generators = {DiagonalMatrix[{1, -1}], {{0, 1}, {1, 0}}};
+constraints = Flatten[Table[Transpose[a].family.a - family, {a, generators}]];
+Print["Familienkopplung mit Spiegelung und Austausch: ",
+  Solve[Thread[constraints == 0], {y12, y21, y22}]];
+Print["Kalibrierung h/(k f2): ", N[2 (1 - 2 (5494056/10000000)^2), 14]];

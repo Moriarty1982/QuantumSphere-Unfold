@@ -1,0 +1,15 @@
+ClearAll[ae, am, n, x, r, a, neutr, pe, pn, cross, ep, np, flow, mixed];
+a = DiagonalMatrix[{ae, am}];
+pe = DiagonalMatrix[{1, 0}];
+pn = {{x, r}, {r, 1-x}};
+neutr = n pn;
+cross = -3/2 (a.neutr + neutr.a);
+ep = {{0, cross[[1,2]]}, {cross[[2,1]], 0}}/(ae-am);
+np = (cross - Tr[cross] pn)/n;
+flow = Factor[Expand[Tr[ep.pn + pe.np]] /. HoldPattern[r^2] :> x (1-x)];
+Print["Rest der Projektor-Flussformel: ", Factor[flow + 3 x(1-x)((ae-am)+n(ae+am)/(ae-am))]];
+Print["dx/dtau: ", flow];
+mixed = Expand[Tr[a.a.neutr + a.neutr.neutr]] /. HoldPattern[r^2] :> x (1-x);
+Print["Steigung der gemischten Spur: ", Factor[D[mixed, x]]];
+Print["Spur-Flussrest: ", Factor[2 Tr[a.cross + neutr.cross] + 6 Tr[a.a.neutr + a.neutr.neutr]]];
+Print["Numerik dx/dtau: ", N[flow /. {ae -> 4/10000, am -> 25/10000, n -> 1/100, x -> (5494056/10000000)^2}, 14]];
