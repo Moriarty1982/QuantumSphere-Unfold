@@ -13,10 +13,12 @@ der Companion; er ist append-only, Korrekturen stehen dort in neuen Runden.
 
 Vorgänger ist Fassung 0.6.0 vom 29.~November 2026 (\href{https://doi.org/10.5281/zenodo.24648449}{doi:10.5281/zenodo.24648449}). Fassung 0.7.0
 baut auf dem Companion v5.8.0 (\companiondoi) mit den Runden v4.10.0-r82 (H281 bis H295, mit dem Nachtrag r82.16 zu H283), v4.10.0-r83 (H296,
-H297) und v4.10.0-r84 (H298 bis H300) und dem Register v4.10.0-r85 auf \cite{layerr82,layerr83,layerr84,layerr85}; die Runden wurden nach der
-Veröffentlichung von v5.7.0 am 29. und 30.~November 2026 gerechnet und festgehalten. Alle Tests waren vor der Rechnung in Vorab-Notizen festgelegt;
-gerechnet ist in Python mit unabhängiger Gegenprobe in Wolfram Language, die Schaltungen von H297 mit Qiskit. Das Register r85 übernimmt alle
-Zeilen der Fassung 0.6.0 (Anhang~\ref{sec:predictions-0-6}): Keine Zeile kommt hinzu, keine entfällt, und kein Wert bewegt sich.
+H297) und v4.10.0-r84 (H298 bis H300), dem Register v4.10.0-r85 und der Runde v4.10.0-r86 (H301 bis H310, Erkundungen k525 bis k527, Nachtrag
+r86.14 zum Register) auf \cite{layerr82,layerr83,layerr84,layerr85,layerr86}; die Runden wurden nach der Veröffentlichung von v5.7.0 am 29. und
+30.~November 2026 gerechnet und festgehalten. Alle Tests waren vor der Rechnung in Vorab-Notizen festgelegt; die Erkundungen sind als solche
+gekennzeichnet. Gerechnet ist in Python mit unabhängiger Gegenprobe in Wolfram Language, die Schaltungen von H297 und H306 bis H308 mit Qiskit, das
+Netz von k526 mit PyTorch. Das Register r85 übernimmt alle Zeilen der Fassung 0.6.0 (Anhang~\ref{sec:predictions-0-6}), und der Nachtrag r86.14
+bestätigt es: Keine Zeile kommt hinzu, keine entfällt, und kein Wert bewegt sich.
 
 \paragraph{Neu.}
 \begin{itemize}
@@ -35,10 +37,33 @@ am 30.~November 2026 angehalten; Abschnitte~\ref{sec:theta12} und \ref{sec:lepto
 \item \emph{Ganghöhe der gekräuselten Wand} (H283, Nachtrag r82.16, widerlegt): keine Skala, r56 bleibt; Abschnitt~\ref{sec:open-points}.
 \item \emph{Frames als elektrisch und magnetisch dominierte Feldzustände} (H296, H297, Konvention des Autors, Runde r83); \(\gamma_L\) als Verhältnis
 der Energiedichten, keine Invariante legt \(\beta_{\rm sym}\) fest; Abschnitte~\ref{sec:frames} und \ref{sec:one-number}.
-\item \emph{Register der Fassung 0.7.0} (Runde r85, Stand 30.~November 2026); Abschnitt~\ref{sec:predictions-0-7}. Neu in der Tabelle der Eingaben
+\item \emph{Register der Fassung 0.7.0} (Runde r85, Stand 30.~November 2026, mit dem Nachtrag r86.14 ohne geänderte Zeile);
+Abschnitt~\ref{sec:predictions-0-7}. Neu in der Tabelle der Eingaben
 sind die Orthonormalität der Generationsrichtungen (Folge, numerisch), die Bahn unter \(\Theta\) (gleichwertige Lesart) und die Achse der
 Konvention~F (Konvention des Autors). Festgehalten, aber nicht registriert, sind die Ablesungen aus r82.2, \(\beta=0{,}548959\)
-(\(m_W=80{,}3421\)\,GeV) und \(\beta=0{,}537511\). Das Register der Fassung 0.6.0 steht unverändert in Anhang~\ref{sec:predictions-0-6}.
+(\(m_W=80{,}3421\)\,GeV) und \(\beta=0{,}537511\), nach r86.14 außerdem der Higgs-Treffer \(124{,}52\)\,GeV (H301, in H302 widerlegt), die
+Rückwärtslösung für \(\beta\) (k527) und das \(\chi^2\) aus H308. Das Register der Fassung 0.6.0 steht unverändert in Anhang~\ref{sec:predictions-0-6}.
+\item \emph{Ein Higgs-Bild der Zahl} (H301 bis H303, Runde r86.1 bis r86.3): Ein Vakuum hat kein Ruhesystem; ein rotierendes Kondensat liest
+sich Higgs-artig, tauscht \(\beta_{\rm sym}\) aber nur gegen \(m_0^2/\omega^2=2-\gamma_L\) (H301, widerlegt als Quelle der Zahlen); der Treffer
+\(\sqrt{\gamma_L}\,m_Z=124{,}52\)\,GeV hat keinen Grund und hängt am Maßstab (\(119{,}58\)\,GeV an \(M_Z\); H302, widerlegt); die Hopf-Lücke hat
+die Form eines Massenterms mit vertauschten Rollen und gibt keine Zahl (H303, trägt teilweise); Abschnitt~\ref{sec:one-number}.
+\item \emph{Planck-Länge der Frames aus der Zählung} (H304, Runde r86.7, trägt, überwiegend nicht blind): Exponent \(\gamma_L^{\pm1/2}\), Vorzeichen
+je nach Lesart; Abschnitt~\ref{sec:one-number}.
+\item \emph{Rückwärtslösung für \(\beta_{\rm sym}\)} (k527, Erkundung, Runde r86.6): \(m_W\) allein \(0{,}549429\pm0{,}000182\), gemeinsam ohne
+Planck \(0{,}549276\pm0{,}000062\); der Zug zu \(\tfrac12\ln3\) kommt allein aus der Lesart H102; Abschnitt~\ref{sec:data}.
+\item \emph{Abhängigkeitskarte des Registers} (k525 und k526, Erkundungen, Runden r86.4 und r86.5; H305, Runde r86.8, widerlegt): vier Blöcke,
+stärkster Stellwert \(K=\tfrac23\), Wirkung der diskreten Setzungen, differenzierbares Netz, keine Teichmüller-Geometrie; und das Gesamt-\(\chi^2\)
+des Registers im Prüf-Qubit (H306 bis H308, Erkundungen, Runden r86.9 bis r86.11): \(9{,}14\) bei acht Größen, \(p=0{,}33\);
+Abschnitt~\ref{sec:predictions-0-7}.
+\item \emph{Drei-Kopf-Maschine} (H309, H310, Runden r86.12 und r86.13, überwiegend bzw. teilweise nicht blind): Die Lage der Generationen wandert in
+die Richtung der Linien (Abschnitt~\ref{sec:theta12}). Zur Maschine selbst, nur hier: Die Drehung allein ist die beschränkte \(\mathbb Z_3\)-Schleife
+(46 Zellen, gleich wie viele Umläufe); unbeschränkt wird sie erst mit Vorschub oder Rollen (H309, trägt teilweise). Liest ein Kopf vor dem
+Schreibkopf oder stehen beide Leseköpfe auf einer Linie, reicht die Wirkung eines Bits nie weiter als die Kopfweite (0 von 256 Regeln); schreibt der
+Kopf zuerst, wirkt ein Bit bei 137 bis 182 Regeln weiter, der Speicher bleibt aber die Kopfweite. Drehend längs der Linien trifft ein Lesekopf die
+Schreibstelle genau, wenn \(2\cos a=\lambda(\pi-2a+\Delta\phi+2\pi n)\) gilt; gehalten werden Daten nur bei abgestimmtem Umkreis, im vorab
+festgelegten Raster bei keiner der 256 Regeln länger als zwei Umläufe (H310, trägt teilweise). Auf einer Spirale mit Zellen fester Länge läuft
+Regel 110 3000 Schritte wie auf unbegrenztem Band, wenn die neuen Zellen an einer Naht leer entstehen; Länge je Zelle und Naht sind gesetzt.
+Eine universelle Maschine für den Companion ist damit nicht gezeigt.
 \item \emph{Querverweise}: Abschnitt~\ref{sec:qam} nennt den eigenständigen QAM-Artikel \cite{qampaper}; der englische Artikel
 \emph{One Object, Three Frames} steht in Fassung 1.4.0 auf demselben Stand \cite{oneobject}.
 \end{itemize}
@@ -71,7 +96,11 @@ v4.10.0-r20.4 und r21.1) und die Verbindung des C5-Schritts mit dem Frame-Schrit
 \paragraph{Zurückgezogen.}
 Keine Aussage der Fassung 0.6.0. Die Berichtigung zur Notiz H284 (Runde r82.4), die widerlegte Vorab-Vermutung von H291 und die in Runde r84.3
 berichtigte Lesart im Urteil von H298 (Einzelparitäten als Freiheit, die Mischungsmatrix umzueichen) betreffen Forschungsnotizen und Testurteile,
-nicht diesen Artikel; die Fassung 0.6.0 hat keine davon verwendet.
+nicht diesen Artikel; die Fassung 0.6.0 hat keine davon verwendet. Ebenso berichtigt Test H304 (Runde r86.7) den Exponenten
+\(\gamma_L^{-3/2}\) für die Planck-Länge der Frames, den ein älterer Satz des Companion aus der doppelten Verwendung des Zählverhältnisses nannte,
+zu \(\gamma_L^{\pm1/2}\). Begründung: \emph{Fehler} im älteren Satz, wie schon Runde r64 festgestellt hatte; die Zählregeln selbst geben den
+Exponenten \(\tfrac12\). Die Fassungen bis 0.6.0 haben den Exponenten \(-\tfrac32\) nicht verwendet; der Haupttext nennt jetzt den Stand nach
+H304 (Abschnitt~\ref{sec:one-number}). Der Higgs-Treffer aus H301 erscheint nur als widerlegter Befund, nicht als Aussage des Artikels.
 
 \subsection{Fassung 0.6.0 gegenüber Fassung 0.5.0}
 \label{app:changes-0-6}

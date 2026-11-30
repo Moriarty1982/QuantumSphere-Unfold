@@ -106,6 +106,21 @@ splits into unprotected disks and mirror pairs, and no arrangement gives two ind
 research note with its own scripts and cross-checks, but no recipe computes it and no kernel entry names it. In a QAM record it is
 therefore an entry without receipt, and a reader can see that.
 
+A related case is a circuit in the literal sense, and it stands on the same side of the line. A \emph{check qubit} compares a hypothesis with a measurement by the swap
+test~\cite{buhrman01}: the check qubit is prepared in $(|0\rangle+|1\rangle)/\sqrt2$, controls the exchange of a register holding the
+measured state $|\psi_M\rangle$ with one holding the hypothesis $|\psi_H\rangle$, and is read out after a Hadamard gate, with
+$P(0)=\tfrac12+\tfrac12F$, $F=|\langle\psi_M|\psi_H\rangle|^2$. If each measured quantity $x\pm\sigma$ is encoded as a Gaussian wave packet
+of width $\sigma$ centred on the measured value, and the hypothesis as the same packet centred on the prediction, then exactly
+$F=\exp(-\chi^2/4)$ with $\chi^2=(\Delta/\sigma)^2$, so the check qubit reads out $\chi^2=-4\ln F$, and over several quantities the $F$
+multiply while the $\chi^2$ add. Research notes in the repository~\cite{repo} (H306--H308, 30 November 2026, explorations, not blind)
+simulate this in Qiskit with six qubits per packet and check the identities exactly in Wolfram Language; applied to eight measured
+rows of register~5.7.0 the check qubits return $\chi^2=9.1$ for 8 quantities with no fitted one. Three limits are part of the result.
+The circuit has no computational advantage: $F$ and $\chi^2$ can be computed classically in a single line, and the circuit reads out the same number
+through one qubit. The total is a summary of today's situation, not a test, because most rows were fixed with the data already known;
+the test of a row remains its own dated criterion (Section~\ref{sec:f1-register}), and the register does not combine rows. And the
+circuit is not part of QAM: the coprocessor was not used (it has no controlled exchange of two registers), no recipe computes the
+check, no receipt stores it, and turning it into a recipe is named in the notes as a possible next step, not done.
+
 \subsection{Outlook: a quantum computer in the carrier?}\label{sec:f2-outlook}
 
 \emph{This subsection is speculation about the carrier. What is established concerns the present circuit only and is mostly negative;
@@ -167,6 +182,9 @@ gates $H$ and $T$, and explain why a common exponent $k$ for the whole state is 
 rule of Section~\ref{sec:model} it must satisfy.
 \item \rate{20}\label{ex:f2-h137} According to the test reported in Section~\ref{sec:f2-outlook}, which ingredient is missing for the tape
 circuit to act as a quantum computer?
+\item \rate{P15}\label{ex:f2-chi2} Run \texttt{notes/research/swap\_test\_h306/k531\_chi2\_kodierung.py} (Qiskit~2.x). By how much
+does $-4\ln F$ from the simulated check qubits differ at most from the directly computed $\chi^2$, and how large is the difference for
+one quantity encoded with only two qubits? Why does the answer not depend on the number of shots?
 \item \rate{40} Find a part of a mathematical carrier that could supply an amplitude-mixing step, or show that a carrier of the kind
 described cannot supply one.
 \end{exercises}

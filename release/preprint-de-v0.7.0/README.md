@@ -6,9 +6,10 @@ brauchen die ausdrückliche Freigabe des Autors (`AGENTS.md`). Concept-DOI 10.52
 [Record 24648449](https://zenodo.org/records/24648449), DOI 10.5281/zenodo.24648449 (75 Seiten). Ältere Fassungen bleiben sichtbar.
 
 - Quelle: `paper/preprint-de/` (Fassung 0.7.0, Entwurf; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` leer bis zur
-  Reservierung, dann erscheint auf Titelseite, Zusammenfassung und Literatur jeweils die DOI statt „Version-DOI wird reserviert“). Seitenzahl nach
-  dem ersten Build eintragen (in der Vorbereitung stand kein pdfLaTeX zur Verfügung).
-- Grundlage: Companion v5.8.0 (Runden v4.10.0-r82 bis r84, H281–H300, und Register r85, Stand 30.11.2026; Version-DOI noch nicht reserviert;
+  Reservierung, dann erscheint auf Titelseite, Zusammenfassung und Literatur jeweils die DOI statt „Version-DOI wird reserviert“). Prüfbau des
+  Entwurfs mit r86 (30.11.2026, pdfLaTeX, drei Läufe): 86 Seiten, 0 Overfull, keine undefinierten Verweise; nach dem endgültigen Bau bestätigen.
+- Grundlage: Companion v5.8.0 (Runden v4.10.0-r82 bis r84, H281–H300, Register r85, Stand 30.11.2026, und Runde r86, H301–H310 mit den
+  Erkundungen k525–k527 und dem Nachtrag r86.14 ohne geänderte Zeile; Version-DOI noch nicht reserviert;
   Vorgänger v5.7.0, 10.5281/zenodo.24648448). Auf demselben Stand: „One Object, Three Frames“ 1.4.0 (Vorgänger 1.3.0, 10.5281/zenodo.24648450) und
   das QAM-Paper 1.1.0 (Vorgänger 1.0.0, 10.5281/zenodo.24655030), beide noch nicht reserviert.
 - Metadaten: `release/zenodo/metadata_preprint_de_0_7_0.json` (isVersionOf 24405552, isNewVersionOf 0.6.0 24648449, isSupplementTo Companion
@@ -20,7 +21,7 @@ brauchen die ausdrückliche Freigabe des Autors (`AGENTS.md`). Concept-DOI 10.52
 
 ## Änderungen gegenüber 0.6.0
 
-Quelle jeder Änderung ist eine Companion-Runde (`sources/research/parts/v4100-post-release-layers.tex`, r82 bis r85); der Artikel gibt sie
+Quelle jeder Änderung ist eine Companion-Runde (`sources/research/parts/v4100-post-release-layers.tex`, r82 bis r86); der Artikel gibt sie
 verkürzt wieder, der Companion ist maßgeblich. Kein offenes Problem ist geschlossen, kein Guard aufgehoben, keine Vorhersage entschieden. Die
 Änderungen stehen mit Begründung im Anhang D.1 des Artikels.
 
@@ -39,6 +40,17 @@ verkürzt wieder, der Companion ist maßgeblich. Kein offenes Problem ist geschl
   gleichwertige Lesart; Achse der Konvention F: Konvention des Autors), Vorzeichenbit ⇔ Lage N ohne Grund, φ mit vier ausgeschlossenen Ursprüngen;
   Alternativlesart m_W = 80,3572 GeV weiter nicht registriert, Ablesungen aus r82.2 (β = 0,548959, m_W = 80,3421 GeV; β = 0,537511) festgehalten,
   nicht registriert; Schranke m_W ≥ 80,3572 GeV kein Test.
+- **Runde r86** (H301–H310, Erkundungen k525–k527; nach dem Register auf Wunsch des Autors in v5.8.0 aufgenommen; Label
+  `sec:v4100-r86-higgs-map-qubit`): 5.4 „Die Planck-Länge der Frames aus der Zählung (H304)“ (r86.7, trägt, überwiegend nicht blind: Exponent
+  γ_L^(±1/2), ℓ_T = 1,18·10⁻³⁵ m als Flächenlücke oder 2,21·10⁻³⁵ m als Entropie-Zelle; der ältere Exponent γ_L^(−3/2) des Companion stand nie im
+  Preprint, die Berichtigung ist in D.1 vermerkt) und „Ein Higgs-Bild der Zahl (H301 bis H303)“ (r86.1–r86.3: H301 widerlegt als Quelle der Zahlen,
+  m_H = √γ_L · m_Z = 124,52 GeV nicht blind und auf Zufallsniveau; H302 widerlegt, 119,58 GeV an M_Z, Laufen um 10,8 GeV; H303 trägt teilweise,
+  Listentreffer γ_L = 1 + √3/2 nicht geführt); 5.5 „β_sym aus den Messwerten zurückgerechnet (k527, Erkundung)“ (r86.6: m_W allein
+  0,549429 ± 0,000182, ohne Planck gemeinsam 0,549276 ± 0,000062, Zug zu ½ ln 3 allein aus H102); 5.10 „Die Lage als Richtung von Linien (H309)“
+  (r86.12, trägt teilweise); 5.11 Hinweis auf r86.14 (Stand 30.11.2026 und alle Werte unverändert; festgehalten, nicht registriert) sowie „Wie die
+  Zeilen voneinander abhängen (k525, k526, H305)“ (r86.4, r86.5, r86.8; H305 widerlegt) und „Das Register gegen die heutigen Daten (H306 bis H308;
+  Erkundungen, nicht blind)“ (r86.9–r86.11: χ² = 9,14 bei acht Größen, p = 0,33); D.1 Neu mit fünf Punkten, H309 Teil b und H310 (r86.13) nur dort.
+  Zusammenfassung um einen Satz ergänzt; neuer Literatureintrag `layerr86` (Link auf `main`, vor dem Release pinnen).
 - **Anhang D:** D.1 „Fassung 0.7.0 gegenüber Fassung 0.6.0“ (Neu / Korrigiert mit Begründung: Lage der Frames und Port-Einheit nach Konvention
   des Autors, Beschreibung der Eingaben nach r85.4 / Zurückgezogen: keine Aussage); D.2 unverändert (0.6.0 gegenüber 0.5.0); D.3 neu: Register der
   Fassung 0.6.0 im Wortlaut des Tags `preprint-de-v0.6.0` (`bd7f54b3`) mit Hinweis auf die DOI 10.5281/zenodo.24648449; D.4 Register der Fassung
@@ -54,6 +66,6 @@ verkürzt wieder, der Companion ist maßgeblich. Kein offenes Problem ist geschl
 2. Reservierung als neue Fassung von 24648449, danach nur noch `deposition_id`. Companion v5.8.0, „One Object, Three Frames“ 1.4.0 und das
    QAM-Paper 1.1.0 reservieren (eigene Records) und die DOIs in `\companionvdoi`, `\oneobjectvdoi`, `\qampapervdoi` und in der Metadaten-Datei
    eintragen.
-3. `\versiondoi` setzen, `layerr85` und die SOURCES-Zeile zu r85 auf den Merge-Commit pinnen, „(Entwurf)“ entfernen, PDF bauen (0 Overfull,
+3. `\versiondoi` setzen, `layerr85`, `layerr86` und die SOURCES-Zeilen zu r85 und r86 auf den Merge-Commit pinnen, „(Entwurf)“ entfernen, PDF bauen (0 Overfull,
    besonders die Tabellen in 5.11 und D.3), Prüfsumme.
 4. Upload, Prüfung des Entwurfs und der Vorschau, Veröffentlichung mit endgültigem Datum, Vorschau erneut prüfen.

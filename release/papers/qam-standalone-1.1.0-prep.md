@@ -22,6 +22,8 @@ nicht die QAM. Der Umfang ist klein; die Fassung ist durch den neuen Server und 
 |---|---|
 | `f3_bindings.tex` | Abschnitt `sec:llm` (vier Server, Absatz „Registers, boot and frame maps“) war schon mit PR #487 im Haupttext; jetzt zusätzlich Vergleich v5.7.0 → v5.8.0 (27 unverändert, eine Abhängigkeitszeile bewegt, keine Abweichung), Kommandozeile `python -m qam.tools.research_mcp`; Tabelle `tab:bindings` (Stand 30.11.2026, MCP-Zeile mit Forschungswerkzeugen); zwei neue Übungen (Registervergleich, Vierteldrehung zweimal) |
 | `f1_register.tex` | drei Registerversionen statt zwei; v5.8.0 beschrieben (kein Wert geändert, Eingaben umbeschrieben, nicht registrierte Ablesungen; warum eine Version ohne Wertänderung eine eigene Version ist; Einfrieren mit DOI-Nachtrag bei der Reservierung); Verweise auf die lesenden Werkzeuge in Register- und Boot-Abschnitt; zwei neue Übungen (Kern v4 booten, Testversion eines unveränderten Registers) |
+| `f1_register.tex` (Nachtrag 30.11.) | Absatz zur Abhängigkeitskarte des Registers v5.7.0 (Forschungsnotiz k525, `notes/research/abhaengigkeiten_modellgroessen_k525/`): 25 Zahlen aus 13 stetigen Eingaben nachgerechnet, gemessene Eingaben verschieben höchstens 22 ppm (außer Neutrino-Skala und Mischungsmittel), empfindlichster Stellwert ist ein gesetztes Verhältnis (Elastizität ≈ 24); ausdrücklich außerhalb der QAM, Eintrag ohne Quittung |
+| `f2_circuits.tex` (Nachtrag 30.11.) | in `sec:f2-codes` Absatz zum Prüf-Qubit (SWAP-Test, χ² = −4 ln F; H306–H308, `notes/research/swap_test_h306/`) mit drei Grenzen (kein Rechenvorteil; Summe χ² = 9,1 ist Lagebild, kein Test; nicht Teil der QAM, kein Rezept, keine Quittung, Coprozessor nicht benutzt); neue Übung `ex:f2-chi2` vor der letzten Übung (diese rückt von 12.7 auf 12.8); `\cite{buhrman01}` neu in `references.tex`; Lösung in `a_answers.tex`; Befehl in `a_reproduction.tex` (Absatz Fascicle 2); Eintrag in `a_changes.tex` |
 | `s8_graph.tex` | Indexierung meldet 238 statt 184 hash-geprüfte Einträge (Stand 30.11.2026; +54 aus `register_v5_8_0.qam`) |
 | `a_answers.tex` | Datum der Prüfungen; Lösungen der vier neuen Übungen mit tatsächlichen Ausgaben; Lösung zur Boot-Werkzeug-Übung nennt `run_secure_boot` |
 | `a_reproduction.tex` | `secure_boot --kernel kernel-v4`; neuer Absatz „Fascicle 3“ mit `research_mcp`, `test_research_mcp.py`, `mcp/check_research_stdio.py` |
@@ -46,12 +48,17 @@ nicht die QAM. Der Umfang ist klein; die Fassung ist durch den neuen Server und 
 - `python3 qam/tools/qamhash.py verify` auf `record_snapshot.qam`: Eintragshashes stimmen; die Akte des Artikels ist inhaltlich unverändert
   (keine `qam`-Deklaration geändert), daher kein neuer Snapshot nötig.
 - `python tools/paper_release.py check --paper qam-standalone`: „Result: ok“.
+- Nachtrag 30.11. (Abhängigkeitskarte, Prüf-Qubit): `python3 notes/research/swap_test_h306/k531_chi2_kodierung.py` (Qiskit 2.6.2) gibt
+  `k531_out.txt` zeichengleich wieder; `k525_elastizitaeten.py` (Kopie im Scratch-Ordner) gibt `k525_out.txt` zeichengleich wieder.
+  Nicht aufgenommen: k526 (PyTorch-Netz), H305 (Geometrie, widerlegt), H309/H310 (Drei-Kopf-Maschine) – keine Buchführungsaussage, kein
+  Bezug zu QAM-Werkzeugen. Companion-Runde r86 wird im Artikel nicht genannt (Verweis über `\cite{repo}` mit H-/k-Nummern), weil sie beim
+  Nachtrag noch nicht in `v4100-post-release-layers.tex` stand; nach dem Einbau kann ein Verweis ergänzt werden.
+- pdflatex (Container, drei Läufe, `TEXINPUTS=.:../../qam//:`): 53 Seiten (vorher 52), 0 Overfull, keine undefinierten Verweise.
 - Labels/Verweise: keine doppelten Labels, jeder `\ref` hat ein Ziel (Skriptprüfung).
 
 ## Nicht geprüft
 
-- Kein pdflatex im Container: Satz, Seitenzahl, Overfull-Zeilen und `build.sh` nicht gelaufen (Workflow `qam-paper.yml` bzw.
-  `paper_release.py build`).
+- `build.sh` und `paper_release.py build` nicht gelaufen (nur der pdflatex-Prüfbau oben).
 - `mcp/check_research_stdio.py` nicht gelaufen (MCP-SDK fehlt im Container); in der CI läuft er.
 - Zahlen zu v5.8.0 (27 Einträge, 238 indexierte Einträge, Vergleich 5.7.0 → 5.8.0) hängen an `register_v5_8_0.json`/`.qam` des parallelen
   Zweigs; ändert sich dort etwas, die Stellen in `f1_register.tex`, `f3_bindings.tex`, `s8_graph.tex` und `a_changes.tex` nachziehen. Boot-Zahl

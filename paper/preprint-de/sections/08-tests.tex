@@ -185,6 +185,42 @@ Wand, wird der Sektortausch eine Operation der Wand (H281, trägt teilweise), ab
 verfehlt das \(2\sigma\)-Fenster der W-Masse (bestenfalls \(0{,}548959\), \(-2{,}58\sigma\); H282, widerlegt). Die Lesart \(\tfrac12\ln3\) ruht damit
 weiter auf zwei Setzungen, \(u^2=0\) und \glqq die Wand zu M trägt die Rapidität von \(G\)\grqq; das Register bleibt beim Zählpostulat.
 
+\paragraph{Die Planck-Länge der Frames aus der Zählung (H304).}
+Runde v4.10.0-r86 fragt in r86.7, wie die Planck-Länge zwischen den beiden zählenden Frames skaliert \cite{layerr86}. Für einen Horizont fester
+Fläche ist das Verhältnis der Zustandsdichten von M und T nach den Zählregeln dieses Abschnitts exakt \(\gamma_L=\gamma_M/\gamma_T\). Die
+Planck-Fläche skaliert also mit \(\gamma_L^{\pm1}\), die Planck-Länge mit \(\gamma_L^{\pm1/2}\) (Python-Zählung: Exponent \(0{,}50009\); bei
+endlicher Fläche \(0{,}474\) ab \(A/4\ell_P^2=50\), von unten gegen \(\tfrac12\); Wolfram-Gegenprobe über den Pol der Laplace-Transformierten).
+Ein älterer Satz des Companion nannte \(\gamma_L^{-3/2}\); er benutzt das Zählverhältnis doppelt (Runde r64), und die Zählung stützt ihn nicht. Das
+Vorzeichen des Exponenten hängt an der Lesart: Als kleinste Flächenlücke mit eigenem \(\gamma\) je Frame ist
+\(\ell_T=\ell_M/\sqrt{\gamma_L}=1{,}18\cdot10^{-35}\)\,m kleiner, als Entropie-Zelle mit gemeinsamem \(\gamma\) ist \(\ell_T=\sqrt{\gamma_L}\,\ell_M=2{,}21\cdot10^{-35}\)\,m
+größer. Ruheframe und Lichtpunkt tragen keine Zählung und haben deshalb keinen Wert. Die Erkundung trägt und ist überwiegend nicht blind, denn
+die Grenzwerte standen analytisch fest; gesetzt bleiben die Zählregeln (OP1), die Lesart und die gleiche physikalische Fläche in beiden Frames.
+Keine Registerzeile enthält die Planck-Länge eines Frames; die Zeile der Flächenschritte (H105) benutzt das gemeinsame \(\ell_P\) beider Zählungen
+und bleibt (Abschnitt~\ref{sec:predictions-0-7}).
+
+\paragraph{Ein Higgs-Bild der Zahl (H301 bis H303).}
+Runde r86.1 bis r86.3 prüft eine Idee des Autors: Das gemessene Higgs-Vakuum sei die Ablesung eines anders aussehenden Fundamentalfelds aus M,
+und \(\beta_{\rm sym}\) sei unser Bewegungszustand gegen dieses Feld \cite{layerr86}. Ein Vakuum hat aber kein Ruhesystem: Für ein Medium mit
+\(p=w\rho\) liest ein Beobachter mit der Geschwindigkeit \(\beta\) die Dichte \(\gamma^2(1+w\beta^2)\rho\); bei \(w=-1\) ändert ein Schub nichts,
+und \(\gamma_L=\rho'/\rho\) verlangt \(w=+1\). Ein rotierendes Kondensat mit positiver Masse \(m_0\) (Modell K, Zustand \(\propto e^{-i\omega t}\))
+liest sich dagegen Higgs-artig: Das negative Massenquadrat ist eine Ablesung der Bewegung, \(-\mu^2=m_0^2-\omega^2\), und mit der
+Schallgeschwindigkeit \(c_s=\tanh\eta\) gilt exakt \(m_0^2/\omega^2=2-\cosh2\eta\); skalenfrei folgt \(c_s=1/\sqrt3\), der Hopf-Wert. Eine Zahl
+kommt nicht heraus: \(c_s=\beta_{\rm sym}\) tauscht \(\beta_{\rm sym}\) gegen \(m_0^2/\omega^2=2-\gamma_L=0{,}1353\), und die Kopplung bleibt frei. Als
+Feld in der Raumzeit gäbe Modell K eine impulsabhängige Higgs-Masse, was ausgeschlossen ist; Platz hätte das Bild nur in einer inneren Richtung.
+Von zwölf Higgs-Vorhersagen trifft eine, \(\sqrt{\gamma_L}\,m_Z=124{,}52\)\,GeV (\(-0{,}54\,\%\)); sie war nicht blind, braucht die neue Setzung
+\(m_H^0=m_Z\) und liegt auf Zufallsniveau (18\,\% der zufälligen \(\beta'\) haben einen Treffer). Urteil H301: widerlegt als Quelle der Zahlen.
+H302 prüft den Treffer: Die Urrelation \(\lambda^0=(g^{0\,2}+g'^{0\,2})/8\) ist genau das Quadrat der Eichladungsdichten, hat im Bestand aber keinen
+Grund, und mit laufenden Kopplungen (eine Schleife) gilt sie nur bei \(158{,}9\)\,GeV, keinem Maßstab des Modells. Am vorab festgelegten Maßstab
+\(M_Z\) folgt \(M_h=119{,}58\)\,GeV (\(-5{,}6\)\,GeV); über die elektroschwache Skala läuft die Vorhersage um \(10{,}8\)\,GeV, und für 13\,\% der
+zufälligen \(\beta'\) passt irgendein Maßstab (blind). Urteil: widerlegt; der Treffer wird nicht weiter geführt. H303 liest die Lücke zum Hopf-Wert
+als Massenterm (trägt teilweise, zum großen Teil nicht blind): Die Casimir-Fläche ist \(a(j)^2=(j+\tfrac12)^2-\tfrac14\), und ein Feld, dessen
+Phase längs der Tiefe mit \(2q=\tfrac12\) dreht, hat bei \(m_h=j+\tfrac12\) genau diese Abfallrate. Die Rollen sind aber vertauscht: Der Hopf-Wert
+\(\gamma_L=2\) ist der Fall ohne Drehung, und das negative Massenquadrat muss gesetzt werden. Neun Mittelwerte über die Gewichte der Zählgleichung
+treffen keines von neun Zielen aus \(\beta_{\rm sym}\) (blind); ein Listentreffer, \(\gamma_L=1+\sqrt3/2\) (\(m_W=80{,}3742\)\,GeV, \(+1{,}5\sigma\)),
+ist nicht begründet und wird nicht geführt. Die \(-\tfrac14\) ist dieselbe Zahl wie in \(-G^2=2C+\tfrac14\) (H288). Die Wahl ist
+in diesen drei Tests gewandert (\(\beta_{\rm sym}\mapsto m_0^2/\omega^2\), dazu die Kopplung und ein Maßstab), nicht kleiner geworden; das Register
+bleibt beim Zählpostulat, und OP1 bleibt offen.
+
 \subsection{Welche Messungen die Zahl prüfen}
 \label{sec:data}
 
@@ -218,6 +254,17 @@ der Neutrinodaten \cite{predictions}. Die Werte, die von \(\beta\) abhängen, si
 PDG~2026 von \(-0{,}44\sigma\) beim zuvor geführten, aus gerundeten Eingaben gewonnenen Wert auf \(-0{,}13\sigma\) geht, und \(m_\tau\) aus
 H102 bleibt bei \(+2{,}3\sigma\). Abschnitt~\ref{sec:predictions-0-7} hält alle Vorhersagen dieser Fassung mit Datum und Abhängigkeiten fest;
 die Register früherer Fassungen stehen in Anhang~\ref{app:changes}.
+
+\paragraph{\texorpdfstring{\(\beta_{\rm sym}\)}{beta-sym} aus den Messwerten zurückgerechnet (k527, Erkundung).}
+Runde r86.6 hält eine Rückwärtsrechnung fest \cite{layerr86}: \(\beta_{\rm sym}\) ist die einzige freie Größe, alle übrigen Eingaben bleiben wie im
+Register, und gesucht ist das \(\beta\), das jede Messung genau wiedergibt. \(m_W\) allein verlangt \(\beta=0{,}549429\pm0{,}000182\) (Zählpostulat
+\(-0{,}13\sigma\), \(\tfrac12\ln3\) \(-0{,}67\sigma\)), \(m_\tau\) über die Lesart H102 \(0{,}549257\pm0{,}000065\) (Zählpostulat \(+2{,}27\sigma\),
+\(\tfrac12\ln3\) \(+0{,}75\sigma\)); \(\Omega_m\) und \(\theta_{12}\) (H9) legen \(\beta\) 30- bis 100-mal schwächer fest, und Planck und DESI widersprechen
+sich in \(\Omega_m\), wie bekannt. Gemeinsam, ohne Planck, folgt \(\beta=0{,}549276\pm0{,}000062\) bei \(\chi^2=1{,}6\) für vier Freiheitsgrade
+(Zählpostulat \(+2{,}1\sigma\), \(\tfrac12\ln3\) \(+0{,}5\sigma\)); ohne Planck und ohne H102 folgt \(0{,}549422\pm0{,}000182\) (Zählpostulat
+\(-0{,}09\sigma\)). Die Messungen widersprechen sich nicht; der Zug zu \(\tfrac12\ln3\) kommt allein aus der gesetzten Lesart H102. Trennen wird eine
+genauere Messung von \(m_W\), denn beide Lesarten liegen \(4{,}3\)\,MeV auseinander. Die Rückwärtslösung ist festgehalten, nicht registriert; nach
+der Regel der Fassungen wird kein Wert zu einer Messung hin verschoben (Abschnitt~\ref{sec:predictions-0-7}).
 
 \subsection{Welche Rechnung eine Annahme mitführt}
 
@@ -577,6 +624,17 @@ nur \(\psi\), die Ströme nur \(g\). Drei Tests in Folge tragen zur selben Setzu
 der Autor hat diesen Strang am 30.~November 2026 angehalten. Die Lage N bleibt gesetzt, und das Ziel \(s=+1\) ist eine Forderung der Daten (H268),
 weder gesetzt noch hergeleitet.
 
+\paragraph{Die Lage als Richtung von Linien (H309).}
+Nach dem Anhalten des Strangs prüft Runde r86.12 ein Gedankenexperiment des Autors \cite{layerr86}: eine Ebene aus parallelen Spinorlinien, darüber
+drei Qubits als Schreib- und Leseköpfe auf einem gleichseitigen Dreieck, die sich drehen. Weil die Fläche idealisiert ist, sind die Größen vorab in
+topologische, symmetriegeschützte und metrische sortiert; nur die ersten zählen als Beleg. Robust ist: Für jede stetige Verformung der Linien gibt es
+mindestens sechs Lagen je Umlauf, in denen zwei Köpfe dieselbe Linie bearbeiten, und die Drehung um \(2\pi\) ist der volle Twist der Zopfgruppe
+\(B_3\), der bei \(t=-1\) das Spinor-Vorzeichen \(-1\) gibt. Die Übereinstimmungen mit \(k\pi/3\), \(\pi/6\), \(\mathbb Z_6\) und \(\sqrt3/2\) folgen
+schon aus drei gleichen Köpfen und dem Halbwinkel und zählen nicht. Rastlagen hat nur das rollende Dreieck: Laufen die Linien längs einer
+Dreiecksseite, liegen dort zwei Linien (Lage G, \(\sigma=-1\)), laufen sie quer dazu, drei gleich weit entfernte (Lage N, S\(\hat A\)). Die Setzung
+wandert damit in die Richtung der Linien und wird nicht begründet (trägt teilweise, überwiegend nicht blind); der Strang bleibt angehalten. Die
+Fortsetzung H310 (r86.13) und der Teil von H309 zur Maschine selbst stehen in Anhang~\ref{app:changes-0-7}.
+
 Hergeleitet sind in diesen Runden die Reichweite der Ebene \(G_{\rm anti}\) (H246), die Eindeutigkeit der Zuordnung unter dem Wörterbuch, die
 Stärke in führender Ordnung und, exakt mit zwei Werkzeugen, die Spektrumsblindheit, die 16 Symmetrien und die Produktformel der Kopien (H272) sowie der Rest \(\cos^26\delta\) und die
 Vorzeichen je Lage (H293, H295), der Paritätssatz, die Bahn unter \(\Theta\) und das Spektrum von \(C(d)\) (H298 bis H300); numerisch folgt die
@@ -700,6 +758,15 @@ im Korridor der W-Masse (H282, widerlegt). Die einseitige Schranke \(m_W\ge80{,}
 ist kein Test. Die Setzung S\(\hat A\) und die Lage N der Generationen sind eine Setzung unter zwei Namen, nicht hergeleitet
 (Abschnitt~\ref{sec:theta12}); die Konvention der Frames legt keine Zahl fest. Diese Fassung bringt keine neue Vorhersage.
 
+Nach dem Register hält Runde v4.10.0-r86 die Befunde H301 bis H310 und die Erkundungen k525 bis k527 fest \cite{layerr86}. Ihr Nachtrag r86.14
+zum Register v5.8.0 ändert keine Zeile und keinen Wert; der Stand bleibt der 30.~November 2026, und keine Messung nach dem 29.~November 2026 geht
+ein. Festgehalten, aber \emph{nicht registriert} und keine Vorhersage, sind der Higgs-Treffer \(\sqrt{\gamma_L}\,m_Z=124{,}52\)\,GeV aus H301, den
+H302 widerlegt (am Maßstab \(M_Z\) \(119{,}58\)\,GeV), der unbegründete Listentreffer \(\gamma_L=1+\sqrt3/2\) (\(m_W=80{,}3742\)\,GeV) aus H303
+(Abschnitt~\ref{sec:one-number}), die von den Daten bevorzugten Werte der Setzungen (k526) und die Rückwärtslösungen für \(\beta\) aus k527
+(Abschnitt~\ref{sec:data}), das Gesamt-\(\chi^2\) aus H308 (unten) und die Planck-Längen der Frames aus H304 (Lesarten). Die Zeile der
+Flächenschritte (H105) bleibt: Sie benutzt das gemeinsame \(\ell_P\) beider Zählungen, und H304 betrifft nur den älteren Satz außerhalb des
+Registers. Ein Wechsel zu \(\tfrac12\ln3\) hinge an der gesetzten Lesart H102 und bräuchte eine eigene Runde mit Begründung.
+
 Heute entscheidet keine Messung einen dieser Tests. Zum Vergleich, ohne Testwert: JUNO 2026 misst \(\sin^2\theta_{12}=0{,}3036\pm0{,}0064\)
 \cite{juno2026}; die Kombination von DESI DR2 mit dem kosmischen Mikrowellenhintergrund begrenzt \(\sum m_\nu\) auf weniger als
 \(64{,}2\)\,meV (95\,\%) \cite{desi-dr2}; PDG~2026 gibt \(m_W=80{,}3625\pm0{,}0077\)\,GeV und \(m_\tau=1776{,}93\pm0{,}09\)\,MeV \cite{pdg}. Die
@@ -709,6 +776,39 @@ Neutrinos und die Bedingungen, aus denen der Zweig folgt, bei \(\Omega_m\) und \
 unabhängigen Tests: \(m_W\), H46 und \(\Omega_m\) ruhen auf demselben Zählkern, H9, \(\Omega_m\) und H112 teilen \(\beta_{\rm sym}^2\), und die
 Neutrinozeilen von H227 fallen zusammen mit dem Ordnungskriterium von H176, falls die umgekehrte Ordnung festgestellt wird. Keine Vorhersage
 dieser Fassung schließt ein offenes Problem; OP1, OP2 und OP4, darunter die Lage der Generationen, bleiben offen.
+
+\paragraph{Wie die Zeilen voneinander abhängen (k525, k526, H305).}
+Runde r86.4 rechnet alle 25 Zahlenzeilen des Registers (in der Fassung v5.7.0, deren Werte r85 unverändert übernimmt) als Funktionen von 13 stetigen Eingaben nach (Abweichung nur in der gedruckten Rundung) und
+bestimmt die Elastizitäten \(\partial\ln y/\partial\ln p\) (Erkundung k525, Python mit Wolfram-Gegenprobe) \cite{layerr86}. Die Zeilen zerfallen in
+vier Blöcke: \(\beta_{\rm sym}\) (H9, H96, H112, H15, H102, H42, H46), Neutrinomassen, Mischung und Koide mit \(R\). Der stärkste Stellwert ist
+\(K=\tfrac23\): \(\varphi=\pi/12-\theta_e\) ist eine kleine Differenz und reagiert mit der Elastizität \(20{,}8\), \(m_1\) mit \(11{,}1\), \(m_\tau\) nach
+Koide mit \(6{,}6\), \(\theta_{13}\) über \(\varphi\) mit \(23{,}7\); \(1\sigma\) von \(m_\tau\) entspricht \(\Delta K/K=7{,}6\cdot10^{-6}\). Neu und exakt:
+Bei festem \(\varphi\) hängt die Mischung nicht vom Brannen-Gewicht ab, \(K\) wirkt auf sie nur über \(\varphi\). Die Messfehler der Eingaben wirken
+kaum, außer \(\Delta m^2_{31}\) (\(0{,}41\,\%\) auf alle Neutrinomassen) und den Mischungsdaten; die Vorhersagen sind durch die Setzungen bestimmt.
+Umgeklappte diskrete Setzungen sind dagegen groß: S\(\hat A\) umgeklappt gibt \(\sin^2\theta_{12}=0{,}344\) (\(+6{,}4\sigma\)), \(\tfrac12\ln3\) statt
+Zählpostulat \(m_W-4{,}3\)\,MeV, der Zweig \(\pi/6+\varphi\) \(\sum m_\nu=62{,}4\)\,meV, der Sektortausch \(53{,}1\)\,meV; nur Z01 gegen Z11 ist
+schwach (\(0{,}3041\) gegen \(0{,}3050\)). Runde r86.5 baut die Karte als differenzierbares Netz mit festen Formel-Schichten (k526, PyTorch); Autograd
+gibt dieselben Empfindlichkeiten (Abweichung \(5\cdot10^{-7}\)). Rückwärts gefragt ziehen die heutigen Daten an keiner Setzung mehr als \(1\sigma\)
+(\(\beta_{\rm sym}\) \(-0{,}12\sigma\), \(K\) \(+0{,}43\sigma\), Anteil \(\tfrac23\) \(-0{,}76\sigma\), Lage \(-30^\circ\) \(+0{,}16\sigma\)), und
+\(\theta_{23}\) (\(+1{,}4\sigma\)) lässt sich mit keiner Setzung verschieben, es ist durch die Struktur festgelegt; nachjustiert wird nichts. Ein frei
+trainiertes Netz lernt die Karte auf \(10^{-4}\), weicht in den Empfindlichkeiten aber im Mittel um \(7\,\%\) ab und erfindet Abhängigkeiten. Test
+H305 (r86.8) liest die Karte als Geometrie, mit der Fisher-Metrik \(g=E^{\mathsf T}E\) in logarithmischen Koordinaten, und sucht eine
+Teichmüller-Struktur: Eine Richtung, \(K\), trägt fast alles (Eigenwerte \(199\); \(8{,}3\); \(5{,}9\); \dots), mit Messfehlern gewichtet sind es
+zwei, \(K\) und \(\beta_{\rm sym}\), dann folgt eine Lücke von gut vier Dekaden. Die Krümmung ist schwach, nicht konstant und im Vorzeichen nicht
+aussagekräftig (78\,\% der Zufallskarten zeigen dasselbe); obere Halbebene und \(H^2\times\mathbb R\) passen nicht. Urteil nach der Vorab-Regel:
+widerlegt. Nachträglich ist der Grund klar: \(K\) und \(\beta_{\rm sym}\) wirken auf getrennte Zeilen, und eine Karte aus getrennten Blöcken ist flach.
+Nicht blind: Längs \(\beta\) ist der Abstand \(ds=2{,}84\,d\beta/\beta\), invariant unter der Dehnung der Frame-Leiter, nicht unter dem Schub.
+
+\paragraph{Das Register gegen die heutigen Daten (H306 bis H308; Erkundungen, nicht blind).}
+Die Runden r86.9 bis r86.11 fassen den Vergleich in eine Prüf-Schaltung \cite{layerr86}. Ein Prüf-Qubit im SWAP-Test liest die Überlappung
+\(F=|\langle A|B\rangle|^2\) von Messung und Hypothese aus, \(P(0)=\tfrac12+\tfrac12F\); der wörtliche Paritätsvergleich mit zwei CNOT sieht nur Gewichte
+(H306). Wird jede Messgröße ein Gauß-Paket mit der Breite ihres Messfehlers, so gilt exakt \(\chi^2=-4\ln F\) (H307; Qiskit und Wolfram). Für das
+ganze Register gegen die heutigen Daten folgt \(\chi^2=9{,}14\) bei acht Größen ohne angepasste Größe, \(p=0{,}33\); drei Viertel tragen \(R\)
+(\(+1{,}8\sigma\)), \(\theta_{23}\) (\(+1{,}4\sigma\)) und \(\delta_{\rm CP}\) (\(+1{,}4\sigma\)). Alle Varianten sind verträglich, auch H102 statt Koide
+(\(14{,}1\), \(p=0{,}08\)) und \(|\delta_{\rm CP}|=101{,}5^\circ\) statt H125 (\(17{,}8\), \(p=0{,}02\)). Zwischen Zählpostulat und \(\tfrac12\ln3\)
+entscheidet das \(\chi^2\) nicht (\(\Delta\chi^2=+0{,}43\)), nur mit der Lesart H102 zugunsten von \(\tfrac12\ln3\) (\(-4{,}2\)), wie bei k527 (H308).
+Die Schaltung hat keinen Rechenvorteil, und die Zahl fasst die heutige Lage zusammen; als Test zählen allein die vorab festgelegten Kriterien
+jeder Zeile.
 
 \subsection{Was nach dieser Fassung offen bleibt}
 \label{sec:open-points}
