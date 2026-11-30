@@ -218,6 +218,11 @@ Setzung „eine Drehung“, gleichbedeutend mit „die Generationen stehen nicht
 Verträglichkeit mit der Kern-Definition aus H242 ist nicht geprüft. Register unverändert, SÂ bleibt Setzung, OP4 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
 
+**Companion-Runde v4.10.0-r84 (30.11.2026):** Für OP4. Die Tests H298, H299 und H300 stehen als Schicht r84 im Companion (nur Quelle). Der Autor
+hat den Strang „Grund für die Lage der Generationen“ angehalten: Drei Tests in Folge fanden keinen Grund. Die Lage „keine Gerade“ (gleichwertig zu SÂ)
+bleibt gesetzt, das Register von v5.7.0 ist unverändert, OP4 bleibt offen.
+[Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r84_lage_bahn/README.md)
+
 **Test H300, 30.11.2026 (k517, trägt teilweise; Auswahl der Lage blind):** Für OP4. Die drei Felder auf drei Richtungen (H293) und das
 eine Feld mit drei Kopien-Phasen (H247) sind eine Bahn: U_k = τ^k U₀ mit τ = ψ∘g (ψ Phase e^{2πi/3}, g Automorphismus der Ordnung 3).
 Der Massen-Operator 1 + (1/√2)(e^{Iδ*}τ + invers) hat das Spektrum des Zirkulanten; das Elektron sitzt auf der g-festen Richtung.
