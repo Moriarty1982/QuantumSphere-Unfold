@@ -410,6 +410,15 @@ längs der Tiefe auf. Gesetzt bleibt die Einseitigkeit. OP1 selbst (Zählpostula
 Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md)
 
+**Einseitigkeit am HC und Lichtanteil, H312 (30.11.2026, widerlegt, Muster und Zahlen blind):** Frage und Kandidat des Autors. Im Bestand
+läuft der Übergang über den HC in beide Richtungen: kohärent gleich stark, in Gewichten Rückweg zu Hinweg wie das Portgewicht x (0,3018
+für M); einseitig ist nur der Netto-Strom, den der Austausch schließt. Die beiden Einbahn-Richtungen sind die zwei Nullfelder (s = 0), die
+längs der HC-Achse gegeneinander laufen. Einseitig ⇒ s = 0 gilt in allen 14 Mustern, die Umkehrung nur bei zwei Wänden; ab drei Wänden
+gibt es Null-Elemente mit beiden Anteilen, für die das Verhältnis ebenfalls gleich der Tiefe ist. Die Lesart ½ ln 3 braucht also s = 0 und
+nicht die Einseitigkeit. Der schwache, wiederholte HC gibt eine Null nur am eingestellten Punkt und nicht längs n₊. Gesetzt bleibt s = 0
+an der Wand zu M. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,

@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288 und H311 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 und H312 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -182,6 +182,19 @@ that leads across it in one direction only necessarily contains rotation and mir
 one-wayness alone, because the HC round of the existing framework has its critically damped case exactly at the equal split, but for the
 sharp HC at eigenvalue zero, so that no ratio accumulates along the depth (H311).
 
+## Ergänzung H312 (30.11.2026, widerlegt; Frage und Kandidat des Autors)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen. Er ersetzt in der Ergänzung H311 die Wendung „gesetzt bleibt allein diese Einseitigkeit“.
+
+**Deutsch:** Im Bestand läuft der Übergang über den HC in beide Richtungen (kohärent gleich stark, in Gewichten Rückweg zu Hinweg wie das
+Portgewicht x), und einseitig ist nur der Netto-Strom, den der Austausch schließt; die beiden einseitigen Richtungen sind die zwei
+Nullfelder, die längs der HC-Achse gegeneinander laufen, aber ab drei Wänden gibt es Null-Elemente mit beiden Anteilen, sodass die Lesart
+½ ln 3 nur s = 0 an der Wand braucht und nicht die Einseitigkeit; ein Grund für s = 0 fehlt weiter (H312).
+
+**English:** In the existing framework the transfer across the HC runs in both directions (coherently with equal strength, in weights
+return to forward as the port weight x), and only the net current, closed by the exchange, is one-way; the two one-way directions are the
+two null fields running against each other along the HC axis, but from three walls on there are null elements with both parts, so the
+reading ½ ln 3 needs only s = 0 at the wall and not one-wayness; a reason for s = 0 is still missing (H312).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -214,6 +227,9 @@ sharp HC at eigenvalue zero, so that no ratio accumulates along the depth (H311)
 - H311: hergeleitet Projektor ⇒ ½ : ½ ⇒ K = 2 im einseitigen Anteil (ab drei Wänden nur bei gleich großen Hälften), Grenzfall der HC-Runde
   bei sin 2α = d/(2 − d), L3 beim scharfen HC nilpotent am Fixpunkt ½; gesetzt bleibt die Einseitigkeit. OP1 selbst (Zählpostulat) braucht
   u² = 0 nicht.
+- H312: hergeleitet einseitig ⇒ s = 0 (14 Muster), ab drei Wänden nicht umgekehrt; 1 + s u für jedes Null-Element; HC des Bestands läuft in
+  beide Richtungen (Rückweg : Hinweg = x); schwacher HC gibt die Null nur am eingestellten Punkt und nicht längs n₊. Gesetzt bleibt s = 0
+  an der Wand zu M (Formulierung „einseitig“ zurückgenommen).
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -226,4 +242,5 @@ sharp HC at eigenvalue zero, so that no ratio accumulates along the depth (H311)
   `../nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md`,
   `../eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md`,
   `../frames_e_b_h296/Ergebnis_H296_Frames_E_B.md`,
-  `../hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md`.
+  `../hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md`,
+  `../hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md`.

@@ -1,0 +1,34 @@
+k536b_out.txt: Ausgabe von k536b_gegenprobe.wl (Wolfram Language, 30.11.2026). Ausgewertet im Wolfram-MCP-Kern; dort sammelt pr[...] die Zeilen
+(Sow/Reap statt Print), sonst unveraenderter Code. Meldungen des Laufs: Symbol::undefined2 (Hinweis des Werkzeugs auf freie Symbole) und
+viermal Part::pkspec1 aus dem Inneren von DSolve (Zeile C3); kein Wert ist betroffen, C3 stimmt mit Python ueberein. Rueckgabewert = die Zeilen unten.
+
+A1 Ordnungssatz: {{True, True, True, True, True}, {True, True, True, True, True}}
+A1 n+ = (i - k)/2: True; n- = (i + k)/2: True; (A n+ + B n-)^2 = {{-(A*B), 0}, {0, -(A*B)}}
+A2 Reversion: rev(i) = i, rev(j) = j, rev(k) = -k: {True, True, True}; rev(n+) = n-: True
+A3 Nullfeld mit E x B = n (gedrehtes Dreibein): f^2 = 0: True; f = P+ f P-: True
+A3 Zerlegung f(E = y, B = t z) = (1+t)/2 f(+x) + (1-t)/2 f(-x): True
+A3 Gegenwelle/Welle fuer M: 0.2908175883706629174`8.; Energieanteil 0.0779797430938774786`8.; fliessend 0.8440405138122450428`8.
+B1 Ad(exp(eta j/2)): n+ -> E^(-eta) n+, n- -> E^eta n-
+B2 t -> 1/t: tau' = -B - A*tau^2;  t -> -1/t: tau' = B + A*tau^2;  t -> -t: tau' = -A - B*tau^2;  t -> lam t: tau' = lam*(A + (B*tau^2)/lam^2)
+B3/B4 Muster {-1, 1}: Eigenwerte von ad_e {{-2, 1}, {2, 1}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 1; Null-Kegel = zwei Strahlen
+B3/B4 Muster {1, 1}: Eigenwerte von ad_e {{-2, 1}, {2, 1}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 1; Null-Kegel = zwei Strahlen
+B3/B4 Muster {-1, -1, 1}: Eigenwerte von ad_e {{-2, 3}, {2, 3}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 3; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {-1, 1, 1}: Eigenwerte von ad_e {{-2, 3}, {2, 3}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 3; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {1, -1, 1}: Eigenwerte von ad_e {{-2, 3}, {2, 3}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 3; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {1, 1, 1}: Eigenwerte von ad_e {{-2, 3}, {2, 3}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 3; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {-1, -1, -1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {-1, -1, 1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {-1, 1, -1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {-1, 1, 1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {1, -1, -1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {1, -1, 1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {1, 1, -1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+B3/B4 Muster {1, 1, 1, 1}: Eigenwerte von ad_e {{-2, 7}, {2, 7}, {0, 2}}; allgemeines Element des Raums zu -2 hat Quadrat 0: True; e x = -x, x e = +x dort: {True, True}; Rang der Paarung 7; |u^2| = 0, exp(s L_u) 1 = 1 + s u: True
+C2a spurfreier Teil = om i + (kap/4) j: True; Quadrat = kap^2/16 - om^2; Hinweg-Block om, Rueckweg-Block om
+C2a am Null-Punkt kap = 4 om: Verhaeltnis von R aus = (om*s)/(1 + om*s); bei om = 1, s = p0: 0.3545497746477766343`8.
+C2a eingestellter Punkt: kap/om mit Ablesung = p0: 0.7226826527537940086`8.
+C2b Grenzfall der Scheibe: Diskriminante (-4 + Gam)*(4 + Gam); bei Gam = 4: nilpotenter Teil {{2, -2}, {2, -2}}, Kern {{1, 1}}
+C2b Wurzel-Ablesung bei p0 fuer Gam = 0, 1, 2, 4, 8: {0.6121509444623424242`8., 0.5461560066128409494`8., 0.4948543088408428456`8., 0.4204649727593019841`8., 0.3320882566113631371`8.}; gleich p0 bei Gam = 0.9458124663320343718`8.
+C3 Sprungoperator n+: p+ = E^(-s), p-/p+ = -1 + E^s; bei s = p0: -1 + Sqrt[3] = 0.7320508075688772935`8.
+D t* = 1/Sqrt|B/A|, ln t*, Schritte jenseits von P: {{-21/5000, 15.4303349962091910255`8., 2.736335376846407215`6., 4.5687956438009961327`5.}, {9/5000, 23.570226039551584147`8., 3.1599843070400090219`6., 5.2761524258487418593`5.}, {43/5000, 10.7832773203438415726`8., 2.3779965378613375016`6., 3.9704856046103617975`5.}}
+E [L_e, R_e] = 0 in allen Mustern mit 2 bis 4 Waenden: True

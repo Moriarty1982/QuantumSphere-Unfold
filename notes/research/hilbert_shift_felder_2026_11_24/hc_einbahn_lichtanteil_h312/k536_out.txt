@@ -1,0 +1,148 @@
+======================================================================================================================
+H312 (k536)  Einseitigkeit am HC: Reihenfolge, Lichtanteile, Leiter, HC des Bestands als Operation, schwacher HC
+======================================================================================================================
+
+Teil A (nicht blind): Algebra
+  A1 Ordnungssatz (X antikommutiert mit j):
+    X = i: X e+ = e- X e+: True;  e+ X = e+ X e-: True;  e+ X e+ = 0: True;  X e+ + e+ X = X: True;  (X e+)^2 = 0: True, (e+ X)^2 = 0: True
+    X = k: X e+ = e- X e+: True;  e+ X = e+ X e-: True;  e+ X e+ = 0: True;  X e+ + e+ X = X: True;  (X e+)^2 = 0: True, (e+ X)^2 = 0: True
+    X e+ fuer X = i: [0.  0.5 0.  0.5] = n+ = [0.  0.5 0.  0.5];  e+ i = [ 0.   0.5  0.  -0.5] = n- = [ 0.   0.5  0.  -0.5]
+  A2 Reversion (i, j fest, k -> -k) ist Antiautomorphismus (Rest 0.0e+00); rev(n+) = n-: True
+  A3 Spinorform des Feldes f = (E + iB).sigma/2: Nullfelder und Laufrichtung
+    Nullfeld mit Laufrichtung n (E x B = n): f^2 = 0 (Rest 2.3e-16); f = P+(n) f P-(n) (Rest 4.7e-16), also einseitig ueber den Projektor laengs n
+    Woerterbuch: j = sigma_x (HC-Achse x), i = i sigma_z (B laengs z), k = j i = sigma_y: True
+    n+ = (i - k)/2 = -f(E = y, B = -z): True (laeuft laengs -x);  n- = (i + k)/2 = f(E = y, B = +z): True (laeuft laengs +x)
+    Feld mit E = y, B = t z (E senkrecht B): f = (1+t)/2 f(+x) + (1-t)/2 f(-x); Gegenwelle/Welle = (1-t)/(1+t)
+    Frame | t = |B|/|E| | Amplitude Gegenwelle/Welle | Energieanteil Gegenwelle | fliessender Anteil 2t/(1+t^2)
+      R | 0.000000 | +1.000000 | 0.500000 | 0.000000
+      M | 0.549406 | +0.290818 | 0.077980 | 0.844041
+      P | 1.000000 | +0.000000 | 0.000000 | 1.000000
+      T | 1.820149 | -0.290818 | 0.077980 | 0.844041
+    Kontrolle: (1-beta)/(1+beta) = exp(-2 artanh beta) = 0.290818; bei tanh p0 = 1/2: 0.333333 = 1/3
+
+Teil B: Leiter (Fluss der HC-Einheit) und Einbahn-Erzeuger
+  B1 Ad(exp(eta j/2)), eta = +0.3: n+ -> 0.740818 n+ (e^-eta = 0.740818), n- -> 1.349859 n- (e^+eta = 1.349859)
+  B1 Ad(exp(eta j/2)), eta = -0.7: n+ -> 2.013753 n+ (e^-eta = 2.013753), n- -> 0.496585 n- (e^+eta = 0.496585)
+     u = A n+ + B n-: B/A -> e^(2 eta) B/A; u^2 = -AB bleibt. Ausgezeichnete Sprosse |A| = |B| bei eta* = ln|A/B| / 2; fuer AB = 0 gibt es keine.
+  B2 diskrete Abbildungen auf der Hoehenlinie (t' = A + B t^2): t -> 1/t: (A, B) -> (-B, -A);  t -> -1/t: (A, B) -> (B, A);  t -> -t: (A, B) -> (-A, -B)
+     t -> 1/t  : Rest der Regel an einer Stichprobe 9.0e-11;  invariant bis auf den Massstab nur fuer (B/A)^2 = 1
+     t -> -1/t : Rest der Regel an einer Stichprobe 9.0e-11;  invariant bis auf den Massstab nur fuer (B/A)^2 = 1
+     t -> -t   : Rest der Regel an einer Stichprobe 2.1e-11;  aendert nur das Vorzeichen der Tiefe, keine Bedingung
+     Die Dehnung t -> lam t gibt (A, B) -> (lam A, B/lam): B/A -> B/(lam^2 A); invariant bis auf den Massstab nur fuer AB = 0
+  B3 alle Muster mit 2 bis 4 Waenden und aeusserer Spiegelwand: Eigenzerlegung von ad_e = L_e - R_e
+     Spalten: Muster | Eigenwerte (Vielfachheit) | dim{e x = -x, x e = +x} | dim{e x = +x, x e = -x} | max|x^2| in den Raeumen zu +-2 | Ableitungsdefekt von ad_e | max Aenderung von u^2 unter dem Fluss | max|L_x (1-C)|, max|C L_x| fuer x im Hin-Raum
+     (-,+)      | -2 (1), +0 (2), +2 (1) | 1 | 1 | 8.9e-16 | 0.0e+00 | 3.6e-15 | 0.0e+00, 0.0e+00
+     (+,+)      | -2 (1), +0 (2), +2 (1) | 1 | 1 | 1.8e-15 | 0.0e+00 | 3.6e-15 | 0.0e+00, 0.0e+00
+     (-,-,+)    | -2 (3), +0 (2), +2 (3) | 3 | 3 | 2.7e-15 | 6.0e+00 | 5.3e-15 | 2.3e+00, 2.3e+00
+     (-,+,+)    | -2 (3), +0 (2), +2 (3) | 3 | 3 | 1.8e-15 | 6.0e+00 | 7.1e-15 | 1.7e+00, 1.7e+00
+     (+,-,+)    | -2 (3), +0 (2), +2 (3) | 3 | 3 | 2.2e-15 | 6.0e+00 | 6.7e-15 | 2.4e+00, 2.4e+00
+     (+,+,+)    | -2 (3), +0 (2), +2 (3) | 3 | 3 | 2.7e-15 | 6.0e+00 | 7.1e-15 | 1.9e+00, 1.9e+00
+     (-,-,-,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 3.6e-15 | 6.0e+00 | 1.1e-14 | 2.0e+00, 2.0e+00
+     (-,-,+,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 1.8e-15 | 6.0e+00 | 1.1e-14 | 2.2e+00, 2.2e+00
+     (-,+,-,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 1.8e-15 | 6.0e+00 | 7.1e-15 | 2.6e+00, 2.6e+00
+     (-,+,+,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 2.2e-15 | 6.0e+00 | 2.0e-14 | 1.9e+00, 1.9e+00
+     (+,-,-,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 2.7e-15 | 6.0e+00 | 1.1e-14 | 2.1e+00, 2.1e+00
+     (+,-,+,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 1.8e-15 | 6.0e+00 | 1.1e-14 | 2.7e+00, 2.7e+00
+     (+,+,-,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 1.8e-15 | 6.0e+00 | 7.1e-15 | 2.1e+00, 2.1e+00
+     (+,+,+,+)  | -2 (7), +0 (2), +2 (7) | 7 | 7 | 2.7e-15 | 6.0e+00 | 1.4e-14 | 2.1e+00, 2.1e+00
+     Muster: 14; in allen gilt: Raum zu -2 = Hin-Raum, Raum zu +2 = Rueck-Raum, alle Elemente darin Null-Elemente: True
+  B4 (blind): Null-Elemente mit beiden Anteilen. Paarung <x+, x-> = Skalarteil von x+ x- + x- x+ zwischen Hin-Raum und Rueck-Raum
+     Spalten: Muster | Rang der Paarung | nicht skalarer Rest von x+x- + x-x+ | Beispiel u = x+ + x- mit Paarung 0: |u^2| | |L_u^2| | Rest von exp(s L_u) 1 - (1 + s u) bei s = p0 | Verhaeltnis |x-|/|x+| unter dem Fluss bei eta = -1, 0, +1
+     (-,+)      | 1 | 0.0e+00 | kein Beispiel: Hin- und Rueck-Raum sind je eine Gerade, Null-Kegel = die zwei Strahlen
+     (+,+)      | 1 | 0.0e+00 | kein Beispiel: Hin- und Rueck-Raum sind je eine Gerade, Null-Kegel = die zwei Strahlen
+     (-,-,+)    | 3 | 0.0e+00 | 8.9e-16 | 1.3e-15 | 1.1e-16 | 0.0278, 0.2057, 1.5199
+     (-,+,+)    | 3 | 0.0e+00 | 0.0e+00 | 4.5e-16 | 1.1e-16 | 0.1664, 1.2295, 9.0850
+     (+,-,+)    | 3 | 0.0e+00 | 8.9e-16 | 8.0e-16 | 5.6e-17 | 0.0338, 0.2498, 1.8460
+     (+,+,+)    | 3 | 0.0e+00 | 4.4e-16 | 6.8e-16 | 2.2e-16 | 0.4184, 3.0915, 22.8433
+     (-,-,-,+)  | 7 | 0.0e+00 | 8.9e-16 | 1.0e+01 | 6.7e-16 | 0.1443, 1.0662, 7.8785
+     (-,-,+,+)  | 7 | 0.0e+00 | 2.0e-15 | 5.2e+00 | 5.6e-16 | 0.1672, 1.2357, 9.1310
+     (-,+,-,+)  | 7 | 0.0e+00 | 3.9e-16 | 5.2e+00 | 5.6e-16 | 0.1226, 0.9059, 6.6939
+     (-,+,+,+)  | 7 | 0.0e+00 | 1.3e-15 | 9.6e+00 | 6.7e-16 | 0.1312, 0.9696, 7.1648
+     (+,-,-,+)  | 7 | 0.0e+00 | 1.1e-15 | 5.9e+00 | 5.6e-16 | 0.2031, 1.5005, 11.0872
+     (+,-,+,+)  | 7 | 0.0e+00 | 8.9e-16 | 1.3e+01 | 7.2e-16 | 0.0626, 0.4624, 3.4163
+     (+,+,-,+)  | 7 | 0.0e+00 | 3.1e-15 | 5.8e+00 | 5.6e-16 | 0.0704, 0.5204, 3.8451
+     (+,+,+,+)  | 7 | 0.0e+00 | 8.9e-16 | 5.5e+00 | 3.3e-16 | 0.1281, 0.9462, 6.9915
+     Ab drei Waenden gibt es Null-Elemente mit Hin- und Rueckanteil (u^2 = 0 in allen Beispielen: True); sie zeichnen eine Sprosse aus.
+
+Teil C: der HC des Bestands als Operation
+  C1 scharfer, nicht selektiver HC (Runde aus k395: Drehung um alpha, HC, Austausch der Staerke x)
+     In der HC-Basis ist die Drehung U = cos(alpha) + sin(alpha) i: Hinweg-Block e- U e+ = sin(alpha), Rueckweg-Block e+ U e- = -sin(alpha)
+     Kohaerent laeuft die Runde also in beide Richtungen gleich stark (reine Verdrehung, |B/A| = 1).
+     Gewichte je Runde bei Eingang (p+, p-) = ((1+b)/2, (1-b)/2): Hinweg p+ sin^2(alpha), Rueckweg p- sin^2(alpha), Rueckweg/Hinweg = (1-b)/(1+b)
+     L0 (x = 1/3, alpha = pi/6)    : b = 0.500000, Hinweg 0.187500, Rueckweg 0.062500, Rueckweg/Hinweg = 0.333333; Netto ueber den HC 0.125000, Rueckfuehrung durch den Austausch 0.125000
+     L2 Fixpunkt                   : b = 0.500000, Hinweg 0.187500, Rueckweg 0.062500, Rueckweg/Hinweg = 0.333333; Netto ueber den HC 0.125000, Rueckfuehrung durch den Austausch 0.125000
+     L3 Fixpunkt                   : b = 0.500000, Hinweg 0.187500, Rueckweg 0.062500, Rueckweg/Hinweg = 0.333333; Netto ueber den HC 0.125000, Rueckfuehrung durch den Austausch 0.125000
+     Zustand von M (b = 1/gamma_L) : b = 0.536279, Hinweg 0.178101, Rueckweg 0.053759, Rueckweg/Hinweg = 0.301847; Netto ueber den HC 0.124342, Rueckfuehrung durch den Austausch 0.107518
+     Zum Vergleich: x von M = beta^2 = 0.301847; (1 - 1/gamma_L)/(1 + 1/gamma_L) = 0.301847
+     Qiskit 2.6.2: 100 zufaellige (b, alpha), groesste Abweichung der Gewichte und von b cos 2alpha: 8.9e-16
+  C2a schwacher HC, selektiv (kein Klick auf der Seite e-): Erzeuger  Gen = omega i - (kappa/2) e-
+     kappa/omega = 0.0: spurfreier Teil = +1.000 i +0.000 j +0.000 k, Quadrat -1.0000; Hinweg A = +1.000, Rueckweg B = +1.000; Verhaeltnis von R aus bei Tiefe p0: 0.612151
+     kappa/omega = 1.0: spurfreier Teil = +1.000 i +0.250 j +0.000 k, Quadrat -0.9375; Hinweg A = +1.000, Rueckweg B = +1.000; Verhaeltnis von R aus bei Tiefe p0: 0.527567
+     kappa/omega = 2.0: spurfreier Teil = +1.000 i +0.500 j +0.000 k, Quadrat -0.7500; Hinweg A = +1.000, Rueckweg B = +1.000; Verhaeltnis von R aus bei Tiefe p0: 0.458498
+     kappa/omega = 4.0: spurfreier Teil = +1.000 i +1.000 j +0.000 k, Quadrat +0.0000; Hinweg A = +1.000, Rueckweg B = +1.000; Verhaeltnis von R aus bei Tiefe p0: 0.354550
+     kappa/omega = 6.0: spurfreier Teil = +1.000 i +1.500 j +0.000 k, Quadrat +1.2500; Hinweg A = +1.000, Rueckweg B = +1.000; Verhaeltnis von R aus bei Tiefe p0: 0.282183
+     am Null-Punkt kappa = 4 omega: N = omega (i + j), nicht n+ = (i - k)/2. Verhaeltnis von R aus = omega s/(1 + omega s) = 0.354550 bei s = p0 (nicht linear)
+     eingestellter Punkt (zaehlt nicht): Ablesung im Fenster fuer kappa/omega in [0.71676; 0.72556], gleich p0 bei 0.72268; dort Quadrat des spurfreien Teils -0.9674 (keine Null)
+     Suche ueber einseitige Daempfungen (kappa+, kappa-) auf beiden Seiten: kleinster Winkel des spurfreien Teils zum Strahl n+ (in Koordinaten i, j, k)
+     kleinster Winkel 45.0000 Grad (bei kappa+ = kappa-, erstes Auftreten (np.float64(0.0), np.float64(0.0))); n+ wird nie erreicht, weil eine Daempfung nur j beitraegt und k fehlt
+  C2b schwacher HC, nicht selektiv (Dephasierung mit Rate Gamma): Scheibe (z, x): z' = -2 omega x, x' = 2 omega z - Gamma x
+     Gamma/omega =   0.0: schwingend; bei Tiefe p0: p-/p+ = 0.374729, Wurzel = 0.612151; Raten Hin = Rueck (Dephasierung ist seitensymmetrisch)
+     Gamma/omega =   1.0: schwingend; bei Tiefe p0: p-/p+ = 0.298286, Wurzel = 0.546156; Raten Hin = Rueck (Dephasierung ist seitensymmetrisch)
+     Gamma/omega =   2.0: schwingend; bei Tiefe p0: p-/p+ = 0.244881, Wurzel = 0.494854; Raten Hin = Rueck (Dephasierung ist seitensymmetrisch)
+     Gamma/omega =   4.0: Grenzfall; bei Tiefe p0: p-/p+ = 0.176791, Wurzel = 0.420465; Raten Hin = Rueck (Dephasierung ist seitensymmetrisch)
+     Gamma/omega =   8.0: kriechend; bei Tiefe p0: p-/p+ = 0.110283, Wurzel = 0.332088; Raten Hin = Rueck (Dephasierung ist seitensymmetrisch)
+     Gamma/omega =  40.0: kriechend; bei Tiefe p0: p-/p+ = 0.026270, Wurzel = 0.162081; Raten Hin = Rueck (Dephasierung ist seitensymmetrisch)
+     eingestellter Punkt (zaehlt nicht): Wurzel-Ablesung im Fenster fuer Gamma/omega in [0.93766; 0.94978], gleich p0 bei 0.94581; Grenzfall waere 4
+     Grenzfall Gamma = 4 omega: nilpotenter Teil [[2.0, -2.0], [2.0, -2.0]], Kern laengs (1, 1)/sqrt2 der Scheibe (45 Grad zwischen HC-Achse und Kohaerenz), nicht laengs einer HC-Seite
+  C3 der einseitige Kanal: Sprungoperator sqrt(gamma) n+ = sqrt(gamma) i e+ (HC, dann Schritt, nur auf dem Ausgang e+)
+     Tiefe s = 0.100000: p+ = 0.904837 (e^-s = 0.904837), Gewichtsverhaeltnis p-/p+ = 0.105171 (e^s - 1 = 0.105171), Wurzel 0.324301;  Feldregel psi' = n+ psi zum Vergleich: Amplitude 0.100000, Gewicht 0.010000
+     Tiefe s = 0.549306: p+ = 0.577350 (e^-s = 0.577350), Gewichtsverhaeltnis p-/p+ = 0.732051 (e^s - 1 = 0.732051), Wurzel 0.855600;  Feldregel psi' = n+ psi zum Vergleich: Amplitude 0.549306, Gewicht 0.301737
+     Tiefe s = 1.000000: p+ = 0.367879 (e^-s = 0.367879), Gewichtsverhaeltnis p-/p+ = 1.718282 (e^s - 1 = 1.718282), Wurzel 1.310832;  Feldregel psi' = n+ psi zum Vergleich: Amplitude 1.000000, Gewicht 1.000000
+     bei s = p0: e^p0 - 1 = sqrt3 - 1 = 0.732051; Wurzel 0.855600; beides ausserhalb des Fensters [0.549074; 0.549784] und von beta^2 = 0.301847
+     noetige Tiefe fuer p-/p+ = beta^2: ln(1 + beta^2) = 0.263784; fuer Wurzel = p0: ln(1 + p0^2) = 0.263700
+     Der Kanal ist einseitig, aber sein Gesetz ist exponentiell: Das Gewicht waechst linear nur in erster Ordnung, die Amplitude wie die Wurzel der Tiefe.
+     Linear in der Amplitude ist nur die nicht normierte Feldregel mit n+ selbst.
+
+Teil D: Zahlen zum Fenster
+  B/A | eigener Gleichgewichtspunkt t* = 1/sqrt|B/A| | ln t* | in Leiterschritten (ln(1/beta) = 0,5989) jenseits von P | Abstand zu T in Schritten | Energieanteil der Gegenwelle (B/A)^2
+  Fensterrand unten  -0.0042 |   15.4303 | 2.7363 | 4.569 | 3.569 | 1.76e-05
+  Zaehlpostulat      +0.0018 |   23.5702 | 3.1600 | 5.276 | 4.276 | 3.24e-06
+  Fensterrand oben   +0.0086 |   10.7833 | 2.3780 | 3.970 | 2.970 | 7.40e-05
+  Spiegel-Lesart     -1.0000 |    1.0000 | 0.0000 | 0.000 | -1.000 | 1.00e+00
+  Verdrehung         +1.0000 |    1.0000 | 0.0000 | 0.000 | -1.000 | 1.00e+00
+  Sprossen: M ln t = -0.5989, P 0, T +0.5989
+
+Teil E: zweite Folge des Prinzips 'der Erzeuger zeichnet keine Sprosse aus' fuer G = -L(e)/2 - R(e) und S(theta) = exp(theta G)
+  Spalten: Muster | e^2 | max|[L_e, R_e]| | max|[L_e, G]| | max|[L_e, S(pi/6)]|
+  (-,-)      | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,+)      | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,-)      | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,+)      | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,-,-)    | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,-,+)    | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,+,-)    | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,+,+)    | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,-,-)    | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,-,+)    | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,+,-)    | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,+,+)    | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,-,-,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,-,-,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,-,+,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,-,+,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,+,-,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,+,-,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,+,+,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (-,+,+,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,-,-,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,-,-,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,-,+,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,-,+,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,+,-,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,+,-,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,+,+,-)  | -1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  (+,+,+,+)  | +1 | 0.0e+00 | 0.0e+00 | 0.0e+00
+  Muster: 28; groesster Kommutator 0.0e+00. G und S(theta) sind aus der aeusseren Einheit allein gebaut; sie zeichnen keine Sprosse aus, pruefen das Prinzip aber nicht unabhaengig.
+
+Pruefgroessen
+  p0 = 0.549306; Fenster (0.549074, 0.549784); beta_sym = 0.5494056; 1/gamma_L = 0.536279
