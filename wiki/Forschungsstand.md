@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Warum braucht die Lesart ½ ln 3 den Null-Fluss, und kommt die Zwei in K = 2 vom HC? (30.11.2026, Test H311/k535)
+**Trägt teilweise** (Vorab 7c7c6ee; Algebra und Formel der Runde nicht blind, Schleifen des Bestands blind; Python mit Qiskit-Kontrolle und Wolfram stimmen überein). Anlass: zwei Fragen des Autors.
+- OP1 selbst (Grund für das Zählpostulat) braucht u² = 0 nicht. Nur die Alternativlesart β = ½ ln 3 braucht es, für den einen Schritt „Verhältnis = Tiefe“. Die fünf bisherigen Namen kennzeichnen alle dieselbe Klasse (nilpotent); innerhalb der Wandalgebra kann es keinen Grund geben.
+- Idee des Autors: Die Zwei kommt daher, dass der HC in zwei gleiche Bereiche teilt. Das trägt: Ein Projektor c + d·j muss c = d = ½ haben, und ein Erzeuger, der nur in eine Richtung über ihn führt, enthält Verdrehung und Spiegel 1 : 1, also K = 2. Das gleiche Gewicht ist damit Folge, nicht mehr Eingabe (wie in H285). Blind über 42 Wandmuster: Es gilt ab drei Wänden nur bei gleich großen Hälften (4 : 4, 8 : 8); der Kern-Kompensator aus H270 (2 : 14) hat keine solche Einheit.
+- Dynamik: Die Runde aus k395 (Drehung, HC, Austausch) hat ihren aperiodischen Grenzfall genau bei sin 2α = d/(2 − d), für den scharfen HC also dort, wo er ½ : ½ teilt; im stetigen Grenzfall κ = 2ω. Die selbstjustierende Schleife L3 steht beim scharfen HC von sich aus dort (Jacobi-Matrix nilpotent am Fixpunkt ½).
+- Grenze: Beim scharfen HC gehört der Jordan-Block zum Eigenwert null; die Schleife vergisst nach zwei Runden, es summiert sich kein Verhältnis längs der Tiefe auf. Das gäbe es nur bei schwächerem HC mit eingestelltem Winkel, und dort steht keine Schleife des Bestands (alle schwingen).
+- Stand der Setzungen für ½ ln 3: Die Zahlen ½ (H288) und 2 (H311) sind hergeleitet. Gesetzt bleiben „die Wand zu M trägt den Kopienwechsel“ und „der Erzeuger führt nur in eine Richtung über den HC“. „Aperiodischer Grenzfall“ ist nur ein sechster Name.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md)
+
 ### Companion-Runde v4.10.0-r86 (30.11.2026): Higgs-Ablesungen, Abhängigkeitskarte, Prüf-Qubit, Drei-Kopf-Maschine
 Runde r86 übernimmt H301–H310 und die Erkundungen k525–k527 (Einzelergebnisse in den Abschnitten unten) in den Companion; auf Wunsch des Autors kommt sie mit in v5.8.0.
 - **Urteile:** H301 und H302 widerlegt (Higgs-Bild gibt keine Zahl; 124,52 GeV ohne Grund und maßstabsabhängig), H303 trägt teilweise, H304 trägt (Planck-Länge je Frame mit Exponent ±½; berichtigt den älteren Exponenten −3/2 als Fehler), H305 widerlegt, H306–H308 Erkundungen (χ² = 9,14 bei 8 Größen, p = 0,33; nicht blind, kein Test), H309/H310 tragen teilweise (Strang angehalten).

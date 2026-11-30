@@ -402,6 +402,14 @@ u² = 0 heißt „der Übergang wird vom Feld des Lichtpunkts erzeugt“: eine w
 der festen Liste liegt im Fenster der W-Masse. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
 
+**Die Zwei in K = 2 aus dem HC, H311 (30.11.2026, trägt teilweise, Schleifen blind):** Idee des Autors. Der HC ist ein Projektor und teilt
+deshalb ½ : ½; ein Erzeuger, der nur in eine Richtung über ihn führt, enthält Verdrehung und Spiegel zu gleichen Teilen, also K = 2 (ab drei
+Wänden nur bei gleich großen Hälften, nicht beim Kern-Kompensator). Die HC-Runde aus k395 hat ihren aperiodischen Grenzfall genau bei
+gleicher Teilung, und die Schleife L3 steht beim scharfen HC von sich aus dort, aber zum Eigenwert null: Es summiert sich kein Verhältnis
+längs der Tiefe auf. Gesetzt bleibt die Einseitigkeit. OP1 selbst (Zählpostulat) braucht u² = 0 nicht; nur die Lesart ½ ln 3 braucht es.
+Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,
