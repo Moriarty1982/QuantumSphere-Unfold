@@ -146,6 +146,12 @@ $\sqrt2=\omega-\omega^3$ lies in $\mathbb Z[\omega]$, so any amplitude with a sm
 \item Without a canonical form one state has several representations, and equal states would be stored twice.
 \item An \texttt{input} (a fitted value) with its own key, so that by (R3) every result built on it carries it in its input set.
 \item A step that mixes amplitudes instead of permuting basis states (and a coupling of cells without the head).
+\item \emph{Check:} \texttt{python3 notes/research/swap\_test\_h306/k531\_chi2\_kodierung.py} (about half a second) reproduces
+the stored output \texttt{k531\_out.txt} line by line. With six qubits per packet the largest difference between $-4\ln F$ and $\chi^2$ is
+$3.7\cdot10^{-9}$ (criterion $10^{-6}$); for $\sin^2\theta_{23}$ ($\Delta/\sigma=+1.44$) with two qubits it is $+5.6$, with three
+$+0.13$, from four on below $10^{-9}$: the packet must be resolved on its grid. The answer does not depend on shots because the script
+reads $P(0)$ from the exact state vector; the shot noise is reported separately, for example $\sigma(\chi^2)=0.15$ at $10^4$ shots for
+$\chi^2=5.4$. No receipt is produced.
 \item Open.
 \anslistend
 
