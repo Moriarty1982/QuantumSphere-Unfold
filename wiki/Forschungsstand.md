@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP4: Paritäts-Forderung gegen Massen-Lesart und N̂ geprüft (30.11.2026, Test H299/k516)
+**Trägt teilweise** (Vorab e503caa; volles Modell und starke Fassung blind, Vorzeichenregeln nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H298, vom Autor gewählt („erst prüfen“).
+- **Als Symmetrie trägt die Forderung nicht.** Massen-Lesart (H247), N̂ (H173) und Kopplung (H258) sind linear in den Amplituden. Die gemeinsame Parität gibt bei den geladenen Leptonen das Spiegelspektrum (Koide bleibt ⅔, m₂/m₃ = 0,525 statt 0,0595), bei den Neutrinos R = 0,0533 statt 0,0300 (51σ) und im vollen Modell sin²θ₁₃ = 0,65. Einzelne Paritäten zerstören schon Koide (K = ⅔ nur bei einheitlichem Vorzeichen).
+- **Berichtigung zu H298:** Für die Umeichung der Mischungsmatrix reichen die vier geraden Vorzeichenmuster, und die sind in jeder orthonormalen Lage Automorphismen, auch auf der Geraden. Die Lage „keine Gerade“ zeichnet nur die ungeraden Muster aus. Der Paritäts-Satz bleibt richtig, die Lesart als Grund für die Lage fällt.
+- **Vorzeichen-Zählung:** Die Massen-Lesart braucht drei Vorzeichen. Ohne Gerade legt die Algebra keines fest (Kernwörter bis Grad 6), auf der Geraden eines (cos 3δ als Kernwort dritter Ordnung). Für die Massen ist die Gerade sparsamer, für die Mischung verlangen die Daten die andere Lage.
+- **Wörterbuch als Kernzahl:** „Kopie c ↔ Kante gegenüber c“ (H265) entsteht ohne Gerade nur, wenn der Re-Sektor auf der Strom-Geraden sitzt; die Kernzahl ist ∓e^{i(2δ_I + δ_R)} und trägt die Amplituden nicht. Die starke Fassung „Re-Felder = Im-Ströme“ gibt x_ν = 2φ und ist widerlegt (R −15σ, θ₁₃ +47σ).
+- **Stand:** Der Strang „Grund für die Lage“ hat keinen Kandidaten mehr im Bestand. Register unverändert, SÂ bleibt Setzung, OP4 offen. Die Notiz enthält die Bilanz der Setzungen H293–H299. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/paritaet_massen_h299/Ergebnis_H299_Paritaet_Massen.md)
+
 ### OP4: Gibt es einen Grund für die Lage der Generationen? (29.11.2026, Test H298/k515)
 **Trägt teilweise** (Vorab 1123828; allgemeine Lage, Wirkung der Ströme und Nullteiler blind, Paritäts-Satz und Abschluss nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H295, vom Autor gewählt.
 - **Orthogonalität folgt:** Lässt man beliebige Einheitsvektoren zu, hat die Prüfgleichung aus H293 nur orthonormale Lösungen. 600 von 600 Suchläufen aus schiefer Lage enden bei einem orthonormalen Tripel, entweder ohne Gerade (Vorzeichen +1) oder auf einer Geraden (−1), nichts dazwischen. „Orthonormal“ war in H293 gesetzt. Das ist ein numerischer Befund, kein Beweis.
