@@ -13418,3 +13418,432 @@ R_{\rm glob}^{(v4100\text{-}r85,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r86 Source-Only: The Higgs Field as a Read-Out, the Dependency Map of the Register, the Counting Exponent of the Frame Planck Length, a Test Qubit for Hypothesis against Measurement, and the Three-Head Machine (H301--H310, k525--k527); Addendum to the Register of v5.8.0}
+\addcontentsline{toc}{section}{v4.10.0-r86 Source-Only: The Higgs Field as a Read-Out, the Dependency Map of the Register, the Counting Exponent of the Frame Planck Length, a Test Qubit for Hypothesis against Measurement, and the Three-Head Machine (H301--H310, k525--k527); Addendum to the Register of v5.8.0}
+\label{sec:v4100-r86-higgs-map-qubit}
+% ============================================================================
+
+\paragraph{Purpose.}
+After the register of version v5.8.0 was written (r85, Stand 30 November 2026), ten tests and three explorations of the same day followed.  The author decided that they
+go into version v5.8.0 together with r85.  This layer records them: the Higgs field as the read-out of a fundamental field (H301--H303), the dependency map of the register rows
+and its differentiable form, including the search for \(\beta_{\rm sym}\) from the measured values (explorations k525, k526, k527), the exponent of the frame Planck length from
+the counting (H304, with a status remark on Theorem~\ref{thm:planck-photon}), the geometry of the dependency map (H305), a test qubit that reads the agreement of hypothesis
+and measurement (H306--H308), and a rotating three-head machine on a band of spinor lines (H309, H310).  It closes with an addendum to the register of v5.8.0 (r86.14) in the
+form of r81.8.  The layer has no computation of its own; every number is copied from the result notes and output files named in the notes of this layer, except one marked line of arithmetic in r86.14.  All advance notes were committed
+before their computations; what was on paper beforehand is marked ``not blind'', explorations without an advance note are called explorations.  Names follow r69: rest frame
+R (formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe).  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r86 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.7.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.7.0 (r80 with r81.8) is published and is not changed; the
+register of v5.8.0 (r85, Version DOI to be reserved) is not changed either: no row moves, no value moves (r86.14).
+
+\subsection*{v4.10.0-r86 the Higgs field as a read-out (H301, H302, H303)}
+\label{subsec:v4100-r86-higgs}
+
+\paragraph{Theoremlet v4.10.0-r86.1 (H301, k518, k518c; Python exact, Wolfram with its own derivation in polar variables; partly not blind; refuted as a source of the numbers).}
+Question of the author: the measured Higgs field might be the read-out, from our frame, of a fundamental field that looks different; \(\beta_{\rm sym}\) would then be our state of
+motion against that field.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{A vacuum has no rest frame (exact, not blind).}  For a medium with \(p=w\rho\) an observer moving with \(\beta\) reads the density \(\rho'=\gamma^2(1+w\beta^2)\rho\)
+and the streaming share \(\beta(1+w)/(1+w\beta^2)\).  For \(w=-1\) nothing changes.  \(\gamma_L=\rho'/\rho\) requires \(w=+1\) along the boost, the field of H296 (r83.1).
+\item[(b)] \emph{Model K, a rotating condensate (exact, two derivations, not blind).}  \(L=|\partial\Phi|^2-m_0^2|\Phi|^2-\lambda_0|\Phi|^4\), \(\Phi=(v/\sqrt2)e^{-i\omega t}\).  Then
+\(\lambda_0v^2=\omega^2-m_0^2\), so the negative mass square of the Higgs potential is a read-out of the motion, \(-\mu^2=m_0^2-\omega^2\).  With the sound speed
+\(c_s=\tanh\eta\): \(m_{\rm gap}=2\omega\cosh\eta\), \(\sqrt{2\lambda_0}\,v=2\omega\sinh\eta\), \(m_0^2/\omega^2=2-\cosh2\eta\) for every \(\eta\).  Scale-free (\(m_0=0\)):
+\(c_s=1/\sqrt3\), the Hopf value.  With \(c_s=\beta_{\rm sym}\) (set): \(m_0^2/\omega^2=2-\gamma_L=0.135300\).
+\item[(c)] \emph{Blind part.}  The Landau velocity is exactly \(c_s\); the heavy mode has for an observer at \(\beta_{\rm sym}\) the smallest energy \(E'_{\min}=1.081046\,m_{\rm gap}\).
+In the fixed list N of native quantities no share is identical to \(\beta^2\) and no ratio identical to \(\gamma_L\): \(\beta^2\) appears only as \(2\lambda_0v^2/m_{\rm gap}^2\)
+(not blind, the same fact as \(c_s=\beta\)), \(\gamma_L\) only in \(m_0^2/\omega^2\) and \((\omega^2-m_0^2)/\omega^2\), that is in the input itself, not as a ratio of two measured quantities.  The density that M reads is \(1.5516\) times, not \(\gamma_L\) times.  In model K \(0\le w\le\tfrac13\):
+model K and the field of H296 are not the same state.
+\item[(d)] \emph{Not in spacetime.}  As a field in spacetime model K gives a momentum-dependent reconstructed mass of the heavy mode: \(131.4\), \(144.6\), \(200.5\), \(335.8\) GeV at
+momenta \(50\), \(100\), \(300\), \(1000\) GeV (k518c, after the fact), against a measured \(125.20\pm0.11\) GeV independent of momentum.  If the picture has a place, it is an inner
+direction.
+\item[(e)] \emph{Twelve predictions} from three mechanisms and four set primordial relations (window \(123.95\)--\(126.45\) GeV): one hit, \(\sqrt{\gamma_L}\,m_Z=124.52\) GeV
+(\(-0.54\%\)), with the weight map of H82 (v4.9.0-r85.1) and the new setting \(m_H^0=m_Z\).  It was not blind; for \(17.7\%\) of random \(\beta'\in[0.30,0.80]\) at least one of the
+twelve lies in the window (E1).  \(2-\gamma_L=0.135300\) lies \(2.6\cdot10^{-4}\) from \(e^{-2}\); no identity, not used.
+\end{enumerate}
+\emph{Verdict of H301.}  Refuted as a source of the numbers by the rule of the advance note: no mechanism fixes \(m_H/m_Z\), \(m_H/m_W\) or \(m_H/v\) without a new input (model K
+\((m_0^2/\omega^2,\lambda_0)\mapsto(c_s^2,m_{\rm gap}^2/v^2)\) has rank \(2\)), and the native list contains no \(\beta^2\) and no \(\gamma_L\).  \emph{Reading (after the fact, not part of the
+verdict):} the negative mass square as a read-out of a rotating field; Higgs mass and expectation value as one vector \(2\omega(\cosh\eta,\sinh\eta)\); the Hopf value as the
+scale-free case; \(\beta_{\rm sym}=c_s\) as a one-sided threshold (Landau), not a reason for the value.
+
+\paragraph{Theoremlet v4.10.0-r86.2 (H302, k519; Python, Wolfram NDSolve; mostly not blind, random control blind; refuted).}
+The hit of r86.1(e) needs \(\lambda^0=(g^{0\,2}+g'^{0\,2})/8\) in the rest frame.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(\tfrac12\sum_a(g\,\Phi^\dagger T^a\Phi)^2+\tfrac12(g'\Phi^\dagger\Phi/2)^2=\tfrac{g^2+g'^2}{8}|\Phi|^4\) (exact): the relation means a potential that is only the square of the gauge
+charge densities, the structure of the D-terms of a supersymmetric gauge theory (prior knowledge).
+\item[(b)] No structure of the stock yields it: the scale-free HC potential (k297) has quartic \(0\) along the flat direction; model K with gauged phase gives no quartic; the weight
+map of H82 scales a quartic and creates none; in the action programme W2 \(\mu\) and \(\lambda\) are inputs.  The stock's own Higgs picture (scale-free, mass from the loop) and the
+relation (quartic at tree level) exclude each other.
+\item[(c)] \emph{Scale.}  With the measured couplings (\(\overline{\rm MS}\), NNLO start values, one loop) \(\lambda=\gamma_L(g_2^2+g_Y^2)/8\) holds exactly at \(\mu_0=158.9\) GeV, no
+mass of the model.  At the scale fixed beforehand, \(M_Z\), the relation gives \(M_h=119.58\) GeV (\(-5.62\) GeV; window \(\pm0.6\) GeV); at \(M_W\), \(M_h\), \(M_t\), \(v\):
+\(118.14\), \(122.92\), \(125.95\), \(128.93\) GeV.  The prediction runs by \(10.8\) GeV across the electroweak scale.
+\item[(d)] \emph{Random control (blind).}  For \(13.3\%\) of random \(\beta'\in[0.30,0.80]\) some scale between \(M_W\) and \(v\) makes the relation exact.
+\end{enumerate}
+\emph{Verdict of H302.}  Refuted (neither criterion met).  The hit \(124.52\) GeV is a tree-level number without a scale and is not carried further.  After the fact, not used:
+at \(M_Z\) the relation would be exact with \(\gamma'=2.024\).
+
+\paragraph{Theoremlet v4.10.0-r86.3 (H303, k520; Python \(30\) digits, Wolfram with its own derivation; largely not blind, curve \(\gamma_L(\mu)\), list Q and control blind; partly holds).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(j(j+1)=(j+\tfrac12)^2-\tfrac14\): with \(n=j+\tfrac12=|G|\) (H288, r82.7) the Casimir area is \(a=\sqrt{n^2-\tfrac14}\), a term of the form of a mass term.
+\item[(b)] \emph{Model K with a phase gradient along a direction \(s\)} (exact, two tools), \(\Phi=(v/\sqrt2)e^{iqs}\): \(\lambda_0v^2=-m_0^2-q^2=:A\) (requires \(m_0^2<-q^2\)); fluctuations
+\((\omega^2-k^2-2A)(\omega^2-k^2)=4q^2k^2\); static solutions \(e^{-\kappa s}\) with \(\kappa^2=m_h^2-(2q)^2\), \(m_h^2=2A\); sound along \(s\) \(c_\parallel^2=1-2q^2/A=\kappa^2/m_h^2\),
+stable exactly for \(2|q|<m_h\).
+\item[(c)] \emph{Dictionary D3} (set): \(m_h=j+\tfrac12\), \(2q=\tfrac12\).  Then \(\kappa=a(j)=\sqrt{j(j+1)}\), \(c_\parallel^2=j(j+1)/(j+\tfrac12)^2\), and the Lorentz factor
+\(1/\sqrt{1-c_\parallel^2}=2j+1\), the dimension of the representation; \(j=0\) sits exactly at the Landau threshold.  Every summand \(e^{-2\pi\gamma a(j)}\) of the counting equation is
+the decay of a mode over the depth \(2\pi\gamma\).  The roles are exchanged against H301: the Hopf value \(\gamma_L=2\) is the case \emph{without} rotation (spectrum \(j+\tfrac12\)), not
+the massless case, and the negative mass square must be set.
+\item[(d)] \emph{No number.}  In the family \(a_\mu(j)=\sqrt{(j+\tfrac12)^2-\mu^2}\) one has \((2-\gamma_L)/\mu^2\to(7-8\ln2)/3=0.484941\) for \(\mu\to0\) and \(0.541201\) at \(\mu=\tfrac12\)
+(\(+11.6\%\)): the linear law of model K does not hold in the counting equation.  Nine averages over the weights of the counting equation hit none of nine targets from
+\(\beta_{\rm sym}\) (blind; smallest deviation \(6.5\%\); control \(4.25\%\)).  One list hit, \(\Omega^2=\gamma_L\), gives \(\gamma_L=1+\sqrt3/2=1.866025\), \(\beta=0.549699\),
+\(m_W=80.3742\) GeV (\(+1.5\sigma\)); it does not follow from D3, rests on the linear law that fails, and is recorded, not carried.  After the fact, not used:
+\(\Omega^2(\tfrac12)=1.847743\) lies \(8.9\cdot10^{-6}\) from \(2\cos(\pi/8)\); \(p_{1/2}=2^{1-\gamma_L}=0.549161\) lies \(4.5\cdot10^{-4}\) from \(\beta_{\rm sym}\) (known from H165, r67).
+\end{enumerate}
+\emph{Verdict of H303.}  Partly holds: (b) and (c) hold exactly; no number follows without a new setting.  The \(-\tfrac14\) is the same number as in \(-G^2=2C+\tfrac14\) (H288); H303 writes
+it as a rotation of the phase along the depth.  That is a second notation of H288, no reason for the Casimir area.
+
+\paragraph{Balance of the settings (H301 to H303).}
+H301 exchanged \(\beta_{\rm sym}\) for \(m_0^2/\omega^2=2-\gamma_L\) and left \(\lambda_0\) free; H302 found no reason for binding \(\lambda_0\) to the gauge coupling and needed a scale in
+addition; H303 set D3 and \(m_0^2<0\) and derived \(\kappa^2=m_h^2-(2q)^2\).  No setting of the stock was replaced.  The target (``the Higgs sector yields \(\beta_{\rm sym}\) or a Higgs
+number'') was itself set (H301).  The open choice of OP1 stands where H288 left it: why M counts with the Casimir area and not with \(|G|=j+\tfrac12\).  The question does not arise
+only in a chosen decomposition: the \(-\tfrac14\) is in the counting equation independently of model K.  The strand ``Higgs mass from \(\beta_{\rm sym}\)'' is closed as a strand; OP1
+stays open.
+
+\subsection*{v4.10.0-r86 the dependency map of the register (k525, k526, k527)}
+\label{subsec:v4100-r86-map}
+
+\paragraph{Exploration v4.10.0-r86.4 (k525; Python, Wolfram cross-check; exploration, no advance note, no criterion).}
+Question of the author: how do the quantities of the model depend on each other, and which setting moves which result how much?
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] The register has \(27\) rows; \(25\) numbers of them are recomputed from \(13\) continuous inputs and a few discrete settings and agree in the printed rounding.  They fall
+into four almost separate blocks: \(\beta_{\rm sym}\) (H9, H96, H112, H15, H102, H42/H46); neutrino masses (H227: \(K\), \(\varphi\), \(\Delta m^2_{31}\)); mixing (\(\varphi\), pole
+masses, settings of the perturbation); Koide and \(R\) (\(K\), pole masses).
+\item[(b)] \emph{Elasticities} \(E=\partial\ln y/\partial\ln p\) at the register point: \(K=\tfrac23\) is the most sensitive setting of the model; \(\varphi\) responds to \(K\) with \(+20.8\),
+\(m_1\) with \(+11.1\), the Koide \(m_\tau\) with \(+6.6\), \(\theta_{13}\) of the full model through \(\varphi\) with \(+23.7\) in total.  One \(\sigma\) of \(m_\tau\) corresponds to
+\(\Delta K/K=7.6\cdot10^{-6}\).  Chain: \(\partial\ln\varphi/\partial\ln m_e=+0.450\), \(\partial\ln\varphi/\partial\ln m_\mu=-0.450\); \(m_\tau\) does not enter \(\varphi\).
+\item[(c)] \emph{Exact, newly noticed (Wolfram):} \(\hat N-\mathbf 1\) is homogeneous of degree \(1\) in the Brannen weight \(w\); at fixed \(\varphi\) the eigenvectors of \(\hat N\) and all
+mixing angles do not depend on \(K\).  \(K\) acts on the mixing only through \(\varphi\).
+\item[(d)] The measured inputs move the predictions little: at most \(22\) ppm, except \(\Delta m^2_{31}\) (\(0.41\%\) on all neutrino masses, the whole uncertainty of
+\(\sum m_\nu=59.30\pm0.24\) meV) and the mixing data (in \(m_\beta\), \(m_{\beta\beta}\)).  The predictions are fixed by the settings, not by the measurement errors of the inputs.
+\item[(e)] \emph{Discrete settings flipped:} S\(\hat A\) to \(\hat A=-1\): \(\sin^2\theta_{12}\) \(0.30405\to0.34434\) (\(+6.4\sigma\)), \(\sin^2\theta_{13}\) \(0.0218\to0.0101\); placement
+\(s_b=-1\) of \(\hat N\): \(\sin^2\theta_{13}\to0.0083\); branch \(\pi/6+\varphi\): \(\sum m_\nu\to62.36\) meV; sectors exchanged (against H99): \(\sum m_\nu\to53.10\) meV; rapidity
+reading in place of the counting postulate: \(m_W\to80.3572\) GeV; dictionary Z01 against Z11 is the only weak switch (\(\sin^2\theta_{12}\) \(0.3050\), not separable today).
+\end{enumerate}
+
+\paragraph{Exploration v4.10.0-r86.5 (k526; PyTorch float64, Wolfram cross-check of the single fits; exploration, the inverse question not blind).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] The map of r86.4 written as a differentiable network: \(13\) inputs, four layers of fixed formulas of the model (postulates, spectra, matrices, eigen layer), \(25\)
+outputs; implicit nodes (mass fit, \(\theta_e\), \(\rho^2\) of H102, pin of K2-min) enter through one Newton step at the solution.  Forward pass equals the register in the printed
+rounding; automatic derivatives agree with k525 to \(5\cdot10^{-7}\).
+\item[(b)] \emph{Inverse question (no readjustment, rule r80.1).}  With the data of the stock (k358, k370: \(m_W\), \(\Omega_m\) DESI DR2, \(\sin^2\theta_{12}\) JUNO 2026,
+\(\sin^2\theta_{13}\), \(\sin^2\theta_{23}\) NuFIT 6.1, \(m_\tau\)) the four continuous settings lie within \(1\sigma\) of the values the data prefer: \(\beta_{\rm sym}\) \(-0.12\sigma\),
+\(K\) \(+0.43\sigma\) (fixed by \(m_\tau\) to \(5.1\cdot10^{-6}\)), share \(\tfrac23\) \(-0.76\sigma\), position \(-30^\circ\) \(+0.16\sigma\); \(\chi^2\) \(4.03\) at the register point,
+\(2.25\) at best, for six data.  \(\sin^2\theta_{23}\) (\(+1.41\sigma\)) cannot be moved by any setting (elasticities \(\le0.013\)); it is fixed by the structure.
+\item[(c)] A freely trained MLP learns the map to \(10^{-4}\), but its sensitivities are off by \(7.1\%\) on average and it invents dependencies where the map has exact zeros.
+\end{enumerate}
+
+\paragraph{Exploration v4.10.0-r86.6 (k527; Python, Wolfram cross-check; exploration, not a test; no readjustment).}
+Question of the author: what happens if the measured values are put in as target outputs and \(\beta_{\rm sym}\) is sought?  With \(\beta\) the only free quantity:
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+measurement (row) & \(\beta\) it requires & counting postulate & \(\tfrac12\ln3\)\\
+\midrule
+\(m_W\), PDG 2026 (H15) & \(0.549429\pm0.000182\) & \(-0.13\sigma\) & \(-0.67\sigma\)\\
+\(m_\tau\), PDG (reading H102) & \(0.549257\pm0.000065\) & \(+2.27\sigma\) & \(+0.75\sigma\)\\
+\(\Omega_m\), DESI DR2 (H96) & \(0.5454\pm0.0079\) & \(+0.50\sigma\) & \(+0.49\sigma\)\\
+\(\Omega_m\), Planck 2018 (H96) & \(0.5612\pm0.0062\) & \(-1.90\sigma\) & \(-1.92\sigma\)\\
+\(\sin^2\theta_{12}\), JUNO 2026 (reading H9) & \(0.5448\pm0.0057\) & \(+0.81\sigma\) & \(+0.79\sigma\)\\
+\(\sin^2\theta_{12}\), NuFIT 6.1 (reading H9) & \(0.5494\pm0.0060\) & \(0.00\sigma\) & \(-0.02\sigma\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Joint values: all six \(0.549277\pm0.000062\) (\(\chi^2=5.3/5\); counting postulate \(+2.1\sigma\), \(\tfrac12\ln3\) \(+0.5\sigma\)); without \(m_\tau\) through H102
+\(0.549432\pm0.000182\) (\(4.5/4\); \(-0.15\sigma\), \(-0.7\sigma\)); without Planck and H102 \(0.549422\pm0.000182\) (\(0.9/3\)).  Only \(m_\tau\) through H102 and \(m_W\) fix
+\(\beta\); the pull towards \(\tfrac12\ln3\) comes from the set reading H102 alone.  No decision follows: H102 is a set reading, the exact Koide reading needs no \(\beta\) for
+\(m_\tau\) (\(+0.43\sigma\)), the two candidates differ by \(1.0\cdot10^{-4}\) (\(0.55\) \(m_W\)-\(\sigma\), \(4.3\) MeV), and \(\tfrac12\ln3\) was found after the fact (H271, r81.5).
+
+\subsection*{v4.10.0-r86 the frame Planck length from the counting (H304)}
+\label{subsec:v4100-r86-planck}
+
+\paragraph{Remark v4.10.0-r86.7 (H304, k528; Python exact recursion on a grid, Wolfram pole of the Laplace transform; with advance note, mostly not blind; holds; status remark on Theorem~\ref{thm:planck-photon}, no earlier layer rewritten).}
+The stock carries two exponents for the frame Planck length: Theorem~\ref{thm:planck-photon} with \(\gamma_L^{-3/2}\) (from \(k(\hbar)=1\), \(k(G_N)=2\), v4.9.0-r19) and H82 with
+\(\gamma_L^{\pm1/2}\) (v4.9.0-r85.1).  v4.9.0-r64.1(b) (Section~\ref{sec:v490-r64-gravity-audit}) found that the first uses the counting ratio a second time, and v4.9.0-r65
+(Section~\ref{sec:v490-r65-gravity-status-notes}) extended the status note of the theorem accordingly (``not supported by the counting reading'').  H304 asks which exponent the
+counting itself gives.  Horizon of fixed area \(A\), area spectrum \(8\pi\gamma\ell_P^2\sum\sqrt{j(j+1)}\); T counts only \(j=\tfrac12\), M all spins, weight \(2\) each
+(v4.9.0-r63.1, Section~\ref{sec:v490-r63-counting}).
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Exponent \(\tfrac12\), not \(\tfrac32\).}  The slope of \(\ln N_M\) is \(1.49263\) (Wolfram pole \(s_0=1.492463591=2\pi\gamma_{\rm BI}\)), the ratio of the slopes M/T is
+\(1.864907\) (\(1.1\cdot10^{-4}\) from \(\gamma_L\) at grid \(10^{-3}\)); the modulus of the exponent is \(0.50009\) (\(0.50004\) at grid \(5\cdot10^{-4}\)).  For finite areas the local
+exponent lies slightly below \(\tfrac12\): \(0.474\), \(0.489\), \(0.493\), \(0.494\) at \(A/4\ell_P^2\approx50\), \(75\), \(150\), \(224\), and runs to \(\tfrac12\) from below, never
+towards \(\tfrac32\) (criterion of the advance note met; the limits were on paper beforehand, only the finite-area course was blind).
+\item[(b)] \emph{The sign depends on the reading, not on the computation.}  L1 (one common \(\gamma\), Planck length as entropy cell): \(\ell_T=\sqrt{\gamma_L}\,\ell_M=2.21\cdot10^{-35}\) m,
+larger.  L2 (each frame with its own \(\gamma\) so that \(S=A/4\ell_P^2\) in every frame; Planck length as smallest area gap): \(\ell_T=\ell_M/\sqrt{\gamma_L}=1.18\cdot10^{-35}\) m,
+smaller.  For comparison Theorem~\ref{thm:planck-photon}: \(6.35\cdot10^{-36}\) m, not supported by the counting.
+\item[(c)] \emph{Only M and T carry a counting.}  R and P have none (r63, frames table); for the light point the counting gives no value, and Theorem~\ref{thm:planck-photon} means R
+(v4.9.0-r24).  Any value for R or P would be set.
+\end{enumerate}
+\emph{Status remark on Theorem~\ref{thm:planck-photon} (addition, not a rewrite).}  The status note of v4.9.0-r65 stays as it is.  This layer adds: under the counting reading of
+v4.9.0-r63 the exponent of the frame Planck length is \(\tfrac12\) in modulus (H304), so the tension between Theorem~\ref{thm:planck-photon} (\(\tfrac32\)) and H82 (\(\tfrac12\)) resolves
+in favour of \(\tfrac12\) within that reading; the \(k\) values of v4.9.0-r19 (\(k(G_N)=2\)) receive no support from the counting (as H82b, H83).  Whether the frame Planck length of T is
+smaller or larger is a choice between L1 and L2 and is left to the author; recommended is to note L2 as a reading only, as long as no measurement compares two frames.  Under L2
+with \(\tfrac12\): \(-\ln(\Lambda\ell_P^2)\) is \(280.5\) in the dual frame against \(279.9\) in the matter frame; the stock has no number of this size (v4.10.0-r56.3 stays).
+\emph{Set:} the counting rules (OP1 open), the reading L1 or L2, the equality of the physical area in both frames.  For the register see r86.14.
+
+\subsection*{v4.10.0-r86 the geometry of the dependency map (H305)}
+\label{subsec:v4100-r86-geometry}
+
+\paragraph{Theoremlet v4.10.0-r86.8 (H305, k529, k529c, k529d; Python, Wolfram; refuted by the rule of the advance note; H305c not blind).}
+Idea of the author: read the sensitivity table of k525 as a geometry (Fisher metric \(g=E^{\mathsf T}E\) in logarithmic coordinates, and weighted with the measurement errors) and
+compare it with a Teichm\"uller space.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Dimension (H305a, not met).}  Metric A (all \(25\) rows, equal weight): eigenvalues \(199\); \(8.32\); \(5.90\); \dots; largest gap after the first (\(1.38\) decades),
+participation number \(1.26\); \(v_1=K\) (\(0.998\)), \(v_2=\beta_{\rm sym}\) (\(0.995\)).  Weighted with the errors of six measured rows (metrics B, C): two directions, \(K\) and
+\(\beta_{\rm sym}\) (gap \(4.42\) and \(4.52\) decades).  Among \(1000\) random matrices with the same pattern only \(0.1\%\) are as one-sided.  There is no distinguished number \(3\).
+\item[(b)] \emph{Curvature (H305b, not met).}  Surface \(S_2=(K,\beta_{\rm sym})\): Gauss curvature \(-3.1\cdot10^{-4}\) to \(-1.4\cdot10^{-5}\), mean \(-7.9\cdot10^{-5}\), relative spread
+\(1.24\), \(|\text{mean}|\,\ell^2=2.6\cdot10^{-5}\) (criteria: spread \(\le0.2\), \(\ge0.1\)).  With the third direction all three principal sectional curvatures are positive at \(100\%\)
+of \(125\) points, no \(H^2\times\mathbb R\) pattern.  Negative curvature in \(S_2\) is shown by \(78\%\) of random maps with the same pattern; the sign says nothing.  In metric C the
+surface \((K,\beta_{\rm sym})\) is exactly flat.
+\item[(c)] \emph{Reason (after the fact).}  \(K\) and \(\beta_{\rm sym}\) act on disjoint rows; a map of separate blocks is a product of lines, and a product is flat.  Most edges are
+powers, straight in logarithms; the domain (bounded by the solvability of the model, \(\pm2\%\) in \(K\)) is \(10^{-5}\) square curvature radii.
+\item[(d)] \emph{H305c (not blind).}  Along \(\beta\) the table has \(ds=2.84\,d\beta/\beta\) for \(\Omega_m\), H9, \(m_W\) (ratio \(2.83\)--\(2.84\), variation \(0.4\%\)); it is invariant
+under the dilation \(t\mapsto ct\) (the frame ladder of H276/H285, r81.7, r82.4), not under the boost (\(178\%\)) or the rotation (\(62\%\)).  With H102 this fails (\(81\%\)).
+\end{enumerate}
+\emph{Verdict of H305.}  Refuted: the map has no Teichm\"uller geometry in this reading; it is a book-keeping of separate blocks carried by one direction (\(K\)).  This says nothing
+against the Teichm\"uller language of the frames (Section~\ref{sec:teichmuller}) or the M\"obius groups on the height line (H285).
+
+\subsection*{v4.10.0-r86 a test qubit for hypothesis against measurement (H306, H307, H308)}
+\label{subsec:v4100-r86-qubit}
+
+\paragraph{Theoremlet v4.10.0-r86.9 (H306, k530; Qiskit statevector and sampling, Wolfram exact and \(30\) digits; exploration with advance note, not blind; H306a, H306b confirmed).}
+Idea of the author: three qubits, one carrying the measured state, one the hypothesis, a third ``XOR'' qubit that alone is read.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Two circuits, two questions.}  The parity comparison (CNOT \(A\to c\), CNOT \(B\to c\)) gives \(P(c=1)=p_A(1-p_B)+p_B(1-p_A)\); it sees only the weights of
+\(|1\rangle\) (two equal superpositions \(|+\rangle\) give \(\tfrac12\), as chance).  The SWAP test gives \(P(c=0)=\tfrac12+\tfrac12|\langle A|B\rangle|^2\) and reads the overlap \(F\).  For a
+sharp bit both agree, \(P_{\rm parity}(1)=1-F\).  Identities checked to \(\le8.9\cdot10^{-16}\) (Qiskit, \(3\)/\(5\)/\(9\) qubits) and exactly (Wolfram).
+\item[(b)] \emph{Full mixing model (register v5.7.0) against data} (JUNO 2026, NuFIT 6.1, \(\delta=212^\circ\pm34^\circ\)), rows encoded as \(\sum_i\sqrt{|U_{\alpha i}|^2}\,|i\rangle\):
+\(F=0.9999944\) (row \(e\)), \(0.9945019\) (\(\mu\)), \(0.9947383\) (\(\tau\)), \(0.9964099\) (matrix), \(0.99999976\) (\(\theta_{12}\) alone); with the scatter of the data
+(\(q=0.178\), \(0.917\), \(0.924\), \(0.920\), \(0.057\)) all compatible.  The moduli see \(\delta\) only through \(\cos\delta\); \(101.5^\circ\) and \(258.5^\circ\) give the same moduli.
+\item[(c)] No computational advantage: \(F\) is classically computable; resolving \(D=1-F\) to a third takes about \(18/D\) shots (millions for row \(e\)).
+\end{enumerate}
+
+\paragraph{Theoremlet v4.10.0-r86.10 (H307, k531; Qiskit up to \(17\) qubits, Wolfram symbolic; exploration with advance note, not blind; H307a confirmed).}
+Encoding in units of the measurement error: each quantity a wave packet \(\psi(x)\propto\exp(-(x-\mu)^2/4\sigma^2)\), measurement and hypothesis with the same width.  Then exactly
+\(F=\exp(-\chi^2/4)\), \(\chi^2=-4\ln F\), with covariance \(\chi^2=\Delta^{\mathsf T}\Sigma^{-1}\Delta\) (Wolfram symbolic); several quantities multiply \(F\) and add \(\chi^2\); from
+\(4\) qubits per quantity the grid error is below \(10^{-9}\).  Register v5.7.0: \(\chi^2=5.43\) for \(4\) degrees of freedom with H125 (\(\delta=258.5^\circ\)), \(p=0.246\);
+with \(101.5^\circ\) \(\chi^2=14.12\), \(p=0.0069\) (compatible by the criterion of the advance note, \(p\ge0.0027\); \(\delta\) alone \(-3.25\sigma\) in the Gaussian approximation; the
+row r80.3 with the true \(\Delta\chi^2\) curve stays binding).  The sign of \(\delta\) becomes visible because \(\delta\) itself is encoded.
+
+\paragraph{Exploration v4.10.0-r86.11 (H308, k532; Qiskit, Wolfram; exploration with advance note, not blind; does not count as a test).}
+The whole register v5.7.0 in the \(\chi^2\) test qubit (one SWAP test per quantity; \(|-4\ln F-z^2|\le1.5\cdot10^{-9}\)), eight measured quantities, nothing fitted:
+\(\chi^2=9.14\), \(p=0.33\), at the counting postulate; \(9.56\), \(p=0.30\), at \(\beta=\tfrac12\ln3\) (core set).  Three quarters come from \(R\) (\(+1.80\sigma\), \(35\%\)),
+\(\sin^2\theta_{23}\) (\(+1.44\sigma\)) and \(\delta\) (\(+1.37\sigma\)); \(m_W\) (\(-0.13\sigma\)), \(\Omega_m\) DESI (\(+0.51\sigma\)), Koide \(m_\tau\) (\(+0.43\sigma\)) fit well.
+Variants: H102 in place of Koide \(14.10\) (\(p=0.079\)) against \(9.93\) (\(\Delta\chi^2=-4.16\) for \(\tfrac12\ln3\)); Planck in place of DESI \(12.41\) against \(12.91\);
+\(\delta=101.5^\circ\) \(17.83\) (\(p=0.023\)) against \(18.25\); H9 in place of the full model \(9.76\) against \(10.16\).  Only \(m_W\), \(\Omega_m\), H9 and \(m_\tau\) through H102 depend on
+\(\beta\); without H102 only \(m_W\) decides, weakly.  This confirms r86.6 in the language of \(\chi^2\).  The model row H9 is computed as \(0.308684\) against the printed \(0.30862\)
+(rounded \(\beta\) of the register, k358; distance \(6\cdot10^{-5}\) below the row's \(\sigma\)).  The number summarises today's position; it is not blind and is no test; the
+criteria per row (r75.3, r80.3) stay the test.
+
+\subsection*{v4.10.0-r86 the three-head machine on a band of spinor lines (H309, H310)}
+\label{subsec:v4100-r86-machine}
+
+\paragraph{Theoremlet v4.10.0-r86.12 (H309, k533; Python, Wolfram for angles, braid group and Burau image; mostly not blind; position partly holds, package V partly holds, the two cases hold).}
+Thought experiment of the author: a plane of parallel spinor lines, three qubits as read/write heads on an equilateral triangle (two read, one is the state and writes), rotating;
+the rotation as a loop as in the Z3 with a glued tape.  The quantities are sorted beforehand into class 1 (topological, counts as evidence), class 2 (protected by symmetry) and
+class 3 (metric).
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Class 1 (derived).}  At least six positions ``two heads on one line'' per turn for every continuous leaf function (exactly six at distance \(\pi/3\) in the ideal), in
+all draws up to \(\varepsilon=1\) for single perturbations; order of the pairs \((01),(12),(02),(01),(12),(02)\) unchanged; rotation by \(2\pi\) is the full twist
+\(\Delta^2=(\sigma_1\sigma_2)^3\), at \(t=-1\) the Burau image has \(\Delta^2=-1\) (exact).  Idealisation error: at \(\varepsilon=0.1\) the angles move by \(1.04^\circ\) on average, so a
+class-3 comparison would have to hold to \(0.10^\circ\).  The look-alikes \(k\pi/3\), \(\pi/6\), \(\mathbb Z_6\), the sign after \(2\pi\), \(\sqrt3/2\) follow from ``three equal heads plus
+half angle'' and are \emph{not} counted.
+\item[(b)] \emph{Position of the generations (partly holds).}  Pure rotation has no rest positions; the rolling triangle has, and their number of lines depends only on the direction
+of the lines: parallel to a side (type A) two lines, position (G), \(\sigma=-1\); perpendicular (type B) three equidistant lines, position (N), \(\sigma=+1\), that is S\(\hat A\).
+Both at once is impossible (ratio \(\sqrt3\), exact).  This moves S\(\hat A\) into a choice ``lines along or across a side'', a further renaming, no reason; the strand stays stopped
+(r84).  New tension: the case ``read and write head on one line'' exists only in type A.
+\item[(c)] \emph{Package V (partly holds).}  Rotation alone does not give \(V_\infty\): with a fixed centre the heads visit \(46\) cells after \(1\) and after \(1000\) turns (the Z3
+loop, universal only in the bounded sense).  With advance or rolling the count grows linearly.  Rolling returns every head to its corner on every closed path on the flat surface
+(\(1727\) of \(1727\)); on a cone with \(n\) triangles only for even \(n\), the spinor sign agrees only for \(n\equiv6\pmod{12}\): curvature makes the seam defect that
+\(\mathfrak E^{\rm glob}\) excludes, quantised.  Decoding is correct for bounded perturbations (\(\varepsilon\le0.7\), all \(1000\) turns), not for unbounded noise.
+\item[(d)] \emph{The two cases (holds).}  Rules (of \(256\)) with after-effect beyond the head distance \(d\): both read heads on one line \(0\); read before write \(0\); write before
+read \(172\), \(182\), \(142\), \(137\) for \(d=1,2,3,5\), \(12\) up to the end of the tape.  Largest period in the last case \(2d\), not \(2^d\) (blind, explained after the fact: \(d\)
+interleaved one-bit loops).  Rule 110 runs with bit pairs from steps ``two heads read on line \(m\), the third writes on line \(m+1\)'' (\(W=64\), \(128\), \(64\) steps).
+\end{enumerate}
+
+\paragraph{Theoremlet v4.10.0-r86.13 (H310, k534, k534c; Python, Wolfram; partly not blind, k534c an exploration after the run; hand-over partly holds, spiral partly holds).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Hand-over by the rotation.}  With \(\lambda=\) advance per turn over circumference, a read head later meets the point written by the write head exactly when
+\(2\cos a=\lambda(\pi-2a+\Delta\varphi+2\pi n)\) (exact).  Channels per turn to the two read heads: \(1/1\) for \(\lambda=4\) and \(1\), \(3/3\) at \(0.2\), \(7/7\) at \(0.1\), \(13/13\) at
+\(0.05\), with data up to \(6.23\) turns old.  The hand-over to both read heads exists for every circumference; the circumference fixes how many and how old the channels are.
+\item[(b)] \emph{Holding the data.}  In the grid fixed beforehand (\(R/\ell=1,2,4,8,16\), advance \(6\) cells) nothing is held (criterion Kc3 not met).  The exploration k534c finds
+windows of circumference, advance, cell size and even time step in which data are held (up to periods of \(40\) turns at \(192\) steps per turn, \(120\) at the run limit with advance
+\(3\)): holding is a class-3 quantity, the hand-over itself class 1.
+\item[(c)] \emph{Spiral.}  Rule 110 on the windings: with angle cells the run becomes periodic (from step \(889\), period \(1200\)), the Z3 loop; with length cells and \(c=1,2,3\) new
+cells per turn at one seam no deviation from the unbounded tape over \(3000\) steps; with new cells spread out (rigid heads) the computation is disturbed (first deviation at steps
+\(127\), \(27\), \(1\)).  Unboundedness from the rotation alone therefore needs a length per cell and a seam, both set.
+\end{enumerate}
+\emph{Balance of the settings (H309, H310; two layers ``partly holds'' on package V).}  H309 set advance or rolling and derived that rotation alone is bounded; H310 set a length per
+cell and a seam and derived that the spiral turns rotation into advance.  The open choice moved from ``loop'' to ``advance'' to ``length and seam''.  The target (\(\mathbf S_5\) for the
+Companion) is not a measured input, and it is not what was computed: a model was tested, not the transport of the Companion into the model.  The Companion stays at \(\mathbf S_1\)
+unconditionally and at \(\mathbf S_5\) only conditionally along a certified route (computational specification, Sections 19AA--19AE); a model meeting the three conditions of
+package V would be a candidate reference kernel, not a closure.  Package V and OP4 stay as they are.
+
+\subsection*{v4.10.0-r86 addendum to the register of v5.8.0}
+\label{subsec:v4100-r86-register-addendum}
+
+\paragraph{Register v4.10.0-r86.14 (rows of r85 after H301--H310 and k525--k527, before the publication of v5.8.0).}
+Under r80.1(c) each change needs a reason.  Every row of r85.3 was checked against the findings of this layer.  The result: no row is added, changed or withdrawn, and no value
+moves.  No measurement published after 29 November 2026 enters; the data of r86.5, r86.6 and r86.9--r86.11 are those of the stock (k358, k370) and were used to locate, not to
+move.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+row & in r85 & in r86 & reason\\
+\midrule
+area steps and echoes (H105, under V1) & \(\Delta A=4\ln2\,\ell_P^2\), \(\omega_n=n\tfrac{\ln2}{2\pi}\kappa+m\Omega_H\) & unchanged & H304 concerns the name ``Planck length of a frame'', not the row; see the remark below\\
+\(m_W\) (counting postulate) & \(80.3615\pm0.0018\) GeV & unchanged & k527 and H308 locate \(\beta\) between the counting postulate and \(\tfrac12\ln3\); the pull comes from the set reading H102; rule r80.1: no readjustment\\
+\(m_W\), alternative reading (not a row) & \(80.3572\) GeV, recorded & unchanged, recorded & H308: \(\Delta\chi^2=+0.43\) (core set), \(-4.16\) only with H102; no decision\\
+\(m_\tau\) (H102 against Koide) & \(1777.134\) against \(1776.969\) MeV & unchanged & k526/k527: the two readings rest on different postulates (\(\beta\), \(K\)); recorded, no value moves\\
+full-model rows (\(\theta_{12}\), \(\theta_{23}\), \(\theta_{13}\), \(\delta_{\rm CP}\)) & as r80.3 & unchanged & H306--H308 compatible; k526: \(\theta_{23}\) fixed by the structure, not by a setting\\
+all other prediction rows of r85.3 & as printed & unchanged & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{H304 and the register, checked.}  No register row contains the frame Planck length of Theorem~\ref{thm:planck-photon}; k525 found that H105 depends only on V1.  H105 states the
+step of one T quantum as \(\Delta A=8\pi\gamma_T\sqrt{3/4}\,\ell_P^2=4\ln2\,\ell_P^2\) with the dual-frame value \(\gamma_T=\gamma_{\min}\) of the counting and the common \(\ell_P\) (r63;
+r64.1(b): \(\ell_P\) is common to both countings).  This is the premise of reading L2 of r86.7(b); written with the frame length of L2 the same step is
+\(8\pi\gamma_{\rm BI}\sqrt{3/4}\,\ell_T^2\), the same area.  Reading L1 (one common \(\gamma\) of M in the area spectrum) would be a different setting, under which a T step would be
+\(\gamma_L\) times larger (\(4\gamma_L\ln2\approx5.17\); arithmetic of this layer from the values of r63.1); H304 does not adopt L1, it leaves L1/L2 to the author as a reading of the
+name.  The row H105 therefore stays as registered; should the author ever adopt L1 for the area spectrum, that would be a change of the premise of H105 needing its own layer with a
+reason.  The correction of H304 concerns Theorem~\ref{thm:planck-photon}, a statement outside the register.
+
+\emph{Recorded, not registered} (fixed here before further data, none of them a prediction):
+\begin{enumerate}[leftmargin=2em]
+\item[(i)] \(m_H=\sqrt{\gamma_L}\,m_Z=124.52\) GeV (H301, after the fact, chance level; H302: without a scale, \(119.58\) GeV at \(M_Z\)); not founded, not carried.
+\item[(ii)] the list hit \(\gamma_L=1+\sqrt3/2\), \(\beta=0.549699\), \(m_W=80.3742\) GeV (H303); not founded.  The near-coincidences \(2-\gamma_L\approx e^{-2}\) (H301) and
+\(\Omega^2(\tfrac12)\approx2\cos(\pi/8)\) (H303) are no identities.
+\item[(iii)] the values the data prefer for the settings (k526) and the \(\beta\) values solved backwards from the measurements (k527), for example \(0.549277\pm0.000062\) from all
+six: explorations, no readjustment after r80.1.
+\item[(iv)] \(\chi^2=9.14\) for eight quantities, \(p=0.33\) (H308): an exploration; it does not count as a test.
+\item[(v)] the frame Planck lengths \(\ell_T=2.21\cdot10^{-35}\) m (L1) and \(1.18\cdot10^{-35}\) m (L2) (H304): readings; no row contains them.
+\end{enumerate}
+\emph{Honest limits.}  v5.8.0 brings no new prediction with this layer either.  The register stays with the counting postulate; a change to \(\tfrac12\ln3\) would hinge on the set
+reading H102 and would need its own layer with a reason.  OP1 (origin of \(\beta_{\rm sym}\)), OP4 (position of the generations) and the other open problems stay open.
+
+\subsection*{v4.10.0-r86 derived, set, after the fact}
+\label{subsec:v4100-r86-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+part & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+H301 & vacuum without rest frame; model K: \(-\mu^2=m_0^2-\omega^2\), \((m_{\rm gap},\sqrt{2\lambda_0}v)=2\omega(\cosh\eta,\sinh\eta)\), Landau velocity \(c_s\); \(0\le w\le\tfrac13\) & model K as fundamental field; \(c_s=\beta_{\rm sym}\); \(\lambda_0\); relations R1--R4 & \(124.52\) GeV; readings 1--4; part A and three of twelve predictions not blind\\
+H302 & square of the gauge charges \(=(g^2+g'^2)/8\); running, \(\mu_0\), predictions per scale & relation \(\lambda^0=(g^{0\,2}+g'^{0\,2})/8\); main scale \(M_Z\) & \(\mu_0=158.9\) GeV, \(\gamma'(M_Z)\approx2\); mostly not blind\\
+H303 & \(a^2=n^2-\tfrac14\); \(\kappa^2=m_h^2-(2q)^2\), \(c_\parallel^2=\kappa^2/m_h^2\); \(2j+1\); threshold at \(j=0\); \(\gamma_L(\mu)\) & dictionary D3; \(m_0^2<0\); counting rule as in the stock & list hit and near-coincidences; part A not blind\\
+k525--k527 & elasticities; chain \(\varphi(m_e,m_\mu,K)\); \(K\)-independence of the mixing at fixed \(\varphi\); network; pulls; \(\beta\) from each measurement & nothing new & preferred values and \(\beta\) fits are computed from today's data; no prediction\\
+H304 & exponent \(\tfrac12\) from the counting rules (asymptotically exact, numerically at finite area) & counting rules (r63); reading L1 or L2; equal physical area & limits not blind\\
+H305 & spectra, curvatures, random distributions, line element along \(\beta\) & logarithmic coordinates, weights, criteria & the four reasons; dilation along \(\beta\) not blind\\
+H306--H308 & circuit identities; \(\chi^2=-4\ln F\); \(F\) and \(\chi^2\) of the register rows & encoding of rows and packets; data sets & all not blind; \(\chi^2\) of the register an exploration\\
+H309, H310 & six positions; braid class; boundedness of pure rotation; three-colouring and cone condition; crossing equation; window reach \(\le d\) & leaf function, heads, roles, cell length, advance, seam, dictionary lines \(\leftrightarrow\) directions & period \(2d\); the \(12\) rules; tension type A/type B; windows of k534c\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r86 frames}
+\label{subsec:v4100-r86-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+Higgs mass, \(m_W\), \(m_Z\), \(m_\tau\), mixing, \(\Omega_m\), \(R\) (r86.1--r86.6, r86.9--r86.11) & M & compared with data in M, as in the register (r80, r81.8, r85); the mask of H45 is that of the register rows\\
+read-out of a moving medium (r86.1(a)), model K & M against the rest frame of the field & a Lorentz boost with \(\beta\) inside one frame of Convention~F; no map between frames of Convention~F is claimed\\
+frame Planck length (r86.7) & T and M; R and P carry no counting & compared through the counting ratio \(\gamma_L=\gamma_{\rm BI}/\gamma_{\min}\) (r63) under reading L1 or L2, stated; no value for R or P\\
+dependency map, its geometry, the test qubit, the three-head machine & no frame & book-keeping of register rows, circuits and an abstract machine\\
+tachyon map \(z\mapsto iz\) and time reversal \(z\mapsto\bar z\) & not used & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r86 register entries}
+\label{subsec:v4100-r86-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r86\\
+\midrule
+register of v5.8.0 (r85) & unchanged by r86.14; no row and no value moves\\
+register of v5.7.0 (r80 with r81.8) & published, unchanged\\
+H301 & refuted as a source of the numbers; readings recorded\\
+H302 & refuted; \(124.52\) GeV not carried\\
+H303 & partly holds; the Hopf gap as rotation along the depth, no number\\
+k525, k526, k527 & explorations; no status changes\\
+H304 & holds; exponent \(\tfrac12\) from the counting; status remark on Theorem~\ref{thm:planck-photon} (r86.7); sign a reading (L1/L2), left to the author\\
+H305 & refuted; no Teichm\"uller geometry of the dependency map\\
+H306, H307 & confirmed as circuits; register compatible; no computational advantage\\
+H308 & exploration; \(\chi^2=9.14\), \(p=0.33\); no test\\
+H309 & position partly holds (a further renaming of S\(\hat A\)); package V partly holds; the two cases hold\\
+H310 & hand-over partly holds; spiral partly holds (length per cell and seam set)\\
+OP1--OP5 & open; OP1 and OP4 in particular\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r86 notes}
+\label{subsec:v4100-r86-notes}
+
+{\raggedright
+Register of v5.8.0: Section~\ref{sec:v4100-r85-register}; register of v5.7.0: Sections~\ref{sec:v4100-r80-register} and~\ref{sec:v4100-r81-addendum}.
+Folders under \texttt{notes/\allowbreak research/}:
+\texttt{hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak higgs\_\allowbreak ablesung\_\allowbreak h301/} (\texttt{k518\_\allowbreak out.txt}, \texttt{k518b\_\allowbreak out.txt}, \texttt{k518c\_\allowbreak out.txt}),
+\texttt{hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak higgs\_\allowbreak urrelation\_\allowbreak h302/} (\texttt{k519\_\allowbreak out.txt}, \texttt{k519b\_\allowbreak out.txt}),
+\texttt{hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak hopf\_\allowbreak luecke\_\allowbreak massenterm\_\allowbreak h303/} (\texttt{k520\_\allowbreak out.txt}, \texttt{k520b\_\allowbreak out.txt}),
+\texttt{abhaengigkeiten\_\allowbreak modellgroessen\_\allowbreak k525/} (\texttt{k525\_\allowbreak out.txt}, \texttt{k525b\_\allowbreak out.txt}),
+\texttt{abhaengigkeitsnetz\_\allowbreak k526/} (\texttt{k526\_\allowbreak out.txt}, \texttt{k526b\_\allowbreak out.txt}, \texttt{k526c\_\allowbreak out.txt}, \texttt{k527\_\allowbreak out.txt}, \texttt{k527b\_\allowbreak out.txt}),
+\texttt{planck\_\allowbreak laenge\_\allowbreak zaehlung\_\allowbreak h304/} (\texttt{k528\_\allowbreak out.txt}, \texttt{k528\_\allowbreak out\_\allowbreak h5e-4.txt}, \texttt{k528b\_\allowbreak out.txt}),
+\texttt{abhaengigkeitsgeometrie\_\allowbreak h305/} (\texttt{k529\_\allowbreak out.txt}, \texttt{k529b\_\allowbreak out.txt}, \texttt{k529c\_\allowbreak out.txt}, \texttt{k529d\_\allowbreak out.txt}),
+\texttt{swap\_\allowbreak test\_\allowbreak h306/} (\texttt{k530\_\allowbreak out.txt} to \texttt{k532b\_\allowbreak out.txt}) and
+\texttt{drei\_\allowbreak kopf\_\allowbreak maschine\_\allowbreak h309/} (\texttt{k533\_\allowbreak out.txt}, \texttt{k533b\_\allowbreak out.txt}, \texttt{k534\_\allowbreak out.txt}, \texttt{k534b\_\allowbreak out.txt}, \texttt{k534c\_\allowbreak out.txt}).
+Advance notes (committed before the computations): H301 \texttt{bcc2d8e}, H302 \texttt{b51f4b8}, H303 \texttt{add5445}, H304 \texttt{262cf96}, H305 \texttt{3dc9e57} (there still
+numbered H304/k528, content unchanged), H306 \texttt{f4c7d05}, H307 \texttt{623f0c8}, H308 \texttt{a74d267}, H309 \texttt{742b552}, H310 \texttt{9274d8e}; k525--k527 are explorations
+without advance notes.  First runs with evaluation or display errors are kept next to the outputs (k518, k519, k520, k529, k533, k534) and described in the result notes; no
+criterion was changed.  Tools: Python (sympy, mpmath, numpy, scipy, PyTorch) with Wolfram Language cross-checks in every part; Qiskit for the circuits of H306--H308; the
+HDL/MMA comparison is not applicable (no change to RUN\_TAPE and no statement about its transition rules).  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r86\_\allowbreak higgs\_\allowbreak karte\_\allowbreak qubit/}.
+\par}
+
+\subsection*{v4.10.0-r86 ledger and guard update}
+\label{subsec:v4100-r86-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r86}=(1,1,0)
+\]
+for (status, status remark and register addendum recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r86,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r86}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\paragraph{Numbering of later layers.}  This is the last layer named \(v4.10.0\text{-}r\mathrm{NN}\).  By decision of the author
+(30 November 2026) the layers after r86 are named \(v5\text{-}r\mathrm{NN}\), starting with \(v5\text{-}r01\), and are collected in a new
+layer file after this one.  The earlier layers keep their names; nothing in them is renamed.

@@ -65,6 +65,10 @@ python -m qam.examples.coprocessor.synth_check
 \end{lstlisting}
 The commands for the further checks of Table~\ref{tab:coprocessor} are listed in the README of
 \texttt{qam/examples/coprocessor}.
+The check qubit of Section~\ref{sec:f2-codes} is a research script, not a QAM check (no receipt); it needs Qiskit~2.x, NumPy and SciPy:
+\begin{lstlisting}
+python3 notes/research/swap_test_h306/k531_chi2_kodierung.py
+\end{lstlisting}
 
 \paragraph{Fascicle 3: registers, boot and frame maps through MCP.} The research tools without a model, their tests, and the check
 through the protocol itself (the last needs the MCP Python SDK and the store dependencies of \texttt{qam/store/requirements.txt}):

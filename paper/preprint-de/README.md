@@ -121,6 +121,17 @@ QAM-Artikel. Titelseite „Fassung 0.7.0 (Entwurf) · 30. November 2026“; `\ve
 Kein lokaler Build (kein pdfLaTeX im Container); Labels, Verweise, Zitate, Klammern und Umgebungen per Skript geprüft. Jeder Zenodo-Schritt nur mit
 Freigabe des Autors.
 
+Nachtrag 30.11.2026 (Fassung 0.7.0, Entwurf): Auf Wunsch des Autors kommen die Befunde nach r85 mit der Companion-Runde v4.10.0-r86 (Label
+`sec:v4100-r86-higgs-map-qubit`; r86.1–r86.3 H301–H303, r86.4–r86.6 k525–k527, r86.7 H304, r86.8 H305, r86.9–r86.11 H306–H308, r86.12 H309,
+r86.13 H310, r86.14 Nachtrag zum Register ohne geänderte Zeile) in v5.8.0 und damit in diese Fassung. Eingearbeitet: 5.4 neue Absätze „Die
+Planck-Länge der Frames aus der Zählung (H304)“ (Exponent γ_L^(±1/2); der ältere Exponent −3/2 des Companion stand nie im Preprint, Hinweis in D.1)
+und „Ein Higgs-Bild der Zahl (H301 bis H303)“; 5.5 Absatz „β_sym aus den Messwerten zurückgerechnet (k527, Erkundung)“; 5.10 Absatz „Die Lage als
+Richtung von Linien (H309)“; 5.11 Hinweis auf r86.14 (Stand 30.11.2026, Werte unverändert; festgehalten, nicht registriert: m_H = 124,52 GeV,
+Listentreffer aus H303, Rückwärtslösungen k526/k527, χ² aus H308, Planck-Längen aus H304) und die Absätze „Wie die Zeilen voneinander abhängen
+(k525, k526, H305)“ und „Das Register gegen die heutigen Daten (H306 bis H308; Erkundungen, nicht blind)“; Anhang D.1 Neu (fünf Punkte, H309 Teil b
+und H310 nur dort) und Hinweis zur Berichtigung von γ_L^(−3/2) unter „Zurückgezogen“; Zusammenfassung um einen Satz ergänzt. Neuer Literatureintrag
+`layerr86` (Link auf `main`, vor dem Release pinnen). Build (pdfLaTeX, drei Läufe): 86 Seiten (vorher 83), 0 Overfull, keine undefinierten Verweise.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.

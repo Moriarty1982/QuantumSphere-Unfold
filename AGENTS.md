@@ -12,7 +12,7 @@ v5.7.0 bringt die Runden v4.10.0-r76 bis r81 (r76 Wände/Kopien/Zweigvorzeichen 
 5ffa9429c734993414353fa45847d92496f46d53, Tag v5.7.0. Am selben Tag veröffentlicht und gegenseitig verlinkt: deutscher Preprint 0.6.0 (10.5281/zenodo.24648449),
 „One Object, Three Frames“ 1.3.0 (10.5281/zenodo.24648450) und das eigenständige QAM-Paper 1.0.0 (10.5281/zenodo.24655030, Quelle `paper/qam-standalone/`, Tag qam-paper-v1.0.0)
 (`release/v5.7.0/README.md`). Das Register `register_v5_7_0.json` bleibt so, wie es im Paket veröffentlicht ist (Hash eingefroren); der Paketquellstand steht hier und in der Release-Notiz.
-**In Vorbereitung (30.11.2026, nicht veröffentlicht, keine DOI reserviert):** v5.8.0 mit den Runden v4.10.0-r82 bis r85 (r82 Wand, Sprache ℂ ⊕ ℂ⁷, Lage H281–H295; r83 Achse E/B als Konvention H296/H297; r84 Lage der Generationen H298–H300, Strang angehalten; r85 Vorhersage-Register v5.8.0, alle Zeilen unverändert), zusammen mit Preprint 0.7.0, „One Object, Three Frames“ 1.4.0 und QAM-Paper 1.1.0 (`release/v5.8.0/README.md`). Reservierung nur mit Freigabe des Autors: Companion `new_version_of=24648448`, Preprint 24648449, OOTF 24648450, QAM-Paper 24655030.
+**In Vorbereitung (30.11.2026, nicht veröffentlicht, keine DOI reserviert):** v5.8.0 mit den Runden v4.10.0-r82 bis r86 (r82 Wand, Sprache ℂ ⊕ ℂ⁷, Lage H281–H295; r83 Achse E/B als Konvention H296/H297; r84 Lage der Generationen H298–H300, Strang angehalten; r85 Vorhersage-Register v5.8.0, alle Zeilen unverändert; r86 Higgs-Ablesungen, Abhängigkeitskarte k525–k527, Prüf-Qubit, Drei-Kopf-Maschine H301–H310, Register unverändert), zusammen mit Preprint 0.7.0, „One Object, Three Frames“ 1.4.0 und QAM-Paper 1.1.0 (`release/v5.8.0/README.md`). Reservierung nur mit Freigabe des Autors: Companion `new_version_of=24648448`, Preprint 24648449, OOTF 24648450, QAM-Paper 24655030.
 v5.6.0 bringt die Runden v4.10.0-r69 bis r75 mit dem ersten datierten Vorhersage-Register (r75) (1604/41 Seiten); Paketquellstand
 2635e037ef0e5d377c7bb2ca2ef229ba186f230f, Tag v5.6.0 (legt der Autor an). Am selben Tag veröffentlicht: deutscher Preprint 0.5.0
 (10.5281/zenodo.24632440) und Physik-Artikel „One Object, Three Frames“ 1.2.0 (10.5281/zenodo.24632621; Concept-DOI des Records 10.5281/zenodo.24539643).
@@ -42,8 +42,11 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 `notes/research/v5_0_0_development.md`.
 
 - `sources/research/`: der modulare Kandidat (`v480-companion.tex` mit Teilen unter `parts/`). Die Runden v4.9.0-r01–r86 stehen in
-  `parts/v490-post-release-layers.tex` (so in v4.10.0 veröffentlicht); neue Runden heißen `v4.10.0-rNN` und kommen in eine neue Schichtdatei
-  (z. B. `parts/v4100-post-release-layers.tex`).
+  `parts/v490-post-release-layers.tex` (so in v4.10.0 veröffentlicht); die Runden `v4.10.0-r01` bis `r86` stehen in
+  `parts/v4100-post-release-layers.tex`. **Ab der nächsten Runde nach r86** (Entscheidung des Autors vom 30.11.2026) heißen neue Runden
+  `v5-rNN`, beginnend mit `v5-r01`, und kommen in die neue Schichtdatei `parts/v5-research-layers.tex` (beim ersten Mal anlegen und in
+  `parts/support-route.tex` direkt nach `v4100-post-release-layers` einbinden). Labels `sec:v5-rNN-…`, Ordner `notes/research/v5_rNN_<thema>/`.
+  Die alten Runden behalten ihre Namen (append-only).
 - `notes/research/v4_10_0_rNN/`: Notizen, Skripte und Rundentext je Runde. Vorab-Notizen liegen in
   `notes/research/predictions/`.
 - `analysis/`: Arbeitsstände, u. a. das OP5-Vergleichsmodell unter `analysis/op5-field-slices/`.
@@ -105,7 +108,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   `git merge-base --is-ancestor <zweig> <remote>/main`. Nicht gemergte Zweige bleiben stehen, auch fremde. Den Zweig
   eines ausgecheckten Worktrees nicht löschen; ungetrackte Dateien in Worktrees vor dem Entfernen sichern.
 - **Versionsverwaltung** (Dauerauftrag des Autors vom 15.11.2026):
-  - **Interne Nummern ohne Rückfrage vergeben:** H-, k-, Runden- (v4.10.0-rNN) und CT-Nummern. Vorher gegen das Repo
+  - **Interne Nummern ohne Rückfrage vergeben:** H-, k-, Runden- (v5-rNN; bis r86 v4.10.0-rNN) und CT-Nummern. Vorher gegen das Repo
     prüfen, damit keine Nummer doppelt vergeben wird, und die vergebene Nummer in der Übergabe nennen.
   - **Buchführungs-Commits ohne Rückfrage auf `main` pushen:** `llm/Uebergabe.md` sowie Stand-Zeilen und
     Änderungsnachweise ohne neuen Inhalt.
@@ -128,7 +131,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   Zenodo-Version des Preprints nur mit Freigabe. In der Übergabe vermerken, welcher Artikel auf welchem Stand ist.
 - **Hauptpaper bleibt Quelle** (Dauerauftrag des Autors vom 22.11.2026): Wird in einem Artikel (Physik-Paper, deutscher Preprint)
   ein Nachweis, eine Herleitung oder ein neuer Befund ergänzt, kommt er im selben Arbeitsgang als Runde in den Companion
-  (`sources/research/parts/v4100-post-release-layers.tex`), mit Beweis und Prüfung. Die Artikel verweisen auf diese Runde und geben
+  (ab v5-r01 `sources/research/parts/v5-research-layers.tex`, davor `v4100-post-release-layers.tex`), mit Beweis und Prüfung. Die Artikel verweisen auf diese Runde und geben
   sie verkürzt wieder; der Companion ist die maßgebliche Fassung.
 - **Wiki:** Jede inhaltliche Änderung zieht `wiki/` im selben PR mit. Das Wiki gibt den Inhalt wieder, nicht nur Links.
 - **Keine festen absoluten Pfade** in Skripten. Datenordner als Argument übergeben oder relativ zum Repo auflösen.
@@ -189,8 +192,9 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 - **Zenodo:** Nur `deposition_id` verwenden, nie `new_version_of`; jeder Zenodo-Schritt und jede neue öffentliche Version nur mit
   Freigabe des Autors; nach jedem Upload/Publish die Vorschau prüfen.
 - **Wiki:** Absätze in `wiki/Offene-Probleme.md` sind mehrzeilig; nie „nach der ersten Zeile“ einfügen, sondern nach dem ganzen Absatz.
-- **Ordner für neue Runden:** `notes/research/v4_10_0_rNN/` gehört zur alten v4.9.0-Serie. Neue v4.10.0-Runden bekommen einen eigenen
-  Ordner `notes/research/v4_10_0_rNN_<thema>/`; der Text kommt nach `sources/research/parts/v4100-post-release-layers.tex`.
+- **Ordner für neue Runden:** `notes/research/v4_10_0_rNN/` gehört zur alten v4.9.0-Serie. Die v4.10.0-Runden r01–r86 haben eigene
+  Ordner `notes/research/v4_10_0_rNN_<thema>/` und stehen in `v4100-post-release-layers.tex`. Neue Runden (ab v5-r01, Entscheidung des Autors
+  vom 30.11.2026) bekommen `notes/research/v5_rNN_<thema>/`; der Text kommt nach `sources/research/parts/v5-research-layers.tex`.
 - **Modellwahl:** Offene, schwere Herleitungen und lange Argumentketten mit dem stärksten verfügbaren Modell; klar umrissene Tests,
   Rechnungen und PRs mit einem starken Standardmodell; Routine (Branches, Wiki, Formatierung) mit einem kleineren Modell. Bei einer
   neuen Aufgabe von sich aus ein passendes Modell vorschlagen.

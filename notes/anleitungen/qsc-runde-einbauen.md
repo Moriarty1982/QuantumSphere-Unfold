@@ -3,6 +3,12 @@
 Werkzeugunabhängig. Gilt für das Projekt Quantum Sphaera: lokaler Ordner `Quantum Sphera` des Autors und GitHub-Repo
 `Moriarty1982/QuantumSphere-Unfold`.
 
+> **Neue Zählung ab 30.11.2026 (Entscheidung des Autors):** Die Runde nach v4.10.0-r86 heißt `v5-r01`, die folgenden `v5-r02`, …
+> Sie stehen in `sources/research/parts/v5-research-layers.tex` (beim ersten Mal anlegen und in `parts/support-route.tex` direkt
+> nach `\input`/`\include` von `v4100-post-release-layers` einbinden), Kopf `\section*{v5-rNN Source-Only: …}`, Label `sec:v5-rNN-…`,
+> Theoremlets `v5-rNN.k`, Frames `subsec:v5-rNN-frames`, Ordner `notes/research/v5_rNN_<thema>/` mit `rounds/v5_rNN_round.tex`.
+> Wo unten `v4.10.0-rNN`/`v4100` steht, gilt für neue Runden diese Zählung. Die Runden bis v4.10.0-r86 behalten ihre Namen.
+
 ## Vorher
 1. **Stand lesen, nicht raten.** Lokal `AGENTS.md` (Rundentabelle, aktueller Stand) und `git log --oneline -5` ansehen,
    auf GitHub `git log origin/main`. Die letzte Runde steht am Ende von

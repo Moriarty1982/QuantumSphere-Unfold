@@ -15,7 +15,7 @@ publication each need the author's explicit approval (`AGENTS.md`). The preparat
 
 ## What is new
 
-Research layers v4.10.0-r82 to r85 (in `sources/research/parts/v4100-post-release-layers.tex`):
+Research layers v4.10.0-r82 to r86 (in `sources/research/parts/v4100-post-release-layers.tex`):
 
 - r82 (H281–H295, with addendum r82.16 for H283): reasons sought for the null wall u² = 0 of the rapidity reading (H284–H287: four
   restatements, no reason; balance in the notes); the input ½ as the weight of the spin lift in G = −L(e₈)(½ + J), rapidity exactly ½ ln 3
@@ -28,6 +28,13 @@ Research layers v4.10.0-r82 to r85 (in `sources/research/parts/v4100-post-releas
 - r84 (H298–H300): the position of the generations is not founded (three tests, partly hold); orthonormality numerical; correction of the
   reading of H298 (r84.3); both pictures of the generations one orbit Θ = ψ∘g; strand halted by the author.
 - r85: dated register of the model state and its predictions for v5.8.0 (Stand 30 November 2026), successor of r80 with r81.8.
+- r86 (added on 30 November 2026 at the author's request, "pack das mit rein"): tests and explorations after r85 —
+  H301–H303 (Higgs vacuum as a read-out of a fundamental field, refuted as a source of the numbers; the m_H = √γ_L·m_Z hit has no reason in
+  the stock; the Hopf gap as a rotation in the depth, partly holds), the dependency map of the register rows k525 and its differentiable
+  network k526, β_sym solved back from the measurements k527 (exploration, no readjustment), H304 (the counting gives the exponent ½ for the
+  frame Planck length, not 3/2), H305 (geometry of the map, Teichmüller test refuted), H306–H308 (hypothesis against measurement with a
+  check qubit, χ² read-out, whole register in χ²; explorations), H309–H310 (rotating three-head machine on the spinor band); r86.14 addendum
+  to the register of v5.8.0.
 
 ## Predictions of this version (summary of r85)
 

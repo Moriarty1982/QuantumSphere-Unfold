@@ -8,7 +8,8 @@ Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“
 Grundlage: Companion v5.8.0 (in Vorbereitung, Version-DOI noch nicht reserviert; Vorgänger v5.7.0, 10.5281/zenodo.24648448) mit den
 Runden v4.10.0-r82 (H281–H295, Nachtrag r82.16 = H283; `sec:v4100-r82-wall-language-position`), r83 (H296, H297;
 `sec:v4100-r83-axis-electric-magnetic`), r84 (H298–H300; `sec:v4100-r84-position-orbit`) und r85 (datiertes Register v5.8.0, Stand
-30.11.2026; `sec:v4100-r85-register`; Notizen `notes/research/v4_10_0_r85_vorhersage_register_v5_8_0/`). Zusammen vorgesehen:
+30.11.2026; `sec:v4100-r85-register`; Notizen `notes/research/v4_10_0_r85_vorhersage_register_v5_8_0/`) sowie, auf Wunsch des Autors
+vom 30.11.2026 in v5.8.0 aufgenommen, r86 (H301–H310, Erkundungen k525–k527, Nachtrag r86.14 zum Register; `sec:v4100-r86-higgs-map-qubit`). Zusammen vorgesehen:
 deutscher Preprint 0.7.0 (Vorgänger 0.6.0, 10.5281/zenodo.24648449) und QAM-Paper 1.1.0 (Vorgänger 1.0.0, 10.5281/zenodo.24655030);
 beide DOIs noch nicht reserviert, im Artikel „to be reserved“.
 
@@ -43,6 +44,26 @@ beide DOIs noch nicht reserviert, im Artikel „to be reserved“.
 | `release/papers/physics-standalone.json` | 1.4.0: `pdf_name`, `source_archive`, `payload_dir` `release/physics-standalone-v1.4.0`, `tag` `physics-paper-v1.4.0`, `metadata` neue Datei, `new_version_of` 24648450; `deposition_id`, `version_doi`, `release_date` leer |
 | `release/zenodo/metadata_physics_standalone_1_4_0.json` | neu: erster Absatz wie 1.3.0, „New in 1.4.0“ (1)–(4), „Scope“; `isNewVersionOf` 24648450, `isVersionOf` 24539643, `isSupplementTo`/`references` Companion v5.8.0 (Platzhalter), `references` v5.7.0 (24648448), Concept-DOI, Preprint 0.7.0 (Platzhalter), QAM-Paper 1.1.0 (Platzhalter) und 1.0.0 (24655030); „Version DOI: to be reserved“; `publication_date` 2026-11-30 vorläufig |
 
+### Stand r86 (30.11.2026, Nachtrag)
+
+Grundlage: Runde v4.10.0-r86 mit fester Nummerierung r86.1 H301, r86.2 H302, r86.3 H303, r86.4 k525, r86.5 k526, r86.6 k527, r86.7 H304,
+r86.8 H305, r86.9–r86.11 H306–H308, r86.12 H309, r86.13 H310, r86.14 Nachtrag zum Register v5.8.0 (keine Zeile geändert). Zahlen aus den
+Ergebnis-Notizen (Ordner unter `notes/research/hilbert_shift_felder_2026_11_24/`, `abhaengigkeiten_modellgroessen_k525/`,
+`abhaengigkeitsnetz_k526/` mit Nachtrag k527, `planck_laenge_zaehlung_h304/`, `abhaengigkeitsgeometrie_h305/`, `swap_test_h306/`,
+`drei_kopf_maschine_h309/`); keine neue Zahl. Die Runde r86 wird parallel geschrieben; die Verweise r86.N folgen der vorgegebenen Nummerierung
+und sind gegen die fertige Runde abzugleichen.
+
+| Datei | Änderung |
+|---|---|
+| `sections/06-beta` | Absatz „A Planck length per frame (H304, r86.7)“ am Ende von `sec:beta-counting`: Exponent ±½ aus der Zählung (0,50009; 0,474 ab A/4ℓ_P² = 50), Vorzeichen eine Lesart (ℓ_T = 1,18·10⁻³⁵ m als Flächenlücke), R und P ohne Wert, −3/2 von `thm:planck-photon` nicht gestützt. Neuer Unterabschnitt „The offset asked of the data, and the Higgs sector“ (`sec:beta-data-higgs`): k527 (r86.6, Erkundung; β aus m_W 0,549429 ± 0,000182, aus m_τ/H102 0,549257 ± 0,000065, gemeinsam ohne Planck 0,549276 ± 0,000062, χ² 1,6/4; Zug zu ½ ln 3 nur über H102), H301 (r86.1, widerlegt als Quelle der Zahlen; Modell K, 2 − γ_L = 0,1353, Treffer 124,52 GeV auf Zufallsniveau 18 %), H302 (r86.2, widerlegt; 158,9 GeV, M_h(M_Z) = 119,58 GeV, Lauf 10,8 GeV, 13 %), H303 (r86.3, trägt teilweise; κ² = m_h² − (2q)², 0,4849 gegen 0,5412). Einleitung und Status des Abschnitts ergänzt |
+| `sections/09-open` | OP1 um H301–H303 und k527; neuer Unterabschnitt „What the predictions depend on“ (`sec:open-map`) mit k525 (r86.4), k526 (r86.5), H305 (r86.8, widerlegt), H306–H308 (r86.9–.11; χ² = 9,14 bei 8 Größen, p = 0,33); Register-Text: Nachtrag r86.14 ändert keine Zeile, Stand bleibt 30.11.2026; „Recorded, not registered“ um m_H-Treffer 124,52 GeV, β aus k527, χ² aus H308; Tabellenunterschrift „r85 mit Nachtrag r86.14“; Guards und Tests „bis r86“ |
+| `sections/04-particles` | ein Satz zu H309 (r86.12, Erkundung): SÂ wandert in die Richtung der Linien, unbegründet |
+| `sections/C-changes` | `sec:changes-140`: Runden r82–r86 (H281–H310, k525–k527); (a) sieben Punkte zu r86; (b)(vi) neu „Corrected in the Companion, error“ (H304: −3/2 → ±½, Grund: doppelte Nutzung des Zählverhältnisses, r64; im Artikel nie gedruckt); bisher (vi) „Not changed“ jetzt (vii), ergänzt um r86.14 |
+| `sections/A-ledger` | Tabelle `tab:ledger` in zwei Tabellen geteilt (`tab:ledger`, `tab:ledger-beta`; behebt „Float too large … 84.9pt“, schon im Stand vor r86); neue Tabelle `tab:ledger-r86` mit sieben Zeilen |
+| `sections/B-reproduction` | Runden bis r86, H213–H303 (k426–k520) im Ordner `hilbert_shift_felder_2026_11_24/`, Themenordner von k525–k534 genannt |
+| `sections/01-introduction`, `10-conclusion` | „bis r86“; ein Satz zu r86; Register „r85 mit Nachtrag r86.14“ |
+| `release/zenodo/metadata_physics_standalone_1_4_0.json` | Beschreibung: „rounds r82 to r86, tests H281–H310 and explorations k525–k527“, neuer Punkt (5) zu r86, Register mit Nachtrag r86.14, Companion „up to r86“ |
+
 Zahlen aus der Companion-Runde r84 (Theoremlets r84.1–r84.8) und r85 (r85.2–r85.4) übernommen; keine neue Zahl. Kein offenes Problem
 ist geschlossen, kein Guard verbraucht.
 
@@ -57,6 +78,11 @@ ist geschlossen, kein Guard verbraucht.
 
 ## Geprüft (30.11.2026, Cloud-Container, tatsächliche Ausgaben)
 
+- **Stand r86 (Build im Container mit pdflatex):** drei Läufe `pdflatex -interaction=nonstopmode -halt-on-error` → **64 Seiten** (vorher 59),
+  0 Overfull-Boxen, keine undefinierten Verweise, keine LaTeX-Warnung (die vorher vorhandene „Float too large for page by 84.9pt“ von
+  `tab:ledger` ist durch die Teilung behoben). Guard-Linter auf allen Abschnitten je „0 Kandidat(en)“. `paper_release.py check`: „Result: ok“.
+- Die folgenden Punkte sind der Stand vor r86:
+
 - Kein `pdflatex` im Container: **kein Build, keine Seitenzahl gemessen.** Quelländerung unter `sections/` +13,9 kB gegenüber dem Stand
   r82/r83 (55 Seiten), davon etwa 3 kB die wiedergegebene Tabelle von 1.3.0; Schätzung etwa 58 Seiten.
 - Skriptprüfung der LaTeX-Quellen: Klammern und Umgebungen paarig, keine doppelten Labels, alle `\ref`/`\eqref` mit Label, alle `\cite` mit
@@ -66,7 +92,7 @@ ist geschlossen, kein Guard verbraucht.
 
 ## Nächste Schritte (jeder Zenodo-Schritt nur mit ausdrücklicher Freigabe des Autors)
 
-1. Probe-Build in der CI (Seitenzahl, Overfull/Float-Warnungen, besonders `tab:open-predictions`, `tab:changes-pred130`, `tab:ledger-new`).
+1. Probe-Build in der CI (lokal: 64 Seiten, 0 Overfull); Verweise r86.N gegen die fertige Companion-Runde r86 abgleichen.
 2. Platzhalter ersetzen oder entfernen; **Reservieren** (`stage=reserve`, `execute=true`, neue Version von 24648450), dann
    `stamp --deposition-id <id>`; DOIs von Companion v5.8.0, Preprint 0.7.0 und QAM-Paper 1.1.0 in `refs/references.tex`, `B-reproduction`,
    `C-changes` und Metadaten eintragen.
