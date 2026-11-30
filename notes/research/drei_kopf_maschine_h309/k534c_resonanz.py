@@ -7,14 +7,14 @@ import math
 import numpy as np
 
 PHI = [0.0, 2 * math.pi / 3, 4 * math.pi / 3]
-SPT, TURNS = 48, 140
-FLIPS = [0, 6, 12, 18, 24, 30, 36, 42]
+TURNS = 140
 RL = np.arange(256)
-print("k534c: Abtastung Umkreis x Vorschub; 256 Regeln, 1 Start (leeres Band), 140 Umlaeufe; Bit-Umdrehung in Umlauf 20 an 8 Schritten")
+print("k534c: Abtastung Umkreis x Vorschub; 256 Regeln, 1 Start (leeres Band), 140 Umlaeufe; Zeitschritt 48, 96, 192 Schritte je Umlauf (Kontrolle); Bit-Umdrehung in Umlauf 20 an 8 Schritten")
 print("Spalten: R/l | Regeln mit Periode > 1 (groesste Periode) | Regeln mit Nachwirkung bis zum Ende (mind. eine der 8 Umdrehungen) | laengste endliche Nachwirkung in Umlaeufen")
 gesamt = {}
-for ADV in (3, 6, 12):
-    print(f"\nVorschub {ADV} Zellen je Umlauf")
+for ADV, SPT in ((3, 48), (6, 48), (12, 48), (6, 96), (6, 192)):
+    FLIPS = [k * SPT // 8 for k in range(8)]
+    print(f"\nVorschub {ADV} Zellen je Umlauf, {SPT} Schritte je Umlauf")
     treffer = []
     for RR in np.arange(1.0, 16.01, 0.25):
         rows = int(2 * RR) + 6
@@ -54,6 +54,6 @@ for ADV in (3, 6, 12):
         if dauer or nper:
             treffer.append(float(RR))
         print(f"  {RR:5.2f} | {nper} ({int(period.max())}) | {dauer} | {endl}")
-    gesamt[ADV] = treffer
+    gesamt[(ADV, SPT)] = treffer
     print(f"  Umkreise mit Speicher (Nachwirkung bis zum Ende oder Periode > 1): {treffer}")
 print("\nZusammenfassung:", gesamt)
