@@ -1,0 +1,76 @@
+k518 / H301: Higgs-Vakuum als Ablesung eines Fundamentalfelds
+==============================================================================
+Konstanten (Zaehlgleichung): gamma_L = 1.86469976461, beta_sym = 0.549405640975
+  eta = 0.6175295849, gamma = cosh eta = 1.196808206, cosh 2 eta - gamma_L = 1.14e-31
+Messwerte: m_Z 91.188, m_W 80.3692 +- 0.0133, m_H 125.2 +- 0.11, v 246.2196 (GeV)
+  m_H/m_Z = 1.37299, m_H/m_W = 1.55781, m_H/v = 0.508489, lambda = m_H^2/(2 v^2) = 0.129281
+
+Teil A: Was ein Boost an einem Vakuum aendert (exakt, sympy)
+  A1  w = -1: rho' - rho = 0, Impulsdichte = 0  (Reste exakt 0: True)
+  A2  w = +1: rho'/rho - cosh 2eta = 0, Stroemungsanteil - tanh 2eta = 0
+      allgemein: rho'/rho = gamma^2 (1 + w beta^2), Stroemungsanteil = beta (1 + w)/(1 + w beta^2)
+      bei beta_sym, w = +1: rho'/rho = 1.864699765 (= gamma_L), Stroemungsanteil = 0.8440405476
+      Stroemungsanteil = 0 genau fuer w = -1 (Zaehler beta (1 + w)).
+
+Teil B1: Modell K, rotierendes Kondensat (exakt, sympy)
+  Hintergrundgleichung: v^2 = [0, (-m0**2 + omega**2)/lambda_0]  also lambda_0 v^2 = omega^2 - m0^2;  effektiv -mu^2 = m0^2 - omega^2
+  Fluktuationsmatrix (a, b): [[E**2 - k**2 + 2*m0**2 - 2*omega**2, 2*I*E*omega], [-2*I*E*omega, E**2 - k**2]]
+  Dispersion E^2 = k^2 + (3w^2 - m0^2) +- sqrt((3w^2 - m0^2)^2 + 4 w^2 k^2): Reste [0, 0]
+  Luecke m_gap^2 = -m0**2 + 3*omega**2 + Abs(m0**2 - 3*omega**2) ; c_s^2 = nan
+  mit m0^2/w^2 = 2 - cosh 2eta: c_s^2 - tanh^2 = nan; m_gap^2 - (2w cosh eta)^2 = 2*omega**2*(t**2 + Abs(t**2 - 1) - 1)/((t**2 - 1)*Abs(t**2 - 1)); 2 lambda_0 v^2 - (2w sinh eta)^2 = 0
+  => (m_gap, sqrt(2 lambda_0) v) = 2 omega (cosh eta, sinh eta);  m_gap^2 - 2 lambda_0 v^2 = 4 omega^2 (fuer jedes eta)
+  skalenfrei m0 = 0: c_s^2 = nan (Hopf-Wert 1/sqrt3), cosh 2eta = 2
+     mit cot theta_W = cosh 2eta = 2 waere m_W = 81.56103 GeV (gemessen 80.3692): skalenfrei scheidet aus (z = 89.61)
+  Identifikation c_s = beta_sym (gesetzt): m0^2/omega^2 = 2 - gamma_L = 0.1353002354
+     omega = m_gap/(2 cosh eta): mit m_gap = m_H waere omega = 52.3058 GeV, m0 = 19.2397 GeV
+     sqrt(2 lambda_0) v = m_H beta = 68.7856 GeV, also lambda_0 = 0.0390229 (Standardmodell-Lesart: 0.129281)
+
+Teil B2 (blind): Landau-Geschwindigkeit, Ablesung aus M, Liste N
+  (i) omega_-(k)/k bei beta_sym: k->0: 0.5494056417, Minimum auf dem Raster: 0.5494056417 (bei k = 0.0001), k = 1000: 0.9990009323
+      Reihe omega_-/k = sqrt(2)*sqrt((-t**2 - sqrt(t**4 - 2*t**2 + 1) + 1)/((t**2 - 1)*sqrt(t**4 - 2*t**2 + 1)))*(k**2*(-t**4 - t**2*sqrt(t**4 - 2*t**2 + 1) + t**2*(t**4 - 2*t**2 + 1) + 2*t**2 + sqrt(t**4 - 2*t**2 + 1) - 1)/4 + t**2 + sqrt(t**4 - 2*t**2 + 1) - 1)/(k*(t**2 + sqrt(t**4 - 2*t**2 + 1) - 1))  (k^2-Koeffizient positiv fuer 0 < t < 1)
+      => Landau-Geschwindigkeit v_L = c_s. Ein Beobachter mit beta_sym = c_s sitzt genau an der Schwelle.
+  (ii) schwere Mode fuer den Beobachter mit beta_sym: E'_min = 2.58760871495 omega bei k = 0.92461549 omega; m_gap = 2.3936164123 omega
+       V9 = E'_min/m_gap = 1.08104569373
+       V9 fuer t = 0.2, 0.35, beta_sym, 0.7: ['1.010099969', '1.031560095', '1.081045694', '1.136703687']
+       identisch mit einer Form der Liste: keine
+  (iii) Liste N (c_s = tanh eta = beta; exakte Form, Wert bei beta_sym, identische Formen)
+    A1 Kinetik/rho                               = (t - 1)*(t + 1)/(3*t**2 - 2) = 0.6378974420 
+    A2 Massenterm/rho                            = (3*t**2 - 1)/(3*t**2 - 2)    = 0.08630767406 
+    A3 Quartik/rho                               = -t**2/(3*t**2 - 2)           = 0.2757948840 
+    A4 p/rho                                     = -t**2/(3*t**2 - 2)           = 0.2757948840 
+    A6 Stroemungsanteil in M                     = -2*t/(t**2 - 2)              = 0.6470624238 
+    A7 (rho-3p)/rho                              = 2*(3*t**2 - 1)/(3*t**2 - 2)  = 0.1726153481 
+    A8 p/(rho+p)                                 = -t**2/(2*(t - 1)*(t + 1))    = 0.2161749412 
+    A9 (w^2-m0^2)/w^2                            = -2*t**2/((t - 1)*(t + 1))    = 0.8646997646 
+    A10 m0^2/w^2                                 = (3*t**2 - 1)/((t - 1)*(t + 1)) = 0.1353002354 
+    A11 2 lambda_0 v^2/m_gap^2 [nicht blind]     = t**2                         = 0.3018465583 == beta^2
+    V1 m_gap/omega                               = 2*sqrt(-1/(t**2 - 1))        = 2.393616412    (2*gamma)
+    V2 m_gap/sqrt(w^2-m0^2)                      = sqrt(2)/t                    = 2.574079072    (sqrt2*1/beta)
+    V3 m_gap/(sqrt(2 lambda_0) v) [nicht blind]  = 1/t                          = 1.820148767  == 1/beta
+    V4 omega/sqrt(w^2-m0^2)                      = sqrt(2)/(2*t*sqrt(1/(1 - t**2))) = 1.075393308  
+    V5 rho'/rho in M                             = (t**2 - 2)/(3*t**2 - 2)      = 1.551589768  
+    V6 n'/n                                      = 1/(sqrt(1 - t)*sqrt(t + 1))  = 1.196808206  == gamma
+    V7 (rho+p)/(rho-p)                           = (t - 1)*(t + 1)/(2*t**2 - 1) = 1.761648538  
+    V8 rho/p                                     = -(3*t**2 - 2)/t**2           = 3.625883068  
+    V10 d omega_+^2/dk^2 (k=0) [nicht blind]     = 2 - t**2                     = 1.698153442  
+    V11 w^2/(w^2-m0^2)                           = -(t - 1)*(t + 1)/(2*t**2)    = 1.156470767  
+    V9 E'_min/m_gap (numerisch)                  = 1.081045694   
+  H301b: Anteile == beta^2 (ausser A11): keine;  Verhaeltnisse == gamma_L: keine
+  H301b erfuellt (Form): False
+
+Teil B3 (nicht blind, Folgerungen des Spielzeugmodells)
+  kubischer Term des Potentials: lambda_0 v h^3; Standardmodell bei gleichem m_H, v: (m_H^2/2v) h^3
+  kappa_lambda (naiv, statisch) = 2 lambda_0 v^2/m_gap^2 = beta^2 = 0.30184656
+  schwere Mode: omega_+^2 = m_gap^2 + (2 - beta^2) k^2 + ...; Koeffizient 1.6981534 statt 1 (Lorentz-Verletzung der Ordnung 1)
+  Beispiel k = 1000 GeV (m_gap = m_H): E = 1054.866 GeV gegen sqrt(k^2 + m_H^2) = 1007.807 GeV (Unterschied 47.059 GeV)
+
+H301a: Zaehlung der Eingaben und Ausgaben (Rang der Jacobi-Matrix)
+  Modell K, dimensionslos: (m0^2/w^2, lambda_0) -> (c_s^2, m_gap^2/v^2): Rang 2 ; det = -4/((x - 3)*(x - 1))
+     c_s = beta legt m0^2/w^2 fest; m_gap/v = sqrt(2 lambda_0)/beta haengt weiter an lambda_0.
+  Mechanismus G: (lambda, g, g') -> (m_H/m_Z, m_W/m_Z): Rang 2 ; m_H/m_Z haengt an lambda, das sonst nirgends vorkommt.
+  H301a erfuellt: False (kein Mechanismus legt ein Higgs-Verhaeltnis ohne Urrelation fest)
+Traceback (most recent call last):
+  File "/home/user/QuantumSphere-Unfold/notes/research/hilbert_shift_felder_2026_11_24/higgs_ablesung_h301/k518_test_h301.py", line 254, in <module>
+    pr("\nTeil C/D: zwoelf Vorhersagen fuer m_H (Fenster +-1,0 % um %s GeV: [%s; %s])" % (mH, mp.nstr(mH * mp.mpf("0.99"), 6), mp.nstr(mH * mp.mpf("1.01"), 6)))
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: not enough arguments for format string

@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Das Higgs-Vakuum als Ablesung eines Fundamentalfelds aus M (30.11.2026, Test H301/k518)
+**Widerlegt als Quelle der Zahlen** (Vorab bcc2d8e mit Bilanz; teilweise nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Idee des Autors, das gemessene Higgs-Feld könnte die Ablesung eines anders aussehenden Fundamentalfelds aus unserer Perspektive sein; β_sym wäre dann unser Bewegungszustand gegen dieses Feld.
+- **Ein Vakuum hat kein Ruhesystem.** Für ein Medium mit p = wρ liest ein Beobachter mit Geschwindigkeit β die Dichte γ²(1 + wβ²)ρ und den strömenden Anteil β(1 + w)/(1 + wβ²). Bei w = −1 (konstanter Erwartungswert) ändert ein Boost nichts. γ_L = ρ′/ρ verlangt w = +1 (das Feld aus H296).
+- **Modell K, rotierendes Kondensat** (ein komplexes Feld mit positiver Masse m₀, Zustand ∝ e^(−iωt)): Das negative Massenquadrat ist eine Ablesung der Bewegung, −μ² = m₀² − ω². Mit der Schallgeschwindigkeit c_s = tanh η gilt exakt m_gap = 2ω cosh η, √(2λ₀)v = 2ω sinh η, m₀²/ω² = 2 − cosh 2η. Skalenfrei (m₀ = 0) folgt c_s = 1/√3, der Hopf-Wert. Die Landau-Geschwindigkeit ist c_s (blind).
+- **Keine Zahl.** c_s = β_sym tauscht β_sym gegen m₀²/ω² = 2 − γ_L = 0,1353; λ₀ bleibt frei. In der Liste der nativen Größen ist kein Anteil identisch β² und kein Verhältnis identisch γ_L (blind); die von M gelesene Dichte ist das 1,55-fache. In K gilt 0 ≤ w ≤ ⅓, also ist K nicht der Zustand aus H296.
+- **Higgs-Masse.** Zwölf Vorhersagen aus drei Mechanismen und vier gesetzten Urrelationen: ein Treffer, √γ_L · m_Z = 124,52 GeV (−0,54 %), mit der Gewichts-Abbildung aus H82 und der neuen Setzung m_H⁰ = m_Z. Er war nicht blind und liegt auf Zufallsniveau (18 % der zufälligen β′ haben einen Treffer).
+- **Nicht in der Raumzeit.** Als Feld in der Raumzeit gäbe Modell K eine impulsabhängige rekonstruierte Higgs-Masse (144,6 GeV bei 100 GeV Impuls, 335,8 GeV bei 1 TeV); das ist ausgeschlossen. Das Bild hätte nur in einer inneren Richtung Platz.
+- **Stand:** Register beim Zählpostulat, OP1 offen. Die Wahl ist gewandert (β_sym ↦ m₀²/ω², dazu λ₀), nicht kleiner geworden. Empfehlung an den Autor: Strang anhalten; als offene Frage bleibt, ob die Lücke zum Hopf-Wert als Massenterm lesbar ist. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_ablesung_h301/Ergebnis_H301_Higgs_Ablesung.md)
+
 ### Companion-Runde v4.10.0-r85 (30.11.2026): Register v5.8.0, Version v5.8.0 in Vorbereitung
 Runde r85 ist das datierte Vorhersage-Register der nächsten Version v5.8.0 (Stand 30.11.2026), Nachfolger von r80 mit Nachtrag r81.8. Keine Rechnung.
 - **Alle Vorhersagezeilen von v5.7.0 bleiben unverändert** (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).
