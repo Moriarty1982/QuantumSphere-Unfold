@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Läuft es beim HC nur in eine Richtung, und läuft es über den Lichtanteil? (30.11.2026, Test H312/k536)
+**Widerlegt** (Vorab 18f1b63; Algebra nicht blind, Muster mit drei und vier Wänden und alle Zahlen blind; Python mit Qiskit-Kontrolle und Wolfram stimmen überein). Frage und Kandidat des Autors.
+- Im Bestand läuft der Übergang über den HC in beide Richtungen. Die Runde aus k395 (Drehung, HC als Messung, Austausch) ist kohärent eine reine Verdrehung, Hinweg und Rückweg gleich stark. In Gewichten ist Rückweg zu Hinweg gleich (1 − b)/(1 + b), also das Portgewicht x: ⅓ an den Fixpunkten der Schleifen, 0,3018 = β_sym² für M. Einseitig ist nur der Netto-Strom; ihn schließt der Austausch.
+- Kandidat des Autors: Der Erzeuger läuft über den Lichtanteil, dort wo s = 0 ist. Als Bild stimmt das exakt: Die beiden Einbahn-Richtungen n₊ und n₋ sind die zwei Nullfelder, die längs der HC-Achse gegeneinander laufen. R ist die stehende Welle, P die reine laufende, M hat eine Gegenwelle mit der Amplitude (1 − β)/(1 + β) = 0,2908.
+- Blind: Einseitig ⇒ s = 0 gilt in allen 14 Wandmustern mit äußerer Spiegelwand. Die Umkehrung gilt nur bei zwei Wänden. Ab drei Wänden gibt es Null-Elemente mit Hin- und Rückanteil, und auch für sie ist das Verhältnis gleich der Tiefe (1 + s·u exakt). Die Lesart ½ ln 3 braucht also s = 0, nicht die Einseitigkeit. Die Fassung des Autors ist die genauere; sie ist zugleich die alte Setzung u² = 0 und kein Grund.
+- Schwacher, wiederholter HC: Hinweg und Rückweg bleiben gleich stark. Eine Null entsteht nur am eingestellten Punkt κ = 4ω, längs i + j statt längs n₊, und die Ablesung ist dort ωs/(1 + ωs) = 0,3546 statt s. Der einzige einseitige Kanal (Sprung n₊) hat ein exponentielles Gesetz, keine lineare Ablesung.
+- Stand der Setzungen für ½ ln 3: „s = 0 an der Wand zu M“ (Formulierung „einseitig“ aus H311 zurückgenommen) und „die Wand zu M trägt den Kopienwechsel“ (H288). Empfehlung: Strang anhalten.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md)
+
 ### OP1: Warum braucht die Lesart ½ ln 3 den Null-Fluss, und kommt die Zwei in K = 2 vom HC? (30.11.2026, Test H311/k535)
 **Trägt teilweise** (Vorab 7c7c6ee; Algebra und Formel der Runde nicht blind, Schleifen des Bestands blind; Python mit Qiskit-Kontrolle und Wolfram stimmen überein). Anlass: zwei Fragen des Autors.
 - OP1 selbst (Grund für das Zählpostulat) braucht u² = 0 nicht. Nur die Alternativlesart β = ½ ln 3 braucht es, für den einen Schritt „Verhältnis = Tiefe“. Die fünf bisherigen Namen kennzeichnen alle dieselbe Klasse (nilpotent); innerhalb der Wandalgebra kann es keinen Grund geben.

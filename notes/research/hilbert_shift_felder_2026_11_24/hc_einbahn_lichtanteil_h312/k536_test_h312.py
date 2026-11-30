@@ -111,7 +111,8 @@ for nm, fwd, AB in (("1/t", lambda t: 1 / t, (-B_, -A_)), ("-1/t", lambda t: -1 
     t0 = 0.7; h = 1e-6
     tdot = A_ + B_ * t0 * t0
     tau0 = fwd(t0); taudot = (fwd(t0 + h * tdot) - fwd(t0 - h * tdot)) / (2 * h)
-    print(f"     t -> {nm:5s}: Rest der Regel an einer Stichprobe {abs(taudot - (AB[0] + AB[1] * tau0 * tau0)):.1e};  invariant bis auf den Massstab nur fuer (B/A)^2 = 1")
+    bed = "aendert nur das Vorzeichen der Tiefe, keine Bedingung" if nm == "-t" else "invariant bis auf den Massstab nur fuer (B/A)^2 = 1"
+    print(f"     t -> {nm:5s}: Rest der Regel an einer Stichprobe {abs(taudot - (AB[0] + AB[1] * tau0 * tau0)):.1e};  {bed}")
 print("     Die Dehnung t -> lam t gibt (A, B) -> (lam A, B/lam): B/A -> B/(lam^2 A); invariant bis auf den Massstab nur fuer AB = 0")
 
 print("  B3 alle Muster mit 2 bis 4 Waenden und aeusserer Spiegelwand: Eigenzerlegung von ad_e = L_e - R_e")
