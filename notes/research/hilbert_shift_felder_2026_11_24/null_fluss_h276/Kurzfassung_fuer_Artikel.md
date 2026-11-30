@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H315 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -221,6 +221,17 @@ between two nearby numbers (H314).
 Kein eigener Satz für die Artikel. Vermerk: Der Zahlentreffer aus H314 ist ein Zufallstreffer (Quote 9 %; ein Prozent Änderung der
 Fläche verschiebt die Gegenwelle um das Mehrfache, den Katalogwert kaum) und wird nicht geführt (H315).
 
+## Ergänzung H316 (30.11.2026, widerlegt)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Die Nähe von Zählpostulat und ½ ln 3 folgt nicht aus der Form der Zählregel: Ändert man das Gewicht je Spin oder den
+Spin-Inhalt und rechnet beide Seiten neu, so liegen sie um 0,3 bis 1,0 auseinander; sie treffen sich nur beim gesetzten Gewicht 2 mit
+allen Spins (H316).
+
+**English:** The closeness of the counting postulate and ½ ln 3 does not follow from the form of the counting rule: if the weight per
+spin or the spin content is changed and both sides are recomputed, they differ by 0.3 to 1.0; they meet only at the set weight 2 with
+all spins (H316).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -262,6 +273,8 @@ Fläche verschiebt die Gegenwelle um das Mehrfache, den Katalogwert kaum) und wi
   (1/γ_L − ½)(p₁ − ½) auf 0,94 %, keine Gleichheit; gesetzt Wandformel, Familie a_k(λ) und Katalog. Zählpostulat bleibt Postulat.
 - H315: hergeleitet, dass der Katalogwert die Gegenwelle nur am Casimir-Punkt trifft (Steigungsverhältnis −0,007, Zufallsquote 9,3 %);
   der Treffer aus H314 entfällt.
+- H316: hergeleitet D(g) quer durch null bei g₀ = 2,000194 (Steigung −0,514), |D| 0,3 bis 1,0 bei anderem Gewicht oder Spin-Inhalt,
+  Zufallsquote 6,8 % für geschlossene Zahlen; gesetzt die Verallgemeinerung der Zählregel. Die Nähe (H271) bleibt nachträglich.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -278,4 +291,5 @@ Fläche verschiebt die Gegenwelle um das Mehrfache, den Katalogwert kaum) und wi
   `../hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md`,
   `../rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md`,
   `../zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md`,
-  `../katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md`.
+  `../katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md`,
+  `../naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md`.

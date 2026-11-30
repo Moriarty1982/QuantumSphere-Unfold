@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Hat die Nähe von Zählpostulat und ½ ln 3 einen Grund? (30.11.2026, Test H316/k540)
+**Widerlegt** (Vorab e93d2c3; Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H314, nach dem Treffer (H315).
+- Das Zählpostulat (0,549406) und die Wand-Lesart ½ ln 3 (0,549306) liegen 0,0001 auseinander (H271, nachträglich). Geprüft wurde, ob die Nähe bleibt, wenn man die gesetzten Eingaben der Zählregel ändert und beide Seiten neu rechnet.
+- Gewicht je Spin 3/2, 3, 4 statt 2: Abstand +0,330, −0,369, −0,589. Nur halbzahlige Spins, nur ganzzahlige Spins, ohne Spin ½: −0,301, −0,978, −0,396. An keinem der sechs Punkten bleibt die Nähe.
+- Die beiden Seiten laufen gegenläufig und schneiden sich bei g₀ = 2,000194 (Steigung −0,514). Innerhalb der halben Fensterbreite liegen sie nur für g zwischen 1,99951 und 2,00088.
+- Zufallsquote: Eine einfache geschlossene Zahl im Abstand 0,0001 findet sich bei 6,8 % beliebiger Ziele zwischen 0,5 und 0,6.
+- Die Nähe folgt nicht aus der Form der Zählregel; sie besteht nur beim gesetzten Gewicht 2 mit allen Spins. Ein Grund, der gerade diese Eingaben auszeichnet, ist damit nicht ausgeschlossen, aber im Bestand nicht vorhanden.
+- Die Notiz schreibt die Bilanz H311 bis H316 fort (Empfehlung: Strang anhalten). Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
+
 ### OP1: Hat der Zahlentreffer aus H314 Gewicht? (30.11.2026, Test H315/k539)
 **Widerlegt** (Vorab 67229a8; erstes Kriterium im Ausgang nicht blind, Zahlen und Zufallsquote blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H314.
 - Geprüft wurde, ob c = (1/γ_L − ½)·(p₁ − ½) die Gegenwelle r des Zählpostulats in der Umgebung der Casimir-Fläche begleitet, auf drei Wegen (Abzug λ, gerade Verbindung ν, Abschneiden nach Spins K).
