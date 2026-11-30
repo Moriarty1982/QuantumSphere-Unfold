@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 und H312 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H313 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -195,6 +195,17 @@ return to forward as the port weight x), and only the net current, closed by the
 two null fields running against each other along the HC axis, but from three walls on there are null elements with both parts, so the
 reading ½ ln 3 needs only s = 0 at the wall and not one-wayness; a reason for s = 0 is still missing (H312).
 
+## Ergänzung H313 (30.11.2026, widerlegt)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Setzt man den Rückweg, den der HC des Bestands in einer Runde hat (Rückweg zu Hinweg wie x), als Rückweg der Wand zu M ein,
+so ergeben sich Zahlen zwischen 0,52 und 0,58 und keine im Fenster der W-Masse; die Daten erlauben einen Rückweg von höchstens 0,9 %,
+die Runde hat 30 % (H313).
+
+**English:** If the return that the HC of the existing framework has in one round (return to forward as x) is used as the return of the
+wall to M, the resulting numbers lie between 0.52 and 0.58 and none falls into the W-mass window; the data allow a return of at most
+0.9 %, the round has 30 % (H313).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -230,6 +241,8 @@ reading ½ ln 3 needs only s = 0 at the wall and not one-wayness; a reason for s
 - H312: hergeleitet einseitig ⇒ s = 0 (14 Muster), ab drei Wänden nicht umgekehrt; 1 + s u für jedes Null-Element; HC des Bestands läuft in
   beide Richtungen (Rückweg : Hinweg = x); schwacher HC gibt die Null nur am eingestellten Punkt und nicht längs n₊. Gesetzt bleibt s = 0
   an der Wand zu M (Formulierung „einseitig“ zurückgenommen).
+- H313: hergeleitet die Zahlen 0,52 bis 0,58 für Rückweg ±x, ±√x (keine im Fenster) und B/A = −x als Rand „Fluss endet bei T“;
+  gesetzt und nicht tragend: Rückweg der Runde = Rückweg der Wand.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -243,4 +256,5 @@ reading ½ ln 3 needs only s = 0 at the wall and not one-wayness; a reason for s
   `../eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md`,
   `../frames_e_b_h296/Ergebnis_H296_Frames_E_B.md`,
   `../hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md`,
-  `../hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md`.
+  `../hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md`,
+  `../rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md`.

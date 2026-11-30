@@ -1,0 +1,56 @@
+==============================================================================================================
+H313 (k537)  Rueckweg des Bestands als eigene Lesart: t' = 1 + (B/A) t^2 von R aus, Tiefe p0 = ln(3)/2
+==============================================================================================================
+p0 = 0.549306; Fenster [0.549074; 0.549784]; beta_sym = 0.5494056; 1/gamma_L = 0.536279; 1/sqrt3 = 0.577350
+
+Teil A: die acht Zahlen
+  Kandidat | Fassung | B/A | beta | im Fenster | Abstand zu beta_sym | zu p0 | zu 1/gamma_L | zu 1/sqrt3
+  K1 | a selbstkonsistent | -0.285233 | 0.534072 | nein | -0.015334 | -0.015234 | -0.002208 | -0.043279
+  K1 | b x = 1/3          | -0.333333 | 0.531602 | nein | -0.017804 | -0.017704 | -0.004678 | -0.045748
+  K2 | a selbstkonsistent | +0.322445 | 0.567843 | nein | +0.018437 | +0.018536 | +0.031563 | -0.009508
+  K2 | b x = 1/3          | +0.333333 | 0.568495 | nein | +0.019089 | +0.019189 | +0.032215 | -0.008856
+  K3 | a selbstkonsistent | -0.522166 | 0.522166 | nein | -0.027239 | -0.027140 | -0.014113 | -0.055184
+  K3 | b x = 1/3          | -0.577350 | 0.519485 | nein | -0.029921 | -0.029822 | -0.016795 | -0.057866
+  K4 | a selbstkonsistent | +0.584022 | 0.584022 | nein | +0.034616 | +0.034716 | +0.047742 | +0.006671
+  K4 | b x = 1/3          | +0.577350 | 0.583595 | nein | +0.034190 | +0.034289 | +0.047316 | +0.006245
+  bekannt (H276): B/A = -1 gibt 0.500000 ; 0 gibt 0.549306 ; +1 gibt 0.612151
+
+Teil B: Tiefe, bei der M, P und T erreicht werden (mit dem Rueckweg von M, x = beta_sym^2, und mit x = 1/3)
+  Kandidat | B/A | s_M | s_P | s_T | kleinster Abstand von s_M zu einer Bestandstiefe (welche)
+  K1 (x = beta_sym^2) | -0.301847 | 0.567067 | 1.123996 |    --    | 0.017761 (p0)
+  K2 (x = beta_sym^2) | +0.301847 | 0.533577 | 0.914419 | 1.429541 | 0.015729 (p0)
+  K3 (x = beta_sym^2) | -0.549406 | 0.583209 | 1.285962 |    --    | 0.015709 (eta_b = -ln beta)
+  K4 (x = beta_sym^2) | +0.549406 | 0.521740 | 0.860552 | 1.258655 | 0.019353 (arctan beta)
+  K1 (x = 1/3       ) | -0.333333 | 0.569031 | 1.140519 |    --    | 0.019725 (p0)
+  K2 (x = 1/3       ) | +0.333333 | 0.532018 | 0.906900 | 1.403297 | 0.017289 (p0)
+  K3 (x = 1/3       ) | -0.577350 | 0.585139 | 1.310581 |    --    | 0.013779 (eta_b = -ln beta)
+  K4 (x = 1/3       ) | +0.577350 | 0.520461 | 0.855141 | 1.243377 | 0.018075 (arctan beta)
+  Bestandstiefen: p0 = 0.549306, eta_b = -ln beta = 0.598918, arctan beta = 0.502387, artanh beta = 0.617530
+  Null-Lesart zum Vergleich: s_M = beta_sym = 0.549406, Abstand zu p0 0.000099
+  zweites Kriterium (|Delta s| <= 3e-4) erfuellt: False
+
+Teil C: K1 mit x = beta^2 ist der Rand 'der Fluss endet bei T'
+  fester Punkt t* = 1/sqrt(x) = 1.820149 = 1/beta_sym = 1.820149 (Lage von T)
+  t(s) = tanh(beta s)/beta; M bei s = artanh(beta^2)/beta = 0.567067; P bei artanh(beta)/beta = 1.123996; T erst bei s -> unendlich
+  Verhaeltnis s_P/s_M = 1.982120; in dieser Lesart ist die Rapiditaet von P gleich artanh(beta) = 0.617530 (Maske H45) und die von M gleich artanh(beta^2) = 0.311550
+  selbstkonsistente Zahl K1(a): beta^2 = tanh(beta p0) -> beta = 0.534072
+
+Teil D: Kontrolle der Trefferdichte (keine Kandidaten): B/A = +-x^n und +-(sqrt x)^n, n = 1..8
+  x = beta_sym^2 +x     ^n: 0.566614  0.554396  0.550831  0.549765* 0.549445* 0.549348* 0.549319* 0.549310*
+  x = beta_sym^2 -x     ^n: 0.533215  0.544327  0.547792  0.548848  0.549168* 0.549264* 0.549294* 0.549302*
+  x = beta_sym^2 +sqrt x^n: 0.581818  0.566614  0.558656  0.554396  0.552089  0.550831  0.550142  0.549765*
+  x = beta_sym^2 -sqrt x^n: 0.520838  0.533215  0.540324  0.544327  0.546557  0.547792  0.548473  0.548848 
+  x = 1/3        +x     ^n: 0.568495  0.555528  0.551362  0.549989  0.549534* 0.549382* 0.549331* 0.549315*
+  x = 1/3        -x     ^n: 0.531602  0.543249  0.547269  0.548625  0.549079* 0.549230* 0.549281* 0.549298*
+  x = 1/3        +sqrt x^n: 0.583595  0.568495  0.560192  0.555528  0.552878  0.551362  0.550491  0.549989 
+  x = 1/3        -sqrt x^n: 0.519485  0.531602  0.538915  0.543249  0.545789  0.547269  0.548128  0.548625 
+  im Fenster (*): 18 von 64
+
+Teil E (rueckwaerts): welches n braeuchte B/A = x^n?
+  x = beta_sym^2: Fensterrand oben +0,0086     n = ln(r)/ln(x) = 3.9705
+  x = beta_sym^2: Zaehlpostulat +0,0018        n = ln(r)/ln(x) = 5.2762
+  x = beta_sym^2: Fensterrand unten |-0,0042|  n = ln(r)/ln(x) = 4.5688
+  x = 1/3       : Fensterrand oben +0,0086     n = ln(r)/ln(x) = 4.3291
+  x = 1/3       : Zaehlpostulat +0,0018        n = ln(r)/ln(x) = 5.7527
+  x = 1/3       : Fensterrand unten |-0,0042|  n = ln(r)/ln(x) = 4.9814
+  genauer Rueckweg des Zaehlpostulats bei Tiefe p0: B/A = 0.001800; n = 5.2759 (x = beta^2), 5.7524 (x = 1/3)
