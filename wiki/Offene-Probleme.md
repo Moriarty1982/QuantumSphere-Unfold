@@ -438,6 +438,13 @@ der Katalogwert bleibt fast stehen (Steigungsverhältnis −0,007). Ein Treffer 
 Treffer wird nicht weitergeführt; OP1 bleibt offen, das Register bleibt beim Zählpostulat.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md)
 
+**Nähe von Zählpostulat und ½ ln 3, H316 (30.11.2026, widerlegt, Zahlen blind):** Ändert man das Gewicht je Spin (3/2, 3, 4 statt 2)
+oder den Spin-Inhalt (nur halbzahlig, nur ganzzahlig, ohne Spin ½) und rechnet beide Seiten neu, so liegen Regel des Bestands und
+Wand-Lesart um 0,3 bis 1,0 auseinander. Sie schneiden sich quer bei g₀ = 2,000194. Die Nähe (H271) folgt also nicht aus der Form der
+Zählregel und bleibt nachträglich gefunden. Gesetzt und unbegründet bleiben die Casimir-Fläche (Register) und s = 0 an der Wand zu M
+(Alternativlesart). OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,
