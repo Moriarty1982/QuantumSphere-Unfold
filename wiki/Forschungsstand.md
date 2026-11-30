@@ -1,5 +1,17 @@
 # Forschungsstand
 
+### Companion-Runde v4.10.0-r84 (30.11.2026): Lage der Generationen nicht begründet, Strang angehalten (H298, H299, H300)
+Der Autor hat den Strang „Grund für die Lage der Generationen“ am 30.11.2026 angehalten. Die Runde r84 hält die drei Tests im Companion fest
+(nur Quelle, keine Veröffentlichung):
+- **H298 (r84.1, r84.2):** Die Prüfgleichung erzwingt orthonormale Richtungen (600/600 Suchläufe, numerisch, kein Beweis). Die Lage „keine Gerade“
+  ist gleichwertig zu Einzel-Paritäten der Generationen, zu „kein ungerades Kernwort“ und zu Summenfeld · Summenstrom = 0. Der Abschluss wählt die Gerade.
+- **H299 (r84.3 bis r84.5):** Die Lesart aus H298 ist berichtigt: Gerade Vorzeichenmuster sind in jeder orthonormalen Lage Automorphismen. Die Paritäten
+  sind keine Symmetrie der Ablesungen (Massen, N̂, volles Modell). Kernwörter bis Grad 6 legen kein Vorzeichen fest; x_ν = 2φ ist widerlegt.
+- **H300 (r84.6 bis r84.8):** Die zwei Bilder der Generationen (drei Felder auf drei Richtungen; ein Feld mit drei Kopien) sind eine Bahn unter
+  Θ = ψ∘g. Die Massen lassen sich als Spektrum eines Operators aus Θ lesen. Das vereinte Bild wählt keine Lage.
+- **Stand:** Die Lage „keine Gerade“ (gleichwertig zur Setzung SÂ) bleibt gesetzt und ist nicht hergeleitet. Register von v5.7.0 unverändert, OP4 offen.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r84_lage_bahn/README.md)
+
 ### OP4: Die zwei Bilder der Generationen sind eine Bahn (30.11.2026, Test H300/k517)
 **Trägt teilweise** (Vorab c78bb07 mit Bilanz; Bahn und Operator nicht blind, Umlauf, Spektrum auf ℂ⁷ und Auswahl der Lage blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H299, vom Autor gewählt.
 - **Eine Bahn:** ψ (Phase e^{2πi/3} auf den Richtungen, Kern fest) und g (Oktonion-Automorphismus der Ordnung 3, n_k ↦ n_{k+1}) geben den Automorphismus τ = ψ∘g, und die drei Felder aus H293 sind U_k = τ^k U₀. Das Bild aus H247 (ein Feld, drei Kopien-Phasen) ist dieselbe Bahn mit g = 1.

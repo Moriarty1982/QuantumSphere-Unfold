@@ -1,0 +1,265 @@
+
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r84 Source-Only: The Position of the Generations Is Not Founded; Parities, Readouts, and the Two Pictures of the Generations as One Orbit (H298, H299, H300)}
+\addcontentsline{toc}{section}{v4.10.0-r84 Source-Only: The Position of the Generations Is Not Founded; Parities, Readouts, and the Two Pictures of the Generations as One Orbit (H298, H299, H300)}
+\label{sec:v4100-r84-position-orbit}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v4.10.0-r82 reduced the setting S\(\hat A\) behind the perturbation sign \(s=+1\) of the register to one geometric statement, position (N): the three generations do not stand on
+one line of the Fano plane (r82.15), and noted that the position is set, not derived.  Three tests of 29 and 30 November 2026 looked for a reason: H298 (is there a requirement that
+selects the position), H299 (is the parity requirement found in H298 compatible with the mass readout and with \(\hat N\)), H300 (are the three fields on three directions and the one
+field with three copy phases the same object, and does joining them select a position).  All three end ``partly holds''; none gives a reason.  On 30 November 2026 the author decided
+to stop this strand and to record the three tests.  This layer does that.  It contains one correction to a reading of H298 made in H299, and no computation of its own.
+All advance notes were committed before the computations; what was on paper beforehand is marked ``not blind''.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r84 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.7.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.7.0 (r80 together with r81.8) is published and is not changed: no row
+moves, no value moves.
+
+\subsection*{v4.10.0-r84 setting}
+\label{subsec:v4100-r84-setting}
+
+As in r82.13: generation fields \(U_k=u(2\pi k/3-\delta,n_k)\) with unit vectors \(n_k\in\operatorname{Im}\mathbb O\), edge currents \(Y_{ab}=\tfrac12[U_a,U_b]\), test equation
+\([\sigma Y_e,\sigma Y_f]=\lambda\,c_{ef}{}^{g}\,\sigma\,(2G)Y_g\) with one \(\lambda>0\).  \(\phi_3=\langle n_0\times n_1,n_2\rangle\).  Positions for orthonormal \(n_k\): (N) \(\phi_3=0\)
+(example \(e_1,e_2,e_4\)), (G) \(|\phi_3|=1\) (a line of the Fano plane, example \(e_1,e_2,e_1e_2\)).  \(F=U_0+U_1+U_2\) is the sum field and \(J=Y_{01}+Y_{12}+Y_{20}\) the circulating
+current.  Copy amplitudes \(o_k=\cos(\delta+2\pi k/3)\); mass readout \(a_k=1/\sqrt2+o_k\) (H247, r76--r78); \(\hat N\) as in H173; register point \(\delta^*=\pi/12-\varphi\) for the Im sector
+and \(\delta_\nu=\pi/6-\varphi\) for the Re sector, \(\varphi=0.0395773\).  A \emph{sign pattern} \((\varepsilon_0,\varepsilon_1,\varepsilon_2)\) is the map \(U_a\mapsto\varepsilon_aU_a\); the
+\emph{common parity} is \((-,-,-)\).  In the language of r82.9 the kernel is \(\mathbb C\) and the directions are \(\mathbb C^7\); \(I\) denotes the complex structure \(u(\alpha,p)\mapsto
+u(\alpha+\pi/2,p)\) on the directions, \(I=-2G\) there.
+
+\subsection*{v4.10.0-r84 is there a reason for the position (H298)}
+\label{subsec:v4100-r84-reason}
+
+\paragraph{Theoremlet v4.10.0-r84.1 (H298, k515; Python; blind; numerical, not a proof).}
+Admit arbitrary unit vectors \(n_k\) (not orthogonal) in the test equation at \(\delta=\pi/12\).  In \(600\) of \(600\) searches from skew positions the residue reaches zero only at
+orthonormal triples, with \(\phi_3=0\) (sign \(\sigma=+1\)) or \(|\phi_3|=1\) (\(\sigma=-1\)), nothing in between.  ``Orthonormal directions'', set in r82.13, therefore follows from the test
+equation as far as the search reaches.  Isolated solutions with a small basin are not excluded.
+
+\paragraph{Theoremlet v4.10.0-r84.2 (H298, k515, k515c; Wolfram exact, Python; not blind in (a)--(c), (d) after the fact).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Parity.}  The common parity \(U_a\mapsto-U_a\) for all \(a\) extends to an automorphism of \(\mathbb S\) fixing the kernel exactly if \(\phi_3=0\) (also for non-orthonormal
+\(n_k\); \(200\) skew triples, defect \(<10^{-12}\)).  For orthonormal \(n_k\), every single parity is such an automorphism exactly in position (N).  The fields then carry the unit vectors
+of \(\mathbb F_2^3\) as charges, the currents the sums of two, the fourth direction \((1,1,1)\), the kernel \(0\).
+\item[(b)] \emph{Kernel words.}  Products of an odd number of fields have no kernel part exactly if \(\phi_3=0\) (degree \(3\) symbolically for all \(54\) words, degrees \(5\) and \(7\)
+numerically exact).  In position (G) the kernel part of \((U_0U_1)U_2\) is \(-\cos3\delta+\sin3\delta\,e_8\).
+\item[(c)] \emph{Closure.}  In position (G) kernel, fields and currents span a closed octonion algebra; in position (N) the fields generate all of \(\mathbb S\).  Parity and closure
+exclude each other.
+\item[(d)] \emph{Sum field times circulating current.}  \(FJ=0\) in position (N) for every \(\delta\); \(FJ=-3(\cos3\delta+\sin3\delta\,e_8)\) in position (G); in between
+\(|FJ|=3|\cos\chi|\) with \(n_2=\cos\chi\,n_0n_1+\sin\chi\,e_\perp\).
+\end{enumerate}
+\emph{Not decided by the stock:} the \(\mathbb Z_3\) of the copies, ``copy \(=\) generation'', the action of the currents on the fields (the operator form of the test equation holds in
+neither position), the correspondence of field and current to the Im and Re trees (exact only at the tree, difference \(\varphi\) at the register point).
+
+\paragraph{Proof sketch.}
+(a) An automorphism with \(gn_0=-n_0\), \(gn_1=n_1\), \(gn_2=n_2\) sends \(n_0n_1\) to \(-n_0n_1\) and preserves the inner product, so \(\langle n_0n_1,n_2\rangle=0\); conversely the sign
+automorphisms \(e_i\mapsto(-1)^{c\cdot i}e_i\), \(c\in\mathbb F_2^3\), realise all eight patterns on \(e_1,e_2,e_4\).  (b)--(d) by computation (k515b symbolic in \(\delta\) and \(\chi\)).
+\(\square\)
+
+\paragraph{Verdict of H298.}
+Partly holds.  The test equation forces orthonormal directions; position (N) is equivalent to ``every generation has its own sign free'', to ``no kernel word with an odd number of
+fields'' and to \(FJ=0\); closure selects (G); no requirement already made in the stock selects the position.  H298 read the single parities as the freedom to re-gauge the mixing
+matrix on the field side and offered them as a possible postulate in place of S\(\hat A\).  That reading is corrected in r84.3.
+
+\subsection*{v4.10.0-r84 the parities against the readouts (H299)}
+\label{subsec:v4100-r84-parities-readouts}
+
+\paragraph{Correction v4.10.0-r84.3 (H299, k516; Wolfram exact, Python; not blind; corrects the reading in the verdict of H298, not r84.2).}
+The currents are bilinear, \(Y_{ab}\mapsto\varepsilon_a\varepsilon_bY_{ab}\): a sign matrix \(D\) and \(-D\) act alike, and the four distinct actions are already produced by the four
+\emph{even} patterns \((+,+,+)\), \((+,-,-)\), \((-,+,-)\), \((-,-,+)\).  The even patterns are automorphisms in \emph{every} orthonormal position: in (N), in (G) and at the intermediate
+position \(\chi=45^\circ\) (four of eight each in the latter two, eight of eight in (N)).  The freedom to re-gauge the mixing matrix therefore does not require the single parities.
+Position (N) distinguishes only the odd patterns, equivalently the common parity.  The parity theorem r84.2(a) stands; its reading as a reason for the position does not.
+
+\paragraph{Theoremlet v4.10.0-r84.4 (H299, k516; Wolfram exact, Python; the sign rules not blind, the numbers and the full model blind).}
+The readouts of the model are linear in the copy amplitudes and are not invariant under the parities.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Koide.}  For \(a_k=1/\sqrt2+\varepsilon_ko_k\) put \(S=\sum_k\varepsilon_ko_k\).  Then \(\sum a_k=3/\sqrt2+S\), \(\sum a_k^2=3+\sqrt2\,S\), and \(K=\tfrac23\) exactly if
+\(S(\sqrt2+\tfrac23S)=0\).  For general \(\delta\) this holds only for the uniform patterns; the six others give \(K\) between \(0.35\) and \(8.3\) at \(\delta^*\).
+\item[(b)] \emph{Common parity.}  It keeps \(K=\tfrac23\) and replaces the spectrum by its mirror image at the phase \(\pi/3-\delta\): \(m_1/m_3=0.0375\), \(m_2/m_3=0.525\) against the
+measured \(2.876\cdot10^{-4}\), \(0.0595\).  The only odd symmetric function is \(\cos3\delta=4o_0o_1o_2\); \(\prod a_k=(-\sqrt2+2\cos3\delta)/8\).
+\item[(c)] \emph{\(\hat N\).}  In the amplitudes \(c=\sqrt2\,o_j\), \(b^2=-o_io_k\), and \(\hat N_{01}\hat N_{12}\hat N_{20}=-b^2c=(\sqrt2/4)\cos3\delta_\nu\); the eigenvalues are \(1+c\) and
+\(1-c/2\pm\tfrac12\sqrt{8b^2+c^2}\).  The parity sends \(\hat N\) to \(2-\hat N\) (that is \(b,c\mapsto-b,-c\)) with the same eigenvectors and \(l\mapsto2-l\).  The rule ``\(c\) belongs to
+the eigenvalue of smallest modulus'' gives \(b^2=-0.033\) for the image, no real form.  \(R=\Delta m^2_{21}/\Delta m^2_{31}\) becomes \(0.05332\) instead of \(0.03084\) (measured
+\(0.03002\pm0.00046\)).
+\item[(d)] \emph{Full mixing model (machinery of H268).}  Register: \(\sin^2\theta_{12}=0.30405\), \(\sin^2\theta_{23}=0.49449\), \(\sin^2\theta_{13}=0.02180\), \(\delta_{CP}=+101.5^\circ\).
+Parity of the Re sector (\(2-\hat N\) and \(s\mapsto-s\)): \(0.97116\), \(0.53833\), \(0.64902\), \(-72.5^\circ\).  Parity of the Im sector (\(C-1\mapsto-(C-1)\)): \(0.68167\), \(0.98012\),
+\(0.49099\), \(-75.9^\circ\), and \(\sqrt{m_e/m_\tau}=0.194\) instead of \(0.0170\).  Both: \(0.40310\), \(0.17823\), \(0.17157\), \(+30.4^\circ\).  No image lies in the windows and none
+coincides with one of the \(24\) combinations of H268.
+\item[(e)] \emph{How many signs the algebra fixes.}  Among all \(34\,491\) bracketed words of the three fields up to degree \(6\), in position (N) only words of even degree in each field
+have a kernel part: the algebra fixes none of the three signs.  In (G) and at \(\chi=45^\circ\) the class \((1,1,1)\) appears from degree \(3\): the algebra fixes one, the product.
+The mass readout needs all three (two for Koide, the third to tell the spectrum from its mirror image).
+\end{enumerate}
+
+\paragraph{Theoremlet v4.10.0-r84.5 (H299, k516; Wolfram exact, Python; the outcome blind, the expectation written down beforehand).}
+Kernel part of a Re field \(V_c=u(2\pi c/3-\delta_R,m_c)\) times an edge current of the Im fields (phase \(\delta_I\)).
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Position (N): with the Re fields on the directions of the Im fields, or on the fourth direction, every kernel part vanishes.  With the Re fields on the line of the currents,
+exactly the three pairs ``copy \(c\), edge opposite \(c\)'' of H265 are non-zero, with kernel number \(\mp e^{i(2\delta_I+\delta_R)}\), the sign being the sense of the edge.
+Position (G): the same already on the directions of the Im fields, because there the two coincide.
+\item[(b)] The kernel number has modulus \(1\) and the same phase for all three copies (\(60^\circ\) at the tree, \(60^\circ-3\varphi\) at the register point; charge \(3\) as in r82.10).
+It does not carry the amplitudes \(o_c\) or \(\Delta o_c\): the dictionary of H265 appears as an incidence only, the strength of the coupling (H258, H261) is no kernel number.
+\item[(c)] \emph{Strong version, refuted (blind).}  The currents have the phase \(2\delta_I\) on their line.  Equating Re fields with Im currents gives \(\delta_\nu=2\delta_I\), that is
+\(x_\nu=2\varphi=0.0791547\) (opposite sense: \(-2\varphi\)): \(R=0.02313\) (\(-15\sigma\)) or \(0.06930\) (\(+86\sigma\)), \(\sin^2\theta_{13}=0.0487\) (\(+47\sigma\)) or \(0.0058\) (\(-30\sigma\)).
+At the tree the identification holds (r82.13, after the fact); the measured offsets of the two sectors are equal, not in the ratio \(1:2\).
+\end{enumerate}
+
+\paragraph{Verdict of H299.}
+Partly holds by the rule of the advance note (compatible only passively; T6 refuted).  In substance: as a symmetry of the model the parity requirement does not hold.  It is compatible
+only as a renaming in which the reference directions of the readouts turn along; then it says nothing about the masses and is no reason for the position.  Errata of the advance note:
+it stated \(\sum a_k^2=3\) for every pattern; (a) is the correct form, and no criterion depended on it.
+
+\subsection*{v4.10.0-r84 the two pictures as one orbit (H300)}
+\label{subsec:v4100-r84-orbit}
+
+\paragraph{Theoremlet v4.10.0-r84.6 (H300, k517; Wolfram exact, Python; not blind).}
+Let \(\psi\) be the multiplication of the directions \(\mathbb C^7\) by \(e^{2\pi i/3}\) with the kernel fixed, and \(g\) an automorphism of \(\mathbb O\) of order \(3\) with
+\(gn_k=n_{k+1}\), extended to both halves.  Write \(\Theta=\psi\circ g\) (the notes write \(\tau\); the letter is avoided here because r82.13 uses it for the handedness).
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(\psi\) is an automorphism of \(\mathbb S\) of order \(3\) (from the product formula of r82.9; the phases \(\pi/3\), \(\pi/2\), \(\pi\) are not).
+\item[(b)] In position (N) \(g\) is unique: \(e_1\to e_2\to e_4\to e_1\), \(e_3\to e_6\to-e_5\to e_3\), \(e_7\) fixed; eigenvalues on \(\operatorname{Im}\mathbb O\): \(1\) three times,
+\(\omega\) and \(\bar\omega\) twice each; fixed space \(\operatorname{span}\{e_1+e_2+e_4,\ e_3-e_5+e_6,\ e_7\}\).  In position (G) there are two classes (numerical search, \(159\) solutions
+from \(300\) starts): one isolated \(g\) with a fixed space of dimension \(1\) (\(1\) once, \(\omega\) and \(\bar\omega\) three times each) and a family with dimension \(3\).
+\item[(c)] \(\Theta\) is an automorphism of order \(3\) and \(U_k=\Theta^kU_0\), symbolically in \(\delta\), in both positions.  The three fields of r82.13 are the orbit of one field.
+The picture of H247 (one direction, three copy phases) is the same orbit with \(g=1\), \(\Theta=\psi\).
+\item[(d)] \(\Theta F=F\), \(\Theta J=J\), \(|J|^2=3\); the fixed space of \(\Theta\) in \(\mathbb S\) has dimension \(6\) in both positions.
+\end{enumerate}
+
+\paragraph{Theoremlet v4.10.0-r84.7 (H300, k517; Wolfram exact, Python; the form not blind, the numbers and (d) blind).}
+Put \(C(d)=\mathbf 1+\tfrac1{\sqrt2}\bigl(e^{Id}g+(e^{Id}g)^{-1}\bigr)\).
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(C(d)\) leaves the span of the three directions invariant and has there exactly the spectrum of the circulant of the model, \(1+\sqrt2\cos(d+2\pi k/3)\) (characteristic
+polynomials equal symbolically; each value twice, counted over \(\mathbb R\)), in both positions and for both classes of \(g\) in (G).  At \(d=\delta^*+2\pi/3\) one has
+\(e^{Id}g=e^{I\delta^*}\Theta\): the mass operator is built from the same \(\Theta\) that generates the fields.  Ratios \(0.016958\), \(0.243844\) (measured \(0.016958\), \(0.243847\)).
+\item[(b)] The electron (eigenvalue of smallest modulus) sits on the complex line of the \(g\)-fixed direction \((n_0+n_1+n_2)/\sqrt3\); this is ``the electron on the eigenvalue \(1\)
+of the shift'' of H174.  The shift \(T\) of the model is \(DSD^{-1}\) with \(D=\operatorname{diag}(1,-1,1)\) and \(S\) the plain shift, a sign convention of the place basis.
+\item[(c)] The spectrum is the same under every sign automorphism; the common parity commutes with \(C(d)\).  Read as a spectrum, the masses no longer need the two relative signs of
+r84.4(e) from outside, the orbit fixes them.  One sign remains: \(d\) or \(d+\pi\), the spectrum or its mirror image.  (On paper, not computed: in H247 the start field
+\(1+u_0\) fixes it.)
+\item[(d)] \emph{On all \(14\) directions (blind; exact in (N)).}  In position (N) the characteristic polynomial is \((x-l_0)^6(x-l_1)^4(x-l_2)^4\), \(l_k=1+\sqrt2\cos(d+2\pi k/3)\): over
+\(\mathbb C\) the lightest value three times, the others twice.  Besides the generation triple, the line of the currents carries a second triple with the \emph{same} phase and \(e_7\) a
+single state at the lightest value.  In (G): \(2/6/6\) for the isolated \(g\), \(6/4/4\) for the family.  What the additional states mean is open; with the same phase they are not
+the Re sector.
+\end{enumerate}
+
+\paragraph{Theoremlet v4.10.0-r84.8 (H300, k517; Python, Wolfram for (c); blind).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Refuted: the circulating current does not generate the shift.}  \(L(J)\), \(R(J)\) and \(\operatorname{ad}J\), normalised by \(|J|\), have the frequencies \(0,1,\sqrt2\)
+(\(0,2,2\sqrt2\) for \(\operatorname{ad}J\)).  The smallest distance of \(\exp(tA)U_k\) to a shift \(U_k\mapsto U_{k\pm1}\) for \(t\le8\pi\) is \(0.74\) in (N) and \(0.60\) in (G) (fields of
+norm \(1\)), with a free common phase \(0.69\) and \(0.55\); the fields leave the span of the three directions.
+\item[(b)] \emph{No selection of the position.}  In both positions the orbit is compatible with the test equation, with \(\sigma=+1\) in (N) and \(-1\) in (G) as in r82.13, also with
+\(g^{-1}\) in place of \(g\); at the register point the residue is \(\sin6\varphi=0.2352\) in both.  The only difference found is \(FJ\) (r84.2(d)).  Joining the two pictures puts the
+position into the choice of \(g\); it does not deliver it.
+\item[(c)] \emph{Candidate ``Im sector off the line, Re sector on the line''.}  In position (N) the currents \(Y_{12},Y_{20},Y_{01}\) are themselves a \(\Theta\)-orbit on a line
+(\(|\phi_3|=1\)) with phase \(2\delta\); their currents lie in their span again (phase \(4\delta+\pi/6\)).  The test equation has no solution for this triple: residue \(1.000\) at the
+tree and \(0.889=|\cos12\varphi|\) at the register point, in line with the residue \(\cos^26\delta'\) of r82.13(a) at \(\delta'=2\delta\).  Together with r84.5(c) the candidate does not
+hold.
+\end{enumerate}
+
+\paragraph{Reading (after the fact).}
+``Copy'' (H247) and ``direction'' (r82.13) are the two factors of one \(\mathbb Z_3\): \(\psi\) turns the phase, \(g\) the direction.  The masses see only \(\psi\) (a spectrum), the
+currents only \(g\) (commutators need different directions, H264).  This is why both pictures could be used side by side.  The position is the question which \(g\) belongs to
+\(\psi\); the orbit says nothing about it.
+
+\paragraph{Verdict of H300.}
+Partly holds.  The two pictures are one object and the masses can be read as a spectrum built from \(\Theta\) (r84.6, r84.7); the joined picture selects no position (r84.8(b)).
+
+\subsection*{v4.10.0-r84 derived, set, after the fact}
+\label{subsec:v4100-r84-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+H298 & parity theorem; odd kernel words vanish exactly at \(\phi_3=0\); closure of (G); \(FJ\); numerically: only orthonormal solutions of the test equation & currents \(=\) commutators; \(\mathbb C\)-linear dictionary; test equation; the position & parity theorem and closure not blind; \(FJ\) after the fact\\
+H299 & even patterns free in every position; readouts odd under the parities; \(\hat N\) in the amplitudes; count of fixed signs; kernel of \(V_cY_{ab}\); \(x_\nu=2\varphi\) refuted & as H298; mass readout of H247; \(\hat N\) real (H173); coupling of H258/H261; S\(\hat A\) & sign rules not blind; full model and strong version blind; ``Re sector on the current line'' named, not derived\\
+H300 & \(\psi\), \(g\), \(\Theta\); orbit; spectrum of \(C(d)\) on the span and on \(\mathbb C^7\); circulating current refuted as generator; no selection & as H298; \(\rho=1\) and modulus of the eigenvalues in the mass readout & orbit and form of \(C\) not blind; reading ``two factors of one \(\mathbb Z_3\)'' and the additional states after the fact\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Balance of the settings (H293 to H300).}
+H293 introduced the position and derived \(\sigma\) from it; H295 showed S\(\hat A\Leftrightarrow\) position (N) under a \(\mathbb C\)-linear dictionary (r82.15).  H298 renamed the
+setting (single parities) and removed one setting (orthonormal, numerically).  H299 took the renaming back.  H300 clarified the decomposition: the question does \emph{not} arise only
+from using two pictures, since in the joined picture the choice remains as the choice of \(g\).  The target \(s=+1\) is a requirement of the data (H268), neither set nor derived.
+Three tests in a row end ``partly holds'' on the same setting and none gives a reason; the stock names no further candidate.  The strand is stopped by decision of the author
+(30 November 2026).
+
+\subsection*{v4.10.0-r84 frames}
+\label{subsec:v4100-r84-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+fields, currents, automorphisms \(\psi\), \(g\), \(\Theta\), kernel words & internal algebra \(\mathbb S\); no frame of Convention~F & no cross-frame comparison is made\\
+mass ratios, Koide number, \(R\), mixing angles (r84.4, r84.5(c), r84.7) & M & compared with data in M, as in the register (r80, r81.8); the mask of H45 is that of the register rows\\
+Re sector and Im sector & lepton sectors under the reading of H99 (r69) & compared only through the model of r77/r78; no identification of a sector with a frame\\
+tachyon map \(z\mapsto iz\) and time reversal \(z\mapsto\bar z\) & not used & the parities of this layer are sign maps of the generation fields, neither of the two\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r84 register entries}
+\label{subsec:v4100-r84-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r84\\
+\midrule
+register of v5.7.0 (r80 with r81.8) & unchanged; no row and no value moves\\
+setting S\(\hat A\) (\(s=+1\)) & unchanged: set, read off the data; equivalent to position (N) under the premises of r82.15\\
+position (N) of the generations & not founded; three tests without a reason (H298, H299, H300); strand stopped\\
+``orthonormal directions'' (set in r82.13) & follows from the test equation numerically (r84.1); no proof\\
+reading of H298 ``re-gauging requires single parities'' & corrected (r84.3)\\
+generations as three fields on three directions & equivalent: the orbit of one field under \(\Theta=\psi\circ g\) (r84.6); no new assumption\\
+mass readout & may be read as the spectrum of \(C(d)\) built from \(\Theta\) (r84.7); one sign remains set\\
+\(x_\nu=2\varphi\) (Re fields \(=\) Im currents) & refuted (r84.5(c))\\
+circulating current as generator of the shift & refuted (r84.8(a))\\
+H298, H299, H300 & partly holds; partly holds; partly holds\\
+OP1--OP5 & open; OP4 in particular\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r84 notes}
+\label{subsec:v4100-r84-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{lage\_\allowbreak grund\_\allowbreak h298/} (\texttt{k515\_\allowbreak out.txt}, \texttt{k515b\_\allowbreak out.txt}, \texttt{k515c\_\allowbreak out.txt}),
+\texttt{paritaet\_\allowbreak massen\_\allowbreak h299/} (\texttt{k516\_\allowbreak out.txt}, \texttt{k516b\_\allowbreak out.txt}) and
+\texttt{bilder\_\allowbreak zusammen\_\allowbreak h300/} (\texttt{k517\_\allowbreak out.txt}, \texttt{k517b\_\allowbreak out.txt}).
+Each folder holds the advance note (committed before the computation), the result note with the balance of the settings, and the scripts.  A first run of k515 with two evaluation
+errors is kept next to the outputs; an error of the advance note of H299 and a wrong dimension count in the first run of k517 are described in the result notes; no criterion was
+changed.  Tools: Python with Wolfram Language cross-checks in all three tests; Qiskit and the HDL/MMA comparison are not applicable (non-associative algebra, no circuit, no
+RUN\_TAPE, no finite search procedure of the fixed suite).  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r84\_\allowbreak lage\_\allowbreak bahn/}.
+\par}
+
+\subsection*{v4.10.0-r84 ledger and guard update}
+\label{subsec:v4100-r84-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r84}=(1,1,0)
+\]
+for (status and correction recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r84,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r84}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
