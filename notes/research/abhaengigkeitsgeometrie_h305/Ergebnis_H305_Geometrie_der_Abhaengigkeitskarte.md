@@ -124,4 +124,4 @@ untersuchen.
 
 ## Vergeben
 
-H305, k529 (k529, k529b, k529c, k529d). Nächste frei: H306, k530.
+H305, k529 (k529, k529b, k529c, k529d). H306 bis H308 und k530 bis k532 sind parallel vergeben (PR #520 ff.); nächste freie Nummer vor Vergabe gegen `main` und offene Zweige prüfen.
