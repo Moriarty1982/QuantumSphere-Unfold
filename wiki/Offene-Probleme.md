@@ -419,6 +419,12 @@ nicht die Einseitigkeit. Der schwache, wiederholte HC gibt eine Null nur am eing
 an der Wand zu M. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md)
 
+**Rückweg des Bestands als eigene Lesart, H313 (30.11.2026, widerlegt, Zahlen blind):** Setzt man den Rückweg einer Runde des Bestands
+(Rückweg zu Hinweg wie x) als Rückweg der Wand zu M ein, so geben die vier Kandidaten ±x und ±√x Zahlen zwischen 0,519 und 0,584 und keine
+im Fenster der W-Masse. B/A = −x ist der Rand, an dem der Fluss bei T endet. Die Daten erlauben höchstens 0,9 % Rückweg, die Runde hat
+30 %. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,
