@@ -1,5 +1,8 @@
 # Deutscher Preprint, Fassung 0.7.0: Release-Paket
 
+**Reserviert am 30.11.2026 (Freigabe des Autors, Entscheidungskarte 14:13 MEZ „Reservieren und veröffentlichen“):** Zenodo-Entwurf 24685192, Version-DOI 10.5281/zenodo.24685192 (Workflow „Zenodo Release“, Lauf 46426554320, neue Fassung von 24648449). Ab jetzt `deposition_id=24685192`. `\versiondoi`, `\companionvdoi` (10.5281/zenodo.24685167), `\oneobjectvdoi` (10.5281/zenodo.24685199) und `\qampapervdoi` (10.5281/zenodo.24685175) gesetzt, Literaturlinks auf den Merge-Commit 2f3e4f5 von PR #526 gepinnt, „(Entwurf)“ entfernt. Payload: `Quantum_Sphaera_Preprint_0.7.0.pdf` (TeX Live im Container, 86 Seiten, 0 overfull, 0 undefinierte Verweise; SHA-256 `913120527f9836c3813e9a832d532947f6e14c76db57afd22afec91fcb27c9b3`) und `SHA256SUMS.txt`. Der Text unten ist der Stand der Vorbereitung.
+
+
 **Status (30.11.2026): Entwurf; vorbereitet, nicht reserviert, nicht hochgeladen, nicht veröffentlicht.** Es gibt keinen Zenodo-Entwurf und
 keine Version-DOI für 0.7.0. Jeder Zenodo-Schritt (Reservierung, Upload, Veröffentlichung) und die Entscheidung, dass diese Fassung erscheint,
 brauchen die ausdrückliche Freigabe des Autors (`AGENTS.md`). Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.6.0 vom 29.11.2026,

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
 FROZEN_V570 = "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"
-FROZEN_V580 = "41b1a597bcc33730ed46fce8b6fafae42b3ddb3b9fc26ead4c662ce9a5738fdd"
+FROZEN_V580 = "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -167,10 +167,10 @@ class RegisterV580(unittest.TestCase):
         self.assertEqual(pr.LATEST, "v5.8.0")
         self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
         self.assertEqual((self.new["round"], self.new["published"], self.new["doi"]),
-                         ("v4.10.0-r85", "2026-11-30", "to be reserved"))
+                         ("v4.10.0-r85", "2026-11-30", "10.5281/zenodo.24685167"))
         self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
                          ("v5.7.0", self.old["doi"]))
-        self.assertEqual(set(self.new["companion_records"].values()), {"to be reserved"})
+        self.assertEqual(set(self.new["companion_records"].values()), {"10.5281/zenodo.24685199", "10.5281/zenodo.24685192", "10.5281/zenodo.24685175"})
 
     def test_every_row_of_v570_unchanged(self):
         old = {e["id"]: e for e in self.old["entries"]}
