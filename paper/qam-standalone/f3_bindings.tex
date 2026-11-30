@@ -10,7 +10,7 @@ may \emph{read} a record or \emph{add} a receipt, but no binding raises a status
 Table~\ref{tab:bindings} gives the overview.
 
 \begin{table}[ht]\centering\small
-\caption{Bindings of QAM (29 November 2026). ``Receipt'' says whether the binding produces stored MMA receipts.}\label{tab:bindings}
+\caption{Bindings of QAM (30 November 2026). ``Receipt'' says whether the binding produces stored MMA receipts.}\label{tab:bindings}
 \begin{tabular}{@{}p{0.13\textwidth}p{0.38\textwidth}p{0.3\textwidth}p{0.09\textwidth}@{}}
 \toprule
 Binding & What crosses & Checked by & Receipt\\
@@ -21,7 +21,7 @@ Python & requests $\to$ receipts; records $\to$ database; recipes, registers, bo
 Lean & exported record $\to$ accept/reject & a verified checker & no\\
 Qiskit & circuits $\leftrightarrow$ tape and coprocessor states & comparison with the exact reference & no\\
 Wolfram & exact recomputation of selected results & stored outputs & no\\
-MCP & language model $\leftrightarrow$ database (read; add receipts) & server allowlists & yes\\
+MCP & language model $\leftrightarrow$ database (read; add receipts); registers, boot, frame maps (read) & server allowlists, protocol check & yes\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -125,7 +125,8 @@ the premise it links is missing), while a file outside the listed directories is
 someone to run. For the prediction registers (Section~\ref{sec:f1-register}) they list the frozen registers with their recomputed and
 frozen hashes and the check of their records, list and read entries with their dependency rows and corrections, and compare two
 versions entry by entry: for v5.6.0 and v5.7.0 they find 22 entries unchanged, 5 new and 1 withdrawn, one dependency row moved while
-no value moved, and no disagreement with the labels the newer register gives itself. A measurement is compared with a frozen entry by
+no value moved, and no disagreement with the labels the newer register gives itself; for v5.7.0 and v5.8.0 they find all 27 entries
+unchanged, again with one dependency row moved and no disagreement. A measurement is compared with a frozen entry by
 the register recipe; the tool fills in the frozen entry hash, runs as a dry run without a receipt, or, on the full server, as a request
 whose receipt is stored. For the secure boot they list the sealed kernels with their seal check, read kernel entries, and boot any
 sealed kernel, returning every rejection, the kernel entries each statement rests on and whether the stored report is in sync. Kernel~v5
@@ -136,7 +137,8 @@ store), and apply a chain of maps to an exact value $a+b\,i$: each map is declar
 the exchange on $M$ and $T$, time reversal on $M$ and $T$ without changing the frame), and a map used outside its domain is refused,
 so the quarter turn applied twice, or any map applied in $R$ or $P$, is an error and not a result. These domains are read from the
 stored map descriptions; the boost from $R$ to $M$ is described in a profile but is not a stored map. A check in continuous integration
-calls the tools through the protocol itself and requires these outcomes. One gap remains recorded: no server yet exposes the figure
+calls the tools through the protocol itself and requires these outcomes. The same functions can be called without a model from the
+command line (\texttt{python -m qam.tools.research\_mcp}); the answers to the exercises below use it. One gap remains recorded: no server yet exposes the figure
 check of Fascicle~4, so a model has to ask for it to be run.
 
 A model asked about a stored result is expected to retrieve the receipt, verify it by its hash and state its open guards, rather than
@@ -166,4 +168,8 @@ status?
 \item \rate{25} The research server exposes the secure boot read-only. What may such a tool return, and what must it never do? Compare
 your answer with \texttt{run\_secure\_boot}.
 \item \rate{30} The Lean checker's parser is not verified. Propose a way to reduce the trust placed in it without verifying it.
+\item \rate{P15}\label{ex:f3-compare} Compare the prediction registers 5.6.0 and 5.7.0 with the research tools. How many entries are
+unchanged, new and withdrawn, and does the comparison agree with the labels the newer register gives itself?
+\item \rate{P20}\label{ex:f3-maps} Apply the quarter turn twice to a value in frame $M$. What does the tool return, and why is this
+not a result with the value $-z$?
 \end{exercises}
