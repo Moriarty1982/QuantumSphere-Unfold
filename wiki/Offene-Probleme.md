@@ -420,6 +420,13 @@ m₀²/ω² = 2 − γ_L, die Kopplung λ₀ bleibt frei, und weder cot θ_W = �
 Higgs-Kinematik ausgeschlossen. OP1 bleibt offen, das Register beim Zählpostulat.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_ablesung_h301/Ergebnis_H301_Higgs_Ablesung.md)
 
+**Zahlentreffer m_H = √γ_L · m_Z geprüft, H302 (30.11.2026, widerlegt, überwiegend nicht blind):** Die Urrelation hinter dem Treffer aus H301,
+λ⁰ = (g⁰² + g′⁰²)/8, ist das Quadrat der Eichladungsdichten; im Bestand erzeugt das nichts (skalenfreies HC-Potential, rotierendes Feld,
+Gewichts-Abbildung, W2). Mit den gemessenen Kopplungen gilt die Relation nur bei 158,9 GeV; am vorab festgelegten Maßstab M_Z folgt
+M_h = 119,58 GeV. Die Gewichts-Abbildung nennt keinen Maßstab, und über die elektroschwache Skala läuft die Vorhersage um 10,8 GeV.
+Der Treffer wird nicht weiter geführt. OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_urrelation_h302/Ergebnis_H302_Higgs_Urrelation.md)
+
 **Leck-Scherung im Turm, H289 (29.11.2026, Erkundung, trägt teilweise, teils blind):** Der Durchgang M = L_x L_y aus H287 bildet mit seiner
 Transponierten ein exaktes sl(2)-Tripel; 𝕊 zerfällt in zweimal Spin 1, viermal Spin ½ und den ruhenden Rest span{1, e₈}. Der Spin-½-Anteil
 und M² sind Scherungen erster Stufe und tragen die Wandalgebra (+, −) mit Spiegel- und Verdrehungs-Element, ohne dass eine Wand gespiegelt
