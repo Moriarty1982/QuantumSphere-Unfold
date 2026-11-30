@@ -1,0 +1,38 @@
+k539 / H315: Gewicht des Katalogtreffers c = (1/gamma - 1/2)(2^(1-gamma) - 1/2)
+==============================================================================
+Casimir-Punkt: gamma_L = 1.86469976461, r_Z = 0.00180049497516, c = 0.00178351808028, c/r_Z = 0.990570984583
+
+Teil A: drei Wege durch die Casimir-Flaeche (Kriterium K1: |c/r - 1| <= 0.02 an allen sechs Punkten)
+  Weg 1, lambda = 0.99   gamma = 1.866215413  r = 0.0078728237  c = 0.0017414381  c/r - 1 = -0.7788  nicht erfuellt
+  Weg 1, lambda = 1.01   gamma = 1.86318025  r = -0.0043064854  c = 0.0018262673  c/r - 1 = -1.424  nicht erfuellt
+  Weg 2, nu = 0.99       gamma = 1.865901592  r = 0.0066170857  c = 0.0017501051  c/r - 1 = -0.7355  nicht erfuellt
+  Weg 2, nu = 1.01       gamma = 1.863500629  r = -0.0030172712  c = 0.001817207  c/r - 1 = -1.602  nicht erfuellt
+  Weg 3, K = 10          gamma = 1.865923967  r = 0.0067066479  c = 0.0017494863  c/r - 1 = -0.7391  nicht erfuellt
+  Weg 3, K = 20          gamma = 1.864702161  r = 0.0018101109  c = 0.0017834511  c/r - 1 = -0.01473  erfuellt
+  K1: nicht erfuellt (1 von 6 Punkten)
+  Schnittpunkte von c und r und Steigungen am Casimir-Punkt:
+    Weg 1 (lambda)  c = r bei 1.000027685 (Abstand vom Casimir-Punkt 2.769e-5); r = 0 bei 1.002954186; dr/dx = -0.60896, dc/dx = 0.00424134, Verhaeltnis -0.006965
+                    |c/r - 1| <= 0.02 nur fuer x zwischen 0.999968332 und 1.00008473 (Breite 0.000116)
+    Weg 2 (nu)      c = r bei 1.000034999 (Abstand vom Casimir-Punkt 3.5e-5); r = 0 bei 1.003737485; dr/dx = -0.481718, dc/dx = 0.00335511, Verhaeltnis -0.006965
+                    |c/r - 1| <= 0.02 nur fuer x zwischen 0.999959967 und 1.00010711 (Breite 0.000147)
+    Weg 3 (Spins):  K, r, c/r - 1
+      K = 5   r = 0.087891327  c/r - 1 = -0.986
+      K = 10  r = 0.0067066479  c/r - 1 = -0.7391
+      K = 15  r = 0.002025676  c/r - 1 = -0.1203
+      K = 20  r = 0.0018101109  c/r - 1 = -0.01473
+      K = 30  r = 0.0018005111  c/r - 1 = -0.009438
+      K = 50  r = 0.001800495  c/r - 1 = -0.009429
+
+Teil B: Zufallsquote (Katalog und Schwelle aus H314, 2000 Ziele zwischen r_Z/4 und 4 r_Z)
+  Katalog: 114 Werte
+  Ziele mit mindestens einem Treffer: 186 von 2000, Quote p = 0.093 (mit zwei oder mehr: 0)
+  Katalogwerte im Zielbereich [0.0004501 ; 0.007202]: 16
+  K2 (p <= 0.01): nicht erfuellt
+
+Teil C: Genauigkeit (nur Bericht)
+  c/r_Z = 0.990570984582659835752526211376
+  verlangter zweiter Faktor r_Z/(1/gamma_L - 1/2) = 0.0496286284598  (p1 - 1/2 = 0.0491606793569)
+  verlangter erster Faktor  r_Z/(p1 - 1/2)        = 0.0366246967844  (1/gamma_L - 1/2 = 0.0362793619537)
+  beta mit c als Gegenwelle = 0.549404702617, beta_sym = 0.549405640975, Differenz = -9.384e-7
+
+Zusammenfassung: K1 nicht erfuellt, K2 nicht erfuellt

@@ -432,6 +432,12 @@ keine Gleichheit und nach der Kontrolle als Zufall verträglich. Die Notiz enth�
 anzuhalten. Das Register bleibt beim Zählpostulat, OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md)
 
+**Zahlentreffer aus H314 geprüft, H315 (30.11.2026, widerlegt):** Der Katalogwert (1/γ_L − ½)·(p₁ − ½) begleitet die Gegenwelle des
+Zählpostulats nicht. Ein Prozent Abstand von der Casimir-Fläche verschiebt die Gegenwelle um das Mehrfache und dreht ihr Vorzeichen,
+der Katalogwert bleibt fast stehen (Steigungsverhältnis −0,007). Ein Treffer gleicher Güte kommt bei 9,3 % beliebiger Ziele vor. Der
+Treffer wird nicht weitergeführt; OP1 bleibt offen, das Register bleibt beim Zählpostulat.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,

@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H314 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H315 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -217,6 +217,10 @@ Zahlen (H314).
 from the counting rule (with the smooth area it would be +0.48, and it crosses zero only at subtraction 1.003), it is the conversion
 between two nearby numbers (H314).
 
+## Ergänzung H315 (30.11.2026, widerlegt)
+Kein eigener Satz für die Artikel. Vermerk: Der Zahlentreffer aus H314 ist ein Zufallstreffer (Quote 9 %; ein Prozent Änderung der
+Fläche verschiebt die Gegenwelle um das Mehrfache, den Katalogwert kaum) und wird nicht geführt (H315).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -256,6 +260,8 @@ between two nearby numbers (H314).
   gesetzt und nicht tragend: Rückweg der Runde = Rückweg der Wand.
 - H314: hergeleitet r(λ) von +0,48 (glatt) durch null bei λ₀ = 1,002954 und r_Z als Rest vieler Spins; ein Katalogtreffer
   (1/γ_L − ½)(p₁ − ½) auf 0,94 %, keine Gleichheit; gesetzt Wandformel, Familie a_k(λ) und Katalog. Zählpostulat bleibt Postulat.
+- H315: hergeleitet, dass der Katalogwert die Gegenwelle nur am Casimir-Punkt trifft (Steigungsverhältnis −0,007, Zufallsquote 9,3 %);
+  der Treffer aus H314 entfällt.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -271,4 +277,5 @@ between two nearby numbers (H314).
   `../hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md`,
   `../hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md`,
   `../rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md`,
-  `../zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md`.
+  `../zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md`,
+  `../katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md`.

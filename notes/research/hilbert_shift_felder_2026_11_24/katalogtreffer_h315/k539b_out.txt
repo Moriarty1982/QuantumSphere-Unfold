@@ -1,0 +1,25 @@
+k539b / H315: Gegenprobe (Wolfram Language, Auswertung am 30.11.2026 ueber den Wolfram-Dienst; Zahlen auf die gezeigten Stellen gekuerzt)
+
+Warnungen des Laufs (keine Fehler):
+  Symbol::undefined2: Warning: Global symbols "Q, Q, Q" are undefined.   (Hinweis des Dienstes auf den Listennamen Q)
+  FindRoot::precw: The precision of the argument function (...) is less than WorkingPrecision (30.).   (dreimal, dann General::stop;
+     stammt aus den Wurzeln fuer die Schnittpunkte, die mit Maschinenstartwerten laufen; Ergebnis auf 10 Stellen gleich der
+     Python-Rechnung)
+
+Rueckgabewerte:
+rZ, c, c/rZ: 0.00180049497516, 0.00178351808028, 0.990570984583
+Teil A {Punkt, r, c, c/r-1}:
+  lam 0.99:  0.0078728237, 0.0017414381, -0.7788
+  lam 1.01: -0.0043064854, 0.0018262673, -1.424
+  nu 0.99:   0.0066170857, 0.0017501051, -0.7355
+  nu 1.01:  -0.0030172712, 0.0018172070, -1.602
+  K 10:      0.0067066479, 0.0017494863, -0.7391
+  K 20:      0.0018101109, 0.0017834511, -0.01473
+K1 Punkte erfuellt: 1
+Schnittpunkt c = r: lambda = 1.000027685, nu = 1.000034999
+Steigungen {dr, dc}: Weg 1 {-0.608960, 0.00424134}, Weg 2 {-0.481718, 0.00335511}
+Katalog 114; Ziele mit >= 1 Treffer: 186 von 2000; mit >= 2: 0; Quote 0.093
+Katalogwerte im Zielbereich: 16
+Teil C: rZ/(1/gL-1/2) = 0.0496286284598, rZ/(p1-1/2) = 0.0366246967844, beta(c) - betaSym = -9.384*10^-7
+
+Vergleich mit k539_out.txt: alle Zahlen stimmen auf die gezeigten Stellen.

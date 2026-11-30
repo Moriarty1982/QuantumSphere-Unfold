@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Hat der Zahlentreffer aus H314 Gewicht? (30.11.2026, Test H315/k539)
+**Widerlegt** (Vorab 67229a8; erstes Kriterium im Ausgang nicht blind, Zahlen und Zufallsquote blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H314.
+- Geprüft wurde, ob c = (1/γ_L − ½)·(p₁ − ½) die Gegenwelle r des Zählpostulats in der Umgebung der Casimir-Fläche begleitet, auf drei Wegen (Abzug λ, gerade Verbindung ν, Abschneiden nach Spins K).
+- Bei einem Prozent Abstand von der Casimir-Fläche liegt r bei +0,0079 bzw. −0,0043 (Weg 1) und +0,0066 bzw. −0,0030 (Weg 2), c bleibt bei 0,0017 bis 0,0018. Nur einer von sechs Prüfpunkten liegt innerhalb von 2 %. Die Steigungen stehen im Verhältnis −0,007.
+- Zufallsquote: Von 2000 Zielen zwischen r_Z/4 und 4·r_Z haben 186 einen Katalogtreffer gleicher Güte (9,3 %).
+- Der Treffer ist die zufällige Begegnung zweier Kurven an einem Punkt und wird nicht weitergeführt. Das formale „trägt teilweise“ aus H314 hat damit keinen Inhalt.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md)
+
 ### OP1: Ist das Zählpostulat eine Wand mit kleiner Gegenwelle? (30.11.2026, Test H314/k538)
 **Trägt teilweise nach der festen Regel, inhaltlich keine Herleitung** (Vorab fc8f799; im Ansatz nicht blind, Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H313.
 - Bei der Tiefe ½ ln 3 entspricht das Zählpostulat einer Wand mit Gegenwelle B/A = r_Z = +0,0018005. Gefragt war, ob diese Zahl aus der Zählregel folgt.
