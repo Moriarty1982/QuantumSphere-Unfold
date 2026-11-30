@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Liefert der Rückweg des Bestands eine eigene Zahl für β? (30.11.2026, Test H313/k537)
+**Widerlegt** (Vorab 4eaecda; Ausgang nicht blind, Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H312.
+- Eingesetzt wurde der Rückweg, den der HC in einer Runde des Bestands hat (Rückweg zu Hinweg wie x), als Rückweg der Wand zu M: B/A = −x, +x, −√x, +√x, je selbstkonsistent (x = β²) und mit dem Fixpunkt x = ⅓.
+- Die acht Zahlen liegen zwischen 0,519 und 0,584. Keine liegt im Fenster [0,549074; 0,549784]. Am nächsten an einer Bestandsgröße liegt 0,534072 (B/A = −x, selbstkonsistent) bei 1/γ_L = 0,536279; das ist kein Treffer.
+- B/A = −x ist exakt der Rand aus H285, an dem der Fluss von R aus bei T endet. M läge dann bei der Tiefe 0,567 statt ½ ln 3.
+- Kontrolle: Mit Potenzen von x als Rückweg lägen 18 von 64 Werten im Fenster; ein solcher Treffer hätte kein Gewicht. Das Zählpostulat entspräche x hoch 5,28.
+- Folge: Die Wand zu M ist nicht die Runde des Bestands, einmal durchlaufen. Die Daten erlauben einen Rückweg von höchstens 0,9 %, die Runde hat 30 %.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md)
+
 ### OP1: Läuft es beim HC nur in eine Richtung, und läuft es über den Lichtanteil? (30.11.2026, Test H312/k536)
 **Widerlegt** (Vorab 18f1b63; Algebra nicht blind, Muster mit drei und vier Wänden und alle Zahlen blind; Python mit Qiskit-Kontrolle und Wolfram stimmen überein). Frage und Kandidat des Autors.
 - Im Bestand läuft der Übergang über den HC in beide Richtungen. Die Runde aus k395 (Drehung, HC als Messung, Austausch) ist kohärent eine reine Verdrehung, Hinweg und Rückweg gleich stark. In Gewichten ist Rückweg zu Hinweg gleich (1 − b)/(1 + b), also das Portgewicht x: ⅓ an den Fixpunkten der Schleifen, 0,3018 = β_sym² für M. Einseitig ist nur der Netto-Strom; ihn schließt der Austausch.
