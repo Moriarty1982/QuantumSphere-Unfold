@@ -1,0 +1,188 @@
+k533: Test H309, Drei-Kopf-Maschine auf dem Spinorband
+Startwert 20261130, 7200 Winkelschritte je Umlauf, 200 Ziehungen je Punkt, R = 1, s = sqrt(3)
+
+=== Teil 0: Ausnahmelagen im Ideal und unter Stoerung (K0a, K0b) ===
+Ideal: Lagen (Grad, Paar): [(30.0, (0, 1)), (90.0, (1, 2)), (150.0, (0, 2)), (210.0, (0, 1)), (270.0, (1, 2)), (330.0, (0, 2))]
+Ideal: Abstaende (Grad): [60.0, 60.0, 60.0, 60.0, 60.0, 60.0]
+
+[P1 gekruemmte Linien]  eps | Anteil genau 6 richtig | Anteil reduziertes Wort richtig | Anzahl min/max | alle gerade | mittl. Winkelversatz (Grad)
+   0.00 |  0.115 |  0.115 | 1/6 | False |   0.0000
+   0.01 |  1.000 |  1.000 | 6/6 | True |   0.1124
+   0.03 |  1.000 |  1.000 | 6/6 | True |   0.3238
+   0.10 |  1.000 |  1.000 | 6/6 | True |   1.0420
+   0.30 |  1.000 |  1.000 | 6/6 | True |   3.1996
+   1.00 |  1.000 |  1.000 | 6/6 | True |  11.7645
+  Schwelle eps* (groesstes eps des Gitters, bis zu dem alle Ziehungen richtig sind): None
+
+[P2 ungleiche Koepfe (gerade Linien)]  eps | Anteil genau 6 richtig | Anteil reduziertes Wort richtig | Anzahl min/max | alle gerade | mittl. Winkelversatz (Grad)
+   0.00 |  1.000 |  1.000 | 6/6 | True |   0.0000
+   0.01 |  1.000 |  1.000 | 6/6 | True |   0.1820
+   0.03 |  1.000 |  1.000 | 6/6 | True |   0.5769
+   0.10 |  1.000 |  1.000 | 6/6 | True |   1.9429
+   0.30 |  1.000 |  1.000 | 6/6 | True |   5.8804
+   1.00 |  1.000 |  1.000 | 6/6 | True |  19.1439
+  Schwelle eps* (groesstes eps des Gitters, bis zu dem alle Ziehungen richtig sind): 1.0
+
+[P3 versetztes Drehzentrum (gerade Linien)]  eps | Anteil genau 6 richtig | Anteil reduziertes Wort richtig | Anzahl min/max | alle gerade | mittl. Winkelversatz (Grad)
+   0.00 |  1.000 |  1.000 | 6/6 | True |   0.0000
+   0.01 |  0.565 |  0.565 | 4/6 | False |   0.0000
+   0.03 |  0.540 |  0.540 | 4/6 | False |   0.0000
+   0.10 |  0.600 |  0.600 | 4/6 | False |   0.0000
+   0.30 |  0.470 |  0.470 | 4/6 | False |   0.0000
+   1.00 |  0.410 |  0.410 | 4/6 | False |   0.0000
+  Schwelle eps* (groesstes eps des Gitters, bis zu dem alle Ziehungen richtig sind): 0.0
+
+Feineres Gitter zur Schwelle (Zusatz, nicht in der Vorab-Liste der eps):
+
+[P1 fein]  eps | Anteil genau 6 richtig | Anteil reduziertes Wort richtig | Anzahl min/max | alle gerade | mittl. Winkelversatz (Grad)
+   0.01 |  1.000 |  1.000 | 6/6 | True |   0.1124
+   0.02 |  1.000 |  1.000 | 6/6 | True |   0.2145
+   0.03 |  1.000 |  1.000 | 6/6 | True |   0.3238
+   0.05 |  1.000 |  1.000 | 6/6 | True |   0.5622
+   0.07 |  1.000 |  1.000 | 6/6 | True |   0.7459
+   0.10 |  1.000 |  1.000 | 6/6 | True |   1.0420
+   0.15 |  1.000 |  1.000 | 6/6 | True |   1.6483
+   0.20 |  1.000 |  1.000 | 6/6 | True |   2.3248
+   0.30 |  1.000 |  1.000 | 6/6 | True |   3.1996
+   0.50 |  1.000 |  1.000 | 6/6 | True |   5.3870
+   0.70 |  1.000 |  1.000 | 6/6 | True |   8.0555
+   1.00 |  1.000 |  1.000 | 6/6 | True |  11.7645
+  Schwelle eps* (groesstes eps des Gitters, bis zu dem alle Ziehungen richtig sind): 1.0
+
+[P1+P2 zusammen, fein]  eps | Anteil genau 6 richtig | Anteil reduziertes Wort richtig | Anzahl min/max | alle gerade | mittl. Winkelversatz (Grad)
+   0.01 |  1.000 |  1.000 | 6/6 | True |   0.2160
+   0.02 |  1.000 |  1.000 | 6/6 | True |   0.4236
+   0.03 |  1.000 |  1.000 | 6/6 | True |   0.6374
+   0.05 |  1.000 |  1.000 | 6/6 | True |   1.0666
+   0.07 |  1.000 |  1.000 | 6/6 | True |   1.4866
+   0.10 |  1.000 |  1.000 | 6/6 | True |   2.1165
+   0.15 |  1.000 |  1.000 | 6/6 | True |   3.3190
+   0.20 |  1.000 |  1.000 | 6/6 | True |   4.1739
+   0.30 |  1.000 |  1.000 | 6/6 | True |   6.3358
+   0.50 |  1.000 |  1.000 | 6/6 | True |  11.7824
+   0.70 |  1.000 |  1.000 | 6/6 | True |  16.2207
+   1.00 |  0.970 |  0.970 | 6/6 | True |  21.4303
+  Schwelle eps* (groesstes eps des Gitters, bis zu dem alle Ziehungen richtig sind): 0.7
+
+[P1+P3 zusammen, fein]  eps | Anteil genau 6 richtig | Anteil reduziertes Wort richtig | Anzahl min/max | alle gerade | mittl. Winkelversatz (Grad)
+   0.01 |  1.000 |  1.000 | 6/6 | True |   0.1106
+   0.02 |  1.000 |  1.000 | 6/6 | True |   0.2274
+   0.03 |  1.000 |  1.000 | 6/6 | True |   0.3343
+   0.05 |  1.000 |  1.000 | 6/6 | True |   0.5440
+   0.07 |  1.000 |  1.000 | 6/6 | True |   0.7993
+   0.10 |  1.000 |  1.000 | 6/6 | True |   1.0747
+   0.15 |  1.000 |  1.000 | 6/6 | True |   1.6522
+   0.20 |  1.000 |  1.000 | 6/6 | True |   2.1989
+   0.30 |  1.000 |  1.000 | 6/6 | True |   3.1301
+   0.50 |  1.000 |  1.000 | 6/6 | True |   5.5339
+   0.70 |  1.000 |  1.000 | 6/6 | True |   7.7336
+   1.00 |  0.995 |  1.000 | 6/8 | True |  11.0758
+  Schwelle eps* (groesstes eps des Gitters, bis zu dem alle Ziehungen richtig sind): 0.7
+
+K0a erfuellt: False
+K0b: Idealisierungsfehler der Winkel bei eps = 0,1 (P1): 1.042 Grad; Trefferfenster Klasse 3 = ein Zehntel = 0.104 Grad
+     Versatz je eps (P1, Grad): {0.0: 0.0, 0.01: 0.1124, 0.03: 0.3238, 0.1: 1.042, 0.3: 3.1996, 1.0: 11.7645}
+     Verhaeltnis Versatz/eps (Grad je Einheit): {0.01: 11.24, 0.03: 10.79, 0.1: 10.42, 0.3: 10.67, 1.0: 11.76}
+
+[P5 Rauschen auf den Kopfhoehen]  eps | rohe Wechsel je Umlauf (Mittel) | Anteil Umlaeufe mit richtig dekodiertem Wort (Buendel < 30 Grad)
+   0.01 |      63.0 |  1.000 | Abstand Mitte zwischen zwei Lagen in Sigma:   61.24
+   0.03 |     189.9 |  1.000 | Abstand Mitte zwischen zwei Lagen in Sigma:   20.41
+   0.10 |     633.3 |  1.000 | Abstand Mitte zwischen zwei Lagen in Sigma:    6.12
+   0.30 |    1954.3 |  1.000 | Abstand Mitte zwischen zwei Lagen in Sigma:    2.04
+   1.00 |    7115.5 |  0.000 | Abstand Mitte zwischen zwei Lagen in Sigma:    0.61
+
+=== Teil (a): Zaehlung 2 <-> 3 (Ka1) und Raster (P4) ===
+Kontinuum ideal: Winkelschritte mit zwei Koepfen auf einer Linie 6 von 100000 (Anteil 6.0e-05); drei Linien sonst
+Kontinuum P1 eps=0,1: Winkelschritte mit zwei Koepfen auf einer Linie 6 von 100000 (Anteil 6.0e-05); drei Linien sonst
+Kontinuum P2 eps=0,1: Winkelschritte mit zwei Koepfen auf einer Linie 6 von 100000 (Anteil 6.0e-05); drei Linien sonst
+Raster: a/s | eps(P4) | Anteil 1 Linie | 2 Linien | 3 Linien | Lagen richtig dekodiert (Anteil Zentren)
+   0.50 | 0.00 | 0.0000 | 0.4701 | 0.5299 |  1.00
+   0.50 | 0.10 | 0.0000 | 0.5028 | 0.4972 |  1.00
+   0.50 | 0.30 | 0.0000 | 0.4938 | 0.5062 |  1.00
+   0.20 | 0.00 | 0.0000 | 0.1717 | 0.8283 |  1.00
+   0.20 | 0.10 | 0.0000 | 0.1871 | 0.8129 |  1.00
+   0.20 | 0.30 | 0.0000 | 0.1881 | 0.8119 |  1.00
+   0.10 | 0.00 | 0.0000 | 0.0986 | 0.9014 |  1.00
+   0.10 | 0.10 | 0.0000 | 0.0948 | 0.9052 |  1.00
+   0.10 | 0.30 | 0.0000 | 0.0991 | 0.9009 |  1.00
+   0.05 | 0.00 | 0.0000 | 0.0478 | 0.9522 |  1.00
+   0.05 | 0.10 | 0.0000 | 0.0484 | 0.9516 |  1.00
+   0.05 | 0.30 | 0.0000 | 0.0510 | 0.9490 |  1.00
+   0.01 | 0.00 | 0.0000 | 0.0094 | 0.9906 |  1.00
+   0.01 | 0.10 | 0.0000 | 0.0089 | 0.9911 |  1.00
+   0.01 | 0.30 | 0.0000 | 0.0103 | 0.9897 |  1.00
+
+A8 Rastertypen: Hoehe (Typ A, zwei Linien) = 1,5 R; Linienabstand Typ B (drei Linien) = (sqrt3/2) R; Verhaeltnis sqrt(3)
+  Naeherungsbrueche p/q fuer sqrt(3) und Restfehler |sqrt3 - p/q| (beide Typen zugleich nur naeherungsweise):
+    2/1: 2.68e-01
+    5/3: 6.54e-02
+    7/4: 1.79e-02
+    19/11: 4.78e-03
+    26/15: 1.28e-03
+    71/41: 3.43e-04
+    97/56: 9.20e-05
+
+=== Rollen ohne Schlupf auf dem Dreiecksgitter ===
+1000 Zufallswege (20..200 Schritte): Kopf k immer auf Farbe k: True
+  Rueckkehr auf das Startdreieck 1727 mal, davon mit jedem Kopf auf seiner Ecke: 1727
+  verschiedene besuchte Dreiecke insgesamt: 1432
+  Linienzahl in den Rastlagen, Linien parallel zu einer Gitterkante (Typ A): [2]
+  Linienzahl in den Rastlagen, Linien senkrecht zu einer Gitterkante (Typ B): [3]
+P6 Kegel mit n Dreiecken um die Spitze: n | Koepfe wegunabhaengig (Dreifaerbung) | Spinorphase eines Umlaufs um die Spitze gegen flach, exp(i(n-6)pi/6)
+  n= 3 | False | 270 Grad
+  n= 4 | True | 300 Grad
+  n= 5 | False | 330 Grad
+  n= 6 | True |   0 Grad  (gleich flach)
+  n= 7 | False |  30 Grad
+  n= 8 | True |  60 Grad
+  n= 9 | False |  90 Grad
+  n=10 | True | 120 Grad
+  n=11 | False | 150 Grad
+  n=12 | True | 180 Grad
+
+=== Teil (b): Paket V ===
+Kb1: verschiedene besuchte Zellen (Linie, Zelle) nach n Umlaeufen; a = 0,1 s, Zellenlaenge = a, 360 Schritte je Umlauf
+  reine Drehung: [(1, 46), (10, 46), (100, 46), (1000, 46)]
+  Drehung mit Vorschub 3 s je Umlauf: [(1, 137), (10, 1271), (100, 12611), (1000, 126011)]
+  Rollen laengs einer Linie (besuchte Gitterpunkte): [(1, 5), (10, 32), (100, 302), (1000, 3002)]
+
+Kb3 mit Vorschub auf gekruemmten Linien (P1): Anteil der Umlaeufe mit richtigem Wort, 5 Flaechen x 200 Umlaeufe, Vorschub 3 s je Umlauf
+  eps=0.01:  1.000
+  eps=0.02:  1.000
+  eps=0.03:  1.000
+  eps=0.05:  1.000
+  eps=0.07:  1.000
+  eps=0.10:  1.000
+  eps=0.15:  1.000
+  eps=0.20:  1.000
+  eps=0.30:  1.000
+  eps=0.50:  1.000
+  eps=0.70:  1.000
+  eps=1.00:  0.979
+
+Kb4: Nachwirkung eines umgedrehten Bits (256 Regeln f(L1, L2, S_alt), 20 Zufallsbaender, N = 400, Bit bei Zelle 50 auf Linie A)
+  Fall | d | Regeln mit Nachwirkung > d Zellen | Regeln mit Nachwirkung bis zum Bandende | groesste Reichweite bei den uebrigen
+  LL | 1 |   0 |   0 | 1
+  LL | 2 |   0 |   0 | 2
+  LL | 3 |   0 |   0 | 3
+  LL | 5 |   0 |   0 | 5
+  LS | 1 |   0 |   0 | 1
+  LS | 2 |   0 |   0 | 2
+  LS | 3 |   0 |   0 | 3
+  LS | 5 |   0 |   0 | 5
+  SL | 1 | 172 |  12 | 18
+  SL | 2 | 182 |  12 | 34
+  SL | 3 | 142 |  12 | 30
+  SL | 5 | 137 |  12 | 80
+  Fall SL bei konstantem zweitem Eingang und konstantem Altband: groesste Periode der Zustandsfolge ueber alle Regeln und Starts
+    d=1: groesste Periode 2 (Schranke 2^d = 2, vorab d*2^d = 2)
+    d=2: groesste Periode 4 (Schranke 2^d = 4, vorab d*2^d = 8)
+    d=3: groesste Periode 6 (Schranke 2^d = 8, vorab d*2^d = 24)
+    d=5: groesste Periode 10 (Schranke 2^d = 32, vorab d*2^d = 160)
+
+Kb5: Regel 110 mit Bitpaaren aus Dreikopf-Schritten (Fall LL ueber Linien hinweg)
+  Fenster W = 64, 64 Schritte: Dreikopf-Maschine gleich direkter Regel 110 in allen Zellen: True
+  Fenster W = 128, 64 Schritte: Dreikopf-Maschine gleich direkter Regel 110 in allen Zellen: True
+  Einschraenkung: grosses Fenster (128) auf kleines (64) nach 24 Schritten, Zellen im Abhaengigkeitskegel gleich: True; ausserhalb des Kegels verschieden (erwartet): True
+
+Ende k533.

@@ -1,0 +1,37 @@
+====================================================================================================
+k526  Abhängigkeitskarte als differenzierbares Netz (Erkundung)
+====================================================================================================
+
+Teil 1a: Vorwärtslauf gegen Register (größte relative Abweichung): 3.7e-03 (gedruckte Rundung, wie k525)
+Teil 1b: Autograd-Elastizitäten gegen k525 (Finite Differenzen, auf 6 Stellen gerundet): größte Abweichung 5.0e-07 (Voll sin²θ₁₂ nach lam: -0.063234 gegen -0.063234)
+Teil 1c: mit φ als Knoten aus m_e/m_μ und K: größte Abweichung zu den totalen Elastizitäten von k525 5.5e-07
+
+Teil 2 (Erkundung, nicht blind): Zug der heutigen Daten an den gesetzten Größen; Register bleibt unverändert
+  Am Registerpunkt (Setzungen wie festgeschrieben):
+    H15 m_W [GeV]            Abstand  -0.13 σ  (PDG 2026)
+    H96 Ω_m                  Abstand  +0.51 σ  (DESI DR2 BAO)
+    Voll sin²θ₁₂             Abstand  +0.07 σ  (JUNO 2026)
+    Voll sin²θ₁₃             Abstand  -1.22 σ  (NuFIT 6.1)
+    Voll sin²θ₂₃             Abstand  +1.44 σ  (NuFIT 6.1 (oberer Fehler, Modell liegt oberhalb))
+    H227 m_τ Koide [MeV]     Abstand  +0.43 σ  (PDG)
+    χ² = 4.03 bei 6 Daten, 0 angepassten Setzungen
+  Bestanpassung der vier Setzungen an diese sechs Daten (nur zur Orientierung):
+    beta  gesetzt 0.549405641  bevorzugt 0.5494269721 ± 0.000177  → Setzung liegt -0.12 σ daneben
+    K     gesetzt 0.6666666667  bevorzugt 0.6666644628 ± 5.08e-06  → Setzung liegt +0.43 σ daneben
+    lam   gesetzt 0.6666666667  bevorzugt 0.7089286395 ± 0.0559  → Setzung liegt -0.76 σ daneben
+    a0    gesetzt 30  bevorzugt 28.18077407 ± 11.4  → Setzung liegt +0.16 σ daneben
+    χ² = 2.25; Reste: m_W -0.01σ, Ω_m +0.51σ, sin²θ₁₂ +0.01σ, sin²θ₁₃ +0.03σ, sin²θ₂₃ +1.41σ, m_τ -0.00σ
+  Korrelationen der bevorzugten Werte:
+    +1.00 +0.00 +0.00 +0.00
+    +0.00 +1.00 -0.00 +0.00
+    +0.00 -0.00 +1.00 +0.72
+    +0.00 +0.00 +0.72 +1.00
+  Einzelne Daten allein (jeweils eine Setzung frei):
+    H15 m_W [GeV]            allein: beta = 0.54942902 ± 0.00018  (gesetzt 0.54940564)
+    H96 Ω_m                  allein: beta = 0.54543561 ± 0.0079  (gesetzt 0.54940564)
+    H227 m_τ Koide [MeV]     allein: K = 0.66666446 ± 5.1e-06  (gesetzt 0.66666667)
+  Zwei Lesarten für m_τ: H102 (über β) und Koide (über K):
+    H102 m_τ [MeV]           1777.134 MeV  (+2.27 σ gegen PDG)
+    H227 m_τ Koide [MeV]     1776.969 MeV  (+0.43 σ gegen PDG)
+
+Ende Teil 1/2.

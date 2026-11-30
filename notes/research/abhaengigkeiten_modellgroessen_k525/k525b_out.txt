@@ -1,0 +1,19 @@
+k525b_gegenprobe.wl, ausgeführt am 30.11.2026 über den Wolfram-Evaluator (Wolfram Language, maschinengenaue FindRoot-Läufe).
+Warnung des Vorab-Prüfers (kein Rechenfehler): Symbol::undefined2 "Global symbols K0, T, Cm, P, V, P2, NC, B ... are undefined"
+  (die Symbole werden im selben Lauf vor Gebrauch definiert). Ein erster Lauf ohne ?NumericQ-Wrapper lieferte falsche Wurzeln
+  (Sort auf symbolischen Ausdrücken); korrigiert, unten nur der korrigierte Lauf. Keine Meldungen von FindRoot im korrigierten Lauf
+  außer der Sammelmeldung General::messages (betrifft die Vorab-Warnung).
+
+A1 Omega_m=beta^2: E_beta = 2
+A2 H9: E_beta = 2,  E_s13 (s13=0.02215) = 0.0226517
+A3 m_W: Wert 80.36148553,  E_beta = 0.296714,  E_mZ = 1
+A4 H227 Sum m_nu = 59.2982 meV;  E_phi = -0.0231523,  E_K = -0.111173,  E_dm31 = 0.5
+    m1: E_phi = -0.328364,  E_K = 11.1029
+A5 phi aus m_e/m_mu = 0.0395773;  E_me = 0.450042,  E_K = 20.7555
+A6 H102 m_tau = 1777.13;  E_beta = 0.425488
+A7 Koide m_tau = 1776.97;  E_K = 6.64562
+B1 volles Modell: sin2th12, sin2th23, sin2th13 = {0.304046, 0.494488, 0.0217967}
+B2 Elastizitaeten nach phi (s12, s23, s13): {-0.101518, -0.0167571, 1.14147}
+B3 Elastizitaeten nach lam (s12, s23, s13): {-0.0632335, -0.0127721, 0.4244}
+C1 N-hat - 1 ist homogen vom Grad 1 in w: {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+Out[1]= Null

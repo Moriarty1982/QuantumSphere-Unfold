@@ -1,0 +1,195 @@
+==============================================================================================================
+k525  Abhängigkeiten der Registerzeilen v5.7.0 (Erkundung)
+==============================================================================================================
+
+1. Kontrolle gegen das Register (gedruckte Rundung)
+  H227 Σm_ν [meV]              Modell      59.298174   Register    59.300000   rel. -3.1e-05
+  H227 m₁ [meV]                Modell       0.378922   Register     0.379000   rel. -2.1e-04
+  H227 m₂ [meV]                Modell       8.807940   Register     8.808000   rel. -6.8e-06
+  H227 m₃ [meV]                Modell      50.111312   Register    50.110000   rel. +2.6e-05
+  H227 m_β [meV]               Modell       8.867666   Register     8.870000   rel. -2.6e-04
+  H227 m_ββ min [meV]          Modell       1.285284   Register     1.290000   rel. -3.7e-03
+  H227 m_ββ max [meV]          Modell       4.003813   Register     4.000000   rel. +9.5e-04
+  H100 R (A)                   Modell       0.030839   Register     0.030839   rel. +1.3e-05
+  H9 sin²θ₁₂                   Modell       0.308684   Register     0.308620   rel. +2.1e-04
+  H176 sin²θ₁₂                 Modell       0.301852   Register     0.301900   rel. -1.6e-04
+  H176 sin²θ₂₃                 Modell       0.495371   Register     0.495400   rel. -5.8e-05
+  H176 sin²θ₁₃                 Modell       0.022294   Register     0.022300   rel. -2.7e-04
+  H176 |sin δ|                 Modell       0.977079   Register     0.977000   rel. +8.1e-05
+  K2-min sin²θ₁₂ (gepinnt)     Modell       0.319508   Register     0.319500   rel. +2.6e-05
+  K2-min sin²θ₁₂ (tan φ)       Modell       0.319826   Register     0.319800   rel. +8.1e-05
+  H207 sin²θ₂₃                 Modell       0.494453   Register     0.494450   rel. +5.9e-06
+  H207 sin²θ₁₃                 Modell       0.021642   Register     0.021640   rel. +9.1e-05
+  Voll sin²θ₁₂                 Modell       0.304046   Register     0.304050   rel. -1.4e-05
+  Voll sin²θ₂₃                 Modell       0.494488   Register     0.494490   rel. -4.9e-06
+  Voll sin²θ₁₃                 Modell       0.021797   Register     0.021800   rel. -1.5e-04
+  Voll δ_CP [Grad]             Modell     101.510637   Register   101.500000   rel. +1.0e-04
+  H96 Ω_m                      Modell       0.301847   Register     0.301850   rel. -1.1e-05
+  H15 m_W [GeV]                Modell      80.361486   Register    80.361500   rel. -1.8e-07
+  H102 m_τ [MeV]               Modell    1777.134155   Register  1777.134000   rel. +8.7e-08
+  H227 m_τ Koide [MeV]         Modell    1776.969027   Register  1776.969000   rel. +1.5e-08
+  Hinweis: H9 ist im Register mit β aus gerundeten Eingaben gedruckt (k358); m_ββ min 1,285 rundet auf 1,29.
+
+2. Elastizitäten ∂ln y/∂ln p (h = 1e-05); größte Abweichung zu h = 0.0001: 1.5e-06
+                                   beta        K      phi       me      mmu     mtau     dm31      f12      f13       mZ      lam       a0    xH176
+  H227 Σm_ν [meV]                     ·   -0.111   -0.023        ·        ·        ·    0.500        ·        ·        ·        ·        ·        ·
+  H227 m₁ [meV]                       ·   11.103   -0.328        ·        ·        ·    0.500        ·        ·        ·        ·        ·        ·
+  H227 m₂ [meV]                       ·   -1.230   -0.142        ·        ·        ·    0.500        ·        ·        ·        ·        ·        ·
+  H227 m₃ [meV]                       ·    0.001   -0.000        ·        ·        ·    0.500        ·        ·        ·        ·        ·        ·
+  H227 m_β [meV]                      ·   -0.350   -0.042        ·        ·        ·    0.500    0.148    0.348        ·        ·        ·        ·
+  H227 m_ββ min [meV]                 ·   -4.749   -0.226        ·        ·        ·    0.500    2.146   -0.900        ·        ·        ·        ·
+  H227 m_ββ max [meV]                 ·   -0.100   -0.115        ·        ·        ·    0.500    0.632    0.259        ·        ·        ·        ·
+  H100 R (A)                          ·   -2.505        ·   -0.050    0.932   -0.883        ·        ·        ·        ·        ·        ·        ·
+  H9 sin²θ₁₂                      2.000        ·        ·        ·        ·        ·        ·        ·    0.023        ·        ·        ·        ·
+  H176 sin²θ₁₂                        ·        ·        ·   -0.004    0.041   -0.037        ·        ·        ·        ·        ·        ·   -0.107
+  H176 sin²θ₂₃                        ·        ·        ·   -0.000    0.004   -0.004        ·        ·        ·        ·        ·        ·   -0.014
+  H176 sin²θ₁₃                        ·        ·        ·    0.017   -0.183    0.166        ·        ·        ·        ·        ·        ·    1.097
+  H176 |sin δ|                        ·        ·        ·   -0.001    0.011   -0.010        ·        ·        ·        ·        ·        ·   -0.022
+  K2-min sin²θ₁₂ (gepinnt)            ·        ·   -0.017   -0.000    0.001   -0.001        ·        ·   -0.026        ·        ·        ·        ·
+  K2-min sin²θ₁₂ (tan φ)              ·        ·   -0.045   -0.001    0.007   -0.007        ·        ·        ·        ·        ·        ·        ·
+  H207 sin²θ₂₃                        ·        ·   -0.017   -0.001    0.005   -0.004        ·        ·        ·        ·        ·        ·        ·
+  H207 sin²θ₁₃                        ·        ·    1.131    0.020   -0.226    0.207        ·        ·        ·        ·        ·        ·        ·
+  Voll sin²θ₁₂                        ·        ·   -0.102   -0.003    0.039   -0.035        ·        ·        ·        ·   -0.063   -0.041        ·
+  Voll sin²θ₂₃                        ·        ·   -0.017   -0.001    0.005   -0.004        ·        ·        ·        ·   -0.013    0.003        ·
+  Voll sin²θ₁₃                        ·        ·    1.141    0.021   -0.228    0.208        ·        ·        ·        ·    0.424   -0.083        ·
+  Voll δ_CP [Grad]                    ·        ·    0.054    0.003   -0.023    0.020        ·        ·        ·        ·    0.087    0.094        ·
+  H96 Ω_m                         2.000        ·        ·        ·        ·        ·        ·        ·        ·        ·        ·        ·        ·
+  H15 m_W [GeV]                   0.297        ·        ·        ·        ·        ·        ·        ·        ·    1.000        ·        ·        ·
+  H102 m_τ [MeV]                  0.425        ·        ·   -0.057    1.057        ·        ·        ·        ·        ·        ·        ·        ·
+  H227 m_τ Koide [MeV]                ·    6.646        ·    0.088    0.912        ·        ·        ·        ·        ·        ·        ·        ·
+
+3. Kette φ ← (m_e, m_μ, K) unter J (φ = π/12 − θ_e, θ_e aus m_e/m_μ)
+  ∂ln φ/∂ln me   = +0.4500
+  ∂ln φ/∂ln mmu  = -0.4500
+  ∂ln φ/∂ln K    = +20.7555
+  (m_τ geht in φ nicht ein; φ trägt also die Information aus m_e/m_μ, m_τ wirkt nur über die Mischungsfits und H100.)
+  Totale Elastizitäten (φ läuft mit), nur Spalten m_e, m_μ, K:
+  H227 Σm_ν [meV]                 -0.010     0.010    -0.592
+  H227 m₁ [meV]                   -0.148     0.148     4.288
+  H227 m₂ [meV]                   -0.064     0.064    -4.169
+  H227 m₃ [meV]                   -0.000     0.000     0.000
+  H227 m_β [meV]                  -0.019     0.019    -1.230
+  H227 m_ββ min [meV]             -0.102     0.102    -9.436
+  H227 m_ββ max [meV]             -0.052     0.052    -2.479
+  H100 R (A)                      -0.050     0.932    -2.505
+  H9 sin²θ₁₂                       0.000     0.000     0.000
+  H176 sin²θ₁₂                    -0.004     0.041     0.000
+  H176 sin²θ₂₃                    -0.000     0.004     0.000
+  H176 sin²θ₁₃                     0.017    -0.183     0.000
+  H176 |sin δ|                    -0.001     0.011     0.000
+  K2-min sin²θ₁₂ (gepinnt)        -0.008     0.009    -0.355
+  K2-min sin²θ₁₂ (tan φ)          -0.021     0.028    -0.943
+  H207 sin²θ₂₃                    -0.008     0.012    -0.347
+  H207 sin²θ₁₃                     0.529    -0.736    23.479
+  Voll sin²θ₁₂                    -0.049     0.084    -2.107
+  Voll sin²θ₂₃                    -0.008     0.012    -0.348
+  Voll sin²θ₁₃                     0.535    -0.742    23.692
+  Voll δ_CP [Grad]                 0.028    -0.048     1.129
+  H96 Ω_m                          0.000     0.000     0.000
+  H15 m_W [GeV]                    0.000     0.000     0.000
+  H102 m_τ [MeV]                  -0.057     1.057     0.000
+  H227 m_τ Koide [MeV]             0.088     0.912     6.646
+
+4. Wirkung von 1σ jeder gemessenen bzw. angepassten Eingabe (Δy, relativ in ppm)
+                                     phi        me       mmu      mtau      dm31       f12       f13        mZ     xH176
+  H227 Σm_ν [meV]                   -0.5         ·         ·         ·    4082.0         ·         ·         ·         ·
+  H227 m₁ [meV]                     -6.5         ·         ·         ·    4082.0         ·         ·         ·         ·
+  H227 m₂ [meV]                     -2.8         ·         ·         ·    4082.0         ·         ·         ·         ·
+  H227 m₃ [meV]                        ·         ·         ·         ·    4082.0         ·         ·         ·         ·
+  H227 m_β [meV]                    -0.8         ·         ·         ·    4082.0    3116.4    8667.2         ·         ·
+  H227 m_ββ min [meV]               -4.5         ·         ·         ·    4082.0   45240.1  -22408.4         ·         ·
+  H227 m_ββ max [meV]               -2.3         ·         ·         ·    4082.0   13324.7    6453.2         ·         ·
+  H100 R (A)                           ·         ·         ·     -44.7         ·         ·         ·         ·         ·
+  H9 sin²θ₁₂                           ·         ·         ·         ·         ·         ·     564.3         ·         ·
+  H176 sin²θ₁₂                         ·         ·         ·      -1.9         ·         ·         ·         ·   -2172.9
+  H176 sin²θ₂₃                         ·         ·         ·      -0.2         ·         ·         ·         ·    -285.0
+  H176 sin²θ₁₃                         ·         ·         ·       8.4         ·         ·         ·         ·   22295.1
+  H176 |sin δ|                         ·         ·         ·      -0.5         ·         ·         ·         ·    -452.8
+  K2-min sin²θ₁₂ (gepinnt)          -0.3         ·         ·      -0.1         ·         ·    -643.5         ·         ·
+  K2-min sin²θ₁₂ (tan φ)            -0.9         ·         ·      -0.3         ·         ·         ·         ·         ·
+  H207 sin²θ₂₃                      -0.3         ·         ·      -0.2         ·         ·         ·         ·         ·
+  H207 sin²θ₁₃                      22.3         ·         ·      10.5         ·         ·         ·         ·         ·
+  Voll sin²θ₁₂                      -2.0         ·         ·      -1.8         ·         ·         ·         ·         ·
+  Voll sin²θ₂₃                      -0.3         ·         ·      -0.2         ·         ·         ·         ·         ·
+  Voll sin²θ₁₃                      22.5         ·         ·      10.5         ·         ·         ·         ·         ·
+  Voll δ_CP [Grad]                   1.1         ·         ·       1.0         ·         ·         ·         ·         ·
+  H96 Ω_m                              ·         ·         ·         ·         ·         ·         ·         ·         ·
+  H15 m_W [GeV]                        ·         ·         ·         ·         ·         ·         ·      21.9         ·
+  H102 m_τ [MeV]                       ·         ·         ·         ·         ·         ·         ·         ·         ·
+  H227 m_τ Koide [MeV]                 ·         ·         ·         ·         ·         ·         ·         ·         ·
+
+5. Diskrete Setzungen: Umklappen
+  Basis volles Modell (SÂ: Â = +1, N̂ s_b = +1, Z01, Ebene G_anti)
+      sin²θ₁₂                          0.30405
+      sin²θ₁₃                          0.0218
+      sin²θ₂₃                          0.49449
+      δ_CP [Grad]                      101.51
+      |U_e1|²                          0.68078
+  SÂ umgeklappt (Â = −1, Störung P → −P)
+      sin²θ₁₂                          0.34434
+      sin²θ₁₃                          0.01012
+      sin²θ₂₃                          0.50399
+      δ_CP [Grad]                      71.96
+      |U_e1|²                          0.64902
+  N̂-Platzierung umgeklappt (s_b = −1)
+      sin²θ₁₂                          0.31353
+      sin²θ₁₃                          0.00828
+      sin²θ₂₃                          0.50547
+      δ_CP [Grad]                      255.91
+      |U_e1|²                          0.68078
+  Beide umgeklappt (Â = −1, s_b = −1)
+      sin²θ₁₂                          0.33592
+      sin²θ₁₃                          0.02267
+      sin²θ₂₃                          0.49377
+      δ_CP [Grad]                      279.27
+      |U_e1|²                          0.64902
+  Wörterbuch Z01 → Z11 (a = −30° + x/2)
+      sin²θ₁₂                          0.30501
+      sin²θ₁₃                          0.02193
+      sin²θ₂₃                          0.49438
+      δ_CP [Grad]                      100.79
+      |U_e1|²                          0.67975
+  Ebene G_anti → K₂ allein (a = 0, gleiche Stärke)
+      sin²θ₁₂                          0.31935
+      sin²θ₁₃                          0.02292
+      sin²θ₂₃                          0.49356
+      δ_CP [Grad]                      91.08
+      |U_e1|²                          0.66505
+  Ohne Störung (κ = 0)
+      sin²θ₁₂                          0.32369
+      sin²θ₁₃                          0.01426
+      sin²θ₂₃                          0.5
+      δ_CP [Grad]                      90.0
+      |U_e1|²                          0.66667
+  Setzung S1 (H125, sin δ < 0) gegen Spiegelwahl
+      mit S1                           258.49
+      ohne S1 (Modellzahl)             101.51
+  H227 Basis (Re-Sektor π/6 − φ)
+      Σm_ν [meV]                       59.3
+      m₁,m₂,m₃ [meV]                   (0.379, 8.808, 50.111)
+      m_β [meV]                        8.868
+      R                                0.030839
+      Ordnung                          normal
+  H227 Zweig umgeklappt (Re-Sektor π/6 + φ; verletzt N̂ reell, r76.9)
+      Σm_ν [meV]                       62.36
+      m₁,m₂,m₃ [meV]                   (0.659, 11.589, 50.114)
+      m_β [meV]                        9.792
+      R                                0.053318
+      Ordnung                          normal
+  H227 Sektoren getauscht (Neutrinos auf π/12 − φ, gegen H99)
+      Σm_ν [meV]                       53.1
+      m₁,m₂,m₃ [meV]                   (0.014, 2.98, 50.11)
+      m_β [meV]                        7.61
+      R                                0.003535
+      Ordnung                          normal
+  Zählpostulat → Rapiditätslesart β = ½ ln 3 (H271, nur Alternativlesart)
+      β                                0.549306
+      m_W [GeV]                        80.3572
+      Ω_m                              0.30174
+      H9 sin²θ₁₂                       0.30857
+      H102 m_τ [MeV]                   1776.997
+  Postulat J aus (K frei): K = 0,665 bzw. 0,668 (Beispiele)
+      K = 0.665                        {'Σm_ν': 59.31, 'Voll sin²θ₁₂': 0.30405, 'm_τ Koide': 1747.7}
+      K = 0.668                        {'Σm_ν': 59.29, 'Voll sin²θ₁₂': 0.30405, 'm_τ Koide': 1800.75}
+
+Ende k525.

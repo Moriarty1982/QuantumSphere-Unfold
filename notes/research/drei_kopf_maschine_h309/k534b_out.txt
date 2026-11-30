@@ -1,0 +1,28 @@
+k534b: Wolfram-Gegenprobe zu H310 (ausgewertet am 30.11.2026 ueber den Wolfram-Dienst, da lokal kein Kernel).
+Warnung des Kernels (kein Fehler): Symbol::undefined2 fuer lokal definierte Symbole.
+Rueckgabe (Print-Zeilen):
+
+C-A1 Hoehe gleich (Rest y): 0
+C-A1 Rest x = lam*(-2*a - phj + phS + Pi + 2*n*Pi) - 2*Cos[a]  (null <=> 2 Cos[a] = lam (Pi - 2 a + phS - phj + 2 Pi n))
+C1 lambda = 4: Kanaele L1, L2, S selbst = {1, 1, 0}
+C1 lambda = 2: Kanaele L1, L2, S selbst = {1, 1, 0}
+C1 lambda = 1001/1000: Kanaele L1, L2, S selbst = {1, 1, 0}
+C1 lambda = 1/2: Kanaele L1, L2, S selbst = {1, 1, 1}
+C1 lambda = 3/10: Kanaele L1, L2, S selbst = {1, 3, 1}
+C1 lambda = 1/5: Kanaele L1, L2, S selbst = {3, 3, 3}
+C1 lambda = 1/10: Kanaele L1, L2, S selbst = {7, 7, 5}
+C1 lambda = 1/20: Kanaele L1, L2, S selbst = {13, 13, 11}
+Schwellen L1 (n = 0..4, mit dphi = 4Pi/3): {0.283909, 0.148536, 0.101032, 0.0766187, 0.0617258}
+Schwellen L2 (n = 0..4, mit dphi = 2Pi/3): {0.415434, 0.176330, 0.113064, 0.0833258, 0.0660007}
+Schwellen S selbst (n = 1..5): {0.217234, 0.128375, 0.0913252, 0.0709135, 0.0579718}; n = 0: lam = 1 exakt (a = Pi/2): True
+Grenzlage lam -> Infinity: a -> {Pi/6, -1/6*Pi} fuer L1, L2 (Ausnahmelagen vom Typ SL)
+Kontrolle Referenz: Breite 320, Kante 320, rechte Kante bleibt fest: True
+S Ring N0 = 60, Naht fest, c = 0: erste Abweichung bei Schritt 41
+S Ring N0 = 60, Naht fest, c = 1: erste Abweichung bei Schritt None
+S Ring N0 = 60, Naht fest, c = 2: erste Abweichung bei Schritt None
+S Ring N0 = 60, Naht fest, c = 3: erste Abweichung bei Schritt None
+
+Offengelegt: Im ersten Aufruf endete die Saat mit 0; die rechte Kante der Referenz lag dadurch eine Zelle neben der des Rings,
+und alle vier Laeufe meldeten eine Abweichung bei Schritt 1 (Ausrichtungsfehler der Gegenprobe, kein Befund). Mit einer Saat, die
+mit 1 endet, stehen die Zeilen oben. Der Teil C war in beiden Aufrufen gleich.
+(Python bei lambda = 1 genau: S selbst 0 Kanaele; Wolfram prueft knapp daneben bei 1001/1000, weil lambda = 1 die Schwelle ist.)
