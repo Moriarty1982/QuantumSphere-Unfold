@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**30.11.2026, Test H301 (Higgs-Vakuum als Ablesung eines Fundamentalfelds):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: widerlegt als Quelle der Zahlen, keine Higgs-Zahl ohne neue Eingabe, keine zweite Übersetzung; als Lesart das negative Massenquadrat als Ablesung eines rotierenden Feldes. Register unverändert.
+
 **30.11.2026, Test H300 (zwei Bilder der Generationen zusammengeführt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, eine Bahn unter τ, Massen-Operator aus τ, keine Auswahl der Lage, Register unverändert.
 
 **30.11.2026, Companion-Runde v4.10.0-r84 (Lage der Generationen, H298 bis H300):** Forschungsstand, Offene-Probleme, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Strang angehalten, Lage bleibt gesetzt, Register unverändert, keine Veröffentlichung.
