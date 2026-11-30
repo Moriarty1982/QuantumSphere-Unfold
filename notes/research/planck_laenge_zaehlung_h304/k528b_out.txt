@@ -1,0 +1,13 @@
+(* Ausgabe von k528b_gegenprobe.wl, Wolfram-Kernel über MCP, 30.11.2026 *)
+Warnungen (Rückgabe, kein Ergebnis): Symbol::undefined2 für Fp (Linter-Hinweis, Fp wird im Skript gesetzt);
+General::munfl für Exp[-709...] (Summanden großer Spins unter Maschinengenauigkeit, vernachlässigbar).
+gamma_min = 0.127384023141, gamma_BI = 0.237532957966, gamma_L = 1.86469976461, beta_sym = 0.5494056410
+Asymptotik: ln N_M ~ 1.492463591 x + -0.67490938
+x = 34: ln N_M (Asympt.) = 50.06885, ln N_T = 27.72589, e(L1) = 0.47427
+x = 50: ln N_M (Asympt.) = 73.94827, ln N_T = 40.20254, e(L1) = 0.48904
+x = 100: ln N_M (Asympt.) = 148.5714, ln N_T = 80.40507, e(L1) = 0.49269
+x = 150: ln N_M (Asympt.) = 223.1946, ln N_T = 120.6076, e(L1) = 0.49390
+Verhältnis der Steigungen s0/(2 Pi gamma_min) - gamma_L = 0.*10^-29   (symbolischer Nullrest: gilt nach Definition s0 = 2 pi gamma_BI, keine unabhängige Prüfung)
+L1: l_T/l_M = gamma_L^(1/2) = 1.3655401;  L2: l_T/l_M = gamma_L^(-1/2) = 0.73231097;  thm:planck-photon gamma_L^(-3/2) = 0.39272326
+Vergleich mit k528 (Gitter h = 1e-3): ln N_M bei x = 34/50/100/150: 50.076/73.957/148.589/223.220 gegen Asymptotik 50.069/73.948/148.571/223.195
+(Abweichung = Gitterfehler 1,1e-4 der Steigung, halbiert sich mit h = 5e-4); e(L1) stimmt auf 3 Stellen.
