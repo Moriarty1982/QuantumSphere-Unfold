@@ -1,5 +1,8 @@
 # Quantum Sphaera Companion v5.8.0
 
+**Published on 30 November 2026 with the author's approval** (decision card 13:13 UTC): record https://zenodo.org/records/24685167, version DOI 10.5281/zenodo.24685167, concept DOI 10.5281/zenodo.19210728. Upload and publication with workflow `zenodo-v5-candidate.yml`, runs 46429975663 (upload) and 46430747993 (publish), paired run 46429640443, package source commit `501ea11260e3298c33e73156bbbc6ac095b32552` (merge of PR #528), full Companion only. Preview checked after publication (`zenodo-fix-preview.yml`, run 46431819276): `Quantum_Sphaera_Companion_v5_8_0_full.pdf`, nothing to fix. Published together and cross-linked: German preprint 0.7.0 (10.5281/zenodo.24685192), "One Object, Three Frames" 1.4.0 (10.5281/zenodo.24685199), QAM paper 1.1.0 (10.5281/zenodo.24685175). The notes below are kept as they were.
+
+
 **Reserved on 30 November 2026 with the author's approval** (decision card, 13:13 UTC, "Reservieren und veröffentlichen"): Zenodo draft 24685167, version DOI 10.5281/zenodo.24685167 (workflow "Zenodo Release", run 46426402012, new version of 24648448). From now on `deposition_id=24685167`. Companion articles reserved in the same step: German preprint 0.7.0 10.5281/zenodo.24685192 (run 46426554320), "One Object, Three Frames" 1.4.0 10.5281/zenodo.24685199 (run 46426559042), QAM paper 1.1.0 10.5281/zenodo.24685175 (run 46426405602; concept DOI of the QAM record 10.5281/zenodo.24655029). DOIs stamped in `qam/editions/v5_release.json`, metadata, `.zenodo.json`, `CITATION.cff`, `working-preamble.tex`, `DOI_ROLES`, the register (new frozen hash f5d49356…) and the articles. The text below is the preparation note.
 
 

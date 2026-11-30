@@ -2,9 +2,9 @@
 
 Dieses Wiki erschließt den **Quantum Sphaera Companion**: ein strukturorientiertes mathematisches Forschungsprojekt mit lokalen, bedingten und readout-abhängigen Aussagen. Es bietet Menschen und LLMs einen Einstieg, eine Quellenkarte und benannte Aussagegrenzen.
 
-**Öffentliche Baseline:** v5.7.0 vom 29. November 2026.
-[Version-DOI](https://doi.org/10.5281/zenodo.24648448),
-[Zenodo-Paket](https://zenodo.org/records/24648448). Vorgänger ist v5.6.0. Am selben Tag erschienen der deutsche Preprint 0.6.0 ([DOI](https://doi.org/10.5281/zenodo.24648449)), „One Object, Three Frames“ 1.3.0 ([DOI](https://doi.org/10.5281/zenodo.24648450)) und das QAM-Paper 1.0.0 ([DOI](https://doi.org/10.5281/zenodo.24655030)).
+**Öffentliche Baseline:** v5.8.0 vom 30. November 2026.
+[Version-DOI](https://doi.org/10.5281/zenodo.24685167),
+[Zenodo-Paket](https://zenodo.org/records/24685167). Vorgänger ist v5.7.0. Am selben Tag erschienen „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen für Materie, Eichstruktur und Raumzeitgeometrie“ 0.7.0 ([DOI](https://doi.org/10.5281/zenodo.24685192)), „One Object, Three Frames“ 1.4.0 ([DOI](https://doi.org/10.5281/zenodo.24685199)) und „What a Conclusion Rests On“ 1.1.0 ([DOI](https://doi.org/10.5281/zenodo.24685175)).
 
 ## Einstieg
 

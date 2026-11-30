@@ -5,14 +5,17 @@ unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. Regeln werden **hier
 
 ## Was dieses Repository ist
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum
-Sphaera“. Die öffentliche Baseline ist **v5.7.0** vom 2026-11-29
-(Version-DOI 10.5281/zenodo.24648448, Concept-DOI 10.5281/zenodo.19210728;
-Vorgänger v5.6.0, 10.5281/zenodo.24632437; davor v5.5.0, 10.5281/zenodo.24563811, v5.4.0, 10.5281/zenodo.24500009, v5.3.0, 10.5281/zenodo.24434403, und v5.2.0, 10.5281/zenodo.24294648).
+Sphaera“. Die öffentliche Baseline ist **v5.8.0** vom 2026-11-30
+(Version-DOI 10.5281/zenodo.24685167, Concept-DOI 10.5281/zenodo.19210728;
+Vorgänger v5.7.0, 10.5281/zenodo.24648448; davor v5.6.0, 10.5281/zenodo.24632437, v5.5.0, 10.5281/zenodo.24563811, v5.4.0, 10.5281/zenodo.24500009, v5.3.0, 10.5281/zenodo.24434403, und v5.2.0, 10.5281/zenodo.24294648).
+v5.8.0 bringt die Runden v4.10.0-r82 bis r86 (r82 Wand, Sprache ℂ ⊕ ℂ⁷, Lage H281–H295; r83 Achse E/B als Konvention H296/H297; r84 Lage der Generationen H298–H300, Strang angehalten; r85 Vorhersage-Register v5.8.0, alle Zeilen unverändert; r86 Higgs-Ablesungen, Abhängigkeitskarte k525–k527, Prüf-Qubit, Drei-Kopf-Maschine H301–H310, Register unverändert), nur der volle Companion; Paketquellstand
+501ea11260e3298c33e73156bbbc6ac095b32552 (Merge von PR #528), Tag v5.8.0. Am selben Tag veröffentlicht und gegenseitig verlinkt: deutscher Preprint 0.7.0 (10.5281/zenodo.24685192),
+„One Object, Three Frames“ 1.4.0 (10.5281/zenodo.24685199) und QAM-Paper 1.1.0 (10.5281/zenodo.24685175; Concept-DOI des QAM-Records 10.5281/zenodo.24655029)
+(`release/v5.8.0/README.md`). Das Register `register_v5_8_0.json` bleibt so, wie es im Paket veröffentlicht ist (Hash eingefroren).
 v5.7.0 bringt die Runden v4.10.0-r76 bis r81 (r76 Wände/Kopien/Zweigvorzeichen H237–H245, r77/r78 θ₁₂-Strang H246–H269 mit Korrektur zu H208 in r77.1a, r79 OP2-Erkundung H270, r80 Vorhersage-Register v5.7.0, r81 Nachtrag H271–H280 mit Setzung SÂ), erstmals nur der volle Companion ohne Physik-Ausgabe (1650 Seiten); Paketquellstand
 5ffa9429c734993414353fa45847d92496f46d53, Tag v5.7.0. Am selben Tag veröffentlicht und gegenseitig verlinkt: deutscher Preprint 0.6.0 (10.5281/zenodo.24648449),
 „One Object, Three Frames“ 1.3.0 (10.5281/zenodo.24648450) und das eigenständige QAM-Paper 1.0.0 (10.5281/zenodo.24655030, Quelle `paper/qam-standalone/`, Tag qam-paper-v1.0.0)
 (`release/v5.7.0/README.md`). Das Register `register_v5_7_0.json` bleibt so, wie es im Paket veröffentlicht ist (Hash eingefroren); der Paketquellstand steht hier und in der Release-Notiz.
-**In Vorbereitung (30.11.2026, nicht veröffentlicht, keine DOI reserviert):** v5.8.0 mit den Runden v4.10.0-r82 bis r86 (r82 Wand, Sprache ℂ ⊕ ℂ⁷, Lage H281–H295; r83 Achse E/B als Konvention H296/H297; r84 Lage der Generationen H298–H300, Strang angehalten; r85 Vorhersage-Register v5.8.0, alle Zeilen unverändert; r86 Higgs-Ablesungen, Abhängigkeitskarte k525–k527, Prüf-Qubit, Drei-Kopf-Maschine H301–H310, Register unverändert), zusammen mit Preprint 0.7.0, „One Object, Three Frames“ 1.4.0 und QAM-Paper 1.1.0 (`release/v5.8.0/README.md`). Reservierung nur mit Freigabe des Autors: Companion `new_version_of=24648448`, Preprint 24648449, OOTF 24648450, QAM-Paper 24655030.
 v5.6.0 bringt die Runden v4.10.0-r69 bis r75 mit dem ersten datierten Vorhersage-Register (r75) (1604/41 Seiten); Paketquellstand
 2635e037ef0e5d377c7bb2ca2ef229ba186f230f, Tag v5.6.0 (legt der Autor an). Am selben Tag veröffentlicht: deutscher Preprint 0.5.0
 (10.5281/zenodo.24632440) und Physik-Artikel „One Object, Three Frames“ 1.2.0 (10.5281/zenodo.24632621; Concept-DOI des Records 10.5281/zenodo.24539643).
