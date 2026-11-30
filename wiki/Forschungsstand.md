@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP4: Die zwei Bilder der Generationen sind eine Bahn (30.11.2026, Test H300/k517)
+**Trägt teilweise** (Vorab c78bb07 mit Bilanz; Bahn und Operator nicht blind, Umlauf, Spektrum auf ℂ⁷ und Auswahl der Lage blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H299, vom Autor gewählt.
+- **Eine Bahn:** ψ (Phase e^{2πi/3} auf den Richtungen, Kern fest) und g (Oktonion-Automorphismus der Ordnung 3, n_k ↦ n_{k+1}) geben den Automorphismus τ = ψ∘g, und die drei Felder aus H293 sind U_k = τ^k U₀. Das Bild aus H247 (ein Feld, drei Kopien-Phasen) ist dieselbe Bahn mit g = 1.
+- **Massen als Spektrum:** C = 1 + (1/√2)(e^{Iδ*}τ + (e^{Iδ*}τ)⁻¹) hat auf dem Spann der drei Richtungen genau das Spektrum des Zirkulanten des Modells. Das Elektron sitzt auf der g-festen Richtung (n₀ + n₁ + n₂)/√3. Die gemeinsame Parität vertauscht mit C; von den drei Vorzeichen aus H299 bleibt eines (Spektrum oder Spiegelbild).
+- **Keine Auswahl der Lage:** In beiden Lagen ist die Bahn mit der Prüfgleichung verträglich (σ = +1 ohne Gerade, −1 auf der Geraden, wie H293). Die Lage ist die Wahl von g zu ψ und bleibt gesetzt.
+- **Widerlegt:** Der Umlauf-Strom erzeugt die Verschiebung der Generationen nicht (Frequenzen 0, 1, √2). Der Kandidat „Re-Sektor auf der Strom-Geraden“ besteht die Prüfgleichung nicht (Rest 1 am Baum, |cos 12φ| am Registerpunkt).
+- **Nachträglich:** Auf allen sieben Richtungen hat C den leichtesten Wert dreimal und die anderen je zweimal (zweites Tripel auf der Strom-Geraden mit derselben Phase, Einzelzustand auf der vierten Richtung). Bedeutung offen.
+- **Stand:** Drei Runden in Folge „trägt teilweise“ ohne Grund für die Lage; Empfehlung, den Strang anzuhalten. Register unverändert, SÂ bleibt Setzung, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bilder_zusammen_h300/Ergebnis_H300_Bilder_Zusammen.md)
+
 ### OP4: Paritäts-Forderung gegen Massen-Lesart und N̂ geprüft (30.11.2026, Test H299/k516)
 **Trägt teilweise** (Vorab e503caa; volles Modell und starke Fassung blind, Vorzeichenregeln nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H298, vom Autor gewählt („erst prüfen“).
 - **Als Symmetrie trägt die Forderung nicht.** Massen-Lesart (H247), N̂ (H173) und Kopplung (H258) sind linear in den Amplituden. Die gemeinsame Parität gibt bei den geladenen Leptonen das Spiegelspektrum (Koide bleibt ⅔, m₂/m₃ = 0,525 statt 0,0595), bei den Neutrinos R = 0,0533 statt 0,0300 (51σ) und im vollen Modell sin²θ₁₃ = 0,65. Einzelne Paritäten zerstören schon Koide (K = ⅔ nur bei einheitlichem Vorzeichen).

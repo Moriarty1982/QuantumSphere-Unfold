@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**30.11.2026, Test H300 (zwei Bilder der Generationen zusammengeführt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, eine Bahn unter τ, Massen-Operator aus τ, keine Auswahl der Lage, Register unverändert.
+
 **30.11.2026, Test H299 (Paritäts-Forderung gegen Massen-Lesart und N̂):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Forderung trägt als Symmetrie nicht, Lesart aus H298 berichtigt, Register unverändert.
 
 **29.11.2026, Test H298 (Grund für die Lage der Generationen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Orthogonalität folgt aus der Prüfgleichung, Lage gleichwertig zu Einzel-Paritäten, Register unverändert.

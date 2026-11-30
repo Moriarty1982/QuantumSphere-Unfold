@@ -218,6 +218,13 @@ Setzung „eine Drehung“, gleichbedeutend mit „die Generationen stehen nicht
 Verträglichkeit mit der Kern-Definition aus H242 ist nicht geprüft. Register unverändert, SÂ bleibt Setzung, OP4 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
 
+**Test H300, 30.11.2026 (k517, trägt teilweise; Auswahl der Lage blind):** Für OP4. Die drei Felder auf drei Richtungen (H293) und das
+eine Feld mit drei Kopien-Phasen (H247) sind eine Bahn: U_k = τ^k U₀ mit τ = ψ∘g (ψ Phase e^{2πi/3}, g Automorphismus der Ordnung 3).
+Der Massen-Operator 1 + (1/√2)(e^{Iδ*}τ + invers) hat das Spektrum des Zirkulanten; das Elektron sitzt auf der g-festen Richtung.
+Die Zusammenführung wählt keine Lage (σ = ±1 je Lage wie H293); die Lage ist die Wahl von g. Der Umlauf-Strom erzeugt die Verschiebung
+nicht, der Kandidat „Re-Sektor auf der Strom-Geraden“ besteht die Prüfgleichung nicht. SÂ bleibt Setzung, OP4 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bilder_zusammen_h300/Ergebnis_H300_Bilder_Zusammen.md)
+
 **Test H299, 30.11.2026 (k516, trägt teilweise; volles Modell und starke Fassung blind):** Für OP4. Geprüft wurde die Paritäts-Forderung
 aus H298 gegen Massen-Lesart (H247), N̂ (H173) und Kopplung. Als Symmetrie trägt sie nicht: Die Ablesungen sind linear in den Amplituden,
 die gemeinsame Parität gibt das Spiegelspektrum (m₂/m₃ = 0,525), R = 0,0533 (51σ) und sin²θ₁₃ = 0,65. Berichtigung zu H298: Die Umeichung
