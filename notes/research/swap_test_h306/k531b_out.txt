@@ -1,0 +1,12 @@
+k531b_gegenprobe.wl, ausgeführt 30.11.2026 über den Wolfram-Kernel (MCP WolframLanguageEvaluator), in zwei Aufrufen
+(ein gemeinsamer Aufruf mit symbolischer Kovarianz lief in die 60-s-Grenze; daher Kovarianz mit festen Zahlen). Print-Ausgaben wörtlich:
+
+1. |<psi_M|psi_H>|^2 = E^(-(1/4) d^2/s^2);  -4 Log F = d^2/s^2
+2. Kovarianz {{1,3/5},{3/5,4}}: Rest -4 Log F - Delta.Inverse[Sigma].Delta = 0
+3. chi^2 (258,5 Grad) = 5.42518658475, p = 0.24638433; chi^2 (101,5 Grad) = 14.1172281072, p = 0.0069301594
+   Abweichung zu k531_out.txt (chi^2 direkt, 10 Stellen): 4.89 × 10^-11
+
+Warnungen: Teil 1 erzeugte interne Meldungen Optimization`MinimizationProblem::ctuc / GeometricOptimization::gcnstr
+(aus FullSimplify, ohne Text); Teil 2 MinValue::lpsub / MaxValue::lpsub (aus Integrate) und im Aufruf mit Großbuchstaben
+„Sg undefined“ (nur Lint-Warnung des Kernels zu globalen Symbolen). Ergebnisse 1. und 2. sind exakte symbolische Reste 0 bzw.
+geschlossene Formen; Rückgabewert Null.
