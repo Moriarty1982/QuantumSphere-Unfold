@@ -49,8 +49,14 @@
   nicht. Berichtigt die Begründung von H178 (J² = −1 gilt in 𝕊 für keinen der Tausche). Ordner `.../frame_tausch_quarks_h335/` mit Bilanz
   k376, H178, H328, H335. **Offen beim Autor (Weggabel):** kopienfeste Größe der Quarks suchen (Empfehlung, falls weiter) / Kopplung
   Kern–Bild (H330 hat einen solchen Term widerlegt) / anhalten.
-- **Nummern:** zuletzt vergeben H335, k562. Nächste freie H336, k563 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H335; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H336 (k563, k563b; Vorab be3c22f; PR #564 gemergt): kopienfeste Größe der Quarks, trägt teilweise.** Im farbigen Block ist kein Vektor
+  ψ-fest; kopienfest sind 36 quadratische Formen (4 je Bild), alle Tausche wirken darauf gleich. Das Sedenionen-Produkt zweier Felder
+  desselben Bilds liegt im Leptonblock mit kopienfestem Kern (Ablesung am Produkt: gesetzt). Tauschfeste a, b: a·b = −cos χ + sin χ·d ohne
+  e₈-Anteil, K_q = ⅓ + tan²χ/6; χ = relative Ladungsphase, frei. Keine Zahl, Up/Down nicht getrennt. Erster Lauf fehlerhaft (aufbewahrt).
+  Ordner `.../kopienfeste_groesse_quarks_h336/` mit Bilanz H335/H336. Autor 01.12. 23:47 MEZ: „suche danach“ = H337 (legt die Feldgleichung
+  χ fest?) läuft.
+- **Nummern:** zuletzt vergeben H336, k563. Nächste freie H337, k564 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H336; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
