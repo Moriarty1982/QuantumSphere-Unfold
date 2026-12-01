@@ -53,6 +53,18 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Frame-Tausch auf dem farbigen Block (01.12.2026, Test H335/k562)
+Auftrag des Autors (Weggabel H334; offene Frage aus k376: warum ist der Frame-Tausch nur bei Quarks gebrochen?). **Urteil: trägt teilweise.**
+An der Feldgleichung ist der Tausch bei den Quarks nicht gebrochen: Die Tausche X = ψ^k·S(θ₀)·C aus H322 und J3 aus H320 lassen jedes der
+drei Bilder des Leptonblocks (H328) fest und sind dort exakte Spiegelungen. Sie halten K = ⅔ bei den Leptonen fest, weil der Kern (1, e₈)
+unter dem Kopienwechsel ψ fest ist: Alle zulässigen Tausche geben denselben Kernwinkel 45°. Die Quark-Bilder haben keinen solchen Anteil.
+Ihr „Kernbild“ dreht ψ um 120°, und die feste Achse hängt an der Kopie (45°, 105°, 165°). Eine kopienfeste Größe K gibt es auf den Bildern
+nicht; die übertragene Ablesung gibt für ein Feld und seine Kopien drei Werte (⅔; 0,512; 2,821). Nicht erfüllt: Es folgt keine Zahl für
+K_d, K_u, und jeder Tausch vertauscht mit der Ladung Q_* (ein tauschfestes Feld ist halb Up, halb Down), trennt Up und Down also nicht.
+Berichtigung zu H178: „J² = −1 auf den Farbrichtungen“ gilt in den Sedenionen für keinen der Tausche; die Lesart bleibt, der Grund ist der
+fehlende kopienfeste Anteil. Offen ist jetzt: welche kopienfeste Größe der Quarks K ersetzt und welcher ladungsungerade Term sie festlegt.
+Festschreibung H333 und Register unverändert, OP3 und OP4 offen. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frame_tausch_quarks_h335/Ergebnis_H335_Frame_Tausch_Quarks.md).
+
 ### Mechanismus für die Reihe K = ⅔, ¾, 8/9 gesucht (01.12.2026, Erkundung H334/k561)
 Auftrag des Autors nach H333. **Erkundung, kein Test; Einstufung nach vorab festem Plan: nichts gefunden.** Die Reihe hat kompakte Formen:
 1 − K = ⅓, ¼, 1/9; K/(1 − K) = 2, 3, 8; und mit T = 1/(3K − 1) die arithmetische Folge **T = 1, 4/5, 3/5, also T = 1 − t/5** mit t = 0, 1, 2
