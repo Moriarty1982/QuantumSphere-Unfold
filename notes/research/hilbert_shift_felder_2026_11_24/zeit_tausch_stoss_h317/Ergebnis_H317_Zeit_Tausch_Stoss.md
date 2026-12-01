@@ -87,12 +87,12 @@ bleibt also gesetzt.
 | ½ ln 3 im Fenster von m_W | **nachträglich** (H271) |
 
 ## Bilanz der Setzung (Regel in AGENTS.md; Fortschreibung der Bilanz H311 bis H316)
-- **Gesetzt war:** u² = 0 an der Wand zu M, unter sieben Namen (kleinste Verdrehung, gleiche Gewichte, Haftung, Leck, Feld des Lichtpunkts,
+- **Gesetzt war:** u² = 0 an der Wand zu M, unter sechs Namen (kleinste Verdrehung, gleiche Gewichte, Haftung, Leck, Feld des Lichtpunkts,
   s = 0), ohne Grund; dazu die Rapidität von G und die Spiegel-Lesart.
 - **Hergeleitet ist jetzt:** dass „t = it“ als Tausch genau u² = 0 bedeutet, dass derselbe Tausch am Kern K = ⅔ bedeutet, und dass beide
   über „Richtung mal Kern“ exakt gekoppelt sind.
 - **Die offene Wahl ist gewandert** von „warum u² = 0“ zu „warum entsteht die Wand zu M als Richtung mal Kern“. Für u² = 0 allein ist „t = it“
-  ein achter Name. Der Unterschied zu den sieben anderen: Dieser Name bindet die Setzung an eine zweite, unabhängig gemessene Tatsache
+  ein siebter Name. Der Unterschied zu den sechs anderen: Dieser Name bindet die Setzung an eine zweite, unabhängig gemessene Tatsache
   (K = ⅔ auf 3·10⁻⁶). Die Zahl der offenen Punkte sinkt von vier (K = ⅔ ohne Grund, u² = 0, Rapidität von G, Spiegel-Lesart) auf drei
   (Tausch X, Rapidität von G, Spiegel-Lesart), **falls** man X als Annahme aufnimmt.
 - **Ist das Ziel selbst gesetzt?** Ja, unverändert: ½ ln 3 ist nachträglich.
