@@ -451,6 +451,13 @@ Zählregel und bleibt nachträglich gefunden. Gesetzt und unbegründet bleiben d
 (Alternativlesart). OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
 
+**Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
+für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
+d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,
+Atomuhren) oder die Fermionmassen daran hängen (zulässig < 2·10⁻⁶). Nicht gebunden ist er nur bei festem α und G_F. Ein laufendes β
+bräuchte vier neue Setzungen und gibt keine neue Zahl. OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_lauf_h323/Ergebnis_H323_Beta_Lauf.md)
+
 **Halte-Fluss in der Feldgleichung, H320 (01.12.2026, widerlegt; Wirkung von J blind):** Der Frame-Tausch J wirkt auf D_θ als
 Raumspiegelung von x_n und x₈ mit θ ↦ −θ (nur in der Fortsetzung der Sprache ℂ ⊕ ℂ⁷). Der Tiefen-Erzeuger ist darunter gerade oder
 gemischt, nie ungerade; der J-ungerade Fluss aus H319, der M und T hält, steht in D_θ nicht. Das Halte-Bild (zeitartige Mode mit
