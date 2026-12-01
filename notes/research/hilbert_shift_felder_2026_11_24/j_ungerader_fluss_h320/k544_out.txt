@@ -1,0 +1,77 @@
+=== Teil A: Familie der J-ungeraden Fluesse a V_i + c V_j (nicht blind) ===
+feste Punkte von a V_i - c V_j: [(c - sqrt(-a**2 + c**2))/a, (c + sqrt(-a**2 + c**2))/a] ; Diskriminante c^2 - a^2
+c = a (Null-Erzeuger): F = a*(t - 1)**2/2 -> doppelter fester Punkt beim Lichtpunkt t = 1
+mit a/c = v: fester Punkt t* = (1 - sqrt(1 - v^2))/v; Probe t* - tanh(artanh(v)/2) bei v = 3/5: 1/3 - tanh(atanh(3/5)/2) ; 2 t*/(1 + t*^2) - v = 0
+        v_m  t* (anziehend)  1/t* (abstossend)     Rate/c
+   0.000100       0.0000500              20000   1.000000
+   0.250000       0.1270167            7.87298   0.968246
+   0.500000       0.2679492            3.73205   0.866025
+   0.800000       0.5000000                  2   0.600000
+   0.844040       0.5494056            1.82015   0.536279
+   0.900000       0.6267890            1.59543   0.435890
+   0.990000       0.8676087            1.15259   0.141067
+   0.999999       0.9985868            1.00142   0.001414
+Fenster von m_W: beta in [0.549074; 0.549784] entspricht v_m in [0.843767; 0.844352]; Zaehlpostulat v_m = 0.8440405; 1/2 ln 3 als beta: v_m = 0.8439586
+Der feste Punkt haengt nicht von der Tiefe ab; die Lesart H276 (M in der Tiefe 1/2 ln 3 erreicht, v_m = 1) und die Lesart 'M ist fester Punkt' (v_m = 0,844) verlangen verschiedene Moden.
+v_m > 1 (c < a): keine reellen festen Punkte, Umlauf ueber den Gegenpol mit Periode 2 pi/sqrt(a^2 - c^2)
+
+=== Teil B: J auf D_theta (blind) ===
+J1: x -> e8 conj(x): det = -1.000; J^2 = 1: False; J^2 = -1: False; orthogonal: True; Kern z -> i zbar: True
+J2: x -> conj(x) e8: det = -1.000; J^2 = 1: False; J^2 = -1: False; orthogonal: True; Kern z -> i zbar: True
+J3: Kern i zbar, Richtungen i wbar: det = +1.000; J^2 = 1: True; J^2 = -1: False; orthogonal: True; Kern z -> i zbar: True
+J4: Kern i zbar, Richtungen fest: det = -1.000; J^2 = 1: True; J^2 = -1: False; orthogonal: True; Kern z -> i zbar: True
+
+Beispiel p = e1, theta = pi/6 (u = cos th e1 + sin th e9; E1 = L8, E2 = L8 L(u), E3 = L(u)):
+  J1: x -> e8 conj(x)
+     J E1 J^-1 = +0.7500 L8   (Rest 2.6e+00)
+     J E2 J^-1 = +0.2500 L(e1) + -0.4330 L(e9) + -0.4330 L8L(e1) + -0.2500 L8L(e9)   (Rest 2.0e+00)
+     J E3 J^-1 = -0.4330 L(e1) + -0.2500 L(e9) + -0.2500 L8L(e1) + +0.4330 L8L(e9)   (Rest 2.0e+00)
+  J2: x -> conj(x) e8
+     J E1 J^-1 = +0.7500 L8   (Rest 2.6e+00)
+     J E2 J^-1 = +0.2500 L(e1) + -0.4330 L(e9) + -0.4330 L8L(e1) + -0.2500 L8L(e9)   (Rest 2.0e+00)
+     J E3 J^-1 = -0.4330 L(e1) + -0.2500 L(e9) + -0.2500 L8L(e1) + +0.4330 L8L(e9)   (Rest 2.0e+00)
+  J3: Kern i zbar, Richtungen i wbar
+     J E1 J^-1 = -1.0000 L8   (Rest 0.0e+00)
+     J E2 J^-1 = +0.8660 L8L(e1) + -0.5000 L8L(e9)   (Rest 1.1e-14)
+     J E3 J^-1 = -0.8660 L(e1) + +0.5000 L(e9)   (Rest 6.9e-15)
+  J4: Kern i zbar, Richtungen fest
+     J E1 J^-1 = +0.7500 L8   (Rest 2.6e+00)
+     J E2 J^-1 = -0.2500 L(e1) + +0.4330 L(e9) + +0.4330 L8L(e1) + +0.2500 L8L(e9)   (Rest 2.0e+00)
+     J E3 J^-1 = +0.4330 L(e1) + +0.2500 L(e9) + +0.2500 L8L(e1) + -0.4330 L8L(e9)   (Rest 2.0e+00)
+
+Alle Winkel und Richtungen: groesster Rest der Zerlegung und Form des Bildes
+  J1: x -> e8 conj(x): Reste E1 2.6e+00, E2 2.0e+00, E3 2.0e+00
+     J E1 J^-1: (Koeffizient von L8, Norm des Rests der Koeffizienten) = [(np.float64(0.75), 0.0)]
+     J E2 J^-1: ['L(andere Richtung, Norm 0.500) L8L(andere Richtung, Norm 0.500)']  (1 Formen)
+     J E3 J^-1: ['L(andere Richtung, Norm 0.500) L8L(andere Richtung, Norm 0.500)']  (1 Formen)
+  J2: x -> conj(x) e8: Reste E1 2.6e+00, E2 2.0e+00, E3 2.0e+00
+     J E1 J^-1: (Koeffizient von L8, Norm des Rests der Koeffizienten) = [(np.float64(0.75), 0.0)]
+     J E2 J^-1: ['L(andere Richtung, Norm 0.500) L8L(andere Richtung, Norm 0.500)']  (1 Formen)
+     J E3 J^-1: ['L(andere Richtung, Norm 0.500) L8L(andere Richtung, Norm 0.500)']  (1 Formen)
+  J3: Kern i zbar, Richtungen i wbar: Reste E1 0.0e+00, E2 3.4e-14, E3 3.0e-14
+     J E1 J^-1: (Koeffizient von L8, Norm des Rests der Koeffizienten) = [(np.float64(-1.0), 0.0)]
+     J E2 J^-1: ['+L8L(u(-th))', '-L8L(u(th+90))']  (2 Formen)
+     J E3 J^-1: ['+L(u(th+90))', '-L(u(-th))']  (2 Formen)
+  J4: Kern i zbar, Richtungen fest: Reste E1 2.6e+00, E2 2.0e+00, E3 2.0e+00
+     J E1 J^-1: (Koeffizient von L8, Norm des Rests der Koeffizienten) = [(np.float64(0.75), 0.0)]
+     J E2 J^-1: ['L(andere Richtung, Norm 0.500) L8L(andere Richtung, Norm 0.500)']  (1 Formen)
+     J E3 J^-1: ['L(andere Richtung, Norm 0.500) L8L(andere Richtung, Norm 0.500)']  (1 Formen)
+
+B2 Symbol von D_theta: sigma = a + b L(u) + c L8; J sigma J^-1 fuer die Fortsetzungen mit Rest 0 (aus den Bildern oben abzulesen).
+B3 Paritaet nach x0 = it: Erzeuger M = L8 (i om + k L(u)) = i om E1 + k E2.  Lineare Fortsetzung: Paritaet wie reell.  Antilineare: i om E1 wechselt zusaetzlich das Vorzeichen.
+
+=== Teil C: Kandidaten fuer v_m (Liste vorab fest) ===
+   Kandidat                        v_m  beta = t*  im Fenster
+   1/2 (Gewichte von G)       0.500000   0.267949  nein
+   1/sqrt3                    0.577350   0.317837  nein
+   1/sqrt2                    0.707107   0.414214  nein
+   2/3 (K)                    0.666667   0.381966  nein
+   sqrt(2/3)                  0.816497   0.517638  nein
+   sqrt3/2 (|1/2 + J|)        0.866025   0.577350  nein
+   3/4                        0.750000   0.451416  nein
+   ln 2                       0.693147   0.402806  nein
+   tanh 1                     0.761594   0.462117  nein
+   2 sqrt2/3                  0.942809   0.707107  nein
+   cos(pi/6 - phi)            0.885131   0.604044  nein
+   cos(pi/12 - phi)           0.975410   0.799256  nein
+Treffer im Fenster: 0 von 12; Kontrolle (13 verschobene Ziele gleicher Breite 0.000585): 0 Treffer; naechster Kandidat: sqrt3/2 (|1/2 + J|) (Abstand +0.0220, 38 Fensterbreiten)

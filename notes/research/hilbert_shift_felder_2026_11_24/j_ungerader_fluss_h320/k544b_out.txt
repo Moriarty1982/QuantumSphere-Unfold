@@ -1,0 +1,19 @@
+k544b_gegenprobe.wl, Wolfram Language (Kernel über den Wolfram-Dienst, 01.12.2026). Tatsächliche Print-Ausgaben, zweidimensionale
+Brüche in eine Zeile geschrieben. Rückgabewert: Null.
+
+Meldungen: Symbol::undefined2 (Vorab-Prüfer: L, L8, Lu, J1 bis J4, JJ „undefined“; die Symbole werden im selben Lauf definiert),
+General::messages. Kein Wert ist betroffen.
+
+J3^2 = 1: True; orthogonal: True; Det: 1
+J3 L8 J3^-1 + L8 = 0: True
+J3 L8 L(u_th) J3^-1 - L8 L(u_-th) = 0 (allgemeines p, th): True
+J3 L(u_th) J3^-1 + L(u_-th) = 0 (allgemeines p, th): True
+Folge: J3 (a L8 + b L8 L(u_th)) J3^-1 = -a L8 + b L8 L(u_-th); Symbol a + b L(u) + c L8 -> a - b L(u_-th) - c L8
+J1, J2, J4 auf L8: {Rest der Zerlegung, Koeffizient von L8}: {{Sqrt[7], 3/4}, {Sqrt[7], 3/4}, {Sqrt[7], 3/4}}
+J3 auf L8: {0, -1}
+Kern z -> i zbar fuer J1..J4 (Bild von x + y e8): {{y, x}, {y, x}, {y, x}, {y, x}}
+A feste Punkte von a (1+t^2)/2 - c t: {(c - Sqrt[-a^2 + c^2])/a, (c + Sqrt[-a^2 + c^2])/a}; c = a: a (-1 + t)^2/2
+A t* = tanh(artanh(v)/2): 0; 2 t*/(1+t*^2) - v: 0
+A Fenster in v_m: {{0.843767, 0.844352}, 0.844041, 0.8439586}
+C beta = t*(v_m): {0.267949, 0.317837, 0.414214, 0.381966, 0.517638, 0.577350, 0.451416, 0.402806, 0.462117, 0.707107, 0.604044, 0.799256}
+C im Fenster: {False, False, False, False, False, False, False, False, False, False, False, False}
