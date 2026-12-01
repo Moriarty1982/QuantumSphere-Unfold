@@ -53,6 +53,19 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Zweiter Tausch: Kern gegen Richtung (02.12.2026, Test H338/k565)
+Auftrag des Autors (Weggabel H337). **Urteil nach der Vorab-Regel: widerlegt, nur Umbenennung.** Die Regel, wann ein Fund nur eine
+Umbenennung ist, war vorab festgeschrieben. Den Tausch von Kern- und Richtungsanteil (ρ ↦ 1/ρ, bei Quarks χ ↦ χ + 90°) gibt es im Bestand:
+Es sind die Multiplikationen mit den farblosen Richtungen e₇ und e₁₅, allein oder zusammen mit der Konjugation oder dem ersten Tausch. Er ist
+das ursprüngliche Postulat J („gleiche Norm“, H155 bis H158). Er wirkt aber auf dem Leptonblock und auf den Quark-Produkten gleich, mit
+demselben festen Punkt ρ = 1, und **keine dieser Abbildungen ist eine Symmetrie der Feldgleichung** (0 von 18), auch nicht bei den Leptonen.
+Auf den Quarkfeldern selbst gibt es nur die Vierteldrehung J_c: Jede Abbildung des Bestands, die ein Quark-Bild erhält, vertauscht mit J_c
+(216 von 216), der Drehsinn der Ladung lässt sich nicht umkehren. Feste Produkte geben K_q = ½; 0,512; 0,556; ⅔; 1; 2,821, kein Treffer
+(Kontrolle 0 von 13). Folge für das Bild: K = ⅔ der Leptonen ist K = ⅓ + ρ/(6·cos²κ) mit κ = 45° aus dem ersten Tausch (Symmetrie von D_θ)
+und ρ = 1 aus dem Startfeld (gesetzt, H247). Die Frage „warum weichen die Quarks ab“ ist dieselbe wie „warum ist bei den Leptonen ρ = 1“.
+Berichtigt eine Formulierung in H337: Der Fluss dreht Kern und Richtung des Produkts gegenläufig (Kernwinkel 180° − t/2, Richtungswinkel
+δ₀ + t/2); K_q bleibt. Die Notiz enthält die Bilanz H335 bis H338 (Kreis geschlossen) und die Empfehlung, den Strang anzuhalten.
+Festschreibung H333 und Register unverändert, OP3 und OP4 offen. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zweiter_tausch_h338/Ergebnis_H338_Zweiter_Tausch.md).
 ### Ladungsphase und Fluss der Feldgleichung (01.12.2026, Test H337/k564)
 Auftrag des Autors (Weggabel H336). **Urteil nach der Vorab-Regel: trägt teilweise; für die Quarkzahlen ist der Befund negativ.** Die
 Feldgleichung legt die Ladungsphase χ nicht fest, ihr Fluss erzeugt gar keine. Auf dem farbigen Block ist G = ½·L(e₈) und der Kopienwechsel

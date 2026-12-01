@@ -1,0 +1,101 @@
+=== Vorbereitung: Q_* auf dem Leptonblock ===
+  Eigenwerte von Q_* auf Hn: [0. 0. 1. 1.]  Imaginaerteile max 0.0e+00
+  Q_* - Spur/4 rein imaginaer: Realteil 2.0e-34; (Q_* - Spur/4)^2 proportional 1: Rest 1.6e-34, Faktor 0.250000
+  Q_* auf Hn in der Basis (1, e7, e8, e15):
+[[0.5+0.j  0. -0.j  0. +0.5j 0. +0.j ]
+ [0. +0.j  0.5+0.j  0. +0.j  0. -0.5j]
+ [0. -0.5j 0. +0.j  0.5+0.j  0. +0.j ]
+ [0. +0.j  0. +0.5j 0. +0.j  0.5+0.j ]]
+  Jl = komplexe Struktur der Ladung auf Hn (Jl^2 = -1: Rest 3.0e-34); Anteil innerhalb Kern-Ebene und Richtungs-Ebene: 2.828 (0 = vertauscht die Ebenen)
+  Liste: 48 einfache, 96 zusammengesetzte Abbildungen
+
+=== Teil A: Wirkung auf rho = |Richtung|^2/|Kern|^2 des Quark-Produkts (rho = tan^2 chi) ===
+  Kontrolle rho(a b) = tan^2 chi: Rest 2.1e-14
+  auf das zweite Feld: gleich: 54; raus: 72; tausch: 18
+    rho -> 1/rho in allen 15 Faellen (bzw. markiert): ['L(e7)', 'R(e7)', 'L(e15)', 'R(e15)', 'Jc', 'sigma', 'L(e7) o C', 'R(e7) o C', 'L(e15) o C', 'R(e15) o C', 'Jc o C', 'sigma o C', 'L(e7) o X(3,0)', 'R(e7) o X(3,0)', 'L(e15) o X(3,0)', 'R(e15) o X(3,0)', 'Jc o X(3,0)', 'sigma o X(3,0)']
+  auf beide Felder: gemischt: gleich:10,raus:5: 72; gleich: 72
+    rho -> 1/rho in allen 15 Faellen (bzw. markiert): []
+  auf das Produkt: gleich: 60; raus: 72; tausch: 12
+    rho -> 1/rho in allen 15 Faellen (bzw. markiert): ['L(e7)', 'R(e7)', 'L(e15)', 'R(e15)', 'L(e7) o C', 'R(e7) o C', 'L(e15) o C', 'R(e15) o C', 'L(e7) o X(3,0)', 'R(e7) o X(3,0)', 'L(e15) o X(3,0)', 'R(e15) o X(3,0)']
+K1 (Existenz): erfuellt
+  Abbildungen der Liste, die ein V_c erhalten (Paare Abbildung, V_c): 216; davon vertauschen mit Jc: 216; antivertauschen mit Jc: 0 []
+
+  Art der Wirkung auf dem zweiten Feld (Koordinaten des Torus: b = exp(chi Jc) S(t) a; u = chi + t/2 auf der Haelfte sigma = +1, v = chi - t/2 auf sigma = -1):
+    L(e7): 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 30.0), (90.0, 90.0), (90.0, 150.0)]
+    R(e7): 15/15 Faelle, (chi', kappa') = [[+1, +0], [-0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 30.0), (90.0, 90.0), (90.0, 150.0)]
+    L(e15): 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 60.0), (90.0, 120.0), (90.0, 180.0)]
+    R(e15): 15/15 Faelle, (chi', kappa') = [[+1, -0], [+0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 60.0), (90.0, 120.0), (90.0, 180.0)]
+    Jc: 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 180.0)]
+    sigma: 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 90.0)]
+    L(e7) o C: 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 180.0)]
+    R(e7) o C: 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 180.0)]
+    L(e15) o C: 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 90.0)]
+    R(e15) o C: 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 90.0)]
+    Jc o C: 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 30.0), (90.0, 90.0), (90.0, 150.0)]
+    sigma o C: 15/15 Faelle, (chi', kappa') = [[+1, -0], [+0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 60.0), (90.0, 120.0), (90.0, 180.0)]
+    L(e7) o X(3,0): 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 90.0)]
+    R(e7) o X(3,0): 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 90.0)]
+    L(e15) o X(3,0): 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 180.0)]
+    R(e15) o X(3,0): 15/15 Faelle, (chi', kappa') = [[+1, +0], [+0, +1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 180.0)]
+    Jc o X(3,0): 15/15 Faelle, (chi', kappa') = [[+1, +0], [-0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 0.0), (90.0, 60.0), (90.0, 120.0), (90.0, 180.0)]
+    sigma o X(3,0): 15/15 Faelle, (chi', kappa') = [[+1, +0], [-0, -1]] (chi, kappa) + Versatz; Drehung in chi; auf dem Torus: True; Versatz (chi, kappa; je mod 180) in Grad: [(90.0, 30.0), (90.0, 90.0), (90.0, 150.0)]
+
+=== Teil B: Leptonblock, F = rK (cos kappa + sin kappa e8) + rR (cos delta e7 + sin delta e15) ===
+  Klassen: gleich: 60; raus: 72; tausch: 12
+  rho -> 1/rho auf dem Leptonblock: ['L(e7)', 'R(e7)', 'L(e15)', 'R(e15)', 'L(e7) o C', 'R(e7) o C', 'L(e15) o C', 'R(e15) o C', 'L(e7) o X(3,0)', 'R(e7) o X(3,0)', 'L(e15) o X(3,0)', 'R(e15) o X(3,0)']
+  Wirkung auf die Winkel (kappa' = Kernwinkel des Bilds, delta' = Richtungswinkel des Bilds):
+    (kappa', delta') = [[+0, +1], [+1, +0]] (kappa, delta) + (180.0, 0.0) Grad; det auf Hn +1; 2 Abb.: ['L(e7)', 'R(e7) o C']
+    (kappa', delta') = [[+0, -1], [-1, +0]] (kappa, delta) + (180.0, 0.0) Grad; det auf Hn +1; 2 Abb.: ['R(e7)', 'L(e7) o C']
+    (kappa', delta') = [[+0, -1], [-1, +0]] (kappa, delta) + (90.0, 90.0) Grad; det auf Hn +1; 2 Abb.: ['L(e15) o C', 'L(e7) o X(3,0)']
+    (kappa', delta') = [[+0, +1], [+1, +0]] (kappa, delta) + (90.0, 90.0) Grad; det auf Hn +1; 1 Abb.: ['L(e15)']
+    (kappa', delta') = [[+0, -1], [-1, +0]] (kappa, delta) + (270.0, 90.0) Grad; det auf Hn +1; 1 Abb.: ['R(e15)']
+    (kappa', delta') = [[+0, +1], [+1, +0]] (kappa, delta) + (270.0, 90.0) Grad; det auf Hn +1; 1 Abb.: ['R(e15) o C']
+    (kappa', delta') = [[+0, +1], [+1, +0]] (kappa, delta) + (270.0, 270.0) Grad; det auf Hn +1; 1 Abb.: ['R(e7) o X(3,0)']
+    (kappa', delta') = [[+0, -1], [-1, +0]] (kappa, delta) + (0.0, 180.0) Grad; det auf Hn +1; 1 Abb.: ['L(e15) o X(3,0)']
+    (kappa', delta') = [[+0, +1], [+1, +0]] (kappa, delta) + (0.0, 0.0) Grad; det auf Hn +1; 1 Abb.: ['R(e15) o X(3,0)']
+  Feste Felder (Eigenwert +1 auf Hn) der Abbildungen mit rho -> 1/rho:
+    Dimension des Festraums -> Anzahl Abbildungen:  {0: 8, 2: 4}
+
+=== Teil C: Verhalten gegen die Feldgleichung D_theta (Symbole L(u_theta(e_i)), L(e8)) ===
+  ('nein (Richtungs-Symbol kein L(x))',): 12 Abb.: ['Jc', 'Jc o C', 'Jc o X(3,0)', 'L(e15)', 'L(e15) o C', 'L(e15) o X(3,0)', 'L(e7)', 'L(e7) o C', 'L(e7) o X(3,0)', 'sigma'] ...
+  ('nein (L8-Bild kein L(x))',): 6 Abb.: ['R(e15)', 'R(e15) o C', 'R(e15) o X(3,0)', 'R(e7)', 'R(e7) o C', 'R(e7) o X(3,0)']
+  Vergleich, erster Tausch X(3,0): ('ja', '-L8', "theta' = -theta + 0.0 Grad (mod 180)") ; C: ('ja', '-L8', "theta' = -theta + 0.0 Grad (mod 180)") ; psi: ('ja', '+L8', "theta' = +theta + 120.0 Grad (mod 180)")
+  Funde, die D_theta auf eine Gleichung D_theta' abbilden: []
+
+=== Vergleich Leptonen / Quarks (K2) ===
+  Tausch nur auf Quark-Produkten: 6; nur auf dem Leptonblock: 0; auf beiden: 12
+    auf beiden: ['L(e15)', 'L(e15) o C', 'L(e15) o X(3,0)', 'L(e7)', 'L(e7) o C', 'L(e7) o X(3,0)', 'R(e15)', 'R(e15) o C', 'R(e15) o X(3,0)', 'R(e7)', 'R(e7) o C', 'R(e7) o X(3,0)']
+    nur Quark: ['Jc', 'Jc o C', 'Jc o X(3,0)', 'sigma', 'sigma o C', 'sigma o X(3,0)']
+    nur Lepton: []
+  Auf dem zweiten Feld: Spiegelungen in chi: []
+  Auf dem zweiten Feld: Drehungen in chi (kein festes chi): ['Jc', 'Jc o C', 'Jc o X(3,0)', 'L(e15)', 'L(e15) o C', 'L(e15) o X(3,0)', 'L(e7)', 'L(e7) o C', 'L(e7) o X(3,0)', 'R(e15)', 'R(e15) o C', 'R(e15) o X(3,0)', 'R(e7)', 'R(e7) o C', 'R(e7) o X(3,0)', 'sigma', 'sigma o C', 'sigma o X(3,0)']
+
+=== Teil D: Zahl und Ladung ===
+  Produkt in Winkeln: Kernwinkel kappa_p und Richtungswinkel delta_p des Produkts a b (Grad) bei chi = 0,6:
+    kappa_p = 180 - t/2 und delta_p = delta_0 + t/2 exakt (Rest < 1e-9) in allen 15 Faellen; (kappa_p + t/2, delta_0 mod 180): {(180.0, 90.0): 9, (180.0, 150.0): 3, (180.0, 30.0): 3}
+    Der Fluss dreht also Kern UND Richtung des Produkts, gegenlaeufig um t/2; kappa_p + delta_p ist laengs des Flusses fest.
+  Spiegelungen in chi auf dem zweiten Feld: keine
+  Spiegelungen auf dem Produkt (Abbildungen mit rho -> 1/rho und M p = +-p loesbar): feste Produkte in der Familie (chi, t)
+    L(e15) o C: fest fuer jedes t: 18; nie fest: 42
+    R(e15) o C: fest bei t/2 = 0.0: 36; fest bei t/2 = 120.0: 12; fest bei t/2 = 150.0: 12; fest bei t/2 = 30.0: 12; fest bei t/2 = 60.0: 12; fest bei t/2 = 90.0: 36
+    L(e7) o X(3,0): fest fuer jedes t: 18; nie fest: 42
+    R(e15) o X(3,0): fest bei t/2 = 105.0: 12; fest bei t/2 = 135.0: 36; fest bei t/2 = 15.0: 12; fest bei t/2 = 165.0: 12; fest bei t/2 = 45.0: 36; fest bei t/2 = 75.0: 12
+    keine Involution auf Hn (M^2 = -1), kein festes Produkt: 8 Abb.
+  K_q an den festen Produkten (chi = 45 Grad, K_q = 1/3 + 1/(6 cos^2(t/2)); dazu 2/3 aus erstem und zweitem Tausch zusammen): [0.5, 0.511966, 0.555556, 0.666667, 1.0, 2.821367]
+  Treffer innerhalb 3 sigma an (K_d, K_u) = (0.7478, 0.8876): []; Kontrolle, 13 verschobene Zielpaare: getroffen 0
+    Wert 0.500000: Abstand zu K_d -225.3 sigma, zu K_u -484.5 sigma
+    Wert 0.511966: Abstand zu K_d -214.4 sigma, zu K_u -469.5 sigma
+    Wert 0.555556: Abstand zu K_d -174.8 sigma, zu K_u -415.1 sigma
+    Wert 0.666667: Abstand zu K_d -73.8 sigma, zu K_u -276.2 sigma
+    Wert 1.000000: Abstand zu K_d +229.3 sigma, zu K_u +140.5 sigma
+    Wert 2.821367: Abstand zu K_d +1885.1 sigma, zu K_u +2417.2 sigma
+K3: nicht erfuellt
+  Ladung: rho -> 1/rho ist gerade in chi; die Funde auf dem zweiten Feld vertauschen mit Jc oder sind Jc selbst; kein Wert haengt am Vorzeichen von chi oder sigma.
+K4: nicht erfuellt
+
+=== Urteil nach Vorab-Regel ===
+  Abbildungen mit rho -> 1/rho auf dem Produkt und auf dem Leptonblock sind dieselbe Menge: True (das Produkt ist ein Element des Leptonblocks)
+  K2 (Unterschied Leptonen/Quark-Produkte): nicht erfuellt
+  U1 (nicht aus der Liste): False; U2 (gleiche Wirkung, fester Punkt rho = 1 auf beiden Seiten): True; U3 (auf den Quarkfeldern nur Drehungen in chi, kein festes chi): True
+  Symmetrie der Feldgleichung unter den Funden: 0 von 18
+K1 True, K2 False, K3 False, K4 False; U2 True, U3 True -> widerlegt (nur Umbenennung)

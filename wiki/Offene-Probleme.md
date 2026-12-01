@@ -487,6 +487,13 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Zweiter Tausch, H338 (02.12.2026; widerlegt, nur Umbenennung):** Der Tausch von Kern- und Richtungsanteil steht im Bestand
+(Multiplikation mit e₇ oder e₁₅) und ist das ursprüngliche Postulat J (gleiche Norm, H155 bis H158). Er wirkt auf Leptonblock und
+Quark-Produkt gleich (fester Punkt ρ = 1) und ist keine Symmetrie der Feldgleichung. Auf den Quarkfeldern gibt es nur die Vierteldrehung
+J_c; jede Abbildung des Bestands vertauscht dort mit J_c. K = ⅔ der Leptonen braucht κ = 45° (erster Tausch, Symmetrie von D_θ) und
+ρ = 1 (gesetzt, H247). Offen: was ρ bindet, bei Leptonen wie bei Quarks. Strang nach der Bilanz H335 bis H338 zum Anhalten empfohlen.
+OP3 und OP4 offen (k565, Gegenprobe k565b).
+
 **Ladungsphase und Fluss, H337 (01.12.2026; trägt teilweise, in der Sache negativ):** Die Feldgleichung erzeugt keine Ladungsphase. Auf
 jedem Quark-Bild ist G = ½·σ·J_c mit einer Involution σ, die der Tausch umkehrt; für ein tauschfestes Feld ist a·S(t)a reiner Kern, also
 K_q = ⅓ längs des Flusses, und alle 22 geprüften Abbildungen des Bestands geben ⅓ oder keinen Wert. Allgemein
