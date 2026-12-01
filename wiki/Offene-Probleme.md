@@ -487,6 +487,12 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Leptonen und Quarks als Spiegelbilder, H328 (01.12.2026, trägt teilweise; teilweise nicht blind):** R(e_c) mit farbigem e_c bildet den
+Leptonblock in den farbigen Block ab und kehrt alle drei Familien-Achsen um; unter 96 Kandidaten gibt es nur Spiegel. Der farbige Block
+zerfällt in genau drei solche Bilder (Farbe der su(3)_c nicht geprüft). Der Spiegel vertauscht nicht mit dem Fluss von G (−⅓ auf dem Kern,
+−1 auf den Richtungen; das Bild hat keinen Kern), also folgen weder Quarkmassen noch CKM-Winkel, und S1 bleibt gesetzt. J3 und C lassen die
+Blöcke fest. OP3 und OP4 bleiben offen, das Register unverändert (k555, Gegenprobe k555b).
+
 **Zeitrichtung aus der Feldgleichung, H327 (01.12.2026, trägt teilweise; überwiegend nicht blind):** G erzeugt die Familie exakt,
 D_θ = S(θ)·D₀·S(−θ), und sein Fluss ist für jede Rate c eine mögliche Entwicklung in x₀ (Tiefenraten +3c/2 auf dem Kern, −c/2 auf den
 Richtungen; gleichwertig ein Zusatzterm c·G, der in D_θ nicht steht). Die Richtung folgt nicht: Beide Symmetrien mit c ↦ −c kehren die Tiefe

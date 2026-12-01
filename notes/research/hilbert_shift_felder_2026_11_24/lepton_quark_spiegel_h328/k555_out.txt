@@ -1,0 +1,44 @@
+=== Teil B: C, K0, J3 allein ===
+J3 orthogonal: 0.0e+00; J3^2 = 1: 0.0e+00
+  C: laesst die Bloecke fest (Kopplung 0.0e+00); Z R_a Z^-1 fuer a = 7, 8, 15: (+, -, -), Produkt +1; Z G Z^-1 = -G
+  K0: laesst die Bloecke fest (Kopplung 0.0e+00); Z R_a Z^-1 fuer a = 7, 8, 15: wird zu L: (-, -, -), Produkt -1; Z G Z^-1 = 0G
+  J3: laesst die Bloecke fest (Kopplung 0.0e+00); Z R_a Z^-1 fuer a = 7, 8, 15: keine Vorzeichenregel, Produkt +0; Z G Z^-1 = -G
+  -> keiner der drei bildet den Leptonblock in den farbigen Block ab
+
+=== Teil A: Kandidaten psi = M Z, M = L(e_c) oder R(e_c), c farbig ===
+Zusammenfassung (Z, Seite von M | Bild 4-dim im farbigen Block | s fuer R_a psi = s psi R_a | s fuer L_a psi = s psi L_a | s fuer R_a psi = s psi L_a): Anzahl
+  Z = 1 , M = L(e_c): Bild ok True; R-R (0,0,0); L-L (-,-,-); R-L (+,+,+): 12
+  Z = 1 , M = R(e_c): Bild ok True; R-R (-,-,-); L-L (0,0,0); R-L (0,0,0): 12
+  Z = C , M = L(e_c): Bild ok True; R-R (0,0,0); L-L (-,+,+); R-L (+,-,-): 12
+  Z = C , M = R(e_c): Bild ok True; R-R (-,+,+); L-L (0,0,0); R-L (0,0,0): 12
+  Z = J3, M = L(e_c): Bild ok True; R-R (0,0,0); L-L (+,+,-); R-L (-,-,+): 12
+  Z = J3, M = R(e_c): Bild ok True; R-R (-,+,+); L-L (0,0,0); R-L (0,0,0): 12
+  Z = K0, M = L(e_c): Bild ok True; R-R (-,-,-); L-L (0,0,0); R-L (0,0,0): 12
+  Z = K0, M = R(e_c): Bild ok True; R-R (0,0,0); L-L (-,-,-); R-L (+,+,+): 12
+
+Spiegel im Sinn von K1 (psi R_a = s_a R_a psi, Produkt -1): 48 von 96 Kandidaten
+  Muster (s7, s8, s15): {'(-,-,-)': 24, '(-,+,+)': 24}
+  zum Vergleich: Kandidaten mit Produkt +1 (keine Spiegelung der Familie): 0; Muster {}
+Bildraeume der Spiegel: 3
+  span(e_i, i in [1, 6, 9, 14]) (Koordinatenraum: True; unter R7, R8, R15 fest: 0.0e+00); Spiegel darauf: 16; ohne Z: ['R(e1)', 'R(e6)', 'R(e9)', 'R(e14)']
+  span(e_i, i in [2, 5, 10, 13]) (Koordinatenraum: True; unter R7, R8, R15 fest: 0.0e+00); Spiegel darauf: 16; ohne Z: ['R(e2)', 'R(e5)', 'R(e10)', 'R(e13)']
+  span(e_i, i in [3, 4, 11, 12]) (Koordinatenraum: True; unter R7, R8, R15 fest: 0.0e+00); Spiegel darauf: 16; ohne Z: ['R(e3)', 'R(e4)', 'R(e11)', 'R(e12)']
+  paarweise senkrecht: groesste Ueberlappung 0.0e+00; Summe = farbiger Block: Rest 0.0e+00
+
+Frame-Tausch auf den Spiegeln ohne Z: J3 psi J3^-1 auf H_n gegen die Liste
+  {'kein Spiegel der Liste': 12}
+
+=== Teil C: Spiegel und Fluss von G ===
+H = I G: auf H_n Eigenwerte [np.float64(0.5), np.float64(0.5), np.float64(1.5), np.float64(1.5)], auf dem farbigen Block [np.float64(0.5)]
+  beste Zahl lambda in G psi = lambda psi G auf H_n und relativer Rest: {(-0.4, 0.447214): 24, (0.4, 0.447214): 24}
+  Kernanteil (1, e8) des Bildes von H_n: {0.0: 48}  -> der Kern der Leptonen geht ganz auf Richtungen
+  Zeit-Einheit: I psi = s psi I auf H_n mit s: {'-': 24, '+': 24}  (s = -: der Spiegel ist bezueglich I antilinear)
+  Beispiel R(e1), Kern (1, e8): G psi = -0.3333 psi G (Rest 0.0e+00)
+  Beispiel R(e1), Lepton-Richtungen (e7, e15): G psi = -1.0000 psi G (Rest 0.0e+00)
+  Ablesung a_k = Re z + cos(delta + 2 pi k/3) (H247): im Bild ist Re z = 0, also Summe a_k = 0; die Koide-Ablesung ist dort nicht definiert
+
+=== Teil D: Drehsinn der Familie laengs des Flusses, je Bildraum (Bericht) ===
+  Leptonblock: w = [-2. -2.] (Rest 1.6e-16)
+  Bildraum [1, 6, 9, 14]: w = [1. 1.] (Rest 1.8e-16); [R7, R8] = +2 R15
+  Bildraum [2, 5, 10, 13]: w = [1. 1.] (Rest 1.8e-16); [R7, R8] = +2 R15
+  Bildraum [3, 4, 11, 12]: w = [1. 1.] (Rest 1.8e-16); [R7, R8] = +2 R15
