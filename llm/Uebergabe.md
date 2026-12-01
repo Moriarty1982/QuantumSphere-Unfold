@@ -1,5 +1,19 @@
 # Übergabe: Stand der letzten Sitzung
 
+## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
+
+- **H326 (k553, k553b; Vorab 4708265b, teilweise nicht blind; PR #552 gemergt): trägt teilweise.** Blockvorzeichen von H125 ist exakt
+  Σ = T₇T₈T₁₅ (dreimal „L gegen R“, nur für die sieben Tripel durch e₈); Familie dreht längs des Flusses von G mit −2 (Leptonen) und +1
+  (Quarks); Seite R folgt nur für Leptonen; S1 bleibt gesetzt. Ordner `notes/research/hilbert_shift_felder_2026_11_24/s1_zeiteinheit_h326/`.
+- **H327 (k554, k554b; Vorab 74be49b8, überwiegend nicht blind; PR #553 gemergt): trägt teilweise.** D_θ = S(θ)·D₀·S(−θ) exakt; Fluss von G
+  ist mögliche Entwicklung in x₀, Richtung an die Orientierung der Tiefe x₈ gebunden und nicht vorgegeben; Setzung (a) aus H325 bleibt.
+  Ergebnis-Notiz mit Bilanz der Setzungen H324 bis H327 und Weggabel (Empfehlung: Strang „Zeitrichtung“ anhalten). Ordner
+  `.../zeitrichtung_dtheta_h327/`.
+- **Nummern:** zuletzt vergeben H327, k554. Nächste freie H328, k555 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H327; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+  Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
+- **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
+
 ## Stand vom 23.11.2026 (Claude Opus 5.5)
 
 - **H123 / Runde v4.10.0-r58 (23.11., Q1a Orientierung; Faden „Auslesegesetz Q1a als H123 testen“, Freigabe „Committen und rechnen“):** Annahme offengelegt: Die Lesart von r55.6 (zeitliche Umlaufreihenfolge macht die Phase gerade) ist nach r31.2 eine Identität; H123 prüft daher eine zeitlich geordnete Oktant-Auslese (drei Fenster R → T → J_B, Bargmann-Invariante) auf einer Punktierung vom Spin j (Annahme (A) aus r17.3). Vorab 1a4662ef, teilweise nicht blind, Wolfram exakt (erster Lauf ungültig: 0⁰ an den Polen, korrigiert), Qiskit 2.6.2 Zyklustest j = ½, 1, 2 als Kontrolle (6,6·10⁻¹⁶; 10⁵ Schüsse ≤ 0,70σ), k243. H123a bestätigt: B = 2^(−3j) e^(iτεjπ/2), Protokoll-Zeitumkehr lässt B fest. H123b widerlegt: getrennt nur j ∉ 2ℕ. H123c bestätigt: ein Fenster trennt nur halbzahlige j. H123d trägt nicht: γ_M′ = 0,23412, γ_L′ = 1,8379, β und m_W (−20σ) verfehlt, Ω_M im Fenster. Lesart: Oktantvorzeichen und Gewicht 2 nicht derselbe Datensatz in dieser Form; Auslöser 3 von I1 getroffen (dem Autor als Ausweg genannt). Companion, Wiki (Forschungsstand, Vorhersagen-und-Tests, Offene-Probleme, Inhalt, Content-overview, Gesamtbild T6), Physik-Paper (`v5_expanded_limits.tex`) und Preprint (5.6 in `08-tests.tex`, Anhang C mit `audit/anhang-c/h123_*`, `k243_*`; Literatur `layers` r31–r57, Link noch auf d2020d17, nach Merge umpinnen) auf Zweig `claude/project-thread-yclrtp`, lokal committet; wegen Nummernkollision mit PR #271 (OP5-Negativ-Schluss = r56, k242) nachträglich auf r58 und k244 umnummeriert (PR #271 belegt r56, r57, k242, k243, H124) (Nachtrag in der Vorab-Notiz); Guard-Linter 0; kein lokaler LaTeX-Build (keine TeX-Installation), CI nach Push. Push, PR, Issues #17/#10 nur nach Freigabe.
