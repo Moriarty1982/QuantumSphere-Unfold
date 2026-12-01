@@ -1,5 +1,11 @@
 # Forschungsstand
 
+### v5-r01: Arbeitsrevision nach AIPR-Triage (01.12.2026)
+
+In Proposition 4.1 des englischen Physik-Artikels war ein Argument zur Albert-Algebra anstelle des Beweises für die Chiralitätswahl abgedruckt. Unter der gesetzten Farbdarstellung und Ladung wählt der Projektor nach Schurs Lemma eines von zwei Singuletts und eines von zwei Triplets. Die vier Möglichkeiten sind die beiden Vorzeichen der Links- und der Rechtsmultiplikation. Die gemischte gravitative Spur legt den Versatz auf −½. Die kubische Hyperladungsspur der Rechtsfälle beträgt ±3/2 für $Y/2$ und ±12 für $Y$. Python und Wolfram stimmen exakt überein. Die Annahmen der Farb- und schwachen Wirkung bleiben Teil des Ergebnisses.
+
+§3.2 trennt den einzelnen Lorentz-Boost vom gegenseitigen Faktor der zwei entgegengesetzt bewegten Materie-Beobachter. Die Revision ergänzt Einheiten in W1/W2, H303 und OP5 und druckt ausgewählte Ausschlusskriterien des eingefrorenen Registers ab. OP1–OP5 und das Register behalten ihren Status. [Korrektur, Beweis und Prüfungen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r01_aipr_revision/README.md)
+
 ### HC-Dreifachauslese, Generationenbahn und gemeinsames Vakuum (01.12.2026, Erkundungen)
 
 Die ideale HC-Auslese verwendet zwei interne kohärente Pfade und einen dritten Detektor am Summenausgang. Aus den drei Leistungen folgen Real- und Imaginärteil des Feldinvariants. Mit fester Dualitätskalibrierung sinkt der Imaginärteil im gesetzten Beispiel um 95,8 Prozent. Das Messnetz unterscheidet Plus-, Minus- und Nullausgang sowie dunkle und zu stark nichtreelle Eingänge. Eine rein optische Schaltwirkung des nativen HC bleibt offen. [Photonische Auslese](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hc_photonik_2026_12_01/README.md)

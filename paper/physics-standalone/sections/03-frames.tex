@@ -10,7 +10,9 @@ observers of matter, light and tachyons is a \Reading.
 \label{sec:A-doublet}
 
 Write the field as the real $3\times2$ matrix $F=[\,\mathbf E\mid\mathbf B\,]$ and form its Gram matrix
-$G=F^{\mathsf T}F$ (\rndold{r04}). With $u=\tfrac12\operatorname{tr}G=\tfrac12(|\mathbf E|^2+|\mathbf B|^2)$ and
+$G=F^{\mathsf T}F$ (\rndold{r04}). We use $c=1$ and put the two fields in the same units. If SI field
+values are used, the columns are $\mathbf E_{\rm SI}$ and $c\mathbf B_{\rm SI}$, and the vacuum
+energy density is $\epsilon_0 u$. With $u=\tfrac12\operatorname{tr}G=\tfrac12(|\mathbf E|^2+|\mathbf B|^2)$ and
 $s$ from \eqref{eq:A-s},
 \begin{equation}
 G=u\,\mathbf 1+\tfrac12\bigl(\operatorname{Re}s\;\sigma_z+\operatorname{Im}s\;\sigma_x\bigr),
@@ -35,62 +37,89 @@ doublet appear in the literature \cite{A-Golat2024}.
 \subsection{Convention F}
 \label{sec:A-convention}
 
-Since round \rndold{r22} every round of the Companion states for its results the frame in which they hold. The
-convention, completed in \rndold{r24} and corrected in \rndold{r28}, names four frames.
-\begin{itemize}
-\item \textbf{M}, the matter frame: the doublet state with weights $p_+=1/(1+x)$ on the port of $C_\vartheta=\tfrac12(1+\vartheta)$ and
-  $p_-=x/(1+x)$ on its partner port, where $x=\bsym^2$ and $\vartheta$ is the time reversal of \eqref{eq:A-maps} ($C_T$ in the Companion); $p_+=|\mathbf E|^2/2u$ is
-  the electric share of the energy density (\rnd{r83}).
-\item \textbf{T}, the tachyon frame: the image of M under the tachyon map $z\mapsto iz$. It exchanges
-  $p_+$ and $p_-$, sends $x\mapsto1/x$ and the frame factor $\gamma=(1+x)/(1-x)$ to $-\gamma$.
-\item \textbf{P}, the photon eigenframe: the fixed point $b=0$, $p_+=p_-=\tfrac12$.
-\item \textbf{R}, the reference frame: the pure state $|b|=1$, offset $\bsym=0$, here the pure electric field. It is the frame in
-  which the Companion main text works; where older chapters say ``photon frame'' they mostly mean R.
-\end{itemize}
-A statement is \emph{frame-free} if M and T give the same value; otherwise it carries its frame. At P
-a readout is evaluated separately and may be degenerate, and a degenerate value is not a global
-statement. Quantities that depend on the state only through $|b|$ or the unordered pair of eigenvalues
-(visibility, entropy) are frame-free; quantities that distinguish the two ports are matter-only
-(\rndold{r22}, r22.1). The positions of M and T depend on the value of $\bsym$, which is inserted
-(Section~\ref{sec:beta}); the convention itself does not.
+The Companion identifies the frame of each result using Convention~F (\rndold{r22}, \rndold{r24},
+\rndold{r28}). Its current implementation (H296 and H297, \rnd{r83}) uses the axis of electric
+and magnetic dominance. Write $b_S=b_1$, $b_C=b_2$ from \eqref{eq:A-disk} and
+$b_3=|\mathbf E\times\mathbf B|/u$, so $b_S^2+b_C^2+b_3^2=1$. The designated frame states lie on
+the meridian $b_C=0$. The projection $C_\vartheta=\tfrac12(1+\vartheta)$, with $\vartheta$ from
+\eqref{eq:A-maps}, gives the electric port ($C_T$ in the Companion). On the doublet it is
+$\tfrac12(\mathbf 1+\sigma_z)$, with the magnetic port its complement.
 
-\paragraph{Names from \rnd{r69} on.}
-By a decision of the author of 26 November 2026 the frames also carry names that say what they are: R is the \emph{rest frame}
-(of the field, $\mathbf E\parallel\mathbf B$; for real $s>0$ the pure electric field), M stays the \emph{matter frame}, T is the \emph{dual frame} (the map $z\mapsto iz$ is the
-electromagnetic duality) and P the \emph{light point} (a point of the disk, not the frame of an observer). The letters are unchanged, and
-this article keeps the older names where they stand. A frame is the distribution of one doublet state over the two ports of $C_\vartheta$, that is,
-over the electric and the magnetic share of the energy, $1:0$ (R), $1:x$ (M), $x:1$ (T), $1:1$ (P); the frames are not species of particles,
-and the words ``bosonic'' and ``fermionic'' do not apply to them (\rnd{r17}, \rnd{r24}, \rnd{r69}, \rnd{r83}). This is a convention and a \Reading{}.
-For leptons only, and as a reading under the sector assignment H99, the neutral leptons ($c=0$) form the \emph{Re sector} and the charged
-leptons ($c=1$) the \emph{Im sector}; quarks keep up and down sector.
-Round \rnd{r70} corrects a reading of \rnd{r69}: port weights $1:x$ and an amplitude ratio $x$ are different states, and the
-quasiconformal dilatation $\gamma_L$ belongs to the second, not to the matter frame (\rnd{r70}.4); no verdict changes.
+\paragraph{Amplitudes, weights and state coordinates.}
+For $\mathbf E\ne 0$ put $X=|\mathbf B|^2/|\mathbf E|^2$ and reserve $x=\bsym^2\in(0,1)$ for
+the fixed value of $X$ at M. On the chosen meridian the parametrizations are related by
+\begin{equation}
+\frac{|\mathbf B|}{|\mathbf E|}=\sqrt X,\qquad
+(p_+,p_-)=\frac{(1,X)}{1+X},\qquad
+(b_S,b_C,b_3)=\frac{(1-X,0,2\sqrt X)}{1+X}.
+\label{eq:A-frame-weights}
+\end{equation}
+Here $p_+=|\mathbf E|^2/(2u)$ and $p_-=|\mathbf B|^2/(2u)$ are dimensionless energy shares.
+The four named positions are
+\[
+\begin{array}{c|c|c|c}
+ & X & p_+:p_- & b_S\\ \hline
+\mathrm{R}\ \text{rest frame (formerly reference frame)} & 0 & 1:0 & 1\\
+\mathrm{M}\ \text{matter frame} & x & 1:x & (1-x)/(1+x)\\
+\mathrm{P}\ \text{light point (formerly photon eigenframe)} & 1 & 1:1 & 0\\
+\mathrm{T}\ \text{dual frame (formerly tachyon frame)} & 1/x & x:1 & -(1-x)/(1+x)
+\end{array}
+\]
+R is the pure electric representative in the class with real $s>0$. P is the disk centre and
+represents non-zero null fields with $|\mathbf E|=|\mathbf B|$ and $\mathbf E\perp\mathbf B$. The
+labels specify positions in the field-state representation. Identifying them with physical
+particle sectors is a \Reading{}. The position of M uses the inserted $\bsym$ of
+Section~\ref{sec:beta}. As noted in \rnd{r70}.4, treating $x$ as an amplitude ratio would assign
+weights $1:x^2$ and select a different point. In the \rnd{r70} quasiconformal parametrization,
+the dilatation of a point with amplitude ratio $a$ is $(1+a)/(1-a)$. Inserting $a=x$ gives
+$\gamma_L$, while inserting the matter-frame ratio $a=\bsym$ gives $e^{2\eta_M}$.
 
-\paragraph{The frames as field states (\rnd{r83}).}
-On the hemisphere of field states $b_S^2+b_C^2+b_3^2=1$ ($b_S$, $b_C$ the $b_1$, $b_2$ of \eqref{eq:A-disk}, $b_3=|\mathbf E\times\mathbf B|/u$) the
-frames lie on the meridian $b_C=0$, the axis of electric against magnetic dominance of \eqref{eq:A-assignment}: R is the pure electric field
-($b_S=1$); M has $\mathbf E\perp\mathbf B$, $|\mathbf B|/|\mathbf E|=\bsym$ ($b_S=1/\gamma_L=0.536279$, energy shares $76.81\,\%:23.19\,\%$); P is the
-null field ($b_3=1$); T has $|\mathbf E|/|\mathbf B|=\bsym$ ($b_S=-1/\gamma_L$) \Established{} for the inserted $\bsym$ (H296, Python and Wolfram;
-not blind). A boost of rapidity $\eta$ transverse to the pure electric field gives $|\mathbf B|/|\mathbf E|=\tanh\eta$: R and M have the same $s$,
-they are one state for two observers, $\bsym$ is the velocity of M against the rest system of the field, and $\gamma_L=u_M/u_R$. T is reached by no
-Lorentz transformation, only by the duality rotation: R$\to$M changes the observer, M$\to$T the state. No function of $s$ fixes $\bsym$ (H296,
-partly holds).
+\paragraph{A boost and a duality rotation.}
+A transverse boost from the pure electric representative gives $\sqrt X=\tanh\eta$ for rapidity
+magnitude $\eta$. Therefore $b_S=\operatorname{sech}2\eta$ and $u/u_R=\cosh2\eta$. At M,
+\begin{equation}
+\eta_M=\operatorname{artanh}\bsym,\qquad
+\gamma_{MR}=\cosh\eta_M,\qquad
+\gamma_L=\cosh2\eta_M=\frac{1+x}{1-x}=\frac{u_M}{u_R}.
+\label{eq:A-frame-rapidities}
+\end{equation}
+$\bsym=v_M/c$ is the dimensionless speed relative to R. The single boost R$\to$M has Lorentz
+factor $\gamma_{MR}$. The factor $\gamma_L$ is also the mutual Lorentz factor of two observers
+at velocities $\pm\bsym c$ on the same transverse axis, as in Proposition~\ref{prop:beta-symmetric}.
+For the inserted $\bsym=0.549406$ the matter-frame shares are about $76.81\,\%$ and $23.19\,\%$,
+with $\gamma_{MR}\simeq1.196808$ and $\gamma_L\simeq1.864700$.
+R and M share the same $s$, so $s$ does not determine $\bsym$. The map M$\to$T is instead
+the active duality $D:z\mapsto iz$. It takes $X$ to $1/X$ and reverses the signed coordinate
+$b_S$, so $1/b_S$ takes values $+\gamma_L$ at M and $-\gamma_L$ at T. The Lorentz factors in
+\eqref{eq:A-frame-rapidities} stay positive. At P the coordinate $1/b_S$ is undefined, and the
+disk centre is only a limit of the boost from R.
 
-That the frames lie on this axis, with the port $C_\vartheta$ (variant V1), is a \emph{convention} fixed by the author on 29~November 2026
-(\rnd{r83}.3); it fixes the duality frame left open since v4.8.0-r07 and no number. The compensator $C_{\rm HC}=\tfrac12(1+J_B)$ of
-Section~\ref{sec:A-compensator} keeps its definition and theorems but is not the port of the frames: it shows $\tfrac12:\tfrac12$ at all four
-and keeps their $J_B$-even part, what M and T have in common. The positions of \rnd{r70} (R at $b_C=1$, M at $b_C=1/\gamma_L$) are the same states
-at duality angle $\pm\pi/4$; with $C_\vartheta$ in place of $C_{\rm HC}$ the frame results of \rndold{r04}, \rndold{r27}, \rndold{r28} and \rnd{r70} hold with
-the same numbers (H297, Python, Qiskit and Wolfram; not blind). On the frames $J_B$ exchanges M and T, as the requirement behind $J_B$ in \rndold{r02}
-asks, and differs from $D$ only in the direction of $\mathbf E\times\mathbf B$; $\vartheta$ and parity fix all four. The price: two
-readings lose their content, the C5 shares ``read by M'' and ``by T'' (\rnd{r20}, \rnd{r21}; Section~\ref{sec:open-problems}) and the link of the C5
-step with the frame step (\rndold{r27}); neither was derived (H297, partly holds; Appendix~\ref{sec:changes-140}).
+\paragraph{Relation to the older axis.}
+The author fixed the electric--magnetic axis on 29~November 2026 (\rnd{r83}.3, variant V1).
+Converting the \rnd{r70} coordinates by $z'=e^{-i\pi/4}z$ gives $s'=-is$ and
+$(b_S',b_C')=(b_C,-b_S)$, so the positive $b_C$ axis becomes the positive $b_S$ axis.
+This change of duality convention preserves the port weights when one transports the port:
+the old $C_{\rm HC}=\tfrac12(1+J_B)$ becomes $C_\vartheta$ under this coordinate change.
+In the current convention $C_{\rm HC}$ itself still reads $J_B$-even parts and assigns
+shares $\tfrac12:\tfrac12$ at all four designated disk positions. On those positions $J_B$
+and $D$ exchange M and T, while $\vartheta$ and parity fix the positions. The signed flux
+$\mathbf E\times\mathbf B$ distinguishes $J_B$ from $D$ where it is non-zero. The algebra of
+these readouts was checked in H296 and H297 (Python and Wolfram, also Qiskit for H297).
+The C5 shares formerly labelled ``read by M'' and ``by T'' and the identification of the
+C5 step with the frame step remain open (Section~\ref{sec:open-problems},
+Appendix~\ref{sec:changes-140}).
+
+A readout is \emph{frame-free} if its M and T values agree, as for quantities that depend only
+on $|b|$ or the unordered eigenvalues of $\rho$. At P a readout may be degenerate and is
+evaluated separately. For leptons only and under the assignment H99, the neutral ($c=0$) and
+charged ($c=1$) states are called the \emph{Re} and \emph{Im} sectors, respectively. Quarks
+retain their up and down sector labels.
 
 \subsection{Three maps on the frame plane}
 \label{sec:A-maps}
 
 On the complex amplitude $z$, and in the Dixon algebra on its $\mathbb C$ factor when that factor is read as the
-amplitude plane (an assumption of \rndold{r33}, used in \rndold{r51}), three involutive operations act. We write them as
+amplitude plane (an assumption of \rndold{r33}, used in \rndold{r51}), three operations act. We write them as
 \begin{equation}
 \begin{aligned}
 &D\colon z\mapsto iz &&\text{(tachyon map)},\\
@@ -103,6 +132,8 @@ On the frame plane $D$ is a rotation by $90^\circ$ and $\vartheta$ a reflection
 (Figure~\ref{fig:A-frame-plane}). Strictly, $D$ squares to $-1$ on $z$; it is an involution on states,
 where it acts as $\rho\mapsto\sigma_y\rho\sigma_y$. In the matrix picture $\vartheta$ is $F\mapsto F\sigma_z$,
 $J_B$ is $F\mapsto F\sigma_x$, and $D$ is the rotation by $\pi/2$ in the column plane.
+The sample ray in Figure~\ref{fig:A-frame-plane} ends at the rest representative for its own
+phase of $s$. The named R of Convention~F is the representative on the real-positive axis.
 
 \begin{proposition}[Frame maps; v4.8.0-r06, v4.8.0-r20, \rndold{r04}, \rndold{r28}, \rnd{r07}]
 \label{prop:A-maps}
@@ -209,8 +240,10 @@ A symmetry between frames can show that two frames agree. It cannot supply the n
 agree. The clearest example in the Companion concerns gravity.
 
 Dorau and Much derive the semiclassical Einstein equations from quantum relative entropy for a real scalar field at leading order
-\cite{A-DorauMuch2026}, a quantum field theoretic form of Jacobson's argument \cite{A-Jacobson1995}; the area law $S_{\rm rel}=\delta A/4$ is
-assumed and $\Lambda$ is an integration constant. Round \rnd{r07} mapped the chain onto the frames \Exploration{} (not blind):
+\cite{A-DorauMuch2026}, a quantum field theoretic form of Jacobson's argument \cite{A-Jacobson1995}. The assumed area law is
+$S_{\rm rel}=\delta A/(4\ell_P^2)$ for dimensionless entropy and physical area variation $\delta A$, with
+$\ell_P^2=\hbar G/c^3$. Their expression $\delta A/4$ uses Planck units. The integration constant $\Lambda$ has dimension of inverse
+length squared. Round \rnd{r07} mapped the chain onto the frames \Exploration{} (not blind):
 
 \begin{proposition}[Frame-blind gravity for the Maxwell field; \rnd{r07}, r07.2]
 \label{prop:A-frameblind}

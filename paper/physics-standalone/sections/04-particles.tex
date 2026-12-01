@@ -18,7 +18,7 @@ mixing do not.
 \label{sec:B-one-generation}
 
 \paragraph{Colour and charge.}
-Let $L_a$ and $R_a$ denote left and right multiplication by $e_a$ on $\mathbb O$, and let $i$ be the $\mathbb C$ factor of $W$,
+Let $L_a$ and $R_a$ denote left and right multiplication by the octonion $a$, and let $i$ be the $\mathbb C$ factor of $W$,
 read as the quantum-mechanical unit (the ``outer'' unit, as opposed to the ``inner'' unit $L_{e_7}$). Colour is the
 stabiliser $SU(3)_c=\operatorname{Stab}_{G_2}(e_7)$ of one imaginary unit (\cite{QSC}, \texttt{thm:octonion-SU3}). Following
 Furey \cite{Furey2015}, put
@@ -39,8 +39,8 @@ commuting involutions $iL_{e_7}$ and $iR_{e_7}$,
 with ranks $1,3,3,1$; these tables are derived from the octonion product in Lean~4 (\rndold{r48}). \Established{} as
 algebra. It reproduces Furey's charge pattern in the Companion's conventions and is a consistency check, not a prediction.
 
-One property is specific to the frame picture of Section~\ref{sec:A-frames}. The time-reversal part $T$ of the frame maps is complex
-conjugation of the $\mathbb C$ factor, and $TQT^{-1}=1-Q$ (\rndold{r34}). The spectrum and the colour structure are
+One property is specific to the frame picture of Section~\ref{sec:A-frames}. The amplitude conjugation $\vartheta$ acts on the
+$\mathbb C$ factor, and $\vartheta Q\vartheta^{-1}=1-Q$ (\rndold{r34}, \rndold{r51}). The spectrum and the colour structure are
 frame-free, but which state carries which charge is not: a charge statement has to name its frame.
 
 \paragraph{Weak isospin, chirality and hypercharge.}
@@ -63,26 +63,48 @@ and $Q$. Under $(SU(3)_c,SU(2)',Y/2)$ the space splits into
 \end{equation}
 that is $Q_L,L_L,u^c,d^c,e^c,\nu^c$ with complex dimensions $12,4,6,6,2,2$: sixteen Weyl states with two Lorentz
 components each, and $Q_{\rm em}=T_3'+Y/2$. The weak $SU(2)'$ acts only on the image of $C_{\rm ch}$; in the model this is
-chirality. All four anomaly traces ($\operatorname{Tr}Y$, $\operatorname{Tr}Y^3$, $SU(2)^2U(1)$, $SU(3)^2U(1)$) vanish.
+chirality. The four anomaly coefficients specified below vanish for this choice.
 
 \paragraph{Which choices are forced.}
-Round \rndold{r43} asks why this projector and this offset. Fix the setting: $C=\tfrac12(1+J)$ with $J$ Hermitian,
-$J^2=1$, $J\neq\pm1$, acting on $\mathbb C\otimes\mathbb O$, commuting with colour and $Q$, of rank 16, with image one
-singlet and one triplet; $Q_{\rm em}=T_3+Q+s$. Then:
+Round \rndold{r43} asks why this projector and this offset. Write $U=\mathbb C\otimes\mathbb O$. Let $J$ be a
+Hermitian involution on $U$ commuting with colour and $Q$. Require the image of $C=(1+J)/2$ to be the direct sum of
+one colour singlet and one colour triplet. Thus $C$ has rank $4$ on $U$ and its extension by the identity has rank $16$ on $W$.
+Set $T'_a=CT_a$ and write $s_0$ for the charge offset. The dimensionless charges are
+$Q_{\rm em}=T_3+Q+s_0$ and $y=Y/2=Q+s_0+(1-C)T_3$.
 
 \begin{proposition}[\rndold{r43}]\label{prop:B-anomaly-choice}
-Under this setting there are exactly four chirality projectors, $J=\pm iL_{e_7}$ and $J=\pm iR_{e_7}$. For each,
-$\operatorname{Tr}Y=0$ holds exactly for $s=-\tfrac12$. At $s=-\tfrac12$ all four anomaly traces vanish exactly for
-$J=\pm iL_{e_7}$, while $J=\pm iR_{e_7}$ give $\operatorname{Tr}Y^3=\pm\tfrac32$. The two admissible choices are frame images
-of each other, $T(iL_{e_7})T^{-1}=-iL_{e_7}$.
+Under these assumptions the four chirality projectors correspond to $J=\pm iL_{e_7},\pm iR_{e_7}$. In each case
+$\operatorname{Tr}y=0$ holds exactly at $s_0=-\tfrac12$. At that offset the four coefficients below vanish exactly for
+$J=\pm iL_{e_7}$. The two right-multiplication choices give $\operatorname{Tr}y^3=\pm\tfrac32$, respectively.
+Outer conjugation exchanges the two left-multiplication choices.
 \end{proposition}
 
-(The proofs are short: of the 24 signed permutations of determinant $+1$ exactly the 12 even ones commute with charge, and the residual
-Lie algebra is zero; spin $1\otimes1$ contains $l=0,1,2$ only, where $A_4$ has no invariant beyond $l=0$; \rnd{r60}.)
+\begin{proof}
+The four $Q$-eigenspaces are irreducible colour spaces. Commutation with $Q$ preserves each of them, including the two
+singlets of different charge. Schur's lemma makes $J$ scalar on each space. Its eigenvalues are $\pm1$, so $C$ selects
+one of two singlets and one of two triplets. Equation~\eqref{eq:B-sectors} gives their pairs of selected charges
+$\{0,\tfrac23\}$, $\{\tfrac13,1\}$, $\{0,\tfrac13\}$ and $\{\tfrac23,1\}$ in the order $+iL,-iL,+iR,-iR$.
 
-Gravitational anomaly cancellation fixes the hypercharge offset, and the remaining anomalies select left against right
-multiplication. What is left, under the setting, is the charge assignment of one Standard Model generation and its frame
-mirror. The hypercharge offset also has a clean reading
+Let $d_q=1,3,3,1$ at $q=0,\tfrac13,\tfrac23,1$, set $u_q=q+s_0$, and let $c_q$ indicate selection by $C$.
+On the selected weak doublet the two charges are $(u_q,u_q)$; on the two unselected singlets they are
+$(u_q+\tfrac12,u_q-\tfrac12)$. Counting each Weyl state once, using one Lorentz component and fundamental
+Dynkin index $\tfrac12$, gives
+\begin{align}
+\operatorname{Tr}y&=2\sum_q d_qu_q=16(s_0+\tfrac12),&
+\operatorname{Tr}y^3&=2\sum_q d_qu_q^3+\tfrac32\sum_q d_q(1-c_q)u_q,\\
+A_2&=\tfrac12\sum_q d_q c_qu_q,&
+A_3&=u_{1/3}+u_{2/3}.
+\label{eq:B-anomaly-sums}
+\end{align}
+At $s_0=-\tfrac12$ these give
+$(\operatorname{Tr}y^3,A_2,A_3)=(0,0,0),(0,0,0),(\tfrac32,-\tfrac12,0),(-\tfrac32,\tfrac12,0)$.
+The cubic trace for $Y=2y$ is eight times the trace shown here.
+Finally, $\vartheta J\vartheta^{-1}=-J$, $\vartheta Q\vartheta^{-1}=1-Q$ and
+$\vartheta T_3\vartheta^{-1}=-T_3$, so $\vartheta y(C)\vartheta^{-1}=-y(1-C)$ at the cancelling offset.
+\end{proof}
+
+The mixed gravitational coefficient fixes the offset, and the cubic and mixed weak coefficients select left multiplication.
+The two surviving assignments are charge conjugates under $\vartheta$ (Section~\ref{sec:A-frames}). The hypercharge offset also has a clean reading
 (\rndold{r49}): on one generation $2(Q-\tfrac12)=B-L$, hence
 \begin{equation}
  \tfrac Y2=\tfrac{B-L}{2}+T_3^R,\qquad Q_{\rm em}=T_3^L+T_3^R+\tfrac{B-L}{2},\qquad T_3^L=C\,T_3,\ T_3^R=(1-C)\,T_3 ,
@@ -106,9 +128,9 @@ set (choices) & follows (under the choices)\\
 $\mathbb C$ factor as the quantum-mechanical unit; colour as $\operatorname{Stab}_{G_2}(e_7)$ &
 charge spectrum $0,\tfrac13,\tfrac23,1$ with multiplicities $1,3,3,1$; singlets and conjugate triplets (\rndold{r34}, \rndold{r48})\\
 Lorentz group on the left of $\mathbb H$, weak $SU(2)$ on the right &
-doublet structure; $T$ acts as charge conjugation $Q_{\rm em}\mapsto-Q_{\rm em}$ (\rndold{r41})\\
-chirality projector of compensator form on $\mathbb C\otimes\mathbb O$; $Q_{\rm em}=T_3+Q+s$ &
-$J=\pm iL_{e_7}$ and $s=-\tfrac12$ from anomaly cancellation; sixteen Weyl states \eqref{eq:B-content} (\rndold{r42}, \rndold{r43})\\
+doublet structure; $\vartheta$ exchanges the two charge assignments (\rndold{r41}, \rndold{r51})\\
+chirality projector of compensator form on $\mathbb C\otimes\mathbb O$; $Q_{\rm em}=T_3+Q+s_0$ &
+$J=\pm iL_{e_7}$ and $s_0=-\tfrac12$ from anomaly cancellation; sixteen Weyl states \eqref{eq:B-content} (\rndold{r42}, \rndold{r43})\\
 --- & $e_7$ carries $B-L$; charge formula \eqref{eq:B-BL} (\rndold{r49})\\
 number of generations; symmetry breaking; couplings & not addressed\\
 \bottomrule

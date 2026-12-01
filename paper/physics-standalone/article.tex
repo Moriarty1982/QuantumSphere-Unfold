@@ -49,7 +49,13 @@
 \thispagestyle{plain}
 \noindent{\LARGE\bfseries One Object, Three Frames:\\[0.2em] The Quantum Sphaera Construction\par}
 \vspace{0.7em}
-\noindent Marc Brendecke\hfill{\small\releaseline}\par
+\def\revisionbaseline{1.4.0}
+\ifx\paperversion\revisionbaseline
+  \noindent Marc Brendecke\par
+  \noindent{\small Working revision of \releaseline}\par
+\else
+  \noindent Marc Brendecke\hfill{\small\releaseline}\par
+\fi
 \vspace{0.8em}
 \input{sections/00-abstract}
 \tableofcontents

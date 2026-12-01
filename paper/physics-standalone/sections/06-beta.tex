@@ -41,19 +41,22 @@ $(1+\tanh^2\eta)/(1-\tanh^2\eta)=\cosh2\eta$ and $2\tanh\eta/(1+\tanh^2\eta)=\ta
 The algebra is \Established.  The physical content is the insertion
 \begin{equation}
  r=\gamma_L:=\frac{\gamma_{\mathrm{BI}}}{\gamma_{\mathrm{string}}}=\frac{0.2375330}{0.1273840}=1.864700,\qquad
- \bsym=0.549406,\qquad \eta=0.6175,
+ \bsym=0.549406,\qquad \eta_M=0.6175,
  \label{eq:beta-values}
 \end{equation}
-which is \Conditional\ on reading a ratio of two values of one gravitational parameter as a Lorentz factor between the real projections of the
-matter frame M and the tachyon frame T (\rndold{r61}, Theoremlet~61.1(c)).  (The main body of the Companion uses the rounded input $0.2375$, which gives $\bsym=0.549348$; \rndold{r63}.  From \rnd{r67} on the reference value is $\bsym=0.5494056410$, $\gamma_L=1.8646997646$; no recorded verdict depends on the difference.)  The ratio
-$\gamma_L$ is $1/b_M$ in the register of Convention~F and the mutual Lorentz factor of two flux-opposed observers M and $\bar{\mathrm M}$; it is not a
-boost between M and T, since a boost preserves $s=(E+iB)^2$ while the map to T reverses $\operatorname{Re}s$ (\rnd{r29}, Remark~29.4, read with $D$; \rnd{r64}.7).  In the
+which is \Conditional\ on identifying a ratio of two counting parameters with the mutual Lorentz factor of the
+flux-opposed matter observers $\mathrm M$ and $\bar{\mathrm M}$, as in Section~\ref{sec:A-convention}. The single boost
+from the field rest frame to M has rapidity $\eta_M$; the mutual factor is $\gamma_L=\cosh(2\eta_M)=1/b_M$.
+The map to the Dual Frame uses field duality: it reverses $\operatorname{Re}s$ for $s=z\cdot z$, whereas a Lorentz boost
+preserves $s$ (\rnd{r29}, Remark~29.4, read with $D$; \rnd{r64}.7).
+(The rounded historical input $0.2375$ gives $\bsym=0.549348$; \rndold{r63}. The reference from \rnd{r67} is
+$\bsym=0.5494056410$, $\gamma_L=1.8646997646$; no recorded verdict depends on the difference.) In the
 observer reading of the register (\rnd{r29}, Theoremlet~29.5), OP1 asks why M moves with $\bsym=0.5494$ relative to the rest frame of the field.
 
 \subsection{The number as a ratio of two horizon counts}
 \label{sec:beta-counting}
 
-A horizon counting rule assigns a weight $g(j)$ to each spin $j\in\{\tfrac12,1,\tfrac32,\dots\}$ of a puncture.  With the area spectrum
+A horizon counting rule assigns a weight $g(j)$ to each spin $j\in\{\tfrac12,1,\tfrac32,\dots\}$ of a puncture. With the dimensionless area spectrum
 $a(j)=\sqrt{j(j+1)}$, the Barbero--Immirzi parameter is the positive root of
 \begin{equation}
  \sum_j g(j)\,e^{-2\pi\gamma\,a(j)}=1 .
@@ -88,7 +91,8 @@ One mathematical fact supports the reading as a statement about states rather th
 \begin{proposition}[uncertainty saturation; \rndold{r63}, Theoremlet~63.2]
 \label{prop:beta-saturation}
 In the state $|j,m\rangle$ ($\hbar=1$) one has $\Delta J_x\,\Delta J_y=\tfrac12\bigl(j(j+1)-m^2\bigr)\ge\tfrac12|m|$, with equality exactly for
-$m=\pm j$.  Hence at every $j$ exactly two states saturate the Robertson bound, and at $j=\tfrac12$ every state does.
+$m=\pm j$. At every puncture spin $j\geq\tfrac12$ exactly two $J_z$ eigenstates saturate this bound, including both
+members of the $j=\tfrac12$ doublet.
 \end{proposition}
 
 \begin{proof}
@@ -304,11 +308,14 @@ $M_W$ and $v$ makes the relation exact (blind control) \Refuted. The value $124.
 pursued.
 
 \paragraph{The Hopf gap as a rotation in the depth (H303, \rnd{r86}.3; partly holds, largely not blind).} The counting equation contains a term of
-the form of a mass term: the Casimir area is $a(j)^2=(j+\tfrac12)^2-\tfrac14$. A field whose phase rotates along the depth with gradient $q$ has
-static solutions with decay rate $\kappa^2=m_h^2-(2q)^2$ and $c^2=\kappa^2/m_h^2$; with $m_h=j+\tfrac12$ and $2q=\tfrac12$, $\kappa$ is the Casimir
-area, the Lorentz factor is $2j+1$, and the mode $j=0$ sits at the Landau threshold \Established. The roles are reversed, however: the Hopf value
+the form of a mass term: the Casimir area is $a(j)^2=(j+\tfrac12)^2-\tfrac14$. Introduce an uncalibrated depth unit $\ell_d$.
+A field whose phase rotates along the depth with gradient $q$ has static solutions with decay rate
+$\kappa^2=m_h^2-(2q)^2$ in $c=\hbar=1$ units and $c_\parallel^2=\kappa^2/m_h^2$ in units of light speed.
+For $m_h\ell_d=j+\tfrac12$ and $2q\ell_d=\tfrac12$, $\kappa\ell_d=a(j)$, the Lorentz factor is $2j+1$, and
+the mode $j=0$ sits at the Landau threshold \Established. The roles are reversed, however: the Hopf value
 $\gamma_L=2$ is the case without rotation, and the negative mass square has to be set. No number follows: in the family
-$\sqrt{(j+\tfrac12)^2-\mu^2}$, $2-\gamma_L$ is not proportional to $\mu^2$ (coefficient $(7-8\ln2)/3=0.4849$ against $0.5412$, $+11.6\%$), and nine
+$\sqrt{(j+\tfrac12)^2-g_d^2}$ with dimensionless gap $g_d$, $2-\gamma_L$ is not proportional to $g_d^2$
+(coefficient $(7-8\ln2)/3=0.4849$ against $0.5412$, $+11.6\%$), and nine
 averages over the weights of the counting equation meet none of nine targets from $\bsym$ (blind). The $-\tfrac14$ is the square of the
 weight $\tfrac12$ of the spin lift in $G$ (H288), a second way of writing it rather than a reason for the Casimir area; why M counts with that area stays open, and OP1 with it.
 

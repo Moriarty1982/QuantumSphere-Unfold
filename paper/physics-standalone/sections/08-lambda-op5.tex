@@ -53,6 +53,8 @@ Two inputs are set.  (i) The drive operator
 \end{equation}
 with $x=\omega^2$, $q=|\mathbf k|^2$, $a_\perp=|\mathbf k_\perp|^2$, $d=q-x$, $d_m=m^2+r_mq-x$.  It comes from a directed massive mediator of mass
 $m$ plus the Einstein channel; the coefficients are chosen (one checked choice: $Z=1$, $r_m=c_h^2=\tfrac12$, $g_0^2=g_m^2=3/100$).
+In $c=\hbar=1$ units, $\omega,\mathbf k,\Omega_0,m$ have mass dimension $1$, $N_m$ has dimension $4$ and
+$\mathcal P$ dimension $2$. The remaining displayed coefficients are dimensionless in this normalisation.
 (ii) The identification of the radial Higgs source of matter with the drive of the comparison field, $\delta J_{\mathrm{OP5}}=\delta\mathcal J_h$.  It would
 follow from a coupling $\int h\,\mathcal J_h$ in the same action that produces $\mathcal P$; no such action exists.
 
@@ -63,7 +65,10 @@ energy--momentum tensor (Theoremlets~32.1, 32.2). For a smooth, spatially compac
 solution whose ordinary curvature vanishes outside the support, also during the switching (Theoremlet~32.3); only linearity, constant
 coefficients and the initial data enter \Established. Under the identification (ii) the same source gives a non-zero directed tidal contrast on
 the same axis, $\Delta\mathcal I=16\mathcal AP/(m^2R^4)$ (Theoremlet~32.4) \Conditional\ on (ii) and on the chosen coefficients; with a
-normalisation $\delta J_{\mathrm{OP5}}=c\,\delta\mathcal J_h$ the contrast scales with $c$, and whether $c\neq0$ is decided only by a common action.
+normalisation $\delta J_{\mathrm{OP5}}=c_J\,\delta\mathcal J_h$ the contrast scales with $c_J$, and whether $c_J\neq0$ is decided only by a common action.
+For the comparison-field normalisation used here, $\delta\mathcal J_h$ has mass dimension $3$ and the comparison field dimension $1$.
+In the ray example $\mathcal A$ has mass dimension $1$ and $P,R$ have dimensions of length. Hence $\Delta\mathcal I$ has
+mass dimension $2$. A metric tidal integral would additionally require the conversion from the comparison field to a dimensionless metric perturbation.
 
 An earlier numerical object of the same sector, one saved approximate field on six coordinate-plane cuts (original affine baseline of 29
 October 2026), shows invertible coframes and a nonzero residual at sampled points, not an exact regional solution (\cite{QSC}, subsection on the sampled multimode geometry; earlier versions of this article
@@ -111,7 +116,8 @@ $\mathcal K$ is a list of the record, not the class of all extensions.
 
 \begin{proposition}[\rnd{r56}, Theoremlets~56.2--56.4]
 \label{prop:lop5-input}
-\textup{(a)} No construction in $\mathcal K$ has an equation that selects a value of the constant.  In W1/W2 the shift $V\to V+c$ of the potential
+\textup{(a)} No construction in $\mathcal K$ has an equation that selects a value of the constant. The following field equations use
+$c=\hbar=1$, $\kappa=8\pi G$. In W1/W2 the shift $V\to V+\mathrm{const}$ of the potential
 leaves the field equation unchanged and adds a $w=-1$ source.  Where the metric equations hold only in their trace-free part, the Bianchi identity and
 $\nabla^aT_{ab}=0$ give $R+\kappa T=4\Lambda$ with $\Lambda$ an integration constant; in flat FLRW, $\dot H=-\tfrac\kappa2(\rho+p)$ and
 $\dot\rho=-3H(\rho+p)$ imply $\tfrac{d}{dt}\bigl(H^2-\kappa\rho/3\bigr)=0$.
@@ -127,6 +133,8 @@ solution $a_*$, at which
 
 \noindent Part (c) follows because $\Omega_M$ decreases monotonically from $1$ to $0$; the statements are checked in Wolfram Language in the
 Companion, with the normalisation $\rho_\Lambda=\Lambda/\kappa$ fixed in the correction \rnd{r61}.1 (round r56.4 had written $3\Lambda/\kappa$).
+For $H_*$ in inverse seconds and $\Lambda$ in inverse square metres, \eqref{eq:lop5-epoch} reads
+$\Lambda=3(1-\beta^2)H_*^2/c^2$, with $\ell_P^2=G\hbar/c^3$ and $\kappa_{\rm SI}=8\pi G/c^4$ when $\rho_\Lambda$ is an energy density.
 
 So the readout $\Omega_M=\beta^2$ holds at some epoch for every value of $\Lambda$; it fixes $\Lambda$ only in units of the Hubble rate at that
 epoch.  Of the pair (value of $\Lambda$, epoch of the readout) exactly one datum is free, and the decision ``today'' supplies it.  Within $\mathcal K$
@@ -156,7 +164,9 @@ $\Omega_M^*=\beta^2$ exactly for $\varepsilon=3$, one cascade step per e-fold of
 
 
 The value $\varepsilon=3$ follows from the demand ``attractor $=\beta^2$'', not from the structure.  The pre-registered, not blind test H124
-compared the model with $\varepsilon=3$, radiation included and $\Omega_{M0}\in(\beta^2,1)$ and $hr_d$ free, with the 13 DESI DR2 BAO values;
+compared the model with $\varepsilon=3$, radiation included and $\Omega_{M0}\in(\beta^2,1)$ and $hr_d$ free, with the 13 DESI DR2 BAO values.
+Here $h=H_0/(100\,\mathrm{km\,s^{-1}\,Mpc^{-1}})$ and $r_d$ is the comoving sound horizon at the drag epoch.
+For this comparison,
 refutation was set at $\chi^2_{\min}>24.72$ ($p<0.01$, 11 degrees of freedom).  Result: $\chi^2_{\min}=18.42$, $p=0.072$, at $\Omega_{M0}=0.5006$
 and $hr_d=95.49$\,Mpc.  The model is not excluded by BAO alone, but it is worse than flat $\Lambda$CDM with the same number of free parameters by
 $\Delta\chi^2=7.87$ (Figure~\ref{fig:lop5-attractor}).  The fit puts $\Omega_M$ today near $0.50$: the value $\beta^2$ lies in the future, so the
