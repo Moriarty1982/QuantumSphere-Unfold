@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Mechanismus für die Reihe K = ⅔, ¾, 8/9 gesucht (01.12.2026, Erkundung H334/k561)
+Auftrag des Autors nach H333. **Erkundung, kein Test; Einstufung nach vorab festem Plan: nichts gefunden.** Die Reihe hat kompakte Formen:
+1 − K = ⅓, ¼, 1/9; K/(1 − K) = 2, 3, 8; und mit T = 1/(3K − 1) die arithmetische Folge **T = 1, 4/5, 3/5, also T = 1 − t/5** mit t = 0, 1, 2
+(dreifache Ladung modulo 1). Das ist die einzige exakte Gerade unter 50 Prüfungen (zehn Formen × fünf Kenngrößen der Sektoren), aber 23 %
+aller Paare einfacher Brüche (Nenner ≤ 12) haben mindestens eine solche Gerade; die Schwelle war 5 %. Die Zahl 5 kommt im Bestand nur als
+Zählung vor (hermitesche 3×3-Formen mit Dreiersymmetrie über ℍ), nicht als Herleitung. In der Sprache von k376 liegen die Quarks um t
+Fünftel neben dem J-festen Lichtpunkt (tan²θ = 5/4, 5/3). Strukturpunkt: In allen geprüften Kenngrößen unterscheidet Up und Down nur die
+Ladung. Zwei Berichtigungen: Die Nähe von K zu ¾ und 8/9 steht schon in k376 (26.11.), und der in der Rechnung benutzte Ladungsoperator
+Q(e₈) = ½ + (i/3)·G ist nicht Q_* des Bestands (gleiches Spektrum, anderer Operator). Ein Mechanismus müsste die Linearität in der Ladung,
+die 5, die Skala M_Z und die Spannung zu den Daten erklären. Festschreibung H333 und Register unverändert. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/mechanismus_koide_reihe_h334/Erkundung_H334_Mechanismus_Koide_Reihe.md).
+
 ### Vermutung K_Down = ¾, K_Up = 8/9 festgeschrieben und geprüft (01.12.2026, Test H333/k560)
 Wahl des Autors nach H332. **Die Vermutung ist gesetzt und nachträglich motiviert** (gesehen in H329 und H332; kein Mechanismus im Bestand):
 mit K = Σm/(Σ√m)² im MS-bar-Schema bei μ = M_Z sei K_Down = ¾ und K_Up = 8/9, neben K = ⅔ für die geladenen Leptonen. Geprüft an FLAG 2024
