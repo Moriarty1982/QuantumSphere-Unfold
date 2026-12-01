@@ -1,0 +1,49 @@
+{
+  "schema": "qsc-framework-interface/2",
+  "scope": {
+    "regime": "bounded",
+    "description": "Two-qubit gate tape and exact model spinor guard."
+  },
+  "provenance": {
+    "source": "SystemVerilog qstep2_guarded and the coprocessor prototype",
+    "parent_context_hash": null
+  },
+  "qam": {
+    "spaces": {},
+    "objects": {
+      "positive_phase": {
+        "kind": "operator",
+        "payload": {
+          "cells": [
+            {"opcode": 7, "target": 0, "phase_guard": false},
+            {"opcode": 5, "target": 0, "phase_guard": false},
+            {"opcode": 1, "target": 0, "phase_guard": true},
+            {"opcode": 15, "target": 0, "phase_guard": false}
+          ]
+        },
+        "indices": {},
+        "guards": [],
+        "source": "Bounded qstep2 spinor-cell phase-guard example"
+      },
+      "negative_phase": {
+        "kind": "operator",
+        "payload": {
+          "cells": [
+            {"opcode": 7, "target": 0, "phase_guard": false},
+            {"opcode": 6, "target": 0, "phase_guard": false},
+            {"opcode": 1, "target": 0, "phase_guard": true},
+            {"opcode": 15, "target": 0, "phase_guard": false}
+          ]
+        },
+        "indices": {},
+        "guards": [],
+        "source": "Bounded qstep2 spinor-cell phase-guard example"
+      }
+    },
+    "guards": {},
+    "active_guards": [],
+    "mask_universes": {},
+    "relations": {},
+    "residuals": {}
+  }
+}

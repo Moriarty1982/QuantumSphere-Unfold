@@ -1,7 +1,20 @@
 # Bauplan: ein Quanten-Coprozessor für QAM/MML/MMA
 
-Stand 25.11.2026. Planungsdokument, keine Runde und kein Befund des Companion. Die erste Baustufe (Abschnitt 7)
-ist gebaut und geprüft; alles danach ist Plan.
+Planungsdokument vom 25.11.2026 mit Umsetzungsstand vom 28.11.2026. Abschnitt 7
+beschreibt die erste geprüfte Baustufe. Der Nachtrag und die Etappentabelle
+halten die spätere Umsetzung fest.
+
+**Nachtrag 28.11.2026.** Der sequentielle Zwei-Qubit-Controller lädt bis zu 64
+Befehlswörter und läuft nach einmaligem Start selbstständig. Er liest einen
+kompakten 14-Bit-Befehl mit optionalem Phasen-Guard. `RUN_QTAPE` ist im lokalen
+MMA-Adapter mit den Backends `software` und `hdl` ausführbar. Beide
+erzeugen SQLite-Belege. MMA startet den HDL-Controller in Icarus Verilog
+und protokolliert die Quellhashes. `MEASURE` projiziert exakt auf einen
+gewählten Zweig. `JUMP_IF` nutzt das letzte Messbit. Die ECP5-Netzliste des
+Controllers wurde mit 151 Bändern und 1.352 Zuständen funktional emuliert.
+Das 32-Bit-Bandformat, die Zufallsauswahl des Messergebnisses und ein
+gerätebezogener Timingnachweis stehen weiter im Entwurf.
+[Umsetzung und Prüfung](../../qam/examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
 ## 1. Kurz gesagt
 
@@ -194,10 +207,12 @@ Projekts in einer dieser Klassen bleiben, ist eine offene Frage und keine Annahm
 | 1 | Band als Eingabe: Bandformat mit Kopf, Bandspeicher, Kopfzähler, `HALT`, Stopgründe wie `RUN_TAPE`; Rechenwerk weiter mit 2 Qubits | gleiche Bänder in HDL und Python-Referenz, Stopgründe einzeln getestet | Prozessor rechnet selbstständig auf einem Band |
 | 2 | `MEASURE`, `JUMP_IF`, `LOOP`/`RETURN` über die Steuerung aus `tape_core.sv`; MML-Auftrag `RUN_QTAPE`, MMA-Beleg in `readout_db` | HDL-Vergleichssuite mit MMA, Beleg-Replay per Hash | Verbindung zu 19K–19Q, Coprozessor ist ein MMA-Werkzeug |
 | **2s** (fertig, 27.11.2026) | Software-Referenz der Steuerbefehle vor dem HDL: Band mit `ROT`, `HC`, `MEASURE`, `JUMP_IF`, `LOOP`/`END`, Rückführung über Register, Bandwechsel `ADD`/`DROP` (Spin-Bänder), `NOISE`; Protokoll je Zelle mit Begründung und Hash. Gleitkomma, nicht exakt | Bausteine gegen Qiskit, Schleife L3 aus k395, Guards einzeln | `qam/examples/coprocessor/stufe2/`; ersetzt weder Stufe 1 noch Stufe 2 in HDL |
+| 1 (Bandsteuerung umgesetzt) | Bandspeicher, Kopfzähler, `HALT`, Schrittbudget und Stopgründe. Der Prototyp nutzt 14-Bit-Befehle und getrennte Startsignale für Länge und Budget. | gleiche Bänder in HDL und MMA, Stopgründe einzeln getestet | Prozessor rechnet selbstständig auf einem endlichen Band |
+| 2 (Projektion und Sprung umgesetzt) | `RUN_QTAPE` und SQLite-Beleg wahlweise aus exakter Software oder HDL-Simulation. `MEASURE` projiziert auf ein angegebenes Ergebnis. `JUMP_IF` unterstützt absolute Vor- und Rücksprünge. Eigene `LOOP`/`RETURN`-Opcodes bleiben geplant. | HDL-Vergleich und Beleg-Replay mit Ausführungsspur | MMA kann das endliche verzweigte Band auf beiden Backends ausführen |
 | 3 | n Qubits als Parameter, Zustand im Speicher statt in Registern, kanonische Form (minimales k), `CCX` | wie Stufe 0, plus Yosys-Zellzahlen | synthetisierbarer Kern bis ~10 Qubits |
 | 4 | GPU-Ausführung: Band und Zustand im Grafikspeicher, Gatter zunächst über Qiskit Aer-GPU, derselbe Bandsatz | Kreuzvergleich GPU ↔ HDL ↔ Wolfram auf denselben Bändern | große Läufe |
 | 5 | Darstellungsmodi (Dixon-Register, Kopien, Symmetrie) mit Modus-Guards | gegen vollen Zustandsvektor | Kompression, wo sie trägt |
-| 6 | FPGA-Platine | gleiche Suite auf echter Hardware | messbare Takte |
+| 6 (Netzliste emuliert) | Abbildung des Controllers auf ECP5-Zellen und funktionale Simulation der Netzliste | gleiche 151 Bänder wie in der RTL-Prüfung, 1.352 Zustände bitgenau mit MMA | Netzlisten-Prüfung vorhanden. Platzierung, Routing und Taktgrenze offen. |
 | optional | eigener exakter GPU-Kern | gegen Stufe 3 | exakte Läufe > 10 Qubits |
 
 ## 7. Die erste Baustufe
@@ -226,7 +241,8 @@ und ist deshalb keine unabhängige Prüfung der Semantik; diese Rolle haben Qisk
 Taktmessung auf Hardware.
 
 **Werkzeugwahl.** Qiskit für die Schaltungssemantik (Statevector), Wolfram für den exakten Vergleich, Icarus Verilog
-für die Simulation. Ein MMA-Lauf entfällt in Stufe 0, weil es noch keinen MML-Auftrag für Bänder mit Quantenbefehlen gibt (`RUN_QTAPE`, Stufe 2).
+für die Simulation. Die ursprüngliche Prüfung der Stufe 0 lief ohne MMA.
+Der Nachtrag vom 28.11.2026 beschreibt den späteren `RUN_QTAPE`-Vergleich.
 
 ## 8. Schritt für Schritt: Wie der Prozessor entsteht (ohne HDL-Vorwissen)
 

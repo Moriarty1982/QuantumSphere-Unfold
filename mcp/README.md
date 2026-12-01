@@ -64,7 +64,7 @@ CLI as the QAM examples.
 | `find_qam_claims(query, limit)` | Finds indexed claims with their frames, status and premises | None |
 | `list_qam_receipts(instruction, status, premise_hash, limit)` | Lists receipts and can follow recorded indirect premise dependencies | None |
 | `get_qam_receipt(receipt_hash, trace, replay)` | Checks stored hashes, optionally returns the premise trace or recomputes without cache | None |
-| `run_qam_mml(context, request)` | Executes a declared MML JSON request, including READOUT and SEARCH_ROUTE, with MMA guards | SQLite |
+| `run_qam_mml(context, request)` | Executes a declared MML JSON request with MMA guards, including READOUT, SEARCH_ROUTE, RUN_TAPE and RUN_QTAPE | SQLite |
 | `run_qam_mml_batch(context, batch, workers)` | Runs a saved MML pair batch in dependency order and returns its report | SQLite |
 
 Use `get_qam_receipt(receipt_hash, summary=true)` for the verified hash,
@@ -73,6 +73,10 @@ summary supports `replay=true` and adds the result and receipt comparisons,
 the new hash and changed field names. Request the trace separately.
 Use `run_qam_mml(context, request, summary=true)` for the same concise
 diagnostics on execution. SQLite stores the full receipt in either mode.
+For `RUN_QTAPE`, set `arguments.backend` to `hdl` to run the bounded
+SystemVerilog tape controller through Icarus. The receipt records the
+selected backend and the source hashes for an HDL execution. Replay uses
+the same backend. [Example request](../qam/examples/coprocessor/run_qtape_hdl.json)
 For route searches, the summary also reports the number of candidates and
 the distinct open guards across them. It also lists the operations and guards
 for the candidates with the fewest open guards, including ties.

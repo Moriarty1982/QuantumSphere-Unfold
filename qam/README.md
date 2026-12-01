@@ -1,5 +1,23 @@
 # QAM — frame interfaces and checks for research records
 
+## QAM, MML and MMA in practice
+
+**QAM** declares the mathematical objects, frames, premises, guards and
+provenance. **MML** specifies a bounded request against that context.
+**MMA** applies the available checks and runs the supported instruction,
+returning `continue`, `guard` or `reject`. The local adapter stores the
+request and its MMA receipt in SQLite with a SHA-512 receipt identifier.
+[Framework interface](../scripts/qsc_audit/FRAMEWORK_INTERFACE.md) ·
+[Run an MML request](#mml-requests-and-mma-receipts)
+
+| Tool | Role | Entry point |
+|---|---|---|
+| LaTeX | Declares and checks document-level QAM records, exports `.qam` files and displays generated MMA receipt fragments. | [QAM package](tex/qam.sty) · [Receipt display](#latex-display-of-mma-readouts) |
+| Lean | Checks exported records, including premise links, status, inputs and frame changes. The checker has record-level soundness theorems. | [Lean checker](#checking-the-exported-record-in-lean) |
+| Qiskit | Simulates explicitly encoded circuits and readouts. Its statevector calculations also provide a numerical cross-check for the two-qubit processor. | [QAM simulator](#optional-qiskit-simulation) · [Processor checks](examples/coprocessor/check.py) |
+| Wolfram Language | Computes reference tape traces and checks selected processor outputs independently using exact gate matrices. | [Tape example](examples/zuse_machine/machine.wls) · [Exact two-qubit check](examples/coprocessor/wolfram/qstep2_exakt.wl) |
+| SystemVerilog | Implements the binary tape-machine comparison and the exact two-qubit processor. The processor runs a bounded instruction tape and can enforce a local phase guard. | [Tape-machine comparison](examples/zuse_machine/hdl/README.md) · [Quantum instruction tapes](#execute-a-two-qubit-instruction-tape) |
+
 ## Frame-local physics and ordinary notation
 
 `qam/tex/qam-physics.sty` implements declared physics profiles and scoped default
@@ -326,6 +344,52 @@ and cells. Setting `trace` to `true` saves each visited configuration in
 the full receipt. The tape's stop reason is reported separately from
 MMA's guard decision. See the [reference example](examples/zuse_machine/README.md)
 for the input format and stop reasons.
+
+### Two-qubit processor and its local guard
+
+`qstep2_guarded` is the SystemVerilog entry point for the optional exact
+phase check on one encoded spinor cell. With `phase_guard_en` set on a
+command, the core requires the `q1 = 0` encoding and
+`Im(conj(alpha) * beta) > 0` on the stored amplitudes of `00` and `01`.
+If the check blocks a recognised command, status `guard` (1) latches until
+load or reset. The coefficients, exponent and completed-gate count are
+preserved. `qstep2` keeps the phase check disabled.
+[Processor interface and simulation](examples/coprocessor/README.md#phasen-guard-für-eine-spinorzelle)
+
+The phase predicate belongs to the finite spinor-cell model. Its derivation from
+the Companion's spinor transport remains open.
+
+### Execute a two-qubit instruction tape
+
+The local MMA adapter accepts `RUN_QTAPE`. The request names a QAM operator
+carrying up to 64 instructions and supplies `max_steps` and `trace`.
+Set `arguments.backend` to `hdl` to execute the SystemVerilog controller in
+Icarus Verilog. The default `software` executor uses exact Python arithmetic.
+A run starts in the two-qubit state `00` with 16-bit coefficients.
+The receipt records the tape head, completed steps, stop reason and exact
+final state. `MEASURE` projects onto an explicitly selected outcome and
+preserves the exact, unnormalised state. `JUMP_IF` uses the last outcome
+to select the next tape cell. A null projection or jump without a published
+outcome returns `guard`. [Measurement-and-jump example](examples/coprocessor/run_qtape_measure_1.json)
+
+An enabled phase check or an arithmetic overflow can stop a command
+with `guard`. An unsupported opcode stops it with `reject`.
+The last committed state is returned in both cases.
+
+```sh
+python -m qam.tools.readout_db mma qam/examples/coprocessor/mma_context.json qam/examples/coprocessor/run_qtape_negative_phase.json --summary
+python -m qam.tools.readout_db mma qam/examples/coprocessor/mma_context.json qam/examples/coprocessor/run_qtape_hdl.json --summary
+python -m qam.tools.readout_db receipts --instruction RUN_QTAPE
+python -m qam.tools.readout_db receipt RECEIPT_HASH --replay --summary
+```
+
+Both example requests stop at the phase guard and exit with code 1.
+The summary identifies the requested backend. A full HDL receipt records
+the source hashes of the HDL execution path. With `trace: true`, its
+initial and committed states come from the simulator. Replay uses the
+stored backend. Missing or failed simulator tools cause an execution error
+with code 2. Receipt storage requires a completed execution or a QAM
+decision. [Tape format and test](examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
 ### Bounded readout recipes
 

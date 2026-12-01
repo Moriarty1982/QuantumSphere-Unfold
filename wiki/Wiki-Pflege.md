@@ -198,6 +198,14 @@
 
 **26.11.2026, Runde r69 (Namenskonvention):** Neue Namen der Frames und Lepton-Sektoren in Forschungsstand, Gesamtbild (Frame-Spickzettel, Zeitleiste), Inhalt, Content-overview, Begriffe, Hinweise für LLMs und Vorhersagen-und-Tests eingetragen. Ältere Einträge behalten die alten Namen.
 
+**28.11.2026, Messung, Sprung und FPGA-Emulation:** Ausgewählte Messzweige, exakte Projektionskoeffizienten, Messbit, Schrittbudget für Rücksprünge und den ECP5-Netzlistenvergleich auf `QAM` ergänzt.
+
+**28.11.2026, HDL-Backend für `RUN_QTAPE`:** Direkten MMA-Aufruf des Icarus-Controllers, Ausführungsspur, Quellhashes und Wiederholung mit demselben Backend auf `QAM` ergänzt.
+
+**28.11.2026, Quantenbefehlsband:** Auf `QAM` den 64-Zellen-Controller, `RUN_QTAPE`, SQLite-Beleg und den HDL/MMA-Vergleich beschrieben.
+
+**28.11.2026, QAM-Werkzeuge und Phasen-Guard:** Auf `QAM` die Rollen von LaTeX, Lean, MML/MMA, Qiskit, Wolfram und dem Coprozessor beschrieben. Den lokalen HDL-Status und die geplante Anbindung von Quantenbändern eingeordnet.
+
 **22.11.2026, QAM-Streaming-Guard:** Zweischritt-Filter, Rückstauprüfung und am MMA-Vergleich gemessene Ausgabemenge eingetragen.
 
 **22.11.2026, QAM-Kontextfilter:** Suche nach Beleg-IDs über MMA-Kontext, Frame und Status samt anschließendem Belegabruf beschrieben.

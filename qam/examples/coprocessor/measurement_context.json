@@ -1,0 +1,57 @@
+{
+  "schema": "qsc-framework-interface/2",
+  "scope": {
+    "regime": "bounded",
+    "description": "Two-qubit measurement branches and bounded classical routing."
+  },
+  "provenance": {
+    "source": "RUN_QTAPE forced measurement and JUMP_IF example",
+    "parent_context_hash": null
+  },
+  "qam": {
+    "spaces": {},
+    "objects": {
+      "measure_0": {
+        "kind": "operator",
+        "payload": {
+          "cells": [
+            {"opcode": 7, "target": 0, "phase_guard": false},
+            {"opcode": 8, "target": 1, "phase_guard": false},
+            {"opcode": 16, "target": 0, "phase_guard": false, "outcome": 0},
+            {"opcode": 17, "target": 0, "phase_guard": false, "destination": 6},
+            {"opcode": 1, "target": 1, "phase_guard": false},
+            {"opcode": 15, "target": 0, "phase_guard": false},
+            {"opcode": 2, "target": 1, "phase_guard": false},
+            {"opcode": 15, "target": 0, "phase_guard": false}
+          ]
+        },
+        "indices": {},
+        "guards": [],
+        "source": "Bell state with an explicitly selected measurement branch"
+      },
+      "measure_1": {
+        "kind": "operator",
+        "payload": {
+          "cells": [
+            {"opcode": 7, "target": 0, "phase_guard": false},
+            {"opcode": 8, "target": 1, "phase_guard": false},
+            {"opcode": 16, "target": 0, "phase_guard": false, "outcome": 1},
+            {"opcode": 17, "target": 0, "phase_guard": false, "destination": 6},
+            {"opcode": 1, "target": 1, "phase_guard": false},
+            {"opcode": 15, "target": 0, "phase_guard": false},
+            {"opcode": 2, "target": 1, "phase_guard": false},
+            {"opcode": 15, "target": 0, "phase_guard": false}
+          ]
+        },
+        "indices": {},
+        "guards": [],
+        "source": "Bell state with an explicitly selected measurement branch"
+      }
+    },
+    "guards": {},
+    "active_guards": [],
+    "mask_universes": {},
+    "relations": {},
+    "residuals": {}
+  }
+}

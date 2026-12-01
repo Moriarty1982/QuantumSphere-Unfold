@@ -1,6 +1,22 @@
 # QAM – Buchführungsprüfung für Forschungstexte
 
+## Wie die Werkzeuge zusammenarbeiten
+
+**Stand: 28. November 2026.** QAM beschreibt Aussagen, Prämissen, Frames und Guards. Das LaTeX-Paket `qam.sty` prüft diese Angaben beim Satz und exportiert sie als `.qam`. Lean prüft den exportierten Datensatz unabhängig und beweist Eigenschaften der Prüfregeln. MML formuliert Ausführungsaufträge. MMA prüft deren Kontext, führt unterstützte Operationen aus und hält Status und Prämissenspur im Beleg fest.
+
+Qiskit simuliert explizite Quantenschaltungen. Wolfram Language rechnet symbolisch und exakt. Beide dienen als Gegenprobe für den SystemVerilog-Coprozessor, der Clifford+T-Gatter auf zwei Qubits mit exakten Koeffizienten simuliert. Der Controller führt bis zu 64 geladene Befehle selbstständig aus. Bei einem Phasen-Guard bleibt der Zustand erhalten und der Kopf steht auf dem gesperrten Befehl. Der MML-Auftrag `RUN_QTAPE` kann über MMA direkt in Icarus Verilog laufen. MMA speichert Backend, HDL-Quellhashes und auf Wunsch die Ausführungsspur im SQLite-Beleg. Die Wiederholung verwendet das gespeicherte Backend. [Werkzeuge und Schnittstellen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/README.md) · [Coprozessor](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md)
+
+**English.** QAM records claims, premises, frames and guards. The LaTeX package checks these declarations during compilation and exports a `.qam` record. Lean independently checks that record and proves properties of the checking rules. MML expresses execution requests. MMA checks their context, executes supported operations and records the status and premise trace in a receipt.
+
+Qiskit simulates explicit quantum circuits. Wolfram Language handles symbolic and exact calculations. Both cross-check the SystemVerilog coprocessor, which simulates two-qubit Clifford+T gates with exact coefficients. The controller autonomously executes up to 64 loaded instructions. The phase guard preserves the state and leaves the tape head on the blocked instruction. MMA can execute the MML instruction `RUN_QTAPE` directly in Icarus Verilog and store the backend, HDL source hashes and optional execution trace in a SQLite receipt. Replay uses the stored backend. [Tools and interfaces](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/README.md) · [Coprocessor](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md)
+
 ## Ein QAM-Beleg zum Mitlesen
+
+**Messung und Sprung in `RUN_QTAPE`.** Ein Messbefehl projiziert eine gewählte 0- oder 1-Komponente eines Qubits auf einen exakten, unnormierten Zweig. Das letzte Messbit steuert den nächsten Bandkopf-Sprung. Beide Bell-Zweige haben Gewicht $1/2$ und erreichen unterschiedliche Haltpositionen. Die Wahl des Zweigs steht im Auftrag. Das Schrittbudget begrenzt auch Rücksprünge.
+
+**English.** `RUN_QTAPE` can project a selected measurement outcome into an exact, unnormalised branch and route the tape head using the last outcome. The two Bell branches each have weight $1/2$ and reach different halt positions. The request selects the branch. The step budget also bounds backward jumps. [Befehle und Belege / Instructions and receipts](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md#messung-und-sprung)
+
+**FPGA-Emulation.** Yosys bildet den Controller auf ECP5-Zellen ab. In der funktionalen Netzlistensimulation stimmen 151 Läufe und 1.352 Zustände bitgenau mit MMA überein. Platzierung, Routing und reale Taktgrenzen bleiben offen. **English.** The functional simulation of the ECP5-mapped netlist agrees bit-for-bit with MMA in 151 runs and 1,352 states. Placement, routing and device timing remain open. [Simulation und Prüfausgabe / Simulation and output](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/examples/coprocessor/README.md#fpga-netzliste-simulieren)
 
 ![Die in QAM deklarierte Feldfamilie und ihre Prämissen gehen in eine MML-READOUT-Anfrage ein. MMA liefert ein bedingtes Ergebnis mit Prämissenspur und Hash. Fehlt eine gespeicherte Prämisse, meldet der Lauf guard.](https://raw.githubusercontent.com/Moriarty1982/QuantumSphere-Unfold/refs/heads/main/wiki/assets/qam-gram-beleg.png)
 
