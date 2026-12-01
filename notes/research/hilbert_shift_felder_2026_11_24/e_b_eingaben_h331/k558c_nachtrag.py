@@ -32,12 +32,12 @@ for fass in m.FASS:
             sols = m.SOL[(fass, tl, nm)]
             if not sols:
                 continue
-            if nm.startswith("Up"):
-                show = sols
-            else:
-                show = sorted(sols, key=lambda x: abs(x[0]))[:4]
+            show = sorted(sols, key=lambda x: (abs(x[0]), x[1], x[0]))[:4]
             for x in show:
                 a, b, w = m.logverh(fass, th, [x[0]], [x[1]])
                 print(f"  {nm}, X = {fass[0]}, Psi = {fass[1]}, theta = {tl}: E = {x[0]:+.6f}, B = {x[1]:+.6f}; m2/m1 = {math.exp(a[0]):.3f}, m3/m2 = {math.exp(b[0]):.3f}; "
                       f"E^2 - B^2 = {x[0] ** 2 - x[1] ** 2:+.4f}, |E/B| = {abs(x[0] / x[1]):.4f}")
-print("  (fuer Down je Fassung nur die vier Loesungen mit dem kleinsten |E|)")
+print("  (je Fassung und Ziel nur die vier Loesungen mit dem kleinsten |E|)")
+alle = [x for sols in m.SOL.values() for x in sols]
+ratio = np.array([abs(x[0] / x[1]) for x in alle]); inv = np.array([x[0] ** 2 - x[1] ** 2 for x in alle])
+print(f"alle {len(alle)} Loesungen: |E/B| zwischen {ratio.min():.4f} und {ratio.max():.4f}, Median {np.median(ratio):.4f}; E^2 - B^2 < 0 bei {int(np.sum(inv < 0))} von {len(alle)}")

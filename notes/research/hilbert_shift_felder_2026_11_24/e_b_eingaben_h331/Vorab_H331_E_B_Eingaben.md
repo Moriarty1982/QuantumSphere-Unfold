@@ -71,3 +71,10 @@ Suchverfahren:** Raster 0,01; der Nullstellenlöser startet in jeder Zelle, in d
 angenommen wird eine Lösung mit Rest ≤ 10⁻⁸ im Suchbereich, höchstens 0,05 vom Start entfernt. Kriterien, Modell, Abbildungen, Kontrolle und
 Trefferregel bleiben, wie sie oben stehen. Der zweite Lauf ist in diesem Punkt **nicht blind**: Ich kenne das Ergebnis des ersten Laufs
 (K1 erfüllt, keine Treffer in T1 und T2).
+
+## Berichtigung zum Nachtrag (01.12.2026, nach dem zweiten Lauf)
+Die im Nachtrag genannte „weitere Lösung“ aus Wolfram (E = −0,00802, B = −2,42591) ist **keine** Lösung. Im Wolfram-Skript stand für Up bei
+PDG-Skalen das Ziel m₂/m₁ um den Faktor 10 zu groß (5893,5 statt 589,35); mit dem richtigen Ziel läuft Wolfram auf die Python-Lösung
+(E = −0,025362, B = −2,425995). Der Anlass für den zweiten Lauf war also falsch. Die Suche des ersten Laufs war trotzdem unvollständig: Der
+zweite Lauf findet 144 Lösungen für Up statt 4 (die Sprung-Sperre hatte fast alle Zellen verworfen). Der zweite Lauf bleibt der gültige;
+die Kriterien sind unverändert.

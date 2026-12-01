@@ -24,9 +24,13 @@ Print["Down PDG, R8, Rn, pi/3, E = +0.027481, B = +0.386020: ", InputForm[N[vh[w
 Print["Down MZ, L8, Ln, pi/6, E = +0.050642, B = -0.710249: ", InputForm[N[vh[wz["L8", "Ln", Pi/6, 50642/1000000, -710249/1000000, 30]], 6]]];
 Print["Ziele: Up PDG {589.35, 135.43}, Up MZ {505.68, 271.63}, Down PDG {19.894, 44.738}, Down MZ {19.870, 53.268}"];
 Print["nachgeschaerft (FindRoot, nur numerische Auswertung), Up PDG: "];
-ff[e_?NumericQ, b_?NumericQ] := Module[{v = vh[wz["R8", "Rn", Pi/3, e, b, 30]]}, {Log[v[[1]]] - Log[12730/216*100], Log[v[[2]]] - Log[1724/12730*1000]}];
+ff[e_?NumericQ, b_?NumericQ] := Module[{v = vh[wz["R8", "Rn", Pi/3, e, b, 30]]}, {Log[v[[1]]] - Log[12730/216*10], Log[v[[2]]] - Log[1724/12730*1000]}];
 sol = FindRoot[ff[e, b], {{e, -253/10000, -254/10000}, {b, -2426/1000, -2425/1000}}, WorkingPrecision -> 20, MaxIterations -> 200];
 Print["  ", InputForm[N[{e, b} /. sol, 8]], "; Rest ", InputForm[N[Norm[ff[e /. sol, b /. sol]], 3]]];
+Print["Stichproben zweiter Lauf:"];
+Print["Up PDG, R8, Rn, pi/3, E = -0.002972, B = +0.431991: ", InputForm[N[vh[wz["R8", "Rn", Pi/3, -2972/1000000, 431991/1000000, 30]], 6]]];
+Print["Up PDG, L8, Ln, pi/6, E = -0.005943, B = -0.636018: ", InputForm[N[vh[wz["L8", "Ln", Pi/6, -5943/1000000, -636018/1000000, 30]], 6]]];
+Print["Up PDG, R8, Ln, pi/3, E = +0.005646, B = +2.425895: ", InputForm[N[vh[wz["R8", "Ln", Pi/3, 5646/1000000, 2425895/1000000, 30]], 6]]];
 Print["=== Teil C / k558c: Lichtgerade E = B ==="];
 bl = Range[-3, 3, 1/2000];
 Do[Module[{vals = Table[Quiet[vh[wz[v[[1]], v[[2]], v[[3]], b, b, MachinePrecision]][[2]]], {b, bl}], mx},

@@ -84,45 +84,44 @@ _, _, w0 = logverh(("R8", "Rn"), math.pi / 6, [0.0, 0.0], [0.0, 0.5])
 print(f"E = 0: B = 0.5 mit X = R8 gibt Wurzeln {np.round(w0[1], 5)}; G = -1/2 L8 - R8, also nur eine andere Rate laengs R8")
 
 # ------------------------------------------------------------------------------------------- Teil B
-print("\n=== Teil B: Erreichbarkeit mit zwei freien Zahlen (E, B), |E|, |B| <= 3, Raster 0.025 ===")
-gv = np.round(np.arange(-3.0, 3.0 + 1e-9, 0.025), 6)
+print("\n=== Teil B: Erreichbarkeit mit zwei freien Zahlen (E, B), |E|, |B| <= 3, Raster 0.01 (zweiter Lauf; Suche wie im Nachtrag der Vorab-Notiz) ===")
+gv = np.round(np.arange(-3.0, 3.0 + 1e-9, 0.01), 6)
 EE, BB = np.meshgrid(gv, gv, indexing="ij")
 KARTE = {}
 for fass in FASS:
     for tl, th in THETAS.items():
-        l1, l2, _ = logverh(fass, th, EE.ravel(), BB.ravel())
+        l1 = np.empty(EE.size); l2 = np.empty(EE.size)
+        ev = EE.ravel(); bv = BB.ravel()
+        for c0 in range(0, EE.size, 60000):
+            a_, b_, _ = logverh(fass, th, ev[c0:c0 + 60000], bv[c0:c0 + 60000]); l1[c0:c0 + 60000] = a_; l2[c0:c0 + 60000] = b_
         KARTE[(fass, tl)] = (l1.reshape(EE.shape), l2.reshape(EE.shape))
 
 
 def loesungen(fass, tl, t):
+    """Start des Loesers in jeder Zelle, in der m3/m2 das Ziel kreuzt (keine Sprung-Sperre fuer m2/m1)."""
     th = THETAS[tl]
     L1, L2 = KARTE[(fass, tl)]
-    d1 = L1 - math.log(t[0]); d2 = L2 - math.log(t[1])
-
-    def wechsel(d):
-        c = np.stack([d[:-1, :-1], d[1:, :-1], d[:-1, 1:], d[1:, 1:]])
-        ok = np.all(np.isfinite(c), axis=0) & (np.ptp(c, axis=0) < 3.0)
-        return ok & (c.min(axis=0) < 0) & (c.max(axis=0) > 0)
-
-    cells = np.argwhere(wechsel(d1) & wechsel(d2))
+    d2 = L2 - math.log(t[1])
+    c = np.stack([d2[:-1, :-1], d2[1:, :-1], d2[:-1, 1:], d2[1:, 1:]])
+    cells = np.argwhere(np.all(np.isfinite(c), axis=0) & (c.min(axis=0) < 0) & (c.max(axis=0) > 0))
     sols = []
+
+    def f(x):
+        a, b, _ = logverh(fass, th, [x[0]], [x[1]])
+        return [a[0] - math.log(t[0]), b[0] - math.log(t[1])]
+
     for i, j in cells:
-        x0 = np.array([gv[i] + 0.0125, gv[j] + 0.0125])
-
-        def f(x):
-            a, b, _ = logverh(fass, th, [x[0]], [x[1]])
-            return [a[0] - math.log(t[0]), b[0] - math.log(t[1])]
-
+        x0 = np.array([gv[i] + 0.005, gv[j] + 0.005])
         try:
             r = root(f, x0, method="hybr", tol=1e-12)
         except Exception:
             continue
-        if not r.success:
+        x = r.x
+        if not np.all(np.isfinite(x)) or abs(x[0]) > 3 or abs(x[1]) > 3 or np.linalg.norm(x - x0) > 0.05:
             continue
-        x = r.x; res = np.linalg.norm(f(x))
-        if res < 1e-8 and abs(x[0]) <= 3 and abs(x[1]) <= 3 and np.linalg.norm(x - x0) < 0.2:
-            if not any(np.linalg.norm(x - s) < 1e-5 for s in sols):
-                sols.append(x)
+        fx = f(x)
+        if np.all(np.isfinite(fx)) and np.linalg.norm(fx) < 1e-8 and not any(np.linalg.norm(x - s_) < 1e-5 for s_ in sols):
+            sols.append(x)
     return sols, len(cells)
 
 
