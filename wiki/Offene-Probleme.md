@@ -451,6 +451,14 @@ Zählregel und bleibt nachträglich gefunden. Gesetzt und unbegründet bleiben d
 (Alternativlesart). OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
 
+**„t = it“ und der erste Stoß, H317 (01.12.2026, trägt teilweise; ab drei Wänden blind):** Als Tausch von Drehung und Schub gelesen hat
+„t = it“ zwei feste Lagen: Kern bei 45° (Koide K = ⅔) und Wand-Erzeuger mit u² = 0. Entsteht der Erzeuger als „Richtung mal Kern“, dann
+gilt bei äußerer Spiegelwand u² = n²·cos 2κ exakt (14 Muster bis vier Wände), und das gemessene K legt β = ½ ln 3 auf 4·10⁻⁷ fest. Gesetzt
+bleiben „Richtung mal Kern“ (das Feld des Bestands ist additiv), die Spiegel-Lesart und die Rapidität von G. Zeitumkehr und Frame-Tausch J_B
+erzwingen u² = 0 nicht; für das ganze Modell gilt der Tausch nicht (cos θ_W ↔ sin θ_W). OP1 bleibt offen, das Register bleibt beim
+Zählpostulat.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zeit_tausch_stoss_h317/Ergebnis_H317_Zeit_Tausch_Stoss.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,
