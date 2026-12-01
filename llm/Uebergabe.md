@@ -22,8 +22,13 @@
   Feldgleichung (gesetzt): wohldefiniert (Frequenzen √(1 + g²) ± ½ bzw. √(¼ + g²) ± 1), K höchstens 0,810, Up nie erreicht, kein
   Doppeltreffer. g = β für Down nur nachträglich, nicht gewertet. Ordner `.../lichtkopplung_feldgleichung_h330/` mit Bilanz H328 bis H330.
   Empfehlung: Quark-Strang wieder ruhen lassen; offen bleiben die Farben-Frage aus H328 und die Weggabel aus H327.
-- **Nummern:** zuletzt vergeben H330, k557. Nächste freie H331, k558 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H330; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H331 (k558, k558b, k558c; Vorab 76809506, Nachtrag 6156d9f3; PR #557 gemergt): trägt teilweise.** Idee des Autors „E und B als
+  Eingaben“: A = G + B·X + i·E·Ψ_k (gesetzt, Wörterbuch H296). Zwei freie Zahlen je Sektor treffen Up und Down (Umbenennung von (K, δ));
+  Lichtfall ohne Lösung; Down als E/B-Spiegel von Up: 0 Treffer bei 1152 Vorhersagen. Zwei Pannen offen gelegt (Suche im ersten Lauf,
+  Zielwert in Wolfram). Ordner `.../e_b_eingaben_h331/` mit Bilanz H329 bis H331. Empfehlung: Quark-Strang ruhen lassen oder rückwärts
+  nach einer Größe suchen, die Up und Down verbindet (Erkundung).
+- **Nummern:** zuletzt vergeben H331, k558. Nächste freie H332, k559 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H331; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
