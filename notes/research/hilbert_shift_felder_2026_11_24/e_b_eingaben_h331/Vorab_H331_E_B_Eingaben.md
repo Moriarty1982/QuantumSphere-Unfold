@@ -62,3 +62,12 @@ vielen Lösungen und Fassungen sind Zufallstreffer möglich, deshalb entscheidet
 Register v5.8.0 bleibt unverändert. Bei „trägt“ entsteht **keine** Registerzeile: Das Modell ist gesetzt; ein Treffer wäre ein Kandidat für
 eine eigene Vorab-Notiz an einer unabhängigen Größe (CKM-Winkel). Keine Companion-Runde ohne Entscheidung des Autors. Meint der Autor mit
 „E und B als Eingaben“ etwas anderes als einen Term im Erzeuger der Kopien, ist das ein anderer Test.
+
+## Nachtrag vom 01.12.2026, nach dem ersten Lauf und vor dem zweiten (Suchverfahren, Kriterien unverändert)
+Der erste Lauf von k558 (`k558_out_lauf1_unvollstaendig.txt`) fand für Up je Skala zwei Lösungen. Die Wolfram-Gegenprobe fand beim
+Nachschärfen eine weitere Lösung dicht daneben (E = −0,00802, B = −2,42591 für Up bei PDG-Skalen), die das Raster von 0,025 mit der
+Sprung-Sperre übersehen hatte. Die Suche in Teil B war also unvollständig, und damit auch die Zählung in Teil D. **Änderung nur am
+Suchverfahren:** Raster 0,01; der Nullstellenlöser startet in jeder Zelle, in der m₃/m₂ das Ziel kreuzt (ohne Sprung-Sperre für m₂/m₁);
+angenommen wird eine Lösung mit Rest ≤ 10⁻⁸ im Suchbereich, höchstens 0,05 vom Start entfernt. Kriterien, Modell, Abbildungen, Kontrolle und
+Trefferregel bleiben, wie sie oben stehen. Der zweite Lauf ist in diesem Punkt **nicht blind**: Ich kenne das Ergebnis des ersten Laufs
+(K1 erfüllt, keine Treffer in T1 und T2).
