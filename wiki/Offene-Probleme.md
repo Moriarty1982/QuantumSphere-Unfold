@@ -487,6 +487,12 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**E und B als zwei Eingaben, H331 (01.12.2026, trägt teilweise):** Mit A = G + B·X + i·E·Ψ_k (gesetzt; Wörterbuch aus H296) gibt es in vier
+Fassungen Felder (E, B), die Up treffen, und andere für Down: zwei freie Zahlen je Sektor, ein anderer Name für (K, δ). Im Lichtfall
+|E| = |B| bleibt m₃/m₂ unter 44, keine Lösung. Als E/B-Spiegel von Up wird Down in 1152 Vorhersagen nie getroffen (Kontrolle 13,5 je
+verschobenem Ziel). OP3 bleibt offen, das Register unverändert (k558 zweiter Lauf, Gegenprobe k558b, Nachtrag k558c; zwei Pannen offen
+gelegt).
+
 **Kopplungsterm in der Feldgleichung, H330 (01.12.2026, widerlegt; teilweise nicht blind):** G_g = G + g·Ψ_k (Spiegel der eigenen
 Richtung; gesetzt) ist normerhaltend, lässt den Block jeder Kopie fest und hat die Frequenzen √(1 + g²) ± ½ bzw. √(¼ + g²) ± 1. K steigt
 höchstens auf 0,810; Down wird in einer von vier Fassungen erreicht, Up in keiner. Mit g an m₃/m₂ angepasst kein Doppeltreffer bei m₂/m₁

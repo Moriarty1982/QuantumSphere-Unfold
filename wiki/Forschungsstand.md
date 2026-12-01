@@ -53,6 +53,18 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Elektrisches und magnetisches Feld als zwei Eingaben (01.12.2026, Test H331/k558)
+Idee des Autors nach H330. **Urteil: trägt teilweise** (erster Lauf blind in den Zahlen, zweiter nicht). Modell (gesetzt, nicht im Bestand):
+A = G + B·X + i·E·Ψ_k auf dem Block der Kopie, mit dem Wörterbuch aus H296 (B dreht um die Achse des Kerns, E schiebt in der
+Richtungsebene). **Zwei Eingaben reichen:** In vier von acht Fassungen gibt es Felder (E, B), die beide Massenverhältnisse von Up treffen,
+und andere für Down (je 144 Lösungen, PDG-Skalen und M_Z). Das sind zwei freie Zahlen für zwei Messwerte, ein anderer Name für (K, δ).
+**Mit weniger freien Zahlen trägt es nicht:** Im Lichtfall |E| = |B| bleibt m₃/m₂ unter 44 (Quarks: 45 bis 272), es gibt keine Lösung. Als
+E/B-Spiegel von Up (vier feste Abbildungen, darunter J_B) wird Down in 1152 Vorhersagen nie getroffen; an verschobenen Zielen gibt es 13,5
+Treffer je Ziel. Nachträglich: Alle 288 Lösungen sind magnetisch dominiert (E² − B² < 0, |E/B| im Median 0,045); nicht gewertet. Zwei Pannen
+sind in der Notiz offen gelegt (unvollständige Suche im ersten Lauf; ein falscher Zielwert in der Wolfram-Gegenprobe). Bilanz H329 bis H331:
+Die offene Wahl ist von (K, δ) über einen Kopplerwinkel und g zu (E, B) gewandert, ohne dass je weniger freie Zahlen als Messwerte übrig
+blieben. OP3 bleibt offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/Ergebnis_H331_E_B_Eingaben.md).
+
 ### Kopplung zwischen Feld und gespiegeltem Feld in der Feldgleichung (01.12.2026, Test H330/k557)
 Folgetest zu H329 nach Rückfrage beim Autor. **Urteil: widerlegt** (teilweise nicht blind). Modell (gesetzt, nicht im Bestand): Der Erzeuger
 der Entwicklung ist G_g = G + g·Ψ_k mit dem Spiegel der eigenen Richtung, Ψ_k = R(n_k) oder L(n_k); Feld aus dem reellen Feld an den festen

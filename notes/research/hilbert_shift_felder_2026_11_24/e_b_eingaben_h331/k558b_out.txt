@@ -1,0 +1,27 @@
+k558b_gegenprobe.wl, Wolfram-MCP-Kern, 01.12.2026 (Print-Ausgaben; Rueckgabewert Null; keine Meldungen).
+Hinweise: (1) FEHLER im ersten Lauf: In der Zeile "nachgeschaerft" stand das Ziel m2/m1 fuer Up PDG um den Faktor 10 zu gross
+(12730/216*100 = 5893.5 statt 12730/216*10 = 589.35). FindRoot lief deshalb auf E = -0.00802026, B = -2.42590513; das ist KEINE Loesung
+des Tests (dort ist m2/m1 = 5893.5). Diese Zeile ist verworfen. Mit dem richtigen Ziel (zweiter Aufruf) laeuft FindRoot auf die
+Python-Loesung; unten steht die berichtigte Zeile. Das Skript ist berichtigt. (2) Die drei Stichproben "zweiter Lauf" wurden nach dem
+zweiten Python-Lauf ergaenzt. (3) Zahlen hier auf die angegebenen Stellen gekuerzt.
+=== Teil A ===
+V_k fest fuer G, R8, L8, R(n), L(n), n = 1, 2, 4: True
+E = B = 0, theta = pi/6: Wurzeln {0, 0.448288, 1.67303}, K = 0.666667
+E = 0, B = 1/2, X = R8, theta = pi/6: Wurzeln {0.366025, 0.366025, 1.86603}
+=== Teil B (Stichproben; {m2/m1, m3/m2, K}) ===
+Up PDG, R8, Rn, pi/3, E = -0.025362, B = -2.425995: {589.353, 135.427, 0.848731}
+Up MZ, R8, Rn, pi/3, E = -0.018341, B = -2.448359: {505.667, 271.628, 0.887620}
+Down PDG, R8, Rn, pi/3, E = +0.027481, B = +0.386020: {19.8938, 44.7384, 0.731289}
+Down MZ, L8, Ln, pi/6, E = +0.050642, B = -0.710249: {19.8703, 53.2679, 0.747788}
+Ziele: Up PDG {589.35, 135.43}, Up MZ {505.68, 271.63}, Down PDG {19.894, 44.738}, Down MZ {19.870, 53.268}
+nachgeschaerft (FindRoot, nur numerische Auswertung), Up PDG: {-0.025361965, -2.4259952}; Rest 0
+Stichproben zweiter Lauf:
+Up PDG, R8, Rn, pi/3, E = -0.002972, B = +0.431991: {589.254, 135.427, 0.848730}
+Up PDG, L8, Ln, pi/6, E = -0.005943, B = -0.636018: {589.452, 135.427, 0.848731}
+Up PDG, R8, Ln, pi/3, E = +0.005646, B = +2.425895: {589.303, 135.427, 0.848730}
+=== Teil C / k558c: Lichtgerade E = B ===
+  X = L8, Psi = Ln, theta = Pi/6: m3/m2 hoechstens 43.766 bei B = -0.2745
+  X = R8, Psi = Ln, theta = Pi/3: m3/m2 hoechstens 34.894 bei B = -0.3705
+  X = R8, Psi = Rn, theta = Pi/3: m3/m2 hoechstens 10.266 bei B = -0.3095
+=== Teil D (Stichprobe): Up PDG unter (E, -B), theta_Down = pi/3 ===
+  {m2/m1, m3/m2, K} = {19.1737, 135.042, 0.824312}; Ziel Down PDG {19.894, 44.738}
