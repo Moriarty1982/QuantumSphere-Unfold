@@ -60,8 +60,15 @@
   der Tausch der Feldgleichung und der Tausch aus k376 (χ ↦ 90° − χ) sind verschieden; D_θ fehlt ein Term mit J_c bzw. σ. Ordner
   `.../ladungsphase_fluss_h337/` mit Bilanz H335 bis H337. **Weggabel beim Autor:** (1) Strang anhalten (Empfehlung), (2) Ladungsterm
   ansetzen (neue Setzung), (3) zweiten Tausch χ ↦ 90° − χ im Bestand suchen.
-- **Nummern:** zuletzt vergeben H337, k564. Nächste freie H338, k565 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H337; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H338 (k565, k565b; Vorab 652e6a0; PR #566 gemergt): zweiter Tausch Kern gegen Richtung, widerlegt (nur Umbenennung).** Autor 02.12.
+  00:30 MEZ: „zweiten tausch suchen“ (Weggabel H337, Option 3). Der Tausch ρ ↦ 1/ρ steht im Bestand (L/R(e₇), L/R(e₁₅), allein, mit C oder
+  X(3, 0)) und ist das ursprüngliche Postulat J (gleiche Norm, H155 bis H158). Er wirkt auf Leptonblock und Quark-Produkt gleich (ρ = 1),
+  0 von 18 Funden sind Symmetrie von D_θ; auf den Quarkfeldern nur Vierteldrehung J_c (alle Abbildungen vertauschen mit J_c). ρ = 1 der
+  Leptonen bleibt gesetzt (H247). Berichtigt eine Formulierung in H337 (Fluss dreht Kern und Richtung des Produkts gegenläufig). Ordner
+  `.../zweiter_tausch_h338/` mit Bilanz H335 bis H338 (Kreis geschlossen). **Empfehlung an den Autor: Strang anhalten;** Companion-Runde
+  H335 bis H338 nur auf seine Entscheidung. Die Weggabel aus H337 ist damit erledigt.
+- **Nummern:** zuletzt vergeben H338, k565. Nächste freie H339, k566 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H338; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
