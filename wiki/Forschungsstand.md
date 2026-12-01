@@ -1,5 +1,16 @@
 # Forschungsstand
 
+### v5-r02: Frame-Tausch auf dem farbigen Block festgeschrieben (02.12.2026)
+Auftrag des Autors vom 02.12.2026: Strang anhalten und H335 bis H338 als Companion-Runde festhalten. Die Runde v5-r02 enthält keine eigene
+Rechnung. Sie hält fest: (1) Der Tausch der Feldgleichung ist auf den Quark-Bildern eine exakte Spiegelung, bindet K dort aber nicht, weil
+die Bilder keinen kopienfesten Anteil haben (H335). (2) Kopienfest ist erst das Produkt zweier Felder desselben Bilds; unter dieser
+gesetzten Ablesung ist K_q = ⅓ + tan²χ/(6·cos²(t/2)) mit der relativen Ladungsphase χ und der Lage t auf dem Fluss (H336, H337). (3) Die
+Feldgleichung erzeugt keine Ladungsphase; ihr Tausch legt t/2 = 45° fest und lässt χ frei (H337). (4) Den Tausch von Kern- und
+Richtungsanteil gibt es im Bestand, er wirkt auf Leptonen und Quark-Produkte gleich und ist keine Symmetrie der Feldgleichung; die gleiche
+Größe von Kern und Richtung ist bei den Leptonen gesetzt (H338, widerlegt als Erklärung). Zwei Berichtigungen: die Begründung von H178
+(J² = +1 auf ganz 𝕊) und ein Satz der Notiz H337 (der Fluss dreht Kern und Richtung des Produkts gegenläufig). Keine Zahl für K_d, K_u;
+Register v5.8.0 und Festschreibung H333 unverändert; OP3 und OP4 offen; keine Veröffentlichung. [Runde v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md).
+
 ### v5-r01: Arbeitsrevision nach AIPR-Triage (01.12.2026)
 
 In Proposition 4.1 des englischen Physik-Artikels war ein Argument zur Albert-Algebra anstelle des Beweises für die Chiralitätswahl abgedruckt. Unter der gesetzten Farbdarstellung und Ladung wählt der Projektor nach Schurs Lemma eines von zwei Singuletts und eines von zwei Triplets. Die vier Möglichkeiten sind die beiden Vorzeichen der Links- und der Rechtsmultiplikation. Die gemischte gravitative Spur legt den Versatz auf −½. Die kubische Hyperladungsspur der Rechtsfälle beträgt ±3/2 für $Y/2$ und ±12 für $Y$. Python und Wolfram stimmen exakt überein. Die Annahmen der Farb- und schwachen Wirkung bleiben Teil des Ergebnisses.

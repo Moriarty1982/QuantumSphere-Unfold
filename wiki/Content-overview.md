@@ -1,5 +1,7 @@
 # What the Companion contains
 
+**Source update of 2 December 2026, v5-r02.** The new layer records the tests H335 to H338 on the frame swap of the field equation on the coloured block: the swap is exact on the quarks but binds the Koide number only through the copy-invariant kernel of the leptons; the quark values correspond to two free charge phases; the exchange of kernel and direction part is no symmetry of the field equation. No number for the quark Koide values, register unchanged. [Layer v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md)
+
 **Source update of 1 December 2026, v5-r01.** The new layer records the proof of conditional chirality selection, the normalisation of the anomaly traces and dimensional conventions for the physics article. [Layer v5-r01](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r01_aipr_revision/README.md)
 
 **State: 5 November 2026, research draft 4.10.0-draft with layers through v4.10.0-r70.** English companion of the German [Inhaltsübersicht](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Inhalt), which is the master. This page states what the *Quantum Sphaera Companion* assumes, defines and shows, and how far each part currently holds. Source labels at the end of each part are for checking; the page itself should be enough to understand the content. [Home](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/English)

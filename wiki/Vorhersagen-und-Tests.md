@@ -1,5 +1,8 @@
 # Vorhersagen und Tests
 
+**Nachtrag vom 02.12.2026, v5-r02.** Die Tests H335 bis H338 (Frame-Tausch auf dem farbigen Block) stehen als Runde v5-r02 im Companion; die
+Zeilen dazu stehen unten in der Tabelle. Keine neue Vorhersage, kein Wert geändert. [Runde v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md)
+
 **Nachtrag vom 01.12.2026, v5-r01.** Der überarbeitete Physik-Artikel druckt die bestehenden Entscheidungsregeln für H15, H96, die beiden CP-Zweige des Mischmodells und H125 aus dem eingefrorenen Register ab. Die Werte, Fristen und Ausschlusskriterien bleiben erhalten.
 
 **Nachtrag 26.11.2026 (r69, Namenskonvention):** Ab r69 heißen die Frames Ruheframe (R), Materie-Frame (M), Dual-Frame (T, bisher Tachyon-Frame) und Lichtpunkt (P, bisher Photon-Eigenframe), die Lepton-Sektoren Re-Sektor (neutral) und Im-Sektor (geladen). Die Einträge dieser Liste behalten ihre alten Bezeichnungen. Kein Status ändert sich.

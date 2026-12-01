@@ -4,6 +4,10 @@
 
 ## Der gemeinsame Kern: Es fehlt eine Dynamik
 
+**Runde v5-r02 vom 02.12.2026 (OP3, OP4).** Die Tests H335 bis H338 zum Frame-Tausch bei den Quarks sind als Companion-Runde festgehalten,
+der Strang ist vom Autor angehalten. Offen bleibt, was die Größe des Richtungsanteils gegen den Kern bindet (bei den Leptonen gesetzt, bei
+den Quarks frei) und welcher Term der Feldgleichung die Ladung enthält. Keine Zahl für K_d, K_u. [Runde v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md)
+
 **Korrektur v5-r01 vom 01.12.2026.** Die Chiralitätswahl gilt für die im Dixon-Vergleich gesetzte Farb- und schwache Wirkung. Der Beweis bestimmt die zulässigen Projektoren und ihre Anomaliesummen innerhalb dieses Ansatzes. Die Herleitung der Wirkung aus der Struktur (OP4) und die metrische Normierung der OP5-Auslese bleiben offen.
 
 **Erkundungen vom 01.12.2026.** Die Zwei-Zeitfelder- und Vierform-Modelle liefern ein kalibriertes Beispiel für OP1 und OP4. Der Zielwert und der Schutz des Familienwinkels bleiben offen. Die drei HC-Ausgänge klassifizieren den invarianten Eingangswert in einem idealen Messnetz. Die Modellkopplung, die Licht selbst schalten würde, bleibt offen. Für OP5 lässt sich der Abstand der Vakuumdichte zur Planck-Dichte nicht durch Wahl des Beobachters verändern. Λ bleibt Eingabe und HS(0) hat in dieser Untersuchung keine aus der Dynamik hergeleitete Polmasse. Einzelbefunde und Quellen stehen im [Forschungsstand](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungsstand).

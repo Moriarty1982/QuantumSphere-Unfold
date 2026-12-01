@@ -326,6 +326,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 ## Änderungsnachweis
 
+**02.12.2026, Companion-Runde v5-r02 (Frame-Tausch auf dem farbigen Block, H335 bis H338):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt und Content-overview ergänzt: Strang angehalten, keine Zahl für K_d und K_u, zwei Berichtigungen, Register unverändert, keine Veröffentlichung.
+
 **01.12.2026, v5-r01:** Beweiskorrektur zur Chiralitätswahl und Präzisierungen zu Frames, Einheiten und bestehenden Testkriterien in Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Inhalt und Content-overview dokumentiert.
 
 **01.12.2026, Formelsatz:** Betroffene Operatoren in Forschungsstand, Forschungslinie, QAM und Vorhersagen-und-Tests in aufrechter Schrift gesetzt. Die Formeln behalten ihre Bedeutung.
