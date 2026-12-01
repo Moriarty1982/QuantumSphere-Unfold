@@ -487,6 +487,13 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Erster Stoß als 50:50-Entscheidung, H324 (01.12.2026, trägt teilweise; überwiegend nicht blind):** Aus HS(0) gibt ein HC längs der
+Laufrichtung für jede Stärke exakt ½ : ½; die zwei Zweige sind bis auf das Vorzeichen von δ_CP nicht zu unterscheiden (24 Registerzeilen
+gleich). G ist unter der Zeitumkehr kovariant und bricht nur die Hand; HS(0) ist stabil. Der Bestand legt die Richtung nicht fest, und keine
+gesetzte Wahl (SÂ, Hand von G, u² = 0) wird an den Stoß gebunden. Offen für OP4: welches Vorzeichen von δ_CP zum Zweig unserer Materie
+gehört. OP1 bleibt offen, das Register bleibt unverändert.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md)
+
 **„t = it“ als Postulat, H322 (01.12.2026, widerlegt als Symmetrie des ganzen Feldes):** Der Tausch 1 ↔ e₈ ist im Bestand X_T = S(π/3)∘C.
 Fest sind genau Kern ±45° mit δ = π/12 + nπ/6, also der Baum (m_e = 0, m_μ/m_τ 21 % daneben); die Daten liegen um φ daneben. Als Spiegelung
 lässt der Tausch u² frei. Haltbar bleibt die eingeschränkte Fassung mit zwei Stücken: (T1) Kern tauschfest ⇒ K = ⅔; (T2) Mode an der Wand
