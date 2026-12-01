@@ -27,8 +27,12 @@
   Lichtfall ohne Lösung; Down als E/B-Spiegel von Up: 0 Treffer bei 1152 Vorhersagen. Zwei Pannen offen gelegt (Suche im ersten Lauf,
   Zielwert in Wolfram). Ordner `.../e_b_eingaben_h331/` mit Bilanz H329 bis H331. Empfehlung: Quark-Strang ruhen lassen oder rückwärts
   nach einer Größe suchen, die Up und Down verbindet (Erkundung).
-- **Nummern:** zuletzt vergeben H331, k558. Nächste freie H332, k559 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H331; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H332 (k559, k559b, k559c; Plan f467b2ff; PR #560 gemergt): Erkundung, kein Test.** Rückwärtssuche Up/Down mit fester Kandidatenliste
+  und Zufallskontrolle: 11 Treffer bei M_Z gegen im Mittel 6,3 (Quote 0,084, unter der Schwelle); alle folgen aus K_Up ≈ 8/9, K_Down ≈ ¾
+  (vorher gesehen, 1,5 und 2,0 σ daneben); (E, B)-Paare: nichts. Ordner `.../rueckwaerts_up_down_h332/`. Empfehlung: Quark-Strang ruhen
+  lassen; nur auf Wunsch des Autors K_Down = ¾, K_Up = 8/9 als datierte Vermutung festschreiben.
+- **Nummern:** zuletzt vergeben H332, k559. Nächste freie H333, k560 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H332; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
