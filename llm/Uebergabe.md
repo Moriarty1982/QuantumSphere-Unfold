@@ -13,8 +13,13 @@
   Spiegel“: R(e_c) mit farbigem e_c kehrt alle drei Familien-Achsen um (96 Kandidaten, nur Spiegel); der farbige Block ist dreimal das Bild
   des Leptonblocks (Farbe der su(3)_c nicht geprüft); kein Vertauschen mit dem Fluss von G, also keine Quarkmassen, keine Winkel, S1 bleibt.
   Ordner `.../lepton_quark_spiegel_h328/`. Mögliche nächste Fragen dort (drei Bildräume = drei Farben?; „Leptonen ohne Kern“).
-- **Nummern:** zuletzt vergeben H328, k555. Nächste freie H329, k556 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H328; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H329 (k556, k556b; Vorab 6d88dfc1, teilweise nicht blind; PR #555 gemergt): trägt teilweise nach Vorab-Regel, für Quarkmassen negativ.**
+  Idee des Autors „im eigenen und gespiegelt im anderen Sektor, Licht als Koppler“; Lesart gewählt (Ablesung am gespiegelten Feld, sieben
+  feste Koppler), weil der Bestand keine Regel hat. b_k = Re z − cos φ_k exakt; balancierter Koppler trennt Kern und Richtung; 0 Treffer bei
+  448 Kombinationen gegen Up/Down. Ordner `.../massen_spiegel_licht_h329/`. Offen beim Autor: ob „Licht als Koppler“ anders gemeint ist
+  (Kopplung in der Feldgleichung).
+- **Nummern:** zuletzt vergeben H329, k556. Nächste freie H330, k557 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H329; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
