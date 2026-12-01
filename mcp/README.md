@@ -136,6 +136,63 @@ claude mcp add qsc-qam-research -- python mcp/qam_research_server.py
 receipt on the full server; continuous integration runs it together with `qam.tools.test_research_mcp`. Passing these
 checks is bookkeeping; OP1–OP5 stay open.
 
+## Local QAM language model
+
+`qam_local_llm_server.py` exposes one read-only tool over MCP stdio. Any
+LLM host that can launch a local MCP subprocess can call
+`ask_qam(question, companion_version="v5.8.0")`. The bridge verifies the
+versioned evidence from the frozen prediction register and the sealed boot
+kernel before sending a small selection of entries to a local Ollama model.
+The caller receives a short generated answer alongside the kernel hash,
+verification status, evidence references, and guards supplied by the bridge.
+This keeps the source excerpts and model prompt out of the caller's context.
+[MCP stdio specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#stdio)
+
+The bridge supports Companion releases v5.6.0 through v5.8.0. It uses
+`kernel-v1` to trace the v5.6.0 register to its premises and `kernel-v5`
+for v5.7.0. For v5.8.0 it uses `kernel-v5`, checks the frozen register hash
+and QAM record, and reports `register_only` because full premise tracing
+requires `kernel-v6`.
+Keep these fields together when quoting a generated answer.
+The tool covers frozen register entries and selected kernel premises.
+Use the QAM database and MMA tools for stored receipts and MML calculations.
+For detailed register checks use the tools in the preceding section. [Secure boot](../qam/boot/README.md#kernel-versions)
+
+Install the MCP SDK as described above and the repository's store dependencies.
+Start Ollama, then pull the default model. [Ollama setup](https://docs.ollama.com/quickstart) · [Qwen3 4B](https://ollama.com/library/qwen3:4b)
+
+```sh
+python -m pip install -r qam/store/requirements.txt
+ollama pull qwen3:4b
+```
+
+Point the MCP host at the server script in a full clone. For hosts using
+`mcpServers` JSON, replace the example path with the path in your clone.
+
+```json
+{
+  "mcpServers": {
+    "qsc-qam-local-llm": {
+      "command": "python",
+      "args": ["-B", "C:/path/to/QuantumSphere-Unfold/mcp/qam_local_llm_server.py"]
+    }
+  }
+}
+```
+
+The MCP subprocess connects to Ollama on `127.0.0.1:11434`. Optional
+environment variables `QSC_OLLAMA_MODEL` and `QSC_OLLAMA_PORT` select an
+installed local model and the loopback port. A sample tool request is
+`{"question":"What is the predicted sum of neutrino masses?","companion_version":"v5.8.0"}`.
+The result reports `answered`, `no_evidence`, `verification_failed`,
+`model_unavailable`, or `invalid_request` as appropriate. An empty or
+overlong question returns `invalid_request`. For a service hosted elsewhere, the MCP
+host must be able to launch this local subprocess or connect through its own
+gateway.
+
+Run `python -B mcp/check_local_llm_stdio.py` to check MCP with an Ollama test
+server. Add `--live` to check the installed local model.
+
 ## Local batch server for Codex
 
 `qam_batch_server.py` exposes `run_qam_mml_batch` for saved JSON and
