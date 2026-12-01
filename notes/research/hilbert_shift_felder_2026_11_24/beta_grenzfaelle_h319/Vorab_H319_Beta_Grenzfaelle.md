@@ -85,3 +85,20 @@ ist aber β in anderer Schreibweise). Gesamt: trägt teilweise.
 - Kein Ergebnis ändert das Register; OP1 bleibt offen, solange K3 nicht voll trägt.
 - Ein Gewicht, das nur β umschreibt, zählt nach der Bilanz-Regel als Umbenennung, nicht als Grund.
 - Die Bilanz H311 bis H317 wird fortgeschrieben.
+
+## Nachtrag vom 01.12.2026, 12:45 MEZ (vor dem Lauf k543c): Teil E, lichtartige Mode und Faktor i
+Anlass: Hinweis aus H318 (PR #544) und Auftrag des Autors von 12:39 MEZ („mach das“). Der Lauf k543 (Teile A bis D) ist zu diesem Zeitpunkt
+gelaufen und bleibt unverändert; seine Kriterien K1 bis K3 und das Gesamturteil bleiben, wie sie oben stehen. Teil E ist **nicht blind**
+(die Möbius-Identitäten standen beim Schreiben auf Papier); blind sind nur die Zahlen in E1. Skript `k543c_mode_faktor_i.py`, Ausgabe
+`k543c_out.txt`; die Gegenprobe `k543b_gegenprobe.wl` rechnet E mit.
+
+- **E1 Lichtartige Mode gegen β_sym → 1.** Mode aus H318 mit Geschwindigkeit v_m = k/ω = tan κ, Kern der Norm 1, also q² = cos 2κ
+  = (1 − v_m²)/(1 + v_m²) (Normierung wie H317 Teil C), Lesart β = ρ(p₀; q²) bei fester Tiefe p₀ = ½ ln 3. Berichtet werden β für v_m von 0
+  bis ∞, das Fenster von m_W in v_m, und die Tiefe, die β = 0 und β = 1 verlangen.
+- **E2 Faktor i.** Verhältnis t = Koeffizient der Einheit : Koeffizient der 1. Koide-Kern (1 ± e₈)/√2: t = ±1. Lichtpolarisation 1 ∓ i·e₈:
+  t = ∓i. Geprüft wird: feste Punkte von Schub, Dualitätsdrehung, J (t ↦ 1/t) und Tachyon-Abbildung (z ↦ iz, auf der Höhe t ↦ −1/t);
+  Wirkung von S: t ↦ it auf diese Abbildungen; Zusammenhang von cos 2κ mit der Höhe h = (1 − t²)/(1 + t²) aus r70.
+- **Kriterium KE:** „Der Faktor i folgt aus dem Bestand“ **trägt**, wenn der Bestand eine Regel enthält, die J und die Tachyon-Abbildung
+  gleichsetzt oder S als Symmetrie führt. Sonst ist der Faktor **verortet, aber gesetzt**. KE geht nicht in das Gesamturteil ein.
+- Erwartung: E1: Die lichtartige Mode ist nicht der Grenzfall β_sym → 1; der hängt an der Tiefe. E2: S vertauscht die festen Punkte
+  von Schub (±1) und Drehung (±i) und macht aus J die Tachyon-Abbildung; KE nicht erfüllt.
