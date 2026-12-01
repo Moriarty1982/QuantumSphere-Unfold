@@ -487,6 +487,13 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Massen über Spiegel und Lichtkoppler, H329 (01.12.2026, trägt teilweise nach Vorab-Regel; für Quarkmassen negativ):** Die Ablesung am
+gespiegelten Feld ist exakt b_k = Re z − cos φ_k (Kern gleich, Richtungsteil umgekehrt). Ein balancierter Koppler trennt Kern und Richtung.
+Kein fester Koppler der Liste (448 Kombinationen) trifft Up oder Down auf einen Faktor 2; Kontrolle an verschobenen Zielen 2,4 Treffer je
+Ziel. Quarks bräuchten T = 0,80 (Down) und 0,60 (Up) bei M_Z, also einen Kopplerwinkel je Sektor; das ist eine Umbenennung von K. Die
+Lesart „Koppler zweier Ablesungen“ ist gewählt, der Bestand gibt keine Regel vor. OP3 bleibt offen, das Register unverändert (k556,
+Gegenprobe k556b).
+
 **Leptonen und Quarks als Spiegelbilder, H328 (01.12.2026, trägt teilweise; teilweise nicht blind):** R(e_c) mit farbigem e_c bildet den
 Leptonblock in den farbigen Block ab und kehrt alle drei Familien-Achsen um; unter 96 Kandidaten gibt es nur Spiegel. Der farbige Block
 zerfällt in genau drei solche Bilder (Farbe der su(3)_c nicht geprüft). Der Spiegel vertauscht nicht mit dem Fluss von G (−⅓ auf dem Kern,

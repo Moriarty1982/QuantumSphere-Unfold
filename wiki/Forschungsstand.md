@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Massen im eigenen und im gespiegelten Sektor, Licht als Koppler (01.12.2026, Test H329/k556)
+Idee des Autors nach H328. **Urteil nach der Vorab-Regel: trägt teilweise; für die Quarkmassen negativ** (teilweise nicht blind). Der Bestand
+hat keine Regel „Licht koppelt zwei Sektoren“ für Massen; geprüft ist die Lesart „Ablesung am gespiegelten Feld“ mit sieben festen Kopplern.
+Die Ablesung im eigenen Sektor ist a_k = Re z + cos φ_k (H247), am gespiegelten Feld exakt **b_k = Re z − cos φ_k** für den Spiegel mit der
+eigenen Richtung der Kopie (L(n_k) oder R(n_k)), sonst null: derselbe Kern, der Richtungsteil umgekehrt (δ ↦ δ + π). Ein balancierter
+Koppler trennt damit Kern und Richtung: a + b = 2·Re z (drei gleiche Massen), a − b = 2·cos φ_k (kein Kern). Von 448 Kombinationen trifft
+keine die Verhältnisse von Up oder Down auf einen Faktor 2 (PDG-Skalen und M_Z); an verschobenen Zielen gibt es 2,4 Treffer je Ziel. Quarks
+bräuchten einen Kernanteil zwischen Lepton-Wert und null, T = 0,80 (Down) und 0,60 (Up) bei M_Z, also Kopplerwinkel von 3° und 7°; dafür
+hat der Bestand keine Quelle, und ein freier Winkel ist nur ein anderer Name für K. Die Nähe von T zu 4/5 und 3/5 ist nachträglich und
+skalenabhängig (0,84 und 0,65 bei PDG-Skalen). OP3 bleibt offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/massen_spiegel_licht_h329/Ergebnis_H329_Massen_Spiegel_Lichtkoppler.md).
+
 ### Sind Leptonen und Quarks Spiegelbilder voneinander? (01.12.2026, Test H328/k555)
 Idee des Autors. **Urteil: trägt teilweise** (teilweise nicht blind). Für die Familienstruktur ja: Die Rechtsmultiplikation mit einer
 farbigen Einheit, R(e_c), bildet den Leptonblock H_n = span(1, e₇, e₈, e₁₅) auf einen 4-dimensionalen Teil des farbigen Blocks ab und kehrt
