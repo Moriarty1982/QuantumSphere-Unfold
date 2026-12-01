@@ -1,0 +1,406 @@
+=== Teil A (exakt, nicht blind) ===
+A1 u^2 = -a**2 + b**2 * 1 ; (-u)^2 - u^2 = 0
+A2 Erzeuger: X(u)^2 = (a - b)*(a + b)  => X(u)^2 = u^2 genau fuer a^2 = b^2: [-b, b]
+A2 Kreisebene: X fest bis Vorzeichen: (y,x)=+(x,y) -> x=y ; (y,x)=-(x,y) -> x=-y ; kappa = +-45 Grad
+A2 K(45 Grad) = 2/3
+A2 Hoehenlinie: t(i s) - i t(s) bis s^7 = -2*I*A**2*B*S**3*(17*A**2*B**2*S**4 + 105)/315
+   Koeffizient s^3: -2*I*A**2*B/3  => null fuer alle s genau bei B = 0 (A != 0)
+A3 J_B (t -> 1/t): w' = -(B + A w^2), also (A,B) -> (-B,-A); a=(A+B)/2 -> -a, b=(A-B)/2 -> b ; u^2 = -AB -> -AB (fest)
+A4 gamma_L(beta^2 -> -beta^2) * gamma_L = 1
+A4 m_W/m_Z = g/sqrt(1+g^2) ->  1/sqrt(g**2 + 1)  ; Summe der Quadrate: 1  (cos <-> sin des Weinberg-Winkels)
+A4 Zahlen: gamma_L = 1.8646996, m_W/m_Z = 0.881273, Bild = 0.472608; fest nur gamma_L = 1 (beta = 0), dort 0.707107
+
+=== Teil B / D: Kopplung Kern -> Wand ===
+
+Muster (+,+) (aeussere Wand Spiegel, dim 4, 21 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E5 L(Im z + n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,-) (aeussere Wand Verdrehung, dim 4, 21 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E5 L(Im z + n): null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,+) (aeussere Wand Spiegel, dim 4, 21 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E5 L(Im z + n): null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.1e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+
+Muster (-,-) (aeussere Wand Verdrehung, dim 4, 21 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E5 L(Im z + n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+
+Muster (+,+,+) (aeussere Wand Spiegel, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,+,-) (aeussere Wand Verdrehung, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,-,+) (aeussere Wand Spiegel, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,-,-) (aeussere Wand Verdrehung, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 5.6e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,+,+) (aeussere Wand Spiegel, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.5e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.5e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.5e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.5e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.5e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,+,-) (aeussere Wand Verdrehung, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,-,+) (aeussere Wand Spiegel, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+
+Muster (-,-,-) (aeussere Wand Verdrehung, dim 8, 23 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E5 L(Im z + n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+
+Muster (+,+,+,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,+,+,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,+,-,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,+,-,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,-,+,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,-,+,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.6e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,-,-,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.2e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (+,-,-,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 5.6e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,+,+,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,+,+,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,+,-,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,+,-,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,-,+,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.8e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,-,+,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E5 L(Im z + n): null fuer alle n bei -, fuer manche n bei [90]; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 3.3e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+
+Muster (-,-,-,+) (aeussere Wand Spiegel, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E2 L(z n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E3 L(n)L(z): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E4 L(z)L(n): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E5 L(Im z + n): null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 4.4e-16
+  E7 L(n z^2): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei [45, 135], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 2.0e+00
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+
+Muster (-,-,-,-) (aeussere Wand Verdrehung, dim 16, 27 Richtungen)
+  E1 L(n z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 5.6e-16
+  E2 L(z n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 5.6e-16
+  E3 L(n)L(z): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 5.6e-16
+  E4 L(z)L(n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 5.6e-16
+  E5 L(Im z + n): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E6 L(n zbar): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 5.6e-16
+  E7 L(n z^2): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 6.7e-16
+  E8 L([n,z]/2): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E9 L(z(nz)): null fuer alle n bei -; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 6.7e-16
+  E10 sym: null fuer alle n bei [90], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+  E11 L(Im z): null fuer alle n bei [0, 180], Fluss linear: True; M^2 skalar: True, |q2 - n^2(cos^2 k - e^2 sin^2 k)| <= 1.0e+00
+
+=== Zusammenfassung K2 (E1 bis E4) ===
+Spiegel aussen: genau 45/135 Grad in allen Mustern, allen n, E1-E4: True
+Verdrehung aussen: nie null: True
+
+=== Zusammenfassung Teil D (E5 bis E11), Spiegel aussen ===
+  E5 L(Im z + n): null fuer alle n bei -; fuer manche n bei -  [1 Muster]
+  E5 L(Im z + n): null fuer alle n bei [90]; fuer manche n bei [90]  [3 Muster]
+  E5 L(Im z + n): null fuer alle n bei -; fuer manche n bei [90]  [10 Muster]
+  E6 L(n zbar): null fuer alle n bei [45, 135]; fuer manche n bei [45, 135]  [14 Muster]
+  E7 L(n z^2): null fuer alle n bei [45, 135]; fuer manche n bei [45, 135]  [14 Muster]
+  E8 L([n,z]/2): null fuer alle n bei [0, 180]; fuer manche n bei [0, 180]  [14 Muster]
+  E9 L(z(nz)): null fuer alle n bei [45, 135]; fuer manche n bei [45, 135]  [14 Muster]
+  E10 sym: null fuer alle n bei [90]; fuer manche n bei [90]  [14 Muster]
+  E11 L(Im z): null fuer alle n bei [0, 180]; fuer manche n bei [0, 180]  [14 Muster]
+
+=== Teil C: Zahlen (nur Bericht) ===
+K (Polmassen, m_tau = 1776.93 +- 0.09) = 0.6666644634 +- 5.08e-6 ; K - 2/3 = -2.203e-6
+cos^2 kappa = 0.5000033049, kappa = 44.99981064 Grad, cos 2kappa = 6.6098e-6
+n^2 = -1 (Verdrehungs-Richtung): q2 = -cos 2kappa: q2 = -6.6098e-6 +- 1.52e-5, beta = rho(p0; q2) = 0.5493065095 (Fenster (0.549074, 0.549784))
+n^2 = +1 (Spiegel-Richtung): q2 = +cos 2kappa: q2 = 6.6098e-6 +- 1.52e-5, beta = rho(p0; q2) = 0.5493057791 (Fenster (0.549074, 0.549784))
+zum Vergleich: p0 = 0.5493061443, Zaehlpostulat 0.5494056 entspricht q2 = -0.0018005
+  q2 = -0.0018005 mit Vorzeichen -1: K = 0.666067579, Abstand zum gemessenen K: -117.47 sigma
+  q2 = -0.0018005 mit Vorzeichen +1: K = 0.667267916, Abstand zum gemessenen K: 118.77 sigma
+  q2 = 0.0018005 mit Vorzeichen -1: K = 0.667267916, Abstand zum gemessenen K: 118.77 sigma
+  q2 = 0.0018005 mit Vorzeichen +1: K = 0.666067579, Abstand zum gemessenen K: -117.47 sigma
+Fenster q2 in [-0.00864; +0.00420] entspricht |K - 2/3| bis etwa 0.00286
+Normierung bei Kern der Norm 1, kappa = 45 Grad: Komponentenverhaeltnis p0/sqrt2 = 0.3884181 (ausserhalb), Betrag des Richtungsteils = p0 = 0.54930614
+Stoss 1/2 in den Lesarten: tanh p = 1/2 -> p = 0.54930614; HC-Zustand b = 1/2 -> x = 1/3, beta = 1/sqrt3 = 0.57735027
