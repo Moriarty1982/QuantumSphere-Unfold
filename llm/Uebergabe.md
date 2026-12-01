@@ -18,8 +18,12 @@
   feste Koppler), weil der Bestand keine Regel hat. b_k = Re z − cos φ_k exakt; balancierter Koppler trennt Kern und Richtung; 0 Treffer bei
   448 Kombinationen gegen Up/Down. Ordner `.../massen_spiegel_licht_h329/`. Offen beim Autor: ob „Licht als Koppler“ anders gemeint ist
   (Kopplung in der Feldgleichung).
-- **Nummern:** zuletzt vergeben H329, k556. Nächste freie H330, k557 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H329; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H330 (k557, k557b, k557c; Vorab 1ffcd98a, teilweise nicht blind; PR #556 gemergt): widerlegt.** Kopplungsterm G_g = G + g·Ψ_k in der
+  Feldgleichung (gesetzt): wohldefiniert (Frequenzen √(1 + g²) ± ½ bzw. √(¼ + g²) ± 1), K höchstens 0,810, Up nie erreicht, kein
+  Doppeltreffer. g = β für Down nur nachträglich, nicht gewertet. Ordner `.../lichtkopplung_feldgleichung_h330/` mit Bilanz H328 bis H330.
+  Empfehlung: Quark-Strang wieder ruhen lassen; offen bleiben die Farben-Frage aus H328 und die Weggabel aus H327.
+- **Nummern:** zuletzt vergeben H330, k557. Nächste freie H331, k558 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H330; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
