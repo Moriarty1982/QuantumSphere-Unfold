@@ -1,10 +1,9 @@
 \section{Status ledger}
 \label{sec:ledger}
 
-The status of each statement is given where it is made. Four sections close with a status table:
-Table~\ref{tab:A-summary} (carrier and frames), Table~\ref{tab:B-koide-tests} (tests on the Koide geometry),
-Table~\ref{tab:act-status} (action W1/W2) and the summary of Section~\ref{sec:lop5}; the open predictions are collected in
-Table~\ref{tab:open-tests}. Table~\ref{tab:ledger} adds the main statements of Sections~\ref{sec:B-particles},
+The status of each statement is given where it is made. Three sections close with a status table:
+Table~\ref{tab:A-summary} (carrier and frames), Table~\ref{tab:act-status} (action W1/W2) and the summary of Section~\ref{sec:lop5}; the
+predictions of this version are collected, dated, in Table~\ref{tab:open-predictions}. Tables~\ref{tab:ledger}, \ref{tab:ledger-beta}, \ref{tab:ledger-new} and~\ref{tab:ledger-r86} add the main statements of Sections~\ref{sec:B-particles},
 \ref{sec:B-koide} and~\ref{sec:beta} in the same form. ``Not blind'' means that the result or the data were known before the
 pre-registration note was committed.
 
@@ -31,6 +30,17 @@ $K=2/(d+1)$; only $d=2$ gives three states & \Established & \rnd{r15}\\
 at most three pairwise non-orthogonal readouts, forming the octants & \Established & \rnd{r16}\\
 guarded core as origin of the bend & \Reading & \rnd{r14}, \rnd{r28}\\
 orientation of the octant step & \Open{} (time orientation of the readout) & \rnd{r30}, \rnd{r31}\\
+\bottomrule
+\end{tabularx}
+\caption{Ledger of the main statements of Sections~\ref{sec:B-particles} and~\ref{sec:B-koide}; continued in Table~\ref{tab:ledger-beta}.}
+\label{tab:ledger}
+\end{table}
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l l@{}}
+\toprule
+statement & status & source\\
 \midrule
 $\beta=\sqrt{(\gamma_L-1)/(\gamma_L+1)}$ as algebra of the symmetric frame & \Established & \texttt{thm:symmetric-frame}\\
 $\bsym=0.5494$ as a physical frame offset & \Conditional{} (U(1) counting per frame) & \rnd{r08}\\
@@ -42,9 +52,68 @@ origin of the counting rule per frame (OP1) & \Open & \rnd{r30}\\
 counting rule as a postulate; $\bsym=0.5494056$ computed from it & \Conditional{} (postulate) & \rnd{r67}\\
 $\bsym$ as overlap of two readouts; closure fixing $\bsym$ (H165) & \Reading; \Refuted & \rnd{r66}, \rnd{r67}\\
 \midrule
+names rest frame, dual frame, light point; Re and Im sector (leptons, under H99) & convention & \rnd{r69}\\
+frames as points of the hemisphere of field states & \Established{} (inserted $\bsym$) & \rnd{r70}, \rnd{r83}\\
+common lepton offset as a rotation angle $\varphi_\ell$ & \Established{} within the phase potential & \rnd{r73}\\
+branch of the data by the sign of $\cos3\delta$ & sign: consequence of $\sqrt m\ge0$, $\hat N$ real (H245) & \rnd{r73}, \rnd{r76}\\
+value $\varphi_\ell=0.0395773$ & measured input; not derived (H224--H226, H228--H235) & \rnd{r73}, \rnd{r74}\\
+mass balance; $\sum m_\nu$, $m_\beta$, $m_{\beta\beta}$ & \Conditional{}; predictions \Open & \rnd{r73}, \rnd{r75}, \rnd{r80}\\
+
+\midrule
 blind prediction confirmed against measurement data & none so far & \rnd{r05}, Section~\ref{sec:open}\\
 \bottomrule
 \end{tabularx}
-\caption{Ledger of the main statements of Sections~\ref{sec:B-particles}--\ref{sec:beta}.}
-\label{tab:ledger}
+\caption{Ledger of the main statements of Section~\ref{sec:beta}, of the frames and the lepton phase, and of the test record (continued from Table~\ref{tab:ledger}); rounds \rnd{r76}--\rnd{r86} in Tables~\ref{tab:ledger-new} and~\ref{tab:ledger-r86}.}
+\label{tab:ledger-beta}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.36\textwidth}l@{}}
+\toprule
+statement & status & source\\
+\midrule
+three $G_2$ copies wave-capable on $\mathbb S$; $\mathbb Z_3$ product rule; field a spinor on the copy circle & \Established{} (H237, H241, H247) & \rnd{r76}, \rnd{r77}\\
+no structural $\theta_{12}$--CP correlation: central $\theta_{12}$ at $|\sin\delta|=0.980$ in $G_{\mathrm{anti}}$ & \Established{} (H246, found after the fact; Appendix~\ref{sec:changes-130}) & \rnd{r77}\\
+minimal value $\sin^2\theta_{12}=0.3195$ with $K_2$ alone; $|U_{e1}|^2=\tfrac23$ at the tree & \Conditional{} (tree and $K_2$ set) & \rnd{r77}\\
+position $a=-30^\circ-\varphi_\ell/2$ (Z01, dictionary copy $\leftrightarrow$ edge) & \Conditional{} (``copy $=$ generation'', H263--H265) & \rnd{r78}\\
+strength from the copy fraction $\tfrac23$; $\theta_{13}$ a prediction & \Conditional{} (share $\tfrac23$ set; H261 carries) & \rnd{r78}\\
+sign bit of the $\theta_{12}$ perturbation: spectrum blind, no mirror, copy product $=$ kernel phase & \Established{} (H272); bit set as S$\hat A$, post hoc & \rnd{r78}, \rnd{r81}\\
+native $D_-$ on the antisymmetric sector: self-adjoint, $D_-^2=|k|^2-K$, rank $K=2$ & \Established{} for the set compression; offset $\tfrac12$ (H270) & \rnd{r79}\\
+$J$ the only involution built from $G$; $\pm k_8$ unphysical; offset $\tfrac12$ & \Established{} (H274, exploration); OP2 open & \rnd{r81}\\
+corridor of $\bsym$; $\tfrac12\ln3$ in it; wall $=$ boost, field rule (H271, H275, H276) & identities \Established; reading set, post hoc, not registered & \rnd{r81}\\
+dated register of v5.7.0 & record; no derivation, no guard spent & \rnd{r80}, \rnd{r81}.8\\
+reasons for $u^2=0$ (H284--H287, H296); input $\tfrac12$ $=$ spin-lift weight in $G$ (H288); pitch no scale (H283) & restatements, not founded; identity \Established; H283 \Refuted & \rnd{r82}\\
+$\mathbb C\oplus\mathbb C^7$, visibility theorem (H290, H291); $\varphi_\ell$ no spread (H292, H294) & \Established; \Refuted{}, $\varphi_\ell$ measured & \rnd{r82}\\
+S$\hat A$ equivalent to position (N) of the generations (H293, H295) & \Conditional; (N) set, fitted to the same data & \rnd{r82}\\
+frames as field states on the axis $b_S$, port $C_\vartheta$ (H296, H297) & convention (author, V1); theoremlets \Established & \rnd{r83}\\
+position (N): equivalent to common parity, no odd kernel words, $FJ=0$; orthonormal directions from the test equation (H298) & \Established; orthonormality numerical; no reason for (N) & \rnd{r84}\\
+parity against the readouts (H299); $x_\nu=2\varphi_\ell$ & no symmetry of the model; \Refuted & \rnd{r84}\\
+generations as one orbit of $\Theta=\psi\circ g$; mass readout as spectrum from $\Theta$ (H300) & \Established{}, not blind; one sign set; no selection of the position & \rnd{r84}\\
+dated register of v5.8.0 & record; rows of v5.7.0 unchanged, no guard spent & \rnd{r85}\\
+\bottomrule
+\end{tabularx}
+\caption{Ledger of the statements of Companion rounds \rnd{r76}--\rnd{r85} (Sections~\ref{sec:A-convention}, \ref{sec:B-theta12}, \ref{sec:B-lepton-phase},
+\ref{sec:beta-rapidity}, \ref{sec:open-problems} and~\ref{sec:open-predictions}); round \rnd{r86} in Table~\ref{tab:ledger-r86}.}
+\label{tab:ledger-new}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.36\textwidth}l@{}}
+\toprule
+statement & status & source\\
+\midrule
+Higgs vacuum as read-out of a field seen from M; hit $\sqrt{\gamma_L}\,m_Z=124.52$\,GeV without reason, scale-dependent (H301, H302) & identities \Established; \Refuted{} as source of numbers; hit recorded, not registered & \rnd{r86}\\
+Hopf gap as a rotation in the depth (H303) & identity \Established; no number; partly holds, largely not blind & \rnd{r86}\\
+dependency map, network, $\bsym$ solved back (k525--k527) & \Exploration; no readjustment, recorded in \rnd{r86}.14 & \rnd{r86}\\
+Planck length per frame scales with $\gamma_L^{\pm1/2}$ (H304) & \Established{} (mostly not blind); sign a reading; corrects $-\tfrac32$ & \rnd{r86}\\
+Fisher geometry of the map (H305) & \Refuted{} (no hyperbolic structure; product of blocks) & \rnd{r86}\\
+check qubit, $\chi^2=-4\ln F$; register $\chi^2=9.14$ for $8$ quantities (H306--H308) & \Exploration, not blind; no computational advantage & \rnd{r86}\\
+rotating three-head machine, spiral (H309, H310) & \Exploration, mostly not blind; partly holds; S$\hat A$ moves, not founded & \rnd{r86}\\
+\bottomrule
+\end{tabularx}
+\caption{Ledger of the statements of Companion round \rnd{r86} (Sections~\ref{sec:B-theta12}, \ref{sec:beta-counting}, \ref{sec:beta-data-higgs},
+\ref{sec:open-map} and~\ref{sec:open-predictions}).}
+\label{tab:ledger-r86}
 \end{table}

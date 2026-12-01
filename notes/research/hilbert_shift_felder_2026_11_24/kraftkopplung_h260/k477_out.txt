@@ -1,0 +1,20 @@
+====================================================================================================
+H260 (k477)  Kraftkopplung: P = lambda L(F(delta_nu)), V_sym = cos 6 delta (Minimum am Baum pi/6)
+====================================================================================================
+
+S1 (nicht blind): Baum-Anteil und Linearitaet
+  Z01: |L(F)| am Baum 1.8e-15; bei x 3.457287, bei x/2 1.740900, Exponent 0.9898
+  Z11: |L(F)| am Baum 1.8e-15; bei x 3.457287, bei x/2 1.740900, Exponent 0.9898
+  S1: erfuellt
+
+S2/S3/S4 (blind): Lage, volles Modell, Staerke ohne Anpassung (lambda = 1, ||L u|| = 2)
+  Z01, lambda -1: Lage -32.2676 Grad (Versatz-Kopplung H258: -31.1338; Soll von Hand -30 - x = -32.2676); kappa 3.457287, kappa* 0.064025, Verhaeltnis 53.999
+    Staerke nach Regel (iv): th13 0.02164 (-1.50s), th12 0.30376 (+0.02s), th23 0.49460 (+1.45s), dCP +101.78
+    noetige Konstante lambda*V''-Faktor: kappa*/kappa = 0.01852  (V'' = 36 am Baum; kappa/(6 sin 6x |L(do/dd)|) = Normierung)
+  Z11, lambda -1: Lage -27.7324 Grad (Versatz-Kopplung H258: -28.8662; Soll von Hand -30 + x = -27.7324); kappa 3.457287, kappa* 0.062191, Verhaeltnis 55.592
+    Staerke nach Regel (iv): th13 0.02164 (-1.50s), th12 0.30617 (+0.40s), th23 0.49457 (+1.45s), dCP +100.12
+    noetige Konstante lambda*V''-Faktor: kappa*/kappa = 0.01799  (V'' = 36 am Baum; kappa/(6 sin 6x |L(do/dd)|) = Normierung)
+  S2 True, S3 True, S4 False
+
+Urteil nach Vorab: trägt teilweise
+Ende k477.

@@ -1,0 +1,9 @@
+(* Ausgabe von k468b_gegenprobe.wl ueber den Wolfram-Kernel (MCP-Evaluator), exakt/symbolisch.
+   Erster Lauf: der Name Dt kollidierte mit dem geschuetzten Symbol Dt (Set::wrsym), A1/A2-Richtungsteil daher ungueltig; im Skript in Dr umbenannt
+   und A1/A2 neu gerechnet (zweiter Lauf). Uebrige Zeilen aus dem ersten Lauf (vom Namen nicht beruehrt).
+   Meldungen sonst nur Symbol::undefined2 (Warnung des Evaluators zu globalen Namen) und General::messages als Folge. Alle Reste exakt 0. *)
+A1 L(e8): Kern - exp(-3t/2 L8).1 = 0;  Richtung - exp(+t/2 L8).u0 = 0
+A2 R(e8): Kern - exp(-3t/2 R8).1 = 0;  Richtung - exp(-t/2 R8).u0 = 0
+A  R8 u_t - u_(t+Pi/2) = 0;  L8 u_t - u_(t-Pi/2) = 0
+C  E_i = L_i L_(8+i): E_i u_t(e_i) - u_(t+Pi/2)(e_i), E_i 1 + e8, E_i e8 - 1, E_i^2 + 1 (i = 1..7, Maximalbetrag): {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}
+A3 P01 P12 P20: F: E^(-3 I d);  F': E^(3 I d)

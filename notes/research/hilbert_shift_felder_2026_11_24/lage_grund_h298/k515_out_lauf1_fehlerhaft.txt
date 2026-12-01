@@ -1,0 +1,104 @@
+==============================================================================================================
+H298 (k515)  Grund fuer die Lage der Generationen
+==============================================================================================================
+
+T0 (Kontrolle H293): loesende sigma bei delta = pi/12
+  (N) e1, e2, e4: [1];  (G) e1, e2, e1e2 = +e3: [-1]
+
+T1 (nicht blind): Paritaets-Satz
+  (a) Vorzeichen-Automorphismen s_i = (-1)^(c.i), c in F_2^3 (Index-XOR), auf beiden Haelften gleich:
+     c = 000: Felder (e1, e2, e4) [1, 1, 1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [1, 1, 1]; vierte e7 +1; Automorphismus-Defekt 0e+00
+     c = 001: Felder (e1, e2, e4) [-1, 1, 1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [-1, 1, -1]; vierte e7 -1; Automorphismus-Defekt 0e+00
+     c = 010: Felder (e1, e2, e4) [1, -1, 1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [-1, -1, 1]; vierte e7 -1; Automorphismus-Defekt 0e+00
+     c = 011: Felder (e1, e2, e4) [-1, -1, 1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [1, -1, -1]; vierte e7 +1; Automorphismus-Defekt 0e+00
+     c = 100: Felder (e1, e2, e4) [1, 1, -1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [1, -1, -1]; vierte e7 -1; Automorphismus-Defekt 0e+00
+     c = 101: Felder (e1, e2, e4) [-1, 1, -1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [-1, -1, 1]; vierte e7 +1; Automorphismus-Defekt 0e+00
+     c = 110: Felder (e1, e2, e4) [1, -1, -1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [-1, 1, -1]; vierte e7 +1; Automorphismus-Defekt 0e+00
+     c = 111: Felder (e1, e2, e4) [-1, -1, -1]; Stroeme (e3 = Y01, e6 = Y12, e5 = Y02) [1, 1, 1]; vierte e7 -1; Automorphismus-Defekt 0e+00
+     Ladungen in F_2^3 (Bit a = ungerade unter P_a): Feld a = Einheitsvektor, Strom ab = Summe zweier, vierte = (1,1,1), Kern = 0
+     gemeinsame Paritaet P (alle drei Felder -1): c = 111; Stroeme [1, 1, 1], vierte -1
+     (G) e1, e2, e3: Vorzeichenmuster der acht Automorphismen auf (e1, e2, e3): [(-1, -1, 1), (-1, 1, -1), (1, -1, -1), (1, 1, 1)]
+  (b) phi_3 = <n0 x n1, n2>: (N) 0.000, (G) 1.000, Zwischenlagen chi = 15, 45, 75: 0.9659, 0.7071, 0.2588
+  (c) 200 nicht orthonormale Tripel mit phi_3 = 0 (groesster Paar-Kosinus im Mittel 0.55): groesster Automorphismus-Defekt 4.6e-15, groesster Fehler von P n_k = -n_k 3.9e-16
+  (d) 200 Zufallstripel mit phi_3 != 0: kleinster Abstand zur Paritaet (Suche ueber H, 6 Starts): min 7.34e-07, |phi_3| dabei 0.001; Verhaeltnis Abstand / phi_3^2 zwischen 0.336 und 0.802
+      Kontrolle: derselbe Sucher an (N): 1.5e-11; an (G): 0.750; Zwischenlage 45: 0.201
+      Einzel-Paritaet P_0 (n0 ungerade, n1 und n2 gerade): Abstand an (N) 1.2e-10; an (G) 0.750; an schiefem Tripel (cos = 0,3, phi_3 = 0.00) 0.046 (erwartet cos^2-artig > 0)
+
+T2 (Kontrolle, Umfang blind): groesster Kernanteil aller Woerter (alle Klammerungen) in U0, U1, U2
+  (N)                  phi_3 = +0.000 | Baum: Grad 3: 0.00e+00, Grad 5: 0.00e+00, Grad 7: 0.00e+00; gerade 2: 1.000, 4: 1.000, 6: 1.000 | gemessen: Grad 3: 0.00e+00, Grad 5: 0.00e+00, Grad 7: 0.00e+00; gerade 2: 1.000, 4: 1.000, 6: 1.000
+  (G)                  phi_3 = +1.000 | Baum: Grad 3: 1.00e+00, Grad 5: 1.00e+00, Grad 7: 1.00e+00; gerade 2: 1.000, 4: 1.000, 6: 1.000 | gemessen: Grad 3: 1.00e+00, Grad 5: 1.00e+00, Grad 7: 1.00e+00; gerade 2: 1.000, 4: 1.000, 6: 1.000
+  chi 15               phi_3 = +0.966 | Baum: Grad 3: 9.66e-01, Grad 5: 9.66e-01; gerade 2: 1.000, 4: 1.000 | gemessen: Grad 3: 9.66e-01, Grad 5: 9.66e-01; gerade 2: 1.000, 4: 1.000
+  chi 45               phi_3 = +0.707 | Baum: Grad 3: 7.07e-01, Grad 5: 7.07e-01; gerade 2: 1.000, 4: 1.000 | gemessen: Grad 3: 7.07e-01, Grad 5: 7.07e-01; gerade 2: 1.000, 4: 1.000
+  chi 75               phi_3 = +0.259 | Baum: Grad 3: 2.59e-01, Grad 5: 2.59e-01; gerade 2: 1.000, 4: 1.000 | gemessen: Grad 3: 2.59e-01, Grad 5: 2.59e-01; gerade 2: 1.000, 4: 1.000
+  schief, phi_3 = 0    phi_3 = +0.000 | Baum: Grad 3: 0.00e+00, Grad 5: 0.00e+00; gerade 2: 1.000, 4: 1.000 | gemessen: Grad 3: 0.00e+00, Grad 5: 0.00e+00; gerade 2: 1.000, 4: 1.000
+  schief, phi_3 != 0   phi_3 = +0.401 | Baum: Grad 3: 4.01e-01, Grad 5: 4.01e-01; gerade 2: 1.000, 4: 1.000 | gemessen: Grad 3: 4.01e-01, Grad 5: 4.01e-01; gerade 2: 1.000, 4: 1.000
+  Anzahl Woerter je Grad: {1: 3, 2: 9, 3: 54, 4: 405, 5: 3402, 6: 30618, 7: 288684}
+  (N): groesste Aenderung des Kerns bei delta -> delta + 0,2 je Grad: 1: 0.000, 2: 0.000, 3: 0.000, 4: 0.000, 5: 0.000, 6: 0.932
+  (G): groesste Aenderung des Kerns bei delta -> delta + 0,2 je Grad: 1: 0.000, 2: 0.000, 3: 0.523, 4: 0.000, 5: 0.523, 6: 0.932
+
+T3 (blind): Pruefgleichung in allgemeiner Lage (nicht orthonormal)
+  (a) Scharen: kleinster Rest ueber delta (Raster 0,25 Grad) und sigma, mit lambda > 0
+     Winkel(n0, n1) = 90 Grad, dritte wie (N): e4    : phi_3 = +0.000, Rest 1.615e-16 bei delta 315, sigma +1, lambda 2.0000
+     Winkel(n0, n1) = 90 Grad, dritte wie (G): e1e2  : phi_3 = +1.000, Rest 1.615e-16 bei delta 315, sigma -1, lambda 2.0000
+     Winkel(n0, n1) = 85 Grad, dritte wie (N): e4    : phi_3 = +0.000, Rest 1.656e-01 bei delta 15, sigma +1, lambda 1.9563
+     Winkel(n0, n1) = 85 Grad, dritte wie (G): e1e2  : phi_3 = +0.996, Rest 1.656e-01 bei delta 105, sigma +1, lambda 1.9563
+     Winkel(n0, n1) = 75 Grad, dritte wie (N): e4    : phi_3 = +0.000, Rest 4.641e-01 bei delta 15, sigma +1, lambda 1.6537
+     Winkel(n0, n1) = 75 Grad, dritte wie (G): e1e2  : phi_3 = +0.966, Rest 4.641e-01 bei delta 105, sigma +1, lambda 1.6537
+     Winkel(n0, n1) = 60 Grad, dritte wie (N): e4    : phi_3 = +0.000, Rest 7.710e-01 bei delta 15, sigma +1, lambda 1.0141
+     Winkel(n0, n1) = 60 Grad, dritte wie (G): e1e2  : phi_3 = +0.866, Rest 7.710e-01 bei delta 45, sigma +1, lambda 1.0141
+     gleichwinklig im ungeraden Raum, Paar-Kosinus 0.0: phi_3 = +0.000, Rest 1.110e-16 bei delta 315, sigma +1, lambda 2.0000
+     gleichwinklig im ungeraden Raum, Paar-Kosinus 0.1: phi_3 = +0.000, Rest 3.156e-01 bei delta 15, sigma +1, lambda 1.8383
+     gleichwinklig im ungeraden Raum, Paar-Kosinus 0.3: phi_3 = +0.000, Rest 7.500e-01 bei delta 75, sigma +1, lambda 1.0333
+     gleichwinklig im ungeraden Raum, Paar-Kosinus 0.5: phi_3 = +0.000, Rest 9.321e-01 bei delta 195, sigma +1, lambda 0.4103
+  (b) 300 Zufallstripel, je lokale Minimierung des Rests ueber Tripel und delta (BFGS, sigma = +1 und -1)
+     Laeufe: 600; Loesungen (Rest < 1e-7): 600; Rest der uebrigen Minima: Median 0.000
+     Loesungen: groesster Paar-Kosinus max 1.59e-08; |phi_3| nahe 0: 536, nahe 1: 64, dazwischen: 0
+     delta mod 30 Grad: min 15.0000, max 15.0000; lambda: min -2.0000, max 2.0000
+     |phi_3| ~ 0: sigma = +1 in 267, sigma = -1 in 269 Faellen
+     |phi_3| ~ 1: sigma = +1 in 33, sigma = -1 in 31 Faellen
+
+T4 (blind): Wirkung der Stroeme auf die Felder am Baum; Operatoren L(Y), R(Y), ad(Y)
+  (N): <Y_ab, U_c> reell: +0.0000, +0.0000, +0.0000
+     L : <U_b, rho(Y_ab) U_a> = [1. 1. 1.], <U_a, rho(Y_ab) U_b> = [-1. -1. -1.]; rho(Y_ab) U_c: Kern 0.000, Felder (reell) 0.000, Feld-Geraden (komplex) 0.000, Strom-Geraden (komplex) 0.000, vierte Gerade (komplex) 1.000, Norm^2 1.000
+         Operator-Gleichung, relativer Rest (lambda): sigma +1 auf Felder: 1.000 (+0.000); sigma +1 auf ganz S: 1.000 (+0.000); sigma -1 auf Felder: 1.000 (-0.000); sigma -1 auf ganz S: 1.000 (-0.000)
+     R : <U_b, rho(Y_ab) U_a> = [-1. -1. -1.], <U_a, rho(Y_ab) U_b> = [1. 1. 1.]; rho(Y_ab) U_c: Kern 0.000, Felder (reell) 0.000, Feld-Geraden (komplex) 0.000, Strom-Geraden (komplex) 0.000, vierte Gerade (komplex) 1.000, Norm^2 1.000
+         Operator-Gleichung, relativer Rest (lambda): sigma +1 auf Felder: 1.000 (-0.000); sigma +1 auf ganz S: 1.000 (-0.000); sigma -1 auf Felder: 1.000 (+0.000); sigma -1 auf ganz S: 1.000 (+0.000)
+     ad: <U_b, rho(Y_ab) U_a> = [2. 2. 2.], <U_a, rho(Y_ab) U_b> = [-2. -2. -2.]; rho(Y_ab) U_c: Kern 0.000, Felder (reell) 0.000, Feld-Geraden (komplex) 0.000, Strom-Geraden (komplex) 0.000, vierte Gerade (komplex) 4.000, Norm^2 4.000
+         Operator-Gleichung, relativer Rest (lambda): sigma +1 auf Felder: 1.000 (+0.000); sigma +1 auf ganz S: 0.949 (-0.857); sigma -1 auf Felder: 1.000 (-0.000); sigma -1 auf ganz S: 0.949 (+0.857)
+  (G): <Y_ab, U_c> reell: +0.7071, +0.7071, -0.7071
+     L : <U_b, rho(Y_ab) U_a> = [1. 1. 1.], <U_a, rho(Y_ab) U_b> = [-1. -1. -1.]; rho(Y_ab) U_c: Kern 1.000, Felder (reell) 0.000, Feld-Geraden (komplex) 0.000, Strom-Geraden (komplex) 0.000, Norm^2 1.000
+         Operator-Gleichung, relativer Rest (lambda): sigma +1 auf Felder: 1.000 (+0.000); sigma +1 auf ganz S: 1.000 (+0.000); sigma -1 auf Felder: 1.000 (-0.000); sigma -1 auf ganz S: 1.000 (-0.000)
+     R : <U_b, rho(Y_ab) U_a> = [-1. -1. -1.], <U_a, rho(Y_ab) U_b> = [1. 1. 1.]; rho(Y_ab) U_c: Kern 1.000, Felder (reell) 0.000, Feld-Geraden (komplex) 0.000, Strom-Geraden (komplex) 0.000, Norm^2 1.000
+         Operator-Gleichung, relativer Rest (lambda): sigma +1 auf Felder: 1.000 (-0.000); sigma +1 auf ganz S: 1.000 (-0.000); sigma -1 auf Felder: 1.000 (+0.000); sigma -1 auf ganz S: 1.000 (+0.000)
+     ad: <U_b, rho(Y_ab) U_a> = [2. 2. 2.], <U_a, rho(Y_ab) U_b> = [-2. -2. -2.]; rho(Y_ab) U_c: Kern 2.000, Felder (reell) 0.000, Feld-Geraden (komplex) 0.000, Strom-Geraden (komplex) 0.000, Norm^2 2.000
+         Operator-Gleichung, relativer Rest (lambda): sigma +1 auf Felder: 0.878 (+1.600); sigma +1 auf ganz S: 0.949 (+0.857); sigma -1 auf Felder: 0.878 (-1.600); sigma -1 auf ganz S: 0.949 (-0.857)
+
+T5 (Gegenkandidaten, Erwartung notiert): Abschluss
+  (N)                  delta  0.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000 | delta 15.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000 | delta 12.732: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000 | delta 30.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000
+  (G)                  delta  0.000: erzeugt  4; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 5 Rest 1.000 | delta 15.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.000 | delta 12.732: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.000 | delta 30.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.000
+  chi 15               delta  0.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000 | delta 15.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.664 | delta 12.732: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.732 | delta 30.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.500
+  chi 45               delta  0.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000 | delta 15.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.089 | delta 12.732: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.076 | delta 30.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000
+  chi 75               delta  0.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.000 | delta 15.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 1.017 | delta 12.732: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.987 | delta 30.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.966
+  schief, phi_3 = 0    delta  0.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 0.987; +Stroeme dim 8 Rest 1.020 | delta 15.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 0.987; +Stroeme dim 8 Rest 1.020 | delta 12.732: erzeugt 16; Spann Kern+Felder dim 5 Rest 0.987; +Stroeme dim 8 Rest 1.020 | delta 30.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 0.987; +Stroeme dim 8 Rest 1.020
+  schief, phi_3 != 0   delta  0.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 0.979; +Stroeme dim 8 Rest 1.027 | delta 15.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 0.979; +Stroeme dim 8 Rest 1.037 | delta 12.732: erzeugt 16; Spann Kern+Felder dim 5 Rest 0.979; +Stroeme dim 8 Rest 1.013 | delta 30.000: erzeugt 16; Spann Kern+Felder dim 5 Rest 1.000; +Stroeme dim 8 Rest 0.920
+  (c) (N): (U0U1)U2 Kernanteil 0.0000, Kernwinkel +0.00 Grad; U0(U1U2): 0.0000, +0.00 Grad; Assoziator-Norm 1.0000
+  (c) (G): (U0U1)U2 Kernanteil 1.0000, Kernwinkel +135.00 Grad; U0(U1U2): 1.0000, -135.00 Grad; Assoziator-Norm 1.4142
+      Gewichte von G: auf dem Kern [ 1.5 -1.5], auf einer Richtung [ 0.5 -0.5]
+
+T6 (blind): Nullteiler. Summenfeld F = U0 + U1 + U2 am Baum; Annihilatoren und ihre Lage
+  (N)                q(F) = |sum e^(2 i theta)| -> kleinster Singulaerwert von L(F): 2.4e-16 | links (F y = 0): Dimension 4, mittlere Anteile Kern 0.000, Feld-Geraden 0.250, Strom-Geraden 0.500, vierte Gerade 0.250, Rest 0.000 | rechts (y F = 0): Dimension 4, mittlere Anteile Kern 0.000, Feld-Geraden 0.250, Strom-Geraden 0.500, vierte Gerade 0.250, Rest 0.000
+  (G)                q(F) = |sum e^(2 i theta)| -> kleinster Singulaerwert von L(F): 1.6e-16 | links (F y = 0): Dimension 4, mittlere Anteile Kern 0.000, Feld-Geraden 0.000, Strom-Geraden 0.000, Rest 1.000 | rechts (y F = 0): Dimension 4, mittlere Anteile Kern 0.000, Feld-Geraden 0.000, Strom-Geraden 0.000, Rest 1.000
+  chi 45             q(F) = |sum e^(2 i theta)| -> kleinster Singulaerwert von L(F): 3.0e-16 | links (F y = 0): Dimension 4, mittlere Anteile Kern 0.000, Feld-Geraden 0.125, Strom-Geraden 0.250, vierte Gerade 0.250, Rest 0.375 | rechts (y F = 0): Dimension 4, mittlere Anteile Kern 0.000, Feld-Geraden 0.125, Strom-Geraden 0.250, vierte Gerade 0.250, Rest 0.375
+  schief, phi_3 = 0  q(F) = |sum e^(2 i theta)| -> kleinster Singulaerwert von L(F): 8.9e-02 | links (F y = 0): Dimension 0, mittlere Anteile Kern 0.000, Feld-Geraden 0.000, Strom-Geraden 0.000, vierte Gerade 0.000, Rest 1.000 | rechts (y F = 0): Dimension 0, mittlere Anteile Kern 0.000, Feld-Geraden 0.000, Strom-Geraden 0.000, vierte Gerade 0.000, Rest 1.000
+  Nullteiler im reellen Spann der Felder und der Stroeme (kleinster Singulaerwert von L(sum a_k X_k)):
+     (N): Felder: Vorzeichen-Summen 2e-16, 2e-16, 2e-16, 2e-16; 200 Zufallsgewichte min 0.038 | Stroeme: Vorzeichen-Summen 2e-16, 4e-16, 4e-16, 2e-16; 200 Zufallsgewichte min 0.085
+     (N): |F * (+-Y01 +-Y12 +-Y02)| ueber die 8 Vorzeichen: 3.464, 0.000, 3.464, 3.464, 3.464, 3.464, 0.000, 3.464
+     (G): Felder: Vorzeichen-Summen 2e-16, 4e-16, 4e-16, 2e-16; 200 Zufallsgewichte min 0.074 | Stroeme: Vorzeichen-Summen 2e-16, 3e-16, 2e-16, 3e-16; 200 Zufallsgewichte min 0.047
+     (G): |F * (+-Y01 +-Y12 +-Y02)| ueber die 8 Vorzeichen: 3.000, 3.000, 3.000, 3.000, 3.000, 3.000, 3.000, 3.000
+
+T7 (nicht blind, Bericht): Feld und Strom gegen Im- und Re-Baum
+  Baum: 2 delta_Im = 30.0000 Grad = delta_Re = 30 Grad.  Registerpunkt: 2 delta_Im = 25.4648, delta_Re = 27.7324, Unterschied 2.2676 Grad = phi = 2.2676 Grad
+  (N): Strom Y01 gegen ein Feld mit Phase 2 pi 2/3 + pi/6 auf n0 n1: Abweichung 2.7e-16; reelles Skalarprodukt mit U2: +0.0000
+  (G): Strom Y01 gegen ein Feld mit Phase 2 pi 2/3 + pi/6 auf n0 n1: Abweichung 2.7e-16; reelles Skalarprodukt mit U2: +0.7071
+
+Fertig.

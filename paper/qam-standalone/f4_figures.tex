@@ -1,0 +1,56 @@
+\section{Fascicle 4: Figures as checked records}\label{sec:f4}
+
+\noindent\emph{Assumes from Part~I: entries, hashes and open conditions (Section~\ref{sec:model}) and receipts
+(Section~\ref{sec:requests}); from Fascicle~3 the document store (Section~\ref{sec:f3-latex}).}
+
+\medskip
+A figure is the most persuasive part of a paper and the least checked. It is usually produced once by a script, saved as an image and
+included by file name. When the script or its inputs change later, the image does not, and nothing in the text notices. A figure can
+also carry a setting that the text never states: a curve drawn with a parameter chosen by hand looks like a result. QAM therefore stores
+figures in the same way as statements, and the secure boot of Fascicle~1 reads their assumptions.
+
+\subsection{The figure object}
+
+A figure is an object of its own type in the document store. Its stored payload contains
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item the \emph{generator}, a named function, with its parameters, language and style;
+\item the \emph{data}: the numbers the figure actually shows, together with a tolerance;
+\item the \emph{inputs}: every source file the generator reads, each with its SHA-256 hash;
+\item the \emph{assumptions}: every setting the figure depends on, in words;
+\item the \emph{dependencies}: the exact versions of the statements it depicts, stored as declared edges of the premise graph;
+\item open guards. Every catalogued figure carries at least the guard that its depicted content is unreviewed, and a depicted statement
+that is named but not stored adds a guard of its own.
+\end{itemize}
+The type is defined as ``a depiction, never evidence''. By this definition a figure may rest on statements, but no statement should rest
+on a figure. The store records the definition; it does not yet reject an edge from a statement to a figure.
+
+\subsection{Checking a figure}
+
+The check recomputes every current figure from its generator, compares the recomputed numbers with the stored data within the tolerance,
+and reports a figure whose source files have changed as \emph{blocked}. It then collects the premise trace of the figure: everything its
+dependencies rest on, with all open guards, including those inherited from stored counterterms. The result is stored as a receipt and is
+part of the integrity check of a store snapshot. A build writes the figure files together with a manifest, which again always says
+\texttt{publication\_ready: false}. A passed check says that the picture still shows what its generator computes from the stated sources.
+It is not a review of the depicted statements and closes no guard.
+
+Figures are exported as PNG and PDF, as SVG with fixed element identifiers so that the file is byte-for-byte reproducible, and as PGF/TikZ
+with the preamble of the papers, so that they are typeset in the document's own fonts. One practical lesson is worth recording: pixel
+comparisons against images committed to the repository are unreliable, because font rasterisation differs between machines and library versions.
+The tests therefore compare a rendering with the output of the original script in the same run, never with a stored image.
+
+\subsection{The catalogue}
+
+The catalogue currently holds seven figures: two showing five bands on a sphere and the deformation they cause (the second with a law
+of tension set by hand, which is listed as an assumption), and five showing the frames of the research project on a state sphere and in
+section. Since kernel version~3 the secure boot reads the assumptions of every catalogued figure and rejects a boot if one of them is not
+listed in the kernel. The setting ``the tension law is set by hand'' is thus a kernel entry, and a reader of the figure can find it.
+
+\exsection
+\begin{exercises}
+\item \rate{10} Why should a statement not rest on a figure?
+\item \rate{15} A generator's input file is edited. What does the next check report, and what must happen before it passes?
+\item \rate{P15}\label{ex:f4-list} List the catalogue of figures. How many entries are there?
+\item \rate{20} Why are the SVG files written with fixed element identifiers?
+\item \rate{25} A figure shows a curve computed from a fitted parameter. Where must the fit appear so that the secure boot accepts the
+figure, and what does a reader see?
+\end{exercises}

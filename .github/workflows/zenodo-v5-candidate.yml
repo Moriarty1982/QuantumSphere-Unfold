@@ -60,6 +60,8 @@ jobs:
           pathlib.Path('build/artifact-name.txt').write_text('qsc-v5-paired-documents-' + str(run['run_number']))
           PY
           gh run download "$SOURCE_RUN" --name "$(cat build/artifact-name.txt)" --dir build/v5-bundle
+      # The packager checks the document set against the release version: full Companion and physics
+      # edition up to v5.6.0, full Companion only from v5.7.0 (qam/tools/v5_document_set.py).
       - name: Verify and package English documents
         env:
           EXPECTED_COMMIT: ${{ inputs.expected_commit }}

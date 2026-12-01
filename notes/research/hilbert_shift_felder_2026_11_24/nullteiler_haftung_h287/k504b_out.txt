@@ -1,0 +1,24 @@
+k504b (Gegenprobe H287), Wolfram Language, gelaufen am 29.11.2026 ueber den Wolfram-Language-Evaluator in zwei Bloecken (W1-W2, W3-W5).
+Im Evaluator wurden die Zeilen als Zeichenketten gesammelt und als Rueckgabewert ausgegeben; im abgelegten Skript stehen dieselben Ausdruecke
+in Print-Befehlen. Alle Rechnungen exakt (ganze Zahlen oder Symbole), ausser den Lesarten in W5. Keine Warnungen.
+
+W1 drei Waende, alle acht Muster, u imaginaer mit sieben Symbolen: L_u.L_u - u^2 Einheit (verschiedene Eintraege) und Vektorteil von u^2: {{{0}, {0}}, {{0}, {0}}, {{0}, {0}}, {{0}, {0}}, {{0}, {0}}, {{0}, {0}}, {{0}, {0}}, {{0}, {0}}}
+   u^2 je Muster: {{{1, 1, 1}, a[1]^2 + a[2]^2 - a[3]^2 + a[4]^2 - a[5]^2 - a[6]^2 + a[7]^2}, {{1, 1, -1}, a[1]^2 + a[2]^2 - a[3]^2 - a[4]^2 + a[5]^2 + a[6]^2 - a[7]^2}, {{1, -1, 1}, a[1]^2 - a[2]^2 + a[3]^2 + a[4]^2 - a[5]^2 + a[6]^2 - a[7]^2}, {{1, -1, -1}, a[1]^2 - a[2]^2 + a[3]^2 - a[4]^2 + a[5]^2 - a[6]^2 + a[7]^2}, {{-1, 1, 1}, -a[1]^2 + a[2]^2 + a[3]^2 + a[4]^2 + a[5]^2 - a[6]^2 - a[7]^2}, {{-1, 1, -1}, -a[1]^2 + a[2]^2 + a[3]^2 - a[4]^2 - a[5]^2 + a[6]^2 + a[7]^2}, {{-1, -1, 1}, -a[1]^2 - a[2]^2 - a[3]^2 + a[4]^2 + a[5]^2 + a[6]^2 + a[7]^2}, {{-1, -1, -1}, -a[1]^2 - a[2]^2 - a[3]^2 - a[4]^2 - a[5]^2 - a[6]^2 - a[7]^2}}
+W2 Sedenionen: x y = {0}; L_x + Transpose = {0}; Rang L_x, L_x^2: {12, 12}; Eigenwerte von L_x (Haeufigkeit): {{2*I, 2}, {-2*I, 2}, {I*Sqrt[2], 4}, {(-I)*Sqrt[2], 4}, {0, 4}}
+   M = L_x L_y: Raenge M, M^2, M^3: {8, 2, 0}; Spur 0
+   charakteristisches Polynom von M: t^16; von L_x: t^4*(2 + t^2)^4*(4 + t^2)^2
+W3 alle Paare von Basis-Nullteilern mit x y = 0: 336 geordnete Paare, 84 Nullteiler; {Rang M, Rang M^2, max|M^3|, Spur} (Haeufigkeit): {{{8, 2, 0, 0}, 336}}
+   Kontrolle [L_x, L_y] und L_x + L_y: {Rang, Rang des Quadrats, Rang, Rang des Quadrats} (Haeufigkeit): {{{12, 12, 12, 12}, 336}}
+W4 Muster (-,-,-,+), u = {0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0}: u^2 = {0}; Rang L, L^2, L^3: {8, 0, 0}; charakteristisches Polynom: t^16
+W4 Muster (-,-,-,+), u = {0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0}: u^2 = {0}; Rang L, L^2, L^3: {12, 8, 8}; charakteristisches Polynom: t^8*(8 + t^4)^2
+W5 Zwei-Wand-Algebra (+,-): N(q0 + v) = q0^2 - v1^2 + v2^2 - v3^2; v^2 = v1^2 - v2^2 + v3^2; Det L_u = (q0^2 - v1^2 + v2^2 - v3^2)^2; Lesart tanh(q0 p0)/q0 bei q0 = 0.01, 0.03, 0.0648, 0.1, 0.3: {0.549301, 0.549256, 0.549074, 0.548754, 0.544387}
+
+Einordnung der Ausgaben:
+- Symbolische Nullreste (exakt): W1 (alle acht Muster), W5 (Determinante als Quadrat der Norm).
+- Exakte ganzzahlige Auszaehlungen: W2 bis W4.
+- Die Drehraten in W2 (Sqrt[2] achtfach, 2 vierfach, 0 vierfach, je fuer N(x) = 2) sind die Betraege der Eigenwerte; der Python-Lauf zaehlt
+  dieselben Raten.
+
+Ersetzte Zeile: Im ersten Lauf von W2 stand zusaetzlich eine Auszaehlung der Jordan-Bloecke ueber den Graphen der Jordan-Form; sie war falsch
+aufgebaut (gab sechzehn Bloecke der Groesse 1) und ist gestrichen. Die Blockgroessen folgen aus den Raengen 8, 2, 0: zwei Bloecke der
+Groesse 1, vier der Groesse 2, zwei der Groesse 3 (wie in k504).

@@ -1,6 +1,6 @@
 # Quantum Sphaera – Artikel zur Vereinheitlichung
 
-**Fassung 0.4.0** reserviert am 26. November 2026 (61 Seiten; Zenodo-Entwurf 24563916, reservierte Version-DOI 10.5281/zenodo.24563916; nicht hochgeladen, nicht veröffentlicht): [Release-Paket und Schritte](../../release/preprint-de-v0.4.0/README.md), [Zenodo-Angaben](ZENODO.md) · **Fassung 0.3.0** veröffentlicht am 24. November 2026 (58 Seiten): [Zenodo](https://zenodo.org/records/24497991), Version-DOI [10.5281/zenodo.24497991](https://doi.org/10.5281/zenodo.24497991), [Release-Paket](../../release/preprint-de-v0.3.0/README.md) · Fassung 0.2.0 vom 23. November 2026: [Zenodo](https://zenodo.org/records/24481107), Version-DOI [10.5281/zenodo.24481107](https://doi.org/10.5281/zenodo.24481107), [GitHub-Release](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.2.0) · [Fassung 0.1.0](https://doi.org/10.5281/zenodo.24405553) · Concept-DOI [10.5281/zenodo.24405552](https://doi.org/10.5281/zenodo.24405552) · [Release-Paket 0.2.0](../../release/preprint-de-v0.2.0/README.md)
+**Fassung 0.7.0** vorbereitet am 30. November 2026 (Entwurf; nicht reserviert, nicht hochgeladen, nicht veröffentlicht; Version-DOI wird reserviert): [Zenodo-Angaben](ZENODO.md), [Release-Paket](../../release/preprint-de-v0.7.0/README.md) · **Fassung 0.6.0** veröffentlicht am 29. November 2026 (75 Seiten): [Zenodo](https://zenodo.org/records/24648449), Version-DOI [10.5281/zenodo.24648449](https://doi.org/10.5281/zenodo.24648449), [Release-Paket](../../release/preprint-de-v0.6.0/README.md) · **Fassung 0.5.0** veröffentlicht am 28. November 2026 (66 Seiten): [Zenodo](https://zenodo.org/records/24632440), Version-DOI [10.5281/zenodo.24632440](https://doi.org/10.5281/zenodo.24632440), [Release-Paket](../../release/preprint-de-v0.5.0/README.md) · **Fassung 0.4.0** veröffentlicht am 26. November 2026 (61 Seiten): [Zenodo](https://zenodo.org/records/24563916), Version-DOI [10.5281/zenodo.24563916](https://doi.org/10.5281/zenodo.24563916), [Release-Paket](../../release/preprint-de-v0.4.0/README.md) · **Fassung 0.3.0** veröffentlicht am 24. November 2026 (58 Seiten): [Zenodo](https://zenodo.org/records/24497991), Version-DOI [10.5281/zenodo.24497991](https://doi.org/10.5281/zenodo.24497991), [Release-Paket](../../release/preprint-de-v0.3.0/README.md) · Fassung 0.2.0 vom 23. November 2026: [Zenodo](https://zenodo.org/records/24481107), Version-DOI [10.5281/zenodo.24481107](https://doi.org/10.5281/zenodo.24481107), [GitHub-Release](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.2.0) · [Fassung 0.1.0](https://doi.org/10.5281/zenodo.24405553) · Concept-DOI [10.5281/zenodo.24405552](https://doi.org/10.5281/zenodo.24405552) · [Release-Paket 0.2.0](../../release/preprint-de-v0.2.0/README.md)
 
 Eigenständiger deutscher LaTeX-Entwurf über den gemeinsamen mathematischen Rahmen für Materie, Eichstruktur und Raumzeitgeometrie. Die Fassung ist als einspaltiger Fachartikel in fünf Abschnitte gegliedert. Abschnitt 4.4 verfolgt im linearen OP5-Vergleich eine präparierte Materiequelle bis zum geometrischen Achsenkontrast. Die Quellenidentifikation, die vollständige gewöhnliche Bilanz zweiter Ordnung und die Apparaturantwort sind offene physikalische Schritte.
 
@@ -47,10 +47,95 @@ Merge von PR #338); `layers` nennt v5.4.0 für die Runden bis r59 und v5.5.0 (DO
 Verweise. Die veröffentlichte Fassung 0.3.0 bleibt unverändert; jeder Zenodo-Schritt nur mit Freigabe des Autors. Änderungsliste, Metadaten
 und Schritte im [Release-Paket](../../release/preprint-de-v0.4.0/README.md).
 
+Vorbereitung 28.11.2026 (Fassung 0.5.0, Entwurf): Neuer Abschnitt 5.9 „Die Leptonphase: ein Winkel, ein Vorzeichen, eine gemessene Zahl“ nach den
+Companion-Schichten v4.10.0-r69 bis r75 (Forschungsschicht, erscheinen mit v5.6.0): der gemeinsame Leptonversatz ist ein Drehwinkel φ (H221),
+der Zweig der Daten wird skalenfrei über das Vorzeichen von cos 3δ gewählt, und dieses Vorzeichen ist eine Setzung des Autors (H222, k436, H223);
+φ = 0,0395773 bleibt die eine gemessene Zahl des Leptonbilds (H224–H236 ohne Herleitung, k449 als Erkundung; H236 klärt die Doppelzählung von φ
+und q ohne Urteilsänderung; „φ bleibt offen, Strang ruht“, Autor 28.11.); Bilanz H227 (drei Zahlen φ, μ_e, μ_ν für sechs Massen). Neuer
+Abschnitt 5.10 „Vorhersagen dieser Fassung (Stand 28. November 2026)“ mit zwei Tabellen (Eingaben mit ihrer Art; Vorhersagen mit Quelle und
+Abhängigkeit hergeleitet / gesetzt / gemessene Eingabe / nachträglich) und der Versionsregel des Autors vom 28.11.2026; maßgeblich ist das
+Register in Runde r75. Der Abschnitt zu den offenen Punkten ist jetzt 5.11. Abschnitt 1.3 ergänzt die Frames auf der Kugel der Feldzustände
+(Runde r70, mit der Korrektur Gewichte gegen Amplituden) und regelt die Namen nach r69 (neue Teile verwenden die neuen Namen, ältere Teile
+bleiben). Abschnitt 5.5 verweist auf 5.10, die OP-Tabelle auf 5.9 und 5.10; in der Zeile OP2 heißt es jetzt „frühere Arbeit“. Titelseite
+„Fassung 0.5.0 · 28. November 2026“, `\versiondoi` leer bis zur Reservierung; Zusammenfassung nennt die neuen Abschnitte und den Vorgänger
+0.4.0. Neue Literatureinträge `layersr69r75`, `leptonphase`, `phiopen` (Links auf `main`, vor dem Release auf den Merge-Commit pinnen);
+`layers` reicht bis r68. Kein lokaler Build in dieser Sitzung (kein pdfLaTeX verfügbar); Seitenzahl offen. Die veröffentlichte Fassung 0.4.0
+bleibt unverändert; jeder Zenodo-Schritt nur mit Freigabe des Autors.
+
+Vorbereitung 29.11.2026 (Fassung 0.6.0, Entwurf): Grundlage ist der Companion v5.7.0 mit den Schichten v4.10.0-r76 bis r80 (Version-DOI noch nicht
+reserviert; Vorgänger v5.6.0, 10.5281/zenodo.24632437). Neuer Abschnitt 5.11 „Die θ₁₂-Störung: eine Korrektur, Lage und Stärke, ein offenes Bit“:
+das Zweigvorzeichen der Leptonphase folgt aus √m ≥ 0 und N̂ reell (H245, r76; N̂ reell bleibt Setzung H173, φ > 0 folgt); **Korrektur zu H208**
+durch H246 (r77): die θ₁₂–CP-Weggabel aus 0.5.0 gilt nur für Einzelrichtungen und Paare und ist keine Strukturvorhersage mehr, die
+Minimalvorhersage sin²θ₁₂ = 0,3195 mit K₂ allein bleibt; Lage −30° − x/2 aus der Zuordnung Z01 und dem Wörterbuch Kopie↔Kante, Stärke aus dem
+gesetzten Kopien-Anteil 2/3 (H261), damit θ₁₃ wieder Vorhersage; Vorzeichenbit offen (H266–H269, r78); Erkundung H270 zu OP2 (r79). Neuer
+Abschnitt 5.12 „Vorhersagen dieser Fassung (Stand 29. November 2026)“ nach dem Register der Runde r80, mit Begründung jeder geänderten Zeile;
+der Abschnitt der Fassung 0.5.0 bleibt als 5.10 sichtbar (Titel „Vorhersagen der Fassung 0.5.0“, Hinweis auf die korrigierten Zeilen). Der Abschnitt
+zu den offenen Punkten ist jetzt 5.13. Titelseite „Fassung 0.6.0 (Entwurf) · 29. November 2026“; `\versiondoi`, `\companionvdoi` (Companion v5.7.0)
+und `\oneobjectvdoi` („One Object, Three Frames“ 1.3.0) leer bis zur Reservierung. Neue Literatureinträge `layersr76r80`, `branchsign`,
+`theta12strand`, `op2dirac` (Links auf `main`, vor dem Release pinnen). Die Physik-Ausgabe des Companion-Pakets wird ab v5.7.0 nicht mehr gebaut;
+der Preprint zitiert sie nur als Teil von v5.3.0. Kein lokaler Build (kein pdfLaTeX verfügbar); Seitenzahl offen. Jeder Zenodo-Schritt nur mit
+Freigabe des Autors.
+
+Nachtrag 29.11.2026 (Fassung 0.6.0, vor dem Upload): Companion-Runde v4.10.0-r81 (H271–H280) als neuer Abschnitt 5.13 „Nachtrag r81:
+Vorzeichenbit, Involution J, Sektordrift, Rapidität“; der Abschnitt zu den offenen Punkten ist jetzt 5.14. In 5.12 ein Absatz „Nachtrag r81 zum
+Register“: die Zeile Vorzeichenbit ist Setzung SÂ (Â = +1; Modellfortschritt H272, Entscheidung des Autors vom 29.11.2026), m_W bleibt beim
+Zählpostulat, β = ½ ln 3 (80,3572 GeV) nur Alternativlesart, nicht registriert. Neuer Literatureintrag `layerr81`. Build: 74 Seiten, 0 overfull,
+0 undefinierte Verweise.
+
+Umbau 29.11.2026 (Fassung 0.6.0, Regel des Autors vom 29.11.2026 „Artikel zeigen den aktuellen Stand“): Der Haupttext zeigt den aktuellen Stand.
+Die bisherigen Abschnitte 5.11 (θ₁₂-Störung) und 5.13 (Nachtrag r81) sind eingearbeitet: H245 (Zweigvorzeichen als Folge), H273 und H279 in
+5.9 „Die Leptonphase: ein Winkel, ein Zweig, eine gemessene Zahl“; H246–H269 und die Setzung SÂ (H272) in 5.10 „Die Neutrinomischung: Lage,
+Stärke und Vorzeichen der θ₁₂-Störung“; die Rapiditäts-Lesart (H271, H275–H278, H280) als Absatz in 5.4; H270 und H274 als OP2-Absatz in
+5.12 „Was nach dieser Fassung offen bleibt“; die Nachrechnung k358 in 5.5. Abschnitt 5.11 „Vorhersagen dieser Fassung (Stand 29. November 2026)“
+enthält nur die aktuellen Zeilen (Register r80 mit Nachtrag r81.8), je mit Art hergeleitet / gesetzt / gemessene Eingabe / nachträglich. Neuer
+Anhang D „Änderungen je Version“: D.1 neu und korrigiert gegenüber 0.5.0 mit Begründung (H208 → H246 Fehler; Zweigvorzeichen und Vorzeichenbit
+Modellfortschritt), D.2 das Register der Fassung 0.5.0 unverändert, D.3 kurze Angaben zu 0.1.0–0.5.0 mit DOIs. Build: 75 Seiten, 0 Overfull,
+0 undefinierte Verweise.
+
+Nachtrag 29.11.2026 (nach 0.6.0, Entwurf): Grundlage zusätzlich die Companion-Runden v4.10.0-r82 (H281–H295, Nachtrag r82.16 = H283) und
+v4.10.0-r83 (H296, H297), eingearbeitet nach der Regel „Artikel zeigen den aktuellen Stand“, ohne Nachtrags-Kapitel. 1.3: Frames nach der
+Konvention des Autors (r83, Umsetzung V1) auf der Achse b_S (R reines E-Feld, M mit |B|/|E| = β_sym, P Nullfeld, T magnetisch dominiert); Port der
+Frames ½(1 + σ_z), der Kompensator ist nicht mehr der Port der Frames (zeigt ½ : ½, bildet den gemeinsamen Teil von M und T); Zahlen unverändert.
+5.4: Beobachterlesart mit H296; Absatz „Gründe für u² = 0 gesucht“ (H281–H289, H296: fünf Umbenennungen, kein Grund; Eingabe ½ = Gewicht des
+Spin-Lifts, H288); in der Rapiditäts-Lesart heißt die Lesart jetzt „Port-Einheit der Frames = Spiegeleinheit“. 5.9: komplexe Sprache ℂ ⊕ ℂ⁷,
+Sichtbarkeitssatz, φ keine Streuung (H290–H292, H294). 5.10: Vorzeichenbit als Lage der Generationen (H293, H295; SÂ unter r82.15 gleichwertig mit
+der gesetzten Lage N). 5.11: ein Satz, dass r82/r83 keine Registerzeile ändern. 5.12: H283 (Ganghöhe keine Skala) beim Schluss von r56; OP4-Zeile
+nennt die Lage der Generationen. Anhang D.1 „Nächste Fassung (in Vorbereitung, nicht veröffentlicht)“ mit Neu / Korrigiert (zwei Stellen,
+Konvention des Autors r83, H297) / Zurückgezogen (keine). Zusammenfassung um einen Satz ergänzt. Neue Literatureinträge `layerr82`, `layerr83`
+(Schichtdatei und Ergebnisordner gepinnt auf 705e7f1c, Merge von PR #505; der Nachtrag r82.16 liegt noch nicht auf `main` in einem gepinnten
+Stand und ist auf `main` verlinkt, vor dem Release pinnen). Version, Titelzeile, DOIs und das Register der Fassung 0.6.0 unverändert. Build:
+78 Seiten (vorher 75), 0 Overfull, keine undefinierten Verweise.
+
+Vorbereitung 30.11.2026 (Fassung 0.7.0, Entwurf): Grundlage ist der Companion v5.8.0 (Version-DOI noch nicht reserviert; Vorgänger v5.7.0,
+10.5281/zenodo.24648448) mit den Runden v4.10.0-r82 bis r84 (H281–H300) und dem Register r85 (Stand 30.11.2026). Eingearbeitet nach der Regel
+„Artikel zeigen den aktuellen Stand“: 5.10 neuer Absatz „Kein Grund für die Lage; zwei Bilder, eine Bahn (H298 bis H300)“ (Orthonormalität numerisch
+Folge, Paritätssatz und FJ = 0 in Lage N, Paritäten mit den Auslesen unverträglich, Θ = ψ∘g und Spektrum von C(d), Strang angehalten); die in
+r84.3 berichtigte Lesart von H298 steht nicht im Text. 5.9: x_ν = 2φ widerlegt (H299), Massen als Spektrum lesbar (H300). 5.11 „Vorhersagen dieser
+Fassung (Stand 30. November 2026)“ nach r85 (Label `sec:predictions-0-7`): alle Zeilen und Werte unverändert, neue Eingabezeilen
+(Orthonormalität, Bahn, Achse der Konvention F), Vorzeichenbit ⇔ Lage N, φ mit vier ausgeschlossenen Ursprüngen, Ablesungen aus r82.2 festgehalten
+(nicht registriert). Anhang D: D.1 „Fassung 0.7.0 gegenüber Fassung 0.6.0“ (aus dem bisherigen Abschnitt „Nächste Fassung“), D.3 das Register der
+Fassung 0.6.0 im veröffentlichten Wortlaut (Label `sec:predictions-0-6`), D.4 das der Fassung 0.5.0, D.5 frühere Fassungen mit 0.6.0. 1.4 nennt den
+QAM-Artikel. Titelseite „Fassung 0.7.0 (Entwurf) · 30. November 2026“; `\versiondoi`, `\companionvdoi` (v5.8.0), `\oneobjectvdoi` (1.4.0) und neu
+`\qampapervdoi` (QAM-Paper 1.1.0) leer bis zur Reservierung; die Literaturangaben zu v5.7.0 tragen dessen DOI jetzt fest. Neue Literatureinträge
+`layerr84` (gepinnt auf 891c072c, Merge von PR #511; dorthin jetzt auch der Link zum Nachtrag r82.16 in `layerr82`), `layerr85` (Link auf `main`, vor dem Release pinnen) und `qampaper`; `oneobject` auf 1.4.0.
+Kein lokaler Build (kein pdfLaTeX im Container); Labels, Verweise, Zitate, Klammern und Umgebungen per Skript geprüft. Jeder Zenodo-Schritt nur mit
+Freigabe des Autors.
+
+Nachtrag 30.11.2026 (Fassung 0.7.0, Entwurf): Auf Wunsch des Autors kommen die Befunde nach r85 mit der Companion-Runde v4.10.0-r86 (Label
+`sec:v4100-r86-higgs-map-qubit`; r86.1–r86.3 H301–H303, r86.4–r86.6 k525–k527, r86.7 H304, r86.8 H305, r86.9–r86.11 H306–H308, r86.12 H309,
+r86.13 H310, r86.14 Nachtrag zum Register ohne geänderte Zeile) in v5.8.0 und damit in diese Fassung. Eingearbeitet: 5.4 neue Absätze „Die
+Planck-Länge der Frames aus der Zählung (H304)“ (Exponent γ_L^(±1/2); der ältere Exponent −3/2 des Companion stand nie im Preprint, Hinweis in D.1)
+und „Ein Higgs-Bild der Zahl (H301 bis H303)“; 5.5 Absatz „β_sym aus den Messwerten zurückgerechnet (k527, Erkundung)“; 5.10 Absatz „Die Lage als
+Richtung von Linien (H309)“; 5.11 Hinweis auf r86.14 (Stand 30.11.2026, Werte unverändert; festgehalten, nicht registriert: m_H = 124,52 GeV,
+Listentreffer aus H303, Rückwärtslösungen k526/k527, χ² aus H308, Planck-Längen aus H304) und die Absätze „Wie die Zeilen voneinander abhängen
+(k525, k526, H305)“ und „Das Register gegen die heutigen Daten (H306 bis H308; Erkundungen, nicht blind)“; Anhang D.1 Neu (fünf Punkte, H309 Teil b
+und H310 nur dort) und Hinweis zur Berichtigung von γ_L^(−3/2) unter „Zurückgezogen“; Zusammenfassung um einen Satz ergänzt. Neuer Literatureintrag
+`layerr86` (Link auf `main`, vor dem Release pinnen). Build (pdfLaTeX, drei Läufe): 86 Seiten (vorher 83), 0 Overfull, keine undefinierten Verweise.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.
-- [Quantum Sphaera Companion v5.3.0](https://doi.org/10.5281/zenodo.24434403). Der Datensatz enthält Vollausgabe und 31-seitige Physik-Ausgabe (Runden bis v4.10.0-r30). Beide sind im Manuskript gesondert zitiert; die späteren Runden zitiert der Entwurf als Forschungsschichten nach v5.3.0. Die Runden v4.10.0-r31 bis r59 sind inzwischen im [Companion v5.4.0](https://doi.org/10.5281/zenodo.24500009) veröffentlicht; die Runden r60 bis r67 sind noch in keiner veröffentlichten Fassung.
+- [Quantum Sphaera Companion v5.3.0](https://doi.org/10.5281/zenodo.24434403). Der Datensatz enthält Vollausgabe und 31-seitige Physik-Ausgabe (Runden bis v4.10.0-r30). Beide sind im Manuskript gesondert zitiert; die späteren Runden zitiert der Entwurf als Forschungsschichten nach v5.3.0. Die Runden v4.10.0-r31 bis r59 sind im [Companion v5.4.0](https://doi.org/10.5281/zenodo.24500009) veröffentlicht, die Runden r60 bis r68 im [Companion v5.5.0](https://doi.org/10.5281/zenodo.24563811); die Schichten r69 bis r75 im [Companion v5.6.0](https://doi.org/10.5281/zenodo.24632437); die Schichten r76 bis r81 im [Companion v5.7.0](https://doi.org/10.5281/zenodo.24648448); die Schichten r82 bis r85, die Fassung 0.7.0 zusätzlich zitiert, erscheinen mit v5.8.0.
 - [Quellennachweis pro Abschnitt](SOURCES.md).
 - [Entwurf des eigenständigen QAM-Artikels](../qam/README.md).
 

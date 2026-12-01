@@ -1,0 +1,175 @@
+\section{Fascicle 3: Bindings}\label{sec:f3}
+
+\noindent\emph{Assumes from Part~I: the record and its checkers (Sections~\ref{sec:model} and~\ref{sec:latex}), requests and receipts
+(Section~\ref{sec:requests}) and the premise graph (Section~\ref{sec:graph}).}
+
+\medskip
+QAM is not a program but a set of conventions that several programs share. This fascicle describes, for each language or system that
+touches a QAM record, what crosses the boundary, in which direction, and what checks it. One rule runs through all of them: a binding
+may \emph{read} a record or \emph{add} a receipt, but no binding raises a status, rewrites an entry or deletes a receipt.
+Table~\ref{tab:bindings} gives the overview.
+
+\begin{table}[ht]\centering\small
+\caption{Bindings of QAM (30 November 2026). ``Receipt'' says whether the binding produces stored MMA receipts.}\label{tab:bindings}
+\begin{tabular}{@{}p{0.13\textwidth}p{0.38\textwidth}p{0.3\textwidth}p{0.09\textwidth}@{}}
+\toprule
+Binding & What crosses & Checked by & Receipt\\
+\midrule
+\LaTeX & entries, frames, formulas $\to$ record; receipts and figures $\to$ text; stored blocks $\to$ documents & the compiler, the hash
+script, Lean & no\\
+Python & requests $\to$ receipts; records $\to$ database; recipes, registers, boot & tests, replay & yes\\
+Lean & exported record $\to$ accept/reject & a verified checker & no\\
+Qiskit & circuits $\leftrightarrow$ tape and coprocessor states & comparison with the exact reference & no\\
+Wolfram & exact recomputation of selected results & stored outputs & no\\
+MCP & language model $\leftrightarrow$ database (read; add receipts); registers, boot, frame maps (read) & server allowlists, protocol check & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\LaTeX}\label{sec:f3-latex}
+
+\LaTeX{} is where QAM began, and it is bound in three directions.
+
+\paragraph{Writing a record while typesetting.} The package \texttt{qam.sty} (Section~\ref{sec:latex}) declares entries, frames and maps
+in the source of a paper and checks the rules on every line; \texttt{qam-physics.sty} (Section~\ref{sec:frames}) adds profiles,
+contexts and formulas. With the option \texttt{export} the package writes the record to a \texttt{.qam} file, which the hash script and
+the Lean checker then read. This article is typeset that way, and its record is shown in Appendix~\ref{app:record}. A test suite of
+34 small documents checks the expected outcome of each (pass or a named error) and verifies the 10 records they export,
+with no failures.
+
+\paragraph{Reading receipts into a text.} The executor can write any receipt of a \texttt{READOUT} or \texttt{SEARCH\_ROUTE} request as a
+\LaTeX{} fragment, and the small package \texttt{qam-readout.sty} inserts it with \verb|\qamreadout{file}|. The fragment is generated as
+data: every character that \TeX{} would interpret is escaped, so a receipt can never inject commands into the document. A missing
+fragment gives a warning and the words ``QAM receipt unavailable'' in the text, never a silently empty place.
+
+\paragraph{Building documents from stored statements.} The research project keeps its long text in a document store, a second SQLite
+database beside the premise graph. The store holds statements, proofs, explanations and transitions as versioned objects, each with its
+frame, its declared dependencies and its original \LaTeX{} source; a stored block must occur verbatim in a source file identified by its
+hash, so that text and origin stay bound together. Macros and bibliography entries are stored as resources of their own. A selection of
+objects from a frozen snapshot is exported to a new \LaTeX{} document with a manifest of all hashes; before anything is written, a
+static check refuses the export if a label is duplicated, a reference has no target or a citation has no entry, and it refuses dynamic
+references it cannot check. The export starts no compiler, and a successful export is a technical statement about references, not a
+review of content. The project's main document is assembled from such an edition: 2468 stored statements from 61 source files, exported
+together with the hashed complete source tree, because the store is not yet a fully verified replacement for the long text. The build
+reports overfull lines and open guards instead of hiding them; its manifest always says \texttt{publication\_ready: false},
+because publication is a decision of the author, not of a tool. Figures (Fascicle~4) can be exported as PGF/TikZ files with the preamble of the
+papers; the editions do not yet take catalogued figures from the store.
+
+\subsection{Python}\label{sec:f3-python}
+
+Python is the reference implementation of everything that executes. The executor of Section~\ref{sec:requests} is a Python adapter over
+SQLite with a command-line interface for indexing, single requests and batches, receipts, replay, the three graph queries, rule chains,
+replacements and context selection; the document store has a second interface of the same kind. The research recipes, the prediction
+register and the secure boot of Fascicle~1 are Python modules, and so are the generators of Fascicle~4, the reference models against
+which every circuit of Fascicle~2 is compared, and the hash script of Section~\ref{sec:latex}. A research recipe is bound through the
+contract of Section~\ref{sec:f1-recipes}; nothing else in the executor has to change when one is added, but the secure boot requires a
+probe request for it and a kernel entry for every setting it reports.
+
+In the research project the binding has a working rule attached: every research calculation is a Python script whose actual output is
+stored next to it, and an independent cross-check in Wolfram Language is stored with its output beside that (Section~\ref{sec:f3-wolfram}).
+QAM does not enforce this rule. It makes its absence visible: a value with no stored output and no receipt has nothing that could be
+retrieved for it.
+
+\subsection{Lean}\label{sec:f3-lean}
+
+The binding to Lean~4~\cite{lean4} has two parts, both described in Appendix~\ref{app:lean}. The first is the checker \texttt{qamcheck},
+a Lean program that parses an exported record and checks the status, input and frame rules on it; the second is a Lean model of the
+abstract machine of Section~\ref{sec:requests} with the proofs of its properties. In continuous integration the build fails on any
+unfinished proof, and the checker must accept the example records, this article's record, the records of both prediction registers and
+the exports of the \texttt{qam-physics} tests, and must reject every deliberately broken example. Lean checks the form of records only. It
+does not check receipts, recipes, the secure boot or figures, and the parser it uses is not itself verified.
+
+\subsection{Qiskit}\label{sec:f3-qiskit}
+
+Qiskit~\cite{qiskit} enters in three places, always as a second implementation, never as the source of a stored result. Thirteen small
+example programs build circuits for readouts that the research project discusses (flux pointers, modulo-12 selections, transport on
+spin rings) and compare them with the analytic expectation. The tape machine of Section~\ref{sec:tape} has a Qiskit version that builds
+each step as a reversible circuit (at most 18 qubits); it is the circuit examined in Section~\ref{sec:f2-outlook}. The coprocessor of
+Fascicle~2 is compared with Qiskit state vectors, and its bridge translates in both directions between Qiskit circuits, OpenQASM and the
+core's command tape. None of these programs produces an MMA receipt, and no MML instruction calls Qiskit. A floating-point agreement
+with Qiskit is therefore evidence about an implementation, not a stored result.
+
+\subsection{Wolfram Language}\label{sec:f3-wolfram}
+
+Wolfram Language~\cite{wolfram} is the project's tool for exact symbolic recomputation. In the QAM code it appears in seven scripts: the
+tape machine, the cross-checks of three research recipes, and three exact checks of the coprocessor and its bridge (two with Kronecker products of
+the gate matrices, differences exactly zero, plus a control with a deliberately wrong state; one of the exact $\sqrt2$ reduction). Each script's actual output is stored with
+it, and warnings, symbolic zero remainders and returned values are kept apart in those outputs. Continuous integration runs a Wolfram
+script only where a Wolfram kernel is available. There is no path from Wolfram Language into the executor: a Wolfram result supports a
+receipt, it does not replace one.
+
+\subsection{Language models through MCP}\label{sec:llm}
+
+In Zuse's division of roles, the language model is the arithmetic unit. It formulates statements, writes requests and reads receipts.
+What counts as a result is decided by the record and the executor. Language models reach the record through the Model Context
+Protocol~\cite{mcp}, a standard interface through which a model calls tools. QAM provides four servers with graded rights:
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item a \emph{read-only} server, meant to run in a container without network access, with a read-only file system and the database
+mounted read-only: it finds entries, lists and reads receipts (with premise trace or as a summary), selects receipts by context
+(optionally on the circuit of Section~\ref{sec:f2-guards}), and lists, reads, compares and audits batch reports;
+\item a \emph{batch} server that runs batches and stored pair batches, replays batch reports and runs the hardware comparison of
+Section~\ref{sec:tape};
+\item a \emph{research} server that reads and checks the prediction registers, the secure boot and the typed frame maps of
+Fascicle~1 and writes nothing (described below);
+\item a \emph{full} server with the project's audit tools, rebuilding the index, searching entries, reading and selecting receipts,
+running single requests and batches, and the tools of the research server (it does not offer the pair batches, the batch-report tools
+or the hardware comparison).
+\end{itemize}
+All servers run only fixed modules under a time limit. They add receipts and offer no operation that changes an existing one, raises a
+status, rewrites a record or deletes a receipt. The full server reads requests only from listed directories; the directory holding the
+example requests of the research recipes is among them, and a check in continuous integration runs all four example requests through
+the server and requires \cont\ for each (after the index has been rebuilt; without it the register comparison ends in \guard, because
+the premise it links is missing), while a file outside the listed directories is still refused.
+
+\paragraph{Registers, boot and frame maps.} Eleven tools expose the parts of Fascicle~1 that a model would otherwise have to ask
+someone to run. For the prediction registers (Section~\ref{sec:f1-register}) they list the frozen registers with their recomputed and
+frozen hashes and the check of their records, list and read entries with their dependency rows and corrections, and compare two
+versions entry by entry: for v5.6.0 and v5.7.0 they find 22 entries unchanged, 5 new and 1 withdrawn, one dependency row moved while
+no value moved, and no disagreement with the labels the newer register gives itself; for v5.7.0 and v5.8.0 they find all 27 entries
+unchanged, again with one dependency row moved and no disagreement. A measurement is compared with a frozen entry by
+the register recipe; the tool fills in the frozen entry hash, runs as a dry run without a receipt, or, on the full server, as a request
+whose receipt is stored. For the secure boot they list the sealed kernels with their seal check, read kernel entries, and boot any
+sealed kernel, returning every rejection, the kernel entries each statement rests on and whether the stored report is in sync. Kernel~v5
+passes; kernel~v4 rejects exactly the four full-model rows of register~5.7.0, because the setting they rest on enters only in v5, and
+the tool reports this as it is. For the frames they list the four profiles and the three typed maps with their exact matrices, rerun
+the map-algebra check of Section~\ref{sec:f1-frames} in a temporary store (with the same version and receipt hashes as the project
+store), and apply a chain of maps to an exact value $a+b\,i$: each map is declared on certain frames only (the quarter turn on $M$,
+the exchange on $M$ and $T$, time reversal on $M$ and $T$ without changing the frame), and a map used outside its domain is refused,
+so the quarter turn applied twice, or any map applied in $R$ or $P$, is an error and not a result. These domains are read from the
+stored map descriptions; the boost from $R$ to $M$ is described in a profile but is not a stored map. A check in continuous integration
+calls the tools through the protocol itself and requires these outcomes. The same functions can be called without a model from the
+command line (\texttt{python -m qam.tools.research\_mcp}); the answers to the exercises below use it. One gap remains recorded: no server yet exposes the figure
+check of Fascicle~4, so a model has to ask for it to be run.
+
+A model asked about a stored result is expected to retrieve the receipt, verify it by its hash and state its open guards, rather than
+rely on an earlier conversation. The receipt summary is designed for this: it gives the verified hash, the instruction, the outcome,
+errors, obligations and the declared guards with their status in a few lines.
+
+\paragraph{Hallucination as a status error.} QAM does not detect hallucinations as errors of content; it could not. It treats them as
+\emph{status errors}: as attempts to state something more strongly than its premises allow, or to present an input as a result. This kind
+of error is mechanically detectable, because it shows in the structure of the record rather than in the meaning of the text. A language
+model can omit a condition from the prose. It cannot remove it from the record without changing hashes, and it cannot set the status of
+a conclusion above that of its premises without the compiler (in its default mode) or the Lean checker rejecting the record. A
+calculated value, finally, is backed by evidence only if the calculation was submitted as a request and left a receipt; a value merely
+declared \st{computed} in the record has no receipt that could be retrieved for it. This does not make a model reliable. It changes
+where its unreliability can do damage: from the silent transitions of Section~\ref{sec:intro}, which are hard to see, to explicit entries
+and receipts, which can be checked.
+
+\exsection
+\begin{exercises}
+\item \rate{10} Which bindings in Table~\ref{tab:bindings} can produce a stored receipt?
+\item \rate{15}\label{ex:f3-escape} Why does the receipt fragment for \LaTeX{} escape every special character, and what would go wrong
+without it?
+\item \rate{20} A stored \LaTeX{} block must occur verbatim in a source file identified by its hash. What does this prevent?
+\item \rate{P15}\label{ex:f3-lean} Run the Lean checker on the record of the prediction register v5.7.0. What do you expect, and what
+would a rejection mean?
+\item \rate{20} A Qiskit circuit and the exact reference agree to $10^{-15}$. Write the QAM entry for this agreement: which kind, which
+status?
+\item \rate{25} The research server exposes the secure boot read-only. What may such a tool return, and what must it never do? Compare
+your answer with \texttt{run\_secure\_boot}.
+\item \rate{30} The Lean checker's parser is not verified. Propose a way to reduce the trust placed in it without verifying it.
+\item \rate{P15}\label{ex:f3-compare} Compare the prediction registers 5.6.0 and 5.7.0 with the research tools. How many entries are
+unchanged, new and withdrawn, and does the comparison agree with the labels the newer register gives itself?
+\item \rate{P20}\label{ex:f3-maps} Apply the quarter turn twice to a value in frame $M$. What does the tool return, and why is this
+not a result with the value $-z$?
+\end{exercises}

@@ -1,0 +1,61 @@
+Actual output of z3_copies_gegenprobe.wl, evaluated on 2026-11-28 with the Wolfram Language evaluator (MCP, stateless kernel; script
+text passed unchanged except for the header comment). wolframscript was not installed in this container.
+Notes on the messages: the first line is a lint warning of the MCP evaluator about the symbolic placeholders P, Q (general octonion
+coefficients) and Module locals S, Pm; it is not a kernel message. The closing "General::messages" line is the evaluator's generic notice that
+this warning was printed; no other kernel message appeared. The only floating-point line (roots under d -> d + Pi/3, at d = 1/5) is a control
+of r -> 2 - r with N before Sort; all other lines are exact or symbolic.
+----------------------------------------------------------------------------------------------------------------------------------------
+Symbol::undefined2: Warning: Global symbols "P, Q, S, Pm, S, Pm, S, S, S, S, Pm, Pm" are undefined.
+1. product rule residual (symbolic): {0}
+   copy table {g1, g2, g_product}: {{0, 0, 0}, {0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 1, 1}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}, {2, 2, 2}}
+   charge g1+g2+g3 = 0 mod 3 for all: True
+                                              1           Sqrt[3]
+   e8 parts sin(beta-alpha) for copies: {0, -(-) Sqrt[3], -------}
+                                              2              2
+2. e1 e2 = e3: True
+   closing assignments: {{0, 0, 0}, {0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 1, 1}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}, {2, 2, 2}}
+   count: 9 of 27; equal to g1+g2+g3 = 0 mod 3: True
+                                              3
+   squared residues of the open assignments: {-}
+                                              4
+                                      1                 1
+   residue^2 for phases {Pi/6, 0, 0}: -;  sin^2(Pi/6) = -
+                                      4                 4
+   common phase Pi/3 closes: True
+   general: residue^2 - sin^2(sum) at {Pi/6, -Pi/2, 2Pi/3}: 0
+3. cos 3(Pi/3 - d) + cos 3d = 0
+                                                             -20       -19       -19
+   roots(d + Pi/3) vs 2 - roots(d), sorted at d = 1/5: {0. 10   , 0. 10   , 0. 10   }
+                                          Pi
+   all roots >= 0 on [0, Pi/3]: 0 <= d <= --
+                                          12
+                                    Pi
+   b^2 >= 0 on [0, Pi/3]: 0 <= d <= --
+                                    6
+                    3 + Sqrt[3]     3 - Sqrt[3]
+   roots at Pi/12: {-----------, 0, -----------}
+                         2               2
+   product of roots - (-1/2 + cos3d/sqrt2): 0
+           Pi                   Pi         Pi
+   delta = -- (Im): fundamental --, mirror --, sign cos3d 1, mirror sign -1, given admissible True, mirror admissible False
+           12                   12         4
+           Pi                   Pi         Pi
+   delta = -- (Im): fundamental --, mirror --, sign cos3d 0, mirror sign 0, given admissible False, mirror admissible False
+           6                    6          6
+           Pi                   Pi         Pi
+   delta = -- (Re): fundamental --, mirror --, sign cos3d 0, mirror sign 0, given admissible True, mirror admissible True
+           6                    6          6
+           Pi                   Pi         Pi
+   delta = -- (Re): fundamental --, mirror --, sign cos3d -1, mirror sign 1, given admissible False, mirror admissible True
+           4                    4          12
+             1                        Pi         Pi
+   delta = -(--) Pi (Im): fundamental --, mirror --, sign cos3d 1, mirror sign -1, given admissible True, mirror admissible False
+             12                       12         4
+                                         Pi
+   delta = 0 (Re): fundamental 0, mirror --, sign cos3d 1, mirror sign -1, given admissible True, mirror admissible False
+                                         3
+General::messages: Messages were generated which may indicate errors.
+----------------------------------------------------------------------------------------------------------------------------------------
+Comparison with the Python recipe (test_z3_copies.py and direct calls): identical copy table, the same 9 closing assignments, open residue^2 3/4,
+residue^2 1/4 at {Pi/6, 0, 0}, ranges [0, Pi/12] and [0, Pi/6], and identical fundamental points, mirrors, cos 3 delta signs and admissible
+branches for the six cases.

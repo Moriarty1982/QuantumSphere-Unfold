@@ -16,14 +16,14 @@ in diesem Repository am häufigsten zählt.
 - **Ehrlicher Status:** OP1–OP5, C5 und C6/T2 sind offen. Kein Text darf sie als geschlossen darstellen. Steht ein Ergebnis vor der
   Rechnung analytisch fest, heißt es „nicht blind“; nachträglich Gefundenes wird als nachträglich markiert.
 - **Nur belegte Aussagen:** Jede neue Aussage in Runde, Paper oder Wiki muss auf eine Notiz oder ein Ergebnis im Repo verweisen.
-- **Wiki im selben PR:** `notes/anleitungen/wiki-nachziehen.md`. Vor jeder Übergabe auch Physik-Paper und deutschen Preprint
+- **Wiki im selben PR:** `notes/anleitungen/wiki-nachziehen.md`. Vor jeder Übergabe auch Physik-Paper (`paper/physics-standalone/`) und deutschen Preprint
   (`paper/preprint-de/`) prüfen.
 
 ## Prüfungen vor dem PR
 - Guard-Linter auf neue Rundentexte: `python tools/qs.py guards <datei> --start <zeile>` (Ziel: 0 Kandidaten).
 - Editionstests: `python -m unittest qam.store.test_editions`. Der Befehlskatalog der Editionen kennt nicht jeden TeX-Befehl
   (`\cot` z. B. nicht, stattdessen `\operatorname{cot}`).
-- Gemeinsamer Bau: `python -m qam.tools.build_v5_documents --out build/<neuer-ordner>`; in `build-manifest.json` müssen undefinierte
+- Gemeinsamer Bau: `python -m qam.tools.build_v5_documents --out build/<neuer-ordner>`; ab v5.7.0 nur der volle Companion (ohne Physik-Ausgabe); in `build-manifest.json` müssen undefinierte
   Verweise, doppelte Labels, Rerun-Meldungen und Overfull-Boxen 0 sein.
 - Deutscher Preprint: in `paper/preprint-de/` dreimal
   `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build article.tex`.

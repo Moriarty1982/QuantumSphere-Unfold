@@ -1,0 +1,32 @@
+k503b (Gegenprobe H286), Wolfram Language, gelaufen am 29.11.2026 ueber den Wolfram-Language-Evaluator in zwei Bloecken (W1-W6, W7-W8).
+Im Evaluator wurden die Zeilen als Zeichenketten gesammelt und als Rueckgabewert ausgegeben; im abgelegten Skript stehen dieselben Ausdruecke
+in Print-Befehlen. Im Lauf hiessen K, Omega, S: kap, w, sh. Zweidimensionale Zahlenausgabe in eine Zeile uebertragen. Warnungen am Ende.
+
+W1 S1: u^2 = {{-a^2 + b^2 + c^2, 0}, {0, -a^2 + b^2 + c^2}}; Wirbelstaerke -2*a; Q = a^2 - b^2 - c^2; Q - Det[u] = 0
+   Killing-Form (Matrix in der Basis i, j, k): {{-8, 0, 0}, {0, 8, 0}, {0, 0, 8}}
+   feste Punkte auf der Hoehenlinie: V_i: {}; V_k: {{t -> -1}, {t -> 1}}
+W2 S2: Gradient an der Wand: {{0, f1[x, 0]}, {0, f2[x, 0]}}; g.g - Tr[g] g = {{0, 0}, {0, 0}}
+   3D: M.M - (n.tau) M = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}; ebene spurfreie Matrix mit Kern: Det = a^2 - b^2 - c^2 = -u^2
+W3 S3a: mitgedrehter Rahmen: {{m, kap/2}, {-1/2*kap, -m}} (= m j + (K/2) i)
+   S3b: A.A = {{2*(sh - 2*w)*w, 0}, {0, 2*(sh - 2*w)*w}}; A - ((2w - S/2) i + (S/2) k) = {{0, 0}, {0, 0}}
+W4 S4: rot v + K v = {0, 0, 0}; v x rot v = {0, 0, 0}; Gradient^2 = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+W5 S5: Rayleigh-Rest bei alpha = 1, c = 0, psi = sech y: 0
+W6 S3c: Fixpunkt {m*, |psi*|, groesster Realteil der Jacobi-Eigenwerte} fuer (m0, gamma, eps, nu) = (1.2, 0.1, 0.1, 0.3), (2, 1, 10, 0.1), (5, 0.1, 0.1, 0.01), (2, 0.1, 0.1, 0.01): {{1.044030651, 0.736742, -0.05000}, {1.004987562, 0.999988, -0.2000}, {1.000049999, 20.0004, -0.02000}, {1.000049999, 10.0000, -0.02000}}
+W7 S3c NDSolve bis s = 3000, {m, |psi|}: (1.2, 0.1, 0.1, 0.3): {1.044030651, 0.7367423364}; (2, 1, 10, 0.1): {1.004987562, 0.999987562}; (0.5, 1, 1, 0.1): {0.5, 5.65428*10^-42}
+   Schwellen sqrt(1 + nu^2): {1.044030651, 1.004987562, 1.000449899, 1.000049999}; Lesart bei u^2 = nu^2: {0.544387, 0.548754, 0.549256, 0.549301}; nu-Grenze des Fensters: 0.0648378
+W8 S5: groesste Anfachung (L = 10, n = 400): alpha_max = 0.446666, Rate = 0.189617
+   Lesarten K = 1, 2, alpha_max, 2 alpha_max: {0.511306, 0.549306, 0.502207, 0.508973}
+
+Einordnung der Ausgaben:
+- Symbolische Nullreste (exakt): W1 (Q - Det[u]), W2, W3 (S3b), W4, W5; W3 (S3a) gibt die Matrix m j + (K/2) i exakt.
+- Zahlen: W6 bis W8. Die Jacobi-Eigenwerte in W6 haben alle negativen Realteil: Der Fixpunkt ist an den vier Punkten stabil.
+
+Warnungen:
+- Symbol::undefined2 (Vorab-Pruefer des Evaluators) im zweiten Block: globale Symbole T, L undefiniert. Es sind Funktionsargumente. Aendert
+  keinen Wert.
+- General::messages als Sammelhinweis. Der erste Block lief ohne Meldung.
+
+Abweichung zum Python-Lauf: alpha_max ist hier 0.4467 (Gitter L = 10, n = 400, Parabel durch neun Punkte), in k503 0.4454 (L = 12, N = 801,
+Parabel durch fuenf Punkte). Das Maximum ist flach; die Rate stimmt auf vier Stellen (0.1896 gegen 0.1897), die Lesarten unterscheiden sich in
+der fuenften Stelle (0.502207 gegen 0.502194; 0.508973 gegen 0.508919). Keine Lesart wechselt die Seite des Fensters. Alle anderen gemeinsamen
+Zahlen stimmen auf die gezeigten Stellen ueberein.

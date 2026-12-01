@@ -1,0 +1,92 @@
+================================================================================================
+Ziel x = 0.0395773407, W2 = +-1.56e-06; beta_sym = 0.549405641, m_W-Korridor [0.549074; 0.549784], weit +-1 %
+================================================================================================
+
+Teil A1/A2 (nicht blind): Winkel-Schleife alpha = a0 + s phi -> L2-Fixpunkt b*(alpha) -> alpha' -> phi' = s(alpha' - a0)
+  Kontrolle b*(alpha) = 1/(1 + 2 sin alpha) gegen Iteration: 15 von 30 Winkeln in [0,05; 1,5] konvergieren (alpha bis 0.750, also cos 2alpha > 0), dort max Abweichung 6.7e-16; fuer groessere alpha zieht der Fixpunkt nicht an. Alle Fixpunkte unten haben alpha = a0 + s phi* = pi/6 (anziehend) oder liegen am Rand alpha = 0
+  R1 a0=0      s=+1: 0.5235987756 (0.166667 pi, F'=+0.250)
+  R1 a0=0      s=-1: keiner in (0, pi/4)
+  R1 a0=pi/24  s=+1: 0.3926990817 (0.125000 pi, F'=+0.250)
+  R1 a0=pi/24  s=-1: keiner in (0, pi/4)
+  R1 a0=pi/12  s=+1: 0.2617993878 (0.083333 pi, F'=+0.250)
+  R1 a0=pi/12  s=-1: keiner in (0, pi/4)
+  R1 a0=pi/8   s=+1: 0.1308996939 (0.041667 pi, F'=+0.250)
+  R1 a0=pi/8   s=-1: 0.3926990817 (0.125000 pi, F'=+nan)
+  R1 a0=pi/6   s=+1: keiner in (0, pi/4)
+  R1 a0=pi/6   s=-1: keiner in (0, pi/4)
+  R1 a0=pi/4   s=+1: keiner in (0, pi/4)
+  R1 a0=pi/4   s=-1: 0.2617993878 (0.083333 pi, F'=+0.250)
+  R2 a0=0      s=+1: 0.5235987756 (0.166667 pi, F'=+0.250)
+  R2 a0=0      s=-1: keiner in (0, pi/4)
+  R2 a0=pi/24  s=+1: 0.3926990817 (0.125000 pi, F'=+0.250)
+  R2 a0=pi/24  s=-1: keiner in (0, pi/4)
+  R2 a0=pi/12  s=+1: 0.2617993878 (0.083333 pi, F'=+0.250)
+  R2 a0=pi/12  s=-1: keiner in (0, pi/4)
+  R2 a0=pi/8   s=+1: 0.1308996939 (0.041667 pi, F'=+0.250)
+  R2 a0=pi/8   s=-1: 0.3926990817 (0.125000 pi, F'=+nan)
+  R2 a0=pi/6   s=+1: keiner in (0, pi/4)
+  R2 a0=pi/6   s=-1: keiner in (0, pi/4)
+  R2 a0=pi/4   s=+1: keiner in (0, pi/4)
+  R2 a0=pi/4   s=-1: 0.2617993878 (0.083333 pi, F'=+0.250)
+  Treffer in W2: 0; naechster Fixpunkt 0.1308996939 (R1 a0=pi/8 s=+1), Abstand 117080 sigma
+  Bahn von phi0 = x (R1, a0 = pi/6, s = +1): 9.408e-03 2.324e-03 5.791e-04 1.447e-04 3.616e-05 9.040e-06  -> 0 (Hopf-Punkt alpha = pi/6, Startwert vergessen)
+
+Teil A3 (blind): phi als Stoerung der Schleife L3, stabiler Fixpunkt b*, beta(b*) = sqrt((1-b*)/(1+b*))
+  V1  : b*(phi=0) = 0.5000000000; b*(phi=x) = 0.4989555740, beta = 0.5781543, beta/beta_sym - 1 = +5.2327%  [-]
+  V2+ : b*(phi=0) = 0.5000000000; b*(phi=x) = 0.4788963906, beta = 0.5935990, beta/beta_sym - 1 = +8.0439%  [-]
+  V2- : b*(phi=0) = 0.5000000000; b*(phi=x) = 0.5249792804, beta = 0.5581158, beta/beta_sym - 1 = +1.5854%  [-]
+  V3  : b*(phi=0) = 0.5000000000; b*(phi=x) = 0.4841750315, beta = 0.5895337, beta/beta_sym - 1 = +7.3039%  [-]
+  V4+ : b*(phi=0) = 0.5000000000; b*(phi=x) = 0.5283691635, beta = 0.5555037, beta/beta_sym - 1 = +1.1099%  [-]
+  V4- : b*(phi=0) = 0.5000000000; b*(phi=x) = 0.4724129965, beta = 0.5985938, beta/beta_sym - 1 = +8.9530%  [-]
+  Treffer: Korridor 0, weit 0
+  Kontrolle (2000 phi in [0,02; 0,06]): Anteil mit >= 0 Korridor-Treffern 0.0615 (fuer >=1), mit >= 1 weiten Treffern 0.4815
+  Bericht (angepasst, kein Test): phi, bei dem die Variante beta_sym traefe:
+    V1  : keins in [0; 0,6]
+    V2+ : keins in [0; 0,6]
+    V2- : 0.055290 (1.397 x)
+    V3  : keins in [0; 0,6]
+    V4+ : 0.050431 (1.274 x)
+    V4- : keins in [0; 0,6]
+
+  Qiskit-Kontrolle: Runde als Schaltung/Kanal (Dichtematrix) gegen Bloch-Abbildung
+  max |b_x(Qiskit) - b_x(Formel)| = 1.1e-16 (V2+ auf der HC-Achse v_z = 0, V3 mit v_z != 0)
+
+Teil B: Bricht der HC den Sektortausch?
+  B0 Achse x           : |S P+ S - P+| = 0.000  ->  Tausch erhalten (auch selektiv)
+  B0 Achse z           : |S P+ S - P+| = 1.414  ->  selektiver Kollaps bricht den Tausch
+  B0 Achse (x+z)/sqrt2 : |S P+ S - P+| = 1.000  ->  selektiver Kollaps bricht den Tausch
+  B1 fuehrende Ordnung: tan 3phi* = 1 + sqrt2/w; phi* = x verlangt w = -1.605771 (negativ: keine Wahrscheinlichkeit)
+     w =     1e-06: phi* = 0.523599  (pi/12 = 0.261799, pi/6 = 0.523599)
+     w =     0.333: phi* = 0.460772  (pi/12 = 0.261799, pi/6 = 0.523599)
+     w =         1: phi* = 0.392699  (pi/12 = 0.261799, pi/6 = 0.523599)
+     w =         3: phi* = 0.324626  (pi/12 = 0.261799, pi/6 = 0.523599)
+     w =     1e+06: phi* = 0.261800  (pi/12 = 0.261799, pi/6 = 0.523599)
+  B2 q=-0.0100 w=1 (nicht selektiv)  : globales phi* = 0.392699 (0.12500 pi), Abstand zu x +892%
+  B2 q=-0.0100 w=(gL+1)/(gL-1)       : globales phi* = 0.320005 (0.10186 pi), Abstand zu x +709%
+  B2 q=-0.0100 w=(gL-1)/(gL+1)       : globales phi* = 0.465393 (0.14814 pi), Abstand zu x +1076%
+  B2 q=-0.0100 w=3                   : globales phi* = 0.324792 (0.10338 pi), Abstand zu x +721%
+  B2 q=-0.0100 w=1/3                 : globales phi* = 0.460606 (0.14662 pi), Abstand zu x +1064%
+  B2 q=-0.0100 w=1e-6                : globales phi* = 0.523598 (0.16667 pi), Abstand zu x +1223%
+  B2 q=-0.0100 w=1e6                 : globales phi* = 0.261800 (0.08333 pi), Abstand zu x +561%
+  B2 q=-0.0852 w=1 (nicht selektiv)  : globales phi* = 0.392699 (0.12500 pi), Abstand zu x +892%
+  B2 q=-0.0852 w=(gL+1)/(gL-1)       : globales phi* = 0.320913 (0.10215 pi), Abstand zu x +711%
+  B2 q=-0.0852 w=(gL-1)/(gL+1)       : globales phi* = 0.464486 (0.14785 pi), Abstand zu x +1074%
+  B2 q=-0.0852 w=3                   : globales phi* = 0.325688 (0.10367 pi), Abstand zu x +723%
+  B2 q=-0.0852 w=1/3                 : globales phi* = 0.459710 (0.14633 pi), Abstand zu x +1062%
+  B2 q=-0.0852 w=1e-6                : globales phi* = 0.523599 (0.16667 pi), Abstand zu x +1223%
+  B2 q=-0.0852 w=1e6                 : globales phi* = 0.261800 (0.08333 pi), Abstand zu x +561%
+  B2 Treffer innerhalb 1 %: False
+
+Teil C: Bindet der HC die Sektoren? (fuehrende Ordnung, Einheit |q|)
+  C1 Kontrolle O = cos^2((d1-d2)/2) (50 Zufallspaare): max Abweichung 4.4e-16
+  Datenpunkt: delta_Im = 0.2222, delta_Re = 0.4802, O1 = 0.98345; O1 maximal bei phi_Re - phi_Im = pi/12 = 0.2618
+  dO1/dphi_Re am Datenpunkt = +0.1276 (> 0: Term -lambda O1 zieht phi_Re weiter weg, also Drift verstaerkt)
+  C1 lambda=  0.010: globales Minimum phi_Im=0.2618, phi_Re=0.5236, Delta=+0.2618; gebundene lokale Minima (|Delta|<0,01): 0
+  C1 lambda=  1.000: globales Minimum phi_Im=0.2618, phi_Re=0.5236, Delta=+0.2618; gebundene lokale Minima (|Delta|<0,01): 0
+  C1 lambda= 10.000: globales Minimum phi_Im=0.2618, phi_Re=0.5236, Delta=+0.2618; gebundene lokale Minima (|Delta|<0,01): 0
+  C1: kein stabiles Gleichgewicht mit |Delta| < 0,01 fuer lambda in (0; 10] -> bindet nicht
+  C2 lambda=  0.010: globales Minimum phi_Im=0.2636, phi_Re=0.5218, Delta=+0.2582; gebundene lokale Minima (|Delta|<0,01): 0
+  C2 lambda=  1.000: globales Minimum phi_Im=0.3236, phi_Re=0.4618, Delta=+0.1382; gebundene lokale Minima (|Delta|<0,01): 0
+  C2 lambda= 10.000: globales Minimum phi_Im=0.3800, phi_Re=0.4054, Delta=+0.0255; gebundene lokale Minima (|Delta|<0,01): 0
+  C2 Bericht ausserhalb des Kriteriums: gebunden (|Delta|<0,01) erst ab lambda ~ 35.5 |q|; phi_Im = 0.3891, phi_Re = 0.3963, Mittel 0.3927 (pi/8 = 0.3927)
+  C2: kein stabiles Gleichgewicht mit |Delta| < 0,01 fuer lambda in (0; 10] -> bindet nicht

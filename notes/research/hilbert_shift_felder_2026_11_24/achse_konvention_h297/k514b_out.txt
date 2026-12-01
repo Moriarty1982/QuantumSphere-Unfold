@@ -1,0 +1,60 @@
+k514b / H297: Ausgabe der Gegenprobe (Wolfram Language, exakt), Lauf vom 29.11.2026.
+Ausgeführt wurde der ganze Inhalt von k514b_gegenprobe.wl in einem Aufruf (zustandsloser Kernel).
+
+Warnungen des Kernels (keine Fehler der Rechnung):
+- Symbol::undefined2 für JB, TT, DD: Hinweis des Werkzeugs auf eigene Funktionsnamen; die Definitionen stehen im Skript und greifen (W1 bis W3 ok).
+- N::meprec (Präzisionsgrenze) bei einem Ausdruck, der exakt 0 ist (Kohärenz in W6, Ergebnis D = 0 nach Simplify).
+Rückgabewert (Zeilen der Ausgabe):
+
+W1 Wirkung der Abbildungen auf (b_S, b_C), allgemeines Feld
+[ok] J_B: (b_S, b_C) -> (-b_S, b_C)
+[ok] T:   (b_S, b_C) -> (b_S, -b_C)
+[ok] D:   (b_S, b_C) -> (-b_S, -b_C)
+[ok] Parität: (b_S, b_C) -> (b_S, -b_C)
+[ok] E x B: J_B kehrt um, T kehrt um, D erhält
+W2 Frames auf b_S: R {1,0,0}, M E + i beta e_y, P, T; Gewichte
+  p_+(C_T):  R 1, M (1 + bt^2)^(-1), P 1/2, T bt^2/(1 + bt^2)
+  p_+(C_HC): R 1/2, M 1/2, P 1/2, T 1/2
+[ok] Gewichte 1 : x auf C_T (1, 1/(1+x), 1/2, x/(1+x))
+[ok] C_HC zeigt 1/2 für alle vier
+[ok] p_+ als Energieanteil: E^2/(2u) allgemein
+[ok] C_HC-Port allgemein: |E+B|^2/(4u)
+[ok] J_B: M <-> T, P fest, R -> Gegenpol
+[ok] D: M <-> T, P fest
+[ok] T und Parität lassen R, M, P, T fest
+W3 Frames auf b_C (r70): |E| = |B|, Winkel th; Parität und T tauschen M und T, J_B lässt fest
+[ok] b_S = 0, b_C = cos th
+[ok] J_B fest; T, D, Parität: b_C -> -b_C
+W4 Dublett: C_T = Bild von C_HC unter der Dualitätsdrehung um 45 Grad
+  Winkel mit R^T C_HC R = C_T: {-1/4*Pi}
+[ok] J_B -> T, T -> -J_B, sigma_y fest
+[ok] C R_a C = cos a C für C_T und C_HC
+  kleinstes n mit (3/4)^n < 1/256: 20
+W5 r27.1(b),(c) mit C_T
+  von R, alpha = Pi/6: b = {1/2, 0}, Eigenwerte {3/4, 1/4}, Entropie 0.8112781245 bit
+[ok] Hopf-Zustand
+[ok] Kickwinkel arctan beta: b_S = (1-x)/(1+x), Überleben 1/(1+x)
+[ok] allgemein: ein Schritt gibt (b_S cos 2a - b_C sin 2a, 0) oder mit anderem Drehsinn; zweiter Schritt Faktor cos 2a
+[ok] r70.2(c): nicht selektiv = (b_S, b_C) -> (b_S, 0)
+W6 r28.1 mit gesteuertem W (Kronecker-Produkt, Teilspur), V1 und Bestand
+  Bestand (C_HC, Tachyon b_C = -1): Bezugszustand D = {"J_B" -> 1, "T" -> 0, "C=-1" -> 1}; Tachyon als Bild: {"J_B" -> 1/2, "T" -> Sqrt[3]/2}; Portgewichte {3/4, 1/4}
+  V1 (C_T, Tachyon b_S = -1): Bezugszustand D = {"J_B" -> 0, "T" -> 1, "C=-1" -> 1}; Tachyon als Bild: {"J_B" -> Sqrt[3]/2, "T" -> 1/2}; Portgewichte {3/4, 1/4}
+[ok] Bestand: ideal über T; Bild des Systems 1/2 über J_B, Sqrt[3]/2 über T
+[ok] V1: ideal über J_B; Bild des Systems Sqrt[3]/2 über J_B, 1/2 über T
+[ok] r28.1(c): Teiltausch gibt b -> cos(2 th) b
+W7 Schub quer zum reinen E-Feld (r70.1(b) auf b_S)
+[ok] b_S = sech 2eta, b_C = 0
+[ok] b_3 = |E x B|/u = tanh 2eta
+[ok] |B|/|E| = tanh eta
+[ok] sech(2 artanh beta) = (1-x)/(1+x)
+[ok] cos(2 arctan beta) = (1-x)/(1+x)
+W8 V2: C_HC bleibt Port, Frames auf b_S
+  ein Schritt bei Pi/6 von R: b = {0, Sqrt[3]/2}; bei arctan beta: b = {0, (2*bt)/(1 + bt^2)}
+[ok] nicht Hopf: |b| = Sqrt[3]/2 auf der Achse b_C
+[ok] Weg 2 endet bei |b_C| = 2 beta/(1+x) = b_3(M)
+[ok] nicht selektiver Schritt ohne Drehung: R -> b = 0
+W9 Zahlen bei beta_sym = 0.5494056
+  1/(1+x) = 0.7681397075, 1/gamma_L = 0.5362794151, b_3(M) = 0.8440405138, Kickwinkel = 28.78464007 Grad, Winkel vom Pol = 57.56928014 Grad
+Fehlerzeilen: 0, ok-Zeilen: 31
+
+(Zahlen in W5 und W9 hier auf 10 Stellen gekürzt; der Kernel gab sie mit Präzisionsmarke `10. aus.)

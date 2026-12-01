@@ -1,0 +1,21 @@
+k499b: Gegenprobe zu H282, Wolfram Language (Wolfram-Kernel ueber den Wolfram-Dienst, 29.11.2026), exakt, eigene Darstellung (j = sigma_x).
+Keine Warnungen. Das abgelegte Skript ist die gelaufene Fassung (eine erste Fassung mit einer symbolischen Zeile fuer die Seiten der
+Einheit k wurde vor dem Lauf durch die Schleife ueber die vier Seiten ersetzt; sie ist nie gelaufen).
+Zahlen sind auf die im Skript verlangte Stellenzahl gekuerzt wiedergegeben.
+
+A u.u = {{m^2 - t^2, 0}, {0, m^2 - t^2}};  von P k/1 - m T = 0
+A von e+ : Lesart/T = -m + t;  von e- : Lesart/T = m + t;  Summe der Seitenlesarten/(2 T) = t (Vorzeichen nach der Darstellung; Betrag m)
+B psi(0).psi(0) = {{0, 0}, {0, 0}};  Koeffizienten psi(p) = {-Sin[2*p], -Cos[2*p], -Cos[2*p], -Sin[2*p]}
+B von P i/1 - Tanh[d Tan[2p]]/Tan[2p] = 0;  j/1: 0
+B von P bei phi = 0: i/1 = d, j/1 = d;  k-Anteil von psi(0): 0
+B Seite e+ (j): Steigung bei 0 = -1, Lesart bei phi = 0: d/(1 + d);  Steigung bei x = -0.917796852982, Lesart bei x = 0.3438799562
+B Seite e- (j): Steigung bei 0 = -1, Lesart bei phi = 0: d/(1 - d);  Steigung bei x = -1.07594095408, Lesart bei x = 1.117370450
+B Seite f+ (k): Steigung bei 0 = -2, Lesart bei phi = 0: d;  Steigung bei x = -1.99373780706, Lesart bei x = 0.5375111115
+B Seite f- (k): Steigung bei 0 = 0, Lesart bei phi = 0: nicht definiert;  Steigung bei x = 0
+B Zahlen: von P beta = 0.5489587983, m_W = 80.34209, z = -2.584, im Korridor: False;  p(1-E^-y)/y = 0.5375111115 z = -65.74, p(E^y-1)/y = 0.5614488199
+C N1: 0.5489609684, N2: 0.5492195306, N3: 0.5491329500
+D Fenster von P: |phi| <= 0.032373575;  Seite, erste Ordnung: phi aus p(1-E^-y)/y = lo: 0.00076957547, = hi: -0.0015827584
+
+Hinweis zu Zeile A: Mit den hier gewaehlten Vorzeichen der Seitenlesarten ist deren halbe Summe t und deren halbe Differenz m. Die Lesart
+von P aus (k-Anteil) ist m T, also die halbe Differenz von Rueckweg- und Hinweg-Lesart; beim reinen Spiegel (t = 0) ist das das Mittel der
+Betraege. Das Python-Skript verwendet dieselbe Aussage (von P = (B T - A T)/2).

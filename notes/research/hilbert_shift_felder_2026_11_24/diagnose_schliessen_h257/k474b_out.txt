@@ -1,0 +1,14 @@
+(Lauf über den Wolfram-Kernel des Wolfram-MCP-Evaluators, 2026-11-29; wolframscript ist im Container nicht installiert. Print-Ausgaben per Sow/Reap
+ gesammelt, Inhalt des Skripts unverändert. Warnungen: "Global symbols ... undefined" (Hinweis des Evaluators auf die im Block definierten Symbole,
+ kein Rechenfehler) und MinValue/MaxValue::lpsub aus Simplify mit Annahmen (ohne Einfluss auf die Ergebnisse, Rückgabe {0}).)
+Kontrolle N^ = k370-Form: Eigenwerte bei x = 1/100 {-0.217612684697003600, 0.985858100077350937, 2.23175458461965266} vs 1 + Sqrt2 o_k: {-0.217612684697003600, 0.985858100077350937, 2.23175458461965266}
+b^2(x) = Cos[(Pi - 6*x)/6]*Sin[x];  bei x = 0: 0;  Reihe: (Sqrt[3]*x)/2 + x^2/2
+sigma C(r, d) - C(r, d) (r, d reell): {0}
+sigma N^(d, sb) - N^(d, -sb) (Wurzel reell, x klein): {0}
+sigma auf G_anti: sigma e1 + e1 = 0, sigma e2 - e2 = 0, sigma U - U = 0
+F3-Lage -30 Grad unter sigma: (-5*Pi)/(6*Degree) Grad
+i[A,B] minus Baum, Reihe in t = sqrt(x): e1 = 1.93184527746768307*t^2;  e2 = 1.61184957861415040*sb*(t^4)^(1/4)*Cos[0.5*Arg[Cos[0.5235987755982988731 - 1.*t^2]*Sin[t^2]]]
+   (für 0 < x klein ist das Argument positiv, Arg = 0: e2 = 1.6118*sb*sqrt(x))
+i[A,B] bei x = 0 (e1, e2): {-1.2247408297335134568, 0}
+Rang Tangentialraum der Bahn von C: 6; Rang mit e1, e2 dazu: 6 (gleich => G_anti in der Bahn, Massen fest)
+Ende k474b.

@@ -1,0 +1,89 @@
+\section{Changes by version}\label{app:changes}
+
+The main text always shows the current state. Statements that were changed or withdrawn are not kept in the main text; they are listed
+here with the reason, and an earlier published version remains available under its own DOI.
+
+\subsection*{Version 1.1.0 (30 November 2026; Version DOI \url{https://doi.org/10.5281/zenodo.24685175})}
+
+Changes relative to version 1.0.0 (29 November 2026, doi:10.5281/zenodo.24655030), which stays available unchanged under its DOI. This
+version is published together with the Companion v5.8.0, the German preprint 0.7.0 and \emph{One Object, Three Frames} 1.4.0.
+
+\paragraph{New.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:llm}: a fourth MCP server, the research server, and eleven tools on it and on the full server for the
+prediction registers, the secure boot and the typed frame maps (paragraph \emph{Registers, boot and frame maps}), with a check in
+continuous integration through the protocol itself (\texttt{mcp/check\_research\_stdio.py}); the same functions as a command line
+(\texttt{python -m qam.tools.research\_mcp}).
+\item Section~\ref{sec:f1-register}: the third register version, 5.8.0 (30 November 2026), which carries all entries of 5.7.0 over
+without changing a value, restates inputs with reasons and lists read-outs that are recorded but not registered; why a version that
+changes no value is still a version of its own. Sections~\ref{sec:f1-register} and~\ref{sec:f1-boot} point to the read-only tools of
+Section~\ref{sec:llm}.
+\item Exercises with checks: in Fascicle~1, booting the sealed kernel~v4 and the test version of an unchanged register; in Fascicle~3,
+comparing two registers and applying a typed map outside its domain. Appendix~\ref{app:repro} has a paragraph for Fascicle~3 with the
+corresponding commands.
+\item Section~\ref{sec:f1-register}: a paragraph on a dependency map of register~5.7.0 (research note k525), which recomputes its
+numbers from their inputs and shows that the set inputs, not the measured ones, move the predictions most; recorded as an entry without
+receipt.
+\item Section~\ref{sec:f2-codes}: a check qubit that compares a hypothesis with a measurement by the swap test and, with the
+quantities encoded in units of their errors, reads out $\chi^2=-4\ln F$ (research notes H306--H308, Qiskit with a Wolfram Language
+cross-check); stated with its limits (no computational advantage, a summary and not a test, not part of QAM). One exercise with a check
+(Exercise~\ref{ex:f2-chi2}), inserted before the last exercise of Fascicle~2, which therefore moves by one; the command is in
+Appendix~\ref{app:repro}.
+\end{itemize}
+
+\paragraph{Changed, with reason.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:llm}: version 1.0.0 recorded the gap that no server exposed the prediction register, the secure boot or the
+figure check. The first two are now exposed, together with the frame maps; the figure check remains a recorded gap. Reason: the gap
+was closed in the code at the author's request (29 November 2026).
+\item Section~\ref{sec:llm} and Table~\ref{tab:bindings}: the server list names four servers instead of three, and the MCP row names the
+read-only research tools. Reason: the research server was added.
+\item Exercises of Fascicle~3: the exercise on a read-only boot tool now refers to the existing tool \texttt{run\_secure\_boot}, and its
+answer describes what that tool returns. Reason: the tool exists.
+\item Section~\ref{sec:f1-register}: ``two versions exist'' became ``three versions exist''. Reason: register version 5.8.0 was added
+(Companion round v4.10.0-r85).
+\item Section~\ref{sec:graph}: the number of hash-verified entries reported by indexing is now 238 instead of 184. Reason: the QAM record of
+register version 5.8.0 (54 entries) was added to the record directories; the method is unchanged.
+\item Bibliography: the references to the Companion v5.8.0, the German preprint 0.7.0 and
+\emph{One Object, Three Frames} 1.4.0, with their new Version DOIs and the DOIs of their previous versions and of all
+versions. Reason: the article is published together with them.
+\end{itemize}
+
+\paragraph{Withdrawn.} Nothing.
+
+\subsection*{Version 1.0.0 (29 November 2026)}
+
+First public version. There is no earlier DOI. The changes below are relative to the unpublished draft of 26 November 2026 (28 pages),
+which was circulated within the project only.
+
+\paragraph{New.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Structure in two parts after Knuth: Part~I, the core, and Part~II, four fascicles that can be read on their own; graded exercises
+at the end of every section and answers that name their checks (Appendix~\ref{app:answers}); this appendix.
+\item Fascicle~1: research recipes and their contract, the frozen prediction registers v5.6.0 and v5.7.0 with append-only corrections,
+the secure boot with kernels v1--v5, and frames and postulates as stored objects.
+\item Fascicle~2: the guard stream and context filter in hardware, the exact two-qubit coprocessor with its checks, and algebraic
+structure as a code.
+\item Fascicle~3: the bindings to \LaTeX{} (including documents built from the document store), Python, Lean, Qiskit, Wolfram Language and
+MCP, with an overview table.
+\item Fascicle~4: figures as stored and checked objects.
+\item Section~\ref{sec:requests}: the instruction set of the running executor and the recipe contract.
+\end{itemize}
+
+\paragraph{Changed, with reason.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:graph}: the number of hash-verified entries reported by indexing is now 184 instead of 81. Reason: the record
+directories of the project have grown; the method is unchanged.
+\item The section on language models and MCP moved into Fascicle~3 (Section~\ref{sec:llm}) and now describes three servers and one remaining
+recorded gap. Reason: the servers have grown, and the topic belongs with the other bindings.
+\item The outlook on a quantum computer in the carrier moved from the closing section of the core into Fascicle~2
+(Section~\ref{sec:f2-outlook}). Reason: it concerns circuits; its content is unchanged.
+\item The conclusion became a section of its own after the fascicles. Reason: it summarises both parts.
+\item Section~\ref{sec:llm}: the full MCP server now accepts the example requests of the research recipes. Reason: the gap was
+found while this version was written and fixed in the code at the author's request (check \texttt{mcp/check\_recipe\_requests.py});
+the section says so.
+\item Section~\ref{sec:intro} and the bibliography: references to the Companion v5.7.0, the German preprint 0.6.0 and
+\emph{One Object, Three Frames} 1.3.0 with their DOIs. Reason: the article is published together with them.
+\end{itemize}
+
+\paragraph{Withdrawn.} Nothing.

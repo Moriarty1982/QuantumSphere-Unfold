@@ -1,0 +1,96 @@
+Konstanten: gamma_L = 1.86469976461, beta_sym = 0.549405640975, x = 0.3018465583, p0 = 0.5493061443
+
+=== A1 Feldtensor als Erzeuger ===
+Wandalgebra: i^2, j^2, k^2 = -1.0 1.0 1.0
+Isomorphie so(2,1) -> Wandalgebra: Kx -> +1 k/2, Ky -> j/2, Jz -> -1 i/2; Rest der Kommutatoren 1.1e-16
+u^2 - (E^2 - B^2)/4 * 1 = [[0, 0], [0, 0]] (symbolisch)
+f^2 - s/4 * 1 = [[0, 0], [0, 0]] mit s = E^2 - B^2 + 2i E.B
+Typen: E^2 > B^2 hyperbolisch (Spiegel), E^2 = B^2 parabolisch (Null-Einheit), E^2 < B^2 elliptisch (Verdrehung); Q = -u^2 = (B^2 - E^2)/4
+
+=== A2 Feldregel = Lorentz-Kraft ===
+  elektrisch : max |U(4x4) - U(Spinor)| = 9.7e-14
+  magnetisch : max |U(4x4) - U(Spinor)| = 7.8e-16
+  Nullfeld   : max |U(4x4) - U(Spinor)| = 8.9e-16
+  allgemein  : max |U(4x4) - U(Spinor)| = 6.2e-15
+  Nullfeld: |f^2| = 0.0 ; exp(f tau) = 1 + f tau exakt
+  Nullfeld: F^3 = True ; U(tau) = [tau**2/2 + 1, tau**2/2, tau, 0]  (gamma = 1 + tau^2/2, gamma v_quer = tau)
+
+=== A3 Frames auf der Achse b_S ===
+  Frame | r70: (b_S, b_C, b_3) | nach Dualitaetsdrehung 45 Grad: (b_S, b_C, b_3) | |B|/|E| | E^2-Anteil
+  R     | (+0.000000, +1.000000, 0.000000) | (+1.000000, +0.000000, 0.000000) | 0.0000000 | 1.000000
+  M     | (+0.000000, +0.536279, 0.844041) | (+0.536279, +0.000000, 0.844041) | 0.5494056 | 0.768140
+  P     | (+0.000000, +0.000000, 1.000000) | (+0.000000, +0.000000, 1.000000) | 1.0000000 | 0.500000
+  T     | (+0.000000, -0.536279, 0.844041) | (-0.536279, -0.000000, 0.844041) | 1.8201488 | 0.231860
+  Soll: |B|/|E| = 0, beta_sym, 1, 1/beta_sym; E^2-Anteil von M = 1/(1+x) = 0.768140; groesster Rest 1.1e-16
+  symbolisch: b_S(M) - 1/gamma_L = 0 ; u_M/u_R - gamma_L = 0 ; b_3 - 2 beta/(1+beta^2) = 0
+  Zahlen fuer M: b_S = 1/gamma_L = 0.536279, u/|L| = gamma_L = 1.864700, b_3 = 0.844041, magnetischer Energieanteil = 0.231860
+
+=== A4 Invarianten ===
+  Schub v = 0.200000: E^2 - B^2 = 1.000000000, E.B = +0.0e+00, |B|/|E| = 0.200000000, u/u_R = 1.083333
+  Schub v = 0.549406: E^2 - B^2 = 1.000000000, E.B = +0.0e+00, |B|/|E| = 0.549405641, u/u_R = 1.864700
+  Schub v = 0.900000: E^2 - B^2 = 1.000000000, E.B = +0.0e+00, |B|/|E| = 0.900000000, u/u_R = 9.526316
+  Schub v = 0.999999: E^2 - B^2 = 1.000000000, E.B = +0.0e+00, |B|/|E| = 0.999999000, u/u_R = 999999.499960
+  |B|/|E| = v exakt (Rest 1.7e-16); s bleibt 1; P (|B|/|E| = 1) nur fuer v -> 1; T hat s < 0: von R aus mit keinem Schub erreichbar
+  Dualitaetsdrehung z -> exp(-i alpha) z: s -> exp(-2i alpha) s (symbolisch): 0
+
+=== A5 Erzeuger als Frame-Zustand ===
+  Schub (E senkrecht B): t -> (t + tanh)/(1 + t tanh); Dualitaetsdrehung (E parallel B): t -> (t + tan)/(1 - t tan); Rest 2.2e-16
+  w' = (a i + b K) w, w = (E, B): t' = a*t**2 + a - b*t**2 + b ; Soll (a + b) + (a - b) t^2: Rest 0
+  (a i + b K)^2 = [[-a**2 + b**2, 0], [0, -a**2 + b**2]] = (b^2 - a^2) 1; als Feld gelesen (A1): B = a, E = b, eigene Hoehe tau = a/b
+  Schub: tau = 0 (Zustand von R); Dualitaetsdrehung: tau = unendlich (Gegenpol); Null-Fluss a = b: tau = 1 (Zustand von P)
+
+K1 (Woerterbuch exakt): A1 True, A2 True, A3 True, A4 True, A5 True -> erfuellt
+
+=== B Kandidaten: Erzeuger = Feldzustand eines Frames ===
+  Frame g | Norm | Tiefe | beta | z (m_W) | im 2-sigma-Fenster | blind
+  R        | NA | p0 | 0.5 | -281.7 | nein | nicht blind
+  R        | NA | 1  | 0.761594156 | 1009.0 | nein | nicht blind
+  R        | NE | p0 | 0.5 | -281.7 | nein | nicht blind
+  R        | NE | 1  | 0.761594156 | 1009.0 | nein | nicht blind
+  R        | NI | p0 | 0.5 | -281.7 | nein | nicht blind
+  R        | NI | 1  | 0.761594156 | 1009.0 | nein | nicht blind
+  M        | NA | p0 | 0.533075575 | -92.62 | nein | nicht blind
+  M        | NA | 1  | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  M        | NE | p0 | 0.747718933 | 959.0 | nein | blind
+  M        | NE | 1  | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  M        | NI | p0 | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  M        | NI | 1  | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  P        | NA | p0 | 0.549306144 | -0.6926 | JA | nicht blind
+  P        | NA | 1  | 1.0 | - | nein | nicht blind
+  P        | NE | p0 | 0.776836199 | 1060.0 | nein | nicht blind
+  P        | NE | 1  | 1.41421356 | - | nein | nicht blind
+  P        | NI | p0 | 1.09861229 | - | nein | nicht blind
+  P        | NI | 1  | 2.0 | - | nein | nicht blind
+  T        | NA | p0 | 0.565187065 | 88.31 | nein | nicht blind
+  T        | NA | 1  | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  T        | NE | p0 | 0.790021094 | 1101.0 | nein | blind
+  T        | NE | 1  | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  T        | NI | p0 | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  T        | NI | 1  | keine Loesung in (0, 1) bzw. Pol vor der Tiefe | - | - | blind
+  Gegenpol | NA | p0 | 0.612150944 | 343.2 | nein | nicht blind
+  Gegenpol | NA | 1  | 1.55740772 | - | nein | nicht blind
+  Gegenpol | NE | p0 | 0.612150944 | 343.2 | nein | nicht blind
+  Gegenpol | NE | 1  | 1.55740772 | - | nein | nicht blind
+  Gegenpol | NI | p0 | 0.612150944 | 343.2 | nein | nicht blind
+  Gegenpol | NI | 1  | 1.55740772 | - | nein | nicht blind
+  Treffer im Fenster: [('P', 'NA', 'p0', '0.549306144')]
+  Treffer mit g != P: 0; Kandidaten mit g in (M, T) in [0,5; 0,6]: 2; lambda = 0.0142, p = 0.0141
+K2 (Kandidat mit g != P im Fenster, p < 0,05): NICHT erfuellt
+
+=== C1 Ladung im Nullfeld: Lesarten der Tiefe p0 ===
+  Vektorparameter tau = p0: gamma = 1.1508686; |v| = 0.49497202 (nein); v_quer = 0.477297 (nein); v_laengs = 0.13109109; gamma v_quer = 0.54930614; tanh(zeta/2) = 0.26484545 (nein); Spinorverhaeltnis tau/2 = 0.27465307 (nein)
+  Spinorparameter p0 (tau = 2 p0): gamma = 1.6034745; |v| = 0.78170711 (nein); v_quer = 0.68514485 (nein); v_laengs = 0.37635428; gamma v_quer = 1.0986123; tanh(zeta/2) = 0.48145178 (nein); Spinorverhaeltnis tau/2 = 0.54930614 (JA)
+  Nur das Spinorverhaeltnis (gleich sinh(zeta/2)) ist gleich der Tiefe; keine Geschwindigkeit der Ladung liegt im Fenster.
+
+=== C2 Gleiche Tiefenschritte R, M, P, T ===
+  t(s) = beta, t(2s) = 1, t(3s) = 1/beta mit t' = 1 + B t^2  =>   (beta - 1)*(beta**2 + 2*beta - 1) = 0, B = (1 - beta - beta^2)/beta
+    beta = 1 = 1.000000, B = -1; im Fenster: nein
+    beta = -1 + sqrt(2) = 0.414214, B = 1; im Fenster: nein
+    Kontrolle (reine Drehung, t = tan s): tan(pi/8), tan(pi/4), tan(3pi/8) = 0.41421356 1.0 2.4142136 ; 1/beta = 2.4142136
+
+=== C3 Zaehlpostulat in dieser Sprache ===
+  NA, Tiefe p0: t = beta_sym verlangt B/A = 0.001800495, also eigene Hoehe des Erzeugers tau = 1.00360749 (u^2 = -0.00180049; Fenster B/A in [-0.004204; 0.00864])
+  Lorentz-Lesart: tau = 1 exakt (Feld von P), beta = p0 = 0.549306144, z = -0.6926; Zaehlpostulat z = -0.1317
+
+=== Urteil nach Vorab-Notiz ===
+K1 erfuellt | K2 nicht erfuellt => traegt teilweise

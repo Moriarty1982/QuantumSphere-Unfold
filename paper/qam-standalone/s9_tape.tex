@@ -95,3 +95,12 @@ identified with the spinor carrier remains a premise that no run fulfils. If the
 programs would be undecidable. That step and cell limits are recorded as stop reasons of their own and never read as ``does not halt'' is
 therefore not a convenience. A single bounded request is a finite computation, but a run can be continued from its returned state
 again and again, and for such continued runs no executor could decide halting. This is the very boundary the hypothesis aims to reach.
+
+\exsection
+\begin{exercises}
+\item \rate{10} Distinguish the executor's outcome from the machine's stop reason for a run that exhausts its step budget.
+\item \rate{20} Why does the cyclic controller need 24 clock cycles for four machine steps in the example?
+\item \rate{25} The comparison suite was shown to detect a deliberately planted error. Why is this ``mutation'' test needed in addition
+to a green run?
+\item \rate{40} Discharge any one of the five obligations of the spinor tape hypothesis, or show that it cannot be discharged.
+\end{exercises}

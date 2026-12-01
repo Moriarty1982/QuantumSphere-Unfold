@@ -1,0 +1,115 @@
+== Eingaben und Kontrollen ==
+x = 0.0395773 +- 1.56e-06; sigma_K = 5.081e-06; enges K-Fenster +-1.02e-05
+T2-Kontrolle: max |a_k^2 - (1 + Re(c e^(i theta_k)))| = 5.8e-16
+T2: Massen haengen nur von c ab, max Abweichung ueber 1000 Zufallsverteilungen: 1.8e-15
+Auslese am Datenpunkt: phi, K = (np.float64(0.03957730000000392), np.float64(0.666666666666663)); c* = 1.8308631+0.0967112j
+T1: K - 2/3 = -(1 - B^2)/3 im Feldmittel, max Abweichung: 5.2e-16; Schranke s <= 0.00552 rad = 0.316 Grad
+
+== Teil A: normierte Ueberlagerung, erste Lage pi/12 ==
+Kandidaten: 1656; enges Fenster: 0; weites Fenster (1 %): 1; lambda_A = 0.020
+im 10-%-Fenster: 4, daraus erwartet im 1-%-Fenster: 0.4; Zufallserwartung weit aus der Flaeche: 0.21 bis 5.01
+Die zwoelf naechsten:
+  dphi/x=-0.0024  delta_b=1pi/24    p=1-beta^2    M1n   phi_eff=+0.0394804
+  dphi/x=-0.0261  delta_b=-1pi/24   p=9/10        M1n   phi_eff=+0.0385428
+  dphi/x=-0.0266  delta_b=-3pi/24   p=15/16       M1n   phi_eff=+0.0385263
+  dphi/x=-0.0936  delta_b=1pi/24    p=7/8         M2n+  phi_eff=+0.0358711
+  dphi/x=+0.1018  delta_b=1pi/24    p=2/3         M1n   phi_eff=+0.0436055
+  dphi/x=+0.1367  delta_b=-4pi/24   p=15/16       M1n   phi_eff=+0.0449879
+  dphi/x=+0.1437  delta_b=3pi/24    p=15/16       M2n-  phi_eff=+0.0452665
+  dphi/x=+0.1581  delta_b=1pi/24    p=(1+beta)/2  M2n+  phi_eff=+0.0458344
+  dphi/x=+0.1722  delta_b=1pi/24    p=p+          M2n+  phi_eff=+0.0463910
+  dphi/x=-0.1740  delta_b=1pi/24    p=9/10        M2n+  phi_eff=+0.0326898
+  dphi/x=-0.1740  delta_b=1pi/24    p=3/4         M1n   phi_eff=+0.0326898
+  dphi/x=-0.1793  delta_b=0pi/24    p=7/8         M1n   phi_eff=+0.0324793
+Teilfrage beta in A: Kandidaten 720; eng: 0; weit: 1; die sechs naechsten:
+  dphi/x=-0.0024  delta_b=1pi/24    p=1-beta^2    M1n   phi_eff=+0.0394804
+  dphi/x=+0.1581  delta_b=1pi/24    p=(1+beta)/2  M2n+  phi_eff=+0.0458344
+  dphi/x=-0.2557  delta_b=1pi/24    p=(1+beta)/2  M1n   phi_eff=+0.0294555
+  dphi/x=+0.3116  delta_b=1pi/24    p=1-beta^2    M2n+  phi_eff=+0.0519086
+  dphi/x=+0.4830  delta_b=0pi/24    p=(1+beta)/2  M1n   phi_eff=+0.0586948
+  dphi/x=+0.4901  delta_b=1pi/24    p=beta        M1n   phi_eff=+0.0589735
+Nicht blind (T3): Baeume pi/12 und pi/6, M2n-: noetiges q = 0.017458; b/a = 0.133296
+
+== Teil R zu A: noetiges p je zweiter Lage (phi_eff = x) ==
+  M2n+: -8pi/24: p=0.99829 [15/16 (+6.48 %)]; -7pi/24: p=0.99810 [15/16 (+6.46 %)]; -6pi/24: p=0.99782 [15/16 (+6.43 %)]; -5pi/24: p=0.99736 [15/16 (+6.38 %)]; -4pi/24: p=0.99661 [15/16 (+6.31 %)]; -3pi/24: p=0.99532 [15/16 (+6.17 %)]; -2pi/24: p=0.99282 [15/16 (+5.90 %)]; -1pi/24: p=0.98708 [15/16 (+5.29 %)]; 0pi/24: p=0.96878 [15/16 (+3.34 %)]; 1pi/24: p=0.84158 [7/8 (-3.82 %)]
+  M2n-: 3pi/24: p=0.94841 [15/16 (+1.16 %)]; 4pi/24: p=0.98254 [15/16 (+4.80 %)]; 5pi/24: p=0.99116 [15/16 (+5.72 %)]; 6pi/24: p=0.99454 [15/16 (+6.08 %)]; 7pi/24: p=0.99619 [15/16 (+6.26 %)]; 8pi/24: p=0.99711 [15/16 (+6.36 %)]; 9pi/24: p=0.99766 [15/16 (+6.42 %)]; 10pi/24: p=0.99801 [15/16 (+6.45 %)]; 11pi/24: p=0.99822 [15/16 (+6.48 %)]; 12pi/24: p=0.99836 [15/16 (+6.49 %)]; 13pi/24: p=0.99842 [15/16 (+6.50 %)]; 14pi/24: p=0.99843 [15/16 (+6.50 %)]; 15pi/24: p=0.99839 [15/16 (+6.50 %)]; 16pi/24: p=0.99829 [15/16 (+6.48 %)]
+  M1n: -8pi/24: p=0.96021 [15/16 (+2.42 %)]; -7pi/24: p=0.95824 [15/16 (+2.21 %)]; -6pi/24: p=0.95530 [15/16 (+1.90 %)]; -5pi/24: p=0.95104 [15/16 (+1.44 %)]; -4pi/24: p=0.94490 [15/16 (+0.79 %)]; -3pi/24: p=0.93582 [15/16 (-0.18 %)]; -2pi/24: p=0.92164 [15/16 (-1.69 %)]; -1pi/24: p=0.89733 [9/10 (-0.30 %)]; 0pi/24: p=0.84780 [7/8 (-3.11 %)]; 1pi/24: p=0.69741 [1-beta^2 (-0.11 %)]
+
+== Teil B1: Sehnentest (Gewicht frei), 300 Rasterpaare ==
+B1 Im: Kandidaten 300; beide enge Fenster: 0; beide weite Fenster: 0; phi weit allein: 0; K weit allein: 40; K eng allein: 40
+  |c-c*|=0.00261  1pi/24   2pi/24   p=0.35240 [1/3 (+5.72 %)] phi_eff=+0.0551857 K=0.6493665
+  |c-c*|=0.00828  1pi/24   3pi/24   p=0.74033 [3/4 (-1.29 %)] phi_eff=+0.0763876 K=0.6301660
+  |c-c*|=0.00865  1pi/24   14pi/24  p=0.97818 [15/16 (+4.34 %)] phi_eff=+0.0775594 K=0.6292445
+  |c-c*|=0.00881  1pi/24   13pi/24  p=0.97703 [15/16 (+4.22 %)] phi_eff=+0.0780622 K=0.6288534
+  |c-c*|=0.00886  1pi/24   15pi/24  p=0.97890 [15/16 (+4.42 %)] phi_eff=+0.0782231 K=0.6287288
+  |c-c*|=0.00898  0pi/24   2pi/24   p=0.22099 [(1-beta)/2 (-1.91 %)] phi_eff=+0.0759283 K=0.6281154
+  |c-c*|=0.00924  1pi/24   12pi/24  p=0.97535 [15/16 (+4.04 %)] phi_eff=+0.0794200 K=0.6278106
+  |c-c*|=0.00955  1pi/24   16pi/24  p=0.97928 [15/16 (+4.46 %)] phi_eff=+0.0803585 K=0.6271009
+B1 Re: Kandidaten 300; beide enge Fenster: 0; beide weite Fenster: 2; phi weit allein: 2; K weit allein: 96; K eng allein: 94
+  |c-c*|=0.00028  3pi/24   4pi/24   p=0.32559 [1/3 (-2.32 %)] phi_eff=+0.0392838 K=0.6674100
+  |c-c*|=0.00037  3pi/24   5pi/24   p=0.69405 [1-beta^2 (-0.59 %)] phi_eff=+0.0391964 K=0.6676323
+  |c-c*|=0.00049  3pi/24   6pi/24   p=0.81111 [(1+beta)/2 (+4.70 %)] phi_eff=+0.0400860 K=0.6653925
+  |c-c*|=0.00079  1pi/24   10pi/24  p=0.82058 [(1+beta)/2 (+5.92 %)] phi_eff=+0.0387480 K=0.6687018
+  |c-c*|=0.00084  2pi/24   7pi/24   p=0.75252 [3/4 (+0.34 %)] phi_eff=+0.0387114 K=0.6688463
+  |c-c*|=0.00143  2pi/24   4pi/24   p=0.18456 [(1-beta)/2 (-18.08 %)] phi_eff=+0.0381217 K=0.6703553
+  |c-c*|=0.00193  3pi/24   7pi/24   p=0.86641 [7/8 (-0.98 %)] phi_eff=+0.0416681 K=0.6615360
+  |c-c*|=0.00238  2pi/24   8pi/24   p=0.80420 [(1+beta)/2 (+3.81 %)] phi_eff=+0.0421951 K=0.6603225
+Zufall (10^5 Paare, Im): beide enge Fenster 0, beide weite 68; Zufallserwartung fuer 300 Paare: eng 0.0000 (Aufloesung 0.0030), weit 0.204
+
+== Teil B2: Gewicht und Lagen fest (erste Lage = Baum) ==
+B2 Im: Kandidaten 552; beide enge Fenster: 0; beide weite Fenster: 0; phi weit allein: 1; K weit allein: 0; K eng allein: 0
+  d=0.0258  delta_b=1pi/24    p=(1+beta)/2  phi_eff=+0.0394629 K=0.6495731
+  d=0.0316  delta_b=1pi/24    p=p+          phi_eff=+0.0403018 K=0.6495121
+  d=0.0807  delta_b=1pi/24    p=3/4         phi_eff=+0.0426012 K=0.6493766
+  d=0.1246  delta_b=0pi/24    p=9/10        phi_eff=+0.0441528 K=0.6357662
+  d=0.1796  delta_b=0pi/24    p=15/16       phi_eff=+0.0326411 K=0.6405764
+  d=0.2406  delta_b=1pi/24    p=1-beta^2    phi_eff=+0.0490440 K=0.6492271
+  d=0.2435  delta_b=-1pi/24   p=15/16       phi_eff=+0.0488965 K=0.6252265
+  d=0.2979  delta_b=0pi/24    p=7/8         phi_eff=+0.0512000 K=0.6334474
+  lambda_B2 = 1.19e-05
+  Teilfrage beta in B2: Kandidaten 240; die sechs naechsten:
+    d=0.0258  delta_b=1pi/24    p=(1+beta)/2  phi_eff=+0.0394629 K=0.6495731
+    d=0.2406  delta_b=1pi/24    p=1-beta^2    phi_eff=+0.0490440 K=0.6492271
+    d=0.6896  delta_b=1pi/24    p=beta        phi_eff=+0.0668528 K=0.6502817
+    d=0.6903  delta_b=1pi/24    p=p1          phi_eff=+0.0668816 K=0.6502849
+    d=0.7285  delta_b=1pi/24    p=1/gamma     phi_eff=+0.0683941 K=0.6504601
+    d=0.9424  delta_b=1pi/24    p=1-1/gamma   phi_eff=+0.0768637 K=0.6516575
+B2 Re: Kandidaten 552; beide enge Fenster: 0; beide weite Fenster: 0; phi weit allein: 0; K weit allein: 38; K eng allein: 0
+  d=0.0170  delta_b=3pi/24    p=2/3         phi_eff=+0.0402474 K=0.6674267
+  d=0.0818  delta_b=3pi/24    p=1-beta^2    phi_eff=+0.0363386 K=0.6673579
+  d=0.1826  delta_b=2pi/24    p=(1+beta)/2  phi_eff=+0.0467977 K=0.6712576
+  d=0.2042  delta_b=-1pi/24   p=(1+beta)/2  phi_eff=+0.0465189 K=0.7364347
+  d=0.2129  delta_b=1pi/24    p=7/8         phi_eff=+0.0311656 K=0.6751228
+  d=0.2181  delta_b=2pi/24    p=p+          phi_eff=+0.0482051 K=0.6714057
+  d=0.2229  delta_b=0pi/24    p=7/8         phi_eff=+0.0308364 K=0.6866236
+  d=0.2275  delta_b=-2pi/24   p=3/4         phi_eff=+0.0343857 K=0.7905425
+
+== Teil B3: Gleichverteilung zwischen zwei Rasterlagen ==
+B3 Im: Kandidaten 300; beide enge Fenster: 0; beide weite Fenster: 0; phi weit allein: 1; K weit allein: 0; K eng allein: 0
+  d=0.1587  [-1pi/24, 5pi/24] phi_eff=+0.0396554 K=0.5608930
+  d=0.1756  [0pi/24, 4pi/24] phi_eff=+0.0340271 K=0.5962000
+  d=0.2093  [-2pi/24, 6pi/24] phi_eff=+0.0389753 K=0.5275171
+  d=0.3034  [-3pi/24, 7pi/24] phi_eff=+0.0330381 K=0.4970107
+  d=0.4142  [-8pi/24, 11pi/24] phi_eff=+0.0355797 K=0.3988858
+  d=0.4709  [1pi/24, 3pi/24] phi_eff=+0.0210531 K=0.6320071
+
+== Teil R zu B: erste Lage = Baum, (p, delta_b) aus c = c* ==
+  Im: p=0.000000 [1/16 (-100.00 %)], delta_b=+0.222222 rad = +12.7324 Grad = +1.6977 pi/24
+     Kontrolle: phi_eff, K = (np.float64(0.03957730000000392), np.float64(0.666666666666663))
+  Re: p=0.000000 [1/16 (-100.00 %)], delta_b=+0.484021 rad = +27.7324 Grad = +3.6977 pi/24
+     Kontrolle: phi_eff, K = (np.float64(0.03957729999993598), np.float64(0.6666666666666676))
+
+== Schar (T2): delta_a frei, zugehoerige (p, delta_b), Im ==
+  delta_a=-8pi/24 : keine Loesung
+  delta_a=-6pi/24 : keine Loesung
+  delta_a=-4pi/24 : keine Loesung
+  delta_a=-2pi/24 : keine Loesung
+  delta_a=0pi/24  : keine Loesung
+  delta_a=2pi/24  : keine Loesung
+  delta_a=4pi/24  : keine Loesung
+  delta_a=6pi/24  : keine Loesung
+  delta_a=8pi/24  : keine Loesung
+  delta_a=10pi/24 : keine Loesung
+  delta_a=12pi/24 : keine Loesung
+  delta_a=14pi/24 : keine Loesung
+  delta_a=16pi/24 : keine Loesung

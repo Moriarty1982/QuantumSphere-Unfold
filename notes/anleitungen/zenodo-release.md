@@ -111,6 +111,16 @@ Unter `release/vX.Y.Z/`: PDF, Quelltext, `VX_Y_Z_SHA256_MANIFEST.csv` (`qs.py ma
 vorher entscheiden (Nutzer), ob der Quelltext als zusammengeführte Einzeldatei oder als Archiv der Teile beiliegt.
 Dazu `CITATION.cff`, `.zenodo.json` und die Beschreibung aktualisieren. Alles als PR; Merge erst auf Freigabe.
 
+**Ab Version 5 (Dokumentbau):** Der Workflow „QSC v5 paired document draft“ (`qsc-v5-dual-documents.yml`, Job `paired-documents`)
+baut das Paket mit `python -m qam.tools.build_v5_documents`, `zenodo-v5-candidate.yml` prüft und verpackt es
+(`qam.tools.package_v5_documents`). Welche Dokumente dazugehören, folgt aus der Version in `qam/editions/v5_release.json`
+(Regel in `qam/tools/v5_document_set.py`): bis v5.6.0 der volle Companion (`Quantum_Sphaera_Companion_vX_Y_Z_full.pdf`) und
+die Physik-Ausgabe „Graded carriers and physical readouts“ (`…_physics.pdf`), **ab v5.7.0 nur der volle Companion**
+(Entscheidung des Autors vom 28.11.2026). Das englische Physik-Paper ist dann allein „One Object, Three Frames“
+(`paper/physics-standalone/`, eigener Record nach [paper-release.md](paper-release.md)). Die Quellen der Physik-Ausgabe bleiben im
+Repository, damit ältere Versionen reproduzierbar bleiben. `--physics-edition include|omit` setzt die Regel für einen Prüfbau außer
+Kraft; der Packer lehnt ein solches Paket ab, wenn es nicht zur Version passt. Vorschau bleibt `…_full.pdf`.
+
 ### 6. Upload und Veröffentlichung
 
 Erst `dry_run=true`, dann nach Freigabe:

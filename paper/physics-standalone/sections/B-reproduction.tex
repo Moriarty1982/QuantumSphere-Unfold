@@ -1,18 +1,28 @@
-% Appendix B (group D): reproduction. Every path below was checked to exist in the repository on 25 November 2026.
+% Appendix B (group D): reproduction. Every path below was checked to exist in the repository on 25 November 2026 (H213--H236 folder on 28 November 2026, H237--H297 folders on 29 November 2026, H298--H310, k525--k527 and the r84--r86 layer folders on 30 November 2026).
 \section{Reproduction}
 \label{sec:repro}
 
-\paragraph{Source version.} The article reports the Quantum Sphaera Companion \cite{QSC}. The baseline is v5.5.0
-(26~November 2026, Version DOI \href{https://doi.org/10.5281/zenodo.24563811}{10.5281/zenodo.24563811}, Concept DOI
-\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728}, tag \texttt{v5.5.0}); it contains the research rounds
-up to v4.10.0-r68, among them r60, r61 (formula corrections), r62--r65 (the tests after r60 that are cited here: H105,
-H128--H156 and H162) and r66, r67 (H164, H165 and the counting postulate). The sources are in the public repository
-\url{https://github.com/Moriarty1982/QuantumSphere-Unfold}. Nothing after r67 is used. In that repository:
+\paragraph{Source version.} The article reports the Quantum Sphaera Companion \cite{QSC}. The baseline is v5.8.0
+(as of 30~November 2026; Version DOI \href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.24685167}; Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728}; predecessor v5.7.0,
+\href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448}, before it v5.6.0,
+\href{https://doi.org/10.5281/zenodo.24632437}{10.5281/zenodo.24632437}); it contains the research rounds
+up to v4.10.0-r86, among them r60, r61 (formula corrections), r62--r65 (the tests after r60 that are cited here: H105,
+H128--H156 and H162), r66, r67 (H164, H165 and the counting postulate), r69 (names of the frames and lepton sectors), r70 (frames on
+the state sphere), r72 (photon-clock guard restated), r73, r74 (lepton phase, H213--H236), r75 (dated register of v5.6.0), r76 (copies in
+the sedenions, branch sign as consequence, H237--H245), r77, r78 ($\theta_{12}$ strand, H246--H269), r79 (OP2
+exploration H270), r80 (dated register of v5.7.0), r81 (H271--H280 and the addendum r81.8 to that register), r82 (H281--H295 and the
+addendum r82.16 with H283: the wall, the complex language of the sedenions, the position of the generations), r83 (H296, H297: the frames on
+the electric--magnetic axis, convention V1), r84 (H298--H300: the position of the generations not founded, parities, the generations as one
+orbit), r85 (dated register of v5.8.0) and r86 (H301--H310 and the explorations k525--k527: the Higgs sector, the dependency map, a Planck
+length per frame, check qubits, a three-head machine; addendum r86.14 to the register). The German preprint 0.7.0 \cite{QS-preprint-de} is built on the same Companion version.
+The sources are in the public repository \url{https://github.com/Moriarty1982/QuantumSphere-Unfold}. Nothing after r86 is used. In that
+repository:
 \begin{itemize}
 \item \nolinkurl{sources/research/v480-companion.tex} is the entry point of the Companion (historical file name);
 \item \nolinkurl{sources/research/parts/v490-post-release-layers.tex} holds the rounds v4.9.0-r01 to r86, cited here as
   \textsc{c}\,4.9-rNN;
-\item \nolinkurl{sources/research/parts/v4100-post-release-layers.tex} holds the rounds v4.10.0-r01 to r67, cited as
+\item \nolinkurl{sources/research/parts/v4100-post-release-layers.tex} holds the rounds v4.10.0-r01 to r86, cited as
   \textsc{c}\,rNN, with labels \texttt{sec:v4100-rNN-\dots}.
 \end{itemize}
 Each round ends with a ledger and guard update and names its notes and scripts, in a ``Proof and measurement
@@ -26,37 +36,18 @@ topic folder that the round's \texttt{README.md} names (for example \nolinkurl{n
 H124 and \nolinkurl{notes/research/h125_relatives_cp_2026_11_24/} for H125). Pre-registration and result notes
 (\nolinkurl{Vorab_Notiz_H*.md}, \nolinkurl{Ergebnis_H*.md}) are in \nolinkurl{notes/research/predictions/} for H42, H46,
 H48--H112 and H124--H137, in the \nolinkurl{llm/} folder of their round for earlier tests, in \nolinkurl{llm/} at the top
-level for H113--H123 and in \nolinkurl{notes/research/hilbert_shift_felder_2026_11_24/} for H138--H156. The commit of a pre-registration note can be compared with the date of the computation. Table~\ref{tab:repro-act} lists the scripts
-behind the numbers of Section~\ref{sec:act}.
+level for H113--H123 and in \nolinkurl{notes/research/hilbert_shift_felder_2026_11_24/} for H138--H156 and, with one subfolder per test, for H213--H303
+(scripts k426--k520 with Wolfram cross-checks; folder lists in \rnd{r73}, \rnd{r74}, \rnd{r76}--\rnd{r84} and \rnd{r86}; for example
+\nolinkurl{theta12_z3_h246/}, \nolinkurl{staerke_anteil_h261/}, \nolinkurl{kopie_kante_h263/}, \nolinkurl{op2_dirac_nativ_h270/},
+\nolinkurl{lage_generationen_h293/}, \nolinkurl{achse_konvention_h297/} and \nolinkurl{bilder_zusammen_h300/} and \nolinkurl{higgs_ablesung_h301/}). The layer notes of the latest rounds are in
+\nolinkurl{notes/research/v4_10_0_r82_wand_sprache_lage/}, \nolinkurl{notes/research/v4_10_0_r83_achse_e_b/},
+\nolinkurl{notes/research/v4_10_0_r84_lage_bahn/}, \nolinkurl{notes/research/v4_10_0_r85_vorhersage_register_v5_8_0/} (register of v5.8.0 as a compact table) and \nolinkurl{notes/research/v4_10_0_r86_higgs_karte_qubit/}. The tests and explorations of r86 after H303 have topic folders directly under
+\nolinkurl{notes/research/}: \nolinkurl{abhaengigkeiten_modellgroessen_k525/}, \nolinkurl{abhaengigkeitsnetz_k526/} (k526, k527),
+\nolinkurl{planck_laenge_zaehlung_h304/} (k528), \nolinkurl{abhaengigkeitsgeometrie_h305/} (k529), \nolinkurl{swap_test_h306/} (H306--H308,
+k530--k532) and \nolinkurl{drei_kopf_maschine_h309/} (H309, H310, k533, k534). The commit of a pre-registration note can be compared with the date of the computation. The scripts
+behind the numbers of Section~\ref{sec:act} (k170--k212, tests H76--H95) are listed by name in the rounds \rndold{r81} to \rnd{r04} (earlier versions of this article print them as a table,
+Appendix~\ref{sec:changes-earlier}).
 
-\begin{table}[ht]
-\centering
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}X l@{}}
-\toprule
-result & script (path under \nolinkurl{notes/research/}) & tool\\
-\midrule
-$\mathrm{Im}\,S$ identity of the complex reading & \nolinkurl{v4_10_0_w1/llm/k170_imS_identitaet.py} & Python\\
-vacuum decay of an independent T field (H76) & \nolinkurl{v4_10_0_r83/llm/k191_vakuumzerfall.py} & Python\\
-second reading on FRW (H80, H81) & \nolinkurl{v4_10_0_r84/llm/k196_zweite_lesart_frw.py} & Python\\
-masses under the second reading (H82) & \nolinkurl{v4_10_0_r85/llm/k197_massen_zweite_lesart.py} & Python\\
-CPT assignment at the Big Bang (H86) & \nolinkurl{v4_10_0_r85/llm/k201_cpt_zuordnung.py} & Python\\
-admixture, second system (H87) & \nolinkurl{v4_10_0_r86/llm/k202_wolfram_gegenprobe.wl} & Wolfram\\
-field equations of W1 (H88) & \nolinkurl{v4_10_0_r86/llm/k203_w1_feldgleichungen.wl} & Wolfram\\
-energy--momentum tensor of W1 (H89) & \nolinkurl{v4_10_0_r86/llm/k204_w1_einstein.wl} & Wolfram\\
-non-linear Einstein--Cartan equation, sign (H90) & \nolinkurl{v4_10_0_r01/llm/k205_w1_einstein_nichtlinear.py},
-  output \nolinkurl{k205_out.json} & Python (jets)\\
-weak-field sign check & \nolinkurl{v4_10_0_r01/llm/k205b_schwachfeld.wl} & Wolfram\\
-fermions at the Big Bang & \nolinkurl{v4_10_0_r03/llm/k209_fermionen_urknall.py}, output \nolinkurl{k209_out.txt} & Python (sympy)\\
-the two senses of rotation & \nolinkurl{v4_10_0_r03/llm/k211_symmetrie_drehsinne.py}, output \nolinkurl{k211_out.txt} & Python\\
-branch gas on FRW (H95) & \nolinkurl{v4_10_0_r04/llm/k212_zweiggas_frw.py}, output \nolinkurl{k212_out.json} & Python\\
-\bottomrule
-\end{tabularx}
-\caption{Scripts behind Section~\ref{sec:act}. The Wolfram files of \texttt{v4\_10\_0\_r86/\allowbreak llm/\allowbreak } have no separate output
-files; their results and the disclosed errors of the checking code are recorded in
-\texttt{predictions/\allowbreak Ergebnis\_H87\_*}, \texttt{Ergebnis\_H88\_*} and \texttt{Ergebnis\_H89\_*}.}
-\label{tab:repro-act}
-\end{table}
 
 \paragraph{Tools.} Numerical work uses Python (NumPy, SciPy, sympy for symbolic steps). Wolfram Language is used for exact
 and symbolic derivations and as an independent second system, as in the derivation of the field equations of W1 and the

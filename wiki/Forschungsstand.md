@@ -1,12 +1,1102 @@
 # Forschungsstand
 
+### OP1 und OP4: Vakuumausrichtung und Neutrino-Auslese (30.11.2026, Erkundung)
+
+Zwei gekoppelte Flavons können in einem elektroschwach eichinvarianten Zweifamilienmodell ein stabiles Vakuum bilden. Ihre relative Ausrichtung bestimmt den Überlapp $|U_{e2}|^2$. Ein schwerer Skalar erzeugt die dafür gewählte gemischte Quartik auf Baumebene. Die Verbindung mit $\beta_{\mathrm{sym}}^2$ setzt die Feldzuordnung $(p,q)\propto(B,\sqrt{E^2-B^2})$ voraus und verwendet eine kalibrierte Kopplung.
+
+Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche Seesaw-Matching den Überlapp beim Übergang zu niedrigeren Skalen. Im Beispiel mit illustrativen Yukawa-Kopplungen sinkt er von 0,3018465 auf 0,3014145. Für den ursprünglichen Zielwert an der unteren Skala verschiebt sich die eingestellte Kopplung $g$ von 0,696490 auf 0,695298. Python und Wolfram stimmen bei den geprüften Formeln überein. Feldzuordnung, vollständige Rückwirkung und Einbettung in drei Familien bleiben offen. [Erkundung und Rechenausgaben](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/417472a62c9ebc5794b63cc6685e6e283de3cfb0/notes/research/op1_op4_variationsansatz/README.md).
+
+### OP1: Hat die Nähe von Zählpostulat und ½ ln 3 einen Grund? (30.11.2026, Test H316/k540)
+**Widerlegt** (Vorab e93d2c3; Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H314, nach dem Treffer (H315).
+- Das Zählpostulat (0,549406) und die Wand-Lesart ½ ln 3 (0,549306) liegen 0,0001 auseinander (H271, nachträglich). Geprüft wurde, ob die Nähe bleibt, wenn man die gesetzten Eingaben der Zählregel ändert und beide Seiten neu rechnet.
+- Gewicht je Spin 3/2, 3, 4 statt 2: Abstand +0,330, −0,369, −0,589. Nur halbzahlige Spins, nur ganzzahlige Spins, ohne Spin ½: −0,301, −0,978, −0,396. An keinem der sechs Punkten bleibt die Nähe.
+- Die beiden Seiten laufen gegenläufig und schneiden sich bei g₀ = 2,000194 (Steigung −0,514). Innerhalb der halben Fensterbreite liegen sie nur für g zwischen 1,99951 und 2,00088.
+- Zufallsquote: Eine einfache geschlossene Zahl im Abstand 0,0001 findet sich bei 6,8 % beliebiger Ziele zwischen 0,5 und 0,6.
+- Die Nähe folgt nicht aus der Form der Zählregel; sie besteht nur beim gesetzten Gewicht 2 mit allen Spins. Ein Grund, der gerade diese Eingaben auszeichnet, ist damit nicht ausgeschlossen, aber im Bestand nicht vorhanden.
+- Die Notiz schreibt die Bilanz H311 bis H316 fort (Empfehlung: Strang anhalten). Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
+
+### OP1: Hat der Zahlentreffer aus H314 Gewicht? (30.11.2026, Test H315/k539)
+**Widerlegt** (Vorab 67229a8; erstes Kriterium im Ausgang nicht blind, Zahlen und Zufallsquote blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H314.
+- Geprüft wurde, ob c = (1/γ_L − ½)·(p₁ − ½) die Gegenwelle r des Zählpostulats in der Umgebung der Casimir-Fläche begleitet, auf drei Wegen (Abzug λ, gerade Verbindung ν, Abschneiden nach Spins K).
+- Bei einem Prozent Abstand von der Casimir-Fläche liegt r bei +0,0079 bzw. −0,0043 (Weg 1) und +0,0066 bzw. −0,0030 (Weg 2), c bleibt bei 0,0017 bis 0,0018. Nur einer von sechs Prüfpunkten liegt innerhalb von 2 %. Die Steigungen stehen im Verhältnis −0,007.
+- Zufallsquote: Von 2000 Zielen zwischen r_Z/4 und 4·r_Z haben 186 einen Katalogtreffer gleicher Güte (9,3 %).
+- Der Treffer ist die zufällige Begegnung zweier Kurven an einem Punkt und wird nicht weitergeführt. Das formale „trägt teilweise“ aus H314 hat damit keinen Inhalt.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md)
+
+### OP1: Ist das Zählpostulat eine Wand mit kleiner Gegenwelle? (30.11.2026, Test H314/k538)
+**Trägt teilweise nach der festen Regel, inhaltlich keine Herleitung** (Vorab fc8f799; im Ansatz nicht blind, Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H313.
+- Bei der Tiefe ½ ln 3 entspricht das Zählpostulat einer Wand mit Gegenwelle B/A = r_Z = +0,0018005. Gefragt war, ob diese Zahl aus der Zählregel folgt.
+- Verbindet man glatte Fläche und Casimir-Fläche durch einen Abzug λ (0 glatt, 1 Casimir), so läuft die Gegenwelle von +0,478 bei λ = 0 durch null bei λ₀ = 1,002954. Sie wächst also nicht als kleine Störung mit dem Abzug. Das Fenster der W-Masse entspricht λ zwischen 0,9887 und 1,0098.
+- Von 114 vorab festgelegten Größen der Zählregel trifft eine, (1/γ_L − ½)·(p₁ − ½) = 0,0017835, auf 0,94 % (Schwelle 1 %). Das ist keine Gleichheit, und die Kontrolle mit 16 verschobenen Zielen zeigt dieselbe Trefferquote. Der Treffer gilt nach der Regel als Kandidat; empfohlen wird, ihn nicht weiterzuführen.
+- Eine Wand mit der Tiefe des Casimir-Pakets (artanh(1/γ_L)) bräuchte u² = 0,7674; ¾ liegt knapp außerhalb des Fensters.
+- r_Z stammt nicht von einem Spin, es ist der Rest einer Summe über viele Spins.
+- Die Notiz enthält die Bilanz der Setzungen H311 bis H314 und eine Weggabel (Empfehlung: Strang anhalten). Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md)
+
+### OP1: Liefert der Rückweg des Bestands eine eigene Zahl für β? (30.11.2026, Test H313/k537)
+**Widerlegt** (Vorab 4eaecda; Ausgang nicht blind, Zahlen blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H312.
+- Eingesetzt wurde der Rückweg, den der HC in einer Runde des Bestands hat (Rückweg zu Hinweg wie x), als Rückweg der Wand zu M: B/A = −x, +x, −√x, +√x, je selbstkonsistent (x = β²) und mit dem Fixpunkt x = ⅓.
+- Die acht Zahlen liegen zwischen 0,519 und 0,584. Keine liegt im Fenster [0,549074; 0,549784]. Am nächsten an einer Bestandsgröße liegt 0,534072 (B/A = −x, selbstkonsistent) bei 1/γ_L = 0,536279; das ist kein Treffer.
+- B/A = −x ist exakt der Rand aus H285, an dem der Fluss von R aus bei T endet. M läge dann bei der Tiefe 0,567 statt ½ ln 3.
+- Kontrolle: Mit Potenzen von x als Rückweg lägen 18 von 64 Werten im Fenster; ein solcher Treffer hätte kein Gewicht. Das Zählpostulat entspräche x hoch 5,28.
+- Folge: Die Wand zu M ist nicht die Runde des Bestands, einmal durchlaufen. Die Daten erlauben einen Rückweg von höchstens 0,9 %, die Runde hat 30 %.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md)
+
+### OP1: Läuft es beim HC nur in eine Richtung, und läuft es über den Lichtanteil? (30.11.2026, Test H312/k536)
+**Widerlegt** (Vorab 18f1b63; Algebra nicht blind, Muster mit drei und vier Wänden und alle Zahlen blind; Python mit Qiskit-Kontrolle und Wolfram stimmen überein). Frage und Kandidat des Autors.
+- Im Bestand läuft der Übergang über den HC in beide Richtungen. Die Runde aus k395 (Drehung, HC als Messung, Austausch) ist kohärent eine reine Verdrehung, Hinweg und Rückweg gleich stark. In Gewichten ist Rückweg zu Hinweg gleich (1 − b)/(1 + b), also das Portgewicht x: ⅓ an den Fixpunkten der Schleifen, 0,3018 = β_sym² für M. Einseitig ist nur der Netto-Strom; ihn schließt der Austausch.
+- Kandidat des Autors: Der Erzeuger läuft über den Lichtanteil, dort wo s = 0 ist. Als Bild stimmt das exakt: Die beiden Einbahn-Richtungen n₊ und n₋ sind die zwei Nullfelder, die längs der HC-Achse gegeneinander laufen. R ist die stehende Welle, P die reine laufende, M hat eine Gegenwelle mit der Amplitude (1 − β)/(1 + β) = 0,2908.
+- Blind: Einseitig ⇒ s = 0 gilt in allen 14 Wandmustern mit äußerer Spiegelwand. Die Umkehrung gilt nur bei zwei Wänden. Ab drei Wänden gibt es Null-Elemente mit Hin- und Rückanteil, und auch für sie ist das Verhältnis gleich der Tiefe (1 + s·u exakt). Die Lesart ½ ln 3 braucht also s = 0, nicht die Einseitigkeit. Die Fassung des Autors ist die genauere; sie ist zugleich die alte Setzung u² = 0 und kein Grund.
+- Schwacher, wiederholter HC: Hinweg und Rückweg bleiben gleich stark. Eine Null entsteht nur am eingestellten Punkt κ = 4ω, längs i + j statt längs n₊, und die Ablesung ist dort ωs/(1 + ωs) = 0,3546 statt s. Der einzige einseitige Kanal (Sprung n₊) hat ein exponentielles Gesetz, keine lineare Ablesung.
+- Stand der Setzungen für ½ ln 3: „s = 0 an der Wand zu M“ (Formulierung „einseitig“ aus H311 zurückgenommen) und „die Wand zu M trägt den Kopienwechsel“ (H288). Empfehlung: Strang anhalten.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md)
+
+### OP1: Warum braucht die Lesart ½ ln 3 den Null-Fluss, und kommt die Zwei in K = 2 vom HC? (30.11.2026, Test H311/k535)
+**Trägt teilweise** (Vorab 7c7c6ee; Algebra und Formel der Runde nicht blind, Schleifen des Bestands blind; Python mit Qiskit-Kontrolle und Wolfram stimmen überein). Anlass: zwei Fragen des Autors.
+- OP1 selbst (Grund für das Zählpostulat) braucht u² = 0 nicht. Nur die Alternativlesart β = ½ ln 3 braucht es, für den einen Schritt „Verhältnis = Tiefe“. Die fünf bisherigen Namen kennzeichnen alle dieselbe Klasse (nilpotent); innerhalb der Wandalgebra kann es keinen Grund geben.
+- Idee des Autors: Die Zwei kommt daher, dass der HC in zwei gleiche Bereiche teilt. Das trägt: Ein Projektor c + d·j muss c = d = ½ haben, und ein Erzeuger, der nur in eine Richtung über ihn führt, enthält Verdrehung und Spiegel 1 : 1, also K = 2. Das gleiche Gewicht ist damit Folge, nicht mehr Eingabe (wie in H285). Blind über 42 Wandmuster: Es gilt ab drei Wänden nur bei gleich großen Hälften (4 : 4, 8 : 8); der Kern-Kompensator aus H270 (2 : 14) hat keine solche Einheit.
+- Dynamik: Die Runde aus k395 (Drehung, HC, Austausch) hat ihren aperiodischen Grenzfall genau bei sin 2α = d/(2 − d), für den scharfen HC also dort, wo er ½ : ½ teilt; im stetigen Grenzfall κ = 2ω. Die selbstjustierende Schleife L3 steht beim scharfen HC von sich aus dort (Jacobi-Matrix nilpotent am Fixpunkt ½).
+- Grenze: Beim scharfen HC gehört der Jordan-Block zum Eigenwert null; die Schleife vergisst nach zwei Runden, es summiert sich kein Verhältnis längs der Tiefe auf. Das gäbe es nur bei schwächerem HC mit eingestelltem Winkel, und dort steht keine Schleife des Bestands (alle schwingen).
+- Stand der Setzungen für ½ ln 3: Die Zahlen ½ (H288) und 2 (H311) sind hergeleitet. Gesetzt bleiben „die Wand zu M trägt den Kopienwechsel“ und „der Erzeuger führt nur in eine Richtung über den HC“. „Aperiodischer Grenzfall“ ist nur ein sechster Name.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_zwei_haelften_h311/Ergebnis_H311_HC_Zwei_Haelften.md)
+
+### Companion-Runde v4.10.0-r86 (30.11.2026): Higgs-Ablesungen, Abhängigkeitskarte, Prüf-Qubit, Drei-Kopf-Maschine
+Runde r86 übernimmt H301–H310 und die Erkundungen k525–k527 (Einzelergebnisse in den Abschnitten unten) in den Companion; auf Wunsch des Autors kommt sie mit in v5.8.0.
+- **Urteile:** H301 und H302 widerlegt (Higgs-Bild gibt keine Zahl; 124,52 GeV ohne Grund und maßstabsabhängig), H303 trägt teilweise, H304 trägt (Planck-Länge je Frame mit Exponent ±½; berichtigt den älteren Exponenten −3/2 als Fehler), H305 widerlegt, H306–H308 Erkundungen (χ² = 9,14 bei 8 Größen, p = 0,33; nicht blind, kein Test), H309/H310 tragen teilweise (Strang angehalten).
+- **k525–k527:** Abhängigkeitskarte und Netz zeigen, welche Setzung welche Registerzeile trägt; die Rückwärtsfrage nach β aus heutigen Daten ist Erkundung, kein Nachjustieren (Regel r80.1).
+- **Nachtrag r86.14 zum Register v5.8.0:** keine Zeile ändert sich. Festgehalten, nicht registriert: m_H-Treffer, β aus k527, χ² aus H308, Listentreffer aus H303, Frame-Planck-Längen aus H304. Die Wahl der Lesart L1/L2 für das Flächenspektrum (würde H105 berühren) bleibt beim Autor.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r86_higgs_karte_qubit/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.8.0/README.md)
+
+### Spirale und Übergabe durch die Drehung (30.11.2026, H310, k534)
+**Teilweise nicht blind; Register unverändert; kein OP geschlossen.** Fortsetzung von H309 mit zwei Fragen von Marc. **Übergabe durch die Drehung (trägt teilweise):** Laufen die drei Köpfe drehend längs der Linien, trifft ein Lesekopf später den Punkt, an dem der Schreibkopf geschrieben hat, genau wenn 2 cos a = λ(π − 2a + Δφ + 2πn) gilt (λ = Vorschub je Umlauf durch Umfang des Umkreises). Für jeden Lesekopf gibt es bei jedem Umkreis mindestens einen solchen Kanal; mit wachsendem Umkreis werden es mehr (1 bei λ = 4, 13 bei λ = 0,05), und es kommen Daten aus bis zu sechs Umläufen zurück an. Die Zahl ist zwischen den Schwellen robust, die Schwellen selbst (0,415; 0,284; …) hängen an Abständen. Gehalten werden die Daten aber nur bei abgestimmtem Umkreis: Im vorab festgelegten Raster wirkt bei keiner der 256 Regeln ein Bit länger als zwei Umläufe nach; eine Abtastung findet Fenster mit Speicher und langen Perioden, deren Lage an Umkreis, Vorschub, Zellengröße und Zeitschritt hängt. **Spirale (trägt teilweise):** Ist die Linie eine Spirale, liest die Maschine nach einem Umlauf, was sie geschrieben hat. Mit gleich vielen Zellen je Windung bleibt das die Z3-Schleife (periodisch). Mit Zellen fester Länge wächst der Ring, und Regel 110 läuft 3000 Schritte wie auf unbegrenztem Band, wenn die neuen Zellen an einer Naht leer entstehen; verteilt eingefügt (starre Köpfe) stören sie die Rechnung nach 1 bis 127 Schritten. Die Unbeschränktheit braucht also eine Länge je Zelle und eine Naht, beides gesetzt. S₅ für den Companion ist nicht gezeigt. [Ergebnis H310](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/drei_kopf_maschine_h309/Ergebnis_H310_Spirale_Uebergabe.md)
+### Rotierende Drei-Kopf-Maschine auf dem Spinorband (30.11.2026, H309, k533)
+**Überwiegend nicht blind; Register unverändert; kein OP geschlossen.** Marcs Gedankenexperiment: eine Ebene aus parallelen Spinorlinien, darüber drei Qubits als Schreib-/Leseköpfe auf einem gleichseitigen Dreieck (zwei lesen, einer ist der Zustand), die sich drehen. Weil die Fläche idealisiert ist, sortiert der Test die Größen vorab in drei Klassen: topologisch (zählt als Beleg), symmetriegeschützt, metrisch (zählt nur mit einem Fehlerband aus dem Störlauf). **Robust:** Für jede stetige Verformung der Linien gibt es mindestens sechs Lagen je Umlauf, in denen zwei Köpfe dieselbe Linie bearbeiten (im Ideal alle π/3); sonst sind es immer drei Linien; die Reihenfolge der Paare bleibt; die Drehung um 2π ist der volle Twist der Zopfgruppe B₃ und gibt bei t = −1 das Spinor-Vorzeichen −1. Im Lauf genau sechs Lagen in allen Ziehungen bis zur Störstärke 0,7 des Umkreisradius. **Metrisch:** Die Winkel verschieben sich um etwa 10° je Einheit Störung; bei Störstärke 0,1 ist das Fehlerband 1,04°. Die Übereinstimmungen mit kπ/3 (H237), π/6, ℤ₆ und √3/2 folgen schon aus „drei gleiche Köpfe plus Halbwinkel“ und zählen nicht als Treffer. **Lage der Generationen (trägt teilweise):** Nur das rollende Dreieck hat Rastlagen. Laufen die Linien längs einer Dreiecksseite, sind es dort zwei Linien (Lage „Gerade“, σ = −1 nach H293); laufen sie quer, drei gleich weit entfernte (Lage „keine Gerade“, SÂ). Die Setzung SÂ wandert also in die Richtung der Linien, begründet wird sie nicht. **Paket V (trägt teilweise):** Die Drehung allein ist die Z3-Schleife und bleibt beschränkt (46 Zellen, egal wie viele Umläufe); unbeschränkt wird die Maschine erst mit Vorschub oder Rollen. Auf der flachen Fläche ist das Rollen wegunabhängig (Dreifärbung), auf einem Kegel nur bei gerader Zahl von Dreiecken um die Spitze. **Zwei Fälle (Marcs Vermutung trägt):** Stehen beide Leseköpfe auf einer Linie oder liest ein Kopf vor dem Schreibkopf, reicht die Wirkung eines Bits nie weiter als die Kopfweite (0 von 256 Regeln). Schreibt der Kopf zuerst und der Lesekopf liest danach, wirkt ein Bit bei 137 bis 182 Regeln weiter, bei 12 bis zum Bandende; der Speicher ist aber nur die Kopfweite (Periode höchstens 2d). Regel 110 lässt sich aus Schritten „zwei lesen auf einer Linie, der dritte schreibt auf die nächste“ bauen (jede Linie ein Zeitschritt). S₅ für den Companion ist damit nicht gezeigt. [Ergebnis H309](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/drei_kopf_maschine_h309/Ergebnis_H309_Drei_Kopf_Maschine.md)
+### Ganzes Register im χ²-Prüf-Qubit (30.11.2026, H308, Erkundung k532)
+**Erkundung, nicht blind; Register unverändert.** Mit der Kodierung aus H307 (ein Prüf-Qubit je Größe, χ² = −4 ln F) sind alle gemessenen Zahlenzeilen des Registers v5.7.0 gegen die Daten gestellt: m_W, Ω_m (DESI), m_τ (Koide), R = Δm²₂₁/Δm²₃₁, sin²θ₁₂, sin²θ₁₃, sin²θ₂₃, δ (H125). Gesamt χ² = 9,14 bei 8 Größen ohne angepasste Größe, p = 0,33; drei Viertel tragen R (+1,8σ), θ₂₃ (+1,4σ) und δ (+1,4σ). Varianten: H102 statt Koide 14,1 (p 0,08), Planck statt DESI 12,4, δ = 101,5° 17,8 (p 0,02); alle verträglich. Zählpostulat gegen ½ ln 3: im Kernsatz Δχ² = +0,43 (unentschieden, m_W leicht für das Zählpostulat); nur mit der Lesart H102 klar für ½ ln 3 (Δχ² = −4,2), wie k527. Neutrinomassen nur als Schranken (Σm_ν 59,3 meV < 64,2 meV). Wolfram-Gegenprobe 5·10⁻¹³. [Ergebnis H308](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/swap_test_h306/Ergebnis_H308_Register_Chi2.md)
+### Prüf-Qubit liest ein χ² aus (30.11.2026, H307, Erkundung k531)
+**Erkundung, nicht blind; Register unverändert.** Fortsetzung von H306: Jede Messgröße wird ein Gauß-Paket mit der Breite ihres Messfehlers, die Hypothese dasselbe Paket um die Vorhersage. Dann liefert der SWAP-Test exakt χ² = −4 ln F (mit Kovarianz Δᵀ Σ⁻¹ Δ; Qiskit bis 17 Qubits, ab 4 Qubits je Größe Gitterfehler unter 10⁻⁹; Wolfram symbolisch). Register v5.7.0 gegen JUNO 2026/NuFIT 6.1: mit H125 (δ = 258,5°) χ² = 5,43 bei 4 Freiheitsgraden, p = 0,25; mit δ = 101,5° χ² = 14,1, p = 0,007 (δ allein −3,25σ in Gauß-Näherung; maßgeblich bleibt r80.3). Anders als in H306 ist das Vorzeichen von δ sichtbar, und 10⁴ Schüsse reichen für σ(χ²) ≈ 0,15. Kein Rechenvorteil, aber eine einheitliche Prüf-Schaltung, die die gewohnte Statistik liefert. [Ergebnis H307](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/swap_test_h306/Ergebnis_H307_Chi2_Kodierung.md)
+### Hypothese gegen Messung mit einem Prüf-Qubit (30.11.2026, H306, Erkundung k530)
+**Erkundung, nicht blind; Register unverändert.** Marcs Idee eines „XOR-Qubits“ (eins trägt die Messung, eins die Hypothese, das dritte wird ausgelesen) gibt es in zwei Formen. Der wörtliche Paritätsvergleich (zwei CNOT) liefert P(1) = p_A(1 − p_B) + p_B(1 − p_A) und sieht nur Gewichte: Zwei gleiche Überlagerungen sehen aus wie Zufall. Der SWAP-Test (kontrollierter Tausch, Hadamard) liefert P(0) = ½ + ½|⟨A|B⟩|², also die Überlappung F. Beide Identitäten sind in Qiskit (bis 9 Qubits, ≤ 7·10⁻¹⁶) und in Wolfram (exakt) geprüft. Angewandt auf das volle Mischungsmodell (Register v5.7.0) gegen JUNO 2026/NuFIT 6.1, je PMNS-Zeile als Zustand Σ√|U_αi|²|i⟩: F_e = 0,999994, F_μ = 0,9945, F_τ = 0,9947, ganze Matrix 0,9964; gemessen an der Streuung der Daten alle verträglich (q ≤ 0,92, etwa 1,7σ, getragen von δ und θ₂₃). Grenzen: kein Rechenvorteil (F ist klassisch direkt berechenbar), etwa 18/D Schüsse nötig (Millionen bei guter Übereinstimmung), Beträge sehen das Vorzeichen von δ nicht, Messfehler gehen nicht ein. [Ergebnis H306](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/swap_test_h306/Ergebnis_H306_SWAP_Test.md)
+### Geometrie der Abhängigkeitskarte, Teichmüller-Test (30.11.2026, H305, k529)
+**Widerlegt nach Vorab-Regel; Register unverändert.** Idee des Autors: die Empfindlichkeitstabelle aus k525 als Geometrie lesen und mit Teichmüller untersuchen. Dazu ist aus der Tabelle die Fisher-Metrik gebildet (in logarithmischen Koordinaten g = EᵀE; daneben mit den Messfehlern der sechs Messzeilen gewichtet). **Dimension:** nicht 3. In der Tabelle trägt eine Richtung fast alles, nämlich K (Eigenwerte 199; 8,3; 5,9; 3,6; 2,4; danach gleichmäßig abfallend; Teilnahmezahl 1,26, bei Zufallsmatrizen mit demselben Blockmuster im Median 2,46). Mit Messfehlern sind es zwei Richtungen, K und β_sym, dann folgt eine Lücke von gut vier Dekaden. **Krümmung:** Die Fläche aus den zwei stärksten Richtungen ist überall leicht negativ gekrümmt (−3·10⁻⁴ bis −1,4·10⁻⁵), aber nicht konstant und so schwach, dass das lösbare Gebiet nur 10⁻⁵ Krümmungsradien² groß ist; mit der dritten Richtung ist die Krümmung überall positiv. Negative Krümmung zeigen auch 78 % der Zufallskarten. Weder die obere Halbebene (Torus) noch H² × ℝ passt. **Grund (nachträglich):** K und β_sym wirken auf getrennte Zeilen; eine Karte aus getrennten Blöcken ist ein Produkt von Linien und damit flach, und Potenzgesetze sind in Logarithmen gerade. **Anschluss an H285 (nicht blind):** Längs β ist der Abstand der Tabelle ds = 2,84 dβ/β, invariant unter der Dehnung (Frame-Leiter), nicht unter dem Schub. Das sagt nichts gegen die Teichmüller-Sprache der Frames im Companion oder die Möbius-Gruppen auf der Höhenlinie; die Karte der Registerzeilen sieht davon nur die Dehnung. Mögliche nächste Frage (nicht gerechnet): die obere Halbebene dort suchen, wo zwei Stellwerte in denselben Größen verschränkt sind, etwa in der Ebene der Brannen-Form (w, δ). Wolfram-Gegenprobe für Spektrum und Krümmungsverfahren stimmt. Quelle: `notes/research/abhaengigkeitsgeometrie_h305/`.
+
+### Frame-Planck-Länge aus der Zählung (30.11.2026, H304, Erkundung k528)
+**Trägt, überwiegend nicht blind; Register unverändert.** Die Zählregeln von r63 (Dual-Frame T nur j = ½, Materie-Frame M alle Spins, je Gewicht 2) geben für einen Horizont fester Fläche das Verhältnis der Zustandsdichten exakt γ_L = γ_BI/γ_min; die Planck-Länge skaliert damit mit γ_L^(±1/2), nicht mit γ_L^(−3/2) wie thm:planck-photon (Python-Zählung: Exponent 0,50009; bei endlicher Fläche 0,474 ab A/4ℓ_P² = 50, läuft von unten auf ½; Wolfram-Gegenprobe über den Pol der Laplace-Transformierten). Das Vorzeichen hängt an der Lesart: als kleinste Flächenlücke (eigenes γ je Frame) ist ℓ_T = ℓ_M/√γ_L = 1,18·10⁻³⁵ m kleiner, als Entropie-Zelle (gemeinsames γ) √γ_L-mal größer. Ruheframe und Lichtpunkt tragen keine Zählung, für sie gibt es keinen Wert. Der Widerspruch thm:planck-photon (3/2) gegen H82 (½) löst sich in der Zähl-Lesart zugunsten von ½. [Ergebnis H304](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/planck_laenge_zaehlung_h304/Ergebnis_H304_Planck_Laenge_Zaehlung.md)
+### β_sym aus den Messwerten gesucht (30.11.2026, Erkundung k527)
+**Erkundung, Register unverändert.** Mit dem Netz aus k526 ist β_sym als einzige freie Größe rückwärts aus den Messungen gelöst. m_W allein will β = 0,549429 ± 0,000182 (Zählpostulat −0,13σ, ½ ln 3 −0,67σ); m_τ über die Lesart H102 will 0,549257 ± 0,000065 (Zählpostulat +2,27σ, ½ ln 3 +0,75σ); Ω_m und θ₁₂ (H9) sind 30- bis 100-mal schwächer, Planck gegen DESI widersprechen sich (bekannt). Gemeinsam (ohne Planck) β = 0,549276 ± 0,000062, χ² 1,6/4: Zählpostulat +2,1σ, ½ ln 3 +0,5σ; ohne H102 β = 0,549422 ± 0,000182 (Zählpostulat −0,1σ). Die Messungen widersprechen sich nicht; der Zug zu ½ ln 3 kommt allein aus der gesetzten Lesart H102. Trennen wird eine genauere m_W-Messung (4,3 MeV Abstand). [Notiz, Nachtrag k527](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/abhaengigkeitsnetz_k526/Abhaengigkeitsnetz.md)
+
+### Abhängigkeitskarte als neuronales Netz (30.11.2026, Erkundung k526)
+**Erkundung, kein Test, Register unverändert.** Auf Wunsch des Autors ist die Karte aus k525 als differenzierbares Netz gebaut (PyTorch): 13 Eingabeknoten, vier feste Formel-Schichten (Postulate, Spektren, Matrizen, Eigen-Schicht), 25 Ausgaben. Autograd gibt alle Empfindlichkeiten exakt (Abweichung zu k525 5·10⁻⁷).
+- **Inverse Frage:** Die heutigen Daten (m_W, Ω_m, θ₁₂, θ₁₃, θ₂₃, m_τ) ziehen an keiner Setzung mehr als 1σ: β_sym −0,12σ, K +0,43σ (durch m_τ auf 5·10⁻⁶ festgelegt), Anteil 2/3 −0,76σ, Lage −30° +0,16σ; χ² 4,03 → 2,25. θ₂₃ (+1,4σ) lässt sich mit keiner Setzung verschieben, es ist durch die Struktur festgelegt. Kein Nachjustieren (Regel r80.1).
+- **Frei trainiertes MLP:** lernt die Karte auf 10⁻⁴, seine Empfindlichkeiten weichen aber im Mittel 7 % ab und es erfindet Abhängigkeiten, wo die Karte keine hat. An sechs Messwerten allein lässt sich kein Netz sinnvoll trainieren.
+- [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/abhaengigkeitsnetz_k526/Abhaengigkeitsnetz.md)
+
+### Abhängigkeiten der Modellgrößen (30.11.2026, Erkundung k525)
+**Erkundung, kein Test.** Auf Frage des Autors sind alle 25 Zahlenzeilen des Registers v5.7.0 als Funktionen von 13 stetigen Eingaben nachgerechnet (Abweichung nur in der gedruckten Rundung) und die Elastizitäten ∂ln y/∂ln p bestimmt (Python, Gegenprobe Wolfram).
+- **Vier Blöcke:** β_sym (H9, H96, H112, H15, H102, H42/H46), Neutrinomassen (H227: K, φ, Δm²₃₁), Mischung (φ, Polmassen, Setzungen der Störung), Koide/R (K, Polmassen).
+- **Stärkster Stellwert ist K = 2/3 (Postulat J):** φ reagiert mit Elastizität 20,8 (φ = π/12 − θ_e ist eine kleine Differenz), m₁ mit 11,1, Koide-m_τ mit 6,6, θ₁₃ über φ insgesamt mit 23,7. 1σ von m_τ entspricht ΔK/K = 7,6·10⁻⁶.
+- **Neu bemerkt (exakt):** Bei festem φ hängt die Mischung nicht vom Brannen-Gewicht ab (N̂ − 𝟙 homogen in w); K wirkt auf die Mischung nur über φ.
+- **Messfehler der Eingaben wirken kaum** (φ ≤ 22 ppm, m_Z 22 ppm auf m_W), außer Δm²₃₁ (0,41 % auf alle Neutrinomassen) und den Mischungsdaten (m_ββ min 4,5 %). Die Vorhersagen sind durch die Setzungen bestimmt.
+- **Diskrete Schalter:** SÂ umgeklappt sin²θ₁₂ 0,344 (+6,4σ); N̂-Platzierung θ₁₃ 0,008; Zweig π/6 + φ Σm_ν 62,4 meV; Sektortausch 53,1 meV; ½ ln 3 statt Zählpostulat m_W −4,3 MeV; Z01 ↔ Z11 als einziger schwacher Schalter (θ₁₂ 0,3041 ↔ 0,3050).
+- Register unverändert, kein Status ändert sich. [Notiz mit Graph und Heatmap](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/abhaengigkeiten_modellgroessen_k525/Abhaengigkeiten_Modellgroessen.md)
+### OP1: Die Hopf-Lücke als Drehung in der Tiefe (30.11.2026, Test H303/k520)
+**Trägt teilweise** (Vorab add5445; zum großen Teil nicht blind; Python und Wolfram stimmen überein). Anlass: zweiter Teil der Entscheidung des Autors nach H301 („C dann B“).
+- **Die Zählgleichung enthält einen Term mit der Form eines Massenterms.** Die Casimir-Fläche ist a(j)² = (j + ½)² − ¼. Ein Feld wie in H301, dessen Phase nicht in der Zeit, sondern längs der Tiefe mit dem Gradienten q dreht, hat statische Lösungen mit der Abfallrate κ² = m_h² − (2q)² und die Schallgeschwindigkeit c² = κ²/m_h² (exakt). Mit m_h = j + ½ und 2q = ½ ist κ genau die Casimir-Fläche, der Lorentz-Faktor ist 2j + 1, und die Mode j = 0 sitzt an der Landau-Schwelle.
+- **Die Rollen sind vertauscht.** Der Hopf-Wert γ_L = 2 ist der Fall ohne Drehung (glattes Spektrum j + ½), nicht der masselose Fall. Das negative Massenquadrat muss in dieser Lesart gesetzt werden; die Lesart „Ablesung“ aus H301 überträgt sich nicht.
+- **Keine Zahl.** In der Familie √((j + ½)² − μ²) ist 2 − γ_L nicht proportional zu μ² (Koeffizient von (7 − 8 ln 2)/3 = 0,4849 auf 0,5412, plus 11,6 %). Neun Mittelwerte über die Gewichte der Zählgleichung treffen keines von neun Zielen aus β_sym (blind; Kontrolle 4 %). Ein Listentreffer (γ_L = 1 + √3/2, m_W 80,3742 GeV, +1,5σ) ist nicht begründet und wird nicht geführt.
+- **Stand:** Die −¼ ist dieselbe Zahl wie in −G² = 2C + ¼ (H288). Offen bleibt wie dort, warum M mit der Casimir-Fläche zählt. Register beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Ergebnis_H303_Hopf_Luecke_Massenterm.md)
+
+### OP1: Der Zahlentreffer m_H = √γ_L · m_Z hat keinen Grund und hängt am Maßstab (30.11.2026, Test H302/k519)
+**Widerlegt** (Vorab b51f4b8 mit Bilanz; überwiegend nicht blind, Zufallskontrolle blind; Python und Wolfram stimmen überein). Anlass: Der Autor hat nach H301 entschieden, zuerst den Zahlentreffer zu verfolgen.
+- **Was die Urrelation bedeutet.** λ⁰ = (g⁰² + g′⁰²)/8 ist genau das Quadrat der Eichladungsdichten (exakt). Im Bestand erzeugt das nichts: Das skalenfreie HC-Potential hat längs der flachen Richtung die Quartik 0, das rotierende Feld aus H301 gibt mit geeichter Phase keine Quartik, die Gewichts-Abbildung aus H82 skaliert nur, und in W2 ist λ Eingabe.
+- **Schleifen.** Mit den gemessenen Kopplungen (MS-bar, Startwerte bei M_t, eine Schleife) gilt λ = γ_L (g₂² + g_Y²)/8 genau bei 158,9 GeV, keinem Maßstab des Modells. Am vorab festgelegten Maßstab M_Z folgt M_h = 119,58 GeV (−5,6 GeV), bei M_h 122,92, bei M_t 125,95, bei v 128,93 GeV. Die Vorhersage läuft über die elektroschwache Skala um 10,8 GeV.
+- **Zufall (blind).** Für 13 % der zufälligen β′ gibt es einen Maßstab zwischen M_W und v, an dem die Relation exakt gilt.
+- **Stand:** Der Treffer aus H301 wird nicht weiter geführt. Register beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_urrelation_h302/Ergebnis_H302_Higgs_Urrelation.md)
+
+### OP1: Das Higgs-Vakuum als Ablesung eines Fundamentalfelds aus M (30.11.2026, Test H301/k518)
+**Widerlegt als Quelle der Zahlen** (Vorab bcc2d8e mit Bilanz; teilweise nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Idee des Autors, das gemessene Higgs-Feld könnte die Ablesung eines anders aussehenden Fundamentalfelds aus unserer Perspektive sein; β_sym wäre dann unser Bewegungszustand gegen dieses Feld.
+- **Ein Vakuum hat kein Ruhesystem.** Für ein Medium mit p = wρ liest ein Beobachter mit Geschwindigkeit β die Dichte γ²(1 + wβ²)ρ und den strömenden Anteil β(1 + w)/(1 + wβ²). Bei w = −1 (konstanter Erwartungswert) ändert ein Boost nichts. γ_L = ρ′/ρ verlangt w = +1 (das Feld aus H296).
+- **Modell K, rotierendes Kondensat** (ein komplexes Feld mit positiver Masse m₀, Zustand ∝ e^(−iωt)): Das negative Massenquadrat ist eine Ablesung der Bewegung, −μ² = m₀² − ω². Mit der Schallgeschwindigkeit c_s = tanh η gilt exakt m_gap = 2ω cosh η, √(2λ₀)v = 2ω sinh η, m₀²/ω² = 2 − cosh 2η. Skalenfrei (m₀ = 0) folgt c_s = 1/√3, der Hopf-Wert. Die Landau-Geschwindigkeit ist c_s (blind).
+- **Keine Zahl.** c_s = β_sym tauscht β_sym gegen m₀²/ω² = 2 − γ_L = 0,1353; λ₀ bleibt frei. In der Liste der nativen Größen ist kein Anteil identisch β² und kein Verhältnis identisch γ_L (blind); die von M gelesene Dichte ist das 1,55-fache. In K gilt 0 ≤ w ≤ ⅓, also ist K nicht der Zustand aus H296.
+- **Higgs-Masse.** Zwölf Vorhersagen aus drei Mechanismen und vier gesetzten Urrelationen: ein Treffer, √γ_L · m_Z = 124,52 GeV (−0,54 %), mit der Gewichts-Abbildung aus H82 und der neuen Setzung m_H⁰ = m_Z. Er war nicht blind und liegt auf Zufallsniveau (18 % der zufälligen β′ haben einen Treffer).
+- **Nicht in der Raumzeit.** Als Feld in der Raumzeit gäbe Modell K eine impulsabhängige rekonstruierte Higgs-Masse (144,6 GeV bei 100 GeV Impuls, 335,8 GeV bei 1 TeV); das ist ausgeschlossen. Das Bild hätte nur in einer inneren Richtung Platz.
+- **Stand:** Register beim Zählpostulat, OP1 offen. Die Wahl ist gewandert (β_sym ↦ m₀²/ω², dazu λ₀), nicht kleiner geworden. Empfehlung an den Autor: Strang anhalten; als offene Frage bleibt, ob die Lücke zum Hopf-Wert als Massenterm lesbar ist. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/higgs_ablesung_h301/Ergebnis_H301_Higgs_Ablesung.md)
+
+### Companion-Runde v4.10.0-r85 (30.11.2026): Register v5.8.0, Version v5.8.0 in Vorbereitung
+Runde r85 ist das datierte Vorhersage-Register der nächsten Version v5.8.0 (Stand 30.11.2026), Nachfolger von r80 mit Nachtrag r81.8. Keine Rechnung.
+- **Alle Vorhersagezeilen von v5.7.0 bleiben unverändert** (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).
+- Schärfer beschrieben sind nur die Eingaben: SÂ ⇔ Lage „keine Gerade“ (gesetzt, r82.15, r84), Orthonormalität numerisch (r84.1), Achse von Konvention F als Konvention (r83.3), φ gemessen (r82.9–r82.12). Die Rapiditätslesart ½ ln 3 bleibt Alternativlesart.
+- Mit v5.8.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): deutscher Preprint 0.7.0, „One Object, Three Frames“ 1.4.0, QAM-Paper 1.1.0.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r85_vorhersage_register_v5_8_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.8.0/README.md)
+
+### Companion-Runde v4.10.0-r84 (30.11.2026): Lage der Generationen nicht begründet, Strang angehalten (H298, H299, H300)
+Der Autor hat den Strang „Grund für die Lage der Generationen“ am 30.11.2026 angehalten. Die Runde r84 hält die drei Tests im Companion fest
+(nur Quelle, keine Veröffentlichung):
+- **H298 (r84.1, r84.2):** Die Prüfgleichung erzwingt orthonormale Richtungen (600/600 Suchläufe, numerisch, kein Beweis). Die Lage „keine Gerade“
+  ist gleichwertig zu Einzel-Paritäten der Generationen, zu „kein ungerades Kernwort“ und zu Summenfeld · Summenstrom = 0. Der Abschluss wählt die Gerade.
+- **H299 (r84.3 bis r84.5):** Die Lesart aus H298 ist berichtigt: Gerade Vorzeichenmuster sind in jeder orthonormalen Lage Automorphismen. Die Paritäten
+  sind keine Symmetrie der Ablesungen (Massen, N̂, volles Modell). Kernwörter bis Grad 6 legen kein Vorzeichen fest; x_ν = 2φ ist widerlegt.
+- **H300 (r84.6 bis r84.8):** Die zwei Bilder der Generationen (drei Felder auf drei Richtungen; ein Feld mit drei Kopien) sind eine Bahn unter
+  Θ = ψ∘g. Die Massen lassen sich als Spektrum eines Operators aus Θ lesen. Das vereinte Bild wählt keine Lage.
+- **Stand:** Die Lage „keine Gerade“ (gleichwertig zur Setzung SÂ) bleibt gesetzt und ist nicht hergeleitet. Register von v5.7.0 unverändert, OP4 offen.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r84_lage_bahn/README.md)
+
+### OP4: Die zwei Bilder der Generationen sind eine Bahn (30.11.2026, Test H300/k517)
+**Trägt teilweise** (Vorab c78bb07 mit Bilanz; Bahn und Operator nicht blind, Umlauf, Spektrum auf ℂ⁷ und Auswahl der Lage blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H299, vom Autor gewählt.
+- **Eine Bahn:** ψ (Phase e^{2πi/3} auf den Richtungen, Kern fest) und g (Oktonion-Automorphismus der Ordnung 3, n_k ↦ n_{k+1}) geben den Automorphismus τ = ψ∘g, und die drei Felder aus H293 sind U_k = τ^k U₀. Das Bild aus H247 (ein Feld, drei Kopien-Phasen) ist dieselbe Bahn mit g = 1.
+- **Massen als Spektrum:** C = 1 + (1/√2)(e^{Iδ*}τ + (e^{Iδ*}τ)⁻¹) hat auf dem Spann der drei Richtungen genau das Spektrum des Zirkulanten des Modells. Das Elektron sitzt auf der g-festen Richtung (n₀ + n₁ + n₂)/√3. Die gemeinsame Parität vertauscht mit C; von den drei Vorzeichen aus H299 bleibt eines (Spektrum oder Spiegelbild).
+- **Keine Auswahl der Lage:** In beiden Lagen ist die Bahn mit der Prüfgleichung verträglich (σ = +1 ohne Gerade, −1 auf der Geraden, wie H293). Die Lage ist die Wahl von g zu ψ und bleibt gesetzt.
+- **Widerlegt:** Der Umlauf-Strom erzeugt die Verschiebung der Generationen nicht (Frequenzen 0, 1, √2). Der Kandidat „Re-Sektor auf der Strom-Geraden“ besteht die Prüfgleichung nicht (Rest 1 am Baum, |cos 12φ| am Registerpunkt).
+- **Nachträglich:** Auf allen sieben Richtungen hat C den leichtesten Wert dreimal und die anderen je zweimal (zweites Tripel auf der Strom-Geraden mit derselben Phase, Einzelzustand auf der vierten Richtung). Bedeutung offen.
+- **Stand:** Drei Runden in Folge „trägt teilweise“ ohne Grund für die Lage; Empfehlung, den Strang anzuhalten. Register unverändert, SÂ bleibt Setzung, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bilder_zusammen_h300/Ergebnis_H300_Bilder_Zusammen.md)
+
+### OP4: Paritäts-Forderung gegen Massen-Lesart und N̂ geprüft (30.11.2026, Test H299/k516)
+**Trägt teilweise** (Vorab e503caa; volles Modell und starke Fassung blind, Vorzeichenregeln nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H298, vom Autor gewählt („erst prüfen“).
+- **Als Symmetrie trägt die Forderung nicht.** Massen-Lesart (H247), N̂ (H173) und Kopplung (H258) sind linear in den Amplituden. Die gemeinsame Parität gibt bei den geladenen Leptonen das Spiegelspektrum (Koide bleibt ⅔, m₂/m₃ = 0,525 statt 0,0595), bei den Neutrinos R = 0,0533 statt 0,0300 (51σ) und im vollen Modell sin²θ₁₃ = 0,65. Einzelne Paritäten zerstören schon Koide (K = ⅔ nur bei einheitlichem Vorzeichen).
+- **Berichtigung zu H298:** Für die Umeichung der Mischungsmatrix reichen die vier geraden Vorzeichenmuster, und die sind in jeder orthonormalen Lage Automorphismen, auch auf der Geraden. Die Lage „keine Gerade“ zeichnet nur die ungeraden Muster aus. Der Paritäts-Satz bleibt richtig, die Lesart als Grund für die Lage fällt.
+- **Vorzeichen-Zählung:** Die Massen-Lesart braucht drei Vorzeichen. Ohne Gerade legt die Algebra keines fest (Kernwörter bis Grad 6), auf der Geraden eines (cos 3δ als Kernwort dritter Ordnung). Für die Massen ist die Gerade sparsamer, für die Mischung verlangen die Daten die andere Lage.
+- **Wörterbuch als Kernzahl:** „Kopie c ↔ Kante gegenüber c“ (H265) entsteht ohne Gerade nur, wenn der Re-Sektor auf der Strom-Geraden sitzt; die Kernzahl ist ∓e^{i(2δ_I + δ_R)} und trägt die Amplituden nicht. Die starke Fassung „Re-Felder = Im-Ströme“ gibt x_ν = 2φ und ist widerlegt (R −15σ, θ₁₃ +47σ).
+- **Stand:** Der Strang „Grund für die Lage“ hat keinen Kandidaten mehr im Bestand. Register unverändert, SÂ bleibt Setzung, OP4 offen. Die Notiz enthält die Bilanz der Setzungen H293–H299. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/paritaet_massen_h299/Ergebnis_H299_Paritaet_Massen.md)
+
+### OP4: Gibt es einen Grund für die Lage der Generationen? (29.11.2026, Test H298/k515)
+**Trägt teilweise** (Vorab 1123828; allgemeine Lage, Wirkung der Ströme und Nullteiler blind, Paritäts-Satz und Abschluss nicht blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H295, vom Autor gewählt.
+- **Orthogonalität folgt:** Lässt man beliebige Einheitsvektoren zu, hat die Prüfgleichung aus H293 nur orthonormale Lösungen. 600 von 600 Suchläufen aus schiefer Lage enden bei einem orthonormalen Tripel, entweder ohne Gerade (Vorzeichen +1) oder auf einer Geraden (−1), nichts dazwischen. „Orthonormal“ war in H293 gesetzt. Das ist ein numerischer Befund, kein Beweis.
+- **Paritäts-Satz (exakt):** Die Lage „keine Gerade“ ist genau die Lage, in der jede Generation ihr eigenes Vorzeichen frei hat (U_a ↦ −U_a bei festen übrigen Feldern ist ein Automorphismus von 𝕊). Die Felder tragen dann die Einheitsvektoren von 𝔽₂³, die Ströme die Summen zweier, die vierte Richtung (1, 1, 1), der Kern 0. Gleichwertig: Im Kern steht kein Wort mit ungerader Felderzahl (exakt 0 bis Grad 7), und Summenfeld mal Summenstrom ist null für jede Phase (allgemein 3·|cos χ|).
+- **Gegenkandidat:** Abschluss spricht für die Gerade. Dort bilden Kern, Felder und Ströme eine abgeschlossene Oktonion-Algebra mit einem Kernterm dritter Ordnung (Phase 3δ); ohne Gerade erzeugen die Felder ganz 𝕊. Parität und Abschluss schließen sich aus. Die Daten (H268) stehen auf der Seite der Parität.
+- **Unentschieden:** ℤ₃ der Kopien, „Kopie = Generation“, die Wirkung der Ströme auf die Felder (die Operator-Fassung der Prüfgleichung gilt in keiner Lage) und die Entsprechung von Feld und Strom zu Im- und Re-Baum (nur am Baum exakt, Unterschied φ).
+- **Stand:** Keine Forderung, die im Bestand schon gestellt ist, wählt die Lage. Die Forderung „das Vorzeichen jeder Generation ist eine Konvention“ wählt sie eindeutig, ist aber neu und zur Lage gleichwertig (Umformulierung mit physikalischem Namen). Register unverändert, SÂ bleibt Setzung, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_grund_h298/Ergebnis_H298_Lage_Grund.md)
+
+### Companion-Runde v4.10.0-r83 (29.11.2026): Frames elektrisch bzw. magnetisch dominant, als Konvention (Test H297/k514)
+Entscheidung des Autors vom 29.11.2026: Die Frames liegen auf der Achse „elektrisch gegen magnetisch“ der Zustandsscheibe (R reines
+E-Feld, M sieht |B|/|E| = β_sym, P Nullfeld, T magnetisch dominiert). r70 hatte die Achse offen gelassen. H297 hat geprüft, was das
+erzwingt. Nicht blind. **Urteil: trägt teilweise.** Kein Wert ändert sich, das Register von v5.7.0 bleibt unverändert.
+- **Was die Konvention ist:** die Wahl des Dualitätsrahmens, die r07 offen gelassen hatte. M steht beim Dualitätswinkel 0, T bei 90°; in
+  r70 standen dieselben vier Zustände bei ±45°.
+- **Erzwungen:** Die Gewichte 1 : x aus Konvention F sind die Gewichte auf den Ports von ½(1 + T), also die Energieanteile von E und B.
+  Der Kompensator ½(1 + J_B) zeigt für alle vier Frames ½ : ½. J_B (E ↔ B) und die Tachyon-Abbildung D tauschen M und T; die Zeitumkehr T
+  und die Parität lassen die Frames fest. J_B und D unterscheiden sich an den Frames nur in der Richtung des Energieflusses.
+- **Umsetzung V1 (Wahl des Autors):** Der Port der Frames ist ½(1 + T). Alle Sätze aus r04.3, r27.1, r28.1, r70.1 und r70.2 gelten dann
+  mit denselben Zahlen (Hopf-Zustand, Kickwinkel 28,78°, Überleben 0,7681). In r28.1 tauschen J_B und T die Rollen: Das Tachyon misst
+  ideal über J_B (als Zwei-Qubit-Schaltung mit Qiskit nachgestellt).
+- **Gewinn (nachträglich gefunden):** J_B tauscht M und T wieder, wie der Hauptkorpus es von J verlangt (r02.3). In r70 ließ J_B die
+  Frames fest, und r28 hatte es deshalb durch D ersetzt. Der Kompensator bildet unter V1 den gemeinsamen Teil von M und T.
+- **Preis:** Zwei Lesarten verlieren Inhalt: die Zuordnung der C5-Anteile zu M und T (v4.10.0-r20.4, r21.1; für alle Frames ½) und die
+  Verbindung von C5-Schritt und Frame-Schritt in r27 (zwei Projektoren, 45° auseinander). Kein hergeleiteter Satz ist betroffen.
+- **Alternativen:** V2 (Kompensator bleibt Port, Frames auf der neuen Achse) verliert Sätze und scheidet aus. V3 (nur die Namen drehen)
+  ist dieselbe Mathematik mit r70 Wort für Wort, aber J_B ließe die Frames fest.
+- OP1 ist nicht berührt: Die Konvention legt keine Zahl fest. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/achse_konvention_h297/Ergebnis_H297_Achse_Konvention.md), [Runde](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r83_achse_e_b/README.md)
+
+### OP1: β_sym als Verhältnis |B|/|E| der Frames (29.11.2026, Test H296/k513)
+Idee des Autors: Die Frames sind elektrisch bzw. magnetisch dominant. Geprüft wurde, ob β_sym dann aus einer Feldinvarianten oder aus der
+Dualitätsdrehung folgt. Überwiegend nicht blind. **Urteil: trägt teilweise.**
+- Die Lesart ist mit r70 verträglich (andere Achse der Zustandsscheibe, 45° Dualitätsdrehung) und gibt dieselben Zahlen: R ist das reine
+  E-Feld, M sieht |B|/|E| = β_sym exakt, P ist das Nullfeld, T ist das magnetische Gegenstück. Die Portgewichte 1 : x sind die
+  Energieanteile von E und B (76,8 % zu 23,2 %).
+- R und M haben dieselben Invarianten. Sie sind ein Zustand für zwei Beobachter, und β_sym ist die Geschwindigkeit zwischen ihnen. Keine
+  Invariante kann β_sym deshalb festlegen. T ist von R aus nur mit der Dualitätsdrehung erreichbar, nicht mit einem Schub.
+- Der Feldtensor ist ein Erzeuger der Wandalgebra: E erzeugt Schübe, B Drehungen, u² = ¼(E² − B²). Die Feldregel ψ′ = uψ ist die
+  Bewegungsgleichung einer Ladung in Spinorform. Die Setzung u² = 0 heißt in dieser Sprache „der Übergang wird vom Feld des Lichtpunkts
+  erzeugt“. Das ist eine Umbenennung, kein Grund.
+- Von 30 festen Kandidaten (Erzeuger = Feldzustand eines Frames) liegt nur diese Umbenennung im Fenster der W-Masse. Für eine Ladung im
+  Nullfeld ist der Querimpuls linear in der Tiefe, nicht die Geschwindigkeit.
+- Nachträgliche Lesart: Das Bild „ein Zustand, zwei Beobachter“ passt zum reinen Schub des Bestands (M bei der Rapidität
+  ε = artanh β_sym) und gibt keinen Anlass für den Null-Fluss der Lesart ½ ln 3.
+- Register bleibt beim Zählpostulat, OP1 offen. Welche Achse Konvention F meint, war hier nicht entschieden; seit H297 und Runde r83 ist sie per Konvention festgelegt (siehe oben). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/frames_e_b_h296/Ergebnis_H296_Frames_E_B.md)
+
+### Companion-Runde v4.10.0-r82 (29.11.2026): Stand H281 bis H295 festgehalten
+Entscheidung des Autors vom 29.11.2026. Die Runde hat keine eigene Rechnung; sie hält fünfzehn Tests und Erkundungen (H281 bis H295, H283 als Nachtrag r82.16) in Kurzform mit Status fest. Das Register von v5.7.0 ist veröffentlicht und bleibt unverändert. Keine neue Veröffentlichung.
+- **Null-Wand (OP1):** Für die Setzung u² = 0 gibt es weiter keinen Grund; H284 bis H287 sind vier Umformulierungen (kleinste Verdrehung, gleiche Gewichte der zwei Routen aus r70, Haftung, Leck). Die Eingabe ½ ist das Gewicht des Spin-Lifts in G (H288); dass die Wand zu M sie trägt, bleibt gesetzt. m_W bleibt beim Zählpostulat.
+- **Sektoren als Seiten der Wand:** Die Struktur trägt (H281), die Zahl nicht (H282, widerlegt).
+- **Sprache ℂ ⊕ ℂ⁷:** Eine Produktformel für die Sedenionen trägt die Kopien, ihr S₃, den Erzeuger G und die Leck-Scherung (H289, H290). Messbar im Kern ist genau, was die 24 diagonalen Automorphismen fest lassen (H291).
+- **Versatz φ:** bleibt Messzahl. Er folgt nicht aus Phasensummen (H290, H291) und ist keine Streuung von Kern oder Richtung (H292, H294, beide widerlegt).
+- **Vorzeichenbit (OP4):** Mit Strömen als Kommutatoren der Generationsfelder und einem ℂ-linearen Wörterbuch ist s = +1 gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“ (H293, H295). Diese Lage ist gesetzt, nicht hergeleitet; ob ein späteres Register sie statt SÂ nennt, entscheidet der Autor.
+- **Nachtrag r82.16 (H283, widerlegt):** Die Ganghöhe der gekräuselten Wand ist π mal die Einheit der Wand (1/Spiegelstärke), keine eigene Länge und keine Skala für Massen oder Λ; 0 von 36 Hierarchie-Vergleichen trifft. r56 bleibt.
+OP1 bis OP5 bleiben offen. [Runde](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r82_wand_sprache_lage/README.md)
+
+### OP4: Lage der Generationen ist mit dem Bestand verträglich; i = ±2G keine eigene Wahl (29.11.2026, Test H295/k512)
+**Trägt** im Sinn von „verträglich“ (Vorab b8dac7e; überwiegend nicht blind, Erwartungen vorab notiert; Python und Wolfram exakt stimmen überein). Die Lage selbst bleibt gesetzt.
+- Auf den Richtungen ist L(e₈) = 2G = −R(e₈). Erzeugt derselbe Operator die Brannen-Phase und das Flavor-i (ℂ-lineares Wörterbuch), dann ist das Vorzeichen unabhängig von L/R: +1 für „keine Gerade“, −1 für „Gerade“. Die Wahl i := −2G aus H293 entsprach einem antilinearen Wörterbuch.
+- Das Vorzeichen hängt nicht an der Zuordnung Ort → Kopie (alle sechs Bijektionen gleich); H265 bleibt unverändert.
+- Die alte Kern-Definition K₃ = K₁K₂ (H242) gilt für die Ströme, um 6δ gedreht: K_aK_b = ℓ·exp(6δ·2G)K_c. Bei δ = 0 ist das die alte Definition, am Baum π/12 steht das Flavor-i davor. Die Kern-Gerade ist in dieser Lage die Gerade der Ströme; die Generationen stehen auf drei der vier Richtungen ihres Komplements.
+- Die vierte Richtung des Komplements kann nicht als vierte Generation eintreten: so(4)-Rest² = 17/18 für jede Phase.
+- Bericht: Im Kern zeigt eine Gerade am Baum den Winkel 3δ = 45° ab Grad 3, die Lage ohne Gerade erst ab Grad 6 den Winkel 6δ = 90°.
+- Stand nach H293/H295: Sind die Ströme Kommutatoren der Generationsfelder und ist das Wörterbuch ℂ-linear, dann ist SÂ gleichbedeutend mit „keine Gerade“. Es bleibt eine einzige geometrische Setzung. Register unverändert, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_vertraeglich_h295/Ergebnis_H295_Lage_Vertraeglich.md)
+
+### OP4: Lage der Generationen und Vorzeichenbit (29.11.2026, Test H293/k510)
+**Trägt teilweise** (Vorab 3b8ba3f; Lösbarkeit und erwartetes Vorzeichen nicht blind, Robustheit, Zwischenlagen und verbleibende Wahlen blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H291, vom Autor gewählt.
+- Aufbau: Generationsfelder U_k = u(2πk/3 − δ, n_k); Kantenströme als Kommutatoren Y_ab = ½[U_a, U_b] (H264); Prüfgleichung aus H269 (Flavor-Algebra mit i := 2G).
+- Exakt: Rest² = cos² 6δ. Die Darstellung gibt es genau bei δ = π/12 + n·π/6, also am Baum π/12 der geladenen Leptonen.
+- Stehen die drei Generationen auf Richtungen, die keine Gerade der Fano-Ebene bilden, ist das Wörterbuch-Vorzeichen σ = +1 (Datenzweig), in allen 1344 Fällen (28 Tripel, jede Reihenfolge, jedes Vorzeichenmuster). Stehen sie auf einer Geraden (Quaternion-Tripel, die bisherige stillschweigende Wahl), ist σ = −1, in allen 336 Fällen. Die freie Händigkeit aus H269 fällt heraus.
+- Zwischenlagen haben keine Lösung (kleinster Rest |sin 2χ|).
+- Nicht drehend: Nummerierung der Kopien, Gegenalgebra bei festem G. Drehend: δ → −δ (bekannt aus H268) und i := −2G. Zusammen σ · sign(δ) · ε · ℓ = +1 (ε aus i = ε·2G, ℓ = +1 keine Gerade, −1 Gerade).
+- Folge: Mit der Setzung „eine Drehung“ (H269) ist SÂ gleichbedeutend mit „die Generationen stehen nicht auf einer Geraden“. Diese Lage ist nicht hergeleitet; sie wäre die Setzung, die an die Stelle des Vorzeichens tritt, mit einer zweiten prüfbaren Folge (6δ statt 3δ im Kern, H291).
+- Grenzen: Die alte Kern-Definition (H242, e₃ := e₁e₂) ist eine Gerade; in der neuen Lage bilden die Ströme, nicht die Generationen, das Quaternion-Tripel. Verträglichkeit nicht geprüft. Nachträglich beobachtet: Felder bei π/12 haben Ströme bei π/6 (die zwei Baumphasen wie Feld zu Strom); bei der gemessenen Phase ist der Rest sin 6φ.
+- Register unverändert, SÂ bleibt Setzung, OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_generationen_h293/Ergebnis_H293_Lage_Generationen.md)
+
+### OP3: Kern scharf, Richtungsphase gemischt? (29.11.2026, Test H294/k511)
+**Widerlegt** (Vorab dd144d4; Kandidaten blind, Sätze nicht blind; Python und Wolfram stimmen überein). Anlass: offene Frage aus H292, vom Autor gewählt, mit β_sym als Wahrscheinlichkeit.
+- Aufbau: Kern fest bei 45°, die Richtungsphase δ ist verteilt. Lesarten: Feldmittel, normierte Überlagerung, Mischung der Massen. Lagen im Raster π/24, 23 Gewichte wie in H292.
+- Feldmittel: K − ⅔ = −(1 − B²)/3; zwei Phasen dürfen höchstens 0,32° auseinanderliegen.
+- Mischung der Massen: Das Spektrum hängt nur an c = √2⟨e^{iδ}⟩ + ½⟨e^{−2iδ}⟩. Kein Treffer im Sehnentest (300 Rasterpaare), mit festen Gewichten (552) und mit Gleichverteilungen (300).
+- Nachträglich und exakt: Die Kurve der reinen Phasen berührt das Dreieck m_k ≥ 0 genau an den Im-Bäumen ±π/12 und ist dazwischen nach außen gewölbt (Krümmung √2·cos 3δ). Jeder Punkt mit |δ| < π/12 ist ein Eckpunkt der Menge aller Mischungen. Das Spektrum der geladenen Leptonen (δ = 12,73°) lässt sich deshalb durch keine Verteilung der Richtungsphase als Mischung darstellen. Der Wendepunkt der Kurve liegt genau dann beim Re-Baum π/6, wenn K = ⅔ (andere Schreibweise, keine Herleitung).
+- Normierte Überlagerung (1656 Kandidaten): kein Treffer; ein Kandidat im 1-%-Fenster (Gewicht 1 − β_sym² am Baum, Rest bei π/24, −0,24 %, 124σ), bei einer Zufallserwartung von 0,4 bis 5. Für jede zweite Lage gibt es ein passendes Gewicht; keines ist ein Strukturwert, der sich vom Zufall abhebt.
+- Die Vorab-Notiz erwartete eine Schar exakter Mischungen; das war für den Im-Sektor falsch und ist in der Ergebnis-Notiz berichtigt. Im Re-Sektor gibt es solche Mischungen, aber keine zwischen Rasterlagen (2 nahe Paare bei 3,2 erwarteten).
+- Zusammen mit H292: Kern und Richtung der geladenen Leptonen sind scharf. φ ist keine Unschärfe, sondern ein fester Drehwinkel. φ bleibt Messzahl, die Ruheregel gilt wieder.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/richtung_mischung_h294/Ergebnis_H294_Richtung_Mischung.md)
+
+### OP3: Sitzt der Kern nur mit einer gewissen Wahrscheinlichkeit bei 45°? (29.11.2026, Test H292/k509)
+**Widerlegt** (Vorab 1094980 mit Nachtrag 30a28d8; Kandidaten blind, Sätze nicht blind; Python und Wolfram stimmen überein). Anlass: Fragen des Autors vom 29.11.2026, auch ob β_sym die Wahrscheinlichkeit sein könnte.
+- Aufbau: Kernwinkel κ = π/4 − ε mit einer Verteilung; die Richtungsphase folgt mit der Kopplung m (⅓ starre Familie aus H247; 1, 2, 3 Monome der Produktformel aus H290). Drei Lesarten: Feldmittel, Überlagerung mit Amplituden (auch Gegenvorzeichen), Mischung der Massen.
+- Symmetrische Streuung um 45° erzeugt im Feldmittel und in der Überlagerung exakt kein φ. Die Verteilung müsste einseitig sein.
+- Koide hält den Kern scharf: Aus |K − ⅔| ≤ 2σ_K folgt eine Streuung von höchstens 0,32° (Überlagerung) oder 0,08° (Mischung). Der Versatz der Richtung beträgt 2,27°.
+- Einseitig heißt Koide verletzen: Nimmt die Richtung den Kern mit, dann ist K − ⅔ = −(2/(3m))·φ in führender Ordnung, also 1700 bis 12 500 σ_K. Für m = 1 hängt K exakt nur von φ ab (K = 0,6422 bei φ = x), für jede Verteilung.
+- Festgeschriebene Kandidaten (blind): 5984 Verteilungen aus 16 Lagen (anderes Vakuum, Achsen, Raster π/12, Koide-Zahlen, ½ + J, Zählregel) und 23 Gewichten (Spinor-Hälfte, ℤ₃, G, HS-Stufen, Zählregel, β_sym). Kein Treffer; kein Kandidat in beiden weiten Fenstern. 14 liegen im 1-%-Fenster für φ (erwartet 9 bis 10), alle mit K zwischen 0,49 und 0,65.
+- β_sym als Wahrscheinlichkeit (2560 Kandidaten mit β_sym, β_sym², (1 ± β_sym)/2, p₁, 1/γ_L und Komplementen): kein Treffer. Am nächsten in φ: β_sym² mit cos²κ₁ = ⅔ (−0,08 %, K = 0,605) und β_sym mit κ₁ = 30° (−0,65 %, K = 0,608).
+- Rückwärts: Zwei-Punkt-Lösungen für φ = x und K = ⅔ gibt es nur mit einem Gewicht weit weg von 45° (zum Beispiel 7,3 % bei −52,9°), nie „leicht daneben“, und keine stimmt mit einem Strukturwert überein.
+- Folge: φ bleibt Messzahl, die Ruheregel gilt wieder. Neu als notwendige Bedingung: Was φ erzeugt, muss den Kern auf 0,3° bei 45° lassen, also eine reine Richtungsdrehung sein.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_streuung_h292/Ergebnis_H292_Kern_Streuung.md)
+
+### OP3/OP4: Welche Phasen sind messbar? Vierer-Summen in der Mischung (29.11.2026, Erkundung H291/k508)
+**Widerlegt** nach der Vorab-Regel (Vorab d7c2cd8; Erkundung mit festen Fragen, teils blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H290, vom Autor gewählt. Gefallen ist die Vermutung „Tripel und Vierer sind alles“; sie wurde nach der Vorab-Notiz, aber vor dem Lauf auf Papier als falsch erkannt.
+- Aufbau: Felder entlang der sieben Einheiten von Im 𝕆 mit freien Phasen α_a. Jedes Wort ist ein Monom; „sichtbar“ heißt, die Kombination erscheint im Kern span{1, e₈}.
+- Der Satz (nachträglich, exakt für alle 127 Teilmengen): Sobald drei Felder nicht auf einer Geraden der Fano-Ebene liegen, ist genau das sichtbar, was die 24 diagonalen Automorphismen von 𝕊 fest lassen. Die Gruppe ist ℤ₃ × (ℤ₂)³: das ℤ₃ der Kopien (H241) und die Vorzeichenwechsel auf den Komplementen der Geraden. Liegen alle Felder auf einer Geraden, ist nur die Tripel-Summe sichtbar.
+- Gitter (blind bestätigt): Die sieben Tripel-Summen erzeugen ein Gitter Λ mit ℤ⁷/Λ = ℤ₂ × ℤ₂ × ℤ₆ (Ordnung 24).
+- Vierer: Eine Vierer-Summe α_a + α_b − α_c − α_d ist die Differenz zweier Tripel-Summen durch eine gemeinsame Richtung, die herausfällt. Es gibt 21. Sie haben Ladung 0 unter der gemeinsamen Drehung und sehen den Kopien-Kreis nicht.
+- Neu: Drei Felder, die kein Quaternion-Tripel bilden, zeigen ab Grad 6 die doppelte Differenz 2(α_a − α_b) und die Sechser-Summe 2(α_a + α_b + α_c); sie sehen vom Kopien-Kreis ein ℤ₆.
+- Mischung (blind bestätigt): Für zwei Sektoren mit Brannen-Belegung (H242) kommen nur Ladungen 0 und 3 vor. Alle Summen mit Ladung 0 sind vom gemeinsamen Versatz φ unabhängig; am Registerpunkt sind ihre Werte Vielfache von π/12. φ steht nur in den Tripeln, als 3φ. Vierer-Summen können φ nicht festlegen.
+- Lesart der Setzung H273: „Gemeinsamer Versatz“ heißt, dass der Versatz eine einzige Phase von ℂ⁷ gegen den Kern ist; alle Summen mit Ladung 0 bleiben am Baum. Das ist eine Umformulierung, keine Begründung.
+- Die Mischung des Modells liest über die Kopien-Amplituden mehr, als im Kern messbar ist (N̂ aus H173 hängt von δ_ν mit den Ordnungen 1 und 2 ab); dafür braucht sie eine Kopie als Bezugsrichtung.
+- Folge: φ bleibt Messzahl. Register unverändert, OP3 und OP4 offen. Die Notiz enthält die Bilanz der Setzungen zu H290/H291.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierer_summen_h291/Ergebnis_H291_Vierer_Summen.md)
+
+### OP3: Kopien als reelle Formen von ℂ⁷, und was das für φ heißt (29.11.2026, Test H290/k507)
+**Trägt teilweise** (Vorab 70fee28; Teil A nicht blind, Phasen-Teil und φ-Teil blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 2 aus H289, vom Autor gewählt.
+- Sprache: Der Kern span{1, e₈} ist ℂ, die 14 übrigen Richtungen von 𝕊 sind ℂ⁷ = Im 𝕆 ⊗ ℂ (H289). Das ganze Produkt ist eine Formel: (z₁ + w₁)(z₂ + w₂) = [z₁z₂ − h(w₁, w₂)] + [z̄₁w₂ + z₂w₁ + conj(w₁ × w₂)], mit der hermiteschen Form h und dem komplex fortgesetzten Kreuzprodukt von Im 𝕆.
+- Ein Bild für fünf Befunde (exakt): Die drei Kopien sind die reellen Formen e^{iθ}ℝ⁷ mit θ = kπ/3, die das konjugierte Kreuzprodukt erhält (H237); der Anteil außerhalb gibt die Leck-Energie 42 sin² 3θ (H238); die Phase e^{2πi/3} und die Konjugation sind Automorphismen und erzeugen das S₃ (H241; unter den Phasen bis n = 12 nur n = 3); der Spin-Lift G ist −i/2 auf ℂ⁷ und −3i/2 auf dem Kern (H247); Nullteiler sind die Nullvektoren w·w = 0 (H289).
+- Am Rand (nicht blind): Ein Feld F = z + u_δ(p) erfüllt (F/√2)³ = −1 für jede Phase δ genau dann, wenn der Kern bei ±45° steht. Die Lage, die H247 aus K = ⅔ abliest, heißt in dieser Sprache: Das Feld ist eine sechste Einheitswurzel. Das ist eine andere Schreibweise, keine Herleitung von K = ⅔.
+- Messbare Phasen (blind): Eine einzelne Brannen-Phase ist in keinem Wort eines Feldes sichtbar. Im Kern erscheint nur die Summe α₁ + α₂ + α₃ über ein Quaternion-Tripel. Über den festgeschriebenen Umfang hinaus (nachträglich) kommen bei vier Feldern ab Grad 4 Vierer-Summen der Art α₁ + α₂ − α₃ − α₄ dazu; die Erwartung „nur Tripel“ war unvollständig.
+- Versatz φ (blind, mit Trefferregel): Für die Sektorfelder mit δ_Im = π/12 − φ und δ_Re = π/6 − φ und Kern bei ±45° ist die festgeschriebene Kandidatenmenge (Nullstellen und Extrema aller 548 Wörter bis Grad 5 je Variante in (0, π/12)) leer. Der Kernanteil ist flach. Jede Richtung trägt genau eine Harmonische mit fester Phase; Nullstellen und Extrema liegen nur bei π/12, π/8, π/6 und um π/4 verschoben. Nachträglich bis Grad 7 geprüft (20132 Wörter), ebenfalls leer.
+- Folge: φ bleibt Messzahl, die Ruheregel gilt wieder. Register unverändert, OP3 offen, keine Companion-Runde.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md)
+
+### Turm: Welche Struktur hat die Leck-Scherung? (29.11.2026, Erkundung H289/k506)
+**Trägt teilweise** (Vorab fd668ba; Erkundung mit festen Fragen, teils blind; Python und Wolfram exakt stimmen überein). Anlass: Weggabel 3 aus H287, vom Autor gewählt. Die Erkundung sucht keinen weiteren Grund für K = 2.
+- Ausgangspunkt (H287): Für zwei Nullteiler von 𝕊 mit x·y = 0 ist der Durchgang M = L_x L_y nilpotent (M³ = 0) und gleich dem negativen Assoziator.
+- Aufbau (blind): M bildet mit seiner Transponierten Mᵀ = L_y L_x ein exaktes sl(2)-Tripel, [[M, Mᵀ], M] = 2M bei N(x) = N(y) = 1. 𝕊 zerfällt in zweimal Spin 1, viermal Spin ½ und einen ruhenden Rest. Der ruhende Rest ist genau span{1, e₈}, der Kern aus H237. Singulärwerte von M: viermal √2, viermal 1. Gilt für alle 336 Paare von Basis-Nullteilern (exakt) und 200 allgemeine Paare.
+- Scherung erster Stufe: Der doppelte Durchgang M², das Produkt L_x L_y R_x R_y und der Spin-½-Anteil von M haben Quadrat 0. Sie tragen die Wandalgebra (+, −) aus H276/H277 mit einem Spiegel-Element (symmetrisch, Quadrat +1), einem Verdrehungs-Element (antisymmetrisch, Quadrat −1) und der Scherung als Einbahn-Teil, obwohl im Turm keine Wand gespiegelt ist. Das Spiegel-Element ist ein Operator, keine Wand; die Spannung aus k452 bleibt.
+- Stufen (blind): zwei Wände M = 0; drei Wände mit Spiegel Scherung erster Stufe (48 von 72 Paaren, sonst M = 0); vier Wände immer Scherung zweiter Stufe; fünf Wände 3696 von 5040 Paaren Scherung, 1344 nicht nilpotent.
+- Gruppen: Die 84 Basis-Nullteiler bilden sieben Gruppen zu je zwölf, eine je Einheit von 𝕆 (die Box-Kites der Literatur), ohne Dreiecke. Nachträglich: Alle Scherungen vertauschen mit der Vierteldrehung J des Kreises aus H237. Die 14 Richtungen außerhalb von span{1, e₈} sind damit ℂ⁷ = Im 𝕆 ⊗ ℂ, die Nullteiler sind die Nullvektoren der komplexen quadratischen Form, und die Scherungen erzeugen genau sl(7, ℂ) (Dimension 96; schon eine Gruppe erzeugt alles).
+- Kopien und Leck-Energie: Die Scherung hängt von der gemeinsamen Phase des Paares nicht ab; sie ist unter der ganzen Kreisdrehung unverändert und sieht die drei Kopien und ihr ℤ₃ nicht. Die Assoziator-Energie ist auf dem Kreis konstant (1344). Die Leck-Energie 42 sin² 3θ aus H238 misst etwas anderes, nämlich die fehlende Abgeschlossenheit eines Richtungsraums.
+- Kein Stabilitätsrand: Auf dem Weg von einer Kopie zum Nullteiler ist das Maß q = 2(1 − t²)²/(2 − t² + 2t⁴) nie negativ und berührt die Null nur. Der Überschuss der Drehung über die Verzerrung ist 32 ‖x·y‖². Bei K = 2 (H280, H284, H286) wechselt u² dagegen das Vorzeichen.
+- Was der Bestand vorgibt: nichts, was diese Scherung zur Wand zu M macht. Der lineare Fluss des Spin-½-Anteils bei der Tiefe ½ ln 3 gibt 0,549306; das ist die Lesart aus H276 und zählt nach der Vorab-Notiz nicht als Herleitung.
+- Register bleibt beim Zählpostulat, OP1 offen. Weggabel in der Notiz (Empfehlung: anhalten). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/leck_scherung_h289/Ergebnis_H289_Leck_Scherung.md)
+### OP1: Woher kommt die Eingabe ½ der Wandtiefe? (29.11.2026, Test H288/k505)
+**Trägt teilweise** (Vorab 6d49b0d; Identität nicht blind, Turm und Zählregeln blind; Python und Wolfram stimmen überein).
+- Anlass: Die Lesart β = ½ ln 3 braucht zwei Setzungen, u² = 0 und die Eingabe ½ (tanh der Tiefe = ½). Die zweite war seit H271 ohne Herkunft.
+- Quelle: Der Kopienwechsel der Feldgleichung ist G = −L(e₈)(½ + J) (H247, H274). In der Ebene (1, J) hat ½ + J genau die Rapidität artanh ½ = ½ ln 3 und den Betrag √3/2. Die ½ ist das Gewicht von Links- gegen Rechtsmultiplikation im Spin-Lift, also die Spinor-Hälfte; 3 : 1 ist das Verhältnis der Ladungen von Kern und Richtungen.
+- Damit sind der Spektralversatz ½ (H270), die Ladungen 3/2 : ½ (H247) und die Spiegel-Lesart ½ (H276) dieselbe Zahl. Der Fixpunkt b = ½ aus k395 und die glatte Zählregel (k396) geben sie auf einem zweiten Weg.
+- Blind: In allen 28 nicht assoziativen Wandmustern (Dimension 8, 16, 32; auch mit Spiegelwand außen) erzwingt die Verflechtung eindeutig die Gewichte ½ : 1. Nur in Dimension 4 bleibt das zweite Gewicht frei. Die Übertragung auf die Spiegelwand, in H278 gesetzt, ist ab drei Wänden Folge.
+- Nachträglich: −G² = 2C + ¼ mit dem Kompensator C, also |G| = j + ½ (j = 1 auf dem Kern, j = 0 auf den Richtungen). Die Weggabel „glatte Fläche j + ½ oder Casimir-Fläche“ ist die Weggabel „Dirac-artig oder Laplace-artig“.
+- Was fehlt: Der Bestand legt M über das Zählpostulat mit Casimir-Fläche fest (1/γ_L = 0,5363, nicht ½). Dass die Wand zu M die Rapidität von G trägt, bleibt gesetzt. Die beiden Setzungen treten nur paarweise auf: Im Fenster liegen „Casimir + Regel des Bestands“ und „j + ½ + Null-Fluss“, die gemischten Paare nicht.
+- Trefferdichte: 5 von 12 Verhältnissen des Bestands liefern ½, ⅓ oder 3; es zählt der Typ der Quelle, nicht die Zahl.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md)
+### OP1: Ist die Haftung eine Nullteiler-Eigenschaft, die der Turm vorgibt? (29.11.2026, Test H287/k504)
+**Trägt teilweise** (Vorab 7343bce; teils blind; Python und Wolfram stimmen überein). Die Erwartung war „widerlegt“; ein blinder Teil ging anders aus.
+- Anlass: H286 las u² = 0 als „die Strömung haftet“, algebraisch „u hat einen Kern“. Nullteiler stehen im Turm (H239, H240). Berichtigung vorweg: Die einfache Fassung war schon in H277 verneint (Kontrolle am Sedenion-Nullteiler e₁ + e₁₀); der Vorschlag in H286 hatte das übersehen.
+- Bis drei Wände, alle Vorzeichenmuster: „L_u hat einen Kern“, u² = 0 und L_u² = 0 sind dasselbe (keine Ausnahme; symbolisch für alle acht Muster bei drei Wänden). Das gibt es nur mit einer Spiegelwand.
+- Sedenionen: Ein Nullteiler ist dort eine Drehung mit ruhendem Unterraum (L_x antisymmetrisch, Kern 4, Drehraten √2 und 2), also Haftung ohne Scherung, wie eine Drehung um eine Achse. Die Gleichwertigkeit endet bei vier Wänden, zusammen mit der Alternativität.
+- Blind, neu: Der Durchgang durch zwei Wände, die sich auslöschen (x·y = 0), ist in 𝕊 immer nilpotent: M = L_x L_y hat Rang 8, M² Rang 2, M³ = 0, für alle 336 Paare von Basis-Nullteilern (exakt). M ist der negative Assoziator, also das Leck aus k452 als Abbildung. Der Fluss ist auf einem Teil linear, auf einem Teil quadratisch in der Tiefe.
+- Was der Bestand vorgibt: nichts davon. Eine Spiegelwand kommt nur aus der stabilen Trennung (k449); die Leck-Energie (H238) wird im Bestand minimiert, nicht verlangt; ein Produkt zweier Multiplikationen als Erzeuger der Feldregel steht nirgends.
+- Nebenbefund: „u ist Nullteiler“ allein gibt in der Zwei-Wand-Algebra nur u² ≥ 0 (Lesart ≤ ½ ln 3); u² = 0 folgt erst mit „u rein imaginär“.
+- Die Notiz enthält die Bilanz der Setzungen H284 bis H287: Die Setzung u² = 0 hat viermal den Namen gewechselt (kleinste Verdrehung, gleiche Gewichte, Haftung, Leck) und ist nicht begründet; das Ziel ½ ln 3 ist selbst gesetzt. Empfehlung an den Autor: den Strang „Grund für K = 2“ anhalten.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/nullteiler_haftung_h287/Ergebnis_H287_Nullteiler_Haftung.md)
+### OP1: Folgt das gleiche Gewicht von Schub und Drehung aus der Strömungslehre? (29.11.2026, Test H286/k503)
+**Trägt teilweise** (Vorab e790a0c; überwiegend nicht blind; Python und Wolfram stimmen überein). Anlass: Frage des Autors nach H285.
+- Wörterbuch (exakt): Liest man die Feldregel ψ′ = u ψ als ebene, volumentreue Strömung, so ist die Wandalgebra die Algebra der Geschwindigkeitsgradienten. Die Drehung i ist der Wirbel, Spiegel und Schub (j, k) sind die Verzerrung. Das Okubo-Weiss-Maß ist Q = −u². Die Zuordnung ist keine Wahl: Die Killing-Form ist auf i negativ, auf j und k positiv.
+- K = 2 (u² = 0) ist damit die einfache Scherströmung (Couette), bei der Wirbelstärke und Verzerrungsrate gleich groß sind.
+- Haftbedingung (Satz): Haftet eine volumentreue Strömung an einer Wand, so ist dort u² = 0, ohne Feinabstimmung, in zwei und drei Dimensionen. Für die lineare Feldregel ist das der ruhende Zustand aus H284 in anderer Sprache; der Grund der Haftung (Zähigkeit) steht nicht im Bestand.
+- Rayleigh-Kriterium: Der Rand der Stabilität aus H284 ist das Rayleigh-Kriterium einer rotierenden Scherströmung; H280 ist eine Verzerrung mit gedrehten Hauptachsen, der Anteil K/2 ist der Coriolis-Anteil des mitgedrehten Rahmens.
+- Relaxation auf den Rand (blind): In einem Minimalmodell mit Antrieb, Rückwirkung und Dämpfung ν endet die Wand auf allen 72 Gitterpunkten über der Schwelle bei u² = ν² (Abweichung 4·10⁻¹²), unabhängig von den übrigen Parametern; darunter bleibt sie, wo sie ist. Die frei gewählten Kosten der Verdrehung aus H284 entfallen. Die Lesart läge dann bei oder knapp unter ½ ln 3 (im Fenster für ν/m ≤ 0,065), auf der anderen Seite als das Zählpostulat.
+- Scheitern: Beltrami-Strömung bindet K nicht an m. Kelvin-Helmholtz an der tanh-Wand gibt die neutrale Wellenzahl α_c = m; ein Treffer verlangt einen gewählten Faktor 2.
+- Grenzen: Zähigkeit, Antrieb und Dämpfung stehen nicht im Bestand; die Relaxation braucht viele Wandtiefen. Möglicher Anschluss an den Bestand: Haftung heißt „u ist Nullteiler“, und Nullteiler stehen im Turm (H239, H240); nicht geprüft.
+- Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md)
+### OP1: Trägt der Rand der Stabilität bei endlicher Wandtiefe, und folgt das gleiche Gewicht aus Bekanntem? (29.11.2026, Test H285/k502)
+**Trägt teilweise** (Vorab fc54a17; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: H284 gab K = 2m als Rand zwischen exponentiellem und beschränktem Fluss, aber nur für eine unendlich lange Wendel und mit einem neuen Minimalprinzip. Überträgt sich das auf die Tiefe ½ ln 3, und folgt „kleinste Verdrehung“ aus G, Casimir-Energie oder Zählregel?
+- Neuer Befund: Auf der Höhenlinie des Zustands (t = tan(θ/2), Frames R 0, M β_sym, P 1, T 1/β_sym) wirken die beiden Routen aus r70.2(d) als Möbius-Abbildungen: der Schub als t ↦ (t + tanh η)/(1 + t tanh η), die Dualitätsdrehung als t ↦ (t + tan α)/(1 − t tan α). Ihre Erzeuger bilden mit der Dehnung genau die Wandalgebra aus H276 bis H280 (eine Drehung, zwei Spiegel). Der Null-Fluss (u² = 0, K = 2) ist dort der Fluss, in dem beide Routen gleich gewichtet sind: t = s, also Lesart gleich Tiefe.
+- **Berichtigung zu H284:** Die Aussage „der Schub aus r70.2(d) ist nicht die Einheit k der Wand, die Spur aus H277 ist geschlossen“ gilt nur im Feldraum (dort vertauschen die Routen). Auf der Höhenlinie sind Schub und Drehung die Einheiten k und i. Offen ist das Gewicht der Routen.
+- Voraussetzung dabei: Nach jedem Schritt wird wieder ein reiner Zustand derselben Höhe genommen („ein Frame ist eine Höhe“). Ohne das friert die Drehung ein. Als Dynamik ist das gesetzt.
+- Endliche Tiefe: keine scharfe Bedingung. Aus den vier Frames folgt nur B/A > −0,3018 (T muss erreichbar sein); das Fenster der W-Masse [−0,0042; +0,0086] liegt ganz darin. Eine obere Schranke käme erst von einer Leiter länger als 30,8 Wandtiefen.
+- Gewicht aus Bekanntem: nein. Die Casimir-Summe macht eine Verdrehung nur mit Fermionen-Vorzeichen teuer, und die Statistik je Frame ist OP1 selbst. G erhält u² (H278). Die Zählregel enthält keine Größe für das Gewicht. Von sieben festen Gewichten liegt nur 1 : 1 im Fenster, und das ist die Setzung aus H276 in neuer Gestalt.
+- Stand: Die Setzung „K = 2“ heißt jetzt „die zwei Routen aus r70 zählen gleich“. Sie ist an den Bestand angeschlossen, aber nicht begründet. Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rand_der_stabilitaet_h285/Ergebnis_H285_Rand_der_Stabilitaet_Hoehenlinie.md)
+### OP1: Was bindet die Drehrate der gekräuselten Wand an die Spiegelstärke? (29.11.2026, Test H284/k501)
+**Trägt teilweise** (Vorab f4ab274; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: H280 gab u² = m² − K²/4 für eine Wand, deren Spiegelrichtung sich mit der Rate K dreht. Null ist das genau bei K = 2m. Gibt es einen Grund für K = 2m?
+- Fünf Kandidaten, Liste vorab fest. Windungszahl: scheitert (ein fester Drehwinkel über die Tiefe gibt K = 2,86; 5,72; 11,44). Stationarität: Ein im mitgedrehten Rahmen ruhender Zustand existiert genau bei K = 2m, das ist aber dieselbe Aussage wie u² = 0. Selbstkonsistenz mit G: Der Fluss ist genau bei gleichem Gewicht beider Wandeinheiten linear; G legt das Gewicht nicht fest. Zwei Routen aus r70.2(d): In der Darstellung von r70 vertauschen Schub und Dualitätsdrehung, ihre Summe ist eine Schraube und kein Null-Element.
+- Rand der Stabilität: K = 2m trennt exponentiellen von beschränktem Fluss. Mit einer beliebigen wachsenden Kosten der Verdrehung und einer Strafe für exponentielles Wachstum liegt das Minimum exakt bei K = 2m, mit Knick, für ein offenes Gebiet der Parameter (b/a > 4m). Das ist keine Feinabstimmung mehr.
+- Grenzen dieses Mechanismus: Er gilt für die unendlich lange Kreis-Wendel. Bei der Wandtiefe ½ ln 3 (0,17 Ganghöhen) gibt es keinen Knick. Bei elliptischer Wendel liegt der Rand woanders (2,0985 bei 1 : 1,1), und die Lesart ist nicht mehr gleich der Tiefe. „Kleinste Verdrehung“ ist ein neues Prinzip.
+- Nachträglich: Stabilität allein verlangt K ≥ 2m, also mit der Tiefe ½ ln 3 eine Lesart ≥ 0,549306 (m_W ≥ 80,3572 GeV). Einseitige Schranke unter den Setzungen des Strangs, kein Test.
+- Die Notiz enthält eine Bilanz der Setzungen von H271 bis H284. Register bleibt beim Zählpostulat, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md)
+### OP1/OP3: Welche Lesart gilt bei u² ≠ 0? (29.11.2026, Test H282/k499)
+**Widerlegt** (Vorab 3ba0ede; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: H281 gab für die Zuordnung „Im = Verdrehung, Re = Spiegel“ zwei Zahlen, eine knapp außerhalb und eine innerhalb des Fensters der W-Masse. Welche gilt?
+- Hergeleitet (exakt): Es sind keine zwei Normierungen, sondern zwei Auslesen. H276 liest vom Lichtpunkt P aus, H277 von einer Seite aus. Für u = t i + m k gibt die erste m·T, die zweite (t − m)·T. Beim reinen Spiegel stimmen sie überein, bei u² = 0 unterscheiden sie sich um den Faktor 2.
+- Sieben feste Auslesen, Bedingungen vorab: Anschluss 1 (H275), bei φ = 0 Lesart gleich Tiefe, keine Wahl nach φ, Verhältnis zweier Amplituden. Drei sind zulässig.
+- Ergebnis mit dem gemessenen φ: von P aus β = tanh(p tan 2φ)/tan 2φ = 0,548959 (m_W = 80,3421 GeV, −2,58σ); von der Seite aus β = 0,537511 (Abweichung erster Ordnung in φ, −66σ). Keine zulässige Auslese liegt im 2σ-Korridor. Von P aus fehlen 0,6σ bis zur Grenze; ein Ausschluss bei 3σ ist das nicht.
+- Die Lesart im Fenster aus H281 (0,549220) verlangt Seiten, die sich um 2φ mitdrehen.
+- Folge: Die Struktur aus H281 bleibt stehen. Wer sie annimmt, muss die Lesart ½ ln 3 aufgeben oder die mitgedrehten Seiten begründen. Register bleibt beim Zählpostulat, φ bleibt Messzahl. OP1 und OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md)
+### OP1/OP5: Ganghöhe der gekräuselten Wand als Skala (29.11.2026, Test H283/k500)
+**Widerlegt** (Vorab 41500c4; Teil A nicht blind, Teil B eingeschränkt blind; Python und Wolfram stimmen überein).
+- Frage: H280 gibt bei K = 2 eine Ganghöhe von 5,72 Wandtiefen, die erste Länge im Modell. Folgt daraus eine Skala für Massen oder für Λ?
+- Hergeleitet (exakt): Alle Lesarten der Wand bleiben gleich, wenn man Länge, Spiegelstärke und Drehrate zusammen umskaliert. Die Ganghöhe ist π mal die Einheit der Wand (1/Spiegelstärke), und diese Einheit hat im Bestand keinen Wert. Die Ganghöhe ist also keine eigene Länge und enthält keine neue Zahl (sie ist die Setzung K = 2 als Länge).
+- Dimensionslose Hierarchien (36 Vergleiche, Liste vorab fest: Potenzen und Exponentiale von π und 2π/ln 3 gegen Lepton-Massenverhältnisse, ln(M_Pl/v), ln(Λℓ_P²)): kein Treffer; am nächsten R³ = 187 gegen m_μ/m_e = 207. Moden längs der Wendel haben nur Massenverhältnisse 2n.
+- Nachträglich: 49 Windungen träfen ln(Λℓ_P²) nur mit K = 2,00276; das ist einstellbar (freie ganze Zahl), keine Vorhersage.
+- r56 bleibt (keine eigene Skala im Bestand), Register beim Zählpostulat, OP1 und OP5 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/ganghoehe_skala_h283/Ergebnis_H283_Ganghoehe_als_Skala.md)
+
+### OP1/OP3: Sektortausch und Seitentausch der Wand (29.11.2026, Test H281/k498)
+**Trägt teilweise** (Vorab b816735; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage des Autors: Was ist, wenn man das Linke über das Rechte legt, also den Tausch der beiden Lepton-Sektoren (H225) und den Seitentausch der Wand (H277) als dieselbe Symmetrie liest?
+- Aufbau: Die Kopplungen der beiden Sektoren (c_Im = i c_Re bei gleicher Stärke) werden als ein Element der Zwei-Wand-Algebra gelesen. Der Sektortausch ist dann in allen 16 geprüften Einbettungen eine einfache Operation der Wand.
+- Sektoren als Seiten: Der Sektortausch ist genau ein Seitentausch (Ad(k)). Der Fixpunkt π/8 ist dann der reine Spiegel, und der Datenpunkt liegt weit von der Wand ohne Rückweg (Lesart 0,519 bzw. 0,538 statt 0,549).
+- Im-Sektor als Verdrehung, Re-Sektor als Spiegel: Der Sektortausch ist die Multiplikation mit der Spiegeleinheit. Die Sektorstruktur aus H170 ist dieselbe Aussage wie „Spiegel und Verdrehung gleich stark“ (H276). φ ist der Rest: K = 2 cos 2φ, bei φ = 0 ist u² = 0. Mit dem gemessenen φ gibt die Normierung aus H276 β = 0,548961 (außerhalb, −2,6σ), die aus H277 β = 0,549220 (innerhalb, −1,2σ). Nach dem vorab festen Kriterium zählt das nicht.
+- Bindung: Der gemeinsame Winkel ist eine Linksmultiplikation, der Winkelabstand eine Rechtsmultiplikation. G mit seinem Rechtsgewicht würde die Sektoren im Verhältnis −3 : 1 auseinanderdrehen, gegen die Daten. Ein Zusammenhang erster Ordnung zwischen φ und β_sym besteht nicht.
+- Gesetzt: die Einbettung, die Lesart als Erzeuger an der Wand, die Normierung. Register bleibt beim Zählpostulat, φ bleibt Messzahl. OP1 und OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md)
+### OP3: φ durch die HC-Schleife (29.11.2026, Test H279/k496)
+**Widerlegt** (Vorab 2410b8a; Teile A1/A2, B0, B1 nicht blind; Python mit Qiskit und Wolfram stimmen überein).
+- Frage: Folgt der gemeinsame Versatz φ = 0,0395773 aus dem HC (der selbstjustierenden HC-Schleife aus k395/k396)?
+- Schleife: Die Schleife vergisst φ. Ihr Fixpunkt ist b*(α) = 1/(1 + 2 sin α), und der einzige Winkel-Fixpunkt ist α = π/6. Wie man φ auch einspeist, heraus kommen nur π/24, π/12, π/8, π/6. Als kleine Störung eingespeist trifft φ auch β_sym nicht (bestenfalls +1,1 %).
+- Tausch: Ein HC entlang der Sektor-Achse erhält den Sektortausch. Nur ein selektiver Kollaps auf einer anderen Achse bricht ihn, über Gewichte ≥ 0. Dann liegt das Minimum zwischen π/12 und π/6 (den freien Endpunkten aus H273). Für φ bräuchte es das Gewicht −1,606, also eine Überlagerung mit Gegenphase statt einer Messung.
+- Bindung: Der Überlapp der Sektor-Vakua ist cos²((δ_Im − δ_Re)/2). Er ist bei gleichen Spektren am größten und verstärkt damit die Drift. Ein gesetzter Bindeterm cos 2Δ bindet erst ab etwa 35|q| und führt dann wieder auf π/8.
+- φ bleibt die eine Messzahl des Leptonbilds; für Fable notiert: Gibt es eine Interferenz der Sektor-Vakua mit Gegenvorzeichen? OP3 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_schleife_phi_h279/Ergebnis_H279_phi_durch_HC_Schleife.md)
+### OP1: Gekräuselte Spiegelwand (29.11.2026, Test H280/k497)
+**Trägt teilweise** (Vorab 48bda9c; teilweise nicht blind; Python und Wolfram stimmen überein).
+- Frage des Autors: Was passiert, wenn die Spiegelwand nicht glatt, sondern gekräuselt ist?
+- Hergeleitet (exakt): Dreht sich die Spiegelrichtung gleichmäßig mit der Rate K, so ist der Erzeuger im mitgeführten Rahmen u = j + (K/2) i mit u² = 1 − K²/4. Die Kräuselung wirkt wie eine Verdrehung der Stärke K/2. Bei K = 2 ist u² = 0 und das Verhältnis gleich der Tiefe (½ ln 3 = 0,5493).
+- Eine Kräuselung ohne Drehsinn tut das nicht: Sinusförmig bleibt u² ≥ 0 auf der ganzen Karte, und wo es null wird, wirkt die Wand gar nicht. Schwankung der Tiefe quer zur Wand senkt die Spiegel-Lesart (½ − (3/8)σ²). Zufällige Rauigkeit lässt den Spiegel bestehen, nur schwächer.
+- Kandidaten für K aus dem Bestand (fünf, vorab fest): ½, 1, 3/2, 3 liegen außerhalb; K = 2 trifft, ist aber die Setzung „Verdrehung so stark wie der Spiegel“ aus H276 in anderer Gestalt. Die W-Masse lässt K ∈ [1,9958; 2,0086].
+- Offen in neuer Gestalt: Was bindet die Drehrate der Spiegelrichtung an die Spiegelstärke? Die Ganghöhe wäre 5,72 Wandtiefen (Bezug zu OP5 ungeprüft).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md)
+
+### OP1: Links-Asymmetrie von G und die Wand ohne Rückweg (29.11.2026, Test H278/k495)
+**Trägt teilweise** (Vorab ef9f1f8, Nachtrag 400f244; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: Unterscheidet der Kopienwechsel-Erzeuger G = −½ L(e₈) − R(e₈) (H267, −3 : 1) die beiden Seiten der Wand, und erzwingt er B = 0?
+- Äußere Einheit als Verdrehung (der Fall von H267): keine Unterscheidung. G ist antisymmetrisch, hat keinen Jordan-Block, und ein Seitentausch lässt es fest.
+- Äußere Einheit als Spiegel (Lesart der Wand zu M aus H276): G hat die Eigenwerte ∓3/2 auf den beiden Seiten und ∓½ auf Hinweg und Rückweg. Die Einbahn-Richtungen sind genau die Eigenrichtungen von G; bei drei Wänden bestehen beide Eigenräume (je dreidimensional) ganz aus Null-Elementen. Jeder Seitentausch schickt G auf −G.
+- Kein Zwang: G erhält u² = −AB. Der Rückweg skaliert relativ zum Hinweg wie e^t, wird aber nie exakt null; welche Richtung bleibt, hängt an der Flussrichtung, die nicht im Bestand steht.
+- Zahlen: Die wörtliche Lesart −3 : 1 (B/A = −1/3 oder −3) liegt weit außerhalb des Korridors. Bis ins Fenster der W-Masse braucht es mindestens 4,75 e-Falten. t = 2π läge 3,7·10⁻⁶ neben dem Zählpostulat; nach dem vorab festgelegten Kriterium kein Treffer, und vier von zehn Kontrollwerten liegen im Korridor.
+- Gesetzt: die Übertragung von G auf eine Wand mit Spiegeleinheit. Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md)
+
+### OP1: Kein Grund im Bestand für u² = 0; Wand ohne Rückweg (29.11.2026, Test H277/k494)
+**Widerlegt** (Vorab 23d4452; überwiegend nicht blind; Python und Wolfram stimmen überein).
+- Frage: Gibt es einen Grund dafür, dass an der Wand zu M gerade u² = 0 gilt (verbleibende Setzung aus H276)?
+- Hergeleitet: Der Erzeuger an der Wand zerfällt in Hinweg und Rückweg, u = A n₊ + B n₋ mit u² = −AB. u² = 0 heißt: kein Rückweg. Dann ist das Verhältnis exakt gleich der Tiefe. Die drei Lesarten der Tiefe ½ ln 3 sind B/A = −1 (½), 0 (0,5493) und +1 (0,6122).
+- Kandidaten: Stabilität gibt nur die Ungleichung AB ≥ 0 (u² = 0 ist ihr Rand). Selbstdualität liegt bei √2 − 1, außerhalb. Dephasierung friert den Fluss ein. Eine Regel mit Projektor gibt B = 0 nur als Annahme.
+- Dagegen: Die Frame-Gleichberechtigung (als Tausch der beiden Seiten) und die Erhaltung der Intensität verlangen |A| = |B|, also Spiegel oder Verdrehung, nicht den Einbahn-Fall. Diese Übertragung der beiden Prinzipien auf den Erzeuger an der Wand ist eine Lesart.
+- Folge: Die Lesart β_sym = ½ ln 3 braucht eine Wand ohne Rückweg als eigene, symmetriebrechende Annahme. Die W-Masse lässt B/A ∈ [−0,0042; +0,0086]; das Zählpostulat entspräche B/A = +0,0018 (Umrechnung, keine Herleitung).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md)
+
+### OP1: Feldregel an den Wänden, Null-Einheit und linearer Fluss (29.11.2026, Test H276/k493)
+**Trägt teilweise** (Vorab b119f60; überwiegend nicht blind; Python und Wolfram stimmen exakt).
+- Frage: Folgt die Setzung aus H275 („innerer Feldwert = Lage in der äußeren Wand“) aus der Feldregel ψ′ = u w ψ?
+- Hergeleitet: An einer Spiegelwand (j² = +1) gibt die Regel tanh der Tiefe, an einer Verdrehung (i² = −1) tan. Der Wechsel zwischen den Basen (1, j) und ½(1 ± j) ist die bisher gesetzte Regel x = (1−b)/(1+b); die Frames P, M, R, T liegen auf einem Fluss mit der Rapidität −ln β_sym (unter der Lesart, dass die Kompensator-Einheit die Spiegeleinheit ist).
+- Hergeleitet: Sind Spiegel und Verdrehung gleich stark, ist u² = 0 und das Verhältnis ist exakt gleich der Tiefe. Solche Null-Einheiten gibt es genau dann, wenn der Turm mindestens zwei Wände und darunter mindestens einen Spiegel hat; der reine Divisionsturm hat keine. Zwei Spiegelwände geben von selbst eine Verdrehung, (e₁e₂)² = −1.
+- Dieselbe Tiefe ½ ln 3 liest sich als ½ (Spiegel), 0,5493 (gleich stark) oder 0,6122 (Verdrehung); nur die mittlere liegt im Korridor. Die Daten lassen für die Abweichung von „gleich stark“ nur q² ∈ [−0,0086; +0,0042]; das Zählpostulat entspräche q² = −0,0018.
+- Nicht hergeleitet: dass an der Wand zu M gerade u² = 0 gilt und dass die Spiegel-Lesart ½ ist. Das ist die verbleibende Setzung in schärfster Form (gleichwertig tanh β_sym = ½).
+- Register bleibt beim Zählpostulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/null_fluss_h276/Ergebnis_H276_Feldregel_Lage_in_der_Wand.md)
+
+### OP1: Rapidität aus der Wand zwischen innerem und äußerem Feld (29.11.2026, Test H275/k492)
+**Trägt teilweise** (Vorab 18d612f, Nachtrag db94761; überwiegend nicht blind; Python und Wolfram stimmen).
+- Frage des Autors: Erklärt die Wechselwirkung von innerem und äußerem Feld, warum die Rapidität der übergeordneten Stufe bei uns als Geschwindigkeit gilt (H271, β_sym ≈ ½ ln 3)?
+- Hergeleitet: Die Wandgleichung aus k449, φ′ = (1−φ²)/w, ist die Boost-Gleichung. Die Tiefe in der Wand ist eine Rapidität, der Feldwert die zugehörige Geschwindigkeit. Eine Stufe zwischen zwei Wellenzahlen ist ein Boost mit η = ½ ln(k₁/k₂) und Reflexion r = tanh η; über Wände ohne Zwischenphase addieren sich die η. Der Casimir-Spalt (−7/8) hängt dagegen nur vom Produkt der Reflexionen ab und kennt keine Rapidität.
+- Im Bestand steckt schon eine zweite Rapidität: 1/γ_L = tanh(−ln β). Der glatte Fall (b = ½, β = 1/√3, k395/k396) ist genau eine Wand mit Verhältnis 3 : 1 und η = ½ ln 3.
+- Nicht hergeleitet: dass wir η selbst als β_sym ablesen. β_sym ist im Modell ein Amplitudenverhältnis; als solches gibt die Wand nur ½ (−275σ) oder 1/√3 (+152σ). Linear gleich η ist allein die Tiefe in der Wand. Dafür braucht es die neue Setzung „innerer Feldwert = Lage in der äußeren Wand, in Wandbreiten“.
+- Von elf vorab festen Kandidaten liegt nur ½ ln 3 im Korridor (seit H271 bekannt, kein neuer Beleg). Eine Sinus-Gordon-Wand gäbe 0,561 oder 0,881. Das Zählpostulat erreicht der Mechanismus nicht. Zufallskontrolle: ln(1+√2) trifft m_W/m_Z auf 1,0σ ohne Grund.
+- Das Register v5.7.0 bleibt beim Zählpostulat (m_W 80,3615 GeV); ½ ln 3 (80,3572 GeV) bleibt Alternativlesart. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)
+
+### Auseinanderdriftende Sektoren: Winkel laufen auseinander, Spektren werden gleich (29.11.2026, Test H273/k490)
+**Trägt** (Vorab 381edfd; führende Ordnung q → 0⁻ nach H236; Endpunkte nicht blind; Python und Wolfram stimmen).
+- Bekommen Im-Sektor (geladene Leptonen) und Re-Sektor (Neutrinos) je einen eigenen Drehwinkel, laufen sie zu π/12 und π/6 auseinander (Abstand 0,26 statt 0,0038). Der Mittelwert ist genau π/8. Dieser Zustand liegt tiefer als das gemeinsame Minimum, und π/8 ist bei freiem Abstand kein Gleichgewicht.
+- An den Endpunkten ist in beiden Sektoren δ = 0, die zwei leichten Massen sind gleich. Die Vakuumenergie will gleiche Spektren, die Daten zeigen verschiedene.
+- Am Datenpunkt zieht sie am Neutrino-Winkel 1,6-mal stärker: Der Abstand wächst zuerst. Der gemeinsame Versatz (H168) ist also eine Setzung, kein Gleichgewicht.
+- Heute: Im-Sektor durch Atomuhren auf < 2·10⁻¹⁸ pro Jahr eingefroren; Re-Sektor 10⁷-mal freier (Kosmologie bei festem Δm²₃₁ 2·10⁻¹¹ pro Jahr; bei fester Skala bleibt Σm_ν exakt gleich, dann nur Labor 6·10⁻⁴ pro Jahr, für JUNO prüfbar).
+- H271-Lesart: Wächst die Stufengeschwindigkeit v über ½, gleichen sich W und Z an; harte Grenze v = tanh 1 (γ_L → ∞); heute |Δv| < 3·10⁻⁴.
+- Neue offene Frage: Was hält die Sektoren zusammen? φ nicht angepasst; OP3/OP4 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sektor_drift_h273/Ergebnis_H273_Sektor_Drift.md)
+
+### OP1: Fehlerkorridor von β_sym und Lorentz-Lesart von ½ (29.11.2026, Test H271/k488)
+**Trägt teilweise** (Vorab 66be8de; artanh ½ nicht blind; Python und Wolfram stimmen).
+- Das m_W-Fenster (PDG 2026, 2σ) erlaubt nur β ∈ [0,549074; 0,549784], also ±0,06 % um β_sym. 2^(1−γ_L) liegt bei −1,47σ darin.
+- artanh ½ = ½ ln 3 = 0,549306 (Rapidität von c/2, bei uns als Geschwindigkeit gelesen) liegt bei −0,68σ. Zufallsbasis 3,5 % (kleinste Grammatik) bis 23 %.
+- Keine andere Frame-, Boost-, Versatz- oder verschachtelte Lorentz-Lesart von ½ trifft. Die Lesart ist gesetzt, mit dem Zählpostulat überbestimmt (1,8·10⁻⁴).
+- Festgeschrieben: m_W 80,3572 GeV (½ ln 3) gegen 80,3615 GeV (Zählpostulat). OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_lorentz_h271/Ergebnis_H271_Beta_sym_Lorentz.md)
+
+### OP2 ohne Riemann: Dirac-Operator auf dem antisymmetrischen Sektor aus der Kopien-Feldgleichung (29.11.2026, Erkundung H270/k487)
+**Trägt teilweise** (Kriterien vorab, Commit f1763ae; nicht blind; Python und Wolfram stimmen exakt).
+- L₀ = Dirac-Hamiltonian der Feldgleichung aus H237 ist selbstadjungiert, ohne die zurückgezogene Riemann-Arbeit.
+- J = −L(e₈)R(e₈) (gesetzt) ist +1 auf dem Kern {1, e₈} und −1 auf den 14 Kopien-Richtungen; L₀ vertauscht nicht mit J (ungerader Anteil 7/32).
+- D₋ = A L₀ A ist selbstadjungiert, D₋² = |k|² − K mit Rang K = 2 (Umweg über den Kern); Spektrum (x − k₈)(x + k₈)(x² − |k|²)⁶. Existenz und Selbstadjungiertheit
+  von OP2 sind damit nativ erfüllt.
+- Der Spektralversatz ist ½ (Spinor-Holonomie), nicht β_sym: Teil (D3) bleibt beim Rest von OP1. OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md)
+
+### OP2: J ist die einzige Involution aus G allein; Schur-Komplement statt Kompression (29.11.2026, Erkundung H274/k491)
+Fortsetzung von H270. **Trägt teilweise** (nicht blind, alle sechs vorab festgeschriebenen Erwartungen exakt eingetreten; Python und Wolfram).
+- **J = −G² − 5/4** ist eine Funktion des Erzeugers G = −½L(e₈) − R(e₈). Die Algebra ℝ[G] (gleich der Algebra aus L(e₈), R(e₈), Gestalt ℂ ⊕ ℂ) hat nur
+  die Involutionen ±1 und ±J. Sie ist zugleich das Zentrum des Kommutanten von G (Dimension 100) und der ganze Kommutant von G zusammen mit den
+  g₂-Drehungen der sieben Richtungen (Dimension 4).
+- Mit den 16 Spiegeln der Feldgleichung (H272) allein bleiben **256 Involutionen** (ein Vorzeichen je Ebene span{e_i, e_{8+i}}); ihr ungerader Anteil
+  an L₀ ist f(8 − f)/32, und 16 von ihnen teilen den kleinsten Wert 7/32 mit J. Die kleinste Kopplung zeichnet J also nicht aus. Die Setzung aus H270
+  wird damit schwächer, aber nicht hergeleitet: gefordert ist nur noch „Involution aus der Dynamik G allein“.
+- Das **Schur-Komplement** D_eff(λ) = A L₀ A + A L₀ C (λ − C L₀ C)⁻¹ C L₀ A erfüllt det(λ − D_eff)(λ² − k₈²) = (λ² − |k|²)⁸: nur ±|k|, je achtfach. Die
+  ±k₈-Moden der Kompression sind keine Lösungen der vollen Gleichung; die Kompression ist der Grenzfall λ → ∞ und bleibt die Definition im Sinn von
+  T1/T2 (selbstadjungiert).
+- Der Versatz ist für jede dieser Wahlen ½ (Holonomie −1). β_sym − ½ kann nicht aus der Wahl von J oder D₋ kommen; (D3) bleibt beim Rest von OP1.
+  OP2 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md)
+
+### θ₁₂-Störung: Vorzeichenbit als benannte Setzung Â = +1 (Entscheidung des Autors, 29.11.2026)
+Nach H272 führt der Autor das letzte Vorzeichenbit als **Setzung SÂ**: Das nach wachsendem Überlapp geordnete Produkt der drei Kopien-Anteile hat einen
+positiven Anteil entlang der Kernrichtung (Â = +1). Gesetzt und **nachträglich** an den Daten abgelesen, nicht hergeleitet; die H242-Orientierung gäbe
+Â = −1. Platzhalter, bis die Feldgleichung das Vorzeichen liefert. OP4 bleibt offen. Ins Vorhersage-Register kommt SÂ ab der Fassung nach v5.7.0.
+[Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Setzung_Haendigkeit_2026_11_29.md)
+
+### θ₁₂-Störung: das Vorzeichenbit als Händigkeit des Kopienprodukts (29.11.2026, Test H272/k489)
+**Trägt teilweise** (Vorab 419bb49, Nachtrag 7f72a64; Python und Wolfram stimmen exakt).
+- Frage: Legt die Asymmetrie von G oder √m ≥ 0 das letzte Vorzeichen der θ₁₂-Störung fest? Antwort: nein.
+- Das Spektrum der geladenen Leptonen ist exakt gerade im Vorzeichen s (charakteristisches Polynom). Keine Bedingung an die Massen kann s wählen.
+- Messbare Form des Bits: |U_e1|² = 0,681 (s = +1, Daten) gegen 0,649 (s = −1); TM1-Wert 2/3. θ₁₃ allein unterscheidet nicht.
+- In der Basis ohne die Vorzeichen von T ist die Störung ein reines Querfeld P = s·(2√2/3)·Δo·L auf einem Spin 1; das Elektron ist die Achse (1,1,1).
+- Blind: Die Familie der Feldgleichungen D_θ hat genau 16 Vorzeichen-Symmetrien (8 Automorphismen, je mit L(e₈)); keine spiegelt eine einzelne Richtung.
+- Exakt: (X₀X₁)X₂ = −τ·κ(ψ). Das geordnete Produkt der drei Kopien ist bis aufs Vorzeichen der mitgedrehte Kern. Das Bit ist das Vorzeichen Â von
+  ⟨Kern, Produkt der drei Kopien-Anteile⟩; unter den Setzungen von H269 gilt σ = Â. Die Daten verlangen Â = +1, die H242-Orientierung hat Â = −1.
+- Â = +1 ist nachträglich gefunden und ein einzelnes Bit, also keine Herleitung. Weggabel beim Autor (als Setzung führen oder ruhen). OP4 bleibt offen.
+  [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/bit_spiegel_h272/Ergebnis_H272_Bit_Spiegel.md)
+
+### θ₁₂-Störung: eine Drehung für Brannen-Phase und Kopien-Ströme (29.11.2026, Test H269/k486)
+**Widerlegt nach Vorab** (Vorab 9177e36; Python und Wolfram stimmen).
+- Prinzip: Das Flavor-i ist der Erzeuger der Kopien-Drehung (i = 2G, G u = −½ ∂_φ u). Damit gibt es keine freie L/R-Wahl mehr.
+- Exakt: Der Kopien-Kommutator stellt die Flavor-Algebra [j_ab, j_bc] = i·j_ac nur bei δ = π/6 + nπ/3 dar (Rest² = 24(1 ∓ sin 3δ)). Die Baumphase π/6
+  (H173) ist genau die Darstellungsphase, ein zweiter Weg zu π/6 (analytisch erwartet, nicht blind).
+- Das Vorzeichen hängt an der Händigkeit des Kopien-Tripels: Mit n₂ = n₀n₁ (wie H242) folgt σ = −1, der verworfene Zweig (θ₁₃ −22σ); die Daten verlangen das
+  gespiegelte Tripel. Das Bit ist auf diese Händigkeit verschoben. Empfehlung: ruhen. OP4 bleibt offen.
+
+### θ₁₂-Störung: Vorzeichenbit noch einmal gesucht (29.11.2026, Test H268/k485)
+**Widerlegt nach Vorab** (Vorab 17d94ee; Python und Wolfram stimmen).
+- Alle 24 Kombinationen aus Störungsvorzeichen s, N̂-Vorzeichen s_b, Zuordnung π (Kopie = Generation) und komplexer Konjugation K blind gerechnet: 6 passen,
+  alle mit s = +1; von den 12 mit s = −1 passt keine (θ₁₃ −22σ…−26σ).
+- Exakt: Konjugation bildet (δ_e, s) auf (−δ_e, −s) ab, bei gleichen Winkeln und δ_CP → −δ_CP. Die Daten verlangen s · sign(δ_e) = +1.
+- Das Bit ist damit physikalisch: die relative Orientierung der Brannen-Phase der geladenen Leptonen gegen die Kopien-Ströme, nicht das Vorzeichen von δ_CP.
+  „Widerlegt“, weil auch die schon ausgeschlossene Zuordnung Z11 passt (leicht andere Winkel). Empfehlung: ruhen; Frage an die Feldgleichung. OP4 bleibt offen.
+
+### θ₁₂-Störung: Hand des Flavor-i aus der Feldgleichung (29.11.2026, Test H267/k484)
+**Trägt teilweise** (Vorab a6fabbb; Python und Wolfram stimmen).
+- Exakt: Der Kopienwechsel-Erzeuger G = −½L(e₈) − R(e₈) ist auf dem Kern −(3/2)L(e₈), auf den Richtungen +(1/2)L(e₈): Kern und Richtungen laufen −3 : 1,
+  als Linksmultiplikation.
+- Gleiche Hand für das Flavor-i gibt −3 : 1, die Händigkeitsregel +3 : 1. Der Ladungssektor C trifft beide: Brannen-Phase der Eigenwerte (−3 : 1) oder
+  Kantenphase im Flavor-Ort (+3 : 1). Die Eigenwert-Menge ist für ±δ gleich; das Vorzeichen steckt nur in der Benennung Eigenvektor ↔ k.
+- Das Vorzeichenbit ist damit auf die Frage verdichtet, welche Phase von C die Richtungsphase der Kopien ist (für Fable). OP4 bleibt offen.
+
+### θ₁₂-Störung: Händigkeitsregel (29.11.2026, Test H266/k483, mit Bilanz H263–H265)
+**Trägt teilweise** (Vorab 4dfe13f; Python und Wolfram stimmen).
+- Exakt: L(e₈) = R(e₈) auf dem Kern, L(e₈) = −R(e₈) auf den Kopien-Richtungen (L dreht um −90° im Kopien-Kreis). Die Hand ist nur auf den Richtungen sichtbar.
+- Unter der Matrix-Konvention „Zeile = linker Faktor“ gibt **gleiche Hand** für Masse und Strom das Daten-Vorzeichen (−31,13°); die Händigkeitsregel
+  (entgegengesetzte Hand) gibt den verworfenen Zweig (+148,87°, θ₁₃ −22σ).
+- Die Kopien-Algebra legt die Matrix-Konvention nicht fest. Das Bit ist damit die eine Frage, ob Flavor-Matrizen auf die Oktonion-Richtungen von links oder
+  rechts wirken. Hinweis für Fable (ungeprüft): In D_θ wirken die Richtungen über L(u_θ(eᵢ)) (H247). OP4 bleibt offen.
+
+### θ₁₂-Störung: „Kopie = Generation“ und Vorzeichenbit (29.11.2026, Test H265/k482)
+**Trägt teilweise** (Vorab 99989ea; Python und Wolfram stimmen).
+- Von den 6 Bijektionen Ort → Kopie liegen zwei im Fenster (id = Z01, (0 1) = Z11): die mit der Knotenkopie (H255) verträglichen. N̂ (H173) lässt id und (0 2)
+  zu. Beide Bedingungen zusammen legen „Kopie = Generation“ eindeutig fest (π = id, Z01).
+- Exakt: Die Wahl, die N̂ offenlässt, ist dasselbe wie das Vorzeichen s_b von N̂ mit δ_CP → −δ_CP (σ-Spiegel).
+- Die Kernphase des Ladungssektors ist −3δ_e, wie die des Feldes unter L(e₈); i ↔ ±e₈ und L/R sind eine Wahl. Für das Vorzeichenbit ist ein **neues
+  Prinzip** nötig (Kandidat für Fable: Händigkeitsregel für Kopien-Ströme). OP4 bleibt offen.
+
+### θ₁₂-Störung: Wörterbuch aus der Produktregel der G₂-Kopien (29.11.2026, Erkundung H264/k481)
+**Erkundung, nicht blind** (Vorab 879fff5; Python und Wolfram stimmen).
+- Exakt: [u_a(p), u_b(q)] = 2·u_c(p × q) − 2(p·q) sin(θ_b − θ_a)·e₈, c die dritte Kopie. Der antisymmetrische Teil zweier Kopien (die Kantengröße) liegt in
+  der dritten Kopie, der symmetrische im Kern span{1, e₈}.
+- Mit „Kopie k = Generation k“ (gesetzt) folgt daraus das Wörterbuch „Kopie k ↔ Kante gegenüber Ort k“ aus H263, auch unter der Halbwinkel-Zuordnung (H247),
+  und die gleichförmigen relativen Vorzeichen (j_ab ↔ [u_a, u_b]), also Z01. Die Zuordnung ist damit algebraisch erklärt.
+- Das Vorzeichenbit ist die Multiplikationsrichtung (L ↔ R). Es festzulegen braucht eine Abbildung Flavor-i ↔ ±e₈, die es im Modell nicht gibt (für Fable).
+  OP4 bleibt offen.
+
+### θ₁₂-Störung: Kopie↔Kante-Wörterbuch wählt die Zuordnung (29.11.2026, Test H263/k480)
+**Trägt teilweise** (Vorab 721773c; Python und Wolfram stimmen). Weg 2 nach der Bilanz H254–H262.
+- Das Wörterbuch „Kopie k ↔ Kante gegenüber Ort k“ fasst zwei Setzungen zusammen: N̂ setzt Kopie 1 auf Kante (0,2) (H173), die Knotenkopie Kopie 2 auf
+  Kante (0,1) (H255). Vervollständigt: Kopie 0 ↔ Kante (1,2).
+- Nur mit gleichförmigen Vorzeichen ist es umlauffrei, und dann ist es genau Z01 (−30° − x/2). Z11 ist ausgeschlossen. Volles Modell mit Anteils-Stärke:
+  θ₁₃ −1,22σ, θ₁₂ +0,07σ, θ₂₃ +1,44σ, δ_CP 101,5°.
+- Das Vorzeichenbit ist das globale Vorzeichen des Wörterbuchs (Orientierung Kopie → Strom). Die N̂-Vorzeichen (+, −, +) scheitern, weil N̂-Einträge keine
+  Stromrichtungen sind (deshalb „trägt teilweise“).
+- Für die Feldgleichung (Fable) offen: warum Kopie k zur Kante gegenüber Ort k gehört (G₂-Kopien, H237) und die Orientierung L(e₈)/R(e₈). OP4 bleibt offen.
+
+### θ₁₂-Störung: Vorzeichen und Zuordnung, Bilanz (29.11.2026, Erkundung H262/k479)
+**Erkundung, nicht blind** (Vorab ef467b6; Python und Wolfram stimmen).
+- Die Kernphase des Ladungssektors hängt exakt (alle Ordnungen) nur über sin 3a von der Richtung der Störung ab; sin 3a ist spiegelsymmetrisch um −30°.
+  Z01 und Z11 sind genau Spiegelbilder um −30° mit gleicher Stärke (H261), also kernphasengleich. Die Anteils-Lesart ändert daran nichts.
+- Das Vorzeichen trennt die Kernphase (sin 3a wechselt das Vorzeichen), aber welches gilt, hängt an der gesetzten Orientierung L(e₈)/R(e₈).
+- Bilanz H254–H262: Lage und Stärke sind ohne Datenanpassung; offen sind nur ein Vorzeichenbit und die Zweierwahl Z01/Z11 (beide im Fenster,
+  θ₁₂ +0,07…+0,32σ). Die Zuordnung entsteht aus der Trennung von Kopien- und Orts-S₃; eine feste Kopie↔Kante-Verbindung aus der Feldgleichung würde sie
+  auflösen. OP4 bleibt offen.
+
+### θ₁₂-Störung: Stärke aus dem Anteil der Kopien (29.11.2026, Test H261/k478)
+**Trägt** (Vorab 6659300; Python und Wolfram stimmen). Erster offener Punkt aus H260.
+- Die drei Kopien bilden einen straffen Rahmen: u = (2/3)·Σ o_k w_k. Massen sehen den Überlapp o_k, Ströme den Anteil c_k = (2/3)·o_k (gesetzt). Damit ist
+  die Stärke (2/3)·H258-Normierung, in Versatz- und Kraftlesart derselbe Faktor (Kraft 3/2, Steifigkeit 9/4).
+- Exakt: Versatz κ = 4√(2/3) sin(x/2), Kraft κ = (1/3)√(2/3) sin 6x, Knotenkopie κ = 2√(2/3) sin x; alle gleich 2√(2/3)·x in führender Ordnung.
+- Ohne Regel (iv) liegen alle drei blinden Varianten im Kriterium: θ₁₃ −0,98σ bis −1,50σ (jetzt Vorhersage), θ₁₂ +0,02σ bis +0,32σ, θ₂₃ +1,43σ.
+- Die Anteils-Lesart ersetzt Regel (iv) als Setzung (für N̂ selbst scheitert sie, H255). Offen: Vorzeichen, Zuordnung Z01/Z11. OP4 bleibt offen.
+
+### θ₁₂-Störung: Zuordnung aus der Chiralität? Kraftkopplung (29.11.2026, Tests H259/k476 und H260/k477)
+**H259 widerlegt, H260 trägt teilweise** (Vorab 0386134; Python und Wolfram stimmen). Die zwei offenen Prinzipien aus H258.
+- H259: Die Kernphase der Feldgleichung (Dreierprodukt im Ladungssektor) ist in erster und zweiter Ordnung blind für die Richtung der Störung in G_anti;
+  die Richtung tritt exakt erst in dritter Ordnung über sin 3a auf. Sie wählt nicht zwischen den Fenster-Zuordnungen. Nachträglich: Der sin 3a-Term sieht das
+  Vorzeichenbit; das Datenvorzeichen läuft gegen die L(e₈)-Kernphase (wie H255).
+- H260: Koppelt die Störung an die Kraft des symmetrischen Kopien-Potentials (V = cos 6δ), fällt der Baum-Anteil von selbst weg; Lage −30° ∓ x im Fenster,
+  θ₁₂ +0,02σ bzw. +0,40σ (Regel iv). Die Kraft ist Versatz mal Steifigkeit 36; mit λ = 1/V″ wird daraus die Versatzkopplung mit Faktor 2/3.
+- Knotenkopie (−30°), Versatz (−30° ∓ x/2) und Kraft (−30° ∓ x) sind dieselbe Kopplung an Baum, Mittelpunkt und Vakuum. Offen: Stärke, Vorzeichen,
+  Zuordnung. OP4 bleibt offen.
+
+### θ₁₂-Störung: Kopien-Amplituden als eigener Freiheitsgrad (29.11.2026, Test H258/k475)
+**Urteil: trägt teilweise** (Vorab c5742dc; Python und Wolfram stimmen). Marcs Wahl nach H257.
+- Die Kopien-Amplituden koppeln über eine S₃-äquivariante lineare Abbildung an die Kantenströme. Damit ist die Wurzel aus H257 weg: beide Anteile der Störung
+  sind linear in x.
+- Schur: Für jede der 12 zulässigen Zuordnungen der Dreier-Symmetrien (Kopien ↔ Orte) ist die Kopplung bis auf eine Konstante eindeutig. Die Lage hängt aber an
+  der Zuordnung: Geraden auf allen Vielfachen von 30°. Zwei Zuordnungen treffen das Fenster, exakt bei −30° − x/2 (= W2Δ aus H254) und −30° + x/2.
+- Ganzes o statt Versatz gibt genau K₂ im Wortlaut (+57,7°, Stärke √6). Die Kopien-Kopplung ist also der K₂-Term; H254–H256 waren Schnitte durch diese Familie.
+- Die mit der Baum-Symmetrie verträglichen Zuordnungen liegen auf 0° oder ±90°, also außerhalb. Die Stärke braucht wieder den Rahmenfaktor 2/3.
+- Für Fable festgehalten: Kopplung an den Strom der Kopien statt an ihre Lage (schlösse den Baum-Anteil aus) und eine Herleitung der Zuordnung aus der
+  Chiralität der Feldgleichung. OP4 bleibt offen.
+
+### θ₁₂-Störung: warum Vorzeichen, Stärke und 2/3 nicht schließen (29.11.2026, Test H257/k474)
+**Urteil: trägt teilweise** (Vorab cdda22b; Python und Wolfram stimmen). Diagnose nach drei Runden H254–H256 mit „trägt teilweise“.
+- Spektrum-Blindheit (exakt): G_anti liegt im Tangentialraum der unitären Bahn des geladenen Sektors. Bei festen Massen ist jede Störung dort eine reine
+  Drehung; Wirkungen aus Invarianten eines Sektors ändern sich nicht (relativ 10⁻¹⁵). Das erklärt H256.
+- Restsymmetrie am Baum: σ = (Orte 0 ↔ 2) mit komplexer Konjugation. Sie hält den geladenen Sektor für jedes x fest und tauscht das Vorzeichen s_b von N̂,
+  also nicht x → −x. Auf G_anti spiegelt sie an der e₂-Achse (−30° → −150°).
+- Grund: Am Baum ist b² = −o₀o₂ = cos(π/6 − x)·sin x, also b ∝ √x. Analytische Kopplungen der Massenmatrizen geben e₂ ∝ s_b√x und e₁ ∝ x, Lagen ±76° bis
+  ±93°, nie −30°. Linear in x steht die Knotenkopie (o₂ = −sin x) nur auf der Ebene der Kopien-Amplituden. N̂ verliert, welche Kopie die Null trägt und mit
+  welchem Vorzeichen; genau das mussten H254–H256 als Wörterbuch und Bit setzen.
+- Eine am Datenpunkt stationäre Wirkung aus gemeinsamen Invarianten braucht 4 abgestimmte Verhältnisse (Rang 4). Weggabel beim Autor: Strang ruhen lassen
+  (empfohlen) oder die Kopien-Amplituden als eigenen Freiheitsgrad einführen. OP4 bleibt offen, φ Messzahl.
+
+### θ₁₂-Störung: Vorzeichen aus der Stabilität (29.11.2026, Test H256/k473)
+**Urteil: trägt teilweise** (Vorab 3a760c4; Python und Wolfram stimmen). Vom Autor gewählter Ast nach der Bilanz in H255.
+- Prinzip: Die Störung koppelt über c·‖C + P‖² mit c > 0 an den geladenen Sektor und läuft daher gegen dessen Umlauf. Der Umlauf hat das Vorzeichen von
+  sin δ_e, und das ist seit H222/H245 hergeleitet.
+- Am ungestörten Vakuum wählt das Prinzip genau das Daten-Vorzeichen (a = −30°), auch auf der Massenebene. Auf dem verworfenen Zweig wählte es das andere.
+  Für den Einzelkantenstrom der Knotenkopie ist die Orientierungsfrage aus H255 damit gegenstandslos.
+- Grenze: Nach dem Nachfitten der Massen ist ‖C + P‖² = Σ(Wurzeln)² für beide Vorzeichen gleich. Die Energie wählt dann nichts mehr; „Gegenumlauf“
+  bleibt eine Regel mit klarer Lesart, kein Minimum.
+- Bilanz-Nachtrag: Ein echtes Minimum bräuchte eine Energie, die nicht nur vom Spektrum abhängt, also eine neue Wirkung. Empfehlung: Strang ruhen lassen.
+  OP4 bleibt offen.
+
+### θ₁₂-Störung: Faktor 2/3 und Vorzeichenbit (29.11.2026, Test H255/k472, mit Bilanz der Setzungen)
+**Urteil: trägt teilweise** (Vorab 6883c6c; Python und Wolfram stimmen, Wolfram exakt in x).
+- Der Faktor 2/3 aus H254 folgt nicht aus der dualen Rahmenbasis der drei Kopien: Liest man N̂ ebenso, liegt das Massenverhältnis Δm²₂₁/Δm²₃₁ 55σ daneben.
+- Was trägt, ist die **Knotenkopie-Regel**: Nur die Kopie, deren Überlapp am TM1-Baum null ist, legt ihre Änderung −sin x auf ihre Kante. Das gibt genau
+  a = −30° und die Stärke 2√(2/3)·sin x, 2,4 % über κ*; im vollen Modell θ₁₃ −1,10σ, θ₁₂ +0,14σ, θ₂₃ +1,44σ, δ_CP 101°. Das ist eine neue Setzung und
+  in der Sache die alte Regel (iii) (Verhältnis exakt cos x), ersetzt aber Halbschritt-Lage und θ₁₃-Regel durch eine Setzung.
+- Das Vorzeichenbit ist **nicht** die L(e₈)-Wahl aus H251: Die dort benutzte zyklische Orientierung bringt keinen Kandidaten ins Fenster, nur die
+  Gegenrichtung.
+- **Bilanz:** Die genaue Lage (−27,7° bis −32,3°) legt heute keine Messung fest (θ₁₂ trennt sie um < 0,4σ), und das Bit entsteht erst im Wörterbuch
+  Kopie ↔ Kante. Weggabel beim Autor: Knotenkopie übernehmen und den Strang ruhen lassen, oder weiter ein Orientierungsprinzip suchen. OP4 bleibt offen.
+
+### θ₁₂-Störung: K₂-Term am Spinorfeld der drei Kopien (29.11.2026, Test H254/k471)
+**Urteil: trägt teilweise; K₂ im Wortlaut widerlegt** (Vorab b74d63b; Python und Wolfram stimmen, Wolfram exakt). Der Kommutatorterm K₂ der
+Feldgleichung (k290) wurde direkt am Spinorfeld der Kopien gebildet statt an den 3×3-Matrizen (H253).
+- G_anti ist genau der Raum der Kantenströme ohne Umlauf in der Ortsbasis. Die Lage a = −30° heißt: ein Strom auf der einzelnen Kante (0,1),
+  P₀₁ = −i·√2·tan x, bis auf den Faktor i der Wert √2·o₂ der Kopie 2.
+- Jede Kopien-Amplitude cos/sin(δ + 2πk/3) liegt auf den Kanten exakt in G_anti (f_anti = 1).
+- K₂ im Wortlaut zeigt nach a = −150° + δ_ν = −122,3° (bzw. +57,7°) mit Stärke √6: widerlegt. K₂ zwischen den Sektoren hängt nur an π/12, trägt also
+  keine Skala in φ.
+- Die Stromvariante (a = −30° − x = −32,27°) und die Antwort des K₂-Terms auf den Versatz (a = −30° − x/2 = −31,13°, Stärke 2√6·sin(x/2)) liegen im
+  Datenfenster, aber nur mit einem gesetzten Vorzeichenbit (Vorzeichen von c₂). Die Stärke der Versatz-Antwort stimmt erst mit einem nachträglichen
+  Faktor 2/3 (1,7 %). Im vollen Modell: θ₁₂ +0,02σ bzw. +0,12σ, θ₂₃ +1,45σ, δ_CP ≈ 101–102°.
+- Offen: Vorzeichenbit (vielleicht dieselbe Wahl wie L(e₈) in H251) und der Faktor 2/3 (Kehrwert des Rahmenfaktors dreier Kopien). OP4 bleibt offen.
+
+### Wirkung für die θ₁₂-Störung: Kommutator-Kopplung der Sektorfelder trägt nicht (29.11.2026, Test H253/k470)
+**Urteil: widerlegt** (Vorab d33b77b; Python und Wolfram stimmen überein). Die parameterfreie Kopplung ‖[M_e, M_ν]‖², das Matrix-Gegenstück zum
+Kommutatorterm K₂ der Feldgleichung (k290), sollte G_anti, die Lage a und die Stärke zugleich festlegen.
+- Ihr Gradient liegt nur zu 81 % in G_anti und zeigt nach a = +106°, weit weg vom Datenfenster [−40°, −18°].
+- Entlang dieser Richtung hat die Kopplungsenergie kein Minimum. Die Massenebene (‖[M_e², M_ν²]‖²) trägt ebenso wenig.
+- Exakt geklärt (nicht blind): Die Nabe von G_anti ist das Elektron. G_anti heißt „ℤ₃-geladen und T-ungerade“: e koppelt gleich stark an μ und τ,
+  und die T-Konjugation tauscht μ ↔ τ. Eine Eichkopplung scheidet aus, weil sie stets eine μτ-Kopplung hat.
+- Die Zwei-Feld-Form (eigene neutrale Störung) ist eingeordnet, nicht gerechnet: Sie bringt mindestens zwei neue Setzungen für drei ersetzte, nur mit
+  einem Prinzip für die neutrale Richtung ein Gewinn.
+- Keine Setzung aus H246–H252 wird ersetzt. Ein nächster Kandidat müsste an einen Strom koppeln (T-ungerade) und eine Skala in φ tragen. OP4 bleibt offen.
+
+### Stärke-Regel der θ₁₂-Störung: nicht aus H207, ersetzt durch „θ₁₃ fest“ (29.11.2026, Test H252/k469)
+**Urteil: trägt teilweise (grob)** (Vorab 3d3377d; eine Annahme der Vorab-Notiz war falsch und ist offen korrigiert). Python und Wolfram stimmen überein.
+- Die nachträgliche Regel κ = tan x / cos a folgt nicht aus H207: Die Richtung e₂ trägt linear 17 % des K₂-Beitrags zu θ₁₃, quadratisch mehr.
+- Sie nähert die Regel „θ₁₃ bleibt beim H207-Wert“ auf 2,5 % an. Diese Regel (gesetzt, nicht nachträglich) ersetzt sie.
+- Damit bei a = −30°: θ₁₃ −1,50σ (H207), θ₁₂ +0,21σ, θ₂₃ +1,45σ, δ_CP ≈ 101°; bei a = −27,7°: θ₁₂ +0,40σ, δ_CP ≈ 100°.
+
+### Bilanz der Setzungen im Lepton-, Mischungs- und Feldgleichungsbild (29.11.2026, nach H251)
+Gemessen sind drei Zahlen: φ, μ_e, μ_ν. Hergeleitet sind Zweigvorzeichen (H245), Spinor und ℤ₆ (H247), TM1, v₀, K₂ und die θ₁₃-Stärke (H173, H205–H207,
+H249). Das θ₁₂-Vorzeichen ist seit H251 kein Datenbit mehr, hängt aber an einer neuen Setzung (Kernphasen-Bedingung). Getauscht wurden: Autor-Vorzeichen →
+Folge (−1), H176-Fit → K₂ + φ (−1), w = √2 → Normierung, Zusatzterm S+d → G_anti-Familie. Sieben neue Setzungen (H246–H251) fehlen im Secure-Boot-Kern v1
+(PR #443) und brauchen Kern v2. Größter Hebel: eine Wirkung für die Kopplung Störung ↔ Spinorfeld (bis zu 5 Setzungen); nächster klar umrissener Schritt:
+die nachträgliche Stärke-Regel κ = tan x / cos a herleiten. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/bilanz_setzungen_2026_11_29/`.
+
+### θ₁₂-Vorzeichen aus der Chiralität der Feldgleichung (29.11.2026, Test H251/k468)
+**Urteil: trägt teilweise** (wie vorab erwartet; Vorab 189b11b, Schlusskette teils nicht blind). Python und Wolfram stimmen exakt überein.
+- **Exakt:** Unter der Linksmultiplikation L(e₈), mit der die Feldgleichung D = ∂₀ + Σ L(eᵢ)∂ᵢ gebaut ist, trägt der Kern des Feldes die Phase −3δ,
+  der Richtungsteil +δ. Unter R(e₈) wäre es +3δ : +δ.
+- **Folge:** Verlangt man, dass das Fourier-Dual der beiden ℤ₃ dieselbe eichinvariante Kernphase trägt (gesetzt), ist die Orientierung festgelegt:
+  a = −δ + c, das Vorzeichen der Daten. Mit R(e₈) käme das falsche Vorzeichen (θ₁₂ +4,7σ).
+- **Robust und verträglich:** 600 von 600 zufälligen Startwerten geben dasselbe; der chirale Term E_i = L_iL_{8+i} wirkt wie −L(e₈) und wählt dasselbe.
+- **Offen:** Anker −27,7° oder −30° (Daten trennen nicht) und Majorana-Lesart (m_ββ 3,44 oder 3,94 meV). Warum D links- statt rechtshändig ist, bleibt
+  gesetzt; die Händigkeit ist jetzt aber an eine Messgröße gekoppelt.
+
+### θ₁₂-Vorzeichen aus einer Orientierungsabbildung: nicht festgelegt (28.11.2026, Test H250/k467)
+**Urteil: widerlegt** (Vorab cc9c6e0, erwartet war „trägt teilweise“). Keine kanonische Abbildung zwischen dem Halbwinkel des Feldes und der θ₁₂-Ebene
+G_anti legt das Vorzeichen der θ₁₂-Richtung fest. Python und Wolfram stimmen überein.
+- **Exakt:** G_anti koppelt nur Kopie 0 (Nabe) an die Kopien 1 und 2; der Winkel a ist eine Kopplungsphase. Die zwei ℤ₃ (Uhr T, Kopien-Verschiebung)
+  sind Fourier-dual. Das Fourier-Dual des Feldes hängt von den Phasen der Ladungsbasis ab; eichinvariant ist nur der Kern 3δ.
+- **Neuer Kandidat (Vorzeichen gesetzt):** a = −δ_ν = −27,7° (Feld relativ zur Nabe). Mit der Stärke-Regel „K₂-Anteil = tan x“: θ₁₃ −1,2σ,
+  θ₁₂ +0,4σ, θ₂₃ +1,4σ, δ_CP ≈ 100° (blind gerechnet, Regel gesetzt).
+- **Majorana:** Die Spinor-Lesart (Phase π/2 für ν₁) ist unter S(2π) nicht invariant und fällt weg. Offen bleiben m_ββ = 3,44 meV (Vorzeichen) und
+  3,94 meV (+,+,+).
+- Das offene Bit ist die Orientierung der Fourier-Dualität. Es könnte aus einer Feldgleichung folgen, die die beiden ℤ₃ ungleich behandelt.
+
+### Mischung im Spinorbild: exakte Übersetzung, aber keine neue Festlegung (28.11.2026, Test H249/k466)
+**Urteil: trägt teilweise** (wie vorab erwartet). Vorab-Notiz dcdfeab; Python und Wolfram stimmen überein. OP4 bleibt offen, φ bleibt Messzahl.
+- **Exakt (nicht blind):** Mit den Kopien-Überlappen o_k = cos(δ_ν + 2πk/3) aus H247 gilt c = √2·o₁ und b² = −o₀o₂.
+  - Die feste TM1-Spalte v₀ ist genau der Zustand der negativen Neutrino-Wurzel (ν₁).
+  - TM1 heißt: Die Feldrichtung steht senkrecht auf einer Kopie. Der Versatz ist der Überlapp mit dieser Kopie (o₂ = −sin x), daher θ₁₃ ∝ √x.
+- **Blind, trägt:** Die ℤ₃-Symmetrie dreht die θ₁₂-Ebene G_anti aus H246 um genau −120°. Der Datenwinkel −29,5° liegt 0,5° neben dem Halbschritt −30°.
+  Das Vorzeichen wurde gesetzt; bei heutiger Genauigkeit fällt ein Halbschritt zu etwa 40 % zufällig in das 1σ-Fenster.
+- **Mit null Parametern** (Stärke tan x entlang der gedrehten Richtung) verfehlt der Halbschritt θ₁₃ (−3,3σ).
+- **Majorana:** Das Spinorbild legt die relative Parität nicht fest. Im Modell ist m_ββ = 3,9 meV (η = +) bzw. 3,4 meV (Vorzeichen der Wurzeln);
+  α₃₁ liegt nahe 180°.
+- **Stärke als halber Winkel:** Für θ₁₃ passt nur tan(x) (−1,5σ); tan(2x) liegt bei +15σ, tan(3x) bei +34σ.
+- **Nachträglich, kein Test:** Mit a = −30° und gleich bleibendem K₂-Anteil liegen θ₁₃ (−1,1σ), θ₁₂ (+0,1σ), θ₂₃ (+1,4σ) und δ_CP = +101° alle innerhalb
+  1,5σ. Zwei Wahlen sind nach Sicht der Daten getroffen; als Test bräuchte es eine Vorab-Notiz.
+
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/mischung_spinor_h249/`.
+
+### Feldgleichung und ℤ₆: Das Feld dreht auf dem Kreis der Kopien als Spinor mit (28.11.2026, Test H247/k464)
+**Urteil: trägt teilweise.** Vorab-Notiz 9e58ab2; Python und Wolfram (exakt) stimmen überein. φ bleibt Messzahl, OP1–OP5 bleiben offen.
+- **Blind, trägt:** Die Feldgleichungen erster Ordnung D_θ des ganzen Kreises (H237) sind eine einzige Gleichung in einem mitgedrehten Feld:
+  D_θ = S(θ)·D₀·S(θ)ᵀ mit S(θ) = exp(θG) und **G = −½·L(e₈) − R(e₈)**, eindeutig bis aufs Vorzeichen.
+- **Spinor:** S(2π) = −1. Der Kern span{1, e₈} läuft mit Ladung 3/2, die sieben Richtungsebenen mit Ladung ½ (Verhältnis 3 : 1).
+- **ℤ₆ aus der Feldgleichung:** Der Schritt zur nächsten Kopie, S(2π/3), hat Ordnung 6. Sein Quadrat ist der Kopien-Automorphismus (H138), seine dritte
+  Potenz das Spinor-Vorzeichen −1. Das ist das ℤ₆ = ℤ₃ × ℤ₂ aus H244/H245.
+- **Blind, trägt nicht:** Die gemischte Relation zweier Winkel ist auf Operatorebene keine einzelne komplexe Zahl. Die Einheiten Eᵢ = −L(eᵢ)L(e₈₊ᵢ)
+  hängen von der Richtung ab und stimmen nur auf dem Kern überein.
+- **Nachträglich (Startfeld 1 + u₀(p) statt Kern allein):** Mit δ = θ/2 trägt der Richtungsteil genau cos(δ + 2πk/3) (Brannen-Form, halber Winkel)
+  und der Kern cos 3δ, die Größe hinter dem Zweigvorzeichen (H222). Die starr mitgedrehte Familie a_k = cos 3δ + cos(δ + 2πk/3) hat **K = ⅔ genau bei
+  δ = π/12** (Baum des Im-Sektors, kleinste Wurzel 0), ohne gesetzte √2: Die √2 ist cos 45°, der Kern steht zu gleichen Teilen in 1 und e₈.
+- **Was die Daten verlangen:** Abseits des Baums hält nur „Kern bei 45° fest, Richtungen um φ gedreht“ K = ⅔; starr mitgedreht wäre K = 0,603.
+  φ ist in dieser Sprache die Verdrehung des Richtungsteils gegen den Kern. Das ist angepasst, nicht hergeleitet.
+- **φ:** 168 parameterfreie Winkel der Konstruktion, kein Treffer (Erwartung 0,13); 26 liegen genau auf den Baumlagen π/12 und π/6.
+- **Übersetzungen (exakt):** Leck-Energie 42 sin²3θ = 168a²b² für den Kern a + b·e₈. Die Gültigkeitsbereiche aus H245 sind Kernwinkel 0° bis 45°
+  (Im-Sektor) und 0° bis 90° (Re-Sektor). Mit θ = 2δ ist der gemeinsame Versatz eine exakt flache Richtung der Leck-Energie beider Sektoren.
+- **Grenzen:** keine Dynamik gerechnet, Mischung nicht behandelt, Zufallskontrolle eingeschränkt, Kopien = Generationen ungezeigt.
+
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/spin_lift_kreis_h247/`.
+
+### θ₁₂ (OP4) mit der ℤ₃-Regel: nicht festgelegt, aber mit maximaler CP erreichbar; Korrektur zu H208 (28.11.2026, Test H246/k463)
+
+Erlaubt sind nur rein ℤ₃-geladene Korrekturen im geladenen Sektor; dieser Raum ist 6-dimensional. **Trägt teilweise.**
+- Bei erhaltenen Massen und |sin δ| > 0,99 reicht sin²θ₁₂ bis 0,264 hinunter, also unter die Daten. Die Regel legt θ₁₂ nicht fest.
+- **Korrektur zu H208:** Der dort genannte Boden 0,3155 und die Weggabel „zentrales θ₁₂ nur mit |sin δ| ≈ 0,65“ galten nur für Einzelrichtungen und Paare.
+  Mit mehr Richtungen fallen beide.
+- **Nachträglich:** In der Ebene aus K₂ und e₂ = 0,577 K+ − 0,816 K₁ (rein geladen, antisymmetrisch wie K₂) trifft eine Ein-Parameter-Familie
+  sin²θ₁₂ = 0,3036 mit |sin δ| = 0,98, θ₂₃ = 0,494 und erhaltenen Massen (Wolfram nachgerechnet). Der Winkel a = −29,5° ist nicht hergeleitet.
+- Von H208 bleibt die Minimalvorhersage mit K₂ allein, 0,3195. OP4 bleibt offen.
+
+Notiz: `notes/research/hilbert_shift_felder_2026_11_24/theta12_z3_h246/`.
+
+### Companion-Runde r76: Wände und drei Kopien in den Sedenionen, ℤ₃-Regel, Zweigvorzeichen als Folge (28.11.2026, k452, H237–H245, k459)
+r76 hält die Erkundungen k452 und k459 und die Tests H237–H245 (PRs #425–#432) im Companion fest; es kommt keine neue Rechnung hinzu. **Kurz:**
+- **Turm als Wände (k452):** Jede höhere Stufe ist eine weitere Wand um alles Bisherige; Division verlangt die Verdrehung an jeder Wand. Der Turm hält bei 𝕆, sobald jede Stufe eine Feldgleichung erster Ordnung mit Quadrat = Wellengleichung haben soll (Clifford-Bedingung exakt bis 𝕆, bei 𝕊 verletzt; volle Rahmen nur für N = 1, 2, 4, 8, Adams). Gesetzt: Verdrehung an jeder Wand, Feldwert in der Stufe, Dirac-Prinzip.
+- **Drei Kopien (H237, H238):** Die drei G₂-Kopien sind auf ganz 𝕊 wellenfähig (volle 8er-Clifford-Menge mit e₈). Die Feldgleichung wählt sie nicht aus (Kreis U_θ); die Leck-Energie L = 42·sin²3θ hat genau dort die drei nicht entarteten Minima. Gemessene Phasen liegen nicht in Minima.
+- **RAID-Lesarten (H239, H240):** Die Kapazität 12/16 passt, die Paritätsstruktur „zweimal RAIDZ2“ nicht; ein Nullteiler teilt 𝕊 in einen ungeschützten Block ℍ_x ⊕ ℍ_x·e₈ und vier Spiegelpaare (trägt teilweise; H239 präzisiert).
+- **ℤ₃-Regel (H241, H242):** Produkt der Kopien k₁ + k₂ + k₃ ≡ 0 (mod 3) (symbolisch bewiesen); die alte Kernel-Definition K₃ = K₁K₂ schließt in 𝕊 genau bei Σα ≡ 0 (mod π). Dass das Generationen sind, ist nicht gezeigt.
+- **Mischung und φ (k459, H243, H244):** φ ist keine kleine ℤ₃-Brechung. Die θ₁₃-Richtungen sind rein ℤ₃-geladen; der TM1-Baum ist nicht ℤ₃-geschlossen, und die Belegung (2/3, 1/6, 1/6) folgt nicht aus H242 (nur eine Lesart von π/6).
+- **Zweigvorzeichen (H245):** folgt aus √m ≥ 0 (Im-Sektor) und N̂ reell (Re-Sektor, H173); φ > 0 folgt mit. **Entscheidung des Autors (28.11., 22:37): als Folge führen.**
+- **Register r75:** Die Zeile „Vorzeichen des Zweigterms“ gilt ab r76 als Folge statt Setzung (Grund: Modellfortschritt, kein Nachjustieren). Kein Wert, Kriterium oder Datum ändert sich; v5.6.0 bleibt der Bezug für H227. Ehrliche Grenze: N̂ reell ist selbst eine Setzung (H173).
+
+Hergeleitet, gesetzt und nachträglich sind im Rundentext getrennt (Abschnitt „derived, set, after the fact“). OP1–OP5 bleiben offen. Ergebnis: `notes/research/v4_10_0_r76_waende_kopien_zweig/`, Text in `sources/research/parts/v4100-post-release-layers.tex`.
+
+### Zweigvorzeichen aus Gültigkeitsbedingungen statt gesetzt (28.11.2026, Test H245/k462)
+
+Nach H244 brauchen die θ₁₃-Richtungen ℤ₆ = ℤ₃ × ℤ₂ mit ℤ₂ = Gegenphase. Auf dem Spektralparameter ist dieses ℤ₂ die Spiegelung δ → π/3 − δ.
+Sie dreht cos 3δ um, also genau das Zweigvorzeichen, das bisher gesetzt war (H222, q < 0). **Trägt** (A–D nicht blind, Zufallskontrolle blind).
+- Zwei Gültigkeitsbedingungen brechen das ℤ₂ und wählen in beiden Lepton-Sektoren den Datenzweig:
+  - **Im-Sektor:** Alle Wurzeln der geladenen Leptonen sind ≥ 0, das gilt genau für δ ≤ π/12. Das ist die Lesart √m ≥ 0 der gemessenen Koide-Beziehung;
+    der andere Zweig gäbe Koide 0,42.
+  - **Re-Sektor:** N̂ ist reell (H173), das gilt genau für δ_ν ≤ π/6.
+- Zusätzlich folgt φ > 0, also gleich gerichtete Versätze; das ließ H222 offen.
+- Von 128 Bedingungsregeln leistet das nur diese eine.
+- Beide Bäume (π/12, π/6) liegen am Rand ihres Bereichs, und φ führt hinein.
+- J (Sektortausch) ist nicht dieses ℤ₂: Es überträgt das Vorzeichen, legt es aber nicht fest.
+- Es entsteht keine neue Setzung. **Entscheidung des Autors (22:37):** Das Zweigvorzeichen wird ab jetzt als Folge dieser Bedingungen geführt, q < 0 entfällt als eigene Setzung. φ und OP4 bleiben offen.
+
+Notiz: `notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245/`.
+
+### Folgt die Ladungsbelegung des TM1-Baums aus der Kopien-Regel? Nein, nur eine Lesart von π/6 (28.11.2026, Test H244/k461)
+
+Nach H243 hatten Baum N̂(π/6) und feste Spalte v₀ dieselbe ℤ₃-Belegung (2/3, 1/6, 1/6). **Trägt teilweise.**
+- Die Belegung folgt nicht aus der Schlussregel g₁+g₂+g₃ ≡ 0 aus H242.
+  - Sie gehört genau zu „zwei Kopien besetzt, gleiche Phase“: 9 von 63 Mustern, davon schließen nur 3.
+  - Die Anteile hängen nur von der relativen Phase ab, der Schluss von der absoluten.
+- Der Baum erreicht die Belegung nur bei δ_ν = π/6.
+  - W₀ = (9+2c²)/(9+12b²+6c²) steigt entlang des Baums streng von 5/9 bis 2/3 am Rand π/6 (Wolfram exakt).
+- Die θ₁₃-Richtungen entsprechen „zwei Kopien gegenphasig“; dafür braucht es ℤ₆ statt ℤ₃.
+- Das ist eine Umformulierung von H173, keine neue Herleitung. OP4 bleibt offen.
+
+Notiz: `notes/research/hilbert_shift_felder_2026_11_24/belegung_h244/`.
+
+### Ordnet die ℤ₃-Regel der Kopien die Lepton-Mischung? Teilweise (28.11.2026, Test H243/k460)
+
+Nach Marcs „ja“ wurde die ℤ₃-Ladung aus H242 an der Mischung geprüft, in der Eigenbasis von T (Ladungsbasis der geladenen Leptonen). **Trägt teilweise.**
+Die θ₁₃ erzeugenden Richtungen sind rein ℤ₃-geladen: die führende Versatzrichtung b ∝ √x und die massenerhaltende θ₁₃-Richtung K₂ haben Klasse-0-Anteil 0
+(exakt, Wolfram). Der TM1-Baum N̂(π/6) ist aber nicht geschlossen: Klasse-0-Anteil 2/3, genau wie die feste Spalte v₀. Projiziert man den Baum auf
+Klasse 0, verschwindet θ₁₂; sin²θ₁₂ = 1/3 sitzt also im geladenen Teil. θ₁₃ ist damit keine ℤ₃-Brechung eines geschlossenen Baums. OP4 bleibt offen.
+Notiz: `notes/research/hilbert_shift_felder_2026_11_24/z3_mischung_h243/`.
+
+### Ist φ eine kleine ℤ₃-Brechung? Nein (28.11.2026, Erkundung k459, nicht blind)
+
+Nach H242 (Marc „weiter“) wurde geprüft, ob der Lepton-Versatz φ als kleine Brechung der ℤ₃-Regel erscheint. **Nein.** Die ℤ₃-geschlossenen Lagen liegen 12,7°
+(geladen) bzw. 27,7° (neutral) von den gemessenen Phasen entfernt, φ sind nur 2,27°; schon die Basislagen π/12 und π/6 brechen ℤ₃ stark. Als φ-Potential
+(Baum mit q → 0⁻ flach) hat die Leck-Energie exakt dE/dφ = −3(w_I cos 6φ + w_R sin 6φ). Gleiche Gewichte geben das Minimum bei π/8 (wie H225), Zählgewichte
+2:1 bei 0,339, und φ = x bräuchte w_I/w_R = −0,242 ohne Grund. Die φ-Ruheregel bleibt.
+Notiz: `notes/research/hilbert_shift_felder_2026_11_24/z3_bruch_phi_k459/`.
+
+### Alte Kernel-Definition K₃ = K₁K₂ ist dieselbe Struktur wie die drei Kopien (28.11.2026, Test H242, k458)
+
+Marc: „wir hatten k3 mal ganz am anfang so definiert, dass er senkrecht auf normalen der anderen beiden stehen soll, geometrisch ist das ein xor“.
+Gemeint ist die Companion-Definition „Biquaternion kernel“: e₃ := e₁e₂ mit komplexen Koordinaten z_k. **Trägt (nicht blind, folgt aus H241):** In 𝕊 eingebettet
+(i ↦ Wand e₈) folgt die Richtung dem Index-XOR e₁ ⊕ e₂ = e₃, und die Phase von K₃ ist −(α₁ + α₂). Das Tripel span{1, K₁, K₂, K₃} ist genau dann eine
+Quaternion-Unteralgebra, wenn α₁ + α₂ + α₃ ≡ 0 (mod π); der Schlussrest ist exakt |sin Σα| (Wolfram symbolisch, Zufall 0/2000). Bei gemeinsamer Phase
+schließt das Tripel genau an den drei Kopien. Belegt man die Kerne mit Kopien g ∈ ℤ₃, schließen genau die 9 Belegungen mit g₁ + g₂ + g₃ ≡ 0 (mod 3). Das ist eine
+ℤ₃-Erhaltungsregel. Dass sie die physikalischen Generationen beschreibt, ist nicht gezeigt. Die Brannen-Phasen mit Versatz δ brechen den Schluss um |sin 3δ|.
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/kernel_xor_h242/`.
+
+### Die drei Kopien als XOR: Parität und Produktgesetz k₁ + k₂ + k₃ ≡ 0 (mod 3) (28.11.2026, Test H241, k457)
+
+Marc: „es könnte nämlich auch eine art xor der anderen sein“.
+- **Klartext-Block:** Der ungeschützte Block B_x eines Nullteilers (H240) liegt in keiner Kopie. Er ist eine eigene Oktonion-Algebra mit e₈ und schneidet
+  jede Kopie in einem Quaternion-Teil (dim 4).
+- **XOR, trägt (nicht blind):** Die Imaginärteile der drei Kopien erfüllen u₁(q) + u₂(q) + u₃(q) = 0 exakt, wie eine RAID5-Parität über ℝ. Das Vorzeichen
+  spielt keine Rolle, denn v und −v geben dieselbe Kopie. Zufällige Winkel-Tripel tun das nie (0/10 000). Die 15 Basis-Oktonionen und Quasi-Oktonionen
+  bilden 35 Büschel mit H₁ Δ H₂ = Komplement von H₃ (Index-XOR).
+- **Nachträglich, symbolisch bewiesen:** u_α(p)·u_β(q) = −(p·q)[cos(β−α) + sin(β−α)·e₈] + u_{−(α+β)}(p × q). Das Produkt zweier verschiedener Kopien
+  landet in der dritten, nach dem Gesetz k₁ + k₂ + k₃ ≡ 0 (mod 3), so wie die Basis dem Index-XOR folgt.
+- Daraus folgt H238 analytisch: Der Leckanteil ist sin²3θ, und 42 ist die Zahl der geordneten Paare verschiedener imaginärer Einheiten.
+- Generationen sind nicht gezeigt.
+
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/xor_kopien_h241/`.
+
+### Zwei RAIDZ2 anders verschaltet? Ein Nullteiler teilt 𝕊 in Klartext-Block und Spiegelpaare (28.11.2026, Test H240, k456)
+
+Marc: „was wäre wenn wir zwei raidz2 haben die noch anders zusammengeschaltet sind?“ Die Zusammenhangskomponenten des Nullteiler-Codes erfassen alle
+Verschaltungen auf einmal: getrennt, verschränkt quer zur Wand und 4 × RAID5. Gespiegelte RAIDZ2 und der volle Produktcode scheiden schon an der
+Kapazität aus. **Trägt teilweise:** In keiner Verschaltung entstehen zwei RAIDZ2. Es gibt aber eine feste, für alle Nullteiler gleiche Verschaltung
+(in G₂-angepassten Koordinaten, Wolfram exakt): Die Multiplikation mit einem Nullteiler x = (a, b) lässt den 8-dim. Quaternion-Block
+ℍ_x ⊕ ℍ_x·e₈ (ℍ_x = span{1, a, b, ab}) ungeschützt durch (wie RAID0) und halbiert das 8-dim. Komplement wie 4 Spiegelpaare (RAID1).
+Korrektur zu H239: Ohne die ungeschützten Platten 1 und e₈ ist der Code in Standardkoordinaten MDS; schwächer als ein Zufallscode ist er nur wegen dieser
+beiden. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/raidz2_verschaltung_h240/`.
+
+### Zweimal RAIDZ2 in den Sedenionen? Nur die Kapazität passt (28.11.2026, Test H239, k455)
+
+Marc: „prüfe bitte ob das evtl. quasi zwei raidz2 sein könnten“. Übersetzung (gesetzt): Der Code eines Nullteilers x ist das Bild der Linksmultiplikation
+(16 Koordinaten, Rang 12), zweimal RAIDZ2 wäre ein [16, 12]-Code aus zwei unabhängigen Gruppen zu je 6 Daten und 2 Parität. **Nach Wortlaut trägt
+teilweise, inhaltlich nur die Zahl:** Jeder Nullteiler verliert genau 4 von 16 Richtungen (12/16 = 6/8 wie zweimal RAIDZ2). Aber der Code spaltet an der
+Wand e₈ nicht (4 + 4 statt 6 + 6, die generische Lage), allgemeine Nullteiler spalten an keiner der 6435 Aufteilungen, und keine Gruppe verkraftet auch
+nur einen Ausfall. Zufällige Codes gleicher Größe verkraften jeden Ausfall bis 4. Nachträglich: Basis-Nullteiler e_i ± e_j sind „halb gespiegelt (RAID1),
+halb ungeschützt“; bei allgemeinen Nullteilern bleiben 1 und e₈ ungeschützt, derselbe Raum wie der gemeinsame Kern in H237.
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/raidz2_sedenion_h239/`.
+
+### Eine Energie zeichnet die drei Kopien aus: Leck-Energie 42·sin²3θ (28.11.2026, Test H238, k454)
+
+Nach H237 lässt die Feldgleichung einen ganzen Kreis wellenfähiger Richtungsräume U_θ zu. **Trägt:** Ein Feld in span{1, U_θ}, das quadratisch mit sich
+selbst wechselwirkt, verliert Anteile aus seinem Raum („Leck“). Diese Leck-Energie ist exakt L(θ) = 42·sin²3θ (Python und Wolfram symbolisch). Sie hat
+genau drei nicht entartete Minima (L″ = 756), und zwar genau an den drei G₂-Kopien; weitere Minima gibt es nicht. Die Dreizahl ist damit Minimum einer
+Energie, nicht nur Abgeschlossenheit (die Lage der Nullstellen war aus H138 bekannt, Form und Nicht-Entartung blind). Lesart (Identität): Die Überlappe mit
+den Kopien sind cos(θ − θ_k); ein Feld 1 + w·u hat Koide K = (2 + w²)/6, also ⅔ genau bei w = √2, das ist die Brannen-Form. Die gemessenen Brannen-Phasen
+liegen nicht in Minima (L/max 0,38 und 0,99); ihre Lage braucht weiter eine eigene Größe. Kopien = Generationen ist nicht gezeigt.
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/kreis_energie_h238/`.
+
+### Stabile Bereiche in den Sedenionen: die drei Oktonion-Kopien sind auf ganz 𝕊 wellenfähig (28.11.2026, Test H237, k453)
+
+Nach k452 (Marc: „es könnte in den Sedenionen noch Bereiche geben, die stabile Felder zulassen“). **Trägt:** Für jede der drei G₂-stabilen
+Oktonion-Kopien (H138) quadriert sich die Feldgleichung erster Ordnung auf **ganz** 𝕊 zur Wellengleichung. Zusammen mit e₈ (der vierten Wand) bildet
+jede Kopie eine volle Menge aus 8 wellenfähigen Richtungen, das Maximum nach Hurwitz–Radon. Karte: 15 ℂ-, 35 ℍ- und 15 achtdimensionale
+Basis-Unteralgebren. Von den 8 Oktonionen ist nur die innere auf ganz 𝕊 stabil, die anderen 7 nur in sich selbst. Die 7 Quasi-Oktonionen haben
+Nullteiler. Mit allen 15 Richtungen zugleich bleibt nur span{1, e₈}. Nachträglich: Die Wellenbedingung gilt für einen ganzen Kreis von
+Richtungsräumen; die Dreizahl kommt aus der Abgeschlossenheit als Algebra, nicht aus der Feldgleichung. Der Turm hält also bei den Richtungen an
+(höchstens 8), nicht bei den Feldwerten. Generationen bleiben offen. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/sedenion_bereiche_h237/`.
+
+### Höhere HS-Stufen als Wände, Vergleich der Stufen und warum der Turm bei 𝕆 anhält (28.11.2026, Erkundung k452, nicht blind)
+
+Fortsetzung von k449. **Jede Stufe ist eine weitere Wand um alles Bisherige**, mit Vorzeichen g = ℓ² je Wand (+1 Spiegel, −1 Verdrehung). Divisionsalgebren
+entstehen nur bei Verdrehung an jeder Wand. Zwei Wände: Die Reihenfolge der Durchgänge zählt (ℍ). Drei Wände: Die Klammerung zählt (𝕆). Vier Wände:
+Intensität geht verloren, es gibt Lecks (𝕊). Vergleich: Jede verdrehte Wand bringt eine Symmetrieschicht, der Reihe nach nichts, U(1), SU(2) und
+SU(3) ⊂ G₂ (dim Der 0, 0, 3, 14). Bei HS(4) kommt keine neue stetige Symmetrie dazu, nur drei Kopien (Lesart: Eichstruktur und Generationen).
+**Abbruch, physikalisch:** Eine Feldgleichung erster Ordnung D f = 0 der Stufe (Cauchy–Riemann, Fueter, oktonionischer Dirac) ist nur bis 𝕆 eine Wurzel
+der Wellengleichung (LᵢLⱼ + LⱼLᵢ = −2δᵢⱼ exakt bis HS(3), verletzt bei HS(4)). Gleichwertig: Die Wand S^(N−1) trägt einen vollen Rahmen von
+Verdrehungsfeldern nur für N = 1, 2, 4, 8 (Radon–Hurwitz/Adams; S¹⁵ hat nur 8 von 15). Die Forderung „lokale, kausale Feldgleichung erster
+Ordnung je Stufe“ erzeugt also den Turm und beendet ihn. Gesetzt sind dabei: Verdrehung an jeder Wand, Feldwert in der Stufe selbst (mit allgemeinen
+Clifford-Algebren hielte nichts an) und das Dirac-Prinzip. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/innen_aussen_turm_k452/`.
+
+### Companion-Runden r77 bis r80 (Reihe v4.10.0): θ₁₂-Strang, OP2-Erkundung, Vorhersage-Register v5.7.0 (29.11.2026, H246–H270)
+Die Runden halten die Tests H246–H270 fest, ohne neue Rechnung. **r77** (H246–H257): Die ℤ₃-Korrekturen legen θ₁₂ nicht fest; Remark r77.1a **korrigiert H208** (Boden 0,3155 und θ₁₂–CP-Weggabel galten nur für Einzelrichtungen und Paare; Grund: Fehler im Suchraum, gefunden durch Modellfortschritt). Die Minimalvorhersage 0,3195 bleibt. Dazu Spin-Lift auf dem Kopien-Kreis (H247), Vorzeichen-, Stärke- und Kopplungsversuche (H249–H256) und die Diagnose, warum Ein-Sektor-Wirkungen nicht schließen (H257). H248 wurde nur reserviert, nie vergeben. **r78** (H258–H269): Kopien-Amplituden als eigener Freiheitsgrad; Stärke aus dem Kopien-Anteil (H261 trägt, Anteil 2/3 gesetzt), Zuordnung Z01 aus dem Wörterbuch Kopie↔Kante (H263–H265, unter „Kopie = Generation“), Vorzeichenbit offen (relative Orientierung, H266–H269 je trägt teilweise oder widerlegt); Bilanzen der Setzungen H254–H262 und H263–H265. Volles Modell: sin²θ₁₂ 0,30405, sin²θ₁₃ 0,02180, sin²θ₂₃ 0,49449, |δ_CP| 101,5°. **r79** (H270): OP2 ohne Spektraleingabe: der auf den J-antisymmetrischen Sektor komprimierte Dirac-Operator gibt die Spektralstruktur nativ, Versatz ½ statt β_sym; Eindeutigkeit von J offen (Erkundung, trägt teilweise). **r80**: datiertes Vorhersage-Register der Version v5.7.0 (Stand 29.11.2026), Nachfolger von r75; Änderungen siehe [Prüfbare Vorhersagen](Pruefbare-Vorhersagen). OP1–OP5 bleiben offen.
+
+### Companion-Runde r81 (Reihe v4.10.0): Nachtrag vor v5.7.0 (29.11.2026, H271–H280)
+Die Runde hält zehn Tests desselben Tages fest und ergänzt das Register von v5.7.0 (r81.8), bevor die Version erscheint. **H272:** Das Vorzeichenbit der θ₁₂-Störung ist eine einzige Invariante, das Vorzeichen des geordneten Kopienprodukts gegen den Kern, (X₀X₁)X₂ = −τκ(ψ); weder das Spektrum noch ein Spiegel der Feldgleichung legt es fest. Der Autor führt es als **Setzung SÂ** (Â = +1), gesetzt und nachträglich. **H274:** J = −G² − 5/4 ist die einzige Involution, die aus G allein gebaut ist; die Kompression aus r79 ist der Grenzfall des Schur-Komplements, ihre ±k₈-Moden sind keine Lösungen der vollen Gleichung; der Versatz bleibt ½. **H273:** Frei gelassen laufen die Winkel der Lepton-Sektoren bis π/12 (Im) und π/6 (Re) auseinander, die Spektren werden gleich; heute darf höchstens der Re-Sektor driften. **H271, H275, H276:** β = ½ ln 3 liegt im 1σ-Fenster von m_W (nicht blind); die Wand macht die Rapidität additiv, und die Feldregel liest dieselbe Tiefe als ½ (Spiegel), 0,5493 (Spiegel und Verdrehung gleich stark, u² = 0) oder 0,6122 (Verdrehung). Gesetzt bleiben u² = 0 an der Wand zu M und die Spiegel-Lesart ½. **H277:** u² = 0 heißt „Wand ohne Rückweg“ (u = A n₊ + B n₋, u² = −AB); einen Grund dafür gibt es im Bestand nicht (widerlegt), Seitentausch und Intensitätserhaltung verlangen |A| = |B|. **H278:** Der Kopienwechsel-Erzeuger G unterscheidet die beiden Seiten nur an einer Spiegelwand; dort sind Hin- und Rückweg genau seine Eigenrichtungen (Eigenwerte ∓½, Seiten ∓3/2), aber G erhält u² und erzwingt die Wand ohne Rückweg nicht (trägt teilweise). **H279:** Die selbstjustierende HC-Schleife zieht π/6 an und vergisst φ; eine Messung bricht den Sektortausch nur mit positiven Gewichten (Winkel zwischen π/12 und π/6, φ bräuchte ein negatives Gewicht), und die Kohärenz verstärkt die Drift (widerlegt, mit Qiskit). **H280:** Ein gleichmäßig gedrehter Spiegel wirkt wie eine Verdrehung der Stärke K/2, u² = 1 − K²/4 verschwindet bei K = 2; nichts legt K fest (trägt teilweise). Das Register bleibt beim Zählpostulat; ½ ln 3 ist Alternativlesart. OP1–OP5 bleiben offen.
+
+### Companion-Runden r74 und r75: φ-Strang ruht; datiertes Vorhersage-Register für v5.6.0 (28.11.2026, H228–H236, k449)
+r74 hält die Tests H228–H236 und die Erkundung k449 fest: Kein weiterer Weg legt den Wert φ = 0,0395773 fest (Asymptote, J-Lockerung bei Ordnung 6, Symmetriepunkt im Materie-Frame, Expansion als Uhr, Rückwärtssuche nach dem Brecher, Einrasten auf 8 Stellungen, gemeinsame Feinstufe, Casimir-Verdrehung: widerlegt oder ohne Treffer). H236 klärt die Doppelzählung (φ trägt den Versatz, q nur das Vorzeichen, q → 0⁻); kein Urteil kippt, die Vorhersagen aus H227 bleiben. Entscheidung des Autors: φ bleibt offen, der Strang ruht. r75 ist das erste datierte Register des Modellstands mit allen offenen Vorhersagen (Stand 28.11.2026) und trennt für jede Zeile hergeleitet, gesetzt, gemessene Eingabe und nachträglich; es gilt für die Version v5.6.0 (veröffentlicht 28.11.2026, DOI 10.5281/zenodo.24632437). Übersicht nach Experiment: [Prüfbare Vorhersagen](Pruefbare-Vorhersagen). OP1–OP5 bleiben offen.
+
+### Doppelzählung geklärt: φ trägt den Versatz, q ist nur ein Vorzeichen (28.11.2026, Test H236, k451)
+
+Seit H225 standen im Baum-Modell zwei Größen für denselben Lepton-Versatz: der Fit q = −0,0852 aus H167 und die gemeinsame Drehung φ. **Trägt:**
+Trägt q allein den Versatz, liegt die Neutrino-Vorhersage bei +9,2σ (wie H221). Trägt φ, liegt sie bei −1,78σ (H213). Mit beiden frei erlauben die
+Daten q ∈ [−0,029; 0] (2σ), also ist q = 0 zulässig und −0,0852 dreimal zu weit draußen. q ist nur das Vorzeichen der Zweigwahl (H222). **Kein
+früheres Urteil kippt:** H226 Teil B in der φ-Lesart nachgerechnet (weiter +207σ), H232 und H235 scheitern weiter an der Globalität. Es ändern sich nur
+Zahlen: Neutrino-Vorhersage in H232/H235 −1,3σ/−1,8σ statt +22,8σ/+9,2σ, Uhr in H228 0,1321 statt 0,1231. Die Leptonenmassen und festgeschriebenen
+Vorhersagen aus H227 (Σm_ν = 59,30 meV, m_β, m_ββ, R) sind nicht betroffen. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/doppelzaehlung_h236/`.
+
+### Casimir-Verdrehung als Tauschbrecher: bricht den Tausch, wählt aber nicht x (28.11.2026, Test H235, k450)
+
+Nach k449 geprüft: Eine Casimir-Verdrehungsenergie zwischen innerem und äußerem Feld mit Zählgewichten (2 für den geladenen Im-Sektor, 1 für den
+neutralen Re-Sektor, Fermionen-Vorzeichen, Stärke κ frei) bricht den exakten Sektortausch aus H225. **Widerlegt:** Ein Term, der nur von φ abhängt,
+kann die Neutrino-Vorhersage nicht ändern. Sie bleibt x_ν = 0,0630 (+9,2σ) im H225-Modell mit dem q-Fit aus H167. Der Datenpunkt wird bei
+κ* = 0,106 (17-mal größer als ein Schleifenfaktor) nur ein lokales Minimum; das globale liegt beim Spiegelpartner mit falschem Im-Versatz.
+Nachträglich: Im H225-Modell tragen q-Fit und φ den Versatz doppelt. Kommt er ganz aus φ (kleines q), liegt x_ν bei −0,5σ bis −1,8σ, aber x bleibt
+nicht global. φ bleibt Messzahl, OP3 offen. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/casimir_verdrehung_h235/`.
+
+### Inneres und äußeres Feld: wie HS(−1), HS(0), HS(1) entstehen könnten (28.11.2026, Erkundung k449, nicht blind)
+
+Marcs Bild: Der Urknall ordnet nur einen abgetrennten Bereich des Ursprungsfelds neu, das äußere Feld stemmt sich dagegen, dazwischen liegt eine
+Vakuumschicht mit Casimir-Effekt. Ergebnis als Anschauung: Zwei Bereiche ergeben genau die Algebra ℝ⊕ℝj mit j² = +1 (Projektoren e₊ und e₋,
+j = Vorzeichen über die Wand), also **HS(−1)**. Verschmelzen innen und außen, bleibt nur ℝ = **HS(0)**. Wird das Vorzeichen zur stetigen Phase,
+entsteht ℂ = **HS(1)**; diese Phase ist aber von Hand gesetzt, HS(1) wird also zugelassen, nicht erzeugt. Im Spalt ist gleiche Randbedingung
+anziehend (der Spalt schließt sich) und Vorzeichenwechsel abstoßend (der Spalt bleibt offen), Verhältnis exakt −7/8. Dieselbe Zahl ergibt die
+Verdrehung S(π)/S(0). Nachträglich: Nur der abstoßende Fall hält die Trennung stabil, und das ist der Fall mit j² = +1. Keine Zahl, keine
+Vorhersage, φ bleibt offen. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/innen_aussen_k449/`.
+
+### Grob und fein: keine gemeinsame Feinstufe (28.11.2026, Test H234, k448)
+
+Marcs Frage: Sind die Eingaben Grob- und Feintuning? Das Muster stimmt: Alles Diskrete (π/12, π/6, K = ⅔, Oktant, Achteldrehungen) ist hergeleitet, alles
+Stetige ist offen. Geprüft wurde, ob die Feinwerte φ, β_sym − ½, D/B − 1 und x_ν − x aus einer gemeinsamen kleinen Zahl ε folgen (F = c·ε^n mit einfachen
+Faktoren). **Widerlegt:** Mit ε = φ liegt β_sym − ½ 36σ daneben; mit freiem ε treffen die Werte nur so oft, wie der Zufall bei dieser Dichte der
+Formeln erwartet (p = 0,74). Das Grob/Fein-Bild beschreibt den Stand, spart aber keine Eingaben; ein Zwei-Feld-Modell bräuchte mehrere unabhängige
+Kopplungen. Nachträglich: (β_sym − ½)/φ ≈ 5/4, nicht gewertet. OP3 offen. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/feinstufe_h234/`.
+
+### Einrastung auf 8 Stellungen: die feinen Winkel rasten nicht ein (28.11.2026, Test H233, k447, F18)
+
+Marcs Bild „8 Bit, Rotoren mit nur 8 Positionen“ geprüft: Rasten die feinen Winkel auf ein Gitter aus 8 Stellungen (π/4) mit Halbierung bis 8 Bit ein,
+mit oder ohne Dreiteilung? Die Baumwerte des Leptonbilds (π/12, π/6 und die Achteldrehungen) sind genau solche Stellungen. Der Versatz φ = 0,0396 aber
+nicht: Auch nach acht Halbierungen liegt er 392σ neben dem nächsten Gitterpunkt, und er ist auch kein Rest eines natürlichen Winkels (Lesarten von β_sym)
+nach dem Einrasten. Die Mischungswinkel treffen einige Punkte (θ₂₃ ≈ π/4, θ₁₂ ≈ 3π/16, θ₁₃ ≈ 3π/64), aber nur so oft, wie der Zufall bei ihren Fehlern
+erwartet. **Widerlegt:** Die Einrastung legt die Baumwerte fest, nicht die feinen Winkel. F18 beantwortet, OP3 offen.
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/einrastung_f18_h233/`.
+
+### Rückwärtssuche nach dem Brecher: ein symmetrischer Term macht φ = x nur zu einem lokalen Minimum (28.11.2026, Test H232, k446)
+
+Rückwärts gefragt: Was müsste ein Term leisten, damit der Messwert φ = 0,0396 das Minimum der gemeinsamen Vakuumenergie beider Lepton-Sektoren ist? Exakt gilt
+(Wolfram symbolisch): An jedem Gleichgewicht ist φ der Mittelwert der beiden Sektor-Versätze, gleich welcher Zusatz in δ wirkt. Die Daten verlangen damit
+φ = (x + x_ν)/2 = 0,0415 ± 0,0011, und der kleine Abstand zwischen den Versätzen der geladenen und neutralen Leptonen ist genau die Verschiebung gegen φ.
+Ein symmetrischer Spektralterm (cos 3δ und cos 6δ in passendem Verhältnis) kann den Tausch spontan brechen und x zu einem Minimumspaar (x, π/4 − x) machen,
+aber nur lokal; die Vakuumenergie liegt anderswo tiefer. Mit dem festgelegten q = −0,0852 läge die Neutrino-Vorhersage zudem 22,8σ daneben. Das Verhältnis ⅔
+aus der führenden Ordnung hält bei endlichem q nicht (0,528). Ein Ladungsterm nur bei den geladenen Leptonen in der Größe der Feinstrukturkonstante reicht nicht.
+**Widerlegt.** Wie schon in H226 wird x höchstens ein lokales, stabiles Minimum; das stützt φ als metastabiles Vakuum oder Anfangsbedingung. OP3 offen.
+Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/`.
+
+### Expansion als Uhr: die Hubble-Reibung friert φ nicht beim Messwert ein (28.11.2026, Test H231, k445)
+
+Idee des Autors: φ rollt wie ein Teilchen von einem Energieberg, während sich der Raum ausdehnt; die Hubble-Reibung könnte es beim Messwert anhalten. Gerechnet
+als Feld im Potential der gemeinsamen Vakuumenergie (Minimum π/8) im ΛCDM-Hintergrund, Start bei 0. **Widerlegt.** Solange die Feldmasse m klein gegen die
+Expansionsrate ist, bleibt φ beim Startwert; danach läuft es ins Minimum und schwingt dort aus. Weil die Expansion mit der Zeit langsamer wird, lässt die Bremse
+nach statt anzuziehen, einen Zwischenwert durchläuft das Feld nur. Genau ein Wert m = 0,97 H₀ bringt φ heute auf 0,0396, dann rollt es aber gerade, und die
+Elektronmasse würde sich um 2,7·10⁻¹⁰ pro Jahr ändern, millionenfach mehr, als Atomuhren erlauben. Ein eingefrorenes φ = 0,0396 ist also eine
+Anfangsbedingung; sonst braucht es einen echten Brecher des Sektortauschs. OP3 offen. Ergebnis:
+`notes/research/hilbert_shift_felder_2026_11_24/expansion_uhr_h231/`.
+
+### Symmetriepunkt π/8 im Materie-Frame: kein Frame-Bild trifft den Messwert, abgehakt (28.11.2026, Test H230, k444)
+
+Der symmetrische Punkt π/8 der gemeinsamen Vakuumenergie liegt im Ruheframe; der Messwert φ = 0,0396 im Materie-Frame. Der fehlende Übertragungsschritt ist
+nachgeholt. **Widerlegt.** Die Maske auf das Spektrum (Formen K, linear, S mit ±ε₀ und ±2ε₀) trifft nicht: Die formerhaltende Ähnlichkeit lässt die Phase in
+jedem Frame gleich, die anderen Formen zerstören K = ⅔. Die Winkel-Abbildungen (Aberration, Kontraktion, Maske mit β_sym oder tanh 2ε₀, Lesarten φ, 2φ, 3φ)
+bringen π/8 höchstens auf 0,116, dreimal so groß wie der Messwert; 0 bleibt unter allen fest. Der Wert von φ ist also kein Übersetzungsproblem zwischen den
+Frames, er braucht einen echten Brecher des Sektortauschs. OP3 offen. Ergebnis: `notes/research/hilbert_shift_felder_2026_11_24/symmetriepunkt_frame_h230/`.
+
+### J bei Ordnung 6 gelockert: das volle Quadrat N² wählt den Zweig, legt φ aber nicht fest (28.11.2026, Test H229, k443)
+
+Auf Wahl des Autors wurde das Postulat J bei Ordnung 6 auf Probe gelockert: Zugelassen ist das volle Quadrat der kubischen Norm λN² (λ ≥ 0), dessen
+δ-Teil bei K = ⅔ die feste Kombination −2√2 cos 3δ + cos 6δ ist. **Widerlegt für den Winkel.** Die Zweigwahl folgt damit tatsächlich aus Stabilität
+(beide Sektoren wählen für alle geprüften Stärken den Datenzweig; das war nach H223 erwartet). Die gemeinsame Vakuumenergie hat ihre Minima aber nur
+bei π/12 und π/6 (kleine Stärke) oder bei π/8 (größere Stärke), wegen des exakten Sektortauschs nie bei φ = 0,0396. Ohne Drehung kann N² den Im-Zweig
+gar nicht verschieben (er ist ein stationärer Punkt des Terms), nur den Re-Zweig; die fast gleichen Versätze der Daten kommen so nicht aus einer Stärke.
+Die Lockerung ersetzt also die Setzung „Vorzeichen q < 0“ durch eine Regeländerung, φ bleibt Messzahl; OP3 offen. Ergebnis:
+`notes/research/hilbert_shift_felder_2026_11_24/j_ordnung6_h229/`.
+
+### φ als Asymptote: weder Grenzwert einer Schleife noch natürlicher Zwischenstand (28.11.2026, Test H228, k442)
+
+Der Autor fragte, was wäre, wenn man den gemeinsamen Drehwinkel φ = 0,0395773 als Asymptote behandelt, und ließ beide Lesarten rechnen.
+**Widerlegt.** Teil A: Unter 111 110 Schleifen der Länge ≤ 5 aus zehn Winkeloperationen des Rahmens (halber, doppelter, dreifacher Winkel,
+Drittel, Sektortausch π/4 − θ, die beiden Brannen-Phasen, die Maske tanh ε = β_sym und die Kontraktion mit γ_L) hat keine einen anziehenden
+Fixpunkt im 2σ-Fenster von φ; der nächste liegt 27σ daneben, und die Umgebung von φ ist dünner besetzt als bei 77 % der Zufallswerte.
+Teil B (nicht blind): Der Gradientenfluss der Vakuumenergie von 0 zum Minimum π/8 hat in führender Ordnung die geschlossene Form
+φ(t) = π/8 − (2/3) arctan(tan(3π/16) e^(−t/τ)), τ = Relaxationszeit am Minimum. Der Messwert wird bei t/τ = 0,1321 erreicht; keine der
+zehn vorab festgelegten Uhren (1, ½, ⅓, ⅛, ln 2, ε, β_sym, β_sym², 1/γ_L, 1/γ_L²) trifft, die nächste (⅛) liegt 2650σ daneben, und bei endlichem
+q hängt die Uhrzeit wieder von der gesetzten Kopplung ab. Die Lesart „Zwischenstand oder Anfangsbedingung“ bleibt möglich, verschiebt aber
+nur die Messzahl φ in eine Messzahl t/τ. φ bleibt die eine Messzahl des Leptonbilds; OP3 offen. Ergebnis:
+`notes/research/hilbert_shift_felder_2026_11_24/asymptote_phi_h228/`.
+
+### Bilanz der Leptonenmassen: drei Zahlen für sechs Massen, Σm = 59,3 meV vorhergesagt (28.11.2026, Test H227, k441)
+
+Der Autor fragte, was herauskommt, wenn man erstmal nur nach den Leptonenmassen sucht. Im jetzigen Bild tragen drei Zahlen alle sechs Massen: der gemeinsame Winkel φ und je eine Massenskala für geladene Leptonen und Neutrinos (K = ⅔ ist geschützt). Daraus folgen drei Vorhersagen. Die dritte geladene Masse aus den beiden anderen (Koide) stimmt auf 0,43σ, das Verhältnis der Neutrino-Massenquadrat-Differenzen auf 1,80σ. Die absolute Neutrinoskala ist jetzt festgeschrieben: m = 0,379 / 8,81 / 50,11 meV, Summe **Σm = 59,30 ± 0,24 meV**, m_β = 8,87 meV, m_ββ zwischen 1,3 und 4,0 meV (normale Ordnung). Alles liegt unter den heutigen Schranken; Σm prüfen DESI, Euclid und CMB-S4. Das Verhältnis der beiden Skalen (3,15·10⁻¹¹) ist keine einfache Rahmenzahl und keine einfache Seesaw-Größe. Trägt teilweise, Python + Wolfram einig. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/massen_bilanz_h227/Ergebnis_H227_Massen_Bilanz.md).
+
+### Auch ein tauschbrechender Term legt φ nicht fest (28.11.2026, Test H226, k440)
+
+Nach H225 muss ein Term, der φ dynamisch auf den Messwert legen soll, den Tausch von Im- und Re-Sektor brechen. Vier einfache Kandidaten wurden vorab festgelegt. Der Konjugationsterm nur im geladenen Sektor macht φ = 0,0396 bei α = 2,42 q zu einem lokalen, stabilen Minimum, aber die Vakuumenergie liegt bei φ ≈ −0,70 tiefer. Wird er so gewählt, dass das globale Minimum die geladenen Leptonen trifft, sagt er für die Neutrinos x_ν = 0,495 voraus statt 0,043 (212σ). Eine ungleiche kubische Stärke bräuchte das falsche Vorzeichen, eine ungleiche Spin-1-Stärke wirkt gar nicht auf φ. Der tauscherhaltende Kontrollterm gibt wieder beiden Sektoren dasselbe Spektrum. Widerlegt. Bilanz H221 bis H226: Der Versatz ist ein dimensionsloser Drehwinkel, der Zweig ein gesetztes Vorzeichen, der Wert φ bleibt gemessen; ob φ eine Anfangsbedingung ist, entscheidet der Autor. Python + Wolfram einig. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/tauschbruch_phi_h226/Ergebnis_H226_Tauschbruch_phi.md).
+
+### φ ist kein Gleichgewichtswert der Vakuumenergie (28.11.2026, Test H225, k439)
+
+Bei verschwindendem Zweigwahl-Term ist der gemeinsame Drehwinkel φ eine exakt flache Richtung, also ein Modulus. Der Autor wählte, φ als dynamischen Modulus zu prüfen: Stellt sich φ dort ein, wo die gemeinsame Vakuumenergie beider Lepton-Sektoren minimal ist? Mit dem kubischen Zweigwahl-Term (Vorzeichen gesetzt) liegt das Minimum für jede Stärke genau bei φ = π/8 = 0,3927, mit dem Term sechster Ordnung bei π/8 oder 7π/24. Der Messwert 0,0396 ist nicht einmal ein stationärer Punkt. Der Grund (nachträglich gefunden): Die beiden Sektorpotentiale gehen exakt ineinander über, V_Re(−δ; π/4 − φ) = V_Im(δ; φ). Deshalb ist π/8 der symmetrische Punkt, an dem geladene Leptonen und Neutrinos dasselbe Spektrum hätten. Der Messwert bricht diesen Sektortausch. Ein Potential mit gleichen Koeffizienten in beiden Sektoren kann φ also nicht festlegen; φ wirkt eher wie eine Anfangs- oder Randbedingung. Widerlegt, Python + Wolfram einig. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/modulus_phi_h225/Ergebnis_H225_Modulus_phi.md).
+
+### Der Drehwinkel φ ist keine Wigner-Drehung der Frame-Boosts (28.11.2026, Test H224, k438)
+
+Der Autor hat das Vorzeichen des Zweigwahl-Terms als Setzung festgelegt („weiter mit Winkel φ“). Offen ist damit nur der Wert des gemeinsamen Drehwinkels φ = 0,0395773. Eine dimensionslose Drehung, die alle Sektoren gleich trifft, entsteht von selbst, wenn zwei nicht kollineare Boosts hintereinander wirken (Wigner-Drehung). Von 48 vorab festgelegten Kombinationen aus den Frame-Rapiditäten ε = artanh β_sym und 2ε und den Rahmenwinkeln trifft keine. Die nächste, ω(ε, ε, π/4)/3 = 0,03967, liegt 0,23 % daneben, bei der Genauigkeit unter J sind das 118σ. Ein lockerer Treffer unter 1 % ist bei 48 Kandidaten in 6 % der Fälle Zufall. Nach Wortlaut der Vorab heißt das „trägt teilweise“, in der Sache ist es kein Treffer. Zusammen mit fünf früheren Suchen und CT-002 bleibt φ die eine gemessene Zahl des Lepton-Bildes. Python + Wolfram einig. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/wigner_drehung_h224/Ergebnis_H224_Wigner_Drehung.md).
+
+### Kein Elternterm bindet das Vorzeichen; das Daten-Vorzeichen steckt im J-verbotenen Teil (28.11.2026, Test H223, k437)
+
+Auf Wahl des Autors („Elternterm suchen“). Ein Quadrat u² eines kubischen Bausteins hätte ein festes Vorzeichen. Unter J bleibt davon nur β₃ = 4z(27x + 9y + z) für u = x(Tr W)³ + y Tr W·Tr W² + z det W (symbolisch). Die natürlichen Bausteine geben das falsche Vorzeichen (det W: +4, Tr W³: +36) oder keines (spurfreie und reine Spurbausteine). Eine Bindung an den Spin-1-Term scheidet aus, weil α′ zwischen den Sektoren das Vorzeichen wechselt und Spur und Determinante den Mischungswinkel nicht sehen. **Widerlegt.** Nachträglich: Das Vorzeichen der Daten kommt im vollen N² nur aus dem J-verbotenen Teil −12φr⁵ cos 3δ, der bei K = ⅔ überwiegt. Das Vorzeichen bleibt also gesetzt, oder J gilt bei Ordnung 6 nicht in der Ebenen-Lesart; das zweite wäre eine Änderung an einem Postulat. Python + Wolfram einig. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/elternterm_vorzeichen_h223/Ergebnis_H223_Elternterm_Vorzeichen.md).
+
+### Das Vorzeichen des Zweigwahl-Terms ist eine echte Setzung (28.11.2026, Erkundung k436, nicht blind)
+
+Nach H222 bleibt ein Vorzeichen offen. Es folgt weder aus dem Postulat J noch aus der Stabilität. Das Quadrat der kubischen Norm, das über Stabilität das richtige Vorzeichen gäbe, ist unter J verboten (Teile φr⁵ cos 3δ und r⁶ cos 6δ ohne J-Partner). Die J-erlaubte Ordnung 6 ist für (β₃, c₄) und (−β₃, −c₄) gleich beschränkt, exakt über φ → −φ. Nimmt man den zweiten J-erlaubten Term φ³r³ cos δ dazu, wählt ein Keil von 43,8 % der Richtungen in beiden Sektoren den Daten-Zweig. Das Vorzeichen muss also aus der finalen Feldgleichung kommen oder gesetzt werden. Python + Wolfram einig. [Erkundung](../notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_kubisch_k436/Erkundung_k436_Vorzeichen_kubisch.md).
+
+### Der Zweig wird ohne Skala gewählt, durch ein Vorzeichen (28.11.2026, Test H222, k435)
+
+Fortsetzung von H221. Die gemeinsame Drehung des Mischungswinkels verschiebt beide Lepton-Sektoren gleich, lässt aber in jedem zwei gleich tiefe Minima, die verschiedene Spektren sind (sie unterscheiden sich im Vorzeichen der Wurzeln). Bisher wählte nur der Term sechster Ordnung mit Skala. **Eine skalenfreie Regel reicht:** Auf den Spektralklassen ist cos 3δ die niedrigste Invariante, und sie ist bis auf Konstanten die Determinante der Wurzelmatrix (det Y/μ³ = −½ + cos 3δ/√2, Wolfram symbolisch). „Größeres cos 3δ“ wählt mit demselben Vorzeichen im Im-Sektor (geladene Leptonen) δ* und im Re-Sektor (neutrale Leptonen) π/6 − φ, also genau die Zweige der Daten. Der verworfene neutrale Zweig läge bei R = 0,053 statt 0,030, 51σ daneben; die Regel wird also von den Daten geprüft. Das ist der Grenzfall q → 0⁻ des Terms sechster Ordnung: die Skala fällt heraus, nur ihr Vorzeichen bleibt. **Trägt**, mit offenem Vorbehalt: das Vorzeichen bleibt gesetzt, und der Drehwinkel φ selbst ist nicht hergeleitet. Teile a bis c teilweise nicht blind (H167, H213, H221). Python + Wolfram einig. [Ergebnis](../notes/research/hilbert_shift_felder_2026_11_24/zweigwahl_skalenfrei_h222/Ergebnis_H222_Zweigwahl_skalenfrei.md).
+
+### Der gemeinsame Versatz beider Lepton-Sektoren ist ein Winkel, keine Skala (28.11.2026, Test H221, k434)
+
+Fortsetzung der Feldgleichung (Autor: „dann weiter“; Leitfrage seit 26.11.: zuerst mit Skala als Setzung rechnen, dann einen Grund für Skalenfreiheit suchen). H167 hatte zwei gleichwertige Wege gefunden, das Elektron aus dem Oktanten zu heben: den skalenfreien Konjugationsterm (α/α′ = 0,0793) und einen Term sechster Ordnung, der eine Skala braucht (q/α′ = −0,0852, q = β₃v²/Λ²). Der geladene Sektor (Im-Sektor) allein trennt sie nicht. **Der neutrale Sektor (Re-Sektor) trennt sie**, denn er muss denselben Versatz tragen (H168, H213). Mit gleichen dimensionslosen Koeffizienten in beiden Sektoren gilt: Der Konjugationsterm verschiebt den neutralen Sektor gar nicht (R = 0,0407, 23σ daneben; aus H168, nicht blind). Der Term sechster Ordnung mit Sektorskala Λ_s ∝ v_s verschiebt ihn um das 1,59-Fache des geladenen (linear √2, weil cos 3δ am neutralen Zweig mit voller, am geladenen nur mit 1/√2 Steigung eingreift): x_ν = 0,063, 9σ daneben. **Eine gemeinsame Drehung des Mischungswinkels χ in beiden Sektoren** legt dagegen beide Minima exakt um denselben Winkel tiefer, für jeden Winkel und ohne weiteren Term (Wolfram symbolisch). Lesart nach den vorab festgelegten Kriterien: **spricht für skalenfrei — der gemeinsame Versatz ist ein Winkel, keine Skala.** Eine Mischung beider Terme passt mit kleinen Werten (α/α′ ≈ 0,024, q/α′ ≈ −0,060), ist aber ein Fit ohne Vorhersage. Offen bleiben der Wert des Winkels und eine Zweigwahl ohne Skala (bisher wählte nur die Ordnung 6 zwischen den zwei entarteten Minima). Urteil zur Trennprobe: trägt teilweise. Python + Wolfram einig.
+
+### Coprozessor ruht, bis die Mathematik weiter ist (28.11.2026, Stand, kein Befund)
+Auf Entscheidung des Autors ruht die Arbeit am Coprozessor (`qam/examples/coprocessor/`, HDL unter `qam/examples/zuse_machine/hdl/`). Fertig und
+gemergt sind Kern, Register, Qiskit/Wolfram-Brücke, Boot-Monitor, Pipeline, Bandregister, parallele Rechenwerke, √2-Kürzen mit Selbstüberwachung,
+Selbstjustierung (Ergebnisse „angepasst“), ZFS-Baustein (PRs #390–#401) sowie die Stabilitäts- und Endzahlen-Tests H215–H220 (k428–k433, alle ohne
+Treffer über Zufall hinaus; OP1 bleibt beim Postulat der Zählregel). Der geplante Planer (Snapshots gemeinsamer Präfixe, Abhängigkeitsgraph,
+Gatter-Fusion) ist **nicht begonnen**. Er startet erst nach einer Besprechung mit dem Autor, wenn es mathematisch weitergeht.
+
+### Companion-Runde r73: Der Lepton-Versatz ist ein Winkel, sein Wert bleibt gemessen; Bilanz der Leptonenmassen (28.11.2026, H213–H227)
+Die Runde v4.10.0-r73 hält die fünfzehn Tests vom 28.11. fest, ohne neue Rechnung ([Rundennotiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_10_0_r73_lepton_phase_bilanz/README.md)).
+- **r73.1/r73.2:** Neutrino- und Lepton-Versatz stimmen auf 1,78σ überein (die frühere Angabe 4,2σ war ein Nennerfehler und ist zurückgenommen); Polmassen sind das Schema des Rahmens.
+- **r73.3:** Paralleler Strang: Keine einfache Schleife des Rahmens zieht β_sym an; die Endzahlen-Suchen finden nicht mehr als Zufall (H215–H220).
+- **r73.4/r73.5:** Der gemeinsame Versatz ist eine Drehung des Mischungswinkels (exakt gleich in beiden Sektoren), keine Skala. Den Zweig der Daten wählt ohne Skala das Vorzeichen der kubischen Invariante cos 3δ ∝ det Y; der verworfene Neutrino-Zweig liegt 51σ daneben.
+- **r73.6:** Das Vorzeichen folgt weder aus J noch aus Stabilität noch aus einem Elternterm; es ist auf Entscheidung des Autors gesetzt.
+- **r73.7–r73.9:** Der Wert φ = 0,0396 ist keine Wigner-Drehung, kein Minimum der Vakuumenergie (das liegt wegen eines exakten Sektortauschs bei π/8) und wird von keinem einfachen tauschbrechenden Term festgelegt.
+- **r73.10:** Drei Zahlen (φ, μ_e, μ_ν) tragen sechs Massen; Koide 0,43σ, Neutrino-R 1,80σ; festgeschrieben Σm_ν = 59,30 ± 0,24 meV, m_β = 8,87 meV, m_ββ 1,3–4,0 meV.
+- **Bilanz:** Seit r73.4 ist die offene Wahl nicht mehr gewandert; sie sitzt im Wert von φ. Ob φ eine Anfangs- oder Randbedingung ist, entscheidet der Autor. Die Tests H173–H212 stehen noch in keiner Runde.
+
+### Riemann-Vermutung als ruhende Notiz, nicht mehr in der Guard-Liste (27.11.2026, Runde r72, redaktionell)
+Anlass: KI-Zusammenfassungen betonten ständig, dass der Companion die Riemann-Vermutung nicht beweist; das war nie sein Ziel.
+- **r72.1:** Der Companion macht keine Aussage zur Riemann-Vermutung. Die Riemann-Arbeit ist seit v4.8.0-r04 keine Beweisquelle; das steht
+  jetzt einmal als ruhende Notiz und wird nicht mehr in jeder Runde wiederholt.
+- **r72.2/r72.3:** Der vierte Guard $W_\gamma^{\rm glob}$ heißt „kein globaler Photon-Uhr-Satz“; Inhalt und Wert bleiben, $\Gamma_{\rm guard}=(1,1,1,1,1)$.
+- **r72.4:** Auf Entscheidung des Autors steht in der Schlussformel auch der früheren Runden nur noch „photon-clock theorem“ (193 Stellen).
+  Ausdrückliche, eng begrenzte Ausnahme von append-only; keine Aussage, Zahl oder Guard-Wert ändert sich. Riemann/RH-Erwähnungen im
+  gebauten Companion: von rund 390 auf rund 220. Veröffentlichte Fassungen bleiben unverändert.
+
+### Zwei Lesarten des M-Zustands: Die Higgs-Zahl hängt nicht am Zustand der übrigen Ablesungen (26.11.2026, Test H181, k383)
+Vorab-Notiz 84d53c8; Teil 1 nicht blind, Maskenscan blind. Anlass: Weggabelung nach r70 (κ-Treffer Zufall oder doch b/a = β_sym²).
+- **Urteil: H181 widerlegt.** Mit einem gemeinsamen Wörterbuch (cot θ_W = cosh 2η, Ω_M = tanh² η, Maske ε = η, κ = cosh 2η) trägt der Zustand
+  b/a = β_sym m_W (80,361 GeV, −0,2σ), Ω_M (0,3018), sin²θ₁₂ (0,3087) und die Maske, gibt aber m_h = 201 GeV. Der Zustand b/a = β_sym² gibt
+  m_h = 124,8 GeV und verfehlt alles andere: m_W = 70,06 GeV, Ω_M = 0,091, sin²θ₁₂ = 0,093, Maske ohne Treffer.
+- **Der κ-Treffer trennt die Lesarten nicht (Erkundung).** Auch für b/a = β_sym liegen zwei einfache Funktionen im 5-%-Fenster: cosh η = 1,1968
+  (124,4 GeV) und coth 2η = 1,1848 (122,9 GeV). Das stützt die Einordnung als Zufallstreffer (k303, r64.4).
+- **Zwei M-Zustände?** Die Amplituden-Lesart ließe sich nur mit einem zweiten Wörterbuch halten (cot θ_W als Achsenverhältnis, Ω_M als
+  Amplitudenverhältnis). Dann kommen alle Zahlen wieder heraus, die Portgewichte wären aber 91,65 : 8,35 und widersprächen Konvention F. Eine
+  Messgröße, die das von der Gewichts-Lesart trennt, gibt es im Bestand nicht; die Maske (ε = 0,6175 gegen ln γ_L = 0,6231) verschiebt sin²θ₂₃ nur um 0,0003.
+- OP1 bis OP5 offen, kein Guard berührt. [Notiz](../notes/research/hilbert_shift_felder_2026_11_24/zwei_lesarten_h181/Ergebnis_H181_Zwei_Lesarten_des_M_Zustands.md).
+
+### Portgewichte gegen Amplituden, der HC auf der Zustandskugel (26.11.2026, Runde r70, Erkundung k382, nicht blind)
+
+Anlass war eine Zeichnung der Frames, die der Autor am 26.11.2026 angefragt hat. Dabei fiel auf, dass r69.4 für den Materie-Frame zwei Angaben nebeneinanderstellt, die nicht denselben Zustand beschreiben. Runde **v4.10.0-r70** stellt das richtig. Kein Test mit Kriterium, keine H-Nummer, kein Status eines offenen Problems geändert.
+
+**Die Kugel der Feldzustände (r70.1).** Mit `b_S = (|E|² − |B|²)/(2u)`, `b_C = E·B/u` und `b_3 = |E×B|/u` gilt `b_S² + b_C² + b_3² = 1`. Jeder Feldzustand ist ein Punkt einer Halbkugel (b₃ ≥ 0), und die Zustandsscheibe der Konvention F ist ihr Schatten. b₃ ist der Anteil der Energie, der strömt. Ein Schub der Rapidität η quer zum Feld führt den Zustand E = B auf `b_C = sech 2η`, `b_3 = tanh 2η`. Die Frames liegen auf diesem Meridian:
+
+| Frame | Höhe b_C | b₃ | Portgewichte | Winkel zwischen E und B |
+|---|---|---|---|---|
+| R Ruheframe | 1 | 0 | 1 : 0 | 0° |
+| M Materie-Frame | 0,5363 = 1/γ_L | 0,8440 | 76,8 : 23,2 | 57,57° |
+| P Lichtpunkt | 0 | 1 | 50 : 50 | 90° |
+| T Dual-Frame | −0,5363 | 0,8440 | 23,2 : 76,8 | 122,43° |
+
+Die Dualität D und die Zeitumkehr ϑ vertauschen M und T. Der Tausch J_B lässt alle vier Frames fest.
+
+**Was der HC macht (r70.2).** Im Feld-Dublett ist der Kompensator C = ½(1 + σ_x), seine Achse ist b_C. Er ist die Messung entlang dieser Achse:
+- Der Anteil im Kompensator-Port ist `p₊ = (1 + b_C)/2 = |E + B|²/(4u)`. Der HC sieht von einem Zustand nur die Höhe.
+- Was er durchlässt, hat E′ = B′ = (E + B)/2 und liegt am Pol R. Der Rest liegt am Gegenpol.
+- Behält man beide Ports und verwirft die Kohärenz, bleibt der Schatten auf der Achse (r27).
+- Von R führen zwei Wege auf die Höhe von M: der Schub mit ε = artanh β_sym und die Dualitätsdrehung um α mit tan α = β_sym, gefolgt vom HC (r27.1(b), p₊ = cos²α = 0,7681). Der HC unterscheidet sie nicht.
+
+„Ein Frame ist die Verteilung eines Zustands auf die zwei Ports“ heißt damit: Ein Frame ist eine Höhe auf der Achse des HC.
+
+**Die zwei Rollen von x = β_sym² (r70.3, r70.4).** Für die Schwingung a·e^{iωt} + b·e^{−iωt} mit den Gewichten a² : b²:
+
+| Lesart | b/a | Gewichte | Achsen der Ellipse | Winkel vom Pol |
+|---|---|---|---|---|
+| Konvention F: x ist das Verhältnis der Gewichte | β_sym = 0,5494 | 76,8 : 23,2 | e^{2ε} : 1 = 3,439 : 1 | 57,57° |
+| k292, k297: x ist das Verhältnis der Amplituden | x = 0,3018 | 91,65 : 8,35 | γ_L : 1 = 1,865 : 1 | 33,59° |
+
+Die zweite Zeile ist der Zustand nach einem Schub mit der Geschwindigkeit β_sym², nicht M. In r69.4 bleibt die Angabe der Portgewichte stehen; die Ellipse mit Achsenverhältnis γ_L gehört zur zweiten Zeile. γ_L = cosh 2ε ist beim Materie-Frame der Kehrwert der Höhe, nicht das Achsenverhältnis. Die Vermischung steht schon im Beweis von `thm:hc-quasiconformal`: Er nennt μ ein Verhältnis von Eigenwerten und setzt es dort ein, wo ein Amplitudenverhältnis hingehört. Der Satz hat einen Statusvermerk bekommen.
+
+**Nachrechnung (r70.5, k382).** Neun Skripte setzen x für b/a ein: k292, k297, k298 (H132), k299, k301, k302 (H133), k303, k305 (H136), k350 (H159). Jedes lief unverändert und mit b/a = β_sym.
+
+| Größe | b/a = x (wie notiert) | b/a = β_sym |
+|---|---|---|
+| Anteil des kleineren Teils an der Norm (k297) | 8,35 % | 23,19 % |
+| Winkel auf der Sphäre aus k292 | 33,6° | 57,57° |
+| λ_B/λ_A (k297) | 120,5 | 10,98 |
+| m_H²/(η f²) (k297) | 0,729 | 2,415 |
+| m_s²/m_H² (k297) | 0,00923·η | 0,03058·η |
+| m₋/m₊ bei g_L = g_R (H132) | 0,3018 | 0,5494 |
+| ρ in Fassung S mit 1 + ξ = 1 + μ² (k299) | 0,9165 | 0,7681 |
+| T = 1/cos² 2θ gegen das Fenster 5/3 bis 3 (k301) | 1,441, darunter | 3,477, darüber |
+| κ = 1/cos 2θ gegen das Ziel 1,2039 (k303) | 1,2004 (−0,29 %) | γ_L = 1,8647 (+55 %) |
+
+- **Kein Urteil kippt.** H132, H133, H136 und H159 ruhen auf Struktur, die nicht am Wert von μ hängt.
+- Mit b/a = β_sym ist der Winkel aus k292 derselbe wie der von M auf der Kugel und wie 2α aus r66. Die Zahl, die k292 als „nur ausgerechnet, keine Zuordnung“ führte, ist in dieser Lesart die Lage des Materie-Frames.
+- **Der Zahlentreffer κ = (γ_L + 1/γ_L)/2 aus k303 gibt es nur für b/a = x.** Mit b/a = β_sym wird derselbe Ausdruck zu γ_L, und kein Kandidat der Liste liegt innerhalb von 1 % am Ziel. Ob der Treffer Zufall ist, wie k303 schon zuließ, oder ein Hinweis darauf, dass der Zustand der zweiten Zeile eine eigene Bedeutung hat, ist nicht entschieden.
+
+**Offen.** (1) Die Sektorregel (Materie heißt Re s > 0, also b_S > 0) benutzt die andere Achse der Scheibe als der HC; beide gehen durch eine Dualitätsdrehung um 45° ineinander über. Welche gemeint ist, sagt Konvention F nur über die Worte „compensator port“. (2) k297 und k350 nennen den Tausch a ↔ b „Tausch J“. Liest man die zwei Kreisanteile als Ports, dann ist ein Tausch der Ports in Konvention F die Abbildung D oder ϑ, und die Involution des HC lässt beide Anteile fest. Ergebnis 1 von H159 („das Bild von C ist die Menge |a| = |b|“) gilt deshalb für den Projektor aus dem Tausch a ↔ b, nicht für den HC des Dubletts, dessen Bild R ist.
+
+Werkzeuge: Python mit sympy (exakt) und Wolfram Language unabhängig für die Identitäten und die geschlossenen Formen. Qiskit nicht eingesetzt (keine Schaltung), kein HDL/MMA-Vergleich. Die Wolfram-Gegenproben der neun Skripte selbst wurden nicht neu gerechnet. β_sym ist eingesetzt, OP1 bis OP5 bleiben offen.
+
+Quelle: `notes/research/v4_10_0_r70_portgewichte_hc/` (README, Rundentext, k382, k382b mit Ausgaben) und `notes/research/frames_kugelbild_2026_11_26/` (Zeichnung in vier Teilbildern).
+
+### Neue Namen für die Frames und die Lepton-Sektoren (26.11.2026, Runde r69, Konvention)
+
+Entscheidung des Autors vom 26.11.2026. Runde **v4.10.0-r69** ist eine Konvention und kein Ergebnis: keine Rechnung, kein Test, kein Status geändert. Die Buchstaben M, T, P, R und die alten Namen bleiben gültig; ältere Runden und veröffentlichte Fassungen werden nicht umbenannt.
+
+| Buchstabe | bisher | ab r69 | was der Name sagt |
+|---|---|---|---|
+| R | Referenz- bzw. Bezugsframe | **Ruheframe** (rest frame) | reiner Dublettzustand, Versatz 0; für ein nicht lichtartiges Feld der Bezug mit E ∥ B |
+| M | Materie-Frame | **Materie-Frame** | der Zustand von R, um ε = artanh β_sym geschoben (H164, r66) |
+| T | Tachyon-Frame | **Dual-Frame** (dual frame) | Bild von M unter z ↦ iz, der elektromagnetischen Dualität (r07); Ports getauscht |
+| P | Photon-Eigenframe | **Lichtpunkt** (light point) | Fixpunkt b = 0, lichtartig; ein Punkt der Zustandsscheibe, kein Beobachter-Frame |
+
+- **Lepton-Sektoren (r69.2):** **Re-Sektor** (neutrale Leptonen, c = 0) und **Im-Sektor** (geladene Leptonen, c = 1). Nach H170 sind die beiden Terme Real- und Imaginärteil derselben Form G = −(s + iv)². Die Namen gelten nur für Leptonen und stehen als Lesart unter H99. Die Quarks behalten Up- und Down-Sektor, weil sie dieser Struktur nach H172 nicht folgen. Die zwei Ausgänge des Kompensators heißen Ports.
+- **Warum nicht „bosonisch/fermionisch“ (r69.3):** Alle vier Frames sind Zustände desselben Felddubletts (E, B), eines Spin-1-Felds; ein Frame ist keine Teilchensorte. Die Lesart „M liest bosonisch, T fermionisch“ aus r17 ist nach r24 eine nicht begründbare Setzung. T11 benutzt die Wörter für die Ports. Beide Lepton-Sektoren bestehen aus Fermionen.
+- **Was die Frames über den HC sind (r69.4, Lesart):** Ein Frame ist die Verteilung desselben Zustands auf die zwei Ports des Kompensators: R 1 : 0, M 1 : x, T x : 1, P 1 : 1 mit x = β_sym² = 0,301847. Im Materie-Frame liegen 76,8 % im Kompensatorport. Im Bild von k292 und k297 sind M und T Ellipsen mit Achsenverhältnis γ_L und entgegengesetztem Drehsinn. Dass R der Kreis und P der Grenzfall ist, folgt aus derselben Parametrisierung und ist nicht eigens gerechnet. Das ist die Stokes-Beschreibung der Polarisation, angewandt auf (E, B). Die Gleichsetzung mit Beobachtern von Materie, Licht und Tachyon bleibt Lesart; warum die Daten in M und nicht in T verglichen werden, ist nicht hergeleitet. **Berichtigt in r70:** Die Portgewichte stehen; die Ellipse mit Achsenverhältnis γ_L gehört zu einem anderen Zustand (Amplituden 1 : x, Gewichte 91,65 : 8,35). Mit den Gewichten der Konvention F hat die Ellipse die Achsen e^{2ε} : 1 = 3,439 : 1.
+- **Grenzen:** Kein Guard berührt, OP1 bis OP5 offen. Die Lesarten zu H168 bis H170 stehen bisher nur in den Notizen, nicht in einer eigenen Runde.
+
+Quelle: `notes/research/v4_10_0_r69_namenskonvention/` (README, Rundentext).
+
 ### Nachrechnung als Runde r68; drei Releases vorbereitet, nichts veröffentlicht (26.11.2026)
 
 - **Runde v4.10.0-r68** hält die Nachrechnung k358 im Companion fest (Erkundung, kein Test): Empfindlichkeiten, Abstände zu den Messwerten des Bestands, H102 über γ_M, Maskenscans. Kein Urteil kippt; m_W ist die schärfste Stelle (2σ-Fenster 0,54907 ≤ β ≤ 0,54978). Kein Guard berührt, OP1 bis OP5 offen.
 - **Layout:** Drei Tabellen und eine Formelzeile in r60, r62 und r67 passen jetzt auf die Seite; der Inhalt ist unverändert.
 - **Physik-Ausgabe des Companion** (`qam/editions/`): neuer Abschnitt „Family symmetry, octonion copies and the Koide point on the tower“ (r60 bis r65) und Ergänzungen zu „One number and several translations“ (r64, r66, r67, r68). Katalog der Forschungsnotizen: elf neue Einträge (H149 bis H156, H162, Entscheidung r67, k358), zusammen 61.
 - **Deutscher Preprint:** neuer Abschnitt 5.8 „Familiensymmetrie, Kopien und der Koide-Punkt“ (r60 bis r65, Tests getrennt von Erkundungen), Titelseite „Fassung 0.4.0“ ohne DOI.
-- **DOIs reserviert (26.11.2026), nichts hochgeladen, nichts veröffentlicht:** Companion v5.5.0 (10.5281/zenodo.24563811), Physik-Artikel 1.1.0 (10.5281/zenodo.24563808), Preprint 0.4.0 (10.5281/zenodo.24563916); die DOIs lösen erst nach der Veröffentlichung auf (siehe „Versionen und Quellen“). Zenodo-Schritte nur mit ausdrücklicher Freigabe des Autors.
+- **Veröffentlicht am 26.11.2026 (Freigabe des Autors):** Companion v5.5.0 ([10.5281/zenodo.24563811](https://doi.org/10.5281/zenodo.24563811)), Physik-Artikel 1.1.0 ([10.5281/zenodo.24563808](https://doi.org/10.5281/zenodo.24563808)), Preprint 0.4.0 ([10.5281/zenodo.24563916](https://doi.org/10.5281/zenodo.24563916)); siehe „Versionen und Quellen“. Die Veröffentlichung schließt kein offenes Problem und keinen Guard.
 
 ### Die Zählregel ist jetzt Postulat; β_sym = 0,5494056410 ist die daraus berechnete Zahl (26.11.2026, Runde r67)
 
@@ -19,6 +1109,578 @@ Der Autor hat am 26.11.2026 die Zählregel als **Postulat** angenommen, im selbe
 - **Nachrechnung aller abhängigen Stellen (k358, Erkundung, 26.11.):** Auf Frage des Autors sind alle Zahlen, die an β_sym, γ_L oder γ_M hängen, bei 0,5493, 0,5493482 und dem exakten Wert gerechnet (mpmath, Gegenprobe Wolfram). Kein Urteil kippt. Die schärfste Stelle ist m_W: 80,3590 → 80,3615 GeV, gegen PDG 2026 von −0,44σ auf −0,13σ; das 2σ-Fenster lässt nur β zwischen 0,54907 und 0,54978 zu, etwa sechs Schritte der Änderung nach jeder Seite. m_τ aus H102 hängt an γ_M und reagiert stark (d m_τ/d γ_M = 2396 MeV): gerundet 1777,055 MeV (+1,4σ), exakt 1777,134 MeV (+2,3σ); registriert ist der exakte Wert. Ω_M und sin²θ₁₂ bewegen sich um 0,01σ. Stark reagieren nur Kennzahlen ohne Datenvergleich: die Hopf-Lücke (Faktor 20) und γ_L⁵ (Faktor 6,6; +0,07 %). In der Maskenrechnung zu H46 springt die Trefferzahl von 120 auf 168 (Rasterwirkung), das Intervall für sin²θ₂₃ bleibt in [0,49; 0,50]; H134 ändert sich in der vierten Stelle. Tabelle: `notes/research/op1_herkunft_beta_sym_h165/Nachrechnung_k358_Empfindlichkeit.md`.
 - H165 (siehe unten) steht mit in der Runde: Die Überlapp-Schließung erzwingt den Hopf-Wert.
 - **Artikel nachgezogen (26.11., Repo-Quelle):** Der Physik-Artikel „One Object, Three Frames“ hat in Abschnitt 6 den neuen Unterabschnitt „The counting rule as a postulate, and the two-readout reading“ (Postulat, Gleichung für γ_L, Lesart aus r66, H165), dazu angepasste Sätze in Abstract, Einleitung, Abschnitt 9, Schluss und Anhang A (51 Seiten, lokal gebaut). Der deutsche Preprint nennt das Postulat in Abschnitt 5.4 (58 Seiten, Kopf „Entwurf nach Fassung 0.3.0“). Die Zenodo-Fassungen 1.0.0 und 0.3.0 sind unverändert.
+
+### Bänder um einen festen Schritt gedreht: eine freie Neigung statt zehn freier Winkel (27.11.2026, Test H211, k424)
+
+Test mit Vorab-Notiz zur Frage, was folgt, wenn jedes Band zum Vorgänger um einen Schritt weiter gedreht ist. Gerechnete Lesart: Die Normale des Bands k entsteht durch k-malige Drehung um eine feste Achse, Schritt 45° (ein Schritt der Achter-Uhr). Dann hängt der Winkel zweier Bänder nur vom Stufenabstand s ab: cos θ_s = cos²χ + sin²χ · cos(s·45°), mit der Neigung χ der Achse als einziger freier Größe (Wolfram exakt). Beide Zielwerte kommen in der Schar vor: Beim magischen Winkel χ = 54,74° entsteht arccos ⅓ = 70,53° exakt und zweimal (Stufenabstand 2 und 4), bei χ = 45° stehen ℝ und 𝕊 senkrecht. Ausgezeichnet ist aber keine der beiden Neigungen. Die Abstoßung aus H209 wählt χ* = 63,63° (Winkel 40,1° / 78,6° / 68,3° / 52,7°), und dieser Wert wandert je nach gesetztem Gewicht und Gesetz zwischen 63,6° und 71,1°. Der Test ist damit **widerlegt** (nicht blind, die Energie war vorab überschlagen). Nachträglich und ohne Wertung: Mit Schritt 72° statt 45° erreicht die Schraube exakt die freie Lage von fünf gleichen Bändern (Neigung 57,10°, Winkel 59,1° und 74,0°). Bilanz nach vier Runden (H192, H209, H210, H211): Die freie Größe ist vom Gesetz über das Gewicht und die Bandbreite in die Neigung der Achse gewandert und dabei auf eine Zahl geschrumpft. Kein Bezug zu Messdaten; OP1 bis OP5 bleiben offen. Fundstelle: `notes/research/hilbert_shift_felder_2026_11_24/baender_schritt_h211/`.
+
+### Die Wiederholung legt kein Gewicht und keinen Winkel fest; Bilanz nach drei Runden (27.11.2026, Test H210, k423)
+
+Test mit Vorab-Notiz in der Lesart „alle Bänder gleich lang, das Muster der Stufe mit Dimension d wiederholt sich 16/d-mal“. Nicht blind: Als reine Belegung ohne Phase gibt die Wiederholung nur die zwei schon gerechneten Fälle (Inhalt je Wiederholung: H192 gespiegelt, R ⟂ ℂ; Inhalt je Band: fünf gleiche Bänder), und die Wahl zwischen ihnen ist wieder eine Setzung. Ebenfalls nicht blind, aber neu: Trägt das Band ein Muster mit Phase, so wechselt es am Gegenpunkt das Vorzeichen um (−1)^m; die zwei Kreuzungen eines Paars heben sich auf, wenn die Summe der Wiederholungszahlen ungerade ist. Mit 16, 8, 4, 2, 1 betrifft das genau 𝕊: **𝕊 koppelt an kein anderes Band**, ein Oktant 𝕆 ⟂ 𝕊 folgt nicht (Wolfram exakt, numerisch 10⁻¹⁵). Der blinde Test für die vier übrigen Bänder ist **widerlegt**: Die Winkel im Energieminimum wandern zwischen Bandbreite 2° und 5° um bis zu 55° (Kriterium höchstens 3°), keiner liegt bei arccos ⅓. Es entscheidet die frei gesetzte Bandbreite, weil eine Welle ohne Mittelwert die Bänder anzieht, bis sich das Muster über die Überlappraute wegmittelt. Bei 2° ist das globale Minimum numerisch nicht gesichert (1 von 240 Starts); das Urteil hängt nicht daran. Bilanz nach drei Runden zur selben Voraussetzung (H192, H209, H210): Jede Runde hat eine freie Größe durch eine andere ersetzt (Gesetz, Gewicht, Breite); gesetzt ist in allen dreien, dass die Stufen auf einer gemeinsamen Sphäre liegen und ihre Lage einen Companion-Winkel tragen soll. Die Weggabelung liegt beim Autor: Bild als Anschauung behalten, eine Größe suchen, die Breite oder Gewicht festlegt (etwa die Zählregel), oder jede Stufe auf ihre eigene Sphäre legen. OP1 und OP4 bleiben offen. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/gewicht_wiederholung_h210/`.
+
+### Ungleich lange Bänder: Verformung ja, Winkel nein (27.11.2026, Erkundung k422, nicht blind)
+
+Erkundung, geometrisch vorab klar und deshalb nicht blind. Gesetzt: Länge des Bands ~ Dimension, also 1/16, 1/8, 1/4, 1/2, 1 des Großkreises für R, ℂ, ℍ, 𝕆, 𝕊. Solche Bänder sind Kleinkreise (Polwinkel 3,58°, 7,18°, 14,48°, 30°, 90°). Erstens müssen sie sich nicht kreuzen: nur Großkreise schneiden einander zwingend, und 𝕊 ist der einzige. Die Abstoßung aus H209 hat dann ihr Minimum 0 auf einer ganzen Schar von Lagen; kein Winkel zwischen den Bändern ist festgelegt, auch der Oktant nicht. Zweitens erzwingt die Regel „jedes Band liegt auf einem längsten Kreis“ jetzt eine Verformung, denn auf der runden Sphäre ist nur 𝕊 maximal. Die Grenzformen sind Stufen (an jedem Band wird die Fläche waagerecht; Höhe frei) und eine Perlenkette aus Kugeln mit Radius Dimension/16 (Fläche 341/256, Grenzwert 4/3; Volumen 4681/4096, Grenzwert 8/7). Zwischen beiden entscheidet erst eine Elastizität der Fläche, die nicht hergeleitet ist. Drittens die Lesart des Autors „gleich lang, aber wiederholt“: Alle Bänder bleiben Großkreise, das Gewicht ist die Windungszahl 16/d; die Winkelliste aus H192 bleibt, die Rollen sind gespiegelt (R ⟂ ℂ mit 89,54° statt 𝕆 ⟂ 𝕊). Zusammen mit k420 und H209: Gleich lange Bänder geben Winkel ohne Verformung, ungleich lange eine Verformung ohne Winkel. Wolfram-Gegenprobe k422b. Notiz und Bild: `notes/research/hilbert_shift_felder_2026_11_24/baender_ungleich_lang_k422/`.
+
+### Spannungsgesetz der Bänder: 1/sin folgt aus dem Überlapp, der Oktant hängt am gesetzten Gewicht (27.11.2026, Test H209, k421)
+
+Test mit Vorab-Notiz. Hergeleitet (nicht blind): Zwei Bänder endlicher Breite überlappen sich an jeder Kreuzung in einer Raute der Fläche a·b/sin θ (Wolfram exakt; auf der Sphäre bei halber Breite 2° auf 0,12 % für θ ≥ 30°). Kostet Überlapp Energie, so ist das Abstoßungsgesetz 1/sin und nicht 1/sin². Ist zusätzlich der Inhalt je Band erhalten, so sinkt die Kreuzenergie mit der Bandlänge: Jedes Band will möglichst lang sein, der Zug auf die Fläche geht nach außen (kein Einschnüren). Getestet: Trägt das Paargewicht, das aus der Cayley–Dickson-Schachtelung ℝ ⊂ ℂ ⊂ ℍ ⊂ 𝕆 ⊂ 𝕊 folgt (nur die gemeinsamen Komponenten zählen), den Oktant 𝕆 ⟂ 𝕊 aus H192? Nein, **widerlegt** für beide Normierungen: mit min(d_i, d_j) steht 𝕆–𝕊 bei 87,60°, mit √(d_min/d_max) bei 84,40° (Kriterium 90° ± 1°); ℂ–ℍ liegt bei 62,06° und 67,19° und trifft keinen benannten Winkel. Der Oktant aus H192 hängt also an der Setzung „Band = skalare Ladung der Größe Dimension“ und ist keine Folge der Geometrie. Keine Skala und keiner der Winkel θ, δ, β_sym kommen heraus; die Stärke des Zugs gegen die Elastizität der Fläche bleibt frei. Nachträglich und ohne Aussagekraft: unter min(d_i, d_j) liegen sechs von zehn Paaren innerhalb ±1° eines Zielwinkels (z. B. R–𝕆 = 57,65° gegen 57,569°); Zufallsquote mehrere Prozent, nicht vorab benannt. Die offene Wahl ist vom Gesetz zum Paargewicht gewandert. Python und Wolfram einig. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/spannungsgesetz_h209/`.
+
+### Zwei Grafiken zu den Bändern auf der Sphäre; eine Verformung braucht ein Spannungsgesetz (27.11.2026, Erkundung k420, Entwurf)
+
+Erkundung ohne Vorab-Notiz. Grafik 1 zeigt die fünf Bänder R, ℂ, ℍ, 𝕆, 𝕊 als Großkreise in den Lagen aus Test H192 (Gewicht = Dimension, Abstoßung 1/sin) und daneben die Spanne jedes Winkels über die vier Setzungen: 𝕊 liegt wie ein Äquator, 𝕆 und ℍ wie Meridiane (89,5° und 89,0° zu 𝕊, untereinander 70°); robust ist nur 𝕆 ⟂ 𝕊, die leichten Bänder wandern mit der Setzung (ℂ–ℍ 49° bis 59°, R–ℂ 36° bis 52°). Grafik 2 fragt, wie sich die Sphäre unter den Bändern verformt. Auf der runden Sphäre sind alle fünf Großkreise schon gleichzeitig maximal lang; die Regel „die Sphäre verformt sich, bis das Band wieder maximal lang ist“ erzwingt deshalb keine Verformung. Sie entsteht erst mit einem gesetzten Zug je Band (hier: Zug nach außen ~ Dimension, elastische Haut mit festem Volumen, Bandlagen fest, Stärke frei). Dann wird die Sphäre dreiachsig, mit der größten Beule an der Kreuzung von 𝕆 und 𝕊 (stabil für die geprüften Steifigkeiten) und Dellen von etwa einem Drittel der Beulenhöhe; getragen wird die Form fast nur von 𝕊 und 𝕆. Wolfram-Gegenprobe stimmt auf zehn Stellen. Eine Zahl entsteht nicht: Stärke und Vorzeichen des Zugs (außen ziehen oder einschnüren) sind frei. Bilder und Skripte: `notes/research/hilbert_shift_felder_2026_11_24/baender_grafiken_k420/`.
+
+### Endzahlen-Suche mit strukturellen Bausteinen: kein Treffer bei passender Dichte (28.11.2026, Test H220, k433)
+
+Zweite Endzahlen-Suche nach H219. Diesmal nur Bausteine des Modells: die Cayley–Dickson-Dimensionen 1, 2, 4, 8, 16, dazu 3, 7, ½, ⅔, die Casimir-Flächen √(j(j+1)) für j = ½ bis 2 und γ_L. Ziele sind nur sehr genau gemessene Zahlen: m_e/m_μ, m_μ/m_τ, sin²θ_W, α_em⁻¹, außerdem m_W/m_Z, das nicht blind ist (H15). Die Suchtiefe wurde vorab nach einer Dichte-Regel festgelegt: höchstens die Hälfte der Zufallskontrollen darf getroffen werden. Das ergab Größe 4 (2090 Werte). **Befund: widerlegt.** Bis zu dieser Tiefe trifft kein Ziel. Nachträglich: Der erste Treffer für m_μ/m_τ ist 1/(16 + √(⅔)) bei Größe 5 (+0,35σ); dort werden aber auch 13 % der Kontrollen getroffen, er ist also nicht signifikant. sin²θ_W und m_W/m_Z werden erst bei Größe 6 getroffen, wo fast jede Zahl getroffen wird. Für m_e/m_μ und α_em⁻¹ gibt es bis Größe 8 keinen Treffer. Alle Treffer sind angepasst. Zusammen mit H219 folgt: Eine reine Endzahlen-Suche liefert im Rahmen nichts über den Zufall hinaus. Python und Wolfram einig. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/endzahlen_struktur_h220/`.
+
+### Nur Endzahlen vorgeben: Die Bausteine des Rahmens treffen nicht besser als der Zufall (28.11.2026, Test H219, k432)
+
+Frage des Autors: „was passiert wenn man weniger vorgibt sondern nur sagt welche endzahlen man haben will?“ Durchsucht wurden alle Ausdrücke bis zur Größe 9 (5,78 Millionen verschiedene Werte). Blätter waren 1, 2, 3, π und ln 2, als Operationen √, x², 1/x, 2^(−x) und die Grundrechenarten. Ziele waren der feste Katalog aus k235 (16 Messgrößen) sowie β_sym und m_e/m_μ. Je Ziel wurden 1000 Zufallsziele mit gleich breitem Fenster verglichen. **Befund: widerlegt.** Jedes Ziel außer m_e/m_μ wird getroffen, aber kein früher als die Zufallsziele: Kein p liegt unter 0,05, die Bonferroni-Schwelle ist 0,0028. β_sym braucht 6 Bausteine, z. B. 1/π + (ln 2)⁴ = 0,54914; die Kontrollen brauchen im Median 5. Gemeinsame Formeln f(n) für Familien (Leptonen, CKM, PMNS) treffen in keinem Fall; bei Zufallsfamilien gelingt das in etwa 10 % der Fälle. Am auffälligsten ist sin²θ_W ≈ 1/(3 ln 2)² = 0,231263, das ist −0,7σ, aber p = 0,22. Alle Treffer sind angepasst. Ohne vorgegebene Struktur entsteht also kein Befund. Python und Wolfram einig (Aufzählung bis Größe 5 unabhängig gleich). Notiz: `notes/research/hilbert_shift_felder_2026_11_24/endzahlen_suche_h219/`.
+
+### Folgetests zur Stabilität: Umkehrschleifen, Flächenvarianten, χ und Λ (28.11.2026, Tests H216–H218, k429–k431)
+
+Der Autor wollte nach H215 drei Folgetests („alles drei“), jeder mit eigener Vorab-Notiz. **H216 (Umkehrschleifen):** Umkehrschleifen sind die Umkehrungen der neun Operationen; anziehend dort heißt abstoßend in der Vorwärtsklasse. Keine Umkehrschleife trifft β_sym exakt; der kleinste Rest ist 8,5·10⁻⁶. Formal erfüllt H216 das Kriterium „trägt teilweise“: 240 Wörter im Fenster, nur 0,7 % der Kontrollen haben so viele. Nachträglich zeigte sich, dass 182 davon nur Abwandlungen von E sind, mit dessen bekanntem Fixpunkt 0,5493155 (1,6·10⁻⁴ neben β_sym). Ohne sie ist β_sym unauffällig (59 Wörter, 33 % der Kontrollen haben mehr). **H217 (Flächenvarianten):** Casimir √(j(j+1)) mit β = 0,549406, j + ½ mit β = 1/√3 und j mit β = 0,475704 traten in derselben Suche an. **Nicht trennscharf:** Nur j + ½ hat exakte Treffer (18 vorwärts, 88 umkehr), weil γ = 2 eine geschlossene Form ergibt; das war vorab angekündigt. Die Suche bevorzugt geschlossene Formen und wählt die Casimir-Fläche nicht. **H218 (χ und Λ):** Für keine der beiden Größen lässt sich eine Schleife oder ein Zielwert ohne neue Setzung herleiten. Die einzigen anziehenden Schleifen im Bestand hängen an Setzungen: für χ das Minimum der Bandenergie mit gesetztem Paargewicht (H211), für Λ der Kaskaden-Attraktor mit gewähltem ε = 3 (H124). Alle übrigen Zielwerte führen auf β_sym zurück (1/γ_L, 1 − β²) oder sind bloße algebraische Werte. Ein Test entfällt deshalb. Wolfram bestätigt die geschlossenen Formen symbolisch. OP1 bleibt offen. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/stabilitaet_folgetests_h216_h218/`.
+
+### Keine einfache Schleife des Rahmens zieht β_sym an (28.11.2026, Test H215, k428)
+
+Letzter Punkt des Coprozessor-Plans. Der Autor wählte für den Stabilitätstest die Rückwärtssuche. Stabil ist ein Wert nur gegenüber einer Schleife x ↦ f(x). Gesucht wurden deshalb kurze Verkettungen (Länge 1 bis 5, 66 429 Schleifen) aus neun Operationen des Rahmens: HC-Schleife, Quadrat und Wurzel, Komplement, Boost-Addition und halbe Rapidität, Bloch-Länge 1/γ, Doppelwinkel und das 1-Bit-Gewicht 2^(1−γ). Gezählt wurden die Schleifen mit β_sym als anziehendem Fixpunkt. **Befund: widerlegt.** Keine Schleife trifft β_sym exakt; der kleinste Rest ist 1,9·10⁻⁵. Im 2σ-Fenster aus k358 liegen nur drei Schleifen, und 89,5 % von 2000 Zufallswerten haben mindestens so viele (Median 7). Algebraische Werte wie ½ (530 Schleifen, Fixpunkt der HC-Schleife) werden reichlich angezogen, β_sym nicht. Nachträglich: Die Nähe 2^(1−γ_L) ≈ β_sym (k396) heißt, dass β_sym fast ein **abstoßender** Fixpunkt des 1-Bit-Gewichts ist (Fixpunkt 0,5493155, Ableitung −1,72). Für χ und Λ gibt es kein Ziel: χ ist frei (H211), und Λ hat keine Skala (k251). Sie wurden deshalb nicht getestet. Stabilität erklärt β_sym also nicht, und OP1 bleibt beim Postulat der Zählregel. Python und Wolfram einig (Länge ≤ 3 unabhängig neu gezählt). Notiz: `notes/research/hilbert_shift_felder_2026_11_24/stabilitaet_rueckwaerts_h215/`.
+
+### Polmassen sind das Schema des Rahmens; der Versatz-Abstand bleibt 1,78σ (27.11.2026, Test H214, k427)
+
+Autor: „dann nimm das massenschema“. H213 hatte gezeigt, dass laufende Lepton-Massen bei M_Z den Abstand zwischen Neutrino- und Lepton-Versatz auf 1,22σ verkleinern würden. **Befund: Diese Lesart ist im Rahmen unzulässig.** Der Versatz x ist nur dort definiert, wo die Form des Rahmens gilt, also K = ⅔ mit Amplitude √2. Das erfüllen die Polmassen (K auf −0,4σ) und gleichwertig die laufenden Massen je an ihrer eigenen Skala (−1,3σ, x um nur 0,002σ verschoben). Laufende Massen an einer gemeinsamen Skala verfehlen K um 110σ (M_Z) bis 229σ (m_τ, 2 GeV), wie schon H154 fand. Eine Rückwärtssuche zeigt: x = x_ν bräuchte ein um 22,6 % anderes Verhältnis m_e/m_μ, 441-mal mehr, als jedes zulässige Schema verschiebt. Auf der Neutrino-Seite ist R praktisch schemafest (Δx_ν unter 0,001σ), der gleichartige Vergleich verlangt also physikalische Massen auf beiden Seiten. Nachträglich: Die Verbesserung in H213c kam allein aus dem Bruch von K = ⅔. **Urteil: trägt.** Der Abstand bleibt 1,78σ und hängt jetzt nur noch an den Neutrino-Daten: R muss auf 0,0308 rücken, wenn der gemeinsame Versatz gilt (JUNO). Teil a nicht blind (H154), b–d blind. Python + Wolfram einig.
+
+### Kein echter Abstand zwischen Neutrino- und Lepton-Versatz: die „4,2σ“ waren ein Fehler im Nenner (27.11.2026, Test H213, k426)
+
+Fortsetzung des Mischungs-Strangs (Autor: Strang wieder aktiv). H207 hatte als Rest-Spannung einen Abstand von 4,2σ zwischen dem Versatz x_ν = 0,0434, den das Neutrino-Massenverhältnis R = Δm²₂₁/Δm²₃₁ verlangt, und dem Lepton-Versatz x_lepton = 0,0396 aus m_e, m_μ, m_τ genannt. **Befund: Der Nenner war falsch.** H207 teilte durch σ = 0,00091, die Anpassungs-Unsicherheit des gemeinsamen Vier-Größen-Fits aus H175. x_ν kommt aber allein aus R und hat σ = 0,00213 (so schon H168d). Richtig ist der Abstand **1,78σ**; ein Monte Carlo mit 10⁶ Ziehungen gibt 1,79σ. Mit laufenden Lepton-Massen bei M_Z statt Polmassen rückt x_lepton auf 0,0408 und der Abstand auf 1,22σ; welches Schema der Rahmen meint, ist offen (Koide gilt für Polmassen). Die invertierte Ordnung bietet keinen näheren Zweig (Versatz 0,005, −16σ). **Urteil: trägt** — ein gemeinsamer Versatz für beide Sektoren (H168) ist mit den Daten verträglich. Die H207-Aussage zur Rest-Spannung gilt damit als berichtigt (H207 selbst bleibt stehen); die übrigen H207-Befunde sind nicht berührt. JUNO kann über σ(R) prüfen, ob R auf R(π/6 − x_lepton) = 0,0308 rückt. Teil a nicht blind (aus H168 absehbar), Teile b–d blind. Python + Wolfram einig.
+
+### sin²θ₁₂ handelt gegen die maximale CP-Verletzung — keine starre Vorhersage, aber eine testbare Korrelation (27.11.2026, Test H208, k418)
+
+Fortsetzung des Winkel-Strangs (Autor „mach das" — θ₁₂/TM1-Problem). Frage: Senkt eine struktur-erhaltende Deformation sin²θ₁₂ von 0,3195 (+2,5σ) auf die gemessenen 0,3036, ohne θ₁₃, Massen-Erhaltung und maximale CP-Verletzung zu brechen? **Befund: teilweise.** Die feste Spalte v₀ = (1,0,1)/√2 ist exakt Eigenvektor der neutralen Form N̂ für **jedes** b, c (Wolfram: Eigenwert λ = 1+c, b-unabhängig), also |U_e1|² = ⅔ (TM1-Spalte) strukturell fest; die TM1-Formel sin²θ₁₂ = (1−3 s₁₃)/(3(1−s₁₃)) = 0,318 folgt exakt. sin²θ₁₂ ist aber **nicht starr gepinnt:** ein erlaubter, nicht hergeleiteter Zusatzterm (symmetrisch A-gerade, S+d) senkt bei erhaltenen Massen (Koide ρ=1) **und** maximaler CP-Verletzung auf **0,3155 (+1,9σ)** — besser, aber nicht auf den Zentralwert. Tiefer geht nur **gegen die maximale CP-Verletzung:** der massenerhaltende θ₁₂-Boden springt von 0,234 (bei |sin δ|≈0,65) auf 0,3155, sobald |sin δ| ≳ 0,8 verlangt wird (voller 8-dim Richtungs-Scan, 290 Kandidaten). Die Daten (0,3036) bräuchten |U_e1|² = 0,681 statt ⅔, was die Ein-Feld-Form bricht. **Neue, scharfe Vorhersage als Korrelation:** entweder sin²θ₁₂ ≳ 0,315 (+1,9σ) **und** maximale CP-Verletzung, **oder** zentrales sin²θ₁₂ **und** submaximale CP — JUNO (sin²θ₁₂ auf ~0,0005) und DUNE/T2K (δ_CP) prüfen die Weggabel gemeinsam; fällt sin²θ₁₂ zentral auf 0,3036 **und** δ_CP maximal, ist das Schema widerlegt. Vierte Runde „teilweise" am Strang; die offene Wahl ist jetzt eine physikalische Weggabel, keine Rechenlücke. Teilweise nicht blind (K₂→0,319 aus H206); die θ₁₂↔CP-Korrelation ist nachträglich, nicht vorab vermutet. Python (numpy), Wolfram exakt. OP4 bleibt offen. [Notiz](../notes/research/hilbert_shift_felder_2026_11_24/theta12_tm1_h208/Ergebnis_H208_Theta12_TM1.md).
+
+### Die H168-Spannung war ein Richtungs-Artefakt (27.11.2026, Test H207, k417)
+
+Fortsetzung des Winkel-Strangs (Autor „mach das und merge und push"): die Stärke / H168-Spannung. **Befund: die von H176 berichtete 5,7σ-Spannung war weitgehend ein Artefakt der angepassten Richtung.** Mit der massenerhaltenden Struktur-Richtung K₂ (H206) fällt der gemeinsame Versatz x (Neutrino-Spektrum **und** Stärke κ = tan x), der θ₁₃ trifft, auf **x\* = 0,0409** — nur **1,5σ** vom Lepton-Versatz x_lepton = 0,039577 (σ_x = 0,00091), gegen 5,7σ mit der Halbierenden (H176). Der **reine H168-Versatz** (x = x_lepton überall, **null** freie Parameter) gibt dann: sin²θ₁₃ = 0,0216 (−1,5σ) ✓, sin²θ₂₃ = 0,494 (+1,4σ) ✓, sin δ_CP ≈ 1 ✓, nur **sin²θ₁₂ = 0,320 (+2,5σ)** ✗ (TM1-Problem). Die Stärke ist also **kein wild freier Parameter**, sondern (fast) der gemeinsame Versatz; θ₁₃, θ₂₃, δ_CP sind mit null Parametern innerhalb ~1,5σ vorhergesagt. **Rest-Spannung verschoben, nicht beseitigt:** das Neutrino-Spektrum braucht für R den Versatz x_ν = 0,0434, die geladenen Leptonen geben x_lepton = 0,0396 — Differenz **4,2σ** (unabhängig von der Mischung). H207 verschiebt die offene Stelle von der Mischung (gelöst) auf die beiden Sektor-Versätze (R vs. Masse) **und** auf sin²θ₁₂ (TM1). Teilweise nicht blind. Python (numpy).
+
+### Die Richtung in der Ebene ⊥ v₀ ist erzwungen (K₂), löst aber θ₁₂ nicht (27.11.2026, Test H206, k416)
+
+Fortsetzung des Winkel-Strangs (Autor „weiter und push"). Nach H205 (Ebene ⊥ v₀ fest): welche Richtung **in** der Ebene ist strukturell erzwungen? **Befund: eindeutig K₂ (massenerhaltend), aber θ₁₂ bleibt ungelöst.** Parametrisiert man die Korrektur als D(ψ) = cos ψ·K₁ + sin ψ·K₂, so verschwindet die Massen-Eigenwert-Verschiebung erster Ordnung **genau** für K₂: in der zirkulanten Eigenbasis (T-Eigenwerte 1, ω, ω²) ist diag(K₂) = {0,0,0}, diag(K₁) = {0, −1/√3, +1/√3} ≠ 0 (Wolfram exakt), also erzwingt cos ψ·diag(K₁) = 0 ⇒ ψ = 90° eindeutig. Zusammen mit H205 ist die θ₁₃-**Richtung damit vollständig strukturell bestimmt** (nur Stärke und Vorzeichen frei). **Vorhersage der Struktur-Richtung K₂:** θ₂₃ = 45° und |sin δ_CP| = 1 in erster Ordnung (bei der physikalischen Stärke driften sie nur zweiter Ordnung auf sin²θ₂₃ = 0,494, sin δ = 0,9998) — also nahezu maximales θ₂₃ und maximale CP-Verletzung; θ₁₃ wird über die Stärke getroffen. **Aber:** sin²θ₁₂ = 0,320 bleibt zu hoch (+2,5σ, TM1-Problem); die Massen-Erhaltung (Koide ρ = 1,0) bleibt. Die in H176 angepasste Halbierende (K₁+K₂)/√2 ist **nicht** massenerhaltend (Koide ρ → 0,985), senkt sin²θ₁₂ auf 0,298 (trifft), bricht dafür θ₂₃ und vor allem |sin δ_CP| (→ 0,964) — ein an die Daten gepasster, nicht-struktureller Zusatz. **Bilanz:** die θ₁₃-Richtung ist jetzt vollständig hergeleitet (H205 + H206), mit maximalem θ₂₃/CP als Vorhersage; offen bleiben die Stärke (H168-Spannung, 5,7σ) und sin²θ₁₂ (TM1-Problem, strukturell nur durch Aufgabe der Massen-Erhaltung senkbar). Teilweise nicht blind (K₂ als θ₁₃-/massenerhaltende Richtung aus k372 bekannt; neu: Eindeutigkeit, Parameterfreiheit, Gegenüberstellung). Python (numpy), Wolfram exakt.
+
+### Die θ₁₃-Korrekturrichtung ist strukturell erzwungen (27.11.2026, Test H205, k415)
+
+Vom Autor gewählter Wechsel zum Mischungsstrang („erstmal die winkel"; Quarkmassen ruhen). Frage: Ist die in k373 beobachtete Geometrie der θ₁₃-Korrektur — Achsen der A-ungeraden (Ladungs-)Generatoren K₁, K₂ senkrecht zur festen Baum-Spalte v₀ = (1,0,1)/√2, und (K₁+K₂)/√2 als 45°-Halbierende der beiden übrigen Baum-Richtungen — exakt und strukturell erzwungen oder Zufall? **Befund: erzwungen, exakt (kein Zufall).** Drei exakte Identitäten (numpy + Wolfram einig): (1) v₀ = (1,0,1)/√2 ist Eigenvektor der neutralen Form N̂ für **jedes** b, c (Eigenwert 1+c; die mittlere Zeile hebt den b-Term weg) — die feste Spalte, **unabhängig vom Baumwert δ_ν**. (2) Die Achsen a₁ = (0,1,0), a₂ = (−1,0,1)/√2 der A-ungeraden antisymmetrischen Generatoren sind exakt orthogonal zu v₀ und spannen (Rang 2) genau die Ebene senkrecht zu v₀ auf — die Rotationen, die v₀ kippen und θ₁₃ öffnen. (3) (K₁+K₂)/√2 halbiert die beiden übrigen Baum-Richtungen u₊ = (0,1,0), u₋ = (1,0,−1)/√2 exakt (45°). Die ℤ₂-Symmetrie A aus k262 zeichnet also die Ebene ⊥ v₀ aus; die k373-Beobachtung ist strukturell, keine Koinzidenz. **Ehrliche Einordnung:** Hergeleitet ist die **Richtungsklasse** der θ₁₃-Korrektur im Ladungssektor (Ebene ⊥ v₀) samt der 45°-ausgezeichneten Kombination. Frei bleiben Stärke (tan x), Vorzeichen und der Winkel innerhalb der Ebene; die H168-Spannung bleibt offen. **Kein Datensieg:** nach H175 verlangen die Daten den Ladungssektor nicht (erlaubter Term-Raum 5-dim) — es ist eine strukturelle, keine Daten-Auszeichnung. Teilweise nicht blind (dass es ≈ 45°/orthogonal ist, war aus k373 bekannt; neu ist die Exaktheit und der Strukturgrund). Python (numpy), Wolfram exakt.
+
+### Keine einzelne Elter-F₄-Darstellung bindet D/B (27.11.2026, Test H204, k414)
+
+Vom Autor gewählte Weggabel nach H203 („Elter-F4-Darstellung prüfen"): Sind B (ladungsgerades l_k²) und D (ladungsungerades l_k²) zwei Zweige **einer** höheren F₄-Darstellung, deren Verzweigung D/B festlegt? **Befund nein.** (A) Die unter der Ladung kovariante l_k²-Operatoralgebra auf dem 36-dim Farbblock ist exakt **2-dimensional** ({1, iL_U} mit (iL_U)² = 1; Wolfram: L_U² = −1) mit genau **zwei** minimalen Idempotenten P_up = ½(1+iL_U) und P_dn = ½(1−iL_U) (Spur je 18, orthogonal, vollständig). Eine **einzelne** irreduzible Komponente erzwingt D/B nur in der diskreten Menge {0 (ladungsblind), +1 (chiral P_up), −1 (P_dn), ∞ (J-Form, B=0)}; ein allgemeiner Operator braucht **zwei** Koeffizienten (b_up, b_down). (B) B tritt zuerst bei Feldgrad **5** auf, D bei Grad **4** — eine irreduzible F₄-Darstellung lebt in **einem** Tensorgrad (Symⁿ des 26), also kann keine einzelne F₄-Irrep B (Sym⁵) und D (Sym⁴) zugleich tragen. (C) Der scharfe Datenwert D/B = 1,0085 ± 0,0010 liegt **8,5σ** vom nächsten diskreten Wert (+1) entfernt ⇒ eine zweite, unabhängige Komponente ist nötig. D/B ist eine **freie relative Normierung** zwischen zwei Invarianten verschiedenen Grades, kein Clebsch–Gordan-Verhältnis. Das bestätigt H202 (Rang 4) und **schließt die Elter-Route**. Damit fixiert nichts die vier Quark-Kopplungen: weder Grad (H201), Symmetrie (H197), Lauf (H199), Holomorphie (H200), minimale Invariant-Zahl (H202), Lepton-Sektor (H203) noch Elter-F₄-Darstellung (H204). Teilweise nicht blind (die Grad-Trennung war aus H201 bekannt; neu ist die Branching-Lesart und der Abgleich mit den diskreten Werten). Python (numpy/sympy), Wolfram exakt.
+
+### Der Lepton-Sektor bindet die Quark-Kopplungen nicht (27.11.2026, Test H203, k413)
+
+Vom Autor gewählte neue Eingabe nach H202 („An Lepton-Sektor / δ koppeln"): Binden die Lepton-Massen und δ die freien Quark-Kopplungen? In der Lesart „ein Vakuum, Sektoren schwingen" (H183/H184) sind Lepton- (farblos) und Quarkmassen (Farbe) Krümmungen desselben Potentials um W₀. **Befund nein.** (A) Kontrolle (reproduziert H184, Wolfram exakt): ein F₄-invariantes Potential, das W₀ stationär macht (bindet die Leptonen als drei massive farblose Moden), gibt für **jede** Farbmode Frequenz 0 — die Stationarität, die die Leptonen festlegt, macht die Quarks masselos (Regel: Farbfrequenz der Mode (i,j) = 2(v′(l_i)−v′(l_j))/(l_i−l_j), null bei stationärem Vakuum). (B) Blindheit: von den 13 Spur-Invarianten gibt es **7 Kopplungsrichtungen**, die den farblosen Lepton-Sektor (zweite Variation **und** Gradient) exakt unberührt lassen und dennoch die Quark-(Farb-)Frequenzen ändern (z. B. W-vs-W_U-antisymmetrische Kombinationen). **Der Lepton-Sektor ist blind gegen die Quark-Kopplungen.** Die Quarkmassen messen die Brechung F₄ → SU(3)_c durch die Wahl von U, nicht das Leptonvakuum; δ (das Vakuum) ist geteilt und steckt schon in den l_k, legt aber die vier Kopplungsstärken (A, B, C, D) nicht fest. Damit ist die Lepton-Kopplung **nicht** die gesuchte bindende Eingabe; D/B bleibt frei. (Grenze: reelle Feld-Ebene, ein Quarktyp; die Up/Down-Spaltung bräuchte H₃(ℂ⊗𝕆), erübrigt sich aber für diese Route.) Python (numpy), Wolfram exakt.
+
+### Der ~0,9-%-Rest ist frei — Abschluss des chiralen Strangs (27.11.2026, Test H202, k412)
+
+Schritt (2) nach H201: Folgt D/B = 1,0085 aus den Strukturkoeffizienten, oder ist der ~0,9-%-Rest (D/B − 1) ein freier Eingabewert? Die Abbildung von acht Invariant-Kopplungen (gerade F4-Invarianten Grad 3–6, ungerade H186-Formen Grad 4) auf die vier Massenkoeffizienten (A, B, C, D) hat **Rang 4** (numpy und Wolfram einig; gerade Kopplungen → nur (A,B), ungerade → nur (C,D), Blöcke 2 + 2). Alle vier Koeffizienten sind unabhängig, also auch D/B. Der Basis-Test bestätigt: jede Invariant-Basis mit ≤ 3 Kopplungen ist verworfen (bestes χ² = 8 312), erst 4 Kopplungen treffen die Massen (χ² = 7,91); minimal nötig sind 2 gerade (für A, B) + 2 ungerade (für C, D) = so viele Kopplungen wie Koeffizienten. **Befund: D/B ist frei.** Damit ist der Strang abgeschlossen: weder Grad (H201), Symmetrie (H197), Laufeffekt (H199), globale Holomorphie (H200) noch minimale Invariant-Zahl (H202) legen D/B fest. Alle Bausteine sind identifiziert (Nenner (l_i+l_j)² aus H195; Funktionsform l_k, l_k² und Zuordnung B gesetzt; Up/Down = Ladungsvorzeichen, H196; P_up = Chiralität, H198), aber die vier Kopplungen sind Eingaben. In diesem Rahmen (F4 + Ladung + dieses Vakuum + diese Invarianten) ist die Quark-Massenhierarchie **nicht herleitbar**; ein nächster Schritt braucht eine neue Eingabe (Kopplung an den Lepton-Sektor / ein Elter-Objekt der F4-Darstellung / den Strang ruhen lassen) — dem Autor als Weggabelung vorgelegt. Python (numpy), Wolfram exakt.
+
+### Die „Grad-Selektion" ist kein Prinzip — D ≈ B ist gradübergreifend (27.11.2026, Test H201, k411)
+
+Prüft die aus H200 abgelesene Grad-Selektion („nur der höchste l_k-Grad koppelt chiral"). Die vier Massenkoeffizienten nach Feldgrad zerlegt (sympy und Wolfram exakt einig): das **ladungsgerade** l_k² (B) erscheint erst bei Feldgrad 5, das **ladungsungerade** l_k² (D) schon bei Grad 4; der lineare l_k-Term hat einen geraden Anteil (A, Grad 3) und einen ungeraden (C, Grad ≤ 4). Ein chiraler Term (P_up) verlangt gleiche gerade und ungerade Anteile *desselben* Operators, also B und D aus **einem** Grad — sie kommen aber aus **verschiedenen** Graden (5 bzw. 4). Damit ist „Top-Grad = chiral" **keine Grad-Ordnung**; D ≈ B ist eine Gleichsetzung über die Grade hinweg. Der Fit bestätigt es: das saubere Grad-Selektions-Modell (linearer Term blind C = 0, l_k²-Term chiral D = B, 2 Param) ist mit χ² = 11 206 (dof 4) verworfen, weil **C 91σ von 0 entfernt** ist (C/A = −2,056) — der lineare Term ist stark ladungsgespalten, weder blind noch chiral. **Befund nein:** die Quintik-Chiralität (D ≈ B) ist eine isolierte Zahlen-Koinzidenz zwischen einer Grad-4-ungeraden und einer Grad-5-geraden Kopplung, kein ordnendes Prinzip. Das stellt den nächsten Schritt scharf: der ~0,9-%-Rest D/B − 1 = +0,0085 ist der Versatz zwischen diesen zwei Kopplungen. (Nachträglich, kein Test: C/A ≈ −2, a_up/a_down ≈ −1/3 — Beobachtungen für später.) Python (sympy, numpy), Wolfram exakt.
+
+### Chiralität ist nicht global und nicht exakt — gradselektiv (27.11.2026, Test H200, k410)
+
+Direkte Fortsetzung von H198/H199: kann die Chiralität der Ladung (P_up) ein **Strukturprinzip der Feldgleichung** sein, d. h. ist die Feldgleichung holomorph unter der Ladung? Drei Modelle am Quarkdatensatz (6 Massen, Zuordnung B, Nenner (l_i+l_j)²), numpy und Wolfram exakt einig. **Global holomorph: nein.** Wird der ganze Massenzähler chiral (aus P_up gebaut), verschwindet für Down (s = −1) *jeder* Term — linear wie quadratisch (operatorweise exakt: P_up auf dem Down-Raum ist 0) —, die Down-Quarks wären masselos (χ² = 4,5·10⁴, 77–181σ daneben). Verworfen. **Gradselektiv (nur die Quintik chiral): trifft das Muster, aber nur näherungsweise.** Strikt D = B (Down nur linear, Up linear + quadratisch) gibt b_down = 0 wie beobachtet, wird aber quantitativ bei ~9σ verworfen: χ² = 320,7 (dof 3, p = 0) gegen χ² = 7,91 des freien 4-Param-Fits. Die Daten verlangen D/B = 1,0085; der ~0,9-%-Rest liegt über dem RG-Budget 0,4 % aus H199. **Fazit (teilweise):** Chiralität ist **dominant, approximativ und gradselektiv** — kein globales Prinzip. Zwei geschärfte offene Punkte: (1) warum koppelt gerade der Grad-5-Term (l_k²) chiral, während der lineare Term ladungsblind bleibt; (2) woher kommt der ~0,9-%-ladungsblinde Beimischungsanteil, den weder exakte Chiralität noch der RG-Lauf liefern. Der chirale Baustein ist damit charakterisiert, aber nicht aus einem Prinzip erzwungen; die Quark-Massenquelle bleibt offen. Python (numpy, scipy), Wolfram exakt.
+
+### „Down linear" ist die Chiralität der Ladung — kein Laufeffekt (27.11.2026, Tests H198/H199, k408/k409)
+
+Nach H197 („keine Symmetrie erzwingt D = B; nötig ist eine neue Eingabe") beide vom Autor gewünschten Richtungen geprüft. **1a (H198): P_up ist eine bekannte Projektgröße.** Exakt (‖Diff‖ = 0): der Up-Typ-Projektor ist **P_up = ½(1 + i·L_U)**, wobei L_U die Linksmultiplikation mit der Ladungseinheit U = e₇ ist (aus Q₀ = ½ + (i/6)L_U, H182). Das ist der Projektor auf den +i-Eigenraum von L_U, also auf **eine Chiralität der Ladungs-U(1)** (Spur 18 von 36, der Up-Typ-Raum; (iL_U)² = 1, P_up² = P_up — Wolfram exakt). Damit ist „Down linear" (D = B) **äquivalent** dazu, dass das l_k²-Massenglied **holomorph (chiral) unter der Ladung** ist: ein chiraler Term koppelt nur an Up, also b_down = 0 (ladungsblind gäbe D = 0, die J-Form Q₀−½ gäbe antisymmetrisches D/B = −1; nur die chirale Kopplung P_up gibt D/B = 1). **Teilweise:** P_up ist mit einem bekannten Objekt identifiziert und D/B auf *eine* Symmetrieannahme (Chiralität) reduziert — die der F4-Rahmen erlaubt, aber nicht erzwingt (die Ladungs-U(1) ist nach H178 nicht gefordert, die Kinetik ist ladungsblind). **1b (H199): der Lauf der Kopplungen erklärt D = B nicht.** 1-Schleifen-SM-RGEs von M_Z bis zur Planck-Skala: D/B läuft nur von 1,0085 auf 1,0123 — **0,4 % über 17 Dekaden** — und bleibt überall nahe 1, fern von 0, ⅓, −1 (die Massenverhältnisse laufen schwach, weil die universellen Terme sich kürzen; y_t 0,97 → 0,40, Wolfram einig). **Befund nein**, und das **stützt** 1a: D = B ist skalenstabil, also ein struktureller Zug (Chiralität), kein dynamischer Laufeffekt. **Zusammen:** erste echte Deutung der Up/Down-Stärke-Asymmetrie — die Massen-Quintik ist chiral unter der Ladung, P_up = ½(1+iL_U) ist deren Projektor. Offen bleibt präziser: *warum* ist der Massenterm chiral, während die Kinetik F4-symmetrisch (ladungsblind) ist. Python (numpy, scipy, sympy), Wolfram exakt.
+
+### Keine Symmetrie erzwingt D = B — „Down linear" ist eine empirische Auswahlregel (27.11.2026, Test H197, k406)
+
+Offene Frage aus H196: Ist D ≈ B (das quadratische l_k²-Glied für Down abgeschaltet, für Up verdoppelt) von einer Symmetrie **erzwungen** oder **gefittet**? Antwort: **nein, kein Symmetriezwang.** Drei Teile. **(1) Getrennte Quellen.** Das ladungs**gerade** l_k² (Koeffizient B) braucht eine F₄-invariante Potenz vom Grad 5 (l_k² erscheint erst dort, Koeff −30; k403c/H195 bestätigt). Das ladungs**ungerade** l_k² (Koeffizient D) existiert schon bei Grad 4 — die H186-Krümmungen c4/c5, c7/c9, c11 tragen auf dem Vakuum −⅓, +⅙, −⅙ mal l_k². Verschiedener Grad und verschiedene Invarianz ⇒ unabhängige Kopplungen; die Abbildung (Kopplung gerade, Kopplung ungerade) → (B, D) hat Rang 2, also ist **D/B frei**. **(2) Die Symmetrie zeigt woanders hin.** Die einzige von J ausgezeichnete ladungsungerade Form ist Q₀−½ (H182) — sie ist J-Eigenform mit Eigenwert −1 und liefert ein *antisymmetrisches* l_k² (D/B = −1), nicht das Abschalten einer Seite. D = B entspricht dem Up-Typ-Projektor P_up = 3(Q₀−⅓), und der ist **nicht** J-kovariant: J bildet P_up auf P_down ab, vertauscht also Up und Down — genau die Symmetrie, die der Farbblock laut H182 nicht hat. **(3) Die Daten sind scharf und eindeutig.** Sie verlangen D/B = 1,009 ± 0,001 (2σ-Fenster Breite 0,002); die drei symmetrienahen Werte 0 (ladungsblind), ⅓ (lineare Ladung) und −1 (reine J-Form) liegen bei Δχ² ≈ 6·10⁴, fester-D/B-Fit und Kontrolle treffen in 0,0 %. **Lesart:** „Down linear" ist eine empirische Auswahlregel (ein Up-Typ-Projektor), die der H182/F₄-Rahmen nicht erzeugt. Der Befund benennt genau, was fehlt: ein konkretes Objekt P_up, das nur aus einer **neuen Eingabe** kommen kann (Beziehung P_up ↔ bekannte Projektgröße, oder Lauf der Kopplungen) — ein weiterer Term im selben Baukasten bringt nichts. Python/sympy, Wolfram-Gegenprobe exakt einig.
+
+### Der Ladungsterm verschiebt das Quintik-Glied wirklich, aber als Umparametrisierung (27.11.2026, Test H196, k404)
+
+Offener Punkt aus H195: woher der Up/Down-Unterschied im Zähler? H182 gibt den Ort — Up (Ladung ⅔) und Down (Ladung ⅓) unterscheiden sich durch das Vorzeichen s = ±1 eines ladungsungeraden Terms. Getestet: m_s = [A·l_k + B·l_k² + s·(C·l_k + D·l_k²)]/(l_i+l_j)², mit dem H195-Nenner, der die schwerste Mode verstärkt (das fehlte H186). Verdikt teilweise. Ein **fester** ladungsungerader Kandidat aus H186 mit drei Parametern (A,B,γ) trägt nicht (Up 237σ) — der H195-Nenner behebt H186 hier nicht. Die **volle** Ladungsstruktur (vier Parameter) trifft (χ² 7,9, max 2,1σ): das ladungsungerade l_k² (D = 3,32·10⁻²) ist nötig, Vorzeichen +, und D ≈ B (= 3,29·10⁻²), also b_up = B+D stark und b_down = B−D ≈ 0 — die Ladung schaltet das Quadratische für Down ab und verdoppelt es für Up, genau das gesuchte „Up quadratisch, Down linear". Damit ist die Frage strukturell mit Ja beantwortet: der Up/Down-Unterschied sitzt im Vorzeichen eines ladungsungeraden l_k²-Terms. Quantitativ bleibt es ein Fit: die vier Parameter sind H194 umparametrisiert (b/a −57,9 und −0,085 kommen wieder), kein fester Kandidat trägt (D/C = −14,9 trifft keinen), und D ≈ B ist mit 2 Freiheitsgraden nicht erzwungen. Python/sympy, Wolfram-Gegenprobe exakt.
+
+### Der Typ von HS(−1) kehrt im Turm wieder: bei HS(3), dann erst bei HS(11) (27.11.2026, Erkundung k407, nicht blind)
+
+Frage des Autors: Durchläuft man beim Hochgehen zyklisch wieder eine Stufe wie HS(−1) (früher mit HS(0) geprüft, k254)? Erkundung ohne
+Vorab-Notiz, kein Test; Ordner `notes/research/hilbert_shift_felder_2026_11_24/hs_minus_1_rueckkehr_k407`. Werkzeuge: Python (zwei unabhängige
+exakte Suchen), Wolfram (exakt bis n = 5).
+
+- **Rückkehr heißt gleicher Typ auf der Clifford-Uhr**, nicht gleiche Algebra. HS(−1) ist Stunde 7 (zwei Hälften, die ein Vorzeichen
+  unterscheidet; k405).
+- **Erste Rückkehr bei HS(3):** Die sieben Linksmultiplikationen der Oktonionen erzeugen alle reellen 8×8-Matrizen, ihr Produkt ist −1, das der
+  Rechtsmultiplikationen +1. Die zwei Hälften sind Links- und Rechtsmultiplikation; das Vorzeichen ist die Händigkeit des Produkts.
+- **Gemessene Achsenzahlen** (größte Menge verträglicher Linksmultiplikationen mit Einheiten) für n = 0 … 11: 0, 1, 3, 7, 8, 9, 10, 11, 12, 13,
+  14, 15. Ab HS(3) kommt je Stufe genau eine Achse dazu (a = n + 4). Die nächste Stunde 7 liegt bei HS(11), dann HS(19); der Typ von HS(0) kehrt
+  bei HS(4) und HS(12) wieder.
+- **Berichtigung zu k254:** Dort waren n = 6, 7 nicht gerechnet, sondern nach Radon–Hurwitz fortgesetzt (11, 15). Die Einheiten des Turms
+  erreichen nur 10 und 11. Die Periode 4 („HS(4)–HS(7) wiederholen HS(0)–HS(3)“) gilt für die Obergrenze beliebiger verträglicher Drehungen;
+  für die Einheiten des Turms ist die Periode 8. Ob allgemeine Richtungen mehr erreichen, ist offen.
+- **Die Rückkehr ist nicht gleich:** Bei HS(3) ist das Produkt ω ein Skalar (nur eine Hälfte sichtbar), bei HS(11) hat ω im selben Raum 1024 mal
+  +1 und 1024 mal −1 (beide Hälften zugleich, ein wirkliches j mit j² = +1).
+- **Der Schritt HS(−1) → HS(0) entspricht HS(3) → HS(4):** Aus dem Skalar ±1 wird bei den Sedenionen ein Operator mit 8 mal +1 und 8 mal −1,
+  der mit den Achsen antikommutiert.
+
+Keine Zahl für das Modell; die Verbindung zur Händigkeit (r59, H8) ist nicht gerechnet. OP1, OP3 bleiben offen.
+
+**Festgehalten, nicht gerechnet (Autor, 27.11.2026; Fragenliste F18 bis F20):**
+
+- **Rotor mit 8 Stellungen.** Lesart des Autors: Der Turm ist wie 8 Bit, von denen jedes doppelt so viel trägt wie das vorige, und die „Rotoren“
+  haben nur 8 Positionen. Gedeckt ist davon: Der Typ einer Stufe auf der Clifford-Uhr hat 8 Stellungen, jede Stufe verdoppelt die Dimension, und
+  ab HS(3) rückt die Uhr je Stufe um eine Stellung weiter (bis HS(11) gemessen). Die Winkel innerhalb einer Stufe (θ, δ, β_sym) bleiben stetig.
+  **Offene Frage:** Legt die Einrastung auf 8 Stellungen auch die feinen Winkel fest? Der Bezug zu den 8 Oktanten aus H192 ist eine Vermutung.
+- **Offen aus k407:** Erreichen allgemeine Richtungen in HS(6) elf verträgliche Achsen (dann gälte die Periode 4 auch für den Turm)?
+- **Offen aus k405:** Hat eine Schleife mit der Hyperbel-Regel der Spiegelstufe (j² = +1) einen Fixpunkt abseits von ½?
+
+### Ein HS(−1) unter dem Turm gibt es nicht als Zahlbereich; drei Lesarten (27.11.2026, Erkundung k405, nicht blind)
+
+Frage des Autors: Wie sähe eine Stufe unter HS(0) = ℝ aus (formale Dimension 2⁻¹ = ½)? Erkundung ohne Vorab-Notiz, kein Test; Ordner
+`notes/research/hilbert_shift_felder_2026_11_24/hs_minus_1_k405`. Werkzeuge: Python, Wolfram (exakte Gegenprobe).
+
+- **Die Regel des Turms endet bei ℝ (exakt).** Der Schritt nach unten ist der festgehaltene Teil der Spiegelung (a, b) ↦ (a, −b); auf ℝ gibt es
+  nur die Identität. Das Vorzeichen ℤ₂ = S⁰ liegt nicht unter HS(0), es ist dessen Einheitssphäre; der Raum der Wahlen ist schon bei HS(0) leer.
+- **Lesart 1, Vorzeichen:** Als Algebra ist ℤ₂ die Spiegelstufe ℝ ⊕ ℝ·j mit j² = +1. Sie ist das Clifford-Gegenstück zu ℂ (zusammen M₂(ℝ),
+  Index −1, in der Bott-Uhr Stufe 7), hat aber Dimension 2 und liegt neben ℂ, nicht unter ℝ. Ihre Bahn ist eine Hyperbel (Schub statt Drehung),
+  ihr Idempotent ½(1 + j) ist der HC-Projektor aus r70, und M und T gehen durch j ↦ −j ineinander über. Die Rapidität der Port-Gewichte,
+  ln(1/β_sym) = 0,5989, ist nicht der Schub des Modells (artanh β_sym = 0,6175).
+- **Größe ½** hat in der Zählung „Menge geteilt durch Symmetrie“ genau ein Objekt: der Nullpunkt, auf dem das Vorzeichen wirkt, ohne etwas zu
+  ändern. Damit fallen Lesart 1 (Vorzeichen) und Lesart 3 (Randpunkt) zusammen. Unter ℝ bleibt der Betrag ohne Vorzeichen (Halbgerade).
+- **Lesart 2, Körper mit einem Element:** Der Turm hat die Basis 2 (Einheiten beschriftet mit 𝔽₂ⁿ; 2ⁿ − 1 imaginäre Einheiten = Punkte des
+  projektiven Raums über 𝔽₂). Bei Basis q = 1 hat jede Stufe Dimension 1, der Turm fällt auf HS(0) zusammen. F₁ liegt quer zum Turm, nicht
+  darunter, und liefert keine Größe für das Modell.
+- **Lesart 3, Ur-Seed:** Die Schleife L3 aus k395 ist in c = 2b − 1 exakt die Quadrierabbildung c ↦ c². Sie löscht im ersten Schritt das
+  Vorzeichen, dann den Betrag. Rückwärts verdoppeln sich die Vorgänger (1, 2, 4, 8, …, wie die Dimensionen der Stufen). Der Rand unten ist das
+  Ende der Schleife, nicht ihr Anfang; ein Ur-Seed lässt sich dort nicht ablesen. Nachträglich; gilt für jede Abbildung vom Grad 2.
+- **Zählregel (nachträglich):** Im glatten Vergleichsfall (Fläche j + ½) ist das Gewicht eines Durchstoßpunkts mit Spin k/2 genau 2^(−k), die
+  formale Dimension von HS(−k), und ½ + ¼ + … = 1 = dim HS(0). Mit der Casimir-Fläche des Postulats liegen die „Stufen“ bei −0,865; −2,045;
+  −3,170. Die Zuordnung ist gesetzt und passt gerade nicht für β_sym.
+
+Keine neue Zahl, keine Herleitung; OP1 bleibt offen.
+
+### Die Feldgleichung gibt den Nenner der H188-Form her, nicht ihre Koeffizienten (27.11.2026, Test H195, k403)
+
+Herleitung der H188-Form m ∝ (a·l_k + b·l_k²)/(l_i+l_j)² aus der zweiten Variation um das Leptonvakuum. Verdikt teilweise. **Nenner hergeleitet:** Jede Quark-Farbmode ist ein Off-Diagonal-Oktonion X in Position (i,j) der Albert-Algebra; die Peirce-Zerlegung gibt exakt W₀∘X = ½(l_i+l_j)X (verifiziert über die H₃(𝕆)-Algebra, konstant über alle acht Komponenten). Eine W²-gewichtete kinetische Norm liefert damit N₂ = ¼(l_i+l_j)²·N₀, also den Nenner (l_i+l_j)², ohne Einsetzen von Hand. **Zähler nicht hergeleitet:** Die F₄-Krümmung eines Potentials vom Grad n wird auf dem festen Vakuum (Tr = 3, K = ⅔ ⇒ e₂ = 3/2) eine Funktion von l_k, deren l_k² erst ab Potentialgrad 5 erscheint (Grad-Leiter sympy/Wolfram exakt). Die einfache hergeleitete Form A + B·l_k (Grad ≤ 4) verwerfen die Daten (Up 93σ, Kontrolle beide < 3σ nur 0,0 %); die H188-Form mit l_k² trifft (χ² 4,8/3,1), braucht aber Grad 5 und hat freie Koeffizienten. Der H188-Zähler ist also feldgleichungs-fähig, aber nicht vorhergesagt: a, b und das Fehlen der Konstante bleiben Setzungen, und warum Up quadratisch und Down linear ist (verschiedene b/a, H194), bleibt frei. Antwort auf „warum gerade diese Form": der Nenner aus der kinetischen Struktur, der Zähler aus einem Potential vom Grad ≥ 5 mit freien Koeffizienten. Python/sympy, Wolfram-Gegenprobe (stimmt exakt).
+
+### Die H188-Form bindet die Quarkmassen spezifisch an die leptonischen Eigenwerte (27.11.2026, Test H194, k402)
+
+Der nachträgliche H188-Kandidat m ∝ (a·l_k + b·l_k²)/(l_i+l_j)² — l_k die Eigenwerte des Leptonvakuums (K = ⅔, δ = 2/9 aus den geladenen Leptonen) — mit zwei vorab festgelegten unabhängigen Vorhersagen, wie H188 es verlangt hatte. Verdikt teilweise. (b) Gemeinsame Gestalt: ein einziges b/a für beide Sektoren scheitert (80σ/75σ); Up läuft nahe l_k²/z, Down nahe l_k/z, die sektorweisen b/a (−57,9 und −0,085) liegen Faktor 680 auseinander — die Sektoren teilen keine Gestalt. (c) Spezifität: von sechs Index-Zuordnungen trifft nur Zuordnung B (Up χ² = 4,82, Down χ² = 3,09); zufällige l-Tripel reproduzieren beide Sektoren in 0,0 % (auch wenn jedes Tripel seine eigene beste Permutation nutzen darf, 0,00 % von 5000). Die leptonischen Eigenwerte sind für diese Form klar ausgezeichnet: die Form ist kein beliebiger Fit, sondern bindet die Quarkmassen gerade an die geladenen Leptonen. Das ist die erste Quark-Lesart mit mehr als einem reinen Fit. Ehrliche Grenze: die Funktionsform selbst ist nachträglich gewählt (H188 verglich 324 Tripel); H194 kontrolliert Zuordnung und Eigenwerte, nicht die Form. Je Sektor bleiben zwei Zahlen angepasst, und warum Up quadratisch und Down linear ist, bleibt offen. Was fehlt, ist die Herleitung der Form aus der Feldgleichung — der nächste sinnvolle Schritt. Python, Wolfram-Gegenprobe (stimmt exakt).
+
+### Getrennte Felder je HS-Stufe tragen die Quarkmassen nicht (27.11.2026, Test H193, k401)
+
+Zweite Weggabelung der Richtung „Lesart wechseln“ (nach H192, gemeinsame Geometrie): Jede HS-Stufe trägt ein eigenes Feld, die drei Generationen eines Sektors liegen auf drei aufsteigenden Stufen (ℂ, ℍ, 𝕆, 𝕊; Dimension 2, 4, 8, 16). Prüfstein sind die zwei dimensionslosen Generationsverhältnisse je Sektor. Legt die Stufe die Skala fest (feste Regel aus Dimension, Casimir oder Zählregel-Gewicht, kein Fit je Feld), bleiben die Verhältnisse klein (Faktor 1–2, höchstens 16 bei einer exponentiellen Regel), die Quarks brauchen aber 20–589 (Up 589/135, Down 19,9/44,7); bester Einzelsektor-Abstand 154σ, keine gemeinsame Regel trägt Up ≠ Down (217σ). Verdikt widerlegt (die vorab offengelegte Erwartung). Gibt stattdessen jedes Feld seine eigene freie Skala, sind es sechs Zahlen für sechs Massen — inhaltsleer. 2000 erfundene Massensätze treffen einen Sektor nur in 0,7 %, beide in 0,0 %; die echten Daten liegen weit außerhalb, das Modell ist strukturell falsch, nicht knapp daneben. Bilanz: Nach „Lesart wechseln“ sind beide benannten Gabeln geprüft — gemeinsame Geometrie (H192, teilweise) und getrennte Felder (H193, widerlegt). Die Zuordnung Stufe/Dimension (H178–H182) trägt die Sektorstruktur, aber keine Massenquelle; das zweite kleine Verhältnis je Sektor hat weiter kein Weg erzeugt.
+
+### HS-Stufen auf der Sphäre geben die Oktant-Struktur, aber nicht die kleinen Winkel (27.11.2026, Test H192, k400)
+
+Für die vom Autor gewählte Richtung „Lesart wechseln“ (Quarks auf eigener HS-Stufe statt Farbschwingung): Fünf Bänder als Großkreise auf einer Sphäre, je eines für R, ℂ, ℍ, 𝕆, 𝕊, Gewicht nach der Dimension (1,2,4,8,16), Abstoßung 1/sin. Das vorab benannte Paar der schwersten Stufen 𝕆–𝕊 stellt sich auf 89,5° (Oktant) und bleibt über vier Gewicht/Gesetz-Wahlen stabil (87,9–89,5°); das Paar ℂ–ℍ trifft dagegen keinen Companion-Winkel und läuft mit der Wahl (49–59°). Verdikt teilweise (genau die vorab offengelegte Erwartung): Die Geometrie liefert robust die Oktant-Struktur, aber die kleinen Winkel hängen von der frei gesetzten Kombination aus Gewicht und Spannungsgesetz ab. Die Lesart „Quarkwinkel aus der Lage der HS-Stufen auf einer gemeinsamen Sphäre“ ist in dieser Form erledigt; die nächste Weggabelung (getrennte Felder je Stufe) liegt beim Autor.
+
+### Spin-Bänder erzeugen nicht die Casimir-Fläche; Primzahl-Rauschen, Bänder auf der Sphäre (27.11.2026, Test H191, Erkundungen k398, k399)
+
+Test H191 (Vorab vor der Rechnung): Eine Schleife über Bänder verschiedener Spins auf der Maschine erzeugt kein Gewichtsprofil nach der Casimir-Fläche √(j(j+1)) (widerlegt, 0 von 12 Gitterpunkten) und auch nicht die glatte Fläche j+½ (widerlegt); ohne Drehung kommt die glatte Fläche exakt heraus (nicht blind bestätigt). Das Profil folgt den Clebsch-Gordan-Faktoren mit Abfall 1/k, die Casimir-Fläche fiele wie 1/k². Die Herkunft von β_sym (OP1) bleibt offen; dieser Weg ist erledigt. Erkundung k398: Der Primzahl-Rauschgenerator der Maschine wirkt auf die Schleife wie Zufallsrauschen gleicher Streuung (die Schleife ist am Fixpunkt gedächtnislos). Einordnung der KI-Arbeiten zur Riemann-Vermutung (Anthropic/Claude: Schranke 41,6→67,2 %, dann ein noch nicht als Satz akzeptierter Lean-Beweis; OpenAI: Quasi-Riemann): keine liefert eine Formel für die Primzahl an Position X oder eine Folge für RSA/ElGamal. Erkundung k399 (Geometrie): Möbiusband = Spinor-Vorzeichen (Rand nach zwei Umläufen zu), Band am Äquator = Clifford-Torus, mehrere Bänder = platonische Winkel (arccos ⅓, arccos 1/√5), die Turmstufen = Folge der Hopf-Faserungen (endet bei 𝕆). Eine Zahl entsteht erst mit einem hergeleiteten Gewicht je Band und Spannungsgesetz.
+
+### Die Maschine rechnet Schleifen mit Messung und Bandwechsel; Fragenliste vom 27.11. (27.11.2026, kein Befund)
+
+Der Coprozessor hat eine Software-Referenz der Baustufe 2 (`qam/examples/coprocessor/stufe2/`): ein Band mit Drehung, HC als Messung im Lauf
+(verworfen oder mit Zufall und Verzweigung), Schleife, Rückführung über Register, Wechsel des Trägerbands (Spin j = k/2, Auf- und Abbau um ein
+Qubit nach Clebsch-Gordan) und einem Rauschbefehl, der die Primzahlen der Reihe nach verwendet. Je ausgeführter Zelle steht im Protokoll, was
+getan wurde und warum, mit fortlaufendem Hash. Abnahme: Bausteine gegen Qiskit (Abweichung ≤ 5·10⁻¹⁶), die Schleife L3 aus k395 läuft auf dem
+Band und landet bei b = ½, Guards und Stopgründe einzeln geprüft. Das ist Software in Gleitkomma, kein HDL und kein MMA-Beleg.
+Die Fragen des Autors vom 27.11. stehen als Liste in `notes/research/hilbert_shift_felder_2026_11_24/Fragenliste_2026_11_27.md` (F1 bis F15).
+Der Test H191 (entsteht die Casimir-Fläche in einer Schleife über Bänder verschiedener Spins?) ist vorab festgeschrieben; die Rechnung läuft.
+
+### Übersicht der Stellgrößen, Renderschleife durch den HC, β_sym als Erwartungswert (27.11.2026, Erkundungen k394, k395, k396)
+
+Drei Erkundungen ohne Vorab-Notiz, kein Test; Ordner `notes/research/hilbert_shift_felder_2026_11_24/uebersicht_k394`, `renderschleife_k395`,
+`beta_erwartungswert_k396`. Werkzeuge: Python, Qiskit, Wolfram.
+
+- **k394, Übersicht Eingaben und Ausgaben:** In der Brannen-Form bewegt die Skala M alle drei Massen gleich; ρ und δ bewegen fast nur die
+  leichteste Masse (Up: d ln m_u/dρ = −202, d ln m_u/dδ = 402). Gegen die vier Quark-Verhältnisse trifft jeder Mechanismus aus H184 bis H190 eine
+  Ausgabe allein mit einer Stellgröße. Zwei Ausgaben im selben Sektor gelingen für Up (0,4σ bis 0,7σ), für Down nur mit kinetischem Nenner
+  (1,15σ) oder Generationsdrehung (2,5σ); mit einer gemeinsamen Kopplung gelingen Paare über die Sektoren (0,2σ bis 0,4σ), nie alle vier (30σ,
+  43σ). Alles angepasst.
+- **k395, Renderschleife:** Eine Runde (Drehung, HC nicht selektiv, Austausch mit einem frischen Band) ist als Qiskit-Schaltung die Abbildung
+  b′ = (1 − x) cos 2α · b + x. Justieren sich Stärke und Drehwinkel selbst (x = (1 − b)/(1 + b), tan²α = x), wird daraus b′ = 1 − 2b(1 − b) mit
+  dem Fixpunkt b = ½ (Steigung 0, aus jedem Start erreicht). Das ist der Hopf-Punkt (γ = 2, β = 1/√3), nicht β_sym. Die Schleife löscht
+  Unterschiede im Startwert; sie vergisst den Ur-Seed.
+- **k395, Bandwechsel mit Schranken:** Vier Bänder (ν, e, d, u), zuerst jedes mit jedem verbunden. Eine N-mal wiederholte Schranke löscht die
+  Übergänge, die sie unterscheidet (Abfluss in die Quark-Bänder 0,41 → 0,002 bei N = 1024, wie 1/N). Der HC lässt ν ↔ e offen und besetzt beide
+  gleich. Eine Auswahlregel, keine Zahl; die Schranken sind gesetzt.
+- **k395, Lorenz-Maschine:** Als Bild tragen die Überlagerung mehrerer Bänder und das Rechnen mit Differenzen. Der Kern trägt nicht: Die Chiffre
+  ist umkehrbar und verbreitet Unterschiede, die Schleife mit HC löscht sie; und es gibt zu wenige Messwerte für einen statistischen Angriff.
+  Nachträglich: Die Differenzen ln(m_u/m_d) je Generation haben das Verhältnis 1,987 ± 0,043 (Zufallsquote 7 %).
+- **k396, β_sym als Erwartungswert:** Glatt ½ ist nicht β, sondern der Erwartungswert der HC-Messung 1/γ (und der Anteil p₁ der
+  Spin-½-Durchstoßpunkte) im Vergleichsfall mit Fläche j + ½. In der Zählregel ist 1/γ_L − ½ = 0,0363 der mittlere Flächenüberschuss der höheren
+  Spins (erste Ordnung 0,0381). Das ist die Zählregel anders gelesen, keine Herleitung. Zwei gleiche gekoppelte Schleifen bleiben bei ½; eine
+  Abweichung braucht ein andersartiges Band. Nachträglich: p₁ = 2^(1−γ_L) = 0,54916 liegt 0,045 % neben β_sym = 0,54941 (ungeklärt).
+
+### Eine Drehung in den Generationen erzeugt eine Hierarchie, aber nicht die der Quarks (27.11.2026, Test H190, k393)
+Fortsetzung von H189 nach Entscheidung des Autors („Drehung in den Generationen“). Vorab-Notiz vor der Rechnung (Commit d918623); Python und Wolfram.
+- **H190a bestätigt (nicht blind):** Dreht sich das Vakuum in der Ebene zweier Eigenrichtungen (Derivation D_T aus der SU(3) der Plätze, die mit
+  Farbe und Ladung vertauscht), bleibt eine der drei Farbschwingungen frei, die zwei anderen werden gyroskopisch gekoppelt:
+  Ω²_± = ½(h_a + h_b) + ω² ± √(¼(h_a − h_b)² + 2ω²(h_a + h_b)), Produkt (h_a − ω²)(h_b − ω²). Nahe ω² = h wird eine Frequenz beliebig klein.
+- **H190b widerlegt:** Mit einer Krümmungsfunktion und einer Drehrate je Sektor trifft Down einmal (2,5σ), Up nie (bester Abstand 7,1σ).
+- **H190c widerlegt:** Keine gemeinsame Form trifft beide Sektoren.
+- **Einordnung:** Erfundene Hierarchien werden in 26 % der Fälle getroffen; die echten Quarkmassen nicht, weil Up zwei sehr kleine Verhältnisse
+  zugleich braucht und die Drehung nur einen Hebel hat. Auch diese Kopplung ist für beide Ladungen gleich.
+- **Bilanz H184 bis H190:** Die Lesart „Quarks als Farbschwingungen um das Leptonvakuum“ ist in allen benannten Wegen geprüft, ohne Quelle für
+  die Massen. Nicht gerechnet: Drehungen in zwei Ebenen zugleich.
+
+Ordner: `notes/research/hilbert_shift_felder_2026_11_24/generationsdrehung_h190/`. OP3 und OP4 bleiben offen.
+
+### Auch über ein drehendes Vakuum erreichen die Ableitungsterme die Quarkmassen nicht (27.11.2026, Test H189, k392)
+Fortsetzung von H188 nach Entscheidung des Autors („Bewegtes Vakuum rechnen“). Vorab-Notiz vor der Rechnung (Commit 017a2be); Python und Wolfram.
+- **H189a bestätigt (nicht blind):** Auch bei zeitlich bewegtem Vakuum ändern K₁ bis K₄ die Ruhefrequenzen nicht; sie brauchen einen Gradienten.
+- **H189b bestätigt (nicht blind):** Die Drehung W = e^{iωt}W₀ verschiebt alle Frequenzen um dasselbe ±ω, unabhängig von Generation und Ladung.
+- **H189c bestätigt (ohne Daten):** Die Ableitungsterme ändern die Ausbreitung der Farbschwingung zum Paar (i, j): K₂ liefert 2(l_i − l_j)²,
+  K₄ liefert −2(l_i² + l_j²) − 4l_k², K₁ nur eine Konstante. Für Ladung ⅓ und ⅔ ist das gleich; Up und Down werden nicht getrennt.
+- **H189d widerlegt:** Die träge Masse m = A·√f/(1 + κ₂g₂ + κ₄g₄) mit gemeinsamen κ trifft in keinem von 24 Fällen; bester Abstand 14σ, und
+  der nur mit Nennern im Verhältnis 2885 : 88 : 1.
+- **Bilanz H184 bis H189:** Die Lesart „Quarks als Farbschwingungen um das Leptonvakuum“ gibt Zahl und Form der Zustände, aber jede geprüfte
+  Quelle für die Massen ist ausgeschlossen oder frei. Nicht gerechnet: räumlich verdrehte Vakua, Drehungen in den Generationen.
+
+Ordner: `notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/`. OP3 und OP4 bleiben offen.
+
+### Ableitungsterme wirken bei kleinen Schwingungen nicht; kinetische Normierung trennt nicht vom Zufall (27.11.2026, Test H188, k391)
+Fortsetzung von H187 nach Entscheidung des Autors („Ableitungsterme einbeziehen“). Vorab-Notiz vor der Rechnung (Commit bb9da71); Python und Wolfram.
+- **H188a bestätigt (nicht blind):** Die Ableitungsterme K₁ bis K₄ der Feldgleichung (k290) sind mindestens vierter Ordnung in ∂W. Um ein ruhendes,
+  homogenes Vakuum ist ∂W₀ = 0, also beginnen sie bei ε⁴ (K₃ bei ε⁶) und fehlen in der Gleichung der kleinen Schwingungen. Exakt geprüft.
+- **H188b widerlegt:** Eine vom Vakuum abhängige kinetische Normierung mit einer Potentialfunktion (Masse ∝ f/z, f und z aus der Funktionsmenge
+  von H187) trifft nicht: bester Abstand Up 29σ, Down 15σ.
+- **H188c ohne Urteil:** Mit zwei Potentialfunktionen über einer kinetischen werden beide Sektoren getroffen (Lesart X = m, beide Zuordnungen),
+  aber das geschieht auch bei 63 % erfundener Datensätze. Der Nenner macht die Lesart flexibler, nicht schärfer.
+- **Nachträglich (kein Test):** Genau eine Form trifft beide Sektoren mit denselben Funktionen: m ∝ (a·l_k + b·l_k²)/(l_i + l_j)², leichteste
+  Generation beim Paar (μ, τ); Up χ² = 4,8, Down χ² = 3,1 bei je einem Freiheitsgrad, je Sektor zwei angepasste Zahlen. Eine solche gemeinsame
+  Form kommt bei 4,2 % erfundener Datensätze vor. Kandidat, nur mit neuer Vorab-Notiz prüfbar.
+- **Hinweis für den nächsten Schritt:** Hat das Vakuum selbst eine Ableitung (rotierende Lösung, k253), tragen K₁, K₂, K₄ in zweiter Ordnung bei
+  (nur Ordnungsabzählung, nicht gerechnet). Die Ableitungsterme erreichen die Massen also nur über ein bewegtes Vakuum.
+
+Ordner: `notes/research/hilbert_shift_felder_2026_11_24/ableitungsterme_h188/`. OP3 und OP4 bleiben offen.
+
+### Die Adjunkte liefert Produkt und dritten Eigenwert, aber nicht die Quarkmassen (27.11.2026, Test H187, k390)
+Fortsetzung von H186: zwölf Invarianten mit der Adjunkten W^# und dem Kreuzprodukt der Albert-Algebra, gegen alle sechs Quarkmassen bei M_Z.
+Vorab-Notiz vor der Rechnung (Commit beaa6ae); Python und Wolfram.
+- **H187a bestätigt:** Das Kreuzprodukt liefert genau die Funktionen, die den Spurpotenzen fehlten: den dritten Eigenwert l_k (und l_k²) und, mit
+  der Adjunkten des farblosen Anteils, das reine Produkt l_i l_j. Beide gibt es als gemeinsamen Term und, mit dem Ladungsoperator, als reinen
+  Unterschied zwischen Up und Down.
+- **H187b widerlegt:** Eine Funktion je Sektor trifft nicht (bester Abstand Up 82σ, Down 69σ).
+- **H187c widerlegt:** Zwei Funktionen je Sektor treffen Up zweimal (0,74σ und 1,05σ), Down nie (bester Abstand 11,8σ). Verlangt waren beide
+  Sektoren zugleich; die Zufallsquote dafür liegt bei 2,45 % (2000 erfundene Datensätze).
+- **Bilanz H184 bis H187:** Die Lesart „ein Vakuum, Sektoren schwingen“ gibt die richtige Zahl und Form der Zustände, aber die Massen bleiben in
+  allen geprüften Potentialtermen frei oder falsch. Die offene Wahl ist von „welches Potential“ zu „welche Koeffizienten“ gewandert, ohne kleiner zu
+  werden. Nicht geprüft: Ableitungsterme der Feldgleichung und Quarks auf einer anderen HS-Stufe. Die Wahl liegt beim Autor.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/adjunkte_h187/`.
+
+### Kein einzelner Ladungsterm gibt den Unterschied zwischen Up und Down (27.11.2026, Test H186, k389)
+Fortsetzung von H185: elf Invarianten bis Grad 4 mit dem Ladungsoperator D = Q₀ − ½ auf ℂ ⊗ H₃(𝕆), ihre Wirkung je Generation, gegen die Massen bei
+M_Z. Vorab-Notiz vor der Rechnung (Commit c8ab85d); Python und Wolfram.
+- **H186a bestätigt:** Die Terme spannen alle drei Richtungen auf. Symmetrie und Grad legen den Unterschied zwischen Up und Down nicht fest.
+- **H186b widerlegt:** Kein einzelner Term trifft die Daten (33 Paare aus Kandidat und Lesart X = √m, m, m²; der nächste liegt 1018σ daneben).
+- **Grund:** Jede Verschiebung ist eine symmetrische Funktion der zwei Vakuum-Eigenwerte des Paars, zu dem die Farbmode gehört: ⅔, ⅓(l_i + l_j),
+  ⅓(l_i² + l_j²), ⅙(l_i + l_j)². Die zwei Moden mit der schwersten Richtung sind dann fast gleich schwer; die Daten verlangen ein Verhältnis 0,05.
+- **Nachträglich (Erkundung):** In der Basis 1, (l_i + l_j), l_i l_j liegt der gemessene Unterschied fast ganz auf dem Produkt l_i l_j (Anteil 0,74
+  bis 0,79, die anderen unter 0,04). Das reine Produkt trifft nicht (r₂ 1,41-fach, r₁ falsches Vorzeichen), deutet aber auf Terme mit der Adjunkten
+  oder der Determinante der Albert-Algebra. Nur mit eigener Vorab-Notiz prüfbar.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/ladungsterm_h186/`.
+
+### Das komplexe Feld erlaubt Up und Down, trennt sie aber nicht von selbst (26.11.2026, Test H185, k388)
+Fortsetzung von H184 im komplexen Feld ℂ ⊗ H₃(𝕆), um dasselbe Leptonvakuum. Vorab-Notiz vor der Rechnung (Commit df685ba); Python und Wolfram.
+- **H185a, b bestätigt (nicht blind):** Die 36 Farbrichtungen zerfallen nach der Ladung in ⅓ und ⅔, je drei Generationen. Farbe und Platztausch
+  erlauben 12 Massenterme: sechs erhalten die Ladung (je Ladung eine hermitesche Zirkulante, sechs freie Größen für sechs Massen), sechs mischen
+  ⅓ mit ⅔. Die mischenden gibt es, weil das reelle Leptonvakuum kein Ladungseigenzustand ist. Sie verschwinden genau dann, wenn die Phase auf den
+  Farbrichtungen allein eine Symmetrie ist (Erhaltung der Farbzahl, in üblicher Sprache Baryonenzahl).
+- **H185c bestätigt:** Mit der ℂ-Konjugation C haben Up und Down dasselbe Spektrum. Verschiedene Massen verlangen die Brechung von C (wie H182).
+- **H185d widerlegt:** Die Vermutung, die Leptonphase δ ≠ 0 trenne Up und Down in Potentialen aus Jordan-Spuren, trägt nicht. In 43 Spurinvarianten
+  ist der Unterschied der Spektren null (≤ 1,2·10⁻¹⁵), auch für zwei nicht reelle Vakua (nachträglich). Der Unterschied braucht einen Term mit dem
+  Ladungsoperator selbst (i·L_U, die ladungsungerade Invariante aus H182).
+- **Keine Vorhersage.** Offen: was den Koeffizienten dieses Terms festlegt, Grund für die Farbphase, Stabilität des Vakuums.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/updown_h185/`.
+
+### Drei Generationen eines Farbtripletts als Schwingungen um das Leptonvakuum (26.11.2026, Test H184, k387)
+Nach H183 hat der Autor die Lesart „ein Vakuum, Sektoren schwingen“ gewählt. Geprüft im Träger der drei Generationen, der Albert-Algebra H₃(𝕆): Das
+Vakuum W₀ ist die Zirkulante der geladenen Leptonen (K = ⅔, δ = 2/9 als Eingabe), das Potential bis Grad 4 ist invariant unter Farbe und dem
+Platztausch P. Vorab-Notiz vor der Rechnung (Commit 3048625); Python und Wolfram.
+- **H184a bestätigt (nicht blind):** Die 18 Farbrichtungen haben genau drei Frequenzquadrate mit Vielfachheit je sechs. Die zweite Variation ist eine
+  hermitesche Zirkulante α + βS + β̄S², ihr Spektrum α + 2|β|cos(arg β + 2πk/3) hat dieselbe Form wie bei den Leptonen. Die Eigenrichtungen sind die
+  Fourier-Vektoren, unabhängig von den Koeffizienten.
+- **H184b bestätigt:** Mit der Spiegelung τ (Tausch zweier Plätze mit Konjugation der Einträge) sind immer zwei Frequenzen gleich. Drei verschiedene
+  Quarkmassen verlangen, dass τ gebrochen ist. τ ist kein Automorphismus der Albert-Algebra.
+- **H184c bestätigt:** Die farblosen Schwingungen haben keine erzwungenen Nullrichtungen.
+- **Keine Vorhersage:** drei freie Größen (α, Re β, Im β) für drei Massen. K und δ eines Quarktyps sind in dieser Lesart Größen der Schwingung und
+  bleiben angepasst. Stabilität von W₀ ist nicht gezeigt.
+- **Zusatz (nachträglich, Erkundung):** In einem F₄-invarianten Potential Σ v(l_k) ist das Frequenzquadrat der Farbmode zum Paar (i, j) gleich
+  2(v′(l_i) − v′(l_j))/(l_i − l_j), also null, sobald W₀ stationär ist: Die Farbschwingungen liegen in der Bahn von W₀ unter F₄. Ihre Frequenzen
+  kommen allein aus Termen, die U auszeichnen. Die Quarkmassen messen dann die Brechung F₄ → SU(3)_c × SU(3), nicht das Leptonvakuum.
+- **Grenzen:** reelles Feld, also ein Quarktyp; die Trennung von Up und Down (H182) braucht das komplexe Feld und ist nicht gerechnet. Ohne
+  Ableitungsterme. Mischung: Baumwert der CKM-Matrix bleibt die Einheit (wie k374).
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/schwingungen_h184/`.
+
+### Leptonen und Quarks sind nicht zugleich stabile Lösungen einer Feldgleichung bis Grad 4 (26.11.2026, Test H183, k386)
+Vorab-Notiz a009664. Anlass: Autor, 26.11.2026 („schau dir die Feldgleichung an“).
+- **Aufbau:** ein Feld in ℂ ⊗ 𝕆, kinetischer Term und allgemeines invariantes Potential bis Grad 4 (40 Koeffizienten, wie H182); statische homogene
+  Lösungen und ihre zweite Variation; Lösbarkeit über ein konvexes Programm, also für alle Koeffizienten zugleich entschieden.
+- **Befund:** Der Leptonzustand (45°), Down und Up sind einzeln stabil möglich, Down und Up auch gemeinsam. **Leptonzustand und Quarkzustand zusammen
+  nie**, für keinen Winkel, mit fester und mit freier Norm. Urteil: **widerlegt**.
+- **Grund (Wolfram exakt):** Der Term b₂x₀²x_U² macht 45° bei den Leptonen nur für b₂ < 0 zum Minimum; ein Quarkzustand ist gegen einen U-Anteil nur
+  für b₂ > 0 stabil. Das offene Vorzeichen (κ aus H178, 2a − b aus H149) hängt also daran, welcher Zustand das Vakuum ist.
+- **Was geht (nachträglich):** Ein Vakuum mit den anderen Sektoren als Schwingungen. Um den Leptonzustand haben die Schwingungen die Vielfachheiten
+  6, 6, 1, 1, 1: zwei Farbgruppen (Ladung ⅓ und ⅔) mit eigener Frequenz und drei farblose.
+- **Folge:** Die Lesart „ein Potential, je Sektor ein eigener stationärer Zustand“ aus H178, k378, H182 ist zurückgenommen; die Symmetrieaussagen dort
+  bleiben. Offen (Weggabelung für den Autor): ein Vakuum mit Schwingungen, getrennte Felder je Sektor oder höherer Grad.
+- Grenzen: Grad ≤ 4, statisch und homogen (Ableitungsterme und rotierende Lösungen nicht einbezogen), lokale Stabilität, kein Generationenindex.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/feldgleichung_h183/`.
+
+### Der Tausch J erlaubt nur im Farbblock einen ladungsabhängigen Massenterm (26.11.2026, Test H182, k385)
+Vorab-Notiz 70fdce1 (Teil a nicht blind). Anlass: Entscheidung des Autors nach k384, Up gegen Down als Ladungsanteil im Block zu lesen.
+- **Aufbau:** Feld in ℂ ⊗ 𝕆; Symmetrien Farbe, Oktonion-Konjugation und J, komplex-linear fortgesetzt; alle Invarianten bis Grad 4 gezählt (7 vom Grad 2,
+  33 vom Grad 4).
+- **Befund:** Die komplexe Konjugation tauscht die Ladungen 0 mit 1 und ⅓ mit ⅔. J tauscht im Farblosen ebenfalls 0 mit 1, erhält im Farbblock aber die
+  Ladung. Deshalb gibt es genau eine hermitesche Form, die Ladungen verschieden gewichtet, und sie sitzt im Farbblock.
+- **Leptonen:** Neutrale und geladene Leptonen haben denselben Massenterm; 45° (K = ⅔) ist für jede Invariante stationär. Passt zu H180.
+- **Quarks:** V = (A ± C)t + (B ± D)t², t = sin²θ. Up und Down dürfen verschiedene Winkel haben. Die Daten verlangen a/b = −1,1085 (d) und −1,2489 (u);
+  mit D = 0 ist der ladungsungerade Anteil 6 % des geraden. **Zwei freie Verhältnisse für zwei Winkel: angepasst, keine Vorhersage.**
+- **Urteile:** a bestätigt, c bestätigt, d verträglich ohne Bestätigung. b nach dem vorab festgelegten Kriterium **widerlegt**: Im Farblosen gibt es eine
+  unter komplexer Konjugation ungerade Form, Im(x₀² + x_U²). Sie ist bilinear, verschwindet auf den Ladungs-Eigenzuständen und gewichtet die Ladungen
+  nicht (nachträglich festgestellt); in der engeren Fassung „hermitesch“ trägt die Aussage.
+- **Bericht:** Mit antilinear fortgesetztem J wäre θ_u = θ_d erzwungen; die Daten wählen die komplex-lineare Fortsetzung.
+- Grenzen: ein Feld je Sektor, Grad ≤ 4, Winkel bei M_Z, δ nicht behandelt. Offen: was die Stärke der ladungsungeraden Form festlegt.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/ladung_h182/`.
+
+### Die endliche Symmetrie S₃ der Sedenionen verknüpft die Farbblöcke, gibt aber keine Zahl für Up (26.11.2026, Erkundung k384)
+Nicht blind. Anlass: in k380 offen gelassene Frage nach den endlichen Automorphismen von 𝕊.
+- **Die Gruppe:** Neben G₂ hat 𝕊 genau sechs endliche Symmetrien (S₃): die Drehung ψ um 120° zwischen 𝕆 und 𝕆·ℓ und das Vorzeichen ε von 𝕆·ℓ
+  (Python und Wolfram exakt).
+- **Verknüpfung:** Die zwei Farbblöcke aus k380 sind die zwei Komponenten eines S₃-Dubletts, ebenso das Paar (e₇, e₁₅). Ungebrochene S₃ gäbe beiden
+  Blöcken denselben Massenterm, in der Lesart „Block = Quarktyp“ also K_u = K_d (gemessen 0,8876 gegen 0,7478).
+- **Brechung:** Die Ladungsrichtung U = e₇ bricht S₃ auf ℤ₂ = {1, ε}. Dabei werden vier Koeffizienten frei; einer ist der Unterschied der zwei
+  Farbblöcke. **Eine Zahl für Up folgt nicht.**
+- **Zusammen mit dem Tausch:** Unter S₃ und allen drei Tauschen J_k bleiben nur zwei Massenterme, einer für alles Farblose, einer für alle Farbe.
+- **Einwand gegen „Block = Quarktyp“:** Die Ladung Q₀ trennt die Farbblöcke nicht. Jeder Block trägt ⅓ und ⅔; die Ladungen 0 und 1 liegen beide in
+  {1, U}; die zweite farblose Ebene trägt ⅓ und ⅔. Das stützt H180 (Neutrinos in derselben Ebene wie die geladenen Leptonen) und schränkt k380 ein:
+  Mit der Ladung als Unterscheidung gibt es vier Sektoren schon auf ℂ ⊗ 𝕆. Offen (Weggabelung für den Autor): Up gegen Down als Block (S₃-Brechung)
+  oder als Ladungs-Eigenraum innerhalb eines Blocks.
+- Grenzen: nur Formen vom Grad 2; Aut(𝕊) = G₂ × S₃ aus der Literatur; Ladung in der k85-Form.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/sedenion_symmetrien_k384/`.
+
+### Die Mischungsdaten legen K der Neutrinos selbst auf ⅔ fest (26.11.2026, Test H180, k381)
+Vorab-Notiz 3495a67. Anlass: Weggabelung aus k380 (K_ν durch J gedeckt oder frei).
+- **Blind gerechnet:** Mit freiem K_ν wählen R und die drei Winkel ρ_ν = 0,99, also K_ν = 0,660; erlaubt (Δχ² < 4) ist K_ν von 0,634 bis 0,701.
+  **Die Daten stützen K_ν ≈ ⅔.** Die Setzung aus H99/H100 und H176 ist damit innerhalb des Modells geprüft.
+- **Lesart:** Die Neutrinos sitzen wie die geladenen Leptonen am J-Fixpunkt, also in derselben farblosen Ebene. Die zweite farblose Ebene von HS(4) wird
+  für sie nicht gebraucht.
+- **Zweite Möglichkeit für θ₁₃:** K_ν = 0,629 ohne jede Drehung bei den geladenen Leptonen gibt χ² = 8,2 (trägt knapp), mit sin²θ₂₃ = ½ und
+  sin²θ₁₂ = 0,318. Der Kandidat H176 sagt 0,4954 und 0,3019. JUNO trennt die beiden.
+- Grenzen: Ein-Feld-Form und Richtung der Drehung aus H173 bis H176; keine Übertragung in den Materie-Frame.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/neutrino_k_h180/`.
+
+### HS-Stufe der Sektoren: erst HS(4) bietet vier Sektoren, J legt genau einen fest (26.11.2026, Erkundung k380)
+Nicht blind. Strukturrechnung auf 𝕆 und 𝕊 unter Farbe, Konjugation und Tausch J.
+- **HS(3) = 𝕆:** eine farblose Ebene {1, e₇} und ein Farbblock. Platz für ein Lepton und einen Quarktyp.
+- **HS(4) = 𝕊:** zwei farblose Ebenen ({1, e₇} und {e₈, e₁₅}) und zwei Farbblöcke. Das sind vier Sektoren mit je eigenem Massenterm, wie ν, e, d, u.
+  Die beiden Farbblöcke sind durch keine der benutzten Symmetrien verknüpft: Die zwei freien Quarkzahlen haben einen Platz, aber keinen Wert.
+- **J legt nur den Sektor mit Kopienrichtung U fest** (J² = +1 nur auf {1, e₇}). Das passt zur Messlage: Genau ein Sektor ist bei K = ⅔ gemessen.
+- **Weggabelung für den Autor:** Sitzen die Neutrinos in der zweiten farblosen Ebene, ist die Setzung K_ν = ⅔ (H99/H100, H173 bis H176) durch J nicht
+  gedeckt. Sitzen sie in derselben Ebene wie die geladenen Leptonen (Lesart seit H99), bleibt sie gedeckt.
+- Grenzen: nur quadratische Formen; endliche Automorphismen von 𝕊 nicht einbezogen.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/hs_stufe_k380/`.
+
+### Was die übliche Physik für Up gegen Down erwartet (26.11.2026, Test H179, k379)
+Vorab-Notiz a986b29. Auftrag des Autors: zuerst die Standarderwartung prüfen.
+- **Eichladungen** wirken generationsblind und ändern K, ρ, δ nicht. Im Standardmodell sind die Yukawa-Kopplungen freie Zahlen; für Up gegen Down gibt es
+  keine Standardvorhersage. Ein-Parameter-Gesetze in der Ladung (Verhältnis 2 oder 4) und ein gemeinsames Potenzgesetz tragen nicht.
+- **Georgi-Jarlskog** (m_b = m_τ, m_s = m_μ/3, m_d = 3m_e) ist die einzige parameterfreie Standardrelation. Sie sagt für die Down-Quarks K = 0,7454,
+  δ = 0,1051, θ = 48,03° voraus. Gemessen: 0,7478 / 0,1001 / 48,11° bei M_Z und 0,7362 / 0,1071 / 47,71° bei 2·10¹⁶ GeV.
+- **Urteil nach den vorab gesetzten Kriterien: widerlegt** (K 6,7σ daneben im Bereich hoher Skalen; einzelne Massenverhältnisse 5 bis 24 % daneben).
+  Zugleich liegt die Relation in K und δ auf 0,3 bis 5 %, näher als alles andere Geprüfte.
+- Nachträgliche Lesart, kein Ergebnis: Die Faktoren 3 und ⅓ sind die Farbzahl; der J-Abstand der Down-Quarks (3,1°) entsteht fast ganz aus ihnen.
+  Der Up-Sektor bleibt ohne Beziehung.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/`.
+
+### Der Farbanteil ist nicht frei, und die Farbrichtung verschiebt δ nicht (26.11.2026, Erkundung k378)
+Nicht blind. Nachprüfung der Setzung aus H178c.
+- **Farbanteil:** Die Farbsymmetrie (Derivationen von 𝕆, die e₇ festhalten) lässt genau 1 und e₇ fest. Ein Farbtriplett liegt deshalb ganz in den sechs
+  Farbrichtungen. Der in H178c gesetzte gebrochene Farbanteil je Sektor hat keine Grundlage; diese Lesart ist zurückgenommen. H178a und H178b bleiben.
+- **Folge:** Die Farbe trennt Up und Down nicht. Jeder Quarktyp braucht ein eigenes Koeffizientenverhältnis im Potential. Die Quarkwinkel sind zwei freie Zahlen.
+- **Phase:** Der kubische Term der Albert-Algebra ist für gleich ausgerichtete Nebendiagonalen cos 3φ, für jede Richtung. Die Farbrichtung allein verschiebt δ nicht.
+- **Stellgrößen:** Besser als (K, δ) ist (ρ, x) mit x als Abstand vom masselosen Punkt: e (1; 0,040), d (1,115; 0,063), u (1,290; 0,005). Der kleine Wert
+  von δ bei den Quarks ist überwiegend eine Folge des größeren ρ.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/farbanteil_k378/`.
+
+### Der Frame-Tausch legt den Winkel nur für farblose Felder fest (26.11.2026, Test H178, k377)
+Frage aus k376: Was bricht J nur bei den Quarks? Antwort: nichts muss J brechen. Vorab-Notiz 93e6e75 (Teil a nicht blind).
+- **Exakt:** Mit U als der Einheit, die die Farbe festhält, ist J in der farblosen Ebene {1, U} eine Spiegelung (J² = +1) mit Fixpunkt 45°, auf den
+  sechs Farbrichtungen aber eine Vierteldrehung (J² = −1) ohne Fixrichtung.
+- **Potential:** Das allgemeinste J-invariante Potential bis Grad 4 legt θ = 45° (K = ⅔) nur für Felder ohne Farbanteil fest. Mit Farbanteil hängt der
+  Winkel von zwei Koeffizienten ab.
+- **Angepasst, nicht hergeleitet:** Die Größe der Abweichung (3,1° und 7,2°). Zwei Messgrößen, zwei Koeffizienten, dazu eine gesetzte Regel für den
+  Farbanteil je Sektor. Farbe allein reicht nicht, weil Up und Down dieselbe Farbe und verschiedene Winkel haben (92σ).
+- Offen: der Farbanteil je Sektor und die beiden Koeffizienten; die Phase δ ist nicht behandelt.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/`.
+
+### Quarks einzeln justiert: K ≠ ⅔ ist ein Bruch des Frame-Tauschs, nicht der Dreiersymmetrie (26.11.2026, Erkundung k376)
+Nicht blind. Frage: Welche Eingabe schiebt K bei den Quarks von ⅔ weg?
+- **Als Winkel:** K = (1 + tan²θ)/3. Leptonen θ = 45° (Fixpunkt des Frame-Tauschs J), Down 48,1°, Up 52,2° (bei M_Z).
+- **Exakt:** Wollte man K ≠ ⅔ durch einen Bruch der Dreiersymmetrie auf einem J-symmetrischen Baumwert erzeugen, wäre dessen Stärke festgelegt:
+  ‖B‖² = 9K − 6, also 0,85 (Down) und 1,41 (Up). Für die ganze CKM-Matrix reichen 0,16. Dazu kämen Drehungen von 10° bis 27° je Sektor, die sich zwischen
+  Up und Down aufheben müssten.
+- **Lesart:** Die Quarks brauchen zwei getrennte Eingaben: einen J-Bruch, der die Dreiersymmetrie erhält (3,1° und 7,2°), und einen kleinen Bruch der
+  Dreiersymmetrie für die Mischung. Bei den Leptonen fehlt die erste. Offen: warum J nur bei Quarks gebrochen ist (Kandidat Farbe, nicht geprüft).
+- Nachträgliche Zahlenvergleiche (K_d nahe ¾, K_u nahe 8/9; J-Bruch gegen δ) tragen nicht.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/quarks_k376/`.
+
+### Die Phasenhalbierung zwischen den Sektoren ist keine Regel (26.11.2026, Test H177, k375)
+Aus k374 war aufgefallen, dass sich die Phase δ von Sektor zu Sektor grob halbiert (ν 0,480, e 0,222, d 0,100, u 0,052). H177 prüft, ob das bei einer
+gemeinsamen Skala exakt wird. Vorab-Notiz 0887d27; die Beobachtung selbst war nachträglich, blind war nur das Laufen oberhalb von M_Z.
+- **Widerlegt in beiden Fassungen.** Weder δ_d = δ_e/2, δ_u = δ_e/4 noch δ_d = π/24, δ_u = π/48 wird zwischen M_Z und der Planck-Skala erreicht
+  (bestes gemeinsames I: beide 9,6σ daneben; Baumwerte über 22σ).
+- **Grund:** Unter der QCD ändern sich K und δ bei gemeinsamer Skala gar nicht. Oberhalb von M_Z verschiebt nur die Top-Kopplung die Verhältnisse, über
+  eine einzige Zahl I ≤ 0,134. Dabei steigt δ_d (0,1001 auf 0,1077) und fällt δ_u (0,0518 auf 0,0484): gegenläufig, also grundsätzlich kein gemeinsamer Punkt.
+- **Was bleibt:** Die vier Quarkzahlen sind fast starr gegen die Skala (δ um 7 %, K um 1 bis 2 % über 17 Größenordnungen). K_d ≈ 0,74, K_u ≈ 0,89,
+  δ_d ≈ 0,10, δ_u ≈ 0,05 müssen als solche erklärt werden. Kein K erreicht ⅔. Die Zählung der Stellgrößen je HS-Stufe aus k374 ist nicht berührt.
+- Grenzen: eine Schleife, Top-Dominanz, nur Standardmodell-Inhalt.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/konfigurationen_h177/`.
+
+### Konfigurationen je Sektor: zwei Stellgrößen für die Massen, ein Bruch gleicher Größe für beide Mischungen (26.11.2026, Erkundung k374; H176 festgeschrieben)
+
+**Erkundung, nicht blind; alles angepasst, nichts hergeleitet.** Auftrag des Autors: erst je Teil das System justieren, dann die Konfigurationen nebeneinanderlegen und die HS-Stufe beachten.
+
+- **Massen:** Je Sektor zwei Stellgrößen, Koide-Wert K und Phase δ. Neutrinos (K = ⅔ gesetzt; 0,480), geladene Leptonen (⅔; 0,222), Down (0,748; 0,100), Up (0,888; 0,052), Quarks bei M_Z und skalenabhängig.
+- **Mischungen:** CKM hat den Baumwert Einheitsmatrix (beide Quarksektoren zirkulant in derselben Basis), PMNS tribimaximal. Der kleinste Term, der die Dreiersymmetrie bricht und die Messwerte trifft, hat die Norm 0,157 (CKM, Down), 0,166 (CKM, Up) und 0,075 (PMNS, geladene Leptonen); ohne den Versatz der Neutrinos wären es bei PMNS 0,164. Er ist überall überwiegend reell symmetrisch (83 bis 98 %). Die CKM-Winkel sind klein, weil die Quarkmassen weit auseinanderliegen, nicht weil der Bruch klein wäre.
+- **HS-Stufen (Abzählung):** hermitesche 3×3-Formen über ℝ, ℂ, ℍ, 𝕆: 6, 9, 15, 27; davon brechen 4, 6, 10, 18 die Dreiersymmetrie. Eine reelle zirkulante Form kennt nur δ = 0 oder π/3; jede gemessene Phase braucht mindestens ℂ. Nur die Neutrinos (reell, nicht zirkulant) haben eine Massenform, die schon auf HS(0) Platz hat. Der imaginäre antisymmetrische Anteil der Mischungen existiert erst ab HS(1).
+- **Nachträgliche Beobachtung, kein Befund:** δ halbiert sich grob von Neutrinos über geladene Leptonen und Down zu Up (0,480 / 0,222 / 0,100 / 0,052 gegen π/6, π/12, π/24, π/48 = 0,524 / 0,262 / 0,131 / 0,065). Skalenabhängig, an vier Punkten abgelesen, nicht getestet.
+- **H176 (festgeschrieben, Vorab 06f0743):** Der Ein-Zahl-Kandidat aus k373 mit x = 0,04478 sagt sin²θ₁₂ = 0,3019, sin²θ₁₃ = 0,0223, sin²θ₂₃ = 0,4954, δ_CP = ±77,7°, Summe der Neutrinomassen 59,4 meV. Prüfung an künftigen Daten; nicht blind gegenüber den heutigen.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/konfigurationen_k374/` und `notes/research/hilbert_shift_felder_2026_11_24/mischung_h176/`.
+
+### Mischung: ein Term aus der Ladungsrichtung ist möglich, aber nicht nötig; die Eingaben zerfallen in zwei Gruppen (26.11.2026, Test H175, Erkundung k372, Nachtrag k373)
+
+**Test H175. Ergebnis: a verträglich, aber nicht ausgezeichnet (blind); b trägt nicht (blind); c mit x nicht entschieden, mit x_R ein verträglicher Fall unter 16 (blind).** Geprüft wurde die Kopplung zwischen s und v bei den geladenen Leptonen: imaginär antisymmetrisch, ungerade unter A, zwei Richtungen K₁, K₂.
+
+- **a:** Mit zwei freien Zahlen (κ₁ = 0,029, κ₂ = 0,042) χ² = 2,0; sin²θ₁₃ und sin²θ₁₂ getroffen, sin²θ₂₃ +1,4σ. Zwei andere Symmetrieklassen passen ebenso gut (χ² = 0,6 und 0,0).
+- **b:** Eine Richtung allein reicht nicht (K₂: θ₁₃ getroffen, θ₁₂ +2,5σ).
+- **c:** Feste Stärken ±tan x, ±tan 2x in vier Richtungen. Mit x aus den Leptonen kein verträglicher Fall; mit x_R einer: κ = tan x_R in Richtung (K₁ + K₂)/√2.
+- **Erkundung k372 (nicht blind), welche Eingabe was bewirkt:** Von den acht Termen, die ℤ₃ brechen können, bewegen drei (S⁺b, S⁻q, K₂) θ₁₃ und lassen die Massenstruktur unberührt; fünf (S⁺c, S⁺d, S⁻p, K⁺, K₁) bewegen θ₁₂ und verschieben Koide-Wert und Phase des zirkulanten Teils. Man braucht je eine aus beiden Gruppen. Die stochastische Suche bevorzugt keine Symmetrieklasse; der kleinste Term, der alle Winkel trifft, hat die Norm 0,06 und nur 16 bis 18 % Anteil in der Ladungsrichtung.
+- **Nachtrag k373 (nachträglich):** Eine einzige Zahl x für R, die Stärke κ = tan x in Richtung (K₁ + K₂)/√2 und alle drei Winkel gibt χ² = 2,9 bei vier Messgrößen (ohne Term 67), mit x = 0,0448 ± 0,0009. Der Versatz der geladenen Leptonen (0,0396) liegt 5,7σ daneben. Die Richtung wurde nach Ansicht der 16 Fälle gewählt; das ist kein Test. Daraus prüfbar: sin²θ₁₂ = 0,302, sin²θ₂₃ = 0,495, |sin δ_CP| = 0,977.
+- **Grenzen:** Alle Stärken und die Richtung sind angepasst, nicht hergeleitet. Keine Maske gerechnet. OP3 und OP4 bleiben offen.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/mischung_h175/` (Vorab-Notiz 9135e83, Ergebnis-Notiz, k371, k371b Wolfram, k372, k373, Ausgaben).
+
+### Mischung: eine Beimischung der neutralen Form liefert die nötige kleine Drehung nicht (26.11.2026, Test H174, k370)
+
+**Test H174. Ergebnis: a bestätigt (nicht blind), b nicht verträglich (blind; nach dem Wortlaut des Kriteriums „nicht entschieden“), c widerlegt (blind).** Nach k369 bräuchten θ₁₃ und θ₁₂ eine e–μ-Drehung der geladenen Leptonen um 0,045 bis 0,052. Geprüft wurde der einzige nicht zirkulante Baustein, den der Aufbau ohne neue Zahl schon enthält: eine Beimischung der neutralen Form, M_e ∝ Ĉ + η·N̂.
+
+- **b:** η = ±tan x, ±tan 2x, Massen exakt angepasst, alle Zweige. Kein Zweig verträglich. Der beste (η = −tan 2x) hat sin²θ₁₃ = 0,0218 (−1,1σ), aber sin²θ₁₂ = 0,371 (+10,6σ) und sin²θ₂₃ = 0,537 (+4,0σ). Auch ein frei gewähltes η erreicht nur χ² = 115.
+- **c:** Zirkulant und neutrale Form am Baumpunkt, η allein aus m_e/m_μ: kein Fall mit θ₁₃ innerhalb 3σ, m_τ mindestens 6 % daneben. Widerlegt.
+- **a, der eigentliche Befund:** Der nötige Term hat das e–μ-Element 0,0516 (in Einheiten von λ_μ − λ_e), ist zu 99,7 % nicht zirkulant und steht rund 78° gegen die neutrale Form (Überlapp 0,08). Er hat einen reellen symmetrischen und einen gleich großen imaginären antisymmetrischen Anteil. Eine reelle Form kann den zweiten nicht liefern.
+- **Exakt:** Jede Drehung der geladenen Seite, die eine Funktion von N̂ ist, ändert nur Phasen, keinen Winkel.
+- **Grenzen:** Widerlegt ist diese Konstruktion, nicht jede Drehung. Die Stärken von η und die gleiche Normierung waren Setzungen. Keine Maske gerechnet. OP3 und OP4 bleiben offen.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/mischung_h174/` (Vorab-Notiz d1aebfe, Ergebnis-Notiz, `k370_test_h174.py`, `k370b_kontrolle.wl`, Ausgaben).
+
+### Mischung: die Abweichung bei θ₁₃ ist eine Lücke im Phasenversatz, Faktor 1,5 bis 1,64 (26.11.2026, Erkundung k369)
+
+**Erkundung, nicht blind (keine Vorab-Notiz).** Fortsetzung von H173: Wie groß ist die Abweichung, und woher kann sie kommen?
+
+- **Größe:** sin²θ₁₃ = 0,014263 gegen 0,02248 ± 0,00056 (−14,7σ), Messung/Vorhersage 1,576 ± 0,039; im Drehwinkel 11,94° gegen 15,05°. In der Ein-Feld-Form hängt θ₁₃ nur am Versatz x = π/6 − δ_ν. Die Mischung verlangt x_th = 0,0649 ± 0,0018, die Massen geben x = 0,0396 (geladene Leptonen) bzw. x_R = 0,0434 ± 0,0021 (aus R) her. Faktor 1,64 bzw. 1,50; x_th − x_R liegt 7,7σ auseinander. Eine einzige Phase trägt nicht beides.
+- **Exakt (Wolfram):** tan² 2φ = 3 tan²(δ_ν + 2π/3) − 1 hängt nicht vom Koide-Wert der Neutrinos ab.
+- **Vier mögliche Quellen, jeweils nur als Größenangabe:** (a) Koide-Wert der Neutrinos frei: K_ν = 0,629 statt ⅔ (ρ = 0,942 ± 0,007), Massen 0,12 / 8,68 / 50,09 meV, Summe 58,9 meV. (b) Ungleiche Diagonale: d − f = 4 bis 5 %. (c) Maske mit kleinem ε ≈ 0,02 bis 0,03 statt 0,6175 (χ² 6 bis 7,5); das postulierte ε bleibt weit weg (χ² ≈ 11 000). (d) Drehung der geladenen Leptonen (e–μ) um 0,045 bis 0,052 mit freier Phase: χ² = 2,3 bei drei Messgrößen und zwei Parametern, sin²θ₁₂ = 0,3036; mit genau √(m_e/m_μ) = 0,0695 käme sin²θ₁₂ = 0,284 (JUNO −3,0σ).
+- **Unterscheidung:** (a) und (b) behalten TM1 und damit sin²θ₁₂ = 0,318 beim gemessenen θ₁₃ (JUNO +2,25σ); bestätigt JUNO 0,3036 genauer, fallen beide. (d) löst diese Spannung mit, kostet aber zwei freie Zahlen.
+- **Grenzen:** Alle vier Kandidaten sind nachträglich angepasst und haben mindestens so viele freie Zahlen wie erklärte Messgrößen; keiner ist hergeleitet. Die geladenen Leptonen sind im Aufbau zirkulant, ihr eigener Versatz erzeugt keine Drehung; (d) bräuchte einen Term, der ℤ₃ bricht. OP3 und OP4 bleiben offen.
+
+Quelle: `notes/research/hilbert_shift_felder_2026_11_24/mischung_h173/k369/` (Ergebnis-Notiz, `k369_abweichung.py`, `k369b_exakt.wl`, Ausgaben).
+
+### Mischung: mit der Ein-Feld-Form folgt der Drehwinkel aus der Neutrino-Phase; Baumwert tribimaximal, die Zahl für θ₁₃ stimmt nicht (26.11.2026, Test H173, k368)
+
+**Test H173. Ergebnis: a bestätigt (nicht blind), b widerlegt (erwartet), c widerlegt (blind), d nicht verträglich (blind).** Strang 3: Legt die Algebra den freien Drehwinkel der Mischung fest? In k262 (Majorana-Neutrinos auf dem Realteil, ℤ₃ und ungerade ℤ₂) blieb ein Winkel frei, θ₁₃.
+
+- **Zusatzforderung:** Ein-Feld-Form für das neutrale Feld, N = a·𝟙 + Nebendiagonale, also gleiche Diagonale (k278, H158). Dann hat N drei Parameter, und mit dem Brannen-Spektrum (H99) folgt der Winkel: tan² 2φ = 3 tan²(δ_ν + 2π/3) − 1, sin²θ₁₃ = sin²φ/3, sin²θ₁₂ = 1 − 4/(5 + cos 2φ), θ₂₃ = 45°, |sin δ_CP| = 1 (Wolfram exakt).
+- **Struktur:** Am Baumwert δ_ν = π/6 ist die Mischung exakt tribimaximal (θ₁₃ = 0). θ₁₃ entsteht erst durch den Versatz x, und nur für δ_ν < π/6. Ein Parameter steuert Massenverhältnis und θ₁₃.
+- **Zahl:** Mit x = 0,0395773 aus den Leptonen ist sin²θ₁₃ = 0,01426 gegen 0,02248 ± 0,00056 (−14,7σ); sin²θ₁₂ = 0,3237 (JUNO +3,1σ). Mit der Maske ε = artanh β_sym (Variante A, 288 Fälle) liegt kein Fall innerhalb 3σ. Ein freies x passt nicht zu R und θ₁₃ zugleich (χ² = 57,6).
+- **Status.** Die Verbindung „ein Versatz für Massen und Mischung“ ist in dieser Form quantitativ widerlegt; als Struktur (Baumwert tribimaximal) bleibt sie eine Lesart. Die Ein-Feld-Form ist eine Setzung. OP3 und OP4 offen; kein Guard berührt. Notizen: `notes/research/hilbert_shift_felder_2026_11_24/mischung_h173/`.
+
+### Quarks als Prüfstein: die Zuordnung Ladung ↔ Phasenlage gilt für Quarks nicht (26.11.2026, Test H172, k367)
+
+**Test H172. Ergebnis: a widerlegt (nicht blind bezüglich der Daten, Erwartung vorab notiert).** Regel aus H168 bis H171, auf Quarks ausgedehnt: Phasenlage χ(Q) = |Q|·π/4 mit dem Versatz x. Vorhersage: Down-Quarks δ nahe π/12 (0,222 bis 0,301), Up-Quarks δ nahe 0 oder π/6.
+
+- **Daten (wie H1, k14):** δ_d = 0,100129 ± 0,000953 bei M_Z (0,110 bei Standardskalen), δ_u = 0,051806 ± 0,000483 (0,075). Der nächste Kandidat liegt 128σ (Down) und 25σ (Up) entfernt; mit negativer leichtester Wurzel 71σ und 35σ.
+- **Einschränkungen:** K = ⅔ gilt für Quarks nicht (0,73 bis 0,89), und δ hängt von der Skala ab (Up: 0,052 → 0,075). Das ändert das Urteil nicht.
+- **Lesart:** Die Größe, die zwischen neutralem und geladenem Lepton-Sektor umschaltet, ist nicht |Q| mit linearem Gesetz. Die Lepton-Lesart selbst (unter H99) ist nicht berührt. Eine Herleitung der Lepton-Phase muss erklären, warum sie für Quarks nicht gilt; Kandidat ist die Farbe (H127, H125). Offen.
+- **Status.** OP3 und OP4 offen; kein Guard berührt. Notizen: `notes/research/hilbert_shift_felder_2026_11_24/delta_h172/`.
+
+### Zwei Achteldrehungen: r13 legt K = ⅔ fest, H170 den Sektorschritt; zusammen der Oktant (26.11.2026, Test H171, k366)
+
+**Test H171. Ergebnis: a, b, d bestätigt (nicht blind, exakte Nachprüfung), c bestätigt (Sedenionen).** Frage nach H170: Ist die Achteldrehung zwischen neutralem und geladenem Feld dieselbe wie Ψ = exp(uπ/4) aus r13 neu?
+
+- **Nein, zwei verschiedene Drehungen.** Als Dreiervektor (A, B cos δ, B sin δ) gelesen ist r13 die Drehung um π/4 von der Singulett-Achse weg (K = 1/(3 cos² θ), also ⅔, δ frei) und H170 die Drehung um π/4 in der Dublettebene (δ verschoben, K fest). In den Sedenionen erzeugt die Verdopplungseinheit e₈ den Azimut (e_i·e₈ = e_{i+8}), die polare Einheit u liegt in einer Kopie. Die Drehungen vertauschen nicht; zusammen sind sie eine Drehung um 62,80°.
+- **Gemeinsam.** Beide haben die Form exp(Einheit·π/4) und sind Fixachsen eines Tauschs: J (Singulett gegen Dublett) und Cσ (Spin 2 gegen Spin 1). Am Baumpunkt des geladenen Sektors ist z = (a/√2)·exp(jπ/4): Betrag aus r13, Phase aus H170, Gewichte (½, ¼, ¼). Auf einem der zwei Zweige ist das der Oktant mit Eigenwert 0 (masseloses Elektron, H101).
+- **Status.** K = ⅔ und c = 1 kommen nicht aus einer Operation. J ist Postulat, für Cσ im geladenen Sektor fehlt der Grund. Bilanz nach H167 bis H171: Die Setzung wurde viermal umformuliert, nicht entfernt; offen sind die Tauschsymmetrie Cσ und der Versatz x. OP3 und OP4 offen; kein Guard berührt. Notizen: `notes/research/hilbert_shift_felder_2026_11_24/delta_h171/`.
+
+### c mal −i: aus der Drehung wird ein Schub mit Minkowski-Signatur, aus dem neutralen der geladene Term (26.11.2026, Test H170, k365)
+
+**Test H170. Ergebnis: a bis d bestätigt (nicht blind, exakte Nachprüfung); e: Vorhersage „kein Treffer“ nach dem eigenen Kriterium verfehlt, der Beinahe-Treffer ist als Gleichung ausgeschlossen.** Fragen des Autors: Was wäre, wenn wir c mit −i multiplizieren? Und: Hinge das mit der Zeit zusammen, hätten wir den ersten Teil eines Minkowski-Raums. Python und Wolfram unabhängig.
+
+- **Was −i tut.** Mit c = ic′ wird 1 + c·e₇ zu 1 + c′·(i e₇). Der Operator i e₇ ist der aus dem Chiralitätsprojektor (r42, r51) und quadriert zu +1. Die Abbildung c ↦ −ic hat Ordnung 4 mit der Bahn i → 1 → −i → −1; der Projektor (c = i) geht auf c = 1. Fixpunkt ist c = 0, die neutrale Lesart.
+- **Minkowski-Signatur.** Auf der Ebene (1, i e₇) ist die Norm a² − b² statt a² + b². Die Ladungsmischung ist dort ein Schub mit c′ = tanh ε und relativistischer Addition; Tr Z² = 2(1 − c′²)|x|². Die Chiralitätsprojektoren sind der Lichtkegel c′ = ±1. **Nicht gezeigt** ist, dass diese Ebene ein Stück Raumzeit ist; die Rechnung gibt eine Signatur, keine Zuordnung zur Zeit. Kandidat, kein Ergebnis.
+- **Beide Sektoren aus einer Form.** Am Projektorpunkt ist die quadratische Form holomorph, G = −(s + iv)² = −r²e^{2iδ}. Der Realteil ist der neutrale Term (c = 0), der Imaginärteil der geladene (c = 1); jede reelle Mischung ist eine Phasenlage, −r² cos 2(δ − χ) = Re[e^{−2iχ}G]. −i dreht δ um π/4, gefaltet die Verschiebung π/12 aus H99. Am Feld ist das eine Achteldrehung e^{−iπ/4}, die Wurzel der Tachyon-Abbildung, nicht diese selbst.
+- **Zahlenvergleich.** arcsin β_sym − arctan β_sym = 0,0792660 liegt 6,9·10⁻⁴ neben tan 2x = 0,0793204 (Schwelle 10⁻³, vorab zu weit gewählt; unter 10⁻⁴ kein Treffer). Als Gleichung gäbe das m_μ/m_e = 207,08 gegen 206,768, also ausgeschlossen. Der Versatz x folgt nicht aus β_sym.
+- **Status.** Offen bleibt, warum der geladene Sektor den Imaginärteil liest (eine Achteldrehung am Feld; ob sie die aus r13 neu oder der Oktantschritt ist, ist nicht geprüft), und die Zahl x. OP3 und OP4 offen; kein Guard berührt; keine neue Datenvorhersage. Notizen: `notes/research/hilbert_shift_felder_2026_11_24/delta_h170/`.
+
+### Projektor und Ladungsmischung: der Projektor gibt c = i, nicht c = 1; c = 0 und c = 1 sind die Fälle fester σ-Parität (26.11.2026, Test H169, k364)
+
+**Test H169. Ergebnis: a bis d bestätigt (nicht blind, exakte Nachprüfung); e: Vorzeichen nicht festgelegt.** Frage nach H168: Erzwingt der Chiralitätsprojektor ½(1 + iL_e₇) aus r42 die Ladungsmischung c = 1 im geladenen Sektor? Python (sympy) und Wolfram unabhängig, alle Nullreste symbolisch.
+
+- **Antwort: nein.** In der Familie 1 + c·e₇ gilt 1 + ce₇ = (1 − ic)P + (1 + ic)P̄. Der Projektor ist der komplexe Punkt c = i. Dort sind Tr Z² = 0, Tr Z⁴ = 0 und der Spin-1-Term (1 + c²)v² ≡ 0; nur die kubische Norm bleibt (N = 8i·xyz). ½(1 + e₇) ist kein Projektor. Die Vermutung aus k278 („Projektor gäbe a = 1“), in H167 als Lesart benutzt, ist widerlegt.
+- **Was c ist.** Ein reelles Feld hat beide Chiralitätsanteile; δ ist die halbe relative Phase. Bei c = 0 stehen sie in Phase, bei c = 1 um eine Vierteldrehung versetzt.
+- **Was c = 0 und c = 1 auszeichnet.** −cos 2(δ − χ) = [(c² − 1) cos 2δ − 2c sin 2δ]/(1 + c²). Rein σ-gerade genau für c = 0, rein σ-ungerade genau für c = ±1. Für c = 1 ist der Term (s² + v²)/2 − sv, invariant unter Cσ, dem Tausch von Spin-2- und Spin-1-Anteil. σ und C sind die Strukturabbildungen des Verdopplungsschritts (k282). Das passt zu H166 (δ als σ-ungerader Dipol).
+- **Sektoren (unter H99).** Neutral = σ-gerade ist natürlich, wenn σ die Ladungskonjugation ist. Geladen = rein σ-ungerade ist nicht hergeleitet. Nachträglich: Die Verschiebung π/12 aus H99 ist modulo Faltung genau der Tausch „gerade gegen ungerade“; beide Sektoren haben dieselbe Beimischung tan 2x = 0,0793204.
+- **Status.** Die Setzung c = 1 ist umformuliert (Cσ-Symmetrie des geladenen Terms), nicht entfernt. OP3 und OP4 offen; kein Guard berührt; keine neue Datenvorhersage. Notizen: `notes/research/hilbert_shift_felder_2026_11_24/delta_h169/`.
+
+### Skala und Sektoren: c = 0 neutral, c = 1 geladen gibt die Verschiebung π/12; der gemeinsame Versatz kommt nicht aus einer festen Skala (26.11.2026, Test H168, k363)
+
+**Test H168. Ergebnis: a, b, c bestätigt (nicht blind), d, e bestätigt (blind).** Frage des Autors: Hängt die Skala mit den Sektoren zusammen, es könnte beides sein. Gelesen als Fermionsektoren. Alles steht unter H99 (Brannen-Form mit K = ⅔ für Neutrinos).
+
+- **Unterschied der Sektoren.** Mit dem Spin-1-Term allein hängt das Minimum nur an der Ladungsmischung: c = 0 gibt π/6, c = 1 gibt π/12. Der Abstand π/12 ist die Verschiebung zwischen Neutrino- und Lepton-Phase aus H99, die bisher nicht hergeleitet war. Lesart: neutral c = 0, geladen c = 1.
+- **Gemeinsamer Versatz.** δ_e = π/12 − x, δ_ν = π/6 − x mit x = 0,0395773. Die Neutrino-Daten verlangen x_ν = 0,0434 ± 0,0021 (1,8σ, das ist H99 in anderer Form). Unter acht Kandidaten {0, π/12, π/6, π/4} ± x liegt nur π/6 − x innerhalb 3σ.
+- **Skala.** Mit gemeinsamem Λ wäre der Versatz im Neutrinosektor um (Σ√m_ν/Σ√m_ℓ)² = 3·10⁻¹¹ kleiner, also null; dann wäre R = 0,0407, 23σ neben den Daten. Der Versatz ist dimensionslos, oder die Skala wächst mit dem Sektor (Λ_s ∝ v_s), was auf dasselbe hinausläuft. Dass Phase und Versatz über elf Größenordnungen in der Masse gleich bleiben, ist ein Hinweis auf eine skalenfreie Bestimmung.
+- **Offen.** Der Versatz x selbst: keine von 360 nativen Kombinationen trifft (nächste γ_M/6, relativ 2,3·10⁻⁴, das ist H102).
+
+Einordnung: Die offene Wahl ist eine Zahl für beide Sektoren. Gesetzt sind c = 0 und 1 und die Brannen-Form für Neutrinos. OP3 und OP4 bleiben offen. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/delta_h168/`.
+
+### Skala als Setzung: Der Spin-1-Term gibt mit c = 1 den Oktanten; die Skala wählt den Zweig und hebt das Elektron (26.11.2026, Test H167, k362)
+
+**Test H167. Ergebnis: a, b, c, d2 bestätigt (nicht blind), d1 bestätigt (blind, kein Treffer).** Der Autor hat für diesen Schritt die Skala als Setzung gewählt. Gesetzt sind außerdem das Postulat J und c = 1.
+
+- **Zwei Terme sehen die Phase** (k282): die Konjugation, r² cos 2δ, und der Spin-1-Term, r² sin²(δ − χ) mit χ = arctan c. Die Ladungsmischung c verdreht den zweiten gegen den ersten. Das ist der unter der Konjugation ungerade Beitrag, den H166 verlangt.
+- **Oktant.** Mit c = 1 liegt das Minimum des Spin-1-Terms allein bei δ = π/12 oder π/4. δ = π/12 ist der Oktant: det W = 0, das Elektron ist masselos. Der Oktant folgt hier aus c = 1; c = 1 selbst ist gesetzt (Projektor-Lesart aus r42, offen seit k278).
+- **Skala.** Unter J ist bei Ordnung 2 nur die Norm erlaubt; die δ-Terme haben Ordnung 4 und sind dimensionslos. Bis Ordnung 4 sind δ und δ + π exakt entartet, mit verschiedenen Spektren. Erst Ordnung 6 (1/Λ²) wählt, und derselbe Term hebt das Elektron (nachträglich): δ* verlangt β₃v₀²/(α′Λ²) = −0,0852. Skalenfrei ohne Konjugationsterm wäre das Elektron masselos.
+- **Zweiter Weg.** Der Konjugationsterm hebt das Elektron ebenfalls: δ = π/12 − ½ arctan(α/α′), m_e/m_τ ∝ (α/α′)², nötig α/α′ = 0,0793204. Unter 42 nativen Kandidaten trifft keiner (nächster 1/(4π), 0,32 % daneben).
+
+Einordnung: Der Fit aus H155 ist durch ein kleines Verhältnis ersetzt, das nicht hergeleitet ist. Offen sind der Grund für c = 1 und die Wahl zwischen Konjugationsterm und Skala als Quelle der Elektronmasse. OP3 und OP4 bleiben offen. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/delta_h167/`.
+
+### Phase der Brannen-Form: ⅔ und 2/9 gelten nicht beide exakt; exakt 2/9 gibt kein polynomiales Potential; die Maske erzeugt die Phase nicht (26.11.2026, Test H166, k359)
+
+**Test H166. Ergebnis: a, b, c bestätigt (nicht blind), d bestätigt (blind, kein Treffer).** Frage des Autors: Was legt die Phase der Nebendiagonale in der Albert-Algebra fest (offen seit H158)? Rückwärtssuche in vier Teilen.
+
+- **Zielwert.** m_μ/m_e ist auf 2·10⁻⁸ gemessen und braucht m_τ nicht. Mit K = ⅔ exakt folgt δ* = 0,2222220471 (2/9 − 1,75·10⁻⁷). Mit δ = 2/9 exakt folgt K = ⅔ − 1,42·10⁻⁷. Beide zugleich exakt geben m_μ/m_e = 206,770316 statt 206,7682827(46), das sind 442σ. Unter dem Postulat J ist also δ* das Ziel. Die τ-Masse trennt die Lesarten nicht (1776,9690 gegen 1776,9665 MeV). Der relative Abstand 7,9·10⁻⁷ ist kleiner als (α/π)²; ob 2/9 exakt gilt, ist ohne Theorie der Korrekturen nicht entscheidbar.
+- **Notwendige Bedingung.** Ein isolierter stationärer Punkt eines polynomialen Potentials mit algebraischen Koeffizienten hat algebraisches tan δ. tan(2/9) ist transzendent (Lindemann–Weierstraß). Alle bisherigen Wege konnten 2/9 daher nur annähern. Exakt 2/9 verlangt eine transzendente Zahl im Koeffizientenverhältnis oder einen Mechanismus, in dem der Winkel linear entsteht (Fluss, Holonomie).
+- **Bedeutung.** W = a + 2r cos(Θ + δ) mit Θ = (2π/3)L_n, dem Erzeuger des Zyklus. In Spin-1-Sprache W = c₀ + D·L_n² + B·L_n mit tan δ = −√3 B/D: δ ist der unter der Konjugation ungerade Dipol entlang der Zyklusachse. Das τ ist der Zustand m = 0, Elektron und Myon sind m = ∓1. Eichinvariant ist nur der Fluss Φ = 3δ.
+- **Maske.** Mit festem ε₀ = artanh β_sym = 0,6175296 erzeugt die Maske in Form K und in der linearen Form aus keinem von sechs nativen Winkeln das Lepton-Spektrum (0 von 24), und rückwärts gehört zum Lepton-Spektrum kein Paar mit K₀ = ⅔. Nur Form S erhält K, und dort ist δ in jedem Frame gleich.
+
+Einordnung: Die offene Wahl ist eine reelle Zahl, der Dipol gegen den Quadrupol. Eine Herleitung braucht einen Term, der unter der Konjugation ungerade ist und entlang der Zyklusachse zeigt. OP3 und OP4 bleiben offen. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/delta_h166/`.
 
 ### Woher β_sym kommt: eine Gleichung, drei Zutaten; die Überlapp-Schließung erzwingt den Hopf-Wert, nicht den gemessenen (26.11.2026, Test H165, k356; Runde r66)
 
@@ -63,6 +1725,18 @@ Offener Punkt aus r64.2: H130 stützt die Ladungsachse e₈ (CT-003) nicht. Best
 **Nachtrag, Erkundung k361 (26.11., nicht blind):** Neben dem Linkstyp gibt es genau einen zweiten Ladungstyp, Q^R_u mit Rechtsmultiplikation; er erfüllt dieselben Bedingungen. Auf den Quarks vertauschen L_x und R_x beide mit Ladung und Farbe, mit entgegengesetzter Orientierung. Trägt eine native Multiplikation die Familie auf dem ganzen Träger, sind Leptonen und Quarks entgegengesetzt orientiert (für beide Typen und jede Achse). Nimmt man für die Sektoren verschiedene Seiten, sind sie gleich orientiert. Das relative Vorzeichen von H125 Stufe A hängt also an der bisher nicht benannten Setzung „dieselbe Seite für beide Sektoren“. [Notiz](../notes/research/hilbert_shift_felder_2026_11_24/ladungsachse_h162/README.md)
 
 Damit lässt sich „bedingt unter CT-003“ für Weg A und H125 Stufe A abschwächen zu „bedingt unter der Form Q_u“. Es bleiben zwei Generationen, die Wahl der Achse bleibt eine Setzung (ψ-fest oder kopientreu), H125 Stufe B bleibt offen. Wolfram exakt für a, b, d. Noch keine Runde im Companion. [Ergebnis](../notes/research/predictions/Ergebnis_H162_Ladungsachse_e7_WegA_CP.md)
+
+### Albert-Algebra: δ ist die Phase der Nebendiagonale, 2/9 kommt nicht ohne Fit (26.11.2026, Test H158, k341)
+
+Anlass war die Träger-Tabelle (Physik-Paper, Abschnitt Teilchen): Für die Albert-Algebra standen „order-3 cycle“, „reference at the magic angle“ und „K = 2/3“ als nicht untersucht. Ergebnis: Der Zyklus der Ordnung 3 ist der Platztausch P aus A₄. Ein P-invariantes Vakuum ist eine Zirkulante W = a·1 + bS + b̄S², in H₃(𝕆) liegt es immer in einem H₃(ℂ). Ihre Eigenwerte a + 2|b| cos(arg b + 2πk/3) haben genau die Brannen-Form. Damit ist δ die Phase der Nebendiagonale, tan δ = v/s (imaginärer zu reellem Anteil, Spin 1 zu Spin 2 der Familien-SO(3)). Der symmetrische Eigenvektor von P steht im magischen Winkel zu den Plätzen. K = ⅔ heißt gleiche Norm von Spur- und Nebendiagonalanteil, das ist der Tausch J; unter dem Postulat also Fixpunkt, sonst Bedingung. Weil A₄ auf der Nebendiagonale nur Vorzeichenpaare wechselt, sind cos 2δ ab Ordnung 4 und cos δ, cos 3δ ab Ordnung 6 erlaubt. Drei verschiedene Massen entstehen so schon aus Ordnung 4 und 6. δ = 2/9 verlangt aber ein Koeffizientenverhältnis; unter 720 vorab festgelegten einfachen Werten trifft keiner (nächster −3√3, 0,19 % neben dem nötigen −5,186, in δ 368σ). Die Ladungsmischung c dreht nur die Phase.
+
+Einordnung: Die Zellen der Tabelle sind für die Albert-Algebra gefüllt, „K = 2/3“ mit Status „unter Postulat“. Offen bleibt, was v/s festlegt. OP3 und OP4 offen. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H158_Albert_Zyklus_und_delta.md`.
+
+### Postulat J: nur gerade Ordnungen, N(W) verboten, im Drei-Felder-Modell bleibt δ am Rand (26.11.2026, Test H157, k340)
+
+Der Autor nimmt vorerst das Postulat an (Tausch J als Symmetrie, Gleichberechtigung von Materie- und Tachyon-Frame). Im Drei-Felder-Modell wirkt J in jeder Ebene durch das Vakuum als φ ↔ r bei festem δ. Ergebnis: Erlaubt sind nur Terme gerader Ordnung. Die kubische Norm N(W) ist in jeder Ebene verboten, der Fit aus H155 über ζN(W) also auch. Der niedrigste Term mit cos 3δ ist φ³C₃ (Ordnung 6), der niedrigste mit cos² 3δ ist φ⁶C₃² (Ordnung 12). Bis Ordnung 10 liegt δ deshalb in jedem Minimum mit φ ≠ 0 bei 0 oder π/3, mit Spektren 1 : 0,0147 : 0,0147 bzw. 1 : 1 : 0,0589. Drei verschiedene Massen brauchen hier Ordnung 12 und eine Skala Λ ≈ 0,76 v.
+
+Einordnung: K = ⅔ ist unter dem Postulat gesichert, δ nicht. H158 zeigt, dass die Nebendiagonale der Albert-Algebra die Lage ändert. OP3 offen. Notiz: `notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H157_Postulat_J_und_delta.md`.
 
 ### Gedankenexperiment mit zwei Proben am Kern: keine Kreisbahn; RAID-Bild trägt für zwei Köpfe, nicht für einen (26.11.2026, Tests H160, H161 und H163, k351–k354)
 
@@ -272,6 +1946,8 @@ Ablage: `notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/Ergebnis_H
 
 ### Rückwärtssuche nach einer Regel für κ ≈ 1,2: keine Regel, ein Zahlentreffer (25.11.2026, Erkundung, nicht blind, k303)
 
+> **Nachtrag r70 (26.11.2026):** Der Zahlentreffer κ = (γ_L + 1/γ_L)/2 entsteht als 1/cos 2θ mit tan θ = b/a = β_sym². Mit b/a = β_sym (Portgewichte der Konvention F) ist derselbe Ausdruck γ_L = 1,8647, und der Treffer entfällt. Zufall oder Hinweis ist nicht entschieden.
+
 Nach H133 ist der Wert der Kopplung κ zwischen Vorstufe und HS(3)-Anhang frei, nötig wäre κ* = 1,204. Die Rückwärtssuche hält zuerst die notwendige Bedingung fest: 16κ² = 8π²·m_h²/v² − (3/8)g⁴ − (3/16)(g² + g′²)² + 3y_t⁴. Eine Regel für κ ist im skalenfreien Bild also eine Vorhersage der Higgs-Masse.
 
 **Regeln mit einem Prinzip dahinter treffen nicht.** Die volle Norm gibt κ = 0 (kein Minimum), Sp M⁴ = 0 gibt m_h = 0, die Veltman-Bedingung gibt κ ≈ 0,6 und m_h zwischen 32 und 49 GeV, die gesättigte Unitaritätsgrenze gibt κ = π und 345 GeV, und einen festen Punkt von κ mit Eichfeldern und Top gibt es nicht. Auch die Eichfelder der eigenen su(2) des Anhangs tragen nicht (24 GeV statt 312 GeV).
@@ -335,6 +2011,8 @@ Ablage: `notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/Ergebnis_H
 
 ### Der HC gibt die Form vor, die Schleife die Größe (25.11.2026, Erkundung, nicht blind, k297)
 
+> **Nachtrag r70 (26.11.2026):** Die Zahlen dieses Abschnitts gelten für b/a = β_sym² als Amplitudenverhältnis. Das ist nicht der Materie-Frame der Konvention F (dort b/a = β_sym). Werte dafür: Anteil 23,19 %, λ_B/λ_A = 10,98, m_H² = 2,415·η·f², m_s²/m_H² = 0,03058·η, Winkel 57,57°. Die Struktur des Ergebnisses ändert sich nicht.
+
 Anschluss an H129: Bricht der HC die Tauschsymmetrie zwischen Vorstufe und Anhang? Ja. Der Tausch (Rechtsmultiplikation mit j) vertauscht die beiden Kreisanteile a und b und wirkt auf den Beltrami-Koeffizienten des HC als μ → 1/μ. Das ist die Orientierungsumkehr, die r23 als Tachyon-Frame führt. Der HC mit μ = β_sym² < 1 zeichnet die Vorstufe als den größeren Teil aus (91,65 % der Norm, Anhang 8,35 %). Die Tauschsymmetrie ist also die bekannte Wahl zwischen Materie-Frame und Tachyon-Frame; hergeleitet wird diese Wahl nicht.
 
 Schreibt man die HC-Bedingung B = μ²A als Potential, V = η(B − μ²A)² = ημ⁴A² − 2ημ²AB + ηB², dann sind das genau die nach k295 zulässigen skalenfreien Terme, mit κ < 0 und genau auf der Stabilitätsgrenze κ = −2√(λ_Aλ_B). Auf der Richtung B = μ²A ist V = 0 für jede Größe f: Die Form ist fest, die Größe frei (k292, k272). Massen: zwei Phasen und die Größenmode null, die Formmode m_H² = 8ημ²f². Die Schleife legt dann die Größe fest (f² = e·M²/(8ημ²)) und gibt der Größenmode m_s² = (ημ²/π²)·m_H², mit μ = β_sym² also 0,00923·η·m_H². Das ist die Klasse (iv) aus H129, die einzige, in der immer eine Skala entsteht.
@@ -393,6 +2071,8 @@ Anschluss an H128. Offen war, was den Winkel zwischen Ladungsrichtung u und Verd
 Lesart: Zusammen mit H128 ist die Brechung SU(3) → SO(3) erzwungen, sobald eine Generation verlangt wird, und das Verhältnis von Spin 1 zu Spin 2 in der Form K ist 9/10 ohne Wahl von u. Die Ladung, die die Farbe auswählt, und die Brechung der Familiensymmetrie hängen an derselben Bedingung u ≠ ±e₈. Gesetzt bleiben die Forderung selbst, die Form K und ihr Vorzeichen im Potential (offen bis zur Feldgleichung). Die Vollständigkeit der Suche beruht auf Zufallsstarts, nicht auf einem Beweis. OP3 und OP4 bleiben offen, kein Guard ist berührt. Notizen: `notes/research/predictions/Ergebnis_H130_Ladungsrichtung_Verdopplungseinheit.md`, Skripte in `notes/research/hilbert_shift_felder_2026_11_24/ladungsrichtung_h130/`.
 
 ### Der HC legt die Form der HS(1)-Ellipse fest, nicht die Amplitude (25.11.2026, Erkundung, nicht blind, k292)
+
+> **Nachtrag r70 (26.11.2026):** „b/a = β_sym², Halbachsen γ_L, 33,6° vom Pol“ gilt für x als Amplitudenverhältnis. Mit den Portgewichten der Konvention F ist b/a = β_sym, das Achsenverhältnis e^{2ε} = 3,439 und der Winkel 57,57°, die Lage des Materie-Frames auf der Kugel.
 
 Frage des Autors: Gilt eher Lesart A (Amplitude f entsteht bei HS(2)) oder B (f liegt schon bei HS(1) fest, etwa durch den HC)? Der HC ist im Bestand eine quasikonforme Projektion mit Beltrami-Koeffizient μ = β_sym² und Dilatation γ_L. Die HS(1)-Ellipse a·e^{iωt} + b·e^{−iωt} ist die Abbildung z → a·z + b·z̄ mit μ = b/a und K = (a + b)/(a − b). Der HC legt also b/a = 0,3018 und das Achsenverhältnis 1,8644 fest und lässt die Größe frei; als lineare Abbildung kann er keine Amplitude auszeichnen. Die Norm ist bei HS(1) nicht fest, N = a² + b² + 2ab·cos 2ωt, und ein auf der Ellipse festgehaltenes Feld verträgt sich mit der Regel ψ̈ = −ω²ψ nur für ab = 0. Das spricht für A: Das Licht von HS(1) bleibt masselos.
 
@@ -495,7 +2175,7 @@ Anschluss an k254. Das r13-Ergebnis („Zyklus unter der Ladung nur Phase“) is
 
 ### Warum bringt HS(4) nichts Neues? (24.11.2026, Erkundung, nicht blind, k254)
 
-Anschluss an k253. „Nichts Neues“ gilt nur für die stetige Symmetrie (Der bleibt g₂). Bei HS(4) (Sedenionen) brechen Alternativität, Moufang-Identität und Normmultiplikativität (Hurwitz: nur 1, 2, 4, 8); Flexibilität und Potenzassoziativität bleiben bis n = 6. Die Nullteiler sind die Lecks des Atlas: Kern von L_a vierdimensional, G₂-Bahn 11-dimensional (Moreno). **Neu ist eine diskrete Symmetrie:** Wolfram findet exakt 6 G₂-verträgliche Automorphismen (S₃, Standarddarstellung auf den zwei Kopien der 7, Vorzeichen auf e₈); jede Spiegelung hält eine Oktonionen-Unteralgebra fest, die drei Kopien schneiden sich nur in ℝ und werden von S₃ vertauscht (Triole, Kandidat für Generationen; nach r13 wirkt der Zyklus unter Q_* aber als Phase, offen). **Kreisachsen:** Die größte Menge verträglicher (antikommutierender) Achsen ist 1, 3, 7, 8, 9 für n = 1 … 5, genau Radon–Hurwitz ρ(2ⁿ) − 1; fortgesetzt 0, 1, 3, 7 | 8, 9, 11, 15 | 16, …, also Bott-Periode: HS(n + 4) hat 8 Achsen mehr als HS(n). Der Turm hört nicht auf, er wird periodisch mit Periode 4; HS(6) hat 11 = 1 + 3 + 7 Achsen (Dixon) an der Stelle von HS(2). Algebra aus der Literatur, nur nachgerechnet; OP1, OP3, OP5 offen, kein Guard berührt. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hs4/README.md)
+Anschluss an k253. „Nichts Neues“ gilt nur für die stetige Symmetrie (Der bleibt g₂). Bei HS(4) (Sedenionen) brechen Alternativität, Moufang-Identität und Normmultiplikativität (Hurwitz: nur 1, 2, 4, 8); Flexibilität und Potenzassoziativität bleiben bis n = 6. Die Nullteiler sind die Lecks des Atlas: Kern von L_a vierdimensional, G₂-Bahn 11-dimensional (Moreno). **Neu ist eine diskrete Symmetrie:** Wolfram findet exakt 6 G₂-verträgliche Automorphismen (S₃, Standarddarstellung auf den zwei Kopien der 7, Vorzeichen auf e₈); jede Spiegelung hält eine Oktonionen-Unteralgebra fest, die drei Kopien schneiden sich nur in ℝ und werden von S₃ vertauscht (Triole, Kandidat für Generationen; nach r13 wirkt der Zyklus unter Q_* aber als Phase, offen). **Kreisachsen:** Die größte Menge verträglicher (antikommutierender) Achsen ist 1, 3, 7, 8, 9 für n = 1 … 5, genau Radon–Hurwitz ρ(2ⁿ) − 1; fortgesetzt 0, 1, 3, 7 | 8, 9, 11, 15 | 16, …, also Bott-Periode: HS(n + 4) hat 8 Achsen mehr als HS(n). Der Turm hört nicht auf, er wird periodisch mit Periode 4; HS(6) hat 11 = 1 + 3 + 7 Achsen (Dixon) an der Stelle von HS(2). Algebra aus der Literatur, nur nachgerechnet; OP1, OP3, OP5 offen, kein Guard berührt. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hs4/README.md) **Nachtrag 27.11.2026 (k407):** Die Periode 4 gilt für die Radon–Hurwitz-Obergrenze; für die Einheiten des Turms sind bei HS(6) und HS(7) nur 10 und 11 Achsen verträglich (nicht 11 und 15), die Periode ist dort 8.
 ### H125: Relatives CP-Vorzeichen zwischen Leptonen und Quarks (24.11.2026, Stufe A bestätigt, Stufe B offen, k252)
 
 Nach k250 ist ein absoluter Drehsinn eine Konvention (Wahl von i). H125 fragt nach einem relativen. Vorab-Notiz 76f7a6c, Freigabe „mach weiter“. **Stufe A (nicht blind):** Die neutrale Familien-su(2) der Sedenionen (r14.4, unter CT-003) erfüllt auf dem Leptonblock H_n die Relation [R_e7, R_e8] = −2R_e15 und auf dem farbigen Block +2R_e15; Ursache ist die Nichtassoziativität der Rechtsmultiplikation. Relativ zum Lorentz-Spin (Linkswirkung von H, B = 1/4 + i/4) ist das Lepton-Dublett das komplex konjugierte: Bargmann-Invariante der Oktant-Projektoren 1/4 − i/4 gegen 1/4 + i/4 bei den Quarks, in allen 24 + 24 Zuordnungen mit vollem Rang (numpy auf der Infrastruktur von search.py; Wolfram exakt: B = 1/4 + is/4 für [J_x, J_y] = isJ_z). Das relative Vorzeichen bleibt unter i ↦ −i erhalten, weil beide Sektoren zugleich konjugiert werden; es ist der erste Befund der Drehsinn-Reihe, der ein Vorzeichen nicht setzt. **Stufe B (blind gegen künftige Daten):** Unter der Setzung S1 (CP entsteht in beiden Sektoren gleich aus der Familienstruktur) gilt sign J_PMNS = −sign J_CKM, also sin δ_PMNS < 0; entschieden bei ≥ 3σ, Frist 2035. NuFIT neigt heute schon dazu, entscheidet aber nichts; Grundwahrscheinlichkeit ½. OP3, OP4 offen; kein Guard berührt. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/predictions/Ergebnis_H125_Relatives_CP_Vorzeichen.md)

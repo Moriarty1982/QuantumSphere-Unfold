@@ -1,0 +1,55 @@
+k518b (Gegenprobe zu H301/k518), Wolfram Language, Lauf vom 30.11.2026
+Warnungen des Kerns: mehrfach Infinity::indet und einmal NSum::nsnum. Sie stammen aus der symbolischen Vorauswertung von NSum in FindRoot
+(Zaehlgleichung, derselbe Aufruf wie in k513b); gamma_L stimmt mit k518 auf 12 Stellen ueberein. Keine weitere Warnung.
+Rueckgabewert (Text):
+
+gamma_L = 1.86469976461, beta_sym = 0.549405640975, eta = 0.617529584913
+A1 w=-1: rho'-rho = 0, Impulsdichte = 0
+A2 w=+1: rho'/rho - cosh 2eta = 0, Stroemungsanteil - tanh 2eta = 0
+Hintergrund: lambda_0 = (-m0^2 + om^2)/v^2  (lambda_0 v^2 = omega^2 - m0^2)
+Dispersion (Polarvariablen): Reste gegen k^2 + A -+ sqrt(A^2 + 4 om^2 k^2): {0, 0}
+  numerische Kontrolle (om=1, m0=3/10, k=7/10): {0, 0}
+c_s^2 = 1 + (2*om^2)/(m0^2 - 3*om^2), m_gap^2 = -2*m0^2 + 6*om^2, k^4-Koeffizient von omega_-^2 = (-2*om^4)/(m0^2 - 3*om^2)^3
+mit m0^2 = om^2 (2 - cosh 2e): c_s^2 - tanh^2 e = 0; m_gap^2 - (2 om cosh e)^2 = 0; 2 lambda_0 v^2 - (2 om sinh e)^2 = 0
+skalenfrei: c_s^2 = 1/3; m0^2/om^2 bei beta_sym = 2 - gamma_L = 0.135300235391
+A1 = (-1 + s^2)/(-2 + 3*s^2) = 0.637897441982
+A2 = 1 + (-2 + 3*s^2)^(-1) = 0.0863076740552
+A3 = s^2/(2 - 3*s^2) = 0.275794883963
+A4 = s^2/(2 - 3*s^2) = 0.275794883963
+A6 = (-2*s)/(-2 + s^2) = 0.647062423800
+A7 = 2 + 2/(-2 + 3*s^2) = 0.172615348110
+A8 = s^2/(2 - 2*s^2) = 0.216174941152
+A9 = (-2*s^2)/(-1 + s^2) = 0.864699764609
+A10 = (-1 + 3*s^2)/(-1 + s^2) = 0.135300235391
+A11 = s^2 = 0.301846558335  == beta^2
+V1 = 2/Sqrt[1 - s^2] = 2.39361641230
+V2 = Sqrt[2]/s = 2.57407907182
+V3 = s^(-1) = 1.82014876700  == 1/beta
+V4 = Sqrt[1 - s^2]/(Sqrt[2]*s) = 1.07539330805
+V5 = (-2 + s^2)/(-2 + 3*s^2) = 1.55158976793
+V6 = 1/Sqrt[1 - s^2] = 1.19680820615  == gamma
+V7 = (-1 + s^2)/(-1 + 2*s^2) = 1.76164853812
+V8 = -3 + 2/s^2 = 3.62588306799
+V10 = 2 - s^2 = 1.69815344167
+V11 = (-1 + s^(-2))/2 = 1.15647076700
+H301b: Anteile == beta^2 (ausser A11): {}; Verhaeltnisse == gamma_L: {}
+w im zulaessigen Bereich 0 <= s^2 <= 1/3: w(0) = 0, w(1/Sqrt3) = 1/3  (w = 1 wird nicht erreicht)
+Landau: omega_-/k bei k = 10^-4, 1, 100: 0.549405641749, 0.609031114445, 0.990093136253; d/dk (omega_-/k) > 0 bei k = 1/10, 1, 10: {True, True, True}
+V9 = E'_min/m_gap = 1.08104569373; E'_min = 2.58760871495 omega
+V9 fuer s = 1/5, 7/20, 7/10: 1.01009996940, 1.03156009477, 1.13670368739
+  identisch mit einer Form: {}
+K-Ruhe x R1: m_H = 165.975725765 GeV (32.57 %)
+K-Ruhe x R2: m_H = 146.283900284 GeV (16.84 %)
+K-Ruhe x R3: m_H = 206.876675739 GeV (65.24 %)
+K-Ruhe x R4: m_H = 292.567800569 GeV (133.68 %)
+K-aus-M x R1: m_H = 179.427343601 GeV (43.31 %)
+K-aus-M x R2: m_H = 158.139580464 GeV (26.31 %)
+K-aus-M x R3: m_H = 223.643139440 GeV (78.63 %)
+K-aus-M x R4: m_H = 316.279160928 GeV (152.62 %)
+G x R1: m_H = 124.520870636 GeV (-0.54 %)  TREFFER
+G x R2: m_H = 109.747365402 GeV (-12.34 %)
+G x R3: m_H = 155.206212586 GeV (23.97 %)
+G x R4: m_H = 219.494730804 GeV (75.32 %)
+kappa_lambda (naiv) = beta^2 = 0.301846558335; Dispersionskoeffizient 2 - beta^2 = 1.69815344167
+E bei k = 1000 GeV: 1054.86600362 gegen 1007.80704502
+E3: 2 - gamma_L = 0.135300235391, e^-2 = 0.135335283237, relativ 0.0002590

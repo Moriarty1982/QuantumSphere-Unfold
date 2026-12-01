@@ -6,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Physik-Paper: `qam/editions/v5_physics_article.tex` und `v5_expanded_*.tex`. Preprint: `paper/preprint-de/` (Zenodo 10.5281/zenodo.24405552).
+        Physik-Paper: „One Object, Three Frames“, `paper/physics-standalone/` (eigener Record, Ablauf `notes/anleitungen/paper-release.md`). Preprint: `paper/preprint-de/` (Zenodo 10.5281/zenodo.24405552).
+        Die Physik-Ausgabe „Graded carriers and physical readouts“ (`qam/editions/v5_physics_article.tex`, `v5_expanded_*.tex`) gehört nur zu den Paketen v5.0.0–v5.6.0; ab v5.7.0 wird sie nicht mehr gebaut und nicht mehr nachgezogen (Entscheidung des Autors vom 28.11.2026).
         Nur Aussagen aus der Runde und ihren Notizen übernehmen. Status ehrlich halten (offene Probleme bleiben offen).
   - type: input
     id: round
@@ -27,8 +28,9 @@ body:
     attributes:
       label: Fertig, wenn
       value: |
-        - `python -m unittest qam.store.test_editions` besteht
-        - neue Literatur in `qam/editions/v5_physics_references.tex` bzw. im Preprint
+        - Physik-Paper baut nach `notes/anleitungen/paper-release.md` (`tools/paper_release.py`, Stufe build)
+        - `python -m unittest qam.store.test_editions` besteht (Katalogeinträge)
+        - neue Literatur in `paper/physics-standalone/article.tex` bzw. im Preprint
         - Katalogeinträge in `qam/editions/v5_research_notes.json` (wörtliche Auszüge, genau einmal in der Quelldatei)
         - Preprint baut mit pdflatex ohne Overfull und offene Verweise
         - PR-Text nennt die Seiten mit neuen Abschnitten

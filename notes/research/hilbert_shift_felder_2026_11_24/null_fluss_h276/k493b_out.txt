@@ -1,0 +1,42 @@
+k493b_gegenprobe.wl, ausgefuehrt am 2026-11-29 ueber den Wolfram-Dienst (ein Block, zustandsloser Kernel).
+
+Warnungen des Laufs (aendern keinen Wert):
+- Power::infy (1/0) und Infinity::indet (0*Infinity), aus FullSimplify/Limit im Teil D beim Durchgang durch q = 0
+- NSum::precw (Startwert 1.8647 in Maschinengenauigkeit), Infinity::indet (-Infinity + Infinity) aus der NSum-Restabschaetzung
+- General::stop, General::messages
+
+Rueckgabewert (Zeilen gesammelt, Anfuehrungszeichen der InputForm entfernt):
+A Spiegel: exp(s L_j).1 = {Cosh[s], Sinh[s]}
+A Verdrehung: exp(s L_i).1 = {Cos[s], Sin[s]}
+A Woerterbuch: (Cosh[s]-Sinh[s])/(Cosh[s]+Sinh[s]) - Exp[-2s] = 0;  (1-b)/(1+b) mit b = Tanh[s] minus Exp[-2s] = 0
+A Coth[-Log[b]] - (1+b^2)/(1-b^2) = 0
+B {1, 1}: Quadrate {1, 1, -1};  u^2 = {c1^2 + c2^2 - c3^2, 0, 0, 0};  L_u^2 - (u^2) 1 = {0}
+B {1, -1}: Quadrate {1, -1, 1};  u^2 = {c1^2 - c2^2 + c3^2, 0, 0, 0};  L_u^2 - (u^2) 1 = {0}
+B {-1, 1}: Quadrate {-1, 1, 1};  u^2 = {-c1^2 + c2^2 + c3^2, 0, 0, 0};  L_u^2 - (u^2) 1 = {0}
+B {-1, -1}: Quadrate {-1, -1, -1};  u^2 = {-c1^2 - c2^2 - c3^2, 0, 0, 0};  L_u^2 - (u^2) 1 = {0}
+B Muster {1,-1}, u = e1 + e2: u^2 = {0, 0, 0, 0};  MatrixExp[s L_u] - (1 + s L_u) = {0};  exp.1 = {1, s, s, 0}
+B Muster {1,1}, u = e1 + e3 (zwei Spiegel, e3 = e1 e2): u^2 = {0, 0, 0, 0};  exp.1 = {1, s, 0, s}
+C {1}: #(+1) = 1, #(-1) = 0, u^2 skalar: True, L_u^2 = u^2: True
+C {-1}: #(+1) = 0, #(-1) = 1, u^2 skalar: True, L_u^2 = u^2: True
+C {1, 1}: #(+1) = 2, #(-1) = 1, u^2 skalar: True, L_u^2 = u^2: True
+C {1, -1}: #(+1) = 2, #(-1) = 1, u^2 skalar: True, L_u^2 = u^2: True
+C {-1, 1}: #(+1) = 2, #(-1) = 1, u^2 skalar: True, L_u^2 = u^2: True
+C {-1, -1}: #(+1) = 0, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {1, 1, 1}: #(+1) = 4, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {1, 1, -1}: #(+1) = 4, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {1, -1, 1}: #(+1) = 4, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {1, -1, -1}: #(+1) = 4, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {-1, 1, 1}: #(+1) = 4, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {-1, 1, -1}: #(+1) = 4, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {-1, -1, 1}: #(+1) = 4, #(-1) = 3, u^2 skalar: True, L_u^2 = u^2: True
+C {-1, -1, -1}: #(+1) = 0, #(-1) = 7, u^2 skalar: True, L_u^2 = u^2: True
+D u^2 = {cm^2 - ct^2, 0, 0, 0}
+D exp.1 (cm > ct) = {Cosh[Sqrt[cm^2 - ct^2]*s], (cm*Sinh[Sqrt[cm^2 - ct^2]*s])/Sqrt[(cm - ct)*(cm + ct)], (ct*Sinh[Sqrt[cm^2 - ct^2]*s])/Sqrt[(cm - ct)*(cm + ct)], 0}
+D Verhaeltnis/Richtung minus Tanh[q s]/q mit q = Sqrt[cm^2-ct^2]: 0
+D Grenzwert q -> 0 von Tanh[q p]/q = p;  Reihe: p - (p^3*q^2)/3
+D Fenster q^2: -0.00864015 bis 0.00420394;  Zaehlpostulat q^2 = -0.00180049
+E Tanh[p0] = Tanh[Log[3]/2], p0 = 0.549306144334, Tan[p0] = 0.612150944462
+E beta_sym = 0.549405640975: -Log = 0.5989182379, ArcTan = 0.5023867747, ArcTanh = 0.6175295849, Tanh = 0.5000746188, Tan = 0.6122877337
+
+Hinweis: Simplify laesst Tanh[Log[3]/2] stehen; der exakte Wert 1/2 ist in k492b (ArcTanh[1/2] - Log[3]/2 = 0) geprueft.
+Die Musterschreibweise {g1, g2, ...} ist innen zuerst, wie im Python-Skript.

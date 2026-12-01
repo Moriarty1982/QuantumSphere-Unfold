@@ -1,0 +1,330 @@
+
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r77 Source-Only: The \texorpdfstring{\(\theta_{12}\)}{theta12} Strand I: Correction to the H208 Fork, the Spin Lift on the Copy Circle, the Sign of the \texorpdfstring{\(\theta_{12}\)}{theta12} Direction and Why Sign and Strength Do Not Close (H246--H257, k463--k474)}
+\addcontentsline{toc}{section}{v4.10.0-r77 Source-Only: The \texorpdfstring{\(\theta_{12}\)}{theta12} Strand I: Correction to the H208 Fork, the Spin Lift on the Copy Circle, the Sign of the \texorpdfstring{\(\theta_{12}\)}{theta12} Direction and Why Sign and Strength Do Not Close (H246--H257, k463--k474)}
+\label{sec:v4100-r77-theta12-strand-one}
+% ============================================================================
+
+\paragraph{Purpose.}
+On 28 and 29 November 2026, after layer r76, eleven tests followed, each fixed in an advance note and committed before the computation (H246, H247,
+H249--H257, scripts k463, k464, k466--k474; the number H248 was reserved and never used, r77.2a).  This layer records them.  It adds no new computation.
+The outcome in one sentence: inside the \(\mathbb Z_3\)-charged perturbations the angle \(\theta_{12}\) is not fixed, and the fork ``\(\theta_{12}\) high with
+maximal CP violation or central \(\theta_{12}\) with submaximal CP violation'' of H208, entered in the register r75, holds only for single directions and
+pairs and is withdrawn (r77.1a); the field turns as a spinor on the circle of the three copies, with charges \(3:1\) on kernel and directions (r77.2);
+the sign of the \(\theta_{12}\) direction can be tied to the chirality of the field equation, but its position, sign bit and strength need settings each time,
+and the reason is that the neutral mass matrix \(\hat N\) carries the node copy only under a square root (r77.11).  The minimal prediction with \(K_2\) alone,
+\(\sin^2\theta_{12}=0.3195\), stays.  Names follow r69: rest frame R (formerly reference frame), matter frame M, dual frame T (formerly tachyon frame),
+light point P (formerly photon eigenframe); Re sector (neutral leptons, \(c=0\)) and Im sector (charged leptons, \(c=1\)), under H99.  Earlier layers are not
+rewritten.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r77 layer is source-only.  It does not build a PDF, does not assign a new DOI,
+and does not authorize a public release.  The v5.6.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24632437}{10.5281/zenodo.24632437} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+
+\paragraph{Common setting of r77.1--r77.11.}
+The one-field form of the lepton mixing (H173): charged matrix \(C(\rho,\delta_e)\), a circulant in the shift \(T\) (\(T^3=1\)); neutral matrix
+\(\hat N\), real, on the TM1 tree \(\delta_\nu=\pi/6-x\) with \(b^2=-o_0o_2\), \(c=\sqrt2\,o_1\); fixed column \(v_0=(1,0,1)/\sqrt2\); mass-preserving direction
+\(K_2\) (H206); offset \(x=x_{\rm lepton}=\varphi\) (r73, r74).  \(G\) is the six-dimensional space of purely \(\mathbb Z_3\)-charged perturbations in the charge basis
+of the \(T\) eigenvectors (H243, set); \(G_{\rm anti}\subset G\) the two-dimensional antisymmetric plane spanned by \(K_2\) and \(e_2\);
+\(X(a)=\cos a\,K_2+\sin a\,e_2\) with strength \(\kappa\).  The search machinery k370/k371 (mass fit, strength pinned or set) is unchanged.  ``Window'' means the
+\(1\sigma\) window of \(\sin^2\theta_{12}\) on the circle of \(a\), \([-40^\circ,-18^\circ]\) in r77.4--r77.11.
+
+\subsection*{v4.10.0-r77 results}
+\label{subsec:v4100-r77-results}
+
+\paragraph{Theoremlet v4.10.0-r77.1 (H246, partly holds: the \(\mathbb Z_3\) rule does not fix \(\theta_{12}\)).}
+Measured floors of \(\sin^2\theta_{12}\) (Python search over \(2000\) directions in \(G\) and in the eight directions DIRS of H208, \(400\) each in \(G_{\rm sym}\) and
+\(G_{\rm anti}\), with refinement; Wolfram exact for \(\dim G=6\), the classes of the DIRS directions and the class-\(0\) part \(\tfrac13\) of S+d):
+with preserved masses and \(|\sin\delta|>0.99\) the floor in \(G\) is \(0.2637\) (\(-6.2\sigma\), \(\theta_{23}\) \(+1.8\sigma\)), in DIRS \(0.2131\) (at the edge
+\(\kappa=0.30\) of the search range), in \(G_{\rm sym}\) \(0.2769\), in \(G_{\rm anti}\) \(0.3094\) (\(+0.9\sigma\)), with \(K_2\) alone \(0.3195\) (\(+2.5\sigma\)).
+The floor lies \emph{below} the data, so the \(\mathbb Z_3\) rule does not fix \(\theta_{12}\), but it makes the data value reachable together with maximal CP violation.
+\(K_2\), S+b and S\(-\)q lie in \(G\); S+d differs from its projection to \(G\) by one unit shift, absorbed by scale and \(\rho\); S+c, S\(-\)p, \(K_+\), \(K_1\)
+are mixed.  \emph{After the fact (k463c):} along \(X(a)\) in \(G_{\rm anti}\), with \(e_2=\tfrac1{\sqrt3}K_+-\sqrt{2/3}\,K_1\) (exact, r77.3), the strength pinned at
+\(\theta_{13}\) and the masses refitted (\(\rho=0.999\)), \(\sin^2\theta_{12}\) runs almost linearly in \(a\): \(0.3195\) at \(a=0\) and the central value \(0.3036\) at
+\(a=-29.47^\circ\), there with \(\sin\delta=+0.980\), \(\sin^2\theta_{23}=0.494\) (\(+1.4\sigma\)); \(|\sin\delta|>0.99\) holds down to \(0.3089\).  Control: a perturbation
+commuting with \(T\) leaves the eigenvectors fixed; the printed \(\sin^2\theta_{13}=0.0143\) for it comes from a different eigenvector assignment after the
+mass fit, and the label ``stays \(0\)'' in \texttt{k463\_\allowbreak out.txt} is wrong at that place.  \emph{Set:} the \(\mathbb Z_3\) rule ``only purely charged
+corrections'', the charge basis, the machinery and filters of H208.  \emph{Not blind:} \(K_2\) gives \(0.3195\).  \emph{After the fact:} the family in \(G_{\rm anti}\)
+and its data point; the angle \(a\) is not derived.
+
+\paragraph{Remark v4.10.0-r77.1a (correction of an earlier statement: the H208 fork in register r75.3).}
+\emph{Correction (append-only).}  H208 (k418, result note of 27 November 2026) searched only single directions and pairs of the directions DIRS.  From that
+search it stated a mass-preserving floor \(\sin^2\theta_{12}=0.3155\) at maximal CP violation and the fork ``either \(\sin^2\theta_{12}\gtrsim0.315\) together
+with maximal CP violation, or central \(\sin^2\theta_{12}\) (\(\approx0.304\)) only with submaximal CP violation, \(|\sin\delta|\approx0.65\)''.  Register
+r75.3 (row ``\(\sin^2\theta_{12}\), structural reading H206--H208'') entered this as the prediction ``\(\approx0.318\)--\(0.3195\) (near TM1); \(0.3155\) only
+with an allowed, non-derived extra term and \(|\sin\delta|\approx1\)'' with the refutation criterion ``JUNO central near \(0.3036\) together with maximal CP
+violation''; r75.4 lists ``correlation found post hoc (H208)''.  These statements are corrected as follows: with combinations of more than two directions
+the central value is reachable with preserved masses and nearly maximal CP violation; in \(G_{\rm anti}\) three DIRS directions suffice (\(K_2\), \(K_+\), \(K_1\);
+\(0.3036\) with \(|\sin\delta|=0.980\), r77.1).  The floor \(0.3155\) is no floor, and the correlation \(\theta_{12}\leftrightarrow\delta_{\rm CP}\) of H208 is no
+structural prediction; the refutation criterion of the r75.3 row is withdrawn, since the structure no longer forbids the combination it names.
+\emph{Reason} (rule r75.1(c)): an error of scope in H208 (incomplete search), found through progress of the model (H246); no new measurement is involved and no
+value is readjusted to data.  \emph{What stays of H208:} \(v_0\) is exactly an eigenvector of \(\hat N\) for every \(b,c\), so \(|U_{e1}|^2=\tfrac23\) at the tree;
+and the minimal prediction with \(K_2\) alone, \(\sin^2\theta_{12}=0.3195\).  With one direction beyond \(K_2\) (the angle \(a\) in \(G_{\rm anti}\)) \(\theta_{12}\)
+becomes a free parameter until \(a\) is fixed.  Register r75 stays visible as published (r75.5(c)); the new register state is written in r80.
+
+\paragraph{Theoremlet v4.10.0-r77.2 (H247, partly holds: the field is a spinor on the copy circle; kernel and directions carry charges \(3:1\)).}
+(A, blind, holds.)  For each \(\theta\) the field equation \(D_\theta=\partial_0+\sum_iL(u_\theta(e_i))\partial_i+L(e_8)\partial_8\) of k452 and H237 is the same equation
+in a co-rotated field: there is, up to a factor, exactly one orthogonal \(S(\theta)\) with \(S\,L(u_0(e_i))\,S^{T}=L(u_\theta(e_i))\) and \(S\,L(e_8)\,S^{T}=L(e_8)\)
+(intertwiner space of dimension \(1\)), so \(D_\theta=S(\theta)D_0S(\theta)^{T}\), with
+\[
+S(\theta)=\exp(\theta G),\qquad G=-\tfrac12L(e_8)-R(e_8)\quad\text{(exact, Wolfram)}.
+\]
+Holonomy \(S(2\pi)=-1\), \(S(4\pi)=+1\): the field is a spinor on the circle.  The eigenvalues of \(G/i\) are \(\pm\tfrac32\) (once, the kernel
+\(\operatorname{span}\{1,e_8\}\) of H237) and \(\pm\tfrac12\) (seven times, the planes \((e_i,e_{8+i})\)): charges \(3:1\).  \(S(2\pi/3)\) has order six,
+\(S(2\pi/3)^3=-1\); \(S(4\pi/3)\) and \(-S(2\pi/3)\) are automorphisms of \(\mathbb S\).  The step to the next copy generates \(\mathbb Z_6=\mathbb Z_3\times\mathbb Z_2\),
+the \(\mathbb Z_2\) being the spinor sign (the \(\mathbb Z_2\) of r76.8, r76.9).
+(B, blind, does not hold.)  At operator level \(L_\beta(e_i)L_\alpha(e_i)=-[\cos(\alpha-\beta)+\sin(\alpha-\beta)E_i]\) with \(E_i=-L(e_i)L(e_{8+i})\), \(E_i^2=-1\),
+different for different \(i\); a common complex unit exists only on the kernel.
+(C, not met by the wording with the kernel start field; \emph{after the fact} with \(F_0=1+u_0(p)\).)  Then exactly: scalar \(\cos(3\theta/2)\), \(e_8\) part
+\(-\sin(3\theta/2)\), overlap with copy \(k\) \(\cos(\theta/2+2\pi k/3)\).  With \(\delta=\theta/2\) the direction part carries the Brannen form \(\cos(\delta+2\pi k/3)\)
+and the kernel the triple angle \(3\delta\), the quantity of the cubic invariant \(\det=-\tfrac12+\cos3\delta/\sqrt2\) (H222).  The rigid family gives
+\(K(\delta)=\tfrac13+1/(6\cos^23\delta)\), so \(K=\tfrac23\) exactly at \(\delta=\pi/12\), the Im tree (with the \(\sqrt2\) as \(\cos45^\circ\)), but \(K=0.6032\) at
+\(\pi/12-x\); the data need the kernel held at \(45^\circ\) and only the directions turned (then \(K=\tfrac23\) for every \(\delta\), exact).
+(D, blind.)  \(168\) parameter-free angles, chance expectation \(0.13\) hits in a \(1\,\%\) window, hits for \(\varphi\): \(0\).  \(\varphi\) stays the one measured number.
+\emph{Set:} field values in \(\mathbb S\), Dirac principle (k452), \(e_8\) as the eighth direction, \(i\mapsto e_8\) (H242), the readout, ``kernel at \(45^\circ\)'' (fitted).
+\emph{After the fact:} start field \(1+u_0(p)\); \(K=\tfrac23\) at the leak maximum; kernel phase \(3\delta\) equal to the invariant; the ratio \(3:1\) resembles the
+charge ratio of charged lepton and down quark (not tested, not scored).  The random control is weaker than planned (the circle with \(e_8\) is unique among
+the variants tried), so it gives no frequency for ``holonomy \(-1\) by chance''.
+
+\paragraph{Remark v4.10.0-r77.2a (H248 not assigned).}
+The result note of H247 reserved H248 (with k465) for the OP4 strand.  A search of the repository (\texttt{git grep}) finds H248 and k465 only in that
+reservation and in the question list of 27 November (``reserved for the mixing strand''); there is no advance note, no script, no output and no folder.  The
+\(\theta_{12}\) question of the OP4 strand was continued under H249 and later numbers.  H248 and k465 stay unused and are not reassigned.
+
+\paragraph{Theoremlet v4.10.0-r77.3 (H249, partly holds: the mixing in the spinor picture).}
+(A, not blind, exact.)  With the copy overlaps \(o_k=\cos(\delta_\nu+2\pi k/3)\) (field direction of r77.2, \(\delta=\theta/2\)): \(c=\sqrt2\,o_1\),
+\(b^2=-o_0o_2=\tfrac34-o_1^2\); the eigenvalue of \(v_0\) is \(1+c=r_1\), at \(\pi/6-x\) the negative root \(-0.1958\), so the fixed TM1 column is the state of the
+negative root (H99); TM1 means the field direction is perpendicular to copy \(2\) (\(b=0\iff o_2=0\)), and at \(\pi/6-x\) exactly \(o_2=-\sin x\), so
+\(\theta_{13}\propto b\propto\sqrt x\).
+(B, blind, holds.)  Conjugation \(X\mapsto TXT^{T}\) turns \(G_{\rm anti}\) by exactly \(-120^\circ\) (matrix \(\{\{-\tfrac12,\tfrac{\sqrt3}2\},\{-\tfrac{\sqrt3}2,-\tfrac12\}\}\),
+Wolfram exact): \(G_{\rm anti}\) is a \(\mathbb Z_3\) doublet, \(e_2=\tfrac1{\sqrt3}K_+-\sqrt{2/3}\,K_1\).  The data angle \(a=-29.47^\circ\) of r77.1 lies \(0.53^\circ\) from the
+half step \(-30^\circ\).
+(C, value not blind, sign set from data, one bit.)  \(a=-30^\circ\) with strength pinned at \(\theta_{13}\): \(\sin^2\theta_{12}=0.30330\) (\(-0.05\sigma\)), \(\sin\delta=0.979\);
+at \(+30^\circ\) \(0.335\) (\(+4.9\sigma\)).  With zero parameters (strength \(\tan x\,|K_2|\)): \(\sin^2\theta_{13}=0.02065\) (\(-3.26\sigma\)), criterion C not met.
+Look-elsewhere: the \(1\sigma\) window covers \(6.9\,\%\) of the circle; at today's precision a half step falls into it by chance with about \(40\,\%\).
+(D, blind in the number.)  \(S(2\pi)\) maps \(\hat N\to-\hat N\); \(\hat N^2\) is invariant and \(\hat N|\hat N|\) changes only its global sign, so the spinor picture does
+not fix the relative Majorana parity (D1 not met); \(m_{\beta\beta}=3.90\) or \(3.40\) meV at \(a=-\pi/6\) for the two readings.
+(E, not blind, holds.)  Strength \(\tan(nx)\) along \(K_2\): only \(n=1\) (the half angle) is compatible with \(\theta_{13}\) (\(-1.5\sigma\); \(n=2\): \(+14.6\sigma\);
+\(n=3\): \(+34.1\sigma\)).
+\emph{After the fact (k466c, not scored):} with \(\kappa=\tan x/\cos a\) (``rule (iii)'') at \(a=-\pi/6\) all angles lie within \(1.5\sigma\); two choices were made after
+seeing the data (sign of \(a\), normalization), so this is no test.
+
+\paragraph{Theoremlet v4.10.0-r77.4 (H250, refuted: no canonical orientation map for the sign of the \(\theta_{12}\) direction).}
+(A, blind, exact.)  \(T\)-conjugation and the real circulant rotation \(R(t)\) turn \(a\) at fixed \(\delta\) (\(R\,X(a)R^{T}=X(a-t)\)); complex conjugation and
+transposition map \((\delta,a)\mapsto(-\delta,a+180^\circ)\); renaming of the copies shifts \(\delta\) by \(-120^\circ\) and leaves \(G_{\rm anti}\); \(G_{\rm anti}\) couples only
+the hub, copy \(0\), to copies \(1\) and \(2\).  The two \(\mathbb Z_3\) (clock \(T\), shift) are Fourier dual.  No operation preserving \(G_{\rm anti}\) links \(a\) to \(\delta\)
+with a fixed slope.  (B, blind.)  None of the pre-fixed candidates is canonical: the Fourier dual depends on the eigenvector phases (over \(1000\) random regaugings \(a_F\)
+spreads over the whole circle); the only gauge-invariant phase is that of the triple product, \(\arg(P_{01}P_{12}P_{20})=\mp3\delta_\nu\), the kernel \(3\delta\) of r77.2;
+the hub rule is two-valued (\(a=\mp\delta\)); the relative angle \(\pm2(\delta_\nu-\delta_e)=\pm30^\circ\) carries the same sign question.  Look-elsewhere: \(12\) candidates,
+\(0.73\) expected and \(2\) actual hits, not significant.  (C, blind numbers, rule (iii) set.)  New candidate \(a=-\delta_\nu=-27.73^\circ\): \(\theta_{13}\) \(-1.22\sigma\),
+\(\theta_{12}\) \(+0.36\sigma\), \(\theta_{23}\) \(+1.44\sigma\), \(\delta_{\rm CP}=100.3^\circ\).  (D, blind.)  The spinor reading of the Majorana phase (phase \(\pi/2\) for \(\nu_1\)) is not
+invariant under \(S(2\pi)\) and is excluded; between the other two readings (\(3.44\) and \(3.94\) meV) the map does not decide.  The sign of the \(\theta_{12}\) direction stays set.
+
+\paragraph{Theoremlet v4.10.0-r77.5 (H251, partly holds: the sign follows from the chirality of the field equation, given one set condition).}
+(A, A1 and A3 not blind, A2 blind; exact.)  For \(F(\theta)=S(\theta)(1+u_0(p))\), \(\delta=\theta/2\): under \(L(e_8)\) the kernel turns as \(\exp(-3\delta L(e_8))\) and the
+direction part as \(\exp(+\delta L(e_8))\), ratio \(-3:+1\); under \(R(e_8)\) the ratio is \(+3:+1\) (\(R(e_8)u_\theta=u_{\theta+\pi/2}\)).  For the Fourier dual of the lepton
+field, \(P_{01}P_{12}P_{20}=e^{-3i\delta}\) for \(F\) and \(e^{+3i\delta}\) for \(F'=F\cdot\)parity.  The condition ``kernel phase of the dual \(=\) kernel phase of the field''
+selects \(F\) under \(L(e_8)\): slope \(-1\), \(a=-\delta+c\), the sign of the data; under \(R(e_8)\) it would give \(+27.7^\circ\), \(\theta_{12}\) \(+4.7\sigma\).
+(B, blind.)  Ratio exactly \(-3\) under \(L\) and \(+3\) under \(R\) in all \(600\) cases (\(200\) random unit imaginary octonions, three start fields; residual \(\le5\cdot10^{-16}\)).
+(C, blind.)  \(E_i=L_iL_{8+i}\) acts on kernel and directions as \(-L(e_8)\) and selects the same dual, for all \(i\).
+(D, not blind, not met.)  The constant \(c\) (anchor \(-27.73^\circ\) or \(-30^\circ\)) depends on eigenvector phases and is not fixed; the kernel phase is global and fixes no
+relative Majorana phase.  \emph{Set:} Dirac principle with left multiplication (k452), \(i\mapsto e_8\), the kernel-phase condition (new reading), copy \(k\leftrightarrow\) charge
+index \(k\), anchor, rule (iii).  The sign bit of r77.3 and r77.4 moves to the chirality of the field equation (\(L\) rather than \(R\)), which was set since k452 and not for this purpose.
+
+\paragraph{Theoremlet v4.10.0-r77.6 (H252, partly holds, rough: the strength rule).}
+The advance note assumed \(U_{e3}=O(\varepsilon)\); this was wrong (without perturbation \(\sin^2\theta_{13}=0.014263\), the TM1 tree with offset, \(b\propto\sqrt x\)), so the first-order
+\emph{change} \(g\) was measured (open deviation, thresholds unchanged).  (A, blind.)  \(g(e_2)/g(K_2)=+0.173\) (\(g(K_2)=0.11772\), \(g(e_2)=0.02032\)); \(e_2\) is not blind for
+\(\theta_{13}\) (criterion A1 not met; \(15.5\,\%\) quantile among \(200\) random directions).  Rule (iii) therefore does not follow from H207.  (B, blind.)  \(\kappa^*(a)\) with
+\(\sin^2\theta_{13}\) at the H207 value \(0.021642\): \(\kappa^*(-30^\circ)=0.063074\), \(-2.46\,\%\) against rule (iii) (Wolfram \(0.063074283\)).  (C, blind numbers.)  Rule (iv)
+``\(\theta_{13}\) stays at the H207 value'': at \(a=-30^\circ\) \(\sin^2\theta_{12}=0.3050\) (\(+0.21\sigma\)), \(\sin^2\theta_{23}=0.4946\) (\(+1.45\sigma\)), \(\delta_{\rm CP}=100.9^\circ\),
+\(\theta_{13}\) \(-1.50\sigma\) (then no test of its own); at \(-27.73^\circ\) \(0.3062\) (\(+0.40\sigma\)).  \emph{Set (new, replaces rule (iii)):} rule (iv), a setting on the level of the
+measured quantity (``\(\theta_{13}\) fixed by \(\varphi\)'').  \emph{After the fact:} rule (iii), no longer used.
+
+\paragraph{Theoremlet v4.10.0-r77.7 (H253, refuted: a commutator coupling of the sector fields).}
+\(V=\|[M_e,M_\nu]\|^2\) (W1) and \(\|[M_e^2,M_\nu^2]\|^2\) (W2): \(G_{\rm anti}\) share in \(G\) \(0.811\) and \(0.621\) (criterion \(\ge0.9\) not met); position \(+105.9^\circ\) and
+\(+108.5^\circ\) (opposite coupling sign \(-74.1^\circ\), \(-71.5^\circ\)), outside the window; no line minimum near \(\kappa^*\) (the first run's \(\kappa_W=0.2744\) was a jump of
+the mass-fit branch, now checked in the script).  Wolfram confirms all values with its own mass fit.  \emph{Exact, not blind, before the advance note:} the hub of \(G_{\rm anti}\)
+is the electron (charges \(0,1,2\leftrightarrow e,\mu,\tau\)); complex conjugation fixes \(e\) and exchanges \(\mu\leftrightarrow\tau\), so \(G_{\rm anti}\) is charged and \(T\)-odd;
+\(G\) is exactly the tangent space of the unitary orbit of \(C\) (first-order mass-preserving perturbations); gauge couplings \(i[\chi,C]\) lie in \(G\) but never in \(G_{\rm anti}\).
+No setting of r77.1--r77.6 is replaced.  A two-field form (own neutral perturbation) would give up the one-field form of H173 and is left as a fork for the author.
+
+\paragraph{Theoremlet v4.10.0-r77.8 (H254, partly holds; \(K_2\) by the wording refuted: the \(K_2\) term at the spinor field of the copies).}
+Mostly not blind (structure derived by hand before; blind: B1, B2, the model numbers).  Every copy amplitude of the form \(\cos/\sin(\delta+2\pi k/3)\) is free of circulation on the
+edges and lies in \(G_{\rm anti}\) (\(f_{\rm anti}=1\)).  Exact positions (Wolfram): \(K_2\) by the wording (W2) \(a=-150^\circ+\delta_\nu=-122.27^\circ\), strength \(\sqrt6\): refuted;
+current W1 \(a=150^\circ-x\); response to the offset W2\(\Delta\) \(a=150^\circ-x/2\), \(\kappa=2\sqrt6\sin(x/2)=0.09694\).  With the pre-fixed order (field first) W1 and W2\(\Delta\) lie
+opposite the window (\(+147.73^\circ\), \(+148.87^\circ\)); only with a set sign bit (sign of \(c_2\), free in k290, or order copy before field) they lie in it (\(-32.27^\circ\),
+\(-31.13^\circ\)), and they need the opposite rule edge \(\leftrightarrow\) copy as well.  \(K_2(\Psi_e,\Psi_\nu)=8(2+\cos\Delta)\sin^2(\Delta/2)\) with \(\Delta=\pi/12\) is independent of the
+common offset: \(K_2\) carries no scale in \(\varphi\); the scale of W2\(\Delta\) comes from vacuum minus tree.  The strength of W2\(\Delta\) is \(1.526\,\kappa^*\); with a factor
+\(\tfrac23\) found \emph{after the fact} (frame decomposition of three vectors at \(120^\circ\)) it is \(1.017\,\kappa^*\), and then \(\sin^2\theta_{13}=0.02180\) (\(-1.22\sigma\)),
+\(\sin^2\theta_{12}=0.30405\) (\(+0.07\sigma\)), \(\sin^2\theta_{23}=0.49449\) (\(+1.44\sigma\)), \(\delta_{\rm CP}=101.5^\circ\); not scored.  Backward reading (exact): \(G_{\rm anti}\) is the
+space of edge currents without circulation; the six edge directions lie on the half steps; \(a=-30^\circ\) is a current on the single edge \((0,1)\).
+\emph{Set (new):} opposite rule, orientation, order; for the window one sign bit.  \emph{After the fact:} the factor \(\tfrac23\).
+
+\paragraph{Theoremlet v4.10.0-r77.9 (H255, partly holds: the factor \(\tfrac23\) and the sign bit).}
+(A, strength.)  \(\tfrac23\) does \emph{not} follow from the dual frame basis: the same reading on \(\hat N\) moves \(\Delta m^2_{21}/\Delta m^2_{31}\) from \(0.0308\) to \(0.0757\) (\(55\sigma\)).
+What holds is the node-copy rule F3 (new setting): only the copy whose overlap vanishes at the tree (copy \(2\)) puts its change \(\Delta o_2=-\sin x\) on its edge, giving exactly
+\(a=-30^\circ\) and \(\kappa=2\sqrt{2/3}\sin x\), \(+2.44\,\%\) against \(\kappa^*\) of rule (iv); \(\kappa_{\rm F3}/\kappa_{\rm iii}=\cos x\) exactly.  Full model F3 at \(-30^\circ\) with
+its own strength: \(\sin^2\theta_{13}=0.02186\) (\(-1.10\sigma\)), \(\sin^2\theta_{12}=0.30453\) (\(+0.14\sigma\)), \(\sin^2\theta_{23}=0.49443\) (\(+1.44\sigma\)), \(\delta_{\rm CP}=101.15^\circ\);
+\(\theta_{13}\) is then a consequence, not an input.  (B, sign, not met.)  The cyclic orientation O\(+\) that r77.5 assigns to \(L(e_8)\) brings no candidate into the window; only O\(-\)
+(\(R\)) puts F3 at \(-30^\circ\).  Under the reading O\(\pm\leftrightarrow L/R\) the sign bit of the perturbation is the opposite choice to \(L(e_8)\).
+
+\paragraph{Remark v4.10.0-r77.9a (balance of the settings after H254 and H255, rule r45).}
+Open premise: position, sign and strength of the \(\theta_{12}\) perturbation in the charged sector (OP4).  H249: half-step position and sign set; H250: refuted, the position exists only
+relative to the neutral sector; H251: kernel-phase condition, \(L(e_8)\) set, slope \(-1\) derived; H252: rule (iv) set; H253: refuted, the candidate must couple to a current; H254: opposite
+rule, orientation, order and bit \(c_2\) set, positions derived; H255: F3 and O\(-\) set, \(\tfrac23\) not from the frame.  The target is partly set: the window comes from data, but the point
+positions \(-27.7^\circ\), \(-30^\circ\), \(-31.1^\circ\), \(-32.3^\circ\) differ in \(\theta_{12}\) by less than \(0.4\sigma\).  The sign bit exists only in the dictionary copy \(\leftrightarrow\) edge of the
+one-field form.  A tacitly chosen fork was found: r77.5 fixed the slope by \(L(e_8)\) while \(\kappa>0\) was assumed; r77.9 shows that the two signs need opposite handedness under one reading.
+Net: F3 replaces two settings (anchor, rule (iv)) by one (node copy); the bit stays.  The fork was laid before the author.
+
+\paragraph{Theoremlet v4.10.0-r77.10 (H256, partly holds: the sign from stability, counter-circulation).}
+Exact (Wolfram): \(\langle C,j_{ab}\rangle=\sqrt2\rho\sin\delta_e\) for all three edges; for \(P=\pm q\,j_{01}\), \(E(+)-E(-)=4\sqrt2\,q\rho\sin\delta_e\).  (B, not blind, met.)  At the fixed vacuum
+(\(\delta_e=132.73^\circ\), \(\sin\delta_e=+0.7345\)) the coupling \(c\|C+P\|^2\), \(c>0\), selects \(s=-1\), \(a=-30.000^\circ\), \(\kappa=0.064613\).  It depends only on the branch \(\sin\delta_e>0\)
+(H222, H245, derived); on the rejected branch it selects \(+150^\circ\) (R3, blind).  (R1, blind, not met.)  After refitting the masses, \(\|C_{\rm fit}+sP\|^2=5.9999801707\) for both signs (the sum
+of squared roots held by the fit); the energy then selects nothing, only the alignment \(\langle C_{\rm fit},P\rangle<0\) survives as a rule.  (R2, blind, met.)  Mass-level variants also give \(s=-1\).
+For F3 the principle makes the orientation question of r77.9 void (\(-30^\circ\) in every orientation).  \emph{Set (new):} the coupling \(\|C+P\|^2\) with \(c>0\).  The bit is reduced to the rule
+``counter-circulation to the charged sector'', derived only at fixed vacuum.  Third ``partly holds'' in a row on the same premise; the balance of r77.9a is continued in r77.11.
+
+\paragraph{Theoremlet v4.10.0-r77.11 (H257, partly holds: why sign, strength and \(\tfrac23\) do not close).}
+(D1, not blind, met.)  Spectrum blindness: \(G_{\rm anti}\) lies in the tangent space of the unitary orbit of \(C\) (rank \(6\) with and without \(e_1,e_2\), Wolfram); with fixed masses every
+action built from invariants of \emph{one} sector is constant on \(G_{\rm anti}\) (relative change \(\le7.6\cdot10^{-15}\); without refit \(\ge5.3\cdot10^{-3}\)).
+(D2, blind, not met.)  The only nontrivial residual symmetry at the tree among \(48\) signed permutations times \(\{1,K\}\) is \(\sigma=(\text{sites }0\leftrightarrow2)\circ K\);
+\(\sigma C(\rho,\delta)=C(\rho,\delta)\) for all \(\rho,\delta\) and \(\sigma\hat N(\delta,s_b)=\hat N(\delta,-s_b)\) (exact): \(\sigma\) exchanges the sign \(s_b\) at fixed \(x\), so \(x\) is \emph{even}
+under it (the hypothesis ``odd'' was wrong).  On \(G_{\rm anti}\) \(\sigma\) is the reflection \(e_1\mapsto-e_1\), \(e_2\mapsto e_2\); the Schur subspace of the \(x\) sources is the line \(\pm90^\circ\),
+not \(-30^\circ\).  (An error in the first run, \(b=\sqrt{\text{rounding}}\approx10^{-8}\) at the tree, was corrected during the computation and is named in the result note; thresholds unchanged.)
+(D3, blind, not met.)  Rank of the gradients of the joint invariants in the six orientation directions: \(4\); a stationary combination at the data point needs four tuned ratios; the
+\(\sigma\)-odd gradient grows with exponent \(0.498\), not \(1\).
+\emph{Diagnosis (after the fact, supported by k474c and the Wolfram series):} at the tree \(b^2=-o_0o_2=\cos(\pi/6-x)\sin x=\tfrac{\sqrt3}2x+\tfrac12x^2\), so \(b=s_b\sqrt{(\sqrt3/2)x}+\dots\);
+every analytic coupling of the two mass matrices has, after the tree value is removed, an \(e_1\) part \(\propto x\) and an \(e_2\) part \(\propto s_b\sqrt x\) (for \(i[A,B]\): \(1.932\,x\) and
+\(1.612\,s_b\sqrt x\)), so its position at \(x=\varphi\) lies between \(\pm76^\circ\) and \(\pm93^\circ\), never at \(-30^\circ\).  The data point needs \(e_2:e_1=-1:\sqrt3\), both of order \(x\);
+linear in \(x\) the node copy exists only on the level of the copy amplitudes (\(o_2=-\sin x\)).  \(\hat N\) knows only the product \(o_0o_2\) and loses which copy carries the zero and with
+which sign.  The sign bit is the sign lost in \(b=\pm\sqrt{b^2}\); the strength (\(\tfrac23\) or \(\sqrt{2/3}\)) is the normalization of the dictionary copy \(\leftrightarrow\) edge.  Not computed, an
+immediate consequence: \(s_b\) chooses the sign of \(\sin\delta_{\rm CP}\), a different bit from that of the perturbation.
+
+\paragraph{Remark v4.10.0-r77.11a (continuation of the balance; the fork taken).}
+H254 needed the opposite rule, bit \(c_2\) and \(\tfrac23\); H255 the node copy F3 and O\(-\); H256 counter-circulation at fixed vacuum.  Reading of r77.11: the dictionary copy \(\leftrightarrow\) edge
+replaces the copy information lost in \(\hat N\); F3 is exactly the linear part that \(\hat N\) knows only as a square root; every one-sector action is blind after the refit.  The question does not
+arise only in a chosen decomposition: the root sits in \(\hat N\) itself (setting H173, \(\hat N\) real with \(b^2=-o_0o_2\)).  Of the three ways laid before the author (rest the strand with F3 as one
+setting; copy amplitudes as a dynamical degree of freedom; follow only \(s_b\)), the author chose the second on 29 November 2026; it is recorded in r78.
+
+\subsection*{v4.10.0-r77 correction to the register r75}
+\label{subsec:v4100-r77-register-correction}
+
+Rule r75.1(c) applies: a correction is made only in a new version with a stated reason; here the reason is an error of scope in H208 found by progress of the model (r77.1a), not a
+readjustment after a measurement.  The register of v5.6.0 stays visible as published; the new register state for v5.7.0 is written in r80.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+entry & r75 (v5.6.0) & from r77 & reason\\
+\midrule
+r75.3: \(\sin^2\theta_{12}\), structural reading H206--H208 & \(\approx0.318\)--\(0.3195\); \(0.3155\) only with extra term and \(|\sin\delta|\approx1\) & minimal prediction \(0.3195\) (\(K_2\) alone) stays; ``\(0.3155\) floor'' withdrawn & r77.1a (search of H208 limited to pairs)\\
+r75.3: refutation criterion of that row & JUNO central near \(0.3036\) with maximal CP violation & withdrawn: the structure reaches \(0.3036\) with \(|\sin\delta|=0.980\) & r77.1, r77.1a\\
+r75.4: H206--H208, ``correlation found post hoc (H208)'' & post hoc correlation & correlation \(\theta_{12}\leftrightarrow\delta_{\rm CP}\) is no structural prediction & r77.1a\\
+r75.3, r75.4: all other rows & as printed & unchanged here & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Honest limit: after the correction \(\theta_{12}\) has no structural prediction beyond the minimal value with \(K_2\) alone until the angle \(a\) is fixed; candidates for \(a\) (r77.3--r77.11) rest on
+settings.  No value of H227 or of any other row moves.
+
+\subsection*{v4.10.0-r77 derived, set, after the fact}
+\label{subsec:v4100-r77-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+item & derived (checked twice) & set & after the fact\\
+\midrule
+H246 & \(\dim G=6\); memberships; floors in \(G\), DIRS, \(G_{\rm sym}\), \(G_{\rm anti}\) (numerical, blind) & \(\mathbb Z_3\) rule; charge basis; machinery and filters of H208 & family in \(G_{\rm anti}\) with \(0.3036\); correction of H208\\
+H247 & \(S=\exp(\theta G)\), \(G=-\tfrac12L(e_8)-R(e_8)\); holonomy \(-1\); charges \(\tfrac32,\tfrac12\); \(\mathbb Z_6\); \(K(\delta)\) & field in \(\mathbb S\); Dirac principle; \(i\mapsto e_8\); readout; kernel at \(45^\circ\) (fitted) & start field \(1+u_0(p)\); kernel phase \(3\delta\); ratio \(3:1\) as charge ratio (not scored)\\
+H249 & \(c=\sqrt2o_1\), \(b^2=-o_0o_2\); \(v_0\) = negative root; \(G_{\rm anti}\) a \(\mathbb Z_3\) doublet; half angle for \(\theta_{13}\) & sign of \(a\); Majorana readings & rule (iii)\\
+H250 & action of all operations on \((\delta,a)\); only \(3\delta\) gauge invariant; spinor Majorana reading excluded & candidate list; hub anchor & dual \(F\) has the slope of the data (reading)\\
+H251 & ratios \(-3:1\) under \(L\), \(+3:1\) under \(R\); \(E_i=-L(e_8)\) on kernel and directions & kernel-phase condition; left multiplication & ---\\
+H252 & \(e_2\) not blind for \(\theta_{13}\); (iii) not from H207 & rule (iv) & rule (iii) (no longer used)\\
+H253 & coupling fails; hub \(=e\); \(G_{\rm anti}\) charged and \(T\)-odd; \(G=\) orbit tangent space & as H252 & reading why it fails\\
+H254 & \(f_{\rm anti}=1\); positions \(-150^\circ+\delta_\nu\), \(150^\circ-x\), \(150^\circ-x/2\); \(\kappa=2\sqrt6\sin(x/2)\) & opposite rule, orientation, order; sign bit & factor \(\tfrac23\)\\
+H255 & frame factor \(\tfrac32\); \(\tfrac23\) from the frame violates \(\hat N\) (\(55\sigma\)); \(\kappa_{\rm F3}=\cos x\,\kappa_{\rm iii}\) & node copy F3; orientation O\(-\) & ---\\
+H256 & \(\langle C,j_{ab}\rangle=\sqrt2\rho\sin\delta_e\); selection at fixed vacuum; blindness after refit & coupling \(\|C+P\|^2\), \(c>0\) & \(\delta_e\) moves away from the tree\\
+H257 & spectrum blindness; \(\sigma\) exchanges \(s_b\); \(b^2=\cos(\pi/6-x)\sin x\); \(e_2\propto s_b\sqrt x\) & \(\hat N\) real (H173) & diagnosis ``square root''\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r77 frames}
+\label{subsec:v4100-r77-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+r77.2 (spin lift, charges, \(\mathbb Z_6\)) & no frame & structure of \(\mathbb S\); no comparison with data\\
+r77.1, r77.3--r77.11 (mixing angles, \(\delta_{\rm CP}\), \(m_{\beta\beta}\)) & M, charge basis of the \(T\) eigenvectors & mixing data as in r73--r75 (NuFIT 6.1); pole masses and \(\Delta m^2_{31}\) as there\\
+r77.4 (operations on \((\delta,a)\)) & M & complex conjugation \((\delta,a)\mapsto(-\delta,a+180^\circ)\) is not time reversal of a frame\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sector exchange (\(\delta\to-\delta\), \(\varphi\to\pi/4-\varphi\), Im \(\leftrightarrow\) Re), the frame exchange \(J\), the dual map \(z\mapsto iz\) and time reversal \(z\mapsto\bar z\) are kept apart (r51, r81).
+
+\subsection*{v4.10.0-r77 register entries}
+\label{subsec:v4100-r77-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r77\\
+\midrule
+\(\mathbb Z_3\) rule fixes \(\theta_{12}\) (r77.1) & partly holds: floor below the data, \(\theta_{12}\) free with the angle \(a\)\\
+H208 fork \(\theta_{12}\leftrightarrow\delta_{\rm CP}\) (r75.3) & corrected (r77.1a): holds only for pairs; withdrawn as structural prediction; \(0.3195\) with \(K_2\) alone stays\\
+spin lift on the copy circle (r77.2) & derived; \(\varphi\) not hit; copies \(=\) generations not shown\\
+H248 & never assigned (r77.2a)\\
+sign of the \(\theta_{12}\) direction (r77.3--r77.5) & tied to the chirality \(L(e_8)\) under a set condition; anchor open\\
+strength (r77.6, r77.9) & rule (iv) set, then node copy F3 set (\(\theta_{13}\) a consequence, \(-1.10\sigma\))\\
+action for \(G_{\rm anti}\) (r77.7, r77.8) & commutator coupling refuted; \(K_2\) by the wording refuted; W2\(\Delta\) partly holds with set bit\\
+sign bit of the perturbation (r77.9, r77.10) & opposite to \(L(e_8)\) under O\(\pm\leftrightarrow L/R\); counter-circulation, derived only at fixed vacuum\\
+reason for non-closure (r77.11) & \(\hat N\) carries the node copy only under \(\sqrt{\ }\); open\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r77 notes}
+\label{subsec:v4100-r77-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{theta12\_\allowbreak z3\_\allowbreak h246/}, \texttt{spin\_\allowbreak lift\_\allowbreak kreis\_\allowbreak h247/}, \texttt{mischung\_\allowbreak spinor\_\allowbreak h249/},
+\texttt{mischung\_\allowbreak orientierung\_\allowbreak h250/}, \texttt{chiralitaet\_\allowbreak orientierung\_\allowbreak h251/}, \texttt{staerke\_\allowbreak regel\_\allowbreak h252/},
+\texttt{wirkung\_\allowbreak kopplung\_\allowbreak h253/}, \texttt{k2\_\allowbreak spinorfeld\_\allowbreak h254/}, \texttt{rahmen\_\allowbreak vorzeichen\_\allowbreak h255/},
+\texttt{vorzeichen\_\allowbreak stabilitaet\_\allowbreak h256/}, \texttt{diagnose\_\allowbreak schliessen\_\allowbreak h257/}: advance notes, result notes, scripts \texttt{k463}, \texttt{k464},
+\texttt{k466} to \texttt{k474} (each with a Wolfram cross-check \texttt{b}; post hoc addenda \texttt{k463c}, \texttt{k466c}, \texttt{k474c}) and their actual outputs.
+H208: \texttt{theta12\_\allowbreak tm1\_\allowbreak h208/}.  Balance: \texttt{bilanz\_\allowbreak setzungen\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 29/}.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r77\_\allowbreak theta12\_\allowbreak korrektur/}.
+Tools: Python and Wolfram Language for every test, exact where stated; no Qiskit (no circuit); no HDL/MMA comparison (no finite search or selection procedure of \texttt{RUN\_TAPE} involved).
+\par}
+
+\subsection*{v4.10.0-r77 ledger and guard update}
+\label{subsec:v4100-r77-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r77}=(1,1,0)
+\]
+for (status recorded; computations checked in the cited scripts with independent Wolfram cross-checks; no new comparison with data: the correction r77.1a withdraws a statement and fixes no new value).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r77,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r77}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

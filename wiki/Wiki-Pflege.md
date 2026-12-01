@@ -1,5 +1,203 @@
 # Wiki-Pflege
 
+**30.11.2026, Erkundung zur Vakuumausrichtung (OP1/OP4):** Forschungsstand und Offene-Probleme fassen den kalibrierten Zweifamilienansatz, die Feldzuordnung und den Skalenlauf mit endlichem Seesaw-Matching zusammen. OP1 und OP4 bleiben offen. Das Vorhersageregister ist unverändert.
+
+**30.11.2026, Test H303 (Hopf-Lücke als Drehung in der Tiefe):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: trägt teilweise, a² = (j + ½)² − ¼ als Abfallrate eines Feldes mit Phasendrehung längs der Tiefe, keine Zahl ohne neue Setzung. Register unverändert.
+
+**30.11.2026, Test H302 (Zahlentreffer m_H = √γ_L · m_Z):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: widerlegt, kein Grund für die Urrelation im Bestand, am Maßstab M_Z 119,58 GeV, Relation gilt nur bei 158,9 GeV. Register unverändert.
+
+**30.11.2026, Test H301 (Higgs-Vakuum als Ablesung eines Fundamentalfelds):** Forschungsstand, Offene-Probleme (OP1) und Vorhersagen-und-Tests ergänzt: widerlegt als Quelle der Zahlen, keine Higgs-Zahl ohne neue Eingabe, keine zweite Übersetzung; als Lesart das negative Massenquadrat als Ablesung eines rotierenden Feldes. Register unverändert.
+
+**30.11.2026, v5.8.0 um Runde r86 erweitert:** Forschungsstand (Block r86), Versionen-und-Quellen und Pruefbare-Vorhersagen (Nachtrag r86.14) ergänzt; Preprint, OOTF und QAM-Paper auf r86.
+
+**30.11.2026, Vorbereitung v5.8.0 (Runde r85, Register v5.8.0):** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Register v5.8.0 übernimmt alle Zeilen unverändert; Companion v5.8.0, Preprint 0.7.0, OOTF 1.4.0 und QAM-Paper 1.1.0 vorbereitet, nicht veröffentlicht.
+
+**30.11.2026, Test H300 (zwei Bilder der Generationen zusammengeführt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, eine Bahn unter τ, Massen-Operator aus τ, keine Auswahl der Lage, Register unverändert.
+
+**30.11.2026, Companion-Runde v4.10.0-r84 (Lage der Generationen, H298 bis H300):** Forschungsstand, Offene-Probleme, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Strang angehalten, Lage bleibt gesetzt, Register unverändert, keine Veröffentlichung.
+
+**30.11.2026, Test H299 (Paritäts-Forderung gegen Massen-Lesart und N̂):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Forderung trägt als Symmetrie nicht, Lesart aus H298 berichtigt, Register unverändert.
+
+**29.11.2026, Test H298 (Grund für die Lage der Generationen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Orthogonalität folgt aus der Prüfgleichung, Lage gleichwertig zu Einzel-Paritäten, Register unverändert.
+
+**29.11.2026, Test H297 und Companion-Runde v4.10.0-r83 (Achse der Frames als Konvention):** Forschungsstand, Offene-Probleme, Vorhersagen-und-Tests, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: trägt teilweise, Umsetzung V1 (Wahl des Autors), Register unverändert, keine Veröffentlichung.
+
+**29.11.2026, Test H296 (Frames als elektrisch bzw. magnetisch dominante Felder):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Register unverändert, Achsenfrage aus r70 offen.
+
+**29.11.2026, Companion-Runde v4.10.0-r82 (H281 bis H295):** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Stand festgehalten, Register unverändert, keine Veröffentlichung.
+
+**29.11.2026, Test H295 (Lage der Generationen gegen H242/H265):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: verträglich, Lage bleibt Setzung.
+
+**29.11.2026, Test H293 (Lage der Generationen, Vorzeichenbit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, SÂ bleibt Setzung.
+
+**29.11.2026, Test H294 (Kern scharf, Richtungsphase gemischt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt, φ bleibt Messzahl.
+
+**29.11.2026, Test H292 (Kern um 45° gestreut, β_sym als Wahrscheinlichkeit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt, φ bleibt Messzahl.
+
+**29.11.2026, Erkundung H291 (Vierer-Summen, messbare Phasen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: Vermutung widerlegt, Messbarkeits-Satz, φ bleibt Messzahl.
+
+**29.11.2026, Test H290 (Kopien als reelle Formen von ℂ⁷, Versatz φ):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, φ bleibt Messzahl.
+
+**29.11.2026, Erkundung H289 (Leck-Scherung im Turm):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, MCP-Werkzeuge für Register, Secure Boot und Frame-Abbildungen:** QAM und Hinweise-fuer-LLMs ergänzt; QAM-Paper (nächste Fassung) vorgemerkt.
+
+**29.11.2026, Erkundung H274 (Eindeutigkeit von J, Schur-Komplement) und Setzung SÂ (Vorzeichenbit, Entscheidung des Autors):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: H274 trägt teilweise; Â = +1 als benannte Setzung.
+
+**29.11.2026, Test H273 (auseinanderdriftende Sektoren):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
+
+**29.11.2026, Test H272 (Vorzeichenbit, Spiegel und Kopienprodukt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Test H269 (eine Drehung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt nach Vorab.
+
+**29.11.2026, Test H268 (Bit noch einmal gesucht):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt nach Vorab.
+
+**29.11.2026, Test H267 (Hand aus der Feldgleichung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Test H266 (Händigkeitsregel) und Bilanz H263–H265:** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Test H265 (Kopie = Generation, Vorzeichenbit):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Erkundung H264 (Wörterbuch aus den G₂-Kopien):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
+**29.11.2026, Test H263 (Kopie↔Kante-Wörterbuch):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Erkundung H262 und Bilanz H254–H262 (Vorzeichen, Zuordnung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
+**29.11.2026, Test H261 (Stärke aus dem Anteil der Kopien):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
+
+**29.11.2026, Tests H259 und H260 (Zuordnung aus Chiralität, Kraftkopplung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt bzw. trägt teilweise.
+
+**29.11.2026, Test H258 (Kopien-Amplituden als Freiheitsgrad):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Test H257 (Diagnose, warum die Werte nicht schließen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Test H256 (Vorzeichen aus Stabilität):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Test H255 (Faktor 2/3, Vorzeichenbit, Bilanz):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**29.11.2026, Test H254 (K₂-Term am Spinorfeld):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise (K₂ im Wortlaut widerlegt).
+
+**29.11.2026, Test H253 (Wirkung, Kommutator-Kopplung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt.
+
+**29.11.2026, Test H252 (Stärke-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise (grob).
+
+**29.11.2026, Bilanz der Setzungen (Lepton, Mischung, Feldgleichung):** Forschungsstand ergänzt; Abgleich mit Secure-Boot-Kern v1.
+
+**29.11.2026, Test H251 (Chiralität der Feldgleichung und θ₁₂-Vorzeichen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**28.11.2026, Test H250 (Orientierung der θ₁₂-Richtung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: widerlegt; Spinor-Lesart der Majorana-Phase ausgeschlossen.
+
+**28.11.2026, Test H249 (Mischung im Spinorbild):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**28.11.2026, Test H247 (Spin-Lift der Feldgleichung auf dem Kopien-Kreis):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise; φ bleibt Messzahl.
+
+**28.11.2026, Test H246 (θ₁₂ mit der ℤ₃-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise, Korrektur zu H208.
+
+**28.11.2026, Companion-Runde v4.10.0-r76:** Forschungsstand, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs und Versionen-und-Quellen ergänzt: Zweigvorzeichen als Folge geführt, Register-Nachzug.
+
+**28.11.2026, Entscheidung zu H245:** Forschungsstand ergänzt: Zweigvorzeichen wird als Folge der Gültigkeitsbedingungen geführt (Autor, 22:37).
+
+**28.11.2026, Test H245 (ℤ₆ und Zweigvorzeichen):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt.
+
+**28.11.2026, Test H244 (Belegung aus der Kopien-Regel):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**28.11.2026, Test H243 (ℤ₃-Ladung an der Mischung):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt: trägt teilweise.
+
+**28.11.2026, Erkundung k459 (φ als ℤ₃-Brechung):** Forschungsstand und Offene-Probleme ergänzt: nein, φ-Ruheregel bleibt.
+
+**28.11.2026, Test H242 (alte Kernel-Definition und Kopien):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: trägt, nicht blind.
+
+**28.11.2026, Test H241 (Kopien als XOR):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: Block nicht in Kopie; XOR trägt (nicht blind); Produktregel nachträglich.
+
+**28.11.2026, Test H240 (zwei RAIDZ2 anders verschaltet):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: trägt teilweise, mit Korrektur zu H239.
+
+**28.11.2026, Tests H238 (Leck-Energie auf dem Kreis) und H239 (zweimal RAIDZ2):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: H238 trägt, H239 trägt teilweise (nur Kapazität).
+
+**28.11.2026, Test H237 (stabile Bereiche in den Sedenionen):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: trägt.
+
+**28.11.2026, Erkundung k452 (höhere HS-Stufen als Wände, Abbruch über die Feldgleichung):** Forschungsstand ergänzt.
+
+**28.11.2026, Test H236 (Doppelzählung q-Fit/φ):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: trägt, kein Urteil kippt.
+
+**28.11.2026, Test H235 (Casimir-Verdrehung):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt.
+
+**28.11.2026, Erkundung k449 (inneres und äußeres Feld, HS(−1) bis HS(1)):** Forschungsstand ergänzt (Anschauung, nicht blind).
+
+**28.11.2026, Test H234 (gemeinsame Feinstufe):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt.
+
+**28.11.2026, neue Seite Prüfbare-Vorhersagen:** Übersicht der offenen Vorhersagen nach Experimenten (Auftrag des Autors, 15:12); Sidebar und Vorhersagen-und-Tests verlinkt.
+
+**28.11.2026, Test H233 (Einrastung, F18):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt.
+
+**28.11.2026, Test H232 (Rückwärtssuche nach dem Brecher):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt.
+
+**28.11.2026, Test H231 (Expansion als Uhr):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt.
+
+**28.11.2026, Test H230 (Symmetriepunkt im Materie-Frame):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt, abgehakt.
+
+**28.11.2026, Test H229 (J bei Ordnung 6 gelockert):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: für φ widerlegt.
+
+**28.11.2026, Test H228 (φ als Asymptote):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt.
+
+**28.11.2026, Runde v4.10.0-r73 (Lepton-Versatz, Bilanz):** Forschungsstand, Gesamtbild, Inhalt, Content-overview und Hinweise-fuer-LLMs ergänzt: H213–H227 als Runde festgehalten.
+
+**28.11.2026, Test H227 (Leptonenmassen-Bilanz):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: trägt teilweise, Σm = 59,3 meV festgeschrieben.
+
+**28.11.2026, Test H226 (tauschbrechender Term):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: widerlegt.
+
+**28.11.2026, Test H225 (φ als Modulus):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: Modulus-Minimum bei π/8, widerlegt.
+
+**28.11.2026, Test H224 (φ als Wigner-Drehung):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: kein strenger Treffer; Vorzeichen des Zweigwahl-Terms nun Setzung des Autors.
+
+**28.11.2026, Test H223 (Elternterm für das Vorzeichen):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: kein natürlicher Elternterm bindet das Vorzeichen unter J; widerlegt.
+
+**28.11.2026, Erkundung k436 (Vorzeichen des Zweigwahl-Terms):** Forschungsstand und Offene-Probleme ergänzt: weder J noch Stabilität legen das Vorzeichen fest; N² unter J verboten.
+
+**28.11.2026, Test H222 (skalenfreie Zweigwahl):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: das Vorzeichen von cos 3δ (Determinante der Wurzelmatrix) wählt in beiden Lepton-Sektoren den Zweig der Daten, verworfener neutraler Zweig 51σ; trägt, Vorzeichen gesetzt.
+
+**28.11.2026, Test H221 (Skala oder skalenfrei, neutraler Sektor als Trennprobe):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: mit gleichen Koeffizienten in beiden Sektoren scheitern Konjugationsterm (23σ) und Ordnung 6 mit Skala (9σ); eine gemeinsame Drehung von χ gibt gleiche Versätze exakt; spricht für skalenfrei; trägt teilweise.
+
+**28.11.2026, Test H220 (Endzahlen-Suche mit strukturellen Bausteinen):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt. Bei passender Dichte gibt es keinen Treffer; alle Formeln sind angepasst.
+
+**28.11.2026, Test H219 (Endzahlen-Suche):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme (OP1) ergänzt. Die Bausteine des Rahmens treffen die Zielzahlen nicht besser als der Zufall; alle Treffer sind angepasst.
+
+**28.11.2026, Tests H216–H218 (Folgetests zum Stabilitätstest):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme (OP1) ergänzt. Umkehrschleifen sind formal teilweise auffällig, das liegt nur am bekannten E-Fixpunkt. Die Flächenvarianten sind nicht trennscharf (j + ½ als geschlossene Form bevorzugt). Für χ und Λ ist keine Schleife herleitbar.
+
+**28.11.2026, Test H215 (Stabilitätstest β_sym, Rückwärtssuche):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme (OP1) ergänzt. Keine einfache Schleife des Rahmens zieht β_sym an; χ und Λ haben keinen Zielwert.
+
+**27.11.2026, Test H214 (Massenschema):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: Polmassen sind das Schema des Rahmens (nur dort K = ⅔); M_Z-Lesart aus H213c unzulässig; kein zulässiges Schema schließt den 1,78σ-Abstand; R schemafest; trägt.
+
+**27.11.2026, Test H213 (Versatz-Abstand Neutrino/Lepton):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: der in H207 genannte 4,2σ-Abstand zwischen x_ν (aus R) und x_lepton war ein Nenner-Fehler (0,00091 statt σ(x_ν) = 0,00213); richtig 1,78σ, mit M_Z-Massen 1,22σ; trägt. Die H207-Einträge bleiben stehen, die Korrektur steht im H213-Eintrag.
+
+**27.11.2026, Runde v4.10.0-r72 (Riemann ruhend):** Redaktionelle Companion-Runde: Riemann-Nicht-Anspruch einmal als ruhende Notiz (r72.1), Guard $W_\gamma^{\rm glob}$ heißt „no global photon-clock theorem“ (r72.2), Schlussformel ohne RH, auch in früheren Runden (193 Stellen, ausdrückliche Ausnahme von append-only auf Entscheidung des Autors, r72.4). Content-overview, Inhalt, Hinweise für LLMs nachgezogen.
+
+**27.11.2026, Runde v4.10.0-r71 (Friedman-Koinzidenzindex):** Companion-Schicht `v4100-post-release-layers.tex` ergänzt: der „Friedman coincidence scan" als statistische Ergänzung zum Kasiski-Abstandsscan auf dem Persistenz-Strom Σ_pers (Koinzidenzindex IC, Spalten-IC-Kamm → fundamentale Periode; rein diagnostisch, dem Admissibility-Kriterium untergeordnet wie Kasiski). Rechen-Kontrolle in zwei Werkzeugen (Python k419 + Wolfram k419b): an einem Strom mit versteckter Periode 7 finden Kasiski (dominanter Teiler 7) und Friedman (IC-Kamm bei 7/14/21) beide die Periode; global IC 0,31357, Spalten-IC(7) 0,73374, Python und Wolfram einig. Keine Guard-Freigabe; kein OP berührt. Reader-Wiki unverändert (interne Methodenschicht).
+
+**27.11.2026, Test H208 (Mischung, θ₁₂/TM1-Problem):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: die feste Spalte v₀=(1,0,1)/√2 ist exakt Eigenvektor von N̂ für jedes b,c (Wolfram, λ=1+c), |U_e1|²=⅔ ⇒ sin²θ₁₂=0,318 (TM1); nicht starr — erlaubter Zusatzterm S+d senkt bei Massen+maximaler CP auf 0,3155 (+1,9σ), nicht auf den Zentralwert; tiefer nur gegen maximale CP (massenerhaltender Boden 0,234 bei |sinδ|≈0,65 → 0,3155 bei |sinδ|≥0,8); neue testbare Korrelation θ₁₂↔|sinδ| (JUNO + DUNE/T2K). Teilweise nicht blind; Korrelation nachträglich.
+
+**27.11.2026, Test H207 (Mischung, Stärke/H168):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: die H168-Mischungs-Spannung (H176: 5,7σ) war ein Artefakt der angepassten Richtung; mit K₂ fällt sie auf 1,5σ, reiner H168-Versatz x=x_lepton gibt θ₁₃/θ₂₃/δ null-parametrig ~1,5σ, nur θ₁₂ +2,5σ (TM1); Rest-Spannung verschoben auf Neutrino-R- vs Lepton-Versatz (4,2σ).
+
+**27.11.2026, Test H206 (Mischung, Winkel in der Ebene ⊥ v₀):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: in der Ebene ⊥ v₀ ist K₂ die eindeutige massenerhaltende Richtung (zirkulante Eigenbasis: diag(K₂)={0,0,0}, diag(K₁)={0,−1/√3,+1/√3}≠0, Wolfram exakt); θ₁₃-Richtung vollständig strukturell, Vorhersage nahezu maximales θ₂₃/CP, aber sin²θ₁₂ zu hoch (TM1); Bilanz gezogen (offen: Stärke/H168 + θ₁₂).
+
+**27.11.2026, Test H205 (Mischung, Drehwinkel-Richtung):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: die θ₁₃-Korrekturrichtung im Ladungssektor ist exakt und strukturell erzwungen — v₀=(1,0,1)/√2 ist Eigenvektor der neutralen Form für jedes b,c; Ladungs-Generatoren K₁,K₂ exakt ⊥ v₀ (span = Ebene ⊥ v₀), (K₁+K₂)/√2 45°-halbierend; Richtungsklasse hergeleitet, Stärke/Vorzeichen frei, Daten verlangen die Richtung nach H175 nicht (numpy+Wolfram, teilweise nicht blind).
+
+**27.11.2026, Test H204 (Elter-F4-Darstellung, nach H203):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: die Ladungs-kovariante l_k²-Operatoralgebra auf dem Farbblock ist exakt 2-dim ({1, iL_U}, (iL_U)²=1), zwei minimale Idempotente P_up/P_dn; einzelne Darstellung erzwingt D/B nur diskret {0,+1,−1,∞}, Datenwert 1,0085 liegt 8,5σ vom nächsten; B (Grad 5) und D (Grad 4) in verschiedenen F₄-Graden → keine einzelne Irrep trägt beide → nein (bestätigt H202, teilweise nicht blind).
+
+**27.11.2026, Test H203 (Lepton-Kopplung, nach H202):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: stationäres (lepton-bindendes) F₄-Potential macht Quarks masselos (H184-Regel, Wolfram exakt); 7 Kopplungsrichtungen ändern die Quark-Frequenzen, lassen den farblosen Lepton-Sektor unberührt → Lepton-Sektor blind gegen die Quark-Kopplungen; nein.
+
+**27.11.2026, Test H202 (ist der 0,9-%-Rest frei, nach H201):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: Abbildung Kopplungen→(A,B,C,D) Rang 4, jede ≤3-Basis verworfen (χ² 8312 vs 7,91) → D/B frei, ~0,9-%-Rest ist Eingabewert. Schließt den chiralen Strang ab; Weggabelung an den Autor.
+
+**27.11.2026, Test H201 (Grad-Selektion der chiralen Quintik, nach H200):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: keine Grad-Ordnung — B (gerades l_k²) Grad 5, D (ungerades l_k²) Grad 4; saubere Grad-Selektion (C=0, D=B) χ² 11206 verworfen (C 91σ ≠ 0). D≈B gradübergreifend; nein.
+
+**27.11.2026, Test H200 (chirale/holomorphe Feldgleichung, nach H198/H199):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: global holomorph verworfen (Down masselos), strikt D=B (gradselektiv) bei ~9σ verworfen (χ² 320,7 vs 7,91; D/B=1,0085) — Chiralität dominant, approximativ, gradselektiv; teilweise.
+
+**27.11.2026, Tests H198/H199 (beide Richtungen nach H197):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme ergänzt: 1a (H198) P_up = ½(1+i·L_U) exakt = Chiralität der Ladungs-U(1), „Down linear" = Massen-Quintik holomorph (teilweise); 1b (H199) D/B läuft nur 0,4 % über 17 Dekaden, kein Laufeffekt (nein), stützt 1a.
+
+**27.11.2026, Test H197 (erzwingt eine Symmetrie D = B?):** Forschungsstand, Vorhersagen-und-Tests und Offene-Probleme um den Befund „nein" ergänzt: B (gerade) braucht Grad 5, D (ungerade) existiert bei Grad 4 ⇒ D/B frei; nur Q₀−½ ist J-ausgezeichnet, D=B = P_up ist nicht J-kovariant; Daten verlangen D/B = 1,009 ± 0,001, symmetrienahe Werte bei Δχ² ≈ 6·10⁴. „Down linear" ist eine empirische Auswahlregel, die der Rahmen nicht erzeugt.
+
+**26.11.2026, Runde r69 (Namenskonvention):** Neue Namen der Frames und Lepton-Sektoren in Forschungsstand, Gesamtbild (Frame-Spickzettel, Zeitleiste), Inhalt, Content-overview, Begriffe, Hinweise für LLMs und Vorhersagen-und-Tests eingetragen. Ältere Einträge behalten die alten Namen.
+
 **28.11.2026, Messung, Sprung und FPGA-Emulation:** Ausgewählte Messzweige, exakte Projektionskoeffizienten, Messbit, Schrittbudget für Rücksprünge und den ECP5-Netzlistenvergleich auf `QAM` ergänzt.
 
 **28.11.2026, HDL-Backend für `RUN_QTAPE`:** Direkten MMA-Aufruf des Icarus-Controllers, Ausführungsspur, Quellhashes und Wiederholung mit demselben Backend auf `QAM` ergänzt.
@@ -998,3 +1196,115 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **26.11.2026, Test H156:** Gleiche Massenterme (k339) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
 
 **26.11.2026, Runden v4.10.0-r62 und r63:** Sedenion-Kopien und Rest-Generation (H138–H147) sowie Koide-Punkt als Fixpunkt des Frame-Tauschs (H148–H156) in Forschungsstand, Forschungslinie, Gesamtbild, Inhalt, Content-overview, Vorhersagen-und-Tests und Offene-Probleme eingetragen. Physik-Paper und Preprint noch nicht nachgezogen.
+
+**26.11.2026, Tests H157 und H158:** Postulat J und δ (k340) sowie Albert-Algebra und δ (k341) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert; die Träger-Tabelle im Physik-Paper ist noch nicht nachgezogen (später, mit Runde im Companion).
+
+**26.11.2026, Test H166:** Phase der Nebendiagonale (k359) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H167:** Skala als Setzung, Konjugationsterm gegen Spin-1-Term (k362) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H168:** Skala und Sektoren (k363) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H169:** Projektor und Ladungsmischung (k364) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H170:** c mal −i, Minkowski-Ebene (k365) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H171:** Achteldrehung und r13 (k366) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H172:** Quarks als Prüfstein (k367) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H173:** Drehwinkel der Mischung aus dem Spektrum (k368) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Erkundung k369:** Abweichung bei θ₁₃ beziffert und vier mögliche Quellen eingegrenzt; in Forschungsstand und Offene-Probleme eingetragen. Vorhersagen-und-Tests unverändert (kein Test). Artikel unverändert.
+
+**26.11.2026, Test H174:** Beimischung der neutralen Form (k370) in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H175 mit k372, k373:** Term aus der Ladungsrichtung, Eingaben einzeln, stochastische Suche in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Vorab-Notiz H176 und Erkundung k374:** Ein-Zahl-Kandidat festgeschrieben; Konfigurationen je Sektor und HS-Stufen in Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests eingetragen. Artikel unverändert.
+
+**26.11.2026, Test H177 (k375):** Phasenhalbierung widerlegt; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert.
+
+**26.11.2026, Erkundung k376:** Quarks einzeln justiert; Forschungsstand und Offene-Probleme ergänzt. Artikel unverändert.
+
+**26.11.2026, Test H178 (k377):** Farbe und Frame-Tausch; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert.
+
+**26.11.2026, Erkundung k378:** Farbanteil und Phase; Forschungsstand, Offene-Probleme ergänzt, Nachtrag in der Zeile H178 von Vorhersagen-und-Tests. Artikel unverändert.
+
+**26.11.2026, Test H179 (k379):** Standarderwartung Up gegen Down; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert.
+
+**26.11.2026, Erkundung k380:** HS-Stufe der Sektoren; Forschungsstand und Offene-Probleme ergänzt. Artikel unverändert.
+
+**26.11.2026, Test H180 (k381):** K der Neutrinos; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert.
+
+**26.11.2026, Test H181 (k383):** Zwei Lesarten des M-Zustands; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein neuer Befund für Physik-Artikel oder Preprint; r70 bleibt).
+
+**26.11.2026, Erkundung k384:** Endliche Symmetrien der Sedenionen und Farbblöcke; Forschungsstand und Offene-Probleme ergänzt. Artikel unverändert (kein neuer Befund für Physik-Artikel oder Preprint; Einordnung und Einschränkung von k380).
+
+**26.11.2026, Test H182 (k385):** Ladung als Unterscheidung von Up und Down; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**26.11.2026, Test H183 (k386):** Sektoren als Lösungen einer Feldgleichung; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**26.11.2026, Test H184 (k387):** Farbschwingungen um das Leptonvakuum in H₃(𝕆); Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**26.11.2026, Test H185 (k388):** Up und Down im komplexen Feld; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**27.11.2026, Test H186 (k389):** Ladungsterm für drei Generationen; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**27.11.2026, Test H187 (k390):** Adjunkte und Determinante gegen sechs Quarkmassen; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**27.11.2026, Test H188 (k391):** Ableitungsterme und Quarkmassen; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**27.11.2026, Test H189 (k392):** Bewegtes Vakuum und Quarkmassen; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**27.11.2026, Test H190 (k393):** Drehung in den Generationen und Quarkmassen; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund, der in Physik-Artikel oder Preprint steht).
+
+**27.11.2026, Erkundungen k394 bis k396:** Übersicht der Stellgrößen, Renderschleife durch den HC, Bandwechsel, Lorenz-Vergleich, β_sym als Erwartungswert; Forschungsstand und Offene-Probleme ergänzt. Artikel unverändert (Erkundungen, kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Coprozessor Stufe 2 (Software), Fragenliste, Vorab H191:** Forschungsstand ergänzt; Bauplan um Zeile 2s ergänzt. Artikel unverändert (kein Befund).
+
+**27.11.2026, Test H191, Erkundungen k398/k399:** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Test H192 (k400):** HS-Stufen auf der Sphäre; Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund).
+
+**27.11.2026, Test H193 (k401):** Getrennte Felder je HS-Stufe gegen die Quarkmassen (widerlegt, zweite Gabel nach „Lesart wechseln“); Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Test H194 (k402):** H188-Form mit unabhängiger Vorhersage (teilweise: gemeinsame Gestalt widerlegt, leptonische l_k spezifisch); Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (noch kein Befund für Physik-Artikel oder Preprint; Herleitung der Form offen).
+
+**27.11.2026, Test H195 (k403):** Herleitung der H188-Form aus der Feldgleichung (teilweise: Nenner (l_i+l_j)² hergeleitet, Zähler l_k² feldgleichungs-fähig ab Grad 5 aber nicht vorhergesagt); Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (noch kein tragender Befund; Nenner-Herleitung vermerkbar, wenn der Strang weitergeht).
+
+**27.11.2026, Test H196 (k404):** Ladungsterm und der Up/Down-Zähler-Split (teilweise: strukturell ja — ladungsungerades l_k² mit D≈B macht Up quadratisch/Down linear —, aber Umparametrisierung von H194, kein fester Kandidat); Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt. Artikel unverändert (kein tragender Befund).
+
+**27.11.2026, Erkundung k405:** Wie sähe ein HS(−1) aus (Vorzeichen, Körper mit einem Element, Rand als Ur-Seed); Forschungsstand und Offene-Probleme ergänzt. Artikel unverändert (Erkundung, kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Erkundung k407:** Rückkehr zum Typ von HS(−1) im Turm (HS(3), HS(11)); Berichtigung zur Periode aus k254; Forschungsstand ergänzt. Artikel unverändert (Erkundung, kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Fragenliste F16 bis F20:** Rotor mit 8 Stellungen und drei offene Fragen festgehalten (nicht gerechnet); Forschungsstand ergänzt. Artikel unverändert (kein Befund).
+
+**27.11.2026, Erkundung k420:** Zwei Grafiken zu den Bändern auf der Sphäre (Lagen aus H192, Verformung mit gesetztem Spannungsgesetz); Forschungsstand ergänzt. Artikel unverändert (Erkundung, kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Test H209 (k421):** Spannungsgesetz der Bänder aus dem Überlapp; Forschungsstand ergänzt. Artikel unverändert (Geometrie-Test ohne Bezug zu Messdaten, kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Erkundung k422:** Ungleich lange Bänder auf der Sphäre; Forschungsstand ergänzt. Artikel unverändert (Erkundung, kein Befund für Physik-Artikel oder Preprint).
+
+**27.11.2026, Test H210 (k423):** Paargewicht aus der Zahl der Wiederholungen (widerlegt), Bilanz der Setzungen nach H192/H209/H210; Forschungsstand und Vorhersagen-und-Tests ergänzt. Artikel unverändert (Geometrie-Test ohne Bezug zu Messdaten).
+
+**27.11.2026, Test H211 (k424):** Bänder um einen festen Schritt gedreht (widerlegt; freie Größe ist die Neigung der Achse); Forschungsstand und Vorhersagen-und-Tests ergänzt. Artikel unverändert (Geometrie-Test ohne Bezug zu Messdaten).
+
+**27.11.2026, Quanten-Coprozessor synthesefest:** Deutsche und englische Inhaltsübersicht nennen die Yosys-Prüfung in der CI und die Konfigurationsregister (Laufzeitgrenzen, Bank für unsichere Größen). Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Brücke zu Qiskit und Wolfram:** Deutsche und englische Inhaltsübersicht nennen die Brücke (OpenQASM ↔ Band, exakter Zustandsexport) und ihre Prüfung. Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Boot-Monitor:** Deutsche und englische Inhaltsübersicht nennen den Boot-Monitor mit portablem Programmabbild. Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Pipeline:** Deutsche und englische Inhaltsübersicht nennen die Pipeline mit Kontexten und die Taktmessung. Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Bandregister:** Deutsche und englische Inhaltsübersicht nennen das partitionierbare Bandregister mit eingebrannten Profilen. Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Rechenwerke je Band, √2-Form, Normwächter:** Deutsche und englische Inhaltsübersicht nennen die parallelen Rechenwerke je Band, die kanonische √2-Form und den Normwächter. Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Takt der Rechenwerke:** Inhaltsübersichten nennen den gemessenen Durchsatz zweier Pipelines am Bandregister (124 Mio. Gatter/s). Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Selbstjustierung:** Inhaltsübersichten nennen das Rückkopplungswerk (Fixpunkt, Halbierung, Markierung „angepasst“). Kein Forschungsbefund, Artikel unverändert.
+
+**27.11.2026, Quanten-Coprozessor, Zustandsspeicher:** Inhaltsübersichten nennen den Zustandsspeicher nach ZFS-Vorbild. Kein Forschungsbefund, Artikel unverändert.

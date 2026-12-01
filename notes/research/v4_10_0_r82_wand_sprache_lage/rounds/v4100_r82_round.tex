@@ -1,0 +1,363 @@
+
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r82 Source-Only: Reasons Sought for the Null Wall, the Complex Language \texorpdfstring{\(\mathbb C\oplus\mathbb C^7\)}{C + C7} of the Sedenions, Measurable Phases, and the Sign Bit as the Position of the Generations (H281--H295)}
+\addcontentsline{toc}{section}{v4.10.0-r82 Source-Only: Reasons Sought for the Null Wall, the Complex Language \(\mathbb C\oplus\mathbb C^7\) of the Sedenions, Measurable Phases, and the Sign Bit as the Position of the Generations (H281--H295)}
+\label{sec:v4100-r82-wall-language-position}
+% ============================================================================
+
+\paragraph{Purpose.}
+After the publication of version v5.7.0 (29 November 2026) fourteen further tests and explorations were run on the same day: H281, H282 (sectors read as sides of the wall),
+H284--H287 (four candidate reasons for the setting \(u^2=0\) of r81.7), H288 (origin of the input \(\tfrac12\)), H289 (structure of the leak shear), H290 (the sedenions written as
+\(\mathbb C\oplus\mathbb C^7\)), H291 (which phase combinations are measurable in the kernel), H292 and H294 (whether the offset \(\varphi\) is a spread of the kernel or of the direction
+phase), and H293, H295 (the sign bit of r81.2 and the position of the generations).  The author decided on 29 November 2026 to record this state as a layer.  The layer has no computation
+of its own: it records the results in short form with their status.  Every advance note was committed before its computation; computations, outputs and Wolfram cross-checks are in the
+folders cited in the notes subsection of this layer.  H283 (pitch of the rippled wall as a scale) was run on the same day; its notes reached the main line of the repository only after the layer was written, and it is recorded in the addendum r82.16.
+Names follow r69: rest frame R (formerly reference frame), matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe); Re sector (neutral leptons)
+and Im sector (charged leptons), under H99.  Earlier layers are not rewritten; one statement of the note H284 is corrected in r82.4.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r82 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.7.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.7.0 (r80 together with r81.8) is published and is not changed: no row
+moves, no value moves (r82.15).
+
+\subsection*{v4.10.0-r82 sectors as sides of the wall (H281, H282)}
+\label{subsec:v4100-r82-sectors-sides}
+
+\paragraph{Theoremlet v4.10.0-r82.1 (H281, k498; Python and Wolfram; mostly not blind; partly holds: the sector exchange is an operation of the wall, but the number does not carry).}
+Question of the author: what if the exchange of the two lepton sectors (H225) and the exchange of the sides of the wall (r81.7a) are one symmetry?
+The couplings of the two sectors (\(c_{\rm Im}=i\,c_{\rm Re}\) at equal strength) are read as one element of the two-wall algebra with units \(i\) (twist), \(j\), \(k\) (mirrors).
+(a) In all \(16\) embeddings checked the sector exchange is a simple operation of the wall.
+(b) \emph{Sectors as sides:} the sector exchange is exactly a side exchange \(\operatorname{Ad}(k)\); the fixed point \(\pi/8\) is the pure mirror, and the data point lies far from the wall
+without return path (readings \(0.519\) and \(0.538\) instead of \(0.549\)).
+(c) \emph{Im sector as twist, Re sector as mirror:} the sector exchange is the multiplication by the mirror unit, and the sector structure of H170 is the same statement as ``mirror and
+twist equally strong'' (r81.7).  The offset is the residue: \(K=2\cos2\varphi\), with \(u^2=0\) at \(\varphi=0\).
+(d) The common angle is a left multiplication, the angle difference a right multiplication; \(G\) with its right weight would turn the sectors apart in the ratio \(-3:1\), against the data.
+There is no first-order relation between \(\varphi\) and \(\beta_{\rm sym}\).
+\emph{Verdict:} partly holds.  Set: the embedding, the reading as a generator at the wall, the normalisation.
+
+\paragraph{Theoremlet v4.10.0-r82.2 (H282, k499; Python and Wolfram; mostly not blind; refuted: with a read-out that does not depend on \(\varphi\), assignment (c) of r82.1 misses the corridor).}
+The two numbers of H281 for assignment (c) are not two normalisations but two read-outs: r81.7 reads from the light point P, r81.7a from one side.  For \(u=t\,i+m\,k\) the first gives
+\(m\,T\), the second \((t-m)\,T\); they agree for the pure mirror and differ by the factor \(2\) at \(u^2=0\).  Of seven read-outs fixed beforehand three are admissible (joining of r81.6,
+reading equal to depth at \(\varphi=0\), no choice depending on \(\varphi\), ratio of two amplitudes).  With the measured \(\varphi\): from P
+\(\beta=\tanh(p\tan2\varphi)/\tan2\varphi=0.548959\) (\(m_W=80.3421\) GeV, \(-2.58\sigma\)); from the side \(\beta=0.537511\) (\(-66\sigma\)).  No admissible read-out lies in the
+\(2\sigma\) corridor of r81.5(a); the value inside the corridor reported in H281 (\(0.549220\)) needs sides that turn along by \(2\varphi\).
+\emph{Verdict:} refuted.  Whoever adopts the structure of r82.1(c) must give up the reading \(\tfrac12\ln3\) or give a reason for co-rotating sides.
+
+\subsection*{v4.10.0-r82 four reasons sought for \texorpdfstring{\(u^2=0\)}{u2 = 0}, and the input one half (H284--H288)}
+\label{subsec:v4100-r82-null-wall}
+
+\paragraph{Theoremlet v4.10.0-r82.3 (H284, k501; Python and Wolfram; mostly not blind; partly holds: nothing in the stock ties the rate of the turning mirror to its strength).}
+For the turning mirror of r81.7c, \(u^2=m^2-K^2/4\), null exactly at \(K=2m\).  Five candidates fixed beforehand: a winding number fails (a fixed turning angle over the depth gives
+\(K=2.86\), \(5.72\), \(11.44\)); stationarity (a state at rest in the co-moving frame exists exactly at \(K=2m\)) and self-consistency with \(G\) (the flow is linear exactly for equal
+weights of the two wall units) are restatements of \(u^2=0\); the two routes of r70.2(d) commute in the representation of r70 (see the correction in r82.4).
+\emph{Edge of stability.}  \(K=2m\) separates exponential from bounded flow.  With an arbitrary growing cost of the twist and a penalty for exponential growth the minimum lies exactly
+at \(K=2m\), with a kink, for an open set of parameters (\(b/a>4m\)).  This holds for the infinitely long circular helix only: at the wall depth \(\tfrac12\ln3\) (\(0.17\) pitches) there is
+no kink, and for an elliptic helix the edge lies elsewhere.  ``Smallest twist'' is a new principle.
+\emph{After the fact:} stability alone asks for \(K\ge2m\), hence a reading \(\ge0.549306\) (\(m_W\ge80.3572\) GeV) under the settings of this strand; a one-sided bound, no test.
+\emph{Verdict:} partly holds.
+
+\paragraph{Theoremlet v4.10.0-r82.4 (H285, k502; Python and Wolfram; mostly not blind; partly holds: on the height line of r70 the two routes are the wall units; their weight stays set).}
+On the height line of the state (\(t=\tan(\theta/2)\); frames R at \(0\), M at \(\beta_{\rm sym}\), P at \(1\), T at \(1/\beta_{\rm sym}\)) the two routes of r70.2(d) act as M\"obius maps:
+the boost as \(t\mapsto(t+\tanh\eta)/(1+t\tanh\eta)\), the duality rotation as \(t\mapsto(t+\tan\alpha)/(1-t\tan\alpha)\).  Their generators form with the dilation exactly the wall
+algebra of r81.7--r81.7c (one rotation, two mirrors), and the null flow (\(u^2=0\), \(K=2\)) is the flow in which both routes have equal weight: \(t=s\), reading equal to depth.
+\emph{Correction to the note H284.}  The statement ``the boost of r70.2(d) is not the unit \(k\) of the wall'' holds only in field space, where the routes commute.  On the height line
+boost and rotation are the units \(k\) and \(i\).  The note H284 is not rewritten; the correction stands here.
+\emph{Limits.}  After each step a pure state of the same height is taken again (set as a dynamics).  At finite depth there is no sharp condition: the four frames give only \(B/A>-0.3018\)
+(T must be reachable), which contains the corridor \([-0.0042,+0.0086]\) of r81.7a.  The weight does not follow from the stock: the Casimir sum makes a twist costly only with fermion
+signs, and the statistics per frame is OP1 itself; \(G\) conserves \(u^2\) (r81.7b); the counting rule contains no quantity for the weight.
+\emph{Verdict:} partly holds.  The setting ``\(K=2\)'' now reads ``the two routes of r70 count equally''; connected to the stock, not derived.
+
+\paragraph{Theoremlet v4.10.0-r82.5 (H286, k503; Python and Wolfram; mostly not blind; question of the author; partly holds: the wall algebra is the algebra of velocity gradients, and \(K=2\) is simple shear).}
+Read as a plane, volume-preserving flow, the field rule \(\psi'=u\psi\) has the wall algebra as its algebra of velocity gradients: the rotation \(i\) is the vorticity, mirror and boost
+(\(j\), \(k\)) are the strain, and the Okubo--Weiss measure is \(Q=-u^2\).  The assignment is no choice (the Killing form is negative on \(i\), positive on \(j\), \(k\)).  \(K=2\) is simple shear
+(Couette flow).  \emph{No-slip:} if a volume-preserving flow sticks to a wall, then \(u^2=0\) there, without fine tuning, in two and three dimensions.  The edge of stability of r82.3 is
+the Rayleigh criterion of a rotating shear flow.  \emph{Blind:} in a minimal model with drive, back-reaction and damping \(\nu\) the wall ends at \(u^2=\nu^2\) on all \(72\) grid points above
+threshold (deviation \(4\cdot10^{-12}\)); the reading would then lie at or just below \(\tfrac12\ln3\).  Beltrami flow does not tie \(K\) to \(m\); Kelvin--Helmholtz at the tanh wall needs a
+chosen factor \(2\).  Viscosity, drive and damping are not in the stock.
+\emph{Verdict:} partly holds.
+
+\paragraph{Theoremlet v4.10.0-r82.6 (H287, k504; Python and Wolfram; partly blind; partly holds: no-slip as a zero-divisor property is not given by the tower; a blind part: the passage through two cancelling walls is nilpotent).}
+(a) Up to three walls, for all sign patterns, ``\(L_u\) has a kernel'', \(u^2=0\) and \(L_u^2=0\) are the same statement, and it exists only with a mirror wall.
+(b) In the sedenions a zero divisor is a rotation with a resting subspace (\(L_x\) antisymmetric, kernel of dimension \(4\), rates \(\sqrt2\) and \(2\)): no-slip without shear.  This simple
+version had already been denied in the controls of H277; the proposal in H286 had overlooked that.
+(c) \emph{Blind, new.}  For two zero divisors with \(x\cdot y=0\) the passage \(M=L_xL_y\) is nilpotent in \(\mathbb S\): rank of \(M\) is \(8\), of \(M^2\) is \(2\), \(M^3=0\), for all \(336\) pairs of
+basis zero divisors (exact); \(M\) is the negative associator, the leak of k452 as a map.
+(d) The stock prescribes none of this as the wall to M.  ``\(u\) is a zero divisor'' alone gives only \(u^2\ge0\) in the two-wall algebra.
+\emph{Balance of the settings H284--H287} (in the note): the setting \(u^2=0\) changed its name four times (smallest twist, equal weights, no-slip, leak) and is not founded; the target
+\(\tfrac12\ln3\) is itself set.  \emph{Verdict:} partly holds.
+
+\paragraph{Theoremlet v4.10.0-r82.7 (H288, k505; Python and Wolfram; identity not blind, tower and counting rules blind; partly holds: the input \(\tfrac12\) is the weight of the spin lift).}
+The copy change of the field equation is \(G=-L(e_8)(\tfrac12+J)\) (H247, r81.3).  In the plane \((1,J)\) the element \(\tfrac12+J\) has exactly the rapidity \(\operatorname{artanh}\tfrac12=\tfrac12\ln3\)
+and modulus \(\sqrt3/2\).  The \(\tfrac12\) is the weight of left against right multiplication in the spin lift; \(3:1\) is the ratio of the charges of kernel and directions.  Hence the
+spectral offset \(\tfrac12\) (r79), the charges \(\tfrac32:\tfrac12\) (H247) and the mirror reading \(\tfrac12\) (r81.7) are one number.
+\emph{Blind:} in all \(28\) non-associative wall patterns (dimensions \(8\), \(16\), \(32\), also with an outer mirror wall) the intertwining enforces the weights \(\tfrac12:1\) uniquely; only in
+dimension \(4\) the second weight stays free.  The transfer to the mirror wall, set in r81.7b, is a consequence from three walls on.
+\emph{After the fact:} \(-G^2=2C+\tfrac14\) with the compensator \(C\), i.e.\ \(|G|=j+\tfrac12\); the fork ``smooth area \(j+\tfrac12\) or Casimir area'' is the fork ``Dirac-like or Laplace-like''.
+\emph{What is missing:} the stock fixes M through the counting postulate with the Casimir area (\(1/\gamma_L=0.5363\), not \(\tfrac12\)).  That the wall to M carries the rapidity of \(G\) stays
+set; the two settings appear only in pairs (``Casimir with the rule of the stock'' and ``\(j+\tfrac12\) with null flow'' lie in the corridor, the mixed pairs do not).
+\emph{Verdict:} partly holds.
+
+\subsection*{v4.10.0-r82 the leak shear (H289)}
+\label{subsec:v4100-r82-leak-shear}
+
+\paragraph{Theoremlet v4.10.0-r82.8 (H289, k506; Python and Wolfram exact; exploration with fixed questions, partly blind; partly holds).}
+For the passage \(M=L_xL_y\) of r82.6(c):
+(a) \emph{Blind.}  \(M\) and \(M^{\mathsf T}=L_yL_x\) form an exact \(\mathfrak{sl}(2)\) triple, \([[M,M^{\mathsf T}],M]=2M\) at \(N(x)=N(y)=1\).  \(\mathbb S\) splits into twice spin \(1\), four
+times spin \(\tfrac12\) and a resting rest, which is exactly the kernel \(\operatorname{span}\{1,e_8\}\) of r76.  Holds for all \(336\) pairs (exact) and \(200\) general pairs.
+(b) The double passage \(M^2\), the product \(L_xL_yR_xR_y\) and the spin-\(\tfrac12\) part of \(M\) square to \(0\); they carry the wall algebra \((+,-)\) with a mirror element, a twist element
+and the shear as one-way part, although no wall of the tower is a mirror.  The mirror element is an operator, not a wall.
+(c) \emph{Levels (blind).}  Two walls \(M=0\); three walls with a mirror: shear of first level (\(48\) of \(72\) pairs); four walls: always shear of second level; five walls: \(3696\) of \(5040\)
+pairs shear, \(1344\) not nilpotent.
+(d) The \(84\) basis zero divisors form seven groups of twelve, one per unit of \(\mathbb O\).  \emph{After the fact:} all shears commute with the quarter turn of the circle of r76; the
+\(14\) directions outside the kernel are \(\mathbb C^7=\operatorname{Im}\mathbb O\otimes\mathbb C\), the zero divisors are the null vectors of the complex quadratic form, and the shears generate
+exactly \(\mathfrak{sl}(7,\mathbb C)\) (dimension \(96\)).
+(e) The shear does not depend on the common phase of the pair: it does not see the three copies.  The associator energy is constant on the circle (\(1344\)); the leak energy
+\(42\sin^23\theta\) of r76 measures something else.  There is no edge of stability on the way from a copy to a zero divisor.
+\emph{Verdict:} partly holds.  Nothing in the stock makes this shear the wall to M; its linear flow at depth \(\tfrac12\ln3\) is the reading of r81.7 and counts as no derivation.
+
+\subsection*{v4.10.0-r82 the complex language of the sedenions (H290, H291)}
+\label{subsec:v4100-r82-complex-language}
+
+\paragraph{Theoremlet v4.10.0-r82.9 (H290, k507, k507c; Wolfram symbolic in \(32\) variables, Python; partly holds: \(\mathbb S=\mathbb C\oplus\mathbb C^7\) with one product formula carries r76, H247 and r82.8; the offset \(\varphi\) does not follow).}
+Write the kernel \(\operatorname{span}\{1,e_8\}\) as \(\mathbb C\) (\(e_8=i\)) and the \(14\) directions as \(\mathbb C^7=\operatorname{Im}\mathbb O\otimes\mathbb C\), \((a,b)\leftrightarrow a+ib\), so that
+\(u_\alpha(p)=e^{i\alpha}p\).  With the Hermitian form \(h(w_1,w_2)=\bar w_1\cdot w_2\) and the complex-bilinear cross product \(\times\) of \(\operatorname{Im}\mathbb O\),
+\[
+(z_1+w_1)(z_2+w_2)=\bigl[z_1z_2-h(w_1,w_2)\bigr]+\bigl[\bar z_1w_2+z_2w_1+\overline{w_1\times w_2}\bigr]
+\]
+exactly.  Consequences (all exact):
+(a) the copies of r76 are the real forms \(e^{i\theta}\mathbb R^7\) at \(\theta=k\pi/3\); the leak is \(42\sin^23\theta\);
+(b) the group \(S_3\) of r76 is the phase \(e^{2\pi i/3}\) on \(\mathbb C^7\) together with the conjugation (among \(e^{2\pi i/n}\), \(n\le12\), only \(n=3\) is an automorphism);
+(c) \(G=-\tfrac12L(e_8)-R(e_8)\) is \(-\tfrac i2\) on \(\mathbb C^7\) and \(-\tfrac{3i}2\) on the kernel;
+(d) zero divisors are null vectors, \(w\cdot w=0\);
+(e) for \(F=z+u_\delta(p)\) with \(|p|=1\), \((F/\sqrt2)^3=-1\) holds exactly when the kernel part stands at \(\pm45^\circ\), for every \(\delta\) and \(p\).
+(f) The phase of a single field is invisible in the kernel; visible are closed phase sums only.
+(g) \emph{Blind.}  For the two lepton fields at the register point the set of candidates for \(\varphi\) in \((0,\pi/12)\) is empty (\(548\) words per variant in the main run; to degree \(7\) in the
+addendum): every direction carries a fixed phase.
+\emph{Verdict:} partly holds.  \(\varphi\) stays the one measured number of the lepton picture.
+
+\paragraph{Theoremlet v4.10.0-r82.10 (H291, k508, k508c; Python and Wolfram exact; exploration, partly blind; the advance conjecture is refuted, the correct rule is a theorem).}
+Fields \(w_a=u_{\alpha_a}(e_a)\) along the seven units with free phases; every word is a monomial \(\pm e^{i\,m\cdot\alpha}\) on one direction or in the kernel.
+(a) \emph{Lattice (blind).}  The seven sums over the lines of the Fano plane generate a lattice \(\Lambda\) with \(\mathbb Z^7/\Lambda\cong\mathbb Z_2\times\mathbb Z_2\times\mathbb Z_6\) (order \(24\)).
+(b) \emph{Theorem (after the fact, exact for all \(127\) subsets).}  As soon as three of the fields do not lie on one line, exactly those phase combinations are visible in the kernel that the
+\(24\) diagonal automorphisms of \(\mathbb S\) leave fixed; the group is \(\mathbb Z_3\times(\mathbb Z_2)^3\), the \(\mathbb Z_3\) of the copies and the sign changes on the complements of the lines.  If
+all fields lie on one line, only the triple sum is visible.
+(c) The conjecture of the advance note, ``only triple sums and four-sums'', is false: three fields that form no quaternion triple show from degree \(6\) on the doubled difference
+\(2(\alpha_a-\alpha_b)\) and the six-sum \(2(\alpha_a+\alpha_b+\alpha_c)\).  (The error was recognised on paper after the advance note and before the run; stated as such in the note.)
+(d) A four-sum \(\alpha_a+\alpha_b-\alpha_c-\alpha_d\) is the difference of two line sums through a common direction; there are \(21\); they have charge \(0\) under the common rotation.
+(e) \emph{Mixing (blind).}  All sums of charge \(0\) are independent of the common offset \(\varphi\); at the register point their values are multiples of \(\pi/12\).  \(\varphi\) appears only in
+sums of charge \(3\) or \(6\).  Four-sums cannot fix \(\varphi\).
+(f) The setting ``common offset'' of r81.4 reads: the offset is one phase of \(\mathbb C^7\) against the kernel.  A restatement, not a reason.
+\emph{Verdict} by the advance rule: refuted (the conjecture); the theorem (b) replaces it.
+
+\subsection*{v4.10.0-r82 is the offset a spread? (H292, H294)}
+\label{subsec:v4100-r82-spread}
+
+\paragraph{Theoremlet v4.10.0-r82.11 (H292, k509; Python and Wolfram; candidates blind, theorems not blind; question of the author; refuted: the kernel does not sit at \(45^\circ\) only with some probability).}
+Kernel angle \(\kappa=\pi/4-\varepsilon\) with a distribution; the direction phase follows with a coupling \(m\) (\(\tfrac13\) for the rigid family of H247; \(1,2,3\) for monomials of r82.9); three
+readings (field mean, superposition of amplitudes, mixture of masses).
+(a) A symmetric spread around \(45^\circ\) produces no \(\varphi\) at all in the field mean and in the superposition.
+(b) Koide keeps the kernel sharp: \(|K-\tfrac23|\le2\sigma_K\) allows a spread of at most \(0.32^\circ\) (superposition) or \(0.08^\circ\) (mixture); the offset of the direction is \(2.27^\circ\).
+(c) One-sided means violating Koide: \(K-\tfrac23=-\tfrac{2}{3m}\varphi\) to leading order, \(1700\) to \(12\,500\,\sigma_K\).
+(d) \emph{Blind:} \(5984\) distributions fixed beforehand (\(16\) positions, \(23\) weights) and \(2560\) candidates with \(\beta_{\rm sym}\) as the probability: no hit; the number in the \(1\%\) window for
+\(\varphi\) (\(14\)) is at chance level (\(9\) to \(10\) expected), all with \(K\) between \(0.49\) and \(0.65\).
+\emph{Verdict:} refuted.  New necessary condition: whatever produces \(\varphi\) must leave the kernel within \(0.3^\circ\) of \(45^\circ\), i.e.\ be a pure rotation of the direction.
+
+\paragraph{Theoremlet v4.10.0-r82.12 (H294, k511, k511c; Python and Wolfram; candidates blind; refuted: a mixture of the direction phase does not give \(\varphi\) either; the charged-lepton spectrum is an extreme point).}
+Kernel fixed at \(45^\circ\), direction phase \(\delta\) distributed.
+(a) Field mean: \(K-\tfrac23=-(1-B^2)/3\) with the modulus \(B\) of the mean phase factor; two phases may differ by at most \(0.32^\circ\).
+(b) Mixture of masses: the spectrum depends only on \(c=\sqrt2\langle e^{i\delta}\rangle+\tfrac12\langle e^{-2i\delta}\rangle\).
+(c) \emph{After the fact, exact.}  The curve of the pure phases touches the triangle \(m_k\ge0\) exactly at the trees \(\pm\pi/12\) of the Im sector and is convex outwards in between
+(curvature \(\sqrt2\cos3\delta\)).  Every point with \(|\delta|<\pi/12\) is an extreme point of the set of all mixtures: the spectrum of the charged leptons (\(\delta=12.73^\circ\)) cannot be written
+as a mixture over the direction phase by any distribution.  (The advance note had expected a family of exact mixtures; that was wrong for the Im sector and is corrected in the result note.)
+(d) \emph{Blind:} no hit in \(300\) grid pairs, \(552\) fixed weights, \(300\) uniform distributions and \(1656\) normalised superpositions.
+\emph{Verdict:} refuted.  With r82.11: kernel and direction of the charged leptons are sharp; \(\varphi\) is a fixed rotation angle, not a blur, and stays a measured number.
+
+\subsection*{v4.10.0-r82 the sign bit and the position of the generations (H293, H295)}
+\label{subsec:v4100-r82-position}
+
+\paragraph{Theoremlet v4.10.0-r82.13 (H293, k510; Wolfram symbolic in \(\delta\), Python; solvability and the expected sign not blind, robustness and intermediate positions blind; partly holds).}
+Generation fields \(U_k=u(2\pi k/3-\delta,n_k)\) with orthonormal \(n_k\in\operatorname{Im}\mathbb O\).  Edge currents as commutators (the rule of H264 applied to the fields),
+\(Y_{ab}=\tfrac12[U_a,U_b]=u(2\pi c/3+2\delta,\;n_a\times n_b)\), \(c\) the third index.  Dictionary \(j_{ab}\leftrightarrow\sigma Y_{ab}\) with one sign \(\sigma\); test equation as in H269 (r78),
+\([\sigma Y_e,\sigma Y_f]=\lambda\,c_{ef}{}^{g}\,\sigma\,(2G)Y_g\) with the structure constants of \(j_{ab}=i(E_{ab}-E_{ba})\) and one \(\lambda>0\).  Two positions: (G) the \(n_k\) on a line of the Fano
+plane (a quaternion triple, the tacit choice so far), (N) not on a line.
+(a) \emph{Exact.}  For both positions the squared residue is \(\cos^26\delta\) and \(\sigma\lambda=+2\sin6\delta\) for (N), \(-2\sin6\delta\) for (G).  The representation exists exactly at
+\(\delta=\pi/12+n\pi/6\), with \(\lambda=2\); this contains the tree \(\pi/12\) of the Im sector.
+(b) \emph{Blind.}  At \(\delta=+\pi/12\): \(\sigma=+1\) in all \(1344\) cases of (N) (\(28\) triples, \(6\) orders, \(8\) sign patterns) and \(\sigma=-1\) in all \(336\) cases of (G).  The handedness
+\(\tau\) on which the bit hung in H269 drops out: the currents are bilinear in the fields, and the handedness of the current triple follows from the product
+(\((n_1n_2)(n_0n_2)=+n_0n_1\) for (N), \(-n_0n_1\) for (G)).
+(c) \emph{Blind.}  For \(n_2=\cos\chi\,\tau n_0n_1+\sin\chi\,e_\perp\) the smallest residue over all \(\delta\) is \(|\sin2\chi|\): solutions exist only at the two ends.
+(d) \emph{Blind.}  Numbering the copies in the opposite sense and the opposite algebra at fixed \(G\) do not flip \(\sigma\); \(\delta\to-\delta\) (the binding \(s\,\operatorname{sign}\delta_e\) of
+H268) and \(i:=-2G\) do.
+(e) At the measured phase \(\delta_e=\pi/12-\varphi\) the residue is \(\sin6\varphi=0.2352\) and the sign stays unique.
+\emph{After the fact (observed only):} fields at the tree \(\pi/12\) of the Im sector have currents at \(|2\delta|=\pi/6\), the tree of the Re sector (H173) and the condition of H269; the two
+trees stand to each other as field to current.  No derivation of the pair.
+\emph{Verdict:} partly holds (the choice \(i:=\pm2G\) of (d) remained; see r82.14).
+
+\paragraph{Theoremlet v4.10.0-r82.14 (H295, k512; Wolfram symbolic, Python; mostly not blind, expectations written down beforehand; holds in the sense ``compatible'').}
+(a) On the \(14\) directions \(L(e_8)=2G=-R(e_8)\) exactly.  If one operator \(I\) generates the Brannen phase (fields \(\exp(\delta I)U_k(0)\)) and is the flavour \(i\) (a
+\(\mathbb C\)-linear dictionary, as in the model, which has one \(i\)), then \(\sigma\lambda=+2\sin6\delta\) for (N) and \(-2\sin6\delta\) for (G), the same for \(I=L(e_8)\) and \(I=R(e_8)\), in
+all \(1344\) and \(336\) cases.  Only the mixed pairings (phase with \(I\), algebra with \(-I\); an antilinear dictionary) flip the sign; the variant \(i:=-2G\) of r82.13(d) was such a pairing.
+Hence under a \(\mathbb C\)-linear dictionary \(\sigma=+1\) for (N) and \(\sigma=-1\) for (G), with no residual sign; the left/right question of H264--H267 drops out here.
+(b) \(\sigma\) does not depend on the bijection \(\pi\) place \(\to\) copy (all six give the same); H265 (\(\pi=\mathrm{id}\) from \(\hat N\) and the node copy) is untouched.
+(c) \emph{The kernel definition of H242.}  With \(K_1=Y_{12}\), \(K_2=Y_{02}\), \(K_3=Y_{01}\), exactly and cyclically,
+\[
+K_aK_b=\ell\,\bigl(\cos6\delta\,K_c+\sin6\delta\,(2G)K_c\bigr)=\ell\,\exp(6\delta\cdot2G)\,K_c,\qquad \ell=+1\ \text{for (N)},\ -1\ \text{for (G)} .
+\]
+At \(\delta=0\) this is the old definition \(K_3=K_1K_2\); at the tree \(\pi/12\) it is the same definition with the flavour \(i\) in front.  The closing residue as a quaternion algebra is
+\(|\sin6\delta|\).  In position (N) the kernel line of H242 is the line of the \emph{currents}; the generations stand on three of the four directions of its complement.
+(d) \emph{No fourth generation.}  A fourth field on the fourth direction \(n_3=(n_0n_1)n_2\) gives a representation of \(\mathfrak{so}(4)\) for no phase: the squared residue is \(\tfrac{17}{18}\)
+exactly, independent of that phase.  (After the fact: four fields with one common phase would represent \(\mathfrak{so}(4)\); the copy spacing \(2\pi/3\) excludes the fourth.)
+(e) \emph{Report.}  At the tree the kernel shows the angle \(3\delta=45^\circ\) from degree \(3\) on for (G); for (N) nothing up to degree \(5\) and \(6\delta=90^\circ\) (besides \(60^\circ\),
+\(120^\circ\)) from degree \(6\) on, as r82.10(c) says.  The two positions differ in a second quantity that does not use the bit.
+\emph{Verdict:} holds (compatible).  The position itself is not derived.
+
+\paragraph{Remark v4.10.0-r82.15 (what this means for setting S\(\hat A\); no register change).}
+Under the premises ``edge currents are the commutators of the generation fields'' and ``the dictionary is \(\mathbb C\)-linear'', the perturbation sign \(s=+1\) of the register (r81.2) is
+equivalent to one geometric statement: \emph{the three generations do not stand on one line of the Fano plane} (position (N)).  Handedness, order, signs of the directions, numbering of
+the copies, the bijection \(\pi\) and left/right have no influence.
+\emph{Limits.}  (i) Position (N) is set, not derived; nothing in the stock places the generations on a line or off one.  (ii) The invariant \(\hat A\) of r81.2 is defined through the
+product \((F_0F_1)F_2\) of three copy parts on a line; for position (N) that product has no kernel part.  What r81.2 and this remark share is the value \(s=+1\), not the formula for
+\(\hat A\).  For the tension of r81.2 with the H242 orientation, (c) of r82.14 offers a reading: the H242 line is the line of the currents.  (iii) The value \(s=+1\) was read off the data
+(r81.2); the position (N) is therefore fitted to the same data and counts as no passed prediction.  (iv) The test equation is a criterion taken from H269, not a part of the field
+equation.
+\emph{Register.}  The register of v5.7.0 is published and unchanged.  Whether a later register names ``position (N)'' in place of S\(\hat A\) as the setting behind \(s=+1\) is a decision of
+the author for that version; values would not move.  OP4 stays open.
+
+\paragraph{Addendum v4.10.0-r82.16 (H283, k500; Python and Wolfram; part A not blind, part B blind only in a restricted sense; refuted: the pitch of the rippled wall gives no scale).}
+Added to the layer after it was written; the advance note was committed before the computation.  Question: the rippled wall of r81.7c at \(K=2\) has a pitch of \(2\pi/\ln3=5.72\) wall depths,
+the first length in the model.  Does it give a scale for masses or for \(\Lambda\)?
+(a) \emph{Exact (sympy and Wolfram, null residue).}  With mirror strength \(m\) the reading of the wall is \(m\tanh(qs)/q\) with \(q^2=m^2-K^2/4\).  Under \(s\mapsto\lambda s\), \(m\mapsto m/\lambda\),
+\(K\mapsto K/\lambda\) the ratio, \(u_{\rm eff}^2/m^2\), the turning angle and pitch times \(m\) stay exactly the same.  The pitch is \(\pi/m\): \(\pi\) times the unit of the wall, which has no value
+in the stock (r56, r64).  It is no length of its own and contains no new number (\(\pi\) is the setting \(K=2\) written as a length; \(2\pi/\ln3\) joins it with the depth \(\tfrac12\ln3\) of r81.5).
+The limit of r56 is not touched.
+(b) \emph{Dimensionless hierarchies (list of \(36\) comparisons fixed beforehand).}  Powers and exponentials of \(\pi\) and \(2\pi/\ln3\) against lepton mass ratios, \(\ln(M_{\rm Pl}/v)\) and
+\(\ln(\Lambda\ell_P^2)\): no hit (closest \((2\pi/\ln3)^3=187\) against \(m_\mu/m_e=207\)); modes along the helix have mass ratios \(2n\) only.
+\emph{After the fact:} \(49\) turns would meet \(\ln(\Lambda\ell_P^2)\) only with \(K=2.00276\); a free integer, adjustable, no prediction.
+\emph{Verdict:} refuted.  r56 stands; the open question of r81.7c (what ties the turning rate to the mirror strength) is unchanged.
+
+\subsection*{v4.10.0-r82 derived, set, after the fact}
+\label{subsec:v4100-r82-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+H281 & sector exchange as a wall operation in \(16\) embeddings; \(K=2\cos2\varphi\) for assignment (c) & embedding; generator at the wall; normalisation & mostly not blind\\
+H282 & two read-outs, factor \(2\) at \(u^2=0\); values \(0.548959\), \(0.537511\) & admissibility conditions of the read-outs & mostly not blind\\
+H284 & \(u^2=m^2-K^2/4\); edge of stability with kink for \(b/a>4m\) (infinite circular helix) & cost of the twist; ``smallest twist'' & bound \(K\ge2m\) after the fact\\
+H285 & routes of r70 as M\"obius maps; their generators are the wall algebra; \(B/A>-0.3018\) & pure state of the same height after each step; equal weights & mostly not blind\\
+H286 & wall algebra \(=\) velocity gradients, \(Q=-u^2\); no-slip gives \(u^2=0\); relaxation to \(u^2=\nu^2\) & flow reading; viscosity, drive, damping (not in the stock) & mostly not blind; relaxation blind\\
+H287 & equivalence up to three walls; sedenion zero divisor \(=\) rotation with resting subspace; \(M^3=0\) for \(336\) pairs & a zero divisor as the wall to M (not given) & expectation ``refuted''; (c) blind\\
+H288 & \(G=-L(e_8)(\tfrac12+J)\), rapidity \(\tfrac12\ln3\); weights \(\tfrac12:1\) unique in \(28\) patterns; \(-G^2=2C+\tfrac14\) & the wall to M carries the rapidity of \(G\); \(u^2=0\) & identity not blind\\
+H283 & invariance of all wall readings under rescaling; pitch \(=\pi/m\); no hit in \(36\) comparisons & model of r81.7c; \(K=2\); depth \(\tfrac12\ln3\); bridge mechanisms & part A not blind; \(K=2.00276\) after the fact\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+H289 & \(\mathfrak{sl}(2)\) triple; resting rest \(=\) kernel; levels per number of walls; \(\mathfrak{sl}(7,\mathbb C)\) & none for the structure; the shear as wall to M is not given & \(\mathbb C^7\) reading and \(\mathfrak{sl}(7,\mathbb C)\) after the fact\\
+H290 & product formula; real forms at \(k\pi/3\); \(S_3\); \(G=-\tfrac i2\), \(-\tfrac{3i}2\); kernel at \(\pm45^\circ\); empty candidate set for \(\varphi\) & identification \(e_8=i\); register point of the two lepton fields & copies, \(S_3\) and \(G\) known before (not blind); candidate set blind\\
+H291 & lattice \(\Lambda\), \(\mathbb Z^7/\Lambda\); visibility theorem for all \(127\) subsets; charge-\(0\) sums blind to \(\varphi\) & fields along the seven units; Brannen assignment for the mixing part & theorem after the fact; conjecture refuted before the run\\
+H292 & no \(\varphi\) from a symmetric spread; Koide bound \(0.32^\circ\), \(0.08^\circ\); no hit in \(5984+2560\) candidates & three readings; coupling \(m\); candidate lists & theorems not blind\\
+H294 & \(K-\tfrac23=-(1-B^2)/3\); extreme-point property for \(|\delta|<\pi/12\); no hit & three readings; candidate lists & extreme-point property after the fact\\
+H293 & residue\(^2=\cos^26\delta\); \(\sigma=+1\) for (N) (\(1344\)), \(-1\) for (G) (\(336\)); \(|\sin2\chi|\) in between & currents \(=\) commutators of the fields; \(i:=2G\); test equation; \(s=\sigma\); position & solvability and expected sign not blind; field--current remark after the fact\\
+H295 & \(L(e_8)=2G=-R(e_8)\); \(\sigma\) independent of \(L/R\) and of \(\pi\); \(K_aK_b=\ell\exp(6\delta\cdot2G)K_c\); \(\mathfrak{so}(4)\) residue\(^2=\tfrac{17}{18}\) & \(\mathbb C\)-linear dictionary; position (N) & mostly not blind\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r82 frames}
+\label{subsec:v4100-r82-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+\(m_W\), corridor of \(\beta_{\rm sym}\), lepton masses, Koide \(K\), mixing angles & M & compared with data in M, as in the source notes\\
+height line \(t=\tan(\theta/2)\) with R, M, P, T (r82.4) & R, M, P, T on one line & the map is the one declared in r70; boost and duality rotation act on it\\
+read-outs of r82.2 & from P and from one side of the wall & two different read-outs, not compared without the factor of r82.2\\
+product formula, visibility theorem, leak shear, position of the generations (structure of \(\mathbb S\)) & no frame & enter M only through the mixing model (r82.13(e), r82.15)\\
+T by \(z\mapsto iz\); time reversal \(z\mapsto\bar z\) & not used & the conjugation of r82.9(b) is the conjugation of \(\mathbb C^7\), not a frame map\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r82 register entries}
+\label{subsec:v4100-r82-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r82\\
+\midrule
+register of v5.7.0 (r80 with r81.8) & unchanged; no row and no value moves\\
+\(m_W\) & unchanged: counting postulate; reading \(\tfrac12\ln3\) stays an alternative reading resting on two settings (\(u^2=0\); the wall to M carries the rapidity of \(G\))\\
+setting \(u^2=0\) (r81.7) & not founded: H284--H287 give four restatements, no reason\\
+input \(\tfrac12\) & identified with the weight of the spin lift in \(G\) (H288); that the wall to M carries it stays set\\
+H281, H282 & partly holds; refuted (read-out independent of \(\varphi\) misses the corridor)\\
+H289 (leak shear) & structure derived (exact); not the wall to M\\
+H283 (pitch as a scale) & refuted; the pitch is \(\pi\) times the unit of the wall, no scale; r56 unchanged\\
+H290 (product formula), H291 (visibility theorem) & derived (exact)\\
+offset \(\varphi\) & measured number; not a spread of kernel or direction (H292, H294 refuted); not fixed by phase sums (H290, H291)\\
+setting S\(\hat A\) (\(s=+1\)) & set; under r82.15 equivalent to position (N), which is set as well\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r82 notes}
+\label{subsec:v4100-r82-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{sektor\_\allowbreak seite\_\allowbreak h281/} (\texttt{k498\_\allowbreak out.txt}, \texttt{k498b\_\allowbreak out.txt}, \texttt{k498c\_\allowbreak out.txt}),
+\texttt{normierung\_\allowbreak lesart\_\allowbreak h282/} (\texttt{k499\_\allowbreak out.txt}, \texttt{k499b\_\allowbreak out.txt}),
+\texttt{ganghoehe\_\allowbreak skala\_\allowbreak h283/} (\texttt{k500\_\allowbreak out.txt}, \texttt{k500b\_\allowbreak out.txt}),
+\texttt{k\_\allowbreak gleich\_\allowbreak 2\_\allowbreak h284/} (\texttt{k501\_\allowbreak out.txt}, \texttt{k501b\_\allowbreak out.txt}),
+\texttt{rand\_\allowbreak der\_\allowbreak stabilitaet\_\allowbreak h285/} (\texttt{k502\_\allowbreak out.txt}, \texttt{k502b\_\allowbreak out.txt}),
+\texttt{stroemungslehre\_\allowbreak h286/} (\texttt{k503\_\allowbreak out.txt}, \texttt{k503b\_\allowbreak out.txt}),
+\texttt{nullteiler\_\allowbreak haftung\_\allowbreak h287/} (\texttt{k504\_\allowbreak out.txt}, \texttt{k504b\_\allowbreak out.txt}),
+\texttt{eingabe\_\allowbreak halb\_\allowbreak h288/} (\texttt{k505\_\allowbreak out.txt}, \texttt{k505b\_\allowbreak out.txt}, \texttt{k505c\_\allowbreak out.txt}),
+\texttt{leck\_\allowbreak scherung\_\allowbreak h289/} (\texttt{k506\_\allowbreak out.txt}, \texttt{k506b\_\allowbreak out.txt}, \texttt{k506c\_\allowbreak out.txt}),
+\texttt{komplexe\_\allowbreak sprache\_\allowbreak h290/} (\texttt{k507\_\allowbreak out.txt}, \texttt{k507b\_\allowbreak out.txt}, \texttt{k507c\_\allowbreak out.txt}),
+\texttt{vierer\_\allowbreak summen\_\allowbreak h291/} (\texttt{k508\_\allowbreak out.txt}, \texttt{k508b\_\allowbreak out.txt}, \texttt{k508c\_\allowbreak out.txt}),
+\texttt{kern\_\allowbreak streuung\_\allowbreak h292/} (\texttt{k509\_\allowbreak out.txt}, \texttt{k509b\_\allowbreak out.txt}, \texttt{k509c\_\allowbreak out.txt}),
+\texttt{lage\_\allowbreak generationen\_\allowbreak h293/} (\texttt{k510\_\allowbreak out.txt}, \texttt{k510b\_\allowbreak out.txt}),
+\texttt{richtung\_\allowbreak mischung\_\allowbreak h294/} (\texttt{k511\_\allowbreak out.txt}, \texttt{k511b\_\allowbreak out.txt}, \texttt{k511c\_\allowbreak out.txt}),
+\texttt{lage\_\allowbreak vertraeglich\_\allowbreak h295/} (\texttt{k512\_\allowbreak out.txt}, \texttt{k512b\_\allowbreak out.txt}).
+Each folder holds the advance note (committed before the computation), the result note and the scripts.  Tools: Python with Wolfram Language cross-checks in all fifteen tests; Qiskit
+and the HDL/MMA comparison are not applicable (no circuit, no RUN\_TAPE, no finite search procedure of the fixed suite).  Balances of the settings are in the result notes of H284, H287,
+H291 and H295.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r82\_\allowbreak wand\_\allowbreak sprache\_\allowbreak lage/}.
+\par}
+
+\subsection*{v4.10.0-r82 ledger and guard update}
+\label{subsec:v4100-r82-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r82}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r82,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r82}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

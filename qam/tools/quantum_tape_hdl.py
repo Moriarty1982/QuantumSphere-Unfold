@@ -10,7 +10,7 @@ from scripts.qsc_audit.tensor_grammar_check import digest_bytes
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 HDL = PROJECT_ROOT / "qam" / "examples" / "coprocessor" / "hdl"
-HDL_SOURCES = tuple(HDL / name for name in ("qstep2.sv", "qtape_core.sv", "qtape_tb.sv"))
+HDL_SOURCES = tuple(HDL / name for name in ("qstep2_projected.sv", "qtape_core.sv", "qtape_tb.sv"))
 STOPS = ("running", "halted", "boundary", "step_limit", "guard", "reject")
 
 

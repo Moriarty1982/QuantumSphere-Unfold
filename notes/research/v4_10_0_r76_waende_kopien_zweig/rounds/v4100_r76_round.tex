@@ -1,0 +1,254 @@
+
+\clearpage
+% ============================================================================
+\section*{v4.10.0-r76 Source-Only: Walls and the Three Copies in the Sedenions, the \(\mathbb Z_3\) Rule, the Mixing Charge and the Branch Sign as a Consequence}
+\addcontentsline{toc}{section}{v4.10.0-r76 Source-Only: Walls and the Three Copies in the Sedenions, the \(\mathbb Z_3\) Rule, the Mixing Charge and the Branch Sign as a Consequence}
+\label{sec:v4100-r76-walls-copies-branch}
+% ============================================================================
+
+\paragraph{Purpose.}
+On 28 November 2026, after layers r74 and r75, one exploration without advance note (k452), nine tests each fixed in an advance note before the
+computation (H237--H245, scripts k453--k458, k460--k462) and one further exploration (k459) followed.  This layer records them.  It adds no new
+computation.  The outcome in one sentence: the higher levels of the tower are further walls around everything below, and the tower stops
+at \(\mathbb O\) as soon as every level is required to have a first-order field equation whose square is the wave equation; the three \(G_2\)-stable
+octonion copies of \(\mathbb S\) (H138) are wave-capable on all of \(\mathbb S\), they are the three minima of a leak energy
+\(L(\theta)=42\sin^2 3\theta\), and their products follow a \(\mathbb Z_3\) rule \(k_1+k_2+k_3\equiv0\pmod 3\) (the old kernel definition in \(\mathbb S\));
+a reading of \(\mathbb S\) as two parity groups of eight fails, the offset \(\varphi\) is not a small \(\mathbb Z_3\) breaking, the tree of the mixing is
+not \(\mathbb Z_3\)-closed, and the sign of the branch choice, until now a setting of the author, follows from two validity conditions that are already in the model.
+It is the last point that changes the status of an entry of the register r75 (r76.10).  Names follow r69: rest frame R (formerly reference frame),
+matter frame M, dual frame T (formerly tachyon frame), light point P (formerly photon eigenframe); Re sector (neutral leptons, \(c=0\)) and
+Im sector (charged leptons, \(c=1\)), under H99.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v4.10.0-r76 layer is source-only.  It does not build a PDF, does not assign a new DOI,
+and does not authorize a public release.  The v5.6.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24632437}{10.5281/zenodo.24632437} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+
+\subsection*{v4.10.0-r76 results}
+\label{subsec:v4100-r76-results}
+
+\paragraph{Theoremlet v4.10.0-r76.1 (k452, exploration, not blind: the levels as walls and the stop at \(\mathbb O\)).}
+Read the doubling \(A_{n+1}=A_n\oplus A_n\ell\) as a pair (inside, outside) with product \((a,b)(c,d)=(ac+g\,\bar d b,\;da+b\bar c)\) and one sign
+\(g=\ell^2\) per wall.  (a) Up to \(\mathbb O\), exactly one of the \(2^n\) sign sequences gives a division algebra, namely the twist \(g=-1\) at every wall;
+each wall with \(g=+1\) makes the norm indefinite and creates zero divisors.  Each new wall costs one property: order of passage (two walls, \(\mathbb H\)),
+bracketing (three walls, \(\mathbb O\)), intensity (four walls, \(\mathbb S\), zero divisors).  (b) A first-order field equation \(Df=0\),
+\(D=\partial_0+\sum_i e_i\partial_i\) (Cauchy--Riemann, Fueter, octonionic Dirac operator), is a root of the wave equation (\(\bar D D f=\Delta f\) for every
+field) exactly if the left multiplications form a Clifford representation, \(L_iL_j+L_jL_i=-2\delta_{ij}\).  Deviation \(0\) for \(\mathbb C,\mathbb H,\mathbb O\), deviation \(2\) for \(\mathbb S\).
+(c) Equivalent: the wall \(S^{N-1}\) carries a full frame of \(N-1\) nowhere vanishing orthonormal fields only for \(N=1,2,4,8\) (Adams, Hopf invariant one);
+\(S^{15}\) carries \(\rho(16)-1=8\) of \(15\) (Radon--Hurwitz); and the intensity is conserved through all walls (norm multiplicative, Hurwitz) up to \(\mathbb O\).
+Python and Wolfram agree on all common numbers.
+
+\paragraph{Remark v4.10.0-r76.1a (set, derived).}
+\emph{Derived:} (a)--(c) as mathematics.  \emph{Set:} the reading ``each level a further wall''; the twist \(g=-1\) at every wall (the open assumption of k449, now one
+question instead of one per level); that the field value lives in the level itself (with general Clifford algebras there are Dirac operators in every dimension and
+nothing stops, Bott period eight); the Dirac principle (local, causal propagation).  \emph{Found after the fact:} the eight frame fields of \(S^{15}\) agree with the eight
+anticommuting units of k407.  The stop at \(\mathbb O\) therefore holds exactly for the requirement ``field and directions in the same space'' and is not a statement
+about the sedenions alone.  Stable separation (\(g=+1\), k449) leads to split algebras, not to the division tower.
+
+\paragraph{Theoremlet v4.10.0-r76.2 (H237, holds: the three copies are wave-capable on all of \(\mathbb S\)).}
+For each of the three \(G_2\)-stable octonion copies \(V_1,V_2,V_3\) of H138 (\(v=(1,0)\), \((-\tfrac12,\pm\tfrac{\sqrt3}2)\)) the wave defect is
+\(\delta(\operatorname{Im}V_k)=0\) (up to \(2\cdot10^{-16}\)) on all of \(\mathbb S\); with the fourth wall \(\ell=e_8\) each copy forms a full Clifford set of eight directions,
+the maximum \(\rho(16)-1=8\).  Map of \(\mathbb S\) (Python and Wolfram, exact counts): \(15\) subalgebras of dimension \(2\), \(35\) of dimension \(4\), all alternative and
+free of zero divisors; of dimension \(8\), \(8\) octonion algebras (only the inner \(\{e_0,\dots,e_7\}=V_1\) is wave-capable on all of \(\mathbb S\); the other seven only inside themselves)
+and \(7\) quasi-octonion algebras (not alternative, zero divisors); the kernel of all \(15\) directions is \(\operatorname{span}\{1,e_8\}\), the complex plane of the fourth wall.
+\emph{After the fact (not scored, k453c):} the wave condition holds on the whole circle \(U_\theta=\{\cos\theta\,e_i+\sin\theta\,e_{8+i}\}\); \(U_\theta\) is a subalgebra only at
+\(\theta=0^\circ,60^\circ,120^\circ,\dots\), up to the sign of \(v\) the three copies.  The field equation does not select the copies; the number three comes from closure as an algebra (H138).
+The tower stops at the directions (never more than eight), not at the field values.  That the copies are generations (H140--H143) is not shown.
+
+\paragraph{Theoremlet v4.10.0-r76.3 (H238, holds: leak energy on the circle).}
+For a self-interacting quadratic field in \(\operatorname{span}\{1,U_\theta\}\) the leak energy \(L(\theta)=\sum_{a,b}\|P^\perp_\theta(u_au_b)\|^2\) is exactly
+\(L(\theta)=42\sin^2 3\theta\) (Python residual \(9.2\cdot10^{-14}\) on 360 angles, only Fourier modes \(0\) and \(6\); Wolfram symbolic zero residual).
+There are exactly three minimum classes \((\theta\bmod\pi)\) at \(0^\circ,60^\circ,120^\circ\), the three copies, all non-degenerate (\(L''=756=18\cdot42\)).
+Part B (identity, not blind): the overlap is \(\cos(\theta-\theta_k)\), and for \(F=1+w\cdot(\text{direction at }\theta)\) the Koide quantity is \(K=(2+w^2)/6\) for every \(\theta\),
+so \(K=\tfrac23\) exactly for \(w=\sqrt2\) (the Brannen form); the reason for \(w=\sqrt2\) is not derived.
+Part C (blind, criterion missed): the measured phases lie off the minima, \(L/\max=0.382\) (\(\delta_{\rm Im}\), \(12.73^\circ\) on the circle) and \(0.986\)
+(\(\delta_{\rm Re}\), \(27.73^\circ\)); the position on the circle still needs its own quantity, as \(\varphi\) did.  \emph{After the fact:} the tree positions \(\pi/12\) and \(\pi/6\)
+sit exactly at the middle and at the maximum of the leak energy (\(L/\max=\tfrac12\) and \(1\)); a meaning is open.
+\emph{Set:} the energy itself (chosen, natural, another interaction could give other weights).
+
+\paragraph{Theoremlet v4.10.0-r76.4 (H239, H240: two parity groups of eight do not exist).}
+Translation (set): code \(C_x=\operatorname{im}L_x\) of a zero divisor \(x\), plates = basis units, failure = erasure.  \(\operatorname{rank}L_x=12\) for all \(84\) basis diagonals
+and all \(200\) general zero divisors (capacity \(12/16=6/8\), holds).  Against ``twice RAID-Z2'': \(\dim(C_x\cap\text{lower})=\dim(C_x\cap\text{upper})=4\), not \(6\), the generic position
+\(12+8-16\); no splitting \(6+6\) at any of the \(6435\) divisions (general zero divisors, five samples), and \(0\) of \(2000\) random \(12\)-dimensional subspaces split at the wall.
+Matroid components (H240): basis zero divisors \(8\times[1,1,1]+4\times[2,1,2]\) (eight unprotected plates, four mirror pairs); general ones \(2\times[1,1,1]+1\times[14,10,5]\)
+(\(e_0\) and \(e_8\) unprotected, the rest one MDS block).  In \(G_2\)-adapted coordinates all \(200\) have the form of \((e_1+e_{10})/\sqrt2\).
+\(L_x\) is block diagonal: invertible on \(\mathbb H_x\oplus\mathbb H_xe_8\) (\(\mathbb H_x=\operatorname{span}\{1,a,b,ab\}\); everything passes, no protection) and of rank \(4\) on the
+complement (which holds the whole kernel).  \emph{Correction to H239 (append-only):} the statement that the code is ``much weaker than a random code'' is more exactly: all non-recoverable
+erasure sets (\(2,29,196,819\) of sizes \(1\)--\(4\)) contain \(e_0\) or \(e_8\); without these two plates the code is MDS \([14,10,5]\) in standard coordinates.
+Verdict by the wording of the advance notes: partly holds (the number, not the parity structure).  Standard coordinates are not \(G_2\)-invariant;
+that the block \(\mathbb H_x\oplus\mathbb H_xe_8\) means something physical (charge or spin part) is not examined.  Other translations (right multiplication, \(G_2\)-invariant coordinates)
+and non-coordinate codes were not examined.
+
+\paragraph{Theoremlet v4.10.0-r76.5 (H241, holds, not blind: the copies as \(\mathbb Z_3\)-XOR).}
+(a) The plain block \(B_x=\mathbb H_x\oplus\mathbb H_xe_8\) meets each copy in dimension \(4\) (all \(284\) zero divisors, Wolfram exact); it is itself an octonion algebra containing \(e_8\)
+(for basis zero divisors one of the seven octonion algebras with \(e_8\)).  (b) \(e_ie_j=\pm e_{i\oplus j}\) for all \(256\) pairs (index XOR with sign, not blind); the \(15\) eight-dimensional basis subalgebras form \(35\)
+pencils of three with \(H_1\triangle H_2=\) complement of \(H_3\); types \(7\times(O,O,O)\), \(7\times(O,O,Q)\), \(21\times(O,Q,Q)\) (blind), the seven pure pencils are the lines of a Fano plane.
+(c) \(u_1(q)+u_2(q)+u_3(q)=0\) for every \(q\) exactly (\(v_1+v_2+v_3=0\); \(0\) of \(10\,000\) random angle triples); each \(q\mapsto u_k(q)\) is an isomorphism of \(\mathbb O\).
+(d) \emph{After the fact, symbolically proved (k457b):} for \(u_\alpha(p)=(\cos\alpha\,p,\sin\alpha\,p)\)
+\[
+u_\alpha(p)\,u_\beta(q)=-(p\cdot q)\bigl[\cos(\beta-\alpha)+\sin(\beta-\alpha)e_8\bigr]+u_{-(\alpha+\beta)}(p\times q).
+\]
+For copies this gives the table \(V_1V_1\to V_1\), \(V_1V_2\to V_3\), \(V_1V_3\to V_2\), \(V_2V_2\to V_2\), \(V_2V_3\to V_1\), \(V_3V_3\to V_3\), that is \(k_1+k_2+k_3\equiv0\pmod3\), as the basis
+follows \(i\oplus j\oplus k=0\) in \((\mathbb Z_2)^4\).  It also explains H238 analytically: a product in \(U_\theta\) lands in \(U_{-2\theta}\), the outside part is \(\sin^2 3\theta\), and \(42=7\cdot6\)
+counts the ordered pairs of distinct units.  \emph{Set:} the reading ``XOR'' for linear parity and for the product law.  Whether the \(\mathbb Z_3\) law means anything physical (it has the form of a
+generation rule) is not shown.
+
+\paragraph{Theoremlet v4.10.0-r76.6 (H242, holds, not blind: the old kernel definition inside \(\mathbb S\)).}
+The kernel definition of the Companion (\(q=it+z_1e_1+z_2e_2+z_3e_3\), \(e_3:=e_1e_2\), complex \(z_k\); matter \(K_1\), tachyon (dual) \(K_2=JK_1\), photon \(K_3=e_1e_2\)) survives the embedding
+(\(i\mapsto\) wall \(e_8\), set): \(K_3:=K_1K_2\) stands exactly perpendicular to \(K_1,K_2\) for all phases and has phase \(\alpha_3=-(\alpha_1+\alpha_2)\) (symbolic).  The closing residue of
+\(\operatorname{span}\{1,K_1,K_2,K_3\}\) is exactly \(|\sin(\alpha_1+\alpha_2+\alpha_3)|\) (Wolfram symbolic; Python \(2000\) triples; \(0\) of \(2000\) random triples close), so the triple is a quaternion
+subalgebra exactly for \(\alpha_1+\alpha_2+\alpha_3\equiv0\pmod\pi\); with a common phase this happens at \(0^\circ,60^\circ,120^\circ\), the three copies.  Of the \(27\) assignments of copies to
+the three kernels exactly \(9\) close, those with \(g_1+g_2+g_3\equiv0\pmod 3\) (\(3\) with all in one copy, \(6\) with one in each).  Report only: the old sector assignment with \(J=i\) is the triple
+\((0^\circ,90^\circ,90^\circ)\), which closes but is not a triple of copies; the Brannen phases \(-\delta+2\pi k/3\) are a one-in-each assignment shifted by \(\delta\), closing residue
+\(|\sin3\delta|=0.618\) (Im) and \(0.993\) (Re).  Open: that this \(\mathbb Z_3\) charge is the generation number (masses, mixing and a reason that each kernel carries a copy are missing).
+
+\paragraph{Theoremlet v4.10.0-r76.7 (k459, exploration, not blind: \(\varphi\) is not a small \(\mathbb Z_3\) breaking).}
+The closed positions (\(3\delta\equiv0\bmod\pi\)) lie \(12.73^\circ\) (Im) and \(27.73^\circ\) (Re) from the measured phases, while \(\varphi\) is only \(2.27^\circ\); already the offset-free tree positions
+\(\pi/12,\pi/6\) break \(\mathbb Z_3\) strongly (\(|\sin3\delta|=0.707,1\)); the closing break measures the base position, not \(\varphi\).  With the leak energy as potential,
+\(E(\varphi)=w_I\sin^23\delta_{\rm Im}(\varphi)+w_R\sin^23\delta_{\rm Re}(\varphi)\), exactly \(dE/d\varphi=-3(w_I\cos6\varphi+w_R\sin6\varphi)\); equal weights give the minimum at \(\pi/8\)
+(the symmetry point of H225), counting weights \(2:1\) give \(0.339\), \(1:2\) give \(0.446\); for \(\varphi=x=0.0396\) to be stationary one needs \(w_I/w_R=-\tan6x=-0.242\), opposite signs and a ratio without
+visible reason (random weights: \(0.06\,\%\) within \(1\,\%\), the pure window width).  The \(\mathbb Z_3\) structure explains the number three and the form \(2\pi k/3\) of the Brannen phases, not \(\delta\).
+\(\varphi\) stays the one measured number of the lepton picture; the rule of rest of r74.D is unchanged.  \emph{Set:} the leak energy as \(\varphi\) potential and the sector weights.
+
+\paragraph{Theoremlet v4.10.0-r76.8 (H243, H244, partly hold: the \(\mathbb Z_3\) charge at the mixing).}
+Class shares \([W_0,W_1,W_2]\) are Frobenius shares in the \(T\) eigenbasis (charge basis, set; Majorana rule \((i+j)\), Dirac rule \((j-i)\); exact fractions, Python and Wolfram agree).
+(H243) The directions that generate \(\theta_{13}\) are purely charged: the leading offset direction \(b\propto\sqrt x\) has \((0,\tfrac12,\tfrac12)\), and so have \(K_2\) (the mass-preserving
+direction of H206, not blind), S+b and S\(-\)q; this is real structure (in random matrices \(\le10^{-6}\) is rare).  The TM1 tree \(\hat N(\pi/6)\) is \emph{not} closed: \(W_0=\tfrac23\) as for the fixed column
+\(v_0\); criterion A1 (\(W_0=1\)) fails.  The class-\(0\) projection of the tree has \(\sin^2\theta_{12}=\tfrac13\), so this value sits in the charged part of the tree.
+(H244) The occupation \((\tfrac23,\tfrac16,\tfrac16)\) is ``two copies in the same phase''; it does \emph{not} follow from the closing rule of r76.6 (shares depend on the relative phase, the closing rule on the absolute one;
+only \(3\) of \(21\) closing patterns carry it).  Along the tree \(W_0=(9+2c^2)/(9+12b^2+6c^2)\) rises strictly from \(\tfrac59\) at \(\delta=0\) over \(\tfrac{11}{18}\) at \(\pi/12\) to \(\tfrac23\) at \(\pi/6\), where \(b=0\); the only
+zero of \(W_0-\tfrac23\) is \(\pi/6\) (Wolfram Reduce).  The \(\mathbb Z_3\) reading of the point \(\pi/6\) is a reformulation of H173, not a new reason.  Two copies of opposite sign (\(\mathbb Z_6\)) give
+\((0,\tfrac12,\tfrac12)\), the pattern of the \(\theta_{13}\) directions.  OP4 stays open; no verdict H205--H213 and no finding H221--H242 changes; the \(\varphi\) rest rule is untouched.
+
+\paragraph{Theoremlet v4.10.0-r76.9 (H245, holds by the advance criteria, mostly not blind: the branch sign as a consequence).}
+\(\mathbb Z_6=\mathbb Z_3\times\mathbb Z_2\); the \(\mathbb Z_2\) is the opposite phase, on the spectral parameter the reflection \(\delta\to\pi/3-\delta\), which turns \(\cos3\delta\) (roots go to \(2-r\), exact;
+the product of the roots is \(-\tfrac12+\cos3\delta/\sqrt2\), the determinant of H222).  The sign is fixed by two validity conditions that break this \(\mathbb Z_2\): (Im sector) all roots of the
+charged leptons \(\ge0\), exactly for \(\delta\in[0,\pi/12]\) (a root vanishes at \(\pi/12\)); (Re sector) \(\hat N\) real, \(b^2=\cos\delta(\cos\delta-\sqrt3\sin\delta)/2\ge0\), exactly for \(\delta\in[0,\pi/6]\) (H173).
+Consequences: from \(\pi/6\mp\varphi\) only \(\pi/6-|\varphi|\) is real (at \(\varphi=x\): \(b^2=+0.0350\) against \(-0.0335\)); for \(\varphi\in[-0.06,-0.01]\) the Im sector has no admissible branch, so \(\varphi>0\) is forced,
+which H222 had left open; for \(\varphi\in[0.01,0.06]\) both sectors take exactly the data branch.  The sector exchange \(J\) maps every branch to the branch of the same name and leaves \(\cos3\delta\) invariant
+(exact); \(J\) transfers the sign and does not fix it, as in k436.  Random control (blind): of \(128\) condition rules (root sign pattern per sector, \(\hat N\) real on or off) exactly one chooses the data branches and excludes
+\(\varphi<0\), namely this rule (fraction \(0.0078\le0.1\)).  The branch with a negative root, evaluated with absolute values, gives Koide \(0.4247\) instead of \(\tfrac23\); in the Re sector both branches have a negative root and only the reality
+of \(\hat N\) decides.  \emph{After the fact:} both trees lie at the edge of their range (Im: \(\pi/12\), lightest charged lepton massless at the tree; Re: \(\pi/6\), \(b=0\), tribimaximal); the offset \(\varphi>0\) leads into both ranges.
+\emph{Decision of the author, 28 November 2026, 22:37:} ``carry as a consequence'': the branch sign counts as a \emph{consequence} of the validity conditions \(\sqrt m\ge0\) (Im sector) and \(\hat N\) real (Re sector, H173); the setting
+\(q<0\) is no longer a setting of its own, \(\varphi>0\) follows with it; this replaces the decision of 28 November, 03:27 (``sign = setting'').
+
+\paragraph{Remark v4.10.0-r76.9a (what this does and does not change).}
+No earlier verdict changes: the rule ``larger \(\cos3\delta\)'' of H222 coincides in both sectors with the validity conditions.  The choice is moved, not removed: \(\hat N\) real is a setting of the model since H173, and
+\(\sqrt m\ge0\) is the usual reading of the measured quantity under which the measured Koide relation holds.  No new input enters.  \(\varphi\) itself, \(\mu_e\), \(\mu_\nu\), \(K=\tfrac23\) and the sector assignment (H99) are unchanged.
+
+\subsection*{v4.10.0-r76 update of the register r75}
+\label{subsec:v4100-r76-register-update}
+
+Rule r75.1(c) applies: a correction is made only in a new version, with a stated reason; here the reason is progress of the model (r76.9), not a readjustment after a measurement.  The register of v5.6.0 stays visible as published;
+the following rows are read from this layer on.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+entry & class in r75 (v5.6.0) & class from r76 & reason\\
+\midrule
+r75.2: sign of the branch-choice term & setting (author), \(q\to0^-\) from H236 & \emph{consequence} of \(\sqrt m\ge0\) (Im) and \(\hat N\) real (Re, setting H173); \(q\) carries no sign of its own & r76.9, author decision 28 Nov 2026, 22:37\\
+r75.2: \(\varphi\) & measured input & measured input; its sign \(\varphi>0\) now follows & r76.9\\
+r75.4, H227, column ``set'': ``branch sign (author)'' & set & removed from ``set''; listed under ``derived as consequence of the validity conditions'' & r76.9\\
+r75.3: values, sources, dates, deciding data, refutation criteria & as printed & unchanged: \(\sum m_\nu=59.30\pm0.24\) meV, normal ordering, \(m_1,m_2,m_3\), \(m_\beta\), \(m_{\beta\beta}\) and all other rows & no number moves\\
+r75.4: all other rows & as printed & unchanged & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The version that was fixed before a measurement counts as the test (r75.1(d)); since no predicted value, no criterion and no date changes, v5.6.0 remains the reference for H227 and the other rows.  Honest limit: the branch sign is
+a consequence \emph{given} the two validity conditions; the condition \(\hat N\) real is itself set.  New in this layer are no predictions with a measurable consequence; r76.2--r76.8 state structure of \(\mathbb S\), not values for experiments.
+
+\subsection*{v4.10.0-r76 derived, set, after the fact}
+\label{subsec:v4100-r76-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+item & derived (mathematics, checked twice) & set & after the fact\\
+\midrule
+k452 & division only with twist at every wall; Clifford condition holds to \(\mathbb O\), fails at \(\mathbb S\); frames only for \(N=1,2,4,8\); \(\dim\operatorname{Der}=0,0,3,14,14\) & wall reading; twist \(g=-1\); field in the level itself; Dirac principle & eight frame fields \(=\) eight anticommuting units (k407)\\
+H237 & \(\delta=0\) on all of \(\mathbb S\) for the three copies; map \(15/35/15\); \(8\) octonion, \(7\) quasi-octonion; kernel \(\operatorname{span}\{1,e_8\}\) & field equation \(D=\partial_0+\sum u_a\partial_a\); stability \(=\bar DD=\Delta\) & circle \(U_\theta\); the field equation does not select the copies\\
+H238 & \(L=42\sin^23\theta\); three non-degenerate minima; \(K=(2+w^2)/6\) & the energy; field in \(\operatorname{span}\{1,U_\theta\}\) & tree positions at middle and maximum of \(L\); \(w=\sqrt2\) not derived\\
+H239, H240 & ranks, positions at the wall, components, block structure, correction of H239 & translation code \(=\operatorname{im}L_x\), plates \(=\) basis units & block \(\mathbb H_x\oplus\mathbb H_xe_8\) in adapted coordinates\\
+H241 & product rule, \(\mathbb Z_3\) law, \(B_x\), H238 analytic & reading ``XOR''; RAID terms & product rule and \(42=7\cdot6\) found while computing\\
+H242 & closing residue \(|\sin\sum\alpha|\); \(9\) of \(27\) & embedding \(i\mapsto e_8\); \(e_3=e_1e_2\) in \(\mathbb O\) & relation to old sectors with \(J=i\)\\
+k459 & \(dE/d\varphi\); extrema; needed ratio \(-\tan6x\) & leak energy as \(\varphi\) potential; weights & ---\\
+H243, H244 & class shares, \(W_0(b,c)\), zero at \(\pi/6\) & charge basis \(=T\) eigenbasis; rules; phases & reading of \(\theta_{13}\) as charge excitation (not tested)\\
+H245 & regions, reflection, invariance under \(J\), branch choice for \(\varphi>0\) & \(\hat N\) real (H173); \(\sqrt m\ge0\) as reading & trees at the edge of the ranges\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r76 frames}
+\label{subsec:v4100-r76-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+r76.1--r76.6 (walls, copies, leak energy, RAID translation, XOR, kernel) & no frame & structure of \(\mathbb S\); no comparison with data\\
+r76.7, r76.9 (\(\varphi\), branch sign) & M & phases and masses as in r73--r75; pole masses and \(\Delta m^2_{31}\) as there\\
+r76.8 (mixing charge) & M, charge basis of the \(T\) eigenvectors & mixing matrix of the tree; no new comparison\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sector exchange (\(\delta\to-\delta\), \(\varphi\to\pi/4-\varphi\), Im \(\leftrightarrow\) Re), the frame exchange \(J\), the dual map \(z\mapsto iz\) and time reversal \(z\mapsto\bar z\) are kept apart (r51, r81).
+
+\subsection*{v4.10.0-r76 register entries}
+\label{subsec:v4100-r76-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v4.10.0-r76\\
+\midrule
+tower stops at \(\mathbb O\) under ``first-order field equation, square \(=\) wave equation'' (r76.1) & derived mathematics under set premises (Dirac principle, field in the level)\\
+three copies wave-capable on \(\mathbb S\); \(L=42\sin^23\theta\); \(\mathbb Z_3\) rule; kernel closure (r76.2--r76.6) & derived; copies \(=\) generations not shown (H140--H143)\\
+RAID readings (r76.4) & partly holds (number, not structure); no physical meaning shown\\
+\(\varphi\) as \(\mathbb Z_3\) breaking (r76.7) & does not hold; \(\varphi\) stays the one measured number\\
+mixing as \(\mathbb Z_3\)-closed tree (r76.8) & does not hold; \(\theta_{13}\) directions purely charged (partly holds)\\
+branch sign (r76.9) & consequence of \(\sqrt m\ge0\) and \(\hat N\) real (author decision 28 Nov 2026, 22:37); \(\varphi>0\) follows\\
+register r75, row ``branch sign'' & read as consequence from r76; no value, criterion or date changes\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v4.10.0-r76 notes}
+\label{subsec:v4100-r76-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{innen\_\allowbreak aussen\_\allowbreak turm\_\allowbreak k452/}, \texttt{sedenion\_\allowbreak bereiche\_\allowbreak h237/}, \texttt{kreis\_\allowbreak energie\_\allowbreak h238/},
+\texttt{raidz2\_\allowbreak sedenion\_\allowbreak h239/}, \texttt{raidz2\_\allowbreak verschaltung\_\allowbreak h240/}, \texttt{xor\_\allowbreak kopien\_\allowbreak h241/},
+\texttt{kernel\_\allowbreak xor\_\allowbreak h242/}, \texttt{z3\_\allowbreak bruch\_\allowbreak phi\_\allowbreak k459/}, \texttt{z3\_\allowbreak mischung\_\allowbreak h243/},
+\texttt{belegung\_\allowbreak h244/}, \texttt{z6\_\allowbreak zweig\_\allowbreak h245/}: advance notes (none for k452 and k459), result notes, scripts \texttt{k452} to \texttt{k462}
+(each with a Wolfram cross-check \texttt{b}; post hoc addenda \texttt{k453c}, \texttt{k455c}, \texttt{k457c}) and their actual outputs.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak r76\_\allowbreak waende\_\allowbreak kopien\_\allowbreak zweig/}.
+Tools: Python and Wolfram Language for every test, exact where stated; no Qiskit (no circuit); no HDL/MMA comparison (no finite search or selection procedure of \texttt{RUN\_TAPE} involved).
+\par}
+
+\subsection*{v4.10.0-r76 ledger and guard update}
+\label{subsec:v4100-r76-ledger-guard}
+
+\[
+R_{\rm chk}^{v4100\text{-}r76}=(1,1,0)
+\]
+for (status recorded; computations checked in the cited scripts with independent Wolfram cross-checks; no new comparison with data: no predicted value changes).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v4100\text{-}r76,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v4100\text{-}r76}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

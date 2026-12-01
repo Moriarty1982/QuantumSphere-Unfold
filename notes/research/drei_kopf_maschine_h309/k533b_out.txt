@@ -1,0 +1,44 @@
+k533b: Wolfram-Gegenprobe zu H309 (ausgewertet am 30.11.2026 ueber den Wolfram-Dienst, da lokal kein Kernel).
+Warnung des Kernels (kein Fehler): Symbol::undefined2 fuer die im selben Aufruf definierten Symbole F und W.
+Rueckgabe (Print-Zeilen):
+
+A1 Summe F01+F12+F20 = 0
+A1 Verschiebung F01(th+2Pi/3) - F12(th) = 0
+A1 Mittelwert von F01 ueber einen Umlauf = 0
+A1 Nullstellen (Paar, Winkel): {{{0, 1}, {Pi/6, (7*Pi)/6}}, {{1, 2}, {Pi/2, (3*Pi)/2}}, {{0, 2}, {(5*Pi)/6, (11*Pi)/6}}}
+A1 Anzahl = 6, Abstaende = {Pi/3, Pi/3, Pi/3, Pi/3, Pi/3}
+A1 Amplitude von F01 = Sqrt[3] (Seite s fuer R = 1)
+A1 alle drei auf einer Linie loesbar? False
+A4 Zopfrelation s1 s2 s1 == s2 s1 s2: True
+A4 (s1 s2)^3 = {{t^3, 0}, {0, t^3}} (voller Twist = t^3 mal Einheit)
+A4 Eigenwerte von s1 s2: {-((-1)^(1/3)*t), (-1)^(2/3)*t}
+A4 t = -1: s1 s2 = {{0, 1}, {-1, 1}}, Det = 1, (s1 s2)^3 = {{-1, 0}, {0, -1}}, Ordnung = 6
+A4 t = -1: Eigenwerte s1 s2 = {(-1)^(1/3), -(-1)^(2/3)}; charakteristisches Polynom 1 - x + x^2 = (x - e^{i Pi/3})(x - e^{-i Pi/3}): True
+   [Lauf 1 dieser Zeile: Vergleich sortierter Listen gab False (Sortierung algebraischer Formen, kein Rechenfehler);
+    ersetzt durch das Polynom; beide Eigenwerte erfuellen (x - e^{i Pi/3})(x - e^{-i Pi/3}) = 0 (Rest 0, 0).]
+A4 t = -1: Delta = s1 s2 s1 = {{0, 1}, {-1, 0}}, Delta^2 = {{-1, 0}, {0, -1}}, Ordnung = 4
+A4 voller Twist bei t = Exp[I al]: Phase 3 al; endliche Ordnung nur fuer al/Pi rational
+A7 n | Fehlwinkel (6-n)Pi/3 | Ecken dreifaerbbar (n gerade) | Spinorphase gegen flach Exp[I (n-6) Pi/6]
+   3 | Pi | False | -I
+   4 | (2*Pi)/3 | True | -(-1)^(2/3)
+   5 | Pi/3 | False | -(-1)^(5/6)
+   6 | 0 | True | 1
+   7 | -1/3*Pi | False | (-1)^(1/6)
+   8 | (-2*Pi)/3 | True | (-1)^(1/3)
+   9 | -Pi | False | I
+   10 | (-4*Pi)/3 | True | (-1)^(2/3)
+   11 | (-5*Pi)/3 | False | (-1)^(5/6)
+   12 | -2*Pi | True | -1
+A7 flach: Rollen um eine Ecke = 3 Schritte zu 2Pi/3 = 2Pi, Spinorphase -1; sechs Schritte 1
+A8 Hoehen bei 30 Grad neben einer Ausnahmelage: {Sqrt[3]/2, 0, -1/2*Sqrt[3]}
+A8 Typ A: Abstand Spitze-Grundlinie = 3/2; Typ B: Linienabstand = Sqrt[3]/2; Verhaeltnis = Sqrt[3], irrational: True
+A9 Koide-Wert der Hoehen: 2/3
+A9 zwei gleiche Hoehen: d == (2*Pi)/3 und d == 0 und d == Pi/3
+A9 Hoehen bei d = Pi/6: {1 + Sqrt[3/2], 1 - Sqrt[3/2], 1} (gleich weit entfernt)
+A9 Abstandsverhaeltnis bei d = Pi/12: 1 + Sqrt[3] = 2.732050808
+A9 Abstandsverhaeltnis 2:1 bei tan d = Sqrt[3]/5, d = 19.106605 Grad
+Kb4 Fall SL, d = 1: groesste Periode = 2 (2 d = 2)
+Kb4 Fall SL, d = 2: groesste Periode = 4 (2 d = 4)
+Kb4 Fall SL, d = 3: groesste Periode = 6 (2 d = 6)
+Kb4 Fall SL, d = 5: groesste Periode = 10 (2 d = 10)
+Kb5 Paar-Schritte gleich CellularAutomaton[110] (16 Zellen, 12 Schritte): True

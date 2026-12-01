@@ -1,0 +1,40 @@
+k508c (H291), Nachtrag, NACHTRAEGLICH
+0. Lambda = {m : m mod 2 im Code der Geraden (16 Woerter, Gewichte [0, 3, 4, 7]), Summe m = 0 mod 3}: geprueft an allen 279936 m mit Eintraegen -2..3: True
+1. Regel fuer alle 127 Teilmengen
+   |S| = 1, liegt auf einer Geraden: 7 Teilmengen; K_S = Geraden-Summen in S: 7 von 7
+   |S| = 2, liegt auf einer Geraden: 21 Teilmengen; K_S = Geraden-Summen in S: 21 von 21
+   |S| = 3, enthaelt drei Punkte nicht auf einer Geraden: 28 Teilmengen; K_S = Lambda geschnitten Z^S: 28 von 28
+   |S| = 3, liegt auf einer Geraden: 7 Teilmengen; K_S = Geraden-Summen in S: 7 von 7
+   |S| = 4, enthaelt drei Punkte nicht auf einer Geraden: 35 Teilmengen; K_S = Lambda geschnitten Z^S: 35 von 35
+   |S| = 5, enthaelt drei Punkte nicht auf einer Geraden: 21 Teilmengen; K_S = Lambda geschnitten Z^S: 21 von 21
+   |S| = 6, enthaelt drei Punkte nicht auf einer Geraden: 7 Teilmengen; K_S = Lambda geschnitten Z^S: 7 von 7
+   |S| = 7, enthaelt drei Punkte nicht auf einer Geraden: 1 Teilmengen; K_S = Lambda geschnitten Z^S: 1 von 1
+   (fuer |S| >= 4 ist der Schnitt ueber die Beschreibung aus 0. gebildet, fuer |S| <= 3 durch Aufzaehlung)
+2. Beispielwoerter, echtes Produkt
+   S = (1, 2, 4): Kern-Moden bis Grad 6 (bis auf Vorzeichen) mit erstem Wort:
+      Grad 6: 2a2 - 2a4                    Ladung +0  Wort (w1 (w2 (w4 (w2 (w1 w4)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 6.7e-16
+      Grad 6: 2a1 - 2a2                    Ladung +0  Wort (w1 (w4 (w2 (w1 (w2 w4)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 5.0e-16
+      Grad 6: 2a1 - 2a4                    Ladung +0  Wort (w1 (w2 (w4 (w1 (w2 w4)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 4.5e-16
+      Grad 6: 2a1 + 2a2 + 2a4              Ladung +6  Wort (w1 (w2 ((w1 w4) (w2 w4))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 1.2e-15
+   S = (1, 2, 4, 7): Kern-Moden bis Grad 6 (bis auf Vorzeichen) mit erstem Wort:
+      Grad 4: a1 - a2 - a4 + a7            Ladung +0  Wort (w1 (w7 (w2 w4)))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 6.1e-16
+      Grad 4: a1 - a2 + a4 - a7            Ladung +0  Wort (w1 (w4 (w2 w7)))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 4.5e-16
+      Grad 4: a1 + a2 - a4 - a7            Ladung +0  Wort (w1 (w2 (w4 w7)))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 4.5e-16
+      Grad 6: 2a4 - 2a7                    Ladung +0  Wort (w1 (w4 (w7 (w4 (w1 w7)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 4.6e-16
+      Grad 6: 2a2 - 2a4                    Ladung +0  Wort (w1 (w2 (w4 (w2 (w1 w4)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 6.7e-16
+      Grad 6: 2a2 - 2a7                    Ladung +0  Wort (w1 (w2 (w7 (w2 (w1 w7)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 2.4e-16
+      Grad 6: 2a2 + 2a4 + 2a7              Ladung +6  Wort (w2 (w4 ((w2 w7) (w4 w7))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 1.4e-15
+      Grad 6: a1 + a2 + a4 + 3a7           Ladung +6  Wort (w1 (w7 ((w2 w7) (w4 w7))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 2.5e-15
+      Grad 6: a1 + a2 + 3a4 + a7           Ladung +6  Wort (w1 (w4 ((w2 w4) (w4 w7))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 6.5e-15
+      Grad 6: a1 + 3a2 + a4 + a7           Ladung +6  Wort (w1 (w2 ((w2 w4) (w2 w7))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 5.2e-15
+      Grad 6: 2a1 - 2a2                    Ladung +0  Wort (w1 (w4 (w2 (w1 (w2 w4)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 5.0e-16
+      Grad 6: 2a1 - 2a4                    Ladung +0  Wort (w1 (w2 (w4 (w1 (w2 w4)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 4.5e-16
+      Grad 6: 2a1 - 2a7                    Ladung +0  Wort (w1 (w2 (w7 (w1 (w2 w7)))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 5.8e-16
+      Grad 6: 2a1 + 2a4 + 2a7              Ladung +6  Wort (w1 (w4 ((w1 w7) (w4 w7))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 4.1e-15
+      Grad 6: 2a1 + 2a2 + 2a7              Ladung +6  Wort (w1 (w2 ((w1 w7) (w2 w7))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 1.4e-15
+      Grad 6: 2a1 + 2a2 + 2a4              Ladung +6  Wort (w1 (w2 ((w1 w4) (w2 w4))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 1.2e-15
+      Grad 6: 3a1 + a2 + a4 + a7           Ladung +6  Wort (w1 (w2 ((w1 w4) (w1 w7))))   |Kern| = 1.000, Phase folgt der Mode: Abweichung 1.2e-15
+3. Brannen-Belegung theta_k = -delta + 2 pi k/3 auf einem Tripel
+   Gerade (1,2,3): sichtbare Vielfache von delta (mit erstem Grad): {3: 3, 6: 6}
+   keine Gerade (1,2,4): sichtbare Vielfache von delta (mit erstem Grad): {6: 6}
+   Werte an den Baeumen: 3 delta = 45 Grad (Im, pi/12) und 90 Grad (Re, pi/6); 6 delta = 90 Grad (Im) und 180 Grad (Re)

@@ -673,5 +673,214 @@
     ],
     "guard": "Sensitivity of the dependent numbers to the reference value of β_sym",
     "obligation": "The σ distances are descriptions of position, not tests. Hit counts of the mask scans change through a raster effect and are not a measure. No statement on the origin of β_sym follows. OP1 remains open."
+  },
+  {
+    "id": "naming-frames-and-lepton-sectors-r69",
+    "path": "notes/research/v4_10_0_r69_namenskonvention/README.md",
+    "title": "Naming convention: rest frame R, matter frame M, dual frame T, light point P; Re and Im sector of the leptons",
+    "excerpt": "Die Buchstaben M, T, P, R und alle bisherigen Namen bleiben gültig; ältere Runden werden nicht",
+    "assumptions": [
+      "Author decision of 26 November 2026; convention only, no computation, no test; the Re/Im sector names apply to leptons only and as a reading under H99."
+    ],
+    "guard": "Naming only; no frame identification derived",
+    "obligation": "Names change no statement and no status. Which frame the data are compared in (M rather than T) is not derived. Earlier layers and published versions are not renamed. OP1-OP5 remain open."
+  },
+  {
+    "id": "op3-common-lepton-offset-is-rotation-angle-h221",
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/skala_zwei_sektoren_h221/Ergebnis_H221_Skala_zwei_Sektoren.md",
+    "title": "The common lepton offset is a scale-free rotation angle; scale and conjugation term are excluded as its universal source",
+    "excerpt": "Der neutrale Sektor schließt Skala und Konjugationsterm als universelle Quelle des Versatzes aus",
+    "assumptions": [
+      "Tree model of H167 written for the Im and Re sector; Brannen form with K = 2/3 under J; circulant sector, tree level, H99; verdict partly (criterion scale free met). Recorded in r73.4."
+    ],
+    "guard": "Value of the rotation angle phi (OP3)",
+    "obligation": "A common rotation chi -> chi + phi shifts both minima exactly by phi for every phi; it does not fix phi. The twofold degeneracy of each minimum is lifted only by the branch choice (H222). OP3 and OP4 remain open."
+  },
+  {
+    "id": "op3-scale-free-branch-choice-cubic-invariant-h222",
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zweigwahl_skalenfrei_h222/Ergebnis_H222_Zweigwahl_skalenfrei.md",
+    "title": "The sign of the cubic spectral invariant cos 3delta (proportional to det Y) chooses the data branch in both lepton sectors without a scale",
+    "excerpt": "Das Vorzeichen der kubischen Spektralinvariante wählt den Zweig in beiden Lepton-Sektoren — ohne Skala",
+    "assumptions": [
+      "Rotation of H221; rule larger cos 3delta for phi = 0.01 to 0.06; part a not blind, b and c partly not blind, d and e blind; recorded in r73.5."
+    ],
+    "guard": "Sign of the branch-choice term (setting of the author)",
+    "obligation": "The sign q < 0 is set by the author (28 November 2026); it follows neither from J, nor from stability, nor from a natural parent term (r73.6). Loosening J at order six would replace it by a rule change and was not adopted (H229, r74.2). OP3 remains open."
+  },
+  {
+    "id": "op3-lepton-angle-stays-measured-r73",
+    "path": "notes/research/v4_10_0_r73_lepton_phase_bilanz/README.md",
+    "title": "The value phi = 0.0395773 of the common lepton angle stays a measured input",
+    "excerpt": "Bilanz: Seit r73.4 sitzt die offene Wahl im Wert von φ.",
+    "assumptions": [
+      "Record round r73 of the tests H213-H227; Wigner rotation (H224), modulus minimum (H225) and simple exchange-breaking terms (H226) give no derivation."
+    ],
+    "guard": "Value of phi (OP3)",
+    "obligation": "phi is the one measured number of the lepton picture; whether it is an equilibrium value or an initial or boundary condition is not decided. OP3 remains open."
+  },
+  {
+    "id": "op3-lepton-mass-balance-neutrino-predictions-h227",
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/massen_bilanz_h227/Ergebnis_H227_Massen_Bilanz.md",
+    "title": "Three numbers carry all six lepton masses; recorded prediction sum m_nu = 59.30 +- 0.24 meV, m_beta = 8.87 meV, m_betabeta 1.29-4.00 meV",
+    "excerpt": "Drei Zahlen tragen alle sechs Leptonenmassen; die absolute Neutrinoskala ist vorhergesagt, das Skalenverhältnis ist frei",
+    "assumptions": [
+      "Inputs phi, mu_e, mu_nu; K = 2/3 under J, Brannen form, H99, branch sign set, normal ordering, pole masses; mu_nu from Delta m^2_31; masses not blind, m_beta and m_betabeta new; verdict partly. Recorded in r73.10 and in the register r75."
+    ],
+    "guard": "Absolute neutrino scale against future data",
+    "obligation": "The predictions are open: a measured sum m_nu < 58 meV or an established inverted ordering refutes the picture. The scale ratio mu_nu/mu_e is not a frame number. OP3 and OP4 remain open."
+  },
+  {
+    "id": "op3-phi-carries-offset-q-only-sign-h236",
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/doppelzaehlung_h236/Ergebnis_H236_Doppelzaehlung.md",
+    "title": "Double counting settled: phi carries the lepton offset, the coefficient q of H167 only the sign of the branch choice",
+    "excerpt": "φ trägt den Versatz, q ist nur ein Vorzeichen. Kein früheres Urteil kippt",
+    "assumptions": [
+      "Tree model of H225, branch after H222 (q < 0), data x and x_nu (H213), pole masses (H214); readings Q and Phi not blind, mixed reading M and part B blind. 2-sigma range q in [-0.029, 0]. Recorded in r74.10."
+    ],
+    "guard": "Value of phi (OP3)",
+    "obligation": "No verdict of H221-H235 changes and the H227 predictions are unaffected. Future computations use q -> 0- with the offset in phi; a finite q would need a justification as a scale part. phi stays a measured input; OP3 remains open."
+  },
+  {
+    "id": "op3-phi-strand-rests-r74",
+    "path": "notes/research/v4_10_0_r74_phi_strang_ruht/README.md",
+    "title": "No route fixes the lepton angle phi (H228-H235); the author leaves phi open and the strand rests",
+    "excerpt": "Autorentscheidung 28.11.2026, 15:41: φ = 0,0395773 bleibt offen (gemessene Eingabe), der",
+    "assumptions": [
+      "Record round r74 of H228-H236 and the exploration k449; no new computation; each cited test with Python and an independent Wolfram cross-check."
+    ],
+    "guard": "Value of phi (OP3)",
+    "obligation": "Asymptote, loosened J, frame transfer, expansion clock, backward search, locking, fine step and Casimir twist do not fix phi; at every equilibrium phi is the mean of the two sector offsets. The strand rests by author decision; OP3 remains open."
+  },
+  {
+    "id": "dated-prediction-register-v560-r75",
+    "path": "notes/research/v4_10_0_r75_vorhersage_register/README.md",
+    "title": "Dated register of the model state and its predictions for version v5.6.0 (Stand 28 November 2026)",
+    "excerpt": "r75 ist das erste Register (für v5.6.0, Version-DOI noch zu reservieren); es gilt als Bezug ab der Veröffentlichung von v5.6.0.",
+    "assumptions": [
+      "Standing rule of the author of 28 November 2026; register only, no computation; values copied from the cited advance and result notes; experiment sensitivities are literature planning values, not recomputed."
+    ],
+    "guard": "Open pre-registered predictions against future data",
+    "obligation": "Criteria and verdicts are those of the source notes; corrections only in a new version with a stated reason, never a readjustment after a measurement. Tests H173-H212 are not yet recorded as a layer. OP1-OP5 remain open."
+  },
+  {
+    "id": "walls-copies-branch-sign-consequence-r76",
+    "path": "notes/research/v4_10_0_r76_waende_kopien_zweig/README.md",
+    "title": "Walls and three copies in the sedenions, the Z3 rule, the mixing charge and the branch sign as a consequence (k452, H237-H245, k459)",
+    "excerpt": "ändert im Vorhersage-Register r75 nur die Einordnung des Zweigvorzeichens",
+    "assumptions": [
+      "Record round r76 of k452, H237-H245 and k459 (PRs #425-#432); no new computation; field value in the level, Dirac principle and twist g = -1 at every wall set (k452); N-hat real set (H173); sqrt(m) >= 0 as reading; author decision 28 Nov 2026, 22:37."
+    ],
+    "guard": "N-hat real (H173) and the reading sqrt(m) >= 0 that now carry the branch sign",
+    "obligation": "The branch sign follows from sqrt(m) >= 0 and N-hat real; N-hat real itself stays a setting. No predicted value, criterion or date of r75 changes. The three copies are not selected by the circle U_theta; phi is no small Z3 breaking. OP1-OP5 remain open."
+  },
+  {
+    "id": "theta12-strand-one-h208-correction-r77",
+    "path": "notes/research/v4_10_0_r77_theta12_korrektur/README.md",
+    "title": "theta_12 strand I: correction of the H208 fork, spin lift on the copy circle, sign of the theta_12 direction (H246-H257)",
+    "excerpt": "Grund: Fehler im Suchumfang von H208, gefunden durch Modellfortschritt (H246), kein Nachjustieren nach einer",
+    "assumptions": [
+      "Record round r77 of H246, H247 and H249-H257 (k463, k464, k466-k474, each with a Wolfram cross-check); no new computation. Correction r77.1a (append-only) of the r75.3/r75.4 row H206-H208; H248 was never assigned."
+    ],
+    "guard": "Position a and strength of the G_anti perturbation (theta_12)",
+    "obligation": "The H208 fork holds only for single directions and pairs and is withdrawn as a structural prediction (error of scope, found through model progress); the minimal prediction sin^2 theta_12 = 0.3195 with K_2 alone stays. With G_anti the angle a is free until it is fixed; sign and strength do not close in r77. OP4 remains open."
+  },
+  {
+    "id": "theta12-strand-two-copy-share-r78",
+    "path": "notes/research/v4_10_0_r78_theta12_kopien_bit/README.md",
+    "title": "theta_12 strand II: copy amplitudes, strength from the copy share 2/3, copy-edge dictionary and the sign bit (H258-H269)",
+    "excerpt": "Regel (iv) entfällt, θ₁₃ wieder Vorhersage",
+    "assumptions": [
+      "Record round r78 of H258-H269 (k475-k486, Python and Wolfram) and the Bilanzen H254-H262 and H263-H265; share 2/3 (H261), dictionary copy k <-> edge opposite site k (H263), copy = generation (H264, H265), N-hat placement (H173) and node-copy rule (H255) set; sign bit s*sign(delta_e) = +1 chosen by today's theta_13."
+    ],
+    "guard": "Sign bit (relative orientation of copy currents and Brannen phase) and the set share 2/3",
+    "obligation": "Full model V1: sin^2 theta_12 = 0.30405, sin^2 theta_13 = 0.02180, sin^2 theta_23 = 0.49449, |delta_CP| = 101.5 deg with sign not fixed; not blind, counts only against future data. The share 2/3, the dictionary and copy = generation are settings; the sign bit is not derived. OP4 remains open."
+  },
+  {
+    "id": "op2-dirac-j-antisymmetric-sector-h270-r79",
+    "path": "notes/research/v4_10_0_r79_op2_dirac/README.md",
+    "title": "A self-adjoint Dirac operator on the J-antisymmetric sector from the field equation of the copies; native spectral offset 1/2 (H270, k487)",
+    "excerpt": "Versatz auf H₋ = ½ (S(2π) = −1); kein Kandidat innerhalb 1 % von β_sym",
+    "assumptions": [
+      "Exploration with criteria fixed in advance (H270, k487, Python and exact Wolfram); J = -L(e8)R(e8) as the involution of OP2, compression D_- = A L_0 A and the reading 'kernel = J-symmetric sector' set; this J is not the frame exchange J of r63.7."
+    ],
+    "guard": "OP2: uniqueness of J, compression against Schur complement, offset 1/2 instead of beta_sym",
+    "obligation": "Partly holds: D_- is self-adjoint with a native offset 1/2 on H_-; no candidate within 1 % of beta_sym. The restriction route does not exist natively; uniqueness of J and the choice of compression stay open. OP2 remains open; OP1 unchanged."
+  },
+  {
+    "id": "dated-prediction-register-v570-r80",
+    "path": "notes/research/v4_10_0_r80_vorhersage_register/README.md",
+    "title": "Dated register of the model state and its predictions for version v5.7.0 (Stand 29 November 2026), successor of r75",
+    "excerpt": "Keine Messung nach dem 28.11.2026 benutzt, kein r75-Wert verschoben.",
+    "assumptions": [
+      "Standing rule of the author of 28 November 2026; register only, no computation; values copied from k417, k463, k478, k480 and k485; r75 stays visible and is the test for measurements before v5.7.0; machine form qam/recipes/data/register_v5_7_0.json."
+    ],
+    "guard": "Open pre-registered predictions of v5.7.0 against future data",
+    "obligation": "Changes against r75 with reasons: branch sign a consequence (model progress, r76.9); H208 fork withdrawn (error, H246); new full-model rows (model progress, H261, H263), not blind. H227 unchanged. OP1-OP5 remain open."
+  },
+  {
+    "id": "register-addendum-v570-r81",
+    "path": "notes/research/v4_10_0_r81_nachtrag_register/README.md",
+    "title": "Addendum r81 to the register of v5.7.0: sign bit as the named setting S-A-hat, uniqueness of J, drifting sectors, rapidity reading (H271-H277)",
+    "excerpt": "r80 bleibt unverändert, das Register von v5.7.0 ist r80 mit r81.8.",
+    "assumptions": [
+      "Six tests of 29 November 2026 (H271-H277), each with an advance note and a Wolfram cross-check; setting S-A-hat decided by the author; v5.7.0 reserved, not published, when written; machine form qam/recipes/data/register_v5_7_0.json and kernel qam/boot/kernel_v5.json."
+    ],
+    "guard": "Status of the sign bit and the rapidity reading of beta_sym in the register of v5.7.0",
+    "obligation": "Sign bit set (S-A-hat, post hoc), not derived; m_W stays with the counting postulate, 1/2 ln 3 only an alternative reading (80.3572 GeV); J unique from G but OP2 not closed; drift bounds are no register rows. OP1-OP5 remain open."
+  },
+  {
+    "id": "layer-r82-wall-language-position",
+    "path": "notes/research/v4_10_0_r82_wand_sprache_lage/README.md",
+    "title": "Layer r82: reasons sought for the null wall, the complex language C + C^7 of the sedenions, measurable phases, and the sign bit as the position of the generations (H281-H295)",
+    "excerpt": "Das Register von v5.7.0 (r80 mit r81.8) ist veröffentlicht und bleibt unverändert: keine Zeile und kein Wert bewegt sich.",
+    "assumptions": [
+      "Fourteen tests and explorations of 29 November 2026 (H281, H282, H284-H295), each with an advance note and a Wolfram cross-check; layer without a computation of its own; decision of the author of 29 November 2026; H283 (pitch of the rippled wall, refuted) added as addendum r82.16."
+    ],
+    "guard": "Status of the setting u^2 = 0, of the offset phi and of the sign bit after layer r82",
+    "obligation": "u^2 = 0 not founded (four restatements); input 1/2 identified with the spin-lift weight of G but the wall to M carrying it stays set; phi stays a measured number; s = +1 equivalent to the position 'generations not on a line' under stated premises, the position itself set, not derived. Register of v5.7.0 unchanged. OP1-OP5 remain open."
+  },
+  {
+    "id": "layer-r83-axis-electric-magnetic",
+    "path": "notes/research/v4_10_0_r83_achse_e_b/README.md",
+    "title": "Layer r83: the frames as electrically and magnetically dominated field states, the duality frame of Convention F fixed by convention, the role of the compensator (H296, H297)",
+    "excerpt": "Das Register von v5.7.0 (r80 mit r81.8) ist veröffentlicht und bleibt unverändert: keine Zeile und kein Wert bewegt sich.",
+    "assumptions": [
+      "Two tests of 29 November 2026 (H296, H297), each with an advance note and a Wolfram cross-check, H297 with a Qiskit check of the two-qubit circuits; convention and implementation V1 decided by the author on 29 November 2026; dictionary z = E + iB of Reading B and the working assignment of v4.8.0-r07; layer without a computation of its own."
+    ],
+    "guard": "Status of the axis of Convention F, of the port of the frames and of the compensator after layer r83",
+    "obligation": "Axis b_S set by convention, implementation V1 set and reversible; no number fixed by it; two readings of the stock (C5 shares typed by frame, the join of r27) lose content under V1; u^2 = 0 not founded (fifth restatement); beta_sym stays with the counting postulate. Register of v5.7.0 unchanged. OP1-OP5 remain open."
+  },
+  {
+    "id": "layer-r84-position-orbit",
+    "path": "notes/research/v4_10_0_r84_lage_bahn/README.md",
+    "title": "Layer r84: the position of the generations is not founded; parities, readouts, and the two pictures of the generations as one orbit (H298, H299, H300)",
+    "excerpt": "Das Register von v5.7.0 (r80 mit r81.8) ist veröffentlicht und bleibt unverändert: keine Zeile",
+    "assumptions": [
+      "Three tests of 29 and 30 November 2026 (H298, H299, H300), each with an advance note and a Wolfram cross-check; test equation and positions of r82.13; layer without a computation of its own; strand halted by the author on 30 November 2026."
+    ],
+    "guard": "Status of the position of the generations after layer r84",
+    "obligation": "Position 'no line' (equivalent to the setting S-A-hat) stays set and is not derived; orthonormality follows from the test equation numerically only; the reading of H298 is corrected; the two pictures of the generations are one orbit and select no position. Register of v5.7.0 unchanged. OP1-OP5 remain open."
+  },
+  {
+    "id": "dated-prediction-register-v580-r85",
+    "path": "notes/research/v4_10_0_r85_vorhersage_register_v5_8_0/README.md",
+    "title": "Dated register of the model state and its predictions for version v5.8.0 (Stand 30 November 2026), successor of the register of v5.7.0 (r80 with r81.8)",
+    "excerpt": "Keine Messung nach dem 29.11.2026 benutzt, kein Wert verschoben.",
+    "assumptions": [
+      "Standing rule of the author of 28 November 2026; register only, no computation; every row copied from r80.3 and r81.8; layers r82-r84 (H281-H300) change no value; the register of v5.7.0 stays visible and is the test for measurements before v5.8.0; machine form qam/recipes/data/register_v5_8_0.json."
+    ],
+    "guard": "Open pre-registered predictions of v5.8.0 against future data",
+    "obligation": "No prediction row added, changed or withdrawn; descriptive changes with reasons: S-A-hat equivalent to position (N) of the generations, still set (r82.15, r84); orthonormality numerical (r84.1); axis of Convention F by convention (r83.3); phi measured, four origins excluded (r82.9-r82.12); alternative m_W reading not registered. OP1-OP5 remain open."
+  },
+  {
+    "id": "layer-r86-higgs-map-qubit",
+    "path": "notes/research/v4_10_0_r86_higgs_karte_qubit/README.md",
+    "title": "Layer r86: the Higgs field as a read-out, the dependency map of the register, the counting exponent of the frame Planck length, a test qubit for hypothesis against measurement and the three-head machine (H301-H310, k525-k527); addendum to the register of v5.8.0",
+    "excerpt": "Das Register v5.8.0 (r85) bleibt unverändert: keine Zeile neu, geändert oder zurückgezogen, kein Wert verschoben.",
+    "assumptions": [
+      "Ten tests and three explorations of 30 November 2026 (H301-H310 with advance notes, k525-k527 explorations), each with a Wolfram cross-check and Qiskit for H306-H308; layer without a computation of its own; author decision that they go into v5.8.0 together with r85."
+    ],
+    "guard": "Status of the Higgs read-out, the dependency map, the frame Planck length, the test qubit and the three-head machine after layer r86, and the register of v5.8.0",
+    "obligation": "Higgs number from beta_sym refuted (H301, H302), Hopf gap as rotation along the depth without a number (H303); the counting gives the exponent 1/2 for the frame Planck length, status remark on thm:planck-photon, sign a reading; no Teichmueller geometry of the map; chi2 of the register is an exploration, not a test; S-A-hat only renamed again (H309). Register of v5.8.0 unchanged, H105 checked. OP1-OP5 remain open."
   }
 ]

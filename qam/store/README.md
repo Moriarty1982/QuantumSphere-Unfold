@@ -1,5 +1,32 @@
 # QAM store – erster Aufbauschritt
 
+## Dokumentsatz je Version: ab v5.7.0 nur der volle Companion
+
+Entscheidung des Autors vom 28.11.2026: Die Pakete v5.0.0 bis v5.6.0 enthalten
+zwei englische Dokumente, den vollen Companion und die Physik-Ausgabe
+„Graded carriers and physical readouts“ (`qsc-v5-physics`). Ab v5.7.0 baut
+das Paket nur noch den vollen Companion
+(`Quantum_Sphaera_Companion_vX_Y_Z_full.pdf`); das englische Physik-Paper ist
+dann allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener
+Zenodo-Record).
+
+Die Regel steht in `qam/tools/v5_document_set.py` und richtet sich nach der
+Version in `qam/editions/v5_release.json` (Physik-Ausgabe genau dann, wenn
+die Version höchstens 5.6.0 ist). Ein Checkout eines älteren Release-Commits
+baut damit genau den damals veröffentlichten Satz; die Quellen der
+Physik-Ausgabe (`qam/editions/v5_physics_article.tex`, `v5_expanded_*.tex`,
+`v5_physics_references.tex`) bleiben dafür im Repository. Ohne Physik-Ausgabe
+registriert `configure_v5_editions` deren Textblöcke nicht, legt keine
+Edition `qsc-v5-physics` an und pinnt ihre Quellen nicht; die Edition
+`qsc-v5-full` (2468 Aussagen) ist inhaltlich unverändert.
+`build_v5_documents`, `configure_v5_editions` und `document_index` verhalten
+sich sonst wie unten beschrieben. `--physics-edition include|omit` (Standard
+`auto`) setzt die Regel für Prüfbauten außer Kraft und wird im Buildmanifest
+vermerkt (`expected_documents`, `physics_edition`, `physics_edition_choice`);
+`package_v5_documents` prüft den Satz immer gegen die Versionsregel und lehnt
+abweichende Pakete ab. Die folgenden Abschnitte beschreiben den gepaarten
+Bau bis v5.6.0.
+
 ## Gemeinsamer Bau beider Dokumente
 
 `python -m qam.tools.build_v5_documents --out build/v5-paired-new` erzeugt
@@ -77,7 +104,7 @@ weiterhin 2468 Mitglieder. Die Runden-Einträge sind Objekte des Speichers, kein
 ## Zwei Dokumentzusammenstellungen (Schema v6)
 
 `python -m qam.tools.configure_v5_editions --out build/v5-editions-new`
-legt die vollständige und die Physikfassung reproduzierbar an. Der Zielordner
+legt die vollständige und (bis v5.6.0) die Physikfassung reproduzierbar an. Der Zielordner
 muss neu sein; die Datenbank bleibt standardmäßig `build/qam.sqlite3`.
 Ein erneuter Lauf mit unveränderten Eingaben behält dieselben Editionshashes.
 Geänderte Inhalte erzeugen eine neue Revision mit geprüftem Vorgänger.
@@ -553,7 +580,8 @@ Auswahl der PDF-Abschnitte wird über die bestehenden Editionsregeln gesteuert.
 Langfassung und den eigenständigen Historical Witness. Mit `--physics`
 kann der erzeugte LaTeX-Einstieg des Physik-Papers angegeben werden.
 Der Zwei-PDF-Build indexiert alle drei Dokumente und gibt Quellhashes und
-Zählungen im Buildmanifest aus.
+Zählungen im Buildmanifest aus; ab v5.7.0 sind es Langfassung und
+Historical Witness.
 
 - `document_sources` enthält die vollständigen Quellbytes mit SHA-256.
 - `document_targets` erfasst Labels, Hyperlink-Anker und Literaturziele
@@ -568,3 +596,44 @@ Der Index analysiert TeX-Quellen ohne Makroexpansion. Externe Links sind
 als Literale erfasst und werden nicht abgerufen. Fehlende Dateien,
 mehrdeutige Ziele und dynamische Makroargumente bleiben abfragbar.
 Dokumentverweise sind keine QAM-Proof-Links.
+
+## Abbildungen als Speicherobjekte (Schema v8, 28.11.2026)
+
+Schema v8 ergänzt den Objekttyp `figure` (`catalogue_v8.json`); bestehende Speicher werden beim Öffnen migriert.
+`qam/store/figures.py` registriert eine Abbildung wie eine Aussage. Die Nutzlast enthält `generator`
+(`modul:funktion`), `params`, `lang`, `style`, `data` (die gezeigten Zahlen), `tolerance`, `inputs` (jede Quelldatei
+mit SHA256), `assumptions` (Setzungen als Text) und `dependencies` (exakte Versionshashes der abgebildeten Aussagen,
+als erklärte `requires`-Kanten gespeichert). Dazu kommen ein Quellnachweis (Erzeugerdatei, Revision, Funktionsname)
+und offene Guards; jede Katalog-Abbildung erhält mindestens den Guard „Depicted content unreviewed“, und eine
+genannte, aber nicht gespeicherte Aussage einen eigenen Guard.
+
+`check_figures` rechnet jede aktuelle Abbildungsversion neu, vergleicht die Zahlen innerhalb der Toleranz, meldet
+geänderte Quelldateien als `blocked` und sammelt die Prämissenspur: die Abhängigkeitshülle über erklärte und
+geprüfte Kanten mit allen offenen Guards (auch geerbte Gegenterm-Guards). Das Ergebnis wird als Quittung
+`qam-figure-check-v1` gespeichert und von `integrity.inspect_snapshot` mitgeprüft. `build_figures` schreibt die
+Dateien und `figures-manifest.json` (`publication_ready` immer false).
+
+    python -m qam.tools.plot_figures list
+    python -m qam.tools.plot_figures register frames_gesamt --lang de --db build/qam.sqlite3 --depicts <object_id> ...
+    python -m qam.tools.plot_figures check --db build/qam.sqlite3
+    python -m qam.tools.plot_figures build --db build/qam.sqlite3 --out build/figures --formats png pdf svg pgf
+    python -m qam.tools.plot_figures render baender_sphaere --lang en --style paper --formats svg pgf --out build/fig
+
+Formate: PNG/PDF wie bisher, SVG mit festen Element-IDs (byte-reproduzierbar), TikZ/PGF über das PGF-Backend von
+matplotlib (`<name>.pgf` zum `\input` und `<name>.tikz.tex` als eigenständige Datei mit der Präambel der Artikel:
+T1, Latin Modern, amssymb; nur Basis-LaTeX, kein `standalone`). Der PGF-Export braucht `pdflatex`. tikzplotlib wird
+nicht verwendet, weil es mit aktuellen matplotlib-Versionen nicht mehr läuft. Abhängigkeiten:
+`qam/tools/plot_requirements.txt`; Tests: `qam/store/test_figures.py`, `qam/tools/test_plot.py` (CI-Job `figures`).
+Eine bestandene Prüfung ist keine Begutachtung der abgebildeten Aussagen und schließt keinen Guard.
+
+## Frames, Frame-Abbildungen und Setzungen im Aussagenspeicher (28.11.2026)
+
+`qam/tools/register_frame_premises.py` legt bei `configure_v5_editions` zusätzlich an (Frame-Spalte in Klammern):
+
+- **Frame-Profile** `frame-profile-R/M/T/P` (Frames `R`, `M`, `T`, `P`): Namen nach r69, Höhen auf der Kompensatorachse nach r70.1, Portlesart nach r69.4. Die Gleichsetzung der Frames mit Beobachtern bleibt Lesart.
+- **Drei getrennte Abbildungen** (Frame `map-convention-f`), je mit einer maschinenlesbaren Zeile `Rule:`: `frame-map-tachyon-quarter-turn` (z ↦ iz, linear, Quadrat −1, also keine Involution), `frame-map-time-reversal` (z ↦ z̄, antilinear, Involution) und `frame-map-exchange-J` (z ↦ i·z̄, antilinear, Involution, M ↔ T). Der Beleg `frame-map-algebra-v1` rechnet Linearität, Antilinearität, Involution und die Komposition J = Tachyon-Abbildung nach Zeitumkehr **exakt aus der gespeicherten Rule-Zeile** nach. Eine vertauschte Abbildung (etwa J mit der Regel z ↦ iz) lässt den Beleg mit `failed` enden (Test `test_mislabelled_map_fails_the_receipt`; Anlass: r51, r81). Grenze: eine komplexe Koordinate; die dreidimensionale Aussage von v4.9.0-r02.3(a),(b) ist nicht maschinengeprüft.
+- **Setzung Frame-Gleichberechtigung** (r63.7, Status `conditional`, offener Guard) mit `requires`-Kante auf J.
+- **Zählpostulat r67.P** (C1 bis C3; Status `conditional`, offener Guard, Frame `M`) und die Samen `seed-gamma-l-r67`, `seed-beta-sym-r67` (0,5494056410), die es auslegt. Der Beleg `counting-postulate-root-v1` rechnet die Wurzel von Σ 2^(1−γ_L c_k) = 1 (60 Stellen, `decimal`) nach und vergleicht mit den Samen auf 10 Stellen; die Hopf-Variante (Fläche j + ½) gibt γ_L = 2 und β² = 1/3. Das rechnet nur die Folge der Setzung aus, es leitet sie nicht her.
+- **Abhängige Aussagen:** neun registrierte Forschungsnotizen, deren Text β_sym einsetzt oder berechnet, haben eine deklarierte (nicht begutachtete) `requires`-Kante auf den Samen bzw. das Postulat. Damit zeigt die vorhandene Abfrage `store_db impact --hash SNAPSHOT --request DATEI` mit `{"roots": ["<Versionshash von postulate-counting-rule-r67-p>"]}` Samen, Notizen, Beleg und offene Guards. Die Kantenliste ist eine Auswahl nach dem Wortlaut der Notizen, keine vollständige Abhängigkeitsanalyse; weitere Kanten kommen mit `link`.
+
+Frames stehen als `frame`-Wert der Version. `select` meldet jede Kante zwischen verschiedenen Frames als `frame-bridge-required`; die Abbildungen sind die erklärten Brücken, ihre Zuordnung zu einer Kante ist noch nicht maschinell. OP1 bis OP5 bleiben offen.

@@ -1,0 +1,120 @@
+H284 (k501)  Grund fuer K = 2m an der gekraeuselten Wand
+Zwei-Wand-Produkt (+1, -1): j^2 = +1, i^2 = -1, k = j i, k^2 = +1
+Tiefe p0 = ln(3)/2 = 0.549306144; Zaehlpostulat gamma_L = 1.8646998, beta_sym = 0.5494056; Fenster beta [0.549074; 0.549784], Fenster K [1.99579; 2.00862]
+
+Teil A: Windung
+  A1 fester Drehwinkel der Spiegelrichtung ueber die Tiefe p0 (m = 1):
+     K p0 = pi/2 : K = 2.85960, u_eff^2 = -1.0443, Lesart = +0.61534, K im Fenster: False, Lesart im Fenster: False
+     K p0 = pi   : K = 5.71920, u_eff^2 = -7.1773, Lesart = +3.75130, K im Fenster: False, Lesart im Fenster: False
+     K p0 = 2 pi : K = 11.43840, u_eff^2 = -31.7093, Lesart = -0.00860, K im Fenster: False, Lesart im Fenster: False
+     Umgekehrt: K = 2 dreht ueber p0 um ln 3 = 1.098612 rad = 62.946 Grad; ln(3)/pi = 0.349699153, Kettenbruch [0, 2, 1, 6, 8, 6, 3, 1] (kein einfacher Bruch)
+  A2 Floquet-Klasse ueber eine Ganghoehe (Laborsystem, DOP853), m = 1:
+     K      Multiplikatoren (Betrag, Phase/pi)                 min|mu - 1|   min|mu + 1|   Rang(M + 1)
+      0.5   (192400.8101, +1.0000), (0.0000, +1.0000)          1.000e+00     1.000e+00     4
+      1.0   (230.7646, +1.0000), (0.0043, +1.0000)             1.004e+00     9.957e-01     4
+      1.5   (15.9686, +1.0000), (0.0626, +1.0000)              1.063e+00     9.374e-01     4
+      1.9   (2.8083, +1.0000), (0.3561, +1.0000)               1.356e+00     6.439e-01     4
+      2.0   (1.0000, -1.0000), (1.0000, +1.0000)               2.000e+00     1.615e-06     2
+      2.1   (1.0000, -0.6951), (1.0000, +0.6951)               1.775e+00     9.217e-01     4
+      2.5   (1.0000, -0.4000), (1.0000, +0.4000)               1.176e+00     1.618e+00     4
+      3.0   (1.0000, -0.2546), (1.0000, +0.2546)               7.788e-01     1.842e+00     4
+      4.0   (1.0000, -0.1340), (1.0000, +0.1340)               4.178e-01     1.956e+00     4
+      8.0   (1.0000, -0.0318), (1.0000, +0.0318)               9.972e-02     1.998e+00     4
+     Multiplikatoren = -exp(+-q T), q^2 = 1 - K^2/4: max. rel. Rest (40 Proben) = 5.8e-10
+     Periodische Loesung (mu = +1) gibt es fuer kein K mit m > 0; mu = -1 (antiperiodisch) genau bei K = 2, dort als Jordan-Block (Rang 2 statt 0).
+     Grenzfall K -> unendlich: mu -> -exp(+-i pi) = +1 nur fuer m/K -> 0 (kein Spiegel).
+
+Teil B: Stationaritaet im mitgefuehrten Rahmen (u_eff psi0 = 0), u_eff = m j + (K/2) i
+     K = 1.0: u_eff^2 = +0.7500, kleinste Singulaerwerte von L(u_eff) = 0.5000, 0.5000, dim Kern = 0
+     K = 1.9: u_eff^2 = +0.0975, kleinste Singulaerwerte von L(u_eff) = 0.0500, 0.0500, dim Kern = 0
+     K = 2.0: u_eff^2 = +0.0000, kleinste Singulaerwerte von L(u_eff) = 0.0000, 0.0000, dim Kern = 2
+     K = 2.1: u_eff^2 = -0.1025, kleinste Singulaerwerte von L(u_eff) = 0.0500, 0.0500, dim Kern = 0
+     K = 3.0: u_eff^2 = -1.2500, kleinste Singulaerwerte von L(u_eff) = 0.5000, 0.5000, dim Kern = 0
+     K = 2: Kern von L(j + i) hat Dimension 2; enthaelt f- = (1 - k)/2: Rest 0.0e+00; enthaelt u selbst: Rest 0.0e+00
+            Kern = Rechtsideal f- A: Rang([f-, f- j, f- i, f- k]) = 2, alle im Kern: 0.0e+00
+            f-^2 = f-: True; f- ist die Seite der dritten Einheit k (weder Spiegelrichtung j noch Drehachse i).
+     Zwei Waende, 500 Zufalls-Erzeuger: (kleinster x groesster Singulaerwert)^2 = (u^2)^2, max. Rest 5.7e-14  =>  Kern genau bei u^2 = 0
+     Drei Waende mit aeusserem Spiegel (blind): L(u)^2 = u^2 und Kern von L(u) fuer u = e_p + e_q (e_p^2 = +1, e_q^2 = -1)
+     Muster (+1, +1, +1): Quadrate der Einheiten ++-+--+; L(u)^2 - u^2: 1.8e-15; 12 Null-Paare, dim Kern = [4]; Zufalls-u (u^2 != 0): kleinster Singulaerwert >= 0.028
+     Muster (+1, -1, +1): Quadrate der Einheiten +-++-+-; L(u)^2 - u^2: 1.8e-15; 12 Null-Paare, dim Kern = [4]; Zufalls-u (u^2 != 0): kleinster Singulaerwert >= 0.036
+     Muster (-1, +1, +1): Quadrate der Einheiten -++++--; L(u)^2 - u^2: 3.6e-15; 12 Null-Paare, dim Kern = [4]; Zufalls-u (u^2 != 0): kleinster Singulaerwert >= 0.076
+     Muster (-1, -1, +1): Quadrate der Einheiten ---++++; L(u)^2 - u^2: 3.6e-15; 12 Null-Paare, dim Kern = [4]; Zufalls-u (u^2 != 0): kleinster Singulaerwert >= 0.014
+     => Ein ruhender Zustand existiert genau bei u_eff^2 = 0, also K = 2m. Gleichwertig, keine zusaetzliche Bedingung.
+
+Teil C: Rand der Stabilitaet
+  C1 Kosten E(K) = a K^2 + b lambda(K), lambda aus der Monodromie im Laborsystem (m = 1, a = 1):
+     lambda(K) gegen Re sqrt(1 - K^2/4): max. Rest auf 556 Punkten = 7.9e-12  (am Rand numerisch ~sqrt(Toleranz))
+     b/a     argmin K (Gitter, numerisches lambda)   argmin K (exakt, verfeinert)   E(2)      E(0+)     Art
+        1.0     0.05000                                0.000000                     4.000     1.000   K = 0 (keine Verdrehung)
+        2.0     0.05000                                0.000000                     4.000     2.000   K = 0 (keine Verdrehung)
+        3.0     0.05000                                0.000000                     4.000     3.000   K = 0 (keine Verdrehung)
+        3.9     0.05000                                0.000000                     4.000     3.900   K = 0 (keine Verdrehung)
+        4.1     2.00000                                2.000000                     4.000     4.100   Rand K = 2 (Knick)
+        5.0     2.00000                                2.000000                     4.000     5.000   Rand K = 2 (Knick)
+       10.0     2.00000                                2.000000                     4.000    10.000   Rand K = 2 (Knick)
+      100.0     2.00000                                2.000000                     4.000   100.000   Rand K = 2 (Knick)
+     Steigung von lambda links des Rands: (lambda(2) - lambda(2 - d))/d fuer d = 1e-2, 1e-4, 1e-6: -10.0, -100.0, -1000.0  (-> -unendlich: Knick)
+     Jede wachsende Kostenfunktion f(K) gibt bei K = 2m ein lokales Minimum; global fuer b > f(2m)/m, hier b/a > 4.
+     Andere Kostenformen (a = 1, b = 30 > f(2) fuer alle vier): argmin fuer f = K, K^2, K^4, cosh K - 1: 2.00001  2.00001  2.00001  2.00001  
+  C2 Robustheit (blind): andere Wendeln, Rand K* = groesstes K mit lambda > 0, Minimum von K^2 + 10 lambda
+     Kreis-Wendel (Kontrolle)               K* = 2.000000, argmin = 2.0000, |argmin - K*| = 0.0e+00, Multiplikatoren bei K*: [-1. -1. -1. -1.], Rang(M -/+ 1) = 2 (Jordan), Lesart j/1 bei p0: 0.549306
+     elliptisch m_j : m_k = 1 : 1,1         K* = 2.098511, argmin = 2.0985, |argmin - K*| = 0.0e+00, Multiplikatoren bei K*: [-1. -1. -1. -1.], Rang(M -/+ 1) = 2 (Jordan), Lesart j/1 bei p0: 0.567445
+     elliptisch m_j : m_k = 1 : 1,5         K* = 2.468398, argmin = 2.4684, |argmin - K*| = 0.0e+00, Multiplikatoren bei K*: [-1. -1. -1. -1.], Rang(M -/+ 1) = 2 (Jordan), Lesart j/1 bei p0: 0.659972
+     Zusatzwelle theta = K s + 0,3 sin K s  K* = 1.955695, argmin = 1.9557, |argmin - K*| = 0.0e+00, Multiplikatoren bei K*: [-1. -1. -1. -1.], Rang(M -/+ 1) = 2 (Jordan), Lesart j/1 bei p0: 0.577258
+     Das Minimum liegt jeweils am Rand der Stabilitaet (Gitterabstand 5e-4), die Monodromie ist dort ein Jordan-Block; der Rand selbst und die
+     Lesart bei p0 haengen aber von der Form der Wendel ab. K* = 2m gilt nur fuer die Kreis-Wendel.
+  C3 endliche Tiefe (blind): E_p(K) = a K^2 p + b ln|psi(p)|, psi(0) = 1, euklidische Norm, a = 1
+     geschlossene Form von ln|psi(p)| gegen expm: max. Rest 5.8e-15
+     p = p0 = ln(3)/2  argmin K je b/a: 0.1: 0.00100; 1: 0.00100; 10: 0.00100; 100: 0.00100; 1000: 9.96187; 10000: 11.36553; 1e+06: 11.60925
+         im Fenster: [False, False, False, False, False, False, False]; erste Rueckkehr |psi| = 1 (w p = pi) bei K = 11.61194
+     p = 10 pi         argmin K je b/a: 0.1: 0.00100; 1: 0.00100; 10: 2.00997; 100: 2.00997; 1000: 2.00997; 10000: 2.00997; 1e+06: 2.00997
+         im Fenster: [False, False, False, False, False, False, False]; erste Rueckkehr |psi| = 1 (w p = pi) bei K = 2.00998
+     p = 100 pi        argmin K je b/a: 0.1: 0.00100; 1: 0.00100; 10: 2.00010; 100: 2.00040; 1000: 2.00040; 10000: 2.00250; 1e+06: 2.00250
+         im Fenster: [False, False, True, True, True, True, True]; erste Rueckkehr |psi| = 1 (w p = pi) bei K = 2.00010
+     Bei endlicher Tiefe ist ln|psi(p)| glatt in K; es gibt keinen Knick. Das Minimum wandert mit b/a. Fuer grosses b/a landet es bei der
+     ersten Rueckkehr K = 2 sqrt(1 + (pi/p)^2), also erst fuer p -> unendlich bei 2. Bei der Tiefe p0 liegt es fuer kein b/a im Fenster.
+
+Teil D: Selbstkonsistenz mit G_X = -1/2 L(X) - R(X)
+  D1 X = a i + b j: exp(t G_X) 1 = exp(-3/2 t X), max. Rest 1.1e-11; X^2 = b^2 - a^2, Rest 0.0e+00
+     |a| = |b|: X = i + j, exp(t G_X) 1 - (1 - 3/2 t X) bei t = 0.7: 2.2e-16  (linear, Steigung 3/2)
+     G_X nilpotent: |G_X^2| = 2.000, |G_X^3| = 0.0e+00
+     a = 1, b = 0.9: X^2 = -0.190, Lesart von P bei Tiefe p0 (Einheit: die staerkere der beiden Staerken): 0.560050  im Fenster: False
+     a = 1, b = 1: X^2 = +0.000, Lesart von P bei Tiefe p0 (Einheit: die staerkere der beiden Staerken): 0.549306  im Fenster: True
+     a = 1, b = 1.1: X^2 = +0.210, Lesart von P bei Tiefe p0 (Einheit: die staerkere der beiden Staerken): 0.539914  im Fenster: False
+     a = 0.5, b = 1: X^2 = +0.750, Lesart von P bei Tiefe p0 (Einheit: die staerkere der beiden Staerken): 0.511306  im Fenster: False
+     a = 1, b = 0: X^2 = -1.000, Lesart von P bei Tiefe p0 (Einheit: die staerkere der beiden Staerken): 0.612151  im Fenster: False
+  D2 Selbstbezug: G_X X = -(3/2) X^2 (skalar), max. Rest 1.8e-15; also G_X X = 0 <=> X^2 = 0. G legt |a| : |b| nicht fest.
+  D3 drei Waende mit aeusserem Spiegel (blind): Null-Elemente X = e_p + e_q und Zufalls-Null-Elemente
+     Muster (+1, +1, +1): 72 Null-Elemente; exp(t G_X) 1 = 1 - 3/2 t X: Rest 2.4e-15; G_X X = 0: Rest 3.8e-15; Nilpotenzgrad von G_X: [3]
+     Muster (+1, -1, +1): 72 Null-Elemente; exp(t G_X) 1 = 1 - 3/2 t X: Rest 3.6e-15; G_X X = 0: Rest 4.4e-15; Nilpotenzgrad von G_X: [3]
+     Muster (-1, +1, +1): 72 Null-Elemente; exp(t G_X) 1 = 1 - 3/2 t X: Rest 4.9e-15; G_X X = 0: Rest 5.4e-15; Nilpotenzgrad von G_X: [3]
+     Muster (-1, -1, +1): 72 Null-Elemente; exp(t G_X) 1 = 1 - 3/2 t X: Rest 2.7e-15; G_X X = 0: Rest 3.6e-15; Nilpotenzgrad von G_X: [3]
+  D4 Feldregel und G zusammen: psi' = (m L(j) + g G_i) psi; Linksanteil u = m j - (g/2) i, u^2 = m^2 - g^2/4
+     m = 1.0, g = 1.0: u^2 = +0.7500; groesster Realteil der Eigenwerte = +0.8660; Lesart bei Tiefe p0 (Einheit m): 0.511306
+     m = 1.0, g = 2.0: u^2 = +0.0000; groesster Realteil der Eigenwerte = +0.0000; Lesart bei Tiefe p0 (Einheit m): 0.549306
+     m = 0.5, g = 1.0: u^2 = +0.0000; groesster Realteil der Eigenwerte = +0.0000; Lesart bei Tiefe p0 (Einheit m): 0.549306
+     m = 1.0, g = 3.0: u^2 = -1.2500; groesster Realteil der Eigenwerte = +0.0000; Lesart bei Tiefe p0 (Einheit m): 0.630664
+     Mit den Raten des Bestands (m = 1 aus der Feldregel, g = 1): u^2 = 3/4, Lesart 0,5113 (wie K = 1 in H280). Null nur bei g = 2m.
+     Nimmt man auch den Spiegel aus G (Linksgewicht 1/2 fuer j wie fuer i), so ist der Linksanteil -(i + j)/2 und null: das ist D1 mit a = b.
+
+Teil E: zwei Routen von R zur Hoehe von M (r70.2(d))
+  E1 Wandalgebra: (a i + b k)^2 = b^2 - a^2, max. Rest 0.0e+00; i k + k i = [0. 0. 0. 0.]; null genau bei |a| = |b|.
+  E2 Darstellung von r70: Kommutator [Dualitaetsdrehung, Schub] = 0.0e+00 (auch fuer 100 Zufallsrichtungen: 0.0e+00)
+     Eigenwerte von D + N: [-1.-1.j -1.+1.j  0.-1.j  0.+1.j  1.-1.j  1.+1.j]  (nicht nilpotent; (D+N)^2 != 0: 2.0)
+     Bahn von R unter beiden Routen mit gleicher Rate s: b_C(s) = cos 2s / cosh 2s, b_3 = tanh 2s, max. Rest 2.8e-16
+       s = 0.1: (b_S, b_C, b_3) = (+0.194761, 0.960787, 0.197375); nur Schub: b_C = 0.980328; nur Drehung: b_C = 0.980067
+       s = 0.3: (b_S, b_C, b_3) = (+0.476305, 0.696212, 0.537050); nur Schub: b_C = 0.843551; nur Drehung: b_C = 0.825336
+     Hoehe von M (b_C = 1/gamma_L = 0.536279) erreicht bei s* = 0.391310 (blind); im Fenster fuer beta: False
+     Vergleich: nur Schub eps = artanh beta = 0.617530, nur Drehung alpha = arctan beta = 0.502387, beta_sym = 0.549406, p0 = 0.549306
+     Naeherung kleiner s: 1 - b_C = 4 s^2 (Schub 2 s^2 + Drehung 2 s^2): die Routen addieren sich in der Hoehe, sie heben sich nicht auf.
+     In der Darstellung von r70 vertauschen die Routen; ihre Summe ist eine Schraube (Drehung mal Schub), kein Null-Element.
+     Das Null-Element i +- k der Wandalgebra braucht antikommutierende Routen; der Schub aus r70.2(d) ist nicht die Einheit k der Wand.
+
+Nachtraeglich (nicht Teil des Urteils): Stabilitaet allein verlangt K >= 2m (H277 G1). Mit der Tiefe p0 heisst das Lesart >= p0:
+     K = 2.0: Lesart = 0.549306
+     K = 2.0018: Lesart = 0.549406
+     K = 2.00862: Lesart = 0.549784
+     Das Fenster der W-Masse fuer K schrumpft damit auf [2; 2.00862], fuer beta auf [0.549306; 0.549784]. Einseitig, gesetzt bleiben Modell und Tiefe.
+
+Urteil nach den festen Kriterien: K1 nein (kein Kandidat mit allen Zutaten im Bestand); K2 ja nur fuer C1 (Rand der Stabilitaet, unendliche
+Kreis-Wendel, neues Prinzip 'kleinste Verdrehung ohne exponentielles Wachstum'); K3 nein. => traegt teilweise.

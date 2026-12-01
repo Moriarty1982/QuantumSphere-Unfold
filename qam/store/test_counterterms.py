@@ -119,7 +119,7 @@ class CountertermRegistryTests(unittest.TestCase):
             'replacement': replacement, 'receipt': receipt})
 
     def test_schema_v7_and_upgrade_from_v6(self):
-        self.assertEqual(initialize(self.db)['schema'], 7)
+        self.assertEqual(initialize(self.db)['schema'], 8)
         resources = Path(__file__).resolve().parent
         legacy = self.root / 'legacy.sqlite3'
         db = sqlite3.connect(legacy)
@@ -130,7 +130,7 @@ class CountertermRegistryTests(unittest.TestCase):
             apply_sql(db, resources / f'schema_v{version}.sql')
         db.commit()
         db.close()
-        self.assertEqual(initialize(legacy)['object_types'], len(catalogue) + 2)
+        self.assertEqual(initialize(legacy)['object_types'], len(catalogue) + 3)
         with store_session(legacy) as (session, models):
             names = set(session.scalars(select(models.qstore_object_types.name)))
         self.assertTrue({'counterterm-scheme', 'counterterm-transition'} <= names)

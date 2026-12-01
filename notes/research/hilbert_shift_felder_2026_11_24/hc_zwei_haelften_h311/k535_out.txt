@@ -1,0 +1,149 @@
+======================================================================================================================
+H311 (k535)  HC teilt in zwei Haelften: die Zwei in K = 2, aperiodischer Grenzfall der HC-Runde, Schleifen des Bestands
+======================================================================================================================
+
+Teil A (nicht blind): Algebra
+  Quadrate: i^2 = -1, j^2 = +1, k^2 = +1 (k = j i)
+  Projektor e+ = c + d j, e+^2 = e+  <=>  c^2 + d^2 = c, 2cd = d  <=>  (c, d) = (1/2, +-1/2) (oder trivial 0, 1): zwei gleiche Bereiche
+  n+ = e- i e+ = [0.  0.5 0.  0.5] = i e+ : True;  = 1/2 (i - k): True
+  n+^2 = [0. 0. 0. 0.], n-^2 = [0. 0. 0. 0.];  [j, n+] = [ 0. -1.  0. -1.] = -2 n+: True;  [j, n-] = +2 n-: True
+  unscharfer HC  E = p e+ + q e-:  (i E)^2 = -p q
+    p = 1, q = +0.0000: (iE)^2 = +0.000000  (Rest gegen -pq: 0.0e+00; uebrige Komponenten 0.0e+00)
+    p = 1, q = +0.0018: (iE)^2 = -0.001800  (Rest gegen -pq: 5.2e-17; uebrige Komponenten 0.0e+00)
+    p = 1, q = +0.5000: (iE)^2 = -0.500000  (Rest gegen -pq: 0.0e+00; uebrige Komponenten 0.0e+00)
+    p = 1, q = +1.0000: (iE)^2 = -1.000000  (Rest gegen -pq: 0.0e+00; uebrige Komponenten 0.0e+00)
+    p = 1, q = -0.0042: (iE)^2 = +0.004200  (Rest gegen -pq: 1.8e-17; uebrige Komponenten 0.0e+00)
+    p = 1, q = +0.0086: (iE)^2 = -0.008600  (Rest gegen -pq: 3.1e-17; uebrige Komponenten 0.0e+00)
+
+  Alle Muster mit 2 bis 4 Waenden: Einheiten X, die ueber den Projektor fuehren (kein Diagonalblock), (L_X C)^2 = 0, gleiche Anteile
+  Spalten: Muster | e^2 | Projektor | Rang C : Rang 1-C | ungerade Einheiten | max |(L_X C)^2| | max |(L_X Gam)^2 + L_X^2| (Typwechsel)
+  (-,-)      | -1 | C_J = (1+J)/2    | 2 : 2 |  2 | 0.0e+00 | 0.0e+00
+  (-,+)      | +1 | C_J = (1+J)/2    | 2 : 2 |  2 | 0.0e+00 | 0.0e+00
+  (-,+)      | +1 | C_L = (1+L(e))/2 | 2 : 2 |  2 | 0.0e+00 | 0.0e+00
+  (+,-)      | -1 | C_J = (1+J)/2    | 2 : 2 |  2 | 0.0e+00 | 0.0e+00
+  (+,+)      | +1 | C_J = (1+J)/2    | 2 : 2 |  2 | 0.0e+00 | 0.0e+00
+  (+,+)      | +1 | C_L = (1+L(e))/2 | 2 : 2 |  2 | 0.0e+00 | 0.0e+00
+  (-,-,-)    | -1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (-,-,+)    | +1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (-,-,+)    | +1 | C_L = (1+L(e))/2 | 4 : 4 |  6 | 0.0e+00 | 0.0e+00
+  (-,+,-)    | -1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (-,+,+)    | +1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (-,+,+)    | +1 | C_L = (1+L(e))/2 | 4 : 4 |  6 | 0.0e+00 | 0.0e+00
+  (+,-,-)    | -1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (+,-,+)    | +1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (+,-,+)    | +1 | C_L = (1+L(e))/2 | 4 : 4 |  6 | 0.0e+00 | 0.0e+00
+  (+,+,-)    | -1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (+,+,+)    | +1 | C_J = (1+J)/2    | 2 : 6 |  0 | 0.0e+00 | 0.0e+00
+  (+,+,+)    | +1 | C_L = (1+L(e))/2 | 4 : 4 |  6 | 0.0e+00 | 0.0e+00
+  (-,-,-,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,-,-,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,-,-,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  (-,-,+,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,-,+,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,-,+,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  (-,+,-,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,+,-,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,+,-,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  (-,+,+,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,+,+,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (-,+,+,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  (+,-,-,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,-,-,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,-,-,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  (+,-,+,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,-,+,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,-,+,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  (+,+,-,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,+,-,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,+,-,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  (+,+,+,-)  | -1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,+,+,+)  | +1 | C_J = (1+J)/2    | 2 : 14 |  0 | 0.0e+00 | 0.0e+00
+  (+,+,+,+)  | +1 | C_L = (1+L(e))/2 | 8 : 8 | 14 | 0.0e+00 | 0.0e+00
+  Faelle: 42; groesster Rest: 0.0e+00
+
+Teil B: Runde mit HC-Staerke d auf der Scheibe (b_S, b_C):  M = (1-x) diag(1-d, 1) Rot(2 alpha)
+  B1 Bedingung fuer den Grenzfall: sin 2alpha = d/(2-d)
+    d =  1.00: 2alpha* =  90.00000 Grad, Diskriminante +1.7e-33 (aperiodisch (Jordan-Block)); darunter +4.39e-04, darueber +4.39e-04; d/(2 alpha*) = 0.63662
+    d =  0.90: 2alpha* =  54.90320 Grad, Diskriminante +5.6e-17 (aperiodisch (Jordan-Block)); darunter +9.76e-03, darueber -9.63e-03; d/(2 alpha*) = 0.93922
+    d =  0.75: 2alpha* =  36.86990 Grad, Diskriminante -5.6e-17 (aperiodisch (Jordan-Block)); darunter +8.55e-03, darueber -8.61e-03; d/(2 alpha*) = 1.16550
+    d =  0.50: 2alpha* =  19.47122 Grad, Diskriminante -1.1e-16 (aperiodisch (Jordan-Block)); darunter +4.24e-03, darueber -4.31e-03; d/(2 alpha*) = 1.47129
+    d =  0.25: 2alpha* =   8.21321 Grad, Diskriminante +2.2e-16 (aperiodisch (Jordan-Block)); darunter +1.09e-03, darueber -1.11e-03; d/(2 alpha*) = 1.74401
+    d =  0.10: 2alpha* =   3.01696 Grad, Diskriminante +0.0e+00 (aperiodisch (Jordan-Block)); darunter +1.76e-04, darueber -1.79e-04; d/(2 alpha*) = 1.89912
+    d =  0.01: 2alpha* =   0.28792 Grad, Diskriminante +0.0e+00 (aperiodisch (Jordan-Block)); darunter +1.76e-06, darueber -1.80e-06; d/(2 alpha*) = 1.98999
+    d = 1: 2alpha* = 90 Grad <=> der gedrehte Zustand trifft den HC mit p+ = (1 + cos 2alpha)/2 = 1/2 (zwei gleiche Bereiche)
+  B1 Wachstum im Grenzfall (d = 0,5; x = 1/3; 20 Runden): M^n = lam^n (1 + n N)
+    N^2 = 5.3e-17; groesster Rest von M^n/lam^n - (1 + nN), n <= 20: 7.1e-15
+    Verhaeltnis (Anteil laengs Kern)/(Anteil quer) nach n Runden: n=1: -0.707107, n=2: -1.414214, n=5: -3.535534, n=10: -7.071068, n=20: -14.142136  (Schritt -0.707107 je Runde, linear)
+  B1 stetiger Grenzfall: A = [[-kappa-g, -omega], [omega, -g]]; spurfreier Teil^2 = (kappa^2/4 - omega^2) 1
+    kappa/omega = 1.0: A0^2 = -0.7500 * 1  -> schwingend
+    kappa/omega = 2.0: A0^2 = +0.0000 * 1  -> Grenzfall, u^2 = 0
+    kappa/omega = 3.0: A0^2 = +1.2500 * 1  -> kriechend
+  B2 Kontrolle mit Qiskit (Dichtematrix exakt): RY(2 alpha), Phasenflip-Kanal in der X-Basis mit p = d/2, Ersetzung durch |+> mit Anteil x
+    Qiskit 2.6.2: 200 zufaellige Runden, groesste Abweichung Schaltung gegen Formel: 2.4e-16
+    Hinweis: Der Austausch ist hier der Ersetzungskanal (1-x) rho + x |+><+|. Der Teil-SWAP aus k395 hat zusaetzlich einen
+    Kommutator-Term, der b_S und b_y mischt; er ist fuer d = 1 (Bestand) ohne Wirkung, fuer d < 1 siehe Teil C3.
+
+Teil C (blind): Schleifen des Bestands (k395), erweitert nur um die HC-Staerke d; Rueckkopplung ueber b = b_C
+  Schleife     d        Fixpunkt (b_S, b_C)                     Eigenwerte  Diskriminante  Typ
+  L0        1.00                  [0.  0.5]    [0.333333+0.j 0.      +0.j]     +1.111e-01  kriechend
+  L0        0.90  [-0.02839428  0.47540984] [0.183333+0.104083j 0.183333-0.104083j]     -4.333e-02  schwingend
+  L0        0.75  [-0.06928203  0.44      ] [0.208333+0.260208j 0.208333-0.260208j]     -2.708e-01  schwingend
+  L0        0.50  [-0.13323468  0.38461538] [0.25+0.399653j 0.25-0.399653j]     -6.389e-01  schwingend
+  L0        0.25  [-0.19245009  0.33333333] [0.291667+0.498261j 0.291667-0.498261j]     -9.931e-01  schwingend
+  L0        0.10  [-0.22591967  0.30434783] [0.316667+0.547469j 0.316667-0.547469j]     -1.199e+00  schwingend
+  L2        1.00                  [0.  0.5]  [-0.333333+0.j  0.      +0.j]     +1.111e-01  kriechend
+  L2        0.90  [-0.02864971  0.48789466] [-0.172371+0.112165j -0.172371-0.112165j]     -5.032e-02  schwingend
+  L2        0.75  [-0.07099485  0.47103895] [-0.181561+0.255506j -0.181561-0.255506j]     -2.611e-01  schwingend
+  L2        0.50  [-0.14068249  0.4456985 ] [-0.198908+0.366749j -0.198908-0.366749j]     -5.380e-01  schwingend
+  L2        0.25  [-0.21020343  0.42299699] [-0.219199+0.427933j -0.219199-0.427933j]     -7.325e-01  schwingend
+  L2        0.10  [-0.25217586  0.41037739] [-0.232939+0.450924j -0.232939-0.450924j]     -8.133e-01  schwingend
+  L3        1.00                  [0.  0.5]                [0.+0.j 0.+0.j]     +0.000e+00  Jordan-Block (aperiodisch)
+  L3        0.90  [-0.02854436  0.48420345] [-0.021981+0.208514j -0.021981-0.208514j]     -1.739e-01  schwingend
+  L3        0.75  [-0.07014731  0.46332496] [-0.054093+0.324439j -0.054093-0.324439j]     -4.210e-01  schwingend
+  L3        0.50  [-0.13636837  0.43425855] [-0.105551+0.447171j -0.105551-0.447171j]     -7.998e-01  schwingend
+  L3        0.25  [-0.19901703  0.41042619] [-0.154738+0.534351j -0.154738-0.534351j]     -1.142e+00  schwingend
+  L3        0.10  [-0.23506042  0.3980161 ] [-0.183282+0.577036j -0.183282-0.577036j]     -1.332e+00  schwingend
+  Jacobi-Matrix L3, d = 1: [[0.         0.        ]  [0.57735027 0.        ]];  J^2 = 0.0e+00;  Betrag des Eintrags gegen 1/sqrt(3) = 0.57735027
+  Jacobi-Matrix L2, d = 1: [[ 0.          0.        ]  [ 0.57735027 -0.33333333]]
+  Jacobi-Matrix L0, d = 1: [[0.         0.        ]  [0.57735027 0.33333333]]
+  C2 Welche Staerke d* braeuchte der Grenzfall je Schleife (Nullstelle der Diskriminante in d)?
+    L0: Diskriminante bei d = 1: +1.111e-01; Vorzeichenwechsel bei d* = [0.92820323]  (2 sqrt3/(2+sqrt3) = 0.92820323)
+    L2: Diskriminante bei d = 1: +1.111e-01; Vorzeichenwechsel bei d* = [0.93236122]
+    L3: Diskriminante bei d = 1: +0.000e+00; Vorzeichenwechsel bei d* = keiner in (0,02; 1)
+  C3 Kontrolle mit dem Teil-SWAP aus k395 (drei Bloch-Komponenten S, C, y; Kommutator-Term), L3 und L0
+    L0 d = 1.00: Fixpunkt [0.  0.5 0. ], Eigenwerte [0.33333+0.j 0.     +0.j 0.     +0.j], Rang J 1, Rang J^2 1
+    L0 d = 0.75: Fixpunkt [-0.062604  0.445783 -0.059024], Eigenwerte [0.1567 +0.27991j 0.1567 -0.27991j 0.26994+0.j     ], Rang J 3, Rang J^2 3
+    L0 d = 0.50: Fixpunkt [-0.101885  0.411765 -0.144088], Eigenwerte [0.18943+0.45673j 0.18943-0.45673j 0.45447+0.j     ], Rang J 3, Rang J^2 3
+    L0 d = 0.25: Fixpunkt [-0.101885  0.411765 -0.288175], Eigenwerte [0.22981+0.58993j 0.22981-0.58993j 0.62371+0.j     ], Rang J 3, Rang J^2 3
+    L3 d = 1.00: Fixpunkt [0.  0.5 0. ], Eigenwerte [0.+0.j 0.+0.j 0.+0.j], Rang J 1, Rang J^2 0  -> Jordan-Block zum Eigenwert 0
+    L3 d = 0.75: Fixpunkt [-0.062761  0.466866 -0.063232], Eigenwerte [-0.05215+0.34492j -0.05215-0.34492j  0.17471+0.j     ], Rang J 3, Rang J^2 3
+    L3 d = 0.50: Fixpunkt [-0.100381  0.44949  -0.157104], Eigenwerte [-0.07432+0.50971j -0.07432-0.50971j  0.34206+0.j     ], Rang J 3, Rang J^2 3
+    L3 d = 0.25: Fixpunkt [-0.097405  0.450807 -0.304086], Eigenwerte [-0.04837+0.66434j -0.04837-0.66434j  0.52412+0.j     ], Rang J 3, Rang J^2 3
+
+Teil D: Kopienwechsel S(theta) = exp(theta G) als Drehung der Runde in den Sedenionen; HC nicht selektiv zu festen Projektoren
+  theta-Raster k*pi/24, k = 0..24. Angegeben: Eigenwerte mit nicht trivialem Jordan-Block (Anzahl Bloecke der Groesse >= 2)
+    P_O (8 : 8)   theta =  4 pi/24 =   30.0 Grad (Kernwinkel   45.0): lam = +0.0000 (1 Bloecke)
+    P_O (8 : 8)   theta =  6 pi/24 =   45.0 Grad (Kernwinkel   67.5): lam = +0.0000 (7 Bloecke)
+    P_O (8 : 8)   theta = 12 pi/24 =   90.0 Grad (Kernwinkel  135.0): lam = -0.0000 (36 Bloecke)
+    P_O (8 : 8)   theta = 18 pi/24 =  135.0 Grad (Kernwinkel  202.5): lam = -0.0000 (7 Bloecke)
+    P_O (8 : 8)   theta = 20 pi/24 =  150.0 Grad (Kernwinkel  225.0): lam = -0.0000 (1 Bloecke)
+    P_C (2 : 14)  kein Jordan-Block auf dem Raster
+    P_1 (1 : 15)  theta =  4 pi/24 =   30.0 Grad (Kernwinkel   45.0): lam = +0.0000 (1 Bloecke)
+    P_1 (1 : 15)  theta =  8 pi/24 =   60.0 Grad (Kernwinkel   90.0): lam = +0.0000 (14 Bloecke)
+    P_1 (1 : 15)  theta = 12 pi/24 =   90.0 Grad (Kernwinkel  135.0): lam = -0.0000 (1 Bloecke)
+    P_1 (1 : 15)  theta = 20 pi/24 =  150.0 Grad (Kernwinkel  225.0): lam = -0.0000 (1 Bloecke)
+    P_1 (1 : 15)  theta = 24 pi/24 =  180.0 Grad (Kernwinkel  270.0): lam = +0.0000 (14 Bloecke)
+  Vorhersage der Vorab-Notiz: Kern bei k = 4, 12, 20 (pi/6 + n pi/3), Richtungsebenen bei k = 12 (pi/2). Gefunden P_O: [4, 6, 12, 18, 20], P_1: [4, 8, 12, 20, 24], P_C: []
+
+Teil E (blind in den Zahlen): Abstand vom Grenzfall, den das Fenster von m_W zulaesst (Umrechnung B/A aus H277)
+  Stetige Runde: u = omega i - (kappa/2) k = (omega + kappa/2) n+ + (omega - kappa/2) n-,  B/A = (1 - r)/(1 + r), r = kappa/(2 omega)
+    Fensterrand unten  B/A = -0.0042:  kappa/(2 omega) = 1.00844  (Abweichung +0.844 %);  unscharfer HC q/p = -0.0042
+    Null-Fluss         B/A = +0.0000:  kappa/(2 omega) = 1.00000  (Abweichung +0.000 %);  unscharfer HC q/p = +0.0000
+    Zaehlpostulat      B/A = +0.0018:  kappa/(2 omega) = 0.99641  (Abweichung -0.359 %);  unscharfer HC q/p = +0.0018
+    Fensterrand oben   B/A = +0.0086:  kappa/(2 omega) = 0.98295  (Abweichung -1.705 %);  unscharfer HC q/p = +0.0086
+
+Pruefgroessen
+  K1 (die Zwei aus der Projektor-Eigenschaft, alle Muster): groesster Rest 0.0e+00 in 42 Faellen -> erfuellt
+  K2 erster Teil (Grenzfall genau bei gleicher Teilung, d = 1, 2alpha = 90 Grad): erfuellt
+  K2 zweiter Teil (Schleife von sich aus im Grenzfall): bei d = 1: ['L3']; fuer alle d < 1 des Rasters: keine
+  K3 (Anbindung an M): Bewertung in der Ergebnis-Notiz (Teil F).

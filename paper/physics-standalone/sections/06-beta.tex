@@ -6,10 +6,13 @@ The numerical values that the construction offers for OP2--OP5 go back to one di
 This section states how the number is defined, what it rests on, and what has been tried to derive it.  The short answer is that the
 number is inserted, not derived: it is fixed by the ratio of two values of the Barbero--Immirzi parameter of loop quantum gravity, read as a Lorentz
 factor.  Why two frames should use two different horizon counting rules is open problem OP1 \Open.  The structural routes to a frame-dependent
-area quantum that the Companion has examined are closed; what remains is a choice.  Since 26 November 2026 the choice has a name and a status:
+area quantum that the Companion has examined are closed; what remains is a choice.  The choice has a name and a status:
 the author adopted the counting rule as a \emph{postulate} (\rnd{r67}), in the same sense as the exchange symmetry of Section~\ref{sec:B-koide}.
 With it the number is computed from one rule with three named parts instead of being taken as the ratio of two literature values
-(Section~\ref{sec:beta-postulate}).  The reason for the rule is still missing, and OP1 stays \Open.
+(Section~\ref{sec:beta-postulate}).  The measured W mass confines the offset to a corridor of $\pm0.06\%$, which also contains the
+rapidity $\tfrac12\ln3$ of half the speed of light; that reading rests on two settings and was found after the fact
+(Section~\ref{sec:beta-rapidity}). Solved back from today's data, the offset is pulled towards that rapidity only through a set reading, and a
+Higgs-sector origin of the number was tested and refuted (Section~\ref{sec:beta-data-higgs}).  The reason for the rule is still missing, and OP1 stays \Open.
 
 \subsection{The number and its algebra}
 \label{sec:beta-number}
@@ -96,43 +99,35 @@ $\tfrac12|\langle J_z\rangle|=\tfrac12|m|$.  The difference is $\tfrac12(j-|m|)(
 The weight two of the M rule thus counts the extremal doublet $|j,\pm j\rangle$ at every $j$; Meissner's counting of labels $\pm m$ matches this
 \cite{Meissner2004} (\rndold{r68}).  This is a reinterpretation of the U(1) counting, not part of its derivation \Reading.
 
+\paragraph{A Planck length per frame (H304, \rnd{r86}.7).} For a horizon of fixed area the two rules give state densities whose ratio is
+exactly $\gamma_L=\gamma_{\mathrm{BI}}/\gamma_{\mathrm{string}}$; a Planck area per frame therefore scales with $\gamma_L^{\pm1}$ and a Planck length with
+$\gamma_L^{\pm1/2}$ \Established{} (Python count, exponent $0.50009$; at finite area $0.474$ from $A/4\ell_P^2=50$ on, approaching $\tfrac12$ from
+below; Wolfram cross-check through the pole of the Laplace transform; limits known in advance, mostly not blind). The sign is a reading: as the
+smallest area gap (own $\gamma$ per frame) the dual-frame length is $\ell_T=\ell_M/\sqrt{\gamma_L}=1.18\times10^{-35}$\,m, as an entropy cell
+(common $\gamma$) it is $\sqrt{\gamma_L}$ times larger \Reading. Only M and T carry a count; the rest frame and the light point get no value. The
+exponent $-\tfrac32$ of the Companion's earlier photon-frame Planck length (\texttt{thm:planck-photon}) is not supported by the count, which
+settles the conflict with H82 ($\pm\tfrac12$) in favour of $\tfrac12$ (Appendix~\ref{sec:changes-140}). No register row contains $\ell_P$.
+
 \subsection{What depends on the rule}
 \label{sec:beta-dependence}
 
-The Companion keeps a list of its assumptions, each with an origin category; one category, ``R'', marks assumptions set after a consequence was known
-(\rnd{r08}, Remark~8.2).  Bookkeeping of the four predictions open at that time shows that three of them rest on the same core (\rnd{r08}, Theoremlet~8.3):
-
-\begin{center}\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-prediction & statement & inputs besides the literature values\\
-\midrule
-H96 & $\Omega_M=\bsym^2=0.30185$ & counting rule per frame, epoch ``today''\\
-H15 & $m_W=m_Z\gamma_L/\sqrt{1+\gamma_L^2}$ & counting rule, reading $\cot\theta_W=\gamma_L$\\
-H46 & $\sin^2\theta_{23}\in[0.49,0.50]$ & counting rule, neutrino reading, mask, $\varepsilon=\eta$\\
-H42 & $\sin^2\theta_{23}\le0.54$ & neutrino reading, mask (independent of $\gamma_L$)\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-If the counting rule fails, H15, H46 and H96 fail together.  With the SU(2) counting one would get $m_W=82.69$\,GeV and $\Omega_M=0.365$
-instead of $80.361$\,GeV and $0.302$.  The U(1) rule was selected by the lepton window and the $m_W$ relation was noticed afterwards, so these
-agreements are not independent of the selection.  The four predictions form two independent groups, not four; of those listed as open since
-(Table~\ref{tab:open-tests}), H9 and H102 use the same number and H112 only the equality of two readouts.  Forming $\gamma_L$ without
-a declared map from T to M is frame mixing in the sense of Convention~F: $\gamma_L$ is defined only through the reading it supports
-(\rnd{r08}, item~8.3(d)).
+Bookkeeping of the assumptions (\rnd{r08}, Theoremlet~8.3; category ``R'' marks assumptions set after a consequence was known) shows that three
+predictions rest on the same core, the counting rule per frame: H96 ($\Omega_M=\bsym^2=0.30185$, with the epoch ``today''), H15
+($m_W=m_Z\gamma_L/\sqrt{1+\gamma_L^2}$, with the reading $\cot\theta_W=\gamma_L$) and H46 ($\sin^2\theta_{23}\in[0.49,0.50]$, with neutrino reading, mask
+and $\varepsilon=\eta$); H42 ($\sin^2\theta_{23}\le0.54$) is independent of $\gamma_L$. If the rule fails, H15, H46 and H96 fail together; with the
+SU(2) counting one would get $m_W=82.69$\,GeV and $\Omega_M=0.365$. The U(1) rule was selected by the lepton window and the $m_W$ relation was
+noticed afterwards, so the four predictions form two independent groups, not four; H9 and H102 use the same number and H112 only the equality of
+two readouts. Forming $\gamma_L$ without a declared map from T to M is frame mixing in the sense of Convention~F (\rnd{r08}, item~8.3(d)).
 
 \subsection{The special position of the pair (H98) and its limits}
 \label{sec:beta-h98}
 
-Test H98 asked how special the chosen pair is (\rnd{r09}, Theoremlet~9.1; pre-registered, \emph{not blind}: all three data values and the
-agreement of the chosen pair were known).  The rule space has the spin ranges all $j$, half-integer $j$, integer $j\ge1$, $j=\tfrac12$ only and
-$j=1$ only, with weights $2$ and $2j+1$: nine distinct rules and $36$ pairs with $\gamma_M>\gamma_T$.  Three windows were fixed: the lepton window
-$\beta\in[0.545,0.570]$; $m_W$ within $2\sigma$ of the PDG 2025 average $80.3692\pm0.0133$\,GeV via $\cot\theta_W=\gamma_L$; and $\Omega_M$ within
-$2\sigma$ of DESI DR2 BAO, $0.2975\pm0.0086$ \cite{DESIDR2}, via $\Omega_M=\beta^2$.  Two pairs fall in the lepton window, one in the $m_W$ window,
-two in the $\Omega_M$ window, and exactly one in all three: all spins with weight two for M and $j=\tfrac12$ for T, with $\gamma_L=1.864700$,
-$m_W=80.3615$\,GeV ($0.6\sigma$) and $\Omega_M=0.3018$ ($0.5\sigma$).  The SU(2) pair misses all three.  Figure~\ref{fig:beta-pairs} shows the
-$36$ values.
+Test H98 asked how special the chosen pair is (\rnd{r09}, Theoremlet~9.1; pre-registered, \emph{not blind}). The rule space has nine distinct
+rules (spin ranges all $j$, half-integer, integer $j\ge1$, $j=\tfrac12$, $j=1$; weights $2$ and $2j+1$) and $36$ pairs with $\gamma_M>\gamma_T$.
+Of three windows fixed beforehand (lepton window $\beta\in[0.545,0.570]$; $m_W$ within $2\sigma$ of PDG 2025, $80.3692\pm0.0133$\,GeV, via
+$\cot\theta_W=\gamma_L$; $\Omega_M$ within $2\sigma$ of DESI DR2 BAO, $0.2975\pm0.0086$ \cite{DESIDR2}, via $\Omega_M=\beta^2$) exactly one pair meets
+all three: all spins with weight two for M and $j=\tfrac12$ for T, with $m_W=80.3615$\,GeV ($0.6\sigma$) and $\Omega_M=0.3018$ ($0.5\sigma$); the
+SU(2) pair misses all three (Figure~\ref{fig:beta-pairs}).
 
 \begin{figure}[t]
 \centering
@@ -146,155 +141,51 @@ its stored output.  Status: the confirmation of H98 is \emph{not blind}; with a 
 \label{fig:beta-pairs}
 \end{figure}
 
-The weight of this result is limited in three ways.
-\begin{enumerate}
-\item Only the $m_W$ window selects uniquely, and the $m_W$ relation was itself found afterwards.  The $36$ values of $\gamma_L$ lie between
-$1.006$ and $3.51$; the $m_W$ window is about $\pm0.003$ wide in $\gamma_L$, so about $0.08$ pairs would be expected in it.  A chance triple
-agreement is of the order of a few per cent (\rnd{r09}).
-\item The singular position depends on the fixed spectrum $\sqrt{j(j+1)}$.  With a free area spectrum (23 rules, 253 pairs), a second pair meets
-all three windows ($\gamma_L=1.864824$).  The pre-registered test H104 is therefore \Refuted; H98 stays confirmed in its own rule space
-(\rnd{r14}, Theoremlet~14.1).  A first run with a faulty solver had reported the opposite; it is disclosed in the Companion.
-\item A chance estimate with a procedure fixed before the computation (\rnd{r30}, Remark~30.5) uses 16 targets, eight forms and a $2\sigma$ window.
-The pair gives three hits ($\sin^2\theta_{12}$ and $\Omega_m$ by $\beta^2$, $\cot\theta_W$ by $\gamma_L$), the only pair of the 36 with three.  The
-probability of at least three hits for a random $\gamma_L$ is $0.018$ to $0.023$; over 36 pairs the expected number is $0.64$ to $0.81$.  While the pair
-is chosen rather than derived, the hits are compatible with chance.  The two targets near $0.30$ are strongly correlated, so two of the three hits
-are nearly one.
-\end{enumerate}
+The weight of this result is limited in three ways. Only the $m_W$ window selects uniquely, and the $m_W$ relation was found afterwards; about
+$0.08$ pairs would be expected in it by chance. With a free area spectrum (23 rules, 253 pairs) a second pair meets all three windows
+($\gamma_L=1.864824$), so the pre-registered H104 is \Refuted\ and H98 holds only in its own rule space (\rnd{r14}, Theoremlet~14.1; a first run
+with a faulty solver had reported the opposite and is disclosed). A chance estimate with a procedure fixed beforehand (\rnd{r30}, Remark~30.5;
+16 targets, eight forms, $2\sigma$) gives the pair three hits, the only pair with three, but the probability of at least three hits for a random
+$\gamma_L$ is $0.018$ to $0.023$ and the expected number over 36 pairs $0.64$ to $0.81$; the two targets near $0.30$ are strongly correlated.
+While the pair is chosen rather than derived, the hits are compatible with chance.
 
-\subsection{Attempts to derive the assignment}
+\subsection{Attempts to derive the assignment, and structural no-go results}
 \label{sec:beta-attempts}
-
-All attempts below are explorations \Exploration; their targets were known.
-
-\paragraph{Energy and Unruh statistics.}
-A principle was proposed in \rnd{r09} (Remark~9.2): a frame counts the states that saturate the uncertainty bound (P1) and are compatible with
-its energy condition (P2), where T, as a tachyon relaxing to its floor (\rndold{r63}, Theoremlet~63.3), reaches only the smallest excitation.  P2 does
-not survive.  By the local first law of isolated horizons \cite{FroddenGhoshPerez2013}, an observer at proper distance $\ell$ assigns a puncture of
-area $8\pi\gamma a(j)$ ($\ell_P=1$) the energy $E_j=\gamma a(j)/\ell$ and has Unruh temperature $T_U=1/(2\pi\ell)$, so
-\begin{equation}
- E_j/T_U=2\pi\gamma\,a(j),
- \label{eq:beta-unruh}
-\end{equation}
-independent of $\ell$.  Equation~\eqref{eq:beta-counting} is this Boltzmann statistics, and all static observers count alike (\rnd{r10},
-Theoremlet~10.1).  The tachyon map commutes with the boost and fixes the vacuum, so an observer in T sees the same KMS state (Theoremlet~10.2).  The
-tachyon floor is a property of a particle, not of the state seen at the horizon.
-
-\begin{proposition}[the rule as an area quantum; \rnd{r10}, Theoremlet~10.3]
-\label{prop:beta-area}
-If M and T see the same statistics, the same geometry and both satisfy $S=A/4$, the assignment of counting rules is equivalent to a
-frame-dependent Barbero--Immirzi parameter, $\gamma_M=\gamma_{\mathrm{BI}}$, $\gamma_T=\gamma_{\mathrm{string}}$: the smallest area quantum is smaller
-by the factor $\gamma_L$ in T than in M, while the classical area and $G$ are the same.
-\end{proposition}
-
-This is an equivalence under stated assumptions \Conditional, not a reason.  The counting rule is from here on an assumption about a
-frame-dependent area quantum.
-
-\paragraph{Group theory of the readout.}
-Assume (A) that the frame maps act on a puncture of spin $j$ through the same $SU(2)$ as on the field doublet $\chi$, i.e.\ as $e^{-i\pi J_k}$ about
-three orthogonal axes.  Then they act irreducibly only for $j=\tfrac12$ (for half-integer $j$ they anticommute and the space splits into copies of
-the doublet; for integer $j$ they commute), while the extremal doublet $|j,\pm j\rangle$ is invariant for every $j$.  The rules ``T counts punctures
-on which the frame maps act irreducibly'' and ``M counts the invariant extremal doublet'' reproduce exactly the H98 pair (\rnd{r17},
-Theoremlet~17.3; checked for $j\le20$).  In a strand picture (a spin-$j$ edge as a symmetrised bundle of $2j$ strands) bosonic strands give all $j$ and
-fermionic strands only $j=\tfrac12$ (Theoremlet~17.5), but nothing in the frame or port structure distinguishes the statistics of strands
-(\rnd{r24}, Theoremlet~24.1).  What remains is a reading \Reading: T counts crossings of the horizon, one crossing carrying one strand
-(\rnd{r24}, Remark~24.4).  It replaces a placeholder (``T = string sector'') by a statement that refers to passages of the Companion (a narrative theorem and a typing), but it derives nothing.
-
-\paragraph{Where the weakest point is.}
-Every route to the assignment needs four parts: the area spectrum $\propto\sqrt{j(j+1)}$ (K0, from the literature), weight two for M (K1), all spins
-for M (K2) and $j=\tfrac12$ only for T (K3).  Across six routes K0 is always set, K1 has partial supports, K2 none, and K3 only under (A) or explicit
-placeholders (\rnd{r30}, Remark~30.4).  Of five reasons collected for the T rule none is free of the data (\rnd{r30}, Remark~30.3).  The rule of T
-is a choice.
-
-\paragraph{One number as a dimension.}
-In units of the T quantum, equation~\eqref{eq:beta-counting} reads $\sum_j g(j)\,r_j^{D}=1$ with $r_j=2^{-a(j)/a(1/2)}$ and $D=\gamma/\gamma_T$: a
-Moran equation of a self-similar set with $g(j)$ copies at scale $r_j$.  Then $D_T=1$, $D_M=\gamma_L=1.8647$ and $D_{\mathrm{SU(2)}}=2.1515$; the M set
-fits in the plane and the SU(2) set cannot ($\sum(2j+1)r_j^2=1.199>1$) (\rnd{r29}, Theoremlet~29.3).  Reading the M rule as the richest such structure that fits on a surface is a reading stated afterwards.  A related exact statement: the weight two requires that the maps of $|j,+j\rangle$ and $|j,-j\rangle$
-are distinct; if they coincide, or only one is admitted, the M rule falls to $\gamma_1=0.161586$ (\rnd{r53}, Theoremlet~53.2).  Weight two thus
-asks for a readout that distinguishes the two orientations of a puncture without selecting one.
-
-\subsection{Structural no-go results for a frame-dependent area quantum}
 \label{sec:beta-nogo}
 
-Proposition~\ref{prop:beta-area} asks for a map between frames that changes the area quantum by $\gamma_L$ at fixed $G$.  Three candidates have
-been checked; none carries.
+All attempts below are explorations \Exploration; their targets were known. Details and proofs are in the cited rounds.
 
-\paragraph{Unitary boosts.}
-Rovelli and Speziale \cite{RovelliSpeziale2003} show that a boosted observer measures an area operator that does not commute with the original one;
-if the boost acts unitarily, both have the same spectrum and the same smallest area, and only the distribution of eigenvalues changes.  Since M
-and $\bar{\mathrm M}$ are related by a genuine boost, and the duality part $J_B$ leaves the geometry fixed, no decomposition of the frame map into
-boost and duality yields a frame-dependent area quantum while the boost acts unitarily.  The assignment is compatible with standard loop quantum
-gravity only if the map $\mathrm M\to\mathrm T$ is not unitary, the $J_B$ image with imaginary rapidity $i\pi/2$ being the only candidate, or if
-$\gamma_T$ is read as a mean and not as an eigenvalue parameter, which is not a counting rule (\rnd{r30}, Remark~30.1).  A boost along the horizon normal prefers extremal states but does not select them (Remark~30.2).
+\paragraph{Energy and Unruh statistics.} By the local first law of isolated horizons \cite{FroddenGhoshPerez2013} a static observer at proper
+distance $\ell$ assigns a puncture the energy $E_j=\gamma a(j)/\ell$ at Unruh temperature $T_U=1/(2\pi\ell)$, so $E_j/T_U=2\pi\gamma\,a(j)$
+independently of $\ell$: equation~\eqref{eq:beta-counting} is this Boltzmann statistics, all static observers count alike, and the tachyon map,
+which commutes with the boost and fixes the vacuum, gives T the same KMS state (\rnd{r10}, Theoremlets~10.1, 10.2). If M and T see the same
+statistics and geometry and both satisfy $S=A/4$, the assignment of counting rules is \emph{equivalent} to a frame-dependent Barbero--Immirzi
+parameter, an area quantum smaller by $\gamma_L$ in T at equal $G$ (\rnd{r10}, Theoremlet~10.3) \Conditional. This is an equivalence, not a reason.
 
-\paragraph{Holst term and duality rotations.}
-Write the gravitational Lagrangian of the action W1 with a Holst term \cite{Holst1996} as $L=A\langle\star\Sigma,R\rangle+B\langle\Sigma,R\rangle$
-with $A=-1/(2\kappa)$ and $B/A=1/\gamma$.
+\paragraph{Group theory, strands, dimension.} If the frame maps act on a puncture of spin $j$ through the same $SU(2)$ as on the doublet $\chi$,
+they act irreducibly only for $j=\tfrac12$, while the extremal doublet $|j,\pm j\rangle$ is invariant for every $j$; the rules ``T counts
+irreducible punctures'' and ``M counts the invariant extremal doublet'' reproduce exactly the H98 pair (\rnd{r17}, Theoremlet~17.3). A strand
+picture gives all $j$ for bosonic and $j=\tfrac12$ for fermionic strands, but nothing distinguishes the statistics of strands (\rnd{r24}); what
+remains is the reading that T counts crossings of the horizon \Reading. Read as a Moran equation, \eqref{eq:beta-counting} gives the dimensions
+$D_T=1$, $D_M=\gamma_L$ and $D_{\mathrm{SU(2)}}=2.1515$, and only the M set fits in the plane (\rnd{r29}); if the maps of $|j,+j\rangle$ and $|j,-j\rangle$
+coincide, the M rule falls to $\gamma_1=0.161586$ (\rnd{r53}). Weight two asks for a readout that distinguishes the two orientations of a puncture
+without selecting one. Across six routes the area spectrum (K0) is always set, weight two for M (K1) has partial supports, all spins for M (K2)
+none, and $j=\tfrac12$ for T (K3) only under placeholders (\rnd{r30}, Remarks~30.3, 30.4). The rule of T is a choice.
 
-\begin{proposition}[\rnd{r31}, Theoremlets~31.3 and 31.4]
-\label{prop:beta-holst}
-\textup{(a)} Real boosts, rotations and the complex boost with rapidity $\eta+i\pi/2$ leave $L$ invariant and do not change $\gamma$.
-\textup{(b)} A duality rotation of the curvature, $R\mapsto\cos\theta\,R+\sin\theta\star R$, maps $(A,B)\mapsto(A\cos\theta+B\sin\theta,\;B\cos\theta-A\sin\theta)$,
-hence $\arctan\gamma'=\arctan\gamma+\theta$.  \textup{(c)} Every sequence of such rotations preserves $A^2+B^2$.  Since the area quantum is
-proportional to $\kappa\gamma=-1/(2B)$, for real results
-\begin{equation}
- \frac{a'}{a}=\pm\sqrt{\frac{1+\gamma'^2}{1+\gamma^2}} ,
- \label{eq:beta-holst}
-\end{equation}
-so $\gamma_M\mapsto\gamma_T$ changes the area quantum by $\pm0.981$, not by the factor $\gamma_T/\gamma_M=0.536$ required at equal Newton constant.
-\end{proposition}
+\paragraph{Three structural candidates, none of which carries.} (i) \emph{Unitary boosts.} A boosted observer measures an area operator with the
+same spectrum if the boost acts unitarily (Rovelli--Speziale \cite{RovelliSpeziale2003}); since M and $\bar{\mathrm M}$ are related by a genuine
+boost and $J_B$ leaves the geometry fixed, no decomposition of the frame map yields a frame-dependent area quantum (\rnd{r30}, Remarks~30.1,
+30.2). (ii) \emph{Holst term.} In W1 with a Holst term \cite{Holst1996}, real and complex boosts leave $\gamma$ fixed; a duality rotation of the
+curvature shifts $\arctan\gamma$ by the angle and preserves $A^2+B^2$, so $\gamma_M\mapsto\gamma_T$ changes the area quantum by $\pm0.981$, not by the
+required $0.536$ \Established\ (within W1 plus Holst; \rnd{r31}, Theoremlets~31.3, 31.4). (iii) \emph{The non-unitary map $J_B$} is a conjugation
+and keeps every spectrum; the transformed simplicity condition gives $\gamma$ along the M--T axis and $-1/\gamma$ across it, neither $\gamma_T$ nor
+$\gamma_L$ (H121c \Refuted, \rnd{r52}). OP1 therefore rests on the assignment of the counting rules itself.
 
-\begin{proof}
-(b) The pair $(A,B)$ is rotated by $-\theta$, and $\gamma'=A'/B'=(\gamma+\tan\theta)/(1-\gamma\tan\theta)=\tan(\arctan\gamma+\theta)$.  (c) Rotations
-preserve the Euclidean norm of $(A,B)$.  With $A=\gamma B$,
-\[
- A^2+B^2=B^2(1+\gamma^2)\quad\Longrightarrow\quad \frac{B}{B'}=\pm\sqrt{\frac{1+\gamma'^2}{1+\gamma^2}},
-\]
-and $\sqrt{(1+0.127384^2)/(1+0.237533^2)}=0.981$.  Part (a) and the absence of a distinguished angle ($\theta^*=-0.1065$) are checked in Wolfram
-Language in the Companion.
-\end{proof}
-
-The only place in W1 plus Holst where a frame-dependent $\gamma$ can arise is a duality rotation of the curvature, which is not a symmetry of the
-action; and it cannot produce $\gamma_L$ at equal $G$ by any path.  Part (c) was found afterwards; its algebra is elementary
-\Established\ (within this action).
-
-\paragraph{The non-unitary frame map $J_B$.}
-$J_B$, conjugation with $\exp(i\tfrac\pi2K_x)$, is an automorphism of the Lorentz algebra, and conjugation by any invertible operator, unitary or not,
-keeps every spectrum.  Reading the area in T through the transformed simplicity condition $K=\gamma L$ gives $\Gamma'=\operatorname{diag}(\gamma,-1/\gamma,-1/\gamma)$:
-$\gamma$ along the M--T axis, $-1/\gamma$ across it.  At $\gamma_M$ this is $0.2375$ and $-4.2099$, matching neither $\gamma_T$ nor $\gamma_L$; the
-pre-registered H121c is \Refuted\ (\rnd{r52}).  In the finite representations checked the complex boost is even unitary; questions of domain in
-the infinite-dimensional unitary representations remain open.
-
-With these three results the last structural candidate for a frame-dependent area quantum named in the Companion does not carry.  OP1 rests on the
-assignment of the counting rules itself.
-
-\subsection{A temporally ordered octant readout (H123)}
-\label{sec:beta-h123}
-
-Weight two asks for a readout that separates the two orientations of a puncture without selecting one.  The octant of Section~\ref{sec:B-koide} offers a candidate:
-three readout windows in the order $R\to T\to J_B$ ($\tau=+1$) or reversed, on the extremal states of spin $j$ along $z$, $x$, $y$, with pole-sign
-product $\varepsilon$ (\rnd{r58}; pre-registered, H123a--c not blind).
-
-\begin{proposition}[\rnd{r58}, Theoremlets~58.1 and 58.2]
-\label{prop:beta-octant}
-The Bargmann invariant of the ordered triple is
-\begin{equation}
- B_\tau=2^{-3j}\,e^{\,i\tau\varepsilon j\pi/2}.
- \label{eq:beta-bargmann}
-\end{equation}
-It gives the two orientations ($\varepsilon\mapsto-\varepsilon$) equal modulus and coincides for both exactly when $j\in\{2,4,6,\dots\}$.  The
-temporally ordered readout therefore separates the orientations exactly for $j\notin2\mathbb N$.
-\end{proposition}
-
-\begin{proof}
-Extremal states are spin-coherent states, so each overlap is the $2j$-th power of the spin-$\tfrac12$ overlap, and the spin-$\tfrac12$ triple has
-modulus $2^{-3/2}$ and phase $\tau\varepsilon\pi/4$ (\rnd{r31}, Theoremlet~31.1).  The phases $e^{\pm ij\pi/2}$ agree iff $j\pi\in2\pi\mathbb Z$.
-The Companion checks~\eqref{eq:beta-bargmann} exactly in 640 cases (Wolfram) and as a quantum circuit for $j=\tfrac12,1,2$ (Qiskit).
-\end{proof}
-
-Used as a counting rule, with weight two where the readout separates the orientations, weight one where it merges them, and T at $j=\tfrac12$,
-the root of~\eqref{eq:beta-counting} is $\gamma_M'=0.2341229$, hence $\gamma_L'=1.837930$, $\beta'=0.543379$, $m_W'=80.0994$\,GeV ($-20.3\sigma$
-from PDG 2025) and $\Omega_M'=0.2953$.  The lepton and $m_W$ windows are missed; H123d does not carry \Refuted\ (\rnd{r58}, Theoremlet~58.3).  The
-readout sees the octant sign, not a weight two at every $j$.  Where the time direction $\tau$ comes from remains open.
+\paragraph{A temporally ordered octant readout (H123).} Three readout windows in the order $R\to T\to J_B$ or reversed, on the extremal states of
+spin $j$, have Bargmann invariant $B_\tau=2^{-3j}e^{i\tau\varepsilon j\pi/2}$; they separate the two orientations exactly for $j\notin2\mathbb N$
+(\rnd{r58}, Theoremlets~58.1, 58.2; checked in Wolfram in 640 cases and as a Qiskit circuit). Used as a counting rule this gives $\gamma_L'=1.837930$,
+$\beta'=0.543379$ and $m_W'=80.0994$\,GeV ($-20.3\sigma$): H123d does not carry \Refuted\ (\rnd{r58}.3). The readout sees the octant sign, not a
+weight two at every $j$.
 
 \subsection{The counting rule as a postulate, and the two-readout reading}
 \label{sec:beta-postulate}
@@ -314,11 +205,7 @@ Under (C1)--(C3), with $k=2j$ and $c_k=\sqrt{k(k+2)/3}$, the factor $\gamma_L$ i
 If (C2) is replaced by the semiclassical area $j+\tfrac12$ in both frames, the sum is geometric and $\gamma_L=2$, $\bsym=1/\sqrt3$ exactly.
 \end{proposition}
 
-\begin{proof}
-Equation~\eqref{eq:beta-counting} with $g=2$ and $\gamma=\gamma_M$, written in units of the T quantum $\gamma_T=\ln2/(\pi\sqrt3)$, is
-\eqref{eq:beta-postulate} with $\gamma_L=\gamma_M/\gamma_T$; the left side decreases strictly in $\gamma_L$.  With $c_k=(k+1)/2$ and
-$x=2^{-\gamma_L/2}$ the sum is $2x^2/(1-x)$, which equals $1$ at $x=\tfrac12$.
-\end{proof}
+
 
 The proposition is \Established\ as a computation (root and ratio agree to $39$ digits, \texttt{mpmath} and Wolfram Language).  It shows where the
 number comes from once the rule is granted.  It also shows where the physics sits: the difference between the Hopf value $1/\sqrt3$ of the
@@ -326,25 +213,104 @@ Companion (\texttt{thm:bsym-hopf}) and $\bsym$ is the difference between the are
 fitted to data, but the windows of Section~\ref{sec:beta-dependence} were known when the rule was chosen, so the postulate is not a blind
 prediction.
 
-\paragraph{The two-readout reading (\rnd{r66}; tests H161, H164).}  Read the Hopf sphere of \texttt{thm:bsym-hopf} as the celestial sphere of light
-directions; this reading is set \Reading.  Two null directions at angle $\theta$ have spinor overlap $\cos(\theta/2)$, and the boost with velocity
-$\cos(\theta/2)$ along their bisector makes them antipodal.  For the pure Hopf state $K_1$ at the polar angle $\theta_H=2\arcsin\bsym$ and the
-antipode $S$ of the photon pole this gives $|\langle K_1|S\rangle|=\bsym$: the angle reading and the velocity reading of $\bsym$ are one statement.
-The boost has the rapidity $\eta$ of~\eqref{eq:beta-values}, and it carries the angle between the pole and $K_1$ from $\theta_H$ to $2\alpha$ with
-$\cos2\alpha=1/\gamma_L$, so that the populations along the image of the pole are $(1,\bsym^2)/(1+\bsym^2)$, those of the matter state of Convention~F.
-The equal mixture of the two readouts is not the matter state (Bloch length $\bsym$ against $1/\gamma_L$).  All of this holds identically in
-$\beta$ and derives no value.
+\paragraph{Two readouts and the overlap closure (\rnd{r66}, \rnd{r67}; tests H161, H164, H165).} Read as the celestial sphere of light
+directions (a set reading \Reading), the Hopf sphere of \texttt{thm:bsym-hopf} gives a state $K_1$ whose overlap with the antipode of the photon
+pole is $\bsym$, and the boost with rapidity $\eta$ maps the populations to those of the matter state; the angle and the velocity reading of $\bsym$
+are one statement, which holds identically in $\beta$ and derives no value. With spin $j$ carried by $2j$ qubits, the closure
+$\sum_j2|\langle j;K_1|j;S\rangle|^2=2\beta^2/(1-\beta^2)=1$ holds exactly at $\beta=1/\sqrt3$, the Hopf value, not at $\bsym$; H165 is \Refuted.
+A survey made for this test lists $37$ attempts in the Companion to derive $\bsym$; none succeeds.
 
-\paragraph{The overlap closure forces the Hopf value (\rnd{r67}; test H165).}  With spin $j$ carried by $2j$ symmetrised qubits, the coherent states
-of the pair have overlap $\bsym^{2j}$, and
-\begin{equation}
- \sum_{j\ge1/2}2\,|\langle j;K_1|j;S\rangle|^2=\frac{2\beta^2}{1-\beta^2}=\gamma_L-1
-\end{equation}
-for every $\beta$.  The closure ``sum $=1$'' holds exactly at $\beta=1/\sqrt3$.  The two-readout picture by itself therefore yields the Hopf value
-and not $\bsym$; four further closures and thirteen number candidates fixed in advance give no identity either.  The pre-registered test H165
-is \Refuted\ (predominantly not blind).  Two near coincidences at $5\cdot10^{-4}$ remain unexplained and are not used
-($2^{1-\gamma_L}=0.549161$ against $\bsym$; \rnd{r67}, Remark~67.4).  A survey made for this test lists $37$ attempts in the Companion to derive
-$\bsym$; none succeeds.
+\subsection{The error corridor and a rapidity reading}
+\label{sec:beta-rapidity}
+
+\paragraph{Corridor.} With $m_W=m_Z\gamma_L/\sqrt{1+\gamma_L^2}$ and PDG 2026 ($80.3625\pm0.0077$\,GeV) the frame offset lies in
+$[0.549252,0.549606]$ at $1\sigma$, $\pm0.06\%$ around $\bsym$ \Established. The rapidity of half the speed of light,
+$\operatorname{artanh}\tfrac12=\tfrac12\ln3=0.5493061$, lies inside ($m_W=80.3572$\,GeV, $-0.68\sigma$); no other Lorentz, frame or offset image of
+$\tfrac12$ lies in the $2\sigma$ window. The number was found after the fact (chance level $3.5$ to $23\%$ by grammar) and differs from the counting postulate
+by $1.0\cdot10^{-4}$ (H271, \rnd{r81}.5).
+
+\paragraph{Wall and field rule.} For a wall $V=\lambda(\phi^2-1)^2$ between an inner and an outer field, the wall equation
+$\phi'=(1-\phi^2)/w$ is the boost equation $d\beta/d\eta=1-\beta^2$: depth in the wall is a rapidity, the field value the velocity, and a
+lossless step between wave numbers is a boost with $\eta=\tfrac12\ln(k_1/k_2)$ whose rapidities add at joined phases. With the field rule
+$\psi'=u\,w\,\psi$ the ratio of the two components grows as $\tanh$ of the depth at a mirror wall ($u^2=+1$) and as $\tan$ at a twist
+($u^2=-1$); the change of basis at the mirror is exactly the rule $x=(1-b)/(1+b)$ of Convention~F, which had been set, so that P, M, R and T lie on
+one flow, M at rapidity $-\ln\bsym$; the identification behind this is ``port unit of the frames $=$ mirror unit of the wall'', set, with the port unit
+$\vartheta=\sigma_z$ of Section~\ref{sec:A-frames} (\rnd{r83}.7; \rnd{r81} named it, after \rnd{r70}, the compensator unit $\sigma_x$; the numbers are the same). For $u^2=0$, which exists exactly for at least two walls with at least one mirror, the ratio equals the depth.
+The depth $\tfrac12\ln3$ thus reads $\tfrac12$ (mirror), $0.549306$ ($u^2=0$) or $0.612151$ (twist); only the middle value lies in the window
+\Established{} (H275, H276, exact, Python and Wolfram; \rnd{r81}.6, .7).
+
+\paragraph{The case $u^2=0$.} It has a simple meaning: splitting the generator at the wall into a forward and a return part, $u=A\,n_++B\,n_-$, gives
+$u^2=-AB$, so $u^2=0$ means that there is no return path (H277, \rnd{r81}.7a). No reason for this was found in the existing framework: stability
+only requires $AB\ge0$, whereas equality of the two sides and conservation of intensity require $|A|=|B|$, that is, mirror or twist. The reading
+$\tfrac12\ln3$ therefore presupposes a wall without return path as a separate assumption that distinguishes the two sides; the W mass leaves only
+$B/A$ between $-0.004$ and $+0.009$ for the return path.
+The copy-change generator $G$ of the field equation does not help either: it distinguishes the two sides only at a mirror wall; there the
+forward and return parts are exactly its eigendirections (eigenvalues $\mp\tfrac12$, sides $\mp\tfrac32$), but $G$ conserves $u^2$ and does not
+enforce a wall without return path (H278, \rnd{r81}.7b; partly holds). If the mirror direction of the wall rotates uniformly at rate $K$
+(a rippled wall with a sense of rotation), this acts as a twist of strength $K/2$, and $u^2=1-K^2/4$ vanishes exactly at $K=2$; a ripple
+without a sense of rotation only weakens the mirror, and nothing fixes $K$ (H280, \rnd{r81}.7c; partly holds).
+
+\paragraph{Reasons sought for $u^2=0$, and the input one half.} Four further candidates, each registered in advance, give restatements and no
+reason (H284--H287, \rnd{r82}.3--.6; each partly holds): $K=2m$ is the edge between exponential and bounded flow of the rippled wall, a minimum
+of a twist cost only for the infinite helix (``smallest twist'' would be a new principle; stability alone gives $K\ge2m$, a reading $\ge0.549306$,
+after the fact); on the height line $t=\tan(\theta/2)$ of the frames boost and duality rotation generate the wall algebra, and $u^2=0$ means that
+both count equally; read as a plane shear flow, $K=2$ is simple shear and a no-slip wall gives $u^2=0$, but viscosity and drive are not in the
+stock; and the passage through two cancelling sedenion zero divisors is nilpotent ($M^3=0$ for all $336$ pairs, blind; its structure, H289, is
+exact), but nothing makes it the wall to M. With the frames as field states (Section~\ref{sec:A-convention}) $u^2=0$ reads ``the passage from R to M
+is generated by the field of the light point'', a fifth restatement (\rnd{r83}.2). The lepton sectors read as sides of the wall give no number,
+and a read-out independent of $\varphi_\ell$ misses the corridor ($-2.58\sigma$; H281, H282 refuted). The input $\tfrac12$ is identified (H288,
+\rnd{r82}.7; partly holds): the copy change of the field equation is $G=-L(e_8)(\tfrac12+J)$, and $\tfrac12+J$ has exactly the rapidity
+$\tfrac12\ln3$; the $\tfrac12$ is the weight of left against right multiplication in the spin lift, enforced in all $28$ non-associative wall
+patterns (blind), so the offset $\tfrac12$ of OP2, the charges $\tfrac32:\tfrac12$ and the mirror reading are one number. That the wall to M
+carries this rapidity stays set; the settings come only in pairs (Casimir area with the counting rule, or area $j+\tfrac12$ with the null flow).
+
+\paragraph{What the reading rests on.} Two settings: that $u^2=0$ holds at the wall through which M is reached, and that this wall carries the
+rapidity of $G$, whose mirror reading is $\tfrac12$. The data allow $|u^2|\lesssim0.005$, a fine tuning while no reason is known. Neither mechanism
+gives the counting postulate; H271, H275 and H276 carry only partly, H277 finds no reason for $u^2=0$ (refuted), H278 shows that $G$ does not enforce
+it, H280 needs the set rate $K=2$, and H284--H287 and \rnd{r83}.2 give five restatements of it. After the fact, one state for two observers
+(Section~\ref{sec:A-convention}) fits the pure boost of rapidity $\varepsilon=\operatorname{artanh}\bsym$ rather than the mixed null flow of
+$\tfrac12\ln3$ (a reading, \rnd{r83}). The register stays with the counting postulate ($m_W=80.3615$\,GeV); the rapidity reading ($m_W=80.3572$\,GeV, $4.3$\,MeV lower) is recorded in
+\rnd{r81}.8 as an alternative, not registered, before the next world average. OP1 stays \Open.
+
+\subsection{The offset asked of the data, and the Higgs sector}
+\label{sec:beta-data-higgs}
+
+\paragraph{The offset solved back from the measurements (k527, \rnd{r86}.6; exploration).} With all other inputs as in the register, $\bsym$ was
+treated as the only free quantity and solved back from each measurement through the differentiable map of the register rows
+(Section~\ref{sec:open-map}) \Exploration. $m_W$ alone asks for $\beta=0.549429\pm0.000182$ (counting postulate $-0.13\sigma$, $\tfrac12\ln3$
+$-0.67\sigma$); $m_\tau$ through the reading H102 asks for $0.549257\pm0.000065$ (counting postulate $+2.27\sigma$, $\tfrac12\ln3$ $+0.75\sigma$);
+$\Omega_m$ and $\theta_{12}$ (H9) are $30$ to $100$ times weaker, and Planck and DESI disagree in $\Omega_m$ (a known tension). Jointly, without
+Planck, $\beta=0.549276\pm0.000062$ with $\chi^2=1.6$ for $4$ degrees of freedom: counting postulate $+2.1\sigma$, $\tfrac12\ln3$ $+0.5\sigma$; without
+H102, $\beta=0.549422\pm0.000182$ (counting postulate $-0.1\sigma$). The measurements do not contradict one another; the pull towards
+$\tfrac12\ln3$ comes only from the set reading H102. A more precise $m_W$ measurement separates the two values ($4.3$\,MeV apart). Nothing is
+readjusted: the back-solved values are recorded, not registered (\rnd{r86}.14), and the register stays with the counting postulate.
+
+\paragraph{The Higgs vacuum as a read-out of a field seen from M (H301, \rnd{r86}.1; refuted as a source of numbers).} Could $\bsym$ be the motion
+of M against a fundamental field whose read-out is the Higgs vacuum? A vacuum has no rest frame: for a medium $p=w\rho$ an observer at velocity
+$\beta$ reads the density $\gamma^2(1+w\beta^2)\rho$, unchanged at $w=-1$; $\gamma_L=\rho'/\rho$ would require $w=+1$ \Established. In a rotating
+condensate of one complex field with positive mass $m_0$ (model K, state $\propto e^{-i\omega t}$) the negative mass square is a read-out of the
+motion, $-\mu^2=m_0^2-\omega^2$; with sound speed $c_s=\tanh\eta$ one has exactly $m_{\rm gap}=2\omega\cosh\eta$, $\sqrt{2\lambda_0}\,v=2\omega\sinh\eta$
+and $m_0^2/\omega^2=2-\cosh2\eta$, and the scale-free case gives the Hopf value $c_s=1/\sqrt3$ \Established{} (Python and Wolfram, exact). But
+$c_s=\bsym$ only trades $\bsym$ for $m_0^2/\omega^2=2-\gamma_L=0.1353$, with $\lambda_0$ free, and as a field in spacetime model K would give a
+momentum-dependent reconstructed Higgs mass ($144.6$\,GeV at $100$\,GeV momentum), which is excluded; the picture fits at most an inner direction.
+Of twelve Higgs-mass values from three mechanisms and four set relations one hits, $\sqrt{\gamma_L}\,m_Z=124.52$\,GeV ($-0.54\%$); it was not
+blind and lies at chance level ($18\%$ of random offsets give a hit) \Refuted.
+
+\paragraph{The hit has no reason and depends on the scale (H302, \rnd{r86}.2; refuted).} The relation behind the hit,
+$\lambda^0=(g^{0\,2}+g'^{0\,2})/8$, is exactly the square of the gauge charge densities, but nothing in the stock produces it. With the measured
+couplings at one loop, $\lambda=\gamma_L(g_2^2+g_Y^2)/8$ holds exactly at $158.9$\,GeV, no scale of the model; at the scale $M_Z$ fixed in advance
+it gives $M_h=119.58$\,GeV, and across the electroweak scale the prediction runs by $10.8$\,GeV. For $13\%$ of random offsets some scale between
+$M_W$ and $v$ makes the relation exact (blind control) \Refuted. The value $124.52$\,GeV is recorded, not registered (\rnd{r86}.14), and not
+pursued.
+
+\paragraph{The Hopf gap as a rotation in the depth (H303, \rnd{r86}.3; partly holds, largely not blind).} The counting equation contains a term of
+the form of a mass term: the Casimir area is $a(j)^2=(j+\tfrac12)^2-\tfrac14$. A field whose phase rotates along the depth with gradient $q$ has
+static solutions with decay rate $\kappa^2=m_h^2-(2q)^2$ and $c^2=\kappa^2/m_h^2$; with $m_h=j+\tfrac12$ and $2q=\tfrac12$, $\kappa$ is the Casimir
+area, the Lorentz factor is $2j+1$, and the mode $j=0$ sits at the Landau threshold \Established. The roles are reversed, however: the Hopf value
+$\gamma_L=2$ is the case without rotation, and the negative mass square has to be set. No number follows: in the family
+$\sqrt{(j+\tfrac12)^2-\mu^2}$, $2-\gamma_L$ is not proportional to $\mu^2$ (coefficient $(7-8\ln2)/3=0.4849$ against $0.5412$, $+11.6\%$), and nine
+averages over the weights of the counting equation meet none of nine targets from $\bsym$ (blind). The $-\tfrac14$ is the square of the
+weight $\tfrac12$ of the spin lift in $G$ (H288), a second way of writing it rather than a reason for the Casimir area; why M counts with that area stays open, and OP1 with it.
 
 \subsection{One number, five translations}
 \label{sec:beta-translations}
@@ -371,7 +337,8 @@ its own rather than a unitary frame change, stability, all five translations fro
 None of the candidates in the Companion meets this profile (\rnd{r30}, Remark~30.7).
 
 \paragraph{Status.}
-\Established: the algebra of Proposition~\ref{prop:beta-symmetric}, the counting roots, Propositions~\ref{prop:beta-saturation},
-\ref{prop:beta-holst} and \ref{prop:beta-octant}.  \Conditional: $\bsym=0.5494$ as a frame offset, on the U(1) counting per frame, and the
-equivalence with a frame-dependent area quantum.  \Reading: saturation, irreducibility, crossings, dimension.  \Refuted: H104, H121c, H123b (separation at every $j$), H123d.
+\Established: the algebra of Proposition~\ref{prop:beta-symmetric}, the counting roots, Proposition~\ref{prop:beta-saturation},
+the Holst no-go, the Bargmann invariant of the ordered octant readout, the corridor of H271, the wall and field-rule identities of H275, H276 and the
+identities of H284--H288, the exponent $\tfrac12$ of a Planck length per frame (H304) and the condensate identities of H301 and H303.  \Conditional: $\bsym=0.5494$ as a frame offset, on the U(1) counting per frame, and the
+equivalence with a frame-dependent area quantum.  \Reading: saturation, irreducibility, crossings, dimension, the rapidity reading $\tfrac12\ln3$ (post hoc, on two settings; $u^2=0$ not founded, \rnd{r82}).  \Refuted: H104, H121c, H123b (separation at every $j$), H123d, H301 and H302 (the Higgs read-out and the hit $\sqrt{\gamma_L}\,m_Z$). \Exploration: $\bsym$ solved back from the data (k527).
 \Open: OP1, i.e.\ why M counts all spins with weight two and T only $j=\tfrac12$, and why with the Casimir area; since \rnd{r67} this rule is a named postulate, which closes nothing.  The predictions H15, H46 and H96 inherit this status.

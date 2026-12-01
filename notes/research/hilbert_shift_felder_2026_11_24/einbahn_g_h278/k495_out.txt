@@ -1,0 +1,76 @@
+H278 (k495)  G = -1/2 L(X) - R(X): Seiten der Wand und Einbahn-Richtungen
+
+Teil A  Sedenionen, X = e8 (Verdrehung, e8^2 = -1)
+  max|G + G^T| = 0.0e+00;  Spektrum: +0-1.5i x1, +0-0.5i x7, +0+0.5i x7, +0+1.5i x1
+  Minimalpolynom (x^2+9/4)(x^2+1/4): Rest 0.0e+00 (quadratfrei => kein Jordan-Block, R[G] ohne nilpotentes Element);  Rang G = 16, Rang G^2 = 16
+  J = -L8 R8 diagonal: True, +1 auf 2, -1 auf 14 Richtungen;  J + G^2 + 5/4 = 0.0e+00
+  Kommutant von G: Dimension 100 (Rest max 7.6e-16);  J-ungerader Teil (Kern <-> Richtungen): Rang 0
+  ad_G vertauscht mit der Transposition: max|[G,N]^T - [G,N^T]| = 0.0e+00
+  Hinweg-Block A N C und Rueckweg-Block C N A unter ad_G: (ad^2+1)(ad^2+4) X = 0, Reste 8.5e-15, 5.2e-15 (gleiche Frequenzen 1 und 2 fuer beide; keine Frequenz 0)
+
+Teil B  Zwei-Wand-Algebra (+1, -1), X = i (Verdrehung)
+  j^2 = +1, i^2 = -1, k^2 = +1;  n+ = e- i e+ = [ 0.   0.   0.5 -0.5], n- = e+ i e- = [0.  0.  0.5 0.5] (Komponenten 1, j, i, k)
+    G_i 1 = -1.50 L(i) 1  (Rest 0.0e+00)
+    G_i i = -1.50 L(i) i  (Rest 0.0e+00)
+    G_i j = +0.50 L(i) j  (Rest 0.0e+00)
+    G_i k = +0.50 L(i) k  (Rest 0.0e+00)
+  Seitentausch Ad(i): e+ -> e- Rest 0.0e+00, n+ -> n- Rest 0.0e+00;  Ad(i) G_i Ad(i)^-1 - G_i = 0.0e+00  => G_i bleibt fest
+  Seitentausch Ad(k): e+ -> e- Rest 0.0e+00;  Ad(k) G_i Ad(k)^-1 + G_i = 0.0e+00
+  Spektrum G_i: +0-1.5i x1, +0-0.5i x1, +0+0.5i x1, +0+1.5i x1
+    t = 0.3: exp(tG_i) e+ in (e+, e-, n+, n-) = [ 0.944609 -0.044162 -0.142764 -0.292202];  |n+/e+| - tan(t/2) = +2.8e-17,  |n-/e+| - tan(t) = +5.6e-17
+    t = 0.7: exp(tG_i) e+ in (e+, e-, n+, n-) = [ 0.718472 -0.220901 -0.262263 -0.605161];  |n+/e+| - tan(t/2) = -1.1e-16,  |n-/e+| - tan(t) = -3.3e-16
+
+Teil C  Zwei-Wand-Algebra (+1, -1), X = j (Spiegel)
+    G_j e+ = -1.50 e+  (Rest 0.0e+00)
+    G_j e- = +1.50 e-  (Rest 0.0e+00)
+    G_j n+ = -0.50 n+  (Rest 0.0e+00)
+    G_j n- = +0.50 n-  (Rest 0.0e+00)
+  Seitentausch Ad(i): Ad(i) G_j Ad(i)^-1 + G_j = 0.0e+00;  Ad(k): 0.0e+00  => G_j ungerade unter jedem Seitentausch (j -> -j)
+  exp(tG_j)(A n+ + B n-) = A e^(-t/2) n+ + B e^(t/2) n-: Rest 6.3e-15;  u^2 = -AB erhalten: Rest 8.8e-15
+  => B/A -> e^t B/A; invariante Strahlen nur n+ (B = 0) und n- (A = 0); fuer t -> -inf zieht n+ an, fuer t -> +inf n-. u^2 = 0 wird aus u^2 != 0 nie erreicht.
+
+Teil D  Drei Waende, X = e4 (nicht assoziativ)
+  Muster (1, 1, 1): X^2 = +1, Spektrum G_X: -1.5+0i x1, -0.5+0i x3, +0.5+0i x3, +1.5+0i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      G e+ = -1.50 e+, G e- = +1.50 e-;  ungerader Teil: Eigenraeume +1/2 und -1/2 mit Dimension [3, 3]; alle Elemente darin Null-Elemente: max|v^2| = 2.2e-15;  u^2 erhalten: Rest 1.4e-15
+  Muster (1, -1, 1): X^2 = +1, Spektrum G_X: -1.5+0i x1, -0.5+0i x3, +0.5+0i x3, +1.5+0i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      G e+ = -1.50 e+, G e- = +1.50 e-;  ungerader Teil: Eigenraeume +1/2 und -1/2 mit Dimension [3, 3]; alle Elemente darin Null-Elemente: max|v^2| = 4.4e-15;  u^2 erhalten: Rest 5.3e-15
+  Muster (-1, 1, 1): X^2 = +1, Spektrum G_X: -1.5+0i x1, -0.5+0i x3, +0.5+0i x3, +1.5+0i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      G e+ = -1.50 e+, G e- = +1.50 e-;  ungerader Teil: Eigenraeume +1/2 und -1/2 mit Dimension [3, 3]; alle Elemente darin Null-Elemente: max|v^2| = 2.7e-15;  u^2 erhalten: Rest 2.9e-15
+  Muster (-1, -1, 1): X^2 = +1, Spektrum G_X: -1.5+0i x1, -0.5+0i x3, +0.5+0i x3, +1.5+0i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      G e+ = -1.50 e+, G e- = +1.50 e-;  ungerader Teil: Eigenraeume +1/2 und -1/2 mit Dimension [3, 3]; alle Elemente darin Null-Elemente: max|v^2| = 2.7e-15;  u^2 erhalten: Rest 6.0e-15
+  Muster (1, 1, -1): X^2 = -1, Spektrum G_X: +0-1.5i x1, +0-0.5i x3, +0+0.5i x3, +0+1.5i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      (aeussere Verdrehung: keine Idempotente aus X; u^2 auf dem ungeraden Teil erhalten: Rest 2.3e-15)
+  Muster (1, -1, -1): X^2 = -1, Spektrum G_X: +0-1.5i x1, +0-0.5i x3, +0+0.5i x3, +0+1.5i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      (aeussere Verdrehung: keine Idempotente aus X; u^2 auf dem ungeraden Teil erhalten: Rest 1.1e-15)
+  Muster (-1, 1, -1): X^2 = -1, Spektrum G_X: +0-1.5i x1, +0-0.5i x3, +0+0.5i x3, +0+1.5i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      (aeussere Verdrehung: keine Idempotente aus X; u^2 auf dem ungeraden Teil erhalten: Rest 6.2e-16)
+  Muster (-1, -1, -1): X^2 = -1, Spektrum G_X: +0-1.5i x1, +0-0.5i x3, +0+0.5i x3, +0+1.5i x1;  J-ungerade Einheiten [1, 2, 3, 5, 6, 7] (Paritaet diagonal: True, G_X bleibt im ungeraden Teil: Rest 0.0e+00)
+      Graduierung (a,b) -> (a,-b): Automorphismus Rest 0.0e+00;  sig G sig + G = 0.0e+00
+      (aeussere Verdrehung: keine Idempotente aus X; u^2 auf dem ungeraden Teil erhalten: Rest 3.3e-16)
+
+Teil E  Zahlen bei Tiefe 1/2 ln 3, A = 1
+  Korridor beta in [0.549074, 0.549784];  Zaehlpostulat beta = 0.549405640975;  1/2 ln 3 = 0.549306144334
+    woertlich B/A = -1/3: beta = 0.5316018421  im Korridor: False
+    woertlich B/A = -3: beta = 0.427486316  im Korridor: False
+    woertlich B/A = 1/3: beta = 0.5684947398  im Korridor: False
+    woertlich B/A = 3: beta = 0.8097949324  im Korridor: False
+  Fenster B/A in [-0.0042039377, 0.0086401541];  e-Falten von |B/A| = 1 bis ins Fenster: 4.75133 (B/A > 0) bzw. 5.47173 (B/A < 0)
+  Zaehlpostulat: B/A = 0.001800495, entspraeche t = 6.3196937
+  Kontrollen der Trefferdichte, B/A = e^(-t):
+    t = pi     : B/A =    0.0432139, beta = 0.5517061761, im Korridor: False, beta - Zaehlpostulat =     0.0023, Treffer (|d| < 1e-6): False
+    t = 2 pi   : B/A =   0.00186744, beta = 0.5494093414, im Korridor: True , beta - Zaehlpostulat =     3.7e-6, Treffer (|d| < 1e-6): False
+    t = 3      : B/A =    0.0497871, beta = 0.5520734455, im Korridor: False, beta - Zaehlpostulat =    0.00267, Treffer (|d| < 1e-6): False
+    t = 6      : B/A =   0.00247875, beta = 0.5494431332, im Korridor: True , beta - Zaehlpostulat =    3.75e-5, Treffer (|d| < 1e-6): False
+    t = 1 ln 3 : B/A =     0.333333, beta = 0.5684947398, im Korridor: False, beta - Zaehlpostulat =     0.0191, Treffer (|d| < 1e-6): False
+    t = 2 ln 3 : B/A =     0.111111, beta = 0.555528346, im Korridor: False, beta - Zaehlpostulat =    0.00612, Treffer (|d| < 1e-6): False
+    t = 3 ln 3 : B/A =     0.037037, beta = 0.5513615814, im Korridor: False, beta - Zaehlpostulat =    0.00196, Treffer (|d| < 1e-6): False
+    t = 4 ln 3 : B/A =    0.0123457, beta = 0.549989245, im Korridor: False, beta - Zaehlpostulat =   0.000584, Treffer (|d| < 1e-6): False
+    t = 5 ln 3 : B/A =   0.00411523, beta = 0.5495336183, im Korridor: True , beta - Zaehlpostulat =   0.000128, Treffer (|d| < 1e-6): False
+    t = 6 ln 3 : B/A =   0.00137174, beta = 0.5493819439, im Korridor: True , beta - Zaehlpostulat =   -2.37e-5, Treffer (|d| < 1e-6): False

@@ -1,0 +1,198 @@
+\section{Answers to the exercises}\label{app:answers}
+
+Answers marked \emph{Check} name a command or request and the outcome we obtained on 29 November 2026 (for the checks added in
+version~1.1.0, and for those repeated then, on 30 November 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
+\texttt{--db}. A receipt hash depends on the context and the implementation; the outcome and the result do not.
+
+\newcommand{\anslist}[1]{\par\medskip\noindent\textbf{Section~\ref{#1}.}\begin{enumerate}[label=\textbf{\ref{#1}.\arabic*.},leftmargin=3.2em,itemsep=2pt]}
+\newcommand{\anslistend}{\end{enumerate}}
+
+\anslist{sec:intro}
+\item For example: a lemma checked only for small cases is cited as a theorem (promotion); a constant fitted to one data set is later
+called a prediction for another (input read as result); a velocity measured in one reference frame is added to one measured in another
+(frame mixing).
+\item Because rewording is how drift happens: a reworded sentence reads equally coherent whether or not it still carries its condition.
+Drift is visible only against a structure that the wording cannot change.
+\item The \emph{kind} of the entry: \texttt{input} for values put in from outside, \texttt{derive} and \texttt{convert} for results;
+together with the input set that rule (R3) propagates.
+\anslistend
+
+\anslist{sec:example}
+\item $p(1)=49^2/(2\cdot49^2-45)=2401/4757=49/53$ and $p(-1)=81^2/(2\cdot81^2-45)=6561/13077=9/13$. The denominator $2(8-t)^2-45$ is
+at least $2\cdot49-45=53>0$ on $[-1,1]$.
+\item If $f$ existed, $\rho'$ would be the same for all $t$ because $\rho$ is. But $|E'|^2=\gamma^2(2-vt)^2$ while $|B'|^2$ has a
+different dependence on $t$, so their ratio, which determines $\rho'$, varies with $t$.
+\item With $\gamma^2=9/8$ one finds $p(t)=|E'|^2/(|E'|^2+|B'|^2)$ with $|E'|^2=\gamma^2(2-t/3)^2$ and
+$|B'|^2=\gamma^2(t-2/3)^2+1-t^2$, increasing on $[-1,1]$; the narrowed interval is $[625/866,\ 529/674]$. The recipe accepts only the
+declared preparation and boost, so the request with \texttt{boost: z:1/3} ends in \reject\ (Section~\ref{sec:requests}, last row of the
+table).
+\anslistend
+
+\anslist{sec:model}
+\item The measured interval is an \texttt{input}; the narrowed prediction is a \texttt{convert} of a \texttt{derive}.
+\item \st{reading}, the minimum of the two.
+\item Rule (R3): a derivation from the input would carry the input key in its input set. Written as a claim it has no premises, so
+(R3) assigns it the empty input set; the model cannot know that the value was fitted (Section~\ref{sec:model}, last subsection).
+\item So that the record hash depends only on the entries, not on formatting, comments or line breaks, and so that two independent
+exports of the same record agree.
+\anslistend
+
+\anslist{sec:properties}
+\item Let $e$ be \st{proved} with premises $p_j$. By (R2), $\st{proved}\le\mathit{status}(p_j)$, so each $p_j$ is \st{proved}; apply the
+induction hypothesis to the shorter chains ending in each $p_j$.
+\item Declare frames Lab and Boosted, a claim $a$ in Lab and a claim $b$ in Boosted, and a derivation $c$ in Lab from $a$ and $b$. Rules
+(R1)--(R3) hold; (R4) fails. The frame theorem (Theorem~\ref{thm:frames}) fails: $c$ rests on a Boosted statement without any map.
+\item Let $c$ be reached from $a$ once by $\mathrm{convert}(g,a)$ and once by $\mathrm{convert}(h,a)$ with $g\neq h$ declared between the
+same frames, and let $d$ derive from both results. Line-by-line (R4) holds, but the two paths assert different maps. To cover this the
+model would need equations between maps (a declared commuting diagram) or a rule that a derivation's premises be reached through the same
+composite map.
+\anslistend
+
+\anslist{sec:frames}
+\item The hash of the profile changes, and with it the hash of every formula registered under it (Definition~\ref{def:hash}).
+\item Because the boost acts on the fields; the register has forgotten the orientation the boost needs (Section~\ref{sec:example}).
+\item \emph{Check:} typesetting stops with an error stating that the map \texttt{missing} is \emph{not declared}; this enforces (R1) for
+maps and, through it, (R4).
+\anslistend
+
+\anslist{sec:latex}
+\item The compiler (all four rules, while typesetting), the Lean checker (status, input and frame rules on the exported record) and the
+hash script (all hashes).
+\item \emph{Check:} \texttt{python3 qam/tex/tests/run\_tests.py} reports ``34 compiler outcomes checked, 10 exported records verified, 0
+failures''.
+\item In warning mode a breach is reported but typesetting continues, so a typeset document may contain a breached record. The Lean
+checker reads the exported record and rejects it regardless of the mode in which it was typeset.
+\anslistend
+
+\anslist{sec:requests}
+\item \guard, with the missing premise named as an obligation.
+\item Because a successful calculation applies a rule; it does not prove the rule. The rule keeps its recorded status.
+\item By Proposition~\ref{prop:machine}(iii), a step whose outcome is not \cont\ leaves the content unchanged; induction on the length of
+the sequence.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.readout_db --db DB mma \
+    scripts/qsc_audit/examples/framework_context.json qam/examples/gram_range_mml.json
+python -m qam.tools.readout_db --db DB receipt HASH --replay --summary
+\end{lstlisting}
+The first gives \cont; the replay reports \texttt{receipt\_matches: true} and \texttt{result\_matches: true}, separately.
+\anslistend
+
+\anslist{sec:graph}
+\item The premises query, and the impact query.
+\item Because a receipt is evidence of what was computed at the time; re-indexing describes the record now.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.readout_db --read-only rules boosted-gram-range \
+    --have preparation:E2x-B-unit-yz
+\end{lstlisting}
+answers that the rule is
+indexed, that the recipe is \emph{not} ready for validation, and that the required declaration \texttt{boost:z:1/4} is missing.
+\anslistend
+
+\anslist{sec:tape}
+\item The executor's outcome is \cont: the request was admissible and ran. The machine's stop reason is \textsf{step\_limit}, which is
+not a verdict of non-termination.
+\item The cyclic controller reads all six table slots on every machine step: four steps times six slots.
+\item A green run shows only that no difference was found on the cases tried; the planted error shows that the comparison would find a
+difference of that kind if there were one.
+\item Open. In a QAM record each of the five obligations remains an open condition of the conditional claim.
+\anslistend
+
+\anslist{sec:related}
+\item In the row ``checks'': a blueprint tracks progress towards a complete formal proof; QAM checks the consistency of declared status,
+inputs and frames, including statements that will never be formalised.
+\item The closest operation is a replacement together with the impact query (Section~\ref{sec:graph}). QAM does not retract anything
+automatically and does not manage contradictions.
+\item Certainty may only flow downwards along premises, as confidentiality may only flow upwards. The role of the most secret class is
+played by \st{open}: once a chain touches it, nothing built on top can rise above it.
+\anslistend
+
+\anslist{sec:f1}
+\item \guard: a measurement that predates the fixing date cannot test a prediction fixed later. The receipt records why no verdict was
+given.
+\item So that what an earlier version said can never be changed after the fact; the correction explains why the next version differs.
+\item \emph{Check:} \texttt{python3 -m qam.recipes.prediction\_register verify} reports ``register files, frozen hashes and QAM records
+agree''.
+\item \emph{Check:} the secure boot, \texttt{python3 -m qam.boot.secure\_boot}, reports ``kernel kernel-v5 cab318da88001fcb: 67 statements, 0 rejections''.
+\item The boot rejects the recipe stage, because the new setting matches no kernel entry. A new kernel version that lists the setting
+must be sealed, and the boot rerun.
+\item Any entry whose set input is described in words that match a kernel pattern of a \emph{different} setting, or whose setting is
+hidden in a formula without words, passes. Catching it needs structured premise fields in register entries instead of pattern matching on
+text.
+\item \emph{Check:} the example request \texttt{qam/recipes/examples/z3\_copy\_rule\_mml.json} ends in \cont; 9 of the 27 assignments
+close, exactly those with $g_1+g_2+g_3\equiv0\pmod3$. The receipt marks the result as not blind.
+\item Removal and insertion change the set of names in the hashed table, and a change inside an entry changes its entry hash, so the
+register hash changes unless two different inputs collide; the assumption is collision resistance of SHA-256. The table is serialised
+with sorted keys, so exchanging two entries leaves the hash unchanged (we checked this by swapping the first two entries of v5.6.0).
+For a register this is harmless, because its entries are independent predictions identified by name. In a record the order carries
+meaning: rule (R1) requires every premise to come before its use.
+\item \emph{Check:} \texttt{python3 -m qam.boot.secure\_boot --kernel kernel-v4} reports ``kernel kernel-v4 a60458bb5c3930fb: 67
+statements, 4 rejections'': the four full-model entries \texttt{Full-s12}, \texttt{Full-s13}, \texttt{Full-s23} and \texttt{Full-delta} of
+register~5.7.0, each because its set premise, the named sign setting, does not lead back to the kernel. Kernel~v4 was sealed before that
+setting was named, and a sealed kernel is never changed; the rejection says exactly which listed premise is missing, and kernel~v5, which
+lists it, boots with zero rejections.
+\item Against 5.8.0 if it appears after 5.8.0 has been published, against 5.7.0 if it appears between the two publications: the version
+fixed before the measurement is the test. Without a version of its own, a measurement could not be shown to postdate the latest statement
+of the model, and the descriptive changes of inputs and the read-outs that were deliberately not registered would have no dated place.
+\anslistend
+
+\anslist{sec:f2}
+\item \guard; the old state is kept.
+\item For example the request hash, the context hash, the hashes of the implementation and a premise trace.
+\item $T$ multiplies one amplitude by $\omega$, which permutes the coefficients with a sign change. $H$ forms sums and differences of two
+amplitudes and divides by $\sqrt2$: if both have exponent $k$, the result has exponent $k+1$. A single $k$ suffices because
+$\sqrt2=\omega-\omega^3$ lies in $\mathbb Z[\omega]$, so any amplitude with a smaller exponent can be rewritten with a larger one.
+\item Without a canonical form one state has several representations, and equal states would be stored twice.
+\item An \texttt{input} (a fitted value) with its own key, so that by (R3) every result built on it carries it in its input set.
+\item A step that mixes amplitudes instead of permuting basis states (and a coupling of cells without the head).
+\item \emph{Check:} \texttt{python3 notes/research/swap\_test\_h306/k531\_chi2\_kodierung.py} (about half a second) reproduces
+the stored output \texttt{k531\_out.txt} line by line. With six qubits per packet the largest difference between $-4\ln F$ and $\chi^2$ is
+$3.7\cdot10^{-9}$ (criterion $10^{-6}$); for $\sin^2\theta_{23}$ ($\Delta/\sigma=+1.44$) with two qubits it is $+5.6$, with three
+$+0.13$, from four on below $10^{-9}$: the packet must be resolved on its grid. The answer does not depend on shots because the script
+reads $P(0)$ from the exact state vector; the shot noise is reported separately, for example $\sigma(\chi^2)=0.15$ at $10^4$ shots for
+$\chi^2=5.4$. No receipt is produced.
+\item Open.
+\anslistend
+
+\anslist{sec:f3}
+\item Python (the executor) and MCP (servers that execute requests). The \LaTeX, Lean, Qiskit and Wolfram bindings produce none.
+\item A receipt contains text from requests and results. Without escaping, a backslash or a brace in that text would be executed by
+\TeX{} as a command, so a stored result could change the document it is quoted in.
+\item That a stored text drifts away from its source: changing either breaks the verbatim match against the hashed file.
+\item \emph{Check:} in continuous integration
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+lake exe qamcheck ../recipes/data/register_v5_7_0.qam
+\end{lstlisting}
+accepts the record. A
+rejection would mean that a prediction is declared stronger than its premises, loses an input or mixes frames.
+\item A \texttt{claim} about the implementation, with status \st{computed}; it says nothing about the status of the physical statement
+the circuit is meant to model.
+\item It may return the kernel version, the seal, the number of statements checked and the list of rejections with reasons. It must not
+change a kernel, write a seal or mark a rejection as accepted. The tool \texttt{run\_secure\_boot} does exactly this: it returns
+whether the boot passed, every rejection, the counts per kind, the kernel entries each statement rests on and whether the stored boot
+report is in sync, and it does not rewrite that report.
+\item For example: export each record a second time through an independent printer and require that the Lean checker's parse, printed
+back, equals the input byte for byte; or run a second parser in another language and compare the parsed entries.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.research_mcp compare-registers \
+    '{"previous": "v5.6.0", "current": "v5.7.0"}'
+\end{lstlisting}
+reports 22 entries unchanged, 5 new and 1 withdrawn, and \texttt{consistent: true}: no entry disagrees with the change label the newer
+register gives it. One dependency row moved while no value moved; the tool compares the rows separately for this reason.
+\item The tool refuses the second step and returns \texttt{ok: false}, naming the map and the frame: the quarter turn is declared only
+from $M$ to $T$, so after the first step the value is in $T$, where the quarter turn is not declared (its inverse is not registered
+either). Multiplying by $i$ twice would give $-z$ as a number, but the record contains no declared map that takes a value from $T$ by a
+quarter turn, so the number would rest on an undeclared frame change; that is what rule (R4) forbids. \emph{Check:} the test
+\texttt{python -m pytest qam/tools/test\_research\_mcp.py} requires this refusal (13 tests passed).
+\anslistend
+
+\anslist{sec:f4}
+\item Because a figure is a depiction computed from statements; a statement resting on it would rest on a picture of itself.
+\item \emph{blocked}. The figure must be recomputed and registered as a new version with the new input hash.
+\item \emph{Check:} \texttt{python3 -m qam.tools.plot\_figures list} prints seven entries.
+\item So that two renderings of the same data are byte-for-byte equal and can be hashed.
+\item In the figure's assumptions, and as an entry of the current kernel; the reader sees the fit both in the figure's stored assumptions
+and in the kernel listing.
+\anslistend

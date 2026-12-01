@@ -5,13 +5,23 @@ unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. Regeln werden **hier
 
 ## Was dieses Repository ist
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum
-Sphaera“. Die öffentliche Baseline ist **v5.4.0** vom 2026-11-24
-(Version-DOI 10.5281/zenodo.24500009, Concept-DOI 10.5281/zenodo.19210728;
-Vorgänger v5.3.0, 10.5281/zenodo.24434403; davor v5.2.0, 10.5281/zenodo.24294648).
-**Reserviert, unveröffentlicht (26.11.2026):** v5.5.0 mit den Runden v4.10.0-r60 bis r68, Zenodo-Entwurf 24563811, Version-DOI
-10.5281/zenodo.24563811 (löst erst nach der Veröffentlichung auf); Upload und Veröffentlichung nur mit Freigabe des Autors. Ebenso
-reserviert: Physik-Artikel 1.1.0 (Entwurf 24563808, 10.5281/zenodo.24563808; Concept-DOI des Records 10.5281/zenodo.24539643) und
-deutscher Preprint 0.4.0 (Entwurf 24563916, 10.5281/zenodo.24563916). Bis zur Veröffentlichung bleibt v5.4.0 die öffentliche Baseline.
+Sphaera“. Die öffentliche Baseline ist **v5.8.0** vom 2026-11-30
+(Version-DOI 10.5281/zenodo.24685167, Concept-DOI 10.5281/zenodo.19210728;
+Vorgänger v5.7.0, 10.5281/zenodo.24648448; davor v5.6.0, 10.5281/zenodo.24632437, v5.5.0, 10.5281/zenodo.24563811, v5.4.0, 10.5281/zenodo.24500009, v5.3.0, 10.5281/zenodo.24434403, und v5.2.0, 10.5281/zenodo.24294648).
+v5.8.0 bringt die Runden v4.10.0-r82 bis r86 (r82 Wand, Sprache ℂ ⊕ ℂ⁷, Lage H281–H295; r83 Achse E/B als Konvention H296/H297; r84 Lage der Generationen H298–H300, Strang angehalten; r85 Vorhersage-Register v5.8.0, alle Zeilen unverändert; r86 Higgs-Ablesungen, Abhängigkeitskarte k525–k527, Prüf-Qubit, Drei-Kopf-Maschine H301–H310, Register unverändert), nur der volle Companion; Paketquellstand
+501ea11260e3298c33e73156bbbc6ac095b32552 (Merge von PR #528), Tag v5.8.0. Am selben Tag veröffentlicht und gegenseitig verlinkt: deutscher Preprint 0.7.0 (10.5281/zenodo.24685192),
+„One Object, Three Frames“ 1.4.0 (10.5281/zenodo.24685199) und QAM-Paper 1.1.0 (10.5281/zenodo.24685175; Concept-DOI des QAM-Records 10.5281/zenodo.24655029)
+(`release/v5.8.0/README.md`). Das Register `register_v5_8_0.json` bleibt so, wie es im Paket veröffentlicht ist (Hash eingefroren).
+v5.7.0 bringt die Runden v4.10.0-r76 bis r81 (r76 Wände/Kopien/Zweigvorzeichen H237–H245, r77/r78 θ₁₂-Strang H246–H269 mit Korrektur zu H208 in r77.1a, r79 OP2-Erkundung H270, r80 Vorhersage-Register v5.7.0, r81 Nachtrag H271–H280 mit Setzung SÂ), erstmals nur der volle Companion ohne Physik-Ausgabe (1650 Seiten); Paketquellstand
+5ffa9429c734993414353fa45847d92496f46d53, Tag v5.7.0. Am selben Tag veröffentlicht und gegenseitig verlinkt: deutscher Preprint 0.6.0 (10.5281/zenodo.24648449),
+„One Object, Three Frames“ 1.3.0 (10.5281/zenodo.24648450) und das eigenständige QAM-Paper 1.0.0 (10.5281/zenodo.24655030, Quelle `paper/qam-standalone/`, Tag qam-paper-v1.0.0)
+(`release/v5.7.0/README.md`). Das Register `register_v5_7_0.json` bleibt so, wie es im Paket veröffentlicht ist (Hash eingefroren); der Paketquellstand steht hier und in der Release-Notiz.
+v5.6.0 bringt die Runden v4.10.0-r69 bis r75 mit dem ersten datierten Vorhersage-Register (r75) (1604/41 Seiten); Paketquellstand
+2635e037ef0e5d377c7bb2ca2ef229ba186f230f, Tag v5.6.0 (legt der Autor an). Am selben Tag veröffentlicht: deutscher Preprint 0.5.0
+(10.5281/zenodo.24632440) und Physik-Artikel „One Object, Three Frames“ 1.2.0 (10.5281/zenodo.24632621; Concept-DOI des Records 10.5281/zenodo.24539643).
+v5.5.0 bringt die Runden v4.10.0-r60 bis r68 (1572/38 Seiten); Paketquellstand e69452a4073426f71c4337617a5ed902347eec4b,
+Tag v5.5.0 (legt der Autor an). Am selben Tag veröffentlicht: Physik-Artikel 1.1.0 (10.5281/zenodo.24563808; Concept-DOI des Records
+10.5281/zenodo.24539643) und deutscher Preprint 0.4.0 (10.5281/zenodo.24563916).
 v5.4.0 bringt die Runden v4.10.0-r31 bis r59 (überwiegend Erkundungen) und im Physik-Paper den durchgerechneten OP5-Fall,
 Ergänzungen im Grenzen-Teil (r52–r58) und die Händigkeitsserie (r59) (1537/36 Seiten); Paketquellstand
 122eb34315a7870106a3e7a8d8fcbf74c438449d, Tag v5.4.0.
@@ -22,7 +32,8 @@ v5.2.0 bringt die Runden v4.10.0-r15 bis r28 und im Physik-Paper den Abschnitt 5
 v5.1.0 brachte die Runden v4.10.0-r12 bis r14, das Gegenterm-Register und einen Abschnitt zum gebogenen Oktanten im
 Physik-Paper (1412/29 Seiten); Paketquellstand dfdb41387264e728a13a9a51a8636fd532011ff2, Tag v5.1.0.
 
-Eigenständiger Physik-Artikel „One Object, Three Frames“ 1.0.0 vom 2026-11-25 als eigener Record: Version-DOI 10.5281/zenodo.24539644
+Eigenständiger Physik-Artikel „One Object, Three Frames“ 1.1.0 vom 2026-11-26 als eigener Record: Version-DOI 10.5281/zenodo.24563808
+(Vorgänger 1.0.0 vom 2026-11-25, 10.5281/zenodo.24539644)
 (Quelle `paper/physics-standalone/`, Ablauf `notes/anleitungen/paper-release.md`).
 
 Version 5 enthält die datenbankgestützte Dokumentarchitektur und zwei englische
@@ -34,8 +45,11 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 `notes/research/v5_0_0_development.md`.
 
 - `sources/research/`: der modulare Kandidat (`v480-companion.tex` mit Teilen unter `parts/`). Die Runden v4.9.0-r01–r86 stehen in
-  `parts/v490-post-release-layers.tex` (so in v4.10.0 veröffentlicht); neue Runden heißen `v4.10.0-rNN` und kommen in eine neue Schichtdatei
-  (z. B. `parts/v4100-post-release-layers.tex`).
+  `parts/v490-post-release-layers.tex` (so in v4.10.0 veröffentlicht); die Runden `v4.10.0-r01` bis `r86` stehen in
+  `parts/v4100-post-release-layers.tex`. **Ab der nächsten Runde nach r86** (Entscheidung des Autors vom 30.11.2026) heißen neue Runden
+  `v5-rNN`, beginnend mit `v5-r01`, und kommen in die neue Schichtdatei `parts/v5-research-layers.tex` (beim ersten Mal anlegen und in
+  `parts/support-route.tex` direkt nach `v4100-post-release-layers` einbinden). Labels `sec:v5-rNN-…`, Ordner `notes/research/v5_rNN_<thema>/`.
+  Die alten Runden behalten ihre Namen (append-only).
 - `notes/research/v4_10_0_rNN/`: Notizen, Skripte und Rundentext je Runde. Vorab-Notizen liegen in
   `notes/research/predictions/`.
 - `analysis/`: Arbeitsstände, u. a. das OP5-Vergleichsmodell unter `analysis/op5-field-slices/`.
@@ -90,13 +104,14 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 - **Vorab-Notizen:** Jeder Test mit Entscheidungskriterium wird vor der Rechnung festgeschrieben und committet.
   Erkundungen ohne Vorab-Notiz heißen „Erkundung“.
 - **Append-only:** Bestehende Runden werden nie umgeschrieben. Korrekturen kommen in eine neue Runde.
-- **Merges** auf `main` nur nach ausdrücklicher Freigabe des Autors.
+- **Merges** auf `main`: PRs ohne Rückfrage mergen, sobald die CI grün ist, und danach kurz melden (Dauerauftrag des Autors vom
+  26./27.11.2026). Ist keine CI gelaufen oder ist sie rot, nur mit ausdrücklicher Freigabe.
 - **Gemergte Zweige löschen:** Zweige, die vollständig in `main` enthalten sind und keinen offenen PR haben, nach
   jedem Merge ohne Rückfrage löschen, lokal und auf GitHub (Dauerauftrag des Autors vom 14.11.2026). Prüfen mit
   `git merge-base --is-ancestor <zweig> <remote>/main`. Nicht gemergte Zweige bleiben stehen, auch fremde. Den Zweig
   eines ausgecheckten Worktrees nicht löschen; ungetrackte Dateien in Worktrees vor dem Entfernen sichern.
 - **Versionsverwaltung** (Dauerauftrag des Autors vom 15.11.2026):
-  - **Interne Nummern ohne Rückfrage vergeben:** H-, k-, Runden- (v4.10.0-rNN) und CT-Nummern. Vorher gegen das Repo
+  - **Interne Nummern ohne Rückfrage vergeben:** H-, k-, Runden- (v5-rNN; bis r86 v4.10.0-rNN) und CT-Nummern. Vorher gegen das Repo
     prüfen, damit keine Nummer doppelt vergeben wird, und die vergebene Nummer in der Übergabe nennen.
   - **Buchführungs-Commits ohne Rückfrage auf `main` pushen:** `llm/Uebergabe.md` sowie Stand-Zeilen und
     Änderungsnachweise ohne neuen Inhalt.
@@ -114,16 +129,33 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   geschlossen darstellen.
 - **Artikel vor jeder Übergabe nachziehen** (Dauerauftrag des Autors vom 22.11.2026): Vor jeder Übergabe alle Artikel auf den
   Forschungsstand bringen, soweit seit dem letzten Abgleich neue Befunde dazugekommen sind: das Physik-Paper
-  (`qam/editions/v5_physics_article.tex` mit `v5_expanded_*.tex`), die Wiki-Seiten Gesamtbild und Forschungsstand sowie den deutschen
+  „One Object, Three Frames“ (`paper/physics-standalone/`; bis v5.6.0 auch die Physik-Ausgabe `qam/editions/v5_physics_article.tex`), die Wiki-Seiten Gesamtbild und Forschungsstand sowie den deutschen
   Preprint (`paper/preprint-de/`, Zenodo-Concept-DOI 10.5281/zenodo.24405552). Inhaltliche Änderungen über Zweig und PR; eine neue
   Zenodo-Version des Preprints nur mit Freigabe. In der Übergabe vermerken, welcher Artikel auf welchem Stand ist.
 - **Hauptpaper bleibt Quelle** (Dauerauftrag des Autors vom 22.11.2026): Wird in einem Artikel (Physik-Paper, deutscher Preprint)
   ein Nachweis, eine Herleitung oder ein neuer Befund ergänzt, kommt er im selben Arbeitsgang als Runde in den Companion
-  (`sources/research/parts/v4100-post-release-layers.tex`), mit Beweis und Prüfung. Die Artikel verweisen auf diese Runde und geben
+  (ab v5-r01 `sources/research/parts/v5-research-layers.tex`, davor `v4100-post-release-layers.tex`), mit Beweis und Prüfung. Die Artikel verweisen auf diese Runde und geben
   sie verkürzt wieder; der Companion ist die maßgebliche Fassung.
 - **Wiki:** Jede inhaltliche Änderung zieht `wiki/` im selben PR mit. Das Wiki gibt den Inhalt wieder, nicht nur Links.
 - **Keine festen absoluten Pfade** in Skripten. Datenordner als Argument übergeben oder relativ zum Repo auflösen.
 - **Sparsam arbeiten:** [Anleitung für LLM-Kontext und Cache](notes/anleitungen/llm-cache-optimieren.md) anwenden.
+- **Artikel mitziehen und DOIs verlinken** (Dauerauftrag des Autors vom 28.11.2026): Bei jeder neuen Companion-Version den deutschen Preprint
+  (`paper/preprint-de/`) und das englische Physik-Paper „One Object, Three Frames“ (`paper/physics-standalone/`) mit einer neuen Fassung nachziehen.
+  Die DOIs verlinken sich gegenseitig: in den Zenodo-Metadaten Companion `isSupplementedBy` Preprint und Paper, Preprint und Paper je `isSupplementTo`
+  Companion und `references` das jeweils andere; im Text nennt jeder Artikel den Companion und den anderen Artikel mit DOI.
+- **Physik-Ausgabe im Companion-Paket** (Entscheidung des Autors vom 28.11.2026): v5.6.0 erscheint noch mit beiden Ausgaben (Companion und
+  Physik-Ausgabe „Graded carriers and physical readouts“). Ab v5.7.0 wird die Physik-Ausgabe nicht mehr mitgebaut; das englische Physik-Paper ist dann
+  allein „One Object, Three Frames“ (`paper/physics-standalone/`, eigener Record). Umgestellt am 29.11.2026: Regel in `qam/tools/v5_document_set.py` (Physik-Ausgabe nur bis Version 5.6.0 laut
+  `qam/editions/v5_release.json`; Prüfbau-Override `--physics-edition include|omit`), Quellen der Physik-Ausgabe bleiben für v5.0.0–v5.6.0.
+- **Artikel zeigen den aktuellen Stand** (Dauerauftrag des Autors vom 29.11.2026, ab Preprint 0.6.0 und „One Object, Three Frames“ 1.3.0): Der Haupttext der
+  Artikel gibt immer den aktuellen Stand wieder; neue Befunde werden in die passenden Kapitel eingearbeitet, nicht als Nachtrag angehängt. Zurückgezogene oder
+  korrigierte Aussagen stehen nicht mehr mitten im Text. Hinten steht ein Anhang „Änderungen je Version“ (neu; korrigiert mit Begründung; frühere
+  Vorhersage-Register und Verweis auf die frühere DOI). Der Companion bleibt append-only.
+- **Vorhersagen je Version** (Dauerauftrag des Autors vom 28.11.2026): Jede öffentliche Version (Companion, Physik-Paper, deutscher Preprint)
+  enthält einen datierten Abschnitt mit dem Modellstand und seinen Vorhersagen (Datum, DOI; ältere Versionen bleiben sichtbar). Für jede Vorhersage
+  offen kennzeichnen, was hergeleitet, was gesetzt (Postulat, Setzung), was gemessene Eingabe und was nachträglich gefunden ist. Korrekturen nur in
+  einer neuen Version mit Begründung (Modellfortschritt oder Fehler), nie Nachjustieren nach einer neuen Messung. Als Test zählt die Version, die vor
+  der Messung festgeschrieben war. Maßgeblich ist das Register im Companion (zuerst Runde v4.10.0-r75 für v5.6.0).
 - **Bilanz der Setzungen:** Nach zwei Runden in Folge mit „trägt teilweise“ zur selben offenen Voraussetzung vor der nächsten Runde
   eine Bilanz ziehen: je Runde, was gesetzt, was hergeleitet und wohin die offene Wahl gewandert ist. Dabei prüfen, ob das Ziel selbst eine
   gesetzte Eingabe ist und ob die Frage nur in einer gewählten Zerlegung entsteht; eine stillschweigend gewählte Weggabelung dem Autor vorlegen
@@ -138,6 +170,38 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 - **Stand der letzten Sitzung:** Im lokalen Ordner des Autors ist `llm/Uebergabe.md` der Einstiegspunkt (Stand, offene PRs, zuletzt vergebene H-Nummer, nächster Schritt). Auf GitHub: jüngste Runde unter `notes/research/`, offene PRs, Actions-Läufe.
 - **Parallel rechnen:** große Rangrechnungen über `.github/workflows/op5-parallel.yml`, ein Job je Parameter (Einzelheiten in der OP5-Anleitung).
 - **Frames:** Konvention F (M, T, P) einhalten; Größen verschiedener Frames erst nach einer erklärten Abbildung vergleichen. Tachyon-Abbildung (z ↦ iz) und Zeitumkehr (z ↦ z̄) nicht verwechseln (r51, r81).
+- **Namen der Frames und Sektoren** (Entscheidung des Autors vom 26.11.2026, Runde v4.10.0-r69): In neuen Texten heißen die Frames
+  R **Ruheframe** (rest frame; bisher Referenz-/Bezugsframe), M **Materie-Frame**, T **Dual-Frame** (dual frame; bisher Tachyon-Frame) und
+  P **Lichtpunkt** (light point; bisher Photon-Eigenframe). Die zwei Lepton-Sektoren heißen **Re-Sektor** (neutrale Leptonen, c = 0) und
+  **Im-Sektor** (geladene Leptonen, c = 1), nur für Leptonen und als Lesart unter H99; Quarks behalten Up- und Down-Sektor. Beim ersten
+  Auftreten den alten Namen in Klammern dazuschreiben. Bestehende Runden und veröffentlichte Fassungen nicht umbenennen. „Bosonisch/fermionisch“
+  und „Licht-Frame“ nicht als Namen für Frames oder Sektoren verwenden.
+
+## Arbeitsweise des Autors (gilt für jedes Modell, auch lokal mit ChatGPT/Codex)
+- **Sprache:** Mit dem Autor auf Deutsch kommunizieren.
+- **Nummern:** Nächste freie H- und k-Nummer vor der Vergabe gegen `origin/main` prüfen (`git grep -n "H2[0-9][0-9]"`, Ordnernamen unter
+  `notes/research/`); parallele Sitzungen vergeben ebenfalls Nummern. Stand 27.11.2026: nächste freie H212, k425.
+- **Rechnung und Gegenprobe:** Hauptrechnung in Python (Skript `kNNN_*.py`, Ausgabe `kNNN_out.txt`), unabhängige Gegenprobe in
+  Wolfram Language (`kNNNb_gegenprobe.wl`, Ausgabe `kNNNb_out.txt`); Nachträge als `kNNNc_*`. Wolfram-Fallstrick: `N` vor `Sort`.
+- **Hergeleitet vs. angepasst:** In jeder Ergebnis-Notiz offen trennen, was hergeleitet, was gesetzt/angepasst und was nachträglich
+  gefunden ist. Urteile: trägt / trägt teilweise / widerlegt.
+- **Wenn eine Vermutung nicht trägt:** zuerst die Eingaben einzeln mit Stichproben durchgehen, dann variieren (stochastische Suche);
+  für jeden Sektor einzeln die nötige Konfiguration suchen und vergleichen, was gesetzt sein muss (HS-Stufe beachten).
+- **Vor „von Daten disfavorisiert“:** prüfen, ob die Vorhersage in den Materie-Frame übertragen ist (für Mischung Maske mit
+  ε = artanh β_sym, H45).
+- **Offene Vorzeichen** sollen aus der finalen Feldgleichung folgen, nicht gesetzt werden.
+- **Laufend pushen:** Änderungen während der Arbeit regelmäßig committen und pushen, nicht erst am Ende; Zwischenergebnisse laufender
+  Rechnungen sofort melden.
+- **Zenodo:** Nur `deposition_id` verwenden, nie `new_version_of`; jeder Zenodo-Schritt und jede neue öffentliche Version nur mit
+  Freigabe des Autors; nach jedem Upload/Publish die Vorschau prüfen.
+- **Wiki:** Absätze in `wiki/Offene-Probleme.md` sind mehrzeilig; nie „nach der ersten Zeile“ einfügen, sondern nach dem ganzen Absatz.
+- **Ordner für neue Runden:** `notes/research/v4_10_0_rNN/` gehört zur alten v4.9.0-Serie. Die v4.10.0-Runden r01–r86 haben eigene
+  Ordner `notes/research/v4_10_0_rNN_<thema>/` und stehen in `v4100-post-release-layers.tex`. Neue Runden (ab v5-r01, Entscheidung des Autors
+  vom 30.11.2026) bekommen `notes/research/v5_rNN_<thema>/`; der Text kommt nach `sources/research/parts/v5-research-layers.tex`.
+- **Modellwahl:** Offene, schwere Herleitungen und lange Argumentketten mit dem stärksten verfügbaren Modell; klar umrissene Tests,
+  Rechnungen und PRs mit einem starken Standardmodell; Routine (Branches, Wiki, Formatierung) mit einem kleineren Modell. Bei einer
+  neuen Aufgabe von sich aus ein passendes Modell vorschlagen.
+- **Keine privaten Daten** (E-Mail-Adressen, Zugangsdaten) in Dateien, Commits oder Anfragen an externe Dienste.
 
 ## Lokale Arbeitskopie des Autors
 Die Monolith-Fassung und die vollständige Rundentabelle liegen im lokalen Ordner des Autors. Dessen `AGENTS.md` ist die

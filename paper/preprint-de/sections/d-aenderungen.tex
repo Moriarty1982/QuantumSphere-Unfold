@@ -1,0 +1,393 @@
+\clearpage
+\section{Änderungen je Version}
+\label{app:changes}
+
+Seit Fassung 0.6.0 gibt der Haupttext immer den aktuellen Stand wieder (Regel des Autors vom 29.~November 2026). Neue Befunde stehen in dem
+Abschnitt, zu dem sie gehören, und zurückgezogene oder korrigierte Aussagen stehen nicht mehr im Haupttext. Dieser Anhang hält fest, was sich
+gegenüber der vorigen Fassung geändert hat, mit Begründung, und gibt die früheren Vorhersage-Register so wieder, wie sie festgeschrieben wurden.
+Alle Fassungen bleiben unter der Concept-DOI \href{https://doi.org/10.5281/zenodo.24405552}{doi:10.5281/zenodo.24405552} sichtbar. Maßgeblich bleibt
+der Companion; er ist append-only, Korrekturen stehen dort in neuen Runden.
+
+\subsection{Fassung 0.7.0 gegenüber Fassung 0.6.0}
+\label{app:changes-0-7}
+
+Vorgänger ist Fassung 0.6.0 vom 29.~November 2026 (\href{https://doi.org/10.5281/zenodo.24648449}{doi:10.5281/zenodo.24648449}). Fassung 0.7.0
+baut auf dem Companion v5.8.0 (\companiondoi) mit den Runden v4.10.0-r82 (H281 bis H295, mit dem Nachtrag r82.16 zu H283), v4.10.0-r83 (H296,
+H297) und v4.10.0-r84 (H298 bis H300), dem Register v4.10.0-r85 und der Runde v4.10.0-r86 (H301 bis H310, Erkundungen k525 bis k527, Nachtrag
+r86.14 zum Register) auf \cite{layerr82,layerr83,layerr84,layerr85,layerr86}; die Runden wurden nach der Veröffentlichung von v5.7.0 am 29. und
+30.~November 2026 gerechnet und festgehalten. Alle Tests waren vor der Rechnung in Vorab-Notizen festgelegt; die Erkundungen sind als solche
+gekennzeichnet. Gerechnet ist in Python mit unabhängiger Gegenprobe in Wolfram Language, die Schaltungen von H297 und H306 bis H308 mit Qiskit, das
+Netz von k526 mit PyTorch. Das Register r85 übernimmt alle Zeilen der Fassung 0.6.0 (Anhang~\ref{sec:predictions-0-6}), und der Nachtrag r86.14
+bestätigt es: Keine Zeile kommt hinzu, keine entfällt, und kein Wert bewegt sich.
+
+\paragraph{Neu.}
+\begin{itemize}
+\item \emph{Gründe für \(u^2=0\) gesucht} (H281 bis H289, Runde r82; H296, Runde r83): fünf Umbenennungen der Setzung, kein Grund; die Eingabe
+\(\tfrac12\) als Gewicht des Spin-Lifts (H288); Sektoren als Seiten der Wand (H281, H282 widerlegt); nachträglich die einseitige Schranke
+\(\beta\ge0{,}549306\); Abschnitt~\ref{sec:one-number}.
+\item \emph{Komplexe Sprache \(\mathbb C\oplus\mathbb C^7\)}, Produktformel und Sichtbarkeitssatz (H290, H291) und der Leptonwinkel als feste
+Drehung, keine Streuung (H292, H294 widerlegt), Runde r82; \(\varphi\) bleibt gemessene Eingabe; Abschnitt~\ref{sec:lepton-phase}.
+\item \emph{Das Vorzeichenbit als Lage der Generationen} (H293, H295, Bemerkung r82.15): S\(\hat A\) ist unter zwei benannten Voraussetzungen
+gleichwertig mit der gesetzten Lage N; Abschnitt~\ref{sec:theta12}.
+\item \emph{Kein Grund für die Lage der Generationen} (H298 bis H300, Runde r84): Die Orthonormalität der Generationsrichtungen folgt numerisch aus
+der Testgleichung; Lage N ist gleichwertig mit der gemeinsamen Parität als Automorphismus und mit \(FJ=0\); als Symmetrie des Modells sind die
+Paritäten mit den Auslesen unverträglich; die beiden Bilder der Generationen sind eine Bahn unter \(\Theta=\psi\circ g\), und die Massen lassen sich
+als Spektrum von \(C(d)\) lesen; \(x_\nu=2\varphi\) und der umlaufende Strom als Erzeuger der Verschiebung sind widerlegt; der Autor hat den Strang
+am 30.~November 2026 angehalten; Abschnitte~\ref{sec:theta12} und \ref{sec:lepton-phase}.
+\item \emph{Ganghöhe der gekräuselten Wand} (H283, Nachtrag r82.16, widerlegt): keine Skala, r56 bleibt; Abschnitt~\ref{sec:open-points}.
+\item \emph{Frames als elektrisch und magnetisch dominierte Feldzustände} (H296, H297, Konvention des Autors, Runde r83); \(\gamma_L\) als Verhältnis
+der Energiedichten, keine Invariante legt \(\beta_{\rm sym}\) fest; Abschnitte~\ref{sec:frames} und \ref{sec:one-number}.
+\item \emph{Register der Fassung 0.7.0} (Runde r85, Stand 30.~November 2026, mit dem Nachtrag r86.14 ohne geänderte Zeile);
+Abschnitt~\ref{sec:predictions-0-7}. Neu in der Tabelle der Eingaben
+sind die Orthonormalität der Generationsrichtungen (Folge, numerisch), die Bahn unter \(\Theta\) (gleichwertige Lesart) und die Achse der
+Konvention~F (Konvention des Autors). Festgehalten, aber nicht registriert, sind die Ablesungen aus r82.2, \(\beta=0{,}548959\)
+(\(m_W=80{,}3421\)\,GeV) und \(\beta=0{,}537511\), nach r86.14 außerdem der Higgs-Treffer \(124{,}52\)\,GeV (H301, in H302 widerlegt), die
+Rückwärtslösung für \(\beta\) (k527) und das \(\chi^2\) aus H308. Das Register der Fassung 0.6.0 steht unverändert in Anhang~\ref{sec:predictions-0-6}.
+\item \emph{Ein Higgs-Bild der Zahl} (H301 bis H303, Runde r86.1 bis r86.3): Ein Vakuum hat kein Ruhesystem; ein rotierendes Kondensat liest
+sich Higgs-artig, tauscht \(\beta_{\rm sym}\) aber nur gegen \(m_0^2/\omega^2=2-\gamma_L\) (H301, widerlegt als Quelle der Zahlen); der Treffer
+\(\sqrt{\gamma_L}\,m_Z=124{,}52\)\,GeV hat keinen Grund und hängt am Maßstab (\(119{,}58\)\,GeV an \(M_Z\); H302, widerlegt); die Hopf-Lücke hat
+die Form eines Massenterms mit vertauschten Rollen und gibt keine Zahl (H303, trägt teilweise); Abschnitt~\ref{sec:one-number}.
+\item \emph{Planck-Länge der Frames aus der Zählung} (H304, Runde r86.7, trägt, überwiegend nicht blind): Exponent \(\gamma_L^{\pm1/2}\), Vorzeichen
+je nach Lesart; Abschnitt~\ref{sec:one-number}.
+\item \emph{Rückwärtslösung für \(\beta_{\rm sym}\)} (k527, Erkundung, Runde r86.6): \(m_W\) allein \(0{,}549429\pm0{,}000182\), gemeinsam ohne
+Planck \(0{,}549276\pm0{,}000062\); der Zug zu \(\tfrac12\ln3\) kommt allein aus der Lesart H102; Abschnitt~\ref{sec:data}.
+\item \emph{Abhängigkeitskarte des Registers} (k525 und k526, Erkundungen, Runden r86.4 und r86.5; H305, Runde r86.8, widerlegt): vier Blöcke,
+stärkster Stellwert \(K=\tfrac23\), Wirkung der diskreten Setzungen, differenzierbares Netz, keine Teichmüller-Geometrie; und das Gesamt-\(\chi^2\)
+des Registers im Prüf-Qubit (H306 bis H308, Erkundungen, Runden r86.9 bis r86.11): \(9{,}14\) bei acht Größen, \(p=0{,}33\);
+Abschnitt~\ref{sec:predictions-0-7}.
+\item \emph{Drei-Kopf-Maschine} (H309, H310, Runden r86.12 und r86.13, überwiegend bzw. teilweise nicht blind): Die Lage der Generationen wandert in
+die Richtung der Linien (Abschnitt~\ref{sec:theta12}). Zur Maschine selbst, nur hier: Die Drehung allein ist die beschränkte \(\mathbb Z_3\)-Schleife
+(46 Zellen, gleich wie viele Umläufe); unbeschränkt wird sie erst mit Vorschub oder Rollen (H309, trägt teilweise). Liest ein Kopf vor dem
+Schreibkopf oder stehen beide Leseköpfe auf einer Linie, reicht die Wirkung eines Bits nie weiter als die Kopfweite (0 von 256 Regeln); schreibt der
+Kopf zuerst, wirkt ein Bit bei 137 bis 182 Regeln weiter, der Speicher bleibt aber die Kopfweite. Drehend längs der Linien trifft ein Lesekopf die
+Schreibstelle genau, wenn \(2\cos a=\lambda(\pi-2a+\Delta\phi+2\pi n)\) gilt; gehalten werden Daten nur bei abgestimmtem Umkreis, im vorab
+festgelegten Raster bei keiner der 256 Regeln länger als zwei Umläufe (H310, trägt teilweise). Auf einer Spirale mit Zellen fester Länge läuft
+Regel 110 3000 Schritte wie auf unbegrenztem Band, wenn die neuen Zellen an einer Naht leer entstehen; Länge je Zelle und Naht sind gesetzt.
+Eine universelle Maschine für den Companion ist damit nicht gezeigt.
+\item \emph{Querverweise}: Abschnitt~\ref{sec:qam} nennt den eigenständigen QAM-Artikel \cite{qampaper}; der englische Artikel
+\emph{One Object, Three Frames} steht in Fassung 1.4.0 auf demselben Stand \cite{oneobject}.
+\end{itemize}
+
+\paragraph{Korrigiert.}
+\begin{itemize}
+\item \emph{Lage der Frames auf der Kugel der Feldzustände} (Abschnitt~\ref{sec:frames}). Fassung 0.6.0 legte die Frames nach Runde r70 auf die Achse
+\(b_C=\mathbf E\cdot\mathbf B/u_F\) des Kompensators: \(R\) am Pol mit \(\mathbf E=\mathbf B\), die Gewichte von \(M\) als Anteile im
+Kompensator-Port \((1+b_C)/2\), ein Frame als \glqq Höhe\grqq{}, die der Kompensator sieht. Jetzt liegen sie auf der Achse \(b_S\): \(R\) ist das
+reine elektrische Feld, der Port der Frames ist \(\tfrac12(I_2+\sigma_z)\) mit dem elektrischen Energieanteil \((1+b_S)/2\), und der Kompensator
+zeigt an allen Frames \(\tfrac12:\tfrac12\) und bildet den gemeinsamen Teil von \(M\) und \(T\). Begründung: \emph{Konvention des Autors} (Runde
+r83, H297; Umsetzung V1, gesetzt und umkehrbar); r70 hatte die Achse offengelassen. Die Zahlen bleiben: \(57{,}57^\circ\) vom Pol,
+\(0{,}768:0{,}232\), \(b=\pm1/\gamma_L\); die Winkel sind Winkel vom Pol, nicht mehr der Winkel zwischen \(\mathbf E\) und \(\mathbf B\).
+\item \emph{Lesart \glqq Kompensator-Einheit \(=\) Spiegeleinheit der Wand\grqq{}} in der Rapiditäts-Lesart (Abschnitt~\ref{sec:one-number}) heißt
+jetzt \glqq Port-Einheit der Frames \(=\) Spiegeleinheit\grqq; die Port-Einheit ist \(\sigma_z\) statt \(\sigma_x\). Begründung: \emph{Konvention des
+Autors} (r83, H297), Folge der vorigen Zeile, im Companion ausdrücklich als Bemerkung r83.7 festgehalten; die Zahlen und der Status (gesetzt) bleiben.
+\item \emph{Beschreibung der Eingaben im Register} (Abschnitt~\ref{sec:predictions-0-7}; Runde r85.4), ohne Änderung eines Werts und ohne
+Nachjustieren nach einer Messung. Vorzeichenbit S\(\hat A\): in Fassung 0.6.0 gesetzt und nachträglich abgelesen, jetzt zusätzlich gleichwertig mit
+der Lage N, für die kein Grund gefunden ist (Begründung: \emph{Modellfortschritt} als Umformulierung, r82.15, r84). Generationsrichtungen: Die
+Orthonormalität steckte stillschweigend im Wörterbuch, jetzt folgt sie numerisch aus der Testgleichung (\emph{Modellfortschritt}, r84.1; kein
+Beweis). Achse der Konvention~F: offen seit r70, jetzt per Konvention festgelegt (\emph{Entscheidung des Autors}, r83). Leptonwinkel \(\varphi\):
+weiter gemessene Eingabe, jetzt mit vier ausgeschlossenen Ursprüngen, Streuung des Kern- oder Richtungswinkels und geschlossene Phasensummen
+(\emph{Modellfortschritt}, r82.9 bis r82.12). Alternativlesart der W-Masse: Wert \(80{,}3572\)\,GeV unverändert und weiter nicht registriert;
+\(u^2=0\) hat fünf Umbenennungen und keinen Grund, die Eingabe \(\tfrac12\) ist als Gewicht des Spin-Lifts erkannt, und die Ablesungen aus r82.2
+sind festgehalten (\emph{Modellfortschritt}, r82.3 bis r82.7, r83).
+\end{itemize}
+Der Preis der Konvention liegt im Companion: Zwei dort als Lesarten geführte Aussagen verlieren ihren Inhalt, die C5-Anteile je Frame (Runden
+v4.10.0-r20.4 und r21.1) und die Verbindung des C5-Schritts mit dem Frame-Schritt (Runde v4.9.0-r27). Dieser Artikel hat keine der beiden verwendet.
+
+\paragraph{Zurückgezogen.}
+Keine Aussage der Fassung 0.6.0. Die Berichtigung zur Notiz H284 (Runde r82.4), die widerlegte Vorab-Vermutung von H291 und die in Runde r84.3
+berichtigte Lesart im Urteil von H298 (Einzelparitäten als Freiheit, die Mischungsmatrix umzueichen) betreffen Forschungsnotizen und Testurteile,
+nicht diesen Artikel; die Fassung 0.6.0 hat keine davon verwendet. Ebenso berichtigt Test H304 (Runde r86.7) den Exponenten
+\(\gamma_L^{-3/2}\) für die Planck-Länge der Frames, den ein älterer Satz des Companion aus der doppelten Verwendung des Zählverhältnisses nannte,
+zu \(\gamma_L^{\pm1/2}\). Begründung: \emph{Fehler} im älteren Satz, wie schon Runde r64 festgestellt hatte; die Zählregeln selbst geben den
+Exponenten \(\tfrac12\). Die Fassungen bis 0.6.0 haben den Exponenten \(-\tfrac32\) nicht verwendet; der Haupttext nennt jetzt den Stand nach
+H304 (Abschnitt~\ref{sec:one-number}). Der Higgs-Treffer aus H301 erscheint nur als widerlegter Befund, nicht als Aussage des Artikels.
+
+\subsection{Fassung 0.6.0 gegenüber Fassung 0.5.0}
+\label{app:changes-0-6}
+
+Vorgänger ist Fassung 0.5.0 vom 28.~November 2026 (\href{https://doi.org/10.5281/zenodo.24632440}{doi:10.5281/zenodo.24632440}). Fassung 0.6.0
+baut auf dem Companion v5.7.0 mit den Runden v4.10.0-r76 bis v4.10.0-r80 und dem Nachtrag v4.10.0-r81 auf \cite{layersr76r80,layerr81}. Alle
+neuen Tests waren vor der Rechnung in Vorab-Notizen festgelegt; die Tests H271 bis H280 der Runde r81 sind am 29.~November 2026 nach dem
+Register r80 und der Reservierung der DOIs von v5.7.0, vor der Veröffentlichung, gerechnet worden; gerechnet ist in Python mit unabhängiger Gegenprobe in Wolfram Language, H279 mit
+Qiskit.
+
+\paragraph{Neu.}
+\begin{itemize}
+\item \emph{Zweigvorzeichen als Folge} (H245, Runde r76): Aus \(\mathbb Z_6=\mathbb Z_3\times\mathbb Z_2\), \(\sqrt m\ge0\) und \(\hat N\) reell folgen
+der Zweig der Daten und \(\varphi>0\); Abschnitt~\ref{sec:lepton-phase}.
+\item \emph{Erweiterter Suchraum der \(\theta_{12}\)-Störung} (H246, Runde r77): die Ebene \(G_{\rm anti}\), die Familie mit \(0{,}3036\) und
+\(|\sin\delta_{\rm CP}|=0{,}980\), der Boden \(0{,}2637\) im ganzen geladenen Raum; die Minimalvorhersage \(0{,}3195\) bleibt;
+Abschnitt~\ref{sec:theta12}.
+\item \emph{Lage und Stärke der Störung} (H247, H249 bis H265, Runden r77 und r78): Lage \(a=-30^\circ-x/2\) aus der Zuordnung Z01 und dem
+Wörterbuch Kopie\(\leftrightarrow\)Kante, Stärke \(\kappa=2\sqrt{2/3}\,x\) aus dem gesetzten Kopien-Anteil \(\tfrac23\); sie ersetzt die frühere
+Regel, die die Stärke an \(\theta_{13}\) band, sodass \(\theta_{13}\) wieder eine Vorhersage ist. Daraus die Registerzeilen des vollen Modells für
+\(\theta_{12}\), \(\theta_{23}\), \(\theta_{13}\) und \(\delta_{\rm CP}\); Abschnitt~\ref{sec:theta12} und Anhang~\ref{sec:predictions-0-6}.
+\item \emph{Eingrenzung des Vorzeichenbits} (H266 bis H269, Runde r78) und, als Nebenergebnis von H269, ein zweiter Weg zur Baumphase \(\pi/6\);
+Abschnitt~\ref{sec:theta12}.
+\item \emph{Ein Dirac-Operator auf dem antisymmetrischen Sektor} (H270, Erkundung, Runde r79) und die Eindeutigkeit seiner Involution \(J\) mit
+dem Schur-Komplement (H274, Erkundung, Runde r81); Abschnitt~\ref{sec:open-points}.
+\item \emph{Setzung S\(\hat A\)} (H272, Runde r81): Spektrumsblindheit, 16 Symmetrien, die Produktformel \((X_0X_1)X_2=-\tau\kappa(\psi)\) und die
+Invariante \(\hat A\); Abschnitt~\ref{sec:theta12}.
+\item \emph{Auseinanderdriftende Sektoren} (H273, Runde r81) und die selbstjustierende HC-Schleife (H279, Runde r81, widerlegt);
+Abschnitt~\ref{sec:lepton-phase}.
+\item \emph{Rapiditäts-Lesart von \(\beta_{\rm sym}\)} (H271, H275 bis H278, H280, Runde r81): \(\tfrac12\ln3\) im Fenster der W-Masse, Wandbild,
+Null-Einheiten, Wand ohne Rückweg, gekräuselte Wand; Alternativlesart, nicht registriert; Abschnitt~\ref{sec:one-number}.
+\item \emph{Register der Fassung 0.6.0} (Runde r80 mit dem Nachtrag r81.8); Anhang~\ref{sec:predictions-0-6}. Gegenüber dem Register r75
+sind die Zeilen des vollen Modells für \(\theta_{12}\), \(\theta_{23}\), \(\theta_{13}\) und \(\delta_{\rm CP}\) neu, die Eingabezeilen Störebene,
+Wörterbuch, Kopien-Anteil, Vorzeichenbit und \(\hat N\) reell neu oder eigens genannt, die Minimalzeile für \(\theta_{12}\) geändert und die
+Korrelation \(\theta_{12}\)--CP zurückgezogen; alle übrigen Zeilen sind unverändert. Die Zeilen H112 und H105 stehen jetzt in der Tabelle
+selbst.
+\item \emph{Aufbau}: Der Haupttext ist nach der Regel vom 29.~November 2026 umgestellt. Die bisherigen Abschnitte zur \(\theta_{12}\)-Störung und
+zum Nachtrag r81 sind in die Abschnitte~\ref{sec:one-number}, \ref{sec:lepton-phase}, \ref{sec:theta12} und \ref{sec:open-points} eingearbeitet,
+das Register der Fassung 0.5.0 steht in Anhang~\ref{sec:predictions-0-5}.
+\end{itemize}
+
+\paragraph{Korrigiert.}
+\begin{itemize}
+\item \emph{Korrelation zwischen \(\theta_{12}\) und der CP-Phase} (H208 \(\to\) H246). Begründung: \emph{Fehler}, nämlich ein zu enger Suchraum
+in H208; kein Nachjustieren nach einer Messung. Die Tests H206 bis H208 hatten einzelne Störrichtungen und Paare abgesucht. Daraus nannte
+Fassung 0.5.0 einen Boden \(\sin^2\theta_{12}\approx0{,}3155\) und eine Weggabel: entweder \(\sin^2\theta_{12}\gtrsim0{,}315\) mit
+\(|\sin\delta_{\rm CP}|\approx1\) oder \(\sin^2\theta_{12}\approx0{,}304\) mit \(|\sin\delta_{\rm CP}|\approx0{,}65\); in ihrem Register standen für
+die Strukturlesart \(0{,}318\) bis \(0{,}3195\). Test H246 (Runde r77, trägt teilweise) hat den Suchraum auf Kombinationen aus mehr als zwei
+Richtungen erweitert, unter der Regel, dass nur rein \(\mathbb Z_3\)-geladene Korrekturen zugelassen sind: Boden und Weggabel gelten nur für
+Einzelrichtungen und Paare. Boden, Weggabel und ihr Kriterium sind zurückgezogen; die Korrelation ist keine Strukturvorhersage mehr. Es bleibt die
+Minimalvorhersage \(0{,}3195\) bis \(0{,}3198\) (mit Stärke \(\tan\varphi\)). Der Wert \(0{,}318\) war die exakte TM1-Beziehung beim gemessenen
+\(\theta_{13}\), keine Modellausgabe, und entfällt. Von H208 bleibt, dass die feste Spalte exakt Eigenvektor ist.
+\item \emph{Zweigvorzeichen der Leptonphase}: In Fassung 0.5.0 war es eine Setzung des Autors vom 28.~November 2026 (H222, H223, Erkundung k436),
+jetzt ist es eine Folge von \(\sqrt m\ge0\) und \(\hat N\) reell (H245, Runde r76). Begründung: \emph{Modellfortschritt}; der Autor hat die
+Einordnung im Register am 28.~November 2026 so geändert. Kein Wert ändert sich; gesetzt bleibt \(\hat N\) reell (H173).
+\item \emph{Vorzeichenbit der \(\theta_{12}\)-Störung}: Im Register r80 und im Entwurf dieser Fassung vor dem Nachtrag r81 stand es als offen
+(\glqq Das Vorzeichenbit bleibt offen\grqq, H266 bis H269); Fassung 0.5.0 führte es noch nicht. Jetzt ist es die benannte Setzung S\(\hat A\)
+(\(\hat A=+1\)), gesetzt und nachträglich von den heutigen Daten gewählt. Begründung: \emph{Modellfortschritt}, denn H272 führt das Bit auf eine
+einzige Invariante zurück, das Vorzeichen des Kopien-Produkts gegen den Kern; Entscheidung des Autors vom 29.~November 2026 (Nachtrag r81.8). Kein
+Wert verschiebt sich, und keine Messung nach dem 28.~November 2026 geht ein.
+\end{itemize}
+
+\subsection{Vorhersagen der Fassung 0.6.0 (Stand 29.~November 2026)}
+\label{sec:predictions-0-6}
+
+\noindent\emph{Hinweis:} Dieses Register steht nach der Regel des Autors so, wie es festgeschrieben wurde, in der Fassung
+0.6.0 mit der Version-DOI \href{https://doi.org/10.5281/zenodo.24648449}{doi:10.5281/zenodo.24648449}; \glqq dieser Fassung\grqq{} meint hier 0.6.0,
+und die Abschnittsverweise zeigen auf die Abschnitte dieser Fassung 0.7.0. Für Messungen, die vor der Veröffentlichung der Fassung 0.7.0
+erscheinen, bleibt es der Test. Den Stand der Fassung 0.7.0 nennt Abschnitt~\ref{sec:predictions-0-7}. Seither ist keine Zeile und kein Wert
+geändert; geschärft ist nur die Beschreibung einzelner Eingaben, mit Begründung in Anhang~\ref{app:changes-0-7}.
+
+Der Autor hat am 28.~November 2026 eine Regel für die Fassungen festgelegt. Jede öffentliche Fassung hält den Modellstand mit seinen
+Vorhersagen fest, mit Datum und DOI; ältere Fassungen bleiben sichtbar. Korrekturen erscheinen nur in einer neuen Fassung und mit Begründung,
+nämlich Modellfortschritt oder Fehler, nie als Nachjustieren nach einer neuen Messung. Als Test zählt die Fassung, die vor der Messung
+festgeschrieben war. Für die Fassung 0.6.0 gilt der Stand vom 29.~November 2026. Maßgeblich ist das datierte Register des Companion in Runde
+v4.10.0-r80 \cite{layersr76r80} zusammen mit dem Nachtrag r81.8 \cite{layerr81}; Prüfgröße, Stichtag und Entscheidungskriterium jeder
+Vorhersage stehen in ihrer Vorab-Notiz \cite{predictions}. Im Repository gilt als Datum der Festschreibung der Commit der Vorab-Notiz; jede
+Notiz nennt die Daten, die damals schon bekannt waren und deshalb nicht zählen. Das Register der Fassung 0.5.0 (Runde v4.10.0-r75, Stand
+28.~November 2026) steht unverändert in Anhang~\ref{sec:predictions-0-5}; für Messungen, die vor der Veröffentlichung dieser Fassung erscheinen,
+bleibt es der Test. In keine Zeile dieser Fassung geht eine Messung ein, die nach dem 28.~November 2026 veröffentlicht wurde, und kein Wert der
+Fassung 0.5.0 ist zu einem Messwert hin verschoben.
+
+Die Tabellen trennen vier Arten der Abhängigkeit. \emph{Hergeleitet} heißt aus den genannten Eingaben gerechnet. \emph{Gesetzt} heißt
+benannt und nicht hergeleitet, als Postulat oder als Setzung. \emph{Gemessene Eingabe} heißt an Daten abgelesen oder angepasst.
+\emph{Nachträglich} heißt nach dem Sehen der heutigen Daten gefunden; eine solche Vorhersage ist nur gegen künftige Messungen blind. Die erste
+Tabelle nennt die Eingaben des Modellstands.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.20\linewidth}p{.24\linewidth}p{.12\linewidth}p{.34\linewidth}@{}}
+\hline
+\textbf{Eingabe} & \textbf{Wert oder Regel} & \textbf{Quelle} & \textbf{Art}\\
+\hline
+\raggedright Zählregel und \(\beta_{\rm sym}\) & \raggedright \(\beta_{\rm sym}=0{,}5494056410\) & \raggedright r67, r68 & \raggedright gesetzt: Postulat vom 26.~November 2026; \(\beta_{\rm sym}\) daraus berechnet, nicht hergeleitet\tabularnewline
+\raggedright \(K=\tfrac23\) & \raggedright Koide-Wert beider Lepton-Sektoren & \raggedright r63 & \raggedright gesetzt: Postulat der Frame-Gleichberechtigung, mit gesetzter Skala\tabularnewline
+\raggedright Brannen-Form, Sektorzuordnung & \raggedright \(\sqrt{m_k}=\mu_s(1+\sqrt2\cos(\delta_s+2\pi k/3))\), H99 & \raggedright H99, r73 & \raggedright gesetzt, ebenso das Polmassen-Schema (H214); das Gewicht \(\sqrt2\) als Normierung gelesen (H247), weiter gesetzt\tabularnewline
+\raggedright Leptonwinkel \(\varphi\) & \raggedright \(0{,}0395773\) & \raggedright r73, r76 & \raggedright gemessene Eingabe (aus den Polmassen der geladenen Leptonen); von keinem Weg hergeleitet (H224--H236); das Vorzeichen \(\varphi>0\) folgt (H245)\tabularnewline
+\raggedright \(\hat N\) reell & \raggedright neutrale Form im Re-Sektor & \raggedright H173 & \raggedright gesetzt; trägt das Zweigvorzeichen\tabularnewline
+\raggedright Zweigvorzeichen & \raggedright größeres \(\cos3\delta\) & \raggedright r76, H245 & \raggedright hergeleitet: Folge von \(\sqrt m\ge0\) und \(\hat N\) reell\tabularnewline
+\raggedright Skalen \(\mu_e\), \(\mu_\nu\) & \raggedright aus \(m_e\) und \(\Delta m^2_{31}\) & \raggedright H227 & \raggedright gemessene Eingaben (angepasst); ihr Verhältnis ist keine Rahmenzahl\tabularnewline
+\raggedright Störebene der \(\theta_{12}\)-Korrektur & \raggedright nur \(G_{\rm anti}\) (rein \(\mathbb Z_3\)-geladen, antisymmetrisch) & \raggedright H246 & \raggedright gesetzt\tabularnewline
+\raggedright Wörterbuch und Zuordnung & \raggedright Kopie \(k\leftrightarrow\) Kante gegenüber Ort \(k\); \glqq Kopie = Generation\grqq{} & \raggedright H263--H265 & \raggedright gesetzt; die relativen Vorzeichen folgen aus der Produktregel (H264); wählt Z01, \(a=-30^\circ-x/2\); Fensterlage nachträglich\tabularnewline
+\raggedright Kopien-Anteil & \raggedright Massen sehen den Überlapp \(o_k\), Ströme den Anteil \(\tfrac23o_k\) & \raggedright H261 & \raggedright gesetzt; der Faktor war seit H254 als passend bekannt (nachträglich); die Asymmetrie ist nicht hergeleitet\tabularnewline
+\raggedright Vorzeichenbit & \raggedright Setzung S\(\hat A\): \(\hat A=+1\), Kopien-Produkt gleichgerichtet mit dem Kern & \raggedright H268, H269, H272; r81 & \raggedright gesetzt; nachträglich von den heutigen Daten gewählt (die andere Orientierung verfehlt \(\theta_{13}\) um etwa \(22\sigma\)); Entscheidung des Autors vom 29.~November 2026\tabularnewline
+\raggedright Vorzeichen von \(\sin\delta_{\rm CP}\) & \raggedright im vollen Mischungsmodell & \raggedright H265, H268 & \raggedright vom Modell nicht festgelegt; einzige Vorzeichenaussage bleibt H125 unter der Setzung S1\tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Die beiden folgenden Tabellen nennen die Vorhersagen, zuerst die der Leptonphase und der Neutrinomischung, dann die an
+\(\beta_{\rm sym}\) und an weiteren Setzungen. Wo mehrere Lesarten nebeneinander stehen, schließen sie sich aus. Die \(\sigma\)-Abstände in
+Klammern beziehen sich auf die heutigen Daten und zählen nicht als Test.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{.19\linewidth}p{.25\linewidth}p{.14\linewidth}p{.32\linewidth}@{}}
+\hline
+\textbf{Größe} & \textbf{Vorhersage} & \textbf{Art} & \textbf{Quelle und Abhängigkeit}\\
+\hline
+\raggedright Massenordnung & \raggedright normal & \raggedright hergeleitet & \raggedright H227; folgt aus dem Zweig (H245); widerlegt durch eine umgekehrte Ordnung mit \(3\sigma\)\tabularnewline
+\raggedright \(\sum m_\nu\) & \raggedright \(59{,}30\pm0{,}24\)\,meV & \raggedright hergeleitet; nicht blind & \raggedright H227; aus \(\varphi\) und \(\mu_\nu\); gesetzt: Brannen-Form, \(K\), \(\hat N\) reell; nicht blind (H213, H168); widerlegt unter \(58\)\,meV\tabularnewline
+\raggedright \(m_1\), \(m_2\), \(m_3\) & \raggedright \(0{,}379\); \(8{,}808\); \(50{,}11\)\,meV & \raggedright hergeleitet & \raggedright H227; wie \(\sum m_\nu\)\tabularnewline
+\raggedright \(m_\beta\) & \raggedright \(8{,}87\pm0{,}04\)\,meV & \raggedright hergeleitet & \raggedright H227; dazu gemessene Mischungswinkel\tabularnewline
+\raggedright \(m_{\beta\beta}\) & \raggedright \(1{,}29\) bis \(4{,}00\)\,meV & \raggedright hergeleitet & \raggedright H227; Majorana-Phasen frei; \(3{,}49\)\,meV nur in einer gesetzten Vorzeichen-Lesart\tabularnewline
+\raggedright \(R=\Delta m^2_{21}/\Delta m^2_{31}\) & \raggedright A \(0{,}030839\); B \(0{,}030087\); C \(0{,}030375\) & \raggedright hergeleitet; nachträglich & \raggedright H99, H100, H227; aus \(\varphi\) und Brannen-Form; heute \(+1{,}80\sigma\); H100 entscheidet am nächsten NuFIT-Fit\tabularnewline
+\raggedright \(\sin^2\theta_{12}\), H9 & \raggedright \(0{,}30862\) & \raggedright gesetzt; nachträglich & \raggedright \(\beta_{\rm sym}^2\) (Postulat) mit gesetzter Gleichsetzung\tabularnewline
+\raggedright \(\sin^2\theta_{12}\), H176 & \raggedright \(0{,}3019\) & \raggedright gemessene Eingabe & \raggedright angepasster Kandidat der Ein-Feld-Form, dann festgeschrieben\tabularnewline
+\raggedright \(\sin^2\theta_{12}\), minimal (\(K_2\) allein) & \raggedright \(0{,}3195\) (\(0{,}3198\) mit Stärke \(\tan\varphi\)) & \raggedright hergeleitet; nicht blind & \raggedright H206, H207, H246; feste Spalte hergeleitet, Richtung \(K_2\) die einzige massenerhaltende; widerlegt bei mehr als \(3\sigma\)\tabularnewline
+\raggedright \(\sin^2\theta_{12}\), volles Modell & \raggedright \(0{,}30405\) (\(+0{,}07\sigma\)) & \raggedright hergeleitet unter Setzungen; nachträglich & \raggedright H261, H263; gesetzt: Störebene, Wörterbuch, Kopien-Anteil, S\(\hat A\); widerlegt bei mehr als \(3\sigma\)\tabularnewline
+\raggedright \(\sin^2\theta_{23}\) & \raggedright \(\le0{,}54\) (H42); \([0{,}49;\,0{,}50]\) (H46); \(0{,}4954\) (H176); \(0{,}49445\) (H207) & \raggedright je Lesart & \raggedright H176 angepasst; H207 ohne freien Parameter aus \(\varphi\), teils nicht blind; H46 in der Lesart \(\varepsilon=\eta\)\tabularnewline
+\raggedright \(\sin^2\theta_{23}\), volles Modell & \raggedright \(0{,}49449\) (\(+1{,}44\sigma\)) & \raggedright hergeleitet unter Setzungen; nachträglich & \raggedright H261, H263; von H207 um \(4\cdot10^{-5}\) verschieden, also durch \(\theta_{23}\) nicht trennbar\tabularnewline
+\raggedright \(\sin^2\theta_{13}\) & \raggedright \(0{,}0223\) (H176); \(0{,}02164\) (H207) & \raggedright je Lesart & \raggedright H176 angepasst; H207 ohne freien Parameter aus \(\varphi\), Richtung hergeleitet\tabularnewline
+\raggedright \(\sin^2\theta_{13}\), volles Modell & \raggedright \(0{,}02180\) (\(-1{,}22\sigma\)) & \raggedright hergeleitet unter Setzungen; nachträglich & \raggedright H261, H263; Vorhersage, keine Eingabe des Strangs\tabularnewline
+\raggedright \(\delta_{\rm CP}\) & \raggedright \(\pm77{,}7^\circ\) (H176) und \(\sin\delta_{\rm CP}<0\) (H125), zusammen etwa \(282^\circ\) & \raggedright Betrag angepasst; Vorzeichen gesetzt & \raggedright H176, H207, H125; Vorzeichen unter der Setzung S1 und derselben Seite der Multiplikation; Frist Ende 2035\tabularnewline
+\raggedright \(\delta_{\rm CP}\), volles Modell & \raggedright \(|\delta_{\rm CP}|=101{,}5^\circ\), Vorzeichen offen; mit H125 etwa \(258{,}5^\circ\) & \raggedright hergeleitet unter Setzungen; nachträglich & \raggedright H261, H263, H265, H268; widerlegt, wenn \(101{,}5^\circ\) und \(258{,}5^\circ\) mit mindestens \(3\sigma\) ausgeschlossen sind\tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{.19\linewidth}p{.25\linewidth}p{.14\linewidth}p{.32\linewidth}@{}}
+\hline
+\textbf{Größe} & \textbf{Vorhersage} & \textbf{Art} & \textbf{Quelle und Abhängigkeit}\\
+\hline
+\raggedright \(\Omega_m\) & \raggedright \(\beta_{\rm sym}^2=0{,}30185\) & \raggedright gesetzt & \raggedright H96; Postulat (Zählregel) und gesetzte Gleichsetzung \(\Omega_M=\beta^2\); \(\Lambda\) bleibt Eingabe\tabularnewline
+\raggedright \(\sin^2\theta_{12}\cos^2\theta_{13}=\Omega_m\) & \raggedright Gleichheit beider Stellen & \raggedright gesetzt & \raggedright H112; schwacher Test, ohne den Wert von \(\beta\)\tabularnewline
+\raggedright \(m_W\) & \raggedright \(80{,}3615\pm0{,}0018\)\,GeV & \raggedright gesetzt; nachträglich & \raggedright H15; Postulat (Zählregel) und gesetzte Gleichsetzung \(\cot\theta_W=\gamma_L\); \(m_Z\) gemessene Eingabe\tabularnewline
+\raggedright \(m_\tau\) & \raggedright \(1776{,}969\)\,MeV (Koide); \(1777{,}134\)\,MeV (H102) & \raggedright hergeleitet (Koide); nachträglich (H102) & \raggedright r63, H227: unter dem Postulat \(K=\tfrac23\) aus \(m_e\), \(m_\mu\), nicht blind; H102 in einer Suche gefunden, an Platzhaltern des Companion\tabularnewline
+\raggedright Flächenschritte und Echos & \raggedright \(\Delta A=4\ln2\,\ell_P^2\) & \raggedright gesetzt (V1) & \raggedright H105 unter der Setzung V1; Frist 31.~Dezember 2028\tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+Die Zeilen des vollen Modells sind nicht blind: Die Lage Z01 und der Faktor \(\tfrac23\) waren seit H254 als passend bekannt, die Variante V1 war
+nicht blind (die blinden Varianten V2 bis V4 liegen alle im Fenster), und die Setzung S\(\hat A\) haben die heutigen Daten gewählt; diese Zeilen
+führen S\(\hat A\) unter \glqq gesetzt\grqq{} und \glqq nachträglich\grqq{}. Sie zählen nur gegen Daten, die nach der Veröffentlichung dieser
+Fassung erscheinen. Ihre Kriterien legt das Register r80 am 29.~November 2026 fest. Minimallesart und volles Modell sind zwei Punkte derselben
+Familie aus H246 (Winkel \(a=0\) und \(a=-31{,}13^\circ\)): Eine Messung nahe \(0{,}304\) widerlegt die Minimallesart, eine nahe \(0{,}319\) das
+volle Modell. Die Lesarten H9, H176, minimal und volles Modell schließen sich aus. Bei \(\delta_{\rm CP}\) liegt H176 bei \(\cos\delta>0\), das volle
+Modell bei \(\cos\delta<0\), beide mit \(|\sin\delta|\approx0{,}98\); \(282^\circ\) und \(258{,}5^\circ\) sind jeweils Kombinationen zweier Zeilen mit
+H125, keine eigenen Modellausgaben.
+
+Die Zeile \(m_W\) steht beim Zählpostulat. Die Rapiditäts-Lesart \(\beta=\tfrac12\ln3\) aus Abschnitt~\ref{sec:one-number} gibt
+\(m_W=80{,}3572\)\,GeV; sie ist nur als Alternativlesart festgehalten, \emph{nicht registriert}: H271, H275 und H276 tragen nur teilweise, und
+\(\tfrac12\ln3\) war nachträglich gefunden. Der Wert steht hier, damit er vor dem nächsten Weltmittel fest ist; beide Lesarten liegen
+\(4{,}3\)\,MeV auseinander.
+
+Heute entscheidet keine Messung einen dieser Tests. Zum Vergleich, ohne Testwert: JUNO 2026 misst \(\sin^2\theta_{12}=0{,}3036\pm0{,}0064\)
+\cite{juno2026}; die Kombination von DESI DR2 mit dem kosmischen Mikrowellenhintergrund begrenzt \(\sum m_\nu\) auf weniger als
+\(64{,}2\)\,meV (95\,\%) \cite{desi-dr2}; PDG~2026 gibt \(m_W=80{,}3625\pm0{,}0077\)\,GeV und \(m_\tau=1776{,}93\pm0{,}09\)\,MeV \cite{pdg}. Die
+Neutrinogrößen hängen an \(\varphi\) und den Setzungen der Leptonphase, nicht an \(\beta_{\rm sym}\); \(\Omega_m\), \(m_W\) und H9 hängen an
+\(\beta_{\rm sym}\) und damit am Zählpostulat. Eine Widerlegung träfe deshalb verschiedene Annahmen: Bei den Neutrinomassen die Brannen-Form für
+Neutrinos und die Bedingungen, aus denen der Zweig folgt, bei \(\Omega_m\) und \(m_W\) zuerst die Zählregel. Die Zeilen sind auch keine
+unabhängigen Tests: \(m_W\), H46 und \(\Omega_m\) ruhen auf demselben Zählkern, H9, \(\Omega_m\) und H112 teilen \(\beta_{\rm sym}^2\), und die
+Neutrinozeilen von H227 fallen zusammen mit dem Ordnungskriterium von H176, falls die umgekehrte Ordnung festgestellt wird. Keine Vorhersage
+dieser Fassung schließt ein offenes Problem; OP4 bleibt offen.
+
+\subsection{Vorhersagen der Fassung 0.5.0 (Stand 28.~November 2026)}
+\label{sec:predictions-0-5}
+
+\noindent\emph{Hinweis:} Dieses Register steht nach der Regel des Autors so, wie es festgeschrieben wurde, in der Fassung
+0.5.0 mit der Version-DOI \href{https://doi.org/10.5281/zenodo.24632440}{doi:10.5281/zenodo.24632440}; \glqq dieser Fassung\grqq{} meint hier 0.5.0,
+und die Abschnittsverweise zeigen auf die Abschnitte dieser Fassung 0.7.0. Für Messungen, die vor der Veröffentlichung der Fassung 0.6.0
+erscheinen, bleibt es der Test. Den Stand der Fassung 0.6.0 nennt Anhang~\ref{sec:predictions-0-6}, den der Fassung 0.7.0
+Abschnitt~\ref{sec:predictions-0-7}. Zwei Zeilen sind in Fassung 0.6.0 korrigiert worden,
+die Korrelation \(\theta_{12}\)--CP (Fehler, H246) und die Einordnung des Zweigvorzeichens (Modellfortschritt, H245); die Begründungen stehen in
+Anhang~\ref{app:changes-0-6}.
+
+Der Autor hat am 28.~November 2026 eine Regel für die Fassungen festgelegt. Jede öffentliche Fassung hält den Modellstand mit seinen
+Vorhersagen fest, mit Datum und DOI; ältere Fassungen bleiben sichtbar. Korrekturen erscheinen nur in einer neuen Fassung und mit Begründung,
+nämlich Modellfortschritt oder Fehler, nie als Nachjustieren nach einer neuen Messung. Als Test zählt die Fassung, die vor der Messung
+festgeschrieben war. Für die Fassung 0.5.0 gilt der Stand vom 28.~November 2026. Maßgeblich ist das datierte Register des Companion in Runde
+v4.10.0-r75 \cite{layersr69r75}; Prüfgröße, Stichtag und Entscheidungskriterium jeder Vorhersage stehen in ihrer Vorab-Notiz \cite{predictions}. Im Repository gilt als Datum der
+Festschreibung der Commit der Vorab-Notiz; jede Notiz nennt die Daten, die damals schon bekannt waren und deshalb nicht zählen.
+
+Die Tabellen trennen vier Arten der Abhängigkeit. \emph{Hergeleitet} heißt aus den genannten Eingaben gerechnet. \emph{Gesetzt} heißt
+benannt und nicht hergeleitet, als Postulat oder als Setzung. \emph{Gemessene Eingabe} heißt an Daten abgelesen oder angepasst.
+\emph{Nachträglich} heißt nach dem Sehen der heutigen Daten gefunden; eine solche Vorhersage ist nur gegen künftige Messungen blind. Die erste
+Tabelle nennt die Eingaben, an denen die Vorhersagen hängen.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.17\linewidth}p{.25\linewidth}p{.13\linewidth}p{.35\linewidth}@{}}
+\hline
+\textbf{Eingabe} & \textbf{Wert} & \textbf{Quelle} & \textbf{Art}\\
+\hline
+\raggedright Leptonwinkel \(\varphi\) & \raggedright \(0{,}0395773\) & \raggedright r73, H221, H227 & \raggedright gemessene Eingabe (aus den Polmassen der geladenen Leptonen); von keinem Weg hergeleitet (H224--H236)\tabularnewline
+\raggedright Zweigvorzeichen & \raggedright \(q\to0^-\), größeres \(\cos3\delta\) & \raggedright r73, H222, H236 & \raggedright Setzung des Autors vom 28.~November 2026\tabularnewline
+\raggedright \(\beta_{\rm sym}\) & \raggedright \(0{,}5494056410\) & \raggedright r67 & \raggedright aus dem am 26.~November 2026 angenommenen Zählpostulat berechnet; Postulat, nicht hergeleitet\tabularnewline
+\raggedright \(K=\tfrac23\) & \raggedright Koide-Wert beider Lepton-Sektoren & \raggedright r63 & \raggedright gesetzt: Postulat der Frame-Gleichberechtigung, mit gesetzter Skala\tabularnewline
+\raggedright Brannen-Form & \raggedright \(\sqrt{m_k}=\mu_s(1+\sqrt2\cos(\delta_s+2\pi k/3))\) & \raggedright H99, r73 & \raggedright gesetzt, ebenso die Sektorzuordnung H99 und das Polmassen-Schema (H214)\tabularnewline
+\raggedright Skalen \(\mu_e\), \(\mu_\nu\) & \raggedright aus \(m_e\) und \(\Delta m^2_{31}\) & \raggedright H227 & \raggedright angepasst (gemessene Eingaben); ihr Verhältnis ist keine Rahmenzahl\tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Die zweite Tabelle nennt die Vorhersagen. Wo mehrere Lesarten nebeneinander stehen, schließen sie sich aus; die Messung entscheidet
+zwischen ihnen.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.17\linewidth}p{.25\linewidth}p{.13\linewidth}p{.35\linewidth}@{}}
+\hline
+\textbf{Größe} & \textbf{Vorhersage} & \textbf{Quelle} & \textbf{Abhängigkeit}\\
+\hline
+\raggedright Massenordnung & \raggedright normal & \raggedright H227, H222 & \raggedright folgt aus dem gesetzten Zweig; eine umgekehrte Ordnung mit \(3\sigma\) widerlegt\tabularnewline
+\raggedright \(\sum m_\nu\) & \raggedright \(59{,}30\pm0{,}24\)\,meV & \raggedright H227, r73 & \raggedright hergeleitet aus \(\varphi\) und \(\mu_\nu\); gesetzt: Brannen-Form, \(K\), Zweig; nicht blind (H213, H168); widerlegt unter \(58\)\,meV\tabularnewline
+\raggedright \(m_1\), \(m_2\), \(m_3\) & \raggedright \(0{,}379\); \(8{,}81\); \(50{,}11\)\,meV & \raggedright H227 & \raggedright wie \(\sum m_\nu\)\tabularnewline
+\raggedright \(m_\beta\) & \raggedright \(8{,}87\)\,meV & \raggedright H227 & \raggedright wie \(\sum m_\nu\), dazu gemessene Mischungswinkel; neu in H227\tabularnewline
+\raggedright \(m_{\beta\beta}\) & \raggedright \(1{,}3\) bis \(4{,}0\)\,meV & \raggedright H227 & \raggedright wie \(m_\beta\), Majorana-Phasen frei; \(3{,}49\)\,meV nur in einer gesetzten Vorzeichen-Lesart\tabularnewline
+\raggedright \(R=\Delta m^2_{21}/\Delta m^2_{31}\) & \raggedright \(0{,}030839\) (H100: Variante A; B \(0{,}030087\), C \(0{,}030375\)) & \raggedright H99, H100, H227 & \raggedright hergeleitet aus \(\varphi\) und Brannen-Form; nachträglich (heute \(+1{,}80\sigma\)); H100 entscheidet am nächsten NuFIT-Fit\tabularnewline
+\raggedright \(\sin^2\theta_{12}\) & \raggedright \(0{,}3086\) (H9); \(0{,}3019\) (H176); \(0{,}318\) bis \(0{,}3195\) (H206--H208) & \raggedright H9, H176, H206--H208 & \raggedright H9: \(\beta_{\rm sym}^2\) (Postulat) mit gesetzter Gleichsetzung, nachträglich; H176: angepasst, dann festgeschrieben; H206--H208: feste Spalte hergeleitet, Richtung gesetzt\tabularnewline
+\raggedright Korrelation \(\theta_{12}\)--CP & \raggedright entweder \(\sin^2\theta_{12}\gtrsim0{,}315\) und \(|\sin\delta_{\rm CP}|\approx1\), oder \(\sin^2\theta_{12}\approx0{,}304\) und \(|\sin\delta_{\rm CP}|\approx0{,}65\) & \raggedright H208, mit H176 und H9 & \raggedright nachträglich gefunden (H208); der senkende Zusatzterm ist erlaubt, nicht hergeleitet; JUNO (\(\theta_{12}\)) und DUNE (\(\delta_{\rm CP}\)) prüfen gemeinsam\tabularnewline
+\raggedright \(\sin^2\theta_{23}\) & \raggedright \(0{,}4954\) (H176); \(0{,}4945\) (H207) & \raggedright H176, H207 & \raggedright H176 angepasst; H207 ohne freien Parameter aus \(\varphi\), teils nicht blind; dazu H42 (\(\le0{,}54\)) und H46 (\([0{,}49;\,0{,}50]\), Lesart \(\varepsilon=\eta\))\tabularnewline
+\raggedright \(\sin^2\theta_{13}\) & \raggedright \(0{,}0223\) (H176); \(0{,}0216\) (H207) & \raggedright H176, H207 & \raggedright H176 angepasst; H207 ohne freien Parameter aus \(\varphi\), Richtung hergeleitet\tabularnewline
+\raggedright \(\delta_{\rm CP}\) & \raggedright \(|\sin\delta_{\rm CP}|\approx1\) (H176: \(\pm77{,}7^\circ\)) und \(\sin\delta_{\rm CP}<0\) (H125), zusammen etwa \(282^\circ\) & \raggedright H176, H207, H125 & \raggedright Betrag: H176 angepasst, H207 unter Setzungen; Vorzeichen: gesetzt (Setzung S1 und dieselbe Seite der Multiplikation), Frist Ende 2035\tabularnewline
+\hline
+\raggedright \(\Omega_m\) & \raggedright \(\beta_{\rm sym}^2=0{,}30185\) & \raggedright H96 & \raggedright Postulat (Zählregel) und gesetzte Gleichsetzung \(\Omega_M=\beta^2\); \(\Lambda\) bleibt Eingabe\tabularnewline
+\raggedright \(m_W\) & \raggedright \(80{,}3615\pm0{,}0018\)\,GeV & \raggedright H15 & \raggedright Postulat (Zählregel) und gesetzte Gleichsetzung \(\cot\theta_W=\gamma_L\), nachträglich gefunden; \(m_Z\) gemessene Eingabe\tabularnewline
+\raggedright \(m_\tau\) & \raggedright \(1776{,}969\)\,MeV (Koide); \(1777{,}134\)\,MeV (H102) & \raggedright r63, H227; H102 & \raggedright Koide: hergeleitet unter dem Postulat \(K=\tfrac23\) aus \(m_e\), \(m_\mu\), nicht blind; H102: nachträglich in einer Suche gefunden, an Platzhaltern des Companion\tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+Heute entscheidet keine Messung einen dieser Tests. Zum Vergleich, ohne Testwert: JUNO 2026 misst \(\sin^2\theta_{12}=0{,}3036\pm0{,}0064\)
+\cite{juno2026}; die Kombination von DESI DR2 mit dem kosmischen Mikrowellenhintergrund begrenzt \(\sum m_\nu\) auf weniger als
+\(64{,}2\)\,meV (95\,\%) \cite{desi-dr2}; PDG~2026 gibt \(m_W=80{,}3625\pm0{,}0077\)\,GeV und \(m_\tau=1776{,}93\pm0{,}09\)\,MeV \cite{pdg}. Die Vorhersagen H105
+(Abschnitt~\ref{sec:family-copies-koide}) und H112 (Abschnitt~\ref{sec:data}) bleiben daneben offen. Die Neutrinogrößen hängen an \(\varphi\) und den
+Setzungen der Leptonphase, nicht an \(\beta_{\rm sym}\); \(\Omega_m\), \(m_W\) und H9 hängen an \(\beta_{\rm sym}\) und damit am Zählpostulat. Eine
+Widerlegung träfe deshalb verschiedene Annahmen: Bei den Neutrinomassen die Brannen-Form für Neutrinos und den Zweig, bei \(\Omega_m\) und \(m_W\)
+zuerst die Zählregel. Die Zeilen sind auch keine unabhängigen Tests: \(m_W\), H46 und \(\Omega_m\) ruhen auf demselben Zählkern, H9, \(\Omega_m\) und H112 teilen
+\(\beta_{\rm sym}^2\), und die Neutrinozeilen von H227 fallen zusammen mit dem Ordnungskriterium von H176, falls die umgekehrte Ordnung
+festgestellt wird. Keine Vorhersage dieser Fassung schließt ein offenes Problem.
+
+\subsection{Frühere Fassungen}
+\label{app:changes-earlier}
+
+\paragraph{Fassung 0.6.0} (29.~November 2026, 75 Seiten, \href{https://doi.org/10.5281/zenodo.24648449}{doi:10.5281/zenodo.24648449}). Erste
+Fassung nach der Regel, dass der Haupttext den aktuellen Stand zeigt; sie baut auf dem Companion v5.7.0 auf. Ihre Änderungen gegenüber Fassung
+0.5.0 stehen in Anhang~\ref{app:changes-0-6}, ihr Register in Anhang~\ref{sec:predictions-0-6}.
+
+\paragraph{Fassung 0.5.0} (28.~November 2026, 66 Seiten, \href{https://doi.org/10.5281/zenodo.24632440}{doi:10.5281/zenodo.24632440}). Neu waren
+der Abschnitt zur Leptonphase nach den Companion-Schichten v4.10.0-r69 bis v4.10.0-r75 (H213 bis H236), das erste datierte Register
+(Runde r75, Anhang~\ref{sec:predictions-0-5}), die Frames auf der Kugel der Feldzustände (Runde r70) und die Namen der Frames und Lepton-Sektoren
+(Runde r69). Runde r71 ergänzt ein Diagnosewerkzeug für wiederkehrende Muster einer Folge (Koinzidenzindex nach Friedman); es entscheidet nichts
+und berührt keine Aussage dieses Artikels. Runde r72 ist redaktionell: Der vierte Guard des Companion heißt jetzt kurz \glqq kein globales
+Photon-Uhr-Theorem\grqq{}, Inhalt und Wert bleiben. Zum Abstand der beiden Leptonversätze hatte eine frühere Notiz mit falschem Nenner
+\(4{,}2\sigma\) angegeben; diese Zahl ist zurückgezogen, richtig sind \(1{,}78\sigma\) (H213). Das Zweigvorzeichen war in dieser Fassung eine
+Setzung des Autors (zur Korrektur Anhang~\ref{app:changes-0-6}).
+
+\paragraph{Fassung 0.4.0} (26.~November 2026, 61 Seiten, \href{https://doi.org/10.5281/zenodo.24563916}{doi:10.5281/zenodo.24563916}). Neu waren
+der Abschnitt zu Familiensymmetrie, Kopien und Koide-Punkt nach den Runden v4.10.0-r60 bis v4.10.0-r65, das Zählpostulat mit der
+Zwei-Auslesen-Lesart und Test H165 (Runden r66, r67) und die Nachrechnung k358 (Runde r68). Runde v4.10.0-r61 berichtigt zwei Formeln früherer
+Runden (Erkundung k320, nicht blind): die Normierung der Vakuumdichte, \(\rho_\Lambda=\Lambda/\kappa\), und die Wurzel in
+\(\beta=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\). Keine Zahl, kein Testergebnis und kein Status ändert sich; dieser Artikel hat keine der beiden Formeln
+zitiert. Runde r64 präzisiert außerdem den Geltungsbereich einiger älterer Aussagen, ebenfalls ohne Statusänderung.
+
+\paragraph{Fassung 0.3.0} (24.~November 2026, 58 Seiten, \href{https://doi.org/10.5281/zenodo.24497991}{doi:10.5281/zenodo.24497991}). Neu war der
+Abschnitt zu Drehsinn und Turm der Hilbert-Shifts nach der Sammelrunde v4.10.0-r59 (Erkundungen k245 bis k274, nicht blind; Tests H125 und
+H126), dazu bei den offenen Punkten der Negativ-Schluss für den Rest von OP5 (Runde r56, \(\Lambda\) als Eingabe) und der Attraktor-Weg
+(Runde r57).
+
+\paragraph{Fassung 0.2.0} (23.~November 2026, 55 Seiten, \href{https://doi.org/10.5281/zenodo.24481107}{doi:10.5281/zenodo.24481107}). Neu waren der
+Abschnitt zum Vorzeichen des Oktantschritts (H115 bis H118), der Abschnitt zur einen Zahl mit Wurzelkarte, Zufallsabschätzung und Rovelli--Speziale,
+Anhang~B mit den Herleitungen der OP5-Fallstudie (Runde r32) sowie die Zählregel als Dimensionsformel (r53), der Strukturunterschied der Auslese
+(r54) und die Querschnittssicht auf die offenen Probleme (r55).
+
+\paragraph{Fassung 0.1.0} (24 Seiten, \href{https://doi.org/10.5281/zenodo.24405553}{doi:10.5281/zenodo.24405553}). Erste Fassung. Ihre
+Wolfram-Prüfungen stehen in Anhang~\ref{app:wolfram-output}; Teile, die danach hinzugekommen oder erweitert worden sind, decken sie nicht ab.

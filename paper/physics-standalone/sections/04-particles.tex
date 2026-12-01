@@ -1,6 +1,6 @@
 % Section 4 (group B): particles from C (x) H (x) O. Sources: Companion thm:SM, thm:octonion-SU3, thm:three-generations,
 % rounds v4.9.0-r34, r35, r37, r40--r43, r48, r49; v4.10.0-r13, r14.4, r18.4, r19, r25--r27, r59, r60;
-% after publication: tests H130, H138, H140, H162 (recorded in v4.10.0-r62, r64 and r65).
+% after publication: tests H130, H138, H140, H162 (recorded in v4.10.0-r62, r64 and r65); H293, H295 (v4.10.0-r82); H298--H300 (v4.10.0-r84); H309 (v4.10.0-r86).
 \section{Particles from \texorpdfstring{$\mathbb C\otimes\mathbb H\otimes\mathbb O$}{C x H x O}: a conditional construction}
 \label{sec:B-particles}
 
@@ -77,11 +77,8 @@ $J=\pm iL_{e_7}$, while $J=\pm iR_{e_7}$ give $\operatorname{Tr}Y^3=\pm\tfrac32$
 of each other, $T(iL_{e_7})T^{-1}=-iL_{e_7}$.
 \end{proposition}
 
-\begin{proof}[Proof sketch]
-The commutant of colour and $Q$ on $\mathbb C\otimes\mathbb O$ consists of scalars on the four $Q$-sectors, since each is
-colour-irreducible with its own charge. A Hermitian involution there is a sign per sector, and the rank and image conditions
-leave four. The traces are exact fractions over the sixteen states (script \texttt{k84}).
-\end{proof}
+(The proofs are short: of the 24 signed permutations of determinant $+1$ exactly the 12 even ones commute with charge, and the residual
+Lie algebra is zero; spin $1\otimes1$ contains $l=0,1,2$ only, where $A_4$ has no invariant beyond $l=0$; \rnd{r60}.)
 
 Gravitational anomaly cancellation fixes the hypercharge offset, and the remaining anomalies select left against right
 multiplication. What is left, under the setting, is the charge assignment of one Standard Model generation and its frame
@@ -142,13 +139,8 @@ operator commutes with all generators. On $n$ copies of the generation the commu
 $M_n(\mathbb C)$ acting on the copy index.
 \end{proposition}
 
-\begin{proof}
-The six multiplets in \eqref{eq:B-content} are irreducible, pairwise inequivalent and of complex type, each with
-multiplicity one. By Schur's lemma a commuting complex-linear operator is a scalar on each. On $n$ copies each multiplet
-$\mathcal K_a$ appears as $\mathcal K_a\otimes\mathbb C^n$, and the commutant is $\bigoplus_a\mathrm{id}_{\mathcal K_a}\otimes M_n(\mathbb C)$.
-The explicit computation (\rnd{r19}.1, \rnd{r25}.1) confirms this on the concrete carrier, including the absence of an
-antilinear part.
-\end{proof}
+By Schur's lemma, since the six multiplets are irreducible, pairwise inequivalent and of complex type; the explicit computation
+(\rnd{r19}.1, \rnd{r25}.1) confirms it on the concrete carrier, including the absence of an antilinear part.
 
 The consequence is \Established: on one generation there is no pair of anticommuting operators compatible with the symmetries, hence no qubit
 with three mutually unbiased bases, whether built from the frame maps or from anything else. Of the frame maps,
@@ -181,15 +173,10 @@ $\mathbb H_n=\operatorname{span}(1,e_7,e_8,e_{15})$ acts on $N$ from the right; 
 tetrahedral group $2T$, whose four threefold axes lie at $|\cos|=1/\sqrt3$ to the $\psi$ axis. An eigenstate of an
 order-three Hurwitz unit has orbit overlap $\rho^2=\tfrac12$, hence $K=\tfrac23$ and Bargmann phase $\pi/4$ (\rnd{r13}.2).
 The target was known in advance: this is a construction, not a derivation. The decisive negative is the content: under
-$(Q_*,\text{colour},\psi)$ the space carries exactly two complete generations, and $\psi$ acts inside each as a phase, not as a
-generation step (\rnd{r13}.3). The Majorana vector on $N$ is not fixed, and two flavours do not give three masses
-(\rnd{r13}.5). A test of the inherited charge (H103a) was \Refuted. In the basis of the three octonion copies inside
-$\mathbb S$ the same cycle is a permutation and supplies a generation label, but three generations do not fit
-(\rnd{r59}.9). Tests made after publication sharpen this: these are the only $G_2$-stable octonion copies in $\mathbb S$ and
-span two independent directions; they share colour, each carries one generation with its own charge direction, perpendicular
-to the axis $e_8$ of $Q_*$, no common charge $\alpha+\beta L_x+\gamma R_x$ exists, and together they cover 15 of 24 states. They are three
-equivalent readings of one generation (tests H130, H138, H140, research notes of 25 November 2026; recorded in Companion
-rounds \rnd{r62} and \rnd{r64}).
+$(Q_*,\text{colour},\psi)$ the space carries exactly two complete generations, $\psi$ acts inside each as a phase, not as a generation step, and two
+flavours do not give three masses (\rnd{r13}.3, .5); a test of the inherited charge (H103a) was \Refuted. The three $G_2$-stable octonion copies
+in $\mathbb S$ share colour, each carries one generation with its own charge direction perpendicular to $e_8$, no common charge exists, and together
+they cover 15 of 24 states: they are three equivalent readings of one generation (H130, H138, H140; \rnd{r59}.9, \rnd{r62}, \rnd{r64}).
 
 \paragraph{Route B: triality slots.}
 On $(\mathbb O^3,\tau)$ with $\tau(x,y,z)=(y,z,x)$ there are three slots and a cycle. With the slot charge every species
@@ -201,15 +188,10 @@ quaternion group needs a doublet made of two slots (route A), the slot cycle nee
 Fourier pair (route B). With the present inventory the profile cannot be met.
 
 \paragraph{Dixon copies on the Hilbert-shift tower.}
-Proposition~\ref{prop:B-commutant} suggests copies. Read as stages of the Companion's Hilbert-shift tower, two Dixon
-algebras form a stage HS(7) and four form HS(8) (\rnd{r25}). The duplication rule above HS(6) is a setting; under it both
-stages are admissible, and all copy operations are free of leakage and debt (\rnd{r26}, with the correction \rnd{r27}).
-Two copies give a copy qubit, whose three unbiased states form the flat octant of Section~\ref{sec:B-koide}, with one
-massless generation. Four copies give $\mathbb C^4=\mathrm{Sym}^2\oplus\Lambda^2$, a triplet and a singlet; the spin-one
-triangle of Section~\ref{sec:B-koide} lies in the triplet, and the only equivariant map from three triplet vectors to the
-singlet is the triple product $\det V$, with $|\det V|^2=\det G$. The singlet is occupied exactly when all three masses are
-positive. This is a \Reading: the number of copies is set, and that the generations are read out as states with overlap
-$\tfrac12$ remains the Koide input.
+Read as stages of the Companion's Hilbert-shift tower, two Dixon algebras form HS(7) and four form HS(8); under a set duplication rule both are
+admissible and all copy operations are free of leakage and debt (\rnd{r25}--\rnd{r27}). Two copies give a copy qubit whose unbiased states form
+the flat octant, with one massless generation; four give a triplet and a singlet, the singlet occupied exactly when all three masses are positive
+($|\det V|^2=\det G$). This is a \Reading: the number of copies is set, and the overlap $\tfrac12$ remains the Koide input.
 
 \input{figures/F4-routes}
 
@@ -249,11 +231,9 @@ $A_0=P_sCP_s$ lies entirely in the spin-3 component ($w_3=1$, $w_{l\neq3}=0$), a
 $A_4$ flavon models introduce by hand. Stage~B (a leak into the quarks at some order) was \Refuted{} by its wording, and by
 (c) it is empty for every $SO(3)$-compatible coupling. Quark mixing therefore requires that $A_4$ itself breaks.
 
-The vacuum alignment is not fixed. A potential built only from $Y$ depends on $|v|^2$ and $v_1v_2v_3$, and its minimum is of
-type $(1,1,1)$ with residual $\mathbb Z_3$; with the mixed quartic invariants the potential is the general $A_4$ potential,
-and the minimum depends on the coefficient of $\sum_iv_i^4$: the two sample values computed give type $(1,1,1)$ and type $(1,0,0)$ (residual $\mathbb Z_2$). This is
-the known $A_4$ phase diagram, and the coefficients are free. No blind test of the alignment is possible at present
-(\rnd{r60}.5). Set remain the slots as generations, the flavon placement, the coefficients, every mass and every scale.
+The vacuum alignment is not fixed: with the mixed quartic invariants the potential is the general $A_4$ potential, whose minimum, of type $(1,1,1)$
+or $(1,0,0)$, depends on free coefficients (\rnd{r60}.5). Set remain the slots as generations, the flavon placement, the coefficients, every mass
+and every scale.
 
 \subsection{A relative CP sign between leptons and quarks}
 \label{sec:B-cp}
@@ -283,11 +263,97 @@ The absolute handedness is different. Every attempt to fix it in \rnd{r59}.1--.4
 ended at the choice of $i$, which over $\mathbb C$ is a convention (\rnd{r59}.4, \rnd{r59}.15). The orientation of the
 Koide octant in Section~\ref{sec:B-koide-orientation} is of the same kind.
 
+\subsection{The solar angle on the circle of copies}
+\label{sec:B-theta12}
+
+The three $G_2$-stable octonion copies of route~A are wave-capable on all of $\mathbb S$; on the circle that rotates one into the next the
+field turns as a spinor ($S(2\pi)=-1$), the kernel $\operatorname{span}\{1,e_8\}$ with charge $\tfrac32$ and each copy direction with charge
+$\tfrac12$, and the step to the next copy generates $\mathbb Z_6=\mathbb Z_3\times\mathbb Z_2$ (H237, H247; \rnd{r76}, \rnd{r77}). Rounds
+\rnd{r77} and \rnd{r78} use this circle for the solar angle $\theta_{12}$. They start from the mixing machinery of the Companion: a TM1 tree with
+$|U_{e1}|^2=\tfrac23$ exact, the masses refitted, and the lepton offset $x=\varphi_\ell$ of Section~\ref{sec:B-lepton-phase}.
+
+\paragraph{The plane of corrections.} With the antisymmetric correction $K_2$ alone the tree gives the minimal value
+$\sin^2\theta_{12}=0.3195$. The purely $\mathbb Z_3$-charged antisymmetric corrections span a plane $G_{\mathrm{anti}}$, spanned by $K_2$ and one
+further direction; in it $\theta_{12}$ is a free angle $a$, and the minimal value is the point $a=0$. The plane contains a one-parameter family
+that reaches $\sin^2\theta_{12}=0.3036$ with $|\sin\delta|=0.980$ and unchanged masses (H246, found after the fact; Wolfram cross-check). The
+solar angle and the CP phase are therefore not structurally correlated: corrections along single directions and pairs alone suggest such a
+correlation, which disappears once the plane is used (\rnd{r77}; change from 1.2.0: Appendix~\ref{sec:changes-130}). What the tree fixes is
+$|U_{e1}|^2=\tfrac23$; the angle $a$ is fixed by a position on the circle of copies and a strength.
+
+\paragraph{Position.} Read as currents on the edges of the triangle of copies, a perturbation in $G_{\mathrm{anti}}$ has no circulating part
+(H254). An $S_3$-equivariant coupling of the copy amplitudes to the edge currents fixes its form but not its position: there are twelve
+assignments of the copy $S_3$ to the site $S_3$, and two of them, Z01 and Z11, lie in the data window (H258). The dictionary ``copy $k$ $\leftrightarrow$
+edge opposite site $k$'' selects Z01 uniquely (H263), and it follows from the product rule of the copies,
+$[u_a(p),u_b(q)]=2u_c(p\times q)-2(p\cdot q)\sin(\theta_b-\theta_a)\,e_8$ with $c$ the third copy, under the setting ``copy $=$ generation''
+(H264, exact); the mass matrix $\hat N$ (H173) and the node-copy rule (H255) together fix that setting to the identity (H265). The position is
+\begin{equation}
+ a=-30^\circ-\tfrac12\varphi_\ell=-31.13^\circ .
+ \label{eq:B-theta12-position}
+\end{equation}
+
+\paragraph{Strength.} The three copies form a tight frame, $\sum_kw_kw_k^{\mathsf T}=\tfrac32\mathbf 1$, so the share of copy $k$ in the field is
+$c_k=\tfrac23o_k$ of its overlap. If the masses see the overlap and the currents the share, the strength is $\kappa=2\sqrt{2/3}\,\varphi_\ell+O(\varphi_\ell^3)$
+for all three couplings tried (H261, carries; three blind variants within the criterion). The share $\tfrac23$ is a setting: the asymmetry
+between masses and currents is not derived. With the share, $\theta_{13}$ is an output of the model and not an input, so it is a prediction
+(Appendix~\ref{sec:changes-130}). The full model (variant V1, not blind) gives $\sin^2\theta_{13}=0.02180$ ($-1.22\sigma$), $\sin^2\theta_{12}=0.30405$ ($+0.07\sigma$),
+$\sin^2\theta_{23}=0.49449$ ($+1.44\sigma$) and $|\delta_{\mathrm{CP}}|=101.5^\circ$; the blind variants lie within $-1.50\sigma$ to $-0.98\sigma$
+in $\theta_{13}$ and $+0.02\sigma$ to $+0.32\sigma$ in $\theta_{12}$ (\rnd{r78}).
+
+\paragraph{The sign bit: setting S$\hat A$.} One bit is not fixed by the settings above: the global sign of the dictionary, the orientation of the currents
+relative to the copies. It separates the data ($-31.13^\circ$) from the rejected branch ($+148.87^\circ$, $\theta_{13}$ at $-22\sigma$). The masses
+are blind to it: the characteristic polynomial of the perturbed mass matrix is even in the sign, so the masses, $\sqrt m\ge0$ included, do not see
+it, and no reflection of a direction pair is a symmetry of the copy field equation (H272, exact in Python and Wolfram). Stability (H256),
+handedness (H266), the field equation (H267), a renewed search (H268) and a single rotation for Brannen phase and copy currents (H269) do not
+fix it either. The bit has a structural meaning. For copy elements $X_k$ at angles $2\pi k/3+\psi$ the ordered product is exactly a kernel phase,
+$(X_0X_1)X_2=\mp(\cos3\psi+\sin3\psi\,e_8)$, and the sign $\hat A$ of the product of the copy parts $\tfrac23o_kX_k$ against it equals the
+dictionary sign in all eight cases checked \Established{} (H272, verdict: partly holds). The bit is carried as the named \emph{setting} S$\hat A$,
+$\hat A=+1$: the product of the copies points the same way as the kernel (author decision of 29 November 2026; \rnd{r81}.2; reclassification:
+Appendix~\ref{sec:changes-130}). It is set and was read off the data, so it is no passed prediction;
+it contradicts the orientation of H242 ($\hat A=-1$), a tension taken up below, and it is a placeholder until a coupling of the copies to the
+kernel fixes the sign. Its measurable form, $|U_{e1}|^2=0.68078$ ($0.64902$ for $\hat A=-1$), follows from $\theta_{12}$ and $\theta_{13}$ and is no
+new test. H269 adds, not blind, that the tree phase $\pi/6$ is exactly the phase at which the copy
+currents represent the flavour algebra. The sign of $\delta_{\mathrm{CP}}$ in this model is not fixed (complex conjugation maps the data point to
+$-101.5^\circ$ with the same angles, H268). The whole strand is \Conditional: on the dictionary, the share $\tfrac23$, ``copy $=$ generation'' and
+setting S$\hat A$; OP4 remains open.
+
+\paragraph{The bit as a position of the generations.} Take the edge currents as commutators of the generation fields, $Y_{ab}=\tfrac12[U_a,U_b]$
+with $U_k$ at phase $2\pi k/3-\delta$ along unit directions $n_k\in\operatorname{Im}\mathbb O$, and a $\mathbb C$-linear dictionary. In the test
+equation of H269 (a criterion, not part of the field equation) the currents represent the flavour algebra exactly at $\delta=\pi/12+n\pi/6$; at the tree
+$\pi/12$ of the Im sector the sign is $\sigma=+1$ if the three $n_k$ do not lie on one line of the Fano plane (position (N)) and $-1$ if they do (position (G), the tacit choice so far)
+\Established{} (exact; blind in all $1344$ and $336$ cases; H293, H295, \rnd{r82}.13, .14); handedness, order, numbering and left against right drop out.
+Under these two premises S$\hat A$ is equivalent to position (N) \Conditional{} (\rnd{r82}.15). (N) is itself set, not derived, and fitted to the
+data that gave $s=+1$, so it is no passed prediction; it shares with S$\hat A$ the value, not the formula of $\hat A$. For the tension with H242 it
+offers a reading, not a resolution: in (N) the line of H242 is the line of the currents. The register is unchanged.
+
+\paragraph{No reason for the position (\rnd{r84}).} Three further tests looked for a reason for (N); each partly holds and none gives one
+(H298--H300). With arbitrary unit directions the test equation is solved only by orthonormal triples, in (N) or (G) and nothing in between
+($600$ of $600$ searches; numerical, no proof; \rnd{r84}.1), so orthonormality, set so far, follows numerically. Position (N) is equivalent to
+three exact properties: the common parity $U_a\mapsto-U_a$ extends to an automorphism of $\mathbb S$ fixing the kernel, no product of an odd
+number of fields has a kernel part, and the sum field $F=\sum_kU_k$ annihilates the circulating current, $FJ=0$; closure of kernel, fields and
+currents to an octonion algebra selects (G) instead \Established{} (\rnd{r84}.2; Wolfram exact, Python). The currents are bilinear, so the
+freedom to re-gauge the mixing matrix on the field side is carried by the four even sign patterns, which are automorphisms in every orthonormal
+position; (N) distinguishes only the common parity (\rnd{r84}.3). That parity is no symmetry of the model: it keeps $K=\tfrac23$ but replaces the
+charged-lepton spectrum by its mirror image ($m_1/m_3=0.0375$, $m_2/m_3=0.525$ against the measured $2.876\cdot10^{-4}$, $0.0595$), and its images
+of the full mixing model lie outside all data windows (H299, \rnd{r84}.4; blind). Equating the Re fields with the Im currents would give
+$x_\nu=2\varphi_\ell$ and is \Refuted{} (\rnd{r84}.5). The two pictures of the generations, one direction with three copy phases (H247) and three
+fields on three directions (H293), are one object: with $\psi$ the multiplication of the directions $\mathbb C^7$ by $e^{2\pi i/3}$ and $g$ an
+automorphism of order three that cycles the directions, $\Theta=\psi\circ g$ is an automorphism of $\mathbb S$ and $U_k=\Theta^kU_0$; H247 is the
+case $g=1$ \Established{} (H300, \rnd{r84}.6; not blind). The mass operator built from the same $\Theta$ has exactly the spectrum
+$1+\sqrt2\cos(d+2\pi k/3)$ of the circulant of the model, with eigenvalue ratios $0.016958$, $0.243844$ (measured $0.016958$, $0.243847$); one sign, the
+spectrum against its mirror image, stays set (\rnd{r84}.7). The orbit is compatible with the test equation in both positions, and the
+circulating current does not generate the shift (\Refuted, \rnd{r84}.8): joining the pictures moves the position into the choice of $g$ and does not
+deliver it. Read after the fact, copy and direction are the two factors of one $\mathbb Z_3$, the masses seeing only $\psi$, the currents only $g$.
+S$\hat A$ and (N) thus stay one setting under two names; the target $s=+1$ is a requirement of the data (H268). The author stopped the strand
+on 30~November 2026 (\rnd{r84}); OP4 stays open. A later thought experiment of the author, a rotating triangle of three read/write heads above parallel spinor lines
+(H309, \rnd{r86}.12; exploration, mostly not blind, partly holds), moves the setting again without founding it: only the rolling triangle has
+rest positions; lines along a side of the triangle give position (G), lines across it, three at equal distance, position (N), that is
+S$\hat A$, so the setting becomes the direction of the lines \Exploration.
+
 \paragraph{Summary of the section.}
 Under named choices one generation with its charges, chirality and anomaly freedom follows from $\mathbb C\otimes\mathbb H
 \otimes\mathbb O$; this is a consistency result in a known line of work. The number of generations is not derived: one
 generation admits no generation qubit, route~A gives two generations (the three octonion copies inside $\mathbb S$ are three
 readings of one, H140), route~B gives three slots without the Koide
 reference, copies give whatever number is set, and the Albert algebra gives a derived family $SO(3)$ broken to $A_4$ with
-the slots read as generations. Masses, mixing angles and scales are not derived anywhere in this section. OP3 and OP4 remain
-\Open.
+the slots read as generations. Masses and scales are not derived anywhere in this section; the solar angle is placed on the circle of copies under named settings, the
+sign bit among them (S$\hat A$), equivalent to a position of the generations for which no reason was found. OP3 and OP4 remain \Open.

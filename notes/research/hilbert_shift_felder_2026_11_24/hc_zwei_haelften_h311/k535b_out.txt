@@ -1,0 +1,27 @@
+k535b (Test H311), Gegenprobe in Wolfram Language (exakt), ein Aufruf ueber den Wolfram-Dienst am 30.11.2026. Keine Warnungen.
+Ausgabe in InputForm; Anfuehrungszeichen der Textteile entfernt, Zahlen auf die relevanten Stellen gekuerzt, Werte unveraendert.
+
+A  Quadrate i, j, k: True
+A  Projektor c + d j idempotent: {{c -> 0, d -> 0}, {c -> 1/2, d -> -1/2}, {c -> 1/2, d -> 1/2}, {c -> 1, d -> 0}}
+A  n+ = i e+ = (i - k)/2: True; n+^2 = 0, n-^2 = 0: True; [j, n+] = -2 n+: True; [j, n-] = 2 n-: True
+A  unscharfer HC: (i (p e+ + q e-))^2 = {{-(p*q), 0}, {0, -(p*q)}}
+B  Diskriminante von M: (-1 + x)^2*(d^2*Cos[2*a]^2 + 4*(-1 + d)*Sin[2*a]^2)
+B  Diskriminante = 0 <=> Sin[2a]^2 = d^2/(2-d)^2: (-1 + d)*(-4 + d*(4 + d) + (-2 + d)^2*Cos[4*a]) == 0; Probe: 0
+   (Die erste Angabe ist die von FullSimplify nicht weiter reduzierte Bedingung, weil die Ersetzung Cos[2a]^2 -> 1 - s2 nach dem Umformen
+   nicht mehr griff; massgeblich ist die Probe: Einsetzen von a = ArcSin[d/(2-d)]/2 gibt exakt 0.)
+B  d = 1: M bei 2a = Pi/2: {{0, 0}, {1 - x, 0}}, M^2 = {{0, 0}, {0, 0}}
+B  stetig: spurfreier Teil^2 = {{(kap^2 - 4*om^2)/4, 0}, {0, (kap^2 - 4*om^2)/4}}; Null bei kap = 2 om
+C  L0, d = 1: Fixpunkt (0, 1/2): True; Jacobi = {{0, 0}, {1/Sqrt[3], 1/3}}; Eigenwerte {1/3, 0}; J^2 = {{0, 0}, {1/(3*Sqrt[3]), 1/9}}
+C  L2, d = 1: Fixpunkt (0, 1/2): True; Jacobi = {{0, 0}, {1/Sqrt[3], -1/3}}; Eigenwerte {-1/3, 0}; J^2 = {{0, 0}, {-1/(3*Sqrt[3]), 1/9}}
+C  L3, d = 1: Fixpunkt (0, 1/2): True; Jacobi = {{0, 0}, {1/Sqrt[3], 0}}; Eigenwerte {0, 0}; J^2 = {{0, 0}, {0, 0}}
+C  L0: Diskriminante als Funktion von d (x = 1/3, a = Pi/6): (-12 + d*(12 + d))/9; Nullstellen: {2*(-3 - 2*Sqrt[3]), 2*(-3 + 2*Sqrt[3])} = {-12.92820323, 0.9282032303}
+C  L3, d = 9/10: Fixpunkt {-0.028544364, 0.48420345}, Eigenwerte {-0.0219807 + 0.208514 I, -0.0219807 - 0.208514 I}, Diskriminante -0.173913
+C  L3, d = 1/2: Fixpunkt {-0.13636837, 0.43425855}, Eigenwerte {-0.105551 + 0.447171 I, -0.105551 - 0.447171 I}, Diskriminante -0.799846
+C  L3, d = 1/10: Fixpunkt {-0.23506042, 0.39801610}, Eigenwerte {-0.183282 + 0.577036 I, -0.183282 - 0.577036 I}, Diskriminante -1.33188
+D  Kern-Dublett: Runde auf (rho11 - rho22, 2 rho12) = diag(1, 0).Rot(3 theta): Eigenwerte {0, Cos[3*th]}; nilpotent bei theta = Pi/6: True, ungleich null: {{0, -1}, {0, 0}}
+E  r = kap/(2 om) = (1 - B/A)/(1 + B/A) fuer B/A = -0.0042, 0.0018, 0.0086: {1.00844, 0.996406, 0.982947}
+
+Umfang: Teil A in eigener 2x2-Darstellung (nicht das Wandprodukt); Teil B symbolisch; Teil C Jacobi-Matrizen bei d = 1 exakt und L3 fuer drei d
+numerisch (30 Stellen); Teil D nur das Kern-Dublett (die volle Runde auf 136 Komponenten nur in Python); Teil E drei Werte.
+Die Muster-Aufzaehlung (42 Faelle) und die Qiskit-Kontrolle stehen nur in k535_out.txt.
+Uebereinstimmung mit k535_out.txt in allen gemeinsamen Aussagen und Zahlen.

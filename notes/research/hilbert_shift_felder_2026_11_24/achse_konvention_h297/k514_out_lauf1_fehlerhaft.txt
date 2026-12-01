@@ -1,0 +1,174 @@
+k514 / H297: Frames auf der Achse b_S, Rolle des Kompensators
+beta_sym = 0.5494056, x = 0.3018465133, gamma_L = 1.8646996, 1/gamma_L = 0.5362794, eps = 0.6175295
+Konvention F: p_+ = 1/(1+x) = 0.7681397, p_- = x/(1+x) = 0.2318603
+
+=== Teil A (erzwungen): Gewichte und Abbildungen an den Frames ===
+A1 Gewichte der Frames auf den Ports von 1/2(1 +- sigma_z) [C_T] und 1/2(1 +- sigma_x) [C_HC]
+  Frames auf b_S (Konvention des Autors)
+    R: b = (b_S +1.000000, b_C +0.000000, b_3 0.000000)   p_+(C_T) = 1.000000   p_+(C_HC) = 0.500000   Soll Konv. F 1.000000
+    M: b = (b_S +0.536279, b_C +0.000000, b_3 0.844041)   p_+(C_T) = 0.768140   p_+(C_HC) = 0.500000   Soll Konv. F 0.768140
+    P: b = (b_S +0.000000, b_C +0.000000, b_3 1.000000)   p_+(C_T) = 0.500000   p_+(C_HC) = 0.500000   Soll Konv. F 0.500000
+    T: b = (b_S -0.536279, b_C +0.000000, b_3 0.844041)   p_+(C_T) = 0.231860   p_+(C_HC) = 0.500000   Soll Konv. F 0.231860
+  Frames auf b_C (r70)
+    R: b = (b_S +0.000000, b_C +1.000000, b_3 0.000000)   p_+(C_T) = 0.500000   p_+(C_HC) = 1.000000   Soll Konv. F 1.000000
+    M: b = (b_S +0.000000, b_C +0.536279, b_3 0.844041)   p_+(C_T) = 0.500000   p_+(C_HC) = 0.768140   Soll Konv. F 0.768140
+    P: b = (b_S +0.000000, b_C +0.000000, b_3 1.000000)   p_+(C_T) = 0.500000   p_+(C_HC) = 0.500000   Soll Konv. F 0.500000
+    T: b = (b_S +0.000000, b_C -0.536279, b_3 0.844041)   p_+(C_T) = 0.500000   p_+(C_HC) = 0.231860   Soll Konv. F 0.231860
+  [ok] b_S-Frames, R: Gewicht 1:x auf C_T
+  [ok] b_S-Frames, R: C_HC zeigt 1/2 : 1/2
+  [ok] b_S-Frames, M: Gewicht 1:x auf C_T
+  [ok] b_S-Frames, M: C_HC zeigt 1/2 : 1/2
+  [ok] b_S-Frames, P: Gewicht 1:x auf C_T
+  [ok] b_S-Frames, P: C_HC zeigt 1/2 : 1/2
+  [ok] b_S-Frames, T: Gewicht 1:x auf C_T
+  [ok] b_S-Frames, T: C_HC zeigt 1/2 : 1/2
+  [ok] b_C-Frames, R: Gewicht 1:x auf C_HC
+  [ok] b_C-Frames, R: C_T zeigt 1/2 : 1/2
+  [ok] b_C-Frames, M: Gewicht 1:x auf C_HC
+  [ok] b_C-Frames, M: C_T zeigt 1/2 : 1/2
+  [ok] b_C-Frames, P: Gewicht 1:x auf C_HC
+  [ok] b_C-Frames, P: C_T zeigt 1/2 : 1/2
+  [ok] b_C-Frames, T: Gewicht 1:x auf C_HC
+  [ok] b_C-Frames, T: C_T zeigt 1/2 : 1/2
+A2 Wirkung von J_B, T, D auf (b_S, b_C) und auf die Frames
+  [ok] J_B: (b_S, b_C) -> (-1 b_S, +1 b_C), 2000 Zufallsfelder : max. Rest 0.0e+00
+  [ok] T: (b_S, b_C) -> (+1 b_S, -1 b_C), 2000 Zufallsfelder : max. Rest 0.0e+00
+  [ok] D: (b_S, b_C) -> (-1 b_S, -1 b_C), 2000 Zufallsfelder : max. Rest 3.3e-16
+    Frames auf b_S, J_B: R -> (kein Frame: Gegenpol von R), M -> T, P -> P, T -> M
+  [ok] b_S-Frames: J_B tauscht M und T, lässt P fest
+    Frames auf b_S, T: R -> R, M -> M, P -> P, T -> T
+  [ok] b_S-Frames: T lässt alle vier fest
+    Frames auf b_S, D: R -> (kein Frame: Gegenpol von R), M -> T, P -> P, T -> M
+  [ok] b_S-Frames: D tauscht M und T, lässt P fest
+    Frames auf b_C, J_B: R -> R, M -> M, P -> P, T -> T
+  [ok] b_C-Frames: J_B lässt alle vier fest (r70.1(d))
+    Frames auf b_C, T: R -> (kein Frame: Gegenpol von R), M -> T, P -> P, T -> M
+  [ok] b_C-Frames: T tauscht M und T
+    Frames auf b_C, D: R -> (kein Frame: Gegenpol von R), M -> T, P -> P, T -> M
+  [ok] b_C-Frames: D tauscht M und T
+A3 Richtung des Energieflusses E x B und Parität an den b_S-Frames
+    J_B auf M: (E x B)_z +0.549406 -> -0.549406
+  [ok] J_B: Vorzeichen des Flusses kehrt um
+    T auf M: (E x B)_z +0.549406 -> -0.549406
+  [ok] T: Vorzeichen des Flusses kehrt um
+    D auf M: (E x B)_z +0.549406 -> +0.549406
+  [ok] D: Vorzeichen des Flusses bleibt
+    Parität, Frames auf b_S: R -> R, M -> M, P -> P, T -> T
+  [ok] b_S-Frames sind einzeln paritätsinvariant
+    Parität, Frames auf b_C: R -> (kein Frame: Gegenpol von R), M -> T, P -> P, T -> M
+  [ok] b_C-Frames: Parität tauscht M und T
+A4 C_T ist das Bild von C_HC unter der Dualitätsdrehung um 45 Grad (r07.2)
+    alpha = +45 Grad: R^T C_HC R = C_T ? False;  = A_T ? True
+    alpha = -45 Grad: R^T C_HC R = C_T ? True;  = A_T ? False
+  [ok] R^T C_HC R = C_T bei alpha = -45 Grad
+  [ok] dieselbe Drehung führt J_B = sigma_x in T = sigma_z über
+  [ok] und T = sigma_z in -J_B
+  [ok] sigma_y (D) bleibt fest
+  [ok] symbolisch: tr(G C_T) = E^2 = u(1 + b_S)
+  [ok] symbolisch: tr(G C_HC) = u + E.B (r04.3)
+
+=== Teil B (V1): die Sätze des Bestands mit C_T statt C_HC ===
+B1 r04.3: Portdifferenz D(phi) = Im(e^{i phi} s) = 2u b.(sin phi, cos phi), b = (b_S, b_C)
+  [ok] D(phi) = (E^2 - B^2) sin phi + 2 E.B cos phi
+  [ok] phi = 0: D = 2 E.B (Kompensator, sigma_x)
+  [ok] phi = pi/2: D = E^2 - B^2 = tr(G C_T) - tr(G A_T) (Port von V1, sigma_z)
+B2 r27.1(a): selektive Schritte
+  [ok] C_T R_alpha C_T = cos(alpha) C_T (symbolisch)
+  [ok] C_HC R_alpha C_HC = cos(alpha) C_HC (Bestand, r10.1)
+  [ok] (3/4)^n < 1/256 zuerst bei n = 20 : n = 20
+B3 r27.1(b): ein nicht selektiver Schritt von R (jetzt b_S = 1, reines E-Feld)
+    alpha = pi/6: b = (0.500000, 0.000000), Eigenwerte 0.750000, 0.250000, Entropie 0.811278 bit
+  [ok] Hopf-Zustand: |b| = 1/2, Eigenwerte 3/4 und 1/4, Entropie 0,811 bit
+    Kickwinkel arctan(beta_sym) = 28.7846 Grad: b_S = 0.5362794, Überleben cos^2 = 0.7681397
+  [ok] b_S = 1/gamma_L und Überleben = 1/(1+x) = p_+ von M
+B4 r27.1(c): nicht selektive Schritte ziehen b zusammen
+  [ok] nach dem ersten Schritt auf der Achse b_S, danach Faktor |cos 2 alpha| je Schritt (500 Zustände, 40 Schritte) : max. Rest 2.2e-16
+B5 r28.1(a),(b): das Tachyon als Messgerät (gesteuertes W, Zwei-Qubit-Schaltung)
+    Qiskit 2.6.2 (quantum_info, Dichtematrizen)
+  Bestand (Achse b_C, Ports von C_HC)
+    Tachyon im Bezugszustand, Kopplung J_B  : D (Schaltung) = 1.000000, |tr(rho_dev W)| = 1.000000, Portgewichte 0.7500, 0.2500
+    Tachyon im Bezugszustand, Kopplung T    : D (Schaltung) = 0.000000, |tr(rho_dev W)| = 0.000000, Portgewichte 0.7500, 0.2500
+    Tachyon im Bezugszustand, Kopplung C=-1 : D (Schaltung) = 1.000000, |tr(rho_dev W)| = 1.000000, Portgewichte 0.7500, 0.2500
+  [ok] ideal (D = 0) über T, keine Messung (D = 1) über J_B und C = -1, Gewichte 3/4 und 1/4
+    Tachyon als Bild des Systems: D über J_B = 0.5000, über T = 0.8660
+  [ok] D = 0,50 über J_B und 0,87 über T
+  V1 (Achse b_S, Ports von C_T)
+    Tachyon im Bezugszustand, Kopplung T    : D (Schaltung) = 1.000000, |tr(rho_dev W)| = 1.000000, Portgewichte 0.7500, 0.2500
+    Tachyon im Bezugszustand, Kopplung J_B  : D (Schaltung) = 0.000000, |tr(rho_dev W)| = 0.000000, Portgewichte 0.7500, 0.2500
+    Tachyon im Bezugszustand, Kopplung C=-1 : D (Schaltung) = 1.000000, |tr(rho_dev W)| = 1.000000, Portgewichte 0.7500, 0.2500
+  [ok] ideal (D = 0) über J_B, keine Messung (D = 1) über T und C = -1, Gewichte 3/4 und 1/4
+    Tachyon als Bild des Systems: D über T = 0.5000, über J_B = 0.8660
+  [ok] D = 0,50 über T und 0,87 über J_B
+B6 r28.1(c): Teiltausch mit dem eigenen Tachyon-Bild
+  [ok] b -> cos(2 theta) b, unabhängig von der Achse (200 Zustände) : max. Rest 2.3e-16
+B7 r70.1(b)-(d) und r70.2(a)-(d) mit C_T
+  [ok] r70.1(b): Schub eta quer zum reinen E-Feld: b_S = sech 2eta
+  [ok]                                               b_C = 0
+  [ok]                                               b_3 = tanh 2eta
+  [ok]                                               |B|/|E| = tanh eta
+  [FEHLER] r70.1(c): p_+ = 1/(1+x) gibt b_S = (1-x)/(1+x) = sech(2 artanh beta)
+    Lage: R b_S = 1 (|B|/|E| = 0), M b_S = 0.536279 (|B|/|E| = 0.5494056), P b_3 = 1 (|B| = |E|), T b_S = -0.536279 (|E|/|B| = 0.5494056)
+    Winkel vom Pol: 0, 57.57, 90, 122.43 Grad; b_3(M) = tanh 2eps = 0.844041
+  [ok] r70.1(d) neu: D und J_B tauschen M und T, T lässt alle vier fest (siehe A2)
+  [ok] r70.2(a): p_+ = (1 + b_S)/2 = E^2/(2u)
+  [ok] r70.2(b): behaltener Teil F C_T = [E | 0], Pol b_S = 1 (Frame R); entfernter Teil [0 | B], Pol b_S = -1
+  [ok] r70.2(c): nicht selektiver Schritt = Projektion (b_S, b_C) -> (b_S, 0)
+  [ok] r70.2(d): Weg 2 (Drehung um arctan beta, dann nicht selektiv) gibt b_S = cos 2alpha = 1/gamma_L, p_+ = cos^2 alpha
+    Weg 1 (Schub eps): b_3 = 0.844041; Weg 2: kein einzelner Feldzustand (gemischt, |b| = 0.536279)
+
+=== Teil C (V2): C_HC bleibt Port, Frames auf b_S ===
+    R: p_+(C_HC) = 0.500000
+    M: p_+(C_HC) = 0.500000
+    P: p_+(C_HC) = 0.500000
+    T: p_+(C_HC) = 0.500000
+  [ok] alle vier Frames haben auf C_HC die Gewichte 1/2 : 1/2 (keine Unterscheidung)
+    von R, alpha = pi/6: Überleben am Port C_HC = 0.933013 (cos^2 alpha = 0.750000; 1/2(1 + sin 2alpha) = 0.933013), danach b = (0.000000, 0.866025)
+    von R, alpha = arctan beta: Überleben am Port C_HC = 0.922020 (cos^2 alpha = 0.768140; 1/2(1 + sin 2alpha) = 0.922020), danach b = (0.000000, 0.844041)
+  [ok] r27.1(b) gilt unter V2 nicht: ein Schritt bei pi/6 von R gibt |b| = sin 60 Grad = 0,866, nicht 1/2
+  [ok] r70.2(d) gilt unter V2 nicht: Weg 2 endet bei |b_C| = sin 2alpha = b_3(M), auf der anderen Achse, nicht bei 1/gamma_L
+  [ok] Überleben des ersten selektiven Schritts von R ist 1/2(1 +- sin 2alpha), bei alpha -> 0 also 1/2 statt 1
+  [ok] der nicht selektive Schritt ohne Drehung führt R sofort nach b = 0 (Lichtpunkt)
+
+=== Teil D: Liste der Umdeutungen unter V1 ===
+  - r04.2(a), r07, K2.1 (Materie b_S > 0, Tachyon b_S < 0, Licht Mitte)
+      -> unverändert; jetzt dieselbe Achse wie die Frames
+  - r04.3 (Interferometer misst b längs der Referenzphase)
+      -> unverändert; Port der Frames ist phi = pi/2 statt phi = 0
+  - r22 Konvention F, Gewichte 1 : x, x -> 1/x, P bei b = 0
+      -> Zahlen unverändert; 'compensator port holding p_+' wird 'Port von C_T = 1/2(1 + T), elektrischer Anteil'
+  - r22/r21/r27 'T ist das J_B-Bild'
+      -> gilt an den Frames wieder wörtlich; J_B und D stimmen dort überein bis auf die Flussrichtung
+  - r28 Korrektur (Tachyon-Abbildung ist D, J_B lässt Ports fest)
+      -> Satz über C_HC bleibt wahr; für die Ports von C_T tauschen J_B und D beide
+  - r27.1(a) C5-Faktor 3/4 als selektiver Schritt
+      -> Algebra gleich; der C5-Kompensator C_HC (r03, r10) ist aber nicht mehr der Port der Frames (45 Grad Dualitätsdrehung dazwischen)
+  - r27.1(b),(c) Hopf-Zustand, Kickwinkel, Fluss zum Lichtpunkt
+      -> Zahlen unverändert, mit C_T; R ist das reine E-Feld
+  - r28.1(a) Tachyon misst ideal über T
+      -> dreht sich um: ideal über J_B (E <-> B), nicht über T und nicht über C = -1
+  - r28.1(b) D = 0,50 über J_B, 0,87 über T
+      -> vertauscht: 0,50 über T, 0,87 über J_B
+  - r28.1(c) Teiltausch
+      -> unverändert (achsenunabhängig)
+  - r70.1(a)
+      -> unverändert
+  - r70.1(b),(c) Lage der Frames
+      -> Meridian b_S statt b_C; R reines E-Feld statt E = B; Winkel 0, 57,57, 90, 122,43 Grad bleiben als Winkel vom Pol, nicht mehr als Winkel zwischen E und B (E steht senkrecht auf B, |B|/|E| = 0, beta, 1, 1/beta)
+  - r70.1(d)
+      -> neu: D und J_B tauschen M und T, T lässt alle vier fest
+  - r70.2
+      -> bleibt als Satz über C_HC; für die Frames gilt derselbe Satz mit C_T und b_S
+  - r70.3, r66, r24 (Höhen, gamma_L, |b|)
+      -> unverändert
+  - Parität
+      -> neu: b_S-Frames sind paritätsinvariant; auf b_C waren M und T Paritätsbilder
+  - H296
+      -> wird zur Lesart der Konvention; kein Wert ändert sich
+
+=== Kriterien ===
+K1 (Teil A exakt): erfüllt (38/38 Prüfungen)
+K2 (V1: Sätze aus Teil B mit denselben Zahlen): NICHT erfüllt (21/22 Prüfungen)
+Teil C (V2 verliert r27.1(b) und r70.2(d)): bestätigt (5/5 Prüfungen)
+K3 (kein hergeleitetes Ergebnis widerspricht V1): Bewertung in der Ergebnis-Notiz anhand von Teil D;
+    das Skript findet keinen Widerspruch, aber eine Umdeutung mit Preis: Der C5-Kompensator C_HC und der Port der Frames
+    sind unter V1 zwei verschiedene Projektoren (45 Grad Dualitätsdrehung).

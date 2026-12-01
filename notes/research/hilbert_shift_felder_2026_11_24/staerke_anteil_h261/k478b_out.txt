@@ -1,0 +1,11 @@
+(Lauf über den Wolfram-Kernel des MCP-Evaluators, 2026-11-29; wolframscript fehlt im Container. Print per Sow/Reap. Warnung "Global symbols ... undefined" ist ein Evaluator-Hinweis, keine Rechenwarnung. Die Erläuterungszeile unter "Kraft c/o" war im Lauf mit "(3/2)-mal" falsch beschriftet und wurde danach im Skript korrigiert; sie enthält keinen gerechneten Wert. Alle Reste sind symbolische Nullen.)
+T1: Summe w_k w_k^T = {{3/2, 0}, {0, 3/2}} (Soll 3/2 Eins)
+T1: o_k - cos(d + 2 pi k/3) = {0, 0, 0}
+T1: u - (2/3) Summe o_k w_k = {0, 0}
+Metrik: |do/dd| = Sqrt[3/2], |dc/dd| = Sqrt[2/3]
+Kraft c/o = 3/2, Steifigkeit c/o = 9/4, Verschiebung F/K in c relativ zu o: 2/3
+  (Verschiebung F/K in c-Laenge ist (2/3)-mal die in o-Laenge, also Delta c = (2/3) Delta o)
+kappa Versatz (2/3 * H258) = 4*Sqrt[2/3]*Sin[x/2] = 0.06462530875
+kappa Kraft (2/3 * 2|F|/36) = (Sqrt[2/3]*Sin[6*x])/3 = 0.06402383605
+kappa Knotenkopie (F3, ohne 2/3) = 2 Sqrt[2/3] Sin[x] = 0.06461265580
+Reihen: Versatz 2*Sqrt[2/3]*x - x^3/(6*Sqrt[6]); Kraft 2*Sqrt[2/3]*x - 4*Sqrt[6]*x^3; Knotenkopie 2*Sqrt[2/3]*x - (Sqrt[2/3]*x^3)/3

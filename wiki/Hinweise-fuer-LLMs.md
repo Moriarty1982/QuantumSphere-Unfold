@@ -62,6 +62,8 @@ werkzeugübergreifender Standard. `CLAUDE.md` verweist nur darauf.
 
 Bei der Suche nach gespeicherten Belegen kann `select_qam_context` über den MMA-Kontexthash, den deklarierten Frame und den MMA-Status passende Beleg-IDs ermitteln. Anschließend den ausgewählten Beleg per Hash prüfen und seine Guard-Diagnosen mitführen. [MCP-Anleitung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/mcp/README.md#select-context-receipts)
 
+Fragen zu den Vorhersage-Registern, zum Secure Boot oder zu Frame-Abbildungen zuerst mit den nur lesenden MCP-Werkzeugen beantworten: `list_prediction_registers` und `read_prediction_register_entry` (Hash und Abhängigkeitszeile prüfen), `compare_prediction_registers`, `run_secure_boot` (Abweisungen nennen) und `apply_frame_maps` (Größen verschiedener Frames erst nach einer erklärten Abbildung vergleichen; eine Abweisung ist kein Ergebnis). [MCP-Anleitung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/mcp/README.md#prediction-registers-secure-boot-and-frame-maps)
+
 ## Releases mit GitHub Copilot
 
 Für eine Veröffentlichung kann der Autor Teilaufgaben an den Copilot Coding Agent geben: Runde schreiben, Physik-Paper und deutschen Preprint nachziehen, Bau und Metadaten prüfen, reservierte DOI eintragen. Jede Aufgabe hat eine Issue-Vorlage („Release 1“ bis „Release 4“) und endet in einem Draft-PR. Merges, Zenodo-Schritte und die Entscheidung über eine neue Version gibt der Autor im Chat frei; ausgeführt werden sie vom Hauptassistenten. Die Issues legt der Hauptassistent an und weist sie Copilot zu. Copilot rechnet nicht mit Wolfram oder MMA. Stand 22.11.2026 fehlt dem Konto die Copilot-Lizenz; bis dahin arbeiten Claude oder Codex die Vorlagen ab. Einzelheiten: `notes/anleitungen/github-einstellungen.md`.
@@ -76,6 +78,8 @@ Für die neue OP5-Arbeitsfrage liegt ein [erstes Route-Datenblatt](https://githu
 2. Commit/Tag, Dateipfad und möglichst Satzlabel oder Abschnitt nennen.
 3. Definitionen, Voraussetzungen, Guards und Frame-Konventionen derselben Fassung lesen.
 4. Spätere Korrekturen, Statusnotizen und archivierte Argumente berücksichtigen. Für Frame-/Gravitationsaussagen insbesondere r64–r68 prüfen (r66 korrigiert die Zitierung in r64); für OP5, Vakuumterm und Frame-Neutralität r69 bis r80; für die gemeinsame Wirkung, das Tachyonbild einer Wirkung und den Urknall r81 bis r85 (r83 zieht r82.1 b, c zurück; die Autorentscheidungen stehen in `notes/research/v4_10_0_w1/Bestandsaufnahme_Wirkungsansaetze.md`). Der Inhalt des Companion ist auf der Seite [Was im Companion steht](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Inhalt) zusammengefasst; sie ersetzt nicht die Quellstelle, gibt aber den Stand jeder Aussage an. Die Arbeitsnotizen unter `analysis/` sind Forschungsstände mit bedingten Ergebnissen, keine Manuskriptaussagen.
+   Namen seit v4.10.0-r69: Ruheframe R (alt: Referenzframe), Materie-Frame M, Dual-Frame T (alt: Tachyon-Frame), Lichtpunkt P (alt: Photon-Eigenframe); Re-Sektor und Im-Sektor für neutrale und geladene Leptonen. Alte und neue Namen bezeichnen dasselbe; ältere Runden benutzen die alten.
+   Seit v4.10.0-r70: β_sym² ist in Konvention F das Verhältnis der Portgewichte (M: 76,8 : 23,2). Die Notizen k292, k297, k298, k299, k301, k302, k303, k305 und k350 setzen es als Amplitudenverhältnis ein; ihre Zahlen gelten für einen anderen Zustand (91,65 : 8,35), die Werte für M stehen in r70.5. `thm:hc-quasiconformal` trägt dazu einen Statusvermerk.
 5. Nach Evidenz formulieren: bewiesen unter genannten Voraussetzungen; numerisch geprüft im angegebenen Bereich; zusätzlich angenommen; zurückgezogen; oder offen.
 6. Fehlende Belege als fehlend kennzeichnen. Aus einer Analogie keine native Ableitung machen.
 
@@ -87,7 +91,9 @@ Für die neue OP5-Arbeitsfrage liegt ein [erstes Route-Datenblatt](https://githu
 - Ein fitbarer Parameter ist keine physikalische Vorhersage.
 - Ein deklarierter Nullwert oder akzeptierter Parser-Token ist kein Nullbeweis.
 - `v480-companion.tex` ist ein historischer Einstiegspfad, keine aktuelle Versionsangabe.
-- Globale Closure, RH oder globale QFT/GR-Vereinigung folgen nicht automatisch aus lokalen oder readout-abhängigen Resultaten.
+- Globale Closure oder globale QFT/GR-Vereinigung folgen nicht automatisch aus lokalen oder readout-abhängigen Resultaten.
+- Seit v4.10.0-r73: Der Lepton-Versatz φ = 0,0396 ist gemessen, nicht hergeleitet (Versatz als Winkel und Zweigwahl sind hergeleitet, das Zweigvorzeichen ist seit r76 eine Folge von √m ≥ 0 und N̂ reell, Entscheidung des Autors 28.11.2026, 22:37; N̂ reell bleibt gesetzt). Σm_ν = 59,3 meV ist eine Vorhersage, keine Messung.
+- Die Riemann-Vermutung ist kein Thema des Companions (ruhende Notiz r72, Riemann-Arbeit seit v4.8.0-r04 keine Quelle). In Zusammenfassungen nicht als Einschränkung oder Nicht-Ergebnis hervorheben.
 
 ## Antwortaufbau
 

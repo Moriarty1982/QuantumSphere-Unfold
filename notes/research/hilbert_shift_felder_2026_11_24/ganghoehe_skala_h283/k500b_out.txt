@@ -1,0 +1,26 @@
+Ausgabe von k500b_gegenprobe.wl (Wolfram Language, Lauf 29.11.2026 ueber den Wolfram-Evaluator)
+
+Print-Ausgaben:
+A Verhaeltnis-Rest: 0
+A Grenzfall K->2m: m s ; bei s=Log[3]/(2m): Log[3]/2
+A Matrix K=2m: j-Teil/1-Teil = m s
+A Ganghoehe in Wandtiefen: 2 Pi/Log[3] = 5.71920173476
+Ziele Massen: {206.7682830, 16.81769184, 3477.365267}
+Kandidaten: {5.719201735, 32.70926848, 187.0709051, 1069.896245, 304.6616251, 92818.70579, 2.827829774 10^7, 23.14069263, 535.4916555, 12391.64781}
+min rel. Abw. je Kandidat: {0.65993, 0.84181, 0.095263, 0.69233, 0.47344, 25.692, 8131.1, 0.37597, 0.84601, 2.5635}
+Log-Ziele: {38.44247284, 36.83038705, -279.8547697}
+Ziel 38.442473 b=Pi: n=12 Rest=0.743361
+Ziel 38.442473 b=2 Pi/Log[3]: n=7 Rest=-1.59194
+Ziel 36.830387 b=Pi: n=12 Rest=-0.868725
+Ziel 36.830387 b=2 Pi/Log[3]: n=6 Rest=2.51518
+Ziel -279.85477 b=Pi: n=-89 Rest=-0.253024
+Ziel -279.85477 b=2 Pi/Log[3]: n=-49 Rest=0.386115
+K fuer 49 R = |ln(Lambda lP^2)|: 2.0027594 ; Zaehlpostulat-K 2.00179969 ; dK fuer 3% Lambda: 0.000211535
+
+Warnungen (keine Rueckgabewerte, Ergebnisse oben nicht betroffen):
+- Symbol::undefined2 (globale Hilfssymbole P, R, Kreq)
+- Power::infy, Infinity::indet beim Grenzwert K -> 2m (Ausdruck 1/Sqrt[0] vor der Grenzwertbildung); Limit liefert m s
+- MinValue::lpsub / MaxValue::lpsub aus der Grenzwertbildung
+Symbolischer Nullrest: nur "A Verhaeltnis-Rest: 0" (FullSimplify unter m, K, lam, s > 0, K < 2m).
+Unterschied zu Python: "min rel. Abw." misst |c/Ziel - 1| ueber alle Ziele; Python nennt das im Logarithmus naechste Ziel
+(bei R^2 daher 0,842 gegen m_mu/m_e statt 0,945 gegen m_tau/m_mu). Alle gemeinsamen Zahlen stimmen auf die gezeigten Stellen ueberein.

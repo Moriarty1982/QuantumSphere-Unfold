@@ -1,0 +1,55 @@
+k534: Test H310, Uebergabe durch die Drehung (Teil C) und Spirale (Teil S)
+Startwert 20261130
+
+=== Teil C1: Uebergabe-Kanaele je Umlauf (Kc1, Kc2) ===
+lambda = Vorschub je Umlauf / Umfang des Umkreises. Je Kopf: Zahl aus der Gleichung | Zahl der Bahnschnitte | Umlaeufe zurueck (Dt/T) der Kanaele
+  lambda= 4.00:  L1 1 | 1 | [0.08]  L2 1 | 1 | [0.06]  S selbst 0 | 0 | []
+  lambda= 2.00:  L1 1 | 1 | [0.16]  L2 1 | 1 | [0.1]  S selbst 0 | 0 | []
+  lambda= 1.00:  L1 1 | 1 | [0.29]  L2 1 | 1 | [0.16]  S selbst 0 | 0 | []
+  lambda= 0.50:  L1 1 | 1 | [0.43]  L2 1 | 1 | [0.22]  S selbst 1 | 1 | [0.6]
+  lambda= 0.30:  L1 1 | 1 | [0.51]  L2 3 | 3 | [0.26, 0.48, 0.97]  S selbst 1 | 1 | [0.75]
+  lambda= 0.20:  L1 3 | 3 | [0.55, 0.84, 1.35]  L2 3 | 3 | [0.28, 0.42, 1.09]  S selbst 3 | 3 | [0.83, 1.31, 1.56]
+  lambda= 0.10:  L1 7 | 7 | [0.61, 0.74, 1.51, 1.87, 2.4, 3.09, 3.18]  L2 7 | 7 | [0.3, 0.37, 1.21, 1.49, 2.1, 2.65, 2.95]  S selbst 5 | 5 | [0.91, 1.11, 1.81, 2.25, 2.68]
+  lambda= 0.05:  L1 13 | 13 | [0.63, 0.7, 1.59, 1.76, 2.54, 2.81, 3.48, 3.87, 4.42, 4.95, 5.35, 6.07, 6.23]  L2 13 | 13 | [0.32, 0.35, 1.27, 1.4, 2.22, 2.46, 3.17, 3.52, 4.11, 4.59, 5.04, 5.68, 5.95]  S selbst 11 | 11 | [0.95, 1.05, 1.9, 2.11, 2.85, 3.17, 3.8, 4.23, 4.73, 5.31, 5.65]
+Gleichung und Bahnschnitte stimmen fuer alle lambda ueberein: True
+
+Schwellen (lambda, bei denen sich die Zahl der Kanaele aendert; Raster 0,04..5, 2000 Punkte logarithmisch):
+  L1: ['0.2836: 1->3', '0.1485: 3->5', '0.1009: 5->7', '0.0766: 7->9', '0.0616: 9->11', '0.0517: 11->13', '0.0444: 13->15']
+  L2: ['0.4144: 1->3', '0.1763: 3->5', '0.113: 5->7', '0.0832: 7->9', '0.0659: 9->11', '0.0546: 11->13', '0.0466: 13->15', '0.0406: 15->17']
+  S selbst: ['0.9984: 0->1', '0.2169: 1->3', '0.1281: 3->5', '0.0912: 5->7', '0.0709: 7->9', '0.0579: 9->11', '0.049: 11->13', '0.0424: 13->15']
+
+Ungleiche Koepfe (Ecken um 0,03 R verschoben, 50 Ziehungen): Anteil der Ziehungen mit unveraenderter Zahl der Bahnschnitte
+  lambda= 4.00:  L1 50/50  L2 50/50  S selbst 50/50
+  lambda= 2.00:  L1 50/50  L2 50/50  S selbst 50/50
+  lambda= 1.00:  L1 50/50  L2 50/50  S selbst 29/50 (nahe Schwelle)
+  lambda= 0.50:  L1 50/50  L2 50/50  S selbst 50/50
+  lambda= 0.30:  L1 50/50 (nahe Schwelle)  L2 50/50  S selbst 50/50
+  lambda= 0.20:  L1 50/50  L2 50/50  S selbst 50/50 (nahe Schwelle)
+  lambda= 0.10:  L1 39/50 (nahe Schwelle)  L2 50/50  S selbst 50/50 (nahe Schwelle)
+  lambda= 0.05:  L1 50/50 (nahe Schwelle)  L2 50/50 (nahe Schwelle)  S selbst 45/50 (nahe Schwelle)
+Kc1 erfuellt: True
+Kc2: Kanaele zu (L1, L2) bei lambda = 4: [1, 1]; bei lambda = 0,05: [13, 13]; waechst mit dem Umkreis: True; schon beim kleinsten Umkreis je ein Kanal: True
+
+=== Teil C2: Raster-Maschine (Kc3, Kc4) ===
+48 Schritte je Umlauf, Vorschub 6 Zellen je Umlauf, 256 Regeln x 8 Starts, 400 Umlaeufe
+  R/l | lambda | Zellen von S je Umlauf | Anteil Lesungen auf Geschriebenem L1, L2, S_alt | groesste Periode (Umlaeufe) | Regeln mit Periode > 1 | > 2*Zellen von S | Regeln, bei denen ein umgedrehtes geschriebenes Bit (Umlauf 20) bis zum Ende nachwirkt | laengste endliche Nachwirkung (Umlaeufe) | Regeln, deren Endzustand vom Start abhaengt | groesste Zahl verschiedener Endzustaende aus 8 Starts
+    1 | 0.955 |   9 | 0.167, 0.167, 0.812 | 1 | 0 | 0 | 0 | 1 | 0 | 1
+    2 | 0.477 |  13 | 0.000, 0.104, 0.750 | 1 | 0 | 0 | 0 | 1 | 0 | 1
+    4 | 0.239 |  26 | 0.104, 0.146, 0.479 | 1 | 0 | 0 | 0 | 1 | 0 | 1
+    8 | 0.119 |  45 | 0.042, 0.146, 0.146 | 1 | 0 | 0 | 0 | 2 | 0 | 1
+   16 | 0.060 |  48 | 0.042, 0.146, 0.041 | 1 | 0 | 0 | 0 | 2 | 0 | 1
+
+=== Teil S: Spirale, Regel 110 auf Windungen (Ks1, Ks2) ===
+Start: 40 Zufallszellen im Ring N0 = 200, 3000 Schritte; Vergleich mit Regel 110 auf unbegrenztem Band im aktiven Bereich
+  W  (Winkelzellen, c = 0): erste Abweichung bei Schritt 164; periodisch ab Schritt 889 mit Periode 1200; Ringlaenge 200
+  Ln, Naht an fester Stelle gegenueber (wie vorab), c = 1: erste Abweichung bei Schritt None; Ringlaenge am Ende 3200
+  Ln, Naht an fester Stelle gegenueber (wie vorab), c = 2: erste Abweichung bei Schritt None; Ringlaenge am Ende 6200
+  Ln, Naht an fester Stelle gegenueber (wie vorab), c = 3: erste Abweichung bei Schritt None; Ringlaenge am Ende 9200
+  Ln, Naht am ruhenden Rand der Rechnung (Zusatz), c = 1: erste Abweichung bei Schritt None; Ringlaenge am Ende 3200
+  Ln, Naht am ruhenden Rand der Rechnung (Zusatz), c = 2: erste Abweichung bei Schritt None; Ringlaenge am Ende 6200
+  Ln, Naht am ruhenden Rand der Rechnung (Zusatz), c = 3: erste Abweichung bei Schritt None; Ringlaenge am Ende 9200
+  Lv, neue Zellen verteilt (starre Koepfe), c = 1: erste Abweichung bei Schritt 127; Ringlaenge am Ende 3200
+  Lv, neue Zellen verteilt (starre Koepfe), c = 2: erste Abweichung bei Schritt 27; Ringlaenge am Ende 6200
+  Lv, neue Zellen verteilt (starre Koepfe), c = 3: erste Abweichung bei Schritt 1; Ringlaenge am Ende 9200
+
+Ende k534.

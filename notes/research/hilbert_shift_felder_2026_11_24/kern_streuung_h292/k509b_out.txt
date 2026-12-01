@@ -1,0 +1,28 @@
+k509b_gegenprobe.wl, Lauf vom 29.11.2026 ueber den Wolfram-Dienst (ein Aufruf, Print-Ausgaben gesammelt). Keine Warnungen.
+Symbolische Nullreste: T1 (beide Zeilen) und N1. Rueckgabewerte: alle uebrigen Zeilen.
+
+T1 symbolisch: Im[<e^{i m eps}>] fuer zwei Punkte +-s je 1/2: 0
+T1 symbolisch, Dichte f gerade: Integral Sin[m e] f(e) de ueber symmetrisches Intervall = 0
+T2 symbolisch M1: K - 2/3 fuer +-s, Reihe: ((1 - m^2)*s^2)/3
+N1 symbolisch (m = 1, zwei Punkte p, q bei eps1): K - [1/3 + 1/(6 Cos[Pi/4 - phi]^2)] = 0
+N1 Wert bei phi = x: 0.6422407489659372
+Kontrolle starre Familie: {0.03957730000000026, 0.6031867841982443}
+Stichprobe C1 (phi, K):
+ 30 Grad, p = beta, m = 1/3, M1: {0.03931906432308324, 0.6076631936368705}
+ acos sqrt(2/3), p = beta^2, m = 1/3, M1: {0.039545581096660426, 0.6046658894770839}
+ asin beta, p = 9/10, m = 2, M1: {0.039936625299166, 0.6501393764317437}
+ atan 1/2, p = 3/4, m = 1/3, M2+: {0.0392434947, 0.6096036358}
+ 15 Grad, p = 3/4, m = 1/3, M2-: {-0.2283325045, 1.7976056377}
+ 60 Grad, p = p+, m = 2, M3: {0.03963623827593013, 0.5169230397747914}
+ asin 1/gamma, p = (1+beta)/2, m = 1/3, M3: {0.03937439498754833, 0.6136103988857097}
+ 15 Grad, p = (1+beta)/2, m = 1/3, M1: {0.03923666414459298, 0.6163044590036744}
+ E4 gleichverteilt [0,90], m = 1, M1 (exakt): K = 2/3
+Rueckwaertssuche M1, m = 1/3 (q, kappa1 in Grad): {{0.07257849648583041, -52.91522532135227}, {-0.04187181832744327, 277.9152253213518}}
+Rueckwaertssuche M3, m = 2: {0.2762213933687735, 131.03241953270287}
+Teil R (beta), p = beta, m = 1/3, M1: kappa1 und K: {29.901470820279947, 0.6073840142915785}
+N3 Schranke M3 am Datenpunkt: (K - 2/3)/s^2 bei s = 10^-3: -5.316276712963308
+
+Anmerkung: Die zweite Loesung der Rueckwaertssuche M1 (q = -0,0419 bei 277,915 Grad) ist dieselbe wie die Python-Loesung
+q = 0,0386 bei 97,915 Grad: Der Kern bei kappa + 180 Grad hat das umgekehrte Vorzeichen, die Richtungsphase dreht bei m = 1/3 um 60 Grad;
+Wolfram ist vom Startwert aus in den Zweig mit negativem Gewicht gelaufen. Alle anderen Zahlen stimmen mit k509_out.txt und
+k509c_out.txt auf die gezeigten Stellen ueberein.
