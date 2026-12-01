@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Ladungsphase und Fluss der Feldgleichung (01.12.2026, Test H337/k564)
+Auftrag des Autors (Weggabel H336). **Urteil nach der Vorab-Regel: trägt teilweise; für die Quarkzahlen ist der Befund negativ.** Die
+Feldgleichung legt die Ladungsphase χ nicht fest, ihr Fluss erzeugt gar keine. Auf dem farbigen Block ist G = ½·L(e₈) und der Kopienwechsel
+ψ = S(−4π/3); auf jedem Quark-Bild gilt [G, J_c] = 0 und G = ½·σ·J_c mit einer Involution σ, die jeder Tausch umkehrt. Für ein tauschfestes
+Feld a ist exakt a·S(t)a = −cos(t/2) + sin(t/2)·e₈, also reiner Kern ohne Richtungsanteil und K_q = ⅓ längs des ganzen Flusses (erwartet
+war das Gegenteil). Alle 22 vorab aufgezählten Abbildungen des Bestands geben ⅓ oder keinen Wert; ⅓ liegt 377σ unter K_d und 693σ unter
+K_u, Kontrolle 0 von 13. Nachträglich: Für b = exp(χ·J_c)·S(t)·a ist **K_q = ⅓ + tan²χ/(6·cos²(t/2))**. Der Tausch der Feldgleichung
+spiegelt den Kernwinkel t/2 an 45° und lässt χ fest; bei t/2 = 45° ist χ genau der Winkel θ aus k376 (Leptonen 45°, Down 48,11°,
+Up 52,21°). Der in k376 „J“ genannte Tausch tan θ ↦ 1/tan θ wäre χ ↦ 90° − χ und ist ein anderer Tausch als der der Feldgleichung; diese
+enthält G, aber nicht J_c. Die Notiz enthält die Bilanz der Setzungen H335 bis H337 (zwei gemessene Zahlen am Anfang, zwei freie Winkel am
+Ende) und die Weggabel für den Autor (Empfehlung: Strang anhalten). Festschreibung H333 und Register unverändert, OP3 und OP4 offen. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/ladungsphase_fluss_h337/Ergebnis_H337_Ladungsphase_Fluss.md).
 ### Kopienfeste Größe der Quarks (01.12.2026, Test H336/k563)
 Auftrag des Autors (Weggabel H335). **Urteil: trägt teilweise.** Im farbigen Block lässt der Kopienwechsel ψ keinen Vektor fest; kopienfest
 sind erst Größen zweiten Grades (36 quadratische Formen, 4 je Quark-Bild), und auf ihnen wirken alle Tausche gleich. Geprüft ist das

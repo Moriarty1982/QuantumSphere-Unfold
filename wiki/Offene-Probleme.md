@@ -487,6 +487,13 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Ladungsphase und Fluss, H337 (01.12.2026; trägt teilweise, in der Sache negativ):** Die Feldgleichung erzeugt keine Ladungsphase. Auf
+jedem Quark-Bild ist G = ½·σ·J_c mit einer Involution σ, die der Tausch umkehrt; für ein tauschfestes Feld ist a·S(t)a reiner Kern, also
+K_q = ⅓ längs des Flusses, und alle 22 geprüften Abbildungen des Bestands geben ⅓ oder keinen Wert. Allgemein
+K_q = ⅓ + tan²χ/(6·cos²(t/2)); der Tausch legt t/2 = 45° fest und lässt χ frei, dort ist χ der Winkel θ aus k376. Der Tausch der
+Feldgleichung und der Tausch χ ↦ 90° − χ aus k376 sind verschieden. Offen: ein Term der Feldgleichung, der J_c bzw. σ enthält. OP3 und OP4
+offen (k564, Nachtrag k564c, Gegenprobe k564b; Bilanz H335 bis H337 in der Notiz).
+
 **Kopienfeste Größe der Quarks, H336 (01.12.2026; trägt teilweise):** Kopienfest sind im farbigen Block erst Größen zweiten Grades; auf
 ihnen wirken alle Tausche gleich. Das Produkt zweier Felder desselben Quark-Bilds ist leptonartig mit kopienfestem Kern; für tauschfeste
 Felder ist der Kern reell und K_q = ⅓ + tan²χ/6 mit χ der relativen Ladungsphase (Lesart am Produkt gesetzt). χ bleibt frei; keine Zahl für
