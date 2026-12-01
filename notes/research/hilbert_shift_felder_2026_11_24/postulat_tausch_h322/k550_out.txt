@@ -1,0 +1,62 @@
+=== Teil A: Struktur ===
+C Automorphismus: Defekt 0.0e+00; psi Automorphismus: Defekt 1.8e-14; psi^3 = 1: 2.4e-15
+C S(t) C = S(-t): Rest 0.0e+00; C G C = -G: Rest 0.0e+00
+X_T = S(pi/3) C: X_T^2 = 1: Rest 3.9e-17; X_T Automorphismus? Defekt 43.11; -X_T: Defekt 35.87
+X_T auf dem Kern: 1 -> [ 0. -1.]  e8 -> [-1.  0.]  (Komponenten 1, e8)
+X(theta0 = pi/3): X L(u_theta(e_i)) X^-1 = L(u_(theta0 - theta)(e_i)): Rest 6.3e-16; X L(e8) X^-1 = -L(e8): Rest 5.3e-16; feste Gleichung bei theta = theta0/2
+X(theta0 = pi): X L(u_theta(e_i)) X^-1 = L(u_(theta0 - theta)(e_i)): Rest 7.5e-15; X L(e8) X^-1 = -L(e8): Rest 8.3e-16; feste Gleichung bei theta = theta0/2
+X(theta0 = 5pi/3): X L(u_theta(e_i)) X^-1 = L(u_(theta0 - theta)(e_i)): Rest 1.6e-13; X L(e8) X^-1 = -L(e8): Rest 6.3e-16; feste Gleichung bei theta = theta0/2
+X(theta0 = 2pi/3): X L(u_theta(e_i)) X^-1 = L(u_(theta0 - theta)(e_i)): Rest 9.1e-16; X L(e8) X^-1 = -L(e8): Rest 3.8e-16; feste Gleichung bei theta = theta0/2
+
+=== Teil B: feste Felder F = z + u_delta(p) ===
+theta0/(pi/3) | k | Kern: feste Achse (+) | Richtung: feste Achse (+) | Kern bei +-45?
+   0 | 0 |   0.0000 Grad |   0.0000 Grad | nein
+   0 | 1 |   0.0000 Grad |  60.0000 Grad | nein
+   0 | 2 |   0.0000 Grad | 120.0000 Grad | nein
+   1 | 0 | 135.0000 Grad | 165.0000 Grad | ja
+   1 | 1 | 135.0000 Grad |  45.0000 Grad | ja
+   1 | 2 | 135.0000 Grad | 105.0000 Grad | ja
+   2 | 0 |  90.0000 Grad | 150.0000 Grad | nein
+   2 | 1 |  90.0000 Grad |  30.0000 Grad | nein
+   2 | 2 |  90.0000 Grad |  90.0000 Grad | nein
+   3 | 0 |  45.0000 Grad | 135.0000 Grad | ja
+   3 | 1 |  45.0000 Grad |  15.0000 Grad | ja
+   3 | 2 |  45.0000 Grad |  75.0000 Grad | ja
+   4 | 0 |   0.0000 Grad | 120.0000 Grad | nein
+   4 | 1 |   0.0000 Grad |   0.0000 Grad | nein
+   4 | 2 |   0.0000 Grad |  60.0000 Grad | nein
+   5 | 0 | 135.0000 Grad | 105.0000 Grad | ja
+   5 | 1 | 135.0000 Grad | 165.0000 Grad | ja
+   5 | 2 | 135.0000 Grad |  45.0000 Grad | ja
+(theta0 und theta0 + 2 pi geben dasselbe bis aufs Vorzeichen; gelistet m = 0..5, gerechnet m = 0..11)
+Feste Lagen mit Kern an +-45 Grad (Kernachse, Richtungsphase modulo 30 Grad): [(np.float64(45.0), np.float64(15.0)), (np.float64(135.0), np.float64(15.0))]
+Feste Richtungsphasen delta (Grad, modulo 180), Vorzeichen + und -: [np.float64(15.0), np.float64(45.0), np.float64(75.0), np.float64(105.0), np.float64(135.0), np.float64(165.0)]
+Datenpunkte: delta_Im = pi/12 - phi = 12.7324 Grad, delta_Re = pi/6 - phi = 27.7324 Grad; Abstand zum naechsten festen Punkt: 2.2676 Grad
+Zahlen an festen Punkten (Kern 45 Grad) gegen die Daten der geladenen Leptonen (m_e/m_tau = 2.875740e-04, m_mu/m_tau = 0.059461):
+  delta = 15 Grad (fest, Im-Baum): Wurzeln [0.      0.44829 1.67303], K = 0.666667, m_1/m_3 = 4.403638e-33, m_2/m_3 = 0.071797; Abweichung m_2/m_3 von m_mu/m_tau: +20.7 %
+  delta = 45 Grad (fest): Wurzeln [-0.25882  0.96593  1.41421], K = 0.666667, m_1/m_3 = 3.349365e-02, m_2/m_3 = 0.466506; Abweichung m_2/m_3 von m_mu/m_tau: +684.6 %
+  delta = 75 Grad (fest): Wurzeln [-0.25882  0.96593  1.41421], K = 0.666667, m_1/m_3 = 3.349365e-02, m_2/m_3 = 0.466506; Abweichung m_2/m_3 von m_mu/m_tau: +684.6 %
+  delta = pi/12 - phi (Daten): Wurzeln [0.02853 0.41027 1.68252], K = 0.666667, m_1/m_3 = 2.875671e-04, m_2/m_3 = 0.059460; Abweichung m_2/m_3 von m_mu/m_tau: -0.0 %
+
+=== Teil C: Wand ===
+D_(pi/6): X_T M(a,b) X_T^-1 = -M(a,b) fuer beliebige (a,b): Rest 1.8e-15  => mit x8 -> -x8 ist jede Mode zulaessig, keine Bedingung an |a| = |b|
+Beispiel: X_T-festes Startfeld (Norm 6.004), reelle Raten a = 0.7, b = 0.2: M^2 = -0.53 (Verdrehung), symmetrische Loesung existiert
+
+=== Teil D: Bruchmuster unter X_T ===
+X_T: Kernachse 135.0000 Grad, Richtungsachse 165.0000 Grad
+Kern der Daten (Achse von X_T): fest (+)
+Feld mit Kern und Richtung auf den Achsen von X_T: fest (+)
+Datenfeld Im (Richtung um phi von der Achse weg): weder noch (Ueberlapp +0.9984)
+Feld Re-Baum (Richtung 15 Grad weiter, Kern 90 Grad): weder noch (Ueberlapp +0.4330)
+Datenfeld Re (Kern auf der Achse, Richtung 15 Grad - phi weiter): weder noch (Ueberlapp +0.9514)
+G: umgekehrt (-)
+J: fest (+)
+Kompensator (1+J)/2: fest (+)
+g = 1/2 + J: fest (+)
+L(e8): umgekehrt (-)
+
+=== Teil E: eingeschraenkte Fassung (Bericht) ===
+K = 2/3 gegen Messwert 0.6666644634 +- 5.08e-6: 0.434 sigma
+beta = 1/2 ln 3 (Postulat T): gamma_L = 1.86425127, m_W = 80.35717 GeV (-0.693 sigma gegen 80.3625 +- 0.0077), Omega_m = beta^2 = 0.3017372
+beta = 0.5494056 (Zaehlpostulat, Register): gamma_L = 1.86469958, m_W = 80.36148 GeV (-0.132 sigma gegen 80.3625 +- 0.0077), Omega_m = beta^2 = 0.3018465
+Uebrige Registerzeilen: H308 (Delta chi^2 = +0,43 zwischen beiden beta); hier nicht neu gerechnet.

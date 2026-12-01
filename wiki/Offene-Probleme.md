@@ -480,6 +480,12 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**„t = it“ als Postulat, H322 (01.12.2026, widerlegt als Symmetrie des ganzen Feldes):** Der Tausch 1 ↔ e₈ ist im Bestand X_T = S(π/3)∘C.
+Fest sind genau Kern ±45° mit δ = π/12 + nπ/6, also der Baum (m_e = 0, m_μ/m_τ 21 % daneben); die Daten liegen um φ daneben. Als Spiegelung
+lässt der Tausch u² frei. Haltbar bleibt die eingeschränkte Fassung mit zwei Stücken: (T1) Kern tauschfest ⇒ K = ⅔; (T2) Mode an der Wand
+zu M lichtartig ⇒ u² = 0. OP1 bleibt offen, das Register bleibt beim Zählpostulat.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/postulat_tausch_h322/Ergebnis_H322_Postulat_Tausch.md)
+
 **Achse der Frames als Konvention, H297 und Runde r83 (29.11.2026, trägt teilweise, nicht blind):** Der Autor hat festgelegt, dass die
 Frames elektrisch bzw. magnetisch dominant sind (Achse b_S). Das ist die Wahl des Dualitätsrahmens und legt keine Zahl fest. Erzwungen ist:
 Die Gewichte 1 : x liegen auf den Ports von ½(1 + T) (Energieanteile von E und B), der Kompensator ½(1 + J_B) zeigt für alle Frames ½ : ½,

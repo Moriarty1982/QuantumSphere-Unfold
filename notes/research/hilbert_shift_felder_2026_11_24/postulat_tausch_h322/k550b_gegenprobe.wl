@@ -1,0 +1,28 @@
+(* k550b: Gegenprobe zu H322, exakt. Sedenionen mit eigenem rekursiven Produkt; S(t) = MatrixExp[t G] symbolisch. *)
+cj[x_] := Join[{x[[1]]}, -Rest[x]];
+mul[x_, y_] := If[Length[x] == 1, x*y, Module[{h = Length[x]/2, a, b, c, d}, a = x[[;; h]]; b = x[[h + 1 ;;]]; c = y[[;; h]]; d = y[[h + 1 ;;]]; Join[mul[a, c] - mul[cj[d], b], mul[d, a] + mul[b, cj[c]]]]];
+n = 16; id = IdentityMatrix[n]; z0 = ConstantArray[0, {n, n}];
+lop[x_] := Transpose[Table[mul[x, UnitVector[n, j]], {j, n}]];
+rop[x_] := Transpose[Table[mul[UnitVector[n, j], x], {j, n}]];
+L8 = lop[UnitVector[n, 9]]; R8 = rop[UnitVector[n, 9]];
+G = -L8/2 - R8; J = Inverse[L8].R8;
+S[t_] := MatrixExp[t G];
+CC = DiagonalMatrix[Join[ConstantArray[1, 8], ConstantArray[-1, 8]]];
+St = Simplify[S[t]];
+Print["C S(t) C = S(-t): ", Simplify[CC.St.CC - (St /. t -> -t)] == z0];
+Print["C G C = -G: ", CC.G.CC == -G];
+XT = Simplify[S[Pi/3]].CC;
+Print["X_T^2 = 1: ", Simplify[XT.XT] == id];
+Print["X_T Kernblock: ", XT[[{1, 9}, {1, 9}]], "  Richtungsblock (e1,e9): ", Simplify[XT[[{2, 10}, {2, 10}]]]];
+u[th_, i_] := Join[{0}, Cos[th] UnitVector[7, i], {0}, Sin[th] UnitVector[7, i]];
+Print["X_T L(u_th(e_i)) X_T = L(u_(pi/3 - th)(e_i)), i = 1..7: ", And @@ Table[Simplify[XT.lop[u[th, i]].XT - lop[u[Pi/3 - th, i]]] == z0, {i, 7}]];
+Print["X_T L(e8) X_T = -L(e8): ", Simplify[XT.L8.XT + L8] == z0];
+M = L8.(a id + b lop[u[Pi/6, 1]]);
+Print["D_(pi/6): X_T M X_T = -M fuer alle a, b: ", Simplify[XT.M.XT + M] == z0];
+Print["X_T G X_T = -G: ", Simplify[XT.G.XT + G] == z0, "; X_T J X_T = J: ", Simplify[XT.J.XT - J] == z0];
+X3 = Simplify[S[Pi]].CC;
+Print["X(pi) Kernblock: ", X3[[{1, 9}, {1, 9}]], "  Richtungsblock: ", Simplify[X3[[{2, 10}, {2, 10}]]]];
+ak[d_] := Table[1/Sqrt[2] + Cos[d + 2 Pi k/3], {k, 0, 2}];
+Print["Wurzeln bei delta = pi/12: ", FullSimplify[ak[Pi/12]], "; K = ", FullSimplify[Total[ak[Pi/12]^2]/Total[ak[Pi/12]]^2]];
+r = Sort[N[ak[Pi/12]^2, 12]]; Print["m_2/m_3 am Im-Baum: ", r[[2]]/r[[3]], " = ", FullSimplify[(ak[Pi/12][[3]]/ak[Pi/12][[1]])^2]];
+Print["m_W(beta = ln3/2) = ", N[With[{g = (1 + (Log[3]/2)^2)/(1 - (Log[3]/2)^2)}, 911880/10000 g/Sqrt[1 + g^2]], 8], "; Omega_m = ", N[(Log[3]/2)^2, 8]];
