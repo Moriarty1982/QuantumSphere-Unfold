@@ -42,8 +42,15 @@
   Bestand nur die Ladung. Berichtigungen: Stelle schon in k376 gesehen; Q(e₈) = ½ + (i/3)·G ist nicht Q_*. Ordner
   `.../mechanismus_koide_reihe_h334/` mit Bilanz H332 bis H334. Empfehlung: Quark-Strang ruhen lassen; falls weiter, dann die offene Frage
   aus k376 (warum ist J nur bei Quarks gebrochen) als eigene Herleitung.
-- **Nummern:** zuletzt vergeben H334, k561. Nächste freie H335, k562 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H334; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H335 (k562, k562b, k562c; Vorab d268bf0; PR #563 gemergt): Frame-Tausch der Feldgleichung auf dem farbigen Block, trägt teilweise.**
+  Die Tausche aus H322 und J3 sind auf den drei Quark-Bildern (H328) exakte Spiegelungen, der Tausch ist dort nicht gebrochen. Er bindet
+  K = ⅔ nur über den Kern, den der Kopienwechsel ψ fest lässt; die Bilder haben keinen solchen Anteil, ihre feste Achse hängt an der Kopie
+  (45°, 105°, 165°), K ist dort keine kopienfeste Größe. Keine Zahl für K_d, K_u; der Tausch vertauscht mit Q_* und trennt Up und Down
+  nicht. Berichtigt die Begründung von H178 (J² = −1 gilt in 𝕊 für keinen der Tausche). Ordner `.../frame_tausch_quarks_h335/` mit Bilanz
+  k376, H178, H328, H335. **Offen beim Autor (Weggabel):** kopienfeste Größe der Quarks suchen (Empfehlung, falls weiter) / Kopplung
+  Kern–Bild (H330 hat einen solchen Term widerlegt) / anhalten.
+- **Nummern:** zuletzt vergeben H335, k562. Nächste freie H336, k563 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H335; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
