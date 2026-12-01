@@ -37,8 +37,13 @@
   m_u/m_d = 0,555(29), m_t(M_Z)/m_c(M_Z) = 278,7. **Wiedervorlage:** neu entscheiden, wenn sich ein Fehler halbiert, spätestens 31.12.2030
   (Regel in der Vorab-Notiz). Offen beim Autor: Aufnahme ins Register der nächsten Version (Empfehlung: nein, solange kein Mechanismus).
   Ordner `.../koide_quarks_h333/`.
-- **Nummern:** zuletzt vergeben H333, k560. Nächste freie H334, k561 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H333; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H334 (k561, k561b, k561c; Plan 84e26a25; PR #562 gemergt): Erkundung, kein Mechanismus für K = ⅔, ¾, 8/9 gefunden.** Kompakte Form
+  T = 1 − t/5 (t = dreifache Ladung modulo 1), unter einfachen Brüchen nicht selten (23 %); die 5 nur als Zählung. Up und Down trennt im
+  Bestand nur die Ladung. Berichtigungen: Stelle schon in k376 gesehen; Q(e₈) = ½ + (i/3)·G ist nicht Q_*. Ordner
+  `.../mechanismus_koide_reihe_h334/` mit Bilanz H332 bis H334. Empfehlung: Quark-Strang ruhen lassen; falls weiter, dann die offene Frage
+  aus k376 (warum ist J nur bei Quarks gebrochen) als eigene Herleitung.
+- **Nummern:** zuletzt vergeben H334, k561. Nächste freie H335, k562 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H334; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
