@@ -1,0 +1,110 @@
+=== Teil A: Struktur von G_g = G + g Psi_k auf V_k = span(1, e8, n_k, e_(n_k+8)) ===
+V1 (Psi = R(n_k)): schiefsymmetrisch (Rest 0.0e+00), V_k fest (Kopplung nach aussen 0.0e+00)
+   g = 0.3000: Frequenzen [0.544031 0.544031 1.544031 1.544031], erwartet [0.544031 0.544031 1.544031 1.544031]
+   g = 1.0000: Frequenzen [0.914214 0.914214 1.914214 1.914214], erwartet [0.914214 0.914214 1.914214 1.914214]
+   g = 1.3333: Frequenzen [1.166667 1.166667 2.166667 2.166667], erwartet [1.166667 1.166667 2.166667 2.166667]
+   g = 2.5000: Frequenzen [2.192582 2.192582 3.192582 3.192582], erwartet [2.192582 2.192582 3.192582 3.192582]
+V2 (Psi = L(n_k)): schiefsymmetrisch (Rest 0.0e+00), V_k fest (Kopplung nach aussen 0.0e+00)
+   g = 0.3000: Frequenzen [0.416905 0.416905 1.583095 1.583095], erwartet [0.416905 0.416905 1.583095 1.583095]
+   g = 1.0000: Frequenzen [0.118034 0.118034 2.118034 2.118034], erwartet [0.118034 0.118034 2.118034 2.118034]
+   g = 1.3333: Frequenzen [0.424001 0.424001 2.424001 2.424001], erwartet [0.424001 0.424001 2.424001 2.424001]
+   g = 2.5000: Frequenzen [1.54951 1.54951 3.54951 3.54951], erwartet [1.54951 1.54951 3.54951 3.54951]
+   V1: Frequenzen sqrt(1 + g^2) +- 1/2; V2: sqrt(1/4 + g^2) +- 1
+Kontrolle g = 0, theta = pi/6 (Im-Baum): Wurzeln [0.       0.448288 1.673033], K = 0.666667
+Lage (G) gegen (N) bei g = 0.4: Abweichung der Wurzeln 1.1e-16
+
+=== Teil B: K(theta, g) an den festen Stellen ===
+V1, theta = pi/6: K von 0.3349 (g = -1.705) bis 0.7123 (g = -0.525); K(g = 0) = 0.6667
+     K = K(Up PDG) = 0.8487 bei g = nie
+     K = K(Down PDG) = 0.7313 bei g = nie
+     K = K(Up MZ) = 0.8876 bei g = nie
+     K = K(Down MZ) = 0.7478 bei g = nie
+V1, theta = pi/3: K von 0.3361 (g = +0.450) bis 0.6601 (g = +1.120); K(g = 0) = 0.5000
+     K = K(Up PDG) = 0.8487 bei g = nie
+     K = K(Down PDG) = 0.7313 bei g = nie
+     K = K(Up MZ) = 0.8876 bei g = nie
+     K = K(Down MZ) = 0.7478 bei g = nie
+V2, theta = pi/6: K von 0.3340 (g = -4.475) bis 0.6667 (g = +0.000); K(g = 0) = 0.6667
+     K = K(Up PDG) = 0.8487 bei g = nie
+     K = K(Down PDG) = 0.7313 bei g = nie
+     K = K(Up MZ) = 0.8876 bei g = nie
+     K = K(Down MZ) = 0.7478 bei g = nie
+V2, theta = pi/3: K von 0.3337 (g = -3.225) bis 0.8097 (g = -4.285); K(g = 0) = 0.5000
+     K = K(Up PDG) = 0.8487 bei g = nie
+     K = K(Down PDG) = 0.7313 bei g = [-4.5183, -4.2282, 0.5181, 0.555, 4.2638, 4.5056]
+     K = K(Up MZ) = 0.8876 bei g = nie
+     K = K(Down MZ) = 0.7478 bei g = [-4.5076, -4.2404, 0.5263, 0.5502, 4.2722, 4.4951]
+
+=== Teil C: g an m3/m2 angepasst, m2/m1 vorhergesagt ===
+V1, theta = pi/6, g > 0:
+   Up PDG: m3/m2 = 135.4 wird nie erreicht
+   Down PDG: m3/m2 = 44.7 wird nie erreicht
+   Up MZ: m3/m2 = 271.6 wird nie erreicht
+   Down MZ: m3/m2 = 53.3 wird nie erreicht
+V1, theta = pi/6, g < 0:
+   Up PDG: m3/m2 = 135.4 wird nie erreicht
+   Down PDG: g = -0.38640: m3/m2 = 44.7 (angepasst), m2/m1 = 4.103 (Ziel 19.9; Faktor 0.206) ; K = 0.6868 (Ziel 0.7313)
+   Down PDG: g = -0.23707: m3/m2 = 44.7 (angepasst), m2/m1 = 2.793 (Ziel 19.9; Faktor 0.14) ; K = 0.6712 (Ziel 0.7313)
+   Up MZ: m3/m2 = 271.6 wird nie erreicht
+   Down MZ: g = -0.35606: m3/m2 = 53.3 (angepasst), m2/m1 = 2.353 (Ziel 19.9; Faktor 0.118) ; K = 0.6827 (Ziel 0.7478)
+   Down MZ: g = -0.26191: m3/m2 = 53.3 (angepasst), m2/m1 = 1.907 (Ziel 19.9; Faktor 0.096) ; K = 0.6731 (Ziel 0.7478)
+V1, theta = pi/3, g > 0:
+   Up PDG: m3/m2 = 135.4 wird nie erreicht
+   Down PDG: m3/m2 = 44.7 wird nie erreicht
+   Up MZ: m3/m2 = 271.6 wird nie erreicht
+   Down MZ: m3/m2 = 53.3 wird nie erreicht
+V1, theta = pi/3, g < 0:
+   Up PDG: m3/m2 = 135.4 wird nie erreicht
+   Down PDG: m3/m2 = 44.7 wird nie erreicht
+   Up MZ: m3/m2 = 271.6 wird nie erreicht
+   Down MZ: m3/m2 = 53.3 wird nie erreicht
+V2, theta = pi/6, g > 0:
+   Up PDG: m3/m2 = 135.4 wird nie erreicht
+   Down PDG: m3/m2 = 44.7 wird nie erreicht
+   Up MZ: m3/m2 = 271.6 wird nie erreicht
+   Down MZ: m3/m2 = 53.3 wird nie erreicht
+V2, theta = pi/6, g < 0:
+   Up PDG: m3/m2 = 135.4 wird nie erreicht
+   Down PDG: m3/m2 = 44.7 wird nie erreicht
+   Up MZ: m3/m2 = 271.6 wird nie erreicht
+   Down MZ: m3/m2 = 53.3 wird nie erreicht
+V2, theta = pi/3, g > 0:
+   Up PDG: g = +4.36243: m3/m2 = 135.4 (angepasst), m2/m1 = 1.928 (Ziel 589.4; Faktor 0.00327) ; K = 0.7675 (Ziel 0.8487)
+   Up PDG: g = +4.39590: m3/m2 = 135.4 (angepasst), m2/m1 = 2.138 (Ziel 589.4; Faktor 0.00363) ; K = 0.7714 (Ziel 0.8487)
+   Down PDG: g = +0.47185: m3/m2 = 44.7 (angepasst), m2/m1 = 2.039 (Ziel 19.9; Faktor 0.103) ; K = 0.6569 (Ziel 0.7313)
+   Down PDG: g = +0.55099: m3/m2 = 44.7 (angepasst), m2/m1 = 45.08 (Ziel 19.9; Faktor 2.27) ; K = 0.7449 (Ziel 0.7313)
+   Down PDG: g = +4.28861: m3/m2 = 44.7 (angepasst), m2/m1 = 707 (Ziel 19.9; Faktor 35.5) ; K = 0.7662 (Ziel 0.7313)
+   Down PDG: g = +4.48962: m3/m2 = 44.7 (angepasst), m2/m1 = 133 (Ziel 19.9; Faktor 6.68) ; K = 0.7567 (Ziel 0.7313)
+   Up MZ: m3/m2 = 271.6 wird nie erreicht
+   Down MZ: g = +0.47786: m3/m2 = 53.3 (angepasst), m2/m1 = 1.618 (Ziel 19.9; Faktor 0.0814) ; K = 0.6650 (Ziel 0.7478)
+   Down MZ: g = +0.53082: m3/m2 = 53.3 (angepasst), m2/m1 = 35.08 (Ziel 19.9; Faktor 1.77) TREFFER; K = 0.7573 (Ziel 0.7478)
+   Down MZ: g = +4.30261: m3/m2 = 53.3 (angepasst), m2/m1 = 67.51 (Ziel 19.9; Faktor 3.4) ; K = 0.7656 (Ziel 0.7478)
+   Down MZ: g = +4.47064: m3/m2 = 53.3 (angepasst), m2/m1 = 1.497e+04 (Ziel 19.9; Faktor 753) ; K = 0.7865 (Ziel 0.7478)
+V2, theta = pi/3, g < 0:
+   Up PDG: g = -4.41846: m3/m2 = 135.4 (angepasst), m2/m1 = 6.167 (Ziel 589.4; Faktor 0.0105) ; K = 0.8033 (Ziel 0.8487)
+   Up PDG: g = -4.33591: m3/m2 = 135.4 (angepasst), m2/m1 = 6.56 (Ziel 589.4; Faktor 0.0111) ; K = 0.8047 (Ziel 0.8487)
+   Down PDG: g = -4.51364: m3/m2 = 44.7 (angepasst), m2/m1 = 29.29 (Ziel 19.9; Faktor 1.47) TREFFER; K = 0.7384 (Ziel 0.7313)
+   Down PDG: g = -4.23022: m3/m2 = 44.7 (angepasst), m2/m1 = 22.82 (Ziel 19.9; Faktor 1.15) TREFFER; K = 0.7339 (Ziel 0.7313)
+   Up MZ: g = -4.37906: m3/m2 = 271.6 (angepasst), m2/m1 = 1.045 (Ziel 505.7; Faktor 0.00207) ; K = 0.8029 (Ziel 0.8876)
+   Up MZ: g = -4.37692: m3/m2 = 271.6 (angepasst), m2/m1 = 1.046 (Ziel 505.7; Faktor 0.00207) ; K = 0.8029 (Ziel 0.8876)
+   Down MZ: g = -4.49543: m3/m2 = 53.3 (angepasst), m2/m1 = 79.11 (Ziel 19.9; Faktor 3.98) ; K = 0.7673 (Ziel 0.7478)
+   Down MZ: g = -4.25119: m3/m2 = 53.3 (angepasst), m2/m1 = 54.54 (Ziel 19.9; Faktor 2.74) ; K = 0.7632 (Ziel 0.7478)
+
+Einzeltreffer (ein Sektor, eine Skala, eine Fassung): 2 von 32
+Doppeltreffer (Up und Down in derselben Fassung und Skalenwahl): 0 von 16
+
+=== Teil D: Kontrolle mit verschobenen Zielen fuer m2/m1 ===
+Doppeltreffer an 24 verschobenen Zielpaaren: 1, je Zielpaar 0.042 (echt: 0)
+Einzeltreffer an 4 Verschiebungen: 6, je Verschiebung 1.50 (echt: 2)
+
+=== Teil E (Bericht): angepasste g gegen die feste Liste ===
+  V1, theta = pi/6, g < 0, Down: |g| zwischen 0.3561 und 0.3864 (PDG bis M_Z); Kandidaten darin: keine
+  V1, theta = pi/6, g < 0, Down: |g| zwischen 0.2371 und 0.2619 (PDG bis M_Z); Kandidaten darin: keine
+  V2, theta = pi/3, g > 0, Down: |g| zwischen 0.4719 und 0.4779 (PDG bis M_Z); Kandidaten darin: keine
+  V2, theta = pi/3, g > 0, Down: |g| zwischen 0.5308 und 0.5510 (PDG bis M_Z); Kandidaten darin: ['beta']
+  V2, theta = pi/3, g > 0, Down: |g| zwischen 4.2886 und 4.3026 (PDG bis M_Z); Kandidaten darin: keine
+  V2, theta = pi/3, g > 0, Down: |g| zwischen 4.4706 und 4.4896 (PDG bis M_Z); Kandidaten darin: keine
+  V2, theta = pi/3, g < 0, Up: |g| zwischen 4.3791 und 4.4185 (PDG bis M_Z); Kandidaten darin: keine
+  V2, theta = pi/3, g < 0, Up: |g| zwischen 4.3359 und 4.3769 (PDG bis M_Z); Kandidaten darin: keine
+  V2, theta = pi/3, g < 0, Down: |g| zwischen 4.4954 und 4.5136 (PDG bis M_Z); Kandidaten darin: keine
+  V2, theta = pi/3, g < 0, Down: |g| zwischen 4.2302 und 4.2512 (PDG bis M_Z); Kandidaten darin: keine

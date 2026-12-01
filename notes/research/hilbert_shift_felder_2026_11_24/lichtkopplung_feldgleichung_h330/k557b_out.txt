@@ -1,0 +1,26 @@
+k557b_gegenprobe.wl, Wolfram-MCP-Kern, 01.12.2026 (Print-Ausgaben; Rueckgabewert Null).
+Hinweise: (1) Teil C lief im ersten Lauf FEHLERHAFT: FindRoot wertete die Zielfunktion mit symbolischem g aus, und Sort ordnete dann
+nicht nach Zahlenwert; vier der sechs Stichproben liefen deshalb auf falsche Stellen (g = 0.3476, 7.5878, -4.0357, -0.0901). Diese Zeilen
+sind verworfen. Das Skript wurde berichtigt (Zielfunktion nur numerisch, _?NumericQ), Teil C neu gerechnet; unten steht der zweite Lauf.
+(2) Meldungen im ersten Lauf: Power::infy (Division durch die kleinste Wurzel 0 am Im-Baum, g = 0; betrifft nur m2/m1 an dieser Stelle,
+kein verwendeter Wert) und General::messages. (3) Zahlen hier auf die angegebenen Stellen gekuerzt.
+=== Teil A ===
+V1: schiefsymmetrisch: True; V_k fest: True; Quadrate der Frequenzen: {5/4 + g^2 - Sqrt[1 + g^2], 5/4 + g^2 + Sqrt[1 + g^2]}
+V2: schiefsymmetrisch: True; V_k fest: True; Quadrate der Frequenzen: {5/4 + g^2 - Sqrt[1 + 4*g^2], 5/4 + g^2 + Sqrt[1 + 4*g^2]}
+erwartet V1: (Sqrt[1+g^2] -+ 1/2)^2; V2: (Sqrt[1/4+g^2] -+ 1)^2   [ausmultipliziert dieselben Ausdruecke]
+g = 0, theta = pi/6: Wurzeln {0, 0.448288, 1.67303}, K = 0.66666667
+=== Teil B ===
+V1, theta = Pi/6: K von 0.3349 bis 0.7123 (g = -0.525)
+V1, theta = Pi/3: K von 0.3361 bis 0.6601 (g = 1.12)
+V2, theta = Pi/6: K von 0.3340 bis 0.6667 (g = 0)
+V2, theta = Pi/3: K von 0.3337 bis 0.8097 (g = -4.285)
+Ziele K: Up PDG 0.8487, Down PDG 0.7313, Up MZ 0.8876, Down MZ 0.7478
+=== Teil C (Stichproben; {g, {K, m2/m1, m3/m2}}), zweiter Lauf ===
+V2, pi/3, Down MZ (m3/m2 = 53.27), Start 0.531: {0.5308173, {0.757319, 35.0802, 53.2680}}
+V2, pi/3, Down PDG (m3/m2 = 44.74), Start 0.551: {0.5509891, {0.744942, 45.0759, 44.7380}}
+V2, pi/3, Down PDG, Start -4.230: {-4.230219, {0.733944, 22.8241, 44.7380}}
+V2, pi/3, Down PDG, Start -4.514: {-4.513637, {0.738372, 29.2937, 44.7380}}
+V1, pi/6, Down PDG, Start -0.386: {-0.3864017, {0.686805, 4.10337, 44.7380}}
+V2, pi/3, Up MZ (m3/m2 = 271.6), Start -4.379: {-4.379062, {0.802908, 1.04536, 271.629}}
+=== Nachtrag g = beta ===
+V2, pi/3, g = 0.5494056: Wurzeln {0.712371, -0.105786, 0.0132927}; {K, m2/m1, m3/m2} = {0.750519, 63.3324, 45.3481}
