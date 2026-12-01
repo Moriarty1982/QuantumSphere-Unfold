@@ -9,8 +9,12 @@
   ist mögliche Entwicklung in x₀, Richtung an die Orientierung der Tiefe x₈ gebunden und nicht vorgegeben; Setzung (a) aus H325 bleibt.
   Ergebnis-Notiz mit Bilanz der Setzungen H324 bis H327 und Weggabel (Empfehlung: Strang „Zeitrichtung“ anhalten). Ordner
   `.../zeitrichtung_dtheta_h327/`.
-- **Nummern:** zuletzt vergeben H327, k554. Nächste freie H328, k555 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H327; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H328 (k555, k555b; Vorab 73931f31, teilweise nicht blind; PR #554 gemergt): trägt teilweise.** Idee des Autors „Leptonen und Quarks als
+  Spiegel“: R(e_c) mit farbigem e_c kehrt alle drei Familien-Achsen um (96 Kandidaten, nur Spiegel); der farbige Block ist dreimal das Bild
+  des Leptonblocks (Farbe der su(3)_c nicht geprüft); kein Vertauschen mit dem Fluss von G, also keine Quarkmassen, keine Winkel, S1 bleibt.
+  Ordner `.../lepton_quark_spiegel_h328/`. Mögliche nächste Fragen dort (drei Bildräume = drei Farben?; „Leptonen ohne Kern“).
+- **Nummern:** zuletzt vergeben H328, k555. Nächste freie H329, k556 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H328; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
