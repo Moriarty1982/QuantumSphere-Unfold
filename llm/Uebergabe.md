@@ -53,10 +53,15 @@
   ψ-fest; kopienfest sind 36 quadratische Formen (4 je Bild), alle Tausche wirken darauf gleich. Das Sedenionen-Produkt zweier Felder
   desselben Bilds liegt im Leptonblock mit kopienfestem Kern (Ablesung am Produkt: gesetzt). Tauschfeste a, b: a·b = −cos χ + sin χ·d ohne
   e₈-Anteil, K_q = ⅓ + tan²χ/6; χ = relative Ladungsphase, frei. Keine Zahl, Up/Down nicht getrennt. Erster Lauf fehlerhaft (aufbewahrt).
-  Ordner `.../kopienfeste_groesse_quarks_h336/` mit Bilanz H335/H336. Autor 01.12. 23:47 MEZ: „suche danach“ = H337 (legt die Feldgleichung
-  χ fest?) läuft.
-- **Nummern:** zuletzt vergeben H336, k563. Nächste freie H337, k564 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H336; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+  Ordner `.../kopienfeste_groesse_quarks_h336/` mit Bilanz H335/H336. Autor 01.12. 23:47 MEZ: „suche danach“ = H337.
+- **H337 (k564, k564b, k564c; Vorab e285ba8; PR #565 gemergt): Ladungsphase und Fluss, trägt teilweise, in der Sache negativ.** Die
+  Feldgleichung erzeugt keine Ladungsphase: G = ½·σ·J_c auf jedem Quark-Bild, a·S(t)a ist reiner Kern, K_q = ⅓ längs des Flusses; 22
+  Abbildungen des Bestands geben ⅓ oder keinen Wert. Nachtrag: K_q = ⅓ + tan²χ/(6·cos²(t/2)), Tausch legt t/2 = 45° fest, χ = θ aus k376;
+  der Tausch der Feldgleichung und der Tausch aus k376 (χ ↦ 90° − χ) sind verschieden; D_θ fehlt ein Term mit J_c bzw. σ. Ordner
+  `.../ladungsphase_fluss_h337/` mit Bilanz H335 bis H337. **Weggabel beim Autor:** (1) Strang anhalten (Empfehlung), (2) Ladungsterm
+  ansetzen (neue Setzung), (3) zweiten Tausch χ ↦ 90° − χ im Bestand suchen.
+- **Nummern:** zuletzt vergeben H337, k564. Nächste freie H338, k565 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H337; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
