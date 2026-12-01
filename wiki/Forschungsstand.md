@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Vermutung K_Down = ¾, K_Up = 8/9 festgeschrieben und geprüft (01.12.2026, Test H333/k560)
+Wahl des Autors nach H332. **Die Vermutung ist gesetzt und nachträglich motiviert** (gesehen in H329 und H332; kein Mechanismus im Bestand):
+mit K = Σm/(Σ√m)² im MS-bar-Schema bei μ = M_Z sei K_Down = ¾ und K_Up = 8/9, neben K = ⅔ für die geladenen Leptonen. Geprüft an FLAG 2024
+(m_s/m_ud = 27,227(81), m_u/m_d = 0,465(24), m_c/m_s = 11,766(30)), m_b/m_c = 4,578(8), PDG 2025 und der Umrechnung auf M_Z nach Huang und
+Zhou. **Urteil nach vorab fester Regel: Spannung.** K_Down = 0,74889 ± 0,00046 (2,4 σ unter ¾), K_Up = 0,88743 ± 0,00096 (1,5 σ unter 8/9),
+zusammen p = 0,017. Nicht widerlegt (kein Abstand über 3 σ). Gegenüber H332 ist der Fehler von K_Down stärker geschrumpft, als der Wert sich
+¾ genähert hat. Es gibt keine gemeinsame Skala, bei der beide Gleichungen besser stimmen als bei M_Z: Nach oben wird Up besser und Down
+schnell schlechter (−12 σ bei 10⁵ GeV). Die Vermutung verlangt **m_u/m_d = 0,555 ± 0,029** (gemessen 0,465(24)) und
+m_t(M_Z)/m_c(M_Z) = 278,7 (gemessen 270,7 ± 5,2). Neu entschieden wird mit derselben Regel, sobald sich ein Fehler halbiert, spätestens zum
+31.12.2030. Register unverändert, OP3 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/koide_quarks_h333/Ergebnis_H333_Koide_Quarks_Brueche.md).
+
 ### Rückwärtssuche nach einer Beziehung zwischen Up und Down (01.12.2026, Erkundung H332/k559)
 Wahl des Autors nach H331. **Erkundung, kein Test;** Größen, Kandidaten (37 Werte), Toleranz (1 % bei M_Z) und Zufallskontrolle standen vorab
 fest. Kennzahlen bei M_Z: Down K = 0,74779, T = 0,80427, δ = 0,1001; Up K = 0,88762, T = 0,60137, δ = 0,0518 (Leptonen ⅔, 1, 0,2222). Von 32
