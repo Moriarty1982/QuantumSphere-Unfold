@@ -558,9 +558,9 @@ The [shell residual QAM example](https://github.com/Moriarty1982/QuantumSphere-U
 
 **Compression and weighting.** In the finite model, $P e^{-\lambda A}P$ and $e^{-\lambda PAP}$ on the accessible subspace first differ by the quadratic term $\lambda^2 PA(I-P)AP/2$ when it is nonzero. This term measures coupling to excluded states. Both weightings agree on a reducing subspace.
 
-**Spurvergleich bei fester Gewichtung.** Im endlichen Modell gilt $\mathrm{tr}_P(Pe^{-\lambda A}P)\ge\mathrm{tr}_P e^{-\lambda A_{\rm eff}}$ für jedes $\lambda>0$. Gleichheit bei einem solchen Parameter gilt genau für einen reduzierenden Teilraum. Der Vergleich ist eine Spuraussage bei gemeinsamem Gewichtungsmaß.
+**Spurvergleich bei fester Gewichtung.** Im endlichen Modell gilt $`\mathrm{tr}_P(Pe^{-\lambda A}P)\ge\mathrm{tr}_P e^{-\lambda A_{\rm eff}}`$ für jedes $\lambda>0$. Gleichheit bei einem solchen Parameter gilt genau für einen reduzierenden Teilraum. Der Vergleich ist eine Spuraussage bei gemeinsamem Gewichtungsmaß.
 
-**Trace comparison at fixed weighting.** In the finite model, $\mathrm{tr}_P(Pe^{-\lambda A}P)\ge\mathrm{tr}_P e^{-\lambda A_{\rm eff}}$ for every $\lambda>0$. Equality at any such parameter holds exactly for a reducing subspace. This compares traces with a common weighting measure.
+**Trace comparison at fixed weighting.** In the finite model, $`\mathrm{tr}_P(Pe^{-\lambda A}P)\ge\mathrm{tr}_P e^{-\lambda A_{\rm eff}}`$ for every $\lambda>0$. Equality at any such parameter holds exactly for a reducing subspace. This compares traces with a common weighting measure.
 
 **Spektralauswahl und Neunormierung in r10.** Entfernt man bei festem $\gamma$ positive Spinbeiträge aus der auf eins normierten Zählsumme, fällt die Summe unter eins. Erst ihre erneute Normierung erfordert ein kleineres $\gamma$. Die Spin-Auswahl allein ändert keine vorhandene Flächenstufe desselben Operators.
 
