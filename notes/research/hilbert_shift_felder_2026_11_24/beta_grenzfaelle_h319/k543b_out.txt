@@ -1,0 +1,33 @@
+k543b_gegenprobe.wl, Wolfram Language (Kernel über den Wolfram-Dienst, 01.12.2026). Tatsächliche Print-Ausgaben, zweidimensionale
+Brüche in eine Zeile geschrieben. Rückgabewert: Null.
+
+Meldungen: Symbol::undefined2 (Vorab-Prüfer: S, Vi, Vk, Vj, SS, JJ, TT „undefined“; die Symbole werden im selben Lauf definiert),
+FindRoot::precw (Genauigkeit des Arguments 19,4 statt 20 Stellen bei h102), General::messages. Kein Wert ist betroffen.
+
+A1 Schub auf +1, -1: {1, -1}
+A1 Karte von M: R, M, P -> {-b, 0, 1}; T: Nenner 0
+A2 J auf 1: 1; Drehung auf 1 minus Tan[Pi/4+al]: 0
+A3 gamma_string, gamma_M, 2b/(1+b^2): {0.1273840231, 0.2375329580, 0.8440405476}
+A3 Identitaet 2b/(1+b^2) = Sqrt[1 - 1/gL^2]: 0
+B Kontrolle bei beta_sym: m_W, Omega_m, sin2th12, {m_tau, rho2, theta_e}: {80.361486, 0.30184656, 0.308684} {1777.134155, 0.5000139825, 0.2222105615}
+B beta -> 0: m_W = 64.479653; theta_e = 0.240568717; m_tau = {1541.37506, 0.478550771, 0.240568717}
+B Raender: cos th13 = 0.988863; theta_e = 0 bei beta = 0.92194135 (gamma_L = 12.331188)
+B m_tau bei beta = 0.5, 0.7, 0.9: {1718.283, 2153.442, 20858.40}
+B Fenster m_W 2 sigma: {0.549074, 0.549784}
+B Fenster m_tau 2 sigma (Sekante): {0.549126, 0.549388}
+B m_tau bei beta = 1/2 ln 3: 1776.9973
+C gamma_L(k_max = 1, 2, 3, 4, 5, 10, 20, 200): {1.000000000, 1.584062763, 1.753522811, 1.816788441, 1.843159429, 1.864218611, 1.864699492, 1.864699765}
+C beta(k_max): {0, 0.475420857, 0.523123057, 0.538490042, 0.544570666, 0.549298896, 0.549405581, 0.549405641}
+C k_max = 1 exakt: {{g -> 1}}; S(1) = 2.915399
+D J-Bilder (V_i, V_k, V_j) relativ zu sich selbst: {-1, 1, -1}
+D5 b/a fuer festen Punkt bei beta: (1 + b^2)/(-1 + b^2) ; plus gamma_L: 0
+D6 feste Punkte von a V_i + c V_j: Produkt 1, Summe -2 c/a
+D6 c/a: -(1/2) (1 + b^2)/b; Steigung bei beta, 1/beta: {a (-1 + b^2)/(2 b), -(1/2) a (-1 + b^2)/b}
+D6 Loesung ab R: (1 + Sqrt[-1 + v^2] Tan[s Sqrt[-1 + v^2]/(2 v) - ArcCot[Sqrt[-1 + v^2]]])/v ; Zahlen c/a, Rate: {-1.18477720, 0.635371563}
+D6 Grenzwert s -> unendlich bei v = 2b/(1+b^2), b = beta_sym: 0.5494056410
+E1 beta fuer v_m = 0, 1/2, 1, 2, unendlich: {0.50000000, 0.51839360, 0.54930614, 0.58504577, 0.61215094}; exakt tanh p0 = 1/2
+E1 Fenster in q2 und v_m: {-0.00864015, 0.00420394, 0.995805, 1.00868}
+E2 S J S^-1, S T S^-1: {-(1/t), 1/t}; S Schub S^-1 minus Drehung(i w): 0
+E2 feste Punkte Schub, Drehung: {{-1, 1}, {-I, I}}; Drehung um 90 Grad: -(1/t)
+E2 Hoehe bei t = Tan[k] minus Cos[2k]: 0
+E2 Quadrate: Koide-Kern {0, 1}; (1 - i e)/2: {1/2, -(1/2) I}; Normen: {1, 0, 1}
