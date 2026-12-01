@@ -21,6 +21,21 @@ are stated alongside the equations. Section~\ref{sec:open-tests} prints selected
 register, including the distinction between the separate sign test and the two-branch mixing-model row.
 Companion source-only round v5-r01 records the proof, reproductions and scope.
 
+Corrected statements, with reasons:
+\begin{itemize}
+\item Proposition~\ref{prop:B-anomaly-choice}: the earlier proof via signed permutations and $A_4$ belongs to the Albert-algebra
+construction (\rnd{r60}); the earlier rank $16$ on $\mathbb C\otimes\mathbb O$ is impossible (rank $4$ there, $16$ on the extended carrier);
+$\operatorname{Tr}Y^3=\pm\tfrac32$ used the normalisation $y=Y/2$ (in $Y$ it is $\pm12$). Reason: error.
+\item Section~\ref{sec:beta}: the conditional reading of $\gamma_L$ is now the mutual Lorentz factor of M and $\bar{\mathrm M}$, not a
+Lorentz factor between M and T, because a boost preserves $s$ while the map to T reverses $\operatorname{Re}s$. Reason: error
+(the correct reading was already in \rnd{r29} and H296).
+\item Section~\ref{sec:beta}: the Robertson bound is saturated by exactly two $J_z$ eigenstates at every $j$, including both members of
+the $j=\tfrac12$ doublet; the earlier ``at $j=\tfrac12$ every state does'' was too strong. Reason: error.
+\item Sections~\ref{sec:A-frames} and~\ref{prop:B-anomaly-choice} (summary table): ``$T$ = time reversal / charge conjugation'' is replaced by the outer
+conjugation $\vartheta$. Reason: error of naming; the tachyon map, time reversal and conjugation are distinct (\rnd{r51}, \rnd{r81}).
+\end{itemize}
+No prediction and no register entry changes.
+
 \subsection{Version 1.4.0 against 1.3.0}
 \label{sec:changes-140}
 

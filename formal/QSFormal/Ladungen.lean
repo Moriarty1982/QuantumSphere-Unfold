@@ -157,7 +157,9 @@ theorem trY_zero_iff : ∀ J ∈ choices, ∀ s6 : Int, trY J s6 = 0 ↔ s6 = -3
 theorem anomalies_left : ∀ J ∈ [⟨1, true⟩, ⟨-1, true⟩],
     trY J (-3) = 0 ∧ trY3 J (-3) = 0 ∧ su2Y J (-3) = 0 ∧ su3Y J (-3) = 0 := by decide
 
-/-- r43.1(c): Für `J = ±iR_{e₇}` (in Einheiten von 6³ bzw. 6): `Tr Y³ = ±3/2` und `SU(2)²U(1) = ∓2`. -/
+/-- r43.1(c): Für `J = ±iR_{e₇}` (in Einheiten von 6³ bzw. 6): `Tr y³ = ±3/2` mit `y = Y/2` (also `Tr Y³ = ±12`)
+    und `su2Y = ∓2`. `su2Y` summiert beide Dublett-Komponenten ohne Dynkin-Index; der Koeffizient mit Index ½
+    ist `A₂ = ∓1/2` in `y` (Faktor 4; v5-r01). -/
 theorem anomalies_right :
     trY3 ⟨1, false⟩ (-3) = 324 ∧ su2Y ⟨1, false⟩ (-3) = -12 ∧
     trY3 ⟨-1, false⟩ (-3) = -324 ∧ su2Y ⟨-1, false⟩ (-3) = 12 := by decide
