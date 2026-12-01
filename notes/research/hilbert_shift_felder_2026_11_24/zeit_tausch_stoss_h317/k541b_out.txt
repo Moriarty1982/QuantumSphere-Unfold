@@ -1,0 +1,44 @@
+k541b_gegenprobe.wl, Wolfram Language (Dienst WolframLanguageEvaluator), 01.12.2026. Ausgabe einzeilig umgeschrieben (der Dienst druckt Exponenten zweizeilig).
+Meldungen: Symbol::undefined2 (freie Symbole S, A, B, K0 des Vorab-Pruefers), General::messages. Kein Wert betroffen.
+
+Teil B exakt: M^2 == n^2 (c^2 - e^2 s^2) * 1 fuer E1, E2, E3, E4 (allgemeines inneres n, allgemeine c, s)
+{Muster, n^2, {E1, E2, E3, E4}}
+{{1,1}, v1^2, {True,True,True,True}}
+{{1,-1}, v1^2, {True,True,True,True}}
+{{-1,1}, -v1^2, {True,True,True,True}}
+{{-1,-1}, -v1^2, {True,True,True,True}}
+{{1,1,1}, v1^2+v2^2-v3^2, {True,True,True,True}}
+{{1,1,-1}, v1^2+v2^2-v3^2, {True,True,True,True}}
+{{1,-1,1}, v1^2-v2^2+v3^2, {True,True,True,True}}
+{{1,-1,-1}, v1^2-v2^2+v3^2, {True,True,True,True}}
+{{-1,1,1}, -v1^2+v2^2+v3^2, {True,True,True,True}}
+{{-1,1,-1}, -v1^2+v2^2+v3^2, {True,True,True,True}}
+{{-1,-1,1}, -v1^2-v2^2-v3^2, {True,True,True,True}}
+{{-1,-1,-1}, -v1^2-v2^2-v3^2, {True,True,True,True}}
+{{1,1,1,1}, v1^2+v2^2-v3^2+v4^2-v5^2-v6^2+v7^2, {True,True,True,True}}
+{{1,1,1,-1}, v1^2+v2^2-v3^2+v4^2-v5^2-v6^2+v7^2, {True,True,True,True}}
+{{1,1,-1,1}, v1^2+v2^2-v3^2-v4^2+v5^2+v6^2-v7^2, {True,True,True,True}}
+{{1,1,-1,-1}, v1^2+v2^2-v3^2-v4^2+v5^2+v6^2-v7^2, {True,True,True,True}}
+{{1,-1,1,1}, v1^2-v2^2+v3^2+v4^2-v5^2+v6^2-v7^2, {True,True,True,True}}
+{{1,-1,1,-1}, v1^2-v2^2+v3^2+v4^2-v5^2+v6^2-v7^2, {True,True,True,True}}
+{{1,-1,-1,1}, v1^2-v2^2+v3^2-v4^2+v5^2-v6^2+v7^2, {True,True,True,True}}
+{{1,-1,-1,-1}, v1^2-v2^2+v3^2-v4^2+v5^2-v6^2+v7^2, {True,True,True,True}}
+{{-1,1,1,1}, -v1^2+v2^2+v3^2+v4^2+v5^2-v6^2-v7^2, {True,True,True,True}}
+{{-1,1,1,-1}, -v1^2+v2^2+v3^2+v4^2+v5^2-v6^2-v7^2, {True,True,True,True}}
+{{-1,1,-1,1}, -v1^2+v2^2+v3^2-v4^2-v5^2+v6^2+v7^2, {True,True,True,True}}
+{{-1,1,-1,-1}, -v1^2+v2^2+v3^2-v4^2-v5^2+v6^2+v7^2, {True,True,True,True}}
+{{-1,-1,1,1}, -v1^2-v2^2-v3^2+v4^2+v5^2+v6^2+v7^2, {True,True,True,True}}
+{{-1,-1,1,-1}, -v1^2-v2^2-v3^2+v4^2+v5^2+v6^2+v7^2, {True,True,True,True}}
+{{-1,-1,-1,1}, -v1^2-v2^2-v3^2-v4^2-v5^2-v6^2-v7^2, {True,True,True,True}}
+{{-1,-1,-1,-1}, -v1^2-v2^2-v3^2-v4^2-v5^2-v6^2-v7^2, {True,True,True,True}}
+Teil A: Hoehenlinie
+t(iS) - i t(S) = -(2 I/3) A^2 B S^3 - (34 I/315) A^4 B^3 S^7 + O[S]^8
+exakt: t(iS) = I A Tanh[Sqrt[A B] S]/Sqrt[A B]
+J_B: w = 1/t, w' = -B - A w^2
+gamma_L-Bild mal gamma_L: 1
+Teil C
+K = 0.666664463403 +- 5.081*10^-6; K - 2/3 = -2.20326*10^-6
+cos 2kappa = 6.6098358*10^-6; kappa = 44.9998106422 Grad
+beta(q2 = -cos2k) = 0.549306509519; beta(q2 = +cos2k) = 0.549305779149; p0 = 0.549306144334
+K fuer q2 = -0.0018005 bei q2 = -cos2k: 0.6660675787; Abstand in sigma: -117.475
+K fuer q2 = -0.0018005 bei q2 = +cos2k: 0.6672679159; Abstand in sigma: 118.767
