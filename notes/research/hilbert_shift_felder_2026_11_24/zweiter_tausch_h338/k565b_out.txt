@@ -1,0 +1,70 @@
+k565b_out.txt: Ausgabe von k565b_gegenprobe.wl (Wolfram Language ueber den Wolfram-Dienst, exakt). Zeilen woertlich uebernommen, nur das Praefix
+'During evaluation of In[1]:=' entfernt. Zwei Aufrufe: Der erste Aufruf lieferte Teil B, A, Vertauschen mit Jc und Teil D wie unten; in Teil C druckte
+er statt True/False den nicht verschwindenden Restvektor (Vergleich blieb unausgewertet). restq wurde auf AllTrue[..., # === 0 &] umgestellt (so im Skript)
+und Teil C in einem zweiten Aufruf mit denselben Definitionen wiederholt. Keine Meldungen, Rueckgabewert Null.
+
+=== Teil B: Leptonblock, Basis (1, e7, e8, e15); Kern-Ebene = Plaetze 1, 3; Richtungs-Ebene = Plaetze 2, 4 ===
+  L(e7): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  R(e7): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  L(e15): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  R(e15): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  L(e7) o C: vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  R(e7) o C: vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  L(e15) o C: vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: True; M^2 = -1: False; Dimension Festraum: 2
+  R(e15) o C: vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: True; M^2 = -1: False; Dimension Festraum: 2
+  L(e7) o X(3,0): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: True; M^2 = -1: False; Dimension Festraum: 2
+  R(e7) o X(3,0): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  L(e15) o X(3,0): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: False; M^2 = -1: True; Dimension Festraum: 0
+  R(e15) o X(3,0): vertauscht Kern- und Richtungs-Ebene: True; orthogonal: True; M^2 = 1: True; M^2 = -1: False; Dimension Festraum: 2
+=== Teil A: zweites Feld b -> M b, a tauschfest, b = Exp[chi Jc] S(t) a; Kern^2 und Richtung^2 des Produkts a (M b) ===
+  X{1, 1}, V1: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{1, 1}, V2: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{1, 1}, V3: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 0}, V1: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 0}, V2: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 0}, V3: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 1}, V1: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 1}, V2: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 1}, V3: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 2}, V1: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 2}, V2: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{3, 2}, V3: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{5, 2}, V1: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{5, 2}, V2: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  X{5, 2}, V3: (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: {{Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}, {Sin[chi]^2, Cos[chi]^2, 0}}
+  => Kern^2 = Sin[chi]^2, Richtung^2 = Cos[chi]^2: rho = tan^2 chi -> 1/rho
+=== Vertauschen mit Jc: alle L(e_i), R(e_i), C, psi, S(Pi/3), X{3,0}, J, die V_c erhalten ===
+  Paare (Abbildung, V_c) mit erhaltenem V_c: 33; vertauschen: 33; antivertauschen: 0
+=== Teil D: Winkel des Produkts a b (Kern: Plaetze 1, 9; Richtung: Plaetze 8, 16) ===
+  X{1, 1}, V1: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {Sin[chi]*Sin[t/2], -(Cos[t/2]*Sin[chi])}
+  X{1, 1}, V2: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {Sin[chi]*Sin[t/2], -(Cos[t/2]*Sin[chi])}
+  X{1, 1}, V3: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {Sin[chi]*Sin[t/2], -(Cos[t/2]*Sin[chi])}
+  X{3, 0}, V1: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {-(Sin[chi]*Sin[t/2]), Cos[t/2]*Sin[chi]}
+  X{3, 0}, V2: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {-(Sin[chi]*Sin[t/2]), Cos[t/2]*Sin[chi]}
+  X{3, 0}, V3: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {-(Sin[chi]*Sin[t/2]), Cos[t/2]*Sin[chi]}
+  X{3, 1}, V1: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {(Sin[chi]*(Sqrt[3]*Cos[t/2] + Sin[t/2]))/2, (Sin[chi]*(-Cos[t/2] + Sqrt[3]*Sin[t/2]))/2}
+  X{3, 1}, V2: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {(Sin[chi]*(Sqrt[3]*Cos[t/2] + Sin[t/2]))/2, (Sin[chi]*(-Cos[t/2] + Sqrt[3]*Sin[t/2]))/2}
+  X{3, 1}, V3: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {(Sin[chi]*(Sqrt[3]*Cos[t/2] + Sin[t/2]))/2, (Sin[chi]*(-Cos[t/2] + Sqrt[3]*Sin[t/2]))/2}
+  X{3, 2}, V1: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {(Sin[chi]*(-(Sqrt[3]*Cos[t/2]) + Sin[t/2]))/2, -1/2*(Sin[chi]*(Cos[t/2] + Sqrt[3]*Sin[t/2]))}
+  X{3, 2}, V2: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {(Sin[chi]*(-(Sqrt[3]*Cos[t/2]) + Sin[t/2]))/2, -1/2*(Sin[chi]*(Cos[t/2] + Sqrt[3]*Sin[t/2]))}
+  X{3, 2}, V3: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {(Sin[chi]*(-(Sqrt[3]*Cos[t/2]) + Sin[t/2]))/2, -1/2*(Sin[chi]*(Cos[t/2] + Sqrt[3]*Sin[t/2]))}
+  X{5, 2}, V1: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {Sin[chi]*Sin[t/2], -(Cos[t/2]*Sin[chi])}
+  X{5, 2}, V2: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {Sin[chi]*Sin[t/2], -(Cos[t/2]*Sin[chi])}
+  X{5, 2}, V3: Kern = {-(Cos[chi]*Cos[t/2]), Cos[chi]*Sin[t/2]}; Richtung = {Sin[chi]*Sin[t/2], -(Cos[t/2]*Sin[chi])}
+=== Teil C: Feldgleichung; M L(u_th(e1)) M^-1 und M L(e8) M^-1 in der Spanne der L(e_k)? ===
+  L(e7): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  R(e7): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): False
+  L(e15): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  R(e15): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): False
+  L(e7) o C: L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  R(e7) o C: L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): False
+  L(e15) o C: L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  R(e15) o C: L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): False
+  L(e7) o X(3,0): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  R(e7) o X(3,0): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): False
+  L(e15) o X(3,0): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  R(e15) o X(3,0): L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): False
+  Jc: L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  sigma: L(u_th(e1))-Bild ist ein L(x): False; L(e8)-Bild ist ein L(x): True
+  X(3,0) zum Vergleich: L(u_th(e1))-Bild ist ein L(x): True; L(e8)-Bild ist ein L(x): True
+  C zum Vergleich: L(u_th(e1))-Bild ist ein L(x): True; L(e8)-Bild ist ein L(x): True

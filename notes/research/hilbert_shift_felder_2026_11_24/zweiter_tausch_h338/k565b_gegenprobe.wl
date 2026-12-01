@@ -1,0 +1,56 @@
+(* k565b: Gegenprobe zu k565 (Test H338), Wolfram Language, exakt und symbolisch; eigenes Produkt, eigene Fassung der Teile *)
+cj[x_] := Join[{x[[1]]}, -Rest[x]];
+mul[x_, y_] := If[Length[x] == 1, x y, Module[{h = Length[x]/2, a, b, cc, d}, a = x[[;; h]]; b = x[[h + 1 ;;]]; cc = y[[;; h]]; d = y[[h + 1 ;;]];
+    Join[mul[a, cc] - mul[cj[d], b], mul[d, a] + mul[b, cj[cc]]]]];
+ee = IdentityMatrix[16]; id = IdentityMatrix[16];
+Do[ll[a] = Transpose[Table[mul[ee[[a + 1]], ee[[k]]], {k, 16}]]; rr[a] = Transpose[Table[mul[ee[[k]], ee[[a + 1]]], {k, 16}]], {a, 1, 15}];
+g = -ll[8]/2 - rr[8];
+cc0 = DiagonalMatrix[Join[ConstantArray[1, 8], ConstantArray[-1, 8]]];
+psi = id; Do[psi[[i + 1, i + 1]] = -1/2; psi[[i + 1, i + 9]] = -Sqrt[3]/2; psi[[i + 9, i + 1]] = Sqrt[3]/2; psi[[i + 9, i + 9]] = -1/2, {i, 1, 7}];
+ss[t_] := MatrixExp[t g];
+xx[m_, k_] := Simplify[MatrixPower[psi, k] . ss[m Pi/3] . cc0];
+hn = {1, 8, 9, 16}; col = Complement[Range[16], hn];
+vv = {{2, 7, 10, 15}, {3, 6, 11, 14}, {4, 5, 12, 13}};
+wahl = {{1, 1}, {3, 0}, {3, 1}, {3, 2}, {5, 2}};
+p0 = DiagonalMatrix[Table[If[MemberQ[hn, i], 1, 0], {i, 16}]];
+qs0 = id/2 - I/6 ll[7] - I/3 rr[7];
+ev3 = Select[Eigensystem[qs0[[2 ;; 7, 2 ;; 7]]] // Transpose, #[[1]] == 2/3 &][[All, 2]];
+v3 = Table[PadRight[PadLeft[v, 7], 16], {v, ev3}]; v3 = Join[v3, (psi . #) & /@ v3, (psi . psi . #) & /@ v3];
+onb = Orthogonalize[v3, Conjugate[#1] . #2 &]; p3 = Simplify[Total[Outer[Times, #, Conjugate[#]] & /@ onb]];
+qs = Simplify[p0 . (id/2 - I/2 ll[8]) . p0 + 2/3 p3 + 1/3 (id - p0 - p3)];
+jcv[ix_] := Simplify[6 (qs[[ix, ix]] - IdentityMatrix[4]/2)/I];
+hn4[m_] := m[[hn, hn]];
+xr = xx[3, 0];
+jcext = id; sgext = id; Do[jcext[[vv[[c]], vv[[c]]]] = jcv[vv[[c]]]; sgext[[vv[[c]], vv[[c]]]] = Simplify[-2 g[[vv[[c]], vv[[c]]]] . jcv[vv[[c]]]], {c, 3}];
+basis = {{"L(e7)", ll[7]}, {"R(e7)", rr[7]}, {"L(e15)", ll[15]}, {"R(e15)", rr[15]}};
+kand = Join[basis, {#[[1]] <> " o C", #[[2]] . cc0} & /@ basis, {#[[1]] <> " o X(3,0)", Simplify[#[[2]] . xr]} & /@ basis];
+Print["=== Teil B: Leptonblock, Basis (1, e7, e8, e15); Kern-Ebene = Plaetze 1, 3; Richtungs-Ebene = Plaetze 2, 4 ==="];
+Do[Module[{m = hn4[k[[2]]], tauscht, inv, fest},
+   tauscht = m[[{1, 3}, {1, 3}]] == {{0, 0}, {0, 0}} && m[[{2, 4}, {2, 4}]] == {{0, 0}, {0, 0}};
+   inv = Simplify[m . m] == IdentityMatrix[4]; fest = Length[NullSpace[m - IdentityMatrix[4]]];
+   Print[OutputForm[StringJoin["  ", k[[1]], ": vertauscht Kern- und Richtungs-Ebene: ", ToString[tauscht], "; orthogonal: ", ToString[Simplify[m . Transpose[m]] == IdentityMatrix[4]], "; M^2 = 1: ", ToString[inv], "; M^2 = -1: ", ToString[Simplify[m . m] == -IdentityMatrix[4]], "; Dimension Festraum: ", ToString[fest]]]]], {k, kand}];
+Print["=== Teil A: zweites Feld b -> M b, a tauschfest, b = Exp[chi Jc] S(t) a; Kern^2 und Richtung^2 des Produkts a (M b) ==="];
+feld[w_, c_] := Module[{x = xx @@ w, ix = vv[[c]], ns, a4, jc, st, a, b},
+   ns = Orthogonalize[NullSpace[Simplify[x[[ix, ix]] - IdentityMatrix[4]]]]; jc = jcv[ix]; st = Simplify[ss[t][[ix, ix]]];
+   a4 = Cos[p] ns[[1]] + Sin[p] ns[[2]]; a = ConstantArray[0, 16]; b = a; a[[ix]] = a4; b[[ix]] = (Cos[chi] IdentityMatrix[4] + Sin[chi] jc) . st . a4; {a, b}];
+mm = Join[basis, {{"Jc", jcext}, {"sigma", sgext}}];
+Do[Module[{a, b, erg}, {a, b} = feld[w, c];
+   erg = Table[Module[{pr = mul[a, m[[2]] . b]}, {FullSimplify[pr[[1]]^2 + pr[[9]]^2], FullSimplify[pr[[8]]^2 + pr[[16]]^2], FullSimplify[Total[pr[[col]]^2]]}], {m, mm}];
+   Print[OutputForm[StringJoin["  X", ToString[w], ", V", ToString[c], ": (Kern^2, Richtung^2, farbig^2) fuer L(e7), R(e7), L(e15), R(e15), Jc, sigma: ", ToString[erg, InputForm]]]]], {w, wahl}, {c, 3}];
+Print[OutputForm["  => Kern^2 = Sin[chi]^2, Richtung^2 = Cos[chi]^2: rho = tan^2 chi -> 1/rho"]];
+Print["=== Vertauschen mit Jc: alle L(e_i), R(e_i), C, psi, S(Pi/3), X{3,0}, J, die V_c erhalten ==="];
+jop = Inverse[ll[8]] . rr[8];
+alle = Join[Table[ll[i], {i, 15}], Table[rr[i], {i, 15}], {cc0, psi, ss[Pi/3], xr, jop}];
+zz = Flatten[Table[Module[{ix = vv[[c]], rest = Complement[Range[16], vv[[c]]], mv, jc}, If[Simplify[m[[rest, ix]]] == ConstantArray[0, {12, 4}], mv = Simplify[m[[ix, ix]]]; jc = jcv[ix];
+      {{Simplify[mv . jc - jc . mv] == ConstantArray[0, {4, 4}], Simplify[mv . jc + jc . mv] == ConstantArray[0, {4, 4}]}}, {}]], {m, alle}, {c, 3}], 2];
+Print[OutputForm[StringJoin["  Paare (Abbildung, V_c) mit erhaltenem V_c: ", ToString[Length[zz]], "; vertauschen: ", ToString[Count[zz, {True, _}]], "; antivertauschen: ", ToString[Count[zz, {_, True}]]]]];
+Print["=== Teil D: Winkel des Produkts a b (Kern: Plaetze 1, 9; Richtung: Plaetze 8, 16) ==="];
+Do[Module[{a, b, pr}, {a, b} = feld[w, c]; pr = FullSimplify[mul[a, b]];
+   Print[OutputForm[StringJoin["  X", ToString[w], ", V", ToString[c], ": Kern = ", ToString[{pr[[1]], pr[[9]]}, InputForm], "; Richtung = ", ToString[FullSimplify[{pr[[8]], pr[[16]]}], InputForm]]]]], {w, wahl}, {c, 3}];
+Print["=== Teil C: Feldgleichung; M L(u_th(e1)) M^-1 und M L(e8) M^-1 in der Spanne der L(e_k)? ==="];
+lst = Table[Flatten[If[k == 0, id, ll[k]]], {k, 0, 15}];
+restq[a_] := Module[{cf = (lst . Flatten[a])/16}, AllTrue[Simplify[Flatten[a] - cf . lst], # === 0 &]];
+lu = Cos[th] ll[1] + Sin[th] ll[9];
+Do[Module[{m = k[[2]], mi}, mi = Inverse[m];
+   Print[OutputForm[StringJoin["  ", k[[1]], ": L(u_th(e1))-Bild ist ein L(x): ", ToString[restq[Simplify[m . lu . mi]]], "; L(e8)-Bild ist ein L(x): ", ToString[restq[Simplify[m . ll[8] . mi]]]]]]],
+  {k, Join[kand, {{"Jc", jcext}, {"sigma", sgext}, {"X(3,0) zum Vergleich", xr}, {"C zum Vergleich", cc0}}]}];
