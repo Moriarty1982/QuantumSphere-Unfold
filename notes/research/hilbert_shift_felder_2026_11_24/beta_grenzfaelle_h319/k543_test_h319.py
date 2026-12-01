@@ -38,9 +38,6 @@ print("   Karte von M (Schub mit -beta): R ->", sp.simplify(boost(0, -b)), "; M 
       "; T -> Nenner", sp.simplify(1 - (1 / b) * b), "(Gegenpol, t = unendlich)")
 print("   Karte von T (erst J: t -> 1/t, dann Schub mit -beta): T ->", sp.simplify(boost(b, -b)), "; P ->", sp.simplify(boost(1, -b)),
       "; R -> ", sp.limit(boost(1 / t, -b), t, 0, "+"), "; M -> Gegenpol")
-for name, v in [("R", 0.0), ("M", BETA), ("T", 1 / BETA)]:
-    print(f"   Zahl: Lichtpunkt in der Karte von {name}: t = 1 (exakt); Abstand des Frames zum Lichtpunkt in Rapiditaet: "
-          f"{'unendlich' if True else ''}")
 print("A2 Tausch J (t -> 1/t): Bild von 1 =", 1 / sp.Integer(1), "; Dualitaetsdrehung: Bild von 1 =", sp.simplify(rot(1, sp.tan(al))),
       "= tan(pi/4 + alpha), nicht fest")
 print(f"   Dualitaetsdrehung, die R nach M bringt (tan alpha = beta): Bild des Lichtpunkts t = {rot(1.0, BETA):.6f}; "
