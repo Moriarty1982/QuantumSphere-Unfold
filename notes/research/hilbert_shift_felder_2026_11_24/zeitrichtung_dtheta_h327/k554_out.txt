@@ -1,0 +1,34 @@
+=== Teil A: Kovarianz, S(theta) L(e_i) S(-theta) gegen L(u_i(kappa theta)) ===
+[G, L(e8)] = 0.0e+00; [L(e8), R(e8)] = 0.0e+00
+S L(e_i) S^-1 = cos(k theta) L(e_i) + sin(k theta) L(e_(i+8)), i = 1..7, vier Winkel: Rest 8.6e-16; kappa zwischen +1.000000000 und +1.000000000
+S L(e8) S^-1 = L(e8): Rest 4.5e-16
+infinitesimal: [G, L(e_i)] = kappa L(e_(i+8)) mit kappa = +1.000000: Rest 0.0e+00
+also D_(kappa theta) = S(theta) D_0 S(-theta): G erzeugt die Familie D_theta (K1), mit Schrittweite kappa = +1.000
+
+=== Teil B: Fluss von G als Entwicklung in x0 ===
+L(e8) G = 1/2 + T8 (Rest 0.0e+00); auf dem Kern [np.float64(1.5)], auf den Richtungen [np.float64(-0.5)]
+f = S(c x0) exp(c x8 (1/2 + T8)) F0, homogen in x_i: Rest von D_theta f <= 3.5e-16 (jedes theta, c = +1, -1, 0.37, reelles Feld und Zufallsfelder)
+  Tiefenraten (elliptische Lesart, x0 reell): Kern exp(+3c/2 x8), Richtungen exp(-c/2 x8)
+  c = +1: auf der Seite x8 > 0 klingt ab: Kern nein, Richtungen ja  -> beide: nein
+  c = -1: auf der Seite x8 > 0 klingt ab: Kern ja, Richtungen nein  -> beide: nein
+Minkowski-Zeit (x0 = i t, d0 = -i d_t): f = S(c t) exp(-i c x8 (1/2 + T8)) F0
+  Rest von D_theta f <= 1.6e-16
+  I F0 = +i F0 (positive Frequenz fuer c > 0): Kern: Phase exp(-i c (+1.5 t - (-1.5) x8)), Laufrichtung in x8: - (|v| = 1; Kontrolle 8.3e-17); Richtungen: Phase exp(-i c (+0.5 t - (+0.5) x8)), Laufrichtung in x8: + (|v| = 1; Kontrolle 1.4e-17)
+  I F0 = -i F0: Kern: Phase exp(-i c (-1.5 t - (-1.5) x8)), Laufrichtung in x8: + (|v| = 1; Kontrolle 8.3e-17); Richtungen: Phase exp(-i c (-0.5 t - (+0.5) x8)), Laufrichtung in x8: - (|v| = 1; Kontrolle 1.4e-17)
+  Polarisation aus H318, (1 - i L(e8)) 1 = 1 - i e8: I-Eigenwert 1j (also I = +i); (1 + i L(e8)) 1: I = -i
+  ein reelles Feld ist die Summe beider I-Anteile: je Anteil eine Laufrichtung, zusammen eine stehende Welle in der Tiefe
+Gleichwertig (mit Teil A): laeuft theta mit x0, theta = kappa c x0, dann erfuellt g = S(-c x0) f die Gleichung D_0 g + c G g = 0 (G als Zusatzterm)
+  D_(kappa c x0) (S(c x0) g) = S(c x0) (D_0 g + c G g): Rest 2.8e-15
+
+=== Teil C: Symmetrien der Feldgleichung und Richtung des Flusses ===
+geprueft: 4 Operatoren x 512 Koordinatenspiegelungen x 2 x 2; Symmetrien (D_theta -> eps D_theta'): 4
+  Z = 1   ; x0 +1, x1..x7 +++++++, x8 +1; D -> +1 D; theta -> +1 theta; G -> +1 G; Fluss c -> +1 c
+  Z = 1   ; x0 -1, x1..x7 -------, x8 -1; D -> -1 D; theta -> +1 theta; G -> +1 G; Fluss c -> -1 c
+  Z = C   ; x0 +1, x1..x7 +++++++, x8 -1; D -> +1 D; theta -> -1 theta; G -> -1 G; Fluss c -> -1 c
+  Z = C   ; x0 -1, x1..x7 -------, x8 +1; D -> -1 D; theta -> -1 theta; G -> -1 G; Fluss c -> +1 c
+Symmetrien mit c -> -c: 2 von 4
+K0-Kontrolle: K0 L(a) K0 = R(conj a) (aus Links wird Rechts): Rest 0.0e+00
+
+=== Teil D: woran die Richtung haengt (Bericht) ===
+  c -> -c zusammen mit Umkehr von: x0, x1..x7 (7 von 7), Tiefe x8
+  c -> -c zusammen mit Umkehr von: Tiefe x8, theta, Kopienhaelfte (C)

@@ -1,0 +1,24 @@
+k554b_gegenprobe.wl, Wolfram-MCP-Kern, 01.12.2026 (Print-Ausgaben; Rueckgabewert Null; keine Meldungen).
+Hinweise: (1) Im ersten Lauf gab die Zeile zu kappa = -1 statt False die nicht verschwindenden Restmatrizen aus (Eintraege +-2 Sin[th]);
+sie ist hier als False notiert, das Skript benutzt jetzt TrueQ. (2) Die zwei Zeilen zu den Phasen (Teil B) waren im ersten Lauf in
+zweidimensionaler Ausgabe nicht lesbar ("1"); sie wurden mit InputForm einzeln neu gerechnet (ein Fehlversuch mit einer falsch gebauten
+Hilfsfunktion dazwischen, nicht verwendet), das Skript entsprechend angepasst. Alle anderen Zeilen stammen aus dem ersten Lauf.
+=== Teil A ===
+[G, L8] = 0: True
+S(th) L(e_i) S(-th) = L(u_i(+th)) fuer i = 1..7: {True, True, True, True, True, True, True}
+S(th) L(e_i) S(-th) = L(u_i(-th)) fuer i = 1..7: {False, False, False, False, False, False, False}
+S(th) L(e8) S(-th) = L(e8): True
+=== Teil B ===
+L8 G = 1/2 + T8: True; Diagonale {3/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, 3/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2}
+elliptisch: d0 f + L8 d8 f = 0 fuer f = S(c x0) exp(c x8 (1/2 + T8)) F0, F0 allgemein: True
+Minkowski (d0 = -i d_t): -i d_t f + L8 d8 f = 0 fuer f = S(c t) exp(-i c x8 (1/2 + T8)) F0: True
+I = +i: Kern E^(((-3*I)/2)*c*(t + x8)), Richtungen E^((-1/2*I)*c*(t - x8))
+I = -i: Kern E^(((3*I)/2)*c*(t - x8)), Richtungen E^((I/2)*c*(t + x8))
+Polarisation H318 (1 - i e8): R8.pol = i pol: True
+=== Teil C ===
+Symmetrien: 4
+  Z = 1; Vorzeichen (x0, x1..x7, x8) {1, 1, 1, 1, 1, 1, 1, 1, 1}; D -> 1 D; theta -> 1 theta; G -> 1 G; Fluss c -> 1 c
+  Z = 1; Vorzeichen (x0, x1..x7, x8) {-1, -1, -1, -1, -1, -1, -1, -1, -1}; D -> -1 D; theta -> 1 theta; G -> 1 G; Fluss c -> -1 c
+  Z = C; Vorzeichen (x0, x1..x7, x8) {1, 1, 1, 1, 1, 1, 1, 1, -1}; D -> 1 D; theta -> -1 theta; G -> -1 G; Fluss c -> -1 c
+  Z = C; Vorzeichen (x0, x1..x7, x8) {-1, -1, -1, -1, -1, -1, -1, -1, 1}; D -> -1 D; theta -> -1 theta; G -> -1 G; Fluss c -> 1 c
+K0 L(a) K0 = -R(a) fuer a = 1..15: True
