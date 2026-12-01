@@ -53,6 +53,20 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Vorzeichen von δ_CP: Welches gehört zum Zweig unserer Materie? (01.12.2026, Test H325/k552)
+Anlass: Weggabel 2 aus H324. **Urteil: trägt teilweise** (im Ergebnis nicht blind; blind waren die Polarzerlegung als Rechnung, die Abzählung
+und der Nachtrag). Die Frage ist im Bestand schon einmal beantwortet: H125 legt über die Quarks (Setzung S1, gemessenes J_CKM > 0)
+sin δ_PMNS < 0 fest, im vollen Modell 258,5°. Der neue Weg bindet δ_CP an die **Zeitrichtung des eigenen Zweigs**. Die Polarzerlegung ist
+eindeutig, G = −I·H mit I = R(e₈) und H positiv (3/2 auf dem Kern, ½ auf den Richtungen): Längs des Flusses S(θ) = exp(θG) laufen Kern und
+Richtungen bezüglich I mit positiver Frequenz, bezüglich ±L(e₈) gegensinnig. Aus dem reellen Feld liegt der Im-Baum bei θ = ±π/6, der
+Re-Baum bei ±π/3; die Zustände zu ±θ sind Zeitumkehr-Bilder. Die Richtungsphase ist bezüglich I gleich −θ/2. Mit dem ℂ-linearen Wörterbuch
+(H295) gibt das Modell k525 **sin δ_CP = −0,97989, δ_CP = 258,49°** relativ zur Zeit-Einheit, in beiden Zweigen und für beide Wahlen des
+Flavor-i (Lage (N), 1344/1344 Fälle). Nachtrag k552c: Das Vorzeichen hängt allein an δ_e = δ_I (gleiche Einheit i für Brannen-Phase und
+Feldphase); Lage und Matrix-Konvention fallen heraus. **Gesetzt bleiben:** (a) die Zeit des Zweigs läuft längs des Flusses von G aus dem
+reellen Feld (neu, Lesart aus H317/H324), (b) positive Frequenz legt i fest, (c) ℂ-lineares Wörterbuch. Die Übereinstimmung mit H125 hat die
+Zufallsquote ½. Register unverändert (Vorzeichen „not fixed by the model“, Kandidat 258,5° „mit H125“); die Vorhersage von H125 steht seit dem
+24.11.2026. OP4 bleibt offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md).
+
 ### Zeitrichtung: Ist der erste Stoß eine 50:50-Entscheidung? (01.12.2026, Test H324/k551)
 **Trägt teilweise** (Vorab d3a5418; überwiegend nicht blind, das Verhalten von G und die Registerzeilen im Spiegelzweig blind; Python mit Qiskit und Wolfram stimmen überein). Frage des Autors.
 - HS(0) ist schon die Überlagerung beider Drehsinne zu gleichen Teilen. Eine Überlagerung von +Stoß und −Stoß hat immer die Ladung null, ist also kein Stoß. Als Entscheidung durch einen HC längs der Laufrichtung gibt HS(0) für jede Stärke exakt ½ : ½; die zwei Ausgänge sind Zeitumkehr-Bilder.

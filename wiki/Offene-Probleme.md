@@ -487,6 +487,14 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Vorzeichen von δ_CP relativ zur Zeitrichtung, H325 (01.12.2026, trägt teilweise; im Ergebnis nicht blind):** H125 beantwortet das
+Vorzeichen über die Quarks (S1, J_CKM > 0 ⇒ sin δ_PMNS < 0). Ein zweiter Anker ist die Zeitrichtung des eigenen Zweigs: Die Polarzerlegung
+G = −I·H ist eindeutig, I = R(e₈), H = 3/2 (Kern) und ½ (Richtungen), also laufen Kern und Richtungen längs des Flusses von G bezüglich I mit
+positiver Frequenz. Relativ zu dieser Einheit gibt das volle Modell sin δ_CP = −0,97989 (258,49°), in beiden Zweigen gleich, dasselbe
+Vorzeichen wie H125 (Zufallsquote ½). Das Vorzeichen hängt allein an δ_e = δ_I (ℂ-lineares Wörterbuch, H295). Gesetzt bleiben: Zeit längs
+des Flusses von G aus dem reellen Feld (neu), positive Frequenz legt i fest, ℂ-lineares Wörterbuch. OP4 bleibt offen, das Register
+unverändert (k552, Gegenprobe k552b, Nachtrag k552c).
+
 **Erster Stoß als 50:50-Entscheidung, H324 (01.12.2026, trägt teilweise; überwiegend nicht blind):** Aus HS(0) gibt ein HC längs der
 Laufrichtung für jede Stärke exakt ½ : ½; die zwei Zweige sind bis auf das Vorzeichen von δ_CP nicht zu unterscheiden (24 Registerzeilen
 gleich). G ist unter der Zeitumkehr kovariant und bricht nur die Hand; HS(0) ist stabil. Der Bestand legt die Richtung nicht fest, und keine
