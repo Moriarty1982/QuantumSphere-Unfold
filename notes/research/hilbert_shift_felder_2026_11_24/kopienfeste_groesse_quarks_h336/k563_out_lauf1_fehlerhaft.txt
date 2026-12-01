@@ -1,0 +1,71 @@
+LAUF 1, FEHLERHAFT in Teil C/D: Das Gitter in 7,5-Grad-Schritten taeuschte eine endliche Wertemenge vor (K_q haengt nur an der Winkeldifferenz); K3 wurde deshalb faelschlich 'erfuellt' gemeldet. Die 'Kernwinkel' sind arctan von Rundungsrauschen (e8-Teil ist null). Berichtigt in k563_out.txt. Teil A und B unveraendert gueltig.
+=== Teil A: psi-feste Vektoren und quadratische Formen ===
+  farbiger Block: psi-feste Vektoren dim 0; psi-feste quadratische Formen dim 36 (von 78)
+  V1: psi-feste Vektoren dim 0; psi-feste quadratische Formen dim 4 (von 10)
+  V2: psi-feste Vektoren dim 0; psi-feste quadratische Formen dim 4 (von 10)
+  V3: psi-feste Vektoren dim 0; psi-feste quadratische Formen dim 4 (von 10)
+  Leptonblock H_n: psi-feste Vektoren dim 2; psi-feste quadratische Formen dim 4 (von 10)
+  farbiger Block: Formenraum bleibt unter jedem Tausch in sich (Rest 4.3e-14); fuenf Tausche gleich: Abweichung 4.3e-15; = Wirkung von C allein: 2.5e-15; J3 gegen Tausche: 1.7e-15; gerade 21, ungerade 15
+  V1: Formenraum bleibt unter jedem Tausch in sich (Rest 1.6e-15); fuenf Tausche gleich: Abweichung 1.3e-15; = Wirkung von C allein: 3.3e-16; J3 gegen Tausche: 3.3e-16; gerade 3, ungerade 1
+  V2: Formenraum bleibt unter jedem Tausch in sich (Rest 1.6e-15); fuenf Tausche gleich: Abweichung 1.3e-15; = Wirkung von C allein: 3.3e-16; J3 gegen Tausche: 3.3e-16; gerade 3, ungerade 1
+  V3: Formenraum bleibt unter jedem Tausch in sich (Rest 1.6e-15); fuenf Tausche gleich: Abweichung 1.3e-15; = Wirkung von C allein: 3.3e-16; J3 gegen Tausche: 3.3e-16; gerade 3, ungerade 1
+K1: erfuellt
+
+=== Teil B: Produkt zweier farbiger Felder ===
+  V1 x V1: Anteile Kern / Lepton-Richtung / farbig (Mittel ueber 200): 0.4895 / 0.5105 / 0.0000; farbig max 0.0e+00
+  V1 x V2: Anteile Kern / Lepton-Richtung / farbig (Mittel ueber 200): 0.0000 / 0.0000 / 1.0000; farbig max 1.0e+00; Anteil im dritten Raum V3: min 1.000000
+  V1 x V3: Anteile Kern / Lepton-Richtung / farbig (Mittel ueber 200): 0.0000 / 0.0000 / 1.0000; farbig max 1.0e+00; Anteil im dritten Raum V2: min 1.000000
+  V2 x V2: Anteile Kern / Lepton-Richtung / farbig (Mittel ueber 200): 0.5269 / 0.4731 / 0.0000; farbig max 0.0e+00
+  V2 x V3: Anteile Kern / Lepton-Richtung / farbig (Mittel ueber 200): 0.0000 / 0.0000 / 1.0000; farbig max 1.0e+00; Anteil im dritten Raum V1: min 1.000000
+  V3 x V3: Anteile Kern / Lepton-Richtung / farbig (Mittel ueber 200): 0.5076 / 0.4924 / 0.0000; farbig max 0.0e+00
+  Realteil von a b (relativ) ueber 300 Paare: min 0.0042, Mittel 0.4361  (generisch ungleich null)
+  Beispiel: Re(a b) = -1.355886, -<a,b> = -1.355886; e8-Teil -0.370756; Richtung (e7, e15) = (-1.110312, -0.119394); |a b|^2 - |a|^2|b|^2 = 0.0e+00
+  K_q(psi a, psi b) = K_q(a, b): groesste relative Abweichung 3.4e-14; K_q(b, a), K_q(a, -b) gegen K_q(a, b): 0.0e+00
+  Kernanteil (1, e8) von a b unter psi fest: groesste Abweichung 1.3e-15
+K2: erfuellt
+
+=== Teil C: K_q auf tauschfesten Feldern ===
+  X(m=1,k=1), V1: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(18.435), np.float64(20.556), np.float64(45.0), np.float64(135.0), np.float64(159.444)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 +0.0000, Richtung (+0.0000, -1.0000)
+  X(m=1,k=1), V2: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(18.435), np.float64(20.556), np.float64(45.0), np.float64(135.0), np.float64(159.444)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 -0.0000, Richtung (+0.0000, -1.0000)
+  X(m=1,k=1), V3: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(18.435), np.float64(20.556), np.float64(45.0), np.float64(135.0), np.float64(159.444)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 -0.0000, Richtung (+0.0000, -1.0000)
+  X(m=3,k=0), V1: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(18.435), np.float64(20.556), np.float64(45.0), np.float64(135.0), np.float64(159.444)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 -0.0000, Richtung (-0.0000, +1.0000)
+  X(m=3,k=0), V2: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(18.435), np.float64(20.556), np.float64(45.0), np.float64(135.0), np.float64(159.444)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +7.70e-34, e8 +0.0000, Richtung (-0.0000, +1.0000)
+  X(m=3,k=0), V3: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(18.435), np.float64(20.556), np.float64(45.0), np.float64(135.0), np.float64(159.444)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +1.23e-32, e8 +0.0000, Richtung (+0.0000, +1.0000)
+  X(m=3,k=1), V1: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(1.332), np.float64(3.318), np.float64(4.574), np.float64(6.71), np.float64(8.584)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 +0.0000, Richtung (+0.8660, -0.5000)
+  X(m=3,k=1), V2: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(1.332), np.float64(3.318), np.float64(4.574), np.float64(6.71), np.float64(8.584)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 -0.0000, Richtung (+0.8660, -0.5000)
+  X(m=3,k=1), V3: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(1.332), np.float64(3.318), np.float64(4.574), np.float64(6.71), np.float64(8.584)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 -0.0000, Richtung (+0.8660, -0.5000)
+  X(m=3,k=2), V1: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(2.663), np.float64(5.315), np.float64(5.377), np.float64(25.201), np.float64(90.0)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re -1.54e-33, e8 -0.0000, Richtung (-0.8660, -0.5000)
+  X(m=3,k=2), V2: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(2.663), np.float64(5.315), np.float64(5.377), np.float64(25.201), np.float64(90.0)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re -3.85e-34, e8 +0.0000, Richtung (-0.8660, -0.5000)
+  X(m=3,k=2), V3: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(2.663), np.float64(5.315), np.float64(5.377), np.float64(25.201), np.float64(90.0)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 +0.0000, Richtung (-0.8660, -0.5000)
+  X(m=5,k=2), V1: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(5.711), np.float64(6.34), np.float64(11.31), np.float64(26.565), np.float64(56.31)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +0.00e+00, e8 +0.0000, Richtung (+0.0000, -1.0000)
+  X(m=5,k=2), V2: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(5.711), np.float64(6.34), np.float64(11.31), np.float64(26.565), np.float64(56.31)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re -3.08e-33, e8 -0.0000, Richtung (+0.0000, -1.0000)
+  X(m=5,k=2), V3: K_q(a,b), a,b tauschfest: min 0.3333, max 9.949, verschiedene Werte 12 (Gitter 24^2), unendlich 24; Kernwinkel von a b: [np.float64(0.0), np.float64(5.711), np.float64(6.34), np.float64(11.31), np.float64(26.565), np.float64(56.31)]; a fest, b aus (-1)-Raum: min nan, verschiedene 0, unendlich 576
+      Sonderfaelle: K_q(a,a) = 0.333333; K_q(a, Jc a) = inf; K_q(a, -Jc a) = inf; K_q(Jc a, a) = inf; a (Jc a): Re +1.23e-32, e8 -0.0000, Richtung (+0.0000, -1.0000)
+K3 (ein Wert oder endlich viele, unabhaengig vom Tausch): erfuellt
+
+Abhaengigkeit: K_q gegen den Winkel chi zwischen a und b (beliebige a, b aus V1, nicht nur tauschfeste)
+  Re(a b)^2/|a b|^2 = cos^2 chi: groesste Abweichung 5.6e-16
+  e8-Anteil: min 0.0000, max 0.9961; Richtungs-Anteil: min 0.0004, max 0.9999
+  => K_q = 1/3 + (Richtungs-Anteil)/(6 cos^2 chi); zwei freie Groessen (chi und die Aufteilung des Imaginaerteils auf e8 und Richtung)
+
+=== Teil D: Zahl und Ladung ===
+  (endliche Wertemenge: Vergleich mit K_d, K_u)
+  Drehsinn von Jc: K_q(a, Jc a) = K_q(a, -Jc a) = K_q(Jc a, a) (siehe Sonderfaelle): K_q sieht die Ladung nicht.
+K4: nicht erfuellt
+
+=== Urteil nach Vorab-Regel ===
+K1 True, K2 True, K3 True, K4 False -> traegt teilweise
