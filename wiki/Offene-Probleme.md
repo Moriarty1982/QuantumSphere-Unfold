@@ -487,6 +487,12 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Kopplungsterm in der Feldgleichung, H330 (01.12.2026, widerlegt; teilweise nicht blind):** G_g = G + g·Ψ_k (Spiegel der eigenen
+Richtung; gesetzt) ist normerhaltend, lässt den Block jeder Kopie fest und hat die Frequenzen √(1 + g²) ± ½ bzw. √(¼ + g²) ± 1. K steigt
+höchstens auf 0,810; Down wird in einer von vier Fassungen erreicht, Up in keiner. Mit g an m₃/m₂ angepasst kein Doppeltreffer bei m₂/m₁
+(Up um Faktor 100 bis 500 daneben), Kontrolle ohne Unterschied. OP3 bleibt offen, das Register unverändert (k557, Gegenprobe k557b,
+Nachtrag k557c).
+
 **Massen über Spiegel und Lichtkoppler, H329 (01.12.2026, trägt teilweise nach Vorab-Regel; für Quarkmassen negativ):** Die Ablesung am
 gespiegelten Feld ist exakt b_k = Re z − cos φ_k (Kern gleich, Richtungsteil umgekehrt). Ein balancierter Koppler trennt Kern und Richtung.
 Kein fester Koppler der Liste (448 Kombinationen) trifft Up oder Down auf einen Faktor 2; Kontrolle an verschobenen Zielen 2,4 Treffer je

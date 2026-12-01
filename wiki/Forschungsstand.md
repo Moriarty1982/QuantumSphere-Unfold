@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Kopplung zwischen Feld und gespiegeltem Feld in der Feldgleichung (01.12.2026, Test H330/k557)
+Folgetest zu H329 nach Rückfrage beim Autor. **Urteil: widerlegt** (teilweise nicht blind). Modell (gesetzt, nicht im Bestand): Der Erzeuger
+der Entwicklung ist G_g = G + g·Ψ_k mit dem Spiegel der eigenen Richtung, Ψ_k = R(n_k) oder L(n_k); Feld aus dem reellen Feld an den festen
+Stellen θ = π/6 und π/3; Ablesung wie H247. Der Term ist wohldefiniert: schiefsymmetrisch, der Block V_k = span(1, e₈, n_k, e_{n_k+8}) bleibt
+fest, die Frequenzen 3/2 und ½ werden zu √(1 + g²) ± ½ (von rechts) bzw. √(¼ + g²) ± 1 (von links). K lässt sich über ⅔ heben, aber nur bis
+0,810. Down (0,73 bis 0,75) wird in einer von vier Fassungen erreicht, **Up (0,85 bis 0,89) in keiner**. Mit g an m₃/m₂ angepasst ist m₂/m₁
+für Up 1 bis 7 statt 506 bis 589; für Down gibt es zwei Einzeltreffer auf einen Faktor 2, an verschobenen Zielen im Mittel 1,5. Kein
+Doppeltreffer. Nachträglich: g = β trifft für Down das große Verhältnis und K, das kleine nicht (Faktor 3), an einem Nulldurchgang; grobe
+Zufallsquote 0,6, kein Hinweis. Bilanz H328 bis H330 in der Notiz: Der Spiegel ist ein Strukturbefund, für die Massen liefert er in zwei
+Lesarten nichts. OP3 bleibt offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lichtkopplung_feldgleichung_h330/Ergebnis_H330_Lichtkopplung_Feldgleichung.md).
+
 ### Massen im eigenen und im gespiegelten Sektor, Licht als Koppler (01.12.2026, Test H329/k556)
 Idee des Autors nach H328. **Urteil nach der Vorab-Regel: trägt teilweise; für die Quarkmassen negativ** (teilweise nicht blind). Der Bestand
 hat keine Regel „Licht koppelt zwei Sektoren“ für Massen; geprüft ist die Lesart „Ablesung am gespiegelten Feld“ mit sieben festen Kopplern.
