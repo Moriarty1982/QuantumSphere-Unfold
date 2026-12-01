@@ -1,0 +1,27 @@
+k546b_gegenprobe.wl, Wolfram Language (Kernel über den Wolfram-Dienst, 01.12.2026). Tatsächliche Print-Ausgaben, zweidimensionale
+Brüche und Potenzen in eine Zeile geschrieben. Rückgabewert: Null. Keine Meldungen.
+
+A gamma_L: -4 b^2/(-1 + b^4) = 1.3284204
+A cos theta_W: -2/(1 + b^2) + 2/(1 + b^4) = 0.29671414
+A sin^2 theta_W: 4 (b^2 + b^4)/((-1 + b^2) (1 + b^4)) = -2.0634125
+A sin 2theta_W: 8 b^4/(-1 + b^8) = -0.73499213
+A artanh: 1.2743375
+A Rest sin^2: 0; Rest sin 2theta: 0
+A m_tau: 1777.1342 MeV; Empfindlichkeit 0.4254878
+B Modellalter 13.9567 Mrd. Jahre; H0 t0 = 0.962046; z(Oklo) = 0.138318
+B t/t0: {0.869565, 0.426476, 0.239089, 0.156459, 0.0000265987, 3.40512*10^-16}
+B G1: x = -1.00731; beta: {0.623997, 0.880559, 0.959342, 0.981837, 0.866483, 0.00287966}
+B G3: x = 0.784721; beta: {0.4907, 0.257437, 0.146581, 0.0963183, 0.0000164255, 2.10276*10^-16}
+B G4: beta: {0.477744, 0.234308, 0.131357, 0.0859592, 0.0000146135, 1.87079*10^-16}
+B G5: beta: {0.631816, 1.28825, 2.29791, 3.51151, 20655.3, 1.61347*10^15}; beta = 1 bei z = 0.657711
+B G2 Zusatz: x = 0.00395234
+C S1 Uhren (1/Jahr): G1 1.50615*10^-10; G3 -1.17334*10^-10; G4 -1.49523*10^-10
+C S1 alpha: G1 {-0.321867, -2.65167, -4.86766, -6.49998, -2.42015, 0.805813}; G3 {0.198525, 0.664303, 0.761927, 0.787102, 0.805829, 0.805829}; G4 {0.236886, 0.68989, 0.770721, 0.790942, 0.805829, 0.805829}; G5 Oklo -0.360994; G2 CMB 0.0808165
+C S3 Uhren mu (1/Jahr): G1 -5.36495*10^-11; G3 4.17945*10^-11; G4 5.32603*10^-11
+C S3 ln v: G1 {-0.122848, -1.20738, -2.3083, -3.12377, -1.09372, 0.182729}; G3 {0.0666428, 0.173945, 0.181806, 0.182557, 0.182729, 0.182729}; G4 {0.0784486, 0.176701, 0.182134, 0.18262, 0.182729, 0.182729}; G2 CMB 0.0281556
+D S1: Uhren |x| < 6.68795*10^-8; Oklo (linear) |x| < 3.46757*10^-7
+D S3: Uhren |x| < 1.87757*10^-6; Quasar z=3 (linear) |x| < 7.33469*10^-6
+E Zaehlpostulat: 0.549405640974514; Fensterbreite d ln beta = 0.00129225; Zeitspanne bei |x| = 1: 17.8331 Mio. Jahre
+
+Vergleich mit k546_out.txt: alle Zahlen stimmen in den ausgegebenen Stellen überein (Reihenfolge der Epochen: Oklo, z = 1, 2, 3, 1100,
+Nukleosynthese). „ln v“ in S3 ist die Änderung von ln sin 2θ_W; k546 gibt daraus Δμ/μ = −Δ ln v, Δm_e/m_e = +Δ ln v, ΔG_F/G_F = −2 Δ ln v.

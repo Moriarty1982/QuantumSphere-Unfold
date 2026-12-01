@@ -22,6 +22,15 @@ Zwei gekoppelte Flavons können in einem elektroschwach eichinvarianten Zweifami
 
 Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche Seesaw-Matching den Überlapp beim Übergang zu niedrigeren Skalen. Im Beispiel mit illustrativen, unphysikalisch großen Yukawa-Kopplungen ($y_e\approx 0{,}02$ statt etwa $3\cdot10^{-6}$, ohne $\tau$) sinkt er von 0,3018 auf 0,3014; die eingestellte Kopplung $g$ verschiebt sich dabei von etwa 0,6965 auf 0,6953. Mit realistischen Yukawas ist der Lauf unterhalb der Schwelle verschwindend klein (Größenordnung $10^{-8}$); die Zahlen zeigen nur die Richtung, nicht die Größe. Alle Kopplungen sind auf den H9-Wert kalibriert, keine ist hergeleitet. Ein einzelnes schweres Neutrino gibt zudem nur ein massives leichtes Neutrino; das Register braucht zwei. Python und Wolfram stimmen bei den geprüften Formeln überein. Feldzuordnung, vollständige Rückwirkung und Einbettung in drei Familien bleiben offen. [Erkundung und Rechenausgaben](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/417472a62c9ebc5794b63cc6685e6e283de3cfb0/notes/research/op1_op4_variationsansatz/README.md).
 
+### OP1: Läuft β_sym mit der Zeit? (01.12.2026, Test H323/k546)
+**Trägt teilweise; teilweise nicht blind; Register unverändert.** Idee des Autors: β_sym ist vielleicht nur die heute gemessene Geschwindigkeit. Python und Wolfram stimmen überein.
+
+- Der Bestand hat keine Bewegungsgleichung für β(t). Notiert ist nur Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z), β fällt); gewählt ist Ausweg (a) (H96: Ω_M = β² nur heute).
+- Der Weinberg-Winkel hängt steil an β: d ln sin²θ_W/d ln β = −2,06. Ein Lauf auf kosmischer Zeitskala (Rate x = d ln β/d ln t von der Ordnung 1) verschiebt sin²θ_W um etwa 10⁻¹⁰ je Jahr.
+- Hängt α daran (g und v fest), liegt das beim 10⁷-Fachen der Atomuhren-Grenze und beim 10⁶-Fachen von Oklo; zulässig wäre |x| < 7·10⁻⁸. Hängen die Fermionmassen daran (α und m_Z fest), ist es das 5·10⁵-Fache; zulässig |x| < 2·10⁻⁶.
+- Nicht gebunden ist ein Lauf nur, wenn α und G_F fest bleiben und g genau mitläuft. Das wäre eine neue Setzung, ebenso die Bewegungsgleichung, die Zeit-Zuordnung und „Zählpostulat gilt nur heute“. Die Grenzen sind als Größenordnungen angesetzt.
+- Nachträglich: Mit β² = Ω_M(z) hätte die Massenformel H102 für z > 1,36 keine Lösung mehr. OP1 bleibt offen; die Wahl zwischen Ausweg (a) und (b) liegt beim Autor. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_lauf_h323/Ergebnis_H323_Beta_Lauf.md)
+
 ### OP1: Spin-Leiter der Zählregel (01.12.2026, Erkundung H321/k545)
 **Erkundung, kein Test; Register unverändert.** Plan mit Lesarten, Katalog und Schwelle vorab festgelegt; Python und Wolfram stimmen überein.
 - Schneidet man die Zählregel bei j_max ab, läuft β geometrisch auf β_sym zu: 0 (j = ½), 0,4754 (j ≤ 1), 0,5231, 0,5385, 0,5446, …; das Verhältnis der Zuwächse geht gegen 2^(−γ_L/√3) = 0,4741. Ab j_max = 9/2 liegt β im Fenster von m_W.
