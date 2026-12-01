@@ -1,0 +1,51 @@
+=== Teil A: der Stoss in S als Fluss S(theta) = exp(theta G) aus dem reellen Feld ===
+Kern: S(theta) 1 = cos(3 theta/2) - sin(3 theta/2) e8 (Rest 4.0e-16); Richtungen: S(theta) u(phi, n) = u(phi - theta/2, n) (Rest 4.0e-16)
+  mit Feldern U_k = u(2 pi k/3 - delta, n_k) (H293) ist delta = +theta/2; Kernwinkel = -3 theta/2 = -3 delta
+C-Bild: C S(theta) [1; u(2 pi k/3, n)] = S(-theta) [1; u(-2 pi k/3, n)] (Rest 0.0e+00): Zustand nach -theta = Spiegel des Zustands nach +theta, Kopien 1 und 2 umbenannt
+  Im-Baum: theta = +30 Grad: Kernwinkel -45.0 Grad, delta = +15.0 Grad; Wurzeln a_k = Re z + cos(delta + 2 pi k/3): [0.       0.448288 1.673033], K = 0.666667
+  Im-Baum: theta = -30 Grad: Kernwinkel +45.0 Grad, delta = -15.0 Grad; Wurzeln a_k = Re z + cos(delta + 2 pi k/3): [-0.        0.448288  1.673033], K = 0.666667
+  Re-Baum: theta = +60 Grad: Kernwinkel -90.0 Grad, delta = +30.0 Grad; Wurzeln a_k = Re z + cos(delta + 2 pi k/3): [-0.866025 -0.        0.866025], K = nan
+  Re-Baum: theta = -60 Grad: Kernwinkel +90.0 Grad, delta = -30.0 Grad; Wurzeln a_k = Re z + cos(delta + 2 pi k/3): [-0.866025  0.        0.866025], K = nan
+  beide Baeume liegen auf demselben Fluss, bei demselben Vorzeichen von theta (pi/6 und pi/3)
+
+=== Teil B: Polarzerlegung G = -I H ===
+Reste: G + I H: 0.0e+00; I orthogonal: 0.0e+00; I^2 + 1: 0.0e+00; [I, H]: 0.0e+00
+  |I - (+L(e8))| = 7.5e+00
+  |I - (-L(e8))| = 2.8e+00
+  |I - (+R(e8))| = 0.0e+00
+  |I - (-R(e8))| = 8.0e+00
+Spektrum von H: Kern [1.5 1.5], Richtungen [np.float64(0.5)]; Kopplung Kern-Richtungen 0.0e+00
+S(theta) = exp(-theta I H) (Rest 0.0e+00): fuer wachsendes theta laufen Kern und Richtungen bezueglich I mit positiver Frequenz (3/2 und 1/2)
+Vergleich der vier Einheiten: G = -I' H' mit H' = I' G
+  I' = +L(e8): Frequenz im Kern +1.50, auf den Richtungen -0.50  -> gegensinnig
+  I' = -L(e8): Frequenz im Kern -1.50, auf den Richtungen +0.50  -> gegensinnig
+  I' = +R(e8): Frequenz im Kern +1.50, auf den Richtungen +0.50  -> beide positiv
+  I' = -R(e8): Frequenz im Kern -1.50, auf den Richtungen -0.50  -> beide negativ
+Spiegel: C G C = -G; Polarfaktor von -G: I_Spiegel = -I (Rest 0.0e+00). Im Spiegelzweig laeuft der Fluss mit -theta; seine positive Einheit ist -I.
+
+=== Teil C: Phase der Richtungen im Zustand nach +theta, in Einheiten von I und von -I ===
+  bezueglich I = R(e8): U = exp(delta M) U(0) mit delta = -15.0000 Grad (theta/2 = 15.0 Grad)
+  bezueglich -I = L(e8) auf den Richtungen: U = exp(delta M) U(0) mit delta = +15.0000 Grad (theta/2 = 15.0 Grad)
+  Kern bezueglich I: Winkel -45.0 Grad (= -3 theta/2); Kern und Richtungen laufen bezueglich I gleichsinnig
+
+=== Teil D: Woerterbuch zur Matrix (Pruefgleichung H269/H293, eigene Fassung) ===
+Lagen: 7 Geraden, 28 Tripel ohne Gerade; Faelle (N): 1344, (G): 336
+  Zustand nach +pi/6, Flavor-i = I = R(e8): (N) {'[-1]': 1344};  (G) {'[1]': 336}
+  Zustand nach +pi/6, Flavor-i = -I: (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  Spiegelzustand nach -pi/6, Flavor-i = I = R(e8): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+  Spiegelzustand nach -pi/6, Flavor-i = -I: (N) {'[-1]': 1344};  (G) {'[1]': 336}
+  (Flavor-i wirkt in der Pruefgleichung auf Stroeme, die auf den Richtungen liegen; dort ist I = R(e8) = -L(e8) = -2G)
+
+Registermodell k525 mit (sign(delta_e), s) aus dem Woerterbuch; delta_e und J in Einheiten des jeweiligen Flavor-i, dann umgerechnet auf I
+  Zustand nach +pi/6, Flavor-i = I = R(e8): sign(delta_e) = -1, s = sigma = -1; sin2 th12 = 0.30405, sin2 th13 = 0.02180, |U_e1|^2 = 0.6808; sin delta_CP (Flavor-i) = -0.979888; bezueglich der Zeit-Einheit des Zweigs: sin delta_CP = -0.979888, delta_CP = 258.49 Grad
+  Zustand nach +pi/6, Flavor-i = -I: sign(delta_e) = +1, s = sigma = +1; sin2 th12 = 0.30405, sin2 th13 = 0.02180, |U_e1|^2 = 0.6808; sin delta_CP (Flavor-i) = +0.979888; bezueglich der Zeit-Einheit des Zweigs: sin delta_CP = -0.979888, delta_CP = 258.49 Grad
+  Spiegelzustand nach -pi/6, Flavor-i = I = R(e8): sign(delta_e) = +1, s = sigma = +1; sin2 th12 = 0.30405, sin2 th13 = 0.02180, |U_e1|^2 = 0.6808; sin delta_CP (Flavor-i) = +0.979888; bezueglich der Zeit-Einheit des Zweigs: sin delta_CP = -0.979888, delta_CP = 258.49 Grad
+  Spiegelzustand nach -pi/6, Flavor-i = -I: sign(delta_e) = -1, s = sigma = -1; sin2 th12 = 0.30405, sin2 th13 = 0.02180, |U_e1|^2 = 0.6808; sin delta_CP (Flavor-i) = -0.979888; bezueglich der Zeit-Einheit des Zweigs: sin delta_CP = -0.979888, delta_CP = 258.49 Grad
+Vorzeichen von sin delta_CP bezueglich der Zeit-Einheit: [-1] (ein Wert = eindeutig)
+Kontrolle falsche Orientierung (s = -sigma): sin2 th13 = 0.01012, |U_e1|^2 = 0.6490 (verworfener Zweig, wie H268)
+
+=== Teil E: Vergleich (kein Kriterium) ===
+H125 (Anker Quarks, Setzung S1, J_CKM > 0 gemessen): sin delta_PMNS < 0
+H325 (Anker Zeitrichtung des Zweigs): sin delta_PMNS < 0
+Umgekehrt gelesen: Anker Z + H125 Stufe A (J_PMNS = -J_CKM unter S1) => sign(J_CKM) = + (Messung: +)
+Zufallsquote fuer die Uebereinstimmung eines einzelnen Vorzeichens: 1/2

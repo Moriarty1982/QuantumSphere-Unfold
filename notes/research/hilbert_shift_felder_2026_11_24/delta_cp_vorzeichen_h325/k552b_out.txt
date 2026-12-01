@@ -1,0 +1,28 @@
+k552b_gegenprobe.wl, Wolfram-MCP-Kern, 01.12.2026 (Print-Ausgaben; Rueckgabewert Null; keine Meldungen).
+Hinweis: Im ersten Lauf stand die Zeile zu Teil C ohne FullSimplify (langer, nicht vereinfachter Ausdruck); die Zeile wurde mit
+FullSimplify einzeln neu gerechnet, das Skript entsprechend angepasst. Alle anderen Zeilen stammen aus dem ersten Lauf.
+=== Teil A ===
+S(t) 1 = cos(3t/2) - sin(3t/2) e8: True
+S(t) u(phi, e3) = u(phi - t/2, e3): True
+C S(t) u(phi, n) = S(-t) u(-phi, n): True
+Kernwinkel bei t = Pi/6 und Pi/3: {-Pi/(4 Degree), -Pi/(2 Degree)} Grad   (= -45, -90)
+=== Teil B ===
+H = R8.G symmetrisch: True; G = -R8.H: True; R8^2 = -1: True; [R8, H] = 0: True
+Eigenwerte von H: {{3/2, 2}, {1/2, 14}} (positiv definit: Polarzerlegung eindeutig, I = R8)
+H auf Kern (1, e8): {3/2, 3/2}; auf Richtungen (Diagonale): {1/2}
+  I' = +L8: Frequenz Kern 3/2, Richtungen -1/2
+  I' = -L8: Frequenz Kern -3/2, Richtungen 1/2
+  I' = +R8: Frequenz Kern 3/2, Richtungen 1/2
+  I' = -R8: Frequenz Kern -3/2, Richtungen -1/2
+C R8 C = -R8: True; C H C = H: True
+=== Teil C ===
+delta bezueglich R8: -15 Grad; bezueglich L8: 15 Grad
+=== Teil D (Pruefgleichung, exakt, je ein Fall) ===
+e1 e2: Position des Produkts {{4}}
+(N) e1,e2,e4, Zustand +Pi/6, Flavor-i = R8: {sigma, lambda} = {{-1, 2}}; Flavor-i = -R8: {{1, 2}}
+(N) Spiegelzustand -Pi/6, Flavor-i = R8: {{1, 2}}; Flavor-i = -R8: {{-1, 2}}
+(G) e1,e2,e3, Zustand +Pi/6, Flavor-i = R8: {{1, 2}}; Flavor-i = -R8: {{-1, 2}}
+=== Teil D (Mischungsmodell, eigene Rechnung wie k551b) ===
+Spalten: sin2 th12, sin2 th13, |U_e1|^2, sin delta_CP, delta_CP in Grad
+(delta_e < 0, s = -1), Zustand +, Flavor-i = Zeit-Einheit I: {0.30404559, 0.021796673, 0.680785, -0.97988767, 258.4894}
+(delta_e > 0, s = +1), Zustand +, Flavor-i = -I:              {0.30404559, 0.021796673, 0.680785, 0.97988767, 101.5106}  (bezueglich I: Vorzeichen umkehren)
