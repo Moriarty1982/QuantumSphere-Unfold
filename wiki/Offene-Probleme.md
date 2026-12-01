@@ -487,6 +487,12 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Frame-Tausch auf dem farbigen Block, H335 (01.12.2026; trägt teilweise):** Der Tausch der Feldgleichung ist bei den Quarks nicht
+gebrochen (exakte Spiegelung auf jedem der drei Bilder aus H328). Er bindet K nur über den Kern, den der Kopienwechsel ψ fest lässt; die
+Bilder haben keinen solchen Anteil, ihre feste Achse hängt an der Kopie (45°, 105°, 165°). Keine Zahl für K_d, K_u; der Tausch vertauscht
+mit der Ladung und trennt Up und Down nicht. Berichtigt die Begründung von H178. Offen: kopienfeste Größe der Quarks und ein
+ladungsungerader Term. OP3 und OP4 offen (k562, Gegenprobe k562b, Nachtrag k562c).
+
 **Mechanismus für K = ⅔, ¾, 8/9, H334 (01.12.2026, Erkundung; nichts gefunden):** Die Reihe ist gleichbedeutend mit T = 1 − t/5
 (T = 1/(3K − 1); t = 0, 1, 2 = dreifache Ladung modulo 1). Einzige exakte Gerade unter 50 Prüfungen, aber 23 % der Paare einfacher Brüche
 haben eine solche; die 5 kommt im Bestand nur als Zählung vor. Up und Down unterscheidet im Bestand nur die Ladung. Kein Mechanismus;
