@@ -136,62 +136,62 @@ claude mcp add qsc-qam-research -- python mcp/qam_research_server.py
 receipt on the full server; continuous integration runs it together with `qam.tools.test_research_mcp`. Passing these
 checks is bookkeeping; OP1–OP5 stay open.
 
-## Local QAM language model
+## Typed QAM tools
 
-`qam_local_llm_server.py` exposes one read-only tool over MCP stdio. Any
-LLM host that can launch a local MCP subprocess can call
-`ask_qam(question, companion_version="v5.8.0")`. The bridge verifies the
-versioned evidence from the frozen prediction register and the sealed boot
-kernel before sending a small selection of entries to a local Ollama model.
-The caller receives a short generated answer alongside the kernel hash,
-verification status, evidence references, and guards supplied by the bridge.
-This keeps the source excerpts and model prompt out of the caller's context.
+`qam_typed_server.py` exposes three tools over MCP stdio. The client calls
+a tool with named, typed arguments and receives structured data or an MMA
+receipt summary. The server builds MML requests from the allowed operations.
+The tools run directly in Python and need no local language model.
 [MCP stdio specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#stdio)
 
-The bridge supports Companion releases v5.6.0 through v5.8.0. It uses
-`kernel-v1` to trace the v5.6.0 register to its premises and `kernel-v5`
-for v5.7.0. For v5.8.0 it uses `kernel-v5`, checks the frozen register hash
-and QAM record, and reports `register_only` because full premise tracing
-requires `kernel-v6`.
-Keep these fields together when quoting a generated answer.
-The tool covers frozen register entries and selected kernel premises.
-Use the QAM database and MMA tools for stored receipts and MML calculations.
-For detailed register checks use the tools in the preceding section. [Secure boot](../qam/boot/README.md#kernel-versions)
+| Tool | Purpose |
+|---|---|
+| `get_release_boot(companion_version="v5.8.0")` | Check the release's frozen register and assigned Secure Boot kernel. |
+| `get_release_entry(entry_id, companion_version="v5.8.0")` | Check an exact prediction entry in the frozen register. Reports `found`, `not_found` or `verification_failed`. |
+| `run_framework_operation(request)` | Build and run one MML operation against the fixed [example framework context](../scripts/qsc_audit/examples/framework_context.json). Returns a compact MMA receipt summary. |
 
-Install the MCP SDK as described above and the repository's store dependencies.
-Start Ollama, then pull the default model. [Ollama setup](https://docs.ollama.com/quickstart) · [Qwen3 4B](https://ollama.com/library/qwen3:4b)
+Supported releases are v5.6.0, v5.7.0 and v5.8.0. The v5.6.0 register is
+traced with `kernel-v1` and the v5.7.0 register with `kernel-v5`. For v5.8.0,
+the check verifies the frozen register and QAM record and reports
+`register_only` with `kernel-v5`. Full premise tracing for v5.8.0 requires
+`kernel-v6`. [Secure Boot](../qam/boot/README.md#kernel-versions)
 
-```sh
-python -m pip install -r qam/store/requirements.txt
-ollama pull qwen3:4b
-```
+The `request` object selects one of the following operations.
+
+| `operation` | Additional fields |
+|---|---|
+| `export` | None |
+| `mask_union` | `universe`, `left`, `right` |
+| `mask_complement` | `universe`, `left` |
+| `contract` | `left_object`, `left_index`, `right_object`, `right_index` |
+
+For example, pass `{"entry_id":"H227-sum-mnu","companion_version":"v5.8.0"}`
+to `get_release_entry`, or pass
+`{"request":{"operation":"mask_union","universe":"readout_menu","left":1,"right":2}}`
+to `run_framework_operation`. The server runs MMA in memory and returns
+the status, receipt hash, errors, obligations, declared guards and a
+compact result. Use the full server's `run_qam_mml` tool for saved MML
+requests and persistent receipts.
+
+Install the MCP SDK as described above and the repository's store dependencies
+with `python -m pip install -r qam/store/requirements.txt`.
 
 Point the MCP host at the server script in a full clone. For hosts using
 `mcpServers` JSON, replace the example path with the path in your clone.
+Existing local configurations for `ask_qam` can switch to this server.
 
 ```json
 {
   "mcpServers": {
-    "qsc-qam-local-llm": {
+    "qsc-qam-typed": {
       "command": "python",
-      "args": ["-B", "C:/path/to/QuantumSphere-Unfold/mcp/qam_local_llm_server.py"]
+      "args": ["-B", "C:/path/to/QuantumSphere-Unfold/mcp/qam_typed_server.py"]
     }
   }
 }
 ```
 
-The MCP subprocess connects to Ollama on `127.0.0.1:11434`. Optional
-environment variables `QSC_OLLAMA_MODEL` and `QSC_OLLAMA_PORT` select an
-installed local model and the loopback port. A sample tool request is
-`{"question":"What is the predicted sum of neutrino masses?","companion_version":"v5.8.0"}`.
-The result reports `answered`, `no_evidence`, `verification_failed`,
-`model_unavailable`, or `invalid_request` as appropriate. An empty or
-overlong question returns `invalid_request`. For a service hosted elsewhere, the MCP
-host must be able to launch this local subprocess or connect through its own
-gateway.
-
-Run `python -B mcp/check_local_llm_stdio.py` to check MCP with an Ollama test
-server. Add `--live` to check the installed local model.
+Run `python -B mcp/check_typed_stdio.py` to verify the tools over MCP stdio.
 
 ## Local batch server for Codex
 
