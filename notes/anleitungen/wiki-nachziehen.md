@@ -27,6 +27,8 @@ Zusammenfassung sagt.
   sondern als korrigiert markieren.
 - Formeln: `$…$` inline, `$$` auf eigenen Zeilen. In Tabellen Ausdrücke mit `|` oder `_` als Backtick-Mathe
   (`` $`...`$ ``). Keine Formelbilder.
+- Operatornamen wie diag, sgn und sech für die Wiki-Vorschau mit `\mathrm{...}` setzen. Für einen schmalen
+  Abstand vor unklammertem Argument `\thinspace{}` verwenden.
 - Technische Hinweise in eingerückte **Anmerkungen für LLMs und Quellenprüfung** (EN: **Note for LLMs and source checking**).
 - Deutsch zuerst, dann die englische Begleitseite inhaltsgleich (Fundstellen, Voraussetzungen, Status).
 - Keine dauerhaften PDF-Seitenzahlen; Labels und Abschnittstitel verwenden. Für reproduzierbare Angaben vollen Commit verlinken.

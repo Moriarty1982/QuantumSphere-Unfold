@@ -3106,7 +3106,7 @@ Berichtigungen r23, r24 und r29 typisiert. Der Hauptkorpus wird nicht umgeschrie
 | 5. Richtung der Kaskade | „die Kaskade projiziert alles zurück zu $z^-=0$“ | offen |
 
 - **Die Koordinate läuft von R nach P (r22.2, Lesart):** bei $z^-=0$ der reine Zustand, bei $z^-\to\infty$ der maximal gemischte. Das ist
-  dieselbe Linie wie die Rapidität in r21.8, mit derselben Funktion $\operatorname{sech} 2\eta$. Der Hauptkorpus benutzt $z^-$ aber mit
+  dieselbe Linie wie die Rapidität in r21.8, mit derselben Funktion $\mathrm{sech}\thinspace{}2\eta$. Der Hauptkorpus benutzt $z^-$ aber mit
   wechselnder Skala.
 - **Der Kollapszustand als Nullzustand ist das Horizont-Ende (r22.3).** Der Name steht bei $z^-=0$ (dort R), seine Hauptrolle als
   invariantes Objekt gehört zu P, und P liegt in der Koordinate des Hauptkorpus beim Horizont. Das passt zum Kern als Schatten eines
@@ -3208,7 +3208,7 @@ Vertreter:
 | nicht lichtartig | Bezugsframe R (E ∥ B, reiner Zustand, r24.3) | $`\phi = 1`$ | durch einen endlichen Boost |
 | lichtartig | Photonpunkt P | $`\phi = 0`$ in jedem Frame | durch Boosts nur im Grenzwert |
 
-Für die Rapidität des Boosts nach R gilt $\phi = \operatorname{sech} 2\eta_R$; R und P sind die beiden Enden einer
+Für die Rapidität des Boosts nach R gilt $\phi = \mathrm{sech}\thinspace{}2\eta_R$; R und P sind die beiden Enden einer
 Rapiditätslinie ($\eta_R = 0$ und $\eta_R = \infty$). Entlang des Nullaugenblicks divergiert $\eta_R$: Die freie Zeitentwicklung
 erreicht in endlicher Zeit, was Boosts erst bei unendlicher Rapidität erreichen. Anteile, Score und der Wert des Bodens sind
 Auslesungen eines Frames über dieser Ja/Nein-Ebene.
@@ -4333,7 +4333,7 @@ Frame-Abbildung als eigene Prüfpflicht sichtbar. Keine OP-Schließung.
 Das normierte gerade Profil aus $\Xi(t)=\xi(1/2+it)$ liegt bei der im
 Paper genannten Paritätsinstanz vollständig im geraden HC-Sektor:
 $\langle R\rangle=1$, bedingt also $K=1/3$. Eine Vorzeichenauslesung
-$Sf(t)=\operatorname{sgn}(t)f(t)$ liefert zwar Balance, ist aber ein anderer
+$Sf(t)=\mathrm{sgn}(t)f(t)$ liefert zwar Balance, ist aber ein anderer
 Operator. Ein gemeinsamer Basiswechsel von Zustand und Operator ändert
 den Erwartungswert nicht.
 
@@ -4358,7 +4358,7 @@ Die beschränkte R/S-Unschärferelation bleibt gültig. Keine OP-Schließung.
 ### Arithmetischer Operator und Start von 5.0.0-draft (11.11.2026)
 
 Die gemeinsame Zeta-/Unschärferoute wurde konkretisiert: Für $\sigma>1$
-liefert $a_\sigma(t)=\operatorname{Im}(\zeta'/\zeta)(\sigma+it)$ einen
+liefert $a_\sigma(t)=\mathrm{Im}(\zeta'/\zeta)(\sigma+it)$ einen
 reellen ungeraden, aus Primzahlpotenzen bestimmten Multiplikator.
 Der beschränkte selbstadjungierte Operator $A_\sigma$ antikommutiert
 mit der Parität $R$. Die Robertson-Relation ist damit arithmetisch
@@ -4399,7 +4399,7 @@ Pflichten. Auch die Wurzelauslesung ist zusätzlich zu prüfen: In der
 vorhandenen quadratischen Zwei-Moden-Vergleichsauslesung liefert der
 Zustand $(1,i)/\sqrt2$ trotz HC-Balance $K=1/3$.
 
-Wird deren Zwei-Moden-Basis ausdrücklich mit $J=\operatorname{diag}(1,-1)$
+Wird deren Zwei-Moden-Basis ausdrücklich mit $J=\mathrm{diag}(1,-1)$
 identifiziert, gilt für jede balancierte Eingabe und positive Auslesung
 sogar $K\leq5/9$. Diese scharfe Schranke betrifft genau diese zusätzliche
 Identifikation und dieses Wurzelgesetz; sie ist kein allgemeines Koide-Verbot.
@@ -4420,7 +4420,7 @@ Reparatur durch diese Basisrotation ist daher ausgeschlossen; die
 bekannten eingeschränkten positiven Phasenkammern bleiben möglich.
 
 Schon für ein antipodales Zustandspaar mit Auslesungen $cI_3\pm D$,
-$c>0$ und $\operatorname{Tr}D=0$, gilt: Sind beide positiv, so ist
+$c>0$ und $\mathrm{Tr}\thinspace{}D=0$, gilt: Sind beide positiv, so ist
 $K\leq5/9$. Beide können also nicht zugleich positive Koide-Zweige
 sein. Ein Mechanismus für balancierte Auswahlzustände benötigt zusätzlich
 eine native Entscheidung für einen zulässigen Zweig oder eine andere
@@ -4450,7 +4450,7 @@ Spektralauswahl folgt weder aus Zeta noch aus der Unschärferelation allein.
 Für den vorhandenen ungeraden Zeta-Multiplikator $a(t)$ bei $\sigma>1$
 lässt sich die Alternative konkret ausführen. Mit
 $f(t)=N a(t)^2e^{-t^2}$ und
-$\psi=(f+i\operatorname{sgn}(a)f)/\sqrt2$ entsteht ein normiertes
+$\psi=(f+i\mathrm{sgn}(a)f)/\sqrt2$ entsteht ein normiertes
 Paket im positiven kontinuierlichen Spektralraum von $T=-iRA$.
 Es ist HC-balanciert, ohne ein verbotener normierbarer Eigenzustand zu sein.
 
@@ -5582,16 +5582,16 @@ Erkundung $\eta$, ohne Datenvergleich:
   $\mathfrak{su}(2)_{\text{Leptonen}}\oplus\mathfrak{su}(2)_{\text{Quarks}}$, und die $R_g$ der Hurwitz-Einheiten sind
   erst mit $\bar g$ auf dem farbigen Teil eine Darstellung von $2T$. Jede Teilchenart ($\nu$, $e^+$, $u$, $\bar d$) ist
   ein Dublett (Casimir $3/4$): Die zwei Generationen sind ein Dublett einer nativen, farb- und ladungsneutralen
-  Familien-$\mathfrak{su}(2)$. $\psi$ wirkt darauf als Drehung von $\operatorname{Im}\mathbb H_n$ um $e_8$ um $120^\circ$.
+  Familien-$\mathfrak{su}(2)$. $\psi$ wirkt darauf als Drehung von $\mathrm{Im}\thinspace{}\mathbb H_n$ um $e_8$ um $120^\circ$.
   Mit einer Hurwitz-Einheit als Zyklus und einem $\psi$-Eigenzustand als Bezug entsteht der Oktant in seiner ersten
   Form ($\rho^2=1/2$, $K=2/3$, $\pi/4$). Ein Majorana-Bilinear des Dubletts ist symmetrisch und damit ein Vektor in
-  $\operatorname{Im}\mathbb H_n$ ohne Singulett; ein Dirac-Term darf familienblind sein. Einschränkungen: Eine
+  $\mathrm{Im}\thinspace{}\mathbb H_n$ ohne Singulett; ein Dirac-Term darf familienblind sein. Einschränkungen: Eine
   $U(2)$ je Teilchenart folgt für zwei Generationen schon aus dem Schur-Lemma, neu ist nur die Realisierung durch eine
   native Operation. Die Generationen sind ein Dublett und keine drei Achsen; es bleiben zwei Generationen (K28), und
   das Dublett tragen alle Teilchenarten, nicht nur der Majorana-Block. Alles erbt die Guards von CT-003. Koide ist
   nicht hergeleitet.
 - Majorana-Vektor auf $N$ (14.11., Erkundung, nicht blind): Eine symmetrische Form auf $N$ ist $M=(m\cdot\sigma)\varepsilon$
-  mit $m\in\mathbb C^3$ in $\operatorname{Im}\mathbb H_n$. Die native Bilinearform von $\mathbb S$ verschwindet auf $N$.
+  mit $m\in\mathbb C^3$ in $\mathrm{Im}\thinspace{}\mathbb H_n$. Die native Bilinearform von $\mathbb S$ verschwindet auf $N$.
   Kurze native Wörter aus $L_a,R_a$ geben nur reelle Richtungen entlang $e_8$ oder senkrecht dazu, also zwei gleiche
   Massen. Allgemein: reelle Richtung heißt zwei gleiche Massen, Nullvektor heißt eine Masse. $\psi$-Invarianz lässt
   nur $M_{11}$ zu (ein massives, ein masseloses Neutrino); Invarianz unter einer Hurwitz-Einheit gibt die
@@ -5602,11 +5602,11 @@ Erkundung $\eta$, ohne Datenvergleich:
   mit $\psi\oplus1$ und Weg B, $\mathbb O^3$ mit dem Slotzyklus $\tau$. Im farbigen Teil sind beide dieselbe
   $\mathbb Z_3$-Darstellung (Vielfachheiten $(6,6,6)$ für $1,\omega,\bar\omega$); für $u$ und $\bar d$ stimmt
   „Dublett plus Singulett“ also mit Weg B überein. Im neutralen Teil steht $(4,1,1)$ gegen $(2,2,2)$: Die Ebene
-  $\operatorname{span}(1,e_8)$, an der $Q_*$ und der $\psi$-feste Neutrinozustand hängen, ist unter $\psi$ fest und hat
+  $\mathrm{span}(1,e_8)$, an der $Q_*$ und der $\psi$-feste Neutrinozustand hängen, ist unter $\psi$ fest und hat
   in $\mathbb O^3$ kein Gegenstück. Die $e_8$-Ladung lässt sich nicht $\tau$-symmetrisch auf drei Plätze setzen (die
   Paarkopplung ist eine Spiegelung, $A^2=-1$ ist dann unlösbar); $Q_*$ ist eine Paarstruktur. Weg B hat dagegen ein
   $\tau$-symmetrisches $2+1$ für alle Teilchenarten: symmetrische Slot-Mode als Singulett, Dublett $(\omega,\bar\omega)$
-  mit $\tau=\operatorname{diag}(\omega,\bar\omega)\in SU(2)$. Dort fehlt der magische Winkel: Die native Slotgruppe
+  mit $\tau=\mathrm{diag}(\omega,\bar\omega)\in SU(2)$. Dort fehlt der magische Winkel: Die native Slotgruppe
   $S_3$ ist auf der Bloch-Kugel eine Diedergruppe mit zweizähligen Achsen senkrecht zur dreizähligen, ein reeller
   Slot-Vektor gibt $K=1/2$. Die Wege sind komplementär: Weg A hat $2T$ und den Bezug, aber zwei Generationen; Weg B
   hat drei Generationen und den Zyklus, aber nur $S_3$. Es fehlt eine zweizählige Achse unter dem magischen Winkel auf
@@ -5623,10 +5623,10 @@ Erkundung $\eta$, ohne Datenvergleich:
   etwa die Jordan-Algebra mit $F_4$. Koide ist nicht hergeleitet; OP3/OP4 bleiben offen.
 - Fourier-Transformation der Slots (14.11., Erkundung, **nicht blind**, Ziel bekannt): Die Lücke aus r13.6 ist auf eine
   benennbare Operation zurückgeführt. Die diskrete Fourier-Transformation $F$ der drei Slots ist die gleichgewichtete
-  Summe der neun monomialen Operationen $\tau^aD^b$ (Zyklus $\tau$, Uhr $D=\operatorname{diag}(1,\omega,\omega^2)$), alle
+  Summe der neun monomialen Operationen $\tau^aD^b$ (Zyklus $\tau$, Uhr $D=\mathrm{diag}(1,\omega,\omega^2)$), alle
   Koeffizienten vom Betrag $1/3$. $F^2$ ist die Vertauschung zweier Slots, also der Slotteil der nativen Operation
   $\rho$, und zerlegt den Slotraum in ein gerades Dublett und ein ungerades Singulett. Auf dem Dublett erzeugen $F$
-  und die Phase $S=\operatorname{diag}(1,\omega,\omega)$ die Gruppe $2T$; zwischen ihren Achsen ist
+  und die Phase $S=\mathrm{diag}(1,\omega,\omega)$ die Gruppe $2T$; zwischen ihren Achsen ist
   $|\cos|=1/\sqrt3$, weil $\langle e_0|F|e_0\rangle=1/\sqrt n$ mit $n=3$ Slots. Die Bahn eines $F$-Eigenzustands,
   etwa des Fourier-festen Slot-Vektors $(1+\sqrt3,1,1)$, unter $S$ gibt $\rho^2=1/2$, $K=2/3$, $\pi/4$ und
   $\tan(\theta/2)=2\sin(\pi/12)$. Nur für $n=3$ ist der gerade Teil ein Qubit mit einem Singulett daneben. Angenommen
