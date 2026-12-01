@@ -30,7 +30,7 @@ Ein erster Test dieser Skizze (H48) zeigt eine Grenze: In der einfachsten Redukt
 
 ## OP1: Woher kommt $\beta_{\mathrm{sym}}$?
 
-**Gemeinsame Erkundung mit OP4 (30.11.2026).** Ein Potential für zwei gekoppelte Flavons wählt unter benannten Kopplungen ein stabiles Vakuum. Die Identifikation seiner neutralen Komponenten mit $B$ und $\sqrt{E^2-B^2}$ sowie die Kalibrierung auf den Registerwert bleiben Eingaben. Damit ist der Versatz im Modell reproduzierbar. Seine Herkunft aus dem Companion bleibt offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/417472a62c9ebc5794b63cc6685e6e283de3cfb0/notes/research/op1_op4_variationsansatz/README.md).
+**Gemeinsame Erkundung mit OP4 (30.11.2026).** Ein Potential für zwei gekoppelte Flavons wählt unter benannten Kopplungen ein stabiles Vakuum. Die Identifikation seiner neutralen Komponenten mit $B$ und $\sqrt{E^2-B^2}$ sowie die Kalibrierung auf den Registerwert bleiben Eingaben. Der Versatz wird im Modell damit nur durch Kalibrierung reproduziert, nicht hergeleitet; jede Modellstufe hat einen freien Parameter, der auf denselben Zielwert gesetzt wird (Prüfung 01.12.2026). Seine Herkunft aus dem Companion bleibt offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/417472a62c9ebc5794b63cc6685e6e283de3cfb0/notes/research/op1_op4_variationsansatz/README.md).
 
 $\beta_{\mathrm{sym}} \approx 0{,}549$ wird aus zwei veröffentlichten Barbero–Immirzi-Werten gebildet und eingesetzt. Die Zähl-Lesart (r63) liest es als Verhältnis einer Minimal-Spin-Zählung (Tachyon) zu einer Voll-Spin-Zählung (Materie). Sie trifft das aus der Leptonmischung gewonnene Fenster. Allerdings nur mit der U(1)-Behandlung der Horizontzustände; die besser begründete SU(2)-Behandlung gibt 0,604 (r68).
 

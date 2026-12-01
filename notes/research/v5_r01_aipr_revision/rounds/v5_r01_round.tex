@@ -64,3 +64,29 @@ This layer contains an analytic correction and finite exact checks. It introduce
 prediction. The source folder is \nolinkurl{notes/research/v5_r01_aipr_revision/}.
 \(R_{\mathrm{glob}}=(0,1,1,1,1)\), \(\Gamma_{\mathrm{guard}}=(1,1,1,1,1)\), and \(\beta_4=1/256\)
 retain their previous status. OP1--OP5, C5 and C6/T2 remain open.
+
+\paragraph{Addendum v5-r01.A (completion of the record, 1 December 2026).}
+A review of this round found three derivations used in the working revision of the article that the round above
+states only by reference. They are recorded here so that the Companion stays the authoritative source; no number changes.
+\begin{enumerate}
+\item[(a)] \emph{Axis conversion.} In the r70 normalisation \(s=(\mathbf E+i\mathbf B)\cdot(\mathbf E+i\mathbf B)\),
+\(u=\tfrac12(|\mathbf E|^2+|\mathbf B|^2)\), one has \(s/(2u)=b_S+i\,b_C\).
+The coordinate change \(z'=e^{-i\pi/4}z\) gives \(s'=e^{-i\pi/2}s=-is\), hence \(s'/(2u)=b_C-i\,b_S\), i.e.
+\((b_S',b_C')=(b_C,-b_S)\). The positive \(b_C\) axis of r70 becomes the positive \(b_S\) axis of the current convention (r83, H297).
+\item[(b)] \emph{Quasiconformal reading.} In the r70 parametrisation a point of amplitude ratio \(a\) has dilatation
+\(K(a)=(1+a)/(1-a)\). For \(a=x=\beta_{\rm sym}^2\) this is \(\gamma_L\). For \(a=\beta_{\rm sym}\) it is
+\(e^{2\operatorname{artanh}\beta_{\rm sym}}=e^{2\eta_M}\) with \(\eta_M=\operatorname{artanh}\beta_{\rm sym}=0.6175\).
+Treating \(x\) as an amplitude ratio therefore selects a different point (r70.4).
+\item[(c)] \emph{OP5 dimensions.} In \(c=\hbar=1\) units \(\omega,\mathbf k,\Omega_0,m\) have mass dimension \(1\), \(N_m\) dimension \(4\)
+and \(\mathcal P\) dimension \(2\). In the comparison-field normalisation \(\delta\mathcal J_h\) has dimension \(3\) and the comparison
+field dimension \(1\); in the ray example \(\mathcal A\) has dimension \(1\) and \(P,R\) are lengths, so \(\Delta\mathcal I\) has
+dimension \(2\). A metric tidal integral needs an additional, uncalibrated conversion to a dimensionless metric perturbation.
+\item[(d)] \emph{Lean normalisation.} In \texttt{QSFormal.Ladungen} the value \texttt{trY3 = \(\pm\)324} in units of \(6^3\) is
+\(\operatorname{Tr}y^3=\pm\tfrac32\) (so \(\operatorname{Tr}Y^3=\pm12\)), and \texttt{su2Y = \(\mp\)12} in units of \(6\) is \(\mp2\):
+it sums both doublet components without the Dynkin index and equals \(4A_2\) with \(A_2=\mp\tfrac12\). The docstring now says so.
+\end{enumerate}
+The article's change appendix now also lists, with reasons, the restriction of the Robertson statement to \(J_z\) eigenstates
+(error: the earlier wording ``every state at \(j=\tfrac12\)'' was too strong), the replacement of ``M against T'' by
+``M against \(\bar{\mathrm M}\)'' in the conditional reading of \(\gamma_L\) (error: a boost preserves \(s\), the map to T does not;
+r29, H296), and the replacement of ``\(T\) = time reversal/charge conjugation'' by the outer conjugation \(\vartheta\)
+(error of naming: r51, r81 separate the tachyon map, time reversal and conjugation).
