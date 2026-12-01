@@ -1,0 +1,51 @@
+=== Teil A: Struktur in S ===
+L(e8)^2 = -1: True ; L(e8)^-1 = -L(e8)
+Basisrichtungen (7 x 6 Winkel): |L(u)^2+1| <= 8.3e-17, |{L(e8),L(u)}| <= 0.0e+00, |M^2+(a^2+b^2)| <= 7.1e-15
+Zufallsrichtungen (20 x 6 Winkel): |L(u)^2+1| <= 1.6e-15, |{L(e8),L(u)}| <= 0.0e+00, |M^2+(a^2+b^2)| <= 1.1e-14
+Clifford-Bedingung der acht Einheiten von D_theta (alle Paare, alle Winkel): Abweichung <= 1.7e-16
+
+=== Teil B: x0 = i t ===
+|M^2 - (om^2 - k^2)| <= 8.5e-15
+Lichtkegel om = k: Rest von D f fuer f = e^(i om t + k x_n)(1 + x8 M) f0, beliebiges f0, 50 Punkte je Fall: <= 1.1e-15
+Abseits: M^2 = q2 * 1 mit q2 = om^2 - k^2; Tiefenfluss cosh/sinh (q2 > 0) bzw. cos/sin (q2 < 0), Verhaeltnis tanh(q x8)/q bzw. tan(q x8)/q wie H276
+
+=== Teil C: Bindung an den Kern ===
+(i) reelle Null-Loesung: M^2 = -(a^2+b^2) < 0 fuer reelle (a,b) != 0  => keine (aus Teil A)
+(ii) f0 = (1 - i L(e8)) 1 = {0: (1+0j), 8: -1j}  |1-Anteil| : |e8-Anteil| = 1.0 , Phase -0.5 pi
+     f0 = (1 + i L(e8)) 1 = {0: (1+0j), 8: 1j}
+(iii) Symbol a + b L(u) + c L(e8) mit F im Kern, F = z + u_delta(p), z = (1 + e8)/sqrt2:
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 0, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 0, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 0, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 0, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 2 delta, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 2 delta, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 2 delta, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern +45, theta = 2 delta, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 0, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 0, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 0, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 0, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 2 delta, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 2 delta, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 2 delta, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Im-Sektor delta = pi/12 - phi, Kern -45, theta = 2 delta, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 0, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 0, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 0, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 0, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 2 delta, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 2 delta, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 2 delta, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern +45, theta = 2 delta, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 0, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 0, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 0, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 0, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 2 delta, n = p: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 2 delta, n senkrecht 0: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 2 delta, n senkrecht 1: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+  Re-Sektor delta = pi/6 - phi, Kern -45, theta = 2 delta, n senkrecht 2: Singulaerwerte [1.4142 1.4142 1.4142], Dimension der Loesungsmenge reell 0, komplex 0
+
+=== Teil D: Feldregel als Profil ===
+Tiefen-Erzeuger = (w0 - wn) L(e8): Rest <= 2.8e-15; Quadrat = -(w0 - wn)^2: Rest <= 1.9e-14; null nur als Null-Operator bei w0 = wn (keine Tiefenabhaengigkeit, kein linearer Fluss)
