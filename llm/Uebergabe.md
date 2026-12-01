@@ -31,8 +31,14 @@
   und Zufallskontrolle: 11 Treffer bei M_Z gegen im Mittel 6,3 (Quote 0,084, unter der Schwelle); alle folgen aus K_Up ≈ 8/9, K_Down ≈ ¾
   (vorher gesehen, 1,5 und 2,0 σ daneben); (E, B)-Paare: nichts. Ordner `.../rueckwaerts_up_down_h332/`. Empfehlung: Quark-Strang ruhen
   lassen; nur auf Wunsch des Autors K_Down = ¾, K_Up = 8/9 als datierte Vermutung festschreiben.
-- **Nummern:** zuletzt vergeben H332, k559. Nächste freie H333, k560 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
-  Companion-Runde aus H324 bis H332; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
+- **H333 (k560, k560b; Festschreibung f36e71aa vom 01.12.2026; PR #561 gemergt): Vermutung K_Down = ¾, K_Up = 8/9 (MS-bar, M_Z)
+  festgeschrieben (gesetzt, nachträglich motiviert, kein Mechanismus) und geprüft: heute Spannung, nicht widerlegt.** FLAG 2024, PDG 2025,
+  Huang/Zhou: K_Down = 0,74889(46) (−2,4 σ), K_Up = 0,88743(96) (−1,5 σ), p = 0,017; keine gemeinsame Skala besser als M_Z. Folgezahlen:
+  m_u/m_d = 0,555(29), m_t(M_Z)/m_c(M_Z) = 278,7. **Wiedervorlage:** neu entscheiden, wenn sich ein Fehler halbiert, spätestens 31.12.2030
+  (Regel in der Vorab-Notiz). Offen beim Autor: Aufnahme ins Register der nächsten Version (Empfehlung: nein, solange kein Mechanismus).
+  Ordner `.../koide_quarks_h333/`.
+- **Nummern:** zuletzt vergeben H333, k560. Nächste freie H334, k561 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
+  Companion-Runde aus H324 bis H333; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
