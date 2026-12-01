@@ -487,6 +487,12 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Vermutung K_Down = ¾, K_Up = 8/9, H333 (01.12.2026, festgeschrieben; heute Spannung):** Gesetzt und nachträglich motiviert, MS-bar bei
+M_Z, ohne Mechanismus. Mit FLAG 2024, PDG 2025 und Huang/Zhou: K_Down = 0,74889 ± 0,00046 (−2,4 σ), K_Up = 0,88743 ± 0,00096 (−1,5 σ),
+p = 0,017; nicht widerlegt. Keine gemeinsame Skala stimmt besser als M_Z. Folgezahlen: m_u/m_d = 0,555 ± 0,029 (gemessen 0,465(24)) und
+m_t(M_Z)/m_c(M_Z) = 278,7 (gemessen 270,7 ± 5,2). Neue Entscheidung bei halbiertem Fehler, spätestens 31.12.2030. OP3 bleibt offen, das
+Register unverändert (k560, Gegenprobe k560b).
+
 **Rückwärtssuche Up/Down, H332 (01.12.2026, Erkundung, kein Test):** Mit vorab fester Kandidatenliste und Zufallskontrolle treffen bei M_Z
 elf von 32 Größen einen Kandidaten auf 1 % (erfundene Paare im Mittel 6,3; Quote 0,084, unter der Schwelle). Alle elf folgen aus
 K_Up ≈ 8/9 und K_Down ≈ ¾, einer schon gesehenen Stelle (1,5 und 2,0 Standardabweichungen neben dem Messwert). Bei den (E, B)-Paaren aus H331
