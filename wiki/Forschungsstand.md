@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Sind Leptonen und Quarks Spiegelbilder voneinander? (01.12.2026, Test H328/k555)
+Idee des Autors. **Urteil: trägt teilweise** (teilweise nicht blind). Für die Familienstruktur ja: Die Rechtsmultiplikation mit einer
+farbigen Einheit, R(e_c), bildet den Leptonblock H_n = span(1, e₇, e₈, e₁₅) auf einen 4-dimensionalen Teil des farbigen Blocks ab und kehrt
+alle drei Familien-Achsen um (R(e_c)·R_a = −R_a·R(e_c) für a = 7, 8, 15). Unter 96 Kandidaten gibt es nur Spiegel, keine Drehung. Die Bilder
+sind **genau drei** paarweise senkrechte Räume, span(e₁, e₆, e₉, e₁₄), span(e₂, e₅, e₁₀, e₁₃), span(e₃, e₄, e₁₁, e₁₂), zusammen der ganze
+farbige Block; ob sie die drei Farben der su(3)_c sind, ist nicht geprüft. Für alles, was am Fluss hängt, nein: G·ψ = −⅓·ψ·G auf dem Kern
+und −ψ·G auf den Richtungen, das Bild hat keinen Kernanteil, die Koide-Ablesung ist dort nicht definiert. Quarks sind in dieser Struktur
+„Leptonen ohne Kern“; das erklärt den Drehsinn −2 gegen +1 aus H326. Ob der Spiegel die Zeit-Einheit umkehrt, hängt daran, ob der
+Zeitumkehr-Spiegel dabei ist. Frame-Tausch J3 und C lassen die Blöcke fest. **S1 bleibt gesetzt**, Quarkmassen und CKM-Winkel folgen nicht.
+Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lepton_quark_spiegel_h328/Ergebnis_H328_Lepton_Quark_Spiegel.md).
+
 ### Gibt die Feldgleichung D_θ eine Zeitrichtung längs G vor? (01.12.2026, Test H327/k554)
 Anlass: Weggabel 3 aus H325, Angriff auf die Setzung „die Zeit des Zweigs läuft längs des Flusses von G“. **Urteil: trägt teilweise**
 (überwiegend nicht blind). G ist exakt der Erzeuger der Familie: **D_θ = S(θ)·D₀·S(−θ)**. Für jede Rate c und jeden Anfangswert gibt es eine
