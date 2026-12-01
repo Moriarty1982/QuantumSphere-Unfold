@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Gibt die Feldgleichung D_θ eine Zeitrichtung längs G vor? (01.12.2026, Test H327/k554)
+Anlass: Weggabel 3 aus H325, Angriff auf die Setzung „die Zeit des Zweigs läuft längs des Flusses von G“. **Urteil: trägt teilweise**
+(überwiegend nicht blind). G ist exakt der Erzeuger der Familie: **D_θ = S(θ)·D₀·S(−θ)**. Für jede Rate c und jeden Anfangswert gibt es eine
+Lösung, die sich in x₀ längs des Flusses entwickelt, f = S(c·x₀)·exp(c·x₈·(½ + T₈))·F₀, mit den Tiefenraten +3c/2 (Kern) und −c/2
+(Richtungen); gleichwertig ist ein Zusatzterm, D₀g + c·G·g = 0. In D_θ selbst steht dieser Term nicht, c ist frei. Mit Minkowski-Zeit laufen
+Kern und Richtungen lichtartig in entgegengesetzte Richtungen durch die Tiefe; die Polarisation 1 − i·e₈ aus H318 ist der Kern-Anteil mit
+I = +i. **Die Richtung gibt die Gleichung nicht vor:** Von vier Symmetrien kehren zwei den Fluss um, und beide kehren die Tiefe x₈ um.
+„Zeit längs G“ ist gleichbedeutend mit einer Orientierung der Tiefe. Die Ergebnis-Notiz enthält die Bilanz der Setzungen für H324 bis H327:
+Jeder Test hat das offene Vorzeichen an eine andere Orientierung gebunden, keiner hat einen absoluten Anker geliefert. Register unverändert,
+OP4 und OP1 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zeitrichtung_dtheta_h327/Ergebnis_H327_Zeitrichtung_Feldgleichung.md).
+
 ### Sind die Struktur aus H125 und die Zeit-Einheit R(e₈) dieselbe Aussage? (01.12.2026, Test H326/k553)
 Anlass: Weggabel 2 aus H325. **Urteil: trägt teilweise** (teilweise nicht blind). Beide Befunde stehen im selben Raum mit derselben Tafel.
 Mit T_a = −L(e_a)R(e_a) (+1 auf span(1, e_a), −1 sonst) ist das Blockvorzeichen von H125 exakt **Σ = T₇T₈T₁₅**, also dreimal „L gegen R“;

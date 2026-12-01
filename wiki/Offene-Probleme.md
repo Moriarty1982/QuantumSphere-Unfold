@@ -487,6 +487,13 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Zeitrichtung aus der Feldgleichung, H327 (01.12.2026, trägt teilweise; überwiegend nicht blind):** G erzeugt die Familie exakt,
+D_θ = S(θ)·D₀·S(−θ), und sein Fluss ist für jede Rate c eine mögliche Entwicklung in x₀ (Tiefenraten +3c/2 auf dem Kern, −c/2 auf den
+Richtungen; gleichwertig ein Zusatzterm c·G, der in D_θ nicht steht). Die Richtung folgt nicht: Beide Symmetrien mit c ↦ −c kehren die Tiefe
+x₈ um, „Zeit längs G“ ist gleichbedeutend mit einer Orientierung der Tiefe. Die Setzung (a) aus H325 bleibt gesetzt. Bilanz H324 bis H327 in
+der Ergebnis-Notiz: Das Vorzeichen wandert von Orientierung zu Orientierung, ein absoluter Anker fehlt. OP4 und OP1 bleiben offen, das
+Register unverändert (k554, Gegenprobe k554b).
+
 **H125 und Zeit-Einheit, H326 (01.12.2026, trägt teilweise; teilweise nicht blind):** Das Blockvorzeichen von H125 ist exakt
 Σ = T₇T₈T₁₅ mit T_a = −L(e_a)R(e_a), also dreimal „L gegen R“ (gilt genau für die sieben Tripel durch e₈). Längs des Flusses von G dreht die
 Familie mit −2 (Leptonen) und +1 (Quarks), im Spiegelzweig umgekehrt. Für Leptonen folgt die Seite R aus der Zeit-Einheit, für Quarks
