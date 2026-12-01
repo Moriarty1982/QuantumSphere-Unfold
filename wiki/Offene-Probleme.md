@@ -4,6 +4,8 @@
 
 ## Der gemeinsame Kern: Es fehlt eine Dynamik
 
+**Erkundungen vom 01.12.2026.** Die Zwei-Zeitfelder- und Vierform-Modelle liefern ein kalibriertes Beispiel für OP1 und OP4. Der Zielwert und der Schutz des Familienwinkels bleiben offen. Die drei HC-Ausgänge klassifizieren den invarianten Eingangswert in einem idealen Messnetz. Die Modellkopplung, die Licht selbst schalten würde, bleibt offen. Für OP5 lässt sich der Abstand der Vakuumdichte zur Planck-Dichte nicht durch Wahl des Beobachters verändern. Λ bleibt Eingabe und HS(0) hat in dieser Untersuchung keine aus der Dynamik hergeleitete Polmasse. Einzelbefunde und Quellen stehen im [Forschungsstand](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungsstand).
+
 Fast alle offenen Punkte hängen an derselben Lücke: Es gibt keine gemeinsame, in allen Feldern variierte Wirkung, aus der die Größen folgen. Bisher werden sie gesetzt. Aus den Ergebnissen der Runden ergibt sich ziemlich genau, was eine solche Dynamik leisten müsste:
 
 1. **Eine Wirkung für alle Felder.** Coframe, Verbindung und Materie müssen eigene, rückwirkende Felder sein. Eine nur aus den Sonden zusammengesetzte Geometrie wird flach (r69).

@@ -55,6 +55,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 - `analysis/`: Arbeitsstände, u. a. das OP5-Vergleichsmodell unter `analysis/op5-field-slices/`.
 - `wiki/`: Quelle des GitHub-Wikis. Sie wird beim Push auf `main` automatisch gespiegelt.
 - `notes/anleitungen/`: Schritt-für-Schritt-Abläufe.
+- `skills/`: [Methoden für alle Sprachmodelle](skills/README.md), auch durch direktes Lesen der passenden `SKILL.md`.
 
 ## Für alle Modelle verbindlich
 - **Rechenwerkzeuge wählen:** Bei jeder neuen oder wiederaufgenommenen Rechen- und Beweisaufgabe vor dem Ansatz prüfen, ob Wolfram Language und/oder Qiskit für Herleitung, Rechnung oder unabhängige Kontrolle besser geeignet sind. Das jeweils besser geeignete Werkzeug tatsächlich einsetzen, bei verschiedenen geeigneten Teilaufgaben beide. Wolfram insbesondere für symbolische und exakte Rechnungen, Qiskit für explizit definierte Quantenschaltungen, Zustands- und Messsimulationen. Die Werkzeugwahl, die durchgeführten Prüfungen und die Grenzen des Ergebnisses bei relevanten Befunden festhalten. Die vorgesehenen QAM/MML/MMA-Abläufe gelten weiterhin.
@@ -73,8 +74,9 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   prüft die Ergebnisse und führt sie zusammen. Kleine Einzelaufgaben und unmittelbar voneinander abhängige
   Schritte bearbeitet der Hauptagent direkt. Die Vorgaben zur QAM-Belegprüfung gelten zusätzlich.
 - **QAM-Belegprüfung parallelisieren:** Bei einem Auftrag zur Prüfung mehrerer unabhängiger MMA-Belege oder
-  Prämissenzweige in Codex je Prüfgruppe einen `qam_evidence_reviewer` parallel einsetzen. Gemeinsame
-  Prämissen nur einmal prüfen, Abhängigkeiten in ihrer Reihenfolge auswerten und die Befunde nach Beleg-
+  Prämissenzweige bei verfügbarer Delegation je Prüfgruppe einen Agenten mit der [QAM-Belegprüfung](skills/qsc-qam-evidence/SKILL.md)
+  betrauen (Codex-Profil `qam_evidence_reviewer`). Gemeinsame Prämissen nur einmal prüfen,
+  Abhängigkeiten in ihrer Reihenfolge auswerten und die Befunde nach Beleg-
   und Prämissenhash zusammenführen. Einzelne Abrufe direkt erledigen.
 - **MML-Stapel ausführen:** Für ausdrücklich beauftragte gespeicherte Paarstapel in Codex `qsc-qam-batch`
   verwenden, falls verfügbar. Den Sammelbericht in Eingabereihenfolge auswerten und blockierte Anfragen mit

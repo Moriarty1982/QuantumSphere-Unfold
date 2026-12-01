@@ -1,0 +1,21 @@
+# Methoden im QAM-VM-Stack und Rechnernachweis
+
+Stand 01.12.2026. Lokale Erkundung zum [Methoden-Katalog](README.md). Der VM-Stack umfasst den Orchestrator, die Beleg- und Rezeptschicht von QAM/MMA sowie begrenzte Hardware-Referenzen.
+
+## Einbindung der Methoden
+
+Ein temporärer lokaler MCP-Server verwendete denselben MCP-Servertyp wie der [schreibgeschützte QAM-Dienst](../mcp/qam_readonly_server.py). Über stdio listete er 17 Skill-IDs, gab eine ausgewählte Datei bytegetreu mit SHA-256 zurück, lehnte eine nicht im Katalog enthaltene Pfadangabe ab und beantwortete weiterhin `select_qam_context(limit=1)`. Das bestehende Framework-Interface akzeptierte seinen unveränderten Beispielkontext und wies ein zusätzliches Feld `skills` als unbekannt zurück.
+
+Die Einbindung passt in die Orchestrierung vor einem Rechnerlauf. Ein eigener schreibgeschützter Katalog kann ausgewählte Skill-IDs, Inhaltshashes und bei Bedarf Projektverweise bereitstellen. Falls die Auswahl reproduzierbar bleiben soll, kann eine separate Laufakte geordnete Skill-IDs und Hashes mit den entstehenden Beleg-IDs verbinden. Der MMA-Kontexthash gilt weiterhin seinem Inputs-Schema. Die ausgewählte Anleitung begründet weder eine Prämisse noch erweitert sie die zugelassenen Befehle. Eine tatsächlich ausführbare Berechnung muss weiterhin als deterministische Operation oder zugelassenes Rezept implementiert und geprüft werden.
+
+Der Prototyp wurde separat gestartet. Die vorhandenen Server, der versiegelte Prämissenkernel und die VM- und HDL-Spezifikation blieben unverändert. Das [Docker-Image](../mcp/Dockerfile.qam) müsste die ausgewählten Dokumente für eine Bereitstellung zusätzlich mitführen. Der Docker-Linux-Dienst war lokal nicht erreichbar.
+
+## Was zum Nachweis der Turing-Vollständigkeit fehlt
+
+[Die Maschinenspezifikation](../sources/research/parts/v470/24_computational_specification.tex) unterscheidet den bedingten Anschluss an einen gewählten Referenzkern (S3), den Transport eines universellen Referenzkerns mitsamt Kodierung (S4) und strikte unbeschränkte Universalität (S5).
+
+1. **Universellen Referenzkern festlegen.** Eine unbeschränkte Idealisierung des binären Bandes ist ein direkter mathematischer Ansatz. Der [aktuelle Bandadapter](../qam/tools/tape_machine.py) begrenzt Schritte und Bandzellen auf jeweils 1024. Die [HDL-Referenz](../qam/examples/zuse_machine/hdl/README.md) hat acht physische Zellen. MMA und beide HDL-Steuerungen stimmten im erneuten Vergleich in 209 Fällen überein.
+2. **Native Simulation zeigen.** Definiere eine effektiv berechenbare, einheitliche Kodierung der erlaubten Programme, Bits und Konfigurationen in Modellzustände. Zeige für jede erreichbare Konfiguration, dass eine endliche, modellintern bestimmte Folge von Schritten den Referenzschritt nachbildet. Der Nachweis erfasst Schreiben, Lesen, Kopfwechsel oder -bewegung, Rückkehr zur Steuerung sowie Halten und Auslesen. Die Bewegung muss den zulässigen Zustandsraum erhalten. Äußere Steuerung durch Python, Eingabespuren oder ein nach jedem Schritt angewandtes Reset dürfen nicht die zu beweisenden Operationen übernehmen.
+3. **Erweiterung beweisen.** Verlängere jedes relevante admissible Bandfenster konsistent. Die Dekodierung auf früheren Zellen bleibt dabei erhalten, und die Erweiterung lässt sich beliebig oft wiederholen. Die Spezifikation nennt dafür V_ext, V_dec und V_inf. Für einen konkreten endlichen Rechner kann man die verfügbare Speichergröße und Schrittzahl zusätzlich angeben.
+
+[H309/H310](../notes/research/drei_kopf_maschine_h309/Ergebnis_H310_Spirale_Uebergabe.md) liefern eine Anschaustelle. Die Paarregel simuliert auf einer idealen vollständigen Zeile Regel 110. Die Spiralenrechnung reproduzierte für einen Start mit leeren neuen Zellen an einer gesetzten Naht 3000 Schritte. Cooks [Referenzkonstruktion](https://arxiv.org/abs/0906.3248) verwendet links und rechts periodische Hintergründe. Für diese Beweisroute müssen beide Hintergründe und ihre Phasen beim Wachstum erhalten bleiben. Die Faltung in eine Spirale müsste zusätzlich aus der Modelldynamik Speicherzellen und die richtigen lokalen Übergänge liefern. Mit einer direkten Bandmaschinenroute entsteht diese spezielle Anforderung periodischer Hintergründe nicht.

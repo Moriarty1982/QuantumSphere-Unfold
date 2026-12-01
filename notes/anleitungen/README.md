@@ -5,6 +5,9 @@ Dieser Ordner ist die **einzige Quelle** der Arbeitsabläufe im Projekt Quantum 
 Codex und jedes andere Modell gleich. Werkzeugspezifische Hüllen (Claude-Skills unter `.claude/skills/`) verweisen nur
 hierher und enthalten keine eigenen Regeln. Wer einen Ablauf ändert, ändert ihn **hier**.
 
+Die [Methoden-Sammlung](../../skills/README.md) enthält die fachlichen Prüfschritte, die in diesen Abläufen wiederverwendet werden.
+Jedes Modell kann die passende `SKILL.md` direkt lesen.
+
 ## Welche Anleitung wann
 
 | Anlass | Anleitung |

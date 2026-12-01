@@ -1,0 +1,24 @@
+{
+  "claim_id": "OP1_OP4_MAXWELL_FIXED_COUPLINGS",
+  "mathematics": {
+    "assertion_tested": "At fixed couplings and reference clock charge, continue selected positive stationary solutions as the electric displacement varies, compute local load derivatives, and check a specific oblique light-cone counterexample and formal zero-displacement limits.",
+    "coefficient_domain": "Floating point with independently differentiated high-precision symbolic-numerical Wolfram control.",
+    "conventions": "Metric (+,-,-,-); crossed fields E_z and B_y; positive clock tilt along x; fixed clock charge and electric displacement, free homogeneous magnetic variation.",
+    "inputs": ["The D=Y=1 reference background, beta=0.5494056, K=0.1 and original g", "Fixed susceptibility coefficients Yx=0.045, Sx=0.25, xx=3.14 and fixed reference centers", "Fixed clock charge N*=1.9515439316684118"],
+    "bounds": {"wave_direction_samples_per_selected_background": 259, "counterexample_normal": "(-1,0,-2)/sqrt(5)", "continuation_displacement_range": "0 < D <= 1.1 at tabulated values", "gradient_residual_max": 1e-11},
+    "non_claims": ["Not a proof of global continuation or the exact first light-cone crossing among all directions.", "D=0 is a formal limiting root of a multiplied system, outside the physical field-ratio chart.", "No derivation of the reference couplings or lepton identification."]
+  },
+  "execution_artifacts": [
+    "notes/research/op1_op4_variationsansatz/feste_kopplungen.py",
+    "notes/research/op1_op4_variationsansatz/gemischte_suszeptibilitaeten.py",
+    "notes/research/op1_op4_variationsansatz/maxwell_wellen.py",
+    "notes/research/op1_op4_variationsansatz/maxwell_rueckwirkung.py"
+  ],
+  "software": [
+    {"name": "computation Python", "version": "3.12.10"},
+    {"name": "NumPy", "version": "2.5.2"},
+    {"name": "SciPy", "version": "1.18.1"},
+    {"name": "mpmath", "version": "1.3.0"}
+  ],
+  "randomness": {"used": false, "generator": "", "seed": null}
+}

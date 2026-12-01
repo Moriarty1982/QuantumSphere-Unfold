@@ -6,9 +6,11 @@ repository's injected SVD/cache implementation; no global container is resolved.
 
 ## CLI
 
-```powershell
-python -B <skill-folder>/scripts/compatibility.py case.npz --output result.json
+```sh
+python3 -B skills/finite-jet-compatibility/scripts/compatibility.py case.npz --output result.json
 ```
+
+Run this example from the repository root. On Windows, use `python` if that is the Python 3 executable.
 
 The NPZ must contain finite numeric arrays:
 
