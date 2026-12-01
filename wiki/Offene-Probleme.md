@@ -487,6 +487,11 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Mechanismus für K = ⅔, ¾, 8/9, H334 (01.12.2026, Erkundung; nichts gefunden):** Die Reihe ist gleichbedeutend mit T = 1 − t/5
+(T = 1/(3K − 1); t = 0, 1, 2 = dreifache Ladung modulo 1). Einzige exakte Gerade unter 50 Prüfungen, aber 23 % der Paare einfacher Brüche
+haben eine solche; die 5 kommt im Bestand nur als Zählung vor. Up und Down unterscheidet im Bestand nur die Ladung. Kein Mechanismus;
+Festschreibung H333 und Register unverändert, OP3 offen (k561, Gegenprobe k561b, Nachtrag k561c).
+
 **Vermutung K_Down = ¾, K_Up = 8/9, H333 (01.12.2026, festgeschrieben; heute Spannung):** Gesetzt und nachträglich motiviert, MS-bar bei
 M_Z, ohne Mechanismus. Mit FLAG 2024, PDG 2025 und Huang/Zhou: K_Down = 0,74889 ± 0,00046 (−2,4 σ), K_Up = 0,88743 ± 0,00096 (−1,5 σ),
 p = 0,017; nicht widerlegt. Keine gemeinsame Skala stimmt besser als M_Z. Folgezahlen: m_u/m_d = 0,555 ± 0,029 (gemessen 0,465(24)) und
