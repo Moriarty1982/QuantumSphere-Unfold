@@ -70,7 +70,7 @@ der Schub gerade, Drehung und Dehnung sind ungerade (exakt).
 - **Jeder J-ungerade Fluss a·V_i + c·V_j hat zwei feste Punkte mit Produkt 1**, also ein Paar (t*, 1/t*), das J vertauscht: einen
   Anziehungspunkt und sein Dual als Abstoßungspunkt. Mit c/a = −(1+β²)/(2β) = −1/0,8440 = −1,184777 sind das genau M und T. Der Fluss läuft
   dann von R, von P und von knapp unter T nach M (t(60) = 0,5494056410), von jenseits T über den Gegenpol und die negative Seite ebenfalls
-  nach M. Rate der Annäherung: (1/β − β)/2 = 1/sinh 2ε = 0,635372 je Einheit der Tiefe. In diesem Bild ist M der Ort, an dem Beschleunigen
+  nach M (folgt aus den zwei festen Punkten auf dem Kreis; numerisch ist dort nur der Anfang gezeigt). Rate der Annäherung: (1/β − β)/2 = 1/sinh 2ε = 0,635372 je Einheit der Tiefe. In diesem Bild ist M der Ort, an dem Beschleunigen
   und Bremsen sich aufheben, und wer daneben liegt, wird zurückgeführt.
 - Mit Schub statt Dehnung (c = 0) ist M fest für Schub : Drehung = −γ_L : 1; der zweite feste Punkt ist dann −β, nicht T.
 - Die Feder aus `thm:spring` ist im Gleichgewicht für jedes β; sie hält eine Lage, legt sie aber nicht fest. Die Zählsumme ist eine

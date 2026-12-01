@@ -451,6 +451,14 @@ Zählregel und bleibt nachträglich gefunden. Gesetzt und unbegründet bleiben d
 (Alternativlesart). OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
 
+**Grenzfälle von β_sym und c in den Frames, H319 (01.12.2026, trägt teilweise; überwiegend nicht blind):** Der Lichtpunkt ist unter
+jedem Schub und unter J fest, c ist also in R, M und T gleich; zwischen den Frames ändern sich die Zählgröße und |B|/|E|. β_sym → 0 ist die
+Welt mit nur Spin ½ in der Zählregel (θ_W = 45°, kein Materieanteil); bei β_sym → 1 bricht der β-Block schon bei 0,9219. Ein Fluss, der
+M anzieht und T abstößt, hat die Form „J-ungerade“ (Drehung plus Dehnung), sein Gewicht 1/0,8440 ist aber β in anderer Schreibweise. Die
+lichtartige Mode aus H318 ist nicht der Grenzfall β_sym → 1; der Faktor i ist die Abbildung, die J in die Tachyon-Abbildung überführt, und
+bleibt gesetzt. OP1 bleibt offen, das Register bleibt beim Zählpostulat.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+
 **„t = it“ und der erste Stoß, H317 (01.12.2026, trägt teilweise; ab drei Wänden blind):** Als Tausch von Drehung und Schub gelesen hat
 „t = it“ zwei feste Lagen: Kern bei 45° (Koide K = ⅔) und Wand-Erzeuger mit u² = 0. Entsteht der Erzeuger als „Richtung mal Kern“, dann
 gilt bei äußerer Spiegelwand u² = n²·cos 2κ exakt (14 Muster bis vier Wände), und das gemessene K legt β = ½ ln 3 auf 4·10⁻⁷ fest. Gesetzt
