@@ -53,6 +53,15 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Rückwärtssuche nach einer Beziehung zwischen Up und Down (01.12.2026, Erkundung H332/k559)
+Wahl des Autors nach H331. **Erkundung, kein Test;** Größen, Kandidaten (37 Werte), Toleranz (1 % bei M_Z) und Zufallskontrolle standen vorab
+fest. Kennzahlen bei M_Z: Down K = 0,74779, T = 0,80427, δ = 0,1001; Up K = 0,88762, T = 0,60137, δ = 0,0518 (Leptonen ⅔, 1, 0,2222). Von 32
+Größen treffen elf einen Kandidaten; 2000 erfundene Paare treffen im Mittel 6,3, und 8,4 % von ihnen treffen elf oder mehr. Das liegt unter
+der vorab gesetzten Schwelle. Die elf Treffer sind nicht unabhängig: **Alle folgen aus K_Up ≈ 8/9 und K_Down ≈ ¾** (T ≈ 3/5 und 4/5), der
+schon in H329 gesehenen Stelle; die Messwerte liegen 1,5 und 2,0 Standardabweichungen darunter. δ trifft nichts (δ_Up/δ_Down = 0,517; die
+Halbierung ist seit H177 widerlegt). Bei den (E, B)-Paaren aus H331 hat keine feste Beziehung in zwei Fassungen den besten Rang. Ergebnis:
+keine Beziehung, die sich vom Zufall abhebt. OP3 bleibt offen, Register unverändert. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_up_down_h332/Erkundung_H332_Rueckwaerts_Up_Down.md).
+
 ### Elektrisches und magnetisches Feld als zwei Eingaben (01.12.2026, Test H331/k558)
 Idee des Autors nach H330. **Urteil: trägt teilweise** (erster Lauf blind in den Zahlen, zweiter nicht). Modell (gesetzt, nicht im Bestand):
 A = G + B·X + i·E·Ψ_k auf dem Block der Kopie, mit dem Wörterbuch aus H296 (B dreht um die Achse des Kerns, E schiebt in der
