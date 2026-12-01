@@ -451,6 +451,13 @@ Zählregel und bleibt nachträglich gefunden. Gesetzt und unbegründet bleiben d
 (Alternativlesart). OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
 
+**Halte-Fluss in der Feldgleichung, H320 (01.12.2026, widerlegt; Wirkung von J blind):** Der Frame-Tausch J wirkt auf D_θ als
+Raumspiegelung von x_n und x₈ mit θ ↦ −θ (nur in der Fortsetzung der Sprache ℂ ⊕ ℂ⁷). Der Tiefen-Erzeuger ist darunter gerade oder
+gemischt, nie ungerade; der J-ungerade Fluss aus H319, der M und T hält, steht in D_θ nicht. Das Halte-Bild (zeitartige Mode mit
+v_m = 0,8440, Tiefe egal) und die Lesart ½ ln 3 (lichtartige Mode, feste Tiefe) schließen sich aus. Kein Gewicht des Bestands trifft
+0,8440. OP1 bleibt offen, das Register bleibt beim Zählpostulat.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/j_ungerader_fluss_h320/Ergebnis_H320_J_ungerader_Fluss.md)
+
 **Grenzfälle von β_sym und c in den Frames, H319 (01.12.2026, trägt teilweise; überwiegend nicht blind):** Der Lichtpunkt ist unter
 jedem Schub und unter J fest, c ist also in R, M und T gleich; zwischen den Frames ändern sich die Zählgröße und |B|/|E|. β_sym → 0 ist die
 Welt mit nur Spin ½ in der Zählregel (θ_W = 45°, kein Materieanteil); bei β_sym → 1 bricht der β-Block schon bei 0,9219. Ein Fluss, der
