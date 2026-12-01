@@ -53,6 +53,16 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Sind die Struktur aus H125 und die Zeit-Einheit R(e₈) dieselbe Aussage? (01.12.2026, Test H326/k553)
+Anlass: Weggabel 2 aus H325. **Urteil: trägt teilweise** (teilweise nicht blind). Beide Befunde stehen im selben Raum mit derselben Tafel.
+Mit T_a = −L(e_a)R(e_a) (+1 auf span(1, e_a), −1 sonst) ist das Blockvorzeichen von H125 exakt **Σ = T₇T₈T₁₅**, also dreimal „L gegen R“;
+unter allen 35 Tripeln gilt das genau für die sieben Tripel durch e₈. Längs des Flusses S(θ) = exp(θG) dreht die Familie
+(R₇ → R₁₅) **mit −2 auf dem Leptonblock und +1 auf dem farbigen Block**; der Spiegelzweig kehrt beide um. Das relative Vorzeichen von H125
+ist damit an die Zeitrichtung gebunden statt an eine gemeinsame abstrakte Einheit i. Für Leptonen folgt die Seite R der Familie aus der
+Zeit-Einheit (nur (R, R, R) schließt mit ihr), für Quarks nicht (vier Wahlen, λ = ±2). **S1 bleibt gesetzt:** Die Phase der Richtungsfelder,
+aus der H325 das Lepton-Vorzeichen liest, ist auf allen Richtungen −θ/2; zwischen Kopien-Wörterbuch (drei Richtungen) und Familien-Wörterbuch
+(Dublett) gibt es im Bestand keine Abbildung. Register unverändert, OP4 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/s1_zeiteinheit_h326/Ergebnis_H326_S1_Zeiteinheit.md).
+
 ### Vorzeichen von δ_CP: Welches gehört zum Zweig unserer Materie? (01.12.2026, Test H325/k552)
 Anlass: Weggabel 2 aus H324. **Urteil: trägt teilweise** (im Ergebnis nicht blind; blind waren die Polarzerlegung als Rechnung, die Abzählung
 und der Nachtrag). Die Frage ist im Bestand schon einmal beantwortet: H125 legt über die Quarks (Setzung S1, gemessenes J_CKM > 0)

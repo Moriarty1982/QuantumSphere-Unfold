@@ -1,0 +1,57 @@
+=== Teil A: gemeinsamer Raum ===
+Tafel k552 (mul_rek) gegen Tafel des Familien-Moduls (H125): groesste Abweichung 0.0e+00
+e7 e8 = +e15; Leptonblock [0, 7, 8, 15], farbig [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14]; Kern [0, 8], Richtungen: 14
+L und R von e7, e8, e15 lassen beide Bloecke fest (Kopplung 0.0e+00); G blockdiagonal: 0.0e+00
+R^2 = -1 und L^2 = -1 fuer e7, e8, e15: True
+
+=== Teil B: Blockvorzeichen von H125 aus 'L gegen R' ===
+T_a = -L_a R_a ist +1 auf span(1, e_a) und -1 sonst, fuer alle a = 1..15: True  (also L_a = T_a R_a; H266 ist der Fall a = 8)
+Sigma aus [R7, R8] = -2 Sigma R15: diagonal (Rest 0.0e+00); Leptonblock [np.float64(1.0)], farbig [np.float64(-1.0)]
+Sigma = T7 T8 T15: Rest 0.0e+00
+Linkswirkung: [L7, L8] = +2 Sigma_L L15 mit Sigma_L = Sigma: Rest 0.0e+00  (L traegt auf jedem Block das umgekehrte Vorzeichen von R; k361)
+ohne Kriterium: alle Tripel a < b < c mit e_a e_b = +-e_c: 35; Sigma_abc = T_a T_b T_c in 7; Sigma_abc kein Vorzeichenoperator in 21
+
+=== Teil C: Seite der Familie und Zeit-Einheit des Blocks ===
+Leptonblock H_n: Polarfaktor von G: |I - R8| = 0.0e+00, |I - L8| = 2.8e+00, |I + L8| = 2.8e+00; Spektrum H [np.float64(0.5), np.float64(1.5)]
+  (L, L, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [2. 2. 2.], Rest 0.0e+00: schliesst; X8 nicht +-I
+  (L, L, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [0. 0. 0.], Rest 4.0e+00: schliesst nicht; X8 nicht +-I
+  (L, R, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [0. 0. 0.], Rest 4.0e+00: schliesst nicht; X8 = +I
+  (L, R, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [0. 0. 0.], Rest 4.0e+00: schliesst nicht; X8 = +I
+  (R, L, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [0. 0. 0.], Rest 4.0e+00: schliesst nicht; X8 nicht +-I
+  (R, L, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [0. 0. 0.], Rest 4.0e+00: schliesst nicht; X8 nicht +-I
+  (R, R, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [0. 0. 0.], Rest 4.0e+00: schliesst nicht; X8 = +I
+  (R, R, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [-2. -2. -2.], Rest 0.0e+00: schliesst; X8 = +I
+farbiger Block: Polarfaktor von G: |I - R8| = 0.0e+00, |I - L8| = 6.9e+00, |I + L8| = 0.0e+00; Spektrum H [np.float64(0.5)]
+  (L, L, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [-2. -2. -2.], Rest 0.0e+00: schliesst; X8 = -I
+  (L, L, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [2. 2. 2.], Rest 0.0e+00: schliesst; X8 = -I
+  (L, R, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [2. 2. 2.], Rest 0.0e+00: schliesst; X8 = +I
+  (L, R, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [-2. -2. -2.], Rest 0.0e+00: schliesst; X8 = +I
+  (R, L, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [2. 2. 2.], Rest 0.0e+00: schliesst; X8 = -I
+  (R, L, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [-2. -2. -2.], Rest 0.0e+00: schliesst; X8 = -I
+  (R, R, L): [X7,X8], [X8,X15], [X15,X7] -> lambda [-2. -2. -2.], Rest 0.0e+00: schliesst; X8 = +I
+  (R, R, R): [X7,X8], [X8,X15], [X15,X7] -> lambda [2. 2. 2.], Rest 0.0e+00: schliesst; X8 = +I
+
+=== Teil D: Orientierung der Familie relativ zum Fluss S(theta) = exp(theta G) ===
+Leptonblock H_n, Zweig +theta: S R7 S^-1 = cos(w theta) R7 + sin(w theta) R15 mit w = [-2. -2. -2.] (Rest 1.6e-16)
+Leptonblock H_n, Spiegelzweig -theta: S R7 S^-1 = cos(w theta) R7 + sin(w theta) R15 mit w = [2. 2. 2.] (Rest 1.6e-16)
+  Bargmann-Invariante (wie k252): B = +0.2500-0.2500i
+farbiger Block, Zweig +theta: S R7 S^-1 = cos(w theta) R7 + sin(w theta) R15 mit w = [1. 1. 1.] (Rest 1.9e-16)
+farbiger Block, Spiegelzweig -theta: S R7 S^-1 = cos(w theta) R7 + sin(w theta) R15 mit w = [-1. -1. -1.] (Rest 1.9e-16)
+  Bargmann-Invariante (wie k252): B = +0.2500+0.2500i
+Drehsinn 7 -> 15 laengs des Flusses: Leptonen -2.000000, farbig +1.000000; Verhaeltnis -2.000000
+Spiegel: C R_a C = +-R_a? ['+', '-', '-'] fuer a = 7, 8, 15; C G C = -G: 0.0e+00
+
+=== Teil E: Bruecke zwischen Richtungsphase (H325) und Familien-Orientierung (H125) ===
+  Richtungsfeld u(phi, e1) (Partner e9; farbig): Phase bezueglich I = R8 nach theta = 30 Grad: -15.0000 Grad
+  Richtungsfeld u(phi, e2) (Partner e10; farbig): Phase bezueglich I = R8 nach theta = 30 Grad: -15.0000 Grad
+  Richtungsfeld u(phi, e3) (Partner e11; farbig): Phase bezueglich I = R8 nach theta = 30 Grad: -15.0000 Grad
+  Richtungsfeld u(phi, e4) (Partner e12; farbig): Phase bezueglich I = R8 nach theta = 30 Grad: -15.0000 Grad
+  Richtungsfeld u(phi, e5) (Partner e13; farbig): Phase bezueglich I = R8 nach theta = 30 Grad: -15.0000 Grad
+  Richtungsfeld u(phi, e6) (Partner e14; farbig): Phase bezueglich I = R8 nach theta = 30 Grad: -15.0000 Grad
+  Richtungsfeld u(phi, e7) (Partner e15; Leptonblock): Phase bezueglich I = R8 nach theta = 30 Grad: -15.0000 Grad
+Familien-Erzeuger gegen die Zeit-Einheit I = R8 (auf den Bloecken):
+  Leptonblock H_n: I R7 = +1 R15 (Rest 0.0e+00); [R7, R15] = +2 I (Rest 0.0e+00); I antivertauscht mit R7: 0.0e+00
+  farbiger Block: I R7 = -1 R15 (Rest 0.0e+00); [R7, R15] = -2 I (Rest 0.0e+00); I antivertauscht mit R7: 0.0e+00
+Frequenz der Familie laengs des Flusses (Teil D) gegen Frequenz der Richtungsfelder:
+  Leptonblock H_n: Familie -2.000, Richtungsfelder -0.500
+  farbiger Block: Familie +1.000, Richtungsfelder -0.500

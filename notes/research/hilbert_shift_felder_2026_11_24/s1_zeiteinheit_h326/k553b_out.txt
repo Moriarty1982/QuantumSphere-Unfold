@@ -1,0 +1,36 @@
+k553b_gegenprobe.wl, Wolfram-MCP-Kern, 01.12.2026 (Print-Ausgaben; Rueckgabewert Null; keine Meldungen). Ein Lauf, nichts nachgerechnet.
+Die Zeilen "mit w = ..." in Teil D geben bei falschem w die nicht verschwindende Restmatrix aus; sie ist hier durch "False (Rest ungleich 0)" ersetzt.
+=== Teil B ===
+T_a = diag(+1 auf 1 und e_a, -1 sonst) fuer a = 1..15: True
+Sigma (aus [R7,R8] = -2 Sigma R15) diagonal: True; Leptonblock {1}, farbig {-1}
+Sigma = T7 T8 T15: True
+[L7,L8] = +2 Sigma L15: True
+Tripel: 35; {{ungleich, 7}, {gleich, 7}, {keinVorzeichen, 21}}
+gleich: {{1, 8, 9}, {2, 8, 10}, {3, 8, 11}, {4, 8, 12}, {5, 8, 13}, {6, 8, 14}, {7, 8, 15}}
+Vorzeichenoperator, aber ungleich T T T: {{1, 2, 3}, {1, 4, 5}, {1, 6, 7}, {2, 4, 6}, {2, 5, 7}, {3, 4, 7}, {3, 5, 6}}
+=== Teil C ===
+Leptonblock: G = -R8 H mit H = R8 G symmetrisch: True, Eigenwerte {1/2, 3/2}; L8 = +R8: False, L8 = -R8: False
+  {L, L, L}: lambda {2, 2, 2} schliesst; X8 = nicht +-I
+  {L, L, R}: lambda {0, 0, 0} schliesst nicht; X8 = nicht +-I
+  {L, R, L}: lambda {0, 0, 0} schliesst nicht; X8 = +I
+  {L, R, R}: lambda {0, 0, 0} schliesst nicht; X8 = +I
+  {R, L, L}: lambda {0, 0, 0} schliesst nicht; X8 = nicht +-I
+  {R, L, R}: lambda {0, 0, 0} schliesst nicht; X8 = nicht +-I
+  {R, R, L}: lambda {0, 0, 0} schliesst nicht; X8 = +I
+  {R, R, R}: lambda {-2, -2, -2} schliesst; X8 = +I
+farbig: G = -R8 H mit H = R8 G symmetrisch: True, Eigenwerte {1/2}; L8 = +R8: False, L8 = -R8: True
+  {L, L, L}: lambda {-2, -2, -2} schliesst; X8 = -I
+  {L, L, R}: lambda {2, 2, 2} schliesst; X8 = -I
+  {L, R, L}: lambda {2, 2, 2} schliesst; X8 = +I
+  {L, R, R}: lambda {-2, -2, -2} schliesst; X8 = +I
+  {R, L, L}: lambda {2, 2, 2} schliesst; X8 = -I
+  {R, L, R}: lambda {-2, -2, -2} schliesst; X8 = -I
+  {R, R, L}: lambda {-2, -2, -2} schliesst; X8 = +I
+  {R, R, R}: lambda {2, 2, 2} schliesst; X8 = +I
+=== Teil D ===
+Leptonblock: S R7 S^-1 = cos(w t) R7 + sin(w t) R15 mit w = -2: True; mit w = +1: False (Rest ungleich 0)
+farbig: S R7 S^-1 = cos(w t) R7 + sin(w t) R15 mit w = -2: False (Rest ungleich 0); mit w = +1: True
+Bargmann (Projektor P = 1/2 + J, J = i R/2): Leptonblock 1/4 - I/4, farbig 1/4 + I/4
+=== Teil E ===
+S(t) u(ph, e_i) = u(ph - t/2, e_i) fuer i = 1..7: {True, True, True, True, True, True, True}
+I R7 = k R15: Leptonblock k = 1, farbig k = -1
