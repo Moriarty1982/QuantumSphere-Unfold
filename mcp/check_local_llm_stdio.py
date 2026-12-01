@@ -30,7 +30,9 @@ class OllamaStub(BaseHTTPRequestHandler):
         if request["model"] == "missing":
             self.send_error(404)
             return
-        response = json.dumps({"done": True, "message": {"content": STUB_ANSWER}}).encode()
+        answer = json.dumps({"answer": STUB_ANSWER})
+        reason = "length" if request["model"] == "partial" else "stop"
+        response = json.dumps({"done": True, "done_reason": reason, "message": {"content": answer}}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
@@ -91,17 +93,19 @@ def main():
         try:
             asyncio.run(check(env))
             asyncio.run(check({**env, "QSC_OLLAMA_MODEL": "missing"}, missing=True))
+            asyncio.run(check({**env, "QSC_OLLAMA_MODEL": "partial"}, missing=True))
         finally:
             server.shutdown()
             thread.join()
-    assert len(OllamaStub.requests) == 4, OllamaStub.requests
+    assert len(OllamaStub.requests) == 5, OllamaStub.requests
     path, request = OllamaStub.requests[0]
     context = json.loads(request["messages"][1]["content"])
     assert path == "/api/chat" and request["stream"] is False
+    assert request["format"]["required"] == ["answer"]
     assert context["boot"]["status"] == "register_only", context["boot"]
     assert context["sources"][0]["id"] == "H227-sum-mnu"
     assert request["options"]["num_predict"] == 220
-    print("ask_qam stdio: checked evidence, version pin, missing model, and no-evidence paths passed")
+    print("ask_qam stdio: evidence, version pin, unavailable model, and truncated answer checks passed")
 
 
 if __name__ == "__main__":

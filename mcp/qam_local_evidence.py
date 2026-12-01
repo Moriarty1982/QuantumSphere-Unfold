@@ -48,7 +48,7 @@ def _prediction(entry: dict, dependency: dict, entry_hash: str, claim_hash: str)
         "unit": entry["unit"],
         "fixed": entry["fixed"],
         "dependency": {key: dependency[key] for key in ("frame", *pr.CLASSES)},
-        "criterion": entry["refuted_if"],
+        "refuted_if": entry["refuted_if"],
         "guards": [criterion_guards[rule["kind"]] for rule in entry["rules"] if rule["kind"] in criterion_guards],
     }
 

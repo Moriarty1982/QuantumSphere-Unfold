@@ -40,7 +40,7 @@ def _entry_score(question: str, words: set[str], entry: dict[str, Any]) -> int:
 
 
 def _select_entries(
-    kernel: dict[str, Any], version: str, question: str, traced_ids: set[str]
+    kernel: dict[str, Any], version: str, question: str, traced_ids: set[str], have_sources: bool
 ) -> list[dict[str, Any]]:
     question = question.casefold()
     words = _words(question)
@@ -49,7 +49,7 @@ def _select_entries(
         if entry.get("only_for") and f"register {version}" not in entry["only_for"]:
             continue
         score = 30 if entry["id"] in traced_ids else _entry_score(question, words, entry)
-        if score:
+        if score and (not have_sources or score >= 20):
             compact = {key: entry[key] for key in ENTRY_FIELDS if key in entry}
             candidates.append((score, compact))
     for key, statement in kernel["measured"].items():
@@ -102,7 +102,7 @@ def get_boot_context(
         status="verified" if traced else "register_only",
         guards=[] if traced else ["register_kernel_trace_missing"],
         register_hash=pr.FROZEN[companion_version],
-        entries=_select_entries(kernel, companion_version, question, traced_ids),
+        entries=_select_entries(kernel, companion_version, question, traced_ids, bool(source_ids)),
         traces=traces,
     )
     return answer
