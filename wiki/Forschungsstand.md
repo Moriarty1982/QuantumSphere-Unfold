@@ -53,6 +53,17 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Kopienfeste Größe der Quarks (01.12.2026, Test H336/k563)
+Auftrag des Autors (Weggabel H335). **Urteil: trägt teilweise.** Im farbigen Block lässt der Kopienwechsel ψ keinen Vektor fest; kopienfest
+sind erst Größen zweiten Grades (36 quadratische Formen, 4 je Quark-Bild), und auf ihnen wirken alle Tausche gleich. Geprüft ist das
+Sedenionen-Produkt zweier Felder desselben Bilds (Lesart, gesetzt): Es liegt ganz im Leptonblock und hat einen kopienfesten Kern; die
+Bilder und der Leptonblock multiplizieren sich wie Quaternion-Einheiten. Für zwei tauschfeste Felder ist exakt
+a·b = −cos χ + sin χ·d, ohne e₈-Anteil, also ein leptonartiges Feld mit reellem Kern und **K_q = ⅓ + tan²χ/6**. Der Winkel χ ist die
+relative Ladungsphase der zwei Felder (b = exp(χ·J_c)·a) und bleibt frei. Nicht erfüllt: Der Tausch legt keinen Wert fest, K_q ist gerade
+in χ und trennt Up und Down nicht. Die offene Wahl ist von zwei gemessenen Zahlen (K_d, K_u) zu zwei freien Ladungsphasen gewandert; offen
+ist, woher das zweite Feld kommt und ob die Feldgleichung χ festlegt. Ein erster Lauf hatte K3 wegen eines zu groben Gitters fälschlich als
+erfüllt gemeldet (aufbewahrt, berichtigt). Festschreibung H333 und Register unverändert, OP3 und OP4 offen. [Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Ergebnis_H336_Kopienfeste_Groesse_Quarks.md).
+
 ### Frame-Tausch auf dem farbigen Block (01.12.2026, Test H335/k562)
 Auftrag des Autors (Weggabel H334; offene Frage aus k376: warum ist der Frame-Tausch nur bei Quarks gebrochen?). **Urteil: trägt teilweise.**
 An der Feldgleichung ist der Tausch bei den Quarks nicht gebrochen: Die Tausche X = ψ^k·S(θ₀)·C aus H322 und J3 aus H320 lassen jedes der

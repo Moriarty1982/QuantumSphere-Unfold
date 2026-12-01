@@ -487,6 +487,12 @@ u² = 0 ist der Lichtkegel (Lösung exakt linear in der Tiefe). Gesetzt bleibt, 
 Koide fehlt um einen Faktor i (Polarisation 1 ∓ i·e₈ gegen Kern (1 ± e₈)/√2); die Feldgleichung liefert ihn nicht. OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md)
 
+**Kopienfeste Größe der Quarks, H336 (01.12.2026; trägt teilweise):** Kopienfest sind im farbigen Block erst Größen zweiten Grades; auf
+ihnen wirken alle Tausche gleich. Das Produkt zweier Felder desselben Quark-Bilds ist leptonartig mit kopienfestem Kern; für tauschfeste
+Felder ist der Kern reell und K_q = ⅓ + tan²χ/6 mit χ der relativen Ladungsphase (Lesart am Produkt gesetzt). χ bleibt frei; keine Zahl für
+K_d, K_u, keine Trennung von Up und Down. Offen: Herkunft des zweiten Felds, Festlegung von χ, ladungsungerader Term. OP3 und OP4 offen
+(k563, Gegenprobe k563b).
+
 **Frame-Tausch auf dem farbigen Block, H335 (01.12.2026; trägt teilweise):** Der Tausch der Feldgleichung ist bei den Quarks nicht
 gebrochen (exakte Spiegelung auf jedem der drei Bilder aus H328). Er bindet K nur über den Kern, den der Kopienwechsel ψ fest lässt; die
 Bilder haben keinen solchen Anteil, ihre feste Achse hängt an der Kopie (45°, 105°, 165°). Keine Zahl für K_d, K_u; der Tausch vertauscht
