@@ -1,0 +1,17 @@
+{
+  "claim_id": "OP1_OP4_MAXWELL_ALL_DIRECTIONS",
+  "mathematics": {
+    "assertion_tested": "The static five-dimensional restriction and the time/electric block have the required signs. Every leaf Bernstein matrix on either entire stereographic chart is positive definite with a protected cone margin of 0.001 in unnormalized chart coordinates.",
+    "coefficient_domain": "Outward integer intervals with denominator 10^26; rounded Hessian centers with denominator 10^12; exact integer Bernstein and Bareiss arithmetic with positive common denominators.",
+    "conventions": "Metric (+,-,-,-); k components contravariant; wave form H acts on (k0,kx,ky,kz,Ex,Ey,Ez,Bx,By,Bz); temporal gauge at Minkowski speed one.",
+    "inputs": ["D=Y=1, K=1/10, beta=5494056/10^7", "Susceptibilities (Yx,Sx,xx)=(9/200,1/4,157/50), all other entries zero", "Cell transform from [-1,1]^2 onto overlapping stereographic charts"],
+    "bounds": {"background_bisections": 78, "bernstein_subdivision_depth": 10, "hessian_entry_error": "2e-12", "unnormalized_light_cone_margin": "1/1000", "raised_derivative_range": "0 < ell*|q| <= 1/200"},
+    "non_claims": ["No unequal-background, nonlinear or high-energy stability claim.", "No derivation of the fitted couplings, beta, or lepton-field identification."]
+  },
+  "execution_artifacts": ["notes/research/op1_op4_variationsansatz/alle_richtungen.py"],
+  "software": [
+    {"name": "computation Python", "version": "3.12.10"},
+    {"name": "NumPy", "version": "2.5.2"}
+  ],
+  "randomness": {"used": false, "generator": "", "seed": null}
+}

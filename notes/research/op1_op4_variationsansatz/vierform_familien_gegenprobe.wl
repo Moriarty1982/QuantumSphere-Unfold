@@ -1,0 +1,12 @@
+ClearAll[f, flux, source, ll, ordinary, mass, theta, f2, k, y, x, u];
+lag = f^2/2 + ll source f;
+fixedFluxField = f /. First[Solve[D[lag,f]==flux,f]];
+Print["Rest der Wirkung bei festem Fluss: ", Expand[((lag-flux f)/.f->fixedFluxField)+(flux-ll source)^2/2]];
+ordinary = mass^2 u^2/2 + ll source u;
+Print["Gewoehnlicher Skalar, effektives Potenzial: ", Simplify[ordinary/.First[Solve[D[ordinary,u]==0,u]]]];
+angle = k (Cos[theta]^2-x)^2/2;
+massSquared = k/f2 (-8 y^2 +(6+4 x)y - 2 x);
+Print["Rest des Winkel-Hessians: ", FullSimplify[D[angle,{theta,2}]/f2-(massSquared/.y->Cos[theta]^2)]];
+Print["Schleifenlogarithmus, d(m^4)/dy am Baumminimum: ", Factor[D[massSquared^2,y]/.y->x]];
+loopShift = (massSquared D[massSquared,y]/(32 Pi^2 k))/.y->x;
+Print["Illustrative Verschiebung: ", N[loopShift/.{x->(5494056/10000000)^2,k->1/100,f2->1/2},14]];

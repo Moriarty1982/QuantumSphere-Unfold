@@ -318,6 +318,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 ## Änderungsnachweis
 
+**01.12.2026, Erkundungen zu OP1, OP4, OP5 und HC-Auslese:** Forschungsstand, Offene-Probleme und Hinweise-fuer-LLMs um Vakuum- und Weyl-Erkundungen, photonisches Messnetz, Planck-Vergleich und gemeinsamen Methodenkatalog ergänzt.
+
 **21.11.2026, Subagentenregel.** Die Hinweise für LLMs erläutern die projektweite Arbeitsteilung bei unabhängigen Teilaufgaben.
 
 **21.11.2026, OP5-A-Auswertung.** Forschungsstand und offene Probleme um ausführbaren A-Prüfpfad, synthetische Fehlerfälle und dimensionslose Aktorgrenzen ergänzt.

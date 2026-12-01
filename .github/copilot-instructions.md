@@ -1,6 +1,7 @@
 # Hinweise für GitHub Copilot
 
-Verbindlich sind `AGENTS.md` und die Abläufe unter `notes/anleitungen/`. Diese Datei fasst zusammen, was für Copilot-Aufträge
+Verbindlich sind `AGENTS.md` und die Abläufe unter `notes/anleitungen/`. Die [Methoden-Sammlung](../skills/README.md) ist
+auch in Copilot-Aufträgen direkt lesbar. Diese Datei fasst zusammen, was für Copilot-Aufträge
 in diesem Repository am häufigsten zählt.
 
 ## Grenzen

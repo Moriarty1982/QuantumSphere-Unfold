@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### HC-Dreifachauslese, Generationenbahn und gemeinsames Vakuum (01.12.2026, Erkundungen)
+
+Die ideale HC-Auslese verwendet zwei interne kohärente Pfade und einen dritten Detektor am Summenausgang. Aus den drei Leistungen folgen Real- und Imaginärteil des Feldinvariants. Mit fester Dualitätskalibrierung sinkt der Imaginärteil im gesetzten Beispiel um 95,8 Prozent. Das Messnetz unterscheidet Plus-, Minus- und Nullausgang sowie dunkle und zu stark nichtreelle Eingänge. Eine rein optische Schaltwirkung des nativen HC bleibt offen. [Photonische Auslese](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hc_photonik_2026_12_01/README.md)
+
+Ein invertierbarer Weyl-Partner des H300-Zyklus scheitert auf sieben komplexen Richtungen. Aus Richtungen und Strömen entsteht ein partieller Partner mit Rang sechs ohne Fano-Gerade und Rang drei auf der Geraden. Beide erfüllen die Relation auf ihrem Teilraum. Eine Dynamik, die die Lage auswählt, bleibt offen. [Weyl-Partner](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/Weyl_Partner_Generationen.md)
+
+Zwei unabhängige Zeitfelder erlauben eine kalibrierte relative Rapidität auch ohne elektromagnetischen Hintergrund. Eine Vierform im Nullflusssektor liefert ein relatives Winkelpotential. Bosonische Schleifen und ein erlaubter Gegenoperator können das Minimum verschieben. Der Austausch schwerer Seesaw-Singuletts schützt eine Auswahlregel, während das für den Zielüberlapp nötige Verhältnis der Leptonkopplungen frei bleibt. [OP1/OP4-Erkundungen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/op1_op4_variationsansatz/README.md)
+
+Der Planck-Vergleich betrifft eine Dichtehierarchie. Aus ihr ergeben sich bei eingesetztem kosmologischem Wert unterschiedliche Energieskalen je nach physikalischer Definition. Ein Beobachterwechsel ändert die skalare Vakuumdichte nicht. Für HS(0) sind weiterhin eine Polmasse und eine Materiekopplung zu bestimmen. [Frame- und Planck-Vergleich](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/Frame_Planck_Austausch.md)
+
 ### OP1 und OP4: Vakuumausrichtung und Neutrino-Auslese (30.11.2026, Erkundung)
 
 Zwei gekoppelte Flavons können in einem elektroschwach eichinvarianten Zweifamilienmodell ein stabiles Vakuum bilden. Ihre relative Ausrichtung bestimmt den Überlapp $|U_{e2}|^2$. Ein schwerer Skalar erzeugt die dafür gewählte gemischte Quartik auf Baumebene. Die Verbindung mit $\beta_{\mathrm{sym}}^2$ setzt die Feldzuordnung $(p,q)\propto(B,\sqrt{E^2-B^2})$ voraus und verwendet eine kalibrierte Kopplung.

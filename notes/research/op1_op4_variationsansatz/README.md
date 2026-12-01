@@ -11,6 +11,19 @@ Die folgenden Notizen führen den Ansatz bis zum endlichen Seesaw-Matching. Die 
 - [Radiativer Lauf der Yukawa-Kopplungen](Yukawa_Lauf.md)
 - [Lauf über die Seesaw-Schwelle](Seesaw_Schwelle.md)
 - [Endlicher Ein-Schleifen-Beitrag am Matchingpunkt](Endliches_Matching.md)
+- [Dynamischer Beobachterrahmen und Energie bei fester Ladung](Uhrenfeld.md)
+- [Rückwirkung des Maxwell-Felds auf den relativen Versatz](Maxwell_Rueckwirkung.md)
+- [Räumliche Wellen des Maxwell- und Beobachterfelds](Maxwell_Wellen.md)
+- [Räumliche Steifigkeit der gekoppelten Rotationsmode](Rotationsmode.md)
+- [Zwei-Ableitungs-Korrekturen am Lichtkegel](Lichtkegel_Korrektur.md)
+- [Gemischte Suszeptibilitäten und langsame Wellen](Gemischte_Suszeptibilitaeten.md)
+- [Lichtkegel-Zertifikat für alle Wellennormalen](Alle_Richtungen.md)
+- [Feste Kopplungen und Grenzfall kleiner elektrischer Verschiebung](Feste_Kopplungen.md)
+- [Zwei dynamische Zeitrichtungen ohne elektrischen Fluss](Zwei_Zeitfelder.md)
+- [Kopplung der relativen Zeitrichtung an die Leptonfamilien](Rapiditaet_Familien.md)
+- [Vierform-Vermittlung und radiative Verschiebung des Familienwinkels](Vierform_Familien.md)
+- [Voller bosonischer Ein-Schleifen-Beitrag zur Ausrichtung](Bosonische_Winkelschleife.md)
+- [Vertauschungsschutz des Seesaw-Kanals und Grenze der Familienauslese](Vertauschungsschutz.md)
 
 30.11.2026. Analytische Erkundung im homogenen, transversalen Zweikanalansatz. Die Zielrelation H9 war bekannt. Keine Anpassung an Messdaten.
 
