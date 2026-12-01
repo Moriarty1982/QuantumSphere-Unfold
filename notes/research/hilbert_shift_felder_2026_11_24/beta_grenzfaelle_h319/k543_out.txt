@@ -1,0 +1,81 @@
+== Teil A: Lichtpunkt und Frames (nicht blind) ==
+A1 Schub: Bild von t = +1: 1 ; Bild von t = -1: -1
+   numerisch, 2000 Schuebe mit eta in [-18, 18]: groesster Rest |Bild(1) - 1| = 0.00e+00
+   Karte von M (Schub mit -beta): R -> -beta ; M -> 0 ; P -> 1 ; T -> Nenner 0 (Gegenpol, t = unendlich)
+   Karte von T (erst J: t -> 1/t, dann Schub mit -beta): T -> 0 ; P -> 1 ; R ->  -1/beta ; M -> Gegenpol
+A2 Tausch J (t -> 1/t): Bild von 1 = 1 ; Dualitaetsdrehung: Bild von 1 = -(tan(alpha) + 1)/(tan(alpha) - 1) = tan(pi/4 + alpha), nicht fest
+   Dualitaetsdrehung, die R nach M bringt (tan alpha = beta): Bild des Lichtpunkts t = 3.438582; die R nach P bringt (alpha = 45 Grad): Bild von P = Gegenpol
+A3 thm:frame-offset: gamma_M = gamma_L * gamma_string = 0.237533; gamma_string = 0.127384; Relativgeschwindigkeit der Frames +beta, -beta: 2 beta/(1+beta^2) = 0.844041 (Lorentzfaktor gamma_L = 1.8646998)
+A4 Grenzfaelle der Lage:
+       beta        M          T  |b| = 1/gamma_L  |B|/|E| (M)  Anteil E^2  Anteil B^2
+   0.000001 0.000001      1e+06         1.000000     0.000001    1.000000    0.000000
+   0.100000 0.100000         10         0.980198     0.100000    0.990099    0.009901
+   0.549406 0.549406       1.82         0.536279     0.549406    0.768140    0.231860
+   0.900000 0.900000      1.111         0.104972     0.900000    0.552486    0.447514
+   0.990000 0.990000       1.01         0.010050     0.990000    0.505025    0.494975
+   0.999999 0.999999          1         0.000001     0.999999    0.500001    0.499999
+
+== Teil B: beta-Block des Registers als Funktion von beta ==
+Kontrolle Register (beta = 0.549405641): m_W = 80.3615 GeV (80,3615); Omega_m = 0.30185 (0,30185); sin^2 th12 = 0.30868 (0,30862); m_tau = 1777.134 MeV (1777,134); theta_e = 0.2222106; rho^2 = 0.5000140
+
+       beta    gamma_L   cos thW   m_W GeV  Omega_m sin2 th12   gamma_M   theta_e      eps  H102: (rho^2, m_tau MeV)
+   0.000001          1  0.707107   64.4797  0.00000   0.00000   0.12738   0.24057   0.0000  (0.47855, 1541.4); (0.56515, 1900.3); (2.66819, 1157.9)
+   0.100000     1.0202  0.714142   65.1212  0.01000   0.01023   0.12996   0.24014   0.1003  (0.47903, 1546.3); (0.56559, 1906.6); (2.66184, 1162.8)
+   0.300000     1.1978  0.767644   69.9999  0.09000   0.09204   0.15258   0.23637   0.3095  (0.48331, 1590.7); (0.56955, 1963.3); (2.60702, 1207.2)
+   0.500000     1.6667  0.857493   78.1931  0.25000   0.25566   0.21231   0.22641   0.5493  (0.49494, 1718.3); (0.58029, 2126.3); (2.47050, 1335.7)
+   0.549406     1.8647  0.881273   80.3615  0.30185   0.30868   0.23753   0.22221   0.6175  (0.50001, 1777.1); (0.58495, 2201.6); (2.41618, 1395.5)
+   0.600000      2.125  0.904819   82.5086  0.36000   0.36815   0.27069   0.21668   0.6931  (0.50683, 1859.5); (0.59120, 2307); (2.34759, 1479.7)
+   0.700000     2.9216  0.946113   86.2741  0.49000   0.50110   0.37216   0.19977   0.8673  (0.52876, 2153.4); (0.61118, 2683.8); (2.15571, 1784.3); (2.92193, 1254)
+   0.800000     4.5556  0.976744   89.0674  0.64000   0.65450    0.5803   0.16508   1.0986  (0.57954, 3048.6); (0.65668, 3835.5); (1.83216, 2742.3); (2.30109, 1955.5)
+   0.900000     9.5263  0.994536   90.6897  0.81000   0.82835    1.2135   0.05955   1.4722  (0.80189, 20858); (0.84493, 27053); (1.21144, 23998); (1.29209, 17804)
+   0.950000     19.513  0.998689   91.0685  0.90250   0.92294    2.4856  -0.15247   1.8318  (0.60019, 3528.3); (0.67490, 4454.5); (1.73338, 3269.3); (2.12490, 2343.1)
+   0.990000     99.503  0.999950   91.1834  0.98010   1.00230    12.675  -1.85071   2.6467  (0.47507, 1506.3); (0.56192, 1855.5); (2.71511, 1123)
+   0.999000      999.5  0.999999   91.1880  0.99800   1.02061    127.32 -20.95826   3.8002  (0.94555, 3.4137e+05); (0.95842, 4.4899e+05); (1.04478, 4.3627e+05); (1.05973, 3.2864e+05)
+
+Grenzwerte beta -> 0: gamma_L = 1, theta_W = 45 Grad, m_W = m_Z/sqrt(2) = 64.4797 GeV, Omega_m = 0, sin^2 th12 = 0, gamma_M = gamma_string = 0.127384, theta_e = 0.2405687, Maske eps = 0
+Grenzwerte beta -> 1: gamma_L -> unendlich, theta_W -> 0, m_W -> m_Z, Omega_m -> 1, sin^2 th12 -> 1/cos^2 th13 > 1, gamma_M -> unendlich, eps -> unendlich
+Raender der Zulaessigkeit: sin^2 th12 <= 1 bis beta = cos th13 = 0.988863; theta_e = 0 (zwei Massen gleich) bei gamma_M = pi/2: gamma_L = 12.33119, beta = 0.921941
+H102, Ast des Registers stetig verfolgt: nach unten bis beta = 0.000406 (m_tau = 1541.375 MeV, rho^2 = 0.478551); nach oben bis beta = 0.918406 (m_tau = 5.033e+05 MeV, rho^2 = 0.954877)
+   m_tau(H102) bei beta -> 0: [(0.47855077089722114, np.float64(1541.375064511295)), (0.5651469121238657, np.float64(1900.3119556406898)), (2.6681866688840836, np.float64(1157.9308884667291))]
+
+Bereich von beta, in dem die Zeile innerhalb von 2 sigma liegt:
+   H15 m_W (PDG 2026 80,3625 +- 0,0077)           [0.549074; 0.549784]  Breite 7.10e-04  enthaelt beta_sym: True
+   H96 Omega_m (DESI DR2 0,2975 +- 0,0086)        [0.529434; 0.560981]  Breite 3.15e-02  enthaelt beta_sym: True
+   H9 sin^2 th12 (JUNO 2026 0,3036 +- 0,0064)     [0.533253; 0.556230]  Breite 2.30e-02  enthaelt beta_sym: True
+   H9 sin^2 th12 (NuFIT 6.1 0,3088 +- 0,0067)     [0.537454; 0.561305]  Breite 2.39e-02  enthaelt beta_sym: True
+   H102 m_tau (PDG 1776,93 +- 0,09)               [0.549126; 0.549388]  Breite 2.62e-04  enthaelt beta_sym: False
+   Schnitt aller Zeilen: [0.549126; 0.549388]
+   Steigung d m_tau/d beta = 1376.30 MeV; d m_W/d beta = 43400.33 MeV
+Lorentz-Lesart beta = artanh(Stoss): Stoss 0 -> beta 0; Stoss 1/2 -> 0.5493061; beta = 1 bei Stoss tanh 1 = 0.761594; Stoss -> 1: beta -> unendlich (jenseits des Lichtpunkts)
+
+== Teil C: Zaehlregel Spin fuer Spin (blind) ==
+     k_max (Spin j_max)        gamma_L         beta    m_W GeV   Omega_m
+            1 (j = 0.5)            1.0          0.0    64.4797   0.00000
+              2 (j = 1)    1.584062763  0.475420857    77.1086   0.22602
+            3 (j = 1.5)    1.753522811  0.523123057    79.2125   0.27366
+              4 (j = 2)    1.816788441  0.538490042    79.8861   0.28997
+            5 (j = 2.5)    1.843159429  0.544570666    80.1513   0.29656
+             10 (j = 5)    1.864218611  0.549298896    80.3569   0.30173
+            20 (j = 10)    1.864699492  0.549405581    80.3615   0.30185
+           100 (j = 50)    1.864699765  0.549405641    80.3615   0.30185
+              unendlich    1.864699765  0.549405641    80.3615   0.30185
+   Zaehlsumme S(gamma): S(1) = 2.915399 (beta = 0), S(gamma_L) = 1.0000000, S(3) = 0.344083, S(10) = 1.98e-03; S faellt monoton, S -> unendlich fuer gamma -> 0
+
+== Teil D: Fluesse mit festem Punkt bei M (nicht blind) ==
+J-Bilder der Erzeuger: V_i -> -(t**2 + 1)/2 ; V_k -> -(t - 1)*(t + 1)/2 ; V_j -> -t
+   also J-ungerade: V_i (Drehung), V_j (Dehnung); J-gerade: V_k (Schub)
+allgemeiner Fluss a V_i + b V_k + c V_j: feste Punkte [(-c - sqrt(-a**2 + b**2 + c**2))/(a - b), (-c + sqrt(-a**2 + b**2 + c**2))/(a - b)] ; u^2 = b^2 + c^2 - a^2
+D2 reiner Schub (a = c = 0): feste Punkte [-1, 1] ; Steigung bei +1: -1 (P zieht an), bei -1: 1
+D3 Dehnung (a = b = 0): fester Punkt [0] und Gegenpol; Steigung bei 0: 1 (R stoesst ab)
+D4 Null-Fluss V_i + V_k = 1 : kein fester Punkt ausser dem Gegenpol
+D5 (c = 0) fester Punkt bei t = beta verlangt b/a = (beta**2 + 1)/(beta**2 - 1) = -gamma_L; zweiter fester Punkt: t = -beta; Steigung bei beta: -2*a*beta/(beta**2 - 1)
+D6 J-ungerader Fluss a V_i + c V_j: Produkt der festen Punkte = 1 ; Summe = -2*c/a
+   fester Punkt bei beta verlangt c/a = (-beta**2 - 1)/(2*beta) = -1/v mit v = 2 beta/(1+beta^2); zweiter fester Punkt 1/beta (T)
+   Steigung bei beta: a*(beta**2 - 1)/(2*beta) ; bei 1/beta: a*(1 - beta**2)/(2*beta) ; u^2/a^2 = (beta**4 - 2*beta**2 + 1)/(4*beta**2)
+   Zahlen bei beta_sym: c/a = -1.1847772; v = 0.8440405 = tanh(2 artanh beta) = sqrt(1 - 1/gamma_L^2) = 0.8440405; Rate (a = 1) = 0.6353716 = 1/sinh(2 eps) = 0.6353716; D5: b/a = -1.8646998
+   Fluss D6 (a = 1) ab R (t = 0): t(60) = 0.5494056410  (M = 0.5494056410)
+   Fluss D6 (a = 1) ab P (t = 1): t(60) = 0.5494056410  (M = 0.5494056410)
+   Fluss D6 (a = 1) ab knapp unter T: t(60) = 0.5494056410  (M = 0.5494056410)
+   ab knapp ueber T: t waechst ueber alle Grenzen (t = 1.82 bei s = 2.000), laeuft ueber den Gegenpol und die negative Seite nach M
+D1 Feder (thm:spring): Nettokraft am Photon k(z_T - z_P) + k(z_M - z_P) = 0 fuer z_T = -z_M, fuer jedes beta; Rueckstellkraft -(2k/3) x_M um jede Ruhelage; omega = gamma_string sqrt(2/3) = 0.104009; die Ruhelage beta ist Parameter
+D7 Zaehlsumme: S - 1 wechselt bei gamma_L das Vorzeichen (S(1,80) - 1 = +0.07117, S(1,93) - 1 = -0.06591); dS/dgamma = -1.05317; eine Gleichung, kein Fluss im Bestand

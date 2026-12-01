@@ -1,0 +1,35 @@
+== E1: Mode mit Geschwindigkeit v_m = tan kappa, q^2 = cos 2 kappa, Lesart beta = rho(p0; q^2), p0 = 1/2 ln 3 ==
+        v_m kappa Grad        q^2       beta  Art
+          0     0.0000   1.000000  0.5000000  Spiegel (tanh)
+       0.25    14.0362   0.882353  0.5052438  Spiegel (tanh)
+        0.5    26.5651   0.600000  0.5183936  Spiegel (tanh)
+        0.9    41.9872   0.104972  0.5435791  Spiegel (tanh)
+       0.99    44.7121   0.010050  0.5487516  Spiegel (tanh)
+          1    45.0000   0.000000  0.5493061  Null (linear)
+       1.01    45.2851  -0.009950  0.5498565  Verdrehung (tan)
+        1.1    47.7263  -0.095023  0.5546169  Verdrehung (tan)
+          2    63.4349  -0.600000  0.5850458  Verdrehung (tan)
+         10    84.2894  -0.980198  0.6107390  Verdrehung (tan)
+      1e+09    90.0000  -1.000000  0.6121509  Verdrehung (tan)
+   Grenzen: v_m = 0: tanh p0 = 0.5000000 (der Stoss selbst); v_m = 1: p0 = 0.5493061; v_m -> unendlich: tan p0 = 0.6121509
+   Fenster von m_W: q^2 in [-0.008640; 0.004204], also v_m in [0.995805; 1.008678]; Zaehlpostulat (q^2 = -0,0018005): v_m = 1.001802
+   bei lichtartiger Mode (q^2 = 0) ist beta = Tiefe p = artanh(Stoss): beta = 0 bei Stoss 0; beta = 1 bei p = 1, Stoss = tanh 1 = 0.761594
+   bei fester Tiefe p0 ueberstreicht beta ueber alle Moden nur [0.5000; 0.6122]: weder 0 noch 1 ist ueber die Mode erreichbar
+   Tiefe 0.1: v_m = 0: 0.099668; v_m = 1: 0.100000; v_m -> unendlich: 0.100335
+   Tiefe 1.0: v_m = 0: 0.761594; v_m = 1: 1.000000; v_m -> unendlich: 1.557408
+   Tiefe 1.5: v_m = 0: 0.905148; v_m = 1: 1.500000; v_m -> unendlich: 14.101420
+   Gegenpol (beta = unendlich) ueber die Verdrehung erst bei Tiefe pi/2 = 1.570796
+
+== E2: Faktor i ==
+feste Punkte Schub: [-1, 1] ; Dualitaetsdrehung: [-I, I] ; J: [-1, 1] ; Tachyon-Abbildung t -> -1/t: [-I, I]
+Dualitaetsdrehung um 90 Grad (z -> iz) auf der Hoehe: Grenzwert von (t + w)/(1 - t w) fuer w -> unendlich = -1/t
+S J S^-1 (t) = -1/t  (= Tachyon-Abbildung);  S Tach S^-1 (t) = 1/t  (= J)
+S Schub(tanh eta) S^-1 (t) = (I*t - w)/(t*w + I)  = Drehung mit i w: Rest 0
+S bildet die festen Punkte ab: +1 -> I , -1 -> -I , i -> -1 , -i -> 1
+Hoehe h = (1 - t^2)/(1 + t^2) bei t = tan kappa: 0 (Rest gegen cos 2 kappa)
+   also u^2 = n^2 cos 2 kappa (H317) = n^2 mal Hoehe des Kerns; Koide-Kern (kappa = 45 Grad): t = 1, h = 0: der Lichtpunkt P der Hoehenlinie
+   Lichtpolarisation t = -i, +i: h = (1 - t^2)/(1 + t^2) hat dort einen Pol (Nenner 0 ): kein Punkt der reellen Hoehenlinie
+Normen (e^2 = -1, bilinear): Koide-Kern (1 + e)/sqrt2: 1 ; Lichtpolarisation 1 - i e: 0 ; cosh x - i e sinh x: 1
+Quadrate: ((1 + e)/sqrt2)^2 = (1-Teil, e-Teil) (0, 1) = e (Achteldrehung); ((1 - i e)/2)^2 = (1/2, -I/2) = (1 - i e)/2 (Projektor)
+mit j = i e (j^2 = +1): 1 - i e = 1 - j; Koide-Kern in der Spiegel-Lesart (e -> j): (1 + j)/sqrt2 = sqrt2 mal Projektor (1 + j)/2
+Kernwinkel kappa = -i x: cos kappa = cosh x, sin kappa = -i sinh x; tan kappa = -i tanh x -> -i fuer x -> unendlich; Koide: tan kappa = 1 bei 45 Grad (endlich), Schub erreicht t = 1 erst bei unendlicher Rapiditaet
