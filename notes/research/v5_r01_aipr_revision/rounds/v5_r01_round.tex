@@ -1,0 +1,66 @@
+\clearpage
+\section*{v5-r01 Source-Only: chirality proof and dimensional conventions}
+\addcontentsline{toc}{section}{v5-r01 Source-Only: chirality proof and dimensional conventions}
+\label{sec:v5-r01-aipr-revision}
+
+\paragraph{Purpose.}
+This round records corrections prompted by editorial feedback on \emph{One Object, Three Frames}, version 1.4.0
+(DOI \texttt{10.5281/zenodo.24685199}). It is a source-only layer after Companion v5.8.0
+(version DOI \texttt{10.5281/zenodo.24685167}, concept DOI \texttt{10.5281/zenodo.19210728}).
+The historical rounds and the dated prediction register are preserved.
+
+\paragraph{Theoremlet v5-r01.1 (conditional chirality selection, proof correction).}
+Let \(U=\mathbb C\otimes\mathbb O\) carry the colour action and charge \(Q\) of v4.9.0-r34/r48.
+The four distinct charge eigenspaces of charges \(q=0,1/3,2/3,1\) are irreducible colour spaces of
+dimensions \(d_q=1,3,3,1\). Let \(C=(1+J)/2\) for a Hermitian involution \(J\) commuting with \(Q\)
+and colour. Require the image to be one singlet and one triplet. Its rank is \(4\) on \(U\) and its trivial extension
+to \(W=\mathbb C\otimes\mathbb H\otimes\mathbb O\) has rank \(16\).
+Schur's lemma and the distinct charges make \(J\) scalar on each of the four spaces. Its \(+1\)
+eigenspace selects exactly one of each kind. Using \(6Q=3-iL_{e_7}-2iR_{e_7}\), the selected charge pairs for
+\(+iL,-iL,+iR,-iR\) are respectively \(\{0,2/3\},\{1/3,1\},\{0,1/3\},\{2/3,1\}\).
+
+Use the chosen weak action \(T'_a=CT_a\), electric charge \(Q_{\rm em}=T_3+Q+s_0\),
+and \(y=Y/2=Q+s_0+(1-C)T_3\). On a selected charge sector the doublet has \(y=u_q,u_q\)
+with \(u_q=q+s_0\). Other sectors contain singlets of \(y=u_q\pm1/2\).
+Let \(c_q\) denote selection and count one Lorentz component per Weyl state. With fundamental
+Dynkin index \(1/2\), the four coefficients are
+\[
+\begin{aligned}
+ \operatorname{Tr}y &=2\sum_q d_qu_q=16(s_0+1/2),&
+ \operatorname{Tr}y^3&=2\sum_qd_qu_q^3+\tfrac32\sum_q d_q(1-c_q)u_q,\\
+ A_2&=\tfrac12\sum_qd_qc_qu_q,& A_3&=u_{1/3}+u_{2/3}.
+\end{aligned}
+\]
+At \(s_0=-1/2\) the triples \((\operatorname{Tr}y^3,A_2,A_3)\) in the stated order are
+\((0,0,0),(0,0,0),(3/2,-1/2,0),(-3/2,1/2,0)\).
+The wording \(\operatorname{Tr}Y^3=\pm3/2\) in Proposition 4.1 of version 1.4.0 used the wrong normalisation;
+\(\operatorname{Tr}Y^3=8\operatorname{Tr}y^3\). The signed-permutation and \(A_4\) argument
+belongs to the Albert-algebra construction of v4.10.0-r60. The conditional scope of the colour, Lorentz and
+weak choices is unchanged. Python and Wolfram independently verify the rational arithmetic and agree with
+the integer normalisations in \texttt{QSFormal.Ladungen}.
+
+\subsection*{Frame bookkeeping}
+\label{subsec:v5-r01-frames}
+Under H296/H297, \(X=B^2/E^2\) varies along the electric--magnetic axis. The register sets
+\(X=x=\beta_{\rm sym}^2\) at M and its reciprocal at T. The signed component is
+\(b_S=(1-X)/(1+X)\), while the two port weights are \((1\pm b_S)/2\).
+For opposite boosts of rapidities \(+\eta_M,-\eta_M\) against the field rest frame R,
+the M-to-R factor has modulus \(\cosh\eta_M\) and the mutual factor is
+\(\gamma_L=\cosh(2\eta_M)=1/b_M\). The Dual Frame T uses field duality.
+Outer conjugation, denoted \(\vartheta\), sends \(J\) to \(-J\), \(Q\) to \(1-Q\), and \(T_3\) to \(-T_3\).
+It exchanges the surviving assignments and reverses \(y\) at \(s_0=-1/2\).
+
+\paragraph{Units and criteria.}
+In \(c=\hbar=1\) units, each term of W1 has mass dimension four including the Maxwell and Weyl terms.
+Its action includes the coordinate measure \(d^4x\). The depth scale of H303 is uncalibrated:
+\(m_h\ell_d=j+1/2,\ 2q\ell_d=1/2\). For OP5, \(\Lambda=3(1-\beta^2)H_*^2/c^2\) when
+\(H_*\) is reported in inverse seconds. The reduced comparison-field response has no metric calibration.
+The fixed-axis Robertson statement of r63 applies to the \(J_z\) eigenstates specified in its proof.
+The working revision prints selected H15, H96, full-model \(\delta_{\rm CP}\), and H125 criteria from the frozen register
+without changing any entry.
+
+\paragraph{Ledger, guards and reproduction.}
+This layer contains an analytic correction and finite exact checks. It introduces no new hypothesis number or
+prediction. The source folder is \nolinkurl{notes/research/v5_r01_aipr_revision/}.
+\(R_{\mathrm{glob}}=(0,1,1,1,1)\), \(\Gamma_{\mathrm{guard}}=(1,1,1,1,1)\), and \(\beta_4=1/256\)
+retain their previous status. OP1--OP5, C5 and C6/T2 remain open.

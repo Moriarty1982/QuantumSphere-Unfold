@@ -24,16 +24,19 @@ gravity is Einstein--Cartan gravity without a cosmological term; matter is store
 The fields are the tetrad $e$, an independent Lorentz connection $\omega$ (so torsion is allowed), a $U(1)_J$ gauge field
 $A$ with field strength $F$, and the sixteen left-handed Weyl states $\Psi$ of one generation including $\nu_R$, on which
 the Lorentz group acts by left multiplication on $\mathbb H$ (\rndold{r81}, Theoremlet r81.1). The action W1 \emph{as
-corrected} in \rnd{r01} reads, in signature $(+,-,-,-)$,
+corrected} in \rnd{r01} reads, in signature $(+,-,-,-)$ and natural units $c=\hbar=1$,
 \begin{equation}
 S_{\mathrm{W1}}=\int e\,\Bigl[-\frac1{2\kappa}R(e,\omega)
-  +\frac12\bigl(\Psi^\dagger i\bar\sigma^\mu D_\mu\Psi+\mathrm{c.c.}\bigr)-\frac14F_{\mu\nu}F^{\mu\nu}\Bigr],
+  +\frac12\bigl(\Psi^\dagger i\bar\sigma^\mu D_\mu\Psi+\mathrm{c.c.}\bigr)-\frac14F_{\mu\nu}F^{\mu\nu}\Bigr]\,d^4x,
 \label{eq:act-W1}
 \end{equation}
 with $e=\det e^a{}_\mu$ and
 $D_\mu\psi=\partial_\mu\psi+\tfrac12\omega_{\mu ab}\Sigma^{ab}\psi+iqJA_\mu\psi$,
 $\Sigma^{ab}=\tfrac14(\sigma^a\bar\sigma^b-\sigma^b\bar\sigma^a)$. As first written in \rndold{r81} the gravitational term
 carried the opposite sign, $+\frac1{2\kappa}R$; Section~\ref{sec:act-sign} explains why it was changed.
+The coframe, charge $q$ and generator $J$ are dimensionless. The connections $\omega,A$ have mass dimension $1$,
+$R,F$ dimension $2$, $\Psi$ dimension $3/2$, and $\kappa=8\pi G$ dimension $-2$. Each term in the density has mass
+dimension $4$.
 
 On the full carrier $U(1)_J$ is anomaly-free ($\tr q=\tr q^3=0$ for $J$, $iR_{e_7}$ and $B-L$; on the chiral image alone $B-L$ would be
 anomalous), and without a scalar potential no term $\propto g_{\mu\nu}$ with constant coefficient arises: W1 produces no vacuum term
@@ -41,8 +44,9 @@ anomalous), and without a scalar potential no term $\propto g_{\mu\nu}$ with con
 
 \paragraph{W2.} The action W2 of \rndold{r82} adds a Higgs doublet with potential
 $V=-\mu^2|\Phi|^2+\lambda|\Phi|^4$ and Yukawa couplings through the connectors of the carrier that carry Higgs quantum
-numbers. The sign of $-\mu^2$ is \emph{read} as the tachyonic transition connector of r81.9(c) (for a counter-moving
-matter state and its tachyon image the connector momentum has $q^2=-2m^2\sinh2\eta<0$); it is not derived. Alone, W2 has
+numbers. The Higgs field and $\mu$ have mass dimension $1$, and the quartic and Yukawa couplings are dimensionless.
+The sign of $-\mu^2$ is \emph{read} as the tachyonic transition connector of r81.9(c) (for a counter-moving
+matter state and its tachyon image the connector four-momentum has $p_{\rm conn}^2=-2m^2\sinh2\eta<0$); it is not derived. Alone, W2 has
 the vacuum energy $V_{\min}=-\mu^4/(4\lambda)$, about $(100\,\mathrm{GeV})^4$, with the familiar excess of order
 $10^{55}$ (\rndold{r82}, r82.1(a)). Figure~\ref{fig:act-scheme} summarises the fields, their couplings and the field
 equations that follow from each variation.
@@ -231,7 +235,7 @@ afterwards.
 
 \paragraph{What is shown.} (i) A CPT-like transition with an admixture fixed by $\bsym$ (\rndold{r85}): for conformal fields the weight
 jumps from $-b$ to $a$, and in the sharp limit the Bogoliubov ratio is $|\beta/\alpha|=1/\gamma_L=0.536$, the occupation
-$n=(1-\bsym^2)^2/(4\bsym^2)=0.404$ per mode ($n=0$ at photon weights); a smooth transition of free duration $\Delta$ maps every tachyon mode to a mode
+$n=(1-\bsym^2)^2/(4\bsym^2)=0.404$ per mode ($n=0$ at photon weights); a smooth transition of free duration $\Delta$, measured in units of the conformal length coordinate, maps every tachyon mode to a mode
 of negative frequency and cuts the admixture off for $k\Delta\gg1$ (H86, not blind; \rndold{r86}, \rnd{r02}). (ii) Fermions pass without admixture:
 the weighted Dirac equation is solved by $\psi=c^{-1/2}\chi$ for every profile, with transfer factor $\pm i\bsym$ (\rnd{r03}). (iii) Bosons are
 norm-preserving only far from $k\sim1/\Delta$ (H94); the author set $\Delta\lesssim\ell_P$. (iv) No $\Lambda$ from the tachyon sector after the bang:

@@ -1,5 +1,7 @@
 # Vorhersagen und Tests
 
+**Nachtrag vom 01.12.2026, v5-r01.** Der überarbeitete Physik-Artikel druckt die bestehenden Entscheidungsregeln für H15, H96, die beiden CP-Zweige des Mischmodells und H125 aus dem eingefrorenen Register ab. Die Werte, Fristen und Ausschlusskriterien bleiben erhalten.
+
 **Nachtrag 26.11.2026 (r69, Namenskonvention):** Ab r69 heißen die Frames Ruheframe (R), Materie-Frame (M), Dual-Frame (T, bisher Tachyon-Frame) und Lichtpunkt (P, bisher Photon-Eigenframe), die Lepton-Sektoren Re-Sektor (neutral) und Im-Sektor (geladen). Die Einträge dieser Liste behalten ihre alten Bezeichnungen. Kein Status ändert sich.
 
 **Nachtrag 26.11.2026 (r70, Portgewichte gegen Amplituden):** Die Notizen k292, k297, k298 (H132), k299, k301, k302 (H133), k303, k305 (H136) und k350 (H159) setzen β_sym² als Amplitudenverhältnis ein. Das ist nicht der Materie-Frame der Konvention F (Gewichte 1 : β_sym², Amplituden 1 : β_sym). Nachrechnung k382: Die Urteile zu H132, H133, H136 und H159 bleiben; es ändern sich Zahlen (z. B. m₋/m₊ = 0,5494 statt 0,3018 in H132). Der Zahlentreffer aus k303 gilt nur für die alte Lesart.

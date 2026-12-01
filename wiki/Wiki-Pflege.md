@@ -326,6 +326,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 ## Änderungsnachweis
 
+**01.12.2026, v5-r01:** Beweiskorrektur zur Chiralitätswahl und Präzisierungen zu Frames, Einheiten und bestehenden Testkriterien in Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Inhalt und Content-overview dokumentiert.
+
 **01.12.2026, Formelsatz:** Betroffene Operatoren in Forschungsstand, Forschungslinie, QAM und Vorhersagen-und-Tests in aufrechter Schrift gesetzt. Die Formeln behalten ihre Bedeutung.
 
 **01.12.2026, Erkundungen zu OP1, OP4, OP5 und HC-Auslese:** Forschungsstand, Offene-Probleme und Hinweise-fuer-LLMs um Vakuum- und Weyl-Erkundungen, photonisches Messnetz, Planck-Vergleich und gemeinsamen Methodenkatalog ergänzt.
