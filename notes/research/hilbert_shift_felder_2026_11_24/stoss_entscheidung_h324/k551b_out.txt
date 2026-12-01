@@ -1,0 +1,28 @@
+k551b_gegenprobe.wl, Wolfram-MCP-Kern, 01.12.2026 (Print-Ausgaben; Rueckgabewert Null).
+Meldungen: Symbol::undefined2 (Hinweis des Vorab-Pruefers auf das freie Symbol A, keine Rechenwarnung); General::messages folgt daraus.
+=== Teil A ===
+A1 |a|^2 - |b|^2 der Ueberlagerung: 0
+   |a|^2: A^2 (1 + e^2 + Cos[c] - e^2 Cos[c])/2
+A2 Q/omega = A^2 e; E/omega^2 = A^2 (1 + e^2)/2; zweite Ableitung bei 0: A^2
+=== Teil B ===
+B1 Gewichte fuer HS(0): {1/2, 1/2}; Ausgang - ist Spiegel von +: {0, 0}
+   eps nach + : (-Sqrt[1 - m] + Sqrt[1 + m])/(Sqrt[1 - m] + Sqrt[1 + m]); mit m = 2 eps/(1 + eps^2): x
+   sqrt(1 - m^2) bei eps = beta gegen 1/gamma_L = (1 - beta^2)/(1 + beta^2): 0
+B3 Gewichte: {(1 + m z)/2, (1 - m z)/2}; z nach +/-: {(m + z)/(1 + m z), (m - z)/(-1 + m z)}; Geschwindigkeitsaddition: {0, 0}
+   Erwartungswert von z nach einem Schritt minus z (Martingal): 0
+   eps = 1/2: m = 4/5, Gewichte {9/10, 1/10}, Kohaerenz 3/5, Rapiditaet von z: Log[3]
+   eps = beta_sym: m = 0.8440405476, (1 - m)/2 = 0.077979726
+=== Teil C ===
+C G C + G = 0: True; C L8 C = -L8: True; C J C = J: True
+K L8 K = -R8: True; K G K = L8 + R8/2: True; C K G K C = -L8 - R8/2: True
+K G K = +-G? {False, False}
+C L(u_theta) C = L(u_-theta): True; K L(u_theta) K = -R(u_theta): True
+C Exp[x G] C = Exp[-x G]: True
+Eigenwerte von G: {{3 I/2, 1}, {-3 I/2, 1}, {I/2, 7}, {-I/2, 7}}
+G auf Kern und Richtung in Einheiten von L8: {-3/2, 1/2}; Hand-Bild: {3/2, 1/2}
+=== Teil D (volles Mischungsmodell, eigene Rechnung) ===
+Spalten: sin2 th12, sin2 th13, sin2 th23, |U_e1|^2, sin delta_CP, gefundene Phase delta
+Zweig, s = +1:   {0.30404559, 0.021796673, 0.49448760, 0.680785, 0.97988767, 2.3149649}
+Spiegel, conj P: {0.30404559, 0.021796673, 0.49448760, 0.680785, -0.97988767, -2.3149649}
+Zweig, s = -1:   {0.34434375, 0.010121371, 0.50398903, 0.649020, 0.95084918, 2.3149649}
+Spiegel, s = -1: {0.34434375, 0.010121371, 0.50398903, 0.649020, -0.95084918, -2.3149649}

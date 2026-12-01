@@ -1,0 +1,92 @@
+=== Teil A: Ellipse psi = a e^(i w t) + b e^(-i w t), eps = (a - b)/(a + b) (exakt, sympy) ===
+A1 Ueberlagerung psi_+ + e^(i chi) psi_-: |a|^2 - |b|^2 = 0  (Ladung null fuer jedes chi und jedes eps: wieder eine Linie)
+   |a|^2 = |b|^2 = -A**2*(epsilon**2*cos(chi) - epsilon**2 - cos(chi) - 1)/2 ; chi = 0: A**2 (HS(0) selbst); chi = pi: A**2*epsilon**2 (Linie quer, Amplitude ~ eps)
+A2 Q(eps) = A**2*epsilon*omega (ungerade unter Theta); E(eps) = A**2*omega**2*(epsilon**2 + 1)/2 (gerade); d2E/deps2 bei 0 = A**2*omega**2 > 0: HS(0) ist Minimum bei festem a + b
+   allgemeines V(|psi|^2), Umkehrpunkt r0 fest, Tangentialgeschwindigkeit v: E = v**2/2 + V(r0**2)/2 ; dE/dv bei 0 = 0 , d2E/dv2 = 1 (keine Instabilitaet, kein ungerader Term)
+
+=== Teil B: Entscheidung durch den HC laengs der Laufrichtung (Dublett der zwei Drehsinne) ===
+B1  m | p(+) | p(-) | eps nach +  | eps nach - | Theta-Bild?
+   0.1 | 0.500000000000 | 0.500000000000 | +0.050126 | -0.050126 | Rest 0.0e+00
+   0.2 | 0.500000000000 | 0.500000000000 | +0.101021 | -0.101021 | Rest 0.0e+00
+   0.3 | 0.500000000000 | 0.500000000000 | +0.153536 | -0.153536 | Rest 0.0e+00
+   0.4 | 0.500000000000 | 0.500000000000 | +0.208712 | -0.208712 | Rest 0.0e+00
+   0.5 | 0.500000000000 | 0.500000000000 | +0.267949 | -0.267949 | Rest 0.0e+00
+   0.6 | 0.500000000000 | 0.500000000000 | +0.333333 | -0.333333 | Rest 0.0e+00
+   0.7 | 0.500000000000 | 0.500000000000 | +0.408367 | -0.408367 | Rest 0.0e+00
+   0.8 | 0.500000000000 | 0.500000000000 | +0.500000 | -0.500000 | Rest 0.0e+00
+   0.9 | 0.500000000000 | 0.500000000000 | +0.626789 | -0.626789 | Rest 0.0e+00
+   1.0 | 0.500000000000 | 0.500000000000 | +1.000000 | -1.000000 | Rest 0.0e+00
+   groesste Abweichung der Gewichte von 1/2: 2.2e-16; groesster Rest 'Ausgang - ist Theta-Bild von Ausgang +': 0.0e+00
+   geschlossen: nach Ausgang + ist z = <sigma_z> = m und eps = tanh(artanh(m)/2), also m = 2 eps/(1 + eps^2)
+B2  Staerke m, die aus HS(0) in einem Schritt das Ziel-eps gibt:
+   eps = 1/2 (erster Stoss 1/2 als Achsenverhaeltnis): m = 0.8000000; Gewichte der Kraus-Operatoren 0.900000 : 0.100000; Rest-Kohaerenz sqrt(1 - m^2) = 0.6000000
+   eps = beta_sym (Zaehlpostulat): m = 0.8440405; Gewichte der Kraus-Operatoren 0.922020 : 0.077980; Rest-Kohaerenz sqrt(1 - m^2) = 0.5362794
+   eps = tanh(1/2) (Rapiditaet 1/2): m = 0.7615942; Gewichte der Kraus-Operatoren 0.880797 : 0.119203; Rest-Kohaerenz sqrt(1 - m^2) = 0.6480543
+   eps = 1/2 ln 3 (Alternativlesart als Verhaeltnis): m = 0.8439586; Gewichte der Kraus-Operatoren 0.921979 : 0.078021; Rest-Kohaerenz sqrt(1 - m^2) = 0.5364084
+   Vergleich Bestand (H312): Zustand von M hat b = 1/gamma_L = 0.5362794; sqrt(1 - m^2) bei eps = beta_sym = 0.5362794; Gegenwelle Energieanteil (1 - m)/2 = 0.077980 (H312: 0,0780)
+B3  wiederholter schwacher HC (m = 0,1; 3000 Schritte; 20000 Verlaeufe): z -> (z +- m)/(1 +- m z) mit Gewicht (1 +- m z)/2 (Geschwindigkeitsaddition)
+   Start HS(0), eps = 0: Anteil mit Ende bei +: 0.4982; Born-Gewicht a^2/(a^2 + b^2) = 0.5000; Abweichung -0.51 sigma; kleinstes |Rapiditaet| am Ende 10.4
+   Start eps = 1/2: Anteil mit Ende bei +: 0.8982; Born-Gewicht a^2/(a^2 + b^2) = 0.9000; Abweichung -0.85 sigma; kleinstes |Rapiditaet| am Ende 8.5
+   Start eps = beta_sym: Anteil mit Ende bei +: 0.9219; Born-Gewicht a^2/(a^2 + b^2) = 0.9220; Abweichung -0.06 sigma; kleinstes |Rapiditaet| am Ende 8.8
+B4  Qiskit: HS(0) auf Qubit 0, HC der Staerke m ueber Hilfs-Qubit 1 (gesteuerte Drehungen), exakte Gewichte aus dem Zustandsvektor
+   m = 0.1000000: p(Hilfs-Qubit 0) = 0.500000000000, p(1) = 0.500000000000; eps = +0.0501256 / -0.0501256
+   m = 0.5000000: p(Hilfs-Qubit 0) = 0.500000000000, p(1) = 0.500000000000; eps = +0.2679492 / -0.2679492
+   m = 0.8000000: p(Hilfs-Qubit 0) = 0.500000000000, p(1) = 0.500000000000; eps = +0.5000000 / -0.5000000
+   m = 0.8440405: p(Hilfs-Qubit 0) = 0.500000000000, p(1) = 0.500000000000; eps = +0.5494056 / -0.5494056
+   m = 1.0000000: p(Hilfs-Qubit 0) = 0.500000000000, p(1) = 0.500000000000; eps = +1.0000000 / -1.0000000
+   Qiskit 2.6.2: groesste Abweichung von 1/2 bzw. von der Kraus-Formel: 1.5e-08
+
+=== Teil C: Zeichnet G eine Stossrichtung aus? (Sedenionen, Objekte wie k550) ===
+Kontrollen: C Automorphismus (Rest 0.0e+00); K Antiautomorphismus (Rest 0.0e+00); K L(e8) K = -R(e8): Rest 0.0e+00
+Abbildung A | A G A^-1 | A L(e8) A^-1 | A J A^-1 | A g A^-1 | D_theta -> ?
+  C    | -      (= +0.500 L8 +1.000 R8, Rest 4e-16) | -      | +      | +      | ['L(u_-theta)']
+  K    | anders (= +1.000 L8 +0.500 R8, Rest 9e-16) | anders | +      | +      | ['-R(u_theta)']
+  psi  | +      (= -0.500 L8 -1.000 R8, Rest 3e-16) | +      | +      | +      | ['L(u_(theta+2pi/3))']
+  J    | +      (= -0.500 L8 -1.000 R8, Rest 4e-16) | +      | +      | +      | kein Kandidat
+  X_T  | -      (= +0.500 L8 +1.000 R8, Rest 5e-16) | -      | +      | +      | ['L(u_(pi/3-theta))']
+Woerter aus C, K, psi (Laenge 1 bis 3): Bild von G
+  Bild = -1.0 L(e8) -0.5 R(e8) (im Spann: True): 8 Woerter; Zahl der K modulo 2: [1]; Zahl der C modulo 2: [1]
+  Bild = -0.5 L(e8) -1.0 R(e8) (im Spann: True): 11 Woerter; Zahl der K modulo 2: [0]; Zahl der C modulo 2: [0]
+  Bild = +0.5 L(e8) +1.0 R(e8) (im Spann: True): 10 Woerter; Zahl der K modulo 2: [0]; Zahl der C modulo 2: [1]
+  Bild = +1.0 L(e8) +0.5 R(e8) (im Spann: True): 10 Woerter; Zahl der K modulo 2: [1]; Zahl der C modulo 2: [0]
+  (G = -0.5 L(e8) - 1.0 R(e8); -G = +0.5 L(e8) + 1.0 R(e8); Handtausch waere -1.0 L(e8) - 0.5 R(e8) oder sein Negatives)
+Feldregel psi' = G psi: C psi(x) loest sie mit x8 -> -x8 (Rest 0.0e+00)  => G ist unter der Zeitumkehr kovariant, keine Stossrichtung bevorzugt
+Spektrum von G: Realteile max 0.0e+00 (rein imaginaer: Drehung, kein Wachstum, keine Instabilitaet laengs der Tiefe); Imaginaerteile [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)]
+  G: in Einheiten von L(e8) auf dem Kern -1.50, auf den Richtungen +0.50  (Verhaeltnis -3.0)
+  K G K (Hand-Bild): in Einheiten von L(e8) auf dem Kern +1.50, auf den Richtungen +0.50  (Verhaeltnis +3.0)
+
+=== Teil D: Registerzeilen (Modell k525) im Zweig und im Zeitumkehr-Spiegel ===
+Zeile | Zweig | Spiegel | rel. Abweichung
+  H227 Σm_ν [meV]: 59.2981739 | 59.2981739 | 2.4e-16
+  H227 m₁ [meV]: 0.378921795 | 0.378921795 | 4.5e-15
+  H227 m₂ [meV]: 8.80794018 | 8.80794018 | 1.4e-15
+  H227 m₃ [meV]: 50.1113119 | 50.1113119 | 0.0e+00
+  H227 m_β [meV]: 8.86766596 | 8.86766596 | 4.0e-16
+  H227 m_ββ min [meV]: 1.28528418 | 1.28528418 | 1.4e-15
+  H227 m_ββ max [meV]: 4.00381343 | 4.00381343 | 1.3e-15
+  H100 R (A): 0.0308393984 | 0.0308393984 | 4.2e-15
+  H9 sin²θ₁₂: 0.308683907 | 0.308683907 | 0.0e+00
+  H176 sin²θ₁₂: 0.301852209 | 0.301852209 | 1.8e-16
+  H176 sin²θ₂₃: 0.495371214 | 0.495371214 | 6.7e-16
+  H176 sin²θ₁₃: 0.0222939575 | 0.0222939575 | 6.7e-15
+  H176 |sin δ|: 0.977078838 | 0.977078838 | 4.5e-16
+  K2-min sin²θ₁₂ (gepinnt): 0.319508319 | 0.319508319 | 3.5e-16
+  K2-min sin²θ₁₂ (tan φ): 0.319825959 | 0.319825959 | 1.6e-15
+  H207 sin²θ₂₃: 0.494452907 | 0.494452907 | 1.0e-15
+  H207 sin²θ₁₃: 0.021641972 | 0.021641972 | 1.4e-14
+  Voll sin²θ₁₂: 0.304045593 | 0.304045593 | 1.1e-15
+  Voll sin²θ₂₃: 0.494487599 | 0.494487599 | 1.7e-15
+  Voll sin²θ₁₃: 0.0217966726 | 0.0217966726 | 1.3e-14
+  Voll δ_CP [Grad]: 101.5106 | 258.4894 | Summe 360.000000 (360 = Vorzeichenwechsel von δ_CP)
+  H96 Ω_m: 0.301846558 | 0.301846558 | 0.0e+00
+  H15 m_W [GeV]: 80.3614855 | 80.3614855 | 0.0e+00
+  H102 m_τ [MeV]: 1777.13416 | 1777.13416 | 7.7e-15
+  H227 m_τ Koide [MeV]: 1776.96903 | 1776.96903 | 7.7e-16
+groesste relative Abweichung der Betragszeilen: 1.4e-14
+sin δ_CP: Zweig +0.979888, Spiegel -0.979888; |U_e1|^2: Zweig 0.680785, Spiegel 0.680785
+Vorzeichenbit: Parameter s umgeklappt (ohne Spiegel) gegen den Spiegel
+  Zweig, s = +1: sin2 th12 = 0.30405, sin2 th13 = 0.02180, sin2 th23 = 0.49449, |U_e1|^2 = 0.6808, δ_CP = 101.51 Grad
+  Zweig, s = -1: sin2 th12 = 0.34434, sin2 th13 = 0.01012, sin2 th23 = 0.50399, |U_e1|^2 = 0.6490, δ_CP = 71.96 Grad
+  Spiegel (P -> conj P), s = +1: sin2 th12 = 0.30405, sin2 th13 = 0.02180, sin2 th23 = 0.49449, |U_e1|^2 = 0.6808, δ_CP = 258.49 Grad
+  Spiegel, s = -1: sin2 th12 = 0.34434, sin2 th13 = 0.01012, sin2 th23 = 0.50399, |U_e1|^2 = 0.6490, δ_CP = 288.04 Grad
+  (E1, E2 sind i mal reell: conj P = -P; der Spiegel ist in dieser Schreibweise (delta_e, s) -> (-delta_e, -s) wie H268; das Bit S^ = s * sign(delta_e) ist gerade)
