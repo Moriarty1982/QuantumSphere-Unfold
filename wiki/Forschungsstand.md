@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP4: x³-Bewegung mit 45° am Ende führt genau auf den Baum (02.12.2026, Test H346/k573)
+Idee des Autors im Zwei-Sonden-Bild: Die Mitte wird nicht gerade nach links und rechts, sondern auf einer x³-Bahn auseinandergezogen, so dass die
+Lichtachse am Ende unter 45° läuft. **Urteil: trägt teilweise** (großteils nicht blind). In der reellen Skizze ist 45° Konvention (Achsenskala),
+nur die Ungeradheit (zwei Seiten, J-Paar) ist echt. Als dritte Potenz einer Phase (w = z³) sind die Startrichtungen 15°, 135°, 255°, also drei
+Generationen am Baum: K = ⅔, m_e = 0, m_μ/m_τ = 7 − 4√3 (+20,7 %); Kern-Kubus (F/√2)³ = −1 bei 45° wie H290. Die Daten liegen φ = 2,27° daneben,
+φ folgt nicht. Register unverändert; OP4 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/kubisch_45_h346/Ergebnis_H346_Kubisch_45.md)
+
 ### OP4: Ein HC-Ausgang ist ein Schritt in die Tiefe der Feldgleichung; er erzeugt Richtung und ein zweites Feld, nicht die Rate (02.12.2026, Test H345/k572)
 Drei Ideen des Autors: Der HC erzeugt die Zeit, ist die Zeit, oder Zeit ist ein Feld, das er beim Spalten von Licht erzeugt. Urteil
 **trägt teilweise** (teilweise nicht blind). Für Lösungen von D_θ, die in x₁…x₇ homogen sind, gilt ∂₈f = L(e₈)∂₀f; eine Verschiebung um
