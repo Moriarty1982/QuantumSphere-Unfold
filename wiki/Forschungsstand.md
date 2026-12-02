@@ -1,5 +1,10 @@
 # Forschungsstand
 
+### Bilder zum Zwei-Sonden-Bild der Gravitation abgelegt (02.12.2026, Erkundung)
+Die Zeichnungen des Gedankenexperiments (H344, H346, H348, H349) liegen mit ihren Skripten gesammelt im Repo, darunter neu die gebogene Lichtlinie
+auf der Sphäre aus Sicht von R, M, T und P: Der Frame-Wechsel ist ein Schub als Möbius-Abbildung (H285), das Licht bleibt in jedem Frame der
+Äquator, T sieht das Bild von M um 180° gedreht (J, E ↔ B), P nur als Grenzfall. Schematisch, kein Test. [Bilder](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/notes/research/gedankenexperiment_proben_2026_11_26/bilder_zwei_sonden)
+
 ### OP1: Die gebogene Lichtlinie als Spinorband (02.12.2026, Test H349/k576)
 Idee des Autors: Die x³-Lichtlinie aus H346 wird an den äußeren Punkten zusammengeklebt. **Urteil: trägt teilweise** (teilweise nicht blind).
 Die Naht ist glatt in der Richtung (beide Enden 71,57°), aber die Krümmung springt. Geklebt mit J als Dualitätsdrehung (E → B, B → −E,
