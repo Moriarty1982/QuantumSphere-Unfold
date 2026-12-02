@@ -7,6 +7,9 @@ Schlauch. Mit einer Verdrehung von 230,48° (Windung 1) schließt sie glatt, und
 (Gauß-Integral, Python und Wolfram): topologisch eine Schicht der Hopf-Faserung. Die Klein'sche Flasche kann das nicht (nicht in S³ einbettbar). Die
 Verdrehung ist gewählt. Das Loch (Spalt ε am Hals) ist eine freie Länge; keine feste Zahl der Konstruktion trifft die Hopf-Lücke (0 von 143 Vergleichen),
 und im Bestand ist die Lücke eine Zählgröße (√(j(j+1)) gegen j + ½), während der bewachte Kern B_ε(K) ausdrücklich kein Hopf-Defekt ist. Register unverändert.
+Nachtrag (nachträglich, k579c): Nach dem Companion-Test „Finite Hopf-Linking Readout“ (τ_L = 0,18) sind bei 230,48° alle 15 Paare der sechs Kopien
+Hopf-stabil, bei −129,52° keines; die Spitzen A, B entsprechen den Brennlinsen F₋, F₊ des Orbit-Scans, der Hals dem bewachten Kern (Lesart (b) von
+prop:hopf-completion-vs-guarded-core-remainder). Spannung: geschlossene Fasern laufen durch den Hals, der Orbit-Scan verbietet Bahnen durch den Kern.
 [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md)
 
 ### OP5: In einen Planck-Spalt passen nur 4·10⁻¹⁸ Schwingungen von M (02.12.2026, Test H351/k578)
