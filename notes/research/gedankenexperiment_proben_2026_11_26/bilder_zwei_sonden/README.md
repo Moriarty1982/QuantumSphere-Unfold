@@ -16,6 +16,7 @@ seinem Skript im selben Ordner erzeugt (`python <skript>.py`, schreibt das PNG n
 | `spinorband_bild.png` | x³-Lichtlinie an den Enden verklebt: Naht, drei Klebungen, Spinorband mit J | H349 |
 | `frames_sphaeren_bild.png`, `frames_sphaere_{R,M,T,P}.png` | die gebogene Lichtlinie auf der Sphäre aus Sicht von R, M, T, P | H285, H319, H349 |
 | `naht_epsilon_bild.png`, `naht_epsilon_out.txt` | Schub zum Gegenpunkt von P: Enden stoßen bis auf ε zusammen (ε = 0,05 bei η = 2,19; Abstand ≈ e^(−2η)), Linie fällt auf den Lichtkreis | H285, H349 |
+| `sphaere_gebogen_bild.png`, `sphaere_gebogen_out.txt` | Geometrie geändert statt Schub (Erkundung): Sphäre entlang der Enden A, B (gegenüberliegend) um K = 4 gestreckt und zum Ring gebogen; Spalt A–B im Raum frei wählbar (ε = 0,05 bei 357,8°), Länge der Linie auf der Fläche bleibt endlich (≈ 13); die Linie läuft unter 129° in die Spitzen, nicht gerade gegeneinander | H349, I8 |
 
 Hinweise:
 - `frames_sphaeren_bild`: Annahme des Autors, dass das x³-Bild die Sicht des Materie-Frames M ist. Frame-Wechsel als Schub
