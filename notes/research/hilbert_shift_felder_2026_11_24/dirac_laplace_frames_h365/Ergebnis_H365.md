@@ -15,7 +15,7 @@ Aus beiden Eigenwerten folgt A²+2A = k(k+2)I. Für den komponentenweisen skalar
 
 **Reichweite von H288.** Dort ist C in −G² = 2C+¼ ein Projektor. Der Vergleich j(j+1)=2C hat nur j=0 und j=1. Auf den skalaren Kernmoden der gesamten H363-Leiter hat der induzierte Betrag von G den Wert 3k/2, beim geometrischen Spinlift 3k/2+1. Keiner dieser Ausdrücke ist proportional zu k+1 für alle k≥1. H327 zeigt die Kovarianz der Feldoperatoren D_θ unter dem Fluss von G. Um daraus D₁ auf S³ zu gewinnen, fehlt eine Abbildung der Feldoperatoren auf das Spinorbündel samt Festlegung des Zusammenhangs. **K1 ist für die Kandidaten des Bestands nicht erfüllt.** Das Urteil gilt für diesen Test. Es schließt andere Konstruktionen aus einer künftigen Feldgleichung nicht aus.
 
-**Vergleich auf S².** Für Monopolladung q (Chern-Zahl 2q) koppelt der Dirac-Operator die chiralen Gewichte q−½ und q+½. Die Leiterkoeffizienten geben D_q²=(j+½)²−q². Bei q=½ gibt es genau eine Nullmode mit j=0. Ab j=1 folgen ±√(j(j+1)) mit je 2j+1 Zuständen. Die neutrale Kontrolle q=0 gibt ±(j+½) ab j=½. Eine Normierung am kleinsten Betrag ist im Monopolfall undefiniert. [Monopolspektrum](https://arxiv.org/abs/2011.04888)
+**Vergleich auf S².** Für Monopolladung q (Chern-Zahl 2q) koppelt der Dirac-Operator die chiralen Gewichte q−½ und q+½. Die Leiterkoeffizienten geben D_q²=(j+½)²−q². Bei q=½ gibt es genau eine Nullmode mit j=0. Ab j=1 folgen ±√(j(j+1)) mit je 2j+1 Zuständen. Die neutrale Kontrolle q=0 gibt ±(j+½) ab j=½. Eine Normierung am kleinsten Betrag ist im Monopolfall undefiniert. [Spinorharmonische und Monopol-Nullmoden, Anhang A](https://arxiv.org/pdf/1905.02750)
 
 ## B · Auswahl auf Spinoren
 
