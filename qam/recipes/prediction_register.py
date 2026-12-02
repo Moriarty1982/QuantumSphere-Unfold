@@ -53,11 +53,11 @@ CORRECTIONS = "register_corrections.json"
 # 29 Nov 2026 (r80) with "to be reserved" as DOI; filling in the reserved DOI and the
 # package commit before publication changes the hash once and is a release step.  v5.8.0 is frozen at its Stand
 # of 30 Nov 2026 (r85) with the reserved DOI and companion records entered on 30 Nov 2026 (package commit to be set).  v5.9.0 is frozen at its Stand
-# of 2 Dec 2026 (v5-r05) with DOI and companion records "to be reserved"; stamping them changes the hash once.
+# of 2 Dec 2026 (v5-r05) with the reserved DOI and companion records entered on 2 Dec 2026 (package commit to be set).
 FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d",
           "v5.7.0": "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e",
           "v5.8.0": "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca",
-          "v5.9.0": "0cb02365a75f89c6d48042421ec7b7a1ca9b805a51771dda68d98aa3234aa885"}
+          "v5.9.0": "807dc206cf24237f6d9f42b432667fbf1d11fb0bbbcd21d99c4f9e7fb027d8d1"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")

@@ -47,7 +47,7 @@ H176 (0.3019), minimal (0.3195) and full model (0.30405); full model sin²θ₁�
 
 No value moves. Recorded, not registered: sin δ_CP < 0 (258.49°) relative to the time direction of the own branch (H325); the alternative m_W
 reading 80.3572 GeV. Outside the register: the conjecture of H333 (K_Down = ¾, K_Up = 8/9). The binding table is layer v5-r05.
-Machine form: `qam/recipes/data/register_v5_9_0.json` (frozen hash 0cb02365…; changes once when the DOI is stamped).
+Machine form: `qam/recipes/data/register_v5_9_0.json` (frozen hash 807dc206… with the reserved DOI).
 
 ## Validation done in the preparation
 
