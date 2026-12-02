@@ -10,4 +10,5 @@ Hopf-Schicht); die Klein'sche Flasche geht nicht; das Loch (Spalt ε) ist nicht 
 | `k579_test_h352.py`, `k579_out.txt` | Hauptrechnung Python |
 | `k579b_gegenprobe.wl`, `k579b_out.txt` | Gegenprobe Wolfram |
 | `hopf_ring_bild.py`, `hopf_ring_bild.png` | sechs Kopien der Linie bei Verdrehung −129,5° (w = 0) und 230,5° (w = 1) |
-| `Ergebnis_H352_Hopf_Ring.md` | Ergebnis |
+| `Ergebnis_H352_Hopf_Ring.md` | Ergebnis (mit Nachtrag: Anschluss an den Companion) |
+| `k579c_linking_matrix.py`, `k579c_out.txt` | Nachtrag: Linking-Matrix der sechs Kopien nach dem Companion-Test (15/15 Hopf-stabil bei 230,48°) |

@@ -46,3 +46,20 @@ erzwingt; dafür gibt der Bestand nichts her.
 Python (`k579_test_h352.py`, `k579_out.txt`; Gauß-Integral mit 1600 Stützstellen), Wolfram unabhängig (`k579b_gegenprobe.wl`, `k579b_out.txt`; exakte Winkel,
 eigene Einbettung, 240 Stützstellen, Rest-Knick 0,65° = Diskretisierung; nur statische Warnungen). Bild `hopf_ring_bild.png`. Grenzen: nur eine Torus-Schicht
 gerechnet, nicht die geschachtelte Familie, die ganz S³ füllt; „Hopf“ hier topologisch (Isotopie), nicht als exakte Großkreise.
+
+## Nachtrag (02.12.2026, nachträglich, k579c): Anschluss an den Companion
+Auf Wunsch des Autors („mit dem Bild an den Text anknüpfen“). Nichts davon ist blind; es ordnet das Bild in bestehende Abschnitte ein.
+
+1. **Finite Hopf-Linking Readout Test** (`parts/v470/32_atlas_and_op_promotion.tex`, `sec:finite-hopf-linking-readout-test`): derselbe Gauß-Schätzer
+   (Segmentmitten, Segmentvektoren) und die Regel „Paar Hopf-stabil, wenn ||L_ij| − 1| ≤ τ_L = 0,180“. Die sechs Kopien des Bilds als endliche Familie
+   (`k579c_linking_matrix.py`, `k579c_out.txt`): Verdrehung 230,48° ⇒ **15 von 15 Paaren Hopf-stabil** (Abweichung < 10⁻⁵); −129,52° ⇒ 0 von 15
+   (topologische Hindernisse im Sinn des Textes). Der Text ließ offen, woher eine solche Familie kommt (dort N = 10 eingesetzte Hopf-Fasern); hier entsteht sie
+   aus der x³-Lichtlinie des Zwei-Sonden-Bilds. Der „Hopf-linking guard“ gilt weiter: das stützt nur eine lokale topologische Ordnung, keine globale Faserung.
+2. **Orbit-Scan um den bewachten Kern** (`parts/v470/05_orbit_scan.tex`, `prop:hopf-completion-vs-guarded-core-remainder`): Die Spitzen A und B entsprechen
+   den zwei Brennlinsen F₋, F₊, der Hals mit Spalt ε dem bewachten Kern K bzw. B_ε(K); das Tripel (A, K, B) ist kernsichtig und, weil der Spalt symmetrisch
+   ist, zentral balanciert (λ = ½). Das Bild liegt damit in Lesart (b) des Satzes: was übrig bleibt, ist der bewachte Kern, keine Hopf-Lücke.
+   **Spannung:** Die Verschlingung braucht geschlossene Linien, also Linien durch den Hals. Der Orbit-Scan verbietet dagegen Bahnen durch den Kern
+   (ρ_min > 0). Beides zugleich geht nur, wenn der Durchgang durch den Hals kein Weg durch K ist, sondern ein Austausch über den Spalt (Lesart von I8).
+   Das ist eine Lesart, nicht gerechnet.
+3. **Hopf-Wert von β_sym** (`parts/v470/18_op1_op2_mathematics.tex`, `rem:hopf-final-fix`, `rem:bsym-hopf-gap`): β_sym = sin(θ_H/2), Hopf-Wert 1/√3 am
+   tetraedrischen Fixpunkt. Der Einlaufwinkel der Linie (tan ψ_A = 3/√2) ist nicht der Tetraederwinkel (tan = √2); K-b bleibt bei 0 Treffern.
