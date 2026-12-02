@@ -32,7 +32,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | Nr. | Eintrag | Fundstelle |
 |---|---|---|
 | S1 | Frame-Gleichberechtigung (Tausch J) | Postulat |
-| S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche) | Postulat; H316, H355 |
+| S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche, alle Spins) | Postulat; H316, H355; H360: Casimir = Betrag von ½ + (j+½)J; H361: der Turm trägt Spins nur bis 3, die Leiter aller Spins ist Teil des Postulats |
 | S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273 |
 | S4 | Lage „keine Gerade“ ⇔ SÂ | H295 |
 | S5 | Hand von G = Hand von D_θ | H345 |
@@ -51,6 +51,9 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
   keine neue Setzung, sie fehlte in der ersten Fassung.
 - 02.12.2026, H359 (trägt teilweise): **S10 neu gefasst**, Zahl gleich. Statt der Regel für die Gewichte steht die Forderung, dass der
   Strom beim Spalten im Mittel erhalten bleibt; die Feldgleichung allein liefert sie nicht (128 Erhaltungssätze geprüft).
+- 02.12.2026, H360 und H361 (beide trägt teilweise): **Zahl gleich.** S2 mit Notiz versehen: Die Casimir-Fläche ist der invariante
+  Betrag von ½ + (j+½)J (H360); der Bestand der Feldgleichung trägt Spins nur bis 3 und keine Drehgruppe durch G, die Zählregel braucht
+  Spins bis mindestens 5 (H361). Die Spin-Leiter bleibt Teil von S2.
 
 ## Gestrichene Einträge
 

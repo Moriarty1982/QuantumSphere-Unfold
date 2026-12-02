@@ -505,6 +505,11 @@ Eine Wand fester Tiefe für alle Spins liegt außerhalb des Fensters (β = 0,538
 höhere Spins bleiben gesetzt; die Kontrolle wird nicht getroffen. Register unverändert; OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/casimir_betrag_h360/Ergebnis_H360_Casimir_Betrag.md)
 
+**Höhere Spins im Turm, H361 (02.12.2026, trägt teilweise):** Der Turm trägt echte Spins nur bis 3 (Derivationen g₂); durch G läuft
+keine Drehgruppe, und die Verdopplungen geben nur Spin ½ (Clifford). Die Zählregel braucht für das Fenster Spins bis mindestens 5;
+mit Spins bis 3 käme β = 0,5472. Die Spin-Leiter bleibt Teil des Zählpostulats (S2). Register unverändert; OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hoehere_spins_h361/Ergebnis_H361_Hoehere_Spins.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,

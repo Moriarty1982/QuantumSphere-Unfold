@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Trägt der Turm die höheren Spins der Zählregel? (02.12.2026, Test H361/k589)
+**Trägt teilweise** (Vorab 15b1b13a; blind bis auf den aus der Literatur erwarteten größten Spin; Python, Wolfram exakt für Clifford-Relationen, Dimensionen und Zählung). Auftrag des Autors nach H360.
+- Durch G läuft keine Drehgruppe: In allen 24 Wandmustern (Dimension 8 und 16) schließt G mit den Multiplikationen L(x), R(x) nicht zu einer so(3) oder so(2,1). Die Werte ½ und 3/2 von G sind Ladungen, kein Spin.
+- Die Derivationen (g₂, auch bei den Sedenionen 14 Dimensionen) tragen Drehgruppen mit Spin ½, 1 und höchstens 3 (Hauptklasse: die sieben imaginären Oktonion-Einheiten als ein Spin 3).
+- Die Verdopplungseinheiten des Turms bilden eine Clifford-Algebra (n = 2 bis 5); ihre Bilinearen tragen nur Spin ½. Ein Bit-Spin n/2 über n Verdopplungen liegt nicht in der Algebra.
+- Zählregel mit dem vorhandenen Spin-Inhalt: Spins bis 3 geben β = 0,5472 (außerhalb des Fensters), {½, 1} 0,4754, {½, 3/2} 0,4015. Für das Fenster braucht die Zählung Spins bis mindestens 5.
+- Die Leiter aller Spins kommt mit dem Zählpostulat von außen (Zählung von Durchstoßpunkten, H47) und bleibt Teil der Setzung S2. Seed-Liste: Zahl gleich. Register unverändert, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hoehere_spins_h361/Ergebnis_H361_Hoehere_Spins.md)
+
 ### OP1: Warum zählt M mit der Casimir-Fläche statt mit der glatten? (02.12.2026, Test H360/k588)
 **Trägt teilweise** (Vorab e043d6bc; Teil A nicht blind, Wege und Kontrolle blind bis auf offengelegte Einträge; Python und Wolfram stimmen überein). Der Strang „Grund für K = 2“ (H284 bis H358) ist abgeschlossen; offen blieb die Fläche im Zählpostulat.
 - Exakt: j(j+1) = (j+½)² − (½)². Die Casimir-Fläche ist der invariante Betrag von g_j = ½ + (j+½)J in der Ebene (1, J) aus H288; die glatte Fläche j + ½ ist der J-Anteil in dem Rahmen, in dem die Spinor-Hälfte ½ danebensteht. Rapidität tanh η_j = 1/(2j+1).
