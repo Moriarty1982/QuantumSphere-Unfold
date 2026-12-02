@@ -1,0 +1,50 @@
+== Teil A (K-a): b*delta/(2m) gegen 1/v^2 + gamma, m/b = 1e-4 ==
+  ART (gamma = 1)                  v = 0.3000: numerisch  12.118100, Formel  12.111111, Abweichung 5.77e-04
+  ART (gamma = 1)                  v = 0.5494: numerisch  4.315025, Formel  4.312942, Abweichung 4.83e-04
+  ART (gamma = 1)                  v = 0.8000: numerisch  2.563483, Formel  2.562500, Abweichung 3.84e-04
+  ART (gamma = 1)                  v = 1.0000: numerisch  2.000628, Formel  2.000000, Abweichung 3.14e-04
+  Newton (gamma = 0)               v = 0.3000: numerisch  11.114601, Formel  11.111111, Abweichung 3.14e-04
+  Newton (gamma = 0)               v = 0.5494: numerisch  3.313983, Formel  3.312942, Abweichung 3.14e-04
+  Newton (gamma = 0)               v = 0.8000: numerisch  1.562992, Formel  1.562500, Abweichung 3.15e-04
+  Newton (gamma = 0)               v = 1.0000: numerisch  1.000314, Formel  1.000000, Abweichung 3.14e-04
+  skalar/Nordstroem (gamma = -1)   v = 0.3000: numerisch  10.111108, Formel  10.111111, Abweichung 2.89e-07
+  skalar/Nordstroem (gamma = -1)   v = 0.5494: numerisch  2.312942, Formel  2.312942, Abweichung 1.39e-07
+  skalar/Nordstroem (gamma = -1)   v = 0.8000: numerisch  0.562500, Formel  0.562500, Abweichung 1.85e-07
+  skalar/Nordstroem (gamma = -1)   v = 1.0000: numerisch -0.000000, Formel  0.000000, Abweichung 2.21e-16 (absolut)
+  groesste Abweichung Teil A (PPN): 5.77e-04
+  Schwarzschild exakt (Bahngleichung):
+    v = 0.3000: b*delta/(2m) = 12.116468, 1/v^2 + 1 = 12.111111, rel. 4.42e-04
+    v = 0.5494: b*delta/(2m) = 4.314622, 1/v^2 + 1 = 4.312942, rel. 3.90e-04
+    v = 0.8000: b*delta/(2m) = 2.563354, 1/v^2 + 1 = 2.562500, rel. 3.33e-04
+    v = 1.0000: b*delta/(2m) = 2.000589, 1/v^2 + 1 = 2.000000, rel. 2.95e-04
+  Licht: Zeitanteil (g_00) = 2m/b, Raumanteil (g_ij) = 2 gamma m/b; Anteil Raum/Zeit = gamma v^2.
+
+== Teil B (K-b): Skalar-Tensor, Einstein-Rahmen m~ = 1e-4 ==
+  Jordan g_00 = 2*alpha**2*mt/r + 2*mt/r - 1,  g_ij = -2*alpha**2*mt/r + 2*mt/r + 1
+  Kepler-Masse m_K = mt*(alpha**2 + 1),  PPN gamma = (1 - alpha**2)/(alpha**2 + 1)
+  Licht je Kepler-Masse: (1+gamma)/2 * 4 m_K/b = 4*mt/b  (= 4 m~/b)
+  alpha = 0.0: gamma = 1.00000; Licht Jordan 4.00126 m~/b, Einstein 4.00126 m~/b; je Kepler-Masse 4.00126 m_K/b, Formel 4/(1+a^2) = 4.00000
+  alpha = 0.1: gamma = 0.98020; Licht Jordan 4.00127 m~/b, Einstein 4.00126 m~/b; je Kepler-Masse 3.96165 m_K/b, Formel 4/(1+a^2) = 3.96040
+  alpha = 0.3: gamma = 0.83486; Licht Jordan 4.00137 m~/b, Einstein 4.00126 m~/b; je Kepler-Masse 3.67098 m_K/b, Formel 4/(1+a^2) = 3.66972
+  alpha = 1.0: gamma = 0.00000; Licht Jordan 4.00252 m~/b, Einstein 4.00126 m~/b; je Kepler-Masse 2.00126 m_K/b, Formel 4/(1+a^2) = 2.00000
+  Cassini gamma - 1 = (2.1 +- 2.3)e-5: Skalar gibt gamma < 1; 2-sigma-Grenze |gamma-1| < 6.7e-05 => alpha^2 < 3.35e-05
+  direkter Beitrag des Skalars zur Lichtablenkung: 0 (Maxwell konform invariant, Spur T = 0; Null-Geodaeten im Jordan- und Einstein-Rahmen gleich)
+
+== Teil C (K-c): Halbachsen-Lesart, b/a = mu = v^2 ==
+  grosse Halbachse (a+b)/a     -> 2 + 2/v**2   ART: 2 + 2/v**2   Differenz 0   bei v = 1: 4
+  Kreisradius a/a              -> 2/v**2   Newton: 2/v**2   Differenz 0   bei v = 1: 2
+  kleine Halbachse (a-b)/a     -> -2 + 2/v**2   Nordstroem: -2 + 2/v**2   Differenz 0   bei v = 1: 0
+  Energie-Gewichtung (1 + b^2/a^2): 2*v**2 + 2/v**2 => gamma_eff = v^2; bei v = 1 gleich ART, bei v = beta_sym gamma_eff = 0.30185
+  Frame R: mu = 0.00000 = v^2 mit v = 0.00000; (a+b)/a = 1.00000, (a-b)/a = 1.00000
+  Frame M: mu = 0.30185 = v^2 mit v = 0.54941; (a+b)/a = 1.30185, (a-b)/a = 0.69815
+  Frame P: mu = 1.00000 = v^2 mit v = 1.00000; (a+b)/a = 2.00000, (a-b)/a = 0.00000
+  J-Paritaet: J tauscht |a| und |b|; |a|+|b| ist J-gerade (wie alle Energiegroessen in H159), |a|-|b| ist J-ungerade (wie die Ladung).
+  => Ablenkwinkel als J-gerade Groesse = ART-Arm; als J-ungerade Groesse = skalarer Arm (bei P null).
+
+== Teil D (Zusatz nach Autorfrage 02.12., nachtraeglich, nicht in der Vorab-Notiz): Tachyon-Sonde v > 1 ==
+  Raumartige Geodaete im selben Feld; PPN-Formel b*delta/(2m) = 1/v^2 + gamma gilt auch fuer v > 1.
+  v = 1.82015: PPN numerisch 1.302036, Schwarzschild exakt 1.302107, Formel 1/v^2 + 1 = 1.301847  (positiv = zur Masse hin)
+  v = 2.00000: PPN numerisch 1.250157, Schwarzschild exakt 1.250236, Formel 1/v^2 + 1 = 1.250000  (positiv = zur Masse hin)
+  v = 5.00000: PPN numerisch 1.040025, Schwarzschild exakt 1.040137, Formel 1/v^2 + 1 = 1.040000  (positiv = zur Masse hin)
+  T-Frame des Bestands: mu_T = 1/beta_sym^2 = 3.31294 = v_T^2; grosse Halbachse (a+b)/a = 1 + 1/mu_T... in Einheiten 2m/(b v^2): (1 + v^2) -> b*delta/(2m) = 1.30185
+  Lesart: eine Tachyon-Sonde wird angezogen (zur Masse hin), schwaecher als Licht; Grenzwert v -> inf: nur Raumanteil 2 gamma m/b.
