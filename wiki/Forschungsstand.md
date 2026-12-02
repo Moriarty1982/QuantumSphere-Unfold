@@ -1,5 +1,11 @@
 # Forschungsstand
 
+### OP5: Linie mit Spin in Einstein–Cartan – Schraube mit Planck-Ganghöhe (02.12.2026, Test H348/k575)
+Folge der Skizze „Linie als Quelle“ im Zwei-Sonden-Bild. **Urteil: trägt teilweise** (großteils nicht blind). Außen ist die Linie flach; Energie
+je Länge gibt den Keil 8πGμ/c² (Doppelbild), Spin je Länge den Zeitsprung c·Δt = 8πG s/c³ (Komar und Stokes: innerer Spin wirkt wie Drehimpuls).
+Gleichsetzen mit der Ganghöhe der gekräuselten Wand (H283) gibt L = 2√π ℓ_P, also die Planck-Skala, keine Teilchenmasse; für eine Teilchenlinie
+ist c·Δt/λ_C = 4π(m/m_P)² ≈ 10⁻⁴⁴ (e). K = 2 folgt nicht. Register unverändert; OP5 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/ec_linie_h348/Ergebnis_H348_EC_Linie_Schraube.md)
+
 ### OP4: x³-Bewegung mit 45° am Ende führt genau auf den Baum (02.12.2026, Test H346/k573)
 Idee des Autors im Zwei-Sonden-Bild: Die Mitte wird nicht gerade nach links und rechts, sondern auf einer x³-Bahn auseinandergezogen, so dass die
 Lichtachse am Ende unter 45° läuft. **Urteil: trägt teilweise** (großteils nicht blind). In der reellen Skizze ist 45° Konvention (Achsenskala),

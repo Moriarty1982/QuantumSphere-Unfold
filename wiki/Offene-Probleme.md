@@ -1029,6 +1029,11 @@ In der reellen Skizze ist 45° Konvention. φ = 2,27° folgt nicht; eine Abweich
 
 ## OP5: kosmologische Konstante und Vakuumbilanz
 
+**Linie mit Spin in Einstein–Cartan, H348 (02.12.2026; trägt teilweise, großteils nicht blind):** Eine Linie mit Spin s je Länge macht
+die Zeit um sie herum zur Schraube (c·Δt = 8πG s/c³, außen flach). Gleichgesetzt mit der Ganghöhe der gekräuselten Wand (H283) folgt die
+Planck-Länge 2√π ℓ_P; die eigene Dimension kommt von G, nicht aus dem Modell; r56 unverändert, K = 2 folgt nicht (k575, Gegenprobe k575b).
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/ec_linie_h348/Ergebnis_H348_EC_Linie_Schraube.md)
+
 **Ganghöhe der gekräuselten Wand, H283 (29.11.2026, widerlegt, Teil A nicht blind):** Die Ganghöhe aus H280 (5,72 Wandtiefen bei K = 2) ist
 π mal die Einheit der Wand (Kehrwert der Spiegelstärke); alle Lesarten bleiben bei gemeinsamer Umskalierung gleich, also ist sie keine eigene
 Länge und entgeht dem No-go von r56 nicht. Feste Liste dimensionsloser Hierarchien (36 Vergleiche gegen Lepton-Verhältnisse, ln(M_Pl/v),
