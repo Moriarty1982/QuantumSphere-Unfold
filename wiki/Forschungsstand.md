@@ -12,6 +12,10 @@ der Hopf-Sphäre S³ (H362); G wählt je Stufe zwei Moden (H363), die in jeder D
 nicht aus dem Bestand (H365, widerlegt); Portabstand eins im Feld, Faktor b frei (H366, für die Kugelleiter widerlegt); bei quantisiertem Querimpuls
 empfängt der Feldkern exakt k(k+2), (k+1)² nur bei p₈² = 1 (H367). Zählpostulat bleibt Postulat; OP1 offen. [Runde v5-r06](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r06_seed_zaehlregel_sphaere/README.md)
 
+### H368 · Tiefenimpuls und Radius der Kugel (02.12.2026)
+
+Liest man die Tiefe e₈ als Logarithmus des Radius, wird der flache Raum aus drei Querrichtungen und Tiefe zum Zylinder ℝ × S³; die Bindung des Tiefenimpulses an den Radius (p₈ ∝ 1/R) folgt dann von selbst. Die Feldgleichung erster Ordnung legt das Gewicht aber eindeutig auf 3/2 fest (für alle 35 Tripel; kein Gewicht aus G ersetzt es), und der Kern sieht (k+1)² + 5/4 statt (k+1)². Den Wert 1 gibt nur die Gleichung zweiter Ordnung (Kern als skalares Feld) oder der Versatz 5/4 aus H274. Nachträglich: Auf Kern und Austauschträger steht jeweils k(k+2) − G². Urteil: trägt teilweise; p₈² = 1 ist umbenannt, nicht hergeleitet; Seed-Liste gleich, OP1 offen. [Ergebnis H368](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefe_radius_h368/Ergebnis_H368.md)
+
 ### H367 · Querimpuls auf der Kugel (02.12.2026)
 
 Werden drei Querimpulse des H270-Symbols als Drehimpulse der Kugel S³ quantisiert (p_a → 2J_R,a), empfängt der Feldkern über den Austausch mit den Richtungen exakt den Laplace-Wert k(k+2), auf jedem Grad, für alle 35 Tripel und beide Orientierungen, ohne freien Faktor. Die ganze Faser trägt die Dirac-Quadrate k² und (k+2)². Die Zahl (k+1)² erscheint auf dem Kern nur bei Tiefenimpuls p₈² = 1, das ist der freie Faktor b aus H366 unter neuem Namen. Trägt teilweise, Seed-Liste gleich, OP1 offen. Wolfram (Hauptrechnung) und Python (exakte Gegenprobe) stimmen überein. [Ergebnis H367](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/querimpuls_kugelgrad_h367/Ergebnis_H367.md)

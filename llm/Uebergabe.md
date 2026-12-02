@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 02.12.2026, nachts · H368 (k596 Wolfram, k596b Python) · Claude-Thread „weitermachen“
+
+- **v5-r06 gemergt** (PR #614, 9f668db); Issues #10, #11, #17 kommentiert.
+- **H368** (Auftrag Autor „versuche es ruhig weiter … Umbenennungen“): Tiefe als ln r, Zylinder ℝ × S³. p₈ ∝ 1/R nativ; Gewicht der Gleichung erster Ordnung eindeutig 3/2 (kein Gewicht aus G), Kern (k+1)² + 5/4. Urteil trägt teilweise; p₈² = 1 umbenannt (Feld zweiter Ordnung bzw. Versatz 5/4 aus H274). Seed-Liste gleich. Ordner `notes/research/hilbert_shift_felder_2026_11_24/tiefe_radius_h368/`.
+- Weggabel: (a) Herkunft von 5/4 (H274) gegen Spinor-Gewicht 3/2 prüfen (Empfehlung) / (b) Kern als Feld zweiter Ordnung / (c) ruhen.
+- **Vorgemerkt (Autor):** Vor dem nächsten Release zuerst den Windows-Test der CI beschleunigen (`zenodo-release.md` Schritt 0.05, AGENTS.md).
+- Nächste freie Nummern H369, k597, Runde v5-r07.
+
 ## 02.12.2026, spät · Companion-Runde v5-r06 (Claude-Thread „weitermachen“)
 
 - **H367 gemergt** (PR #613, e0a1e77).

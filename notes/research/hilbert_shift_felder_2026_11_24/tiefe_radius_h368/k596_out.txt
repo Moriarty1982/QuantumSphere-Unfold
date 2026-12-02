@@ -1,0 +1,20 @@
+(* Ausgabe von k596_zylinder.wl, Wolfram-MCP-Kernel, 02.12.2026. Die Warnung Symbol::undefined2 betrifft nur
+   die Vorab-Analyse des MCP-Kernels (Funktionsnamen vor ihrer Definition) und ist kein Rechenfehler. *)
+WL = "15.0.1 for Linux x86 (64-bit) (July 2, 2026)"
+-G^2 auf Kern / Richtungen = {{0, 9/4}, {1/4}, True}
+Faelle = 105
+alle wahr, Spalte 3 = True
+alle wahr, Spalte 4 = True
+alle wahr, Spalte 5 = True
+alle wahr, Spalte 6 = True
+alle wahr, Spalte 7 = True
+Spektren A(K-3/2)^2 A je n (verschiedene Formen) = {{1, {{0, 8}, {9/4, 8}, {13/4, 8}, {25/4, 40}}}, {2, {{0, 18}, {25/4, 30}, {33/4, 18}, {49/4, 78}}}, {3, {{0, 32}, {49/4, 64}, {61/4, 32}, {81/4, 128}}}}
+C (K-w)^2 C - (n(n+2)+w^2) C == 0 (n=2, symbolisch w) = True
+Loesungen (a,b) fuer {x, K - a - b(-G^2)} = 0 = {{a$108258 -> 3/2, b$108258 -> 0}}
+[G, K] = 0 ? = False
+[G, x] = 0 ? = False
+n=1: Anteil des Kerns auf K = n+2 bzw. K = -n = {1/4, 3/4}
+n=2: Anteil des Kerns auf K = n+2 bzw. K = -n = {1/3, 2/3}
+n=3: Anteil des Kerns auf K = n+2 bzw. K = -n = {3/8, 5/8}
+Nachtrag: w*^2 - 5/4 (H274: J = -G^2 - 5/4 auf dem Kern) = 1
+Nachtrag: J = -G^2 - 5/4 auf Kern / Richtungen = {1, -1}
