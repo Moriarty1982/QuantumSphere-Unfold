@@ -1,0 +1,21 @@
+(* k575b (Gegenprobe H348, unabhaengig): Riemann der Aussenmetrik, Zeitsprung, Komar, Stokes, Skalen. G = c = hbar = 1. *)
+X = {t, r, ph, z}; al = 1 - 4 mu;
+g = {{-1, 0, -a, 0}, {0, 1, 0, 0}, {-a, 0, -a^2 + al^2 r^2, 0}, {0, 0, 0, 1}};
+gi = Simplify[Inverse[g]];
+Gam = Table[Simplify[Sum[gi[[l, k]] (D[g[[k, i]], X[[j]]] + D[g[[k, j]], X[[i]]] - D[g[[i, j]], X[[k]]]), {k, 4}]/2], {l, 4}, {i, 4}, {j, 4}];
+Riem = Table[Simplify[D[Gam[[l, i, k]], X[[j]]] - D[Gam[[l, i, j]], X[[k]]] + Sum[Gam[[l, j, m]] Gam[[m, i, k]] - Gam[[l, k, m]] Gam[[m, i, j]], {m, 4}]], {l, 4}, {i, 4}, {j, 4}, {k, 4}];
+Print["Riemann Nullrest: ", Union[Flatten[Riem]]];
+Print["Keil 2Pi(1-al) = ", Simplify[2 Pi (1 - al)], ";  Zeitsprung = ", Integrate[a, {ph, 0, 2 Pi}]];
+xi = g[[All, 3]];
+nab = Table[D[xi[[n]], X[[m]]] - Sum[Gam[[l, m, n]] xi[[l]], {l, 4}], {m, 4}, {n, 4}];
+nabUp = Simplify[gi . nab . Transpose[gi]];
+sq = Sqrt[Simplify[-Det[g]]];
+J = Simplify[Integrate[sq (nabUp[[2, 1]] - nabUp[[1, 2]]), {ph, 0, 2 Pi}]/(16 Pi), Assumptions -> {r > 0, 0 < mu < 1/4}];
+Print["Komar J je Laenge = ", J, "  -> a/|J| = ", Simplify[a/Abs[J], Assumptions -> {a > 0, 0 < mu < 1/4, r > 0}]];
+s = Integrate[sig Exp[-rr^2/R0^2] 2 Pi rr, {rr, 0, Infinity}, Assumptions -> R0 > 0];
+ainf = Integrate[8 Pi sig Exp[-rr^2/R0^2] rr, {rr, 0, Infinity}, Assumptions -> R0 > 0];
+Print["Stokes a/s = ", Simplify[ainf/s]];
+Lsol = L /. Solve[4 Pi/L == L && L > 0, L][[1]];
+Print["L = ", Lsol, " = ", N[Lsol], " l_P;  m(pi/L) = ", Simplify[Pi/Lsol], " = ", N[Pi/Lsol], " m_P;  m(2pi/L) = ", Simplify[2 Pi/Lsol], " = ", N[2 Pi/Lsol], " m_P"];
+mP = 1.220890*^19;
+Print["c Dt/lambda_C (e, mu, tau): ", ScientificForm[N[4 Pi (#/mP)^2], 5] & /@ {0.51099895*^-3, 0.1056583755, 1.77686}];
