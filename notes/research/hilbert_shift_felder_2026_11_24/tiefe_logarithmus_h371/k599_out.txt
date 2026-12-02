@@ -1,0 +1,15 @@
+(* Ausgabe von k599_tiefe.wl, Wolfram-MCP-Evaluator, 02.12.2026. Erster Lauf von Teil D mit falschem Vorzeichen-Check
+   ([K,P] = 2D statt [P,K] = 2D) gab False; Konvention berichtigt (Kommentar im Skript), dann voller Lauf A-D:
+   Symbol::undefined2-Warnung des Evaluators (Funktionsnamen vor der Definition) ist harmlos. *)
+WL = "15.0.1 for Linux x86 (64-bit) (July 2, 2026)"
+A: w mit Laplace(K8^(w) h) = 0 fuer harmonische Stichproben (Grad 2..4) = {{w -> 1}}
+B: (w, c) mit D(K8 psi) = 0 fuer alle Loesungen n=1,2, Tripel {1,2,3} = {{w -> 2, c -> 1}}
+B': L(e8).L(e8) = -1 = True
+C: wachsender Zweig, n = 1, 2: w' mit C K8^sp psi = K8^(w') (C psi) = {{{1, 2, 3}, {}}, {{1, 2, 4}, {}}, {{3, 5, 6}, {}}}
+C: abfallender Zweig (Kelvin), n = 0, 1, Tripel {1,2,3}: w' = {}
+C: Mischterm C Sum_a x_a Gamma_a Gamma_8 A psi ungleich null (n=1)? = True
+D: Einzelpruefung je Relation (alle Loesungen) = {True, True, True}
+D: [D,P] = -P, [D,K] = K, [P,K] = 2D auf allen Loesungen n=1,2 (Tripel {1,2,3}) = True
+D: Killing-Form B(aD+bP+cK) (symbolisch) = 2*a^2 - 8*b*c
+D: B(D), B(P), B(P+K), B(P-K) = {2, 0, -8, 8}
+D: Signatur der Killing-Form = {-1, 1, 1}
