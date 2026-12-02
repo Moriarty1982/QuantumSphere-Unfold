@@ -20,7 +20,7 @@ Setzung, und sie lässt sich nicht als Eigenschaft des x₈-Flusses an einer Ste
 | C Wandmoden | Kern-Nullmode quer flach (P_K Γ_a P_K = 0). Von den 14 Richtungen laufen je Querrichtung 12 mit Geschwindigkeit 1 (Γ_a auf dem Rest, Quadrat −1), zwei (e_a, e_{8+a}) koppeln an den Kern. |
 | D Lesungen | Am Null-Punkt: η₀ = 0, tanh η₀ = 0, Spuranteil ½, Frobenius des Nilpotenten je Blockwurzel √2 (basisabhängig), \|p\|/m = 1. Keine im Korridor [0,549074; 0,549784]. |
 
-Gegenprobe (Python, unabhängig): siehe unten.
+Gegenprobe (Python, unabhängig, eigene Cayley–Dickson-Implementierung, numpy und sympy): alle Befunde bestätigt, ohne inhaltliche Abweichung. Zusätzlich ein Scan p² ∈ [−1,5; 3] (m = 1): p² < −1 Drehung, p² = −1 Null-Fluss, p² > −1 Schub; η = ½ ln 3 nur bei p² = 0 und −0,9375. Jordan-Struktur am Eigenwert ½: dim ker(N − ½) = 2, dim ker(N − ½)² = 4, also zwei 2×2-Blöcke. Restnormen ‖{J, Γ₈Γ_a}‖ = √48, ‖[J, Γ₈Γ_a]‖ = 4.
 
 ## Einordnung
 
