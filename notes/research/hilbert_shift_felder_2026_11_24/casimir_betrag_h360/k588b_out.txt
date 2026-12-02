@@ -1,0 +1,15 @@
+k588b / H360: Gegenprobe (Wolfram Language, Auswertung am 02.12.2026 ueber den Wolfram-Dienst; Zahlen auf die gezeigten Stellen gekuerzt)
+Keine Warnungen, keine Fehler.
+
+Print-Ausgaben:
+A1: 0
+A2: {0, 0}
+A2: 0  A3: 0
+A4: 0
+B1: {1.816140800, 0.5383384036}  B2: {1.584962501, 0.4757040945}  B3: {1.864699765, 0.5494056410}  B4: {2.630842253, 0.6701967031}  glatt: {2.000000000, 0.5773502692}
+B5: Summe bei gamma = 40: 1177.01  bei gamma = 400: 1167.45
+C: eps = 0.6175295849  (i)-(vi): {0.4313718503, 0.4239933638, 0.3982660427, 0.4541138712, 0.6358708277, 0.9806779946}
+
+Vergleich mit k588_out.txt: alle Zahlen stimmen auf die gezeigten Stellen ueberein. B5: Die Summe (bis k = 600) bleibt weit
+ueber 1, weil die Flaechen gegen 0 fallen; es gibt keine Loesung. Der erste Python-Lauf hatte dort die obere Suchgrenze
+gamma = 40 als Zahl ausgegeben; das Skript meldet jetzt "keine Loesung", sonst ist nichts geaendert.

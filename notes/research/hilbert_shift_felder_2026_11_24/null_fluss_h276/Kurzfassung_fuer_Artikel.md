@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316, H355, H356, H358 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316, H355, H356, H358, H360 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -265,6 +265,17 @@ Nähe zu β_sym ist keine Identität (H358).
 the Hopf value and rises because the Casimir area exceeds the smooth one from spin 1 on, so that closure pushes γ below 2. Its
 nearness to β_sym is not an identity (H358).
 
+## Ergänzung H360 (02.12.2026, trägt teilweise)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Die Casimir-Fläche √(j(j+1)) ist der invariante Betrag von ½ + (j+½)J in der Ebene (1, J) des Kopienwechsels; die
+glatte Fläche j + ½ ist dessen J-Anteil. Bei Spin ½ ist das das g der Feldgleichung mit der Wandtiefe ½ ln 3 als Rapidität. Dass M
+den Betrag zählt, bleibt gesetzt (H360).
+
+**English:** The Casimir area √(j(j+1)) is the invariant modulus of ½ + (j+½)J in the plane (1, J) of the copy change; the smooth
+area j + ½ is its J component. At spin ½ this is the g of the field equation, with the wall depth ½ ln 3 as rapidity. That M counts
+the modulus remains a setting (H360).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -317,6 +328,9 @@ nearness to β_sym is not an identity (H358).
 - H358: hergeleitet erster Term ½ ⇔ γ = 2 und c_k² − a_k² = (k − 1)(k + 3)/12; widerlegt „schiefer erster Schritt, Rest fair“
   (Totalvariation 0,017) und ein Bestandswert für den schiefen Schritt; rückwärts bestimmte Seed-Parameter (w₁ = 2,0021 oder
   c₁′ = 0,99919) ohne Lesart, Kontrolle 1/⟨c⟩ nicht getroffen. Nähe 2^(1−γ_L) ≈ β_sym bleibt nachträglich.
+- H360: hergeleitet Casimir-Fläche = invarianter Betrag von ½ + (j+½)J, tanh η_j = 1/(2j+1), bei Spin ½ das g aus H288; eine Wand
+  fester Tiefe für alle Spins gibt β = 0,5383 (außerhalb); gesetzt die Fortsetzung auf j > ½ und „M zählt den Betrag“; Kontrolle
+  (Rapidität von M aus den η_k) nicht getroffen.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -337,4 +351,5 @@ nearness to β_sym is not an identity (H358).
   `../naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md`,
   `../gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md`,
   `../zaehlregel_hc_shift_h356/Ergebnis_H356_Zaehlregel_HC_Shift.md`,
-  `../erster_stoss_schief_h358/Ergebnis_H358_Erster_Stoss_Schief.md`.
+  `../erster_stoss_schief_h358/Ergebnis_H358_Erster_Stoss_Schief.md`,
+  `../casimir_betrag_h360/Ergebnis_H360_Casimir_Betrag.md`.

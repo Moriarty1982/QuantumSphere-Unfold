@@ -1,0 +1,34 @@
+k588 / H360: Casimir-Flaeche als invarianter Betrag von g
+======================================================================
+
+Teil A (nicht blind, exakt)
+A1: (j+1/2)^2 - (1/2)^2 - j(j+1) = 0
+A2: Rest 1-Anteil  N sinh(eta) - 1/2    = 0
+A2: Rest J-Anteil  N cosh(eta) - (j+1/2) = 0
+A2: eta_k - (1/2) ln((k+2)/k) bei j = k/2: 0
+A3: j = 1/2: Betrag = sqrt(3)/2 , eta = log(3)/2 = (1/2) ln 3
+A3: tanh eta_k = 1/(k+1) = 1/Dimension der Spin-Darstellung; k = 1..6: ['1/2', '1/3', '1/4', '1/5', '1/6', '1/7']
+A4: Matrixprobe J = diag(1,-1): Betrag^2 = J-Anteil^2 - 1-Anteil^2 unter exp(pJ) invariant = j(j+1); groesster Rest 1.1e-14
+
+Teil B (blind ausser B3): Wege von der glatten zur M-Flaeche, Flaeche auf c_1 = 1 normiert
+   B1 feste Wandtiefe p0: (2k+1)/3                gamma = 1.8161408  beta = 0.5383384036  ausserhalb
+   B2 Summe ueber Qubits: k                       gamma = 1.584962501  beta = 0.4757040945  ausserhalb
+   B3 invarianter Betrag (Casimir; nicht blind)   gamma = 1.864699765  beta = 0.549405641  IM Fenster
+   B4 Spinor-Haelfte je Qubit: sqrt((2k+1)/3)     gamma = 2.630842253  beta = 0.6701967031  ausserhalb
+   B5 Rapiditaet additiv: a_k/cosh(k p0), normiert keine Loesung: Summe bleibt > 1 (Flaechen fallen gegen 0, Summe divergiert)
+   Vergleich: glatt (k+1)/2                       gamma = 2.0  beta = 0.5773502692  ausserhalb
+
+Teil C (Kontrolle): Rapiditaet von M aus den eta_k?
+Ziele: eps = artanh beta_sym = 0.6175295849, p0 = (1/2) ln 3 = 0.5493061443, artanh(1/gamma_L) = 0.5989182379
+   (i) <eta>  (nicht blind)               0.4313718503   relativ zu eps -0.301, zu p0 -0.215, zu artanh(1/gamma_L) -0.28  
+   (ii) artanh<tanh eta>  (nicht blind)   0.4239933638   relativ zu eps -0.313, zu p0 -0.228, zu artanh(1/gamma_L) -0.292  
+   (iii) arcosh(<A>/<F>)                  0.3982660427   relativ zu eps -0.355, zu p0 -0.275, zu artanh(1/gamma_L) -0.335  
+   (iv) arcosh(<A/F>)                     0.4541138712   relativ zu eps -0.265, zu p0 -0.173, zu artanh(1/gamma_L) -0.242  
+   (v) sum p_k k eta_k                    0.6358708277   relativ zu eps 0.0297, zu p0 0.158, zu artanh(1/gamma_L) 0.0617  
+   (vi) eta_1 + <eta>                     0.9806779946   relativ zu eps 0.588, zu p0 0.785, zu artanh(1/gamma_L) 0.637  
+Kontrolle C getroffen (blinder Eintrag, relativ <= 1e-3 zu eps): False
+
+Teil D (Einordnung)
+so(3)-Spin 1 braucht einen reell dreidimensionalen Traeger; der Kern span{1, e8} hat zwei reelle Dimensionen.
+C = (1+J)/2 aus H288 ist ein Projektor (Eigenwerte 0, 1), 2C = j(j+1) nur als Etikett j = 0, 1.
+Die hoeheren Spins der Zaehlregel stehen nicht im Spektrum von G (dort nur |G| = 1/2 und 3/2).
