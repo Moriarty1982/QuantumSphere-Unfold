@@ -1,5 +1,18 @@
 # Forschungsstand
 
+### OP4: Ein HC-Ausgang ist ein Schritt in die Tiefe der Feldgleichung; er erzeugt Richtung und ein zweites Feld, nicht die Rate (02.12.2026, Test H345/k572)
+Drei Ideen des Autors: Der HC erzeugt die Zeit, ist die Zeit, oder Zeit ist ein Feld, das er beim Spalten von Licht erzeugt. Urteil
+**trägt teilweise** (teilweise nicht blind). Für Lösungen von D_θ, die in x₁…x₇ homogen sind, gilt ∂₈f = L(e₈)∂₀f; eine Verschiebung um
+σ in der Tiefe wirkt auf die zwei Drehsinne als e^(±κ) mit κ = c·σ·(½ + T₈) (Kern +3cσ/2, Richtungen −cσ/2) und ist bis auf die
+Normierung ein HC-Ausgang der Stärke m = tanh(2|κ|). Die Feldgleichung enthält den HC also als Schritt quer zur Wand, ohne seine
+Wahrscheinlichkeiten. Aus dem reellen Feld erzeugt der HC ein zweites Feld Π = ∓ε·R(e₈)·F₀ (senkrecht auf F₀, in der zweiten Hälfte von
+𝕊, Tangente des Flusses; für M ist |Π|/|F| = β_sym). Als Feld über dem Ort ist η = artanh z gleich +3c·x₈ auf dem Kern und −c·x₈ auf den
+Richtungen: null am reellen Feld, Vorzeichen = Seite der Wand. Die HC-Kette ist exakt ein Gemisch zweier unabhängiger Folgen, (1 + z)/2
+ist die Wahrscheinlichkeit des Zweigs, η wächst im Zweig um m·μ je Schritt (Uhr). Die Rate c erzeugt der HC nicht (er vertauscht mit dem
+Fluss, κ ∝ c). Hand von G: Der Erzeuger der Familie D_θ ist eindeutig G, seine gemeinsame Zeit-Einheit R(e₈) folgt daraus und spiegelt
+sich mit der Gleichung; kein eigener Grund. Gesetzt bleibt c ≠ 0 („Fluss von G = Zeit“). Register und H125 unverändert; OP4 offen.
+[Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zeit_feld_hc_h345/Ergebnis_H345_Zeit_Feld_HC.md)
+
 ### OP4: Wie die Zeit im Modell fließen kann; das Vorzeichen folgt nur relativ (02.12.2026, Test H343/k570)
 Frage des Autors: Wenn t die Zeit ist, wie kann sie fließen? Urteil **widerlegt nach der Vorab-Regel** (zwei vorab zu grob gefasste
 Kriterien; Kopien-Wörterbuch). Exakt gilt: Für ein Feld aus einem Anteil a längs +θ und einem Anteil b längs −θ des Flusses von G ist der

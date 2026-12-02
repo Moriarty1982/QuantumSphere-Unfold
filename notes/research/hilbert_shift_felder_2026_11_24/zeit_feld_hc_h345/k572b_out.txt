@@ -1,0 +1,28 @@
+k572b Gegenprobe (Wolfram Language, exakt), Ausgabe der Print-Zeilen. Lauf 02.12.2026.
+Meldungen des Kernels (keine Rechenfehler): Symbol::undefined2 (Hinweis des zustandslosen Kernels auf vorher nicht definierte Symbole;
+alle werden im Skript definiert); zweimal Solve::svars "Equations may not give solutions for all solve variables" (erwartet: die
+Loesung in Teil E hat einen freien Parameter, das Vielfache der Eins).
+
+== Grundkontrollen ==
+L8 G = 1/2 + T8: True | L8 = T8 R8: True | Diagonale T8: {1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1}
+== Teil A ==
+D_theta f = d0 f + L8 d8 f (homogen in x_i): True
+z(x8) aus dem reellen Feld (a = b): Kern Tanh[3*c*x8] ; Richtungen -Tanh[c*x8]
+Verschiebung: Ap(x8 + s) = Exp[c s (1/2 + T8)] Ap(x8): True ; Eigenwerte von 1/2 + T8: {{3/2, 2}, {-1/2, 14}}
+== Teil B ==
+Kp^+ Kp + Km^+ Km = 1: True
+Gewicht p(+) auf reellem F0: 1/2
+Im(Kp F0)/|Re| gegen -eps R8 F0 mit eps = (Sqrt[1+m]-Sqrt[1-m])/(Sqrt[1+m]+Sqrt[1-m]): True ; Kp F0 = ((s1+s2)/2) F0 - I ((s1-s2)/2) R8 F0: True
+R8 F0 senkrecht auf F0: True ; R8 F0 in der zweiten Haelfte: True
+z nach K+ : m
+== Teil C ==
+Kette = Gemisch zweier Binomialverteilungen, symbolisch in mu, n = 1..6: True ; (1+z)/2 = bedingte Wahrscheinlichkeit des Zweigs: True
+Gewichte als Doob-Transformation: (1 + m z_k)/2 - Cosh[(k+1) mu]/(2 Cosh[mu] Cosh[k mu]) = 0
+== Teil D ==
+[Kp, S(th)] = 0: True
+== Teil E ==
+Linksmultiplikation: Loesungen 1 ; freie Parameter: 1 ; X - G = True (Vielfaches der Eins)
+Rechtsmultiplikation: freie Parameter: 1 ; X - K G K Vielfaches der Eins: True
+Polar-Einheit von G = R8: True ; von K G K = -L8: True ; K R8 K = -L8: True
+== Teil F ==
+c sigma Richtungen = ArcTanh[m] = 1.2350591 ; Kern = 0.41168635 ; 2 ArcTanh[beta] = 1.2350591

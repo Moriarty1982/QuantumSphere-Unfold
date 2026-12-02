@@ -503,6 +503,13 @@ OP3 und OP4 offen (k565, Gegenprobe k565b).
 gibt es kein Brannen- oder Koide-Glied; ein viertes leichtes aktives Neutrino widerspricht der Z-Breite, eine sequentielle schwere
 Generation der Higgs-Produktion. Nur ein steriles Singulett bleibt möglich. OP4 offen (k566, Gegenprobe k566b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/Ergebnis_H339_Vierte_Generation.md)
 
+**HC, Tiefe und Zeit, H345 (02.12.2026; trägt teilweise, teilweise nicht blind):** Ein HC-Ausgang ist exakt ein Schritt in die Tiefe x₈
+der Feldgleichung (κ = c·σ·(½ + T₈)); die zwei Ausgänge sind die zwei Richtungen quer zur Wand. Der HC erzeugt aus dem reellen Feld ein
+zweites Feld Π = ∓ε·R(e₈)·F₀, und η = artanh z ist als Feld +3c·x₈ (Kern), −c·x₈ (Richtungen). Die Kette ist ein Gemisch zweier
+unabhängiger Folgen, (1 + z)/2 die Wahrscheinlichkeit des Zweigs. Die Rate c erzeugt der HC nicht; c ≠ 0 bleibt Setzung, die Gewichte
+des HC stehen nicht in der Feldgleichung. Die gemeinsame Zeit-Einheit von Kern und Richtungen begründet die Hand von G nicht (Folge der
+Feldgleichung, spiegelbildlich). OP4 offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zeit_feld_hc_h345/Ergebnis_H345_Zeit_Feld_HC.md)
+
 **Fließen der Zeit, H343 (02.12.2026; widerlegt nach der Vorab-Regel, überwiegend nicht blind):** Der Strom längs des Flusses von G
 ist exakt c·z (Port-Größe z aus H312/H324), ungerade unter der Zeitumkehr und im reellen Feld null; die Phase läuft im Mittel mit
 c·sign(z). Der HC ist der Pfeil (z² wächst, Entropie fällt im Mittel; |z| wächst nur für |z| < m), in beiden Zweigen gleich. Das

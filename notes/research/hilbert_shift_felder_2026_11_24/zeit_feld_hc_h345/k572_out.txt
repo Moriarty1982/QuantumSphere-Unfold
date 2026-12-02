@@ -1,0 +1,75 @@
+== Grundkontrollen ==
+G = -I H: True | L8 = T8 I: True | L8 G = 1/2 + T8: True | T8 = +1 Kern, -1 Richtungen: True
+
+== Teil A: Verschiebung in der Tiefe von D_theta gegen HC-Ausgang ==
+Rest D_theta f (beide Drehsinne, Kern und Richtung, c = 1, -1, 0.37): 0.0e+00
+Verschiebung x8 -> x8 + sigma: A -> exp(kappa) A, B -> exp(-kappa) B, kappa = c sigma lambda (lambda = +3/2 Kern, -1/2 Richtungen): Rest 1.9e-14
+z nach Verschiebung = z nach HC-Ausgang der Staerke m = tanh(2|kappa|) = (z +- m)/(1 +- m z): Rest 2.6e-14
+z und eta als Feld ueber der Tiefe, aus dem reellen stehenden Feld bei x8 = 0 (a = b, c = 1):
+    x8 |    z Kern tanh(3 x8) |  z Richt.  tanh(-x8) | eta Kern, eta Richt.
+ -1.00 | -0.995055  -0.995055 | +0.761594  +0.761594 | -3.0000 +1.0000
+ -0.30 | -0.716298  -0.716298 | +0.291313  +0.291313 | -0.9000 +0.3000
+  0.00 | +0.000000  +0.000000 | +0.000000  -0.000000 | +0.0000 +0.0000
+  0.10 | +0.291313  +0.291313 | -0.099668  -0.099668 | +0.3000 -0.1000
+  0.30 | +0.716298  +0.716298 | -0.291313  -0.291313 | +0.9000 -0.3000
+  1.00 | +0.995055  +0.995055 | -0.761594  -0.761594 | +3.0000 -1.0000
+eta = 2 c x8 (1/2 + T8): Kern +3 c x8, Richtungen -c x8 (Verhaeltnis -3 : 1); eta = 0 genau an der Stelle des reellen Feldes.
+
+== Teil B: Zeit-Feld (HC auf einem reellen Feld, komplexe Schreibweise Psi = F + i Pi) ==
+Projektoren: P+ P- = 0: True | reelles F0: |P+ F0| = |P- F0|: True
+Fassung                                  Kp^2+Km^2=1     p(+)   <F0,Pi>  C-gerade  |Pi|/|F|      eps Pi || G F0 Pi || I F0 eta additiv
+laengs I (Kern mu, Richt. mu)                   True  0.50000   0.0e+00   0.0e+00  0.197375 0.197375   0.998098   1.000000     0.0e+00
+laengs G (Kern 3 mu, Richt. mu)                 True  0.50000   0.0e+00   0.0e+00  0.200424 0.197375   0.999141   0.993928     1.3e-03
+wie die Tiefe (Kern 3 mu, Richt. -mu)           True  0.50000   0.0e+00   0.0e+00  0.207095 -0.197375   0.744156   0.890856     2.5e-02
+Kern: K+ F0 ~ F0 - i eps I F0 (Rest 0.0e+00); K- F0 ~ F0 + i eps I F0 (Rest 0.0e+00); Pi = (eps/H) G F0 (Rest 0.0e+00); z = +0.379949 = tanh(mu) = 0.379949
+Richtung: K+ F0 ~ F0 - i eps I F0 (Rest 2.2e-17); K- F0 ~ F0 + i eps I F0 (Rest 2.2e-17); Pi = (eps/H) G F0 (Rest 1.4e-17); z = +0.379949 = tanh(mu) = 0.379949
+Schritt von M: m = 0.8440405, mu = artanh m = 1.2350591 = 2 artanh(beta_sym) = 1.2350591; eps = tanh(mu/2) = 0.5494056 (beta_sym)
+Bahn-Kontrolle: Psi = F + i H^-1 F'/c = 2 (a P+ + b P-) F0: True | z(Psi) = (a^2-b^2)/(a^2+b^2): True
+
+== Teil C: die Kette als Uhr ==
+m = 0.2000000, mu = 0.2027326, m mu = 0.0405465
+   Kette = 1/2 Bin(n,(1+m)/2) + 1/2 Bin(n,(1-m)/2), n <= 60: groesster Rest 1.1e-41
+   (1+z)/2 = bedingte Wahrscheinlichkeit des Zweigs +, n <= 60: groesster Rest 2.3e-41
+   E[eta_n | Zweig +] = n m mu, n <= 60: groesster Rest 2.3e-40
+   n=   1: E|eta|/(n m mu) = 5.000000; P(eta=0) = 0.000e+00; Schaetzung n^ = |eta|/(m mu): Mittel     5.000, Streuung   0.000
+   n=   2: E|eta|/(n m mu) = 2.600000; P(eta=0) = 4.800e-01; Schaetzung n^ = |eta|/(m mu): Mittel     5.200, Streuung   4.996
+   n=   5: E|eta|/(n m mu) = 2.024000; P(eta=0) = 0.000e+00; Schaetzung n^ = |eta|/(m mu): Mittel    10.120, Streuung   6.526
+   n=  20: E|eta|/(n m mu) = 1.213524; P(eta=0) = 1.171e-01; Schaetzung n^ = |eta|/(m mu): Mittel    24.270, Streuung  17.057
+   n=  60: E|eta|/(n m mu) = 1.031613; P(eta=0) = 3.014e-02; Schaetzung n^ = |eta|/(m mu): Mittel    61.897, Streuung  34.768
+   n= 240: E|eta|/(n m mu) = 1.000151; P(eta=0) = 3.836e-04; Schaetzung n^ = |eta|/(m mu): Mittel   240.036, Streuung  75.780
+   n= 960: E|eta|/(n m mu) = 1.000000; P(eta=0) = 7.959e-11; Schaetzung n^ = |eta|/(m mu): Mittel   960.000, Streuung 151.789
+m = 0.8440405, mu = 1.2350591, m mu = 1.0424399
+   Kette = 1/2 Bin(n,(1+m)/2) + 1/2 Bin(n,(1-m)/2), n <= 60: groesster Rest 1.7e-41
+   (1+z)/2 = bedingte Wahrscheinlichkeit des Zweigs +, n <= 60: groesster Rest 2.3e-41
+   E[eta_n | Zweig +] = n m mu, n <= 60: groesster Rest 2.9e-39
+   n=   1: E|eta|/(n m mu) = 1.184777; P(eta=0) = 0.000e+00; Schaetzung n^ = |eta|/(m mu): Mittel     1.185, Streuung   0.000
+   n=   2: E|eta|/(n m mu) = 1.014409; P(eta=0) = 1.438e-01; Schaetzung n^ = |eta|/(m mu): Mittel     2.029, Streuung   0.831
+   n=   5: E|eta|/(n m mu) = 1.002160; P(eta=0) = 0.000e+00; Schaetzung n^ = |eta|/(m mu): Mittel     5.011, Streuung   1.382
+   n=  20: E|eta|/(n m mu) = 1.000000; P(eta=0) = 6.821e-07; Schaetzung n^ = |eta|/(m mu): Mittel    20.000, Streuung   2.841
+   n=  60: E|eta|/(n m mu) = 1.000000; P(eta=0) = 5.950e-18; Schaetzung n^ = |eta|/(m mu): Mittel    60.000, Streuung   4.922
+   n= 240: E|eta|/(n m mu) = 1.000000; P(eta=0) = 5.824e-67; Schaetzung n^ = |eta|/(m mu): Mittel   240.000, Streuung   9.843
+   n= 960: E|eta|/(n m mu) = 1.000000; P(eta=0) = 4.228e-262; Schaetzung n^ = |eta|/(m mu): Mittel   960.000, Streuung  19.686
+Simulation (m von M, 100000 Laeufe, n = 60): E|eta|/(n m mu) = 1.00017; Anteil Zweig + = 0.5013
+
+== Teil D: erzeugt der HC die Rate? ==
+[K+, S(theta)] = 0: True | [K-, S(theta)] = 0: True
+ebenso fuer die Fassung 'wie die Tiefe': True
+Wirkung der Tiefe: kappa = c sigma lambda; bei c = 0 ist kappa = 0 fuer jede Tiefe (kein HC-Ausgang ohne Rate).
+Phasenrate nach dem HC: Psi(t) = S(c t) Psi; d/dt der Phase auf P+ = -c H, auf P- = +c H, fuer jedes c, auch c = 0 (dann steht Psi).
+
+== Teil E: Hand von G (Option 3 aus H343) ==
+Linksmultiplikation (D_theta des Bestands): Rest der besten Loesung 2.1e-14; Nullraum (Kommutant von M_1..M_8) Dimension 1, davon antisymmetrisch 0
+   erwarteter Erzeuger loest: True; null enthaelt nur Vielfache der Eins: True
+   Polar-Einheit des antisymmetrischen Erzeugers bezueglich R8: Kern +, Richtungen +
+Spiegelbild: Rechtsmultiplikation: Rest der besten Loesung 3.4e-14; Nullraum (Kommutant von M_1..M_8) Dimension 1, davon antisymmetrisch 0
+   erwarteter Erzeuger loest: True; null enthaelt nur Vielfache der Eins: True
+   Polar-Einheit des antisymmetrischen Erzeugers bezueglich L8: Kern -, Richtungen -
+G bezueglich L8: Kern +, Richtungen -; KGK bezueglich R8: Kern -, Richtungen +
+K0 I_G K0 = -L8 (Zeit-Einheit des Spiegelbilds ist eine Linksmultiplikation): True
+Familie A = alpha L8 + beta R8: Einheit auf dem Kern sign(-(alpha+beta)) R8, auf den Richtungen sign(-(beta-alpha)) R8
+   gemeinsame Einheit (bezueglich R8) <=> |beta| > |alpha|: 2000 von 2000 Stichproben; G: alpha = -1/2, beta = -1
+
+== Teil F (Bericht): Tiefe, die dem Schritt von M entspricht ==
+mu = 2|kappa| = 2 c sigma |lambda|: Richtungen (|lambda| = 1/2): c sigma = 1.235059; Kern (|lambda| = 3/2): c sigma = 0.411686
+Vergleichsliste (vorab): 1/2 ln 3 = 0.549306; -ln beta_sym = 0.598918; artanh beta_sym = 0.617530; beta_sym = 0.5494056
+   c sigma (Richtungen) = 2 artanh beta_sym (Identitaet, kein Treffer); c sigma (Kern) = (2/3) artanh beta_sym
