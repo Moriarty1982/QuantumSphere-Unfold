@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP1: Die gebogene Lichtlinie als Spinorband (02.12.2026, Test H349/k576)
+Idee des Autors: Die x³-Lichtlinie aus H346 wird an den äußeren Punkten zusammengeklebt. **Urteil: trägt teilweise** (teilweise nicht blind).
+Die Naht ist glatt in der Richtung (beide Enden 71,57°), aber die Krümmung springt. Geklebt mit J als Dualitätsdrehung (E → B, B → −E,
+t ↦ −1/t) dreht sich das Feld je Umlauf um eine Vierteldrehung: nach zwei Umläufen −1, nach vier wieder gleich; auf der Zustandskugel zählt jeder
+Winkel doppelt, also ist (E, B) gegen die Kugel ein Spinor. Mit der Spiegelung E ↔ B entstünde ein Möbiusband. Eine gedrehte Spiegelwand längs
+der Schleife bindet nur K·S = π/2 + nπ; K = 2 folgt nicht. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/spinorband_kubisch_h349/Ergebnis_H349_Spinorband_Kubisch.md)
+
 ### OP5: Linie mit Spin in Einstein–Cartan – Schraube mit Planck-Ganghöhe (02.12.2026, Test H348/k575)
 Folge der Skizze „Linie als Quelle“ im Zwei-Sonden-Bild. **Urteil: trägt teilweise** (großteils nicht blind). Außen ist die Linie flach; Energie
 je Länge gibt den Keil 8πGμ/c² (Doppelbild), Spin je Länge den Zeitsprung c·Δt = 8πG s/c³ (Komar und Stokes: innerer Spin wirkt wie Drehimpuls).
