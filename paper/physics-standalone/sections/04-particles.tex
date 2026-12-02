@@ -1,6 +1,7 @@
 % Section 4 (group B): particles from C (x) H (x) O. Sources: Companion thm:SM, thm:octonion-SU3, thm:three-generations,
 % rounds v4.9.0-r34, r35, r37, r40--r43, r48, r49; v4.10.0-r13, r14.4, r18.4, r19, r25--r27, r59, r60;
 % after publication: tests H130, H138, H140, H162 (recorded in v4.10.0-r62, r64 and r65); H293, H295 (v4.10.0-r82); H298--H300 (v4.10.0-r84); H309 (v4.10.0-r86).
+% after 1.4.0: H324--H327, H339, H340 (v5-r04); H341, H342 (v5-r03).
 \section{Particles from \texorpdfstring{$\mathbb C\otimes\mathbb H\otimes\mathbb O$}{C x H x O}: a conditional construction}
 \label{sec:B-particles}
 
@@ -139,13 +140,25 @@ number of generations; symmetry breaking; couplings & not addressed\\
 \label{tab:B-choices}
 \end{table}
 
-\paragraph{No ban on a fourth generation.}
+\paragraph{A fourth generation: no ban from triality, no place among the copies.}
 The search for a second threefold structure outside $\mathbb O$ led to triality (\rndold{r37}): the three slots of
 $\mathbb O^3$ carry the three inequivalent eight-dimensional representations of $\mathrm{Spin}(8)$, the cyclic slot shift is
 the outer triality automorphism, and what it fixes is $G_2\supset SU(3)_c$. Generation would then be what the traversal
 permutes and colour what it fixes. That there are exactly three slots rests on $\operatorname{Out}(\mathrm{Spin}(8))=S_3$.
-This excludes a fourth slot with a new eight-dimensional representation, not a repetition of one of the three. The
-structure therefore does not forbid a fourth generation, and that the slots \emph{are} the generations is a \Reading.
+This excludes a fourth slot with a new eight-dimensional representation, not a repetition of one of the three. Triality
+therefore does not forbid a fourth generation, and that the slots \emph{are} the generations is a \Reading.
+
+The copy model of Section~\ref{sec:B-theta12} excludes one (H339, \rnd{v5-r04}.27; the hypothesis of a fourth generation is \Refuted). Four
+fields on the complement of the line of the three copies satisfy the test equation of H269/H293 only for equal phases; with three copy phases and
+a free fourth the residual is at least $\tfrac{17}{18}$, and the rotation of the directions is an automorphism of the wall product only at
+$0$, $120^\circ$, $240^\circ$, so the phase symmetry has order three (the cubic of H138). Koide's relation run downward or upward gives no admissible
+member: below $m_e$ or $m_1$ there is none, upward it gives $43.7$\,GeV (excluded by LEP); a fourth light active neutrino lies $136\sigma$ from
+$N_\nu$, a sequential heavy generation would multiply gluon-fusion Higgs production by $8.6$ \Established{} as computations (literature values from
+memory, smallest margin $6\sigma$). A sterile singlet finds no place either (H340, \rnd{v5-r04}.28; \Refuted): the colour singlets of
+$\mathbb C\otimes\mathbb S$ are the lepton block, the only colourless state outside the copies is $e_8$, the unit of the kernel, which is no charge
+eigenstate, and a seesaw with one singlet gives light masses of rank one, while the three non-zero neutrino masses of Section~\ref{sec:B-lepton-phase}
+need at least three. Both results are \Conditional{} on the copy model, its test equation and position (N), which are set; the number three
+itself sits in the cubic of the copies and is not derived from the field equation.
 
 \subsection{A generation qubit needs copies}
 \label{sec:B-commutant}
@@ -285,6 +298,27 @@ The absolute handedness is different. Every attempt to fix it in \rnd{r59}.1--.4
 ended at the choice of $i$, which over $\mathbb C$ is a convention (\rnd{r59}.4, \rnd{r59}.15). The orientation of the
 Koide octant in Section~\ref{sec:B-koide-orientation} is of the same kind.
 
+\paragraph{The sign relative to time (H324--H327, \rnd{v5-r04}.15--.18).} The two branches of the first kick (Section~\ref{sec:A-time}) give
+the same $24$ modulus rows of the register model and differ only in $\delta_{\mathrm{CP}}\mapsto360^\circ-\delta_{\mathrm{CP}}$ \Established; this
+supports printing $|\delta_{\mathrm{CP}}|=101.5^\circ$ in the register. The copy generator has the unique polar form $G=-IH$ with time unit
+$I=R(e_8)$ and positive $H$ ($\tfrac32$ on the kernel, $\tfrac12$ on the directions). Under three settings, (a) time runs along the flow of $G$
+away from the real field, (b) positive frequency fixes $i$, (c) the $\mathbb C$-linear dictionary of the generation fields, one finds
+$\sin\delta_{\mathrm{CP}}<0$ ($258.5^\circ$) relative to the time unit in all four combinations (H325, partly holds, not blind in the result).
+A single sign has prior probability $\tfrac12$, so this is a support of H125, not a proof. The family turns along the flow with rate $-2$ on
+the lepton block and $+1$ on the coloured block, but no computation in the stock binds the direction phase to the family rotation, so S1 stays a
+setting (H326); the direction of the flow is equivalent to an orientation of the depth (H327). Four tests in a row moved the open sign from one
+orientation to the next (sense of rotation, time unit, family, depth) without an absolute anchor \Conditional.
+
+\paragraph{Two dictionaries (H341, H342; \rnd{v5-r03}.1--.3).} The mixing reads the generations as direction fields with phase in the copies
+(the copy dictionary); H125 reads the lepton block as leptons and the coloured block as quarks, with colour an $SU(3)$ inside $G_2$ (the Dixon
+dictionary). Each generation field lies in one of the three image spaces of the coloured block, and the change of generation is, read in the
+Dixon dictionary, a colour rotation of order three; the coloured block is the family doublet times three generations (H341, partly holds;
+S1 does not follow). In $\mathbb S$ the two dictionaries cannot hold at the same time: three orthonormal colourless directions do not exist, and
+read in the Dixon dictionary the generation fields are colour triplets (H342, \Refuted{} as a joint reading). The two supports of
+$\sin\delta_{\mathrm{PMNS}}<0$ therefore stand in two different dictionaries, H125 in the Dixon one and H325 in the copy one (\rnd{v5-r03}.2).
+The open choice has moved from a sign to the choice of dictionary, which $\mathbb S$ alone does not settle. Neither result withdraws a finding,
+and H125 stays the dated prediction, unchanged.
+
 \subsection{The solar angle on the circle of copies}
 \label{sec:B-theta12}
 
@@ -378,4 +412,6 @@ generation admits no generation qubit, route~A gives two generations (the three 
 readings of one, H140), route~B gives three slots without the Koide
 reference, copies give whatever number is set, and the Albert algebra gives a derived family $SO(3)$ broken to $A_4$ with
 the slots read as generations. Masses and scales are not derived anywhere in this section; the solar angle is placed on the circle of copies under named settings, the
-sign bit among them (S$\hat A$), equivalent to a position of the generations for which no reason was found. OP3 and OP4 remain \Open.
+sign bit among them (S$\hat A$), equivalent to a position of the generations for which no reason was found. Within the copy model a
+fourth generation and a sterile singlet find no place (H339, H340); the sign of $\delta_{\mathrm{CP}}$ is bound to a time direction under named
+settings, and the copy and Dixon dictionaries exclude each other in $\mathbb S$ (H325, H342). OP3 and OP4 remain \Open.

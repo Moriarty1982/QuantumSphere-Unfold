@@ -3,8 +3,8 @@
 
 The status of each statement is given where it is made. Three sections close with a status table:
 Table~\ref{tab:A-summary} (carrier and frames), Table~\ref{tab:act-status} (action W1/W2) and the summary of Section~\ref{sec:lop5}; the
-predictions of this version are collected, dated, in Table~\ref{tab:open-predictions}. Tables~\ref{tab:ledger}, \ref{tab:ledger-beta}, \ref{tab:ledger-new} and~\ref{tab:ledger-r86} add the main statements of Sections~\ref{sec:B-particles},
-\ref{sec:B-koide} and~\ref{sec:beta} in the same form. ``Not blind'' means that the result or the data were known before the
+predictions of this version are collected, dated, in Table~\ref{tab:open-predictions}. Tables~\ref{tab:ledger}, \ref{tab:ledger-beta}, \ref{tab:ledger-new}, \ref{tab:ledger-r86} and~\ref{tab:ledger-v5} add the main statements of Sections~\ref{sec:B-particles},
+\ref{sec:B-koide} and~\ref{sec:beta} in the same form, the last one those of the Companion layers after version 1.4.0. ``Not blind'' means that the result or the data were known before the
 pre-registration note was committed.
 
 \begin{table}[p]
@@ -14,7 +14,8 @@ pre-registration note was committed.
 statement & status & source\\
 \midrule
 one generation with the gauge group on $\mathbb C\otimes\mathbb H\otimes\mathbb O$ & \Conditional{} (Table~\ref{tab:B-choices}) & \rndold{r34}--\rndold{r49}\\
-no ban on a fourth generation & \Open & \rndold{r37}\\
+no ban on a fourth generation from triality & \Open & \rndold{r37}\\
+no fourth generation, no sterile singlet in the copy model (H339, H340) & \Conditional{} on test equation and position (N) & \rnd{v5-r04}\\
 commutant of gauge and Lorentz group on one generation is $\mathbb C^6$ & \Established & \rnd{r19}\\
 route A (sedenions, charge axis $e_8$): $2T$ on a neutral qubit, two generations & \Conditional{} (CT-003) & \rnd{r13}\\
 route B ($\mathbb O^3$, triality): three slots, no magic angle & \Established{} as algebra & \rnd{r13}\\
@@ -116,4 +117,31 @@ rotating three-head machine, spiral (H309, H310) & \Exploration, mostly not blin
 \caption{Ledger of the statements of Companion round \rnd{r86} (Sections~\ref{sec:B-theta12}, \ref{sec:beta-counting}, \ref{sec:beta-data-higgs},
 \ref{sec:open-map} and~\ref{sec:open-predictions}).}
 \label{tab:ledger-r86}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.36\textwidth}l@{}}
+\toprule
+statement & status & source\\
+\midrule
+frame swap exact on the quark images; transferred $K$ not copy-invariant (H335) & \Established; partly holds & \rnd{v5-r02}\\
+$K_q=\tfrac13+\tan^2\chi/(6\cos^2(t/2))$ at the product of two fields; $\chi$ free (H336, H337) & derived under a set reading; partly holds & \rnd{v5-r02}\\
+second swap $\rho\mapsto1/\rho$ (H338) & \Refuted{} (renaming only) & \rnd{v5-r02}\\
+two in $K=2$ from the HC projector; $s=0$ at the wall to M set (H311, H312) & \Established; partly holds; corrects H311 wording & \rnd{v5-r04}\\
+backward path, counter-wave, catalogue hit, closeness to $\tfrac12\ln3$ (H313--H316) & \Refuted{} (H314 formally partly holds) & \rnd{v5-r04}\\
+``$t=it$'' as swap: $K=\tfrac23$ and $u^2=0$ one condition; light cone of $D_\theta$ (H317, H318) & partly holds; product form and lightlike mode set & \rnd{v5-r04}\\
+limits of $\bsym$, no holding law, no running (H319--H321, H323) & \Established{} limits; H320 \Refuted; H321 \Exploration; H323 partly holds & \rnd{v5-r04}\\
+swap as symmetry of the whole field (H322) & \Refuted; restricted form (T1), (T2) set & \rnd{v5-r04}\\
+first kick $\tfrac12:\tfrac12$; $\sin\delta_{\rm CP}<0$ relative to the time unit; S1 and depth orientation stay set (H324--H327) & partly holds (four times); not blind in the result & \rnd{v5-r04}\\
+mirror $R(e_c)$; couplers, coupling term, $E$, $B$ give no quark masses (H328--H331) & H328, H329, H331 partly hold; H330 \Refuted & \rnd{v5-r04}\\
+conjecture $K_{\rm Down}=\tfrac34$, $K_{\rm Up}=\tfrac89$ at $M_Z$ (H333); no mechanism (H332, H334) & set, tension ($p=0.017$), not registered; explorations & \rnd{v5-r04}\\
+generation $=$ image space; copy and Dixon dictionaries exclusive in $\mathbb S$ (H341, H342) & partly holds; \Refuted{} as joint reading; corrects H325 wording & \rnd{v5-r03}\\
+time flows where $z\neq0$; HC outcome $=$ step in depth; time field $\Pi$ (H343, H345) & H343 \Refuted{} by its rule; H345 partly holds & \rnd{v5-r03}\\
+two probes: $4m/b$ with $\gamma=1$ set; line, spinor band, Casimir bridge, ring, Hopf layer (H344, H346, H348--H354) & \Exploration; H350, H354 \Refuted; H351 holds (negative for I8); others partly hold & \rnd{v5-r03}\\
+\bottomrule
+\end{tabularx}
+\caption{Ledger of the statements of Companion layers v5-r02 to v5-r04 (Sections~\ref{sec:A-time}, \ref{sec:B-one-generation}, \ref{sec:B-cp},
+\ref{sec:B-quarks}, \ref{sec:beta-rapidity}, \ref{sec:beta-dependence} and~\ref{sec:act-probes}). The register of version 1.4.0 is unchanged.}
+\label{tab:ledger-v5}
 \end{table}

@@ -132,6 +132,22 @@ Listentreffer aus H303, Rückwärtslösungen k526/k527, χ² aus H308, Planck-L�
 und H310 nur dort) und Hinweis zur Berichtigung von γ_L^(−3/2) unter „Zurückgezogen“; Zusammenfassung um einen Satz ergänzt. Neuer Literatureintrag
 `layerr86` (Link auf `main`, vor dem Release pinnen). Build (pdfLaTeX, drei Läufe): 86 Seiten (vorher 83), 0 Overfull, keine undefinierten Verweise.
 
+Nachtrag 02.12.2026 (nach 0.7.0, Entwurf): Grundlage zusätzlich die Companion-Runden v5-r01 (Chiralitätsbeweis, Dimensionen), v5-r02 (H335–H338),
+v5-r03 (H341–H346, H348–H354) und v5-r04 (H311–H334, H339, H340) in `sources/research/parts/v5-research-layers.tex`, eingearbeitet nach der Regel
+„Artikel zeigen den aktuellen Stand“. 5.4: Satz zu H280 berichtigt (die Zwei in K = 2 folgt aus dem HC-Projektor, H311) und drei neue Absätze „Die Zwei
+in K = 2, der Lichtanteil und die Nähe der beiden Zahlen (H311 bis H316)“, „„t = it“ als Tausch (H317, H318, H322)“ mit der Definition von D_θ und
+„Grenzfälle und Lauf von β_sym (H319 bis H321, H323)“ (Ausweg (a) bleibt). 5.7: Absatz „Das Vorzeichen relativ zur Zeitrichtung (H324 bis H327, H341 bis
+H343, H345)“ (H125 unverändert, zwei Wörterbücher). 5.8: Absätze „Der Koide-Wert der Quarks (H328 bis H338)“ (Vermutung H333 festgehalten, nicht
+registriert, Spannung p = 0,017) und „Keine vierte Generation; Generation und Bildraum (H339 bis H342)“. 4: neuer Abschnitt 4.5 „Ein Gedankenexperiment
+mit zwei Sonden“ (H344, H346, H348–H354, Idee I8) mit der Abbildung `figures/ring-klebungen.pdf` (Kopie von
+`notes/research/gedankenexperiment_proben_2026_11_26/bilder_zwei_sonden/ring_klebungen_3d_de.pdf`, Label `fig:ring-klebungen`; dafür `graphicx`
+in der Präambel). 5.11: Absatz, dass v5-r01 bis v5-r04 keine Registerzeile ändern (H333 und H325 festgehalten, nicht registriert); 5.12: Verweise
+in der OP-Tabelle und beim Quellgesetz. Anhang D.1 „Nächste Fassung (in Vorbereitung) gegenüber Fassung 0.7.0“ mit Neu / Korrigiert (zwei Stellen,
+Modellfortschritt) / Zurückgezogen (keine; die Berichtigungen aus v5-r01 betreffen den englischen Artikel 1.4.0, die übrigen Notizen) / Register
+unverändert. Zusammenfassung um einen Satz ergänzt; Kopf „Entwurf nach Fassung 0.7.0 · 2. Dezember 2026“. Neue Literatureinträge `layerv5r01` bis
+`layerv5r04` (Link auf `main`, vor dem Release pinnen). Version, DOIs und das Register der Fassung 0.7.0 unverändert. Kein lokaler Build (kein
+pdfLaTeX im Container); Klammern, Umgebungen, Labels und Zitate per Skript geprüft.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.

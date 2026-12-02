@@ -8,6 +8,63 @@ gegenüber der vorigen Fassung geändert hat, mit Begründung, und gibt die frü
 Alle Fassungen bleiben unter der Concept-DOI \href{https://doi.org/10.5281/zenodo.24405552}{doi:10.5281/zenodo.24405552} sichtbar. Maßgeblich bleibt
 der Companion; er ist append-only, Korrekturen stehen dort in neuen Runden.
 
+\subsection{Nächste Fassung (in Vorbereitung) gegenüber Fassung 0.7.0}
+\label{app:changes-next}
+
+Vorgänger ist Fassung 0.7.0 vom 30.~November 2026 (\href{https://doi.org/10.5281/zenodo.24685192}{doi:10.5281/zenodo.24685192}). Dieser Entwurf
+ist nicht veröffentlicht; Fassungsnummer, DOIs und das Register der Fassung 0.7.0 (Abschnitt~\ref{sec:predictions-0-7}) bleiben unverändert. Er
+nimmt die Companion-Runden v5-r01 bis v5-r04 auf, die nach v5.8.0 am 1. und 2.~Dezember 2026 festgehalten wurden
+\cite{layerv5r01,layerv5r02,layerv5r03,layerv5r04}. Die Runden rechnen nichts neu; sie halten Tests mit Vorab-Notizen fest, gerechnet in Python mit
+unabhängiger Gegenprobe in Wolfram Language, einzelne zusätzlich mit Qiskit. Nicht blinde Teile und Erkundungen sind gekennzeichnet.
+
+\paragraph{Neu.}
+\begin{itemize}
+\item \emph{Die Zwei in \(K=2\), der Lichtanteil und die Nähe der beiden Zahlen} (H311 bis H316, Runde v5-r04): Die Zwei folgt aus der
+Projektoreigenschaft des Kompensators; gesetzt bleiben \(s=0\) an der Wand zu M und die Casimir-Fläche im Zählpostulat; Gegenwelle,
+Katalogtreffer und Nähe zu \(\tfrac12\ln3\) geben keinen Grund; Abschnitt~\ref{sec:one-number}.
+\item \emph{\glqq\(t=it\)\grqq{} als Tausch} (H317, H318, H322) und \emph{Grenzfälle und Lauf von \(\beta_{\rm sym}\)} (H319 bis H321, H323), Runde
+v5-r04: Koide-Kern und \(u^2=0\) sind fest unter dem Tausch, \(u^2=0\) ist der Lichtkegel der Feldgleichung, die eingeschränkte Form (T1), (T2) ist
+gesetzt; \(c\) ist in allen Frames gleich, ein Haltegesetz fehlt, ein laufendes \(\beta\) kostet vier Setzungen; der Strang ist angehalten, Ausweg
+(a) bleibt; Abschnitt~\ref{sec:one-number}.
+\item \emph{Das Vorzeichen relativ zur Zeitrichtung} (H324 bis H327, Runde v5-r04; H341 bis H343, H345, Runde v5-r03): erster Stoß
+\(\tfrac12:\tfrac12\), \(\sin\delta_{\rm CP}<0\) relativ zur Zeitrichtung unter drei Setzungen, zwei Wörterbücher ohne gemeinsamen Platz in den
+Sedenionen, der Kompensator als Schritt in die Tiefe; H125 unverändert; Abschnitt~\ref{sec:handedness-tower}.
+\item \emph{Der Koide-Wert der Quarks} (H328 bis H334, Runde v5-r04; H335 bis H338, Runde v5-r02): Spiegel zwischen Leptonen und Quarks, Frame-Tausch
+auf dem farbigen Block, freie Ladungsphase, kein Modell der Quarkmassen; die Vermutung \(K_{\rm Down}=\tfrac34\), \(K_{\rm Up}=\tfrac89\) (H333) ist
+festgehalten, nicht registriert, und steht in Spannung (\(p=0{,}017\)); Abschnitt~\ref{sec:family-copies-koide}.
+\item \emph{Keine vierte Generation; Generation und Bildraum} (H339, H340, Runde v5-r04; H341, H342, Runde v5-r03); Abschnitt~\ref{sec:family-copies-koide}.
+\item \emph{Ein Gedankenexperiment mit zwei Sonden} (H344, H346, H348 bis H354, Idee I8, Erkundungen r03.13 und r03.14, Runde v5-r03), mit
+Abbildung~\ref{fig:ring-klebungen}: Lichtablenkung rechenbar, aber mit gesetztem \(\gamma=1\); Lichtlinie als Spinorband; Planck-Skala aus
+Einstein--Cartan; Casimir-Brücke mit Planck-Spalt widerlegt; Hopf-Schicht nur topologisch und mit gewählter Verdrehung; der Kandidat für \(\beta\)
+aus dem Ring ist auf der Lichtlinie widerlegt, der Strang ruht; Abschnitt~\ref{sec:two-probes}, Hinweise in Abschnitt~\ref{sec:open-points}.
+\end{itemize}
+
+\paragraph{Korrigiert.}
+\begin{itemize}
+\item \emph{\glqq Nichts legt \(K\) fest\grqq} (H280) in der Rapiditäts-Lesart (Abschnitt~\ref{sec:one-number}) heißt jetzt: Die Zwei in \(K=2\) ist
+die Projektoreigenschaft des Kompensators (H311); ob die Wand zu M so gebaut ist, legt nichts fest. Begründung: \emph{Modellfortschritt} (Runde
+v5-r04); \(u^2=0\) an der Wand zu M bleibt gesetzt, und keine Zahl ändert sich.
+\item \emph{\glqq Die Zahl der Generationen bleibt eine Eingabe\grqq} (Abschnitt~\ref{sec:family-copies-koide}) ist ergänzt: Unter der Lesart
+\glqq Kopie = Generation\grqq{} lässt der Bestand keine vierte Generation zu (H339, H340). Begründung: \emph{Modellfortschritt} (Runde v5-r04); dass
+es drei Generationen gibt, bleibt nicht hergeleitet.
+\end{itemize}
+
+\paragraph{Zurückgezogen.}
+Keine Aussage der Fassung 0.7.0. Die Berichtigungen der Runden betreffen andere Texte. Runde v5-r01 berichtigt im englischen Artikel \emph{One
+Object, Three Frames}, Fassung 1.4.0, den Beweis der Proposition 4.1 (er gehört zur Albert-Algebra; die Auswahl folgt aus dem Schurschen Lemma), die
+Spurnormierung (\(\pm\tfrac32\) gehört zu \(\operatorname{tr}((Y/2)^3)\), es ist \(\operatorname{tr}Y^3=\pm12\)), die Reichweite der
+Robertson-Aussage (nur \(J_z\)-Eigenzustände), \glqq M gegen T\grqq{} in der bedingten Lesart von \(\gamma_L\) (richtig: M gegen \(\bar{\mathrm M}\), den entgegengesetzt bewegten Materie-Beobachter)
+und die Benennung von T als Zeitumkehr oder Ladungskonjugation (richtig: äußere Konjugation); Begründung jeweils \emph{Fehler}. Keine dieser Aussagen
+stand in diesem Artikel. Die Berichtigungen v5-r02.2 (Begründung eines älteren Tests zum Tausch auf den Farbrichtungen), v5-r02.5 (ein Satz der
+Notiz H337), v5-r03.2 (H325 als \glqq zweite Stütze\grqq{} von H125 im selben Bild), v5-r04.3 (Formulierung der Setzung in der Notiz H311) und
+v5-r04.26 (Herkunft der Vermutung H333; die Ladung \(Q(e_8)\) stimmt nur auf dem Kern mit \(Q_*\) überein) betreffen Forschungsnotizen; Fassung
+0.7.0 hat keine davon verwendet, und der Haupttext nennt jeweils den berichtigten Stand.
+
+\paragraph{Register.}
+Unverändert. Das Register der Fassung 0.7.0 (Runde v4.10.0-r85 mit dem Nachtrag r86.14, Stand 30.~November 2026) bleibt der Test für alle
+Messungen, die vor einer neuen Fassung erscheinen; die Runden v5-r01 bis v5-r04 ändern keine Zeile und keinen Wert. Festgehalten, aber nicht
+registriert, sind die Vermutung aus H333 und das Vorzeichen aus H325 (Abschnitt~\ref{sec:predictions-0-7}).
+
 \subsection{Fassung 0.7.0 gegenüber Fassung 0.6.0}
 \label{app:changes-0-7}
 
