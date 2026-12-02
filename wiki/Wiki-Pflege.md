@@ -1318,3 +1318,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **27.11.2026, Quanten-Coprozessor, Zustandsspeicher:** Inhaltsübersichten nennen den Zustandsspeicher nach ZFS-Vorbild. Kein Forschungsbefund, Artikel unverändert.
 
 **02.12.2026, Test H339 (vierte Generation, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests nachgezogen.
+
+**02.12.2026, Test H340 (steriles Teilchen, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests nachgezogen.

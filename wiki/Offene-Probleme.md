@@ -503,6 +503,11 @@ OP3 und OP4 offen (k565, Gegenprobe k565b).
 gibt es kein Brannen- oder Koide-Glied; ein viertes leichtes aktives Neutrino widerspricht der Z-Breite, eine sequentielle schwere
 Generation der Higgs-Produktion. Nur ein steriles Singulett bleibt möglich. OP4 offen (k566, Gegenprobe k566b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/Ergebnis_H339_Vierte_Generation.md)
 
+**Steriles Teilchen, H340 (02.12.2026; widerlegt):** Kein Zustand in ℂ⊗𝕊 ist für alle drei Kopien neutral. Der einzige farblose Rest
+außerhalb der Kopien ist e₈ (mittlere Ladung ½, Partner von e₀ im Kern, Einheit der Zeit), kein Teilchen mit Ladung 0. Ein Singulett gibt
+im Seesaw nur eine leichte Masse; H227 braucht drei. Ein steriles Neutrino wäre eine neue Setzung ohne Zahl. OP4 offen (k567, Gegenprobe
+k567b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/steriles_teilchen_h340/Ergebnis_H340_Steriles_Teilchen.md)
+
 **Ladungsphase und Fluss, H337 (01.12.2026; trägt teilweise, in der Sache negativ):** Die Feldgleichung erzeugt keine Ladungsphase. Auf
 jedem Quark-Bild ist G = ½·σ·J_c mit einer Involution σ, die der Tausch umkehrt; für ein tauschfestes Feld ist a·S(t)a reiner Kern, also
 K_q = ⅓ längs des Flusses, und alle 22 geprüften Abbildungen des Bestands geben ⅓ oder keinen Wert. Allgemein
