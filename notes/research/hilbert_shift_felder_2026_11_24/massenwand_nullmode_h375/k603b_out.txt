@@ -1,0 +1,30 @@
+Kontrolle: J = +1 auf Kern, -1 auf Richtungen = [True, True]
+A: M = 1: Eigenwerte von Gamma8 M auf Kern / auf Richtungen = [[-I, I], [-I, I]]
+A: M = 1: Gamma8 M vertauscht mit C? = True
+A: M = L(e8): Eigenwerte von Gamma8 M auf Kern / auf Richtungen = [[-1], [-1]]
+A: M = L(e8): Gamma8 M vertauscht mit C? = True
+A: M = R(e8): Eigenwerte von Gamma8 M auf Kern / auf Richtungen = [[-1], [1]]
+A: M = R(e8): Gamma8 M vertauscht mit C? = True
+A: M = J: Eigenwerte von Gamma8 M auf Kern / auf Richtungen = [[-I, I], [-I, I]]
+A: M = J: Gamma8 M vertauscht mit C? = True
+A: M = G: Eigenwerte von Gamma8 M auf Kern / auf Richtungen = [[3/2], [-1/2]]
+A: M = G: Gamma8 M vertauscht mit C? = True
+A: Gamma8 G = 1/2 + J = True
+A/B: M = 1: normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = [[0, 0], [0, 0]]
+A/B: M = L(e8): normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = [[16, 2], [0, 0]]
+A/B: M = R(e8): normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = [[2, 2], [14, 0]]
+A/B: M = J: normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = [[0, 0], [0, 0]]
+A/B: M = G: normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = [[14, 0], [2, 2]]
+B: psi = cosh(x)^(mu lam) v loest Gamma8 psi' + mu tanh(x) G psi = 0 (alle Eigenvektoren; Anzahl) = [True, 16]
+B numerisch (Schiessen, mu=1, M=G): beidseitig abfallende Eigenvektoren der Basis {Kink, Antikink} = [14, 2]
+B numerisch: Eigenwerte von Gamma8 G (sortiert, gerundet) = [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 1.5, 1.5]
+B numerisch: Zahl lam<0 (Kink-normierbar), lam>0 (Antikink) = [14, 2]
+B numerisch: Gamma8 G e_k = 3/2 e_k fuer k in Kern (Residuen) = [0.0, 0.0]
+B numerisch (Finite Differenzen, gestaffelt, N=241, X=12): Randamplituden-Singulaerwerte Kink (aufsteigend) = [0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.5095, 0.5095]
+B numerisch (Finite Differenzen): normierbare Moden (Randamplitude < 0.1) {Kink, Antikink} = [14, 2]
+B: Profil mu Erf(x), mu = 1: Normquadrat fuer lam = 3/2 (Kern, Integrand bei x=5,10,20 -> divergent), -1/2 (Richtungen) = [('divergent', [601650.0538421825, 1966804478158.0012, 2.1018206062663966e+25]), '2.981698458689232']
+B: Kontrolle d/dx intErf = Erf = 0.0
+C: Abklingraten fuer G: Kern 3/2, Richtungen 1/2; Verhaeltnis, eta = (1/2) ln(Verhaeltnis) = [3, log(3)/2, 0.549306144334]
+C: C Gamma_a C = 0 fuer alle a = 1..7 = True
+C: Quer-Gamma_a vertauscht mit Gamma8 G (also mit 1/2 + J)? (a = 1..7) = [False, False, False, False, False, False, False]
+C: Quer-Gamma_a antivertauscht mit J? (a = 1..7) = [False, False, False, False, False, False, False]

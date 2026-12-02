@@ -1,6 +1,6 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 02.12.2026, nachts · H368–H374 (k596–k602) · Claude-Thread „weitermachen“
+## 02.12.2026, nachts · H368–H375 (k596–k603) · Claude-Thread „weitermachen“
 
 - **v5-r06 gemergt** (PR #614, 9f668db); Issues #10, #11, #17 kommentiert.
 - **H368** (Auftrag Autor „versuche es ruhig weiter … Umbenennungen“): Tiefe als ln r, Zylinder ℝ × S³. p₈ ∝ 1/R nativ; Gewicht der Gleichung erster Ordnung eindeutig 3/2 (kein Gewicht aus G), Kern (k+1)² + 5/4. Urteil trägt teilweise; p₈² = 1 umbenannt (Feld zweiter Ordnung bzw. Versatz 5/4 aus H274). Seed-Liste gleich. Ordner `notes/research/hilbert_shift_felder_2026_11_24/tiefe_radius_h368/`.
@@ -12,7 +12,8 @@
 - **H372** (Autor auf der Karte: „Wand zu M gleich Kerntiefe?“): Kern zweiter Ordnung auf ℝ×S³ hat Rate² k(k+2) + c; c = 1 harmonisch ((k+1)²), c = 0 Hardy-Grenzfall 1/r² (native Kompression H367, k(k+2)). Wand zu M = Kerntiefe nur bei c = 0 (Grundmode null, ½ ln 3 im Korridor); (k+1)² und u² = 0 sind zwei Werte von c, für dieselbe Wand unvereinbar. Feld erster Ordnung: k = 0 kein Fluss, sonst Raten k, k+2. Trägt teilweise, Seed-Liste gleich. Weggabel: (a) ruhen, H368–H372 als v5-r07 (Empfehlung) / (b) Wand zu M als andere Wand bestimmen / (c) Kern mit k(k+2) gegen S2 rechnen.
 - **H373** (Autor auf der Karte: „Kern mit k(k+2) gegen S2“): S2 zählt schon k(k+2) (Casimir = c = 0), glatt = c = 1. Eine Konstante c für Zählung und Wand zu M: kein β im Korridor (c* = 0,3286, β = 0,5598); Nähe β_sym ≈ ½ ln 3 braucht c = 0 und c = 1 zugleich. Widerlegt, Seed-Liste gleich. Weggabel: (a) ruhen, H368–H373 als v5-r07 (Empfehlung) / (b) Wand zu M als andere Wand bestimmen.
 - **H374** (Autor auf der Karte: „Wand zu M als andere Wand“): φ⁴-Wand (k449/H275) trägt Spiegel (Profil), Null (Nullmode der Lage, u² = 0 ohne Wahl) und Verdrehung (Formmode ω² = ¾ m²). Glatte Zählung φ* = ½ + Lage-Lesart ⇒ ½ ln 3 im Korridor; löst H373-Widerspruch, aber gesetzt: Lage-Lesart (H275 K2), Wandform φ⁴, glatt statt Casimir. Trägt teilweise, Seed-Liste gleich (Wandbild bräuchte +2). Weggabel: (a) ruhen, H368–H374 als v5-r07 (Empfehlung) / (b) Wand mit Nullmode in der H270-Gleichung selbst suchen.
-- Nächste freie Nummern H375, k603, Runde v5-r07.
+- **H375** (Autor auf der Karte: „Nullmode in der H270-Gleichung“): G als Masse (Jackiw–Rebbi, Γ₈G = ½ + J): Antikink bindet Kern (2, Rate 3/2), Kink Richtungen (14, Rate ½), profilunabhängig; nur G gibt ungleiche Raten; 3 : 1 ⇒ η = ½ ln 3 ohne φ⁴. Gesetzt: Vorzeichenwechsel, Kink/Antikink-Vergleich, β = η. Trägt teilweise, Seed-Liste gleich. Weggabel: (a) ruhen, H368–H375 als v5-r07 (Empfehlung) / (b) Wandpaar als Spalt mit G-Masse rechnen.
+- Nächste freie Nummern H376, k604, Runde v5-r07.
 
 ## 02.12.2026, spät · Companion-Runde v5-r06 (Claude-Thread „weitermachen“)
 

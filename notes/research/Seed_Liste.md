@@ -78,6 +78,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 02.12.2026, H372 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. Die Setzung in S2 für (k+1)² (Kern zweiter Ordnung mit c = 1) und die Null-Lesart der Wand zu M (hinter Z1/OP1, braucht c = 0, Hardy-Grenzfall) sind zwei Werte derselben Konstanten c und schließen sich für dieselbe Wand aus.
 - 02.12.2026, H373 (widerlegt): Zahl gleich. Kein Eintrag fällt weg. S2 (Casimir-Fläche) ist die Kernzählung c = 0, die glatte Fläche c = 1. Kein einzelnes c gibt β im Korridor; die Lesart β_sym ≈ ½ ln 3 (OP1) braucht beide Zählungen zugleich.
 - 02.12.2026, H374 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. An der φ⁴-Wand folgt u² = 0 für die Lage aus der Nullmode; ein widerspruchsfreies Wandbild für β_sym = ½ ln 3 bräuchte aber die glatte statt der Casimir-Fläche in S2 und zwei neue Einträge („M liest die Lage“, „Wandform φ⁴“), also +2.
+- 02.12.2026, H375 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. G als Masse in der H270-Gleichung gibt eine Wand, deren Nullmoden den Kern (Rate 3/2) von den Richtungen (Rate ½) trennen; im Wandbild aus H374 entfällt damit „Wandform φ⁴“, neu ist „Masse G wechselt längs e₈ das Vorzeichen“; „M liest die Rapidität“ bleibt.
 
 ## Gestrichene Einträge
 
