@@ -1,10 +1,10 @@
 # Forschungsstand
 
-### Companion-Runde v5-r05 (02.12.2026): Register v5.9.0, Version v5.9.0 in Vorbereitung
+### Companion-Runde v5-r05 (02.12.2026): Register v5.9.0, Version v5.9.0 veröffentlicht
 Runde v5-r05 ist das datierte Vorhersage-Register der nächsten Version v5.9.0 (Stand 02.12.2026), Nachfolger von r85 mit Nachtrag r86.14. Keine Rechnung.
 - **Alle 27 Vorhersagezeilen von v5.8.0 bleiben unverändert**, auch jede Abhängigkeitszeile (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).
 - Schärfer beschrieben sind nur Eingaben: γ_L ist der gegenseitige Lorentz-Faktor von M und M̄ (Fehler der Benennung, v5-r01); Vorzeichen von δ_CP nach H325 (drei Setzungen, nicht registriert); Ω_M = β² nur heute (H323); K = ⅔ unter dem Tausch als Lesart fest (H317, H322); drei Generationen (H339, H340). Die Vermutung H333 bleibt außerhalb des Registers.
-- Mit v5.9.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen …“ 0.8.0, „One Object, Three Frames“ 1.5.0, QAM-Paper 1.2.0 (nur Werkzeugseite).
+- Am 2.12.2026 veröffentlicht und gegenseitig verlinkt: Companion v5.9.0 [10.5281/zenodo.24749833](https://doi.org/10.5281/zenodo.24749833), „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen …“ 0.8.0 [10.5281/zenodo.24749856](https://doi.org/10.5281/zenodo.24749856), „One Object, Three Frames“ 1.5.0 [10.5281/zenodo.24749857](https://doi.org/10.5281/zenodo.24749857), QAM-Paper 1.2.0 [10.5281/zenodo.24749832](https://doi.org/10.5281/zenodo.24749832) (QAM-Paper nur Werkzeugseite).
   [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r05_vorhersage_register_v5_9_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.9.0/README.md)
 
 ### OP1: Drehregel aus k581 hält auf der echten Lichtlinie nicht (02.12.2026, Test H354/k582)

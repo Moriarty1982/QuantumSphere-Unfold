@@ -1,5 +1,7 @@
 # QAM-Paper „What a Conclusion Rests On“, Fassung 1.2.0
 
+**Veröffentlicht am 2.12.2026 mit Freigabe des Autors** (Entscheidungskarte 12:38 UTC). Record https://zenodo.org/records/24749832, Version-DOI 10.5281/zenodo.24749832, Concept-DOI 10.5281/zenodo.24655029 (Workflow „Paper release“, Upload Lauf 46888917512, Veröffentlichung Lauf 46895545363, Paketquellstand `741d12c2731d41d08b8d69cb83d7d6bf16350785`). Dateien: PDF (57 Seiten), Quellarchiv des Papers, QAM-Record, `SHA256SUMS.txt`. Vorschau im Veröffentlichungslauf geprüft: `QAM_What_a_Conclusion_Rests_On_v1.2.0.pdf`, nichts zu korrigieren. Der Text unten ist der Stand der Vorbereitung.
+
 **Status (02.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI. Reservierung,
 Upload und Veröffentlichung nur mit ausdrücklicher Freigabe des Autors. Vorfassung: 1.1.0, Record 24685175, Version-DOI
 10.5281/zenodo.24685175 (veröffentlicht 30.11.2026, Tag `qam-paper-v1.1.0`), Concept-DOI 10.5281/zenodo.24655029 (in den Metadaten als
