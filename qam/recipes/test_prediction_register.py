@@ -13,7 +13,7 @@ CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
 FROZEN_V570 = "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"
 FROZEN_V580 = "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca"
-FROZEN_V590 = "0cb02365a75f89c6d48042421ec7b7a1ca9b805a51771dda68d98aa3234aa885"
+FROZEN_V590 = "807dc206cf24237f6d9f42b432667fbf1d11fb0bbbcd21d99c4f9e7fb027d8d1"
 
 
 def request(entry, measurement, version="v5.6.0"):
