@@ -1,5 +1,17 @@
 # Forschungsstand
 
+### v5-r06: Seed-Liste, Zählregel und Hopf-Sphäre festgeschrieben (02.12.2026)
+Auftrag des Autors vom 02.12.2026 („ja“ zur Runde). Runde ohne eigene Rechnung, Register v5.9.0 unverändert.
+**Strang F (H347).** Rückwärtsrechnung aus m_W, Leptonmassen, θ₁₂, θ₁₃, Δm²₃₁: β_sym, K, λ, a₀ je unter 1 σ bei den Setzungen; Kontrollen Ω_m, sin²θ₂₃,
+Δm²₂₁/Δm²₃₁ unter 2 σ; keine zusätzliche Maske nötig. Daraus die [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md) als Maßstab: 7 Zahlen, 2 Bits, 11 Setzungen.
+**Strang G (H355–H359).** Die 2 der Zählregel trägt ½ und 3 der Wand-Lesart, ist aber nicht die 2 von K = 2 (H355); die glatte Zählregel ist die Kette
+des fairen HC, die Register-Fassung nicht (H356); kein schiefer erster Stoß (H358, widerlegt); normale Ordnung der Neutrinomassen folgt aus K = ⅔, den
+Bäumen und N̂ (H357, trägt, B3 gestrichen); HC-Gewichte (1 ± mz)/2 aus der Stromerhaltung beim Spalten (H359).
+**Strang H (H360–H367).** Casimir-Fläche = invarianter Betrag von g (H360); Turm trägt Spins nur bis 3 (H361); Leiter und Casimir-Fläche = Laplace-Moden
+der Hopf-Sphäre S³ (H362); G wählt je Stufe zwei Moden (H363), die in jeder Dimension Spin k/2 tragen (H364); Dirac-Operator gibt die glatte Fläche,
+nicht aus dem Bestand (H365, widerlegt); Portabstand eins im Feld, Faktor b frei (H366, für die Kugelleiter widerlegt); bei quantisiertem Querimpuls
+empfängt der Feldkern exakt k(k+2), (k+1)² nur bei p₈² = 1 (H367). Zählpostulat bleibt Postulat; OP1 offen. [Runde v5-r06](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r06_seed_zaehlregel_sphaere/README.md)
+
 ### H367 · Querimpuls auf der Kugel (02.12.2026)
 
 Werden drei Querimpulse des H270-Symbols als Drehimpulse der Kugel S³ quantisiert (p_a → 2J_R,a), empfängt der Feldkern über den Austausch mit den Richtungen exakt den Laplace-Wert k(k+2), auf jedem Grad, für alle 35 Tripel und beide Orientierungen, ohne freien Faktor. Die ganze Faser trägt die Dirac-Quadrate k² und (k+2)². Die Zahl (k+1)² erscheint auf dem Kern nur bei Tiefenimpuls p₈² = 1, das ist der freie Faktor b aus H366 unter neuem Namen. Trägt teilweise, Seed-Liste gleich, OP1 offen. Wolfram (Hauptrechnung) und Python (exakte Gegenprobe) stimmen überein. [Ergebnis H367](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/querimpuls_kugelgrad_h367/Ergebnis_H367.md)

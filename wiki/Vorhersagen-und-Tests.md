@@ -1,5 +1,7 @@
 # Vorhersagen und Tests
 
+**Nachtrag vom 02.12.2026, v5-r06.** Die Tests H347 und H355 bis H367 stehen als Runde v5-r06 im Companion, mit der Seed-Liste als Maßstab (7 Zahlen, 2 Bits, 11 Setzungen; das Bit Ordnung der Neutrinomassen ist seit H357 hergeleitet). Zählpostulat bleibt Postulat: Leiter, Gewicht 2 und Casimir-Fläche haben Träger auf der Hopf-Sphäre S³ (H360–H364, H367), aber keinen Grund. Register v5.9.0 unverändert, OP1 offen. [Runde v5-r06](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r06_seed_zaehlregel_sphaere/README.md)
+
 **Nachtrag vom 02.12.2026, v5-r03 und v5-r04.** Die Tests H311 bis H334, H339, H340 und H341 bis H354 (ohne H347) stehen als Runden v5-r04 und v5-r03 im
 Companion. Keine neue Vorhersage, kein Wert geändert. [Runde v5-r03](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r03_zeit_sonden_ring/README.md) · [Runde v5-r04](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r04_hc_zeit_spiegel/README.md)
 
