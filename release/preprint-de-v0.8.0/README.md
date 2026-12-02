@@ -1,5 +1,7 @@
 # Deutscher Preprint, Fassung 0.8.0: Release-Paket
 
+**Veröffentlicht am 2.12.2026 mit Freigabe des Autors** (Entscheidungskarte 12:38 UTC). Record https://zenodo.org/records/24749856, Version-DOI 10.5281/zenodo.24749856 (Workflow „Zenodo Release“, Upload Lauf 46888942345, Veröffentlichung Lauf 46890742715). Dateien: `Quantum_Sphaera_Preprint_0.8.0.pdf` und `SHA256SUMS.txt`. Vorschau danach geprüft (`zenodo-fix-preview.yml`, Lauf 46894706439): `Quantum_Sphaera_Preprint_0.8.0.pdf`, nichts zu korrigieren.
+
 **Status (2.12.2026): Version-DOI reserviert, 10.5281/zenodo.24749856 (Deposition 24749856), Freigabe des Autors vom 2.12.2026
 („Reservieren und veröffentlichen“).** DOIs gestempelt; endgültiger Bau: 99 Seiten, 0 Overfull, keine undefinierten Verweise.
 Upload und Veröffentlichung folgen nach dem Merge. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.7.0 vom 30.11.2026,

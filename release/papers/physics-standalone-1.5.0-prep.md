@@ -1,5 +1,7 @@
 # Physik-Artikel „One Object, Three Frames“, Fassung 1.5.0
 
+**Veröffentlicht am 2.12.2026 mit Freigabe des Autors** (Entscheidungskarte 12:38 UTC). Record https://zenodo.org/records/24749857, Version-DOI 10.5281/zenodo.24749857 (Workflow „Paper release“, Upload Lauf 46888912854, Veröffentlichung Lauf 46890736911, Paketquellstand `741d12c2731d41d08b8d69cb83d7d6bf16350785`). Dateien: PDF (75 Seiten), Quellarchiv des Papers, `SHA256SUMS.txt`. Vorschau im Veröffentlichungslauf geprüft: `Quantum_Sphaera_One_Object_Three_Frames_v1.5.0.pdf`, nichts zu korrigieren. Der Text unten ist der Stand der Vorbereitung.
+
 **Status (02.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI. Ob und wann
 die Fassung erscheint, entscheidet der Autor; jeder Zenodo-Schritt nur mit seiner ausdrücklichen Freigabe. Vorfassung: 1.4.0, Record
 24685199, Version-DOI 10.5281/zenodo.24685199 (veröffentlicht 30.11.2026); Concept-DOI des Records 10.5281/zenodo.24539643.
