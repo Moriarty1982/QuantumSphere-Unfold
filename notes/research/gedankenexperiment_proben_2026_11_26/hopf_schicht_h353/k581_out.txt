@@ -1,0 +1,13 @@
+beta = 4 pi / (tau + 2 pi n), nur Werte in [0,4; 0,7]:
+  n = 3, w=+1: 2pi-2psi    : beta = 0.5494175, rel. zu beta_sym +2.17e-05, im m_W-Fenster: True
+  n = 3, +2psi             : beta = 0.5952769, rel. zu beta_sym +8.35e-02, im m_W-Fenster: False
+  n = 4, w=+1: 2pi-2psi    : beta = 0.4310141, rel. zu beta_sym -2.15e-01, im m_W-Fenster: False
+  n = 4, w=0: -2psi        : beta = 0.5494175, rel. zu beta_sym +2.17e-05, im m_W-Fenster: True
+  n = 4, +2psi             : beta = 0.4587386, rel. zu beta_sym -1.65e-01, im m_W-Fenster: False
+  n = 5, w=0: -2psi        : beta = 0.4310141, rel. zu beta_sym -2.15e-01, im m_W-Fenster: False
+  n = 5, w=-1: -2pi-2psi   : beta = 0.5494175, rel. zu beta_sym +2.17e-05, im m_W-Fenster: True
+
+Kandidat: 1/beta = 2 - arctan(3/sqrt2)/(2 pi) = 1.820109450 -> beta = 0.549417509; beta_sym = 0.5494056; rel +2.17e-05; 1/2 ln 3 = 0.549306144
+Die drei Varianten n=3 (w=+1), n=4 (w=0), n=5 (w=-1) sind dieselbe Gleichung (Gesamtdrehung 8 pi - 2 psi).
+Zufallskontrolle (Einlaufwinkel gleichverteilt in (0, 90 Grad), gleiche Familie): Quote mit Treffer im Fenster = 0.0095
+Grenze: Die Familie (Annahmen i-iii) wurde NACH Sicht der Zahl gewaehlt; die echte Suchbreite ist groesser als die Kontrolle zeigt.

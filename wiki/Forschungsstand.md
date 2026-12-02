@@ -1,5 +1,15 @@
 # Forschungsstand
 
+### OP1: Hopf-Schicht der Lichtlinie gibt β_sym nicht; π/β_sym ≈ Ganghöhe ist H271 (02.12.2026, Test H353/k580)
+Folge von H352. **Urteil: trägt teilweise.** Im Hopf-Bild ist β_sym = sin(θ_H/2) die Wahl einer Torus-Schicht. Die x³-Lichtlinie legt diese Schicht nicht fest:
+Ihr Verlauf hängt nicht von der Ringdicke ab, die Verschlingung ist auf jeder Schicht +1, und der mittlere Abstand zur Hopf-Richtung hat kein inneres Minimum
+(an β_sym 2,93°, an 1/√3 3,02°). Der Hinweis des Autors, π/β_sym = 5,718 liege bei der Ganghöhe 2π/ln 3 = 5,719 aus H280/H283: Beide sind genau dann gleich,
+wenn β = ½ ln 3, und weichen genau um die Abweichung aus H271 ab (1,8·10⁻⁴). Kein neuer Zugang, Register unverändert.
+Bilanz H348–H353 und Rückwärtssuche (Erkundung k581, **nachträglich, kein Befund**): Jeder Weg endet bei u² = 0 und der Tiefe ½ ln 3. Ein beim Nachsehen
+gefundener Kandidat – Drehung der gekräuselten Wand (K = 2) einmal um die Hopf-Schicht gleich 8π − 2 arctan(3/√2) – gibt 1/β = 2 − arctan(3/√2)/(2π),
+β = 0,5494175 (+2,2·10⁻⁵ gegen β_sym, im m_W-Fenster; Zufallsquote der Familie 1 %). Drei Annahmen sind ohne Grund; erst mit ihnen vorab wäre es ein Test.
+[Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/hopf_schicht_h353/Ergebnis_H353_Hopf_Schicht.md)
+
 ### OP1: Lichtlinie auf dem Ring als Hopf-Faser – Loch nicht die Hopf-Lücke (02.12.2026, Test H352/k579)
 Frage des Autors: Lassen sich die Linien in der „Flasche“ aus dem Zwei-Sonden-Bild zu einer Hopf-Faserung biegen, und ist ihr Loch die Hopf-Lücke?
 **Urteil: trägt teilweise.** Die x³-Lichtlinie läuft an den Spitzen des Rings unter ∓arctan(3/√2) ein und dreht sich von A nach B um 129,52° um den
