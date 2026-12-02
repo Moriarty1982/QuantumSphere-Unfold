@@ -71,11 +71,13 @@ Stand: **2.11.2026**, geprüft gegen Commit [`cf48496c95b6c9ec3f6a3c196df2c8c2c8
 
 | Ebene | Stand | Verwendung |
 |---|---|---|
-| Öffentliche Baseline | v5.4.0, 24.11.2026, DOI 10.5281/zenodo.24500009 | Publiziertes Zwei-Dokument-Paket und Zitation |
-| Direkter Vorgänger | v5.3.0, DOI 10.5281/zenodo.24434403; davor v5.2.0, DOI 10.5281/zenodo.24294648; v5.1.0, DOI 10.5281/zenodo.24237112 | Historische Veröffentlichung |
+| Öffentliche Baseline | v5.9.0, 2.12.2026, DOI 10.5281/zenodo.24749833 (Concept 10.5281/zenodo.19210728) | Publizierter Companion (ab v5.7.0 nur die Vollausgabe) und Zitation |
+| Begleitende Artikel zu v5.9.0 | Preprint 0.8.0, DOI 10.5281/zenodo.24749856; „One Object, Three Frames“ 1.5.0, DOI 10.5281/zenodo.24749857; QAM-Paper 1.2.0, DOI 10.5281/zenodo.24749832 | Am selben Tag veröffentlicht, gegenseitig verlinkt |
+| Direkter Vorgänger | v5.8.0, DOI 10.5281/zenodo.24685167; davor v5.7.0, DOI 10.5281/zenodo.24648448; v5.6.0, DOI 10.5281/zenodo.24632437; v5.5.0, DOI 10.5281/zenodo.24563811; v5.4.0, DOI 10.5281/zenodo.24500009 | Historische Veröffentlichung |
+| Frühere v5-Versionen | v5.3.0, DOI 10.5281/zenodo.24434403; v5.2.0, DOI 10.5281/zenodo.24294648; v5.1.0, DOI 10.5281/zenodo.24237112 | Historische Veröffentlichung |
 | Ältere Veröffentlichungen | v5.0.0, DOI 10.5281/zenodo.24152615; v4.11.0, DOI 10.5281/zenodo.24108818 | Historische Veröffentlichung |
-| Forschung | nach v4.10.0; neue Layer `v4.10.0-rNN` | Nachträgliche Forschung und Korrekturen |
-| Deutscher Preprint | Fassung 0.2.0, 23.11.2026, DOI 10.5281/zenodo.24481107 (Concept 10.5281/zenodo.24405552); **Fassung 0.3.0, 24.11.2026, DOI 10.5281/zenodo.24497991** ([Record](https://zenodo.org/records/24497991)) | Deutschsprachiger Fachartikel; gibt den Companion verkürzt wieder |
+| Forschung | nach v5.9.0; neue Layer `v5-rNN` ab v5-r06 (bis r86 hießen sie `v4.10.0-rNN`) | Nachträgliche Forschung und Korrekturen |
+| Deutscher Preprint | Fassung 0.2.0, 23.11.2026, DOI 10.5281/zenodo.24481107 (Concept 10.5281/zenodo.24405552); Fassung 0.3.0, 24.11.2026, DOI 10.5281/zenodo.24497991; aktuell **Fassung 0.8.0, 2.12.2026, DOI 10.5281/zenodo.24749856** ([Record](https://zenodo.org/records/24749856)) | Deutschsprachiger Fachartikel; gibt den Companion verkürzt wieder |
 | Vorherige Veröffentlichung | v4.9.0, DOI 10.5281/zenodo.23534954 | Historischer Vergleich |
 | Ältere Veröffentlichung | v4.8.0, DOI 10.5281/zenodo.23365244 | Historischer Vergleich |
 | Ältere Veröffentlichung | v4.7.0, DOI 10.5281/zenodo.20232911 | Herkunft und ältere Argumente |

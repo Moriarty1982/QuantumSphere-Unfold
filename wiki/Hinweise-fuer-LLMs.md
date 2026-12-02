@@ -14,7 +14,9 @@ Zuerst das [Gesamtbild](https://github.com/Moriarty1982/QuantumSphere-Unfold/wik
 
 **Neuere Arbeitsentscheidung, 6.11.2026 nach r05:** Die ursprüngliche OP5-Auslöschungsherleitung ist als aktive Grundlage ausgesetzt, nicht die gesamte Kernstruktur widerlegt. Vor einer Fortsetzung die [neue Arbeitsfrage samt Quellen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/op5_neuaufbau_2026_11_06.md) lesen. Zuerst sind Träger, konkrete Route, Auslesung, Invariante und mögliche Messgröße zu bestimmen; ein physikalischer Vakuumterm mit vorgegebener Skala oder Restwert wird nicht vorausgesetzt. H96 bleibt offen, H97 widerlegt, W1/W2 eingefroren; Guards und frühere Tests bleiben unverändert. Die folgende Standangabe ist historisch. Die aktuelle öffentliche Baseline steht in `AGENTS.md`, der neuere Forschungsstand in den jeweiligen Arbeitsquellen. Die neue Notiz ist keine nummerierte Forschungsschicht.
 
-Am geprüften Stand **5.11.2026 / main a5bf106** ist **v4.9.0** die öffentliche Baseline (Version DOI **10.5281/zenodo.23534954**). Die Forschungsquellen bilden **4.10.0-draft** mit dokumentierten Layern bis **v4.9.0-r85**. Vor einer aktuellen Aussage den neuesten Stand erneut prüfen. [Quellenkarte](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Versionen-und-Quellen).
+**Aktueller Stand, 2.12.2026:** Öffentliche Baseline ist **v5.9.0** (Version-DOI **10.5281/zenodo.24749833**, Concept-DOI 10.5281/zenodo.19210728; Runden bis v5-r05, Register v5-r05). Begleitend erschienen der deutsche Preprint 0.8.0 (10.5281/zenodo.24749856), „One Object, Three Frames“ 1.5.0 (10.5281/zenodo.24749857) und das QAM-Paper 1.2.0 (10.5281/zenodo.24749832). Der folgende Absatz ist historische Provenienz.
+
+Früher, am geprüften Stand **5.11.2026 / main a5bf106** ist **v4.9.0** die öffentliche Baseline (Version DOI **10.5281/zenodo.23534954**). Die Forschungsquellen bilden **4.10.0-draft** mit dokumentierten Layern bis **v4.9.0-r85**. Vor einer aktuellen Aussage den neuesten Stand erneut prüfen. [Quellenkarte](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Versionen-und-Quellen).
 
 ## Arbeitsanleitung für KI-Assistenten
 

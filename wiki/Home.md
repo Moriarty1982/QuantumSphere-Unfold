@@ -2,9 +2,9 @@
 
 Dieses Wiki erschließt den **Quantum Sphaera Companion**: ein strukturorientiertes mathematisches Forschungsprojekt mit lokalen, bedingten und readout-abhängigen Aussagen. Es bietet Menschen und LLMs einen Einstieg, eine Quellenkarte und benannte Aussagegrenzen.
 
-**Öffentliche Baseline:** v5.8.0 vom 30. November 2026.
-[Version-DOI](https://doi.org/10.5281/zenodo.24685167),
-[Zenodo-Paket](https://zenodo.org/records/24685167). Vorgänger ist v5.7.0. Am selben Tag erschienen „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen für Materie, Eichstruktur und Raumzeitgeometrie“ 0.7.0 ([DOI](https://doi.org/10.5281/zenodo.24685192)), „One Object, Three Frames“ 1.4.0 ([DOI](https://doi.org/10.5281/zenodo.24685199)) und „What a Conclusion Rests On“ 1.1.0 ([DOI](https://doi.org/10.5281/zenodo.24685175)).
+**Öffentliche Baseline:** v5.9.0 vom 2. Dezember 2026 (Runden v5-r01 bis v5-r05, Vorhersage-Register v5-r05).
+[Version-DOI](https://doi.org/10.5281/zenodo.24749833),
+[Zenodo-Paket](https://zenodo.org/records/24749833), Concept-DOI [10.5281/zenodo.19210728](https://doi.org/10.5281/zenodo.19210728). Vorgänger ist v5.8.0 ([DOI](https://doi.org/10.5281/zenodo.24685167)). Am selben Tag erschienen „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen für Materie, Eichstruktur und Raumzeitgeometrie“ 0.8.0 ([DOI](https://doi.org/10.5281/zenodo.24749856)), „One Object, Three Frames“ 1.5.0 ([DOI](https://doi.org/10.5281/zenodo.24749857)) und „What a Conclusion Rests On“ 1.2.0 ([DOI](https://doi.org/10.5281/zenodo.24749832)).
 
 ## Einstieg
 

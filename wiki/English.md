@@ -10,7 +10,7 @@
 - [Research status, German](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungsstand).
 - [LLM source-reading advice, German](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Hinweise-fuer-LLMs).
 
-**Published baseline:** v4.11.0, 10 November 2026, with conditional Koide comparisons for phase overlap and charged-lepton mass roots. [Version DOI](https://doi.org/10.5281/zenodo.24108818). The previous release is v4.10.0.
+**Published baseline:** v5.9.0, 2 December 2026 (research layers v5-r01 to v5-r05, dated prediction register v5-r05). [Version DOI](https://doi.org/10.5281/zenodo.24749833), concept DOI [10.5281/zenodo.19210728](https://doi.org/10.5281/zenodo.19210728). The previous release is v5.8.0 ([DOI](https://doi.org/10.5281/zenodo.24685167)). Published on the same day and cross-linked: the German preprint 0.8.0 ([DOI](https://doi.org/10.5281/zenodo.24749856)), "One Object, Three Frames" 1.5.0 ([DOI](https://doi.org/10.5281/zenodo.24749857)) and the QAM paper "What a Conclusion Rests On" 1.2.0 ([DOI](https://doi.org/10.5281/zenodo.24749832)). The English guide pages below keep their own dated source snapshots.
 
 The Companion investigates a structure-first framework with conditional, local and readout-dependent results. The repository does not present a peer-reviewed proof of global physical closure, global all-readout terminality, the Riemann Hypothesis or global QFT/GR unification. Each result must be read with its assumptions, corrections and remaining obligations.
 

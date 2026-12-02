@@ -1,1 +1,1 @@
-Quellenhilfe · geprüft am 25.10.2026 gegen [64973ef](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/64973efe8409cfd2ae985fbbd17b4ebc95845780) · Veröffentlichung und Forschung unterscheiden · [Quellen](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Versionen-und-Quellen)
+Quellenhilfe · öffentliche Baseline v5.9.0 vom 2.12.2026 ([DOI 10.5281/zenodo.24749833](https://doi.org/10.5281/zenodo.24749833)) · Veröffentlichung und Forschung unterscheiden · [Quellen](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Versionen-und-Quellen)
