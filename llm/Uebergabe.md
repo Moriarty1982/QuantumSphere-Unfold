@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 02.12.2026, spät · Companion-Runde v5-r06 (Claude-Thread „weitermachen“)
+
+- **H367 gemergt** (PR #613, e0a1e77).
+- **Runde v5-r06** (Auftrag Autor „ja“ über die Projektleitung): H347 und H355–H367 mit der Seed-Liste als Definition v5-r06.S, Label `sec:v5-r06-seed-sphere-counting`, Ordner `notes/research/v5_r06_seed_zaehlregel_sphaere/`, Eintrag in `qam/editions/v5_research_notes.json`, Wiki. Lokaler Bau 1759 Seiten, 0 Fehler. Register v5.9.0 unverändert, keine Veröffentlichung.
+- Artikel: Preprint (nach 0.8.0) und „One Object, Three Frames“ (nach 1.5.0) im Anhang „Nächste Fassung (in Vorbereitung)“ auf Stand v5-r06; QAM-Paper nicht betroffen.
+- Weggabel beim Autor: Strang „Grund für die Zählregel“ anhalten (Empfehlung) / p₈ an den Radius binden / ruhen. Nächste freie Nummern H368, k596, Runde v5-r07.
+
 ## 02.12.2026, abends · H367 (k595 Wolfram, k595b Python) · Claude-Thread „weitermachen“
 
 - **Import:** Die ChatGPT/Codex-Arbeit (H365 PR #610, H366 PR #611, Erkundung „Ladung der Spinpartner“ PR #612) war schon auf main; lokaler Klon sauber auf c8432d1. Die Spinpartner-Erkundung (`hc_portterm_h366/Erkundung_Spinpartner.md`: Partner unterscheiden sich um zwei Ladungseinheiten; gleiche Zweigquadrate nur bei D_a = 2σ·J_R + a mit a = 1) fehlte hier und ist nachgetragen.

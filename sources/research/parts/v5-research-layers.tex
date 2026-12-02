@@ -1952,3 +1952,384 @@ R_{\rm glob}^{(v5\text{-}r05,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\clearpage
+% ============================================================================
+\section*{v5-r06 Source-Only: The Seed List as Yardstick; the Two of the Counting Rule, the HC Chain and the Order of the Neutrino Masses; the Counting Rule on the Hopf Sphere (H347, H355--H367)}
+\addcontentsline{toc}{section}{v5-r06 Source-Only: The Seed List as Yardstick; the Two of the Counting Rule, the HC Chain and the Order of the Neutrino Masses; the Counting Rule on the Hopf Sphere (H347, H355--H367)}
+\label{sec:v5-r06-seed-sphere-counting}
+% ============================================================================
+
+\paragraph{Purpose.}
+After the register v5-r05 of version v5.9.0 the tests H347 and H355 to H367 of 2 December 2026 were recorded in notes only (H347 was assigned to another thread
+and is not part of v5-r03, see there).  On 2 December 2026 the author decided to record them as a layer of their own, together with the seed list.  This layer does
+that, in three strands.  \emph{Strand F} (H347): a backward computation from measured quantities and the list of what the model needs as set (the \emph{seed list}),
+which the author made the yardstick for every later test.  \emph{Strand G} (H355--H359): the two of the counting rule, the counting rule as a chain of the HC, a skew
+first kick, the order of the neutrino masses and the weights of the HC.  \emph{Strand H} (H360--H367, with an exploration on the spin partners): why the matter
+frame counts with the Casimir area, the higher spins, the counting rule as a count of modes on the Hopf sphere \(S^3\), the selection by \(G\), the spin of the kernel
+modes, the Dirac operator, the port difference of the HC and the transverse momentum on \(S^3\).  One entry of the seed list is removed (the order bit, H357);
+none of the other tests lowers the count.  The counting postulate stays a postulate; OP1 is open.  The layer contains corrections as marked and no computation of
+its own.  All advance notes or plans were committed before the computations; what was on paper beforehand is marked ``not blind''.  Several result notes say ``no
+Companion round from this thread''; the author's decision of 2 December 2026 supersedes that.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r06 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.  The seed list is a bookkeeping device, not a register; its first state and its changes are recorded here.
+
+The notation of the v5-r02 setting (Section~\ref{subsec:v5-r02-setting}) and the inputs (v)--(ix) of v5-r04 (Section~\ref{subsec:v5-r04-setting-c}) are used
+throughout; they are continued below as (xx)--(xxv).
+
+\subsection*{v5-r06 setting}
+\label{subsec:v5-r06-setting}
+
+\begin{enumerate}[leftmargin=2.6em]
+\item[(xx)] \emph{The two counting formulas (r67.P).}  The dual frame T counts spin \(\tfrac12\) only, \(2\exp(-2\pi\gamma_T\sqrt3/2)=1\); the matter frame M counts all spins,
+\(\sum_j 2\exp(-2\pi\gamma_M\sqrt{j(j+1)})=1\).  Together \(\sum_{k\ge1}2\cdot2^{-\gamma_L c_k}=1\) with the Casimir area \(c_k=\sqrt{k(k+2)/3}\), \(k=2j\) (input (v)).  The
+counting postulate has three parts: C1 (weight \(2\) per spin, the two outermost states \(m=\pm j\)), C2 (area \(=\) Casimir, not the smooth area \((k+1)/2\)), C3 (T counts
+only the lowest level).
+\item[(xxi)] \emph{The window (H271).}  \(\beta\in[0.549074,\,0.549784]\) from \(m_W\); the register value \(0.5494056\), the alternative reading \(\tfrac12\ln3=0.5493061\), the Hopf value
+\(1/\sqrt3\) of the smooth area (outside).
+\item[(xxii)] \emph{The field (H270, H288).}  Sedenion field \(\mathbb C\otimes\mathbb S\), Dirac symbol \(H_\theta(p)=\sum_{\mu=1}^8p_\mu\,i\Gamma_\mu\), \(\Gamma_\mu=L(u_\theta(e_\mu))\),
+\(\Gamma_8=L(e_8)\), \(\{\Gamma_\mu,\Gamma_\nu\}=-2\delta_{\mu\nu}\).  \(G=-\tfrac12L(e_8)-R(e_8)\), kernel projector \(C\) onto \(\operatorname{span}\{1,e_8\}\), \(A=1-C\) (the \(14\)
+directions), \(-G^2=\tfrac14+2C\).
+\item[(xxiii)] \emph{The HC as a step in depth (H345).}  An outcome of the HC is a step \(\pm\sigma\) in the depth \(x_8\) of \(D_\theta\); the current \(c\,z\) of the port quantity \(z\)
+is conserved by the flow (H343).
+\item[(xxiv)] \emph{The Hopf sphere.}  On the unit \(S^3=\mathrm{SU}(2)\) the scalar level \(k\) carries spin \((k/2,k/2)\), \(-\Delta=4J_R^2=k(k+2)\) with \((k+1)^2\) modes.
+\item[(xxv)] \emph{The seed list (Definition v5-r06.S below).}  A test lowers the count only if an entry is derived from the others (verdict ``holds''); renaming does
+not count.  Quantities determined backwards from measured values are called ``determined backwards'' and are not derivations.
+\end{enumerate}
+
+\subsection*{v5-r06 strand F: backward computation and the seed list (H347)}
+\label{subsec:v5-r06-seed}
+
+\paragraph{Theoremlet v5-r06.1 (H347, k574, k574b; Python over the register model k525, Wolfram cross-check with an own mixing computation; K1 and the controls \(\Omega_m\), \(\sin^2\theta_{23}\) not blind, bit table, mask and errors of \(\lambda,a_0\) blind).  Partly holds, as consistency; everything is determined backwards.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Used backwards: \(m_W\); \(m_e,m_\mu,m_\tau\); \(\sin^2\theta_{12}\), \(\sin^2\theta_{13}\); \(\Delta m^2_{31}\); \(\delta_{\rm CP}\) only for the branch bit.  Result:
+\(\beta_{\rm sym}=0.5494290\pm0.0001867\) (\(+0.13\sigma\) from the postulate; \(\tfrac12\ln3\) at \(+0.66\sigma\)), \(K=0.66666446\pm0.00000508\) (\(-0.43\sigma\)),
+\(\varphi=0.0395746\pm0.0000063\), \(\lambda=0.7083\pm0.0561\) (\(+0.74\sigma\) from \(\tfrac23\)), \(a_0=28.33^\circ\pm11.38^\circ\) (\(-0.15\sigma\) from \(30^\circ\)); \(\lambda\), \(a_0\)
+correlated \(+0.72\), joint \(\chi^2=1.53\) for two degrees of freedom.
+\item[(b)] Bits: the plane is fixed by \((\theta_{12},\theta_{13})\) (without it the best residue is \(2.48\sigma\)).  \(s\to-s\) equals \(\lambda\to-\lambda\); the other edge equals a shift
+of \(a_0\) by \(x\); \(s_b\to-s_b\) together with \(a\to180^\circ-a\) gives the mirror branch \(\delta=258.5^\circ\).  The data favour \(\sin\delta<0\) weakly (\(101.5^\circ\) at
+\(-2.69\sigma\), \(258.5^\circ\) at \(+1.79\sigma\), Gaussian approximation).  \emph{Correction inside the test:} the first version of the cross-check used \(a\to-a\); that does
+not reproduce the angles.
+\item[(c)] An additional matter-frame mask \(\exp(\varepsilon W_l)\) on the full model gives \(\varepsilon=+0.0019\pm0.0016\); \(\varepsilon=\operatorname{artanh}\beta_{\rm sym}\) is excluded.  The
+full model already stands in M; the mask of H45/H134 belonged to the tree without perturbation and must not be applied twice.
+\item[(d)] Controls not used backwards: \(\Omega_m=\beta^2\) \(+0.51\sigma\), \(\sin^2\theta_{23}\) \(+1.41\sigma\), \(\Delta m^2_{21}/\Delta m^2_{31}\) \(+1.80\sigma\), sign of \(J_{\rm CKM}\) agrees
+(chance \(\tfrac12\), depends on S1 of H125).
+\item[(e)] K2 of the advance note (register combination with the smallest \(\chi^2\)) fails by \(\Delta\chi^2=0.48\) (not significant; threshold \(4\)); the rule for ``partly holds''
+did not cover this case (gap of the advance note, stated).  No register value moves.
+\end{enumerate}
+
+\paragraph{Definition v5-r06.S (seed list; decision of the author, 2 December 2026).}
+The file \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} lists what the model needs as set for leptons, boson masses and \(\Omega_m\) (quarks excluded: four free
+couplings, H192--H204).  Every advance note names the entry a test could lower; every result note says whether the count fell, stayed or rose.  An entry falls only
+if derived from the others (verdict ``holds''); renaming does not count.  First state (H347): \(7\) numbers, \(3\) bits, \(10\) structural settings.  State after this layer:
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+no. & entry & status (2 December 2026, after H367)\\
+\midrule
+Z1 & \(\beta_{\rm sym}=0.5494056\) & set via the counting postulate (hangs on S2); backwards \(+0.13\sigma\)\\
+Z2 & \(K=\tfrac23\) & set; fixed under the swap as a reading (H317, H322); backwards \(-0.43\sigma\)\\
+Z3 & \(\varphi=0.0395773\) & measured number\\
+Z4, Z5 & \(\lambda=\tfrac23\) (H261), \(a_0=30^\circ\) (H263) & set; backwards \(+0.74\sigma\), \(-0.15\sigma\)\\
+Z6, Z7 & scale of the charged leptons, of the neutrinos & measured numbers\\
+B1 & plane & set; demanded by \((\theta_{12},\theta_{13})\)\\
+B2 & branch (\(s_b\) with \(a\to180^\circ-a\); sign of \(\delta_{\rm CP}\)) & set via three settings (H325)\\
+S1 & frame equality (swap \(J\)) & postulate\\
+S2 & counting rule (C1--C3) & postulate; carriers named in H360--H367 (v5-r06.7--14)\\
+S3 & trees \(\pi/6\), \(\pi/12\) with common offset & H173, H273\\
+S4 & position ``no line'' \(\Leftrightarrow\) \(S\hat A\) & H295\\
+S5 & hand of \(G\) \(=\) hand of \(D_\theta\) & H345\\
+S6 & \(c\neq0\) and ``flow of \(G\) \(=\) time'' & H343\\
+S7, S8 & positive frequency; \(\mathbb C\)-linear dictionary & H325, H343; H295, H342\\
+S9 & S1 of H125 (\(J_{\rm CKM}>0\Leftrightarrow\sin\delta_{\rm PMNS}<0\)) & H125\\
+S10 & the current \(c\,z\) is conserved on average at the split (HC) & sharpened by H359; before ``weights of the HC''\\
+S11 & \(\hat N\) real, built from the Brannen roots & H173; added by H357 (was not counted)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Count after this layer: \(7\) numbers, \(2\) bits, \(11\) structural settings.  Changes: B3 (order of the neutrino masses) removed by H357; S11 added in the same step
+(bookkeeping, not a new setting); S10 reworded by H359; S2 annotated by H360--H367.  \emph{Correction:} the first state counted ten settings; S11 was used by H173 and
+H245 but missing from the list.
+
+\subsection*{v5-r06 strand G: the two, the HC chain, the order bit and the HC weights (H355--H359)}
+\label{subsec:v5-r06-strand-g}
+
+\paragraph{Theoremlet v5-r06.2 (H355, k583, k583b; Python with sympy, mpmath, Qiskit; Wolfram; K1 not blind, Part B and the catalogue blind except one row).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] With the smooth area, weight \(w\) in M and \(u\) states in T the sum is \(wq^2/(1-q)\), \(q=u^{-\gamma/2}\); the Hopf value \(\gamma=2\) demands \(w=u(u-1)\), so \(w=2\) if M and
+T count spin \(\tfrac12\) alike.  In the overlap closure of r67.3, \(w\beta^2/(1-\beta^2)=1\) gives \(\beta^2=1/(1+w)\), again \(w=2\) for \(\beta^2=\tfrac13\).
+\item[(b)] Then \(\tfrac12=1/\gamma\) and \(3=\gamma+1\), so \(\operatorname{artanh}\tfrac12=\tfrac12\ln3\): the \(2\), the \(\tfrac12\) and the \(3\) of the wall reading are one number; the
+\(\tfrac12\) is the weight of the spin lift of H288.
+\item[(c)] The two of the counting rule is not the two of the wall \(K=2\): coupling \(K=w\) gives no common motion (distance \(0.337\) at \(w=\tfrac32\), no value at \(w=3,4\)).
+\item[(d)] Catalogue of seven countings (weights \(2\), \(2j+1\), \(4\), \(1\), mixed): only ``exactly two states per spin'' lies in the window.  Qiskit: among the \(J_z\) eigenstates of
+\(2j\) symmetrised qubits exactly the two outermost are product states (\(2j=1\dots6\)); ``weight 2'' is the number of unentangled states along the axis (reading).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.3 (H356, k584, k584b; sympy, Wolfram, Qiskit; Part A not blind, Parts B and C blind).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] The term \(2x^{k+1}\) of the smooth rule is the probability that \(k+1\) outcomes of a symmetric HC are equal; \(\sum=2x^2/(1-x)=1\) has the single solution \(x=\tfrac12\),
+the fair HC (first kick from HS(0), H324), i.e.\ \(\gamma=2\).  The terms \(2^{-k}=1/\dim A_k\) are the inverse dimensions of the Hilbert-shift tower (k253); Qiskit: \(k+1\)
+Hadamard steps give ``all equal'' with \(2^{-k}\), \(k=1\dots6\).
+\item[(b)] A skew chain \((1\pm m)/2\) sums to \(4/(1-m^2)-3\), closing only at \(m=0\).
+\item[(c)] The Casimir distribution \(p_k=2\cdot2^{-\gamma_Lc_k}\) is not geometric; smallest total variation to a catalogue of \(26\) chains \(0.0492\) (threshold \(10^{-3}\)).  Counting
+over the \(|G|\) spectrum (\(7x+x^3=1\)) gives \(\beta=0.835479\), outside.
+\item[(d)] The smooth version of the second counting rule is exactly the chain of the fair HC; the register version with the Casimir area is not.  After the fact: the whole
+deviation sits in the first term, \(p_1-\tfrac12=2^{1-\gamma_L}-\tfrac12\).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.4 (H358, k586, k586b; Python, Wolfram; Part A not blind, Parts B--D blind; Part E an adjustment under an advance addendum).  Refuted (Parts B, C); Part E without control.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] With \(c_1=1\) the first term is \(2^{1-\gamma}\) in both versions; for \(k\ge2\), \(c_k^2-a_k^2=(k-1)(k+3)/12>0\).  The higher spins lower \(\gamma\) to \(\gamma_L\) through the
+closure, and so the first term rises to \(p_1=0.5491607\) (\(-1.47\sigma\) in the window).  The ``skew first term'' is a back-reaction of the higher spins, not a property of the
+first step.
+\item[(b)] ``Skew first step, rest fair'' misses (total variation \(0.0169\)); no probability of the stock gives a skew first step (\(13\) candidates; with H324 the first kick is
+\(\tfrac12:\tfrac12\) for every strength); ``first term \(=\beta\)'' and the counting rule exclude each other (sum \(1.000428\)).
+\item[(c)] Seed tuned backwards so that the first term hits \(\beta\) (five variants): the needed parameters have no reading in the stock, and the control fixed in advance
+(\(1/\langle c\rangle\) against \(\operatorname{artanh}(1/\sqrt3)\), threshold \(5\cdot10^{-5}\)) is missed.  All parameters of Part E are determined backwards.  The closeness of one
+variant to \(\tfrac12\ln3\) (\(9.3\cdot10^{-6}\)) was noticed after the fact and does not count.
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.5 (H357, k585, k585b; Python, Wolfram; the order at \(\pi/6-\varphi\) not blind (H227), the rest blind).  Holds: the order of the neutrino masses is not a choice.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] At \(K=\tfrac23\) the Brannen spectrum is in normal order on \(88.5\,\%\) of the circle; inverted only in three windows of \(13.75^\circ\) around \(60^\circ\), \(180^\circ\), \(300^\circ\)
+(boundaries \(53.1244^\circ\), \(66.8756^\circ\)).  All four points \(\pi/6\pm\varphi\), \(\pi/12\pm\varphi\) are normal; the nearest boundary is \(10.2\varphi\) from the Re tree.  For
+\(K\in(\tfrac13,1)\) the order never changes at \(\pi/6-\varphi\).
+\item[(b)] The characteristic polynomial of \(\hat N\) is exactly \(\prod(x-r_k)\) with the Brannen roots (both \(s_b\)), so each column belongs to its mass.
+\item[(c)] At the register point and in all \(8\) combinations that hit \(\theta_{12}\), \(\theta_{13}\) exactly, the smallest electron share sits at the largest mass and the narrow pair
+is the light one (\(9/9\)).
+\item[(d)] After the fact: a real \(\hat N\) exists only within \(30^\circ\) of \(0^\circ\), \(120^\circ\), \(240^\circ\); the inverted windows lie outside.  A measured inverted order would hit
+S3 or the Brannen form, not flip a bit.  Seed list: B3 removed, S11 added (bookkeeping).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.6 (H359, k587, k587b; Python with numpy/scipy, Wolfram exact null spaces; Part A not blind, Parts B, C blind).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] If the two outcomes are the steps \(\pm\sigma\) in depth (input (xxiii)), the demand ``the current \(c\,z\) is conserved on average at the split'' has the single solution
+\(w_\pm=(1\pm mz)/2\); the weight is then the share of the norm (Born rule as a consequence).  Equivalently \(c_+^2=c_-^2=1/(2\cosh2\kappa)\).
+\item[(b)] The field equation has \(128\) conservation laws in the plane \((x_0,x_8)\) (\(72\) symmetric, \(56\) antisymmetric); none commutes with \(G\); time-averaged they give
+\(\tfrac12:\tfrac12\) for every state.  The field equation alone does not fix the weights.
+\item[(c)] On the whole field the normalisation is a unique operator, \(N=(U_+^{\mathsf T}U_++U_-^{\mathsf T}U_-)^{-1/2}\), a function of \(\tfrac12+T_8\); \(K_\pm=U(\pm\sigma)N\) is the
+version ``like the depth'' of H345.
+\item[(d)] After the fact: the conservation laws of the field give the fair HC, i.e.\ the chain of the smooth rule (v5-r06.3); the current-conserving weights give the skew
+chain that does not close.  Both hold together only at \(z=0\).  Seed list: count unchanged, S10 sharpened.  A first run with doubled strength in a comparison row was
+corrected and kept.
+\end{enumerate}
+
+\subsection*{v5-r06 strand H: the area of the counting rule on the sphere (H360--H367)}
+\label{subsec:v5-r06-strand-h}
+
+\paragraph{Theoremlet v5-r06.7 (H360, k588, k588b; sympy, mpmath, Wolfram; Part A not blind, Parts B, C mostly blind).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(j(j+1)=(j+\tfrac12)^2-\tfrac14\).  With \(g_j=\tfrac12+(j+\tfrac12)J\), \(J^2=1\): \(g_j=\sqrt{j(j+1)}\,J\exp(\eta_jJ)\), \(\tanh\eta_j=1/(2j+1)\).  The Casimir area is the
+boost-invariant modulus of \(g_j\); the smooth area is its \(J\) component in the frame where the \(1\) component is the spinor half.  At spin \(\tfrac12\), \(g_j\) is the \(g\) of
+H288 with rapidity \(\eta=\tfrac12\ln3\), the wall depth.
+\item[(b)] One wall of fixed depth \(\tfrac12\ln3\) for all spins gives \(\beta=0.538338\) (outside); only the modulus with an own \(\eta_k\) per spin gives the register.
+\item[(c)] The control fixed in advance (rapidity of M, \(\operatorname{artanh}\beta_{\rm sym}=0.617530\), from the \(\eta_k\)) is missed; the stock has no object \(g_j\) for \(j>\tfrac12\).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.8 (H361, k589, k589b, k589c; Python search, Wolfram exact for Clifford relations and dimensions; Part A blind, Part B partly not blind).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] In none of the \(24\) wall patterns (dimension \(8\), \(16\)) does an \(A\in\operatorname{span}\{L(x),R(x)\}\) close with \(G\) to \(\mathfrak{so}(3)\) or \(\mathfrak{so}(2,1)\) (numerical
+search; remainder \(\ge0.71\) of \(\|G\|\)).  The values \(\tfrac12\), \(\tfrac32\) of \(G\) are charges of one rotation, not a spin.
+\item[(b)] \(\dim\operatorname{Der}(\mathbb O)=\dim\operatorname{Der}(\mathbb S)=14\); the principal \(\mathfrak{so}(3)\subset\mathfrak g_2\) carries spin \(3\); the largest spin of the tower is \(3\).  The
+\(L\) of the doubling units form a Clifford algebra (spin \(\tfrac12\) only); the symmetric bit spin is not in \(\operatorname{span}\{L,R\}\).
+\item[(c)] Counting with the spin content of the stock stays outside (spins up to \(3\): \(\beta=0.547196\)); the window needs spins up to at least \(5\).  The spin ladder is part
+of S2, brought in by the count of punctures (H47).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.9 (H362, k590, k590b; Python, Wolfram; Part A not blind, B and C blind except B1, B6).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] On the unit \(S^3\), \(-\Delta\) has \(k(k+2)\) on level \(k\), so \(\sqrt{\lambda_k/\lambda_1}=c_k\): the Casimir area of the register; \(-\Delta+1\) has \((k+1)^2\): the smooth
+area.  ``Casimir or smooth'' is on the sphere ``Laplace operator without or with the curvature term'' (after the fact: \(+1=R/6\), the conformal coupling).
+\item[(b)] Of \(14\) mode countings (\(S^3\), \(S^2\), monopole, ``many quanta'') only the register counting lies in the window; B3 reproduces the value of Ghosh and Mitra from H47.
+\item[(c)] Without a choice the sphere gives \((k+1)^2\), not \(2\); the weight \(2\) has a carrier (the two pole modes of one fibre sector), but the selection is C1.  The overlap closure
+on \(S^3\) gives the Hopf value (\(\cos\theta=-\tfrac13\)).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.10 (H363, k591, k591b; Python, Wolfram exact; Parts A, B not blind, control K and Part C blind).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(G\) acts on the unit sphere with charges \(\tfrac32\) (kernel plane) and \(\tfrac12\) (directions).  On each level \(k\) exactly two modes have the largest charge \(3k/2\):
+\(w_0^k\) and its conjugate (\(w_0\) the kernel coordinate); checked in dimensions \(4\), \(8\), \(16\) and in all \(14\) patterns with a twist outermost.
+\item[(b)] This needs \(L\) and \(R\) both and in the same sense, not the left-handedness of \(G\) (mirrored weights give the same selection).
+\item[(c)] With weight \(2\), only \(S^3\) gives the register; \(S^7\) and \(S^{15}\) give \(0.585392\), \(0.606134\).  Set: only the extremal modes count; the level HS(2).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.11 (H364, k592, k592b, k592c; Python, Wolfram exact in the standard pattern; Part A not blind, B and K blind; k592c after the run).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] For every basis unit \(u\), \(\tfrac12L(e)\), \(\tfrac12L(u)\), \(\tfrac12L(e)L(u)\) close to \(\mathfrak{su}(2)\) (Clifford, hence also for sedenions); likewise with \(R\).  Under each,
+\(w_0^k\) carries exactly spin \(k/2\), Casimir \(k(k+2)/4\), in dimensions \(4\), \(8\), \(16\).
+\item[(b)] Controls: in mixed patterns only units with \(u^2=-1\) give \(\mathfrak{su}(2)\); powers of a direction coordinate are also pure spin \(k/2\), so the selection comes from \(G\)
+alone; an \(\mathfrak{su}(2)\) without \(e\) does not give a pure spin.
+\item[(c)] \emph{Correction of v5-r06.10(c):} the level HS(2) is not needed; the values for \(S^7\), \(S^{15}\) belonged to the sphere Laplacian, not to the spin.  Reading: level
+\(k=k\) quanta in the kernel state, area measured at the common spin.  All three parts of S2 now have carriers; none is a reason.  Balance H360--H364: stop recommended.
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.12 (H365, k593, k593b; Python exact matrices up to \(k=8\), Wolfram 15.0.1; Part A and the smooth reference known, spin polarisations, countings and the T control new).  Refuted for the tested derivation from the stock.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] On \(S^3\) with \(A=2\sigma\cdot J_R\) and \(D_a=A+a\): eigenvalues \(k+a\) (multiplicity \((k+1)(k+2)\)) and \(-k-2+a\) (\(k(k+1)\)); \(D_a^2=-\Delta+a^2+2(a-1)A\).  Only the cubic
+connection \(a=1\) gives \(D_1^2=-\Delta+1\) on both branches, i.e.\ the smooth area.
+\item[(b)] Selection by largest charge \(Q=m_L+2(m_R+s)\) keeps the two kernel modes of v5-r06.10 with opposite spin polarisations.
+\item[(c)] No Dirac counting (flat, cubic, Levi-Civita; three weightings) lies in the window; the cubic one with weight \(2\) gives the Hopf value.
+\item[(d)] For \(k\ge1\), \(k(k+2)\) lies strictly between \(k^2\) and \((k+1)^2\); no frame swap (linear or antilinear conjugation) maps the scalar onto the cubic spectrum.  The
+restriction of T to the lowest level (C3) is not produced.  A map of the field operators onto the spinor bundle is missing.
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.13 (H366, k594, k594b; Python in dimension \(16\), Qiskit for the measurement instrument, Wolfram symbolic; not blind).  Refuted for the sphere ladder; port difference in the field derived.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(|G|=\tfrac12I+C\) (positive root of \(-G^2=\tfrac14+2C\)): the kernel carries \(\tfrac32\), the \(14\) directions \(\tfrac12\); the field has a port gap of exactly one in the modulus
+of \(G\).  \(-G^2\) has gap two, the signed depth generator \(L_8G\) has \(\tfrac32\), \(-\tfrac12\).
+\item[(b)] The ansatz \(\lambda_kI+b\,C\) gives the split for \(b=1\) and equally well for \(b=2\); the field identity fixes neither the addition to the sphere Laplacian nor \(b\).
+\item[(c)] Exchange between the ports: the ideal HC measurement does not exchange; a duality rotation before it does (\(\sin^2\alpha\)); the signed depth steps of H345/H359 keep the
+ports.  After the fact, on the full symbol of H270: \(B=C\,H_\theta A\) has \(BB^\dagger=|p_\perp|^2C\); a transverse momentum exchanges the kernel with two of the \(14\) directions.
+\item[(d)] \emph{Exploration (spin partners).}  In the geometric spin lift the partners of one level differ by two charge units (\(Q=3k/2\pm1\)); an HC commuting with \(Q\) cannot
+swap them.  Equal squares of both branches of \(D_a\) force \(a=1\) (difference \(4(k+1)(a-1)\), Wolfram).
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r06.14 (H367, k595 in Wolfram as the main computation, k595b in Python with the repository table, exact; mostly not blind: \(C\Gamma_a\Gamma_bC=0\) and the Dirac spectrum on paper; direction side blind).  Partly holds.}
+Quantise three transverse momenta of \(H_\theta\) on the unit \(S^3\), \(p_a\mapsto2J_{R,a}\) for a triple \(T\subset\{1,\dots,7\}\), and keep \(p_8\) a number:
+\(H_T=\sum_{a\in T}i\Gamma_a\otimes2J_a+p_8\,i\Gamma_8\otimes1\) on \(\mathbb C^{16}\otimes\mathbb C^{k+1}\).  For all \(35\) triples (\(7\) lines, \(28\) others), both orientations, \(J_R\) and \(J_L\),
+\(k=0\dots4\), \(p_8\in\{0,1,3\}\) (\(1050\) cases; Python exact for \(k=1,2\) with symbolic \(p_8\) and \(BB^\dagger\) up to \(k=6\)):
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(H_T^2\) has minimal polynomial \((x-k^2-p_8^2)(x-(k+2)^2-p_8^2)\): Dirac squares with \(a=0\); the cubic shift \(a=1\) does not arise.
+\item[(b)] \(BB^\dagger=k(k+2)\,C\) exactly, with \(B=C\,H_TA\), independent of \(p_8\), triple, orientation and the choice \(J_R\)/\(J_L\).  The kernel receives through the exchange the
+scalar Laplacian of the sphere with coefficient \(1\); no free factor.  Reason: \(C\Gamma_a\Gamma_bC=0\) for \(a\neq b\), so the curvature term drops out on the kernel; equivalently
+the weighted mean of the two Dirac branches is \((k^2(k+2)+(k+2)^2k)/(2k+2)=k(k+2)\).
+\item[(c)] \(C\,H_T^2C=(k(k+2)+p_8^2)\,C\): the number \((k+1)^2\) appears on the kernel only for \(p_8^2=1\), which is the free \(b\) of v5-r06.13(b) under a new name.
+\item[(d)] After the fact: on the exchange support (rank \(2(k+1)\)) of the directions \(A\,H_T^2A=k(k+2)+4+p_8^2\); not \((k+1)^2\).
+\end{enumerate}
+Set: the assignment of three transverse directions to the left-invariant fields of \(S^3\), unit radius, the quantisation rule.  Seed list: count unchanged; C2 has a further
+carrier (the Casimir area is the exchange of the field kernel at quantised transverse momentum).  Qiskit is not suited (spectra only).
+
+\subsection*{v5-r06 balance}
+\label{subsec:v5-r06-balance}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.82\textwidth}@{}}
+\toprule
+tests & where the open choice went\\
+\midrule
+H355, H356 & from ``why two'' to ``why the smooth area and the Hopf value''; the HC reading explains the smooth version, not the register version\\
+H358 & refuted; the first term carries no own information\\
+H345, H359 & from ``where do the HC weights come from'' to ``why is the current conserved at the split'' (S10)\\
+H360--H364 & C2 \(\to\) modulus of \(g_j\) \(\to\) spin ladder \(\to\) modes on \(S^3\) and curvature term \(\to\) extremal modes and level HS(2) \(\to\) back to C1 and C2 with named carriers\\
+H365--H367 & which operator (refuted) \(\to\) which factor \(b\) (refuted for the ladder) \(\to\) which depth momentum \(p_8\); the Laplace value on the kernel is native, the shift \(+1\) is not\\
+\bottomrule
+\end{tabular}
+\end{center}
+Is the target set?  Yes: C2 is a postulate and the window is the reason to keep it.  Does the question arise only in a chosen decomposition?  Partly: the kernel/direction split
+is given by \(G\) (H288, H270); the assignment of three transverse directions to \(S^3\) is chosen.  Seed count over the layer: \(20\to20\) entries, one removed (B3) and one counted
+honestly (S11).  The author has the fork: stop the strand ``reason for the counting rule'' (recommended) / test whether the field equation binds \(p_8\) to the radius / rest.
+
+\subsection*{v5-r06 derived, set, after the fact}
+\label{subsec:v5-r06-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H347 & equivalences of the bits; only the plane is decided by the angles; no mask needed & all numbers (determined backwards); the seed list & K1, \(\Omega_m\), \(\sin^2\theta_{23}\) not blind; mirror rule after the cross-check\\
+H355 & \(w=u(u-1)\); \(w=2\); \(2\), \(\tfrac12\), \(3\) one number; catalogue & Hopf value as target; equal counting of spin \(\tfrac12\) & K1 not blind\\
+H356 & smooth rule \(=\) fair HC chain; terms \(1/\dim A_k\); skew chain does not close & spin \(=\) number of doublings (reading) & Part A not blind; first-term remark\\
+H357 & normal order from Z2, S3, \(\hat N\); column \(\leftrightarrow\) mass & S3, Z2, S11 & order at \(\pi/6-\varphi\) not blind\\
+H358 & first term as back-reaction of the higher spins & Part E parameters (backwards) & closeness to \(\tfrac12\ln3\) after the fact\\
+H359 & weights \((1\pm mz)/2\), Born rule, version on the whole field & current conserved at the split (S10) & Part A not blind\\
+H360 & Casimir \(=\) modulus, smooth \(=\) component of \(g\) & \(g_j\) for \(j>\tfrac12\); M counts the modulus & Part A not blind\\
+H361 & no \(\mathfrak{so}(3)\) through \(G\); spins of the tower up to \(3\) & spin ladder (part of S2) & spin 3 \(=\) \(\mathbb C\oplus\mathbb C^7\) after the fact\\
+H362 & ladder and Casimir area \(=\) Laplace modes of \(S^3\) & mode picture; weight \(2\); no curvature term & conformal coupling after the fact\\
+H363 & \(G\) selects two modes per level & only extremal modes count & Parts A, B not blind\\
+H364 & kernel modes carry spin \(k/2\) in every dimension & C1, C2 & k592c after the run\\
+H365 & cubic Dirac gives the smooth area; spectral obstruction to a swap & (none new) & Part A known\\
+H366 & \(|G|=\tfrac12+C\); \(BB^\dagger=|p_\perp|^2C\) & factor \(b\) & not blind\\
+H367 & \(BB^\dagger=k(k+2)C\) at quantised momentum & transverse directions \(\to S^3\); \(p_8^2=1\) for \((k+1)^2\) & mostly not blind; \(+4\) after the fact\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r06 frames}
+\label{subsec:v5-r06-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+counting formulas, \(\gamma_L\), \(\beta_{\rm sym}\) & M counts all spins, T spin \(\tfrac12\) (r67.P) & ratio of two countings, no cross-frame comparison of values\\
+HC, \(G\), \(C\), \(H_\theta\), \(S^3\) modes & internal algebra \(\mathbb S\) and the auxiliary sphere; no frame of Convention~F & none\\
+\(m_W\), \(\Omega_m\), lepton masses, mixing angles, \(\delta_{\rm CP}\) & M & data in M; no extra mask (H347)\\
+frame swap of H365 & \(J_B\) of r83 on the frame doublet & not defined on spinor or scalar modes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r06 register entries}
+\label{subsec:v5-r06-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r06\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+counting postulate \(\beta_{\rm sym}=0.5494056\), \(m_W=80.3615\) GeV & unchanged; postulate with carriers for C1, C2 and the ladder (H360--H367), no reason\\
+normal order of the neutrino masses (H227) & unchanged; now derived from Z2, S3 and \(\hat N\) (H357), no longer a separate bit\\
+\(\Sigma m_\nu=59.30\) meV & unchanged; the backward scale agrees (H347)\\
+weights of the HC & \((1\pm mz)/2\) derived from S10 (H359)\\
+seed list & first state (H347) and changes recorded in Definition v5-r06.S; \(7\) numbers, \(2\) bits, \(11\) settings\\
+H347, H355--H367 & partly holds (H347, H355, H356, H359--H364, H367); holds (H357); refuted (H358; H365, H366 for the sphere ladder); one exploration (spin partners)\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r06 notes}
+\label{subsec:v5-r06-notes}
+
+{\raggedright
+All folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}:
+\texttt{rueckwaerts\_\allowbreak seed\_\allowbreak h347/} (k574), \texttt{gewicht\_\allowbreak zwei\_\allowbreak h355/} (k583), \texttt{zaehlregel\_\allowbreak hc\_\allowbreak shift\_\allowbreak h356/} (k584),
+\texttt{ordnung\_\allowbreak bit\_\allowbreak h357/} (k585), \texttt{erster\_\allowbreak stoss\_\allowbreak schief\_\allowbreak h358/} (k586), \texttt{hc\_\allowbreak gewichte\_\allowbreak h359/} (k587),
+\texttt{casimir\_\allowbreak betrag\_\allowbreak h360/} (k588), \texttt{hoehere\_\allowbreak spins\_\allowbreak h361/} (k589), \texttt{sphaere\_\allowbreak spinleiter\_\allowbreak h362/} (k590),
+\texttt{gewicht\_\allowbreak zwei\_\allowbreak g\_\allowbreak h363/} (k591), \texttt{kern\_\allowbreak moden\_\allowbreak spin\_\allowbreak h364/} (k592), \texttt{dirac\_\allowbreak laplace\_\allowbreak frames\_\allowbreak h365/} (k593),
+\texttt{hc\_\allowbreak portterm\_\allowbreak h366/} (k594 and the exploration on the spin partners) and \texttt{querimpuls\_\allowbreak kugelgrad\_\allowbreak h367/} (k595).
+Seed list: \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Each folder holds the advance note or plan (committed before the computation), the result note and the scripts with their outputs; the balances are in the result notes.
+Erroneous first runs (k587, k589, k592b, the cross-check of k574b) are kept next to the outputs and described; no criterion was changed.  Tools: Python with independent
+Wolfram Language cross-checks; in H367 Wolfram is the main computation at the request of the author and Python the exact cross-check; Qiskit in H355, H356 and H366; the
+HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r06\_\allowbreak seed\_\allowbreak zaehlregel\_\allowbreak sphaere/}.
+\par}
+
+\subsection*{v5-r06 ledger and guard update}
+\label{subsec:v5-r06-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r06}=(1,1,0)
+\]
+for (status and corrections recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r06,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r06}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
