@@ -503,6 +503,13 @@ OP3 und OP4 offen (k565, Gegenprobe k565b).
 gibt es kein Brannen- oder Koide-Glied; ein viertes leichtes aktives Neutrino widerspricht der Z-Breite, eine sequentielle schwere
 Generation der Higgs-Produktion. Nur ein steriles Singulett bleibt möglich. OP4 offen (k566, Gegenprobe k566b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/Ergebnis_H339_Vierte_Generation.md)
 
+**Platz für beide Wörterbücher in 𝕊, H342 (02.12.2026; widerlegt, teilweise nicht blind):** In 𝕊 schließen sich das Kopien-Wörterbuch der
+Mischung (drei orthonormale Richtungsfelder mit Generationswechsel g) und das Dixon-Wörterbuch (Farb-su(3) aus G₂, Leptonen als Singuletts)
+aus. Jede su(3) aus G₂ lässt genau eine Richtung farblos; die Generationsfelder der Mischung sind in der Dixon-Lesung Farbtripletts mit
+halb Ladung ⅓, halb ⅔. Neben Familie und Generationswechsel bleibt keine su(3) (kompakter Kommutant su(2) ⊕ su(2) ⊕ u(1)), neben Farbe und
+Familie kein Generationsindex (Kommutant ℍ bzw. ℂ). Der Kern (1, e₈) ist beiden gemeinsam. Das Register hängt an keinem der beiden
+Wörterbücher. OP3 bleibt offen: Ein Träger für drei Generationen neben der Farbe liegt nicht in 𝕊 (k569, Gegenprobe k569b).
+
 **Abbildung zwischen Kopien- und Familien-Wörterbuch, H341 (02.12.2026, trägt teilweise; teilweise nicht blind):** Der farbige Block ist
 exakt (Familien-Dublett) × (drei Generationen): Generation = Bildraum aus H328, der Generationswechsel g vertauscht mit der Familie, die
 Brannen-Phase ist die Familien-Drehung um die 8-Achse. Die Generationen sind keine Darstellung der Familien-su(2). S1 folgt daraus nicht:
