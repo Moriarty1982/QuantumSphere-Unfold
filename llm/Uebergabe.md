@@ -77,6 +77,12 @@
   bei Quarks“ vom Autor ANGEHALTEN.** Keine Veröffentlichung, Register v5.8.0 und Festschreibung H333 unverändert. Nächste Runde v5-r03;
   nächste freie H339, k566. Artikel: beim nächsten Abgleich den Satz „J nur bei Quarks gebrochen“ trennen (Tausch der Feldgleichung nicht
   gebrochen / Postulat J gesetzt); bisher nicht geändert.
+- **Nachtrag 02.12.2026, H339 (k566; PR #568 gemergt, 01fe681; Thread „Vierte Generation im Modell prüfen“): widerlegt.** Frage des
+  Autors „was, wenn wir 4 Generationen zulassen?“ plus „unsere drei könnten Generation 2 bis 4 sein“. Vier Felder schließen nur bei gleicher
+  Phase (eine Kopie); mit Kopienphasen Rest² ≥ 17/18; Phasensymmetrie Ordnung 3; Koide von (e, μ) nach unten 3,32 MeV oder τ; ν₄ aktiv
+  136σ (Z-Breite); schwere sequentielle Generation ggF ×8,6. Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/`.
+  Register und H227 unverändert; keine Companion-Runde ohne Entscheidung. Wiki und Issues #11, #17, #131 nachgezogen; Artikel nicht berührt.
+  Nächste freie H340, k567.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
 ## Stand vom 23.11.2026 (Claude Opus 5.5)
