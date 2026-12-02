@@ -15,6 +15,12 @@
 
 ## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
 
+- **H347 (k574, k574b; Vorab 146dd88, überwiegend nicht blind; PR #598 gemergt, 02.12.2026; Thread „Vorzeichen“): trägt teilweise** (als
+  Verträglichkeit, alles rückwärts bestimmt, keine Herleitung). Aus m_W, Leptonmassen, θ₁₂, θ₁₃, Δm²₃₁ zurückgerechnet liegen β_sym, K, λ, a₀
+  je unter 1 σ bei den Setzungen; Kontrollen Ω_m +0,5 σ, sin²θ₂₃ +1,4 σ, Δm²₂₁/Δm²₃₁ +1,8 σ, Vorzeichen J_CKM stimmt. Daten legen nur Ebene
+  und schwach den Zweig fest; keine zusätzliche Maske nötig. **Neu: `notes/research/Seed_Liste.md` ist Maßstab** (Autor 02.12.2026; Regel in
+  AGENTS.md): 7 Zahlen, 3 Bits, 10 Setzungen. Autor: zuerst Bit Ordnung (B3) prüfen (H357, k585), danach Gewichte des HC (S10; H356 beachten).
+  Noch in keiner Runde. Issues #11, #17 kommentiert. Register unverändert.
 - **H345 (k572, k572b, k572c; Vorab 54ff519 + Nachtrag e70b6fe, teilweise nicht blind; PR #574 gemergt, 02.12.2026; Thread „Vorzeichen“):
   trägt teilweise.** Anlass Autor: HC erzeugt die Zeit / ist die Zeit / Zeit als Feld, das der HC beim Spalten von Licht erzeugt; dazu
   Option 3 aus H343. Exakt: HC-Ausgang = Schritt in die Tiefe x₈ von D_θ (∂₈f = L(e₈)∂₀f, κ = c·σ·(½ + T₈)); erzeugtes Feld
