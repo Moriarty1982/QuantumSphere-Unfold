@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 02.12.2026, abends · H367 (k595 Wolfram, k595b Python) · Claude-Thread „weitermachen“
+
+- **Import:** Die ChatGPT/Codex-Arbeit (H365 PR #610, H366 PR #611, Erkundung „Ladung der Spinpartner“ PR #612) war schon auf main; lokaler Klon sauber auf c8432d1. Die Spinpartner-Erkundung (`hc_portterm_h366/Erkundung_Spinpartner.md`: Partner unterscheiden sich um zwei Ladungseinheiten; gleiche Zweigquadrate nur bei D_a = 2σ·J_R + a mit a = 1) fehlte hier und ist nachgetragen.
+- **H367 (Vorab b2de274, überwiegend nicht blind): trägt teilweise.** Querimpulse des H270-Symbols auf S³ quantisiert (p_a → 2J_R,a): Austausch BB† = k(k+2) C exakt für alle 35 Tripel, beide Orientierungen, J_R/J_L, jedes p₈; ganze Faser Dirac-Quadrate k², (k+2)² (a = 0); (k+1)² auf dem Kern nur bei p₈² = 1 (= b aus H366 umbenannt); Richtungen am Austauschträger k(k+2) + 4 (nachträglich). Seed-Liste gleich. Ordner `notes/research/hilbert_shift_felder_2026_11_24/querimpuls_kugelgrad_h367/`. Wolfram war Hauptrechnung (Wunsch des Autors), Python exakte Gegenprobe.
+- **Weggabel beim Autor (Bilanz H360–H367 in der Ergebnis-Notiz):** Strang anhalten und H355–H367 als Companion-Runde v5-r06 festhalten (Empfehlung) / prüfen, ob die Feldgleichung p₈ an den Radius bindet / ruhen.
+- Artikel: keine Änderung nötig (Physik-Paper 1.5.0, Preprint 0.8.0, QAM 1.2.0). Register unverändert. Nächste freie Nummern: H368, k596, Runde v5-r06 (vor Vergabe gegen main und offene Zweige prüfen).
+
 ## 02.12.2026 · H366 (k594, k594b)
 
 Vorab f994055a, nicht blind. Im Kopienfeld trägt der Kern gegenüber den Richtungen exakt eine Einheit mehr im Betrag des Erzeugers G (3/2 gegen 1/2). Die signierten Tiefenschritte erhalten die Sektoren. Ein Querimpuls im vollen Dirac-Symbol koppelt den Kern an zwei Richtungen, mit Rückkehrterm |p⊥|² C. Für eine Kopplung an die Kugelmoden fehlen die Abbildung der Träger und die relative Normierung. S2 bleibt gesetzt, OP1 offen. [Ergebnis H366](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_portterm_h366/Ergebnis_H366.md) Forschungsnotiz mit Python-, Qiskit- und Wolfram-Ausgaben. Keine neue Runde. Artikelstand für diesen Test: Physik-Paper 1.5.0, Preprint 0.8.0, QAM 1.2.0. Offen ist die Anbindung des Querimpulses an die Kugelleiter. Vor der nächsten Nummernvergabe parallele Zweige prüfen.
