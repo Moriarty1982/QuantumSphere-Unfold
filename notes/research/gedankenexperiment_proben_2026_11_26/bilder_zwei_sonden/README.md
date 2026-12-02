@@ -15,6 +15,7 @@ seinem Skript im selben Ordner erzeugt (`python <skript>.py`, schreibt das PNG n
 | `sphaere_3d_bild.png` | Sphäre in 3D: Pole = Enden, Äquator = Licht, R/M/P/T auf dem Meridian, Ellipse, drei Richtungen | r70/H285, H346 |
 | `spinorband_bild.png` | x³-Lichtlinie an den Enden verklebt: Naht, drei Klebungen, Spinorband mit J | H349 |
 | `frames_sphaeren_bild.png`, `frames_sphaere_{R,M,T,P}.png` | die gebogene Lichtlinie auf der Sphäre aus Sicht von R, M, T, P | H285, H319, H349 |
+| `naht_epsilon_bild.png`, `naht_epsilon_out.txt` | Schub zum Gegenpunkt von P: Enden stoßen bis auf ε zusammen (ε = 0,05 bei η = 2,19; Abstand ≈ e^(−2η)), Linie fällt auf den Lichtkreis | H285, H349 |
 
 Hinweise:
 - `frames_sphaeren_bild`: Annahme des Autors, dass das x³-Bild die Sicht des Materie-Frames M ist. Frame-Wechsel als Schub
