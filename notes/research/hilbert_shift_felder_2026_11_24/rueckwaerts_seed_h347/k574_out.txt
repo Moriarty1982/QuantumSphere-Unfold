@@ -1,0 +1,70 @@
+== Kontrolle: Modell k525 am Registerpunkt ==
+sin2 th12 = 0.30405, sin2 th13 = 0.02180, sin2 th23 = 0.49449, delta_CP = 101.51 Grad (Register 0,30405; 0,02180; 0,49449; 101,5)
+
+== Teil A: stetiger Seed, rueckwaerts bestimmt ==
+beta aus m_W = 80.3625 +- 0.0079: 0.5494290 +- 0.0001867; Zaehlpostulat 0.5494056: +0.13 sigma; 1/2 ln 3 = 0.5493061: +0.66 sigma
+K aus (m_e, m_mu, m_tau): 0.66666446 +- 0.00000508; gesetzt 2/3: -0.43 sigma
+phi aus m_e/m_mu bei diesem K: 0.0395746 +- 0.0000063 (Register: phi = 0.0395773 bei K = 2/3; Unterschied -2.71e-06)
+lambda, a0 exakt aus (sin2 th12, sin2 th13) bei den Bits des Registers: lambda = 0.708267, a0 = 28.3329 Grad (Rest 1.7e-13)
+   Fehler: lambda +- 0.056123, a0 +- 11.3798 Grad, Korrelation +0.724
+   Abstand zu den Setzungen: lambda = 2/3: +0.74 sigma; a0 = 30 Grad: -0.15 sigma
+   gemeinsam (2 Freiheitsgrade): chi2 = 1.532
+Skala aus Delta m2_31 = 0.002511: m1, m2, m3 = 0.3789, 8.8081, 50.111 meV; Summe 59.298 meV; Ordnung normal
+
+== Teil B: Bits ==
+Bei den gesetzten lambda = 2/3, a0 = 30 Grad (rueckwaerts bestimmte beta, K, phi): chi2 gegen (sin2 th12, sin2 th13); sin2 th23 nur mitgeschrieben
+  s  s_b  Kante  Ebene |      s12      s13      s23     dCP |      chi2 | exakt mit freien lambda, a0?
+ +1   +1     -1   True |  0.30405  0.02179  0.49449  101.51 |      1.50 | ja: lambda = -0.7083, a0 =  208.33; s23 = 0.4940, dCP = 101.5 <- Register
+ +1   +1     -1  False |  0.31935  0.02292  0.49356   91.08 |      6.67 | nein (bester Rest 2.48 sigma)
+ +1   +1     +1   True |  0.30501  0.02193  0.49438  100.79 |      1.02 | ja: lambda = -0.7083, a0 =  210.60; s23 = 0.4940, dCP = 101.5
+ +1   +1     +1  False |  0.31935  0.02292  0.49356   91.08 |      6.67 | nein (bester Rest 2.48 sigma)
+ +1   -1     -1   True |  0.31353  0.00828  0.50547  255.91 |    645.56 | ja: lambda = -0.7083, a0 =  329.40; s23 = 0.4940, dCP = 258.5
+ +1   -1     -1  False |  0.32979  0.00769  0.50594  273.56 |    714.05 | nein (bester Rest 2.48 sigma)
+ +1   -1     +1   True |  0.31468  0.00813  0.50559  257.02 |    659.57 | ja: lambda = -0.7083, a0 =  331.67; s23 = 0.4940, dCP = 258.5
+ +1   -1     +1  False |  0.32979  0.00769  0.50594  273.56 |    714.05 | nein (bester Rest 2.48 sigma)
+ -1   +1     -1   True |  0.34434  0.01012  0.50399   71.96 |    527.61 | ja: lambda = -0.7083, a0 =   28.33; s23 = 0.4940, dCP = 101.5
+ -1   +1     -1  False |  0.32979  0.00769  0.50594   86.44 |    714.05 | nein (bester Rest 2.48 sigma)
+ -1   +1     +1   True |  0.34343  0.00986  0.50420   72.71 |    546.46 | ja: lambda = -0.7083, a0 =   30.60; s23 = 0.4940, dCP = 101.5
+ -1   +1     +1  False |  0.32979  0.00769  0.50594   86.44 |    714.05 | nein (bester Rest 2.48 sigma)
+ -1   -1     -1   True |  0.33592  0.02267  0.49377  279.27 |     25.62 | ja: lambda = +0.7083, a0 =  329.40; s23 = 0.4940, dCP = 258.5
+ -1   -1     -1  False |  0.31935  0.02292  0.49356  268.92 |      6.67 | nein (bester Rest 2.48 sigma)
+ -1   -1     +1   True |  0.33478  0.02273  0.49371  278.56 |     23.95 | ja: lambda = +0.7083, a0 =  331.67; s23 = 0.4940, dCP = 258.5
+ -1   -1     +1  False |  0.31935  0.02292  0.49356  268.92 |      6.67 | nein (bester Rest 2.48 sigma)
+kleinstes chi2: 1.02 bei {'s': 1, 'sb': 1, 'edge': 1, 'plane': True}; zweitkleinstes: 1.50 bei {'s': 1, 'sb': 1, 'edge': -1, 'plane': True}
+Bit s: kleinstes chi2 mit Registerwert 1.02, mit dem anderen Wert 6.67 (Delta +5.65); Kombinationen mit dem anderen Wert, die beide Winkel exakt treffen: 4
+Bit sb: kleinstes chi2 mit Registerwert 1.02, mit dem anderen Wert 6.67 (Delta +5.65); Kombinationen mit dem anderen Wert, die beide Winkel exakt treffen: 4
+Bit edge: kleinstes chi2 mit Registerwert 1.50, mit dem anderen Wert 1.02 (Delta -0.48); Kombinationen mit dem anderen Wert, die beide Winkel exakt treffen: 4
+Bit plane: kleinstes chi2 mit Registerwert 1.02, mit dem anderen Wert 6.67 (Delta +5.65); Kombinationen mit dem anderen Wert, die beide Winkel exakt treffen: 0
+Zweig-Bit (Spiegel delta -> -delta), Abstand zu delta_CP = 212 +26/-41 (asymmetrisch, als Gauss genaehert):
+   delta = 101.5 Grad: -2.69 sigma, sin delta > 0
+   delta = 258.5 Grad: +1.79 sigma, sin delta < 0
+
+== Teil C: Materie-Frame als Maske D = exp(eps W_l), W_l = diag(0, 0, -3) ==
+Kontrolle eps = 0: s12 = 0.30405, s13 = 0.02179, s23 = 0.49449 (wie das volle Modell)
+Variante A (nur geladene Leptonen), gesetzte lambda, a0:
+   Bereich mit Massenanpassung: eps von -0.100 bis +0.665 (139 von 161 Rasterpunkten)
+   rueckwaerts: eps = +0.00188 +- 0.00155 (chi2_min = 0.045); dort s12 = 0.30227, s13 = 0.02245, s23 = 0.49493, dCP = 101.7
+   eps = 0: chi2 = 1.501 (Abstand 1.22 sigma)
+   eps = artanh beta_sym = 0.6175: chi2 = 215043.3 (s12 = 0.0266, s13 = 0.2810, s23 = 0.4392); Abstand 398 sigma (linear), sqrt(Delta chi2) = 463.7
+      eps = 0.05: chi2 =    1388.2, s12 = 0.2567, s13 = 0.0429, s23 = 0.5042
+      eps = 0.10: chi2 =    7871.9, s12 = 0.2098, s13 = 0.0715, s23 = 0.5089
+      eps = 0.20: chi2 =   50252.6, s12 = 0.1224, s13 = 0.1470, s23 = 0.4999
+      eps = 0.40: chi2 =  313598.5, s12 = 0.0086, s13 = 0.3350, s23 = 0.4105
+Variante B (geladene Leptonen und Neutrinos), gesetzte lambda, a0:
+   Bereich mit Massenanpassung: eps von -0.100 bis +0.665 (139 von 161 Rasterpunkten)
+   rueckwaerts: eps = +0.00330 +- 0.00288 (chi2_min = 0.206); dort s12 = 0.30097, s13 = 0.02237, s23 = 0.49531, dCP = 102.0
+   eps = 0: chi2 = 1.501 (Abstand 1.14 sigma)
+   eps = artanh beta_sym = 0.6175: chi2 = 1895.3 (s12 = 0.0505, s13 = 0.0123, s23 = 0.0130); Abstand 213 sigma (linear), sqrt(Delta chi2) = 43.5
+      eps = 0.05: chi2 =     299.3, s12 = 0.2556, s13 = 0.0312, s23 = 0.4954
+      eps = 0.10: chi2 =    1376.5, s12 = 0.2049, s13 = 0.0414, s23 = 0.4723
+      eps = 0.20: chi2 =    4993.6, s12 = 0.1080, s13 = 0.0582, s23 = 0.3735
+      eps = 0.40: chi2 =    5037.5, s12 = 0.0035, s13 = 0.0523, s23 = 0.2067
+
+== Teil D: Kontrollgroessen (beim Rueckrechnen nicht benutzt) ==
+Omega_m = beta^2 = 0.30187 +- 0.00021 (Seed) gegen 0.2975 +- 0.0086: +0.51 sigma
+sin2 th23 aus dem rueckwaerts bestimmten Seed: 0.49401 +- 0.00041 gegen 0.47 +0.017/-0.014: +1.41 sigma
+   dazu (nicht als Kontrolle gezaehlt): delta_CP = 101.50 bzw. 258.50 Grad; |U_e1|^2 = 0.68074
+Delta m2_21 / Delta m2_31 aus dem Seed (H227, phi): 0.030840 +- 1.4e-06 gegen 0.030016 +- 0.000457: +1.80 sigma
+   dasselbe als Delta m2_21 = 7.7438e-05 eV^2 gegen 7.5370e-05 +- 9.7e-07
+J_CKM: Zweig-Bit aus delta_CP (sin delta < 0 bevorzugt) zusammen mit S1 (H125: J_CKM > 0 <=> sin delta_PMNS < 0) gibt J_CKM > 0; gemessen: > 0. Quote 1/2, haengt an S1.
+Zum Vergleich am Registerpunkt (nichts rueckwaerts): sin2 th23 = 0.49449: +1.44 sigma

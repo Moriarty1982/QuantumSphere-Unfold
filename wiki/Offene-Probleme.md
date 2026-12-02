@@ -523,6 +523,12 @@ OP3 und OP4 offen (k565, Gegenprobe k565b).
 gibt es kein Brannen- oder Koide-Glied; ein viertes leichtes aktives Neutrino widerspricht der Z-Breite, eine sequentielle schwere
 Generation der Higgs-Produktion. Nur ein steriles Singulett bleibt möglich. OP4 offen (k566, Gegenprobe k566b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/Ergebnis_H339_Vierte_Generation.md)
 
+**Rückwärtsrechnung und Seed, H347 (02.12.2026; trägt teilweise, überwiegend nicht blind, alles rückwärts bestimmt):** Aus m_W, den
+Leptonmassen, θ₁₂, θ₁₃ und Δm²₃₁ zurückgerechnet liegen β_sym, K, λ und a₀ alle unter 1 σ bei ihren Setzungen; die nicht benutzten
+Kontrollen passen (Ω_m +0,5 σ, sin²θ₂₃ +1,4 σ, Δm²₂₁/Δm²₃₁ +1,8 σ, Vorzeichen J_CKM). Von den Vorzeichen-Bits entscheiden die Daten nur
+die Ebene und schwach den Zweig; s, Kante und s_b sind Schreibweisen von λ und a. Der Seed umfasst 7 Zahlen, 3 Bits und die
+strukturellen Setzungen; woher er kommt, bleibt offen. OP1 und OP4 offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md)
+
 **HC, Tiefe und Zeit, H345 (02.12.2026; trägt teilweise, teilweise nicht blind):** Ein HC-Ausgang ist exakt ein Schritt in die Tiefe x₈
 der Feldgleichung (κ = c·σ·(½ + T₈)); die zwei Ausgänge sind die zwei Richtungen quer zur Wand. Der HC erzeugt aus dem reellen Feld ein
 zweites Feld Π = ∓ε·R(e₈)·F₀, und η = artanh z ist als Feld +3c·x₈ (Kern), −c·x₈ (Richtungen). Die Kette ist ein Gemisch zweier

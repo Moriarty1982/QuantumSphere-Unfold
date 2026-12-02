@@ -1,0 +1,32 @@
+k574b: Gegenprobe zu k574 (Test H347), Wolfram Language (Werkzeug WolframLanguageEvaluator), 02.12.2026
+
+Laeufe:
+1. Fassung mit 30 Stellen: Zeitgrenze des Werkzeugs (60 s), keine Ausgabe, nicht ausgewertet.
+2. Fassung mit Maschinengenauigkeit, phi mit Startwert 0.2 und Schranken 0.15..0.26: FindRoot::reged (zweimal),
+   phi = 0.0018 falsch, alle Folgezahlen dieses Laufs verworfen. Der Registerpunkt war in diesem Lauf schon richtig
+   (0.30405, 0.02180, 0.49449, +0.97989).
+3. Fassung mit Sekantenstart fuer phi: stimmt mit k574 ueberein, bis auf die Zeile Spiegelzweig: die Vorschrift
+   "s_b = -1 mit a -> -a" trifft die Winkel NICHT (s12 0.345, s13 0.0098). k574 hatte den Spiegelzweig bei
+   lambda = -0.7083, a0 = 329.40 gefunden, das ist lambda = +0.7083, a0 = 149.40, also a -> 180 Grad - a.
+4. Fassung (diese Datei, Skript k574b_gegenprobe.wl): beide Vorschriften nebeneinander.
+
+Ausgabe von Lauf 4:
+beta aus m_W: 0.5494290158817879 ; 1/2 ln 3 = 0.5493061443340549
+K aus den Massen: 0.6666644634145001 ; K - 2/3 = -2.203252166488312*^-6
+phi bei K aus den Massen: 0.03957462589509747 ; bei K = 2/3: 0.03957734070125521 (Register 0.0395773407)
+Registerpunkt: s12, s13, s23, sin delta = {0.30404559297907285, 0.021796672609080203, 0.494487598688304, 0.9798876742506683} (k525: 0.30405, 0.02180, 0.49449, +0.97989)
+rueckwaerts: lambda = 0.7082670866610761 ; a0 = 28.332932525844413 Grad ; dort s12, s13, s23, sin delta = {0.3036000000000001, 0.022479999999999913, 0.4940075159570152, 0.9799415743850608}
+s_b = -1 mit a -> -a (a0 -> -a0 - x in Grad), erste Fassung der Gegenprobe, KEIN Spiegelzweig: s12, s13, s23, sin delta = {0.3449649757674098, 0.009768353329587556, 0.5043548004638251, -0.9465731717549528}
+Spiegelzweig (s_b = -1, a -> 180 Grad - a, d. h. a0 -> -180 - a0 - x = 149.39960843455736 Grad): s12, s13, s23, sin delta = {0.3036000000000008, 0.022479999999999997, 0.4940075159570157, -0.9799415743850621}
+Kante +1 bei gesetzten lambda, a0: s12, s13, s23 = {0.3050105440970311, 0.02192721773691438, 0.4943792407900304} ; chi2 = 1.0229635544279065
+Register-Bits bei gesetzten lambda, a0 (K, phi rueckwaerts): s12, s13, s23 = {0.3040477102393336, 0.021794965961950602, 0.4944881670685281} ; chi2 = 1.5012955553919671
+s = -1 mit lambda -> -lambda: s12, s13, s23, sin delta = {0.3036000000000001, 0.022479999999999913, 0.4940075159570152, 0.9799415743850608}
+Omega_m = beta^2 = 0.30187224349283
+Delta m2_21/Delta m2_31 = 0.030839653768383435 ; Messung 0.030015929908403027
+
+Kernmeldungen in Lauf 4: Symbol::undefined2 (Hinweis des Werkzeugs auf Symbole, die erst im Lauf definiert werden; keine Rechenwarnung).
+Keine FindRoot-Meldung in Lauf 4.
+
+Vergleich mit k574_out.txt: beta 0.5494290, K 0.66666446, phi 0.0395746, lambda 0.708267, a0 28.3329, s23 0.49401,
+chi2 1.50 (Register-Bits) und 1.02 (Kante +1), Omega_m 0.30187, Verhaeltnis 0.030840: alle gleich.
+Nicht nachgerechnet in der Gegenprobe: Fehlerfortpflanzung, die 16 Bit-Kombinationen einzeln, Teil C (Maske).
