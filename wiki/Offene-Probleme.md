@@ -510,6 +510,12 @@ keine Drehgruppe, und die Verdopplungen geben nur Spin ½ (Clifford). Die Zählr
 mit Spins bis 3 käme β = 0,5472. Die Spin-Leiter bleibt Teil des Zählpostulats (S2). Register unverändert; OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hoehere_spins_h361/Ergebnis_H361_Hoehere_Spins.md)
 
+**Spin-Leiter aus der Sphäre, H362 (02.12.2026, trägt teilweise):** Die Hopf-Sphäre S³ trägt als Raum von Feldmoden alle Spins;
+der Laplace-Operator gibt dort exakt die Casimir-Fläche (k(k+2)), derselbe Operator mit Krümmungsterm +1 die glatte ((k+1)²).
+Von 14 Modenzählungen liegt nur die des Registers im Fenster. Das Gewicht 2 braucht eine Auswahl (ein Faser-Sektor, m = ±j)
+und bleibt gesetzt, ebenso das Modenbild und der fehlende Krümmungsterm. Seed-Liste gleich, OP1 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,

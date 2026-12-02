@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Trägt die Sphäre des Modells die Spin-Leiter der Zählregel? (02.12.2026, Test H362/k590)
+**Trägt teilweise** (Vorab 237d8813; Eigenwerte nicht blind, Zählungen und Auswahl der Moden blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H361: was das Modell für höhere Spins braucht und ob es sie braucht.
+- Die Hopf-Sphäre S³ der Stufe HS(2) trägt als Raum von Feldmoden alle Spins j = ½, 1, 3/2, … ohne Ende. Der Laplace-Operator hat auf Stufe k = 2j den Eigenwert k(k+2) mit (k+1)² Moden; die Wurzel, auf die tiefste Mode normiert, ist exakt die Casimir-Fläche des Registers.
+- Die glatte Fläche ist derselbe Operator mit Krümmungsterm: −Δ + 1 = (k+1)². „Casimir oder glatt“ ist auf der Sphäre die Wahl ohne oder mit Krümmungsterm.
+- Von 14 Modenzählungen (S³ und S² mit verschiedenen Gewichten, Monopol-Schnitte, „viele Quanten“ mit Summe der Einzelflächen) liegt nur die des Registers im m_W-Fenster. Gewicht 2j+1 gibt 0,6045 (Wert von Ghosh und Mitra), alle (k+1)² Moden 0,4584.
+- Das Gewicht 2 folgt nicht ohne Wahl: Die Stufe hat (k+1)² Moden, die Faser-extremalen sind 2(k+1). Auf 2 kommt man mit einem Faser-Sektor (holomorphe Polynome, das sind die symmetrischen Produkte von k Spin ½) und dort den zwei Pol-Moden m = ±j.
+- Die höheren Spins werden gebraucht: Ohne sie gibt die Zählregel kein β im Fenster (H361). Gesetzt bleiben das Modenbild, das Gewicht 2 und der fehlende Krümmungsterm. Seed-Liste: Zahl gleich (S2 enger gefasst). Register unverändert, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md)
+
 ### OP1: Trägt der Turm die höheren Spins der Zählregel? (02.12.2026, Test H361/k589)
 **Trägt teilweise** (Vorab 15b1b13a; blind bis auf den aus der Literatur erwarteten größten Spin; Python, Wolfram exakt für Clifford-Relationen, Dimensionen und Zählung). Auftrag des Autors nach H360.
 - Durch G läuft keine Drehgruppe: In allen 24 Wandmustern (Dimension 8 und 16) schließt G mit den Multiplikationen L(x), R(x) nicht zu einer so(3) oder so(2,1). Die Werte ½ und 3/2 von G sind Ladungen, kein Spin.
