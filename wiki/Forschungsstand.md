@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Drehregel aus k581 hält auf der echten Lichtlinie nicht (02.12.2026, Test H354/k582)
+Folge der Bilanz H348–H353. **Urteil: widerlegt.** Der nachträgliche Kandidat 1/β = 2 − arctan(3/√2)/(2π) (β = 0,5494175) zählte die Drehung der
+gekräuselten Wand längs der Seele des Rings. Vor der Rechnung wurden Gründe gesucht. Hergeleitet ist nur r/R = β für die Hopf-Schicht (sin χ = sin(θ_H/2)).
+Ohne Grund bleiben Sphärenradius = Wandeinheit, K = 2 längs der Achse und der gleiche Drehsinn. Blind gerechnet: Dieselbe Regel längs der Bogenlänge
+der Lichtlinie (die sich einmal um den Schlauch windet) gibt β = 0,6758, weit außerhalb des m_W-Fensters. Die Zufallskontrolle ergab 0/400 Treffer.
+Nicht blind: Seele und Wand mit Tiefe ½ ln 3 vertragen sich bei K = 1,99949 (β = 0,54928). Register unverändert, OP1 offen; Vorschlag: Strang ruhen lassen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/drehung_ring_h354/Ergebnis_H354_Drehung_um_den_Ring.md)
+
 ### OP1: Hopf-Schicht der Lichtlinie gibt β_sym nicht; π/β_sym ≈ Ganghöhe ist H271 (02.12.2026, Test H353/k580)
 Folge von H352. **Urteil: trägt teilweise.** Im Hopf-Bild ist β_sym = sin(θ_H/2) die Wahl einer Torus-Schicht. Die x³-Lichtlinie legt diese Schicht nicht fest:
 Ihr Verlauf hängt nicht von der Ringdicke ab, die Verschlingung ist auf jeder Schicht +1, und der mittlere Abstand zur Hopf-Richtung hat kein inneres Minimum
