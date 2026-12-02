@@ -1,5 +1,8 @@
 # Vorhersagen und Tests
 
+**Nachtrag vom 02.12.2026, v5-r03 und v5-r04.** Die Tests H311 bis H334, H339, H340 und H341 bis H354 (ohne H347) stehen als Runden v5-r04 und v5-r03 im
+Companion. Keine neue Vorhersage, kein Wert geändert. [Runde v5-r03](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r03_zeit_sonden_ring/README.md) · [Runde v5-r04](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r04_hc_zeit_spiegel/README.md)
+
 **Nachtrag vom 02.12.2026, v5-r02.** Die Tests H335 bis H338 (Frame-Tausch auf dem farbigen Block) stehen als Runde v5-r02 im Companion; die
 Zeilen dazu stehen unten in der Tabelle. Keine neue Vorhersage, kein Wert geändert. [Runde v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md)
 

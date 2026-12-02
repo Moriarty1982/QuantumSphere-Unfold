@@ -1,5 +1,7 @@
 # Was im Companion steht
 
+**Nachtrag vom 02.12.2026, v5-r03 und v5-r04.** Die Quellrunden v5-r03 (H341–H346, H348–H354: Wörterbücher, Zeit und HC, Zwei-Sonden-Bild, Lichtlinie auf dem Ring, Hopf-Schicht) und v5-r04 (H311–H334, H339, H340: Zwei in K = 2 und HC, Zählpostulat, Tausch t = it, erster Stoß, Vorzeichen von δ_CP, Spiegel Lepton–Quark, Koide der Quarks, vierte Generation, steriles Teilchen) halten den Stand vom 02.12.2026 fest; keine neue Zahl, Register unverändert. [Runde v5-r03](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r03_zeit_sonden_ring/README.md) · [Runde v5-r04](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r04_hc_zeit_spiegel/README.md)
+
 **Nachtrag vom 02.12.2026, v5-r02.** Die Quellrunde v5-r02 hält die Tests H335 bis H338 zum Frame-Tausch auf dem farbigen Block fest: keine Zahl für die Koide-Größen der Quarks, zwei Berichtigungen (H178, ein Satz zu H337), Register unverändert. [Runde v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md)
 
 **Nachtrag vom 01.12.2026, v5-r01.** Der Beweis zur bedingten Chiralitätswahl, die Spurkonvention und ausgewählte Dimensionsangaben zum Physik-Artikel sind in der neuen Quellrunde dokumentiert. [Runde v5-r01](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r01_aipr_revision/README.md)

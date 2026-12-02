@@ -127,6 +127,25 @@ Kern und Richtungen. Die zwei Stützen für sin δ_PMNS < 0 (H125, H325) stehen 
 dieser Abbildung nicht in ein Bild legen. Nachträglich: g liegt in der su(3)_c des Dixon-Wörterbuchs (Generationswechsel dort = Farbdrehung
 der Ordnung 3). Register und die Vorhersage von H125 unverändert; OP3 und OP4 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/generation_bildraum_h341/Ergebnis_H341_Generation_Bildraum.md).
 
+### v5-r03 und v5-r04: Stand vom 02.12.2026 festgeschrieben
+Auftrag des Autors vom 02.12.2026: „den jetzigen Stand festhalten“. Zwei Runden ohne eigene Rechnung.
+**v5-r03 (H341–H346, H348–H354).** (1) Generation = Bildraum; der farbige Block ist Familien-Dublett × drei Generationen, S1 folgt nicht (H341);
+Kopien- und Dixon-Wörterbuch haben in 𝕊 nicht zugleich Platz (H342, widerlegt). (2) Zeit fließt, wo z ≠ 0, die HC-Kette ist der Pfeil;
+„Fluss von G = Zeit“ bleibt gesetzt (H343, widerlegt nach Vorab-Regel). (3) Ein HC-Ausgang ist ein Schritt in die Tiefe x₈ der Feldgleichung; das Feld Π,
+das der HC beim Spalten erzeugt, hat für M |Π|/|F| = β_sym; die Gewichte des HC und die Rate c stehen nicht in D_θ (H345). (4) Zwei-Sonden-Bild: beide Arme
+4m/b nur über die gesetzte Einstein–Cartan-Kopplung, Tachyonsektor ohne Abstoßung (H344); x³-Bahn = Baum (H346); Linie mit Spin in Einstein–Cartan = Keil +
+Schraube mit Planck-Ganghöhe (H348); Lichtlinie als Spinorband, J = t ↦ −1/t (H349); Casimir-Brücke I8 mit Planck-Spalt widerlegt, nötig wäre ein Spalt von
+2–80 Compton-Längen von M (H350, H351); Hopf-Schicht auf dem Torus mit gewählter Verdrehung, Loch ≠ Hopf-Lücke (H352); π/β ≈ 2π/ln 3 ist die Nähe aus H271
+(H353); k581-Kandidat auf der Linie widerlegt (H354). Strang „Grund für β aus dem Ring“ ruht; die Ring-Konstruktion bleibt als Prüfwerkzeug. Eine Berichtigung
+(H325 ist keine zweite Stütze von H125 im selben Bild). [Runde v5-r03](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r03_zeit_sonden_ring/README.md).
+**v5-r04 (H311–H334, H339, H340).** Zwei in K = 2 aus dem HC-Projektor, u² = 0 nicht (H311); HC läuft in beide Richtungen, nötig ist s = 0 (H312,
+Berichtigung zu H311); Rückweg, Gegenwelle, Katalogtreffer und Nähe zu ½ ln 3 geben keine Zahl (H313–H316); t = it als Tausch, Tiefen-Erzeuger auf dem
+Lichtkegel, Tausch nur eingeschränkt als Postulat (H317, H318, H322); Grenzfälle und Lauf von β_sym, Ausweg (a) bleibt (H319–H321, H323); erster Stoß
+½ : ½, sin δ_CP < 0 relativ zur Zeitrichtung unter drei Setzungen, Zeiteinheit, Zeitrichtung = Orientierung der Tiefe (H324–H327); Spiegel R(e_c)
+zwischen Leptonblock und Quark-Bildern, aber keine Quarkmassen aus Spiegel, Koppler, Kopplungsterm oder E/B (H328–H331); Koide der Quarks: Vermutung
+¾ / 8/9 in Spannung (p = 0,017), kein Mechanismus (H332–H334); keine vierte Generation, kein steriles Teilchen (H339, H340).
+Register v5.8.0 und H125 unverändert; OP1–OP5 offen; keine Veröffentlichung. [Runde v5-r04](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r04_hc_zeit_spiegel/README.md).
+
 ### v5-r02: Frame-Tausch auf dem farbigen Block festgeschrieben (02.12.2026)
 Auftrag des Autors vom 02.12.2026: Strang anhalten und H335 bis H338 als Companion-Runde festhalten. Die Runde v5-r02 enthält keine eigene
 Rechnung. Sie hält fest: (1) Der Tausch der Feldgleichung ist auf den Quark-Bildern eine exakte Spiegelung, bindet K dort aber nicht, weil
