@@ -28,5 +28,7 @@ with open(os.path.join(here, "Modelfile"), "w", encoding="utf-8") as f:
     f.write('SYSTEM """' + system.replace('"""', "'''") + '"""\n')
 print(f"Modelfile geschrieben (Basis {base}, {len(system)} Zeichen = ca. {tokens // 1000}k Tokens Systemkontext, "
       f"num_ctx {ctx}).")
+if kurz and ctx > 8192:
+    print("Warnung: Die Kurzfassung passt nicht mehr in num_ctx 8192 (RTX 2060). Abschnitte 0-6 der Kernkarte kuerzen.")
 if ctx > 16384:
     print("Hinweis: num_ctx ueber 16384 braucht viel Grafikspeicher. Auf einer 6-GB-Karte (RTX 2060) besser --kurz.")

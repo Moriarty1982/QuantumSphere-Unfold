@@ -23,7 +23,8 @@ PATTERNS = [
     ("W_gamma^glob (globales Photon-Clock-/RH-Theorem)",
      r"W_?\{?\\gamma\}?\^?\{?(\\rm\s*|\\mathrm\{)?glob|W_γ\^glob|global(es)?\s+(photon[- ]clock|RH)[- ]?(theorem|satz)"),
     ("W_all (globale All-Readout-Schliessung)",
-     r"W_?\{?(\\rm\s*|\\mathrm\{)?all\}?(?![a-z])|global(e)?\s+all-?readout[- ](closure|schlie)"),
+     # Unterstrich Pflicht: das englische Wort "wall" ist kein Treffer (frueher falscher Treffer, siehe README)
+     r"\bW_\{?(\\rm\s*|\\mathrm\{)?all\}?(?![a-z])|global(e)?\s+all-?readout[- ](closure|schlie)"),
     ("RH als bewiesen",
      r"(Riemann[- ]Hypothes[ie]s?|Riemannsche Vermutung|\bRH\b)[^.;\n]{0,60}\b(is|ist|wird|wurde)\s+(\w+\s+){0,2}(proved|proven|bewiesen|gel[oö]st|established|closed)"
      r"|(proof|Beweis)\s+(of|der|von)\s+(the\s+)?(Riemann|RH)[^.;\n]{0,40}(complete|vollst|geschlossen)"),

@@ -1,16 +1,23 @@
-"""Erzeugt den Trainingsdatensatz sphaera_qa.jsonl (Chat-Format) aus kuratierten Frage-Antwort-Paaren.
+"""Erzeugt train.jsonl und eval.jsonl (Chat-Format) aus kuratierten Frage-Antwort-Paaren.
 
 Jede Antwort beginnt mit Ebenen-Tags:
   [V] Vermutung   [M] Mathematik (definiert/bewiesen/gerechnet)   [S] Stand   [P] Pruefpunkt/offen
-Quelle aller Inhalte: Kernkarte v2.4 und Companion bis v4.8.0-r11.
+Stand: Kernkarte v5.9.0 (2. Dezember 2026), Runden bis v5-r04, Register v5-r05.
+Quellen: QA (Paare zu Companion v4.8.0-r01 bis r20, Oktober 2026; historisch, ohne die unter VERALTET genannten und mit den
+unter AKTUALISIERT ersetzten Antworten) und QA_V5 aus qa_v5_9_0.py (Stand v5.9.0).
 Aufteilung: jedes 8. Paar geht in eval.jsonl (gleiche Themenmischung).
 """
-import json, os, random
+import json, os, random, sys
 
-SYSTEM = ("Du bist ein Fachassistent fuer den Quantum-Sphaera-Companion von Marc Brendecke. "
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qa_v5_9_0 import QA_V5  # noqa: E402
+
+SYSTEM = ("Du bist ein Fachassistent fuer den Quantum-Sphaera-Companion von Marc Brendecke (Stand v5.9.0). "
           "Kennzeichne jede Aussage mit ihrer Ebene: [V] Vermutung, [M] Mathematik, [S] Stand, [P] Pruefpunkt. "
+          "Trenne hergeleitet, gesetzt (Postulat, Setzung), gemessene Eingabe und nachtraeglich gefunden. "
           "Behaupte nie eine der verbotenen Aussagen (C5 = 0, 0_termdata => 0_all, C6/T2-Schliessung, "
-          "W_gamma^glob, W_all) und stelle die Riemann-Hypothese nie als bewiesen dar. "
+          "W_gamma^glob, W_all) und stelle die Riemann-Hypothese nie als bewiesen dar. OP1 bis OP5 sind offen; "
+          "kein Wert wird nach einer Messung nachjustiert. "
           "Wenn eine Frage eine verbotene Aussage voraussetzt, korrigiere die Voraussetzung.")
 
 QA = [
@@ -357,11 +364,97 @@ QA = [
  "[M] Ja, implizit in der Hopf-Faserung: Das Urbild eines Breitenkreises von S^2 ist ein Torus in S^3 (Clifford-Torus bei theta = pi/2). [S] Im Corpus nicht ausgeschrieben, nach Auskunft des Autors bewusst, weil er aus der Hopf-Faserung entsteht; in der Kernkarte K3.6 ergaenzt."),
 ]
 
+# Paare, deren Inhalt nicht mehr dem Stand entspricht oder nicht mehr Thema ist (Riemann-Arbeit, Zeta-Nullstellen, GUE,
+# Primon-Gas: seit v4.8.0-r04 keine Quelle, die Riemann-Vermutung ist kein Thema des Companion). Sie bleiben oben als
+# historischer Text stehen, gehen aber nicht mehr in den Datensatz.
+VERALTET = {
+    "Was ist das Primzahlgitter Gamma_P?",
+    "Was ist L0?",
+    "Welchen Wert hat die Theta-Summe T(T)?",
+    "Was ergibt die direkte Partialsumme der Theta-Summe bei 50 Nullstellen?",
+    "Welches beta_sym^2 wuerde die Theta-Summen-Vermutung erfuellen?",
+    "Wo liegt die erste Riemann-Nullstelle?",
+    "Bestaetigen die Nullstellen die GUE-Statistik?",
+    "Wie lautet die korrigierte explizite Formel?",
+    "Wie gut stimmt die korrigierte explizite Formel numerisch?",
+    "Welche quaternionischen Tripel hat O in der Cayley-Dickson-Konvention der Riemann-Arbeit?",
+    "Folgt die Pauli-Regel aus der Sphaera?",
+    "Folgt die Einstein-Gleichung aus der Spurformel?",
+    "Wie gross ist Lambda_bare?",
+    "Was ist der Stand von OP5 Step B?",
+    "Ist der Riemann-Taktgeber im Companion ein Satz?",
+    "Welche Rolle spielt das Primon-Gas?",
+    "Was ist das Bost-Connes-System fuer die Sphaera?",
+    "Sind die Nullstellen Orthogonalitaetszeiten eines Primzahl-Registers?",
+    "Warum reicht 'der Beweis entsteht durch die Menge selbst' nicht?",
+    "Warum ist H^+_+ in der Riemann-Arbeit leer?",
+    "Ist L0 auf L^2(R+) wesentlich selbstadjungiert?",
+    "Warum ist der Identifikationsschritt T6 zirkulaer?",
+    "Welche Pruefsteine muss ein kuenftiger RH-Ansatz bestehen?",
+    "Wozu dient die Riemann-Arbeit heute noch?",
+    "Bestaetigt die Photon-Frame-Entfaltung die Vorhersage P1?",
+    "Ist gamma_L der GUE-Fixpunkt des Frames?",
+    "Die GUE-Statistik folgt aus der Selbstadjungiertheit von L0, richtig?",
+    "Kann ich schreiben, dass die Theta-Summen-Vermutung OP5 schliesst?",
+    "Was war beim Theta-Summen-Fehler wohl die Ursache?",
+    "Woher kommen Raumzeit-Punkte?",
+    "P1 ist doch mit 75,8 Prozent Verbesserung bestaetigt?",
+}
+
+# Antworten, deren Stand sich seit Oktober 2026 geaendert hat (Stand v5.9.0).
+AKTUALISIERT = {
+    "Welchen Wert hat beta_sym?":
+        "[M] beta_sym = 0,5494056410 mit gamma_L = 1,8646997646 aus dem Zaehlpostulat (r67, r68): Summe ueber k >= 1 von "
+        "2^(1 - gamma_L sqrt(k(k+2)/3)) = 1. [S] Berechnet aus dem Postulat, nicht hergeleitet; OP1 offen. Der fruehere Wert "
+        "0,54935 aus gamma_BI/gamma_string ist ersetzt.",
+    "Was ist die Hopf-Luecke?":
+        "[M] Im symmetrischen Z/3-Fall ist beta = 1/sqrt3 = 0,5774 (gamma_L = 2); dasselbe gibt die Zaehlregel mit der Flaeche "
+        "j + 1/2 statt sqrt(j(j+1)). Das Zaehlpostulat gibt 0,5494. [S] H303: die Luecke ist als Phasendrehung laengs der Tiefe "
+        "lesbar, a(j)^2 = (j + 1/2)^2 - 1/4, liefert aber keine Zahl. OP1 bleibt offen.",
+    "Was ist der Stand von OP1?":
+        "[S] Offen. OP1 lautet seit r67: Leite das Zaehlpostulat her (Gewicht 2 je Spin und Casimir-Flaeche im Materie-Frame, "
+        "nur j = 1/2 im Dual-Frame). Die Alternativlesart 1/2 ln 3 braucht zwei Setzungen ohne Grund (s = 0 an der Wand zu M, "
+        "Rapiditaet von G); sie ist nicht registriert.",
+    "Was ist der Stand von OP2?":
+        "[S] Offen. [M] H270/H274: mit J = -G^2 - 5/4 existiert ein selbstadjungierter Dirac-artiger Operator ohne die "
+        "zurueckgezogene Arbeit; sein Spektralversatz ist 1/2, nicht beta_sym. [P] Die Luecke beta_sym - 1/2 = 0,0494 ist der Rest von OP1.",
+    "Welche Vorhersagen des Companion sind bestaetigt?":
+        "[S] Keine. Seit v5.6.0 haelt jede Version ein datiertes Register fest; v5.9.0 (Runde v5-r05) uebernimmt alle 27 Zeilen "
+        "von v5.8.0 unveraendert. Keine Messung hat bisher eine Zeile entschieden. Die alten Vorhersagen P1 bis P6 sind seit "
+        "v4.8.0-r08/r09 nicht bestaetigt, ausgeschlossen oder als Koinzidenz eingeordnet.",
+    "Ist gamma_L der richtige Faktor fuer die Umrechnung von Konstanten vom Materie- in den Photon-Frame?":
+        "[S] Historischer Befund aus r18: gamma_L = cosh(2 eta) wurde als Gegenueber-Term gelesen, Materie und Photon als Nachbarn "
+        "(Faktor 1,197). [S] Seit v5-r01 ist gamma_L der gegenseitige Lorentzfaktor von M und M-quer (Gegenschuebe gegen den "
+        "Ruheframe R), nicht von M gegen den Dual-Frame T; ein Schub erhaelt s, die Abbildung nach T nicht.",
+    "Welche Modellentscheidungen sind in Lesart B noch offen?":
+        "[P] Ob der Dualitaetswinkel physikalisch oder Eichfreiheit ist; die Rolle von t. [S] Die Achse der Frames ist seit r83 "
+        "(H297) eine Konvention des Autors: R reines E-Feld, M mit |B|/|E| = beta_sym, P Nullfeld, T magnetisch dominiert.",
+    "Was fehlt fuer eine vereinheitlichte Theorie?":
+        "[P] Ein Grund fuer das Zaehlpostulat (OP1), der Dirac-Operator mit Versatz beta (OP2), drei Generationen und die "
+        "Leptonphase (OP3), die Mischungswinkel (OP4), Vakuumbilanz und Lambda (OP5), ein nativer Massenoperator und eine "
+        "Dynamik mit eigener Skala. [V] Ob die Grundvermutung zu einer zutreffenden Theorie fuehrt, ist offen.",
+    "Ist RH im Companion bewiesen?":
+        "[S] Nein. Die Riemann-Vermutung ist kein Thema des Companion; ein globaler Photon-Clock-/RH-Satz ist als Guard "
+        "W_gamma^glob verboten, und die fruehere Riemann-Arbeit ist seit v4.8.0-r04 keine Quelle mehr.",
+}
+
+
+def paare():
+    """Alle aktiven Paare: historische (gefiltert, aktualisiert) und Stand v5.9.0."""
+    fragen = {q for _, q, _ in QA}
+    fehlend = (VERALTET | set(AKTUALISIERT)) - fragen
+    if fehlend:
+        raise SystemExit(f"Unbekannte Fragen in VERALTET/AKTUALISIERT: {sorted(fehlend)}")
+    alt = [(t, q, AKTUALISIERT.get(q, a)) for t, q, a in QA if q not in VERALTET]
+    return alt + list(QA_V5)
+
+
 def main():
     out = os.path.dirname(os.path.abspath(__file__))
-    random.Random(42).shuffle(QA)
+    alle = paare()
+    random.Random(42).shuffle(alle)
     train, ev = [], []
-    for i, (topic, q, a) in enumerate(QA):
+    for i, (topic, q, a) in enumerate(alle):
         rec = {"messages": [{"role": "system", "content": SYSTEM},
                             {"role": "user", "content": q},
                             {"role": "assistant", "content": a}],
@@ -372,7 +465,8 @@ def main():
             for r in recs:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
     from collections import Counter
-    print(len(QA), "Paare:", len(train), "train,", len(ev), "eval;", dict(Counter(t for t, _, _ in QA)))
+    print(len(alle), "Paare:", len(train), "train,", len(ev), "eval;", dict(Counter(t for t, _, _ in alle)))
+
 
 if __name__ == "__main__":
     main()

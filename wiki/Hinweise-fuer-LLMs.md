@@ -68,6 +68,17 @@ Fragen zu den Vorhersage-Registern, zum Secure Boot oder zu Frame-Abbildungen zu
 
 Der typisierte MCP-Einstieg `qsc-qam-typed` verarbeitet strukturierte Aufrufe direkt. `get_release_boot` prüft Register und Kernel-Siegel für die angegebene Companion-Version. `get_release_entry` liest den Registereintrag über seine exakte Kennung. Bei v5.8.0 sind Registerhash und QAM-Akte prüfbar. Die vollständige Prämissenspur seiner Registerzeilen benötigt Kernel v6. Mit `run_framework_operation` lassen sich Export, Maskenoperationen und Kontraktion am festen Beispielkontext ausführen. Der Server erstellt den MML-Auftrag und liefert Status, Hash und Ergebnis der MMA-Quittung. Die Werkzeuge brauchen kein lokales Sprachmodell. [Typisierte QAM-Werkzeuge](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/mcp/README.md#typed-qam-tools)
 
+## Lokales Sphaera-Modell
+
+Für ein kleines lokales Sprachmodell (Ollama, z. B. qwen2.5:3b) gibt es eine Kernkarte und einen Trainingsdatensatz auf dem Stand
+v5.9.0 (2. Dezember 2026: Runden bis v5-r04, Tests bis H354, Register v5-r05). Die Kernkarte fasst Regeln, Guards, die Zahl β_sym,
+Leptonen, Mischung, das Register und die offenen Probleme zusammen; ihre Abschnitte 0–6 passen als Kurzfassung in einen Kontext von
+8192 Tokens. Der Datensatz hat 241 Frage-Antwort-Paare mit Ebenen-Tags, darunter Guard-Fallen zu jeder Runde seit v5-r01; alle
+Antworten bestehen den Guard-Linter, und jede Dezimalzahl der neuen Paare ist in Runden oder Skriptausgaben belegt. Ein solches Modell
+hilft beim Nachschlagen und Formulieren; es rechnet nicht verlässlich, und seine Zahlen sind an der Quelle zu prüfen.
+[Kernkarte](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_8_0_r03_r12/llm/Kernkarte_Quantum_Sphaera_v1.md) ·
+[Anleitung und Datensatz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v4_8_0_r03_r12/llm/training/README.md)
+
 ## Releases mit GitHub Copilot
 
 Für eine Veröffentlichung kann der Autor Teilaufgaben an den Copilot Coding Agent geben: Runde schreiben, Physik-Paper und deutschen Preprint nachziehen, Bau und Metadaten prüfen, reservierte DOI eintragen. Jede Aufgabe hat eine Issue-Vorlage („Release 1“ bis „Release 4“) und endet in einem Draft-PR. Merges, Zenodo-Schritte und die Entscheidung über eine neue Version gibt der Autor im Chat frei; ausgeführt werden sie vom Hauptassistenten. Die Issues legt der Hauptassistent an und weist sie Copilot zu. Copilot rechnet nicht mit Wolfram oder MMA. Stand 22.11.2026 fehlt dem Konto die Copilot-Lizenz; bis dahin arbeiten Claude oder Codex die Vorlagen ab. Einzelheiten: `notes/anleitungen/github-einstellungen.md`.
