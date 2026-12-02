@@ -2,9 +2,12 @@
 
 Werkzeugunabhängig. Das Modell ist das feste Vergleichsmodell der Sondenfelder mit dem 70-stelligen Keim bei (1, 3/5, 0, 0).
 
+> **Der Vergleichsmodell-Zweig ist seit r80 auf Entscheidung des Autors geschlossen.** Neue Rechnungen hier nur auf
+> ausdrücklichen Wunsch. Ergebnisse daraus kommen als Runde `v5-rNN` in den Companion (nächste Nummer in `AGENTS.md`).
+
 ## Regeln zuerst
 - Jeder Test mit Entscheidungskriterium wird vorher als `llm/Vorab_Notiz_HNN_*.md` festgeschrieben und committet; der
-  Zeitstempel zählt. Die zuletzt vergebene Nummer steht in `llm/Uebergabe.md` bzw. `notes/research/predictions/`; ab H69 betreffen die Tests die Wirkung W1 und den Urknall, nicht das Vergleichsmodell (siehe Runde r81 und `notes/research/v4_10_0_w1/`).
+  Zeitstempel zählt. Die freie Nummer nach `hypothese-testen.md` gegen `origin/main` und offene Zweige prüfen; ab H69 betreffen die Tests die Wirkung W1 und den Urknall, nicht das Vergleichsmodell (siehe Runde r81 und `notes/research/v4_10_0_w1/`).
 - Erkundungen ohne Vorab-Notiz werden offen als „Erkundung“ geführt.
 - **Vorwissen-Pflicht:** Vor jeder neuen Hypothese und vor jedem Vorschlag an den Autor:
   - den Abschnitt „Bereits beantwortet“ unten lesen;
@@ -167,3 +170,9 @@ Auf GitHub unter `notes/research/v4_10_0_r71/llm/`, lokal unter `llm/`.
 - Modulo-Primzahl-Rechnung nur bei exakten Eingaben; gerundete Keimdaten geben den generischen Rang, nicht den am Keim.
 - Artefakte lassen sich aus der Claude-Cloud nicht herunterladen (Speicherdienst gesperrt); Ergebnisse aus dem Job-Log
   lesen (`gh run view --job <id> --log`) oder das Skript die Werte ins Log schreiben lassen.
+
+## Methoden im Repo
+- `skills/finite-jet-compatibility/SKILL.md`: höhere Ableitungen eliminieren, Quellen-Gates und Kompatibilitätsreste
+  zuordnen; passt zu den versteckten Bedingungen auf Jets.
+- `skills/noether-identity-check/SKILL.md` und `skills/mediator-causality-check/SKILL.md` für Identitäten bzw. Lichtkegel
+  und Polarisationen. Übersicht in `skills/README.md`.
