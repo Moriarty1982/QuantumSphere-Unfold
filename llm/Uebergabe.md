@@ -70,6 +70,13 @@
 - **Nummern:** zuletzt vergeben H338, k565. Nächste freie H339, k566 (vor Vergabe gegen `main` und offene Zweige prüfen). Keine neue
   Companion-Runde aus H324 bis H338; Register v5.8.0 unverändert. Wiki und Issues #11, #17, #131 nachgezogen. Artikel (Physik-Paper,
   Preprint) nicht berührt: kein neuer Befund, der in ihren Haupttext gehört.
+- **Nachtrag 02.12.2026, Companion-Runde v5-r02 (PR #567 gemergt, 643e91e):** Autor: „festschreiben, mergen und pushen“. H335 bis H338
+  stehen als Schicht `v5-r02` in `sources/research/parts/v5-research-layers.tex` (Label `sec:v5-r02-frame-swap-quarks`, Theoremlets r02.1
+  bis r02.6; r02.2 berichtigt die Begründung von H178, r02.5 den Satz aus H337 zum Fluss), Ordner
+  `notes/research/v5_r02_frame_tausch_quarks/`, Eintrag in `qam/editions/v5_research_notes.json`, Wiki nachgezogen. **Strang „Frame-Tausch
+  bei Quarks“ vom Autor ANGEHALTEN.** Keine Veröffentlichung, Register v5.8.0 und Festschreibung H333 unverändert. Nächste Runde v5-r03;
+  nächste freie H339, k566. Artikel: beim nächsten Abgleich den Satz „J nur bei Quarks gebrochen“ trennen (Tausch der Feldgleichung nicht
+  gebrochen / Postulat J gesetzt); bisher nicht geändert.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
 ## Stand vom 23.11.2026 (Claude Opus 5.5)
