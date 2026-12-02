@@ -10,6 +10,9 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+
+from qam.recipes import prediction_register as pr  # noqa: E402
 TOOLS = {"get_release_boot", "get_release_entry", "run_framework_operation"}
 
 
@@ -31,7 +34,9 @@ async def check_release(session):
 
     latest = await call(session, "get_release_entry", entry_id="H227-sum-mnu")
     assert latest["status"] == "found" and latest["entry"]["id"] == "H227-sum-mnu", latest
-    assert latest["entry"]["qam_claim_hash"] == "DCB1D57D1BAD516D438940385D3DD782", latest
+    # The claim hash of the latest register changes once when its DOI is stamped; compare with the recomputed record.
+    expected = pr.qam_record(pr.load_register(pr.LATEST))[1]["H227-sum-mnu"]
+    assert latest["entry"]["qam_claim_hash"] == expected, latest
     assert latest["boot"]["status"] == "register_only" and latest["boot"]["kernel"] == "kernel-v5", latest
     assert len(latest["boot"]["kernel_hash"]) == 64, latest
 

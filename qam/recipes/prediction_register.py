@@ -1,9 +1,10 @@
-"""Machine-checkable prediction registers (v4.10.0-r75 for v5.6.0, v4.10.0-r80 for v5.7.0, v4.10.0-r85 for v5.8.0).
+"""Machine-checkable prediction registers (v4.10.0-r75 for v5.6.0, v4.10.0-r80 for v5.7.0, v4.10.0-r85 for v5.8.0, v5-r05 for v5.9.0).
 
 The register in ``data/register_v5_6_0.json`` copies r75.2-r75.4 of the
 Companion, ``data/register_v5_7_0.json`` copies r80.2-r80.5 (successor; r75 stays
 frozen and visible), ``data/register_v5_8_0.json`` copies r85.2-r85.4 (every row of
-v5.7.0 unchanged, inputs restated after r82-r84): every prediction is its own entry with version, DOI, fixing date,
+v5.7.0 unchanged, inputs restated after r82-r84), ``data/register_v5_9_0.json`` copies v5-r05.2-v5-r05.4
+(every row of v5.8.0 unchanged, inputs restated after v5-r01 to v5-r04): every prediction is its own entry with version, DOI, fixing date,
 deciding data, refutation criterion and the classification of its inputs
 (derived / set / measured / post hoc).  Each entry has a SHA-256 hash over its
 content, its dependency row and the version identity; the register hash covers
@@ -25,6 +26,7 @@ Criteria without a numerical form are returned as guards, never decided.
     python -m qam.recipes.prediction_register show H227-sum-mnu
     python -m qam.recipes.prediction_register show Full-s12 --version v5.7.0
     python -m qam.recipes.prediction_register show Full-s12 --version v5.8.0
+    python -m qam.recipes.prediction_register show Full-delta --version v5.9.0
 """
 
 import argparse
@@ -40,18 +42,22 @@ from qam.recipes import outcome
 from qam.store.blindness import blindness_findings
 
 DATA = Path(__file__).resolve().parent / "data"
-REGISTERS = {"v5.6.0": "register_v5_6_0.json", "v5.7.0": "register_v5_7_0.json", "v5.8.0": "register_v5_8_0.json"}
-QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam", "v5.7.0": "register_v5_7_0.qam", "v5.8.0": "register_v5_8_0.qam"}
-LATEST = "v5.8.0"
+REGISTERS = {"v5.6.0": "register_v5_6_0.json", "v5.7.0": "register_v5_7_0.json", "v5.8.0": "register_v5_8_0.json",
+             "v5.9.0": "register_v5_9_0.json"}
+QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam", "v5.7.0": "register_v5_7_0.qam", "v5.8.0": "register_v5_8_0.qam",
+               "v5.9.0": "register_v5_9_0.qam"}
+LATEST = "v5.9.0"
 CORRECTIONS = "register_corrections.json"
 # Frozen register hashes.  Changing a published register must fail here; a new
 # version gets a new file and a new line (r75.1(c)).  v5.7.0 is frozen at its Stand of
 # 29 Nov 2026 (r80) with "to be reserved" as DOI; filling in the reserved DOI and the
 # package commit before publication changes the hash once and is a release step.  v5.8.0 is frozen at its Stand
-# of 30 Nov 2026 (r85) with the reserved DOI and companion records entered on 30 Nov 2026 (package commit to be set).
+# of 30 Nov 2026 (r85) with the reserved DOI and companion records entered on 30 Nov 2026 (package commit to be set).  v5.9.0 is frozen at its Stand
+# of 2 Dec 2026 (v5-r05) with DOI and companion records "to be reserved"; stamping them changes the hash once.
 FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d",
           "v5.7.0": "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e",
-          "v5.8.0": "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca"}
+          "v5.8.0": "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca",
+          "v5.9.0": "0cb02365a75f89c6d48042421ec7b7a1ca9b805a51771dda68d98aa3234aa885"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")

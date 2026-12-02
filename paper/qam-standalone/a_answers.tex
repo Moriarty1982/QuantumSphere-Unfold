@@ -1,7 +1,7 @@
 \section{Answers to the exercises}\label{app:answers}
 
 Answers marked \emph{Check} name a command or request and the outcome we obtained on 29 November 2026 (for the checks added in
-version~1.1.0, and for those repeated then, on 30 November 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
+version~1.1.0, and for those repeated then, on 30 November 2026; for the checks added in version~1.2.0 on 2 December 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
 \texttt{--db}. A receipt hash depends on the context and the implementation; the outcome and the result do not.
 
 \newcommand{\anslist}[1]{\par\medskip\noindent\textbf{Section~\ref{#1}.}\begin{enumerate}[label=\textbf{\ref{#1}.\arabic*.},leftmargin=3.2em,itemsep=2pt]}
@@ -152,6 +152,19 @@ $3.7\cdot10^{-9}$ (criterion $10^{-6}$); for $\sin^2\theta_{23}$ ($\Delta/\sigma
 $+0.13$, from four on below $10^{-9}$: the packet must be resolved on its grid. The answer does not depend on shots because the script
 reads $P(0)$ from the exact state vector; the shot noise is reported separately, for example $\sigma(\chi^2)=0.15$ at $10^4$ shots for
 $\chi^2=5.4$. No receipt is produced.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.readout_db --db DB mma \
+    qam/examples/coprocessor/mma_context.json \
+    qam/examples/coprocessor/run_qtape_positive_phase.json --summary
+\end{lstlisting}
+ends in \cont\ with stop reason \textsf{halted} after 3 steps, head at cell 3; with \texttt{run\_qtape\_negative\_phase.json} it ends in
+\guard\ with stop reason \textsf{guard}, obligation ``Quantum tape blocked at cell 2'', 2 steps, head at cell 2 and the state after the
+first two gates. With \texttt{measurement\_context.json} and \texttt{run\_qtape\_measure\_0.json} (backend \texttt{hdl}, Icarus Verilog
+needed) the run ends in \cont, \textsf{halted} at cell 5, measurement 0 and the single amplitude $1/\sqrt2$ on $|10\rangle$ (written $|q_1q_0\rangle$);
+ with \texttt{run\_qtape\_measure\_1.json} it halts at cell 7 with measurement 1 and the amplitude $-1/\sqrt2$ on
+$|11\rangle$. Both states are unnormalised; their squared norms, $\tfrac12$, are the weights of the two branches. The whole comparison
+suite is \texttt{python -m qam.examples.coprocessor.check\_qtape} (151 cases, 1352 states, bit-exact).
 \item Open.
 \anslistend
 
@@ -181,6 +194,20 @@ python -m qam.tools.research_mcp compare-registers \
 \end{lstlisting}
 reports 22 entries unchanged, 5 new and 1 withdrawn, and \texttt{consistent: true}: no entry disagrees with the change label the newer
 register gives it. One dependency row moved while no value moved; the tool compares the rows separately for this reason.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.research_mcp compare-registers \
+    '{"previous": "v5.8.0", "current": "v5.9.0"}'
+\end{lstlisting}
+reports all 27 entries unchanged, no changed dependency row and \texttt{consistent: true}. The table of changes has five rows, each with
+\texttt{values\_change: false}: one restates the reading of a Lorentz factor (reason \emph{error}, a naming error), four restate inputs
+after progress of the model (a sign that the model still does not fix, an identification restricted to the present epoch, a postulate
+now read as fixed under an exchange, and the number of generations). A descriptive change is recorded with its reason without being a
+new prediction.
+\item The protocol layer refuses the call with an error that names the missing field (\texttt{request.mask\_union.right}); no MML
+request is built and nothing is run. \emph{Check:} \texttt{python -B mcp/check\_typed\_stdio.py} requires this refusal, together with
+refusals for an unknown operation, a wrong type and an unknown field, and ends with ``typed QAM stdio: release verification, MMA receipts,
+and schema checks passed''. A complete union of the masks 1 and 2 ends in \cont\ with the value 3.
 \item The tool refuses the second step and returns \texttt{ok: false}, naming the map and the frame: the quarter turn is declared only
 from $M$ to $T$, so after the first step the value is in $T$, where the quarter turn is not declared (its inverse is not registered
 either). Multiplying by $i$ twice would give $-z$ as a number, but the record contains no declared map that takes a value from $T$ by a

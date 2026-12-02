@@ -10,42 +10,26 @@ A correction has one of two reasons, an \emph{error} or \emph{progress of the mo
 after a new measurement. Earlier versions stay visible under their DOIs, and for a measurement the version fixed before it counts as the
 test (\rnd{r75}.1). The authoritative record of every change is the Companion~\cite{QSC}, whose rounds are never rewritten.
 
-\subsection{Working revision after version 1.4.0}
-\label{sec:changes-aipr}
+\subsection{Version 1.5.0 against 1.4.0}
+\label{sec:changes-150}
 
-This working revision responds to the editorial feedback on version 1.4.0. It keeps the prediction register of that
-version. Section~\ref{sec:A-convention} now gives the coordinate map and both boost factors explicitly.
-Proposition~\ref{prop:B-anomaly-choice} corrects the misplaced proof, the domain of the chirality projector's rank,
-and the convention for the cubic hypercharge trace. The units of the action, the depth comparison and the OP5 readouts
-are stated alongside the equations. Section~\ref{sec:open-tests} prints selected deciding criteria from the frozen
-register, including the distinction between the separate sign test and the two-branch mixing-model row.
-Companion source-only round v5-r01 records the proof, reproductions and scope.
+Version 1.5.0 (as of 2~December 2026; Version DOI to be reserved) states the model of Companion v5.9.0 (Version DOI to be reserved), that is
+v5.8.0 with the layers \rnd{v5-r01} to \rnd{v5-r05} of 1 and 2~December 2026; version 1.4.0 (30~November 2026,
+\href{https://doi.org/10.5281/zenodo.24685199}{10.5281/zenodo.24685199}) stated Companion v5.8.0
+(\href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.24685167}), rounds up to \rnd{r86}. It responds to the editorial feedback on
+version 1.4.0 (\rnd{v5-r01}) and brings the main text to the layers \rnd{v5-r02} to \rnd{v5-r04}. The register of v5.9.0 (\rnd{v5-r05}) carries
+every row of the register of v5.8.0 (\rnd{r85} with \rnd{r86}.14) over unchanged: no row and no value moves, H125 is not adjusted, and no
+measurement published after 30~November 2026 is used (Table~\ref{tab:open-predictions}; the table of 1.4.0 in
+Appendix~\ref{sec:changes-register140}).
 
-Corrected statements, with reasons:
+\paragraph{(a) New results.}
 \begin{itemize}
-\item Proposition~\ref{prop:B-anomaly-choice}: the earlier proof via signed permutations and $A_4$ belongs to the Albert-algebra
-construction (\rnd{r60}); the earlier rank $16$ on $\mathbb C\otimes\mathbb O$ is impossible (rank $4$ there, $16$ on the extended carrier);
-$\operatorname{Tr}Y^3=\pm\tfrac32$ used the normalisation $y=Y/2$ (in $Y$ it is $\pm12$). Reason: error.
-\item Section~\ref{sec:beta}: the conditional reading of $\gamma_L$ is now the mutual Lorentz factor of M and $\bar{\mathrm M}$, not a
-Lorentz factor between M and T, because a boost preserves $s$ while the map to T reverses $\operatorname{Re}s$. Reason: error
-(the correct reading was already in \rnd{r29} and H296).
-\item Section~\ref{sec:beta}: the Robertson bound is saturated by exactly two $J_z$ eigenstates at every $j$, including both members of
-the $j=\tfrac12$ doublet; the earlier ``at $j=\tfrac12$ every state does'' was too strong. Reason: error.
-\item Sections~\ref{sec:A-frames} and~\ref{prop:B-anomaly-choice} (summary table): ``$T$ = time reversal / charge conjugation'' is replaced by the outer
-conjugation $\vartheta$. Reason: error of naming; the tachyon map, time reversal and conjugation are distinct (\rnd{r51}, \rnd{r81}).
-\end{itemize}
-No prediction and no register entry changes.
-
-\paragraph{Research state up to layer v5-r04.} The working revision also brings the main text to the Companion layers v5-r02 to v5-r04 of
-1 and 2~December 2026 (source-only, no new DOI). It remains based on version 1.4.0
-(\href{https://doi.org/10.5281/zenodo.24685199}{10.5281/zenodo.24685199}) and Companion v5.8.0; its version number, its DOIs and the dated
-register of Table~\ref{tab:open-predictions} (\rnd{r85} with \rnd{r86}.14) are unchanged: no row and no value moves, and H125 is not adjusted.
-
-New results:
-\begin{itemize}
+\item \rnd{v5-r01}: Section~\ref{sec:A-convention} gives the coordinate map and both boost factors explicitly;
+  Proposition~\ref{prop:B-anomaly-choice} carries a corrected proof ((b)(i)); the units of the action, the depth comparison and the OP5 readouts are
+  stated alongside the equations.
 \item \rnd{v5-r02} (H335--H338): the frame swap of the field equation is exact on the quark images and commutes with the charge; the copy-invariant
   readout at the product of two fields gives $K_q=\tfrac13+\tan^2\chi/(6\cos^2(t/2))$ with a free charge phase $\chi$; the second swap
-  $\rho\mapsto1/\rho$ is a renaming (Section~\ref{sec:B-quarks}).
+  $\rho\mapsto1/\rho$ is a renaming; strand stopped by the author on 2~December 2026 (Section~\ref{sec:B-quarks}).
 \item \rnd{v5-r04}.1--.7 (H311--H316): the two in $K=2$ from the HC projector; $s=0$ at the wall to M and the Casimir area stay set; the closeness of
   $\bsym$ and $\tfrac12\ln3$ does not follow from the counting rule (Section~\ref{sec:beta-rapidity}).
 \item \rnd{v5-r04}.8--.14 (H317--H323): ``$t=it$'' as a swap, the restricted postulate (T1), (T2) for the alternative reading; limits of $\bsym$,
@@ -59,20 +43,48 @@ New results:
 \item \rnd{v5-r04}.27, .28 (H339, H340): no fourth generation and no sterile singlet in the copy model (Section~\ref{sec:B-one-generation}).
 \item \rnd{v5-r03}.7--.18 (H344, H346, H348--H354, idea I8): the two-probe picture of gravitation, the light line, the Casimir bridge, the ring and its
   gluings (Figure~\ref{fig:act-ring}) and the Hopf layer; an exploration without a new number (Section~\ref{sec:act-probes}).
+\item \rnd{v5-r05}: dated register of v5.9.0, all rows of v5.8.0 unchanged; descriptions changed as in (b)(vii); recorded, not registered: the
+  settings behind $\beta=\tfrac12\ln3$ (H312, H322), the post-hoc closeness (H316) and the conjecture H333 (Section~\ref{sec:open-predictions}).
 \end{itemize}
 
-Corrected statements, with reasons:
-\begin{itemize}
-\item Section~\ref{sec:B-one-generation} and Table~\ref{tab:ledger}: ``the structure does not forbid a fourth generation'' now holds for triality
+\paragraph{(b) Corrected statements.}
+\begin{enumerate}
+\item[(i)] Proposition~\ref{prop:B-anomaly-choice}: the earlier proof via signed permutations and $A_4$ belongs to the Albert-algebra
+construction (\rnd{r60}); the earlier rank $16$ on $\mathbb C\otimes\mathbb O$ is impossible (rank $4$ there, $16$ on the extended carrier);
+$\operatorname{Tr}Y^3=\pm\tfrac32$ used the normalisation $y=Y/2$ (in $Y$ it is $\pm12$, since $\operatorname{Tr}Y^3=8\operatorname{Tr}y^3$).
+Reason: error (\rnd{v5-r01}).
+\item[(ii)] Section~\ref{sec:beta}: the conditional reading of $\gamma_L$ is now the mutual Lorentz factor of M and $\bar{\mathrm M}$, not a
+Lorentz factor between M and T, because a boost preserves $s$ while the map to T reverses $\operatorname{Re}s$. Reason: error
+(the correct reading was already in \rnd{r29} and H296).
+\item[(iii)] Section~\ref{sec:beta}: the Robertson bound is saturated by exactly two $J_z$ eigenstates at every $j$, including both members of
+the $j=\tfrac12$ doublet; the earlier ``at $j=\tfrac12$ every state does'' was too strong. Reason: error.
+\item[(iv)] Sections~\ref{sec:A-frames} and~\ref{prop:B-anomaly-choice} (summary table): ``$T$ = time reversal / charge conjugation'' is replaced by the outer
+conjugation $\vartheta$. Reason: error of naming; the tachyon map, time reversal and conjugation are distinct (\rnd{r51}, \rnd{r81}).
+\item[(v)] Section~\ref{sec:B-one-generation} and Table~\ref{tab:ledger}: ``the structure does not forbid a fourth generation'' now holds for triality
   only; the copy model excludes a fourth generation and a sterile singlet, conditionally on its set test equation and position (H339, H340).
   OP3 (Section~\ref{sec:open-problems}) is reworded accordingly. Reason: progress of the model.
-\item Section~\ref{sec:beta-rapidity}: ``H280 needs the set rate $K=2$'' is replaced; the two in $K=2$ is the projector property of the HC, while
+\item[(vi)] Section~\ref{sec:beta-rapidity}: ``H280 needs the set rate $K=2$'' is replaced; the two in $K=2$ is the projector property of the HC, while
   $u^2=0$ itself stays set (H311, H312). Reason: progress of the model.
-\end{itemize}
-The corrections recorded inside these layers (the reasoning of H178, \rnd{v5-r02}.2; a sentence of the note of H337, \rnd{v5-r02}.5; the wording
+\item[(vii)] \emph{Re-described, register rows} (\rnd{v5-r05}; no value moves). $m_W$: $\gamma_L$ named as the mutual Lorentz factor of M and
+  $\bar{\mathrm M}$, value $80.3615$\,GeV (counting postulate) unchanged; reason: error of naming, as (ii). $\delta_{\rm CP}$ (full model
+  $|\delta|=101.5^\circ$, sign not fixed): H324 supports printing $|\delta|$, H325 gives $\sin\delta<0$ relative to the time direction of its own
+  branch under three settings (odds $\tfrac12$), and H125 rests on the Dixon dictionary, which excludes the copy dictionary (\rnd{v5-r03});
+  reason: progress of the model. $\Omega_m=\bsym^2=0.30185$: today only (way-out (a)); a running $\beta$ (way-out (b)) is not adopted (H323);
+  reason: progress of the model. $m_\tau$ / $K=\tfrac23$: fixed as a reading under the swap $X$ (H317, H322); reason: progress of the model. Mass
+  ordering (H227): a fourth generation is refuted (H339), a sterile singlet has no place without a new setting (H340); H227 unchanged; reason:
+  progress of the model.
+\item[(viii)] \emph{Not changed.} All prediction rows and values; H125; S$\hat A$ stays a setting; $\varphi_\ell$ stays measured; OP1--OP5, C5
+  and C6/T2 stay open.
+\end{enumerate}
+The corrections recorded inside the layers (the reasoning of H178, \rnd{v5-r02}.2; a sentence of the note of H337, \rnd{v5-r02}.5; the wording
 ``second support'' of H325, \rnd{v5-r03}.2; the wording ``one-sided over the HC'' of H311, \rnd{v5-r04}.3; the origin of the place
-$\tfrac34$, $\tfrac89$ and the charge formula of H334, \rnd{v5-r04}.26) concern statements this article never printed. No prediction and no register
-entry changes.
+$\tfrac34$, $\tfrac89$ and the charge formula of H334, \rnd{v5-r04}.26) concern statements this article never printed.
+
+\paragraph{(c) Withdrawn.} Nothing.
+
+\paragraph{(d) Presentation.} Section~\ref{sec:open-tests} prints selected deciding criteria from the frozen register, including the
+distinction between the separate sign test H125 and the two-branch row of the mixing model. The title page no longer carries a working-revision
+line. The table of 1.4.0 is reproduced in Appendix~\ref{sec:changes-register140}.
 
 \subsection{Version 1.4.0 against 1.3.0}
 \label{sec:changes-140}
@@ -213,14 +225,54 @@ the sampled OP5 field and the table of the scripts behind Section~\ref{sec:act} 
 Results that earlier versions placed as additions, and corrections stated in the running text, are worked into the sections where they
 belong.
 
+\subsection{The prediction register of version 1.4.0}
+\label{sec:changes-register140}
+
+Reproduced as printed in version 1.4.0 (30~November 2026,
+\href{https://doi.org/10.5281/zenodo.24685199}{10.5281/zenodo.24685199}), which stated the model of Companion v5.8.0 (Version DOI
+\href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.24685167}; register \rnd{r85} with addendum \rnd{r86}.14); only the table label is
+adapted. Every row and value stands in version 1.5.0; only the descriptions listed in Appendix~\ref{sec:changes-150}(b)(vii) changed. The
+common remarks of 1.4.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the five changed
+descriptions.
+
+\begin{table}[htp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+quantity & prediction & source & rests on\\
+\midrule
+mass ordering & normal & H227; \rnd{r73} & derived from $\varphi_\ell$ (measured); form set, branch sign a consequence\\
+$\sum m_\nu$ & $59.30\pm0.24$\,meV & H227; \rnd{r73} & derived; $\varphi_\ell$ measured, $\mu_\nu$ fitted to $\Delta m^2_{31}$; $K=\tfrac23$ postulate\\
+$m_1$, $m_2$, $m_3$ & $0.379$, $8.81$, $50.11$\,meV & H227 & as for $\sum m_\nu$\\
+$m_\beta$; $m_{\beta\beta}$ & $8.87$\,meV; $1.3$ to $4.0$\,meV (Majorana phases free) & H227 & as for $\sum m_\nu$; mixing data measured\\
+$R=\Delta m^2_{21}/\Delta m^2_{31}$ & A $0.030839$ (not blind); B $0.030087$; C $0.030375$ & H99, H100 & A derived from $\varphi_\ell$ with H99 and form set; B, C other readings\\
+$\sin^2\theta_{12}$ & copy model $0.30405$; minimal $0.3195$ ($K_2$ alone; $0.3198$ with strength $\tan\varphi_\ell$); $0.3086$ (H9); $0.3019$ (H176) & H261, H263; H246; H9; H176 & copy model: Z01 and dictionary, ``copy $=$ generation'', share $\tfrac23$ set, sign bit set (S$\hat A$ $\Leftrightarrow$ position (N), no reason found; read off the data), not blind; minimal: tree and $K_2$ set; H9: $\bsym^2$ (postulate), post hoc; H176 fitted direction\\
+$\sin^2\theta_{13}$ & copy model $0.02180$ (a prediction); $0.0223$ (H176); $0.0216$ (H207) & H261; H176; H207 & as above; $\theta_{13}$ an output of the share $\tfrac23$, not an input; H207 partly not blind\\
+$\sin^2\theta_{23}$ & copy model $0.49449$; $0.4954$ (H176); $0.4945$ (H207); $\le0.54$ (H42); $[0.49,0.50]$ (H46) & H261; H176, H207; H42, H46 & set readouts; $\bsym$ from the postulate (H46)\\
+$\delta_{\rm CP}$ & copy model $|\delta|=101.5^\circ$, sign not fixed (with H125 about $258.5^\circ$); H176 $|\sin\delta|\approx0.977$, with H125 about $282^\circ$; $\sin\delta<0$ (H125) & H261, H268; H176; H125 & the sign of $\delta$ follows only from setting S1 and the same-side setting (H125)\\
+$\Omega_m$ (flat $\Lambda$CDM) & $\bsym^2=0.30185$ & H96 & $\bsym$ from the postulate; $\Omega_M=\bsym^2$ set\\
+$m_W$ & $80.3615\pm0.0018$\,GeV & H15 & $\gamma_L$ from the postulate; $\cot\theta_W=\gamma_L$ set, post hoc; $m_Z$ measured\\
+$m_\tau$ & $1776.969$\,MeV (Koide; not blind); alternative $1777.134$\,MeV & H227; H102 & $K=\tfrac23$ postulate, $m_e$, $m_\mu$ measured; the alternative post hoc\\
+\bottomrule
+\end{tabularx}
+\caption{Predictions of version 1.4.0, as of 30 November 2026 (Companion v5.8.0, register \rnd{r85} with addendum \rnd{r86}.14; rows and values those of \rnd{r80} with
+\rnd{r81}.8; H112 and H105 as in the text). The rows are not independent: H15, H46 and H96 share the counting core; H9, H96 and H112 share
+$\bsym^2$; the readings of each angle exclude one another (the minimal and the copy-model value of $\theta_{12}$ are two points of one family,
+$a=0$ and $a=-31.13^\circ$); the copy-model values come from one computation (variant V1 of H261), are not blind and count only against data
+published after version 1.3.0 (Companion v5.7.0).}
+\label{tab:changes-pred140}
+\end{table}
+
 \subsection{The prediction register of version 1.3.0}
 \label{sec:changes-register130}
 
 Reproduced as printed in version 1.3.0 (29~November 2026,
 \href{https://doi.org/10.5281/zenodo.24648450}{10.5281/zenodo.24648450}), which stated the model of Companion v5.7.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448}; register \rnd{r80} with \rnd{r81}.8); only the table label and the
-cross-references are adapted. Every row and value stands in version 1.4.0; only the descriptions listed in
-Appendix~\ref{sec:changes-140}(b)(v) changed.
+cross-references are adapted. Every row and value stands in versions 1.4.0 and 1.5.0; only the descriptions listed in
+Appendix~\ref{sec:changes-140}(b)(v) and Appendix~\ref{sec:changes-150}(b)(vii) changed.
 
 \begin{quote}\small
 The last column says what each value rests on:
@@ -317,6 +369,11 @@ uncertainty of about $0.05$\,MeV. The register adds no derivation, no guard is s
 
 \subsection{Earlier versions}
 \label{sec:changes-earlier}
+
+\paragraph{1.4.0} (30~November 2026, \href{https://doi.org/10.5281/zenodo.24685199}{10.5281/zenodo.24685199}; Companion v5.8.0, rounds
+\rnd{r82}--\rnd{r86}). Brought r82 to r86 into the main text (wall and complex language of the sedenions, frames as field states, the position of
+the generations without a reason, the Higgs read-outs, the dependency map and check qubits); changes against 1.3.0 in
+Appendix~\ref{sec:changes-140}, its register in Appendix~\ref{sec:changes-register140}.
 
 \paragraph{1.3.0} (29~November 2026, \href{https://doi.org/10.5281/zenodo.24648450}{10.5281/zenodo.24648450}; Companion v5.7.0, rounds
 \rnd{r76}--\rnd{r81}). Rebuilt under the rule that the main text shows the current state, with this appendix; changes against 1.2.0 in

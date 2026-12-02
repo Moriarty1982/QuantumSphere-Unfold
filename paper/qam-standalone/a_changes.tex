@@ -3,6 +3,54 @@
 The main text always shows the current state. Statements that were changed or withdrawn are not kept in the main text; they are listed
 here with the reason, and an earlier published version remains available under its own DOI.
 
+\subsection*{Version 1.2.0 (prepared 2 December 2026; Version DOI to be reserved)}
+
+Changes relative to version 1.1.0 (30 November 2026, doi:10.5281/zenodo.24685175), which stays available unchanged under its DOI. This
+version is published together with the Companion v5.9.0, the German article \emph{Quantum Sphaera: Auf dem Weg zu einem gemeinsamen
+Rahmen für Materie, Eichstruktur und Raumzeitgeometrie} 0.8.0 and \emph{One Object, Three Frames} 1.5.0. It is a small version: it
+concerns the tools, the fourth register version and the references; the core of Part~I, its rules and its proofs are unchanged.
+
+\paragraph{New.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:f2-qtape}: the bounded quantum tape, reached by the new MML instruction \texttt{RUN\_QTAPE}: a controller that runs
+up to 64 gate instructions on the exact two-qubit state, with a phase guard for a spinor cell, a measurement that projects on a branch
+named in the request, and a conditional jump; two backends (exact software model, SystemVerilog controller in a simulator) with one
+receipt format that names the backend and the hashes of the hardware sources; a comparison of 151 tapes and 1352 states, bit-exact, and
+a simulated FPGA netlist with the same results. Stated with its limits. One exercise with a check (Exercise~\ref{ex:f2-qtape}), inserted
+before the last exercise of Fascicle~2, which therefore moves by one; the commands are in Appendix~\ref{app:repro}.
+\item Section~\ref{sec:llm}: a fifth MCP server, the typed server, whose three tools take named, typed arguments (the check of a
+Companion release's register and boot kernel, one exact register entry, and four fixed framework operations built into MML requests on
+the server), with its check in continuous integration (\texttt{mcp/check\_typed\_stdio.py}); paragraph \emph{Typed calls instead of free
+text}. One exercise with a check (Exercise~\ref{ex:f3-typed}).
+\item Section~\ref{sec:f1-register}: the fourth register version, 5.9.0 (2 December 2026), again with all 27 entries unchanged, five
+descriptions restated with reasons and seven read-outs recorded but not registered. Section~\ref{sec:llm}: the comparison of 5.8.0 with
+5.9.0 by the research tools, with one exercise with a check (Exercise~\ref{ex:f3-compare59}). The two new exercises of Fascicle~3 are
+inserted before its last exercise, which therefore moves by two.
+\end{itemize}
+
+\paragraph{Changed, with reason.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:requests}: the running executor accepts six instructions instead of five, and the hardware comparisons support the
+results of two instructions instead of one. Reason: \texttt{RUN\_QTAPE} was added (1 December 2026).
+\item Fascicle~2: the opening note says that the bounded quantum tape was integrated after the coprocessor had been paused; the
+coprocessor paragraph no longer says that no MML instruction reaches it; the paragraph of limits no longer says that measurement and jumps
+exist only as a floating-point software reference without circuit, instruction or receipt. Reason: these statements were true for
+version 1.1.0 and are overtaken by Section~\ref{sec:f2-qtape}.
+\item Section~\ref{sec:tape}: a paragraph that points to the second tape instruction. Reason: the same.
+\item Section~\ref{sec:llm} and Table~\ref{tab:bindings}: five servers instead of four; the servers ``at most'' add receipts, because the
+typed server stores none. Reason: the typed server was added; it replaces a tool of the same day (1 December 2026) through which a local
+language model answered questions about QAM in free text, which is therefore not described further.
+\item Section~\ref{sec:f1-register}: ``three versions exist'' became ``four versions exist''; version~5.8.0 is now described as frozen at
+its reservation, version~5.9.0 as frozen at its dated state. Reason: register version 5.9.0 was added (Companion round v5-r05).
+\item Section~\ref{sec:graph}: the number of hash-verified entries reported by indexing is now 292 instead of 238. Reason: the QAM record
+of register version 5.9.0 (54 entries) was added to the record directories; the method is unchanged.
+\item Section~\ref{sec:intro} and the bibliography: the references to the Companion v5.9.0, the German article 0.8.0 (now cited by its
+title) and \emph{One Object, Three Frames} 1.5.0, with ``Version DOI to be reserved'' and the DOIs of their previous versions and of all
+versions. Reason: the article is published together with them.
+\end{itemize}
+
+\paragraph{Withdrawn.} Nothing.
+
 \subsection*{Version 1.1.0 (30 November 2026; Version DOI \url{https://doi.org/10.5281/zenodo.24685175})}
 
 Changes relative to version 1.0.0 (29 November 2026, doi:10.5281/zenodo.24655030), which stays available unchanged under its DOI. This

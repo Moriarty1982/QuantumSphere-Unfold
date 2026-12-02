@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### Companion-Runde v5-r05 (02.12.2026): Register v5.9.0, Version v5.9.0 in Vorbereitung
+Runde v5-r05 ist das datierte Vorhersage-Register der nächsten Version v5.9.0 (Stand 02.12.2026), Nachfolger von r85 mit Nachtrag r86.14. Keine Rechnung.
+- **Alle 27 Vorhersagezeilen von v5.8.0 bleiben unverändert**, auch jede Abhängigkeitszeile (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).
+- Schärfer beschrieben sind nur Eingaben: γ_L ist der gegenseitige Lorentz-Faktor von M und M̄ (Fehler der Benennung, v5-r01); Vorzeichen von δ_CP nach H325 (drei Setzungen, nicht registriert); Ω_M = β² nur heute (H323); K = ⅔ unter dem Tausch als Lesart fest (H317, H322); drei Generationen (H339, H340). Die Vermutung H333 bleibt außerhalb des Registers.
+- Mit v5.9.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen …“ 0.8.0, „One Object, Three Frames“ 1.5.0, QAM-Paper 1.2.0 (nur Werkzeugseite).
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r05_vorhersage_register_v5_9_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.9.0/README.md)
+
 ### OP1: Drehregel aus k581 hält auf der echten Lichtlinie nicht (02.12.2026, Test H354/k582)
 Folge der Bilanz H348–H353. **Urteil: widerlegt.** Der nachträgliche Kandidat 1/β = 2 − arctan(3/√2)/(2π) (β = 0,5494175) zählte die Drehung der
 gekräuselten Wand längs der Seele des Rings. Vor der Rechnung wurden Gründe gesucht. Hergeleitet ist nur r/R = β für die Hopf-Schicht (sin χ = sin(θ_H/2)).
