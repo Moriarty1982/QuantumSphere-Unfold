@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316, H355, H356 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316, H355, H356, H358 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -254,6 +254,17 @@ des Hilbert-Shift-Turms). Die Zählregel des Registers mit Casimir-Fläche ist k
 consecutive outcomes agree, and the sum closes only for the fair HC (terms 2^(−k), the inverse dimension of the levels of the
 Hilbert-shift tower). The register's counting rule with the Casimir area is not such a chain (H356).
 
+## Ergänzung H358 (02.12.2026, widerlegt)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Der erste Term der Zählregel des Registers, 2^(1−γ_L) = 0,549, ist kein schiefer erster Stoß: Er ist ½ genau beim
+Hopf-Wert und steigt, weil die Casimir-Fläche ab Spin 1 größer ist als die glatte und die Schlussbedingung γ unter 2 drückt. Seine
+Nähe zu β_sym ist keine Identität (H358).
+
+**English:** The first term of the register's counting rule, 2^(1−γ_L) = 0.549, is not a biased first step: it equals ½ exactly at
+the Hopf value and rises because the Casimir area exceeds the smooth one from spin 1 on, so that closure pushes γ below 2. Its
+nearness to β_sym is not an identity (H358).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -303,6 +314,9 @@ Hilbert-shift tower). The register's counting rule with the Casimir area is not 
 - H356: hergeleitet glatte Regel = Kette gleicher Ausgänge des fairen HC (Schluss nur bei x = ½, Terme 1/dim A_k; schiefe Kette
   schließt nicht); widerlegt Casimir-Regel als HC-Kette (kleinste Totalvariation 0,049 gegen Schwelle 10⁻³) und Zählung über das
   |G|-Spektrum (β = 0,835); gesetzt die Lesart Spin = Zahl der Verdopplungen und die glatte Fläche.
+- H358: hergeleitet erster Term ½ ⇔ γ = 2 und c_k² − a_k² = (k − 1)(k + 3)/12; widerlegt „schiefer erster Schritt, Rest fair“
+  (Totalvariation 0,017) und ein Bestandswert für den schiefen Schritt; rückwärts bestimmte Seed-Parameter (w₁ = 2,0021 oder
+  c₁′ = 0,99919) ohne Lesart, Kontrolle 1/⟨c⟩ nicht getroffen. Nähe 2^(1−γ_L) ≈ β_sym bleibt nachträglich.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -322,4 +336,5 @@ Hilbert-shift tower). The register's counting rule with the Casimir area is not 
   `../katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md`,
   `../naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md`,
   `../gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md`,
-  `../zaehlregel_hc_shift_h356/Ergebnis_H356_Zaehlregel_HC_Shift.md`.
+  `../zaehlregel_hc_shift_h356/Ergebnis_H356_Zaehlregel_HC_Shift.md`,
+  `../erster_stoss_schief_h358/Ergebnis_H358_Erster_Stoss_Schief.md`.

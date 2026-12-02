@@ -1,0 +1,22 @@
+(* k586b / H358: Gegenprobe in Wolfram Language (Summen abgeschnitten bei k = 400). *)
+c[k_] := Sqrt[k (k + 2)/3]; km = 400; bg[g_] := Sqrt[(g - 1)/(g + 1)];
+Print["A: c_k^2 - a_k^2 = ", Factor[k (k + 2)/3 - (k + 1)^2/4], "  ", Reduce[k (k + 2)/3 > (k + 1)^2/4 && k >= 1, k]];
+gL = g /. FindRoot[Sum[2*2^(-g c[k]), {k, 1, km}] == 1, {g, 186/100}, WorkingPrecision -> 30];
+beta = bg[gL]; p = Table[2*2^(-gL c[k]), {k, 1, km}]; p1 = p[[1]];
+Print["gamma_L = ", N[gL, 13], " beta = ", N[beta, 13], " p1 = ", N[p1, 13], " p1-beta = ", N[p1 - beta, 6]];
+Print["A: Summe Casimir bei gamma = 2: ", N[Sum[2*2^(-2 c[k]), {k, 1, km}], 10]];
+q = Join[{p1}, Table[(1 - p1) 2^(-(k - 1)), {k, 2, km}]];
+Print["B: TV = ", N[Total[Abs[p - q]]/2, 6]];
+gs = g /. FindRoot[2^(1 - g) == bg[g], {g, 1864/1000}, WorkingPrecision -> 30];
+Print["D: g = ", N[gs, 10], " Wert = ", N[2^(1 - gs), 10], " Summe = ", N[Sum[2*2^(-gs c[k]), {k, 1, km}], 10]];
+tail[g_?NumericQ] := Sum[2*2^(-g c[k]), {k, 2, km}];
+zl = ArcTanh[1/Sqrt[3]];
+Print["E: Ausgang 1/<c> relativ ", N[(1/Sum[p[[k]] c[k], {k, 1, km}] - zl)/zl, 4]];
+Print["E V1: w1 = ", N[beta 2^gL, 10], " Defekt = ", N[beta + tail[gL] - 1, 6]];
+g2 = g /. FindRoot[bg[g] + tail[g] == 1, {g, gL}, WorkingPrecision -> 30]; b2 = bg[g2];
+Print["E V2: gamma = ", N[g2, 12], " beta = ", N[b2, 12], " w1 = ", N[b2 2^g2, 10]];
+c1s = (1 - Log[2, b2])/g2; rest = Sum[2*2^(-g2 c[k]) c[k], {k, 2, km}];
+Print["E V2 K-b relativ: ", N[(1/(b2 + rest) - zl)/zl, 4], "   V3: c1' = ", N[c1s, 12], " K-b relativ: ", N[(1/(b2 c1s + rest) - zl)/zl, 4]];
+b4 = 2^(1 - gs);
+Print["E V4 K-b relativ: ", N[(1/(b4 + Sum[(1 - b4) 2^(-(k - 1)) c[k], {k, 2, km}]) - zl)/zl, 4], "  beta - Log[3]/2 = ", N[b4 - Log[3]/2, 4]];
+Print["E V5: m1 = ", N[2 beta - 1, 10], " eps1 = ", N[ArcTanh[2 beta - 1]/2, 10]];
