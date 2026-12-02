@@ -1,6 +1,6 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 02.12.2026, nachts · H368 (k596 Wolfram, k596b Python) · Claude-Thread „weitermachen“
+## 02.12.2026, nachts · H368–H371 (k596–k599) · Claude-Thread „weitermachen“
 
 - **v5-r06 gemergt** (PR #614, 9f668db); Issues #10, #11, #17 kommentiert.
 - **H368** (Auftrag Autor „versuche es ruhig weiter … Umbenennungen“): Tiefe als ln r, Zylinder ℝ × S³. p₈ ∝ 1/R nativ; Gewicht der Gleichung erster Ordnung eindeutig 3/2 (kein Gewicht aus G), Kern (k+1)² + 5/4. Urteil trägt teilweise; p₈² = 1 umbenannt (Feld zweiter Ordnung bzw. Versatz 5/4 aus H274). Seed-Liste gleich. Ordner `notes/research/hilbert_shift_felder_2026_11_24/tiefe_radius_h368/`.
@@ -8,7 +8,8 @@
 - **Vorgemerkt (Autor):** Vor dem nächsten Release zuerst den Windows-Test der CI beschleunigen (`zenodo-release.md` Schritt 0.05, AGENTS.md).
 - **H369** (Autor „ja“): 5/4 (H274) und Spinor-Gewicht 3/2 ohne gemeinsame Herkunft; (d−1)/2 = |G|_Kern nur bei d = 4 (Kugel-Setzung), kein Gewicht aus ℝ[G]. Trägt teilweise, Seed-Liste gleich. Gegenprobe k597b von Sonnet (Regel des Autors: starkes Modell schreibt Hypothese, Kriterium, Urteil). Bilanz H367–H369 in der Ergebnis-Notiz. Weggabel: (a) Kern als Feld zweiter Ordnung / (b) ruhen und H368/H369 in v5-r07 (Empfehlung).
 - **H370** (Autor „prüfe das noch“): Nach Kernkomponente gezählt (wie H363/H364) ist die Zylinderfrequenz am Kern ±(k+1), Gewicht 1, (k+1)² ohne Wahl; gesetzt bleibt Tiefe = ln r (fasst H367–H369 zusammen). Trägt teilweise, Seed-Liste gleich. Weggabel: (a) prüfen, ob der Bestand Tiefe = ln r festlegt (H276, H318; Empfehlung) / (b) ruhen und H368–H370 in v5-r07.
-- Nächste freie Nummern H371, k599, Runde v5-r07.
+- **H371** (Autor „mach das“): Tiefen-sl(2) des Spinorfelds (D = E + 3/2, P₈, K₈ mit Spinterm, alle 35 Tripel) = Zwei-Wand-Algebra H276 (D Spiegel, P₈ Null u² = 0, P₈+K₈ Verdrehung, B = 8u²). Tiefe = ln r ist Spiegel-Lesart, Bestand wählt nicht zwischen D und P₈; Spannung D (für (k+1)²) gegen u² = 0 (für ½ ln 3) bei derselben Wand benannt. Kern unter dem Feld Gewicht 3/2, gemischt. Trägt teilweise, Seed-Liste gleich. Gegenprobe k599b (Sonnet). Weggabel: (a) ruhen, H368–H371 als v5-r07 (Empfehlung) / (b) prüfen, ob Wand zu M und Kerntiefe dieselbe Wand sind / (c) Feld mit Gewicht 1 am Kern suchen.
+- Nächste freie Nummern H372, k600, Runde v5-r07.
 
 ## 02.12.2026, spät · Companion-Runde v5-r06 (Claude-Thread „weitermachen“)
 
