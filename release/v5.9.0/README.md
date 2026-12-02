@@ -1,11 +1,12 @@
 # Quantum Sphaera Companion v5.9.0
 
-Status (2 December 2026): release files prepared on branch and PR. **No Zenodo step has been taken.** Reservation, upload and
-publication each need the author's explicit approval (`AGENTS.md`). The preparation follows the author's request of 2 December 2026
-("bereite die Veröffentlichung vor").
+Status (2 December 2026): release files prepared; the author approved reservation and publication of all four works on 2 December 2026
+("Reservieren und veröffentlichen"). DOIs reserved on 2 December 2026: Companion v5.9.0 10.5281/zenodo.24749833 (deposition 24749833),
+German preprint 0.8.0 10.5281/zenodo.24749856, "One Object, Three Frames" 1.5.0 10.5281/zenodo.24749857, QAM paper 1.2.0 10.5281/zenodo.24749832.
+Upload and publication follow after the merge of the stamping PR.
 
 - Target version: v5.9.0 (full Companion only, as from v5.7.0).
-- Version DOI: to be reserved (use `new_version_of=24685167` only for the reservation, afterwards `deposition_id`).
+- Version DOI: 10.5281/zenodo.24749833 (reserved 2 December 2026; from now on `deposition_id=24749833` only).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.8.0, DOI 10.5281/zenodo.24685167, record https://zenodo.org/records/24685167 (published 30 November 2026).
 - Metadata draft: `release/zenodo/metadata_v5_9_0.json` (publication date provisional, 2026-12-02). The `isSupplementedBy` entries for the

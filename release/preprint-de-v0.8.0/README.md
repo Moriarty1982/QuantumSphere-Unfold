@@ -1,8 +1,8 @@
 # Deutscher Preprint, Fassung 0.8.0: Release-Paket
 
-**Status (2.12.2026): Entwurf; vorbereitet, nicht reserviert, nicht hochgeladen, nicht veröffentlicht.** Es gibt keinen Zenodo-Entwurf und
-keine Version-DOI für 0.8.0. Jeder Zenodo-Schritt (Reservierung, Upload, Veröffentlichung) und die Entscheidung, dass diese Fassung erscheint,
-brauchen die ausdrückliche Freigabe des Autors (`AGENTS.md`). Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.7.0 vom 30.11.2026,
+**Status (2.12.2026): Version-DOI reserviert, 10.5281/zenodo.24749856 (Deposition 24749856), Freigabe des Autors vom 2.12.2026
+(„Reservieren und veröffentlichen“).** DOIs gestempelt; endgültiger Bau: 99 Seiten, 0 Overfull, keine undefinierten Verweise.
+Upload und Veröffentlichung folgen nach dem Merge. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.7.0 vom 30.11.2026,
 [Record 24685192](https://zenodo.org/records/24685192), DOI 10.5281/zenodo.24685192 (86 Seiten). Ältere Fassungen bleiben sichtbar.
 
 - Quelle: `paper/preprint-de/` (Fassung 0.8.0, Entwurf; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` leer bis zur
