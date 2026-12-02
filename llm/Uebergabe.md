@@ -1,5 +1,9 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 02.12.2026 · H365, k593/k593b
+
+Auf S³ behalten die beiden Spinormoden größter G-Ladung die räumlichen Kernmoden aus H363 und tragen entgegengesetzte Spinpolarisationen. Der kubische Dirac-Operator ergibt bei Gewicht 2 und k≥1 den Hopf-Wert 1/√3. Sein Quadrat hat das Spektrum (k+1)². Ein Frame-Tausch kann es deshalb nicht in das skalare Spektrum k(k+2) überführen. Die Beschränkung auf die tiefste Stufe im Dual-Frame bleibt gesetzt. [Ergebnis H365](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/dirac_laplace_frames_h365/Ergebnis_H365.md) Vorab 3828584f. Kein neuer Eintrag im Register, keine neue Companion-Runde. Für diesen Test war keine Änderung am Physik-Paper 1.5.0, am deutschen Preprint 0.8.0 oder am QAM-Paper 1.2.0 erforderlich. Der Test betrifft die Forschungsnotizen zu OP1. Nächster Schritt im Strang erfordert eine neue Regel für die Frame-Auslese. Vor einer weiteren Nummernvergabe main und parallele Zweige prüfen.
+
 ## Nachtrag vom 02.12.2026 (Thread „Companion-Runde zu H341 bis H354 schreiben“, Buchführung)
 
 - **Companion-Runden v5-r03 und v5-r04 (PR #587 gemergt als fd20ac3c, 02.12.2026).** Auftrag Autor „halten den jetzigen stand mal fest“

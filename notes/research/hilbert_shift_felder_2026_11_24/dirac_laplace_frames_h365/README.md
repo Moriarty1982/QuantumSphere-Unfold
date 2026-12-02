@@ -1,5 +1,5 @@
-# H365 (Plan): Zählt M mit dem Laplace-Operator und die Spinor-Seite mit dem Dirac-Operator?
+# H365 · Dirac- und Laplace-Zählung
 
-| Datei | Inhalt |
-|---|---|
-| `Plan_H365_Dirac_Laplace_Frames.md` | Plan vom 02.12.2026 (Idee des Autors): Hypothese, Vorwissen, Rechenteile A bis D, Kriterien K1 bis K3, Kontrollgröße (Zählung von T), Seed-Bezug. Noch keine Rechnung; Nummern H365, k593 vorgemerkt. |
+[Ergebnis und Kriterienauswertung](Ergebnis_H365.md) · [Vorab-Notiz 3828584f](Vorab_Notiz_H365.md) · [Ursprünglicher Plan](Plan_H365_Dirac_Laplace_Frames.md)
+
+Python prüft die [Operatoren](k593_operatoren.py), die [Zählungen](k593_zaehlung.py) und den [Frame-Tausch](k593_transport.py). Die zugehörigen Textausgaben liegen neben den Skripten. [Wolfram-Gegenprobe](k593b_gegenprobe.wl).
