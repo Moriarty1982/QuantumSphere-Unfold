@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### v5-r07: Tiefe, Wand zu M und Kern festgeschrieben (02.12.2026)
+Auftrag des Autors vom 02.12.2026 (Karte „Ruhen, H368–H376 als v5-r07“). Runde ohne eigene Rechnung, Register v5.9.0 und Seed-Liste unverändert.
+**Strang I (H368–H371).** Zylinder ℝ × S³: p₈ ∝ 1/R nativ, Gewicht der Gleichung erster Ordnung 3/2, Kern (n+1)² + 5/4 (H368); (d−1)/2 = |G|_Kern nur bei d = 4 (H369);
+nach Kerngrad gezählt Gewicht 1 und (k+1)², gesetzt bleibt Tiefe = ln r (H370); die Tiefen-sl(2) des Spinorfelds ist die Zwei-Wand-Algebra aus H276, Tiefe = ln r ihre Spiegel-Lesart (H371).
+**Strang J (H372, H373).** (k+1)² und u² = 0 an der Wand zu M sind die Werte 1 und 0 einer Kernkonstanten c (Hardy-Grenzfall); S2 zählt schon k(k+2), kein einzelnes c trifft den Korridor (H373, widerlegt).
+**Strang K (H374–H376).** Die φ⁴-Wand trägt Spiegel, Null und Verdrehung (H374); G als Masse gibt eine Wand, deren Antikink den Kern (Rate 3/2) und deren Kink die 14 Richtungen (Rate ½) bindet, 3 : 1 ohne φ⁴ (H375);
+ein Wandpaar trägt beide Moden in einer Lösung, kein ausgezeichneter Abstand (H376). β = η bleibt gesetzt; OP1 offen. [Runde v5-r07](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r07_tiefe_wand_kern/README.md)
+
 ### v5-r06: Seed-Liste, Zählregel und Hopf-Sphäre festgeschrieben (02.12.2026)
 Auftrag des Autors vom 02.12.2026 („ja“ zur Runde). Runde ohne eigene Rechnung, Register v5.9.0 unverändert.
 **Strang F (H347).** Rückwärtsrechnung aus m_W, Leptonmassen, θ₁₂, θ₁₃, Δm²₃₁: β_sym, K, λ, a₀ je unter 1 σ bei den Setzungen; Kontrollen Ω_m, sin²θ₂₃,
