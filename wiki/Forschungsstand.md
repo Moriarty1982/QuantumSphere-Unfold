@@ -1,11 +1,8 @@
 # Forschungsstand
 
-### OP1, Plan: Laplace-Operator für M, Dirac-Operator für die Spinor-Seite? (02.12.2026, Plan H365, noch nicht gerechnet)
-**Plan, kein Ergebnis.** Idee des Autors nach der Bilanz zu H364: Der Dirac-Operator zählt einen anderen Teil.
-- Hypothese: M zählt mit dem Laplace-Operator (Casimir-Fläche √(j(j+1)), Betrag), die Spinor-Seite (T) mit einem Dirac-Operator (glatte Fläche j + ½, Hopf-Wert 1/√3). Dann wäre „Betrag statt Komponente“ keine eigene Setzung, sondern die Zuordnung Operator ↔ Frame. Bezug: −G² = 2C + ¼ (H288), −Δ + 1 = (k+1)² auf S³ (H362).
-- Geplant: (A) welcher Dirac-Operator auf S³ gibt exakt j + ½; (B) welche Spinor-Moden G auszeichnet und ob das ein anderer Teil ist als bei M; (C) Zählungen gegen Hopf-Wert und m_W-Fenster; (D) ob der Tausch der Frames (J_B) die Laplace-Zählung auf die Dirac-Zählung abbildet.
-- Kontrollgröße: die Zählung von T (nur j = ½, ein Bit) muss ohne Anpassung folgen; die Dirac-Zählung darf nicht selbst im m_W-Fenster liegen.
-- Seed-Bezug: S2, Teil „Fläche = Casimir“. Ohne eine Herleitung der Zuordnung zum Frame wäre es eine weitere Umbenennung. Start nur auf Wort des Autors. [Plan](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/dirac_laplace_frames_h365/Plan_H365_Dirac_Laplace_Frames.md)
+### OP1 · Welche Moden zählt der Dirac-Operator? (02.12.2026, H365/k593)
+
+**Die geprüfte Herleitung aus dem Bestand ist widerlegt.** Auf S³ behalten die beiden Spinormoden größter G-Ladung die räumlichen Kernmoden aus H363 und tragen entgegengesetzte Spinpolarisationen. Der kubische Dirac-Operator ergibt bei Gewicht 2 und k≥1 den Hopf-Wert 1/√3. Sein Quadrat hat das Spektrum (k+1)². Ein Frame-Tausch kann es deshalb nicht in das skalare Spektrum k(k+2) überführen. Die Beschränkung auf die tiefste Stufe im Dual-Frame bleibt gesetzt. [Ergebnis H365](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/dirac_laplace_frames_h365/Ergebnis_H365.md)
 
 ### OP1: Tragen die Kern-Moden den Spin k/2 in jeder Dimension? (02.12.2026, Test H364/k592)
 **Trägt teilweise** (Vorab 98afbf7e; blind bis auf Dimension 4; Python, Wolfram exakt für das Standardmuster). Auftrag des Autors nach H363: „weiter“ (warum S³ und nicht S⁷, S¹⁵).
