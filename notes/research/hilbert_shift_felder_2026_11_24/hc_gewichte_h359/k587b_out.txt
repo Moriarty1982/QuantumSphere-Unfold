@@ -1,0 +1,19 @@
+k587b: Gegenprobe zu k587 (Test H359), Wolfram Language (Werkzeug WolframLanguageEvaluator), 02.12.2026. Ein Lauf.
+
+A1: w - (1 + tanh(mu) tanh(eta))/2 = 0
+A2: Norm-Anteil - (1 + m z)/2 = 0
+A3: c+^2, c-^2 = {Sech[2*k]/2, Sech[2*k]/2} ; minus 1/(2 cosh 2k): {0, 0}
+A4: Determinante der Norm-Gleichungen = 2*Sinh[4*k] (null nur bei k = 0)
+A5: Drift des Stroms fuer die Familie s bei s = 1: 0 ; bei s = 0, eta = 0.3, mu = 0.6: -0.07881998357787412 ; bei s = 2: 0.14674059851067656
+B0: L8^2 = -1: True ; [L8, R8] = 0: True ; A8 diagonal: {3/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, 3/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2} True
+B1: Dimension der M mit L8 M + M L8 = 0: 128
+B2: Rang der symmetrischen Teile: 72 ; der antisymmetrischen: 56
+B3: Dimension der M im Raum, die mit G vertauschen: 0
+C1: Eigenwerte von 2 cosh(2 c sigma A8) (A8 diagonal): {2*Cosh[cs], 2*Cosh[3*cs]}
+Meldungen: {Symbol::undefined2}
+
+Symbol::undefined2 ist ein Hinweis des Werkzeugs auf Symbole, die erst im Lauf definiert werden; keine Rechenwarnung.
+A1 bis A4 sind symbolische Nullreste (exakt). A5: Familie von Gewichten, deren Ketten vertauschbar sind (Reihenfolge der Ausgaenge
+egal); nur s = 1 erhaelt den Strom. B1 bis B3 exakt (rationale Matrizen). Vergleich mit k587_out.txt: 128, 72 + 56, 0 und die zwei
+Eigenwerte stimmen. Nicht nachgerechnet: die zeitgemittelten Stroeme (Teil B, zweite Haelfte), der Vergleich der drei Fassungen in
+Teil C und die Kette in Teil D.

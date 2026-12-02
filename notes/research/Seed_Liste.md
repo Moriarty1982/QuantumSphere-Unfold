@@ -40,7 +40,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | S7 | positive Frequenz | H325, H343 |
 | S8 | ℂ-lineares Wörterbuch | H295, H342 |
 | S9 | S1 aus H125 (J_CKM > 0 ⇔ sin δ_PMNS < 0) | H125 |
-| S10 | Gewichte des HC | H345 (offen, ob sie aus der Feldgleichung folgen); H356 |
+| S10 | Der Strom c·z bleibt beim Spalten (HC) im Mittel erhalten | H359: daraus folgen die Gewichte (1 ± mz)/2, die Bornsche Regel und die Fassung „wie die Tiefe“; vorher „Gewichte des HC“ (H345) |
 | S11 | N̂ reell aus den Brannen-Wurzeln gebaut | H173; legt mit S3 den Zweig π/6 − φ fest (H245); zu prüfen, ob es mit S4 zusammenfällt |
 
 ## Änderungen
@@ -49,6 +49,8 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 02.12.2026, H357 (trägt): **B3 (Ordnung der Neutrinomassen) gestrichen.** Die normale Ordnung folgt aus Z2, Z3 (Größenordnung), S3 und
   dem Bau von N̂; invertiert wäre die Brannen-Form nur nahe δ = 60°, 180°, 300°. Im selben Schritt **S11 nachgetragen** (N̂ reell, H173):
   keine neue Setzung, sie fehlte in der ersten Fassung.
+- 02.12.2026, H359 (trägt teilweise): **S10 neu gefasst**, Zahl gleich. Statt der Regel für die Gewichte steht die Forderung, dass der
+  Strom beim Spalten im Mittel erhalten bleibt; die Feldgleichung allein liefert sie nicht (128 Erhaltungssätze geprüft).
 
 ## Gestrichene Einträge
 

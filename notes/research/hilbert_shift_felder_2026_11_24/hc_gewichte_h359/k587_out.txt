@@ -1,0 +1,44 @@
+== Kontrollen ==
+L8 G = 1/2 + T8: True | [L8, G] = 0: True | Pp, Pm vertauschen mit A8: True | G = -i H auf Pp-Typ (Pp G = G Pp): True
+
+== Teil A (nicht blind): Gewichte aus der Erhaltung des Stroms im Mittel, ein Sektor ==
+Loesung der Stromgleichung minus (1 + m z)/2: groesster Rest 2.1e-14 (1000 Zufallszustaende)
+dieselbe Loesung minus Norm-Anteil N(+sigma)/(N(+sigma) + N(-sigma)): 2.1e-14
+Norm-Fassung: c+^2 = c-^2 = 1/(2 cosh 2 kappa): Rest 6.7e-15; kleinster Nenner der Stromgleichung 1.82e-03 (eindeutig, solange kappa != 0)
+Gegenbeispiele: andere Gewichte verletzen die Erhaltung des Stroms:
+   Gewicht immer 1/2             : E[z'] - z = -0.101571
+   Gewicht (1 + z)/2             : E[z'] - z = +0.067714
+   Gewicht (1 + m z)/2           : E[z'] - z = -0.000000
+   Gewicht (1 + tanh(mu/2) z)/2  : E[z'] - z = -0.045143
+
+== Teil B (blind): Erhaltungssaetze der Feldgleichung in der Ebene (x0, x8) ==
+Dimension des Raums der Paare (M, M') mit d0 <g, M f> + d8 <g, M' f> = 0: 128
+alle M antikommutieren mit L8: Rest 3.0e-15; M' = -L8 M: Rest 2.2e-15
+davon symmetrische M: 72, antisymmetrische M: 56 (zusammen 128)
+vertauscht ein M != 0 des Raums mit G? kleinste Norm von [M, G] ueber die Basis: 0.707
+Dimension der M im Raum, die mit G vertauschen (zeitlich konstante Dichte auf jedem Drehsinn): 0
+Dimension der M im Raum, die mit G antivertauschen: 100
+Pruefung der Kontinuitaet auf einer Zufallsloesung (finite Differenzen):
+   d0 rho + d8 j auf der Loesung (auch mit g = d0 f): groesster Rest 2.8e-12
+Koennen die Stroeme j die Gewichte liefern? j bei +sigma und -sigma, zeitgemittelt, fuer mehrere Zustaende (a, b):
+   Richtungen: zeitgemittelte Stroeme ungleich null in 127 von 256 Faellen; groesster Unterschied j(+sigma) - j(-sigma): 1.1e-16; Abweichung von der Form j ~ a b: 3.0e-14
+   Kern: zeitgemittelte Stroeme ungleich null in 128 von 256 Faellen; groesster Unterschied j(+sigma) - j(-sigma): 3.3e-14; Abweichung von der Form j ~ a b: 2.0e-13
+   kleinster Abstand einer Aufteilung j(+)/(j(+) + j(-)) zur Zielzahl (1 + m z)/2: 0.1009 bei ('Richtungen', 108, False) (Ziel verlangt < 1e-10)
+   Bedeutung: die zeitgemittelten Stroeme sind tiefenunabhaengig und proportional zu a b (gemischter Term), also auf beiden Seiten gleich: Aufteilung 1/2 : 1/2.
+
+== Teil C (blind): ganzes Feld, Normierung der zwei Schritte ==
+Kontrolle: U(+) U(-) = 1: True
+U+^T U+ + U-^T U- hat die Eigenwerte [np.float64(2.04013351), np.float64(2.37093044)]; 2 cosh(3 c sigma) = 2.37093044, 2 cosh(c sigma) = 2.04013351
+   also keine Zahl c+^2 = c-^2 mit erhaltener Norm fuer alle gemischten Zustaende (zwei verschiedene Eigenwerte): Normierung ist ein Operator.
+   beste Zahlen: c+^2 = 0.479103, c-^2 = 0.479103; Rest ||c+^2 U+^T U+ + c-^2 U-^T U- - 1|| = 0.2099
+Operator N = (U+^T U+ + U-^T U-)^(-1/2): K+^T K+ + K-^T K- = 1: True | N ist Funktion von 1/2 + T8 (vertauscht mit PK, Pp): True
+   Fassung laengs I (Kern mu, Richt. mu)           : ||K+ - K+(Fassung)|| = 5.56e-01, ||K- - K-(Fassung)|| = 5.56e-01
+   Fassung laengs G (Kern 3 mu, Richt. mu)         : ||K+ - K+(Fassung)|| = 5.25e-01, ||K- - K-(Fassung)|| = 5.25e-01
+   Fassung wie die Tiefe (Kern 3 mu, Richt. -mu)   : ||K+ - K+(Fassung)|| = 2.21e-16, ||K- - K-(Fassung)|| = 2.21e-16
+Eindeutigkeit: jedes andere positive N' mit N' S N' = 1 und [N', S] = 0 ist N (S positiv, Wurzel eindeutig).
+Stroeme im Mittel erhalten (200 Zufallszustaende): Kern 1.7e-16, Richtungen 2.2e-16, Gesamtstrom mit Rate H (3/2, 1/2) 3.1e-16
+reelles gemischtes Feld (Kern und Richtung je zur Haelfte): p(+) = 0.500000000000 (1/2 erwartet); Kern-Anteil nach Ausgang +: 0.500000 (vorher 0.5)
+
+== Teil D (Bericht): Kette aus dem reellen Feld mit den hergeleiteten Gewichten ==
+erster Stoss aus z = 0: w+ = 0.5 fuer jede Staerke m (H324, H356: fairer erster Stoss)
+Wahrscheinlichkeit, dass k Ausgaenge in Folge gleich sind (m = beta_sym): Kette [0.65092326, 0.47638488, 0.3627738, 0.27962636, 0.21630841] ; Gemisch aus H345 [0.65092326, 0.47638488, 0.3627738, 0.27962636, 0.21630841]
