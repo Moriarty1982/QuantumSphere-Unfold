@@ -1,0 +1,23 @@
+(* Ausgabe von k602_nullmode.wl, Wolfram-MCP-Evaluator, 02.12.2026. Im ersten Lauf blieb die SG-Kontrolle unvereinfacht (Simplify zu
+   schwach); diese Zeile mit FullSimplify und Stichproben einzeln nachgerechnet und im Skript ersetzt. Warnungen: Symbol::undefined2
+   (harmlos); N::meprec bei der SG-Stichprobe, weil der Rest exakt null ist. *)
+WL = "15.0.1 for Linux x86 (64-bit) (July 2, 2026)"
+A: BPS phi' = Sqrt[2V] erfuellt = True
+A: m^2 = V''(1) = 8*lam
+A: Nullmode sech^2: Eigenwert = 0
+A: Formmode sech tanh: Eigenwert / m^2 = 3/4
+A: Nullmode proportional phiK' = Sqrt[2]*Sqrt[lam]
+A: Potential an Unendlich / m^2 (Kontinuumsgrenze) = 1
+B: Lage X: Erzeuger in (X, Xdot) quadriert = {{0, 0}, {0, 0}}
+B: Formmode: Erzeuger quadriert (omega^2 = 3/4 m^2) = {{-om^2, 0}, {0, -om^2}}
+B: Profil: (a,b)' = gSpiegel.(a,b) => phi = b/a erfuellt phi' = 1 - phi^2 = True
+B: Fluesse: exp(s gNull) linear, exp(s gSpiegel) cosh/sinh = {{{1, s}, {0, 1}}, {{1/(2*E^s) + E^s/2, -1/2*1/E^s + E^s/2}, {-1/2*1/E^s + E^s/2, 1/(2*E^s) + E^s/2}}}
+C: Zaehlung gamma = 2.0000000: phi* = 1/gamma, Lage X*/w = artanh(phi*), im Korridor? = {0.50000000000000000000000000000000072143`10., 0.54930614433405484569762261846126381423`10., True}
+C: Zaehlung gamma = 1.8646998: phi* = 1/gamma, Lage X*/w = artanh(phi*), im Korridor? = {0.53627936195373813027369851131873520199`10., 0.59891823785541971088059993283779611023`10., False}
+C: Lage bei phi* = 1/2 exakt = True
+C (nicht blind): omega_Form/m = Sqrt[3]/2 = Sech[(1/2) ln 3] = True
+D: SG-Kink erfuellt phi'' = sin phi (Rest an 7 Stellen, und FullSimplify) = {0``78.79233457427978, 0}
+D: SG-Nullmode phi': Eigenwert = 0
+D: SG-Potential 1 - 2 sech^2 (eine gebundene Mode, keine Formmode) = True
+D: SG Lage bei f = 1/2 (eigene Einheit), mit Anschluss Steigung 1 in der Mitte = {0.88137358701954302523260932497979230904`10., 0.56109985233918012713571958893523969281`10.}
+D: im Korridor? = {False, False}
