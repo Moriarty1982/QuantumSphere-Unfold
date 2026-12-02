@@ -3,10 +3,10 @@ name: QAM batch checks
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["qam/**", "mcp/**", "scripts/qsc_audit/**", ".gitattributes", ".github/workflows/qam-batch.yml"]
+    paths: ["qam/**", "mcp/**", "scripts/qsc_audit/**", ".gitattributes", ".github/workflows/qam-batch.yml", ".github/actions/install-tex/**"]
   push:
     branches: [main]
-    paths: ["qam/**", "mcp/**", "scripts/qsc_audit/**", ".gitattributes", ".github/workflows/qam-batch.yml"]
+    paths: ["qam/**", "mcp/**", "scripts/qsc_audit/**", ".gitattributes", ".github/workflows/qam-batch.yml", ".github/actions/install-tex/**"]
 
 permissions:
   contents: read
@@ -67,9 +67,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install LaTeX for the TikZ/PGF export
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-pictures texlive-fonts-recommended lmodern fonts-lmodern poppler-utils
+        uses: ./.github/actions/install-tex
+        with:
+          packages: texlive-latex-base texlive-pictures texlive-fonts-recommended lmodern fonts-lmodern poppler-utils
+          no-install-recommends: "true"
       - name: Install graphics and store dependencies
         run: python -m pip install -r qam/store/requirements.txt -r qam/tools/plot_requirements.txt
       - name: Graphics module, figure registration and build check

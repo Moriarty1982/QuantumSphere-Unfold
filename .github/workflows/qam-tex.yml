@@ -4,10 +4,10 @@ name: QAM TeX checks
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["qam/**", ".github/workflows/qam-tex.yml"]
+    paths: ["qam/**", ".github/workflows/qam-tex.yml", ".github/actions/install-tex/**"]
   push:
     branches: [main]
-    paths: ["qam/**", ".github/workflows/qam-tex.yml"]
+    paths: ["qam/**", ".github/workflows/qam-tex.yml", ".github/actions/install-tex/**"]
 
 permissions:
   contents: read
@@ -18,8 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: qam
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils >/dev/null
+          sparse-checkout: |
+            qam
+            .github/actions
+      - uses: ./.github/actions/install-tex
+        with:
+          packages: texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils
       - run: python3 qam/tex/tests/run_tests.py --output-dir /tmp/qam-tests
       - name: Exported records are up to date
         run: |
