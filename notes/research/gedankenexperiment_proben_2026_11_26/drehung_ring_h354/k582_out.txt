@@ -1,0 +1,22 @@
+== T1 (blind): Regel auf der Bogenlaenge der Lichtlinie ==
+tau0 = psi_A - psi_B = -129.520397 Grad (exakt -2 arctan(3/sqrt2) = -129.521196)
+Kontrolle Schluss: psi_Ende - psi_Anfang = 360.0000 Grad (soll 360)
+  beta = 0.500000: Bogenlaenge L = 14.102269, Seele 2 pi R = 12.566371, Ueberschuss 1.535898
+  beta = 0.549406: Bogenlaenge L = 13.142369, Seele 2 pi R = 11.436332, Ueberschuss 1.706037
+  beta = 0.700000: Bogenlaenge L = 11.195615, Seele 2 pi R = 8.975979, Ueberschuss 2.219636
+Loesung: k = 4, beta_T1 = 0.6757632; rel. zu beta_sym +2.300e-01; rel. zu 1/2 ln 3 +2.302e-01; im m_W-Fenster: False; m_W = 85.4378 GeV
+  k = 1: keine Loesung in (0,05; 0,999)
+  k = 2: keine Loesung in (0,05; 0,999)
+  k = 3: keine Loesung in (0,05; 0,999)
+  k = 4: beta = 0.6757632
+  k = 5: beta = 0.4791393
+  k = 6: beta = 0.3785537
+Vergleich k581 (Seele): beta = 0.5494175
+
+== T2 (nicht blind): Selbstkonsistenz Seele + Wand bei freiem K, Tiefe 1/2 ln 3 ==
+K_sc = 1.9994926 (im W-Fenster: True); beta_sc = 0.5492781 (im m_W-Fenster: True); m_W = 80.3560 GeV
+Zum Vergleich m_W: Zaehlpostulat 80.3615, 1/2 ln 3 80.3572, Kandidat k581 80.3620 GeV
+
+== T3: Zufallskontrolle fuer T1 (Einlaufwinkel gleichverteilt in (0, 90 Grad), gleiche Regel) ==
+Kontrolle grobes Gitter: beta = 0.6757451 (fein 0.6757632)
+Treffer im m_W-Fenster: 0/400 = 0.0000; Spannweite der Loesungen 0.492 .. 0.706
