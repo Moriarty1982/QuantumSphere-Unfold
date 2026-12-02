@@ -8,6 +8,49 @@ gegenüber der vorigen Fassung geändert hat, mit Begründung, und gibt die frü
 Alle Fassungen bleiben unter der Concept-DOI \href{https://doi.org/10.5281/zenodo.24405552}{doi:10.5281/zenodo.24405552} sichtbar. Maßgeblich bleibt
 der Companion; er ist append-only, Korrekturen stehen dort in neuen Runden.
 
+\subsection{Nächste Fassung (in Vorbereitung) gegenüber Fassung 0.8.0}
+\label{app:changes-next}
+
+Vorgänger ist Fassung 0.8.0 vom 2.~Dezember 2026 (\href{https://doi.org/10.5281/zenodo.24749856}{doi:10.5281/zenodo.24749856}). Dieser Entwurf
+ist nicht veröffentlicht; Fassungsnummer, DOIs und das Register der Fassung 0.8.0 (Abschnitt~\ref{sec:predictions-0-8}) bleiben unverändert. Er
+nimmt die Companion-Runde v5-r06 auf (H347, H355 bis H367), die nach der Veröffentlichung des Companion v5.9.0 (\companiondoi) am 2.~Dezember 2026
+festgehalten wurde und noch keine eigene DOI hat \cite{layerv5r06}. Die Runde rechnet nichts neu; sie hält Tests mit Vorab-Notizen fest, gerechnet
+in Python mit unabhängiger Gegenprobe in Wolfram Language (bei H367 umgekehrt), einzelne zusätzlich mit Qiskit. Nicht blinde Teile sind gekennzeichnet.
+Maßstab ist seit H347 die Seed-Liste dessen, was das Modell zusammen setzen muss; nach der Runde umfasst sie sieben Zahlen, zwei Bits und elf
+strukturelle Setzungen.
+
+\paragraph{Neu.}
+\begin{itemize}
+\item \emph{Der Seed rückwärts gelesen} (H347): Rückwärtsrechnung aus Messwerten als Verträglichkeitsprüfung, alle Setzungen innerhalb von
+\(1\sigma\), als echte Wahl bleiben Ebene und Zweig; die Seed-Liste als Maßstab; Abschnitt~\ref{sec:data}.
+\item \emph{Die Ordnung der Neutrinomassen ist keine eigene Wahl} (H357, trägt): Sie folgt aus \(K=\tfrac23\), der Größenordnung von \(\varphi\), den
+Bäumen mit Versatz und \(\hat N\) reell; das Bit B3 der Seed-Liste ist gestrichen, die bestehende Setzung \(\hat N\) reell (H173) ist nachgetragen,
+die Zahl der Einträge bleibt gleich; Abschnitt~\ref{sec:lepton-phase}.
+\item \emph{Die Gewichte des Kompensators} (H359, trägt teilweise): \((1\pm mz)/2\) und die Bornsche Regel folgen aus der Forderung, dass der Strom
+\(c\,z\) beim Spalten im Mittel erhalten bleibt; die Feldgleichung liefert die Forderung nicht; Abschnitt~\ref{sec:handedness-tower}.
+\item \emph{Was die Teile des Zählpostulats tragen} (H355, H356, H358, H360 bis H367): Gewicht 2 und Hopf-Wert, glatte Regel als faire Kette des
+Kompensators, Casimir-Fläche als Betrag, Spins des Turms nur bis 3, Laplace-Moden der Hopf-Sphäre, zwei Moden größter \(G\)-Ladung mit Spin
+\(k/2\), Dirac-Operator und Portabstand ohne Abbildung auf die Kugel, Austausch des Feldkerns \(k(k+2)\); jeder Teil hat einen Träger, keiner ist
+begründet; Abschnitt~\ref{sec:one-number}.
+\end{itemize}
+
+\paragraph{Korrigiert.}
+\begin{itemize}
+\item \emph{\glqq Neu sichtbar sind die Gewichte des Kompensators, die nicht in der Feldgleichung stehen\grqq} (Abschnitt~\ref{sec:handedness-tower})
+heißt jetzt: Die Gewichte stehen nicht in der Feldgleichung, folgen aber aus der Erhaltung des Stroms beim Spalten, und gesetzt ist diese Forderung
+(H359). Begründung: \emph{Modellfortschritt} (Runde v5-r06); keine Zahl ändert sich.
+\end{itemize}
+
+\paragraph{Zurückgezogen.}
+Keine Aussage der Fassung 0.8.0.
+
+\paragraph{Register.}
+Unverändert. Das Register der Fassung 0.8.0 (Runde v5-r05, Stand 2.~Dezember 2026; Abschnitt~\ref{sec:predictions-0-8}) bleibt der Test für alle
+Messungen, die vor einer neuen Fassung erscheinen; Runde v5-r06 ändert keine Zeile und keinen Wert. Die Zeile \glqq Massenordnung\grqq{} (H227) bleibt;
+ihre Beschreibung \glqq folgt aus dem Zweig (H245)\grqq{} ist nach H357 zu eng: Die normale Ordnung gilt auf beiden Seiten des Versatzes und auch nach
+einem Tausch der Sektoren. Eine angepasste Beschreibung, ohne neuen Wert, gehört in das Register der nächsten Fassung. Die rückwärts bestimmten
+Werte aus H347 und die rückwärts eingestellten Parameter aus H358 sind festgehalten, nicht registriert.
+
 \subsection{Fassung 0.8.0 gegenüber Fassung 0.7.0}
 \label{app:changes-0-8}
 
