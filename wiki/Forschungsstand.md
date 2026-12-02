@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Warum zählt M mit der Casimir-Fläche statt mit der glatten? (02.12.2026, Test H360/k588)
+**Trägt teilweise** (Vorab e043d6bc; Teil A nicht blind, Wege und Kontrolle blind bis auf offengelegte Einträge; Python und Wolfram stimmen überein). Der Strang „Grund für K = 2“ (H284 bis H358) ist abgeschlossen; offen blieb die Fläche im Zählpostulat.
+- Exakt: j(j+1) = (j+½)² − (½)². Die Casimir-Fläche ist der invariante Betrag von g_j = ½ + (j+½)J in der Ebene (1, J) aus H288; die glatte Fläche j + ½ ist der J-Anteil in dem Rahmen, in dem die Spinor-Hälfte ½ danebensteht. Rapidität tanh η_j = 1/(2j+1).
+- Bei Spin ½ ist g_j das g der Feldgleichung: Betrag √3/2 (Casimir-Fläche des Spins ½), Rapidität ½ ln 3 (Wandtiefe).
+- Blind: Eine Wand fester Tiefe ½ ln 3 für alle Spins gibt β = 0,5383 (außerhalb des Fensters). Von fünf Wegen von der glatten zur M-Fläche liegt nur der invariante Betrag im Fenster.
+- Kontrolle nicht getroffen: Die Rapidität von M (0,6175) folgt aus den η der einzelnen Spins nicht (bester blinder Eintrag 3 % daneben, Schwelle 10⁻³).
+- Der Bestand enthält keine höheren Spins: Das Spektrum von G hat nur ½ und 3/2, „j = 0, 1“ aus H288 ist ein Etikett. Die Fortsetzung g_j und „M zählt den Betrag“ bleiben gesetzt. Passt als Lesart zu H359 (Erhaltungssätze der Feldgleichung geben den fairen HC, also die glatte Zählung). Register unverändert, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/casimir_betrag_h360/Ergebnis_H360_Casimir_Betrag.md)
+
 ### OP1: Schiefer erster Stoß bei sonst fairer Kette? (02.12.2026, Test H358/k586)
 **Widerlegt** (Vorab 69ad8d5f, Nachtrag e2b98eaf; Nähe des ersten Terms zu β_sym nachträglich bemerkt, nicht blind; Python und Wolfram stimmen überein). Fragen des Autors nach H356.
 - Der erste Term der Zählregel des Registers ist 2^(1−γ_L) = 0,5491607. Abstand zu β_sym −0,000245 (−0,045 %), zu ½ ln 3 −0,000145; Lage im Fenster der W-Masse −1,47σ (β_sym −0,13σ, ½ ln 3 −0,68σ). Keine Identität (r67.4a).
