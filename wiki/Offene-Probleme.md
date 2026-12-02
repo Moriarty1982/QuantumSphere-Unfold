@@ -4,6 +4,11 @@
 
 ## Der gemeinsame Kern: Es fehlt eine Dynamik
 
+**Runden v5-r03 und v5-r04 vom 02.12.2026 (OP1, OP3, OP4, OP5).** Festgehalten: Die Zwei in K = 2 ist hergeleitet, u² = 0 und die Lesart ½ ln 3 bleiben gesetzt (OP1); das
+Vorzeichen von δ_CP hängt an drei Setzungen und an der Wahl des Wörterbuchs, beide Wörterbücher passen in 𝕊 nicht zugleich (OP4); keine Quarkmassen und
+kein Mechanismus für die Koide-Werte der Quarks (OP3); die einzige absolute Länge im Zwei-Sonden-Bild ist Planck, die Casimir-Brücke bräuchte einen
+elektroschwachen Spalt (OP5). Kein OP geschlossen. [Runde v5-r03](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r03_zeit_sonden_ring/README.md) · [Runde v5-r04](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r04_hc_zeit_spiegel/README.md)
+
 **Runde v5-r02 vom 02.12.2026 (OP3, OP4).** Die Tests H335 bis H338 zum Frame-Tausch bei den Quarks sind als Companion-Runde festgehalten,
 der Strang ist vom Autor angehalten. Offen bleibt, was die Größe des Richtungsanteils gegen den Kern bindet (bei den Leptonen gesetzt, bei
 den Quarks frei) und welcher Term der Feldgleichung die Ladung enthält. Keine Zahl für K_d, K_u. [Runde v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md)
