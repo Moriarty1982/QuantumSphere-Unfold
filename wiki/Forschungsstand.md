@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Ist die zweite Zählregel der Hilbert-Shift des HC? (02.12.2026, Test H356/k584)
+**Trägt teilweise** (Vorab 80bc5b2a; Teil A nicht blind, Teile B und C blind; Python mit Qiskit und Wolfram stimmen überein). Frage des Autors nach H355.
+- Die glatte Fassung der Zählregel (Fläche j + ½) ist exakt die Kette des fairen HC: Der Term 2·x^(k+1) für Spin j = k/2 ist die Wahrscheinlichkeit, dass k + 1 Ausgänge in Folge gleich sind, die 2 vorn zählt die zwei Ausgänge. Die Summe ist genau dann 1, wenn x = ½ ist, also beim fairen HC (erster Stoß aus HS(0), H324). Das ist der Hopf-Wert γ = 2.
+- Die Terme sind dann ½, ¼, ⅛, …, der Kehrwert der Dimension 2^k der Stufen des Hilbert-Shift-Turms. Ein HC mit endlicher Stärke m schließt die Zählung nicht (Summe 4/(1 − m²) − 3).
+- Die Zählregel des Registers (Casimir-Fläche) ist keine HC-Kette: Gegen 26 vorab festgelegte Kettenverteilungen ist die kleinste Totalvariation 0,049 (faire Kette), die Schwelle war 10⁻³. Die Abweichung sitzt ganz im ersten Term (0,549 statt ½; nachträglich: das ist der Beinahe-Treffer 2^(1−γ_L) ≈ β_sym aus r67.4a).
+- Die Zählung über das Spektrum der HC-Gewichte (sieben Richtungen ½, ein Kern 3/2) gibt β = 0,835, außerhalb des Fensters der W-Masse.
+- Nachträglich: Die HC-Gewichte 3/2 und −½ (H345) sind ½ ± 1 mit ½ = 1/γ; es ist dieselbe ½ wie in H288.
+- Gesetzt bleiben die Lesart „Spin = Zahl der Verdopplungen“ und die glatte Fläche. Bilanz H355/H356 in der Notiz: Die offene Wahl ist beide Male glatte Fläche gegen Casimir-Fläche. Register unverändert, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zaehlregel_hc_shift_h356/Ergebnis_H356_Zaehlregel_HC_Shift.md)
+
 ### OP1: Woher kommt das Gewicht 2 der Zählregel? (02.12.2026, Test H355/k583)
 **Trägt teilweise** (Vorab 14f087ad; erstes Kriterium nicht blind, Bezug zur Wand und Katalog blind; Python mit Qiskit und Wolfram stimmen überein). Fragen des Autors nach H316.
 - Das Gewicht 2 aus H316 ist der Faktor 2 des Zählpostulats (r67, C1): In beiden Zählformeln (T nur Spin ½, M alle Spins) steht vorn die 2 für die Zustände m = ±j. In der zusammengesetzten Formel Σ 2·2^(−γ c_k) = 1 tritt sie als Gewicht und als Basis auf; es ist eine Setzung.

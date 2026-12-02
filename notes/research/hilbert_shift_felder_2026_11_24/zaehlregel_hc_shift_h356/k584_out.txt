@@ -1,0 +1,61 @@
+k584 / H356: zweite Zaehlregel als Hilbert-Shift des HC
+======================================================================
+
+Teil A (nicht blind, exakt)
+A1: Summe 2 x^(k+1), |x|<1, geschlossen: -2*x**2/(x - 1)
+A1: Loesungen von 2x^2/(1-x) = 1: [1/2]
+A2: schiefe Kette, Summe (a^(k+1)+b^(k+1)) = -(3*m**2 + 1)/((m - 1)*(m + 1))
+A2: Rest gegen 4/(1-m^2) - 3: 0
+A2: Summe = 1 fuer m in: [0]
+A3: Term bei x = 1/2: 2*(1/2)^(k+1) = 2^(-k); 1/dim A_k = 2^(-k): [True, True, True, True, True, True]
+A3: Terme k=1..6: ['1/2', '1/4', '1/8', '1/16', '1/32', '1/64']
+A4: Ueberlappform r67.3: 2 b^2/(1-b^2) = 1 fuer b^2 = [1/3]  (Terme 2*(1/3)^k; andere Kette, gleiche Summe)
+A5 (Qiskit): Wahrscheinlichkeit 'alle k+1 Ausgaenge gleich' nach je einem Hadamard-Schritt
+   k = 1: P = 0.500000000000, 2^(-k) = 0.500000000000, Differenz -2.2e-16
+   k = 2: P = 0.250000000000, 2^(-k) = 0.250000000000, Differenz -1.1e-16
+   k = 3: P = 0.125000000000, 2^(-k) = 0.125000000000, Differenz -8.3e-17
+   k = 4: P = 0.062500000000, 2^(-k) = 0.062500000000, Differenz -4.9e-17
+   k = 5: P = 0.031250000000, 2^(-k) = 0.031250000000, Differenz -2.8e-17
+   k = 6: P = 0.015625000000, 2^(-k) = 0.015625000000, Differenz -1.7e-17
+
+Teil B (blind): Casimir-Verteilung gegen Katalog von HC-Ketten
+gamma_L = 1.864699764609, beta_sym = 0.5494056409745
+p_1..p_6: ['0.54916068', '0.24231541', '0.1111365', '0.051682963', '0.024194749', '0.01136862']  Summe bis 400: 1.0
+Verhaeltnisse p_(k+1)/p_k, k=1..6: ['0.441247', '0.458644', '0.46504', '0.468138', '0.46988', '0.470958']  Grenzwert 2^(-gamma_L/sqrt3) = 0.47415
+   TV = 0.0491607    q_1 = 0.5        m = 0          a alle gleich
+   TV = 0.0491607    q_1 = 0.5        m = 0          b erster Treffer gemischt
+   TV = 0.0491607    q_1 = 0.5        m = 0          c geom a^(k-1) b
+   TV = 0.0491607    q_1 = 0.5        m = 0          d geom b^(k-1) a
+   TV = 0.0692792    q_1 = 0.5        m = 1/3        b erster Treffer gemischt
+   TV = 0.117506     q_1 = 0.666667   m = 1/3        d geom b^(k-1) a
+   TV = 0.117506     q_1 = 0.666667   e Ueberlapp q = 1/3
+   TV = 0.121363     q_1 = 0.5        m = 1/2        b erster Treffer gemischt
+   TV = 0.140805     q_1 = 0.5        m = beta_sym   b erster Treffer gemischt
+   TV = 0.148993     q_1 = 0.698153   e Ueberlapp q = beta_sym^2
+   TV = 0.152613     q_1 = 0.5        m = 1/sqrt3    b erster Treffer gemischt
+   TV = 0.198883     q_1 = 0.37037    m = 1/3        a alle gleich
+   TV = 0.200839     q_1 = 0.75       m = 1/2        d geom b^(k-1) a
+   TV = 0.225542     q_1 = 0.774703   m = beta_sym   d geom b^(k-1) a
+   TV = 0.235921     q_1 = 0.333333   m = 1/3        c geom a^(k-1) b
+   TV = 0.239514     q_1 = 0.788675   m = 1/sqrt3    d geom b^(k-1) a
+   TV = 0.315667     q_1 = 0.5        m = 2b/(1+b^2) b erster Treffer gemischt
+   TV = 0.336119     q_1 = 0.267857   m = 1/2        a alle gleich
+   TV = 0.353976     q_1 = 0.25       m = 1/2        c geom a^(k-1) b
+   TV = 0.37286      q_1 = 0.92202    m = 2b/(1+b^2) d geom b^(k-1) a
+   TV = 0.378452     q_1 = 0.238486   m = beta_sym   a alle gleich
+   TV = 0.391641     q_1 = 0.225297   m = beta_sym   c geom a^(k-1) b
+   TV = 0.402587     q_1 = 0.222222   m = 1/sqrt3    a alle gleich
+   TV = 0.413485     q_1 = 0.211325   m = 1/sqrt3    c geom a^(k-1) b
+   TV = 0.685968     q_1 = 0.07849    m = 2b/(1+b^2) a alle gleich
+   TV = 0.686442     q_1 = 0.0779797  m = 2b/(1+b^2) c geom a^(k-1) b
+Kleinste TV: 0.0491607 ( m = 0          a alle gleich );  Schwelle 1e-3 -> NICHT erfuellt
+Massstab (zaehlt nicht): beste freie geometrische Kette q = 0.4509, TV = 0.00577525
+
+Teil C (blind): Zaehlung ueber das |G|-Spektrum, 7x + x^3 = 1
+x = 0.142444250604, gamma = 5.62306140545, beta = 0.835478811322
+Fenster [0.549074; 0.549784]: AUSSERHALB
+
+Teil D (nachtraeglich, Einordnung)
+glattes Paket: gamma = 2, 1/gamma = 1/2 , gamma + 1 = 3
+HC-Gewichte (H345) 1/2 + T8, T8 = +-1: 3/2 -1/2 = 1/gamma +- 1; Verhaeltnis der Betraege 3 = gamma + 1
+tanh der Wandtiefe (1/2) ln 3: 1/2 = 1/gamma

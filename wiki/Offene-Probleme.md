@@ -481,6 +481,12 @@ in ½ ln 3. Von sieben Zählungen liegt nur „zwei Zustände je Spin“ im Fens
 bleibt das Gewicht 2 Postulat; OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md)
 
+**Zählregel als Kette des HC, H356 (02.12.2026, trägt teilweise):** Die glatte Zählregel ist exakt die Kette des fairen HC (Term für
+Spin k/2 = Wahrscheinlichkeit für k + 1 gleiche Ausgänge, Schluss nur bei x = ½, Terme 2^(−k) wie die Stufen des Hilbert-Shift-Turms).
+Die Zählregel des Registers mit Casimir-Fläche ist keine HC-Kette (Totalvariation 0,049 gegen Schwelle 10⁻³). Register unverändert;
+OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zaehlregel_hc_shift_h356/Ergebnis_H356_Zaehlregel_HC_Shift.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,

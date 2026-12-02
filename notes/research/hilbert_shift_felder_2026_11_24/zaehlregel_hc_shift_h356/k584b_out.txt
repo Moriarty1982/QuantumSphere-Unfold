@@ -1,0 +1,20 @@
+k584b / H356: Gegenprobe (Wolfram Language, Auswertung am 02.12.2026 ueber den Wolfram-Dienst; Zahlen auf die gezeigten Stellen gekuerzt)
+
+Warnungen des Laufs (keine Fehler):
+  N::meprec: Internal precision limit $MaxExtraPrecision = 50. reached while evaluating -(((1 - 1/Sqrt[3])^256/...)).   (dreimal, dann General::stop)
+  Betrifft nur die exakten Katalogterme mit m = 1/Sqrt[3] bei k > 255 (Groessenordnung 10^-170); ohne Einfluss auf die gezeigten Stellen.
+
+Print-Ausgaben:
+A1: (-2*x^2)/(-1 + x)  Loesung: {{x -> 1/2}}
+A2: Rest = 0  Summe = 1 fuer: {{m -> 0}, {m -> 0}}
+A3: Terme bei x = 1/2: {1/2, 1/4, 1/8, 1/16, 1/32, 1/64}
+A4: {{q -> 1/3}}
+gamma_L = 1.864699764609  beta_sym = 0.5494056409745
+p_1..p_6 = {0.54916068, 0.24231541, 0.11113650, 0.051682963, 0.024194749, 0.011368620}  Summe = 1.00000000000000
+B: sortiert (TV, m bzw. q, Typ): {{0.0491607, 0, "a"}, {0.0491607, 0, "b"}, {0.0491607, 0, "c"}, {0.0491607, 0, "d"},
+   {0.0692792, 0.333333, "b"}, {0.117506, 0.333333, "d"}, {0.117506, 0.333333, "e"}, {0.121363, 0.5, "b"}}
+B: kleinste TV = 0.0491607  Schwelle 10^-3 erfuellt: False
+C: x = 0.142444250604  gamma = 5.62306140545  beta = 0.835478811322
+D: Tanh[Log[3]/2] = 1/2  1/2 + {1,-1} = {3/2, -1/2}
+
+Vergleich mit k584_out.txt: alle Zahlen stimmen auf die gezeigten Stellen ueberein.
