@@ -64,6 +64,16 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Steriles Teilchen ohne Ladungen (02.12.2026, Test H340/k567)
+Auftrag des Autors nach H339 („dann prüfe so ein Teilchen“). **Urteil nach Vorab: widerlegt.** In ℂ⊗𝕊 hat kein Zustand für alle drei
+Kopien die Ladung 0 (gemeinsamer Kern der drei Ladungen ist leer, exakt). Farblos sind genau e₀, e₇, e₈, e₁₅. Davon gehören drei Richtungen
+zu den Kopien, mit je einem Neutrino ν_k = (e₀ + i·u_k)/√2. Der einzige farblose Rest ist e₈, und der hat in jeder Kopie die mittlere
+Ladung ½ und ist kein Ladungszustand. e₈ ist der Partner von e₀ im Kern (G e₈ = 3/2 e₀) und die Einheit der Zeit (H325). Er koppelt an
+alle drei Neutrinos gleich stark (3/(2√2) über G), ist aber kein Teilchen mit Ladung 0. Seesaw: Ein Singulett gibt nur eine leichte Masse
+ungleich null, H227 braucht drei. Ein steriles Neutrino müsste also neu gesetzt werden und hätte keine Zahl aus dem Bestand. Für ein
+gesetztes steriles Neutrino gelten die üblichen Grenzen (N_eff, Σm_ν, Kurzbasis, Röntgenlinie). OP4 offen, Register und H227
+unverändert. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/steriles_teilchen_h340/Ergebnis_H340_Steriles_Teilchen.md)
+
 ### Vierte Generation, schwer oder extrem leicht (02.12.2026, Test H339/k566)
 Frage des Autors: Was passiert, wenn man vier Generationen zulässt, und könnten unsere drei schon die zweite bis vierte sein?
 **Urteil nach Vorab: widerlegt.** Vier Generationsfelder erfüllen die Prüfgleichung nur, wenn alle vier dieselbe Phase haben. Dann lägen

@@ -1,0 +1,61 @@
+====================================================================================================
+H340 (k567)  Steriles Teilchen ohne Ladungen
+====================================================================================================
+Kontrolle: dim su(3) = 8;  psi Automorphismus: 5.8e-15
+  Spektrum Q_0 auf C_0: [np.float64(0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)]
+  Spektrum Q_1 auf C_1: [np.float64(0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)]
+  Spektrum Q_2 auf C_2: [np.float64(0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)]
+
+T1 (a) gemeinsame Farbsinguletts in C x S (Kern aller su(3)-Erzeuger)
+  Dimension: 4;  Basisvektoren: e[0, 7, 8, 15]
+  dim span(C0 + C120 + C240) = 15
+  Singuletts im Kopienspann: Dimension 3;  Singuletts senkrecht dazu: Dimension 1: ['+1.000+0.000i*e8']
+  psi auf e8: |psi e8 - e8| = 0.0e+00;  psi auf e0: 0.0e+00
+
+T1 (b) gemeinsamer Kern ker Q0 ∩ ker Q1 ∩ ker Q2 in C x S
+  Dimension: 0
+  davon im Farbsingulett: Dimension 0
+  Q_0 e8 = +0.500+0.000i*e8 +0.000+0.167i*e15;  <e8|Q_0|e8> = 0.5000+0.0000j;  Q_0 auf span(e0,e8) bleibt drin: 0.527 (Leck)
+  Q_1 e8 = +0.500+0.000i*e8 +0.000-0.144i*e7 +0.000-0.083i*e15;  <e8|Q_1|e8> = 0.5000+0.0000j;  Q_1 auf span(e0,e8) bleibt drin: 0.527 (Leck)
+  Q_2 e8 = +0.500+0.000i*e8 +0.000+0.144i*e7 +0.000-0.083i*e15;  <e8|Q_2|e8> = 0.5000+0.0000j;  Q_2 auf span(e0,e8) bleibt drin: 0.527 (Leck)
+  Q_0 auf den 4 Singuletts: Eigenwerte [0.    -0.j 0.3333-0.j 0.6667-0.j 1.    -0.j];  Leck aus dem Singulettraum 4.1e-16
+  Q_1 auf den 4 Singuletts: Eigenwerte [0.    -0.j 0.3333-0.j 0.6667+0.j 1.    +0.j];  Leck aus dem Singulettraum 3.5e-16
+  Q_2 auf den 4 Singuletts: Eigenwerte [0.    +0.j 0.3333-0.j 0.6667+0.j 1.    +0.j];  Leck aus dem Singulettraum 3.5e-16
+
+T1 (c) Kopien-Neutrinos nu_k (Q_k = 0 auf C_k x C)
+  nu_0 = +0.707+0.000i*e0 +0.000+0.707i*e7  (Q_0 nu_0 = 7.9e-17)
+  nu_1 = +0.707+0.000i*e0 +0.000+0.612i*e15 +0.000-0.354i*e7  (Q_1 nu_1 = 1.7e-16)
+  nu_2 = +0.000-0.707i*e0 -0.612+0.000i*e15 -0.354+0.000i*e7  (Q_2 nu_2 = 1.1e-16)
+  |<nu_a|nu_b>| = [[1.0, 0.25, 0.25], [0.25, 1.0, 0.25], [0.25, 0.25, 1.0]]
+  e8 senkrecht auf allen nu_k: [np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+
+T1 (d) Ladung des kopienfremden Singuletts e8 unter allen Q_k
+  Q_0: Anteil von Q_k e8 an e8: 0.5000;  |Q_k e8| = 0.5270
+  Q_1: Anteil von Q_k e8 an e8: 0.5000;  |Q_k e8| = 0.5270
+  Q_2: Anteil von Q_k e8 an e8: 0.5000;  |Q_k e8| = 0.5270
+  e8 ist Eigenvektor eines Q_k: [False, False, False]
+
+T2 Kopplung an die Kopien-Neutrinos
+  s = e8 , O = G     : |<nu_k|O|s>| = [np.float64(1.06066), np.float64(1.06066), np.float64(1.06066)]
+  s = e8 , O = L(e8) : |<nu_k|O|s>| = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]
+  s = e8 , O = R(e8) : |<nu_k|O|s>| = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]
+  s = e8 , O = psi   : |<nu_k|O|s>| = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  s = e8: G s = +1.500+0.000i*e0;  Eigenvektor von G: False
+  G auf span(e0, e8): G e0 = -1.500+0.000i*e8;  G e8 = +1.500+0.000i*e0;  G^2 auf e0: -2.250+0.000i*e0
+
+T3 Seesaw-Rang: ein Singulett (m_D 3x1), leichte Matrix m = -m_D m_D^T / M
+  Rang der leichten Matrix: {np.int64(1): np.int64(1000)}  (1000 Zufallsfaelle)
+  1 Singulett(e): maximaler Rang 1, nichtverschwindende leichte Massen hoechstens 1
+  2 Singulett(e): maximaler Rang 2, nichtverschwindende leichte Massen hoechstens 2
+  3 Singulett(e): maximaler Rang 3, nichtverschwindende leichte Massen hoechstens 3
+  H227: m1, m2, m3 = 0.379, 8.808, 50.11 meV, alle ungleich null -> braucht Rang 3
+  Ein Singulett mit Seesaw: zwei leichte Massen exakt null; Sigma = m3 allein; normale Ordnung verlangt m2 >= sqrt(dm21^2) = 8,6 meV -> unvertraeglich
+
+T4 Fenster fuer ein steriles Neutrino (Bericht, Literaturwerte aus dem Gedaechtnis)
+  voll thermalisiert, leicht (< 1 eV)                     -> N_eff ~ 4,04 gegen 2,99 +- 0,17: 6,2 sigma
+  Kurzbasis, m_s ~ 1 eV, |U_e4|^2 ~ 0,01                  -> Sigma m > 1000 meV gegen < 64,2 meV, falls thermalisiert; Verschwinden-Messungen in Spannung
+  keV, Dodelson-Widrow als ganze DM                       -> durch Roentgen- und Lyman-alpha-Grenzen ausgeschlossen
+  7,1 keV, sin^2 2theta ~ 1e-11..1e-10 (3,5-keV-Linie)    -> umstritten; nur mit anderer Produktion als DM
+  schwer (GeV bis 1e15 GeV), Seesaw                       -> unbeschraenkt durch Kosmologie bei kleiner Mischung; Rang-Argument T3 verlangt >= 3 Singuletts fuer H227
+
+Ende k567
