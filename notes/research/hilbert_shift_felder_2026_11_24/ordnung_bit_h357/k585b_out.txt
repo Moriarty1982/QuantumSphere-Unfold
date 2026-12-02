@@ -1,0 +1,21 @@
+k585b: Gegenprobe zu k585 (Test H357), Wolfram Language (Werkzeug WolframLanguageEvaluator), 02.12.2026. Ein Lauf.
+(Im Lauf stand zusaetzlich ein RootApproximant-Versuch fuer cos 3 delta*; er gab ein Polynom 23. Grades ohne Aussage und ist
+im Skript gestrichen.)
+
+Reihenfolge der Massen bei 50 Grad (k-Indizes aufsteigend): {1, 2, 0} ; Werte {3.644429733021244, 0.15423565950583268, 2.2013346074729236}
+delta* = 53.124375483357041860 Grad ; 60 Grad - delta* = 6.8756245166429581402
+Spiegelgrenze 120 Grad - delta* = 66.8756245166
+cos delta* = 0.60007995920372332454
+gap(d) exakt: (3*(20*Sqrt[2]*Cos[d] + 16*Cos[2*d] + Cos[4*d] - 2*Sqrt[3]*(10*Sqrt[2] - 15*Cos[d] + Cos[3*d])*Sin[d]))/4
+Vorzeichen gap bei 30, 15, 55, 60 Grad: {1, 1, -1, -1}
+char. Polynom Nhat: -1 + 2*b^2 + 2*b^2*cc + cc^2 + 3*x - 2*b^2*x - cc^2*x - 3*x^2 + x^3
+char. Polynom minus Produkt (mit l1+l2+l3 = 3): 0
+Eigenwerte Nhat allgemein: {1 + cc, (2 - cc - Sqrt[8*b^2 + cc^2])/2, (2 - cc + Sqrt[8*b^2 + cc^2])/2}
+b^2 bei 53.2, 55, 60, 65, 66.8 Grad: {-0.2359805002892731, -0.24240387650610404, -0.25000000000000006, -0.24240387650610404, -0.2359805002892733}
+Bereiche mit b^2 >= 0 (Grad, auf 1 Grad): {{0., 30.}, {90., 150.}, {210., 270.}, {330., 360.}}
+Meldungen: {}
+
+Vergleich mit k585_out.txt: Grenzen 53.12438 und 66.87562 Grad gleich; Eigenwerte von Nhat = Wurzeln symbolisch bestaetigt
+(Nullrest exakt); Anteil mit b^2 >= 0 gleich 1/2 (k585: 0.5001 auf dem Raster).
+Nicht nachgerechnet: Teil C (Mischung in den 9 Faellen; dafuer steht die Gegenprobe k574b aus H347).
+Hinweis: cos delta* = 0.60008 ist nicht 3/5 (Abweichung 8e-5).

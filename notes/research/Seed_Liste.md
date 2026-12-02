@@ -6,7 +6,7 @@ einer Setzung senkt die Zahl nicht. Die Liste wird hier fortgeschrieben; Änderu
 Quelle des ersten Stands: `hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md`.
 Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten (vier freie Kopplungen, H192–H204).
 
-## Stand 02.12.2026 (nach H347): 7 Zahlen, 3 Bits, 10 strukturelle Setzungen
+## Stand 02.12.2026 (nach H357): 7 Zahlen, 2 Bits, 11 strukturelle Setzungen
 
 ### Zahlen (7)
 
@@ -20,15 +20,14 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | Z6 | Skala der geladenen Leptonen | m_τ | reine Messzahl |
 | Z7 | Skala der Neutrinos | Δm²₃₁ | reine Messzahl |
 
-### Bits (3)
+### Bits (2)
 
 | Nr. | Eintrag | Status |
 |---|---|---|
 | B1 | Ebene | gesetzt; von (θ₁₂, θ₁₃) verlangt (ohne Ebene 2,48 σ) |
 | B2 | Zweig (s_b zusammen mit a → 180° − a; Vorzeichen von δ_CP) | gesetzt über drei Setzungen (H325); Daten ziehen sin δ < 0 schwach vor |
-| B3 | Ordnung der Neutrinomassen | folgt in H227 aus der Lesart; als Bit geführt, bis das geprüft ist |
 
-### Strukturelle Setzungen (10)
+### Strukturelle Setzungen (11)
 
 | Nr. | Eintrag | Fundstelle |
 |---|---|---|
@@ -41,8 +40,18 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | S7 | positive Frequenz | H325, H343 |
 | S8 | ℂ-lineares Wörterbuch | H295, H342 |
 | S9 | S1 aus H125 (J_CKM > 0 ⇔ sin δ_PMNS < 0) | H125 |
-| S10 | Gewichte des HC | H345 (offen, ob sie aus der Feldgleichung folgen) |
+| S10 | Gewichte des HC | H345 (offen, ob sie aus der Feldgleichung folgen); H356 |
+| S11 | N̂ reell aus den Brannen-Wurzeln gebaut | H173; legt mit S3 den Zweig π/6 − φ fest (H245); zu prüfen, ob es mit S4 zusammenfällt |
 
 ## Änderungen
 
 - 02.12.2026, H347: erster Stand.
+- 02.12.2026, H357 (trägt): **B3 (Ordnung der Neutrinomassen) gestrichen.** Die normale Ordnung folgt aus Z2, Z3 (Größenordnung), S3 und
+  dem Bau von N̂; invertiert wäre die Brannen-Form nur nahe δ = 60°, 180°, 300°. Im selben Schritt **S11 nachgetragen** (N̂ reell, H173):
+  keine neue Setzung, sie fehlte in der ersten Fassung.
+
+## Gestrichene Einträge
+
+| Nr. | Eintrag | gestrichen durch |
+|---|---|---|
+| B3 | Ordnung der Neutrinomassen | H357, `hilbert_shift_felder_2026_11_24/ordnung_bit_h357/` |

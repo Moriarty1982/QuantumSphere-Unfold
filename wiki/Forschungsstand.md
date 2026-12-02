@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### Seed-Liste: Die Ordnung der Neutrinomassen ist keine eigene Wahl (02.12.2026, Test H357/k585)
+**Trägt** (Vorab bee0dc7; am Registerpunkt nicht blind). Erster Test nach dem Maßstab „senkt er die Seed-Liste?“.
+- Bei K = ⅔ ist die Brannen-Form nur in drei Fenstern von je 13,75° um δ = 60°, 180°, 300° invertiert geordnet (Grenzen 53,1244° und 66,8756°). Beide Bäume mit Versatz ±φ sind normal; die nächste Grenze liegt 10,2 φ vom Re-Baum. Für kein K zwischen ⅓ und 1 wechselt die Ordnung am Punkt π/6 − φ.
+- Die Eigenwerte von N̂ sind exakt die Brannen-Wurzeln (Polynom-Identität), also gehört jede Mischungsspalte fest zu ihrer Masse. In allen 8 Vorzeichen-Kombinationen, die θ₁₂ und θ₁₃ treffen, sitzt der kleinste Elektron-Anteil bei der größten Masse.
+- Nachträglich: In den invertierten Fenstern gibt es kein reelles N̂ (b² < 0); reell ist es nur innerhalb von 30° um 0°, 120°, 240°.
+- **Seed-Liste:** Das Bit „Ordnung“ fällt weg (3 → 2 Bits). Nachgetragen ist die Setzung „N̂ reell“ (H173), die in der ersten Fassung fehlte. Stand: 7 Zahlen, 2 Bits, 11 Setzungen. Eine gemessene invertierte Ordnung träfe damit die Bäume oder die Brannen-Form, nicht ein Bit. Register unverändert.
+  [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/ordnung_bit_h357/Ergebnis_H357_Ordnung_Bit.md), [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
+
 ### OP1: Ist die zweite Zählregel der Hilbert-Shift des HC? (02.12.2026, Test H356/k584)
 **Trägt teilweise** (Vorab 80bc5b2a; Teil A nicht blind, Teile B und C blind; Python mit Qiskit und Wolfram stimmen überein). Frage des Autors nach H355.
 - Die glatte Fassung der Zählregel (Fläche j + ½) ist exakt die Kette des fairen HC: Der Term 2·x^(k+1) für Spin j = k/2 ist die Wahrscheinlichkeit, dass k + 1 Ausgänge in Folge gleich sind, die 2 vorn zählt die zwei Ausgänge. Die Summe ist genau dann 1, wenn x = ½ ist, also beim fairen HC (erster Stoß aus HS(0), H324). Das ist der Hopf-Wert γ = 2.
