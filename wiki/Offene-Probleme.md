@@ -493,6 +493,12 @@ Die Zählregel des Registers mit Casimir-Fläche ist keine HC-Kette (Totalvariat
 OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zaehlregel_hc_shift_h356/Ergebnis_H356_Zaehlregel_HC_Shift.md)
 
+**Schiefer erster Stoß, H358 (02.12.2026, widerlegt):** Der erste Term 2^(1−γ_L) = 0,549 der Zählregel ist kein schiefer erster
+Stoß, sondern die Rückwirkung der höheren Spins (Casimir-Fläche größer als glatte, γ_L < 2). Seine Nähe zu β_sym (−0,045 %) ist
+keine Identität. Ein rückwärts eingestellter Seed trifft β nur mit Parametern ohne Lesart; die vorab festgelegte Kontrolle wird nicht
+getroffen. Register unverändert; OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/erster_stoss_schief_h358/Ergebnis_H358_Erster_Stoss_Schief.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,

@@ -1,0 +1,63 @@
+k586 / H358: schiefer erster Stoss bei sonst fairer Kette
+======================================================================
+gamma_L = 1.864699764609, beta_sym = 0.5494056409745, p_1 = 2^(1-gamma_L) = 0.5491606793569
+
+Nicht blind (vorab bekannt): Abstaende des ersten Terms
+   p_1         0.5491606794   Lage im m_W-Fenster (linear in beta, H271): -1.52 sigma
+   beta_sym    0.549405641   Lage im m_W-Fenster (linear in beta, H271): -0.132 sigma
+   (1/2) ln 3  0.5493061443   Lage im m_W-Fenster (linear in beta, H271): -0.694 sigma
+   p_1 - beta_sym = -0.000244962 (relativ -0.0004459);  p_1 - (1/2) ln 3 = -0.000145465
+
+Teil A (nicht blind, exakt)
+c_k^2 - a_k^2 = (k - 1)*(k + 3)/12   -> 0 bei k = 1, > 0 fuer k >= 2
+Werte k = 1..5: ['0', '5/12', '1', '7/4', '8/3']
+Bei gamma = 2: erster Term 1/2 in beiden Fassungen; Schwanz glatt = 0.5, Schwanz Casimir = 0.3693359698
+Summe Casimir bei gamma = 2: 0.8693359698 < 1  -> gamma muss sinken; gamma_L = 1.864699765 < 2, p_1 = 0.5491606794 > 1/2
+Nur Spin 1/2 gezaehlt (Schwanz gestrichen): 2^(1-gamma) = 1 -> gamma = 1; nur k = 1 und Schwanz glatt: gamma = 2.
+
+Teil B (blind): Modell 'erster Schritt p_1, Rest fair'
+q_2..q_5: ['0.22541966', '0.11270983', '0.056354915', '0.028177458']   p_2..p_5: ['0.24231541', '0.1111365', '0.051682963', '0.024194749']
+Totalvariation = 0.0168957;  Schwelle 1e-3 -> NICHT erfuellt
+Massstab (zaehlt nicht): freies Verhaeltnis r = 0.4625, TV = 0.00110218
+
+Teil C (blind): Katalog des Bestands fuer einen schiefen ersten Schritt, Ziel p_1
+   beta_sym (nicht blind)       0.549405641   relativ 0.0004461
+   1/gamma_L                    0.536279362   relativ 0.02346
+   2 beta^2                     0.6036931167   relativ 0.0993
+   (1 + 1/gamma_L * 1/gamma_L)/2 0.643797777   relativ 0.1723
+   (1 + beta * 1/gamma_L)/2     0.6473174533   relativ 0.1787
+   (1 + 1/gamma_L * beta)/2     0.6473174533   relativ 0.1787
+   (1 + beta * beta)/2          0.6509232792   relativ 0.1853
+   1 - beta^2                   0.6981534417   relativ 0.2713
+   (1 + 2b/(1+b^2) * 1/gamma_L)/2 0.7263207632   relativ 0.3226
+   (1 + 2b/(1+b^2) * beta)/2    0.731860319   relativ 0.3327
+   (1 + 1/gamma_L * 1)/2        0.768139681   relativ 0.3988
+   (1 + beta * 1)/2             0.7747028205   relativ 0.4107
+   (1 + 2b/(1+b^2) * 1)/2       0.9220202738   relativ 0.679
+Identitaetskandidaten (relativ <= 1e-6): keine
+Eintraege im Abstand <= 4,5e-4 ohne beta_sym: 0 von 12
+
+Teil D (blind): beide Bedingungen zugleich
+selbstkonsistent g = 1.86429322, Wert 2^(1-g) = beta(g) = 0.5493154519
+Summe der Casimir-Regel dort = 1.000428277, Abweichung von 1: 0.0004283;  Schwelle 1e-6 -> NICHT vertraeglich
+gamma_L - g = 0.000406544
+
+Teil E (Rueckwaertsbestimmung / Anpassung; Vorab_H358_Nachtrag_Seed.md)
+Ausgang (Register): 1/<c> = 0.6581501114 gegen artanh(1/sqrt3) = 0.6584789485, relativ -0.0004994
+V1: w_1 = 2.000892131 (w_1 - 2 = 0.000892131); Summe = 1.000244962 (Defekt 0.000244962)
+V2: gamma = 1.8652435293 (gamma - gamma_L = 0.000543765), beta = 0.549526208289, w_1 = 2.002085689 (w_1 - 2 = 0.00208569)
+    Lage beta im m_W-Fenster: 0.549 sigma; 1-sigma-Fenster: ja
+    K-b: 1/<c> = 0.6583752081, relativ -0.0001575
+V3: gleiche gamma, beta; c_1' = 0.999193819484 (1 - c_1' = 0.000806181)
+    K-b: 1/<c> = 0.6585672935, relativ 0.0001342
+V4 (nicht blind): gamma = 1.86429322, beta = 0.5493154519 (Lage -0.642 sigma); beta - (1/2) ln 3 = 9.308e-6
+    K-b: 1/<c> = 0.6435644722, relativ -0.02265
+V5: m_1 = 0.09881128195, eps_1 = 0.049567383
+K-b getroffen (|relativ| <= 5e-5): {'V2': False, 'V3': False, 'V4': False}
+K-a: naechster Katalogeintrag je Parameter (Treffer bei relativ <= 1e-3)
+   V1 w_1-2           0.00089213094   naechster: gamma_T^2    0.016226689   relativ 0.945   -
+   V2 w_1-2           0.0020856895   naechster: gamma_T^2    0.016226689   relativ 0.8715   -
+   V3 1-c_1'          0.00080618052   naechster: gamma_T^2    0.016226689   relativ 0.9503   -
+   V2 gamma-gamma_L   0.00054376469   naechster: gamma_T^2    0.016226689   relativ 0.9665   -
+   V5 m_1             0.098811282   naechster: beta^2^2     0.091111345   relativ 0.08451   -
+   V5 eps_1           0.049567383   naechster: beta^2^2     0.091111345   relativ 0.456   -

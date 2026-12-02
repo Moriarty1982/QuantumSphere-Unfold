@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Schiefer erster Stoß bei sonst fairer Kette? (02.12.2026, Test H358/k586)
+**Widerlegt** (Vorab 69ad8d5f, Nachtrag e2b98eaf; Nähe des ersten Terms zu β_sym nachträglich bemerkt, nicht blind; Python und Wolfram stimmen überein). Fragen des Autors nach H356.
+- Der erste Term der Zählregel des Registers ist 2^(1−γ_L) = 0,5491607. Abstand zu β_sym −0,000245 (−0,045 %), zu ½ ln 3 −0,000145; Lage im Fenster der W-Masse −1,47σ (β_sym −0,13σ, ½ ln 3 −0,68σ). Keine Identität (r67.4a).
+- Der erste Term ist ½ genau bei γ = 2. Ab Spin 1 ist die Casimir-Fläche größer als die glatte (c_k² − a_k² = (k − 1)(k + 3)/12); die Schlussbedingung drückt γ deshalb auf 1,8647, und der erste Term steigt auf 0,549. Er ist die Rückwirkung der höheren Spins, kein schiefer erster Schritt.
+- Das Modell „erster Schritt schief, Rest fair“ verfehlt die Casimir-Verteilung (Totalvariation 0,017, Schwelle 10⁻³). Der Bestand liefert keinen Wert für einen schiefen ersten Schritt (13 Einträge, nächster 2,3 % daneben); der erste Stoß aus HS(0) ist exakt ½ : ½ (H324).
+- Seed rückwärts eingestellt (Anpassung, Parameter gesetzt): Mit Gewicht 2,0021 oder Fläche 0,99919 nur beim ersten Schritt trifft der erste Term β bei erhaltenem Schluss; dann β = 0,549526 (+0,55σ). Die Parameter haben keine Lesart im Bestand, und die vorab festgelegte Kontrolle (zweiter Beinahe-Treffer 1/⟨c⟩ gegen artanh(1/√3)) wird nicht getroffen (−1,6·10⁻⁴ und +1,3·10⁻⁴ gegen Schwelle 5·10⁻⁵).
+- Register unverändert, OP1 offen. Offen bleibt wie in H356 allein, warum Casimir-Fläche statt glatter Fläche. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/erster_stoss_schief_h358/Ergebnis_H358_Erster_Stoss_Schief.md)
+
 ### Seed-Liste: Die Ordnung der Neutrinomassen ist keine eigene Wahl (02.12.2026, Test H357/k585)
 **Trägt** (Vorab bee0dc7; am Registerpunkt nicht blind). Erster Test nach dem Maßstab „senkt er die Seed-Liste?“.
 - Bei K = ⅔ ist die Brannen-Form nur in drei Fenstern von je 13,75° um δ = 60°, 180°, 300° invertiert geordnet (Grenzen 53,1244° und 66,8756°). Beide Bäume mit Versatz ±φ sind normal; die nächste Grenze liegt 10,2 φ vom Re-Baum. Für kein K zwischen ⅓ und 1 wechselt die Ordnung am Punkt π/6 − φ.
