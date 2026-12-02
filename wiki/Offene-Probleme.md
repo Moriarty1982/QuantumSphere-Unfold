@@ -475,6 +475,12 @@ Zählregel und bleibt nachträglich gefunden. Gesetzt und unbegründet bleiben d
 (Alternativlesart). OP1 bleibt offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md)
 
+**Gewicht 2 der Zählregel, H355 (02.12.2026, trägt teilweise):** Das Gewicht 2 je Spin ist der Faktor 2 des Zählpostulats (C1). Mit
+glatter Fläche verlangt der Hopf-Wert genau das Gewicht 2, wenn M und T den Spin ½ gleich zählen; daraus folgen ½ = 1/γ und 3 = γ + 1
+in ½ ln 3. Von sieben Zählungen liegt nur „zwei Zustände je Spin“ im Fenster. Die Kopplung an K = 2 der Wand trägt nicht. Im Register
+bleibt das Gewicht 2 Postulat; OP1 bleibt offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,

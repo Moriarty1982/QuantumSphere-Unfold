@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Woher kommt das Gewicht 2 der Zählregel? (02.12.2026, Test H355/k583)
+**Trägt teilweise** (Vorab 14f087ad; erstes Kriterium nicht blind, Bezug zur Wand und Katalog blind; Python mit Qiskit und Wolfram stimmen überein). Fragen des Autors nach H316.
+- Das Gewicht 2 aus H316 ist der Faktor 2 des Zählpostulats (r67, C1): In beiden Zählformeln (T nur Spin ½, M alle Spins) steht vorn die 2 für die Zustände m = ±j. In der zusammengesetzten Formel Σ 2·2^(−γ c_k) = 1 tritt sie als Gewicht und als Basis auf; es ist eine Setzung.
+- Mit glatter Fläche, Gewicht w in M und u Zuständen in T verlangt der Hopf-Wert w = u(u − 1). Zählen M und T den Spin ½ gleich, bleibt nur w = 2. Die Überlapp-Schließung gibt β² = 1/(1 + w), also ebenfalls w = 2 für den Hopf-Wert.
+- Aus γ = 2 folgen das Portgewicht ½ = 1/γ und die 3 = γ + 1 in artanh ½ = ½ ln 3. Die 2, das ½ und die 3 der Wand-Lesart sind eine Zahl.
+- Die Kopplung an die Verdrehung der Wand (K = w) trägt nicht: bei w = 3/2 Abstand 0,337, bei w = 3 und 4 gibt die Wand keine Zahl zwischen 0 und 1.
+- Von sieben Zählungen (zwei Zustände je Spin, 2j + 1, vier Zustände, ein Zustand, gemischte) liegt nur „zwei Zustände je Spin“ im Fenster der W-Masse. Das ist die Zählung eines masselosen Zustands mit zwei Helizitäten; in der Qubit-Lesart sind es die zwei unverschränkten Zustände.
+- Gesetzt bleiben der Hopf-Wert als Ziel, die gleiche Zählung in M und T und die glatte Fläche; im Register (Casimir-Fläche) bleibt das Gewicht 2 Postulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md)
+
 ### Companion-Runde v5-r05 (02.12.2026): Register v5.9.0, Version v5.9.0 veröffentlicht
 Runde v5-r05 ist das datierte Vorhersage-Register der nächsten Version v5.9.0 (Stand 02.12.2026), Nachfolger von r85 mit Nachtrag r86.14. Keine Rechnung.
 - **Alle 27 Vorhersagezeilen von v5.8.0 bleiben unverändert**, auch jede Abhängigkeitszeile (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).

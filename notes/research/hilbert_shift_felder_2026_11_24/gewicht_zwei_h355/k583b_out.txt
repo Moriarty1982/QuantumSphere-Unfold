@@ -1,0 +1,45 @@
+k583b / H355: Gegenprobe (Wolfram Language, Auswertung am 02.12.2026 ueber den Wolfram-Dienst; Zahlen auf die gezeigten Stellen gekuerzt)
+
+Warnungen des Laufs (keine Fehler):
+  Symbol::undefined2: Warning: Global symbols "W, B, ..." are undefined.   (Hinweis des Dienstes auf die Parameternamen W, B)
+
+Berichtigung: Im ersten Lauf stand in der Zeile "A: mit w = u" ein falsch von Hand eingesetzter Ausdruck (u^2/(u^2 (1 - 1/u))),
+der die leere Loesungsmenge gab. Die Zeile wurde durch die Einsetzung in die Summenformel ersetzt und einzeln neu ausgewertet;
+alle anderen Zeilen stammen aus dem ersten Lauf und sind unveraendert.
+
+Rueckgabewerte:
+A: Summe glatt = -(q^2 w)/(-1 + q)
+A: gamma = 2 (q = 1/u) verlangt w = (-1 + u) u
+A: mit w = u: Summe = 1/(u - 1); Loesung u = 2            (einzeln neu ausgewertet)
+A: Ueberlapp: beta^2 = 1/(1 + w); Hopf bei w = 2
+B1 V1 {gs, gC, betaB, Tiefe, D}:
+  w = 3/2: 2.9616126, 2.7384013, 0.68191785, 0.35144214, +0.33047571
+  w = 3:   1.5184887, 1.4314498, 0.42124281, 0.79024799, -0.36900518
+  w = 4:   1.3570186, 1.2884291, 0.35501833, 0.94368241, -0.58866408
+B1 V2:
+  w = 3/2: 1.7324323, 1.6018621, 0.48095711, 0.65828826, -0.17733115
+  w = 3:   2.4067477, 2.2687943, 0.62301975, 0.44223882, +0.18078094
+  w = 4:   2.7140373, 2.5768581, 0.66396541, 0.38663397, +0.27733144
+B1 V3:
+  w = 3/2: 3.4190226, 3.1877253, 0.72278196, 0.30127748, +0.42150447
+  w = 3:   1.2618595, 1.1764946, 0.28476517, 1.0780672, -0.79330204
+  w = 4:   gamma_s = 1, gamma_C = 0.93234988 (kein beta, keine Tiefe)
+B1 Steigungen bei 2 (V1, V2, V3): -0.513635, +0.265597, -0.779232
+B1 Nullstellen (V1, V2, V3): 2.000193727, 1.999625453, 2.000127687
+B2 {betaB, Tiefe, Zahl der Wand, D_K}:
+  w = 3/2: 0.68191785, 0.35144214, 0.34524582, +0.33667203
+  w = 2:   0.54940564, 0.54930614, 0.54930614, +0.0000994966
+  w = 3:   0.42124281, 0.79024799, 1.0897542, -0.66851139
+  w = 4:   0.35501833, 0.94368241, -9.0499595, +9.4049778
+B2 Steigung D_K bei 2: -0.568884
+C Z1..Z7 {gamma_C, beta_B, gamma_glatt, beta_glatt}:
+  Z1: 1.86469976, 0.549405641, 2, 0.577350269
+  Z2: 2.15150104, 0.604468174, 2.33597406, 0.632830905
+  Z3: 2.57685811, 0.663965405, 2.71403727, 0.679339711
+  Z4: 1.28842905, 0.355018330, 1.35701864, 0.389192028
+  Z5: 1.26849326, 0.344031290, 1.38848383, 0.403297305
+  Z6: 2.00758747, 0.578804963, 2.17352230, 0.608099850
+  Z7: 2.05145815, 0.587005657, 2.21606565, 0.614916375
+D Produktzustaende fuer 2j = 2..6: 2, 2, 2, 2, 2   (eigene Rechnung ohne Qiskit: Dichtematrix eines Qubits aus den Dicke-Zustaenden)
+
+Vergleich mit k583_out.txt: alle Zahlen stimmen auf die gezeigten Stellen.
