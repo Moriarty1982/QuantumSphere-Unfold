@@ -2,6 +2,13 @@
 
 ## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
 
+- **H343 (k570, k570b; Vorab 31e2083, überwiegend nicht blind; PR #572 gemergt, 02.12.2026; Thread „Vorzeichen“): widerlegt nach der
+  Vorab-Regel** (K1, K2 zu grob gefasst). Anlass Autor: „t müsste die zeit sein, dann ist halt die frage wie zeit fließen kann“. Exakt:
+  Strom längs des Flusses von G = c·z (Port-Größe z), null im reellen Feld; Phasenrate im Mittel c·sign(z); HC als Pfeil
+  (E|z′| − |z| = max(m − |z|, 0), strikt z² und Entropie), in beiden Zweigen gleich; Vorzeichen von δ_CP nur relativ zur eigenen
+  Zeit-Einheit; i der Ladung ≠ R(e₈). „Fluss von G = Zeit“ bleibt Setzung. Register und H125 unverändert. Weggabel beim Autor
+  (Empfehlung: Strang Zeit/Vorzeichen anhalten). Artikel nicht berührt. Ordner `.../zeit_fliessen_h343/`.
+  **Nächste freie Nummern: H344, k571.**
 - **H342 (k569, k569b; Vorab e3f0f5a, teilweise nicht blind; PR #571 gemergt, 02.12.2026; Thread „Vorzeichen“): widerlegt.** In 𝕊 schließen
   sich das Kopien-Wörterbuch der Mischung und das Dixon-Wörterbuch aus (je su(3) aus G₂ nur eine farblose Richtung; Mischungsfelder sind
   Farbtripletts; keine su(3) neben Familie + g; kein Generationsindex neben Farbe + Familie). Ergebnis-Notiz mit Zuordnung der Befunde zu den
