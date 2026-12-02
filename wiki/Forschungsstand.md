@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP1: Tragen die Kern-Moden den Spin k/2 in jeder Dimension? (02.12.2026, Test H364/k592)
+**Trägt teilweise** (Vorab 98afbf7e; blind bis auf Dimension 4; Python, Wolfram exakt für das Standardmuster). Auftrag des Autors nach H363: „weiter“ (warum S³ und nicht S⁷, S¹⁵).
+- Im Standardmuster schließen ½L(e), ½L(u) und ihr Kommutator für jede Basis-Einheit u zu einer su(2), in Dimension 8 und 16 (auch mit R). Es ist die su(2) zweier antikommutierender Einheiten; deshalb schließt sie auch bei den Sedenionen.
+- Unter jeder dieser su(2) tragen die zwei Kern-Moden w₀^k exakt den Spin k/2, also die Casimir-Fläche des Registers, in Dimension 4, 8 und 16. Lesart: Stufe k = k gleiche Quanten im Kern-Zustand. Die Setzung „M zählt auf der Stufe HS(2)“ aus H363 ist damit nicht nötig; die Werte 0,5854 und 0,6061 gehörten zum Laplace-Operator der ganzen Sphäre, nicht zum Spin.
+- Kontrollen: In Mustern mit Spiegel-Stufen geben nur die u mit u² = −1 eine su(2) (deshalb kein volles „trägt“). Eine Richtungs-Mode trägt ebenfalls reinen Spin k/2; die Auswahl der zwei Moden kommt allein aus G. Unter einer su(2) ohne e ist die Kern-Mode kein reiner Spin.
+- Bilanz H360 bis H364 (fünfmal „trägt teilweise“): Alle drei Teile der Zählregel haben einen Träger im Modell, keiner ist begründet. Gesetzt bleiben, dass nur die zwei Moden größter G-Ladung zählen und dass die Fläche der Casimir ist. Empfehlung an den Autor: Strang anhalten. Seed-Liste: Zahl gleich. Register unverändert, OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_moden_spin_h364/Ergebnis_H364_Kern_Moden_Spin.md)
+
 ### OP1: Wählt G auf der Sphäre genau zwei Moden je Stufe aus? (02.12.2026, Test H363/k591)
 **Trägt teilweise** (Vorab de8bd1f0; Abzählung nicht blind, Mustertabelle und Zählungen blind; Python und Wolfram stimmen überein, eine Wolfram-Zeile lief nicht durch). Auftrag des Autors nach H362: „weiter“.
 - Der Erzeuger G = −½L(e) − R(e) der Feldgleichung bewegt die Einheitssphäre der Wandalgebra. Seine Ladungen: 3/2 einfach (Kern-Ebene span{1, e}), ½ für die Richtungen. Auf jeder Stufe k haben genau zwei Moden die größte Ladung 3k/2: die k-te Potenz der Kern-Koordinate und ihr Konjugiertes. Das gilt in Dimension 4, 8 und 16 und in allen 14 Wandmustern mit Verdrehung.

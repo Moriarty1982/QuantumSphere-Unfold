@@ -32,7 +32,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | Nr. | Eintrag | Fundstelle |
 |---|---|---|
 | S1 | Frame-Gleichberechtigung (Tausch J) | Postulat |
-| S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche, alle Spins) | Postulat; H316, H355; H360: Casimir = Betrag von ½ + (j+½)J; H361: der Turm trägt Spins nur bis 3, die Leiter aller Spins ist Teil des Postulats; H362: Leiter und Casimir-Fläche sind die Laplace-Moden der Hopf-Sphäre S³, gesetzt bleiben das Modenbild, das Gewicht 2 (ein Faser-Sektor, m = ±j) und der fehlende Krümmungsterm; H363: G zeichnet je Stufe genau zwei Moden aus (größte Ladung, Kern-Ebene), gesetzt bleiben die Regel „nur diese zählen“ und die Stufe HS(2) |
+| S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche, alle Spins) | Postulat; H316, H355; H360: Casimir = Betrag von ½ + (j+½)J; H361: der Turm trägt Spins nur bis 3, die Leiter aller Spins ist Teil des Postulats; H362: Leiter und Casimir-Fläche sind die Laplace-Moden der Hopf-Sphäre S³, gesetzt bleiben das Modenbild, das Gewicht 2 (ein Faser-Sektor, m = ±j) und der fehlende Krümmungsterm; H363: G zeichnet je Stufe genau zwei Moden aus (größte Ladung, Kern-Ebene), gesetzt bleiben die Regel „nur diese zählen“ und die Stufe HS(2); H364: die Stufe ist nicht nötig, die Kern-Moden tragen in Dimension 4, 8, 16 den Spin k/2 unter jeder su(2) durch L(e); gesetzt bleiben C1 (nur diese Moden) und C2 (Fläche = Casimir) |
 | S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273 |
 | S4 | Lage „keine Gerade“ ⇔ SÂ | H295 |
 | S5 | Hand von G = Hand von D_θ | H345 |
@@ -63,6 +63,11 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 02.12.2026, H363 (trägt teilweise): **Zahl gleich.** S2 mit Notiz: G hat auf jeder Stufe der Sphäre genau zwei Moden größter
   Ladung (Potenzen der Kern-Koordinate und ihr Konjugiertes), unabhängig von der Hand von G. Gesetzt bleiben die Regel, dass nur
   diese zählen, und dass die Zählung auf der S³ der Stufe HS(2) läuft (auf S⁷ und S¹⁵ liegt sie außerhalb des Fensters).
+
+- 02.12.2026, H364 (trägt teilweise): **Zahl gleich.** Die Notiz „Stufe HS(2)“ aus H363 entfällt: Die Kern-Moden w₀^k tragen in
+  Dimension 4, 8 und 16 unter jeder su(2) durch L(e) oder R(e) den Spin k/2 (k Quanten im Kern-Zustand). Gesetzt bleiben C1 (nur die
+  zwei Moden größter G-Ladung zählen) und C2 (die Fläche ist der Casimir). Bilanz H360 bis H364 in der Ergebnis-Notiz; Empfehlung:
+  Strang anhalten.
 
 ## Gestrichene Einträge
 
