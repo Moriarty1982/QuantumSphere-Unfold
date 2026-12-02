@@ -10,3 +10,4 @@ Schicht gleich, kein inneres Minimum des Abstands zur Hopf-Richtung).
 | `k580_test_h353.py`, `k580_out.txt` | Hauptrechnung Python |
 | `k580b_gegenprobe.wl`, `k580b_out.txt` | Gegenprobe Wolfram |
 | `Ergebnis_H353_Hopf_Schicht.md` | Ergebnis |
+| `Bilanz_H348_H353_und_Erkundung_k581.md`, `k581_erkundung_drehung_ring.py`, `k581_out.txt` | Bilanz der Setzungen H348–H353; Rückwärtssuche, nachträglicher Kandidat 1/β = 2 − arctan(3/√2)/(2π) (β = 0,5494175, nicht als Befund) |
