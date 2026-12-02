@@ -1,0 +1,56 @@
+=== Vorbereitung ===
+Leptonblock [0, 7, 8, 15]; Bildraeume V_c = H_n e_c: [(1, 6, 9, 14), (2, 5, 10, 13), (3, 4, 11, 12)]; paarweise disjunkt, Summe = farbiger Block: True
+[R7, R8] = lambda R15 auf Leptonblock: lambda = -2.0 (Rest 0.0e+00)
+[R7, R8] = lambda R15 auf farbig: lambda = +2.0 (Rest 0.0e+00)
+  Bildraum V_1 (1, 6, 9, 14): fest unter R7, R8, R15: True, lambda = +2.0
+  Bildraum V_2 (2, 5, 10, 13): fest unter R7, R8, R15: True, lambda = +2.0
+  Bildraum V_3 (3, 4, 11, 12): fest unter R7, R8, R15: True, lambda = +2.0
+
+=== Teil A: Lage der Generationsfelder U_k = cos(phi) n_k + sin(phi) n_k e8 ===
+n e8 fuer n = e1..e7: Index [9, 10, 11, 12, 13, 14, 15], Vorzeichen [1, 1, 1, 1, 1, 1, 1]  (U_k liegt in span(e_a, e_(a+8)), also im Block und Bildraum von e_a)
+Lage (N) keine Gerade: 1344 Faelle; mit e7 (eine Generation im Leptonblock): 576; ohne e7, je eine Generation je Bildraum: 192; ohne e7, zwei Generationen in einem Bildraum: 576
+Lage (G) Gerade: 336 Faelle; mit e7 (eine Generation im Leptonblock): 144; ohne e7, je eine Generation je Bildraum: 192; ohne e7, zwei Generationen in einem Bildraum: 0
+Lage (N): g-feste Achse je Fall (mit allen Vorzeichen): {1: 192, 2: 192, 3: 192, 4: 192, 5: 192, 6: 192, 7: 192}; g laesst e7 fest in 192 Faellen, alle mit je einer Generation je Bildraum (Gleichheit der Mengen: True)
+
+=== Teil B: g, psi, Theta gegen die Familie ===
+g: e1 -> e2 -> e4 -> e1; Automorphismus von S (Rest 0.0e+00); g^3 = 1: 0.0e+00; Bilder: e1->+e2, e2->+e4, e3->+e6, e4->+e1, e5->-e3, e6->-e5, e7->+e7
+g vertauscht mit R7, R8, R15: ['0.0e+00', '0.0e+00', '0.0e+00']; mit L7, L8, L15: ['0.0e+00', '0.0e+00', '0.0e+00']; mit G: 0.0e+00
+g bildet die Bildraeume ab: V_1, V_2, V_3 -> ['V_2', 'V_3', 'V_1'] (zyklisch: True); Leptonblock fest: 0.0e+00
+psi = S(+4pi/3): Automorphismus (Rest 6.7e-16), Kern fest (7.6e-16), Phase der Richtungen bezueglich I = R8: -120.0 Grad; Familie Lepton: Drehung 7->15 um -120.0 Grad (Rest 1.8e-16); Familie farbig: Drehung 7->15 um -120.0 Grad (Rest 3.8e-16)
+psi = S(-4pi/3): Automorphismus (Rest 6.7e-16), Kern fest (7.6e-16), Phase der Richtungen bezueglich I = R8: +120.0 Grad; Familie Lepton: Drehung 7->15 um +120.0 Grad (Rest 1.8e-16); Familie farbig: Drehung 7->15 um +120.0 Grad (Rest 3.8e-16)
+Theta = psi g: Ordnung 3 (3.6e-15); psi und g vertauschen (0.0e+00); Theta laesst R8 fest (1.5e-15)
+Vorzeichen-Permutations-Automorphismen von S: 2688
+  Bilder der Achse e8: [8]; Bilder der Achse e7: [1, 2, 3, 4, 5, 6, 7]
+  lassen die Achsenmenge {e7, e8, e15} fest: 384; davon mit e8 fest und e7 <-> e15: 0; davon zyklisch e7 -> e8 -> e15 (Generationswechsel als Drehung des Tripletts): 0
+
+=== Teil C: Brannen-Phase als Familien-Drehung ===
+U(phi) = exp(c phi R8) n mit c = +1 fuer alle sieben Richtungen: groesster Rest 3.0e-16; Kern: exp(phi R8) 1 = cos(phi) + sin(phi) e8: 1.6e-16
+c lambda: Generationen in V_1, V_2, V_3: ['+2', '+2', '+2']; Kern (Leptonblock): -2; Richtung e7 (Leptonblock): -2
+  Fluss S(pi/6) auf Kern 1: Familien-Drehwinkel um die 8-Achse -45.0 Grad
+  Fluss S(pi/6) auf Richtung e1 (V): Familien-Drehwinkel um die 8-Achse -15.0 Grad
+  Fluss S(pi/6) auf Richtung e2 (V): Familien-Drehwinkel um die 8-Achse -15.0 Grad
+  Fluss S(pi/6) auf Richtung e4 (V): Familien-Drehwinkel um die 8-Achse -15.0 Grad
+  Fluss S(pi/6) auf Richtung e7 (Leptonblock): Familien-Drehwinkel um die 8-Achse -15.0 Grad
+  Familien-Partner: R7 U_k(phi) liegt im selben Bildraum; Phase des Partners bezueglich I = R8 (Vektor bis aufs Vorzeichen):
+    n = e1: R7 n = +e6; Phase des Partners = -1.000 mal phi
+    n = e2: R7 n = -e5; Phase des Partners = -1.000 mal phi
+    n = e4: R7 n = +e3; Phase des Partners = -1.000 mal phi
+  R7 antivertauscht mit R8 auf beiden Bloecken: ['0.0e+00', '0.0e+00']  (R7 ist I-antilinear: Partner traegt die konjugierte Phase)
+
+=== Teil D: S1 unter der Abbildung ===
+Blockvorzeichen Sigma (H125/H326), diagonal: {'e0': 1, 'e1': -1, 'e2': -1, 'e3': -1, 'e4': -1, 'e5': -1, 'e6': -1, 'e7': 1, 'e8': 1, 'e9': -1, 'e10': -1, 'e11': -1, 'e12': -1, 'e13': -1, 'e14': -1, 'e15': 1}
+  Kern der Leptonen (1, e8): Koide-Winkel: Sigma = [1], lambda = [-2]
+  Richtungsfelder der Leptonen, Lage (N) e1, e2, e4 (Brannen-Phase, CP-Phase): Sigma = [-1], lambda = [2]
+  zweites Tripel e3, e6, e5 (H300): Sigma = [-1], lambda = [2]
+  Einzelzustand e7, e15 (H300; Ladungsrichtung): Sigma = [1], lambda = [-2]
+  Quark-Felder (H335/H336): Bildraeume V_1, V_2, V_3: Sigma = [-1], lambda = [2]
+CP-tragende Groesse der Leptonen (Richtungsfelder) und Quark-Felder: lambda = +2 und +2 -> entgegengesetzt: False
+
+=== Teil E (Bericht): Zerlegung des farbigen Blocks unter Familie x <g> ===
+Eigenwerte von g auf dem farbigen Block (reell 12): {'1': 4, 'omega': 4, 'omega^2': 4}; auf dem Leptonblock: g = 1 (0.0e+00)
+g-fester Teil des farbigen Blocks: Dimension 4; fest unter der Familie: True; enthaelt (e1 + e2 + e4)/sqrt(3): 0.0e+00
+  also: farbiger Block = (Familien-Dublett, reell 4) x (regulaere Darstellung von <g>, 3) ; Leptonblock = Familien-Dublett x (triviale Darstellung)
+  Bildraum von e1: Generationsrichtung e1, Familien-Partner R7 e1 = +e6, dazu die e8-Haelften e9, e14
+  Bildraum von e2: Generationsrichtung e2, Familien-Partner R7 e2 = -e5, dazu die e8-Haelften e10, e13
+  Bildraum von e4: Generationsrichtung e4, Familien-Partner R7 e4 = +e3, dazu die e8-Haelften e12, e11
+Lage (G), Beispielgerade e1, e2, e3: Bildraeume [1, 2, 3]
