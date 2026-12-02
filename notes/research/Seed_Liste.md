@@ -1,0 +1,48 @@
+# Seed-Liste: was das Modell zusammen als gesetzt braucht
+
+Maßstab seit H347 (Entscheidung des Autors vom 02.12.2026). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt.
+Ein Eintrag fällt nur weg, wenn er aus den übrigen hergeleitet ist (Test mit Vorab-Notiz, Urteil „trägt“). Umbenennen oder Verschieben
+einer Setzung senkt die Zahl nicht. Die Liste wird hier fortgeschrieben; Änderungen stehen unten mit Datum und Test.
+Quelle des ersten Stands: `hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md`.
+Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten (vier freie Kopplungen, H192–H204).
+
+## Stand 02.12.2026 (nach H347): 7 Zahlen, 3 Bits, 10 strukturelle Setzungen
+
+### Zahlen (7)
+
+| Nr. | Eintrag | Wert | Status |
+|---|---|---|---|
+| Z1 | β_sym | 0,5494056 | gesetzt über Zählpostulat (Z1 hängt an S2); rückwärts aus m_W +0,13 σ |
+| Z2 | K | ⅔ | gesetzt; unter dem Tausch als Lesart fest (H317, H322); rückwärts −0,43 σ |
+| Z3 | φ | 0,0395773 | reine Messzahl |
+| Z4 | λ | ⅔ | gesetzt (H261); rückwärts +0,74 σ |
+| Z5 | a₀ | 30° | gesetzt (H263); rückwärts −0,15 σ |
+| Z6 | Skala der geladenen Leptonen | m_τ | reine Messzahl |
+| Z7 | Skala der Neutrinos | Δm²₃₁ | reine Messzahl |
+
+### Bits (3)
+
+| Nr. | Eintrag | Status |
+|---|---|---|
+| B1 | Ebene | gesetzt; von (θ₁₂, θ₁₃) verlangt (ohne Ebene 2,48 σ) |
+| B2 | Zweig (s_b zusammen mit a → 180° − a; Vorzeichen von δ_CP) | gesetzt über drei Setzungen (H325); Daten ziehen sin δ < 0 schwach vor |
+| B3 | Ordnung der Neutrinomassen | folgt in H227 aus der Lesart; als Bit geführt, bis das geprüft ist |
+
+### Strukturelle Setzungen (10)
+
+| Nr. | Eintrag | Fundstelle |
+|---|---|---|
+| S1 | Frame-Gleichberechtigung (Tausch J) | Postulat |
+| S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche) | Postulat; H316, H355 |
+| S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273 |
+| S4 | Lage „keine Gerade“ ⇔ SÂ | H295 |
+| S5 | Hand von G = Hand von D_θ | H345 |
+| S6 | c ≠ 0 und „Fluss von G = Zeit“ | H343 |
+| S7 | positive Frequenz | H325, H343 |
+| S8 | ℂ-lineares Wörterbuch | H295, H342 |
+| S9 | S1 aus H125 (J_CKM > 0 ⇔ sin δ_PMNS < 0) | H125 |
+| S10 | Gewichte des HC | H345 (offen, ob sie aus der Feldgleichung folgen) |
+
+## Änderungen
+
+- 02.12.2026, H347: erster Stand.

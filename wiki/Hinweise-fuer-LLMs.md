@@ -85,6 +85,8 @@ hilft beim Nachschlagen und Formulieren; es rechnet nicht verlässlich, und sein
 
 Für eine Veröffentlichung kann der Autor Teilaufgaben an den Copilot Coding Agent geben: Runde schreiben, Physik-Paper und deutschen Preprint nachziehen, Bau und Metadaten prüfen, reservierte DOI eintragen. Jede Aufgabe hat eine Issue-Vorlage („Release 1“ bis „Release 4“) und endet in einem Draft-PR. Zenodo-Schritte, die Entscheidung über eine neue Version und Merges ohne grüne CI gibt der Autor im Chat frei (PRs mit grüner CI werden ohne Rückfrage gemergt); ausgeführt werden sie vom Hauptassistenten. Die Issues legt der Hauptassistent an und weist sie Copilot zu. Copilot rechnet nicht mit Wolfram oder MMA. Stand 22.11.2026 fehlt dem Konto die Copilot-Lizenz; bis dahin arbeiten Claude oder Codex die Vorlagen ab. Einzelheiten: `notes/anleitungen/github-einstellungen.md`.
 
+Maßstab für neue Tests ist seit dem 02.12.2026 die [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md): Jeder Test sagt vorab, welchen Eintrag er senken könnte, und danach, ob die Zahl der Einträge gesunken ist.
+
 ## Vorgehen bei Fachfragen
 
 Der [Zwischenabschluss der OP5-Rückverfolgung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/op5_reconstruction_verdict_2026_11_06.md) bündelt die sechs Prüfnotizen. Die historische Auslöschungspflicht ist als Grundlage ausgesetzt. Lokale Ausleseidentitäten, bedingte Erhaltung und die empirische Identifikation q = Ω_M(heute) sind getrennte Aussagen. Die Kaskade setzt q bereits ein; ihre Flussstabilität ist keine unabhängige Herleitung seines Werts. Die Quellenrekonstruktion nicht ohne neue Evidenz als neuen Beweis oder neue physikalische Theorie ausgeben.

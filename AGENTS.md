@@ -163,6 +163,11 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   eine Bilanz ziehen: je Runde, was gesetzt, was hergeleitet und wohin die offene Wahl gewandert ist. Dabei prüfen, ob das Ziel selbst eine
   gesetzte Eingabe ist und ob die Frage nur in einer gewählten Zerlegung entsteht; eine stillschweigend gewählte Weggabelung dem Autor vorlegen
   (Anlass: r45).
+- **Seed-Liste als Maßstab** (Entscheidung des Autors vom 02.12.2026, Anlass H347): `notes/research/Seed_Liste.md` führt, was das Modell
+  zusammen als gesetzt braucht (Zahlen, Bits, strukturelle Setzungen). Jede Vorab-Notiz nennt, welchen Eintrag der Test senken könnte, und
+  jede Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Ein Eintrag fällt nur weg, wenn er aus den
+  übrigen hergeleitet ist (Urteil „trägt“); Umbenennen zählt nicht. Die Liste im selben PR fortschreiben. Rückwärts aus Messwerten
+  bestimmte Größen heißen „rückwärts bestimmt“ und zählen nicht als Herleitung.
 - **Ehrlicher Status:** offene Probleme (OP1–OP5, C5, C6/T2) nicht als geschlossen darstellen. Die Guards stehen im
   jeweiligen Ledger der Runde.
 - **Gesamtbild zuerst:** vor inhaltlicher Arbeit `wiki/Gesamtbild.md` lesen (Mindmap, Thesen T1–T15, Dokumentkarte) und jede Einzelfrage dort einordnen.

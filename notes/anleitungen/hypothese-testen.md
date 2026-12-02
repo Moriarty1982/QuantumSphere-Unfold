@@ -62,6 +62,8 @@ Regeln:
 Commit: `HNN bestaetigt|widerlegt: <Kurzinhalt>`.
 
 ## 5. Nachtragen
+- Seed-Liste (`notes/research/Seed_Liste.md`, Maßstab seit H347): In der Vorab-Notiz steht, welchen Eintrag der Test senken könnte; in der
+  Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Bei einer Änderung die Liste im selben PR fortschreiben.
 - `llm/Uebergabe.md`: HNN-Zeile (Vorab-Hash, blind/nicht blind, kNNN, Befund, „Noch nicht auf GitHub: … → Runde rNN“);
   zuletzt vergebene Nummer.
 - Auf GitHub liegen Vorab- und Ergebnis-Notiz, Skript und Ausgabe im Ordner des Tests unter `notes/research/<thema>_hNNN/`
