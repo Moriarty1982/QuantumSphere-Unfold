@@ -33,6 +33,12 @@ keinen gemeinsamen Vorfahren mit GitHub — dort nicht arbeiten.
 Vorher prüfen, dass die Vorgängerversion auf Zenodo **veröffentlicht** ist (`https://zenodo.org/records/<id>`); von einem
 unveröffentlichten Entwurf lässt sich keine neue Version abzweigen.
 
+### 0.05. Offene Vorarbeiten vor der nächsten Veröffentlichung
+
+- **Windows-Test beschleunigen** (Auftrag des Autors vom 02.12.2026): Der Job `tests (windows-latest)` in
+  `.github/workflows/qam-batch.yml` dauert zu lange. Vor dem nächsten Release zuerst optimieren (etwa Cache für pip,
+  nur die nötigen Tests auf Windows, Teilung oder Parallelisierung), über Zweig und PR; danach diesen Punkt streichen.
+
 ### 0.1. Aussagen-Datenbank und LLM-Kontext abgleichen
 
 Vor den Metadaten die [Anleitung zur Vorbereitung der Aussagen-Datenbank und des LLM-Kontexts](zenodo-datenbank-vorbereiten.md) ausführen.
