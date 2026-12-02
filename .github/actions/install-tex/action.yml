@@ -1,0 +1,68 @@
+name: Install TeX packages (cached .deb files)
+description: >
+  Installs TeX Live and helper packages with apt on a GitHub-hosted Ubuntu runner.
+  The downloaded .deb files are kept in the Actions cache, because the download
+  from the Ubuntu mirror (often only a few hundred kB/s) is what made the
+  installation slow; unpacking and the format build take about half a minute.
+
+inputs:
+  packages:
+    description: Space-separated apt package names.
+    required: true
+  no-install-recommends:
+    description: Pass --no-install-recommends to apt-get install ("true" or "false").
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Cache key for the package list
+      id: key
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+        NO_RECOMMENDS: ${{ inputs.no-install-recommends }}
+      run: |
+        list=$(printf '%s\n' $PACKAGES | sort -u | tr '\n' ' ')
+        sum=$(printf '%s|%s' "$list" "$NO_RECOMMENDS" | sha256sum | cut -c1-16)
+        echo "prefix=apt-tex-${ImageOS:-$RUNNER_OS}-$sum-" >> "$GITHUB_OUTPUT"
+        echo "key=apt-tex-${ImageOS:-$RUNNER_OS}-$sum-${ImageVersion:-0}" >> "$GITHUB_OUTPUT"
+        echo "dir=$RUNNER_TEMP/apt-tex-archives" >> "$GITHUB_OUTPUT"
+
+    - name: Restore cached .deb files
+      id: restore
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ runner.temp }}/apt-tex-archives
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: ${{ steps.key.outputs.prefix }}
+
+    - name: apt-get install
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+        NO_RECOMMENDS: ${{ inputs.no-install-recommends }}
+        ARCHIVES: ${{ steps.key.outputs.dir }}
+      run: |
+        set -euo pipefail
+        start=$(date +%s)
+        mkdir -p "$ARCHIVES/partial"
+        cached=$(find "$ARCHIVES" -maxdepth 1 -name '*.deb' | wc -l)
+        opts=(-y -qq -o "Dir::Cache::Archives=$ARCHIVES")
+        if [[ "$NO_RECOMMENDS" == "true" ]]; then opts+=(--no-install-recommends); fi
+        sudo apt-get update -qq
+        # shellcheck disable=SC2086
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install "${opts[@]}" $PACKAGES >/dev/null
+        # Drop .deb files of superseded versions so the cache does not grow.
+        sudo apt-get autoclean -qq -o "Dir::Cache::Archives=$ARCHIVES" >/dev/null || true
+        sudo rm -f "$ARCHIVES/lock"
+        sudo chown -R "$(id -u):$(id -g)" "$ARCHIVES"
+        echo "TeX packages installed in $(( $(date +%s) - start )) s ($cached .deb files came from the cache)."
+
+    - name: Save .deb files to the cache
+      if: steps.restore.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ runner.temp }}/apt-tex-archives
+        key: ${{ steps.key.outputs.key }}

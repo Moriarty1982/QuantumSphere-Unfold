@@ -8,9 +8,11 @@ on:
   push:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - .github/actions/install-tex/**
   pull_request:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - .github/actions/install-tex/**
 
 jobs:
   copilot-setup-steps:
@@ -27,13 +29,14 @@ jobs:
 
       # Same TeX packages as docker/latex/Dockerfile, plus German babel for the German preprint.
       - name: Install TeX Live and PDF tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            ghostscript latexmk poppler-utils \
-            texlive-bibtex-extra texlive-extra-utils texlive-fonts-recommended \
-            texlive-lang-german texlive-latex-base texlive-latex-extra \
+        uses: ./.github/actions/install-tex
+        with:
+          packages: >-
+            ghostscript latexmk poppler-utils
+            texlive-bibtex-extra texlive-extra-utils texlive-fonts-recommended
+            texlive-lang-german texlive-latex-base texlive-latex-extra
             texlive-latex-recommended texlive-pictures texlive-science
+          no-install-recommends: "true"
 
       - name: Install Python dependencies
         run: |
