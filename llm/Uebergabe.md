@@ -2,6 +2,11 @@
 
 ## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
 
+- **H342 (k569, k569b; Vorab e3f0f5a, teilweise nicht blind; PR #571 gemergt, 02.12.2026; Thread „Vorzeichen“): widerlegt.** In 𝕊 schließen
+  sich das Kopien-Wörterbuch der Mischung und das Dixon-Wörterbuch aus (je su(3) aus G₂ nur eine farblose Richtung; Mischungsfelder sind
+  Farbtripletts; keine su(3) neben Familie + g; kein Generationsindex neben Farbe + Familie). Ergebnis-Notiz mit Zuordnung der Befunde zu den
+  Wörterbüchern und Weggabel beim Autor (Empfehlung: beide Lesarten als Alternativen führen, Strang anhalten). Ordner
+  `.../woerterbuecher_platz_h342/`. **Nächste freie Nummern: H343, k570.**
 - **H341 (k568, k568b; Vorab 607d627, teilweise nicht blind; PR #570 gemergt, 02.12.2026; Thread „Vorzeichen“): trägt teilweise.** Abbildung
   zwischen Kopien- und Familien-Wörterbuch: farbiger Block = (Familien-Dublett) × (drei Generationen), Generation = Bildraum aus H328, g
   vertauscht mit der Familie; S1 folgt nicht (H125 und H325 stehen in zwei verschiedenen Wörterbüchern); nachträglich g ∈ su(3)_c. Weggabel
