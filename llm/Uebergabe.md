@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 02.12.2026, nachts (2) · H377 (k605) · Claude-Thread „weitermachen“
+
+- **v5-r07 gemergt** (PR #619, b241287).
+- **H377** (Autor „erst h377“): Folgt β = η aus der Wandgleichung? **Widerlegt.** Mit Querimpuls: Γ₈Γ_a koppelt den Kern nur an span{e_a, e_{8+a}}; im Block T² = m² + p² (Schub), im Rest (N + m/2)² = p². Null-Fluss nur bei p = ± i m (Schwelle E² = k² + m²), dort Raten gleich ½ (Jordan), η = 0. η = ½ ln 3 nur bei T² > 0 (Lesungen ½, 1/√3). Seed-Liste gleich. Nachträglich: Wert ½ = Spektralversatz H270; 12 Richtungs-Wandmoden quer mit Geschwindigkeit 1, Kern quer flach. Hauptrechnung Wolfram k605, Gegenprobe Python k605b (Sonnet). Ordner `hilbert_shift_felder_2026_11_24/null_lesart_h377/`.
+- Empfehlung: Strang „Wandbild für β_sym“ (H374–H377) ruhen lassen; H377 in die nächste Runde v5-r08.
+- Nächster Auftrag (Autor): Windows-Test der CI beschleunigen (`zenodo-release.md` Schritt 0.05).
+- Nächste freie Nummern H378, k606, Runde v5-r08.
+
 ## 02.12.2026, nachts · H368–H376 (k596–k604) · Claude-Thread „weitermachen“
 
 - **v5-r06 gemergt** (PR #614, 9f668db); Issues #10, #11, #17 kommentiert.
