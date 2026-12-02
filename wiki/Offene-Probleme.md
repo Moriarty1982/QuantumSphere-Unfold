@@ -1241,6 +1241,15 @@ Lokal ist OP5 über eine Detektorschwelle geschlossen ($\mathrm{OP5}_{\mathrm{ef
 
 **Erkundung 26.11.2026 (k353), Idee des Autors zu 10¹²²:** Die Zahl ist ρ_Planck/ρ_Λ = 8π/(Λ·l_P²) = 8,8·10¹²², bis auf den Faktor 8π/3 das Quadrat des Längenverhältnisses L/l_P = 1,03·10⁶¹ (L = √(3/Λ)); die Horizontfläche in Planck-Einheiten ist 3,3·10¹²². Sie ist ein Dichteverhältnis, keine Energiemenge; die Lesart „Energie zum Erzeugen des Trägers“ entspricht der Zählung auf der Fläche statt im Volumen. Ein Entscheidungskriterium ist nicht möglich, solange das Modell keine von Λ unabhängige Länge liefert. Λ bleibt Eingabe, OP5 offen. Im selben Faden: Für die Lesart „zwei Bahnen am Mittelpunkt vorbei als Bild der Schwerkraft“ ist das Kriterium der Ablenkwinkel des Lichts (skalar 0, Newton 2m/b, ART 4m/b); rechenbar erst mit einer eigenen Kopplung an eine Metrik (H147: Skalar, kein Graviton). Die Tests H160 und H161 (iterierte Proben, Spinor als Lesekopf) berühren kein OP.
 
+**Zwei Arme am Mittelpunkt vorbei, H344 (02.12.2026; trägt teilweise, teilweise nicht blind):** Idee (1) vom 26.11. ist jetzt rechenbar,
+prüft aber die Sphaera nicht. Mit W1/W2 (Einstein–Cartan, Autorentscheidung r81) geben beide Arme, Maxwell und Weyl, 4m/b; massive Sonden
+2m/b·(1/v² + 1); die Torsion wirkt außerhalb der Masse nicht. Der H147-Skalar lenkt Licht nicht ab, senkt nur den Winkel je Kepler-Masse um
+α²/(1 + α²) (PPN γ = (1 − α²)/(1 + α²), Cassini α² < 3,4·10⁻⁵); der Bestand gibt α nicht. Der erinnerte Vakuumwert „um 10⁻²⁶“ ist r50/H120c
+(g_m² ≲ 8,6·10⁻²⁷, Obergrenze aus der Lorentz-Laborgrenze, kein Modellwert). Halbachsen-Lesart mit b/a = μ = v² (H159): große Halbachse ↔ ART,
+Kreis ↔ Newton, kleine Halbachse ↔ skalare Gravitation; bei P 4m/b, 2m/b, 0; die große Halbachse ist J-gerade wie die Energie. Zusatz: Im
+Tachyonsektor keine Abstoßung (T-Bild = (a − b)S_M, Metrik fest); eine überlichtschnelle Sonde wird um 2m/b·(1 + 1/v²) zur Masse hin abgelenkt.
+OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/zwei_arme_ablenkung_h344/Ergebnis_H344_Zwei_Arme_Ablenkung.md)
+
 ## C4, C5, C6/T2: die Schließungsfragen
 
 - **C4:** Der Restwert $\beta_4 = 1/256$ ist eine Endschranke; ihn auszugeben wäre der verbotene Schritt. Als „nicht ausgebbar“ geschlossen (r91).

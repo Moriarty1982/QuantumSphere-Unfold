@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### Gravitation: zwei Arme am Mittelpunkt vorbei geben 4m/b, aber über die gesetzte Einstein–Cartan-Kopplung (02.12.2026, Test H344/k571)
+Idee (1) des Autors vom 26.11. **Urteil: trägt teilweise.** Mit W1/W2 ist der Ablenkwinkel rechenbar: Licht 4m/b, massive Sonden 2m/b·(1/v² + 1),
+beide Arme gleich. γ = 1 ist aber gesetzt (Autorentscheidung r81), nicht aus der Sphaera hergeleitet. Der kleine Austauschterm (H147-Skalar)
+lenkt Licht nicht ab und senkt nur den Winkel je gemessener Masse um α²/(1 + α²); Cassini verlangt α² < 3,4·10⁻⁵, der Bestand gibt α nicht.
+Der Vakuumwert „um 10⁻²⁶“ ist die Grenze g_m² ≲ 8,6·10⁻²⁷ aus r50 (OP5). Lesart: Zeitanteil = Kreis a, Raumanteil = Kreis b mit b/a = v²;
+dann ART = große Halbachse, Newton = Kreis, skalare Gravitation = kleine Halbachse. Tachyonsektor: keine Abstoßung, eine überlichtschnelle
+Sonde wird schwächer als Licht zur Masse hin abgelenkt. OP5 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/zwei_arme_ablenkung_h344/Ergebnis_H344_Zwei_Arme_Ablenkung.md)
+
 ### OP3: Kopien-Wörterbuch der Mischung und Dixon-Wörterbuch schließen sich in 𝕊 aus (02.12.2026, Test H342/k569)
 Weggabel 2 aus H341. **Urteil: widerlegt** (teilweise nicht blind). Frage: Gibt es in 𝕊 eine Farb-su(3), unter der die drei
 Generationsfelder der Mischung farblos sind und die mit dem Generationswechsel verträglich ist? **Nein, in beiden Richtungen.** Jede su(3)
