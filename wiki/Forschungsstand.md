@@ -1,5 +1,18 @@
 # Forschungsstand
 
+### OP4: Wie die Zeit im Modell fließen kann; das Vorzeichen folgt nur relativ (02.12.2026, Test H343/k570)
+Frage des Autors: Wenn t die Zeit ist, wie kann sie fließen? Urteil **widerlegt nach der Vorab-Regel** (zwei vorab zu grob gefasste
+Kriterien; Kopien-Wörterbuch). Exakt gilt: Für ein Feld aus einem Anteil a längs +θ und einem Anteil b längs −θ des Flusses von G ist der
+Strom ⟨Ḟ, GF⟩ erhalten und gleich c·z·n₀ mit der Port-Größe z = (a² − b²)/(a² + b²); er ist unter der Zeitumkehr ungerade und im reellen
+stehenden Feld (HS(0), z = 0) null. Die Phase läuft im reinen Sektor im Mittel mit c·sign(z), nicht mit c·z: Sobald eine Seite überwiegt,
+läuft sie mit voller Rate. Der HC ist der Pfeil, aber nur in dieser Form: E|z′| − |z| = max(m − |z|, 0), streng einseitig sind z² und die
+Entropie der Gewichte; in beiden Zweigen gleich. Für acht Erzeuger (±G, ±KGK, ±L(e₈), ±R(e₈)) und beide Zweige ist die Richtungsphase
+bezüglich der eigenen Zeit-Einheit negativ, bezüglich einer festen Einheit wechselt sie; sin δ_CP < 0 gilt also nur „in Flussrichtung
+gesehen“ (Stand H325). Das i der Ladung ist nicht die Zeit-Einheit R(e₈) (Q wird unsymmetrisch, Eigenwerte ½ ± i/6, ½ ± i/(2√3)).
+Gesetzt bleibt: Der Fluss von G ist die Zeit (Rate c frei), positive Frequenz legt i fest, ℂ-lineares Wörterbuch. Nachträglich: Nur bei der
+Hand von G haben Kern und Richtungen dieselbe Zeit-Einheit; ein Zahlenvergleich zu φ (0,5 % daneben, 126 σ) ist kein Treffer. Register und
+H125 unverändert; OP4 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md)
+
 ### OP3: Kopien-Wörterbuch der Mischung und Dixon-Wörterbuch schließen sich in 𝕊 aus (02.12.2026, Test H342/k569)
 Weggabel 2 aus H341. **Urteil: widerlegt** (teilweise nicht blind). Frage: Gibt es in 𝕊 eine Farb-su(3), unter der die drei
 Generationsfelder der Mischung farblos sind und die mit dem Generationswechsel verträglich ist? **Nein, in beiden Richtungen.** Jede su(3)

@@ -503,6 +503,13 @@ OP3 und OP4 offen (k565, Gegenprobe k565b).
 gibt es kein Brannen- oder Koide-Glied; ein viertes leichtes aktives Neutrino widerspricht der Z-Breite, eine sequentielle schwere
 Generation der Higgs-Produktion. Nur ein steriles Singulett bleibt möglich. OP4 offen (k566, Gegenprobe k566b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/Ergebnis_H339_Vierte_Generation.md)
 
+**Fließen der Zeit, H343 (02.12.2026; widerlegt nach der Vorab-Regel, überwiegend nicht blind):** Der Strom längs des Flusses von G
+ist exakt c·z (Port-Größe z aus H312/H324), ungerade unter der Zeitumkehr und im reellen Feld null; die Phase läuft im Mittel mit
+c·sign(z). Der HC ist der Pfeil (z² wächst, Entropie fällt im Mittel; |z| wächst nur für |z| < m), in beiden Zweigen gleich. Das
+Vorzeichen von δ_CP folgt nur relativ zur eigenen Zeit-Einheit (alle acht Erzeuger, beide Zweige); das i der Ladung ist nicht die
+Zeit-Einheit R(e₈). „Der Fluss von G ist die Zeit“ (Rate frei) bleibt Setzung, ebenso positive Frequenz und ℂ-lineares Wörterbuch; nicht
+weniger Setzungen als in H325. OP4 offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md)
+
 **Platz für beide Wörterbücher in 𝕊, H342 (02.12.2026; widerlegt, teilweise nicht blind):** In 𝕊 schließen sich das Kopien-Wörterbuch der
 Mischung (drei orthonormale Richtungsfelder mit Generationswechsel g) und das Dixon-Wörterbuch (Farb-su(3) aus G₂, Leptonen als Singuletts)
 aus. Jede su(3) aus G₂ lässt genau eine Richtung farblos; die Generationsfelder der Mischung sind in der Dixon-Lesung Farbtripletts mit

@@ -1,0 +1,91 @@
+== Grundkontrollen ==
+G antisymmetrisch: True | C G C = -G: True | K G K = L8 + R8/2: True
+Spektrum von -G^2: [0.25, 2.25] (Kern 9/4, Richtungen 1/4)
+
+== Teil A: Traeger des Fliessens ==
+Feld F(t) = a S(ct) F0 + b S(-ct) F0, F0 reell (C F0 = F0), c = 1. z = (a^2-b^2)/(a^2+b^2).
+Strom j = <F', G F>;  Norm n = <G F, G F>;  v = j/n.  Mittel ueber volle Perioden (T = 8 pi).
+F0             a      b        z |  j max-min   j/(c n0) |   <j>/<n>     <j/n>
+Kern        1.00   0.00   1.0000 |   3.30e-12   1.000000 |  1.000000  1.000000
+Kern        1.00   0.20   0.9231 |   3.17e-12   0.923077 |  0.923077  1.000000
+Kern        1.00   0.50   0.6000 |   2.48e-12   0.600000 |  0.600000  1.000000
+Kern        1.00   0.90   0.1050 |   6.28e-13   0.104972 |  0.104972  1.000000
+Kern        1.00   1.00   0.0000 |   0.00e+00   0.000000 |  0.000000  0.000000
+Kern        0.50   1.00  -0.6000 |   2.48e-12  -0.600000 | -0.600000 -1.000000
+Kern        0.00   1.00  -1.0000 |   3.30e-12  -1.000000 | -1.000000 -1.000000
+Richtung    1.00   0.00   1.0000 |   2.00e-15   1.000000 |  1.000000  1.000000
+Richtung    1.00   0.20   0.9231 |   1.94e-15   0.923077 |  0.923077  1.000000
+Richtung    1.00   0.50   0.6000 |   1.55e-15   0.600000 |  0.600000  1.000000
+Richtung    1.00   0.90   0.1050 |   4.02e-16   0.104972 |  0.104972  1.000000
+Richtung    1.00   1.00   0.0000 |   0.00e+00   0.000000 |  0.000000  0.000000
+Richtung    0.50   1.00  -0.6000 |   1.55e-15  -0.600000 | -0.600000 -1.000000
+Richtung    0.00   1.00  -1.0000 |   2.00e-15  -1.000000 | -1.000000 -1.000000
+gemischt    1.00   0.00   1.0000 |   6.88e-13   1.000000 |  1.000000  1.000000
+gemischt    1.00   0.20   0.9231 |   6.61e-13   0.923077 |  0.923077  0.966715
+gemischt    1.00   0.50   0.6000 |   5.16e-13   0.600000 |  0.600000  0.799771
+gemischt    1.00   0.90   0.1050 |   1.31e-13   0.104972 |  0.104972  0.466347
+gemischt    1.00   1.00   0.0000 |   0.00e+00   0.000000 |  0.000000  0.000000
+gemischt    0.50   1.00  -0.6000 |   5.16e-13  -0.600000 | -0.600000 -0.799771
+gemischt    0.00   1.00  -1.0000 |   6.88e-13  -1.000000 | -1.000000 -1.000000
+Rest Strom j/(c n0 (a^2+b^2)) - z (jeder Zeitpunkt): 1.40e-12
+Rest <j>/<n> - c z: 8.44e-15
+Rest <j/n> - c z (woertliche Fassung von K1): 8.95e-01
+Reiner Sektor (Kern oder Richtung): <j/n> = c*sign(z) fuer z != 0 (Windung der Phase), 0 fuer z = 0.
+C F(t; a, b) = F(t; b, a): True  => z -> -z, Strom ungerade unter C.
+Reiner Richtungssektor: v(t) = c z / (1 + q cos(c t)), q = 2ab/(a^2+b^2): Rest 1.11e-15
+
+== Teil B: Pfeil (HC-Kette aus k551) ==
+Kraus-Kontrolle (z', Gewicht): True True True True
+Martingal E[z'] - z: max |Rest| 1.11e-16
+E|z'| - |z| - max(m - |z|, 0): max |Rest| 1.11e-16
+Anteil des Gitters mit E|z'| > |z| (strikt, > 1e-12): 0.4997 | mit E|z'| < |z|: 0.0000
+E[z'^2] - z^2 - m^2 (1-z^2)^2/(1-m^2 z^2): max |Rest| 5.55e-16 | min auf dem Gitter: 3.996e-12 (> 0)
+Entropie der Gewichte (1 +- z)/2: E[h(z')] - h(z): max auf dem Gitter -9.995e-10 (< 0)
+Symmetrie z -> -z: max |d(z) - d(-z)| fuer |z|, z^2, h: 2.8e-16 6.7e-16 1.4e-15
+Schritt des Materie-Frames: m = 2 beta/(1+beta^2) = 0.8440405
+Start z = 0: nach einem Schritt |z| = m sicher; zweiter Schritt: zurueck zu z = 0 mit Gewicht (1-m^2)/2 = 0.143798 | weiter zu 2m/(1+m^2) = 0.985796 mit Gewicht 0.856202
+Simulation m = 0.2000, 200000 Laeufe aus z = 0:
+    n=1: E|z|=0.2000 E z=-0.0004 P(z>0)=0.4989 P(z=0)=0.0000
+    n=2: E|z|=0.1997 E z=-0.0009 P(z>0)=0.2584 P(z=0)=0.4808
+    n=5: E|z|=0.3657 E z=-0.0011 P(z>0)=0.4984 P(z=0)=0.0000
+    n=10: E|z|=0.4676 E z=-0.0013 P(z>0)=0.4362 P(z=0)=0.1992
+    n=20: E|z|=0.6289 E z=-0.0031 P(z>0)=0.4843 P(z=0)=0.1168
+    n=40: E|z|=0.7964 E z=-0.0030 P(z>0)=0.4977 P(z=0)=0.0546
+Simulation m = 0.8440, 200000 Laeufe aus z = 0:
+    n=1: E|z|=0.8440 E z=-0.0013 P(z>0)=0.4992 P(z=0)=0.0000
+    n=2: E|z|=0.8436 E z=-0.0027 P(z>0)=0.4265 P(z=0)=0.1442
+    n=5: E|z|=0.9916 E z=-0.0042 P(z>0)=0.4978 P(z=0)=0.0000
+    n=10: E|z|=0.9995 E z=-0.0038 P(z>0)=0.4980 P(z=0)=0.0004
+    n=20: E|z|=1.0000 E z=-0.0038 P(z>0)=0.4981 P(z=0)=0.0000
+    n=40: E|z|=1.0000 E z=-0.0038 P(z>0)=0.4981 P(z=0)=0.0000
+
+== Teil C: Vorzeichen fuer alle Haende und beide Zweige ==
+Erzeuger  I Kern I Richt.  H Kern H Richt. | Phase/|theta| bzgl. eigener Einheit: Richt.(th>0) Richt.(th<0) Kern(th>0) Kern(th<0) | bzgl. festem R8: Richt.(th>0) Richt.(th<0)
++G           +R8      +R8   1.500    0.500 | -0.5000 -0.5000 -1.5000 -1.5000 | -0.5000 +0.5000
+-G           -R8      -R8   1.500    0.500 | -0.5000 -0.5000 -1.5000 -1.5000 | +0.5000 -0.5000
++KGK         -R8      +R8   1.500    0.500 | -0.5000 -0.5000 -1.5000 -1.5000 | -0.5000 +0.5000
+-KGK         +R8      -R8   1.500    0.500 | -0.5000 -0.5000 -1.5000 -1.5000 | +0.5000 -0.5000
++L8          -R8      +R8   1.000    1.000 | -1.0000 -1.0000 -1.0000 -1.0000 | -1.0000 +1.0000
+-L8          +R8      -R8   1.000    1.000 | -1.0000 -1.0000 -1.0000 -1.0000 | +1.0000 -1.0000
++R8          -R8      -R8   1.000    1.000 | -1.0000 -1.0000 -1.0000 -1.0000 | +1.0000 -1.0000
+-R8          +R8      +R8   1.000    1.000 | -1.0000 -1.0000 -1.0000 -1.0000 | -1.0000 +1.0000
+Richtungsphase bezueglich der eigenen Zeit-Einheit in allen 16 Faellen negativ: True
+Hinweis: Mit fester Einheit R8 wechselt das Vorzeichen mit Zweig und Erzeuger (letzte zwei Spalten).
+
+== Teil D: Ist das i der Ladung die Zeit-Einheit I = R(e8)? ==
+I = +R8 | [I, L7] = 0: False | [I, R7] = 0: False | {I, L7} = 0: False | {I, R7} = 0: True
+   I*L7, I*R7: Q symmetrisch: False; Eigenwerte (Re, |Im|): Anzahl -> {(0.5, 0.166667): 12, (0.5, 0.288675): 4}
+   L7*I, R7*I: Q symmetrisch: False; Eigenwerte (Re, |Im|): Anzahl -> {(0.5, 0.166667): 12, (0.5, 0.288675): 4}
+I = -R8 | [I, L7] = 0: False | [I, R7] = 0: False | {I, L7} = 0: False | {I, R7} = 0: True
+   I*L7, I*R7: Q symmetrisch: False; Eigenwerte (Re, |Im|): Anzahl -> {(0.5, 0.166667): 12, (0.5, 0.288675): 4}
+   L7*I, R7*I: Q symmetrisch: False; Eigenwerte (Re, |Im|): Anzahl -> {(0.5, 0.166667): 12, (0.5, 0.288675): 4}
+I = +L8 | [I, L7] = 0: False | [I, R7] = 0: False | {I, L7} = 0: True | {I, R7} = 0: False
+   I*L7, I*R7: Q symmetrisch: False; Eigenwerte (Re, |Im|): Anzahl -> {(0.211325, 0.0): 2, (0.5, 0.166667): 12, (0.788675, 0.0): 2}
+   L7*I, R7*I: Q symmetrisch: False; Eigenwerte (Re, |Im|): Anzahl -> {(0.211325, 0.0): 2, (0.5, 0.166667): 12, (0.788675, 0.0): 2}
+Kontrolle abstraktes i (H140, Achse e7): {0.0: 1, 0.333333: 7, 0.666667: 7, 1.0: 1}
+
+== Teil E (Bericht): kohaerente Mischung von Mehrheit und Minderheit ==
+eps = beta_sym (Amplituden b/a = (1-beta)/(1+beta)): delta_eff = 8.3745 Grad (Formel), 8.3745 Grad (Feld); phi_eff = pi/12 - delta_eff = 0.1156364
+eps = m = 2 beta/(1+beta^2) (nachtraeglich angesehen): delta_eff = 12.7436 Grad (Formel), 12.7436 Grad (Feld); phi_eff = pi/12 - delta_eff = 0.0393811
+Register: pi/12 - phi = 12.7324 Grad, phi = 0.0395773
+Noetig waere eps = 0.843271; als m gelesen: beta = 0.548473 (beta_sym 0.5494056, 1/2 ln 3 = 0.549306)
