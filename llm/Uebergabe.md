@@ -2,6 +2,14 @@
 
 ## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
 
+- **H345 (k572, k572b, k572c; Vorab 54ff519 + Nachtrag e70b6fe, teilweise nicht blind; PR #574 gemergt, 02.12.2026; Thread „Vorzeichen“):
+  trägt teilweise.** Anlass Autor: HC erzeugt die Zeit / ist die Zeit / Zeit als Feld, das der HC beim Spalten von Licht erzeugt; dazu
+  Option 3 aus H343. Exakt: HC-Ausgang = Schritt in die Tiefe x₈ von D_θ (∂₈f = L(e₈)∂₀f, κ = c·σ·(½ + T₈)); erzeugtes Feld
+  Π = ∓ε·R(e₈)·F₀; η = artanh z als Feld +3c·x₈ (Kern), −c·x₈ (Richtungen); Kette = Gemisch zweier Folgen, (1 + z)/2 = Wahrscheinlichkeit
+  des Zweigs; Rate c wird nicht erzeugt (c ≠ 0 bleibt Setzung); Erzeuger der Familie D_θ eindeutig G, gemeinsame Uhr kein eigener Grund
+  für die Hand. Register und H125 unverändert. Weggabel beim Autor (Empfehlung: prüfen, ob die Gewichte des HC aus der Feldgleichung
+  folgen). Artikel nicht berührt. Ordner `.../zeit_feld_hc_h345/`. H344/k571 liefen im Thread „Zwei-Sonden-Bild der Gravitation“.
+  **Nächste freie Nummern: H346, k573.**
 - **H343 (k570, k570b; Vorab 31e2083, überwiegend nicht blind; PR #572 gemergt, 02.12.2026; Thread „Vorzeichen“): widerlegt nach der
   Vorab-Regel** (K1, K2 zu grob gefasst). Anlass Autor: „t müsste die zeit sein, dann ist halt die frage wie zeit fließen kann“. Exakt:
   Strom längs des Flusses von G = c·z (Port-Größe z), null im reellen Feld; Phasenrate im Mittel c·sign(z); HC als Pfeil
