@@ -1,0 +1,68 @@
+=== Teil A: Moden auf S^3 und S^2 (exakt, sympy) ===
+S^3 k=1 (j=1/2): dim harmonisch = 4, (k+1)^2 = 4, -Lap = k(k+2) = 3, -Lap+1 = 4, sqrt(lam_k/lam_1) = sqrt(1)
+S^3 k=2 (j=1): dim harmonisch = 9, (k+1)^2 = 9, -Lap = k(k+2) = 8, -Lap+1 = 9, sqrt(lam_k/lam_1) = sqrt(8/3)
+S^3 k=3 (j=3/2): dim harmonisch = 16, (k+1)^2 = 16, -Lap = k(k+2) = 15, -Lap+1 = 16, sqrt(lam_k/lam_1) = sqrt(5)
+S^3 k=4 (j=2): dim harmonisch = 25, (k+1)^2 = 25, -Lap = k(k+2) = 24, -Lap+1 = 25, sqrt(lam_k/lam_1) = sqrt(8)
+S^3 k=5 (j=5/2): dim harmonisch = 36, (k+1)^2 = 36, -Lap = k(k+2) = 35, -Lap+1 = 36, sqrt(lam_k/lam_1) = sqrt(35/3)
+S^3 k=6 (j=3): dim harmonisch = 49, (k+1)^2 = 49, -Lap = k(k+2) = 48, -Lap+1 = 49, sqrt(lam_k/lam_1) = sqrt(16)
+S^2 l=1: dim harmonisch = 3, 2l+1 = 3, -Lap = 2, -Lap+1/4 = 9/4
+S^2 l=2: dim harmonisch = 5, 2l+1 = 5, -Lap = 6, -Lap+1/4 = 25/4
+S^2 l=3: dim harmonisch = 7, 2l+1 = 7, -Lap = 12, -Lap+1/4 = 49/4
+S^2 l=4: dim harmonisch = 9, 2l+1 = 9, -Lap = 20, -Lap+1/4 = 81/4
+S^2 l=5: dim harmonisch = 11, 2l+1 = 11, -Lap = 30, -Lap+1/4 = 121/4
+  Laplace-Beltrami auf z1: Rest gegen -k(k+2), k=1: 0
+  Laplace-Beltrami auf z1^2: Rest gegen -k(k+2), k=2: 0
+  Laplace-Beltrami auf z1 z2: Rest gegen -k(k+2), k=2: 0
+  Laplace-Beltrami auf z1 conj(z2): Rest gegen -k(k+2), k=2: 0
+  Laplace-Beltrami auf |z1|^2-|z2|^2: Rest gegen -k(k+2), k=2: 0
+  Laplace-Beltrami auf z1^3: Rest gegen -k(k+2), k=3: 0
+  Laplace-Beltrami auf z1^2 conj(z2): Rest gegen -k(k+2), k=3: 0
+  Laplace-Beltrami auf z1(|z1|^2-2|z2|^2): Rest gegen -k(k+2), k=3: 0
+  Laplace-Beltrami auf z1^5: Rest gegen -k(k+2), k=5: 0
+Kriterium A erfüllt: True
+
+=== Teil B: Modenzählungen gegen das Fenster ===
+B1  S^3 Laplace, Gewicht 2 (Register, nicht blind): gamma = 1.864699765, beta = 0.549405641, im 1-sigma-Fenster
+B2  S^3 Laplace, Gewicht (k+1)^2: gamma = 1.532194963, beta = 0.4584445451, außerhalb
+B3  S^3 Laplace, Gewicht k+1: gamma = 2.15150104, beta = 0.6044681743, außerhalb
+B4  S^3 Laplace, Gewicht 2(k+1): gamma = 1.398692793, beta = 0.4076917069, außerhalb
+B5  S^3 Laplace, Gewicht 4: gamma = 1.288429055, beta = 0.35501833, außerhalb
+B6  S^3 -Lap+1, Gewicht 2 (glatt, nicht blind): gamma = 2.0, beta = 0.5773502692, außerhalb
+B7  S^3 -Lap+1, Gewicht (k+1)^2: gamma = 1.654389269, beta = 0.4965188926, außerhalb
+B8  S^3 -Lap+1, Gewicht k+1: gamma = 2.335974058, beta = 0.6328309049, außerhalb
+B9  S^2 Laplace l>=1, Gewicht 2: gamma = 1.765582706, beta = 0.5261417098, außerhalb
+B10 S^2 Laplace l>=1, Gewicht 2l+1: gamma = 1.538415898, beta = 0.4605508074, außerhalb
+B11 S^2 Monopol q=1/2, Gewicht 2: gamma = 1.689206255, beta = 0.5062471003, außerhalb
+B12 S^2 Monopol q=1/2, Gewicht 2j+1: gamma = 1.915578833, beta = 0.5603836784, außerhalb
+B13 viele Quanten c_k=k, Gewicht 2: gamma = 1.584962501, beta = 0.4757040945, außerhalb
+B14 viele Quanten c_k=k, Gewicht k+1: gamma = 1.771553303, beta = 0.5276201217, außerhalb
+Im 2-sigma-Fenster: ['B1']
+Hinweis B6: glatte Fläche hier (k+1)/2 auf tiefste Mode 1 normiert; Hopf-Wert 1/sqrt(3) = 0.5773502692
+
+=== Teil C: Kontrolle, Gewicht 2 auf S^3 ===
+k | Summe | Moden je Faser-Ladung p-q | Faser-extremal | Faser- und Lage-extremal | davon konjugierte Paare | holomorph und Lage-extremal
+1 | 4 | {-1: 2, 1: 2} | 4 | 4 | 2 | 2
+2 | 9 | {-2: 3, 0: 3, 2: 3} | 6 | 4 | 2 | 2
+3 | 16 | {-3: 4, -1: 4, 1: 4, 3: 4} | 8 | 4 | 2 | 2
+4 | 25 | {-4: 5, -2: 5, 0: 5, 2: 5, 4: 5} | 10 | 4 | 2 | 2
+5 | 36 | {-5: 6, -3: 6, -1: 6, 1: 6, 3: 6, 5: 6} | 12 | 4 | 2 | 2
+6 | 49 | {-6: 7, -4: 7, -2: 7, 0: 7, 2: 7, 4: 7, 6: 7} | 14 | 4 | 2 | 2
+7 | 64 | {-7: 8, -5: 8, -3: 8, -1: 8, 1: 8, 3: 8, 5: 8, 7: 8} | 16 | 4 | 2 | 2
+Auswahl 'Faser-extremal' gibt 2 für jedes k: False (gibt 2(k+1))
+Auswahl 'Faser- und Lage-extremal als konjugierte Paare' gibt 2 für jedes k: True (als einzelne Moden gezählt 4; in einem Faser-Sektor, z. B. holomorph, 2 = m = +-j)
+Überlapp der Moden z1^k an gedrehter Lage: <z1^k, (cos(th/2) z1 + sin(th/2) z2)^k> = cos^k(th/2) (Spin-k/2-kohärent)
+Überlapp-Schluss Sigma_k 2 X^k = 1 mit X = cos^2(th/2): [1/3] => cos(th/2) = sqrt(3)/3 , cos(th) = -1/3 (nachträglich: Tetraederwinkel)
+als Zählung 2*(1/sqrt 3)^(g k) = 1 gelesen: g = 2.0 (beta = 1/sqrt(3), Hopf-Wert; nicht im Fenster)
+
+=== Teil D: S^3-Moden gegen symmetrische Produkte von k Spin 1/2 ===
+k | j | Casimir j(j+1) | Sym^k(C^2): dim | S^3 Stufe k: dim | Verhältnis
+1 | 1/2 | 3/4 | 2 | 4 | 2
+2 | 1 | 2 | 3 | 9 | 3
+3 | 3/2 | 15/4 | 4 | 16 | 4
+4 | 2 | 6 | 5 | 25 | 5
+5 | 5/2 | 35/4 | 6 | 36 | 6
+6 | 3 | 12 | 7 | 49 | 7
+7 | 7/2 | 63/4 | 8 | 64 | 8
+8 | 4 | 20 | 9 | 81 | 9
+Sym^k(C^2) = holomorphe Polynome vom Grad k in (z1, z2) = ein Faser-Sektor der Stufe k auf S^3 (Bigrad (k,0)).
+Stufe k auf S^3 = Spin (k/2, k/2) unter SU(2)_L x SU(2)_R; die Faser-U(1) liegt in SU(2)_R.

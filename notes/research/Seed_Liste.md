@@ -32,7 +32,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | Nr. | Eintrag | Fundstelle |
 |---|---|---|
 | S1 | Frame-Gleichberechtigung (Tausch J) | Postulat |
-| S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche, alle Spins) | Postulat; H316, H355; H360: Casimir = Betrag von ½ + (j+½)J; H361: der Turm trägt Spins nur bis 3, die Leiter aller Spins ist Teil des Postulats |
+| S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche, alle Spins) | Postulat; H316, H355; H360: Casimir = Betrag von ½ + (j+½)J; H361: der Turm trägt Spins nur bis 3, die Leiter aller Spins ist Teil des Postulats; H362: Leiter und Casimir-Fläche sind die Laplace-Moden der Hopf-Sphäre S³, gesetzt bleiben das Modenbild, das Gewicht 2 (ein Faser-Sektor, m = ±j) und der fehlende Krümmungsterm |
 | S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273 |
 | S4 | Lage „keine Gerade“ ⇔ SÂ | H295 |
 | S5 | Hand von G = Hand von D_θ | H345 |
@@ -54,6 +54,11 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 02.12.2026, H360 und H361 (beide trägt teilweise): **Zahl gleich.** S2 mit Notiz versehen: Die Casimir-Fläche ist der invariante
   Betrag von ½ + (j+½)J (H360); der Bestand der Feldgleichung trägt Spins nur bis 3 und keine Drehgruppe durch G, die Zählregel braucht
   Spins bis mindestens 5 (H361). Die Spin-Leiter bleibt Teil von S2.
+
+- 02.12.2026, H362 (trägt teilweise): **Zahl gleich.** S2 enger gefasst: Liest man M als Zähler von Laplace-Moden auf der
+  Hopf-Sphäre S³, folgen die Leiter aller Spins und die Casimir-Fläche (−Δ = k(k+2)); die glatte Fläche ist derselbe Operator
+  mit Krümmungsterm +1. Gesetzt bleiben das Modenbild, das Gewicht 2 und die Wahl ohne Krümmungsterm. Von 14 Modenzählungen
+  liegt nur die des Registers im Fenster.
 
 ## Gestrichene Einträge
 

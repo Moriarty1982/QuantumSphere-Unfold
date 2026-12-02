@@ -1,0 +1,32 @@
+k590b_gegenprobe.wl, Wolfram Language (Lauf 02.12.2026). Tatsächliche Ausgaben der Print-Aufrufe:
+
+S3 dims k=1..6: {4 - MatrixRank[{}], 9, 16, 25, 36, 49} soll {4, 9, 16, 25, 36, 49}
+S2 dims l=1..5: {3 - MatrixRank[{}], 5, 7, 9, 11} soll {3, 5, 7, 9, 11}
+S3 zonale Moden, Rest gegen -k(k+2): {0, 0, 0, 0, 0, 0}
+S2 zonale Moden, Rest gegen -l(l+1): {0, 0, 0, 0, 0}
+B1: gamma = 1.864699765, beta = 0.5494056410, im 2-sigma-Fenster: True
+B2: gamma = 1.532194963, beta = 0.4584445451, im 2-sigma-Fenster: False
+B3: gamma = 2.151501040, beta = 0.6044681743, im 2-sigma-Fenster: False
+B4: gamma = 1.398692793, beta = 0.4076917069, im 2-sigma-Fenster: False
+B5: gamma = 1.288429055, beta = 0.3550183300, im 2-sigma-Fenster: False
+B6: gamma = 2.000000000, beta = 0.5773502692, im 2-sigma-Fenster: False
+B7: gamma = 1.654389269, beta = 0.4965188926, im 2-sigma-Fenster: False
+B8: gamma = 2.335974058, beta = 0.6328309049, im 2-sigma-Fenster: False
+B9: gamma = 1.765582706, beta = 0.5261417098, im 2-sigma-Fenster: False
+B10: gamma = 1.538415898, beta = 0.4605508074, im 2-sigma-Fenster: False
+B11: gamma = 1.689206255, beta = 0.5062471003, im 2-sigma-Fenster: False
+B12: gamma = 1.915578833, beta = 0.5603836784, im 2-sigma-Fenster: False
+B13: gamma = 1.584962501, beta = 0.4757040945, im 2-sigma-Fenster: False
+B14: gamma = 1.771553303, beta = 0.5276201217, im 2-sigma-Fenster: False
+Moden je Faser-Ladung auf Stufe k (Bigrad (p,q), dim = (p+1)(q+1) - p q): {{2, 2}, {3, 3, 3}, {4, 4, 4, 4}, {5, 5, 5, 5, 5}, {6, 6, 6, 6, 6, 6}, {7, 7, 7, 7, 7, 7, 7}}
+Ueberlapp-Schluss 2X/(1-X) = 1: {{X -> 1/3}}, cos(th) = -1/3
+B3 gegen Ghosh-Mitra aus H47 (0,604468): 0.6044681743
+
+Warnungen des Kernels (keine Fehler der Rechnung):
+- MatrixRank::matrix: Argument {} at position 1 is not a nonempty rectangular matrix. (zweimal)
+  Grund: Bei Grad 1 ist der Laplace-Operator des Polynoms 0, die Gleichungsmatrix leer; der Rang ist dort 0, die
+  Dimensionen sind 4 (S3, k = 1) und 3 (S2, l = 1). Die Einträge "4 - MatrixRank[{}]" und "3 - MatrixRank[{}]" sind
+  unausgewertete Rückgabewerte, keine Zahlen; Python gibt für diese Fälle 4 und 3.
+- Symbol::undefined2 zu X (Hinweis des Auswerters auf das freie Symbol in Solve).
+Die Zahlen sind auf 10 Stellen gekürzt wiedergegeben (Rechnung mit WorkingPrecision 30). Übereinstimmung mit k590_out.txt
+in allen 14 Zählungen auf alle gezeigten Stellen.
