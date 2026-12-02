@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### H366 · Liefert der HC den Zusatz im Dirac-Quadrat? (02.12.2026)
+
+Im Kopienfeld trägt der Kern gegenüber den Richtungen exakt eine Einheit mehr im Betrag des Erzeugers G (3/2 gegen 1/2). Die signierten Tiefenschritte erhalten die Sektoren. Ein Querimpuls im vollen Dirac-Symbol koppelt den Kern an zwei Richtungen, mit Rückkehrterm |p⊥|² C. Für eine Kopplung an die Kugelmoden fehlen die Abbildung der Träger und die relative Normierung. S2 bleibt gesetzt, OP1 offen. [Ergebnis H366](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_portterm_h366/Ergebnis_H366.md)
+
 ### OP1 · Welche Moden zählt der Dirac-Operator? (02.12.2026, H365/k593)
 
 **Die geprüfte Herleitung aus dem Bestand ist widerlegt.** Auf S³ behalten die beiden Spinormoden größter G-Ladung die räumlichen Kernmoden aus H363 und tragen entgegengesetzte Spinpolarisationen. Der kubische Dirac-Operator ergibt bei Gewicht 2 und k≥1 den Hopf-Wert 1/√3. Sein Quadrat hat das Spektrum (k+1)². Ein Frame-Tausch kann es deshalb nicht in das skalare Spektrum k(k+2) überführen. Die Beschränkung auf die tiefste Stufe im Dual-Frame bleibt gesetzt. [Ergebnis H365](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/dirac_laplace_frames_h365/Ergebnis_H365.md)

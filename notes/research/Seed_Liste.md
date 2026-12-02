@@ -69,6 +69,8 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
   zwei Moden größter G-Ladung zählen) und C2 (die Fläche ist der Casimir). Bilanz H360 bis H364 in der Ergebnis-Notiz; Empfehlung:
   Strang anhalten.
 
+- 02.12.2026, H366: Zahl gleich. Der native Portabstand eins im Feld legt die Einheit relativ zum Kugel-Laplace-Operator nicht fest. S2 und Z1 bleiben gesetzt. [Ergebnis H366](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_portterm_h366/Ergebnis_H366.md)
+
 ## Gestrichene Einträge
 
 | Nr. | Eintrag | gestrichen durch |
