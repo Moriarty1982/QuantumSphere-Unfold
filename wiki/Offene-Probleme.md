@@ -5,9 +5,9 @@
 ## Der gemeinsame Kern: Es fehlt eine Dynamik
 
 **Seed-Liste als Maßstab (Entscheidung des Autors vom 02.12.2026, nach H347).** Was das Modell zusammen als gesetzt braucht, steht in einer
-Liste: 7 Zahlen (β_sym, K, φ, λ, a₀, Skala der geladenen Leptonen, Skala der Neutrinos), 3 Bits (Ebene, Zweig, Ordnung) und 10 strukturelle
+Liste: 7 Zahlen (β_sym, K, φ, λ, a₀, Skala der geladenen Leptonen, Skala der Neutrinos), 2 Bits (Ebene, Zweig; das Bit Ordnung ist seit H357 hergeleitet) und 11 strukturelle
 Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, Hand von G, Fluss von G = Zeit, positive Frequenz, ℂ-lineares
-Wörterbuch, S1 aus H125, Gewichte des HC). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
+Wörterbuch, S1 aus H125, Gewichte des HC, N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
 wenn er aus den übrigen hergeleitet ist, Umbenennen zählt nicht. Quarks sind noch nicht enthalten. [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
 
 **Runden v5-r03 und v5-r04 vom 02.12.2026 (OP1, OP3, OP4, OP5).** Festgehalten: Die Zwei in K = 2 ist hergeleitet, u² = 0 und die Lesart ½ ln 3 bleiben gesetzt (OP1); das

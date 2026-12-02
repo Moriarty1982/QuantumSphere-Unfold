@@ -15,6 +15,11 @@
 
 ## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
 
+- **H357 (k585, k585b; Vorab bee0dc7, am Registerpunkt nicht blind; PR #601 gemergt, 02.12.2026; Thread „Vorzeichen“): trägt.** Normale
+  Ordnung der Neutrinomassen folgt aus K = ⅔, Bäumen mit Versatz φ und dem Bau von N̂ (invertiert nur in Fenstern von 13,75° um 60°, 180°,
+  300°; Eigenwerte von N̂ = Brannen-Wurzeln exakt). **Seed-Liste: B3 gestrichen, S11 (N̂ reell, H173) nachgetragen; Stand 7 Zahlen, 2 Bits,
+  11 Setzungen.** Nächster Schritt mit dem Autor vereinbart: Gewichte des HC (S10) als H359/k587 (H358/k586 gehören dem Thread „Grund für
+  K = 2 finden“); H356 beachten. Noch in keiner Runde. Issues #11, #17 kommentiert. Register unverändert.
 - **H347 (k574, k574b; Vorab 146dd88, überwiegend nicht blind; PR #598 gemergt, 02.12.2026; Thread „Vorzeichen“): trägt teilweise** (als
   Verträglichkeit, alles rückwärts bestimmt, keine Herleitung). Aus m_W, Leptonmassen, θ₁₂, θ₁₃, Δm²₃₁ zurückgerechnet liegen β_sym, K, λ, a₀
   je unter 1 σ bei den Setzungen; Kontrollen Ω_m +0,5 σ, sin²θ₂₃ +1,4 σ, Δm²₂₁/Δm²₃₁ +1,8 σ, Vorzeichen J_CKM stimmt. Daten legen nur Ebene
