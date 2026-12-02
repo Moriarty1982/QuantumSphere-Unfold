@@ -1,5 +1,18 @@
 # Forschungsstand
 
+### OP5: In einen Planck-Spalt passen nur 4·10⁻¹⁸ Schwingungen von M (02.12.2026, Test H351/k578)
+Folge von H350 (Idee I8). **Urteil: trägt** (überwiegend nicht blind), in der Sache negativ für einen Planck-Spalt: Mit der Frequenz von M aus der
+Bestandslesart H301 (m_gap = m_H, ω = 52,3 GeV) ist ω·ε ≈ 4·10⁻¹⁸, der Austausch also gar nicht unterdrückt. Eine Brücke unter der Cassini-Schranke
+bräuchte einen Spalt von 8·10⁻¹⁸ bis 3·10⁻¹⁶ m, also eine elektroschwache Länge (einige Compton-Längen von M), nicht die Planck-Länge.
+[Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/schwingungen_spalt_h351/Ergebnis_H351_Schwingungen_im_Spalt.md)
+
+### OP5: Casimir-Brücke an der Naht der Lichtlinie – zu stark ohne weitere Zutat (02.12.2026, Test H350/k577)
+Idee des Autors (I8): An der Naht der verklebten Lichtlinie bildet der Casimir-Effekt eine Brücke, die von innen als Austauschterm der zwei Arme wirkt;
+Spalt = Planck-Länge (H304) und Feldmasse aus dem Materie-Frame (H301) sollen zugleich gelten. **Urteil: widerlegt** nach der Vorab-Regel. J ist eine
+Drehung der Sphäre, der Spalt also von beiden Seiten gleich lang; gleiche Planck-Spalte trotz ℓ_T ≠ ℓ_M brauchen einen Zusatzschub η = ½ artanh(β_sym²).
+Mit ω = 1/ℓ_P ist die Stärke e^(−2mε) 10⁻³ bis 0,6, weit über Cassini (3,4·10⁻⁵); nötig wäre ω·ε ≥ 14 (m₀) bzw. ≥ 2,1 (Anregungslücke). I8 bleibt
+zurückgestellt. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/Ergebnis_H350_Casimir_Bruecke.md)
+
 ### Bilder zum Zwei-Sonden-Bild der Gravitation abgelegt (02.12.2026, Erkundung)
 Die Zeichnungen des Gedankenexperiments (H344, H346, H348, H349) liegen mit ihren Skripten gesammelt im Repo, darunter neu die gebogene Lichtlinie
 auf der Sphäre aus Sicht von R, M, T und P: Der Frame-Wechsel ist ein Schub als Möbius-Abbildung (H285), das Licht bleibt in jedem Frame der
