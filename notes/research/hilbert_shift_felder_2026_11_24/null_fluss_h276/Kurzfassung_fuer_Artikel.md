@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316, H355 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -232,6 +232,17 @@ allen Spins (H316).
 spin or the spin content is changed and both sides are recomputed, they differ by 0.3 to 1.0; they meet only at the set weight 2 with
 all spins (H316).
 
+## Ergänzung H355 (02.12.2026, trägt teilweise)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Mit der glatten Fläche liefert die Zählregel den Hopf-Wert genau dann, wenn jeder Spin mit dem Gewicht 2 zählt (bei
+gleicher Zählung von Spin ½ in M und T); daraus folgen das Portgewicht ½ und die 3 in ½ ln 3. Eine Kopplung dieser 2 an die
+Verdrehung K = 2 der Wand trägt nicht (H355).
+
+**English:** With the smooth area the counting rule yields the Hopf value exactly if every spin counts with weight 2 (with spin ½
+counted alike in M and T); the port weight ½ and the 3 in ½ ln 3 follow. Coupling this 2 to the twist K = 2 of the wall does not
+hold (H355).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -275,6 +286,9 @@ all spins (H316).
   der Treffer aus H314 entfällt.
 - H316: hergeleitet D(g) quer durch null bei g₀ = 2,000194 (Steigung −0,514), |D| 0,3 bis 1,0 bei anderem Gewicht oder Spin-Inhalt,
   Zufallsquote 6,8 % für geschlossene Zahlen; gesetzt die Verallgemeinerung der Zählregel. Die Nähe (H271) bleibt nachträglich.
+- H355: hergeleitet w = u(u − 1) für den Hopf-Wert, w = 2 bei w = u, β² = 1/(1 + w) in der Überlapp-Schließung, ½ = 1/γ und
+  3 = γ + 1; nur „zwei Zustände je Spin“ im Fenster (Katalog mit sieben Zählungen); Kopplung K = w trägt nicht. Gesetzt: Hopf-Wert als
+  Ziel, gleiche Zählung von Spin ½ in M und T, glatte Fläche.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -292,4 +306,5 @@ all spins (H316).
   `../rueckweg_lesart_h313/Ergebnis_H313_Rueckweg_Lesart.md`,
   `../zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md`,
   `../katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md`,
-  `../naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md`.
+  `../naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md`,
+  `../gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md`.
