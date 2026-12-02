@@ -10,6 +10,8 @@ Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, H
 Wörterbuch, S1 aus H125, Stromerhaltung beim Spalten des HC (seit H359 statt „Gewichte des HC“), N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
 wenn er aus den übrigen hergeleitet ist, Umbenennen zählt nicht. Quarks sind noch nicht enthalten. [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
 
+**Runde v5-r07 vom 02.12.2026 (OP1).** Festgehalten: Die Null-Lesart u² = 0 ist an einer Wand keine Wahl (Lage = Nullmode, H374); mit G als Masse trennt eine Wand der H270-Gleichung den Kern von den Richtungen im Verhältnis 3 : 1 (H375, H376). Gesetzt bleibt, dass M die Rapidität der Stufe abliest (β = η). (k+1)² und u² = 0 sind an einer Wand unvereinbar (H372, H373). Kein OP geschlossen. [Runde v5-r07](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r07_tiefe_wand_kern/README.md)
+
 **Runde v5-r06 vom 02.12.2026 (OP1).** Festgehalten: Das Zählpostulat (S2) hat auf der Hopf-Sphäre S³ Träger für Leiter, Gewicht 2 und Casimir-Fläche, aber keinen Grund; der Feldkern empfängt bei quantisiertem Querimpuls exakt k(k+2) (H367), die Verschiebung +1 zur glatten Fläche ist nicht nativ. Seed-Liste als Maßstab, Bit Ordnung hergeleitet (H357). Kein OP geschlossen. [Runde v5-r06](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r06_seed_zaehlregel_sphaere/README.md)
 
 **Runden v5-r03 und v5-r04 vom 02.12.2026 (OP1, OP3, OP4, OP5).** Festgehalten: Die Zwei in K = 2 ist hergeleitet, u² = 0 und die Lesart ½ ln 3 bleiben gesetzt (OP1); das
