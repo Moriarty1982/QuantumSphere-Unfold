@@ -44,6 +44,10 @@ binary number seven halts after four machine steps, which take four clock cycles
 The suite is not only shown to pass. In a temporary copy of the hardware core, the tape was deliberately written also on a
 \textsf{boundary} stop; the comparison then reported the first deviating case and step, showing that it detects this kind of error.
 
+A second tape instruction, \texttt{RUN\_QTAPE}, runs a bounded tape of gate instructions on an exact two-qubit state, with a phase
+guard, a measurement on a chosen branch and a conditional jump; its software model and its circuit are compared in the same way, and it
+is described with the other circuits in Section~\ref{sec:f2-qtape}.
+
 What the comparison establishes is limited and precise. It checks the executable transition semantics of the plan on a finite set of
 cases. It does not interpret the machine, and the binary alphabet and the growth rule are model choices.
 

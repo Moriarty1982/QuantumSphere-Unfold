@@ -1,8 +1,9 @@
 \section{Fascicle 2: Circuits as independent executors}\label{sec:f2}
 
 \noindent\emph{Assumes from Part~I: the three outcomes (Section~\ref{sec:requests}) and the tape machine with its hardware comparison
-(Section~\ref{sec:tape}). Development of the coprocessor described here is paused by decision of the author (28 November 2026); the fascicle records what exists and what it has
-been checked against, and plans nothing.}
+(Section~\ref{sec:tape}). Development of the coprocessor described here was paused by decision of the author on 28 November 2026; the
+bounded quantum tape of Section~\ref{sec:f2-qtape}, built on a separate line of work by that date, was integrated on 1 December 2026. The
+fascicle records what exists and what it has been checked against, and plans nothing.}
 
 \medskip
 A calculation that has only one implementation can only be checked against a hand calculation. In the project in which QAM was developed
@@ -41,7 +42,8 @@ with one exponent $k$ for the whole state. In this ring all Clifford$+T$ gates a
 gates $X$, $Z$, $S$, $S^\dagger$, $T$, $T^\dagger$, $H$ and CNOT. It answers \cont\ when the gate was applied, \guard\ when a
 coefficient would overflow the word width (the old state is kept), and \reject\ for an unknown or disallowed opcode; with a gate budget set, a fourth status \textsf{step\_limit}
 reports an exhausted budget, as for the tape machine. The outcomes imitate
-those of the executor; the core produces no receipt and is not reached by any MML instruction.
+those of the executor. The core itself produces no receipt; a variant of it is driven by the quantum tape of
+Section~\ref{sec:f2-qtape}, which an MML instruction reaches.
 
 Around this core a small machine was built in stages, each checked against a Python reference with the same exact arithmetic:
 \begin{itemize}[nosep,leftmargin=1.5em]
@@ -89,11 +91,54 @@ synthesis & every module synthesised with Yosys~\cite{yosys} in continuous integ
 \end{tabular}
 \end{table}
 
-The limits are as plain as the results. The core has two qubits and no measurement. Programs have no jumps. No clock was measured on
-real hardware; all frequencies come from place and route. A software reference for a second stage with measurement, conditional jumps
-and loops exists in floating point, but it has no circuit, no MML instruction and no receipt. The feedback unit was planned as a third route for one test,
+The limits are as plain as the results. The core has two qubits and no measurement, and the programs of its boot monitor have no
+jumps; measurement and jumps exist only on the bounded quantum tape of Section~\ref{sec:f2-qtape}. No clock was measured on
+real hardware; all frequencies come from place and route. The feedback unit was planned as a third route for one test,
 written down in advance, of whether a short loop of the project's frame operations attracts the counting constant of Fascicle~1; the
 software search refuted the hypothesis, and since no candidate had the form the unit can evaluate, the hardware route was not used.
+
+\subsection{A bounded quantum tape with a phase guard}\label{sec:f2-qtape}
+
+The tape machine of Section~\ref{sec:tape} runs a classical plan. Its quantum counterpart is a controller that runs a stored tape of
+gate instructions on the two-qubit state of the coprocessor, and it is reached through the executor by a sixth MML instruction,
+\texttt{RUN\_QTAPE} (Section~\ref{sec:requests}). The host loads up to 64 instruction words, a tape length and a budget of 0 to 64
+steps, and starts the run once; the controller then executes on its own. An instruction names an opcode, a target qubit and a switch
+for the phase guard. Opcodes 0 to 8 are the gates of the coprocessor; three further opcodes are \textsf{HALT}, \textsf{MEASURE} and
+\textsf{JUMP\_IF}. The stop reasons are those of the classical tape: \textsf{halted}, \textsf{boundary} at the end of the tape,
+\textsf{step\_limit}, and \textsf{guard} or \textsf{reject} for a blocked or invalid cell, which stays under the head with the state
+unchanged.
+
+\paragraph{The phase guard.} With the switch set, an instruction runs only if the state can be read as a spinor cell, with the second
+qubit at zero, whose two amplitudes $\alpha$ (of $|00\rangle$) and $\beta$ (of $|01\rangle$) satisfy $\operatorname{Im}(\bar\alpha\beta)>0$;
+otherwise the run stops with \guard. The test is exact: in the ring of Section~\ref{sec:f2-coprocessor} the sign of
+$\operatorname{Im}(\bar\alpha\beta)$ is the sign of $a+d/\sqrt2$ with integers $a$ and $d$, which is decided by comparing $2a^2$ with
+$d^2$. The two stored examples differ in one gate. After $H$ and $T$ the guarded $X$ runs, and the tape halts after three steps
+(\cont); after $H$ and $T^\dagger$ the same guarded $X$ is blocked, and the receipt ends in \guard\ with the obligation ``Quantum tape
+blocked at cell 2'' and the state after two steps. The guard belongs to the finite spinor-cell model of the research project; that it
+follows from the transport line of Section~\ref{sec:tape} is not shown and stays an open premise.
+
+\paragraph{Measurement and jump.} \textsf{MEASURE} projects the target qubit on the outcome that the instruction names. The amplitudes of
+the other outcome are dropped, the state stays unnormalised and exact, and the ratio of the squared norms after and before gives the
+probability of the chosen branch; a branch of weight zero is a \guard. \textsf{JUMP\_IF} moves the head to a stated cell if the last
+outcome was 1 and to the next cell if it was 0; without an earlier outcome it is a \guard, and backward jumps spend the same budget, so
+every run is bounded. The outcome is chosen in the request, not drawn: a run follows one branch, and a second request follows the other.
+The stored example prepares a Bell state with $H$ and CNOT and measures the first qubit; the two branches have weight $\tfrac12$ each,
+take different routes on the tape and halt at cells 5 and 7.
+
+\paragraph{Two backends, one receipt format.} The executor runs \texttt{RUN\_QTAPE} on an exact Python model by default, or, with the
+argument \texttt{backend: "hdl"}, on the SystemVerilog controller in the Icarus Verilog simulator. The receipt names the backend and,
+for the circuit, the SHA-512 hashes of the hardware sources and of the driver; a replay uses the stored backend, so a replay of a circuit
+run needs the simulator. With a trace requested, both backends return the initial state and the state after every executed
+instruction. A comparison suite runs 151 tapes on both, among them random tapes and tapes with measurements and jumps, and finds them
+equal bit for bit in all 151 stop reasons (29 halted, 40 boundary, 18 step limit, 16 guard, 48 reject) and in 1352 states; the decoded
+states agree with Qiskit within $9\cdot10^{-16}$, and Wolfram Language recomputes the guard examples and the two Bell branches exactly.
+The controller has also been mapped onto the logic cells of an FPGA family with Yosys~\cite{yosys}, and the mapped netlist, simulated
+with the cell models, gives the same 151 results. The full MCP server accepts \texttt{RUN\_QTAPE} requests like any other.
+
+The limits again: two qubits and 64 cells; the branch of a measurement is chosen, never sampled; there are no loop or return
+instructions of their own; the netlist was simulated, not placed, routed or timed on a device. The tape is a further independent
+executor for a bounded plan. It is not a quantum computer in any sense used in Section~\ref{sec:f2-outlook}: its superpositions are
+stored exactly and read out at every step.
 
 \subsection{Algebraic structure as a code}\label{sec:f2-codes}
 
@@ -185,6 +230,8 @@ circuit to act as a quantum computer?
 \item \rate{P15}\label{ex:f2-chi2} Run \texttt{notes/research/swap\_test\_h306/k531\_chi2\_kodierung.py} (Qiskit~2.x). By how much
 does $-4\ln F$ from the simulated check qubits differ at most from the directly computed $\chi^2$, and how large is the difference for
 one quantity encoded with only two qubits? Why does the answer not depend on the number of shots?
+\item \rate{P20}\label{ex:f2-qtape} Run the two phase-guard examples of \texttt{RUN\_QTAPE}. Which outcome and stop reason does
+each receipt give, and where does the head stand? Then run the two Bell branches on the circuit backend: which state does each end in?
 \item \rate{40} Find a part of a mathematical carrier that could supply an amplitude-mixing step, or show that a carrier of the kind
 described cannot supply one.
 \end{exercises}

@@ -63,6 +63,17 @@ python -m qam.examples.coprocessor.check --cases 2000 --seed 1
 python -m qam.examples.coprocessor.bridge_check --cases 300 --seed 7
 python -m qam.examples.coprocessor.synth_check
 \end{lstlisting}
+The bounded quantum tape of Section~\ref{sec:f2-qtape} (the first request runs in software; the measurement requests and the comparison
+suite need Icarus Verilog, the option \texttt{--qiskit} also Qiskit):
+\begin{lstlisting}
+python -m qam.tools.readout_db mma qam/examples/coprocessor/mma_context.json \
+    qam/examples/coprocessor/run_qtape_positive_phase.json --summary
+python -m qam.tools.readout_db mma \
+    qam/examples/coprocessor/measurement_context.json \
+    qam/examples/coprocessor/run_qtape_measure_0.json --summary
+python -m qam.examples.coprocessor.check_qtape --qiskit
+python -m pytest qam/tools/test_quantum_tape.py
+\end{lstlisting}
 The commands for the further checks of Table~\ref{tab:coprocessor} are listed in the README of
 \texttt{qam/examples/coprocessor}.
 The check qubit of Section~\ref{sec:f2-codes} is a research script, not a QAM check (no receipt); it needs Qiskit~2.x, NumPy and SciPy:
@@ -70,15 +81,19 @@ The check qubit of Section~\ref{sec:f2-codes} is a research script, not a QAM ch
 python3 notes/research/swap_test_h306/k531_chi2_kodierung.py
 \end{lstlisting}
 
-\paragraph{Fascicle 3: registers, boot and frame maps through MCP.} The research tools without a model, their tests, and the check
-through the protocol itself (the last needs the MCP Python SDK and the store dependencies of \texttt{qam/store/requirements.txt}):
+\paragraph{Fascicle 3: registers, boot, frame maps and typed tools through MCP.} The research tools without a model, their tests, and
+the checks of the research server and the typed server through the protocol itself (the last two need the MCP Python SDK and the store
+dependencies of \texttt{qam/store/requirements.txt}):
 \begin{lstlisting}
 python -m qam.tools.research_mcp list-registers
 python -m qam.tools.research_mcp compare-registers \
     '{"previous": "v5.6.0", "current": "v5.7.0"}'
+python -m qam.tools.research_mcp compare-registers \
+    '{"previous": "v5.8.0", "current": "v5.9.0"}'
 python -m qam.tools.research_mcp boot '{"kernel": "kernel-v4"}'
 python -m pytest qam/tools/test_research_mcp.py
 python mcp/check_research_stdio.py
+python -B mcp/check_typed_stdio.py
 \end{lstlisting}
 
 \paragraph{Fascicle 4: figures.}

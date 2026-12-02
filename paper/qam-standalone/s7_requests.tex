@@ -114,16 +114,17 @@ statement does not refer to the instructions (Appendix~\ref{app:lean}).
 \paragraph{Implementation.} The running executor is a Python adapter over an SQLite database. It follows the same three-way
 semantics and checks the declared guards of the context, the request and the objects involved, as well as the linked premises, before
 any result is stored. That the adapter behaves like the abstract model is not proved, and its instruction set differs from the
-model's. Its behaviour is supported by tests of the tape instruction, of batches and of receipts, and by the runs reported here. For one
-instruction, the hardware comparison of Section~\ref{sec:tape} checks the adapter's results against other implementations,
-which supports the results of that instruction but not the guard semantics as such.
+model's. Its behaviour is supported by tests of the tape instruction, of batches and of receipts, and by the runs reported here. For two
+instructions, the hardware comparisons of Sections~\ref{sec:tape} and~\ref{sec:f2-qtape} check the adapter's results against other implementations,
+which supports the results of those instructions but not the guard semantics as such.
 
 \subsection{The instruction set of the running executor}
 
-The running executor accepts five instructions. \texttt{EXPORT} writes the framework view of the context (its declared concepts); \texttt{SCRUB} checks a view
+The running executor accepts six instructions. \texttt{EXPORT} writes the framework view of the context (its declared concepts); \texttt{SCRUB} checks a view
 (the framework view or the tensor-role view) for references the context does not support; \texttt{READOUT} runs an allowlisted recipe,
 as in the example; \texttt{SEARCH\_ROUTE} runs a bounded search over declared operations and reports the routes found, the routes
-excluded and their open guards; and \texttt{RUN\_TAPE} executes the tape machine of Section~\ref{sec:tape}. Any other instruction or view
+excluded and their open guards; \texttt{RUN\_TAPE} executes the tape machine of Section~\ref{sec:tape}; and \texttt{RUN\_QTAPE} executes a bounded tape of
+two-qubit gate instructions, in software or on a simulated circuit (Section~\ref{sec:f2-qtape}). Any other instruction or view
 is rejected (\reject) with the message that it is unsupported; nothing is executed implicitly. Recipes are not hard-wired into the executor. Since November 2026 a research recipe is a module that registers
 itself under a name and returns a result, a list of obligations and the list of set premises it used; the executor turns a non-empty
 obligation list into \guard\ and an inadmissible argument into \reject, and stores the hash of the recipe module in the receipt.
