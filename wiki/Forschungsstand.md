@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### H367 · Querimpuls auf der Kugel (02.12.2026)
+
+Werden drei Querimpulse des H270-Symbols als Drehimpulse der Kugel S³ quantisiert (p_a → 2J_R,a), empfängt der Feldkern über den Austausch mit den Richtungen exakt den Laplace-Wert k(k+2), auf jedem Grad, für alle 35 Tripel und beide Orientierungen, ohne freien Faktor. Die ganze Faser trägt die Dirac-Quadrate k² und (k+2)². Die Zahl (k+1)² erscheint auf dem Kern nur bei Tiefenimpuls p₈² = 1, das ist der freie Faktor b aus H366 unter neuem Namen. Trägt teilweise, Seed-Liste gleich, OP1 offen. Wolfram (Hauptrechnung) und Python (exakte Gegenprobe) stimmen überein. [Ergebnis H367](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/querimpuls_kugelgrad_h367/Ergebnis_H367.md)
+
 ### OP1 · Spinpartner der HC-Ablesung
 
 Die beiden Extremalmoden aus H365 haben je einen unteren Partner desselben Kugelgrades. Ein Spinwechsel mit anschließender Projektion liefert ihn. Zwischen den Partnern liegen zwei Einheiten geometrischer G-Ladung. Eine ladungserhaltende HC-Wirkung kann sie deshalb nicht vertauschen. Eine gleiche Ablesung beider Zweige würde den kubischen Dirac-Zusatz festlegen. Diese Ableseregel bleibt offen. [Erkundung](../notes/research/hilbert_shift_felder_2026_11_24/hc_portterm_h366/Erkundung_Spinpartner.md)
