@@ -7,7 +7,7 @@
 **Seed-Liste als Maßstab (Entscheidung des Autors vom 02.12.2026, nach H347).** Was das Modell zusammen als gesetzt braucht, steht in einer
 Liste: 7 Zahlen (β_sym, K, φ, λ, a₀, Skala der geladenen Leptonen, Skala der Neutrinos), 2 Bits (Ebene, Zweig; das Bit Ordnung ist seit H357 hergeleitet) und 11 strukturelle
 Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, Hand von G, Fluss von G = Zeit, positive Frequenz, ℂ-lineares
-Wörterbuch, S1 aus H125, Gewichte des HC, N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
+Wörterbuch, S1 aus H125, Stromerhaltung beim Spalten des HC (seit H359 statt „Gewichte des HC“), N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
 wenn er aus den übrigen hergeleitet ist, Umbenennen zählt nicht. Quarks sind noch nicht enthalten. [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
 
 **Runden v5-r03 und v5-r04 vom 02.12.2026 (OP1, OP3, OP4, OP5).** Festgehalten: Die Zwei in K = 2 ist hergeleitet, u² = 0 und die Lesart ½ ln 3 bleiben gesetzt (OP1); das
@@ -558,6 +558,11 @@ Leptonmassen, θ₁₂, θ₁₃ und Δm²₃₁ zurückgerechnet liegen β_sym,
 Kontrollen passen (Ω_m +0,5 σ, sin²θ₂₃ +1,4 σ, Δm²₂₁/Δm²₃₁ +1,8 σ, Vorzeichen J_CKM). Von den Vorzeichen-Bits entscheiden die Daten nur
 die Ebene und schwach den Zweig; s, Kante und s_b sind Schreibweisen von λ und a. Der Seed umfasst 7 Zahlen, 3 Bits und die
 strukturellen Setzungen; woher er kommt, bleibt offen. OP1 und OP4 offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md)
+
+**Gewichte des HC, H359 (02.12.2026; trägt teilweise, Teil A nicht blind):** Die Gewichte (1 ± mz)/2 folgen eindeutig aus zwei Dingen:
+Die Ausgänge sind Schritte ±σ in der Tiefe (Feldgleichung), und der Strom c·z bleibt beim Spalten im Mittel erhalten (Forderung). Die
+Bornsche Regel und die Fassung des HC auf dem ganzen Feld („wie die Tiefe“) sind dann Folge. Die 128 Erhaltungssätze der Feldgleichung in
+der Ebene (Zeit, Tiefe) liefern die Gewichte nicht; sie geben ½ : ½. OP4 und OP1 offen, Register unverändert. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_gewichte_h359/Ergebnis_H359_HC_Gewichte.md)
 
 **HC, Tiefe und Zeit, H345 (02.12.2026; trägt teilweise, teilweise nicht blind):** Ein HC-Ausgang ist exakt ein Schritt in die Tiefe x₈
 der Feldgleichung (κ = c·σ·(½ + T₈)); die zwei Ausgänge sind die zwei Richtungen quer zur Wand. Der HC erzeugt aus dem reellen Feld ein
