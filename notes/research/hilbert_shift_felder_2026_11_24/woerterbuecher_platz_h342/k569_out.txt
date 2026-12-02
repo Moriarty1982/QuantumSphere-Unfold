@@ -1,0 +1,47 @@
+=== Vorbereitung ===
+dim G2 = 14; dim su(3)_7 = 8; Casimir auf e1 (Triplett) = 0.666667 (Einheit), auf e0, e7, e8, e15: [-0.0, 0.0, -0.0, 0.0]
+  Spektrum Q_0 auf Kopie C_0: [0.0, 0.333333, 0.333333, 0.333333, 0.666667, 0.666667, 0.666667, 1.0]
+  Spektrum Q_1 auf Kopie C_1: [0.0, 0.333333, 0.333333, 0.333333, 0.666667, 0.666667, 0.666667, 1.0]
+  Spektrum Q_2 auf Kopie C_2: [0.0, 0.333333, 0.333333, 0.333333, 0.666667, 0.666667, 0.666667, 1.0]
+g (e1->e2->e4): g e7 = e7: 0.0e+00; g normalisiert su(3)_7: 2.2e-15
+  Eigenwerte von g auf span(e1..e6): 1 x2, omega x2, omega^2 x2; g ist Oktonion-Automorphismus mit fester Achse e7, also Element der Gruppe SU(3)_7
+
+=== Teil A: Abzaehlen (Kontrolle zu H141) ===
+drei Dixon-Generationen: 3 x 8 = 24 Zustaende; Rang in C x S: 15 (Kern 9); fehlende Richtung: e[8]
+  Leptonen (nu, e je Kopie: 6 Zustaende): Rang im Leptonblock 3; Quarks (18 Zustaende): Rang im farbigen Block 12 von 12
+
+=== Teil B: Dixon-Lesung der Generationsfelder der Mischung ===
+Baum, delta = pi/12; Lage (N), Richtungen e1, e2, e4, Phase delta + 2 pi k/3:
+  U_0: Farb-Casimir 1.000000 (Triplett = 1), Anteil Farbsingulett 3.6e-34; <Q_0> = 0.5000 (Streuung 0.1667); <Q_1> = 0.5000 (Streuung 0.1667); <Q_2> = 0.5000 (Streuung 0.1667)
+  U_1: Farb-Casimir 1.000000 (Triplett = 1), Anteil Farbsingulett 4.0e-33; <Q_0> = 0.5000 (Streuung 0.1667); <Q_1> = 0.5000 (Streuung 0.1667); <Q_2> = 0.5000 (Streuung 0.1667)
+  U_2: Farb-Casimir 1.000000 (Triplett = 1), Anteil Farbsingulett 1.1e-33; <Q_0> = 0.5000 (Streuung 0.1667); <Q_1> = 0.5000 (Streuung 0.1667); <Q_2> = 0.5000 (Streuung 0.1667)
+Registerpunkt, delta = pi/12 - phi; Lage (N), Richtungen e1, e2, e4, Phase delta + 2 pi k/3:
+  U_0: Farb-Casimir 1.000000 (Triplett = 1), Anteil Farbsingulett 3.5e-34; <Q_0> = 0.5000 (Streuung 0.1667); <Q_1> = 0.5000 (Streuung 0.1667); <Q_2> = 0.5000 (Streuung 0.1667)
+  U_1: Farb-Casimir 1.000000 (Triplett = 1), Anteil Farbsingulett 4.0e-33; <Q_0> = 0.5000 (Streuung 0.1667); <Q_1> = 0.5000 (Streuung 0.1667); <Q_2> = 0.5000 (Streuung 0.1667)
+  U_2: Farb-Casimir 1.000000 (Triplett = 1), Anteil Farbsingulett 1.2e-33; <Q_0> = 0.5000 (Streuung 0.1667); <Q_1> = 0.5000 (Streuung 0.1667); <Q_2> = 0.5000 (Streuung 0.1667)
+Bahn mit g = 1 auf der Ladungsrichtung (H247): U_k = u(delta + 2 pi k/3, e7), delta = pi/12:
+  U_0: Farb-Casimir 7.0e-34, Anteil Farbsingulett 1.000000; <Q_0> = 0.5000; <Q_1> = 0.5000; <Q_2> = 0.5000
+  U_1: Farb-Casimir 6.6e-34, Anteil Farbsingulett 1.000000; <Q_0> = 0.5000; <Q_1> = 0.5000; <Q_2> = 0.5000
+  U_2: Farb-Casimir 6.3e-34, Anteil Farbsingulett 1.000000; <Q_0> = 0.5000; <Q_1> = 0.5000; <Q_2> = 0.5000
+  diese drei Felder sind linear abhaengig: Rang 2 (eine Richtung, drei Phasen in der Ebene (e7, e15))
+Zerlegung von U_0 (Baum) nach Eigenwerten von Q_0 (Gewichte, Q_0 ist normal: 0.0e+00): Q = 0.3333: 0.5000, Q = 0.6667: 0.5000
+
+=== Teil C: farblose Richtungen fuer jede Farb-su(3) aus G2 ===
+  su(3)_1: dim 8; Singulettraum in S: Dimension 4, Achsen e[0, 1, 8, 9]; farblose Richtungen in Im O: 1 (noetig fuer die Mischung: 3 orthonormale)
+  su(3)_2: dim 8; Singulettraum in S: Dimension 4, Achsen e[0, 2, 8, 10]; farblose Richtungen in Im O: 1 (noetig fuer die Mischung: 3 orthonormale)
+  su(3)_3: dim 8; Singulettraum in S: Dimension 4, Achsen e[0, 3, 8, 11]; farblose Richtungen in Im O: 1 (noetig fuer die Mischung: 3 orthonormale)
+  su(3)_4: dim 8; Singulettraum in S: Dimension 4, Achsen e[0, 4, 8, 12]; farblose Richtungen in Im O: 1 (noetig fuer die Mischung: 3 orthonormale)
+  su(3)_5: dim 8; Singulettraum in S: Dimension 4, Achsen e[0, 5, 8, 13]; farblose Richtungen in Im O: 1 (noetig fuer die Mischung: 3 orthonormale)
+  su(3)_6: dim 8; Singulettraum in S: Dimension 4, Achsen e[0, 6, 8, 14]; farblose Richtungen in Im O: 1 (noetig fuer die Mischung: 3 orthonormale)
+  su(3)_7: dim 8; Singulettraum in S: Dimension 4, Achsen e[0, 7, 8, 15]; farblose Richtungen in Im O: 1 (noetig fuer die Mischung: 3 orthonormale)
+  Stabilisator einer Zufallsachse in Im O: dim 8; Singulettraum Dimension 4; farblose Richtungen in Im O: 1
+
+=== Teil D: Kommutanten ===
+Familie + g auf dem farbigen Block: Kommutant Dimension 12; schiefer Teil (kompakte Lie-Algebra): Dimension 7, Zentrum 1, Eigenraum-Dimensionen des Schur-Operators [1, 3, 3], Rang 3; su(3) (Dimension 8, Rang 2) als Ideal: False
+Familie + g auf ganz S: Kommutant Dimension 16; schiefer Teil (kompakte Lie-Algebra): Dimension 10, Zentrum 1, Eigenraum-Dimensionen des Schur-Operators [1, 3, 3, 3], Rang 4; su(3) (Dimension 8, Rang 2) als Ideal: False
+Familie + g + G auf ganz S: Kommutant Dimension 14; schiefer Teil (kompakte Lie-Algebra): Dimension 8, Zentrum 2, Eigenraum-Dimensionen des Schur-Operators [1, 1, 3, 3], Rang 4; su(3) (Dimension 8, Rang 2) als Ideal: False
+  (einfache Ideale der Dimension 3 = su(2), 10 = sp(2); sp(2) = so(5) enthaelt keine su(3): die kleinste treue reelle Darstellung von su(3) hat Dimension 6)
+su(3)_7 + Familie auf ganz S: Kommutant Dimension 6; schiefer Teil Dimension 4, Zentrum 1, Eigenraum-Dimensionen [1, 3]
+su(3)_7 + Familie auf dem Leptonblock (Farbsinguletts): Kommutant Dimension 4; schiefer Teil Dimension 3, Zentrum 0, Eigenraum-Dimensionen [3]; a^T a = |a|^2 fuer alle Elemente (Rest 9.5e-16), also Divisionsalgebra: kein Projektor, kein Operator mit Eigenwerten 1 und omega zugleich
+su(3)_7 + Familie auf dem farbigen Block: Kommutant Dimension 2; schiefer Teil Dimension 1, Zentrum 1, Eigenraum-Dimensionen [1]; a^T a = |a|^2 fuer alle Elemente (Rest 1.1e-15), also Divisionsalgebra: kein Projektor, kein Operator mit Eigenwerten 1 und omega zugleich
+su(3)_7 allein auf dem farbigen Block: Kommutant Dimension 8; schiefer Teil Dimension 4, Zentrum 1, Eigenraum-Dimensionen [1, 3]

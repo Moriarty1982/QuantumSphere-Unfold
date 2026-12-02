@@ -1,5 +1,17 @@
 # Forschungsstand
 
+### OP3: Kopien-Wörterbuch der Mischung und Dixon-Wörterbuch schließen sich in 𝕊 aus (02.12.2026, Test H342/k569)
+Weggabel 2 aus H341. **Urteil: widerlegt** (teilweise nicht blind). Frage: Gibt es in 𝕊 eine Farb-su(3), unter der die drei
+Generationsfelder der Mischung farblos sind und die mit dem Generationswechsel verträglich ist? **Nein, in beiden Richtungen.** Jede su(3)
+aus G₂ (Stabilisator einer Achse) lässt in Im 𝕆 genau eine Richtung farblos; die Mischung braucht drei orthonormale Richtungsfelder. In der
+Dixon-Lesung sind diese Felder Farbtripletts, je zur Hälfte mit Ladung ⅓ und ⅔ (⟨Q⟩ = ½, Streuung ⅙, für alle drei Kopienladungen). Der
+Kommutant von Familie und Generationswechsel hat den kompakten Teil su(2) ⊕ su(2) ⊕ u(1), ohne su(3). Der Kommutant von Farbe und Familie
+ist ℍ auf dem Leptonblock und ℂ auf dem farbigen Block, ohne Platz für einen Generationsindex. Drei Dixon-Generationen (24 Zustände) haben
+in ℂ⊗𝕊 Rang 15, die sechs Leptonen Rang 3 (Kontrolle zu H141). Gemeinsamer Boden beider Lesarten ist der Kern (1, e₈). Die Ergebnis-Notiz
+ordnet die Befunde seit H125 den zwei Wörterbüchern zu; das Register (Matrixmodell k525), H173 und H227 hängen an keinem von beiden.
+Weggabel beim Autor: beide Lesarten als Alternativen führen (Empfehlung), die Generationen in den Turm legen (HS(8), Erkundung vom 16.11.)
+oder sich in 𝕊 für ein Wörterbuch entscheiden. Register und Vorhersagen unverändert; OP3 und OP4 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/woerterbuecher_platz_h342/Ergebnis_H342_Woerterbuecher_Platz.md).
+
 ### Vorzeichen von δ_CP: Abbildung zwischen den zwei Wörterbüchern für Generationen (02.12.2026, Test H341/k568)
 Wiederaufnahme des Strangs an der Weggabel aus H327 (Option 2). **Urteil: trägt teilweise** (teilweise nicht blind). Gesucht war eine
 Abbildung zwischen dem Kopien-Wörterbuch (Generationen = drei Richtungen mit Phase, Mischung und Register) und dem Familien-Wörterbuch von
