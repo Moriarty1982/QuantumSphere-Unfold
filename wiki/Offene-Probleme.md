@@ -527,6 +527,11 @@ dass nur diese Moden zählen (C1) und dass die Fläche der Casimir ist (C2). Bil
 anhalten. Seed-Liste gleich, OP1 offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_moden_spin_h364/Ergebnis_H364_Kern_Moden_Spin.md)
 
+**Plan H365 (02.12.2026, noch nicht gerechnet):** Idee des Autors: M zählt mit dem Laplace-Operator (Casimir), die Spinor-Seite mit
+einem Dirac-Operator (glatt, j + ½), und der Dirac-Operator zählt je Stufe einen anderen Teil der Moden. Kriterien und Kontrollgröße
+(Zählung von T) sind im Plan vorab festgelegt; entscheidend ist, ob der Tausch der Frames die eine Zählung auf die andere abbildet.
+[Plan](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/dirac_laplace_frames_h365/Plan_H365_Dirac_Laplace_Frames.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,
