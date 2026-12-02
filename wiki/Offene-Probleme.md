@@ -1022,6 +1022,11 @@ Mehrere Konstruktionen treffen die Mischungsdaten, aber als Anpassung (r54, r56)
 
 **Vorschau (kein Test, NuFIT 6.1 und JUNO 2026 liegen vor den Festlegungen):** H42 läge bestätigt (2σ ≈ [0,442; 0,504] unter 0,54), H46 unentschieden (1σ reicht nicht bis 0,49), H9 trifft NuFIT 6.1 genau (0,3088) und liegt +0,8σ neben JUNO 2026; TM1 +2,3σ neben JUNO 2026. H9 hat das größte Gewicht: keine freie Größe, entscheidbar mit JUNO bei σ ≤ 0,004.
 
+**x³-Bewegung bis 45°, H346 (02.12.2026; trägt teilweise, großteils nicht blind):** Die drei Kubikwurzeln von e^{iπ/4} (15°, 135°, 255°)
+sind die drei Generationen am Baum (K = ⅔, m_e = 0, m_μ/m_τ = 7 − 4√3); das ist H290 ((F/√2)³ = −1 ⇔ Kern 45°) und H322 als Bahn gezeichnet.
+In der reellen Skizze ist 45° Konvention. φ = 2,27° folgt nicht; eine Abweichung vom Baum bräuchte ein Ende 3φ = 6,8° neben 45°. OP4 offen
+(k573, Gegenprobe k573b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/kubisch_45_h346/Ergebnis_H346_Kubisch_45.md)
+
 ## OP5: kosmologische Konstante und Vakuumbilanz
 
 **Ganghöhe der gekräuselten Wand, H283 (29.11.2026, widerlegt, Teil A nicht blind):** Die Ganghöhe aus H280 (5,72 Wandtiefen bei K = 2) ist
