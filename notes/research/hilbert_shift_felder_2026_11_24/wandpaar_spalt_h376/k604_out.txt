@@ -1,0 +1,39 @@
+(* k604_out.txt: Ausgabe von k604_spalt.wl, Wolfram Language 15.0.1, ueber den Wolfram-Evaluator am 02.12.2026.
+   Lauf 1 als Ganzes; die beiden C3-Asymptotik-Zeilen hatten in Lauf 1 einen Vorzeichenfehler im Fit-Ausdruck
+   (Ergebnis dort: Fit-Zeile {d -> 1791.64}, falsch), Skript korrigiert und nur diese Zeilen neu gerechnet (unten "Lauf 2").
+   Warnungen: Symbol::undefined2 (statische Pruefung des Evaluators, lokale Module-Variablen; harmlos), Infinity::indet beim Limit
+   eines numerischen Ausdrucks (Ergebnis trotzdem 2.99531532108405), Solve::ratnz (inexakte Koeffizienten, numerisch geloest). *)
+WL = "15.0.1 for Linux x86 (64-bit) (July 2, 2026)"
+A: Lam = Gamma8 G symmetrisch, = 1/2 + J, Eigenwerte = {True, True, {-1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, 3/2, 3/2}}
+A: Gamma8^T Gamma8 = 1, Gamma8^2 = -1 = {True, True}
+A: (-d - lam m)(d - lam m) f = -f'' + lam^2 m^2 f + lam m' f = True
+A: Int m fuer x -> -oo / +oo (d = 4, mu = 1), Steigungen = {-1, -1}
+A: Kontrolle d/dx Int m = m = True
+B: mu = 1, d = 1..10: E_K(d) (Kern, lam = 3/2) = {0.5454474478305371, 0.05197139805643652, 0.003080899953216177, 0.00015812844808885573, 7.899728121127727*^-6, 3.930207475630998*^-7, 1.954168643491752*^-8, 9.715675461466594*^-10, 4.830356091657343*^-11, 2.4015185291791148*^-12}
+B: mu = 1, d = 1..10: Schwerpunkt der Kern-Fast-Nullmode (Antikink bei +d/2) = {0.529, 0.963, 1.486, 1.997, 2.5, 3., 3.5, 4., 4.5, 5.}
+B: mu = 1, d = 1..10: E_A(d) (Richtungen, lam = -1/2), Rand d/2 + 14 (zu klein ab d = 8) = {0.148455566707034, 0.05915435744562239, 0.021443645143016655, 0.007691559080029907, 0.00278099527352337, 0.0010136335881564614, 0.0003714506645303507, 0.0001366704113442514, 0.00005055318508736025, 0.00001891501317784688}
+B': Richtungen mit Rand d/2 + 30: E_A(d) = {0.14840655174067474, 0.059151476630102104, 0.021442669030557134, 0.007690903202064478, 0.002780429723676284, 0.001013098991448491, 0.0003709275118655866, 0.0001361516162590039, 0.00005003606686520119, 0.00001839854208408208}
+B': Schwerpunkt der Richtungs-Fast-Nullmode (Kink bei -d/2) = {-1.102, -1.365, -1.716, -2.122, -2.566, -3.0340000000000003, -3.517, -4.008, -4.5040000000000004, -5.002}
+B: Gitterkontrolle h = 0.025 bei d = 6: {E_K, E_A (Rand 14)} = {3.9450120634467144*^-7, 0.0010137698276345855}
+B: lokale Exponenten -d ln E / dd (mu = 1), Kern = {2.350912933137322, 2.8254717829709635, 2.969569360550765, 2.996579321505923, 3.0007212195585833, 3.001312453564447, 3.001394434588626, 3.001405511164471, 3.0014040251598075}
+B': lokale Exponenten Richtungen = {0.9198539246812139, 1.014718737453335, 1.0253445886956074, 1.0174327355057518, 1.009591551052071, 1.0047625628387147, 1.0022375674966053, 1.0010250075200329, 1.0004726557785002}
+B': Verhaeltnis der lokalen Exponenten Kern/Richtungen = {2.555745939717612, 2.784487640449136, 2.896167194219559, 2.9452358047201663, 2.9722130860065183, 2.9870862675107652, 2.9946936055146347, 2.9983321981138475, 2.999986064411044}
+B': Fit ln E = a - kappa dd auf d = 6..10: Kern, Richtungen, kappa_K/kappa_A = {3.258933168974555 - 3.0013832794707818*dd, -0.8841919325206297 - 1.0020258162284348*dd, 2.99531532108405}
+B: mu = 2, d = 2..5: E_K, E_A = {{0.015582118354365479, 0.00005229800250529362, 1.3446895796624755*^-7, 3.341409233238245*^-10}, {0.06527827329119296, 0.009670250326656676, 0.001335346161524521, 0.0001814040073199556}}
+B: mu = 2: lokale Exponenten Kern, Richtungen, Verhaeltnis = {{5.6969210991183035, 5.963380079693758, 5.9975258254864645}, {1.9096050634324433, 1.9798636408019847, 1.9962192057385524}, {2.9832980694334257, 3.0120155533934487, 3.0044425022288705}}
+C1: Schnitt E_K = E_A bei d*, E dort; Lesungen (1/2)ln(E_A/E_K)/d*, (1/2)ln(lnE_K/lnE_A) = {1.921728631732875, 0.06390501151863728, 0, 0}
+C2: E_K = 1/4 bei d*; E_A dort; Lesungen (1/2)ln(E_A/E_K)/d*, (1/2)ln(ln E_K/ln E_A) = {1.3666225903146885, 0.10825754404770381, -0.30621031306213514, -0.2361661657655661}
+C3: ln E_K / ln E_A auf d = 1..10 = {0.3177213961113355, 1.045765159737731, 1.5049383132472849, 1.7979892424278612, 1.9963267955139836, 2.1392250574577933, 2.2470671717349884, 2.3312416336761754, 2.3986747432976463, 2.453850597661037}
+C3: Lesung (1/2) ln(ln E_K/ln E_A) auf d = 1..10 = {-0.5732901965352866, 0.022374413878476686, 0.20437595474262746, 0.29333447647735034, 0.3456544448475849, 0.38022182038411706, 0.4048129433597166, 0.42320050781596763, 0.4374581972740231, 0.4488292316433329}
+(* Lauf 2 (korrigierte Zeilen): *)
+C3: Asymptotik aus den Fits, Grenzwert = 2.99531532108405
+C3: d, ab dem (1/2) ln q >= 0.549074 nach Fit bzw. mit exakten Exponenten 3 und 1 = {{}, {{d -> 4244.2344179415595}}}
+C3: Kontrolle q(10) aus Fit = 2.453576236593503
+(* zurueck zu Lauf 1: *)
+D: lam (lam - 1) fuer lam = 3/2 und -1/2 (Muldentiefe) = {3/4, 3/4}
+D: Kontrolle lam^2 tanh^2 + lam sech^2 = lam^2 - lam(lam-1) sech^2 = True
+D: Poeschl-Teller nu mit nu(nu+1) = 3/4 = {{nu -> 1/2}}
+D: sech^(1/2) loest -f'' + (lam^2 - 3/4 sech^2) f = (lam^2 - 1/4) f = True
+D: gebundene Energie lam^2 - 1/4: Kern, Richtungen = {2, 0}
+D: numerisch, Einzelwand W = lam tanh, kleinste drei Singulaerwerte^2 fuer lam = 3/2, -3/2, 1/2, -1/2 = {{0., 1.9999967472660698, 2.2740529956179483}, {1.999820931944297, 2.2725408568314607, 2.280754727713253}, {2.591240454936745*^-9, 0.27255042232302873, 0.2807679723770416}, {0.26885271327107435, 0.2750916580502097, 0.3269699453205525}}
+(* Lesehilfe D: Zeile lam = -3/2 ist D^T D fuer den Kern am Kink (tiefster Wert 2), Zeile lam = 1/2 ist D^T D fuer die Richtungen am Kink (Nullmode). *)

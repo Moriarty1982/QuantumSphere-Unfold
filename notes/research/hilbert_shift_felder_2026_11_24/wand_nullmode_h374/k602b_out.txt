@@ -1,0 +1,24 @@
+PY = sympy 1.14.0, mpmath 1.3.0, numpy 2.5.3
+A: BPS phi' = Sqrt[2V] erfuellt = True
+A: m^2 = V''(1) = 8*lam
+A: Nullmode sech^2: Eigenwert = 0
+A: Formmode sech tanh: Eigenwert / m^2 = 3/4
+A: Nullmode proportional phiK' = sqrt(2)*sqrt(lam)
+A: Potential an Unendlich / m^2 (Kontinuumsgrenze) = 1
+A-num: Eigenwerte unterhalb m^2 = [-8.00000e-05  2.99985e+00]  Anzahl 2  erwartet 0 und 3.0
+A-num: genau zwei gebundene Zustaende 0 und 3/4 m^2 = True
+B: Lage X: Erzeuger in (X, Xdot) quadriert = [[0, 0], [0, 0]]
+B: Formmode: Erzeuger quadriert (omega^2 = 3/4 m^2) = [[-om**2, 0], [0, -om**2]]
+B: Profil: (a,b)' = gSpiegel.(a,b) => phi = b/a erfuellt phi' = 1 - phi^2 = True
+B: Fluesse: exp(s gNull) linear, exp(s gSpiegel) cosh/sinh = [[[1, s], [0, 1]], [[cosh(s), sinh(s)], [sinh(s), cosh(s)]]]
+C: Zaehlung gamma = 2.0: phi* = 1/gamma, Lage X*/w = artanh(phi*), im Korridor? = ['0.5', '0.5493061443', True]
+C: Zaehlung gamma = 1.8646998: phi* = 1/gamma, Lage X*/w = artanh(phi*), im Korridor? = ['0.536279362', '0.5989182379', False]
+C: Lage bei phi* = 1/2 exakt = True
+C (nicht blind): omega_Form/m = Sqrt[3]/2 = Sech[(1/2) ln 3] = True
+D: SG-Kink erfuellt phi'' = sin phi (Rest an 7 Stellen, und FullSimplify) = ['5.43e-166', 0]
+D: SG-Nullmode phi': Eigenwert = 0
+D: SG-Potential 1 - 2 sech^2 (eine gebundene Mode, keine Formmode) = True
+D: SG Lage bei f = 1/2 (eigene Einheit), mit Anschluss Steigung 1 in der Mitte = ['0.881373587', '0.5610998523']
+D: im Korridor? = [False, False]
+D-num: Eigenwerte unterhalb 1 = [-2.e-05]  Anzahl 1
+D-num: genau ein gebundener Zustand (0) unter 1 = True

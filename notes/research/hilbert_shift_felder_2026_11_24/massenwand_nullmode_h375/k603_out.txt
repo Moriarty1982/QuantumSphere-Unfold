@@ -1,0 +1,26 @@
+(* Ausgabe von k603_massenwand.wl, Wolfram-MCP-Evaluator, 02.12.2026, ein Lauf. Symbol::undefined2-Warnung des Evaluators ist harmlos.
+   "divergent" in Teil B ist der abgefangene NIntegrate-Fall (Normquadrat unendlich), erwartet fuer lam > 0 beim Kink. *)
+WL = "15.0.1 for Linux x86 (64-bit) (July 2, 2026)"
+Kontrolle: J = +1 auf Kern, -1 auf Richtungen = {True, True}
+A: M = 1: Eigenwerte von Gamma8 M auf Kern / auf Richtungen (Bloecke; gueltig wenn vertauscht) = {{-I, I}, {-I, I}}
+A: M = 1: Gamma8 M vertauscht mit C? = True
+A: M = L(e8): Eigenwerte von Gamma8 M auf Kern / auf Richtungen (Bloecke; gueltig wenn vertauscht) = {{-1}, {-1}}
+A: M = L(e8): Gamma8 M vertauscht mit C? = True
+A: M = R(e8): Eigenwerte von Gamma8 M auf Kern / auf Richtungen (Bloecke; gueltig wenn vertauscht) = {{-1}, {1}}
+A: M = R(e8): Gamma8 M vertauscht mit C? = True
+A: M = J: Eigenwerte von Gamma8 M auf Kern / auf Richtungen (Bloecke; gueltig wenn vertauscht) = {{-I, I}, {-I, I}}
+A: M = J: Gamma8 M vertauscht mit C? = True
+A: M = G: Eigenwerte von Gamma8 M auf Kern / auf Richtungen (Bloecke; gueltig wenn vertauscht) = {{3/2}, {-1/2}}
+A: M = G: Gamma8 M vertauscht mit C? = True
+A: Gamma8 G = 1/2 + J = True
+A/B: M = 1: normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = {{0, 0}, {0, 0}}
+A/B: M = L(e8): normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = {{16, 2}, {0, 0}}
+A/B: M = R(e8): normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = {{2, 2}, {14, 0}}
+A/B: M = J: normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = {{0, 0}, {0, 0}}
+A/B: M = G: normierbare Nullmoden {Kink (mu>0), Antikink}: Anzahl, davon im Kern = {{14, 0}, {2, 2}}
+B: psi = cosh(x)^(mu lam) v loest Gamma8 psi' + mu tanh(x) G psi = 0 fuer alle 16 Eigenvektoren = True
+B: Profil mu Erf(x), mu = 1: Normquadrat fuer lam = 3/2 (Kern), -1/2 (Richtungen) = {"divergent", 2.981698458876953}
+C: Abklingraten fuer G: Kern 3/2, Richtungen 1/2; Verhaeltnis, eta = (1/2) ln(Verhaeltnis), = (1/2) ln 3? = {3, Log[3]/2, 0.54930614433405484569762261846126285232`12.}
+C: C Gamma_a C = 0 fuer alle a = 1..7 (Quer-Gamma mischen den Kern nur in die Richtungen) = True
+C: Quer-Gamma_a vertauscht mit Gamma8 G (also mit 1/2 + J)? (a = 1..7) = {False, False, False, False, False, False, False}
+C: Quer-Gamma_a antivertauscht mit J? (a = 1..7) = {False, False, False, False, False, False, False}
