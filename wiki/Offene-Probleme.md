@@ -503,6 +503,13 @@ OP3 und OP4 offen (k565, Gegenprobe k565b).
 gibt es kein Brannen- oder Koide-Glied; ein viertes leichtes aktives Neutrino widerspricht der Z-Breite, eine sequentielle schwere
 Generation der Higgs-Produktion. Nur ein steriles Singulett bleibt möglich. OP4 offen (k566, Gegenprobe k566b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/Ergebnis_H339_Vierte_Generation.md)
 
+**Abbildung zwischen Kopien- und Familien-Wörterbuch, H341 (02.12.2026, trägt teilweise; teilweise nicht blind):** Der farbige Block ist
+exakt (Familien-Dublett) × (drei Generationen): Generation = Bildraum aus H328, der Generationswechsel g vertauscht mit der Familie, die
+Brannen-Phase ist die Familien-Drehung um die 8-Achse. Die Generationen sind keine Darstellung der Familien-su(2). S1 folgt daraus nicht:
+Die CP-Phase der Leptonen liegt im Kopien-Wörterbuch im farbigen Block, den H125 den Quarks zuschreibt; das Blockvorzeichen von H125 trennt
+dort Kern und Richtungen. Die Stützen H125 und H325 für sin δ_PMNS < 0 stehen in zwei verschiedenen Wörterbüchern. Nachträglich: g liegt in
+der su(3)_c des Dixon-Wörterbuchs. OP3 und OP4 bleiben offen, das Register unverändert (k568, Gegenprobe k568b).
+
 **Steriles Teilchen, H340 (02.12.2026; widerlegt):** Kein Zustand in ℂ⊗𝕊 ist für alle drei Kopien neutral. Der einzige farblose Rest
 außerhalb der Kopien ist e₈ (mittlere Ladung ½, Partner von e₀ im Kern, Einheit der Zeit), kein Teilchen mit Ladung 0. Ein Singulett gibt
 im Seesaw nur eine leichte Masse; H227 braucht drei. Ein steriles Neutrino wäre eine neue Setzung ohne Zahl. OP4 offen (k567, Gegenprobe

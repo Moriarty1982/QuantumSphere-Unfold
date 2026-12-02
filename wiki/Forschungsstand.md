@@ -1,5 +1,19 @@
 # Forschungsstand
 
+### Vorzeichen von δ_CP: Abbildung zwischen den zwei Wörterbüchern für Generationen (02.12.2026, Test H341/k568)
+Wiederaufnahme des Strangs an der Weggabel aus H327 (Option 2). **Urteil: trägt teilweise** (teilweise nicht blind). Gesucht war eine
+Abbildung zwischen dem Kopien-Wörterbuch (Generationen = drei Richtungen mit Phase, Mischung und Register) und dem Familien-Wörterbuch von
+H125 (su(2) aus R₇, R₈, R₁₅ auf Leptonblock und farbigem Block). **Es gibt sie:** Der farbige Block ist exakt (Familien-Dublett) × (drei
+Generationen). Jede Generation liegt in einem der drei Bildräume aus H328; der Generationswechsel g vertauscht mit der Familie und
+permutiert die Bildräume zyklisch; die Brannen-Phase ist die Familien-Drehung um die 8-Achse (U_k(φ) = exp(φR₈)n_k), der Familien-Partner
+trägt die konjugierte Phase. Die Generationen sind keine Darstellung der Familie (unter 2688 Automorphismen dreht keiner das
+Familien-Triplett), sondern die Vielfachheit des Dubletts. Bedingung der Abbildung: Die Ladungsrichtung e₇ ist die feste Achse des
+Generationswechsels (192 von 1344 Fällen der Lage (N), darunter das Tripel des Registers). **S1 folgt nicht:** Die CP-Phase der Leptonen
+wird im Kopien-Wörterbuch aus Feldern im farbigen Block gelesen, den H125 den Quarks zuschreibt; das Blockvorzeichen von H125 trennt dort
+Kern und Richtungen. Die zwei Stützen für sin δ_PMNS < 0 (H125, H325) stehen damit in zwei verschiedenen Wörterbüchern und lassen sich mit
+dieser Abbildung nicht in ein Bild legen. Nachträglich: g liegt in der su(3)_c des Dixon-Wörterbuchs (Generationswechsel dort = Farbdrehung
+der Ordnung 3). Register und die Vorhersage von H125 unverändert; OP3 und OP4 offen. [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/generation_bildraum_h341/Ergebnis_H341_Generation_Bildraum.md).
+
 ### v5-r02: Frame-Tausch auf dem farbigen Block festgeschrieben (02.12.2026)
 Auftrag des Autors vom 02.12.2026: Strang anhalten und H335 bis H338 als Companion-Runde festhalten. Die Runde v5-r02 enthält keine eigene
 Rechnung. Sie hält fest: (1) Der Tausch der Feldgleichung ist auf den Quark-Bildern eine exakte Spiegelung, bindet K dort aber nicht, weil

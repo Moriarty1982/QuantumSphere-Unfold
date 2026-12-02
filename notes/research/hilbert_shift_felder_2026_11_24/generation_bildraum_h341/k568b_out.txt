@@ -1,0 +1,23 @@
+Ausgabe von k568b_gegenprobe.wl (Wolfram Language ueber den Wolfram-MCP-Kern, 02.12.2026; Print-Zeilen gesammelt, Ausdruecke in InputForm).
+Keine Warnungen, keine Meldungen. Alle Gleichheiten sind exakt (True = symbolischer Nullrest).
+
+=== Vorbereitung ===
+Bildraeume H_n e_c: {{1, 6, 9, 14}, {2, 5, 10, 13}, {3, 4, 11, 12}}
+lambda (Leptonblock, farbig, V1, V2, V3) mit exakter Gleichheit: {{-2, True}, {2, True}, {2, True}, {2, True}, {2, True}}
+=== Teil A ===
+(N): {Faelle, mit e7, je eine je Bildraum, zwei in einem}: {1344, 576, 192, 576}; (G): {336, 144, 192, 0}
+=== Teil B ===
+g Bilder von e1..e7: {2, 4, 6, 1, -3, -5, 7}  (Zahl = vorzeichenbehafteter Index)
+g Automorphismus: True; g^3 = 1: True
+g vertauscht mit R7, R8, R15, G: {True, True, True, True}
+g auf Bildraeumen (Bild von V_n liegt in V_?): {2, 3, 1}; Eigenwerte von g auf dem farbigen Block: {{1, 4}, {-(-1)^(1/3), 4}, {(-1)^(2/3), 4}}
+psi = S(4 Pi/3): Kern fest: True; psi e1 = -1/2*"e1" - (Sqrt[3]*"e9")/2
+psi R7 psi^-1 auf Leptonblock = a R7 + b R15 mit {a, b} = {-1/2, -1/2*Sqrt[3]}; farbig: {-1/2, -1/2*Sqrt[3]}; Rest null: True
+=== Teil C ===
+exp(phi R8) e_i = cos(phi) e_i + sin(phi) e_(i+8), i = 0..7: True
+R7 U_k(phi) fuer n = e1, e2, e4: {Cos[ph]*Subscript["e", 6] - Sin[ph]*Subscript["e", 14], -(Cos[ph]*Subscript["e", 5]) + Sin[ph]*Subscript["e", 13], Cos[ph]*Subscript["e", 3] - Sin[ph]*Subscript["e", 11]}
+R7 R8 + R8 R7 = 0: True
+=== Teil D ===
+Sigma diagonal: True; Diagonale: {1, -1, -1, -1, -1, -1, -1, 1, 1, -1, -1, -1, -1, -1, -1, 1}
+
+Nicht in der Gegenprobe: die Abzaehlung der 2688 Vorzeichen-Permutations-Automorphismen und die Tabelle der g-festen Achsen (nur k568).
