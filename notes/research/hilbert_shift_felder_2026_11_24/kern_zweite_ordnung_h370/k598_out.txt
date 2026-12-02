@@ -1,0 +1,16 @@
+(* Ausgabe von k598_kern.wl, Wolfram-MCP-Kernel, 02.12.2026. Die Warnung Symbol::undefined2 stammt aus der
+   Vorab-Analyse des MCP-Kernels (Namen vor ihrer Definition) und ist kein Rechenfehler. Ein erster Lauf hatte
+   einen Fehler in der Harmonie-Pruefung fuer Grad < 2 und in der Auswahl der Kelvin-Stichprobe (Loesung ohne
+   Kernkomponente); beides ist im Skript behoben, dies ist die Ausgabe des korrigierten Laufs. *)
+WL = "15.0.1 for Linux x86 (64-bit) (July 2, 2026)"
+Faelle = 140
+je n: {n, Loesungen, Rang Kern wachsend, Rang Kern abfallend, Rang Richtungen wachsend, Rang Richtungen abfallend} (alle Tripel gleich?) = {{{0, 16, 2, 8, 14, 16}}, {{1, 48, 8, 18, 48, 48}}, {{2, 96, 18, 32, 96, 96}}, {{3, 160, 32, 50, 160, 160}}}
+Kernkomponenten harmonisch (beide Zweige), alle Faelle = True
+Richtungskomponenten harmonisch (beide Zweige), alle Faelle = True
+x-slash psi selbst ist keine Loesung des wachsenden Zweigs (Kontrolle) = True
+Vergleich: 2 (m+1)^2 = Dimension von C x Harm_m fuer m = 0..4 = {2, 8, 18, 32, 50}
+Kelvin-Zweig, Tripel {1,2,3}, n=1: alle 48 Loesungen erfuellen D psi~ = 0 = True
+   davon mit Kernkomponente = 24
+   Homogenitaet der Kernkomponenten f(2x)/f(x) (erwartet 2^(-n-3) = 1/16) = {1/16}
+Gewicht w mit (m + w) = -((-m - 2) + w) = {{w -> 1}}
+Spinor-Zaehlung: Exponenten n und -n-3, Gewicht = {{w -> 3/2}}

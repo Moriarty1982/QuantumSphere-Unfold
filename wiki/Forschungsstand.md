@@ -12,6 +12,10 @@ der Hopf-Sphäre S³ (H362); G wählt je Stufe zwei Moden (H363), die in jeder D
 nicht aus dem Bestand (H365, widerlegt); Portabstand eins im Feld, Faktor b frei (H366, für die Kugelleiter widerlegt); bei quantisiertem Querimpuls
 empfängt der Feldkern exakt k(k+2), (k+1)² nur bei p₈² = 1 (H367). Zählpostulat bleibt Postulat; OP1 offen. [Runde v5-r06](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r06_seed_zaehlregel_sphaere/README.md)
 
+### H370 · Kern als Feld zweiter Ordnung (02.12.2026)
+
+Zählt man die Lösungen der flachen Gleichung so wie die Zählregel, nach dem Spin der Kernkomponente (H363, H364), dann füllen die Kernkomponenten beider Zweige ganz C ⊗ Harm_m, mit Exponenten r^m und r^{−m−2}. Das gibt Gewicht 1 und die Zylinderfrequenz ±(k+1), also (k+1)² am Kern ohne weitere Wahl (alle 35 Tripel). Die Operator-Kompression aus H368 mischte bei festem Spinor-Grad zwei Kerngrade, daher dort 5/4 zu viel. Das Gewicht 1 gilt für jede Komponente, nicht nur für den Kern; gesetzt bleibt Tiefe = ln r. Urteil: trägt teilweise; die Fassungen aus H367–H369 laufen auf die eine Setzung „Tiefe = ln r“ zu; Seed-Liste gleich, OP1 offen. [Ergebnis H370](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_zweite_ordnung_h370/Ergebnis_H370.md)
+
 ### H369 · Versatz 5/4 und Spinor-Gewicht 3/2 (02.12.2026)
 
 Das Spinor-Gewicht der flachen Gleichung ist (d − 1)/2 und hängt von der Zahl d der flachen Richtungen ab; |G| am Kern ist 3/2 = 1 + ½ unabhängig davon (−G² = 5/4 + J, J = +1 am Kern). Beide treffen sich nur bei d = 4, das aus der Kugel-Setzung S³ kommt; kein Gewicht aus ℝ[G] = span{1, L(e₈), R(e₈), L(e₈)R(e₈)} ersetzt 3/2 (eindeutige Lösung). Bei d = 4 stehen Kern und Austauschträger beide als n(n+2) − G², das ist aber eine einzige Bedingung (d − 1 = 3). Urteil: trägt teilweise; keine gemeinsame Herkunft, p₈² = 1 umbenannt in „d = 4 und Abzug von 5/4“; Seed-Liste gleich, OP1 offen. [Ergebnis H369](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_drei_halbe_h369/Ergebnis_H369.md)

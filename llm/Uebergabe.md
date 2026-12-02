@@ -7,7 +7,8 @@
 - Weggabel: (a) Herkunft von 5/4 (H274) gegen Spinor-Gewicht 3/2 prüfen (Empfehlung) / (b) Kern als Feld zweiter Ordnung / (c) ruhen.
 - **Vorgemerkt (Autor):** Vor dem nächsten Release zuerst den Windows-Test der CI beschleunigen (`zenodo-release.md` Schritt 0.05, AGENTS.md).
 - **H369** (Autor „ja“): 5/4 (H274) und Spinor-Gewicht 3/2 ohne gemeinsame Herkunft; (d−1)/2 = |G|_Kern nur bei d = 4 (Kugel-Setzung), kein Gewicht aus ℝ[G]. Trägt teilweise, Seed-Liste gleich. Gegenprobe k597b von Sonnet (Regel des Autors: starkes Modell schreibt Hypothese, Kriterium, Urteil). Bilanz H367–H369 in der Ergebnis-Notiz. Weggabel: (a) Kern als Feld zweiter Ordnung / (b) ruhen und H368/H369 in v5-r07 (Empfehlung).
-- Nächste freie Nummern H370, k598, Runde v5-r07.
+- **H370** (Autor „prüfe das noch“): Nach Kernkomponente gezählt (wie H363/H364) ist die Zylinderfrequenz am Kern ±(k+1), Gewicht 1, (k+1)² ohne Wahl; gesetzt bleibt Tiefe = ln r (fasst H367–H369 zusammen). Trägt teilweise, Seed-Liste gleich. Weggabel: (a) prüfen, ob der Bestand Tiefe = ln r festlegt (H276, H318; Empfehlung) / (b) ruhen und H368–H370 in v5-r07.
+- Nächste freie Nummern H371, k599, Runde v5-r07.
 
 ## 02.12.2026, spät · Companion-Runde v5-r06 (Claude-Thread „weitermachen“)
 
