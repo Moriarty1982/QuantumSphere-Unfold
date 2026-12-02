@@ -79,3 +79,10 @@ in Teil E (Dimension, ob alle Lösungen eine gemeinsame Einheit haben), das Spie
 Register und die Vorhersage von H125 bleiben unverändert, bei jedem Ausgang; keine neue Vorhersage. Bei „trägt teilweise“ wird dem Autor
 vorgelegt, welche der drei Lesarten im Bestand steht und welche Setzung übrig bleibt. Die Ergebnis-Notiz setzt die Bilanz der Setzungen
 aus H343 fort.
+
+## Nachtrag vor dem ersten Lauf (02.12.2026; nicht blind)
+Beim Aufsetzen von k572, vor jeder Rechnung, überschlagen: Der dritte Teil von K3 ist schlecht gestellt. Für m = 0,2 ist bei n = 60 der
+Betragsmittelwert E|η_n| wegen der noch überlappenden Zweige etwa 3 % größer als n·m·μ; die Schranke „unter 2 % bei n = 60“ wäre eine Aussage
+über die Wahl von n, nicht über die Kette. **Ersetzt wird nur dieser Teil von K3:** Im Gemisch ist der Mittelwert je Zweig exakt
+E[η_n | Zweig ±] = ±n·m·μ (Rest ≤ 10⁻¹²), und E|η_n|/n nähert sich m·μ von oben (berichtet für n = 60, 240, 960). Alle anderen Kriterien
+bleiben, wie sie oben stehen. Der Nachtrag ist nicht blind und wird im Ergebnis so genannt.
