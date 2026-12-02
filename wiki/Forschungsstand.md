@@ -12,6 +12,10 @@ der Hopf-Sphäre S³ (H362); G wählt je Stufe zwei Moden (H363), die in jeder D
 nicht aus dem Bestand (H365, widerlegt); Portabstand eins im Feld, Faktor b frei (H366, für die Kugelleiter widerlegt); bei quantisiertem Querimpuls
 empfängt der Feldkern exakt k(k+2), (k+1)² nur bei p₈² = 1 (H367). Zählpostulat bleibt Postulat; OP1 offen. [Runde v5-r06](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r06_seed_zaehlregel_sphaere/README.md)
 
+### H369 · Versatz 5/4 und Spinor-Gewicht 3/2 (02.12.2026)
+
+Das Spinor-Gewicht der flachen Gleichung ist (d − 1)/2 und hängt von der Zahl d der flachen Richtungen ab; |G| am Kern ist 3/2 = 1 + ½ unabhängig davon (−G² = 5/4 + J, J = +1 am Kern). Beide treffen sich nur bei d = 4, das aus der Kugel-Setzung S³ kommt; kein Gewicht aus ℝ[G] = span{1, L(e₈), R(e₈), L(e₈)R(e₈)} ersetzt 3/2 (eindeutige Lösung). Bei d = 4 stehen Kern und Austauschträger beide als n(n+2) − G², das ist aber eine einzige Bedingung (d − 1 = 3). Urteil: trägt teilweise; keine gemeinsame Herkunft, p₈² = 1 umbenannt in „d = 4 und Abzug von 5/4“; Seed-Liste gleich, OP1 offen. [Ergebnis H369](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_drei_halbe_h369/Ergebnis_H369.md)
+
 ### H368 · Tiefenimpuls und Radius der Kugel (02.12.2026)
 
 Liest man die Tiefe e₈ als Logarithmus des Radius, wird der flache Raum aus drei Querrichtungen und Tiefe zum Zylinder ℝ × S³; die Bindung des Tiefenimpulses an den Radius (p₈ ∝ 1/R) folgt dann von selbst. Die Feldgleichung erster Ordnung legt das Gewicht aber eindeutig auf 3/2 fest (für alle 35 Tripel; kein Gewicht aus G ersetzt es), und der Kern sieht (k+1)² + 5/4 statt (k+1)². Den Wert 1 gibt nur die Gleichung zweiter Ordnung (Kern als skalares Feld) oder der Versatz 5/4 aus H274. Nachträglich: Auf Kern und Austauschträger steht jeweils k(k+2) − G². Urteil: trägt teilweise; p₈² = 1 ist umbenannt, nicht hergeleitet; Seed-Liste gleich, OP1 offen. [Ergebnis H368](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/tiefe_radius_h368/Ergebnis_H368.md)
