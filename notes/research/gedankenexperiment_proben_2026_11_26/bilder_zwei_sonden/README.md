@@ -1,0 +1,25 @@
+# Bilder zum Zwei-Sonden-Bild der Gravitation (02.12.2026)
+
+Zeichnungen aus dem Gedankenexperiment des Autors vom 02.12.2026 (H344, H346, H348, H349), auf seinen Wunsch für spätere Verwendung abgelegt.
+Alle Bilder sind **schematisch** (Erkundung, keine eigenen Tests); die Befunde stehen in den Ergebnis-Notizen der Tests. Jedes Bild wird von
+seinem Skript im selben Ordner erzeugt (`python <skript>.py`, schreibt das PNG neben das Skript bzw. ins aktuelle Verzeichnis).
+
+| Bild | Inhalt | Bezug |
+|---|---|---|
+| `zwei_sonden_bild.png` | erste Fassung: Ebene, Lichtlinie, zwei Sonden | H344 |
+| `zwei_sonden_bild_v2.png` | HC zieht die Lichtachse auf, drei Bereiche | H344 |
+| `zwei_sonden_bild_v3.png` | fünf Schritte: Punkt, Linie, Tausch J Mitte → Enden, zwei Pole einer Sphäre, Ellipse | H344, r70 |
+| `kubisch_45_bild.png` | x³-Bahn bis 45°, Kubikwurzeln, Baum | H346 |
+| `korridor_bild.png` | Verengen des Korridors (Aberration gegen HC-Stauchung) | Erkundung |
+| `ec_linie_bild.png` | Linie als Quelle in Einstein–Cartan: Keil, Schraube, zwei Ankunftszeiten | H348 |
+| `sphaere_3d_bild.png` | Sphäre in 3D: Pole = Enden, Äquator = Licht, R/M/P/T auf dem Meridian, Ellipse, drei Richtungen | r70/H285, H346 |
+| `spinorband_bild.png` | x³-Lichtlinie an den Enden verklebt: Naht, drei Klebungen, Spinorband mit J | H349 |
+| `frames_sphaeren_bild.png`, `frames_sphaere_{R,M,T,P}.png` | die gebogene Lichtlinie auf der Sphäre aus Sicht von R, M, T, P | H285, H319, H349 |
+| `naht_epsilon_bild.png`, `naht_epsilon_out.txt` | Schub zum Gegenpunkt von P: Enden stoßen bis auf ε zusammen (ε = 0,05 bei η = 2,19; Abstand ≈ e^(−2η)), Linie fällt auf den Lichtkreis | H285, H349 |
+
+Hinweise:
+- `frames_sphaeren_bild`: Annahme des Autors, dass das x³-Bild die Sicht des Materie-Frames M ist. Frame-Wechsel als Schub
+  f_b(w) = (w − b)/(1 − b w) auf der stereographischen Koordinate (H285); der Äquator (Licht) bleibt in jedem Frame fest (H319). T-Sicht = M-Sicht
+  nach J: w ↦ −1/w (Drehung um 180°, H349). P ist kein erreichbarer Frame; gezeichnet ist der Grenzfall eines starken Schubs (b = 0,9).
+- `sphaere_3d_bild`: J ist seit H349 als t ↦ −1/t (Drehung) beschriftet; die erste Fassung vom 02.12. schrieb fälschlich t ↦ 1/t.
+- `ec_linie_bild`: Formeln dort sind in H348 nachgerechnet.
