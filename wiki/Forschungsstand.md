@@ -64,6 +64,18 @@ Mit festen Flavon-Hintergründen senken der Ein-Schleifen-Lauf und das endliche 
 - Halten: Jeder Fluss, der unter J sein Vorzeichen wechselt (Drehung plus Dehnung), hat ein von J vertauschtes Paar fester Punkte. Mit Dehnung : Drehung = 1/0,8440 sind das M (zieht an) und T (stößt ab). Das Gewicht ist β in anderer Schreibweise und steht nicht im Bestand; die Feder des Hauptkorpus hält jede Lage. Kein Grund für den Wert.
 - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i zwischen Koide-Kern und Lichtpolarisation ist die Abbildung t ↦ it, die den Tausch J in die Tachyon-Abbildung überführt und die festen Punkte ±1 und ±i vertauscht; der Koide-Kern liegt auf dem Lichtpunkt der Höhenlinie (wie in r63). Der Bestand hält beide Abbildungen auseinander, der Faktor bleibt gesetzt.
 - Register bleibt beim Zählpostulat, OP1 offen. Weggabel beim Autor (Empfehlung: Strang angehalten lassen). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md)
+### Vierte Generation, schwer oder extrem leicht (02.12.2026, Test H339/k566)
+Frage des Autors: Was passiert, wenn man vier Generationen zulässt, und könnten unsere drei schon die zweite bis vierte sein?
+**Urteil nach Vorab: widerlegt.** Vier Generationsfelder erfüllen die Prüfgleichung nur, wenn alle vier dieselbe Phase haben. Dann lägen
+sie in einer Kopie und hätten gleiche Massen (K = ¼). Tragen drei Felder die Kopienphasen, bleibt Rest² = (35 + cos 12α)/36 ≥ 17/18 für
+jede vierte Phase. Die Drehung der Richtungen ist nur bei 0°, 120° und 240° eine Symmetrie des Produkts (Ordnung 3, wie die Kubik der
+Kopien in H138). Nach unten gibt es keinen Platz: In der Brannen-Form ist das Glied unter dem Elektron das τ, und Koide von (e, μ) aus
+liefert 3,32 MeV oder τ, nie etwas unter m_e (Neutrinos: 5,43 meV oder ν₃). Daten: Ein viertes leichtes aktives Neutrino steht gegen die
+Z-Breite bei 136σ. Eine sequentielle schwere Generation verstärkt die Higgs-Produktion um den Faktor 8,6. Die Koide-Kette nach oben
+(nachträglich) gäbe ein geladenes Lepton bei 43,7 GeV, das LEP ausschließt. Möglich bleibt nur ein steriles Singulett ohne Ladung; es ist
+keine Generation und ändert das Register nicht. Eine Papier-Erwartung der Vorab-Notiz (Phasen im Abstand π/2) war falsch und ist im
+Ergebnis berichtigt. OP4 offen, Register und H227 unverändert. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/Ergebnis_H339_Vierte_Generation.md)
+
 ### Zweiter Tausch: Kern gegen Richtung (02.12.2026, Test H338/k565)
 Auftrag des Autors (Weggabel H337). **Urteil nach der Vorab-Regel: widerlegt, nur Umbenennung.** Die Regel, wann ein Fund nur eine
 Umbenennung ist, war vorab festgeschrieben. Den Tausch von Kern- und Richtungsanteil (ρ ↦ 1/ρ, bei Quarks χ ↦ χ + 90°) gibt es im Bestand:

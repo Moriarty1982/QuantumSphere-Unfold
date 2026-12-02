@@ -1316,3 +1316,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **27.11.2026, Quanten-Coprozessor, Selbstjustierung:** Inhaltsübersichten nennen das Rückkopplungswerk (Fixpunkt, Halbierung, Markierung „angepasst“). Kein Forschungsbefund, Artikel unverändert.
 
 **27.11.2026, Quanten-Coprozessor, Zustandsspeicher:** Inhaltsübersichten nennen den Zustandsspeicher nach ZFS-Vorbild. Kein Forschungsbefund, Artikel unverändert.
+
+**02.12.2026, Test H339 (vierte Generation, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests nachgezogen.
