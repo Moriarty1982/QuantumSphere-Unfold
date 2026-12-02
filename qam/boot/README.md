@@ -43,6 +43,9 @@ was changed.
   rows to the kernel. Tracing them needs a new sealed kernel (v6) that differs from v5 only in `registers` (adding v5.8.0)
   and in `only_for` of the overtaken entries `H176-fit` and `extra-term-Sd` (adding "register v5.8.0", since r85 takes the
   H176 and H207 rows over unchanged); a dry run with these two changes boots with no rejection besides the seal.
+  **Register v5.9.0 (v5-r05, 2 Dec 2026)** likewise brings no new setting: rows and dependency rows equal those of v5.8.0,
+  only descriptive changes (reading of γ_L as M–M̄, sign of δ_CP under H325, Ω_M today only, K = 2/3 under the swap, three
+  generations). Kernel v5 stays sealed; the boot checks v5.9.0 by hash and QAM record.
 - `kernel_v4.json` (29 Nov 2026, sealed, superseded by v5): 63 set entries and the new field `registers: [v5.6.0, v5.7.0]`
   (kernels v1–v3 boot the register v5.6.0 only, as sealed). New from the θ₁₂ strand (rounds r77, r78) and the register
   r80: `share-two-thirds` (currents see c_k = (2/3) o_k, H261), `copy-edge-dictionary` (copy k ↔ edge opposite site k,

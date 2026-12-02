@@ -13,6 +13,7 @@ CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
 FROZEN_V570 = "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"
 FROZEN_V580 = "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca"
+FROZEN_V590 = "0cb02365a75f89c6d48042421ec7b7a1ca9b805a51771dda68d98aa3234aa885"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -164,7 +165,6 @@ class RegisterV580(unittest.TestCase):
         self.assertEqual(pr.check_frozen(self.new), FROZEN_V580)
         self.assertEqual(pr.check_frozen(self.old), FROZEN_V570)
         self.assertEqual(pr.check_frozen(pr.load_register("v5.6.0")), FROZEN_V560)
-        self.assertEqual(pr.LATEST, "v5.8.0")
         self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
         self.assertEqual((self.new["round"], self.new["published"], self.new["doi"]),
                          ("v4.10.0-r85", "2026-11-30", "10.5281/zenodo.24685167"))
@@ -222,6 +222,58 @@ class RegisterV580(unittest.TestCase):
         self.assertEqual(ok["result"]["entry"]["introduced_by"], [])
         mw = pr.compare_measurement(request("H15-mW", value("m_W", "80.3800", "0.0050"), version="v5.8.0"))
         self.assertEqual(mw["result"]["verdict"], "refuted")
+
+
+class RegisterV590(unittest.TestCase):
+    """Register v5-r05 (v5.9.0): every row of v5.8.0 unchanged, no dependency row moves; earlier registers stay frozen."""
+
+    def setUp(self):
+        self.old = pr.load_register("v5.8.0")
+        self.new = pr.load_register("v5.9.0")
+
+    def test_frozen_and_successor(self):
+        self.assertEqual(pr.FROZEN["v5.9.0"], FROZEN_V590)
+        self.assertEqual(pr.check_frozen(self.new), FROZEN_V590)
+        self.assertEqual(pr.check_frozen(self.old), FROZEN_V580)
+        self.assertEqual(pr.LATEST, "v5.9.0")
+        self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
+        self.assertEqual((self.new["round"], self.new["published"]), ("v5-r05", "2026-12-02"))
+        self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
+                         ("v5.8.0", self.old["doi"]))
+
+    def test_every_row_of_v580_unchanged(self):
+        old = {e["id"]: e for e in self.old["entries"]}
+        self.assertEqual([e["id"] for e in self.new["entries"]], [e["id"] for e in self.old["entries"]])
+        for entry in self.new["entries"]:
+            self.assertEqual(entry["change"], "unchanged")
+            self.assertEqual(entry, old[entry["id"]])
+        self.assertEqual(self.new["dependencies"], self.old["dependencies"])
+        self.assertEqual(self.new["withdrawn"], [])
+
+    def test_descriptive_changes_move_no_value(self):
+        changes = self.new["changes"]
+        self.assertEqual(len(changes), 5)
+        self.assertTrue(all(c["values_change"] is False for c in changes))
+        self.assertEqual([c["reason"] for c in changes if c["reason"] == "error"], ["error"])
+        self.assertFalse(any(item.get("entered_in") == "v5.9.0" for item in pr.load_corrections()))
+        # H333 and the H325 sign stay outside the register.
+        text = json.dumps(self.new["entries"])
+        self.assertNotIn("3/4", text)
+        self.assertNotIn("258.49", text)
+        whats = [item["what"] for item in self.new["not_registered"]]
+        self.assertTrue(any("H333" in w for w in whats))
+        self.assertTrue(any("H325" in w for w in whats))
+
+    def test_qam_record_v590(self):
+        path = pr.DATA / "register_v5_9_0.qam"
+        _, _, _, errors = verify(str(path))
+        self.assertEqual(errors, [])
+        self.assertEqual(path.read_text(encoding="utf-8"), pr.qam_record(self.new)[0])
+
+    def test_compare_against_v590(self):
+        ok = pr.compare_measurement(request("Full-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO"),
+                                            version="v5.9.0"))
+        self.assertEqual((ok["result"]["verdict"], ok["result"]["register"]["version"]), ("compatible", "v5.9.0"))
 
 
 class Comparison(unittest.TestCase):
