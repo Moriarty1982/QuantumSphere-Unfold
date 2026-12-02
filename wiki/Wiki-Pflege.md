@@ -1324,3 +1324,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **02.12.2026, Test H340 (steriles Teilchen, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests nachgezogen.
 
 **02.12.2026, Vorbereitung v5.9.0 (Runde v5-r05, Register v5.9.0):** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Register v5.9.0 übernimmt alle Zeilen unverändert; Companion v5.9.0, Preprint 0.8.0, OOTF 1.5.0 und QAM-Paper 1.2.0 vorbereitet, nicht veröffentlicht.
+
+**02.12.2026, Veröffentlichung v5.9.0:** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen auf „veröffentlicht“ gesetzt, DOIs der vier Werke eingetragen (Companion 24749833, Preprint 0.8.0 24749856, OOTF 1.5.0 24749857, QAM-Paper 1.2.0 24749832).
