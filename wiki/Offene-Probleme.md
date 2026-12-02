@@ -521,6 +521,12 @@ und bleibt gesetzt, ebenso das Modenbild und der fehlende Krümmungsterm. Seed-L
 eingehen. Die Regel „nur diese Moden zählen“ und die Stufe HS(2) (S³ statt S⁷, S¹⁵) bleiben gesetzt. Seed-Liste gleich, OP1 offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Ergebnis_H363_Gewicht_Zwei_G.md)
 
+**Spin der Kern-Moden, H364 (02.12.2026, trägt teilweise):** Unter jeder su(2) durch L(e) oder R(e) tragen die zwei Kern-Moden in
+Dimension 4, 8 und 16 den Spin k/2 (Standardmuster, exakt); die Stufe HS(2) aus H363 ist für die Fläche nicht nötig. Gesetzt bleiben,
+dass nur diese Moden zählen (C1) und dass die Fläche der Casimir ist (C2). Bilanz H360 bis H364 in der Notiz, Empfehlung: Strang
+anhalten. Seed-Liste gleich, OP1 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_moden_spin_h364/Ergebnis_H364_Kern_Moden_Spin.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,

@@ -1,0 +1,22 @@
+k592b_gegenprobe.wl, Wolfram Language (Lauf 02.12.2026), exakt. Tatsächliche Ausgaben der Print-Aufrufe:
+
+Dimension 4: w0 Eigenfunktion von G mit (3*I)/2, w1 mit (-3*x[1])/(2*x[3] - (2*I)*x[5])
+  L: su(2) geschlossen fuer 2 von 2 u; Kern und Richtung rein (k=1..3) fuer 0 u
+  R: su(2) geschlossen fuer 2 von 2 u; Kern und Richtung rein (k=1..3) fuer 0 u
+  ohne e (L(e_1), L(e_2)): geschlossen True; C w0^2 - 2 w0^2 = 2*x[1]^2 - 2*(x[1] - I*x[3])^2 - (4*I)*x[1]*x[3] - 2*x[3]^2
+Dimension 8: w0 Eigenfunktion von G mit (3*I)/2, w1 mit I/2
+  L: su(2) geschlossen fuer 6 von 6 u; Kern und Richtung rein (k=1..3) fuer 6 u
+  R: su(2) geschlossen fuer 6 von 6 u; Kern und Richtung rein (k=1..3) fuer 6 u
+  ohne e (L(e_1), L(e_2)): geschlossen True; C w0^2 - 2 w0^2 = (3*x[1]^2)/2 - x[2]^2/2 - x[3]^2/2 - x[4]^2/2 - 2*(x[1] - I*x[5])^2 - (3*I)*x[1]*x[5] - (3*x[5]^2)/2 + I*x[2]*x[6] + x[6]^2/2 + I*x[3]*x[7] + x[7]^2/2 - I*x[4]*x[8] + x[8]^2/2
+Dimension 16: w0 Eigenfunktion von G mit (3*I)/2, w1 mit I/2
+  L: su(2) geschlossen fuer 14 von 14 u; Kern und Richtung rein (k=1..3) fuer 14 u
+  R: su(2) geschlossen fuer 14 von 14 u; Kern und Richtung rein (k=1..3) fuer 14 u
+  ohne e (L(e_1), L(e_2)): geschlossen True; C w0^2 - 2 w0^2 = (3*x[1]^2)/2 - x[2]^2/2 - x[3]^2/2 - x[4]^2/2 - 2*(x[1] - I*x[9])^2 - (3*I)*x[1]*x[9] - (3*x[9]^2)/2 + I*x[2]*x[10] + x[10]^2/2 + I*x[3]*x[11] + x[11]^2/2 - I*x[4]*x[12] + x[12]^2/2
+
+Keine Warnungen des Kernels. Zur Lesart:
+- Dimension 8 und 16 bestätigen k592_out.txt exakt: su(2) für jedes u, w0^k und w1^k reine Spins k/2 (k = 1..3).
+- Dimension 4: Die Richtungs-Koordinate w1 = I x[3] + x[h+3] ist im Skript für Dimension >= 8 geschrieben; in Dimension 4
+  greift sie auf x[5] zu, das es dort nicht gibt. Die Angaben "w1 mit ..." und "rein fuer 0 u" in Dimension 4 sind deshalb
+  ein Fehler des Skripts und kein Befund. Für Dimension 4 gilt Python (k592_out.txt, Teil A: alle Reste 0).
+- "ohne e": Der Ausdruck ist nicht ausmultipliziert. In Dimension 4 ist er identisch 0 (jede su(2)_L gibt dort reine Spins);
+  in Dimension 8 und 16 ist er nicht 0 (w0^2 ist dort kein reiner Spin 1), wie in k592_out.txt.
