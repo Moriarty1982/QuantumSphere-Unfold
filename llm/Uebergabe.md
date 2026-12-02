@@ -83,6 +83,11 @@
   136σ (Z-Breite); schwere sequentielle Generation ggF ×8,6. Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierte_generation_h339/`.
   Register und H227 unverändert; keine Companion-Runde ohne Entscheidung. Wiki und Issues #11, #17, #131 nachgezogen; Artikel nicht berührt.
   Nächste freie H340, k567.
+- **Nachtrag 02.12.2026, H340 (k567; PR #569 gemergt): widerlegt.** Autor „dann prüfe so ein Teilchen“ (steriles Singulett aus H339).
+  In ℂ⊗𝕊 kein Zustand für alle drei Kopien neutral; einziger farbloser kopienfremder Rest e₈ (mittlere Ladung ½, Kern-Partner von e₀, Zeit-
+  Einheit), koppelt gleich an alle ν_k; ein Singulett gibt im Seesaw nur eine Masse (H227 braucht drei). Ordner
+  `notes/research/hilbert_shift_felder_2026_11_24/steriles_teilchen_h340/`. Register und H227 unverändert. Wiki und Issues #11, #17, #131
+  nachgezogen. Nächste freie H341, k568.
 - **Offen beim Autor:** Weggabel aus H327 (anhalten / Wörterbücher verbinden, OP3 / „θ läuft mit x₀“ als Setzung festhalten).
 
 ## Stand vom 23.11.2026 (Claude Opus 5.5)
