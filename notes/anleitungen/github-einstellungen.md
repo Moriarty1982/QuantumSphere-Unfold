@@ -16,8 +16,8 @@ Stand 22.11.2026, geprüft über die GitHub-API. Diese Einstellungen setzt der A
 
 ## Leitlinie: einmal einrichten, danach ohne Eingriff
 
-Der Autor will im laufenden Betrieb nicht in GitHub klicken müssen. Freigaben gibt er im Chat („PR NN mergen“, „Reservierung
-freigeben“); die Assistenten führen sie aus. Deshalb gibt es **keine** Pflichtprüfer-Umgebung für Zenodo und keine Regeln, die
+Der Autor will im laufenden Betrieb nicht in GitHub klicken müssen. Freigaben gibt er im Chat („PR NN mergen“ nur noch ohne CI oder bei roter CI, „Reservierung
+freigeben“; PRs mit grüner CI werden seit dem 26./27.11.2026 ohne Rückfrage gemergt); die Assistenten führen sie aus. Deshalb gibt es **keine** Pflichtprüfer-Umgebung für Zenodo und keine Regeln, die
 für jeden PR einen Klick verlangen. Die Grenze „Zenodo nur mit Freigabe“ bleibt eine Regel in `AGENTS.md`, keine technische Sperre;
 die Zenodo-Schlüssel bleiben als Repo-Geheimnisse.
 
@@ -54,7 +54,7 @@ Der Autor sagt im Chat nur, was er will („v5.4.0 vorbereiten“, „freigeben�
 
 1. Hauptassistent: Issue „Release 1: Runde schreiben“ anlegen und Copilot zuweisen; gleichzeitig „Release 2“ vorbereiten.
 2. Copilot: Draft-PR. Hauptassistent: Prüfungen und Inhalt durchsehen, Fehler zurückmelden oder selbst korrigieren, dem Autor eine
-   kurze Zusammenfassung geben. Merge nach „PR NN mergen“ im Chat.
+   kurze Zusammenfassung geben. Merge bei grüner CI ohne Rückfrage, sonst nach „PR NN mergen“ im Chat.
 3. Wie 1–2 mit „Release 2: Artikel nachziehen“ und „Release 3: Bau und Metadaten“.
 4. Nach „Reservierung freigeben“ im Chat startet der Hauptassistent den Workflow `Zenodo Release` und legt „Release 4: DOI eintragen“
    für Copilot an.

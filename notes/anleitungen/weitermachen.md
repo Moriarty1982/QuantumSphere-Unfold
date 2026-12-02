@@ -6,11 +6,13 @@ Zusammenfassungen zu raten. Gegenstück: `sitzung-uebergeben.md`.
 
 ## 1. Stand lesen, in dieser Reihenfolge
 1. **`llm/Uebergabe.md`**: Stand der letzten Sitzung, offene Branches und PRs, zuletzt vergebene H-Nummer, nächster Schritt.
-2. **`AGENTS.md`**: Regeln (Vorab-Notizen, Vorwissen-Pflicht, Merges nur nach „PR NN mergen“, Wiki im selben PR) und die
-   letzte Zeile der Rundentabelle.
+2. **`AGENTS.md`**: Regeln (Vorab-Notizen, Vorwissen-Pflicht, Merge bei grüner CI, Wiki und Issue #17 im selben Schritt) und die
+   aktuelle Baseline und die nächste Runde (`v5-rNN`).
 3. **Die einschlägige Anleitung** in diesem Ordner (Übersicht `README.md`), bei OP5 `op5-vergleichsmodell-rechnen.md` mit
    dem Abschnitt „Bereits beantwortet“.
-4. **`llm/Zurueckgestellte_Ideen.md`**: Auslöser prüfen; trifft einer zu, die Idee dem Autor nennen.
+4. **`notes/research/v4_10_0_w1/Zurueckgestellte_Ideen.md`** (lokal `llm/Zurueckgestellte_Ideen.md`): Auslöser prüfen;
+   trifft einer zu, die Idee dem Autor nennen.
+5. Für fachliche Prüfschritte die passende Methode unter `skills/` (`skills/README.md`).
 
 ## 2. Gegen die Wirklichkeit prüfen
 Die Übergabe kann veraltet sein, etwa wenn ein anderes Modell weitergearbeitet hat. Deshalb kurz nachsehen:

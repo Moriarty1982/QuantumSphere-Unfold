@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### OP1: Woher kommt das Gewicht 2 der Zählregel? (02.12.2026, Test H355/k583)
+**Trägt teilweise** (Vorab 14f087ad; erstes Kriterium nicht blind, Bezug zur Wand und Katalog blind; Python mit Qiskit und Wolfram stimmen überein). Fragen des Autors nach H316.
+- Das Gewicht 2 aus H316 ist der Faktor 2 des Zählpostulats (r67, C1): In beiden Zählformeln (T nur Spin ½, M alle Spins) steht vorn die 2 für die Zustände m = ±j. In der zusammengesetzten Formel Σ 2·2^(−γ c_k) = 1 tritt sie als Gewicht und als Basis auf; es ist eine Setzung.
+- Mit glatter Fläche, Gewicht w in M und u Zuständen in T verlangt der Hopf-Wert w = u(u − 1). Zählen M und T den Spin ½ gleich, bleibt nur w = 2. Die Überlapp-Schließung gibt β² = 1/(1 + w), also ebenfalls w = 2 für den Hopf-Wert.
+- Aus γ = 2 folgen das Portgewicht ½ = 1/γ und die 3 = γ + 1 in artanh ½ = ½ ln 3. Die 2, das ½ und die 3 der Wand-Lesart sind eine Zahl.
+- Die Kopplung an die Verdrehung der Wand (K = w) trägt nicht: bei w = 3/2 Abstand 0,337, bei w = 3 und 4 gibt die Wand keine Zahl zwischen 0 und 1.
+- Von sieben Zählungen (zwei Zustände je Spin, 2j + 1, vier Zustände, ein Zustand, gemischte) liegt nur „zwei Zustände je Spin“ im Fenster der W-Masse. Das ist die Zählung eines masselosen Zustands mit zwei Helizitäten; in der Qubit-Lesart sind es die zwei unverschränkten Zustände.
+- Gesetzt bleiben der Hopf-Wert als Ziel, die gleiche Zählung in M und T und die glatte Fläche; im Register (Casimir-Fläche) bleibt das Gewicht 2 Postulat. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md)
 ### Rückwärtsrechnung aus bekannten Größen und Liste des Seeds (02.12.2026, Test H347/k574)
 Testlauf auf Vorschlag des Autors: Messwerte einsetzen, die Setzungen des Modells zurückrechnen und an nicht benutzten Größen prüfen. Alles hier ist **rückwärts bestimmt / gesetzt**, keine Herleitung; Register v5.9.0 unverändert. Urteil: **trägt teilweise** (als Verträglichkeit, überwiegend nicht blind).
 - **Stetiger Seed:** aus m_W folgt β_sym = 0,5494290 ± 0,0001867 (Zählpostulat +0,13 σ), aus den drei Leptonmassen K = 0,66666446 ± 0,00000508 (⅔ bei −0,43 σ), aus θ₁₂ und θ₁₃ λ = 0,708 ± 0,056 (⅔ bei +0,74 σ) und a₀ = 28,3° ± 11,4° (30° bei −0,15 σ). φ und die zwei Massenskalen bleiben Messzahlen.
@@ -7,6 +15,7 @@ Testlauf auf Vorschlag des Autors: Messwerte einsetzen, die Setzungen des Modell
 - **Bits:** Die zwei Winkel legen nur die Ebene fest. s ist das Vorzeichen von λ, die Kante eine Verschiebung von a₀ um x, s_b mit a → 180° − a der Spiegelzweig (δ = 258,5°). Gegen δ_CP = 212° liegt 101,5° bei −2,7 σ und 258,5° bei +1,8 σ. Die Register-Kombination hat nicht das kleinste χ² (1,50 gegen 1,02 mit der anderen Kante, nicht signifikant).
 - **Materie-Frame:** Das volle Modell braucht keine zusätzliche Maske (ε = 0,0019 ± 0,0016; ε = artanh β_sym ausgeschlossen). Der Materie-Frame steckt in β_sym und der Massen-Lesart.
 - **Seed:** 7 Zahlen (β_sym, K, φ, λ, a₀, zwei Skalen), 3 Bits (Ebene, Zweig, Ordnung) und die strukturellen Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, Hand von G, Fluss von G = Zeit, positive Frequenz, ℂ-lineares Wörterbuch, S1, Gewichte des HC). Quarks fehlen.
+- **Maßstab (Autor, 02.12.2026):** Die [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md) wird fortgeschrieben; künftige Tests werden daran gemessen, ob sie die Zahl der Einträge senken.
   [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md)
 
 ### Companion-Runde v5-r05 (02.12.2026): Register v5.9.0, Version v5.9.0 veröffentlicht

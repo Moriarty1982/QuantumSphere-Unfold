@@ -6,7 +6,8 @@ in `AGENTS.md`; bei OP5 zusätzlich `op5-vergleichsmodell-rechnen.md`.
 ## 1. Nummer und Vorwissen
 1. **Freie H-Nummer:** in `llm/Uebergabe.md` steht „Zuletzt vergebene Hypothese“. Gegenprüfen:
    `ls llm notes/research/predictions 2>/dev/null | grep -oE 'H[0-9]+' | sort -V | tail -3`
-   (auch Erkundungsnotizen durchsuchen). Nie eine Nummer doppelt vergeben.
+   (auch Erkundungsnotizen durchsuchen). Seit etwa H221 liegen die Notizen im Ordner des Tests unter `notes/research/`;
+   deshalb auf GitHub `git fetch origin` und dann `git ls-tree -r --name-only origin/main | grep -oE 'H[0-9]{3}' | sort -V | tail -1` (entsprechend `k[0-9]{3}`), dasselbe für offene Zweige (`git diff --name-only origin/main...origin/<zweig>`); parallele Sitzungen vergeben gleichzeitig Nummern. Nie eine Nummer doppelt vergeben.
 2. **Vorwissen-Pflicht** – vor dem Schreiben suchen, mit Schlüsselbegriffen der Frage:
    - `grep -ril '<begriff>' llm/Ergebnis_* llm/Erkundung_* llm/Vorab_Notiz_* llm/k*.py analysis/OP5_* notes/research/predictions/`
    - bei OP5 den Abschnitt „Bereits beantwortet“ der OP5-Anleitung;
@@ -61,9 +62,11 @@ Regeln:
 Commit: `HNN bestaetigt|widerlegt: <Kurzinhalt>`.
 
 ## 5. Nachtragen
+- Seed-Liste (`notes/research/Seed_Liste.md`, Maßstab seit H347): In der Vorab-Notiz steht, welchen Eintrag der Test senken könnte; in der
+  Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Bei einer Änderung die Liste im selben PR fortschreiben.
 - `llm/Uebergabe.md`: HNN-Zeile (Vorab-Hash, blind/nicht blind, kNNN, Befund, „Noch nicht auf GitHub: … → Runde rNN“);
   zuletzt vergebene Nummer.
-- Beim nächsten Rundeneinbau (`qsc-runde-einbauen.md`) wandern Vorab- und Ergebnis-Notiz nach
-  `notes/research/predictions/`, und `notes/research/predictions/README.md` bekommt den Status; Wiki
-  `Vorhersagen-und-Tests.md` (`wiki-nachziehen.md`).
+- Auf GitHub liegen Vorab- und Ergebnis-Notiz, Skript und Ausgabe im Ordner des Tests unter `notes/research/<thema>_hNNN/`
+  (bis H220 unter `notes/research/predictions/` mit Status in deren `README.md`); Wiki `Vorhersagen-und-Tests.md`
+  (`wiki-nachziehen.md`). Beim nächsten Rundeneinbau (`qsc-runde-einbauen.md`) kommt der Befund in die Runde.
 - Dem Autor drei Zeilen: Befund je Teil, was offen bleibt, mögliche nächste Frage (ohne sie schon zu rechnen).
