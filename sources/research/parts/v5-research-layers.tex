@@ -90,3 +90,275 @@ The article's change appendix now also lists, with reasons, the restriction of t
 ``M against \(\bar{\mathrm M}\)'' in the conditional reading of \(\gamma_L\) (error: a boost preserves \(s\), the map to T does not;
 r29, H296), and the replacement of ``\(T\) = time reversal/charge conjugation'' by the outer conjugation \(\vartheta\)
 (error of naming: r51, r81 separate the tachyon map, time reversal and conjugation).
+
+\clearpage
+% ============================================================================
+\section*{v5-r02 Source-Only: The Frame Swap on the Coloured Block; a Copy-Invariant Quantity of the Quarks, the Charge Phase, and the Second Swap (H335, H336, H337, H338)}
+\addcontentsline{toc}{section}{v5-r02 Source-Only: The Frame Swap on the Coloured Block; a Copy-Invariant Quantity of the Quarks, the Charge Phase, and the Second Swap (H335, H336, H337, H338)}
+\label{sec:v5-r02-frame-swap-quarks}
+% ============================================================================
+
+\paragraph{Purpose.}
+The exploration k376 wrote the Koide number as \(K=(1+\tan^2\theta)/3\) and read the quark values \(K\neq\tfrac23\) as a breaking of the frame swap \(J\); H178 explained the
+difference by ``\(J^2=-1\) on the colour directions'' in the octonion potential, without a test on the field equation \(D_\theta\).  Four tests of 1 and 2 December 2026 put the
+question to the field equation: H335 (what does the swap of the field equation do on the coloured block), H336 (which copy-invariant quantity of the quarks replaces \(K\)),
+H337 (does the field equation fix the relative charge phase), H338 (is there a second swap that exchanges kernel and direction part, and what does it fix).  H335, H336 and H337
+end ``partly holds'', H338 ends ``refuted (renaming only)''; none gives a number for \(K_d\) or \(K_u\).  On 2 December 2026 the author decided to stop this strand and to
+record the four tests.  This layer does that.  It contains two corrections (to the reasoning of H178 and to one sentence of the result note of H337) and no computation of its own.
+All advance notes were committed before the computations; what was on paper beforehand is marked ``not blind''.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r02 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.8.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.24685167} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.8.0 (r85 with the addendum of r86) is published and is not
+changed: no row moves, no value moves.  The conjecture written down in H333 (\(K_{\rm Down}=\tfrac34\), \(K_{\rm Up}=\tfrac89\) at \(\mu=M_Z\); not in the register) is not adjusted.
+
+\subsection*{v5-r02 setting}
+\label{subsec:v5-r02-setting}
+
+\(\mathbb S\) denotes the sedenions with the Cayley--Dickson product \((a,b)(c,d)=(ac-\bar d b,\ da+b\bar c)\) and units \(e_0=1,e_1,\dots,e_{15}\); \(L(x)\), \(R(x)\) are left and
+right multiplication.  As in r76--r78 (H247): \(G=-\tfrac12L(e_8)-R(e_8)\), \(S(t)=\exp(tG)\), and the field equation is
+\(D_\theta=\partial_0+\sum_{i=1}^{7}L(u_\theta(e_i))\partial_i+L(e_8)\partial_8\) with \(u_\theta(e_i)=\cos\theta\,e_i+\sin\theta\,e_{i+8}\).  The \emph{kernel} is
+\(\operatorname{span}\{1,e_8\}\), the \emph{directions} are the seven planes \((e_i,e_{i+8})\) (r82.9).  \(C\) is the conjugation \(e_j\mapsto-e_j\) for \(j\ge8\), and \(\psi\) is the
+rotation by \(120^\circ\) in every direction plane with the kernel fixed (the change of copy, r84.6).
+
+The following inputs come from tests that are recorded in notes and not yet in a layer; they are restated here as far as they are used.
+\begin{enumerate}[leftmargin=2em]
+\item[(i)] \emph{Swap of the field equation (H322, k550).}  \(X(m,k)=\psi^k\,S(m\pi/3)\,C\) is an involution of \(\mathbb S\); for \(k=0\), \(X\,D_\theta\,X^{-1}=D_{\theta_0-\theta}\) (\(\theta_0=m\pi/3\)) together with
+\(x_8\mapsto-x_8\), and \(\psi^k\) shifts \(\theta\) by a further multiple of \(120^\circ\).  Exactly the five choices \((m,k)=(1,1),(3,0),(3,1),(3,2),(5,2)\) reflect the kernel at \(\pm45^\circ\).  For a field \(F=\cos\kappa+\sin\kappa\,e_8+u_\delta(p)\) the
+readout of H247 gives \(K=\tfrac13+1/(6\cos^2\kappa)\), so a swap-fixed kernel gives \(K=\tfrac23\).  \(J3\) denotes the frame swap of H320 (kernel \(z\mapsto i\bar z\)).
+\item[(ii)] \emph{Blocks (H328, k555).}  The lepton block is \(H_n=\operatorname{span}\{1,e_7,e_8,e_{15}\}\).  The coloured block is its complement and splits into three image spaces
+\(V_1=\operatorname{span}\{e_1,e_6,e_9,e_{14}\}\), \(V_2=\operatorname{span}\{e_2,e_5,e_{10},e_{13}\}\), \(V_3=\operatorname{span}\{e_3,e_4,e_{11},e_{12}\}\); \(R(e_c)\) for a coloured \(c\) maps
+\(H_n\) onto one of them.
+\item[(iii)] \emph{Charge (OP3 module, H334).}  \(Q_*\) has the eigenvalues \(0,1\) on \(H_n\) and \(\tfrac13,\tfrac23\) on the coloured block.
+\item[(iv)] \emph{Data (k376).}  \(K_d=0.7478\pm0.0011\), \(K_u=0.8876\pm0.0008\) at \(M_Z\).
+\end{enumerate}
+For a lepton-like element \(p\in H_n\) put \(\rho(p)=|p_{\rm dir}|^2/|p_{\rm ker}|^2\), the squared norm of the part in \((e_7,e_{15})\) over that of the part in \((1,e_8)\), and
+\(K(p)=\tfrac13+|p_{\rm dir}|^2/(6\,(\operatorname{Re}p)^2)\).
+
+\subsection*{v5-r02 the swap on the coloured block (H335)}
+\label{subsec:v5-r02-swap-coloured}
+
+\paragraph{Theoremlet v5-r02.1 (H335, k562, k562c; Wolfram exact, Python; structure blind, dependence on the copy expected).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] All five swaps \(X(m,k)\) and \(J3\) leave each of \(V_1,V_2,V_3\) invariant and are involutions (reflections) there.  The swap is not broken on the coloured block.
+\item[(b)] On \(H_n\) the kernel axis is \(\pm45^\circ\) for all five swaps.  On the images, the axis of the image of the kernel is \(45^\circ/135^\circ\) for \((m,k)=(1,1),(3,0),(5,2)\),
+\(165^\circ/75^\circ\) for \((3,1)\) and \(105^\circ/15^\circ\) for \((3,2)\), independently of \(V_c\).  The readout transferred along \(R(e_c)\) gives \(K=\tfrac23\), \(\tfrac53-2/\sqrt3=0.5120\)
+and \(\tfrac53+2/\sqrt3=2.8214\) at these axes; no value lies within \(3\sigma\) of \(K_d\) or \(K_u\) (the nearest, \(\tfrac23\), is \(74\sigma\) below \(K_d\)).
+\item[(c)] \(\psi\) acts as the identity on the kernel and as a rotation by \(120^\circ\) on the image of the kernel.  A field of an image space and its two copies give three different
+transferred values (\(0.667\), \(0.512\), \(2.821\) at \(45^\circ\)): the transferred \(K\) is not a quantity on the images.
+\item[(d)] On each \(V_c\), \(Q_*=\tfrac12+\tfrac{i}{6}J_c\) with a real complex structure \(J_c\) (\(J_c^2=-1\)); the eigenspaces of charge \(\tfrac23\) and \(\tfrac13\) are the two senses of
+rotation.  Every swap commutes with \(Q_*\).  The fixed space of a swap in \(V_c\) is a complex line of \(J_c\): a swap-fixed field is half Up and half Down.
+\end{enumerate}
+
+\paragraph{Proof sketch.}
+The axis of a reflection ``rotation by \(\alpha\) times conjugation'' lies at \(\alpha/2\).  On the kernel \(S(\theta_0)\) rotates with rate \(3/2\) and \(\psi\) not at all, so the axis
+depends on \(\theta_0\) only; on a direction plane \(S\) rotates with rate \(1/2\) and \(\psi\) by \(120^\circ\), so the axis depends on \(\theta_0\) and \(k\).  The rest by computation
+(k562b exact).  \(\square\)
+
+\paragraph{Correction v5-r02.2 (H335, k562; Wolfram exact; corrects the reasoning of H178, not its reading).}
+\(J=L(e_8)^{-1}R(e_8)\) has \(J^2=+1\) on all of \(\mathbb S\), also on the coloured block.  The statement ``\(J^2=-1\) on the colour directions'' of H178 holds for the \(J\) of the
+octonion potential (\(U=e_7\)) and for none of the swaps of the field equation.  The reading of H178, ``the swap fixes the angle only for colourless fields'', stays; the reason is
+r02.1(c): the images have no part that the change of copy leaves fixed.
+
+\paragraph{Verdict of H335.}
+Partly holds (structure and dependence on the copy; no number; the swap does not see the charge).
+
+\subsection*{v5-r02 a copy-invariant quantity of the quarks (H336)}
+\label{subsec:v5-r02-copy-invariant}
+
+\paragraph{Theoremlet v5-r02.3 (H336, k563; Wolfram exact, Python; the equal action expected, counts and products blind).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] The coloured block contains no vector fixed by \(\psi\) (the lepton block contains two, the kernel).  The \(\psi\)-invariant quadratic forms on the coloured block have
+dimension \(36\), four on each \(V_c\).  All five swaps and \(J3\) act on them in the same way, namely like \(C\) alone (even/odd \(21/15\), on one \(V_c\) \(3/1\)).
+\item[(b)] For \(a,b\) in the same \(V_c\) the product \(ab\) lies in \(H_n\), with \(\operatorname{Re}(ab)=-\langle a,b\rangle\) and \(|ab|=|a|\,|b|\); for \(a\in V_c\), \(b\in V_{c'}\),
+\(c\neq c'\), it lies in the third image space.  The three image spaces and the lepton block multiply like the units of the quaternions.  The kernel part of \(ab\) is fixed by \(\psi\),
+and \(K(\psi a\cdot\psi b)=K(ab)\).
+\item[(c)] For swap-fixed unit fields \(a,b\) of one \(V_c\) (any of the five swaps), \(b=\exp(\chi J_c)a\) and
+\[
+ab=-\cos\chi+\sin\chi\,d,\qquad K_q:=K(ab)=\tfrac13+\tfrac16\tan^2\chi ,
+\]
+with a unit direction \(d\in\operatorname{span}\{e_7,e_{15}\}\) and no \(e_8\) part.  \(\chi\) is the relative charge phase of the two fields and is free: the set of values is
+\([\tfrac13,\infty)\) for every swap.  \(K_q\) is even in \(\chi\) and symmetric in \(a,b\); the sense of rotation (Up against Down) does not enter.
+\end{enumerate}
+\emph{Set:} reading \(K\) at the product of two fields of one image space.  A first run of k563 reported the number criterion as met because a grid of \(7.5^\circ\) made the continuum
+look discrete; the run is kept next to the outputs, and the final run uses random angles and the closed form (c).
+
+\paragraph{Verdict of H336.}
+Partly holds (a copy-invariant quantity of the form of \(K\) exists at degree two; the swap fixes no value; Up and Down are not separated).
+
+\subsection*{v5-r02 the charge phase and the flow of the field equation (H337)}
+\label{subsec:v5-r02-charge-phase-flow}
+
+\paragraph{Theoremlet v5-r02.4 (H337, k564; Wolfram exact, Python; \(G=\tfrac12L(e_8)\) on paper, the rest blind).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] On the coloured block \(G=\tfrac12L(e_8)\) and \(\psi=S(-4\pi/3)\).  On each \(V_c\), \([G,J_c]=0\) and \(G=\tfrac12\,\sigma J_c\) with an involution \(\sigma=-2GJ_c\) of trace \(0\);
+every swap sends \(\sigma\) to \(-\sigma\).
+\item[(b)] For a swap-fixed unit field \(a\in V_c\) and the same solution elsewhere on the flow, \(a\cdot S(t)a=-\cos(t/2)+\sin(t/2)\,e_8\): pure kernel, no direction part, so
+\(K_q=\tfrac13\) for all \(t\).  The advance note expected the opposite (not constant along the flow); that expectation was wrong.
+\item[(c)] A list of \(22\) maps of the stock fixed beforehand (\(\psi\), \(\psi^2\), \(S(m\pi/3)\), \(J3\), the five swaps, \(J\), \(C\), \(J_c\), \(L\) and \(R\) of \(e_7,e_8,e_{15}\)), applied as
+\(b=Ma\), gives \(K_q=\tfrac13\) or no value (real part zero).  \(\tfrac13\) lies \(377\sigma\) below \(K_d\) and \(693\sigma\) below \(K_u\); of \(13\) shifted target pairs none is hit.
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r02.5 (H337, k564c, k564b, with the angles of k565; Wolfram exact, Python; computed after the main computation of H337).}
+For a swap-fixed unit field \(a\in V_c\) and \(b=\exp(\chi J_c)\,S(t)\,a\),
+\[
+ab=-\cos\chi\cos\tfrac t2+\cos\chi\sin\tfrac t2\,e_8+\sin\chi\,d(t),\qquad
+K_q=\tfrac13+\frac{\tan^2\chi}{6\cos^2(t/2)} ,
+\]
+where the kernel part stands at the angle \(180^\circ-t/2\) in \((1,e_8)\) and the unit direction \(d(t)\) at the angle \(\delta_0+t/2\) in \((e_7,e_{15})\), with
+\(\delta_0\in\{30^\circ,90^\circ,150^\circ\}\) modulo \(180^\circ\) depending on the swap.  The flow of \(G\) rotates kernel and direction of the product in opposite senses and does not
+change \(\chi\); the charge rotation only divides the product between kernel and direction.  The swap of the field equation acts on the product by reflecting \(t/2\) at \(45^\circ\)
+and leaves \(\chi\) fixed.  At \(t/2=45^\circ\), \(K_q=(1+\tan^2\chi)/3\): \(\chi\) is then the angle \(\theta\) of k376 (leptons \(45^\circ\), Down \(48.11^\circ\), Up \(52.21^\circ\)).
+\emph{Correction:} point 1 of the result note of H337 says that the flow rotates ``only the kernel of the product''.  The correct statement is the one above (k565, Part D);
+\(K_q\) and every other statement of H337 are unaffected, because \(K_q\) sees only the modulus of the direction part.
+
+\paragraph{Reading (after the fact).}
+What k376 called a breaking of \(J\) is \(\chi\neq45^\circ\) in this language.  The swap of the field equation acts on \(t/2\) and does not see \(\chi\); the swap
+\(\tan\theta\mapsto1/\tan\theta\) of k376 would be \(\chi\mapsto90^\circ-\chi\).  These are two different swaps.  \(D_\theta\) contains \(G\) and not \(J_c\): no computation on
+\(D_\theta\) as it stands can fix \(\chi\).
+
+\paragraph{Verdict of H337.}
+Partly holds by the rule of the advance note (structure, and \(K_q\) constant along the flow).  In substance the answer to the question is no: the field equation does not fix the
+charge phase, its flow produces none.
+
+\subsection*{v5-r02 the second swap (H338)}
+\label{subsec:v5-r02-second-swap}
+
+The advance note of H338 fixed beforehand when a find counts as a renaming only: (U1) the map is not in the fixed list; (U2) it acts in the same way on the lepton block and on the
+quark products, with the fixed point \(\rho=1\) on both sides; (U3) it has no fixed point on either side; (U4) the only yield is a new name for \(\chi_d,\chi_u\).  The list:
+\(L(e_i)\), \(R(e_i)\) for \(i=1,\dots,15\), \(J\), \(C\), \(\psi\), \(\psi^2\), \(S(m\pi/3)\) for \(m=1,\dots,5\), \(J3\), the five swaps, \(J_c\), \(\sigma\), the charge structure of \(H_n\)
+(\(48\) maps), and each of them composed with \(C\) and with \(X(3,0)\) (\(96\) maps).
+
+\paragraph{Theoremlet v5-r02.6 (H338, k565; Wolfram exact, Python; existence expected, the list, the kind of action and the behaviour against \(D_\theta\) blind).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Existence.}  On \(H_n\) exactly twelve maps of the list give \(\rho\mapsto1/\rho\): \(L(e_7)\), \(R(e_7)\), \(L(e_{15})\), \(R(e_{15})\), alone, with \(C\) and with \(X(3,0)\).
+They exchange the kernel plane and the direction plane and with them the kernel angle \(\kappa\) and the direction angle \(\delta\).  Four are reflections with a fixed space of
+dimension \(2\) (\(L(e_{15})C\), \(R(e_{15})C\), \(L(e_7)X(3,0)\), \(R(e_{15})X(3,0)\)); eight are quarter turns (\(M^2=-1\)).  \(R(e_7)\) is the fourth, colourless member of the family
+\(R(e_c)\) of (ii).
+\item[(b)] \emph{Same action on leptons and quark products.}  Applied to the product \(ab\) of r02.5 the same twelve maps, and no others, give \(\rho\mapsto1/\rho\), that is
+\(\tan^2\chi\mapsto\cot^2\chi\); the product is an element of \(H_n\).  Condition (U2) applies.
+\item[(c)] \emph{On the quark fields only a quarter turn.}  Applied to the second field \(b\), eighteen maps give \(\rho\mapsto1/\rho\) (the twelve, and \(J_c\), \(\sigma\) alone, with \(C\) and
+with \(X(3,0)\)); all act as the rotation \(\chi\mapsto\chi+90^\circ\), none as the reflection \(\chi\mapsto90^\circ-\chi\).  Every map of the list that preserves an image space commutes
+with \(J_c\) (\(216\) of \(216\) pairs of map and image space; none anticommutes): the sense of the charge rotation cannot be reversed by the stock.  Condition (U3) applies on the fields.
+\item[(d)] \emph{No symmetry of the field equation.}  None of the eighteen maps sends the symbols of \(D_\theta\) to symbols again under \(M\,L(x)\,M^{-1}\): the \(L\)-type maps and \(J_c\),
+\(\sigma\) fail on \(L(u_\theta(e_i))\), the \(R\)-type maps already on \(L(e_8)\).  \(X(3,0)\), \(C\) and \(\psi\) do.  The second swap is not a symmetry of \(D_\theta\) in the sense of (i),
+neither on the leptons nor on the quarks.
+\item[(e)] \emph{Numbers.}  The products fixed (up to sign) by the four reflections have \(\chi=45^\circ\) and either any \(t\) or \(t/2\) on multiples of \(15^\circ\); the values are
+\(K_q=\tfrac12\), \(0.5120\), \(0.5556\), \(\tfrac23\), \(1\), \(2.8214\).  None lies within \(3\sigma\) of \(K_d\) or \(K_u\); of \(13\) shifted target pairs none is hit.  Nothing depends on the sign
+of \(\chi\) or of \(\sigma\).
+\item[(f)] \emph{Charge on the lepton block.}  On \(H_n\) the charge structure rotates within the kernel plane and within the direction plane; it does not exchange them.
+\end{enumerate}
+
+\paragraph{Reading (after the fact).}
+For a lepton-like field with kernel modulus \(r_K\) and direction modulus \(r_R\) the readout is \(K=\tfrac13+\rho/(6\cos^2\kappa)\), \(\rho=r_R^2/r_K^2\); \(K=\tfrac23\) needs \(\kappa=45^\circ\)
+\emph{and} \(\rho=1\).  The first is bound by the swap of the field equation (i).  The second is set through the start field \(1+u_0(p)\) of H247 (r76--r78).  The exchange of kernel and
+direction part is, in the circulant language, the original postulate ``equal norm of the trace part and the off-diagonal part'' (H155--H158); this identification was found after the
+advance note of H338.  In the Brannen form \(K=\tfrac23\) is one condition (\(B^2=2A^2\)); the split into \(\kappa\) and \(\rho\) arises in the field language, and the data give one number per
+sector, the combination \(\rho/\cos^2\kappa\).  The question ``why do the quarks deviate'' is the same as ``why is \(\rho=1\) for the leptons'', and the stock answers neither.
+
+\paragraph{Verdict of H338.}
+Refuted by the rule of the advance note: the second swap exists in the list (K1 met, U1 does not apply), but U2 and U3 apply; no difference between leptons and quark products, no
+number, no dependence on the charge.
+
+\subsection*{v5-r02 derived, set, after the fact}
+\label{subsec:v5-r02-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+H335 & swaps exact on the images; axes depend on the copy; transferred \(K\) not copy-invariant; swaps commute with \(Q_*\); \(J^2=+1\) on \(\mathbb S\) & images as states; readout transferred along \(R(e_c)\) & dependence on the copy expected on paper\\
+H336 & no \(\psi\)-fixed vector, \(36\) invariant forms; product of one image space lies in \(H_n\); \(K_q=\tfrac13+\tfrac16\tan^2\chi\) & readout at the product of two fields & equal action of the swaps expected; \(\chi\) as charge phase read after the computation\\
+H337 & \(G=\tfrac12\sigma J_c\); \(a\cdot S(t)a\) pure kernel; \(22\) maps give \(\tfrac13\) or no value; general formula in \(\chi\) and \(t\) & nothing new & \(G=\tfrac12L(e_8)\) on paper; expectation ``not constant'' wrong; general formula and \(\chi=\theta\) after the main computation\\
+H338 & twelve exchange maps; same action on \(H_n\) and on the products; all maps commute with \(J_c\); none a symmetry of \(D_\theta\); fixed products & nothing new & existence expected; identification with the postulate of H155--H158 found after the advance note\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Balance of the settings (H335 to H338).}
+H335 showed that the swap of the field equation is exact on the quarks and asked for a copy-invariant quantity.  H336 set the readout at the product of two fields and obtained one
+free angle \(\chi\) per sector.  H337 showed that the field equation produces no \(\chi\) and identified \(\chi\) with the angle of k376.  H338 found the exchange of kernel and
+direction in the stock and showed that it treats leptons and quark products alike and is no symmetry of \(D_\theta\).  Count: two measured numbers (\(K_d\), \(K_u\)) at the start,
+two free angles (\(\chi_d\), \(\chi_u\)) at the end, unchanged since H336.  The circle is closed: ``\(\rho=1\) only for the leptons'' is k376.  What stays: (1) the swap of the field
+equation is a different map from the \(J\) of k376 and is not broken on the quarks; (2) the exchange of kernel and direction is no symmetry of \(D_\theta\), not for the leptons either;
+(3) \(\rho=1\) of the leptons is itself set.  The targets \(K_d\), \(K_u\) are measured; the reference value \(\tfrac23\) of the leptons is half set.  A further test in this direction
+would have to add a term to the field equation that binds \(\rho\) or contains the charge; that would be a setting.  The strand is stopped by decision of the author
+(2 December 2026).
+
+\subsection*{v5-r02 frames}
+\label{subsec:v5-r02-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+swaps \(X(m,k)\), \(J3\), \(\psi\), \(C\), \(J_c\), \(\sigma\), products of fields, \(\rho\), \(\chi\), \(t\) & internal algebra \(\mathbb S\); no frame of Convention~F & no cross-frame comparison is made\\
+\(K_d\), \(K_u\), lepton \(K\) & M & quark values as running masses at \(\mu=M_Z\) (k376), compared in M; the lepton value as in the register\\
+Up and Down sector & quark sectors & not identified with the Re and Im sectors of the leptons (reading under H99, r69)\\
+``frame swap'' & name of the maps \(X(m,k)\) and \(J3\) on field values & not a map between the frames R, M, T, P of Convention~F; the tachyon map \(z\mapsto iz\) and time reversal \(z\mapsto\bar z\) are not used\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r02 register entries}
+\label{subsec:v5-r02-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r02\\
+\midrule
+register of v5.8.0 (r85 with the addendum of r86) & unchanged; no row and no value moves\\
+conjecture of H333 (\(K_{\rm Down}=\tfrac34\), \(K_{\rm Up}=\tfrac89\) at \(M_Z\)) & unchanged; not in the register; no mechanism\\
+``\(J\) is broken only for the quarks'' (k376) & to be read as two statements: the swap of the field equation is exact on the quarks (r02.1); the exchange of kernel and direction (\(\rho\mapsto1/\rho\)) is no symmetry of \(D_\theta\) and \(\rho=1\) is set for the leptons (r02.6)\\
+reasoning of H178 (``\(J^2=-1\) on the colour directions'') & corrected (r02.2); the reading stays\\
+transferred \(K\) on the quark images & not a quantity (r02.1(c))\\
+\(K_q\) at the product of two fields of one image space & set as a reading; \(K_q=\tfrac13+\tan^2\chi/(6\cos^2(t/2))\) derived under it (r02.5)\\
+\(\chi_d\), \(\chi_u\) & free; correspond to the measured \(K_d\), \(K_u\); nothing fitted\\
+sentence of the note of H337 on the flow & corrected (r02.5)\\
+H335, H336, H337, H338 & partly holds; partly holds; partly holds; refuted (renaming only)\\
+OP1--OP5 & open; OP3 and OP4 in particular\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r02 notes}
+\label{subsec:v5-r02-notes}
+
+{\raggedright
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: folders
+\texttt{frame\_\allowbreak tausch\_\allowbreak quarks\_\allowbreak h335/} (\texttt{k562\_\allowbreak out.txt}, \texttt{k562b\_\allowbreak out.txt}, \texttt{k562c\_\allowbreak out.txt}),
+\texttt{kopienfeste\_\allowbreak groesse\_\allowbreak quarks\_\allowbreak h336/} (\texttt{k563\_\allowbreak out.txt}, \texttt{k563b\_\allowbreak out.txt}),
+\texttt{ladungsphase\_\allowbreak fluss\_\allowbreak h337/} (\texttt{k564\_\allowbreak out.txt}, \texttt{k564b\_\allowbreak out.txt}, \texttt{k564c\_\allowbreak out.txt}) and
+\texttt{zweiter\_\allowbreak tausch\_\allowbreak h338/} (\texttt{k565\_\allowbreak out.txt}, \texttt{k565b\_\allowbreak out.txt}).
+Each folder holds the advance note (committed before the computation), the result note with the balance of the settings, and the scripts.  The erroneous first run of k563 is kept
+next to the outputs; the wrong expectation of the advance note of H337 and the repeated Part C of k565b are described in the result notes; no criterion was changed.  Tools: Python
+with Wolfram Language cross-checks in all four tests; Qiskit and the HDL/MMA comparison are not applicable (non-associative algebra, no circuit, no RUN\_TAPE, no finite search
+procedure of the fixed suite).  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r02\_\allowbreak frame\_\allowbreak tausch\_\allowbreak quarks/}.
+\par}
+
+\subsection*{v5-r02 ledger and guard update}
+\label{subsec:v5-r02-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r02}=(1,1,0)
+\]
+for (status and corrections recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r02,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r02}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

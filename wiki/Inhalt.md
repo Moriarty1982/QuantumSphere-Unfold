@@ -1,5 +1,7 @@
 # Was im Companion steht
 
+**Nachtrag vom 02.12.2026, v5-r02.** Die Quellrunde v5-r02 hält die Tests H335 bis H338 zum Frame-Tausch auf dem farbigen Block fest: keine Zahl für die Koide-Größen der Quarks, zwei Berichtigungen (H178, ein Satz zu H337), Register unverändert. [Runde v5-r02](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r02_frame_tausch_quarks/README.md)
+
 **Nachtrag vom 01.12.2026, v5-r01.** Der Beweis zur bedingten Chiralitätswahl, die Spurkonvention und ausgewählte Dimensionsangaben zum Physik-Artikel sind in der neuen Quellrunde dokumentiert. [Runde v5-r01](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r01_aipr_revision/README.md)
 
 **Stand: 5. November 2026, Forschungsfassung 4.10.0-draft mit Runden bis v4.10.0-r70.** Diese Seite gibt den Inhalt des *Quantum Sphaera Companion* wieder: Was wird angenommen, was wird definiert und gezeigt, und wie weit trägt es heute? Die Quellenangaben am Ende jedes Abschnitts dienen zum Nachprüfen; zum Verstehen sollte diese Seite allein reichen. [English version](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Content-overview) · [Startseite](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Home)
