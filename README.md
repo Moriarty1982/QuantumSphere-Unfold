@@ -1,18 +1,19 @@
 # Quantum Sphaera Companion
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24563811.svg)](https://doi.org/10.5281/zenodo.24563811)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24749833.svg)](https://doi.org/10.5281/zenodo.24749833)
 
 Structure-first mathematical companion material for the Quantum Sphaera / Sphere Framework project.
 
 ## Current public release
 
-- Public version: `v5.5.0` (2026-11-26)
-- Version DOI: [`10.5281/zenodo.24563811`](https://doi.org/10.5281/zenodo.24563811) ([Zenodo record](https://zenodo.org/records/24563811))
+- Public version: `v5.9.0` (2026-12-02)
+- Version DOI: [`10.5281/zenodo.24749833`](https://doi.org/10.5281/zenodo.24749833) ([Zenodo record](https://zenodo.org/records/24749833))
 - Concept DOI: [`10.5281/zenodo.19210728`](https://doi.org/10.5281/zenodo.19210728)
-- Previous version: `v5.4.0`, DOI `10.5281/zenodo.24500009`.
-- Release package: two English PDFs (full Companion, 1572 pages; selected physics paper, 38 pages), source archive, database snapshot and manifests, available in the Zenodo record.
-- Frozen package source: `e69452a4073426f71c4337617a5ed902347eec4b` (tag `v5.5.0`, set by the author). Later repository metadata updates do not change the deposited package.
-- Version 5.5.0 adds the research layers v4.10.0-r60 to r68; see [the release record](release/v5.5.0/README.md). Publication does not close any open problem or guard.
+- Previous version: `v5.8.0`, DOI `10.5281/zenodo.24685167`.
+- Release package: full English Companion PDF (from v5.7.0 without a separate physics edition), source archive, database snapshot and manifests, available in the Zenodo record.
+- Frozen package source: `997c32edbddd6d345a533dc868b412100bd6e0c9` (merge of PR #592, tag `v5.9.0`). Later repository metadata updates do not change the deposited package.
+- Version 5.9.0 adds the research layers v5-r01 to v5-r05, with the dated prediction register v5-r05 (all rows of v5.8.0 unchanged); see [the release record](release/v5.9.0/README.md). Publication does not close any open problem or guard.
+- Published on the same day and cross-linked: German preprint 0.8.0 ([`10.5281/zenodo.24749856`](https://doi.org/10.5281/zenodo.24749856)), "One Object, Three Frames" 1.5.0 ([`10.5281/zenodo.24749857`](https://doi.org/10.5281/zenodo.24749857)) and the QAM paper "What a Conclusion Rests On" 1.2.0 ([`10.5281/zenodo.24749832`](https://doi.org/10.5281/zenodo.24749832)).
 
 Version 5 introduces the database-backed document architecture: registered
 statements, immutable content versions, dependencies, open guards and ordered
@@ -85,11 +86,11 @@ Do not silently mutate the published `v4.10.0`, `v4.9.0`, `v4.8.0` or `v4.7.0` T
 
 The first part is published as v4.8.0-r01. It defines the readout-calibrated Planck scale
 
-```tex
+```math
 \ell_{\mathrm{eff}}(R)=\ell_P\lambda_R
 ```
 
-with an orientation code $o_R=\operatorname{sgn}\lambda_R$, recovers the matter-frame Planck scale up to a declared calibration error, and identifies the photon-frame Planck length of the main corpus as the instance $\lambda_\gamma=\gamma_L^{-3/2}$.
+with an orientation code $o_R=\mathrm{sgn}\,\lambda_R$, recovers the matter-frame Planck scale up to a declared calibration error, and identifies the photon-frame Planck length of the main corpus as the instance $\lambda_\gamma=\gamma_L^{-3/2}$.
 
 A negative sign is an orientation code. It is kept separate from the interval signature of the r82 tachyon-frame scale and must not be presented as a directly observable negative physical distance.
 

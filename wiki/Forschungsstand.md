@@ -1422,7 +1422,7 @@ Die Runde v4.10.0-r73 hält die fünfzehn Tests vom 28.11. fest, ohne neue Rechn
 Anlass: KI-Zusammenfassungen betonten ständig, dass der Companion die Riemann-Vermutung nicht beweist; das war nie sein Ziel.
 - **r72.1:** Der Companion macht keine Aussage zur Riemann-Vermutung. Die Riemann-Arbeit ist seit v4.8.0-r04 keine Beweisquelle; das steht
   jetzt einmal als ruhende Notiz und wird nicht mehr in jeder Runde wiederholt.
-- **r72.2/r72.3:** Der vierte Guard $W_\gamma^{\rm glob}$ heißt „kein globaler Photon-Uhr-Satz“; Inhalt und Wert bleiben, $\Gamma_{\rm guard}=(1,1,1,1,1)$.
+- **r72.2/r72.3:** Der vierte Guard $W_\gamma^{\mathrm{glob}}$ heißt „kein globaler Photon-Uhr-Satz“; Inhalt und Wert bleiben, $\Gamma_{\mathrm{guard}}=(1,1,1,1,1)$.
 - **r72.4:** Auf Entscheidung des Autors steht in der Schlussformel auch der früheren Runden nur noch „photon-clock theorem“ (193 Stellen).
   Ausdrückliche, eng begrenzte Ausnahme von append-only; keine Aussage, Zahl oder Guard-Wert ändert sich. Riemann/RH-Erwähnungen im
   gebauten Companion: von rund 390 auf rund 220. Veröffentlichte Fassungen bleiben unverändert.
@@ -3519,7 +3519,7 @@ Berichtigungen r23, r24 und r29 typisiert. Der Hauptkorpus wird nicht umgeschrie
 | 5. Richtung der Kaskade | „die Kaskade projiziert alles zurück zu $z^-=0$“ | offen |
 
 - **Die Koordinate läuft von R nach P (r22.2, Lesart):** bei $z^-=0$ der reine Zustand, bei $z^-\to\infty$ der maximal gemischte. Das ist
-  dieselbe Linie wie die Rapidität in r21.8, mit derselben Funktion $\mathrm{sech}\thinspace{}2\eta$. Der Hauptkorpus benutzt $z^-$ aber mit
+  dieselbe Linie wie die Rapidität in r21.8, mit derselben Funktion $\mathrm{sech}\,2\eta$. Der Hauptkorpus benutzt $z^-$ aber mit
   wechselnder Skala.
 - **Der Kollapszustand als Nullzustand ist das Horizont-Ende (r22.3).** Der Name steht bei $z^-=0$ (dort R), seine Hauptrolle als
   invariantes Objekt gehört zu P, und P liegt in der Koordinate des Hauptkorpus beim Horizont. Das passt zum Kern als Schatten eines
@@ -3621,7 +3621,7 @@ Vertreter:
 | nicht lichtartig | Bezugsframe R (E ∥ B, reiner Zustand, r24.3) | $`\phi = 1`$ | durch einen endlichen Boost |
 | lichtartig | Photonpunkt P | $`\phi = 0`$ in jedem Frame | durch Boosts nur im Grenzwert |
 
-Für die Rapidität des Boosts nach R gilt $\phi = \mathrm{sech}\thinspace{}2\eta_R$; R und P sind die beiden Enden einer
+Für die Rapidität des Boosts nach R gilt $\phi = \mathrm{sech}\,2\eta_R$; R und P sind die beiden Enden einer
 Rapiditätslinie ($\eta_R = 0$ und $\eta_R = \infty$). Entlang des Nullaugenblicks divergiert $\eta_R$: Die freie Zeitentwicklung
 erreicht in endlicher Zeit, was Boosts erst bei unendlicher Rapidität erreichen. Anteile, Score und der Wert des Bodens sind
 Auslesungen eines Frames über dieser Ja/Nein-Ebene.
@@ -4125,7 +4125,7 @@ komplexe Spinorboost erhält den antisymmetrischen Massenterm,
 $S^{\mathsf T}\varepsilon S=\varepsilon$. Unter der dort festgelegten
 zweiten Lesart tragen Kinetik und Massenterm die gemeinsamen Gewichte
 $k=a-b$ und $p=a+b$. Für k>0 ergibt kanonische Normierung
-$D_{\rm eff}=(p/k)D$, bei Materiegewichten also $\gamma D$.
+$D_{\mathrm{eff}}=(p/k)D$, bei Materiegewichten also $\gamma D$.
 Das skaliert alle Fermionmassen gemeinsam und erzeugt keine Hierarchie.
 Die Reduktion zweier Lesarten zu einem Feld ist dabei kein allgemeiner
 M/P-Frame-Wechsel. Eine bloße imaginäre Phase einer komplexen
@@ -4833,7 +4833,7 @@ Reparatur durch diese Basisrotation ist daher ausgeschlossen; die
 bekannten eingeschränkten positiven Phasenkammern bleiben möglich.
 
 Schon für ein antipodales Zustandspaar mit Auslesungen $cI_3\pm D$,
-$c>0$ und $\mathrm{Tr}\thinspace{}D=0$, gilt: Sind beide positiv, so ist
+$c>0$ und $\mathrm{Tr}\,D=0$, gilt: Sind beide positiv, so ist
 $K\leq5/9$. Beide können also nicht zugleich positive Koide-Zweige
 sein. Ein Mechanismus für balancierte Auswahlzustände benötigt zusätzlich
 eine native Entscheidung für einen zulässigen Zweig oder eine andere
@@ -5207,7 +5207,7 @@ blinde Erkundung.
 
 **Quellenbefund: negativ.** Der Companion enthält keine Stringenergie als
 Funktion einer Länge. „String“ bezeichnet dort den Zählparameter
-$\gamma_{\rm string}=\ln 2/(\pi\sqrt3)$ und einen Sektor der
+$\gamma_{\mathrm{string}}=\ln 2/(\pi\sqrt3)$ und einen Sektor der
 String-LQG-Lesart (T11); Spannung, Wicklung oder ein Kraft-Längen-Gesetz
 kommen nicht vor. Der Feder-Satz (`thm:spring`) ist linear und ungedämpft,
 also konvex. Die einzige nicht konvexe Energie mit begrenzendem Ast ist
@@ -5283,7 +5283,7 @@ $\cos3\delta=0{,}78587$.
 und r26 und auch die Stringfrage aus Version 5 sind unter $\rho$
 symmetrisch. Sie scheitern aus demselben Grund an der Phase, den r45
 schon nennt: Sie kennen die Chiralität nicht. Die alte Phasenformel
-$\theta_K=\pi-\sqrt2\arcsin\beta_{\rm sym}$ benutzte mit dem Frame-Versatz
+$\theta_K=\pi-\sqrt2\arcsin\beta_{\mathrm{sym}}$ benutzte mit dem Frame-Versatz
 eine $\rho$-ungerade Größe; ihre Zahl ist an den Daten ausgeschlossen
 (r09). Eine phasenabhängige Größe steht in r12.1 (Produkt der Wurzeln),
 sie ist aber $\rho$-gerade.
@@ -5419,7 +5419,7 @@ blind.
 - Die Produkte der primitiven Idempotente koppeln je genau einen Sektor:
   $(1-ie_3)(1-ie_7)$ das Elektron, $(1+ie_3)(1-ie_7)$ das Neutrino,
   $(1+ie_3)(1+ie_7)$ die Up-Quarks, $(1-ie_3)(1+ie_7)$ die Down-Quarks.
-  Die Verbinder haben $Q_{\rm em}=0$ und $Y/2=+\tfrac12$ für $e,d$,
+  Die Verbinder haben $Q_{\mathrm{em}}=0$ und $Y/2=+\tfrac12$ für $e,d$,
   $-\tfrac12$ für $\nu,u$.
 - Der Rückweg $\beta_s$ hängt am Koeffizienten des gespiegelten Sektors
   und hat die falsche Hyperladung. Mit einem eichkovarianten Element ist
@@ -5525,7 +5525,7 @@ eichinvariant ist und drei Werte liefert.
 **Auslesung.** Die Eigenwerte der Gram-Matrix
 $S_{ab}=\langle x_a,x_b\rangle$ hängen von keiner Platzbasis ab und sind
 unter jeder unitären, auf allen Plätzen gleichen Wirkung invariant
-(Lorentz-Drehungen, $Q_{\rm em}$, schwaches SU(2), Hyperladung, Farbe;
+(Lorentz-Drehungen, $Q_{\mathrm{em}}$, schwaches SU(2), Hyperladung, Farbe;
 nicht Boosts). Die Zuordnung $\sqrt{m_k}\propto s_k$ ist eine Annahme.
 
 **Geschlossene Form.** Für drei Einheitsvektoren mit Überlappungen
@@ -5778,7 +5778,7 @@ mit einem $u(3)$-Zusammenhang geeicht. Das ist ein neues Strukturelement.
   Zwei-Sonden-System (prop:triadic-two-probe). $\Psi_1$ und $\Psi_2$ sind
   L- und R-Tripel, $g_Y\mathcal T_{12}$ ist ihre Überlappung als
   Massenblock, $\Psi_\perp$ der dritte Platz. Der Block
-  $\begin{pmatrix}0&C\C^\dagger&0\end{pmatrix}$ hat die Eigenwerte
+  $`\begin{pmatrix}0&C\\C^\dagger&0\end{pmatrix}`$ hat die Eigenwerte
   $\pm s_k$ der Gram-Matrix (Auslesung A als Dirac-Paar). Transformiert
   $\mathcal T_{12}$ als Feld wie bei Sumino ($C\to U^\dagger CU^*$), sind
   alle Familienbosonen massiv und $\alpha_F=4\alpha$. Offen: $\mathcal T_{12}$
@@ -5864,12 +5864,12 @@ Erkundung $\eta$, ohne Datenvergleich:
   Koide-Bogens ist also genau dieses Oktanten-Tripel. Kandidat: Das
   zusätzliche Higgs-Dublett des Majorana-Terms trägt diese Phase, wenn es
   an den drei Plätzen entlang orthogonaler Achsen zeigt. Hindernis: Solche
-  Isospin-Richtungen sind nicht $Q_{\rm em}$-invariant (r33).
+  Isospin-Richtungen sind nicht $Q_{\mathrm{em}}$-invariant (r33).
 - Nachtrag Hopf-Träger (r15): Die Bedingung $(ab)c=1$ ist das Schließen
   einer Transportschleife über die drei Plätze. Am symmetrischen
   Generationspunkt $a=\exp(2\pi e_7/3)$ ist jeder Schritt ein
   Automorphismus, der $e_7$ festhält und mit $L_{e_7}$ vertauscht (das
-  Zentrum der Farb-$SU(3)$), also $Q_{\rm em}$-verträglich. Eine Richtung
+  Zentrum der Farb-$SU(3)$), also $Q_{\mathrm{em}}$-verträglich. Eine Richtung
   unter dem Winkel $\arccos(1/\sqrt3)$ zur Ladungsachse läuft dabei genau
   um ein Oktanten-Tripel: Überlappung $1/2$, Rang 2, Phase $\pi/4$. Das
   Hindernis aus r33 entfällt für diesen Träger. Offen: warum dieser
@@ -5930,7 +5930,7 @@ Erkundung $\eta$, ohne Datenvergleich:
   $\pi/4$) aus nativen Bausteinen. Hindernis ist nun die Ladung: $\psi$
   dreht $e_7$ nach $e_{15}$, und $L_{e_7}$ dreht $(e_8,e_{15})$; mit
   $J=L_{e_7}$ als Ladungsstruktur ist der Träger nicht
-  $Q_{\rm em}$-verträglich (Ladung auf den Sedenionen im Companion nicht
+  $Q_{\mathrm{em}}$-verträglich (Ladung auf den Sedenionen im Companion nicht
   definiert).
 - Nachtrag Ladung fortgesetzt: Keine Fortsetzung der Ladung auf die
   Sedenionen, die auf $\mathbb O$ die bekannte Ladung behält, vertauscht
@@ -5941,7 +5941,7 @@ Erkundung $\eta$, ohne Datenvergleich:
   ladungsneutraler Träger ist auch in den Sedenionen nicht gefunden.
 - Nachtrag Ladung über $e_8$ (Erkundung, nicht blind): Rückwärts gesucht
   wurde jede Ladung $Q$ auf $\mathbb C\otimes\mathbb S$ mit $[Q,\psi]=0$,
-  $[Q,su(3)_c]=0$, $\bar Q=1-Q$ und Spektrum $\{0,\tfrac13,\tfrac23,1\}$
+  $[Q,su(3)_c]=0$, $\bar Q=1-Q$ und Spektrum $`\{0,\tfrac13,\tfrac23,1\}`$
   ($3\mapsto\tfrac23$), ohne $Q|_{\mathbb O}=Q_8$ zu verlangen. Auf dem
   farbigen Teil ist sie eindeutig. Auf dem farbneutralen Block
   $\mathrm{span}(1,e_7,e_8,e_{15})$ ist sie bis auf zwei Vorzeichen
@@ -5995,16 +5995,16 @@ Erkundung $\eta$, ohne Datenvergleich:
   $\mathfrak{su}(2)_{\text{Leptonen}}\oplus\mathfrak{su}(2)_{\text{Quarks}}$, und die $R_g$ der Hurwitz-Einheiten sind
   erst mit $\bar g$ auf dem farbigen Teil eine Darstellung von $2T$. Jede Teilchenart ($\nu$, $e^+$, $u$, $\bar d$) ist
   ein Dublett (Casimir $3/4$): Die zwei Generationen sind ein Dublett einer nativen, farb- und ladungsneutralen
-  Familien-$\mathfrak{su}(2)$. $\psi$ wirkt darauf als Drehung von $\mathrm{Im}\thinspace{}\mathbb H_n$ um $e_8$ um $120^\circ$.
+  Familien-$\mathfrak{su}(2)$. $\psi$ wirkt darauf als Drehung von $\mathrm{Im}\,\mathbb H_n$ um $e_8$ um $120^\circ$.
   Mit einer Hurwitz-Einheit als Zyklus und einem $\psi$-Eigenzustand als Bezug entsteht der Oktant in seiner ersten
   Form ($\rho^2=1/2$, $K=2/3$, $\pi/4$). Ein Majorana-Bilinear des Dubletts ist symmetrisch und damit ein Vektor in
-  $\mathrm{Im}\thinspace{}\mathbb H_n$ ohne Singulett; ein Dirac-Term darf familienblind sein. Einschränkungen: Eine
+  $\mathrm{Im}\,\mathbb H_n$ ohne Singulett; ein Dirac-Term darf familienblind sein. Einschränkungen: Eine
   $U(2)$ je Teilchenart folgt für zwei Generationen schon aus dem Schur-Lemma, neu ist nur die Realisierung durch eine
   native Operation. Die Generationen sind ein Dublett und keine drei Achsen; es bleiben zwei Generationen (K28), und
   das Dublett tragen alle Teilchenarten, nicht nur der Majorana-Block. Alles erbt die Guards von CT-003. Koide ist
   nicht hergeleitet.
 - Majorana-Vektor auf $N$ (14.11., Erkundung, nicht blind): Eine symmetrische Form auf $N$ ist $M=(m\cdot\sigma)\varepsilon$
-  mit $m\in\mathbb C^3$ in $\mathrm{Im}\thinspace{}\mathbb H_n$. Die native Bilinearform von $\mathbb S$ verschwindet auf $N$.
+  mit $m\in\mathbb C^3$ in $\mathrm{Im}\,\mathbb H_n$. Die native Bilinearform von $\mathbb S$ verschwindet auf $N$.
   Kurze native Wörter aus $L_a,R_a$ geben nur reelle Richtungen entlang $e_8$ oder senkrecht dazu, also zwei gleiche
   Massen. Allgemein: reelle Richtung heißt zwei gleiche Massen, Nullvektor heißt eine Masse. $\psi$-Invarianz lässt
   nur $M_{11}$ zu (ein massives, ein masseloses Neutrino); Invarianz unter einer Hurwitz-Einheit gibt die
@@ -6057,7 +6057,7 @@ Erkundung $\eta$, ohne Datenvergleich:
   (Abweichung $10^{-5}$), also ist $\Delta\Phi$ ein äußerer Fluss. Als Dirac-Phase eines
   Monopolfelds mit minimalem $qg=1/2$ folgt $\kappa s=1/2$ pro Steradiant, ohne
   Flächeneinheit. Der Platzhalter ist damit verkleinert, nicht beseitigt: Es bleiben die
-  Monopol-Annahme und der Raumwinkel $\Omega_{\rm ext}=\gamma_M$ (neuer Restplatzhalter). Die
+  Monopol-Annahme und der Raumwinkel $\Omega_{\mathrm{ext}}=\gamma_M$ (neuer Restplatzhalter). Die
   2,3σ-Spannung von H102 bleibt bestehen. Die Spannung zu r10 lautet jetzt: Ist $\gamma_M$ auch
   als Winkel lesbar?
 - Schritt 2 (14.11., Hinweis des Autors „Kreisfläche zur Bogenlänge gegen eingeschlossenen
@@ -6079,9 +6079,9 @@ Erkundung $\eta$, ohne Datenvergleich:
   Warum durchläuft der Lepton-Fluss einen Radianten? Eingeordnet, nicht hergeleitet.
 - Schritt 4, I1 verfolgt (14.11., Zurückgestellte Idee I1, Auslöser 4): Ein String vom
   Lepton-Sektor zu einer Horizont-Punktierung überstreicht im euklidischen Unruh-Bild einen
-  Kreissektor, $A_{\rm ws}=\ell^2\varphi/2$. Von vier vorab gelisteten Dauern (halbe Querung, eine
+  Kreissektor, $A_{\mathrm{ws}}=\ell^2\varphi/2$. Von vier vorab gelisteten Dauern (halbe Querung, eine
   Lichtquerung, hin und zurück, thermischer Umlauf) passt nur **eine Lichtquerung**: Bogen = Länge,
-  also $\varphi=1$ (lorentzsch Rapidität 1). Dann ist $A_{\rm ws}/\ell^2=\tfrac12$ und
+  also $\varphi=1$ (lorentzsch Rapidität 1). Dann ist $A_{\mathrm{ws}}/\ell^2=\tfrac12$ und
   $\Delta\Phi=\gamma_M/2$. Damit hat jeder Faktor eine Herkunft: Zählregel, Unruh-Bild und Sektor.
   Die Lesart lautet „die Information quert die Brücke einmal“. Hergeleitet ist sie nicht: Offen sind
   der Grund für genau eine Querung, das Ende im Frame M und die Stringdynamik. Die Daten liegen
@@ -6102,7 +6102,7 @@ Erkundung $\eta$, ohne Datenvergleich:
 **Runde v4.10.0-r12 und offene Fäden** (13.11.2026). Die Runde r12
 (Statusvermerke) hält fest: Das historische Koide-OP3 ist nicht
 „strukturell geschlossen“, die Bemerkung zum Faktor $2/3$ ist kein
-Ergebnis, die Zuschreibung der Massenabweichung an $\beta_{\rm sym}$ ist
+Ergebnis, die Zuschreibung der Massenabweichung an $\beta_{\mathrm{sym}}$ ist
 hinfällig, die r33-Labels sind nicht ladungsinvariant, und der Rand des
 Koide-Bogens ist exakt das Oktanten-Tripel. Zu den Fäden:
 - Potential: $\mathrm{tr}\,S^2=3+6\rho^2$, $\mathrm{tr}\,S^3=3+18\rho^2+6\rho^3\cos3\theta$.
@@ -6154,12 +6154,12 @@ Koide-Bogens ist exakt das Oktanten-Tripel. Zu den Fäden:
   herzuleiten heißt, einen Fluss von $2/3$ rad herzuleiten.
 - Fluss $2/3$ rad gesucht: Kein nativer Mechanismus (Berry-Phase verlangt
   $4/3$ sr, $\Phi=K$ ist durch H1 widerlegt). Ein fester Scan nativer Zahlen
-  (154 Versuche, 1 %) gibt einen Treffer: $\Delta\Phi=\gamma_{\rm BI}/2$ auf
+  (154 Versuche, 1 %) gibt einen Treffer: $\Delta\Phi=\gamma_{\mathrm{BI}}/2$ auf
   $0{,}036\,\%$, bei 0,34 zufällig erwarteten Treffern unauffällig und
   nachträglich. Konsistent gerechnet verlangt er $m_\tau=1777{,}13$ MeV,
   $+2{,}3\sigma$ gegen den PDG-Wert $1776{,}93\pm0{,}09$; künftige
   $m_\tau$-Messungen entscheiden.
-- Mechanismus für $\Delta\Phi=\gamma/2$ gesucht: $\gamma_{\rm BI}=0{,}237533$
+- Mechanismus für $\Delta\Phi=\gamma/2$ gesucht: $\gamma_{\mathrm{BI}}=0{,}237533$
   ist der native Wert des Materie-Frames aus der Zählregel (alle Spins);
   im Companion tritt $\gamma$ bisher nur in der Horizontzählung auf, nicht
   als Phase. Literatur-Lesarten (Holonomie des $\gamma K$-Anteils der
