@@ -293,3 +293,85 @@ Auch bei abgeglichenen Enden bleibt eine Anforderung an die Stabilität der Phas
 Bezeichne \(r\) eine Schranke für \(\|Q-U\|_2\). Für normales \(U\) liegt jeder gestörte Eigenwert höchstens im Abstand \(r\) zu einem idealen Eigenwert. Sind die Kreise disjunkt, bleibt die Zuordnung erhalten. Für \(r<1\) beträgt die Winkelabweichung jedes zugeordneten Eigenwerts höchstens \(\arcsin r\). Über zwei Frequenzen mit Abstand \(\Delta\omega\) erhält man für die Sekante der differentiellen Phase nach korrekter Entfaltung die Fehlergrenze \(4\arcsin r/\Delta\omega\). Die vier Beiträge stammen von zwei Eigenphasen an jeweils zwei Frequenzen \cite{op5-budget}. Die Kalibrieraufgabe erhält damit eine präzise Form. Das am Modell vorhergesagte Signal muss sich sowohl gegen die verbleibende Endpunktänderung als auch gegen die Phasenfehler behaupten.
 
 Die Fallstudie zeigt damit, welche Schritte sich gemeinsam rechnen lassen. Die W2-Massenparameter bestimmen die radiale Materiequelle. Für das präparierte Profil sind gewöhnliches lineares Außenfeld und gerichteter Achsenkontrast getrennt berechenbar. Der gewöhnliche Teil folgt allein aus der linearisierten Einstein-Gleichung. Der gerichtete Teil hängt an der Kopplungsannahme \eqref{eq:op5-match} und an einem gerichteten, unterluminalen massiven Vermittler, den W2 nicht enthält. Mit dem lichtschnellen Higgsradius von W2 verletzt die gerichtete Kopplung die Kegelgrenze, und im Vakuum bleibt nur \(g_m^2\lesssim10^{-26}\); ein beobachtbarer Kontrast verlangt ein Material. Die native Massenauslese, eine Wirkung für Vermittler und Kopplung und die kalibrierte Auslese bleiben weitere Schritte \cite{op5}; OP5 bleibt offen. Den Stand der Vermittlersuche fasst Anhang~\ref{sec:anhang-b-annahmen} zusammen, die Einordnung unter die übrigen offenen Probleme Runde v4.10.0-r55 \cite{crossmap}.
+
+\subsection{Ein Gedankenexperiment mit zwei Sonden}
+\label{sec:two-probes}
+
+Runde v5-r03 des Companion hält ein Gedankenexperiment des Autors vom 26.~November und 2.~Dezember 2026 fest \cite{layerv5r03}: Zwei Strahlen
+laufen an einer Masse vorbei; der eine Arm soll sich wie die allgemeine Relativitätstheorie verhalten, der andere wie ihr Quantengegenstück, und
+zwischen beiden soll ein winziger Austauschterm im Vakuum wirken. Die Tests H344, H346 und H348 bis H354 folgen den Skizzen des Autors Schritt für
+Schritt. Alle Vorab-Notizen lagen vor der Rechnung fest; gerechnet ist in Python mit unabhängiger Gegenprobe in Wolfram Language. Die Bilder des
+Strangs sind schematische Erkundungen und keine eigenen Tests. Keiner der Tests gibt eine neue Zahl, und das Register bleibt unverändert.
+
+\paragraph{Die Ablenkung der beiden Arme (H344).}
+Mit den Wirkungen W1/W2 (Einstein--Cartan mit 16 Weyl-Zuständen, Yang--Mills und einem Higgs-Dublett, nach einer Entscheidung des Autors in Runde
+v4.9.0-r81) lässt sich die Ablenkung ausrechnen: \(b\,\delta/(2m)=1/v^2+\gamma\) mit \(\gamma=1\), für Licht also \(4m/b\), wie bei Schwarzschild. Eine
+Welle im selben Feld folgt im Eikonal-Grenzfall demselben Strahl; der \glqq Arm der allgemeinen Relativitätstheorie\grqq{} und der
+\glqq Quantenarm\grqq{} unterscheiden sich im Bestand nicht. Ein masseloses Skalarfeld mit Spurkopplung \(\alpha\), vom Typ des neutralen
+Skalars aus H147, senkte den Winkel je Kepler-Masse um den Faktor \(1/(1+\alpha^2)\); die Cassini-Messung verlangt \(\alpha^2<3{,}4\cdot10^{-5}\), und der Bestand
+legt \(\alpha\) nicht fest. Eine überlichtschnelle Sonde, etwa mit \(v=1/\beta_{\rm sym}\) im Dual-Frame T (bisher Tachyon-Frame), wird ebenfalls zur
+Masse hin abgelenkt, um \(2{,}604\,m/b\); eine Abstoßung gibt es nicht (nachträglich auf Fragen des Autors gerechnet). Liest man den Winkel an der
+Ellipse \(z=a_+e^{i\varphi}+a_-e^{-i\varphi}\) mit \(a_-/a_+=v^2\) ab (H159), so gibt die große Halbachse die allgemeine Relativitätstheorie, der Radius
+Newton und die kleine Halbachse eine skalare Gravitation; die große Halbachse ist unter \(J\) gerade wie die Energien, die kleine ungerade wie die
+Ladung. Das ist ein Grund für die Wahl des Arms, keine Herleitung. Urteil: trägt teilweise. Der Test ist jetzt rechenbar, prüft aber nicht die
+Sphaera, denn \(\gamma=1\) ist durch die Entscheidung für Einstein--Cartan gesetzt, und \(4m/b\) ist die eingesetzte allgemeine
+Relativitätstheorie. Der erinnerte Wert \glqq etwa \(10^{-26}\)\grqq{} für den Austauschterm ist die Datenschranke \(g_m^2\lesssim10^{-26}\) aus
+Abschnitt~\ref{sec:open-points}, kein Wert des Modells.
+
+\paragraph{Die kubische Lichtlinie als Spinorband (H346, H349).}
+Auf der Einheitskugel zeichnet der Autor die Lichtlinie mit der Breite \(45^\circ\,t^3\) und der Länge \(90^\circ\,t\), \(t\in[-1,1]\), nach seiner
+Annahme aus der Sicht des Materie-Frames M. Ihre Enden A und B liegen genau gegenüber, ihre Mitte P auf dem Äquator, dem Lichtkreis, der in jedem
+Frame fest bleibt (H319). Ein Frame-Wechsel ist der Schub \(f_b(w)=(w-b)/(1-bw)\) auf der stereographischen Koordinate (H285), der Frame-Tausch
+\(J\) ist die Drehung \(w\mapsto-1/w\), und der Lichtpunkt P ist kein erreichbarer Frame. Reell gelesen ist der Winkel \(45^\circ\) am Ende eine
+Konvention der Achsenskala; echt ist nur die Ungeradheit der Bahn: Ein Ende geht zur elektrischen, das andere zur magnetischen Seite, das Paar
+unter \(J\). Als dritte Potenz einer Phase, \(w=z^3\), gehören zum Endwinkel \(45^\circ\) die Startrichtungen \(15^\circ+k\cdot120^\circ\). Das ist der
+Baum des Im-Sektors (Abschnitt~\ref{sec:theta12}) mit \(K=\tfrac23\), \(m_e=0\) und \(m_\mu/m_\tau=7-4\sqrt3\) (\(+20{,}7\,\%\)); die Daten liegen um den
+Leptonwinkel \(\varphi=2{,}27^\circ\) daneben, und dieser folgt nicht (H346, trägt teilweise, großteils nicht blind). Klebt man die Linie an den
+Enden zusammen, ist die Naht in der Richtung glatt, in der Krümmung nicht. Mit der Dualitätsdrehung \(J\) (\(\mathbf E\to\mathbf B\),
+\(\mathbf B\to-\mathbf E\), \(t\mapsto-1/t\)) als Klebung dreht sich das Feld je Umlauf um eine Vierteldrehung, \(J^2=-1\), \(J^4=1\). Auf der Kugel
+der Feldzustände zählt jeder Winkel doppelt; \((\mathbf E,\mathbf B)\) ist dort also ein Spinor, und die Linie wird ein Spinorband. Die Spiegelung
+\(\mathbf E\leftrightarrow\mathbf B\) gäbe ein Möbiusband. Eine gekräuselte Wand längs der Schleife (Abschnitt~\ref{sec:one-number}) bindet nur
+\(K\cdot S=\pi/2+n\pi\) mit der Länge \(S\) der Schleife; für keine der vorab gelisteten Längen folgt \(K=2\) (H349, trägt teilweise).
+
+\paragraph{Eine Linie mit Spin und eine Brücke an der Naht (H348, H350, H351).}
+In Einstein--Cartan ist eine gerade Linie mit Energie \(\mu\) und innerem Spin \(s\) je Länge außen flach. Sie wirkt nur topologisch, über einen
+Keil \(8\pi G\mu/c^2\), der ein Doppelbild gibt, und über einen Zeitsprung \(c\,\Delta t=8\pi Gs/c^3\) je Umlauf; innerer Spin wirkt dabei wie
+Drehimpuls (Komar- und Stokes-Rechnung). Setzt man den Zeitsprung gleich der Ganghöhe der gekräuselten Wand mit einem Fermion je Windung, folgt
+die Länge \(2\sqrt\pi\,\ell_P\), also die Planck-Skala und keine Teilchenmasse; für eine Teilchenlinie ist \(c\,\Delta t/\lambda_C=4\pi(m/m_P)^2\),
+beim Elektron etwa \(2\cdot10^{-44}\). Die einzige absolute Länge kommt aus \(G\), und \(K=2\) folgt nicht (H348, trägt teilweise, großteils nicht
+blind). An der Naht setzt die Idee I8 des Autors an: Rücken die Enden der Lichtlinie bis auf einen Spalt zusammen, könnte der Casimir-Effekt
+(nicht der Casimir-Operator der Zählregel) eine Brücke bilden, die von innen als Austauschterm der beiden Arme wirkt. Mit einem Spalt von einer
+Planck-Länge (H304) und der Feldmasse aus dem Materie-Frame (H301) ist die Stärke \(e^{-2m\varepsilon}\) aber \(10^{-3}\) bis \(0{,}6\), weit über
+der Cassini-Schranke \(3{,}4\cdot10^{-5}\). Außerdem ist \(J\) eine Drehung der Kugel, der Spalt also von beiden Seiten gleich lang; gleiche
+Planck-Spalte trotz \(\ell_T\ne\ell_M\) verlangten einen Zusatzschub \(\eta=\tfrac12\operatorname{artanh}\beta_{\rm sym}^2\), den \(J\) nicht enthält
+(H350, widerlegt). Mit der Frequenz von M aus H301, \(\omega=52{,}3\)\,GeV, ist \(\omega\varepsilon\approx4\cdot10^{-18}\); der Austausch ist also gar
+nicht unterdrückt. Eine Brücke unter der Cassini-Schranke bräuchte einen Spalt von \(8\cdot10^{-18}\) bis \(3\cdot10^{-16}\)\,m, eine
+elektroschwache Länge, nicht die Planck-Länge (H351, trägt nach dem Kriterium, in der Sache negativ für I8). I8 bleibt zurückgestellt.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{figures/ring-klebungen.pdf}
+\caption{Die \(x^3\)-Lichtlinie auf der zum Ring gebogenen Sphäre, Enden A und B durch einen Hals verbunden. Die Linie läuft an den Spitzen
+unter \(\mp\arctan(3/\sqrt2)=\mp64{,}76^\circ\) um die Achse ein. (a) direkte Klebung: Knick \(129{,}5^\circ\); (b) Drehung um \(180^\circ\) (\(J\)):
+Knick \(50{,}5^\circ\); (c) Verdrehung um \(129{,}5^\circ\): glatt, Torus; (d) Spiegelung: glatt für jede Streckung und Biegung, Klein'sche Flasche.
+Unten jeweils der Hals; blau der Knick. Schematische Erkundung ohne Kriterium (Companion, Runde v5-r03).}
+\label{fig:ring-klebungen}
+\end{figure}
+
+\paragraph{Die Sphäre als Ring, ihre Klebungen und die Hopf-Schicht (H352 bis H354).}
+Ein Schub bringt die Enden nur im Grenzfall zusammen, weil P kein Frame ist. Eine Erkundung ändert deshalb die Geometrie: Die Kugel wird längs der
+Achse A--B gestreckt und zum Ring gebogen, bis die Spitzen A und B einen frei wählbaren Abstand \(\varepsilon\) haben; ein dünner Hals verbindet
+sie. Spalt und Länge der Linie auf der Fläche sind dann zwei unabhängige Zahlen. An den Spitzen läuft die Linie unter
+\(\mp\arctan(3/\sqrt2)=\mp64{,}76^\circ\) um die Achse ein; Abbildung~\ref{fig:ring-klebungen} zeigt die vier Klebungen der Naht. Mit einer
+Verdrehung von \(230{,}48^\circ\) (Windungszahl 1) schließt die Linie glatt, und ihre gedrehten Kopien sind paarweise einmal verschlungen: Topologisch,
+nicht metrisch, ist das eine Schicht der Hopf-Faserung. Die Klein'sche Flasche kann das nicht, weil sie sich nicht in \(S^3\) einbetten lässt. Die
+Verdrehung ist gewählt, und das Loch am Hals ist eine freie Länge, nicht die Hopf-Lücke, die im Bestand eine Zählgröße ist (\(\sqrt{j(j+1)}\) gegen
+\(j+\tfrac12\)); keine der festen Zahlen der Konstruktion trifft sie (H352, trägt teilweise). Die Linie wählt auch keine Schicht: Ihre
+Verschlingung ist auf jeder Schicht \(+1\), ihr Verlauf hängt nicht von der Ringdicke ab, und der mittlere Winkel zur Hopf-Richtung hat kein
+inneres Minimum. Dass \(\pi/\beta_{\rm sym}=5{,}7182\) nahe an der Ganghöhe \(2\pi/\ln3=5{,}7192\) der Wand liegt, ist genau die Nähe von
+\(\beta_{\rm sym}\) zu \(\tfrac12\ln3\) aus Abschnitt~\ref{sec:one-number} (H353, trägt teilweise). Eine nachträgliche Rückwärtssuche fand einen
+Kandidaten, \(1/\beta=2-\arctan(3/\sqrt2)/(2\pi)\), also \(\beta=0{,}5494175\) im Fenster der W-Masse; er zählt die Drehung längs der Seele des Rings,
+und drei seiner Annahmen haben keinen Grund (Erkundung k581, kein Befund). Längs der Lichtlinie selbst gibt dieselbe Regel, blind gerechnet,
+\(\beta=0{,}6758\), weit außerhalb des Fensters (H354, widerlegt). Jeder Weg dieses Strangs endet bei den beiden Setzungen \(u^2=0\) und
+\glqq die Wand zu M trägt die Rapidität von \(G\)\grqq. Der Autor hat den Strang \glqq Grund für \(\beta\) aus dem Ring\grqq{} am 2.~Dezember 2026
+ruhen lassen; die Ring-Konstruktion bleibt als Prüfwerkzeug. OP1 und OP5 bleiben offen.

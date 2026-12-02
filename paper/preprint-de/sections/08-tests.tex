@@ -160,7 +160,8 @@ Auch der Kopienwechsel-Erzeuger \(G\) der Feldgleichung hilft hier nicht: Er unt
 sind Hinweg und Rückweg genau seine Eigenrichtungen (Eigenwerte \(\mp\tfrac12\), Seiten \(\mp\tfrac32\)), aber \(G\) erhält \(u^2\) und erzwingt die
 Wand ohne Rückweg nicht (H278, k495; Urteil: trägt teilweise). Dreht sich die Spiegelrichtung der Wand gleichmäßig mit der Rate \(K\)
 (gekräuselte Wand mit Drehsinn), so wirkt das wie eine Verdrehung der Stärke \(K/2\), und \(u^2=1-K^2/4\) verschwindet genau bei \(K=2\); eine
-Kräuselung ohne Drehsinn schwächt den Spiegel nur, und nichts legt \(K\) fest (H280, k497; Urteil: trägt teilweise).
+Kräuselung ohne Drehsinn schwächt den Spiegel nur (H280, k497; Urteil: trägt teilweise). Die Zwei in \(K=2\) ist seit Runde v5-r04 die
+Projektoreigenschaft des Kompensators (H311); ob die Wand zu M so gebaut ist, legt nichts fest (unten).
 Hergeleitet (exakt, mit zwei Werkzeugen) sind dabei Wandgleichung \(=\) Schubgleichung, das Wachstum wie \(\tanh\) und \(\tan\) und die
 Identität bei \(u^2=0\). Gesetzt sind \glqq Port-Einheit \(=\) Spiegeleinheit\grqq{}, \(u^2=0\) an der Wand zu M und die Spiegel-Lesart
 \(\tfrac12\); nachträglich ist die Nähe von \(\tfrac12\ln3\) zum Fenster. OP1 bleibt offen.
@@ -184,6 +185,51 @@ nicht-assoziativen Wandmustern sind die Gewichte \(\tfrac12:1\) erzwungen (blind
 Wand, wird der Sektortausch eine Operation der Wand (H281, trägt teilweise), aber jede zulässige Auslese, die nicht vom Leptonwinkel abhängt,
 verfehlt das \(2\sigma\)-Fenster der W-Masse (bestenfalls \(0{,}548959\), \(-2{,}58\sigma\); H282, widerlegt). Die Lesart \(\tfrac12\ln3\) ruht damit
 weiter auf zwei Setzungen, \(u^2=0\) und \glqq die Wand zu M trägt die Rapidität von \(G\)\grqq; das Register bleibt beim Zählpostulat.
+
+\paragraph{Die Zwei in \texorpdfstring{\(K=2\)}{K=2}, der Lichtanteil und die Nähe der beiden Zahlen (H311 bis H316).}
+Runde v5-r04 des Companion hält sechs Tests vom 30.~November 2026 zur Lesart \(\tfrac12\ln3\) und zum Zählpostulat fest \cite{layerv5r04}.
+Hergeleitet ist die Zwei in \(K=2\): Der Kompensator \(e_+=c+d\,j\) ist genau für \(c=d=\tfrac12\) ein Projektor, und jede Einheit, die nur durch
+ihn läuft, trägt Verdrehung und Spiegel im Verhältnis \(1:1\), also \(K=2\) und \(u^2=0\) (H311, trägt teilweise; exakt in allen 42 geprüften
+Fällen mit zwei bis vier Wänden, mit Python, Qiskit und Wolfram gerechnet). Die Bindung an den Materie-Frame M folgt daraus nicht. Gesetzt bleibt, dass der Erzeuger
+an der Wand zu M nur über den Lichtanteil läuft, \(s=0\): Einseitig heißt zwar \(s=0\), umgekehrt gilt das aber nur bei zwei Wänden, und der
+Kompensator des Bestands läuft in beide Richtungen; dem Gewicht nach verhält sich der Rückweg zum Hinweg wie \(x=(1-b)/(1+b)\), am Zustand von M
+also wie \(\beta_{\rm sym}^2\) (H312, widerlegt nach der Vorab-Regel; die Formulierung der Setzung in der Notiz zu H311 berichtigt Runde v5-r04.3).
+Der Rückweg dieser Runde gibt keine dritte Zahl: Er ist mit rund \(30\,\%\) viel größer als die \(0{,}9\,\%\), die das Fenster der W-Masse
+erlaubt (H313, widerlegt). Die kleine Gegenwelle \(B/A=+0{,}0018\), die das Zählpostulat in der Sprache der Wand hat, ist die Umrechnung zweier
+naher Zahlen, keine kleine Störung der Wand: Sie ist der Rest einer Summe über viele Spins, und ein Prozent mehr Fläche dreht ihr Vorzeichen
+(H314, nach der Regel formal trägt teilweise, in der Sache keine Herleitung). Ihr einziger Katalogtreffer ist das zufällige Kreuzen zweier
+Kurven an einer Stelle (H315, widerlegt; Zufallsquote \(9\,\%\)). Auch die Nähe von \(\beta_{\rm sym}\) zu \(\tfrac12\ln3\) folgt nicht aus der Form
+der Zählregel: Verallgemeinert man das Gewicht \(g\) und die Menge der Spins, laufen beide Seiten gegeneinander und treffen sich nur nahe
+\(g=2\) mit allen Spins (\(g_0=2{,}000194\); H316, widerlegt; Zufallsquote \(6{,}8\,\%\)). Ein Grund, der gerade \(g=2\) und alle Spins auszeichnet,
+ist damit nicht ausgeschlossen. Genau zwei Setzungen bleiben ohne Grund, die Casimir-Fläche im Zählpostulat (Register) und \(s=0\) an der Wand
+zu M (Alternativlesart); keine ist kleiner geworden. Trennen wird die beiden Zahlen eine genauere Messung von \(m_W\).
+
+\paragraph{\glqq\texorpdfstring{\(t=it\)}{t=it}\grqq{} als Tausch (H317, H318, H322).}
+Der Autor hat gefragt, ob \(t\) und \(it\) im Modell dasselbe sind. Runde v5-r04 liest das als Tausch \(X\) der Koeffizienten von \(1\) und der
+Einheit \cite{layerv5r04}. Unter \(X\) sind genau der Kern bei \(45^\circ\), also \(K=\tfrac23\), und ein Erzeuger mit \(u^2=0\) fest; für Erzeuger der
+Form \glqq Richtung mal Kern\grqq{} gilt in allen 28 Wandmustern exakt \(u^2=n^2\cos2\kappa\) mit dem Kernwinkel \(\kappa\). Koide und \(u^2=0\) sind
+dann eine Bedingung an zwei Objekten; die Kopplung beider ist gesetzt, denn der Bestand baut das Feld additiv (H317, trägt teilweise). Die
+Feldgleichung der Kopien ist \(D_\theta=\partial_0+\sum_{i=1}^7L(u_\theta(e_i))\partial_i+L(e_8)\partial_8\) mit
+\(u_\theta(e_i)=\cos\theta\,e_i+\sin\theta\,e_{i+8}\); die achte Koordinate \(x_8\) heißt Tiefe, und \(G\) erzeugt den Fluss \(S(\theta)=\exp(\theta G)\)
+mit \(D_\theta=S(\theta)D_0S(-\theta)\). Mit Minkowski-Zeit \(x_0=it\) hat der Tiefen-Erzeuger das Quadrat \(\omega^2-k^2\): Die Spiegel-Lesart der
+Wand ist die Aussage, dass eine Koordinate Zeit ist, und \(u^2=0\) ist der Lichtkegel von \(D_\theta\). Gesetzt bleiben, dass gerade die Mode an der
+Wand zu M lichtartig ist, und ein Faktor \(i\) zwischen der Polarisation des Lichts und dem Koide-Kern (H318, trägt teilweise). Als Symmetrie des
+ganzen Feldes gibt der Tausch nur den Baum mit \(m_e=0\); die Daten brechen ihn in den Richtungen, um \(\varphi\), nicht im Kern (H322, widerlegt
+als Symmetrie des ganzen Feldes). Für die Alternativlesart hält die Runde eine eingeschränkte Form mit zwei Setzungen fest: (T1) der Kern ist fest
+unter \(1\leftrightarrow e_8\), (T2) die Mode an der Wand zu M ist lichtartig. Mit den übrigen Stücken geben sie \(\beta=\tfrac12\ln3\); gesetzt ist
+so viel wie vorher, nur in klarerer Form.
+
+\paragraph{Grenzfälle und Lauf von \texorpdfstring{\(\beta_{\rm sym}\)}{beta-sym} (H319 bis H321, H323).}
+Zwischen dem Ruheframe R und dem Materie-Frame M ändern sich die Zählgröße und das Feldverhältnis \(|\mathbf B|/|\mathbf E|\), nicht die
+Lichtgeschwindigkeit; der Lichtpunkt P bleibt unter jedem Schub und unter \(J_{\mathrm B}\) fest (H319, trägt teilweise) \cite{layerv5r04}. Für
+\(\beta\to0\) fällt M auf R, und das ist genau die Zählregel mit Spin \(\tfrac12\) allein; für \(\beta\to1\) fallen M und der Dual-Frame T auf P,
+und das Bild der Zahl bricht schon bei \(\beta=0{,}922\). Ein Haltegesetz, das M bei \(\beta_{\rm sym}\) festhielte, wäre ein unter \(J_{\mathrm B}\)
+ungerader Fluss; \(D_\theta\) enthält keinen (H320, widerlegt). Im Zählpostulat ist \(\beta_{\rm sym}\) keine Geschwindigkeit, die etwas hält,
+sondern die Summe der Beiträge aller Spins über dem kleinsten; die bei \(k_{\max}\) abgeschnittene Regel liegt ab \(k_{\max}=9\) im
+\(2\sigma\)-Fenster der W-Masse, und keine Stufe ist ausgezeichnet (H321, Erkundung). Ein mit der Zeit laufendes \(\beta\) bräuchte vier neue
+Setzungen; Atomuhren und Oklo begrenzen die Rate \(|d\ln\beta/d\ln t|\) in zwei von drei Kopplungen auf höchstens etwa \(2\cdot10^{-6}\), und nur
+\(\beta(z)^2=\Omega_M(z)\) ist zu allen Epochen mit H96 verträglich (H323, trägt teilweise). Der Autor hat diesen Strang am 1.~Dezember 2026
+angehalten; es bleibt beim Ausweg (a), nach dem \(\Omega_M=\beta^2\) zu genau einer Epoche gilt, heute (Abschnitt~\ref{sec:open-points}).
 
 \paragraph{Die Planck-Länge der Frames aus der Zählung (H304).}
 Runde v4.10.0-r86 fragt in r86.7, wie die Planck-Länge zwischen den beiden zählenden Frames skaliert \cite{layerr86}. Für einen Horizont fester
@@ -308,6 +354,33 @@ spätestens Ende 2035. Ein einzelnes Vorzeichen hat die Grundwahrscheinlichkeit 
 Das relative Vorzeichen hängt außerdem an einer zweiten benannten Setzung, derselben Seite der Multiplikation in beiden Sektoren
 (Runde v4.10.0-r65, Abschnitt~\ref{sec:family-copies-koide}).
 
+\paragraph{Das Vorzeichen relativ zur Zeitrichtung (H324 bis H327, H341 bis H343, H345).}
+Die Runden v5-r03 und v5-r04 des Companion verfolgen das Vorzeichen von \(\delta_{\rm CP}\) weiter \cite{layerv5r03,layerv5r04}. Der erste Stoß aus
+dem reellen, stehenden Feld des Ruheframes R ist eine Entscheidung \(\tfrac12:\tfrac12\): Ein Kompensator längs der Bewegungsrichtung gibt aus der
+stehenden Welle für jede Stärke genau die Hälfte in jede Richtung, die beiden Ausgänge sind Zeitumkehrbilder voneinander, und die Richtung ist
+erst am Lichtpunkt P endgültig; der Schritt zum Materie-Frame M hat die Stärke \(m=2\beta/(1+\beta^2)=0{,}844\). Alle 24 Betragszeilen des
+Registermodells sind in beiden Zweigen gleich, nur \(\delta_{\rm CP}\) geht in \(360^\circ-\delta_{\rm CP}\) über (H324, trägt teilweise; mit Python,
+Qiskit und Wolfram). Zeitrichtung und Hand sind zwei getrennte Bits, und der Erzeuger \(G\) der Feldgleichung kennt nur die Hand. Unter drei
+Setzungen, (a) die Zeit eines Zweigs läuft längs des Flusses von \(G\) vom reellen Feld weg, (b) positive Frequenz legt \(i\) fest und (c) das
+Wörterbuch ist \(\mathbb C\)-linear, misst jeder Zweig relativ zu seiner eigenen Zeitrichtung dasselbe Vorzeichen, \(\sin\delta_{\rm CP}=-0{,}980\)
+(\(258{,}5^\circ\)), in allen vier geprüften Kombinationen (H325, trägt teilweise, im Ergebnis nicht blind). Das stimmt mit H125 überein; ein
+einzelnes Vorzeichen hat aber die Grundwahrscheinlichkeit \(\tfrac12\), es ist eine Stütze, kein Beweis. Die beiden Stützen stehen zudem in zwei
+verschiedenen Wörterbüchern: H125 liest den farbigen Block der Sedenionen als Quarks (Dixon-Wörterbuch), H325 liest die CP-Phase der Leptonen an
+Generationsfeldern, die im Wörterbuch der Kopien, nach dem die Mischung gerechnet ist, in denselben Unterräumen liegen (Berichtigung v5-r03.2 einer
+Notiz). Beide Wörterbücher haben in den Sedenionen nicht zugleich Platz (H342, widerlegt), und eine Abbildung zwischen ihnen fehlt im Bestand
+(H326, trägt teilweise); die Setzung S1 folgt auch nicht aus der genauen Zuordnung von Generation und Bildraum (H341, trägt teilweise;
+Abschnitt~\ref{sec:family-copies-koide}). Die Feldgleichung erlaubt, \(\theta\) als Zeit des Zweigs zu lesen, verlangt es aber nicht:
+\glqq\(\theta\) läuft mit \(x_0\)\grqq{} ist ein Zusatzterm \(c\,G\), und die Richtung des Flusses ist gleichwertig mit einer Orientierung der Tiefe
+\(x_8\), die der Bestand nicht festlegt (H327, trägt teilweise). Zeit fließt in diesem Bild dort, wo der Nettostrom \(z\) zwischen den beiden
+Drehsinnen nicht verschwindet, im reellen Feld also nicht; die Kette der Kompensator-Schritte ist ein Pfeil, aber in beiden Zweigen derselbe und
+ohne Wahl des Zweigs (H343, widerlegt nach der Vorab-Regel). Ein Ausgang des Kompensators ist in \(D_\theta\) ein Schritt in die Tiefe \(x_8\); seine
+Wahrscheinlichkeiten stehen dort nicht. Aus dem reellen Feld erzeugt er ein zweites Feld \(\Pi\) senkrecht zum ersten, für M mit
+\(|\Pi|/|F|=\beta_{\rm sym}\) (eine Identität), dazu eine Richtung und eine Uhr, aber nicht die Rate; die gemeinsame Zeiteinheit von Kern und
+Richtungen folgt aus \(G\) und begründet seine Hand nicht (H345, trägt teilweise). Die offene Wahl ist damit vom Vorzeichen zur Wahl des
+Wörterbuchs gewandert, und neu sichtbar sind die Gewichte des Kompensators, die nicht in der Feldgleichung stehen. Das Ziel, das Vorzeichen von
+\(\delta_{\rm CP}\), ist messbar und nicht gesetzt; die datierte Vorhersage H125 bleibt unverändert, und das Register führt das Vorzeichen im vollen
+Mischungsmodell weiter als offen (Abschnitt~\ref{sec:predictions-0-7}).
+
 \paragraph{Der Turm der Hilbert-Shifts.}
 Die zweite Frage war, ob der Feldwert eine Erzeugungsregel von einem Hilbert-Shift zum nächsten hat. Liest man den Feldwert auf der
 Stufe \(n\) als Element der Cayley--Dickson-Algebra der Dimension \(2^n\), mit der Grundbahn \(\psi(t)=\exp(u\omega t)\psi_0\), dann ist die erste
@@ -332,7 +405,8 @@ Chiralität, die Unterscheidung von M und T, die Zahl der Generationen und jede 
 Dieser Abschnitt gibt die Runden v4.10.0-r60 bis v4.10.0-r65 des Companion wieder \cite{layers}; die Runden r66 bis r68 betreffen die
 Zahl \(\beta\) und stehen in den Abschnitten~\ref{sec:one-number} und \ref{sec:data}. Die Runden r60 bis r65 sind Sammelrunden und eine Korrekturrunde: Sie rechnen
 nichts neu und halten Tests und Erkundungen mit dem Status fest, den die Ergebnis-Notizen nennen \cite{roundsr60r65}. Dieser Abschnitt gibt
-sie verkürzt wieder; maßgeblich sind die Runden. Die erste Tabelle nennt die Tests mit vorab festgelegtem Kriterium. Wo ein Teil nicht blind
+sie verkürzt wieder; maßgeblich sind die Runden. Am Ende stehen aus den Runden v5-r02 bis v5-r04 die Koide-Werte der Quarks, die Frage
+nach einer vierten Generation und die beiden Wörterbücher der Sedenionen. Die erste Tabelle nennt die Tests mit vorab festgelegtem Kriterium. Wo ein Teil nicht blind
 war, steht das in der dritten Spalte; die Runden führen es je Teilaussage.
 
 \begin{center}
@@ -362,7 +436,8 @@ Koeffizienten eines Potentials, sodass ein blinder Test derzeit nicht möglich i
 Runde v4.10.0-r62 fragt, ob die Sedenionen die Zahl der Generationen erklären. Die Abschlussbedingung einer Kopie ist kubisch und hat genau
 drei Lösungen. Die drei Kopien haben dieselbe Farbe und tragen je eine Generation, aber keine gemeinsame Ladung, und zusammen nur 15 von 24
 Zuständen. Auf der nächsten Stufe des Turms tritt bei vier Kopien in 9 von 126 Auswahlen eine vollständige Rest-Generation auf; ob ihre
-Zustände physikalische Zustände sind, ist nicht gezeigt. Die Zahl der Generationen bleibt eine Eingabe.
+Zustände physikalische Zustände sind, ist nicht gezeigt. Die Zahl der Generationen bleibt eine Eingabe; eine vierte Generation lässt der
+Bestand aber nicht zu (H339, unten).
 
 \paragraph{Der Koide-Punkt.}
 Liest man die Massen an den Amplituden ab (eine Setzung aus Runde v4.10.0-r59), dann gilt \(K=1/(3\cos^2\theta)\) mit einem Mischwinkel
@@ -389,6 +464,56 @@ und hängt jetzt an zwei benannten Setzungen. Der Träger enthält zwei Generati
 Runde v4.10.0-r61 berichtigt zwei Formeln früherer Runden; die richtigen Formen sind \(\rho_\Lambda=\Lambda/\kappa\) und
 \(\beta=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\) (Erkundung k320, nicht blind). Keine Zahl, kein Testergebnis und kein Status ändert sich, und
 Runde r64 präzisiert den Geltungsbereich einiger älterer Aussagen ebenfalls ohne Statusänderung (Einzelheiten in Anhang~\ref{app:changes-earlier}).
+
+\paragraph{Der Koide-Wert der Quarks (H328 bis H338).}
+Für die Quarks ist \(K\ne\tfrac23\); aus den Massen bei \(\mu=M_Z\) folgt \(K_d=0{,}7478\pm0{,}0011\) und \(K_u=0{,}8876\pm0{,}0008\) (Erkundung
+k376). Die Runden v5-r02 und v5-r04
+fragen, ob die Feldgleichung der Kopien \(D_\theta\) (Abschnitt~\ref{sec:one-number}) diesen Unterschied erklärt \cite{layerv5r02,layerv5r04};
+gelesen wird dabei im Dixon-Wörterbuch, der farbige Block steht für die Quarks. Hergeleitet ist ein Spiegel zwischen Leptonen und Quarks: Die
+Rechtsmultiplikation mit einer farbigen Einheit bildet den Leptonblock \(\mathrm{span}\{1,e_7,e_8,e_{15}\}\) auf einen von drei vierdimensionalen
+Bildräumen ab, die zusammen den farbigen Block bilden, und spiegelt dabei die Familie. Die Bilder haben keinen Kernanteil; die Quarks sind in diesem
+Bau \glqq Leptonen ohne Kern\grqq{} (H328, trägt teilweise). Der Tausch der Feldgleichung ist auf diesen Bildern nicht gebrochen, sondern eine exakte
+Spiegelung; seine Achse hängt aber an der Kopie, und der übertragene Koide-Wert ist auf den Bildern keine Größe (H335, trägt teilweise). Eine kopienfeste Größe von der Form des Koide-Werts gibt es erst am Produkt zweier Felder eines Bildraums,
+\(K_q=\tfrac13+\tan^2\chi/(6\cos^2(t/2))\) mit dem Flussparameter \(t\) und einer freien relativen Ladungsphase \(\chi\). Bei \(t/2=45^\circ\) ist
+\(\chi\) der Winkel aus k376 (Leptonen \(45^\circ\), Down \(48{,}11^\circ\), Up \(52{,}21^\circ\)); die Feldgleichung legt \(\chi\) nicht
+fest, ihr Fluss erzeugt keine Ladungsphase (H336, H337, trägt teilweise, in der Sache negativ). Ein zweiter Tausch, der Kern und Richtungsteil
+vertauscht, existiert, wirkt aber auf Leptonen und Quark-Produkte gleich und ist keine Symmetrie von \(D_\theta\) (H338, widerlegt). Die Frage
+\glqq warum weichen die Quarks ab\grqq{} ist damit dieselbe wie \glqq warum sind bei den Leptonen die Normen von Kern- und Richtungsteil
+gleich\grqq; der Bestand beantwortet keine der beiden. Am Anfang standen zwei gemessene Zahlen, am Ende zwei freie Winkel; der Autor hat den Strang
+am 2.~Dezember 2026 angehalten. Auch drei Übersetzungen von \glqq Licht als Koppler\grqq{} geben kein Modell der Quarkmassen: ein Koppler zweier
+Auslesen (keine von 448 Kombinationen trifft; H329, trägt teilweise), ein Kopplungsterm in der Feldgleichung, mit dem \(K_u\) nie erreicht wird
+(H330, widerlegt), und die Felder \(E\), \(B\) als Eingaben, zwei freie Zahlen je Sektor ohne Vorhersage (H331, trägt teilweise). Im Bestand
+unterscheiden sich Up und Down nur durch die Ladung (H334, Erkundung).
+
+Festgehalten, aber \emph{nicht registriert}, ist eine nachträglich motivierte Vermutung vom 1.~Dezember 2026: \(K_{\rm Down}=\tfrac34\) und
+\(K_{\rm Up}=\tfrac89\) bei \(\mu=M_Z\). Beide Brüche sind an den Daten abgelesen und gesetzt; hergeleitet ist nichts, und die Stelle war schon in
+k376 als nicht tragender Zahlenvergleich notiert (Berichtigung v5-r04.26). Nach der vorab festgelegten Regel steht die Vermutung
+in Spannung; die maßgebliche Rechnung mit FLAG-Werten und laufenden Massen gibt \(K_{\rm Down}=0{,}74889\pm0{,}00046\) (\(-2{,}4\sigma\)), \(K_{\rm Up}=0{,}88743\pm0{,}00096\) (\(-1{,}5\sigma\)), \(p=0{,}017\) (H333). Sie
+verlangt \(m_u/m_d=0{,}555\pm0{,}029\) (gemessen \(0{,}46\) bis \(0{,}49\)) und \(m_t/m_c=278{,}7\pm0{,}5\) bei \(M_Z\) (gemessen \(270{,}7\pm5{,}2\)).
+Entschieden wird mit derselben Regel, sobald eine der beiden Unsicherheiten halbiert ist, spätestens am 31.~Dezember 2030; die Brüche und der
+Maßstab werden nicht nachgestellt. Einen Mechanismus gibt es nicht: Mit \(T=1/(3K-1)\) und \(t=3(|Q|\bmod1)\) gilt \(T=1-t/5\) für Leptonen, Down
+und Up, aber das ist dieselbe Information in kürzerer Form, keine Annahme weniger (H332, H334, Erkundungen).
+
+\paragraph{Keine vierte Generation; Generation und Bildraum (H339 bis H342).}
+Runde v5-r04 fragt, ob das Modell eine vierte Generation oder ein steriles Teilchen zulässt \cite{layerv5r04}. Vier Generationsfelder erfüllen die
+Testgleichung aus Abschnitt~\ref{sec:theta12} nur bei gleichen Phasen, nie mit drei Kopien-Phasen; die Drehung der Richtungen bei festem Kern ist
+nur für \(0^\circ\), \(120^\circ\) und \(240^\circ\) ein Automorphismus des Wandprodukts, die Phasensymmetrie hat also die Ordnung drei. Koide nach
+unten gibt kein Teilchen unter dem Elektron oder unter \(m_1\), ein viertes leichtes aktives Neutrino stünde \(136\sigma\) neben der gemessenen Zahl
+der Neutrinos, und eine schwere sequentielle Generation höbe die Higgs-Erzeugung über Gluonfusion um den Faktor \(8{,}6\) (H339, widerlegt;
+Literaturwerte aus dem Gedächtnis, kleinster Abstand \(6\sigma\)). Farblos ist in \(\mathbb C\otimes\mathbb S\) nur der Leptonblock; außer den
+Zuständen der Kopien bleibt allein \(e_8\), die Einheit von Kern und Zeit, und das ist kein Ladungszustand. Ein steriles Neutrino wäre ein neues
+Feld außerhalb des Bestands, und ein Seesaw mit einem Singulett hat Rang eins, wo die drei Massen aus H227 mindestens drei Singuletts verlangen
+(H340, widerlegt). Unter der Lesart \glqq Kopie = Generation\grqq{} (Abschnitt~\ref{sec:theta12}) lässt der Bestand also keine vierte Generation zu;
+die Drei sitzt in der kubischen Abschlussbedingung der Kopien und in der Testgleichung. Die Lesart selbst bleibt gesetzt, und dass es drei
+Generationen gibt, ist nicht hergeleitet.
+
+Runde v5-r03 ordnet die Generationen den Bildräumen zu \cite{layerv5r03}. Jedes Generationsfeld liegt in dem Bildraum, der seine
+Oktonionen-Richtung enthält; der farbige Block ist ein Familien-Dublett mal drei Generationen, und der Generationswechsel \(g\) ist, im
+Dixon-Wörterbuch gelesen, eine Farbdrehung der Ordnung drei (H341, trägt teilweise; die Zuordnung ist exakt, die Lesart nachträglich). Dieselben
+Unterräume lesen die beiden Wörterbücher aber unverträglich, das Wörterbuch der Kopien als Generationen der Leptonen, das Dixon-Wörterbuch als
+Quarks, und in den Sedenionen haben beide nicht zugleich Platz (H342, widerlegt; geprüft ist nur \(\mathbb S\), nicht der Turm). Welches gilt, ist
+offen. Das Register hängt an keinem der beiden; am Wörterbuch der Kopien hängen die Lage der Generationen und H325, am Dixon-Wörterbuch H125, die
+Quark-Tests H328 bis H338 und H340. Zurückgezogen wird dadurch kein Befund.
 
 Keine dieser Runden leitet \(\beta\), eine Masse, einen Mischungswinkel oder \(\Lambda\) her. Gesetzt bleiben die Zahl der Generationen,
 die Definition der Kopie, die Ladungsachse, die Seite der Multiplikation, die Auslese an den Amplituden und jede Skala; angepasst bleibt
@@ -767,6 +892,14 @@ H302 widerlegt (am Maßstab \(M_Z\) \(119{,}58\)\,GeV), der unbegründete Listen
 Flächenschritte (H105) bleibt: Sie benutzt das gemeinsame \(\ell_P\) beider Zählungen, und H304 betrifft nur den älteren Satz außerhalb des
 Registers. Ein Wechsel zu \(\tfrac12\ln3\) hinge an der gesetzten Lesart H102 und bräuchte eine eigene Runde mit Begründung.
 
+Nach v5.8.0 halten die Companion-Runden v5-r01 bis v5-r04 weitere Befunde fest \cite{layerv5r01,layerv5r02,layerv5r03,layerv5r04}. Sie ändern
+keine Zeile und keinen Wert dieses Registers, und sein Stand bleibt der 30.~November 2026. Runde v5-r01 berichtigt einen Beweis und eine
+Spurnormierung im englischen Artikel und gibt dort die Kriterien von H15, H96, H125 und der beiden Zweige von \(\delta_{\rm CP}\) aus dem Register
+wieder, ohne einen Eintrag zu ändern. Festgehalten, aber \emph{nicht registriert}, sind die Vermutung \(K_{\rm Down}=\tfrac34\), \(K_{\rm Up}=\tfrac89\)
+aus H333, die in Spannung steht (Abschnitt~\ref{sec:family-copies-koide}), und das Vorzeichen \(\sin\delta_{\rm CP}<0\) relativ zur Zeitrichtung aus
+H325 unter drei Setzungen (Abschnitt~\ref{sec:handedness-tower}); H125 wird nicht nachjustiert. Die Lesart \(\tfrac12\ln3\) bleibt eine
+Alternativlesart; sie braucht \(s=0\) an der Wand zu M und die eingeschränkte Tauschform (T1), (T2) (Abschnitt~\ref{sec:one-number}).
+
 Heute entscheidet keine Messung einen dieser Tests. Zum Vergleich, ohne Testwert: JUNO 2026 misst \(\sin^2\theta_{12}=0{,}3036\pm0{,}0064\)
 \cite{juno2026}; die Kombination von DESI DR2 mit dem kosmischen Mikrowellenhintergrund begrenzt \(\sum m_\nu\) auf weniger als
 \(64{,}2\)\,meV (95\,\%) \cite{desi-dr2}; PDG~2026 gibt \(m_W=80{,}3625\pm0{,}0077\)\,GeV und \(m_\tau=1776{,}93\pm0{,}09\)\,MeV \cite{pdg}. Die
@@ -826,8 +959,8 @@ geschlossen, und kein Guard ist aufgehoben \cite{companion,layers}.
 OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M und T die Horizontzustände nach verschiedenen Regeln? & Abschnitt~\ref{sec:one-number}\\
 OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; Erkundungen H270 und H274 in diesem Abschnitt\\
 OP3 & Welche Übergänge der Hülle sind zulässig, woher kommen drei Generationen, und was legt Phase und Vorzeichen der Leptonphase fest? & Abschnitte~\ref{sec:charged-multiplicity}, \ref{sec:octant-sign}, \ref{sec:handedness-tower}, \ref{sec:family-copies-koide}, \ref{sec:lepton-phase} und \ref{sec:theta12}\\
-OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-7}, frühere Register in den Anhängen~\ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}\\
-OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}\\
+OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; Vorzeichen relativ zur Zeitrichtung und die zwei Wörterbücher in Abschnitt~\ref{sec:handedness-tower}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-7}, frühere Register in den Anhängen~\ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}\\
+OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}; Zwei-Sonden-Bild in Abschnitt~\ref{sec:two-probes}\\
 C5 & Kann die verbleibende Obstruktion in endlich vielen Schritten exakt null werden, statt nur unter eine Detektorschwelle zu fallen? & nicht behandelt\\
 C6/T2 & Schließen alle Auslesungen zugleich, global und nicht nur lokal? & nicht behandelt; durch Guards gesperrt\\
 \hline
@@ -909,7 +1042,8 @@ Kopplung an den Higgsradius und eine aus Gründen der Kausalität verlangsamte A
 Setzung des Detektors, keine Wahl des Feldes \cite{layers}. Mit dem lichtschnellen Higgsradius von W2 ist die gerichtete Kopplung für keine
 Wahl der Vermittler kausal verträglich, und im Vakuum begrenzen Laborgrenzen der Lorentz-Verletzung sie auf \(g_m^2\lesssim10^{-26}\); ein
 beobachtbarer Kontrast verlangt ein Material. Offen ist damit, ob es einen solchen Vermittler als eigenes Feld gibt; die einzelnen Schritte
-stehen in Anhang~\ref{sec:anhang-b-vermittler}.
+stehen in Anhang~\ref{sec:anhang-b-vermittler}. Das Gedankenexperiment mit zwei Sonden (Abschnitt~\ref{sec:two-probes}) ändert daran nichts: Die
+Lichtablenkung ist mit W1/W2 rechenbar, \(\gamma=1\) aber gesetzt, und die einzige absolute Länge bleibt die Planck-Länge.
 
 Keiner dieser Punkte ist durch die vorliegende Fassung geschlossen. Sie legt offen, an welcher Stelle eine Herleitung ansetzen müsste.
 

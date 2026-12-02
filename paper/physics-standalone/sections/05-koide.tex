@@ -1,6 +1,7 @@
 % Section 5 (group B): Koide as geometry. Sources: Companion thm:koide-triolic (status), rounds v4.10.0-r12, r13.2, r14,
 % r15, r16, r17, r19, r25, r28, r30, r31 (H118), r59; tests from wiki/Vorhersagen-und-Tests.md;
-% after publication: tests H148--H156 (recorded in v4.10.0-r63); lepton phase H213--H236 (v4.10.0-r73, r74); H289--H292, H294 (v4.10.0-r82); H299, H300 (v4.10.0-r84).
+% after publication: tests H148--H156 (recorded in v4.10.0-r63); lepton phase H213--H236 (v4.10.0-r73, r74); H289--H292, H294 (v4.10.0-r82); H299, H300 (v4.10.0-r84);
+% quarks H328--H338 (v5-r02, v5-r04).
 \section{Koide as geometry, not as derivation}
 \label{sec:B-koide}
 
@@ -336,6 +337,59 @@ $m_\beta=8.87$\,meV and $m_{\beta\beta}$ between $1.29$ and $4.00$\,meV for free
 recorded as predictions (Section~\ref{sec:open-predictions}); a measured $\sum m_\nu<58$\,meV or an established inverted ordering would
 refute the picture. The ratio of the two scales is no integer power of a frame number. OP3 and OP4 remain open.
 
+\subsection{The quarks: an unbroken swap and two free angles}
+\label{sec:B-quarks}
+
+For the running quark masses at $\mu=M_Z$ the Koide ratios are $K_d=0.7478\pm0.0011$ and $K_u=0.8876\pm0.0008$ (measured inputs, read in the
+matter frame M; the Up and Down sectors are not identified with the Re and Im sectors of the leptons). Writing $K=(1+\tan^2\theta)/3$, an earlier
+exploration read $K\neq\tfrac23$ as a breaking of the frame swap for the quarks. The tests of Companion layer v5-r02 (H335--H338) put this to the
+field equation $D_\theta$, with the readout $K=\tfrac13+\rho/(6\cos^2\kappa)$ of a lepton-like field with kernel angle $\kappa$ and
+ratio $\rho$ of direction to kernel norm.
+
+\paragraph{What the swap does.} The swaps of the field equation that reflect the kernel at $\pm45^\circ$ (and so fix $K=\tfrac23$ on the lepton
+block) act on each of the three image spaces of the coloured block as exact reflections and commute with the charge: the swap is not broken on
+the quarks. But the axis on the images depends on the copy, and a field and its two copies give three different transferred values of $K$, so
+the transferred $K$ is no quantity on the quark images (H335, \rnd{v5-r02}.1; \Established, partly holds). The product $ab$ of two fields of one
+image space lies in the lepton block and is copy-invariant; for swap-fixed fields $b=\exp(\chi J_c)\,a$, with $J_c$ the complex structure of the
+charge,
+\begin{equation}
+ K_q:=K(ab)=\tfrac13+\frac{\tan^2\chi}{6\cos^2(t/2)} ,
+ \label{eq:B-Kq}
+\end{equation}
+where $\chi$ is the relative charge phase and $t$ the flow parameter of $G$ (H336, H337; \rnd{v5-r02}.3--.5; derived under the set reading ``$K$
+at the product of two fields''). The swap acts on $t/2$ and leaves $\chi$ fixed; $D_\theta$ contains $G$ and not $J_c$, so no computation on the
+field equation as it stands fixes $\chi$ (in substance a negative answer). At $t/2=45^\circ$, $\chi$ is the angle $\theta$ above (Down
+$48.11^\circ$, Up $52.21^\circ$, leptons $45^\circ$). A second swap $\rho\mapsto1/\rho$, which exchanges kernel and direction, exists in the stock
+(twelve maps), but it acts alike on the lepton block and on the quark products, only as a quarter turn on the quark fields, and it is no symmetry
+of $D_\theta$ (H338, \rnd{v5-r02}.6; \Refuted{} by the rule fixed in advance: a renaming).
+
+\paragraph{Where the open choice sits.} $K=\tfrac23$ needs $\kappa=45^\circ$, bound by the swap, \emph{and} $\rho=1$, which is set through the
+start field of the copy model; the exchange of kernel and direction is the original postulate ``equal norm of trace and off-diagonal part''
+(H155--H158; found after the fact). ``Why do the quarks deviate'' is therefore the same question as ``why is $\rho=1$ for the leptons'', and the
+stock answers neither. Two measured numbers at the start, two free angles $\chi_d$, $\chi_u$ at the end; nothing was fitted, and the author
+stopped the strand on 2~December 2026 (\rnd{v5-r02}).
+
+\paragraph{Mirror and couplings (H328--H331, \rnd{v5-r04}.19--.22).} Right multiplication by a coloured unit maps the lepton block onto each of
+the three image spaces and reverses the family \Established{} (H328, partly holds): in this structure the quarks are ``leptons without kernel''.
+Three translations of ``light couples two sectors'', all chosen by the tester because the stock gives none, do not give the quark masses: seven
+couplers of a readout and its mirror image ($0$ hits of $448$; H329), a coupling term $gR(n_k)$ in the generator, which reaches $K$ only up to
+$0.81$ and never $K_u$ (H330, \Refuted), and inputs $E$, $B$ in the generator, which reach both sectors with two free numbers per sector, a
+renaming of $(K,\delta)$ without prediction (H331). The number of free quantities never fell below the number of measured values without the
+model failing.
+
+\paragraph{A dated conjecture (H333, \rnd{v5-r04}.24).} Written down on 1~December 2026 and \emph{set}, read off the data and motivated after
+the fact (the place was already noted in the earlier exploration):
+\begin{equation}
+ K_{\rm Down}=\tfrac34,\qquad K_{\rm Up}=\tfrac89\qquad(\overline{\rm MS}\ \text{masses at}\ \mu=M_Z).
+ \label{eq:B-quark-conjecture}
+\end{equation}
+With FLAG quark masses and the running of Huang and Zhou the measured values are $K_{\rm Down}=0.74889\pm0.00046$ ($z=-2.40$) and
+$K_{\rm Up}=0.88743\pm0.00096$ ($z=-1.53$), $p=0.017$: \emph{tension} by the rule fixed in advance; in six cross-computations both values lie below
+the conjecture. It requires $m_u/m_d=0.555\pm0.029$ and $m_t/m_c=278.7\pm0.5$ at $M_Z$, and it is decided anew with the same rule once one of
+the two uncertainties is halved, at the latest on 31~December 2030; $\tfrac34$, $\tfrac89$ and $M_Z$ are not readjusted. No mechanism was found:
+in the stock Up and Down differ only by the charge, and the exact line $T=1-t/5$ (with $T=1/(3K-1)$ and $t=0,1,2$ for leptons, Down, Up) is the
+same information in shorter form (H332, H334; explorations). The conjecture is not in the register of version 1.4.0.
+
 \subsection{Tests that ground the result}
 \label{sec:B-koide-tests}
 
@@ -348,7 +402,8 @@ Bargmann phase is rigid in the carrier geometry and stays at the spin-one value 
 sphere, as in the core reading, escapes it (\rnd{r28}.2). The orientation tests H115--H118 are summarised above (\rnd{r30}, \rnd{r31}); the lepton
 phase tests H213--H236 are those of Section~\ref{sec:B-lepton-phase} (\rnd{r73}, \rnd{r74}), H245 that of the branch sign (\rnd{r76}),
 H273, H279 those of separate sector angles (\rnd{r81}), H289--H292, H294 those of the complex language and of the spread (\rnd{r82}), and
-H299, H300 those of the parities and of the orbit reading of the generations (\rnd{r84}).
+H299, H300 those of the parities and of the orbit reading of the generations (\rnd{r84}); H328--H338 are those of the quarks
+(Section~\ref{sec:B-quarks}; \rnd{v5-r02}, \rnd{v5-r04}).
 
 \paragraph{Summary of the section.}
 \Established: $K=(1+2\rho^2)/3$; three states with overlap $\tfrac12$ give $K=\tfrac23$ for every phase, with
@@ -360,4 +415,6 @@ swap symmetry $J$; H149, H155, H156), the bend to
 $\varphi=\tfrac23$ (equivalently the core size, OP1), the orientation, and a charged carrier with three generations, and the
 lepton angle $\varphi_\ell=0.0395773$, a measured input (Section~\ref{sec:B-lepton-phase}); the branch sign is a consequence of
 $\sqrt m\ge0$ and $\hat N$ real. The
-Koide relation is described, not derived; OP3 remains open.
+Koide relation is described, not derived. For the quarks the swap of the field equation is not broken; their deviation from $\tfrac23$
+becomes two free charge phases, and the dated conjecture $K_{\rm Down}=\tfrac34$, $K_{\rm Up}=\tfrac89$ is set and in tension
+(Section~\ref{sec:B-quarks}). OP3 remains open.

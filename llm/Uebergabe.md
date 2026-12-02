@@ -1,5 +1,18 @@
 # Übergabe: Stand der letzten Sitzung
 
+## Nachtrag vom 02.12.2026 (Thread „Companion-Runde zu H341 bis H354 schreiben“, Buchführung)
+
+- **Companion-Runden v5-r03 und v5-r04 (PR #587 gemergt als fd20ac3c, 02.12.2026).** Auftrag Autor „halten den jetzigen stand mal fest“
+  + Entscheidungskarte „Ja, danach als v5-r04“. v5-r03 (`sec:v5-r03-time-probes-ring`, Ordner `notes/research/v5_r03_zeit_sonden_ring/`):
+  H341–H346, H348–H354, Idee I8, zwei Ring-Erkundungen, Grafik `sources/research/figures/v5-r03-ring-gluings.pdf`; eine Berichtigung
+  (H325 keine „zweite Stütze“ von H125 im selben Bild). v5-r04 (`sec:v5-r04-hc-time-mirror`, Ordner `notes/research/v5_r04_hc_zeit_spiegel/`):
+  H311–H334, H339, H340; Berichtigungen zu H311 (s = 0 statt „einseitig“) und zur Herkunft der Vermutung H333. Register v5.8.0 und H125
+  unverändert. Jeder Test bis H354 steht jetzt in einer Runde, außer H347 (Thread „Vorzeichen“). **Nächste Runde: v5-r05.**
+- **Artikel (PR #588):** Preprint als „Entwurf nach Fassung 0.7.0“ (95 S., neuer Abschnitt 4.5 Zwei Sonden mit Ring-Grafik, Anhang D.1
+  „Nächste Fassung (in Vorbereitung) gegenüber 0.7.0“) und „One Object, Three Frames“ Arbeitsrevision nach 1.4.0 (75 S., Abschnitt 7 „Two probes“
+  mit Abbildung F11, Anhang C erweitert) auf Stand v5-r04. QAM-Paper 1.1.0 physikalisch nicht betroffen (nur Werkzeugseite: typisierte
+  MCP-Werkzeuge, RUN_QTAPE). Versionen, DOIs, Register unverändert. Übersicht seit v5.8.0: Projektdatei `aenderungen-seit-v5-8-0/`.
+
 ## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
 
 - **H345 (k572, k572b, k572c; Vorab 54ff519 + Nachtrag e70b6fe, teilweise nicht blind; PR #574 gemergt, 02.12.2026; Thread „Vorzeichen“):
