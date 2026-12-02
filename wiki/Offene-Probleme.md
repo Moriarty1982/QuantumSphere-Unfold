@@ -1033,6 +1033,10 @@ In der reellen Skizze ist 45° Konvention. φ = 2,27° folgt nicht; eine Abweich
 
 ## OP5: kosmologische Konstante und Vakuumbilanz
 
+**Schwingungen im Spalt, H351 (02.12.2026; trägt, überwiegend nicht blind):** Planck-Spalt und elektroschwache Frequenz von M (H301) liegen 17
+Größenordnungen auseinander (ω·ε ≈ 4·10⁻¹⁸); eine Casimir-Brücke unter der Cassini-Schranke bräuchte einen elektroschwachen Spalt (8·10⁻¹⁸ bis
+3·10⁻¹⁶ m) (k578, Gegenprobe k578b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/schwingungen_spalt_h351/Ergebnis_H351_Schwingungen_im_Spalt.md)
+
 **Casimir-Brücke an der Naht, H350 (02.12.2026; widerlegt, teilweise nicht blind):** Planck-Spalt (H304) und Feldmasse aus M (H301) zugleich
 geben eine Austauschstärke 10⁻³–0,6, weit über Cassini; zulässig erst ab ω·ε ≥ 14 (m₀); gleiche Planck-Spalte von beiden Seiten brauchen einen
 Zusatzschub η = ½ artanh(β_sym²), den J nicht enthält (k577, Gegenprobe k577b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/Ergebnis_H350_Casimir_Bruecke.md)
