@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### OP1 · Spinpartner der HC-Ablesung
+
+Die beiden Extremalmoden aus H365 haben je einen unteren Partner desselben Kugelgrades. Ein Spinwechsel mit anschließender Projektion liefert ihn. Zwischen den Partnern liegen zwei Einheiten geometrischer G-Ladung. Eine ladungserhaltende HC-Wirkung kann sie deshalb nicht vertauschen. Eine gleiche Ablesung beider Zweige würde den kubischen Dirac-Zusatz festlegen. Diese Ableseregel bleibt offen. [Erkundung](../notes/research/hilbert_shift_felder_2026_11_24/hc_portterm_h366/Erkundung_Spinpartner.md)
+
 ### H366 · Liefert der HC den Zusatz im Dirac-Quadrat? (02.12.2026)
 
 Im Kopienfeld trägt der Kern gegenüber den Richtungen exakt eine Einheit mehr im Betrag des Erzeugers G (3/2 gegen 1/2). Die signierten Tiefenschritte erhalten die Sektoren. Ein Querimpuls im vollen Dirac-Symbol koppelt den Kern an zwei Richtungen, mit Rückkehrterm |p⊥|² C. Für eine Kopplung an die Kugelmoden fehlen die Abbildung der Träger und die relative Normierung. S2 bleibt gesetzt, OP1 offen. [Ergebnis H366](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_portterm_h366/Ergebnis_H366.md)
