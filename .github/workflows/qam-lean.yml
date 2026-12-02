@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: qam
+          sparse-checkout: |
+            qam
+            .github/actions
       - name: No sorry, admit or native_decide
         run: |
           if grep -rnE '\b(sorry|admit|native_decide)\b' qam/lean/QAM qam/lean/QamCheck.lean; then
