@@ -1,7 +1,7 @@
 # v5-r07: Tiefe als Logarithmus, Wand zu M und Kern; eine Massenwand von G in der Feldgleichung (H368–H376)
 
-Runde ohne eigene Rechnung. Entscheidung des Autors vom 02.12.2026 (Karte „Ruhen, H368–H376 als v5-r07“). Register v5.9.0 unverändert,
-Seed-Liste unverändert (7 Zahlen, 2 Bits, 11 Setzungen). Rundentext: `rounds/v5_r07_round.tex` (Label `sec:v5-r07-depth-wall-kernel`).
+Runde ohne eigene Rechnung. Entscheidung des Autors vom 02.12.2026 (Karte „Ruhen, H368–H376 als v5-r07“). Register v5.9.0 unverändert.
+Seed-Liste ebenfalls unverändert (7 Zahlen, 2 Bits, 11 Setzungen). Rundentext: `rounds/v5_r07_round.tex` (Label `sec:v5-r07-depth-wall-kernel`).
 
 | Teile | Tests | Inhalt | Urteile |
 |---|---|---|---|
