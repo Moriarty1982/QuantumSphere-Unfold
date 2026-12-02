@@ -118,3 +118,21 @@ Ideen des Autors oder aus Sitzungen, die nicht jetzt verfolgt werden, aber wiede
   2. Eine Regel für die Zeit je Kaskadenschritt oder für die Übersetzung Fluss → Dichte, die aus der Struktur folgt und nicht gesetzt ist.
   3. Q1 oder Q2 liefert einen Vermittler mit eigenem Zustand und eigener Skala.
 - **Stand:** am 23.11.2026 auf Autorwunsch („jetzt weg b“) aufgenommen: Runde v4.10.0-r57, H124. Attraktor β² genau für ε = 3; an DESI DR2 BAO nicht ausgeschlossen (p = 0,072), aber Ω_M heute ≈ 0,50, Δχ² = 7,87 gegen ΛCDM. Offen: CMB, SN, Wachstum; blinder Test an DESI DR3 möglich.
+
+## I8: Casimir-Brücke an der Naht der Lichtlinie als Austauschterm der zwei Arme
+- **Herkunft:** Autor, 02.12.2026, 09:17–09:21 MEZ, im Gedankenexperiment „Zwei-Sonden-Bild der Gravitation“ (H344, H346, H348, H349): „wir können die
+  enden so nah aneinander bringen, dass der casimir effekt evtl. eintritt und eine brücke schafft“; „wenn der auf der ebene abstoßend wirkt, dürfte er
+  aus den nicht extremen gesehen austauschend wirken“; „halte das mal so fest und lass uns dann nach ideen für eine skala suchen“.
+- **Inhalt:** Die x³-Lichtlinie läuft auf die Maxima der Achsen zu; ein Schub zum Gegenpunkt von P bringt ihre Enden bis auf ε ≈ e^(−2η) zusammen
+  (Bild `../gedankenexperiment_proben_2026_11_26/bilder_zwei_sonden/naht_epsilon_bild.png`), ganz schließen nur im Grenzfall (P ist kein Frame).
+  Im Spalt soll der Casimir-Effekt (nicht der Casimir-Operator der Zählregel) eine Brücke bilden. Mit der Spinor-Klebung aus H349 (antiperiodisch)
+  ist die Casimir-Energie positiv, an der Naht also abstoßend; von innen (aus den Frames R, M, T) gelesen wäre das ein Austausch, wie die Pauli-
+  Abstoßung bei Fermionen eine Austauschwechselwirkung ist. Kandidat für den „winzigen Austauschterm im Vakuum“ aus Idee 1 vom 26.11.2026 (H344),
+  ohne freie Kopplung.
+- **Vorwissen (nicht nachgerechnet):** masseloses Feld auf einem Ring der Länge L: periodisch E = −π/(6L), antiperiodisch +π/(12L) (ħ = c = 1).
+- **Offen:** eine Länge (ε auf der Sphäre ist dimensionslos; r56, H283); Rechnung H350 (Casimir-Energie der Schleife mit Spalt für beide Klebungen,
+  Übertragung in die Sicht von M, Vergleich mit Cassini α² < 3,4·10⁻⁵ und r50/H120c g_m² ≲ 8,6·10⁻²⁷).
+- **Auslöser:**
+  1. Eine Skala für den Spalt oder die Arme, die nicht gesetzt ist (Suche begonnen 02.12.2026).
+  2. Der Autor gibt H350 frei.
+- **Stand:** festgehalten (02.12.2026), nicht gerechnet.
