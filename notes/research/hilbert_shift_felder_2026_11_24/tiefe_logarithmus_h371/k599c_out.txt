@@ -1,0 +1,11 @@
+(* Ausgabe von k599c_wandalgebra.wl, Wolfram-MCP-Evaluator, 02.12.2026. Im ersten Lauf fehlte Zeile c4 (Tippfehler: Komma
+   zu viel im Aufruf); c4 einzeln nachgerechnet, Skript berichtigt. *)
+c1: [D,P] = -P, [D,K] = K, [P,K] = 2D in 2x2-Darstellung = {True, True, True}
+c2: Wandalgebra: j^2, i^2, m2^2 (Spiegel, Verdrehung, zweiter Spiegel = j.i) = {{{1, 0}, {0, 1}}, {{-1, 0}, {0, -1}}, {{1, 0}, {0, 1}}, True}
+c3: D = j/2, P+K = -i, P-K = m2, P = (m2 - i)/2 = {True, True, True, True}
+c4: u^2 (X^2 = u^2 * 1) fuer D, P, P+K, P-K = {1/4, 0, -1, 1}
+c4: X^2 skalar? = True
+c5: Killing 4 Tr(X^2) = 8 u^2: D, P, P+K, P-K = {2, 0, -8, 8}
+c6: Fluss exp(s D): Spiegel-Lesart e^{+-s/2}; exp(s P) = 1 + s P (Null-Lesart, linear); exp(s(P+K)) periodisch = {{{E^(s/2), 0}, {0, E^(-1/2*s)}}, {{1, 0}, {s, 1}}, {{Cos[s], -Sin[s]}, {Sin[s], Cos[s]}}}
+c7: Kern-Streckeigenwerte unter dem Feld (w = 3/2): wachsend m + 3/2, abfallend -m - 2 + 3/2; Summe = 1
+c7: mit Lesart w = 1: Summe = 0

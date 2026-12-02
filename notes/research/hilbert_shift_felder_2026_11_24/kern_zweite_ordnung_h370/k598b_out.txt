@@ -1,0 +1,15 @@
+Nullraum: numerisch per SVD (Toleranz 1e-9); Raenge per matrix_rank (Toleranz 1e-8)
+kleinster nicht verschwindender Singulaerwert (Gap oben) = 2.000e+00, groesster 'Null'-Singulaerwert = 0.000e+00
+Raenge (Loesungen, Kern wachsend, Kern abfallend, Richtungen wachsend, Richtungen abfallend) je n ueber alle 35 Tripel:
+  n = 0: Menge = [(16, 2, 8, 14, 16)]  erwartet (16, 2, 8, 14, 16)  uebereinstimmend: True  | Kernraenge 2(m+1)^2: wachsend m=n: 2, abfallend m=n+1: 8
+  n = 1: Menge = [(48, 8, 18, 48, 48)]  erwartet (48, 8, 18, 48, 48)  uebereinstimmend: True  | Kernraenge 2(m+1)^2: wachsend m=n: 8, abfallend m=n+1: 18
+  n = 2: Menge = [(96, 18, 32, 96, 96)]  erwartet (96, 18, 32, 96, 96)  uebereinstimmend: True  | Kernraenge 2(m+1)^2: wachsend m=n: 18, abfallend m=n+1: 32
+  n = 3: Menge = [(160, 32, 50, 160, 160)]  erwartet (160, 32, 50, 160, 160)  uebereinstimmend: True  | Kernraenge 2(m+1)^2: wachsend m=n: 32, abfallend m=n+1: 50
+Harmonische Komponenten (Laplace = 0, Grad >= 2, beide Aeste, alle Komponenten, 35 Tripel):
+  n = 0: wachsend (Grad 0) nicht noetig (Grad<2), abfallend (Grad 1) geprueft: True
+  n = 1: wachsend (Grad 1) nicht noetig (Grad<2), abfallend (Grad 2) geprueft: True
+  n = 2: wachsend (Grad 2) geprueft, abfallend (Grad 3) geprueft: True
+  n = 3: wachsend (Grad 3) geprueft, abfallend (Grad 4) geprueft: True
+Kelvin t=(1,2,3), n=1: max |D psi~| = 1.528e-08, max |psi~| = 4.049e-01, relativ = 3.775e-08
+Homogenitaet Kernkomponenten (Indizes 0, 8): f(2x)/f(x) in [0.062500, 0.062500], Anzahl 40, Soll 2^-(n+3) = 0.062500, max Abweichung = 0.00e+00
+Gewicht aus Exponenten m und -m-2: 1; aus n und -n-3: 3/2
