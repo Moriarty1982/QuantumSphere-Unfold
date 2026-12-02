@@ -1,0 +1,59 @@
+A: Sanity: e1*e2 = e3? 1.0  e1*e1 = -1.0  |e_i e_j| = 1 fuer alle i,j: True
+A: L8^T L8 = 1: True ; L8^2 = -1: True
+A: Lambda symmetrisch: True ; Lambda = 1/2 + J: True ; max|Lam - Lam^T| = 0.00e+00
+A: Eigenwerte Lambda (sortiert): [-0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5  1.5  1.5]
+A: Vielfachheiten: 3/2 x2, -1/2 x14
+A: Lambda e0 = 3/2 e0: True ; Lambda e8 = 3/2 e8: True
+A: Eigenraum 3/2 = span{e0,e8}: True
+A: J symmetrisch: True ; Spur Lambda = -4 (erwartet 3-7=-4)
+
+B: Methode: Riccati-Schiessverfahren (mpmath, 22 Stellen) auf voller Geraden, Randstart d/2+28 (Kern) bzw. d/2+40 (Richtungen); Startwert FD h=0.02.
+B: Pruefung einfache Nullstelle (Vorzeichenwechsel bei E(1+-1e-4)): True
+B: mu=1 d=1..10 E_K (Riccati)  = {0.545475586255, 0.0519784330503, 0.00308388438496, 0.000158481626624, 7.92829606058e-06, 3.9499555687e-07, 1.96675217854e-08, 9.79200838766e-10, 4.87516242513e-11, 2.42720102431e-12}
+B: mu=1 d=1..10 E_K (FD h=.02) = {0.54544774, 0.051943113, 0.003045105, 0.00011879896, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12}
+B: mu=1 d=1..10 E_A (Riccati)  = {0.148407766569, 0.0591517455639, 0.0214433015988, 0.00769145538286, 0.00278076338815, 0.00101327143942, 0.000371009602303, 0.000136188768425, 5.00523134311e-05, 1.84054721156e-05}
+B: mu=1 d=1..10 E_A (FD h=.02) = {0.14840601, 0.059148483, 0.021440028, 0.0076883903, 0.0027778159, 0.0010103743, 0.00036813235, 0.00013331923, 4.7185754e-05, 1.5540056e-05}
+B: relative Abweichung E_K gegen Wolfram, je d: {5.16e-05, 1.35e-04, 9.69e-04, 2.23e-03, 3.62e-03, 5.02e-03, 6.44e-03, 7.86e-03, 9.28e-03, 1.07e-02}
+B: relative Abweichung E_A gegen Wolfram (B', Rand d/2+30), je d: {8.19e-06, 4.55e-06, 2.95e-05, 7.18e-05, 1.20e-04, 1.70e-04, 2.21e-04, 2.73e-04, 3.25e-04, 3.77e-04}
+B: max rel. Abw. E_K = 1.069e-02 ; E_A = 3.767e-04
+B: Schwerpunkt Kern-Fast-Nullmode (FD-Eigenvektor)       = {0.529, 0.963, 1.486, 1.997, 2.500, 3.000, 3.500, 4.000, 4.500, 5.000}  Wolfram: {0.529, 0.963, 1.486, 1.997, 2.500, 3.000, 3.500, 4.000, 4.500, 5.000}
+B: Schwerpunkt Richtungs-Fast-Nullmode (FD-Eigenvektor)  = {-1.102, -1.365, -1.716, -2.122, -2.566, -3.034, -3.517, -4.008, -4.504, -5.002}  Wolfram: {-1.102, -1.365, -1.716, -2.122, -2.566, -3.034, -3.517, -4.008, -4.504, -5.002}
+B: Kern sitzt am Antikink (+d/2): True ; Richtungen am Kink (-d/2): True
+B: lokale Exponenten Kern      = {2.3508292, 2.8246389, 2.9683066, 2.9952005, 2.9993189, 2.9999059, 2.9999871, 2.9999983, 2.9999998}
+B: lokale Exponenten Richtungen= {0.91985756, 1.0146938, 1.0253023, 1.0173845, 1.0095413, 1.0047115, 1.002186, 1.0009732, 1.0004207}
+B: Verhaeltnis Kern/Richtungen = {2.5556448, 2.7837353, 2.895055, 2.9440201, 2.9709718, 2.9858382, 2.9934434, 2.9970815, 2.9987382}
+B: Wolfram Exponenten Kern/Richt.: {2.3509129, 2.8254718, 2.9695694, 2.9965793, 3.0007212, 3.0013125, 3.0013944, 3.0014055, 3.001404} {0.91985392, 1.0147187, 1.0253446, 1.0174327, 1.0095916, 1.0047626, 1.0022376, 1.001025, 1.0004727}
+B: max Abweichung lokale Exponenten gegen Wolfram: Kern 1.41e-03, Richtungen 5.19e-05
+B: Fit ln E = a - kappa d (d=6..10, Kleinste Quadrate): Kern a=3.2555064 kappa=2.9999767 ; Richtungen a=-0.88433173 kappa=1.0019742 ; kappa_K/kappa_A = 2.9940659
+B: Wolfram-Fit: Kern 3.258933 - 3.001383 dd ; Richtungen -0.884192 - 1.002026 dd ; Verhaeltnis 2.995315
+
+B: mu=2 d=2..5: E_K = {0.01558691673, 5.240458907e-05, 1.350851741e-07, 3.365991773e-10}  E_A = {0.06527886715, 0.009670905609, 0.001335559141, 0.0001814513646}
+B: mu=2 rel. Abw. gegen Wolfram: E_K 7.36e-03, E_A 2.61e-04
+B: mu=2 lokale Exponenten Kern = {5.695193, 5.9608439, 5.9947679} (erwartet -> 6); Richtungen = {1.9095464, 1.9797719, 1.9961177} (erwartet -> 2); Verhaeltnis = {2.9824847, 3.0108741, 3.0032137}
+
+C: Methode: Riccati doppelter Genauigkeit (DOP853 rtol 1e-13) + brentq in E; Wurzelsuche in d mit brentq.
+C: Kontrolle E_dbl gegen mp (d=1..4, K und A), max rel. Abw. = 4.87e-09
+C1: d* = 1.921788795  E dort = 0.06390147301 (K), 0.06390147301 (A);  Wolfram d*=1.921728632 E=0.06390501152
+C1: Lesungen 1/2 ln(E_A/E_K)/d* = 2.37e-14 ; 1/2 ln(lnE_K/lnE_A) = 1.67e-14 (beide 0 am Schnittpunkt per Konstruktion; Korridor [0.549074,0.549784] verfehlt)
+C2: d* = 1.366627902, E_K = 0.25, E_A = 0.1082575017 ; Lesungen: -0.306209266, -0.2361662538
+C2: Wolfram:  d* = 1.36662259, E_A = 0.108257544 ; Lesungen: -0.3062103131, -0.2361661658
+C2: rel. Abw.: d* 3.89e-06, E_A 3.91e-07, Lesung1 3.42e-06, Lesung2 3.73e-07
+C2: beide Lesungen negativ -> Korridor [0.549074,0.549784] verfehlt: True
+C3: q(d)=ln E_K/ln E_A, d=1..10 = {0.31769572, 1.045719, 1.5046979, 1.7975574, 1.9957541, 2.1385509, 2.2463176, 2.3304339, 2.397821, 2.4529597}
+C3: Wolfram                      = {0.3177214, 1.0457652, 1.5049383, 1.7979892, 1.9963268, 2.1392251, 2.2470672, 2.3312416, 2.3986747, 2.4538506}  max rel. Abw. 3.63e-04
+C3: 1/2 ln q = {-0.57333061, 0.022352331, 0.20429607, 0.29321438, 0.34551099, 0.38006423, 0.40464612, 0.42302724, 0.4372802, 0.44864767} ; Wolfram: {-0.5732902, 0.022374414, 0.20437595, 0.29333448, 0.34565444, 0.38022182, 0.40481294, 0.42320051, 0.4374582, 0.44882923}  max Abw. 1.82e-04
+C3: q = 3 exakt auf d=1..10 erreicht? False ; max q = 2.45296 bei d = 10
+C3: q(d) monoton wachsend auf d=1..10: True ; Korridor in d=1..10 erreicht: False
+C3: Asymptotik aus Fit: q(d) = (aK - kK d)/(aA - kA d) -> kK/kA = 2.9940659 ; 1/2 ln(kK/kA) = 0.54831614
+C3: q(10) aus Fit = 2.4526853 (Wolfram 2.453576)
+C3: Fit erreicht Korridor-Untergrenze (q >= exp(2*0.549074) = 2.9986075)? q_inf=2.9940659 -> nein (Grenzwert liegt darunter)
+C3: mit exakten Exponenten 3 und 1 (Fit-Konstanten aK, aA): q(d) = 3 - (aK-3aA)/(d-aA); aK-3aA = 5.9085; Korridor-Untergrenze erst ab d = 4242.07 (Wolfram 4244.2344)
+C3: q = 3 nie bei endlichem d (aK != 3 aA): True
+
+D: Einzelwand W = lam tanh x, H = -d^2 + lam^2 tanh^2 + lam sech^2 = -d^2 + lam^2 - lam(lam-1) sech^2
+D: lam=+1.5: lam(lam-1) = 0.75 ; Identitaet punktweise: True ; Residuum sech^(1/2): 2.65e-23 ; Energie lam^2-1/4 = 2 ; Schwelle lam^2 = 2.25 ; Abstand zur Schwelle 1/4
+D: lam=-0.5: lam(lam-1) = 0.75 ; Identitaet punktweise: True ; Residuum sech^(1/2): 6.62e-24 ; Energie lam^2-1/4 = 0 ; Schwelle lam^2 = 0.25 ; Abstand zur Schwelle 1/4
+D: FD (L=40, h=0.01) lam=+1.5: tiefste vier Eigenwerte = [1.99999928 2.25588457 2.25689107 2.27358209] ; Erwartung: gebundener Zustand 2, dann Kontinuum ab 2.25
+D: FD (L=40, h=0.01) lam=-0.5: tiefste vier Eigenwerte = [-7.16152745e-07  2.55884568e-01  2.56891075e-01  2.73582090e-01] ; Erwartung: gebundener Zustand 0, dann Kontinuum ab 0.25
+D: Pöschl-Teller nu(nu+1) = 3/4 -> nu = 1/2, genau ein gebundener Zustand (nu < 1):  0.5
+D: gleiche Muldentiefe fuer lam=3/2 und -1/2 (lam(lam-1) = 3/4 beide):  True
