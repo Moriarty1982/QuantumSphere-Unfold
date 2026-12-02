@@ -2,6 +2,10 @@
 
 ## Nachtrag vom 01.12.2026 (Thread „δ_CP und Zeitrichtung“, nur Buchführung; die Abschnitte darunter sind älter)
 
+- **H341 (k568, k568b; Vorab 607d627, teilweise nicht blind; PR #570 gemergt, 02.12.2026; Thread „Vorzeichen“): trägt teilweise.** Abbildung
+  zwischen Kopien- und Familien-Wörterbuch: farbiger Block = (Familien-Dublett) × (drei Generationen), Generation = Bildraum aus H328, g
+  vertauscht mit der Familie; S1 folgt nicht (H125 und H325 stehen in zwei verschiedenen Wörterbüchern); nachträglich g ∈ su(3)_c. Weggabel
+  beim Autor (Empfehlung: Strang Vorzeichen anhalten). Ordner `.../generation_bildraum_h341/`. **Nächste freie Nummern: H342, k569.**
 - **H326 (k553, k553b; Vorab 4708265b, teilweise nicht blind; PR #552 gemergt): trägt teilweise.** Blockvorzeichen von H125 ist exakt
   Σ = T₇T₈T₁₅ (dreimal „L gegen R“, nur für die sieben Tripel durch e₈); Familie dreht längs des Flusses von G mit −2 (Leptonen) und +1
   (Quarks); Seite R folgt nur für Leptonen; S1 bleibt gesetzt. Ordner `notes/research/hilbert_shift_felder_2026_11_24/s1_zeiteinheit_h326/`.
