@@ -1,5 +1,12 @@
 # Forschungsstand
 
+### OP1: Wählt G auf der Sphäre genau zwei Moden je Stufe aus? (02.12.2026, Test H363/k591)
+**Trägt teilweise** (Vorab de8bd1f0; Abzählung nicht blind, Mustertabelle und Zählungen blind; Python und Wolfram stimmen überein, eine Wolfram-Zeile lief nicht durch). Auftrag des Autors nach H362: „weiter“.
+- Der Erzeuger G = −½L(e) − R(e) der Feldgleichung bewegt die Einheitssphäre der Wandalgebra. Seine Ladungen: 3/2 einfach (Kern-Ebene span{1, e}), ½ für die Richtungen. Auf jeder Stufe k haben genau zwei Moden die größte Ladung 3k/2: die k-te Potenz der Kern-Koordinate und ihr Konjugiertes. Das gilt in Dimension 4, 8 und 16 und in allen 14 Wandmustern mit Verdrehung.
+- Das Gewicht 2 hat damit einen Träger, der keinen von Hand gewählten Faser-Sektor braucht. Es hängt aber nicht an der Hand von G: Die gespiegelte Gewichtung 1 : ½ gibt dieselbe Auswahl. Nötig ist nur, dass Links- und Rechtsmultiplikation gleichsinnig eingehen; eine einseitige Multiplikation gibt viele Moden.
+- Fläche und Auswahl passen nur auf der S³ (Dimension 4) zusammen. Dieselbe Zählung auf S⁷ gibt β = 0,5854, auf S¹⁵ 0,6061, beide außerhalb des Fensters.
+- Gesetzt bleiben die Regel, dass nur die extremalen Moden zählen, und dass M auf der Stufe HS(2) zählt. Seed-Liste: Zahl gleich. Register unverändert, OP1 offen. Die Notiz enthält die Bilanz der Setzungen H360 bis H363. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Ergebnis_H363_Gewicht_Zwei_G.md)
+
 ### OP1: Trägt die Sphäre des Modells die Spin-Leiter der Zählregel? (02.12.2026, Test H362/k590)
 **Trägt teilweise** (Vorab 237d8813; Eigenwerte nicht blind, Zählungen und Auswahl der Moden blind; Python und Wolfram stimmen überein). Auftrag des Autors nach H361: was das Modell für höhere Spins braucht und ob es sie braucht.
 - Die Hopf-Sphäre S³ der Stufe HS(2) trägt als Raum von Feldmoden alle Spins j = ½, 1, 3/2, … ohne Ende. Der Laplace-Operator hat auf Stufe k = 2j den Eigenwert k(k+2) mit (k+1)² Moden; die Wurzel, auf die tiefste Mode normiert, ist exakt die Casimir-Fläche des Registers.

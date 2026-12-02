@@ -1,0 +1,90 @@
+=== Teil A: G im Standardmuster (alle Verdrehungen, g = -1) ===
+Dimension 4: |G + G^T| = 0.0e+00; Ladungen |q| = [np.float64(0.5), np.float64(1.5)]; mit Vorzeichen (bezogen auf L(e)) = [np.float64(-1.5), np.float64(0.5)]
+  k=1: groesste Ladung 1.5 (3k/2 = 1.5), Zahl extremaler Moden = 2; direkt auf 4 harmonischen Polynomen: 1.5000, Vielfachheit 2
+  k=2: groesste Ladung 3.0 (3k/2 = 3.0), Zahl extremaler Moden = 2; direkt auf 9 harmonischen Polynomen: 3.0000, Vielfachheit 2
+  k=3: groesste Ladung 4.5 (3k/2 = 4.5), Zahl extremaler Moden = 2; direkt auf 16 harmonischen Polynomen: 4.5000, Vielfachheit 2
+  k=4: groesste Ladung 6.0 (3k/2 = 6.0), Zahl extremaler Moden = 2; direkt auf 25 harmonischen Polynomen: 6.0000, Vielfachheit 2
+  k=5: groesste Ladung 7.5 (3k/2 = 7.5), Zahl extremaler Moden = 2; direkt auf 36 harmonischen Polynomen: 7.5000, Vielfachheit 2
+Dimension 8: |G + G^T| = 0.0e+00; Ladungen |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)]; mit Vorzeichen (bezogen auf L(e)) = [np.float64(-1.5), np.float64(0.5), np.float64(0.5), np.float64(0.5)]
+  k=1: groesste Ladung 1.5 (3k/2 = 1.5), Zahl extremaler Moden = 2; direkt auf 8 harmonischen Polynomen: 1.5000, Vielfachheit 2
+  k=2: groesste Ladung 3.0 (3k/2 = 3.0), Zahl extremaler Moden = 2; direkt auf 35 harmonischen Polynomen: 3.0000, Vielfachheit 2
+  k=3: groesste Ladung 4.5 (3k/2 = 4.5), Zahl extremaler Moden = 2; direkt auf 112 harmonischen Polynomen: 4.5000, Vielfachheit 2
+  k=4: groesste Ladung 6.0 (3k/2 = 6.0), Zahl extremaler Moden = 2
+  k=5: groesste Ladung 7.5 (3k/2 = 7.5), Zahl extremaler Moden = 2
+Dimension 16: |G + G^T| = 0.0e+00; Ladungen |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)]; mit Vorzeichen (bezogen auf L(e)) = [np.float64(-1.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5)]
+  k=1: groesste Ladung 1.5 (3k/2 = 1.5), Zahl extremaler Moden = 2
+  k=2: groesste Ladung 3.0 (3k/2 = 3.0), Zahl extremaler Moden = 2
+  k=3: groesste Ladung 4.5 (3k/2 = 4.5), Zahl extremaler Moden = 2
+  k=4: groesste Ladung 6.0 (3k/2 = 6.0), Zahl extremaler Moden = 2
+  k=5: groesste Ladung 7.5 (3k/2 = 7.5), Zahl extremaler Moden = 2
+
+=== Teil B: a L(e) + b R(e) im Standardmuster, Zahl extremaler Moden (k = 1..4) ===
+Dimension 4, (a,b) = (1,0): |q| = [np.float64(1.0), np.float64(1.0)]; extremal je Stufe [4, 6, 8, 10]; genau 2: False; ab > 0: False
+Dimension 4, (a,b) = (0,1): |q| = [np.float64(1.0), np.float64(1.0)]; extremal je Stufe [4, 6, 8, 10]; genau 2: False; ab > 0: False
+Dimension 4, (a,b) = (0.5,1): |q| = [np.float64(0.5), np.float64(1.5)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 4, (a,b) = (1,0.5): |q| = [np.float64(0.5), np.float64(1.5)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 4, (a,b) = (1,1): |q| = [np.float64(0.0), np.float64(2.0)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 4, (a,b) = (0.5,-1): |q| = [np.float64(0.5), np.float64(1.5)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: False
+Dimension 4, (a,b) = (1,-1): |q| = [np.float64(0.0), np.float64(2.0)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: False
+Dimension 8, (a,b) = (1,0): |q| = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]; extremal je Stufe [8, 20, 40, 70]; genau 2: False; ab > 0: False
+Dimension 8, (a,b) = (0,1): |q| = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]; extremal je Stufe [8, 20, 40, 70]; genau 2: False; ab > 0: False
+Dimension 8, (a,b) = (0.5,1): |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 8, (a,b) = (1,0.5): |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 8, (a,b) = (1,1): |q| = [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(2.0)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 8, (a,b) = (0.5,-1): |q| = [np.float64(0.5), np.float64(1.5), np.float64(1.5), np.float64(1.5)]; extremal je Stufe [6, 12, 20, 30]; genau 2: False; ab > 0: False
+Dimension 8, (a,b) = (1,-1): |q| = [np.float64(0.0), np.float64(2.0), np.float64(2.0), np.float64(2.0)]; extremal je Stufe [6, 12, 20, 30]; genau 2: False; ab > 0: False
+Dimension 16, (a,b) = (1,0): |q| = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]; extremal je Stufe [16, 72, 240, 660]; genau 2: False; ab > 0: False
+Dimension 16, (a,b) = (0,1): |q| = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]; extremal je Stufe [16, 72, 240, 660]; genau 2: False; ab > 0: False
+Dimension 16, (a,b) = (0.5,1): |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 16, (a,b) = (1,0.5): |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 16, (a,b) = (1,1): |q| = [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(2.0)]; extremal je Stufe [2, 2, 2, 2]; genau 2: True; ab > 0: True
+Dimension 16, (a,b) = (0.5,-1): |q| = [np.float64(0.5), np.float64(1.5), np.float64(1.5), np.float64(1.5), np.float64(1.5), np.float64(1.5), np.float64(1.5), np.float64(1.5)]; extremal je Stufe [14, 56, 168, 420]; genau 2: False; ab > 0: False
+Dimension 16, (a,b) = (1,-1): |q| = [np.float64(0.0), np.float64(2.0), np.float64(2.0), np.float64(2.0), np.float64(2.0), np.float64(2.0), np.float64(2.0), np.float64(2.0)]; extremal je Stufe [14, 56, 168, 420]; genau 2: False; ab > 0: False
+
+=== Kontrolle K: alle Wandmuster ===
+Dimension 4, Muster (-1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 4, Muster (-1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 4, Muster (1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 4, Muster (1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 4: 2 Muster mit antisymmetrischem G, davon 2 mit genau 2 extremalen Moden je Stufe
+Dimension 8, Muster (-1, -1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 8, Muster (-1, -1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 8, Muster (-1, 1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 8, Muster (-1, 1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 8, Muster (1, -1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 8, Muster (1, -1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 8, Muster (1, 1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 8, Muster (1, 1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 8: 4 Muster mit antisymmetrischem G, davon 4 mit genau 2 extremalen Moden je Stufe
+Dimension 16, Muster (-1, -1, -1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (-1, -1, -1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16, Muster (-1, -1, 1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (-1, -1, 1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16, Muster (-1, 1, -1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (-1, 1, -1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16, Muster (-1, 1, 1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (-1, 1, 1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16, Muster (1, -1, -1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (1, -1, -1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16, Muster (1, -1, 1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (1, -1, 1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16, Muster (1, 1, -1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (1, 1, -1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16, Muster (1, 1, 1, -1): antisymmetrisch, |q| = [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(1.5)], extremal [2, 2, 2, 2], genau 2: True
+Dimension 16, Muster (1, 1, 1, 1): nicht antisymmetrisch (|G+G^T| = 3.00); Eigenwerte reell: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)], imaginaer: [np.float64(0.0)]
+Dimension 16: 8 Muster mit antisymmetrischem G, davon 8 mit genau 2 extremalen Moden je Stufe
+Zusammenfassung K: {4: (2, 2), 8: (4, 4), 16: (8, 8)}
+
+Lage des ausgewaehlten Paars (Standardmuster, Dimension 4): Eigenraum von G zum groessten |q|
+  Eigenwert (-0+1.5j) Eigenvektor (Koordinaten 1, i, e, ie): [1.+0.j 0.+0.j 0.+1.j 0.+0.j]
+  Fluss von G = Hopf-Faserung (alle Ladungen betragsgleich)? False ; Ladungen [np.float64(0.5), np.float64(1.5)]
+  Ladungen von L(e): [np.float64(1.0), np.float64(1.0)] (Hopf-Faserung: True)
+  Ladungen von R(e): [np.float64(1.0), np.float64(1.0)] (Hopf-Faserung: True)
+  Ladung des Paars unter L(e) und R(e): die Mode w0^k hat unter beiden die Ladung k (m_L = m_R = +-j);
+  die zwei Pol-Moden eines Faser-Sektors (Lesart H362: z1^k, z2^k) haben m_R = +j und -j (oder m_L): G-Ladungen 3k/2 und k/2.
+
+=== Teil C: Zaehlung mit Gewicht 2 und der Laplace-Flaeche der Sphaere, auf der G wirkt ===
+S^3  (Dimension 4), sqrt(k(k+2)/3), Register, nicht blind: gamma = 1.864699765, beta = 0.549405641, im 2-sigma-Fenster: True
+S^7  (Dimension 8), sqrt(k(k+6)/7): gamma = 2.042675376, beta = 0.5853919538, im 2-sigma-Fenster: False
+S^15 (Dimension 16), sqrt(k(k+14)/15): gamma = 2.161547962, beta = 0.6061340567, im 2-sigma-Fenster: False
+G-Ladung bzw. S^1 der Kern-Ebene, c_k = k (bekannt): gamma = 1.584962501, beta = 0.4757040945, im 2-sigma-Fenster: False

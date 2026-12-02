@@ -516,6 +516,11 @@ Von 14 Modenzählungen liegt nur die des Registers im Fenster. Das Gewicht 2 bra
 und bleibt gesetzt, ebenso das Modenbild und der fehlende Krümmungsterm. Seed-Liste gleich, OP1 offen.
 [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md)
 
+**Gewicht 2 aus G, H363 (02.12.2026, trägt teilweise):** G hat auf jeder Stufe der Sphäre genau zwei Moden größter Ladung (Kern-Ebene,
+3k/2), in Dimension 4, 8, 16 und allen Mustern mit Verdrehung. Das hängt nicht an der Hand von G, nur daran, dass L und R gleichsinnig
+eingehen. Die Regel „nur diese Moden zählen“ und die Stufe HS(2) (S³ statt S⁷, S¹⁵) bleiben gesetzt. Seed-Liste gleich, OP1 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Ergebnis_H363_Gewicht_Zwei_G.md)
+
 **Läuft β_sym mit der Zeit?, H323 (01.12.2026, trägt teilweise; teilweise nicht blind):** Der Bestand enthält keine Bewegungsgleichung
 für β(t); Ausweg (b) aus v4.8.0-r17 (β² = Ω_M(z)) ist notiert, gewählt ist Ausweg (a). Aus cot θ_W = γ_L folgt
 d ln sin²θ_W/d ln β = −2,06. Ein Lauf mit |d ln β/d ln t| ≥ 0,01 ist ausgeschlossen, sobald α an θ_W hängt (zulässig < 7·10⁻⁸,
