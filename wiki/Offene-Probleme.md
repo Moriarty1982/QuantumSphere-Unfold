@@ -332,6 +332,11 @@ Drehwinkel. φ bleibt Messzahl, OP3 bleibt offen.
 als Dualitätsdrehung ein Spinorband (−1 nach zwei Umläufen); eine gedrehte Spiegelwand darauf bindet nur K·S = π/2 + nπ, keine Länge im Bestand
 gibt K = 2 (k576, Gegenprobe k576b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/spinorband_kubisch_h349/Ergebnis_H349_Spinorband_Kubisch.md)
 
+**Lichtlinie auf dem Ring als Hopf-Faser, H352 (02.12.2026, trägt teilweise):** Auf dem zum Ring gebogenen Zwei-Sonden-Bild wird die x³-Lichtlinie mit
+Verdrehung 230,48° eine (1,1)-Kurve; ihre Kopien sind paarweise einmal verschlungen (topologisch eine Hopf-Schicht, gewählte Verdrehung). Das Loch der
+Konstruktion (Spalt ε) ist nicht die Hopf-Lücke β_sym ↔ 1/√3: 0 Treffer, die Lücke bleibt eine Zählgröße. OP1 offen.
+[Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md)
+
 ## OP2: Dirac-Operator auf dem antisymmetrischen Sektor
 
 **Rapidität aus der Wand, H275 (29.11.2026, trägt teilweise, überwiegend nicht blind):** Geprüft wurde, ob die Kopplung von innerem und äußerem Feld (Wand aus k449, Wand je Stufe aus k452, Casimir-Spalt) die Lorentz-Lesart aus H271 begründet. Hergeleitet ist die Additivität: Die Wandgleichung φ′ = (1−φ²)/w ist die Boost-Gleichung, die Tiefe in der Wand ist eine Rapidität, und gestapelte Wände ohne Zwischenphase addieren ihre η = ½ ln(k₁/k₂) bei Reflexion r = tanh η. Der Casimir-Spalt hängt nur vom Produkt der Reflexionen ab und trägt nichts bei. Im Bestand gilt bereits 1/γ_L = tanh(−ln β); der glatte Fall (b = ½, β = 1/√3) ist eine Wand 3 : 1 mit η = ½ ln 3. Nicht hergeleitet ist die Richtung: β_sym ist im Modell ein Amplitudenverhältnis, und als solches gibt die Wand nur ½ oder 1/√3 (beide weit außerhalb). Dass wir die Tiefe η selbst ablesen, verlangt die neue Setzung „innerer Feldwert = Lage in der äußeren Wand, in Wandbreiten“. Das Zählpostulat erreicht der Mechanismus nicht; ½ ln 3 bleibt Alternativlesart (m_W 80,3572 gegen 80,3615 GeV). OP1 bleibt offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md)

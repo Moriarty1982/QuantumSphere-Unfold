@@ -1,0 +1,26 @@
+== Teil A (K-a) ==
+psi an A (numerisch, Kurvenende) = -64.6607 Grad; exakt -arctan(3/sqrt2) = -64.760598 Grad
+psi an B = 64.6607 Grad; Drehung der Linie um den Schlauch von A nach B = 129.3215 Grad (exakt 129.521196)
+s monoton von A nach B (Linie ist Graph ueber dem Ringwinkel): True
+tau =  -129.521 Grad: Windung w = +0, Knick am Hals   0.000 Grad; Verschlingung (Versatz 90) = -0.0000; Verschlingung (Versatz 180) = -0.0000; max |psi - linear| = 7.93 Grad
+tau =   230.479 Grad: Windung w = +1, Knick am Hals   0.000 Grad; Verschlingung (Versatz 90) = +1.0000; Verschlingung (Versatz 180) = +1.0000; max |psi - linear| = 17.19 Grad
+tau =  -489.521 Grad: Windung w = -1, Knick am Hals   0.000 Grad; Verschlingung (Versatz 90) = -1.0000; Verschlingung (Versatz 180) = -1.0000; max |psi - linear| = 24.03 Grad
+tau =   180.000 Grad: Windung w = +1, Knick am Hals  50.479 Grad; Verschlingung (Versatz 90) = +1.0000; Verschlingung (Versatz 180) = +1.0000; max |psi - linear| = 49.97 Grad
+Kontrolle Gauss-Integral an zwei Hopf-Fasern (exakte (1,1)-Kurven auf einem Standardtorus R = 2, r = 1):
+  (1,1): Verschlingung zweier Kopien = -1.0000 (erwartet p*q = 1)
+  (1,-1): Verschlingung zweier Kopien = +1.0000 (erwartet p*q = -1)
+  (1,0): Verschlingung zweier Kopien = -0.0000 (erwartet p*q = 0)
+  (1,2): Verschlingung zweier Kopien = -2.0000 (erwartet p*q = 2)
+Klein'sche Flasche (Spiegelklebung): nicht orientierbar, nicht in S^3 einbettbar (Satz: geschlossene Flaechen in S^3 sind orientierbar) -> keine Hopf-Schicht.
+
+== Teil B (K-b): feste Zahlen der Konstruktion gegen die Hopf-Luecke ==
+  11 Zahlen x 13 Ziele = 143 Vergleiche; Treffer (< 1e-3): 0
+  naechste Paare:
+    1 - 2psi_A/2pi             = 0.640219  ~ artanh(1/sqrt3)              = 0.658479  rel. 0.0277
+    tau_Hopf/360               = 0.640219  ~ artanh(1/sqrt3)              = 0.658479  rel. 0.0277
+    sin psi                    = 0.904534  ~ gamma_L/2                    = 0.932350  rel. 0.0298
+    Rest zu J (180-2psi)/360   = 0.140219  ~ 2 - gamma_L                  = 0.135300  rel. 0.0364
+    sin^2 psi = 9/11           = 0.818182  ~ gamma_L/2                    = 0.932350  rel. 0.1225
+  Zufallskontrolle (log-gleichverteilt in [0,1; 2,5]): Trefferquote je Zahl 0.0074 -> erwartet 0.081 Zufallstreffer bei 11 Zahlen
+  Bestand: Hopf-Luecke = Flaechenzaehlung sqrt(j(j+1)) gegen j + 1/2 (k245, H288, H303), dimensionslos; das Loch der Konstruktion ist der Spalt eps,
+  eine freie Laenge. Kernkarte r32/r33: bewachter Kern B_eps(K) ist ausdruecklich KEIN Hopf-Defekt.

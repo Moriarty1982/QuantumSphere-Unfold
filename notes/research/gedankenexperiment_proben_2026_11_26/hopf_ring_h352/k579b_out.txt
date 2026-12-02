@@ -1,0 +1,21 @@
+Tatsaechliche Ausgaben des Wolfram-Dienstes (02.12.2026), zwei Aufrufe (Teil 1, Teil 2).
+
+Teil 1:
+Symbol::undefined2: Warning: Global symbols "B, B, B, B, B, B, B, B, B" are undefined.   [Warnung der statischen Pruefung; B ist im Ablauf gesetzt, Werte unten korrekt]
+psi_A exakt = -ArcTan[3/Sqrt[2]] = -64.76059818 Grad
+tan psi_A = -3/Sqrt[2]; cos^2 psi_A = 2/11
+Drehung von A nach B = -2 psi_A = 129.5211964 Grad; tau fuer w = 0, +1, -1: {-129.52120, 230.47880, -489.52120}
+K-b: 117 Vergleiche, Treffer < 10^-3: 0; kleinste relative Abweichung = 0.02773
+General::messages: Messages were generated which may indicate errors.   [nur die Warnung oben]
+
+Teil 2:
+Symbol::undefined2: Warning: Global symbols "R0, ..., L1" are undefined.   [ebenso nur statische Warnung]
+tau = -129.521 Grad: w = 0, Rest (Knick) = -0.648 Grad, Punkte 298, Verschlingung (Versatz 90) = 4.695 x 10^-6
+tau = 230.479 Grad: w = 1, Rest (Knick) = -0.689 Grad, Punkte 298, Verschlingung (Versatz 90) = -1.000
+tau = -489.521 Grad: w = -1, Rest (Knick) = -0.607 Grad, Punkte 298, Verschlingung (Versatz 90) = 1.000
+tau = 180.000 Grad: w = 1, Rest (Knick) = -51.162 Grad, Punkte 298, Verschlingung (Versatz 90) = -1.000
+Laufzeit 0,29 s.
+
+Anmerkungen: Der Rest von etwa 0,65 Grad kommt von den groben Stuetzstellen (240) und davon, dass die Kurve die Spitzen nur bis t = +-(1 - 10^-4) erreicht
+(psi konvergiert dort langsam gegen +-64,76 Grad); k579 setzt die Endwerte exakt und erhaelt 0,000 Grad. Das Vorzeichen der Verschlingung haengt an der
+Orientierung der Einbettung (Standardtorus hier, Ring in k579); die Betraege 0, 1, 1, 1 stimmen mit k579 ueberein.

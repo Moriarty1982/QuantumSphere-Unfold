@@ -1,5 +1,14 @@
 # Forschungsstand
 
+### OP1: Lichtlinie auf dem Ring als Hopf-Faser – Loch nicht die Hopf-Lücke (02.12.2026, Test H352/k579)
+Frage des Autors: Lassen sich die Linien in der „Flasche“ aus dem Zwei-Sonden-Bild zu einer Hopf-Faserung biegen, und ist ihr Loch die Hopf-Lücke?
+**Urteil: trägt teilweise.** Die x³-Lichtlinie läuft an den Spitzen des Rings unter ∓arctan(3/√2) ein und dreht sich von A nach B um 129,52° um den
+Schlauch. Mit einer Verdrehung von 230,48° (Windung 1) schließt sie glatt, und ihre gedrehten Kopien sind (1,1)-Kurven, paarweise einmal verschlungen
+(Gauß-Integral, Python und Wolfram): topologisch eine Schicht der Hopf-Faserung. Die Klein'sche Flasche kann das nicht (nicht in S³ einbettbar). Die
+Verdrehung ist gewählt. Das Loch (Spalt ε am Hals) ist eine freie Länge; keine feste Zahl der Konstruktion trifft die Hopf-Lücke (0 von 143 Vergleichen),
+und im Bestand ist die Lücke eine Zählgröße (√(j(j+1)) gegen j + ½), während der bewachte Kern B_ε(K) ausdrücklich kein Hopf-Defekt ist. Register unverändert.
+[Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md)
+
 ### OP5: In einen Planck-Spalt passen nur 4·10⁻¹⁸ Schwingungen von M (02.12.2026, Test H351/k578)
 Folge von H350 (Idee I8). **Urteil: trägt** (überwiegend nicht blind), in der Sache negativ für einen Planck-Spalt: Mit der Frequenz von M aus der
 Bestandslesart H301 (m_gap = m_H, ω = 52,3 GeV) ist ω·ε ≈ 4·10⁻¹⁸, der Austausch also gar nicht unterdrückt. Eine Brücke unter der Cassini-Schranke
