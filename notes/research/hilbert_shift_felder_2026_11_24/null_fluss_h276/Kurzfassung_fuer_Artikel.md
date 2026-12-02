@@ -1,4 +1,4 @@
-# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316, H355 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
+# Kurzfassung H275 bis H278, H280 bis H282, H284 bis H288, H311 bis H316, H355, H356 für die Artikel (Vorlage; maßgeblich wird die Companion-Runde)
 
 Stand 29.11.2026. Beide Tests: **trägt teilweise**, überwiegend nicht blind. Nichts davon schließt OP1. Das Register bleibt beim Zählpostulat.
 Die Texte geben nur wieder, was exakt hergeleitet ist, und nennen die Setzungen.
@@ -243,6 +243,17 @@ Verdrehung K = 2 der Wand trägt nicht (H355).
 counted alike in M and T); the port weight ½ and the 3 in ½ ln 3 follow. Coupling this 2 to the twist K = 2 of the wall does not
 hold (H355).
 
+## Ergänzung H356 (02.12.2026, trägt teilweise)
+Ein Satz, anzuhängen nach den bisherigen Ergänzungen.
+
+**Deutsch:** Die glatte Zählregel ist exakt die Kette des fairen HC: Der Term für Spin j = k/2 ist die Wahrscheinlichkeit, dass
+k + 1 Ausgänge in Folge gleich sind, und die Summe schließt nur beim fairen HC (Terme 2^(−k), der Kehrwert der Dimension der Stufen
+des Hilbert-Shift-Turms). Die Zählregel des Registers mit Casimir-Fläche ist keine solche Kette (H356).
+
+**English:** The smooth counting rule is exactly the chain of the fair HC: the term for spin j = k/2 is the probability that k + 1
+consecutive outcomes agree, and the sum closes only for the fair HC (terms 2^(−k), the inverse dimension of the levels of the
+Hilbert-shift tower). The register's counting rule with the Casimir area is not such a chain (H356).
+
 ## Status je Aussage
 - Hergeleitet (exakt, Python und Wolfram): Wandgleichung = Schubgleichung; Stufe = Schub; Casimir nur Produkt; Feldregel gibt tanh, tan und bei
   u² = 0 die Identität; Null-Einheit existiert genau bei mindestens zwei Wänden mit mindestens einem Spiegel.
@@ -289,6 +300,9 @@ hold (H355).
 - H355: hergeleitet w = u(u − 1) für den Hopf-Wert, w = 2 bei w = u, β² = 1/(1 + w) in der Überlapp-Schließung, ½ = 1/γ und
   3 = γ + 1; nur „zwei Zustände je Spin“ im Fenster (Katalog mit sieben Zählungen); Kopplung K = w trägt nicht. Gesetzt: Hopf-Wert als
   Ziel, gleiche Zählung von Spin ½ in M und T, glatte Fläche.
+- H356: hergeleitet glatte Regel = Kette gleicher Ausgänge des fairen HC (Schluss nur bei x = ½, Terme 1/dim A_k; schiefe Kette
+  schließt nicht); widerlegt Casimir-Regel als HC-Kette (kleinste Totalvariation 0,049 gegen Schwelle 10⁻³) und Zählung über das
+  |G|-Spektrum (β = 0,835); gesetzt die Lesart Spin = Zahl der Verdopplungen und die glatte Fläche.
 - Quellen: `../rapiditaet_wand_h275/Ergebnis_H275_Rapiditaet_aus_Wand.md`, `Ergebnis_H276_Feldregel_Lage_in_der_Wand.md`,
   `../einbahn_h277/Ergebnis_H277_Grund_fuer_Null_Einheit.md`,
   `../einbahn_g_h278/Ergebnis_H278_G_Asymmetrie_Einbahn.md`,
@@ -307,4 +321,5 @@ hold (H355).
   `../zaehlpostulat_gegenwelle_h314/Ergebnis_H314_Zaehlpostulat_Gegenwelle.md`,
   `../katalogtreffer_h315/Ergebnis_H315_Katalogtreffer.md`,
   `../naehe_casimir_h316/Ergebnis_H316_Naehe_Casimir.md`,
-  `../gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md`.
+  `../gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md`,
+  `../zaehlregel_hc_shift_h356/Ergebnis_H356_Zaehlregel_HC_Shift.md`.
