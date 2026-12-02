@@ -1,0 +1,33 @@
+== K-1: Ist J (w -> -1/w) eine Isometrie der Sphaere? ==
+  J als Matrix: unitaer True, det 1 -> in SU(2), also Drehung der Sphaere
+  2000 Zufallspaare: groesste Abstandsaenderung = 6.66e-16  -> Isometrie; Spalt von beiden Seiten gleich lang
+  H304: L1 l_T/l_M = sqrt(gamma_L) = 1.365540; L2 l_T/l_M = 1/sqrt(gamma_L) = 0.732311
+  noetiger Zusatzschub, damit beide Seiten je eine Planck-Laenge sehen: e^(2 eta) = sqrt(gamma_L) -> eta = 1/4 ln gamma_L = 0.155775 = 1/2 artanh(beta^2) = 0.155775; J enthaelt keinen Schub
+
+== K-2: Austauschstaerke g^2 = exp(-2 m eps) mit omega = 1/l (Planck), eps = l ==
+  m0 = sqrt(2 - gamma_L) omega       L1 M-Seite (eps = l_M)   : g^2 = 4.7919e-01  (ueber Cassini 3,4e-5)
+  m0 = sqrt(2 - gamma_L) omega       L1 T-Seite (eps = l_T)   : g^2 = 3.6620e-01  (ueber Cassini 3,4e-5)
+  m0 = sqrt(2 - gamma_L) omega       L2 M-Seite (eps = l_M)   : g^2 = 4.7919e-01  (ueber Cassini 3,4e-5)
+  m0 = sqrt(2 - gamma_L) omega       L2 T-Seite (eps = l_T)   : g^2 = 5.8349e-01  (ueber Cassini 3,4e-5)
+  m_gap = 2 omega cosh(artanh beta)  L1 M-Seite (eps = l_M)   : g^2 = 8.3355e-03  (ueber Cassini 3,4e-5)
+  m_gap = 2 omega cosh(artanh beta)  L1 T-Seite (eps = l_T)   : g^2 = 1.4486e-03  (ueber Cassini 3,4e-5)
+  m_gap = 2 omega cosh(artanh beta)  L2 M-Seite (eps = l_M)   : g^2 = 8.3355e-03  (ueber Cassini 3,4e-5)
+  m_gap = 2 omega cosh(artanh beta)  L2 T-Seite (eps = l_T)   : g^2 = 3.0024e-02  (ueber Cassini 3,4e-5)
+  alle acht Faelle ueber der Cassini-Schranke: True
+  noetiges omega*eps fuer Cassini mit m0 = sqrt(2 - gamma_L) omega      : 13.9862
+  noetiges omega*eps fuer r50     mit m0 = sqrt(2 - gamma_L) omega      : 81.5835
+  noetiges omega*eps fuer Cassini mit m_gap = 2 omega cosh(artanh beta) : 2.1493
+  noetiges omega*eps fuer r50     mit m_gap = 2 omega cosh(artanh beta) : 12.5371
+
+== K-3 (blind): Vergleich der noetigen omega*eps mit fester Liste ==
+  ln(M_Pl/v)                                                     = 38.4425
+  ln(M_Pl/m_e)                                                   = 51.5278
+  ln(M_Pl/m_W)                                                   = 39.5621
+  1/2 ln(l_Lambda/l_P) (Lambda^(-1/2) = 1,0e26 m / 1,616e-35 m)  = 69.9889
+  2 pi                                                           = 6.2832
+  4 pi                                                           = 12.5664
+  gamma_L                                                        = 1.8647
+  1/beta_sym                                                     = 1.8201
+  Treffer (< 1 %): [(('m_gap = 2 omega cosh(artanh beta)', 'r50'), '4 pi', np.float64(12.53710430261297), 12.566370614359172)]
+  Look-elsewhere grob: 4 Schwellen x 8 Listenwerte, Fenster +-1 % in ln, Listenwerte ueber ln-Spanne 3.65 verteilt -> erwartete Zufallstreffer ~ 0.18
+  Hinweis: r50 ist eine obere Schranke, keine Messung; ein Treffer heisst nur 'bei omega*eps = Listenwert laege der Term genau an der Schranke'.

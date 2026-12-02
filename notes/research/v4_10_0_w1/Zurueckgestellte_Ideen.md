@@ -135,4 +135,5 @@ Ideen des Autors oder aus Sitzungen, die nicht jetzt verfolgt werden, aber wiede
 - **Auslöser:**
   1. Eine Skala für den Spalt oder die Arme, die nicht gesetzt ist (Suche begonnen 02.12.2026).
   2. Der Autor gibt H350 frei.
-- **Stand:** festgehalten (02.12.2026), nicht gerechnet.
+- **Stand:** festgehalten (02.12.2026). H350 (k577, widerlegt): Planck-Spalt + Masse aus M allein zu schwach unterdrückt (Stärke 10⁻³–0,6);
+  zulässig erst ab ω·ε ≥ 14 (m₀) bzw. 2,1 (m_gap); neuer Auslöser: eine nicht gesetzte Zahl für ω·ε.
