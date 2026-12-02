@@ -26,3 +26,16 @@ Hinweise:
   nach J: w ↦ −1/w (Drehung um 180°, H349). P ist kein erreichbarer Frame; gezeichnet ist der Grenzfall eines starken Schubs (b = 0,9).
 - `sphaere_3d_bild`: J ist seit H349 als t ↦ −1/t (Drehung) beschriftet; die erste Fassung vom 02.12. schrieb fälschlich t ↦ 1/t.
 - `ec_linie_bild`: Formeln dort sind in H348 nachgerechnet.
+
+## Für die Paper vorgesehen (Marc, 02.12.2026)
+`ring_klebungen_3d_de.pdf` (deutscher Preprint) und `ring_klebungen_3d_en.pdf` (One Object, Three Frames), erzeugt mit
+`python ring_klebungen_3d_bild.py --paper`. Vor der Aufnahme in ein Paper muss der Inhalt als Companion-Runde stehen (Hauptpaper bleibt Quelle);
+bisher ist es eine Erkundung.
+
+Bildunterschrift (de): *Die x³-Lichtlinie auf der zum Ring gebogenen Sphäre, Enden A und B durch einen Hals verbunden. Die Linie läuft an den Spitzen
+unter ∓arctan(3/√2) = ∓64,76° um die Achse ein. (a) direkte Klebung: Knick 129,5°; (b) Drehung um 180° (J): Knick 50,5°; (c) Verdrehung um 129,5°: glatt,
+Torus; (d) Spiegelung: glatt für jede Streckung und Biegung, Klein'sche Flasche. Unten jeweils der Hals; blau der Knick.*
+
+Caption (en): *The x³ light line on the sphere bent into a ring, with ends A and B joined by a neck. At the tips the line enters at ∓arctan(3/√2) = ∓64.76°
+about the axis. (a) direct gluing: kink 129.5°; (b) rotation by 180° (J): kink 50.5°; (c) twist by 129.5°: smooth, torus; (d) reflection: smooth for every
+stretch and bend, Klein bottle. Bottom row: the neck; blue marks the kink.*
