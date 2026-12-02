@@ -1,5 +1,13 @@
 # Forschungsstand
 
+### Seed-Liste: Gewichte des HC folgen aus der Erhaltung des Stroms, nicht aus der Feldgleichung allein (02.12.2026, Test H359/k587)
+**Trägt teilweise** (Vorab 684eaa7; Teil A nicht blind). Geprüft wurde der Seed-Eintrag „Gewichte des HC“.
+- Sind die zwei Ausgänge des HC die Schritte ±σ in der Tiefe (H345), dann hat die Forderung „der Strom c·z bleibt im Mittel erhalten“ genau eine Lösung: w± = (1 ± mz)/2. Die Bornsche Regel (Gewicht = Anteil der Norm) ist dann Folge.
+- Die Feldgleichung hat in der Ebene (Zeit, Tiefe) 128 Erhaltungssätze; ihre Ströme quer zur Wand sind zeitgemittelt tiefenunabhängig und kennen z nicht. Sie geben ½ : ½ für jeden Zustand, also nicht die Gewichte.
+- Auf dem ganzen Feld ist die Normierung als Operator eindeutig und gibt exakt die Fassung „wie die Tiefe“ aus H345 (Kern 3μ, Richtungen −μ); die Ströme von Kern und Richtungen bleiben einzeln erhalten.
+- **Seed-Liste:** Zahl gleich (7 Zahlen, 2 Bits, 11 Setzungen). Der Eintrag heißt jetzt „Strom bleibt beim Spalten im Mittel erhalten“: eine Forderung ohne Funktion und ohne Zahl. Nachträglich: Die Erhaltungssätze der Feldgleichung selbst passen zum fairen HC (glatte Zählregel, H356), die stromerhaltenden Gewichte zur schiefen Kette. Register unverändert.
+  [Ergebnis-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hc_gewichte_h359/Ergebnis_H359_HC_Gewichte.md)
+
 ### OP1: Schiefer erster Stoß bei sonst fairer Kette? (02.12.2026, Test H358/k586)
 **Widerlegt** (Vorab 69ad8d5f, Nachtrag e2b98eaf; Nähe des ersten Terms zu β_sym nachträglich bemerkt, nicht blind; Python und Wolfram stimmen überein). Fragen des Autors nach H356.
 - Der erste Term der Zählregel des Registers ist 2^(1−γ_L) = 0,5491607. Abstand zu β_sym −0,000245 (−0,045 %), zu ½ ln 3 −0,000145; Lage im Fenster der W-Masse −1,47σ (β_sym −0,13σ, ½ ln 3 −0,68σ). Keine Identität (r67.4a).
