@@ -5,10 +5,10 @@ name: QAM Lean (standalone, no Mathlib)
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["qam/**", ".github/workflows/qam-lean.yml"]
+    paths: ["qam/**", ".github/workflows/qam-lean.yml", ".github/actions/install-tex/**"]
   push:
     branches: [main]
-    paths: ["qam/**", ".github/workflows/qam-lean.yml"]
+    paths: ["qam/**", ".github/workflows/qam-lean.yml", ".github/actions/install-tex/**"]
 
 permissions:
   contents: read
@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: qam
+          sparse-checkout: |
+            qam
+            .github/actions
       - name: No sorry, admit or native_decide
         run: |
           if grep -rnE '\b(sorry|admit|native_decide)\b' qam/lean/QAM qam/lean/QamCheck.lean; then
@@ -61,10 +63,12 @@ jobs:
           for f in ../examples/bad_*.qam; do
             if lake exe qamcheck "$f"; then echo "::error::$f was accepted"; exit 1; fi
           done
+      - name: Install LaTeX for the physics profiles export
+        uses: ./.github/actions/install-tex
+        with:
+          packages: texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils
       - name: Physics profiles export through the existing record checker
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils >/dev/null
           python3 qam/tex/tests/run_tests.py --output-dir /tmp/qam-physics-tests
           for f in /tmp/qam-physics-tests/pass*/*.qam; do
             qam/lean/.lake/build/bin/qamcheck "$f"
