@@ -19,7 +19,7 @@ Keine Zahl fällt; die Seed-Liste bleibt gleich. Teil A war auf Papier absehbar 
 | B3 H290 | Der Faktor 1/√2 in (F/√2)³ = −1 ist die Norm des 45°-Vektors (\|F\|² = 2), nicht der Kehrwert der Rahmenkonstante (3/2). Keine Brücke. |
 | C Daten | λ_rück − K_rück = 0,042 ± 0,056 (+0,74σ): verträglich mit K = λ, aber rückwärts bestimmt, keine Herleitung. |
 
-Gegenprobe: siehe unten.
+Gegenprobe (Python, Sonnet-Subagent, ohne Einblick in das Wolfram-Skript): alle Befunde aus A1, A2, B1, B2 und C bestätigt (N = 3 … 6 exakt, N = 7, 8 mit 40 Stellen; Rahmenabweichung ≤ 10⁻⁴¹; K und tan²θ unabhängig von Phase bzw. Richtung u). Ein erster Lauf scheiterte bei N = 7 an der symbolischen Vereinfachung und wurde numerisch wiederholt. B3 ist nur in Wolfram geprüft.
 
 ## Einordnung
 
