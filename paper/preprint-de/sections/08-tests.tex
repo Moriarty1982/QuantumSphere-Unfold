@@ -235,6 +235,18 @@ Der Vergleich von Kink und Antikink ist damit in eine Lösung zusammengelegt, um
 Gesetzt bleibt, dass M die Rapidität der Stufe abliest, \(\beta=\eta\), ein weiterer Name für \(u^2=0\). Die Lesart \(\tfrac12\ln3\) bleibt
 unregistriert.
 
+\paragraph{Der Fluss längs \texorpdfstring{\(x_8\)}{x8} mit Querimpuls (H377).}
+Runde v5-r08 fragt, ob die Wandgleichung selbst die Lesart \(\beta=\eta\) festlegt, wenn man einen Querimpuls mitnimmt \cite{layerv5r08}. In
+\(\Gamma_8\psi'+mG\psi+\Gamma_a\partial_a\psi=0\) mit \(\psi\propto e^{ipx_a}\) ist der Fluss \(\psi'=N(p)\psi\) mit
+\(N(p)=m(\tfrac12+J)+ip\,\Gamma_8\Gamma_a\). Er zerfällt in den Kernblock \(\operatorname{span}\{1,e_8,e_a,e_{8+a}\}\) und die übrigen
+12 Richtungen; im Block erfüllt der spurfreie Teil \(T=N-\tfrac m2\) die Gleichung \(T^2=m^2+p^2\), der Fluss ist also ein Schub mit den Raten
+\(\tfrac12\pm s\), \(s=\sqrt{1+p^2/m^2}\) (exakt, Wolfram Language mit unabhängiger Gegenprobe in Python). Null ist er nur bei \(p=\pm im\), in
+der Lorentz-Lesart an der Schwelle \(E^2=k^2+m^2\) ohne Bewegung längs \(x_8\); dort sind beide Raten \(\tfrac12\), also \(\eta=0\). Der Wert
+\(\eta=\tfrac12\ln3\) tritt nur auf, wo der Fluss ein Schub ist (\(s=1\) oder \(s=\tfrac14\)); dort liest der Bestand \(\tanh\eta=\tfrac12\) oder
+\(e^{-\eta}=1/\sqrt3\). In einer Gleichung schließen sich die Null-Lesart und \(\eta=\tfrac12\ln3\) also aus (H377, widerlegt; die in der Vorab-Notiz
+angenommene Antivertauschung traf nicht zu). Nachträglich: Der gemeinsame Wert \(\tfrac12\) am Nullpunkt ist der spektrale Versatz aus H270.
+\(\beta=\eta\) bleibt gesetzt, und das Wandbild für \(\beta_{\rm sym}\) (H374 bis H377) ruht nach Absprache mit dem Autor vom 3.~Dezember 2026.
+
 \paragraph{Grenzfälle und Lauf von \texorpdfstring{\(\beta_{\rm sym}\)}{beta-sym} (H319 bis H321, H323).}
 Zwischen dem Ruheframe R und dem Materie-Frame M ändern sich die Zählgröße und das Feldverhältnis \(|\mathbf B|/|\mathbf E|\), nicht die
 Lichtgeschwindigkeit; der Lichtpunkt P bleibt unter jedem Schub und unter \(J_{\mathrm B}\) fest (H319, trägt teilweise) \cite{layerv5r04}. Für
@@ -397,7 +409,8 @@ darunter die Gleichberechtigung der Frames, die Zählregel, die Bäume \(\pi/6\)
 Erhaltung des Stroms beim Spalten (Abschnitt~\ref{sec:handedness-tower}). Ein Eintrag fällt nur weg, wenn ein Test mit dem Urteil \glqq trägt\grqq{}
 ihn aus den übrigen herleitet; Umbenennen zählt nicht. Das ist bisher einmal geschehen: Die Ordnung der Neutrinomassen ist kein eigenes Bit mehr
 (H357, Abschnitt~\ref{sec:lepton-phase}). Im selben Schritt ist \(\hat N\) reell (H173) nachgetragen, eine bestehende Setzung, die die erste Fassung
-der Liste nicht mitzählte; die Zahl der Einträge ist damit gleich geblieben. Die Tests H355 bis H367 senken sie nicht. Quarks sind nicht enthalten
+der Liste nicht mitzählte; die Zahl der Einträge ist damit gleich geblieben. Die Tests H355 bis H378 senken sie nicht; insbesondere sind \(\hat N\) reell und die Lage der Generationen auf keiner Fano-Geraden (S\(\hat A\))
+zwei verschiedene Einträge (H378, Abschnitt~\ref{sec:theta12}). Quarks sind nicht enthalten
 (vier freie Kopplungen). Nichts wird nachjustiert, und das Register bleibt.
 
 \subsection{Welche Rechnung eine Annahme mitführt}
@@ -861,12 +874,26 @@ Dreiecksseite, liegen dort zwei Linien (Lage G, \(\sigma=-1\)), laufen sie quer 
 wandert damit in die Richtung der Linien und wird nicht begründet (trägt teilweise, überwiegend nicht blind); der Strang bleibt angehalten. Die
 Fortsetzung H310 (r86.13) und der Teil von H309 zur Maschine selbst stehen in Anhang~\ref{app:changes-0-7}.
 
+\paragraph{Lage und Zweig der neutralen Form (H378).}
+Runde v5-r08 fragt, ob die Lage N und die Setzung, dass die neutrale Form \(\hat N\) reell ist (H173), die das Zweigvorzeichen des Re-Sektors trägt
+(Abschnitt~\ref{sec:lepton-phase}), eine einzige Setzung sind \cite{layerv5r08}. Im Feldbild von H293 und H295 gibt die Testgleichung in beiden
+Sektoren und für alle \(1344+336\) Konfigurationen \(\sigma\lambda=2\ell\sin6\delta\) mit dem Restquadrat \(\cos^26\delta\), wobei \(\ell=+1\) in
+Lage N und \(-1\) in Lage G ist (exakt in \(\delta\); Wolfram Language mit unabhängiger Gegenprobe in Python; die Faktorisierung war auf dem Papier
+erwartet, nicht blind). Die Lage ist ein gemeinsamer Faktor beider Sektoren und kürzt sich aus jedem Vergleich der Sektoren heraus; sie legt den
+Zweig des Re-Sektors nicht fest. Die beiden Setzungen sind also verschieden (H378, trägt teilweise; Antwort nein). Den Zweig \(\pi/6-|\varphi|\)
+wählt erst eine neue Regel, die gleiche Orientierung der Flavour-Algebra in beiden Sektoren (\(\sigma_{\rm Re}=\sigma_{\rm Im}\)), die nicht
+übernommen ist. Sie stimmt auf \([0^\circ,60^\circ]\) mit \(b^2\ge0\) überein, auf dem ganzen Kreis aber nur zur Hälfte, denn \(\sin6\delta\) ist
+ungerade und \(b^2\) gerade in \(\delta\); der ungerade Teil ist das \(\mathbb Z_2\) des Vorzeichens von \(\delta_{\rm CP}\) (das Bit \glqq Zweig\grqq{} der Seed-Liste), das \(\hat N\)
+offen lässt. Im Re-Sektor erfüllen die Ströme die Testgleichung kaum (Restquadrat \(0{,}945\)), und das Feldbild sieht die Zuordnung der Kopien
+zu den Generationen nicht, also auch nicht das Vorzeichen \(s_b\) aus H265. Die Seed-Liste bleibt bei 7 Zahlen, 2 Bits und 11 Setzungen.
+
 Hergeleitet sind in diesen Runden die Reichweite der Ebene \(G_{\rm anti}\) (H246), die Eindeutigkeit der Zuordnung unter dem Wörterbuch, die
 Stärke in führender Ordnung und, exakt mit zwei Werkzeugen, die Spektrumsblindheit, die 16 Symmetrien und die Produktformel der Kopien (H272) sowie der Rest \(\cos^26\delta\) und die
 Vorzeichen je Lage (H293, H295), der Paritätssatz, die Bahn unter \(\Theta\) und das Spektrum von \(C(d)\) (H298 bis H300); numerisch folgt die
 Orthonormalität der Generationsrichtungen (H298).
 Gesetzt bleiben \(\hat N\) reell (H173), die Störebene \(G_{\rm anti}\), die Knotenkopie-Regel, das Wörterbuch Kopie\(\leftrightarrow\)Kante und mit
-ihm \glqq Kopie = Generation\grqq{}, die Anteils-Lesart \(\tfrac23\) und S\(\hat A\), unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N der Generationen, für die kein Grund gefunden ist;
+ihm \glqq Kopie = Generation\grqq{}, die Anteils-Lesart \(\tfrac23\) und S\(\hat A\), unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N der Generationen, für die kein Grund gefunden ist und die
+von \(\hat N\) reell verschieden ist (H378);
 nachträglich gefunden sind die Familie in \(G_{\rm anti}\), die
 Fensterlage \(-30^\circ\), der Faktor \(\tfrac23\), \(\hat A=+1\) und die Lesart der beiden Faktoren eines \(\mathbb Z_3\). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
 

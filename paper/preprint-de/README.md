@@ -186,6 +186,17 @@ Literatureintrag `layerv5r07` (Link auf `main`, vor einem Release pinnen). Seed-
 Fassungsnummer, DOIs und das Register der Fassung 0.8.0 unverändert. Prüfbau (pdfLaTeX, drei Läufe): 104 Seiten (vorher 102), 0 Overfull,
 keine undefinierten Verweise.
 
+Nachtrag 03.12.2026 (nach 0.8.0, Entwurf, dritter Schritt): Grundlage zusätzlich die Companion-Runde v5-r08 (H377, H378; Quellstand nach v5.9.0,
+ohne eigene DOI). 5.4: neuer Absatz „Der Fluss längs x₈ mit Querimpuls (H377)“ nach dem Absatz zur Massenwand von G (Kernblock
+span{1, e₈, e_a, e_{8+a}} mit T² = m² + p², also ein Schub; null nur bei p = ± i m mit gleichen Raten, η = 0; η = ½ ln 3 nur bei einem Schub;
+H377 widerlegt, β = η bleibt gesetzt, das Wandbild ruht); Satz zur Seed-Liste ergänzt. 5.10 (θ₁₂-Störung): neuer Absatz „Lage und Zweig der neutralen
+Form (H378)“ nach dem Absatz zu H309 (σλ = 2ℓ sin 6δ in beiden Sektoren, die Lage kürzt sich heraus; S11 und S4 sind verschieden; die Regel
+„gleiche Orientierung“ stimmt nur zur Hälfte des Kreises mit b² ≥ 0 überein), Schlusssatz der Setzungen ergänzt. Anhang D.1 um zwei Einträge unter
+„Neu“ ergänzt; Korrigiert und Zurückgezogen: keine neuen; Register unverändert. Zusammenfassung um einen Satz ergänzt. Neuer Literatureintrag
+`layerv5r08` (Link auf `main`, vor einem Release pinnen). Seed-Liste unverändert (7 Zahlen, 2 Bits, 11 Setzungen); OP1 und OP4 offen.
+Fassungsnummer, DOIs und das Register der Fassung 0.8.0 unverändert. Prüfbau (pdfLaTeX, drei Läufe): 104 Seiten (unverändert), 0 Overfull,
+keine undefinierten Verweise.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.
