@@ -245,3 +245,8 @@ Nachtrag 03.12.2026 (nach 0.8.0, Entwurf, siebter Schritt): Grundlage zusätzlic
 5.4/Tests: ein neuer Absatz „Die Seed-Liste sinkt von elf auf neun Setzungen (Erkundung, H404 bis H406)“; Satz zur Seed-Liste angepasst (S7 folgt aus S6, S5 entfällt). Zusammenfassung um einen
 Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ ergänzt (keine Einträge unter Korrigiert/Zurückgezogen; die Berichtigung zur Vorab-Notiz H404 betrifft nur den Companion). Neuer Literatureintrag
 `layerv5r12`. Seed-Liste jetzt 7 Zahlen, 2 Bits, 9 Setzungen. Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
+
+Nachtrag 03.12.2026 (nach 0.8.0, Entwurf, achter Schritt): Grundlage zusätzlich die Companion-Runde v5-r13 (Ladungsachse aus der Uhr, CT-003 auf ein Bit, H407 bis H411; Quellstand nach v5.9.0, ohne eigene DOI).
+5.4/Tests: ein neuer Absatz „Die Ladungsachse folgt aus der Uhr, CT-003 schrumpft auf ein Bit (H407 bis H411)“; die Sätze zu Typ L/R und zur Achse (CT-003) angepasst, Satz zur Seed-Liste ergänzt. Zusammenfassung um einen
+Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ und zwei unter „Korrigiert“ (Typ L aus S6, Achse nicht mehr gesetzt) ergänzt. Neuer Literatureintrag
+`layerv5r13`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
