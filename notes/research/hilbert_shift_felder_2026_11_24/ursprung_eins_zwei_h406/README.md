@@ -1,0 +1,7 @@
+# H406 · Haben die Gewichte L : R = 1 : 2 in der Ladung Q und im Erzeuger G einen gemeinsamen Ursprung?
+
+Frage: Haben die Gewichte L : R = 1 : 2 in der Ladung Q und im Erzeuger G (D_θ) einen gemeinsamen Ursprung, oder braucht S5 („Feldgleichung und Ladung haben dieselbe Hand“) als relative Hand eine eigene Setzung? Vorab `Vorab_H406.md` (199f509, vor der Rechnung committet), Ergebnis `Ergebnis_H406.md`.
+Urteil: **trägt** (der Betrag 1 : 2 folgt in Q und G aus der Aufspaltung 3 : 1 zwischen span{1, e} und e^⊥ mit dem Gewicht ½; nachträglich gilt auf 𝕆 exakt Q(e₇) = ½ − (i/3)·G₈; keine Bestandskonstruktion verbindet die Hände, aber kein Ergebnis hängt an der relativen Hand zur Ladung, denn Q(e₈) wird außerhalb von H334/H405 nirgends benutzt). Seed-Liste gesunken: 7 Zahlen, 2 Bits, 9 Setzungen (vorher 10); S5 entfällt, die Nummer bleibt stehen.
+Katalog `k634_katalog.md`, Python `k634_test_h406.py` → `k634_out.txt`, Wolfram `k634b_gegenprobe.wl` → `k634b_out.txt`. Qiskit nicht eingesetzt.
+Grenze: Das Urteil hängt an der Abgrenzung „eine relative Hand, die kein Ergebnis benutzt, ist kein Eintrag“; sonst „trägt teilweise“ und Zahl 10.
+Weggabel: (a) Runde v5-r12 bauen (Empfehlung; Erkundung Seed-Liste, H404, H405, H406); (b) Brücke Q = ½ − (i/3)·G über e₇ → e₈ im Turm weiterführen (Angriff auf S8); (c) nächster Seed-Eintrag nach demselben Muster (S10 gegen S2/Z1 oder S3/S11 am Rand b = 0).

@@ -6,7 +6,7 @@ einer Setzung senkt die Zahl nicht. Die Liste wird hier fortgeschrieben; Änderu
 Quelle des ersten Stands: `hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md`.
 Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten (vier freie Kopplungen, H192–H204).
 
-## Stand 03.12.2026 (nach H404): 7 Zahlen, 2 Bits, 10 strukturelle Setzungen
+## Stand 03.12.2026 (nach H406): 7 Zahlen, 2 Bits, 9 strukturelle Setzungen
 
 ### Zahlen (7)
 
@@ -27,7 +27,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | B1 | Ebene | gesetzt; von (θ₁₂, θ₁₃) verlangt (ohne Ebene 2,48 σ) |
 | B2 | Zweig (s_b zusammen mit a → 180° − a; Vorzeichen von δ_CP) | gesetzt über drei Setzungen (H325); Daten ziehen sin δ < 0 schwach vor |
 
-### Strukturelle Setzungen (10)
+### Strukturelle Setzungen (9)
 
 | Nr. | Eintrag | Fundstelle |
 |---|---|---|
@@ -35,7 +35,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | S2 | Zählregel (Gewicht 2 je Spin, Casimir-Fläche, alle Spins) | Postulat; H316, H355; H360: Casimir = Betrag von ½ + (j+½)J; H361: der Turm trägt Spins nur bis 3, die Leiter aller Spins ist Teil des Postulats; H362: Leiter und Casimir-Fläche sind die Laplace-Moden der Hopf-Sphäre S³, gesetzt bleiben das Modenbild, das Gewicht 2 (ein Faser-Sektor, m = ±j) und der fehlende Krümmungsterm; H363: G zeichnet je Stufe genau zwei Moden aus (größte Ladung, Kern-Ebene), gesetzt bleiben die Regel „nur diese zählen“ und die Stufe HS(2); H364: die Stufe ist nicht nötig, die Kern-Moden tragen in Dimension 4, 8, 16 den Spin k/2 unter jeder su(2) durch L(e); gesetzt bleiben C1 (nur diese Moden) und C2 (Fläche = Casimir); H367: bei auf S³ quantisiertem Querimpuls empfängt der Feldkern über den Austausch exakt k(k+2), gesetzt bleibt die Zuordnung der Querrichtungen zur Kugel; H368: p₈ ∝ 1/Radius folgt aus dem Zylinderbild, der Wert p₈² = 1 nicht (Gleichung erster Ordnung gibt Gewicht 3/2, Kern (k+1)² + 5/4); p₈² = 1 ist umbenannt in „Kern als Feld zweiter Ordnung“ bzw. „Versatz 5/4 aus H274 abziehen“; H369: Spinor-Gewicht (d−1)/2 und |G|_Kern = 3/2 haben keine gemeinsame Herkunft, sie treffen sich nur bei d = 4 (Kugel-Setzung); kein Gewicht aus ℝ[G]; H370: bei Zählung nach der Kernkomponente (wie in H363/H364) ist die Zylinderfrequenz am Kern nativ ±(k+1), damit (k+1)²; die Setzung für (k+1)² heißt jetzt nur noch „Tiefe = ln r“ |
 | S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273 |
 | S4 | Lage „keine Gerade“ ⇔ SÂ | H295 |
-| S5 | Feldgleichung D_θ und Ladung Q haben dieselbe Hand (Gewichte L : R = 1 : 2, Q(e₈) − ½ = (i/3)G, H334); absolute Hand ist Konvention, G = Erzeuger von D_θ hergeleitet | H345, H405 |
+| S5 | entfallen (H406): G = Erzeuger von D_θ hergeleitet (H345), absolute Hand Konvention (H405), keine relative Hand zur Ladung von einem Ergebnis benutzt (H406) | H345, H405, H406 |
 | S6 | c ≠ 0, und die Zeitentwicklung ist der Fluss von c·G; positive Frequenz bezüglich dieser Zeit (Spektralbedingung der Quantenmechanik) legt i = sign(c)·R(e₈) fest | H343, H404 |
 | S7 | entfallen (H404): folgt aus S6 und der Spektralbedingung | H325, H343, H404 |
 | S8 | ℂ-lineares Wörterbuch | H295, H342 |
@@ -115,3 +115,4 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 03.12.2026, Runde v5-r11 (H393–H403, Strang W angehalten): Zahl gleich (7 Zahlen, 2 Bits, 11 Setzungen). Kein Eintrag fällt weg; die W-Setzungen stehen außerhalb der Zählung. Widerlegt H393, H398, H399, H402; trägt teilweise H394–H397, H400, H401, H403; trägt keiner. Die offene Wahl wanderte ε → χ/g → v → C ↔ S → dim Ψ_⊥ = 2 → (Ψ_⊥ = Kern, J_B) → (N = 4, Eigenanteil) → D4 → S₄ → L statt R → Lesart (I)/(II); das Ziel (3g, −g) ist aus H379/H380 selbst gesetzt, außerhalb der W-Kette hängt kein Ergebnis an W (H403). [Runde v5-r11](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r11_w_strang_angehalten/README.md)
 - 03.12.2026, H404 (trägt): **S7 (positive Frequenz) gestrichen**, Zahl sinkt auf 7 Zahlen, 2 Bits, 10 Setzungen (vorher 11). Unter S6 (Zeitentwicklung = Fluss von c·G, c ≠ 0) ist die Einheit, die „positive Frequenz“ festlegt, eindeutig (I = sign(c)·R(e₈), Kommutant von G, Python und Wolfram); jeder Gebrauch von S7 im Bestand hängt an sign(c) bzw. am Zweig. S6 ist neu gefasst, die Nummer S7 bleibt als „entfallen“ stehen (Verweise lesen sich als S6). Voraussetzung: Die Spektralbedingung der Quantenmechanik zählt als Axiom, nicht als Eintrag; sonst wäre S7 nur umbenannt und die Zahl bliebe 11. Die Spannung aus H401 steht jetzt gegen S6. [Ergebnis H404](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md)
 - 03.12.2026, H405 (trägt teilweise): Zahl gleich (7 Zahlen, 2 Bits, 10 Setzungen). Kein Eintrag fällt weg, S5 ist neu gefasst: Die absolute Hand ist Konvention (K spiegelt Hand, Uhr, Ladung, Anomalie-Auswahl, Wörterbuch, Lage und δ_CP gemeinsam), G als Erzeuger von D_θ ist hergeleitet; gesetzt bleibt die relative Hand von D_θ und Q (Q(e₈) − ½ = (i/3)G gilt nur bei gleicher Hand, gemischt Rest 1,41). Möglicher Ausweg: gemeinsamer Ursprung der Gewichte 1 : 2 in Q und G (H406), dann Zahl 9. [Ergebnis H405](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md)
+- 03.12.2026, H406 (trägt): **S5 gestrichen**, Zahl sinkt auf 7 Zahlen, 2 Bits, 9 Setzungen (vorher 10). Das Betragsverhältnis L : R = 1 : 2 hat in Q und G einen gemeinsamen Ursprung (Aufspaltung 3 : 1 zwischen span{1, e} und e^⊥, Gewicht ½; auf 𝕆 nachträglich Q(e₇) = ½ − (i/3)·G₈ exakt). Keine Bestandskonstruktion verbindet die Hände, aber kein Ergebnis hängt an der relativen Hand zur Ladung (Q(e₈) wird außerhalb von H334/H405 nirgends benutzt). Die Nummer S5 bleibt als „entfallen“ stehen. Voraussetzung: Abgrenzung „eine relative Hand, die kein Ergebnis benutzt, ist kein Eintrag“; wer sie trotzdem zählt, kommt auf „trägt teilweise“ und die Zahl bleibt 10. [Ergebnis H406](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Ergebnis_H406.md)
