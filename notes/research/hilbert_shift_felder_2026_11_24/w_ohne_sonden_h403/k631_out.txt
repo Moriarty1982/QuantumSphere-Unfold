@@ -1,0 +1,74 @@
+==============================================================================================================
+H403 (k631) Teil C: Lesart (II) auf S = Kern + 3 Generationsebenen, Python (numpy)
+==============================================================================================================
+
+--- M_L = L8*G auf S (8 reell = 4 komplex) ---
+symmetrisch: True; Spektrum (reell, je 2 fuer komplex): [-0.5000, -0.5000, -0.5000, -0.5000, -0.5000, -0.5000, +1.5000, +1.5000]
+M|Kern = [[1.5, 0.0], [0.0, 1.5]], M|Richtungen diag = [-0.5], Kern<->Richtungen Mischblock = 0.0e+00
+Blockspuren (reell): Kern +3.0000, Richtungen -3.0000, Gesamtspur +0.0000; Mittelwerte je reeller Dimension: Kern +1.5000, Richtungen -0.5000
+Quotient Kern:Richtungen der Eigenwerte (Mittelwert): signiert -3.0000, unsigniert 3.0000; Verhaeltnis der Blockspuren Kern:Richtungen: -1.0000
+Singulaerwerte: [+0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +1.5000, +1.5000]; Verhaeltnis groesster:kleinster: 3.0000
+
+--- M_R = R8*G auf S (8 reell = 4 komplex) ---
+symmetrisch: True; Spektrum (reell, je 2 fuer komplex): [+0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +1.5000, +1.5000]
+M|Kern = [[1.5, 0.0], [0.0, 1.5]], M|Richtungen diag = [0.5], Kern<->Richtungen Mischblock = 0.0e+00
+Blockspuren (reell): Kern +3.0000, Richtungen +3.0000, Gesamtspur +6.0000; Mittelwerte je reeller Dimension: Kern +1.5000, Richtungen +0.5000
+Quotient Kern:Richtungen der Eigenwerte (Mittelwert): signiert +3.0000, unsigniert 3.0000; Verhaeltnis der Blockspuren Kern:Richtungen: +1.0000
+Singulaerwerte: [+0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +1.5000, +1.5000]; Verhaeltnis groesster:kleinster: 3.0000
+
+##### C1: Kernanteil des 3-Eigenvektors (M_L) #####
+Eigenraum zu 3/2: Dimension 2; Kernanteil ||P_Kern v||^2 je Basisvektor: [1.0, 1.0]; jeder Vektor des Raums hat Kernanteil 1 (Projektor-Rest 0.0e+00)
+  Kernrichtung e0: <v|M_L|v> = +1.5000, Rest ||M v - lambda v|| = 0.0e+00
+  Kernrichtung 45 Grad (e0+e8)/sqrt2 = J_B-Eigenvektor +1: <v|M_L|v> = +1.5000, Rest ||M v - lambda v|| = 0.0e+00
+  Kernrichtung 135 Grad (e0-e8)/sqrt2 = J_B-Eigenvektor -1: <v|M_L|v> = +1.5000, Rest ||M v - lambda v|| = 0.0e+00
+  Kernrichtung 30 Grad: <v|M_L|v> = +1.5000, Rest ||M v - lambda v|| = 0.0e+00
+  => Der Eigenraum ist der ganze Kern (Dimension 2, 1 komplex); jede Kernrichtung ist Eigenvektor, 45 Grad ist nicht ausgezeichnet (U(1)-Entartung); J_B waehlt 45/135 Grad nur ueber den Spiegel, nicht ueber M.
+
+##### C2: Gewichte bei Projektion auf eine Kernrichtung u + drei Generationsrichtungen g1,g2,g3 #####
+M_L auf (u,g1,g2,g3): diag [1.5, -0.5, -0.5, -0.5], Offdiag-Norm 0.0e+00
+Gleichvektor c = (u+g1+g2+g3)/2: Gewichte [0.25, 0.25, 0.25, 0.25]; <c|M|c> = +0.0000; Gewicht im 3-Eigenraum 0.2500; Gewicht im -1/2-Raum 0.7500
+Natuerliche Gewichtssaetze ohne Wahl (4 komplexe Moden: Kern, g1, g2, g3):
+  Dimensionsanteil: [0.25, 0.25, 0.25, 0.25]  = ['1/4', '1/4', '1/4', '1/4']; Kern gegen Summe der Richtungen: 1/4 : 3/4
+  |lambda| / sum|lambda|: [0.5, 0.166667, 0.166667, 0.166667]  = ['1/2', '1/6', '1/6', '1/6']; Kern gegen Summe der Richtungen: 1/2 : 1/2
+  lambda^2 / sum lambda^2: [0.75, 0.083333, 0.083333, 0.083333]  = ['3/4', '1/12', '1/12', '1/12']; Kern gegen Summe der Richtungen: 3/4 : 1/4
+  Dimensionsanteil: Zusammenlegen EINES Paares (6 Moeglichkeiten) gibt (1/4,1/4,1/2) in 6 Faellen: [((0, 1), [0.25, 0.25, 0.5]), ((0, 2), [0.25, 0.25, 0.5]), ((0, 3), [0.25, 0.25, 0.5]), ((1, 2), [0.25, 0.25, 0.5]), ((1, 3), [0.25, 0.25, 0.5]), ((2, 3), [0.25, 0.25, 0.5])]
+  |lambda| / sum|lambda|: Zusammenlegen EINES Paares (6 Moeglichkeiten) gibt (1/4,1/4,1/2) in 0 Faellen: []
+  lambda^2 / sum lambda^2: Zusammenlegen EINES Paares (6 Moeglichkeiten) gibt (1/4,1/4,1/2) in 0 Faellen: []
+  (Paar (1,2),(1,3),(2,3) = zwei Generationen; (0,k) = Kern + eine Generation. Jede Paarwahl ist eine Wahl; sie bricht die Gleichstellung der Generationen.)
+  Ohne Zusammenlegen sind die Gewichte (II) vierstellig: Dimensionsanteil (1/4,1/4,1/4,1/4); (1/4,1/4,1/2) ist dreistellig.
+  Zweikanal 'Kern : Summe der Richtungen' (Dimension 1 : 3 komplex): Dimensionsanteile 1/4 : 3/4; |lambda|-Gewichte 1/2 : 1/2 (Blockspuren 3 : -3, spurfrei); lambda^2-Gewichte 3/4 : 1/4.
+
+##### C3: Quotient fuer L und R, signiert/unsigniert #####
+  L: Kern +1.5000, Richtungen [-0.5]; signierter Quotient Kern/Richtungen = -3.0000; unsigniert 3.0000; Gesamtspur +0.0000 (spurfrei)
+  R: Kern +1.5000, Richtungen [0.5]; signierter Quotient Kern/Richtungen = +3.0000; unsigniert 3.0000; Gesamtspur +6.0000 (nicht spurfrei)
+  zum Vergleich G auf S (antisymmetrisch): G|Kern = -3/2 L8|Kern, G|Richtungen = +1/2 L8|Richtungen: Faktoren -3/2 : +1/2 -> -3 (L-Hand); in der R-Hand ergibt R8*G die Faktoren +3/2 : +1/2 -> +3
+  Verschiebung beider Faktoren um s (G + s*1 ist kein Erzeuger): nur der unsignierte Betrag 3 ist von L/R unabhaengig, das Vorzeichen haengt an L gegen R.
+
+##### C4: Zweikanal-Ablesung Kern gegen Summe der Richtungen, Schur-Bedingung #####
+  Kopplungsblock Kern<->Richtungen in M_L: ||H_kd|| = 0.0e+00; auch L8, R8, G, C, J_B, J_L, M_R: L8 0.0e+00, R8 0.0e+00, G 0.0e+00, C 0.0e+00, J_B 0.0e+00, M_R 0.0e+00
+  Schur-Term der Richtungen auf den Kern bei z = 3.0: [[0.0, 0.0], [0.0, 0.0]]  (verlangt: v^2/(z - eps) = 2g > 0; hier 0)
+  Schur-Term der Richtungen auf den Kern bei z = 1.5: [[0.0, 0.0], [0.0, 0.0]]  (verlangt: v^2/(z - eps) = 2g > 0; hier 0)
+  Schur-Term der Richtungen auf den Kern bei z = 2.0: [[0.0, 0.0], [0.0, 0.0]]  (verlangt: v^2/(z - eps) = 2g > 0; hier 0)
+  Dreisonden-Eigenwert (H = {{0,g,g},{g,0,g},{g,g,eps}}, z = 3g genau bei eps = 2g): in (II) gibt es keine Diagonalenergie eps und keine Kopplung g zwischen Kern und Richtungen -> nicht ausdrueckbar.
+  z = 3g als Eigenwert: W = 2g*M hat auf dem Kern den Eigenwert 3g (g = halbe Skala von M, in (II) frei); dass g zugleich die direkte Sondenkopplung ist (Lesart (I)), folgt nicht.
+  Die Streckung g ist in (II) eine freie Skala (G + s*1 ist kein Erzeuger, Spektrum nur bis auf den Faktor festgelegt); z = 3g ist daher nur das Verhaeltnis 3, kein Arbeitspunkt relativ zu einer zweiten Groesse.
+
+##### C5: chi = sqrt2 g und Richtung 45 Grad #####
+  chi/g = sqrt2 ist in (I) das Verhaeltnis Dreier-Kopplung : direkte Kopplung. In (II) gibt es keine Kopplung zwischen Kern und Richtungen (alle G-vertraeglichen Operatoren blockdiagonal, Mischblock 0), also kein chi.
+  Singulaerwertverhaeltnis des Kreuzblocks M={{3,-3},{-1,-1}} der Erkundung: 3sqrt2 : sqrt2 = 3 : 1; in (II): Singulaerwerte von M_L [+0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +0.5000, +1.5000, +1.5000] -> 3/2 (x2) und 1/2 (x6); Verhaeltnis 3 : 1 gleich, aber Eigenwert-/Blockverhaeltnis, nicht Kreuzblock.
+
+##### TEIL D: Verwendung x (innerhalb/ausserhalb der W-Kette) | verlangte Groesse | (II) liefert? | nur mit L? #####
+(Zeilen aus k631_katalog.md; Spalte 'liefert (II)' aus Teil C oben; keine Wertung.)
+1 Spektrum W = 2g M = (3,-1,-1,-1)g (H400; v5-r10-Seed-Zeilen) | innerhalb | Spektrum, Spurfreiheit | ja: M_L (3/2, -1/2 x3 komplex), spurfrei | ja; M_R gibt (3/2,1/2,1/2,1/2), Spur 6
+2 signierter Zweikanalquotient (3g,-g), Quotient -3 (Erkundung W-Vermittler; H379/H380 uebernommen) | innerhalb | Quotient signiert -3 | ja: -3 fuer L | ja; R gibt +3
+3 Kanalstaerken 3:1 (Singulaerwerte 3sqrt2 : sqrt2, 'gegen 3:1 pruefen', Erkundung Z. 62) | innerhalb | Quotient unsigniert 3 | ja: 3 fuer L und R (Eigenwert-/Singulaerwertverhaeltnis); Kreuzblock-Form nicht | nein
+4 Arbeitspunkt z = 3g im Sondenblock: Schur v^2/(z-eps) = 2g; det(3g-H) = 8g^2(2g-eps) (Erkundung, H381, H382) | innerhalb | Schur-Term, eps, Kopplung Kern<->Richtungen | nein: Mischblock 0, Schur-Term 0, kein eps; nur Eigenwert 3g auf dem Kern bei freier Skala g | -
+5 chi = sqrt2 g, eps = g (H382, H394) | innerhalb | chi/g, eps/g | nein (keine Kopplung zwischen Kern und Richtungen) | -
+6 Gewichte v = (1,1,sqrt2)/2 = (1/4,1/4,1/2) (H382(d), H383, H397) | innerhalb | dreistellige Gewichte | nein: (II) gibt (1/4 x4); (1/4,1/4,1/2) nur nach Zusammenlegen eines Paares (6 Moeglichkeiten, Wahl); |lambda|- und lambda^2-Gewichte nie | -
+7 Richtung Kern-45 Grad (H384, H395) | innerhalb | ausgezeichnete Richtung 45 Grad | nein: ganzer Kern ist Eigenraum (jede Richtung); 45 Grad nur durch J_B | -
+8 Wiedergabe in Wiki, Paper, Seed-Liste, Uebergabe, AGENTS.md (17 Dateien: 8 Wiki-Seiten, 6 Paper-Dateien, Seed_Liste, Uebergabe, AGENTS.md) | ausserhalb (nur Wiedergabe) | keine eigene: Berichtsform von 1-7 | wie 1-7 | wie 1-7
+9 OP5-Triadenblock mit Symbol chi (v470/10_sphaera_and_physics.tex, OP5_QAM_Residual_Lift.tex, OP5_Common_Operator_Representation.md u. a.) | ausserhalb (vor W) | keine: chi nur als Symbol, kein Wert | - | -
+10 OP5_QAM_Residual_Lift.tex:6836-6852, H = g [[0,0,1],[0,0,1],[1,1,0]], Frequenz sqrt2 g | ausserhalb (kein W) | Frequenz sqrt2 g (Spektrum +-sqrt2 g, 0) | nicht W-Spektrum | -
+11 3:1 von G (H267, H278, H288, H275, H375, H376, H325, H341, H363, ...) | ausserhalb (kein W; Beruehrung nur ueber H400) | unsigniert 3:1 bzw. signiert -3:1 (Hand L) | ja (G, L8*G) | signiert -3: ja nur L (R: +3, H267 Lesart A/B)
+
+Alle Zahlen ohne Urteil; Gegenprobe in Wolfram: k631b_gegenprobe.wl.
