@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · Erkundung zur HC-Viertelphase
+
+- W=P₊−iP₋ als markierter, stromerhaltender Schaltungsschritt reproduziert. Vier feste π/6-Tausche und eine gemeinsame Ablesung mit ungefilterter HS(0)-Referenz liefern etwa 4,85 % Erfolgswahrscheinlichkeit. Eine alternative gewichtete Tauschsumme wählt die verlangte Spin-1-Überlagerung aus.
+- H270 und H359 begründen weder die Mehrkern-Wechselwirkung noch die gemeinsame Ablesung. Das Ziel der Herleitung aus der Feldgleichung ist blockiert. OP1 bleibt offen, kein Seed entfällt. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_HC_Viertelphase.md)
+- Erkundung ohne neue H-, k- oder Rundennummer. Artikelentwürfe auf Stand v5-r08.
+
 ## 03.12.2026, früh · H378–H380 (k606–k608) · Claude-Thread „weitermachen“
 
 - Autor „weiter“ zur Weggabel nach H377: Wandbild ruht, H377 in v5-r08; auf der Karte „Erst H378: S11 gleich S4?“.
