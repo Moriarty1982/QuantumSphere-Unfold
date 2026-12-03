@@ -6,6 +6,14 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · Runde v5-r10 eingebaut · Claude-Thread „Anhalten, Runde v5-r10“
+
+- **Runde v5-r10** (H382–H392, Strang Z2 von Marc angehalten): Rundentext in `sources/research/parts/v5-research-layers.tex`, Label `sec:v5-r10-w-mediator-compensator`, Ordner `notes/research/v5_r10_w_vermittler_kompensator_z2/` (README, `rounds/v5_r10_round.tex`), Eintrag in `qam/editions/v5_research_notes.json`. Elf Theoremlets r10.1–r10.11: H382, H383, H384, H386, H387, H388, H389, H391 tragen teilweise, H385 und H390 widerlegt, H392 Erkundung.
+- Begriffe festgeschrieben: Frame-Tausch links J_B = L8·C, rechts X = R8·C, Kern-Projektor J_L = L8⁻¹R8 = J_B·X (Klein-Gruppe); „Kompensator“ für die Familie (ersetzt den Namensvorschlag aus H388). **Berichtigung zu H390** ausdrücklich in der Runde: Restgruppe kπ/3 gilt nur auf dem Kern, auf 𝕊 kπ (H391); H390 nicht umgeschrieben.
+- Bilanz H386–H392: offenes Bit = Vorzeichen β ⇔ Kompensator-Kanal ⇔ keine stetige Symmetrie der Kernphase; unter D4 nur 0°/45°; Wert ⅔ seit H386 nicht angepasst. Seed-Liste gleich (7 Zahlen, 2 Bits, 11 Setzungen), Register v5.9.0 unverändert, keine Veröffentlichung.
+- Wiki (Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt, Content-overview, Wiki-Pflege), Seed-Liste, AGENTS.md und Artikelentwürfe (Preprint, Physik-Paper) nachgezogen.
+- Nächste Runde v5-r11. Nächste freie Nummern H393, k621.
+
 ## 03.12.2026 · H392 (k620, Erkundung) · Claude-Thread „weitermachen“
 
 - **H392** (Erkundung, keine Vorab-Notiz): Entscheidet der Kernblock allein Z2? **Nein.** Auf dem Kern bilden Fluss und Spiegelungen C, J_B die Diedergruppe D4; die Kopien-ℤ₃ wirkt dort nur als ±1. D4-invariante Quartiken sind nur bei 0° und 45° stationär, die Lage entscheidet das Vorzeichen 2a − b (Bit aus H386). Seed-Liste gleich. Rechnung k620 Python, Gegenprobe k620b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/kernblock_z2_h392/`.
