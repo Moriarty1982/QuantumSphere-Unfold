@@ -1,0 +1,22 @@
+Ausfuehrung ueber MCP-Tool WolframLanguageEvaluator (zustandslos, exakt), Auswahl (0,1,5,8) (Kopienindizes 1-basiert {1,2,6,9}); Kopie des .wl in einer Zelle ausgefuehrt, aequivalent zu k626b_gegenprobe.wl (Ausgaben ueber Print; Variablennamen cc/Dm/V4 statt c/Dm).
+Hinweis: Ein erster Lauf hatte die Matrix fuer NullSpace falsch transponiert (Null-Vektor der Laenge 5, Phi d0 != 0); er wurde verworfen, die Zeile korrigiert. Unten NUR die Ausgabe des zweiten (gueltigen) Laufs.
+Warnung: Symbol::undefined2: Warning: Global symbols "Lop, V4, V4, Phi, V4, Phi, Phi, S0, Mo, S0, Mo, ... V, Ck, L8k, U, U, Ck, Ck, U, U, L8k, L8k, U, U" are undefined.  (Lint-Warnung der Oberflaeche zu Zuweisungen in Do/Print; Ergebnisse unberuehrt)
+Warnung am Ende: General::messages: Messages were generated which may indicate errors.
+Rueckgabewert: Out[1]= Null
+
+null = {-1, -1, 1, 1}
+c = {-1, -1, 1, 1}
+Phi d0 = 0; Phi d7 = 0
+Singulaerwerte {1/Sqrt[2]} Hauptwinkel Grad {45}
+   (SingularValueList liefert nur die vom Betrag her positiven Werte; der zweite Singulaerwert ist 0, d. h. zweiter Hauptwinkel 90 Grad)
+C32: Kern M = {{1, 0}, {0, -1}} Leck = 0 | Dublett(Blk) M = {{-1/2, 0}, {0, -1}} Leck = Sqrt[3]/2
+L(e8): Kern M = {{0, -1}, {1, 0}} Leck = 0 | Dublett(Blk) M = {{0, 0}, {0, 0}} Leck = 1
+L(emb(e7,v_1)): Kern M = {{0, 0}, {0, 0}} Leck = 1 | Dublett(Blk) M = {{0, -1/2}, {1/2, 0}} Leck = Sqrt[3]/2
+L(emb(e7,v_2)): Kern M = {{0, 0}, {0, 0}} Leck = 1 | Dublett(Blk) M = {{0, (1 - Sqrt[3])/4}, {(-1 + Sqrt[3])/4, 0}} Leck = Sqrt[(6 + Sqrt[3])/2]/2
+L(emb(e7,v_3)): Kern M = {{0, 0}, {0, 0}} Leck = 1 | Dublett(Blk) M = {{0, -1/2}, {1/2, 0}} Leck = Sqrt[3]/2
+L(emb(e7,v_4)): Kern M = {{0, 0}, {0, 0}} Leck = 1 | Dublett(Blk) M = {{0, (1 - Sqrt[3])/4}, {(-1 + Sqrt[3])/4, 0}} Leck = Sqrt[(6 + Sqrt[3])/2]/2
+   (v_1..v_4 = die vier Kopien der Auswahl in Reihenfolge 0,1,5,8)
+C32.Phi == Phi.T1V: True
+Dublett(V): T1V {{1, 0}, {0, -1}}; LV {{0, -1}, {1, 0}}; Leck T1V 0, LV 0
+Abstieg L_V: |Phi x| = 0, |Phi L_V x| = Sqrt[3]
+E3 Loesung: {{u[1, 2] -> 0, u[2, 1] -> 0, u[2, 2] -> u[1, 1]}}

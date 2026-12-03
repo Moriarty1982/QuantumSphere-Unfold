@@ -1,0 +1,234 @@
+==============================================================================================================
+H398 (k626): Dublett (c (x) e0, c (x) e7) vs Kern span{e0, e8}; Python/numpy numerisch (Toleranz 1e-09)
+==============================================================================================================
+Kern: C|K = [[1, 0], [0, -1]]  L8|K = [[0.0, -1.0], [1.0, 0.0]] ; Dublett: T1 = [[1.0, 0.0], [0.0, -1.0]]  L_e7 = [[0.0, -1.0], [1.0, 0.0]]  -> gleich: True
+Kontrolle: HS(5)-Operatoren (k325-Arithmetik): Lb[8] auf (E0,E8) = [[0.0, -1.0], [1.0, 0.0]] ; C32 auf (E0,E8) = [[1, 0], [0, -1]]
+
+=== A0. Wie ist das Dublett im Bestand konstruiert? ===
+  Quelle: k328_rest_hs0.py spaces(): R0 = null([(s v)^T; 1^T]), place(coef, comp): x[8k + comp] = coef_k (Traegerkoordinaten V = (+)_k O, 8m Komponenten);
+  Wp = [place(c,0)] + [place(s c, 7)] + ...; k330b (2) c (x) e0, c (x) e7 mit Q(c (x) y) = c (x) Q8 y (k625 B2).  Es gibt in k328/k328b/k330/k330b KEINE Einbettung in 32 HS(5)-Komponenten.
+  Phi: V -> HS(5), Phi = hstack(B_k^T); K = ker Phi traegt den Rest (k325 ops(): Kb = vt[r:]).  Das Dublett (R0 (x) {e0, e7}) liegt IN K.
+
+=== A. Dublett fuer die 9 H142-Auswahlen mit Kern enthaelt 0 und 1 (transportierte Orientierung s = +1) ===
+
+-- Auswahl (0, 1, 5, 8) = ['f0(x)f0', 'f0(x)f120', 'f120(x)f240', 'f240(x)f240']; c = [ 1.  1. -1. -1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.7e-14; in W: 1.7e-14
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 3.3e-16   (E0-Summe sum c_k = -3.3e-16; emb-Summe c^T V = [-0.0, 0.0, -0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: +1, e16: -1, e24: -1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 2.1e-15; in W: 2.2e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 5.2e-16   (E0-Summe sum c_k = -3.3e-16; emb-Summe c^T V = [-0.0, 0.0, -0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: +1, e23: -1, e31: -1
+
+-- Auswahl (0, 2, 4, 7) = ['f0(x)f0', 'f0(x)f240', 'f120(x)f120', 'f240(x)f120']; c = [ 1.  1. -1. -1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 2.1e-15; in W: 7.5e-15
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 1.1e-16   (E0-Summe sum c_k = -1.1e-16; emb-Summe c^T V = [-0.0, 0.0, 0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: +1, e16: -1, e24: -1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.7e-15; in W: 5.7e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 9.4e-16   (E0-Summe sum c_k = -1.1e-16; emb-Summe c^T V = [-0.0, 0.0, 0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: +1, e23: -1, e31: -1
+
+-- Auswahl (0, 3, 7, 8) = ['f0(x)f0', 'f120(x)f0', 'f240(x)f120', 'f240(x)f240']; c = [ 1.  1. -1. -1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.7e-14; in W: 1.7e-14
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 2.2e-16   (E0-Summe sum c_k = +2.2e-16; emb-Summe c^T V = [-0.0, 0.0, 0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: +1, e16: -1, e24: -1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.7e-15; in W: 5.6e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 7.4e-16   (E0-Summe sum c_k = +2.2e-16; emb-Summe c^T V = [-0.0, 0.0, 0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: +1, e23: -1, e31: -1
+
+-- Auswahl (0, 4, 5, 6) = ['f0(x)f0', 'f120(x)f120', 'f120(x)f240', 'f240(x)f0']; c = [ 1. -1. -1.  1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: -1), (k=2: -1), (k=3: +1); |d|^2 = 4.0; in K: 3.2e-15; in W: 3.3e-15
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 2.2e-16   (E0-Summe sum c_k = +2.2e-16; emb-Summe c^T V = [-0.0, 0.0, 0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: -1, e16: -1, e24: +1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: -1), (k=2: -1), (k=3: +1); |d|^2 = 4.0; in K: 1.0e-15; in W: 1.5e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 6.8e-16   (E0-Summe sum c_k = +2.2e-16; emb-Summe c^T V = [-0.0, 0.0, 0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: -1, e23: -1, e31: +1
+
+-- Auswahl (1, 2, 3, 6) = ['f0(x)f120', 'f0(x)f240', 'f120(x)f0', 'f240(x)f0']; c = [ 1.  1. -1. -1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 9.6e-16; in W: 4.7e-15
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 0.0e+00   (E0-Summe sum c_k = +0.0e+00; emb-Summe c^T V = [-0.0, -0.0, 0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: +1, e16: -1, e24: -1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.0e-15; in W: 5.8e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 4.4e-16   (E0-Summe sum c_k = +0.0e+00; emb-Summe c^T V = [-0.0, -0.0, 0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: +1, e23: -1, e31: -1
+
+-- Auswahl (1, 3, 5, 7) = ['f0(x)f120', 'f120(x)f0', 'f120(x)f240', 'f240(x)f120']; c = [ 1. -1. -1.  1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: -1), (k=2: -1), (k=3: +1); |d|^2 = 4.0; in K: 1.8e-15; in W: 2.8e-15
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 0.0e+00   (E0-Summe sum c_k = +0.0e+00; emb-Summe c^T V = [0.0, -0.0, 0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: -1, e16: -1, e24: +1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: -1), (k=2: -1), (k=3: +1); |d|^2 = 4.0; in K: 8.3e-16; in W: 1.7e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 3.8e-16   (E0-Summe sum c_k = +0.0e+00; emb-Summe c^T V = [0.0, -0.0, 0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: -1, e23: -1, e31: +1
+
+-- Auswahl (1, 4, 6, 8) = ['f0(x)f120', 'f120(x)f120', 'f240(x)f0', 'f240(x)f240']; c = [ 1.  1. -1. -1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.4e-15; in W: 1.6e-15
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 4.4e-16   (E0-Summe sum c_k = -4.4e-16; emb-Summe c^T V = [-0.0, 0.0, -0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: +1, e16: -1, e24: -1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 9.7e-16; in W: 1.3e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 3.5e-16   (E0-Summe sum c_k = -4.4e-16; emb-Summe c^T V = [-0.0, 0.0, -0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: +1, e23: -1, e31: -1
+
+-- Auswahl (2, 3, 4, 8) = ['f0(x)f240', 'f120(x)f0', 'f120(x)f120', 'f240(x)f240']; c = [ 1. -1. -1.  1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: -1), (k=2: -1), (k=3: +1); |d|^2 = 4.0; in K: 1.5e-15; in W: 2.8e-15
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 1.1e-16   (E0-Summe sum c_k = -1.1e-16; emb-Summe c^T V = [0.0, 0.0, -0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: -1, e16: -1, e24: +1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: -1), (k=2: -1), (k=3: +1); |d|^2 = 4.0; in K: 1.2e-15; in W: 2.6e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 8.0e-16   (E0-Summe sum c_k = -1.1e-16; emb-Summe c^T V = [0.0, 0.0, -0.0, -0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: -1, e23: -1, e31: +1
+
+-- Auswahl (2, 5, 6, 7) = ['f0(x)f240', 'f120(x)f240', 'f240(x)f0', 'f240(x)f120']; c = [ 1.  1. -1. -1.], |c|^2 = 4.0, alle |c_k| gleich: True; dim K = 10, dim W = 8, Rang Phi = 22
+   (V)   d0 = c (x) e0: Komponenten (Traeger k, Oktonion-Koord. 0) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.5e-15; in W: 3.9e-15
+   (P)   Phi d = sum_k c_k iota_k(e0) in HS(5): |Phi d| = 6.7e-16   (E0-Summe sum c_k = -6.7e-16; emb-Summe c^T V = [0.0, 0.0, 0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e0: +1, e8: +1, e16: -1, e24: -1
+   (V)   d7 = c (x) e7: Komponenten (Traeger k, Oktonion-Koord. 7) = (k=0: +1), (k=1: +1), (k=2: -1), (k=3: -1); |d|^2 = 4.0; in K: 1.3e-15; in W: 3.6e-15
+   (P)   Phi d = sum_k c_k iota_k(e7) in HS(5): |Phi d| = 4.0e-16   (E0-Summe sum c_k = -6.7e-16; emb-Summe c^T V = [0.0, 0.0, 0.0, 0.0])
+   (Blk) d (V = HS(5), Traeger k <-> Block k) in HS(5)-Komponenten: e7: +1, e15: +1, e23: -1, e31: -1
+
+  Fazit A: Das Dublett ist nur in V (4 x 8) ein 32-Komponenten-Vektor; sein Phi-Bild in HS(5) ist 0 (Lesart P). Lesart Blk ist eine Identifikation, die nicht im Bestand steht.
+
+=== B/E1. Standard-Einschluss S c HS(5): e0 -> E0, e8 -> E8 ===
+  (0, 1, 5, 8): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 1.1e-15, |P_Phi(V) E0| = 1.0000
+  (0, 2, 4, 7): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 7.4e-16, |P_Phi(V) E0| = 1.0000
+  (0, 3, 7, 8): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 3.4e-16, |P_Phi(V) E0| = 1.0000
+  (0, 4, 5, 6): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 8.5e-16, |P_Phi(V) E0| = 1.0000
+  (1, 2, 3, 6): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 1.0e-15, |P_Phi(V) E0| = 1.0000
+  (1, 3, 5, 7): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 3.0e-16, |P_Phi(V) E0| = 1.0000
+  (1, 4, 6, 8): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 2.5e-16, |P_Phi(V) E0| = 1.0000
+  (2, 3, 4, 8): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 3.2e-16, |P_Phi(V) E0| = 1.0000
+  (2, 5, 6, 7): (Blk) Hauptwinkel span{E0,E8} vs span{d0,d7}: [45. 90.]; (P) Phi d = 0 -> undefiniert (ein Raum ist 0); E8 in einer Kopie? Abstand zu B_k: [1.0, 1.0, 1.0, 1.0]; E0 in allen Kopien; |P_Phi(V) E8| = 3.3e-16, |P_Phi(V) E0| = 1.0000
+  Kern-Bild span{E0,E8}  gegen Bild der Kopien Phi(V) (dim 22 = 1 + 7*3): Hauptwinkel [ 0. 90.] (ein Winkel 0 = E0, ein Winkel 90 = E8)
+
+=== B/E2. Verdopplungsabbildungen und Blockzuordnung ===
+  x -> (x,0): e0->E0, e8->E8: Hauptwinkel zum Dublett (Blk, alle 9 Auswahlen): [(np.float64(45.0), np.float64(90.0))]
+  x -> (0,x): e0->E16, e8->E24: Hauptwinkel zum Dublett (Blk, alle 9 Auswahlen): [(np.float64(45.0), np.float64(90.0))]
+  Blockzuordnung (Blk): d0 = sum_k c_k e_{8k}, d7 = sum_k c_k e_{8k+7}; Hauptwinkel zu span{E0,E8} fuer alle 24 Reihenfolgen der Traeger -> Bloecke:
+    [(np.float64(45.0), np.float64(90.0))] (alle |c_k| = 1, daher reihenfolgeunabhaengig)
+  Mit den Kopiengewichten v_k: Summe_k c_k * (sum_m v_k[m] e_{8m}) bzw. sum_k c_k emb(e7, v_k):
+   (0, 1, 5, 8): |sum_k c_k sum_m v_k[m] e_8m| = 5.2e-16, |sum_k c_k emb(e7,v_k)| = 5.2e-16;   (0, 2, 4, 7): |sum_k c_k sum_m v_k[m] e_8m| = 9.4e-16, |sum_k c_k emb(e7,v_k)| = 9.4e-16;   (0, 3, 7, 8): |sum_k c_k sum_m v_k[m] e_8m| = 7.4e-16, |sum_k c_k emb(e7,v_k)| = 7.4e-16;   (0, 4, 5, 6): |sum_k c_k sum_m v_k[m] e_8m| = 6.8e-16, |sum_k c_k emb(e7,v_k)| = 6.8e-16;   (1, 2, 3, 6): |sum_k c_k sum_m v_k[m] e_8m| = 4.4e-16, |sum_k c_k emb(e7,v_k)| = 4.4e-16;   (1, 3, 5, 7): |sum_k c_k sum_m v_k[m] e_8m| = 3.8e-16, |sum_k c_k emb(e7,v_k)| = 3.8e-16;   (1, 4, 6, 8): |sum_k c_k sum_m v_k[m] e_8m| = 3.5e-16, |sum_k c_k emb(e7,v_k)| = 3.5e-16;   (2, 3, 4, 8): |sum_k c_k sum_m v_k[m] e_8m| = 8.0e-16, |sum_k c_k emb(e7,v_k)| = 8.0e-16;   (2, 5, 6, 7): |sum_k c_k sum_m v_k[m] e_8m| = 4.0e-16, |sum_k c_k emb(e7,v_k)| = 4.0e-16;
+
+=== B/E3. Isometrien span{e0,e8} -> span{d0,d7} (Basis d0^, d7^) mit C -> T1, L8 -> L_e7 ===
+  Loesungsraum des linearen Systems U C = T1 U, U L8 = L_e7 U: Dimension 1 ; Basis U = [[0.7071067811865475, 0.0], [0.0, 0.7071067811865476]]
+  isometrische Loesungen: U = +- [[1.0, 0.0], [0.0, 1.0]]  (orthogonal: True ); also e0 -> +-d0^, e8 -> +-d7^ mit gleichem Vorzeichen
+  Ist U Einschraenkung eines Turmoperators? Suche in HS(5) (Lesart Blk): O in {L(a), R(a), C L(a), L(a) C, R(a)C, ..., L(a)L(b), L(a)R(b), R(a)R(b)}, a, b in {E_0..E_31, d0^, d7^}; Bedingung: O e0 = s d0^, O e8 = s d7^ (s = +-1); schwaecher: O span{e0,e8} c Dublett isometrisch.
+  (0, 1, 5, 8): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (0, 2, 4, 7): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (0, 3, 7, 8): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (0, 4, 5, 6): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (1, 2, 3, 6): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (1, 3, 5, 7): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (1, 4, 6, 8): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (2, 3, 4, 8): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  (2, 5, 6, 7): Bibliothek 3673 Operatoren; Kern -> Dublett isometrisch (Unterraum): 0 []; exakt e0->s d0^, e8->s d7^: 0 []
+  Zusatz: Abbildung e0 -> d0^ ueber L(d0^) (liefert e0 -> d0^) und Bild von e8:
+   (0, 1, 5, 8): L(d0^) e8 = Komponenten {np.int64(0): -0.5, np.int64(8): 0.5, np.int64(16): -0.5, np.int64(24): 0.5}; Abstand zu +-d7^: 1.4142
+   (0, 2, 4, 7): L(d0^) e8 = Komponenten {np.int64(0): -0.5, np.int64(8): 0.5, np.int64(16): -0.5, np.int64(24): 0.5}; Abstand zu +-d7^: 1.4142
+   (0, 3, 7, 8): L(d0^) e8 = Komponenten {np.int64(0): -0.5, np.int64(8): 0.5, np.int64(16): -0.5, np.int64(24): 0.5}; Abstand zu +-d7^: 1.4142
+
+=== B/E4. Wirkung der Turmoperatoren auf span{e0,e8} und auf span{d0,d7}: Matrix (P^T O P) und Leck |(1-P) O P| ===
+
+  -- Auswahl (0, 1, 5, 8)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, -0.0]] Leck 1.000
+     L(emb(e7,v_0))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_1))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_5))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_8))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     Hauptwinkel der Raeume (Blk): [45. 90.]
+
+  -- Auswahl (0, 2, 4, 7)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, -0.0]] Leck 1.000
+     L(emb(e7,v_0))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_2))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_4))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_7))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+
+  -- Auswahl (0, 3, 7, 8)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, -0.0]] Leck 1.000
+     L(emb(e7,v_0))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_3))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_7))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_8))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+
+  -- Auswahl (0, 4, 5, 6)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     L(emb(e7,v_0))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_4))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_5))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_6))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+
+  -- Auswahl (1, 2, 3, 6)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, -0.0]] Leck 1.000
+     L(emb(e7,v_1))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_2))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_3))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_6))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+
+  -- Auswahl (1, 3, 5, 7)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     L(emb(e7,v_1))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_3))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_5))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_7))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+
+  -- Auswahl (1, 4, 6, 8)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, -0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     L(emb(e7,v_1))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_4))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_6))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_8))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+
+  -- Auswahl (2, 3, 4, 8)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, -0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     L(emb(e7,v_2))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_3))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.183], [0.183, 0.0]] Leck 0.983
+     L(emb(e7,v_4))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_8))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+
+  -- Auswahl (2, 5, 6, 7)
+     C32                    Kern: M = [[1.0, 0.0], [0.0, -1.0]] Leck 0.000 | Dublett(Blk): M = [[-0.5, 0.0], [0.0, -1.0]] Leck 0.866
+     L(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[-0.0, 0.0], [0.0, -0.0]] Leck 1.000
+     R(e8)                  Kern: M = [[0.0, -1.0], [1.0, 0.0]] Leck 0.000 | Dublett(Blk): M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000
+     L(emb(e7,v_2))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_5))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+     L(emb(e7,v_6))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, 0.683], [-0.683, 0.0]] Leck 0.730
+     L(emb(e7,v_7))         Kern: M = [[0.0, 0.0], [0.0, 0.0]] Leck 1.000 | Dublett(Blk): M = [[0.0, -0.5], [0.5, 0.0]] Leck 0.866
+
+  E4 in Lesart V (Dublett in V; Operatoren auf V = (+)_k O): T1_V = (+)_k conj8, L_V = (+)_k L_e7 (Traegerkoordinaten, wie k328/k625) und HS(5)-Intertwiner
+  (0, 1, 5, 8): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 2.0e-16), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 2.0e-16); K unter T1_V: Leck 2.8e-14, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.732
+  (0, 2, 4, 7): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 2.0e-16), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 2.0e-16); K unter T1_V: Leck 2.0e-15, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.732
+  (0, 3, 7, 8): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 2.0e-16), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 2.0e-16); K unter T1_V: Leck 2.8e-14, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.732
+  (0, 4, 5, 6): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 0.0e+00), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 0.0e+00); K unter T1_V: Leck 5.3e-15, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.225
+  (1, 2, 3, 6): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 0.0e+00), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 0.0e+00); K unter T1_V: Leck 1.1e-15, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.732
+  (1, 3, 5, 7): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 0.0e+00), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 0.0e+00); K unter T1_V: Leck 1.8e-15, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.225
+  (1, 4, 6, 8): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 2.2e-16), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 2.2e-16); K unter T1_V: Leck 1.7e-15, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.732
+  (2, 3, 4, 8): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 2.2e-16), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 2.2e-16); K unter T1_V: Leck 1.4e-15, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.225
+  (2, 5, 6, 7): |C32 Phi - Phi T1_V| = 0.0e+00; |L(iota_k e7) iota_k - iota_k L_e7| = 1.3e-15; Dublett(V): T1_V -> [[1.0, 0.0], [0.0, -1.0]] (Leck 2.0e-16), L_V -> [[0.0, -1.0], [1.0, 0.0]] (Leck 2.0e-16); K unter T1_V: Leck 1.5e-15, unter L_V: Leck 1.000; Test Abstieg L_V: |Phi x| = 0.0e+00 fuer x = E0_0 - E0_1, aber |Phi L_V x| = 1.732
+
+=== C. Tabelle Kandidat x (im Turm definiert? | Kern -> Dublett? | C -> T1? | L8 -> L_e7? | Zusatzwahl) ===
+  Residuen (max-Norm) fuer Kandidaten (Beispiel Auswahl (0, 1, 5, 8)): [Bild ausserhalb Dublett(Blk), min_Cop |C32 iota - iota C|, min_Lop |L iota - iota L8| (L aus L(emb(e7,v_k)), L(E7), L(E8), L(E15), L(E16))]
+   Std-Einschluss (x,0): e0->E0, e8->E8: Bild ausserhalb Dublett 0.750; C32: 0.000; bestes L: 0.000 (L(E8)); Bild-Norm [1.0, 1.0]
+   (0,x): e0->E16, e8->E24: Bild ausserhalb Dublett 0.750; C32: 2.000; bestes L: 0.000 (L(E8)); Bild-Norm [1.0, 1.0]
+   Blockeinheit-Gewicht c (Blk): e0->d0^, e8->d7^: Bild ausserhalb Dublett 0.000; C32: 1.000; bestes L: 0.500 (L(E16)); Bild-Norm [1.0, 1.0]
+   Phi: e0->Phi d0^, e8->Phi d7^ (Lesart P): Bild ausserhalb Dublett 0.000; C32: 0.000; bestes L: 0.000 (L(E7)); Bild-Norm [0.0, 0.0]
+
+| Kandidat | im Turm definiert? | Kern -> Dublett? | C -> T1? | L8 -> L_e7? | Zusatzwahl |
+|---|---|---|---|---|---|
+| Standard-Einschluss S c HS(5), (x,0) | ja (Verdopplung) | nein: Bild span{E0,E8}; Dublett(V) liegt in K = ker Phi, Phi-Bild 0; (Blk) Winkel 45 und 90 Grad | C32 = diag(1,-1) auf (E0,E8): ja, aber auf anderem Raum | L(E8) = 90-Grad-Drehung auf (E0,E8): ja, aber auf anderem Raum | keine fuer Einschluss; E8 liegt in keiner Kopie (E8 senkrecht Phi(V)) |
+| (0,x): e0->E16, e8->E24 | ja (Verdopplung) | nein (Winkel 90/90 zu span{E0,E8}; 45/90 zu Dublett(Blk)) | nein: C32 E16 = -E16, Residuum 2 | ja mit L(E8) (Residuum 0; bestes der getesteten L) | keine; Bild ist nicht der Einschluss |
+| Blockeinheit mit Gewicht c (Blk) | nein: V = HS(5) (Traeger k <-> Block k) steht nicht im Bestand | per Konstruktion ja (Bild = Dublett(Blk)) | nein: C32 d0 enthaelt e8, e16, e24 mit Vorzeichen -1 (Dublett nicht C32-invariant) | nein: kein HS(5)-Operator der Bibliothek bildet e0,e8 -> d0^,d7^ | Reihenfolge Traeger -> Block, Identifikation V = HS(5), Basiswechsel e8 <-> e7 |
+| Phi (Kopieneinbettung, sum_k c_k iota_k) | ja (k325 ops()) | nein: Phi d0 = Phi d7 = 0 (Dublett = ker Phi) | C32 Phi = Phi T1_V: ja (iota_k Isomorphismen), nur auf Bild | nein: L_V steigt nicht auf Phi(V) ab (|Phi L_V x| != 0 fuer x in ker Phi) | - |
+
