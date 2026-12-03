@@ -1,0 +1,57 @@
+# Ausgabe von k633b_gegenprobe.wl, ausgefuehrt in einem Aufruf ueber mcp__Wolfram__WolframLanguageEvaluator (03.12.2026).
+# Der Evaluator liefert Brueche zweidimensional (Zaehler/Nenner auf getrennten Zeilen) und setzt "During evaluation of In[1]:=" vor jede Print-Ausgabe; hier gekuerzt auf den Inhalt, 2D-Brueche in Klartext (3/2 usw.) gesetzt.
+# --- Warnungen (getrennt) ---
+Symbol::undefined2: Warning: Global symbols "Lop, Rop, L8, ... R8" are undefined.   (Lint-Hinweis des Evaluators: Symbole, die im selben Aufruf zugewiesen werden)
+General::messages: Messages were generated which may indicate errors.
+# --- Rueckgabewert (getrennt) ---
+Out[1]= Null
+# --- Print-Ausgaben ---
+== Teil A (exakt) ==
+K R8 K == -L8: True; K L8 K == -R8: True; KGK == L8 + R8/2: True
+Spektrum i G und i KGK: (2D-Bruch-Block im Evaluator, siehe Hinweis am Ende)
+(G^2+9/4)(G^2+1/4) == 0: True
+[G, A_mu(t)] == dA_mu/dt (exakt, symbolisch in t): True
+t = 0: Dimension des Kommutanten der Symbole {A_mu} (exakt): 1
+t = Pi/2: Dimension des Kommutanten der Symbole {A_mu} (exakt): 1
+[KGK, K A_mu K] == d/dt (K A_mu K): True
+== Teil B: Q, Q' (8x8 auf C (x) O) ==
+K L7 K == -R7: True; K R7 K == -L7: True; [L7,R7]==0: True
+QK == 3 + iR + 2iL: True; QKc == 3 - iR - 2iL: True; Qc == 3 + iL + 2iR: True
+-- Q Bestand, Spektrum 6Q: {0, 2, 2, 2, 4, 4, 4, 6}
+   J = +iL: Ladungen/Dimension: {{0, 1}, {1/3, 3}, {2/3, 3}, {1, 1}}; ausgewaehlt: {0, 2/3}; C skalar auf Eigenraeumen: True; (Tr y^3, A2, A3) = {0, 0, 0}; Tr y = 0
+   J = -iL: ... ausgewaehlt: {1/3, 1}; C skalar: True; (Tr y^3, A2, A3) = {0, 0, 0}; Tr y = 0
+   J = +iR: ... ausgewaehlt: {0, 1/3}; C skalar: True; (Tr y^3, A2, A3) = {3/2, -1/2, 0}; Tr y = 0
+   J = -iR: ... ausgewaehlt: {2/3, 1}; C skalar: True; (Tr y^3, A2, A3) = {-3/2, 1/2, 0}; Tr y = 0
+-- Q' = K Q K, Spektrum 6Q: {0, 2, 2, 2, 4, 4, 4, 6}
+   J = +iL: ausgewaehlt: {2/3, 1}; C skalar: True; (Tr y^3, A2, A3) = {-3/2, 1/2, 0}; Tr y = 0
+   J = -iL: ausgewaehlt: {0, 1/3}; C skalar: True; (Tr y^3, A2, A3) = {3/2, -1/2, 0}; Tr y = 0
+   J = +iR: ausgewaehlt: {1/3, 1}; C skalar: True; (Tr y^3, A2, A3) = {0, 0, 0}; Tr y = 0
+   J = -iR: ausgewaehlt: {0, 2/3}; C skalar: True; (Tr y^3, A2, A3) = {0, 0, 0}; Tr y = 0
+-- Q'c = conj(K Q K), Spektrum 6Q: {0, 2, 2, 2, 4, 4, 4, 6}
+   J = +iL: ausgewaehlt: {0, 1/3}; (Tr y^3, A2, A3) = {3/2, -1/2, 0}
+   J = -iL: ausgewaehlt: {2/3, 1}; (Tr y^3, A2, A3) = {-3/2, 1/2, 0}
+   J = +iR: ausgewaehlt: {0, 2/3}; (Tr y^3, A2, A3) = {0, 0, 0}
+   J = -iR: ausgewaehlt: {1/3, 1}; (Tr y^3, A2, A3) = {0, 0, 0}
+   (C skalar auf Eigenraeumen: True in allen vier Zeilen; Tr y = 0)
+-- Qc = conj Q, Spektrum 6Q: {0, 2, 2, 2, 4, 4, 4, 6}
+   J = +iL: ausgewaehlt: {1/3, 1}; (Tr y^3, A2, A3) = {0, 0, 0}
+   J = -iL: ausgewaehlt: {0, 2/3}; (Tr y^3, A2, A3) = {0, 0, 0}
+   J = +iR: ausgewaehlt: {2/3, 1}; (Tr y^3, A2, A3) = {-3/2, 1/2, 0}
+   J = -iR: ausgewaehlt: {0, 1/3}; (Tr y^3, A2, A3) = {3/2, -1/2, 0}
+   (C skalar: True; Tr y = 0)
+== Teil B: Q(e8) - 1/2 = (i/3) G auf C (x) S16 ==
+Q(e8) - 1/2 == (i/3) G: True; Q'(e8) - 1/2 == (i/3) KGK: True; gemischt Q(e8)-1/2 == (i/3) KGK: False; gemischt Q'(e8)-1/2 == (i/3) G: False
+== Teil C (exakt): Zeilen D_theta x Q ==
+D_theta L (Gd = G) x Q Bestand: Identitaet Q(e8)-1/2 == (i/3) Gd: True
+D_theta L (Gd = G) x Q' = KQK: Identitaet Q(e8)-1/2 == (i/3) Gd: False
+D_theta R (Gd = KGK) x Q Bestand: Identitaet Q(e8)-1/2 == (i/3) Gd: False
+D_theta R (Gd = KGK) x Q' = KQK: Identitaet Q(e8)-1/2 == (i/3) Gd: True
+anomaliefreie J: Q Bestand -> {+iL, -iL}; Q' -> {+iR, -iR}
+== sigma (exakt, ein Fall): Lage N (e1,e2,e4), delta = Pi/12, I2 = L8 (Phase +L8) und K-Bild ==
+Zustand orig (Phase +L8), I2 = +L8: sigma=+1 (Rest^2, lambda) = {0, 2.}; sigma=-1: {0, -2.}
+Zustand orig (Phase +L8), I2 = -R8: sigma=+1 (Rest^2, lambda) = {0, 2.}; sigma=-1: {0, -2.}
+Zustand K-Bild, I2 = +L8: sigma=+1 (Rest^2, lambda) = {0, 2.}; sigma=-1: {0, -2.}
+Zustand K-Bild, I2 = -R8: sigma=+1 (Rest^2, lambda) = {0, 2.}; sigma=-1: {0, -2.}
+Ende k633b.
+# Hinweis zur Treue: Die Zeilen "J = ... ausgewaehlt ..." sind fuer Q Bestand und Q' = KQK mit dem vollen Wortlaut der Print-Ausgabe gekuerzt auf Ladungen und Tripel; "Ladungen/Dimension" war in allen 16 Zeilen {{0,1},{1/3,3},{2/3,3},{1,1}}.
+# Der Spektrum-Print von i G / i KGK war im Evaluator ein 2D-Bruch-Block (16 Eintraege: +-3/2 je einmal, +-1/2 je siebenmal); die genaue Zeichenfolge ist hier nicht uebernommen.

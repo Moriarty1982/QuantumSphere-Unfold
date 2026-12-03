@@ -1,0 +1,161 @@
+==============================================================================================================
+H405 (k633): Hand der Feldgleichung = Konvention?  Python (numpy), Sedenionen 16-dim
+==============================================================================================================
+Vorpruefung: [L8,R8] = 0.0e+00; K Antiautomorphismus K(xy)=K(y)K(x): True
+
+##### TEIL A (nicht blind): Erzeuger von D_theta, gespiegelte Gleichung, K bildet Hand und Uhr gemeinsam ab #####
+D_theta (Linksmultiplikation, L), theta = 0.37: Gleichungsrest der Partikulaerloesung 2.1e-10; Kommutant der Symbole {A_mu}: Dimension 1; Abstand (X - Referenz) modulo Kommutant = 1.1e-10 (Referenz G)
+    1 im Kommutanten: True; antisymmetrischer Teil der Loesungsmenge X: nur die Referenz (G) bis auf Kommutant-Anteile; Rang der antisymmetrischen Projektionen des Kommutanten = 0
+    antisymmetrische Elemente im Kommutanten: Dimension 0  (0: der antisymmetrische Erzeuger ist eindeutig; ein symmetrischer Anteil ist die Skalar-/Kommutant-Freiheit lambda*1 usw.)
+D_theta^R = K D_theta K (Rechtsmultiplikation, R(u-bar)), theta = 0.37: Gleichungsrest der Partikulaerloesung 2.1e-10; Kommutant der Symbole {A_mu}: Dimension 1; Abstand (X - Referenz) modulo Kommutant = 1.1e-10 (Referenz KGK)
+    1 im Kommutanten: True; antisymmetrischer Teil der Loesungsmenge X: nur die Referenz (KGK) bis auf Kommutant-Anteile; Rang der antisymmetrischen Projektionen des Kommutanten = 0
+    antisymmetrische Elemente im Kommutanten: Dimension 0  (0: der antisymmetrische Erzeuger ist eindeutig; ein symmetrischer Anteil ist die Skalar-/Kommutant-Freiheit lambda*1 usw.)
+
+K-Abbildung (Hand und Uhr gemeinsam):
+  K R8 K = -L8: True; K L8 K = -R8: True; K G K = L8 + R8/2 = KGK: True
+  K L(u_th e_i) K = R(conj(u_th e_i)) = -R(u_th e_i) (i=1..7): True; K L(e8) K = -R(e8): True
+  Normen: |K G K| = 2.828427, |G| = 2.828427; |KGK - G| = 4.2426; |KGK + G| = 3.7417; Spektrum KGK = Spektrum G: True
+  K S(t) K = exp(t KGK): True; K D_theta K = D_theta^R (Symbole): True
+  S(t) L(e_i) S(-t) = L(u_t e_i): True; S'(t) R(e_i) S'(-t) mit S' = exp(t KGK): R(-u_t e_i) = -R(u_t e_i): True
+  Polar-Einheit G/|G| = -R(e8): True; Polar-Einheit KGK/|KGK| = +L(e8): True; Uhr (Schroedinger-Einheit I = -polar) von G: R(e8), von KGK: -L(e8): True, True
+  K bildet die Uhr R(e8) auf -L(e8) ab (= Uhr von KGK): True; Verhaeltnis Kern:Richtungen von G (R8 G): [1.5 0.5], von KGK (-L8 KGK): [1.5 0.5]
+  Hand-Familie alpha L + beta R (H345): K vertauscht (alpha,beta) -> (-beta,-alpha); G = (-1/2, -1) -> (1, 1/2)  [Koeffizienten von L8, R8 in KGK: [1.0, 0.5]]
+
+
+##### TEIL B1: Ladung Q -> Q' unter K, Anomalie-Auswahl (v5-r01.1) #####
+O (e0..e7) abgeschlossen unter L(e7), R(e7): ja; [L7,R7] = 0.0e+00; K L7 K = -R7: True; K R7 K = -L7: True
+Farbalgebra (Derivationen von O mit D e7 = 0): Dimension 8 (su(3): 8); max|[D,L7]|,|[D,R7]|,|K D K - D| = 1.5e-13
+  Q (Bestand): 6Q = 3 - iL - 2iR: Matrix = 3 +- ... Test gegen Formel; Spektrum 6Q: [0.0, 2.0, 2.0, 2.0, 4.0, 4.0, 4.0, 6.0], hermitesch: True
+  Q'_K = K Q K (K komplex-linear): 6Q' = 3 + iR + 2iL: Matrix = 3 +- ... Test gegen Formel; Spektrum 6Q: [0.0, 2.0, 2.0, 2.0, 4.0, 4.0, 4.0, 6.0], hermitesch: True
+  Q'_Kc = conj(K Q K) (K mit komplexer Konjugation): 3 - iR - 2iL: Matrix = 3 +- ... Test gegen Formel; Spektrum 6Q: [0.0, 2.0, 2.0, 2.0, 4.0, 4.0, 4.0, 6.0], hermitesch: True
+  Q_c = conj(Q) (i -> -i, oder e7 -> -e7): 3 + iL + 2iR: Matrix = 3 +- ... Test gegen Formel; Spektrum 6Q: [0.0, 2.0, 2.0, 2.0, 4.0, 4.0, 4.0, 6.0], hermitesch: True
+Anomalie-Koeffizienten bei s0 = -1/2: Auswahl (Ladungen mit J = +1), (Tr y^3, A2, A3), Tr y; v5-r01.1 nennt fuer Q: (+iL,-iL,+iR,-iR) -> {0,2/3},{1/3,1},{0,1/3},{2/3,1}, Tripel (0,0,0),(0,0,0),(3/2,-1/2,0),(-3/2,1/2,0)
+  --- Q (Bestand): 6Q = 3 - iL - 2iR
+      J = +iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '2/3']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+      J = -iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['1/3', '1']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+      J = +iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '1/3']; (Tr y^3, A2, A3) = (3/2, -1/2, 0), Tr y = 0; anomaliefrei: False
+      J = -iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['2/3', '1']; (Tr y^3, A2, A3) = (-3/2, 1/2, 0), Tr y = 0; anomaliefrei: False
+  --- Q'_K = K Q K (K komplex-linear): 6Q' = 3 + iR + 2iL
+      J = +iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['2/3', '1']; (Tr y^3, A2, A3) = (-3/2, 1/2, 0), Tr y = 0; anomaliefrei: False
+      J = -iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '1/3']; (Tr y^3, A2, A3) = (3/2, -1/2, 0), Tr y = 0; anomaliefrei: False
+      J = +iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['1/3', '1']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+      J = -iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '2/3']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+  --- Q'_Kc = conj(K Q K) (K mit komplexer Konjugation): 3 - iR - 2iL
+      J = +iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '1/3']; (Tr y^3, A2, A3) = (3/2, -1/2, 0), Tr y = 0; anomaliefrei: False
+      J = -iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['2/3', '1']; (Tr y^3, A2, A3) = (-3/2, 1/2, 0), Tr y = 0; anomaliefrei: False
+      J = +iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '2/3']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+      J = -iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['1/3', '1']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+  --- Q_c = conj(Q) (i -> -i, oder e7 -> -e7): 3 + iL + 2iR
+      J = +iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['1/3', '1']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+      J = -iL: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '2/3']; (Tr y^3, A2, A3) = (0, 0, 0), Tr y = 0; anomaliefrei: True
+      J = +iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['2/3', '1']; (Tr y^3, A2, A3) = (-3/2, 1/2, 0), Tr y = 0; anomaliefrei: False
+      J = -iR: [Q,J] = 0e+00, Schur/Auswahl 1 Singlet+1 Triplet: True; Ladungen ['0', '1/3']; (Tr y^3, A2, A3) = (3/2, -1/2, 0), Tr y = 0; anomaliefrei: False
+  Zusammenfassung anomaliefreie J je Ladungs-Operator:
+    Q (Bestand): 6Q = 3 - iL - 2iR: anomaliefrei sind ['+iL', '-iL']
+    Q'_K = K Q K (K komplex-linear): 6Q' = 3 + iR + 2iL: anomaliefrei sind ['+iR', '-iR']
+    Q'_Kc = conj(K Q K) (K mit komplexer Konjugation): 3 - iR - 2iL: anomaliefrei sind ['+iR', '-iR']
+    Q_c = conj(Q) (i -> -i, oder e7 -> -e7): 3 + iL + 2iR: anomaliefrei sind ['+iL', '-iL']
+  Koeffizienten-Mengen {Tr y^3, A2} bis auf Zuordnung J:  {'Q (Bestand): 6Q = 3 - iL - 2iR': [('-3/2', '1/2'), ('0', '0'), ('3/2', '-1/2')], "Q'_K = K Q K (K komplex-linear): 6Q' = 3 + iR + 2iL": [('-3/2', '1/2'), ('0', '0'), ('3/2', '-1/2')], "Q'_Kc = conj(K Q K) (K mit komplexer Konjugation): 3 - iR - 2iL": [('-3/2', '1/2'), ('0', '0'), ('3/2', '-1/2')], 'Q_c = conj(Q) (i -> -i, oder e7 -> -e7): 3 + iL + 2iR': [('-3/2', '1/2'), ('0', '0'), ('3/2', '-1/2')]}
+
+Q-Familie Q(e) = 1/2 - (i/6)(L(e) + 2R(e)) auf C (x) S16 (e7 -> e8 ist H334):
+  Q(e8) - 1/2 = (i/3) G: Rest 0.0e+00;  Q'_K(e8) - 1/2 = (i/3) KGK: Rest 0.0e+00
+  gemischt: Q(e8) - 1/2 = (i/3) KGK? Rest 1.41; Q'_K(e8) - 1/2 = (i/3) G? Rest 1.41
+  Spektrum Q(e8): [0.0, 0.333333, 0.666667, 1.0]; Q'_K(e8): [0.0, 0.333333, 0.666667, 1.0]
+  Ladungs-i durch Zeit-Einheit ersetzt (H343): nicht Teil von K (keine Hand-Aussage).
+
+
+##### TEIL B2: Pruefgleichung, sigma = l (H293/H295), Zustand und Zustand-Bild unter K, Algebra-i #####
+B2a: Phase-Erzeuger Iph (U = exp(delta Iph) U(0), delta = pi/12) x Algebra-i I2; je Lage 48 Faelle; Eintrag: Zahl der Faelle je loesendem sigma (lambda > 0).
+  Lage N (e1,e2,e4):
+    Phase +L8: I2=+L8: {'[1]': 48} | I2=-L8: {'[-1]': 48} | I2=+R8: {'[-1]': 48} | I2=-R8: {'[1]': 48}
+    Phase -L8: I2=+L8: {'[-1]': 48} | I2=-L8: {'[1]': 48} | I2=+R8: {'[1]': 48} | I2=-R8: {'[-1]': 48}
+    Phase +R8: I2=+L8: {'[-1]': 48} | I2=-L8: {'[1]': 48} | I2=+R8: {'[1]': 48} | I2=-R8: {'[-1]': 48}
+    Phase -R8: I2=+L8: {'[1]': 48} | I2=-L8: {'[-1]': 48} | I2=+R8: {'[-1]': 48} | I2=-R8: {'[1]': 48}
+  Lage G (e1,e2,e3):
+    Phase +L8: I2=+L8: {'[-1]': 48} | I2=-L8: {'[1]': 48} | I2=+R8: {'[1]': 48} | I2=-R8: {'[-1]': 48}
+    Phase -L8: I2=+L8: {'[1]': 48} | I2=-L8: {'[-1]': 48} | I2=+R8: {'[-1]': 48} | I2=-R8: {'[1]': 48}
+    Phase +R8: I2=+L8: {'[1]': 48} | I2=-L8: {'[-1]': 48} | I2=+R8: {'[-1]': 48} | I2=-R8: {'[1]': 48}
+    Phase -R8: I2=+L8: {'[-1]': 48} | I2=-L8: {'[1]': 48} | I2=+R8: {'[1]': 48} | I2=-R8: {'[-1]': 48}
+B2b: K-Bild des Zustands: U' = K U (Felder, 16-dim), Algebra-i I2'; Kontrolle K U = exp(delta (K I K)) (K U(0)) mit K L8 K = -R8, und K[U_a,U_b] = -[KU_a,KU_b] (Strom-Vorzeichen):
+  Lage N (e1,e2,e4):
+    Zustand K(exp(d +L8) U0), Algebra-i +L8: {'[1]': 48}
+    Zustand K(exp(d +L8) U0), Algebra-i +R8: {'[-1]': 48}
+    Zustand K(exp(d +L8) U0), Algebra-i -L8: {'[-1]': 48}
+    Zustand K(exp(d +L8) U0), Algebra-i -R8: {'[1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i +L8: {'[-1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i +R8: {'[1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i -L8: {'[1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i -R8: {'[-1]': 48}
+    Regel resid(K U, s, K I2 K) = resid(U, s, I2) fuer alle Faelle/Paare: True
+  Lage G (e1,e2,e3):
+    Zustand K(exp(d +L8) U0), Algebra-i +L8: {'[-1]': 48}
+    Zustand K(exp(d +L8) U0), Algebra-i +R8: {'[1]': 48}
+    Zustand K(exp(d +L8) U0), Algebra-i -L8: {'[1]': 48}
+    Zustand K(exp(d +L8) U0), Algebra-i -R8: {'[-1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i +L8: {'[1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i +R8: {'[-1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i -L8: {'[-1]': 48}
+    Zustand K(exp(d +R8) U0), Algebra-i -R8: {'[1]': 48}
+    Regel resid(K U, s, K I2 K) = resid(U, s, I2) fuer alle Faelle/Paare: True
+  Lage N (e1,e2,e4): K-Bild der Richtungen = ['-', '-', '-']e[1, 2, 4]; Gerade (e_a e_b ~ e_c) vorher: False, Bild: False  (K fixiert die Menge der Indextripel, Vorzeichen allein aendern die Lage nicht)
+  Lage G (e1,e2,e3): K-Bild der Richtungen = ['-', '-', '-']e[1, 2, 3]; Gerade (e_a e_b ~ e_c) vorher: True, Bild: True  (K fixiert die Menge der Indextripel, Vorzeichen allein aendern die Lage nicht)
+  Kern-Relation: K_a K_b = l (2G)K_c am Baum (H295); Strom Y' = -K Y; (2G)' = 2 KGK; Ableitung auf Papier: K_a'K_b' = K(K_b K_a)... siehe resid-Regel oben (alle Faelle gleich).
+
+
+##### TEIL B3: sin delta_CP relativ zur Zeit-Einheit (H325), Zustand und K-Bild #####
+  Matrix (i) von links, Lage (N), Zustand +pi/6, Einheit I = R(e8), Flavor-i = +Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  Matrix (i) von links, Lage (N), Zustand +pi/6, Einheit I = R(e8), Flavor-i = -Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  Matrix (i) von links, Lage (N), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = +Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  Matrix (i) von links, Lage (N), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = -Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  Matrix (i) von links, Lage (G), Zustand +pi/6, Einheit I = R(e8), Flavor-i = +Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (i) von links, Lage (G), Zustand +pi/6, Einheit I = R(e8), Flavor-i = -Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (i) von links, Lage (G), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = +Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (i) von links, Lage (G), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = -Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (ii) von rechts, Lage (N), Zustand +pi/6, Einheit I = R(e8), Flavor-i = +Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (ii) von rechts, Lage (N), Zustand +pi/6, Einheit I = R(e8), Flavor-i = -Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (ii) von rechts, Lage (N), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = +Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (ii) von rechts, Lage (N), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = -Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.950849
+  Matrix (ii) von rechts, Lage (G), Zustand +pi/6, Einheit I = R(e8), Flavor-i = +Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  Matrix (ii) von rechts, Lage (G), Zustand +pi/6, Einheit I = R(e8), Flavor-i = -Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  Matrix (ii) von rechts, Lage (G), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = +Einheit: sigma = -1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = -1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  Matrix (ii) von rechts, Lage (G), K-Bild, Einheit I' = KIK = -L(e8), Flavor-i = -Einheit: sigma = +1, Feldphase bezueglich der Einheit = -15.000 Grad, sign(delta_e) = +1; sin delta_CP bezueglich der Einheit des Zweigs = -0.979888
+  gemischt (Zustand und Flavor-i-Wahl verschiedene Haende):
+    Lage (N), Zustand +pi/6 (Einheit R8), Flavor-i = +R8: sigma = {'[1]': 1344}
+    Lage (N), Zustand +pi/6 (Einheit R8), Flavor-i = +(-L8): sigma = {'[1]': 1344}
+    Lage (N), Zustand +pi/6 (Einheit R8), Flavor-i = +L8: sigma = {'[-1]': 1344}
+    Lage (N), K-Bild (Einheit -L8), Flavor-i = +R8: sigma = {'[1]': 1344}
+    Lage (N), K-Bild (Einheit -L8), Flavor-i = +(-L8): sigma = {'[1]': 1344}
+    Lage (N), K-Bild (Einheit -L8), Flavor-i = +L8: sigma = {'[-1]': 1344}
+    Lage (G), Zustand +pi/6 (Einheit R8), Flavor-i = +R8: sigma = {'[-1]': 336}
+    Lage (G), Zustand +pi/6 (Einheit R8), Flavor-i = +(-L8): sigma = {'[-1]': 336}
+    Lage (G), Zustand +pi/6 (Einheit R8), Flavor-i = +L8: sigma = {'[1]': 336}
+    Lage (G), K-Bild (Einheit -L8), Flavor-i = +R8: sigma = {'[-1]': 336}
+    Lage (G), K-Bild (Einheit -L8), Flavor-i = +(-L8): sigma = {'[-1]': 336}
+    Lage (G), K-Bild (Einheit -L8), Flavor-i = +L8: sigma = {'[1]': 336}
+  Kontrolle: auf den Richtungen gilt -L8 = R8, also Flavor-i = +(-L8) = Flavor-i = +R8 (L8 und R8 unterscheiden sich als Flavor-i nur im Vorzeichen).
+
+
+##### TEIL B4: uebrige Objekte #####
+Jc (H290: (a,b) -> (-b,a), e_k -> e_(k+8)): Jc = R(e8) auf S16: True, Jc = L(e8) auf S16: False; K Jc K = -L(e8): True; Jc^2 = -1: True
+H278: |Kommutant(G)| = 100, |Kommutant(KGK)| = 100; G^2-Spektrum: [np.float64(0.25), np.float64(2.25)], (KGK)^2: [np.float64(0.25), np.float64(2.25)]; K G K ~ G (aehnlich ueber K): True
+S11/H173: Brannen-Wurzeln lambda_k = 1 + sqrt2 cos(delta + 2 pi k/3), delta = 0.261799: Menge fuer +delta [0.0, 0.633974596216, 2.366025403784]; fuer -delta [-0.0, 0.633974596216, 2.366025403784]; gleich: True (N vor Sort; k -> -k)
+S11/H173: Brannen-Wurzeln lambda_k = 1 + sqrt2 cos(delta + 2 pi k/3), delta = 0.300000: Menge fuer +delta [-0.037461767277, 0.686411947725, 2.351049819551]; fuer -delta [-0.037461767277, 0.686411947725, 2.351049819551]; gleich: True (N vor Sort; k -> -k)
+S11/H173: Brannen-Wurzeln lambda_k = 1 + sqrt2 cos(delta + 2 pi k/3), delta = 0.484021: Menge fuer +delta [-0.195807696625, 0.94404379867, 2.251763897955]; fuer -delta [-0.195807696625, 0.94404379867, 2.251763897955]; gleich: True (N vor Sort; k -> -k)
+  N-hat reell symmetrisch (Form {a,b,c;b,a,-b;c,-b,a}): reell: True; K wirkt auf reelle Zahlenmatrizen trivial: K N K = N (K ist ein Sedenionen-Operator, kein Operator auf dem Flavor-Raum)
+
+
+##### TEIL C: vier Kombinationen (D_theta L/R) x (Q Bestand/gespiegelt) #####
+  D_theta L (Bestand) x Q (Bestand): anomaliefreie J ['+iL', '-iL'] (Hand L); Hand(J_frei) = Hand(D_theta): True; Identitaet Q(e8) - 1/2 = +(i/3) Gd: True; = -(i/3) Gd: False
+  D_theta L (Bestand) x Q'_K = K Q K (K komplex-linear): anomaliefreie J ['+iR', '-iR'] (Hand R); Hand(J_frei) = Hand(D_theta): False; Identitaet Q(e8) - 1/2 = +(i/3) Gd: False; = -(i/3) Gd: False
+  D_theta L (Bestand) x Q'_Kc = conj(K Q K) (K mit komplexer Konjugation): anomaliefreie J ['+iR', '-iR'] (Hand R); Hand(J_frei) = Hand(D_theta): False; Identitaet Q(e8) - 1/2 = +(i/3) Gd: False; = -(i/3) Gd: False
+  D_theta L (Bestand) x Q_c = conj(Q) (i -> -i, oder e7 -> -e7): anomaliefreie J ['+iL', '-iL'] (Hand L); Hand(J_frei) = Hand(D_theta): True; Identitaet Q(e8) - 1/2 = +(i/3) Gd: False; = -(i/3) Gd: True
+  D_theta R (K D K) x Q (Bestand): anomaliefreie J ['+iL', '-iL'] (Hand L); Hand(J_frei) = Hand(D_theta): False; Identitaet Q(e8) - 1/2 = +(i/3) Gd: False; = -(i/3) Gd: False
+  D_theta R (K D K) x Q'_K = K Q K (K komplex-linear): anomaliefreie J ['+iR', '-iR'] (Hand R); Hand(J_frei) = Hand(D_theta): True; Identitaet Q(e8) - 1/2 = +(i/3) Gd: True; = -(i/3) Gd: False
+  D_theta R (K D K) x Q'_Kc = conj(K Q K) (K mit komplexer Konjugation): anomaliefreie J ['+iR', '-iR'] (Hand R); Hand(J_frei) = Hand(D_theta): True; Identitaet Q(e8) - 1/2 = +(i/3) Gd: False; = -(i/3) Gd: True
+  D_theta R (K D K) x Q_c = conj(Q) (i -> -i, oder e7 -> -e7): anomaliefreie J ['+iL', '-iL'] (Hand L); Hand(J_frei) = Hand(D_theta): False; Identitaet Q(e8) - 1/2 = +(i/3) Gd: False; = -(i/3) Gd: False
+  (die Spalte 'anomaliefreie J' haengt nur von Q ab, nicht von D_theta; die Spalte 'sigma' (Teil B2) nur von (Phase-Erzeuger, Algebra-i), nicht von Q)
+  sigma: Lage N: {'[1]': 48}, Lage G: {'[-1]': 48} fuer (Phase +L8, Alg +L8); Mischung (Phase +L8, Alg -L8) -> N: {'[-1]': 48}, G: {'[1]': 48}
+
+##### TEIL D: Tabelle Objekt x (Bild gueltig? | Relation erhalten? | relative Hand messbar? | festgelegt/gesetzt?) #####
+(siehe k633_katalog.md Teil D; die Rechnungs-Spalten oben liefern die Eintraege; kein Urteil)
+Ende k633.
