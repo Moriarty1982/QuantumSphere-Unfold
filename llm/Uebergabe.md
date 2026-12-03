@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · Weggabel Kompensator-J · Claude-Thread „weitermachen“
+
+- Offene Weggabel nach H387 (Marc zuerst J_B gewählt, dann unsicher: „das andere könnte aber auch sein“): Meint der Heisenberg-Kompensator ½(1 + J) **J = J_B** (Frame-Tausch, wie `prop:compensator` und S1; Minimum der Kompensator-Quartik bei 45°) oder **J = L8⁻¹R8** (r79.1(c), Kern-Projektion; Quartik auf dem Kern flach)? Nicht entschieden, in der Seed-Liste bei Z2 als Weggabel vermerkt.
+- Nächste freie Nummern H388, k616. Nächste Runde v5-r10 (soll H382–H387 aufnehmen).
+
 ## 03.12.2026 · H387 (k615) · Claude-Thread „weitermachen“
 
 - **H387** (Vorab f31c7e8): Legt der Heisenberg-Kompensator das Vorzeichen β > 0 fest? **Trägt teilweise.** Ausintegriert gibt 𝓗_C eine anziehende Quartik, im J_B-Kanal Minimum exakt bei 45° (K = ⅔). Der Bestand legt Kanal (J_B in r83, L8⁻¹R8 in r79) und λ_H > 0 nicht fest, kein Ψ⁴-Glied für Beschränktheit α₀ > g; das Vorzeichen aus H386 ist nur umbenannt. Seed-Liste gleich. Rechnung k615 Python, Gegenprobe k615b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/z2_vorzeichen_kondensation_h387/`.
