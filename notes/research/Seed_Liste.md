@@ -13,7 +13,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | Nr. | Eintrag | Wert | Status |
 |---|---|---|---|
 | Z1 | β_sym | 0,5494056 | gesetzt über Zählpostulat (Z1 hängt an S2); rückwärts aus m_W +0,13 σ |
-| Z2 | K | ⅔ | gesetzt; unter dem Tausch als Lesart fest (H317, H322); rückwärts −0,43 σ; gleicher Wert wie Z4 aus dem ebenen Rahmen, K = λ ⇔ θ = 45° (H379) |
+| Z2 | K | ⅔ | gesetzt; unter dem Tausch als Lesart fest (H317, H322); rückwärts −0,43 σ; gleicher Wert wie Z4 aus dem ebenen Rahmen, K = λ ⇔ θ = 45° (H379); gleichbedeutend mit „Kern fair unter der Zeitumkehr“, erzwungen nur durch eine zweite Zeitumkehr 45° gegen C (= T1), die Feldregel wählt keine (H380) |
 | Z3 | φ | 0,0395773 | reine Messzahl |
 | Z4 | λ | ⅔ | gesetzt (H261); rückwärts +0,74 σ; Wert = Kehrwert der Rahmenkonstante, gesetzt ist die Anteils-Lesart (H379) |
 | Z5 | a₀ | 30° | gesetzt (H263); rückwärts −0,15 σ |
@@ -83,6 +83,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 02.12.2026, H377 (widerlegt): Zahl gleich. Kein Eintrag fällt weg. Mit Querimpuls ist der x₈-Fluss der Wandgleichung im Kernblock ein Schub mit T² = m² + p²; null nur bei p = ± i m, und dort fallen Kern- und Richtungsrate auf ½ zusammen (η = 0). η = ½ ln 3 gibt es nur bei T² > 0 (Lesungen ½ oder 1/√3). β = η bleibt gesetzt und ist mit dem Fluss der Gleichung unvereinbar. [Ergebnis H377](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/null_lesart_h377/Ergebnis_H377.md)
 - 03.12.2026, H378 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. S11 und S4 sind verschieden: Im Feldbild aus H293/H295 gilt in beiden Sektoren σ·λ = 2ℓ sin 6δ, die Lage ℓ fällt aus jedem Vergleich der Sektoren heraus. Den Re-Zweig π/6 − |φ| wählt erst die neue Regel „gleiche Orientierung der Flavor-Algebra in beiden Sektoren“; sie deckt sich mit b² ≥ 0 auf [0°, 60°], global nur zu 50 % (sin 6δ ungerade, b² gerade). [Ergebnis H378](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zweig_lage_h378/Ergebnis_H378.md)
 - 03.12.2026, H379 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. Z2 und Z4 haben denselben Wert aus dem ebenen Rahmen der Kopien: λ = d/N, K = 1/(N cos²θ), in der Ebene bei θ = 45° K = λ = 2/N für jedes N (im Simplex d ≥ 3 nicht). K = λ ist gleichbedeutend mit θ = 45°, also Z2 selbst; der Rahmen legt den Kernwinkel nicht fest. [Ergebnis H379](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zwei_drittel_h379/Ergebnis_H379.md)
+- 03.12.2026, H380 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. Z2 ist gleichbedeutend mit „Kern fair unter der Zeitumkehr C“ (HC-Hälften 1 und e₈). Reell erzwingen kann das nur eine zweite Zeitumkehr, deren Achse 45° gegen C steht (= T1 aus H322); die Zeitumkehrungen exp(a L(e₈) + b R(e₈))·C kehren alle G um, die Feldregel wählt keine. Bilanz zu Z2 (H247, H290, H317, H318, H322, H379, H380): dieselbe eine Wahl in mehreren Formen. [Ergebnis H380](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Ergebnis_H380.md)
 
 ## Gestrichene Einträge
 
