@@ -1,0 +1,113 @@
+Konstruktion: L8^2+1: 0.0e+00; [L8,R8]: 0.0e+00; J_B^2-1: 0.0e+00; J_L^2-1: 0.0e+00; J_B symmetrisch: 0.0e+00; J_L symmetrisch: 0.0e+00
+Kernbloecke (Basis e0,e8): J_B = [[0.0, 1.0], [1.0, 0.0]] ; J_L = [[1.0, 0.0], [0.0, 1.0]] ; G = [[-0.0, 1.5], [-1.5, -0.0]]
+Eigenwerte (+1,-1) auf S: J_B (8, 8)  J_L (2, 14)
+
+Kern als Doublet-Ebene: C_B|Kern = [[0.5, 0.5], [0.5, 0.5]] (= C_HC = 1/2[[1,1],[1,1]]); C_L|Kern = [[1.0, 0.0], [0.0, 1.0]] (= Einheit)
+Verifikation Doublet-Abbildung: J_B|Kern = sigma_x: True ; T|Kern = sigma_z: True ; L8|Kern = R_{pi/2}-Drehung (i): True
+
+=================== Teil B: Aussagen ===================
+[v480-r04.1] J linear (komplex-linear bzgl. i := L8), unitaer, J^2 = 1, J* = J | Traeger S
+      Rest J_B 8.00e+00 | Rest J_L 0.00e+00 -> nur J_L  (J_B antikommutiert mit L8 (antilinear); v480-r04.1 setzt 'linear' ausdruecklich)
+[v490-r02.3/r03.1/r04.1, v410, v4100-r16.1] J antilinear: {J,i} = 0; J R_alpha J^-1 = R_{-alpha} | Traeger S (i := L8)
+      Rest J_B 0.00e+00 | Rest J_L 8.00e+00 -> nur J_B
+[v490-r04.1] J_B R_alpha = R_{-alpha} J_B (Reflexion/Drehung in O(2)) | Traeger S (R_alpha = e^{alpha L8})
+      Rest J_B 5.44e-16 | Rest J_L 5.15e+00 -> nur J_B
+[v490-r03.1 (a)] C + A = 1, C^2 = C, CA = 0, |Cf|^2 + |Af|^2 = |f|^2, Re<Cf,Af> = 0 | Traeger S
+      Rest J_B 0.00e+00 | Rest J_L 0.00e+00 -> beide  (gilt fuer jede orthogonale symmetrische Involution)
+[v490-r03.1 (b)] A(f) = -i C(i f), ran A = i ran C (die Ports sind i-Bilder voneinander) | Traeger S (i := L8)
+      Rest J_B 0.00e+00 | Rest J_L 4.00e+00 -> nur J_B
+[v490-r28, r83.2(c); v4100-r70.1(d); r51(d)] i (= z->iz, Tachyon-Abbildung D) tauscht die Ports: D C D^-1 = A; J_B laesst die Ports fest | Traeger S
+      Rest J_B 0.00e+00 | Rest J_L 4.00e+00 -> nur J_B  (r28: 'J_B fixes ports, z->iz exchanges')
+[v490-r51(d), r30 Register] T = C16 tauscht Kompensator- und Partner-Port (T J T^-1 = -J; Ladungskonjugation) | Traeger S
+      Rest J_B 0.00e+00 | Rest J_L 8.00e+00 -> nur J_B  (r30: J_B = R_{pi/2} o T)
+[v490-r51(d), r30 Register] J_B = R o T mit R = i = L8, T = Konjugation (J_B = L8 C16) | Traeger S
+      Rest J_B 0.00e+00 | Rest J_L 5.66e+00 -> nur J_B
+[v4100-r16.1] T und J_B haben dieselben Eigenstrahlen (reelle Zustaende bis auf Phase, Ueberlapp 1) auf C (x) O | Traeger S (T-reelle Zustaende; Strahl = span{psi, L8 psi})
+      Rest J_B 4.80e-16 | Rest J_L 1.00e+00 -> nur J_B  (max Abstand von J psi zum Strahl, 500 Faelle)
+[v490-r04.3; v4100-r70.2(a)] Energie im Kompensator-Port = tr(G C) = u + E.B | Traeger D (Doublet; J_L fortgesetzt = Kern-Einschraenkung = Einheit)
+      Rest J_B 3.55e-15 | Rest J_L 1.88e+01 -> nur J_B  (2000 Zufallsfelder)
+[v4100-r23.2, r70.2(b), r24.(c)] Bild unter C hat E' = B' (Kompensator-Achse, |b| = 1, auch fuer Nullfelder); richtet jeden Strang auf |c> aus | Traeger D
+      Rest J_B 0.00e+00 | Rest J_L 6.13e+00 -> nur J_B
+[v490-r02.4/r03.2(a)] Re s des Kompensator-Bildes = 0 (kein Nullfeld; Dyon s = +-(i/2)|E0|^2) | Traeger D
+      Rest J_B 0.00e+00 | Rest J_L 2.27e+01 -> nur J_B
+[v490-r04.2(b), v4100-r16.2(a)] J_B spiegelt b1 = Re s/2u (E <-> B) | Traeger D
+      Rest J_B 0.00e+00 | Rest J_L 2.00e+00 -> nur J_B  (J_L-Fortsetzung = Einheit spiegelt nichts)
+[prop:compensator (10_sphaera:413), v490-r03.4] z x J z = 2 E x B (orthogonal zu E und B), z . J z = 2 i u (Energiedichte) | Traeger D (z = E + iB in C^3)
+      Rest J_B 1.99e-15 | Rest J_L 3.78e+01 -> nur J_B  (J_B z = i zbar explizit in der Stelle; J_L-Fortsetzung: z x z = 0)
+   r03.2(a) Dyon: s(C f) fuer statisches E0: s = 0.716079863233j, erwartet i|E0|^2/2 = 0.716079863233j (J_B); mit J_L (Einheit): s = (1.43216+0j)
+[v490-r28.1(a), v4100-r83.5(c)] Tachyon (rein magnetisch, b_S=-1) als Messgeraet: Kohaerenzfaktor D = tr(rho_dev W) = 0 wenn W = J | Traeger K (Qubit der Ports)
+      Rest J_B 0.00e+00 | Rest J_L 1.00e+00 -> nur J_B  (J_L|Kern = 1: D = 1, misst nicht)
+[v490-r10, r83.2(b) (r27.1)] C R_{pi/2} u = 0 fuer u im Bild von C (Viertelturn leert den Kompensator-Port); C R_a C = cos a C | Traeger K
+      Rest J_B 1.11e-16 | Rest J_L 1.00e+00 -> nur J_B  ((das C_T = (1+T)/2 von r83 ist J-unabhaengig))
+   Kontrolle r83.2(b): C_T R_a C_T = cos a C_T mit C_T = (1+T)/2, T = sigma_z (kein J): True
+[v490-r04.1, v4100-r83 (setting), v410] C_HC = 1/2 [[1,1],[1,1]] (Rang 1 auf der Doublet-Ebene), A = 1/2 [[1,-1],[-1,1]] | Traeger K (Kern = Doublet-Ebene, r51.1(c))
+      Rest J_B 0.00e+00 | Rest J_L 1.00e+00 -> nur J_B
+[v4100-r79.1(b)] J diagonal: +1 auf Kern span{1,e8}, -1 auf den 14 Richtungen, J^2 = 1 | Traeger S
+      Rest J_B 5.66e+00 | Rest J_L 0.00e+00 -> nur J_L
+[v4100-r79.1(b) (H247)] [J,G] = [J,S(theta)] = [J,L(e8)] = 0 | Traeger S
+      Rest J_B 8.00e+00 | Rest J_L 0.00e+00 -> nur J_L  (J_B G J_B = -G (H386))
+   Raenge: rank C_B = 8, rank A_B = 8; rank C_L = 2, rank A_L = 14
+[v4100-r79.1(c), v5-r04.2(c),(f) [H311]] rank C = 2, rank A = 14; C = Projektion auf den Kern von H237 ('2:14') | Traeger S
+      Rest J_B 1.48e+01 | Rest J_L 0.00e+00 -> nur J_L
+[v4100-r82:12412 (u^2=0-Wand, nachtraeglich)] -G^2 = 2C + 1/4 (Nachtrag: |G| = j + 1/2) | Traeger S
+      Rest J_B 5.66e+00 | Rest J_L 0.00e+00 -> nur J_L
+[12_structural_core:722 (cor:SM-spectral-realization (i)), v490-r51:6553] Bild von C = Singlett C in O = Photon-Kern K3 (Ebene span(1,e8) bzw. span(1,e7)); C projiziert auf den Kern | Traeger S
+      Rest J_B 7.00e+00 | Rest J_L 0.00e+00 -> nur J_L  (J_B: Kern ist nicht Bild von C (Bild 8-dim, Kern nur zur Haelfte))
+   Beltrami C_B|Kern: f = alpha z + beta zbar, |mu| = 1.000000, Dilatation K = inf
+   Beltrami C_L|Kern: f = alpha z + beta zbar, |mu| = 0.000000, Dilatation K = 1.0
+[v470 20:65 (thm:hc-quasiconformal)] C ist quasikonform mit Beltrami-Koeffizient mu = b_sym^2 = 0.30186 (K = gamma_L = 1.8644) | Traeger K (Kern als C, i = L8)
+      Rest J_B 6.98e-01 | Rest J_L 3.02e-01 -> keins  (J_B: |mu| = 1 (K = unendlich); J_L: mu = 0 (K = 1))
+[12_structural_core (J^2=id, C(x)=1/2(x+Jx), C^2=C, HC-idempotence, Jf=-f => Cf=0), 15:3462 (prop:functional-hc-annihilation), 26:82 (frame-balancing tool)] J^2 = 1; C idempotent; C(Jf = -f) = 0; C X = X^+ (J-gerader Anteil) | Traeger S
+      Rest J_B 0.00e+00 | Rest J_L 0.00e+00 -> beide  (nur Involution benoetigt)
+   thm:lorentz-Test J_B: Block auf span(e1,e9) (z^- in den Richtungen) = [[0.0, -1.0], [-1.0, 0.0]]
+   thm:lorentz-Test J_L: Block auf span(e1,e9) (z^- in den Richtungen) = [[-1.0, 0.0], [0.0, -1.0]]
+[v470 10:240-270 (thm:lorentz), 10:1348 (light-equil)] J: z^- -> -z^- (linear, -1 auf der z^--Ebene, +1 auf dem Photon-Kern z^- = 0) | Traeger S (z^- ~ span(e1,e9) in den 14 Richtungen)
+      Rest J_B 4.00e+00 | Rest J_L 0.00e+00 -> nur J_L  (Traegerzuordnung z^- <-> Richtungsebene ist eine Annahme)
+   C(x)O abstrakt: i T = J_B: True ; J_B^2-1: 0.0e+00; J_ch^2-1: 0.0e+00; J_ch symmetrisch: 0.0e+00; Eigenwerte (+1,-1) J_ch: (8, 8); J_B: (8, 8)
+   J_ch linear (kommutiert mit i): Rest 0.0e+00; J_B antilinear: Rest 0.0e+00; T J_ch T + J_ch: 0.0e+00 (T tauscht Bild und Kern); T J_B T + J_B: 0.0e+00; rank C_ch = 8; J_ch == J_B: False
+   Vergleich der drei Lesarten (Signatur): J_B: Involution, antilinear, Rang C = 8, T J T = -J | J_L: Involution, linear, Rang C = 2, T J T = +1 J | J_ch: Involution, linear, Rang C = 8, T J T = -J
+   Sedenion-Zusatz: J_B(S) = V J_B(CxO) V^-1 mit V = 1 (+) K (K = Konjugation von O): True (J_B der Sedenionen und das abstrakte J_B auf C (x) O sind orthogonal aehnlich)
+[v490-r42/r43/r51(d)] J = i L_{e7} -> eigene dritte Lesart J_ch (weder J_B noch J_L), siehe Signatur oben
+[v470 10:386 (thm:unitary-equiv)] J (Boost) vermittelt K1 <-> K2; K3 = C(K1) im eindeutigen J-invarianten Unterraum | Traeger Hardy-Raum / L^2(Q+\A_1)
+      nicht anwendbar: unendlichdimensionaler Traeger, in der Stelle keine Matrix; weder J_B noch J_L dort definiert; eine natuerliche Fortsetzung wird nicht angegeben
+[v4100-r30.10 (H115)] J S = -S fuer die geschlossenen Zustaende der Generationskopplung, daher C S = 0; Rang 0 | Traeger Einbettung S der Generationskopplung (r30)
+      nicht anwendbar: Einbettung S ist nur in der Stelle beschrieben (Skript llm/k...), nicht im Repo-Skript rekonstruiert; J ist laut r30-Register J_B = R_{pi/2} o T
+[v470 12:278 (prop:tensorial-intertwining-m), 12:614 (thm:hc-spectral-projector), 10:2038-2290 (M_16)] M J = J M, M C = C M; C = spektraler Projektor von M | Traeger M_16 (16x16 Kompensator-Matrix)
+      nicht anwendbar: M_16 ist nirgends explizit; die Aussagen benoetigen nur J^2 = 1; beide Lesarten erfuellen sie, wenn M mit J vertauscht (keine Rechnung moeglich)
+[v470 13:1-298, 15:1163-2032 (lokaler HC, Bombe-Menue), 16:323] C = 1/2(id + J) 'lokaler Phasen-Synchronisierer'/ 'minimaler lokaler Re-Phasierer' | Traeger abstrakter Menue-Raum
+      nicht anwendbar: keine Matrix, keine Zahl; keine pruefbare Aussage
+
+=== Zusammenfassung Teil B ===
+{'nur J_L': 7, 'nur J_B': 15, 'beide': 2, 'keins': 1, 'dritte Lesart': 1, 'nicht anwendbar': 4}
+nur J_L         | v480-r04.1
+nur J_B         | v490-r02.3/r03.1/r04.1, v410, v4100-r16.1
+nur J_B         | v490-r04.1
+beide           | v490-r03.1 (a)
+nur J_B         | v490-r03.1 (b)
+nur J_B         | v490-r28, r83.2(c); v4100-r70.1(d); r51(d)
+nur J_B         | v490-r51(d), r30 Register
+nur J_B         | v490-r51(d), r30 Register
+nur J_B         | v4100-r16.1
+nur J_B         | v490-r04.3; v4100-r70.2(a)
+nur J_B         | v4100-r23.2, r70.2(b), r24.(c)
+nur J_B         | v490-r02.4/r03.2(a)
+nur J_B         | v490-r04.2(b), v4100-r16.2(a)
+nur J_B         | prop:compensator (10_sphaera:413), v490-r03.4
+nur J_B         | v490-r28.1(a), v4100-r83.5(c)
+nur J_B         | v490-r10, r83.2(b) (r27.1)
+nur J_B         | v490-r04.1, v4100-r83 (setting), v410
+nur J_L         | v4100-r79.1(b)
+nur J_L         | v4100-r79.1(b) (H247)
+nur J_L         | v4100-r79.1(c), v5-r04.2(c),(f) [H311]
+nur J_L         | v4100-r82:12412 (u^2=0-Wand, nachtraeglich)
+nur J_L         | 12_structural_core:722 (cor:SM-spectral-realization (i)), v490-r51:6553
+keins           | v470 20:65 (thm:hc-quasiconformal)
+beide           | 12_structural_core (J^2=id, C(x)=1/2(x+Jx), C^2=C, HC-idempotence, Jf=-f => Cf=0), 15:3462 (prop:functional-hc-annihilation), 26:82 (frame-balancing tool)
+nur J_L         | v470 10:240-270 (thm:lorentz), 10:1348 (light-equil)
+dritte Lesart   | v490-r42/r43/r51(d); v5/v490 r81:10166 (U(1)_J)
+nicht anwendbar | v470 10:386 (thm:unitary-equiv)
+nicht anwendbar | v4100-r30.10 (H115)
+nicht anwendbar | v470 12:278 (prop:tensorial-intertwining-m), 12:614 (thm:hc-spectral-projector), 10:2038-2290 (M_16)
+nicht anwendbar | v470 13:1-298, 15:1163-2032 (lokaler HC, Bombe-Menue), 16:323
+
+FERTIG

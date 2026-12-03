@@ -1,8 +1,12 @@
 # Forschungsstand
 
+### H388: zwei Kompensatoren im Bestand (03.12.2026)
+
+Trägt teilweise. Der Bestand benutzt unter dem Namen „Kompensator“ zwei verschiedene Objekte, die sich sauber trennen: Die Stellen, die mit dem Frame-Tausch rechnen (15 Stellen, u. a. r02–r04, r83, `prop:compensator`), stimmen nur mit J_B überein (antilinear, Rang C = 8, auf dem Kern σ_x); die Stellen der Kern-Projektion (7 Stellen, u. a. r79.1, H311, r82) nur mit L8⁻¹R8 (linear, Rang C = 2, auf dem Kern die Identität). Dazu kommen 2 abstrakte Stellen (nur J² = 1), eine eigene Lesart (r42/r43), eine unstimmige und vier ohne Träger. Das Feld 𝓗_C der Feldwirkung stützt sich auf keine der rechnenden Stellen: Seine Verweiskette (𝓗_C → M16 → C = ½(id + J)) endet bei einem abstrakten J² = 1. Die Weggabel bleibt damit offen. Namensvorschlag für neue Texte: „Frame-Kompensator“ C_HC = ½(1 + J_B) und „Kern-Projektor“ Π_K = ½(1 + L8⁻¹R8). Seed-Liste gleich, OP1 und OP5 offen. Weggabel: (a) Strang Z2 anhalten und H382–H388 als Runde v5-r10 einbauen (Empfehlung), (b) die Lesart von 𝓗_C ausdrücklich setzen, (c) zurück zu OP5. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kompensator_j_lesart_h388/Ergebnis_H388.md)
+
 ### Offene Weggabel: welches J im Kompensator? (03.12.2026)
 
-Nach H387 ist offen, welches J der Heisenberg-Kompensator ½(1 + J) meint. Lesart J_B (Frame-Tausch, wie in der Originaldefinition „Materie f und ihr Tachyon-Bild Jf“ und in S1): Die ausintegrierte Kompensator-Quartik hat ihr Minimum exakt bei 45° (K = ⅔). Lesart J = L8⁻¹R8 (r79.1(c)): Der Kompensator ist auf dem Kern die Identität, die Quartik ist flach. Der Autor hat sich noch nicht festgelegt; Z2 bleibt in beiden Fällen in der Seed-Liste.
+Nach H387 ist offen, welches J der Heisenberg-Kompensator ½(1 + J) meint. Lesart J_B (Frame-Tausch, wie in der Originaldefinition „Materie f und ihr Tachyon-Bild Jf“ und in S1): Die ausintegrierte Kompensator-Quartik hat ihr Minimum exakt bei 45° (K = ⅔). Lesart J = L8⁻¹R8 (r79.1(c)): Der Kompensator ist auf dem Kern die Identität, die Quartik ist flach. Der Autor hat sich noch nicht festgelegt; Z2 bleibt in beiden Fällen in der Seed-Liste. H388: der Bestand entscheidet sie nicht.
 
 ### H387 · Legt der Heisenberg-Kompensator das Vorzeichen β > 0 fest (Z2 als Kondensat)? (03.12.2026)
 
