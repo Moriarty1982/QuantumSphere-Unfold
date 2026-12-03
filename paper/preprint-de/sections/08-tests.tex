@@ -219,6 +219,31 @@ als Symmetrie des ganzen Feldes). Für die Alternativlesart hält die Runde eine
 unter \(1\leftrightarrow e_8\), (T2) die Mode an der Wand zu M ist lichtartig. Mit den übrigen Stücken geben sie \(\beta=\tfrac12\ln3\); gesetzt ist
 so viel wie vorher, nur in klarerer Form.
 
+\paragraph{Der Kern als faire Hälfte unter der Zeitumkehr (H379, H380).}
+Sind \(K=\tfrac23\) (Koide) und der Anteil \(\lambda=\tfrac23\) dieselbe Aussage? Runde v5-r09 rechnet es durch \cite{layerv5r09}. Für \(N\) Kopien im \(\mathbb R^d\) gibt der
+straffe Rahmen \(\lambda=d/N\) und \(K=1/(N\cos^2\theta)\) mit dem Kernwinkel \(\theta\); in der Ebene ist \(K=\lambda\) bei \(\theta=45^\circ\) für jedes \(N\)
+(exakt, Wolfram Language mit unabhängiger Gegenprobe in Python; der ebene Fall war auf dem Papier erwartet, nicht blind). \(K=\lambda\) ist aber gleichbedeutend mit
+\(\cos^2\theta=1/d\), also eine Umformulierung der Setzung des Kernwinkels und kein Grund; auch lesen die beiden \(\tfrac23\) verschiedene Vektoren (der
+Dublettanteil der Fourier-Basis ist \(\tfrac23\), der des Wurzelvektors bei \(45^\circ\) ist \(\tfrac12\); H379, trägt teilweise). Der HC des Bestands, der die
+Koide-Ablesung teilt, ist die Zeitumkehr \(C\); seine beiden Hälften auf dem Kern sind die Achsen \(1\) und \(e_8\), und es gilt exakt: \(K=\tfrac23\) genau dann, wenn
+der Kern unter \(C\) fair ist (\(\tfrac12:\tfrac12\); H380, trägt teilweise). Der Bestand erzwingt diese Fairness nicht: Reell erzwingt sie nur eine zweite Zeitumkehr,
+deren feste Achse um \(45^\circ\) gegen die von \(C\) gedreht ist, das ist (T1) aus H322 in neuen Worten. Die Feldregel \(\psi'=G\psi\) zeichnet keine der
+Zeitumkehrungen \(\exp(aL_8+bR_8)\,C\) aus (alle kehren \(G\) um), und die komplexen Erzeuger \(L(e_8)\) und \(G\) teilen nur mit ihren komplexen Eigenvektoren
+\(1\mp i\,e_8\) fair (der Faktor \(i\) aus H318). Der Datenkern ist auf \(0{,}43\sigma\) fair, rückwärts bestimmt und damit keine Herleitung. Gesetzt bleibt, welche
+Zeitumkehr den Kern festhält, ein Winkel zwischen zwei Achsen; nach sechs Formen dieser einen Setzung ist der Strang \glqq Grund für \(45^\circ\)\grqq{} angehalten.
+Die Seed-Liste bleibt bei 20 Einträgen.
+
+\paragraph{Der Viertelphasen-Operator \texorpdfstring{\(W\)}{W} und die Nullmode des Vermittlers (Erkundungen, H381).}
+Der Operator \(W=P_+-iP_-=\operatorname{diag}(1,-i)\) in der Koide-Portbasis lässt sich im Schaltungsmodell nur bedingt konstruieren \cite{layerv5r09}: mit vier festen
+\(\pi/6\)-Tauschen und einer gemeinsamen Ablesung zweier ungefilterter Referenzkerne (Erfolgswahrscheinlichkeit etwa \(4{,}85\,\%\)) oder mit einer gesteuerten Spiegelung und
+einer Drehsinnmessung (deterministisch mit Rückkopplung). Wiederholungen der \(\pi/6\)-Folge liefern nur sechste Einheitswurzeln, nie \(-i\). Beide Wege setzen
+Mehrkern-Operationen voraus, deren Herkunft aus der Feldgleichung offen ist. Ein einzelner separabler Vermittlungsbeitrag hat Rang höchstens eins, der für \(W\)
+nötige Tauschblock \(\{\{3,-3\},\{-1,-1\}\}\) hat Rang zwei; das schließt genau diese Realisierung aus. Eine Nullmode \(\epsilon=2g\) der geraden Sondenkombination in
+einem Dreisondenmodell würde das Verhältnis erzwingen. H381 (widerlegt): Die selbstkonsistente Drei-Moden-Koframe von OP5 (Abschnitt~\ref{sec:two-probes}) legt diese
+Diagonalenergie nicht fest; \(\epsilon=2g\) tritt nur als Grenzwert \(t\to\infty\) auf, in dem die Rückwirkung der Koframe verschwindet, also die alte Bedingung ohne OP5, und
+ist weder Rand noch Extremum der zulässigen Daten (exakt im reduzierten Modell; Python mit unabhängiger Gegenprobe in Wolfram Language). Zwei Lücken von \(W\) bleiben
+offen, die Diagonalenergie und eine gemeinsame Ablesung mehrerer Kerne. Das sind Erkundungen ohne Zahl; OP1 und OP5 bleiben offen.
+
 \paragraph{Wände mit Nullmode und eine Massenwand von \texorpdfstring{\(G\)}{G} (H374 bis H376).}
 Runde v5-r07 des Companion fragt, ob die Null-Lesart an der Wand zu M eine Wahl ist \cite{layerv5r07}. Die \(\varphi^4\)-Wand \(\tanh(x/w)\) trägt alle
 drei Arten von Element an einer Wand: Das Profil ist ein Spiegel, die Lage ein Null-Element (die exakte Nullmode \(\operatorname{sech}^2\); jede
@@ -409,7 +434,7 @@ darunter die Gleichberechtigung der Frames, die Zählregel, die Bäume \(\pi/6\)
 Erhaltung des Stroms beim Spalten (Abschnitt~\ref{sec:handedness-tower}). Ein Eintrag fällt nur weg, wenn ein Test mit dem Urteil \glqq trägt\grqq{}
 ihn aus den übrigen herleitet; Umbenennen zählt nicht. Das ist bisher einmal geschehen: Die Ordnung der Neutrinomassen ist kein eigenes Bit mehr
 (H357, Abschnitt~\ref{sec:lepton-phase}). Im selben Schritt ist \(\hat N\) reell (H173) nachgetragen, eine bestehende Setzung, die die erste Fassung
-der Liste nicht mitzählte; die Zahl der Einträge ist damit gleich geblieben. Die Tests H355 bis H378 senken sie nicht; insbesondere sind \(\hat N\) reell und die Lage der Generationen auf keiner Fano-Geraden (S\(\hat A\))
+der Liste nicht mitzählte; die Zahl der Einträge ist damit gleich geblieben. Die Tests H355 bis H381 senken sie nicht; der Koide-Eintrag \(K=\tfrac23\) ist gleichbedeutend mit einem Kern, der unter der Zeitumkehr fair ist, und wird nur von einer zweiten Zeitumkehr erzwungen (H379, H380); insbesondere sind \(\hat N\) reell und die Lage der Generationen auf keiner Fano-Geraden (S\(\hat A\))
 zwei verschiedene Einträge (H378, Abschnitt~\ref{sec:theta12}). Quarks sind nicht enthalten
 (vier freie Kopplungen). Nichts wird nachjustiert, und das Register bleibt.
 

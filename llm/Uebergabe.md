@@ -1,5 +1,22 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H381 (k609) · Claude-Thread „weitermachen“
+
+- PR #628 (OP5-Erkundungen Vektortorsion und drei Sondenmoden aus dem lokalen Klon, dazu H381-Vorab) vom Autor gemergt.
+- Ziel des Autors: „Setze die Arbeit an W und OP5 fort“ (Karte nach H380 damit erledigt; Strang „Grund für 45°“ nicht weiter).
+- **H381** (Vorab 3329c49): Legt die Drei-Moden-Koframe (#628) die Diagonalenergie ε = 2g der dritten Sonde des W-Vermittlers (#627) fest?
+  **Widerlegt.** d entkoppelt, J = ¼(P_s − P_d); zulässige ε (J > 0 auf dem Zweig) ohne Auszeichnung von 2g; Nullmode ε(g + F/4) = 2g² nur
+  im Grenzwert t → ∞ (Rückwirkung abgeklungen); V_t = 0, ä = 0, Max J zeichnen 2g nicht aus; adiabatische Mitführung bei keinem ε. Seed-Liste
+  gleich. Rechnung k609 Python und Gegenprobe k609b Wolfram (Sonnet). Ordner `hilbert_shift_felder_2026_11_24/w_nullmode_koframe_h381/`.
+- Autor auf der Karte: „Anhalten, Runde v5-r09“. Strang „W aus OP5-Sonden“ ruht. Offen bleiben als Ausweg: triadische Austauschslots des
+  Companion-OP5-Blocks / gemeinsame Mehrkern-Ablesung aus einer Feld-Bilinearform.
+- **Runde v5-r09** (H379–H381 und die Erkundungen #626–#628): Label `sec:v5-r09-fair-half-quarter-phase` in `v5-research-layers.tex`, Ordner
+  `notes/research/v5_r09_faire_haelfte_viertelphase/`, Eintrag in `qam/editions/v5_research_notes.json`, Wiki (9 Seiten), AGENTS.md (nächste Runde v5-r10).
+  Guard-Linter 0 Treffer. Kein pdflatex im Container, Bau über CI. Register v5.9.0 und Seed-Liste unverändert.
+- **Artikel auf v5-r09:** Preprint (Entwurf nach 0.8.0; 08-tests, 06-geometry, Änderungsanhang, `layerv5r09`) und OOTF (Entwurf nach 1.5.0; Abstract,
+  06-beta, 08-lambda-op5 neuer Unterabschnitt „probe coframe“, 09-open, C-changes). Versionen und DOIs unverändert.
+- Nächste freie Nummern H382, k610, Runde v5-r10.
+
 ## 03.12.2026 · OP5-Sonden-Koframe (ChatGPT-Arbeit nachgetragen, Claude-Thread „weitermachen“)
 
 - Zwei ChatGPT/Codex-Erkundungen lagen nur ungetrackt im lokalen Klon und sind jetzt im Repo: `analysis/OP5_Vector_Torsion_Field_Equation.md` (Auslese e^a = DX^a: antisymmetrische Torsion erzwingt ä = 0; Vektortorsion braucht V_t = 1/t − H; räumliche Koframe-Gleichung Π_Sonden − ρ_vac = 1/(κt²)) und `analysis/OP5_Triadic_Sonde_Field_Equation.md` (zwei Dirac-Sonden scheiden aus, X⁰ = 0; drei Moden geben ein lokales beschleunigtes Beispiel, a³t beschränkt). Python-Ausgaben in der Cloud reproduziert (nur Zeilenenden verschieden). Erkundungen ohne H-, k- oder Rundennummer; Seed-Liste gleich, OP5 offen.

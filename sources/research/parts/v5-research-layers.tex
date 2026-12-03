@@ -2770,3 +2770,263 @@ The layer does not imply exact finite \(C5\) zero closure, exact all-readout ter
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 \clearpage
 % ============================================================================
+\clearpage
+% ============================================================================
+\section*{v5-r09 Source-Only: the Fair Half of the Kernel, the Quarter Phase \(W\) and the Probe Coframe (H379--H381)}
+\addcontentsline{toc}{section}{v5-r09 Source-Only: the Fair Half of the Kernel, the Quarter Phase \(W\) and the Probe Coframe (H379--H381)}
+\label{sec:v5-r09-fair-half-quarter-phase}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r08 ended with the wall picture at rest.  On 3 December 2026 the author asked to hold the strand ``\(W\) from the OP5 probes'' and to record the tests H379, H380 and H381
+together with three explorations as one layer.  H379 asks whether the two values \(\tfrac23\) of the seed list, \(K\) (Z2, Koide) and \(\lambda\) (Z4, share), are one statement;
+H380 asks whether the kernel share \(\tfrac12\) at \(45^\circ\) (Z2) is the fair half of a half-cut of the stock; H381 asks whether the probe coframe fixes the null mode
+\(\varepsilon=2g\) of the mediator of the quarter phase \(W\).  H379 and H380 partly hold, H381 is refuted.  The three explorations (the quarter phase as a conditional circuit, the
+mediator for \(W\) with the OP5 probes, the probe coframe) are no tests: they had no advance note.  No entry of the seed list falls; OP1, OP4 and OP5 are open.  The layer
+contains no computation of its own.  What was on paper beforehand is marked ``not blind''.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r09 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.
+
+The notation and inputs (xx)--(xxxii) of v5-r06 to v5-r08 (Sections~\ref{subsec:v5-r06-setting}, \ref{subsec:v5-r07-setting} and~\ref{subsec:v5-r08-setting}) are used throughout;
+they are continued below as (xxxiii)--(xxxv).
+
+\subsection*{v5-r09 setting}
+\label{subsec:v5-r09-setting}
+
+\begin{enumerate}[leftmargin=2.6em]
+\item[(xxxiii)] \emph{Koide number, share and time reversal (Z2, Z4; H322, H379).}  \(N\) copies in \(\mathbb R^d\) with frame constant \(N/d\) give the share \(\lambda=d/N\).  The kernel
+\(z=\cos\kappa+e_8\sin\kappa\) is read with the time reversal \(C=\operatorname{diag}(1,-1)\) on the kernel plane \((1,e_8)\); the Koide number is \(K=1/(N\cos^2\theta)\) with the kernel angle \(\theta\)
+(\(\theta=\kappa=45^\circ\) is the setting Z2).  The time reversals are \(T(a,b)=\exp(aL_8+bR_8)\cdot C\) with \(TGT=-G\).
+\item[(xxxiv)] \emph{Quarter phase \(W\) (exploration).}  \(W=P_+-iP_-=\operatorname{diag}(1,-i)\) in the Koide port basis, with \(P_\pm\) the two parity projectors; the circuit model uses the exchange model of
+v4.9.0-r28.1(c), an auxiliary doublet in the minus port and an assumed active local \(C\) pulse.
+\item[(xxxv)] \emph{Probe coframe (exploration).}  Reading \(e^a=DX^a\) with \(X^a=j_S^a/2\), a declared real Einstein--Cartan action with multiplier, minimally symmetrised Dirac probes, flat FLRW branch
+with proper time \(t\); three probe modes \(u\) with constant Hermitian mass and exchange matrix \(M\), selector \(C=\sigma_x/4\oplus0\), constants \(\kappa\), \(\rho_{\rm vac}\) and initial data are set.
+\end{enumerate}
+
+\subsection*{v5-r09 strand N: the two values \(\tfrac23\) (H379)}
+\label{subsec:v5-r09-strand-n}
+
+\paragraph{Theoremlet v5-r09.1 (H379, k607 in Wolfram, k607b in Python; part A was on paper beforehand).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] For \(N\) copies in \(\mathbb R^d\): \(\lambda=d/N\), \(K=1/(N\cos^2\theta)\); hence \(K=\lambda\Leftrightarrow\cos^2\theta=1/d\), for \(d=2\) exactly \(\theta=45^\circ\).
+\item[(b)] Plane, \(\mathbb Z_N\) copies, \(N=3,\dots,8\): frame \(\tfrac N2\,\mathbf 1\), \(\lambda=2/N\), \(K(r)=(2+r^2)/(2N)\), \(\tan^2\theta=r^2/2\), independent of the phase.  At \(45^\circ\)
+(\(r=\sqrt2\)) \(K=\lambda=2/N\) for every \(N\).
+\item[(c)] Simplex, \(d=2,\dots,5\), \(N=d+1\): frame \(\tfrac Nd\,\mathbf 1\), \(K=(d+r^2)/(dN)\), \(\tan^2\theta=r^2/d\); at \(45^\circ\) \(K-\lambda=(2-d)/N=0,-\tfrac14,-\tfrac25,-\tfrac12\).
+Equality only for \(d=2\) (blind).
+\item[(d)] The real Fourier basis \(f_k=(1,\sqrt2\cos\tfrac{2\pi k}3,\sqrt2\sin\tfrac{2\pi k}3)/\sqrt3\) is orthonormal, its doublet share per vector is \(\tfrac23=\lambda\); the doublet share of the
+root vector at \(45^\circ\) is \(\tfrac12\).  The two values \(\tfrac23\) measure different vectors: no bridge (blind).
+\item[(e)] The factor \(1/\sqrt2\) in \((F/\sqrt2)^3=-1\) (H290) is the norm of the \(45^\circ\) vector (\(|F|^2=2\)), not the reciprocal of the frame constant \(\tfrac32\) (blind).
+\item[(f)] Data: \(\lambda_{\rm back}-K_{\rm back}=0.042\pm0.056\) (\(+0.74\sigma\)): compatible with \(K=\lambda\), but determined backwards, no derivation.
+\end{enumerate}
+The value \(\lambda=\tfrac23\) is geometric (H261, frame); what is set there is the share reading.  \(K=\tfrac23\) needs the kernel angle \(45^\circ\), which neither the frame nor the share reading
+supplies; ``\(K=\lambda\)'' is Z2 in other words.  The equality holds for every number of copies in the plane (\(2/N\)) and fails in higher dimensions, so it is structural, but for the seed
+list it is not a derivation.
+
+\subsection*{v5-r09 strand O: the kernel as the fair half of a half-cut (H380)}
+\label{subsec:v5-r09-strand-o}
+
+\paragraph{Theoremlet v5-r09.2 (H380, k608 in Wolfram, k608b in Python with Qiskit; part A and the role of \(X_T\) were on paper beforehand).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] On the kernel \(C=\operatorname{diag}(1,-1)\).  For \(z=\cos\kappa+e_8\sin\kappa\): \(w_\pm=\tfrac12(1\pm\cos2\kappa)\), fair exactly at \(\kappa=45^\circ,135^\circ\); in the root space
+\(\langle x,R_{KD}x\rangle=\tfrac32\cos2\kappa\) and \(K-\tfrac23=(\tan^2\kappa-1)/6\).  So \(K=\tfrac23\Leftrightarrow\) the kernel is fair under the time reversal.
+\item[(b)] \(422\) words of length \(\le3\) in \(L_8,R_8,G,J,C,K,\psi,S(\pi/6),S(\pi/3),X_T\) fix the kernel and anticommute there with \(C\); \(13\) distinct kernel blocks: seven rotations without a real
+axis (eigenvectors \(1\mp i\,e_8\)) and six reflections, all with the fixed axis \(45^\circ/135^\circ\), all of the form ``rotation times \(C\)'' (blind).
+\item[(c)] All \(T(a,b)\) are involutions with \(TGT=-G\) (symbolic; \(20\) random points, remainder \(\le5\cdot10^{-16}\)).  On the kernel \(T\) reflects at \((a+b)/2\), in the directions at \((b-a)/2\).  The field rule
+\(\psi'=G\psi\) singles out no time reversal; the reading uses \(C\) (\(a=b=0\)).  Kernel \(45^\circ\) is the condition \(a+b=\pi/2\).  In the spin-lift family \(S(t)\cdot C\) (\(b=2a\)) it pulls
+the directions to the trees \(\pi/12+n\pi/6\), as in H322.  The data point (kernel \(45^\circ\), \(\delta=\pi/12-\varphi\)) lies at \((a,b)=(0.5632,1.0076)\), \(b/a=1.789\), for which the stock has no reading (blind).
+\item[(d)] From the \(C\)-fixed start \(1\): \(S(t)\cdot1=\cos(3t/2)-e_8\sin(3t/2)\); \(45^\circ\) at \(t=\pi/6\), i.e.\ at the fixed equation \(D_{\pi/6}\) of H322 (half copy step), chosen.  The boost
+quantities give \(47.21^\circ\) (\(t=\tfrac12\ln3\)), \(31.47^\circ\) (rotation by \(\tfrac12\ln3\)), \(38.66^\circ\) (\(\tan\kappa=\tfrac45\)), \(40.17^\circ\) (\(\tan\kappa=2\beta/(1+\beta^2)\)),
+\(26.57^\circ\) (\(\tan\kappa=\tfrac12\)); \(45^\circ\) only with \(\tan\kappa=m\), \(m=1\) (full half-cut, light point), an ad hoc assignment.
+\item[(e)] Data: \(\cos^2\kappa=0.50000331\pm7.6\cdot10^{-6}\), \(w_+-\tfrac12=3.3\cdot10^{-6}\) (\(0.43\sigma\)), \(\kappa=44.99981^\circ\): fair as well as measured, determined backwards.
+\end{enumerate}
+The stock does not force the fairness.  Only a \emph{second} time reversal whose fixed axis is turned by \(45^\circ\) against that of \(C\) forces it; this is the exchange \(X_T\) or the restricted postulate (T1) of H322
+in new words.  The only operators of the stock that halve without a choice are the rotations \(L(e_8)\) and \(G\); their eigenvectors \(1\mp i\,e_8\) become the real Koide kernel only with the factor \(i\) of H318.
+After the fact: the kernel at \(45^\circ\) is the one real state that stands undistorted to both bases of the stock (third Pauli basis of the kernel qubit, eigenvector of \(L_8\cdot C\)); the start \(HS(0)\) is \(C\)-fixed
+(\(w_+=1\)) and fair only for the senses of rotation (H324).
+
+\subsection*{v5-r09 strand P: the quarter phase \(W\) and the OP5 probes (explorations)}
+\label{subsec:v5-r09-strand-p}
+
+\paragraph{Theoremlet v5-r09.3 (exploration of PR \#626: the quarter phase as a conditional circuit; no test).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(W=P_+-iP_-\) can be built in the circuit model as a marked, current-conserving transition: four fixed \(\pi/6\) exchanges and a common readout with two unfiltered \(HS(0)\) reference
+kernels give \(W\) with a success probability of about \(4.85\,\%\).  An alternative readout with an integer exchange sum is given at the end of the exploration.
+\item[(b)] For two balanced exchanges \(a=b=\pi/4\) the sequence gives \(W\); the angle \(\pi/6\) of r28.1(c) gives the relative phase \(-\pi/3\), and any number of repetitions gives only sixth roots of unity and never \(-i\).
+This excludes the repetition route, no other sequences with additional operations.
+\item[(c)] Current: \(W^\dagger\sigma_yW-\sigma_y\) has eigenvalues \(\pm\sqrt2\), so \(W\) does not conserve the sense-of-rotation contrast; a coherent auxiliary doublet that returns unchanged cannot take up the change.
+\item[(d)] Both constructions assume multi-kernel operations; their origin in the copy field equation is open.  The stock supplies neither the active local \(C\) pulse nor the balance.  OP1 stays open.
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r09.4 (exploration of PR \#627: a common mediator for the exchange sum of \(W\) with the OP5 probes; no test).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] The cross block of the integer generator on four auxiliary kernels is \(M=\{\{3,-3\},\{-1,-1\}\}\): \(\det M=-6\), rank \(2\), singular values \(3\sqrt2,\sqrt2\) (ratio \(3:1\)), cross quotient \(-1\).
+A separable mediation \(\lambda g_ih_j\) has rank at most \(1\); two independent separable contributions or a non-separable coupling are needed.  A purely mediated correction with both diagonal blocks unchanged needs at
+least four intermediate modes (rank \(4\), signature \((2,2)\)).
+\item[(b)] A fixed selector compatible with \(M\) fails: \(MM^\dagger=\operatorname{diag}(18,2)\), \([X,MM^\dagger]\neq0\).  A moving selector or a state-dependent compensation is not excluded.
+\item[(c)] A single exchange-even mediator of energy \(\varepsilon\) with direct term \(g\sigma_x\) gives the Schur term \(\operatorname{diag}(g+v^2/(z-\varepsilon),-g)\); \(v^2/(z-\varepsilon)=2g\) gives the signed two-channel
+quotient \((3g,-g)\).
+\item[(d)] Equal real pair couplings \(g\) and diagonal energies \((0,0,\varepsilon)\): \(H=\{\{0,g,g\},\{g,0,g\},\{g,g,\varepsilon\}\}\), \(\det(3g\mathbf 1-H)=8g^2(2g-\varepsilon)\); the working point \(z=3g\) is an eigenvalue
+exactly for \(\varepsilon=2g\), equivalent to a null mode of the even block \(\{\{g,\sqrt2g\},\{\sqrt2g,\varepsilon\}\}\) (eigenvalues \(3g\) and \(0\)).  The symmetry of the equally coupled probes does not fix \(\varepsilon\); the
+OP5 stock does not fix it either.  No mapping of the probes to four Koide auxiliary kernels and no common half-cut readout is given.
+\end{enumerate}
+
+\paragraph{Theoremlet v5-r09.5 (explorations of PR \#628: the probe coframe, vector torsion and three probe modes; no test).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] With \(e^a=DX^a\) and totally antisymmetric torsion \(\operatorname{Ric}^g(X,\cdot)=0\); an accelerated FLRW metric is excluded on this branch (\(\ddot a=0\)).  With vector contorsion only \(V_t=1/t-H\) works.
+\item[(b)] In the declared Einstein--Cartan action with multiplier the spatial coframe equation requires \(\Pi_{\rm probe}-\rho_{\rm vac}=1/(\kappa t^2)\); a constant vacuum energy alone does not suffice.
+\item[(c)] Two classical Dirac probes force \(X^0=0\) on the FLRW branch and drop out.  Three probe modes give the closed system \(i\dot u=[M+(\rho_{\rm vac}/t+1/(\kappa t^3))C]\,u\),
+\(a^3=\operatorname{tr}(u^\dagger Cu)/t\), with \(u^\dagger u=sI_2\) conserved.
+\item[(d)] Local example (\(\kappa=1\), \(\rho_{\rm vac}=0\), \(M=\sigma_y\oplus0\)): \((J,\dot J,\ddot J)=(\tfrac1{12},\tfrac13,1)\), \(H=\tfrac23\), \(\ddot a/a=\tfrac49\) at \(t=\tfrac12\).  \(a^3t=J\) is bounded by the
+conserved norm: expansion to \(t\to\infty\) is excluded on this branch.
+\item[(e)] \(M\), \(C\), \(\kappa\), \(\rho_{\rm vac}\) and the initial data are set; there is no native embedding of the three-mode selector into \(P_{C_7}\), no derivation of the couplings and no value of the vacuum energy.  The next
+native step named there is the triadic exchange slots of OP5.
+\end{enumerate}
+
+\subsection*{v5-r09 strand Q: does the coframe fix the null mode \(\varepsilon=2g\)? (H381)}
+\label{subsec:v5-r09-strand-q}
+
+\paragraph{Theoremlet v5-r09.6 (H381, k609 in Python, k609b in Wolfram, k609c sample; hypothesis, criterion and verdict by the stronger model, computation by a smaller one).  Refuted.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Controls (all null remainders exactly \(0\), Python and Wolfram): the example of PR \#628 is reproduced; eigenvalues of \(H_g\): \(\{2g,-g,-g\}\) at \(\varepsilon=0\), \(\{3g,0,-g\}\) at \(\varepsilon=2g\),
+\(\det(3g-H_g)=8g^2(2g-\varepsilon)\).  In the basis sum \(s\), difference \(d\), third \(p\): \(C=\operatorname{diag}(\tfrac14,-\tfrac14,0)\); \(d\) decouples exactly, also under \(FC\), and \(P_d\) is conserved, so
+\(J=\operatorname{tr}(u^\dagger Cu)=\tfrac14(P_s(t)-P_d)\) depends only on the Rabi oscillation between \(s\) and \(p\).  Full integration against the propagator of the even block: \(|\Delta J|\le2\cdot10^{-10}\).
+\item[(b)] \emph{Admissibility \(J>0\) on the whole branch (blind).}  For every \(\varepsilon\) there are admissible initial data; for no \(\varepsilon\) is \(J>0\) for all admissible data (\(0\) of \(1809\) grid points; analytically, because
+the coupling \(\sqrt2g\neq0\) pumps occupation from \(p\) into \(s\)).  Admissible share (\(200\) per point, \(\varepsilon/g\in[-4,6]\), \(\rho_{\rm vac}\in\{-1,0,1\}\), \(t_0\in\{\tfrac12,1,2\}\)): between \(0.495\) and \(0.78\), smooth in
+\(\varepsilon\), minimum near \(\varepsilon\approx0.7\)--\(1.1\,g\); at \(\varepsilon=2g\) \(0.505\)--\(0.59\), equal to the neighbours \(1.95\) and \(2.05\).  \(\varepsilon=2g\) is neither boundary nor extremum of the admissible set.
+\item[(c)] \emph{Instantaneous null mode (not blind).}  The even block of \(M+FC\) is \(\{\{g+F/4,\sqrt2g\},\{\sqrt2g,\varepsilon\}\}\), null mode \(\Leftrightarrow\varepsilon(g+F/4)=2g^2\).  For \(\rho_{\rm vac}\ge0\) \(F>0\) for all \(t\), so the null
+mode at \(\varepsilon=2g\) occurs only for \(t\to\infty\); the set of \(\varepsilon\) with a finite null time is \((0,2g)\) (\(\rho_{\rm vac}=0\): \(t^\ast=[4(2g/\varepsilon-1)]^{-1/3}\)), and \(2g\) is its edge only because \(F\to0\) switches the coframe back-action off.
+For \(\rho_{\rm vac}=-1\): \(t^\ast=1\) exactly at \(\varepsilon=2g\), but every \(\varepsilon\) in an interval has its own \(t^\ast\); \(t^\ast=1\) is set by \(\rho_{\rm vac}\) and \(\kappa\), not by the solution.  At the times singled out by the coframe
+(torsion-free \(V_t=0\), inflection \(\ddot a=0\), maximum of \(J\); \(95\)--\(190\) events per solution) the remainder \(F/2\) is never zero.
+\item[(d)] \emph{Adiabatic following (blind).}  Starting the even part in the instantaneous null mode, the part outside it over \([t_0,200]\) stays below \(10^{-6}\) for no \(\varepsilon\), except at a late start (\(t_0=20\), purely adiabatic because \(\dot F\) is small)
+and for \(\rho_{\rm vac}=-1\), \(t_0=2\) at \(5\) values, all at \(\varepsilon\gtrsim3.5\,g\).  At \(\varepsilon=2g\): \(8.0\cdot10^{-2}\) (\(\rho=0\), \(t_0=\tfrac12\)), \(7.8\cdot10^{-4}\) (\(t_0=1\)), \(6.2\cdot10^{-6}\) (\(t_0=2\)).
+The smallest leaks lie at large \(\varepsilon\) (larger gap), a time-scale effect unrelated to \(2g\).
+\end{enumerate}
+After the fact: the back-action \(FC\) shifts only the sum probe against the third mode; for \(\rho_{\rm vac}\ge0\) it moves the null mode always to \(\varepsilon<2g\).  Reading \(\varepsilon=2g\) as an end state means ``back-action decayed'', i.e.\ the old condition without OP5.
+Limits: grid and random data (\(200\) per point), interval up to \(t=200\); Wolfram \texttt{NDSolve} conserves \(u^\dagger u\) only to \(10^{-7}\) (Python \(10^{-9}\)), the values of \(J\) agree to all six digits; for the flat double minimum (\(\rho=0\)) the same value
+\(0.093282\) occurs at different times (\(179.7\) against \(60.3\)).  Not checked: coframe with unequally coupled probes or with the triadic exchange slots of the companion block.
+
+\subsection*{v5-r09 balance}
+\label{subsec:v5-r09-balance}
+
+Two runs in a row (H379, H380) partly held on the same open premise, Z2, so the balance of settings is drawn here (rule of the author).
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.82\textwidth}@{}}
+\toprule
+tests & where the open choice went\\
+\midrule
+H247, H290, H317, H322, H318 & Z2 from the data, then \((F/\sqrt2)^3=-1\), the swap rotation \(\leftrightarrow\) boost, ``kernel swap-fixed'' (T1), the factor \(i\)\\
+H379 & \(K=\tfrac23\) and \(\lambda=\tfrac23\) from the same planar frame; \(K=\lambda\Leftrightarrow\theta=45^\circ\); the kernel angle stays set\\
+H380 & \(45^\circ\Leftrightarrow\) kernel fair under the time reversal; forced only by a second time reversal; which time reversal fixes the kernel stays set\\
+H381 & the coframe does not fix \(\varepsilon=2g\); the diagonal energy of \(W\) stays open\\
+\bottomrule
+\end{tabular}
+\end{center}
+The open choice has moved from ``why \(45^\circ\)'' via ``why swap-fixed'' (H317/H322) and ``why kernel share \(\tfrac12\)'' (H379) to ``why is the kernel fixed under another time reversal than the one
+used for reading''; throughout it is one choice, an angle between two axes.  Is the target set?  No: \(K=\tfrac23\) is a measured value (\(0.43\sigma\)).  Does the question arise only in a chosen decomposition?  Yes: in the plane \((1,e_8)\)
+with the reading over \(\operatorname{Re}z\); in the complex decomposition (senses of rotation) every real kernel is fair, and the same choice is called the factor \(i\).  The strand ``reason for \(45^\circ\)'' is halted: six forms of the same setting,
+no reason in the stock; a way on would need a new ingredient that fixes two time reversals against each other (for example a readout that is itself a time reversal), which the stock does not contain.
+
+Both gaps of \(W\) stay open: the diagonal energy of the mediator (H381, refuted) and a common multi-kernel readout (PR \#626: the stock supplies no multi-kernel interaction).  Z2 stays set.  The strand ``\(W\) from the OP5 probes'' rests at the wish of the author (3 December 2026).
+Seed count over the layer: \(20\to20\) entries (\(7\) numbers, \(2\) bits, \(11\) settings); at Z2 and Z4 only the notes of H379 and H380 are added.
+
+\subsection*{v5-r09 derived, set, after the fact}
+\label{subsec:v5-r09-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H379 & \(\lambda=d/N\), \(K=1/(N\cos^2\theta)\), \(K=\lambda\Leftrightarrow\cos^2\theta=1/d\); plane: \(K=\lambda=2/N\) at \(45^\circ\), simplex \(d\ge3\) not & \(\theta=45^\circ\) (Z2); share reading (behind Z4); both unchanged & part A not blind; \(\lambda_{\rm back}\approx K_{\rm back}\) determined backwards\\
+H380 & \(K=\tfrac23\Leftrightarrow\) kernel fair under \(C\); words: only ``rotation times \(C\)'', axis \(45^\circ\); family \(T(a,b)\), field rule chooses none & kernel fixed under a second time reversal (Z2 \(=\) T1 of H322), unchanged & kernel at \(45^\circ\) undistorted to both bases; data kernel fair to \(0.43\sigma\) (backwards)\\
+\#626--\#628 & \(W\) conditional at about \(4.85\,\%\), rank \(2\), \(3:1\), \(\varepsilon=2g\Leftrightarrow\) null mode of the even block; \(V_t=1/t-H\), three-mode system & operations and couplings of the models; \(M,C,\kappa,\rho_{\rm vac}\), initial data & explorations, no advance note\\
+H381 & \(d\) decouples, \(J=\tfrac14(P_s-P_d)\), \(\varepsilon(g+F/4)=2g^2\), \(t^\ast(\varepsilon)\); \(2g\) neither edge nor extremum & equal couplings, selector, \(\kappa\), \(\rho_{\rm vac}\), initial data, assignment of modes to probes (unchanged) & admissibility, adiabatic part blind\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r09 frames}
+\label{subsec:v5-r09-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+frame constant, \(K\), \(\lambda\), kernel angle & lepton masses read in M (data in M); kernel plane internal & none across frames\\
+time reversals \(T(a,b)\), kernel fairness & internal algebra \(\mathbb S\); the time reversal \(C\) is not the dual map \(z\mapsto iz\) & none\\
+quarter phase \(W\), exchange block \(M\) & circuit model in the Koide port basis; no frame of Convention~F & none\\
+probe coframe, FLRW branch & proper time \(t\) of the model; no assignment to R, M, T, P & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r09 register entries}
+\label{subsec:v5-r09-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r09\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+Z2 (\(K=\tfrac23\), kernel at \(45^\circ\)) & set; equivalent to ``kernel fair under the time reversal''; forced only by a second time reversal (T1) (H380)\\
+Z2 and Z4 & same value from the planar frame; \(K=\lambda\Leftrightarrow\theta=45^\circ\) (H379)\\
+\(W=P_+-iP_-\) & conditional in a circuit model (about \(4.85\,\%\)), not derived; diagonal energy and common readout open (PR \#626, H381)\\
+seed list & \(7\) numbers, \(2\) bits, \(11\) settings; unchanged by H379--H381\\
+H379, H380, H381 & partly holds (H379, H380); refuted (H381)\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r09 notes}
+\label{subsec:v5-r09-notes}
+
+{\raggedright
+Three folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}:
+\texttt{zwei\_\allowbreak drittel\_\allowbreak h379/} (k607), \texttt{kern\_\allowbreak hc\_\allowbreak halb\_\allowbreak h380/} (k608; there also the explorations
+\texttt{Erkundung\_\allowbreak HC\_\allowbreak Viertelphase.md} and \texttt{Erkundung\_\allowbreak W\_\allowbreak Vermittler.md}) and
+\texttt{w\_\allowbreak nullmode\_\allowbreak koframe\_\allowbreak h381/} (k609).  The probe coframe is in
+\texttt{analysis/\allowbreak OP5\_\allowbreak Vector\_\allowbreak Torsion\_\allowbreak Field\_\allowbreak Equation.md} and
+\texttt{analysis/\allowbreak OP5\_\allowbreak Triadic\_\allowbreak Sonde\_\allowbreak Field\_\allowbreak Equation.md}.
+Each test folder holds the advance note (committed before the computation: H379 3d3d81a, H380 613efd1, H381 3329c49), the result note and the scripts with their outputs.
+Erroneous runs are described next to the outputs (k607: the first run failed at \(N=7\) in the symbolic simplification and was repeated numerically; k608b: Qiskit was reinstalled and the run repeated); no criterion was changed.
+Tools: H379 and H380 Wolfram Language as the main computation, Python (H380 with Qiskit for the kernel as a qubit) as the independent cross-check by a smaller model without sight of the Wolfram script;
+H381 Python as the main computation and Wolfram as the cross-check (actual output kept), computation and notes by a smaller model; Qiskit is not suited for H381 (no circuit); the HDL/MMA comparison is not applicable.
+No stored MMA receipts were retrieved.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r09\_\allowbreak faire\_\allowbreak haelfte\_\allowbreak viertelphase/}.
+\par}
+
+\subsection*{v5-r09 ledger and guard update}
+\label{subsec:v5-r09-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r09}=(1,1,0)
+\]
+for (status and corrections recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r09,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r09}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
