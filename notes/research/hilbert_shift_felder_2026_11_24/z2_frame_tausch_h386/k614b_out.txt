@@ -1,0 +1,43 @@
+(Wolfram Cloud-Kern ueber MCP, 03.12.2026; Ausgabe von k614b_gegenprobe.wl, Print-Zeilen in Reihenfolge. Meldungen: Symbol::undefined2 (Hinweis auf
+ globale Symbole, kein Fehler), General::messages; kein Wert betroffen. Die zweidimensionale Textausgabe des Dienstes ist einzeilig umgeschrieben (Brueche 3/2 usw.);
+ sonst unveraendert. Der Lauf wurde nach einer Aenderung der Zeile 'J63a analog' (=== statt ==) wiederholt; die hier stehende Ausgabe ist die des zweiten Laufs.)
+=== A1 ===
+L8^2 = -1: True; [L8,R8] = 0: True; G|Kern = {{0, -3/2}, {3/2, 0}}; J|Kern = {{1, 0}, {0, 1}}
+JB = L8.C: Kernblock {{0, 1}, {1, 0}}, Eigenwerte {-1, 1}, Eigenvektor(+1) {-1, 1}; J^2 = 1 auf S: True; Kern invariant: True
+J63a = L8.K: Kernblock {{0, 1}, {1, 0}}, Eigenwerte {-1, 1}, Eigenvektor(+1) {-1, 1}; J^2 = 1 auf S: False; Kern invariant: True
+J63b = R8.K: Kernblock {{0, 1}, {1, 0}}, Eigenwerte {-1, 1}, Eigenvektor(+1) {-1, 1}; J^2 = 1 auf S: False; Kern invariant: True
+Kernbloecke gleich (JB, J63a, J63b): True
+J63a - JB: Spalten ungleich Null bei Basisvektor e_i, i = {1, 2, 3, 4, 5, 6, 7}; J63b - JB: {9, 10, 11, 12, 13, 14, 15}
+Oktonionische Lesart L_i.K, Block auf {1,e_i}, i = 1, 7: {{{0, 1}, {1, 0}}, {{0, 1}, {1, 0}}}
+Antilinearitaet auf S (i := L8): {JB, L8} = 0: True; {J63a, L8} = 0: False
+=== A3 ===
+V'(pi/4) = (-2 a + 2 c + c13 - c31 - m0 + m1)/2; V''(pi/4) = 2 a - 2 b + 2 c - c13 - c31
+J-symmetrisch (m1 = m0, c = a, c13 = c31): V' = 0; V'' = 2 (2 a - b - c31); V''(0) bei c31 = 0: -2 (2 a - b)
+=== B1 ===
+JB = L8.C (Kern, Richtungen, ganz S): {J G J^-1 = +G, J G J^-1 = -G} = {False, True}, {False, True}, {False, True}
+J63a = L8.K (Kern, Richtungen, ganz S): {J G J^-1 = +G, J G J^-1 = -G} = {False, True}, {True, False}, {False, False}
+J63b = R8.K (Kern, Richtungen, ganz S): {J G J^-1 = +G, J G J^-1 = -G} = {False, True}, {True, False}, {False, False}
+R8.C (Kern, Richtungen, ganz S): {J G J^-1 = +G, J G J^-1 = -G} = {False, True}, {False, True}, {False, True}
+Kern symbolisch: JB.G.JB^-1 = {{0, 3/2}, {-3/2, 0}} ; -G|Kern = {{0, 3/2}, {-3/2, 0}}
+JB S(t) JB^-1 = S(-t) (t = 7/10, numerisch, Rest): 0
+J_B L(u_th(e_i)) J_B^-1 + L(u_(-th)(e_i)) = 0 fuer i = 1..7, th symbolisch: True
+J63a analog (J L(u_th) J^-1 + L(u_-th) = 0 fuer alle i = 1..7?): False
+=== B2 ===
+|z|^4: (c40,c31,c22,c13,c04) = {1, 0, 2, 0, 1}; V'(pi/4) = 0; V''(pi/4) = 0; 2a - b = 0
+<z,G^2 z>^2: (c40,c31,c22,c13,c04) = {81/16, 0, 81/8, 0, 81/16}; V'(pi/4) = 0; V''(pi/4) = 0; 2a - b = 0
+<z,Cz>^2: (c40,c31,c22,c13,c04) = {1, 0, -2, 0, 1}; V'(pi/4) = 0; V''(pi/4) = 8; 2a - b = 4
+<z,JB z>^2: (c40,c31,c22,c13,c04) = {0, 0, 4, 0, 0}; V'(pi/4) = 0; V''(pi/4) = -8; 2a - b = -4
+(3/2 (phi^2-chi^2))^2 [R_KD]: (c40,c31,c22,c13,c04) = {9/4, 0, -9/2, 0, 9/4}; V'(pi/4) = 0; V''(pi/4) = 18; 2a - b = 9
+<z,J z>^2: (c40,c31,c22,c13,c04) = {1, 0, 2, 0, 1}; V'(pi/4) = 0; V''(pi/4) = 0; 2a - b = 0
+<z,L8 z>^2: (c40,c31,c22,c13,c04) = {0, 0, 0, 0, 0}; V'(pi/4) = 0; V''(pi/4) = 0; 2a - b = 0
+|z|^2<z,JB z>: (c40,c31,c22,c13,c04) = {0, 2, 0, 2, 0}; V'(pi/4) = 0; V''(pi/4) = -4; 2a - b = 0
+alpha |z|^4 + beta <z,Cz>^2: 2a - b = 4 be; <z,JB z>^2 == |z|^4 - <z,Cz>^2: True
+=== B3 ===
+JB = L8.C auf S: Anzahl Eigenwerte +1, -1: 8, 8; Kern: {-1, 1}; Richtungen +1 / -1: 7, 7
+beta(1,1) = {2 (ka^2 + 36 lA^2), 8 ka (2 ka + 3 lA + 3 lB), 2 (ka^2 + 36 lB^2)}
+beta(1,2) = {4 (ka^2 + 18 lA^2), 8 ka (2 ka + 3 lA + 4 lB), 2 (ka^2 + 40 lB^2)}
+beta(1,7) = {2 (7 ka^2 + 36 lA^2), 8 ka (2 ka + 3 lA + 9 lB), 2 (ka^2 + 60 lB^2)}
+Stichprobe (1,1) 9 Starts auf der Tausch-Linie: K = {0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667}; Median K = 0.666667; Endzeit tau: {1.37292, 0.23934, 0.0608553, 0.457641, 0.0797801, 0.0202851, 0.274585, 0.0478681, 0.0121711}
+Stichprobe (1,2) 9 Starts auf der Tausch-Linie: K = {0.676487, 0.671941, 0.668025, 0.676487, 0.671941, 0.668025, 0.676487, 0.671941, 0.668025}; Median K = 0.671941; Endzeit tau: {1.88825, 0.26829, 0.0633252, 0.629417, 0.0894301, 0.0211084, 0.37765, 0.0536581, 0.012665}
+Stichprobe (1,7) 9 Starts auf der Tausch-Linie: K = {0.722606, 0.702753, 0.675688, 0.722606, 0.702753, 0.675688, 0.722606, 0.702753, 0.675688}; Median K = 0.702753; Endzeit tau: {21.6723, 0.549045, 0.0789285, 7.2241, 0.183015, 0.0263095, 4.33446, 0.109809, 0.0157857}
+FERTIG
