@@ -1,0 +1,93 @@
+====================================================================================================
+H393 (k621)
+====================================================================================================
+Kern: C|Kern = [[1, 0], [0, -1]] ; L8|Kern = [[0, -1], [1, 0]] ; L8.C|Kern = [[0, 1], [1, 0]] ; {C,L8}|Kern = [[0, 0], [0, 0]]
+Triade gerade Ebene (s,e3): S = [[1, 0], [0, -1]] ; J_v = [[0, 1], [1, 0]] ; T_perp(Koeff. 1) = [[0, sqrt(2)], [sqrt(2), 0]] ; T_perp d = [[0, 0, 0]]
+  -> T_perp|gerade = sqrt2 * sigma_x ; J_v|gerade = sigma_x ; sigma_x = L8.C|Kern: True  ; S|gerade == C|Kern: True
+
+=== Teil A: lineare Isometrien Phi: span{e0,e8} -> span{s,e3} ===
+  det +1: Bedingung Phi C Phi^-1 = S|gerade: Loesungen theta = [0, pi]
+     Phi = [[1, 0], [0, 1]] ; Phi(L8.C)Phi^-1 = J_v: True ; Phi((e0+e8)/sqrt2) = +v: True, = -v: False
+     Phi = [[-1, 0], [0, -1]] ; Phi(L8.C)Phi^-1 = J_v: True ; Phi((e0+e8)/sqrt2) = +v: False, = -v: True
+  det -1: Bedingung Phi C Phi^-1 = S|gerade: Loesungen theta = [0, pi]
+     Phi = [[1, 0], [0, -1]] ; Phi(L8.C)Phi^-1 = J_v: False ; Phi((e0+e8)/sqrt2) = +v: False, = -v: False
+     Phi = [[-1, 0], [0, 1]] ; Phi(L8.C)Phi^-1 = J_v: False ; Phi((e0+e8)/sqrt2) = +v: False, = -v: False
+  Loesungsmenge von A (alle drei Bedingungen): [[[1, 0], [0, 1]], [[-1, 0], [0, -1]]]  Anzahl: 2
+  Nur C -> S: [[[1, 0], [0, 1]], [[-1, 0], [0, -1]], [[1, 0], [0, -1]], [[-1, 0], [0, 1]]]  (4 Vorzeichenmuster diag(+-1,+-1) falls theta in {0,pi} mit beiden det)
+  Raster (7200 Winkel x 2 Orientierungen): Loesungen (det, theta): [(1, np.float64(0.0)), (1, np.float64(3.1416))]
+  Vorzeichenfreiheit: Phi und -Phi (globales Vorzeichen, zwei Loesungen: theta = 0 und pi, beide det +1). Nach Wegnahme der Bedingung L8.C -> J_v bleiben 4 Loesungen diag(+-1,+-1).
+  Bedingte Alternative Phi(L8.C)Phi^-1 = J_v' (Achse 135 Grad, v'=(s-e3)/sqrt2): Phi = +-diag(1,-1); dann Phi((e0+e8)/sqrt2) = +-v', nicht +-v.
+  Phi ist eindeutig bis auf das globale Vorzeichen (+-1), Phi = +-(e0->s, e8->e3), Drehung/Spiegelung frei: nein. d hat kein Urbild (Kern 2-dim, Triade 3-dim).
+
+=== B2 / M1: Psi_perp ~ L8.Psi_s auf dem Kern ===
+  T_perp|gerade/sqrt2 = sigma_x = Spiegelung (det = -1 , Eigenwerte {-1: 1, 1: 1} )
+  L8|Kern = Drehung um 90 Grad (det = 1 , Eigenwerte {-I: 1, I: 1} ) -> nicht konjugiert zu T_perp (reell: Det verschieden; komplex-unitaer: Eigenwerte +-i gegen +-1)
+  L8.C|Kern = sigma_x, Eigenwerte {-1: 1, 1: 1} : konjugiert zu T_perp/sqrt2 (gleich unter Phi = +-1) -- aber nur mit C <-> S, also die Setzung aus H384
+  Zerlegung: T_perp/sqrt2 = (L8.C)-Bild; L8-Bild = T_perp/sqrt2 . S = [[0, -1], [1, 0]]  = Rotation (L8|Kern): True
+  Hermitesche Hebung H_L = [[0,L8^T],[L8,0]] (4-dim, je Sonde ein Kerntripel): Eigenwerte {-1: 2, 1: 2} ; H_L^2 = 1: True
+  -> 4-dim, nicht die 2-dim gerade Ebene; wirkt als sigma_x (x) 1 (Eigenwerte +-1, je 2). Ist H385-C-Kopplung V, keine Abbildung.
+  Bestand/H382: T_perp ist nur als 'T_i perp ~ sigma_x' gesetzt (H382 Gesetzt); keine Stelle gibt Psi_perp = L8 Psi_s. M1 im Bestand definiert: nein.
+
+=== B2 / M2: Generationen = Triade? Koide-Amplituden a_k = 1 + sqrt2 cos(delta + 2 pi k/3) ===
+  Summe a_k = 3 ; Summe a_k^2 = 6  -> K = Sum m/(Sum sqrt m)^2 = 2/3  fuer JEDES delta
+  Gleichanteil |<u|a>| = sqrt(3) , Schwankung |a - <u|a>u| = sqrt(3)  -> Winkel zwischen a und u: 45 Grad fuer jedes delta (cos^2 = 1/2)
+  Schwankungsrichtung f^(delta) = sqrt(2/3)(cos(delta+2 pi k/3))_k, <u|f>: 0 ; |f|^2: 1  -> Ebene (u, f^(delta)) dreht mit delta
+  a/sqrt6 = (u + f^)/sqrt2 exakt: True
+  Zuordnung pi: Generation k -> Sonde pi(k) (A,B,C); Amplitudenvektor in (A,B,C): x_{pi(k)} = a_k.
+  In (s,d,e3): s=(xA+xB)/sqrt2, d=(xA-xB)/sqrt2, e3=xC. Winkel in (s,e3) = atan2(e3, s) in Grad; d-Anteil = d^2/|x|^2
+
+  --- Elektron/Lepton delta=2/9: a_k = [2.379438, 0.04035, 0.580212], m_k/Sum m = [0.943621, 0.000271, 0.056108] (Summe 6.000000)
+     Gewichte-Vektor v: (0.25, 0.25, 0.5), Abstand (L2) zu sortierten Koide-Gewichten: 0.544755
+     pi(k->Sonde)   x=(A,B,C)                         Winkel(s,e3)   d-Anteil   |<x|v>|^2/|x|^2
+     (0, 1, 2)     [2.3794, 0.0403, 0.5802]             18.7317      0.45594    0.43749
+     (0, 2, 1)     [2.3794, 0.5802, 0.0403]              1.1046      0.26977    0.37919
+     (1, 0, 2)     [0.0403, 2.3794, 0.5802]             18.7317      0.45594    0.43749
+     (1, 2, 0)     [0.5802, 2.3794, 0.0403]              1.1046      0.26977    0.37919
+     (2, 0, 1)     [0.0403, 0.5802, 2.3794]             79.5512      0.02429    0.66187
+     (2, 1, 0)     [0.5802, 0.0403, 2.3794]             79.5512      0.02429    0.66187
+
+  --- delta=0: a_k = [2.414214, 0.292893, 0.292893], m_k/Sum m = [0.971405, 0.014298, 0.014298] (Summe 6.000000)
+     Gewichte-Vektor v: (0.25, 0.25, 0.5), Abstand (L2) zu sortierten Koide-Gewichten: 0.57735
+     pi(k->Sonde)   x=(A,B,C)                         Winkel(s,e3)   d-Anteil   |<x|v>|^2/|x|^2
+     (0, 1, 2)     [2.4142, 0.2929, 0.2929]              8.6993      0.37500    0.40594
+     (0, 2, 1)     [2.4142, 0.2929, 0.2929]              8.6993      0.37500    0.40594
+     (1, 0, 2)     [0.2929, 2.4142, 0.2929]              8.6993      0.37500    0.40594
+     (1, 2, 0)     [0.2929, 2.4142, 0.2929]              8.6993      0.37500    0.40594
+     (2, 0, 1)     [0.2929, 0.2929, 2.4142]             80.2644      0.00000    0.66667
+     (2, 1, 0)     [0.2929, 0.2929, 2.4142]             80.2644      0.00000    0.66667
+
+  --- delta=pi/12: a_k = [2.366025, 0.0, 0.633975], m_k/Sum m = [0.933013, 0.0, 0.066987] (Summe 6.000000)
+     Gewichte-Vektor v: (0.25, 0.25, 0.5), Abstand (L2) zu sortierten Koide-Gewichten: 0.532441
+     pi(k->Sonde)   x=(A,B,C)                         Winkel(s,e3)   d-Anteil   |<x|v>|^2/|x|^2
+     (0, 1, 2)     [2.366, 0.0, 0.634]                  20.7536      0.46651    0.44352
+     (0, 2, 1)     [2.366, 0.634, 0.0]                   0.0000      0.25000    0.37500
+     (1, 0, 2)     [0.0, 2.366, 0.634]                  20.7536      0.46651    0.44352
+     (1, 2, 0)     [0.634, 2.366, 0.0]                   0.0000      0.25000    0.37500
+     (2, 0, 1)     [0.0, 0.634, 2.366]                  79.2714      0.03349    0.66003
+     (2, 1, 0)     [0.634, 0.0, 2.366]                  79.2714      0.03349    0.66003
+
+  Symbolisch: Zuordnung mit C = Generation c, {A,B} = die anderen zwei; tan(Winkel in (s,e3)) = a_c / ((a_i + a_j)/sqrt2) = a_c r2/(3 - a_c)
+   c=0: tan(Winkel) = -(2*cos(delta) + sqrt(2))/(sqrt(2)*cos(delta) - 2) ; d-Anteil = sin(delta)**2/2
+   c=1: tan(Winkel) = (-2*sin(delta + pi/6) + sqrt(2))/(sqrt(2)*sin(delta + pi/6) + 2) ; d-Anteil = cos(delta + pi/6)**2/2
+   c=2: tan(Winkel) = (-2*cos(delta + pi/3) + sqrt(2))/(sqrt(2)*cos(delta + pi/3) + 2) ; d-Anteil = sin(delta + pi/3)**2/2
+  -> Winkel hat die Form atan(r2 a_c/(3-a_c)), Mass- und Zuordnungs-abhaengig; 45 Grad in (s,e3) <=> a_c = 3/(1+sqrt2) =  -3 + 3*sqrt(2) = 1.2426406871192852  (cos(delta+2 pi c/3) = 3 - 2*sqrt(2) = 0.1715728752538099 )
+  Bedingung 'Amplitudenvektor ∝ v' = (1,1,sqrt2)t: a_A = a_B = t, a_C = sqrt2 t. Mit Sum a = 3 : t = 3/(2+sqrt2) = 0.8786796564403575 ; dann Sum a^2 = 4t^2 = 3.0883117545685788 != 6 (Koide-Bedingung Sum a^2 = 6)
+     a_C = +1*sqrt2 t: t = 0.878680, Sum a^2 = 3.088312 (soll 6): K = 0.343146 (soll 2/3 = 0.666667)
+     a_C = -1*sqrt2 t: t = 5.121320, Sum a^2 = 104.911688 (soll 6): K = 11.656854 (soll 2/3 = 0.666667)
+  K(v) fuer Massen m ∝ Amplitudenquadrate (1,1,2)/4: K = Sum m/(Sum sqrt m)^2 = 4/(2+sqrt2)^2 = 0.3431457505076198  (oder 4/(2-sqrt2)^2 = 11.656854249492383 ) != 2/3
+  Gewichte (1/4,1/4,1/2) = m_k/Sum m verlangt m ∝ (1,1,2); Koide-Familie hat Gewichte a_k^2/6 mit Sum a_k = 3: Suche numerisch alle delta, Zuordnung:
+     kleinste max-Abweichung der Gewichte von (1/4,1/4,1/2): 0.22145 bei Zuordnung (2, 0, 1) delta = 1.0267  (keine Nullstelle; Mindestabstand > 0)
+  Zwei gleiche Amplituden a_A = a_B (Voraussetzung fuer v): delta = -pi(i+j)/3 mod pi ; dann dritte Amplitude a_C und C/A-Verhaeltnis:
+     delta=0: a = [2.4142, 0.2929, 0.2929], Verhaeltnisse a_k/a_max = [1.0, 0.1213, 0.1213] (v: 1,1,sqrt2 = 0.7071,0.7071,1)
+     pi/3: a = [1.7071, -0.4142, 1.7071], Verhaeltnisse a_k/a_max = [1.0, -0.2426, 1.0] (v: 1,1,sqrt2 = 0.7071,0.7071,1)
+     pi/2: a = [1.0, -0.2247, 2.2247], Verhaeltnisse a_k/a_max = [0.4495, -0.101, 1.0] (v: 1,1,sqrt2 = 0.7071,0.7071,1)
+  Winkel in 3D zwischen v und u: 9.735610317245346 Grad; u in (s,e3): Winkel atan(1/sqrt2) = 35.264389682754654 Grad (nicht 45)
+  Bedingung: Koide 45 Grad = Winkel zwischen a und u (3-dim, jedes delta); Triade 45 Grad = Winkel von v zu s in (s,e3). Verschiedene Winkel in verschiedenen Ebenen.
+
+=== B2 / M3: C7-Projektor / Abschluss ===
+  Bestand: P_C7 nur als abstrakter Projektor definiert (v470/10_sphaera_and_physics.tex:1958-1966, Tr(M16 P_C7) = 0 mod HC); keine Matrix im Bestand;
+  v5-research-layers.tex:2885: 'no native embedding of the three-mode selector into P_C7'; v4100:4247 (H115): P_C7 'a different operator' als Kompensator-Rang.
+  H383 (iii): U_C7 mit P = Sondenebene (A,B) ist Testannahme, Rang 1, w = e3: nur eps, kein g, chi. M3: keine Matrix -> nicht rechenbar, ausgewiesen.
+  (Testannahme P = Sondenebene) [S,P] = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] ; P S P = [[1, 0, 0], [0, 1, 0], [0, 0, 0]] ; keine Abbildung Kern -> Triade, da P in der Triade wirkt und der Kern in M16 (16-dim) liegt.
+
+FERTIG
