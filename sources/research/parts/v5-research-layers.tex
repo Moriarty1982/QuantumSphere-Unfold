@@ -2596,3 +2596,177 @@ The layer does not imply exact finite \(C5\) zero closure, exact all-readout ter
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 \clearpage
 % ============================================================================
+\clearpage
+% ============================================================================
+\section*{v5-r08 Source-Only: the Flow along \(x_8\) with Transverse Momentum, and the Branch of the Neutral Form against the Position of the Generations (H377, H378)}
+\addcontentsline{toc}{section}{v5-r08 Source-Only: the Flow along \(x_8\) with Transverse Momentum, and the Branch of the Neutral Form against the Position of the Generations (H377, H378)}
+\label{sec:v5-r08-flow-branch-position}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r07 left one setting in the wall picture for \(\beta_{\rm sym}\): M reads the rapidity of the step, \(\beta=\eta\) (H375, H376).  Test H377 of 2 December 2026 asks whether
+the wall equation itself fixes this reading once a transverse momentum is kept.  On 3 December 2026 the author agreed to let the wall picture rest and chose test H378 next:
+whether the seed entry S11 (the neutral form \(\hat N\) is real, built from the Brannen roots) coincides with S4 (the generations do not lie on a line, equivalent to the setting
+\(S\hat A\)).  Both tests had advance notes committed before the computations.  H377 is refuted, H378 partly holds and answers the question in the negative.  No entry of the seed
+list falls; OP1 and OP4 are open.  The layer contains no computation of its own; what was on paper beforehand is marked ``not blind''.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r08 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.
+
+The notation and inputs (xx)--(xxix) of v5-r06 and v5-r07 (Sections~\ref{subsec:v5-r06-setting} and~\ref{subsec:v5-r07-setting}) are used throughout; they are continued
+below as (xxx)--(xxxii).
+
+\subsection*{v5-r08 setting}
+\label{subsec:v5-r08-setting}
+
+\begin{enumerate}[leftmargin=2.6em]
+\item[(xxx)] \emph{Wall equation with transverse momentum.}  \(\Gamma_\mu=L(e_\mu)\), \(\mu=1,\dots,8\), satisfy \(\{\Gamma_\mu,\Gamma_\nu\}=-2\delta_{\mu\nu}\) (for \(1,\dots,15\) \(42\) of \(120\) pairs fail).
+\(\Gamma_8\psi'+mG\psi+\Gamma_a\partial_a\psi=0\) with \(\psi\propto e^{ipx_a}\) gives the flow \(\psi'=N(p)\psi\), \(N(p)=m\Lambda+ip\,\Gamma_8\Gamma_a\), \(\Lambda=\tfrac12+J\) (xxix).
+\item[(xxxi)] \emph{Rates and rapidity of a step.}  A flow with two rates \(k_1,k_2>0\) has the step rapidity \(\eta=\tfrac12\ln(k_1/k_2)\); \(\eta=\tfrac12\ln3\) for the ratio \(3\) (H275).  A trace-free
+part \(T\) with \(T^2>0\) is a boost, \(T^2=0\) a null flow, \(T^2<0\) a rotation (H276).
+\item[(xxxii)] \emph{Generation fields and currents (H293, H295).}  \(U_k=u(2\pi\pi(k)/3-\delta,n_k)\) on three directions \(n_k\in\operatorname{Im}\mathbb O\), currents
+\(Y_{ab}=\tfrac12[U_a,U_b]\), test equation \([Y,Y]=\sigma\lambda\,(2G)Y\) read by projection with remainder\(^2\).  Position \(\ell=+1\) for three directions not on a Fano line
+(\(1344\) configurations), \(\ell=-1\) on a line (\(336\)).  Neutral form \(\hat N=\{\{1,b,c\},\{b,1,-b\},\{c,-b,1\}\}\) (H173), real for \(b^2\ge0\).
+\end{enumerate}
+
+\subsection*{v5-r08 strand L: the null reading in the wall equation (H377)}
+\label{subsec:v5-r08-strand-l}
+
+\paragraph{Theoremlet v5-r08.1 (H377, k605 in Wolfram, k605b in Python; the anticommutation assumed in the advance note was false).  Refuted.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \((\Gamma_8\Gamma_a)^2=-1\); \(J\) neither commutes nor anticommutes with \(\Gamma_8\Gamma_a\).  \(\Gamma_a\) maps the kernel entirely into the directions, onto
+\(\operatorname{span}\{e_a,e_{8+a}\}\) (rank \(2\)).
+\item[(b)] \(N(p)\) splits into the block \(Q_a=\operatorname{span}\{1,e_8,e_a,e_{8+a}\}\) and the remaining \(12\) directions (\(J=-1\)).  In the block \(T=N-\tfrac m2\) satisfies
+\(T^2=(m^2+p^2)\), eigenvalues \(\tfrac m2\pm\sqrt{m^2+p^2}\); on the rest \((N+\tfrac m2)^2=p^2\).  Several transverse directions: \(p^2\to|p|^2\).
+\item[(c)] \(T^2=0\) only at \(p=\pm im\), in the Lorentz reading on the mass shell \(E^2=k^2+m^2\) (threshold, no motion along \(x_8\)).  There both rates equal \(\tfrac12\) (two Jordan
+blocks of size \(2\)), so \(\eta=0\).
+\item[(d)] With \(s=\sqrt{1+p^2/m^2}\) the rates are \(\tfrac12\pm s\); \(\eta=\tfrac12\ln3\) only at \(s=1\) (\(p=0\)) and \(s=\tfrac14\), both with \(T^2>0\) (boost), where the stock
+reads \(\tanh\eta=\tfrac12\) or \(e^{-\eta}=1/\sqrt3\).
+\item[(e)] In one equation the null reading \(\beta=\eta\) and \(\eta=\tfrac12\ln3\) exclude each other; \(\beta=\eta\) stays set.  After the fact: the common value \(\tfrac12\) at the null
+point is the spectral offset of H270; the \(12\) remaining directions move transversely with speed \(1\).
+\end{enumerate}
+
+\subsection*{v5-r08 strand M: the branch of \(\hat N\) against the position of the generations (H378)}
+\label{subsec:v5-r08-strand-m}
+
+\paragraph{Theoremlet v5-r08.2 (H378, k606 in Wolfram, k606b in Python; the factorisation was expected on paper).  Partly holds; S11 and S4 are distinct.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] For all \(1344+336\) configurations and both sectors: \(\sigma\lambda=2\ell\sin6\delta\), remainder\(^2=\cos^26\delta\) (exact in \(\delta\), numerically to \(4\cdot10^{-15}\)).  At
+\(\delta=\pi/12-\varphi\) (Im sector) \(\sigma\lambda=\pm1.94388\), remainder\(^2\) \(0.0553\); at \(\pi/6\mp\varphi\) (Re sector) \(\pm0.47048\), remainder\(^2\) \(0.9447\).
+\item[(b)] The position \(\ell\) is a common factor of both sectors and cancels from every comparison of the sectors: S4 does not fix the branch of the Re sector.
+\item[(c)] The rule \(\sigma_{\rm Re}=\sigma_{\rm Im}\) (one flavour algebra with the same orientation in both sectors) selects \(\pi/6-|\varphi|\) for \(\varphi\in[0.01,0.06]\) and
+\([-0.06,-0.01]\), in both positions; it does not exclude \(\varphi<0\).  The rule is new; S8 fixes the \(i\), not a common orientation.
+\item[(d)] On the full circle \(\sin6\delta\) is odd and \(b^2\) even in \(\delta\): the rule and \(b^2\ge0\) agree on \([0^\circ,60^\circ]\) and on half of the circle (\(1440\) points;
+the same with the fixed-assignment formula of H173).  The odd part is the \(\mathbb Z_2\) of B2 (sign of \(\delta_{\rm CP}\)), which \(\hat N\) leaves open.
+\item[(e)] \(\sigma\lambda\) is the same for all six bijections \(\pi\): the field picture does not see \(s_b\) (H265).  In the Re sector the currents hardly satisfy the test equation
+(remainder\(^2\) \(0.945\)).
+\end{enumerate}
+
+\subsection*{v5-r08 balance}
+\label{subsec:v5-r08-balance}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.82\textwidth}@{}}
+\toprule
+tests & where the open choice went\\
+\midrule
+H377 & \(\beta=\eta\) cannot be placed as a property of the \(x_8\) flow: null flow means equal rates (\(\eta=0\)), \(\eta=\tfrac12\ln3\) means a boost\\
+H378 & S11 is not S4; the branch part of S11 equals ``same orientation in both sectors'' near the trees only; S11 unchanged\\
+\bottomrule
+\end{tabular}
+\end{center}
+Is the target set?  For H377 yes: the window reading \(\tfrac12\ln3\) is the target, and \(\beta=\eta\) is the last name of the setting \(u^2=0\).  For H378 no target value is
+involved; the question was whether two settings are one.  Does the question arise only in a chosen decomposition?  For H378 partly: the comparison runs in the field picture of
+H293/H295 only.  Seed count over the layer: \(20\to20\) entries.  The wall picture for \(\beta_{\rm sym}\) (H374--H377) rests by agreement of the author (3 December 2026).
+
+\subsection*{v5-r08 derived, set, after the fact}
+\label{subsec:v5-r08-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H377 & block \(Q_a\), \(T^2=m^2+p^2\); null only at \(p=\pm im\) with \(\eta=0\); \(\tfrac12\ln3\) only for boosts & \(\beta=\eta\) (unchanged) & value \(\tfrac12\) \(=\) offset H270; transverse speed \(1\)\\
+H378 & \(\sigma\lambda=2\ell\sin6\delta\) in both sectors; \(\ell\) cancels; rule agrees with \(b^2\ge0\) on \([0^\circ,60^\circ]\), \(50\,\%\) globally & S11; rule \(\sigma_{\rm Re}=\sigma_{\rm Im}\) (new, not adopted) & factorisation not blind; odd/even \(=\) B2\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r08 frames}
+\label{subsec:v5-r08-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+wall equation with transverse momentum, flavour currents & internal algebra \(\mathbb S\); no frame of Convention~F & none\\
+wall to M, \(\beta=\eta\) & M reads the rapidity of a step (H275 K2) & set reading; no cross-frame comparison of values\\
+mixing branch, \(\varphi\) & M (data in M) & none across frames\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r08 register entries}
+\label{subsec:v5-r08-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r08\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+reading \(\beta=\tfrac12\ln3\) & not in the register; \(\beta=\eta\) not placeable in the \(x_8\) flow (H377)\\
+S11 and S4 & two distinct settings (H378)\\
+seed list & \(7\) numbers, \(2\) bits, \(11\) settings; unchanged by H377, H378\\
+H377, H378 & refuted (H377); partly holds (H378)\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r08 notes}
+\label{subsec:v5-r08-notes}
+
+{\raggedright
+Both folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}:
+\texttt{null\_\allowbreak lesart\_\allowbreak h377/} (k605) and \texttt{zweig\_\allowbreak lage\_\allowbreak h378/} (k606).
+Each folder holds the advance note (committed before the computation), the result note and the scripts with their outputs.
+Erroneous runs (k605 runs 1 and 2, k606 run 1 at the time limit of the kernel and one control line of k606 with exact input) are described next to the outputs; no criterion
+was changed.  Tools: Wolfram Language as the main computation, Python as the independent cross-check written and run by a smaller model at the request of the author
+(2 December 2026); Qiskit is not suited; the HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r08\_\allowbreak wandfluss\_\allowbreak zweig/}.
+\par}
+
+\subsection*{v5-r08 ledger and guard update}
+\label{subsec:v5-r08-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r08}=(1,1,0)
+\]
+for (status and corrections recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r08,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r08}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
