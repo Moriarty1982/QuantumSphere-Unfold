@@ -21,7 +21,11 @@ vollständige Wortliste B1, die Familie der Zeitumkehrungen B3 und die Zahlen in
 | B2 Schritte | Aus dem C-festen Anfang 1: S(t)·1 = cos(3t/2) − e₈ sin(3t/2). 45° bei t = π/6, also bei der festen Gleichung D_π/6 aus H322 (halber Kopienschritt), gewählt. Die Stoßgrößen geben 47,21° (t = ½ ln 3), 31,47° (Drehung um ½ ln 3), 38,66° (tan κ = ⅘), 40,17° (tan κ = 2β/(1 + β²)), 26,57° (tan κ = ½). 45° nur bei der Zuordnung tan κ = m mit m = 1 (voller HC, Lichtpunkt); diese Zuordnung ist ad hoc. |
 | C Daten | cos²κ = 0,50000331 ± 7,6·10⁻⁶, w₊ − ½ = 3,3·10⁻⁶ (0,43σ), κ = 44,99981°. Der Datenkern ist unter der Zeitumkehr fair, so gut wie gemessen. |
 
-Gegenprobe (Python, Sonnet-Subagent, ohne Einblick in das Wolfram-Skript): siehe Abschnitt unten.
+Gegenprobe (Python, Sonnet-Subagent, ohne Einblick in das Wolfram-Skript; Qiskit 2.6.2 nachinstalliert und der Lauf wiederholt): alle Befunde aus
+A, B1, B1b, B3, B2 und C bestätigt. A: w± auf 10⁻¹⁶, ⟨x, R_KD x⟩ und K − ⅔ auch sympy-exakt; Qiskit: Kern als Qubit, Messung in der C-Basis,
+p₀ = cos²κ (Rest 0), ½ : ½ bei π/4 und 3π/4. B1: 1110 Wörter, davon 422 mit festem Kern und Antikommutator mit C, 13 Blöcke (7 Drehungen ohne reelle
+Achse, 6 Spiegelungen mit Achsen 45°/135°). B3: Achsen (a + b)/2 und (b − a)/2 auf 3·10⁻¹⁴ Grad; Datenpunkt b/a = 1,789174. C: identisch.
+Ein Vorzeichen in B2 (S(t)·1 läuft für t > 0 zu −e₈) ändert nichts, da w₊ = cos²κ gerade ist.
 
 ## Einordnung
 
