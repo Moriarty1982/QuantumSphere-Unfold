@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H391 (k619) · Claude-Thread „weitermachen“
+
+- **H391** (Vorab 2a6e643): Fällt die Restgruppe t = kπ/3 des Flusses (H390) mit der Kopien-Symmetrie ℤ₃ zusammen? **Trägt teilweise.** U_{2π/3} = −ψ permutiert die Kopien (schon r77.2), {±ψ^k} = ℤ₃ × ℤ₂. Die Restgruppe der J_B-Quartik auf 𝕊 ist aber πℤ, die Kopiengruppe 2πℤ/3; Schnitt nur ±1. Berichtigung zu H390: kπ/3 gilt nur auf dem Kern, auf 𝕊 kπ. Seed-Liste gleich. Rechnung k619 Python, Gegenprobe k619b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/restgruppe_kopien_h391/`.
+- Bilanz H386–H391: Die offene Wahl ist ein Bit geblieben; sechs Runden in Folge haben es nur umbenannt oder eingegrenzt, es lässt sich nicht an die Kopien-Symmetrie anhängen. ⅔ seit H386 nicht angepasst.
+- Weggabel bei Marc: (a) Strang Z2 anhalten, H382–H391 als Runde v5-r10 einbauen, mit Berichtigung zu H390 (Empfehlung) / (b) Kernblock allein weiterverfolgen (dort ℤ₃ ⊂ Restgruppe) / (c) zurück zu OP5.
+- Nächste freie Nummern H392, k620. Nächste Runde v5-r10 (soll H382–H391 aufnehmen).
+
 ## 03.12.2026 · H390 (k618) · Claude-Thread „weitermachen“
 
 - **H390** (Vorab a9b885c): Wählt eine Symmetrie der Feldwirkung den Kanal von 𝓗_C in der Klein-Gruppe {J_B, X, J_L}? **Widerlegt.** Der Bestand nennt keine Symmetrie von S, die einseitige (J_B, X) von zweiseitigem Kanal (J_L) trennt, und keine Transformationsregel für 𝓗_C (nur `thm:gauge-invariance`, diskret). Einseitige Kanäle brechen jede stetige Kandidaten-Symmetrie (Fluss, Phase), J_L ist invariant. Z2 über den Kompensator ⇔ Kernphase ohne stetige Symmetrie, Rest t = kπ/3. Seed-Liste gleich. Rechnung k618 Python, Gegenprobe k618b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/kanal_symmetrie_h390/`.
