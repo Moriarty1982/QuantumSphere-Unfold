@@ -1,0 +1,300 @@
+================================================================================================================
+H409 (k637): Ladungserhaltung unter der Zeit (CT-003).  Python (numpy), Sedenionen 16-dim
+================================================================================================================
+Bausteine: Q_* = Q^L_e8 gleich fs-Q_*: 0.0e+00; psi^3 = 1: 2.4e-15; G antisymmetrisch: 0.0e+00; su(3)_c: 8 Erzeuger, reell: 0.0e+00, [su3, G] max 8.1e-16, [su3, K]: 1.2e-15; Raenge P0, P3, P3bar: 4, 6, 6
+
+##### TEIL A (nicht blind, exakt in Wolfram; hier numerisch): exp(tG), exp((2 pi/3) G) = -psi #####
+  G^2 diagonal mit -9/4 auf span(e0,e8), -1/4 auf den 14 Richtungen: Abweichung 0.0e+00, G^2 - diag: 0.0e+00
+  exp((2pi/3) G) = -psi: |U + psi| = 1.15e-15  (|U - psi| = 8.000)
+  exp(2 (2pi/3) G) = psi^2 (= (-psi)^2): 4.35e-15; exp(3 (2pi/3) G) = exp(2 pi G) = -1: 4.15e-15
+  Allgemein exp(tG): Kern span(e0,e8): Drehung mit Winkel (3/2)t in der Ebene (e0,e8); Richtungen (14): Drehung mit Winkel t/2 in sieben Ebenen (e_i, e_(i+8)) fuer i = 1..7:
+    t = 0.700000: |exp(tG) - Drehmodell| = 6.6e-16; G[0,8] = +1.50, G[1,9] = +0.50, G[9,1] = -0.50
+    t = 2.094395: |exp(tG) - Drehmodell| = 5.7e-16; G[0,8] = +1.50, G[1,9] = +0.50, G[9,1] = -0.50
+    t = 6.283185: |exp(tG) - Drehmodell| = 2.7e-15; G[0,8] = +1.50, G[1,9] = +0.50, G[9,1] = -0.50
+  Bahn exp(tG): Periode 4 pi (t = 4 pi gibt 1, t = 2 pi gibt -1): |exp(4piG) - 1| = 2.4e-15; psi = -exp((2pi/3)G) liegt im Fluss: ja (t0 = 2pi/3 + 2pi, d.h. psi = exp((2pi/3 + 2pi) G)): 3.2e-15
+  Folge: [Q,G] = 0 => [Q, exp(tG)] = 0 fuer alle t => [Q, psi] = 0.  Gegenrichtung (Test): ‖[psi, G]‖ = 0.0e+00 (psi vertauscht mit G)
+
+##### TEIL C: G, su(3)_c #####
+
+  ===== Suche mit X = G =====
+  Kommutant von G: komplexe Dimension 8; Zentrum Dimension 8 (= Zahl der Isotypen); Isotypen:
+    Isotyp 0: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 1: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 2: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 3: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 4: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 5: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 6: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 7: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Summe m_i^2 = 8 (= Kommutant-Dimension 8: True); Summe der Dimensionen 16
+  Reelle antisymmetrische A im Kommutanten (Q = 1/2 + i A erfuellt hermitesch und Qbar = 1 - Q  <=>  A reell antisymmetrisch): Dimension r = 4; abelsch: max|[A_i,A_j]| = 6.2e-16
+  Gewichtsraeume (gemeinsame Eigenraeume von A(t) = sum t_k A_k): 8; Dimensionen [1, 1, 1, 1, 3, 3, 3, 3]
+    Gewichtsraum 0: Farbe 3, Dimension 3, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 1: Farbe 3bar, Dimension 3, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 2: Farbe 3, Dimension 3, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+    Gewichtsraum 3: Farbe 3bar, Dimension 3, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+    Gewichtsraum 4: Farbe neutral, Dimension 1, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 5: Farbe neutral, Dimension 1, <G>/i = +1.500, <KGK>/i = -1.500, <psi> = (1-0j)
+    Gewichtsraum 6: Farbe neutral, Dimension 1, <G>/i = -1.500, <KGK>/i = +1.500, <psi> = (1+0j)
+    Gewichtsraum 7: Farbe neutral, Dimension 1, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+  Rang der Gewichtsmatrix: 4 von r = 4  (Gewichte der 8 Gewichtsraeume bezueglich der A_k; die 8 Projektoren spannen die 4 reellen + konj. Struktur des Kommutanten)
+  Zahl der Loesungen Q = sum_j q_j P_j (q_j in {0,1/3,2/3,1}, Spektrum 0(2), 1/3(6), 2/3(6), 1(2), hermitesch, Qbar = 1 - Q): 16
+  (Q ist diagonal in den Gewichtsraeumen, weil jedes hermitesche Q mit Qbar = 1 - Q im Kommutanten die Form 1/2 + iA mit A reell antisymmetrisch im Kommutanten hat und diese A (abelsch) gemeinsam diagonalisiert werden; Kontrolle: Dimension der Loesungsmenge 1/2 + iA ist r = 4, die Spektralbedingung legt A bis auf endlich viele Punkte fest, da Rang W = r.)
+
+  --- Loesungsliste fuer G, su(3)_c: 16 Loesungen ---
+    Loesung  1: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung  1: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 1.3e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.8165; neutraler Block H_n: Q^R_{+e8} Abstand 8.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [-0.+0.5j -0.+1.5j]
+    Loesung  2: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung  2: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.6e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.8165; neutraler Block H_n: Q^L_{-e8} Abstand 7.4e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [-0.+0.5j  0.-1.5j]
+    Loesung  3: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung  3: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.8e-15, [Q,X] 1.3e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.8165; neutraler Block H_n: Q^L_{+e8} Abstand 9.2e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. -0.j    -0.5+0.866j]; G auf N: [0.+1.5j 0.-0.5j]
+    Loesung  4: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung  4: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.8165; neutraler Block H_n: Q^R_{-e8} Abstand 8.3e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.-1.5j]
+    Loesung  5: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung  5: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 1.3e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 1.1547; neutraler Block H_n: Q^R_{+e8} Abstand 8.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [0.+0.5j 0.+1.5j]
+    Loesung  6: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung  6: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.6e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 1.1547; neutraler Block H_n: Q^L_{-e8} Abstand 7.4e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5-0.866j]; G auf N: [0.-1.5j 0.+0.5j]
+    Loesung  7: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung  7: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.8e-15, [Q,X] 1.3e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 1.1547; neutraler Block H_n: Q^L_{+e8} Abstand 9.2e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [0.-0.5j 0.+1.5j]
+    Loesung  8: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung  8: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 1.1547; neutraler Block H_n: Q^R_{-e8} Abstand 8.3e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [0.-0.5j 0.-1.5j]
+    Loesung  9: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung  9: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.0000; neutraler Block H_n: Q^R_{+e8} Abstand 8.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. -0.j   ]; G auf N: [-0.+0.5j  0.+1.5j]
+    Loesung 10: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung 10: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.6e-15, [Q,X] 1.2e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.0000; neutraler Block H_n: Q^L_{-e8} Abstand 7.4e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [0.+0.5j 0.-1.5j]
+    Loesung 11: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung 11: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.8e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.0000; neutraler Block H_n: Q^L_{+e8} Abstand 9.2e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. -0.j    -0.5+0.866j]; G auf N: [0.+1.5j 0.-0.5j]
+    Loesung 12: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung 12: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 1.2e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.0000; neutraler Block H_n: Q^R_{-e8} Abstand 8.3e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5+0.866j]; G auf N: [-0.-1.5j  0.-0.5j]
+    Loesung 13: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung 13: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.6e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.8165; neutraler Block H_n: Q^R_{+e8} Abstand 8.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [-0.+0.5j  0.+1.5j]
+    Loesung 14: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung 14: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.6e-15, [Q,X] 1.3e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.8165; neutraler Block H_n: Q^L_{-e8} Abstand 7.4e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5-0.866j]; G auf N: [0.-1.5j 0.+0.5j]
+    Loesung 15: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung 15: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 2.5e-14, [Q,su3] 1.2e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.8165; neutraler Block H_n: Q^L_{+e8} Abstand 9.2e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.+1.5j]
+    Loesung 16: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(+1.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung 16: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.7e-15, [Q,X] 1.3e-14, [Q,su3] 6.0e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.8165; neutraler Block H_n: Q^R_{-e8} Abstand 8.3e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.-1.5j]
+    Anzahl Loesungen mit N3 (3 -> 2/3, 3bar -> 1/3): 4 von 16
+
+##### TEIL C: KGK, su(3)_c #####
+
+  ===== Suche mit X = KGK =====
+  Kommutant von KGK: komplexe Dimension 8; Zentrum Dimension 8 (= Zahl der Isotypen); Isotypen:
+    Isotyp 0: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 1: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 2: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 3: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 4: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 5: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 6: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 7: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Summe m_i^2 = 8 (= Kommutant-Dimension 8: True); Summe der Dimensionen 16
+  Reelle antisymmetrische A im Kommutanten (Q = 1/2 + i A erfuellt hermitesch und Qbar = 1 - Q  <=>  A reell antisymmetrisch): Dimension r = 4; abelsch: max|[A_i,A_j]| = 6.1e-16
+  Gewichtsraeume (gemeinsame Eigenraeume von A(t) = sum t_k A_k): 8; Dimensionen [1, 1, 1, 1, 3, 3, 3, 3]
+    Gewichtsraum 0: Farbe 3, Dimension 3, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 1: Farbe 3bar, Dimension 3, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 2: Farbe 3, Dimension 3, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+    Gewichtsraum 3: Farbe 3bar, Dimension 3, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+    Gewichtsraum 4: Farbe neutral, Dimension 1, <G>/i = +1.500, <KGK>/i = -1.500, <psi> = (1-0j)
+    Gewichtsraum 5: Farbe neutral, Dimension 1, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+    Gewichtsraum 6: Farbe neutral, Dimension 1, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 7: Farbe neutral, Dimension 1, <G>/i = -1.500, <KGK>/i = +1.500, <psi> = (1+0j)
+  Rang der Gewichtsmatrix: 4 von r = 4  (Gewichte der 8 Gewichtsraeume bezueglich der A_k; die 8 Projektoren spannen die 4 reellen + konj. Struktur des Kommutanten)
+  Zahl der Loesungen Q = sum_j q_j P_j (q_j in {0,1/3,2/3,1}, Spektrum 0(2), 1/3(6), 2/3(6), 1(2), hermitesch, Qbar = 1 - Q): 16
+  (Q ist diagonal in den Gewichtsraeumen, weil jedes hermitesche Q mit Qbar = 1 - Q im Kommutanten die Form 1/2 + iA mit A reell antisymmetrisch im Kommutanten hat und diese A (abelsch) gemeinsam diagonalisiert werden; Kontrolle: Dimension der Loesungsmenge 1/2 + iA ist r = 4, die Spektralbedingung legt A bis auf endlich viele Punkte fest, da Rang W = r.)
+
+  --- Loesungsliste fuer KGK, su(3)_c: 16 Loesungen ---
+    Loesung  1: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000
+    Loesung  1: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.8165; neutraler Block H_n: Q^L_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [0.-0.5j 0.+1.5j]
+    Loesung  2: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000
+    Loesung  2: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.8165; neutraler Block H_n: Q^R_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. -0.j    -0.5-0.866j]; G auf N: [0.+1.5j 0.+0.5j]
+    Loesung  3: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000
+    Loesung  3: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.8165; neutraler Block H_n: Q^R_{-e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5+0.866j]; G auf N: [0.-1.5j 0.-0.5j]
+    Loesung  4: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000
+    Loesung  4: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.8165; neutraler Block H_n: Q^L_{-e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5-0.866j]; G auf N: [0.-1.5j 0.+0.5j]
+    Loesung  5: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000
+    Loesung  5: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 1.1547; neutraler Block H_n: Q^L_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. -0.j   ]; G auf N: [0.-0.5j 0.+1.5j]
+    Loesung  6: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000
+    Loesung  6: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 1.1547; neutraler Block H_n: Q^R_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. -0.j    -0.5-0.866j]; G auf N: [-0.+1.5j  0.+0.5j]
+    Loesung  7: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000
+    Loesung  7: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 1.1547; neutraler Block H_n: Q^R_{-e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5+0.866j]; G auf N: [0.-1.5j 0.-0.5j]
+    Loesung  8: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000
+    Loesung  8: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 1.1547; neutraler Block H_n: Q^L_{-e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [-0.+0.5j  0.-1.5j]
+    Loesung  9: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000
+    Loesung  9: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.0000; neutraler Block H_n: Q^L_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. -0.j    -0.5+0.866j]; G auf N: [-0.+1.5j -0.-0.5j]
+    Loesung 10: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000
+    Loesung 10: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.0000; neutraler Block H_n: Q^R_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. -0.j    -0.5-0.866j]; G auf N: [0.+1.5j 0.+0.5j]
+    Loesung 11: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000
+    Loesung 11: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.0000; neutraler Block H_n: Q^R_{-e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [ 0.-0.5j -0.-1.5j]
+    Loesung 12: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000
+    Loesung 12: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.0000; neutraler Block H_n: Q^L_{-e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [-0.+0.5j  0.-1.5j]
+    Loesung 13: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000
+    Loesung 13: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.8165; neutraler Block H_n: Q^L_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.+1.5j]
+    Loesung 14: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000
+    Loesung 14: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.8165; neutraler Block H_n: Q^R_{+e8} Abstand 1.3e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [ 0.+0.5j -0.+1.5j]
+    Loesung 15: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000
+    Loesung 15: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.8165; neutraler Block H_n: Q^R_{-e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.-1.5j]
+    Loesung 16: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000
+    Loesung 16: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.6e-14, [Q,X] 2.5e-14, [Q,su3] 1.9e-14; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.8165; neutraler Block H_n: Q^L_{-e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5-0.866j]; G auf N: [0.-1.5j 0.+0.5j]
+    Anzahl Loesungen mit N3 (3 -> 2/3, 3bar -> 1/3): 4 von 16
+
+##### TEIL C: psi, su(3)_c #####
+
+  ===== Suche mit X = psi =====
+  Kommutant von psi: komplexe Dimension 10; Zentrum Dimension 7 (= Zahl der Isotypen); Isotypen:
+    Isotyp 0: Dimension 2 = Multiplizitaet 2 x Irrep-Dimension 1; Kommutant-Block M_2 (Dimension 4)
+    Isotyp 1: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 2: Dimension 1 = Multiplizitaet 1 x Irrep-Dimension 1; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 3: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 4: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 5: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Isotyp 6: Dimension 3 = Multiplizitaet 1 x Irrep-Dimension 3; Kommutant-Block M_1 (Dimension 1)
+    Summe m_i^2 = 10 (= Kommutant-Dimension 10: True); Summe der Dimensionen 16
+  Reelle antisymmetrische A im Kommutanten (Q = 1/2 + i A erfuellt hermitesch und Qbar = 1 - Q  <=>  A reell antisymmetrisch): Dimension r = 4; abelsch: max|[A_i,A_j]| = 7.6e-15
+  Gewichtsraeume (gemeinsame Eigenraeume von A(t) = sum t_k A_k): 8; Dimensionen [1, 1, 1, 1, 3, 3, 3, 3]
+    Gewichtsraum 0: Farbe 3, Dimension 3, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+    Gewichtsraum 1: Farbe 3bar, Dimension 3, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+    Gewichtsraum 2: Farbe 3, Dimension 3, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 3: Farbe 3bar, Dimension 3, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 4: Farbe neutral, Dimension 1, <G>/i = +0.500, <KGK>/i = +0.500, <psi> = (-0.5-0.866j)
+    Gewichtsraum 5: Farbe neutral, Dimension 1, <G>/i = -1.500, <KGK>/i = +1.500, <psi> = (1-0j)
+    Gewichtsraum 6: Farbe neutral, Dimension 1, <G>/i = +1.500, <KGK>/i = -1.500, <psi> = (1+0j)
+    Gewichtsraum 7: Farbe neutral, Dimension 1, <G>/i = -0.500, <KGK>/i = -0.500, <psi> = (-0.5+0.866j)
+  Rang der Gewichtsmatrix: 4 von r = 4  (Gewichte der 8 Gewichtsraeume bezueglich der A_k; die 8 Projektoren spannen die 4 reellen + konj. Struktur des Kommutanten)
+  Zahl der Loesungen Q = sum_j q_j P_j (q_j in {0,1/3,2/3,1}, Spektrum 0(2), 1/3(6), 2/3(6), 1(2), hermitesch, Qbar = 1 - Q): 16
+  (Q ist diagonal in den Gewichtsraeumen, weil jedes hermitesche Q mit Qbar = 1 - Q im Kommutanten die Form 1/2 + iA mit A reell antisymmetrisch im Kommutanten hat und diese A (abelsch) gemeinsam diagonalisiert werden; Kontrolle: Dimension der Loesungsmenge 1/2 + iA ist r = 4, die Spektralbedingung legt A bis auf endlich viele Punkte fest, da Rang W = r.)
+
+  --- Loesungsliste fuer psi, su(3)_c: 16 Loesungen ---
+    Loesung  1: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung  1: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.8e-15, [Q,X] 8.8e-15, [Q,su3] 2.8e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.8165; neutraler Block H_n: Q^L_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5-0.866j]; G auf N: [-0.-1.5j -0.+0.5j]
+    Loesung  2: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung  2: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.2e-15, [Q,X] 8.7e-15, [Q,su3] 2.9e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.8165; neutraler Block H_n: Q^R_{+e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [-0.+0.5j  0.+1.5j]
+    Loesung  3: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung  3: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.6e-15, [Q,X] 9.0e-15, [Q,su3] 2.5e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.8165; neutraler Block H_n: Q^R_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [ 0.-0.5j -0.-1.5j]
+    Loesung  4: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung  4: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.0e-15, [Q,X] 8.8e-15, [Q,su3] 2.8e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.8165; neutraler Block H_n: Q^L_{+e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.+1.5j]
+    Loesung  5: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung  5: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.0e-15, [Q,X] 1.0e-14, [Q,su3] 3.2e-15; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 1.1547; neutraler Block H_n: Q^L_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5-0.866j]; G auf N: [ 0.-1.5j -0.+0.5j]
+    Loesung  6: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung  6: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.3e-15, [Q,X] 7.3e-15, [Q,su3] 2.6e-15; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 1.1547; neutraler Block H_n: Q^R_{+e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [-0.+0.5j  0.+1.5j]
+    Loesung  7: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung  7: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.8e-15, [Q,X] 1.0e-14, [Q,su3] 3.0e-15; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 1.1547; neutraler Block H_n: Q^R_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.-1.5j]
+    Loesung  8: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.333; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.667; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung  8: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.1e-15, [Q,X] 7.1e-15, [Q,su3] 2.4e-15; Mittel Q auf P3 = 0.3333, auf P3bar = 0.6667 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 1.1547; neutraler Block H_n: Q^L_{+e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [-0.-0.5j  0.+1.5j]
+    Loesung  9: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung  9: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.8e-15, [Q,X] 7.3e-15, [Q,su3] 2.4e-15; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.0000; neutraler Block H_n: Q^L_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [0.+0.5j 0.-1.5j]
+    Loesung 10: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung 10: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.1e-15, [Q,X] 1.0e-14, [Q,su3] 3.0e-15; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.0000; neutraler Block H_n: Q^R_{+e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5-0.866j]; G auf N: [0.+1.5j 0.+0.5j]
+    Loesung 11: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung 11: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.8e-15, [Q,X] 7.4e-15, [Q,su3] 2.6e-15; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.0000; neutraler Block H_n: Q^R_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5+0.866j]; G auf N: [0.-1.5j 0.-0.5j]
+    Loesung 12: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.333; 3(+0.5) -> 0.667; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung 12: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.1e-15, [Q,X] 1.0e-14, [Q,su3] 3.1e-15; Mittel Q auf P3 = 0.6667, auf P3bar = 0.3333 (N3: 3 -> 2/3 : True); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.0000; neutraler Block H_n: Q^L_{+e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [ 1. +0.j    -0.5+0.866j]; G auf N: [ 0.+1.5j -0.-0.5j]
+    Loesung 13: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 1.000
+    Loesung 13: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.9e-15, [Q,X] 9.1e-15, [Q,su3] 2.8e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{-e8} Abstand 0.8165; neutraler Block H_n: Q^L_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [ 0.+0.5j -0.-1.5j]
+    Loesung 14: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 0.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 1.000
+    Loesung 14: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.3e-15, [Q,X] 8.9e-15, [Q,su3] 2.6e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{+e8} Abstand 0.8165; neutraler Block H_n: Q^R_{+e8} Abstand 1.1e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5-0.866j  1. +0.j   ]; G auf N: [ 0.+0.5j -0.+1.5j]
+    Loesung 15: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(-1.5) -> 0.000; neutral(+1.5) -> 1.000; neutral(-0.5) -> 0.000
+    Loesung 15: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 3.9e-15, [Q,X] 9.0e-15, [Q,su3] 3.0e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^R_{-e8} Abstand 0.8165; neutraler Block H_n: Q^R_{-e8} Abstand 6.5e-16
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [0.-0.5j 0.-1.5j]
+    Loesung 16: Zuordnung Gewichtsraum (Farbe, <G>/i) -> q: 3(-0.5) -> 0.667; 3bar(-0.5) -> 0.667; 3(+0.5) -> 0.333; 3bar(+0.5) -> 0.333; neutral(+0.5) -> 1.000; neutral(-1.5) -> 1.000; neutral(+1.5) -> 0.000; neutral(-0.5) -> 0.000
+    Loesung 16: Spektrum ok True, hermitesch 0.0e+00, Qbar-(1-Q) 4.3e-15, [Q,X] 8.8e-15, [Q,su3] 2.8e-15; Mittel Q auf P3 = 0.5000, auf P3bar = 0.5000 (N3: 3 -> 2/3 : False); naechste Bestandsladung (ganz S): Q^L_{+e8} Abstand 0.8165; neutraler Block H_n: Q^L_{+e8} Abstand 1.0e-15
+                 Kern N = ker Q: Dimension 2, psi-invariant: True, psi auf N: Eigenwerte [-0.5+0.866j  1. +0.j   ]; G auf N: [ 0.-0.5j -0.+1.5j]
+    Anzahl Loesungen mit N3 (3 -> 2/3, 3bar -> 1/3): 4 von 16
+
+##### Kontrolle: Kommutant von {G, psi, su(3)_c} (psi liegt im Fluss von G) und {G, KGK, su(3)_c} #####
+  dim Kommutant {G, psi, su3} = 8; dim Kommutant {G, su3} = 8; dim Kommutant {KGK, su3} = 8; dim Kommutant {psi, su3} = 10; dim Kommutant {G, KGK, su3} = 8; dim Kommutant {su3} = 24; dim Kommutant {G} = 100; dim Kommutant {psi} = 102
+
+  Mengenvergleich: |G| = 16, |KGK| = 16, |psi| = 16; G = psi als Mengen: True; G subset psi: True; G = KGK: True; G cap KGK: 16
+  Q^L_{+e8}: in der G-Menge True; KGK-Menge True; psi-Menge True; |[Q,G]| = 3.2e-16; |[Q,KGK]| = 3.2e-16; |[Q,psi]| = 5.5e-16
+  Q^L_{-e8}: in der G-Menge True; KGK-Menge True; psi-Menge True; |[Q,G]| = 3.2e-16; |[Q,KGK]| = 3.2e-16; |[Q,psi]| = 5.5e-16
+  Q^R_{+e8}: in der G-Menge True; KGK-Menge True; psi-Menge True; |[Q,G]| = 3.2e-16; |[Q,KGK]| = 3.2e-16; |[Q,psi]| = 5.5e-16
+  Q^R_{-e8}: in der G-Menge True; KGK-Menge True; psi-Menge True; |[Q,G]| = 3.2e-16; |[Q,KGK]| = 3.2e-16; |[Q,psi]| = 5.5e-16
+  Kontrolle Q^L_{e7}: in G-Menge False; psi-Menge False; |[Q,G]| = 1.000; |[Q,psi]| = 1.732
+  Kontrolle Q^L_{e15}: in G-Menge False; psi-Menge False; |[Q,G]| = 1.000; |[Q,psi]| = 1.732
+  Kontrolle Q^R_{e7}: in G-Menge False; psi-Menge False; |[Q,G]| = 2.000; |[Q,psi]| = 1.732
+
+##### Zusammenfassung Teil C #####
+  G, su(3)_c: 16 Loesungen (endlich; Rang der Gewichte = r); davon mit 3 -> 2/3, 3bar -> 1/3: 4 = ['Q^L_{+e8}', 'Q^L_{-e8}', 'Q^R_{+e8}', 'Q^R_{-e8}'] (groesster Abstand zur Bestandsladung 2.5e-14); neutraler Block H_n der 16 Loesungen nach Typ: {'Q^R_{+e8}': 4, 'Q^L_{-e8}': 4, 'Q^L_{+e8}': 4, 'Q^R_{-e8}': 4}; alle 16 haben Kern N der Dimension {2} und psi-invariantes N
+  KGK, su(3)_c: 16 Loesungen (endlich; Rang der Gewichte = r); davon mit 3 -> 2/3, 3bar -> 1/3: 4 = ['Q^L_{+e8}', 'Q^L_{-e8}', 'Q^R_{+e8}', 'Q^R_{-e8}'] (groesster Abstand zur Bestandsladung 2.5e-14); neutraler Block H_n der 16 Loesungen nach Typ: {'Q^L_{+e8}': 4, 'Q^R_{+e8}': 4, 'Q^R_{-e8}': 4, 'Q^L_{-e8}': 4}; alle 16 haben Kern N der Dimension {2} und psi-invariantes N
+  psi, su(3)_c: 16 Loesungen (endlich; Rang der Gewichte = r); davon mit 3 -> 2/3, 3bar -> 1/3: 4 = ['Q^L_{+e8}', 'Q^L_{-e8}', 'Q^R_{+e8}', 'Q^R_{-e8}'] (groesster Abstand zur Bestandsladung 7.0e-15); neutraler Block H_n der 16 Loesungen nach Typ: {'Q^L_{-e8}': 4, 'Q^R_{+e8}': 4, 'Q^R_{-e8}': 4, 'Q^L_{+e8}': 4}; alle 16 haben Kern N der Dimension {2} und psi-invariantes N
+
+##### ZUSATZ (fuer den Katalog, B2): die vier N3-Loesungen = Q^{L,R}_{+-e8}: psi-Sektoren, Kern N, Seitenwirkung #####
+  --- Q^L_{+e8} ---
+    psi = 1: nu (q=0, farblos) 1, e+ (q=1, farblos) 1, u (3, q=2/3) -0, dbar (3bar, q=1/3) -0
+    psi = omega: nu (q=0, farblos) 1, e+ (q=1, farblos) 0, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    psi = omegabar: nu (q=0, farblos) 0, e+ (q=1, farblos) 1, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    N = ker Q, dim 2: = span(1 + i e8, e7 - i e15) (Projektor-Abstand 8.1e-16; die drei anderen Vorzeichenwahlen 1.41, 2.00, 1.41); psi|N Eigenwerte: [-0.5+0.866j  1. +0.j   ]
+    |[Q, L_x]| fuer x = e7, e8, e15: [2. 0. 2.]; |[Q, R_x]|: [0. 0. 0.]
+    N invariant unter iL_x (Leck e7, e8, e15): [1.414 0.    1.414]; auf N: (iL_x)^2 - 1: [1.414 0.    1.414], Antikommutatoren [0. 0. 0.]
+    N invariant unter iR_x (Leck e7, e8, e15): [0. 0. 0.]; auf N: (iR_x)^2 - 1: [0. 0. 0.], Antikommutatoren [0. 0. 0.]
+  --- Q^L_{-e8} ---
+    psi = 1: nu (q=0, farblos) 1, e+ (q=1, farblos) 1, u (3, q=2/3) -0, dbar (3bar, q=1/3) -0
+    psi = omega: nu (q=0, farblos) 0, e+ (q=1, farblos) 1, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    psi = omegabar: nu (q=0, farblos) 1, e+ (q=1, farblos) 0, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    N = ker Q, dim 2: = span(1 - i e8, e7 + i e15) (Projektor-Abstand 8.1e-16; die drei anderen Vorzeichenwahlen 1.41, 2.00, 1.41); psi|N Eigenwerte: [-0.5-0.866j  1. +0.j   ]
+    |[Q, L_x]| fuer x = e7, e8, e15: [2. 0. 2.]; |[Q, R_x]|: [0. 0. 0.]
+    N invariant unter iL_x (Leck e7, e8, e15): [1.414 0.    1.414]; auf N: (iL_x)^2 - 1: [1.414 0.    1.414], Antikommutatoren [0. 0. 0.]
+    N invariant unter iR_x (Leck e7, e8, e15): [0. 0. 0.]; auf N: (iR_x)^2 - 1: [0. 0. 0.], Antikommutatoren [0. 0. 0.]
+  --- Q^R_{+e8} ---
+    psi = 1: nu (q=0, farblos) 1, e+ (q=1, farblos) 1, u (3, q=2/3) -0, dbar (3bar, q=1/3) -0
+    psi = omega: nu (q=0, farblos) 0, e+ (q=1, farblos) 1, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    psi = omegabar: nu (q=0, farblos) 1, e+ (q=1, farblos) 0, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    N = ker Q, dim 2: = span(1 + i e8, e7 + i e15) (Projektor-Abstand 8.1e-16; die drei anderen Vorzeichenwahlen 1.41, 1.41, 2.00); psi|N Eigenwerte: [-0.5-0.866j  1. +0.j   ]
+    |[Q, L_x]| fuer x = e7, e8, e15: [0. 0. 0.]; |[Q, R_x]|: [2. 0. 2.]
+    N invariant unter iL_x (Leck e7, e8, e15): [0. 0. 0.]; auf N: (iL_x)^2 - 1: [0. 0. 0.], Antikommutatoren [0. 0. 0.]
+    N invariant unter iR_x (Leck e7, e8, e15): [1.414 0.    1.414]; auf N: (iR_x)^2 - 1: [1.414 0.    1.414], Antikommutatoren [0. 0. 0.]
+  --- Q^R_{-e8} ---
+    psi = 1: nu (q=0, farblos) 1, e+ (q=1, farblos) 1, u (3, q=2/3) -0, dbar (3bar, q=1/3) -0
+    psi = omega: nu (q=0, farblos) 1, e+ (q=1, farblos) 0, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    psi = omegabar: nu (q=0, farblos) 0, e+ (q=1, farblos) 1, u (3, q=2/3) 3, dbar (3bar, q=1/3) 3
+    N = ker Q, dim 2: = span(1 - i e8, e7 - i e15) (Projektor-Abstand 8.1e-16; die drei anderen Vorzeichenwahlen 2.00, 1.41, 1.41); psi|N Eigenwerte: [-0.5+0.866j  1. +0.j   ]
+    |[Q, L_x]| fuer x = e7, e8, e15: [0. 0. 0.]; |[Q, R_x]|: [2. 0. 2.]
+    N invariant unter iL_x (Leck e7, e8, e15): [0. 0. 0.]; auf N: (iL_x)^2 - 1: [0. 0. 0.], Antikommutatoren [0. 0. 0.]
+    N invariant unter iR_x (Leck e7, e8, e15): [1.414 0.    1.414]; auf N: (iR_x)^2 - 1: [1.414 0.    1.414], Antikommutatoren [0. 0. 0.]
+Ende k637.
