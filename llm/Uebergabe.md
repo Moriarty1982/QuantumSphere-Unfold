@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · H393 (k621) · Claude-Thread „weitermachen“
+
+- **H393** (Vorab-Notiz `Vorab_H393.md` vor der Rechnung): Gibt der Bestand eine Abbildung Kern span{1, e₈} → gerade Triaden-Ebene (s, e₃)? **Widerlegt.** Φ = ±1 (e₀ → s, e₈ → e₃) ist die einzige Lösung von Φ C Φ⁻¹ = S, Φ (L8·C) Φ⁻¹ = J_v, reine Konvention (H384 B3). M1 (Spiegelung gegen Drehung) und M2 (Koide-45° in mitdrehender Ebene, K = ⅔ für jedes δ) scheitern, M3 ohne Matrix. W behält die Setzung C ↔ S. Nachträglicher Nebenbefund: (T_⊥/√2)·S = L8|Kern. Seed-Liste gleich. Rechnung k621 Python, Gegenprobe k621b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/kern_triade_abbildung_h393/`. Wiki (Forschungsstand, Offene-Probleme) und Seed-Liste nachgezogen; Artikel nicht angefasst.
+- Nächster Schritt: **H394** triadische Austauschslots in OP5 (native Quelle für ε = g, χ = √2 g), danach Mehrkern-Ablesung.
+- Nächste freie Nummern H394, k622. Nächste Runde v5-r11 (soll H393 ff. aufnehmen).
+
 ## 03.12.2026 · Runde v5-r10 eingebaut · Claude-Thread „Anhalten, Runde v5-r10“
 
 - **Runde v5-r10** (H382–H392, Strang Z2 von Marc angehalten): Rundentext in `sources/research/parts/v5-research-layers.tex`, Label `sec:v5-r10-w-mediator-compensator`, Ordner `notes/research/v5_r10_w_vermittler_kompensator_z2/` (README, `rounds/v5_r10_round.tex`), Eintrag in `qam/editions/v5_research_notes.json`. Elf Theoremlets r10.1–r10.11: H382, H383, H384, H386, H387, H388, H389, H391 tragen teilweise, H385 und H390 widerlegt, H392 Erkundung.

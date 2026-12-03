@@ -1,0 +1,28 @@
+Ausgabe der Wolfram-Gegenprobe k621b_gegenprobe.wl (MCP WolframLanguageEvaluator, zustandslos; in zwei Aufrufen gelaufen, Teil A nach Umbenennung O -> Om, da O in Wolfram geschuetzt ist; Reduce statt Solve). Warnung "Global symbols undefined" ist nur der Symbol-Hinweis des Evaluators.
+Kern C, L8, L8.C = {{1, 0}, {0, -1}} {{0, -1}, {1, 0}} {{0, 1}, {1, 0}}
+S|gerade, J_v|gerade, T_perp|gerade = {{1, 0}, {0, -1}} {{0, 1}, {1, 0}} {{0, Sqrt[2]}, {Sqrt[2], 0}} ; T_perp d = {0, 0, 0}
+=== A ===
+det 1: C->S: t == 0 || t == Pi  | L8C->J_v: t == 0 || t == Pi  | k45->+v: t == 0  | k45->-v: t == Pi  | alle (C,LC, +-v): t == 0 || t == Pi
+det -1: C->S: t == 0 || t == Pi  | L8C->J_v: t == Pi/2 || t == 3 Pi/2  | k45->+v: t == Pi/2  | k45->-v: t == 3 Pi/2  | alle (C,LC, +-v): False
+=== M1 ===
+det T_perp/sqrt2 = -1; Eigenwerte {-1, 1}; det L8c = 1; Eigenwerte L8c {I, -I}
+T_perp/sqrt2 . S|gerade == L8c : True
+H_L Eigenwerte {-1, -1, 1, 1}; H_L^2=1: True
+=== M2 ===
+Sum a = 3; Sum a^2 = 6; K = 2/3
+<u|a>^2 = 3 ; |a|^2 = 6 ; cos^2(a,u) = 1/2
+c=0 : tan Winkel(s,e3) = (Sqrt[2] + 2 Cos[dl])/(2 - Sqrt[2] Cos[dl]); d-Anteil = Sin[dl]^2/2
+c=1 : tan Winkel(s,e3) = Sqrt[2] (-1 + 3/(2 + Sqrt[2] Sin[dl + Pi/6])); d-Anteil = (2 + Cos[2 dl] - Sqrt[3] Sin[2 dl])/8
+c=2 : tan Winkel(s,e3) = Sqrt[2] (-1 - 3/(-2 + Sqrt[2] Sin[dl - Pi/6])); d-Anteil = (2 + Cos[2 dl] + Sqrt[3] Sin[2 dl])/8
+Winkel 45 in (s,e3): a_c = 3/(1 + Sqrt[2]) ; cos(delta+2Pi c/3) = 3 - 2 Sqrt[2]
+a ∝ (1,1,sqrt2) t, Sum a=3 : t = 3 - 3/Sqrt[2] (= 3/(2+Sqrt[2])), Sum a^2 = 54 - 36 Sqrt[2] (Koide: 6), K = 6 - 4 Sqrt[2] = 0.343146
+a_C = -sqrt2 t: Sum a^2 = 54 + 36 Sqrt[2], K = 11.6569
+Gewichte (1/4,1/4,1/2): NMinimize max. Abweichung je Zuordnung (alle 6): 0.221445 (bei delta = 3.1211, 5.2155, 5.25648 je Zuordnung)
+delta=2/9: a={2.3794382, 0.040349908, 0.58021192}, Gewichte={0.9436210, 0.00027135252, 0.05610765}
+   Perm {1,2,3}: Winkel(s,e3)=18.731658 d-Anteil=0.4559445 | {1,3,2}: 1.1045516, 0.2697679 | {2,1,3}: 18.731658, 0.4559445 | {2,3,1}: 79.551208, 0.02428758 | {3,1,2}: 1.1045516, 0.2697679 | {3,2,1}: 79.551208, 0.02428758
+delta=0: a={2.4142136, 0.29289322, 0.29289322}
+   Perm {1,2,3},{1,3,2},{2,1,3},{3,1,2}: 8.699339, d-Anteil 0.375 | {2,3,1},{3,2,1}: 80.264390, d-Anteil 0 (1e-17)
+delta=Pi/12: a={2.3660254, 0, 0.63397460}
+   {1,2,3},{2,1,3}: 20.753571, 0.4665064 | {1,3,2},{3,1,2}: 0, 0.25 | {2,3,1},{3,2,1}: 79.271417, 0.03349365
+Winkel v,u: 9.73561 ; Winkel u in (s,e3): 35.2644
+=== M3 === P_C7 im Bestand keine Matrix: nicht rechenbar.
