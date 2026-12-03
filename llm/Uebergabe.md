@@ -1,5 +1,16 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H383 (k611) · Claude-Thread „weitermachen“
+
+- **H383** (Vorab d1c5213): Liefert der Bestand die Rang-eins-Form −g + 4g|v⟩⟨v| des W-Vermittlers? **Trägt teilweise.** Rang eins ist nativ (einzelner
+  gelückter Modus, `native-operator-link.tex`), der Kopplungsvektor b aber frei. W-Kanalbedingung allein ⇔ b₃² = 2b₁² ⇔ axiale Neutralität, also
+  Umbenennung, keine unabhängige Begründung. Axiale Neutralität des Vermittlers steht nicht im Bestand (nur für Anfangsdaten). Seed-Liste gleich.
+  Rechnung k611 Python, Gegenprobe k611b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/w_rang_eins_vermittler_h383/`.
+- Bilanz H381–H383: offene Wahl nur umformuliert (ε, χ/g_Y, Vektor b); Ziel 3g : −g selbst gesetzt.
+- Weggabel beim Autor: (a) Strang „Kopplungen des W-Vermittlers“ anhalten (Empfehlung) / (b) native Quelle für den Kopplungsvektor eines einzelnen
+  Modus suchen (etwa Spin-Komponenten mit Clebsch-Gewichten).
+- Nächste freie Nummern H384, k612. Nächste Runde v5-r10 (soll H382 und H383 aufnehmen).
+
 ## 03.12.2026 · H382 (k610) · Claude-Thread „weitermachen“
 
 - PR #629 (H381, Runde v5-r09, Artikel) auf Karte des Autors gemergt (ea2e4c3). Danach Autor: „strang wieder aufnehmen“ (W/OP5).
