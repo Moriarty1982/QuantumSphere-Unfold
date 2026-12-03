@@ -1,0 +1,236 @@
+====================================================================================================
+H397 (k625): vier Kopien vs. W-Vierheit; Python/numpy numerisch (Toleranz 1e-09); Kopien aus k325/k326, Gram wie k329
+====================================================================================================
+Ladungen der Oktonion-Kopie (Y): [0.0, 0.333333, 0.666667, 1.0]
+Gram G_kl = <iota_k y, iota_l y> = |y0|^2 + |y_im|^2 (v_k.v_l): analytisch geprueft in A.
+
+=== A. 9 H142-Auswahlen mit Kern enthaelt 0 und 1 (quads aus k329) ===
+Gram der v_k (9 Kopien): Eintraege [np.float64(-0.5), np.float64(0.25), np.float64(1.0)]
+
+-- Auswahl (0, 1, 5, 8) = ['f0(x)f0', 'f0(x)f120', 'f120(x)f240', 'f240(x)f240']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1.  1. -1. -1.], Vorzeichenmuster (+1,+1,-1,-1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (2, 3) = Kopien (5, 8); c=+1: (0, 1) = Kopien (0, 1)
+   Gram der v (4x4): [[1.0, -0.5, 0.25, 0.25], [-0.5, 1.0, 0.25, 0.25], [0.25, 0.25, 1.0, -0.5], [0.25, 0.25, -0.5, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+   Lepton q=1: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 4.4e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 4.4e-16
+
+-- Auswahl (0, 2, 4, 7) = ['f0(x)f0', 'f0(x)f240', 'f120(x)f120', 'f240(x)f120']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1.  1. -1. -1.], Vorzeichenmuster (+1,+1,-1,-1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (2, 3) = Kopien (4, 7); c=+1: (0, 1) = Kopien (0, 2)
+   Gram der v (4x4): [[1.0, -0.5, 0.25, 0.25], [-0.5, 1.0, 0.25, 0.25], [0.25, 0.25, 1.0, -0.5], [0.25, 0.25, -0.5, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [0.   0.75 0.75 2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 5.0e-16
+   Lepton q=1: G reell True; EW [0.   0.75 0.75 2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 5.0e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 8.9e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 8.9e-16
+
+-- Auswahl (0, 3, 7, 8) = ['f0(x)f0', 'f120(x)f0', 'f240(x)f120', 'f240(x)f240']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(-0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1.  1. -1. -1.], Vorzeichenmuster (+1,+1,-1,-1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (2, 3) = Kopien (7, 8); c=+1: (0, 1) = Kopien (0, 3)
+   Gram der v (4x4): [[1.0, -0.5, 0.25, 0.25], [-0.5, 1.0, 0.25, 0.25], [0.25, 0.25, 1.0, -0.5], [0.25, 0.25, -0.5, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.9e-16
+   Lepton q=1: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.9e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 5.6e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 5.6e-16
+
+-- Auswahl (0, 4, 5, 6) = ['f0(x)f0', 'f120(x)f120', 'f120(x)f240', 'f240(x)f0']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1. -1. -1.  1.], Vorzeichenmuster (+1,-1,-1,+1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (1, 2) = Kopien (4, 5); c=+1: (0, 3) = Kopien (0, 6)
+   Gram der v (4x4): [[1.0, 0.25, 0.25, -0.5], [0.25, 1.0, -0.5, 0.25], [0.25, -0.5, 1.0, 0.25], [-0.5, 0.25, 0.25, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [0.   0.75 0.75 2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 1.7e-16
+   Lepton q=1: G reell True; EW [0.   0.75 0.75 2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 1.7e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+
+-- Auswahl (1, 2, 3, 6) = ['f0(x)f120', 'f0(x)f240', 'f120(x)f0', 'f240(x)f0']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(-0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1.  1. -1. -1.], Vorzeichenmuster (+1,+1,-1,-1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (2, 3) = Kopien (3, 6); c=+1: (0, 1) = Kopien (1, 2)
+   Gram der v (4x4): [[1.0, -0.5, 0.25, 0.25], [-0.5, 1.0, 0.25, 0.25], [0.25, 0.25, 1.0, -0.5], [0.25, 0.25, -0.5, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [0.   0.75 0.75 2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 2.8e-16
+   Lepton q=1: G reell True; EW [0.   0.75 0.75 2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 2.8e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 4.4e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 4.4e-16
+
+-- Auswahl (1, 3, 5, 7) = ['f0(x)f120', 'f120(x)f0', 'f120(x)f240', 'f240(x)f120']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(-0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1. -1. -1.  1.], Vorzeichenmuster (+1,-1,-1,+1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (1, 2) = Kopien (3, 5); c=+1: (0, 3) = Kopien (1, 7)
+   Gram der v (4x4): [[1.0, 0.25, 0.25, -0.5], [0.25, 1.0, -0.5, 0.25], [0.25, -0.5, 1.0, 0.25], [-0.5, 0.25, 0.25, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+   Lepton q=1: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 4.4e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 4.4e-16
+
+-- Auswahl (1, 4, 6, 8) = ['f0(x)f120', 'f120(x)f120', 'f240(x)f0', 'f240(x)f240']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1.  1. -1. -1.], Vorzeichenmuster (+1,+1,-1,-1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (2, 3) = Kopien (6, 8); c=+1: (0, 1) = Kopien (1, 4)
+   Gram der v (4x4): [[1.0, -0.5, 0.25, 0.25], [-0.5, 1.0, 0.25, 0.25], [0.25, 0.25, 1.0, -0.5], [0.25, 0.25, -0.5, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 1.1e-16
+   Lepton q=1: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 1.1e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 2.2e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 2.2e-16
+
+-- Auswahl (2, 3, 4, 8) = ['f0(x)f240', 'f120(x)f0', 'f120(x)f120', 'f240(x)f240']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(-0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1. -1. -1.  1.], Vorzeichenmuster (+1,-1,-1,+1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (1, 2) = Kopien (3, 4); c=+1: (0, 3) = Kopien (2, 8)
+   Gram der v (4x4): [[1.0, 0.25, 0.25, -0.5], [0.25, 1.0, -0.5, 0.25], [0.25, -0.5, 1.0, 0.25], [-0.5, 0.25, 0.25, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.9e-16
+   Lepton q=1: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.9e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 6.7e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = -0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 6.7e-16
+
+-- Auswahl (2, 5, 6, 7) = ['f0(x)f240', 'f120(x)f240', 'f240(x)f0', 'f240(x)f120']; Rang v 3, dim Kern 10, dim W 8, Ladungsspektrum W (np.float64(-0.0), np.float64(0.333333), np.float64(0.333333), np.float64(0.333333), np.float64(0.666667), np.float64(0.666667), np.float64(0.666667), np.float64(1.0)), Lepton (q=0 und 1 in W): True
+   Linie c: Nulldim 1, c = [ 1.  1. -1. -1.], Vorzeichenmuster (+1,+1,-1,-1), c reell: True
+   Paare (Positionen in der Auswahl): c=-1: (2, 3) = Kopien (6, 7); c=+1: (0, 1) = Kopien (2, 5)
+   Gram der v (4x4): [[1.0, -0.5, 0.25, 0.25], [-0.5, 1.0, 0.25, 0.25], [0.25, 0.25, 1.0, -0.5], [0.25, 0.25, -0.5, 1.0]]; Permutationsgruppe der v-Gram: Ordnung 8; mit Vorzeichen: 16
+   Lepton q=0: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 5.6e-16
+   Lepton q=1: G reell True; EW [-0.    0.75  0.75  2.5 ]; G = +0.500000 J4 +0.500000 1 + Rest, ||Rest|| = 0.612372 (||G|| = 2.7157); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 5.6e-16
+   Farbe q=1/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+   Farbe q=2/3: G reell True; EW [0.  1.  1.5 1.5]; G = +0.000000 J4 +1.000000 1 + Rest, ||Rest|| = 1.224745 (||G|| = 2.3452); Perm-Gruppe Ordnung 8, vorzeichenbeh. Gruppe Ordnung 16; G c = 3.3e-16
+
+=== A (Vergleich). alle 126 Viererauswahlen ===
+Schluessel: (Nulldim von [v;1], Vorzeichenmuster c, Rang v, dim Kern, Lepton (0 und 1 in W), [Perm-Ordnung, ||Rest|| fuer q=0,1,1/3,2/3]) -> Anzahl
+   (0, '-', 3, 10, False, 2, np.float64(0.61237), 2, np.float64(0.61237), 2, np.float64(1.22474), 2, np.float64(1.22474)) -> 36 Auswahlen, z. B. (0, 1, 2, 3)
+   (0, '-', 4, 3, False, 2, np.float64(0.64952), 2, np.float64(0.64952), 2, np.float64(1.29904), 2, np.float64(1.29904)) -> 36 Auswahlen, z. B. (0, 1, 3, 5)
+   (0, '-', 4, 3, False, 2, np.float64(0.61237), 2, np.float64(0.61237), 2, np.float64(1.22474), 2, np.float64(1.22474)) -> 36 Auswahlen, z. B. (0, 1, 3, 8)
+   (0, '-', 4, 3, False, 8, np.float64(0.61237), 8, np.float64(0.61237), 8, np.float64(1.22474), 8, np.float64(1.22474)) -> 9 Auswahlen, z. B. (0, 1, 3, 4)
+   (1, '(+1,+1,-1,-1)', 3, 10, True, 8, np.float64(0.61237), 8, np.float64(0.61237), 8, np.float64(1.22474), 8, np.float64(1.22474)) -> 6 Auswahlen, z. B. (0, 1, 5, 8)
+   (1, '(+1,-1,-1,+1)', 3, 10, True, 8, np.float64(0.61237), 8, np.float64(0.61237), 8, np.float64(1.22474), 8, np.float64(1.22474)) -> 3 Auswahlen, z. B. (0, 4, 5, 6)
+
+=== B(i). Kopien-Operationen: Permutationen (und vorzeichenbeh.), die Gram erhalten; Paare nach c ===
+  (0, 1, 5, 8): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (0, 2, 4, 7): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (0, 3, 7, 8): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (0, 4, 5, 6): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (1, 2, 3, 6): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (1, 3, 5, 7): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (1, 4, 6, 8): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (2, 3, 4, 8): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (2, 5, 6, 7): Lepton q=0: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Lepton q=1: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=1/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8; Farbe q=2/3: |Perm|=8, tauscht innen (c=-1-Paar) True, innen (c=+1-Paar) True, tauscht die Paare True, erhaelt Linie c (+-): 8
+  (D4 = (S2 x S2) x| Z2 hat Ordnung 8 = Stabilisator der Zweiteilung {neg|pos} in S4)
+
+=== B(ii). Abstand ||offdiag(G) - a(J4-1)||_F (bestes a); a2/r2: nach Projektion auf Raum senkrecht c; a3/t3/r3: Fit a(J4-1)+t*offdiag(c c^T) ===
+  (0, 1, 5, 8) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 1, 5, 8) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 1, 5, 8) Farbe q=1/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (0, 1, 5, 8) Farbe q=2/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (0, 2, 4, 7) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 2, 4, 7) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 2, 4, 7) Farbe q=1/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (0, 2, 4, 7) Farbe q=2/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (0, 3, 7, 8) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 3, 7, 8) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 3, 7, 8) Farbe q=1/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (0, 3, 7, 8) Farbe q=2/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (0, 4, 5, 6) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 4, 5, 6) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (0, 4, 5, 6) Farbe q=1/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (0, 4, 5, 6) Farbe q=2/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (1, 2, 3, 6) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (1, 2, 3, 6) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (1, 2, 3, 6) Farbe q=1/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (1, 2, 3, 6) Farbe q=2/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (1, 3, 5, 7) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (1, 3, 5, 7) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (1, 3, 5, 7) Farbe q=1/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (1, 3, 5, 7) Farbe q=2/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (1, 4, 6, 8) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (1, 4, 6, 8) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (1, 4, 6, 8) Farbe q=1/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (1, 4, 6, 8) Farbe q=2/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (2, 3, 4, 8) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (2, 3, 4, 8) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (2, 3, 4, 8) Farbe q=1/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (2, 3, 4, 8) Farbe q=2/3: a = -0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (2, 5, 6, 7) Lepton q=0: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (2, 5, 6, 7) Lepton q=1: a = +0.500000, Abstand 0.612372 (||offdiag G|| = 1.837117); senkrecht c: a2 = +0.454545, Abstand 0.319801 (||.|| = 1.541104); mit c-Anteil: a3 = +0.437500, t3 = -0.750000, Abstand 0.000000
+  (2, 5, 6, 7) Farbe q=1/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+  (2, 5, 6, 7) Farbe q=2/3: a = +0.000000, Abstand 1.224745 (||offdiag G|| = 1.224745); senkrecht c: a2 = -0.090909, Abstand 0.639602 (||.|| = 0.707107); mit c-Anteil: a3 = -0.125000, t3 = -1.500000, Abstand 0.000000
+
+=== B(iii). fuehrender Eigenvektor von G (liegt in Raum senkrecht c): Gewichte |v_k|^2, nach Zusammenlegen eines Paares, Abstand zu (1/4,1/4,1/2) ===
+  (0, 1, 5, 8) Lepton q=0: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 1.9e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 1, 5, 8) Lepton q=1: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 1.9e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 1, 5, 8) Farbe q=1/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.26253 0.26253 0.23747 0.23747]; |<v,c>|/|c| = 5.6e-16; zusammengelegt c=-1-Paar [0.26253 0.26253 0.47494] (Abstand 0.03069); c=+1-Paar [0.23747 0.23747 0.52506] (Abstand 0.03069)
+  (0, 1, 5, 8) Farbe q=2/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.26253 0.26253 0.23747 0.23747]; |<v,c>|/|c| = 5.6e-16; zusammengelegt c=-1-Paar [0.26253 0.26253 0.47494] (Abstand 0.03069); c=+1-Paar [0.23747 0.23747 0.52506] (Abstand 0.03069)
+  (0, 2, 4, 7) Lepton q=0: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 1.1e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 2, 4, 7) Lepton q=1: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 1.1e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 2, 4, 7) Farbe q=1/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.49887 0.49887 0.00113 0.00113]; |<v,c>|/|c| = 3.3e-16; zusammengelegt c=-1-Paar [0.00226 0.49887 0.49887] (Abstand 0.35116); c=+1-Paar [0.00113 0.00113 0.99774] (Abstand 0.60961)
+  (0, 2, 4, 7) Farbe q=2/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.49887 0.49887 0.00113 0.00113]; |<v,c>|/|c| = 3.3e-16; zusammengelegt c=-1-Paar [0.00226 0.49887 0.49887] (Abstand 0.35116); c=+1-Paar [0.00113 0.00113 0.99774] (Abstand 0.60961)
+  (0, 3, 7, 8) Lepton q=0: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 3, 7, 8) Lepton q=1: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 3, 7, 8) Farbe q=1/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.26253 0.26253 0.23747 0.23747]; |<v,c>|/|c| = 5.6e-16; zusammengelegt c=-1-Paar [0.26253 0.26253 0.47494] (Abstand 0.03069); c=+1-Paar [0.23747 0.23747 0.52506] (Abstand 0.03069)
+  (0, 3, 7, 8) Farbe q=2/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.26253 0.26253 0.23747 0.23747]; |<v,c>|/|c| = 5.6e-16; zusammengelegt c=-1-Paar [0.26253 0.26253 0.47494] (Abstand 0.03069); c=+1-Paar [0.23747 0.23747 0.52506] (Abstand 0.03069)
+  (0, 4, 5, 6) Lepton q=0: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 2.2e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 4, 5, 6) Lepton q=1: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 2.2e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (0, 4, 5, 6) Farbe q=1/3: EW [-0.   1.   1.5  1.5], fuehrender EW Entartung 2; Gewichte [0.49684 0.00316 0.00316 0.49684]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.00632 0.49684 0.49684] (Abstand 0.34687); c=+1-Paar [0.00316 0.00316 0.99368] (Abstand 0.60463)
+  (0, 4, 5, 6) Farbe q=2/3: EW [-0.   1.   1.5  1.5], fuehrender EW Entartung 2; Gewichte [0.49684 0.00316 0.00316 0.49684]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.00632 0.49684 0.49684] (Abstand 0.34687); c=+1-Paar [0.00316 0.00316 0.99368] (Abstand 0.60463)
+  (1, 2, 3, 6) Lepton q=0: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 2.8e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (1, 2, 3, 6) Lepton q=1: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 2.8e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (1, 2, 3, 6) Farbe q=1/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.43039 0.43039 0.06961 0.06961]; |<v,c>|/|c| = 5.3e-16; zusammengelegt c=-1-Paar [0.13922 0.43039 0.43039] (Abstand 0.22284); c=+1-Paar [0.06961 0.06961 0.86078] (Abstand 0.44187)
+  (1, 2, 3, 6) Farbe q=2/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.43039 0.43039 0.06961 0.06961]; |<v,c>|/|c| = 5.3e-16; zusammengelegt c=-1-Paar [0.13922 0.43039 0.43039] (Abstand 0.22284); c=+1-Paar [0.06961 0.06961 0.86078] (Abstand 0.44187)
+  (1, 3, 5, 7) Lepton q=0: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 2.2e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (1, 3, 5, 7) Lepton q=1: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 2.2e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (1, 3, 5, 7) Farbe q=1/3: EW [-0.   1.   1.5  1.5], fuehrender EW Entartung 2; Gewichte [0.16676 0.33324 0.33324 0.16676]; |<v,c>|/|c| = 1.7e-16; zusammengelegt c=-1-Paar [0.16676 0.16676 0.66648] (Abstand 0.20390); c=+1-Paar [0.33324 0.33324 0.33352] (Abstand 0.20390)
+  (1, 3, 5, 7) Farbe q=2/3: EW [-0.   1.   1.5  1.5], fuehrender EW Entartung 2; Gewichte [0.16676 0.33324 0.33324 0.16676]; |<v,c>|/|c| = 1.7e-16; zusammengelegt c=-1-Paar [0.16676 0.16676 0.66648] (Abstand 0.20390); c=+1-Paar [0.33324 0.33324 0.33352] (Abstand 0.20390)
+  (1, 4, 6, 8) Lepton q=0: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 0.0e+00; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (1, 4, 6, 8) Lepton q=1: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 0.0e+00; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (1, 4, 6, 8) Farbe q=1/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.01177 0.01177 0.48823 0.48823]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.01177 0.01177 0.97645] (Abstand 0.58353); c=+1-Paar [0.02355 0.48823 0.48823] (Abstand 0.32890)
+  (1, 4, 6, 8) Farbe q=2/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.01177 0.01177 0.48823 0.48823]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.01177 0.01177 0.97645] (Abstand 0.58353); c=+1-Paar [0.02355 0.48823 0.48823] (Abstand 0.32890)
+  (2, 3, 4, 8) Lepton q=0: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 1.4e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (2, 3, 4, 8) Lepton q=1: EW [-0.    0.75  0.75  2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 1.4e-16; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (2, 3, 4, 8) Farbe q=1/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.49002 0.00998 0.00998 0.49002]; |<v,c>|/|c| = 2.8e-16; zusammengelegt c=-1-Paar [0.01996 0.49002 0.49002] (Abstand 0.33260); c=+1-Paar [0.00998 0.00998 0.98004] (Abstand 0.58792)
+  (2, 3, 4, 8) Farbe q=2/3: EW [0.  1.  1.5 1.5], fuehrender EW Entartung 2; Gewichte [0.49002 0.00998 0.00998 0.49002]; |<v,c>|/|c| = 2.8e-16; zusammengelegt c=-1-Paar [0.01996 0.49002 0.49002] (Abstand 0.33260); c=+1-Paar [0.00998 0.00998 0.98004] (Abstand 0.58792)
+  (2, 5, 6, 7) Lepton q=0: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (2, 5, 6, 7) Lepton q=1: EW [0.   0.75 0.75 2.5 ], fuehrender EW Entartung 1; Gewichte [0.25 0.25 0.25 0.25]; |<v,c>|/|c| = 5.6e-17; zusammengelegt c=-1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000); c=+1-Paar [0.25 0.25 0.5 ] (Abstand 0.00000)
+  (2, 5, 6, 7) Farbe q=1/3: EW [-0.   1.   1.5  1.5], fuehrender EW Entartung 2; Gewichte [0.45513 0.45513 0.04487 0.04487]; |<v,c>|/|c| = 2.8e-16; zusammengelegt c=-1-Paar [0.08974 0.45513 0.45513] (Abstand 0.26415); c=+1-Paar [0.04487 0.04487 0.91026] (Abstand 0.50246)
+  (2, 5, 6, 7) Farbe q=2/3: EW [-0.   1.   1.5  1.5], fuehrender EW Entartung 2; Gewichte [0.45513 0.45513 0.04487 0.04487]; |<v,c>|/|c| = 2.8e-16; zusammengelegt c=-1-Paar [0.08974 0.45513 0.45513] (Abstand 0.26415); c=+1-Paar [0.04487 0.04487 0.91026] (Abstand 0.50246)
+
+=== B2. Skalardublett (c (x) e0, c (x) e7) ===
+Q8 (Ladung in Oktonion-Koordinaten) auf span{e0,e7} abgeschlossen: True ; Q_k in Oktonion-Koordinaten gleich fuer alle 9 Kopien: True
+  Auswahl (0, 1, 5, 8): Q(c (x) y) = c (x) Q8 y, max Abweichung 5.6e-17
+  Auswahl (0, 2, 4, 7): Q(c (x) y) = c (x) Q8 y, max Abweichung 2.2e-16
+  Auswahl (0, 3, 7, 8): Q(c (x) y) = c (x) Q8 y, max Abweichung 2.8e-17
+Q auf (e0, e7) = [[1/2, I/2], [-I/2, 1/2]]
+   exakt (aus L,R mit Q = 1/2 - i/6 L_e7 - i/3 R_e7): [[1/2, I/2], [-I/2, 1/2]] ; numerisch gleich: True
+   exp(i phi Q) = [[exp(I*phi)/2 + 1/2, I*(exp(I*phi) - 1)/2], [I*(1 - exp(I*phi))/2, exp(I*phi)/2 + 1/2]]
+   phi = pi: exp(i phi Q) = [[0, -I], [I, 0]]; angewandt auf e0 = [[0, I]]
+   phi = pi/2: exp(i phi Q) = [[1/2 + I/2, I*(-1 + I)/2], [1/2 + I/2, 1/2 + I/2]]; angewandt auf e0 = [[1/2 + I/2, 1/2 + I/2]]
+   phi = 2pi/3: exp(i phi Q) = [[1/2 + exp(2*I*pi/3)/2, I*(-1 + (-1)**(2/3))/2], [(-1)**(1/6)/2 + I/2, 1/2 + exp(2*I*pi/3)/2]]; angewandt auf e0 = [[1/2 + exp(2*I*pi/3)/2, (-1)**(1/6)/2 + I/2]]
+   Zeitumkehr T1 = Oktonionkonjugation x -> xbar auf (e0,e7): [[1, 0], [0, -1]]  (z -> zbar)
+   T2 = komplexe Konjugation K (antiunitaer) auf (e0,e7): Matrix 1; Wirkung auf Q: K Q K^-1 = Q* = [[1/2, -I/2], [I/2, 1/2]]  = 1 - Q: True
+   T1 Q T1 =  [[1/2, -I/2], [I/2, 1/2]]  = 1 - Q: True ; T1 = diag(1,-1) = C|Kern aus k623: True
+   L_e7 auf (e0,e7) = [[0, -1], [1, 0]] (90-Grad-Drehung; Kern: L8|Kern)
+   Kern: C|K = [[1, 0], [0, -1]] ; L8|K = [[0, -1], [1, 0]] ; J_B|K = [[0, 1], [1, 0]]
+   Gleichheit Dublett vs Kern (Basis e7 <-> e8): T1 = C|K: True ; L_e7 = L8|K: True ; L_e7 . T1 = J_B|K = sigma_x: True
+   exp(i pi Q) * L_e7^-1 = [[I, 0], [0, I]]  (Vielfaches der Einheitsmatrix?  True )
+   e^(-i phi/2) exp(i phi Q) fuer phi=pi: [[0, -1], [1, 0]] (reelle Drehung um phi/2 = pi/2)
+   e^(-i phi/2) exp(i phi Q) fuer phi=pi/2: [[(-1)**(1/4)*(1 - I)/2, (-1)**(1/4)*(-1 + I)/2], [(-1)**(1/4)*(1 - I)/2, (-1)**(1/4)*(1 - I)/2]] (reelle Drehung um phi/2 = pi/2/2)
+   sigma_x = J_B|Dublett: Fixpunktgleichung sigma_x v(theta) = +-v(theta) -> theta = [pi/4] (+1); (-1): [-pi/4]
+   C = diag(1,-1): Fixpunkte theta = 0, pi/2 (Eigenzustaende e0, e7), nicht pi/4; L_e7 hat keinen reellen Fixpunkt (Drehung).
+   J_B-Typ Spiegelung im Bestand: J_B|Dublett = L_e7 . T1 = sigma_x (Produkt aus 90-Grad-Drehung und Zeitumkehr T1); Dublett-Gruppe <T1, L_e7> = D4 der Ordnung 8 ; Elemente: [[[1, 0], [0, 1]], [[1, 0], [0, -1]], [[0, -1], [1, 0]], [[0, -1], [-1, 0]], [[0, 1], [1, 0]], [[-1, 0], [0, -1]], [[0, 1], [-1, 0]], [[-1, 0], [0, 1]]]
+   Ladungsdrehung exp(i phi Q) liegt (bis auf Phase) in der von L_e7 erzeugten Drehgruppe SO(2) mit Winkel phi/2; theta = pi/4 = Bild von e0 unter Drehwinkel pi/4, d.h. phi = pi/2 (Viertelladungsdrehung).
+   Spiegelung durch pi/4: sigma_x = R(pi/4) T1 R(-pi/4)?: [[0, 1], [1, 0]]
+   H148c: Amplituden-Auslesung K = 1/(3 cos^2 theta); K = 2/3 bei theta = pi/4: 2/3
+   Koide-Zustand cos(pi/4) e0 + sin(pi/4) e7 = sigma_x-Eigenvektor (+1); reell, zeitumkehrfest unter K (komplex), unter T1 nicht fest (T1 -> (e0 - e7)/sqrt2 = sigma_x-Eigenvektor -1).
+
+=== C. Tabelle Merkmal x (Kopien | W-Vierheit | gleich?) ===
+W-Vierheit Omega/g = J4 - 1: EW [-1. -1. -1.  3.]; a = +1.000, b = -1.000, ||Rest|| = 1.2e-15; Perm-Gruppe Ordnung 24 (S4); vorzeichenbeh. Gruppe Ordnung 48; fuehrender EV Gewichte [0.25 0.25 0.25 0.25] (EW 3 einfach), Paar zusammengelegt [0.25 0.25 0.5 ]
+Kopien (Beispiel (0, 1, 5, 8)): Lepton-Gram EW [-0.    0.75  0.75  2.5 ] (D4-Irreps: 1 -> 5/2, Zeichen c -> 0, 2-dim -> 3/4), a = 1/2, b = 1/2, ||Rest|| = 0.6124 = sqrt(3/8); Farb-Gram EW [0.  1.  1.5 1.5] (1 -> 1, c -> 0, 2-dim -> 3/2), a = 0, b = 1, ||Rest|| = 1.2247 = sqrt(3/2)
+Lepton-Gram Eintraege (Diagonale / innerhalb Paar / zwischen Paaren): 1.0000+0.0000j / 0.2500+0.0000j / 0.6250+0.0000j (= 1, 1/4, 5/8); Farb-Gram: 1.0000+0.0000j / -0.5000+0.0000j / 0.2500+0.0000j (= 1, -1/2, 1/4)
+Erinnerung: Eigenvektor des Eigenwerts 0 ist c (Gram) bzw. in W: Omega hat keinen Eigenwert 0 (EW {3,-1,-1,-1}).
+
+| Merkmal | Kopien (H142/H146/H147, 9 Auswahlen, nur dort c) | W-Vierheit g(J4-1) auf (A,B,e0,e8) | gleich? |
+|---|---|---|---|
+| Zahl der Moden | 4 (HS(5)-Kopien) | 4 | ja (N = 4), nur als Zahl; Einbettung nicht geprueft |
+| 2+2-Teilung | c = (+,+,-,-) bzw. (+,-,-,+) in 9 von 9; in den uebrigen 117 Auswahlen keine Linie c | Sondenpaar | Kerndublett | Struktur ja; Rolle (welches Paar = Sonden) nicht festgelegt (beide Zusammenlegungen gleich) |
+| Symmetriegruppe der Kopplung | Gram: D4 = (S2xS2)xZ2, Ordnung 8 (vorzeichenbeh. 16), in allen 9 Auswahlen, alle Sektoren | S4 (Ordnung 24; vorzeichenbeh. 48) | nein: D4 ist echte Untergruppe von S4 |
+| Tausch innerhalb eines Paares / der Paare | beides vorhanden (je Paar innen, Paare tauschend), Gram erhalten | in S4 enthalten | ja (als Elemente), Gruppe aber kleiner |
+| Kopplung a*J4 + b*1 + Rest | Lepton: a = 1/2, b = 1/2, ||Rest|| = sqrt(3/8) = 0,612; Farbe: a = 0, b = 1, ||Rest|| = sqrt(3/2) | a = g, b = -g, Rest 0 | nein |
+| Austauschteil vs a(J4-1) | Abstand 0,612 (Lepton, beste a = 1/2), 1,225 (Farbe, a = 0); relativ 1/3 bzw. 1; mit c-Anteil exakt (2 Parameter fuer 2 Werte, nicht aussagekraeftig) | 0 | nein |
+| Spektrum | Lepton {5/2, 3/4, 3/4, 0}; Farbe {3/2, 3/2, 1, 0}; Null genau auf c | {3g, -g, -g, -g}, kein Nullwert | nein |
+| Fuehrender Eigenvektor, Gewichte | Lepton: (1,1,1,1)/2, nach Paar-Zusammenlegen (1/4,1/4,1/2) exakt; Farbe: fuehrender EW zweifach entartet, Gewichte basisabhaengig, Abstand 0,03 bis 0,6 | (1,1,1,1)/2, nach Zusammenlegen (1/4,1/4,1/2) | Lepton ja (folgt aus D4-Triviale + Perron), Farbe nein |
+| Skalardublett (c(x)e0, c(x)e7): Ladung | Q = 1/2 + sigma_y/2 -> exp(i phi Q) = Drehung um phi/2 (bis auf Phase e^{i phi/2}); phi = pi: Phase i * L_e7 | Kern: i*L8|Kern = sigma_y; L8|Kern = 90-Grad-Drehung | ja (Matrizen gleich, Basis e7 <-> e8) |
+| Zeitumkehr / C | T1 = Oktonionkonjugation = diag(1,-1); K Q K = 1 - Q | C|Kern = diag(1,-1) | ja |
+| Spiegelung J_B-Typ | L_e7*T1 = sigma_x aus Bestandsoperationen (Gruppe <T1, L_e7> = D4, Ordnung 8); Fixpunkt theta = pi/4 (+1), -pi/4 (-1) | J_B|Kern = sigma_x, Fixpunkt 45 Grad | ja als Matrix (Bestandsoperation; nicht als Symmetrie der Gram) |
+| theta = pi/4 | Koide K = 1/(3 cos^2 theta) = 2/3 (H148c); Fixpunkt von sigma_x; entspricht phi = pi/2 Ladungsdrehung | Kern-45 Grad (H395): J_B-Eigenvektor (1,1)/sqrt2 | gleiche Struktur (sigma_x-Eigenvektor in zwei Basisvektoren e0, e7/e8); Einbettung ungeprueft |
+
