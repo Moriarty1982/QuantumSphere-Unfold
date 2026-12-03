@@ -10,6 +10,9 @@
 - Autor „weiter“ und Karte „H379: λ = ⅔ gleich K = ⅔?“ → **H379** (k607): **trägt teilweise.** λ = d/N (Rahmen), K = 1/(N cos²θ); in der Ebene bei 45° K = λ = 2/N für jedes N, im Simplex d ≥ 3 nicht; K = λ ⇔ θ = 45° (= Z2). Brücken (Dublettanteil der Kopien-Basis ⅔ gegen ½, 1/√2 aus H290) tragen nicht. Seed-Liste gleich.
 - PR #624 (Artikel auf v5-r08, dazu H379) nach grüner CI gemergt (a41623f); Issue #17 kommentiert.
 - Autor „weiter“ und Karte „H380: Kernanteil ½ aus dem HC“ (nimmt den angehaltenen Strang „t = it“ wieder auf) → **H380** (k608, Vorab 613efd1): **trägt teilweise.** HC der Koide-Ablesung = Zeitumkehr C; K = ⅔ ⇔ Kern fair unter C (exakt). Zeitumkehrungen exp(a L8 + b R8)·C kehren alle G um, die Feldregel wählt keine; reell fair nur durch eine zweite Zeitumkehr 45° gegen C (= T1 aus H322), in der Spin-Lift-Familie mit Richtungen auf den Bäumen; Datenpunkt bräuchte b/a = 1,789. Seed-Zahl gleich. Bilanz zu Z2 in der Notiz; Empfehlung: Strang „Grund für 45°“ anhalten. H379 und H380 kommen in die Runde v5-r09.
+- H380 gemergt (PR #625, 9bdd966); Issue #17 kommentiert. Python-Gegenprobe k608b mit Qiskit 2.6.2 bestätigt alles.
+- **Offen beim Autor (Karte nach H380):** (1) Strang „Grund für 45°“ anhalten, H379 + H380 als Runde v5-r09 einbauen (Empfehlung) / (2) H381: Ist die Ablesung selbst eine Zeitumkehr, die gegen die der Feldregel um 45° gedreht sein muss? / (3) anderer Seed-Eintrag.
+- Stand gespeichert 03.12.2026 (Autor „aktuellen zustand speichern“). Artikel: Preprint und OOTF auf Stand v5-r08; H379/H380 noch nicht in den Artikeln (kommen mit v5-r09).
 - Nächste freie Nummern H381, k609, Runde v5-r09.
 
 ## 02.12.2026, nachts (2) · H377 (k605) · Claude-Thread „weitermachen“
