@@ -1,0 +1,169 @@
+==============================================================================================================
+H399 (k627): Kopien-Gruppe, Kreuztausch, Gram-Muster; Python/numpy numerisch (Toleranz 1e-09)
+==============================================================================================================
+9x9 Gram VS VS^T, Eintraege (x4): [-2, 1, 4] = (4*1, 4*(-1/2), 4*1/4) -> 4, -2, 1
+
+=== A. Vorzeichenbehaftete Permutationen der 9 Kopien mit M G M^T = G ===
+Permutationen p mit |G| erhalten (Betragsgraph): 72; davon mit konsistenten Vorzeichen s_i s_j = G_ij/G_p(i)p(j): 72
+Jedes solche p hat genau die globalen Vorzeichen +-1 (s_i s_j = +1 fuer alle Paare, da Gram-Eintraege nach Betrag gleiche Vorzeichen tragen): Ordnung der vorzeichenbeh. Gruppe = 144 (= 72 Permutationen x {+1,-1})
+Elementordnungen (Permutationsgruppe): {1: 1, 2: 21, 3: 8, 4: 18, 6: 24}
+Tausch a<->b (Kopie (a,b) -> (b,a)) in Gruppe: True , Ordnung 2
+Elemente von 2-Potenz-Ordnung: 40 (Sylow-2-Ordnung 8 -> 72 = 8 x 9)
+(2,3,4)-Erzeugerpaare (x Ordnung 2, y Ordnung 3, xy Ordnung 4): 0; davon erzeugen eine Gruppe der Ordnung 24 (=S4): 0
+S4 als Untergruppe der Gram-Gruppe (Ordnung 72, bzw. 144 mit Vorzeichen): NEIN (Argument: Kern der Projektion auf die Permutationsgruppe ist <= {+-1}, S4 ohne Zentrum -> S4 in signierter Gruppe <=> S4 in Permutationsgruppe)
+Elemente der Ordnung 1 oder 3: 9 (Z3xZ3 = 9 Elemente + weitere 3-Elemente?)  3-Sylow-Ordnung 9 -> Anzahl 3-Elemente: 8
+
+Bibliothek: Vektoren A = 32 Basisvektoren E_i + 63 emb(e_i, v_k) = 95; Operatoren Id, C32, L/R(a), L/R(a)C, C L/R(a), LL, LR, RR = 27647
+Bibliothek: Operatoren, die k der 9 Kopienraeume injektiv in je einen Kopienraum abbilden: {0: 24456, 1: 2940, 3: 14, 5: 7, 9: 230}
+
+--- A1. Vollstaendig auf den 9 Kopienraeumen als Permutation wirkende Bibliotheksoperatoren: Permutationen der 9: 1
+   Perm (0, 1, 2, 3, 4, 5, 6, 7, 8): in Gram-Gruppe True; Anzahl Operatoren 230; Bsp. ['Id', 'C32', 'L(E0)']
+   Gram-Gruppenelemente, die durch einen Bibliotheksoperator (single) realisiert sind: 1 von 72; davon Elemente der Bibliothek ausserhalb der Gram-Gruppe: 0
+   erzeugte Untergruppe der Realisierten: Ordnung 1
+
+--- A2. Lifts: Fuer p in Gram-Gruppe ist Qp (4x4 orthogonal) durch Qp v_k = s v_p(k) eindeutig (rang V = 4), s = +-1
+   Lift-Statistik (Variante, bildet Kopienraeume gemaess p ab, Algebra-Automorphismus, Anti-Automorphismus): Anzahl (p, s):
+      ('Q(x)1_8', False, np.False_, np.False_) 128
+      ('Q(x)1_8', True, np.False_, np.False_) 12
+      ('Q(x)1_8', True, np.True_, np.False_) 4
+      ('Qimag+1_0', True, np.False_, np.False_) 143
+      ('Qimag+1_0', True, np.True_, np.False_) 1
+   Gruppenelemente p, fuer die ein orthogonaler Lift existiert, der B_k -> B_p(k) abbildet: 72 von 72
+   davon Lifts, die HS(5)-Algebra-Automorphismus sind: 4  -> Ordnungen {1: 1, 2: 3}
+
+--- A3. Vorzeichenbehaftete Block-Permutationen der 4 Cayley-Dickson-Bloecke (Permutationsmatrix (x) 1_8) und Tausch a<->b (Bloecke 1 <-> 2)
+   Block-Permutationen, die alle 9 Kopienraeume auf Kopienraeume abbilden: Permutationen der 9: 8 ; in Gram-Gruppe: 8
+      (0, 1, 2, 3, 4, 5, 6, 7, 8) Ordnung 1 in Gram-Gruppe True 
+      (0, 1, 2, 6, 7, 8, 3, 4, 5) Ordnung 2 in Gram-Gruppe True 
+      (0, 2, 1, 3, 5, 4, 6, 8, 7) Ordnung 2 in Gram-Gruppe True 
+      (0, 2, 1, 6, 8, 7, 3, 5, 4) Ordnung 2 in Gram-Gruppe True 
+      (0, 3, 6, 1, 4, 7, 2, 5, 8) Ordnung 2 in Gram-Gruppe True = Tausch a<->b
+      (0, 3, 6, 2, 5, 8, 1, 4, 7) Ordnung 4 in Gram-Gruppe True 
+      (0, 6, 3, 1, 7, 4, 2, 8, 5) Ordnung 4 in Gram-Gruppe True 
+      (0, 6, 3, 2, 8, 5, 1, 7, 4) Ordnung 2 in Gram-Gruppe True 
+   davon Algebra-Automorphismen: 4 (Vorzeichen-Block-Permutationen), verschiedene induzierte Permutationen der 9: [(0, 1, 2, 3, 4, 5, 6, 7, 8), (0, 1, 2, 6, 7, 8, 3, 4, 5), (0, 2, 1, 3, 5, 4, 6, 8, 7), (0, 2, 1, 6, 8, 7, 3, 5, 4)]
+   Tausch a<->b als Block-Permutation (1<->2) (x) 1_8: Abbildung der 9 Kopienraeume (0, 3, 6, 1, 4, 7, 2, 5, 8) ; Algebra-Aut./Anti-Aut.: (np.False_, np.False_) ; Konjugation C32 bildet Kopienraeume ab: (0, 1, 2, 3, 4, 5, 6, 7, 8)
+
+   Zusammenfassung A: Gruppenelemente (von 72) realisiert durch
+      Bibliothek (single): 1 ; orthogonalen Lift Qp (Vorbild: Kopien-Isometrie, NICHT aus dem Turm): 72; Block-Permutationen: 8
+      als HS(5)-Algebra-Automorphismus realisiert (Lift oder Block-Perm.): Permutationen 4 ; Untergruppe erzeugt von Bibliothek+Block-Permutationen: 8
+
+--- A4. Bahnen der 9 Lepton-Auswahlen unter der Gram-Gruppe (Permutationsanteil)
+   Anzahl Bahnen: 1 ; Groessen: [9]
+   Bahn der Auswahl (0,1,5,8): [(0, 1, 5, 8), (0, 2, 4, 7), (0, 3, 7, 8), (0, 4, 5, 6), (1, 2, 3, 6), (1, 3, 5, 7), (1, 4, 6, 8), (2, 3, 4, 8), (2, 5, 6, 7)]
+   alle 9 Lepton-Auswahlen liegen in einer Bahn: True
+   zum Vergleich Bahnen aller 126 Viererauswahlen: Groessen [9, 9, 36, 36, 36]
+   Auswahl (0, 1, 5, 8): c-Paare [[0, 1], [5, 8]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 1, 3, 2), (1, 0, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (2, 3, 1, 0), (3, 2, 0, 1), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (0, 2, 4, 7): c-Paare [[0, 2], [4, 7]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 1, 3, 2), (1, 0, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (2, 3, 1, 0), (3, 2, 0, 1), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (0, 3, 7, 8): c-Paare [[0, 3], [7, 8]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 1, 3, 2), (1, 0, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (2, 3, 1, 0), (3, 2, 0, 1), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (0, 4, 5, 6): c-Paare [[0, 6], [4, 5]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 2, 1, 3), (1, 0, 3, 2), (1, 3, 0, 2), (2, 0, 3, 1), (2, 3, 0, 1), (3, 1, 2, 0), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (1, 2, 3, 6): c-Paare [[1, 2], [3, 6]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 1, 3, 2), (1, 0, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (2, 3, 1, 0), (3, 2, 0, 1), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (1, 3, 5, 7): c-Paare [[1, 7], [3, 5]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 2, 1, 3), (1, 0, 3, 2), (1, 3, 0, 2), (2, 0, 3, 1), (2, 3, 0, 1), (3, 1, 2, 0), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (1, 4, 6, 8): c-Paare [[1, 4], [6, 8]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 1, 3, 2), (1, 0, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (2, 3, 1, 0), (3, 2, 0, 1), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (2, 3, 4, 8): c-Paare [[2, 8], [3, 4]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 2, 1, 3), (1, 0, 3, 2), (1, 3, 0, 2), (2, 0, 3, 1), (2, 3, 0, 1), (3, 1, 2, 0), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Auswahl (2, 5, 6, 7): c-Paare [[2, 5], [6, 7]]; Stabilisator (Menge) Ordnung 8; induzierte Gruppe auf den 4 Kopien Ordnung 8 (Elemente [(0, 1, 2, 3), (0, 1, 3, 2), (1, 0, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (2, 3, 1, 0), (3, 2, 0, 1), (3, 2, 1, 0)]); Gram-Symmetriegruppe der 4x4 (Perm.) Ordnung 8; Kreuztausch (Paarung verletzt): nein
+   Hinweis: Eine Permutation, die die c-Paarung {c=+1},{c=-1} erhaelt, liegt in D4 (Ordnung 8); Kreuztausch := induzierte Permutation ausserhalb von D4.
+
+=== B. Alle 126 Viererauswahlen: Kopplungsmuster der 4x4-Gram ===
+Muster mit Vorzeichen (sortierte 6 Nebendiagonalen: Anzahl Auswahlen):
+   (-0.5, -0.5, -0.5, -0.5, 0.25, 0.25) 45 Bsp. (0, 1, 2, 3) (Lepton-Auswahlen darunter: 0)
+   (-0.5, -0.5, 0.25, 0.25, 0.25, 0.25) 45 Bsp. (0, 1, 3, 8) (Lepton-Auswahlen darunter: 9)
+   (-0.5, -0.5, -0.5, 0.25, 0.25, 0.25) 36 Bsp. (0, 1, 3, 5) (Lepton-Auswahlen darunter: 0)
+Muster im Betrag:
+   (0.25, 0.25, 0.5, 0.5, 0.5, 0.5) 45
+   (0.25, 0.25, 0.25, 0.25, 0.5, 0.5) 45
+   (0.25, 0.25, 0.25, 0.5, 0.5, 0.5) 36
+Auswahlen mit allen 6 Nebendiagonalen gleich (mit Vorzeichen): 0 []
+Auswahlen mit allen Nebendiagonalen gleich im Betrag: 0 []
+Auswahlen mit gleichen Nebendiagonalen nach beliebigen Vorzeichenwechseln der Kopien: 0 []
+Lepton-Gram (Sektor q=0 und q=1) der 126 Auswahlen: Muster der Nebendiagonalen (sortiert):
+   Sektor q=0.0: {(0.25, 0.25, 0.25, 0.25, 0.625, 0.625): 45, (0.25, 0.25, 0.25, 0.625, 0.625, 0.625): 36, (0.25, 0.25, 0.625, 0.625, 0.625, 0.625): 45} ; gleiche Nebendiagonale: 0 []
+   Sektor q=1.0: {(0.25, 0.25, 0.25, 0.25, 0.625, 0.625): 45, (0.25, 0.25, 0.25, 0.625, 0.625, 0.625): 36, (0.25, 0.25, 0.625, 0.625, 0.625, 0.625): 45} ; gleiche Nebendiagonale: 0 []
+
+=== C(i). Bibliotheksoperatoren, die die 4 Kopienraeume einer Lepton-Auswahl auf sich abbilden (Hauptwinkel < 1e-9, injektiv, nicht notwendig normtreu) ===
+
+-- Auswahl (0, 1, 5, 8); c-Paare [[0, 1], [5, 8]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [-0.    0.75  0.75  2.5 ] Gram q=0 off(0,1)/(0,2) 0.2500/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (0, 2, 4, 7); c-Paare [[0, 2], [4, 7]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [0.   0.75 0.75 2.5 ] Gram q=0 off(0,1)/(0,2) 0.2500/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (0, 3, 7, 8); c-Paare [[0, 3], [7, 8]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [-0.    0.75  0.75  2.5 ] Gram q=0 off(0,1)/(0,2) 0.2500/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (0, 4, 5, 6); c-Paare [[0, 6], [4, 5]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [0.   0.75 0.75 2.5 ] Gram q=0 off(0,1)/(0,2) 0.6250/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (1, 2, 3, 6); c-Paare [[1, 2], [3, 6]]
+   Operatoren insgesamt: 237; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 237 Operatoren (237 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [0.   0.75 0.75 2.5 ] Gram q=0 off(0,1)/(0,2) 0.2500/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (1, 3, 5, 7); c-Paare [[1, 7], [3, 5]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [-0.    0.75  0.75  2.5 ] Gram q=0 off(0,1)/(0,2) 0.6250/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (1, 4, 6, 8); c-Paare [[1, 4], [6, 8]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [-0.    0.75  0.75  2.5 ] Gram q=0 off(0,1)/(0,2) 0.2500/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (2, 3, 4, 8); c-Paare [[2, 8], [3, 4]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [-0.    0.75  0.75  2.5 ] Gram q=0 off(0,1)/(0,2) 0.6250/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+-- Auswahl (2, 5, 6, 7); c-Paare [[2, 5], [6, 7]]
+   Operatoren insgesamt: 230; verschiedene induzierte Permutationen: 1
+   induzierte Perm (Positionen) (0, 1, 2, 3): 230 Operatoren (230 orthogonal); Kreuztausch: nein; Bsp. Id; Gram q=0 EW [-0.    0.75  0.75  2.5 ] Gram q=0 off(0,1)/(0,2) 0.2500/0.6250 (a=0.500, b=0.500, Rest 0.6124)
+
+Irgendein Kreuztausch (C(i), Bibliothek, alle 9 Auswahlen): nein
+
+=== C(ii). Bildraum der 9 Kopien ===
+9x9 Gram VS VS^T: Rang 4 ; Spektrum [-0.    0.    0.    0.    0.    2.25  2.25  2.25  2.25] (9/4 = (3/2)^2 vierfach, 0 fuenffach)
+Bildraum R^4 unter der Gram-Gruppe (Ordnung 72; Darstellung Qp): <chi,chi> = 1.0 (1 = irreduzibel) ; Kommutantdimension 1.0
+Untergruppe S3xS3 (erhaelt a-Zeilen, Ordnung 36): <chi,chi> = 1.0000
+Gram ist (9/4) mal Projektor -> jede ONB des Bildraums ist Eigenbasis; 'natuerliche' Kandidaten:
+Untergruppen H=<x,y> (Anzahl verschiedene): 111; Bahn eines H-fixierten Vektors (bis auf Vorzeichen) mit <= 4 Elementen:
+   Anzahl Klassen (|H|, dim Fix, Bahngroesse) mit Bahngroesse <= 4: 0 (0 = es gibt keinen Vektor mit Bahn <= 4 unter irgendeiner erzeugten Untergruppe)
+   Bahngroessen aller H-fixierten Vektoren (generisch) nur Klassen: []
+S4-gleiche Kopplung (alle 6 Nebendiagonalen gleich im Betrag) unter Bahnen der Groesse 4: False
+Lepton-Auswahl (0,1,5,8): Gram der v_k (4x4) EW [-0.   1.   1.5  1.5] ; Eigenvektoren (Spalten; Kopplung zwischen Eigenmoden = 0):
+[[ 0.5   -0.5    0.658  0.259]
+ [ 0.5   -0.5   -0.658 -0.259]
+ [-0.5   -0.5   -0.259  0.658]
+ [-0.5   -0.5    0.259 -0.658]]
+   Rang der 4 v_k in R^4: 3 ; Gram-Eigenbasis-Moden u_j = sum_k Uq[k,j] v_k: Gram der Moden = [[0.0, 0.0, 0.0, -0.0], [0.0, 1.0, 0.0, -0.0], [0.0, 0.0, 1.5, 0.0], [-0.0, -0.0, 0.0, 1.5]]
+   Zeilen-/Spaltensummen sum_b v_(a,b) bzw. sum_a v_(a,b) (Betrag): [0. 0. 0. 0. 0. 0.] (null: sum_t f_t = 0)
+   Gram der auf den Bildraum projizierten Standardvektoren P e_k = (4/9)... : [-0.5, 0.25, 1.0] (Eintraege x 9/4 = Gram-Werte 1, -1/2, 1/4: gleiche 9 Kopien)
+
+=== C(iii). Summe der Lepton-Grams ueber die Bahn der 9 Auswahlen in gemeinsamer Indizierung ===
+Sektor q=0.0: Referenz-Gram (0, 1, 5, 8): Nebendiag (0,1)/(0,2)/(2,3): 0.2500/0.6250/0.2500; a=0.5000, b=0.5000, ||Rest||=0.612372
+   (1) Mittel ueber alle 72 Gruppenelemente (Bild g(ref) in Indizierung g(ref_i)): a=0.5000, b=0.5000, ||Rest||=0.612372, Rest = D4-Rest unveraendert: True; Bahn-Auswahlen je {8} Mal
+   (2) Summe ueber die 9 Auswahlen, zufaellige Nebenklassenwahl (Versuch 0): Summe a=4.5000, b=4.5000, ||Rest||=5.511352; Summe/9 == Referenz: True
+   (2) Summe ueber die 9 Auswahlen, zufaellige Nebenklassenwahl (Versuch 1): Summe a=4.5000, b=4.5000, ||Rest||=5.511352; Summe/9 == Referenz: True
+   (2) Summe ueber die 9 Auswahlen, zufaellige Nebenklassenwahl (Versuch 2): Summe a=4.5000, b=4.5000, ||Rest||=5.511352; Summe/9 == Referenz: True
+   (3) Summe ueber die 9 Auswahlen mit sortierter Indizierung (keine Gruppenkonstruktion): a=4.5000, b=4.5000, ||Rest||=3.181981; Nebendiag-Muster: [3.375, 4.5, 5.625]
+   (4) Kontrolle S4-Mittel (Setzung, kein Bestand): a=0.5000, b=0.5000, ||Rest||=0.000000
+Sektor q=1.0: Referenz-Gram (0, 1, 5, 8): Nebendiag (0,1)/(0,2)/(2,3): 0.2500/0.6250/0.2500; a=0.5000, b=0.5000, ||Rest||=0.612372
+   (1) Mittel ueber alle 72 Gruppenelemente (Bild g(ref) in Indizierung g(ref_i)): a=0.5000, b=0.5000, ||Rest||=0.612372, Rest = D4-Rest unveraendert: True; Bahn-Auswahlen je {8} Mal
+   (2) Summe ueber die 9 Auswahlen, zufaellige Nebenklassenwahl (Versuch 0): Summe a=4.5000, b=4.5000, ||Rest||=5.511352; Summe/9 == Referenz: True
+   (2) Summe ueber die 9 Auswahlen, zufaellige Nebenklassenwahl (Versuch 1): Summe a=4.5000, b=4.5000, ||Rest||=5.511352; Summe/9 == Referenz: True
+   (2) Summe ueber die 9 Auswahlen, zufaellige Nebenklassenwahl (Versuch 2): Summe a=4.5000, b=4.5000, ||Rest||=5.511352; Summe/9 == Referenz: True
+   (3) Summe ueber die 9 Auswahlen mit sortierter Indizierung (keine Gruppenkonstruktion): a=4.5000, b=4.5000, ||Rest||=3.181981; Nebendiag-Muster: [3.375, 4.5, 5.625]
+   (4) Kontrolle S4-Mittel (Setzung, kein Bestand): a=0.5000, b=0.5000, ||Rest||=0.000000
+Kontrolle VS-Gram der Referenz: a,b,Rest = [0.0, 1.0, 1.224745] ; invariant unter Gruppe (alle Bild-Grams in Indizierung g(ref_i) gleich): True
+
+=== D. Tabelle Kandidat x (im Bestand? | Kreuztausch? | S4-gleiche Kopplung? | W-Form a(J4-1)+b*1?) ===
+| Kandidat | im Bestand? | Kreuztausch? | S4-gleiche Kopplung? | W-Form a(J4-1)+b*1? |
+|---|---|---|---|---|
+| A1 Gram-Gruppe der 9 Kopien (Ordnung 72, S3 wr Z2; signiert 144) | Gram ja (VS aus k325); S4 nicht enthalten | nein (Stabilisator-induziert = D4, Ordnung 8) | nein | nein (D4-Rest bleibt) |
+| A2 Turm-/Bibliotheksoperatoren (27647 Stueck) als Kopien-Permutation | ja | nein; nur die Identitaet permutiert die 9 Kopienraeume | nein | nein |
+| A3 Block-Permutationen der 4 CD-Bloecke (u. a. Tausch a<->b) | Block-Permutationen und Tausch a<->b als Matrizen; kein Bibliotheksoperator | nein (8 Elemente, Stabilisator-induziert in D4) | nein | nein |
+| A4 orthogonale Lifts Qp (Isometrie-Fortsetzung, nicht aus dem Turm) | nein (aus der Gram konstruiert) | nein (D4) | nein | nein |
+| B 4er-Auswahlen der 126 | ja | -- | nein (0 von 126, auch nach Vorzeichen) | nein |
+| C(i) Bibliothek auf Kopienraeumen der Lepton-Auswahl | ja | nein (nur Id) | nein | nein |
+| C(ii) Bildraum (Rang 4), Bahnvektoren/Eigenbasen | ja (abgeleitet) | -- | nein (Bildraum irreduzibel, Rang 4; keine Bahn <= 4; Eigenmoden der Lepton-Gram: EW 0, 1, 3/2, 3/2 ohne Kopplung) | nein |
+| C(iii) Summe/Mittel der Lepton-Grams ueber die Bahn | ja | -- | nein: Mittel = Referenz-Gram (D4-Rest) | nein: ||Rest|| unveraendert |
+
