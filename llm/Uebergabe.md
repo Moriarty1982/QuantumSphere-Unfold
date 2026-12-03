@@ -6,6 +6,13 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · H404 (k632) · Claude-Thread „weitermachen“
+
+- **H404** (Vorab-Notiz `Vorab_H404.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/`): Sind S6 („Fluss von G = Zeit“) und S7 („positive Frequenz“) eine einzige Wahl? **Trägt.** Die Positive-Frequenz-Einheit von c·G ist eindeutig (I = sign(c)·R(e₈), Kommutant von G, Python + Wolfram übereinstimmend); alle Gebrauchsstellen von S7 im Bestand hängen an sign(c) bzw. am Zweig; auf der Lösungsfamilie des Flusses fallen positive ∂_t-Frequenz und I = +i zusammen. Berichtigung zur Vorab-Notiz: Vorzeichenkonvention des Bestands (G = −I·H, e^{−iΩt}). **S7 entfällt**, S6 neu gefasst. **Seed-Liste gesunken: 7 Zahlen, 2 Bits, 10 strukturelle Setzungen** (vorher 11; Nummer S7 bleibt als „entfallen“ stehen). Grenze: gilt unter der Abgrenzung „Spektralbedingung = Axiom der Quantenmechanik, kein Eintrag“. Buchführung: README, Seed-Liste (Stand 03.12.2026 nach H404), Wiki (Forschungsstand, Offene-Probleme inkl. aktueller Seed-Stand), PR #656, Issue #17.
+- **Weggabel bei Marc:** (a) Senkung festschreiben, S6/S7 zusammenlegen (Empfehlung); (b) die Spektralbedingung als Eintrag zählen, dann ist S7 nur umbenannt und die Zahl bleibt 11.
+- Nächster Kandidat nach demselben Muster: S5 (Hand L gegen die Uhr R) gegen S6, das ist die verbleibende Spannung aus H401.
+- Nächste Runde v5-r12 soll die Erkundung Seed-Liste und H404 aufnehmen. Nächste freie Nummern H405, k633.
+
 ## 03.12.2026 · Runde v5-r11 eingebaut · Claude-Thread „Anhalten, Runde v5-r11“
 
 - **Runde v5-r11** (H393–H403, Strang W von Marc angehalten, Entscheidung 03.12.2026): Rundentext in `sources/research/parts/v5-research-layers.tex`, Label `sec:v5-r11-w-strand-halted`, Ordner `notes/research/v5_r11_w_strang_angehalten/` (README, `rounds/v5_r11_round.tex`), Eintrag in `qam/editions/v5_research_notes.json`. Elf Theoremlets r11.1–r11.11: widerlegt H393, H398, H399, H402; trägt teilweise H394–H397, H400, H401, H403; trägt keiner.
