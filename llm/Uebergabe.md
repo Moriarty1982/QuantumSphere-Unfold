@@ -1,5 +1,17 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H381 (k609) · Claude-Thread „weitermachen“
+
+- PR #628 (OP5-Erkundungen Vektortorsion und drei Sondenmoden aus dem lokalen Klon, dazu H381-Vorab) vom Autor gemergt.
+- Ziel des Autors: „Setze die Arbeit an W und OP5 fort“ (Karte nach H380 damit erledigt; Strang „Grund für 45°“ nicht weiter).
+- **H381** (Vorab 3329c49): Legt die Drei-Moden-Koframe (#628) die Diagonalenergie ε = 2g der dritten Sonde des W-Vermittlers (#627) fest?
+  **Widerlegt.** d entkoppelt, J = ¼(P_s − P_d); zulässige ε (J > 0 auf dem Zweig) ohne Auszeichnung von 2g; Nullmode ε(g + F/4) = 2g² nur
+  im Grenzwert t → ∞ (Rückwirkung abgeklungen); V_t = 0, ä = 0, Max J zeichnen 2g nicht aus; adiabatische Mitführung bei keinem ε. Seed-Liste
+  gleich. Rechnung k609 Python und Gegenprobe k609b Wolfram (Sonnet). Ordner `hilbert_shift_felder_2026_11_24/w_nullmode_koframe_h381/`.
+- Weggabel beim Autor: (a) anhalten, H379–H381 und Erkundungen #626–#628 als Runde v5-r09 (Empfehlung) / (b) triadische Austauschslots des
+  Companion-OP5-Blocks auf die gleich gekoppelte Reduktion abbilden / (c) gemeinsame Mehrkern-Ablesung aus einer Feld-Bilinearform.
+- Artikel: Preprint und OOTF auf Stand v5-r08; H379–H381 kommen mit v5-r09. Nächste freie Nummern H382, k610, Runde v5-r09.
+
 ## 03.12.2026 · OP5-Sonden-Koframe (ChatGPT-Arbeit nachgetragen, Claude-Thread „weitermachen“)
 
 - Zwei ChatGPT/Codex-Erkundungen lagen nur ungetrackt im lokalen Klon und sind jetzt im Repo: `analysis/OP5_Vector_Torsion_Field_Equation.md` (Auslese e^a = DX^a: antisymmetrische Torsion erzwingt ä = 0; Vektortorsion braucht V_t = 1/t − H; räumliche Koframe-Gleichung Π_Sonden − ρ_vac = 1/(κt²)) und `analysis/OP5_Triadic_Sonde_Field_Equation.md` (zwei Dirac-Sonden scheiden aus, X⁰ = 0; drei Moden geben ein lokales beschleunigtes Beispiel, a³t beschränkt). Python-Ausgaben in der Cloud reproduziert (nur Zeilenenden verschieden). Erkundungen ohne H-, k- oder Rundennummer; Seed-Liste gleich, OP5 offen.
