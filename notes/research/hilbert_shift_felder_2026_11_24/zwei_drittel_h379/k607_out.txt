@@ -1,0 +1,23 @@
+k607 (H379), Wolfram-Cloud-Kern, 03.12.2026, ein Aufruf (Skript k607_zwei_drittel.wl).
+Warnung des Kerns (nur lokale Namen, kein Fehler): Symbol::undefined2: Global symbols "Kof, Kof, Kof" are undefined.
+
+A1 N = 3 (d = 2): Rahmen, lambda = d/N, K(r), tan^2 theta(r), K bei tan theta = 1 = {{{3/2, 0}, {0, 3/2}}, 2/3, (2 + r^2)/6, r^2/2, 2/3}
+A1 N = 4 (d = 2): Rahmen, lambda = d/N, K(r), tan^2 theta(r), K bei tan theta = 1 = {{{2, 0}, {0, 2}}, 1/2, (2 + r^2)/8, r^2/2, 1/2}
+A1 N = 5 (d = 2): Rahmen, lambda = d/N, K(r), tan^2 theta(r), K bei tan theta = 1 = {{{5/2, 0}, {0, 5/2}}, 2/5, (2 + r^2)/10, r^2/2, 2/5}
+A1 N = 6 (d = 2): Rahmen, lambda = d/N, K(r), tan^2 theta(r), K bei tan theta = 1 = {{{3, 0}, {0, 3}}, 1/3, (2 + r^2)/12, r^2/2, 1/3}
+A1 N = 7 (d = 2): Rahmen, lambda = d/N, K(r), tan^2 theta(r), K bei tan theta = 1 = {{{4 - Cos[Pi/7] - Sin[Pi/14] + Sin[(3*Pi)/14], 0}, {0, 4*Cos[Pi/14]^2*(3 - 3*Cos[Pi/7] + Sin[(3*Pi)/14])}}, 2/7, (2 + r^2)/14, r^2/2, 2/7}
+   [Rahmen fuer N = 7 nicht vereinfacht; numerisch beide Eintraege 3.5 = 7/2 (Python-Kontrolle)]
+A1 N = 8 (d = 2): Rahmen, lambda = d/N, K(r), tan^2 theta(r), K bei tan theta = 1 = {{{4, 0}, {0, 4}}, 1/4, (2 + r^2)/16, r^2/2, 1/4}
+A2 d = 2, N = 3: Rahmen = (N/d) Id?, lambda = d/N, K(r), tan^2 theta(r), r bei 45 Grad, K dort, K - lambda = {True, 2/3, (2 + r^2)/6, r^2/2, Sqrt[2], 2/3, 0}
+A2 d = 3, N = 4: Rahmen = (N/d) Id?, lambda = d/N, K(r), tan^2 theta(r), r bei 45 Grad, K dort, K - lambda = {True, 3/4, (3 + r^2)/12, r^2/3, Sqrt[3], 1/2, -1/4}
+A2 d = 4, N = 5: Rahmen = (N/d) Id?, lambda = d/N, K(r), tan^2 theta(r), r bei 45 Grad, K dort, K - lambda = {True, 4/5, (4 + r^2)/20, r^2/4, 2, 2/5, -2/5}
+A2 d = 5, N = 6: Rahmen = (N/d) Id?, lambda = d/N, K(r), tan^2 theta(r), r bei 45 Grad, K dort, K - lambda = {True, 5/6, (5 + r^2)/30, r^2/5, Sqrt[5], 1/3, -1/2}
+B1 Kopien-Basis f_k orthonormal? f.f^T = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}
+B1 Dublettanteil je f_k (= lambda?) = {2/3, 2/3, 2/3}
+B1 Dublettanteil des Wurzelvektors bei 45 Grad (Kernanteil gleich Dublettanteil) = 1/2
+B2 K = lambda <=> 1/(N cos^2 theta) = d/N <=> cos^2 theta = {{c2 -> d^(-1)}}
+B2 fuer d = 2: theta in Grad = 45
+B2 Gegenbeispiele: bei theta = 45 Grad ist K - lambda = (2 - d)/N, fuer d = 2..5 und N = d + 1 = {0, -1/4, -2/5, -1/2}
+B3 |F|^2 bei 45 Grad (Einheits-Kern + Einheits-Richtung) und Rahmenkonstante N/d = {2, 3/2}
+B3 Der Faktor 1/Sqrt[2] in (F/Sqrt[2])^3 = -1 ist die Norm des 45-Grad-Vektors, 2/3 = 1/(N/d) der Kehrwert der Rahmenkonstante; gleich? = False
+C lambda_rueck - K_rueck und z = {0.041635540000000026, 0.05610000023000356, 0.7421664853707503}

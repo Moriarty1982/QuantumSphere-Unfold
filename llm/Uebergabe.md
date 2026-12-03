@@ -7,7 +7,9 @@
 - H378 gemergt (PR #622, 1591dcd); Issues #11 (OP4) und #17 kommentiert.
 - **Runde v5-r08** (H377, H378): Schicht `sec:v5-r08-flow-branch-position` in `v5-research-layers.tex`, Ordner `notes/research/v5_r08_wandfluss_zweig/`, Eintrag in `qam/editions/v5_research_notes.json`, Wiki (8 Seiten), AGENTS.md (nächste Runde v5-r09). Lokaler Bau 1769 Seiten, 0 Overfull, 0 Fehler; Guard-Linter nur „W_all“ am Wort „wall“ (5). Runde gemergt (PR #623, 02e69eb); Issues #10, #11, #17 kommentiert.
 - **Artikel auf v5-r08:** Preprint (Entwurf nach 0.8.0, 104 S.) und „One Object, Three Frames“ (Entwurf nach 1.5.0, 80 S.); H377 in Kap. β (OOTF 06-beta, Preprint 5.4), H378 bei der Lage (OOTF 04-particles, Preprint 5.10), Änderungsanhänge, Bibliografie `layerv5r08`.
-- Nächste freie Nummern H379, k607, Runde v5-r09.
+- Autor „weiter“ und Karte „H379: λ = ⅔ gleich K = ⅔?“ → **H379** (k607): **trägt teilweise.** λ = d/N (Rahmen), K = 1/(N cos²θ); in der Ebene bei 45° K = λ = 2/N für jedes N, im Simplex d ≥ 3 nicht; K = λ ⇔ θ = 45° (= Z2). Brücken (Dublettanteil der Kopien-Basis ⅔ gegen ½, 1/√2 aus H290) tragen nicht. Seed-Liste gleich.
+- PR #624 (Artikel auf v5-r08, dazu H379) wartet auf Freigabe zum Merge (keine CI für reine Artikeländerungen).
+- Nächste freie Nummern H380, k608, Runde v5-r09.
 
 ## 02.12.2026, nachts (2) · H377 (k605) · Claude-Thread „weitermachen“
 
