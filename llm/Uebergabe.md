@@ -8,9 +8,14 @@
   **Widerlegt.** d entkoppelt, J = ¼(P_s − P_d); zulässige ε (J > 0 auf dem Zweig) ohne Auszeichnung von 2g; Nullmode ε(g + F/4) = 2g² nur
   im Grenzwert t → ∞ (Rückwirkung abgeklungen); V_t = 0, ä = 0, Max J zeichnen 2g nicht aus; adiabatische Mitführung bei keinem ε. Seed-Liste
   gleich. Rechnung k609 Python und Gegenprobe k609b Wolfram (Sonnet). Ordner `hilbert_shift_felder_2026_11_24/w_nullmode_koframe_h381/`.
-- Weggabel beim Autor: (a) anhalten, H379–H381 und Erkundungen #626–#628 als Runde v5-r09 (Empfehlung) / (b) triadische Austauschslots des
-  Companion-OP5-Blocks auf die gleich gekoppelte Reduktion abbilden / (c) gemeinsame Mehrkern-Ablesung aus einer Feld-Bilinearform.
-- Artikel: Preprint und OOTF auf Stand v5-r08; H379–H381 kommen mit v5-r09. Nächste freie Nummern H382, k610, Runde v5-r09.
+- Autor auf der Karte: „Anhalten, Runde v5-r09“. Strang „W aus OP5-Sonden“ ruht. Offen bleiben als Ausweg: triadische Austauschslots des
+  Companion-OP5-Blocks / gemeinsame Mehrkern-Ablesung aus einer Feld-Bilinearform.
+- **Runde v5-r09** (H379–H381 und die Erkundungen #626–#628): Label `sec:v5-r09-fair-half-quarter-phase` in `v5-research-layers.tex`, Ordner
+  `notes/research/v5_r09_faire_haelfte_viertelphase/`, Eintrag in `qam/editions/v5_research_notes.json`, Wiki (9 Seiten), AGENTS.md (nächste Runde v5-r10).
+  Guard-Linter 0 Treffer. Kein pdflatex im Container, Bau über CI. Register v5.9.0 und Seed-Liste unverändert.
+- **Artikel auf v5-r09:** Preprint (Entwurf nach 0.8.0; 08-tests, 06-geometry, Änderungsanhang, `layerv5r09`) und OOTF (Entwurf nach 1.5.0; Abstract,
+  06-beta, 08-lambda-op5 neuer Unterabschnitt „probe coframe“, 09-open, C-changes). Versionen und DOIs unverändert.
+- Nächste freie Nummern H382, k610, Runde v5-r10.
 
 ## 03.12.2026 · OP5-Sonden-Koframe (ChatGPT-Arbeit nachgetragen, Claude-Thread „weitermachen“)
 

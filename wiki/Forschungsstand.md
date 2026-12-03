@@ -16,6 +16,12 @@ Der Vergleich zerlegt den W-Tauschblock in Summen- und Differenzkanal mit Verhä
 
 Vier feste partielle Tausche um π/6 und eine gemeinsame Ablesung mit zwei ungefilterten HS(0)-Referenzkernen ergeben im markierten Ausgang exakt W=P₊−iP₋. Die Erfolgswahrscheinlichkeit beträgt für jeden Eingang rund 4,85 %. Die gemeinsame Messung erhält den additiven Modellstrom auch im Fehlschlagzweig. Eine alternative Spinablesung mit ganzzahlig gewichteten Paartauschen führt ebenfalls zu W. Die gemeinsame Ablesung und ihre Mehrkern-Kopplung bleiben als Feldoperation offen. OP1 bleibt offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_HC_Viertelphase.md)
 
+### v5-r09: faire Hälfte des Kerns, Viertelphase W und Sonden-Koframe festgeschrieben (03.12.2026)
+Auftrag des Autors vom 03.12.2026 (Karte „Anhalten, Runde v5-r09“): Strang „W aus OP5-Sonden“ ruht. Runde ohne eigene Rechnung, Register v5.9.0 und Seed-Liste unverändert (7 Zahlen, 2 Bits, 11 Setzungen).
+**H379 und H380 (tragen teilweise).** K = ⅔ und λ = ⅔ haben den ebenen Rahmen der Kopien gemeinsam (K = λ = 2/N bei 45°, im Simplex d ≥ 3 nicht); K = λ ⇔ cos²θ = 1/d ist Z2 in anderer Form. K = ⅔ ⇔ Kern fair unter der Zeitumkehr C; reell erzwingt das nur eine zweite Zeitumkehr (T1 aus H322), die Feldregel wählt unter T(a, b) keine. Strang „Grund für 45°“ angehalten.
+**Erkundungen (#626–#628).** W = P₊ − iP₋ bedingt konstruierbar (≈ 4,85 %), Kreuzblock Rang 2 (3:1), ε = 2g ⇔ Nullmode des geraden Blocks; Sonden-Koframe mit V_t = 1/t − H und drei Sondenmoden (a³t beschränkt).
+**H381 (widerlegt).** Die Koframe legt ε = 2g nicht fest. Beide Lücken von W (Diagonalenergie, gemeinsame Mehrkern-Ablesung) bleiben offen; Z2 bleibt gesetzt. [Runde v5-r09](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r09_faire_haelfte_viertelphase/README.md)
+
 ### v5-r08: Wandfluss und Zweig der neutralen Form festgeschrieben (03.12.2026)
 Zustimmung des Autors vom 03.12.2026 („weiter“: Wandbild ruht, H377 in v5-r08; danach H378). Runde ohne eigene Rechnung, Register v5.9.0 und Seed-Liste unverändert.
 **Strang L (H377, widerlegt).** Mit Querimpuls zerfällt der x₈-Fluss in den Kernblock span{1, e₈, e_a, e_{8+a}} (T² = m² + p², Schub) und zwölf Richtungen; null nur bei p = ± i m, dort Raten gleich (η = 0). β = η bleibt gesetzt.
