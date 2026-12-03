@@ -1,0 +1,91 @@
+==============================================================================================================
+H406 (k634): gemeinsamer Ursprung der Gewichte 1:2 in Q und G?  Python (numpy)
+==============================================================================================================
+
+##### TEIL A (nicht blind): Familie alpha L(e) + beta R(e) #####
+O, e = e7: [L,R] = 0.0e+00; L^2 = -1: True; auf span{1,e}: L = R: 0.0e+00; auf e^perp: L = -R: 0.0e+00; Dimensionen 2 und 6
+S, e = e8: [L,R] = 0.0e+00; L^2 = -1: True; auf span{1,e}: L = R: 0.0e+00; auf e^perp: L = -R: 0.0e+00; Dimensionen 2 und 14
+  => Spektrum von alpha L + beta R: +-i(alpha+beta) auf span{1,e}, +-i(alpha-beta) auf e^perp (beide Vorzeichen je halb).
+Raster alpha, beta in [-4,4] Schritt 1/4 (1089 Punkte):
+  Q = 1/2 - (i/6)(aL+bR) auf C(x)O (e7): Spektrum 0,1/3,2/3,1 mit Dimensionen 1,3,3,1 bei (alpha,beta) = [(-2.0, -1.0), (-1.0, -2.0), (1.0, 2.0), (2.0, 1.0)]
+  dasselbe auf C(x)S (e8): Spektrum 0,1/3,2/3,1 mit Dimensionen 1,7,7,1 bei [(-2.0, -1.0), (-1.0, -2.0), (1.0, 2.0), (2.0, 1.0)]
+  Verhaeltnisse alpha:beta der Loesungen (O): ['1/2', '2']  (1/2 = 1:2, 2 = 2:1)
+  Kern:Richtungen von -(aL8+bR8) auf S, Betrag 3:1: 32 Rasterpunkte, alle auf den Geraden beta = 2 alpha oder alpha = 2 beta: True; Verhaeltnisse ['1/2', '2']
+  mit Vorzeichen (c_Kern : c_Richtungen = -3 : +1 wie H267, bezueglich L): alle auf beta = 2 alpha: True; Beispiel G: (a,b) = (1/2, 1) in der Raster-Loesungsmenge: True
+  Schnitt: Q-Loesungen (O) liegen alle in der Kern:Richtungen-Menge: True; die Q-Loesungen sind die Punkte der Geraden mit |alpha+beta| = 3, |alpha-beta| = 1
+  analytisch: {1/2 +- (alpha+beta)/6} = {0,1} -> |alpha+beta| = 3;  {1/2 +- (alpha-beta)/6} = {1/3,2/3} -> |alpha-beta| = 1;  Kern:Richtungen 3:1 -> |alpha+beta| = 3|alpha-beta|.  Q fixiert zusaetzlich die Skala.
+Identitaet Q(e) = 1/2 - (i/3)*(1/2)L(e)(1 + 2 J_e), J_e = L^-1 R (O, e7): Rest 0.0e+00; J_e^2 = 1: True; J_e = +1 auf span{1,e}, -1 auf Komplement: True
+Identitaet Q(e) = 1/2 - (i/3)*(1/2)L(e)(1 + 2 J_e), J_e = L^-1 R (S, e8): Rest 0.0e+00; J_e^2 = 1: True; J_e = +1 auf span{1,e}, -1 auf Komplement: True
+G = -L(e8)(1/2 + J_8): Rest 0.0e+00; Q(e8) - 1/2 = (i/3) G: Rest 0.0e+00
+  Gewicht-Form: (1/2 + J_e) hat die Eigenwerte 3/2 (J = +1) und -1/2 (J = -1): das Betragsverhaeltnis 3:1 steckt in 1/2 + J mit Gewicht 1/2.
+
+##### TEIL A2 (nachtraeglich gefunden, Hilfsrechnung zu B/C): Furey-Leiter N = sum alpha_a^dag alpha_a und Verflechtung [X, L(e_a)] = L(e7 e_a) auf O #####
+e7 e4, e7 e5, e7 e6 = [(3, -1), (2, -1), (1, 1)] (Index, Vorzeichen)
+alpha_a^2 = 0: True; {alpha_a, alpha_b^dag} = delta_ab: True; {alpha_a,alpha_b} = 0: True
+N = 3/2 - (i/2)L(e7) - i R(e7)  (3 Q mit Q aus r35.1(d)): Rest 0.0e+00;  Spektrum N: [0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 3.0]
+Q = N/3 (Leiter aus L allein) gleich Q(e7) = 1/2 - (i/6)L - (i/3)R: Rest 0.0e+00
+O, e = e7: [X, L(e_a)] = L(e7 e_a) (a = 1..6), [X, L(e7)] = 0: Rest 9.5e-15; Kommutant-Dimension 1; antisymmetrischer Anteil der Loesung = -(1/2)L(e7) - R(e7)?  Rest 4.9e+00;  = +(1/2)L(e7)+R(e7)?  Rest 2.1e-15
+  Vorzeichen der antisymmetrischen Loesung: X_O = 1*(1/2 L(e7) + R(e7)); Q(e7) - 1/2 = -(i/3)(1/2 L + R) = -1*(i/3) X_O: Rest 7.0e-16
+  [X_O, alpha_a] = c alpha_a : Eigenoperator-Test [X_O, alpha_a] = c alpha_a: [np.complex128(-1j), np.complex128(-1j), np.complex128(-1j)]
+  Zusammenhang: X_O = c i (N - 3/2) mit c: (1+0j); Rest 2.1e-15
+  Spektrum i*X_O: [-1.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 1.5]  (H288: +-3/2 einfach, +-1/2 dreifach)
+O, e7, Partner e_a e7 (Reihenfolge wie e_(i+8) = e_i e8 auf S): Rest 9.5e-15; antisymmetrischer Anteil = -(1/2)L(e7) - R(e7) (= G-Form): Rest 2.1e-15; Q(e7) - 1/2 = +(i/3) X: Rest 7.0e-16
+O, e7, gespiegelt: [X, R(e_a)] = R(e_a e7) (a = 1..6), [X, R(e7)] = 0: Rest 8.1e-15; antisymmetrischer Anteil = c(L(e7) + R(e7)/2): c = 1.0, Rest 1.8e-15
+Leiter aus R allein: N_R: Rest gegen 3/2 + (i/2)R + i L: 4.9e+00; gegen 3/2 - (i/2)R - iL: 0.0e+00; N_R/3 = Q'_Kc = (3 - iR - 2iL)/6: Rest 0.0e+00
+S, e = e8 (Partner (e_i, e8 e_i) = (e_i, +-e_(i+8)) mit Vorzeichen s aus dem Produkt): 
+  H345-Gleichung [X, L(e_i)] = L(e_(i+8)) (i=1..7), [X, L(e8)] = 0: Rest 2.1e-14; antisymmetrischer Anteil = G: Rest 3.5e-15
+  e8 e_i = [(9, -1), (10, -1), (11, -1), (12, -1), (13, -1), (14, -1), (15, -1)]; e_i e8 = [(9, 1), (10, 1), (11, 1), (12, 1), (13, 1), (14, 1), (15, 1)] (Index, Vorzeichen)
+
+##### TEIL B-Hilfsrechnung: Abbildungen O -> S mit e7 -> e8 #####
+Derivationen von S (Aut(S)-Liealgebra): Dimension 14  (g2: 14)
+Stabilisator-Dimension in Der(S): e7: 8, e8: 14, e15: 8, e1: 8, e9: 8  (Aut(S) = G2 x S3: ein Automorphismus e7 -> e8 verlangte gleiche Stabilisatordimension)
+von e8 und zwei weiteren Basiseinheiten (e_i, e_j) erzeugte Unteralgebra, Dimensionen (Anzahl Paare): {np.int64(4): 7, np.int64(8): 84}; Paare mit Dimension 8: [(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 10), (1, 11), (1, 12), (1, 13)]...
+  Unteralgebra <e8, e1, e2>: Dimension 8, alternativ (30 Zufallsproben): True
+  Unteralgebra <e8, e1, e3>: Dimension 8, alternativ (30 Zufallsproben): True
+  Unteralgebra <e8, e1, e4>: Dimension 8, alternativ (30 Zufallsproben): True
+  Unteralgebra <e8, e1, e5>: Dimension 8, alternativ (30 Zufallsproben): True
+  Unteralgebra <e8, e1, e6>: Dimension 8, alternativ (30 Zufallsproben): True
+  (Zusatz: O_0 = span(e0..e7) enthaelt e8 nicht; e8 liegt in keiner der Basis-Unteralgebren O_0; eine Einbettung O -> S mit e7 -> e8 haette e8 in einer 8-dimensionalen alternativen Unteralgebra.)
+Verdopplungs-Einbettung iota: a -> (a,0): Algebra-Homomorphismus: True; iota(e7) = e7, nicht e8; L_S(iota e7) iota = iota L_O(e7): 0.0e+00; R: 0.0e+00  (Hand erhalten, aber Achse e7)
+a -> (0,a) Homomorphismus: False
+Q(e7) auf C(x)S (volle S-Multiplikation): Spektrum [0.0, 0.333333, 0.666667, 1.0] Dimensionen {0.0: 1, 0.333333: 7, 0.666667: 7, 1.0: 1}; [Q(e7)_S, G] = 1.491; [Q(e8), G] = 0.0e+00; |Q(e7)_S - Q(e8)| = 1.333
+
+
+##### TEIL C(1): Ergebnisse mit Q(e7), die sich aendern, wenn nur Q gespiegelt wird (Q -> Q'_K) und D_theta bleibt, oder umgekehrt #####
+  Q: anomaliefreie J mit ausgewaehlten Ladungen [('+iL', ['0', '2/3']), ('-iL', ['1/3', '1'])]; Tripel je J {'+iL': ('0', '0', '0'), '-iL': ('0', '0', '0'), '+iR': ('3/2', '-1/2', '0'), '-iR': ('-3/2', '1/2', '0')}
+  Q'_K: anomaliefreie J mit ausgewaehlten Ladungen [('+iR', ['1/3', '1']), ('-iR', ['0', '2/3'])]; Tripel je J {'+iL': ('-3/2', '1/2', '0'), '-iL': ('3/2', '-1/2', '0'), '+iR': ('0', '0', '0'), '-iR': ('0', '0', '0')}
+  Q'_Kc: anomaliefreie J mit ausgewaehlten Ladungen [('+iR', ['0', '2/3']), ('-iR', ['1/3', '1'])]; Tripel je J {'+iL': ('3/2', '-1/2', '0'), '-iL': ('-3/2', '1/2', '0'), '+iR': ('0', '0', '0'), '-iR': ('0', '0', '0')}
+  Q_c: anomaliefreie J mit ausgewaehlten Ladungen [('+iL', ['1/3', '1']), ('-iL', ['0', '2/3'])]; Tripel je J {'+iL': ('0', '0', '0'), '-iL': ('0', '0', '0'), '+iR': ('-3/2', '1/2', '0'), '-iR': ('3/2', '-1/2', '0')}
+  Befund C(1a) Anomalie-Auswahl (v5-r01.1): haengt nur an Q und J; D_theta/G kommt in der Rechnung nicht vor. Nur-Q-Spiegelung vertauscht L <-> R in der anomaliefreien J-Wahl (Ladungspaare {0,2/3},{1/3,1} und Koeffizienten bleiben); D_theta-Spiegelung allein aendert nichts.
+  Q: Ladungen/Dimensionen {0.0: 1, 0.333333: 3, 0.666667: 3, 1.0: 1} (Ladungen der Generation 0,1/3,2/3,1 mit 1,3,3,1 bleiben)
+  Q'_K: Ladungen/Dimensionen {0.0: 1, 0.333333: 3, 0.666667: 3, 1.0: 1} (Ladungen der Generation 0,1/3,2/3,1 mit 1,3,3,1 bleiben)
+  Q'_Kc: Ladungen/Dimensionen {0.0: 1, 0.333333: 3, 0.666667: 3, 1.0: 1} (Ladungen der Generation 0,1/3,2/3,1 mit 1,3,3,1 bleiben)
+  Q_c: Ladungen/Dimensionen {0.0: 1, 0.333333: 3, 0.666667: 3, 1.0: 1} (Ladungen der Generation 0,1/3,2/3,1 mit 1,3,3,1 bleiben)
+Rechnungen, in denen Q(e7) (auf S) und D_theta/G beide vorkommen:
+  [Q(e7)_S, G] = 1.491; Q - 1/2 = (i/3)*G ? Rest 1.33
+  [Q(e7)_S, KGK] = 1.106; Q - 1/2 = (i/3)*KGK ? Rest 1.33
+  [Q'_K(e7)_S = K Q K, G] = 1.106; Q - 1/2 = (i/3)*G ? Rest 1.33
+  [Q'_K(e7)_S = K Q K, KGK] = 1.491; Q - 1/2 = (i/3)*KGK ? Rest 1.33
+  => mit Q(e7) auf S gibt es keine Identitaet mit G; die einzige Q-G-Identitaet ist die H334-Identitaet mit Q(e8) (nicht der Ladungsoperator des Bestands: Q_* = Q^L_{e8}, Q_* != Q(e8), H334 Nachtrag k561c).
+Bestandsladung auf S (r13.1, r65): Q^L_u = P0(1/2 - (i/2)L_u)P0 + (2/3)P3 + (1/3)P3bar; auf H_n nur EINE Hand mit Gewicht 1/2 (nicht 1:2).
+  auf H_n: L(e8) - R(e8), Norm 2.8e+00  (H_n assoziativ, aber L8 und R8 unterscheiden sich auf e7,e15: L = -R auf span(e7,e15)): auf span(1,e8): 0.0e+00, auf span(e7,e15): 0.0e+00
+  Q(e8)|_{H_n} vs Q^L_{e8}|_{H_n}: Q(e8) = 1/2 -(i/6)L-(i/3)R auf H_n: 0.943 Abstand zu 1/2 -(i/2)L8 (Kern: 0, (e7,e15): ungleich)
+
+
+##### TEIL C(2): Ist Q(e7) (O in S) in der von G, L(e8), R(e8) und Bestandsoperatoren erzeugten Algebra? #####
+  Algebra erzeugt von {G, L8, R8}: Dimension 4 (max 256); Dimension je Grad [1, 3, 4, 4]; Mitgliedschaft (Grad, ab dem enthalten): keiner der Operatoren L(e7), R(e7) enthalten
+  Algebra erzeugt von {G, L8, R8, C}: Dimension 8 (max 256); Dimension je Grad [1, 4, 7, 8, 8]; Mitgliedschaft (Grad, ab dem enthalten): keiner der Operatoren L(e7), R(e7) enthalten
+  Algebra erzeugt von {G, L(e_i), i=1..15} (Linkswirkung von D_theta): Dimension 256 (max 256); Dimension je Grad [1, 17, 129, 256, 256]; Mitgliedschaft (Grad, ab dem enthalten): {'L(e7)': 1, 'R(e7)': 2, 'Q(e7)_S real: L+2R': 2}
+  Algebra erzeugt von {KGK, R(e_i), i=1..15} (Spiegel: Rechtswirkung): Dimension 256 (max 256); Dimension je Grad [1, 17, 129, 256, 256]; Mitgliedschaft (Grad, ab dem enthalten): {'R(e7)': 1, 'L(e7)': 2, 'Q(e7)_S real: L+2R': 2}
+  Algebra erzeugt von {G, R(e_i), i=1..15} (gemischt): Dimension 256 (max 256); Dimension je Grad [1, 17, 129, 256, 256]; Mitgliedschaft (Grad, ab dem enthalten): {'R(e7)': 1, 'L(e7)': 2, 'Q(e7)_S real: L+2R': 2}
+  Algebra erzeugt von {L(e_i), i=1..15} (nur links, ohne G): Dimension 256 (max 256); Dimension je Grad [1, 16, 114, 256, 256]; Mitgliedschaft (Grad, ab dem enthalten): {'L(e7)': 1, 'R(e7)': 2, 'Q(e7)_S real: L+2R': 2}
+  Algebra erzeugt von {R(e_i), i=1..15} (nur rechts): Dimension 256 (max 256); Dimension je Grad [1, 16, 114, 256, 256]; Mitgliedschaft (Grad, ab dem enthalten): {'R(e7)': 1, 'L(e7)': 2, 'Q(e7)_S real: L+2R': 2}
+  O: Algebra erzeugt von {L(e_i), i=1..7} auf O: Dimension 64 (max 64), je Grad [1, 8, 29, 64, 64], Mitgliedschaft {'L(e7)': 1, 'R(e7)': 2, 'X_O': 2}
+  O: Algebra erzeugt von {L(e_i), i=1..6} (ohne e7): Dimension 64 (max 64), je Grad [1, 7, 22, 42, 57, 63, 64, 64], Mitgliedschaft {'X_O': 2, 'L(e7)': 6, 'R(e7)': 6}
+  O: Algebra erzeugt von {R(e_i), i=1..7} auf O: Dimension 64 (max 64), je Grad [1, 8, 29, 64, 64], Mitgliedschaft {'R(e7)': 1, 'L(e7)': 2, 'X_O': 2}
+  O: Algebra erzeugt von {X_O} allein (X_O = +-(L7/2 + R7)): Dimension 4 (max 64), je Grad [1, 2, 3, 4, 4], Mitgliedschaft {'X_O': 1, 'L(e7)': 3, 'R(e7)': 3}
+R(e7) = Linearkombination der Worte vom Grad <= 2 in L(e_i) (i=1..7) auf O: Rest 1.7e-15; (O: L(e_i) bilden Cl_(0,7), L1..L7 = +-1, jedes Wort Grad >=4 ist ein Wort Grad <= 3)
+  => Auf O ist R(e7) ein Polynom in den L(e_i): die Hand von Q(e7) ist ueber diese Polynome nicht festgelegt (Q = N/3 aus L allein, A2).
+
+##### TEIL D: Tabelle siehe k634_katalog.md Teil D; die Rechnungen oben liefern die Eintraege (kein Urteil) #####
+Ende k634.
