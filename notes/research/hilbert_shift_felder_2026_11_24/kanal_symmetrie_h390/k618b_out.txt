@@ -1,0 +1,54 @@
+Ausgabe der Wolfram-Auswertung (WolframLanguageEvaluator, drei Aufrufe: Teil 1, Teil 2, Teil 3 von k618b_gegenprobe.wl); Print-Ausgaben, Zeilenumbrueche der Formelsatz-Ausgabe zusammengezogen. In Teil 3 sind die 48 einzelnen W4-Zeilen nach Muster zusammengefasst (Einzelzeilen im Lauf identisch zu Python k618_out.txt, Abschnitt S).
+Warnung des Evaluators in allen Teilen: "Symbol::undefined2: Global symbols ... are undefined" (nur Hinweis auf globale Namen, kein Fehler in den Ergebnissen).
+
+--- Teil 1 ---
+W0 Konstruktion exakt: L8^2+1=0 True; R8^2+1=0 True; JB^2=1 True; X^2=1 True; JL^2=1 True; X=JB.JL True; G, L8, R8 antisymmetrisch {True, True, True}
+W0b Kernbloecke: JB={{0, 1}, {1, 0}} X={{0, 1}, {1, 0}} JL={{1, 0}, {0, 1}} G={{0, 3/2}, {-3/2, 0}} L8={{0, -1}, {1, 0}} R8={{0, -1}, {1, 0}}
+W1 J_B / G: [M,A]=0 False; {M,A}=0 True; ||[M,A]||_F = 4 Sqrt[2]; ||{M,A}||_F = 0
+W1 J_B / L8: [M,A]=0 False; {M,A}=0 True; ||[M,A]||_F = 8; ||{M,A}||_F = 0
+W1 J_B / R8: [M,A]=0 False; {M,A}=0 True; ||[M,A]||_F = 8; ||{M,A}||_F = 0
+W1 X / G: [M,A]=0 False; {M,A}=0 True; ||[M,A]||_F = 4 Sqrt[2]; ||{M,A}||_F = 0
+W1 X / L8: [M,A]=0 False; {M,A}=0 True; ||[M,A]||_F = 8; ||{M,A}||_F = 0
+W1 X / R8: [M,A]=0 False; {M,A}=0 True; ||[M,A]||_F = 8; ||{M,A}||_F = 0
+W1 J_L / G: [M,A]=0 True; {M,A}=0 False; ||[M,A]||_F = 0; ||{M,A}||_F = 4 Sqrt[2]
+W1 J_L / L8: [M,A]=0 True; {M,A}=0 False; ||[M,A]||_F = 0; ||{M,A}||_F = 8
+W1 J_L / R8: [M,A]=0 True; {M,A}=0 False; ||[M,A]||_F = 0; ||{M,A}||_F = 8
+W1b J_B: Rang von {[M,L8],[M,R8]} = 2 -> Nullraum der Erzeuger a L8 + b R8 hat Dimension 0
+W1b X: Rang von {[M,L8],[M,R8]} = 2 -> Nullraum der Erzeuger a L8 + b R8 hat Dimension 0
+W1b J_L: Rang von {[M,L8],[M,R8]} = 0 -> Nullraum der Erzeuger a L8 + b R8 hat Dimension 2
+W1c Spuren: J_B 0, X 0, J_L -12 -> Eigenraeume (+1,-1): J_B {8, 8}, J_L {2, 14}
+
+--- Teil 2 ---
+W2 Kontrolle e^{tG}: UG(0)=1: True; d/dt UG = G UG: True
+W2 Orthogonal: {True, True, True}
+W2 Kern e^{tG}: {{Cos[3t/2], Sin[3t/2]}, {-Sin[3t/2], Cos[3t/2]}}; e^{aL8}: {{Cos[a], -Sin[a]}, {Sin[a], Cos[a]}}; e^{aR8}: {{Cos[a], -Sin[a]}, {Sin[a], Cos[a]}}
+W2 e^{tG}^T J_B e^{tG} == J_B e^{2tG}: True; invariant: False
+W2 e^{tG}^T X e^{tG} == X e^{2tG}: True; invariant: False
+W2 e^{tG}^T J_L e^{tG} == J_L e^{2tG}: False; invariant: True
+W2 e^{aL8}^T J_B e^{aL8} == J_B e^{2aL8}: True; invariant: False
+W2 e^{aL8}^T X e^{aL8} == X e^{2aL8}: True; invariant: False
+W2 e^{aL8}^T J_L e^{aL8} == J_L e^{2aL8}: False; invariant: True
+W2 e^{aR8}^T J_B e^{aR8} == J_B e^{2aR8}: True; invariant: False
+W2 e^{aR8}^T X e^{aR8} == X e^{2aR8}: True; invariant: False
+W2 e^{aR8}^T J_L e^{aR8} == J_L e^{2aR8}: False; invariant: True
+W2 Kern e^{tG}^T J_B e^{tG} = {{-Sin[3 t], Cos[3 t]}, {Cos[3 t], Sin[3 t]}}
+W2 Kern e^{tG}^T J_L e^{tG} = {{1, 0}, {0, 1}}
+W2 Kern e^{aL8}^T J_B e^{aL8} = {{Sin[2 a], Cos[2 a]}, {Cos[2 a], -2 Cos[a] Sin[a]}}
+W2 Kern e^{aL8}^T J_L e^{aL8} = {{1, 0}, {0, 1}}
+W3 Kern e^{tG} == Drehung(-3t/2): True (Winkel pro t = -3/2)
+W3 Kern e^{aL8} == Drehung(+a): True; e^{aR8}: True
+W3 z(t) = {(Cos[3t/2] + Sin[3t/2])/Sqrt[2], (Cos[3t/2] - Sin[3t/2])/Sqrt[2]}
+W3 <z,J_B z> = Cos[3 t]; <J_B>^2 = Cos[3 t]^2; <X> = Cos[3 t]; <J_L> = 1; <C_B> = Cos[3t/2]^2
+W3 d/dt <J_B>^2 = -3 Sin[6 t]; d/dt <J_L> = 0
+W3 e^{aL8} z0: <J_B> = Cos[2 a]; <J_L> = 1
+W3 Periode: Kern e^{tG} bei t=2Pi/3: {{-1, 0}, {0, -1}}; <J_B>^2 bei t=Pi/3: 1; bei t=Pi/6: 0
+W3b Auf S: e^{tG}=1 bei t=2Pi/3: False; t=2Pi: False; t=4Pi: True (Eigenwerte von G: {-I/2, I/2, -3I/2, 3I/2})
+(Hinweis: eine Vorlaeufer-Zeile "UG(0)=1: False" bzw. "Auf S ... False" desselben Laufs beruhte auf einem Klammerfehler im Skript (t -> 0 - Id) und wurde in Teil 3 des Laufs korrigiert, siehe oben W2 Kontrolle und W3b.)
+
+--- Teil 3 ---
+W4 Gram-Matrix der Klein-Basis (Spur): {{16,0,0,-12},{0,16,-12,0},{0,-12,16,0},{-12,0,0,16}}; det = 12544
+W4 J_B unter e^{tG} t=1/3: gebrochen    | X: gebrochen | J_L: invariant | C_B: gebrochen | C_L: invariant | C_X: gebrochen
+W4 (dasselbe Muster fuer e^{tG} t=7/5, e^{aL8} a=2/5, e^{aR8} a=2/5): J_B, X, C_B, C_X gebrochen; J_L, C_L invariant
+W4 unter C16: J_B kovariant, Koeff (1,JB,X,JL) = {0,-1,0,0}; X kovariant {0,0,-1,0}; J_L invariant; C_B kovariant {1/2,-1/2,0,0}; C_L invariant; C_X kovariant {1/2,0,-1/2,0}
+W4 unter J_B, X, J_L: alle sechs Kanaele invariant
+FERTIG Teil 3

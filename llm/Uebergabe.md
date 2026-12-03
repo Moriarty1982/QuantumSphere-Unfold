@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H390 (k618) · Claude-Thread „weitermachen“
+
+- **H390** (Vorab a9b885c): Wählt eine Symmetrie der Feldwirkung den Kanal von 𝓗_C in der Klein-Gruppe {J_B, X, J_L}? **Widerlegt.** Der Bestand nennt keine Symmetrie von S, die einseitige (J_B, X) von zweiseitigem Kanal (J_L) trennt, und keine Transformationsregel für 𝓗_C (nur `thm:gauge-invariance`, diskret). Einseitige Kanäle brechen jede stetige Kandidaten-Symmetrie (Fluss, Phase), J_L ist invariant. Z2 über den Kompensator ⇔ Kernphase ohne stetige Symmetrie, Rest t = kπ/3. Seed-Liste gleich. Rechnung k618 Python, Gegenprobe k618b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/kanal_symmetrie_h390/`.
+- Bilanz H386–H390: Die offene Wahl ist ein Bit geblieben und fünfmal umbenannt worden; ⅔ seit H386 nicht mehr angepasst, K = ⅔ gemessen, nicht gesetzt.
+- Weggabel bei Marc: (a) Strang Z2 anhalten, H382–H390 als Runde v5-r10 einbauen (Empfehlung) / (b) prüfen, ob die Restgruppe kπ/3 mit den Kopien (H237) zusammenfällt / (c) zurück zu OP5.
+- Nächste freie Nummern H391, k619. Nächste Runde v5-r10 (soll H382–H390 aufnehmen).
+
 ## 03.12.2026 · H389 (k617) · Claude-Thread „weitermachen“
 
 - **H389** (Vorab 6621ce8): Ist der Kompensator ein einziges Objekt, das sich erst beim Messen als J_B oder L8⁻¹R8 zeigt? **Trägt teilweise.** J_B und L8⁻¹R8 vertauschen exakt und bilden mit X = R8·C eine Klein-Gruppe, J_L = J_B·X. Gleich nur am 45°-Strahl des Kerns (Koide-Punkt, einziger gemeinsamer Fixstrahl); sonst verschieden, die Krümmung trennt sie. Weggabel jetzt: Kanal von 𝓗_C in der Klein-Gruppe. Namensvorschlag: Frame-Tausch links J_B, rechts X, Kern-Projektor J_L, „Kompensator“ für die Familie. Seed-Liste gleich. Rechnung k617 Python, Gegenprobe k617b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/ein_kompensator_messung_h389/`.

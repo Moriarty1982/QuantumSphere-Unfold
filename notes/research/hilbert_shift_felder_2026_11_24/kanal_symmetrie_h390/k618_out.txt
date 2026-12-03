@@ -1,0 +1,176 @@
+Rechnung: reelle 16x16-Matrizen, reelles Skalarprodukt; J_B = L8.C16, X = R8.C16, J_L = L8^-1 R8, G = -L8/2 - R8.
+Konstruktion: ||L8^2+1|| 0.0e+00; ||R8^2+1|| 0.0e+00; ||J_B^2-1|| 0.0e+00; ||X^2-1|| 0.0e+00; ||J_L^2-1|| 0.0e+00; ||X - J_B J_L|| 0.0e+00; ||J_B-J_B^T|| 0.0e+00; ||X-X^T|| 0.0e+00; ||J_L-J_L^T|| 0.0e+00
+G, L8, R8 antisymmetrisch (=> e^{..} orthogonal): 0.0e+00 0.0e+00 0.0e+00
+Kernbloecke (e0,e8): J_B = [[0.0, 1.0], [1.0, 0.0]] X = [[0.0, 1.0], [1.0, 0.0]] J_L = [[1.0, 0.0], [0.0, 1.0]] G = [[-0.0, 1.5], [-1.5, -0.0]] L8 = [[0.0, -1.0], [1.0, 0.0]] R8 = [[0.0, -1.0], [1.0, 0.0]]
+Kern invariant unter G, L8, R8, C16, J_B, X, J_L: [True, True, True, True, True, True, True]
+
+=== Kommutator/Antikommutator (Frobenius-Norm) ===
+                               G                        L8                        R8
+J_B      [,]=5.657e+00 {,}=0.000e+00   [,]=8.000e+00 {,}=0.000e+00   [,]=8.000e+00 {,}=0.000e+00
+X        [,]=5.657e+00 {,}=0.000e+00   [,]=8.000e+00 {,}=0.000e+00   [,]=8.000e+00 {,}=0.000e+00
+J_L      [,]=0.000e+00 {,}=5.657e+00   [,]=0.000e+00 {,}=8.000e+00   [,]=0.000e+00 {,}=8.000e+00
+  J_B / G: ANTIVERTAUSCHT
+  J_B / L8: ANTIVERTAUSCHT
+  J_B / R8: ANTIVERTAUSCHT
+  X / G: ANTIVERTAUSCHT
+  X / L8: ANTIVERTAUSCHT
+  X / R8: ANTIVERTAUSCHT
+  J_L / G: VERTAUSCHT
+  J_L / L8: VERTAUSCHT
+  J_L / R8: VERTAUSCHT
+Stetige Symmetrie des Kanals: Erzeuger A = a L8 + b R8 (enthaelt G), Bedingung [M, A] = 0:
+   J_B: Singulaerwerte [10.583005, 4.0] -> Nullraum (a,b) nur 0: keine stetige Symmetrie in span{L8,R8}
+   X: Singulaerwerte [10.583005, 4.0] -> Nullraum (a,b) nur 0: keine stetige Symmetrie in span{L8,R8}
+   J_L: Singulaerwerte [0.0, 0.0] -> Nullraum (a,b) [[1.0, 0.0], [0.0, 1.0]]
+Dimension der Kommutante in so(16) (alle antisymmetrischen A mit [M,A]=0; Kontrolle, nicht auf die Kandidaten beschraenkt): {'J_B': 56, 'X': 56, 'J_L': 92} (J_B, X: Spur 0, Eigenraeume 8+8: so(8)+so(8) = 56; J_L: Spur  -12.0  -> Eigenraeume 2+14: so(2)+so(14) = 92)
+
+Orthogonalitaet der U: e^{tG} t=0.37: 2.2e-16, e^{tG} t=1.234: 4.6e-16, e^{aL8} a=0.41: 3.7e-17, e^{aR8} a=0.41: 3.7e-17, C16: 0.0e+00, J_B: 0.0e+00, X: 0.0e+00, J_L: 0.0e+00
+
+=== Klassifikation auf S (16x16); Span = reeller Span der Klein-Gruppe {1,J_B,X,J_L} (auf dem Kern: der entsprechenden 2x2-Bloecke, dort 2-dimensional) ===
+  J_B            unter e^{tG} t=0.37  : ||U^T M U - M|| = 2.029e+00; Projektionsrest auf Span = 1.853e+00; Koeff = [-]  => gebrochen
+  J_B            unter e^{tG} t=1.234 : ||U^T M U - M|| = 5.112e+00; Projektionsrest auf Span = 3.611e+00; Koeff = [-]  => gebrochen
+  J_B            unter e^{aL8} a=0.41 : ||U^T M U - M|| = 3.189e+00; Projektionsrest auf Span = 2.925e+00; Koeff = [-]  => gebrochen
+  J_B            unter e^{aR8} a=0.41 : ||U^T M U - M|| = 3.189e+00; Projektionsrest auf Span = 2.925e+00; Koeff = [-]  => gebrochen
+  J_B            unter C16            : ||U^T M U - M|| = 8.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [J_B:-1.0000]  => kovariant
+  J_B            unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [J_B:+1.0000]  => invariant
+  J_B            unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [J_B:+1.0000]  => invariant
+  J_B            unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [J_B:+1.0000]  => invariant
+  X              unter e^{tG} t=0.37  : ||U^T M U - M|| = 2.029e+00; Projektionsrest auf Span = 1.853e+00; Koeff = [-]  => gebrochen
+  X              unter e^{tG} t=1.234 : ||U^T M U - M|| = 5.112e+00; Projektionsrest auf Span = 3.611e+00; Koeff = [-]  => gebrochen
+  X              unter e^{aL8} a=0.41 : ||U^T M U - M|| = 3.189e+00; Projektionsrest auf Span = 2.925e+00; Koeff = [-]  => gebrochen
+  X              unter e^{aR8} a=0.41 : ||U^T M U - M|| = 3.189e+00; Projektionsrest auf Span = 2.925e+00; Koeff = [-]  => gebrochen
+  X              unter C16            : ||U^T M U - M|| = 8.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [X:-1.0000]  => kovariant
+  X              unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [X:+1.0000]  => invariant
+  X              unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [X:+1.0000]  => invariant
+  X              unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 4.441e-16; Koeff = [X:+1.0000]  => invariant
+  J_L            unter e^{tG} t=0.37  : ||U^T M U - M|| = 2.175e-16; Projektionsrest auf Span = 1.027e-15; Koeff = [J_L:+1.0000]  => invariant
+  J_L            unter e^{tG} t=1.234 : ||U^T M U - M|| = 4.646e-16; Projektionsrest auf Span = 7.612e-16; Koeff = [J_L:+1.0000]  => invariant
+  J_L            unter e^{aL8} a=0.41 : ||U^T M U - M|| = 3.676e-17; Projektionsrest auf Span = 1.256e-15; Koeff = [J_L:+1.0000]  => invariant
+  J_L            unter e^{aR8} a=0.41 : ||U^T M U - M|| = 3.676e-17; Projektionsrest auf Span = 1.230e-15; Koeff = [J_L:+1.0000]  => invariant
+  J_L            unter C16            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.256e-15; Koeff = [J_L:+1.0000]  => invariant
+  J_L            unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.256e-15; Koeff = [J_L:+1.0000]  => invariant
+  J_L            unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.256e-15; Koeff = [J_L:+1.0000]  => invariant
+  J_L            unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.256e-15; Koeff = [J_L:+1.0000]  => invariant
+  C_B=(1+J_B)/2  unter e^{tG} t=0.37  : ||U^T M U - M|| = 1.014e+00; Projektionsrest auf Span = 9.267e-01; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter e^{tG} t=1.234 : ||U^T M U - M|| = 2.556e+00; Projektionsrest auf Span = 1.805e+00; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter e^{aL8} a=0.41 : ||U^T M U - M|| = 1.594e+00; Projektionsrest auf Span = 1.462e+00; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter e^{aR8} a=0.41 : ||U^T M U - M|| = 1.594e+00; Projektionsrest auf Span = 1.462e+00; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter C16            : ||U^T M U - M|| = 4.000e+00; Projektionsrest auf Span = 1.790e-15; Koeff = [1:+0.5000; J_B:-0.5000]  => kovariant
+  C_B=(1+J_B)/2  unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.283e-15; Koeff = [1:+0.5000; J_B:+0.5000]  => invariant
+  C_B=(1+J_B)/2  unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.283e-15; Koeff = [1:+0.5000; J_B:+0.5000]  => invariant
+  C_B=(1+J_B)/2  unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.283e-15; Koeff = [1:+0.5000; J_B:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter e^{tG} t=0.37  : ||U^T M U - M|| = 1.684e-16; Projektionsrest auf Span = 1.033e-15; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter e^{tG} t=1.234 : ||U^T M U - M|| = 7.980e-18; Projektionsrest auf Span = 8.685e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter e^{aL8} a=0.41 : ||U^T M U - M|| = 1.300e-17; Projektionsrest auf Span = 8.650e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter e^{aR8} a=0.41 : ||U^T M U - M|| = 1.300e-17; Projektionsrest auf Span = 8.650e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter C16            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 8.742e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 8.742e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 8.742e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 8.742e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_X=(1+X)/2    unter e^{tG} t=0.37  : ||U^T M U - M|| = 1.014e+00; Projektionsrest auf Span = 9.267e-01; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter e^{tG} t=1.234 : ||U^T M U - M|| = 2.556e+00; Projektionsrest auf Span = 1.805e+00; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter e^{aL8} a=0.41 : ||U^T M U - M|| = 1.594e+00; Projektionsrest auf Span = 1.462e+00; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter e^{aR8} a=0.41 : ||U^T M U - M|| = 1.594e+00; Projektionsrest auf Span = 1.462e+00; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter C16            : ||U^T M U - M|| = 4.000e+00; Projektionsrest auf Span = 1.490e-15; Koeff = [1:+0.5000; X:-0.5000]  => kovariant
+  C_X=(1+X)/2    unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.562e-15; Koeff = [1:+0.5000; X:+0.5000]  => invariant
+  C_X=(1+X)/2    unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.562e-15; Koeff = [1:+0.5000; X:+0.5000]  => invariant
+  C_X=(1+X)/2    unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 1.562e-15; Koeff = [1:+0.5000; X:+0.5000]  => invariant
+
+=== Klassifikation auf Kern (2x2, e0,e8); Span = reeller Span der Klein-Gruppe {1,J_B,X,J_L} (auf dem Kern: der entsprechenden 2x2-Bloecke, dort 2-dimensional) ===
+  J_B            unter e^{tG} t=0.37  : ||U^T M U - M|| = 1.490e+00; Projektionsrest auf Span = 1.267e+00; Koeff = [-]  => gebrochen
+  J_B            unter e^{tG} t=1.234 : ||U^T M U - M|| = 2.718e+00; Projektionsrest auf Span = 7.517e-01; Koeff = [-]  => gebrochen
+  J_B            unter e^{aL8} a=0.41 : ||U^T M U - M|| = 1.127e+00; Projektionsrest auf Span = 1.034e+00; Koeff = [-]  => gebrochen
+  J_B            unter e^{aR8} a=0.41 : ||U^T M U - M|| = 1.127e+00; Projektionsrest auf Span = 1.034e+00; Koeff = [-]  => gebrochen
+  J_B            unter C16            : ||U^T M U - M|| = 2.828e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:-0.5000; X:-0.5000]  => kovariant
+  J_B            unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:+0.5000; X:+0.5000]  => invariant
+  J_B            unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:+0.5000; X:+0.5000]  => invariant
+  J_B            unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:+0.5000; X:+0.5000]  => invariant
+  X              unter e^{tG} t=0.37  : ||U^T M U - M|| = 1.490e+00; Projektionsrest auf Span = 1.267e+00; Koeff = [-]  => gebrochen
+  X              unter e^{tG} t=1.234 : ||U^T M U - M|| = 2.718e+00; Projektionsrest auf Span = 7.517e-01; Koeff = [-]  => gebrochen
+  X              unter e^{aL8} a=0.41 : ||U^T M U - M|| = 1.127e+00; Projektionsrest auf Span = 1.034e+00; Koeff = [-]  => gebrochen
+  X              unter e^{aR8} a=0.41 : ||U^T M U - M|| = 1.127e+00; Projektionsrest auf Span = 1.034e+00; Koeff = [-]  => gebrochen
+  X              unter C16            : ||U^T M U - M|| = 2.828e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:-0.5000; X:-0.5000]  => kovariant
+  X              unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:+0.5000; X:+0.5000]  => invariant
+  X              unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:+0.5000; X:+0.5000]  => invariant
+  X              unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 0.000e+00; Koeff = [J_B:+0.5000; X:+0.5000]  => invariant
+  J_L            unter e^{tG} t=0.37  : ||U^T M U - M|| = 1.684e-16; Projektionsrest auf Span = 8.672e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  J_L            unter e^{tG} t=1.234 : ||U^T M U - M|| = 7.980e-18; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  J_L            unter e^{aL8} a=0.41 : ||U^T M U - M|| = 1.300e-17; Projektionsrest auf Span = 6.281e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  J_L            unter e^{aR8} a=0.41 : ||U^T M U - M|| = 1.300e-17; Projektionsrest auf Span = 6.281e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  J_L            unter C16            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  J_L            unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  J_L            unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  J_L            unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_B=(1+J_B)/2  unter e^{tG} t=0.37  : ||U^T M U - M|| = 7.452e-01; Projektionsrest auf Span = 6.334e-01; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter e^{tG} t=1.234 : ||U^T M U - M|| = 1.359e+00; Projektionsrest auf Span = 3.758e-01; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter e^{aL8} a=0.41 : ||U^T M U - M|| = 5.637e-01; Projektionsrest auf Span = 5.170e-01; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter e^{aR8} a=0.41 : ||U^T M U - M|| = 5.637e-01; Projektionsrest auf Span = 5.170e-01; Koeff = [-]  => gebrochen
+  C_B=(1+J_B)/2  unter C16            : ||U^T M U - M|| = 1.414e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:-0.2500; X:-0.2500; J_L:+0.2500]  => kovariant
+  C_B=(1+J_B)/2  unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:+0.2500; X:+0.2500; J_L:+0.2500]  => invariant
+  C_B=(1+J_B)/2  unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:+0.2500; X:+0.2500; J_L:+0.2500]  => invariant
+  C_B=(1+J_B)/2  unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:+0.2500; X:+0.2500; J_L:+0.2500]  => invariant
+  C_L=(1+J_L)/2  unter e^{tG} t=0.37  : ||U^T M U - M|| = 1.684e-16; Projektionsrest auf Span = 8.672e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter e^{tG} t=1.234 : ||U^T M U - M|| = 7.980e-18; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter e^{aL8} a=0.41 : ||U^T M U - M|| = 1.300e-17; Projektionsrest auf Span = 6.281e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter e^{aR8} a=0.41 : ||U^T M U - M|| = 1.300e-17; Projektionsrest auf Span = 6.281e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter C16            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_L=(1+J_L)/2  unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 6.280e-16; Koeff = [1:+0.5000; J_L:+0.5000]  => invariant
+  C_X=(1+X)/2    unter e^{tG} t=0.37  : ||U^T M U - M|| = 7.452e-01; Projektionsrest auf Span = 6.334e-01; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter e^{tG} t=1.234 : ||U^T M U - M|| = 1.359e+00; Projektionsrest auf Span = 3.758e-01; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter e^{aL8} a=0.41 : ||U^T M U - M|| = 5.637e-01; Projektionsrest auf Span = 5.170e-01; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter e^{aR8} a=0.41 : ||U^T M U - M|| = 5.637e-01; Projektionsrest auf Span = 5.170e-01; Koeff = [-]  => gebrochen
+  C_X=(1+X)/2    unter C16            : ||U^T M U - M|| = 1.414e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:-0.2500; X:-0.2500; J_L:+0.2500]  => kovariant
+  C_X=(1+X)/2    unter J_B            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:+0.2500; X:+0.2500; J_L:+0.2500]  => invariant
+  C_X=(1+X)/2    unter X              : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:+0.2500; X:+0.2500; J_L:+0.2500]  => invariant
+  C_X=(1+X)/2    unter J_L            : ||U^T M U - M|| = 0.000e+00; Projektionsrest auf Span = 3.140e-16; Koeff = [1:+0.2500; J_B:+0.2500; X:+0.2500; J_L:+0.2500]  => invariant
+
+=== Tabelle C (Kanal x Symmetrie): S / Kern ===
+Kanal                e^{tG} t=0.37      e^{tG} t=1.234      e^{aL8} a=0.41      e^{aR8} a=0.41                 C16                 J_B                   X                 J_L
+J_B                      gebr/gebr           gebr/gebr           gebr/gebr           gebr/gebr           kova/kova           inva/inva           inva/inva           inva/inva
+X                        gebr/gebr           gebr/gebr           gebr/gebr           gebr/gebr           kova/kova           inva/inva           inva/inva           inva/inva
+J_L                      inva/inva           inva/inva           inva/inva           inva/inva           inva/inva           inva/inva           inva/inva           inva/inva
+C_B=(1+J_B)/2            gebr/gebr           gebr/gebr           gebr/gebr           gebr/gebr           kova/kova           inva/inva           inva/inva           inva/inva
+C_L=(1+J_L)/2            inva/inva           inva/inva           inva/inva           inva/inva           inva/inva           inva/inva           inva/inva           inva/inva
+C_X=(1+X)/2              gebr/gebr           gebr/gebr           gebr/gebr           gebr/gebr           kova/kova           inva/inva           inva/inva           inva/inva
+(inva = invariant, kova = kovariant, gebr = gebrochen)
+
+=== Kern: Wirkung von e^{tG}, e^{aL8}, e^{aR8} als Drehung ===
+  Kernblock G: [[-0.0, 1.5], [-1.5, -0.0]] Eigenwerte [(-0+1.5j), (-0-1.5j)]
+  Kernblock L8: [[0.0, -1.0], [1.0, 0.0]] Eigenwerte [1j, -1j]
+  Kernblock R8: [[0.0, -1.0], [1.0, 0.0]] Eigenwerte [1j, -1j]
+  t = 0.100000: Drehwinkel e^{tG} auf Kern = -8.594367 Grad = -0.150000 rad; Verhaeltnis zu t = -1.500000; det = 1.000000; orthogonal 1.6e-16
+  t = 0.370000: Drehwinkel e^{tG} auf Kern = -31.799158 Grad = -0.555000 rad; Verhaeltnis zu t = -1.500000; det = 1.000000; orthogonal 1.7e-16
+  t = 1.000000: Drehwinkel e^{tG} auf Kern = -85.943669 Grad = -1.500000 rad; Verhaeltnis zu t = -1.500000; det = 1.000000; orthogonal 2.7e-16
+  t = 1.047198: Drehwinkel e^{tG} auf Kern = -90.000000 Grad = -1.570796 rad; Verhaeltnis zu t = -1.500000; det = 1.000000; orthogonal 0.0e+00
+  t = 2.094395: Drehwinkel e^{tG} auf Kern = -180.000000 Grad = -3.141593 rad; Verhaeltnis zu t = -1.500000; det = 1.000000; orthogonal 6.3e-16
+  a = 0.1: Drehwinkel e^{aL8} auf Kern = +0.100000 rad (Verhaeltnis zu a = +1.000000)
+  a = 0.1: Drehwinkel e^{aR8} auf Kern = +0.100000 rad (Verhaeltnis zu a = +1.000000)
+  a = 0.41: Drehwinkel e^{aL8} auf Kern = +0.410000 rad (Verhaeltnis zu a = +1.000000)
+  a = 0.41: Drehwinkel e^{aR8} auf Kern = +0.410000 rad (Verhaeltnis zu a = +1.000000)
+  a = 1.0: Drehwinkel e^{aL8} auf Kern = +1.000000 rad (Verhaeltnis zu a = +1.000000)
+  a = 1.0: Drehwinkel e^{aR8} auf Kern = +1.000000 rad (Verhaeltnis zu a = +1.000000)
+
+Kern: <z,M z> entlang z(t) = e^{tG} z0, z0 = (cos 45, sin 45) (e0,e8-Koordinaten); Quartik-Gewicht <z,J_B z>^2
+   t          theta(t)[Grad]   <J_B>        <J_B>^2      <X>         <J_L>       <C_B>   (analytisch: <J_B> = sin 2theta, theta(t) = 45 Grad - 1.5 t rad)
+    0.00000    +45.0000      +1.000000   1.000000   +1.000000   +1.000000   1.000000
+    0.26180    +22.5000      +0.707107   0.500000   +0.707107   +1.000000   0.853553
+    0.52360     +0.0000      +0.000000   0.000000   +0.000000   +1.000000   0.500000
+    0.78540    -22.5000      -0.707107   0.500000   -0.707107   +1.000000   0.146447
+    1.04720    -45.0000      -1.000000   1.000000   -1.000000   +1.000000   0.000000
+    1.30900    -67.5000      -0.707107   0.500000   -0.707107   +1.000000   0.146447
+    1.57080    -90.0000      -0.000000   0.000000   -0.000000   +1.000000   0.500000
+    1.83260   -112.5000      +0.707107   0.500000   +0.707107   +1.000000   0.853553
+    2.09440   -135.0000      +1.000000   1.000000   +1.000000   +1.000000   1.000000
+   t in [0,10] (2001 Punkte): <J_B>^2 min 0.000000, max 1.000000 -> OSZILLIEREND; <J_L> min 1.000000, max 1.000000 -> konstant
+   Vergleich mit cos^2(3t) (analytisch, falls Rate 3/2 und Start 45): max Abweichung 3.56e-13
+   e^{aL8} z0: <J_B>^2 min 0.000001, max 1.000000 -> OSZILLIEREND; Abweichung von cos^2(2a) (theta -> theta + a): 3.57e-13
+   e^{aR8} z0: <J_B>^2 min 0.000001, max 1.000000 -> OSZILLIEREND
+   Periode von <J_B>^2 unter e^{tG}: pi/3 = 1.047198 (cos^2(3t)); Kern-Drehung e^{tG} ist periodisch mit 2pi/3 = 2.094395: Kern-Block bei t=2pi/3 = [[-1.0, 0.0], [-0.0, -1.0]]
+   Auf S: ||e^{tG} - 1|| bei t = 2.09440: 4.690e+00
+   Auf S: ||e^{tG} - 1|| bei t = 4.18879: 6.481e+00
+   Auf S: ||e^{tG} - 1|| bei t = 6.28319: 8.000e+00
+   Kern-Quartik V_B(theta) = -sin^2(2 theta): Minimum bei 45 Grad; e^{tG} dreht theta -> theta - 1.5 t (rad), also <J_B>^2 = cos^2(3t): die Quartik des J_B-Kanals ist NICHT invariant; invariant nur unter der diskreten Untergruppe t = k*pi/3 (Periode von sin^2 2theta).
+
+FERTIG
