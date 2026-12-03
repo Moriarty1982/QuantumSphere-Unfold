@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H389 (k617) · Claude-Thread „weitermachen“
+
+- **H389** (Vorab 6621ce8): Ist der Kompensator ein einziges Objekt, das sich erst beim Messen als J_B oder L8⁻¹R8 zeigt? **Trägt teilweise.** J_B und L8⁻¹R8 vertauschen exakt und bilden mit X = R8·C eine Klein-Gruppe, J_L = J_B·X. Gleich nur am 45°-Strahl des Kerns (Koide-Punkt, einziger gemeinsamer Fixstrahl); sonst verschieden, die Krümmung trennt sie. Weggabel jetzt: Kanal von 𝓗_C in der Klein-Gruppe. Namensvorschlag: Frame-Tausch links J_B, rechts X, Kern-Projektor J_L, „Kompensator“ für die Familie. Seed-Liste gleich. Rechnung k617 Python, Gegenprobe k617b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/ein_kompensator_messung_h389/`.
+- Weggabel bei Marc: (a) Strang Z2 anhalten, H382–H389 als Runde v5-r10 einbauen (Empfehlung) / (b) H390: wählt eine Links-rechts-Symmetrie der Feldwirkung den Kanal? / (c) zurück zu OP5.
+- Nächste freie Nummern H390, k618. Nächste Runde v5-r10 (soll H382–H389 aufnehmen).
+
 ## 03.12.2026 · H388 (k616) · Claude-Thread „weitermachen“
 
 - **H388** (Vorab 054defe): Welches J meint der Heisenberg-Kompensator im Bestand, J_B oder L8⁻¹R8? **Trägt teilweise.** Zwei Objekte unter einem Namen: J_B-Gruppe (Frame-Tausch) 15 rechnende Stellen, L8⁻¹R8-Gruppe (Kern-Projektion) 7; dazu 2 abstrakte, 1 eigene Lesart (r42/r43), 1 unstimmige (`thm:hc-quasiconformal`), 4 ohne Träger. 𝓗_C der Feldwirkung hängt nur an einem abstrakten J² = 1; die Weggabel entscheidet der Bestand nicht. Namensvorschlag: „Frame-Kompensator“ ½(1 + J_B) und „Kern-Projektor“ ½(1 + L8⁻¹R8). Seed-Liste gleich. Rechnung k616 Python, Gegenprobe k616b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/kompensator_j_lesart_h388/`.
