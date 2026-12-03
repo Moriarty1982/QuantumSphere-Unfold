@@ -3325,3 +3325,287 @@ The layer does not imply exact finite \(C5\) zero closure, exact all-readout ter
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 \clearpage
 % ============================================================================
+\clearpage
+% ============================================================================
+\section*{v5-r11 Source-Only: the Strand \(W\) from the Probes to the Generator \(G\) (H393--H403), Strand Halted}
+\addcontentsline{toc}{section}{v5-r11 Source-Only: the Strand \(W\) from the Probes to the Generator \(G\) (H393--H403), Strand Halted}
+\label{sec:v5-r11-w-strand-halted}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r10 left the mediator of the quarter phase \(W\) with a set coupling vector and a set \(45^\circ\) mirror.  On 3 December 2026 eleven further steps were taken on this strand:
+H393 and H394 ask whether the stock maps the kernel onto the triad of the OP5 probes and whether the triadic exchange slots fix \(\chi/g_Y=\sqrt2\); H395 to H399 ask whether the third
+probe component \(\Psi_\perp\) carries the kernel, whether a bilinear form of several kernels gives four equally coupled modes, whether the four copies of H142 to H147 are the same
+quadruple as ``two probes plus kernel doublet'', whether that doublet embeds into the kernel, and whether any operation of the stock mixes the copy pairs (\(D_4\to S_4\)); H400 and H401 ask whether a rule of the stock
+removes the self part of the four-mode coupling and whether the reading of \(G\) must follow the hand of the field equation (\(L\) instead of \(R\)); H402 and H403 ask whether the two readings found so far are one
+\(W\) and whether \(W\) as a spectrum of \(G\) without probes suffices.  On 3 December 2026 the author halted the strand \(W\) (decision of 03.12.2026) and asked for H393 to H403 to be recorded as one layer with a balance.
+H393, H398, H399 and H402 are refuted; H394 to H397, H400, H401 and H403 partly hold; no test holds.  No entry of the seed list falls; OP1, OP4 and OP5 are open.  The layer contains no computation of its own; what was on paper
+beforehand is marked ``not blind''.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r11 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.
+
+The notation and inputs (xxxiii)--(xxxix) of v5-r09 and v5-r10 are used throughout; they are continued below as (xl)--(xlii).
+
+\subsection*{v5-r11 setting}
+\label{subsec:v5-r11-setting}
+
+\begin{enumerate}[leftmargin=2.6em]
+\item[(xl)] \emph{Probe block and target of \(W\) (H393 to H396).}  Triad of probes \(A,B,\Psi_\perp\) with direct coupling \(g\) (\(g_Y\)), triadic coupling \(\chi\), diagonal energy \(\varepsilon\); the working point of \(W\)
+is the channel pair \((3g,-g)\) at \(z=3g\), taken over from H379 and H380 and \emph{set} (it is the target of the whole strand).  The four-mode reading (I) writes the exchange part as \(g(J_4-\mathbf 1)\)
+on four equally coupled modes, two of them in the kernel; \(N\) is the number of modes.
+\item[(xli)] \emph{Copies and doublet (H397 to H399).}  The four copies \(v_k\) of a selection of H142 (\(9\) selections of lepton type with kernel containing \(0\) and \(1\) among \(126\)), their Gram matrix
+\(G_{\rm Gram}=\tfrac12J_4+\tfrac12V\) with the \(v\)-Gram \(V\), and the scalar doublet \((c\otimes e_0,\,c\otimes e_7)\) of H147 in the carrier space \(V=\bigoplus_k\mathbb O\); \(\Phi:V\to HS(5)\) is the embedding of the copies of k325/k326.
+\item[(xlii)] \emph{Generator readings (H400 to H403).}  \(G\) is the generator of the field rule, \(G=-\tfrac32L(e_8)\) on the kernel and \(+\tfrac12L(e_8)\) on the directions (H267); \(S\) is the kernel plus three generation planes;
+the hermitian readings are \(M_L=L(e_8)\,G\) (``hand of the field equation'') and \(M_R=R(e_8)\,G\) (``clock of \(G\)'', H345).  Reading (II) is \(W\) as the spectrum of \(M_L\) without probes.
+\end{enumerate}
+
+\subsection*{v5-r11 strand W-1: the map kernel to triad, the exchange slots and the carrier of \(\Psi_\perp\) (H393 to H396)}
+\label{subsec:v5-r11-strand-1}
+
+\paragraph{Theoremlet v5-r11.1 (H393, k621 in Python, k621b in Wolfram; catalogue \texttt{k621\_katalog.md}; advance note committed beforehand).  Refuted.}
+The stock gives no map from the kernel \(\operatorname{span}\{1,e_8\}\) onto the even triad plane \((s,e_3)\).
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Not blind, exact: on the kernel \(C=\operatorname{diag}(1,-1)\), \(L_8\) is a rotation by \(90^\circ\), \(L_8C=\sigma_x\); on the triad plane \(S=\operatorname{diag}(1,-1)\), \(J_v=\sigma_x\).  The conditions
+\(\Phi C\Phi^{-1}=S\) and \(\Phi(L_8C)\Phi^{-1}=J_v\) have exactly two isometric solutions \(\Phi=\pm1\) (\(e_0\mapsto s\), \(e_8\mapsto e_3\)); there is no free rotation.  ``Kernel \(45^\circ\leftrightarrow v\)'' follows from the two conjugations.
+\item[(b)] Catalogue (\(19\) places): none maps kernel and triad onto each other, none assigns a kernel axis, copy or generation to a probe; explicitly against it are
+\texttt{native-\allowbreak operator-\allowbreak link.tex:182--188} (probe channels are no generation coordinates), \texttt{v5-\allowbreak research-\allowbreak layers.tex:2885} (``no native embedding of the three-mode selector into \(P_{C_7}\)'') and \texttt{generation-\allowbreak coupling.tex:300--306}.
+\item[(c)] Candidates: M1 (\(\Psi_\perp\propto L_8\Psi_s\)) fails (reflection against rotation, determinants \(-1\) and \(+1\)); M2 (generations \(=\) triad, Koide) gives weights \(\tfrac14,\tfrac14,\tfrac12\) for no \(\delta\) (smallest maximal deviation \(0.2214\)), an amplitude \(\propto v\) gives \(K=6-4\sqrt2\approx0.343\);
+M3 (\(\hat P_{C_7}\)) has no matrix in the stock, so no test is possible.
+\end{enumerate}
+The assignment \(C\leftrightarrow S\) (H384) stays a setting; ``\(W\) at \(45^\circ\)'' is the same statement as ``kernel at \(45^\circ\)'' (Z2) only under it.  After the fact: \((T_\perp/\sqrt2)\,S=L_8|_{\rm kernel}\) under \(\Phi=1\); the Koide \(45^\circ\) lie in another plane \((u,\hat f(\delta))\) that turns with \(\delta\).
+
+\paragraph{Theoremlet v5-r11.2 (H394, k622 in Python, k622b in Wolfram; catalogue \texttt{k622\_katalog.md}; advance note 66c9d66).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] No form defined in the stock fixes \(\chi/g_Y\): \(\mathcal T\), \(\mathcal T_{12}\), \(\mathcal T_{i\perp}\) and \(\mathcal M_{16}\) are symbols in the OP5 block; the dimension of a channel may exceed \(1\) (\texttt{native-\allowbreak operator-\allowbreak link.tex:181--185}).  Fixed forms of \(\mathcal T\) (\(S_3\)-symmetric, cycle \(aU+\bar aU^\dagger\), copy \(\mathbb Z_3\), Fano line with \(iL_x\)) give \(\chi/g\in\{0,1\}\), never \(\sqrt2\); with \(\chi=g\) no \(\varepsilon\) reaches \(\{3g,-g,-g\}\).
+\item[(b)] Derived: for a carrier \(\Psi_\perp\) of dimension \(n\) with all pairs equally coupled (complete graph \(K_{n+2}\)): \(\chi=\sqrt n\,g\), \(\varepsilon=(n-1)g\), spectrum \(\{(n+1)g,-g,\dots\}\); the \(W\) point follows exactly for \(n=2\).
+\item[(c)] The kernel \(W\) point is equivalent to ``four equally coupled modes, two of them forming the third probe'': \(\Omega+g=g\,J_4\) (rank one on the equal vector of four modes); the weights \(\tfrac14,\tfrac14,\tfrac12\) of \(v\) are the weights of the equal vector with two modes merged (after the fact, no derivation).
+\end{enumerate}
+Set: \(\dim\Psi_\perp=2\) and equal coupling of all pairs; the setting \(\chi/g_Y=\sqrt2\) became ``\(\dim\Psi_\perp=2\), all pairs equal'' (a renaming).  Balance (H394): \(\varepsilon\to\chi/g\to v\to C\leftrightarrow S\to\dim\Psi_\perp=2\).
+
+\paragraph{Theoremlet v5-r11.3 (H395, k623 in Python, k623b in Wolfram; advance note ca2e604).  Partly holds.}
+With \(\Psi_\perp=\) kernel the \emph{directions} follow from the stock: if the inner block of \(\Psi_\perp\) is the frame swap \(g\,J_B\) and \(\Omega\) is invariant under \(J_B\) (trivially continued on \(A\), \(B\)), the coupling vector is \(w\propto(1,1)\), the kernel \(45^\circ\) state;
+then \(\varepsilon=g\) without spin balance and the \(135^\circ\) state decouples at \(-g\).  The \emph{magnitudes} stay set: no rule of the stock makes the inner block equal to \(g\) or \(|w|\) equal to \(g\); only the full \(S_4\) of the four modes gives the \(W\) point, and it is not in the stock.
+With the inner block \(C\) the \(W\) point lies at \(0^\circ\) (\(w\parallel e_0\)): the choice \(J_B\) against \(C\) is the choice \(45^\circ\) against \(0^\circ\), that is Z2 on the kernel in another form; \(W\) does not choose Z2 and Z2 does not choose \(W\).
+The spin reading of H382 is contained as an invariant three-space (embedding \(C_v\leftrightarrow p=(e_0+e_8)/\sqrt2\) exact); \(\sigma_x\) (spin) and \(J_B\) (kernel) are the same matrix in different roles.
+Set: \(\Psi_\perp=\) kernel, \(J_B\) as inner block, \(|w|=g\), diagonal \(0\), trivial continuation of \(J_B\).  Balance (rule of the author, two runs on the same premise): \(\ldots\to\dim\Psi_\perp=2\to(\Psi_\perp=\) kernel, \(J_B\), equal magnitudes\()\).
+
+\paragraph{Theoremlet v5-r11.4 (H396, k624 in Python, k624b in Wolfram; catalogue \texttt{k624\_katalog.md}; advance note 4962f61).  Partly holds (weakly).}
+The stock has no multi-kernel bilinear form that gives the \(W\) point \(g(J_4-\mathbf 1)\).  Derived, exact: the exchange part of a sum field is \(g(J_N-\mathbf 1)\), for \(N=4\) the \(W\) point; a scalar exchange (H147 read as exchange, coupling vector \((1,1,1,1)\)) differs by exactly \(g\,\mathbf 1\) (rank one with diagonal \(\lambda\), not \(-\lambda\));
+the four-core generator of the exploration has \(S_4\) part \(0\).  Equal magnitudes on exactly four modes occur in the stock only in the coupling vector of H147.  Subtracting the self part (\(b=-a\)) and assigning the four copies to \((A,B,e_0,e_8)\) are nowhere in the stock; all earlier gaps of \(W\) read as one sentence:
+\emph{\(W=\) exchange part of the sum field of four equally coupled modes}, with \(N=4\) and its assignment, the subtraction of the self part (the diagonal energy of H381) and Z2 set.  Balance (three runs in a row): \(\ldots\to(N=4,\) self part\()\).
+
+\subsection*{v5-r11 strand W-2: the quadruple, the doublet and the copy symmetry (H397 to H399)}
+\label{subsec:v5-r11-strand-2}
+
+\paragraph{Theoremlet v5-r11.5 (H397, k625 in Python, k625b in Wolfram; advance note 139477a).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Fits: \(N=4\) and the \(2+2\) split come from the stock (the line \(c=(-1,-1,1,1)\) exists in exactly the \(9\) selections of H142 whose kernel contains \(0\) and \(1\), always splitting the copies into two pairs); the symmetry of the copy Gram is \(D_4=(S_2\times S_2)\rtimes\mathbb Z_2\), the stabiliser of this split;
+the leading lepton eigenvector is \((1,1,1,1)/2\) and gives exactly the weights \(\tfrac14,\tfrac14,\tfrac12\) when a pair is merged.
+\item[(b)] Does not fit: the coupling of the copies is not \(S_4\)-equal (\(D_4\), order \(8\), not \(S_4\), order \(24\)); the remainder is nonzero (spectrum \(\{\tfrac52,\tfrac34,\tfrac34,0\}\) instead of \(\{3,-1,-1,-1\}\)); the diagonal has the wrong sign (\(b=+\tfrac12\) instead of \(-a\)); which pair is the probes and which the kernel stays free.
+\item[(c)] The scalar doublet \((c\otimes e_0,c\otimes e_7)\) carries exactly the kernel structure: \(T_1=\operatorname{diag}(1,-1)=C|_{\rm kernel}\), \(L_{e_7}|_{\rm doublet}\) a \(90^\circ\) rotation, \(L_{e_7}T_1=\sigma_x=J_B|_{\rm kernel}\), group \(D_4\), and \(\theta=\pi/4\) (Koide \(K=\tfrac23\), H148) is its \(\sigma_x\) fixed point.  Only the structure is checked; an embedding \(HS(5)\leftrightarrow\mathbb S\) is not.
+\end{enumerate}
+After the fact: the symmetry missing at \(W\) is exactly \(S_4\) without \(D_4\).  Set: \(S_4\) instead of \(D_4\), subtraction of the self part, assignment of pairs, the embedding.  Balance: the choice moved from ``\(N=4\) with assignment'' to \(D_4\to S_4\) (a renaming with partial derivation).
+
+\paragraph{Theoremlet v5-r11.6 (H398, k626 in Python, k626b in Wolfram; advance note a28544f).  Refuted.}
+The scalar doublet of H147 is in the stock no object in \(HS(5)\): it lives in the carrier space \(V\) of the four copies, and the embedding \(\Phi\) maps it to \(\mathbf 0\) (\(\Phi d_0=\Phi d_7=0\) in all \(9\) selections, exact in Wolfram); it lies in the kernel of \(\Phi\), which makes it the ``rest line'', the linear dependence of the copies.
+The kernel \(\operatorname{span}\{e_0,e_8\}\) is a genuine subspace of \(\mathbb S\subset HS(5)\), its unit \(e_8\) is orthogonal to all copies; no map of the tower joins the two.  Among \(3673\) tower operators none realises the map kernel \(\to\) doublet, not even isometrically; the isometries with \(C\mapsto T_1\) and \(L_8\mapsto L_{e_7}\) are \(U=\pm1\) (convention).
+Of the two time reversals only \(T_{1,V}\) descends over \(\Phi\) to \(C_{32}\); \(L_V\) does not, since the four copies have different \(L(\iota_ke_7)\).  After the fact: the doublet is a relation \emph{between} copies, the kernel an object \emph{beside} the copies; the same structure \(D_4\) does not mean the same object.
+The setting \(\Psi_\perp=\) kernel has no counterpart in the tower.
+
+\paragraph{Theoremlet v5-r11.7 (H399, k627 in Python, k627b in Wolfram; advance note a545edf).  Refuted.}
+The stock has no operation on the \(9\) copies of \(HS(5)\) that mixes the copy pairs of a lepton selection (\(D_4\to S_4\)).
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Derived: the Gram group of the nine copies is \(S_3\wr\mathbb Z_2\), order \(72\) (with signs \(144\)), and does not contain \(S_4\) (no generator pair of type \((2,3,4)\)); on each of the nine lepton selections the stabiliser induces exactly the \(D_4\) of the Gram (order \(8\)); the nine selections form one orbit (the open question of H142 is answered: one orbit, not three).
+\item[(b)] Of \(27647\) tower operators none permutes the copy spaces other than as the identity; none of the \(126\) selections of four is equally coupled, not even after sign changes (patterns \(-\tfrac12\times4,\tfrac14\times2\): \(45\); \(-\tfrac12\times3,\tfrac14\times3\): \(36\); \(-\tfrac12\times2,\tfrac14\times4\): \(45\)); averaging over the orbit returns the \(D_4\) Gram unchanged; the image space \(\mathbb R^4=\mathbb R^2\otimes\mathbb R^2\) is irreducible under the group.
+\end{enumerate}
+After the fact: the lepton Gram splits exactly into \(\tfrac12J_4+\tfrac12V\); the weights \(\tfrac14,\tfrac14,\tfrac12\) come from the common real part, the \(D_4\) breaking only from the copy directions \(V\).  Even an \(S_4\)-equal \(V=\mathbf 1\) would give the diagonal \(+\tfrac12\), not the \(W\) value \(b=-a\): the gaps \(D_4\to S_4\) and ``self part'' sit at different places of \(G\).  \(D_4\to S_4\) stays a setting.
+
+\subsection*{v5-r11 strand W-3: the generator route, the two readings and \(W\) without probes (H400 to H403)}
+\label{subsec:v5-r11-strand-3}
+
+\paragraph{Theoremlet v5-r11.8 (H400, k628 in Python, k628b in Wolfram; catalogue \texttt{k628\_katalog.md}; advance note 8f38dd5).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Catalogue (\(21\) lines): the stock subtracts the self part on a mode coupling only for \(N=2\) (the exchange \(\sigma_x=J_2-\mathbf 1\), r28.1(c); the traceless pair \(H\) of the OP5 residual lift); for \(N=4\) there is no rule; H147 and H344(b) leave the diagonal standing; the constant subtractions \(\tfrac14\), \(\tfrac54\) act on spectra of single operators, not on coupling matrices.
+\item[(b)] Derived, exact: the hermitian reading \(H=L(e_8)\,G\) on \(S\) (kernel plus three generation planes) is \(G\)-invariant (leak \(0\), both positions) and has the spectrum \(\tfrac12(3,-1,-1,-1)\), each entry complex simple, trace \(0\); so \(W=2g\cdot H\): the diagonal is not free but lies at the zero point of the generator.
+The subtraction of the self part is the trace-freeness of a generator, not a separate setting.  In this reading the \(W\) quotient \(3:-1\) is the same number as the \(3:1\) of \(G\) (H267, H288); it stands next to \(\tfrac12\ln3=\operatorname{artanh}\tfrac12\).
+\item[(c)] The reading with \(R(e_8)\) (same-sense picture \(\mathbb C\oplus\mathbb C^7\), H247/H290) gives \(\tfrac12(3,1,1,1)\) with a positive diagonal; mixed readings give types \(\tfrac12(3,-1,-1,+1)\); \(-G^2\) gives \(\tfrac14(9,1,1,1)\); real four-dimensional variants leak (\(\sqrt3\)).
+\end{enumerate}
+Set: \(L\) instead of \(R\) (reason: the hand of the field equation, not forced); the mode basis in which the kernel is spread equally (\(D_4\to S_4\) in a new form: the \(3\)-eigenvector is the pure kernel, equal coupling arises only in a Fourier basis of the kernel); the assignment ``kernel \(=\) one complex mode, three generations'' against ``kernel \(=\) two of four modes'' (H395).
+The self-part gap becomes ``\(L\) instead of \(R\)''; a renaming with partial derivation via H267.  This is the first test since H393 that binds a part of \(W\) to a stock object (the spectrum to \(G\)).
+
+\paragraph{Theoremlet v5-r11.9 (H401, k629 in Python, k629b in Wolfram; advance note 23008a3).  Partly holds (with a counter-finding).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Derived: the \(\mathbb C\)-linear dictionary (S8, H295) does not force \(L\): \(L/L\) and \(R/R\) are both \(\mathbb C\)-linear and give the same \(\sigma=\ell\) (position N \(+1\), position G \(-1\)); only the mixed pairs \(L/R\), \(R/L\) are antilinear and flip \(\sigma\).  The check equation \(\mathrm{rest}^2=\cos^26\delta\), \(\sigma\lambda=\pm2\sin6\delta\) holds for all pairs (Wolfram symbolic).
+\item[(b)] Two stock rules point in opposite directions: \emph{for \(L\)} the hand of the field equation (H267 T1, H288 \(G=-L(e_8)(\tfrac12+J)\); \(D_\theta\) is built with \(L\), \(S(t)L(e_i)S(-t)=L(u_te_i)\), not for \(R\); S5); \emph{for \(R\)} the time unit of \(G\) (H345: the common clock of \(G\) on kernel and directions is \(R(e_8)\), reading \(R(e_8)G=\tfrac12(3,1,1,1)\), only positive frequencies, matching S6 and S7).
+The \(L\) reading that \(W\) needs has negative frequency on the three generation directions with respect to the clock of \(G\).  So the setting is: \(G\) is read with its hand (\(L\)) instead of its clock (\(R\)), equivalent to the reading A of H267 for the hermitian form.
+\item[(c)] None of the time reversals of the stock (\(C\), the full conjugation \(K\), \(J_B\), \(T_1=X_T=S(\pi/3)C\)) exchanges \(L\cdot G\) and \(R\cdot G\); the exchange \(L\leftrightarrow R\) does not touch the kernel (\(L=R\) there) and is not Z2, and since \(\sigma\) does not depend on \(L/R\) it is not S\(\hat A\) either.
+\end{enumerate}
+After the fact: the \(\mathbb C\oplus\mathbb C^7\) language of H290 is right-handed (\(J_c=R(e_8)\)); reading \(W\) with the clock gives \(\tfrac12(3,1,1,1)\) with the self part standing: subtraction of the self part and positive frequency (S7) exclude each other in this reading.  Limits: position G only in Python; \(C\) checked in \(16\) dimensions; sign convention of \(J_c\) chosen.
+
+\paragraph{Theoremlet v5-r11.10 (H402, k630 in Python, k630b in Wolfram; catalogue \texttt{k630\_katalog.md}; advance note 6ea6efa).  Refuted.}
+The two readings are incompatible, and no stock operator bridges them.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Not blind, exact: in (II) (\(M=L(e_8)G\)) the whole kernel \(\operatorname{span}\{e_0,e_8\}\) is the \(\tfrac32\) eigenspace, also \((e_0-e_8)/\sqrt2\); in (I) that vector lies in the \(-1\) space.  Every \(M\)-invariant real four-dimensional subspace has the spectrum \((\tfrac32)^a(-\tfrac12)^{4-a}\) with \(a=\dim(V\cap\text{kernel})\); the \(W\) type needs \(a=1\); \(e_0\) and \(e_8\) together give \(a=2\), spectrum \((3,3,-1,-1)\); \(G\)-invariant subspaces have \(a\in\{0,2\}\).
+\item[(b)] Samples: \(4000\) subspaces \(u(\varphi)+\) three directions are all invariant of type \((3,-1,-1,-1)/2\) and none contains \(e_0\) and \(e_8\); \(2000\) subspaces \(\operatorname{span}\{e_0,e_8,x,y\}\) all have type \((3,3,-1,-1)/2\).  Over the Hadamard matrix \(\operatorname{diag}(3,-1,-1,-1)\) becomes \(J_4-1\) with kernel weight \(\tfrac14\) per mode: the ``\(e_0,e_8\)'' of (I) would be mixtures in (II), not kernel vectors of \(\mathbb S\).
+\item[(c)] Bridges \(M+\kappa K\) (\(K\in\{J_B,C,X_T,L_8,J_L\}\)): best residual \(0.67\) to \(3.33\); \(J_B\) on \(S\) becomes type \((\tfrac32,-\tfrac12,-\tfrac12,-\tfrac12)\) only with \(\kappa=\pm1\) and a shift \(\lambda=-1\) (two set additions; \(G\)-invariance broken since \(J_BGJ_B=-G\); the \(3\)-vector is the kernel \(45^\circ\) state with probe weight \(0\)).
+All \(45\) operators examined (\(G\), \(G^2\), \(G^3\), single operators, \(J_L\), all \(36\) products) are block diagonal in kernel \(\oplus\) directions with mixing block \(0\); none couples kernel and probes, although \(g(J_4-1)\) needs four equal entries there; smallest relative distance to the \(W\) form \(0.8165\).
+The catalogue finds no identification of the OP5 probes with generation or copy directions; \texttt{native-\allowbreak operator-\allowbreak link.tex:181--188} and \texttt{HC\_\allowbreak Triadic\_\allowbreak Gauge\_\allowbreak Factorization.md:14} deny it.
+\end{enumerate}
+So there are two different \(W\): (I) \(\Psi_\perp=\) kernel with probes (needs \(D_4\to S_4\), \(\Psi_\perp=\) kernel, \(J_B\); no subtraction of the self part), (II) kernel \(=\) \(3\)-mode with generations, without probes (subtraction via \(G\), but \(L\) against the clock of \(G\)).  The gains of H395 (direction \(45^\circ\) from \(J_B\)) and H400 (subtraction via \(G\)) belong to different readings and cannot be combined; the coupling form \(g(J_4-1)\) needs an operator that mixes kernel and non-kernel, and the stock has none.
+
+\paragraph{Theoremlet v5-r11.11 (H403, k631 in Python, k631b in Wolfram; catalogue \texttt{k631\_katalog.md}; advance note cf7ad28).  Partly holds.}
+Does \(W\) as a spectrum of \(G\) without probes (II) suffice for everything for which the stock needs \(W\)?  Two sides that do not resolve in one direction.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Outside the \(W\) chain nothing needs the probe quantities, and \(W\) itself is needed nowhere outside the chain.}  \(17\) files only repeat the chain (wiki, papers, seed list, hand-over, \texttt{AGENTS.md}); \texttt{Pruefbare-\allowbreak Vorhersagen.md:22} says that \(W\) is not in the register; the OP5 places before \(W\) carry \(\chi\) only as a symbol without value
+(\texttt{OP5\_\allowbreak QAM\_\allowbreak Residual\_\allowbreak Lift.tex:6836--6852} has the frequency \(\sqrt2\,g\) with spectrum \((\pm\sqrt2\,g,0)\), neither \((3g,-g)\) nor \(W\)); the other \(3:1\) of the stock are the \(3:1\) of \(G\) (H267, H275, H278, H288, H325, H341, H363, H375, H376) and touch \(W\) only through H400.
+\item[(b)] \emph{Inside the chain (II) gives only the quotient.}  (II) gives the spectrum \((3,-1,-1,-1)g\) and trace-freeness (with \(L\) only), the quotient \(-3\) (signed, with \(L\); \(+3\) with \(R\)) and the magnitude \(3\) (both).  (II) does not give the mixing between kernel and directions (block \(0\) for \(L_8\), \(R_8\), \(G\), \(C\), \(J_B\), \(M_L\), \(M_R\)),
+the Schur condition \(v^2/(z-\varepsilon)=2g\) (the Schur term is \(0\) at every \(z\), no \(\varepsilon\)), \(\chi=\sqrt2\,g\), the weights \(\tfrac14,\tfrac14,\tfrac12\) (natural are \(\tfrac14\times4\) by dimension, \((\tfrac12,\tfrac16,\tfrac16,\tfrac16)\) by \(|\lambda|\), \((\tfrac34,\tfrac1{12}\times3)\) by \(\lambda^2\); the triple arises only by merging a pair, one choice of six) or the \(45^\circ\) direction (the whole kernel is the eigenspace).  \(z=3g\) in (II) leaves only the eigenvalue \(3g\) at free scale \(g\), a ratio \(3\), no working point relative to a second quantity.
+\item[(c)] Spectrum table (position N): \(M_L\) \(\tfrac32\times2,-\tfrac12\times6\), trace kernel/directions/total \(3/-3/0\), quotient \(-3\); \(M_R\) \(\tfrac32\times2,+\tfrac12\times6\), trace \(3/3/6\), quotient \(+3\); singular values \(3\) for both; mixing block \(0\) for both.
+\end{enumerate}
+Classification by the criterion of the advance note: not ``holds'' (the chain demands quantities that (II) does not give); not ``refuted'' (the two-channel quotient itself, signed \(-3\) with \(L\) or unsigned \(3\), is expressible in (II); only its position as a working point in the probe block is not, and nobody needs that outside the chain);
+the or-clause of ``partly holds'' does not apply since the chain demands the quotient also signed (\((3g,-g)\) in the exploration of the \(W\) mediator, H381 to H383, H400 to H402), so the \(L/R\) tension to S7 of H401 stays.
+After the fact: \(W\) is in the stock a closed strand; its target \((3g,-g)\) is itself set (H379, H380) and no result outside hangs on it.  The question ``does the stock need the probe coupling?'' has the answer ``no, but neither \(W\)''.  Set if \(W\) is kept in (II): the reading A of H267 (hand \(L\) instead of clock \(R\)); the scale \(g\) is free; the working point \(z=3g\) falls away as a notion, not as a setting.
+
+\subsection*{v5-r11 balance of the strand W}
+\label{subsec:v5-r11-balance}
+
+The rule of the author (balance after two runs in a row ``partly holds'' on the same open premise) was applied repeatedly during the strand (after H394, H395, H396, H397, H398, H399, H400, H401, H402, H403); the final balance is drawn here.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.80\textwidth}@{}}
+\toprule
+tests & where the open choice went\\
+\midrule
+H393 & no stock map kernel \(\to\) triad; \(\Phi=\pm1\) the only solution, a convention; \(C\leftrightarrow S\) stays set\\
+H394 & \(\chi/g=\sqrt2\) \(\Leftrightarrow\) \(\dim\Psi_\perp=2\) with all pairs equal (renaming, not a derivation)\\
+H395 & \(\Psi_\perp=\) kernel with inner block \(J_B\): direction \(45^\circ\) derived, magnitudes set; \(J_B\) against \(C\) is Z2 in another form\\
+H396, H397 & \(W=\) exchange part of the sum field of four equally coupled modes; \(N=4\) and \(2+2\) from the stock (H142), but \(D_4\) instead of \(S_4\), diagonal \(+\tfrac12\) instead of \(-a\)\\
+H398, H399 & the doublet is no object of \(HS(5)\) (kernel of \(\Phi\)); no stock operation mixes the copy pairs, group \(S_3\wr\mathbb Z_2\) without \(S_4\): \(D_4\to S_4\) is a setting\\
+H400 & self part \(=\) trace-freeness of a generator: \(W=2g\cdot L(e_8)G\); new choices \(L\) instead of \(R\), mode basis, assignment of the kernel\\
+H401 & \(L\) instead of \(R\) is the reading A of H267 (hand against clock of \(G\)); tension to S6/S7\\
+H402 & readings (I) and (II) are incompatible; no stock operator bridges them\\
+H403 & (II) gives only the quotient; outside the chain nothing hangs on \(W\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Verdicts: refuted H393, H398, H399, H402; partly holds H394 to H397, H400, H401, H403; holds: none.  The open choice wandered
+\[
+\begin{aligned}
+&\varepsilon\to\chi/g\to v\to C\leftrightarrow S\to\dim\Psi_\perp=2\to(\Psi_\perp=\text{kernel},J_B)\\
+&\to(N=4,\text{ self part})\to D_4\to S_4\to L\text{ instead of }R\to\text{reading (I)/(II)}
+\end{aligned}
+\]
+and did not become smaller.  Structure was derived: \(W\) as the exchange part of four equally coupled modes; the spectrum \(\tfrac12(3,-1,-1,-1)\) of \(L(e_8)G\) with the zero point of \(G\); the \(2+2\) split and \(D_4\) of the copies; the incompatibility of the two readings.
+Is the target set?  Yes: the working point \((3g,-g)\) at \(z=3g\) is taken over from H379 and H380 and set; H403 shows that nothing outside the chain needs it.  Does the question arise only in a chosen decomposition?  Partly: the gap \(\sqrt2\) arises only in the three-probe decomposition, in the four-mode reading the point is ``\(S_4\)-symmetric, diagonal \(0\)''; the gap of the self part exists in every decomposition,
+and the \(L/R\) tension to S7 is an old open choice (reading A/B of H267), not a new one.  Outside the \(W\) chain no result hangs on \(W\).
+The strand \(W\) is halted at the wish of the author (decision of 3 December 2026); a way on would need a native operator that mixes kernel and probes (or generations), a stock rule for \(S_4\) on four modes, or a decision between the readings (I) and (II), none of which the stock contains.
+Seed count over the layer: \(20\to20\) entries (\(7\) numbers, \(2\) bits, \(11\) settings); the \(W\) settings stand outside the count; no entry falls.
+
+\subsection*{v5-r11 derived, set, after the fact}
+\label{subsec:v5-r11-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H393 & \(\Phi=\pm1\) unique under the two conjugations; M1, M2 fail; M3 undefined & \(C\leftrightarrow S\) (H384) & \((T_\perp/\sqrt2)S=L_8|_{\rm kernel}\)\\
+H394 & fixed forms give \(\chi/g\in\{0,1\}\); complete graph: \(\chi=\sqrt n g\), \(\varepsilon=(n-1)g\), \(W\) point \(\Leftrightarrow n=2\) & \(\dim\Psi_\perp=2\), equal pairs, \(T_\perp\propto\sigma_x\) & \(v\) \(=\) equal vector of four modes with two merged\\
+H395 & \(J_B\)-invariance gives \(w\propto(1,1)\), \(\varepsilon=g\), \(135^\circ\) state decouples; \(J_B\) vs.\ \(C\) is \(45^\circ\) vs.\ \(0^\circ\) & \(\Psi_\perp=\) kernel, inner block \(J_B\), \(|w|=g\), diagonal \(0\) & inner block \(C\) puts \(W\) at \(0^\circ\) (Z2 in another form)\\
+H396 & exchange part of a sum field \(=g(J_N-1)\); scalar exchange differs by \(g\,\mathbf 1\); four-core generator has \(S_4\) part \(0\) & \(N=4\) with assignment, self part removed, identical kernels (B3) & \(W=\) exchange part of four equally coupled modes\\
+H397 & \(N=4\), \(2+2\), \(D_4\) from H142; leading vector gives \(\tfrac14,\tfrac14,\tfrac12\); doublet carries the kernel structure & \(S_4\) for \(D_4\), self part, pair assignment, embedding & the missing symmetry is \(S_4\) without \(D_4\)\\
+H398 & doublet \(=\ker\Phi\), vanishes in \(HS(5)\); no tower map kernel \(\to\) doublet; only \(T_{1}\) descends & \(V=HS(5)\), assignment, \(e_7\leftrightarrow e_8\) (would be needed) & relation between copies against object beside them\\
+H399 & Gram group \(S_3\wr\mathbb Z_2\) without \(S_4\); no tower operator mixes pairs; \(0/126\) equally coupled; one orbit & \(D_4\to S_4\), self part, \(\Psi_\perp=\) kernel, Z2 & \(G_{\rm Gram}=\tfrac12J_4+\tfrac12V\); the two gaps sit at different places\\
+H400 & trace-freeness \(\Leftrightarrow\) subtraction of the self part; \(L(e_8)G\) has \(\tfrac12(3,-1,-1,-1)\) on \(S\), \(G\)-invariant; zero point of \(G\) & \(L\) instead of \(R\); mode basis; assignment of the kernel & self part and \(S_4\) equality separate cleanly; \(W\) next to \(\tfrac12\ln3\)\\
+H401 & S8 does not choose \(L\)/\(R\); \(L/R\) is reading A/B of H267, not Z2, not S\(\hat A\); no time reversal exchanges them & hand \(L\) instead of clock \(R\) & the three \(-1\) modes are negative frequencies against the clock; \(\mathbb C\oplus\mathbb C^7\) is right-handed\\
+H402 & (I) and (II) incompatible (\(a=\dim(V\cap\ker)\), spectrum \((\tfrac32)^a(-\tfrac12)^{4-a}\)); all \(45\) operators block diagonal & one of the two readings & gains of H395 and H400 belong to different readings\\
+H403 & outside the chain nothing uses \(W\) or the probe quantities; (II) gives quotient \(-3\)/\(3\), no working point, \(\chi\), weights, direction & reading A; scale \(g\) free & \(W\) a closed strand, target set\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r11 frames}
+\label{subsec:v5-r11-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+probe triad, mediator of \(W\), four-mode reading & circuit model in the Koide port basis; no frame of Convention~F & none\\
+kernel, copies, doublet, \(\Phi\), \(HS(5)\) & internal algebra \(\mathbb S\) and the tower; the time reversal \(C\) is not the dual map \(z\mapsto iz\) & none across frames\\
+\(M_L\), \(M_R\), \(G\), hand and clock & internal parameter \(t\) of the field rule; the clock \(R(e_8)\) is the time unit of \(G\) (H345), no assignment to R, M, T, P & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r11 register entries}
+\label{subsec:v5-r11-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r11\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+\(W\) (target \((3g,-g)\), \(z=3g\)) & not in the register; target set (H379, H380); strand halted; two incompatible readings (I), (II) (H402); nothing outside the chain depends on \(W\) (H403)\\
+reading of \(G\) for \(W\) & \(L\) instead of \(R\) is the reading A of H267, in tension with the clock of \(G\) and S7 (H401)\\
+copies of the lepton selections & Gram group \(S_3\wr\mathbb Z_2\), stabiliser \(D_4\), one orbit of nine selections; no \(S_4\) (H399)\\
+seed list & \(7\) numbers, \(2\) bits, \(11\) settings; unchanged by H393 to H403\\
+H394, H395, H396, H397, H400, H401, H403 & partly holds\\
+H393, H398, H399, H402 & refuted\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r11 notes}
+\label{subsec:v5-r11-notes}
+
+{\raggedright
+Eleven folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}:
+\texttt{kern\_\allowbreak triade\_\allowbreak abbildung\_\allowbreak h393/} (k621), \texttt{austausch\_\allowbreak slots\_\allowbreak op5\_\allowbreak h394/} (k622),
+\texttt{psi\_\allowbreak perp\_\allowbreak kern\_\allowbreak h395/} (k623), \texttt{mehrkern\_\allowbreak ablesung\_\allowbreak h396/} (k624),
+\texttt{vierheit\_\allowbreak kopien\_\allowbreak w\_\allowbreak h397/} (k625), \texttt{dublett\_\allowbreak kern\_\allowbreak einbettung\_\allowbreak h398/} (k626),
+\texttt{d4\_\allowbreak s4\_\allowbreak kopien\_\allowbreak h399/} (k627), \texttt{eigenanteil\_\allowbreak spurfrei\_\allowbreak h400/} (k628),
+\texttt{l\_\allowbreak statt\_\allowbreak r\_\allowbreak h401/} (k629), \texttt{kern\_\allowbreak zuordnung\_\allowbreak w\_\allowbreak h402/} (k630) and
+\texttt{w\_\allowbreak ohne\_\allowbreak sonden\_\allowbreak h403/} (k631).
+Each test folder holds the result note, the advance note and the scripts with their outputs (\texttt{k6NN\_out.txt}, \texttt{k6NNb\_out.txt}); the advance notes of H393 to H403 were committed before the computations (H394 66c9d66, H395 ca2e604, H396 4962f61, H397 139477a, H398 a28544f,
+H399 a545edf, H400 8f38dd5, H401 23008a3, H402 6ea6efa, H403 cf7ad28; H393 in its own pull request).
+Tools: Python (SymPy, numpy) as the main computation and Wolfram Language as the independent cross-check with the actual evaluator output kept; Python and Wolfram agree in all stated values.  Where the notes say so (H393: output assembled from the evaluator answers; H397: Wolfram exact only for the selection \((0,1,5,8)\);
+H398: a first Wolfram run transposed the null-space matrix and was replaced by the second run, which matches the stored script), the limit is stated there.
+Qiskit is not suited (no circuit); the HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r11\_\allowbreak w\_\allowbreak strang\_\allowbreak angehalten/}.
+\par}
+
+\subsection*{v5-r11 ledger and guard update}
+\label{subsec:v5-r11-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r11}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r11,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r11}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
