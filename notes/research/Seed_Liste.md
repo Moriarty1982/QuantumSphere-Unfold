@@ -6,7 +6,7 @@ einer Setzung senkt die Zahl nicht. Die Liste wird hier fortgeschrieben; Änderu
 Quelle des ersten Stands: `hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md`.
 Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten (vier freie Kopplungen, H192–H204).
 
-## Stand 02.12.2026 (nach H357): 7 Zahlen, 2 Bits, 11 strukturelle Setzungen
+## Stand 03.12.2026 (nach H404): 7 Zahlen, 2 Bits, 10 strukturelle Setzungen
 
 ### Zahlen (7)
 
@@ -27,7 +27,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | B1 | Ebene | gesetzt; von (θ₁₂, θ₁₃) verlangt (ohne Ebene 2,48 σ) |
 | B2 | Zweig (s_b zusammen mit a → 180° − a; Vorzeichen von δ_CP) | gesetzt über drei Setzungen (H325); Daten ziehen sin δ < 0 schwach vor |
 
-### Strukturelle Setzungen (11)
+### Strukturelle Setzungen (10)
 
 | Nr. | Eintrag | Fundstelle |
 |---|---|---|
@@ -36,8 +36,8 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273 |
 | S4 | Lage „keine Gerade“ ⇔ SÂ | H295 |
 | S5 | Hand von G = Hand von D_θ | H345 |
-| S6 | c ≠ 0 und „Fluss von G = Zeit“ | H343 |
-| S7 | positive Frequenz | H325, H343 |
+| S6 | c ≠ 0, und die Zeitentwicklung ist der Fluss von c·G; positive Frequenz bezüglich dieser Zeit (Spektralbedingung der Quantenmechanik) legt i = sign(c)·R(e₈) fest | H343, H404 |
+| S7 | entfallen (H404): folgt aus S6 und der Spektralbedingung | H325, H343, H404 |
 | S8 | ℂ-lineares Wörterbuch | H295, H342 |
 | S9 | S1 aus H125 (J_CKM > 0 ⇔ sin δ_PMNS < 0) | H125 |
 | S10 | Der Strom c·z bleibt beim Spalten (HC) im Mittel erhalten | H359: daraus folgen die Gewichte (1 ± mz)/2, die Bornsche Regel und die Fassung „wie die Tiefe“; vorher „Gewichte des HC“ (H345) |
@@ -113,3 +113,4 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 03.12.2026, H402 (widerlegt): Zahl gleich (7 Zahlen, 2 Bits, 11 Setzungen). Kein Eintrag fällt weg. Die Lesarten (I) Vier-Moden mit Sonden und (II) G-Lesart (Kern ⊕ drei Generationen) sind unverträglich (ganzer Kern ist 3/2-Eigenraum von L(e₈)G; kein G-verträglicher Operator koppelt Kern und Sonden); die W-Setzungen stehen außerhalb der Zählung. Neu ist, dass W eine Wahl zwischen zwei Lesarten verlangt. [Ergebnis H402](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_zuordnung_w_h402/Ergebnis_H402.md)
 - 03.12.2026, H403 (trägt teilweise): Zahl gleich (7 Zahlen, 2 Bits, 11 Setzungen). Kein Eintrag fällt weg. Außerhalb der W-Kette braucht nichts die Sondengrößen und auch W nicht; in Lesart (II) fallen Arbeitspunkt, χ und die Gewichte ¼, ¼, ½ weg, übrig bleibt der Quotient (−3 mit L, Betrag 3) und die Setzung Lesart A aus H267 (kein eigener Eintrag); die L/R-Spannung zu S7 bleibt. Die W-Setzungen stehen außerhalb der Zählung. [Ergebnis H403](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/w_ohne_sonden_h403/Ergebnis_H403.md)
 - 03.12.2026, Runde v5-r11 (H393–H403, Strang W angehalten): Zahl gleich (7 Zahlen, 2 Bits, 11 Setzungen). Kein Eintrag fällt weg; die W-Setzungen stehen außerhalb der Zählung. Widerlegt H393, H398, H399, H402; trägt teilweise H394–H397, H400, H401, H403; trägt keiner. Die offene Wahl wanderte ε → χ/g → v → C ↔ S → dim Ψ_⊥ = 2 → (Ψ_⊥ = Kern, J_B) → (N = 4, Eigenanteil) → D4 → S₄ → L statt R → Lesart (I)/(II); das Ziel (3g, −g) ist aus H379/H380 selbst gesetzt, außerhalb der W-Kette hängt kein Ergebnis an W (H403). [Runde v5-r11](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r11_w_strang_angehalten/README.md)
+- 03.12.2026, H404 (trägt): **S7 (positive Frequenz) gestrichen**, Zahl sinkt auf 7 Zahlen, 2 Bits, 10 Setzungen (vorher 11). Unter S6 (Zeitentwicklung = Fluss von c·G, c ≠ 0) ist die Einheit, die „positive Frequenz“ festlegt, eindeutig (I = sign(c)·R(e₈), Kommutant von G, Python und Wolfram); jeder Gebrauch von S7 im Bestand hängt an sign(c) bzw. am Zweig. S6 ist neu gefasst, die Nummer S7 bleibt als „entfallen“ stehen (Verweise lesen sich als S6). Voraussetzung: Die Spektralbedingung der Quantenmechanik zählt als Axiom, nicht als Eintrag; sonst wäre S7 nur umbenannt und die Zahl bliebe 11. Die Spannung aus H401 steht jetzt gegen S6. [Ergebnis H404](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md)
