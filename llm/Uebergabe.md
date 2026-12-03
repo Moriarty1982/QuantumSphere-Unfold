@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H382 (k610) · Claude-Thread „weitermachen“
+
+- PR #629 (H381, Runde v5-r09, Artikel) auf Karte des Autors gemergt (ea2e4c3). Danach Autor: „strang wieder aufnehmen“ (W/OP5).
+- **H382** (Vorab 0596ec9): Spinbilanz der OP5-Triade im Triadenblock `prop:triadic-two-probe`. **Trägt teilweise.** Stationär + symmetrisch +
+  Axialspin null ⇒ ε = g_Y (jedes χ); W verlangt dann χ = √2 g_Y; kein Kandidat des Bestands gibt √2. Nachträglich: am W-Punkt Ω_△ = −g + 4g|v⟩⟨v|,
+  v = (1, 1, √2)/2 (Rang-eins-Vermittler durch den spinbilanzierten Zustand). Seed-Liste gleich. Ordner `hilbert_shift_felder_2026_11_24/w_spinbilanz_triade_h382/`.
+- Weggabel beim Autor: (a) ruhen, H382 in v5-r10 / (b) H383: Rang-eins-Form nativ (Schließungsfunktional Λ, Vermittler durch spinbilanzierten
+  Zustand)? / (c) gemeinsame Mehrkern-Ablesung.
+- Artikel auf Stand v5-r09; H382 kommt mit v5-r10. Nächste freie Nummern H383, k611, Runde v5-r10.
+
 ## 03.12.2026 · H381 (k609) · Claude-Thread „weitermachen“
 
 - PR #628 (OP5-Erkundungen Vektortorsion und drei Sondenmoden aus dem lokalen Klon, dazu H381-Vorab) vom Autor gemergt.
