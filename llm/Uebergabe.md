@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H388 (k616) · Claude-Thread „weitermachen“
+
+- **H388** (Vorab 054defe): Welches J meint der Heisenberg-Kompensator im Bestand, J_B oder L8⁻¹R8? **Trägt teilweise.** Zwei Objekte unter einem Namen: J_B-Gruppe (Frame-Tausch) 15 rechnende Stellen, L8⁻¹R8-Gruppe (Kern-Projektion) 7; dazu 2 abstrakte, 1 eigene Lesart (r42/r43), 1 unstimmige (`thm:hc-quasiconformal`), 4 ohne Träger. 𝓗_C der Feldwirkung hängt nur an einem abstrakten J² = 1; die Weggabel entscheidet der Bestand nicht. Namensvorschlag: „Frame-Kompensator“ ½(1 + J_B) und „Kern-Projektor“ ½(1 + L8⁻¹R8). Seed-Liste gleich. Rechnung k616 Python, Gegenprobe k616b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/kompensator_j_lesart_h388/`.
+- Weggabel bei Marc: (a) Strang Z2 anhalten, H382–H388 als Runde v5-r10 mit dem Namensvorschlag einbauen (Empfehlung) / (b) Lesart von 𝓗_C ausdrücklich setzen / (c) zurück zu OP5.
+- Nächste freie Nummern H389, k617. Nächste Runde v5-r10 (soll H382–H388 aufnehmen).
+
 ## 03.12.2026 · Weggabel Kompensator-J · Claude-Thread „weitermachen“
 
 - Offene Weggabel nach H387 (Marc zuerst J_B gewählt, dann unsicher: „das andere könnte aber auch sein“): Meint der Heisenberg-Kompensator ½(1 + J) **J = J_B** (Frame-Tausch, wie `prop:compensator` und S1; Minimum der Kompensator-Quartik bei 45°) oder **J = L8⁻¹R8** (r79.1(c), Kern-Projektion; Quartik auf dem Kern flach)? Nicht entschieden, in der Seed-Liste bei Z2 als Weggabel vermerkt.
