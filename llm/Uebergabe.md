@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · H394 (k622) · Claude-Thread „weitermachen“
+
+- **H394** (Vorab-Notiz `Vorab_H394.md` vor der Rechnung): Legen die triadischen Austauschslots des OP5-Blocks χ/g_Y = √2 fest? **Trägt teilweise.** Keine Bestandsform von 𝒯/𝓜₁₆ legt χ/g fest (nur Symbole); feste Formen geben χ/g ∈ {0, 1}. Im vollständig gleich gekoppelten Graphen mit Ψ_⊥ der Dimension n: χ = √n g, ε = (n − 1)g, W-Punkt ⇔ n = 2. Lesart: vier gleich gekoppelte Moden, Ω + g = g·J₄, v = Gleichvektor mit zwei zusammengelegten Moden (nachträglich). Gesetzt: dim Ψ_⊥ = 2 (Bestand lässt die Dimension offen, `native-operator-link.tex:181–185`). Bilanz W H382–H394: offene Wahl ε → χ/g → v → C ↔ S → dim Ψ_⊥ = 2. Seed-Liste gleich (Umbenennung). Rechnung k622 Python, Gegenprobe k622b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/austauschslots_op5_h394/`. Wiki und Seed-Liste nachgezogen; Artikel nicht angefasst.
+- **Weggabel bei Marc:** (a) H395: Trägt Ψ_⊥ den Kern span{1, e₈}? (b) Mehrkern-Ablesung; (c) Strang anhalten, Runde v5-r11.
+- Nächste freie Nummern H395, k623. Nächste Runde v5-r11 (soll H393, H394 ff. aufnehmen).
+
 ## 03.12.2026 · H393 (k621) · Claude-Thread „weitermachen“
 
 - **H393** (Vorab-Notiz `Vorab_H393.md` vor der Rechnung): Gibt der Bestand eine Abbildung Kern span{1, e₈} → gerade Triaden-Ebene (s, e₃)? **Widerlegt.** Φ = ±1 (e₀ → s, e₈ → e₃) ist die einzige Lösung von Φ C Φ⁻¹ = S, Φ (L8·C) Φ⁻¹ = J_v, reine Konvention (H384 B3). M1 (Spiegelung gegen Drehung) und M2 (Koide-45° in mitdrehender Ebene, K = ⅔ für jedes δ) scheitern, M3 ohne Matrix. W behält die Setzung C ↔ S. Nachträglicher Nebenbefund: (T_⊥/√2)·S = L8|Kern. Seed-Liste gleich. Rechnung k621 Python, Gegenprobe k621b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/kern_triade_abbildung_h393/`. Wiki (Forschungsstand, Offene-Probleme) und Seed-Liste nachgezogen; Artikel nicht angefasst.
