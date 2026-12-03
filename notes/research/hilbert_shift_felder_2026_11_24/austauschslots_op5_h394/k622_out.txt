@@ -1,0 +1,116 @@
+=== S1: Formen von T (3 Sonden A,B,C; Omega1=Omega2=0; eps = Omega_perp = freie Diagonale) ===
+--- F1 S3-symmetrisch (alle Paare gleich) 
+  H = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+  |H12|,|H13|,|H23| = 1 1 1
+  Austauschdefekt ||[H,J]||_F^2 = 0
+  chi/g (Norm |H13|/|H12|) = 1  numerisch 1.00000000000000
+  Charakteristisches Polynom (eps frei, -det(H-lam)): -(lambda + 1)*(epsilon*lambda - epsilon - lambda**2 + lambda + 2)
+  Spektrum bei eps=0: {2: 1, -1: 2}
+  Spektrum bei eps=1: {-1: 1, 1 - sqrt(2): 1, 1 + sqrt(2): 1}
+  Ziel {3g,-g,-g} erreichbar? Loesungen (in ['epsilon'] ): []
+--- F2 Generationszyklus aU+a*U^+ (Phase theta) 
+  H = [[0, exp(-I*theta), exp(I*theta)], [exp(I*theta), 0, exp(-I*theta)], [exp(-I*theta), exp(I*theta), 0]]
+  |H12|,|H13|,|H23| = 1 1 1
+  Austauschdefekt ||[H,J]||_F^2 = 24*sin(theta)**2
+  chi/g (Norm |H13|/|H12|) = 1  numerisch 1.00000000000000
+  Charakteristisches Polynom (eps frei, -det(H-lam)): -(epsilon*lambda**2*exp(3*I*theta) - epsilon*exp(3*I*theta) - lambda**3*exp(3*I*theta) + 3*lambda*exp(3*I*theta) + exp(6*I*theta) + 1)*exp(-3*I*theta)
+  Spektrum bei eps=0: {2*cos(theta): 1, (sqrt(3)*(-exp(2*I*theta))**(3/2) + sqrt(3)*sqrt(-exp(2*I*theta)) - exp(3*I*theta) - exp(I*theta))*exp(-2*I*theta)/2: 1, sqrt(3)*sqrt(-exp(2*I*theta))/2 - sqrt(3)*sqrt(-exp(2*I*theta))*exp(-2*I*theta)/2 - exp(I*theta)/2 - exp(-I*theta)/2: 1}
+  Spektrum bei eps=1: {((3*sqrt(3)*sqrt(8*cos(3*theta) + 54*cos(6*theta) - 94) - 54*cos(3*theta) - 2)**(1/3)/3 - (6*sqrt(3)*sqrt(8*cos(3*theta) + 54*cos(6*theta) - 94) - 108*cos(3*theta) - 4)**(2/3)/6 - 10*2**(1/3)/3)/(3*sqrt(3)*sqrt(8*cos(3*theta) + 54*cos(6*theta) - 94) - 54*cos(3*theta) - 2)**(1/3): 1, ((((sqrt(((27*exp(6*I*theta) + 2*exp(3*I*theta) + 27)**2 - 4000*exp(6*I*theta))*exp(-6*I*theta)) - 29)*exp(3*I*theta) - 27*exp(6*I*theta) + 27*exp(3*I*theta) - 27)*exp(-3*I*theta))**(1/3)*(1 - sqrt(3)*I)*(2**(2/3)*(((sqrt(((27*exp(6*I*theta) + 2*exp(3*I*theta) + 27)**2 - 4000*exp(6*I*theta))*exp(-6*I*theta)) - 29)*exp(3*I*theta) - 27*exp(6*I*theta) + 27*exp(3*I*theta) - 27)*exp(-3*I*theta))**(1/3)*(1 - sqrt(3)*I) + 4) + 80*2**(1/3))/(12*(((sqrt(((27*exp(6*I*theta) + 2*exp(3*I*theta) + 27)**2 - 4000*exp(6*I*theta))*exp(-6*I*theta)) - 29)*exp(3*I*theta) - 27*exp(6*I*theta) + 27*exp(3*I*theta) - 27)*exp(-3*I*theta))**(1/3)*(1 - sqrt(3)*I)): 1, ((((sqrt(((27*exp(6*I*theta) + 2*exp(3*I*theta) + 27)**2 - 4000*exp(6*I*theta))*exp(-6*I*theta)) - 29)*exp(3*I*theta) - 27*exp(6*I*theta) + 27*exp(3*I*theta) - 27)*exp(-3*I*theta))**(1/3)*(1 + sqrt(3)*I)*(2**(2/3)*(((sqrt(((27*exp(6*I*theta) + 2*exp(3*I*theta) + 27)**2 - 4000*exp(6*I*theta))*exp(-6*I*theta)) - 29)*exp(3*I*theta) - 27*exp(6*I*theta) + 27*exp(3*I*theta) - 27)*exp(-3*I*theta))**(1/3)*(1 + sqrt(3)*I) + 4) + 80*2**(1/3))/(12*(((sqrt(((27*exp(6*I*theta) + 2*exp(3*I*theta) + 27)**2 - 4000*exp(6*I*theta))*exp(-6*I*theta)) - 29)*exp(3*I*theta) - 27*exp(6*I*theta) + 27*exp(3*I*theta) - 27)*exp(-3*I*theta))**(1/3)*(1 + sqrt(3)*I)): 1}
+  Ziel {3g,-g,-g} erreichbar? Loesungen (in ['epsilon', 'theta'] ): []
+  F2 Spektrum 2cos(theta+2pi k/3), theta=0: {2: 1, -1: 2}
+--- F2' Kopien-Z3 (invariant unter Zyklus, theta=0) = F1 (identisch mit F1)
+  H = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+  |H12|,|H13|,|H23| = 1 1 1
+  Austauschdefekt ||[H,J]||_F^2 = 0
+  chi/g (Norm |H13|/|H12|) = 1  numerisch 1.00000000000000
+  Charakteristisches Polynom (eps frei, -det(H-lam)): -(lambda + 1)*(epsilon*lambda - epsilon - lambda**2 + lambda + 2)
+  Spektrum bei eps=0: {2: 1, -1: 2}
+  Spektrum bei eps=1: {-1: 1, 1 - sqrt(2): 1, 1 + sqrt(2): 1}
+  Ziel {3g,-g,-g} erreichbar? Loesungen (in ['epsilon'] ): []
+
+  Fano/Quaternion: Hermitesches T = i P L_x P auf Sondenrichtungen R (Zusatzwahl: Faktor i fuer Hermitizitaet)
+   Tripel Gerade? False Betraege (|T12|,|T13|,|T23|) sortiert (0, 0, 0) Anzahl (Tripel,Richtung) 112
+   Tripel Gerade? False Betraege (|T12|,|T13|,|T23|) sortiert (0, 0, 1) Anzahl (Tripel,Richtung) 84
+   Tripel Gerade? True Betraege (|T12|,|T13|,|T23|) sortiert (0, 0, 0) Anzahl (Tripel,Richtung) 28
+   Tripel Gerade? True Betraege (|T12|,|T13|,|T23|) sortiert (0, 0, 1) Anzahl (Tripel,Richtung) 21
+  => Nur auf einer Fano-Geraden (Quaternion-Tripel) ist T != 0; sonst T=0 (kein Slot) oder hoechstens ein Paar (chi=0).
+  Gerade (e1,e2,e3), x=(x1,x2,x3): iL_x = [[0, -I*x3, I*x2], [I*x3, 0, -I*x1], [-I*x2, I*x1, 0]]
+--- F3 Quaternion-Gerade, x ~ (1,1,1) (symmetrische Wahl) (Zusatzwahl: x)
+  H = [[0, -I, I], [I, 0, -I], [-I, I, 0]]
+  |H12|,|H13|,|H23| = 1 1 1
+  Austauschdefekt ||[H,J]||_F^2 = 24
+  chi/g (Norm |H13|/|H12|) = 1  numerisch 1.00000000000000
+  Charakteristisches Polynom (eps frei, -det(H-lam)): -epsilon*lambda**2 + epsilon + lambda**3 - 3*lambda
+  Spektrum bei eps=0: {-sqrt(3): 1, sqrt(3): 1, 0: 1}
+  Spektrum bei eps=1: {1/3 + 10/(3*(1 + 3*sqrt(111)*I)**(1/3)) + (1 + 3*sqrt(111)*I)**(1/3)/3: 1, (-40 + (1 + 3*sqrt(111)*I)**(1/3)*(1 - sqrt(3)*I)*(2 + (-1 + sqrt(3)*I)*(1 + 3*sqrt(111)*I)**(1/3)))/(6*(1 + 3*sqrt(111)*I)**(1/3)*(1 - sqrt(3)*I)): 1, (-40 + (1 + 3*sqrt(111)*I)**(1/3)*(1 + sqrt(3)*I)*(2 - (1 + 3*sqrt(111)*I)**(1/3)*(1 + sqrt(3)*I)))/(6*(1 + 3*sqrt(111)*I)**(1/3)*(1 + sqrt(3)*I)): 1}
+  Ziel {3g,-g,-g} erreichbar? Loesungen (in ['epsilon'] ): []
+--- F3' Quaternion-Gerade, x=e3 (ein Paar) 
+  H = [[0, -I, 0], [I, 0, 0], [0, 0, 0]]
+  |H12|,|H13|,|H23| = 1 0 0
+  Austauschdefekt ||[H,J]||_F^2 = 8
+  chi/g (Norm |H13|/|H12|) = 0  numerisch 0
+  Charakteristisches Polynom (eps frei, -det(H-lam)): -(epsilon - lambda)*(lambda - 1)*(lambda + 1)
+  Spektrum bei eps=0: {-1: 1, 1: 1, 0: 1}
+  Spektrum bei eps=1: {-1: 1, 1: 2}
+  Ziel {3g,-g,-g} erreichbar? Loesungen (in ['epsilon'] ): []
+  F4 Nicht-Gerade (e1,e2,e4), x=e1+e2+e4: T = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  (Nullmatrix: keine Slots)
+--- K1 T_P=iA (analysis/OP5_Common_Operator_Representation.md, sym. Wahl omega=mu=nu=1) (= Fano-Gerade-Typ)
+  H = [[0, -I, -I], [I, 0, -I], [I, I, 0]]
+  |H12|,|H13|,|H23| = 1 1 1
+  Austauschdefekt ||[H,J]||_F^2 = 8
+  chi/g (Norm |H13|/|H12|) = 1  numerisch 1.00000000000000
+  Charakteristisches Polynom (eps frei, -det(H-lam)): -epsilon*lambda**2 + epsilon + lambda**3 - 3*lambda
+  Spektrum bei eps=0: {-sqrt(3): 1, sqrt(3): 1, 0: 1}
+  Spektrum bei eps=1: {1/3 + 10/(3*(1 + 3*sqrt(111)*I)**(1/3)) + (1 + 3*sqrt(111)*I)**(1/3)/3: 1, (-40 + (1 + 3*sqrt(111)*I)**(1/3)*(1 - sqrt(3)*I)*(2 + (-1 + sqrt(3)*I)*(1 + 3*sqrt(111)*I)**(1/3)))/(6*(1 + 3*sqrt(111)*I)**(1/3)*(1 - sqrt(3)*I)): 1, (-40 + (1 + 3*sqrt(111)*I)**(1/3)*(1 + sqrt(3)*I)*(2 - (1 + 3*sqrt(111)*I)**(1/3)*(1 + sqrt(3)*I)))/(6*(1 + 3*sqrt(111)*I)**(1/3)*(1 + sqrt(3)*I)): 1}
+  Ziel {3g,-g,-g} erreichbar? Loesungen (in ['epsilon'] ): []
+--- K2 Residual-Lift-Familie (analysis/OP5_QAM_Residual_Lift.tex ~5025, deklariert, nicht nativ): c+ = sqrt(2)*k*cos(delta/2) , c- = sqrt(2)*I*k*sin(delta/2)
+  Austauschdefekt ||[H,J]||_F^2 = 16*k**2*sin(delta/2)**2  ; chi/g = k (frei), delta=0 -> exchange-symmetrisch; k und omega_perp frei
+  => chi/g = k nicht festgelegt; sqrt2 nur per Wahl k=sqrt2 g.
+
+=== S2: Psi_perp mit Traeger n; jede Komponente gleich mit g an A und B gekoppelt ===
+ chi_eff := (s|H|p)/sqrt2 mit s=(A+B)/sqrt2, p=Summe der n perp-Moden/sqrt(n); H_ss=g (Differenzkanal -g)
+ n=1 perp-perp-Kopplung=keine: H_ss=1, chi_eff=(s|H|p)/sqrt2=1 (=sqrt(n) g? True), eps=(p|H|p)=0 ((n-1)g? True), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {2: 1, -1: 2} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=1 perp-perp-Kopplung=g (vollstaendiger Graph): H_ss=1, chi_eff=(s|H|p)/sqrt2=1 (=sqrt(n) g? True), eps=(p|H|p)=0 ((n-1)g? True), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {2: 1, -1: 2} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=2 perp-perp-Kopplung=keine: H_ss=1, chi_eff=(s|H|p)/sqrt2=sqrt(2) (=sqrt(n) g? True), eps=(p|H|p)=0 ((n-1)g? False), eps=g? False, chi=sqrt2 g? True
+     Spektrum: {-1: 1, 1/2 - sqrt(17)/2: 1, 1/2 + sqrt(17)/2: 1, 0: 1} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=2 perp-perp-Kopplung=g (vollstaendiger Graph): H_ss=1, chi_eff=(s|H|p)/sqrt2=sqrt(2) (=sqrt(n) g? True), eps=(p|H|p)=1 ((n-1)g? True), eps=g? True, chi=sqrt2 g? True
+     Spektrum: {3: 1, -1: 3} ; Spektrum exakt {3g, -g (N-1 mal)}? True
+ n=3 perp-perp-Kopplung=keine: H_ss=1, chi_eff=(s|H|p)/sqrt2=sqrt(3) (=sqrt(n) g? True), eps=(p|H|p)=0 ((n-1)g? False), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {3: 1, -1: 1, -2: 1, 0: 2} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=3 perp-perp-Kopplung=g (vollstaendiger Graph): H_ss=1, chi_eff=(s|H|p)/sqrt2=sqrt(3) (=sqrt(n) g? True), eps=(p|H|p)=2 ((n-1)g? True), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {4: 1, -1: 4} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=4 perp-perp-Kopplung=keine: H_ss=1, chi_eff=(s|H|p)/sqrt2=2 (=sqrt(n) g? True), eps=(p|H|p)=0 ((n-1)g? False), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {-1: 1, 1/2 - sqrt(33)/2: 1, 1/2 + sqrt(33)/2: 1, 0: 3} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=4 perp-perp-Kopplung=g (vollstaendiger Graph): H_ss=1, chi_eff=(s|H|p)/sqrt2=2 (=sqrt(n) g? True), eps=(p|H|p)=3 ((n-1)g? True), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {5: 1, -1: 5} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=7 perp-perp-Kopplung=keine: H_ss=1, chi_eff=(s|H|p)/sqrt2=sqrt(7) (=sqrt(n) g? True), eps=(p|H|p)=0 ((n-1)g? False), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {-1: 1, 1/2 - sqrt(57)/2: 1, 1/2 + sqrt(57)/2: 1, 0: 6} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ n=7 perp-perp-Kopplung=g (vollstaendiger Graph): H_ss=1, chi_eff=(s|H|p)/sqrt2=sqrt(7) (=sqrt(n) g? True), eps=(p|H|p)=6 ((n-1)g? True), eps=g? False, chi=sqrt2 g? False
+     Spektrum: {8: 1, -1: 8} ; Spektrum exakt {3g, -g (N-1 mal)}? False
+ Allgemein vollstaendiger Graph K_N (N=n+2): Ω_△+g = g*J_N (Rang eins), Spektrum {(N-1)g, -g (N-1)x}; 3g <=> N=4 <=> n=2.
+ Ohne perp-perp-Kopplung: eps frei (0). Mit eps=g von H382 und chi=sqrt(n) g: Zielspektrum nur bei n=2: chi^2=2g^2 (H382).
+ gerader Block bei eps=g, chi=sqrt(n) g: Eigenwerte = {-sqrt(2)*sqrt(n) + 1: 1, sqrt(2)*sqrt(n) + 1: 1}  -> 3 und -1 nur bei n=2: [2]
+ mit perp-perp-Kopplung g: eps=(n-1)g -> eps=g nur bei n=2 (H382-Bedingung eps=g und chi=sqrt2 g erfuellt, aber nur durch dieselbe Wahl n=2 UND perp-perp=g)
+
+=== S3: M16 / P_C7 M16 P_C7 zwischen Sondenrichtungen ===
+ M16 hat im Bestand keine Matrix (nur 'Kompensatormatrix 16x16', Prosa-Definition 16_master_model.tex:297-301; Nomenklatur 08_nomenclature.tex:62).
+ => Matrixelemente zwischen Sondenrichtungen: NICHT DEFINIERT.
+ Bedingt (12_structural_core.tex:~570-600, Lemma diag. Selbsttraversal): M|_{im C}=lambda0 id => liegen die drei Sondenrichtungen in im C: P M P = lambda0 P, diagonal, keine Slots (chi=g=0).
+ Modell (analysis/OP5_Common_Operator_Representation.md 4.1): M=lm I+(lp-lm)C, C Rang-1-Projektor auf c=(a,a,b)/norm (nicht im Bestand gesetzt):
+   P M P = [[(a**2*lambda_minus + a**2*lambda_plus + b**2*lambda_minus)/(2*a**2 + b**2), a**2*(-lambda_minus + lambda_plus)/(2*a**2 + b**2), a*b*(-lambda_minus + lambda_plus)/(2*a**2 + b**2)], [a**2*(-lambda_minus + lambda_plus)/(2*a**2 + b**2), (a**2*lambda_minus + a**2*lambda_plus + b**2*lambda_minus)/(2*a**2 + b**2), a*b*(-lambda_minus + lambda_plus)/(2*a**2 + b**2)], [a*b*(-lambda_minus + lambda_plus)/(2*a**2 + b**2), a*b*(-lambda_minus + lambda_plus)/(2*a**2 + b**2), (2*a**2*lambda_minus + b**2*lambda_plus)/(2*a**2 + b**2)]]
+   Slots: g=(lp-lm)a^2/N, chi=(lp-lm)ab/N, eps-g-Differenz =(lp-lm)(b^2-a^2)/N; chi/g = b/a  (frei; = sqrt2 nur bei b=sqrt2 a, d.h. Wahl des Vektors v, H383)
+   Liegen alle Sondenrichtungen in im C (c ~ jede Richtung), ist C=P: M=lp*I -> diagonal.
+
+=== Teil C: Tabelle Kandidat x (im Bestand definiert? | chi/g_Y | =sqrt2? | eps=g? | Zusatzwahl) ===
+Kandidat | im Bestand definiert? | chi/g_Y | =sqrt2? | eps=g? / Spektrum | Zusatzwahl
+F1 S3-symmetrisches T (alle Paare gleich) | nein: keine Matrix im Bestand (eigene Annahme, alle Paare gleich) | 1 | nein | nur mit eps=g (gesetzt): Spektrum {1±sqrt2,-1}g, Ziel {3,-1,-1} nicht | eps frei; chi/g=1 fest, aber !=sqrt2
+F2 Generationszyklus aU+a*U^+ / Kopien-Z3 | Form ja (generation-coupling.tex:169-207), aber als L auf Generationen, nicht als T | 1 (Betrag) | nein | eps frei | Phase theta frei; Ziel nicht
+F3 Fano-Gerade L_x (Quaternion-Tripel), x~(1,1,1) | L_x nativ (Oktonionen); Einschraenkung auf Sonden nicht im Bestand | 1 (T=iA, Spektrum {0,±sqrt3}) | nein | eps frei; Austauschsymmetrie J_s verletzt (A12 antisymmetrisch) | x, Faktor i, Zuordnung Sonden<->Richtungen
+F3' L_x, x=e3 / Nicht-Gerade | L_x ja; Zuordnung nein | chi=0 bzw. T=0 | nein | - | -
+K1 T_P=iA (OP5_Common_Operator_Representation 4.2) | ja als Vergleichsbeispiel (hermitesch, rein imaginaer), nicht nativ | frei (|a|-Verhaeltnisse omega:mu:nu) | nur bei Wahl | eps frei | omega,mu,nu
+K2 Residual-Lift-Familie H=[[w1,g,c1],..] | deklariert, nicht nativ | k (frei) | nur Wahl k=sqrt2 g | omega_perp frei | k, delta
+S2 Psi_perp Traeger n, gleiche Kopplung g, kein perp-perp | Dimension n im Bestand NICHT festgelegt (native-operator-link.tex:182-185) | sqrt(n) | n=2 | eps frei (0) | n=2 (Dimension) UND eps=g
+S2' wie S2, alle Moden paarweise g (K_{n+2}) | n nicht festgelegt | sqrt(n) | n=2 | eps=(n-1)g; =g nur n=2; Spektrum {(n+1)g,-g,...}: 3g nur n=2 | n=2 und perp-perp=g (= 4 gleich gekoppelte Moden)
+S3 P_C7 M16 P_C7 | NEIN: M16 ohne Matrix; bedingt M|imC=lambda0 id => keine Slots | nicht definiert | - | - | Vektor c in Sondenebene (b/a) = H383-Setzung
