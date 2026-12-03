@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · H396 (k624) · Claude-Thread „weitermachen“
+
+- **H396** (Vorab-Notiz `Vorab_H396.md` vor der Rechnung): Gibt eine Feld-Bilinearform mehrerer Kerne die gleiche Kopplung der vier Moden am W-Punkt? **Trägt teilweise (schwach).** Keine Mehrkern-Bilinearform im Bestand gibt g(J₄ − 1); gleiche Beträge auf vier Moden nur aus dem H147-Vektor (1, 1, 1, 1) (Skalaraustausch λJ₄, Diagonale λ statt −λ). Ein Summenfeld ohne Eigenanteil gäbe genau g(J_N − 1), steht aber nicht im Bestand; Vierkern-Generator der Erkundung hat S₄-Anteil 0. Endstand: W = Austauschteil des Summenfelds von vier gleich gekoppelten Moden; gesetzt N = 4 mit Zuordnung, Abzug des Eigenanteils (Diagonalenergie H381), Z2 (J_B statt C). Bilanz: dritte Runde in Folge teilweise (H394–H396). Seed-Liste gleich. Rechnung k624 Python, Gegenprobe k624b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/mehrkern_ablesung_h396/`. Wiki und Seed-Liste nachgezogen; Artikel nicht angefasst.
+- **Weggabel bei Marc:** (a) Strang W anhalten, H393–H396 als Runde v5-r11 (Empfehlung); (b) Abzug des Eigenanteils im Bestand suchen; (c) N = 4: vier Kopien = zwei Sonden + Kerndublett?
+- Nächste freie Nummern H397, k625. Nächste Runde v5-r11 (soll H393–H396 aufnehmen).
+
 ## 03.12.2026 · H395 (k623) · Claude-Thread „weitermachen“
 
 - **H395** (Vorab-Notiz `Vorab_H395.md` vor der Rechnung): Trägt Ψ_⊥ den Kern span{1, e₈}? **Trägt teilweise.** Mit innerem Block g·J_B und J_B-Invarianz (trivial auf A, B) folgt w ∝ (1, 1) = Kern-45°, ε = g ohne Spinbilanz, 135° entkoppelt mit −g. Beträge (innerer Block = g, |w| = g) nicht aus dem Bestand; nur die volle S₄ der vier Moden gibt sie (nicht im Bestand). Innerer Block C gibt den W-Punkt bei 0°, J_B gegen C ist Z2 in neuer Gestalt; die Spin-Lesart H382 ist der invariante Dreiraum der Kern-Lesart. Bilanz (zweimal teilweise, H394/H395): offene Wahl ε → χ/g → v → C ↔ S → dim Ψ_⊥ = 2 → (Ψ_⊥ = Kern, J_B statt C, gleiche Beträge); Ziel (3g, −g) selbst gesetzt. Seed-Liste gleich (Umbenennung mit Teilherleitung der Richtung). Rechnung k623 Python, Gegenprobe k623b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/psi_perp_kern_h395/`. Wiki und Seed-Liste nachgezogen; Artikel nicht angefasst.

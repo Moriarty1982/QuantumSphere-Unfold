@@ -1,0 +1,200 @@
+=== B1: Austauschteil des Summenfelds, Eigenanteil abgezogen: |sum u_a|^2 - sum |u_a|^2 -> J_N - 1 ===
+--- B1 N=2
+    N=2  Matrix=[[0, g], [g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={-g: 1, g: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- B1 N=3
+    N=3  Matrix=[[0, g, g], [g, 0, g], [g, g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={2*g: 1, -g: 2}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- B1 N=4
+    N=4  Matrix=[[0, g, g, g], [g, 0, g, g], [g, g, 0, g], [g, g, g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={3*g: 1, -g: 3}
+    W-Punkt (N=4, Rest=0, b/a=-1): JA
+--- B1 N=5
+    N=5  Matrix=[[0, g, g, g, g], [g, 0, g, g, g], [g, g, 0, g, g], [g, g, g, 0, g], [g, g, g, g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={4*g: 1, -g: 4}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- B1 N=6
+    N=6  Matrix=[[0, g, g, g, g, g], [g, 0, g, g, g, g], [g, g, 0, g, g, g], [g, g, g, 0, g, g], [g, g, g, g, 0, g], [g, g, g, g, g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={5*g: 1, -g: 5}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+
+=== B2: neutraler Skalar gleich gekoppelt (H147): lambda*J_N (Diagonale lambda = Selbstkopplung) ===
+--- B2 N=3
+    N=3  Matrix=[[lambda, lambda, lambda], [lambda, lambda, lambda], [lambda, lambda, lambda]]
+    a=lambda, b=0, b/a=0, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={3*lambda: 1, 0: 2}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- B2 N=4
+    N=4  Matrix=[[lambda, lambda, lambda, lambda], [lambda, lambda, lambda, lambda], [lambda, lambda, lambda, lambda], [lambda, lambda, lambda, lambda]]
+    a=lambda, b=0, b/a=0, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={4*lambda: 1, 0: 3}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+
+Diagonale B1 gegen B2 (N=4, lambda=g): B2 - B1 = [[g, 0, 0, 0], [0, g, 0, 0], [0, 0, g, 0], [0, 0, 0, g]] -> genau g*1 (Eigenanteil)
+Allgemein x*J + y*1: b/a = y/x. B1: y=-x (Eigenanteil abgezogen), B2: y=0 (Eigenanteil bleibt). Der Bestand (H147, v5-research-layers.tex:574) sagt nur 'gleiche Kopplung an alle vier Kopien, Staerke offen'.
+Diagonale legt in B2 die Selbstkopplung des Skalars an dieselbe Kopie fest (Skalar-Austausch zwischen a und a), in B1 die Konvention 'Eigenanteil abgezogen' (Normalordnung/Selbstenergie-Subtraktion). H344(b): Skalar mit Spurkopplung alpha gibt m_K=(1+alpha^2) m~: ein DIAGONALER Beitrag alpha^2 bleibt erhalten, nicht abgezogen.
+Spektrum x*J_4+y*1: {y: 3, 4*x + y: 1}
+
+=== B3: Interferenzablesung K+^† M K- + K-^† M K+ ; K± = exp(±h σ_y)/sqrt(2 cosh 2h) ===
+  M=1: getrennt = 1 * M, Interferenz = 1/cosh(2*h) * M ; Reste [[0, 0], [0, 0]] [[0, 0], [0, 0]]
+  M=C: getrennt = 1/cosh(2*h) * M, Interferenz = 1 * M ; Reste [[0, 0], [0, 0]] [[0, 0], [0, 0]]
+  M=σ_x: getrennt = 1/cosh(2*h) * M, Interferenz = 1 * M ; Reste [[0, 0], [0, 0]] [[0, 0], [0, 0]]
+  M=σ_y: getrennt = 1 * M, Interferenz = 1/cosh(2*h) * M ; Reste [[0, 0], [0, 0]] [[0, 0], [0, 0]]
+  (erwartet: {1,σ_y}: (1, sech 2h); {C,σ_x}: (sech 2h, 1))
+  Paarmatrix ueber N identische Kerne: Eintrag (a,b) = K+^(a)† M K-^(b) + K-^(a)† M K+^(b) = fi*M fuer alle a,b -> Modenmatrix fi*J_N (mit Selbstterm) oder fi*(J_N-1) (nur a!=b).
+--- B3 N=4, Paare a!=b, Faktor fi (skalar, M=1 -> sech 2h)
+    Diagonale ausgeschlossen = ZUSATZWAHL
+    N=4  Matrix=[[0, sech(2*h), sech(2*h), sech(2*h)], [sech(2*h), 0, sech(2*h), sech(2*h)], [sech(2*h), sech(2*h), 0, sech(2*h)], [sech(2*h), sech(2*h), sech(2*h), 0]]
+    a=sech(2*h), b=-sech(2*h), b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={3*sech(2*h): 1, -sech(2*h): 3}
+    W-Punkt (N=4, Rest=0, b/a=-1): JA
+--- B3 N=4, alle (a,b) inkl. a=b
+    Selbstterm enthalten: b=0
+    N=4  Matrix=[[sech(2*h), sech(2*h), sech(2*h), sech(2*h)], [sech(2*h), sech(2*h), sech(2*h), sech(2*h)], [sech(2*h), sech(2*h), sech(2*h), sech(2*h)], [sech(2*h), sech(2*h), sech(2*h), sech(2*h)]]
+    a=sech(2*h), b=0, b/a=0, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={4*sech(2*h): 1, 0: 3}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- B3 N=4, getrennte Ablesung (nur a=b)
+    getrennt: nur Diagonale, a=0
+    N=4  Matrix=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    a=0, b=1, b/a=a=0, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={1: 4}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+  Gleichheit der Betraege folgt hier aus der Identitaet der Kerne (gleiches h, gleiche K±), nicht aus der Form. Bei verschiedenen h_a gaebe der Eintrag (a,b) einen h-abhaengigen Faktor.
+  Eintrag (a,b) bei h_a != h_b, M=1: [[cosh(h_a - h_b)/(sqrt(cosh(2*h_a))*sqrt(cosh(2*h_b))), 0], [0, cosh(h_a - h_b)/(sqrt(cosh(2*h_a))*sqrt(cosh(2*h_b)))]]
+
+=== B4: H = 3S12+3S13-3S14-S23-S24-S34 ===
+--- B4 Modenmatrix C_ij=c_ij (Diagonale 0)
+    Lesart 1: Koeffizienten als Paarkopplungen der vier Moden
+    N=4  Matrix=[[0, 3, 3, -3], [3, 0, -1, -1], [3, -1, 0, -1], [-3, -1, -1, 0]]
+    a=0, b=0, b/a=a=0, Rest-Frobenius^2=60, S_N-invariant=False
+    Spektrum={1: 1, -5: 1, 2 - sqrt(13): 1, 2 + sqrt(13): 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+    Mittel c_ij = 0  (Koeffizient von g*(J_4-1) im S_4-invarianten Anteil)
+    Kreuzblock (1,2)x(3,4): [[3, -3], [-1, -1]] Rang 2
+    Lesart 2 (16x16 Tauschoperator): Spektrum H = {-4*sqrt(3): 3, -6: 1, 0: 8, 6: 1, 4*sqrt(3): 3}
+    Spektrum sum_{i<j} S_ij = {0: 2, 2: 9, 6: 5}
+    S_4-Mittel von H == mean(c)*sum S_ij ? True  (mean c = 0, S_4-Mittel = Nullmatrix: True )
+    -> H enthaelt den W-Punkt g(J_4-1) NICHT (S_4-invarianter Anteil 0); H ist voll 'Rest'. W-Punkt braucht alle c_ij gleich.
+    Allgemein sum c_ij S_ij: S_4-Anteil = mean(c)*sum S_ij; Modenmatrix-Lesart: a=mean(c), b=0 (Diagonale 0 per Konstruktion; b/a=0, nicht -1).
+    HINWEIS Lesart 2: ein Tausch S_ij auf Kernfaktoren entspricht im Moden-Bild g*(E_ij+E_ji) nur formal; die Lesarten sind nicht aequivalent.
+
+=== Bestandsformen aus A ===
+--- G1 H146 Gram 4 Kopien (H142-Relation), Lepton q=0,1
+    k329; Nullvektor c=(-1,-1,1,1): Spektrum {0,3/4,3/4,5/2}
+    N=4  Matrix=[[1, 1/4, 5/8, 5/8], [1/4, 1, 5/8, 5/8], [5/8, 5/8, 1, 1/4], [5/8, 5/8, 1/4, 1]]
+    a=1/2, b=1/2, b/a=1, Rest-Frobenius^2=3/8, S_N-invariant=False
+    Spektrum={5/2: 1, 3/4: 2, 0: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G1 H146 Gram 4 Kopien, Farbe q=1/3,2/3
+    k329; Spektrum {0,1,3/2,3/2}
+    N=4  Matrix=[[1, -1/2, 1/4, 1/4], [-1/2, 1, 1/4, 1/4], [1/4, 1/4, 1, -1/2], [1/4, 1/4, -1/2, 1]]
+    a=0, b=1, b/a=a=0, Rest-Frobenius^2=3/2, S_N-invariant=False
+    Spektrum={1: 1, 3/2: 2, 0: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+    G c (Lepton) = [[0, 0, 0, 0]]  G c (Farbe) = [[0, 0, 0, 0]]
+--- G2 H146a Gram 3 Kopien (Sedenion-Tripel 0,1,2), Lepton
+    k329: sqrt m=(3/4,3/4,3/2)
+    N=3  Matrix=[[1, 1/4, 1/4], [1/4, 1, 1/4], [1/4, 1/4, 1]]
+    a=1/4, b=3/4, b/a=3, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={3/2: 1, 3/4: 2}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G2 H146a Gram 3 Kopien, Farbe
+    k329: sqrt m=(0,3/2,3/2)
+    N=3  Matrix=[[1, -1/2, -1/2], [-1/2, 1, -1/2], [-1/2, -1/2, 1]]
+    a=-1/2, b=3/2, b/a=-3, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={3/2: 2, 0: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G3 H261 Zug 120°: G_kl=w_k·w_l (Gesamtnorm |sum o_k w_k|^2 = o^T G o)
+    v4100:11277, Rahmen sum w w^T = 3/2
+    N=3  Matrix=[[1, -1/2, -1/2], [-1/2, 1, -1/2], [-1/2, -1/2, 1]]
+    a=-1/2, b=3/2, b/a=-3, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={3/2: 2, 0: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G4 r14.3 H=-(aQ+bR), Q=diag(1,0,0), R=J_3/3, a=b=1
+    3 Slots (Generationsraum), keine Kerne; v4100:1827-1829
+    N=3  Matrix=[[-4/3, -1/3, -1/3], [-1/3, -1/3, -1/3], [-1/3, -1/3, -1/3]]
+    a=-1/3, b=-1/3, b/a=1, Rest-Frobenius^2=2/3, S_N-invariant=False
+    Spektrum={-1 - sqrt(3)/3: 1, -1 + sqrt(3)/3: 1, 0: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G5 H359 Gram der zwei Tiefenzeiger (N=2)
+    Erkundung HC-Viertelphase; a=sech 2h, b=1-sech 2h
+    N=2  Matrix=[[1, sech(2*h)], [sech(2*h), 1]]
+    a=sech(2*h), b=1 - sech(2*h), b/a=cosh(2*h) - 1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={sech(2*h) + 1: 1, 1 - sech(2*h): 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G6 r28.1(c) Tausch zweier Kerne ↔ Modenmatrix σ_x = J_2-1 (nur N=2)
+    v490:4001-4012; partieller Tausch exp(-iθS) mit Eigenspektrum ±
+    N=2  Matrix=[[0, g], [g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={-g: 1, g: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G7 Ω_△ (Triade 1,2,⊥) skalare Reduktion, Ω_1=Ω_2=ω, g_Y T=g, χ T=χ
+    v470/10_sphaera_and_physics.tex:2174-2192; symbolisch
+    N=3  Matrix=[[omega, g, chi], [g, omega, chi], [chi, chi, omega_p]]
+    a=2*chi/3 + g/3, b=-2*chi/3 - g/3 + 2*omega/3 + omega_p/3, b/a=(-2*chi - g + 2*omega + omega_p)/(2*chi + g), Rest-Frobenius^2=4*(chi - g)**2/3 + 2*(omega - omega_p)**2/3, S_N-invariant=False
+    Spektrum={-g + omega: 1, g/2 + omega/2 + omega_p/2 - sqrt(8*chi**2 + g**2 + 2*g*omega - 2*g*omega_p + omega**2 - 2*omega*omega_p + omega_p**2)/2: 1, g/2 + omega/2 + omega_p/2 + sqrt(8*chi**2 + g**2 + 2*g*omega - 2*g*omega_p + omega**2 - 2*omega*omega_p + omega_p**2)/2: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G7' Ω_△ mit ω=ω_⊥=0, χ=g
+    Spezialfall, von Hand gewaehlt, N=3
+    N=3  Matrix=[[0, g, g], [g, 0, g], [g, g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={2*g: 1, -g: 2}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G8 OP5 Zwei-Sonden M=g σ_y
+    analysis/OP5_Two_Probe_Exchange_First_Jet.md:7; antisymmetrisch/hermitesch
+    N=2  Matrix=[[0, -I*g], [I*g, 0]]
+    a=0, b=0, b/a=a=0, Rest-Frobenius^2=2*g**2, S_N-invariant=False
+    Spektrum={-g: 1, g: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G8' OP5 symmetrische Reduktion g σ_x
+    Erkundung_W_Vermittler 'Direkter OP5-Tausch' (Modell, nicht Bestand)
+    N=2  Matrix=[[0, g], [g, 0]]
+    a=g, b=-g, b/a=-1, Rest-Frobenius^2=0, S_N-invariant=True
+    Spektrum={-g: 1, g: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G9 Dreisondenmodell {{0,g,g},{g,0,g},{g,g,ε}}
+    Erkundung_W_Vermittler 'Arbeitspunkt' (Modell)
+    N=3  Matrix=[[0, g, g], [g, 0, g], [g, g, epsilon]]
+    a=g, b=epsilon/3 - g, b/a=(epsilon/3 - g)/g, Rest-Frobenius^2=2*epsilon**2/3, S_N-invariant=False
+    Spektrum={-g: 1, epsilon/2 + g/2 - sqrt(epsilon**2 - 2*epsilon*g + 9*g**2)/2: 1, epsilon/2 + g/2 + sqrt(epsilon**2 - 2*epsilon*g + 9*g**2)/2: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G10 H270 Kompensator C=(1+J)/2 (rang 2) auf 16 Komponenten
+    v4100:11598 (r79.1c); Einzelfeld, kein Kopien-Austausch
+    N=16  Matrix=[[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+    a=0, b=1/8, b/a=a=0, Rest-Frobenius^2=7/4, S_N-invariant=False
+    Spektrum={1: 2, 0: 14}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+--- G11 H263 Kopien-Kommutator [u_a,u_b] Koeffizient 2, zyklisch (N=3, antisymmetrisch)
+    v4100:11344-11349
+    N=3  Matrix=[[0, 2, -2], [-2, 0, 2], [2, -2, 0]]
+    a=0, b=0, b/a=a=0, Rest-Frobenius^2=24, S_N-invariant=False
+    Spektrum={-2*sqrt(3)*I: 1, 2*sqrt(3)*I: 1, 0: 1}
+    W-Punkt (N=4, Rest=0, b/a=-1): nein
+    hermitesche Form i*A3: Spektrum {-2*sqrt(3): 1, 2*sqrt(3): 1, 0: 1}
+
+=== C: Tabelle Form x (im Bestand? | N | a, b | b/a=-1? | Zusatzwahl) ===
+B1 Summenfeld ohne Eigenanteil | nein (nur Hypothese; kein Fundort) | frei (n=2..6 gleich gueltig) | a=g, b=-g | ja | N=4; Eigenanteil abziehen; Summenfeld; Zuordnung Moden
+B2 neutraler Skalar (H147) | ja als Aussage (v5:574, v4100:8141), keine Matrix | 4 Kopien | a=λ, b=0 | nein (0) | Diagonale/Normalordnung; Staerke λ offen
+B3 Interferenz K+†MK-+h.c. | Teil: Kernoperatoren im Bestand (H359), Paarung ueber Kerne nein | frei | a=sech2h(M=1,σ_y) bzw. 1(C,σ_x), b=0 oder -a | nur ohne Selbstterm | identische Kerne; Selbstterm weglassen; N; M
+B4 H=3S12+.. | nein (Erkundung, rueckwaerts gebaut) | 4 | a=0 (Mittel), b=0 | nein | nicht S_4-symmetrisch; Rest=H
+G1 H146 Gram 4 Kopien | ja (k329, v4100:8130) | 4 | Lepton a=1/2,b=1/2 (b/a=1); Farbe a=0,b=1 | nein | Rest nicht null (2+2-Block)
+G2/G3 Gram 3 Kopien / H261 | ja | 3 | a=1/4,b=3/4 bzw. a=-1/2,b=3/2 | nein (b/a=3 bzw. -3) | N=3, nicht 4
+G4 r14.3 Q,R | ja (Generationsraum) | 3 | R=J_3/3, Q=diag | nein | keine Kerne
+G5 H359 Zeiger-Gram | ja | 2 | a=sech2h, b=1-sech2h | nein | N=2
+G6 r28.1(c) Tausch | ja (Messmodell) | 2 | a=1,b=-1 (σ_x) | ja, aber N=2 | N=2 statt 4
+G7 Ω_△ triadisch | ja (v470 Prop., symbolisch) | 3 | a nur bei g=χ | nur im Spezialfall | Eintraege nicht festgelegt
+G8-G9 OP5-Sonden | Bestand: M=gσ_y; Erkundungsmodelle σ_x, Dreisonden | 2/3 | g(J-1) bei N=2/ε=0,N=3 | ja bei N=2 bzw. N=3,ε=0 | ε, N=3
+G10 H270 | ja | 16 (1 Feld) | a=0 | nein | kein Austausch
+G11 H263 | ja | 3 | a=0 (antisymm.) | nein | Orientierung offen
+
+(Die Zeile G1 'a' wird oben exakt ausgegeben; die Tabelle nennt die Zerlegung nur verkuerzt, massgeblich sind die Einzelzeilen oben.)
+
+N aus dem Bestand: 2 (r28.1, H359, OP5), 3 (Kopien H138/H261, triadisch, Dreisonden), 4 (H147 Skalar, H146 Gram mit H142-Relation, Erkundung 2 Paare = 4 Hilfskerne), 5 (H143). Keine Form legt N=4 durch die Form selbst; N=4 steht in H147/H146 (vier Kopien) bzw. Erkundung (2x2 Hilfskerne).
