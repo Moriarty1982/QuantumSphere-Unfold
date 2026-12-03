@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### HC-Viertelphase als bedingte Schaltung (03.12.2026)
+
+Vier feste partielle Tausche um π/6 und eine gemeinsame Ablesung mit zwei ungefilterten HS(0)-Referenzkernen ergeben im markierten Ausgang exakt W=P₊−iP₋. Die Erfolgswahrscheinlichkeit beträgt für jeden Eingang rund 4,85 %. Die gemeinsame Messung erhält den additiven Modellstrom auch im Fehlschlagzweig. Eine alternative Spinablesung mit ganzzahlig gewichteten Paartauschen führt ebenfalls zu W. Die gemeinsame Ablesung und ihre Mehrkern-Kopplung bleiben als Feldoperation offen. OP1 bleibt offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_HC_Viertelphase.md)
+
 ### v5-r08: Wandfluss und Zweig der neutralen Form festgeschrieben (03.12.2026)
 Zustimmung des Autors vom 03.12.2026 („weiter“: Wandbild ruht, H377 in v5-r08; danach H378). Runde ohne eigene Rechnung, Register v5.9.0 und Seed-Liste unverändert.
 **Strang L (H377, widerlegt).** Mit Querimpuls zerfällt der x₈-Fluss in den Kernblock span{1, e₈, e_a, e_{8+a}} (T² = m² + p², Schub) und zwölf Richtungen; null nur bei p = ± i m, dort Raten gleich (η = 0). β = η bleibt gesetzt.
