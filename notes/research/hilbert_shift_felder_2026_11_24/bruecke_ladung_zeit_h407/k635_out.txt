@@ -1,0 +1,262 @@
+================================================================================================================
+H407 (k635): Bruecke Ladung - Zeit-Erzeuger.  Python (numpy, sympy)
+================================================================================================================
+Kontrolle der Bausteine: Q_* = Q^L_e8 gleich fs.setup()-Q_*: 0.0e+00; psi^3 = 1: 2.4e-15; P3, P3bar, P0 Raenge 6, 6, 4; G antisymmetrisch: 0.0e+00
+
+##### TEIL A (teilweise nicht blind, exakt): Verflechter-Gleichung [X, L(x)] = L(x*u) (bzw. L(u*x)) fuer x in Im A_(n-1), [X, L(u)] = 0 #####
+Fano-Geraden (Quaternion-Teilalgebren span(1, e_a, e_b, e_c) von O_0), 7 Stueck: [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]
+Verdopplungsform O_0 = H' + H' e7 (Reihenfolge h*e7 wie e_(i+8) = e_i e8):
+  H' = (1, 2, 3): e7 senkrecht zu H' ja; Rang span(H', H' e7) = 8; Abweichung vom Cayley-Dickson-Produkt (Ordnung Hh*e7) 2.0e-15  [= Standard-Quaternionen span(e0..e3) des Bestandsturms]
+  H' = (1, 4, 5): e7 senkrecht zu H' ja; Rang span(H', H' e7) = 8; Abweichung vom Cayley-Dickson-Produkt (Ordnung Hh*e7) 2.2e-15
+  H' = (1, 6, 7): e7 liegt in H' -> e7 nicht senkrecht zu H', keine Verdopplungsform
+  H' = (2, 4, 6): e7 senkrecht zu H' ja; Rang span(H', H' e7) = 8; Abweichung vom Cayley-Dickson-Produkt (Ordnung Hh*e7) 1.8e-15
+  H' = (2, 5, 7): e7 liegt in H' -> e7 nicht senkrecht zu H', keine Verdopplungsform
+  H' = (3, 4, 7): e7 liegt in H' -> e7 nicht senkrecht zu H', keine Verdopplungsform
+  H' = (3, 5, 6): e7 senkrecht zu H' ja; Rang span(H', H' e7) = 8; Abweichung vom Cayley-Dickson-Produkt (Ordnung Hh*e7) 2.3e-15
+  => Teilalgebren H' senkrecht zu e7 mit O_0 = H' + H' e7 und CD-Produkt: [(1, 2, 3), (1, 4, 5), (2, 4, 6), (3, 5, 6)]  (Anzahl 4)
+  Bestandsturm (mul_rek): H = span(e0..e3), Verdopplungseinheit H -> O ist e4 (e_(i+4) = e_i e4); e7 = (7, 1) * e3 e4 liegt in H e4; CD-Abweichung O_0 = H + H e4: 1.8e-15; O_0 = H + H e7: 2.0e-15
+  S = O_0 + O_0 e8: CD-Abweichung (u = e8, O_0 = span(e0..e7)): 3.8e-15
+
+A1  Verflechter auf O_0 (8x8) mit u = e7:
+  H' = (1, 2, 3) (3 Paare), Partner x*u (e_a u), Reihenfolge wie e_(i+8) = e_i e8:
+    voller Operatorraum (8x8): konsistent (Rest 9.4e-15); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 1.6e-14, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['-1/2', '-1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '-1/2', '-1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '-1'], Rest 1.2e-14
+  H' = (1, 2, 3) (3 Paare), Partner u*x (u e_a), Reihenfolge der Furey-Leiter:
+    voller Operatorraum (8x8): konsistent (Rest 9.4e-15); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 1.6e-14, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['1/2', '1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '1/2', '1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['1/2', '1'], Rest 1.2e-14
+  H' = (1, 4, 5) (3 Paare), Partner x*u (e_a u), Reihenfolge wie e_(i+8) = e_i e8:
+    voller Operatorraum (8x8): konsistent (Rest 3.1e-14); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 9.2e-15, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['-1/2', '-1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '-1/2', '-1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '-1'], Rest 3.5e-15
+  H' = (1, 4, 5) (3 Paare), Partner u*x (u e_a), Reihenfolge der Furey-Leiter:
+    voller Operatorraum (8x8): konsistent (Rest 3.1e-14); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 9.2e-15, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['1/2', '1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '1/2', '1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['1/2', '1'], Rest 3.5e-15
+  H' = (2, 4, 6) (3 Paare), Partner x*u (e_a u), Reihenfolge wie e_(i+8) = e_i e8:
+    voller Operatorraum (8x8): konsistent (Rest 1.1e-14); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 1.1e-14, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['-1/2', '-1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '-1/2', '-1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '-1'], Rest 3.8e-15
+  H' = (2, 4, 6) (3 Paare), Partner u*x (u e_a), Reihenfolge der Furey-Leiter:
+    voller Operatorraum (8x8): konsistent (Rest 1.1e-14); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 1.1e-14, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['1/2', '1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '1/2', '1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['1/2', '1'], Rest 3.8e-15
+  H' = (3, 5, 6) (3 Paare), Partner x*u (e_a u), Reihenfolge wie e_(i+8) = e_i e8:
+    voller Operatorraum (8x8): konsistent (Rest 6.6e-15); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 2.3e-14, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['-1/2', '-1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '-1/2', '-1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '-1'], Rest 8.2e-15
+  H' = (3, 5, 6) (3 Paare), Partner u*x (u e_a), Reihenfolge der Furey-Leiter:
+    voller Operatorraum (8x8): konsistent (Rest 6.6e-15); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 2.3e-14, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['1/2', '1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '1/2', '1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['1/2', '1'], Rest 8.2e-15
+  alle e_a, a = 1..6 (6 Paare, wie k634/H345-Form auf O), Partner x*u:
+    voller Operatorraum (8x8): konsistent (Rest 9.5e-15); Loesungsmenge affin, Dimension 1 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 5.6e-15, Dimension 0
+    Ansatz {L,R}: Rest 1.5e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['-1/2', '-1']
+    Ansatz {1,L,R}: Rest 1.5e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '-1/2', '-1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '-1'], Rest 2.1e-15
+  alle e_a, a = 1..6 (6 Paare), Partner u*x:
+    voller Operatorraum (8x8): konsistent (Rest 9.5e-15); Loesungsmenge affin, Dimension 1 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 5.6e-15, Dimension 0
+    Ansatz {L,R}: Rest 1.5e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['1/2', '1']
+    Ansatz {1,L,R}: Rest 1.5e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '1/2', '1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['1/2', '1'], Rest 2.1e-15
+  Vergleich: antisymmetrische Loesung (6 Paare, x*u) = G_e7 := -1/2 L(e7) - R(e7): Rest 1.9e-15; (u*x) = -G_e7: Rest 1.9e-15
+  H' = (1, 2, 3): antisymmetrische Loesung (3 Paare, x*u) - G_e7: Rest 1.2e-14; (u*x) + G_e7: Rest 1.2e-14
+  H' = (1, 4, 5): antisymmetrische Loesung (3 Paare, x*u) - G_e7: Rest 3.7e-15; (u*x) + G_e7: Rest 3.7e-15
+  H' = (2, 4, 6): antisymmetrische Loesung (3 Paare, x*u) - G_e7: Rest 4.0e-15; (u*x) + G_e7: Rest 4.0e-15
+  H' = (3, 5, 6): antisymmetrische Loesung (3 Paare, x*u) - G_e7: Rest 8.2e-15; (u*x) + G_e7: Rest 8.2e-15
+
+A2  Verflechter auf S (16x16) mit u = e8, x in Im O_0 = e1..e7:
+  7 Paare, Partner x*u (e_a u), Reihenfolge wie e_(i+8) = e_i e8:
+    voller Operatorraum (16x16): konsistent (Rest 2.1e-14); Loesungsmenge affin, Dimension 1 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 1.5e-14, Dimension 0
+    Ansatz {L,R}: Rest 4.4e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['-1/2', '-1']
+    Ansatz {1,L,R}: Rest 2.0e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '-1/2', '-1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '-1'], Rest 4.3e-15
+  7 Paare, Partner u*x (u e_a), Reihenfolge der Furey-Leiter:
+    voller Operatorraum (16x16): konsistent (Rest 2.1e-14); Loesungsmenge affin, Dimension 1 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 1.5e-14, Dimension 0
+    Ansatz {L,R}: Rest 4.4e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['1/2', '1']
+    Ansatz {1,L,R}: Rest 2.0e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '1/2', '1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['1/2', '1'], Rest 4.3e-15
+  Vergleich: antisymmetrische Loesung (x*u) = G = G_e8: Rest 4.3e-15
+
+A3  Dimension 4: C in H (H = span(e0..e3), C = span(1, e1), u = e2) und Vergleich Bestands-Verdopplung H in O (u = e4):
+  C in H, u = e2, x = e1, Partner x*u (e1 e2 = e3):
+    voller Operatorraum (4x4): konsistent (Rest 1.4e-15); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 4.4e-16, Dimension 3
+    Ansatz {L,R}: Rest 0.0e+00, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['-1/2', '0']
+    Ansatz {1,L,R}: Rest 0.0e+00, Loesungsdimension 2, Koeffizienten (Minimum-Norm) ['0', '-1/2', '0']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '0'], Rest 0.0e+00
+  C in H, u = e2, x = e1, Partner u*x (e2 e1 = -e3):
+    voller Operatorraum (4x4): konsistent (Rest 1.4e-15); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 4.4e-16, Dimension 3
+    Ansatz {L,R}: Rest 0.0e+00, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['1/2', '0']
+    Ansatz {1,L,R}: Rest 0.0e+00, Loesungsdimension 2, Koeffizienten (Minimum-Norm) ['0', '1/2', '0']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['1/2', '0'], Rest 0.0e+00
+  Bestandsturm H in O: H = span(e0..e3), Verdopplungseinheit u = e4, x = e1, e2, e3, Partner x*u:
+    voller Operatorraum (8x8): konsistent (Rest 7.2e-15); Loesungsmenge affin, Dimension 4 (= Kommutant der L(x), L(u)); antisymmetrisch: Rest 1.9e-14, Dimension 3
+    Ansatz {L,R}: Rest 3.3e-15, Loesungsdimension 0, Koeffizienten (Minimum-Norm) ['-1/2', '-1']
+    Ansatz {1,L,R}: Rest 3.3e-15, Loesungsdimension 1, Koeffizienten (Minimum-Norm) ['0', '-1/2', '-1']
+    antisymmetrische Loesung (Minimum-Norm) in (L(u), R(u)): Koeffizienten ['-1/2', '-1'], Rest 5.4e-15
+  Antisymmetrische Loesung H in O (u = e4): gleich -1/2 L(e4) - R(e4): Rest 5.3e-15
+
+A4  Exakte Kontrolle (sympy, rational) fuer O_0, u = e7: Loesungsraum des linearen Systems [X,L(x)] = L(xu) (x in Im H'), [X,L(u)] = 0
+  H' = (1, 2, 3), xu: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  H' = (1, 2, 3), ux: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  H' = (1, 4, 5), xu: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  H' = (1, 4, 5), ux: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  H' = (2, 4, 6), xu: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  H' = (2, 4, 6), ux: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  H' = (3, 5, 6), xu: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  H' = (3, 5, 6), ux: Rang(M) = 60, Rang(M|b) = 60 -> konsistent, Loesungsdimension (affin) 4
+  alle 6 Paare, xu: Rang(M) = 63, Rang(M|b) = 63, Loesungsdimension 1
+
+A5  Identitaet Q(e7) und G_e7 auf C (x) O_0:
+  Q(e7) - 1/2 - (i/3) G_e7: Rest 0.0e+00;  Q(e7) - 1/2 + (i/3) G_e7: Rest 1.6e+00
+  => mit G_e7 := -1/2 L(e7) - R(e7) gilt Q(e7) = 1/2 + (i/3) G_e7 (wie H334: Q(e8) - 1/2 = (i/3) G); die Form 1/2 - (i/3)G der Vorab-Notiz gilt fuer G_e7' := +1/2 L(e7) + R(e7) = -G_e7 (Partner u*x).
+  Spektrum Q(e7) auf O: 0: 1, 1/3: 3, 2/3: 3, 1: 1; [Q(e7), G_e7] = 0.0e+00
+  G_e7 je Q(e7)-Sektor (Eigenwerte i*g):
+    q = 0: dim 1, g = [1.5]  (Eigenwerte [1.5])
+    q = 1/3: dim 3, g = [0.5]  (Eigenwerte [0.5, 0.5, 0.5])
+    q = 2/3: dim 3, g = [-0.5]  (Eigenwerte [-0.5, -0.5, -0.5])
+    q = 1: dim 1, g = [-1.5]  (Eigenwerte [-1.5])
+  => auf O ist G_e7 auf jedem Q(e7)-Sektor ein festes Vielfaches von i (Schur, Fock-Raum), mit Vorzeichen -(q-1/2)*3.
+
+
+##### TEIL C (blind, rechnend) #####
+C1  Kommutatoren [Q, G] und [Q, KGK], K = diag(1,-1,...,-1)
+  Q^L_e7: |[Q,G]| = 1.00e+00;  |[Q,KGK]| = 2.00e+00;  |[KQK,G]| = 2.00e+00;  Hermitesch: 0e+00
+  Q^R_e7: |[Q,G]| = 2.00e+00;  |[Q,KGK]| = 1.00e+00;  |[KQK,G]| = 1.00e+00;  Hermitesch: 0e+00
+  Q^L_e8 (= Q_*): |[Q,G]| = 3.21e-16;  |[Q,KGK]| = 3.21e-16;  |[KQK,G]| = 3.21e-16;  Hermitesch: 0e+00
+  Q^R_e8: |[Q,G]| = 3.21e-16;  |[Q,KGK]| = 3.21e-16;  |[KQK,G]| = 3.21e-16;  Hermitesch: 0e+00
+  Q^L_e15: |[Q,G]| = 1.00e+00;  |[Q,KGK]| = 2.00e+00;  |[KQK,G]| = 2.00e+00;  Hermitesch: 0e+00
+  Q^R_e15: |[Q,G]| = 2.00e+00;  |[Q,KGK]| = 1.00e+00;  |[KQK,G]| = 1.00e+00;  Hermitesch: 0e+00
+  psi^0 Q(e7)_S psi^-0 (Kopienladung H140): |[Q,G]| = 1.49e+00;  |[Q,KGK]| = 1.11e+00;  |[KQK,G]| = 1.11e+00;  Hermitesch: 0e+00
+  psi^1 Q(e7)_S psi^-1 (Kopienladung H140): |[Q,G]| = 1.49e+00;  |[Q,KGK]| = 1.11e+00;  |[KQK,G]| = 1.11e+00;  Hermitesch: 9e-17
+  psi^2 Q(e7)_S psi^-2 (Kopienladung H140): |[Q,G]| = 1.49e+00;  |[Q,KGK]| = 1.11e+00;  |[KQK,G]| = 1.11e+00;  Hermitesch: 2e-16
+  psi^0 Q^L_e7 psi^-0: |[Q,G]| = 1.00e+00;  |[Q,KGK]| = 2.00e+00;  |[KQK,G]| = 2.00e+00;  Hermitesch: 0e+00
+  psi^1 Q^L_e7 psi^-1: |[Q,G]| = 1.00e+00;  |[Q,KGK]| = 2.00e+00;  |[KQK,G]| = 2.00e+00;  Hermitesch: 1e-16
+  psi^2 Q^L_e7 psi^-2: |[Q,G]| = 1.00e+00;  |[Q,KGK]| = 2.00e+00;  |[KQK,G]| = 2.00e+00;  Hermitesch: 1e-16
+  Q(e7)_S (volle S-Multiplikation): |[Q,G]| = 1.49e+00;  |[Q,KGK]| = 1.11e+00;  |[KQK,G]| = 1.11e+00;  Hermitesch: 0e+00
+  Q(e8)_S (v5-r04.26: nicht Bestandsladung): |[Q,G]| = 0.00e+00;  |[Q,KGK]| = 0.00e+00;  |[KQK,G]| = 0.00e+00;  Hermitesch: 0e+00
+  Stichproben u in Im H_n (20 zufaellige Einheiten), Q^L_u und Q^R_u:
+   (c7, c8, c15)             |[QL,G]|   |[QR,G]|   |[QL,KGK]| |[QR,KGK]|  c7^2+c15^2
+   (+0.344,+0.312,+0.886)      0.9500    1.8999    1.8999    0.9500   0.9024
+   (-0.480,-0.876,+0.038)      0.4819    0.9639    0.9639    0.4819   0.2323
+   (-0.778,-0.625,-0.065)      0.7809    1.5618    1.5618    0.7809   0.6098
+   (-0.384,-0.812,+0.440)      0.5841    1.1683    1.1683    0.5841   0.3412
+   (-0.434,+0.898,-0.070)      0.4393    0.8786    0.8786    0.4393   0.1930
+   (-0.523,-0.232,+0.820)      0.9728    1.9456    1.9456    0.9728   0.9463
+   (+0.539,-0.768,-0.347)      0.6409    1.2819    1.2819    0.6409   0.4108
+   (-0.278,-0.307,+0.910)      0.9516    1.9031    1.9031    0.9516   0.9055
+   (+0.427,-0.868,-0.253)      0.4964    0.9927    0.9927    0.4964   0.2464
+   (-0.394,-0.332,-0.857)      0.9432    1.8863    1.8863    0.9432   0.8896
+   (-0.732,+0.681,-0.013)      0.7323    1.4645    1.4645    0.7323   0.5362
+   (-0.278,+0.335,-0.900)      0.9421    1.8842    1.8842    0.9421   0.8876
+   (-0.782,+0.238,+0.576)      0.9712    1.9424    1.9424    0.9712   0.9433
+   (-0.256,-0.212,+0.943)      0.9773    1.9546    1.9546    0.9773   0.9551
+   (-0.224,+0.942,+0.251)      0.3359    0.6717    0.6717    0.3359   0.1128
+   (+0.379,+0.862,-0.337)      0.5073    1.0146    1.0146    0.5073   0.2574
+   (-0.368,-0.718,-0.591)      0.6959    1.3918    1.3918    0.6959   0.4842
+   (+0.178,-0.023,-0.984)      0.9997    1.9995    1.9995    0.9997   0.9995
+   (-0.510,+0.808,+0.295)      0.5893    1.1786    1.1786    0.5893   0.3473
+   (+0.858,+0.200,-0.473)      0.9798    1.9596    1.9596    0.9798   0.9600
+  Zufallsachsen, bei denen Q^L_u oder Q^R_u mit G vertauscht: 0 von 20
+  Achsen mit u = +-e8 (Zufallsvorzeichen, exakt): vertauschen beide: True
+  Bausteine: [P0, G] = 0.0e+00, [P3, G] = 9.4e-16, [P3bar, G] = 9.5e-16  (farbiger Teil von Q^L_u, Q^R_u vertauscht mit G fuer jedes u); [P0, KGK], [P3, KGK]: 0.0e+00, 9.4e-16
+  Auf H_n: G = -3/2 L8 auf span(1,e8): Rest 0.0e+00; G = +1/2 L8 auf span(e7,e15): Rest 0.0e+00
+
+C2  Eigenwerte von G (Operator auf C (x) S, aeusseres i) auf den Ladungssektoren der mit G vertauschenden Ladungen
+  Spektrum von G (auf ganz C (x) S): Eigenwerte i*g mit g = {'-3/2': 1, '-1/2': 7, '1/2': 7, '3/2': 1}  (+-3/2: Kern span(1,e8); +-1/2: 14 Richtungen)
+  Q^L_e8 (= Q_*): |[Q,G]| = 3.2e-16; Summe der Sektordimensionen 16
+    q     dim | dim je g:  g=+3/2  g=-3/2  g=+1/2  g=-1/2 | g-Werte auf dem Sektor | G ein festes Vielfaches von i?
+       0    2 |                1       0       0       1 | ['3/2', '-1/2'] | nein
+     1/3    6 |                0       0       3       3 | ['1/2', '-1/2'] | nein
+     2/3    6 |                0       0       3       3 | ['1/2', '-1/2'] | nein
+       1    2 |                0       1       1       0 | ['-3/2', '1/2'] | nein
+  Q^R_e8: |[Q,G]| = 3.2e-16; Summe der Sektordimensionen 16
+    q     dim | dim je g:  g=+3/2  g=-3/2  g=+1/2  g=-1/2 | g-Werte auf dem Sektor | G ein festes Vielfaches von i?
+       0    2 |                1       0       1       0 | ['3/2', '1/2'] | nein
+     1/3    6 |                0       0       3       3 | ['1/2', '-1/2'] | nein
+     2/3    6 |                0       0       3       3 | ['1/2', '-1/2'] | nein
+       1    2 |                0       1       0       1 | ['-3/2', '-1/2'] | nein
+  Q(e8)_S (v5-r04.26: nicht Bestandsladung): |[Q,G]| = 0.0e+00; Summe der Sektordimensionen 16
+    q     dim | dim je g:  g=+3/2  g=-3/2  g=+1/2  g=-1/2 | g-Werte auf dem Sektor | G ein festes Vielfaches von i?
+       0    1 |                1       0       0       0 | ['3/2'] | ja: G = i*3/2
+     1/3    7 |                0       0       7       0 | ['1/2'] | ja: G = i*1/2
+     2/3    7 |                0       0       0       7 | ['-1/2'] | ja: G = i*-1/2
+       1    1 |                0       1       0       0 | ['-3/2'] | ja: G = i*-3/2
+  Kopienladungen und Q(e7)_S vertauschen nicht mit G (siehe C1): G-Eigenwerte je Sektor dort nicht definiert; zur Information das Gewicht der Q-Eigenraeume auf den G-Eigenraeumen (Spur P_q P_g):
+    psi^0 Q(e7)_S psi^-0 (Kopienladung H140): q=0: 0.250,0.250,0.250,0.250; q=1/3: 0.250,0.250,3.250,3.250; q=2/3: 0.250,0.250,3.250,3.250; q=1: 0.250,0.250,0.250,0.250   (g = +3/2, -3/2, +1/2, -1/2)
+    psi^1 Q(e7)_S psi^-1 (Kopienladung H140): q=0: 0.250,0.250,0.250,0.250; q=1/3: 0.250,0.250,3.250,3.250; q=2/3: 0.250,0.250,3.250,3.250; q=1: 0.250,0.250,0.250,0.250   (g = +3/2, -3/2, +1/2, -1/2)
+    Q(e7)_S (volle S-Multiplikation): q=0: 0.250,0.250,0.250,0.250; q=1/3: 0.250,0.250,3.250,3.250; q=2/3: 0.250,0.250,3.250,3.250; q=1: 0.250,0.250,0.250,0.250   (g = +3/2, -3/2, +1/2, -1/2)
+  KGK statt G (Hg' = -i KGK): Eigenwerte auf den Sektoren der mit KGK vertauschenden Ladungen:
+    Q^L_e8 (= Q_*): q=0: g=[-1.5, -0.5]; q=1/3: g=[-0.5, 0.5]; q=2/3: g=[-0.5, 0.5]; q=1: g=[0.5, 1.5]
+    Q^R_e8: q=0: g=[-1.5, 0.5]; q=1/3: g=[-0.5, 0.5]; q=2/3: g=[-0.5, 0.5]; q=1: g=[-0.5, 1.5]
+    Q(e8)_S (v5-r04.26: nicht Bestandsladung): q=0: g=[-1.5]; q=1/3: g=[0.5]; q=2/3: g=[-0.5]; q=1: g=[1.5]
+
+C3  Felder U_k und Kantenstroeme K_a (H295, delta = pi/12) auf die Sektoren (q, g) projiziert
+  Ladung Q^L_e8 (= Q_*):
+    Lage (N) e1,e2,e4, Felder U_k (Mittel ueber k): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+    Lage (N) e1,e2,e4, Stroeme K_a (Mittel ueber a): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+    Lage (G) e1,e2,s e_(k12), Felder U_k (Mittel ueber k): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+    Lage (G) e1,e2,s e_(k12), Stroeme K_a (Mittel ueber a): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+  Ladung Q^R_e8:
+    Lage (N) e1,e2,e4, Felder U_k (Mittel ueber k): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+    Lage (N) e1,e2,e4, Stroeme K_a (Mittel ueber a): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+    Lage (G) e1,e2,s e_(k12), Felder U_k (Mittel ueber k): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+    Lage (G) e1,e2,s e_(k12), Stroeme K_a (Mittel ueber a): Traeger (q=1/3, g=1/2): 0.2500; (q=1/3, g=-1/2): 0.2500; (q=2/3, g=1/2): 0.2500; (q=2/3, g=-1/2): 0.2500  [Summe 1.000000]
+  Ladung Q(e8)_S (v5-r04.26: nicht Bestandsladung):
+    Lage (N) e1,e2,e4, Felder U_k (Mittel ueber k): Traeger (q=1/3, g=1/2): 0.5000; (q=2/3, g=-1/2): 0.5000  [Summe 1.000000]
+    Lage (N) e1,e2,e4, Stroeme K_a (Mittel ueber a): Traeger (q=1/3, g=1/2): 0.5000; (q=2/3, g=-1/2): 0.5000  [Summe 1.000000]
+    Lage (G) e1,e2,s e_(k12), Felder U_k (Mittel ueber k): Traeger (q=1/3, g=1/2): 0.5000; (q=2/3, g=-1/2): 0.5000  [Summe 1.000000]
+    Lage (G) e1,e2,s e_(k12), Stroeme K_a (Mittel ueber a): Traeger (q=1/3, g=1/2): 0.5000; (q=2/3, g=-1/2): 0.5000  [Summe 1.000000]
+  Zusatz: Sektor-Traeger je Einzelfeld, Q_* und Lage N: 
+    U_0: (q=1/3, g=1/2) 0.2500; (q=1/3, g=-1/2) 0.2500; (q=2/3, g=1/2) 0.2500; (q=2/3, g=-1/2) 0.2500
+    U_1: (q=1/3, g=1/2) 0.2500; (q=1/3, g=-1/2) 0.2500; (q=2/3, g=1/2) 0.2500; (q=2/3, g=-1/2) 0.2500
+    U_2: (q=1/3, g=1/2) 0.2500; (q=1/3, g=-1/2) 0.2500; (q=2/3, g=1/2) 0.2500; (q=2/3, g=-1/2) 0.2500
+
+C4  sigma beim Lesen von Phase und Flavor-Algebra auf demselben bzw. dem konjugierten Sektor
+  Kontrolle H293/H295: Lage (N) loest sigma = [1], Lage (G) loest sigma = [-1] (mit I = 2G fuer die Algebra, Felder exp(delta I) mit I = L(e8) = 2G auf Richtungen)
+  Phase exp(delta I_ph) U_k(0) mit I_ph = s_ph * 2G, Flavor-i I_alg = s_alg * 2G; Zaehlung der loesenden sigma ueber alle Faelle (N: 1344, G: 336):
+    s_ph = +1, s_alg = +1 (gleiches Vorzeichen, C-linear): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+    s_ph = -1, s_alg = -1 (gleiches Vorzeichen, C-linear): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+    s_ph = +1, s_alg = -1 (gemischt, antilinear): (N) {'[-1]': 1344};  (G) {'[1]': 336}
+    s_ph = -1, s_alg = +1 (gemischt, antilinear): (N) {'[-1]': 1344};  (G) {'[1]': 336}
+  Zuordnung zum Sektor: auf einem Sektor mit G = i*g (g = +-1/2) ist das aeussere i = s * 2G mit s = sign(g)*(+1)  (da 2G = 2 i g = +-i).
+  Fuer die vertauschenden Ladungen (C2) und die Traeger von Feldern/Stroemen (C3) ergibt sich je Sektor q auf den Richtungen:
+    Q^L_e8 (= Q_*): q=0: g in ['-1/2']; q=1/3: g in ['1/2', '-1/2']; q=2/3: g in ['1/2', '-1/2']; q=1: g in ['1/2']
+    Q^R_e8: q=0: g in ['1/2']; q=1/3: g in ['1/2', '-1/2']; q=2/3: g in ['1/2', '-1/2']; q=1: g in ['-1/2']
+    Q(e8)_S (v5-r04.26: nicht Bestandsladung): q=0: g in []; q=1/3: g in ['1/2']; q=2/3: g in ['-1/2']; q=1: g in []
+  Konjugation: conj(P_{q,g}) = P_{1-q,-g}, da G und L, R reell sind: auf dem konjugierten Sektor 1-q hat das aeussere i das umgekehrte Vorzeichen s -> -s;
+  also: Phase auf q, Algebra auf 1-q = gemischte Paarung (s_ph, s_alg) = (s, -s) mit dem Ergebnis der gemischten Zeilen oben (sofern s fest ist, d.h. q-Sektor nur ein Vorzeichen von g auf den Richtungen traegt).
+
+
+##### C5  Turm-Hebung von G_e7 (O_0) nach S #####
+Hebungsregeln (O_0 -> S = O_0 + O_0 e8, Cayley-Dickson-Regel (a,b)(c,d) = (ac - conj(d) b, d a + b conj(c)); x in O_0 als (x,0)):
+  (1) buchstabenweise: L_O(x) -> L_S(x) = diag(L_O(x), R_O(x)), R_O(x) -> R_S(x) = diag(R_O(x), R_O(conj x)); fuer Im O: diag(R, -R). Das ist die S-Multiplikation von (x,0).
+  (2) diagonal: M -> diag(M, M) (iota ohne Vertauschung der Haelften).
+  (3) diagonal mit Konjugation der zweiten Haelfte durch die Rechtsmultiplikation: M -> diag(M, M'), M' = G_e7 mit L, R vertauscht (L<->R) - Kontrollfall der Reihenfolge.
+  Kontrolle Regel (1): L_S(e7) = diag(L_O, R_O): Rest 0.0e+00; R_S(e7) = diag(R_O, -R_O): Rest 0.0e+00
+  Hebung Regel 1 (S-Multiplikation): antisymmetrisch: 0.0e+00; |[G^, G]| = 4.472e+00; |[G^, KGK]| = 3.317e+00; Spektrum i*g, g = {'-3/2': 1, '-1/2': 7, '1/2': 7, '3/2': 1}
+    Q^ = 1/2 + (i/3) G^: hermitesch 0.0e+00; Spektrum {'0': 1, '1/3': 7, '2/3': 7, '1': 1}; |[Q^,G]| = 1.49e+00; kleinster Abstand zu einer Bestandsladung (ohne Kopien): 9.43e-01 (Q^R_e7); mit psi-Kopien 9.43e-01 (psi^0 Q^R_e7)
+    Q^ = 1/2 - (i/3) G^: hermitesch 0.0e+00; Spektrum {'0': 1, '1/3': 7, '2/3': 7, '1': 1}; |[Q^,G]| = 1.49e+00; kleinster Abstand zu einer Bestandsladung (ohne Kopien): 1.33e+00 (Q(e8)_S (v5-r04.26: nicht Bestandsladung)); mit psi-Kopien 1.03e+00 (psi^1 Q^R_e15)
+  Hebung Regel 2 (diagonal diag(G,G)): antisymmetrisch: 0.0e+00; |[G^, G]| = 3.000e+00; |[G^, KGK]| = 6.000e+00; Spektrum i*g, g = {'-3/2': 2, '-1/2': 6, '1/2': 6, '3/2': 2}
+    Q^ = 1/2 + (i/3) G^: hermitesch 0.0e+00; Spektrum {'0': 2, '1/3': 6, '2/3': 6, '1': 2}; |[Q^,G]| = 1.00e+00; kleinster Abstand zu einer Bestandsladung (ohne Kopien): 4.86e-16 (Q^L_e7); mit psi-Kopien 4.86e-16 (psi^0 Q^L_e7)
+    Q^ = 1/2 - (i/3) G^: hermitesch 0.0e+00; Spektrum {'0': 2, '1/3': 6, '2/3': 6, '1': 2}; |[Q^,G]| = 1.00e+00; kleinster Abstand zu einer Bestandsladung (ohne Kopien): 1.49e+00 (Q(e8)_S (v5-r04.26: nicht Bestandsladung)); mit psi-Kopien 1.27e+00 (psi^1 Q^L_e15)
+  Hebung Regel 3 (diag(G, -1/2 R - L)): antisymmetrisch: 0.0e+00; |[G^, G]| = 3.464e+00; |[G^, KGK]| = 6.245e+00; Spektrum i*g, g = {'-3/2': 2, '-1/2': 6, '1/2': 6, '3/2': 2}
+    Q^ = 1/2 + (i/3) G^: hermitesch 0.0e+00; Spektrum {'0': 2, '1/3': 6, '2/3': 6, '1': 2}; |[Q^,G]| = 1.15e+00; kleinster Abstand zu einer Bestandsladung (ohne Kopien): 8.16e-01 (Q^L_e7); mit psi-Kopien 8.16e-01 (psi^0 Q^L_e7)
+    Q^ = 1/2 - (i/3) G^: hermitesch 0.0e+00; Spektrum {'0': 2, '1/3': 6, '2/3': 6, '1': 2}; |[Q^,G]| = 1.15e+00; kleinster Abstand zu einer Bestandsladung (ohne Kopien): 1.49e+00 (Q(e8)_S (v5-r04.26: nicht Bestandsladung)); mit psi-Kopien 9.67e-01 (psi^1 Q^L_e15)
+  Zusatz: Regel 2 liefert diag(Q(e7)_O, Q(e7)_O); Abstand zu Q^L_e7: 4.86e-16; zu Q^R_e7: 1.41e+00; Q^L_e7 auf C (x) O_0 gleich Q(e7)_O (Leck, Abweichung): 2.2e-16, 2.9e-16
+  (4) Verflechter-Fortsetzung auf S mit u = e7 (x = e1..e6 in O_0, Partner x*u; Gleichung wie A1 auf 16-dim Raum): Rest 3.0e-14; Loesungsdimension (voller Raum) 2; antisymmetrisch: Rest 1.6e-14, Dim 0
+      Ansatz {L,R}: Rest 8.0e+00, Loesungsdimension 0, Koeffizienten ['-1/2', '-2/3']
+      Ansatz {1,L,R}: Rest 8.0e+00, Loesungsdimension 1, Koeffizienten ['0', '-1/2', '-2/3']
+      antisymmetrische Minimum-Norm-Loesung: |[X,G]| = 6.00e+00; gleich Regel 1 (G_e7 mit S-Multiplikation)? Rest 2.83e+00
+
+##### TEIL D: Tabelle Weg x Kriterien siehe k635_katalog.md Teil D; die Rechnungen oben liefern die Eintraege (kein Urteil) #####
+Ende k635.

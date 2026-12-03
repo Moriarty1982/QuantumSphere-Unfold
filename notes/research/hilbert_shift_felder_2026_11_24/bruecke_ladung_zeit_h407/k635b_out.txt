@@ -1,0 +1,105 @@
+Ausgabe von k635b_gegenprobe.wl (Wolfram-Evaluator, mehrere Laeufe, da der Evaluator zustandslos ist; Print-Ausgabe, auf eine Zeile je Print gesetzt, 2D-Brueche linear geschrieben).
+Lauf 1: Teil A bis Q(e7)-Identitaet. Lauf 2: Teil C inkl. Hebung. Lauf 3: nur die Sektor-Eigenwerte von G_e7 auf O (Lauf 1 hatte dort ein falsch konjugiertes
+Basis-Produkt, V.G.V^dagger statt conj(V).G.V^T, und lieferte das konjugierte Vorzeichen; die Zeilen aus Lauf 1 sind hier durch Lauf 3 ersetzt; dieselbe Korrektur steht in k635b_gegenprobe.wl).
+Lauf 2 wurde einmal mit falsch konjugiertem P3 (Outer[Conjugate[v], v]) ausgefuehrt und wiederholt; hier steht der Lauf mit der Datei-Version.
+Rueckgabewert jedes Laufs: Null. Meldungen: Symbol::undefined2 (Hinweis auf globale Symbole, ohne Folge), General::messages (Sammelhinweis); keine Rechenwarnungen.
+
+=== H407 k635b Wolfram ===
+--- Verflechter auf O (8x8), u = e7, Paare {1,2,3}, Reihenfolge xu
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): True; -G_e7 loest (u*x): False; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {1,2,3}, Reihenfolge ux
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): False; -G_e7 loest (u*x): True; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {1,4,5}, Reihenfolge xu
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): True; -G_e7 loest (u*x): False; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {1,4,5}, Reihenfolge ux
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): False; -G_e7 loest (u*x): True; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {2,4,6}, Reihenfolge xu
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): True; -G_e7 loest (u*x): False; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {2,4,6}, Reihenfolge ux
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): False; -G_e7 loest (u*x): True; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {3,5,6}, Reihenfolge xu
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): True; -G_e7 loest (u*x): False; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {3,5,6}, Reihenfolge ux
+Loesungsdimension (affin, voller Raum) = 4; konsistent: True
+antisymmetrische Loesungen: affine Dimension 3; eine davon: True
+G_e7 loest (x*u): False; -G_e7 loest (u*x): True; eindeutig antisym: False
+--- Verflechter auf O (8x8), u = e7, Paare {1,2,3,4,5,6}, Reihenfolge xu
+Loesungsdimension (affin, voller Raum) = 1; konsistent: True
+antisymmetrische Loesungen: affine Dimension 0; eine davon: True
+G_e7 loest (x*u): True; -G_e7 loest (u*x): False; eindeutig antisym: True
+--- Verflechter auf O (8x8), u = e7, Paare {1,2,3,4,5,6}, Reihenfolge ux
+Loesungsdimension (affin, voller Raum) = 1; konsistent: True
+antisymmetrische Loesungen: affine Dimension 0; eine davon: True
+G_e7 loest (x*u): False; -G_e7 loest (u*x): True; eindeutig antisym: True
+--- Verflechter auf S (16x16), u = e8, x = e1..e7
+Reihenfolge xu: Loesungsdimension (affin) = 1; konsistent: True; antisym. affine Dimension 0; antisym. Loesung = G: True; = -G: False
+Reihenfolge ux: Loesungsdimension (affin) = 1; konsistent: True; antisym. affine Dimension 0; antisym. Loesung = G: False; = -G: True
+--- Dimension 4: C in H, u = e2, x = e1
+xu: Loesungsdimension (affin) = 4; konsistent: True; antisym. affine Dimension 3
+ux: Loesungsdimension (affin) = 4; konsistent: True; antisym. affine Dimension 3
+--- Bestandsturm H in O, u = e4, x = e1,e2,e3
+Loesungsdimension (affin) = 4; konsistent: True; antisym. affine Dimension 3
+Ansatz aL+bR, H' {1,2,3}, xu: {{a -> -1/2, b -> -1}}
+Ansatz aL+bR, H' {1,2,3}, ux: {{a -> 1/2, b -> 1}}
+Ansatz aL+bR, H' {1,2,3,4,5,6}, xu: {{a -> -1/2, b -> -1}}
+Ansatz aL+bR, H' {1,2,3,4,5,6}, ux: {{a -> 1/2, b -> 1}}
+--- Dimension 4 Ansatz aL(e2)+bR(e2), x = e1:
+xu: {{a -> -1/2}}      (b frei)
+ux: {{a -> 1/2}}       (b frei)
+Q(e7) - 1/2 - (i/3) G_e7 == 0: True; Q(e7) - 1/2 + (i/3) G_e7 == 0: False
+[Q(e7), G_e7] == 0: True
+Eigenwerte Q(e7) auf O: {{1,1},{2/3,3},{1/3,3},{0,1}}      (Tally Wert, Vielfachheit)
+Lauf 3:
+G_e7 auf Q(e7)-Sektor q=0: Eigenwerte (i*g) {{3 I/2, 1}}
+G_e7 auf Q(e7)-Sektor q=1/3: Eigenwerte (i*g) {{I/2, 3}}
+G_e7 auf Q(e7)-Sektor q=2/3: Eigenwerte (i*g) {{-I/2, 3}}
+G_e7 auf Q(e7)-Sektor q=1: Eigenwerte (i*g) {{-3 I/2, 1}}
+
+=== H407 k635b Wolfram, Teil C ===
+psi^3 == 1: True
+Raenge P3, P3bar, P0: 6, 6, 4; P3 Projektor: True
+[Q_*=QL_e8, G] == 0: True; Norm [Q,G] = 0; Norm [Q,KGK] = 0
+[QR_e8, G] == 0: True; Norm [Q,G] = 0; Norm [Q,KGK] = 0
+[QL_e7, G] == 0: False; Norm [Q,G] = 1; Norm [Q,KGK] = 2
+[QR_e7, G] == 0: False; Norm [Q,G] = 2; Norm [Q,KGK] = 1
+[QL_e15, G] == 0: False; Norm [Q,G] = 1; Norm [Q,KGK] = 2
+[QR_e15, G] == 0: False; Norm [Q,G] = 2; Norm [Q,KGK] = 1
+[Q(e7)_S, G] == 0: False; Norm [Q,G] = 2 Sqrt[5]/3; Norm [Q,KGK] = Sqrt[11]/3
+[Q(e8)_S, G] == 0: True; Norm [Q,G] = 0; Norm [Q,KGK] = 0
+[psi Q(e7)_S psi^-1, G] == 0: False; Norm [Q,G] = 2 Sqrt[5]/3; Norm [Q,KGK] = Sqrt[11]/3
+G Eigenwerte: {{3 I/2,1},{-3 I/2,1},{I/2,7},{-I/2,7}}
+--- G auf den Sektoren von Q_*
+q=0 dim 2 Eigenwerte von G auf dem Sektor (i*g): {{3 I/2,1},{-I/2,1}}
+q=1/3 dim 6 Eigenwerte von G auf dem Sektor (i*g): {{I/2,3},{-I/2,3}}
+q=2/3 dim 6 Eigenwerte von G auf dem Sektor (i*g): {{I/2,3},{-I/2,3}}
+q=1 dim 2 Eigenwerte von G auf dem Sektor (i*g): {{-3 I/2,1},{I/2,1}}
+--- G auf den Sektoren von QR_e8
+q=0 dim 2 Eigenwerte von G auf dem Sektor (i*g): {{3 I/2,1},{I/2,1}}
+q=1/3 dim 6 Eigenwerte von G auf dem Sektor (i*g): {{I/2,3},{-I/2,3}}
+q=2/3 dim 6 Eigenwerte von G auf dem Sektor (i*g): {{I/2,3},{-I/2,3}}
+q=1 dim 2 Eigenwerte von G auf dem Sektor (i*g): {{-3 I/2,1},{-I/2,1}}
+--- G auf den Sektoren von Q(e8)_S
+q=0 dim 1 Eigenwerte von G auf dem Sektor (i*g): {{3 I/2,1}}
+q=1/3 dim 7 Eigenwerte von G auf dem Sektor (i*g): {{I/2,7}}
+q=2/3 dim 7 Eigenwerte von G auf dem Sektor (i*g): {{-I/2,7}}
+q=1 dim 1 Eigenwerte von G auf dem Sektor (i*g): {{-3 I/2,1}}
+Hebung 1 (S-Multiplikation): |[G^,G]| = 2 Sqrt[5]; Hebung 2 (diag): |[G^,G]| = 3
+Q^ = 1/2 + 1 (i/3) G^ , Regel 1: Spektrum {{1,1},{2/3,7},{1/3,7},{0,1}}; Abstand zu QL_e7: Sqrt[14]/3; zu QR_e7: 2 Sqrt[2]/3
+Q^ = 1/2 + -1 (i/3) G^ , Regel 1: Spektrum {{1,1},{2/3,7},{1/3,7},{0,1}}; Abstand zu QL_e7: Sqrt[26]/3; zu QR_e7: 4 Sqrt[2]/3
+Q^ = 1/2 + 1 (i/3) G^ , Regel 2: Spektrum {{1,2},{2/3,6},{1/3,6},{0,2}}; Abstand zu QL_e7: 0; zu QR_e7: Sqrt[2]
+Q^ = 1/2 + -1 (i/3) G^ , Regel 2: Spektrum {{1,2},{2/3,6},{1/3,6},{0,2}}; Abstand zu QL_e7: 4/Sqrt[3]; zu QR_e7: Sqrt[10/3]
+Ende k635b Teil C.
