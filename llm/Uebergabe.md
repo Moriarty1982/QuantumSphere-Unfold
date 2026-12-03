@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H387 (k615) · Claude-Thread „weitermachen“
+
+- **H387** (Vorab f31c7e8): Legt der Heisenberg-Kompensator das Vorzeichen β > 0 fest? **Trägt teilweise.** Ausintegriert gibt 𝓗_C eine anziehende Quartik, im J_B-Kanal Minimum exakt bei 45° (K = ⅔). Der Bestand legt Kanal (J_B in r83, L8⁻¹R8 in r79) und λ_H > 0 nicht fest, kein Ψ⁴-Glied für Beschränktheit α₀ > g; das Vorzeichen aus H386 ist nur umbenannt. Seed-Liste gleich. Rechnung k615 Python, Gegenprobe k615b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/z2_vorzeichen_kondensation_h387/`.
+- Bilanz H386–H387: Wahl wanderte von „Wert ⅔“ über „ein Vorzeichen“ zu „Kanal des Kompensators“; gesetzt bleibt ein Bit, keine Zahl.
+- Weggabel bei Marc: (a) anhalten und Runde v5-r10 einbauen (Empfehlung) / (b) Wörterbuch-Frage J_B gegen L8⁻¹R8 für den Kompensator entscheiden / (c) zurück zu OP5.
+- Nächste freie Nummern H388, k616. Nächste Runde v5-r10 (soll H382–H387 aufnehmen).
+
 ## 03.12.2026 · H386 (k614) · Claude-Thread „weitermachen“
 
 - **H386** (Vorab 56333de): Folgt Z2 (Kern bei 45°) aus der Frame-Gleichberechtigung S1, also „Kern fest unter J_B“? **Trägt teilweise.** J_B = L8·C ist Symmetrie der Feldregel mit t ↦ −t; mit J_B als Tausch stehen auf dem Kern 1 gegen 1 Komponenten, der Fluss landet in 190/190 Fällen exakt bei K = ⅔ (r63-Verschiebung 0,672 entfällt). Vorzeichen β (2a − b = 4β) bleibt gesetzt; Z2 = S1 auf dem Kern + Vorzeichen. Seed-Liste gleich (Z2 umgeschrieben). Rechnung k614 Python, Gegenprobe k614b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/z2_frame_tausch_h386/`.

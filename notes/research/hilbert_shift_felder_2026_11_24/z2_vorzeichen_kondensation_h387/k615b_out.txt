@@ -1,0 +1,26 @@
+(Wolfram Cloud-Kern ueber MCP, 03.12.2026; Ausgabe von k615b_gegenprobe.wl (Print-Zeilen), Zweidimensionale Textausgabe des Dienstes teils einzeilig gekuerzt wiedergegeben. Meldungen: Symbol::undefined2 (globale Symbole), General::messages; kein Wert betroffen. Ein Lauf.)
+=== A ===
+{1}: HS-Rest 0; sum q^2 = (ch^2+ph^2)^2/2; V_ind(t) = -gp/2; V'(pi/4) = 0; V''(pi/4) = 0 ; a = -gp/2, c31 = 0, b = -gp, c = -gp/2; 2a - b = 0; kein Winkel ausgezeichnet (NMinimize: Rand t = 0, flach)
+{C}: HS-Rest 0; sum q^2 = (ch-ph)^2 (ch+ph)^2/2; V_ind(t) = -(gp Cos[2t]^2)/2; V'(pi/4) = 0; V''(pi/4) = -4 ; a = -gp/2, c31 = 0, b = gp, c = -gp/2; 2a - b = -2 gp; Min bei t = 0 (6.9e-310)
+{JB}: HS-Rest 0; sum q^2 = 2 ch^2 ph^2; V_ind(t) = -2 gp Cos[t]^2 Sin[t]^2; V'(pi/4) = 0; V''(pi/4) = 4 ; a = 0, c31 = 0, b = -2 gp, c = 0; 2a - b = 2 gp; Min bei t = 0.785398
+{L8}: HS-Rest 0; sum q^2 = 0; V_ind(t) = 0; V'(pi/4) = 0; V''(pi/4) = 0 ; a = 0, c31 = 0, b = 0, c = 0; 2a - b = 0
+{1,JB}: HS-Rest 0; sum q^2 = (ch^4 + 6 ch^2 ph^2 + ph^4)/2; V_ind(t) = gp (-3 + Cos[4t])/4; V'(pi/4) = 0; V''(pi/4) = 4 ; a = -gp/2, c31 = 0, b = -3 gp, c = -gp/2; 2a - b = 2 gp; Min bei t = 0.785398
+{1,C}: HS-Rest 0; sum q^2 = ch^4 + ph^4; V_ind(t) = -(gp (3 + Cos[4t]))/4; V'(pi/4) = 0; V''(pi/4) = -4 ; a = -gp, c31 = 0, b = 0, c = -gp; 2a - b = -2 gp; Min bei t = 0 (2.4e-315)
+{1,C,JB}: HS-Rest 0; sum q^2 = (ch^2+ph^2)^2; V_ind(t) = -gp; V'(pi/4) = 0; V''(pi/4) = 0 ; a = -gp, c31 = 0, b = -2 gp, c = -gp; 2a - b = 0; flach
+{1,C,JB,L8}: HS-Rest 0; sum q^2 = (ch^2+ph^2)^2; V_ind(t) = -gp; V'(pi/4) = 0; V''(pi/4) = 0 ; a = -gp, c31 = 0, b = -2 gp, c = -gp; 2a - b = 0; flach
+{P+}: HS-Rest 0; sum q^2 = (ch+ph)^4/4; V_ind(t) = -(gp (Cos[t]+Sin[t])^4)/4; V'(pi/4) = 0; V''(pi/4) = 4 ; a = -gp/4, c31 = -gp, b = -3 gp/2, c = -gp/4; 2a - b = gp; Min bei t = 0.785398
+{P-}: HS-Rest 0; sum q^2 = (ch-ph)^4/4; V_ind(t) = -(gp (Cos[t]-Sin[t])^4)/4; V'(pi/4) = 0; V''(pi/4) = 0 ; a = -gp/4, c31 = gp, b = -3 gp/2, c = -gp/4; 2a - b = gp; Min (auf [0,Pi/2]) bei t = 0 (Rand; globales Minimum bei 3Pi/4 = 135 Grad, da (Cos-Sin)^4 dort maximal)
+Vollstaendig: sum q^2 (4 Kanaele) - |z|^4 = 0
+Kontrolle 2a-b = 4 beta: 4 be
+=== B2 (Lambda) ===
+Eigenwerte Lambda: {(l1 - Sqrt[lC^2 + lJ^2])/Sqrt[2], (l1 + Sqrt[lC^2 + lJ^2])/Sqrt[2]}; JB.Lam.JB - Lam = {{-(Sqrt[2] lC), 0}, {0, Sqrt[2] lC}}
+=== B3 ===
+V_tot(r,t) (ohne Lambda) = mu2 r^2 + a0 r^4 - 3 gp r^4/4 + gp r^4 Cos[4t]/4
+dV/dt = -(gp r^4 Sin[4t]); d2V/dt2 (pi/4) = 4 gp r^4; Kritische t: gp > 0 && r > 0 && (t == 0 || Pi/4 || Pi/2 || 3Pi/4 || Pi || 5Pi/4 || 3Pi/2 || 7Pi/4)
+r* bei pi/4: {{r -> 0}, {r -> -Sqrt[mu2]/(Sqrt[2] Sqrt[-a0 + gp])}, {r -> Sqrt[mu2]/(Sqrt[2] Sqrt[-a0 + gp])}}; Hesse: {{-4 mu2, 0}, {0, gp mu2^2/(a0 - gp)^2}}
+K bei t = pi/4: 2/3
+r63: lambda = a0 - gp/2, kappa = 2 a0 - 3 gp, lambda_B = a0 - gp/2; kappa/lambda(x = a0/gp): (6 - 4x)/(1 - 2x)
+kappa < 0: gp > 0 && a0 < 3 gp/2; beschraenkt (lambda > 0, kappa > -2 lambda): gp > 0 && a0 > gp
+Mit J_B-symmetrischem Lambda: dV/dt = -(r^2 (-(Sqrt[2] gam lJ Cos[2t]) + gp r^2 Sin[4t])); bei pi/4: 0; bei 3Pi/4: 0
+V_tot(P+) = r^2 (8 mu2 + 8 a0 r^2 - 3 gp r^2 + gp r^2 Cos[4t] - 4 gp r^2 Sin[2t])/8; d2/dt2 (pi/4) = 4 gp r^4
+FERTIG
