@@ -1,0 +1,78 @@
+=== 1. Kontrollen (SymPy exakt) ===
+1a Eigenwerte eps=0, chi=g: {2*g: 1, -g: 2}
+1b H(1,1,2) - 3g(1,1,2) (Nullrest): [0, 0, 0]
+1c Schur gerader Block bei z: (-2*chi**2 + g*(epsilon - z))/(epsilon - z)  Differenzkanal: -g
+1d Schur bei z=3g minus 3g, gesetzt 0, loese chi^2: 2*chi**2 + 2*epsilon*g - 6*g**2
+   Aequivalenz: (schur-3g)(3g-eps) = 2chi^2 - 2g(3g-eps) -> Nullrest nach Umformung: 0
+   Verhaeltnis Summe:Differenz bei z=3g, chi^2=g(3g-eps): 3*g :  -g
+
+=== 2. Teil A: u^dagger u ~ I2 unter H_A (x) I2 ===
+eps=-1.0 chi=1: max|u+u - s I2|=7.77e-16; Gewichte (t=0)=[0.25 0.25 0.5 ], min/max ueber t: [0.25 0.25 0.5 ] [0.25 0.25 0.5 ]
+eps=+0.0 chi=1: max|u+u - s I2|=7.25e-16; Gewichte (t=0)=[0.25 0.25 0.5 ], min/max ueber t: [0.25 0.25 0.5 ] [0.25 0.25 0.5 ]
+eps=+1.0 chi=1: max|u+u - s I2|=5.58e-16; Gewichte (t=0)=[0.25 0.25 0.5 ], min/max ueber t: [0.25 0.25 0.5 ] [0.25 0.25 0.5 ]
+eps=+2.0 chi=1: max|u+u - s I2|=7.52e-16; Gewichte (t=0)=[0.25 0.25 0.5 ], min/max ueber t: [0.25 0.25 0.5 ] [0.25 0.25 0.5 ]
+eps=+3.0 chi=1: max|u+u - s I2|=6.66e-16; Gewichte (t=0)=[0.25 0.25 0.5 ], min/max ueber t: [0.25 0.25 0.5 ] [0.25 0.25 0.5 ]
+eps=-1.0: stationaer (Spalten=Eigenvektoren 0,2): u+u=[[1.0, 0.0], [0.0, 1.0]], Zeilengewichte=[0.5 0.5 1. ], zeitkonstant: True
+eps=+0.0: stationaer (Spalten=Eigenvektoren 0,2): u+u=[[1.0, -0.0], [-0.0, 1.0]], Zeilengewichte=[0.8215 0.3336 0.8449], zeitkonstant: True
+eps=+1.0: stationaer (Spalten=Eigenvektoren 0,2): u+u=[[1.0, 0.0], [0.0, 1.0]], Zeilengewichte=[0.75 0.75 0.5 ], zeitkonstant: True
+eps=+2.0: stationaer (Spalten=Eigenvektoren 0,2): u+u=[[1.0, 0.0], [0.0, 1.0]], Zeilengewichte=[0.6667 0.6667 0.6667], zeitkonstant: True
+eps=+3.0: stationaer (Spalten=Eigenvektoren 0,2): u+u=[[1.0, 0.0], [0.0, 1.0]], Zeilengewichte=[0.6057 0.6057 0.7887], zeitkonstant: True
+
+=== 3. Teil B: Eigenzustaende mit S=0 im (A^,B^,Cv)-Raum ===
+3a H psi - (g+sqrt2 chi) psi, symbolisch: [0, 0, sqrt(2)*(epsilon - g)/2]  -> loese ε: {epsilon: g}
+3b S(psi)= 0
+3c z=3g => chi = [sqrt(2)*g]
+3d Spektrum bei eps=g, chi=sqrt2 g: {3*g: 1, -g: 2}
+3e Schurquotient bei z=3g (eps=g, chi=sqrt2 g): 3*g , Differenz -g
+3f Eigenvektor z=3g: [sqrt(2)/2, sqrt(2)/2, 1]
+3g Rang(H-3g I) bei Arbeitspunkt: 2  ; Rang des Kreuzblocks zwischen gerader Ebene und antisym. Kanal: 0 (verschwindet exakt: Symmetrie 1<->2)
+3h gerade Eigenvektoren: m_pm = c^2-s^2 = ∓(g-eps)/(2R)·... ; S=0 <=> eps=g: [g]  (antisym. Zustand hat S=+1)
+3i Entartung -g mit gerader Eigenwert: det(Eb+g)= 2*(-chi**2 + epsilon*g + g**2)  => chi^2=g(g+eps); Schnitt mit W-Kurve chi^2=g(3g-eps): [{chi: sqrt(2)*g, epsilon: g}]
+3j Raster eps in[-3,5], chi in[0.1,3]: Eigenzustaende mit |S|<1e-9: [(np.float64(0.0), np.float64(1.0)), (np.float64(1.0), np.float64(0.1)), (np.float64(1.0), np.float64(0.2)), (np.float64(1.0), np.float64(0.3)), (np.float64(1.0), np.float64(0.4)), (np.float64(1.0), np.float64(0.5)), (np.float64(1.0), np.float64(0.6)), (np.float64(1.0), np.float64(0.7)), (np.float64(1.0), np.float64(0.8)), (np.float64(1.0), np.float64(0.9))] ... (Anzahl 31 von 510 )
+   kleinste |S| bei eps=1 (alle chi): 3.885780586188048e-16 ; bei eps!=1: min ueber Raster 2.220446049250313e-16
+
+=== 4. Teil C (blind): S(t)=0 fuer alle t und Re(A*B)!=0 ===
+4a analytisch: m=-|g-eps|/(2R), R=sqrt(((g-eps)/2)^2+2chi^2), |a|^2=-m/(1-m), Kreuzstrom=(1+3m)/(4(1-m)); Kreuzstrom=0 <=> |g-eps|=chi
+   eps=1,chi=1.414213562: m=-0.0000, |a|^2=0.0000, Kreuzstrom=+0.2500
+   eps=0,chi=1: m=-0.3333, |a|^2=0.2500, Kreuzstrom=+0.0000
+   eps=2,chi=1: m=-0.3333, |a|^2=0.2500, Kreuzstrom=+0.0000
+   eps=2,chi=0.5: m=-0.5774, |a|^2=0.3660, Kreuzstrom=-0.1160
+   eps=-1,chi=2: m=-0.3333, |a|^2=0.2500, Kreuzstrom=+0.0000
+   eps=3,chi=1: m=-0.5774, |a|^2=0.3660, Kreuzstrom=-0.1160
+   eps=1,chi=0.5: m=-0.0000, |a|^2=0.0000, Kreuzstrom=+0.2500
+/home/user/QuantumSphere-Unfold/notes/research/hilbert_shift_felder_2026_11_24/w_spinbilanz_triade_h382/k610_test_h382.py:95: RuntimeWarning: invalid value encountered in sqrt
+  ev,m=best; a2=-m/(1-m); return np.sqrt(a2)*a+np.sqrt(1-a2)*ev
+4b Raster 990 Punkte: Konstruktion S(t)=0 gelungen in 988, Fehlschlaege 2, kleinster max|Kreuzstrom| ueber Raster=9.368e-17 (Null-Kurve |g-eps|=chi streift Raster)
+4c SLSQP-Suche (Restsumme sum_t S^2 unter |Re A*B|>=0.05 am Anfang; Null<~1e-10 = Loesung):
+   eps=1, chi=1.414: allgemein 3-dim: 3.26e-07; mit A=B erzwungen: 2.05e-11
+   eps=1, chi=1.0: allgemein 3-dim: 3.15e-07; mit A=B erzwungen: 3.20e-11
+   eps=0, chi=1.0: allgemein 3-dim: 3.98e-01; mit A=B erzwungen: 6.65e+00
+   eps=2, chi=1.0: allgemein 3-dim: 3.98e-01; mit A=B erzwungen: 6.65e+00
+   eps=3, chi=0.5: allgemein 3-dim: 4.71e-09; mit A=B erzwungen: 9.59e+00
+   eps=-1, chi=2.0: allgemein 3-dim: 3.87e-01; mit A=B erzwungen: 6.65e+00
+4d A=B (a=0): S(t)=0 fuer alle t <=> gerader Anteil Eigenzustand mit m=0 <=> eps=g (chi!=0), Kreuzstrom=|s|^2/2=1/4. Symbolisch: m=0 <=> d=0 <=> eps=g
+4e 6-dim: zweiter Sektor (1v,2v,^) hat S2=-S1-Form bei gleichem H; Anfangszustand psi2=psi1 gibt S(t)=0 fuer ALLE (eps,chi), beliebigen Kreuzstrom:
+   eps=0,chi=1: max|S(t)|=1.93e-15, Re(A+B)(t=2.3)=-0.4257
+   eps=2,chi=1: max|S(t)|=1.42e-15, Re(A+B)(t=2.3)=-0.4258
+   eps=3,chi=0.5: max|S(t)|=1.92e-15, Re(A+B)(t=2.3)=-0.4397
+
+=== 5. Teil D: Kandidaten fuer chi/g (g=1) ===
+5(i) Operatornorm Zeile pro Sonde: Sonde 1 koppelt mit g an 2, chi an perp: ‖chi T_perp‖=chi, ‖g T12‖=g => chi=g -> W: eps=3g-chi^2/g = 2 (Mode (1,1,2))
+5(i') normierte Summe: (1,1)/sqrt2 koppelt mit sqrt2 chi an perp; ‖g T12‖ auf Summe=g => chi=g/sqrt2; W: eps= 2.5
+5(i'') Frobenius je Block: ‖[[0,g],[g,0]]‖_F=sqrt2 g, ‖[[chi],[chi]]‖_F=sqrt2 chi => chi=g; Operatornorm Kreuzblock sqrt2 chi vs. Block g => chi=g/sqrt2
+5(ii) Eigenvektoren (1,±1)/sqrt2 von Eb: 
+   Eb (1,1)-lambda(1,1)=0 und (1,-1): Bedingung d=0: [g]  -> nur eps=g; chi frei; mit W: chi^2=g(3g-g)=2g^2, chi/g= sqrt(2)
+5(iii) Eigenzustand (1,1,sqrt2)/2: <V12>= g/2  <V_i,perp>= sqrt(2)*chi  <eps>= epsilon/2  ; Gleichheit V12=V_perp: [sqrt(2)*g/4] (eps=g)
+   allgemeiner gerader Eigenzustand: g s^2=2sqrt2 chi s p ⇒ z = [{t: sqrt(2)*g/(4*chi), zz: 3*g/2}]  (3g/2; unabhaengig von eps,chi). z=3g (W) unvertraeglich mit V12=V_perp.
+5(iv) Tr(Omega P): P=gerade Ebene: g+eps=0 -> eps=-g ; W: chi^2=4g^2 -> chi=2g.  P=ganze Triade: eps=0 -> W: chi^2=3g^2, chi=sqrt3 g. (chi bleibt von der Spur frei.)
+5(v) Re A*B=Re A*C im geraden Eigenzustand: p/s= [sqrt(2)/2]  => (z-g)=chi, z-eps=2chi => eps=g-chi, z=g+chi; mit W z=3g: chi=2g, eps=-g (Pruefung chi^2=g(3g-eps)=4g^2 erfuellt)
+
+Tabelle: Kandidat -> chi/g, eps/g, sqrt2?
+   ('i pro Sonde (Op.norm/Frobenius)', 1, '2 (via W)', False)
+   ('i normierte Summe (Op.norm Kreuzblock)', np.float64(0.7071067811865475), '2.5 (via W)', False)
+   ('ii gleiche Haelften', np.float64(1.4142135623730951), '1 (direkt)', 'ja, nur via W')
+   ('iii Virial V12=V_perp (eps=g)', np.float64(0.35355339059327373), '1', False)
+   ('iii Virial allgemein', None, '-', False)
+   ('iv Spur gerade Ebene', 2.0, '-1 (via W)', False)
+   ('iv Spur ganze Triade', np.float64(1.7320508075688772), '0 (via W)', False)
+   ('v gleiche Kreuzstroeme', 2.0, '-1', False)

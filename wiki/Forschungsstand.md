@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### H382 · Legt die Spinbilanz der OP5-Triade die Kopplungen von W fest? (03.12.2026)
+
+Trägt teilweise. Im Triadenblock des Companion (direkte Kopplung g_Y, triadische χ, Diagonalenergie ε der dritten Sonde) legt ein stationärer, symmetrischer Zustand mit Spinbilanz (zwei Sonden Spin auf, die dritte Spin ab, Axialspin null) ε = g_Y fest, für jedes χ. Damit bleibt für den W-Arbeitspunkt (3g : −g) nur das Verhältnis χ/g_Y = √2 offen. Kein Kandidat des Bestands (gleiche Kanalnormen, HC mit gleichen Hälften, Virial, Spurbedingungen, gleiche Kreuzströme) gibt √2. Nachträglich: Am W-Punkt ist der Block −g + 4g|v⟩⟨v| mit dem spinbilanzierten Zustand v = (1, 1, √2)/2, ein Rang-eins-Vermittler. Die spin-umklappende Dreierkopplung ist gesetzt. Seed-Liste gleich, OP1 und OP5 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/w_spinbilanz_triade_h382/Ergebnis_H382.md)
+
 ### H381 · Legt die OP5-Sonden-Koframe die Nullmode ε = 2g für W fest? (03.12.2026)
 
 Widerlegt. In der selbstkonsistenten Drei-Moden-Koframe entkoppelt die Differenzsonde exakt; die Auslese J = ¼(P_s − P_d) hängt nur an der Rabi-Schwingung zwischen Summensonde und dritter Mode. Die zulässigen Diagonalenergien (J > 0 auf dem ganzen Zweig) bilden für jedes ε eine glatte, nicht leere Menge von Anfangsdaten; ε = 2g ist weder Rand noch Extremum. Die Rückwirkung F(t)·C verschiebt die Nullmodenbedingung zu ε(g + F/4) = 2g²; bei ρ_vac ≥ 0 wird ε = 2g nur im Grenzwert t → ∞ erreicht, also erst, wenn die Koframe nichts mehr beiträgt. Torsionsfreie Momente, Wendepunkte und Maxima der Auslese zeichnen 2g nicht aus. Seed-Liste gleich, OP1 und OP5 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/w_nullmode_koframe_h381/Ergebnis_H381.md)
