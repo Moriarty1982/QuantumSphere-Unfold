@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · Entscheidung Kompensator-J · Claude-Thread „weitermachen“
+
+- Marc wählte nach H387 (Karte 03.12.2026, 15:20 MEZ): Der Heisenberg-Kompensator ½(1 + J) meint **J = J_B** (Frame-Tausch, wie `prop:compensator` und S1), nicht L8⁻¹R8 (r79.1(c), bleibt als Kern-Projektion stehen). Setzung, in der Seed-Liste bei Z2 vermerkt.
+- Damit: Z2 = S1 + Wörterbuch + λ_H > 0 + Beschränktheit α₀ > g; Seed-Zahl gleich. Offen für einen nächsten Test: Herkunft eines begrenzenden Ψ⁴-Terms (α₀ > g) und das Vorzeichen von λ_H.
+- Nächste freie Nummern H388, k616. Nächste Runde v5-r10 (soll H382–H387 und diese Entscheidung aufnehmen).
+
 ## 03.12.2026 · H387 (k615) · Claude-Thread „weitermachen“
 
 - **H387** (Vorab f31c7e8): Legt der Heisenberg-Kompensator das Vorzeichen β > 0 fest? **Trägt teilweise.** Ausintegriert gibt 𝓗_C eine anziehende Quartik, im J_B-Kanal Minimum exakt bei 45° (K = ⅔). Der Bestand legt Kanal (J_B in r83, L8⁻¹R8 in r79) und λ_H > 0 nicht fest, kein Ψ⁴-Glied für Beschränktheit α₀ > g; das Vorzeichen aus H386 ist nur umbenannt. Seed-Liste gleich. Rechnung k615 Python, Gegenprobe k615b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/z2_vorzeichen_kondensation_h387/`.

@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### Entscheidung: Kompensator-J = J_B (03.12.2026)
+
+Nach H387 hat der Autor festgelegt: Der Heisenberg-Kompensator ½(1 + J) meint den Frame-Tausch J = J_B (wie in der Originaldefinition „Materie f und ihr Tachyon-Bild Jf“ und in S1), nicht J = L8⁻¹R8 aus r79.1(c). Das ist eine Setzung. Mit ihr liegt das Minimum der ausintegrierten Kompensator-Quartik exakt bei 45° (K = ⅔). Z2 bleibt in der Seed-Liste, weil λ_H > 0 und ein begrenzender Ψ⁴-Term noch offen sind.
+
 ### H387 · Legt der Heisenberg-Kompensator das Vorzeichen β > 0 fest (Z2 als Kondensat)? (03.12.2026)
 
 Trägt teilweise. Integriert man den Heisenberg-Kompensator 𝓗_C mit positiver Strafe aus, entsteht eine anziehende Quartik; im J_B-Kanal liegt das Minimum exakt bei 45° (K = ⅔) für beliebige Masse und Zusatzquartik, im C-Kanal liegt dort ein Maximum, ohne Kanalbeschränkung ist die Quartik flach. Der Bestand legt aber weder den Kanal (J_B in r83, L8⁻¹R8 in r79; mit L8⁻¹R8 ist der Kompensator auf dem Kern die Identität, also flach) noch das Vorzeichen von λ_H > 0 fest, und er hat kein Ψ⁴-Glied, das das Potential nach unten beschränkt (nötig: α₀ > g). Das Vorzeichen β aus H386 ist damit nur umbenannt in „𝓗_C im J_B-Kanal, λ_H > 0“, dazu kommt die Beschränktheit als neue Eingabe. Bilanz H386–H387: Die offene Wahl wanderte von „Wert ⅔“ zu „ein Vorzeichen“ zu „Kanal des Kompensators“; gesetzt bleibt ein Bit, keine Zahl. Das Ziel K = ⅔ ist gemessen, nicht gesetzt; die zwei J-Wörterbücher sind eine stillschweigende Weggabel. Grenze: statisch und klassisch. Seed-Liste gleich, OP1 und OP5 offen. Weggabel: (a) Strang anhalten und H382–H387 als Runde v5-r10 einbauen (Empfehlung), (b) Wörterbuch-Frage J_B gegen L8⁻¹R8 für den Kompensator entscheiden, (c) zurück zu OP5. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/z2_vorzeichen_kondensation_h387/Ergebnis_H387.md)
