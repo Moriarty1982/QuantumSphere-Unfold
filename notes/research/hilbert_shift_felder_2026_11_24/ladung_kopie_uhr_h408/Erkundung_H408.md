@@ -34,6 +34,14 @@ Dasselbe gilt mit KGK statt G (gespiegelte Uhr).
 
 **Abgrenzung:** Vertauschen nur mit der Zeit-Einheit I = R(e₈) statt mit G ist mit Kopientreue verträglich (R(e₈)² = −1 trennt 1 nicht von Im 𝕆_k). Physikalisch ist aber [Q, G] = 0 die Erhaltung der Ladung unter der Zeitentwicklung; [Q, I] = 0 ist nur ℂ-Linearität bezüglich der Zeit-Einheit.
 
+## Rechnung
+Prüfrechnung zum Satz, keine neue Aussage. Python `k636_test_h408.py` → `k636_out.txt` (numpy, Bausteine aus k635/k633), Wolfram `k636b_gegenprobe.wl` → `k636b_out.txt` (exakt, Kopie 𝕆₀ und G, KGK, I-Kontrolle). Qiskit nicht eingesetzt (keine Schaltung, kein Messproblem). Kopien: 𝕆_k = span(e₀, ψ^k e_i), Achse u_k = ψ^k e₇; Varianten von Q₈^(k): beide Hände (½ − (i/6)L − (i/3)R und L↔R), direkt mit u_k und ψ^k-konjugiert, dazu ψ^k Q^L_{e₇} ψ^{−k} und ψ^k Q^R_{e₇} ψ^{−k} (je komprimiert auf ℂ ⊗ 𝕆_k).
+- **a)** G² und (KGK)² sind diagonal (Abweichung 0), Diagonale −9/4 auf {e₀, e₈}, −1/4 auf den 14 Richtungen (Python 0.0 Abweichung, Wolfram exakt). (KGK)² = G² exakt. K = diag(1, −1, …, −1) bildet den Kern und die Richtungen je in sich ab ([K, P_Kern] = 0, exakt in beiden Werkzeugen). Zusatz: e₈ ∉ 𝕆_k (‖P_k e₈‖ = 0), also E_{−9/4} ∩ ℂ⊗𝕆_k = ℂ·1 für k = 0, 1, 2.
+- **b)** Q₈^(k) lässt ℂ·1 nicht invariant: Mischung ‖(1 − |1⟩⟨1|)Q₈ e₀‖ = 1/2 und ⟨e₀|Q₈|e₀⟩ = 1/2 in allen 18 Fällen (3 Kopien × 6 Varianten; Python 0.500000, Wolfram exakt 1/2 für 𝕆₀). Das Leck aus ℂ ⊗ 𝕆_k heraus ist 0 bzw. ≤ 6·10⁻¹⁶ (die Varianten lassen ℂ ⊗ 𝕆_k invariant).
+- **c)** Lineares System (256 komplexe Unbekannte; [Q, X] = 0, [Q, P_k] = 0, P_k Q P_k = Q₈^(k); 768 Gleichungszeilen): Für X = G und X = KGK, jede Kopie, jede Variante ist der Kleinste-Quadrate-Rest **2/√13 = 0.554700** (Python alle 36 Fälle; Wolfram exakt 2/√13 für 𝕆₀ und alle vier Varianten), Rang M = 256, Rang [M|b] = 257: keine Lösung. **Kontrolle** mit I = R(e₈) statt G: Rest ≤ 1.2·10⁻¹⁴ (Python, 18 Fälle; Wolfram exakt 0), Rang M = Rang [M|b] = 256, die Lösung erfüllt die drei Bedingungen mit Rest ≤ 1.9·10⁻¹⁴.
+- **d)** Achse e₈: ‖[Q_*, G]‖ = ‖[Q^R_{e₈}, G]‖ = 3·10⁻¹⁶ (Python), exakt 0 (Wolfram); ebenso mit KGK. Vergleich Kopienachse: ‖[Q^L_{e₇}, G]‖ = 1, ‖[Q^L_{e₇}, KGK]‖ = 2, ‖[Q^R_{e₇}, G]‖ = 2, ‖[Q^R_{e₇}, KGK]‖ = 1 (beide Werkzeuge).
+- **Übereinstimmung:** Python und Wolfram stimmen in allen gemeinsamen Größen überein. **Widerspruch zum Satz: keiner.** Der Satz, die Zahl der Mischung 1/2 und die Kontrollen (I, Achse e₈) bestätigen sich. Grenze unverändert: Treue nur im Sinn von r65.3(a); Wolfram nur für 𝕆₀ und G/KGK, Kopien 𝕆₁, 𝕆₂ nur in Python.
+
 ## Seed-Liste
 **Gleich: 7 Zahlen, 2 Bits, 9 strukturelle Setzungen.**
 - Die Achsenwahl e₈ / e₇ ist kein Eintrag der Seed-Liste. Sie steht im Gegenterm-Register (CT-003, r13.1).

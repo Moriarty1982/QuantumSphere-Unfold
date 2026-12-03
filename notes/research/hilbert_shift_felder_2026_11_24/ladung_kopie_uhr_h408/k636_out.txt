@@ -1,0 +1,109 @@
+================================================================================================================
+H408 (k636): Pruefrechnung Ladung kopientreu vs. Uhr G.  Python (numpy), Sedenionen 16-dim
+================================================================================================================
+Bausteine: Q_* = fs-Q_*: 0.0e+00; psi^3 = 1: 2.4e-15; G antisymmetrisch: 0.0e+00; Projektoren P_k: Rang 8, 8, 8; P_k^2 - P_k: 0.0e+00, 2.1e-16, 3.9e-16
+Kopien: O_0 = span(e0..e7); O_1 = psi O_0, O_2 = psi^2 O_0; Achsen u_k = psi^k e7; e8 in O_k? Norm P_k e8 = 0.0e+00, 0.0e+00, 0.0e+00
+
+##### a) G^2 und (KGK)^2 diagonal; K bildet Kern und Richtungen je in sich ab #####
+  G^2: Abweichung von diagonal 0.0e+00; Diagonale auf Kern {e0, e8}: [-2.25 -2.25]  (-9/4 = -2.25); auf den 14 Richtungen: min -0.250000, max -0.250000  (-1/4 = -0.25); Abweichung von (-9/4 | -1/4): 0.0e+00
+  KGK^2: Abweichung von diagonal 0.0e+00; Diagonale auf Kern {e0, e8}: [-2.25 -2.25]  (-9/4 = -2.25); auf den 14 Richtungen: min -0.250000, max -0.250000  (-1/4 = -0.25); Abweichung von (-9/4 | -1/4): 0.0e+00
+  K Pkern K - Pkern: 0.0e+00; K Pdir K - Pdir: 0.0e+00; [K, Pkern]: 0.0e+00  -> K bildet Kern und Richtungen je in sich ab: True
+  (KGK)^2 = K G^2 K = G^2: 0.0e+00
+  G^2-Eigenraum -9/4 geschnitten mit C (x) O_k: Q-unabhaengig; Beitrag span(e0, e8), und P_k e8 = 0, also E_(-9/4) cap O_k = C e0 fuer k = 0,1,2: True, True, True
+
+##### b) Q8^(k) laesst C*1 nicht invariant (Norm der Mischung |(1-|1><1|) Q8 e0|; Leck |(1-P_k) Q e0| des unkomprimierten Operators) #####
+  Kopie O_0  (u_k = psi^0 e7, Achsenkomponenten (e7, e15) = (+1.0000, +0.0000), Achse in O_k: True):
+    Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 0.0e+00, |(1-P_k)Q P_k| = 0.0e+00
+    Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 0.0e+00, |(1-P_k)Q P_k| = 0.0e+00
+    Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 0.0e+00, |(1-P_k)Q P_k| = 0.0e+00
+    Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 0.0e+00, |(1-P_k)Q P_k| = 0.0e+00
+    Q^L-Familie psi^k Q^L_e7 psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 4.2e-17, |(1-P_k)Q P_k| = 2.2e-16
+    Q^R-Familie psi^k Q^R_e7 psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 4.2e-17, |(1-P_k)Q P_k| = 2.2e-16
+  Kopie O_1  (u_k = psi^1 e7, Achsenkomponenten (e7, e15) = (-0.5000, +0.8660), Achse in O_k: True):
+    Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 3.8e-17, |(1-P_k)Q P_k| = 2.9e-16
+    Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 3.8e-17, |(1-P_k)Q P_k| = 2.9e-16
+    Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 4.0e-17, |(1-P_k)Q P_k| = 1.2e-16
+    Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 4.0e-17, |(1-P_k)Q P_k| = 1.2e-16
+    Q^L-Familie psi^k Q^L_e7 psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 5.8e-17, |(1-P_k)Q P_k| = 2.6e-16
+    Q^R-Familie psi^k Q^R_e7 psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 5.8e-17, |(1-P_k)Q P_k| = 2.6e-16
+  Kopie O_2  (u_k = psi^2 e7, Achsenkomponenten (e7, e15) = (-0.5000, -0.8660), Achse in O_k: True):
+    Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 6.3e-17, |(1-P_k)Q P_k| = 5.5e-16
+    Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 6.3e-17, |(1-P_k)Q P_k| = 5.5e-16
+    Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 5.9e-17, |(1-P_k)Q P_k| = 1.9e-16
+    Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 5.9e-17, |(1-P_k)Q P_k| = 1.9e-16
+    Q^L-Familie psi^k Q^L_e7 psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 7.3e-17, |(1-P_k)Q P_k| = 2.9e-16
+    Q^R-Familie psi^k Q^R_e7 psi^-k: Mischung 0.500000; <e0|Q8|e0> = 0.5000; Leck |(1-P_k)Q e0| = 7.3e-17, |(1-P_k)Q P_k| = 2.9e-16
+
+##### c) Lineares Machbarkeitsproblem: [Q,X] = 0, [Q,P_k] = 0, P_k Q P_k = Q8^(k), Q auf C (x) S (16x16 komplex, 256 Unbekannte) #####
+  Kleinste-Quadrate-Rest |M x - b|; Rang M und Rang [M|b] (Schwelle 1e-9): Rang [M|b] > Rang M  <=>  keine Loesung.
+
+  --- Vertauschen mit X = G ---
+    O_0, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+
+  --- Vertauschen mit X = KGK ---
+    O_0, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_0, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_1, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+    O_2, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 0.554700 (|Q8| = 1.6330); Rang M = 256, Rang [M|b] = 257; Loesung existiert: False
+
+  --- Kontrolle: Vertauschen mit I = R(e8) statt G (Zeit-Einheit, I^2 = -1) ---
+    O_0, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_0, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.9e-14
+    O_0, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_0, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.9e-14
+    O_0, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 1.1e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_0, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 1.1e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_1, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 1.0e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.6e-14
+    O_1, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 1.0e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.6e-14
+    O_1, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 1.0e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.6e-14
+    O_1, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 1.0e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.6e-14
+    O_1, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 1.0e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.6e-14
+    O_1, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 1.0e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.6e-14
+    O_2, Q8 Hand 1 direkt, 1/2 - i/6 L(u_k) - i/3 R(u_k): Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_2, Q8 Hand 2 direkt, 1/2 - i/3 L(u_k) - i/6 R(u_k): Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_2, Q8 Hand 1 psi^k-konjugiert, psi^k Q(e7)_S psi^-k: Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_2, Q8 Hand 2 psi^k-konjugiert, psi^k Q'(e7)_S psi^-k: Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_2, Q^L-Familie psi^k Q^L_e7 psi^-k: Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+    O_2, Q^R-Familie psi^k Q^R_e7 psi^-k: Rest 1.2e-14; Rang M = 256, Rang [M|b] = 256; Loesung existiert: True; Gegenprobe der Loesung (Summe der drei Kommutator-/Gleichungsreste): 1.8e-14
+
+  Zusammenfassung c): kleinster Rest bei X = G: 0.554700; bei X = KGK: 0.554700; groesster Rest bei X = I = R(e8): 1.2e-14
+  Kleinste Mischung aus b) ueber alle Faelle: 0.500000; (analytisch: |Q8 e0 - <e0|Q8|e0> e0| = |(1/2) u_k| = 0.5 fuer die direkten Varianten)
+
+##### d) Kontrolle: Achse e8 vertauscht mit G (und mit KGK) #####
+  Q_* = Q^L_e8: |[Q,G]| = 3.2e-16; |[Q,KGK]| = 3.2e-16; Q e0 = [0.5+0.j  0. -0.5j] in span(e0,e8) (Kern): True
+  Q^R_e8: |[Q,G]| = 3.2e-16; |[Q,KGK]| = 3.2e-16; Q e0 = [0.5+0.j  0. -0.5j] in span(e0,e8) (Kern): True
+  zum Vergleich Q^L_e7 (Kopienachse): |[Q,G]| = 1.0000; |[Q,KGK]| = 2.0000
+  zum Vergleich Q^R_e7: |[Q,G]| = 2.0000; |[Q,KGK]| = 1.0000
+  zum Vergleich Q^L_e15: |[Q,G]| = 1.0000; |[Q,KGK]| = 2.0000
+Ende k636.
