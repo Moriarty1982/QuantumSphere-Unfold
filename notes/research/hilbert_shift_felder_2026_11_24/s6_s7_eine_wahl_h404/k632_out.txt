@@ -1,0 +1,210 @@
+==============================================================================================================
+H404 (k632): S6 = S7?  Python (numpy), Sedenionen 16-dim
+==============================================================================================================
+Vorpruefung: [L8,R8] = 0.0e+00, [G,L8] = 0.0e+00, [G,R8] = 0.0e+00, L8^2 = -1: True, R8^2 = -1: True
+H := R8 G; G = -R8 H: Rest 0.0e+00; H symmetrisch: 0.0e+00; Spektrum von H auf S16: {0.5: 14, 1.5: 2}; Kern: [1.5, 1.5], Richtungen: [0.5]
+Richtungen: L8 = -R8: True; Kern: L8 = R8: True; Kern/Richtungen entkoppelt unter L8,R8,G: 0.0e+00
+
+##### TEIL A (exakt, nicht blind): Eindeutigkeit der Positive-Frequenz-Struktur J #####
+
+--- ganz S (16-dim), Erzeuger c*G mit c = +1 ---
+  Dimension 16; Nullraum von cG: dim 0; Eigenwerte von -(cG)^2 (Wert: reelle Vielfachheit): {0.25: 14, 2.25: 2}
+  Polarteil Jpol = cG/|cG|: J^2 = -1: 0.0e+00, [J,G]: 0.0e+00; |Jpol - sign(c)*G/|G|| = 0.0e+00
+  Vergleich mit R8: |Jpol + sign(c) R8| = 0.0e+00, |Jpol - sign(c) R8| = 8.0e+00  (R8 auf diesem Raum; L8: |Jpol -+ sign(c) L8| = 7.5e+00 / 2.8e+00)
+  Polarteil, Vorab (-J cG >= 0): min Eig = +0.500000, psd True, Spektrum {0.5: 14, 1.5: 2}
+      -Polarteil, Vorab (-J cG >= 0): min Eig = -1.500000, psd False
+  Polarteil, Schroedinger (+J cG >= 0): min Eig = -1.500000, psd False, Spektrum {-1.5: 2, -0.5: 14}
+      -Polarteil, Schroedinger (+J cG >= 0): min Eig = +0.500000, psd True
+  Strukturaufzaehlung (Block = Eigenraum von G^2; p = Zahl der +1 in K auf dem Block, K=+1 ueberall <=> J = Polarteil):
+   Muster gesamt: 16; davon -J cG psd (Vorab-Konvention): 1 -> Muster [(7, 1)], |J-Jpol| = [0.0]
+                           davon +J cG psd (Schroedinger-Konvention): 1 -> Muster [(0, 0)], |J+Jpol| = [0.0]
+   kleinster Eigenwert von -J cG je Muster (alle): {(0, 0): -1.5, (0, 1): -0.5, (1, 0): -1.5, (1, 1): -0.5, (2, 0): -1.5, (2, 1): -0.5, (3, 0): -1.5, (3, 1): -0.5, (4, 0): -1.5, (4, 1): -0.5, (5, 0): -1.5, (5, 1): -0.5, (6, 0): -1.5, (6, 1): -0.5, (7, 0): -1.5, (7, 1): 0.5}
+  Stichprobe 2000 zufaellige J im Kommutanten (Vorzeichen je Block zufaellig, U Haar-zufaellig): -J cG psd bei 5; davon J = Jpol (max Abw. 4.0e-15); +J cG psd bei 6; davon J = -Jpol (max Abw. 5.5e-15); Erwartung 2000/2^(Zahl komplexer Dimensionen) = 7.8
+  Kontrolle: von 500 zufaellig orthogonal gedrehten Jpol liegen 0 im Kommutanten (das Aufzaehlen oben ist daher noetig).
+
+--- ganz S (16-dim), Erzeuger c*G mit c = -1 ---
+  Dimension 16; Nullraum von cG: dim 0; Eigenwerte von -(cG)^2 (Wert: reelle Vielfachheit): {0.25: 14, 2.25: 2}
+  Polarteil Jpol = cG/|cG|: J^2 = -1: 0.0e+00, [J,G]: 0.0e+00; |Jpol - sign(c)*G/|G|| = 0.0e+00
+  Vergleich mit R8: |Jpol + sign(c) R8| = 0.0e+00, |Jpol - sign(c) R8| = 8.0e+00  (R8 auf diesem Raum; L8: |Jpol -+ sign(c) L8| = 7.5e+00 / 2.8e+00)
+  Polarteil, Vorab (-J cG >= 0): min Eig = +0.500000, psd True, Spektrum {0.5: 14, 1.5: 2}
+      -Polarteil, Vorab (-J cG >= 0): min Eig = -1.500000, psd False
+  Polarteil, Schroedinger (+J cG >= 0): min Eig = -1.500000, psd False, Spektrum {-1.5: 2, -0.5: 14}
+      -Polarteil, Schroedinger (+J cG >= 0): min Eig = +0.500000, psd True
+  Strukturaufzaehlung (Block = Eigenraum von G^2; p = Zahl der +1 in K auf dem Block, K=+1 ueberall <=> J = Polarteil):
+   Muster gesamt: 16; davon -J cG psd (Vorab-Konvention): 1 -> Muster [(7, 1)], |J-Jpol| = [0.0]
+                           davon +J cG psd (Schroedinger-Konvention): 1 -> Muster [(0, 0)], |J+Jpol| = [0.0]
+   kleinster Eigenwert von -J cG je Muster (alle): {(0, 0): -1.5, (0, 1): -0.5, (1, 0): -1.5, (1, 1): -0.5, (2, 0): -1.5, (2, 1): -0.5, (3, 0): -1.5, (3, 1): -0.5, (4, 0): -1.5, (4, 1): -0.5, (5, 0): -1.5, (5, 1): -0.5, (6, 0): -1.5, (6, 1): -0.5, (7, 0): -1.5, (7, 1): 0.5}
+  Stichprobe 2000 zufaellige J im Kommutanten (Vorzeichen je Block zufaellig, U Haar-zufaellig): -J cG psd bei 1; davon J = Jpol (max Abw. 1.0e-14); +J cG psd bei 2; davon J = -Jpol (max Abw. 6.0e-15); Erwartung 2000/2^(Zahl komplexer Dimensionen) = 7.8
+  Kontrolle: von 500 zufaellig orthogonal gedrehten Jpol liegen 0 im Kommutanten (das Aufzaehlen oben ist daher noetig).
+
+[Lage N (e1,e2,e4)] S ist invariant unter G, L8, R8: Leck 0.0e+00
+
+--- S (8-dim), Lage N (e1,e2,e4), Erzeuger c*G mit c = +1 ---
+  Dimension 8; Nullraum von cG: dim 0; Eigenwerte von -(cG)^2 (Wert: reelle Vielfachheit): {0.25: 6, 2.25: 2}
+  Polarteil Jpol = cG/|cG|: J^2 = -1: 0.0e+00, [J,G]: 0.0e+00; |Jpol - sign(c)*G/|G|| = 0.0e+00
+  Vergleich mit R8: |Jpol + sign(c) R8| = 0.0e+00, |Jpol - sign(c) R8| = 5.7e+00  (R8 auf diesem Raum; L8: |Jpol -+ sign(c) L8| = 4.9e+00 / 2.8e+00)
+  Polarteil, Vorab (-J cG >= 0): min Eig = +0.500000, psd True, Spektrum {0.5: 6, 1.5: 2}
+      -Polarteil, Vorab (-J cG >= 0): min Eig = -1.500000, psd False
+  Polarteil, Schroedinger (+J cG >= 0): min Eig = -1.500000, psd False, Spektrum {-1.5: 2, -0.5: 6}
+      -Polarteil, Schroedinger (+J cG >= 0): min Eig = +0.500000, psd True
+  Strukturaufzaehlung (Block = Eigenraum von G^2; p = Zahl der +1 in K auf dem Block, K=+1 ueberall <=> J = Polarteil):
+   Muster gesamt: 8; davon -J cG psd (Vorab-Konvention): 1 -> Muster [(3, 1)], |J-Jpol| = [0.0]
+                           davon +J cG psd (Schroedinger-Konvention): 1 -> Muster [(0, 0)], |J+Jpol| = [0.0]
+   kleinster Eigenwert von -J cG je Muster (alle): {(0, 0): -1.5, (0, 1): -0.5, (1, 0): -1.5, (1, 1): -0.5, (2, 0): -1.5, (2, 1): -0.5, (3, 0): -1.5, (3, 1): 0.5}
+  Stichprobe 2000 zufaellige J im Kommutanten (Vorzeichen je Block zufaellig, U Haar-zufaellig): -J cG psd bei 134; davon J = Jpol (max Abw. 5.4e-15); +J cG psd bei 129; davon J = -Jpol (max Abw. 1.1e-14); Erwartung 2000/2^(Zahl komplexer Dimensionen) = 125.0
+  Kontrolle: von 500 zufaellig orthogonal gedrehten Jpol liegen 0 im Kommutanten (das Aufzaehlen oben ist daher noetig).
+
+--- S (8-dim), Lage N (e1,e2,e4), Erzeuger c*G mit c = -1 ---
+  Dimension 8; Nullraum von cG: dim 0; Eigenwerte von -(cG)^2 (Wert: reelle Vielfachheit): {0.25: 6, 2.25: 2}
+  Polarteil Jpol = cG/|cG|: J^2 = -1: 0.0e+00, [J,G]: 0.0e+00; |Jpol - sign(c)*G/|G|| = 0.0e+00
+  Vergleich mit R8: |Jpol + sign(c) R8| = 0.0e+00, |Jpol - sign(c) R8| = 5.7e+00  (R8 auf diesem Raum; L8: |Jpol -+ sign(c) L8| = 4.9e+00 / 2.8e+00)
+  Polarteil, Vorab (-J cG >= 0): min Eig = +0.500000, psd True, Spektrum {0.5: 6, 1.5: 2}
+      -Polarteil, Vorab (-J cG >= 0): min Eig = -1.500000, psd False
+  Polarteil, Schroedinger (+J cG >= 0): min Eig = -1.500000, psd False, Spektrum {-1.5: 2, -0.5: 6}
+      -Polarteil, Schroedinger (+J cG >= 0): min Eig = +0.500000, psd True
+  Strukturaufzaehlung (Block = Eigenraum von G^2; p = Zahl der +1 in K auf dem Block, K=+1 ueberall <=> J = Polarteil):
+   Muster gesamt: 8; davon -J cG psd (Vorab-Konvention): 1 -> Muster [(3, 1)], |J-Jpol| = [0.0]
+                           davon +J cG psd (Schroedinger-Konvention): 1 -> Muster [(0, 0)], |J+Jpol| = [0.0]
+   kleinster Eigenwert von -J cG je Muster (alle): {(0, 0): -1.5, (0, 1): -0.5, (1, 0): -1.5, (1, 1): -0.5, (2, 0): -1.5, (2, 1): -0.5, (3, 0): -1.5, (3, 1): 0.5}
+  Stichprobe 2000 zufaellige J im Kommutanten (Vorzeichen je Block zufaellig, U Haar-zufaellig): -J cG psd bei 129; davon J = Jpol (max Abw. 5.8e-15); +J cG psd bei 125; davon J = -Jpol (max Abw. 3.8e-14); Erwartung 2000/2^(Zahl komplexer Dimensionen) = 125.0
+  Kontrolle: von 500 zufaellig orthogonal gedrehten Jpol liegen 0 im Kommutanten (das Aufzaehlen oben ist daher noetig).
+
+[Lage G (e1,e2,e3)] S ist invariant unter G, L8, R8: Leck 0.0e+00
+
+--- S (8-dim), Lage G (e1,e2,e3), Erzeuger c*G mit c = +1 ---
+  Dimension 8; Nullraum von cG: dim 0; Eigenwerte von -(cG)^2 (Wert: reelle Vielfachheit): {0.25: 6, 2.25: 2}
+  Polarteil Jpol = cG/|cG|: J^2 = -1: 0.0e+00, [J,G]: 0.0e+00; |Jpol - sign(c)*G/|G|| = 0.0e+00
+  Vergleich mit R8: |Jpol + sign(c) R8| = 0.0e+00, |Jpol - sign(c) R8| = 5.7e+00  (R8 auf diesem Raum; L8: |Jpol -+ sign(c) L8| = 4.9e+00 / 2.8e+00)
+  Polarteil, Vorab (-J cG >= 0): min Eig = +0.500000, psd True, Spektrum {0.5: 6, 1.5: 2}
+      -Polarteil, Vorab (-J cG >= 0): min Eig = -1.500000, psd False
+  Polarteil, Schroedinger (+J cG >= 0): min Eig = -1.500000, psd False, Spektrum {-1.5: 2, -0.5: 6}
+      -Polarteil, Schroedinger (+J cG >= 0): min Eig = +0.500000, psd True
+  Strukturaufzaehlung (Block = Eigenraum von G^2; p = Zahl der +1 in K auf dem Block, K=+1 ueberall <=> J = Polarteil):
+   Muster gesamt: 8; davon -J cG psd (Vorab-Konvention): 1 -> Muster [(3, 1)], |J-Jpol| = [0.0]
+                           davon +J cG psd (Schroedinger-Konvention): 1 -> Muster [(0, 0)], |J+Jpol| = [0.0]
+   kleinster Eigenwert von -J cG je Muster (alle): {(0, 0): -1.5, (0, 1): -0.5, (1, 0): -1.5, (1, 1): -0.5, (2, 0): -1.5, (2, 1): -0.5, (3, 0): -1.5, (3, 1): 0.5}
+  Stichprobe 2000 zufaellige J im Kommutanten (Vorzeichen je Block zufaellig, U Haar-zufaellig): -J cG psd bei 118; davon J = Jpol (max Abw. 3.7e-15); +J cG psd bei 114; davon J = -Jpol (max Abw. 5.7e-15); Erwartung 2000/2^(Zahl komplexer Dimensionen) = 125.0
+  Kontrolle: von 500 zufaellig orthogonal gedrehten Jpol liegen 0 im Kommutanten (das Aufzaehlen oben ist daher noetig).
+
+--- S (8-dim), Lage G (e1,e2,e3), Erzeuger c*G mit c = -1 ---
+  Dimension 8; Nullraum von cG: dim 0; Eigenwerte von -(cG)^2 (Wert: reelle Vielfachheit): {0.25: 6, 2.25: 2}
+  Polarteil Jpol = cG/|cG|: J^2 = -1: 0.0e+00, [J,G]: 0.0e+00; |Jpol - sign(c)*G/|G|| = 0.0e+00
+  Vergleich mit R8: |Jpol + sign(c) R8| = 0.0e+00, |Jpol - sign(c) R8| = 5.7e+00  (R8 auf diesem Raum; L8: |Jpol -+ sign(c) L8| = 4.9e+00 / 2.8e+00)
+  Polarteil, Vorab (-J cG >= 0): min Eig = +0.500000, psd True, Spektrum {0.5: 6, 1.5: 2}
+      -Polarteil, Vorab (-J cG >= 0): min Eig = -1.500000, psd False
+  Polarteil, Schroedinger (+J cG >= 0): min Eig = -1.500000, psd False, Spektrum {-1.5: 2, -0.5: 6}
+      -Polarteil, Schroedinger (+J cG >= 0): min Eig = +0.500000, psd True
+  Strukturaufzaehlung (Block = Eigenraum von G^2; p = Zahl der +1 in K auf dem Block, K=+1 ueberall <=> J = Polarteil):
+   Muster gesamt: 8; davon -J cG psd (Vorab-Konvention): 1 -> Muster [(3, 1)], |J-Jpol| = [0.0]
+                           davon +J cG psd (Schroedinger-Konvention): 1 -> Muster [(0, 0)], |J+Jpol| = [0.0]
+   kleinster Eigenwert von -J cG je Muster (alle): {(0, 0): -1.5, (0, 1): -0.5, (1, 0): -1.5, (1, 1): -0.5, (2, 0): -1.5, (2, 1): -0.5, (3, 0): -1.5, (3, 1): 0.5}
+  Stichprobe 2000 zufaellige J im Kommutanten (Vorzeichen je Block zufaellig, U Haar-zufaellig): -J cG psd bei 117; davon J = Jpol (max Abw. 5.8e-15); +J cG psd bei 126; davon J = -Jpol (max Abw. 1.1e-14); Erwartung 2000/2^(Zahl komplexer Dimensionen) = 125.0
+  Kontrolle: von 500 zufaellig orthogonal gedrehten Jpol liegen 0 im Kommutanten (das Aufzaehlen oben ist daher noetig).
+
+--- Polarteil der acht Erzeuger (H343) auf S16: Nullraum, Polarteil = +-R8 / +-L8 ?  (Spektrum von R8*X und L8*X) ---
+  +G   : Nullraum 0, Polarteil = -R8 (Abw. 0.0e+00); R8*X: {0.5: 14, 1.5: 2}; L8*X: {-0.5: 14, 1.5: 2}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): True
+  -G   : Nullraum 0, Polarteil = +R8 (Abw. 0.0e+00); R8*X: {-1.5: 2, -0.5: 14}; L8*X: {-1.5: 2, 0.5: 14}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): True
+  +KGK : Nullraum 0, Polarteil = +L8 (Abw. 0.0e+00); R8*X: {-1.5: 2, 0.5: 14}; L8*X: {-1.5: 2, -0.5: 14}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): False
+  -KGK : Nullraum 0, Polarteil = -L8 (Abw. 0.0e+00); R8*X: {-0.5: 14, 1.5: 2}; L8*X: {0.5: 14, 1.5: 2}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): False
+  +L8  : Nullraum 0, Polarteil = +L8 (Abw. 0.0e+00); R8*X: {-1.0: 2, 1.0: 14}; L8*X: {-1.0: 16}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): False
+  -L8  : Nullraum 0, Polarteil = -L8 (Abw. 0.0e+00); R8*X: {-1.0: 14, 1.0: 2}; L8*X: {1.0: 16}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): False
+  +R8  : Nullraum 0, Polarteil = +R8 (Abw. 0.0e+00); R8*X: {-1.0: 16}; L8*X: {-1.0: 2, 1.0: 14}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): True
+  -R8  : Nullraum 0, Polarteil = -R8 (Abw. 0.0e+00); R8*X: {1.0: 16}; L8*X: {-1.0: 14, 1.0: 2}; einheitlich (eine Uhr auf Kern und Richtungen: R8-Einheit gemeinsam): True
+
+--- Familie X(a,b) = aL8 + bR8: Polarteil; Positive-Frequenz-Einheit gleich R8 bzw. L8? (Stichproben, wie H345) ---
+   {'Jpol=sign(b)R8; |b|>|a|: True': 989, 'Jpol=sign(a)L8; |b|>|a|: False': 1011} (Jpol = +-R8 genau fuer |b|>|a|, +-L8 sonst: die Einheit ist durch den Erzeuger festgelegt, nicht vorgegeben)
+
+--- A5 (Bezug H401): J = +-L8, +-R8 im Kommutanten von G; K := -J0 J (Involution), Ablesung J G ---
+  J = +R8: J^2=-1 True, [J,G]=0 True, K symm. Involution True; K auf Kern [-1.0], auf Richtungen [-1.0]; Spektrum J G (Zeitentwicklung exp(tG) = exp(-t J (JG)) bis auf Konvention): {0.5: 14, 1.5: 2}; Spektrum -J G: {-1.5: 2, -0.5: 14}
+  J = -R8: J^2=-1 True, [J,G]=0 True, K symm. Involution True; K auf Kern [1.0], auf Richtungen [1.0]; Spektrum J G (Zeitentwicklung exp(tG) = exp(-t J (JG)) bis auf Konvention): {-1.5: 2, -0.5: 14}; Spektrum -J G: {0.5: 14, 1.5: 2}
+  J = +L8: J^2=-1 True, [J,G]=0 True, K symm. Involution True; K auf Kern [-1.0], auf Richtungen [1.0]; Spektrum J G (Zeitentwicklung exp(tG) = exp(-t J (JG)) bis auf Konvention): {-0.5: 14, 1.5: 2}; Spektrum -J G: {-1.5: 2, 0.5: 14}
+  J = -L8: J^2=-1 True, [J,G]=0 True, K symm. Involution True; K auf Kern [1.0], auf Richtungen [-1.0]; Spektrum J G (Zeitentwicklung exp(tG) = exp(-t J (JG)) bis auf Konvention): {-1.5: 2, 0.5: 14}; Spektrum -J G: {-0.5: 14, 1.5: 2}
+  -> L8 ist nicht der Polarteil: K hat auf Kern und Richtungen entgegengesetzte Vorzeichen; bei J = +-L8 haben JG und -JG gemischte Vorzeichen (Betraege 3/2 auf dem Kern, 1/2 auf den Richtungen, mit entgegengesetztem Vorzeichen): auf einem der beiden Teile negative Frequenz bezueglich der L-Einheit, auch wenn S6 (Fluss von G) gilt.
+
+
+##### TEIL C (blind, rechnend): Minkowski-Fall, Frequenz bezueglich d_t gegen J+ = +i #####
+Gleichung D f = 0 mit d0 -> -i d_t (k554): -i d_t f + L8 d_8 f = 0 (homogen in x1..x7), Orientierung s der Tiefe: -i d_t f + s L8 d_8 f = 0.
+Familie f_{c,s} = S(c t) exp(-i c s x8 (1/2 + T8)) F0; A8 = L8 G = 1/2 + T8: |A8 - (1/2+T8)| = 0.0e+00
+Residuum der Gleichung fuer c = +-1, s = +-1 (numerische Ableitung h=1e-5, 20 Zufallsfelder): max 1.3e-11  [Orientierung s' = s noetig, Gegenprobe s' = -s unten]
+  Gegenprobe: falsche Kopplung (Orientierung der Tiefe s = +1 in der Gleichung, aber Welle mit s' = -1): Residuum 1.27e+00 (muss gross sein)
+Spektralprojektoren von G: Summe = 1: 0.0e+00; Rang je w: w=+1.5: 1, w=-1.5: 1, w=+0.5: 7, w=-0.5: 7
+  I = R8: I = +i auf w = +3/2, +1/2 (G = -I H): {1.5: True, -1.5: False, 0.5: True, -0.5: False}
+
+C1 (gebunden, S6): Anteil positiver Frequenz bezueglich d_t (Omega = c w) gegen den Anteil J = +i, fuer verschiedene Definitionen von J+ (Abstand der Projektoren, Frobenius; 0 = gleich):
+   | c | J+ definiert als | |Ppos - P(J+=+i)| | Rang Ppos | Rang P(J+=+i) |
+   | +1 | Schroedinger  | 0.000e+00 | 8 | 8 |
+   | +1 | Vorab         | 4.000e+00 | 8 | 8 |
+   | +1 | fest +R8      | 0.000e+00 | 8 | 8 |
+   | +1 | fest -R8      | 4.000e+00 | 8 | 8 |
+   | +1 | fest +L8      | 3.742e+00 | 8 | 8 |
+   | +1 | fest -L8      | 1.414e+00 | 8 | 8 |
+   | -1 | Schroedinger  | 0.000e+00 | 8 | 8 |
+   | -1 | Vorab         | 4.000e+00 | 8 | 8 |
+   | -1 | fest +R8      | 4.000e+00 | 8 | 8 |
+   | -1 | fest -R8      | 0.000e+00 | 8 | 8 |
+   | -1 | fest +L8      | 1.414e+00 | 8 | 8 |
+   | -1 | fest -L8      | 3.742e+00 | 8 | 8 |
+   Ppos(c) gegen Komplement (Negativfrequenz-Anteil): P(J+=+i) + P(J+=-i) = 1, also bedeutet |Ppos - P(J+=-i)| = 0 die vertauschte Lesart:
+   c = +1: |Ppos - P(R8=-i)| = 4.000e+00, |Ppos - P(R8=+i)| = 0.000e+00
+   c = -1: |Ppos - P(R8=-i)| = 0.000e+00, |Ppos - P(R8=+i)| = 4.000e+00
+
+C2 (numerische Fourier-Kontrolle): f_{c,s}(t, x8) auf t in [0, 4 pi) mit 64 Stuetzstellen, FFT (Konvention e^{-i Omega t}, Omega = (Tn-m)/2 fuer m > Tn/2); Anteil Omega>0 gegen P(J+=+i) f(0,x8):
+   c = +1, s = +1: genutzte Bins m (Omega = -m/2 bzw. (Tn-m)/2): [1, 3, 61, 63]; |fpos - P(J+=+i) f0|: Schroedinger: 5.5e-14; Vorab: 4.9e+00; fest +R8: 5.5e-14
+   c = +1, s = -1: genutzte Bins m (Omega = -m/2 bzw. (Tn-m)/2): [1, 3, 61, 63]; |fpos - P(J+=+i) f0|: Schroedinger: 5.9e-14; Vorab: 4.6e+00; fest +R8: 5.9e-14
+   c = -1, s = +1: genutzte Bins m (Omega = -m/2 bzw. (Tn-m)/2): [1, 3, 61, 63]; |fpos - P(J+=+i) f0|: Schroedinger: 4.3e-14; Vorab: 4.6e+00; fest +R8: 4.6e+00
+   c = -1, s = -1: genutzte Bins m (Omega = -m/2 bzw. (Tn-m)/2): [1, 3, 61, 63]; |fpos - P(J+=+i) f0|: Schroedinger: 2.0e-14; Vorab: 6.1e+00; fest +R8: 6.1e+00
+
+C3 (Tiefe): Anteil und Laufrichtung in x8; positive d_t-Frequenz Omega = c w, Tiefenphase exp(-i c s a x8) mit a = 3/2 (Kern), -1/2 (Richtungen):
+   | c | s | Anteil (I = ?) | sector | Omega | k8 (Phase exp(-i Omega t + i k8 x8)) | Laufrichtung x8 | positive Frequenz (d_t)? | J+ (Schroedinger) = +i? |
+   | +1 | +1 | I=+i | Kern | +1.50 | -1.50 | -x8 | ja | ja |
+   | +1 | +1 | I=+i | Richtungen | +0.50 | +0.50 | +x8 | ja | ja |
+   | +1 | +1 | I=-i | Kern | -1.50 | -1.50 | +x8 | nein | nein |
+   | +1 | +1 | I=-i | Richtungen | -0.50 | +0.50 | -x8 | nein | nein |
+   | +1 | -1 | I=+i | Kern | +1.50 | +1.50 | +x8 | ja | ja |
+   | +1 | -1 | I=+i | Richtungen | +0.50 | -0.50 | -x8 | ja | ja |
+   | +1 | -1 | I=-i | Kern | -1.50 | +1.50 | -x8 | nein | nein |
+   | +1 | -1 | I=-i | Richtungen | -0.50 | -0.50 | +x8 | nein | nein |
+   | -1 | +1 | I=+i | Kern | -1.50 | +1.50 | -x8 | nein | nein |
+   | -1 | +1 | I=+i | Richtungen | -0.50 | -0.50 | +x8 | nein | nein |
+   | -1 | +1 | I=-i | Kern | +1.50 | +1.50 | +x8 | ja | ja |
+   | -1 | +1 | I=-i | Richtungen | +0.50 | -0.50 | -x8 | ja | ja |
+   | -1 | -1 | I=+i | Kern | -1.50 | -1.50 | +x8 | nein | nein |
+   | -1 | -1 | I=+i | Richtungen | -0.50 | +0.50 | -x8 | nein | nein |
+   | -1 | -1 | I=-i | Kern | +1.50 | -1.50 | -x8 | ja | ja |
+   | -1 | -1 | I=-i | Richtungen | +0.50 | +0.50 | +x8 | ja | ja |
+   Probe: Omega > 0  <=>  J+ = +i in allen 32 Zeilen?  True
+
+C4 (nicht gebunden, ohne S6): homogene ebene Wellen der Gleichung -i d_t f + L8 d_8 f = 0 allein (G kommt nicht vor): f = e^{-i Om t + i k x8} v, (Om - i k L8)... also L8 v = -i (Om/k) v:
+   Om = |k| > 0 (positive d_t-Frequenz) verlangt L8 v = -+ i v je nach Vorzeichen von k. Anteil I = R8 = +i/-i in diesen Eigenraeumen:
+   Om = +1, k = +1: Kern: Residuum 0.0e+00; Anteil I = +i: 0.000, I = -i: 1.000   (L8 v = -i v)
+   Om = +1, k = +1: Richtungen: Residuum 0.0e+00; Anteil I = +i: 1.000, I = -i: 0.000   (L8 v = -i v)
+   Om = +1, k = -1: Kern: Residuum 0.0e+00; Anteil I = +i: 1.000, I = -i: 0.000   (L8 v = +i v)
+   Om = +1, k = -1: Richtungen: Residuum 0.0e+00; Anteil I = +i: 0.000, I = -i: 1.000   (L8 v = +i v)
+   => Mit positiver d_t-Frequenz allein (ohne Bindung an den Fluss von G) enthaelt die Loesungsmenge Anteile mit I = +i UND I = -i in Kern und Richtungen: J+ = +i ist dann nicht dasselbe wie 'd_t-Frequenz positiv'.
+
+C5 (analytisch fortgesetzt): Die Loesung zu x0 reell, f = S(c x0) exp(c x8 A8) F0, bei x0 = i t:  S(i c t) hat Zeitabhaengigkeit exp(c w t) (reell), keine Phase:
+   Eigenwerte von i c G (als Generator in t): [-1.5, -0.5, 0.5, 1.5]  (reell: Wachstum/Abfall, keine Frequenz bezueglich d_t)
+   Die Minkowski-Lesart von k554 nimmt theta = c*t (reell) und d0 = -i d_t, nicht theta = c*x0 mit x0 = i t.
+
+C6 (Bezug H343): Port-Groesse z = (a^2-b^2)/(a^2+b^2) des reellen Felds F = a S(ct) F0 + b S(-ct) F0 (F0 reell) gegen den Anteil positiver d_t-Frequenz (Omega = c w > 0):
+   | c | a | b | z | Anteil Omega>0 (Gesamtfeld) | |P(J+=+i) F(0)|^2/|F(0)|^2 | Kern allein | Richtungen allein |
+   | +1 | 1.0 | 0.0 | +1.000 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   | +1 | 0.8 | 0.6 | +0.280 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   | +1 | 1.0 | 1.0 | +0.000 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   | +1 | 0.3 | 0.9 | -0.800 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   | -1 | 1.0 | 0.0 | +1.000 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   | -1 | 0.8 | 0.6 | +0.280 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   | -1 | 1.0 | 1.0 | +0.000 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   | -1 | 0.3 | 0.9 | -0.800 | 0.500000 | 0.500000 | 0.500000 | 0.500000 |
+   => Fuer ein reelles Feld ist der Anteil positiver Frequenz 1/2 (die Konjugation tauscht die Vorzeichen von Omega), unabhaengig von z; z (Netto-Strom, H343) ist keine Frequenz-Groesse. Dasselbe gilt fuer den Anteil J+=+i bei t=0 (exakt 1/2, auch auf Kern und Richtungen einzeln).
+
+
+##### TEIL D (Rechnungsanteil): Verwendung x Eigenschaften, aus A und C #####
+| Verwendung | Erzeuger | Einheit J+ | haengt an sign(c)? | J+ = sign(c)*(Polarteil von G) bzw. Schroedinger sign(c)*R8 | braucht S7 ueber S6 hinaus? |
+|---|---|---|---|---|---|
+| A, 16-dim und S (beide Lagen): J+ eindeutig | cG | Polarteil | ja (c -> -c dreht J+) | ja, Rest 0 (siehe A) | nein (nur Spektralbedingung) |
+| C1: d_t-Frequenz > 0 gegen J+ = +i, gebunden (S(ct)) | cG | sign(c)*R8 (Schroedinger) | ja | Abstand 0 fuer c = +-1 | nein |
+| C1: dasselbe mit fester Einheit +R8 (nicht sign(c)-abhaengig) | cG | +R8 | nein | Abstand 0 fuer c = +1, >0 fuer c = -1 (siehe C1) | ja: ein Vorzeichen, das nicht an sign(c) haengt |
+| C1: dasselbe mit L8 als Einheit | cG | +-L8 | nein | Abstand >0 (spaltet Kern/Richtungen) | ja |
+| C4: Minkowski-Gleichung ohne Bindung an S(ct) | beliebig (Om frei) | -- | -- | nein: I = +-i beide auftretend | ja (S6 noetig) |
+Ende k632.
