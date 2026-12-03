@@ -1,0 +1,83 @@
+Rechnung: reelle 16x16-Matrizen auf R^16, reelles Skalarprodukt (J_B antilinear bzgl. i = L8, hier nur als reelle Matrix).
+Konstruktion: L8^2+1: 0.0e+00; [L8,R8]: 0.0e+00; J_B^2-1: 0.0e+00; J_L^2-1: 0.0e+00; J_B sym: 0.0e+00; J_L sym: 0.0e+00
+Kernbloecke (e0,e8): J_B = [[0.0, 1.0], [1.0, 0.0]] ; J_L = [[1.0, 0.0], [0.0, 1.0]] ; G = [[-0.0, 1.5], [-1.5, -0.0]] ; C16 = [[1.0, 0.0], [0.0, -1.0]]
+Kern invariant unter J_B, J_L, G, L8:  [np.True_, np.True_, np.True_, np.True_]
+
+=== Teil A ===
+J_B: Eigenwerte (+1,-1,andere) = (8, 8, 0); Spur = 0.000000; ||[J,L8]|| = 8.000e+00; ||{J,L8}|| = 0.000e+00 -> antilinear (bzgl. L8)
+J_L: Eigenwerte (+1,-1,andere) = (2, 14, 0); Spur = -12.000000; ||[J,L8]|| = 0.000e+00; ||{J,L8}|| = 8.000e+00 -> linear (bzgl. L8)
+
+=== Teil B1 ===
+||[J_B,J_L]|| = 0.000000e+00; ||J_B J_L - J_L J_B||_max = 0.000e+00
+X = J_B.J_L: ||X^2-1|| = 0.000e+00; X^2 = 1: True; X symmetrisch: True; X orthogonal: True; Spur X = 0.000000
+Eigenwerte X (+1,-1,andere) = (8, 8, 0); Spektrum gerundet: [(-1+0j), (1+0j)]
+||[X,L8]|| = 8.000e+00; ||{X,L8}|| = 0.000e+00
+Y = J_L.J_B: ||X - Y|| = 0.000e+00; ||Y - X^-1|| = 0.000e+00; ||Y - X^T|| = 0.000e+00; ||Y + X|| = 8.000e+00
+Vergleich X mit Bestandsoperationen (Rest = min ||X -+ M||, sortiert):
+   C16.R8                 Vorzeichen -1  Rest 0.000e+00
+   R8.C16                 Vorzeichen +1  Rest 0.000e+00
+   R8^-1.C16              Vorzeichen -1  Rest 0.000e+00
+   C16.(2G/3)             Vorzeichen +1  Rest 2.494e+00
+   G.C16                  Vorzeichen -1  Rest 2.494e+00
+   C16.L8                 Vorzeichen +1  Rest 2.828e+00
+   L8.C16 (=J_B)          Vorzeichen -1  Rest 2.828e+00
+   L8^-1.C16 (=-J_B)      Vorzeichen +1  Rest 2.828e+00
+   J_B.Pker               Vorzeichen +1  Rest 3.742e+00
+   L8.Pker                Vorzeichen +1  Rest 4.243e+00
+Identitaet X = +-Bestandsoperation (Rest < 1e-9): [('C16.R8', -1, np.float64(0.0)), ('R8.C16', 1, np.float64(0.0)), ('R8^-1.C16', -1, np.float64(0.0))]
+X auf Kern: [[0.0, 1.0], [1.0, 0.0]]; X = J_B J_L; J_B(Kern)=sx, J_L(Kern)=1 -> X|Kern = sx
+||X - J_B Pker - J_B(1-Pker)J_L(1-Pker)|| und X auf Richtungen: Block Rang(X - (J_B Pker + (1-Pker) X (1-Pker))) = 0
+Ordnung von J_B.J_L = 2; Ordnung J_B = 2, J_L = 2; Ordnung J_L.J_B = 2
+Ordnung der von J_B, J_L erzeugten Gruppe: 4
+   abelsch: True ; Zentrum enthaelt -1: False
+   Elementordnungen: [1, 2]
+X vs -1 und andere: ||X + 1|| = 5.657e+00, ||X - 1|| = 5.657e+00
+
+=== Teil B2 (reelles Skalarprodukt, ||psi|| = 1) ===
+Kern 45 (e0+e8)/sqrt2                      n=   1  max||C_B psi - C_L psi|| = 0.000000e+00   max|<C_B>-<C_L>| = 0.000000e+00   => gleich
+      <psi,C_B psi> = 1.000000; <psi,C_L psi> = 1.000000
+Kern -45 (e0-e8)/sqrt2                     n=   1  max||C_B psi - C_L psi|| = 1.000000e+00   max|<C_B>-<C_L>| = 1.000000e+00   => verschieden
+      <psi,C_B psi> = 0.000000; <psi,C_L psi> = 1.000000
+e0                                         n=   1  max||C_B psi - C_L psi|| = 7.071068e-01   max|<C_B>-<C_L>| = 5.000000e-01   => verschieden
+      <psi,C_B psi> = 0.500000; <psi,C_L psi> = 1.000000
+e8                                         n=   1  max||C_B psi - C_L psi|| = 7.071068e-01   max|<C_B>-<C_L>| = 5.000000e-01   => verschieden
+      <psi,C_B psi> = 0.500000; <psi,C_L psi> = 1.000000
+G auf Kern: [[-0.0, 1.5], [-1.5, -0.0]] ; G^2 auf Kern: [[-2.25, 0.0], [0.0, -2.25]] ; Eigenwerte G|Kern: [(-0+1.5j), (-0-1.5j)] -> G wirkt als Drehung (1.5 * 90 Grad), KEINE reellen Eigenvektoren; G^2 = -2.25 * 1 auf Kern, jeder Vektor Eigenvektor von G^2
+   Real-/Imaginaerteile der komplexen G-Eigenvektoren (Kern, e0/e8-Koordinaten): [[0.707107, 0.0], [0.0, 0.707107], [0.707107, 0.0], [-0.0, -0.707107]]
+Kern: Re/Im der komplexen G-Eigenvektoren  n=   4  max||C_B psi - C_L psi|| = 7.071068e-01   max|<C_B>-<C_L>| = 5.000000e-01   => verschieden
+T-fest (C16 psi = psi), 200 Stichproben    n= 200  max||C_B psi - C_L psi|| = 7.071068e-01   max|<C_B>-<C_L>| = 4.999985e-01   => verschieden
+   Kontrolle C16 psi = psi: True
+Richtungen e1..e7, e9..e15                 n=  14  max||C_B psi - C_L psi|| = 7.071068e-01   max|<C_B>-<C_L>| = 5.000000e-01   => verschieden
+   davon e1..e7 (T-fest)                   n=   7  max||C_B psi - C_L psi|| = 7.071068e-01   max|<C_B>-<C_L>| = 5.000000e-01   => verschieden
+   davon e9..e15 (T-anti-fest)             n=   7  max||C_B psi - C_L psi|| = 7.071068e-01   max|<C_B>-<C_L>| = 5.000000e-01   => verschieden
+Zufall auf S (Kontrolle), 500              n= 500  max||C_B psi - C_L psi|| = 9.681126e-01   max|<C_B>-<C_L>| = 9.253497e-01   => verschieden
+Frame-Zustaende R, M, T, P auf dem Doublet: J_L dort nicht definiert (H388, nur Kern-Einschraenkung = Einheit als Fortsetzung); nicht gerechnet, ausgewiesen.
+Kern-45: Gewicht <psi,C_B psi> = 1.000000000000; <psi,C_L psi> = 1.000000000000; <psi,J_B psi> = 1.000000000000; <psi,J_L psi> = 1.000000000000; C_B psi = psi: True; C_L psi = psi: True
+Kern-(-45): <psi,C_B psi> = 0.000000000000; <psi,C_L psi> = 1.000000000000; C_B psi = [0.0, 0.0], C_L psi = [0.707106781, -0.707106781]
+
+=== Teil B3: ||P C_B P - P C_L P|| ===
+   span{psi45, L8 psi45}: Rang = 2; Projektor gleich Pker: True
+   HC-Projektor (j := J_B|Kern = sigma_x auf dem Kern): P_HC = Pker (1+J_B)/2 Pker = Strahl-45 Projektor: True; Rang 1  (j wird mit J_B|Kern identifiziert, Annahme)
+   P = Pker                               Rang  2: ||P C_B P - P C_L P|| = 1.000000e+00 -> verschieden
+   P = C_B                                Rang  8: ||P C_B P - P C_L P|| = 2.645751e+00 -> verschieden
+   P = C_L                                Rang  2: ||P C_B P - P C_L P|| = 1.000000e+00 -> verschieden
+   P = Port (1+C16)/2                     Rang  8: ||P C_B P - P C_L P|| = 1.414214e+00 -> verschieden
+   P = Port (1-C16)/2                     Rang  8: ||P C_B P - P C_L P|| = 1.414214e+00 -> verschieden
+   P = A_B = (1-J_B)/2                    Rang  8: ||P C_B P - P C_L P|| = 1.000000e+00 -> verschieden
+   P = A_L = (1-J_L)/2                    Rang 14: ||P C_B P - P C_L P|| = 2.645751e+00 -> verschieden
+   P = P45 (Strahl (e0+e8)/sqrt2)         Rang  1: ||P C_B P - P C_L P|| = 0.000000e+00 -> gleich
+   P = P-45 (Strahl (e0-e8)/sqrt2)        Rang  1: ||P C_B P - P C_L P|| = 1.000000e+00 -> verschieden
+   P = span{psi45,L8 psi45} (= Kern)      Rang  2: ||P C_B P - P C_L P|| = 1.000000e+00 -> verschieden
+   P = HC (1+j)/2, j=sx auf Kern          Rang  1: ||P C_B P - P C_L P|| = 0.000000e+00 -> gleich
+   P = HC (1-j)/2, j=sx auf Kern          Rang  1: ||P C_B P - P C_L P|| = 1.000000e+00 -> verschieden
+   Zusatz: P C_B P und P C_L P auf Kern (Pker): C_B|Kern = [[0.5, 0.5], [0.5, 0.5]] ; C_L|Kern = [[1.0, 0.0], [0.0, 1.0]]
+   Zusatz: (P45 C_B P45 = 1.000000000 P45; P45 C_L P45 = 1.000000000 P45)
+
+=== Teil C: induzierte Quartiken auf dem Kern, z = r(cos t, sin t), r = 1, V_M(t) = -g <z,M z>^2 (rohe M, g = 1; HS-normiert: Faktor 1/||M_Kern||_HS^2) ===
+   Kanal {J_B} : V(45) = -1.000000000; V' = +0.000e+00; V'' = +8.000000 (Differenzen h=1e-4);  ||M_Kern||_HS^2 = 2.000: V/HS = -0.500000, V''/HS = +4.000000
+   Kanal {J_L} : V(45) = -1.000000000; V' = +0.000e+00; V'' = +0.000000 (Differenzen h=1e-4);  ||M_Kern||_HS^2 = 2.000: V/HS = -0.500000, V''/HS = +0.000000
+   Kanal {C_B} : V(45) = -1.000000000; V' = +0.000e+00; V'' = +4.000000 (Differenzen h=1e-4);  ||M_Kern||_HS^2 = 1.000: V/HS = -1.000000, V''/HS = +4.000000
+   Kanal {C_L} : V(45) = -1.000000000; V' = +0.000e+00; V'' = +0.000000 (Differenzen h=1e-4);  ||M_Kern||_HS^2 = 2.000: V/HS = -0.500000, V''/HS = +0.000000
+   analytisch: <z,J_B z> = sin 2t -> V_B = -sin^2 2t: V(45) = -1, V' = 0, V'' = +8 (Minimum bei 45 Grad); <z,J_L z> = 1 -> V_L = -1 flach; <C_B> = (1+sin 2t)/2 -> V = -(1+sin 2t)^2/4, V'' = +4; <C_L> = 1 -> flach
+
+FERTIG

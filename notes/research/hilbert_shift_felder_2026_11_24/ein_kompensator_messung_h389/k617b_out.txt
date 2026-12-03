@@ -1,0 +1,37 @@
+Ausfuehrung: mcp__Wolfram__WolframLanguageEvaluator (wolframscript lokal nicht verfuegbar), Code identisch mit k617b_gegenprobe.wl. Print-Ausgaben (Plaintext, Bruchdarstellung als in Zeilen gesetzt):
+Warnung (Stil, kein Rechenfehler): Symbol::undefined2: Global symbols "L, R, L8, ..." sind undefined (Hinweis auf nicht lokalisierte Globals); General::messages. Keine numerischen Warnungen.
+
+W0 Konstruktion exakt: L8^2+1 = 0: True; JB^2 = 1: True; JL^2 = 1: True; JB sym: True; JL sym: True
+W0b Kernbloecke: JB = {{0, 1}, {1, 0}}; JL = {{1, 0}, {0, 1}}; G = {{0, 3/2}, {-3/2, 0}}
+A Eigenwerte (+1,-1,andere): J_B {8, 8, 0}; J_L {2, 14, 0} | Spur J_B = 0, Spur J_L = -12
+A [J,L8]=0: J_B False, J_L True | {J,L8}=0: J_B True, J_L False
+B1 [J_B,J_L] = 0: True ; Norm = 0
+B1 X^2 = 1: True; X symmetrisch: True; Eigenwerte X (+1,-1,andere): {8, 8, 0}; Spur X = 0
+B1 [X,L8] = 0: False; {X,L8} = 0: True
+B1 Identitaet X = s*M (s = +-1) fuer M in Bestand: {{R8.C16, 1}, {C16.R8, -1}, {R8^-1.C16, -1}}
+B1 R8 . C16 = -C16 . R8: True; R8^2 = -1: True
+B1 Ordnung der von J_B, J_L erzeugten Gruppe: 4; abelsch: True; -1 enthalten: False
+B1 Ordnung X = 2, J_B = 2, J_L = 2
+B2 Kern-45: <C_B> = 1, <C_L> = 1; C_B p - C_L p = 0: True; <J_B> = 1, <J_L> = 1
+B2 Kern-(-45): <C_B> = 0, <C_L> = 1; ||C_B p - C_L p|| = 1
+B2 e0: <C_B>, <C_L> = 1/2, 1; ||dC|| = 1/Sqrt[2] | e8: 1/2, 1; ||dC|| = 1/Sqrt[2]
+B2 Richtungen e_i (i != 0,8): <C_B> alle = {1/2}; <C_L> alle = {0}; ||dC|| alle = {1/Sqrt[2]}
+B2 G auf Kern: {{0, 3/2}, {-3/2, 0}}; G^2 auf Kern: {{-9/4, 0}, {0, -9/4}}; Eigenwerte G|Kern: {(3 I)/2, (-3 I)/2} (keine reellen Eigenvektoren)
+B2 Kern-Zustaende Re/Im der G-Eigenvektoren: (e0+-?) = e0 und e8: siehe e0, e8 oben (komplexer Eigenvektor (1, +-i)/Sqrt2: Re = e0/Sqrt2, Im = e8/Sqrt2)
+B2 T-feste Zustaende: C_B-C_L auf span(e0..e7) hat Matrix-Norm: 1/Sqrt[2] (exakt, Operatornorm von (C_B-C_L) eingeschraenkt auf T-fest)
+B2 max Gewichtsdifferenz auf T-festen Zustaenden = max Eigenwert-Betrag von (C_B-C_L) restringiert auf span(e0..e7): 1/2
+B3 P = Pker: Rang 2; P C_B P == P C_L P: False; Norm = 1
+B3 P = C_B: Rang 8; P C_B P == P C_L P: False; Norm = Sqrt[7]
+B3 P = C_L: Rang 2; P C_B P == P C_L P: False; Norm = 1
+B3 P = Port (1+C16)/2: Rang 8; P C_B P == P C_L P: False; Norm = Sqrt[2]
+B3 P = Port (1-C16)/2: Rang 8; P C_B P == P C_L P: False; Norm = Sqrt[2]
+B3 P = P45: Rang 1; P C_B P == P C_L P: True; Norm = 0
+B3 P = P-45: Rang 1; P C_B P == P C_L P: False; Norm = 1
+B3 P = HC (1+j)/2, j=sx auf Kern: Rang 1; P C_B P == P C_L P: True; Norm = 0
+B3 P = HC (1-j)/2: Rang 1; P C_B P == P C_L P: False; Norm = 1
+B3 P45 == HC(1+j)/2: True; span{psi45, L8 psi45}: Rang 2, orthogonal: True (Strahl-Paar spannt den Kern)
+C Kanal J_B: V(45) = -1; V' = 0; V'' = 8; ||M||_HS^2 = 2
+C Kanal J_L: V(45) = -1; V' = 0; V'' = 0; ||M||_HS^2 = 2
+C Kanal C_B: V(45) = -1; V' = 0; V'' = 4; ||M||_HS^2 = 1
+C Kanal C_L: V(45) = -1; V' = 0; V'' = 0; ||M||_HS^2 = 2
+FERTIG
