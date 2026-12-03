@@ -1,0 +1,27 @@
+{
+  "request": {
+    "model": "qwen3-coder:30b",
+    "prompt": "Target trace 2 for each k=1 through 5. One fixed f(n) gives these verified sector sums:\nk=1: 1 + 1 = 2\nk=2: 2/3 + 2/3 + 2/3 = 2\nk=3: 0 + 1 + 1 + 0 = 2\nk=4: 0 + 2/3 + 2/3 + 2/3 + 0 = 2\nk=5: 0 + 0 + 1 + 1 + 0 + 0 = 2\nDoes this f meet the target on this finite range? Answer yes or no and justify in under 65 words.",
+    "stream": false,
+    "keep_alive": "2m",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 1200
+    }
+  },
+  "response": {
+    "model": "qwen3-coder:30b",
+    "created_at": "2026-12-03T17:25:27.8527059Z",
+    "response": "Yes.\n\nThe given sector sums for k=1 through 5 all equal 2, matching the target trace 2. Each k-value's sector sum verification confirms the function f(n) meets the target requirement on this finite range of values.",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4666071900,
+    "load_duration": 4111300,
+    "prompt_eval_count": 163,
+    "prompt_eval_cached_count": 3,
+    "prompt_eval_duration": 2914501000,
+    "eval_count": 50,
+    "eval_duration": 1704154000
+  }
+}

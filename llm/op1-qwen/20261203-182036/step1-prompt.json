@@ -1,0 +1,31 @@
+{
+  "model": "qwen3-coder:30b",
+  "prompt": "OP1, inverse problem. One copy of each spin j, k=2j=1,2,... . The stipulated traces of effects 0<=E<=I are M: 2 on each sector, T: 2 only at k=1 and zero otherwise. Can a sector-independent diagonal function f(2m) per frame give these traces? Do they force extremal states? Can spin alone derive the frame asymmetry? Distinguish existence, uniqueness and a postulate. The premise countrule is an input with status reading.\nChoose one next MML READOUT for op1.spin-counting-effects. Give frame M or T and integer max_twice_spin from 1 to 8, plus rationale. Probe both frames through at least k=3. React to previous receipts or validation errors. Never repeat a successful pair. The host binds the premise and recipe. History: []",
+  "stream": false,
+  "keep_alive": "2m",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 1200
+  },
+  "format": {
+    "type": "object",
+    "properties": {
+      "frame": {
+        "type": "string"
+      },
+      "max_twice_spin": {
+        "type": "integer"
+      },
+      "rationale": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "frame",
+      "max_twice_spin",
+      "rationale"
+    ],
+    "additionalProperties": false
+  }
+}
