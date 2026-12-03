@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · H395 (k623) · Claude-Thread „weitermachen“
+
+- **H395** (Vorab-Notiz  vor der Rechnung): Trägt Ψ_⊥ den Kern span{1, e₈}? **Trägt teilweise.** Mit innerem Block g·J_B und J_B-Invarianz (trivial auf A, B) folgt w ∝ (1, 1) = Kern-45°, ε = g ohne Spinbilanz, 135° entkoppelt mit −g. Beträge (innerer Block = g, |w| = g) nicht aus dem Bestand; nur die volle S₄ der vier Moden gibt sie (nicht im Bestand). Innerer Block C gibt den W-Punkt bei 0°, J_B gegen C ist Z2 in neuer Gestalt; die Spin-Lesart H382 ist der invariante Dreiraum der Kern-Lesart. Bilanz (zweimal teilweise, H394/H395): offene Wahl ε → χ/g → v → C ↔ S → dim Ψ_⊥ = 2 → (Ψ_⊥ = Kern, J_B statt C, gleiche Beträge); Ziel (3g, −g) selbst gesetzt. Seed-Liste gleich (Umbenennung mit Teilherleitung der Richtung). Rechnung k623 Python, Gegenprobe k623b Wolfram (stimmen überein). Ordner . Wiki und Seed-Liste nachgezogen; Artikel nicht angefasst.
+- **Weggabel bei Marc:** (a) Strang W anhalten, H393–H395 als Runde v5-r11 (Empfehlung); (b) Mehrkern-Ablesung (S₄ der vier Moden?); (c) Frame-Tausch Sondenpaar ↔ Kern im Bestand suchen.
+- Nächste freie Nummern H396, k624. Nächste Runde v5-r11 (soll H393–H395 aufnehmen).
+
 ## 03.12.2026 · H394 (k622) · Claude-Thread „weitermachen“
 
 - **H394** (Vorab-Notiz `Vorab_H394.md` vor der Rechnung): Legen die triadischen Austauschslots des OP5-Blocks χ/g_Y = √2 fest? **Trägt teilweise.** Keine Bestandsform von 𝒯/𝓜₁₆ legt χ/g fest (nur Symbole); feste Formen geben χ/g ∈ {0, 1}. Im vollständig gleich gekoppelten Graphen mit Ψ_⊥ der Dimension n: χ = √n g, ε = (n − 1)g, W-Punkt ⇔ n = 2. Lesart: vier gleich gekoppelte Moden, Ω + g = g·J₄, v = Gleichvektor mit zwei zusammengelegten Moden (nachträglich). Gesetzt: dim Ψ_⊥ = 2 (Bestand lässt die Dimension offen, `native-operator-link.tex:181–185`). Bilanz W H382–H394: offene Wahl ε → χ/g → v → C ↔ S → dim Ψ_⊥ = 2. Seed-Liste gleich (Umbenennung). Rechnung k622 Python, Gegenprobe k622b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/austauschslots_op5_h394/`. Wiki und Seed-Liste nachgezogen; Artikel nicht angefasst.
