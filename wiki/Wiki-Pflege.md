@@ -338,6 +338,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **03.12.2026, H380 (Kernanteil ½ als faire Hälfte eines HC, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**03.12.2026, Companion-Runde v5-r12 (Erkundung Seed-Liste, H404–H406):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt und Content-overview ergänzt.
+
 **03.12.2026, Companion-Runde v5-r11 (H393–H403):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt und Content-overview ergänzt.
 
 **03.12.2026, Companion-Runde v5-r10 (H382–H392):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt und Content-overview ergänzt.
