@@ -1,10 +1,9 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 03.12.2026 · Entscheidung Kompensator-J · Claude-Thread „weitermachen“
+## 03.12.2026 · Weggabel Kompensator-J · Claude-Thread „weitermachen“
 
-- Marc wählte nach H387 (Karte 03.12.2026, 15:20 MEZ): Der Heisenberg-Kompensator ½(1 + J) meint **J = J_B** (Frame-Tausch, wie `prop:compensator` und S1), nicht L8⁻¹R8 (r79.1(c), bleibt als Kern-Projektion stehen). Setzung, in der Seed-Liste bei Z2 vermerkt.
-- Damit: Z2 = S1 + Wörterbuch + λ_H > 0 + Beschränktheit α₀ > g; Seed-Zahl gleich. Offen für einen nächsten Test: Herkunft eines begrenzenden Ψ⁴-Terms (α₀ > g) und das Vorzeichen von λ_H.
-- Nächste freie Nummern H388, k616. Nächste Runde v5-r10 (soll H382–H387 und diese Entscheidung aufnehmen).
+- Offene Weggabel nach H387 (Marc zuerst J_B gewählt, dann unsicher: „das andere könnte aber auch sein“): Meint der Heisenberg-Kompensator ½(1 + J) **J = J_B** (Frame-Tausch, wie `prop:compensator` und S1; Minimum der Kompensator-Quartik bei 45°) oder **J = L8⁻¹R8** (r79.1(c), Kern-Projektion; Quartik auf dem Kern flach)? Nicht entschieden, in der Seed-Liste bei Z2 als Weggabel vermerkt.
+- Nächste freie Nummern H388, k616. Nächste Runde v5-r10 (soll H382–H387 aufnehmen).
 
 ## 03.12.2026 · H387 (k615) · Claude-Thread „weitermachen“
 

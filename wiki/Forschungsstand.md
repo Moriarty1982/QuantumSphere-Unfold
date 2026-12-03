@@ -1,8 +1,8 @@
 # Forschungsstand
 
-### Entscheidung: Kompensator-J = J_B (03.12.2026)
+### Offene Weggabel: welches J im Kompensator? (03.12.2026)
 
-Nach H387 hat der Autor festgelegt: Der Heisenberg-Kompensator ½(1 + J) meint den Frame-Tausch J = J_B (wie in der Originaldefinition „Materie f und ihr Tachyon-Bild Jf“ und in S1), nicht J = L8⁻¹R8 aus r79.1(c). Das ist eine Setzung. Mit ihr liegt das Minimum der ausintegrierten Kompensator-Quartik exakt bei 45° (K = ⅔). Z2 bleibt in der Seed-Liste, weil λ_H > 0 und ein begrenzender Ψ⁴-Term noch offen sind.
+Nach H387 ist offen, welches J der Heisenberg-Kompensator ½(1 + J) meint. Lesart J_B (Frame-Tausch, wie in der Originaldefinition „Materie f und ihr Tachyon-Bild Jf“ und in S1): Die ausintegrierte Kompensator-Quartik hat ihr Minimum exakt bei 45° (K = ⅔). Lesart J = L8⁻¹R8 (r79.1(c)): Der Kompensator ist auf dem Kern die Identität, die Quartik ist flach. Der Autor hat sich noch nicht festgelegt; Z2 bleibt in beiden Fällen in der Seed-Liste.
 
 ### H387 · Legt der Heisenberg-Kompensator das Vorzeichen β > 0 fest (Z2 als Kondensat)? (03.12.2026)
 
