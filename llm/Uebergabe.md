@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · H405 (k633) · Claude-Thread „weitermachen“
+
+- **H405** (Vorab-Notiz  vor der Rechnung, Ordner ): Ist die Hand der Feldgleichung (S5) eine eigene Wahl neben S6? **Trägt teilweise.** Die absolute Hand ist Konvention (K spiegelt Hand, Uhr, Ladung, Anomalie-Auswahl, Wörterbuch, Lage, δ_CP gemeinsam; G als Erzeuger von D_θ hergeleitet). Es bleibt die relative Hand von D_θ und Q: Q(e₈) − ½ = (i/3)G (H334) gilt nur bei gleicher Hand, gemischt Rest 1,41; die Gewichte L : R = 1 : 2 stehen in Q und G unabhängig. Python (k633) + Wolfram (k633b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 10 strukturelle Setzungen**, S5 neu gefasst. Buchführung: README, Seed-Liste, Wiki (Forschungsstand, Offene-Probleme), Issue #17.
+- **Weggabel bei Marc:** (a) H406: gemeinsamer Ursprung der Gewichte 1 : 2 in Q und G prüfen (Empfehlung; bei Erfolg fällt S5, Zahl 9); (b) Runde v5-r12 bauen.
+- Nächste Runde v5-r12 soll die Erkundung Seed-Liste, H404 und H405 aufnehmen. Nächste freie Nummern H406, k634.
+
 ## 03.12.2026 · H404 (k632) · Claude-Thread „weitermachen“
 
 - **H404** (Vorab-Notiz `Vorab_H404.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/`): Sind S6 („Fluss von G = Zeit“) und S7 („positive Frequenz“) eine einzige Wahl? **Trägt.** Die Positive-Frequenz-Einheit von c·G ist eindeutig (I = sign(c)·R(e₈), Kommutant von G, Python + Wolfram übereinstimmend); alle Gebrauchsstellen von S7 im Bestand hängen an sign(c) bzw. am Zweig; auf der Lösungsfamilie des Flusses fallen positive ∂_t-Frequenz und I = +i zusammen. Berichtigung zur Vorab-Notiz: Vorzeichenkonvention des Bestands (G = −I·H, e^{−iΩt}). **S7 entfällt**, S6 neu gefasst. **Seed-Liste gesunken: 7 Zahlen, 2 Bits, 10 strukturelle Setzungen** (vorher 11; Nummer S7 bleibt als „entfallen“ stehen). Grenze: gilt unter der Abgrenzung „Spektralbedingung = Axiom der Quantenmechanik, kein Eintrag“. Buchführung: README, Seed-Liste (Stand 03.12.2026 nach H404), Wiki (Forschungsstand, Offene-Probleme inkl. aktueller Seed-Stand), PR #656, Issue #17.
