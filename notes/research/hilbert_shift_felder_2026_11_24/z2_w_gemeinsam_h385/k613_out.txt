@@ -1,0 +1,196 @@
+Kern invariant unter L8, R8, G, J, C, K (Spalten ausserhalb des Kerns leer): True
+Kern: L8 = [[0, -1], [1, 0]] ; R8 = [[0, -1], [1, 0]] ; G = [[0, 3/2], [-3/2, 0]] ; J = [[1, 0], [0, 1]] ; C = [[1, 0], [0, -1]] ; K = [[1, 0], [0, -1]]
+
+=== Teil A (nicht blind): zwei Erzeuger ===
+Kern: C = [[1, 0], [0, -1]] ; Austausch zwischen den Haelften von C = Nebendiagonale von G: [[0, 3/2], [-3/2, 0]] ; Diagonale von G: [0, 0] (ausgeglichen: ja)
+  G|Kern antisymmetrisch (Drehung, sigma_y-Art): True ; G = -3/2 L8|Kern: True ; {G,C}|Kern = [[0, 0], [0, 0]]
+  i*G hermitesch: True ; Eigenwerte i*G: {-3/2: 1, 3/2: 1} ; Eigenvektoren i*G: [[-I, 1], [I, 1]] (1 -/+ i e8, komplex)
+  Eigenachsen von G (reell): keine (Eigenwerte +-3i/2 komplex); Eigenzustaende von i*G haben <C> = [0, 0]
+Triade (gerade Ebene (s,e3)): T_perp|gerade Ebene = [[0, sqrt(2)], [sqrt(2), 0]] (reell symmetrisch, sigma_x-Art); S|gerade Ebene = [[1, 0], [0, -1]]
+  Diagonale von T_perp (gerade Ebene): [0, 0] (ausgeglichen ja); {T_perp,S}|gerade Ebene = [[0, 0], [0, 0]]
+  Eigenachsen T_perp|gerade Ebene (Eigenwert +sqrt2 / -sqrt2): [(-sqrt(2), [135]), (sqrt(2), [45])] Grad gegen s
+  H382-Form H(g,chi,eps) auf der geraden Ebene: [[g, sqrt(2)*chi], [sqrt(2)*chi, epsilon]] ; Diagonale ausgeglichen <=> eps = g: [g]
+Tabelle (Ebene | Diagonale ausgeglichen | Austausch | Eigenachsen):
+  Kern   | ja (G: 0, 0, strukturell)      | antisymmetrisch (Drehung, i*L8)  | reell: keine; komplex: 1 -/+ i e8
+  Triade | nur bei eps = g (H382, Spinbilanz) | reell symmetrisch (T_perp)  | reell 45/135 Grad (Achse chi-Richtung)
+
+=== Teil B ===
+
+--- B1: Theta = U K, U = 1 x i sigma_y
+  U = [[0, 1, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, -1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, -1, 0]] ; Theta^2 psi = U conj(U conj psi) = U Ubar psi: U*conj(U) = -1 (Kramers)
+  Theta(Au) = [('Ad', -1)]
+  Theta(Bu) = [('Bd', -1)]
+  Theta(Cd) = [('Cu', 1)]
+  Theta bildet (A up, B up, C down) auf sich ab: False ; Theta(Unterraum) = Komplement (A dn, B dn, C up): True
+  Theta-feste Zustaende U conj(psi) = psi: Loesungsmenge [{a0: 0, a1: 0, a2: 0, a3: 0, a4: 0, a5: 0, b0: 0, b1: 0, b2: 0, b3: 0, b4: 0, b5: 0}] (nur psi = 0, da Theta^2 = -1)
+  S6 = diag(1,1,-1) x 1 (Fortsetzung von S): [Theta, S6] = 0: True ; Theta commutes mit S6 (nicht antikommutiert); Spin-Flip-Teil allein (P = 1 x sigma_x) bildet Unterraum auf (A dn,B dn,C up) ab
+[B1 Theta (antiunitaer, Theta^2=-1)]
+   Kern 2x2: Kern: C = K|Kern = diag(1,-1) (Achse 0/90 Grad; selbst die Ablese-Spiegelung R, kein T)
+   gerade Triaden-Ebene 2x2: verlaesst die Ebene (Unterraum (A up,B up,C down) -> Komplement); Theta-feste Zustaende: keine
+   reell: ja (U reell, K reell)
+   {.,R} Kern (R=C): {K,C}=2*1 != 0 (K=C auf Kern); Triade (R=S): [Theta,S6]=0 (kommutiert)
+   feste Achsen Kern (+1,-1): 0/90 (Kern, = C); Triade: keine (verlaesst Ebene)
+   Status: Konvention (Kramers-Zeitumkehr); im Bestand: Theta = z->zbar = C auf S (v5-r04.8 H317 (a)); Spin-Flip-Fortsetzung kein Bestandseintrag; erfuellt N2/N3 nicht
+
+--- B2: J = L8^-1 R8 auf dem Kern; J_B z = i zbar (r02.3), (A,B) -> (-B,-A) (H317 a)
+  J|Kern = [[1, 0], [0, 1]]  (Identitaet; auf dem Kern wirkt der S1-Tausch trivial: L8=R8 auf span{1,e8})
+  J_B|Kern := L8*C = i*conj: [[0, 1], [1, 0]]  (z = a + b e8 -> i zbar = b + a e8; Achse 45 Grad); J_B^2 = [[1, 0], [0, 1]] ; {J_B, C} = [[0, 0], [0, 0]]
+  J_B ist antilinear, ist reell als 2x2 (Spiegelung), Achsen: (45, 135)
+  J_B auf Dubletten (A,B): (A,B)->(-B,-A) = -P12|(A,B); auf s=(A+B)/sqrt2: -1; auf d: +1 (Z2-artig, Achsen s/d); e3 = C down: im Bestand NICHT definiert (r83: 'not defined on spinor or scalar modes', v5-research-layers.tex:2272)
+  Hypothetische Fortsetzung e3 -> e3: J_B|gerade Ebene = [[-1, 0], [0, 1]] = -S: {J_B,S} = [[-2, 0], [0, -2]] (kommutiert, 0/90 Grad)
+[B2a J = L8^-1 R8 (S1)]
+   Kern 2x2: [[1, 0], [0, 1]] (Identitaet)
+   gerade Triaden-Ebene 2x2: nicht definiert (Triade nicht in S)
+   reell: ja
+   {.,R} Kern (R=C): [J,C]=0 (Identitaet); Triade (R=S): -
+   feste Achsen Kern (+1,-1): keine (Identitaet); Triade: -
+   Status: Bestand S1 (H288: g = 1/2 + J); trivial auf Kern, erfuellt N3 nicht
+[B2b J_B = i*conj (r02.3)]
+   Kern 2x2: [[0, 1], [1, 0]]
+   gerade Triaden-Ebene 2x2: auf (A,B)-Dublett (A,B)->(-B,-A); e3 nicht definiert; Fortsetzung diag(-1,1) kommutiert mit S
+   reell: ja (als 2x2); antilinear
+   {.,R} Kern (R=C): 0 (antikommutiert); Triade (R=S): 0 nur bei Kern; Triade-Fortsetzung kommutiert
+   feste Achsen Kern (+1,-1): 45/135; Triade: 0/90 (Fortsetzung) bzw. nicht definiert
+   Status: Bestand (r02.3, H285, H297, H317 a): J_B im Kern/Hoehenlinie; fehlt auf Triade
+
+--- B3: T(a,b) = exp(a L8 + b R8) C auf dem Kern
+  T(a,b)|Kern = [[cos(a + b), sin(a + b)], [sin(a + b), -cos(a + b)]] ; T^2 = [[1, 0], [0, 1]] ; {T,C} = [[2*cos(a + b), 0], [0, 2*cos(a + b)]]
+  {T,C}=0 <=> cos(a+b) = 0: [-b + pi/2, -b + 3*pi/2]  (a+b = pi/2 mod pi); Achse von T(a,b) = (a+b)/2 Grad-Bogenmass
+  fuer a+b = pi/2: T = [[0, 1], [1, 0]] ; Achsen: (45, 135)  (= L8*C:  True )
+  X_T|Kern = exp(pi/3 G) C = [[0, -1], [-1, 0]] ; Achsen: (135, 45) ; {X_T, C} = [[0, 0], [0, 0]] ; X_T = -(L8 C): True
+  X_T 16-dim: X_T^2 = 1: True ; Kern invariant: True
+  Tabelle Achsen von T(a,b) = R(a+b) C auf dem Kern: Achse (a+b)/2 (Bogenmass); 45 Grad nur bei a+b = pi/2 (L8 C, X_T bei -pi/2)
+[B3a T(a,b)=exp(aL8+bR8)C (H380)]
+   Kern 2x2: [[cos(a + b), sin(a + b)], [sin(a + b), -cos(a + b)], ' (Achse (a+b)/2)']
+   gerade Triaden-Ebene 2x2: nicht definiert (Triade nicht in S)
+   reell: ja
+   {.,R} Kern (R=C): 2cos(a+b)*1 -> 0 nur bei a+b = pi/2 mod pi; Triade (R=S): -
+   feste Achsen Kern (+1,-1): (a+b)/2 allgemein, 45 bei a+b=pi/2; Triade: -
+   Status: Bestand (H380); Winkel a+b ist freie Wahl, 45 nur bei a+b=pi/2: das ist T1 bzw. 'Wahl')
+[B3b X_T = S(pi/3) C (H322)]
+   Kern 2x2: [[0, -1], [-1, 0]]
+   gerade Triaden-Ebene 2x2: nicht definiert
+   reell: ja
+   {.,R} Kern (R=C): 0; Triade (R=S): -
+   feste Achsen Kern (+1,-1): (135, 45); Triade: -
+   Status: Bestand (H322, T1 gesetzt: theta0 = pi/3)
+
+--- B4: i*L8, G, T_perp
+  i*L8|Kern = [[0, -I], [I, 0]] hermitesch: True ; reell: False ; {i L8, C} = [[0, 0], [0, 0]] ; i*G|Kern = [[0, 3*I/2], [-3*I/2, 0]]
+  T_perp (3x3): [[0, 0, 1], [0, 0, 1], [1, 1, 0]] ; T_perp^2 = [[1, 1, 0], [1, 1, 0], [0, 0, 2]] (keine Involution; Eigenwerte {-sqrt(2): 1, sqrt(2): 1, 0: 1} ); gerade Ebene: [[0, sqrt(2)], [sqrt(2), 0]] ; T_perp d = [[0, 0, 0]]
+  T_perp^2|gerade Ebene = 2*1: sqrt2*sigma_x; Spiegelung T_perp/sqrt2: Achsen (45, 135)
+[B4a i*L8 / i*G]
+   Kern 2x2: [[0, -I], [I, 0]]
+   gerade Triaden-Ebene 2x2: -
+   reell: nein (komplex hermitesch, sigma_y)
+   {.,R} Kern (R=C): 0 (antikommutiert); Triade (R=S): -
+   feste Achsen Kern (+1,-1): komplex 1 -/+ i e8 (keine reelle Achse); <C>=0 in beiden; Triade: -
+   Status: Bestand (H318: Faktor i; Austausch Drehung)
+[B4b T_perp (prop:triadic-two-probe)]
+   Kern 2x2: nicht definiert
+   gerade Triaden-Ebene 2x2: [[0, sqrt(2)], [sqrt(2), 0]]
+   reell: ja (reell symmetrisch)
+   {.,R} Kern (R=C): -; Triade (R=S): 0 (antikommutiert auf gerader Ebene)
+   feste Achsen Kern (+1,-1): -; Triade: (45, 135)
+   Status: Bestand (Companion prop:triadic-two-probe, chi T_perp); Achse 45 folgt aus Symmetrie P12, nicht aus Kern
+
+--- B5: W = P+ - i P-
+  Kern: W = [[1, 0], [0, -I]] ; W^2 = [[1, 0], [0, -1]] (= C: True ); [W,C] = [[0, 0], [0, 0]] ; unitaer: True
+  Triade: W = [[1, 0], [0, -I]] ; W^2 = [[1, 0], [0, -1]] (= S: True ); [W,S] = [[0, 0], [0, 0]]
+  Eigenachsen: diagonal, 0/90 Grad; keine 45-Spiegelung (W kommutiert mit R, W^2 = R)
+[B5 W = P+ - i P- (HC-Viertelphase)]
+   Kern 2x2: [[1, 0], [0, -I]]
+   gerade Triaden-Ebene 2x2: [[1, 0], [0, -I]]
+   reell: nein (komplex)
+   {.,R} Kern (R=C): 0 -> [W,C]=0 (kommutiert); Triade (R=S): [W,S]=0 (kommutiert)
+   feste Achsen Kern (+1,-1): diagonal: 0/90; Triade: diagonal: 0/90
+   Status: Bestand (H380/H381: faire Haelfte, Viertelphase W); W^2 = R; N3 verletzt (kommutiert)
+
+--- B6: L8*C auf dem Kern, Identifikation Kern = C, 1 -> 1, e8 -> i
+  i := L8|Kern = [[0, -1], [1, 0]]; i^2 = [[-1, 0], [0, -1]]; [M,i] = [[2, 0], [0, -2]]; {M,i} = [[0, 0], [0, 0]] -> M ist antilinear; M(1) = [0, 1], M(e8) = [1, 0] => z -> i*zbar
+     C ist antilinear; X_T ist antilinear
+  i := -2G/3|Kern = [[0, -1], [1, 0]]; i^2 = [[-1, 0], [0, -1]]; [M,i] = [[2, 0], [0, -2]]; {M,i} = [[0, 0], [0, 0]] -> M ist antilinear; M(1) = [0, 1], M(e8) = [1, 0] => z -> i*zbar
+     C ist antilinear; X_T ist antilinear
+  -2G|Kern = [[0, -3], [3, 0]] = 3 L8: i^2 = -9 (kein ungestrecktes i); mit Faktor 1/3 wie oben
+  Triaden-Spiegelung J_v|gerade Ebene = [[0,1],[1,0]] ist reell-linear; ein i auf der geraden Ebene (J = [[0,-1],[1,0]]) gibt {J_v,i}= [[0, 0], [0, 0]] -> ebenfalls antilinear unter jedem reellen i
+
+--- B7: Kern x gerade Triaden-Ebene (4-dim), R x R, T x T, Tausch
+  {C x 1, T x 1} = 0 je Faktor; T x T: {TxT, CxS} = [[0, 0, 0, 2], [0, 0, -2, 0], [0, -2, 0, 0], [2, 0, 0, 0]]  (Produkt zweier Antikommutatoren kommutiert) [TxT, CxS] = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+  Tausch P: P (C x 1) P = 1 x C: True (unter C<->S identifiziert); [P, TxT] = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+  <C x 1> = p0**2 + p1**2 - p2**2 - p3**2 ; <1 x S> = p0**2 - p1**2 + p2**2 - p3**2
+  gemeinsamer +1-Raum von TxT und P: Dimension 2 Basis: [[0, 1, 1, 0], [1, 0, 0, 1]]
+  darauf: <C x 1> = 0 ; <1 x S> = 0  -> beide fair, aber nur weil jeder Faktor allein auf der 45-Achse liegt (kein Gewinn)
+  fair unter C x 1 und 1 x S allein (psi in R^4): Bedingungen p0^2+p1^2 = p2^2+p3^2 (x-Teil...) -> jedes psi = sum c_ij k_i t_j mit sum_j c_ij^2 balanciert: Dimension der Mannigfaltigkeit 4-1(Norm)-2 = 1 (Kegel); beide Faktoren frei, kein Operator koppelt sie
+[B7 R x R, T x T, Tausch]
+   Kern 2x2: (2x2 x 2x2 = 4x4)
+   gerade Triaden-Ebene 2x2: (Faktor 2)
+   reell: ja
+   {.,R} Kern (R=C): {T x T, C x S} != 0: kommutiert; Triade (R=S): (dito)
+   feste Achsen Kern (+1,-1): T x T: +1-Raum dim 2 (u+ x u+, u- x u-); Triade: -
+   Status: kein Bestandsoperator kuppelt die Faktoren; der Tausch P (C x 1 <-> 1 x C) ist nur eine Identifikation (kein Eintrag); 45 je Faktor bleibt je Faktor gesetzt
+
+=== Tabelle Kandidaten (Kurz) ===
+| B1 Theta (antiunitaer, Theta^2=-1) | Kern: C = K|Kern = diag(1,-1) (Achse 0/90 Grad; selbst die Ablese-Spiegelung R, kein T) | verlaesst die Ebene (Unterraum (A up,B up,C down) -> Komplement); Theta-feste Zustaende: keine | ja (U reell, K reell) | {K,C}=2*1 != 0 (K=C auf Kern) | 0/90 (Kern, = C) | keine (verlaesst Ebene) | Konvention (Kramers-Zeitumkehr); im Bestand: Theta = z->zbar = C auf S (v5-r04.8 H317 (a)); Spin-Flip-Fortsetzung kein Bestandseintrag; erfuellt N2/N3 nicht |
+| B2a J = L8^-1 R8 (S1) | [[1, 0], [0, 1]] (Identitaet) | nicht definiert (Triade nicht in S) | ja | [J,C]=0 (Identitaet) | keine (Identitaet) | - | Bestand S1 (H288: g = 1/2 + J); trivial auf Kern, erfuellt N3 nicht |
+| B2b J_B = i*conj (r02.3) | [[0, 1], [1, 0]] | auf (A,B)-Dublett (A,B)->(-B,-A); e3 nicht definiert; Fortsetzung diag(-1,1) kommutiert mit S | ja (als 2x2); antilinear | 0 (antikommutiert) | 45/135 | 0/90 (Fortsetzung) bzw. nicht definiert | Bestand (r02.3, H285, H297, H317 a): J_B im Kern/Hoehenlinie; fehlt auf Triade |
+| B3a T(a,b)=exp(aL8+bR8)C (H380) | [[cos(a + b), sin(a + b)], [sin(a + b), -cos(a + b)], ' (Achse (a+b)/2)'] | nicht definiert (Triade nicht in S) | ja | 2cos(a+b)*1 -> 0 nur bei a+b = pi/2 mod pi | (a+b)/2 allgemein, 45 bei a+b=pi/2 | - | Bestand (H380); Winkel a+b ist freie Wahl, 45 nur bei a+b=pi/2: das ist T1 bzw. 'Wahl') |
+| B3b X_T = S(pi/3) C (H322) | [[0, -1], [-1, 0]] | nicht definiert | ja | 0 | (135, 45) | - | Bestand (H322, T1 gesetzt: theta0 = pi/3) |
+| B4a i*L8 / i*G | [[0, -I], [I, 0]] | - | nein (komplex hermitesch, sigma_y) | 0 (antikommutiert) | komplex 1 -/+ i e8 (keine reelle Achse); <C>=0 in beiden | - | Bestand (H318: Faktor i; Austausch Drehung) |
+| B4b T_perp (prop:triadic-two-probe) | nicht definiert | [[0, sqrt(2)], [sqrt(2), 0]] | ja (reell symmetrisch) | - | - | (45, 135) | Bestand (Companion prop:triadic-two-probe, chi T_perp); Achse 45 folgt aus Symmetrie P12, nicht aus Kern |
+| B5 W = P+ - i P- (HC-Viertelphase) | [[1, 0], [0, -I]] | [[1, 0], [0, -I]] | nein (komplex) | 0 -> [W,C]=0 (kommutiert) | diagonal: 0/90 | diagonal: 0/90 | Bestand (H380/H381: faire Haelfte, Viertelphase W); W^2 = R; N3 verletzt (kommutiert) |
+| B7 R x R, T x T, Tausch | (2x2 x 2x2 = 4x4) | (Faktor 2) | ja | {T x T, C x S} != 0: kommutiert | T x T: +1-Raum dim 2 (u+ x u+, u- x u-) | - | kein Bestandsoperator kuppelt die Faktoren; der Tausch P (C x 1 <-> 1 x C) ist nur eine Identifikation (kein Eintrag); 45 je Faktor bleibt je Faktor gesetzt |
+
+=== Teil C: gekoppeltes System Kern + gerade Triaden-Ebene (4-dim reell) ===
+H_K = a1 + b1 (cos2aK sigma_z + sin2aK sigma_x) (Eigenachse alpha_K), H_T analog; V = [[0,1],[1,0]] x 1 (C <-> S): H_tot = [[a1 + b1*cos(2*alpha_K), b1*sin(2*alpha_K), eta, 0], [b1*sin(2*alpha_K), a1 - b1*cos(2*alpha_K), 0, eta], [eta, 0, a2 + b2*cos(2*alpha_T), b2*sin(2*alpha_T)], [0, eta, b2*sin(2*alpha_T), a2 - b2*cos(2*alpha_T)]]
+[V, C+S] =  [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]] (V vertauscht C-Haelften mit S-Haelften: C <-> S, kommutiert mit C+S)
+Blockweise faire Zustaende: x^T C x = 0 und y^T S y = 0 <=> x, y auf den Achsen 45/135 (x = p (1,+-1)/sqrt2, y = q (1,+-1)/sqrt2)
+  Achsen (+45, +45): Eigengleichungen H psi = E psi in (n1, n1perp, n2, n2perp)-Komponenten:
+      -E*p + a1*p + b1*p*sin(2*alpha_K) + eta*q
+      b1*p*cos(2*alpha_K)
+      -E*q + a2*q + b2*q*sin(2*alpha_T) + eta*p
+      b2*q*cos(2*alpha_T)
+  Achsen (+45, -45): Eigengleichungen H psi = E psi in (n1, n1perp, n2, n2perp)-Komponenten:
+      p*(-E + a1 + b1*sin(2*alpha_K))
+      -2*b1*p*sin(alpha_K)**2 + b1*p + eta*q
+      q*(-E + a2 - b2*sin(2*alpha_T))
+      -2*b2*q*sin(alpha_T)**2 + b2*q + eta*p
+  Achsen (-45, +45): Eigengleichungen H psi = E psi in (n1, n1perp, n2, n2perp)-Komponenten:
+      p*(-E + a1 - b1*sin(2*alpha_K))
+      -2*b1*p*sin(alpha_K)**2 + b1*p + eta*q
+      q*(-E + a2 + b2*sin(2*alpha_T))
+      -2*b2*q*sin(alpha_T)**2 + b2*q + eta*p
+  Achsen (-45, -45): Eigengleichungen H psi = E psi in (n1, n1perp, n2, n2perp)-Komponenten:
+      -E*p + a1*p - b1*p*sin(2*alpha_K) + eta*q
+      b1*p*cos(2*alpha_K)
+      -E*q + a2*q - b2*q*sin(2*alpha_T) + eta*p
+      b2*q*cos(2*alpha_T)
+
+Auswertung per Fallunterscheidung (von Hand aus obigen Zeilen, hier exakt nachgeprueft):
+  gleiche Achse (sigma=1): perp-Komponenten b1*p*cos(2*alpha_K) und b2*q*cos(2*alpha_T) -> cos2aK = 0 und cos2aT = 0 (beide 45), falls p,q,b != 0
+  gleiche Achse (sigma=-1): perp-Komponenten b1*p*cos(2*alpha_K) und b2*q*cos(2*alpha_T) -> cos2aK = 0 und cos2aT = 0 (beide 45), falls p,q,b != 0
+  gekreuzte Achsen (sigma_K=1, sigma_T=-1): Komponenten [p*(-E + a1 + b1*sin(2*alpha_K)), -2*b1*p*sin(alpha_K)**2 + b1*p + eta*q, q*(-E + a2 - b2*sin(2*alpha_T)), -2*b2*q*sin(alpha_T)**2 + b2*q + eta*p]
+  gekreuzte Achsen (sigma_K=-1, sigma_T=1): Komponenten [p*(-E + a1 - b1*sin(2*alpha_K)), -2*b1*p*sin(alpha_K)**2 + b1*p + eta*q, q*(-E + a2 + b2*sin(2*alpha_T)), -2*b2*q*sin(alpha_T)**2 + b2*q + eta*p]
+  Nebenbedingungen gekreuzt (aus den perp-Komponenten p b1 cos2aK = -eta q, q b2 cos2aT = -eta p): b1 b2 cos2aK cos2aT = eta^2 (p q != 0) und Energiegleichheit E = a1 + sigma b1 sin2aK = a2 - sigma b2 sin2aT
+  sigma_K=1: Determinante der perp-Bedingungen (muss 0 sein): 4*b1*b2*sin(alpha_K)**2*sin(alpha_T)**2 - 2*b1*b2*sin(alpha_K)**2 - 2*b1*b2*sin(alpha_T)**2 + b1*b2 - eta**2 ; E-Bedingung (n-Komponenten): [p*(-E + a1 + b1*sin(2*alpha_K)), q*(-E + a2 - b2*sin(2*alpha_T))]
+  sigma_K=-1: Determinante der perp-Bedingungen (muss 0 sein): 4*b1*b2*sin(alpha_K)**2*sin(alpha_T)**2 - 2*b1*b2*sin(alpha_K)**2 - 2*b1*b2*sin(alpha_T)**2 + b1*b2 - eta**2 ; E-Bedingung (n-Komponenten): [p*(-E + a1 - b1*sin(2*alpha_K)), q*(-E + a2 + b2*sin(2*alpha_T))]
+
+Zaehlung (freie Winkel): vor Kopplung (eta = 0): faire Eigenzustaende je Seite nur bei cos2alpha = 0: alpha_K = 45/135 und alpha_T = 45/135: 2 Winkel, beide festgelegt (zwei Wahlen).
+  nach Kopplung (eta != 0): zwei Zweige: (i) gleiche Achse: weiterhin alpha_K, alpha_T je 45/135 (zwei Wahlen, eta irrelevant, Eigenzustand lebt in beiden Bloecken); (ii) gekreuzte Achsen: zwei Gleichungen b1 b2 cos2aK cos2aT = eta^2 und a1 + s b1 sin2aK = a2 - s b2 sin2aT fuer (aK, aT): isolierte Punkte, abhaengig von eta und Spektrum, 0 freie Winkel; in beiden Zweigen: kein erzwungenes alpha_K = alpha_T, keine Uebertragung des Winkels (zwei Winkel, zwei Bedingungen vorher wie nachher).
+
+Raster (numerisch): b1 = b2 = 1, a1 = a2 = 0, eta = 0.3: Anzahl Gitterpunkte (alpha_K, alpha_T in [0,180)), bei denen ein Eigenzustand blockweise fair ist (|x1^2-x2^2|, |y1^2-y2^2| < 1e-6, normierte Eigenvektoren; Raster 1 Grad)
+  a1=a2=0, b1=b2=1, eta=0.3: Punkte mit fairem Eigenzustand: 2 ; Beispiele: [(45.0, 45.0), (135.0, 135.0)] 
+  a1=0.1, a2=0, b1=1, b2=1, eta=0.3: Punkte mit fairem Eigenzustand: 4 ; Beispiele: [(45.0, 45.0), (45.0, 135.0), (135.0, 45.0), (135.0, 135.0)] 
+  a1=a2=0, b1=1, b2=0.7, eta=0.3: Punkte mit fairem Eigenzustand: 4 ; Beispiele: [(45.0, 45.0), (45.0, 135.0), (135.0, 45.0), (135.0, 135.0)] 
+  eta=0 (ungekoppelt), a1=a2=0, b=1: Punkte mit fairem Eigenzustand: 716 ; Beispiele: [(0.0, 45.0), (0.0, 135.0), (1.0, 45.0), (1.0, 135.0), (2.0, 45.0), (2.0, 135.0), (3.0, 45.0), (3.0, 135.0), (4.0, 45.0), (4.0, 135.0), (5.0, 45.0), (5.0, 135.0)] (eta=0: Eigenvektoren liegen in einem Block, nur die Seite mit Eigenvektor zaehlt; Raster-Artefakt bei Entartung)
+  gekreuzte Loesungen (isolierte Punkte, mit Eigenvektortest) fuer a1=0.1,a2=0,b1=b2=1,eta=0.3 : [(np.float64(30.9208), np.float64(140.4972)), (np.float64(39.5028), np.float64(149.0792)), (np.float64(50.4972), np.float64(120.9208)), (np.float64(59.0792), np.float64(129.5028)), (np.float64(120.9208), np.float64(50.4972)), (np.float64(129.5028), np.float64(59.0792)), (np.float64(140.4972), np.float64(30.9208)), (np.float64(149.0792), np.float64(39.5028))] Anzahl 8
+  gekreuzte Loesungen (isolierte Punkte, mit Eigenvektortest) fuer a1=a2=0,b1=1,b2=0.7,eta=0.3 : [(np.float64(21.7716), np.float64(140.1085)), (np.float64(68.2284), np.float64(129.8915)), (np.float64(111.7716), np.float64(50.1085)), (np.float64(158.2284), np.float64(39.8915))] Anzahl 4
+Erwartete analytische Familie (a1=a2=0, b1=b2=1): E-Gleichheit sigma(sin2aK + sin2aT)=0 und cos2aK cos2aT = eta^2 -> aT = -aK (mod 180) mit cos^2 2aK = eta^2 (und/oder aT = aK + 90 mit -cos^2 = eta^2 unmoeglich):
+   eta = 0.3: cos 2aK = +-0.3 -> aK in [36.27119843813895, 143.72880156186105, 53.72880156186105, 126.27119843813895] Grad; aT = 180 - aK. Verifikation (min Rest): [4.440892098500626e-16, 5.551115123125783e-16]
+
+Variante hermitesch-komplex: H_K = sigma_y (= i L8|Kern), H_T = sigma_x (= T_perp/sqrt2|gerade Ebene), H_tot = H_K + H_T + eta V; Fairness |x_1|^2 = |x_2|^2, |y_1|^2 = |y_2|^2
+  eta=0: Eigenwerte, (|x1|^2-|x2|^2)-Rest ohne Normierung, (|y1|^2-|y2|^2)-Rest: [(-1, 0.0, None), (-1, None, 0.0), (1, 0.0, None), (1, None, 0.0)]
+  eta=3/10: Eigenwerte, (|x1|^2-|x2|^2)-Rest ohne Normierung, (|y1|^2-|y2|^2)-Rest: [(-sqrt(109/100 - 3*sqrt(2)/10), 2.3636425261531484e-125, 2.3636425261531484e-125), (sqrt(109/100 - 3*sqrt(2)/10), 2.3636425261531484e-125, 2.3636425261531484e-125), (-sqrt(3*sqrt(2)/10 + 109/100), 2.3636425261531484e-125, 2.3636425261531484e-125), (sqrt(3*sqrt(2)/10 + 109/100), 2.3636425261531484e-125, 2.3636425261531484e-125)]
+  eta=1: Eigenwerte, (|x1|^2-|x2|^2)-Rest ohne Normierung, (|y1|^2-|y2|^2)-Rest: [(-sqrt(2 - sqrt(2)), 2.3636425261531484e-125, 2.3636425261531484e-125), (sqrt(2 - sqrt(2)), 2.3636425261531484e-125, 2.3636425261531484e-125), (-sqrt(sqrt(2) + 2), 2.3636425261531484e-125, 2.3636425261531484e-125), (sqrt(sqrt(2) + 2), 2.3636425261531484e-125, 2.3636425261531484e-125)]
+  (nur Eigenraeume ausgegeben; bei Entartung ist die Basis willkuerlich)
+
+FERTIG

@@ -1,0 +1,28 @@
+(Ausgabe der Print-Zeilen von k613b_gegenprobe.wl, WolframLanguageEvaluator, 03.12.2026; Bruchdarstellung 3/2 als Text; Warnung Symbol::undefined2 = globale Symbole, harmlos)
+=== Teil A ===
+Kern L8 = {{0, -1}, {1, 0}}; R8 = {{0, -1}, {1, 0}}; G = {{0, 3/2}, {-3/2, 0}}; J = {{1, 0}, {0, 1}}; C = {{1, 0}, {0, -1}}
+i*G hermitesch: True; Eigenwerte i G: {-3/2, 3/2}; {G,C} = {{0, 0}, {0, 0}}
+Eigenvektoren i G: {{-I, 1}, {I, 1}}; <C> darauf: {0, 0}
+T_perp gerade Ebene: {{0, Sqrt[2]}, {Sqrt[2], 0}}; S: {{1, 0}, {0, -1}}; {T,S}: {{0, 0}, {0, 0}}
+Eigensystem T_perp|gerade Ebene: {{-Sqrt[2], Sqrt[2]}, {{-1, 1}, {1, 1}}} -> Winkel 45 Grad
+H382-Form gerade Ebene: {{g, Sqrt[2] chi}, {Sqrt[2] chi, eps}}
+=== Teil B3 ===
+T(a,b) = {{Cos[a + b], Sin[a + b]}, {Sin[a + b], -Cos[a + b]}}; {T,C} = {{2 Cos[a + b], 0}, {0, 2 Cos[a + b]}}; Loesung cos(a+b)=0: a -> -b -/+ Pi/2 + 2 Pi C[1]
+X_T|Kern = {{0, -1}, {-1, 0}}; Eigensystem: {{-1, 1}, {{1, 1}, {-1, 1}}}; X_T = -L8.C: True; {X_T,C} = {{0, 0}, {0, 0}}
+X_T 16-dim Involution: True
+=== Teil B6 ===
+i := {{0, -1}, {1, 0}}; i^2 = {{-1, 0}, {0, -1}}; [M,i] = {{2, 0}, {0, -2}}; {M,i} = {{0, 0}, {0, 0}}; M(1) = {0, 1}, M(e8) = {1, 0}   (i := L8)
+i := {{0, -1}, {1, 0}}; i^2 = {{-1, 0}, {0, -1}}; [M,i] = {{2, 0}, {0, -2}}; {M,i} = {{0, 0}, {0, 0}}; M(1) = {0, 1}, M(e8) = {1, 0}   (i := -2G/3)
+=== Teil B5: W ===
+W = {{1, 0}, {0, -I}}; W^2 = {{1, 0}, {0, -1}}; [W,C] = {{0, 0}, {0, 0}}
+=== Teil C ===
+Achsen (1,1): Komponenten (n1, n1perp, n2, n2perp) = {a1 p - En p + eta q + b1 p Sin[2 aK], b1 p Cos[2 aK], eta p + (a2 - En) q + b2 q Sin[2 aT], b2 q Cos[2 aT]}
+Achsen (1,-1): Komponenten = {p (a1 - En + b1 Sin[2 aK]), eta q + b1 p Cos[2 aK], q (a2 - En - b2 Sin[2 aT]), eta p + b2 q Cos[2 aT]}
+Achsen (-1,1): Komponenten = {p (a1 - En - b1 Sin[2 aK]), eta q + b1 p Cos[2 aK], q (a2 - En + b2 Sin[2 aT]), eta p + b2 q Cos[2 aT]}
+Achsen (-1,-1): Komponenten = {a1 p - En p + eta q - b1 p Sin[2 aK], b1 p Cos[2 aK], eta p + (a2 - En) q - b2 q Sin[2 aT], b2 q Cos[2 aT]}
+gekreuzt: Determinante perp-Bedingungen = -eta^2 + b1 b2 Cos[2 aK] Cos[2 aT]
+   Det - (b1 b2 cos2aK cos2aT - eta^2) = 0
+aK=36.2712, aT=143.729: Rest je Eigenvektor: {{0.2662069528, 0.2662069528}, {0.2662069528, 0.2662069528}, {0, 0}, {0, 0}}
+45/45: Rest je Eigenvektor: {{0, 0}, {0, 0}, {0, 0}, {0, 0}}
+generisch (aK=0.3, aT=1.1 rad): Rest je Eigenvektor: {{0.454460, 0.152705}, {0.262440, 0.289624}, {0.374564, 0.456178}, {0.566584, 0.319259}}
+Komplex hermitesch sigma_y + sigma_x + 0.3 V: Rest je Eigenvektor: {{0, 0}, {0, 0}, {0, 0}, {0, 0}}

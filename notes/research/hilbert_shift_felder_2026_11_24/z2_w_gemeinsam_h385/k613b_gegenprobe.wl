@@ -1,0 +1,61 @@
+(* k613b: Wolfram-Gegenprobe zu H385: Teil A, B3, B6, Teil C (symbolisch). Vorab_H385.md. Produkt wie k608. *)
+cj[x_] := Join[{x[[1]]}, -Rest[x]];
+mul[x_, y_] := If[Length[x] == 1, x*y, Module[{h = Length[x]/2, a, b, c, d}, a = x[[;; h]]; b = x[[h + 1 ;;]]; c = y[[;; h]]; d = y[[h + 1 ;;]]; Join[mul[a, c] - mul[cj[d], b], mul[d, a] + mul[b, cj[c]]]]];
+n = 16;
+lop[x_] := Transpose[Tbcle[mul[x, UnitVector[n, j]], {j, n}]];
+rop[x_] := Transpose[Tbcle[mul[UnitVector[n, j], x], {j, n}]];
+L8 = lop[UnitVector[n, 9]]; R8 = rop[UnitVector[n, 9]]; G = -L8/2 - R8; J = Inverse[L8].R8;
+CC = DiagonalMatrix[Join[ConstantArray[1, 8], ConstantArray[-1, 8]]]; kb = {1, 9};
+core[M_] := M[[kb, kb]];
+Lk = core[L8]; Rk = core[R8]; Gk = core[G]; Ck = core[CC];
+Print["=== Teil A ==="];
+Print["Kern L8 = ", Lk, "; R8 = ", Rk, "; G = ", Gk, "; J = ", core[J], "; C = ", Ck];
+Print["i*G hermitesch: ", ConjugateTranspose[I Gk] == I Gk, "; Eigenwerte i G: ", Eigenvalues[I Gk], "; {G,C} = ", Gk.Ck + Ck.Gk];
+Print["Eigenvektoren i G: ", Eigenvectors[I Gk], "; <C> darauf: ", (Conjugate[#].Ck.#/Conjugate[#].# &) /@ Eigenvectors[I Gk]];
+s = {1, 1, 0}/Sqrt[2]; e3 = {0, 0, 1}; Bm = {s, e3};
+Tp = {{0, 0, 1}, {0, 0, 1}, {1, 1, 0}}; S3 = DiagonalMatrix[{1, 1, -1}];
+ev[M_] := Simplify[Bm.M.Transpose[Bm]];
+Print["T_perp gerade Ebene: ", ev[Tp], "; S: ", ev[S3], "; {T,S}: ", ev[Tp.S3 + S3.Tp]];
+Print["Eigensystem T_perp|gerade Ebene: ", Eigensystem[ev[Tp]], " -> Winkel ", 180/Pi ArcTan[1, 1], " Grad"];
+Print["H382-Form gerade Ebene Diagonale: ", ev[{{0, g, chi}, {g, 0, chi}, {chi, chi, eps}}]];
+Print["=== Teil B3 ==="];
+Tbc = Simplify[MatrixExp[a Lk + b Rk].Ck, Assumptions -> Element[{a, b}, Reals]];
+Print["T(a,b) = ", Tbc, "; {T,C} = ", Simplify[Tbc.Ck + Ck.Tbc], "; Loesung cos(a+b)=0: ", Solve[Cos[a + b] == 0, a]];
+XT = Simplify[MatrixExp[Pi/3 Gk].Ck];
+Print["X_T|Kern = ", XT, "; Eigensystem (+1): ", Eigensystem[XT], "; X_T = -L8.C: ", XT == -Lk.Ck, "; {X_T,C} = ", XT.Ck + Ck.XT];
+Print["X_T 16-dim Involution: ", Simplify[MatrixExp[Pi/3 G].CC.MatrixExp[Pi/3 G].CC] == IdentityMatrix[16]];
+Print["=== Teil B6 ==="];
+M = Lk.Ck;
+Do[Print["i := ", im, "; i^2 = ", im.im, "; [M,i] = ", M.im - im.M, "; {M,i} = ", M.im + im.M, "; M(1) = ", M[[All, 1]], ", M(e8) = ", M[[All, 2]]], {im, {Lk, -2 Gk/3}}];
+Print["=== Teil B5: W ==="];
+Wk = (IdentityMatrix[2] + Ck)/2 - I (IdentityMatrix[2] - Ck)/2;
+Print["W = ", Wk, "; W^2 = ", Wk.Wk, "; [W,C] = ", Wk.Ck - Ck.Wk];
+Print["=== Teil C ==="];
+Hs[al_, aa_, bb_] := aa IdentityMatrix[2] + bb {{Cos[2 al], Sin[2 al]}, {Sin[2 al], -Cos[2 al]}};
+V = {{0, 1}, {1, 0}}; V4 = KroneckerProduct[V, IdentityMatrix[2]];
+H4 = ArrayFlatten[{{Hs[aK, a1, b1], eta IdentityMatrix[2]}, {eta IdentityMatrix[2], Hs[aT, a2, b2]}}];
+nv[sg_] := {1, sg}/Sqrt[2];
+Do[Module[{psi, res, n1 = nv[s1], n2 = nv[s2], n1p = {1, -s1}/Sqrt[2], n2p = {1, -s2}/Sqrt[2]},
+  psi = Join[p nv[s1], q nv[s2]]; res = Simplify[H4.psi - En psi];
+  Print["Achsen (", s1, ",", s2, "): Komponenten (n1, n1perp, n2, n2perp) = ", Simplify[{(n1).res[[1 ;; 2]], (n1p).res[[1 ;; 2]], (n2).res[[3 ;; 4]], (n2p).res[[3 ;; 4]]}]]],
+  {s1, {1, -1}}, {s2, {1, -1}}];
+(* gekreuzt s1=1, s2=-1: perp-Gleichungen *)
+psi = Join[p nv[1], q nv[-1]]; res = Simplify[H4.psi - En psi];
+cr = Simplify[{({1, -1}/Sqrt[2]).res[[1 ;; 2]], ({1, 1}/Sqrt[2]).res[[3 ;; 4]]}];
+mat = {{Coefficient[cr[[1]], p], Coefficient[cr[[1]], q]}, {Coefficient[cr[[2]], p], Coefficient[cr[[2]], q]}};
+Print["gekreuzt: Determinante perp-Bedingungen = ", FullSimplify[Det[mat]]];
+Print["   = b1 b2 cos2aK cos2aT - eta^2 ?  ", FullSimplify[Det[mat] - (b1 b2 Cos[2 aK] Cos[2 aT] - eta^2)]];
+(* numerische Pruefung: b1=b2=1,a1=a2=0,eta=3/10, aT=Pi-aK, cos2aK=3/10 *)
+aKv = ArcCos[3/10]/2;
+Hn = H4 /. {a1 -> 0, a2 -> 0, b1 -> 1, b2 -> 1, eta -> 3/10, aK -> aKv, aT -> Pi - aKv};
+{vals, vecs} = Eigensystem[N[Hn, 30]];
+Print["Eigenvektoren bei aK=", N[180/Pi aKv], ", aT=", N[180 - 180/Pi aKv], ": Rest |x1^2-x2^2|, |y1^2-y2^2| je Eigenvektor: ", Chop[N[Tbcle[{Abs[v[[1]]^2 - v[[2]]^2], Abs[v[[3]]^2 - v[[4]]^2]}, {v, vecs}], 10], 10^-12]];
+Hn45 = H4 /. {a1 -> 1/10, a2 -> 0, b1 -> 1, b2 -> 1, eta -> 3/10, aK -> Pi/4, aT -> Pi/4};
+{vals2, vecs2} = Eigensystem[N[Hn45, 30]];
+Print["45/45: Rest je Eigenvektor: ", Chop[N[Tbcle[{Abs[v[[1]]^2 - v[[2]]^2], Abs[v[[3]]^2 - v[[4]]^2]}, {v, vecs2}], 10], 10^-12]];
+Hg = H4 /. {a1 -> 1/10, a2 -> 0, b1 -> 1, b2 -> 1, eta -> 3/10, aK -> 3/10, aT -> 11/10};
+{vals3, vecs3} = Eigensystem[N[Hg, 30]];
+Print["generisch (aK=0.3, aT=1.1 rad): Rest je Eigenvektor: ", N[Tbcle[{Abs[v[[1]]^2 - v[[2]]^2], Abs[v[[3]]^2 - v[[4]]^2]}, {v, vecs3}], 6]];
+Hc = ArrayFlatten[{{PauliMatrix[2], 0 IdentityMatrix[2]}, {0 IdentityMatrix[2], PauliMatrix[1]}}] + 3/10 V4;
+{vc, vv} = Eigensystem[N[Hc, 30]];
+Print[Chop[N[Tbcle[{Abs[Abs[v[[1]]]^2 - Abs[v[[2]]]^2], Abs[Abs[v[[3]]]^2 - Abs[v[[4]]]^2]}, {v, vv}], 10], 10^-12]];
