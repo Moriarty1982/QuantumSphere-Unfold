@@ -1,0 +1,63 @@
+(Ausgabe des Wolfram-Laufs via MCP, zustandslos, Skript k623b_gegenprobe.wl in seinem jetzigen Stand; Rueckgabewert Out[1]= Null.
+Warnung: "Symbol::undefined2: Global symbols ... are undefined" (nur Hinweis der Auswertungsumgebung zu Modul-Symbolen) und am Ende "General::messages: Messages were generated which may indicate errors."
+Inhalt unveraendert; nur die Praefixe "During evaluation of In[1]:=" weggelassen und einige 2D-Bruch-/Potenzdarstellungen (G-Charpoly, eps, B3-Zeilen) in eine Zeile geschrieben.)
+Kernbloecke J_B, X, C, J_L, L8, G: {{{0, 1}, {1, 0}}, {{0, 1}, {1, 0}}, {{1, 0}, {0, -1}}, {{1, 0}, {0, 1}}, {{0, -1}, {1, 0}}, {{0, 3/2}, {-3/2, 0}}}
+L8^2=-1: True ; J_B=sigma_x: True ; X|K=J_B|K: True ; J_L|K=1: True
+--- A: Charpoly (lam) und Eigenwerte ---
+                                           3
+J_B w={1, 1}: charpoly (-3 + lam) (1 + lam)  ; EW {-1., -1., -1., 3.}
+                                                      2
+J_B w={1, -1}: charpoly (-1 + lam) (1 + lam) (-5 + lam ) ; EW {-2.23607, -1., 1., 2.23607}
+                                                 2      3
+J_B w={1, 0}: charpoly (1 + lam) (1 - 3 lam - lam  + lam ) ; EW {-1.48119, -1., 0.311108, 2.17009}
+                                               2      3
+C w={1, 1}: charpoly (1 + lam) (1 - 5 lam - lam  + lam ) ; EW {-1.90321, -1., 0.193937, 2.70928}
+                                                    3
+C w={Sqrt[2], 0}: charpoly (-3 + lam) (1 + lam)  ; EW {-1., -1., -1., 3.}
+                           2                  2
+C w={1, 0}: charpoly (1 + lam)  (-1 - 2 lam + lam ) ; EW {-1., -1., -0.414214, 2.41421}
+                                                       2
+J_L w={1, 1}: charpoly (-3 + lam) (-1 + lam) (1 + lam)  ; EW {-1., -1., 1., 3.}
+                                                        2
+J_L w={1, -1}: charpoly (-3 + lam) (-1 + lam) (1 + lam)  ; EW {-1., -1., 1., 3.}
+                                                             2
+J_L w={Sqrt[2], 0}: charpoly (-3 + lam) (-1 + lam) (1 + lam)  ; EW {-1., -1., 1., 3.}
+                                                    3
+iL8 w={1, -I}: charpoly (-3 + lam) (1 + lam)  ; EW {-1., -1., -1., 3.}
+                                                       2
+iL8 w={1, I}: charpoly (-1 + lam) (1 + lam) (-5 + lam ) ; EW {-2.23607, -1., 1., 2.23607}
+                                                   2      3
+iL8 w={1, 1}: charpoly (1 + lam) (1 - 5 lam - lam  + lam ) ; EW {-1.90321, -1., 0.193937, 2.70928}
+                           2                  2
+L8 w={1, 1}: charpoly (1 + lam)  (-1 - 2 lam + lam ) ; EW {-1., -1., -0.414214, 2.41421}
+                                   (1 + lam) (-9 - 7 lam - 4 lam^2 + 4 lam^3)
+G w={1, 1}: charpoly ---------------------------------------- ; EW {-1., -0.617052 - 0.791431 I, -0.617052 + 0.791431 I, 2.2341}
+                                        4
+eps(w) fuer J_B: 2 w0 w8/(w0^2 + w8^2) ; eps=1 & |w|^2=2: {{w0 -> -1, w8 -> -1}, {w0 -> 1, w8 -> 1}}
+--- B: [Omega,S']=0, Omega(⊥⊥=J_B, w=(w0,w8)), S'=diag(e,e,S) ---
+J_B e=1: Eintraege ungleich 0: {{w0 -> w8}} ; Kommutator mit J_B-Block verletzt: False
+J_B e=-1: Eintraege ungleich 0: {{w0 -> -w8}} ; Kommutator mit J_B-Block verletzt: False
+C e=1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+C e=-1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+J_L e=1: Eintraege ungleich 0: keine -> alle w ; Kommutator mit J_B-Block verletzt: False
+J_L e=-1: Eintraege ungleich 0: {{w0 -> 0, w8 -> 0}} ; Kommutator mit J_B-Block verletzt: False
+L8|K e=1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+L8|K e=-1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+U_pi e=1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+U_pi e=-1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+U_2pi/3 e=1: Eintraege ungleich 0: {{w0 -> 0, w8 -> 0}} ; Kommutator mit J_B-Block verletzt: False
+U_2pi/3 e=-1: Eintraege ungleich 0: keine -> alle w ; Kommutator mit J_B-Block verletzt: False
+U_pi/2 e=1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+U_pi/2 e=-1: Eintraege ungleich 0: {} ; Kommutator mit J_B-Block verletzt: True
+--- B2: Invarianz unter Permutationen der Moden (A,B,e0,e8) ---
+(i): {{dA, gAB, a0, a8}, {gAB, dB, a8, b8}, {a0, a8, dA, gAB}, {a8, b8, gAB, dB}}
+(iii): {{dA, gAB, a0, a8}, {gAB, dA, a8, a0}, {a0, a8, d0, gp}, {a8, a0, gp, d0}}
+(i)+(iii): {{d0, gAB, a0, a8}, {gAB, d0, a8, a0}, {a0, a8, d0, gAB}, {a8, a0, gAB, d0}}
+(ii) S4: {{dA, gAB, gAB, gAB}, {gAB, dA, gAB, gAB}, {gAB, gAB, dA, gAB}, {gAB, gAB, gAB, dA}}
+(i)+w gleich: {{dA, gAB, a8, a8}, {gAB, dB, a8, a8}, {a8, a8, dA, gAB}, {a8, a8, gAB, dB}}
+(iii)+w gleich: {{dA, gAB, a8, a8}, {gAB, dA, a8, a8}, {a8, a8, d0, gp}, {a8, a8, gp, d0}}
+--- B3: Spin-Triade gegen Kern ---
+H382-Matrix Charpoly: -((-3 + lam) (1 + lam)^2) ; Eigenvektor 3: {1/2, 1/2, 1/Sqrt[2]}
+Kern Omega(J_B,(1,1)) Charpoly: (-3 + lam) (1 + lam)^3 ; Eigenvektor 3: {1/2, 1/2, 1/2, 1/2} ; Gewichte A,B,Kern-Summe: {1/4, 1/4, 1/2}
+V^T Omega V = H382-Matrix: True ; Omega V = V (V^T Omega V): True ; Omega q (q=(0,0,1,-1)/Sqrt2) = {0, 0, -(1/Sqrt[2]), 1/Sqrt[2]}
+FERTIG
