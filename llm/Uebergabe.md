@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · OP5-Sonden-Koframe (ChatGPT-Arbeit nachgetragen, Claude-Thread „weitermachen“)
+
+- Zwei ChatGPT/Codex-Erkundungen lagen nur ungetrackt im lokalen Klon und sind jetzt im Repo: `analysis/OP5_Vector_Torsion_Field_Equation.md` (Auslese e^a = DX^a: antisymmetrische Torsion erzwingt ä = 0; Vektortorsion braucht V_t = 1/t − H; räumliche Koframe-Gleichung Π_Sonden − ρ_vac = 1/(κt²)) und `analysis/OP5_Triadic_Sonde_Field_Equation.md` (zwei Dirac-Sonden scheiden aus, X⁰ = 0; drei Moden geben ein lokales beschleunigtes Beispiel, a³t beschränkt). Python-Ausgaben in der Cloud reproduziert (nur Zeilenenden verschieden). Erkundungen ohne H-, k- oder Rundennummer; Seed-Liste gleich, OP5 offen.
+- Weiter offen beim Autor: Karte nach H380 (Strang „Grund für 45°“ anhalten und H379 + H380 als v5-r09 einbauen, Empfehlung / H381 / anderer Seed-Eintrag). Nächste freie Nummern H381, k609, Runde v5-r09.
+
 ## 03.12.2026 · OP5-Anschluss der W-Erkundung
 
 - OP5 liefert eine Prüfmethode für die Kopplung zwischen Summen- und Differenzkanal. Die passenden phasenreferenzierten Messdaten fehlen. Im gleich gekoppelten Dreisondenmodell ist die notwendige Verstimmung ε=2g äquivalent zur Nullmode des geraden Sondenblocks. Die bekannte Eichrichtung und die Invarianz des Blocks erzwingen sie nicht. OP1 und OP5 bleiben offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_W_Vermittler.md)

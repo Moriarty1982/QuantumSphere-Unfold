@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### OP5: Sonden-Koframe mit Vektortorsion und drei Sondenmoden (03.12.2026)
+
+Erkundung (ChatGPT/Codex, nachgetragen). Mit der Auslese e^a = DX^a und total antisymmetrischer Torsion folgt Ric(X,·) = 0; eine beschleunigte FLRW-Metrik ist auf diesem Zweig ausgeschlossen (ä = 0). Mit Kontorsion vom Vektortyp geht es nur mit V_t = 1/t − H. In einer Einstein–Cartan-Wirkung mit Multiplikator verlangt die räumliche Koframe-Gleichung Π_Sonden − ρ_vac = 1/(κt²); eine konstante Vakuumenergie allein reicht nicht. Zwei klassische Dirac-Sonden erzwingen auf dem FLRW-Zweig X⁰ = 0 und scheiden aus. Drei Sondenmoden geben ein geschlossenes System mit einem lokalen Beispiel beschleunigter Expansion (H = 2/3, ä/a = 4/9 bei t = 1/2), aber a³t bleibt durch die erhaltene Norm beschränkt; Expansion bis t → ∞ ist auf diesem Zweig ausgeschlossen. M, C, κ, ρ_vac und Anfangsdaten sind gesetzt, Seed-Liste gleich, OP5 offen. [Vektortorsion](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/analysis/OP5_Vector_Torsion_Field_Equation.md) · [Drei Sondenmoden](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/analysis/OP5_Triadic_Sonde_Field_Equation.md)
+
 ### OP5-Sonden als Prüfung der HC-Viertelphase (03.12.2026)
 
 Der Vergleich zerlegt den W-Tauschblock in Summen- und Differenzkanal mit Verhältnis 3:1. Symmetrische Frequenzpunkte könnten vermittelte Kreuzantwort und Rückterm auch bei affin driftendem Direktpfad prüfen. Im gleich gekoppelten Dreisondenmodell gelingt 3:1 genau bei einer relativen Diagonalenergie ε=2g, äquivalent zu einer Nullmode im geraden Sondenblock. Die vorhandene Eichnullrichtung und die Schließung des Sondenraums legen diese Energie nicht fest. Für beide Kanäle fehlt eine entsprechend kalibrierte Messreihe. OP1 und OP5 bleiben offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_W_Vermittler.md)
