@@ -1,0 +1,53 @@
+(Wolfram Cloud-Kern ueber MCP, 03.12.2026; Ausgabe von k608_kern_hc.wl, Print-Zeilen in Reihenfolge.
+ Meldungen: Symbol::undefined2 (Hinweis auf globale Symbole, kein Fehler), General::messages; kein Wert betroffen.)
+=== Teil A (exakt, nicht blind) ===
+C auf dem Kern = {{1, 0}, {0, -1}}; volle Konjugation K auf dem Kern = {{1, 0}, {0, -1}}
+Gewichte des Zeitumkehr-HC auf dem Kern: w+ = (1 + Cos[2 k])/2, w- = (1 - Cos[2 k])/2; w+ = w- fuer k in [0, pi): {45., 135.} Grad
+Wurzelraum: <x, R_KD x> = 3 Cos[2 k]/2; K - 2/3 = (-1 + Tan[k]^2)/6 (x = sqrt m, R_KD = P_Kern - P_Dublett)
+=== Teil B1 (blind): Woerter der Laenge <= 3, die den Kern festlassen und dort mit C antikommutieren ===
+Treffer: 422 Woerter; verschiedene Kernbloecke: 13
+  L8: Kernblock {{0, -1}, {1, 0}}, det 1, Eigenwerte {I, -I}, reelle Eigenachsen: keine (Drehung, Eigenvektoren 1 -+ i e8)
+  G: Kernblock {{0, 3/2}, {-(3/2), 0}}, det 9/4, Eigenwerte {3 I/2, -3 I/2}, reelle Eigenachsen: keine (Drehung, Eigenvektoren 1 -+ i e8)
+  S3: Kernblock {{0, 1}, {-1, 0}}, det 1, Eigenwerte {I, -I}, reelle Eigenachsen: keine (Drehung, Eigenvektoren 1 -+ i e8)
+  XT: Kernblock {{0, -1}, {-1, 0}}, det -1, Eigenwerte {-1, 1}, reelle Eigenachsen: {45., 135.} Grad
+  L8.C: Kernblock {{0, 1}, {1, 0}}, det -1, Eigenwerte {-1, 1}, reelle Eigenachsen: {45., 135.} Grad
+  G.C: Kernblock {{0, -(3/2)}, {-(3/2), 0}}, det -(9/4), Eigenwerte {-(3/2), 3/2}, reelle Eigenachsen: {45., 135.} Grad
+  C.G: Kernblock {{0, 3/2}, {3/2, 0}}, det -(9/4), Eigenwerte {-(3/2), 3/2}, reelle Eigenachsen: {45., 135.} Grad
+  L8.L8.G: Kernblock {{0, -(3/2)}, {3/2, 0}}, det 9/4, Eigenwerte {3 I/2, -3 I/2}, reelle Eigenachsen: keine (Drehung, Eigenvektoren 1 -+ i e8)
+  L8.G.G: Kernblock {{0, 9/4}, {-(9/4), 0}}, det 81/16, Eigenwerte {9 I/4, -9 I/4}, reelle Eigenachsen: keine (Drehung, Eigenvektoren 1 -+ i e8)
+  G.G.G: Kernblock {{0, -(27/8)}, {27/8, 0}}, det 729/64, Eigenwerte {27 I/8, -27 I/8}, reelle Eigenachsen: keine (Drehung, Eigenvektoren 1 -+ i e8)
+  G.G.S3: Kernblock {{0, -(9/4)}, {9/4, 0}}, det 81/16, Eigenwerte {9 I/4, -9 I/4}, reelle Eigenachsen: keine (Drehung, Eigenvektoren 1 -+ i e8)
+  G.G.XT: Kernblock {{0, 9/4}, {9/4, 0}}, det -(81/16), Eigenwerte {-(9/4), 9/4}, reelle Eigenachsen: {45., 135.} Grad
+  G.XT.G: Kernblock {{0, -(9/4)}, {-(9/4), 0}}, det -(81/16), Eigenwerte {-(9/4), 9/4}, reelle Eigenachsen: {45., 135.} Grad
+Ganze Felder: Involution? Wirkung auf G, J, L8; Kernachse; Richtungsachse (Ebene e1,e9; alle 7 Ebenen gleich?)
+  XT = S(pi/3).C: M^2 = 1: True; M G M = -G: True; M J M = J: True; M L8 M = -L8: True; Kernachse 135 Grad; Richtungsachse 165 Grad; alle Ebenen gleich: True
+  L8.C: M^2 = 1: True; M G M = -G: True; M J M = J: True; M L8 M = -L8: True; Kernachse 45 Grad; Richtungsachse 135 Grad; alle Ebenen gleich: True
+  R8.C: M^2 = 1: True; M G M = -G: True; M J M = J: True; M L8 M = -L8: True; Kernachse 45 Grad; Richtungsachse 45 Grad; alle Ebenen gleich: True
+  J.C: M^2 = 1: True; M G M = -G: True; M J M = J: True; M L8 M = -L8: True; Kernachse 0 Grad; Richtungsachse 90 Grad; alle Ebenen gleich: True
+=== Teil B3 (blind): Familie der Zeitumkehrungen T(a,b) = exp(a L8 + b R8).C ===
+L8, R8 je Ebene blockdiagonal: True; Kern: L8 {{0, -1}, {1, 0}}, R8 {{0, -1}, {1, 0}}; Richtungen: L8 {{{0, 1}, {-1, 0}}}, R8 {{{0, -1}, {1, 0}}}
+Kern: exp(a L8 + b R8) C = Spiegelung an (a+b)/2: True; Richtungen: = Spiegelung an (b-a)/2: True
+20 Zufallspunkte (a,b): max |T^2 - 1| = 3.52306 10^-16, max |T G T + G| = 4.62733 10^-16
+Spin-Lift-Familie S(t).C: (a,b) = (-t/2, -t), Kernachse -3t/4, Richtungsachse -t/4. Kern bei 45 Grad (mod 90) <=> t = -pi/3 + k 2pi/3; Richtungsachse dann {15, 45, 75, 105, 135, 165} Grad = Baeume pi/12 + n pi/6
+   Kontrolle t = -(1/3) Pi: Kernachse 45 Grad, Richtungsachse 15 Grad
+   Kontrolle t = Pi/3: Kernachse 135 Grad, Richtungsachse 165 Grad
+   Kontrolle t = Pi: Kernachse 45 Grad, Richtungsachse 135 Grad
+Datenpunkt (Kern 45 Grad, Richtung delta = pi/12 - phi): a + b = pi/2, b - a = 2 delta => (a, b) = {0.563176, 1.00762}, b/a = 1.78917 (Spin-Lift: b/a = 2)
+Projektoren auf dem Kern: 1/2(1+C) {{1, 0}, {0, 0}}; 1/2(1+J) {{1, 0}, {0, 1}}; 1/2(1+XT) {{1/2, -(1/2)}, {-(1/2), 1/2}}; 1/2(1+K) {{1, 0}, {0, 0}}; 1/2(1+L8.C) {{1/2, 1/2}, {1/2, 1/2}}
+  fair unter 1/2(1+C): {45., 135.} Grad
+  fair unter 1/2(1+K): {45., 135.} Grad
+  fair unter 1/2(1+J): keine Teilung (Projektor = 1)
+  fair unter 1/2(1+XT): {0., 90.} Grad
+  fair unter 1/2(1+L8.C): {0., 90.} Grad
+=== Teil B2 (Bericht): Kern aus dem C-festen Anfang 1 durch einen Schritt ===
+S(t).1 = {Cos[3 t/2], -Sin[3 t/2]} (Komponenten 1, e8)
+   S(t), t = pi/6 (feste Gleichung D_pi/6, H322): Kernwinkel 45.000000 Grad, w+ = 0.50000000
+   S(t), t = pi/3: Kernwinkel 90.000000 Grad, w+ = 0
+   S(t), t = 1/2 ln 3 (Stoss 1/2 als tanh p = 1/2): Kernwinkel 47.209386 Grad, w+ = 0.46147716
+   Drehung um p = 1/2 ln 3: Kernwinkel 31.472924 Grad, w+ = 0.72741621
+   tan k = m, m = 4/5 (Stoss 1/2 als Staerke, H324): Kernwinkel 38.659808 Grad, w+ = 0.60975610
+   tan k = m, m = 2b/(1+b^2) (M aus R, H324): Kernwinkel 40.1657 Grad, w+ = 0.583974
+   tan k = m, m = 1 (voller HC, Lichtpunkt): Kernwinkel 45.000000 Grad, w+ = 0.50000000
+   tan k = tanh p, p = 1/2 ln 3: Kernwinkel 26.565051 Grad, w+ = 0.80000000
+=== Teil C (Daten, Bericht) ===
+cos^2 k = 1/(2(3K - 1)) = 0.50000331 +- 7.62 x 10^-6; w+ - 1/2 = 3.31 x 10^-6 (0.434 sigma); Kernwinkel 44.99981035 Grad
