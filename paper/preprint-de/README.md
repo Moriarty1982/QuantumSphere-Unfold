@@ -230,3 +230,8 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build article
 ```
 
 Das Ergebnis liegt in `build/article.pdf`.
+
+Nachtrag 03.12.2026 (nach 0.8.0, Entwurf, fünfter Schritt): Grundlage zusätzlich die Companion-Runde v5-r10 (H382 bis H392; Quellstand nach v5.9.0, ohne eigene DOI).
+5.4/Tests: ein neuer Absatz „Der Vermittler von W, der Kompensator und das Vorzeichen von Z2 (H382 bis H392)“; Satz zu den Tests H355 bis H392 in der Seed-Liste angepasst. Zusammenfassung um einen
+Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ ergänzt (keine Einträge unter Korrigiert/Zurückgezogen; die Berichtigung zu H390 betrifft nur den Companion). Neuer Literatureintrag
+`layerv5r10`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 11 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau des Preprints nicht gelaufen; LaTeX-Syntax von Hand geprüft.

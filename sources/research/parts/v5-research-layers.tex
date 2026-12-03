@@ -3030,3 +3030,298 @@ The layer does not imply exact finite \(C5\) zero closure, exact all-readout ter
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 \clearpage
 % ============================================================================
+\clearpage
+% ============================================================================
+\section*{v5-r10 Source-Only: the Mediator of \(W\), the Compensator and the Sign of \(Z2\) (H382--H392), Strand Halted}
+\addcontentsline{toc}{section}{v5-r10 Source-Only: the Mediator of \(W\), the Compensator and the Sign of \(Z2\) (H382--H392), Strand Halted}
+\label{sec:v5-r10-w-mediator-compensator}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r09 left two gaps of the quarter phase \(W\) (diagonal energy of the mediator, common multi-kernel readout) and one set angle, the kernel angle \(45^\circ\) of the
+setting Z2 (\(K=\tfrac23\)).  On 3 December 2026 eleven further steps were taken on these two lines: H382 to H385 ask which couplings of the \(W\) mediator the stock fixes and
+whether the \(45^\circ\) of the mediator and the \(45^\circ\) of the kernel share one reason; H386 and H387 ask whether Z2 follows from the frame equality S1 and whether the
+Heisenberg compensator fixes the remaining sign; H388 to H391 ask what the stock means by ``compensator'' and whether a symmetry of the field action chooses its channel; H392 is an
+exploration of the kernel block alone.  On 3 December 2026 the author halted the strand Z2 (card ``Anhalten, Runde v5-r10'') and asked for H382 to H392 to be recorded as one layer.
+H382 to H384, H386 to H389 and H391 partly hold, H385 and H390 are refuted, H392 is an exploration without an advance note.  This layer corrects one statement of H390
+(Theoremlet v5-r10.10).  No entry of the seed list falls; OP1, OP4 and OP5 are open.  The layer contains no computation of its own; what was on paper beforehand is marked
+``not blind''.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r10 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.
+
+The notation and inputs (xxxiii)--(xxxv) of v5-r09 (Section~\ref{subsec:v5-r09-setting}) are used throughout; they are continued below as (xxxvi)--(xxxix).
+
+\subsection*{v5-r10 setting}
+\label{subsec:v5-r10-setting}
+
+\begin{enumerate}[leftmargin=2.6em]
+\item[(xxxvi)] \emph{Triad block of the OP5 probes (H382 to H385).}  Probes \(A,B,C\) with direct coupling \(g\) (\(g_Y\)), triadic coupling \(\chi\) and diagonal energy \(\varepsilon\)
+of the third probe; even plane \((s,e_3)\) with \(s=(A+B)/\sqrt2\), difference channel \(d=(A-B)/\sqrt2\); axial spin \(S\); a spin-flipping triad coupling \(T_\perp\propto\sigma_x\)
+(set).  The working point of \(W\) is the channel ratio \((3g,-g)\) at \(z=3g\), taken over from H379 and H380 (set).
+\item[(xxxvii)] \emph{Frame swaps and kernel projector (H386, H389).}  \(C\) is the time reversal of the reading.  The frame swap from the left is \(J_B=L_8\cdot C\), the frame swap
+from the right is \(X=R_8\cdot C\), the kernel projector is \(J_L=L_8^{-1}R_8=J_B\cdot X\).  On the kernel plane \(J_B=X=\sigma_x\) (reflection at \(45^\circ\)) and \(J_L=\mathbf 1\).
+\(J_B\) and \(X\) are antilinear with respect to \(i:=L_8\); \(J_L\) is linear.  ``Compensator'' names the family \(\{J_B,X,J_L\}\) (Theoremlet v5-r10.8); it replaces the naming
+proposal of H388.
+\item[(xxxviii)] \emph{Kernel potential and flow (H386, H392).}  On the kernel, \(z=(\varphi,\chi)\) at the angle \(\theta\), flow \(U_t=e^{tG}\) with \(G\) of the field rule
+\(\psi'=G\psi\); \(V=\alpha|z|^4+\beta\langle z,Cz\rangle^2\), \(a=\alpha+\beta\), \(b=2\alpha-2\beta\), so \(2a-b=4\beta\); the angle \(45^\circ\) is a minimum for \(\beta>0\).
+\item[(xxxix)] \emph{Heisenberg compensator field (H387).}  \(\mathcal H_C=\rho[\mathcal M_{16},P_{C_7}]^\dagger[\mathcal M_{16},P_{C_7}]+\sigma R_C^\dagger R_C\); integrating it out with the
+penalty \(\lambda_H\) gives \(V_{\rm ind}=-g_H\sum_X\langle z,Xz\rangle^2\) with \(g_H=\gamma^2/(4\lambda_H)\), the sum over the channel of \(\mathcal H_C\).
+\end{enumerate}
+
+\subsection*{v5-r10 strand R: the mediator of \(W\) (H382 to H385)}
+\label{subsec:v5-r10-strand-r}
+
+\paragraph{Theoremlet v5-r10.1 (H382, k610 in Python, k610b in Wolfram, k610c; the cross-check of the null mode was on paper beforehand).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] A stationary, symmetric, spin-balanced state of the spin-flipping triad fixes \(\varepsilon=g\) for every \(\chi\) (axial spin zero, \(z=g+\sqrt2\chi\)).  With the working
+point \(z=3g\) this gives \(\chi=\sqrt2\,g\); then the spectrum is \(\{3g,-g,-g\}\) and \(\operatorname{rank}(H-3g)=2\).
+\item[(b)] The degeneracy curve \(\chi^2=g(g+\varepsilon)\) meets the \(W\) curve \(\chi^2=g(3g-\varepsilon)\) only at \((\varepsilon,\chi)=(g,\sqrt2\,g)\).
+\item[(c)] Spin balance for all \(t\) singles out \(\varepsilon=g\) only with the extra condition \(A\equiv B\); \(\chi=\sqrt2\,g\) is not singled out (blind).  None of the candidates of the stock
+(equal norm per probe, virial, trace, equal cross currents) gives \(\chi/g=\sqrt2\).
+\item[(d)] After the fact: at the \(W\) point the triad block is exactly \(\Omega_\triangle=-g\mathbf 1+4g\,|v\rangle\langle v|\) with \(v=(1,1,\sqrt2)/2\), a rank-one mediator through the spin-balanced
+state, shifted by \(-g\); a compact restatement of the two conditions, no derivation.
+\end{enumerate}
+The gap of \(W\) moves from \(\varepsilon\) to the single ratio \(\chi/g=\sqrt2\); the spin-flipping triple coupling is itself set.
+
+\paragraph{Theoremlet v5-r10.2 (H383, k611 in Python, k611b in Wolfram).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Rank one is native: a single successful complementary mode gives a rank-one mediator \(\lambda|b\rangle\langle b|\) on the triad.  Its coupling vector \(b\) is free in the stock.
+\item[(b)] For every symmetric rank-one mediator with \(w=(a,a,b)\): \(g=\lambda a^2\), \(\chi=\lambda ab\), \(\varepsilon=\lambda(b^2-a^2)\), and the channel remainder is \(-2a^2\lambda^2(2a^2-b^2)\);
+the \(W\) channel ratio alone forces \(b^2=2a^2\), that is axial neutrality of the coupling vector (stronger than the advance note; not blind for the form, blind for the catalogue).
+\item[(c)] Of seven catalogued stock entries none gives \(w\propto v\) without a choice; no rule of the stock demands axial neutrality of the \emph{mediator} (the OP5 notes demand it only for the
+initial data).  The conjecture ``\(\langle S\rangle\equiv0\) exactly for \(w\propto v\)'' is wrong (three branches; other phases of the start state reach \(\max|\langle S\rangle|=1\)).
+\end{enumerate}
+The additional rule is a renaming of the \(W\) condition, not an independent reason.  Balance H381 to H383 (rule of the author): the open choice was only reformulated (\(\varepsilon\), then \(\chi/g\), then the vector \(b\)).
+
+\paragraph{Theoremlet v5-r10.3 (H384, k612 in Python, k612b in Wolfram).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \(H=-g+4g|v\rangle\langle v|=2g(\tfrac12+J_v)\) with \(J_v=2|v\rangle\langle v|-1\) and \(v=(s+e_3)/\sqrt2\): the \(W\) vector is exactly the \(45^\circ\) state of the even plane \((s,e_3)\).
+For \(v_\kappa=\cos\kappa\,s+\sin\kappa\,e_3\) the channel remainder is \(-\lambda^2\cos^2\kappa\cos2\kappa=6\lambda^2\cos^4\kappa\,(K-\tfrac23)\) with \(K-\tfrac23=(\tan^2\kappa-1)/6\) from H380.
+\item[(b)] Under the assignment \(s\leftrightarrow1\), \(e_3\leftrightarrow e_8\), \(S\leftrightarrow C\) (set, no passage in the stock): \(J_v=L_8\cdot C\), the mirror of Z2 (H380).
+\item[(c)] Blind: of \(399\) words of length \(\le3\) in the triad operators, \(122\) real involutions commute with \(P_{12}\); their fixed axes in the even plane are only \(0^\circ\) and \(90^\circ\)
+(all generators are diagonal in \((s,d,e_3)\)); \(45^\circ\) and \(135^\circ\) do not occur.  Spin balance, \(W\) channel condition, \(\langle S\rangle=0\) and \(\{T,S\}=0\) are all one equation, \(\cos2\alpha=0\).
+\item[(d)] Correction to the advance note: the \(J\) of H288 (\(J=L_8^{-1}R_8\)) is the identity on the kernel; the match of \(\tfrac12+J_v\) with the ports \(\tfrac32,-\tfrac12\) of H288 is only spectral.
+\end{enumerate}
+Data: \(\cos^2\kappa=0.5000033\pm7.6\cdot10^{-6}\), \(Q+3=(2.6\pm6.1)\cdot10^{-5}\) (\(0.43\sigma\)), determined backwards.
+
+\paragraph{Theoremlet v5-r10.4 (H385, k613 in Python, k613b in Wolfram).  Refuted.}
+No operator of the stock is the \(45^\circ\) reflection on the kernel plane and on the even triad plane at the same time.  On the kernel it is \(L_8\cdot C\) (\(=J_B=i\bar z\), antilinear), on the triad the
+spin-flipping coupling \(T_\perp\); they are different operators, neither defined on the other plane.  The kernel carries a balanced diagonal (\(\{G,C\}=0\)) but no real axis; the even triad plane
+carries a real exchange but a balanced diagonal only at \(\varepsilon=g\): each place has the other half of ``balanced diagonal plus real exchange''.  A coupling of kernel and triad does not transfer the
+angle (equal axes need two conditions, crossed axes give isolated \(\eta\)-dependent points; two free angles before, two conditions after).  The two \(45^\circ\) are separate choices of equal form.  The strand
+\(W\) mediator is halted here.
+
+\subsection*{v5-r10 strand S: Z2 from S1, the sign and the compensator (H386 to H389)}
+\label{subsec:v5-r10-strand-s}
+
+\paragraph{Theoremlet v5-r10.5 (H386, k614 in Python, k614b in Wolfram; part A was on paper beforehand).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] The \(J\) of r63 is on the kernel exactly \(L_8\cdot C=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}\), fixed axis \(45^\circ\); on all of \(\mathbb S\) the r63 \(J=L_8\cdot K\) and \(J_B=L_8\cdot C\) differ, and only \(J_B\) is an involution there.
+\item[(b)] Blind: \(J_BGJ_B^{-1}=-G\) on kernel, directions and all of \(\mathbb S\); so \(J_B\) is a symmetry of the field rule \emph{together with} time reversal, \(S(t)\mapsto S(-t)\), \(\theta\mapsto-\theta\).
+\item[(c)] Blind: \(J_B\) has \(8\) eigenvalues \(+1\) and \(8\) of \(-1\) (kernel \(1\) against \(1\), directions \(7\) against \(7\)).  With \(J_B\) as the swap the flow ends exactly at \(K=\tfrac23\) in \(190\) of \(190\)
+cases (r63 with \(1\) against \(2\): shift up to \(0.678\)); the swap-odd mass term \(2(n_A-n_B)(2a-b)\) vanishes.  Controls reproduce r63 (median \(0.672\) at \(1\) against \(2\)).
+\item[(d)] Blind: for \(V=\alpha|z|^4+\beta\langle z,Cz\rangle^2\), \(2a-b=4\beta\); the stock invariants give both signs (\(\langle z,Cz\rangle^2\): \(+4\), \((\tfrac32(\varphi^2-\chi^2))^2\): \(+9\), \(\langle z,J_Bz\rangle^2\): \(-4\), \(|z|^4\) and the Hopf term: \(0\)).
+\end{enumerate}
+One of the two gaps left by r63 closes completely: the value \(\tfrac23\) is no longer adjusted.  Open stays the sign: Z2 reads ``S1 on the kernel plus \(\beta>0\)'' (set).  That \(J_B\) is a symmetry of the kernel \emph{state} and not only of the rule
+is set (S1, T1).  The kernel is in the stock the image of \(\tfrac12(1+J)\) with \(J=L_8^{-1}R_8\), not of \(\tfrac12(1+J_B)\); ``Koide kernel \(=\) light point, fixed point of \(J_B\)'' is a setting (factor \(i\), H319).
+
+\paragraph{Theoremlet v5-r10.6 (H387, k615 in Python, k615b in Wolfram).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Channel table (exact): \(\{1\}\): flat; \(\{C\}\): \(2a-b=-2g_H\), maximum at \(45^\circ\); \(\{J_B\}\) and \(\{1,J_B\}\): \(+2g_H\), minimum at \(45^\circ\), \(K=\tfrac23\); \(\{P_+=\tfrac12(1+J_B)\}\): \(+g_H\), minimum; all channels containing \(C\) or the hermitian ones: maximum or flat.
+\item[(b)] In the channel \(\{1,J_B\}\) with \(\mu^2|z|^2+\alpha_0|z|^4\): \(V=\mu^2r^2+(\alpha_0-g_H)r^4+\tfrac{g_H}2r^4\cos^22\theta\), minimum at \(45^\circ\) with curvature \(4g_Hr^4\), \(K=\tfrac23\) exactly for all \(\mu^2,\alpha_0\); bounded only for \(\alpha_0>g_H\).
+\item[(c)] Blind: no passage places \(\mathcal H_C\) in \(\operatorname{span}\{1,J\}\) or \(\operatorname{span}\{C_{HC}\}\); no sign of \(\lambda_H\) is given; the stock has no \(\Psi^4\) term that bounds the potential from below.
+\end{enumerate}
+The sign \(\beta\) of H386 is renamed: ``\(\mathcal H_C\) lies in the compensator channel of \(J_B\) (not of \(L_8^{-1}R_8\)) and \(\lambda_H>0\)''; the boundedness \(\alpha_0>g_H\) comes as a new input.  The condensate class \(\kappa<0\) of r63.3 needs
+\(\alpha_0<\tfrac32g_H\).  Balance H386, H387 (two runs on the same open premise): the choice moved from the value \(\tfrac23\) to a sign and then to the channel of the compensator; what stays set is a bit, no longer a number.  The target \(K=\tfrac23\) is measured
+(\(-0.43\sigma\)), not set.  The tacit fork between the two readings of \(J\) lay with the author.  Static and classical; for a Dirac \(\Psi\) an NJL gap equation would be the analogue (not computed).
+
+\paragraph{Theoremlet v5-r10.7 (H388, k616 in Python, k616b in Wolfram; catalogue \texttt{k616\_katalog.md}).  Partly holds.}
+The stock uses the name ``compensator'' for at least two objects which separate cleanly: the places that compute with the frame swap agree only with \(J_B\) (\(15\) places: r02 to r04, r10, r16.1, r23/r24, r28, r30,
+r51(d), r70, r83, \texttt{prop:compensator} with \(z\times J_Bz=2E\times B\)), the places of the kernel projection only with \(L_8^{-1}R_8\) (\(7\) places: r79.1(b)/(c), H311, r82 with \(-G^2=2C+\tfrac14\),
+\texttt{thm:lorentz}); plus two abstract (\(C^2=C\), \(CA=0\), only \(J^2=1\)), one own reading (r42/r43), one inconsistent (\texttt{thm:\allowbreak hc-\allowbreak quasiconformal}), four without carrier.
+Distinguishing marks (Wolfram, exact): \(J_B\) antilinear (\(\{J_B,L_8\}=0\)), rank \(C=8\), \(\sigma_x\) on the kernel; \(L_8^{-1}R_8\) linear, commutes with \(G\), rank \(C=2\), identity on the kernel.  The field \(\mathcal H_C\) of the field action rests on neither:
+its chain \(\mathcal H_C\to\Lambda[\mathcal M_{16},P_{C_7}]\to\mathcal M_{16}\to C=\tfrac12(\mathrm{id}+J)\) ends at an abstract \(J^2=\mathrm{id}\).  The fork for \(\mathcal H_C\) is not decided by the stock.
+Counting \(15\) against \(7\) is a count, no argument.
+
+\paragraph{Theoremlet v5-r10.8 (H389, k617 in Python, k617b in Wolfram).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Blind, exact: \([J_B,J_L]=0\); \(X=J_BJ_L=R_8\cdot C\), \(X^2=\mathbf 1\), antilinear, \(8\) against \(8\); the group \(\{1,J_B,X,J_L\}\) is the Klein four-group, \(-1\) not in it, and \(J_L=J_B\cdot X\):
+the kernel projector is the product of the left and the right frame swap.  \(J_B\): \(8\) against \(8\), trace \(0\); \(J_L\): \(2\) against \(14\), trace \(-12\); no invertible map joins them.
+\item[(b)] The common eigenspace \((J_B,J_L)=(+,+)\) is exactly the \(45^\circ\) ray of the kernel (the Koide point); it is the only state at which \(\tfrac12(1+J_B)\), \(\tfrac12(1+X)\) and \(\tfrac12(1+J_L)\) all give \(1\).
+\item[(c)] Readings agree only there: \(\|C_B\psi-C_L\psi\|\) is \(0\) at kernel \(45^\circ\), \(1\) at \(-45^\circ\), \(1/\sqrt2\) at \(e_0,e_8\), at the \(T\)-fixed states and at the directions.
+At the \(45^\circ\) point the induced quartics agree in value and slope, the curvature separates them (\(+8g_H\) for \(\{J_B\}\), \(+4g_H\) for \(\{C_B\}\), flat for \(\{J_L\}\), \(\{C_L\}\)).
+\end{enumerate}
+Not one operator, but a family: a pair of frame swaps (left \(L_8\cdot C\), right \(R_8\cdot C\)) whose product is the kernel projector; equal exactly where \(K=\tfrac23\) is read, different beside it.  The fork for \(\mathcal H_C\) is
+now the channel of \(\mathcal H_C\) in the Klein group, which the stock does not choose.  The compression \(PC_BP=PC_LP\) holds only for the projector on the \(45^\circ\) ray; \(j:=J_B|_{\rm kernel}\) in the HC projector is an assumption of the computation.
+
+\subsection*{v5-r10 strand T: symmetry of the action, the copies and the kernel block (H390 to H392)}
+\label{subsec:v5-r10-strand-t}
+
+\paragraph{Theoremlet v5-r10.9 (H390, k618 in Python, k618b in Wolfram; catalogue \texttt{k618\_katalog.md}).  Refuted (by the criterion of the advance note).}
+The stock names no symmetry of the field action \(S\) that separates the one-sided channels (\(J_B\), \(X\)) from the two-sided channel (\(J_L\)), and no transformation rule for \(\mathcal H_C\); the only proved invariance
+(\texttt{thm:\allowbreak gauge-\allowbreak invariance}, \(f\mapsto Jf\), discrete, antiunitary, for the density without \(\mathcal H_C\)) admits all channels.  The computation (blind, exact) gives a sharp condition: \emph{every one-sided channel breaks
+every continuous candidate symmetry} (flow \(e^{tG}\), phases \(e^{\alpha L_8}\), \(e^{\alpha R_8}\); \(M\mapsto Me^{2tG}\) and the like), the two-sided channel \(J_L\) is invariant under all of them; all channels are covariant or invariant
+under \(C\), \(J_B\), \(X\), \(J_L\).  Along the flow from \(45^\circ\): \(\langle z,J_Bz\rangle=\cos3t\), the \(J_B\) quartic is invariant only at discrete \(t\), \(\langle J_L\rangle=1\) is constant.
+Hence: if \(S\) is invariant under the flow or the phase and \(\mathcal H_C\) does not co-transform, only \(J_L\) is allowed (flat, the compensator is out as a source of Z2); if \(\mathcal H_C\) co-transforms, the position at \(45^\circ\)
+is a spontaneous choice on an orbit; if \(S\) breaks the continuous symmetry explicitly down to a discrete subgroup, the one-sided channel is allowed and \(45^\circ\) is a fixed minimum.  Z2 via the compensator is equivalent to ``the kernel phase has no
+continuous symmetry''.  The statement of the advance reading that the residual group is \(t=k\pi/3\) is corrected in Theoremlet v5-r10.10.
+
+\paragraph{Theoremlet v5-r10.10 (H391, k619 in Python, k619b in Wolfram; catalogue \texttt{k619\_katalog.md}; correction to H390).  Partly holds.}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Spectrum of \(G\): \(\pm\tfrac{3i}2\) on the kernel, \(\pm\tfrac i2\) (each seven times) on the directions; \(U_{2\pi}=-1\), \(U_{4\pi}=1\); the relative phase directions against kernel is exactly \(+t\).
+\item[(b)] Blind, exact: \(U_{2\pi/3}=-\psi\) permutes the three \(G_2\) copies cyclically, \(U_{4\pi/3}=\psi^{-1}\); \(\{\pm\psi^k\}=\mathbb Z_3\times\mathbb Z_2\) with \(\mathbb Z_2\) the spinor sign \(-1=U_{2\pi}\).  This is already in the stock (r77.2 (A), H247).
+At \(t=\pi/3\) and \(t=\pi\) the flow leaves the copies.  \(C\), \(J_B\) and \(X\) invert the flow (\(CU_tC=U_{-t}\)) and \(\psi\): together with \(\psi\) a dihedral group.
+\item[(c)] Because \(\{J_B,G\}=0\): \(U_t^{T}J_BU_t=J_BU_{2t}\); the \(J_B\) quartic is invariant on all of \(\mathbb S\) exactly at \(t\in\pi\mathbb Z\) (\(\pm J_B\)).  The copies stay fixed as a set exactly at \(t\in2\pi\mathbb Z/3\).
+Neither group contains the other; the intersection is \(2\pi\mathbb Z\) (\(U=\pm1\)).  Only on the kernel is \(2\pi\mathbb Z/3\) a subgroup of \(\pi\mathbb Z/3\).
+\item[(d)] The stock shows the continuous copy circle (\(S(\theta)\) maps the equations of all copies into each other, r77.2), \(\mathbb Z_6=\mathbb Z_3\times\mathbb Z_2\) as automorphisms, \(\mathbb Z_3\)-XOR (r76.5), \(S_3\) of the copies only for mixing patterns; no passage says that the field rule or action
+breaks the continuous flow down to the copies.
+\end{enumerate}
+\emph{Correction to H390.}  H390 states the residual group of the \(J_B\) quartic as \(t=k\pi/3\) (order six).  That is a statement about the kernel block; on all of \(\mathbb S\) it is \(k\pi\).  H390 is not rewritten; this correction stands in its place.
+The two groups agree only on the kernel (criterion of the advance note); the open choice cannot be attached to the copy symmetry.
+
+\paragraph{Theoremlet v5-r10.11 (H392, k620 in Python, k620b in Wolfram; exploration, no advance note).}
+The result was foreseeable (the copy step acts on the kernel only as \(-1\)) and was announced beforehand in the thread, so the item is an exploration and not a blind test.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] On the kernel the flow \(e^{tG}\) (\(t=k\pi/3\)) gives rotations by multiples of \(\pi/2\) (\(\mathbb Z_4\)); with \(C\) (reflection at \(0^\circ\)) or \(J_B=X\) (reflection at \(45^\circ\)) the dihedral group \(D_4\) of order \(8\) arises.
+\(J_L\) and \(\psi\) act as the identity on the kernel; the copy \(\mathbb Z_3\) acts only as \(\{+1,-1\}\) (\(U_{2\pi/3}|_{\rm kernel}=-1\), \(U_{4\pi/3}|_{\rm kernel}=+1\)) and puts no condition on any quartic or quadratic.
+\item[(b)] \(D_4\)-invariant quartics: \(V=a(\varphi^4+\chi^4)+b\varphi^2\chi^2\), \(V(\theta)=a-\tfrac{2a-b}4\sin^22\theta\); stationary exactly at \(\theta=k\cdot45^\circ\), curvature at \(45^\circ\) equal to \(+2(2a-b)\).
+Under \(D_4\) only \(0^\circ\) and \(45^\circ\) are candidates; which is the minimum is decided by the sign of \(2a-b\) alone, the bit of H386.  The only \(D_4\)-invariant quadratic is \(|z|^2\): a mass term chooses no direction.
+\item[(c)] Stock quartics (all \(D_4\)-invariant): \(\langle z,Cz\rangle^2\) (\(+4\)) and \((\tfrac32(\varphi^2-\chi^2))^2\) (\(+9\)) want \(45^\circ\); \(\langle z,J_Bz\rangle^2\) and \(\langle z,Xz\rangle^2\) (\(-4\)) want \(0^\circ\), with the sign \(-g_H\) of integrating out (H387) again \(45^\circ\);
+\(|z|^4\), \(\langle z,G^2z\rangle^2\), \(\langle z,J_Lz\rangle^2\) flat; \(\langle z,L_8z\rangle^2\) vanishes (as in H386, part (d)).
+\end{enumerate}
+The kernel block alone does not decide Z2, but it fixes \emph{where} the candidates lie.
+
+\subsection*{v5-r10 balance}
+\label{subsec:v5-r10-balance}
+
+Two strands in a row ended in ``partly holds'' on the same open premise (Z2 and the \(45^\circ\) mirror of \(W\)), so the balance of settings is drawn here (rule of the author).
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.80\textwidth}@{}}
+\toprule
+tests & where the open choice went\\
+\midrule
+H381 to H385 & \(\varepsilon\) (refuted by the coframe) \(\to\) \(\chi/g=\sqrt2\) \(\to\) the coupling vector \(b\) \(\to\) a \(45^\circ\) mirror against \(S\), of the same form as the Z2 mirror; the two \(45^\circ\) are separate choices (H385)\\
+H386 & Z2 \(=\) S1 on the kernel (\(J_B\), \(1\) against \(1\), \(K=\tfrac23\) exactly) \(+\) a sign \(\beta>0\); the value \(\tfrac23\) is no longer adjusted\\
+H387 & \(\beta>0\) \(\Leftrightarrow\) the compensator channel \(J_B\), \(\lambda_H>0\), plus \(\alpha_0>g_H\)\\
+H388, H389 & ``compensator'' is a family \(\{J_B,X,J_L\}\) (Klein group), equal only at the \(45^\circ\) ray; the channel of \(\mathcal H_C\) in it is not chosen\\
+H390 & the channel is a symmetry question: kernel phase without a continuous symmetry\\
+H391, H392 & residual group \(\pi\mathbb Z\) on \(\mathbb S\) (\(D_4\) on the kernel); not the copy group; only \(0^\circ\) and \(45^\circ\) under \(D_4\); the sign of \(2a-b\) decides\\
+\bottomrule
+\end{tabular}
+\end{center}
+The open bit is one bit throughout: the sign \(\beta\) \(\Leftrightarrow\) the compensator channel \(\Leftrightarrow\) the kernel phase has no continuous symmetry.  Structure was derived: under \(D_4\) only \(0^\circ\) and \(45^\circ\), the
+Klein group of the compensators, the residual group \(\pi\mathbb Z\) (on \(\mathbb S\)) or \(D_4\) (kernel).  The value \(\tfrac23\) has not been adjusted since H386.  Is the target set?  No: \(K=\tfrac23\) is measured (\(-0.43\sigma\)).  Does the question arise only
+in a chosen decomposition?  Partly: the two readings of \(J\) (frame swap against kernel projector) are two dictionaries for ``compensator'', both used by the stock in different places (r79 and r83); this tacit fork lay with the author.
+The strand Z2 is halted at the wish of the author (3 December 2026); a way on would need a native source for the sign or for a breaking of the continuous kernel phase, which the stock does not contain.
+Seed count over the layer: \(20\to20\) entries (\(7\) numbers, \(2\) bits, \(11\) settings); the row Z2 is rewritten (H386) and annotated (H384 to H392), no entry falls.
+
+\subsection*{v5-r10 derived, set, after the fact}
+\label{subsec:v5-r10-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H382 & \(\varepsilon=g\) from spin balance; \(\chi=\sqrt2\,g\) from \(W\); curves meet only there & spin-flipping triad coupling, stationarity (or \(A\equiv B\)), triad \(\leftrightarrow\) mediator, \(z=3g\) & rank-one form \(-g+4g|v\rangle\langle v|\)\\
+H383 & rank one native; \(W\Leftrightarrow b^2=2a^2\Leftrightarrow\) axial neutral vector & vector \(b\) (\(\chi/g=\sqrt2\)), sign of \(b_3\) & branches \(w\perp v\), \(w_3=0\)\\
+H384 & \(W\) vector \(=45^\circ\) state of \((s,e_3)\); only axes \(0^\circ\), \(90^\circ\) in the stock; \(J_v=L_8C\) conditionally & kernel plane \(\leftrightarrow\) even triad plane (\(C\leftrightarrow S\)) & match with ports \(\tfrac32,-\tfrac12\) only spectral\\
+H385 & no operator is the \(45^\circ\) mirror on both planes; coupling does not transfer the angle & none new & \(L_8C=J_B=i\bar z\) already close to H317, r64\\
+H386 & \(J_B\) symmetry of the rule with \(t\mapsto-t\); \(1\) against \(1\); \(K=\tfrac23\) exactly in the flow; \(2a-b=4\beta\) & \(\beta>0\); \(J_B\) as symmetry of the state (S1, T1) & backward: data kernel \(0.43\sigma\)\\
+H387 & integrating out \(\mathcal H_C\): attractive quartic; channel \(J_B\) gives minimum at \(45^\circ\), \(K=\tfrac23\) & channel of \(\mathcal H_C\), \(\lambda_H>0\), \(\alpha_0>g_H\) & none\\
+H388 & two (three) objects under one name; \(\mathcal H_C\) rests on an abstract \(J^2=1\) & which reading \(\mathcal H_C\) has (open) & count \(15\) to \(7\), no argument; \texttt{thm:\allowbreak hc-\allowbreak quasiconformal} fits none\\
+H389 & Klein group, \(J_L=J_B X\), equal only on the \(45^\circ\) ray & channel of \(\mathcal H_C\) in the family (open) & \(j:=J_B|_{\rm kernel}\) in the HC projector (assumption of the computation)\\
+H390 & one-sided channels break every continuous candidate symmetry; \(J_L\) invariant & whether \(S\) is invariant or \(\mathcal H_C\) co-transforms & ``residual group \(k\pi/3\)'' (corrected in H391)\\
+H391 & \(U_{2\pi/3}=-\psi\); residual group \(\pi\mathbb Z\) on \(\mathbb S\), copy group \(2\pi\mathbb Z/3\), intersection \(\pm1\); dihedral \(C,J_B,X,\psi\) & breaking of the flow onto the copies not in the stock & correction to H390\\
+H392 & \(D_4\) on the kernel; copy \(\mathbb Z_3\) acts as \(\pm1\); \(V(\theta)\), only \(0^\circ\), \(45^\circ\) stationary & sign of \(2a-b\) (Z2) & exploration; result foreseeable\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r10 frames}
+\label{subsec:v5-r10-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+triad block, mediator of \(W\) & circuit model in the Koide port basis; no frame of Convention~F & none\\
+\(J_B\), \(X\), \(J_L\), kernel potential & internal algebra \(\mathbb S\); the time reversal \(C\) is not the dual map \(z\mapsto iz\); the frame swap of M and T is named, the reading of \(K\) is in M & none across frames\\
+flow \(U_t=e^{tG}\), copy group & internal parameter \(t\) of the field rule; no assignment to R, M, T, P & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r10 register entries}
+\label{subsec:v5-r10-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r10\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+Z2 (\(K=\tfrac23\), kernel at \(45^\circ\)) & set as one bit (sign \(\beta\) \(\Leftrightarrow\) compensator channel \(\Leftrightarrow\) no continuous symmetry of the kernel phase); the value \(\tfrac23\) is not adjusted since H386; strand halted\\
+frame swaps, kernel projector & \(J_B=L_8C\), \(X=R_8C\), \(J_L=J_BX\) (Klein group); ``compensator'' names the family\\
+\(W\) mediator & \(\varepsilon=g\) and \(\chi=\sqrt2\,g\) from spin balance and \(W\); the vector \(b\) is set; same form as the Z2 mirror, separate choice\\
+seed list & \(7\) numbers, \(2\) bits, \(11\) settings; unchanged by H382 to H392\\
+H382, H383, H384, H386, H387, H388, H389, H391 & partly holds\\
+H385, H390 & refuted\\
+H392 & exploration\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r10 notes}
+\label{subsec:v5-r10-notes}
+
+{\raggedright
+Eleven folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}:
+\texttt{w\_\allowbreak spinbilanz\_\allowbreak triade\_\allowbreak h382/} (k610), \texttt{w\_\allowbreak rang\_\allowbreak eins\_\allowbreak vermittler\_\allowbreak h383/} (k611),
+\texttt{w\_\allowbreak vektor\_\allowbreak quelle\_\allowbreak h384/} (k612), \texttt{z2\_\allowbreak w\_\allowbreak gemeinsam\_\allowbreak h385/} (k613),
+\texttt{z2\_\allowbreak frame\_\allowbreak tausch\_\allowbreak h386/} (k614), \texttt{z2\_\allowbreak vorzeichen\_\allowbreak kondensation\_\allowbreak h387/} (k615),
+\texttt{kompensator\_\allowbreak j\_\allowbreak lesart\_\allowbreak h388/} (k616), \texttt{ein\_\allowbreak kompensator\_\allowbreak messung\_\allowbreak h389/} (k617),
+\texttt{kanal\_\allowbreak symmetrie\_\allowbreak h390/} (k618), \texttt{restgruppe\_\allowbreak kopien\_\allowbreak h391/} (k619) and
+\texttt{kernblock\_\allowbreak z2\_\allowbreak h392/} (k620).
+Each test folder holds the result note and the scripts with their outputs; the advance notes of H382 to H391 were committed before the computations (H382 0596ec9, H383 d1c5213, H384 fb4f136, H385 3f62cd1, H386 56333de,
+H387 f31c7e8, H388 054defe, H389 6621ce8, H390 a9b885c, H391 2a6e643); H392 has none (exploration).
+Tools: Python (SymPy, numpy) as the main computation and Wolfram Language as the independent cross-check with the actual evaluator output kept (\texttt{k6NNb\_out.txt}); the computations and catalogues by a smaller model, hypothesis, criterion and verdict by the stronger model;
+Python and Wolfram agree in all stated values.  Where the stored Wolfram script was completed after the run (H383: assumptions for \(\mu\), \(\Delta\), \(z\) added) or the evaluator output was assembled from several parts (H390, H392), the note says so.
+Qiskit is not suited (no circuit); the HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r10\_\allowbreak w\_\allowbreak vermittler\_\allowbreak kompensator\_\allowbreak z2/}.
+\par}
+
+\subsection*{v5-r10 ledger and guard update}
+\label{subsec:v5-r10-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r10}=(1,1,0)
+\]
+for (status and corrections recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r10,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r10}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
