@@ -1,5 +1,10 @@
 # Forschungsstand
 
+### v5-r08: Wandfluss und Zweig der neutralen Form festgeschrieben (03.12.2026)
+Zustimmung des Autors vom 03.12.2026 („weiter“: Wandbild ruht, H377 in v5-r08; danach H378). Runde ohne eigene Rechnung, Register v5.9.0 und Seed-Liste unverändert.
+**Strang L (H377, widerlegt).** Mit Querimpuls zerfällt der x₈-Fluss in den Kernblock span{1, e₈, e_a, e_{8+a}} (T² = m² + p², Schub) und zwölf Richtungen; null nur bei p = ± i m, dort Raten gleich (η = 0). β = η bleibt gesetzt.
+**Strang M (H378, trägt teilweise).** σ·λ = 2ℓ sin 6δ in beiden Sektoren; die Lage ℓ kürzt sich aus jedem Sektorvergleich heraus, S4 legt den Re-Zweig nicht fest. „Gleiche Orientierung in beiden Sektoren“ wählt π/6 − |φ| am Baum, global nur zur Hälfte gleich b² ≥ 0. [Runde v5-r08](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r08_wandfluss_zweig/README.md)
+
 ### v5-r07: Tiefe, Wand zu M und Kern festgeschrieben (02.12.2026)
 Auftrag des Autors vom 02.12.2026 (Karte „Ruhen, H368–H376 als v5-r07“). Runde ohne eigene Rechnung, Register v5.9.0 und Seed-Liste unverändert.
 **Strang I (H368–H371).** Zylinder ℝ × S³: p₈ ∝ 1/R nativ, Gewicht der Gleichung erster Ordnung 3/2, Kern (n+1)² + 5/4 (H368); (d−1)/2 = |G|_Kern nur bei d = 4 (H369);

@@ -4,8 +4,9 @@
 
 - Autor „weiter“ zur Weggabel nach H377: Wandbild ruht, H377 in v5-r08; auf der Karte „Erst H378: S11 gleich S4?“.
 - **H378**: Fällt S11 („N̂ reell“) mit S4 (Lage „keine Gerade“) zusammen? **Trägt teilweise, Antwort nein.** Im Feldbild H293/H295 gilt in beiden Sektoren σ·λ = 2ℓ sin 6δ (alle 1344 + 336 Konfigurationen), die Lage ℓ kürzt sich aus jedem Sektorvergleich heraus. Den Re-Zweig π/6 − |φ| wählt erst die neue Regel σ_Re = σ_Im (gleiche Orientierung der Flavor-Algebra); auf [0°, 60°] gleich b² ≥ 0, global 50 % (sin 6δ ungerade, b² gerade). Rest² im Re-Sektor 0,945. Feldbild sieht s_b nicht. Seed-Liste gleich, Vermerk bei S11 ersetzt. Gegenprobe k606b (Python) bestätigt.
-- Nächster Schritt: Runde v5-r08 mit H377 und H378.
-- Nächste freie Nummern H379, k607, Runde v5-r08.
+- H378 gemergt (PR #622, 1591dcd); Issues #11 (OP4) und #17 kommentiert.
+- **Runde v5-r08** (H377, H378): Schicht `sec:v5-r08-flow-branch-position` in `v5-research-layers.tex`, Ordner `notes/research/v5_r08_wandfluss_zweig/`, Eintrag in `qam/editions/v5_research_notes.json`, Wiki (8 Seiten), AGENTS.md (nächste Runde v5-r09). Lokaler Bau 1769 Seiten, 0 Overfull, 0 Fehler; Guard-Linter nur „W_all“ am Wort „wall“ (5). Artikel noch nicht auf v5-r08 nachgezogen.
+- Nächste freie Nummern H379, k607, Runde v5-r09.
 
 ## 02.12.2026, nachts (2) · H377 (k605) · Claude-Thread „weitermachen“
 
