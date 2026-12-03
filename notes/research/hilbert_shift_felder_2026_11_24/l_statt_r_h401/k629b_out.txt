@@ -1,0 +1,50 @@
+(* Ausgabe des letzten Laufs von k629b_gegenprobe.wl, Wolfram Language (MCP-Evaluator), wortgetreu, "During evaluation of In[1]:=" entfernt;
+   zweidimensionale Bruchdarstellung der Ausgabe unveraendert *)
+=== A (Lage N) ===
+G|S Antisymmetrie, [L8,R8]=0: True True
+L8^2=-1, R8^2=-1 auf S16: True True
+[L8,G]=0, [R8,G]=0: True True
+S invariant unter L8,R8,G (Leck 0): {True, True, True}
+Eigenwerte J G auf S (reell 8-dim, je doppelt): 
+          3  3    1     1     1     1     1     1
+  J=L8:  {-, -, -(-), -(-), -(-), -(-), -(-), -(-)}
+          2  2    2     2     2     2     2     2
+          3  3  1  1  1  1  1  1
+  J=R8:  {-, -, -, -, -, -, -, -}
+          2  2  2  2  2  2  2  2
+                                                             1     1     1     1     1     1     3     3
+  Polarteil: J^2=-1: True; [J,G]=0: True; J.G Eigenwerte: {-(-), -(-), -(-), -(-), -(-), -(-), -(-), -(-)}
+                                                             2     2     2     2     2     2     2     2
+  Polarteil = -L8 auf Kern, +L8 auf Richtungen: True
+  Kern: L8=R8: True; Richtungen L8=-R8 (alle 14): True
+  G=-3/2 L8 (Kern), G=+1/2 L8 (Richtungen): True True
+  Jc (H290) = R8: True; Jc = L8: False
+  -2G: J^2+1 auf S, verschiedene Eintraege: {-8, 0}
+=== B (Lage N: e1,e2,e4 positiv, delta symbolisch) ===
+Phase L8, Algebra L8, delta = Pi/12: lambda (sigma=+1) = 2, Rest^2 = 0
+Phase L8, Algebra L8, delta = 1/5: lambda (sigma=+1) = 2 Sin[6/5], Rest^2 = Cos[6/5]^2
+Phase L8, Algebra R8, delta = Pi/12: lambda (sigma=+1) = -2, Rest^2 = 0
+Phase L8, Algebra R8, delta = 1/5: lambda (sigma=+1) = -2 Sin[6/5], Rest^2 = Cos[6/5]^2
+Phase L8, Algebra 2G, delta = Pi/12: lambda (sigma=+1) = 2, Rest^2 = 0
+Phase L8, Algebra 2G, delta = 1/5: lambda (sigma=+1) = 2 Sin[6/5], Rest^2 = Cos[6/5]^2
+Phase R8, Algebra L8, delta = Pi/12: lambda (sigma=+1) = -2, Rest^2 = 0
+Phase R8, Algebra L8, delta = 1/5: lambda (sigma=+1) = -2 Sin[6/5], Rest^2 = Cos[6/5]^2
+Phase R8, Algebra R8, delta = Pi/12: lambda (sigma=+1) = 2, Rest^2 = 0
+Phase R8, Algebra R8, delta = 1/5: lambda (sigma=+1) = 2 Sin[6/5], Rest^2 = Cos[6/5]^2
+Phase R8, Algebra 2G, delta = Pi/12: lambda (sigma=+1) = -2, Rest^2 = 0
+Phase R8, Algebra 2G, delta = 1/5: lambda (sigma=+1) = -2 Sin[6/5], Rest^2 = Cos[6/5]^2
+Vergleich: 2 Sin[6 delta] bei Pi/12 = 2; bei 1/5: 1.86408; cos^2 6 delta bei 1/5: 0.131303
+=== C ===
+C L8 C = -L8, C R8 C = -R8, C G C = -G: True True True
+K L8 K = -R8, K R8 K = -L8, K G K = L8 + R8/2: True True True; K G K = -G: False
+J_B = L8.C: J_B^2 = 1: True; J_B L8 J_B^-1 = -L8: True; J_B G J_B^-1 = -G: True; J_B R8 J_B^-1 = -R8: True
+J_B|Kern: {{0, 1}, {1, 0}}; C|Kern: {{1, 0}, {0, -1}}
+X_T = exp(pi/3 G).C: X_T^2 = 1: True; X_T G X_T^-1 = -G: True; X_T L8 X_T^-1 = -L8: True
+Spektrum L8.G auf S: {3/2, 3/2, -1/2 x6 (Bruchdarstellung wie oben, Vorzeichen -(1/2))}; R8.G auf S: {3/2, 3/2, 1/2 x6}
+T M_L T^-1 = M_L / = M_R / = -M_R fuer T in {C, K, J_B, X_T}: {{True, False, False}, {True, False, False}, {True, False, False}, {True, False, False}}
+Ende k629b.
+
+--- Rueckgabewert und Warnungen getrennt ---
+Rueckgabewert: Out[1]= Null
+Warnung: Symbol::undefined2: Global symbols (Lmat, Rmat, L8, R8, G, Cm, Km, JB, ..., T, ML, MR, XT) are undefined  -> betrifft nur lokale Namen/Beschreibung des Statikcheckers (Symbole werden vor Gebrauch gesetzt), keine Auswirkung.
+Warnung: General::messages: Messages were generated which may indicate errors (Folgemeldung zu obigem undefined2).

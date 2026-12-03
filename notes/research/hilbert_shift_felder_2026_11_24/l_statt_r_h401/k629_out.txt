@@ -1,0 +1,204 @@
+==============================================================================================================
+H401 (k629): L statt R?  Python (numpy), Sedenionen 16-dim, S = Kern + 3 Richtungsebenen
+==============================================================================================================
+Vorpruefung: auf Richtungen max|L8-2G| = 0.0e+00, max|R8+2G| = 0.0e+00; Kern: L8 = R8 (max Diff 0.0e+00)
+G|Kern = -3/2 L8|Kern: True; G|Richtungen = +1/2 L8: True
+Jc (H290: (a,b)->(-b,a)) gegen L8: Kern Jc=L8: True; Richtungen Jc=-L8: True, Jc=+L8: False; G = -i/2 auf C^7 (=-Jc/2 ?): True, Kern -3i/2: True
+[L8,R8] auf ganz S16: max|L8R8-R8L8| = 0.00e+00; Test S(t) L(e_i) S(-t) = L(u_t(e_i)) (H327a) fuer i=1, t=0.4: True; S R(e_1) S^-1 = R(u_t(e_1)): False  (D_theta ist mit L gebaut)
+
+##### TEIL A (blind): komplexe Strukturen J auf S, J^2=-1, [J,G]=0; Ablesung H = J G und -J G #####
+
+--- Lage N keine Gerade (e1,e2,e4) ---
+  L(e8): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [-0.5, -0.5, -0.5, 1.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+      -JG: EW [-1.5, 0.5, 0.5, 0.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+  R(e8): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+  Jc (H290-Struktur): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+  i_H295 := L(e8) (dasselbe i, C-linear, Phase = Algebra): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [-0.5, -0.5, -0.5, 1.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+      -JG: EW [-1.5, 0.5, 0.5, 0.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+  i_H295' := R(e8) (dasselbe i, C-linear, R/R): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+  i_H293 := -2G (antilinear): |J^2+1|max = 8.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: False, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 4.5], Spur +6.0000 (komplex), Typ Verh.+9.0000
+      -JG: EW [-4.5, -0.5, -0.5, -0.5], Spur -6.0000 (komplex), Typ Verh.+9.0000
+  i_H293' := +2G: |J^2+1|max = 8.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: False, [J,G]=0: True
+      +JG: EW [-4.5, -0.5, -0.5, -0.5], Spur -6.0000 (komplex), Typ Verh.+9.0000
+      -JG: EW [0.5, 0.5, 0.5, 4.5], Spur +6.0000 (komplex), Typ Verh.+9.0000
+  Polarteil G/|G|: |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+  Familie J(a,b) = polar(aL + bR) (stichprobenhaft; |a|=|b| ist singulaer: aL+bR verschwindet dann auf Kern oder Richtungen, ausgelassen):
+    (a,b) = (+1.000,+0.000): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    (a,b) = (+0.000,+1.000): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. -1*L; JG EW [0.5, 0.5, 0.5, 1.5] Typ (3,1^3)
+    (a,b) = (+1.000,+0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    (a,b) = (+1.000,-0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    (a,b) = (-1.000,+0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. -1*L; JG EW [-1.5, 0.5, 0.5, 0.5] Typ (3,-1^3)
+    (a,b) = (-1.000,-0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. -1*L; JG EW [-1.5, 0.5, 0.5, 0.5] Typ (3,-1^3)
+    (a,b) = (+0.001,+0.299): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. -1*L; JG EW [0.5, 0.5, 0.5, 1.5] Typ (3,1^3)
+    (a,b) = (-0.274,-0.891): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. +1*L; JG EW [-1.5, -0.5, -0.5, -0.5] Typ (3,1^3)
+    (a,b) = (-0.455,-0.992): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. +1*L; JG EW [-1.5, -0.5, -0.5, -0.5] Typ (3,1^3)
+    (a,b) = (+0.060,+1.340): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. -1*L; JG EW [0.5, 0.5, 0.5, 1.5] Typ (3,1^3)
+    (a,b) = (-0.492,-0.620): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. +1*L; JG EW [-1.5, -0.5, -0.5, -0.5] Typ (3,1^3)
+    (a,b) = (+0.490,+0.357): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    Zusammenfassung (Kernvorzeichen*L, Richtungsvorzeichen*L, Typ): {(1, 1, '(3,-1^3)'): 4, (1, -1, '(3,1^3)'): 3, (-1, -1, '(3,-1^3)'): 2, (-1, 1, '(3,1^3)'): 3}  (die Familie kollabiert auf vier Vorzeichenwahlen, da L=R auf Kern, L=-R auf Richtungen)
+  Ebenen-gemischte J (Kern=L=R; Ebene k: L oder R), J G Typ:
+    Ebenen LLL: J^2=-1 True, [J,G]=0 True, JG Typ (3,-1^3)
+    Ebenen LLR: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen LRL: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen LRR: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RLL: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RLR: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RRL: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RRR: J^2=-1 True, [J,G]=0 True, JG Typ (3,1^3)
+
+--- Lage G Gerade (e1,e2,e3) ---
+  L(e8): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [-0.5, -0.5, -0.5, 1.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+      -JG: EW [-1.5, 0.5, 0.5, 0.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+  R(e8): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+  Jc (H290-Struktur): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+  i_H295 := L(e8) (dasselbe i, C-linear, Phase = Algebra): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [-0.5, -0.5, -0.5, 1.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+      -JG: EW [-1.5, 0.5, 0.5, 0.5], Spur +0.0000 (komplex), Typ (3,-1^3)
+  i_H295' := R(e8) (dasselbe i, C-linear, R/R): |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+  i_H293 := -2G (antilinear): |J^2+1|max = 8.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: False, [J,G]=0: True
+      +JG: EW [0.5, 0.5, 0.5, 4.5], Spur +6.0000 (komplex), Typ Verh.+9.0000
+      -JG: EW [-4.5, -0.5, -0.5, -0.5], Spur -6.0000 (komplex), Typ Verh.+9.0000
+  i_H293' := +2G: |J^2+1|max = 8.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: False, [J,G]=0: True
+      +JG: EW [-4.5, -0.5, -0.5, -0.5], Spur -6.0000 (komplex), Typ Verh.+9.0000
+      -JG: EW [0.5, 0.5, 0.5, 4.5], Spur +6.0000 (komplex), Typ Verh.+9.0000
+  Polarteil G/|G|: |J^2+1|max = 0.0e+00, |[J,G]|max = 0.0e+00, Leck aus S = 0.0e+00 -> J^2=-1: True, [J,G]=0: True
+      +JG: EW [-1.5, -0.5, -0.5, -0.5], Spur -3.0000 (komplex), Typ (3,1^3)
+      -JG: EW [0.5, 0.5, 0.5, 1.5], Spur +3.0000 (komplex), Typ (3,1^3)
+  Familie J(a,b) = polar(aL + bR) (stichprobenhaft; |a|=|b| ist singulaer: aL+bR verschwindet dann auf Kern oder Richtungen, ausgelassen):
+    (a,b) = (+1.000,+0.000): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    (a,b) = (+0.000,+1.000): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. -1*L; JG EW [0.5, 0.5, 0.5, 1.5] Typ (3,1^3)
+    (a,b) = (+1.000,+0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    (a,b) = (+1.000,-0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    (a,b) = (-1.000,+0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. -1*L; JG EW [-1.5, 0.5, 0.5, 0.5] Typ (3,-1^3)
+    (a,b) = (-1.000,-0.500): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. -1*L; JG EW [-1.5, 0.5, 0.5, 0.5] Typ (3,-1^3)
+    (a,b) = (+0.001,+0.299): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. -1*L; JG EW [0.5, 0.5, 0.5, 1.5] Typ (3,1^3)
+    (a,b) = (-0.274,-0.891): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. +1*L; JG EW [-1.5, -0.5, -0.5, -0.5] Typ (3,1^3)
+    (a,b) = (-0.455,-0.992): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. +1*L; JG EW [-1.5, -0.5, -0.5, -0.5] Typ (3,1^3)
+    (a,b) = (+0.060,+1.340): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. -1*L; JG EW [0.5, 0.5, 0.5, 1.5] Typ (3,1^3)
+    (a,b) = (-0.492,-0.620): J^2=-1 True, [J,G]=0 True; Kern-Vorz. -1*L, Richt.-Vorz. +1*L; JG EW [-1.5, -0.5, -0.5, -0.5] Typ (3,1^3)
+    (a,b) = (+0.490,+0.357): J^2=-1 True, [J,G]=0 True; Kern-Vorz. +1*L, Richt.-Vorz. +1*L; JG EW [-0.5, -0.5, -0.5, 1.5] Typ (3,-1^3)
+    Zusammenfassung (Kernvorzeichen*L, Richtungsvorzeichen*L, Typ): {(1, 1, '(3,-1^3)'): 4, (1, -1, '(3,1^3)'): 3, (-1, -1, '(3,-1^3)'): 2, (-1, 1, '(3,1^3)'): 3}  (die Familie kollabiert auf vier Vorzeichenwahlen, da L=R auf Kern, L=-R auf Richtungen)
+  Ebenen-gemischte J (Kern=L=R; Ebene k: L oder R), J G Typ:
+    Ebenen LLL: J^2=-1 True, [J,G]=0 True, JG Typ (3,-1^3)
+    Ebenen LLR: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen LRL: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen LRR: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RLL: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RLR: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RRL: J^2=-1 True, [J,G]=0 True, JG Typ anders
+    Ebenen RRR: J^2=-1 True, [J,G]=0 True, JG Typ (3,1^3)
+
+
+##### TEIL B (blind): Kantenstroeme H293/H295, Pruefgleichung, sigma, Woerterbuch ##### 
+B1: loesende sigma (Rest=0, lambda>0) bei delta = pi/12, ueber alle 48 Faelle je Lage (6 Reihenfolgen x 8 Vorzeichen). Phase = exp(delta*Iph), Algebra-i = I2.
+  Lage N (e1,e2,e4): Phase L(e8), Algebra L(e8) [C-linear (gleiches i fuer Phase und Algebra)]: {'[1]': 48}
+  Lage N (e1,e2,e4): Phase L(e8), Algebra R(e8) [antilinear/gemischt]: {'[-1]': 48}
+  Lage N (e1,e2,e4): Phase L(e8), Algebra +2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[1]': 48}
+  Lage N (e1,e2,e4): Phase L(e8), Algebra -2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[-1]': 48}
+  Lage N (e1,e2,e4): Phase R(e8), Algebra L(e8) [antilinear/gemischt]: {'[-1]': 48}
+  Lage N (e1,e2,e4): Phase R(e8), Algebra R(e8) [C-linear (gleiches i fuer Phase und Algebra)]: {'[1]': 48}
+  Lage N (e1,e2,e4): Phase R(e8), Algebra +2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[-1]': 48}
+  Lage N (e1,e2,e4): Phase R(e8), Algebra -2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[1]': 48}
+  Lage G (e1,e2,e3): Phase L(e8), Algebra L(e8) [C-linear (gleiches i fuer Phase und Algebra)]: {'[-1]': 48}
+  Lage G (e1,e2,e3): Phase L(e8), Algebra R(e8) [antilinear/gemischt]: {'[1]': 48}
+  Lage G (e1,e2,e3): Phase L(e8), Algebra +2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[-1]': 48}
+  Lage G (e1,e2,e3): Phase L(e8), Algebra -2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[1]': 48}
+  Lage G (e1,e2,e3): Phase R(e8), Algebra L(e8) [antilinear/gemischt]: {'[1]': 48}
+  Lage G (e1,e2,e3): Phase R(e8), Algebra R(e8) [C-linear (gleiches i fuer Phase und Algebra)]: {'[-1]': 48}
+  Lage G (e1,e2,e3): Phase R(e8), Algebra +2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[1]': 48}
+  Lage G (e1,e2,e3): Phase R(e8), Algebra -2G [i = +-2G (H293, nur auf Richtungen i^2=-1)]: {'[-1]': 48}
+
+B2: Pruefgleichung ueber delta (Lage N, Fall e1,e2,e4 positiv): relativer Rest^2, lambda, Vergleich cos^2(6 delta), 2 sin(6 delta); fuer sigma=+1 und -1
+  Lage N:
+    Phase L(e8)/Alg L(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = +2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = +2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase L(e8)/Alg L(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = +1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = +1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase L(e8)/Alg L(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = +1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = +1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase R(e8)/Alg R(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = +2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = +2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase R(e8)/Alg R(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = +1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = +1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase R(e8)/Alg R(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = +1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = +1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase L(e8)/Alg R(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = -2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = -2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase L(e8)/Alg R(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = -1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = -1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase L(e8)/Alg R(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = -1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = -1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase R(e8)/Alg L(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = -2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = -2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase R(e8)/Alg L(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = -1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = -1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase R(e8)/Alg L(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = -1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = -1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase L(e8)/Alg +2G, delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = +2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = +2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase L(e8)/Alg +2G, delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = +1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = +1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase L(e8)/Alg +2G, delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = +1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = +1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase R(e8)/Alg +2G, delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = -2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = -2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase R(e8)/Alg +2G, delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = -1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = -1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase R(e8)/Alg +2G, delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = -1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = -1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+  Lage G:
+    Phase L(e8)/Alg L(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = -2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = -2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase L(e8)/Alg L(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = -1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = -1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase L(e8)/Alg L(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = -1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = -1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase R(e8)/Alg R(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = -2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = -2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase R(e8)/Alg R(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = -1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = -1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase R(e8)/Alg R(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = -1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = -1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase L(e8)/Alg R(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = +2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = +2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase L(e8)/Alg R(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = +1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = +1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase L(e8)/Alg R(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = +1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = +1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase R(e8)/Alg L(e8), delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = +2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = +2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase R(e8)/Alg L(e8), delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = +1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = +1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase R(e8)/Alg L(e8), delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = +1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = +1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase L(e8)/Alg +2G, delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = -2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = -2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase L(e8)/Alg +2G, delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = -1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = -1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase L(e8)/Alg +2G, delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = -1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = -1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+    Phase R(e8)/Alg +2G, delta = 0.2618: sigma=+1: Rest^2 = 0.000000, lambda = +2.000000, sigma*lambda = +2.000000 | sigma=-1: Rest^2 = 0.000000, lambda = -2.000000, sigma*lambda = +2.000000   [cos^2 6d = 0.000000, 2 sin 6d = +2.000000]
+    Phase R(e8)/Alg +2G, delta = 0.2000: sigma=+1: Rest^2 = 0.131303, lambda = +1.864078, sigma*lambda = +1.864078 | sigma=-1: Rest^2 = 0.131303, lambda = -1.864078, sigma*lambda = +1.864078   [cos^2 6d = 0.131303, 2 sin 6d = +1.864078]
+    Phase R(e8)/Alg +2G, delta = 0.3700: sigma=+1: Rest^2 = 0.365483, lambda = +1.593131, sigma*lambda = +1.593131 | sigma=-1: Rest^2 = 0.365483, lambda = -1.593131, sigma*lambda = +1.593131   [cos^2 6d = 0.365483, 2 sin 6d = +1.593131]
+
+B3: Verhaeltnis Kern : Richtung der Ablesung J G (aus Teil A) und Phasen unter exp(delta J): Kern/Richtungsdrehung
+  J = L(e8): JG auf Kern +1.5000, auf Richtung -0.5000, Verhaeltnis Kern:Richtung = -3.0000; exp(d J) dreht e0->e8 um +d, e1->e9 um -d  (exp(delta L): u(phi)->u(phi-delta) (k512), R: +delta)
+  J = R(e8): JG auf Kern +1.5000, auf Richtung +0.5000, Verhaeltnis Kern:Richtung = +3.0000; exp(d J) dreht e0->e8 um +d, e1->e9 um +d  (exp(delta L): u(phi)->u(phi-delta) (k512), R: +delta)
+
+
+##### TEIL C (blind): C, K, T1 = X_T, J_B auf der L- und R-Ablesung #####
+C16 = diag(1^8,-1^8): Automorphismus der Sedenionen: True; K (volle Konjugation) Antiautomorphismus K(xy)=K(y)K(x): True
+C L8 C = -L8: True; C R8 C = -R8: True; C G C = -G: True
+K L8 K = R(xbar=-e8) = -R8: True; K R8 K = -L8: True; K G K = L8 + R8/2 (= -G'?): True;  K G K = -G: False  (K tauscht L und R, aber G nicht -> -G)
+X_T = S(pi/3) C: X_T^2 = 1: True; X_T G X_T^-1 = -G: True; X_T L8 X_T^-1 = -L8: True; X_T R8 X_T^-1 = -R8: True
+J_B = L8 C: J_B^2 = +1: True; J_B L8 J_B^-1 = -L8: True, = +L8: False, = -R8: False, = +R8: False; J_B G J_B^-1 = -G: True
+  Kern: J_B|K = sigma_x (45 Grad-Spiegelung): True, C|K = diag(1,-1) (0 Grad): True, X_T|K = ? [[0.0, -1.0], [-1.0, -0.0]]
+
+C-Wirkung auf die Ablesungen M_L = L8 G und M_R = R8 G (16x16) und deren Einschraenkung auf S (Lage N):
+  C: T M_L T^-1: auf S Spektrum/Typ ([-0.5, -0.5, -0.5, 1.5], '(3,-1^3)'), gleich +-M_L: ['='], gleich +-M_R: []; T M_R T^-1: ([0.5, 0.5, 0.5, 1.5], '(3,1^3)'), gleich +-M_R: ['='], +-M_L: []
+  K: T M_L T^-1: auf S Spektrum/Typ ([-0.5, -0.5, -0.5, 1.5], '(3,-1^3)'), gleich +-M_L: ['='], gleich +-M_R: []; T M_R T^-1: ([0.5, 0.5, 0.5, 1.5], '(3,1^3)'), gleich +-M_R: ['='], +-M_L: []
+  X_T: T M_L T^-1: auf S Spektrum/Typ ([-0.5, -0.5, -0.5, 1.5], '(3,-1^3)'), gleich +-M_L: ['='], gleich +-M_R: []; T M_R T^-1: ([0.5, 0.5, 0.5, 1.5], '(3,1^3)'), gleich +-M_R: ['='], +-M_L: []
+  J_B: T M_L T^-1: auf S Spektrum/Typ ([-0.5, -0.5, -0.5, 1.5], '(3,-1^3)'), gleich +-M_L: ['='], gleich +-M_R: []; T M_R T^-1: ([0.5, 0.5, 0.5, 1.5], '(3,1^3)'), gleich +-M_R: ['='], +-M_L: []
+  J_B C = L8: T M_L T^-1: auf S Spektrum/Typ ([-0.5, -0.5, -0.5, 1.5], '(3,-1^3)'), gleich +-M_L: ['='], gleich +-M_R: []; T M_R T^-1: ([0.5, 0.5, 0.5, 1.5], '(3,1^3)'), gleich +-M_R: ['='], +-M_L: []
+  Spektren M_L, M_R auf S: ([-0.5, -0.5, -0.5, 1.5], '(3,-1^3)') ([0.5, 0.5, 0.5, 1.5], '(3,1^3)') ; -M_L, -M_R: ([-1.5, 0.5, 0.5, 0.5], '(3,-1^3)') ([-1.5, -0.5, -0.5, -0.5], '(3,1^3)')
+  Gibt es eine orthogonale Aehnlichkeit M_L ~ M_R auf S? (Spektren verschieden, also nein; gleiche Typen nur fuer -M_R ~ ... : (3,-1^3) vs (3,1^3) )
+Hilfsoperator T_d = C auf Richtungen, 1 auf Kern ({e0,e8} fest): T_d L8 T_d = ? -R8 auf Richtungen und -L8 auf Kern?: nicht Automorphismus; Test T_d L8 T_d = R8 auf S(N): True
+Kern-Winkel: L=R auf dem Kern; J_B|K = sigma_x (45 Grad), C|K = diag(1,-1) (0 Grad); der Tausch L<->R aendert den Kern nicht (nur die Richtungen: L8=-R8 dort).
+T1 aus H322: im Repo als X_T = S(pi/3) C (v5-r04.10 (a), k550) auffindbar; hier so verwendet.  Hand von D_theta (H345): D_theta = d0 + sum L(u_theta e_i) d_i + L(e8) d_8, also mit L gebaut (Konstruktion), S(t)L(e_i)S(-t) = L(u_t e_i) (siehe oben).
+
+
+##### TEIL D: Tabelle J x (Bestand | C-linear | Lesart A/B | Typ | Bezug) #####
+Zusatz: Jc = R(e8) auf ganz S16? True (H290-Struktur i=e8 mit (a,b)->(-b,a) ist als Operator R(e8), nicht L(e8)); T_d G T_d = -G auf S(N)? False; T_d (L G) T_d = R G auf S(N)? False, = -R G? False
+| J | im Bestand? | C-linear (gleiches i fuer Phase+Algebra, sigma) | Lesart (Verh. Kern:Richtung) | Typ (+JG / -JG) | Bezug |
+|---|---|---|---|---|---|
+| L(e8) | ja: H267 T1 (G=-3/2 L8 Kern, +1/2 L8 Richtungen), H288, D_theta mit L gebaut (H327a numerisch) | ja, Paar L/L: sigma N {'[1]': 48}, G {'[-1]': 48} | A, -3 | (3,-1^3) | S5/H345: Hand von D_theta = L; Z2: C, X_T, J_B vertauschen mit L-Ablesung (C L C = -L) |
+| R(e8) | G enthaelt R8; als Ablesung-J nicht als eigener Bau | ja, Paar R/R: sigma N {'[1]': 48}, G {'[-1]': 48} (gleiche Loesung wie L/L) | B, +3 | (3,1^3) | S(t)R(e_i)S(-t) != R(u_t e_i); K tauscht L8 <-> -R8 |
+| Jc (H290: e8=i, (a,b)->(-b,a)) | ja (H290) als Operator = R(e8) auf S | = R/R | B, +3 | (3,1^3) | G = -i/2 auf C^7, -3i/2 Kern mit diesem i |
+| -2G (H293) | ja, auf Kern J^2=-9 (nur Richtungen J^2=-1) | gemischt/antilinear: Phase L, Alg -2G: N {'[-1]': 48} | Verh. +9 (JG) | Verh.+9.0000 | i^2=-1 nur auf Richtungen |
+| Polarteil G/|G| | abgeleitet, = -L8 Kern, +L8 Richtungen | nicht eines der beiden Paare | Kern/Richtung +3 mit Vorz. (-3/2:-1/2) | (3,1^3) | J_polar G = -G^2/|G| negativ semidefinit |
+Ende k629.
