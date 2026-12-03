@@ -1,0 +1,45 @@
+k606 (H378), Wolfram-Cloud-Kern, 03.12.2026. Lauf 1 (exakt, 20 Stellen, alles in einem Aufruf) brach an der 60-s-Grenze ab, ohne Ausgabe.
+Warnung in jedem Aufruf (nur lokale Namen, kein Fehler): Symbol::undefined2: Global symbols "T, Lm, Rm, Gm, J, LR, ..." are undefined.
+
+== Aufruf 0 (exakt) ==
+Lage: Geraden (Fano) = {{1, 2, 3}, {1, 4, 5}, {1, 6, 7}, {2, 4, 6}, {2, 5, 7}, {3, 4, 7}, {3, 5, 6}}
+Anzahl Konfigurationen (N), (G) = {1344, 336}
+A symbolisch, eine Konfiguration je Lage: sigma*lambda(d), Rest^2(d) = {{2*Sin[6*d], Cos[6*d]^2}, {-2*Sin[6*d], Cos[6*d]^2}}
+
+== Aufruf 1 (Maschinengenauigkeit, Laufzeit 4,0 s) ==
+A (N), delta = pi/12 - phi (Im): Tally {sigma*lambda, Rest^2} = {{{1.9438753084, 0.055337196400000004}, 1344}}
+A (N), delta = pi/6 - phi (Re, Daten): Tally {sigma*lambda, Rest^2} = {{{0.4704771891, 0.9446628036}, 1344}}
+A (N), delta = pi/6 + phi (Re, verworfen): Tally {sigma*lambda, Rest^2} = {{{-0.4704771891, 0.9446628036}, 1344}}
+A (G), delta = pi/12 - phi (Im): Tally {sigma*lambda, Rest^2} = {{{-1.9438753084, 0.055337196400000004}, 336}}
+A (G), delta = pi/6 - phi (Re, Daten): Tally {sigma*lambda, Rest^2} = {{{-0.4704771891, 0.9446628036}, 336}}
+A (G), delta = pi/6 + phi (Re, verworfen): Tally {sigma*lambda, Rest^2} = {{{0.4704771891, 0.9446628036}, 336}}
+A Vergleich 2 sin 6 delta bei {pi/12 - phi, pi/6 - phi, pi/6 + phi} = {1.9438753083792324, 0.47047718911074177, -0.47047718911073955}
+A cos^2 6 delta dort = {0.055337196368386035, 0.9446628036316137, 0.9446628036316144}
+
+== Aufruf 2 ==
+B Lage (N), phi in {0.01, 0.06}: Tally {Regel bei pi/6 - phi, Regel bei pi/6 + phi} ueber Konfigurationen x phi = {{{True, False}, 1152}}
+B Lage (N), phi in {-0.06, -0.01}: Tally {Regel bei pi/6 - phi, Regel bei pi/6 + phi} ueber Konfigurationen x phi = {{{False, True}, 1152}}
+B Lage (G), phi in {0.01, 0.06}: Tally {Regel bei pi/6 - phi, Regel bei pi/6 + phi} ueber Konfigurationen x phi = {{{True, False}, 288}}
+B Lage (G), phi in {-0.06, -0.01}: Tally {Regel bei pi/6 - phi, Regel bei pi/6 + phi} ueber Konfigurationen x phi = {{{False, True}, 288}}
+C Anteil des Kreises mit (sin 6 delta > 0) == (b^2 >= 0) = 0.5
+C Anteil b^2 >= 0, Anteil sin 6 delta > 0 = {0.5, 0.5}
+C b^2 gerade in delta: max |b2(d) - b2(-d)| = 1.3322676295501878*^-15
+C Uebereinstimmung je 60-Grad-Abschnitt (0-60, 60-120, ..., 300-360) = {1., 0., 1., 0., 1., 0.}
+C Wechselstellen von b^2 >= 0 in Grad = {Round[(180*List)/Pi, 0.5], 30., 90., 150., 210., 270., 330.}
+   [erstes Element ist ein Artefakt: Position[.., Except[0]] trifft auch den Kopf List; in Aufruf 3 mit Ebene {1} wiederholt]
+C Kontrolle b^2 bei 30, 60, 90 Grad = {0.75, 0.5000000000000001, 0.75}
+   [falsch: exakte Eingabe, SortBy[.., Abs] ordnet exakte Ausdruecke kanonisch statt numerisch; in Aufruf 3 mit numerischer Eingabe wiederholt. Das Gitter war numerisch, die Anteile oben sind davon nicht betroffen.]
+D sigma*lambda bei pi/6 - phi, 6 Bijektionen, (N) erste Konfiguration = {0.4704771891107389, 0.4704771891107389, 0.4704771891107389, 0.4704771891107389, 0.4704771891107389, 0.4704771891107389}
+D dasselbe (G) = {-0.4704771891107389, -0.4704771891107389, -0.4704771891107389, -0.4704771891107389, -0.4704771891107389, -0.4704771891107389}
+
+== Aufruf 3 (Kontrollen) ==
+C Wechselstellen von b^2 >= 0 in Grad = {Round[--------, 0.5], 30., 90., 150., 210., 270., 330.}   (erstes Element weiterhin Kopf-Artefakt)
+C Kontrolle b^2 bei 30, 60, 90 Grad (numerische Eingabe) = {0, -0.25, 0}
+C Kontrolle gegen cos d (cos d - Sqrt[3] sin d)/2 auf [-30, 30] Grad: max Abweichung = 0.75
+   [die H173-Formel gehoert zur festen Zuordnung der Eigenwerte, k370 sortiert nach |l|; beide verglichen in Aufruf 4]
+C Kontrolle: b^2 bei 30 - phi und 30 + phi Grad = {0.035022, -0.0334564}
+
+== Aufruf 4 (H173-Formel, feste Zuordnung) ==
+C' H173-Formel b^2 = cos d (cos d - Sqrt3 sin d)/2 (feste Zuordnung): Anteil b^2 >= 0 = 0.666667; Wechselstellen in Grad = {[Artefakt], 30., 90., 210., 270.}
+C' Anteil Uebereinstimmung mit sin 6 d > 0 = 0.5; je 30-Grad-Abschnitt = {1., 1., 0., 0., 1., 0., 1., 1., 0., 0., 1., 0.}
+C' Uebereinstimmung auf [0, 60] Grad = 1.

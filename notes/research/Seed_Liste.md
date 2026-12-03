@@ -41,7 +41,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | S8 | ℂ-lineares Wörterbuch | H295, H342 |
 | S9 | S1 aus H125 (J_CKM > 0 ⇔ sin δ_PMNS < 0) | H125 |
 | S10 | Der Strom c·z bleibt beim Spalten (HC) im Mittel erhalten | H359: daraus folgen die Gewichte (1 ± mz)/2, die Bornsche Regel und die Fassung „wie die Tiefe“; vorher „Gewichte des HC“ (H345) |
-| S11 | N̂ reell aus den Brannen-Wurzeln gebaut | H173; legt mit S3 den Zweig π/6 − φ fest (H245); zu prüfen, ob es mit S4 zusammenfällt |
+| S11 | N̂ reell aus den Brannen-Wurzeln gebaut | H173; legt mit S3 den Zweig π/6 − φ fest (H245); fällt nicht mit S4 zusammen (H378: die Lage kürzt sich aus jedem Sektorvergleich heraus) |
 
 ## Änderungen
 
@@ -81,6 +81,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 02.12.2026, H375 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. G als Masse in der H270-Gleichung gibt eine Wand, deren Nullmoden den Kern (Rate 3/2) von den Richtungen (Rate ½) trennen; im Wandbild aus H374 entfällt damit „Wandform φ⁴“, neu ist „Masse G wechselt längs e₈ das Vorzeichen“; „M liest die Rapidität“ bleibt.
 - 02.12.2026, H376 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. Ein Wandpaar mit G-Masse trägt Kern- und Richtungsmode in einer Konfiguration (Abstandsexponenten 3 : 1); im Wandbild werden „Kink und Antikink vergleichen“ und „Vorzeichenwechsel“ zu „zwei Vorzeichenwechsel“ zusammengelegt (Umbenennung). Kein ausgezeichneter Abstand im Korridor; β = η bleibt.
 - 02.12.2026, H377 (widerlegt): Zahl gleich. Kein Eintrag fällt weg. Mit Querimpuls ist der x₈-Fluss der Wandgleichung im Kernblock ein Schub mit T² = m² + p²; null nur bei p = ± i m, und dort fallen Kern- und Richtungsrate auf ½ zusammen (η = 0). η = ½ ln 3 gibt es nur bei T² > 0 (Lesungen ½ oder 1/√3). β = η bleibt gesetzt und ist mit dem Fluss der Gleichung unvereinbar. [Ergebnis H377](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/null_lesart_h377/Ergebnis_H377.md)
+- 03.12.2026, H378 (trägt teilweise): Zahl gleich. Kein Eintrag fällt weg. S11 und S4 sind verschieden: Im Feldbild aus H293/H295 gilt in beiden Sektoren σ·λ = 2ℓ sin 6δ, die Lage ℓ fällt aus jedem Vergleich der Sektoren heraus. Den Re-Zweig π/6 − |φ| wählt erst die neue Regel „gleiche Orientierung der Flavor-Algebra in beiden Sektoren“; sie deckt sich mit b² ≥ 0 auf [0°, 60°], global nur zu 50 % (sin 6δ ungerade, b² gerade). [Ergebnis H378](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/zweig_lage_h378/Ergebnis_H378.md)
 
 ## Gestrichene Einträge
 

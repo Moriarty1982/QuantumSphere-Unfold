@@ -1,0 +1,54 @@
+Lagen: 7 Geraden; N: 28 Tripel -> 1344 Konfigurationen; G: 7 Tripel -> 336 Konfigurationen
+
+=== A: Tally von sigma*lambda und Rest^2 je Lage, alle Konfigurationen ===
+
+delta = pi/12 - phi = 0.2222220471; 2 sin 6 delta = +1.9438753084; cos^2 6 delta = 0.0553371964
+  Lage N (1344 Konf.): sigma*lambda-Tally {1.9438753: 1344}; Rest^2-Tally {0.0553372: 1344}
+     max|sigma*lambda - (+1)*2 sin 6d| = 8.88e-16; max|Rest^2 - cos^2 6d| = 8.47e-16
+  Lage G (336 Konf.): sigma*lambda-Tally {-1.9438753: 336}; Rest^2-Tally {0.0553372: 336}
+     max|sigma*lambda - (-1)*2 sin 6d| = 8.88e-16; max|Rest^2 - cos^2 6d| = 8.47e-16
+
+delta = pi/6 - phi = 0.4840214349; 2 sin 6 delta = +0.4704771891; cos^2 6 delta = 0.9446628036
+  Lage N (1344 Konf.): sigma*lambda-Tally {0.4704772: 1344}; Rest^2-Tally {0.9446628: 1344}
+     max|sigma*lambda - (+1)*2 sin 6d| = 2.89e-15; max|Rest^2 - cos^2 6d| = 7.77e-16
+  Lage G (336 Konf.): sigma*lambda-Tally {-0.4704772: 336}; Rest^2-Tally {0.9446628: 336}
+     max|sigma*lambda - (-1)*2 sin 6d| = 2.89e-15; max|Rest^2 - cos^2 6d| = 7.77e-16
+
+delta = pi/6 + phi = 0.5631761163; 2 sin 6 delta = -0.4704771891; cos^2 6 delta = 0.9446628036
+  Lage N (1344 Konf.): sigma*lambda-Tally {-0.4704772: 1344}; Rest^2-Tally {0.9446628: 1344}
+     max|sigma*lambda - (+1)*2 sin 6d| = 3.94e-15; max|Rest^2 - cos^2 6d| = 8.88e-16
+  Lage G (336 Konf.): sigma*lambda-Tally {0.4704772: 336}; Rest^2-Tally {0.9446628: 336}
+     max|sigma*lambda - (-1)*2 sin 6d| = 3.94e-15; max|Rest^2 - cos^2 6d| = 8.88e-16
+
+=== B: Regel sigma_Re = sigma_Im (lambda>0), direkt aus der Maschine ===
+  Lage N, phi in [0.01,0.06]: 8 Konf. x 6 phi-Werte; Regel erfuellt (True/False Zaehlung): pi/6 - phi: {True: 48}; pi/6 + phi: {False: 48}
+  Lage N, phi in [-0.06,-0.01]: 8 Konf. x 6 phi-Werte; Regel erfuellt (True/False Zaehlung): pi/6 - phi: {False: 48}; pi/6 + phi: {True: 48}
+  Lage G, phi in [0.01,0.06]: 8 Konf. x 6 phi-Werte; Regel erfuellt (True/False Zaehlung): pi/6 - phi: {True: 48}; pi/6 + phi: {False: 48}
+  Lage G, phi in [-0.06,-0.01]: 8 Konf. x 6 phi-Werte; Regel erfuellt (True/False Zaehlung): pi/6 - phi: {False: 48}; pi/6 + phi: {True: 48}
+
+=== C: Gitter delta = (j+1/2) pi/720, j=0..1439 ===
+  Anteil (sin6d>0)==(b2>=0): 720/1440 = 0.500000
+  Anteil b2>=0: 720/1440 = 0.500000; Anteil sin6d>0: 720/1440 = 0.500000
+  b2 gerade in delta (b2(2pi-d)=b2(d) auf Gitter): max Abweichung 2.36e-15; sin6d ungerade: max|s(d)+s(2pi-d)| = 8.22e-15
+  Uebereinstimmung auf [0,60 Grad]: 240/240 = 1.000000
+  Uebereinstimmung auf [60,120) Grad: 0/240 = 0.000000
+  Uebereinstimmung auf [0,180] Grad: 480/720 = 0.666667
+  Uebereinstimmung auf (180,360) Grad: 240/720 = 0.333333
+  Randpunkte (Grad, Bisektion; Uebergang):
+    30.000000  b2>=0 endet
+    90.000000  b2>=0 beginnt
+    150.000000  b2>=0 endet
+    210.000000  b2>=0 beginnt
+    270.000000  b2>=0 endet
+    330.000000  b2>=0 beginnt
+  Zum Vergleich: b2 an delta=0: 0.500000; an 30 Grad: 1.942890e-16; an 60 Grad: -2.500000e-01; an 90 Grad: -0.000000
+
+=== D: sigma*lambda bei delta = pi/6 - phi fuer alle 6 Bijektionen ===
+  Konfig N: [(1, 1), (2, 1), (4, 1)]; Konfig G: [(1, 1), (2, 1), (3, 1)]; 2 sin 6d = +0.4704771891
+  pi = (0, 1, 2): (N) sigma*lambda = +0.47047719, Rest^2 = 0.94466280;  (G) sigma*lambda = -0.47047719, Rest^2 = 0.94466280
+  pi = (0, 2, 1): (N) sigma*lambda = +0.47047719, Rest^2 = 0.94466280;  (G) sigma*lambda = -0.47047719, Rest^2 = 0.94466280
+  pi = (1, 0, 2): (N) sigma*lambda = +0.47047719, Rest^2 = 0.94466280;  (G) sigma*lambda = -0.47047719, Rest^2 = 0.94466280
+  pi = (1, 2, 0): (N) sigma*lambda = +0.47047719, Rest^2 = 0.94466280;  (G) sigma*lambda = -0.47047719, Rest^2 = 0.94466280
+  pi = (2, 0, 1): (N) sigma*lambda = +0.47047719, Rest^2 = 0.94466280;  (G) sigma*lambda = -0.47047719, Rest^2 = 0.94466280
+  pi = (2, 1, 0): (N) sigma*lambda = +0.47047719, Rest^2 = 0.94466280;  (G) sigma*lambda = -0.47047719, Rest^2 = 0.94466280
+Ende k606b.

@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026, früh · H378 (k606) · Claude-Thread „weitermachen“
+
+- Autor „weiter“ zur Weggabel nach H377: Wandbild ruht, H377 in v5-r08; auf der Karte „Erst H378: S11 gleich S4?“.
+- **H378**: Fällt S11 („N̂ reell“) mit S4 (Lage „keine Gerade“) zusammen? **Trägt teilweise, Antwort nein.** Im Feldbild H293/H295 gilt in beiden Sektoren σ·λ = 2ℓ sin 6δ (alle 1344 + 336 Konfigurationen), die Lage ℓ kürzt sich aus jedem Sektorvergleich heraus. Den Re-Zweig π/6 − |φ| wählt erst die neue Regel σ_Re = σ_Im (gleiche Orientierung der Flavor-Algebra); auf [0°, 60°] gleich b² ≥ 0, global 50 % (sin 6δ ungerade, b² gerade). Rest² im Re-Sektor 0,945. Feldbild sieht s_b nicht. Seed-Liste gleich, Vermerk bei S11 ersetzt. Gegenprobe k606b (Python) bestätigt.
+- Nächster Schritt: Runde v5-r08 mit H377 und H378.
+- Nächste freie Nummern H379, k607, Runde v5-r08.
+
 ## 02.12.2026, nachts (2) · H377 (k605) · Claude-Thread „weitermachen“
 
 - **v5-r07 gemergt** (PR #619, b241287).
