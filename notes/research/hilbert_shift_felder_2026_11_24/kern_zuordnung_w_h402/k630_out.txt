@@ -1,0 +1,175 @@
+======================================================================================================================
+H402 (k630): Kern-Zuordnung von W: Vier-Moden-Lesart (I) gegen G-Lesart (II).  Python (numpy), Sedenionen 16-dim, S = Kern + 3 Richtungsebenen (Lage N)
+======================================================================================================================
+Vorpruefung: S invariant unter L8, R8, G, C, J_B, X_T, J_L (Leck): L8 0.0e+00, R8 0.0e+00, G 0.0e+00, C 0.0e+00, J_B 0.0e+00, X_T 0.0e+00, J_L 0.0e+00, M=L8G 0.0e+00
+Kern <-> Richtungen Mischblock auf S (||P_K T P_D|| + ||P_D T P_K||): L8 0.0e+00, R8 0.0e+00, G 0.0e+00, C 0.0e+00, J_B 0.0e+00, X_T 0.0e+00, J_L 0.0e+00, M 0.0e+00
+J_B^2=1: True; X_T^2=1: True; J_L = diag(Kern +1, Richtungen -1) auf S: True; J_B|Kern = sigma_x: True; C|Kern = diag(1,-1): True; X_T|Kern = [[0.0, -1.0], [-1.0, -0.0]]; L8|Kern = [[0.0, -1.0], [1.0, 0.0]]
+
+
+##### TEIL B (nicht blind): M = L8 G auf S, invariante reelle 4-dim Teilraeume #####
+M|S symmetrisch: True; [M,G]=0 auf S: 0.0e+00; Spektrum M|S: [+1.5000, +1.5000, -0.5000, -0.5000, -0.5000, -0.5000, -0.5000, -0.5000]  (W = 2g M: [+3.0000, +3.0000, -1.0000, -1.0000, -1.0000, -1.0000, -1.0000, -1.0000] g; komplex gelesen (3,-1,-1,-1) g)
+M|Kern = [[1.5, 0.0], [0.0, 1.5]]  (3/2 auf dem ganzen Kern, zweifach); M|Richtungen = [-0.5] * 1 (-1/2, sechsfach): True
+  (e0+e8)/sqrt2 (45 Grad): M v = +1.5000 v (Rest 3.1e-16); W = 2g M: +3.0000 g  -> beide liegen im 3-Eigenraum (komplex 3g), nicht ein Zustand im 3g- und einer im -g-Raum (Lesart (I): 45 Grad = 3g-Vektor, 135 Grad = -g)
+  (e0-e8)/sqrt2 (135 Grad): M v = +1.5000 v (Rest 3.1e-16); W = 2g M: +3.0000 g  -> beide liegen im 3-Eigenraum (komplex 3g), nicht ein Zustand im 3g- und einer im -g-Raum (Lesart (I): 45 Grad = 3g-Vektor, 135 Grad = -g)
+Analytisch: Eigenraeume von M|S sind E(3/2) = Kern (dim 2) und E(-1/2) = Richtungen (dim 6). Jeder M-invariante reelle Teilraum V ist V = (V cap Kern) + (V cap Richtungen).
+  Dimension a = dim(V cap Kern): V (4-dim) hat Spektrum (3/2)^a (-1/2)^(4-a); a=1: (3,-1,-1,-1)/2 ; a=2: (3,3,-1,-1)/2 ; a=0: (-1)^4.  Also: e0 UND e8 in V  <=>  Kern in V  <=>  a=2  =>  Spektrum (3,3,-1,-1), nie (3,-1,-1,-1).
+  a=1 heisst: genau EINE Kernrichtung u = (cos phi, sin phi) (Kreis, 1-parametrig) plus ein beliebiger 3-dim Teilraum der 6 Richtungen (Grassmann Gr(3,6)); 3-Vektor = u selbst.
+Stichprobe 1 (4000 Teilraeume V = u(phi) + 3 zufaellige Richtungen): M-invariant 4000/4000 (max Leck 9.6e-16); Spektrum (3,-1,-1,-1)/2: 4000/4000 (max Abw. 1.1e-15); e0 in V: 0; e8 in V: 0; e0 und e8 zugleich: 0
+Stichprobe 2 (2000 Teilraeume V = span{e0,e8,x,y}): x,y generisch in S: M-invariant 2000/2000; x,y in den Richtungen: invariant 2000/2000, alle mit Spektrum (3,3,-1,-1)/2: 2000/2000.  Kein Fall mit (3,-1,-1,-1).
+G-Invarianz: V = span{e0, e1, e2, e4} (a=1): Leck unter G = 1.7321 (G dreht die Kernrichtung e0 nach e8 heraus); alle G-invarianten V enthalten den ganzen Kern oder keine Kernrichtung (G|Kern = 3/2 mal 90-Grad-Drehung): a in {0, 2}, also nie (3,-1,-1,-1).
+
+Gleichvektor c = (u + g1 + g2 + g3)/2 in der Basis (Kernrichtung u, drei Generationsrichtungen g1,g2,g3) = (e1,e2,e4):
+  M|V in dieser Basis = [[1.5, 0.0, 0.0, 0.0], [0.0, -0.5, 0.0, 0.0], [0.0, 0.0, -0.5, 0.0], [0.0, 0.0, 0.0, -0.5]]  (diagonal, Kernrichtung entkoppelt von den Generationen)
+  Anteil von c im 3-Eigenraum (E(3/2)): 0.2500; im -1-Eigenraum: 0.7500; <c|W|c>/g = 2 <c|M|c> = -0.0000 (Omega-Lesart: Eigenwert +3);  ||M c - lambda c|| minimal = 0.8660: c ist KEIN Eigenvektor von M.
+  Der 3-Eigenvektor von M|V ist u = (1,0,0,0) in der Basis (u,g1,g2,g3), nicht (1,1,1,1)/2.
+  Basiswechsel Hadamard H (Spalte k = Mode k aus (u,g1,g2,g3) gemischt): H^T diag(3,-1,-1,-1) H = [[0.0, 1.0, 1.0, 1.0], [1.0, 0.0, 1.0, 1.0], [1.0, 1.0, 0.0, 1.0], [1.0, 1.0, 1.0, 0.0]]  = J4 - 1: True
+  Die vier Moden (A,B,e0',e8') von Lesart (I), als Vektoren in S: Kernanteil ||P_Kern b||^2 je Mode = [0.25, 0.25, 0.25, 0.25] (statt 1 fuer e0, e8 in S); Betrag der Kernrichtung-Komponente |<u,b>| = [0.5, 0.5, 0.5, 0.5]
+  => Jede Basis aus vier Moden, in der M|V gleich c(J4-1)+d*1 ist, hat in der Kernrichtung u die Komponente +-1/2 je Mode (aus 3-Vektor gleichverteilt); e0', e8' der Lesart (I) haben dann Kerngewicht 1/4 und sind nicht die Kernvektoren e0, e8 von S.
+
+
+##### TEIL C (blind): Bruecken M + kappa K, K in {J_B, C, L8|Kern, X_T, J_L}; Operatorsuche #####
+
+--- K = J_B (nur Kern, 0 auf Richtungen): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 4.2426; ||[M+kappa K, G]|| = |kappa| * 4.2426
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 2.000e+00 bei kappa = -2.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen [(-2.0, 1), (2.0, 1)]
+    kappa = -2.0000: Eigenwerte auf V [+3.5000, -0.5000, -0.5000, -0.5000], Verhaeltnis Einzel:Dreier = -7.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -0.5000
+    kappa = +2.0000: Eigenwerte auf V [+3.5000, -0.5000, -0.5000, -0.5000], Verhaeltnis Einzel:Dreier = -7.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -0.5000
+
+--- K = J_B (natuerlich auf S): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 4.8990; ||[M+kappa K, G]|| = |kappa| * 4.8990
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 1.333e+00 bei kappa = -1.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen [(-1.0, 1), (1.0, 1)]
+    kappa = -1.0000: Eigenwerte auf V [+2.5000, +0.5000, +0.5000, +0.5000], Verhaeltnis Einzel:Dreier = 5.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -1.0000
+    kappa = +1.0000: Eigenwerte auf V [+2.5000, +0.5000, +0.5000, +0.5000], Verhaeltnis Einzel:Dreier = 5.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -1.0000
+
+--- K = C (nur Kern, 0 auf Richtungen): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 4.2426; ||[M+kappa K, G]|| = |kappa| * 4.2426
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 2.000e+00 bei kappa = -2.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen [(-2.0, 1), (2.0, 1)]
+    kappa = -2.0000: Eigenwerte auf V [+3.5000, -0.5000, -0.5000, -0.5000], Verhaeltnis Einzel:Dreier = -7.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -0.5000
+    kappa = +2.0000: Eigenwerte auf V [+3.5000, -0.5000, -0.5000, -0.5000], Verhaeltnis Einzel:Dreier = -7.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -0.5000
+
+--- K = C (natuerlich auf S): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 4.8990; ||[M+kappa K, G]|| = |kappa| * 4.8990
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 1.333e+00 bei kappa = -1.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen [(-1.0, 1), (1.0, 1)]
+    kappa = -1.0000: Eigenwerte auf V [+2.5000, +0.5000, +0.5000, +0.5000], Verhaeltnis Einzel:Dreier = 5.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -1.0000
+    kappa = +1.0000: Eigenwerte auf V [+2.5000, +0.5000, +0.5000, +0.5000], Verhaeltnis Einzel:Dreier = 5.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -1.0000
+
+--- K = L8 (nur Kern, 0 auf Richtungen): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch False, antisymmetrisch True; ||[K,G]|| auf S = 0.0000; ||[M+kappa K, G]|| = |kappa| * 0.0000
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 3.333e+00 bei kappa = +0.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen []
+
+--- K = L8 (natuerlich auf S): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch False, antisymmetrisch True; ||[K,G]|| auf S = 0.0000; ||[M+kappa K, G]|| = |kappa| * 0.0000
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 3.333e+00 bei kappa = +0.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen []
+
+--- K = X_T (nur Kern, 0 auf Richtungen): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 4.2426; ||[M+kappa K, G]|| = |kappa| * 4.2426
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 2.000e+00 bei kappa = -2.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen [(-2.0, 1), (2.0, 1)]
+    kappa = -2.0000: Eigenwerte auf V [+3.5000, -0.5000, -0.5000, -0.5000], Verhaeltnis Einzel:Dreier = -7.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -0.5000
+    kappa = +2.0000: Eigenwerte auf V [+3.5000, -0.5000, -0.5000, -0.5000], Verhaeltnis Einzel:Dreier = -7.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -0.5000
+
+--- K = X_T (natuerlich auf S): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 4.8990; ||[M+kappa K, G]|| = |kappa| * 4.8990
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 1.333e+00 bei kappa = -1.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen [(-1.0, 1), (1.0, 1)]
+    kappa = -1.0000: Eigenwerte auf V [+2.5000, +0.5000, +0.5000, +0.5000], Verhaeltnis Einzel:Dreier = 5.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -1.0000
+    kappa = +1.0000: Eigenwerte auf V [+2.5000, +0.5000, +0.5000, +0.5000], Verhaeltnis Einzel:Dreier = 5.0, Verschiebung lambda (M + kappa K + lambda 1) fuer (3,-1,-1,-1)-Typ = -1.0000
+
+--- K = J_L (nur Kern, 0 auf Richtungen): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 0.0000; ||[M+kappa K, G]|| = |kappa| * 0.0000
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 6.667e-01 bei kappa = -1.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen []
+
+--- K = J_L (natuerlich auf S): Kern<->Richtungen-Mischblock 0.0e+00; K symmetrisch True, antisymmetrisch False; ||[K,G]|| auf S = 0.0000; ||[M+kappa K, G]|| = |kappa| * 0.0000
+  Raster kappa in [-8,8], Schritt 0.0025: kleinstes Residuum zu (x,y,y,y) mit x = -3y: 2.000e+00 bei kappa = -1.0000; Treffer (<1e-6): 0
+  kappa = 0 (reines M): beste Auswahl V = Kern + W: Eigenwerte [+1.5000, +1.5000, -0.5000, -0.5000], Residuum 3.333
+  Dreier-Entartung (drei Eigenwerte gleich, x beliebig) auf V = Kern + W: kappa-Gruppen []
+
+Sonderfall J_B (natuerlich auf S) mit zusaetzlicher Verschiebung lambda (zweite freie Wahl): T = M + kappa J_B + lambda 1
+  kappa = +1: Spektrum auf S [+2.5000, +0.5000, +0.5000, +0.5000, +0.5000, -1.5000, -1.5000, -1.5000] (Kern: 3/2 +- 1 = 5/2 (45 Grad), 1/2 (135 Grad); Ebenen: -1/2 +- 1 = 1/2, -3/2 je Ebene)
+  Eigenraum zu 1/2: dim 4 (135 Grad-Kernzustand plus drei Ebenen-Vektoren)
+  V = Kern + zwei J_B=+1-Richtungsvektoren (Sonden d1,d2): invariant (Leck 7.9e-17); Spektrum [+2.5000, +0.5000, +0.5000, +0.5000]; Dreier gleich (y=+0.500), Einzel x=+2.500, x/y=+5.000 (nicht -3); mit lambda = -1.0000: [+1.5000, -0.5000, -0.5000, -0.5000] ~ (3,-1,-1,-1)/2: True
+  3-Vektor in Basis (d1', d2', e0, e8) (d' = J_B-Eigenrichtungen): Gewichte [+0.0000, +0.0000, +0.5000, +0.5000]  -> Kernanteil 1.0000, Sondengewicht 0: nicht gleich verteilt; 3-Vektor = 45 Grad-Zustand (e0+e8)/sqrt2.
+  ||[T, G]|| auf S = 4.8990 (J_B antikommutiert mit G: J_B G J_B = -G, G-Invarianz gebrochen).
+
+
+##### Operatorsuche: Polynome in G und Produkte bis Ordnung 2 aus {G, L8, R8, J_B, C, X_T} auf S #####
+Operator  | Leck aus S | Kern<->Richtungen | symm. | min. rel. Abst. zu c(J4-1)+d1 auf (d1,d2,e0,e8) | Spektr. (x,y,y,y), x=-3y auf V=Kern+W: Resid. / Treffer | Dreier-Entartung (y!=0)
+G         |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+G^2       |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   6.3333 / False | False
+G^3       |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+L8        |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+R8        |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+J_B       |   0.0e+00 |          0.0e+00 | True  |   0.8165 |   1.3333 / False | True
+C         |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | True
+X_T       |   0.0e+00 |          0.0e+00 | True  |   0.8309 |   1.3333 / False | True
+J_L       |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | False
+G.G       |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   6.3333 / False | False
+G.L8      |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   3.3333 / False | False
+G.R8      |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   4.6667 / False | False
+G.J_B     |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.0000 / False | False
+G.C       |   0.0e+00 |          0.0e+00 | True  |   0.8563 |   1.0000 / False | False
+G.X_T     |   0.0e+00 |          0.0e+00 | True  |   0.9937 |   1.0000 / False | False
+L8.G      |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   3.3333 / False | False
+L8.L8     |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   4.0000 / False | False
+L8.R8     |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | False
+L8.J_B    |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | True
+L8.C      |   0.0e+00 |          0.0e+00 | True  |   0.8165 |   1.3333 / False | True
+L8.X_T    |   0.0e+00 |          0.0e+00 | True  |   0.9682 |   1.3333 / False | True
+R8.G      |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   4.6667 / False | False
+R8.L8     |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | False
+R8.R8     |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   4.0000 / False | False
+R8.J_B    |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | True
+R8.C      |   0.0e+00 |          0.0e+00 | True  |   0.8165 |   1.3333 / False | True
+R8.X_T    |   0.0e+00 |          0.0e+00 | True  |   0.9682 |   1.3333 / False | True
+J_B.G     |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.0000 / False | False
+J_B.L8    |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | True
+J_B.R8    |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   1.3333 / False | True
+J_B.J_B   |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   4.0000 / False | False
+J_B.C     |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+J_B.X_T   |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+C.G       |   0.0e+00 |          0.0e+00 | True  |   0.8563 |   1.0000 / False | False
+C.L8      |   0.0e+00 |          0.0e+00 | True  |   0.8165 |   1.3333 / False | True
+C.R8      |   0.0e+00 |          0.0e+00 | True  |   0.8165 |   1.3333 / False | True
+C.J_B     |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+C.C       |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   4.0000 / False | False
+C.X_T     |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+X_T.G     |   0.0e+00 |          0.0e+00 | True  |   0.9937 |   1.0000 / False | False
+X_T.L8    |   0.0e+00 |          0.0e+00 | True  |   0.9682 |   1.3333 / False | True
+X_T.R8    |   0.0e+00 |          0.0e+00 | True  |   0.9682 |   1.3333 / False | True
+X_T.J_B   |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+X_T.C     |   0.0e+00 |          0.0e+00 | False |    (kein c!=0) | komplex (kein reelles Spektrum) | False
+X_T.X_T   |   0.0e+00 |          0.0e+00 | True  |    (kein c!=0) |   4.0000 / False | False
+
+Groesster Kern<->Richtungen-Block aller 45 Operatoren: 0.0e+00.  Alle erhalten den Kern (und die Richtungen): jeder erzeugte Operator, jede Linearkombination und jede Verschiebung ist blockdiagonal bezueglich Kern + Richtungen.
+Folge (analytisch): V = Kern + W (da e0, e8 in V), T|V = T|Kern + T|W blockdiagonal; die Kern-Richtungs-Eintraege der Vier-Moden-Matrix g(J4-1) in der Basis (d1,d2,e0,e8) (vier gleiche Eintraege g) sind 0.  Der einfache Eigenwert x des (3,-1,-1,-1)-Typs hat einen Eigenvektor ganz im Kern oder ganz in W; nie mit Gewicht 1/2 auf den Sonden.
+  kleinster relativer Abstand ueber alle Operatoren und (d1,d2)-Paare zu c(J4-1)+d1 (mit beliebigen Vorzeichen-Basiswahlen): 0.8165; Operatoren mit Abstand < 1e-6 (und c != 0): []; Operatoren ohne Nebendiagonale c != 0 oder antisymmetrisch (kein Beitrag): ['G', 'G^2', 'G^3', 'L8', 'R8', 'C', 'J_L', 'G.G', 'G.L8', 'G.R8', 'G.J_B', 'L8.G', 'L8.L8', 'L8.R8', 'L8.J_B', 'R8.G', 'R8.L8', 'R8.R8', 'R8.J_B', 'J_B.G', 'J_B.L8', 'J_B.R8', 'J_B.J_B', 'J_B.C', 'J_B.X_T', 'C.J_B', 'C.C', 'C.X_T', 'X_T.J_B', 'X_T.C', 'X_T.X_T']
+  Operatoren mit exaktem (3,-1,-1,-1)-Typ auf einem V = Kern + W (ohne Verschiebung): []
+  Operatoren mit Dreier-Entartung auf V = Kern + W (mit Verschiebung lambda auf den Typ bringbar): ['J_B', 'C', 'X_T', 'L8.J_B', 'L8.C', 'L8.X_T', 'R8.J_B', 'R8.C', 'R8.X_T', 'J_B.L8', 'J_B.R8', 'C.L8', 'C.R8', 'X_T.L8', 'X_T.R8']
+
+
+##### TEIL D: Tabelle Lesart/Bruecke x (e0,e8 beide drin? | Spektrum | 3-Vektor gleich verteilt? | G-invariant? | Zusatzwahl) #####
+| Lesart / Bruecke | e0, e8 beide im 4-dim Raum | Spektrum auf dem 4-dim Raum | 3-Vektor gleich verteilt auf (d1,d2,e0,e8) | G-invariant | Zusatzwahl |
+|---|---|---|---|---|---|
+| (I) Omega = g(J4-1), Moden (A,B,e0,e8) | ja (als Moden) | (3,-1,-1,-1) g | ja, (1,1,1,1)/2 | G kommt nicht vor (offen) | Psi_perp = Kern, J_B als innerer Block, w ~ (1,1), |w| = g, Diagonalen A,B = 0 (H395; Betraege gesetzt) |
+| (II) M = L8 G auf S, V = Kern + 2 Gen. | ja | (3/2,3/2,-1/2,-1/2) ~ (3,3,-1,-1) | nein (3-Raum = Kern, Sondengewicht 0) | ja: [M,G]=0; V nicht G-invariant fuer a=1 | keine |
+| (II) M, V mit (3,-1,-1,-1): a=1 | nein (nur eine Kernrichtung u) | (3/2,-1/2,-1/2,-1/2) ~ (3,-1,-1,-1) | nein (3-Vektor = u, Gewichte (0,0,1/2,1/2) bei u=45 Grad) | Operator ja, V nein | Wahl der Kernrichtung u (Kreis) und von 3 Richtungen |
+| (II) mit Hadamard-Basiswechsel (u,g1,g2,g3) -> (A,B,e0',e8') | nein (Kernanteil je Mode 1/4) | (3,-1,-1,-1) g | ja (per Konstruktion) | Operator ja, V nein | Hadamard-Basis (Moden aus Kernrichtung und 3 Generationen gemischt), u, Gen.-Richtungen |
+| M + kappa J_B (nur Kern, 0 auf Richtungen) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 2.00e+00 bei kappa=-2.000; Dreier-Entartung bei kappa=-2.000, +2.000 (x/y = -7.0, -7.0) | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | nein (||[K,G]|| = 4.243) | kappa frei, nirgends fest im Bestand |
+| M + kappa J_B (natuerlich auf S) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 1.33e+00 bei kappa=-1.000; Dreier-Entartung bei kappa=-1.000, +1.000 (x/y = 5.0, 5.0) | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | nein (||[K,G]|| = 4.899) | kappa frei, nirgends fest im Bestand |
+| M + kappa C (nur Kern, 0 auf Richtungen) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 2.00e+00 bei kappa=-2.000; Dreier-Entartung bei kappa=-2.000, +2.000 (x/y = -7.0, -7.0) | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | nein (||[K,G]|| = 4.243) | kappa frei, nirgends fest im Bestand |
+| M + kappa C (natuerlich auf S) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 1.33e+00 bei kappa=-1.000; Dreier-Entartung bei kappa=-1.000, +1.000 (x/y = 5.0, 5.0) | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | nein (||[K,G]|| = 4.899) | kappa frei, nirgends fest im Bestand |
+| M + kappa L8 (nur Kern, 0 auf Richtungen) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 3.33e+00 bei kappa=+0.000 | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | ja | kappa frei, nirgends fest im Bestand |
+| M + kappa L8 (natuerlich auf S) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 3.33e+00 bei kappa=+0.000 | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | ja | kappa frei, nirgends fest im Bestand |
+| M + kappa X_T (nur Kern, 0 auf Richtungen) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 2.00e+00 bei kappa=-2.000; Dreier-Entartung bei kappa=-2.000, +2.000 (x/y = -7.0, -7.0) | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | nein (||[K,G]|| = 4.243) | kappa frei, nirgends fest im Bestand |
+| M + kappa X_T (natuerlich auf S) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 1.33e+00 bei kappa=-1.000; Dreier-Entartung bei kappa=-1.000, +1.000 (x/y = 5.0, 5.0) | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | nein (||[K,G]|| = 4.899) | kappa frei, nirgends fest im Bestand |
+| M + kappa J_L (nur Kern, 0 auf Richtungen) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 6.67e-01 bei kappa=-1.000 | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | ja | kappa frei, nirgends fest im Bestand |
+| M + kappa J_L (natuerlich auf S) | ja (V = Kern + W) | Residuum zu (x,y,y,y),x=-3y: 2.00e+00 bei kappa=-1.000 | nein (Kern-Richtungs-Block 0, 3-Vektor in Kern oder in W) | ja | kappa frei, nirgends fest im Bestand |
+| M + J_B - 1 (kappa = 1, lambda = -1) | ja | (3/2,-1/2,-1/2,-1/2) ~ (3,-1,-1,-1) | nein (3-Vektor = Kern-45 Grad-Zustand, Sondengewicht 0) | nein (J_B antikommutiert mit G) | kappa = 1 UND Verschiebung lambda = -1 gesetzt; Sonden = J_B=+1-Richtungen |
+| Bibliothek G, G^2, G^3 und 36 Produkte aus {G,L8,R8,J_B,C,X_T} | ja (V = Kern + W) | siehe Operatorsuche | nein, nie (Kern-Richtungs-Block 0) | je nach Operator | — |
