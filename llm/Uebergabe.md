@@ -1,6 +1,6 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 03.12.2026, früh · H378 (k606) · Claude-Thread „weitermachen“
+## 03.12.2026, früh · H378–H380 (k606–k608) · Claude-Thread „weitermachen“
 
 - Autor „weiter“ zur Weggabel nach H377: Wandbild ruht, H377 in v5-r08; auf der Karte „Erst H378: S11 gleich S4?“.
 - **H378**: Fällt S11 („N̂ reell“) mit S4 (Lage „keine Gerade“) zusammen? **Trägt teilweise, Antwort nein.** Im Feldbild H293/H295 gilt in beiden Sektoren σ·λ = 2ℓ sin 6δ (alle 1344 + 336 Konfigurationen), die Lage ℓ kürzt sich aus jedem Sektorvergleich heraus. Den Re-Zweig π/6 − |φ| wählt erst die neue Regel σ_Re = σ_Im (gleiche Orientierung der Flavor-Algebra); auf [0°, 60°] gleich b² ≥ 0, global 50 % (sin 6δ ungerade, b² gerade). Rest² im Re-Sektor 0,945. Feldbild sieht s_b nicht. Seed-Liste gleich, Vermerk bei S11 ersetzt. Gegenprobe k606b (Python) bestätigt.
@@ -8,8 +8,9 @@
 - **Runde v5-r08** (H377, H378): Schicht `sec:v5-r08-flow-branch-position` in `v5-research-layers.tex`, Ordner `notes/research/v5_r08_wandfluss_zweig/`, Eintrag in `qam/editions/v5_research_notes.json`, Wiki (8 Seiten), AGENTS.md (nächste Runde v5-r09). Lokaler Bau 1769 Seiten, 0 Overfull, 0 Fehler; Guard-Linter nur „W_all“ am Wort „wall“ (5). Runde gemergt (PR #623, 02e69eb); Issues #10, #11, #17 kommentiert.
 - **Artikel auf v5-r08:** Preprint (Entwurf nach 0.8.0, 104 S.) und „One Object, Three Frames“ (Entwurf nach 1.5.0, 80 S.); H377 in Kap. β (OOTF 06-beta, Preprint 5.4), H378 bei der Lage (OOTF 04-particles, Preprint 5.10), Änderungsanhänge, Bibliografie `layerv5r08`.
 - Autor „weiter“ und Karte „H379: λ = ⅔ gleich K = ⅔?“ → **H379** (k607): **trägt teilweise.** λ = d/N (Rahmen), K = 1/(N cos²θ); in der Ebene bei 45° K = λ = 2/N für jedes N, im Simplex d ≥ 3 nicht; K = λ ⇔ θ = 45° (= Z2). Brücken (Dublettanteil der Kopien-Basis ⅔ gegen ½, 1/√2 aus H290) tragen nicht. Seed-Liste gleich.
-- PR #624 (Artikel auf v5-r08, dazu H379) wartet auf Freigabe zum Merge (keine CI für reine Artikeländerungen).
-- Nächste freie Nummern H380, k608, Runde v5-r09.
+- PR #624 (Artikel auf v5-r08, dazu H379) nach grüner CI gemergt (a41623f); Issue #17 kommentiert.
+- Autor „weiter“ und Karte „H380: Kernanteil ½ aus dem HC“ (nimmt den angehaltenen Strang „t = it“ wieder auf) → **H380** (k608, Vorab 613efd1): **trägt teilweise.** HC der Koide-Ablesung = Zeitumkehr C; K = ⅔ ⇔ Kern fair unter C (exakt). Zeitumkehrungen exp(a L8 + b R8)·C kehren alle G um, die Feldregel wählt keine; reell fair nur durch eine zweite Zeitumkehr 45° gegen C (= T1 aus H322), in der Spin-Lift-Familie mit Richtungen auf den Bäumen; Datenpunkt bräuchte b/a = 1,789. Seed-Zahl gleich. Bilanz zu Z2 in der Notiz; Empfehlung: Strang „Grund für 45°“ anhalten. H379 und H380 kommen in die Runde v5-r09.
+- Nächste freie Nummern H381, k609, Runde v5-r09.
 
 ## 02.12.2026, nachts (2) · H377 (k605) · Claude-Thread „weitermachen“
 
