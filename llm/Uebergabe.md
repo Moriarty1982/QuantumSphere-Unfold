@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## Projekterinnerung vom 03.12.2026 · Lokales LLM und QAM
+
+Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einsetzen. Es formuliert Ansätze und MML-Anfragen, MMA führt sie aus. Das Modell liest die Belege und reagiert auf CONTINUE, GUARD oder REJECT. Codex prüft anschließend Mathematik, Prämissenspuren und offene Guards und korrigiert bei Bedarf. Bei der nächsten Übergabe mitnehmen.
+
+OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
+
 ## 03.12.2026 · OP5-Anschluss der W-Erkundung
 
 - OP5 liefert eine Prüfmethode für die Kopplung zwischen Summen- und Differenzkanal. Die passenden phasenreferenzierten Messdaten fehlen. Im gleich gekoppelten Dreisondenmodell ist die notwendige Verstimmung ε=2g äquivalent zur Nullmode des geraden Sondenblocks. Die bekannte Eichrichtung und die Invarianz des Blocks erzwingen sie nicht. OP1 und OP5 bleiben offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_W_Vermittler.md)
