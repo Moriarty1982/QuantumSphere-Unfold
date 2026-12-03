@@ -1,0 +1,84 @@
+=== Teil A (nicht blind: Kontrolle der Beobachtung) ===
+H - 2g(1/2 + J_v) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+H - (-g + 4g|v><v|) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+J_v^2 - 1 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] ; J_v = [[-1/2, 1/2, sqrt(2)/2], [1/2, -1/2, sqrt(2)/2], [sqrt(2)/2, sqrt(2)/2, 0]]
+Spektrum von 1/2 + J_v: {3/2: 1, -1/2: 2}   Spektrum H: {3*g: 1, -g: 2}
+v in (s,e3): <v|s> = sqrt(2)/2 , <v|e3> = sqrt(2)/2 , <v|d> = 0  -> Winkel gegen s: 45 Grad; v = (s+e3)/sqrt2: [[0], [0], [0]]
+P12 v = v: [[0], [0], [0]] ; <v|S|v> = 0  (fair: Gewichte der S-Eigenraeume 1/2:1/2 auf der geraden Ebene: e3-Gewicht 1/2 , s-Gewicht 1/2 )
+S auf der geraden Ebene: [[1, 0], [0, -1]] ; P12 auf d: -1 (s:  1 )
+v_kappa = cos(k) s + sin(k) e3:  g, chi, eps = lambda*cos(kappa)**2/2 sqrt(2)*lambda*sin(2*kappa)/4 lambda*(3*sin(kappa)**2 - 1)/2
+Kanalrest chi^2 - g(3g - eps) = -lambda**2*cos(kappa)**2*cos(2*kappa)   = -lambda^2 cos^2(k) cos(2k)? True
+  normiert auf g^2: 4*tan(kappa)**2 - 4   (= -4 cos2k/cos^2k?) True
+K(k) - 2/3 = (tan^2 k - 1)/6 =  tan(kappa)**2/6 - 1/6 ; Quotient Kanalrest/(K-2/3) = -6*lambda**2*cos(kappa)**2*cos(2*kappa)/(tan(kappa)**2 - 1)   (positiver Faktor mal 1: gleiche Nullstellen)
+  Kanalrest = 6 lambda^2 cos^4(k) * (K-2/3): True
+  Nullstellen Kanalrest k in [0,pi): [pi/4, 3*pi/4] ; Nullstellen K-2/3: tan^2 k = 1 -> gleiche
+Block - (lambda w w^T - g*1) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  -> Eigenwerte {lambda - g, -g, -g}, lambda - g = lambda(1 - cos^2k/2) (|w|=1)
+Differenzkanal (e1-e2): Eigenwert -lambda*cos(kappa)**2/2 = -g: True
+Kanalquotient Q(k) = (lambda - g)/(-g) = 1 - 2/cos^2k = 1 - 2/cos(kappa)**2 ; Q = -3 <=> cos^2 k = 1/2: [1/2]
+{J_vk,S}|gerade Ebene = [[2*cos(2*kappa), 0], [0, 2*cos(2*kappa)]]  -> verschwindet nur bei cos 2k = 0
+{J_v,S}|gerade Ebene (k=45): [[0, 0], [0, 0]] ; J_v|gerade Ebene = [[0, 1], [1, 0]] ; J_v d = [[0], [0], [0]] (=0: J_v d = -d)
+<v|S|v> fuer v_k = cos(2*kappa) (= cos 2k)
+
+=== Teil B1 (blind): Woerter Laenge <= 3 ===
+Erzeuger (Liste): ['P12', 'S', 'X=4Csel=sx+0', 'Pe=Proj(s,e3)', '1-2Pe', 'Rs=2|s><s|-1', 'Re3=2|e3><e3|-1']
+  P12: in Basis (s,d,e3) = [[1, 0, 0], [0, -1, 0], [0, 0, 1]]  diagonal: True
+  S: in Basis (s,d,e3) = [[1, 0, 0], [0, 1, 0], [0, 0, -1]]  diagonal: True
+  X=4Csel=sx+0: in Basis (s,d,e3) = [[1, 0, 0], [0, -1, 0], [0, 0, 0]]  diagonal: True
+  Pe=Proj(s,e3): in Basis (s,d,e3) = [[1, 0, 0], [0, 0, 0], [0, 0, 1]]  diagonal: True
+  1-2Pe: in Basis (s,d,e3) = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]  diagonal: True
+  Rs=2|s><s|-1: in Basis (s,d,e3) = [[1, 0, 0], [0, -1, 0], [0, 0, -1]]  diagonal: True
+  Re3=2|e3><e3|-1: in Basis (s,d,e3) = [[-1, 0, 0], [0, -1, 0], [0, 0, 1]]  diagonal: True
+Woerter insgesamt: 399 ; reelle Involutionen != +-1, kommutieren mit P12, Klassen: 6 , Woerter: 122
+   ('keine 1-dim. Achse in der geraden Ebene (E = +1)', 'd:', -1) : n = 22 ; kuerzeste: ['P12', 'Rs=2|s><s|-1.S', 'S.Rs=2|s><s|-1', '1-2Pe.1-2Pe.P12']
+   ('Achse+1', 0, 'Achse-1', 90, 'd:', 1) : n = 22 ; kuerzeste: ['S', 'P12.Rs=2|s><s|-1', 'Rs=2|s><s|-1.P12', '1-2Pe.1-2Pe.S']
+   ('keine 1-dim. Achse in der geraden Ebene (E = -1)', 'd:', 1) : n = 22 ; kuerzeste: ['1-2Pe', 'Re3=2|e3><e3|-1.Rs=2|s><s|-1', 'Rs=2|s><s|-1.Re3=2|e3><e3|-1', '1-2Pe.1-2Pe.1-2Pe']
+   ('Achse+1', 0, 'Achse-1', 90, 'd:', -1) : n = 18 ; kuerzeste: ['Rs=2|s><s|-1', '1-2Pe.Re3=2|e3><e3|-1', 'P12.S', 'Re3=2|e3><e3|-1.1-2Pe']
+   ('Achse+1', 90, 'Achse-1', 0, 'd:', -1) : n = 22 ; kuerzeste: ['Re3=2|e3><e3|-1', '1-2Pe.Rs=2|s><s|-1', 'Rs=2|s><s|-1.1-2Pe', '1-2Pe.1-2Pe.Re3=2|e3><e3|-1']
+   ('Achse+1', 90, 'Achse-1', 0, 'd:', 1) : n = 16 ; kuerzeste: ['1-2Pe.S', 'P12.Re3=2|e3><e3|-1', 'Re3=2|e3><e3|-1.P12', 'S.1-2Pe']
+Verschiedene Winkel der festen (+1)-Achse (Grad gegen s): [0, 90]
+Winkel der (-1)-Achse: [0, 90]
+45 oder 135 dabei (+1-Achse oder -1-Achse): False
+Alle Erzeuger diagonal in (s,d,e3) -> alle Woerter diagonal -> reelle Achsen nur 0 oder 90 Grad (strukturell).
+
+=== Teil B2: Spiegelungsfamilie T(alpha) ===
+T(alpha) =  [[cos(2*alpha), sin(2*alpha)], [sin(2*alpha), -cos(2*alpha)]]  (⊕ ±1 auf d)
+1) v Eigenvektor von T(alpha) (Spinbilanz-Zustand H382, eps=g): [pi/4, 3*pi/4]  -> mod pi: 45, 135 Grad (pi/4, 3pi/4)
+   Parallelitaetsrest (v x Tv) = -cos(2*alpha)
+2) eps = g fuer w = Achse alpha:  b^2 - 2a^2 = -cos(2*alpha)  (= -cos 2alpha)
+   W-Kanalbedingung chi^2 = g(3g - eps):  Rest/(lam^2) = -cos(alpha)**2*cos(2*alpha)  -> cos 2alpha = 0
+3) <S> auf der Achse = cos 2alpha
+4) [T,S] = [[0, -2*sin(2*alpha)], [2*sin(2*alpha), 0]]  -> 0 fuer sin 2alpha = 0 (alpha = 0, 90 Grad)
+   {T,S} = [[2*cos(2*alpha), 0], [0, 2*cos(2*alpha)]]  -> 0 fuer cos 2alpha = 0 (alpha = 45, 135 Grad)
+   d-Zeichen: S d = +d, T d = +-d: [T,S] = 0 und {T,S} auf d: 2*(+-1) != 0 (Antikommutator auf d nur auf der geraden Ebene verlangt)
+Tabelle: Bedingung | Gleichung | alpha (Grad mod 180)
+   Spinbilanz-Zustand v Eigenvektor (H382, eps=g) | cos 2a = 0 | 45, 135
+   eps = g (stationaere Spinbilanz) | cos 2a = 0 | 45, 135
+   W-Kanalbedingung (3g,-g) bei z=3g | cos 2a = 0 | 45, 135
+   <S> = 0 auf der Achse | cos 2a = 0 | 45, 135
+   [T,S] = 0 (gerade Ebene) | sin 2a = 0 | 0, 90
+   {T,S} = 0 (gerade Ebene) | cos 2a = 0 | 45, 135
+Gemeinsame Loesung aller Bedingungen ausser [T,S]=0: alpha in {45,135}; [T,S]=0 waehlt die Gegenmenge {0,90}.
+    eps-g (Rang-eins, Achse alpha) -> Loesungen alpha in [0,pi): [pi/4, 3*pi/4]
+    Kanalrest -> Loesungen alpha in [0,pi): [pi/4, 3*pi/4]
+    <S> -> Loesungen alpha in [0,pi): [pi/4, 3*pi/4]
+
+=== Teil B3: Zuordnung Kern <-> Triade ===
+B3a Fundstellen im Repo: keine (grep nach Triade/triadic mit e8/L(e8)/Kern-Achse/Zeitumkehr/G; nur Vorab_H384 selbst, Companion prop:triadic-two-probe: Triade = zwei Sonden + orthogonale Komponente, ohne Kern-Achsen 1, e8).
+Kern: G = [[0, 3/2], [-3/2, 0]] ; C = [[1, 0], [0, -1]] ; L8 = [[0, -1], [1, 0]] ; J = [[1, 0], [0, 1]]
+Kern: L8.C = [[0, 1], [1, 0]] ; X_T = exp(pi/3 G).C = [[0, -1], [-1, 0]]
+Bedingte Zuordnung s<->1, e3<->e8, S<->C = diag(1,-1):  S|gerade Ebene = [[1, 0], [0, -1]]  == C|Kern: True
+  J_v|gerade Ebene = [[0, 1], [1, 0]]   == L8.C|Kern: True   (Achse 45 Grad)
+  J_v' (v' = (s-e3)/sqrt2, Achse 135) = [[0, -1], [-1, 0]]   == X_T|Kern: True ; X_T = -(L8.C): True
+  Antikommutator: {C,L8.C}|Kern = [[0, 0], [0, 0]]  (wie {S,J_v}|gerade Ebene = 0)
+H288: J = L8^-1 R8 Eigenwerte (16-dim): {1: 2, -1: 14} ; J|Kern = [[1, 0], [0, 1]] ; 1/2 + J|Kern = [[3/2, 0], [0, 3/2]]
+   J|Richtungsebene (e1,e9) = [[-1, 0], [0, -1]] ; Spektrum 1/2+J (16-dim): {3/2: 2, -1/2: 14}
+   G = -L8(1/2+J): True
+   Unter der Zuordnung ist J|Kern = 1 (Identitaet), nicht J_v|gerade Ebene = [[0,1],[1,0]]: 1/2 + J -> 3/2 * 1, NICHT 1/2 + J_v.
+   Dagegen: 1/2 + L8.C|Kern = [[1/2, 1], [1, 1/2]] , Spektrum {3/2: 1, -1/2: 1}  == Spektrum von 1/2 + J_v|gerade Ebene {3/2: 1, -1/2: 1} :  True
+   Triade hat dritte Eigenrichtung d: J_v d = -d (1/2 + J_v = -1/2), Kern ist 2-dim: die zwei Portwerte 3/2, -1/2 der H288-Form J=+-1 (Kern/Richtungen) liegen im Kern dagegen nur als Eigenwerte der Spiegelung L8.C.
+
+=== Teil C: Datenkern (H380) ===
+cos^2 k = 1/(2(3K-1)) = 0.5000033100 +- 7.62e-6 ; kappa = 44.99981035 Grad
+cos 2k = 6.62004e-6 ; Kanalquotient Q = 1 - 2/cos^2k = -2.999973520  (W: -3); Q+3 = 2.648e-5  +- 6.10e-5  ( 0.434 sigma)
+Rest/g^2 = -4 cos2k/cos^2k = -5.29600e-5 ; Rest/lambda^2 = -cos^2k cos2k = -3.31004e-6
+Gegenprobe mit kappa = 44,99981 Grad: cos^2 = 0.5000033161 ; Q = -2.999973471 ; Rest/g^2 = -5.30577e-5

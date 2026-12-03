@@ -1,5 +1,16 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H384 (k612) · Claude-Thread „weitermachen“
+
+- **H384** (Vorab fb4f136): Ist der Kopplungsvektor des W-Vermittlers der Koide-Kern bei 45° (Z2) in der Triade? **Trägt teilweise.** v = (s + e₃)/√2 ist der
+  45°-Zustand der geraden Triaden-Ebene, J_v hat die Form der Z2-Spiegelung L8·C (H380): W-Wahl und Z2 sind dieselbe Form einer Wahl. Der Bestand hat auf der
+  Triade nur die Achsen 0°/90° (399 Wörter, 122 Involutionen); die Zuordnung Kern → Triade ist gesetzt. Berichtigung: Gleichklang mit H288 nur spektral
+  (J aus H288 ist auf dem Kern die Identität). Seed-Liste gleich. Rechnung k612 Python, Gegenprobe k612b Wolfram. Ordner
+  `hilbert_shift_felder_2026_11_24/w_vektor_quelle_h384/`.
+- Bilanz H381–H384: ε → χ/g = √2 → Vektor b → 45°-Spiegelung gegen S; ein Grund für 45° fehlt bei Z2 und bei W.
+- Weggabel beim Autor: (a) Strang „W-Vermittler“ anhalten und Runde v5-r10 einbauen (Empfehlung) / (b) gemeinsamer Grund für Z2 und W als neuer Ansatz.
+- Nächste freie Nummern H385, k613. Nächste Runde v5-r10 (soll H382–H384 aufnehmen).
+
 ## 03.12.2026 · H383 (k611) · Claude-Thread „weitermachen“
 
 - **H383** (Vorab d1c5213): Liefert der Bestand die Rang-eins-Form −g + 4g|v⟩⟨v| des W-Vermittlers? **Trägt teilweise.** Rang eins ist nativ (einzelner
