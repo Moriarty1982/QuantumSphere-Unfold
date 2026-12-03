@@ -1,0 +1,22 @@
+(* H392 k620b: exakte Gegenprobe (Wolfram), Kernblock G|Kern = {{0,3/2},{-3/2,0}}, C16|Kern=diag(1,-1), J_B|Kern=Tausch. Zustandslos; Ausgabe in k620b_out.txt *)
+Gk = {{0, 3/2}, {-3/2, 0}}; r = MatrixExp[Pi/3 Gk] // FullSimplify; Cm = {{1, 0}, {0, -1}}; Jm = {{0, 1}, {1, 0}};
+Print["U_{k pi/3}|Kern, k=0..6: ", Table[MatrixExp[k Pi/3 Gk] // FullSimplify, {k, 0, 6}]];
+Print["C r C = r^-1: ", Cm.r.Cm == Inverse[r], " ; J r J = r^-1: ", Jm.r.Jm == Inverse[r], " ; Ordnung r: ", Min[Select[Range[12], MatrixPower[r, #] == IdentityMatrix[2] &]]];
+grp = Union[Flatten[Table[MatrixPower[r, n].MatrixPower[Jm, m], {n, 0, 7}, {m, 0, 1}], 1]];
+Print["Gruppe Ordnung: ", Length[grp], " ; C in Gruppe: ", MemberQ[grp, Cm], " ; Gruppe: ", grp];
+zz = {p, q}; V = Sum[c[i] p^(4 - i) q^i, {i, 0, 4}]; sub[M_] := V /. Thread[{p, q} -> M.zz];
+eqs = DeleteCases[Flatten[Join[CoefficientList[Expand[sub[r] - V], {p, q}], CoefficientList[Expand[sub[Jm] - V], {p, q}]]], 0];
+Print["D4 quartic: ", Solve[eqs == 0, {c[1], c[3], c[4]}]];
+Print["nur Drehungen Z4: ", Solve[DeleteCases[Flatten[CoefficientList[Expand[sub[r] - V], {p, q}]], 0] == 0, {c[3], c[4]}]];
+eqs2 = DeleteCases[Flatten[Join[CoefficientList[Expand[sub[r] - V], {p, q}], CoefficientList[Expand[sub[Cm] - V], {p, q}]]], 0];
+Print["Fluss+C16 quartic: ", Solve[eqs2 == 0, {c[1], c[3], c[4]}]];
+Print["Kopien-Z3 (-1) quartic Bedingungen (leer = alle frei): ", DeleteCases[Flatten[CoefficientList[Expand[sub[-IdentityMatrix[2]] - V], {p, q}]], 0]];
+Vd = a (Cos[t]^4 + Sin[t]^4) + b Cos[t]^2 Sin[t]^2;
+Print["V(theta) = ", Simplify[TrigReduce[Vd]], " ; V'(0), V'(Pi/4): ", Simplify[{D[Vd, t] /. t -> 0, D[Vd, t] /. t -> Pi/4}]];
+Print["V''(0) = ", Simplify[D[Vd, {t, 2}] /. t -> 0], " ; V''(Pi/4) = ", Simplify[D[Vd, {t, 2}] /. t -> Pi/4], " ; V(0) = ", Vd /. t -> 0, " ; V(Pi/4) = ", Simplify[Vd /. t -> Pi/4]];
+forms = {"|z|^4" -> (p^2 + q^2)^2, "<z,G^2 z>^2" -> ((-9/4)(p^2 + q^2))^2, "<z,J_B z>^2" -> (2 p q)^2, "<z,L8 z>^2" -> ({p, q}.{{0, -1}, {1, 0}}.{p, q})^2, "<z,C16 z>^2" -> (p^2 - q^2)^2, "<z,J_L z>^2" -> (p^2 + q^2)^2, "<z,X z>^2" -> (2 p q)^2, "(3/2(p^2-q^2))^2" -> (3/2 (p^2 - q^2))^2};
+Do[e = Expand[f[[2]]]; aa = Coefficient[e, p^4]; bb = Coefficient[e, p^2 q^2];
+ Print[f[[1]], ": a=", aa, " b=", bb, " 2a-b=", 2 aa - bb, " c1=", Coefficient[e, p^3 q], " c3=", Coefficient[e, p q^3], " c4-a=", Coefficient[e, q^4] - aa], {f, forms}];
+Q = d0 p^2 + d1 p q + d2 q^2; subQ[M_] := Q /. Thread[{p, q} -> M.zz];
+Print["D4 quadratic: ", Solve[DeleteCases[Flatten[Join[CoefficientList[Expand[subQ[r] - Q], {p, q}], CoefficientList[Expand[subQ[Jm] - Q], {p, q}]]], 0] == 0, {d1, d2}]];
+Print["Kopien-Z3 (-1) quadratic Bedingungen (leer = alle frei): ", DeleteCases[Flatten[CoefficientList[Expand[subQ[-IdentityMatrix[2]] - Q], {p, q}]], 0]];

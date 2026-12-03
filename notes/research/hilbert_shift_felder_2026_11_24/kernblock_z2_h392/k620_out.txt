@@ -1,0 +1,82 @@
+====================================================================================================
+H392 (k620) Kernblock, Kern = span{e0,e8}, z = (phi,chi) = (Koeff. e0, Koeff. e8)
+====================================================================================================
+Kernbloecke ([[00,08],[80,88]] der 16x16-Matrizen; Zeilen = Bild):
+  L8   [[0.0, -1.0], [1.0, 0.0]]  -> (schiefsymmetrisch)
+  R8   [[0.0, -1.0], [1.0, 0.0]]  -> (schiefsymmetrisch)
+  G    [[0.0, 1.5], [-1.5, 0.0]]  -> (schiefsymmetrisch)
+  C16  [[1.0, 0.0], [0.0, -1.0]]  -> Spiegelung an Achse 0.00 Grad
+  J_B  [[0.0, 1.0], [1.0, 0.0]]  -> Spiegelung an Achse 45.00 Grad
+  X    [[0.0, 1.0], [1.0, 0.0]]  -> Spiegelung an Achse 45.00 Grad
+  J_L  [[1.0, 0.0], [0.0, 1.0]]  -> Drehung +0.0000 pi
+  psi  [[1.0, 0.0], [0.0, 1.0]]  -> Drehung +0.0000 pi
+
+=== 1: Kernbloecke U_t = e^{tG}, t = k pi/3 ===
+ k   Kernblock                                   Art                       Soll Drehwinkel -3t/2 (pi)
+ 0   [[1.0, 0.0], [0.0, 1.0]]                    Identitaet                -0.0000
+ 1   [[0.0, 1.0], [-1.0, 0.0]]                   Drehung -0.5000 pi        -0.5000
+ 2   [[-1.0, 0.0], [0.0, -1.0]]                  Drehung -1.0000 pi        -1.0000
+ 3   [[0.0, -1.0], [1.0, 0.0]]                   Drehung +0.5000 pi        -1.5000
+ 4   [[1.0, 0.0], [0.0, 1.0]]                    Identitaet                -2.0000
+ 5   [[0.0, 1.0], [-1.0, 0.0]]                   Drehung -0.5000 pi        -2.5000
+ 6   [[-1.0, 0.0], [0.0, -1.0]]                  Drehung -1.0000 pi        -3.0000
+U_{2pi/3}|Kern = -1: True (Rest 3.8e-16); U_{4pi/3}|Kern = +1: True (Rest 7.6e-16); psi|Kern = 1: True (Rest 0.0e+00)
+Kopien-Z3 auf dem Kern: U_{2pi/3} -> -1, U_{4pi/3} -> +1 (= psi^-1 -> 1), psi -> 1 ; erzeugte Kopien-Gruppe {1,-psi,psi^-1,-1,psi,-psi^-1} bildet auf {+1,-1} ab.
+Kopien-Z3 allein (psi, psi^2) auf dem Kern: triviale Wirkung (Identitaet).
+Kern-Block-Identitaeten: J_L|Kern = 1: True ; X|Kern = J_B|Kern: True ; J_B|Kern = Tausch phi<->chi: True
+
+Erzeugte Gruppe auf dem Kern (alle Erzeuger): Ordnung 8
+    [[0.0, 1.0], [-1.0, 0.0]] Drehung -0.5000 pi
+    [[1.0, 0.0], [0.0, 1.0]] Drehung +0.0000 pi
+    [[0.0, -1.0], [1.0, 0.0]] Drehung +0.5000 pi
+    [[-1.0, 0.0], [0.0, -1.0]] Drehung +1.0000 pi
+    [[0.0, -1.0], [-1.0, 0.0]] Spiegelung an Achse 135.00 Grad
+    [[1.0, 0.0], [0.0, -1.0]] Spiegelung an Achse 0.00 Grad
+    [[0.0, 1.0], [1.0, 0.0]] Spiegelung an Achse 45.00 Grad
+    [[-1.0, 0.0], [0.0, 1.0]] Spiegelung an Achse 90.00 Grad
+  Drehungen: 4 (Winkel/pi: [np.float64(0.0), np.float64(0.5), np.float64(1.0), np.float64(1.5)]), Spiegelungen: 4
+  Ordnung U_{pi/3}|Kern: 4 ; C: 2 ; J_B: 2 ; C J_B Ordnung 4 ; Relation C r C = r^-1: True
+  => Diedergruppe D4 (Ordnung 8): True
+  Untergruppen: nur Drehungen (U_{pi/3}) Z4 ; mit C16 und J_B/X: Spiegelungen an Achsen 0/90 Grad (C16) und 45/135 Grad (J_B, X); J_L, psi trivial.
+  Nur Fluss-Restgruppe {U_{k pi/3}}: Ordnung 4 (Z4, da U_{2pi/3}=-1 auf Kern)
+  Fluss + C16 allein: Ordnung 8 ; Fluss + J_B allein: Ordnung 8
+  Kopien-Z3-Gruppe (U_{2pi/3}, U_{4pi/3}, psi) auf dem Kern: Ordnung 2 = {+1,-1}
+
+=== 2: homogene Quartiken c0 phi^4 + c1 phi^3 chi + c2 phi^2 chi^2 + c3 phi chi^3 + c4 chi^4 ===
+  volle Gruppe (D4)                  invariante Quartiken: Dimension 2; Basis (c0..c4): [[-1.0, 0.0, 0.0, -0.0, -1.0], [-0.0, -0.0, 1.0, -0.0, -0.0]]
+  nur Kopien-Z3 (U_{2pi/3}, psi)     invariante Quartiken: Dimension 5; Basis (c0..c4): [[-1.0, -0.572615, -0.254479, -0.093191, -0.004548], [-0.154342, 0.325829, -0.123913, 0.041297, -1.0], [-0.520943, 1.0, -0.344567, 0.363803, 0.463953], [0.059758, 0.228946, -0.385062, -1.0, 0.071791], [0.376981, -0.270048, -1.0, 0.345189, -0.008005]]
+  nur Drehungen Z4                   invariante Quartiken: Dimension 3; Basis (c0..c4): [[0.005782, -1.0, -0.0, 1.0, 0.005782], [-1.0, -0.005782, 0.0, 0.005782, -1.0], [-0.0, -0.0, 1.0, 0.0, 0.0]]
+  Fluss + C16                        invariante Quartiken: Dimension 2; Basis (c0..c4): [[-1.0, -0.0, 0.0, 0.0, -1.0], [0.0, 0.0, -1.0, 0.0, 0.0]]
+  Erwartung D4: V = a(phi^4+chi^4) + b phi^2 chi^2 (c1=c3=0, c0=c4=a, c2=b): Dimension 2. Kopien-Z3: alle 5 (da -1).
+  Winkelform V(theta) = a - (2a-b)/4 sin^2(2theta) ; stationaer: sin 4theta = 0, theta = k*45 Grad (mod 90 Symmetrie): Achsen 0,90 (V=a) und 45,135 (V=(2a+b)/4)
+  Krümmung d^2V/dtheta^2 (auf |z|=1): bei 0 Grad: -2(2a-b); bei 45 Grad: +2(2a-b). 2a-b>0: Minimum bei 45 Grad (K=2/3), Maximum bei 0; 2a-b<0 umgekehrt; 2a-b=0: V=const (alle theta; entartet)
+   a=+1 b=+0: 2a-b=+2 ; V''(0)=-4.0000 (soll -4.0) ; V''(45)=+4.0000 (soll +4.0)
+   a=+1 b=+1: 2a-b=+1 ; V''(0)=-2.0000 (soll -2.0) ; V''(45)=+2.0000 (soll +2.0)
+   a=+1 b=+3: 2a-b=-1 ; V''(0)=+2.0000 (soll +2.0) ; V''(45)=-2.0000 (soll -2.0)
+   a=+1 b=+2: 2a-b=+0 ; V''(0)=+0.0000 (soll +0.0) ; V''(45)=-0.0000 (soll +0.0)
+   a=+0 b=+1: 2a-b=-1 ; V''(0)=+2.0000 (soll +2.0) ; V''(45)=-2.0000 (soll -2.0)
+   a=+1 b=-2: 2a-b=+4 ; V''(0)=-8.0000 (soll -8.0) ; V''(45)=+8.0000 (soll +8.0)
+  Kopien-Z3 allein: Drehung -1 und Identitaet: V(-z)=V(z) fuer alle Quartiken -> alle 5 Koeffizienten frei: keine Richtungswahl.
+
+=== 3: Bestandsquartiken (z in e0,e8 eingebettet, 16-dim Formen) ===
+Quartik                c0        c1        c2        c3        c4         a      b      2a-b   Rest   Minimum bei
+|z|^4                   +1.0000  +0.0000  +2.0000  -0.0000  +1.0000  +1.0000 +2.0000 +0.0000 3e-14  alle theta (V=const)
+<z,G^2 z>^2             +5.0625  +0.0000 +10.1250  -0.0000  +5.0625  +5.0625 +10.1250 -0.0000 3e-13  alle theta (V=const)
+<z,J_B z>^2             -0.0000  -0.0000  +4.0000  +0.0000  -0.0000  -0.0000 +4.0000 -4.0000 2e-14  0 Grad
+<z,L8 z>^2              +0.0000  +0.0000  +0.0000  +0.0000  +0.0000  +0.0000 +0.0000 +0.0000 0e+00  Null (Form verschwindet auf Kern)
+<z,C16 z>^2             +1.0000  +0.0000  -2.0000  -0.0000  +1.0000  +1.0000 -2.0000 +4.0000 2e-14  45 Grad
+<z,J_L z>^2             +1.0000  +0.0000  +2.0000  -0.0000  +1.0000  +1.0000 +2.0000 +0.0000 3e-14  alle theta (V=const)
+<z,X z>^2               -0.0000  -0.0000  +4.0000  +0.0000  -0.0000  -0.0000 +4.0000 -4.0000 2e-14  0 Grad
+(3/2(phi^2-chi^2))^2    +2.2500  +0.0000  -4.5000  -0.0000  +2.2500  +2.2500 -4.5000 +9.0000 4e-14  45 Grad
+Hinweis: c1=c3=0 und c0=c4 fuer alle (D4-invariant). 2a-b>0 -> Minimum der Quartik bei 45 Grad (K=2/3), <0 -> bei 0 Grad (Achse).
+Vergleich H386 B2: Vorzeichen-Zeile oben (J_B, X: -4 -> Minimum bei 0 Grad / Maximum 45; C16, (3/2..)^2: +4 bzw. +9 -> Minimum bei 45 Grad; |z|^4, G^2, J_L: 0; L8: Null).
+
+=== 4: Quadratische Terme ===
+  volle Gruppe D4            invariante Quadratiken (d0 phi^2 + d1 phi chi + d2 chi^2): Dim 1, Basis [[-1.0, -0.0, -1.0]]
+  nur Kopien-Z3              invariante Quadratiken (d0 phi^2 + d1 phi chi + d2 chi^2): Dim 3, Basis [[-1.0, -0.160041, -0.088755], [0.045197, 0.272171, -1.0], [0.183462, -1.0, -0.263879]]
+  nur Drehungen Z4           invariante Quadratiken (d0 phi^2 + d1 phi chi + d2 chi^2): Dim 1, Basis [[-1.0, -0.0, -1.0]]
+  Fluss + C16                invariante Quadratiken (d0 phi^2 + d1 phi chi + d2 chi^2): Dim 1, Basis [[-1.0, -0.0, -1.0]]
+  nur C16 / J_B Spiegelung   invariante Quadratiken (d0 phi^2 + d1 phi chi + d2 chi^2): Dim 2, Basis [[1.0, 0.0, 1.0], [0.0, -1.0, 0.0]]
+  => D4: nur |z|^2 (Dim 1); Kopien-Z3: alle 3 (Dim 3); keine Richtungswahl aus Masse unter D4. (Spiegelung J_B allein laesst phi^2+chi^2 und phi chi frei.)
+
+FERTIG

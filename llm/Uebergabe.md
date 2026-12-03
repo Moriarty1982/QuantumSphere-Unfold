@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H392 (k620, Erkundung) · Claude-Thread „weitermachen“
+
+- **H392** (Erkundung, keine Vorab-Notiz): Entscheidet der Kernblock allein Z2? **Nein.** Auf dem Kern bilden Fluss und Spiegelungen C, J_B die Diedergruppe D4; die Kopien-ℤ₃ wirkt dort nur als ±1. D4-invariante Quartiken sind nur bei 0° und 45° stationär, die Lage entscheidet das Vorzeichen 2a − b (Bit aus H386). Seed-Liste gleich. Rechnung k620 Python, Gegenprobe k620b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/kernblock_z2_h392/`.
+- Bilanz H386–H392: sieben Schritte, das offene Bit ist gleich geblieben (Vorzeichen β = Kanal = Symmetrie der Kernphase). Struktur hergeleitet: Kandidaten nur 0°/45°, Wert ⅔ nicht angepasst, Klein-Gruppe der Kompensatoren, Restgruppe πℤ (𝕊) bzw. D4 (Kern).
+- Empfehlung: Strang Z2 anhalten, H382–H392 als Runde v5-r10 einbauen.
+- Nächste freie Nummern H393, k621. Nächste Runde v5-r10 (soll H382–H392 aufnehmen).
+
 ## 03.12.2026 · H391 (k619) · Claude-Thread „weitermachen“
 
 - **H391** (Vorab 2a6e643): Fällt die Restgruppe t = kπ/3 des Flusses (H390) mit der Kopien-Symmetrie ℤ₃ zusammen? **Trägt teilweise.** U_{2π/3} = −ψ permutiert die Kopien (schon r77.2), {±ψ^k} = ℤ₃ × ℤ₂. Die Restgruppe der J_B-Quartik auf 𝕊 ist aber πℤ, die Kopiengruppe 2πℤ/3; Schnitt nur ±1. Berichtigung zu H390: kπ/3 gilt nur auf dem Kern, auf 𝕊 kπ. Seed-Liste gleich. Rechnung k619 Python, Gegenprobe k619b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/restgruppe_kopien_h391/`.
