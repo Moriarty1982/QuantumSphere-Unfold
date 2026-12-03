@@ -1,0 +1,30 @@
+Ausfuehrung ueber MCP-Tool WolframLanguageEvaluator (zustandslos, exakt), Inhalt von k630b_gegenprobe.wl in einer Zelle (Letzter Lauf).
+Rueckgabewert: Out[1]= Null.
+Warnungen (getrennt vom Ergebnis): Symbol::undefined2 (Lint-Hinweis auf globale Hilfssymbole), General::messages. Keine Rechenwarnungen.
+Die Ausgabe des Evaluators ist zweidimensional gesetzt (Bruchstriche); hier linear umgeschrieben, Inhalt unveraendert (3/2 usw.).
+
+=== B ===
+M|S symmetrisch: True; [M,G]=0: True; M|S = diag(3/2, 3/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2)
+Eigenwerte M|S: {3/2, 3/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2}; Kernblock: {{3/2, 0}, {0, 3/2}}; Richtungsblock = -1/2 Einheit: True
+(e0+-e8)/Sqrt2 Eigenvektoren zu 3/2: True True
+M|V (a=1), V = (u(phi), e1, e2, e4): diag(3/2, -1/2, -1/2, -1/2); invariant: True
+V = Kern + (e1,e2), Spektrum: {3/2, 3/2, -1/2, -1/2}  (3/2,3/2,-1/2,-1/2) ~ (3,3,-1,-1)
+Hadamard H^T diag(3,-1,-1,-1) H = J4 - 1: True
+Gleichvektor c=(1,1,1,1)/2 in (u,g1,g2,g3): Anteil im 3-Raum 1/4; <c|2M|c> = 0; M c = lambda c? False
+Kernanteil der Hadamard-Moden: {1/4, 1/4, 1/4, 1/4}
+=== C: Bruecke M + kappa J_B ===
+J_B|S symmetrisch, Quadrat 1: True True; J_B|Kern = sigma_x: True; J_B G J_B = -G auf S: True; Kern<->Richtungen-Block von J_B: True
+[J_B, G] Frobenius-Norm (natuerlich auf S): 2 Sqrt[6] ; Kern-nur-Variante: 3 Sqrt[2]
+-- J_B nur Kern: Kern-Eigenwerte {(3 - 2 kap)/2, (3 + 2 kap)/2}; Richtungs-Eigenwerte {-1/2 (6x)}
+   exakte Loesungen (x,y,y,y) mit x=-3y (kappa): {}
+   Dreier-Entartung (drei Eigenwerte gleich, x beliebig): kappa = {{kap -> -2}, {kap -> 2}}
+-- J_B natuerlich auf S: Kern-Eigenwerte {(3 - 2 kap)/2, (3 + 2 kap)/2}; Richtungs-Eigenwerte {(-1 - 2 kap)/2 (3x), (-1 + 2 kap)/2 (3x)}
+   exakte Loesungen (x,y,y,y) mit x=-3y (kappa): {}
+   Dreier-Entartung (drei Eigenwerte gleich, x beliebig): kappa = {{kap -> -1}, {kap -> 1}}
+Werte bei Dreier-Entartung (nur Kern):
+  kappa = -2: Kern {7/2, -1/2}, Richtungen {-1/2, -1/2}
+  kappa = 2: Kern {7/2, -1/2}, Richtungen {-1/2, -1/2}
+Werte bei Dreier-Entartung (natuerlich auf S):
+  kappa = -1: Kern {5/2, 1/2}, Richtungen {1/2, 1/2, 1/2, -3/2, -3/2, -3/2}
+  kappa = 1: Kern {5/2, 1/2}, Richtungen {1/2, 1/2, 1/2, -3/2, -3/2, -3/2}
+kappa=1, lambda=-1: Spektrum von M + J_B - 1 auf S: {3/2, -1/2, -1/2, -1/2, -1/2, -5/2, -5/2, -5/2}; 3-Eigenvektor Kern: {1, 1}
