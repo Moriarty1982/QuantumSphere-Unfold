@@ -1,0 +1,34 @@
+# k628 · Katalog A (H400): Regeln im Bestand mit spektralem Nullpunkt bzw. Abzug eines Eigenanteils
+
+03.12.2026, Katalog ohne Urteil. Suchorte: `sources/research/parts/` (v5 = `v5-research-layers.tex`, v4100 = `v4100-post-release-layers.tex`, v490 = `v490-post-release-layers.tex`), `notes/research/`, `analysis/`. Gesucht mit `git grep -n` nach: spurfrei, traceless/trace-free, Normalordnung, Selbstenergie/self-energy, Selbstwechselwirkung, Diagonalenergie, Austausch/direkt, ¼, 5/4, (j+½)², Realteil. Zahlen: `k628_out.txt` (Python), `k628b_out.txt` (Wolfram).
+Spalte „Moden-Kopplung“: ja = die Regel wirkt auf eine Bilinearform/Kopplungsmatrix zwischen Moden; nein = sie wirkt auf etwas anderes (Erzeuger-Quadrat, Spin, Fläche, Verbindung, Massenstufe).
+
+| # | Fundstelle | Regel | abgezogene Konstante | Moden-Kopplung? | Bemerkung |
+|---|---|---|---|---|---|
+| 1 | v4100:12056, 12214 (H274, k491) | J = −G² − 5/4, einzige zentrale Involution von ℝ[G] ≅ ℂ ⊕ ℂ | 5/4 | ja, als Form auf Kern ⊕ Richtungen (Vierraum: diag(1,−1,−1,−1)) | Kern +1, Richtungen −1; Spur auf den 4 Geraden −2, also kein 3 : −1 (k628 C) |
+| 2 | `eingabe_halb_h288/Ergebnis_H288_Eingabe_Halb.md:53`; v4100:12412 (H288) | −G² = 2C + ¼, \|G\| = j + ½ | ¼ | nein (Quadrat des Erzeugers) | nachträglich gefunden |
+| 3 | v5:2128 (H360(a)) | j(j+1) = (j+½)² − ¼; Casimir-Fläche gegen glatte Fläche | ¼ | nein (Spin/Fläche) | Zählpostulat; kein Grund für die Casimir-Fläche |
+| 4 | v4100:13506 (H303) | −¼ als Phasendrehung entlang der Tiefe | ¼ | nein | zweite Schreibweise von H288 |
+| 5 | v5:2384–2385, 2404, 2489, 2515–2516 (H368 (b),(c), H369, H370(c)) | Kern-Kompression (n+1)² + 5/4; 5/4 abgezogen gibt (n+1)² | 5/4 | nein (Kernkompression, Grad n) | nachträglich; H370(c): 5/4 stammt aus Mischung zweier Kerngrade |
+| 6 | v5:597 (H344(b), k571) | Spurkopplung: m_K = (1+α²) m̃; α² bleibt stehen | keine | ja (Skalar an Kernmasse) | Gegenfall: Diagonale wird nicht abgezogen |
+| 7 | v5:574 (H147 (xii)); v4100:8141 | neutraler Skalar, gleiche Kopplung an alle vier Kopien, Vektor (1,1,1,1) | keine | ja (Lesart λJ₄, Diagonale +λ) | Stärke offen; Matrix nur als Lesart (H396 B2) |
+| 8 | v490:623–624 (r02), v490:4001 (r28.1(c)) | HC-Austauschoperator σ_x, C_HC = ½(1+σ_x), A = ½(1−σ_x); σ_x = J₂ − 1 | ½ | ja, aber N = 2 (Materie-/Tachyon-Port-Paar) | spurfrei per Konstruktion der 2×2-Spiegelung; kein N = 4 |
+| 9 | `analysis/OP5_Sector_Traceless_Result.md:6–35`; `analysis/OP5_Relative_Connection_Channel_Result.md:13–21` | spurfreie sektorerhaltende Verbindung, Ẑ = Z − Tr Z/3 | Tr/3 | nein (3×3-Verbindungsmatrix der Sektoren) | Spur nur „als zusätzliche Vergleichsbedingung getestet“, nicht gefordert; Restnorm wächst (102,28 → 69,61 usw. nur mit Zusatzkanal; spurfrei Rest 0,55 bzw. 0,88) |
+| 10 | `analysis/HC_Global_Flux_Selection.md:9,15`; `analysis/HC_Root_Readout.md:51,99,205` | unitäre spurfreie Verbindung (Annahme); Zerlegung des Wurzeloperators in Singulett + spurfrei | Tr/N | nein (Verbindung; Wurzeloperator der 3 Generationen) | Q frei (K = 1/3, 5/12, 2/3 bei gleichem Rest); Annahme, keine Herleitung |
+| 11 | `analysis/OP5_QAM_Residual_Lift.tex:4929–4932, 4978` | spurfreier Erzeuger des Paares H_pair; ‖[H_pair,J]‖² = 2Δ² + 8κ² sin²χ | ½ tr (gemeinsame Phase) | ja, N = 2 (J-getauschtes Materie/Tachyon-Paar) | Spur = gemeinsame Verschiebung, wirkungslos für Übertrag; kein Vierermodus |
+| 12 | `generationsdrehung_h190/Vorab_Notiz_H190_Drehung_in_den_Generationen.md:23` | Bewegung D_T(W) = TW − WT mit T antihermitesch, spurfrei | 0 (Kommutator) | ja, als Erzeuger auf den 3 Generationsmoden (SU(3)-invariantes Potential gesetzt) | Erzeuger-Spurfreiheit folgt aus dem Kommutator, aber T selbst ist gesetzt |
+| 13 | `hc_einbahn_lichtanteil_h312/Ergebnis_H312_HC_Einbahn_Lichtanteil.md:36` | spurfreier Teil des Erzeugers ω i − (κ/2) e₋ | κ/4 | nein (2-dim. Erzeuger der Einbahn) | Lesart |
+| 14 | `elternterm_vorzeichen_h223/Ergebnis_H223_Elternterm_Vorzeichen.md:23`; `Vorab:33` | det der spurfreien Matrix W − Tr W/3 als Baustein getestet | Tr W/3 | nein (kubischer Elternterm) | „wählen nichts“ (widerlegt) |
+| 15 | `analysis/HC_Quantum_State_Gravity.md:61`, `.py:94`; `analysis/HC_Dirac_State_Gravity.md:99` | Normalordnung: nach Vakuumabzug bleibt a†_r a_s, N_rs = c̄_r c_s | Vakuum-Nullpunktsenergie (nicht der Eigenanteil) | ja (Besetzungsmatrix, Rang eins); für c = ½(1,1,1,1): N = ¼J₄, Diagonale bleibt | zieht das Vakuum ab, nicht die Selbstkopplung |
+| 16 | `v4_10_0_w1/Zurueckgestellte_Ideen.md:29` (I1); `op3_ct002_t11_shift_2026_11_14.md:18,38` | Normalordnungskonstante N − 1 in m² = (N − 1)/α′ gegen QAM-Shift | 1 (Stufenverschiebung) | nein (Massenstufen) | „Lesart ohne Dauer“, kein Grund |
+| 17 | `analysis/Coupling_Physical_Origin_Diagnosis.md:53–55`; `analysis/OP5_QAM_Residual_Lift.tex:5335–5352` | Selbstenergie Σ(E) = −N(E) = −V*(D−E)⁻¹V (Schur); Energiebezug Δ_ref „deklariert“ | keine (Δ_ref gesetzt) | ja (Elimination einer vermittelnden Mode) | „self-energy alone is not the complete phase response“; kein Abzug des Eigenanteils |
+| 18 | `analysis/Triadic_Propagator_Identification.md:61, 80` | Positivität \|N₁₂\|² ≤ N₁₁N₂₂: ein Außerdiagonalterm verlangt nichtverschwindende Diagonalen; Bare/direkt-Term darf kompensieren, „derived rather than silently deleted“ | keine (Gegenregel) | ja | spricht gegen stilles Weglassen der Diagonale |
+| 19 | `kern_hc_halb_h380/Erkundung_W_Vermittler.md:86, 93`; `w_nullmode_koframe_h381/Ergebnis_H381.md:7` | Diagonalen „relativ zur gemeinsamen Energie der sichtbaren Sonden“ gemessen; Koframe legt ε nicht fest | gesetzt (Bezugsenergie) | ja (Drei-Sonden-Block) | H381 widerlegt: ε = 2g nicht aus OP5 |
+| 20 | `d4_s4_kopien_h399/Ergebnis_H399.md:66–68`; `delta_h170/Ergebnis_H170_c_mal_minus_i_Minkowski.md:34` | Realteil (|y₀|²) der Kopien: Gram = ½J₄ + ½V; Realteil = neutraler Term | – (Zerlegung, kein Abzug) | ja (Lepton-Gram) | Abzug des Realteils im Bestand nicht als Regel vorhanden |
+| 21 | `mehrkern_ablesung_h396/Ergebnis_H396.md:16, 59` (k624) | Austauschteil eines Summenfelds = g(J_N − 1) (B1) | Diagonale (Konvention) | ja | nicht im Bestand; „Abziehen des Eigenanteils steht nirgends“ |
+
+## Kern (ohne Urteil)
+- Eine Regel, die einen Eigenanteil von einer Kopplung **zwischen Moden** abzieht (Diagonale b → −a), steht im Bestand nur für N = 2 (Zeilen 8, 11) und in der Austausch-Lesart ohne Quelle (21). Für N = 4 gibt es sie nicht.
+- Die Konstantenabzüge ¼ und 5/4 (Zeilen 1–5) wirken auf Erzeuger-Quadrat, Spin/Fläche und Kern-Kompression, nicht auf eine Kopplungsmatrix.
+- Zeile 18 verlangt, einen Diagonalabzug herzuleiten statt zu setzen. Zeilen 6, 7, 15 lassen die Diagonale stehen.
+- Spurfreiheit als Konvention des Nullpunkts (9, 10, 13, 14) ist als Annahme oder Test vorhanden, nicht als hergeleitete Regel.
