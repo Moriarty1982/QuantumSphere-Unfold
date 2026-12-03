@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H385 (k613) · Claude-Thread „weitermachen“
+
+- **H385** (Vorab 3f62cd1): Gibt es einen gemeinsamen Grund für Z2 (Kern bei 45°) und den W-Vektor? **Widerlegt.** Kein Bestandsoperator ist auf Kern und Triade
+  zugleich die 45°-Spiegelung: Kern L8·C = J_B = i·z̄, Triade T_⊥ (spin-umklappend); die Kopplung überträgt den Winkel nicht (zwei Bedingungen bleiben zwei).
+  Nachträglich: Z2 ⇔ Kern fest unter J_B, Nähe zu H317. Bilanz H381–H385. Seed-Liste gleich. Rechnung k613 Python, Gegenprobe k613b Wolfram. Ordner
+  `hilbert_shift_felder_2026_11_24/z2_w_gemeinsam_h385/`.
+- Weggabel bei Marc: (a) Strang „W-Vermittler“ anhalten und Runde v5-r10 einbauen (Empfehlung) / (b) Test „Z2 = Kern fest unter J_B, gegen S1“.
+- Nächste freie Nummern H386, k614. Nächste Runde v5-r10 (soll H382–H385 aufnehmen).
+
 ## 03.12.2026 · H384 (k612) · Claude-Thread „weitermachen“
 
 - **H384** (Vorab fb4f136): Ist der Kopplungsvektor des W-Vermittlers der Koide-Kern bei 45° (Z2) in der Triade? **Trägt teilweise.** v = (s + e₃)/√2 ist der
