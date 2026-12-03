@@ -14,6 +14,7 @@ import hashlib
 import json
 from decimal import Decimal, getcontext
 from fractions import Fraction
+from functools import lru_cache
 from pathlib import Path
 import re
 
@@ -152,9 +153,15 @@ def check_frame_maps(database, versions):
 # ---- counting postulate root ---------------------------------------------------------------------------------------
 def counting_root(area, terms=500, digits=60):
     getcontext().prec = digits
+    return _counting_root(tuple(area(k) for k in range(1, terms + 1)), digits)
+
+
+@lru_cache(maxsize=None)
+def _counting_root(coefficients, digits):
+    """Bisection on the counting sum; deterministic, so repeated calls with the same areas reuse the result."""
+    getcontext().prec = digits
     two = Decimal(2)
     ln2 = two.ln()
-    coefficients = [area(k) for k in range(1, terms + 1)]
 
     def total(g):
         return sum(((1 - g * c) * ln2).exp() for c in coefficients)

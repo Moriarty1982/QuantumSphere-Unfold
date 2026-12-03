@@ -29,6 +29,7 @@ Passing the boot proves bookkeeping only: what rests on the kernel is as good as
 """
 
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -164,6 +165,28 @@ def check_registers(boot):
                           row["derived"])
 
 
+# Probe results of pure recipe modules (exact algebra, no data files), keyed by module hash and arguments.
+# Booting repeatedly in one process (tests, MCP server) then recomputes the sedenion tables only once.
+PURE_RECIPE_MODULES = {"hs_tower.py", "z3_copies.py"}
+_PROBE_CACHE = {}
+
+
+def _run_probe(module, function, name, arguments):
+    module_path = Path(module.__file__)
+    if module_path.name not in PURE_RECIPE_MODULES:
+        return function(dict(arguments, recipe=name))
+    key = (name, hashlib.sha256(module_path.read_bytes()).hexdigest(), json.dumps(arguments, sort_keys=True))
+    if key not in _PROBE_CACHE:
+        try:
+            _PROBE_CACHE[key] = ("ok", function(dict(arguments, recipe=name)))
+        except ValueError as error:
+            _PROBE_CACHE[key] = ("error", str(error))
+    kind, value = _PROBE_CACHE[key]
+    if kind == "error":
+        raise ValueError(value)
+    return copy.deepcopy(value)
+
+
 def check_recipes(boot):
     from qam import recipes
 
@@ -182,7 +205,7 @@ def check_recipes(boot):
             register = pr.load_register(arguments["version"])
             arguments = dict(arguments, entry_hash=pr.entry_hashes(register)[arguments["entry"]])
         try:
-            out = function(dict(arguments, recipe=name))
+            out = _run_probe(module, function, name, arguments)
         except ValueError as error:
             boot.reject(f"recipe {name}", f"probe rejected: {error}")
             continue

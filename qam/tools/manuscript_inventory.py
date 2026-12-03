@@ -15,21 +15,16 @@ ENTRYPOINTS = {
 }
 
 
+_ESCAPE_OR_COMMENT = re.compile(r'\\.|%[^\n]*', re.S)
+
+
 def mask_comments(text):
-    """Mask comments without changing offsets or line numbers."""
-    chars = list(text)
-    index = 0
-    while index < len(text):
-        if text[index] == '\\':
-            index += 2
-        elif text[index] == '%':
-            end = text.find('\n', index)
-            end = len(text) if end < 0 else end
-            chars[index:end] = [' '] * (end - index)
-            index = end
-        else:
-            index += 1
-    return ''.join(chars)
+    """Mask comments without changing offsets or line numbers.
+
+    An escaped character (backslash plus the next character) is kept; a comment runs from % to the end of the line
+    and becomes spaces of the same length. One regular-expression pass, same result as the former character loop.
+    """
+    return _ESCAPE_OR_COMMENT.sub(lambda m: m.group() if m.group().startswith('\\') else ' ' * len(m.group()), text)
 
 
 # Round items: the research layers state results as \paragraph{Theoremlet v4.10.0-r21.12 (...)} and similar,
