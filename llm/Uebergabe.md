@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 03.12.2026 · Runde v5-r12 gebaut · Claude-Thread „weitermachen“
+
+- **Runde v5-r12** (Erkundung Seed-Liste, H404–H406; Label `sec:v5-r12-seed-list-eleven-to-nine`, Ordner `notes/research/v5_r12_seed_liste_elf_auf_neun/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`. Seed-Liste jetzt 7 Zahlen, 2 Bits, **9 Setzungen** (S7 folgt aus S6, S5 entfällt). Die Urteile H404 und H406 hängen an vorab festgelegten Abgrenzungen (sonst „trägt teilweise“, Zahlen 11 bzw. 10); der Typ L/R von Q_* bleibt offen, unbenutzt. Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.
+- Artikel auf dem Stand v5-r12 (Entwürfe, Versionen/DOIs/Register unverändert): Preprint 0.8.0-Entwurf (Abschnitt 5.4/Tests, Anhang D.1, `layerv5r12`) und „One Object, Three Frames“ 1.5.0-Entwurf (06-beta, 09-open, C-changes). Beide Artikel kompilieren. Wiki nachgezogen.
+- Nächste Runde v5-r13. Nächste freie Nummern H407, k635.
+
 ## 03.12.2026 · H406 (k634) · Claude-Thread „weitermachen“
 
 - **H406** (Vorab-Notiz `Vorab_H406.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/`): Haben die Gewichte L : R = 1 : 2 in Q und G einen gemeinsamen Ursprung? **Trägt.** Der Betrag folgt in beiden aus der Aufspaltung 3 : 1 zwischen span{1, e} und e^⊥ (Form ½·L(e)(1 + 2J_e), exakt für e₇ auf 𝕆 und e₈ auf 𝕊); nachträglich gilt auf 𝕆 Q(e₇) = ½ − (i/3)·G₈ (Rest 0, Wolfram exakt). Keine Bestandskonstruktion verbindet die Hände, aber kein Ergebnis hängt an der relativen Hand (Q(e₈) wird außerhalb von H334/H405 nirgends benutzt). Python (k634) + Wolfram (k634b) stimmen überein; Qiskit nicht eingesetzt. **S5 entfällt. Seed-Liste gesunken: 7 Zahlen, 2 Bits, 9 strukturelle Setzungen** (vorher 10; Nummer S5 bleibt als „entfallen“ stehen). Grenze: gilt unter der Abgrenzung „relative Hand ohne Ergebnis ist kein Eintrag“; sonst trägt teilweise und die Zahl bleibt 10. Buchführung: README, Seed-Liste, Wiki (Forschungsstand, Offene-Probleme inkl. Seed-Stand), PR #657, Issue #17.
