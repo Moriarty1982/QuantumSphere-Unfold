@@ -328,6 +328,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 ## Änderungsnachweis
 
+**03.12.2026, H378 (S11 gegen S4, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **02.12.2026, H377 (Null-Lesart in der Wandgleichung, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **02.12.2026, Arbeitsabläufe:** Hinweise-fuer-LLMs: Merge-Regel auf den Dauerauftrag vom 26./27.11.2026 nachgezogen (grüne CI ohne Rückfrage). Begleitend die Anleitungen `sitzung-uebergeben`, `weitermachen`, `hypothese-testen`, `wiki-nachziehen`, `op5-vergleichsmodell-rechnen` und `github-einstellungen` auf Stand v5.9.0 gebracht (Nummernprüfung auf GitHub, TeX-Cache, LLM-Dateien nie auf Zenodo, Methoden unter `skills/`). Kein neuer Inhalt.
