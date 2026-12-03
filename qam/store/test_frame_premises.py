@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -19,11 +20,23 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 class FramePremiseTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Registering all research notes is the slow part; do it once and give every test its own copy of the store.
+        cls.template = TemporaryDirectory()
+        cls.template_db = Path(cls.template.name) / 'store.sqlite3'
+        notes, _ = register_research_notes(cls.template_db, REPO)
+        cls.template_records, _ = register_frame_premises(cls.template_db, REPO, notes)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.template.cleanup()
+
     def setUp(self):
         self.folder = TemporaryDirectory()
         self.db = Path(self.folder.name) / 'store.sqlite3'
-        notes, _ = register_research_notes(self.db, REPO)
-        self.records, _ = register_frame_premises(self.db, REPO, notes)
+        shutil.copyfile(self.template_db, self.db)
+        self.records = json.loads(json.dumps(self.template_records))
 
     def tearDown(self):
         self.folder.cleanup()
