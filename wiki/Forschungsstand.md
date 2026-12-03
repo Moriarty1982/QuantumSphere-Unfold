@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### OP5-Sonden als Prüfung der HC-Viertelphase (03.12.2026)
+
+Der Vergleich zerlegt den W-Tauschblock in Summen- und Differenzkanal mit Verhältnis 3:1. Symmetrische Frequenzpunkte könnten vermittelte Kreuzantwort und Rückterm auch bei affin driftendem Direktpfad prüfen. Im gleich gekoppelten Dreisondenmodell gelingt 3:1 genau bei einer relativen Diagonalenergie ε=2g, äquivalent zu einer Nullmode im geraden Sondenblock. Die vorhandene Eichnullrichtung und die Schließung des Sondenraums legen diese Energie nicht fest. Für beide Kanäle fehlt eine entsprechend kalibrierte Messreihe. OP1 und OP5 bleiben offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_W_Vermittler.md)
+
 ### HC-Viertelphase als bedingte Schaltung (03.12.2026)
 
 Vier feste partielle Tausche um π/6 und eine gemeinsame Ablesung mit zwei ungefilterten HS(0)-Referenzkernen ergeben im markierten Ausgang exakt W=P₊−iP₋. Die Erfolgswahrscheinlichkeit beträgt für jeden Eingang rund 4,85 %. Die gemeinsame Messung erhält den additiven Modellstrom auch im Fehlschlagzweig. Eine alternative Spinablesung mit ganzzahlig gewichteten Paartauschen führt ebenfalls zu W. Die gemeinsame Ablesung und ihre Mehrkern-Kopplung bleiben als Feldoperation offen. OP1 bleibt offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_HC_Viertelphase.md)

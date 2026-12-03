@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · OP5-Anschluss der W-Erkundung
+
+- OP5 liefert eine Prüfmethode für die Kopplung zwischen Summen- und Differenzkanal. Die passenden phasenreferenzierten Messdaten fehlen. Im gleich gekoppelten Dreisondenmodell ist die notwendige Verstimmung ε=2g äquivalent zur Nullmode des geraden Sondenblocks. Die bekannte Eichrichtung und die Invarianz des Blocks erzwingen sie nicht. OP1 und OP5 bleiben offen. [Erkundung](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/kern_hc_halb_h380/Erkundung_W_Vermittler.md)
+- Erkundung ohne neue H-, k- oder Rundennummer. Die Artikelentwürfe stehen weiterhin auf v5-r08.
+
 ## 03.12.2026 · Erkundung zur HC-Viertelphase
 
 - W=P₊−iP₋ als markierter, stromerhaltender Schaltungsschritt reproduziert. Vier feste π/6-Tausche und eine gemeinsame Ablesung mit ungefilterter HS(0)-Referenz liefern etwa 4,85 % Erfolgswahrscheinlichkeit. Eine alternative gewichtete Tauschsumme wählt die verlangte Spin-1-Überlagerung aus.
