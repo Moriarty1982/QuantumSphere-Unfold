@@ -1,0 +1,182 @@
+Konvention: C = [[1, 0], [0, -1]] ; L8|Kern = [[0, -1], [1, 0]] ; J_B = L8.C = [[0, 1], [1, 0]] ; J_B symmetrisch: True ; L8 antisymmetrisch: True
+<C> =  -chi**2 + phi**2 ; <J_B> =  2*chi*phi ; <L8> =  0 ; <C>^2 + <J_B>^2 - |z|^4 = 0
+
+=== Teil A: Hubbard-Stratonovich exakt, Kanaltabelle auf dem Kern (g = gamma^2/(4 lambda_H)) ===
+Normierung: ||X||_HS^2 = tr(X^T X) = 1 (Orthonormalbasis, Gram-Schmidt in der Reihenfolge der Kanalangabe). ||1||_HS = sqrt2, ||C|| = ||J_B|| = ||L8|| = sqrt2, ||P+-|| = 1.
+[{1}] n = 1; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = (chi**2 + phi**2)**2/2  ->  V_ind = -g*(chi**2 + phi**2)**2/2
+     (alpha, beta) = (-g/2, 0); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (-g/2, 0, -g, 0, -g/2)
+     2a - b = 0; V''(pi/4)|_(g=1) = 0; V'(pi/4) = 0; => flach (kein Winkel ausgezeichnet); K = 1/(3cos^2 t) dort: -
+     r63: lam = a = -g/2, kappa = b = -g ; Vorzeichen von beta (Quartik-Teil <C>^2): 0 (flach)
+[{C}] n = 1; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = (chi - phi)**2*(chi + phi)**2/2  ->  V_ind = -g*(chi - phi)**2*(chi + phi)**2/2
+     (alpha, beta) = (0, -g/2); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (-g/2, 0, g, 0, -g/2)
+     2a - b = -2*g; V''(pi/4)|_(g=1) = -4; V'(pi/4) = 0; => Minimum bei 0.00, 90.00, 180.00, 270.00 Grad; K = 1/(3cos^2 t) dort: 0.333333, inf, 0.333333, inf
+     r63: lam = a = -g/2, kappa = b = g ; Vorzeichen von beta (Quartik-Teil <C>^2): - (Maximum bei 45)
+[{J_B}] n = 1; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = 2*chi**2*phi**2  ->  V_ind = -2*chi**2*g*phi**2
+     (alpha, beta) = (-g/2, g/2); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (0, 0, -2*g, 0, 0)
+     2a - b = 2*g; V''(pi/4)|_(g=1) = 4; V'(pi/4) = 0; => Minimum bei 45.00, 135.00, 225.00, 315.00 Grad; K = 1/(3cos^2 t) dort: 0.666667, 0.666667, 0.666667, 0.666667
+     r63: lam = a = 0, kappa = b = -2*g ; Vorzeichen von beta (Quartik-Teil <C>^2): + (Minimum bei 45)
+[{L8}] n = 1; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = 0  ->  V_ind = 0
+     (alpha, beta) = (0, 0); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (0, 0, 0, 0, 0)
+     2a - b = 0; V''(pi/4)|_(g=1) = 0; V'(pi/4) = 0; => flach (kein Winkel ausgezeichnet); K = 1/(3cos^2 t) dort: -
+     r63: lam = a = 0, kappa = b = 0 ; Vorzeichen von beta (Quartik-Teil <C>^2): 0 (flach)
+[{1, J_B}] n = 2; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = (chi**4 + 6*chi**2*phi**2 + phi**4)/2  ->  V_ind = -g*(chi**4 + 6*chi**2*phi**2 + phi**4)/2
+     (alpha, beta) = (-g, g/2); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (-g/2, 0, -3*g, 0, -g/2)
+     2a - b = 2*g; V''(pi/4)|_(g=1) = 4; V'(pi/4) = 0; => Minimum bei 45.00, 135.00, 225.00, 315.00 Grad; K = 1/(3cos^2 t) dort: 0.666667, 0.666667, 0.666667, 0.666667
+     r63: lam = a = -g/2, kappa = b = -3*g ; Vorzeichen von beta (Quartik-Teil <C>^2): + (Minimum bei 45)
+[{1, C}] n = 2; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = chi**4 + phi**4  ->  V_ind = -g*(chi**4 + phi**4)
+     (alpha, beta) = (-g/2, -g/2); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (-g, 0, 0, 0, -g)
+     2a - b = -2*g; V''(pi/4)|_(g=1) = -4; V'(pi/4) = 0; => Minimum bei 0.00, 90.00, 180.00, 270.00 Grad; K = 1/(3cos^2 t) dort: 0.333333, inf, 0.333333, inf
+     r63: lam = a = -g, kappa = b = 0 ; Vorzeichen von beta (Quartik-Teil <C>^2): - (Maximum bei 45)
+[{1, C, J_B}] n = 3; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = (chi**2 + phi**2)**2  ->  V_ind = -g*(chi**2 + phi**2)**2
+     (alpha, beta) = (-g, 0); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (-g, 0, -2*g, 0, -g)
+     2a - b = 0; V''(pi/4)|_(g=1) = 0; V'(pi/4) = 0; => flach (kein Winkel ausgezeichnet); K = 1/(3cos^2 t) dort: -
+     r63: lam = a = -g, kappa = b = -2*g ; Vorzeichen von beta (Quartik-Teil <C>^2): 0 (flach)
+[{1, C, J_B, L8}] n = 4; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = (chi**2 + phi**2)**2  ->  V_ind = -g*(chi**2 + phi**2)**2
+     (alpha, beta) = (-g, 0); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, 0, 0); Monome (a, c31, b, c13, c) = (-g, 0, -2*g, 0, -g)
+     2a - b = 0; V''(pi/4)|_(g=1) = 0; V'(pi/4) = 0; => flach (kein Winkel ausgezeichnet); K = 1/(3cos^2 t) dort: -
+     r63: lam = a = -g, kappa = b = -2*g ; Vorzeichen von beta (Quartik-Teil <C>^2): 0 (flach)
+[{P+ = (1+J_B)/2} (C_HC aus r83, ein Rang-1-Projektor)] n = 1; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = (chi + phi)**4/4  ->  V_ind = -g*(chi + phi)**4/4
+     (alpha, beta) = (-g/2, g/4); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, -g/2, 0); Monome (a, c31, b, c13, c) = (-g/4, -g, -3*g/2, -g, -g/4)
+     2a - b = g; V''(pi/4)|_(g=1) = 4; V'(pi/4) = 0; => Minimum bei 45.00, 225.00 Grad; K = 1/(3cos^2 t) dort: 0.666667, 0.666667
+     r63: lam = a = -g/4, kappa = b = -3*g/2 ; Vorzeichen von beta (Quartik-Teil <C>^2): + (Minimum bei 45)
+[{P- = (1-J_B)/2}] n = 1; HS-Stationaritaet h = -gamma q/(2 lam): Rest 0, Hesse = 2 lam (Minimum ueber H fuer lam > 0): True; V_ind = -g sum q^2: True
+     sum q^2 = (chi - phi)**4/4  ->  V_ind = -g*(chi - phi)**4/4
+     (alpha, beta) = (-g/2, g/4); Rest (|z|^2<C>, |z|^2<J>, <C><J>) = (0, g/2, 0); Monome (a, c31, b, c13, c) = (-g/4, g, -3*g/2, g, -g/4)
+     2a - b = g; V''(pi/4)|_(g=1) = 0; V'(pi/4) = 0; => Minimum bei 135.00, 315.00 Grad; K = 1/(3cos^2 t) dort: 0.666667, 0.666667
+     r63: lam = a = -g/4, kappa = b = -3*g/2 ; Vorzeichen von beta (Quartik-Teil <C>^2): + (Minimum bei 45)
+
+Vollstaendigkeit: Summe ueber eine HS-Orthonormalbasis des Raums aller reellen symmetrischen 2x2: sum q^2 = |z|^4 (isotrop); Zusatz L8 (antisymmetrisch) traegt fuer reelles z nichts bei.
+Komplexe Kontrolle (Psi in C^2, H hermitesch, alle vier Basismatrizen): sum q^2 - (Psi^dagger Psi)^2 = 0
+   nur {1, sx, sz} (ohne sy): sum q^2 - (Psi^dagger Psi)^2 = -2*p0**2*p3**2 + 4*p0*p1*p2*p3 - 2*p1**2*p2**2 (= -(Im-Teil sy)^2/2)
+
+lambda_H < 0 (Stationaritaet ist dann Maximum ueber H, V_ind = +|g| sum q^2): Kanal {J_B}: V_ind = 2*chi**2*g_pos*phi**2 -> beta < 0, Maximum bei 45; Kanal {C}: +|g|<C>^2/2 -> Minimum bei 45 nur wegen beta > 0 im Kanal C
+
+=== Teil B1: J-Lesarten ===
+J = L8^-1 R8: J^2 = 1: True ; symmetrisch: True ; diagonal: True ; Spur -12.0 (+1 auf Kern: Kernblock [[1.0, 0.0], [0.0, 1.0]] )
+C(f) = (1 + J)/2 mit J = L8^-1 R8: Rang 2 (= 2 = Kern, r79.1(c)); Kernblock [[1.0, 0.0], [0.0, 1.0]]  -> auf dem Kern die Identitaet; Quadratform <z,C z> = |z|^2
+   Kanal span{1, J} auf dem Kern = span{1}: V_ind = -(g/2)|z|^4 (Zeile [{1}] oben): alpha = -g/2, beta = 0, flach.
+C_HC = (1 + J_B)/2 mit J_B = L8.C: Rang 8 ; J_B symmetrisch: True ; Kernblock [[0.5, 0.5], [0.5, 0.5]] = P+ (Rang-1-Projektor auf die 45-Grad-Achse)
+   zwei Lesarten von 'Kanal span{1, J_B}': (i) Operatorraum der zwei Matrizen {1, J_B} (zweidimensional, Zeile [{1, J_B}]): beta = +g/2 > 0 und 45 Grad Minimum;
+   (ii) nur die eine Matrix C_HC = P+ (eindimensional, Zeile [{P+}]): V_ind = -g (phi + chi)^4/4, Minimum bei 45 Grad (J_B-fester Strahl), aber C-ungerade Reste (c31 != 0).
+   Der Feldterm in U_HC ist  lam_H ||H_C - Lambda||^2 mit H_C Matrixfeld; der Raum, in dem H_C variiert, ist im Bestand NICHT auf span{1,J_B} oder {C_HC} eingeschraenkt (siehe Fundstellen unten).
+   Kontrolle: Kernblock von J_B und von L8.C auf S gleich: True ; Kern invariant unter J_B: True
+
+Fundstellen (Datei:Zeile) -- Definition des Feldes H_C und sein Operatorraum:
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2038: \begin{definition}[Probe--closure field content]
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2042: &&\text{(septonic probe spinor)},\\
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2047: \mathcal H_C(x)
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2048: &&&\text{(Heisenberg compensator field)}.
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2065: + \kappa\,\mathcal H_C\,n_\mu
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2069: $\kappa,\eta\in\mathbb R$ are effective couplings.
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2095: $\alpha,\beta,\gamma\in\mathbb R$ are effective coefficients.
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2200: \label{thm:variational-form}
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2208: - \bar\Psi\Omega\Psi
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2211: - U_{HC}
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2221: U_{HC}
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2279: with effective coefficients $\rho,\sigma\ge 0$.
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2289: This realizes the compensator as a positive semidefinite measure of
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2339: \begin{corollary}[Vanishing compensator in the exact sector]
+   sources/research/parts/v470/12_structural_core.tex:439: is the Heisenberg compensator. Equivalently,
+   sources/research/parts/v470/12_structural_core.tex:694: The identification $C = \Pi^{(\mathcal{M})}_{\mathrm{spec}}$ has a direct
+   sources/research/parts/v470/12_structural_core.tex:928: readout and may vanish in an exact sector ($\mathcal{H}_C = 0$ in the
+   sources/research/parts/v470/12_structural_core.tex:929: photon frame; cf.\ the closed master system). But under the
+   sources/research/parts/v470/12_structural_core.tex:931: concerns only the \emph{visible defect shadow} in a given regime, not
+   sources/research/parts/v470/12_structural_core.tex:933: $C = \Pi^{(\mathcal{M})}_{\mathrm{spec}}$
+   sources/research/parts/v470/12_structural_core.tex:1008: $C = \Pi^{(\mathcal{M})}_{\mathrm{spec}}$
+   sources/research/parts/v470/12_structural_core.tex:1745: QFT, probe). Let $\mathcal{H}_C$ denote the Heisenberg compensator,
+   sources/research/parts/v470/12_structural_core.tex:1831: the kernel $C = \Pi^{(\mathcal{M})}_{\mathrm{spec}}$.
+   sources/research/parts/v470/12_structural_core.tex:1885: kernel $C = \Pi^{(\mathcal{M})}_{\mathrm{spec}}$
+   sources/research/parts/hc-dynamics-and-geometry.tex:197: There is a separate reality issue. For ordinary Hermitian internal
+   sources/research/parts/hc-dynamics-and-geometry.tex:239: independent Hermitian matching target $\Lambda$, the real test action
+   sources/research/parts/hc-dynamics-and-geometry.tex:240: with penalty $\lambda_H\operatorname{Tr}(H-\Lambda)^2$ has sources
+   sources/research/parts/hc-dynamics-and-geometry.tex:251: E_H&=\kappa^2n_\nu D_\mu^AX^{\mu\nu}
+   sources/research/parts/hc-dynamics-and-geometry.tex:252: -2\lambda_H(H-\Lambda)-\gamma S.
+   sources/research/parts/v470/20_frame_and_teichmueller.tex:65: The Heisenberg compensator $C(f) = \tfrac{1}{2}(f+Jf)$ is a
+   sources/research/parts/v470/10_sphaera_and_physics.tex:413: \begin{proposition}[Compensator as near-collision in $K_3$]\label{prop:compensator}
+   sources/research/parts/v470/26_inherited_technical_appendices.tex:65: \begin{definition}[Global Heisenberg-compensator matrix]
+   sources/research/parts/v470/26_inherited_technical_appendices.tex:69: C=\tfrac12(\mathrm{id}+J)
+   sources/research/parts/v4100-post-release-layers.tex:11599: (c) \(\operatorname{rank}C=2\), \(\operatorname{rank}A=14\) for \(C=\tfrac12(1+J)\): the compensator \(C\) is exactly the projection onto the kernel of H237.
+   sources/research/parts/v4100-post-release-layers.tex:12709: The compensator is \(C_{\rm HC}=\tfrac12(\mathbf 1+\sigma_x)=\tfrac12(\mathbf 1+J_B)\) with partner \(A=\mathbf 1-C_{\rm HC}\).  Put
+   sources/research/parts/v4100-post-release-layers.tex:12824: \item[(d)] \emph{The compensator under V1.}  At each of the four frames \(C_{\rm HC}\) keeps half of the content; the kept part lies at \(b_C=+1\) (\(\mathbf E=\mathbf B\)), the removed
+   sources/research/parts/v4100-post-release-layers.tex:12825: part at \(b_C=-1\).  The compensator forms the \(J_B\)-even part, that is what M and T have in common, in line with v4.9.0-r02.4.
+Gefundene Dateien mit 'mathcal H_C' / 'H_C' in J-Naehe (Zeilen, in denen H_C und J_B oder J gemeinsam auftreten):
+   Zahl solcher Zeilen: 0
+
+=== Teil B2: Vorzeichen von lambda_H, gamma, kappa; Lambda auf dem Kern ===
+Fundstellen (Vorzeichenangaben):
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2069: $\kappa,\eta\in\mathbb R$ are effective couplings.
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2095: $\alpha,\beta,\gamma\in\mathbb R$ are effective coefficients.
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2120: J^{(C_7)}_\nu &:= \lambda_C\,\partial_\nu
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2122: J^{(HC)}_\nu &:= \lambda_H\,\partial_\nu
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2218: \lambda_C\,
+   sources/research/parts/v470/10_sphaera_and_physics.tex:2223: \lambda_H\,
+   sources/research/parts/hc-dynamics-and-geometry.tex:240: with penalty $\lambda_H\operatorname{Tr}(H-\Lambda)^2$ has sources
+   sources/research/parts/hc-dynamics-and-geometry.tex:252: -2\lambda_H(H-\Lambda)-\gamma S.
+   sources/research/parts/hc-dynamics-and-geometry.tex:258: the target reaction $E_\Lambda=2\lambda_H(H-\Lambda)$ in the
+Ergebnis: im Bestand steht gamma, kappa, eta in R (10_sphaera:Master-Gleichung/Definition der kovarianten Ableitung); rho, sigma >= 0 fuer Lambda (Definition der expliziten Schliessungsfunktion);
+   fuer lambda_H steht KEINE Vorzeichen- oder Positivitaetsangabe (nur als Strafkoeffizient 'penalty' in der Wirkung -U_HC und als Faktor in J^(HC)). 'lambda_H > 0' ist Lesart von 'Strafe', nicht Satz.
+   V_ind geht mit gamma^2 (Vorzeichen von gamma, ebenso Vorzeichen der Dirac-Metrik eta_D in Psi-bar = Psi^dagger eta_D, faellt heraus: q -> -q); mit 1/lambda_H nur dessen Vorzeichen.
+   kappa (Kopplung H_C n_mu in D_mu) geht fuer homogene H nicht ins Potential ein: X_{mu nu} = n_nu D_mu H - n_mu D_nu H = 0 fuer konstantes H und A = 0 (hc-dynamics, Realitaetsabschnitt); kappa^2 Tr(XX) ist Gradiententerm von H.
+   Lambda = (rho + sigma) R_C^dagger R_C >= 0 (PSD; die zwei Summanden von Lambda gleich, da [M,Q] und R_C dieselben Bloecke mit anderem Vorzeichen haben, Kreuzterme Q M^T Q_perp Q M Q_perp = 0); Lambda = 0 bei exaktem Abschluss R_C = 0, 'H_C = 0 im Photon-Frame' (Rem. HC shadow vs kernel).
+   Eine Bestandsform fuer Lambda[M16, P_C7] eingeschraenkt auf den Kern gibt es nicht (M16 und P_C7 auf dem Kern sind nirgends angegeben); der Kern wird in H319/v5-r04 als Lichtpunkt gesetzt, wo H_C^(P) = 0 laut Rem.
+Lambda = (l1 1 + lC C + lJ J_B)/sqrt2 = [[sqrt(2)*(l1 + lC)/2, sqrt(2)*lJ/2], [sqrt(2)*lJ/2, sqrt(2)*(l1 - lC)/2]] ; Eigenwerte [sqrt(2)*(l1 - sqrt(lC**2 + lJ**2))/2, sqrt(2)*(l1 + sqrt(lC**2 + lJ**2))/2] -> PSD <=> l1 >= sqrt(lC^2 + lJ^2)
+J_B-symmetrisch (J_B Lambda J_B = Lambda) <=> lC = 0: True ; allgemein J_B Lambda J_B - Lambda = [[-sqrt(2)*lC, 0], [0, sqrt(2)*lC]]
+[Kanal {1, J_B}] Komponenten von Lambda im Kanal: [l1, lJ]; V(z) = -(chi**4*g + 6*chi**2*g*phi**2 - sqrt(2)*chi**2*gamma*l1 - 2*sqrt(2)*chi*gamma*lJ*phi + g*phi**4 - sqrt(2)*gamma*l1*phi**2)/2
+[Kanal {1, C, J_B}] Komponenten von Lambda im Kanal: [l1, lC, lJ]; V(z) = -(2*chi**4*g + 4*chi**2*g*phi**2 - sqrt(2)*chi**2*gamma*l1 + sqrt(2)*chi**2*gamma*lC - 2*sqrt(2)*chi*gamma*lJ*phi + 2*g*phi**4 - sqrt(2)*gamma*l1*phi**2 - sqrt(2)*gamma*lC*phi**2)/2
+[Kanal {J_B}] Komponenten von Lambda im Kanal: [lJ]; V(z) = -chi*phi*(2*chi*g*phi - sqrt(2)*gamma*lJ)
+[Kanal {C}] Komponenten von Lambda im Kanal: [lC]; V(z) = -(chi - phi)*(chi + phi)*(chi**2*g - g*phi**2 + sqrt(2)*gamma*lC)/2
+[Kanal {1, C}] Komponenten von Lambda im Kanal: [l1, lC]; V(z) = -(2*chi**4*g - sqrt(2)*chi**2*gamma*l1 + sqrt(2)*chi**2*gamma*lC + 2*g*phi**4 - sqrt(2)*gamma*l1*phi**2 - sqrt(2)*gamma*lC*phi**2)/2
+Kanal {1, J_B}, J_B-symmetrisches Lambda (lC = 0): V(r, t) = r**2*(g*r**2*cos(2*t)**2 - 2*g*r**2 + sqrt(2)*gamma*l1 + sqrt(2)*gamma*lJ*sin(2*t))/2
+   dV/dt = -r**2*(g*r**2*sin(4*t) - sqrt(2)*gamma*lJ*cos(2*t)) ; bei t = pi/4: 0 ; bei t = 3pi/4: 0 -> 45 und 135 Grad bleiben stationaer fuer jedes lJ, gamma (cos 2t = 0).
+   Zweite Ableitung bei pi/4: 2*r**2*(2*g*r**2 - sqrt(2)*gamma*lJ)  ; bei 3pi/4: 2*r**2*(2*g*r**2 + sqrt(2)*gamma*lJ)  (g>0: Minimum bei 45 fuer gamma lJ < 0, sonst bei 135 Grad; beide K = 2/3)
+Lage des Minimums (Kanal {1, J_B}, r = 1, g = 1) bei zufaelligem Lambda:
+   lC =  0.0, gamma = +1.972, lJ = -0.373: t_min =   45.000 Grad  (K = 0.666667)
+   lC =  0.0, gamma = -0.730, lJ = +1.179: t_min =   45.000 Grad  (K = 0.666667)
+   lC =  0.0, gamma = -0.915, lJ = -0.760: t_min =  135.000 Grad  (K = 0.666667)
+   lC =  0.3, gamma = -1.381, lJ = +1.104: t_min =   45.000 Grad  (K = 0.666667)
+   lC =  1.0, gamma = -0.730, lJ = +0.008: t_min =   45.000 Grad  (K = 0.666667)
+   -> J_B-symmetrisches Lambda (lC = 0) aendert die Lage nicht (45 oder 135 Grad, K = 2/3); ein C-Anteil lC verschiebt sie. {1, J_B}-Kanal nimmt nur lJ, l1 auf; lC liegt ausserhalb des Kanals (konstante Strafe).
+   Dasselbe mit lC im Kanal {1, C, J_B} (der flache Kanal): V = gamma (l1 |z|^2 + lC <C> + lJ <J_B>)/sqrt2 - g|z|^4 : lC verschiebt den Winkel (rein quadratische Ausrichtung).
+
+=== Teil B3: Gesamtpotential am Kern ===
+V_tot = mu2 |z|^2 + alpha0 |z|^4 + V_ind  (alpha0: J_B- und C-symmetrische Quartik aus anderen Termen; mu2: J_B-symmetrischer Massenterm).
+[{1, J_B}] V_tot quartisch: (a, c31, b, c13, c) = (alpha0 - g/2, 0, 2*alpha0 - 3*g, 0, alpha0 - g/2); (alpha, beta, Rest) = (alpha0 - g, g/2, (0, 0, 0)); 2a - b = 2*g; r63: lambda = alpha0 - g/2, kappa = 2*alpha0 - 3*g
+   Beschraenktheit (A,B >= 0): lambda > 0 und kappa > -2 lambda  <=>  alpha > 0 und alpha + beta > 0 mit alpha = alpha0 - g, beta = g/2:  alpha0 > g.
+   Klasse kappa < 0  <=>  alpha < beta  <=>  alpha0 < 3g/2.  Fenster g < alpha0 < 3g/2 (x = alpha0/g in (1, 3/2)); kappa/lambda = (2x - 3)/(x - 1/2) laeuft dort von -2 bis 0.
+   kappa/lambda(x) = 2*(2*x - 3)/(2*x - 1) ; bei x = 1: -2 ; bei x = 3/2: 0
+   x(r0) = (r0s - 6)/(2*(r0s - 2)) ; r0 = -1.9 -> 1.012820512820513 , r0 = -0.1 -> 1.452380952380952 ; k333/H386-Startfenster r0 in (-1.9, -0.1) <=> alpha0/g in (1.0128, 1.4524) (K = 2/3 exakt bei 1 gegen 1, Klasse (iv)); ganzes Fenster 1 < x < 3/2 hat kappa in (-2 lam, 0).
+[{J_B}] V_tot quartisch: (a, c31, b, c13, c) = (alpha0, 0, 2*alpha0 - 2*g, 0, alpha0); (alpha, beta, Rest) = (alpha0 - g/2, g/2, (0, 0, 0)); 2a - b = 2*g; r63: lambda = alpha0, kappa = 2*alpha0 - 2*g
+[{1}] V_tot quartisch: (a, c31, b, c13, c) = (alpha0 - g/2, 0, 2*alpha0 - g, 0, alpha0 - g/2); (alpha, beta, Rest) = (alpha0 - g/2, 0, (0, 0, 0)); 2a - b = 0; r63: lambda = alpha0 - g/2, kappa = 2*alpha0 - g
+[{C}] V_tot quartisch: (a, c31, b, c13, c) = (alpha0 - g/2, 0, 2*alpha0 + g, 0, alpha0 - g/2); (alpha, beta, Rest) = (alpha0, -g/2, (0, 0, 0)); 2a - b = -2*g; r63: lambda = alpha0 - g/2, kappa = 2*alpha0 + g
+[{P+ = (1+J_B)/2} (C_HC aus r83, ein Rang-1-Projektor)] V_tot quartisch: (a, c31, b, c13, c) = (alpha0 - g/4, -g, 2*alpha0 - 3*g/2, -g, alpha0 - g/4); (alpha, beta, Rest) = (alpha0 - g/2, g/4, (0, -g/2, 0)); 2a - b = g; r63: lambda = alpha0 - g/4, kappa = 2*alpha0 - 3*g/2
+V_tot(r, t) Kanal {1, J_B} = r**2*(alpha0*r**2 + 2*g_pos*r**2*sin(t)**4 - 2*g_pos*r**2*sin(t)**2 - g_pos*r**2/2 + mu2) = mu2 r^2 + (alpha0 - g) r^4 + (g/2) r^4 cos^2(2t)
+   dV/dt = -g_pos*r**4*sin(4*t) ; d2V/dt2 bei pi/4 = 4*g_pos*r**4 (> 0 fuer g > 0, r > 0: Minimum in t unabhaengig von mu2, alpha0)
+   Radial bei t = pi/4: dV/dr = 0 -> [-sqrt(2)*sqrt(-mu2/(alpha0 - g_pos))/2, sqrt(2)*sqrt(-mu2/(alpha0 - g_pos))/2]  (nichttrivial fuer mu2 < 0, alpha0 > g); V_min = -mu2**2/(4*alpha0 - 4*g_pos)
+   Hesse in (r, t) bei (r*, pi/4): [[-4*mu2, 0], [0, g_pos*mu2**2/(alpha0 - g_pos)**2]]
+   K am Minimum = 1/(3 cos^2(pi/4)) = 2/3 exakt (unabhaengig von mu2, alpha0, g, solange alpha0 > g und g > 0)
+   Nur V_ind (alpha0 = 0, mu2 beliebig): V = mu2 r^2 - g r^4 + (g/2) r^4 cos^2(2t): bei t = pi/4 gilt V = mu2 r^2 - g r^4 -> nach unten unbeschraenkt (jede Kanalsumme -g sum q^2 <= 0). Es gibt kein Gleichgewicht ohne einen positiven alpha0 > g.
+   Allgemein: V_ind = -g sum q^2 <= 0 in jedem Kanal; die obere Schranke von sum q^2/|z|^4 je Kanal (numerisch, 3600 Winkel):
+      {1}: max sum q^2/|z|^4 = 0.500000; min = 0.500000
+      {C}: max sum q^2/|z|^4 = 0.500000; min = 0.000000
+      {J_B}: max sum q^2/|z|^4 = 0.500000; min = 0.000000
+      {L8}: max sum q^2/|z|^4 = 0.000000; min = 0.000000
+      {1, J_B}: max sum q^2/|z|^4 = 1.000000; min = 0.500000
+      {1, C}: max sum q^2/|z|^4 = 1.000000; min = 0.500000
+      {1, C, J_B}: max sum q^2/|z|^4 = 1.000000; min = 1.000000
+      {1, C, J_B, L8}: max sum q^2/|z|^4 = 1.000000; min = 1.000000
+      {P+ = (1+J_B)/2} (C_HC aus r83, ein Rang-1-Projektor): max sum q^2/|z|^4 = 1.000000; min = 0.000000
+      {P- = (1-J_B)/2}: max sum q^2/|z|^4 = 1.000000; min = 0.000000
+Kanal {P+}: V_tot(r,t) = r**2*(alpha0*r**2 + g_pos*r**2*sin(t)**4 + sqrt(2)*g_pos*r**2*cos(2*t + pi/4)/2 - 3*g_pos*r**2/4 + mu2) ; dV/dt bei pi/4: 0 ; d2V/dt2 bei pi/4: 4*g_pos*r**4  (> 0: Minimum; 2(2a - b - c31) = 2g... siehe oben)
+Mit J_B-symmetrischem Lambda (lC = 0) in {1, J_B}: V_tot(r,t) = r**2*(alpha0*r**2 + g*r**2*cos(2*t)**2/2 - g*r**2 + sqrt(2)*gamma*l1/2 + sqrt(2)*gamma*lJ*sin(2*t)/2 + mu2)
+   dV/dt = -r**2*(g*r**2*sin(4*t) - sqrt(2)*gamma*lJ*cos(2*t)) -> Stationaritaet in t bei cos 2t = 0 (45 und 135 Grad); K = 2/3 in beiden Faellen.
+
+FERTIG
