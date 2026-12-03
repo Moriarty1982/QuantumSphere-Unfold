@@ -35,9 +35,8 @@ unveröffentlichten Entwurf lässt sich keine neue Version abzweigen.
 
 ### 0.05. Offene Vorarbeiten vor der nächsten Veröffentlichung
 
-- **Windows-Test beschleunigen** (Auftrag des Autors vom 02.12.2026): Der Job `tests (windows-latest)` in
-  `.github/workflows/qam-batch.yml` dauert zu lange. Vor dem nächsten Release zuerst optimieren (etwa Cache für pip,
-  nur die nötigen Tests auf Windows, Teilung oder Parallelisierung), über Zweig und PR; danach diesen Punkt streichen.
+- Derzeit keine. (Erledigt am 03.12.2026: Windows-Test beschleunigt, PR #621; `tests (windows-latest)` von 10:16 auf 4:46 Minuten,
+  Store-Tests 7:36 → 3:08, Secure Boot 1:19 → 0:18.)
 
 ### 0.1. Aussagen-Datenbank und LLM-Kontext abgleichen
 

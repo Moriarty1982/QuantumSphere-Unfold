@@ -124,7 +124,6 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
     - die Entscheidung, dass eine neue öffentliche Version entsteht.
 - **Zenodo-Vorschau prüfen** (Auftrag des Autors vom 24.11.2026): Nach jedem Hochladen auf Zenodo, auch nach dem Veröffentlichen,
   die Vorschau kontrollieren und bei Bedarf korrigieren (`zenodo-fix-preview.yml`; Einzelheiten in `notes/anleitungen/zenodo-release.md`).
-- **Vor dem nächsten Release** (Auftrag des Autors vom 02.12.2026): zuerst den Windows-Test der CI (`tests (windows-latest)`, `qam-batch.yml`) beschleunigen; Einzelheiten in `notes/anleitungen/zenodo-release.md`, Schritt 0.05.
 - **Zenodo-Vorbereitung:** Vor jeder neuen Veröffentlichung die
   [Anleitung zur Vorbereitung der Aussagen-Datenbank und des LLM-Kontexts](notes/anleitungen/zenodo-datenbank-vorbereiten.md) anwenden.
 - **Issues nachziehen** (Dauerauftrag des Autors vom 15.11.2026): Nach jeder inhaltlichen Änderung (Runde, Erkundung mit
