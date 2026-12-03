@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## Projekterinnerung vom 03.12.2026 · Lokales LLM und QAM
+
+Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einsetzen. Es formuliert Ansätze und MML-Anfragen, MMA führt sie aus. Das Modell liest die Belege und reagiert auf CONTINUE, GUARD oder REJECT. Codex prüft anschließend Mathematik, Prämissenspuren und offene Guards und korrigiert bei Bedarf. Bei der nächsten Übergabe mitnehmen.
+
+OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
+
 ## 03.12.2026 · H392 (k620, Erkundung) · Claude-Thread „weitermachen“
 
 - **H392** (Erkundung, keine Vorab-Notiz): Entscheidet der Kernblock allein Z2? **Nein.** Auf dem Kern bilden Fluss und Spiegelungen C, J_B die Diedergruppe D4; die Kopien-ℤ₃ wirkt dort nur als ±1. D4-invariante Quartiken sind nur bei 0° und 45° stationär, die Lage entscheidet das Vorzeichen 2a − b (Bit aus H386). Seed-Liste gleich. Rechnung k620 Python, Gegenprobe k620b Wolfram (stimmen überein). Ordner `hilbert_shift_felder_2026_11_24/kernblock_z2_h392/`.
