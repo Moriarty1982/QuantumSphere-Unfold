@@ -1,0 +1,44 @@
+k605 Ausgabe (Wolfram Language 15.0.1, Lauf 3 des Skripts k605_null_lesart.wl, 02.12.2026)
+Lauf 1: Annahme {J, Gamma8 Gamma_a} = 0 falsch (A3); daraus Zerlegung in Block Q_a und Rest. Lauf 2: Symbol C ist in Wolfram geschuetzt
+(C[1] blieb unausgewertet), daher Cr. Nur die Laufnummer und die Namen geaendert, keine Kriterien.
+Warnungen: "Symbol::undefined2" ist die statische Pruefung des Evaluators (Funktionen per SetDelayed); "General::messages" gehoert dazu.
+Kein Fehler in einer Rechnung. E: Tanh[Log[3]/2] bleibt unausgewertet, ist 1/2 (tanh(ln 3 / 2) = (3-1)/(3+1)).
+
+WL = "15.0.1 for Linux x86 (64-bit) (July 2, 2026)"
+A0: Lam = 1/2 + J, J^2 = 1, Eigenwerte Lam = {True, True, {{3/2, 2}, {-1/2, 14}}}
+A1: {Gamma_mu, Gamma_nu} = -2 delta fuer mu,nu = 1..8 = True
+A1': {Gamma_mu, Gamma_nu} = -2 delta fuer mu,nu = 1..15 (Anzahl verletzter Paare von 120) = 42
+A2: (Gamma8 Gamma_a)^2 = -1 fuer a = 1..7 = {True, True, True, True, True, True, True}
+A3: {J, Gamma8 Gamma_a} = 0 fuer a = 1..7 = {False, False, False, False, False, False, False}
+A3': [J, Gamma8 Gamma_a] = 0 fuer a = 1..7 = {False, False, False, False, False, False, False}
+A4: Rang PK, PD = {2, 14}
+A4: PK Gamma_a PK = 0, PD Gamma_a PD = 0 (a = 1..7) = {{True, True, True, True, True, True, True}, {False, False, False, False, False, False, False}}
+A4: Rang PD Gamma_a PK, PK Gamma_a PD (a = 1..7) = {{2, 2}, {2, 2}, {2, 2}, {2, 2}, {2, 2}, {2, 2}, {2, 2}}
+A4: dasselbe fuer Gamma8 Gamma_a: PK B PK = 0, PD B PD = 0 = {{True, True, True, True, True, True, True}, {False, False, False, False, False, False, False}}
+B1: Q_a invariant unter N(p): [Q_a, B_a] = 0, [Q_a, J] = 0 (a = 1..7) = {{True, True}, {True, True}, {True, True}, {True, True}, {True, True}, {True, True}, {True, True}}
+B1: im Block Q_a: Q T^2 Q = (m^2 + p^2) Q (a = 1..7) = {True, True, True, True, True, True, True}
+B1: im Rest Cr_a: J = -1 und (N + m/2)^2 = p^2 auf Cr_a (a = 1..7) = {{True, True}, {True, True}, {True, True}, {True, True}, {True, True}, {True, True}, {True, True}}
+B1: Eigenwerte von N(p), a = 1, mit Vielfachheit = {{-1/2*m - p, 6}, {-1/2*m + p, 6}, {(m - 2*Sqrt[m^2 + p^2])/2, 2}, {m/2 + Sqrt[m^2 + p^2], 2}}
+B2: Querimpuls in mehreren Richtungen, p = (1, 2, 2, 0, 0, 0, 0), m = 1: Eigenwerte von N mit Vielfachheit (erwartet Kernpaar 1/2 +- Sqrt[10]) = {{(1 + 2*Sqrt[10])/2, 2}, {-7/2, 6}, {(1 - 2*Sqrt[10])/2, 2}, {5/2, 6}}
+B3: Null-Fluss T^2 = 0 genau bei p^2 = -m^2; Loesung = {{p -> (-I)*m}, {p -> I*m}}
+B3: Lorentz-Lesart (eine Querrichtung Zeit): p^2 -> k^2 - En^2, Null-Fluss bei En^2 = k^2 + m^2 (Massenschale, Schwelle) = 0
+B4: am Null-Punkt (m = 1, p = I): Eigenwerte von N mit Vielfachheit = {{-1/2 + I, 6}, {-1/2 - I, 6}, {1/2, 4}}
+B4: im Block Q_1: T nilpotent (Q T^2 Q = 0), Q T Q != 0, Rang Q T Q = {True, True, 2}
+B4: im Rest Cr_1 bei p = I: (N + 1/2)^2 = -1 (Drehung) = True
+B4: Diagonale der Jordan-Form, Anzahl Einsen auf der Nebendiagonale = {{-1/2 - I, -1/2 + I, 1/2}, 2}
+B5: eta(s) = 1/2 ln|(1/2+s)/(1/2-s)|, s = |T|/m; Werte s = 1 (p = 0), s = 0 (Null-Fluss) = {Log[3]/2, 0}
+B5: alle s >= 0 mit eta(s) = 1/2 ln 3 = {{s -> 1/4}, {s -> 1}}
+B5: T^2/m^2 dort (> 0 = Schub) = {1, 1/16}
+B5: p^2/m^2 dort = {0, -15/16}
+C1: wirksamer Queroperator auf dem Kern-Nullmodenraum PK Gamma_a PK (Kern flach, keine Querbewegung) = {0, 0, 0, 0, 0, 0, 0}
+C2: Richtungen: Gamma_a laesst D invariant? (nein, e_a und e_(8+a) gehen in den Kern) = {False, False, False, False, False, False, False}
+C2: Rest Cr_a: Gamma_a Cr_a = Cr_a Gamma_a Cr_a und (Cr_a Gamma_a)^2 = -Cr_a (Wandmoden der 12 Rest-Richtungen laufen quer mit Geschwindigkeit 1) = {{True, True}, {True, True}, {True, True}, {True, True}, {True, True}, {True, True}, {True, True}}
+C2: {Deff_a, Deff_b} = -2 delta PD auf D (a,b = 1..7) = False
+C2: Singulaerwerte von Deff_1 (Geschwindigkeit 1 auf welchem Unterraum) = {{1., 12}}
+C3: Verlust aus D in den Kern: Rang PK Gamma_a PD = {2, 2, 2, 2, 2, 2, 2}
+D1: eta_0 = 1/2 ln(k1/k2) am Null-Punkt (beide Raten 1/2) = 0
+D2: tanh eta_0 = 0
+D3: Spuranteil/m am Null-Punkt; parabolischer Parameter nicht invariant (T nilpotent, Skala basisabhaengig); Frobenius |Q T Q|/m im Block und je Wurzel der Blockdimension = {1/2, 2*Sqrt[2], Sqrt[2]}
+D4: |p|/m am Null-Punkt = 1
+D: Lesungen {D1, D2, D3 Spur, D3 Frobenius/2, D4} im Korridor? = {{0., False}, {0., False}, {0.5, False}, {1.4142135623730951, False}, {1., False}}
+E: Kontrolle eta(1) = 1/2 ln 3 = artanh 1/2, tanh = 1/2, e^-eta = 1/Sqrt[3] = {Log[3]/2 == ArcTanh[1/2], Tanh[Log[3]/2], 1/Sqrt[3]}

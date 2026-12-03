@@ -1,0 +1,91 @@
+k605b Gegenprobe (Python, numpy 2.5.3, sympy 1.14.0)
+Sedenionen per eigener Cayley-Dickson-Implementierung; Basis e_0..e_15
+Kontrolle: e1*e2 = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  e8*e8 = [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+== A ==
+A0: Lam == 1/2 + J exakt: True ; J^2 = 1: True
+A0: Eigenwerte Lam mit Vielfachheit: [((np.float64(-0.5), np.float64(0.0)), 14), ((np.float64(1.5), np.float64(0.0)), 2)]  exakt (sympy): {3/2: 2, -1/2: 14}
+A1: {L_i,L_j} = -2 delta, i,j=1..8:  True
+A1': verletzte Paare (i<=j, 1..15) von 120: 42
+A2: B_a^2 = -1, a=1..7: [True, True, True, True, True, True, True]
+A3: {J,B_a}=0: [False, False, False, False, False, False, False]
+A3': [J,B_a]=0: [False, False, False, False, False, False, False]
+A3'': Restnormen ||{J,B_a}||, ||[J,B_a]||: [(6.928203, 4.0), (6.928203, 4.0), (6.928203, 4.0), (6.928203, 4.0), (6.928203, 4.0), (6.928203, 4.0), (6.928203, 4.0)]
+
+== B ==
+B0: PK Projektor: True  Rang PK, PD: 2 14
+B0: Bild von PK = span{e0,e8}: [0, 8] ; PK == e0e0+e8e8: True
+B1: Q_a Projektor, Rang 4: [True, True, True, True, True, True, True]
+B1: [Q_a,B_a]=0, [Q_a,J]=0: [(True, True), (True, True), (True, True), (True, True), (True, True), (True, True), (True, True)]
+B1: (a, Q T^2 Q=(m^2+p^2)Q, C(N+m/2)^2=p^2 C, J=-1 auf C) zufaellig m,p: [(1, True, True, True), (2, True, True, True), (3, True, True, True), (4, True, True, True), (5, True, True, True), (6, True, True, True), (7, True, True, True)]
+B1 sympy a=1: Q T^2 Q - (m^2+p^2) Q == 0: True
+B1 sympy a=1: (C(N+m/2))^2 - p^2 C == 0: True
+B1 sympy a=1: Eigenwerte N: {m/2 - sqrt(m**2 + p**2): 2, m/2 + sqrt(m**2 + p**2): 2, -m/2 + p: 6, -m/2 - p: 6}
+B1 numerisch a=1: Eigenwerte N (m=1,p=0.7): [((np.float64(-1.2), np.float64(0.0)), 6), ((np.float64(-0.72065556), np.float64(0.0)), 2), ((np.float64(0.2), np.float64(0.0)), 6), ((np.float64(1.72065556), np.float64(0.0)), 2)]
+B1 numerisch a=4: Eigenwerte N (m=1,p=0.7): [((np.float64(-1.2), np.float64(0.0)), 6), ((np.float64(-0.72065556), np.float64(0.0)), 2), ((np.float64(0.2), np.float64(0.0)), 6), ((np.float64(1.72065556), np.float64(0.0)), 2)]
+B1 numerisch a=7: Eigenwerte N (m=1,p=0.7): [((np.float64(-1.2), np.float64(0.0)), 6), ((np.float64(-0.72065556), np.float64(0.0)), 2), ((np.float64(0.2), np.float64(0.0)), 6), ((np.float64(1.72065556), np.float64(0.0)), 2)]
+   erwartet: 1/2 +- sqrt(1+p^2) = 1.720655562 -0.720655562 je 2; -1/2 +- p = 0.19999999999999996 -1.2 je 6
+B2: p=(1,2,2,0,0,0,0), m=1: Eigenwerte: [((np.float64(-3.5), np.float64(0.0)), 6), ((np.float64(-2.66227766), np.float64(0.0)), 2), ((np.float64(2.5), np.float64(0.0)), 6), ((np.float64(3.66227766), np.float64(0.0)), 2)]  erwartet 1/2+-sqrt(10) = 3.66227766 -2.66227766 (2 je), -1/2+-3 = 2.5 -3.5 (6 je)
+B2: p=[0.0, 0.0, 0.0, 3.0, 4.0, 0.0, 0.0] |p|=5.000000 Eigenwerte: [((np.float64(-5.5), np.float64(0.0)), 6), ((np.float64(-4.59901951), np.float64(0.0)), 2), ((np.float64(4.5), np.float64(0.0)), 6), ((np.float64(5.59901951), np.float64(0.0)), 2)] erw. 1/2+-sqrt(1+p^2)=5.599020/-4.599020, -1/2+-|p|=4.500000/-5.500000
+B2: p=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] |p|=2.645751 Eigenwerte: [((np.float64(-3.14575131), np.float64(0.0)), 6), ((np.float64(-2.32842712), np.float64(0.0)), 2), ((np.float64(2.14575131), np.float64(0.0)), 6), ((np.float64(3.32842712), np.float64(0.0)), 2)] erw. 1/2+-sqrt(1+p^2)=3.328427/-2.328427, -1/2+-|p|=2.145751/-3.145751
+B2: p=[0.3, -1.0, 0.0, 2.0, 0.0, 0.5, 0.0] |p|=2.310844 Eigenwerte: [((np.float64(-2.810844), np.float64(0.0)), 6), ((np.float64(-2.01793566), np.float64(0.0)), 2), ((np.float64(1.810844), np.float64(0.0)), 6), ((np.float64(3.01793566), np.float64(0.0)), 2)] erw. 1/2+-sqrt(1+p^2)=3.017936/-2.017936, -1/2+-|p|=1.810844/-2.810844
+B4: Null-Punkt m=1, p=i: Eigenwerte N (sympy): {1/2: 4, -1/2 - I: 6, -1/2 + I: 6}
+B4: Q1 T^2 Q1 == 0: True ; Q1 T Q1 != 0: True ; Rang Q1 T Q1: 2
+B4: T^2 auf ganzem Raum Rang: 12 ; T^2 Q1 = 0: True
+B4: Rang (N-1/2)^1 auf Block Q1: 2 (Q1-Block hat dim 4);  auf ganzem Raum: 14
+B4: Rang (N-1/2)^2 auf Block Q1: 0 (Q1-Block hat dim 4);  auf ganzem Raum: 12
+B4: Jordan am Eigenwert 1/2: dim ker(N-1/2) = 2 , dim ker (N-1/2)^2 = 4 , alg. Vielfachheit = 4
+B4: C1: (N+1/2)^2 = -1 auf C1: True
+B4: Eigenwerte N (m=1,p=i) numerisch gerundet: [((np.float64(-0.5), np.float64(-1.0)), 6), ((np.float64(-0.5), np.float64(1.0)), 6), ((np.float64(0.5), np.float64(0.0)), 4)]
+
+== C ==
+C0: eta(1) = 0.5493061443340549  ln3/2 = 0.5493061443340549 ; eta(s->0): eta(1e-9) = 2.0000000504584394e-09  eta(0) = 0.0
+/home/user/QuantumSphere-Unfold/notes/research/hilbert_shift_felder_2026_11_24/null_lesart_h377/k605b_gegenprobe.py:114: RuntimeWarning: divide by zero encountered in divide
+  eta = lambda s: 0.5 * np.log(abs((0.5 + s) / (0.5 - s)))
+C0: numerische Nullstellen s >= 0 (Gitter 2e6 Punkte, s in [0,5]): [np.float64(0.25), np.float64(1.0)]
+C0: analytisch (sympy) (1/2+s)/|1/2-s| = 3: [1/4, 1]  ; Fall (1/2+s)/(1/2-s)=1/3 hat keine Loesung s>=0 (s=-1)
+C0: s=0.25: T^2/m^2 = s^2 = 0.062500 ; p^2/m^2 = s^2-1 = -0.937500
+C0: s=1.00: T^2/m^2 = s^2 = 1.000000 ; p^2/m^2 = s^2-1 = 0.000000
+C1: Scan p^2 in [-1.5,3], m=1, Block Q_1: T^2 = (1+p^2) auf Q1 (Kontrolle numerisch via komplexem p)
+   p^2     T^2(Q1)   Art        s=sqrt|T^2|  eta (reell?)
+   -1.50   -0.5000  Drehung     0.707107   komplex (Drehung, kein reelles eta)
+   -1.25   -0.2500  Drehung     0.500000   komplex (Drehung, kein reelles eta)
+   -1.00    0.0000  null        0.000000   0.000000 (Jordan, nilpotent)
+   -0.75    0.2500  Schub       0.500000   inf
+   -0.50    0.5000  Schub       0.707107   0.881374
+   -0.25    0.7500  Schub       0.866025   0.658479
+    0.00    1.0000  Schub       1.000000   0.549306
+    0.25    1.2500  Schub       1.118034   0.481212
+    0.50    1.5000  Schub       1.224745   0.433507
+    0.75    1.7500  Schub       1.322876   0.397683
+    1.00    2.0000  Schub       1.414214   0.369499
+    1.25    2.2500  Schub       1.500000   0.346574
+    1.50    2.5000  Schub       1.581139   0.327450
+    1.75    2.7500  Schub       1.658312   0.311181
+    2.00    3.0000  Schub       1.732051   0.297120
+    2.25    3.2500  Schub       1.802776   0.284809
+    2.50    3.5000  Schub       1.870829   0.273912
+    2.75    3.7500  Schub       1.936492   0.264178
+    3.00    4.0000  Schub       2.000000   0.255413
+C1: eta = 1/2 ln 3 im Scan auch bei s=1/4 (p^2=-15/16): T^2=1/16 > 0 Schub; Scan-Stellen mit eta=1/2 ln3 und Art: [(np.float64(0.0), 'Schub')]
+/home/user/QuantumSphere-Unfold/notes/research/hilbert_shift_felder_2026_11_24/null_lesart_h377/k605b_gegenprobe.py:154: RuntimeWarning: divide by zero encountered in divide
+  sv = np.sqrt(t2[mask]); ev = 0.5 * np.log(np.abs((.5 + sv) / (.5 - sv)))
+C1: fein: p^2-Werte mit eta=1/2ln3 (nur T^2>0 vorhanden): [-0.938, -0.0] | alle haben T^2>0: True
+C1: einziger Null-Punkt T^2=0 bei p^2 = -1: eta = 0.0 ; Drehung fuer p^2<-1: kein reelles eta
+
+== D ==
+D1: ||PK L_a PK||: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  ||PK B_a PK||: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+D2: Singulaerwerte PD L_1 PD: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+D2': Singulaerwerte PD B_1 PD: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+D3: Rang PK L_a PD, PD L_a PK (a=1..7): [(2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2)]
+D3: Rang PD L_a PD (a=1..7): [12, 12, 12, 12, 12, 12, 12]
+D4: Rest C_1: C L_1 C = L_1 C?: True ; (C B C)^2 = -C: True ; Singulaerwerte C B_1 C: [0.0, 1.0]
+D4: {PD B_a PD, PD B_b PD} = -2 delta PD (a,b=1..7): False
+
+== E ==
+E: eta0 (D1)                                  = 0.000000000  im Korridor [0.549074;0.549784]: False
+E: tanh eta0 (D2)                             = 0.000000000  im Korridor [0.549074;0.549784]: False
+E: Spuranteil 1/2 (D3)                        = 0.500000000  im Korridor [0.549074;0.549784]: False
+E: Frobenius(Q1 T Q1)/2 (D3), Frob=2.828427125 = 1.414213562  im Korridor [0.549074;0.549784]: False
+E: |p|/m (D4)                                 = 1.000000000  im Korridor [0.549074;0.549784]: False
+E: Kontrolle: eta(1)=1/2 ln3 = 0.549306144 im Korridor: True ; tanh = 0.500000000 ; e^-eta = 0.577350269 ; (artanh 1/2 = 0.549306144)
