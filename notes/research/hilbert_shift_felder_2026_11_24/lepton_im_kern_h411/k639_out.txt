@@ -1,0 +1,283 @@
+================================================================================================================
+H411 (k639): geladenes Lepton im Kern?  Python (numpy), Sedenionen 16-dim.  OHNE Urteil.
+================================================================================================================
+Bausteine: [G,R8] = 0.0e+00; Spektrum Q^L_(+e8) auf C(x)S (Vielfachheiten 2,6,6,2): [2, 6, 6, 2]; Gamma8 G = 1/2 + J mit J^2 = 1: 0.0e+00; J = +1 auf Kern: 0.0e+00, -1 auf Rest: 0.0e+00
+G^2 = -9/4 auf Kern: 0.0e+00; G^2 = -1/4 auf Rest: 0.0e+00
+
+################################################################################################################
+##### sign(c) = +1:  I = +1 R(e8);  Spur P_E = 8.000;  P_E Projektor: 0.0e+00
+
+--- Teil A: G auf E+ ---
+  [G, P_E] = 0.0e+00;  [Gamma8 G, P_E] = 0.0e+00;  [J, P_E] = 0.0e+00;  [Pk,P_E] = 0.0e+00; [Pd,P_E] = 0.0e+00
+  Zustandslinie Kern              : Dim 1; |G| = 1.5000 (G^2 = -|G|^2 auf Raum: 0.0e+00); G/i = -1.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Zustandslinie Richtungen e7/e15 : Dim 1; |G| = 0.5000 (G^2 = -|G|^2 auf Raum: 0.0e+00); G/i = -0.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Zustandslinie farbig 3          : Dim 3; |G| = 0.5000 (G^2 = -|G|^2 auf Raum: 2.9e-16); G/i = -0.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Zustandslinie farbig 3bar       : Dim 3; |G| = 0.5000 (G^2 = -|G|^2 auf Raum: 2.9e-16); G/i = -0.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Kontrolle G = -|G| I auf E+: ||(G + |G| I) P_E|| = 0.0000;  G = +|G| I auf E+: ||(G - |G| I) P_E|| = 4.0000  (G = -sign(c)|G| I erwartet)
+  Kernlinie, Richtungslinie Einheitsvektoren in E+: <k|d> = 0.0e+00; |k> = (1 - i sc e8)/sqrt2-Form: P_E e8 - i*sc*P_E 1 = 0.0e+00
+  Tausch S: unitaer 8.9e-16, S^2 = 1 8.9e-16, S vertauscht mit P_E 0.0e+00, mit P3,P3bar 2.9e-16,2.9e-16
+  S Q_W+ S^+ = Q_W- auf E+:  ||(S Q_W+ S^+ - Q_W-) P_E|| = 5.5e-16;  S Q_W- S^+ = Q_W+: 5.5e-16;  (zum Vergleich ||(Q_W+ - Q_W-)P_E|| = 1.4142)
+  ||[S, G|E+]|| = 1.4142  (!= 0: der Tausch vertauscht nicht mit G); ||[S, |G|]|| auf E+ = 1.4142
+  G-Wert nach Tausch: S G S^+ - G auf E+: 1.4142
+
+--- Teil C-K1: G-Wand (H375), Nullmoden psi = cosh(x)^(mu lam) v mit Gamma8 G v = lam v, auf E+ ---
+  Eigenwerte von Gamma8 G (gerundet, Zahl): +3/2: 2, -1/2: 14; sonst 0
+  Residuum Gamma8 psi' + mu tanh(x) G psi (numerisch, 8 Stichproben): 4.3e-10
+  Normierbarkeit: cosh^(mu lam) fuer mu>0 fallend nur lam<0: Kink (mu>0): lam = -1/2 (Richtungen); Antikink (mu<0 bzw. -tanh): lam = +3/2 (Kern)
+  ||[Gamma8 G, Q_W+]|| = 1.9e-16, ||[Gamma8 G, Q_W-]|| = 1.9e-16
+
+  Ladungen unter W+ (= Q^L_+e8):
+    Antikink (Kern)       : E+-Zustaende 1 (q=1: 1); Sum q = 1.0000; JR-Ladung = +-1/2 Sum q = +-0.5000   [Zusatz: 1/2 Sum (q-1/2) = +0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Kink (14 Richtungen)  : E+-Zustaende 7 (q=0: 1, q=1/3: 3, q=2/3: 3); Sum q = 3.0000; JR-Ladung = +-1/2 Sum q = +-1.5000   [Zusatz: 1/2 Sum (q-1/2) = -0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Wandpaar: Sum q beider Waende = 4.0000 (= Spur Q auf E+ = 4.0000); JR-Ladung gleiche Vorzeichen +-1/2*(Sk + Sa) = +-2.0000; entgegengesetzte (Kink +, Antikink -): 1/2*(Sk - Sa) = +1.0000
+    Kriterien nur zur Kenntnis: JR(Kink) = 1.5000 ganzzahlig: False; JR(Antikink) = 0.5000 ganzzahlig: False; Sum q Antikink null: False; Sum q Kink null: False; Paar JR gleich 0: False; Paar (Kink-Antikink)/2 null: False
+
+  Ladungen unter W- (= Q^L_-e8):
+    Antikink (Kern)       : E+-Zustaende 1 (q=0: 1); Sum q = 0.0000; JR-Ladung = +-1/2 Sum q = +-0.0000   [Zusatz: 1/2 Sum (q-1/2) = -0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Kink (14 Richtungen)  : E+-Zustaende 7 (q=1/3: 3, q=2/3: 3, q=1: 1); Sum q = 4.0000; JR-Ladung = +-1/2 Sum q = +-2.0000   [Zusatz: 1/2 Sum (q-1/2) = +0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Wandpaar: Sum q beider Waende = 4.0000 (= Spur Q auf E+ = 4.0000); JR-Ladung gleiche Vorzeichen +-1/2*(Sk + Sa) = +-2.0000; entgegengesetzte (Kink +, Antikink -): 1/2*(Sk - Sa) = +2.0000
+    Kriterien nur zur Kenntnis: JR(Kink) = 2.0000 ganzzahlig: True; JR(Antikink) = 0.0000 ganzzahlig: True; Sum q Antikink null: True; Sum q Kink null: False; Paar JR gleich 0: False; Paar (Kink-Antikink)/2 null: False
+
+--- Teil C-K2: Ruhe-Raten |G| der 8 E+-Zustaende gegen Massen ---
+  W+: Kern: e (q=1.000, |G|=1.500, x1); Richt.: nu (q=0.000, |G|=0.500, x1); 3: u (q=0.667, |G|=0.500, x3); 3bar: d (q=0.333, |G|=0.500, x3)
+    Raten-Ordnung: Kern (e) 3/2 > alle anderen 7 Zustaende (1/2, 7-fach entartet)  -> Verhaeltnis Kern/andere = 3.000
+    Gen 1: Kernzustand = e (m = 5.110e-01 MeV), anderer neutraler = nu (m = 3.790e-10); (i) Leptonen allein m(Kern) > m(anderer neutraler): JA (Verhaeltnis 1.348e+09); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = d, 4.700e+00 MeV)
+    Gen 2: Kernzustand = e (m = 1.057e+02 MeV), anderer neutraler = nu (m = 8.810e-09); (i) Leptonen allein m(Kern) > m(anderer neutraler): JA (Verhaeltnis 1.199e+10); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.270e+03 MeV)
+    Gen 3: Kernzustand = e (m = 1.777e+03 MeV), anderer neutraler = nu (m = 5.011e-08); (i) Leptonen allein m(Kern) > m(anderer neutraler): JA (Verhaeltnis 3.546e+10); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.726e+05 MeV)
+  W-: Kern: nu (q=0.000, |G|=1.500, x1); Richt.: e (q=1.000, |G|=0.500, x1); 3: u (q=0.667, |G|=0.500, x3); 3bar: d (q=0.333, |G|=0.500, x3)
+    Raten-Ordnung: Kern (nu) 3/2 > alle anderen 7 Zustaende (1/2, 7-fach entartet)  -> Verhaeltnis Kern/andere = 3.000
+    Gen 1: Kernzustand = nu (m = 3.790e-10 MeV), anderer neutraler = e (m = 5.110e-01); (i) Leptonen allein m(Kern) > m(anderer neutraler): NEIN (Verhaeltnis 7.417e-10); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = d, 4.700e+00 MeV)
+    Gen 2: Kernzustand = nu (m = 8.810e-09 MeV), anderer neutraler = e (m = 1.057e+02); (i) Leptonen allein m(Kern) > m(anderer neutraler): NEIN (Verhaeltnis 8.338e-11); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.270e+03 MeV)
+    Gen 3: Kernzustand = nu (m = 5.011e-08 MeV), anderer neutraler = e (m = 1.777e+03); (i) Leptonen allein m(Kern) > m(anderer neutraler): NEIN (Verhaeltnis 2.820e-11); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.726e+05 MeV)
+
+--- Teil C-K3 (a): Feld F (H247, k464) auf E+ , Gewichte je Ladungsraum und Block ---
+  Aufbau: F(delta) = (1 + e8)/sqrt2 + exp(delta Gv) u_0(p), Gv = (L8 - R8)/2 (Erzeuger der reinen Richtungsdrehung mit Ladung 1 auf den Ebenen = Drehwinkel delta, auf dem Kern null: 0.0e+00); Kopienueberlappe mit u_{th_k}(p), th_k = 0, 2pi/3, 4pi/3.
+
+  Richtung p = e1 (wie k464):
+    delta = 2/9        (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67858 -0.29683] = cos(d+th_k)
+       W+: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = pi/12 - x  (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67857 -0.29684] = cos(d+th_k)
+       W+: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = pi/6 - x   (0.484021): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.88513 -0.84556 -0.03957] = cos(d+th_k)
+       W+: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = 0          (0.000000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 1.  -0.5 -0.5] = cos(d+th_k)
+       W+: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = 0,3        (0.300000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.95534 -0.7336  -0.22174] = cos(d+th_k)
+       W+: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = pi/12      (0.261799): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.96593 -0.70711 -0.25882] = cos(d+th_k)
+       W+: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+
+  Richtung p = e7:
+    delta = 2/9        (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67858 -0.29683] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+    delta = pi/12 - x  (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67857 -0.29684] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+    delta = pi/6 - x   (0.484021): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.88513 -0.84556 -0.03957] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+    delta = 0          (0.000000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 1.  -0.5 -0.5] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+    delta = 0,3        (0.300000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.95534 -0.7336  -0.22174] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+    delta = pi/12      (0.261799): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.96593 -0.70711 -0.25882] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+
+  Richtung p = 0,6 e1 + 0,8 e7:
+    delta = 2/9        (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67858 -0.29683] = cos(d+th_k)
+       W+: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = pi/12 - x  (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67857 -0.29684] = cos(d+th_k)
+       W+: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = pi/6 - x   (0.484021): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.88513 -0.84556 -0.03957] = cos(d+th_k)
+       W+: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = 0          (0.000000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 1.  -0.5 -0.5] = cos(d+th_k)
+       W+: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = 0,3        (0.300000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.95534 -0.7336  -0.22174] = cos(d+th_k)
+       W+: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = pi/12      (0.261799): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.96593 -0.70711 -0.25882] = cos(d+th_k)
+       W+: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+
+  Zusatz: starre Familie F_s(theta) = exp(theta G)(1 + u_0(e1)), theta = 2 delta (k464 'nachtraeglich'):
+    delta = pi/12      W+: Gewichte q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000; reiner Ladungszustand: False
+    delta = pi/12      W-: Gewichte q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000; reiner Ladungszustand: False
+    delta = 2/9        W+: Gewichte q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000; reiner Ladungszustand: False
+    delta = 2/9        W-: Gewichte q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000; reiner Ladungszustand: False
+    delta = pi/12 - x  W+: Gewichte q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000; reiner Ladungszustand: False
+    delta = pi/12 - x  W-: Gewichte q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000; reiner Ladungszustand: False
+
+--- Teil C-K3 (b): H170-Vektoren auf E+ ---
+  1        : |P_E v|^2 = 0.5000;  W+: q=1: 1.0000;  W-: q=0: 1.0000;
+  e8       : |P_E v|^2 = 0.5000;  W+: q=1: 1.0000;  W-: q=0: 1.0000;
+  e7       : |P_E v|^2 = 0.5000;  W+: q=0: 1.0000;  W-: q=1: 1.0000;
+  e15      : |P_E v|^2 = 0.5000;  W+: q=0: 1.0000;  W-: q=1: 1.0000;
+  1 + e7   : |P_E v|^2 = 1.0000;  W+: q=0: 0.5000, q=1: 0.5000;  W-: q=0: 0.5000, q=1: 0.5000;
+  e8 + e15 : |P_E v|^2 = 1.0000;  W+: q=0: 0.5000, q=1: 0.5000;  W-: q=0: 0.5000, q=1: 0.5000;
+  Re/Im-Zerlegung bezueglich I (Re = 1-Anteil, Im = I-Bild): P_E e8 = i*sc*P_E 1: Rest 0.0e+00; P_E e15 = +-i P_E e7: Rest 0.0e+00 (Vorzeichen [1])
+  W+: in jedem q-Eigenraum von E+: ||Re w||^2 = ||Im w||^2 und Im w = -I Re w: groesste Abweichung 9.8e-16  (Re- und Im-Teil liegen im selben q-Eigenraum)
+  W-: in jedem q-Eigenraum von E+: ||Re w||^2 = ||Im w||^2 und Im w = -I Re w: groesste Abweichung 6.8e-16  (Re- und Im-Teil liegen im selben q-Eigenraum)
+
+################################################################################################################
+##### sign(c) = -1:  I = -1 R(e8);  Spur P_E = 8.000;  P_E Projektor: 0.0e+00
+
+--- Teil A: G auf E+ ---
+  [G, P_E] = 0.0e+00;  [Gamma8 G, P_E] = 0.0e+00;  [J, P_E] = 0.0e+00;  [Pk,P_E] = 0.0e+00; [Pd,P_E] = 0.0e+00
+  Zustandslinie Kern              : Dim 1; |G| = 1.5000 (G^2 = -|G|^2 auf Raum: 0.0e+00); G/i = +1.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Zustandslinie Richtungen e7/e15 : Dim 1; |G| = 0.5000 (G^2 = -|G|^2 auf Raum: 0.0e+00); G/i = +0.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Zustandslinie farbig 3          : Dim 3; |G| = 0.5000 (G^2 = -|G|^2 auf Raum: 2.9e-16); G/i = +0.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Zustandslinie farbig 3bar       : Dim 3; |G| = 0.5000 (G^2 = -|G|^2 auf Raum: 2.9e-16); G/i = +0.5000; I-Wert: I = i auf Raum: 0.0e+00
+  Kontrolle G = -|G| I auf E+: ||(G + |G| I) P_E|| = 4.0000;  G = +|G| I auf E+: ||(G - |G| I) P_E|| = 0.0000  (G = -sign(c)|G| I erwartet)
+  Kernlinie, Richtungslinie Einheitsvektoren in E+: <k|d> = 0.0e+00; |k> = (1 - i sc e8)/sqrt2-Form: P_E e8 - i*sc*P_E 1 = 0.0e+00
+  Tausch S: unitaer 8.9e-16, S^2 = 1 8.9e-16, S vertauscht mit P_E 0.0e+00, mit P3,P3bar 2.9e-16,2.9e-16
+  S Q_W+ S^+ = Q_W- auf E+:  ||(S Q_W+ S^+ - Q_W-) P_E|| = 5.5e-16;  S Q_W- S^+ = Q_W+: 5.5e-16;  (zum Vergleich ||(Q_W+ - Q_W-)P_E|| = 1.4142)
+  ||[S, G|E+]|| = 1.4142  (!= 0: der Tausch vertauscht nicht mit G); ||[S, |G|]|| auf E+ = 1.4142
+  G-Wert nach Tausch: S G S^+ - G auf E+: 1.4142
+
+--- Teil C-K1: G-Wand (H375), Nullmoden psi = cosh(x)^(mu lam) v mit Gamma8 G v = lam v, auf E+ ---
+  Eigenwerte von Gamma8 G (gerundet, Zahl): +3/2: 2, -1/2: 14; sonst 0
+  Residuum Gamma8 psi' + mu tanh(x) G psi (numerisch, 8 Stichproben): 4.3e-10
+  Normierbarkeit: cosh^(mu lam) fuer mu>0 fallend nur lam<0: Kink (mu>0): lam = -1/2 (Richtungen); Antikink (mu<0 bzw. -tanh): lam = +3/2 (Kern)
+  ||[Gamma8 G, Q_W+]|| = 1.9e-16, ||[Gamma8 G, Q_W-]|| = 1.9e-16
+
+  Ladungen unter W+ (= Q^L_+e8):
+    Antikink (Kern)       : E+-Zustaende 1 (q=0: 1); Sum q = 0.0000; JR-Ladung = +-1/2 Sum q = +-0.0000   [Zusatz: 1/2 Sum (q-1/2) = -0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Kink (14 Richtungen)  : E+-Zustaende 7 (q=1/3: 3, q=2/3: 3, q=1: 1); Sum q = 4.0000; JR-Ladung = +-1/2 Sum q = +-2.0000   [Zusatz: 1/2 Sum (q-1/2) = +0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Wandpaar: Sum q beider Waende = 4.0000 (= Spur Q auf E+ = 4.0000); JR-Ladung gleiche Vorzeichen +-1/2*(Sk + Sa) = +-2.0000; entgegengesetzte (Kink +, Antikink -): 1/2*(Sk - Sa) = +2.0000
+    Kriterien nur zur Kenntnis: JR(Kink) = 2.0000 ganzzahlig: True; JR(Antikink) = 0.0000 ganzzahlig: True; Sum q Antikink null: True; Sum q Kink null: False; Paar JR gleich 0: False; Paar (Kink-Antikink)/2 null: False
+
+  Ladungen unter W- (= Q^L_-e8):
+    Antikink (Kern)       : E+-Zustaende 1 (q=1: 1); Sum q = 1.0000; JR-Ladung = +-1/2 Sum q = +-0.5000   [Zusatz: 1/2 Sum (q-1/2) = +0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Kink (14 Richtungen)  : E+-Zustaende 7 (q=0: 1, q=1/3: 3, q=2/3: 3); Sum q = 3.0000; JR-Ladung = +-1/2 Sum q = +-1.5000   [Zusatz: 1/2 Sum (q-1/2) = -0.2500, Vorzeichen der JR-Ladung je Wand +-]
+    Wandpaar: Sum q beider Waende = 4.0000 (= Spur Q auf E+ = 4.0000); JR-Ladung gleiche Vorzeichen +-1/2*(Sk + Sa) = +-2.0000; entgegengesetzte (Kink +, Antikink -): 1/2*(Sk - Sa) = +1.0000
+    Kriterien nur zur Kenntnis: JR(Kink) = 1.5000 ganzzahlig: False; JR(Antikink) = 0.5000 ganzzahlig: False; Sum q Antikink null: False; Sum q Kink null: False; Paar JR gleich 0: False; Paar (Kink-Antikink)/2 null: False
+
+--- Teil C-K2: Ruhe-Raten |G| der 8 E+-Zustaende gegen Massen ---
+  W+: Kern: nu (q=0.000, |G|=1.500, x1); Richt.: e (q=1.000, |G|=0.500, x1); 3: u (q=0.667, |G|=0.500, x3); 3bar: d (q=0.333, |G|=0.500, x3)
+    Raten-Ordnung: Kern (nu) 3/2 > alle anderen 7 Zustaende (1/2, 7-fach entartet)  -> Verhaeltnis Kern/andere = 3.000
+    Gen 1: Kernzustand = nu (m = 3.790e-10 MeV), anderer neutraler = e (m = 5.110e-01); (i) Leptonen allein m(Kern) > m(anderer neutraler): NEIN (Verhaeltnis 7.417e-10); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = d, 4.700e+00 MeV)
+    Gen 2: Kernzustand = nu (m = 8.810e-09 MeV), anderer neutraler = e (m = 1.057e+02); (i) Leptonen allein m(Kern) > m(anderer neutraler): NEIN (Verhaeltnis 8.338e-11); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.270e+03 MeV)
+    Gen 3: Kernzustand = nu (m = 5.011e-08 MeV), anderer neutraler = e (m = 1.777e+03); (i) Leptonen allein m(Kern) > m(anderer neutraler): NEIN (Verhaeltnis 2.820e-11); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.726e+05 MeV)
+  W-: Kern: e (q=1.000, |G|=1.500, x1); Richt.: nu (q=0.000, |G|=0.500, x1); 3: u (q=0.667, |G|=0.500, x3); 3bar: d (q=0.333, |G|=0.500, x3)
+    Raten-Ordnung: Kern (e) 3/2 > alle anderen 7 Zustaende (1/2, 7-fach entartet)  -> Verhaeltnis Kern/andere = 3.000
+    Gen 1: Kernzustand = e (m = 5.110e-01 MeV), anderer neutraler = nu (m = 3.790e-10); (i) Leptonen allein m(Kern) > m(anderer neutraler): JA (Verhaeltnis 1.348e+09); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = d, 4.700e+00 MeV)
+    Gen 2: Kernzustand = e (m = 1.057e+02 MeV), anderer neutraler = nu (m = 8.810e-09); (i) Leptonen allein m(Kern) > m(anderer neutraler): JA (Verhaeltnis 1.199e+10); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.270e+03 MeV)
+    Gen 3: Kernzustand = e (m = 1.777e+03 MeV), anderer neutraler = nu (m = 5.011e-08); (i) Leptonen allein m(Kern) > m(anderer neutraler): JA (Verhaeltnis 3.546e+10); (ii) mit Quarks Kernzustand schwerster der Generation: NEIN (schwerster = u, 1.726e+05 MeV)
+
+--- Teil C-K3 (a): Feld F (H247, k464) auf E+ , Gewichte je Ladungsraum und Block ---
+  Aufbau: F(delta) = (1 + e8)/sqrt2 + exp(delta Gv) u_0(p), Gv = (L8 - R8)/2 (Erzeuger der reinen Richtungsdrehung mit Ladung 1 auf den Ebenen = Drehwinkel delta, auf dem Kern null: 0.0e+00); Kopienueberlappe mit u_{th_k}(p), th_k = 0, 2pi/3, 4pi/3.
+
+  Richtung p = e1 (wie k464):
+    delta = 2/9        (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67858 -0.29683] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = pi/12 - x  (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67857 -0.29684] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = pi/6 - x   (0.484021): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.88513 -0.84556 -0.03957] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = 0          (0.000000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 1.  -0.5 -0.5] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = 0,3        (0.300000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.95534 -0.7336  -0.22174] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+    delta = pi/12      (0.261799): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.96593 -0.70711 -0.25882] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+       W-: Gewicht q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (farbig,q=1/3) 0.25000, (farbig,q=2/3) 0.25000
+
+  Richtung p = e7:
+    delta = 2/9        (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67858 -0.29683] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+    delta = pi/12 - x  (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67857 -0.29684] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+    delta = pi/6 - x   (0.484021): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.88513 -0.84556 -0.03957] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+    delta = 0          (0.000000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 1.  -0.5 -0.5] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+    delta = 0,3        (0.300000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.95534 -0.7336  -0.22174] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+    delta = pi/12      (0.261799): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.96593 -0.70711 -0.25882] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.50000
+       W-: Gewicht q=0: 0.50000, 1/3: 0.00000, 2/3: 0.00000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.50000
+
+  Richtung p = 0,6 e1 + 0,8 e7:
+    delta = 2/9        (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67858 -0.29683] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = pi/12 - x  (0.222222): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.97541 -0.67857 -0.29684] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = pi/6 - x   (0.484021): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.88513 -0.84556 -0.03957] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = 0          (0.000000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 1.  -0.5 -0.5] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = 0,3        (0.300000): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.95534 -0.7336  -0.22174] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+    delta = pi/12      (0.261799): |F|^2 = 2.0000, |P_E F|^2/|F|^2 = 0.5000; Ueberlappe [ 0.96593 -0.70711 -0.25882] = cos(d+th_k)
+       W+: Gewicht q=0: 0.50000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.32000;  reiner Ladungszustand: False; Bloecke: (Kern,q=0) 0.50000, (Richt.,q=1) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+       W-: Gewicht q=0: 0.32000, 1/3: 0.09000, 2/3: 0.09000, 1: 0.50000;  reiner Ladungszustand: False; Bloecke: (Kern,q=1) 0.50000, (Richt.,q=0) 0.32000, (farbig,q=1/3) 0.09000, (farbig,q=2/3) 0.09000
+
+  Zusatz: starre Familie F_s(theta) = exp(theta G)(1 + u_0(e1)), theta = 2 delta (k464 'nachtraeglich'):
+    delta = pi/12      W+: Gewichte q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000; reiner Ladungszustand: False
+    delta = pi/12      W-: Gewichte q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000; reiner Ladungszustand: False
+    delta = 2/9        W+: Gewichte q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000; reiner Ladungszustand: False
+    delta = 2/9        W-: Gewichte q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000; reiner Ladungszustand: False
+    delta = pi/12 - x  W+: Gewichte q=0: 0.50000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.00000; reiner Ladungszustand: False
+    delta = pi/12 - x  W-: Gewichte q=0: 0.00000, 1/3: 0.25000, 2/3: 0.25000, 1: 0.50000; reiner Ladungszustand: False
+
+--- Teil C-K3 (b): H170-Vektoren auf E+ ---
+  1        : |P_E v|^2 = 0.5000;  W+: q=0: 1.0000;  W-: q=1: 1.0000;
+  e8       : |P_E v|^2 = 0.5000;  W+: q=0: 1.0000;  W-: q=1: 1.0000;
+  e7       : |P_E v|^2 = 0.5000;  W+: q=1: 1.0000;  W-: q=0: 1.0000;
+  e15      : |P_E v|^2 = 0.5000;  W+: q=1: 1.0000;  W-: q=0: 1.0000;
+  1 + e7   : |P_E v|^2 = 1.0000;  W+: q=0: 0.5000, q=1: 0.5000;  W-: q=0: 0.5000, q=1: 0.5000;
+  e8 + e15 : |P_E v|^2 = 1.0000;  W+: q=0: 0.5000, q=1: 0.5000;  W-: q=0: 0.5000, q=1: 0.5000;
+  Re/Im-Zerlegung bezueglich I (Re = 1-Anteil, Im = I-Bild): P_E e8 = i*sc*P_E 1: Rest 0.0e+00; P_E e15 = +-i P_E e7: Rest 0.0e+00 (Vorzeichen [-1])
+  W+: in jedem q-Eigenraum von E+: ||Re w||^2 = ||Im w||^2 und Im w = -I Re w: groesste Abweichung 8.1e-16  (Re- und Im-Teil liegen im selben q-Eigenraum)
+  W-: in jedem q-Eigenraum von E+: ||Re w||^2 = ||Im w||^2 und Im w = -I Re w: groesste Abweichung 8.1e-16  (Re- und Im-Teil liegen im selben q-Eigenraum)
+
+################################################################################################################
+##### TABELLE D (Rohdaten; Waehlen nur mechanisch: 'Wahl' = physikalische Lage des Kerns: e+ im Kern (Kern q = 1) bzw. nu im Kern (Kern q = 0); die Wertung gehoert zum Ergebnis)
+sign(c) = +1:  W+ = e+ im Kern,  W- = nu im Kern
+  K1 e+ im Kern  (W+): JR(Kink) = 1.500, JR(Antikink) = 0.500, Paar gleiche Vz. = 2.000, Paar entgegengesetzt = 1.000
+  K1 nu im Kern  (W-): JR(Kink) = 2.000, JR(Antikink) = 0.000, Paar gleiche Vz. = 2.000, Paar entgegengesetzt = 2.000
+  K2 e+ im Kern  (W+): (i) Leptonen allein Gen1/2/3 = ['JA', 'JA', 'JA']; (ii) mit Quarks = ['NEIN', 'NEIN', 'NEIN']
+  K2 nu im Kern  (W-): (i) Leptonen allein Gen1/2/3 = ['NEIN', 'NEIN', 'NEIN']; (ii) mit Quarks = ['NEIN', 'NEIN', 'NEIN']
+  K3a e+ im Kern  (W+): reine Ladungszustaende in 0 von 18 Stichproben 
+  K3a nu im Kern  (W-): reine Ladungszustaende in 0 von 18 Stichproben 
+  K3b e+ im Kern  (W+): q-Eigenraum von P_E 1: ['1'], von P_E e8: ['1'], von P_E e7: ['0']
+  K3b nu im Kern  (W-): q-Eigenraum von P_E 1: ['0'], von P_E e8: ['0'], von P_E e7: ['1']
+sign(c) = -1:  W+ = nu im Kern,  W- = e+ im Kern
+  K1 nu im Kern  (W+): JR(Kink) = 2.000, JR(Antikink) = 0.000, Paar gleiche Vz. = 2.000, Paar entgegengesetzt = 2.000
+  K1 e+ im Kern  (W-): JR(Kink) = 1.500, JR(Antikink) = 0.500, Paar gleiche Vz. = 2.000, Paar entgegengesetzt = 1.000
+  K2 nu im Kern  (W+): (i) Leptonen allein Gen1/2/3 = ['NEIN', 'NEIN', 'NEIN']; (ii) mit Quarks = ['NEIN', 'NEIN', 'NEIN']
+  K2 e+ im Kern  (W-): (i) Leptonen allein Gen1/2/3 = ['JA', 'JA', 'JA']; (ii) mit Quarks = ['NEIN', 'NEIN', 'NEIN']
+  K3a nu im Kern  (W+): reine Ladungszustaende in 0 von 18 Stichproben 
+  K3a e+ im Kern  (W-): reine Ladungszustaende in 0 von 18 Stichproben 
+  K3b nu im Kern  (W+): q-Eigenraum von P_E 1: ['0'], von P_E e8: ['0'], von P_E e7: ['1']
+  K3b e+ im Kern  (W-): q-Eigenraum von P_E 1: ['1'], von P_E e8: ['1'], von P_E e7: ['0']
+Ende k639.
