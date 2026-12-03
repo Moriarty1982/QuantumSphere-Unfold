@@ -1,0 +1,286 @@
+\clearpage
+% ============================================================================
+\section*{v5-r13 Source-Only: the Charge Axis Follows from the Clock, CT-003 Reduced to One Bit (H407--H411)}
+\addcontentsline{toc}{section}{v5-r13 Source-Only: the Charge Axis Follows from the Clock, CT-003 Reduced to One Bit (H407--H411)}
+\label{sec:v5-r13-charge-axis-clock}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r12 lowered the seed list to \(7\) numbers, \(2\) bits, \(9\) structural settings and named a bridge between charge and time generator, \(Q=\tfrac12+\tfrac i3G\) over \(e_7\to e_8\), as an attack on S8.  On 3 December 2026 that bridge and the counterterm CT-003 (the charge axis \(e_8\) instead of \(e_7\) on \(\mathbb S\), \(Q|_{\mathbb O}=Q_8\) given up; r13.1 and r65 of the earlier layers) became the target.
+Five items followed.  H407 asks whether the tower connects charge and clock so that the \(\mathbb C\)-linear dictionary (S8) follows; it is refuted, S8 stays.  H408 (exploration, not blind, no advance note) shows that no operator on \(\mathbb C\otimes\mathbb S\) is both faithful to a copy \(\mathbb O_k\) and commutes with \(G\).
+H409 asks whether the axis \(e_8\) follows from the time evolution (S6) and charge conservation; it partly holds: the axis, the exclusion of \(Q_8\) and the finiteness of the solution set are derived, one bit remains.
+H410 asks whether S6 fixes that bit; it partly holds: S6 fixes the type \(L\) but not the bit, which becomes a physical statement (which particle lies in the kernel).  H411 asks whether ``charged lepton in the kernel'' follows from the mass wall or the Koide position; it is refuted.
+CT-003 is restated (Theoremlet v5-r13.6) and the balance of settings over H409--H411 is drawn, as AGENTS.md demands after two consecutive ``partly holds'' on the same open premise.
+H407 corrects a sign of H406 and of layer v5-r12; H410 corrects a reading of H406 and H409; H411 corrects a remark of H410.
+No new data enter; no row of the register moves; the seed list stays at \(7\) numbers, \(2\) bits, \(9\) settings; OP1 to OP5 stay open.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r13 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.
+
+The notation and inputs of v5-r09 to v5-r12 are used throughout; the new inputs are fixed in the next block as (xlvi)--(xlix).
+
+\subsection*{v5-r13 setting}
+\label{subsec:v5-r13-setting}
+
+\begin{enumerate}[leftmargin=2.8em]
+\item[(xlvi)] \emph{One-particle space (H409--H411).}  \(I=\operatorname{sign}(c)R(e_8)\) is the time unit of S6 (H404); \(E_+=\{v:\ Iv=iv\}\subset\mathbb C\otimes\mathbb S\) is the one-particle space, \(8\) complex dimensions (\(1\) in the kernel \(\operatorname{span}\{1,e_8\}\), \(1\) in \(\operatorname{span}\{e_7,e_{15}\}\), \(6\) in the coloured block); on \(E_+\) the kernel state has rest rate \(|G|=\tfrac32\), the seven others \(\tfrac12\), and \(G=-\operatorname{sign}(c)|G|I\).
+\item[(xlvii)] \emph{Charges (r65, N3).}  \(Q^{L/R}_u\) is the charge with axis \(u\) of type \(L\) or \(R\) (\(Q^L_u=\tfrac12-\tfrac i6L(u)-\tfrac i3R(u)\) on a copy, the form \(\tfrac12L(u)(1+2J_u)\) of H406); \(Q_*=Q^L_{e_8}\) (r13.1, r65); \(\mathbb O_k\subset\mathbb S\) are the three octonion copies with axis \(u_k=\psi^ke_7\), \(Q_8^{(k)}\) the octonionic charge on \(\mathbb C\otimes\mathbb O_k\); N3 is the assignment to the particle content of one generation (\(\mathbf 3\to\tfrac23\), \(\bar{\mathbf 3}\to\tfrac13\); \(u\) in the triplet, \(\bar d\) in the antitriplet), an input of the definition of the charge and no part of the axis.
+\item[(xlviii)] \emph{Charge conservation (delimitation of H409).}  ``The electric charge is conserved under the time evolution of S6'', that is \([Q,G]=0\) (equivalently \([Q,\psi]=0\), since \(\exp(\tfrac{2\pi}3G)=-\psi\)), is a principle and no entry of the seed list; mere \(\mathbb C\)-linearity \([Q,I]=0\) is weaker and is not charge conservation.  Whoever counts the principle as a setting obtains for H409 only a renaming of CT-003 into ``charge is conserved under the flow of \(cG\)''.
+\item[(xlix)] \emph{Balance rule.}  After two consecutive ``partly holds'' on the same open premise a balance is drawn before the next round: per test what was set, what was derived, where the open choice went, whether the target is itself a set input and whether the question arises only in a chosen decomposition (AGENTS.md, balance of settings).
+\end{enumerate}
+
+\subsection*{v5-r13 strand charge-1: the tower does not bind charge to the clock (H407)}
+\label{subsec:v5-r13-strand-1}
+
+\paragraph{Theoremlet v5-r13.1 (H407, k635 in Python, k635b in Wolfram; catalogue \texttt{k635\_\allowbreak katalog.md}; advance note 2808d0c).  Refuted.}
+The bridge \(Q-\tfrac12\propto i\,G\) holds on \(\mathbb O\) only; on \(\mathbb S\) no stock charge binds the clock where the fields lie.  S8 stays; the count stays \(9\).
+\begin{enumerate}[leftmargin=2em]
+\item[(i)] Tower rule (partly not blind, exact).  The intertwiner of one doubling step is unique from dimension \(8\) on: on \(\mathbb O\) with \(u=e_7\) (all six pairs) and on \(\mathbb S\) with \(u=e_8\) (all seven pairs) the antisymmetric solution is \(\pm G_u\), \(G_u=-\tfrac12L(u)-R(u)\); with only three pairs the full solution space is \(4\)-dimensional, in the ansatz \(\operatorname{span}\{L(u),R(u)\}\) it is unique; in dimension \(4\) the weight of \(R\) is free (H288).
+\(e_7\) is a doubling unit of \(\mathbb O_0\) compatible with the stock tower (\(\mathbb O_0=\mathbb H\oplus\mathbb He_7\)); the doubling unit of the stock tower itself is \(e_4\).  On \(\mathbb O\), \(G_{e_7}\) is a fixed multiple of \(i\) on every sector of \(Q(e_7)\) (\(q=0,\tfrac13,\tfrac23,1\leftrightarrow g=+\tfrac32,+\tfrac12,-\tfrac12,-\tfrac32\)).
+\item[(ii)] Sectorwise binding on \(\mathbb S\) fails (blind).  Of the stock charges only the two with axis \(e_8\) commute with \(G\), \(Q_*=Q^L_{e_8}\) and \(Q^R_{e_8}\) (remainder \(0\)); \(Q^{L/R}_u\) with \(u=e_7,e_{15}\), \(20\) random axes in \(\operatorname{Im}\mathbb H_n\) and the copy charges \(\psi^kQ(e_7)\psi^{-k}\) do not.
+On the sectors \(q=\tfrac13,\tfrac23\) of \(Q_*\) and \(Q^R_{e_8}\) the generator \(G\) has both signs, three times \(+\tfrac i2\) and three times \(-\tfrac i2\); the sign is fixed only on \(q=0\) and \(q=1\).  The generation fields \(U_k\) and the edge currents \(K_a\) (H295) lie exactly on \(q=\tfrac13,\tfrac23\), a quarter on each of the four cells \((q,g=\pm\tfrac12)\): there the charge does not fix the sign of \(2G\) against the outer \(i\).
+A fixed binding per sector gives only \(Q(e_8)=\tfrac12+\tfrac i3G\), which is not the stock charge (v5-r04.26; spectrum \(1,7,7,1\) instead of \(2,6,6,2\)).
+\item[(iii)] Tower lift of \(G_{e_7}\) to \(\mathbb S\) (blind).  Lift as Cayley--Dickson multiplication by \((e_7,0)\): does not commute with \(G\); \(\tfrac12+\tfrac i3\)(lift) is no stock charge (distance \(\ge0.94\)).  Diagonal lift \(\operatorname{diag}(G_{e_7},G_{e_7})\): \(\tfrac12+\tfrac i3\)(lift) is exactly \(Q^L_{e_7}\), the charge that continues the copy \(\mathbb O_0\) faithfully (r65.3(a)), but \(\|[Q^L_{e_7},G]\|=1\).  A third lift (control) fails as well.
+So there is a tower lift that carries the charge and a charge that commutes with the clock, but none that does both.
+\item[(iv)] Catalogue (blind).  The \(i\) of the Brannen phase and the flavour \(i\) are in the stock the same operator \(I=\pm2G\) on \(\mathbb S\) (H295, H325); the \(\mathbb C\)-linear dictionary is set there explicitly.  Neither is defined through the charge or the outer \(i\); no script projects fields or currents onto charge sectors; a stock map \(Q(e_7)\to\) charge on \(\mathbb S\) or \(G_{e_7}\to G\) does not exist (H406 catalogue B5).
+\end{enumerate}
+\emph{Correction to H406 and layer v5-r12 (sign).}  The result note of H406 and Theoremlet v5-r12.4 (including its derived line, its status table and the register table of v5-r12) write \(Q(e_7)=\tfrac12-\tfrac i3G_8\) with \(G_8=-\tfrac12L(e_7)-R(e_7)\).  The correct sign is \(\mathbf{+}\):
+\(Q(e_7)=\tfrac12+\tfrac i3G_8\).  From \(G_8=-i(N-\tfrac32)\) and \(Q=N/3\) one gets \(3Q-\tfrac32=iG_8\); the output of H406 itself (\texttt{k634\_\allowbreak out.txt}, line 32: ``\(Q(e_7)-\tfrac12=+\tfrac i3X\)'') and the Wolfram output of H407 show it; it is the sign that also holds on \(\mathbb S\), \(Q(e_8)-\tfrac12=\tfrac i3G\) (H334).  The form with the minus sign belongs to \(-G_8\), that is to the reversed partner order \(u\cdot x\) (\(i\to-i\)).
+The verdict of H406 (holds, S5 falls) does not depend on the sign; only the sentence and its reproductions (v5-r12, wiki, articles) are affected.
+
+Verdict by the advance criterion: part (i) holds only as a formal tower rule; part (ii) fails on exactly the sectors that carry the Brannen fields and edge currents; ``refuted''.
+\emph{Derived:} tower rule (charge on \(\mathbb O\) \(=\tfrac12+\tfrac i3\)(intertwiner with unit \(e_7\)), generator on \(\mathbb S\) \(=\) intertwiner with unit \(e_8\), both unique from dimension \(8\)); of the stock charges only \(Q^L_{e_8}\), \(Q^R_{e_8}\) commute with \(G\); on the sectors with fields and currents they do not fix the sign of \(2G\) against the outer \(i\).
+\emph{Set (stays):} S8, the \(\mathbb C\)-linear dictionary; the bridge gives no reason for it.
+\emph{After the fact:} the two goals of the bridge contradict each other on \(\mathbb S\) (the charge faithful to the copy stands across the clock; the charge commuting with the clock binds it only on the singlets \(q=0,1\)), the tension ``\(e_8\) (\(\psi\)-fixed) against \(e_7\) (copy-faithful)'' of r65.3(c) in a new form; on the singlets of \(Q_*\) the values \(q=0\) and \(q=1\) have opposite sign, and the charge conjugation \((q,g)\mapsto(1-q,-g)\) changes the sign of the outer \(i\) there.
+Limits: \(\sigma\) at the sector change is tested only through the real operators \(I=\pm2G\); a projection of the fields onto single cells \((q,g)\) was not computed since the products leave the cell; three lifting rules, not all conceivable ones; random axes are samples; some catalogue places (k253, k452) were not read in full context.
+Seed list: unchanged (\(7\), \(2\), \(9\)); the entry S8 is supplemented by ``H407: no stock charge binds the outer \(i\) to \(G\) on the sectors of the fields''.
+
+\subsection*{v5-r13 strand charge-2: copy fidelity against the clock (H408, exploration)}
+\label{subsec:v5-r13-strand-2}
+
+\paragraph{Theoremlet v5-r13.2 (H408, exploration, not blind, no advance note; k636 in Python, k636b in Wolfram).}
+No operator on \(\mathbb C\otimes\mathbb S\) is faithful to a copy and commutes with the clock.  When the advance note was set up the result stood analytically (proof below, a few lines); by the rule ``not blind means say so'' the question is therefore led as an exploration, and the computation only confirms proof and numbers.
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] Theorem.  Let \(\mathbb O_k\) be one of the three octonion copies, \(u_k\in\operatorname{Im}\mathbb O_k\), \(Q_8^{(k)}=\tfrac12-\tfrac i6L(u_k)-\tfrac i3R(u_k)\) on \(\mathbb C\otimes\mathbb O_k\).  There is no operator \(Q\) on \(\mathbb C\otimes\mathbb S\) that (1) leaves \(\mathbb C\otimes\mathbb O_k\) invariant and equals \(Q_8^{(k)}\) there and (2) commutes with \(G=-\tfrac12L(e_8)-R(e_8)\); the same holds with \(KGK\) (mirrored clock).
+\item[(b)] Proof.  (2) gives \([Q,G^2]=0\).  \(G^2\) is diagonal on all of \(\mathbb S\): \(-\tfrac94\) on the kernel \(\operatorname{span}\{1,e_8\}\), \(-\tfrac14\) on the \(14\) directions (H267, H404).  Since \(e_8\notin\mathbb O_k\), \(G^2\) separates on \(\mathbb C\otimes\mathbb O_k\) the unit \(1\) (\(-\tfrac94\)) from \(\operatorname{Im}\mathbb O_k\) (\(-\tfrac14\)).  By (1) and \([Q,G^2]=0\), \(Q_8^{(k)}\) would leave the line \(\mathbb C\cdot1\) invariant.  It does not: on \(\operatorname{span}\{1,u_k\}\) one has \(L(u_k)=R(u_k)\), so \(Q_8^{(k)}=\tfrac12-\tfrac i2L(u_k)\) and \(L(u_k)\cdot1=u_k\); the charge mixes \(1\) and \(u_k\) (neutral state \(1+iu_k\), r34, r65).  Contradiction.  For \(KGK\) the same argument runs verbatim since \(K\) maps the kernel and the directions each into itself.  Both hands of the copy charge mix \(1\) and \(u_k\), so the theorem holds for both.
+\item[(c)] Consequences.  The tension of r65.3(c) is no defect of the family \(Q^{L/R}_u\) but structural: a charge conserved under the flow of \(G\) cannot be faithful to a copy.  The reason is the kernel/direction split \(3:1\) of \(G\) (H267), the same from which H406 derived the magnitude \(1:2\): the clock singles out the unit \(1\) against all imaginary directions, while the octonionic charge needs an imaginary direction \(u_k\) that pairs with \(1\).  Compatible with the clock is only a charge whose partner of \(1\) is the kernel partner \(e_8\): exactly the axis \(e_8\) (\(Q_*\) or \(Q^R_{e_8}\)), in agreement with H407.
+Delimitation: commuting only with the time unit \(I=R(e_8)\) instead of \(G\) is compatible with copy fidelity (\(R(e_8)^2=-1\) does not separate \(1\) from \(\operatorname{Im}\mathbb O_k\)); but physically \([Q,G]=0\) is the conservation of the charge under the time evolution, \([Q,I]=0\) only \(\mathbb C\)-linearity with respect to the time unit.
+\end{enumerate}
+\emph{Computation (confirms the theorem).}  \(G^2\) and \((KGK)^2\) are diagonal (deviation \(0\)), \((KGK)^2=G^2\) exactly; \(K=\operatorname{diag}(1,-1,\dots,-1)\) maps kernel and directions each into itself; \(\|P_ke_8\|=0\).
+\(Q_8^{(k)}\) does not leave \(\mathbb C\cdot1\) invariant: mixing \(\|(1-|1\rangle\langle1|)Q_8e_0\|=\tfrac12\) and \(\langle e_0|Q_8|e_0\rangle=\tfrac12\) in all \(18\) cases (\(3\) copies \(\times\) \(6\) variants of \(Q_8^{(k)}\): both hands, direct and \(\psi^k\)-conjugated, plus \(\psi^kQ^{L/R}_{e_7}\psi^{-k}\) compressed).
+Linear system (\(256\) complex unknowns; \([Q,X]=0\), \([Q,P_k]=0\), \(P_kQP_k=Q_8^{(k)}\); \(768\) rows): for \(X=G\) and \(X=KGK\), every copy, every variant the least-squares remainder is \(2/\sqrt{13}=0.554700\), rank \(M=256\), rank \([M|b]=257\): no solution (Python all \(36\) cases; Wolfram exact for \(\mathbb O_0\) and four variants).  Control with \(I=R(e_8)\) instead of \(G\): remainder \(\le1.2\cdot10^{-14}\) (Wolfram exactly \(0\)), solution exists.
+Axis \(e_8\): \(\|[Q_*,G]\|=\|[Q^R_{e_8},G]\|=0\) (also with \(KGK\)); copy axis: \(\|[Q^L_{e_7},G]\|=1\), \(\|[Q^L_{e_7},KGK]\|=2\), \(\|[Q^R_{e_7},G]\|=2\), \(\|[Q^R_{e_7},KGK]\|=1\).  Python and Wolfram agree in all common quantities; no contradiction to the theorem.
+Limits: fidelity in the sense of r65.3(a) (invariant and equal to \(Q_8\) on \(\mathbb C\otimes\mathbb O_k\)); a weaker fidelity (equal spectrum, equal up to conjugation inside the copy) is not covered; Wolfram only for \(\mathbb O_0\) and \(G/KGK\), the copies \(\mathbb O_1,\mathbb O_2\) only in Python.
+Seed list: unchanged (\(7\), \(2\), \(9\)); the axis choice \(e_8/e_7\) is no entry of the seed list but stands in the counterterm register (CT-003).
+
+\subsection*{v5-r13 strand charge-3: charge conservation fixes the axis (H409)}
+\label{subsec:v5-r13-strand-3}
+
+\paragraph{Theoremlet v5-r13.3 (H409, k637 in Python, k637b in Wolfram; catalogue \texttt{k637\_\allowbreak katalog.md}; advance note bda5674).  Partly holds.}
+The content of CT-003, ``axis \(e_8\) instead of \(e_7\)'', is derived under S6 and the principle (xlviii); one bit remains that the computation does not show to be a convention: the sign of the axis relative to the clock.
+\begin{enumerate}[leftmargin=2em]
+\item[(i)] \(\psi\) lies in the flow of \(G\) (not blind, exact): \(\exp(\tfrac{2\pi}3G)=-\psi\).  From \([Q,G]=0\) follows \([Q,\psi]=0\); the premise of the backward search of r13.1 is a consequence of charge conservation under S6.
+\item[(ii)] Full backward search (blind, exact).  The commutant of \(\{G,\mathfrak{su}(3)_c\}\) on \(\mathbb C\otimes\mathbb S\) has dimension \(8\): eight weight spaces of dimensions \(1,1,1,1,3,3,3,3\), each with multiplicity \(1\).  Every charge in it with \(\bar Q=1-Q\) is \(\tfrac12+iA\) with a real antisymmetric \(A\) from an abelian algebra of dimension \(4\); the same with \(KGK\).
+The solution set (Hermitian, \(\bar Q=1-Q\), spectrum \(0\,(2)\), \(\tfrac13\,(6)\), \(\tfrac23\,(6)\), \(1\,(2)\)) is \textbf{finite: \(16\) solutions, no family.}
+On the neutral block \(H_n\) every one of the \(16\) is equal to one of the four charges \(Q^L_{\pm e_8}\), \(Q^R_{\pm e_8}\) (distance \(\le10^{-15}\)); no other axis occurs; the copy-faithful charges \(Q^L_{e_7}\), \(Q^L_{e_{15}}\), \(Q^R_{e_7}\) are not in the set.  Together with H408: under charge conservation the axis \(e_8\) is forced and \(Q|_{\mathbb O}=Q_8\) is excluded; the guard GUARD-CT003-Q8-AUFGEGEBEN is explained and no longer a choice.
+On the coloured block there are four patterns: \(\mathbf 3\to\tfrac23\), \(\bar{\mathbf 3}\to\tfrac13\) (N3) in \(4\) solutions, the reverse in \(4\), and \(8\) solutions in which the charge hangs on the sign of \(G\) instead of the colour.  N3 is the assignment to the particle content of one generation; it belongs to the definition of the charge, not to the axis.  With N3 exactly the four charges \(Q^L_{\pm e_8}\), \(Q^R_{\pm e_8}\) remain (distance \(0\)).
+\emph{After the fact, blind:} the same \(16\) solutions follow already from \([Q,\psi]=0\) instead of \([Q,G]=0\) (the commutant of \(\{\psi,\mathfrak{su}(3)_c\}\) has dimension \(10\); the spectral condition cuts it to the same set); the advance expectation of a larger set under \(\psi\) did not come true.
+\item[(iii)] What does not hold.  Of the four charges with N3 two choices remain.
+\emph{Type \(L\) or \(R\):} it fixes on which side the family \(\mathfrak{su}(2)\) lies (\(R_x\) for type \(L\), \(L_x\) for type \(R\); r13.4, r14.4, r65.4(c)) and the shape of \(N\).  By r65.4(b) no criterion separates the types, by H405 the mirror \(K\) maps the whole stock with it, by H406 no result uses the type; H409 read this as a convention (corrected by H410, Theoremlet v5-r13.4).
+\emph{Sign of the axis relative to the clock:} it fixes whether \(\psi\) acts on the neutral qubit \(N=\ker Q\) as \(\operatorname{diag}(1,\omega)\) or \(\operatorname{diag}(1,\bar\omega)\), that is whether \(\nu\) (\(q=0\)) lies in the \(\psi\)-sector \(\omega\) or \(\bar\omega\) (r13.1, r13.3; literal for \((L,+e_8)\) and \((R,-e_8)\), exchanged for the other two); the count of particles (\(2\nu\), \(2e^+\), \(6u\), \(6\bar d\)) does not hang on it.
+The conjugation of the outer \(i\) maps \((L,+e_8,\mathrm{N3})\) to \((L,-e_8)\) with reversed colour assignment; with the renaming \(\mathbf 3\leftrightarrow\bar{\mathbf 3}\) the bit would be a convention.  By H404 the outer \(i\) is however tied to the clock on the one-particle space by S6 (\(i=\operatorname{sign}(c)R(e_8)\)); whether the conjugation of the outer \(i\) is still free at fixed clock was not checked here.  The bit is used (sector table r13.3, S-N ``\(\psi=\operatorname{diag}(1,\omega)\)'').
+\end{enumerate}
+By the advance criterion ``partly holds'': one of the remaining choices is used by a result and the computation does not show it to be a convention.
+\emph{Derived} (under S6 and the principle (xlviii)): \([Q,\psi]=0\) from \([Q,G]=0\); the charge axis on the neutral block is \(\pm e_8\), copy fidelity is excluded (with H408); the solution set is finite, with N3 exactly \(Q^L_{\pm e_8}\), \(Q^R_{\pm e_8}\).
+\emph{Set (stays, CT-003 reduced):} the sign of the charge axis relative to the clock, equivalently \(\omega\) or \(\bar\omega\) for the \(\nu\) state on \(N\).
+\emph{Input, no part of CT-003:} N3.
+\emph{Untouched:} GUARD-CT003-ZWEI-GENERATIONEN and GUARD-CT003-EPSILON-C; they hang on path A and on \(\varepsilon\), not on the axis, and stay at the dependent statements S-GEN and S-2T.
+Limits: the verdict hangs on the delimitation fixed beforehand, ``conservation of the electric charge under the time evolution is a principle, no entry'' (otherwise only a renaming of CT-003); \(\mathfrak{su}(3)_c\) is built as the stabiliser of \(e_7\) in \(\mathfrak g_2\) as in the stock, \(\bar Q\) is entrywise conjugation; the effect of S6 (\(i=\operatorname{sign}(c)R(e_8)\) on the one-particle space) on the sign bit was not computed here; catalogue lines are ``read'' unless marked ``computed''.
+Seed list: unchanged (\(7\), \(2\), \(9\)); CT-003 is a counterterm, no entry; in the register it is not struck but reduced to the sign bit.
+
+\subsection*{v5-r13 strand charge-4: S6 fixes the type, not the bit (H410)}
+\label{subsec:v5-r13-strand-4}
+
+\paragraph{Theoremlet v5-r13.4 (H410, k638 in Python, k638b in Wolfram; catalogue \texttt{k638\_\allowbreak katalog.md}; advance note 6123dca).  Partly holds.}
+S6 fixes the \emph{type} of the charge but not the sign bit; the bit becomes a physical statement: does the charged lepton or the neutrino lie in the kernel?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Not blind, exact.  All four charges \(Q^{L/R}_{\pm e_8}\) commute with the time unit \(I=\operatorname{sign}(c)R(e_8)\); \(R(e_8)\) commutes on all of \(\mathbb S\) with \(G\), \(L(e_8)\), \(\psi\), \(P_0\), \(P_3\), \(P_{\bar3}\) and \(\mathfrak{su}(3)_c\).  The one-particle space \(E_+\) has \(8\) complex dimensions (\(1\) kernel, \(1\) in \(\operatorname{span}\{e_7,e_{15}\}\), \(6\) coloured).  Because \(\operatorname{Re}Q=\tfrac12\), both readings (outer \(i\) and \(i=I\)) give the same operator on \(E_+\); the remainder is exactly \(0\).
+\item[(B)] Type \(L\) fixed by S6 (blind).  On \(E_+\) only \(Q^L_{\pm e_8}\) carry the content of one generation, \(\nu\) (\(q=0\)) and \(e^+\) (\(q=1\)) once each, \(3\times u\) (\(\mathbf 3\), \(\tfrac23\)) and \(3\times\bar d\) (\(\bar{\mathbf 3}\), \(\tfrac13\)), for both \(\operatorname{sign}(c)\).  \(Q^R_{\pm e_8}\) puts both neutral states of \(E_+\) at the same charge (both \(0\) or both \(1\), depending on sign and \(\operatorname{sign}(c)\)); \(E_+\) then lacks either \(\nu\) or \(e^+\).
+\textbf{So the type \(L/R\) is no convention under S6.}  On all of \(\mathbb C\otimes\mathbb S\) with abstract \(i\) no criterion separates the types (r65.4(b)); on the physical one-particle space one does.
+\item[(C)] What does not hold.  For fixed \(\operatorname{sign}(c)\) both \(Q^L_{+e_8}\) and \(Q^L_{-e_8}\) carry the content; they differ physically:
+\end{enumerate}
+\begin{center}
+\small
+\begin{tabular}{@{}llllp{0.22\textwidth}@{}}
+\toprule
+charge & \(\operatorname{sign}(c)\) & \(\nu\) & \(e^+\) & \(\psi\) on \(N\cap E_+\)\\
+\midrule
+\(Q^L_{+e_8}\) & \(+\) & directions, \(|G|=\tfrac12\), \(\psi=\omega\) & kernel, \(|G|=\tfrac32\), \(\psi=1\) & \(\omega\)\\
+\(Q^L_{-e_8}\) & \(+\) & kernel, \(|G|=\tfrac32\), \(\psi=1\) & directions, \(|G|=\tfrac12\), \(\psi=\omega\) & \(1\)\\
+\(Q^L_{+e_8}\) & \(-\) & kernel, \(\tfrac32\) & directions, \(\tfrac12\) & \(1\)\\
+\(Q^L_{-e_8}\) & \(-\) & directions, \(\tfrac12\) & kernel, \(\tfrac32\) & \(\bar\omega\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Turning \(\operatorname{sign}(c)\) and the axis together leaves the position fixed: this is the expected convention.  What remains is \textbf{one physical bit: does \(e^+\) (the charged lepton) lie in the kernel with \(|G|=\tfrac32\) and \(\nu\) on the directions with \(|G|=\tfrac12\), or the reverse?}
+Catalogue (blind): the stock holds no derived assignment of \(\nu\) or \(e^+\) to kernel or directions as a one-particle statement; \(E_+\) does not occur in the stock.  Closest is H247 (\(G\)-charges \(3:1\) as ``charged lepton : down quark'', kernel \(=G_2\) singlet), marked there as a reading, ``not checked, not judged''; it corresponds to the case ``\(e^+\) in the kernel''.  The mass root of the charged leptons in the kernel (H379, H380, H384, H318) is determined backwards or read after the fact and is no assignment of charges.  No searched result hangs explicitly on the choice.
+\emph{Correction (type).}  H406 calls the type \(L/R\) of \(Q_*\) on \(\mathbb S\) ``open, unused'', H409 calls it ``convention'' (and Theoremlet v5-r12.4 and the register table of v5-r12 repeat the first).  Both hold only on \(\mathbb C\otimes\mathbb S\) with abstract \(i\).  Under S6 (one-particle space \(E_+\)) the type \(L\) is fixed.  The verdicts of H406 (S5 falls) and H409 are not touched: S5 concerned the hand of \(D_\theta\) relative to the charge, not the type of \(Q_*\), and the type \(L\) is now derived instead of set.
+Detail corrected against the advance note: \(Q^R\) gives the same charge on the two neutral states of \(E_+\) (\(0\) or \(1\)), not ``on both vectors of \(H_n\)''.
+
+By the advance criterion ``partly holds'': two charges carry the content and only a reading chooses between them; in addition the type turned out to be fixed.
+\emph{Derived} (under S6, charge conservation and N3): the charge is of type \(L\) (from the particle content of \(E_+\)); the axis is \(\pm e_8\) (H409); turning \(\operatorname{sign}(c)\) and axis together is a convention.
+\emph{Set (CT-003, restated):} ``the charged lepton (\(e^+\), \(q=1\)) lies in the kernel \(\operatorname{span}\{1,e_8\}\) (\(|G|=\tfrac32\)), the neutrino on the directions \(e_7,e_{15}\) (\(|G|=\tfrac12\))''; equivalently \(Q^L_{+e_8}\) at \(c>0\).  It rests only on the reading in H247; the opposite choice is as compatible with the stock.
+\emph{After the fact:} the bit now has physical content; the charged lepton would lie where \(G\) has modulus \(\tfrac32\) (rest rate of the kernel, H375), the neutrino at \(\tfrac12\); this fits qualitatively ``charged leptons heavy, neutrinos light'' but is not computed and no result; H411 withdraws this remark as a support (see v5-r13.5).  The \(\psi\) phase of the neutrino lies in the same choice: \(\omega\) for \(e^+\) in the kernel, \(1\) for \(\nu\) in the kernel.
+Limits: the catalogue is searched in a targeted way, not completely (not read line by line: folder \texttt{v5\_\allowbreak r07\_\allowbreak tiefe\_\allowbreak wand\_\allowbreak kern}, r14.4 verbatim, H300, r63); ``content of one generation'' is read after Furey and N3 (\(\nu\) and \(e^+\) once each in the one-particle space); whether ``\(e^+\) in the kernel'' follows from the mass wall of \(G\) (H375, v5-r07) was not computed there (the kernel is without particle label).
+Seed list: unchanged (\(7\), \(2\), \(9\)); CT-003 is a counterterm, no seed entry; no new entry arises since the type follows from S6.
+
+\subsection*{v5-r13 strand charge-5: the kernel assignment is not chosen by mass wall or Koide position (H411)}
+\label{subsec:v5-r13-strand-5}
+
+\paragraph{Theoremlet v5-r13.5 (H411, k639 in Python, k639b in Wolfram; catalogue \texttt{k639\_\allowbreak katalog.md}; advance note a85a9a7).  Refuted.}
+No candidate chooses ``charged lepton in the kernel'' from a derived result.  The only candidate that makes this choice is the mass reading of \(|G|\) among the leptons alone; it fails as soon as the quarks count, for both choices.  CT-003 stays as after H410.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Not blind, exact.  On \(E_+\) the kernel state has rest rate \(|G|=\tfrac32\), all seven others \(\tfrac12\); \(G=-\operatorname{sign}(c)|G|I\).  The exchange \(S\) of the two neutral lines maps \(Q^L_{+e_8}\) to \(Q^L_{-e_8}\) (exact) but does not commute with \(G\) (\(\|[S,G]\|=\sqrt2\)): the bit is physical with respect to \(G\), as in H410.
+\item[(K1)] Mass wall (blind).  The antikink binds on \(E_+\) only the kernel line, the kink the seven others; the wall sees only \(|G|\).  Jackiw--Rebbi charges \(\pm\tfrac12\sum q\): for ``\(e^+\) in the kernel'' they are \(\tfrac12\) (antikink) and \(\tfrac32\) (kink), for ``\(\nu\) in the kernel'' \(0\) and \(2\); the wall pair carries \(\sum q=4\) in both choices (trace of \(Q\) on \(E_+\)).
+Integer wall charges occur only for ``\(\nu\) in the kernel''.  The catalogue finds no stock condition that demands integer or neutral walls; half-integer soliton charges are exactly the content of Jackiw--Rebbi and no contradiction.  Measured by the charge relative to the middle (\(q-\tfrac12\)) both choices are equal (\(\pm\tfrac14\)).  K1 does not choose.  The arithmetic oddity points to the opposite choice of the H247 reading; it is after the fact and without ground.
+\item[(K2)] Rest rate as mass (blind).  Among the leptons alone, ``\(e^+\) in the kernel'' gives the right order (charged heavier than neutral) in all three generations, ``\(\nu\) in the kernel'' in none.  With the quarks: in no generation and in neither choice is the kernel state the heaviest; heaviest is \(d\) (generation \(1\)), \(c\) or \(t\) (generations \(2\), \(3\)).  The ratio \(3:1\) of the rates lies \(10^9\) to \(10^{10}\) below the measured \(e/\nu\) ratios.  \(|G|\) is in the stock a decay rate or frequency (H375), never a rest mass of a one-particle state; as a mass reading it contradicts the data for both choices.
+\item[(K3)] Koide and sector reading (blind).  (a) The H247 field \(F\) (kernel at \(45^\circ\) plus copy directions) is on \(E_+\) in none of \(18\) samples per choice a pure charge state; the weights do not depend on \(\delta\); the kernel share lies at the charge that the choice gives the kernel.  (b) \(1\) and \(e_8\) lie on \(E_+\) in the same kernel line, \(e_7\) and \(e_{15}\) in the same direction line; real and imaginary part with respect to \(I\) always lie in the same \(q\)-eigenspace.  The reading ``neutral \(=\) real part, charged \(=\) imaginary part'' (H99, H168--H170) concerns mass roots and quadratic forms, not charge states on \(E_+\).  K3 does not choose.
+\end{enumerate}
+Catalogue (blind): no charge condition on wall states in the stock (H375, H376, v5-r07 name no charge); the only charge conditions are the anomaly conditions of the whole generation (v5-r01.1, r43) and the neutrality of the qubit \(N\) (r13), both equally satisfied for both choices; a mass order ``charged heavier than neutral'' is nowhere used as an input; the coupling sector \(\leftrightarrow\) Re/Im is a reading under H99.
+By the advance criterion ``refuted'': no candidate chooses from a derived result, and the only choosing candidate (K2 among the leptons) contradicts the data once the quarks count.
+\emph{Correction to H410 (after the fact).}  H410 says that ``\(e^+\) in the kernel'' fits qualitatively ``charged leptons heavy, neutrinos light''.  That holds only among the leptons.  With the quarks the kernel state would be the heaviest state of the generation above \(u\) and \(\bar d\); this contradicts the data in every generation.  The remark is no support for the choice.
+\emph{Derived:} the \(G\) wall binds the kernel line and the others independently of the choice, wall pair \(\sum q=4\) in both choices; real/imaginary part with respect to \(I\) separate no charge on \(E_+\); the H247 field is a charge state in no choice.
+\emph{Set (stays, CT-003 unchanged since H410):} ``the charged lepton (\(e^+\), \(q=1\)) lies in the kernel \(\operatorname{span}\{1,e_8\}\) (\(|G|=\tfrac32\))''.
+\emph{After the fact:} integer Jackiw--Rebbi charges per wall only for ``\(\nu\) in the kernel'', without a stock condition, no selection; the mass reading of \(|G|\) fails with the quarks for both choices.
+Limits: wall only with transverse momentum zero and profile \(\tanh\) (as H375); other wall pictures (wall pair with distance, H376) only through \(\sum q\); masses in K2 are PDG averages, neutrinos after H227, only orders compared, no running masses; K3(a) with samples (\(6\) values of \(\delta\), \(3\) directions \(p\)); catalogue targeted, not complete (see \texttt{k639\_\allowbreak katalog.md}, section ``not read''); K2 and K3(a) are Python only, A, K1 and K3(b) are cross-checked in Wolfram.
+Seed list: unchanged (\(7\), \(2\), \(9\)); CT-003 is a counterterm, no entry, and stays as after H410.
+
+\subsection*{v5-r13 CT-003 restated and balance of the settings (H409--H411)}
+\label{subsec:v5-r13-ct003}
+
+\paragraph{Theoremlet v5-r13.6 (CT-003 restated; balance from the result note of H411).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] New wording.  \emph{CT-003:} ``the charged lepton \(e^+\) (\(q=1\)) lies in the kernel \(\operatorname{span}\{1,e_8\}\), \(|G|=\tfrac32\)''; equivalently \(Q^L_{+e_8}\) at \(c>0\).  Before (r13.1, r65): the choice of the charge axis \(e_8\) instead of \(e_7\) (\(Q|_{\mathbb O}=Q_8\) given up).  The axis \(e_8\), the type \(L\), the exclusion of \(Q_8\) and the finiteness of the solution set are derived (H408--H410) under S6, the principle (xlviii) and N3; the sign bit is set and not derived (H411).
+\item[(b)] Guards.  GUARD-CT003-Q8-AUFGEGEBEN (\(Q_*\) differs from \(Q_8\) on \(\mathbb O\)) is explained by H408 and H409 and no longer a choice; it hangs on the principle of charge conservation.  GUARD-CT003-ZWEI-GENERATIONEN and GUARD-CT003-EPSILON-C are untouched (they hang on path A and on \(\varepsilon\)).  New for the register: GUARD-CT003-LEPTON-IM-KERN for the sign bit.
+\item[(c)] Register (counterterm store, script \texttt{notes/\allowbreak research/\allowbreak counterterms/\allowbreak register\_\allowbreak ct003\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 03.py}; the script of 14 November 2026 stays unchanged).  The new CT-003 version carries the sources H409--H411 and the lifecycle status \texttt{partially\_\allowbreak constrained} (the lifecycle has no status ``placeholder reduced to one bit''; \texttt{partially\_\allowbreak constrained} is the allowed transition from \texttt{placeholder}); \texttt{structurally\_\allowbreak matched} is not reached (no residual receipt).  The old version stays as history.  S-N and S-GEN depend on the new version, S-2T requires S-N.
+\end{enumerate}
+\paragraph{Balance of the settings.}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+test & what happened to the open choice & verdict & seed list\\
+\midrule
+H407 & bridge \(Q-\tfrac12\propto iG\) only on \(\mathbb O\); S8 stays & refuted & \(9\)\\
+H408 & copy-faithful charge incompatible with \(G\) (theorem) & exploration, not blind & \(9\)\\
+H409 & axis \(e_8\) from charge conservation; left: type \(L/R\), sign bit & partly holds & \(9\)\\
+H410 & type \(L\) from S6; bit becomes physical: which particle lies in the kernel & partly holds & \(9\)\\
+H411 & neither mass wall nor Koide position nor rest rate chooses & refuted & \(9\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Where the open choice went:} from ``axis \(e_8\) instead of \(e_7\)'' via ``sign of the axis against the clock'' to ``charged lepton in the kernel''.  Every step derived a part; the last choice is a single bit with physical content.
+\item \emph{Is the target itself a set input?}  No.  ``Charged lepton in the kernel'' is not measured but an assignment that only the reading in H247 proposes.
+\item \emph{Does the question arise only in a chosen decomposition?}  Partly.  It arises since \(E_+\) splits into the kernel (\(|G|=\tfrac32\)) and seven states (\(\tfrac12\)); this split comes from \(G\) and is not chosen.  Chosen is only which particle species is assigned to the one kernel state.
+\item \emph{Recommendation of the result note:} stop the strand CT-003; the counterterm is reduced from an axis choice to one physical bit; the stock has no further candidate.  The count of the seed list did not move: CT-003 was a counterterm, not an entry.
+\end{itemize}
+Delimitation to be named openly: the verdict of H409 uses ``charge conservation under the time evolution is a principle''; whoever counts it as a setting obtains only the renaming ``charge is conserved under the flow of \(cG\)'' instead of CT-003. 
+
+\subsection*{v5-r13 derived, set, after the fact}
+\label{subsec:v5-r13-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H407 & tower rule: unique intertwiner from dimension \(8\); only \(Q^{L/R}_{e_8}\) commute with \(G\); no fixed sign of \(2G\) on \(q=\tfrac13,\tfrac23\); correction \(Q(e_7)=\tfrac12+\tfrac i3G_8\) & S8 (\(\mathbb C\)-linear dictionary) stays & lifts carry charge or clock, never both; tension \(e_8\)/\(e_7\) of r65.3(c) in new form\\
+H408 & no \(Q\) with \(Q|_{\mathbb O_k}=Q_8^{(k)}\) and \([Q,G]=0\) (also \(KGK\)); remainder \(2/\sqrt{13}\); control \(I\): solvable & none & exploration, proof stood beforehand; \(3:1\) split of \(G\) as reason\\
+H409 & \([Q,\psi]=0\) from \([Q,G]=0\); \(16\) solutions, with N3 exactly \(Q^L_{\pm e_8}\), \(Q^R_{\pm e_8}\); \(Q_8\) excluded & sign of the axis against the clock (bit); principle (xlviii) as delimitation & same \(16\) solutions already from \([Q,\psi]=0\)\\
+H410 & type \(L\) fixed on \(E_+\); table of four charges; turning \(\operatorname{sign}(c)\) and axis together is convention & CT-003: \(e^+\) in the kernel (reading H247) & bit has physical content; fits ``charged heavy'' only among leptons (withdrawn in H411)\\
+H411 & wall pair \(\sum q=4\) in both choices; Re/Im with respect to \(I\) separate no charge; H247 field no charge state & CT-003 unchanged & integer wall charges only for \(\nu\) in the kernel, no condition; mass reading fails with quarks\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r13 frames}
+\label{subsec:v5-r13-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+charges \(Q^{L/R}_{\pm e_8}\), one-particle space \(E_+\), clock \(G\), time unit \(I\) & internal algebra \(\mathbb S\), \(\mathbb O\) and internal parameter \(t\) of the field rule; no assignment to R, M, T, P & none\\
+kernel/direction assignment of \(e^+\), \(\nu\), rest rate \(|G|\) & internal; the rest rate is a decay rate or frequency of the field rule (H375), no rest mass; the mass comparison in H411 (K2) is a plausibility check against PDG orders in the matter frame M & only orders, no map of rates to masses; no comparison across frames\\
+mirror \(K\), conjugation of the outer \(i\), charge conjugation \((q,g)\mapsto(1-q,-g)\) & \(K\) is the conjugation of the stock, neither the dual map \(z\mapsto iz\) nor a time reversal of Convention~F & none across frames\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r13 register entries}
+\label{subsec:v5-r13-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r13\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+seed list & \(7\) numbers, \(2\) bits, \(9\) settings, unchanged; S8 supplemented by H407\\
+CT-003 (counterterm register) & restated: ``\(e^+\) (\(q=1\)) lies in the kernel \(\operatorname{span}\{1,e_8\}\), \(|G|=\tfrac32\)''; axis \(e_8\) and type \(L\) derived (H408--H410); one set bit; lifecycle \texttt{partially\_\allowbreak constrained}\\
+charge on \(\mathbb O\) & \(Q(e_7)=\tfrac12+\tfrac i3G_8\) (correction of the sign in H406 and v5-r12.4)\\
+type \(L/R\) of \(Q_*\) on \(\mathbb S\) & type \(L\) under S6 on \(E_+\) (correction of ``open, unused'' in H406 and v5-r12)\\
+H407, H411 & refuted\\
+H409, H410 & partly holds (H409 under the principle (xlviii))\\
+H408 & exploration, not blind\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r13 notes}
+\label{subsec:v5-r13-notes}
+
+{\raggedright
+Five folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}:
+\texttt{bruecke\_\allowbreak ladung\_\allowbreak zeit\_\allowbreak h407/} (k635), \texttt{ladung\_\allowbreak kopie\_\allowbreak uhr\_\allowbreak h408/} (k636, exploration), \texttt{ladungserhaltung\_\allowbreak ct003\_\allowbreak h409/} (k637),
+\texttt{vorzeichenbit\_\allowbreak s6\_\allowbreak h410/} (k638) and \texttt{lepton\_\allowbreak im\_\allowbreak kern\_\allowbreak h411/} (k639).
+Each folder holds the result or exploration note, the scripts with their outputs (\texttt{k6NN\_out.txt}, \texttt{k6NNb\_out.txt}) and, for H407 and H409--H411, the advance note; the advance notes were committed before the computations (H407 2808d0c, H409 bda5674, H410 6123dca, H411 a85a9a7); H408 has none (exploration).
+Tools: Python as the main computation and Wolfram Language as the independent cross-check with the actual evaluator output kept (return value zero; only evaluator warnings \texttt{Symbol::undefined2} and \texttt{General::messages}); Python and Wolfram agree in all common quantities; Python only: the copies \(\mathbb O_1,\mathbb O_2\) in H408 and K2, K3(a) in H411.  Two errors of the Wolfram cross-check in H407 (sector basis, \(P_3\)) were corrected and repeated, as noted in the head of that file.
+Qiskit is not suited (no circuit); the HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Counterterm register: \texttt{notes/\allowbreak research/\allowbreak counterterms/\allowbreak register\_\allowbreak ct003\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 03.py} with report \texttt{register\_\allowbreak ct003\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 03\_\allowbreak report.json}.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r13\_\allowbreak ladungsachse\_\allowbreak uhr/}.
+\par}
+
+\subsection*{v5-r13 ledger and guard update}
+\label{subsec:v5-r13-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r13}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r13,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r13}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
