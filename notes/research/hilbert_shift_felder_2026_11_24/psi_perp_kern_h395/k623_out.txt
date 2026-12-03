@@ -1,0 +1,193 @@
+====================================================================================================
+H395 (k623) Psi_perp = Kern span{e0,e8}; Einheiten g = 1; SymPy exakt
+====================================================================================================
+=== 0. Kernbloecke aus den 16x16-Sedenionmatrizen (Zeilen = Bild) ===
+  J_B  [[0, 1], [1, 0]]
+  X    [[0, 1], [1, 0]]
+  C    [[1, 0], [0, -1]]
+  J_L  [[1, 0], [0, 1]]
+  L8   [[0, -1], [1, 0]]
+  G    [[0, 3/2], [-3/2, 0]]
+  Kern invariant unter L8,G,J_B,X,J_L,C16:  [True, True, True, True, True, True]
+  Kontrollen: J_B = L8.C16 (def); J_B|K = X|K = sigma_x: True ; C|K = diag(1,-1): True ; J_L|K = 1: True ; L8^2 = -1: True ; J_B^2 = 1: True
+  G|K = [[0,3/2],[-3/2,0]]: True ; i := L8|K : i*L8|K = sigma_y (hermitesch, i = komplexe Einheit): True
+
+=== A. Vier-Moden-Omega (A,B,e0,e8): Spektrum, gerade Reduktion (eps, chi_Ap, chi_sp), W-Punkt ===
+   eps = <p|K|p>, p = conj(w)/|w| (Kopplungsrichtung: Omega|A> auf dem Kern = conj(w)); chi_Ap = |w| (H382-chi), chi_sp = sqrt2*|w| (s-p-Kopplung); <q|K|p>, <q|K|q>: Kopplung/Diagonale des Restzustands q im geraden Sektor (q|p exakt gekoppelt, wenn <q|K|p> != 0).
+
+--- ⊥–⊥-Block = g*K, K = J_B = [[0, 1], [1, 0]] ---
+  w = g(1,1)          hermitesch: True  Spektrum charpoly = (lam - 3)*(lam + 1)**3 ; EW num = [-1.0, -1.0, -1.0, 3.0] ; eps=1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=-1 ; W-Punkt: JA
+  w = g(1,-1)         hermitesch: True  Spektrum charpoly = (lam - 1)*(lam + 1)*(lam**2 - 5) ; EW num = [-2.236068, -1.0, 1.0, 2.236068] ; eps=-1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: nein
+  w = g(1,0)          hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 3*lam + 1) ; EW num = [-1.481194, -1.0, 0.311108, 2.170086] ; eps=0 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-i) komplex hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+
+--- ⊥–⊥-Block = g*K, K = X = [[0, 1], [1, 0]] ---
+  w = g(1,1)          hermitesch: True  Spektrum charpoly = (lam - 3)*(lam + 1)**3 ; EW num = [-1.0, -1.0, -1.0, 3.0] ; eps=1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=-1 ; W-Punkt: JA
+  w = g(1,-1)         hermitesch: True  Spektrum charpoly = (lam - 1)*(lam + 1)*(lam**2 - 5) ; EW num = [-2.236068, -1.0, 1.0, 2.236068] ; eps=-1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: nein
+  w = g(1,0)          hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 3*lam + 1) ; EW num = [-1.481194, -1.0, 0.311108, 2.170086] ; eps=0 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-i) komplex hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+
+--- ⊥–⊥-Block = g*K, K = C = [[1, 0], [0, -1]] ---
+  w = g(1,1)          hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=-1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-1)         hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,0)          hermitesch: True  Spektrum charpoly = (lam + 1)**2*(lam**2 - 2*lam - 1) ; EW num = [-1.0, -1.0, -0.414214, 2.414214] ; eps=1 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=0 <q|K|q>=-1 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=I <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-i) komplex hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=-I <q|K|q>=0 ; W-Punkt: nein
+
+--- ⊥–⊥-Block = g*K, K = J_L = [[1, 0], [0, 1]] ---
+  w = g(1,1)          hermitesch: True  Spektrum charpoly = (lam - 3)*(lam - 1)*(lam + 1)**2 ; EW num = [-1.0, -1.0, 1.0, 3.0] ; eps=1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: JA
+  w = g(1,-1)         hermitesch: True  Spektrum charpoly = (lam - 3)*(lam - 1)*(lam + 1)**2 ; EW num = [-1.0, -1.0, 1.0, 3.0] ; eps=1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: JA
+  w = g(1,0)          hermitesch: True  Spektrum charpoly = (lam - 1)*(lam + 1)*(lam**2 - 2*lam - 1) ; EW num = [-1.0, -0.414214, 1.0, 2.414214] ; eps=1 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: True  Spektrum charpoly = (lam - 3)*(lam - 1)*(lam + 1)**2 ; EW num = [-1.0, -1.0, 1.0, 3.0] ; eps=1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: JA
+  w = g(1,-i) komplex hermitesch: True  Spektrum charpoly = (lam - 3)*(lam - 1)*(lam + 1)**2 ; EW num = [-1.0, -1.0, 1.0, 3.0] ; eps=1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: JA
+
+--- ⊥–⊥-Block = g*K, K = L8 (antisym) = [[0, -1], [1, 0]] ---
+  w = g(1,1)          hermitesch: False Spektrum charpoly = (lam + 1)**2*(lam**2 - 2*lam - 1) ; EW num = [-1.0, -1.0, -0.414214, 2.414214] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-1)         hermitesch: False Spektrum charpoly = (lam + 1)**2*(lam**2 - 2*lam - 1) ; EW num = [-1.0, -1.0, -0.414214, 2.414214] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,0)          hermitesch: False Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - lam - 1) ; EW num = [-1.0, (-0.419643-0.606291j), (-0.419643+0.606291j), 1.839287] ; eps=0 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=1 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: False Spektrum charpoly = (lam + 1)*(lam + I)*(lam**2 + lam*(-1 - I) - 4 + I) ; EW num = [(-1.503887+0.624758j), -1.0, (-0-1j), (2.503887+0.375242j)] ; eps=I chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=-I ; W-Punkt: nein
+  w = g(1,-i) komplex hermitesch: False Spektrum charpoly = (lam + 1)*(lam - I)*(lam**2 + lam*(-1 + I) - 4 - I) ; EW num = [(-1.503887-0.624758j), -1.0, (-0+1j), (2.503887-0.375242j)] ; eps=-I chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=I ; W-Punkt: nein
+
+--- ⊥–⊥-Block = g*K, K = i*L8 (herm.) = [[0, -I], [I, 0]] ---
+  w = g(1,1)          hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=I <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-1)         hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=I <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,0)          hermitesch: True  Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 3*lam + 1) ; EW num = [-1.481194, -1.0, 0.311108, 2.170086] ; eps=0 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=I <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: True  Spektrum charpoly = (lam - 1)*(lam + 1)*(lam**2 - 5) ; EW num = [-2.236068, -1.0, 1.0, 2.236068] ; eps=-1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=1 ; W-Punkt: nein
+  w = g(1,-i) komplex hermitesch: True  Spektrum charpoly = (lam - 3)*(lam + 1)**3 ; EW num = [-1.0, -1.0, -1.0, 3.0] ; eps=1 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=-1 ; W-Punkt: JA
+
+--- ⊥–⊥-Block = g*K, K = G|Kern (antisym) = [[0, 3/2], [-3/2, 0]] ---
+  w = g(1,1)          hermitesch: False Spektrum charpoly = (lam + 1)*(4*lam**3 - 4*lam**2 - 7*lam - 9)/4 ; EW num = [-1.0, (-0.617052-0.791431j), (-0.617052+0.791431j), 2.234104] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=-3/2 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-1)         hermitesch: False Spektrum charpoly = (lam + 1)*(4*lam**3 - 4*lam**2 - 7*lam - 9)/4 ; EW num = [-1.0, (-0.617052-0.791431j), (-0.617052+0.791431j), 2.234104] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=-3/2 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,0)          hermitesch: False Spektrum charpoly = (lam + 1)*(4*lam**3 - 4*lam**2 + lam - 9)/4 ; EW num = [-1.0, (-0.331565-1.11487j), (-0.331565+1.11487j), 1.66313] ; eps=0 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=-3/2 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: False Spektrum charpoly = (lam + 1)*(2*lam - 3*I)*(2*lam**2 + lam*(-2 + 3*I) - 8 - 3*I)/4 ; EW num = [(-1.43009-0.944291j), -1.0, 1.5j, (2.43009-0.555709j)] ; eps=-3*I/2 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=3*I/2 ; W-Punkt: nein
+  w = g(1,-i) komplex hermitesch: False Spektrum charpoly = (lam + 1)*(2*lam + 3*I)*(2*lam**2 + lam*(-2 - 3*I) - 8 + 3*I)/4 ; EW num = [(-1.43009+0.944291j), -1.0, -1.5j, (2.43009+0.555709j)] ; eps=3*I/2 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=-3*I/2 ; W-Punkt: nein
+
+--- ⊥–⊥-Block = g*K, K = i*G (herm.) = [[0, 3*I/2], [-3*I/2, 0]] ---
+  w = g(1,1)          hermitesch: True  Spektrum charpoly = (lam + 1)*(4*lam**3 - 4*lam**2 - 25*lam + 9)/4 ; EW num = [-2.239471, -1.0, 0.347398, 2.892073] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=-3*I/2 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,-1)         hermitesch: True  Spektrum charpoly = (lam + 1)*(4*lam**3 - 4*lam**2 - 25*lam + 9)/4 ; EW num = [-2.239471, -1.0, 0.347398, 2.892073] ; eps=0 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=-3*I/2 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,0)          hermitesch: True  Spektrum charpoly = (lam + 1)*(2*lam - 1)*(2*lam**2 - lam - 9)/4 ; EW num = [-1.886001, -1.0, 0.5, 2.386001] ; eps=0 chi_Ap=1 chi_sp=sqrt(2) ; <q|K|p>=-3*I/2 <q|K|q>=0 ; W-Punkt: nein
+  w = g(1,i) komplex  hermitesch: True  Spektrum charpoly = (lam + 1)*(2*lam + 3)*(2*lam**2 - 5*lam - 5)/4 ; EW num = [-1.5, -1.0, -0.765564, 3.265564] ; eps=3/2 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=-3/2 ; W-Punkt: nein
+  w = g(1,-i) komplex hermitesch: True  Spektrum charpoly = (lam + 1)*(2*lam - 3)*(2*lam**2 + lam - 11)/4 ; EW num = [-2.608495, -1.0, 1.5, 2.108495] ; eps=-3/2 chi_Ap=sqrt(2) chi_sp=2 ; <q|K|p>=0 <q|K|q>=3/2 ; W-Punkt: nein
+
+--- allgemein: w = (w0, w8) reell symbolisch, g = 1 ---
+  K = J_B               hermitesch(w reell): True  eps(w) = 2*w0*w8/(w0**2 + w8**2) ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam + 1)*(-lam**3 + lam**2 + 2*lam*w0**2 + 2*lam*w8**2 + lam + 4*w0*w8 - 1)
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [{w0: -1, w8: -1}, {w0: 1, w8: 1}] ; Spektrum enthaelt {3,-1,-1}: [True, True]
+  K = X                 hermitesch(w reell): True  eps(w) = 2*w0*w8/(w0**2 + w8**2) ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam + 1)*(-lam**3 + lam**2 + 2*lam*w0**2 + 2*lam*w8**2 + lam + 4*w0*w8 - 1)
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [{w0: -1, w8: -1}, {w0: 1, w8: 1}] ; Spektrum enthaelt {3,-1,-1}: [True, True]
+  K = C                 hermitesch(w reell): True  eps(w) = (w0**2 - w8**2)/(w0**2 + w8**2) ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam + 1)*(-lam**3 + lam**2 + 2*lam*w0**2 + 2*lam*w8**2 + lam + 2*w0**2 - 2*w8**2 - 1)
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [{w0: -sqrt(2), w8: 0}, {w0: sqrt(2), w8: 0}] ; Spektrum enthaelt {3,-1,-1}: [True, True]
+  K = J_L               hermitesch(w reell): True  eps(w) = 1 ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam - 1)*(lam + 1)*(-lam**2 + 2*lam + 2*w0**2 + 2*w8**2 - 1)
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [{w0: -sqrt(2 - w8**2)}, {w0: sqrt(2 - w8**2)}] ; Spektrum enthaelt {3,-1,-1}: []
+  K = L8 (antisym)      hermitesch(w reell): False eps(w) = 0 ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam + 1)*(-lam**3 + lam**2 + 2*lam*w0**2 + 2*lam*w8**2 - lam + 1)
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [] ; Spektrum enthaelt {3,-1,-1}: []
+  K = i*L8 (herm.)      hermitesch(w reell): True  eps(w) = 0 ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam + 1)*(-lam**3 + lam**2 + 2*lam*w0**2 + 2*lam*w8**2 + lam - 1)
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [] ; Spektrum enthaelt {3,-1,-1}: []
+  K = G|Kern (antisym)  hermitesch(w reell): False eps(w) = 0 ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam + 1)*(-4*lam**3 + 4*lam**2 + 8*lam*w0**2 + 8*lam*w8**2 - 9*lam + 9)/4
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [] ; Spektrum enthaelt {3,-1,-1}: []
+  K = i*G (herm.)       hermitesch(w reell): True  eps(w) = 0 ; chi_Ap = sqrt(w0^2+w8^2) ; charpoly = -(lam + 1)*(-4*lam**3 + 4*lam**2 + 8*lam*w0**2 + 8*lam*w8**2 + 9*lam - 9)/4
+     W-Bedingung eps=g und |w|^2=2g^2 fuer reelle w: Loesungen [] ; Spektrum enthaelt {3,-1,-1}: []
+  komplex: i*L8 = sigma_y hat eps = 1 nur fuer p = (1,i)/sqrt2 (Eigenzustand +1), d.h. w = g(1,-i); dann W-Punkt (siehe Fall w=g(1,-i) oben, p = (1,i)/sqrt2 ist der sigma_y-Eigenzustand +1); fuer reelle w ist <p|sigma_y|p> = 0 (eps = 0).
+
+=== B. Symmetrien S (auf Kern; auf A,B trivial (e=+1) bzw. mit Vorzeichen e=-1 fortgesetzt); [Omega,S'] = 0 mit Omega(⊥⊥ = g*J_B) ===
+   S' = diag(e, e, S). [Omega,S']=0 <=> [J_B,S]=0 und S w = e w und S^T w = e w (w gleich fuer A,B; reell, e=+-1).
+   J_B              Kernblock [[0, 1], [1, 0]]
+   X                Kernblock [[0, 1], [1, 0]]
+   C                Kernblock [[1, 0], [0, -1]]
+   J_L              Kernblock [[1, 0], [0, 1]]
+   D4: L8|K         Kernblock [[0, -1], [1, 0]]
+   D4: C|K          Kernblock [[1, 0], [0, -1]]
+   U_pi = e^{pi G}  Kernblock [[0, -1], [1, 0]]
+   U_2pi/3          Kernblock [[-1, 0], [0, -1]]
+   U_pi/2           Kernblock [[-sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, -sqrt(2)/2]]
+   S=J_B              e=+1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [[1, 1]] ; Dimension 1 ; w=(1,1) erlaubt: True ; w=(1,-1) erlaubt: False
+   S=J_B              e=-1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [[-1, 1]] ; Dimension 1 ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: True
+   S=X                e=+1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [[1, 1]] ; Dimension 1 ; w=(1,1) erlaubt: True ; w=(1,-1) erlaubt: False
+   S=X                e=-1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [[-1, 1]] ; Dimension 1 ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: True
+   S=C                e=+1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=C                e=-1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=J_L              e=+1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [[1, 0], [0, 1]] ; Dimension 2 ; w=(1,1) erlaubt: True ; w=(1,-1) erlaubt: True
+   S=J_L              e=-1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [] ; Dimension 0 ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=D4: L8|K         e=+1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=D4: L8|K         e=-1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=D4: C|K          e=+1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=D4: C|K          e=-1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=U_pi = e^{pi G}  e=+1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=U_pi = e^{pi G}  e=-1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=U_2pi/3          e=+1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [] ; Dimension 0 ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=U_2pi/3          e=-1: [J_B,S]=0: True  ; erlaubte w (Nullraum, falls Kernblock vertraeglich): [[1, 0], [0, 1]] ; Dimension 2 ; w=(1,1) erlaubt: True ; w=(1,-1) erlaubt: True
+   S=U_pi/2           e=+1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   S=U_pi/2           e=-1: [J_B,S]=0: False ; erlaubte w (Nullraum, falls Kernblock vertraeglich): keine (Kernblock verletzt) ; Dimension - ; w=(1,1) erlaubt: False ; w=(1,-1) erlaubt: False
+   Kern-D4 gesamt: [J_B, L8|K] = 0: False ; [J_B, C|K] = 0: False  (L8|K, C|K antikommutieren mit sigma_x) -> mit ⊥⊥ = g*J_B ist die D4 keine Symmetrie; nur Zentrum {1,-1} und {1,J_B,-J_B,-1} bleiben.
+   Kopien-Fluss: U_{2pi/3}|Kern = -1 (Zentrum der D4): True ; U_{4pi/3}|Kern = +1: True
+   Folge: J_B-Invarianz mit e=+1 laesst nur w ~ (1,1) zu (W-Richtung); mit e=-1 nur w ~ (1,-1) (eps=-g, kein W). Die Restwahl 45/135 ist damit das Vorzeichen e der Fortsetzung von J_B auf (A,B) (ob J_B dort 1 oder -1 ist), nicht eine Eigenschaft des Kerns allein.
+   Betrag: in allen Faellen bleibt |w| frei (Nullraum eindimensional bzw. zweidimensional, nie |w| = g festgelegt).
+   w = c(1,1), ⊥⊥ = g*J_B: Spektrum -(lam + 1)**2*(2*c - lam + 1)*(2*c + lam - 1) ; Charpoly(lam) = -(lam + 1)**2*(2*c - lam + 1)*(2*c + lam - 1) ; W-Punkt (eps=g automatisch; chi_Ap = sqrt2 c = sqrt2 g) <=> c = g
+
+=== B2. Gleichheit der Betraege: Forderungen an die allgemeine 4-Moden-Matrix (reell symmetrisch) ===
+  (i) A<->e0, B<->e8                                             freie Parameter: [a0, b0, b8, d0, d8, gperp]
+      Omega = [[d0, gperp, a0, b0], [gperp, d8, b0, b8], [a0, b0, d0, gperp], [b0, b8, gperp, d8]]
+  (iii) J_B + sigma_x(A,B): A<->B, e0<->e8                       freie Parameter: [b0, b8, d8, dB, gAB, gperp]
+      Omega = [[dB, gAB, b8, b0], [gAB, dB, b0, b8], [b8, b0, d8, gperp], [b0, b8, gperp, d8]]
+  (i)+(iii) zusammen (Klein-Gruppe)                              freie Parameter: [b0, b8, d8, gperp]
+      Omega = [[d8, gperp, b8, b0], [gperp, d8, b0, b8], [b8, b0, d8, gperp], [b0, b8, gperp, d8]]
+  (ii) volle S4 der vier Moden                                   freie Parameter: [b8, d8]
+      Omega = [[d8, b8, b8, b8], [b8, d8, b8, b8], [b8, b8, d8, b8], [b8, b8, b8, d8]]
+  Mit der Vorgabe w gleich fuer A,B (a0=b0, a8=b8):
+    (i) + w gleich                                               freie Parameter: [b8, d0, d8, gperp]
+      Omega = [[d0, gperp, b8, b8], [gperp, d8, b8, b8], [b8, b8, d0, gperp], [b8, b8, gperp, d8]]
+    (iii) + w gleich                                             freie Parameter: [b8, d8, dB, gAB, gperp]
+      Omega = [[dB, gAB, b8, b8], [gAB, dB, b8, b8], [b8, b8, d8, gperp], [b8, b8, gperp, d8]]
+    (i)+(iii) + w gleich                                         freie Parameter: [b8, d8, gperp]
+      Omega = [[d8, gperp, b8, b8], [gperp, d8, b8, b8], [b8, b8, d8, gperp], [b8, b8, gperp, d8]]
+  W-Punkt (Omega + g = g*J4: Diagonale 0, alle sechs Kopplungen = g): invariant unter der Forderung (Familie enthaelt W-Punkt)?
+   (i)        W-Punkt invariant: True
+   (iii)      W-Punkt invariant: True
+   (i)+(iii)  W-Punkt invariant: True
+   (ii) S4    W-Punkt invariant: True
+  Spektren (mit w gleich fuer A,B; Parameter symbolisch, g = 1 steht fuer gAB falls frei):
+   (i)+w gleich         Omega = [[d0, gperp, b8, b8], [gperp, d8, b8, b8], [b8, b8, d0, gperp], [b8, b8, gperp, d8]] ; Charpoly = -(b8*d0 + b8*d8 - 2*b8*gperp - 2*b8*lam - d0*d8 + d0*lam + d8*lam + gperp**2 - lam**2)*(b8*d0 + b8*d8 - 2*b8*gperp - 2*b8*lam + d0*d8 - d0*lam - d8*lam - gperp**2 + lam**2)
+   (iii)+w gleich       Omega = [[dB, gAB, b8, b8], [gAB, dB, b8, b8], [b8, b8, d8, gperp], [b8, b8, gperp, d8]] ; Charpoly = -(d8 - gperp - lam)*(dB - gAB - lam)*(4*b8**2 - d8*dB - d8*gAB + d8*lam - dB*gperp + dB*lam - gAB*gperp + gAB*lam + gperp*lam - lam**2)
+   (i)+(iii)+w gleich   Omega = [[d8, gperp, b8, b8], [gperp, d8, b8, b8], [b8, b8, d8, gperp], [b8, b8, gperp, d8]] ; Charpoly = -(d8 - gperp - lam)**2*(2*b8 - d8 - gperp + lam)*(2*b8 + d8 + gperp - lam)
+   (ii) S4              Omega = [[d8, b8, b8, b8], [b8, d8, b8, b8], [b8, b8, d8, b8], [b8, b8, b8, d8]] ; Charpoly = -(b8 - d8 + lam)**3*(3*b8 + d8 - lam)
+  (i): fordert gAB = g⊥ (Frame-Tausch gleicht die ⊥–⊥-Staerke der A–B-Staerke an) und a8 = b0 (mit w gleich: w0 = w8), laesst a0 = b8 (= |w|-Skala) und die Diagonale (dA=d0, dB=d8) frei -> |w| = g nicht erzwungen.
+  (iii): J_B ⊕ sigma_x(A,B) tauscht A<->B und e0<->e8: fordert a0 = b8 (mit w gleich: w0 = w8), dA=dB, d0=d8; gAB und g⊥ bleiben unabhaengig -> weder g⊥ = gAB noch |w| = g.
+  (ii) S4: einziges Ergebnis Omega = d*1 + g*(J4 - 1): W-Punkt genau bei d = 0 (Diagonale ist die eine verbleibende Freiheit, entspricht Verschiebung 'Omega + g = g*J4' mit d=0).
+
+=== B3. Spin-Lesart (H382: A↑, B↑, C↓, T_⊥ ∝ sigma_x) gegen Kern-Lesart ===
+  Spin-Lesart (H382, 3 Moden, eps=g, chi=sqrt2 g): Spektrum charpoly = -(lam - 3)*(lam + 1)**2 ; EW num = [-1.0, -1.0, 3.0] ; Eigenvektor 3g: [1/2, 1/2, sqrt(2)/2] ; Gewichte (1/4,1/4,1/2): [1/4, 1/4, 1/2]
+  Kern-Lesart (4 Moden, ⊥⊥ = g*J_B, w = g(1,1)): Spektrum charpoly = (lam - 3)*(lam + 1)**3 ; EW num = [-1.0, -1.0, -1.0, 3.0] ; Eigenvektor 3g (A,B,e0,e8): [1/2, 1/2, 1/2, 1/2] ; Gewichte A,B,e0+e8: [1/4, 1/4, 1/2]
+  Einbettung V: (A,B,Cv) -> (A,B,p), Cv ↔ p = (e0+e8)/sqrt2: V^T Omega V = H382-Matrix: True ; Omega V = V (V^T Omega V) (p-Raum invariant): True
+  Rest q = (e0-e8)/sqrt2: Omega q = [0, 0, -sqrt(2)/2, sqrt(2)/2] (Eigenwert -g, entkoppelt); Gesamtspektrum Kern = Spin ∪ {-g}: True
+  Spin-Lesart 6 Moden (A,B,C je Spin; A–B = g*1_2, A–C = B–C = sqrt2 g*sigma_x, C-diagonal = g*1_2): Spektrum charpoly = (lam - 3)**2*(lam + 1)**4 ; EW num = [-1.0, -1.0, -1.0, -1.0, 3.0, 3.0] (= doppelte H382-Kopie, ↑- und ↓-Sektor getrennt)
+  Gewicht des W-Zustands: Spin: A↑ 1/4, B↑ 1/4, C↓ 1/2 ; Kern: A 1/4, B 1/4, e0 1/4 + e8 1/4 = 1/2: gleich (Kern-Summe ↔ C↓ via Cv ↔ p).
+  Matrizen: sigma_x (Spin) = [[0, 1], [1, 0]] ; J_B|Kern = [[0, 1], [1, 0]] : gleiche Matrix: True ; Eigenzustaende (1,1)/sqrt2, (1,-1)/sqrt2 in beiden.
+  ABER Rollen: Spin: sigma_x ist die Kopplung A↑–C↓ (Spinumklapp, ausserhalb eines Blocks, diagonal eps = g von der Spinbilanz abgeleitet, Cv ist EIN Zustand C↓); Kern: J_B ist der ⊥–⊥-Block im Kern-Doppelzustand, eps = g = Eigenwert +1 auf p, Kopplung A–p = |w|.
+  Test auf identische Struktur: im Spin-Bild liegen e0 ↔ C↑ und e8 ↔ C↓ nicht mit gleichem w an A,B: A↑ koppelt NUR an C↓ (w ~ (0,sqrt2 g) statt (g,g)). Kern-Operator mit w = (0, sqrt2 g):
+     Omega(w=(0,sqrt2 g), ⊥⊥ = g*sigma_x): Spektrum charpoly = (lam + 1)*(lam**3 - lam**2 - 5*lam + 1) ; EW num = [-1.903212, -1.0, 0.193937, 2.709275] ; eps = <e8|sigma_x|e8> = 0, nicht g; W-Punkt: False
+  => Konsistent als Einbettung auf dem gemeinsamen Dreiraum (A,B,Cv ↔ p), Spektrum Kern = Spin + {-g}; aber sigma_x(Spin) ↔ J_B(Kern) ist keine rollengleiche Identifikation: dieselbe Matrix, andere Stellung (Kopplung vs. ⊥–⊥-Block), andere Eigenzustandsrolle; w ~ (1,1) (Kern) gegen w ~ (0,1) (Spin, C↓) unterscheiden sich.
+
+=== C. Tabelle Forderung × (lässt w zu | W-Punkt | Restwahl | im Bestand?) ===
+| Forderung | laesst w zu | W-Punkt | Restwahl | im Bestand? |
+| --- | --- | --- | --- | --- |
+| A: ⊥⊥ = g*J_B (=X) | alle w (Spektrum rechenbar); eps=2w0w8/|w|^2 g | ja nur w = g(1,1) (eps=g <=> w0=w8, dann |w|^2=2g^2 => w0=w8=±g); (1,-1): eps=-g, (1,0): eps=0: nein | 45 Grad gegen 135 Grad (Vorzeichen von eps) | J_B|Kern = X|Kern = sigma_x (H386/H389) |
+| A: ⊥⊥ = g*C | alle w; eps=(w0^2-w8^2)/|w|^2 g | ja bei w = (±sqrt2 g, 0): A,B koppeln nur an e0, e8 entkoppelt mit -g (= H382-Matrix); (1,±1): eps=0 nein | 0 Grad (e0) gegen 90 Grad (e8) | C|Kern = diag(1,-1); w ∥ e0 ist Eintraegerichtung, |w|=sqrt2 g gesetzt |
+| A: ⊥⊥ = g*J_L (=1) | alle w; eps=g fuer jedes w | ja nominell fuer jedes w mit |w|=sqrt2 g (eps=g, Spektrum {3,1,-1,-1} ⊇ {3,-1,-1}); aber Rest-q-Eigenwert +g statt -g | keine Richtung (Kegel) | J_L|Kern = 1 |
+| A: ⊥⊥ = g*L8 bzw. g*G (antisym.) | alle w | nein (reell eps=0; komplex w: eps=∓i·... nicht g) | - | L8, G (Bestand) |
+| A: ⊥⊥ = g*i*L8 (herm. sigma_y) | alle w; komplex w=g(1,-i): eps=g | ja nur komplex: w = g(1,-i) (reelle w: eps=0 nein); i*G: nein | (1,-i) gegen (1,i) | i := L8 (H388/H389) Bestand; komplexes w neu, nicht im Bestand |
+| B: Inv. unter J_B, e=+1 (A,B trivial) | nur w ~ (1,1) (Dim 1) | ja bei |w|=sqrt2 g (c=g): Spektrum {3,-1,-1,-1} | KEINE: nur 45 Grad; 135 Grad ausgeschlossen | J_B (H386–H392) |
+| B: Inv. unter J_B, e=-1 auf A,B | nur w ~ (1,-1) (Dim 1) | nein (eps=-g) | 135 Grad | Vorzeichen e der Fortsetzung auf (A,B) ist die Wahl; nicht im Bestand |
+| B: Inv. unter X | wie J_B (X|Kern = J_B|Kern) | wie J_B | wie J_B | X|Kern = J_B|Kern |
+| B: Inv. unter C (⊥⊥ = g*J_B) | keine ([J_B,C]≠0) | - | - | C im Bestand, kommutiert nicht mit sigma_x |
+| B: Inv. unter J_L | alle w (e=+1), keine (e=-1) | kein Zwang | keine | Bestand, trivial |
+| B: Kern-D4 (L8|K, C|K) | keine ([J_B,L8|K]≠0, [J_B,C|K]≠0) | - | - | Bestand; mit ⊥⊥=gJ_B verletzt; nur Zentrum {±1,±J_B} bleibt |
+| B: U_t=e^{tG}, t=pi, pi/2 | keine ([J_B,U_t]≠0) | - | - | Fluss H392 |
+| B: U_{2pi/3}=-1 (Kopien-Z3) | e=+1: nur w=0; e=-1: alle w | kein Zwang (nur mit e=-1) | keine | Fluss H392; Wirkung auf A,B nicht im Bestand |
+| B2 (i) A↔e0, B↔e8 | g_AB=g⊥, a8=b0 (mit w gleich: w0=w8), Diagonale dA=d0, dB=d8; |w| frei | nein (|w|, Diagonale frei) | - | Frame-Tausch nicht im Bestand |
+| B2 (ii) volle S4 | alle Kopplungen gleich (g_AB=g⊥=w), Diagonale gleich d | ja bei d=0 und w=g (Skala), W-Punkt invariant | - | nicht im Bestand |
+| B2 (iii) J_B ⊕ sigma_x(A,B) | w0=w8 (mit w gleich), dA=dB, d0=d8; g_AB, g⊥, |w| frei | nein | - | nicht im Bestand |
+| B2 (i)+(iii) | g_AB=g⊥, w0=w8, alle d gleich; |w| frei | nein (|w|=g und d=0 offen) | - | nicht im Bestand |
+| B3 sigma_x(Spin) ↔ J_B | Einbettung Cv↔p: V^T Omega V = H382-Matrix | ja auf dem 3er-Raum; Kern = Spin + {-g} | - | gleiche Matrix, aber andere Rolle (Kopplung A↑–C↓ gegen ⊥–⊥-Block) |
+
+FERTIG
