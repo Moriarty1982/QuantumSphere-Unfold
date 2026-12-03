@@ -1,0 +1,190 @@
+==============================================================================================================
+H400 (k628): Eigenanteil-Abzug im Bestand; Python (Sympy exakt, numpy fuer die Kopien/Sedenionen)
+==============================================================================================================
+
+##### TEIL B (blind: Anwendung jeder Regel aus A auf die drei Formen) #####
+
+--- B-1 lambda*J4 (H147-Skalaraustausch), lambda = 1 ---
+M = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]
+  R0 keine Aenderung (H147-Skalar, H344(b): Diagonale bleibt)
+      a = 1, b = 0, b/a = 0, ||Rest|| = 0 (0.000000); Spektrum {4, 0^3}; Spur 4; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): ja
+  R1 spurfreier Teil M - tr(M)/N (OP5-spurfrei, H190, H312, H223(iv), HC-Fluss)
+      a = 1, b = -1, b/a = -1, ||Rest|| = 0 (0.000000); Spektrum {3, -1^3}; Spur 0; W-Form c*(3,-1,-1,-1): JA; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R2 Diagonale weg, nur Austauschteil (Normalordnung/Austausch, H396-B1-Lesart)
+      a = 1, b = -1, b/a = -1, ||Rest|| = 0 (0.000000); Spektrum {3, -1^3}; Spur 0; W-Form c*(3,-1,-1,-1): JA; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R3 Casimir-Abzug -1/4 (H288 -G^2 = 2C+1/4; H360 j(j+1)=(j+1/2)^2-1/4; H303)
+      a = 1, b = -1/4, b/a = -1/4, ||Rest|| = 0 (0.000000); Spektrum {15/4, -1/4^3}; Spur 3; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R4 Offset -5/4 (H274 J = -G^2-5/4; H368/H369/H370)
+      a = 1, b = -5/4, b/a = -5/4, ||Rest|| = 0 (0.000000); Spektrum {11/4, -5/4^3}; Spur -1; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+
+  Symbolisch in lambda (a = lambda): Konstantenabzuege
+    R3 (-1/4): a = lambda, b = -1/4, b/a = -1/(4*lambda); b/a = -1 genau bei lambda = [1/4]; Spektrum {4*lambda - 1/4, -1/4^3}
+      (lambda = Kopplungsstaerke; H147: Staerke offen, also ist lambda = c eine freie Wahl)
+    R4 (-5/4): a = lambda, b = -5/4, b/a = -5/(4*lambda); b/a = -1 genau bei lambda = [5/4]; Spektrum {4*lambda - 5/4, -5/4^3}
+      (lambda = Kopplungsstaerke; H147: Staerke offen, also ist lambda = c eine freie Wahl)
+
+--- B-2 Lepton-Gram der H142-Auswahl (0, 1, 5, 8), Sektor q = 0 ---
+M = [[1, 1/4, 5/8, 5/8], [1/4, 1, 5/8, 5/8], [5/8, 5/8, 1, 1/4], [5/8, 5/8, 1/4, 1]]
+  R0 keine Aenderung (H147-Skalar, H344(b): Diagonale bleibt)
+      a = 1/2, b = 1/2, b/a = 1, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {5/2, 3/4^2, 0}; Spur 4; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): ja
+  R1 spurfreier Teil M - tr(M)/N (OP5-spurfrei, H190, H312, H223(iv), HC-Fluss)
+      a = 1/2, b = -1/2, b/a = -1, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {3/2, -1/4^2, -1}; Spur 0; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R2 Diagonale weg, nur Austauschteil (Normalordnung/Austausch, H396-B1-Lesart)
+      a = 1/2, b = -1/2, b/a = -1, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {3/2, -1/4^2, -1}; Spur 0; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R3 Casimir-Abzug -1/4 (H288 -G^2 = 2C+1/4; H360 j(j+1)=(j+1/2)^2-1/4; H303)
+      a = 1/2, b = 1/4, b/a = 1/2, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {9/4, 1/2^2, -1/4}; Spur 3; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R4 Offset -5/4 (H274 J = -G^2-5/4; H368/H369/H370)
+      a = 1/2, b = -3/4, b/a = -3/2, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {5/4, -1/2^2, -5/4}; Spur -1; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R5 Realteil abziehen (|y0|^2-Anteil, H399: Gram = 1/2 J4 + 1/2 V)
+      a = 0, b = 1/2, b/a = a=0, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {3/4^2, 1/2, 0}; Spur 2; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): ja
+  R5b Realteil abziehen und Diagonale weg (Austauschteil von V)
+      a = 0, b = 0, b/a = a=0, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {1/4^2, 0, -1/2}; Spur 0; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  Kontrolle V = 2(G - J4/2): Diagonale [1, 1, 1, 1], Spektrum V {3/2^2, 1, 0}
+
+--- B-2 Lepton-Gram der H142-Auswahl (0, 1, 5, 8), Sektor q = 1 ---
+M = [[1, 1/4, 5/8, 5/8], [1/4, 1, 5/8, 5/8], [5/8, 5/8, 1, 1/4], [5/8, 5/8, 1/4, 1]]
+  R0 keine Aenderung (H147-Skalar, H344(b): Diagonale bleibt)
+      a = 1/2, b = 1/2, b/a = 1, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {5/2, 3/4^2, 0}; Spur 4; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): ja
+  R1 spurfreier Teil M - tr(M)/N (OP5-spurfrei, H190, H312, H223(iv), HC-Fluss)
+      a = 1/2, b = -1/2, b/a = -1, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {3/2, -1/4^2, -1}; Spur 0; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R2 Diagonale weg, nur Austauschteil (Normalordnung/Austausch, H396-B1-Lesart)
+      a = 1/2, b = -1/2, b/a = -1, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {3/2, -1/4^2, -1}; Spur 0; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R3 Casimir-Abzug -1/4 (H288 -G^2 = 2C+1/4; H360 j(j+1)=(j+1/2)^2-1/4; H303)
+      a = 1/2, b = 1/4, b/a = 1/2, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {9/4, 1/2^2, -1/4}; Spur 3; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R4 Offset -5/4 (H274 J = -G^2-5/4; H368/H369/H370)
+      a = 1/2, b = -3/4, b/a = -3/2, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {5/4, -1/2^2, -5/4}; Spur -1; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  R5 Realteil abziehen (|y0|^2-Anteil, H399: Gram = 1/2 J4 + 1/2 V)
+      a = 0, b = 1/2, b/a = a=0, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {3/4^2, 1/2, 0}; Spur 2; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): ja
+  R5b Realteil abziehen und Diagonale weg (Austauschteil von V)
+      a = 0, b = 0, b/a = a=0, ||Rest|| = sqrt(6)/4 (0.612372); Spektrum {1/4^2, 0, -1/2}; Spur 0; W-Form c*(3,-1,-1,-1): nein; PSD (Triadic_Propagator |N12|^2<=N11 N22): nein
+  Kontrolle V = 2(G - J4/2): Diagonale [1, 1, 1, 1], Spektrum V {3/2^2, 1, 0}
+
+--- B-3 Drei-Sonden-Block H = {{0,g,c g},{g,0,c g},{c g,c g,eps}} (Aufgabe: c = sqrt2; Erkundung W-Vermittler: c = 1) ---
+
+  c = sqrt2 (Aufgabenblock): Eigenwerte [-g, epsilon/2 + g/2 - sqrt(epsilon**2 - 2*epsilon*g + 17*g**2)/2, epsilon/2 + g/2 + sqrt(epsilon**2 - 2*epsilon*g + 17*g**2)/2]
+    Ungerader Zweig: H(1,-1,0) = [-g, g, 0] (Eigenwert -g)
+    Gerader Block auf (s=(1,1)/sqrt2, p): [[g, 2*g], [2*g, epsilon]], det = -g*(-epsilon + 4*g) -> Nullmode bei eps = [4*g]
+    R0 (keine Aenderung, eps frei (Energie relativ zur gemeinsamen Energie der sichtbaren Sonden, H381)): det(H' - 3g) = -8*g**2*(-epsilon + g); Eigenwert 3g bei eps = [g];  Spur H' = epsilon
+        eps = 0g, g=1: Eigenwerte [-1, 1/2 - sqrt(17)/2, 1/2 + sqrt(17)/2]
+        eps = 2g, g=1: Eigenwerte [-1, 3/2 - sqrt(17)/2, 3/2 + sqrt(17)/2]
+        eps = 4g, g=1: Eigenwerte [5, -1, 0]
+    R1 (spurfrei: H - tr(H)/3 mit tr = eps): det(H' - 3g) = -(epsilon + 12*g)*(-2*epsilon**2 - 3*epsilon*g + 18*g**2)/27; Eigenwert 3g bei eps = [-12*g, 3*g*(-1 + sqrt(17))/4, -3*g*(1 + sqrt(17))/4];  Spur H' = 0
+        eps = 0g, g=1: Eigenwerte [-1, 1/2 - sqrt(17)/2, 1/2 + sqrt(17)/2]
+        eps = 2g, g=1: Eigenwerte [-5/3, 5/6 - sqrt(17)/2, 5/6 + sqrt(17)/2]
+        eps = 4g, g=1: Eigenwerte [11/3, -4/3, -7/3]
+    R2 (Diagonale weg: eps -> 0 und Diagonale 0 (Austauschteil)): Eigenwerte [-g, g*(1 - sqrt(17))/2, g*(1 + sqrt(17))/2]; enthaelt 3g? False
+    R3 (Konstantenabzug -g/4): det(H' - 3g) = -17*g**2*(-36*epsilon + 53*g)/64; Eigenwert 3g bei eps = [53*g/36];  Spur H' = epsilon - 3*g/4
+    R4 (Konstantenabzug -5g/4): det(H' - 3g) = -21*g**2*(-52*epsilon + 157*g)/64; Eigenwert 3g bei eps = [157*g/52];  Spur H' = epsilon - 15*g/4
+
+  c = 1 (Erkundung W-Vermittler, gleich gekoppelt): Eigenwerte [-g, epsilon/2 + g/2 - sqrt(epsilon**2 - 2*epsilon*g + 9*g**2)/2, epsilon/2 + g/2 + sqrt(epsilon**2 - 2*epsilon*g + 9*g**2)/2]
+    Ungerader Zweig: H(1,-1,0) = [-g, g, 0] (Eigenwert -g)
+    Gerader Block auf (s=(1,1)/sqrt2, p): [[g, sqrt(2)*g], [sqrt(2)*g, epsilon]], det = -g*(-epsilon + 2*g) -> Nullmode bei eps = [2*g]
+    R0 (keine Aenderung, eps frei (Energie relativ zur gemeinsamen Energie der sichtbaren Sonden, H381)): det(H' - 3g) = -8*g**2*(-epsilon + 2*g); Eigenwert 3g bei eps = [2*g];  Spur H' = epsilon
+        eps = 0g, g=1: Eigenwerte [2, -1]
+        eps = 2g, g=1: Eigenwerte [3, -1, 0]
+        eps = 4g, g=1: Eigenwerte [-1, 5/2 - sqrt(17)/2, sqrt(17)/2 + 5/2]
+    R1 (spurfrei: H - tr(H)/3 mit tr = eps): det(H' - 3g) = -(epsilon + 12*g)*(-2*epsilon**2 - 3*epsilon*g + 36*g**2)/27; Eigenwert 3g bei eps = [-12*g, 3*g*(-1 + sqrt(33))/4, -3*g*(1 + sqrt(33))/4];  Spur H' = 0
+        eps = 0g, g=1: Eigenwerte [2, -1]
+        eps = 2g, g=1: Eigenwerte [7/3, -2/3, -5/3]
+        eps = 4g, g=1: Eigenwerte [-7/3, 7/6 - sqrt(17)/2, 7/6 + sqrt(17)/2]
+    R2 (Diagonale weg: eps -> 0 und Diagonale 0 (Austauschteil)): Eigenwerte [2*g, -g]; enthaelt 3g? False
+    R3 (Konstantenabzug -g/4): det(H' - 3g) = -17*g**2*(-36*epsilon + 85*g)/64; Eigenwert 3g bei eps = [85*g/36];  Spur H' = epsilon - 3*g/4
+    R4 (Konstantenabzug -5g/4): det(H' - 3g) = -21*g**2*(-52*epsilon + 189*g)/64; Eigenwert 3g bei eps = [189*g/52];  Spur H' = epsilon - 15*g/4
+
+
+##### TEIL C (blind: G-Route; Sedenion-Matrizen wie k512/H293/H295) #####
+Vorpruefung: auf den 14 Richtungen max|L(e8) - 2G| = 0.0e+00, max|R(e8) + 2G| = 0.0e+00; Kern: L(e8)e0 = +1 e8, R(e8)e0 = +1 e8 (L = R auf dem Kern)
+G e0 = -1.50 e8,  G e8 = +1.50 e0;  G e_n = -0.50 e_(n+8);  G = -3/2 L(e8) auf dem Kern, +1/2 L(e8) = -1/2 R(e8) auf den Richtungen (H267 T1, H247/H290)
+
+--- Lage keine Gerade (N): e1,e2,e4: Raum S = Kern (e0,e8) + 3 Richtungsebenen (e_n, e_(n+8)), reell 8-dim = 4 komplexe Geraden ---
+  Leck ||(1-P) G P|| = 0.00e+00 (G-invariant: True); G|_S Spektrum (Betrag) [1.5, 0.5]
+  Ebenen LLL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '-0.5000', '+1.5000'] -> ∝ (3,-1,-1,-1); Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '+0.5000', '+0.5000', '+0.5000'] -> ∝ (3,-1,-1,-1)
+  Ebenen LLR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '+0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen LRL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '+0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen LRR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '+0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RLL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '+0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RLR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '+0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RRL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '+0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RRR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['+0.5000', '+0.5000', '+0.5000', '+1.5000'] -> ∝ (3,1,1,1); Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '-0.5000'] -> ∝ (3,1,1,1)
+  Bestandsformen (J-frei): -G^2 auf S: [2.25, 0.25] (H288, ×1/4: (9,1,1,1)); -G^2-1/4 = 2C: [2.0, 0.0]; J274 = -G^2-5/4: [1.0, -1.0] (Kern +1, Richtungen -1; Spur auf den 4 Geraden -2; kein 3:-1)
+  reelle 4-dim-Variante e0 + e_n1,e_n2,e_n3 (reeller Kernmode e0): Leck ||(1-P) G P|| = 1.7321 (= sqrt(3.0000)), P G P = 0 (antisymmetrisch): True -> keine hermitesche Form ohne komplexe Struktur; G nicht invariant
+  reelle 4-dim-Variante e8 + e_n(+8)... (Kernmode e8): Leck ||(1-P) G P|| = 1.7321 (= sqrt(3.0000)), P G P = 0 (antisymmetrisch): True -> keine hermitesche Form ohne komplexe Struktur; G nicht invariant
+  reelle 4-dim-Variante e0 + e_n+8 (gemischt): Leck ||(1-P) G P|| = 1.7321 (= sqrt(3.0000)), P G P = 0 (antisymmetrisch): True -> keine hermitesche Form ohne komplexe Struktur; G nicht invariant
+
+--- Lage Gerade (G): e1,e2,e3: Raum S = Kern (e0,e8) + 3 Richtungsebenen (e_n, e_(n+8)), reell 8-dim = 4 komplexe Geraden ---
+  Leck ||(1-P) G P|| = 0.00e+00 (G-invariant: True); G|_S Spektrum (Betrag) [1.5, 0.5]
+  Ebenen LLL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '-0.5000', '+1.5000'] -> ∝ (3,-1,-1,-1); Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '+0.5000', '+0.5000', '+0.5000'] -> ∝ (3,-1,-1,-1)
+  Ebenen LLR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '+0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen LRL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '+0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen LRR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '+0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RLL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '-0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '+0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RLR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '+0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RRL [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['-0.5000', '+0.5000', '+0.5000', '+1.5000'] -> kein (3,.,.,.)-Muster; Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '+0.5000'] -> kein (3,.,.,.)-Muster
+  Ebenen RRR [J^2=-1, [J,G]=0 auf S: True]: H = J G: ['+0.5000', '+0.5000', '+0.5000', '+1.5000'] -> ∝ (3,1,1,1); Gewichte des Eigenvektors zum Einzel-Eigenwert +1.5000 auf (Kern,E1,E2,E3): [1.0, 0.0, 0.0, 0.0]; H = -J G: ['-1.5000', '-0.5000', '-0.5000', '-0.5000'] -> ∝ (3,1,1,1)
+  Bestandsformen (J-frei): -G^2 auf S: [2.25, 0.25] (H288, ×1/4: (9,1,1,1)); -G^2-1/4 = 2C: [2.0, 0.0]; J274 = -G^2-5/4: [1.0, -1.0] (Kern +1, Richtungen -1; Spur auf den 4 Geraden -2; kein 3:-1)
+  reelle 4-dim-Variante e0 + e_n1,e_n2,e_n3 (reeller Kernmode e0): Leck ||(1-P) G P|| = 1.7321 (= sqrt(3.0000)), P G P = 0 (antisymmetrisch): True -> keine hermitesche Form ohne komplexe Struktur; G nicht invariant
+  reelle 4-dim-Variante e8 + e_n(+8)... (Kernmode e8): Leck ||(1-P) G P|| = 1.7321 (= sqrt(3.0000)), P G P = 0 (antisymmetrisch): True -> keine hermitesche Form ohne komplexe Struktur; G nicht invariant
+  reelle 4-dim-Variante e0 + e_n+8 (gemischt): Leck ||(1-P) G P|| = 1.7321 (= sqrt(3.0000)), P G P = 0 (antisymmetrisch): True -> keine hermitesche Form ohne komplexe Struktur; G nicht invariant
+
+--- Variante: vier Richtungsgeraden (drei Generationen + vierte Komplementrichtung n3 = (n0 n1) n2, H295 T4) statt Kern ---
+  n3 = +e7; Leck 0.00e+00
+  s = LLLL: H = J G Spektrum [-0.5, -0.5, -0.5, -0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = LLLR: H = J G Spektrum [-0.5, -0.5, -0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = LLRL: H = J G Spektrum [-0.5, -0.5, -0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = LLRR: H = J G Spektrum [-0.5, -0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = LRLL: H = J G Spektrum [-0.5, -0.5, -0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = LRLR: H = J G Spektrum [-0.5, -0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = LRRL: H = J G Spektrum [-0.5, -0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = LRRR: H = J G Spektrum [-0.5, 0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RLLL: H = J G Spektrum [-0.5, -0.5, -0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RLLR: H = J G Spektrum [-0.5, -0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RLRL: H = J G Spektrum [-0.5, -0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RLRR: H = J G Spektrum [-0.5, 0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RRLL: H = J G Spektrum [-0.5, -0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RRLR: H = J G Spektrum [-0.5, 0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RRRL: H = J G Spektrum [-0.5, 0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+  s = RRRR: H = J G Spektrum [0.5, 0.5, 0.5, 0.5] (Muster (3,-1,-1,-1) bzw. (3,1,1,1): nein; nur +-1/2 vorhanden, nie 3/2)
+
+--- C-Orientierung: Pruefgleichung aus H293/H295 (k512 T1), je Ebene eigene Phasenstruktur I_k in {L,R}, Algebra-i global in {L,R} ---
+  Lage (N) keine Gerade (48 Faelle: 6 Reihenfolgen x 8 Vorzeichen; delta = pi/12):
+    Phase je Ebene LLL: Algebra-i L -> {'[1]': 48};  Algebra-i R -> {'[-1]': 48}
+    Phase je Ebene LLR: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene LRL: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene LRR: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RLL: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RLR: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RRL: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RRR: Algebra-i L -> {'[-1]': 48};  Algebra-i R -> {'[1]': 48}
+  Lage (G) Gerade (48 Faelle: 6 Reihenfolgen x 8 Vorzeichen; delta = pi/12):
+    Phase je Ebene LLL: Algebra-i L -> {'[-1]': 48};  Algebra-i R -> {'[1]': 48}
+    Phase je Ebene LLR: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene LRL: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene LRR: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RLL: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RLR: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RRL: Algebra-i L -> {'[]': 48};  Algebra-i R -> {'[]': 48}
+    Phase je Ebene RRR: Algebra-i L -> {'[1]': 48};  Algebra-i R -> {'[-1]': 48}
+  Lesart: gleiche Struktur auf allen drei Ebenen und in der Algebra (LLL/L, RRR/R) = C-lineares Woerterbuch: sigma = +1 (N), -1 (G); gemischt = antilinear bzw. gemischt: sigma kippt oder kein Fall.
+
+
+##### TEIL D (nicht blind): Verschiebungsinvarianz b -> b + s #####
+  W-Quotient q(s) = (3g+s)/(-g+s) = (3*g + s)/(-g + s); q(0) = -3; q(g) = oo*sign(g) (Pol), q(g/2) = -7, q(-g) = -1; dq/ds = -4*g/(g - s)**2 != 0 -> NICHT invariant
+  W-Abstand der Eigenwerte (3g - (-g)) = 4g: invariant unter s: True
+  3:1 von G (Faktoren -3/2 : +1/2 von L(e8); Erzeuger, kein Energieoperator): q_G = -3. Mit Verschiebung der Faktoren um s: (s - 3/2)/(s + 1/2) = (2*s - 3)/(2*s + 1); nicht invariant. Die Verschiebung um s*L(e8) aendert G nicht in einem Eigenwert-Nullpunkt, sondern den Erzeuger selbst; ein Nullpunkt ist hier die 0 von G (G erzeugt eine Drehung, G -> G + s*1 ist nicht antisymmetrisch).
+  Rapiditaet 1/2 ln 3 = artanh(1/2) = 0.549306144334 = 0.549306144334: aus q = -3 bzw. 3:  (|q|-1)/(|q|+1) = 1/2 -> artanh. Unter Verschiebung: (|q(s)|-1)/(|q(s)|+1) mit q(s) = (3g+s)/(-g+s): s=0: 0.500000000000000; s = g/2: (Abs((g + 6)/(g - 2)) - 1)/(Abs((g + 6)/(g - 2)) + 1); s = 1: 3/4 (g=2) -> nicht invariant
+  Invariant unter b -> b + s ist: die Eigenvektoren (Gleichvektor), der Abstand 4g der beiden Eigenwerte, die Projektion Omega + g = 4g|v><v| nur als Operator MIT Nullpunkt (Omega+g ist die Verschiebung um s = g), nicht die Quotienten.
+  Welche Bestandsgroesse braucht den Nullpunkt: der signierte Quotient 3 : -1 von W und die daraus gelesene Rapiditaet; 3:-1 von G und artanh(1/2) haengen am Erzeuger G (Nullpunkt = 0 von G durch Antisymmetrie, keine Konvention).
+
+
+##### TEIL E: Tabelle Regel x Form #####
+| Regel (Katalog) | im Bestand? | wirkt auf Moden-Kopplung? | b/a bei lambda*J4 | b/a bei Lepton-Gram q=0 / q=1 | W-Punkt ohne Wahl? |
+|---|---|---|---|---|---|
+| R0 keine (H147/H344(b)) | ja | siehe Katalog | 0 | 1 / 1 | nein |
+| R1 spurfrei (OP5/H190/H312/H223/HC) | ja | siehe Katalog | -1 | -1 / -1 | teils |
+| R2 Diagonale weg (Austausch/Normalordnung) | ja (nur Austausch-Lesart, kein Abzug im Bestand) | siehe Katalog | -1 | -1 / -1 | teils |
+| R3 Casimir -1/4 (H288/H360/H303) | ja | siehe Katalog | -1/4 | 1/2 / 1/2 | nein |
+| R4 Offset -5/4 (H274/H369) | ja | siehe Katalog | -5/4 | -3/2 / -3/2 | nein |
+| R5 Realteil (H399) | Zerlegung aus H399, kein Abzug | siehe Katalog | - | a=0 / a=0 | nein |
+| R5b Realteil + Diagonale | Zerlegung aus H399, kein Abzug | siehe Katalog | - | a=0 / a=0 | nein |
+| C: G-Erzeuger, Kern + 3 Generationsrichtungen | ja (G, H247/H267) | ja (Vierraum), Raum G-invariant | - | - | Spektrum 1/2 (3,-1,-1,-1) bei J = L(e8) (gleiches Hand-Vorzeichen wie H267 T1), 1/2 (3,1,1,1) bei J = R(e8); Orientierung = L/R-Wahl |
+Ende k628.
