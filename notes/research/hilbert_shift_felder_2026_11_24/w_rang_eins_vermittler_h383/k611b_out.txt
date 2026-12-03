@@ -1,0 +1,16 @@
+(* Tatsaechliche Ausgabe des Wolfram-Evaluators (Print-Zeilen, Konsolenformat in Klartext uebertragen; Symbol::undefined2- und FindInstance::vlist-Warnungen des Evaluators nur Meldungen, keine Rechenfehler) *)
+0 Kontrolle H-(-gI+4g vv^T): {{0,0,0},{0,0,0},{0,0,0}}  Eigenwerte: {3 g, -g, -g}  Gewichte: {1/4, 1/4, 1/2} Axial: 0
+1 P1 g,chi,eps: {a^2 lam, a b lam, -(a^2 lam) + b^2 lam}
+1 Kanalrest chi^2-g(3g-eps): -2 a^2 (2 a^2 - b^2) lam^2   Loesung b: {-Sqrt[2] Abs[a], Sqrt[2] Abs[a]}
+1 eps=g und chi=Sqrt2 g: {{b -> Sqrt[2] a}}  (lam>0,a!=0)
+1 eps=g allein: {-Sqrt[2] Abs[a], Sqrt[2] Abs[a]}  chi=Sqrt2 g allein: {{b -> Sqrt[2] a}}
+2 P2 Axialtransfer: 2 a^2 - b^2   Loesung b: {-Sqrt[2] Abs[a], Sqrt[2] Abs[a]}
+2 w(b=Sqrt2 a)-2 a v: {0, 0, 0}  <v|(1,1,-Sqrt2)/2>: 0
+3 [Om,S]: {{0, 0, -2 lam w1 w3}, {0, 0, -2 lam w2 w3}, {2 lam w1 w3, 2 lam w2 w3, 0}}  Null-Bedingung: (w1 == 0 && w2 == 0) || lam == 0 || w3 == 0
+3 d2<S>/dt2(0), u0=v: -2 Sqrt[2] a b (-2 a^2 + b^2) lam^2   Nullstellen b: {0, -Sqrt[2] Abs[a], Sqrt[2] Abs[a]}
+3 max|<S>| t in [0,20], u0=v: w=v: 3.66374*10^-15     w=(1,1,-Sqrt2): 5.60663*10^-15     w=(1,1,1): 0.628531  w=(1,1,0): 1.77636*10^-15
+B(i) Rang 1 Eigen {{3 lam, 0, 0}, {{1,1,1},{-1,0,1},{-1,1,0}}} Axial normiert 1/3 Kanalrest chi^2-g(3g-eps)= -2 lam^2
+B(iii-a) lam(1-P): {{0,0,0},{0,0,0},{0,0,lam}} Rang 1
+B(iii-c) P=|v><v|: Rang(1-P) 2  [H,P]: {{0,0,0},{0,0,0},{0,0,0}}  [H,Pprobe] Rang 2
+B(v) C Rang 2 Eigen {{-1/4, 1/4, 0}, {{-1,1,0},{1,1,0},{0,0,1}}}  C^2 Rang 2 {{1/16,0,0},{0,1/16,0},{0,0,0}}
+B(ii) Rang 1  Kanalrest bei b=Sqrt2 a: 0
