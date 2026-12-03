@@ -240,3 +240,8 @@ Nachtrag 03.12.2026 (nach 0.8.0, Entwurf, sechster Schritt): Grundlage zusätzli
 5.4/Tests: ein neuer Absatz „Der Strang W von den Sonden zum Erzeuger G (H393 bis H403)“; Satz zu den Tests H355 bis H403 in der Seed-Liste angepasst. Zusammenfassung um einen
 Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ ergänzt (keine Einträge unter Korrigiert/Zurückgezogen). Neuer Literatureintrag
 `layerv5r11`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 11 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
+
+Nachtrag 03.12.2026 (nach 0.8.0, Entwurf, siebter Schritt): Grundlage zusätzlich die Companion-Runde v5-r12 (Erkundung Seed-Liste, H404 bis H406; Quellstand nach v5.9.0, ohne eigene DOI).
+5.4/Tests: ein neuer Absatz „Die Seed-Liste sinkt von elf auf neun Setzungen (Erkundung, H404 bis H406)“; Satz zur Seed-Liste angepasst (S7 folgt aus S6, S5 entfällt). Zusammenfassung um einen
+Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ ergänzt (keine Einträge unter Korrigiert/Zurückgezogen; die Berichtigung zur Vorab-Notiz H404 betrifft nur den Companion). Neuer Literatureintrag
+`layerv5r12`. Seed-Liste jetzt 7 Zahlen, 2 Bits, 9 Setzungen. Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
