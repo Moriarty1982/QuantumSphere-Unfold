@@ -1,0 +1,159 @@
+Konstruktion: L8^2 + 1 auf S: Rest 0.0e+00; [L8,R8] = 0: Rest 0.0e+00; G L8 = L8 G: Rest 0.0e+00; Kern invariant unter L8,R8,G,C,K: Leck max 0.0e+00
+G|Kern = [[-0.0, 1.5], [-1.5, -0.0]]  = -3/2 L8|Kern: True ; J|Kern = [[1.0, 0.0], [0.0, 1.0]]
+
+=== Teil A1: r63-J (psi -> U conj(psi)) gegen J_B = L8.C ===
+[JB  = L8.C  (H385, r02.3)] Kernblock [[0.0, 1.0], [1.0, 0.0]]; Kern-Spiegelung, feste Achse (+1) 45.0 Grad; J^2 = 1 auf S: Rest 0.00e+00; J^2 = 1 auf Kern: 0.0e+00; Kern invariant: Leck 0.0e+00
+[J63a = L8.K (r63: psi -> U conj(psi), U = e8, volle Konjugation K, links)] Kernblock [[0.0, 1.0], [1.0, 0.0]]; Kern-Spiegelung, feste Achse (+1) 45.0 Grad; J^2 = 1 auf S: Rest 7.48e+00; J^2 = 1 auf Kern: 0.0e+00; Kern invariant: Leck 0.0e+00
+[J63b = R8.K (r63, rechts: psi -> conj(psi) U)] Kernblock [[0.0, 1.0], [1.0, 0.0]]; Kern-Spiegelung, feste Achse (+1) 45.0 Grad; J^2 = 1 auf S: Rest 7.48e+00; J^2 = 1 auf Kern: 0.0e+00; Kern invariant: Leck 0.0e+00
+[R8.C (k608 B1b)] Kernblock [[0.0, 1.0], [1.0, 0.0]]; Kern-Spiegelung, feste Achse (+1) 45.0 Grad; J^2 = 1 auf S: Rest 0.00e+00; J^2 = 1 auf Kern: 0.0e+00; Kern invariant: Leck 0.0e+00
+Kern: L8.K == L8.C: True ; R8.K == L8.C auf Kern: True
+J63a - J_B auf S: Frobenius 5.292, verschieden auf den Basisvektoren e_i, i = [1, 2, 3, 4, 5, 6, 7] (= e1..e7: K kehrt dort das Vorzeichen um, C nicht; gleich auf Kern und e9..e15)
+J63b - J_B auf S: Frobenius 5.292; verschieden auf e_i, i = [9, 10, 11, 12, 13, 14, 15]
+Oktonionische Lesart: U = e_i in Im O: J_i = L_i.K auf span{1,e_i}:
+   i=1: Block [[0.0, 1.0], [1.0, 0.0]], Achse 45.0 Grad, Leck aus Ebene 0.0e+00
+   i=7: Block [[0.0, 1.0], [1.0, 0.0]], Achse 45.0 Grad, Leck aus Ebene 0.0e+00
+   (alle i gleich: Block [[0,1],[1,0]]; Fixachse 45 Grad = theta = pi/4 der Runde r63; U = e8 in der Kernlesart der Gegenwart)
+
+=== Teil A2: Antilinearitaet und feste Vertreter ===
+J_B(e^{ib} z) = e^{-ib} J_B(z) auf dem Kern (i := L8): max Abweichung 0.0e+00 (2000 Zufallsfaelle)
+Fester Vertreter pro Strahl (Phase beta = pi/4 - arg z): max |J z_f - z_f| und |<z_f, C z_f>|: 8.3e-15  -> jeder Strahl hat einen J_B-festen Vertreter, und dieser hat <C> = 0 (Kern fair unter C)
+Inhalt: der J_B-feste Vertreter ist (1 + e8)/sqrt2 mal reelle Zahl, d.h. 'fest unter J_B' = 'Kern bei 45 Grad gegen die C-Achse (1)'. Die Phase des Strahls relativ zur Ablesung C ist genau die Z2-Aussage.
+Fixraum von J_B auf ganz S: Dimension 8 (+1-Eigenraum, symmetrisch: True )
+
+=== Teil A3: Kruemmung 2(2a - b) bei pi/4 (SymPy exakt) ===
+V'(pi/4) = -(2*a - 2*c - c13 + c31 + m0 - m1)/2
+V''(pi/4) = 2*a - 2*b + 2*c - c13 - c31
+J-symmetrisch (mu1 = mu0, c = a, c13 = c31): V'(pi/4) = 0 ; V''(pi/4) = 2*(2*a - b - c31) ; mit c31 = 0:  2*(2*a - b) = 2(2a - b): True
+V''(0) (J-sym, c31 = 0) = -2*(2*a - b) (= -2(2a - b): Gegenstueck K = 1/3)
+Hinweis: der J-gerade Term c31 (phi^3 chi + phi chi^3 = N phi chi) ist antisymmetrisch unter C (chi -> -chi); sein Beitrag zur Kruemmung -2 c31.
+
+=== Teil B1: J G J^-1 = +-G ? (Feldregel psi' = G psi; reelle Matrizen auf S, Kern, Richtungen) ===
+[JB  = L8.C  (H385, r02.3)]
+   Kern            : Rest(+G) 4.243e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   Richtungen (14) : Rest(+G) 3.742e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   ganz S (16)     : Rest(+G) 5.657e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   Antilinearitaet bzgl. i := L8: {J,L8} Rest 0.00e+00 (antilinear: ja wenn 0), [J,L8] Rest 8.00e+00; auf Kern bzgl. i := -2G/3 = L8: gleich
+   J R8 J^-1 + R8: 0.00e+00; J L8 J^-1 + L8: 0.00e+00; J S(t) J^-1 = S(-t) (t = 0.7, 2.1): Rest 8.31e-16
+   J J_fest: J (J=L8^-1R8) J^-1 - Jm: 0.00e+00  (S1-Tausch J bleibt fest)
+[J63a = L8.K (r63: psi -> U conj(psi), U = e8, volle Konjugation K, links)]
+   Kern            : Rest(+G) 4.243e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   Richtungen (14) : Rest(+G) 0.000e+00, Rest(-G) 3.742e+00, Block-Leck 0.0e+00 -> J G J^-1 = +G
+   ganz S (16)     : Rest(+G) 4.243e+00, Rest(-G) 3.742e+00, Block-Leck 0.0e+00 -> weder +G noch -G
+   Antilinearitaet bzgl. i := L8: {J,L8} Rest 7.48e+00 (antilinear: ja wenn 0), [J,L8] Rest 2.83e+00; auf Kern bzgl. i := -2G/3 = L8: gleich
+   J R8 J^-1 + R8: 7.48e+00; J L8 J^-1 + L8: 7.48e+00; J S(t) J^-1 = S(-t) (t = 0.7, 2.1): Rest 6.49e+00
+   J J_fest: J (J=L8^-1R8) J^-1 - Jm: 0.00e+00  (S1-Tausch J bleibt fest)
+[J63b = R8.K (r63, rechts: psi -> conj(psi) U)]
+   Kern            : Rest(+G) 4.243e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   Richtungen (14) : Rest(+G) 0.000e+00, Rest(-G) 3.742e+00, Block-Leck 0.0e+00 -> J G J^-1 = +G
+   ganz S (16)     : Rest(+G) 4.243e+00, Rest(-G) 3.742e+00, Block-Leck 0.0e+00 -> weder +G noch -G
+   Antilinearitaet bzgl. i := L8: {J,L8} Rest 7.48e+00 (antilinear: ja wenn 0), [J,L8] Rest 2.83e+00; auf Kern bzgl. i := -2G/3 = L8: gleich
+   J R8 J^-1 + R8: 7.48e+00; J L8 J^-1 + L8: 7.48e+00; J S(t) J^-1 = S(-t) (t = 0.7, 2.1): Rest 6.49e+00
+   J J_fest: J (J=L8^-1R8) J^-1 - Jm: 0.00e+00  (S1-Tausch J bleibt fest)
+[R8.C (k608 B1b)]
+   Kern            : Rest(+G) 4.243e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   Richtungen (14) : Rest(+G) 3.742e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   ganz S (16)     : Rest(+G) 5.657e+00, Rest(-G) 0.000e+00, Block-Leck 0.0e+00 -> J G J^-1 = -G (t -> -t)
+   Antilinearitaet bzgl. i := L8: {J,L8} Rest 0.00e+00 (antilinear: ja wenn 0), [J,L8] Rest 8.00e+00; auf Kern bzgl. i := -2G/3 = L8: gleich
+   J R8 J^-1 + R8: 0.00e+00; J L8 J^-1 + L8: 0.00e+00; J S(t) J^-1 = S(-t) (t = 0.7, 2.1): Rest 8.31e-16
+   J J_fest: J (J=L8^-1R8) J^-1 - Jm: 0.00e+00  (S1-Tausch J bleibt fest)
+Aussage 'Loesungen auf Loesungen': (J psi)(t) mit psi' = G psi: (J psi)' = J G psi = (J G J^-1)(J psi) = -G (J psi) -> t -> -t, wo J G J^-1 = -G.
+
+--- B1b: D_theta (Symbol L(u_theta(e_i)), u_theta(p) = cos th e_i + sin th e_(8+i), Auswahl wie k550) ---
+[JB  = L8.C  (H385, r02.3)]
+   theta = 0.00: beste Abbildung J L(u_theta) J^-1 = -1 L(u_theta'), theta' =    0.000 Grad (theta + theta' =    0.000 Grad mod 360), Rest 0.00e+00
+   theta = 0.30: beste Abbildung J L(u_theta) J^-1 = +1 L(u_theta'), theta' =  162.800 Grad (theta + theta' =  179.989 Grad mod 360), Rest 7.87e-04
+   theta = 0.90: beste Abbildung J L(u_theta) J^-1 = -1 L(u_theta'), theta' =  308.450 Grad (theta + theta' =    0.016 Grad mod 360), Rest 1.13e-03
+[J63a = L8.K (r63: psi -> U conj(psi), U = e8, volle Konjugation K, links)]
+   theta = 0.00: beste Abbildung J L(u_theta) J^-1 = -1 L(u_theta'), theta' =    0.000 Grad (theta + theta' =    0.000 Grad mod 360), Rest 2.83e+00
+   theta = 0.30: beste Abbildung J L(u_theta) J^-1 = -1 L(u_theta'), theta' =   17.200 Grad (theta + theta' =   34.389 Grad mod 360), Rest 2.83e+00
+   theta = 0.90: beste Abbildung J L(u_theta) J^-1 = -1 L(u_theta'), theta' =   51.550 Grad (theta + theta' =  103.116 Grad mod 360), Rest 2.83e+00
+(Rest ~ 1e-3 bedeutet Rastergrenze 0.05 Grad; Rest >> 0.01 bedeutet: keine Abbildung D_theta -> D_theta' in der Familie.)
+
+=== Teil B2: natuerliche quartische Invarianten auf dem Kern, Koeffizienten (a,b) in der r63-Konvention ===
+Invariante                                                     | c40 (a) | c31 | c22 (b) | c13 | c04 (c) | J-sym | V'(pi/4) | V''(pi/4) | 2a-b | Vorz.
+|z|^4  (volle Norm)                                            | 1 | 0 | 2 | 0 | 1 | ja | 0 | 0 | 0 | 0 (flach)
+<z,G^2 z>^2                                                    | 81/16 | 0 | 81/8 | 0 | 81/16 | ja | 0 | 0 | 0 | 0 (flach)
+<z,C z>^2  (Zeitumkehr-HC, w+ - w-)^2                          | 1 | 0 | -2 | 0 | 1 | ja | 0 | 8 | 4 | +
+<z,J_B z>^2  (J_B = L8.C; HC 1/2(1+J_B) Gewichtsdifferenz)^2   | 0 | 0 | 4 | 0 | 0 | ja | 0 | -8 | -4 | -
+<sqrt m,R_KD sqrt m>^2 (H380, = (3/2 (phi^2-chi^2))^2)         | 9/4 | 0 | -9/2 | 0 | 9/4 | ja | 0 | 18 | 9 | +
+<z,J z>^2, J = L8^-1 R8 (H288; Kern: J = 1)                    | 1 | 0 | 2 | 0 | 1 | ja | 0 | 0 | 0 | 0 (flach)
+<z,L8 z>^2 (Hopf s3; L8 antisymmetrisch)                       | 0 | 0 | 0 | 0 | 0 | ja | 0 | 0 | 0 | 0 (flach)
+Hopf s1^2 + s2^2 (= |z|^4)                                     | 1 | 0 | 2 | 0 | 1 | ja | 0 | 0 | 0 | 0 (flach)
+|z|^2 <z,J_B z>  (J_B-gerade, C-ungerade)                      | 0 | 2 | 0 | 2 | 0 | ja | 0 | -4 | 0 | 0 (flach)
+<z,C z><z,J_B z>  (J_B-ungerade)                               | 0 | 2 | 0 | -2 | 0 | nein | -2 | 0 | 0 | 0 (flach)
+Allgemeines J_B- und C-symmetrisches Quartik V = alpha |z|^4 + beta <z,Cz>^2:  a = c = alpha + beta , b = kappa = 2*alpha - 2*beta , 2a - b = 4*beta ; <z,J_B z>^2 = |z|^4 - <z,Cz>^2: True
+   -> Vorzeichen von 2a - b = Vorzeichen von beta (Koeffizient von <z,Cz>^2), unabhaengig von alpha; Koide-Kondensat (r63.3 iv: kappa < 0, lambda > 0) <=> alpha < beta, alpha + beta > 0.
+   Kein Invariantentyp des Bestands fixiert das Vorzeichen von beta: es ist die Wahl 'Minimum bei phi^2 = chi^2' (beta > 0, Form (B - A)^2, H150f mit mu = 1) gegen 'Maximum' (beta < 0).
+
+=== Teil B3: Komponentenzahlen im Kernbild ===
+J_B = L8.C auf S: Eigenwerte +1: 8, -1: 8 (Spur 0.0); Kern: +1 1, -1 1; Richtungen: +1 7, -1 7
+Zaehlung: A-Seite (J_B-gerade / 'Re') und B-Seite (J_B-ungerade): Kern 1 gegen 1 (1 gegen e8); Richtungen 7 gegen 7 (je Ebene (e_i,e_(8+i)) 1 gegen 1); ganz S 8 gegen 8.
+r63: A = Re Psi (1 Komponente) gegen Kopienebene (n_B = 2) oder Im O (n_B = 7). Heute (J_B als Tausch): Paare gleicher Zahl. Ungleich nur, wenn Kern (2) gegen Richtungen (14) gegenuebergestellt wird (kein J_B-Tausch: J_B laesst den Kern invariant).
+Beta-Funktionen: allgemeine Formel gegen k333-Methode (Hessesche explizit):
+   (1,1): allgemein [2*(kappa**2 + 36*lambda_A**2), 8*kappa*(2*kappa + 3*lambda_A + 3*lambda_B), 2*(kappa**2 + 36*lambda_B**2)]; Differenz zur Hesse-Methode: [0, 0, 0]
+   (1,2): allgemein [4*(kappa**2 + 18*lambda_A**2), 8*kappa*(2*kappa + 3*lambda_A + 4*lambda_B), 2*(kappa**2 + 40*lambda_B**2)]; Differenz zur Hesse-Methode: [0, 0, 0]
+   (2,2): allgemein [4*(kappa**2 + 20*lambda_A**2), 16*kappa*(kappa + 2*lambda_A + 2*lambda_B), 4*(kappa**2 + 20*lambda_B**2)]; Differenz zur Hesse-Methode: [0, 0, 0]
+quadratisch divergente Massenkorrekturen: d mu_A^2 ~ 2*kappa*nB + 4*lambda_A*nA + 8*lambda_A ; d mu_B^2 ~ 2*kappa*nA + 4*lambda_B*nB + 8*lambda_B ; Differenz auf der Tausch-Linie (lA = lB = lam): -2*(kappa - 2*lambda)*(nA - nB)  = 2 (nA - nB)(2a - b)
+   -> der tauschungerade Massenterm (Ursache der Verschiebung in r63.3) ist proportional zu (nA - nB) und verschwindet fuer nA = nB.
+
+Fluss (k333/H150d-Methode: Start auf der Tausch-Linie lA = lB = l0, kappa = r0 l0, l0 in 0.05..0.5, r0 in -1.9..-0.1; K = (1 + sqrt(lA/lB))/3 am Gildener-Weinberg-Punkt, Klasse iv):
+   (1,2) Kontrolle r63 (1 gegen 2): Klassen {'iv': 190}; K: Median 0.671941, Min 0.666719, Max 0.677841; max |K - 2/3| = 1.12e-02
+   (1,7) Kontrolle r63 (1 gegen 7): Klassen {'iv': 173, 'i': 17}; K: Median 0.696558, Min 0.666990, Max 0.723503; max |K - 2/3| = 5.68e-02
+   (1,1) Kern 1 gegen 1: Klassen {'iv': 190}; K: Median 0.666667, Min 0.666667, Max 0.666667; max |K - 2/3| = 0.00e+00
+   (7,7) Richtungen 7 gegen 7: Klassen {'iv': 110, 'i': 80}; K: Median 0.666667, Min 0.666667, Max 0.666667; max |K - 2/3| = 0.00e+00
+   (8,8) ganz S 8 gegen 8: Klassen {'iv': 90, 'i': 100}; K: Median 0.666667, Min 0.666667, Max 0.666667; max |K - 2/3| = 0.00e+00
+   (2,2) 2 gegen 2 (Kontrolle): Klassen {'iv': 190}; K: Median 0.666667, Min 0.666667, Max 0.666667; max |K - 2/3| = 0.00e+00
+   (2,14) Kern gegen Richtungen (2 gegen 14): Klassen {'iv': 119, 'i': 71}; K: Median 0.699658, Min 0.667335, Max 0.755963; max |K - 2/3| = 8.93e-02
+   (1,14) 1 gegen 14: Klassen {'iv': 134, 'i': 56}; K: Median 0.715330, Min 0.667388, Max 0.770798; max |K - 2/3| = 1.04e-01
+Stichprobe wie in der Wolfram-Gegenprobe (l0 in {0.1,0.3,0.5} x r0 in {-0.5,-1,-1.5}):
+   (1,1): K = [0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667, 0.666667] ; Median 0.666667
+   (1,2): K = [0.676487, 0.671941, 0.668025, 0.676487, 0.671941, 0.668025, 0.676487, 0.671941, 0.668025] ; Median 0.671941
+   (1,7): K = [0.722606, 0.702753, 0.675688, 0.722606, 0.702753, 0.675688, 0.722606, 0.702753, 0.675688] ; Median 0.702753
+Kontrolle gegen r63.3: (1,2) Median 0.6719, Bereich 0.6667-0.6778; (1,7) Median 0.6966 (0.697): siehe Zeilen oben.
+
+=== Teil B4: Fundstellen im Repo (grep, siehe Skript-Aufruf; Ausgabe unten) ===
+durchsuchte Dateien: 2062
+Bedingung [Kern/Koide und Lichtpunkt/P in einer Zeile]: 9 Zeilen
+   sources/research/parts/v5-research-layers.tex:1248: The factor \(i\) of H318 is the identification of the fixed point of \(J_B\) (Koide, light point) with the fixed point of the tachyon map (light polarisation).  The stock keeps \(J_B\) and the
+   notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md:95: Kerns“, und der Koide-Kern liegt mit h = 0 **auf dem Lichtpunkt der Höhenlinie**. Das passt zum Bestand: K = ⅔ ist dort der feste Punkt
+   notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md:102: feste Punkt von J (Koide, Lichtpunkt) und der feste Punkt der Tachyon-Abbildung (Lichtpolarisation) gleichgesetzt werden dürfen. Gesetzt
+   notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md:129: | S tauscht J und Tachyon-Abbildung; Koide-Kern auf dem Lichtpunkt der Höhenlinie | **hergeleitet** (exakt; nicht blind); die Zuordnung Kern-Ebene ↔ Höhenlinie ist die aus r63 |
+   notes/research/hilbert_shift_felder_2026_11_24/mechanismus_koide_reihe_h334/Plan_H334_Mechanismus_Koide_Reihe.md:16: - **H319, r63:** Der Koide-Kern liegt auf dem Lichtpunkt (J-fest). **H183 bis H194, H329 bis H331:** kein Modell trägt die Quarkmassen.
+   notes/research/gedankenexperiment_proben_2026_11_26/Frame_Planck_Austausch.md:9: [H147](../hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H147_Rest_als_Graviton.md) liefert einen neutralen Spin-0-Zustand und einen Gram-Nullvektor. Eine Polmasse oder Reichweite der Zusatzkraft ist daraus nicht be
+   notes/research/v5_r04_hc_zeit_spiegel/rounds/v5_r04_round.tex:317: The factor \(i\) of H318 is the identification of the fixed point of \(J_B\) (Koide, light point) with the fixed point of the tachyon map (light polarisation).  The stock keeps \(J_B\) and the
+   wiki/Forschungsstand.md:438: - Lichtartige Mode (H318): Sie ist nicht der Grenzfall β_sym → 1. Über alle Moden liegt β bei fester Tiefe ½ ln 3 nur zwischen ½ (ruhende Mode) und 0,6122; das Fenster von m_W verlangt v_m zwischen 0,9958 und 1,0087. Der Faktor i 
+   wiki/Forschungsstand.md:2409: - **r64.6 bis r64.8 (Präzisierungen älterer Runden, keine Statusänderung):** m_W bei SU(2)-Zählung 82,69 GeV statt 82,68 (r08.3). γ_L = 1,86444 und 1,8645 in v4.9.0-r24.3 und r84.2 sind der Wert zur gerundeten Eingabe 0,2375; unge
+Bedingung [Kern/Koide und Kompensator/C_HC/(1+J_B)]: 107 Zeilen
+   sources/research/README.md:66: The separate [source/backreaction analysis](../../analysis/HC_Source_Backreaction.md) derives the spin partial-trace source and shows that scalar currents do not determine its generation coherence. A self-consistent cyclic unitary
+   sources/research/parts/v5-research-layers.tex:994: the split into equal halves (\(4:4\), \(8:8\); \(6\) of \(7\) resp.\ \(14\) of \(15\) units), none for the kernel compensator \(C=\tfrac12(1+J)\) of H270 (\(2:6\), \(2:14\)).
+   sources/research/parts/v5-research-layers.tex:1002: \(\pi/6,\pi/3,\pi/2,5\pi/6,\pi\) (real axis), none for the kernel compensator.  \(\theta=\pi/6\) (kernel angle \(45^\circ\)) was predicted; \(\pi/4\) and \(\pi/3\) were not.
+   sources/research/parts/v4100-post-release-layers.tex:2745: In the reading of v4.9.0-r10, r27 and r28 the C5 score is the content of the compensator port \(C_{\rm HC}=\tfrac12(1+\sigma_x)\) of the
+   sources/research/parts/v4100-post-release-layers.tex:2991: \item[(a)] On the collar orbit every compensated state lies on the compensator axis, \(\phi=1\), and floor, score and content coincide:
+   sources/research/parts/v4100-post-release-layers.tex:2994: \item[(c)] The score vanishes only for an empty compensator port, \(E=-B\), where the floor is maximal (r21.4).
+   sources/research/parts/v4100-post-release-layers.tex:11599: (c) \(\operatorname{rank}C=2\), \(\operatorname{rank}A=14\) for \(C=\tfrac12(1+J)\): the compensator \(C\) is exactly the projection onto the kernel of H237.
+   sources/research/parts/v4100-post-release-layers.tex:11641: the kernel, and the kernel itself carries only the \(e_8\) part (\(C L_0 C=k_8\,iL(e_8)\)), so the compensator sector also propagates only along \(e_8\).
+   sources/research/parts/v490-post-release-layers.tex:792: Definition~\ref{def:tensor-structural-kernel}.  And the compensator is its spectral projector
+   sources/research/parts/v490-post-release-layers.tex:1678: content of the doublet, and the score is its energy in the compensator port.  The transports available in Reading~B are
+   sources/research/parts/v490-post-release-layers.tex:2275: Thm.~\ref{thm:core}, compensator & r02, r03 & output \(\operatorname{Re}s=0\), not null; for a charge a dyon\\
+   sources/research/parts/v490-post-release-layers.tex:3887: \item[(a)] For \(0\le\alpha<\pi/2\) the selective survival \((\cos^2\alpha)^n\) is positive for every finite \(n\).  The compensator score
+   sources/research/parts/v490-post-release-layers.tex:3893: compensator score there is \(1/2\), not \(0\).  It is no clock statement and no global statement.
+   sources/research/parts/v490-post-release-layers.tex:3896: the compensator score.  Its time unit is the kick interval of r13, in clock units.  It gives no unit in seconds and no value of the
+Bedingung [Kern/Koide und gemeinsamer Teil von M und T]: 5 Zeilen
+   notes/research/v4_10_0_r82/Wirkung_W2_Higgs.md:8: dazu Yukawa-Kopplungen über die antilinearen Konnektoren aus r44.1(b) (Kern → Bild von C_ch, Higgs-Quantenzahlen Y/2 = ±½).
+   notes/research/v4_10_0_r73/llm/Erkundung_vier_Bedingungen_6Jets.md:10: Dimension 848 (ohne volle SVD: Kern von (I − QQᵀ)E₅₆ mit Q = Bild von E₇₈). K₈ ⊂ K₇ (Rest 3e-6). Die vier Bedingungen
+   notes/research/v4_10_0_r34_r47/llm/Vorab_Notiz_H27_MM_Kompensator_Chiralitaet.md:32: - **H27d (Chiralität und Frame):** SU(2)′ wirkt nur auf dem Bild von C_ch (16 von 32), auf dem Kern trivial. T C_ch T⁻¹ = 1 − C_ch: Im
+   notes/research/v4_10_0_w1/Erkundung_Higgs_als_Tachyonfeld.md:14: 3. **r44.1(b):** Die Massen-Konnektoren vom Kern ins Bild von C_ch sind antilinear und tragen **genau die Quantenzahlen des Higgs-Dubletts** (Y/2 = ±½). Nach k178 sind auf der Kompensatorachse die Zeitumkehr (in diesen Konnektoren
+   notes/research/v4_10_0_w1/Wirkung_W1_Dixon_U1.md:26: 4. **Inneres gegen äußeres i.** Auf dem Bild von C_ch gilt L_{e₇} = −i, auf dem Kern +i. Sektorweise fällt die K-Frage für die innere Einheit mit der für die äußere zusammen (bis auf ein Vorzeichen, das an „Im S = 0“ nichts ändert
+Bedingung [gemeinsamer Teil von M und T (Zeile mit M und T/Dual/Tachyon)]: 10 Zeilen
+   sources/research/parts/v4100-post-release-layers.tex:12924: compensator \(C_{\rm HC}\) & definition and theoremlets unchanged; under V1 it forms the common part of M and T (r83.6(d))\\
+   notes/research/hilbert_shift_felder_2026_11_24/achse_konvention_h297/README.md:4: dann ½(1 + T) (Energieanteil von E), der Kompensator ½(1 + J_B) bildet den gemeinsamen Teil von M und T. Kein Wert ändert sich.
+   notes/research/hilbert_shift_felder_2026_11_24/achse_konvention_h297/Vorab_H297_Achse_Konvention.md:21: - **r02.3 bis r02.5:** J_B z = i z̄ (E ↔ B) tauscht Materie und Tachyon und erhält die Seite sign Im s. Feste Punkte E = B. Das Bild von
+   notes/research/hilbert_shift_felder_2026_11_24/achse_konvention_h297/Ergebnis_H297_Achse_Konvention.md:122: 1. **V1 bestätigen** (Empfehlung): Port der Frames ist ½(1 + T); Kompensator bildet den gemeinsamen Teil von M und T.
+   notes/research/v4_10_0_r83_achse_e_b/README.md:15: | r83.6 | H297 (k514, k514c) | V2 scheidet aus (verliert Sätze); V3 (nur Namen drehen) ist dieselbe Mathematik; unter V1 tauscht J_B die Frames M und T wieder, wie r02.3 es verlangt; der Kompensator bildet den gemeinsamen Teil von
+   notes/research/v4_10_0_r83_achse_e_b/rounds/v4100_r83_round.tex:246: compensator \(C_{\rm HC}\) & definition and theoremlets unchanged; under V1 it forms the common part of M and T (r83.6(d))\\
+   notes/research/op1_one_number_2026_11_17/README.md:57: | Frame-Abbildungen auf s | R: −s; T-Abbildung: s̄; J_B: −s̄. Der T-Frame ist in Konvention F das J_B-Bild von M: Materiefeld s = 1 → s = −1 (Tachyonseite) |
+   wiki/Forschungsstand.md:824: Frames fest, und r28 hatte es deshalb durch D ersetzt. Der Kompensator bildet unter V1 den gemeinsamen Teil von M und T.
+   wiki/Forschungsstand.md:1731: - **Was die Frames über den HC sind (r69.4, Lesart):** Ein Frame ist die Verteilung desselben Zustands auf die zwei Ports des Kompensators: R 1 : 0, M 1 : x, T x : 1, P 1 : 1 mit x = β_sym² = 0,301847. Im Materie-Frame liegen 76,8
+   wiki/Forschungslinie.md:37: - Materie M, Tachyon T = Bild von M unter $z \mapsto iz$, Photon P = entarteter Fixpunkt.
+
+FERTIG

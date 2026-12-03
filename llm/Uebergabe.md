@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 03.12.2026 · H386 (k614) · Claude-Thread „weitermachen“
+
+- **H386** (Vorab 56333de): Folgt Z2 (Kern bei 45°) aus der Frame-Gleichberechtigung S1, also „Kern fest unter J_B“? **Trägt teilweise.** J_B = L8·C ist Symmetrie der Feldregel mit t ↦ −t; mit J_B als Tausch stehen auf dem Kern 1 gegen 1 Komponenten, der Fluss landet in 190/190 Fällen exakt bei K = ⅔ (r63-Verschiebung 0,672 entfällt). Vorzeichen β (2a − b = 4β) bleibt gesetzt; Z2 = S1 auf dem Kern + Vorzeichen. Seed-Liste gleich (Z2 umgeschrieben). Rechnung k614 Python, Gegenprobe k614b Wolfram. Ordner `hilbert_shift_felder_2026_11_24/z2_frame_tausch_h386/`.
+- Weggabel bei Marc: (a) anhalten und Runde v5-r10 einbauen (Empfehlung) / (b) H387 Vorzeichen β aus Kondensation (I4, r63.3) im 1-gegen-1-Bild / (c) zurück zu OP5.
+- Nächste freie Nummern H387, k615. Nächste Runde v5-r10 (soll H382–H386 aufnehmen).
+
 ## 03.12.2026 · H385 (k613) · Claude-Thread „weitermachen“
 
 - **H385** (Vorab 3f62cd1): Gibt es einen gemeinsamen Grund für Z2 (Kern bei 45°) und den W-Vektor? **Widerlegt.** Kein Bestandsoperator ist auf Kern und Triade
