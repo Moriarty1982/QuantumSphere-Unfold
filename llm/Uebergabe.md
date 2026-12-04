@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H432 (k662) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H432** (Vorab `Vorab_H432.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/re_sektor_woerterbuch_h432/`, `Ergebnis_H432.md`, Skripte `k662_re_sektor_h432.py`, `k662b_gegenprobe.wl`): widerlegt. Der Re-Zustand liegt auf der Bahn τ^k V₀, der Fluss von G gibt Kettenphase dc = +δ_ν (Faktor 1) und die Reihenfolge g, lässt aber die Klasse j frei und gibt kein s. Bei freiem j passen beide s_b mit entgegengesetztem sin δ_CP (κ = 1: j0/s_b = +1 gibt −0,980, j2/s_b = −1 gibt +0,982). B2 = gemeinsame Wahl aus Reihenfolge, Phasenvorzeichen und Klasse im Re-Sektor. Nachträglich: Z01 braucht den Im-Baum-Winkel θ = π/6 − x und den Faktor ½. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Spur „Re-Sektor liest den Im-Baum“ (Kopplung der Sektoren, wäre eine neue Setzung, könnte die Klasse aus H430 übertragen), ungeprüft. Die Weggabel nach H425–H432 liegt bei Marc als Entscheidungskarte.
+- H418–H432 sind noch in keiner Companion-Runde. Zuletzt vergeben H432, k662; **nächste freie Nummern H433, k663**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H431 (k661) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H431** (Vorab `Vorab_H431.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/b2_bahn_woerterbuch_h431/`, `Ergebnis_H431.md`, Skripte `k661_b2_bahn_h431.py`, `k661b_gegenprobe.wl`): widerlegt. Das Bahn-Wörterbuch erzeugt nur Zirkulanten und baut N̂ nicht; N̂ braucht eine Drehung φ(δ_ν) ~ √x, deren Drehsinn s_b ist. B2 = gemeinsame Umkehr von s_b, Ortsreihenfolge im Re-Sektor und Z₃-Klasse; keine Einzelwahl dreht B2. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
