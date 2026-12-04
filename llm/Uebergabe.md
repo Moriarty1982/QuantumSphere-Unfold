@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H438 (k668) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H438** (Marc Karte „J_B-Sprung als Austausch“; Vorab `Vorab_H438.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/jb_sprung_austausch_h438/`, `Ergebnis_H438.md`, Skripte `k668_jb_sprung_h438.py`, `k668b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). J_B = D ∘ Schub(2η_M), Austausch b_3·u zwischen M und T = J_B(M), Vorzeichen −cos ϑ frei, Rate gesetzt, keine Länge. Bilanz H436/H438 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen. H437/k667 gehören dem Seed-Thread.
+- Zuletzt hier vergeben H438, k668; **nächste freie Nummern ab H439, k669** (gegen parallele Threads prüfen). H418–H438 noch in keiner Companion-Runde.
+
 ## 04.12.2026 · H436 (k666) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H436** (Vorab `Vorab_H436.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/leck_m_t_h436/`, `Ergebnis_H436.md`, Skripte `k666_leck_h436.py`, `k666b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). Leck M ↔ T = Dualitätsdrehung, Rückleck = J_B-Bild (S1), u, E × B und Spannungstensor exakt erhalten, für M zweite Ordnung sichtbar, keine Skala. Seed-Liste gleich; Wiki (Forschungsstand, Offene Probleme) nachgezogen. H435/k665 gehören dem Seed-Thread.
