@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H447 (k677) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H447** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/reihenfolge_re_stroeme_h447/`, `Vorab_H447.md` vor der Rechnung, `Ergebnis_H447.md`, Skripte `k677_reihenfolge_re_h447.py`, `k677b_gegenprobe.wl`): trägt teilweise. Klasse j = Zuordnung Kopie ↔ Kante, mit H263 j = 0 (keine eigene Wahl mehr); Umkehr der Reihenfolge = Konjugation ∘ Zeitumkehr ∘ Klassen-Spiegel; unter S6, Ebene S, H263, H264 genau eine Konfiguration mit s_b = +1, kein exakter Partner. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H447:** B2 = Orientierung der Re-Ströme relativ zur Ebene (H264-Vorzeichen im Re-Sektor), Umbenennung, kein Wegfall. Bilanz H446/H447 (zweimal „trägt teilweise“ in Folge) steht in `Ergebnis_H447.md`; das Ziel s_b = +1 ist eine Datenforderung.
+- **Nächster Schritt:** Weggabel bei Marc (ob die Frage in einer Zerlegung ohne Ströme verschwindet oder B2 als Bit bleibt).
+- Zuletzt vergeben H447, k677; **nächste freie Nummern H448, k678** (gegen parallele Threads prüfen). H446 und H447 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
 ## 04.12.2026 · H446 (k676) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H446** (Marc Karte „Ströme auf Fano-Geraden gegen SÂ“; Vorab `Vorab_H446.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/strom_gerade_sa_h446/`, `Ergebnis_H446.md`, Skripte `k676_strom_gerade_sa_h446.py`, `k676b_gegenprobe.wl`): trägt teilweise (schwach). B2 hängt nicht an SÂ (S4): Lage a(φ) und s_b sind in (N) und (G) gleich, jede Fano-Gerade wirkt gleich; mit der Prüfgleichung in beiden Sektoren liegt der Re-Sektor an der Stromebene auf einer Fano-Geraden, der Im-Sektor an der Feldebene in (N). Der Partner ist in keiner der 48 Konfigurationen ein exakter Treffer. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
