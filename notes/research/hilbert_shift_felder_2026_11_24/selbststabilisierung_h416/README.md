@@ -6,3 +6,5 @@ Vorab-Notiz: `Vorab_H416.md` (festgeschrieben, unverändert). Diese Dateien enth
 - `k644b_gegenprobe.wl` → `k644b_out.txt`: Gegenprobe in Wolfram Language über den Evaluator. Exakt: Teil A, Z2, F3 symbolisch. Stichproben (30 Stellen): F1 für S4, S11, B2.
 - Qiskit nicht eingesetzt (keine Schaltung).
 - Randrechnungen in der Ausgabe sind als „NICHT Kriterium“ markiert und gehen nicht in die Tabelle ein.
+
+**Urteil: widerlegt.** Ergebnis: `Ergebnis_H416.md`. Keine Dämpfung mit Bestandsvorzeichen wählt Z2, S4, S11-Zweig oder B2 im Sinn der Daten (nur F1 wählt bei S4, aber (G)); der Seed ist neutral stabil, kein Attraktor. Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen.
