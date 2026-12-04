@@ -258,3 +258,7 @@ Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, neunter Schritt): Grundlage zusätzlic
 Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, zehnter Schritt): Grundlage zusätzlich die Companion-Runde v5-r15 (S11 und Träger s, Stromerhaltung gegen Zählregel, Bilanz der Seed-Tests, H414, H415; Quellstand nach v5.9.0, ohne eigene DOI).
 5.4/Tests: drei Absätze (H414, H415, Bilanz seit H406) und ein Satz zur Seed-Liste. Zusammenfassung um einen Satz ergänzt. Anhang D.1 um zwei Einträge unter „Neu“ ergänzt. Neuer Literatureintrag
 `layerv5r15`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
+
+Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, elfter Schritt): Grundlage zusätzlich die Companion-Runde v5-r16 (Selbststabilisierung widerlegt, Seed-Landschaft, Seed als Anfangsbedingung, H416, H417; Quellstand nach v5.9.0, ohne eigene DOI).
+5.4/Tests: zwei Absätze (H416, H417) und ein Satz zur Seed-Liste. Zusammenfassung um einen Satz ergänzt. Anhang D.1 um zwei Einträge unter „Neu“ ergänzt. Neuer Literatureintrag
+`layerv5r16`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
