@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · Runde v5-r20 (H441–H445) · Claude-Thread „Companion-Runde v5-r20“
+
+- **Runde v5-r20** eingebaut (Zweig `claude/project-thread-y8yvuo`): Schicht `sec:v5-r20-leak-chiral` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r20.1 bis v5-r20.5), Ordner `notes/research/v5_r20_leck_chiral/` (README, `rounds/v5_r20_round.tex`), Eintrag `layer-v5-r20-leak-chiral` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r21), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H441 trägt teilweise (Profil 1/r nur mit Lesart Punktquelle, Länge nur mit Γ), H442 widerlegt (Γ = m nur in der Chiralitätsbasis; chirale Drehung = Dualitätsdrehung), H443 trägt teilweise (Chiralitätssprung, Γ = m keine Setzung, Bindung zweiter Ordnung bei positiver Energie abstoßend), H444 trägt teilweise (Paar bindet im Triplett aus erster Ordnung; Felder sind Dipol-Bilinear), H445 trägt teilweise (Ladung sieht den Sprung nicht, Dipol-Bindung abstoßend ∝ r⁻⁶, Länge ~ α^{1/3}/m; Lesart „Punktquelle mit κ = α“ abgelöst, 1,41 fm entfällt). Keine anziehende Leck-Kraft zwischen Teilchen positiver Energie; OP5 offen (r56).
+- Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt.
+- **Prüfung:** Guard-Linter 0 Treffer; kein pdflatex in dieser Umgebung, LaTeX-Build offen (nur Klammer-/Umgebungs-/Referenzprüfung); CI-Build auf dem Zweig starten.
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0) und „One Object, Three Frames“ (Entwurf nach 1.6.0) auf Stand v5-r20 (H441–H445; v5-r19 bereits enthalten), je Anhang „Nächste Fassung (in Vorbereitung)“, inkl. Korrektur der Anziehung/Länge aus H440/H441 (H445); Versionen, DOIs und Register unverändert, kein Zenodo-Schritt. QAM-Paper nicht betroffen.
+- Nummern: nächste Runde v5-r21; H445 ist in v5-r20 enthalten, H446 nicht; k675 ist die letzte vergebene k-Nummer dieses Strangs.
+
 ## 04.12.2026 · Runde v5-r19 (H421–H440) · Claude-Thread „Companion-Runde v5-r19“
 
 - **Runde v5-r19** eingebaut (Zweig `claude/project-thread-co2g5b`, Draft-PR): Schicht `sec:v5-r19-b2-leak` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r19.1 bis v5-r19.19), Ordner `notes/research/v5_r19_b2_leck/` (README, `rounds/v5_r19_round.tex`), Eintrag `layer-v5-r19-b2-leak` in `qam/editions/v5_research_notes.json`, AGENTS.md (Rundenliste, nächste Runde v5-r20), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Wiki-Pflege).
@@ -7,6 +16,11 @@
 - Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt. H438–H440 stammen aus PR #700 (inzwischen gemergt, die Ordner liegen auf main und werden in der Runde nur zitiert).
 - **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 120 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 90 S.) auf Stand v5-r19 (H421–H440), je Anhang „Nächste Fassung (in Vorbereitung)“; Versionen, DOIs und Register unverändert, kein Zenodo-Schritt. QAM-Paper nicht betroffen.
 - Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten, H441 nicht; H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
+
+## 04.12.2026 · H445 (k675) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H445** (Marc Karte „Ladung und Dipol trennen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/ladung_dipol_h445/`): trägt teilweise. Gordon: Ladung vertauscht mit H = mX (kein Leck), nur Polarisation P verbindet Energiezweige; Dipol-Bindung 2. Ordnung abstoßend +3α²/(16m₁²m₂²(m₁+m₂)r⁶); Länge r*³ = α/(m₁m₂(m₁+m₂)) (e 59 fm), 1,41 fm entfällt; Lesart Punktquelle κ = α abgelöst. Bilanz H436–H445 im Ergebnis. Seed-Liste gleich. H441–H445 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H445, k675; **nächste freie Nummern ab H446, k676** (gegen parallele Threads prüfen).
 
 ## 04.12.2026 · H444 (k674) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 

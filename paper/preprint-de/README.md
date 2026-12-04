@@ -290,3 +290,5 @@ Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, zwölfter Schritt): Grundlage zusätzl
 `layerv5r17`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
 
 Prüfbau 04.12.2026 (pdfLaTeX, drei Läufe, TeX Live 2023 im Container): Preprint 0.9.0 117 Seiten, 0 Overfull, keine undefinierten Verweise (Eingabetabelle von 5.11 als longtable, Paket `longtable` ergänzt).
+
+Nachtrag 4.12.2026 (Entwurf 0.9.0, kein Release): Stand der Companion-Runde v5-r20 (H441–H445; Quellstand, `notes/research/v5_r20_leck_chiral/`) eingearbeitet: Absatz zum Leck zwischen M und T in `08-tests.tex` auf H445 erweitert (Spinor-Ebene, chirale Drehung, Masse als Sprungamplitude, Ladung/Dipol; Anziehung und Länge 1,41 fm aus H440/H441 abgelöst), Zusammenfassung, Literatureintrag `layerv5r20` (gepinnt auf 9e2f7c14), Anhang D „Nächste Fassung“ auf Stand v5-r20 (Neu und Korrigiert mit Begründung). Fassungsnummer, DOIs und Register unverändert; Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen); OP1–OP5, C5, C6/T2 offen.
