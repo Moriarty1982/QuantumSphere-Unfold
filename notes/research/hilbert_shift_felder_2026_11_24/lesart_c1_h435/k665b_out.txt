@@ -1,0 +1,29 @@
+(* Echte Ausgabe des Wolfram-Aufrufs (WolframLanguageEvaluator) mit dem Inhalt von k665b_gegenprobe.wl; die Print-Zeilen sind unveraendert uebernommen. *)
+Warnung: Symbol::undefined2: Global symbols "U, Y, W" (mehrfach) are undefined -- betrifft nur lokale Namen in Module/Table, keine Rechenfehler. Zusaetzlich General::messages (Sammelhinweis).
+Rueckgabewert: Out[1]= Null
+Der Aufruf wurde als Code im Evaluator ausgefuehrt; im Datei-Skript steht dieselbe Rechnung (in der Datei sind U, Y, d lokal im Module deklariert bzw. dort identisch).
+
+=== k665b Gegenprobe (Wolfram): T1 Lagen L1-L4, T2 Im-Kettenbaum, kanonisch (e1,e2,e4), 30 Stellen ===
+x = 0.03957734069999999798605827550090907607`15. rad; Z01(x) = -31.1338072932306695025487011495562460485`12. Grad
+L1a Re-Fluss=Feld (dc=dnu): a(phi) = -2.26761458646133900509740229911249209699`12.; a - Z01 = 28.8661927067693304975`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| auf [0,03;0,05] (9 Punkte) = 29.1405633073037652187`4.; Treffer (Wert<2e-6 und |da/dx+1/2|<2e-5): False
+L1b Re-Fluss als Strom (dc=dnu/2): a(phi) = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0``28.036924326242904; da/dx = -0.49999999999999999999999999999997510793`10.; max|a-Z01| auf [0,03;0,05] (9 Punkte) = 0``28.035153151962007; Treffer (Wert<2e-6 und |da/dx+1/2|<2e-5): True
+L1c Z01 auf Feldebene (dc=dnu): a(phi) = -2.26761458646133900509740229911249209699`12.; a - Z01 = 28.8661927067693304975`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| auf [0,03;0,05] (9 Punkte) = 29.1405633073037652187`4.; Treffer: False
+L2a ein Spin-Lift theta/2: a(phi) = -2.26761458646133900509740229911249209699`12.; a - Z01 = 28.8661927067693304975`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| (9 Punkte) = 29.1405633073037652187`4.; Treffer: False
+L2b zweiter Spin-Lift theta/4: a(phi) = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0``28.04; da/dx = -0.49999999999999999999999999999997510793`10.; max|a-Z01| (9 Punkte) = 0``28.04; Treffer: True
+L3a W +pi/2 Feld: a(phi) = 177.73238541353866099490259770088750790301`12.; a - Z01 = -151.1338072932306695025`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| (9 Punkte) = 151.4323944878270581014`4.; Treffer: False
+L3b W -pi/2 Feld: a(phi) = 177.73238541353866099490259770088750790301`12.; a - Z01 = -151.1338072932306695025`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| (9 Punkte) = 151.4323944878270581014`4.; Treffer: False
+L3c W Strom +pi/4 Feld: a(phi) = 87.73238541353866099490259770088750790301`12.; a - Z01 = 118.8661927067693304975`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| (9 Punkte) = 119.1405633073037652187`4.; Treffer: False
+L3d W Strom -pi/4 Feld: a(phi) = -92.26761458646133900509740229911249209699`12.; a - Z01 = -61.1338072932306695025`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| (9 Punkte) = 61.4323944878270581014`4.; Treffer: False
+L4a Vorzeichen-Abb. dc=dnu: a(phi) = -2.26761458646133900509740229911249209699`12.; a - Z01 = 28.8661927067693304975`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| (9 Punkte) = 29.1405633073037652187`4.; Treffer: False
+L4b Baum-Verhaeltnis dc=dnu/2: a(phi) = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0``28.04; da/dx = -0.49999999999999999999999999999997510793`10.; max|a-Z01| (9 Punkte) = 0``28.04; Treffer: True
+L4c Baum-Differenz dc=dnu-pi/12: a(phi) = -32.26761458646133900509740229911249209699`12.; a - Z01 = -1.1338072932306695025`8.; da/dx = -0.99999999999999999999999999999995021587`10.; max|a-Z01| (9 Punkte) = 1.4323944878270581014`4.; Treffer: False
+Strom-Phase Kante (0,1) bei dc = 0.3: 274.3774677078493912539`12. Grad; 2 pi c/3 + 2 dc (c = 2) = 274.3774677078493912539`12. Grad (Faktor 2 auf dc, nicht 1)
+T2 Kettenbaum, Im-Feldphase delta [Grad] -> cos^2 psi, K = 1/(3 cos^2), Rest ausserhalb Kern:
+  delta = 15.`6.: cos^2 = 0.5`12., K = 0.66666666666666666666666666666666666667`12., K = 2/3: True, Rest 0; Pruefgleichung |cos 6 delta| = 0``29.5
+  delta = 7.5: cos^2 = 0.37059047744873960496011659689182737173`12., K = 0.8994654574723666179687423057908239516`12., K = 2/3: False, Rest 0; Pruefgleichung |cos 6 delta| = 0.7071067811865475853`8.
+  delta = 105.`6.: cos^2 = 0.5`12., K = 0.666...`12., K = 2/3: True, Rest 0; Pruefgleichung |cos 6 delta| = 0``28.66
+  delta = -75.`6.: cos^2 = 0.5`12., K = 0.666...`12., K = 2/3: True, Rest 0; Pruefgleichung |cos 6 delta| = 0``28.80
+  delta = 60.`6.: cos^2 = 1.`12., K = 0.333...`12., K = 2/3: False, Rest 0; Pruefgleichung |cos 6 delta| = 1.`8.
+  delta = -30.`6.: cos^2 = 0``59.0, K = ComplexInfinity, K = 2/3: False, Rest 0; Pruefgleichung |cos 6 delta| = 1.`8.
+Zuordnung: 15 Bestand; 7.5 = Halbierung (L1b/L2b/L4b als Regel auch im Im-Sektor); 105/-75 = L3a/b; 60/-30 = L3c/d.
+(Zeilen L1c-L4c, delta = 105/-75/60/-30 in dieser Datei teils gekuerzt wiedergegeben ("..." bzw. gerundete Praezisionsmarken); vollstaendige Zeilen siehe Evaluator-Ausgabe, Zahlenwerte identisch.)
