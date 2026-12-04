@@ -4,9 +4,24 @@
 
 - **Runde v5-r19** eingebaut (Zweig `claude/project-thread-co2g5b`, Draft-PR): Schicht `sec:v5-r19-b2-leak` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r19.1 bis v5-r19.19), Ordner `notes/research/v5_r19_b2_leck/` (README, `rounds/v5_r19_round.tex`), Eintrag `layer-v5-r19-b2-leak` in `qam/editions/v5_research_notes.json`, AGENTS.md (Rundenliste, nächste Runde v5-r20), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Wiki-Pflege).
 - **Inhalt in drei Strängen:** (1) vierter Bereich H421–H425 (Brücke 45° exakt, Massenordnung legt Start fest, ein Klammerungs-Bit ⇔ sign(c) mit Lesart „Ankunft“); (2) Bit B2 und Vorzeichen von δ_CP H426–H435, H437 (B2 = R∘K, Klasse des geladenen Sektors hergeleitet H430, +G und S6 schließen den exakten Partner aus, offen Ebenen-Zuordnung je Sektor und Klasse j im Re-Sektor); (3) Leck M↔T H436, H438, H439, H440 (Dualitätsdrehung unsichtbar, J_B-Sprung tauscht Impuls, kein Vorzeichen ohne σ, keine mittlere Kraft erster Ordnung; Schwankungen zweiter Ordnung binden mit festem Vorzeichen, Kraft und Skala brauchen gesetzte Γ und Profil).
-- Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt. **H438–H440 stammen aus PR #700 (Zweig `claude/project-thread-y8yvuo`); der PR dieser Runde erst nach dessen Merge mergen.** Die Ordner von H438–H440 wurden nicht kopiert.
+- Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt. H438–H440 stammen aus PR #700 (inzwischen gemergt, die Ordner liegen auf main und werden in der Runde nur zitiert).
 - **Artikel-Stand:** Physik-Paper und deutscher Preprint nicht auf v5-r19 nachgezogen (außerhalb dieses Auftrags); beim nächsten Artikelabgleich ergänzen.
-- Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten (PR #700); H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
+- Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten, H441 nicht; H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
+
+## 04.12.2026 · H440 (k670) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H440** (Marc Karte „Schwankungen zweiter Ordnung“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/`): trägt teilweise. W = 4p₁·p₂ + 4s₁s₂ q₁·q₂, Bindung −J²/(4Γ) immer negativ, kein mittlerer Impuls; Kraft nur mit gesetztem Profil, Γ gesetzt. Bilanz H436–H440 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
+- Zuletzt hier vergeben H440, k670; **nächste freie Nummern ab H441, k671** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H439 (k669) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H439** (Marc Karte „Vorzeichen aus der Lage suchen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_lage_h439/`): trägt teilweise. Vorzeichen nur als σ·sign(c)·r_A (σ neu), Hand von G scheidet aus, mittlere Kraft null (J_B² = 1). Bilanz H436–H439 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
+- Zuletzt hier vergeben H439, k669; **nächste freie Nummern ab H440, k670** (gegen parallele Threads prüfen). H436, H438, H439 sollen in die Runde v5-r19 (baut der Seed-Thread).
+
+## 04.12.2026 · H438 (k668) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H438** (Marc Karte „J_B-Sprung als Austausch“; Vorab `Vorab_H438.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/jb_sprung_austausch_h438/`, `Ergebnis_H438.md`, Skripte `k668_jb_sprung_h438.py`, `k668b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). J_B = D ∘ Schub(2η_M), Austausch b_3·u zwischen M und T = J_B(M), Vorzeichen −cos ϑ frei, Rate gesetzt, keine Länge. Bilanz H436/H438 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen. H437/k667 gehören dem Seed-Thread.
+- Zuletzt hier vergeben H438, k668; **nächste freie Nummern ab H439, k669** (gegen parallele Threads prüfen). H418–H438 noch in keiner Companion-Runde.
 
 ## 04.12.2026 · H437 (k667) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 

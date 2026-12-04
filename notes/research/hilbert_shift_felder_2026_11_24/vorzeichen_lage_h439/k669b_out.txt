@@ -1,0 +1,29 @@
+Ausgabe des Wolfram-Evaluators (mcp__Wolfram__WolframLanguageEvaluator) fuer k669b_gegenprobe.wl; Praefix "During evaluation of In[1]:=" entfernt, Bruchdarstellungen der Mehrzeilen-Ausgabe in Zeilenform gesetzt (Inhalt unveraendert).
+WARNUNGEN (keine Rechenfehler): Symbol::undefined2 (Lint-Hinweis: freie Symbole E3, Ex, ..., F, Vi, ... sind absichtlich symbolisch) und General::messages. Es gibt keine Nullreste; "Out[1]= Null" ist der Rueckgabewert der letzten Print-Anweisung.
+---------------------------------------------------------------
+T1 Paritaeten, Spalten (P, Th, C, JB, D):
+  S_A.e : {1, -1, 1, -1, 1}
+  B_A.e : {-1, -1, -1, tauscht, tauscht}
+  E_A.e : {1, 1, -1, tauscht, tauscht}
+  E_A.B_A : {-1, -1, 1, 1, -1}
+  r_A ~ E^2-B^2 : {1, 1, 1, -1, -1}
+Vektoren (P,Th,C,JB): h={-1, 1, 1, 1} s={1, -1, 1, 1} r_A={1, 1, 1, -1} S.e={1, -1, 1, -1}
+Alle Produkte: {{, {1, 1, 1, 1}}, {r_A, {1, 1, 1, -1}}, {s, {1, -1, 1, 1}}, {s*r_A, {1, -1, 1, -1}}, {h, {-1, 1, 1, 1}}, {h*r_A, {-1, 1, 1, -1}}, {h*s, {-1, -1, 1, 1}}, {h*s*r_A, {-1, -1, 1, -1}}}
+Produkte mit Paritaet = S.e: {s*r_A}  (leerer Name = 1)
+T2 JB^2 = 1: True
+S_M = {0, 0, b/(1 + b^2)} ; u_M = 1
+dS_A (Sprung 1) = {0, 0, -2 b/(1 + b^2)} ; dS_A.e = -2 b Cos[th]/(1 + b^2) ; Rest gegen -b3 u cos(th), b3=2b/(1+b^2): 0
+Sprung+Ruecksprung: Summe dS_A = {0, 0, 0} ; dS_B = -dS_A: Summe {0, 0, 0}
+Gesamtimpuls A+B je Sprung: {0, 0, 0}
+Kumulierter Impuls P_A(n), n=1..6 (c = b3 u cos th): {-c, 0, -c, 0, -c, 0}
+Poisson: P(N(T) ungerade) = Sinh[G T]/E^(G T)
+E[P_A] = -(1/2) (c (1 - E^(-2 G T))) ; Var[P_A] = c^2 (-1 + E^(4 G T)) / (4 E^(4 G T)) [Textsatz-Reihenfolge: c^2 (-1 + E^(4 G T)) / (4 E^(4 G T)) = (c^2/4)(1 - e^(-4 G T))] ; Limit T->inf Var = c^2/4
+T3 F = -(1/2) (b - t)(-1 + b t)/b
+feste Punkte: {{t -> 1/b}, {t -> b}}
+Steigung bei beta: (-1 + b^2)/(2 b) ; bei 1/beta: -(1/2) (-1 + b^2)/b
+Steigung numerisch bei beta=0.5494056: -0.635372 ; bei 1/beta: 0.635372
+J_*F = (t + b^2 t - b (1 + t^2))/(2 b) ; J_*F + F = 0 (0 => J-ungerade)
+J_*Vi = (-1 - t^2)/2 ; J_*Vk = (1 - t^2)/2 ; J_*Vj = -t
+dt/dtau bei t=1, b=0.5494056: -0.184777 ; unter (a,c)->(-a,-c): 0.184777
+Bedingung dt/dtau<0 auf (beta,1/beta): 0 < b < 1 && b < t < 1/b
+F(t): Skalar auf 1-dim. Mannigfaltigkeit, Tangentialraumdimension = 1 ; Parameter (a,b,c) = 3 Zahlen, keine Ortsrichtung.

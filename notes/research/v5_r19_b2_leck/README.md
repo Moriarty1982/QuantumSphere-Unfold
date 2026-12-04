@@ -1,6 +1,6 @@
 # v5-r19: Vierter Bereich, Bit B2 und Energie-Leck M↔T (H421–H440)
 
-Runde ohne eigene Rechnung. Festgehalten werden zwanzig Tests vom 04.12.2026, jeder mit Vorab-Notiz vor der Rechnung (Commits im Rundentext und in den Ordnern). Register v5.9.0 und v5.10.0 (v5-r18) unverändert. Seed-Liste durch die ganze Runde unverändert: **7 Zahlen, 2 Bits, 9 strukturelle Setzungen**; seit H406 ist kein Eintrag gefallen. Rundentext: `rounds/v5_r19_round.tex` (Label `sec:v5-r19-b2-leak`, Theoremlets v5-r19.1 bis v5-r19.20). H438, H439 und H440 stammen aus dem parallelen Thread (PR #700) und werden von dessen Zweig zitiert; ihre Ordner liegen nicht in dieser Runde.
+Runde ohne eigene Rechnung. Festgehalten werden zwanzig Tests vom 04.12.2026, jeder mit Vorab-Notiz vor der Rechnung (Commits im Rundentext und in den Ordnern). Register v5.9.0 und v5.10.0 (v5-r18) unverändert. Seed-Liste durch die ganze Runde unverändert: **7 Zahlen, 2 Bits, 9 strukturelle Setzungen**; seit H406 ist kein Eintrag gefallen. Rundentext: `rounds/v5_r19_round.tex` (Label `sec:v5-r19-b2-leak`, Theoremlets v5-r19.1 bis v5-r19.20). H438, H439 und H440 stammen aus dem parallelen Thread (PR #700, gemergt); ihre Ordner liegen auf main.
 
 Ordner der Tests: `notes/research/hilbert_shift_felder_2026_11_24/<ordner>/`.
 
@@ -41,7 +41,7 @@ Kern: B2 = R∘K; Klasse des geladenen Sektors hergeleitet (H430); +G und S6 sch
 | r19.19 | H439 (k669) | `vorzeichen_lage_h439` | Vorzeichen nur über sign(c)·r_A mit neuem σ; im Mittel keine Kraft (J_B² = 1) | trägt teilweise |
 | r19.20 | H440 (k670) | `schwankung_zweite_ordnung_h440` | Schwankungen zweier J_B-Paare binden mit festem Vorzeichen (−J²/(4Γ) + …, unabhängig von σ), kein mittlerer Impuls; Kraft braucht Abstandsprofil, Skala braucht Γ und Volumen (gesetzt) | trägt teilweise |
 
-H438, H439 und H440 liegen auf `origin/claude/project-thread-y8yvuo` (PR #700).
+H438, H439 und H440 stammen aus dem parallelen Thread (PR #700, gemergt); ihre Ordner liegen unter `hilbert_shift_felder_2026_11_24/` auf main.
 
 Bilanzen der Setzungen (H418–H423, H432–H435, B2 H426–H437, Leck H436/H438/H439/H440) im Rundentext, Unterabschnitt „balance of the settings“.
 Hergeleitet / gesetzt / nachträglich: Tabelle im Rundentext. Nur H430 trägt; kein Seed-Eintrag fällt.

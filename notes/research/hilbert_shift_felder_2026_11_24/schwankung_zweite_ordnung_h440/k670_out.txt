@@ -1,0 +1,114 @@
+
+======== T1 Zerlegung der Kopplung ========
+W = 2(E1.E2+B1.B2); W - [4 p1.p2 + 4 s1 s2 q1.q2] = 0
+=> W = 4 p1.p2 + 4 s1 s2 q1.q2 (ohne s_i^2=1 zu benutzen); nur der q-Teil haengt von s1*s2 ab; s1, s2 einzeln treten nicht auf.
+S_int = E1xB2 + E2xB1; S_int - [2 s1 q1xp2 - 2 s2 p1xq2] = Matrix([[0, 0, 0]])
+=> S_int ist LINEAR in s1, s2 (kein s1*s2-Term, kein s-freier Term; p1xp2 und q1xq2 heben sich auf).
+   Terme: s1-abhaengig: 2 s1 q1 x p2;  s2-abhaengig: -2 s2 p1 x q2;  s1*s2: 0;  s-frei: 0
+   Test: dS/ds1 = Matrix([[0, 0, 0]])  dS/ds2 = Matrix([[0, 0, 0]])  d2S/ds1ds2 = Matrix([[0, 0, 0]])
+
+beta = 0.5494056  x = 0.30184651331136003  E_M = [0.876436 0.       0.      ]  B_M = [0.       0.481519 0.      ]  u_M = 1.0000000000000002  |p|^2 = 0.25000000000000006  |q|^2 = 0.25000000000000006
+
+Paar 2 = Drehung von Paar 1 um z-Achse
+   omega   J=4q1.q2   K=4p1.p2        J/u [1+x cos]/(1+x)            cos
+  0.0000   1.000000   1.000000   1.000000       1.000000       1.000000
+  0.5236   0.866025   0.866025   0.866025       0.968937       0.866025
+  1.0472   0.500000   0.500000   0.500000       0.884070       0.500000
+  1.5708   0.000000   0.000000   0.000000       0.768140       0.000000
+  2.0944  -0.500000  -0.500000  -0.500000       0.652210      -0.500000
+  2.6180  -0.866025  -0.866025  -0.866025       0.567343      -0.866025
+  3.1416  -1.000000  -1.000000  -1.000000       0.536279      -1.000000
+
+Paar 2 = Drehung von Paar 1 um x-Achse
+   omega   J=4q1.q2   K=4p1.p2        J/u [1+x cos]/(1+x)            cos
+  0.0000   1.000000   1.000000   1.000000       1.000000       1.000000
+  0.5236   0.968937   0.968937   0.968937       0.968937       0.866025
+  1.0472   0.884070   0.884070   0.884070       0.884070       0.500000
+  1.5708   0.768140   0.768140   0.768140       0.768140       0.000000
+  2.0944   0.652210   0.652210   0.652210       0.652210      -0.500000
+  2.6180   0.567343   0.567343   0.567343       0.567343      -0.866025
+  3.1416   0.536279   0.536279   0.536279       0.536279      -1.000000
+(u_M = 1; J(omega=0) = 4|q|^2 = u, K(omega=0)=4|p|^2 = u; um z: J=K=u cos(omega); um x: J=K=u (1+x cos omega)/(1+x) -> pi: u (1-x)/(1+x) >0)
+
+S_int-Koeffizienten (M, Paar2 = Rz(omega) Paar1): c1 = 2 q1 x p2, c2 = -2 p1 x q2
+omega=0.0000 c1=[-0.       0.       0.42202] c2=[-0.      -0.       0.42202]
+omega=0.5236 c1=[-0.       0.       0.49955] c2=[-0.      -0.       0.23141]
+omega=1.0472 c1=[-0.        0.        0.443226] c2=[-0.       -0.       -0.021206]
+omega=1.5708 c1=[-0.      -0.       0.26814] c2=[-0.      -0.      -0.26814]
+omega=2.0944 c1=[-0.       -0.        0.021206] c2=[-0.        0.       -0.443226]
+omega=2.6180 c1=[-0.      -0.      -0.23141] c2=[-0.       0.      -0.49955]
+omega=3.1416 c1=[ 0.      -0.      -0.42202] c2=[-0.       0.      -0.42202]
+
+======== T2 Zwei Qubits ========
+charakteristisches Polynom: (Jr - lambda)*(Jr + lambda)*(4*Gamma**2 + Jr**2 - lambda**2)
+exaktes Spektrum: [-Jr, Jr, -sqrt(4*Gamma**2 + Jr**2), sqrt(4*Gamma**2 + Jr**2)]
+E0(J) = -sqrt(J^2+4 Gamma^2); E0(J)-E0(-J) = 0
+E0(J)-E0(0) = -J**2/(4*Gamma) + J**4/(64*Gamma**3)   (Gamma>0)
+Verschiebung -(sqrt(J^2+4G^2)-2G) = -J^2/(sqrt(J^2+4G^2)+2G) <= 0 fuer alle J (Zaehler>=0, Nenner>0)
+numerisch J/Gamma in [-10,10] (2001 Punkte): max Verschiebung = 0.0  min = -8.198039027185567  max|E0(J)-E0(-J)| = 1.2434497875801753e-14
+Spektrum fuer Gamma<0 gleich (X->-X durch Z1Z2-Konjugation)? max Abw.: 0.0
+
+   J/G       E0 num  -sqrt(J2+4) <Z1Z2>_GS   <Z1>_GS   <Z2>_GS     E0-E0(0) -J^2/4+J^4/64
+ -2.00  -2.82842712  -2.82842712   0.70711   2.8e-15   2.6e-15  -0.82842712  -0.75000000
+ -0.50  -2.06155281  -2.06155281   0.24254   3.3e-16   2.8e-17  -0.06155281  -0.06152344
+  0.10  -2.00249844  -2.00249844  -0.04994   3.9e-16  -1.1e-16  -0.00249844  -0.00249844
+  0.50  -2.06155281  -2.06155281  -0.24254   1.7e-16  -2.8e-16  -0.06155281  -0.06152344
+  2.00  -2.82842712  -2.82842712  -0.70711   1.2e-15  -1.2e-15  -0.82842712  -0.75000000
+Spektren (Qiskit-Matrix, aufsteigend):
+ J=-2.00 [-2.828427 -2.        2.        2.828427]  exakt: [np.float64(-2.8284271247461903), -2, 2, np.float64(2.8284271247461903)]
+ J=-0.50 [-2.061553 -0.5       0.5       2.061553]  exakt: [np.float64(-2.0615528128088303), -0.5, 0.5, np.float64(2.0615528128088303)]
+ J= 0.10 [-2.002498 -0.1       0.1       2.002498]  exakt: [np.float64(-2.0024984394500787), -0.1, 0.1, np.float64(2.0024984394500787)]
+ J= 0.50 [-2.061553 -0.5       0.5       2.061553]  exakt: [np.float64(-2.0615528128088303), -0.5, 0.5, np.float64(2.0615528128088303)]
+ J= 2.00 [-2.828427 -2.        2.        2.828427]  exakt: [np.float64(-2.8284271247461903), -2, 2, np.float64(2.8284271247461903)]
+Grundzustand: Vorzeichen <Z1Z2> = -sign(J) (J>0 antiferro-, J<0 ferromagnetisch); Paritaet X1X2: Grundzustand Eigenzustand => <Z_i>=0.
+
+Zeitentwicklung aus |00> (Z=+1,+1), t in [0, 50/Gamma], dt=0.01
+J/G=-2.00  <Z1Z2>_t-Mittel =   0.75014  (Anfang 1.0; Diagonalensemble   0.75000)  <Z1>_Mittel=-0.01101  <Z2>_Mittel=-0.01101
+J/G=-0.50  <Z1Z2>_t-Mittel =   0.52736  (Anfang 1.0; Diagonalensemble   0.52941)  <Z1>_Mittel= 0.00553  <Z2>_Mittel= 0.00553
+J/G= 0.10  <Z1Z2>_t-Mittel =   0.49952  (Anfang 1.0; Diagonalensemble   0.50125)  <Z1>_Mittel=-0.00012  <Z2>_Mittel=-0.00012
+J/G= 0.50  <Z1Z2>_t-Mittel =   0.52736  (Anfang 1.0; Diagonalensemble   0.52941)  <Z1>_Mittel= 0.00553  <Z2>_Mittel= 0.00553
+J/G= 2.00  <Z1Z2>_t-Mittel =   0.75014  (Anfang 1.0; Diagonalensemble   0.75000)  <Z1>_Mittel=-0.01101  <Z2>_Mittel=-0.01101
+
+======== S_int-Erwartung im Grundzustand ========
+J/G=-2.00  <S_int> = [-0.  0.  0.]  (|.| < 1e-12: True)
+J/G= 0.50  <S_int> = [0. 0. 0.]  (|.| < 1e-12: True)
+J/G= 2.00  <S_int> = [0. 0. 0.]  (|.| < 1e-12: True)
+
+======== T3 Invarianz der Verschiebung ========
+W direkt aus (E,B) unter Transformationen (je 4 Zustaende s1,s2), Differenz zu W:
+  Spiegel (p,q->-p,-q)       max|dW| = 0.00e+00
+  Paritaet E->-E             max|dW| = 0.00e+00
+  Zeitumkehr B->-B           max|dW| = 0.00e+00
+  sigma s->-s (beide)        max|dW| = 0.00e+00
+Wirkung auf (p,q): Spiegel p->-p,q->-q ; Zeitumkehr B->-B: p'=(E-B)/2=q', i.e. p<->q wenn s=+1 (allgemein p'=s q, q'=p) ; Paritaet E->-E: p'=-s q, q'=-p.
+  => Zeitumkehr/Paritaet vertauschen die Rollen von p und q (J <-> K); W selbst ist invariant (Summe E1.E2 + B1.B2).
+  s=(+1,+1): p1'.p2' =  -1.91287 vs s1s2 q1.q2 =  -1.91287 ; q1'.q2' =  -3.89163 vs p1.p2 =  -3.89163
+  s=(+1,-1): p1'.p2' =   1.91287 vs s1s2 q1.q2 =   1.91287 ; q1'.q2' =  -3.89163 vs p1.p2 =  -3.89163
+  s=(-1,+1): p1'.p2' =   1.91287 vs s1s2 q1.q2 =   1.91287 ; q1'.q2' =  -3.89163 vs p1.p2 =  -3.89163
+  s=(-1,-1): p1'.p2' =  -1.91287 vs s1s2 q1.q2 =  -1.91287 ; q1'.q2' =  -3.89163 vs p1.p2 =  -3.89163
+Verschiebung zweiter Ordnung -J^2/(4 Gamma): J->-J invariant (E0 gerade, exakt); K-Teil nur c-Zahl; sigma: s1s2 invariant; Gamma->-Gamma: Spektrum invariant (s.o.).
+Parity/Zeitumkehr: p,q tauschen die Rollen (J<->K), aber p'=-s q enthaelt s; W ist als Funktion der Zustaende unveraendert, also bleibt das Spektrum (und -J^2/(4G)) invariant.
+
+======== T4 Abstandsprofil (gesetzt) ========
+Profil GESETZT: |q_i(r)| ~ r^-n. Fall A: Paar 2 spuert Feld 1 mit Amplitude ~ r^-n, eigenes q2 fest: J ~ r^-n (Auftrag). Fall B: beide Felder am jeweils anderen Ort ~ r^-n: J ~ r^-2n (Vorab-Erwartung r^-4n fuer E).
+Fall A n=1 J0/G=0.001: Steigung ln|dE|/ln r bei r=30:  -2.0000 (Erw. -2); bei r=1:  -2.0000; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -3.0000 (Erw. -3)
+Fall A n=1 J0/G=1: Steigung ln|dE|/ln r bei r=30:  -1.9999 (Erw. -2); bei r=1:  -1.8994; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -2.9997 (Erw. -3)
+Fall A n=2 J0/G=0.001: Steigung ln|dE|/ln r bei r=30:  -4.0000 (Erw. -4); bei r=1:  -4.0000; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -5.0000 (Erw. -5)
+Fall A n=2 J0/G=1: Steigung ln|dE|/ln r bei r=30:  -4.0000 (Erw. -4); bei r=1:  -3.8084; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -5.0000 (Erw. -5)
+Fall A n=3 J0/G=0.001: Steigung ln|dE|/ln r bei r=30:  -6.0000 (Erw. -6); bei r=1:  -6.0000; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -7.0000 (Erw. -7)
+Fall A n=3 J0/G=1: Steigung ln|dE|/ln r bei r=30:  -6.0000 (Erw. -6); bei r=1:  -5.7260; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -7.0000 (Erw. -7)
+  Starkkopplung |J|>>Gamma: E0 -> -|J| - ... ~ r^-1 (Fall A), also langsamer als r^-2.
+Fall B n=1 J0/G=0.001: Steigung ln|dE|/ln r bei r=30:  -4.0000 (Erw. -4); bei r=1:  -4.0000; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -5.0000 (Erw. -5)
+Fall B n=1 J0/G=1: Steigung ln|dE|/ln r bei r=30:  -4.0000 (Erw. -4); bei r=1:  -3.8084; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -5.0000 (Erw. -5)
+Fall B n=2 J0/G=0.001: Steigung ln|dE|/ln r bei r=30:  -8.0000 (Erw. -8); bei r=1:  -8.0000; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -9.0000 (Erw. -9)
+Fall B n=2 J0/G=1: Steigung ln|dE|/ln r bei r=30:  -8.0000 (Erw. -8); bei r=1:  -7.6516; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30:  -9.0000 (Erw. -9)
+Fall B n=3 J0/G=0.001: Steigung ln|dE|/ln r bei r=30: -12.0000 (Erw. -12); bei r=1: -12.0000; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30: -13.0000 (Erw. -13)
+Fall B n=3 J0/G=1: Steigung ln|dE|/ln r bei r=30: -12.0000 (Erw. -12); bei r=1: -11.5241; Kraft F=-dE/dr<0 (anziehend) ueberall: True; ln|F|-Steigung bei r=30: -13.0000 (Erw. -13)
+  Starkkopplung |J|>>Gamma: E0 -> -|J| - ... ~ r^-2 (Fall B), also langsamer als r^-4.
+Formeln: E_bind = -J^2/(4 Gamma) (J<<Gamma) ~ -A r^(-2 fac n); F = -dE/dr = -2 fac n A r^(-2 fac n -1) < 0 => anziehend. Fall A: n=1,2,3: E ~ r^-2,-4,-6; Fall B: r^-4,-8,-12 (Vorab: r^-4n).
+Bestand: Felder homogen (J unabhaengig von r) => E0 konstant => Kraft 0. Profil nicht aus dem Bestand hergeleitet: gesetzt.
+
+======== T5 Einheiten ========
+J = 4 q1.q2 ~ Energiedichte u [E/V]; mit Volumen V: J_V = J*V ~ Energie. Gamma ~ Energie. Verschiebung -J_V^2/(4 Gamma) ~ Energie^2/Energie = Energie. Dimensionslos: J_V/Gamma = u V/Gamma.
+M, omega=0: u = 1.0000000000000002  J = 4|q|^2 = 1.0000000000000002  K = 4|p|^2 = 1.0000000000000002  => J/u = 1.0 (J=u gilt, da |p|=|q| bei E.B=0, u=2(|p|^2+|q|^2)=4|q|^2)
+Ohne V und Gamma ist u V/Gamma frei: absolute Skala braucht Gamma (Sprungamplitude) und das Volumen V (Ueberlapp/Spaltbreite) in Einheiten von u; beide im Bestand nicht festgelegt (vgl. I8/H350/H351).
