@@ -70,15 +70,15 @@ model state it depends on, and the register hash covers the header fields togeth
 entry hash. Unlike a record (Section~\ref{sec:model}), a register is a set of entries, not a sequence: the order of the entries does
 not enter its hash.
 
-The register hashes are \emph{frozen} in the source of the recipe: a fixed table maps each register version to its hash (versions~5.7.0 and~5.8.0 were frozen when they were reserved, before their publication; version~5.9.0 is frozen at its dated state, and filling in its DOI at the reservation changes its hash once, as a recorded release step). A register
-file whose hash does not match is refused, and so is a request that names an entry by a hash that does not match. Four versions exist.
+The register hashes are \emph{frozen} in the source of the recipe: a fixed table maps each register version to its hash (versions~5.7.0 and~5.8.0 were frozen when they were reserved, before their publication; versions~5.9.0 and~5.10.0 are frozen at their dated state, and filling in the DOI of such a version at its reservation changes its hash once, as a recorded release step). A register
+file whose hash does not match is refused, and so is a request that names an entry by a hash that does not match. Five versions exist.
 Version~5.6.0 has 23 entries; version~5.7.0 has 27, of which 22 are unchanged, 5 are new and one earlier entry is listed as withdrawn
 with the reason \emph{error}. Version~5.8.0 (dated 30 November 2026) carries all 27 entries of 5.7.0 over without changing a single value;
 what it changes is the description of some inputs (a setting restated under a second name, a property now found to follow numerically instead of
 being assumed), each with its reason, and it lists read-outs that were recorded but deliberately not registered, so that they cannot later be
 presented as predictions. Version~5.9.0 (dated 2 December 2026) is of the same kind: all 27 entries again unchanged and no dependency
 row moved, five descriptions restated with their reasons (one naming error, four steps of model progress), and seven read-outs recorded
-but not registered, among them a conjecture that carries its own date by which it is to be decided again. A version that changes no value is still a version of its own: a measurement published after it is
+but not registered, among them a conjecture that carries its own date by which it is to be decided again. Version~5.10.0 (dated 4 December 2026, Companion round v5-r18) is again of this kind: all 27 entries unchanged and no dependency row moved, with the descriptions of the inputs restated after the rounds v5-r06 to v5-r17 (each with its reason, none of them a change of value), a new input line for the list of the settings the model needs together, and further read-outs recorded but not registered; it brings no new prediction. A version that changes no value is still a version of its own: a measurement published after it is
 tested against it, while for a measurement published before it the earlier version remains the test. The old files are never edited. Corrections are kept in a separate, append-only file, each with its reason
 (an error or progress of the model) and the version from which it applies; a correction never changes what an earlier version said, it
 only explains why the next version says something else. Each register is also exported as a QAM record in which every prediction is a

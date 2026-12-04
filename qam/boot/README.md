@@ -46,6 +46,9 @@ was changed.
   **Register v5.9.0 (v5-r05, 2 Dec 2026)** likewise brings no new setting: rows and dependency rows equal those of v5.8.0,
   only descriptive changes (reading of γ_L as M–M̄, sign of δ_CP under H325, Ω_M today only, K = 2/3 under the swap, three
   generations). Kernel v5 stays sealed; the boot checks v5.9.0 by hash and QAM record.
+  **Register v5.10.0 (v5-r18, 4 Dec 2026)** likewise brings no new setting: all 27 rows and all dependency rows equal those of
+  v5.9.0, only descriptive changes (mass ordering follows from K = 2/3, phi, S3 and N-hat real; seed list; counting rule, K = 2/3,
+  N-hat real, S-A-hat, sign of sin delta_CP, charge axis). Kernel v5 stays sealed; the boot checks v5.10.0 by hash and QAM record.
 - `kernel_v4.json` (29 Nov 2026, sealed, superseded by v5): 63 set entries and the new field `registers: [v5.6.0, v5.7.0]`
   (kernels v1–v3 boot the register v5.6.0 only, as sealed). New from the θ₁₂ strand (rounds r77, r78) and the register
   r80: `share-two-thirds` (currents see c_k = (2/3) o_k, H261), `copy-edge-dictionary` (copy k ↔ edge opposite site k,
