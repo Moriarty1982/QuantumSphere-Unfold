@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H426 (k656) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H426** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_c_h426/`, `Ergebnis_H426.md`, Skripte `k656_vorzeichen_c_h426.py`, `k656b_gegenprobe.wl`): trägt teilweise. Die Kette H422–H425 hängt nur am Vorzeichen von δ bezüglich I = sign(c)·R(e₈); (c, δ) ↦ (−c, −δ) ist exakt eine Symmetrie (H419). Mit der Lesart „Ankunft“ trifft die Kette nur δ_I = +π/12. Das Vorzeichen des Im-Baums bezüglich I ist das Klammerungs-Bit; sign(c) fällt heraus, das Bit bleibt gesetzt. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 und S6 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Hängt sign(δ_I) mit dem Vorzeichen von δ_CP (B2) zusammen (Bits 2 → 1, falls hergeleitet)? Warum „Ankunft“? Die Weggabel nach H425/H426 liegt bei Marc als Entscheidungskarte.
+- H418–H426 sind noch in keiner Companion-Runde. Zuletzt vergeben H426, k656; **nächste freie Nummern H427, k657**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H425 (k655) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H425** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/zeitordnung_s6_h425/`, `Ergebnis_H425.md`, Skripte `k655_zeitordnung_h425.py`, `k655b_gegenprobe.wl`): trägt teilweise. Die Zeit ordnet die Generationen. Für c > 0 gibt die Kette „Start bei der schwersten, dann im Umlaufsinn der Zeit“ das Wort (U₀U₁)U₂ mit K = ⅔ nur bei π/12; für c < 0 kehrt sich der Umlaufsinn um, und das Wort trifft im Fenster keinen Baum. Das Klammerungs-Bit ist in sign(c) mit der Lesart „Ankunft“ gewandert (Bestand: c > 0 als Konvention, kein Beweis). Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 und S6 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
