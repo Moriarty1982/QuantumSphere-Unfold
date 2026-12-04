@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 04.12.2026 · H413 (k641) · Claude-Thread „weitermachen“
+
+- **H413** (Vorab-Notiz `Vorab_H413.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s3_s11_rand_h413/`, `Ergebnis_H413.md`): Ist S11 („N̂ reell“) aus S3 am Rand b = 0 herleitbar? **Widerlegt.** S11 hat zwei Rollen: Zweig (⇔ σ_Re = σ_Im, H378, Umbenennung) und reelle Form (⇔ CP-Bedingung G = 1; Familie 3 bis 4 Dimensionen, ändert θ₁₃, θ₂₃, δ_CP). Nachträglich: Re-Baum π/6 und Rand b = 0 teilen den Faktor cos(δ + π/3), wählt nichts. Berichtigungen zur Vorab-Notiz: φ_Re* = π/6 ist Versatz, nicht Baum; Im-Gegenzweig π/4 + φ. Python (k641) + Wolfram (k641b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen** (S11 genauer gefasst). Seed-Liste, Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (Stand v5-r13).
+- **Weggabel bei Marc:** (a) Runde v5-r14 bauen mit H412 und H413 (Empfehlung); (b) S11 als CP-Bedingung G = 1 angreifen; (c) S10 gegen S2.
+- Nächste Runde v5-r14 (enthält H412, H413). Zuletzt vergeben H413, k641; nächste freie Nummern H414, k642.
+
 ## 04.12.2026 · H412 (k640) · Claude-Thread „weitermachen“
 
 - **H412** (Vorab-Notiz `Vorab_H412.md` vor der Rechnung, Ordner `notes/research/gedankenexperiment_proben_2026_11_26/graviton_ueberlicht_h412/`, `Ergebnis_H412.md`): Was folgt im Bestand, wenn sich das Graviton mit v > c bewegt (Energie bei kaum Masse, negative Masse)? **Widerlegt.** Kinematik: v > c ⇔ m² < 0, E → 0 bei p → μ, negative Energie nur beobachterabhängig, keine rahmenunabhängige negative Masse. Das masselose Graviton ist unter allen sieben geprüften Frame-Abbildungen fest (lichtschnell); Bestandsgeschwindigkeiten 1,30–3,31 c entstehen nur mit von Hand gesetztem m² > 0 und sind durch GW170817 um 14–15 Größenordnungen ausgeschlossen (μ ≲ 1,5·10⁻²⁰ eV bei 100 Hz); Gas tachyonischer Gravitonen hat w ≥ ⅓. Python (k640) + Wolfram (k640b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen** (μ² < 0 wäre ein neuer Eintrag, nicht übernommen). Seed-Liste, Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (Stand v5-r13).

@@ -6,7 +6,7 @@ einer Setzung senkt die Zahl nicht. Die Liste wird hier fortgeschrieben; Änderu
 Quelle des ersten Stands: `hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md`.
 Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten (vier freie Kopplungen, H192–H204).
 
-## Stand 04.12.2026 (nach H412): 7 Zahlen, 2 Bits, 9 strukturelle Setzungen
+## Stand 04.12.2026 (nach H413): 7 Zahlen, 2 Bits, 9 strukturelle Setzungen
 
 ### Zahlen (7)
 
@@ -41,7 +41,7 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 | S8 | ℂ-lineares Wörterbuch | H295, H342; H407: keine Bestandsladung bindet das äußere i an G auf den Sektoren der Felder (Q^L/R_{e₈} vertauschen mit G, legen das Vorzeichen auf q = ⅓, ⅔ aber nicht fest) |
 | S9 | S1 aus H125 (J_CKM > 0 ⇔ sin δ_PMNS < 0) | H125 |
 | S10 | Der Strom c·z bleibt beim Spalten (HC) im Mittel erhalten | H359: daraus folgen die Gewichte (1 ± mz)/2, die Bornsche Regel und die Fassung „wie die Tiefe“; vorher „Gewichte des HC“ (H345) |
-| S11 | N̂ reell aus den Brannen-Wurzeln gebaut | H173; legt mit S3 den Zweig π/6 − φ fest (H245); fällt nicht mit S4 zusammen (H378: die Lage kürzt sich aus jedem Sektorvergleich heraus) |
+| S11 | N̂ reell aus den Brannen-Wurzeln gebaut | H173; legt mit S3 den Zweig π/6 − φ fest (H245); fällt nicht mit S4 zusammen (H378: die Lage kürzt sich aus jedem Sektorvergleich heraus); H413: zwei Rollen, Zweig (⇔ σ_Re = σ_Im) und reelle Form (⇔ CP-Bedingung G = 1, wirkt auf θ₁₃, θ₂₃, δ_CP); folgt nicht aus S3; Re-Baum und Rand b = 0 teilen den Faktor cos(δ + π/3) |
 
 ## Änderungen
 
@@ -122,3 +122,4 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 03.12.2026, H410 (trägt teilweise): Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen). Der Typ L der Ladung ist unter S6 hergeleitet (auf dem Ein-Teilchen-Raum E₊ trägt nur Q^L_{±e₈} den Inhalt einer Generation, Q^R lässt ν oder e⁺ fehlen); Berichtigung zu H406/H409, wo der Typ „offen/Konvention“ hieß. Das Vorzeichenbit wird zur physikalischen Aussage „geladenes Lepton im Kern (|G| = 3/2), Neutrino auf den Richtungen (|G| = ½)“; CT-003 neu gefasst mit diesem Inhalt, kein Seed-Eintrag. [Ergebnis H410](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vorzeichenbit_s6_h410/Ergebnis_H410.md)
 - 03.12.2026, H411 (widerlegt): Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen). Weder die Massenwand von G (Jackiw–Rebbi-Ladungen, Wandpaar in beiden Wahlen Σq = 4) noch die Ruhe-Rate |G| als Masse noch die Koide-/Sektorablesung (Re/Im bezüglich I trennt keine Ladung auf E₊) wählen „geladenes Lepton im Kern“; die Massen-Lesart gilt nur unter den Leptonen und scheitert mit den Quarks in beiden Wahlen. CT-003 bleibt unverändert „geladenes Lepton im Kern“ (gesetzt, kein Seed-Eintrag). Berichtigung zur H410-Nachbemerkung („passt zu geladene schwer, Neutrinos leicht“): gilt nur unter Leptonen, keine Stütze. [Ergebnis H411](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lepton_im_kern_h411/Ergebnis_H411.md)
 - 04.12.2026, H412 (widerlegt): Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen). Ein überlichtschnelles Graviton folgt nicht aus dem Bestand: Das masselose Graviton ist unter allen sieben geprüften Abbildungen der Frames lichtschnell, Bestandsgeschwindigkeiten über c entstehen nur mit von Hand gesetzter Masse m² > 0 und sind durch GW170817 um 14 bis 15 Größenordnungen ausgeschlossen. Eine Gravitonmasse μ² < 0 (v > c ⇔ m² < 0) wäre ein neuer Eintrag und wird nicht übernommen. [Ergebnis H412](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/graviton_ueberlicht_h412/Ergebnis_H412.md)
+- 04.12.2026, H413 (widerlegt): Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen). S11 folgt nicht aus S3 und bleibt eine eigene Setzung mit zwei Rollen: der Zweig (gleichwertig zu σ_Re = σ_Im aus H378, also nur umbenannt) und die reelle Form von N̂ (gleichwertig zur CP-Bedingung mit G = 1; sie ist nicht erzwungen und ändert θ₁₃, θ₂₃ und δ_CP). Nachträglich: Re-Baum π/6 und Rand b = 0 teilen den Faktor cos(δ + π/3); das wählt nichts. [Ergebnis H413](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/s3_s11_rand_h413/Ergebnis_H413.md)
