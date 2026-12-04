@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H436 (k666) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H436** (Vorab `Vorab_H436.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/leck_m_t_h436/`, `Ergebnis_H436.md`, Skripte `k666_leck_h436.py`, `k666b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). Leck M ↔ T = Dualitätsdrehung, Rückleck = J_B-Bild (S1), u, E × B und Spannungstensor exakt erhalten, für M zweite Ordnung sichtbar, keine Skala. Seed-Liste gleich; Wiki (Forschungsstand, Offene Probleme) nachgezogen. H435/k665 gehören dem Seed-Thread.
+- Zuletzt vergeben H436, k666; **nächste freie Nummern H437, k667** (gegen parallele Threads prüfen). H418–H436 noch in keiner Companion-Runde.
+
 ## 04.12.2026 · H435 (k665) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H435** (Vorab `Vorab_H435.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/lesart_c1_h435/`, `Ergebnis_H435.md`, Skripte `k665_lesart_c1_h435.py`, `k665b_gegenprobe.wl`): trägt teilweise. Der Faktor ½ in Z01 ist Feld gegen Strom: Z01 lebt auf der Stromebene, der Re-Fluss liefert ein Feld. κ = 1 trifft nur, wenn der Re-Sektor die Flussphase als Strom liest; dieselbe Regel im Im-Sektor bricht ihn (K = 0,8995 statt ⅔), kein zweiter Spin-Lift im Bestand. C1 umbenannt in „Re-Sektor liest Strom-, Im-Sektor Feldebene“. Offen: Ebenen-Zuordnung je Sektor (Re Strom, Im Feld) und Klasse j. Bilanz H432–H435 im Ergebnis (Pflicht nach zwei „trägt teilweise“ in Folge). Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
