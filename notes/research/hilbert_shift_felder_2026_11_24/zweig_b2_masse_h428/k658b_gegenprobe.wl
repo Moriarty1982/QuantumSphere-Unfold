@@ -1,0 +1,31 @@
+(* k658b (H428): Wolfram-Gegenprobe zu T1 und T2, exakt. Geschuetzte Symbole gemieden (Matrizen em1, em2, cmat, pmat, nhat, rr, tm). *)
+eM[i_, j_] := Table[If[r == i + 1 && c == j + 1, 1, 0], {r, 3}, {c, 3}];
+tm = {{0, 0, 1}, {-1, 0, 0}, {0, -1, 0}}; rr = {{0, 0, 1}, {0, 1, 0}, {1, 0, 0}};
+em1 = I/2 (-eM[0, 1] + eM[1, 0] + eM[1, 2] - eM[2, 1]);
+em2 = I/(2 Sqrt[3]) (eM[0, 1] - eM[1, 0] + eM[1, 2] - eM[2, 1]) - I/Sqrt[3] (eM[0, 2] - eM[2, 0]);
+cmat[r_, d_] := IdentityMatrix[3] + r/Sqrt[2] (Exp[I d] tm + Exp[-I d] tm.tm);
+pmat[kp_, a_] := kp (Cos[a] em1 + Sin[a] em2);
+nhat[b_, c_] := {{1, b, c}, {b, 1, -b}, {c, -b, 1}};
+cx[m_] := ComplexExpand[Conjugate[m]];   (* Symbole als reell behandelt *)
+Print["T1 exakt (symbolisch, rho, d, kp, a, b, c reell)"];
+Print["tm^3 = 1: ", tm.tm.tm == IdentityMatrix[3], "; rr.tm.rr = tm^T: ", rr.tm.rr == Transpose[tm]];
+Print["rr.em1.rr - em1: ", Simplify[rr.em1.rr - em1] // MatrixForm, "   rr.em2.rr + em2: ", Simplify[rr.em2.rr + em2] // MatrixForm];
+Print["R Nhat(b,c) R = Nhat(-b,c): ", Simplify[rr.nhat[b, c].rr == nhat[-b, c]]];
+Print["R C(rho,d) R - C(rho,-d) (Null erwartet): ", Simplify[ComplexExpand[rr.cmat[r, d].rr - cmat[r, -d]]] // MatrixForm];
+Print["P(pi-a) + R P(a) R (Null erwartet): ", Simplify[pmat[kp, Pi - a] + rr.pmat[kp, a].rr] // MatrixForm];
+Print["conj(R (C+P(a)) R) - (C + P(pi-a)) (Null erwartet): ", Simplify[cx[rr.(cmat[r, d] + pmat[kp, a]).rr] - (cmat[r, d] + pmat[kp, Pi - a])] // MatrixForm];
+Print["conj(C+P(a)) - (C(rho,-d) - P(a)) (K, Null erwartet): ", Simplify[cx[cmat[r, d] + pmat[kp, a]] - (cmat[r, -d] - pmat[kp, a])] // MatrixForm];
+Print["Charakteristische Polynome C+P(a) und C+P(pi-a) gleich: ", Simplify[CharacteristicPolynomial[cmat[r, d] + pmat[kp, a], x] - CharacteristicPolynomial[cmat[r, d] + pmat[kp, Pi - a], x]] === 0];
+Print["Folgerung: Ue(B2) = R conj(Ue) (Phasen), Un(-b) = R Un(b), V_B2 = Ue(B2)^+ Un(-b) = Ue^T Un = conj(V) (Un reell), also |V|^2 gleich, J -> -J, sin dCP -> -sin dCP (Rephasierung diag.conj(V).diag)."];
+Print["T2 exakt im kanonischen Fall (phi = 0, rho = 1, P = 0, delta_R = Pi/12, delta_e = -(Pi/12 + 2 Pi/3), S8: sign delta_e = -1)"];
+kop = Table[FullSimplify[1 + Sqrt[2] Cos[2 Pi k/3 - Pi/12]], {k, 0, 2}];
+Print["Kopien amp_k (k = 0,1,2): ", kop, " = ", N[kop]];
+de0 = -(Pi/12 + 2 Pi/3);
+brj = Table[FullSimplify[1 + Sqrt[2] Cos[de0 + 2 Pi j/3]], {j, 0, 2}];
+Print["Brannen-Werte 1 + Sqrt2 cos(delta_e + 2 Pi j/3) (j = 0,1,2): ", brj, " = ", N[brj]];
+ev = Eigenvalues[cmat[1, de0]];
+Print["Eigenwerte C(1, delta_e) exakt: ", FullSimplify[ev], " = ", N[ev]];
+Print["Mengen gleich (Platzmassen = Kopienmassen als Menge): ", Sort[N[brj]] == Sort[N[kop]] && Simplify[Sort[brj] === Sort[kop]]];
+Print["Zuordnung nach Rang: Platz tau (j=1) <-> Kopie 0: ", Simplify[brj[[2]] == kop[[1]]], "; Platz mu (j=2) <-> Kopie 1: ", Simplify[brj[[3]] == kop[[2]]], "; Platz e (j=0) <-> Kopie 2: ", Simplify[brj[[1]] == kop[[3]]]];
+Print["Brannen-Index j = k+1 (mod 3) reproduziert die Rangzuordnung exakt; j = k (wortgleich) tut es nicht: j=k Werte gleich? ", Table[Simplify[brj[[k + 1]] == kop[[k + 1]]], {k, 0, 2}]];
+Print["Spiegel (c<0, delta_R = -Pi/12): Kopien amp'_k = ", Table[FullSimplify[1 + Sqrt[2] Cos[2 Pi k/3 + Pi/12]], {k, 0, 2}], " = amp_(-k): ", Table[Simplify[1 + Sqrt[2] Cos[2 Pi k/3 + Pi/12] == kop[[Mod[-k, 3] + 1]]], {k, 0, 2}]];

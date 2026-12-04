@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H428 (k658) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H428** (Vorab `Vorab_H428.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/zweig_b2_masse_h428/`, `Ergebnis_H428.md`, Skripte `k658_zweig_masse_h428.py`, `k658b_gegenprobe.wl`): widerlegt. B2 = Ort-Spiegelung R(0 ↔ 2) mit Konjugation K, spektrum-invariant; beide Bijektionen passen zu jeder Massenablesung, keine reine Massengröße legt B2 fest (verschärft H272 A1). Nachträglich: Z₃-Verschiebung j = k + 1 zwischen Brannen-Index und Kopie, unerklärt. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in B2 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Festlegen kann B2 nur eine unter R∘K ungerade Größe (Wörterbuch Kopie k ↔ Kante gegenüber Ort k, H263/H264, mit der Zeitorientierung der Kette); ungeprüft. Die Weggabel nach H425–H428 liegt bei Marc als Entscheidungskarte.
+- H418–H428 sind noch in keiner Companion-Runde. Zuletzt vergeben H428, k658; **nächste freie Nummern H429, k659**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H427 (k657) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H427** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/baum_gegen_dcp_h427/`, `Ergebnis_H427.md`, Skripte `k657_baum_dcp_h427.py`, `k657b_gegenprobe.wl`, Nachtrag `k657c_b2_zweig.py`, `k657d_gegenprobe.wl`): widerlegt. Das Vorzeichen des Im-Baums und das von δ_CP sind getrennte Bits: Der Zweig B2 dreht bei festem δ_e und Kettenbaum allein sin δ_CP um (gleiche Winkel). Der Kettenbaum ist der Zustand, den der Fluss von G aus dem reellen Feld vorwärts erreicht (Lesart „Ankunft“ = Lesart (a) aus H325). Präzisierung zu H325: δ_CP hängt nur bei festem Zweig allein an δ_e. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in B2 und S3 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
