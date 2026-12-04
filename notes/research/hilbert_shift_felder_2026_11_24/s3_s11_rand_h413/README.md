@@ -1,6 +1,6 @@
 # H413 · S3 und S11 am Rand b = 0: Rechnung
 
-Stand: **Rechnung fertig, Urteil folgt.** Vorab-Notiz `Vorab_H413.md` (Commit a6d27de, unverändert).
+Stand 04.12.2026: **Urteil widerlegt** (siehe `Ergebnis_H413.md`). S11 bleibt; Baum und Rand teilen nachträglich den Faktor cos(δ + π/3).
 
 Frage: Sind S3 (Bäume π/6, π/12 mit gemeinsamem Versatz) und S11 („N̂ reell“) am Rand b = 0 eine Setzung? Kandidaten K1 (Zweig aus dem
 vorzeichenbehafteten gemeinsamen Versatz), K2 (reelle Form aus dem Bestand), K3 (Baum und Rand dieselbe Bedingung).
