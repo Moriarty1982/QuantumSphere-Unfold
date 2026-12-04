@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H446 (k676) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H446** (Marc Karte „Ströme auf Fano-Geraden gegen SÂ“; Vorab `Vorab_H446.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/strom_gerade_sa_h446/`, `Ergebnis_H446.md`, Skripte `k676_strom_gerade_sa_h446.py`, `k676b_gegenprobe.wl`): trägt teilweise (schwach). B2 hängt nicht an SÂ (S4): Lage a(φ) und s_b sind in (N) und (G) gleich, jede Fano-Gerade wirkt gleich; mit der Prüfgleichung in beiden Sektoren liegt der Re-Sektor an der Stromebene auf einer Fano-Geraden, der Im-Sektor an der Feldebene in (N). Der Partner ist in keiner der 48 Konfigurationen ein exakter Treffer. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H446:** offen genau die Reihenfolge der Re-Ströme g/g⁻¹ (an die Ebene gekoppelt) und die Klasse j im Re-Sektor.
+- **Nächster Schritt:** Weggabel bei Marc (Entscheidung, wie B2 weiter angegangen wird).
+- Zuletzt vergeben H446, k676; **nächste freie Nummern H447, k677** (gegen parallele Threads prüfen). H446 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
 ## 04.12.2026 · Runde v5-r20 (H441–H445) · Claude-Thread „Companion-Runde v5-r20“
 
 - **Runde v5-r20** eingebaut (Zweig `claude/project-thread-y8yvuo`): Schicht `sec:v5-r20-leak-chiral` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r20.1 bis v5-r20.5), Ordner `notes/research/v5_r20_leck_chiral/` (README, `rounds/v5_r20_round.tex`), Eintrag `layer-v5-r20-leak-chiral` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r21), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
