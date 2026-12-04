@@ -1,0 +1,99 @@
+
+======== T1 Feld einer gleichfoermig bewegten Punktladung (e=1, v=beta x^) ========
+  alpha        R          E.B      |B|/|E|   beta sin a          |p|          |q|          p.q
+ 0.0000     1.00    0.000e+00     0.000000     0.000000   2.7779e-02   2.7779e-02   7.7165e-04
+ 0.0000    10.00    0.000e+00     0.000000     0.000000   2.7779e-04   2.7779e-04   7.7165e-08
+ 0.5236     1.00    0.000e+00     0.274703     0.274703   3.2406e-02   3.2406e-02   9.0276e-04
+ 0.5236    10.00    0.000e+00     0.274703     0.274703   3.2406e-04   3.2406e-04   9.0276e-08
+ 1.0472     1.00    0.000e+00     0.475799     0.475799   4.5210e-02   4.5210e-02   1.2894e-03
+ 1.0472    10.00    0.000e+00     0.475799     0.475799   4.5210e-04   4.5210e-04   1.2894e-07
+ 1.5708     1.00    0.000e+00     0.549406     0.549406   5.4333e-02   5.4333e-02   1.5831e-03
+ 1.5708    10.00    0.000e+00     0.549406     0.549406   5.4333e-04   5.4333e-04   1.5831e-07
+alpha=90 Grad: |B|/|E| = 0.5494056  = beta -> 0.5494056   => Zustand M
+
+Exponent-Fit log|.| ueber R=1..100:
+ alpha=0.0000: Exponent |p| = -2.000000, |q| = -2.000000, p.q = -4.000000 ; |q|/|p| (R=1) = 1.000000000000
+ alpha=0.3000: Exponent |p| = -2.000000, |q| = -2.000000, p.q = -4.000000 ; |q|/|p| (R=1) = 1.000000000000
+ alpha=0.7854: Exponent |p| = -2.000000, |q| = -2.000000, p.q = -4.000000 ; |q|/|p| (R=1) = 1.000000000000
+ alpha=1.0000: Exponent |p| = -2.000000, |q| = -2.000000, p.q = -4.000000 ; |q|/|p| (R=1) = 1.000000000000
+ alpha=1.5708: Exponent |p| = -2.000000, |q| = -2.000000, p.q = -4.000000 ; |q|/|p| (R=1) = 1.000000000000
+max relative |(|p|-|q|)|/|p| ueber alle R, alpha: 0  (E.B=0 => |p|=|q| = sqrt(E^2+B^2)/2 ueberall, nicht nur bei einem Winkel)
+p.q = (E^2-B^2)/4 = E^2 (1 - beta^2 sin^2 a)/4 >= 0 (nie negativ fuer beta<1); |q| verschwindet nirgends (|q|/|p|=1).
+Zusatz: |q|/|p| = 1 heisst: Feld ist transversal-gleichfoermig (E.B=0); Verhaeltnis q.p/|p|^2 = (1-beta^2 sin^2 a)/(1+beta^2 sin^2 a):
+  alpha=0.0000: 1.00000000 vs 1.00000000
+  alpha=1.5708: 0.53627942 vs 0.53627942
+
+======== T2 Wechselwirkungsenergie ruhender Quellen (e=g=1 Einheit je Feldtyp) ========
+       r    num int E1.E2       1/(4 pi r)    r*num*4pi
+    0.50     0.1591549431     0.1591549431   1.00000000
+    1.00     0.0795774715     0.0795774715   1.00000000
+    2.00     0.0397887358     0.0397887358   1.00000000
+    4.00     0.0198943679     0.0198943679   1.00000000
+    8.00     0.0099471839     0.0099471839   1.00000000
+Exponent-Fit int E1.E2 ~ r^n: n = -0.9999999999999997
+Magnetische Ladungen: B_i = g_i r^/(4 pi r^2) -> int B1.B2 = g1 g2/(4 pi r) (gleiche Rechnung). Gesamt int(E1.E2+B1.B2) = (e1e2+g1g2)/(4 pi r)
+Normierung W = 2(E1.E2+B1.B2) (H440): W = 2(e1e2+g1g2)/(4 pi r).
+W(e=a+s b, g=a-s b) = (a1*a2 + b1*b2*s1*s2)/(pi*r)
+W - [4 a1 a2 + 4 s1 s2 b1 b2]/(4 pi r) mit s_i^2=1 reduziert: 0   (Faktor 1; U ohne den Vorfaktor 2 waere halb so gross)
+Kreuzterme a_i b_j s_j: 0 -> verschwinden (s1 s2^0 Koeff.). Nur s1*s2-Term bleibt:  J(r)=kappa/r mit kappa = 4 b1 b2/(4 pi) = b1 b2/pi
+Quelle nur elektrisch (g=0): a=b=e/2 => kappa = e1 e2/(4 pi) = alpha = 1/137.036 (e1=e2=e) in W-Normierung; in U-Normierung (ohne 2): kappa_U = alpha/2.
+Zahlenpruefung: e1=e2=e, g=0, e^2/(4pi)=alpha: kappa = 0.0072973525205055605  (=alpha)
+
+======== T2 (iii) beide Ladungen gleiche Geschwindigkeit beta (numerisch real-space, ohne Faktor 2) ========
+parallel zur Bewegung    num r*U = 0.10358450  analytisch = 0.10359765  Faktor gegenueber ruhend (1/(4 pi r)): num 1.301681
+senkrecht zur Bewegung   num r*U = 0.09522688  analytisch = 0.09523897  Faktor gegenueber ruhend (1/(4 pi r)): num 1.196656
+Analytisch (Fourier, D=k_perp^2+k_x^2/gamma^2):  U = e1e2 gamma/(4 pi rho') [ (1+beta^2) - beta^2 r_perp^2/rho'^2 ], rho'^2=gamma^2 x^2+r_perp^2
+  parallel:     U = (1+beta^2)/(4 pi r) = (2 gamma^2-1)/(gamma^2) /(4 pi r)  -> 1.30184651331136
+  senkrecht:    U = gamma/(4 pi r)                                         -> 1.1968081675580955
+  (Feldenergie-Integral nicht Lorentz-invariant; beta->0 ergibt 1; Faktor 2 fuer W-Normierung.)
+  gamma = 1.1968081675580955  1+beta^2 = 1.30184651331136
+
+======== T3 Bindung E0(r) = -sqrt(kappa^2/r^2 + 4 Gamma^2) ========
+Reihe r->oo: kappa**4/(64*Gamma**3*r**4) - kappa**2/(4*Gamma*r**2) - 2*Gamma + O(r**(-6), (r, oo))
+F = -dE0/dr = -kappa**2/(r**2*sqrt(4*Gamma**2*r**2 + kappa**2))  (<0 fuer alle r: zeigt zu kleinerem r = anziehend)
+F fuer r>>ell: Reihe kappa**4/(16*Gamma**3*r**5) - kappa**2/(2*Gamma*r**3) + O(r**(-6), (r, oo)) ; fuer r<<ell: -kappa/r**2 + 2*Gamma**2/kappa + O(r**2)
+ Fit |F| ~ r^n  r<<ell (r in [0.001,0.01], kappa=2, Gamma=1): n = -2.000017, Vorzeichen F: negativ (anziehend)
+ Fit |F| ~ r^n  r>>ell (r in [100,1000], kappa=2, Gamma=1): n = -2.999983, Vorzeichen F: negativ (anziehend)
+
+Qiskit: H = -Gamma(X1+X2) + (kappa/r) Z1Z2, Gamma=1, kappa=2 => ell=1
+ r/ell          J      E0 qiskit    -sqrt(J2+4)         <Z1Z2>  -J/sqrt(J2+4)
+  0.10    20.0000   -20.09975124   -20.09975124    -0.99503719    -0.99503719
+  0.50     4.0000    -4.47213595    -4.47213595    -0.89442719    -0.89442719
+  1.00     2.0000    -2.82842712    -2.82842712    -0.70710678    -0.70710678
+  2.00     1.0000    -2.23606798    -2.23606798    -0.44721360    -0.44721360
+ 10.00     0.2000    -2.00997512    -2.00997512    -0.09950372    -0.09950372
+
+======== T4 4D harmonische Moden, Weg (b) ========
+Delta_4 (r^a Y_m) = r^(a-2) [a(a+2)-m(m+2)] Y_m -> (a - m)*(a + m + 2)  (Y_m: S^3-Eigenwert -m(m+2))
+a(a+2)=m(m+2) Loesungen: [m]
+ m=0: Delta4(r^0 Y)/..=0, Delta4(r^-2 Y)/..=0
+ m=1: Delta4(r^1 Y)/..=0, Delta4(r^-3 Y)/..=0
+ m=2: Delta4(r^2 Y)/..=0, Delta4(r^-4 Y)/..=0
+ m=3: Delta4(r^3 Y)/..=0, Delta4(r^-5 Y)/..=0
+ m=4: Delta4(r^4 Y)/..=0, Delta4(r^-6 Y)/..=0
+     r int gradG1.gradG2 G(r)=1/(4pi^2 r^2)        Verh.
+  0.50     0.1013211836     0.1013211836   1.00000000
+  1.00     0.0253302959     0.0253302959   1.00000000
+  2.00     0.0063325740     0.0063325740   1.00000000
+  4.00     0.0015831435     0.0015831435   1.00000000
+Exponent-Fit 4D-Kopplung: n = -1.9999999999999996 (analytisch: int grad G1.grad G2 = G(r) ~ r^-2)
+=> J4(r)=kappa4/r^2;  E0=-sqrt(kappa4^2/r^4+4 Gamma^2) = -2Gamma - kappa4^2/(4 Gamma r^4)+...; F ~ -r^-5 (anziehend); kleines r: -|kappa4|/r^2
+
+Tabelle Weg (a) Maxwell 3D  vs  Weg (b) Tiefe=ln r (4D, m=0):
+                                   (a) 3D Coulomb           (b) 4D harmonisch       
+Feld der Quelle                    ~ r^-2                   ~ r^-3 (grad G)         
+Kopplung J(r)                      kappa/r                  kappa4/r^2              
+E0, r<<ell                         -|kappa|/r               -|kappa4|/r^2           
+E0, r>>ell                         -2G - kappa^2/(4G r^2)   -2G - kappa4^2/(4G r^4) 
+Kraft r>>ell                       -kappa^2/(2G r^3)        -kappa4^2/(G r^5)       
+Kraft r<<ell                       -kappa/r^2               -2 kappa4/r^3           
+Vorzeichen                         anziehend                anziehend               
+Laenge ell                         |kappa|/(2G)             sqrt(|kappa4|/(2G))     
+Beide Wege: Exponent ohne neue Zahl nur mit Lesart (Punktquelle / Tiefe=ln r); Staerke kappa bzw. kappa4 haengt an Ladung/Normierung, Gamma gesetzt.
+
+======== T5 Skalen ========
+kappa dimensionslos (hbar=c=1): kappa = 4 b1 b2/(4 pi), g=0, b=e/2 => kappa = e^2/(4 pi) = alpha = 0.0072973525205055605
+[E0] = Energie=1/Laenge; J=kappa/r hat Dimension 1/Laenge ok. ell = kappa/(2 Gamma): Laenge, wenn Gamma Energie.
+ell * Gamma = kappa/2 = 0.0036486762602527803  (U-Normierung: alpha/4 = 0.0018243381301263901 )
+Beispiel: Gamma = 1 (Einheit) -> ell = 0.003649 /Gamma
+Laenge ohne Gamma: NEIN. Aus kappa (dimensionslos), Potenzgesetz J=kappa/r und ħ=c=1 laesst sich keine Laenge bilden; im Bestand keine Laenge (r56, H283). Bei r<<ell: E0=-kappa/r skalenfrei; bei r>>ell: Gamma-abhaengig.
