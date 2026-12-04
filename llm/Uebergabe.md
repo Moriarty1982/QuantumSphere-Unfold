@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 04.12.2026 · H417 (k647) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H417** (Vorab `Vorab_H417.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/seed_landschaft_h417/`, `Ergebnis_H417.md`, `Quellen_Multiversum.md`): trägt teilweise. 85 verschiedene Welten aus 8 diskreten Wahlen, 72 datenfrei materiefähig; Baumzuordnung fällt nur anthropisch (m_e 13–23 MeV vertauscht), Rest durch Daten. Seed-Liste gleich.
+- **Weggabel bei Marc:** (1) Maß über die Landschaft suchen (Empfehlung); (2) Landschaft auf Quarks ausdehnen; (3) ruhen.
+- H416 und k644–k646 gehören dem parallelen Strang „Selbststabilisierung“. Zuletzt vergeben hier H417, k647.
+
 ## 04.12.2026 · H415 (k643) · Claude-Thread „weitermachen“
 
 - **H415** (Vorab-Notiz `Vorab_H415.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s10_s2_kette_h415/`, `Ergebnis_H415.md`): Sind S10 (Stromerhaltung beim Spalten) und S2 (Zählregel) verträglich, und folgt eine aus der anderen? **Widerlegt.** Die stromerhaltende Kette schließt nur bei Stärke m = 0 (Summe − 1 = 4m²/(1 − m²)); der Bestand benutzt für M β_sym oder m_M. Keine folgt aus der anderen (Erhaltungssätze mit Schluss wählen s = 0, S10 wählt s = 1). Die Regel „Zählung vor dem Zweig, Messung im Zweig“ würde beide verträglich machen, steht aber nicht im Bestand und wird nicht übernommen. Python (k643), Wolfram (k643b) und Qiskit (k643c) stimmen überein. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen.** Seed-Liste und Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (H414 und H415 kommen in Runde v5-r15).
