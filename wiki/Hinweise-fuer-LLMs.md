@@ -20,7 +20,7 @@ Früher, am geprüften Stand **5.11.2026 / main a5bf106** ist **v4.9.0** die öf
 
 ## Arbeitsanleitung für KI-Assistenten
 
-Der [modellübergreifende Methodenkatalog](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/skills/README.md) enthält u. a. Verfahren für physikalische Auslese, Weyl-Darstellungen, Kausalität, Vorhersage-Register und Parameter-Identifizierbarkeit. Jede Methode kann als Markdown gelesen werden. Ein lokaler QAM/MCP-Prototyp konnte Methoden mit Inhaltshash an einen Arbeitslauf ausliefern. MMA-Prämissen, Belegkontexte und Befehle behalten ihre eigene Prüfung.
+Der [modellübergreifende Methodenkatalog](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/skills/README.md) enthält u. a. Verfahren für physikalische Auslese, Weyl-Darstellungen, Kausalität, Vorhersage-Register und Parameter-Identifizierbarkeit. Neu (04.12.2026): Krypto-Musterscan und Zufall/Look-elsewhere mit dem lauffähigen Werkzeug `tools/krypto/krypto_scan.py` (Frequenz, Kasiski, Friedman, Markov-Fläche, Vernam-Heuristik, Versuchsfaktor; jede Kennzahl gegen ein Permutations-Nullmodell, rein diagnostisch, gibt nichts frei). Jede Methode kann als Markdown gelesen werden. Ein lokaler QAM/MCP-Prototyp konnte Methoden mit Inhaltshash an einen Arbeitslauf ausliefern. MMA-Prämissen, Belegkontexte und Befehle behalten ihre eigene Prüfung.
 
 Wer mit einem KI-Werkzeug im Repository arbeitet (Codex, Claude, ChatGPT und andere), findet die verbindlichen Regeln in
 [`AGENTS.md`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/AGENTS.md):

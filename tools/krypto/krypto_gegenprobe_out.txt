@@ -1,0 +1,22 @@
+Wolfram Language (Wolfram-MCP-Evaluator), 2026-12-04, Code = krypto_gegenprobe.wl
+Warnung (harmlos): Symbol::undefined2 "L" – Iterator in Table, Lint-Meldung des Evaluators, kein Rechenfehler.
+Rückgabewert: Null (nur Print-Ausgaben).
+
+N = 420  globaler IC = 0.3135697238
+Spalten-IC L=7 = 0.7337368846
+Kamm (Ueberschuss > halbes Maximum), L=2..21: {7, 14, 21}
+chi2 gegen Gleichverteilung = 109.543  p = 1.3763 × 10^-23
+Entropie Bit = 1.765988357
+Markov H(next) = 1.767082871  H(next|Fenster) = 1.421145088  Gewinn = 0.3459377823
+Muster = {2, 0, 2, 1, 1, 2, 0}  Deckung = 0.852381
+chi2 sf (3,1) = 0.08326451666355040  (10,9) = 0.3504852123233613  (50,3) = 7.989179244951471 × 10^-11
+Poisson-Binomial: Summe p = 1.3088  P(>=4) = 0.00430736  Bonferroni 36*0.0226 = 0.8136  Sidak = 0.560859
+LFSR-Folge Periode 15: True
+
+Abgleich mit krypto_scan.py (report beispiel_k419_strom.txt, chance ...): IC, Spalten-IC(7), Kamm, χ², Entropie,
+Markov-Gewinn (0,3459), Muster 2021120, Deckung 0,852, Poisson-Binomial und Bonferroni/Šidák stimmen überein;
+χ²-Schwanz in Python auf ≤ 3e-15 relativ.
+
+Nachtrag 04.12.2026 (Erweiterung laeufe, separat evaluiert, Rückgabe Null, keine Warnung):
+Laeufe = 349  erwartet = 288.614285714  Statistik |R-E| = 60.3857142857
+Abgleich: krypto_scan.py report meldet laeufe 349, erwartet 288.6142857, Statistik 60.386 — übereinstimmend.

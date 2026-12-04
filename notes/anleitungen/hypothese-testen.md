@@ -48,6 +48,12 @@ Regeln:
   Ausgabe kommen trotzdem als Datei ins Repo.
 - Wird ein Kriterium nach einem Vorlauf geändert: datierter Nachtrag in der Vorab-Notiz **vor** dem nächsten Lauf, Lauf
   als „nicht blind“ markieren. Unbrauchbare Läufe offenlegen, nicht verschweigen.
+- **Optional: Krypto-/Zufallscheck** (rein diagnostisch). Erzeugt der Test eine Folge (Residuen, Vorzeichen, Zweigwahl je
+  Schritt) oder einen Zahlentreffer nach einer Suche, nebenbei `python3 tools/krypto/krypto_scan.py report …` bzw. `… chance …`
+  laufen lassen (Methoden `skills/crypto-pattern-scan/`, `skills/chance-look-elsewhere/`). Einstellungen nach Möglichkeit
+  in der Vorab-Notiz nennen; Ausgabe als `kNNNk_krypto_out.txt` ablegen. Der Befund geht nicht in das Urteil
+  trägt/widerlegt ein, er bestimmt höchstens die nächste Prüfung; in der Ergebnis-Notiz unter „Kontrollen“ einen Satz.
+  Fehlt dabei eine Methode oder bestätigt sich ein Befund, Werkzeug nach `tools/krypto/METHODEN.md` erweitern (eigener PR).
 
 ## 4. Ergebnis-Notiz `llm/Ergebnis_HNN_<Thema>.md`
 ```

@@ -21,6 +21,8 @@ Jede Methode liegt als lesbare Datei `SKILL.md` vor. Wähle die Methode passend 
 | Orientierungen und Vorzeichen bis zur Messgröße verfolgen | [Händigkeit und Vorzeichen](orientation-sign-audit/SKILL.md) |
 | Schaltkreise, Messstatistik und ihre klassische Auswertung prüfen | [Quantenprotokolle](quantum-protocol-verification/SKILL.md) |
 | Zählregeln, Entartungen und Zustandssummen vergleichen | [Zählregeln und Zustandssummen](state-counting-audit/SKILL.md) |
+| Folgen und Residuen auf Wiederholung, Periode und Übergänge prüfen (Frequenz, Kasiski, Friedman, Markov, Vernam) | [Krypto-Musterscan](crypto-pattern-scan/SKILL.md) |
+| Treffer und Muster gegen Zufall und durchsuchte Lesarten abwägen | [Zufall und Look-elsewhere](chance-look-elsewhere/SKILL.md) |
 
 Die [Projektabläufe](../notes/anleitungen/README.md) regeln Sitzungsstart, Hypothesentests, Rundeneinbau und Veröffentlichung. Für getrennte Prüfaufträge stehen auch die modellübergreifenden Rollen [Theorieprüfung](../agents/theory_auditor.md), [Release-Prüfung](../agents/release_guardian.md) und [Werkzeug-Extraktion](../agents/tool_extractor.md) zur Verfügung. Die schreibgeschützte QAM-Prüfrolle nutzt die gleichnamige Methode. Oberflächen-Metadaten oder Delegationsadapter verweisen auf diese Dateien.
 
