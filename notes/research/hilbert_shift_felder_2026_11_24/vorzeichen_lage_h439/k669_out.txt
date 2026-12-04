@@ -1,0 +1,94 @@
+beta = 0.5494056  x = 0.30184651331136003
+u_M = 1.0000000000000002  S_M = [0.      0.      0.42202]  b_S = 0.5362794150846751  b_3 = 0.8440405138122451  (S_M parallel z)
+
+======== T1 Paritaetstabelle (numerisch, 200 Zufallsstichproben; +1 gerade, -1 ungerade, 0 = weder noch) ========
+                          P         Th          C        J_B          D  Spiegel h
+S_A.e                    +1         -1         +1         -1         +1         +1
+B_A.e                    -1         -1         -1    tauscht    tauscht         -1
+E_A.e                    +1         +1         -1    tauscht    tauscht         +1
+E_A.B_A                  -1         -1         +1         +1         -1         -1
+r_A=sign(b_S)            +1         +1         +1         -1         -1         +1
+Hinweis: B_A.e und E_A.e werden unter J_B ineinander getauscht (0 = nicht gerade/ungerade, E_A.e <-> B_A.e).
+
+Symbolisch (f(op(E,B,e)) - s*f(E,B,e) vereinfacht; s=+1 gerade, -1 ungerade):
+  S_A.e          P:+1  Th:-1  C:+1  J_B:-1  D:+1
+  E_A.e          P:+1  Th:+1  C:-1  J_B:tauscht  D:tauscht
+  E_A.B_A        P:-1  Th:-1  C:+1  J_B:+1  D:-1
+  E^2-B^2 (r_A)  P:+1  Th:+1  C:+1  J_B:-1  D:-1
+  B_A.e: P -1, Th -1, C -1 (B_A.e unter P: B fest, e->-e), J_B tauscht mit E_A.e:  0
+  Pruefe E_A.e unter P: 0 (0 => gerade); B_A.e unter P: 0 (0 => ungerade)
+
+======== T1b Kandidaten h, s, r_A: Paritaeten (P, Th, C, J_B) -- ANNAHME s=sign(c): P +1, Th -1, C +1, J_B +1 ========
+ANNAHME (zuerst so angesetzt): h: P -1, Th +1, C +1, J_B +1;  s: P +1, Th -1, C +1, J_B +1;  r_A: gemessen oben (J_B kehrt r_A um)
+  h      (P,Th,C,J_B) = (-1, 1, 1, 1)
+  s      (P,Th,C,J_B) = (1, -1, 1, 1)
+  r_A    (P,Th,C,J_B) = (1, 1, 1, -1)
+  S_A.e  (P,Th,C,J_B) = (1, -1, 1, -1)
+Alle Produkte aus {h,s,r_A} (inkl. 1) mit Paritaetsvektor = dem von sign(S_A.e):
+  1          (1, 1, 1, 1)   
+  r_A        (1, 1, 1, -1)   
+  s          (1, -1, 1, 1)   
+  s*r_A      (1, -1, 1, -1)   <== zulaessig
+  h          (-1, 1, 1, 1)   
+  h*r_A      (-1, 1, 1, -1)   
+  h*s        (-1, -1, 1, 1)   
+  h*s*r_A    (-1, -1, 1, -1)   
+zulaessige Regeln: sign(S_A.e) = sigma * ['s*r_A']  (sigma = +-1 frei, eine Lesart/Konvention)
+Ohne r_A (nur {1,h,s,h*s}): zulaessig? keines
+h*s*r_A, h*r_A usw. enthalten h (P-ungerade): P-Parität von sign(S_A.e) ist +1 -> h allein oder mit ungeradem h-Anteil unzulaessig (H424-Falle).
+Folgerung J_B: Unter J_B wird A zu T (r_A -> -r_A) und S_A.e -> -S_A.e: Rolle und Vorzeichen kippen gemeinsam; die Regel sign(S_A.e)=sigma s r_A ist J_B-kovariant (s fest).
+Stichprobe: r_A=+1 -> nach J_B -1 ; S_A.e=-1.0738 -> +1.0738 ; S_A.e*r_A=-1.0738 -> -1.0738 (Produkt S.e*r_A invariant? Betrag 1.0738)
+Unter D: r_A -> -r_A, S_A.e gerade: eine Regel sigma s r_A braeuchte dort s ungerade (s unter D ist nicht vorgegeben; offene Zusatzbedingung).
+Ausserdem: r_A ist J_B-ungerade und Th/P/C-gerade; s ist J_B-gerade, Th-ungerade. Das Produkt s*r_A hat genau die Paritaeten von S_A.e; das Vorzeichen sigma in S_A.e = sigma s r_A ist durch keine der Symmetrien festgelegt (alle 4 Paritaeten sind sigma-unabhaengig).
+
+======== T2 J_B^2 = 1, Impulsbilanz, Poisson-Folgen ========
+J_B^2 = 1 auf Stichprobe: |J_B(J_B(E,B)) - (E,B)| = 0.0 0.0
+theta = 59.99999999999999 deg; e = [0.866025 0.       0.5     ] ; S_M.e = 0.21101012845306139 ; b_3 u cos(th)/2 = 0.21101012845306139
+(a) Sprung, Ruecksprung: dS_A.e = [-0.42202  0.42202]  Summe A = 0.0
+    Sprung 1: Impuls auf A (laengs e) = -0.42202025690612277  auf B (laengs -e, positiv=Anziehung) = -0.42202025690612277  erwartet -b3 u cos th = -0.42202025690612277
+    Rueck.  2: Impuls auf A = 0.42202025690612277  auf B = 0.42202025690612277
+    Summe nach Sprung+Ruecksprung: A = 0.0  B = 0.0  (exakt 0)
+    Gesamtimpuls A+B je Sprung (dS_A+dS_B).e = 0.0
+    Kumulierter Impuls P_A(n) nach n Spruengen: n ungerade: -b3 u cos(th) = -0.42202025690612277 ; n gerade: 0  =>  P_A(n) in {0, -b3 u cos th}, |P_A| <= b3 u cos th
+(b) Poisson Gamma=1, 10000 Spruenge, 20 Wiederholungen (Seed 20261204): Gesamtzeit T = 10028.8 +- 102.2
+    kumulierter Impuls nach 10^4 Spruengen (gerade) : alle = [np.float64(0.0)]
+    Variante 10^4+1 Spruenge (ungerade): Impulssumme -c, Zeitmittel der Kraft = -4.2256e-05 +- 5.8e-07 (Formel -c/T = -4.2081e-05)
+    Zeitmittel der Kraft auf A: Mittel = 0.0  Std = 0.0   (Formel: Impuls/T, |.|<= b3 u cos th/T = 4.208e-05)
+    Verweilanteil f im gesprungenen Zustand: Mittel 0.5019, Std 0.0053 (Erwartung 0.5)
+    Impulssumme P_A(T0) zu fester Zeit T0 (alternierend => P_A in {0,-c}), Monte-Carlo 4000 Pfade vs Formel:
+      T0     Mittel_MC    Mittel_Formel=-c(1-e^{-2G T0})/2   Var_MC       Var_Formel = (c^2/4)(1-e^{-4 G T0})
+        0.5  -0.13251     -0.13338                    0.03836      0.03850
+        1.0  -0.18495     -0.18245                    0.04385      0.04371
+        2.0  -0.21818     -0.20715                    0.04447      0.04451
+        5.0  -0.20869     -0.21100                    0.04452      0.04453
+       20.0  -0.21207     -0.21101                    0.04452      0.04453
+      100.0  -0.20943     -0.21101                    0.04452      0.04453
+    Formeln: P_A(T0) = -c * 1[N(T0) ungerade], N Poisson(Gamma T0); P(ungerade) = (1-e^{-2 Gamma T0})/2; E[P] = -c(1-e^{-2GT0})/2 -> -c/2; Var[P] = c^2 p(1-p) = (c^2/4)(1-e^{-4 Gamma T0}) -> c^2/4, c = b3 u cos th.
+    Mittlere Kraft ueber Zeit T: <F>_T = P_A(T)/T -> 0 (O(1/T)); Varianz der zeitgemittelten Kraft Var = c^2/(4 T^2) -> 0; Mittel der Impulssumme nicht null (-c/2 stationaer, Offset bleibt beschraenkt): kein Zyklusmittel ungleich 0.
+    Mit c = b3 u cos th: b3 = 0.8440405138122451  u = 1.0000000000000002  cos th = 0.5000000000000001  c = 0.42202025690612277  c^2/4 = 0.044525274309777464
+
+======== T3 Fluss H319: F = a V_i + c V_j, a=1, c=-1/v ========
+F(t) = (beta*(t**2 + 1) - t*(beta**2 + 1))/(2*beta)  =  (-beta + t)*(beta*t - 1)/(2*beta)
+feste Punkte: [1/beta, beta]
+  Steigung dF/dt bei 1/beta = (1 - beta**2)/(2*beta) (< 0: stabil, > 0: instabil)
+  Steigung dF/dt bei beta = (beta**2 - 1)/(2*beta) (< 0: stabil, > 0: instabil)
+J: t->1/t Pushforward J_*F = (-beta*t**2 - beta + t*(beta**2 + 1))/(2*beta) ; J_*F + F = 0 (0 => J-ungerade)
+(a,c) -> (-a,-c): F' = (beta**2*t - beta*t**2 - beta + t)/(2*beta)
+Vorzeichen dt/dtau fuer t zwischen beta=0.54941 und 1/beta=1.82015:
+   t=0.5504  dt/dtau(a=1,c=-1/v)=-0.00063   unter (a,c)->(-a,-c): +0.00063   dtheta/dtau=2 F/(1+t^2)=-0.00097
+   t=0.7619  dt/dtau(a=1,c=-1/v)=-0.11242   unter (a,c)->(-a,-c): +0.11242   dtheta/dtau=2 F/(1+t^2)=-0.14226
+   t=0.9733  dt/dtau(a=1,c=-1/v)=-0.17949   unter (a,c)->(-a,-c): +0.17949   dtheta/dtau=2 F/(1+t^2)=-0.18434
+   t=1.1848  dt/dtau(a=1,c=-1/v)=-0.20185   unter (a,c)->(-a,-c): +0.20185   dtheta/dtau=2 F/(1+t^2)=-0.16795
+   t=1.3962  dt/dtau(a=1,c=-1/v)=-0.17949   unter (a,c)->(-a,-c): +0.17949   dtheta/dtau=2 F/(1+t^2)=-0.12171
+   t=1.6077  dt/dtau(a=1,c=-1/v)=-0.11242   unter (a,c)->(-a,-c): +0.11242   dtheta/dtau=2 F/(1+t^2)=-0.06272
+   t=1.8191  dt/dtau(a=1,c=-1/v)=-0.00063   unter (a,c)->(-a,-c): +0.00063   dtheta/dtau=2 F/(1+t^2)=-0.00029
+=> a=1,c=-1/v: t faellt von T (t=1/beta) nach M (t=beta): Laufrichtung T -> M, M stabil (zieht an), T instabil (stoesst ab). Umkehr (a,c)->(-a,-c) kehrt Laufrichtung und Stabilitaet um (M: Quelle, T: Senke). Ja: umgekehrt.
+J: t->1/t bildet M<->T ab, F -> -F: das Bild des Flusses ist der Fluss mit umgekehrter Zeit: aus 'T->M' wird 'M->T' in den Bildkoordinaten. Rolle 'Senke' haengt an (sign(c), Lage von M): sign(c)*(Rolle der Sonde) ist J-invariant.
+Kombination J ∘ Flusszeitumkehr: F invariant (F -> -F -> F). Rolle Senke = Punkt, auf den F zuläuft; sign(c) -> -sign(c) vertauscht Senke und Quelle.
+Kopplung an die Sonden: H319 setzt das Gewicht c/a=-1/v (beta umgeschrieben); sign(c)=-1 (bei a=1) legt T->M fest, entspricht einem 'Vorzeichen s=sign(c)' des Zeitflusses, nicht einer Raumrichtung.
+
+Gibt F eine Ortsrichtung?
+  F ist ein Vektorfeld auf der 1-dim. Mannigfaltigkeit t (RP^1): Tangentialraum dim 1, Wert F(t) ist EIN Skalar; Erzeuger V_i,V_k,V_j spannen sl(2,R) (3 Parameter a,b,c), kein R^3-Vektor im Raum.
+  Moegliche 3-Vektoren aus F: (a,b,c) ist Element der Lie-Algebra mit Norm u^2=b^2+c^2-a^2 (Killing), kein Ortsvektor; Ortsrichtungen e, S_A, nh kommen nur von aussen (S_M || z, e gewaehlt).
+  Ergebnis: NEIN, kein Ausdruck aus F, t und beta liefert einen Ortsvektor oder ein Skalarprodukt S.e; die Hoehenlinie t=tan(theta/2) ist die Kugel-Koordinate (b_S,b_3)=(cos theta, sin theta) mit b_3=2 n.S/u>0 fuer 0<t<infty: der Fluss laeuft ueber theta in (theta_M, pi-theta_M) und aendert das Vorzeichen von n.S nicht.
+  Zahlen: v=0.8440405, c/a=-1.1847773, Rate (1/beta-beta)/2=0.6353717, theta_M=57.56928 deg
