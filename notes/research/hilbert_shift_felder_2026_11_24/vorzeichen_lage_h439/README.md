@@ -13,3 +13,5 @@ Befunde (Rohdaten, ohne Urteil):
 - T2: J_B² = 1; kumulierter Impuls auf A in {0, −b_3 u cosϑ}; Zeitmittel der Kraft O(1/T).
 - T3: F = (t−β)(t−1/β)/2, Laufrichtung T → M, J-ungerade; F ist ein Skalar auf t, keine Ortsrichtung.
 - Python und Wolfram stimmen in allen Punkten überein.
+
+- `Ergebnis_H439.md`: Urteil **trägt teilweise** (Vorzeichen nur mit neuer Lesart σ, keine mittlere Kraft).

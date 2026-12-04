@@ -1,0 +1,171 @@
+============================================================================================================================
+H437 (k667)  Neutrale Felder als Kantenstroeme des geladenen Sektors: T1-T4 gemaess Vorab_H437.md (ohne Urteil)
+============================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; S8: c>0 (-1, -1), c<0 (1, 1); Kontrolle Basis passt True, B2 passt True
+Kanonische Kopien n_k = (e1, e2, e4) = N3: True. Strom-Richtungen n'_k = n_k+1 x n_k+2 (Einheitsvektoren, 8-dim): 
+   n'_0 = [0. 0. 0. 0. 0. 0. 1. 0.]  (Index 6, Vorzeichen +1); n_0 = Index 1; n'_k . n_k = +0.000
+   n'_1 = [ 0.  0.  0.  0.  0. -1.  0.  0.]  (Index 5, Vorzeichen -1); n_1 = Index 2; n'_k . n_k = +0.000
+   n'_2 = [0. 0. 0. 1. 0. 0. 0. 0.]  (Index 3, Vorzeichen +1); n_2 = Index 4; n'_k . n_k = +0.000
+Oktonion-Automorphismus O mit O n_k = n'_k: Erzeugendensystem (1,a,b,ab,c,ac,bc,(ab)c) orthonormal fuer n: True, fuer n': False; Defekt O(xy) - O(x)O(y) = 1.5e+01 -> existiert NICHT
+  Grund: Assoziator |(a b) c - a (b c)| der Kopien (n0, n1, n2) = 2.0000 (nicht assoziativ); der Stroeme (n'_0, n'_1, n'_2) = 0.0000; n'_0 n'_1 = [0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0] (n'_2 = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0])
+  Die Stroeme liegen damit auf einer assoziativen Dreiergruppe (Quaternion-Linie), die Kopien auf einer nicht-assoziativen: keine Algebra-Abbildung n_k -> n'_k.
+  Ersatz fuer Vergleich (ii): orthogonale Abbildung P (P n_k = n'_k, sonst Identitaet, KEIN Automorphismus) -> der Rest misst nur noch die Phasen (und den Betrag), nicht die Algebra.
+
+============================================================================================================================
+T1  Baum x = 0: J_k = [U_k+1, U_k+2] der geladenen Felder (dI = +pi/12, g, jI = 0) gegen Re-Felder V_k am Re-Baum
+============================================================================================================================
+(a) Zerlegung J_k = A (cos ph n'_k, sin ph n'_k) + Rest (16-dim roh, Y = U_k+1 U_k+2 - U_k+2 U_k+1); Phase ph in Grad:
+    k = 0: |J_k| = 2.000000, A = 2.000000, Phase ph =  +30.0000 Grad (2 pi k/3 + 2 dI = +30.0000 -> mod 360 +30.0000), Rest ausserhalb der Feldform 0.00e+00
+    k = 1: |J_k| = 2.000000, A = 2.000000, Phase ph = +150.0000 Grad (2 pi k/3 + 2 dI = +150.0000 -> mod 360 +150.0000), Rest ausserhalb der Feldform 0.00e+00
+    k = 2: |J_k| = 2.000000, A = 2.000000, Phase ph =  -90.0000 Grad (2 pi k/3 + 2 dI = +270.0000 -> mod 360 -90.0000), Rest ausserhalb der Feldform 0.00e+00
+    Zum Vergleich Re-Feld V_k = u(2 pi k/3 - dcV, n_k): Phase 2 pi k/3 - dcV (Fluss-literal dcV = +30 Grad: 120k - 30; Z01-Lesart dcV = 15 Grad: 120k - 15).
+    -> Der Strom traegt die Phase +2 dI (mod 2 pi k/3), das Re-Feld des Flusses -dcV: gleiches Vorzeichen nur fuer sRe = -1 (Orientierung des Re-Flusses entgegen dem des geladenen Flusses).
+
+(b) Vergleich (i) roh im R^16 und (ii) mit Richtungsidentifikation O (O V_k, O (+) O), gemeinsame positive Normierung lam, Rest relativ / max Komponente / je Kopie:
+    dcV-Lesart                  | sRe | (i) roh: lam   rel.Rest  max|Komp| | (ii) mit O: lam   rel.Rest  max|Komp|  je Kopie
+    Fluss-literal dcV = pi/6 (kappa 2)  | +1  | 0.00000  1.000000  2.00e+00   | 1.00000  8.660e-01  1.73e+00  [0.866025, 0.866025, 0.866025]
+    Fluss-literal dcV = pi/6 (kappa 2)  | -1  | 0.00000  1.000000  2.00e+00   | 2.00000  7.281e-16  1.55e-15  [0.0, 0.0, 0.0]
+    Z01-Lesart dcV = pi/12 (kappa 1)    | +1  | 0.00000  1.000000  2.00e+00   | 1.41421  7.071e-01  1.37e+00  [0.707107, 0.707107, 0.707107]
+    Z01-Lesart dcV = pi/12 (kappa 1)    | -1  | 0.00000  1.000000  2.00e+00   | 1.93185  2.588e-01  5.00e-01  [0.258819, 0.258819, 0.258819]
+    dcV = pi/3 (zum Test)               | +1  | 0.00000  1.000000  2.00e+00   | 0.00000  1.000e+00  2.00e+00  [1.0, 1.0, 1.0]
+    dcV = pi/3 (zum Test)               | -1  | 0.00000  1.000000  2.00e+00   | 1.73205  5.000e-01  1.00e+00  [0.5, 0.5, 0.5]
+    Kontrolle der Normierung: |J_k| = 2 |sin(pi/3)|... : |U_a||U_b| = 1 fuer Einheitsfelder, [u(p), u(q)] = 2 u_c(p x q) (H264) -> Betrag |J_k| = 2 (Rest-Anteil e8-Term entfaellt wegen p.q = 0)
+
+(c) Phasen der Re-Felder (Feldform bezueglich n_k) gegen Phase der Stroeme (bezueglich n'_k), Differenz Strom - Re (Grad):
+    Fluss-literal sRe = +1    : Phasen V = [-30.0, 90.0, -150.0], Phasen J = [30.0, 150.0, -90.0], Differenz [60.0, 60.0, 60.0]
+    Fluss-literal sRe = -1    : Phasen V = [30.0, 150.0, -90.0], Phasen J = [30.0, 150.0, -90.0], Differenz [0.0, 0.0, 0.0]
+    Z01-Lesart sRe = +1       : Phasen V = [-15.0, 105.0, -135.0], Phasen J = [30.0, 150.0, -90.0], Differenz [45.0, 45.0, 45.0]
+
+(d) Zweite Ebene (Strom der Stroeme) als Kontrolle: K_k = [J_k+1, J_k+2] gegen [V_k+1, V_k+2], jeweils mit Fluss-literal dcV = pi/6, sRe = -1 (Phase passend) und sRe = +1; Rest nach bester positiver Normierung (roh):
+    sRe = -1: |K_k|(J) = [8.0, 8.0, 8.0], |K_k|(V) = [2.0, 2.0, 2.0]; lam 0.0000, rel. Rest 1.0000
+    sRe = +1: |K_k|(J) = [8.0, 8.0, 8.0], |K_k|(V) = [2.0, 2.0, 2.0]; lam 2.0000, rel. Rest 0.8660
+    (J_k liegt nicht in einer assoziativen Richtung zu n_k; die Stroeme der Stroeme sind eine zweite Ebene ohne eigene Rolle in H437 und nur zur Kontrolle.)
+
+============================================================================================================================
+T2  Klasse j des Re-Sektors: Re-Basis (Reihenfolge, j, sRe) mit Rest 0 gegen J_k (mit O)
+============================================================================================================================
+Re-Felder V_k = u(2 pi (pos(k) + j)/3 - sRe*dcV, n_k), alle Reihenfolgen g/g^-1, j = 0..2, sRe = +-1, dcV = pi/6 (Fluss-literal) und pi/12 (Z01-Lesart); Rest (ii) mit O:
+  dcV   | Reihenf. | sRe | j | lam      | rel.Rest   | Rest 0?
+  pi/6  | g        | +1  | 0 | 1.00000  | 8.660e-01  | False
+  pi/6  | g        | +1  | 1 | 1.00000  | 8.660e-01  | False
+  pi/6  | g        | +1  | 2 | 0.00000  | 1.000e+00  | False
+  pi/6  | g        | -1  | 0 | 2.00000  | 7.281e-16  | True
+  pi/6  | g        | -1  | 1 | 0.00000  | 1.000e+00  | False
+  pi/6  | g        | -1  | 2 | 0.00000  | 1.000e+00  | False
+  pi/6  | g^-1     | +1  | 0 | 0.00000  | 1.000e+00  | False
+  pi/6  | g^-1     | +1  | 1 | 0.00000  | 1.000e+00  | False
+  pi/6  | g^-1     | +1  | 2 | 0.00000  | 1.000e+00  | False
+  pi/6  | g^-1     | -1  | 0 | 0.00000  | 1.000e+00  | False
+  pi/6  | g^-1     | -1  | 1 | 0.00000  | 1.000e+00  | False
+  pi/6  | g^-1     | -1  | 2 | 0.00000  | 1.000e+00  | False
+  pi/12 | g        | +1  | 0 | 1.41421  | 7.071e-01  | False
+  pi/12 | g        | +1  | 1 | 0.51764  | 9.659e-01  | False
+  pi/12 | g        | +1  | 2 | 0.00000  | 1.000e+00  | False
+  pi/12 | g        | -1  | 0 | 1.93185  | 2.588e-01  | False
+  pi/12 | g        | -1  | 1 | 0.00000  | 1.000e+00  | False
+  pi/12 | g        | -1  | 2 | 0.00000  | 1.000e+00  | False
+  pi/12 | g^-1     | +1  | 0 | 0.00000  | 1.000e+00  | False
+  pi/12 | g^-1     | +1  | 1 | 0.00000  | 1.000e+00  | False
+  pi/12 | g^-1     | +1  | 2 | 0.00000  | 1.000e+00  | False
+  pi/12 | g^-1     | -1  | 0 | 0.00000  | 1.000e+00  | False
+  pi/12 | g^-1     | -1  | 1 | 0.00000  | 1.000e+00  | False
+  pi/12 | g^-1     | -1  | 2 | 0.00000  | 1.000e+00  | False
+Rest-0-Faelle (positive Normierung): [('pi/6 ', 'g', -1, 0, np.float64(2.0))]
+Zusammenhang Klasse jI der geladenen Kette -> Klasse jRe des Stroms: Phase J_k = 2 pi k/3 + 2 pi jI/3 + 2 dI (aus theta_m = 2 pi (m+jI)/3 - dI, J_k Phase = -(theta_k+1 + theta_k+2)); Kontrolle numerisch:
+    jI = 0: Phasen J_k = [30.0, 150.0, -90.0] Grad; passende Re-Basis (dcV = pi/6, sRe = -1): [('g', 0)]
+    jI = 1: Phasen J_k = [150.0, -90.0, 30.0] Grad; passende Re-Basis (dcV = pi/6, sRe = -1): [('g', 1)]
+    jI = 2: Phasen J_k = [-90.0, 30.0, 150.0] Grad; passende Re-Basis (dcV = pi/6, sRe = -1): [('g', 2)]
+
+============================================================================================================================
+T3  x != 0: geladene Felder bei Feldphase dI(x) = sig (pi/6 - x)/2 (Strom-Phase delta_nu = pi/6 - x), Lage der Kantenstroeme gegen Z01
+============================================================================================================================
+Strom(x) = Kantenstroeme [U_a, U_b] der geladenen Felder u(2 pi k/3 - dI(x), n_k) (= die Re-Felder J_k selbst); Lage a(x) = lage_of(Strom(x) - Strom(0)), Strom(0) bei dI = sig pi/12.
+x-Raster: [0.03, 0.0325, 0.035, 0.0375, 0.0388, 0.0396, 0.04, 0.0404, 0.0425, 0.0448, 0.045, 0.0475, 0.05]
+  sig | j  | a(phi) [Grad] | Z01(phi)    | a - Z01      | da/dx(phi)  | da/dx Mittel [0,03;0,05] | max|a-Z01| Raster | Treffer | Familie
+  +1  | 0  |   -31.133807  |  -31.13381  |   -0.000000 | -0.5000000 | -0.5000000               |   1.71e-13        | True    | ['Z01+0']
+  +1  | 1  |   +88.866193  |  -31.13381  | +120.000000 | -0.5000000 | -0.5000000               |   1.20e+02        | False   | ['Z01+120']
+  +1  | 2  |  -151.133807  |  -31.13381  | -120.000000 | -0.5000000 | -0.5000000               |   1.20e+02        | False   | ['Z01+240']
+  -1  | 0  |   +91.133807  |  -31.13381  | +122.267615 | +0.5000000 | +0.5000000               |   1.23e+02        | False   | ['180-Z01+240']
+  -1  | 1  |  -148.866193  |  -31.13381  | -117.732385 | +0.5000000 | +0.5000000               |   1.18e+02        | False   | ['180-Z01+0']
+  -1  | 2  |   -28.866193  |  -31.13381  |   +2.267615 | +0.5000000 | +0.5000000               |   2.86e+00        | False   | ['180-Z01+120']
+  Kleine x: x = 1e-04: a =  -30.0029 (Z01  -30.0029); x = 1e-03: a =  -30.0286 (Z01  -30.0286); x = 1e-02: a =  -30.2865 (Z01  -30.2865)
+  Kontrolle: die geladenen Felder bei dI(x) = (pi/6 - x)/2 (sig = +1) sind dieselbe Feldkonfiguration wie k664 Ure(kappa = 1, sRe = +1, g, j) und k665 L1b; k665 L1b: a(phi) = -31.1338072932, Treffer ja.
+
+s_b-Fit und B2-Partner (wie k664: Basis = Winkel auf 1e-4 gleich k661-Basis; Partner = Winkel gleich, sin dCP gedreht; passt(0,01)); sIm = +1 (Kette c > 0, dI = +pi/12, S8 = (SG, SD)); Reihenfolge g:
+  sig | j | Lage a [Grad] | Familie                | Ergebnis
+  +1  | 0 |    -31.13381  | ['Z01+0']              | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  +1  | 1 |    +88.86619  | ['Z01+120']            | keins
+  +1  | 2 |   -151.13381  | ['Z01+240']            | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  -1  | 0 |    +91.13381  | ['180-Z01+240']        | keins
+  -1  | 1 |   -148.86619  | ['180-Z01+0']          | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  -1  | 2 |    -28.86619  | ['180-Z01+120']        | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  Zum Vergleich Basis: s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.97989 dCP=258.49
+  B2                 : s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.97989 dCP=101.51
+  Gemeinsame Hand: das geladene Feld hat dI = +pi/12 (H427 Kettenbaum, Fluss vorwaerts), also sig = +1 (+G beider Sektoren, S6). sig = -1 waere Spiegelung der geladenen Kette (H426: dI = sign(c) dR, sIm = -1, g^-1); der Spiegel gibt dieselben Lagen:
+    sig = -1, g, j = 0: a = +91.13381; sig = +1, g^-1, j = 0: a = +91.13381; S8-Paarung c<0 (sIm = -1): keins
+
+Herkunft der x-Verschiebung: Suche im Bestand und Pruefung, ob die geladene Kette bei dI(x) = pi/12 - x/2 intakt bleibt:
+  Pruefgleichung (H293: Rest^2 = cos^2(6 delta), loesbar nur bei delta = pi/12 + n pi/6; alle 1344 (N)-Faelle) und Kettenbaum (H425: K = 1/(3 cos^2 psi), Baum K = 2/3):
+    Bestand dI = pi/12             dI =  15.00000 Grad: Pruefgleichung Rest min/max 0.00000/0.00000 (|cos 6 dI| = 0.00000), loesbar in 1344/1344; Kettenbaum psi =  45.00000, cos^2 psi = 0.500000, K = 0.666667 (Baum 2/3: True)
+    dI(x = 0,03) = pi/12 - x/2     dI =  14.14056 Grad: Pruefgleichung Rest min/max 0.08988/0.08988 (|cos 6 dI| = 0.08988), loesbar in 0/1344; Kettenbaum psi =  45.85944, cos^2 psi = 0.485002, K = 0.687282 (Baum 2/3: False)
+    dI(x = phi) = pi/12 - phi/2    dI =  13.86619 Grad: Pruefgleichung Rest min/max 0.11845/0.11845 (|cos 6 dI| = 0.11845), loesbar in 0/1344; Kettenbaum psi =  46.13381, cos^2 psi = 0.480216, K = 0.694131 (Baum 2/3: False)
+    dI(x = 0,05)                   dI =  13.56761 Grad: Pruefgleichung Rest min/max 0.14944/0.14944 (|cos 6 dI| = 0.14944), loesbar in 0/1344; Kettenbaum psi =  46.43239, cos^2 psi = 0.475010, K = 0.701739 (Baum 2/3: False)
+  Textsuche im Bestand, ob die geladene (Im-)Feldphase von x abhaengt (Treffer je Muster, Dateien unter hilbert_shift_felder_2026_11_24/ und v5_r*/ ohne H437):
+    Muster 'Im-Sektor.{0,80}Versatz': 0 Treffer
+    Muster 'Versatz.{0,80}Im-Sektor': 0 Treffer
+    Muster 'geladen.{0,60}Versatz': 0 Treffer
+    Muster 'delta_I\\s*=\\s*\\+?pi/12\\s*-': 0 Treffer
+    Muster 'Versatz.{0,40}delta_nu.{0,60}Im-Feld': 0 Treffer
+  Im Bestand ist die geladene Feldphase pi/12 (H325 Teil A, fest; k660/k664: Im-Kette dI = +-pi/12 ohne x); x steht nur im Re-Versatz delta_nu = pi/6 - x (H173).
+
+============================================================================================================================
+T4  Fallen
+============================================================================================================================
+(a) Reihenfolge [U_k+2, U_k+1] = -J_k (Orientierung):
+    Kontrolle [U_k+2, U_k+1] + [U_k+1, U_k+2] = 0: 0.0e+00; Phase J_rev,k = Phase J_k + 180 Grad (A -> -A): [np.float64(-150.0), np.float64(-30.0), np.float64(90.0)]
+    gegen V(Fluss-literal dcV = pi/6, sRe +1, g, j 0) mit O: Rest [U_k+2, U_k+1]: lam 0.0000 rel.Rest 1.0000; Rest [U_k+1, U_k+2]: lam 1.0000, rel.Rest 0.8660
+    gegen V(Fluss-literal dcV = pi/6, sRe -1, g, j 0) mit O: Rest [U_k+2, U_k+1]: lam 0.0000 rel.Rest 1.0000; Rest [U_k+1, U_k+2]: lam 2.0000, rel.Rest 0.0000
+    gegen V(Z01-Lesart dcV = pi/12, sRe +1, g, j 0) mit O: Rest [U_k+2, U_k+1]: lam 0.0000 rel.Rest 1.0000; Rest [U_k+1, U_k+2]: lam 1.4142, rel.Rest 0.7071
+    gegen V(Z01-Lesart dcV = pi/12, sRe -1, g, j 0) mit O: Rest [U_k+2, U_k+1]: lam 0.0000 rel.Rest 1.0000; Rest [U_k+1, U_k+2]: lam 1.9319, rel.Rest 0.2588
+    Lage bei x: Strom -> -Strom, also a -> a + 180 Grad (lage_of(-Delta)); B2 ist a -> 180 - a (H268/H428), nicht a + 180:
+       a(J) = -31.133807; a(-J) = +148.866193 (= a + 180: True); Z01 = -31.133807, 180 - Z01 = +211.133807, Z01 + 180 = +148.866193; Familie ['sonst']
+       s_b-Fit fuer a(-J) = +148.8662 (sIm +1): keins
+       s_b-Fit fuer a(-J) = +148.8662 (sIm -1): keins
+    Der aeff-Mechanismus: aeff(a, s) = a + 180 fuer s = -1; die Lage a + 180 mit s = -1 ist dieselbe effektive Lage wie a mit s = +1 -> der Fit-Raum enthaelt a + 180 nur ueber das globale Vorzeichen s (S8):
+       sIm +1: S8-Paarung (s, sign delta_e) = (-1, -1); aeff(a(J)) = +148.8662, aeff(a(-J)) = +328.8662
+       sIm -1: S8-Paarung (s, sign delta_e) = (+1, +1); aeff(a(J)) = -31.1338, aeff(a(-J)) = +148.8662
+    Reihenfolge-Festlegung durch g: g n_k = n_k+1 legt die zyklische Folge (k, k+1, k+2) fest; J_k = [U_k+1, U_k+2] = [g U_k, g^2 U_k]-Folge; die umgekehrte Reihenfolge ist J(g^-1): Test, ob [U_k+2, U_k+1] der geladenen g-Kette dem J_k einer g^-1-Kette entspricht:
+       g^-1-Kette U'_m = u(2 pi pos'(m)/3 - dI, n_m) (pos' = 0,2,1): J'_k = [U'_k+1, U'_k+2]; |J'_k| = [np.float64(2.0), np.float64(2.0), np.float64(2.0)]; Phasen J'_k bezueglich n'_k: [np.float64(30.0), np.float64(-90.0), np.float64(150.0)]; J'_k gegen -J_k (Rest rel.): 1.0000 (lam 0 = vorzeichengebunden)
+       Die Reihenfolge ist durch die Ortsfolge g der Kette (H430: T <-> g, Bahn U_k = tau^k U_0) festgelegt, wenn Kommutator-Reihenfolge = Ortsfolge (k+1, k+2) gesetzt ist; diese Zuordnung (Kommutator zyklisch) ist selbst die Setzung H264/H263 (Kante gegenueber, Orientierung) und folgt aus g nur, wenn 'Strom j_ab <-> [u_a, u_b] mit a vor b in der g-Folge' mitgesetzt wird.
+
+(b) Antikommutator {U_k+1, U_k+2} statt Kommutator:
+    |{U_k+1,U_k+2}| fuer k = 0,1,2: [0.0, 0.0, 0.0] (max Komponente 0.0e+00) -> der Antikommutator verschwindet identisch (die Felder u(phi, n) mit n_a, n_b orthogonal antikommutieren: Imaginaerteile, p.q = 0)
+    Antikommutator k = 0: Komponenten > 1e-9: keine
+      Kommutator J_0: 6: +1.73205, 14: +1.00000
+    Strom-Amplituden entlang n'_k (0,5*Y.n'): Antikommutator [0.0, 0.0, 0.0]; Kommutator [0.866025, -0.866025, 0.0]
+    Der Antikommutator ist 0: kein Vergleich mit V_k moeglich (Rest = |V| bei lam = 0, 100 %); er gibt keinen Strom, nur der Kommutator traegt (H264 gesetzt).
+    Lage aus dem Antikommutator: die Kantenamplituden entlang n'_k verschwinden (Wert oben); eine Lage a(x) = lage_of(Delta) ist damit nicht definiert (Delta = 0).
+
+(c) Zuordnung Kopie k <-> Kante k (statt gegenueber): J^c_k = [U_k, U_k+1] (Kante zwischen Ort k und k+1) statt [U_k+1, U_k+2]:
+    k = 0: J^c_k = [U_0, U_1] = J_2: Richtung n'_2 (n_k . n'_(k+2) = +0.000), Phase -90.000 Grad
+    k = 1: J^c_k = [U_1, U_2] = J_0: Richtung n'_0 (n_k . n'_(k+2) = +0.000), Phase +30.000 Grad
+    k = 2: J^c_k = [U_2, U_0] = J_1: Richtung n'_1 (n_k . n'_(k+2) = +0.000), Phase +150.000 Grad
+    Kopie k <-> gegenueber: J_k = [U_k+1, U_k+2]  : Rest gegen O V(dcV pi/6, sRe -1, g, j 0): lam 2.0000, rel. Rest 0.0000; roh: 1.0000
+    Kopie k <-> J_k+1 = [U_k+2, U_k]              : Rest gegen O V(dcV pi/6, sRe -1, g, j 0): lam 0.0000, rel. Rest 1.0000; roh: 1.0000
+    Kopie k <-> Kante k: [U_k, U_k+1] = J_k+2     : Rest gegen O V(dcV pi/6, sRe -1, g, j 0): lam 0.0000, rel. Rest 1.0000; roh: 1.0000
+    Lage fuer die Zuordnung: Kopien-Vektor o_k = Strom-Amplitude der der Kopie zugeordneten Kante; die Zuordnung 'Kante k' statt 'gegenueber' ist eine zyklische Umordnung von o, also eine Z3-Verschiebung der Lage:
+    Delta-Amplituden (c01, c12, c02) bei phi: [-0.03956701, 0.01910534, 0.02046167]; Kopien-Vektor o_k = (c12, c02', c01) fuer 'gegenueber' (k480: c01 <- o2, c12 <- o0, c02 <- o1) -> o = (+0.019105, +0.020462, -0.039567)
+      gegenueber (Bestand, Z01): c01 <- o2, c12 <- o0, c02 <- o1    : Lage a =   -31.1338 (Z01 = -31.1338; 180-Z01 +211.1338; Familie ['Z01+0']), Betrag 0.068545; s_b-Fit (sIm +1): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      Kante k: c01 <- o0, c12 <- o1, c02 <- o2                      : Lage a =   +88.8662 (Z01 = -31.1338; 180-Z01 +211.1338; Familie ['Z01+120']), Betrag 0.068545; s_b-Fit (sIm +1): keins
+      Kante k verschoben: c01 <- o1, c12 <- o2, c02 <- o0           : Lage a =  -151.1338 (Z01 = -31.1338; 180-Z01 +211.1338; Familie ['Z01+240']), Betrag 0.068545; s_b-Fit (sIm +1): s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+
+(d) Klasse des geladenen Sektors um 120 Grad verschoben (jI -> jI + 1; Feldphase 2 pi (k+jI)/3 - dI):
+  jI | Phasen J_k [Grad]                  | Re-Basis mit Rest 0 (dcV = pi/6, sRe = -1) | a(phi) (sig +1) | Familie                | s_b-Ergebnis
+  0  | [30.0, 150.0, -90.0] | [('g', 0)] |    -31.13381 | ['Z01+0']              | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  1  | [150.0, -90.0, 30.0] | [('g', 1)] |    +88.86619 | ['Z01+120']            | keins
+  2  | [-90.0, 30.0, 150.0] | [('g', 2)] |   -151.13381 | ['Z01+240']            | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+    Ablesung (aus der Tabelle): jI -> jI + 1 verschiebt die passende Re-Klasse gleichsinnig (jRe = jI) und die Lage um +120 Grad (Familie Z01 + 120 j).
+
+Ende k667.
+
+Startwerte fuer die Wolfram-Gegenprobe: x = 0.039577340700; a(sig +1, g, j 0) = -31.1338072932; a(sig -1, g, j 0) = 91.1338072932; Z01(phi) = -31.1338072932
