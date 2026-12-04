@@ -1,0 +1,294 @@
+============================================================================================================================
+H447 (k677)  Reihenfolge der Re-Stroeme: T1-T5 gemaess Vorab_H447.md (ohne Urteil)
+============================================================================================================================
+Annahme: (A1) Im (N) kanonisch, dI = +pi/12, g, jI = 0; (A2) J_k = [U_k+1, U_k+2], n'_k = n_k+1 x n_k+2; (A3) Re V_k = u(2 pi (pos+j)/3 - sRe*dc, n'_k), +G <=> sRe = +1; dc = pi/6 - x ('kap 2') bzw. (pi/6 - x)/2 ('kap 1');
+Annahme: (A4) Lage a(x) aus Feldebene F (cv_F) oder Stromebene S (cv_S), Ziel Z01 = -30 Grad - x/2, Treffer wie k676 (2e-6 / 2e-5), s_b-Fit rows_a (sIm +1, S8 c>0);
+Annahme: (A5) Zuordnung Kopie<->Kante: gegenueber (Bestand, H263) = (V_2,V_0,V_1); Kante k = (d2,d0,d1); Kante k+1 = (d1,d2,d0); (A6) S6 = +G (sRe +1), H264 = Re-Reihenfolge g; (A7) Gleichheit = Rest < 1e-9 an x = 0 und auf dem x-Raster.
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; x-Raster 14 Punkte (x = 0 und 13 Punkte 0.03..0.05 + Sonderpunkte); (N)-Faelle 1344
+n'_k (kanonisch, Index mit Vorzeichen) = [6, -5, 3]; Kontrolle Basis passt True, B2 passt True
+Kontrolle K = diag(1_8,-1_8): max |K(ab) - (Ka)(Kb)| ueber 20 Zufallspaare = 0.00e+00 (Automorphismus der Multiplikation: True); K L(e8) K + L(e8) max = 0.00e+00, K L(e8) K - L(e8) max = 2.00e+00
+Kontrolle K u(a, n) = u(-a, n): |K u(0.7,n) - u(-0.7,n)| = 0.00e+00
+
+============================================================================================================================
+T1  Identitaet (a): Partner (-sRe, umgekehrte Reihenfolge, j') je Konfiguration; Gleichheit von Feld, cv, Lage und von K(Feld) an x = 0 und auf dem Raster
+============================================================================================================================
+Spalten je Konfiguration A = (Ebene, kap, sRe, Reihenf., j): fuer jede Groesse das j' mit kleinstem Rest (max ueber Raster) und der Rest. Groessen: Feld = alle 16 Komponenten je Ort; Re8 = nur erste 8 Komp.; K-Feld = K(Feld_A) gegen Feld_B;
+   cv = Vektor der Ebene (F: V_k . n'_k; S: Kantenstroeme) raw; dcv = cv(x) - cv(0); Lage = |a_A - a_B| in Grad (max ueber Raster x > 0).
+   Ebene kap sRe Reihenf. j | Feld j',Rest      | Re8 j',Rest       | K-Feld j',Rest    | cv j',Rest        | dcv j',Rest       | Lage j',max|da|   | Kontrolle G->-G (gleiche Reihenf.) bestes j',Rest(Feld)
+   F     2   +1  g       0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 9.92e-16       | 0, 2.23e-14       | 0, 3.13e-13       | 0, 1.00e+00
+   F     2   +1  g       1 | 0, 1.41e+00       | 2, 1.08e-15       | 2, 1.36e-15       | 2, 1.08e-15       | 2, 2.38e-14       | 2, 5.12e-13       | 1, 1.00e+00
+   F     2   +1  g       2 | 2, 1.41e+00       | 1, 1.26e-15       | 1, 1.06e-15       | 1, 1.26e-15       | 1, 7.77e-15       | 1, 3.13e-13       | 2, 1.00e+00
+   F     2   +1  g^-1    0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 9.92e-16       | 0, 2.23e-14       | 0, 3.13e-13       | 0, 1.00e+00
+   F     2   +1  g^-1    1 | 0, 1.41e+00       | 2, 1.08e-15       | 2, 1.36e-15       | 2, 1.08e-15       | 2, 2.38e-14       | 2, 5.12e-13       | 1, 1.00e+00
+   F     2   +1  g^-1    2 | 2, 1.41e+00       | 1, 1.26e-15       | 1, 1.06e-15       | 1, 1.26e-15       | 1, 7.77e-15       | 1, 3.13e-13       | 2, 1.00e+00
+   F     2   -1  g       0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 9.92e-16       | 0, 2.23e-14       | 0, 3.13e-13       | 0, 1.00e+00
+   F     2   -1  g       1 | 0, 1.41e+00       | 2, 1.26e-15       | 2, 1.06e-15       | 2, 1.26e-15       | 2, 7.77e-15       | 2, 3.13e-13       | 1, 1.00e+00
+   F     2   -1  g       2 | 2, 1.41e+00       | 1, 1.08e-15       | 1, 1.36e-15       | 1, 1.08e-15       | 1, 2.38e-14       | 1, 5.12e-13       | 2, 1.00e+00
+   F     2   -1  g^-1    0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 9.92e-16       | 0, 2.23e-14       | 0, 3.13e-13       | 0, 1.00e+00
+   F     2   -1  g^-1    1 | 0, 1.41e+00       | 2, 1.26e-15       | 2, 1.06e-15       | 2, 1.26e-15       | 2, 7.77e-15       | 2, 3.13e-13       | 1, 1.00e+00
+   F     2   -1  g^-1    2 | 2, 1.41e+00       | 1, 1.08e-15       | 1, 1.36e-15       | 1, 1.08e-15       | 1, 2.38e-14       | 1, 5.12e-13       | 2, 1.00e+00
+   F     1   +1  g       0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 9.34e-16       | 0, 2.56e-14       | 0, 3.41e-13       | 0, 5.18e-01
+   F     1   +1  g       1 | 0, 1.41e+00       | 2, 1.39e-15       | 2, 1.36e-15       | 2, 1.39e-15       | 2, 3.99e-14       | 2, 1.11e-12       | 1, 5.18e-01
+   F     1   +1  g       2 | 2, 1.41e+00       | 1, 1.85e-15       | 1, 1.43e-15       | 1, 1.85e-15       | 1, 4.53e-14       | 1, 5.68e-13       | 2, 5.18e-01
+   F     1   +1  g^-1    0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 9.34e-16       | 0, 2.56e-14       | 0, 3.41e-13       | 0, 5.18e-01
+   F     1   +1  g^-1    1 | 0, 1.41e+00       | 2, 1.39e-15       | 2, 1.36e-15       | 2, 1.39e-15       | 2, 3.99e-14       | 2, 1.17e-12       | 1, 5.18e-01
+   F     1   +1  g^-1    2 | 2, 1.41e+00       | 1, 1.85e-15       | 1, 1.43e-15       | 1, 1.85e-15       | 1, 4.53e-14       | 1, 5.68e-13       | 2, 5.18e-01
+   F     1   -1  g       0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 9.34e-16       | 0, 2.56e-14       | 0, 3.41e-13       | 0, 5.18e-01
+   F     1   -1  g       1 | 0, 1.41e+00       | 2, 1.85e-15       | 2, 1.43e-15       | 2, 1.85e-15       | 2, 4.53e-14       | 2, 5.68e-13       | 1, 5.18e-01
+   F     1   -1  g       2 | 2, 1.41e+00       | 1, 1.39e-15       | 1, 1.36e-15       | 1, 1.39e-15       | 1, 3.99e-14       | 1, 1.17e-12       | 2, 5.18e-01
+   F     1   -1  g^-1    0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 9.34e-16       | 0, 2.56e-14       | 0, 3.41e-13       | 0, 5.18e-01
+   F     1   -1  g^-1    1 | 0, 1.41e+00       | 2, 1.85e-15       | 2, 1.43e-15       | 2, 1.85e-15       | 2, 4.53e-14       | 2, 5.68e-13       | 1, 5.18e-01
+   F     1   -1  g^-1    2 | 2, 1.41e+00       | 1, 1.39e-15       | 1, 1.36e-15       | 1, 1.39e-15       | 1, 3.99e-14       | 1, 1.11e-12       | 2, 5.18e-01
+   S     2   +1  g       0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 1.49e-15       | 0, 1.29e-14       | 0, 1.71e-13       | 0, 1.00e+00
+   S     2   +1  g       1 | 0, 1.41e+00       | 2, 1.08e-15       | 2, 1.36e-15       | 2, 1.96e-15       | 2, 1.06e-14       | 2, 3.41e-13       | 1, 1.00e+00
+   S     2   +1  g       2 | 2, 1.41e+00       | 1, 1.26e-15       | 1, 1.06e-15       | 1, 2.20e-15       | 1, 5.13e-15       | 1, 1.99e-13       | 2, 1.00e+00
+   S     2   +1  g^-1    0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 1.49e-15       | 0, 1.29e-14       | 0, 1.99e-13       | 0, 1.00e+00
+   S     2   +1  g^-1    1 | 0, 1.41e+00       | 2, 1.08e-15       | 2, 1.36e-15       | 2, 1.96e-15       | 2, 1.06e-14       | 2, 3.41e-13       | 1, 1.00e+00
+   S     2   +1  g^-1    2 | 2, 1.41e+00       | 1, 1.26e-15       | 1, 1.06e-15       | 1, 2.20e-15       | 1, 5.13e-15       | 1, 1.99e-13       | 2, 1.00e+00
+   S     2   -1  g       0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 1.49e-15       | 0, 1.29e-14       | 0, 1.99e-13       | 0, 1.00e+00
+   S     2   -1  g       1 | 0, 1.41e+00       | 2, 1.26e-15       | 2, 1.06e-15       | 2, 2.20e-15       | 2, 5.13e-15       | 2, 1.99e-13       | 1, 1.00e+00
+   S     2   -1  g       2 | 2, 1.41e+00       | 1, 1.08e-15       | 1, 1.36e-15       | 1, 1.96e-15       | 1, 1.06e-14       | 1, 3.41e-13       | 2, 1.00e+00
+   S     2   -1  g^-1    0 | 0, 1.41e+00       | 0, 9.92e-16       | 0, 7.74e-16       | 0, 1.49e-15       | 0, 1.29e-14       | 0, 1.71e-13       | 0, 1.00e+00
+   S     2   -1  g^-1    1 | 0, 1.41e+00       | 2, 1.26e-15       | 2, 1.06e-15       | 2, 2.20e-15       | 2, 5.13e-15       | 2, 1.99e-13       | 1, 1.00e+00
+   S     2   -1  g^-1    2 | 2, 1.41e+00       | 1, 1.08e-15       | 1, 1.36e-15       | 1, 1.96e-15       | 1, 1.06e-14       | 1, 3.41e-13       | 2, 1.00e+00
+   S     1   +1  g       0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 1.16e-15       | 0, 1.43e-14       | 0, 2.84e-13       | 0, 5.18e-01
+   S     1   +1  g       1 | 0, 1.41e+00       | 2, 1.39e-15       | 2, 1.36e-15       | 2, 1.98e-15       | 2, 2.11e-14       | 2, 3.41e-13       | 1, 5.18e-01
+   S     1   +1  g       2 | 2, 1.41e+00       | 1, 1.85e-15       | 1, 1.43e-15       | 1, 2.59e-15       | 1, 2.53e-14       | 1, 4.83e-13       | 2, 5.18e-01
+   S     1   +1  g^-1    0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 1.16e-15       | 0, 1.43e-14       | 0, 2.84e-13       | 0, 5.18e-01
+   S     1   +1  g^-1    1 | 0, 1.41e+00       | 2, 1.39e-15       | 2, 1.36e-15       | 2, 1.98e-15       | 2, 2.11e-14       | 2, 3.41e-13       | 1, 5.18e-01
+   S     1   +1  g^-1    2 | 2, 1.41e+00       | 1, 1.85e-15       | 1, 1.43e-15       | 1, 2.59e-15       | 1, 2.53e-14       | 1, 4.83e-13       | 2, 5.18e-01
+   S     1   -1  g       0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 1.16e-15       | 0, 1.43e-14       | 0, 2.84e-13       | 0, 5.18e-01
+   S     1   -1  g       1 | 0, 1.41e+00       | 2, 1.85e-15       | 2, 1.43e-15       | 2, 2.59e-15       | 2, 2.53e-14       | 2, 4.83e-13       | 1, 5.18e-01
+   S     1   -1  g       2 | 2, 1.41e+00       | 1, 1.39e-15       | 1, 1.36e-15       | 1, 1.98e-15       | 1, 2.11e-14       | 1, 3.41e-13       | 2, 5.18e-01
+   S     1   -1  g^-1    0 | 0, 1.41e+00       | 0, 9.34e-16       | 0, 7.34e-16       | 0, 1.16e-15       | 0, 1.43e-14       | 0, 2.84e-13       | 0, 5.18e-01
+   S     1   -1  g^-1    1 | 0, 1.41e+00       | 2, 1.85e-15       | 2, 1.43e-15       | 2, 2.59e-15       | 2, 2.53e-14       | 2, 4.83e-13       | 1, 5.18e-01
+   S     1   -1  g^-1    2 | 2, 1.41e+00       | 1, 1.39e-15       | 1, 1.36e-15       | 1, 1.98e-15       | 1, 2.11e-14       | 1, 3.41e-13       | 2, 5.18e-01
+Abbildung j -> j' (alle j' mit Rest < Schwelle; Schwelle 1e-9, Lage 1e-7 Grad) je Groesse:
+  Feld  : Konfigurationen mit Partner (Rest < Schwelle): 0 von 48; Verteilung (j, [j']): {}
+          j -> j' je j ueber alle Ebenen/kap/Reihenfolgen: 
+  Re8   : Konfigurationen mit Partner (Rest < Schwelle): 48 von 48; Verteilung (j, [j']): {(0, (0,)): 16, (1, (2,)): 16, (2, (1,)): 16}
+          j -> j' je j ueber alle Ebenen/kap/Reihenfolgen: 0 -> [(0,)]; 1 -> [(2,)]; 2 -> [(1,)]
+  Kfeld : Konfigurationen mit Partner (Rest < Schwelle): 48 von 48; Verteilung (j, [j']): {(0, (0,)): 16, (1, (2,)): 16, (2, (1,)): 16}
+          j -> j' je j ueber alle Ebenen/kap/Reihenfolgen: 0 -> [(0,)]; 1 -> [(2,)]; 2 -> [(1,)]
+  cv    : Konfigurationen mit Partner (Rest < Schwelle): 48 von 48; Verteilung (j, [j']): {(0, (0,)): 16, (1, (2,)): 16, (2, (1,)): 16}
+          j -> j' je j ueber alle Ebenen/kap/Reihenfolgen: 0 -> [(0,)]; 1 -> [(2,)]; 2 -> [(1,)]
+  dcv   : Konfigurationen mit Partner (Rest < Schwelle): 48 von 48; Verteilung (j, [j']): {(0, (0,)): 16, (1, (2,)): 16, (2, (1,)): 16}
+          j -> j' je j ueber alle Ebenen/kap/Reihenfolgen: 0 -> [(0,)]; 1 -> [(2,)]; 2 -> [(1,)]
+  Lage  : Konfigurationen mit Partner (Rest < Schwelle): 48 von 48; Verteilung (j, [j']): {(0, (0,)): 16, (1, (2,)): 16, (2, (1,)): 16}
+          j -> j' je j ueber alle Ebenen/kap/Reihenfolgen: 0 -> [(0,)]; 1 -> [(2,)]; 2 -> [(1,)]
+  Schluss T1 (Zahlen): j' = (-j) mod 3 ist die Abbildung des Feldes (K-Feld); Rest 0 bedeutet: K(Feld(sRe, g, j)) = Feld(-sRe, g^-1, -j) komponentenweise; alle 48 Konfigurationen siehe Zeilen oben.
+Operator-Tests (x = 0 und Raster, kanonisch (N)):
+   kap 2, g     -> Umkehr: K-Feld(sRe,g,j=0) vs Feld(-sRe,g^-1,-j=0): Rest 7.74e-16 | nur G->-G, gleiche Reihenf., gleiches j: Rest 1.000 | Ortspermutation (1 2) statt Reihenfolge-Umkehr: Rest 1.155
+   kap 2, g^-1  -> Umkehr: K-Feld(sRe,g^-1,j=0) vs Feld(-sRe,g,-j=0): Rest 7.74e-16 | nur G->-G, gleiche Reihenf., gleiches j: Rest 1.000 | Ortspermutation (1 2) statt Reihenfolge-Umkehr: Rest 1.155
+   kap 1, g     -> Umkehr: K-Feld(sRe,g,j=0) vs Feld(-sRe,g^-1,-j=0): Rest 7.34e-16 | nur G->-G, gleiche Reihenf., gleiches j: Rest 0.518 | Ortspermutation (1 2) statt Reihenfolge-Umkehr: Rest 1.155
+   kap 1, g^-1  -> Umkehr: K-Feld(sRe,g^-1,j=0) vs Feld(-sRe,g,-j=0): Rest 7.34e-16 | nur G->-G, gleiche Reihenf., gleiches j: Rest 0.518 | Ortspermutation (1 2) statt Reihenfolge-Umkehr: Rest 1.155
+Phasen am Ort k (Grad, bezueglich n'_k) bei x = 0: (sRe, Reihenf., j) -> (phi_0, phi_1, phi_2):
+   (+1,g,0): [-30.0, 90.0, -150.0]; (+1,g,1): [90.0, -150.0, -30.0]; (+1,g,2): [-150.0, -30.0, 90.0]
+   (+1,g^-1,0): [-30.0, -150.0, 90.0]; (+1,g^-1,1): [90.0, -30.0, -150.0]; (+1,g^-1,2): [-150.0, 90.0, -30.0]
+   (-1,g,0): [30.0, 150.0, -90.0]; (-1,g,1): [150.0, -90.0, 30.0]; (-1,g,2): [-90.0, 30.0, 150.0]
+   (-1,g^-1,0): [30.0, -90.0, 150.0]; (-1,g^-1,1): [150.0, 30.0, -90.0]; (-1,g^-1,2): [-90.0, 150.0, 30.0]
+Kontrolle: cv_F und cv_S sind invariant unter K (max |cv(KV) - cv(V)| ueber 48 Konfigurationen und Raster) = 0.00e+00
+
+============================================================================================================================
+T2  Reihenfolge aus S6 (+G): welche Reihenfolge trifft Z01, je Ebene, kap, j (Treffer: exakt auf dem Raster, da/dx = -1/2)
+============================================================================================================================
+  Ebene | kap | sRe | Reihenf. | j | a(phi) [Grad] | a - Z01     | da/dx(phi) | max|a-Z01| Raster | Treffer
+  F     | 2   | +1  | g        | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False
+  F     | 2   | +1  | g        | 1 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False
+  F     | 2   | +1  | g        | 2 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False
+  F     | 2   | +1  | g^-1     | 0 |   -31.133807  |   +0.000000 | -0.5000000 |   1.71e-13        | True
+  F     | 2   | +1  | g^-1     | 1 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False
+  F     | 2   | +1  | g^-1     | 2 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False
+  F     | 2   | -1  | g        | 0 |   -31.133807  |   +0.000000 | -0.5000000 |   1.42e-13        | True
+  F     | 1   | +1  | g        | 0 |  +105.566904  | +136.700711 | +0.2500000 |   1.37e+02        | False
+  F     | 1   | +1  | g        | 1 |  -134.433096  | -103.299289 | +0.2500000 |   1.04e+02        | False
+  F     | 1   | +1  | g        | 2 |   -14.433096  |  +16.700711 | +0.2500000 |   1.71e+01        | False
+  F     | 1   | +1  | g^-1     | 0 |   -45.566904  |  -14.433096 | -0.2500000 |   1.46e+01        | False
+  F     | 1   | +1  | g^-1     | 1 |  -165.566904  | -134.433096 | -0.2500000 |   1.35e+02        | False
+  F     | 1   | +1  | g^-1     | 2 |   +74.433096  | +105.566904 | -0.2500000 |   1.06e+02        | False
+  S     | 2   | +1  | g        | 0 |    -2.267615  |  +28.866193 | -1.0000000 |   2.91e+01        | False
+  S     | 2   | +1  | g        | 1 |  +117.732385  | +148.866193 | -1.0000000 |   1.49e+02        | False
+  S     | 2   | +1  | g        | 2 |  -122.267615  |  -91.133807 | -1.0000000 |   9.14e+01        | False
+  S     | 2   | +1  | g^-1     | 0 |   +62.267615  |  +93.401422 | +1.0000000 |   9.43e+01        | False
+  S     | 2   | +1  | g^-1     | 1 |   -57.732385  |  -26.598578 | +1.0000000 |   2.74e+01        | False
+  S     | 2   | +1  | g^-1     | 2 |  -177.732385  | -146.598578 | +1.0000000 |   1.47e+02        | False
+  S     | 1   | +1  | g        | 0 |   -31.133807  |   -0.000000 | -0.5000000 |   1.71e-13        | True
+  S     | 1   | +1  | g        | 1 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False
+  S     | 1   | +1  | g        | 2 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False
+  S     | 1   | +1  | g^-1     | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False
+  S     | 1   | +1  | g^-1     | 1 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False
+  S     | 1   | +1  | g^-1     | 2 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False
+  S     | 1   | -1  | g^-1     | 0 |   -31.133807  |   -0.000000 | -0.5000000 |   3.41e-13        | True
+  Treffer insgesamt (48 Konfigurationen): [('F', 2, 1, 'g^-1', 0), ('F', 2, -1, 'g', 0), ('S', 1, 1, 'g', 0), ('S', 1, -1, 'g^-1', 0)]
+  Ebene F, +G: Treffer-Konfigurationen (kap, Reihenf., j) = [(2, 'g^-1', 0)]
+  Ebene F, -G: Treffer-Konfigurationen (kap, Reihenf., j) = [(2, 'g', 0)]
+  Ebene S, +G: Treffer-Konfigurationen (kap, Reihenf., j) = [(1, 'g', 0)]
+  Ebene S, -G: Treffer-Konfigurationen (kap, Reihenf., j) = [(1, 'g^-1', 0)]
+  H264 'Kommutator zyklisch in g-Folge' (Re-Reihenfolge g) gegen S6 (+G): Ebene S -> [(1, 'g', 0)]; Ebene F -> [(2, 'g^-1', 0)]
+  Pruefung Reihenfolge nur durch S6 erzwungen? Je Ebene, +G, jede (kap, j): nur eine Reihenfolge trifft:
+      Ebene F, kap 2, +G, j 0: treffende Reihenfolge ['g^-1']
+      Ebene S, kap 1, +G, j 0: treffende Reihenfolge ['g']
+  Zusammenhang mit T1: Treffer (S, 1, +G, g, 0) und (S, 1, -G, g^-1, 0) bzw. (F, 2, -G, g, 0) und (F, 2, +G, g^-1, 0) sind K-Partner (j' = -j); die Ebene legt fest, welcher Partner +G traegt.
+
+============================================================================================================================
+T3  Klasse j gegen Zuordnung Kopie k <-> Kante (gegenueber, Kante k, Kante k+1): Lage, Treffer, und Rest gegen (gegenueber, j')
+============================================================================================================================
+  Je (Ebene, kap, sRe, Reihenf.): Zuordnung / j -> a(phi) [Grad] (a - Z01 in Klammern, T = Treffer)
+  Ebene F kap 2 +1 g     | gegenueber j0,1,2:   +91.134(+122.268)   -148.866(-117.732)    -28.866(  +2.268)  | Kante k    j0,1,2:   -28.866(  +2.268)    +91.134(+122.268)   -148.866(-117.732)  | Kante k+1  j0,1,2:  -148.866(-117.732)    -28.866(  +2.268)    +91.134(+122.268) 
+  Ebene F kap 2 +1 g^-1  | gegenueber j0,1,2:   -31.134(  +0.000)T  -151.134(-120.000)    +88.866(+120.000)  | Kante k    j0,1,2:  -151.134(-120.000)    +88.866(+120.000)    -31.134(  +0.000)T | Kante k+1  j0,1,2:   +88.866(+120.000)    -31.134(  +0.000)T  -151.134(-120.000) 
+  Ebene F kap 2 -1 g     | gegenueber j0,1,2:   -31.134(  +0.000)T   +88.866(+120.000)   -151.134(-120.000)  | Kante k    j0,1,2:  -151.134(-120.000)    -31.134(  +0.000)T   +88.866(+120.000)  | Kante k+1  j0,1,2:   +88.866(+120.000)   -151.134(-120.000)    -31.134(  +0.000)T
+  Ebene F kap 2 -1 g^-1  | gegenueber j0,1,2:   +91.134(+122.268)    -28.866(  +2.268)   -148.866(-117.732)  | Kante k    j0,1,2:   -28.866(  +2.268)   -148.866(-117.732)    +91.134(+122.268)  | Kante k+1  j0,1,2:  -148.866(-117.732)    +91.134(+122.268)    -28.866(  +2.268) 
+  Ebene F kap 1 +1 g     | gegenueber j0,1,2:  +105.567(+136.701)   -134.433(-103.299)    -14.433( +16.701)  | Kante k    j0,1,2:   -14.433( +16.701)   +105.567(+136.701)   -134.433(-103.299)  | Kante k+1  j0,1,2:  -134.433(-103.299)    -14.433( +16.701)   +105.567(+136.701) 
+  Ebene F kap 1 +1 g^-1  | gegenueber j0,1,2:   -45.567( -14.433)   -165.567(-134.433)    +74.433(+105.567)  | Kante k    j0,1,2:  -165.567(-134.433)    +74.433(+105.567)    -45.567( -14.433)  | Kante k+1  j0,1,2:   +74.433(+105.567)    -45.567( -14.433)   -165.567(-134.433) 
+  Ebene F kap 1 -1 g     | gegenueber j0,1,2:   -45.567( -14.433)    +74.433(+105.567)   -165.567(-134.433)  | Kante k    j0,1,2:  -165.567(-134.433)    -45.567( -14.433)    +74.433(+105.567)  | Kante k+1  j0,1,2:   +74.433(+105.567)   -165.567(-134.433)    -45.567( -14.433) 
+  Ebene F kap 1 -1 g^-1  | gegenueber j0,1,2:  +105.567(+136.701)    -14.433( +16.701)   -134.433(-103.299)  | Kante k    j0,1,2:   -14.433( +16.701)   -134.433(-103.299)   +105.567(+136.701)  | Kante k+1  j0,1,2:  -134.433(-103.299)   +105.567(+136.701)    -14.433( +16.701) 
+  Ebene S kap 2 +1 g     | gegenueber j0,1,2:    -2.268( +28.866)   +117.732(+148.866)   -122.268( -91.134)  | Kante k    j0,1,2:  -122.268( -91.134)     -2.268( +28.866)   +117.732(+148.866)  | Kante k+1  j0,1,2:  +117.732(+148.866)   -122.268( -91.134)     -2.268( +28.866) 
+  Ebene S kap 2 +1 g^-1  | gegenueber j0,1,2:   +62.268( +93.401)    -57.732( -26.599)   -177.732(-146.599)  | Kante k    j0,1,2:   -57.732( -26.599)   -177.732(-146.599)    +62.268( +93.401)  | Kante k+1  j0,1,2:  -177.732(-146.599)    +62.268( +93.401)    -57.732( -26.599) 
+  Ebene S kap 2 -1 g     | gegenueber j0,1,2:   +62.268( +93.401)   -177.732(-146.599)    -57.732( -26.599)  | Kante k    j0,1,2:   -57.732( -26.599)    +62.268( +93.401)   -177.732(-146.599)  | Kante k+1  j0,1,2:  -177.732(-146.599)    -57.732( -26.599)    +62.268( +93.401) 
+  Ebene S kap 2 -1 g^-1  | gegenueber j0,1,2:    -2.268( +28.866)   -122.268( -91.134)   +117.732(+148.866)  | Kante k    j0,1,2:  -122.268( -91.134)   +117.732(+148.866)     -2.268( +28.866)  | Kante k+1  j0,1,2:  +117.732(+148.866)     -2.268( +28.866)   -122.268( -91.134) 
+  Ebene S kap 1 +1 g     | gegenueber j0,1,2:   -31.134(  -0.000)T   +88.866(+120.000)   -151.134(-120.000)  | Kante k    j0,1,2:  -151.134(-120.000)    -31.134(  +0.000)T   +88.866(+120.000)  | Kante k+1  j0,1,2:   +88.866(+120.000)   -151.134(-120.000)    -31.134(  +0.000)T
+  Ebene S kap 1 +1 g^-1  | gegenueber j0,1,2:   +91.134(+122.268)    -28.866(  +2.268)   -148.866(-117.732)  | Kante k    j0,1,2:   -28.866(  +2.268)   -148.866(-117.732)    +91.134(+122.268)  | Kante k+1  j0,1,2:  -148.866(-117.732)    +91.134(+122.268)    -28.866(  +2.268) 
+  Ebene S kap 1 -1 g     | gegenueber j0,1,2:   +91.134(+122.268)   -148.866(-117.732)    -28.866(  +2.268)  | Kante k    j0,1,2:   -28.866(  +2.268)    +91.134(+122.268)   -148.866(-117.732)  | Kante k+1  j0,1,2:  -148.866(-117.732)    -28.866(  +2.268)    +91.134(+122.268) 
+  Ebene S kap 1 -1 g^-1  | gegenueber j0,1,2:   -31.134(  -0.000)T  -151.134(-120.000)    +88.866(+120.000)  | Kante k    j0,1,2:  -151.134(-120.000)    +88.866(+120.000)    -31.134(  -0.000)T | Kante k+1  j0,1,2:   +88.866(+120.000)    -31.134(  -0.000)T  -151.134(-120.000) 
+  Rest der cv-Vektoren (raw und Differenz, max ueber x-Raster): Zuordnung a mit j gegen (gegenueber) mit j'; Rest 0 bei welchem Paar?
+  Ebene kap sRe Reihenf. | Zuordnung    j -> j' (Rest raw)  | j -> j' (Rest Differenz)
+  F     2   +1  g      | Kante k      0->2 (9.6e-16)  1->0 (2.7e-16)  2->1 (9.3e-16)  | 0->2 (9.9e-16)  1->0 (4.4e-16)  2->1 (8.9e-16)
+  F     2   +1  g      | Kante k+1    0->1 (2.7e-16)  1->2 (9.3e-16)  2->0 (9.6e-16)  | 0->1 (4.4e-16)  1->2 (8.9e-16)  2->0 (9.9e-16)
+  F     2   +1  g^-1   | Kante k      0->1 (2.7e-16)  1->2 (9.3e-16)  2->0 (9.6e-16)  | 0->1 (4.4e-16)  1->2 (8.9e-16)  2->0 (9.9e-16)
+  F     2   +1  g^-1   | Kante k+1    0->2 (9.6e-16)  1->0 (2.7e-16)  2->1 (9.3e-16)  | 0->2 (9.9e-16)  1->0 (4.4e-16)  2->1 (8.9e-16)
+  F     2   -1  g      | Kante k      0->2 (7.3e-16)  1->0 (2.7e-16)  2->1 (7.3e-16)  | 0->2 (7.4e-16)  1->0 (4.4e-16)  2->1 (6.7e-16)
+  F     2   -1  g      | Kante k+1    0->1 (2.7e-16)  1->2 (7.3e-16)  2->0 (7.3e-16)  | 0->1 (4.4e-16)  1->2 (6.7e-16)  2->0 (7.4e-16)
+  F     2   -1  g^-1   | Kante k      0->1 (2.7e-16)  1->2 (7.3e-16)  2->0 (7.3e-16)  | 0->1 (4.4e-16)  1->2 (6.7e-16)  2->0 (7.4e-16)
+  F     2   -1  g^-1   | Kante k+1    0->2 (7.3e-16)  1->0 (2.7e-16)  2->1 (7.3e-16)  | 0->2 (7.4e-16)  1->0 (4.4e-16)  2->1 (6.7e-16)
+  F     1   +1  g      | Kante k      0->2 (1.2e-15)  1->0 (9.1e-17)  2->1 (1.2e-15)  | 0->2 (1.1e-15)  1->0 (1.1e-16)  2->1 (1.1e-15)
+  F     1   +1  g      | Kante k+1    0->1 (9.1e-17)  1->2 (1.2e-15)  2->0 (1.2e-15)  | 0->1 (1.1e-16)  1->2 (1.1e-15)  2->0 (1.1e-15)
+  F     1   +1  g^-1   | Kante k      0->1 (9.1e-17)  1->2 (1.2e-15)  2->0 (1.2e-15)  | 0->1 (1.1e-16)  1->2 (1.1e-15)  2->0 (1.1e-15)
+  F     1   +1  g^-1   | Kante k+1    0->2 (1.2e-15)  1->0 (9.1e-17)  2->1 (1.2e-15)  | 0->2 (1.1e-15)  1->0 (1.1e-16)  2->1 (1.1e-15)
+  F     1   -1  g      | Kante k      0->2 (9.1e-16)  1->0 (9.1e-17)  2->1 (9.1e-16)  | 0->2 (1.0e-15)  1->0 (1.1e-16)  2->1 (1.0e-15)
+  F     1   -1  g      | Kante k+1    0->1 (9.1e-17)  1->2 (9.1e-16)  2->0 (9.1e-16)  | 0->1 (1.1e-16)  1->2 (1.0e-15)  2->0 (1.0e-15)
+  F     1   -1  g^-1   | Kante k      0->1 (9.1e-17)  1->2 (9.1e-16)  2->0 (9.1e-16)  | 0->1 (1.1e-16)  1->2 (1.0e-15)  2->0 (1.0e-15)
+  F     1   -1  g^-1   | Kante k+1    0->2 (9.1e-16)  1->0 (9.1e-17)  2->1 (9.1e-16)  | 0->2 (1.0e-15)  1->0 (1.1e-16)  2->1 (1.0e-15)
+  S     2   +1  g      | Kante k      0->2 (1.5e-15)  1->0 (4.6e-16)  2->1 (1.2e-15)  | 0->2 (1.6e-15)  1->0 (6.8e-16)  2->1 (1.1e-15)
+  S     2   +1  g      | Kante k+1    0->1 (4.6e-16)  1->2 (1.2e-15)  2->0 (1.5e-15)  | 0->1 (6.8e-16)  1->2 (1.1e-15)  2->0 (1.6e-15)
+  S     2   +1  g^-1   | Kante k      0->1 (4.6e-16)  1->2 (1.2e-15)  2->0 (1.5e-15)  | 0->1 (6.8e-16)  1->2 (1.1e-15)  2->0 (1.6e-15)
+  S     2   +1  g^-1   | Kante k+1    0->2 (1.5e-15)  1->0 (4.6e-16)  2->1 (1.2e-15)  | 0->2 (1.6e-15)  1->0 (6.8e-16)  2->1 (1.1e-15)
+  S     2   -1  g      | Kante k      0->2 (1.0e-15)  1->0 (5.1e-16)  2->1 (1.0e-15)  | 0->2 (1.2e-15)  1->0 (6.8e-16)  2->1 (1.1e-15)
+  S     2   -1  g      | Kante k+1    0->1 (5.1e-16)  1->2 (1.0e-15)  2->0 (1.0e-15)  | 0->1 (6.8e-16)  1->2 (1.1e-15)  2->0 (1.2e-15)
+  S     2   -1  g^-1   | Kante k      0->1 (5.1e-16)  1->2 (1.0e-15)  2->0 (1.0e-15)  | 0->1 (6.8e-16)  1->2 (1.1e-15)  2->0 (1.2e-15)
+  S     2   -1  g^-1   | Kante k+1    0->2 (1.0e-15)  1->0 (5.1e-16)  2->1 (1.0e-15)  | 0->2 (1.2e-15)  1->0 (6.8e-16)  2->1 (1.1e-15)
+  S     1   +1  g      | Kante k      0->2 (1.5e-15)  1->0 (6.1e-16)  2->1 (1.4e-15)  | 0->2 (1.4e-15)  1->0 (7.7e-16)  2->1 (1.3e-15)
+  S     1   +1  g      | Kante k+1    0->1 (6.1e-16)  1->2 (1.4e-15)  2->0 (1.5e-15)  | 0->1 (7.7e-16)  1->2 (1.3e-15)  2->0 (1.4e-15)
+  S     1   +1  g^-1   | Kante k      0->1 (6.1e-16)  1->2 (1.4e-15)  2->0 (1.5e-15)  | 0->1 (7.7e-16)  1->2 (1.3e-15)  2->0 (1.4e-15)
+  S     1   +1  g^-1   | Kante k+1    0->2 (1.5e-15)  1->0 (6.1e-16)  2->1 (1.4e-15)  | 0->2 (1.4e-15)  1->0 (7.7e-16)  2->1 (1.3e-15)
+  S     1   -1  g      | Kante k      0->2 (1.0e-15)  1->0 (5.6e-16)  2->1 (9.6e-16)  | 0->2 (1.1e-15)  1->0 (7.4e-16)  2->1 (9.6e-16)
+  S     1   -1  g      | Kante k+1    0->1 (5.6e-16)  1->2 (9.6e-16)  2->0 (1.0e-15)  | 0->1 (7.4e-16)  1->2 (9.6e-16)  2->0 (1.1e-15)
+  S     1   -1  g^-1   | Kante k      0->1 (5.6e-16)  1->2 (9.6e-16)  2->0 (1.0e-15)  | 0->1 (7.4e-16)  1->2 (9.6e-16)  2->0 (1.1e-15)
+  S     1   -1  g^-1   | Kante k+1    0->2 (1.0e-15)  1->0 (5.6e-16)  2->1 (9.6e-16)  | 0->2 (1.1e-15)  1->0 (7.4e-16)  2->1 (9.6e-16)
+  Verschiebung s = (j' - j) mod 3 mit Rest 0 gegen 'gegenueber' (alle Ebenen, kap; je Reihenfolge, sRe, Zuordnung; eine Zahl = einheitlich):
+    Reihenf. g    , sRe -1, Kante k   : s = [2]
+    Reihenf. g    , sRe -1, Kante k+1 : s = [1]
+    Reihenf. g    , sRe +1, Kante k   : s = [2]
+    Reihenf. g    , sRe +1, Kante k+1 : s = [1]
+    Reihenf. g^-1 , sRe -1, Kante k   : s = [1]
+    Reihenf. g^-1 , sRe -1, Kante k+1 : s = [2]
+    Reihenf. g^-1 , sRe +1, Kante k   : s = [1]
+    Reihenf. g^-1 , sRe +1, Kante k+1 : s = [2]
+  Gemeint: (Zuordnung, j) hat denselben cv-Vektor (Rest 0) wie (gegenueber, j' = j + s mod 3); j und Zuordnung sind damit nicht getrennt unterscheidbar (Feld- und Stromebene, alle kap, sRe, Reihenf.).
+  Treffer ueber alle 3 x 48 = 144 Konfigurationen (Z01 exakt):
+    Treffer: ('F', 2, 1, 'g^-1', 0, 'gegenueber')
+    Treffer: ('F', 2, 1, 'g^-1', 1, 'Kante k+1')
+    Treffer: ('F', 2, 1, 'g^-1', 2, 'Kante k')
+    Treffer: ('F', 2, -1, 'g', 0, 'gegenueber')
+    Treffer: ('F', 2, -1, 'g', 1, 'Kante k')
+    Treffer: ('F', 2, -1, 'g', 2, 'Kante k+1')
+    Treffer: ('S', 1, 1, 'g', 0, 'gegenueber')
+    Treffer: ('S', 1, 1, 'g', 1, 'Kante k')
+    Treffer: ('S', 1, 1, 'g', 2, 'Kante k+1')
+    Treffer: ('S', 1, -1, 'g^-1', 0, 'gegenueber')
+    Treffer: ('S', 1, -1, 'g^-1', 1, 'Kante k+1')
+    Treffer: ('S', 1, -1, 'g^-1', 2, 'Kante k')
+    Anzahl 12; mit +G: [('F', 2, 1, 'g^-1', 0, 'gegenueber'), ('F', 2, 1, 'g^-1', 1, 'Kante k+1'), ('F', 2, 1, 'g^-1', 2, 'Kante k'), ('S', 1, 1, 'g', 0, 'gegenueber'), ('S', 1, 1, 'g', 1, 'Kante k'), ('S', 1, 1, 'g', 2, 'Kante k+1')]
+
+============================================================================================================================
+T4  Gesamtergebnis: S6 (+G), Ebene S, H263 (gegenueber), H264 (g-Folge): verbleibende Konfigurationen, Lage, da/dx, s_b (exakt und Toleranz 0,01), Nachbarn
+============================================================================================================================
+  Alle Konfigurationen (S, kap, +G, g, j) mit gegenueber:
+  Ebene | kap | Reihenf. | j | a(phi) [Grad] | a - Z01 | da/dx | Treffer | s_b-Fit (exakt / Toleranz 0,01)
+  S     | 2   | g        | 0 |    -2.267615 | +28.866193 | -1.000000 | False | keins
+  S     | 2   | g        | 1 |  +117.732385 | +148.866193 | -1.000000 | False | keins
+  S     | 2   | g        | 2 |  -122.267615 | -91.133807 | -1.000000 | False | s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+  S     | 1   | g        | 0 |   -31.133807 |  -0.000000 | -0.500000 | True  | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  S     | 1   | g        | 1 |   +88.866193 | +120.000000 | -0.500000 | False | keins
+  S     | 1   | g        | 2 |  -151.133807 | -120.000000 | -0.500000 | False | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  Zum Vergleich ohne H264 (beide Reihenfolgen), S6 und Ebene S:
+  S     | 2   | g        | 0 |    -2.267615 | +28.866193 | -1.000000 | False | keins
+  S     | 2   | g        | 1 |  +117.732385 | +148.866193 | -1.000000 | False | keins
+  S     | 2   | g        | 2 |  -122.267615 | -91.133807 | -1.000000 | False | s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+  S     | 2   | g^-1     | 0 |   +62.267615 | +93.401422 | +1.000000 | False | keins
+  S     | 2   | g^-1     | 1 |   -57.732385 | -26.598578 | +1.000000 | False | s_b +1: passt(0,01) (sin dCP -0.94508, Abw. 0.00849)
+  S     | 2   | g^-1     | 2 |  -177.732385 | -146.598578 | +1.000000 | False | keins
+  S     | 1   | g        | 0 |   -31.133807 |  -0.000000 | -0.500000 | True  | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  S     | 1   | g        | 1 |   +88.866193 | +120.000000 | -0.500000 | False | keins
+  S     | 1   | g        | 2 |  -151.133807 | -120.000000 | -0.500000 | False | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  S     | 1   | g^-1     | 0 |   +91.133807 | +122.267615 | +0.500000 | False | keins
+  S     | 1   | g^-1     | 1 |   -28.866193 |  +2.267615 | +0.500000 | False | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  S     | 1   | g^-1     | 2 |  -148.866193 | -117.732385 | +0.500000 | False | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  Zusammenfassung T4 (S6, Ebene S, H263 gegenueber, H264 g):
+    Treffer: [(1, 0)]
+    nichtleerer s_b-Fit: kap 2, j 2: a = -122.267615, da/dx = -1.0000000, kein Z01-Treffer: s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+    nichtleerer s_b-Fit: kap 1, j 0: a = -31.133807, da/dx = -0.5000000, Treffer: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    nichtleerer s_b-Fit: kap 1, j 2: a = -151.133807, da/dx = -0.5000000, kein Z01-Treffer: s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+    exakte Partner (s_b = -1 mit Winkeln exakt, 'Partner') unter S6/Ebene S/g: []
+    Toleranz-Partner (s_b = -1, passt 0,01): [(2, 2), (1, 2)]
+  Nachbarn: j = 2-Nachbar von (S, 1, +G, g, 0) und die Zuordnungen Kante k / Kante k+1 (T3) in dieser Kette:
+    S, kap 1, +G, g, j 0, gegenueber: a =   -31.133807, da/dx = -0.500000, a - Z01 =  -0.000000, Treffer True, s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    S, kap 1, +G, g, j 1, gegenueber: a =   +88.866193, da/dx = -0.500000, a - Z01 = +120.000000, Treffer False, s_b: keins
+    S, kap 1, +G, g, j 2, gegenueber: a =  -151.133807, da/dx = -0.500000, a - Z01 = -120.000000, Treffer False, s_b: s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+    S, kap 1, +G, g, j 0, Kante k   : a =  -151.133807, da/dx = -0.500000, a - Z01 = -120.000000, Treffer False, s_b: s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+    S, kap 1, +G, g, j 1, Kante k   : a =   -31.133807, da/dx = -0.500000, a - Z01 =  +0.000000, Treffer True, s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    S, kap 1, +G, g, j 2, Kante k   : a =   +88.866193, da/dx = -0.500000, a - Z01 = +120.000000, Treffer False, s_b: keins
+    S, kap 1, +G, g, j 0, Kante k+1 : a =   +88.866193, da/dx = -0.500000, a - Z01 = +120.000000, Treffer False, s_b: keins
+    S, kap 1, +G, g, j 1, Kante k+1 : a =  -151.133807, da/dx = -0.500000, a - Z01 = -120.000000, Treffer False, s_b: s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+    S, kap 1, +G, g, j 2, Kante k+1 : a =   -31.133807, da/dx = -0.500000, a - Z01 =  +0.000000, Treffer True, s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  Aequivalenz im Treffer-Zweig (S, kap 1, +G, g): (gegenueber, j=0) = (Kante k, j=1) = (Kante k+1, j=2) im Z01-Treffer (siehe Zeilen oben); (gegenueber, j=1/2) = Zeilen mit a - Z01 = +-120 Grad. H263 'gegenueber' + j = 0 und (Kante k, j = 1) sind dieselbe Lage.
+  sigma/Pruefgleichung: Re-Sektor an der Stromebene auf einer Fano-Geraden (k676 T2); hier unveraendert: (S, 1, +G, g, 0) ist die einzige Konfiguration mit Z01-Treffer unter S6, S, g.
+
+============================================================================================================================
+T5  Fallen
+============================================================================================================================
+(a) Reihenfolge der geladenen Stroeme (H437 T4a) gegen Re-Reihenfolge: J_k des Im-Sektors (dI = +pi/12) mit Im-Reihenfolge g bzw. g^-1, Re auf n'_k (sRe, Reihenf., j, delta = pi/6), Rest 0 (positive Normierung) gegen J bzw. J^rev:
+    Im-Reihenfolge g    : Phasen J_k [30.0, 150.0, -90.0]; Rest-0-Re-Konfigurationen gegen J: [('g', -1, 0)]; gegen J^rev: [('g', 1, 2)]; Pruefgleichung Im: Rest 1.36e-15, sigma_lam +1, loesend [1]
+    Im-Reihenfolge g^-1 : Phasen J_k [30.0, -90.0, 150.0]; Rest-0-Re-Konfigurationen gegen J: [('g^-1', -1, 0)]; gegen J^rev: [('g^-1', 1, 2)]; Pruefgleichung Im: Rest 1.36e-15, sigma_lam +1, loesend [1]
+    Ueber alle 1344 (N)-Faelle (Im g bzw. g^-1): Rest-0-Re-Konfigurationen gegen J / J^rev (Verteilung):
+      Im g: gegen J {(('g', -1, 0),): 1344}; gegen J^rev {(('g', 1, 2),): 1344}
+      Im g^-1: gegen J {(('g^-1', -1, 0),): 1344}; gegen J^rev {(('g^-1', 1, 2),): 1344}
+    Die Re-Reihenfolge der Z01-Treffer (T2) ist durch die Lage a(x) bestimmt (Re-Felder allein); die Im-Reihenfolge geht nur ueber J_k ein (s. o.) und ueber die s_b-Zeile (sIm).
+(b) g <-> g^-1 zugleich in beiden Sektoren (gemeinsamer Spiegel, H426): s_b muss gleich bleiben. (b1) Re-Reihenfolge umgekehrt bei fester +G und Im unveraendert; (b2) beide Sektoren gespiegelt: Re (-sRe, g^-1, -j) mit sIm = -1 (S8 c<0) und Im dI -> -dI, Reihenf. g^-1:
+    Ebene kap j | (b0) Ausgangs (sRe +1, g, j): a, s_b | (b1) (+1, g^-1, j): a, s_b | (b2) (-1, g^-1, -j), sIm +1: a, s_b | (b2') (-1, g^-1, -j), sIm -1 (S8 c<0): a, s_b
+    F     2   0 |   +91.134 keins                                         |   -31.134 s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000 |   +91.134 keins                                         | keins
+    F     2   1 |  -148.866 s_b -1: Partner (sin dCP +0.97989, Abw. 0.000 |  -151.134 s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0 |  -148.866 s_b -1: Partner (sin dCP +0.97989, Abw. 0.000 | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+    F     2   2 |   -28.866 s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0 |   +88.866 keins                                         |   -28.866 s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0 | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+    F     1   0 |  +105.567 keins                                         |   -45.567 s_b +1: passt(0,01) (sin dCP -0.96194, Abw. 0 |  +105.567 keins                                         | keins
+    F     1   1 |  -134.433 s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0 |  -165.567 s_b -1: passt(0,01) (sin dCP +0.99450, Abw. 0 |  -134.433 s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0 | s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0.00531)
+    F     1   2 |   -14.433 s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0 |   +74.433 keins                                         |   -14.433 s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0 | s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0.00774)
+    S     2   0 |    -2.268 keins                                         |   +62.268 keins                                         |    -2.268 keins                                         | keins
+    S     2   1 |  +117.732 keins                                         |   -57.732 s_b +1: passt(0,01) (sin dCP -0.94508, Abw. 0 |  +117.732 keins                                         | keins
+    S     2   2 |  -122.268 s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0 |  -177.732 keins                                         |  -122.268 s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0 | s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+    S     1   0 |   -31.134 s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000 |   +91.134 keins                                         |   -31.134 s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000 | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    S     1   1 |   +88.866 keins                                         |   -28.866 s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0 |   +88.866 keins                                         | keins
+    S     1   2 |  -151.134 s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0 |  -148.866 s_b -1: Partner (sin dCP +0.97989, Abw. 0.000 |  -151.134 s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0 | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+    Im-Sektor unter Spiegel: Pruefgleichung (N): dI = +pi/12, g: sigma, loesend (1, [1]) ; dI = -pi/12, g^-1: (-1, [-1]) ; dI = +pi/12, g^-1: (1, [1]) ; dI = -pi/12, g: (-1, [-1])
+(c) Ebene F, kap 2 unter S6 (+G): Treffer, Reihenfolge, s_b, gegen Ebene S, kap 1:
+    ('F', 2, 1, 'g^-1', 0): a = -31.1338072932, da/dx = -0.50000000, Treffer True, s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    ('F', 2, 1, 'g', 0): a = +91.1338072932, da/dx = +0.50000000, Treffer False, s_b: keins
+    ('S', 1, 1, 'g', 0): a = -31.1338072932, da/dx = -0.50000000, Treffer True, s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    Lage F/2/+G/g^-1/0 gegen S/1/+G/g/0: max |Delta a| ueber Raster = 2.27e-13 Grad; cv-Rest siehe T1 (K-Partner nur innerhalb derselben Ebene und kap).
+    Ebene F verlangt unter +G die Reihenfolge g^-1, Ebene S die Reihenfolge g; H264 (g-Folge) trifft nur mit Ebene S (siehe T2).
+(d) Robustheit ueber 1344 (N)-Faelle: je Fall alle 48 Konfigurationen, Treffer (Z01 exakt) und s_b-Zeilen (wie oben), Verteilung der Treffer-Mengen; Rechenzeit gedruckt am Ende.
+    Fall-Mengen der Treffer (alle 1344 Faelle): {(('F', 2, 1, 'g^-1', 0), ('F', 2, -1, 'g', 0), ('S', 1, 1, 'g', 0), ('S', 1, -1, 'g^-1', 0)): 1344}
+    Treffer mit +G und gegenueber, je Ebene:  {('F', 2, 1, 'g^-1', 0): 1344, ('S', 1, 1, 'g', 0): 1344}
+    Anzahl der Faelle mit genau den vier H446-Treffern: 1344 von 1344; Rechenzeit 23.4 s
+    s_b der Treffer (kanonischer Fall): ('F', 2, 1, 'g^-1', 0): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000); ('F', 2, -1, 'g', 0): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000); ('S', 1, 1, 'g', 0): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000); ('S', 1, -1, 'g^-1', 0): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    K-Identitaet K(Feld(sRe,g,j)) = Feld(-sRe,g^-1,-j) ueber 1344 Faelle x 24 Kombinationen x 2 Punkte: Ausnahmen 0, max Rest 1.16e-15
+
+Ende k677.
