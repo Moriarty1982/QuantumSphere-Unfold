@@ -6,6 +6,13 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 04.12.2026 · H414 (k642) · Claude-Thread „weitermachen“
+
+- **H414** (Vorab-Notiz `Vorab_H414.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s11_cp_g1_h414/`, `Ergebnis_H414.md`): Folgt S11 („N̂ reell“) aus einer antilinearen Symmetrie des Bestands mit G = ±1 (CP-Bedingung)? **Widerlegt.** Unter S6 gibt keine G = ±1: Die ungeraden Elemente der Trägergruppe (k262) wirken als z ↦ A z̄ mit Spiegelungen A (det −1); die Cayley–Dickson-Involution aus H8 ist nur bezüglich L(e₇) antilinear, unter S6 linear. R#23 gibt G′ = 1 in der ℤ₃-Basis mit anderen Messgrößen. Nachträglich: S11 ⇔ Träger s aus k262. Python (k642) + Wolfram (k642b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen.** Seed-Liste und Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (H414 kommt in die nächste Runde v5-r15).
+- **Bilanz S11 (H413, H414)** steht in `Ergebnis_H414.md`: Die Wahl wanderte von „N̂ reell“ über „CP mit G = 1“ zum Träger s; hergeleitet ist nichts, jede Fassung ist eine Umbenennung.
+- **Weggabel bei Marc:** (a) Strang S11 anhalten, nächster Seed-Eintrag S10 gegen S2 (Empfehlung); (b) Träger s aus der Ladung (Majorana ungeladen mit Ladungsachse e₈, H409/H410); (c) Runde v5-r15 später.
+- Runde v5-r14 ist gemergt (PR #668); v5-r15 enthält dann H414. Zuletzt vergeben H414, k642; nächste freie Nummern H415, k643.
+
 ## 04.12.2026 · Runde v5-r14 gebaut · Claude-Thread „weitermachen“
 
 - **Runde v5-r14** (H412, H413, Graviton über Licht, Baum und Rand b = 0; Label `sec:v5-r14-graviton-tree-edge`, Ordner `notes/research/v5_r14_graviton_baum_rand/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`. Theoremlets v5-r14.1 H412 (widerlegt; v > c ⇔ m² < 0, masseloses Graviton fest unter allen Frame-Abbildungen, GW170817, Strang ruht), v5-r14.2 H413 (widerlegt; S11 zwei Rollen, Baum und Rand teilen o = cos(δ + π/3)), v5-r14.3 Berichtigungen (Vorab_H413) und Präzisierung zu H245. Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen. Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.
