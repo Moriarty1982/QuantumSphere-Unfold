@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H427 (k657) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H427** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/baum_gegen_dcp_h427/`, `Ergebnis_H427.md`, Skripte `k657_baum_dcp_h427.py`, `k657b_gegenprobe.wl`, Nachtrag `k657c_b2_zweig.py`, `k657d_gegenprobe.wl`): widerlegt. Das Vorzeichen des Im-Baums und das von δ_CP sind getrennte Bits: Der Zweig B2 dreht bei festem δ_e und Kettenbaum allein sin δ_CP um (gleiche Winkel). Der Kettenbaum ist der Zustand, den der Fluss von G aus dem reellen Feld vorwärts erreicht (Lesart „Ankunft“ = Lesart (a) aus H325). Präzisierung zu H325: δ_CP hängt nur bei festem Zweig allein an δ_e. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in B2 und S3 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Ein Grund für den Zweig B2 müsste die Lage a an das Feld oder die Zeitrichtung binden (einziger Weg, B2 zu senken). Die Weggabel nach H425–H427 liegt bei Marc als Entscheidungskarte.
+- H418–H427 sind noch in keiner Companion-Runde. Zuletzt vergeben H427, k657; **nächste freie Nummern H428, k658**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H426 (k656) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H426** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_c_h426/`, `Ergebnis_H426.md`, Skripte `k656_vorzeichen_c_h426.py`, `k656b_gegenprobe.wl`): trägt teilweise. Die Kette H422–H425 hängt nur am Vorzeichen von δ bezüglich I = sign(c)·R(e₈); (c, δ) ↦ (−c, −δ) ist exakt eine Symmetrie (H419). Mit der Lesart „Ankunft“ trifft die Kette nur δ_I = +π/12. Das Vorzeichen des Im-Baums bezüglich I ist das Klammerungs-Bit; sign(c) fällt heraus, das Bit bleibt gesetzt. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 und S6 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.

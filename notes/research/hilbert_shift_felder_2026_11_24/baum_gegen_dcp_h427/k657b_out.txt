@@ -1,0 +1,18 @@
+k657b_gegenprobe.wl, Wolfram-MCP-Kern, 04.12.2026 (Print-Ausgaben; Rueckgabewert Null).
+Meldungen: "Symbol::undefined2: Warning: Global symbols "U, U, ..." are undefined." sowie "General::messages: Messages were generated which may indicate errors."
+Ursache der Warnung: U als Modul-Variable in Do[Module[{..., U = ...}, ...]] bei der Ausgabeformatierung; Ergebnisse unbeeintraechtigt (alle Zeilen unten nachgerechnet, Werte konsistent mit Python).
+Erster Lauf (nicht verwendet): uu[ph, i] noch mit Index-Argument aus k552b statt Richtungsvektor -> Indeterminate-Ausgabe, Skript korrigiert (uu[ph, q] wie k656b) und neu gelaufen. Unten der zweite Lauf, unveraendert.
+=== T1: Treffer der Kette und H325-Ablesung (Teil C) ===
+cos^2: (c=+, d=+Pi/12) 1/2; (c=-, d=-Pi/12) 1/2; (c=+, d=-Pi/12) (2 - Sqrt[3])/4; (c=-, d=+Pi/12) (2 - Sqrt[3])/4
+c = 1, delta_R = Pi/(12 Degree) Grad: d_k bezueglich R8 (k=0,1,2): {-15, -15, -15}; bezueglich sign(c) R8: {-15, -15, -15}; Fluss S(2 delta) u(2Pi k/3,n_k) = U_k: True
+c = -1, delta_R = -(1/12) Pi/Degree Grad: d_k bezueglich R8 (k=0,1,2): {15, 15, 15}; bezueglich sign(c) R8: {-15, -15, -15}; Fluss S(2 delta) u(2Pi k/3,n_k) = U_k: True
+=== T3: sigma, S8-Konsistenz, sin delta_CP. Spalten: sin2 th12, sin2 th13, |U_e1|^2, sin delta_CP (Flavor-i), delta_CP ===
+c=1, Flavor-i = +R8, Konv (i), Lage (N): sigma=-1, d(Flavor-i)=-15, S8 sign delta_e=-1, s*sign=1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, -0.97988767, 258.4894}; S8: {0.30404559, 0.021796673, 0.680785, -0.97988767, 258.4894}
+c=1, Flavor-i = +R8, Konv (ii), Lage (N): sigma=1, d(Flavor-i)=-15, S8 sign delta_e=-1, s*sign=-1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, 0.97988767, 101.5106}; S8: {0.34434375, 0.010121371, 0.649020, -0.95084918, 288.0384}
+c=1, Flavor-i = -R8, Konv (i), Lage (N): sigma=1, d(Flavor-i)=15, S8 sign delta_e=1, s*sign=1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, 0.97988767, 101.5106}; S8: {0.30404559, 0.021796673, 0.680785, 0.97988767, 101.5106}
+c=1, Flavor-i = -R8, Konv (ii), Lage (N): sigma=-1, d(Flavor-i)=15, S8 sign delta_e=1, s*sign=-1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, -0.97988767, 258.4894}; S8: {0.34434375, 0.010121371, 0.649020, 0.95084918, 71.96160}
+c=-1, Flavor-i = +R8, Konv (i), Lage (N): sigma=1, d(Flavor-i)=15, S8 sign delta_e=1, s*sign=1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, 0.97988767, 101.5106}; S8: {0.30404559, 0.021796673, 0.680785, 0.97988767, 101.5106}
+c=-1, Flavor-i = +R8, Konv (ii), Lage (N): sigma=-1, d(Flavor-i)=15, S8 sign delta_e=1, s*sign=-1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, -0.97988767, 258.4894}; S8: {0.34434375, 0.010121371, 0.649020, 0.95084918, 71.96160}
+c=-1, Flavor-i = -R8, Konv (i), Lage (N): sigma=-1, d(Flavor-i)=-15, S8 sign delta_e=-1, s*sign=1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, -0.97988767, 258.4894}; S8: {0.30404559, 0.021796673, 0.680785, -0.97988767, 258.4894}
+c=-1, Flavor-i = -R8, Konv (ii), Lage (N): sigma=1, d(Flavor-i)=-15, S8 sign delta_e=-1, s*sign=-1; Daten (sign delta_e=s=sigma): {0.30404559, 0.021796673, 0.680785, 0.97988767, 101.5106}; S8: {0.34434375, 0.010121371, 0.649020, -0.95084918, 288.0384}
+Ende k657b.
