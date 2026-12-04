@@ -1,0 +1,50 @@
+# Ausgabe von k664b_gegenprobe.wl (Wolfram Language, Werkzeug WolframLanguageEvaluator). Zeilen aus der Print-Ausgabe uebernommen; Praezisionsmarken (`12.) und das Praefix "During evaluation of In[1]:=" entfernt, Zahlen auf 15 Stellen gekuerzt.
+# Warnung des Kernels: Symbol::undefined2 (nur statische Warnung zu Modul-Symbolen), General::messages. Beim ersten Lauf stand in der Zeile "geschlossen" ein Tippfehler (phiIm/phiRe statt phIm/phRe, symbolische Ausgabe); behoben, die Zeilen "geschlossen" unten stammen aus dem Lauf mit korrigiertem Ausdruck (gleicher Code wie in k664b_gegenprobe.wl, nur diese Zeilen neu gerechnet).
+=== k664b Gegenprobe (Wolfram): T1/T2 Lagen, T3/T4 W, kanonisch (e1,e2,e4), 30 Stellen ===
+x = 0.0395773407; Z01 = -31.1338072932307; 180 - Z01 = 211.133807293231
+kappa=1 sRe=1 g j=0: a = -31.1338072932307 {"Z01+0"}
+kappa=1 sRe=1 g j=1: a = 88.8661927067693 {"Z01+120"}
+kappa=1 sRe=1 g j=2: a = -151.133807293231 {"Z01+240"}
+kappa=1 sRe=-1 g j=0: a = 91.1338072932307 {"180-Z01+240"}
+kappa=1 sRe=-1 g j=1: a = -148.866192706769 {"180-Z01+0"}
+kappa=1 sRe=-1 g j=2: a = -28.8661927067693 {"180-Z01+120"}
+kappa=1 sRe=1 g^-1 j=0: a = 91.1338072932307 {"180-Z01+240"}
+kappa=1 sRe=1 g^-1 j=1: a = -28.8661927067693 {"180-Z01+120"}
+kappa=1 sRe=1 g^-1 j=2: a = -148.866192706769 {"180-Z01+0"}
+kappa=1 sRe=-1 g^-1 j=0: a = -31.1338072932307 {"Z01+0"}
+kappa=1 sRe=-1 g^-1 j=1: a = -151.133807293231 {"Z01+240"}
+kappa=1 sRe=-1 g^-1 j=2: a = 88.8661927067693 {"Z01+120"}
+kappa=2 sRe=1 g j=0: a = -2.26761458646134 {"sonst"}
+kappa=2 sRe=1 g j=1: a = 117.732385413539 {"sonst"}
+kappa=2 sRe=1 g j=2: a = -122.267614586461 {"sonst"}
+kappa=2 sRe=-1 g j=0: a = 62.2676145864613 {"sonst"}
+kappa=2 sRe=-1 g j=1: a = -177.732385413539 {"sonst"}
+kappa=2 sRe=-1 g j=2: a = -57.7323854135387 {"sonst"}
+kappa=2 sRe=1 g^-1 j=0: a = 62.2676145864613 {"sonst"}
+kappa=2 sRe=1 g^-1 j=1: a = -57.7323854135387 {"sonst"}
+kappa=2 sRe=1 g^-1 j=2: a = -177.732385413539 {"sonst"}
+kappa=2 sRe=-1 g^-1 j=0: a = -2.26761458646134 {"sonst"}
+kappa=2 sRe=-1 g^-1 j=1: a = -122.267614586461 {"sonst"}
+kappa=2 sRe=-1 g^-1 j=2: a = 117.732385413539 {"sonst"}
+K-Abbildung, max |a(sRe,order,j) - a(-sRe,flip,-j mod 3)| (kappa=1,2): 0 (exakt 0 im 30-Stellen-Rechnen)
+Eintraege gleiche Hand g (kappa=1): sRe=+1: {{"Z01+0"}, {"Z01+120"}, {"Z01+240"}}; sRe=-1: {{"180-Z01+240"}, {"180-Z01+0"}, {"180-Z01+120"}}
+I^2 = -1 auf den Richtungen: True
+Fall {1, 1, "g", 0}: Var i: W[G]=-0.0296810682942817 - 1.49970631597820*I W[L]=-0.0593621365885635 - 2.99941263195640*I W[R]=0.0593621365885635 + 2.99941263195640*I; Var ii: W[G]=-0.0296810682942817 - 1.49970631597820*I |W|=1.5 arg=-91.1338072932307
+Fall {-1, 1, "g", 1}: Var i: W[G]=-0.775557717143410 + 1.28394323370595*I W[L]=-1.55111543428682 + 2.56788646741191*I W[R]=1.55111543428682 - 2.56788646741191*I; Var ii: W[G]=-0.775557717143410 + 1.28394323370595*I |W|=1.5 arg=121.133807293231
+Fall {1, 1, "g^-1", 2}: Var i: W[G]=0 + 0*I W[L]=0 W[R]=0; Var ii: W[G]=1.31362430200024 + 0.724148598834792*I |W|=1.5 arg=28.8661927067693
+Fall {1, -1, "g^-1", 2}: Var i: W[G]=0.775557717143410 + 1.28394323370595*I W[L]=1.55111543428682 + 2.56788646741191*I W[R]=-1.55111543428682 - 2.56788646741191*I; Var ii: W[G]=0.775557717143410 + 1.28394323370595*I |W|=1.5 arg=58.8661927067693
+Fall {-1, -1, "g", 1}: Var i: W[G]=0 + 0*I W[L]=0 W[R]=0; Var ii: W[G]=-1.31362430200024 + 0.724148598834792*I |W|=1.5 arg=151.133807293231
+Fall {-1, -1, "g^-1", 0}: Var i: W[G]=0.0296810682942817 - 1.49970631597820*I W[L]=0.0593621365885635 - 2.99941263195640*I W[R]=-0.0593621365885635 + 2.99941263195640*I; Var ii: W[G]=0.0296810682942817 - 1.49970631597820*I |W|=1.5 arg=-88.8661927067693
+Fall {1, -1, "g", 0}: Var i: W[G]=0 + 0*I W[L]=0 W[R]=0; Var ii: W[G]=0.724148598834792 - 1.31362430200024*I |W|=1.5 arg=-61.1338072932307
+Fall {1, 1, "g", 0}: geschlossen -(3/2) I Exp[I(phIm-phRe)] = -0.0296810682942817 - 1.49970631597820*I arg = -91.1338072932307
+Fall {-1, 1, "g", 1}: geschlossen = -0.775557717143410 + 1.28394323370595*I arg = 121.133807293231
+Fall {1, 1, "g^-1", 2}: geschlossen = 1.31362430200024 + 0.724148598834792*I arg = 28.8661927067693
+Fall {1, -1, "g^-1", 2}: geschlossen = 0.775557717143410 + 1.28394323370595*I arg = 58.8661927067693
+Fall {-1, -1, "g", 1}: geschlossen = -1.31362430200024 + 0.724148598834792*I arg = 151.133807293231
+Fall {-1, -1, "g^-1", 0}: geschlossen = 0.0296810682942817 - 1.49970631597820*I arg = -88.8661927067693
+Fall {1, -1, "g", 0}: geschlossen = 0.724148598834792 - 1.31362430200024*I arg = -61.1338072932307
+Basis W[G] = -0.0296810682942817 - 1.49970631597820*I
+gemeinsamer Spiegel C: W = 0.0296810682942817 - 1.49970631597820*I; mit -G: -0.0296810682942817 + 1.49970631597820*I
+nur Re gespiegelt: 0; nur Im gespiegelt: 0
+W(gemeinsam) + Conjugate[W(Basis)] Abweichung: 0
+Ende k664b.
