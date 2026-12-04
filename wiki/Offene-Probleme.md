@@ -10,6 +10,8 @@ Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, [
 Wörterbuch, S1 aus H125, Stromerhaltung beim Spalten des HC (seit H359 statt „Gewichte des HC“), N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
 wenn er aus den übrigen hergeleitet ist, Umbenennen zählt nicht. Quarks sind noch nicht enthalten. [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
 
+**H446 vom 04.12.2026 (OP1/OP4, Seed-Liste).** Urteil trägt teilweise (schwach; Vorab-Notiz vor der Rechnung). Frage: Ist die Ebenen-Zuordnung hinter B2 dieselbe Wahl wie SÂ? Nein: Das −G aus H437 ist im Vorzeichen σ die Lage „Gerade“ mit +G, aber Lage a(φ) und s_b sind in (N) und (G) gleich und unabhängig von der gewählten Fano-Geraden; B2 hängt nicht an SÂ (S4). Mit der Prüfgleichung in beiden Sektoren liegt der Re-Sektor an der Stromebene auf einer Fano-Geraden, der Im-Sektor an der Feldebene in (N); der Partner (s_b = −1) ist in keiner der 48 Konfigurationen ein exakter Treffer. Offen bleiben die Reihenfolge g/g⁻¹ (an die Ebene gekoppelt) und die Klasse j. Seed-Liste gleich.
+
 **H445 vom 04.12.2026 (OP5, Seed-Liste).** Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage: Welcher Teil des Feldes (Ladung oder Dipol) sieht den Chiralitätssprung, und trägt er
 eine Kraft? Nur der Dipol; seine Bindung ist abstoßend (∝ r⁻⁶), die Länge 1,41 fm aus H443 entfällt (neu α^{1/3}/m-Skala, Elektron etwa 59 fm). Bilanz H436–H445: keine anziehende
 Leck-Kraft zwischen Teilchen. OP5 offen (r56). Seed-Liste gleich.
