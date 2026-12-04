@@ -1,0 +1,20 @@
+# Ausgabe des Wolfram-Dienstes zu k660b_gegenprobe.wl (gueltiger Lauf; Print-Ausgaben wortgleich uebernommen, ohne den Praefix "During evaluation of In[1]:=").
+# Warnung des Dienstes: Symbol::undefined2 (Global symbols "TT, ... B6, M6g, F, M6" are undefined) und General::messages: harmlos (nur Hinweis auf nicht vordefinierte Symbole im Modul-Kopf).
+# Verworfener Vorlauf: ArcTan-Argumente vertauscht (gab 7Pi/12 statt -Pi/12); im Skript behoben. Die Zeilen "Platz -> j ..." und "Spiegel ... j - k" fassen vorher ausgegebene Eigenwerte zusammen (j-Zuordnung von Hand aus den Brannen-Eigenwerten gelesen, nicht berechnet).
+=== k660b Gegenprobe (Wolfram): T1, T2 exakt, kanonisch (e1,e2,e4) ===
+g: e1->e2->e4->e1: {True, True, True}; Automorphismus: True; g^3 = 1: True
+tau^k U_0 - U_k (k=1,2), exakt: True; imat auf Richtungen = rot[Pi/2]: True
+H325-Ablesung der Kopie 0 bezueglich I: ArcTan[U0.u(0,n0), U0.(I u(0,n0))] = -1/12*Pi (=-Pi/12, Vorzeichen -1)
+Kopien-Massen amp_k = 1 + Sqrt2 Cos(2Pi k/3 - Pi/12), k = 0,1,2: {(3 + Sqrt[3])/2, (3 - Sqrt[3])/2, 0} = {2.3660254037844386468`8., 0.6339745962155613532`8., 0}
+Spann invariant unter C_g(d): True
+Charakteristisches Polynom von C_g(d) auf dem Spann minus Produkt (x - 1 - Sqrt2 Cos[d + 2Pi b/3])^2: 0
+g F = F: True; C_g(d) F = (1 + Sqrt2 Cos d) F: True
+Elektron-Kopie (leichteste, k = 2): amp_2 = 0; Loesungen von 1 + Sqrt2 Cos d = amp_2 in [0, 2Pi): d = {(3*Pi)/4, (5*Pi)/4} = {135, 225} Grad
+Spektrum von C_g(d) = Kopien-Massen fuer d = 3Pi/4: True; d = 5Pi/4: True; zur Kontrolle d = Pi/12: True, d = -Pi/12: True, d = Pi/4: False
+Gewaehlt (Spektrum, Elektron auf F, S8-Vorzeichen -): d = (5*Pi)/4 = 225. Grad = -(dR + 2Pi/3) mod 2Pi: True
+tau-Form: delta* = d - 2Pi/3 = (7*Pi)/12 = 105. Grad; C_tau(delta*) = C_g(d) exakt: True; d - delta* = (2*Pi)/3; mit taub = psibar g: delta*b = d + 2Pi/3 = (23*Pi)/12, C_taub(delta*b) = C_g(d): True
+delta* = -dR + 2Pi/3 mod 2Pi: True; der Kandidat delta* = +dR = Pi/12 (d = 3Pi/4 = 135 Grad) ist die andere Loesung: C_tau(Pi/12) = C_g(3Pi/4): True
+T = D S D^-1: True; D Mc(d) D - Cmat(1,d) = 0 (exakt, symbolisch in d): True
+Matrix delta_e = d = (5*Pi)/4 = 225. Grad (= -3Pi/4, Klasse 227,36 mit Stoerung, Datenklasse fuer s = -1); Brannen-Eigenwerte 1 + Sqrt2 Cos(d + 2Pi j/3), j = 0,1,2: {0, (3 + Sqrt[3])/2, (3 - Sqrt[3])/2} = {0, 2.3660254037844386468`6., 0.6339745962155613532`6.}
+Platz -> j (e, mu, tau) = (0, 2, 1); Platz -> Kopie k nach Rang (e, mu, tau) = (2, 1, 0); j - k mod 3 = {1, 1, 1}
+Spiegel (c<0, dR = -Pi/12): d' = -d = (3*Pi)/4 = 135. Grad; Kopie-Massen 1 + Sqrt2 Cos(2Pi k/3 + Pi/12): {(3 + Sqrt[3])/2, 0, (3 - Sqrt[3])/2}; Elektron-Kopie k = 1; Platz -> j (e,mu,tau) = {0, 1, 2} -> j - k mod 3 = {2, 2, 2}

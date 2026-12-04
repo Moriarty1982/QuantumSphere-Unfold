@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H430 (k660) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H430** (Vorab `Vorab_H430.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/versatz_woerterbuch_h430/`, `Ergebnis_H430.md`, Skripte `k660_klasse_woerterbuch_h430.py`, `k660b_gegenprobe.wl`): trägt. Das Wörterbuch (T ↔ g, Elektron auf der g-festen Richtung H174/H300, Bahn τ = ψ∘g, S8) legt die Z₃-Klasse von δ_e auf die Datenklasse (227,36°, j = k + 1; Spiegel j = k − 1); der Versatz 2π/3 ist ψ. Verdeckte Wahl aus H429 hergeleitet. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), Vermerk bei S3 ersetzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Schließt die Bahn zusammen mit K (S8, Zeit-Einheit) auch R∘K für B2 aus? Die Weggabel nach H425–H430 liegt bei Marc als Entscheidungskarte.
+- H418–H430 sind noch in keiner Companion-Runde. Zuletzt vergeben H430, k660; **nächste freie Nummern H431, k661**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H429 (k659) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H429** (Vorab `Vorab_H429.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/versatz_brannen_h429/`, `Ergebnis_H429.md`, Skripte `k659_versatz_h429.py`, `k659b_gegenprobe.wl`): trägt teilweise. Der Versatz j = k + 1 ist die Z₃-Klasse von δ_e (mod 120°); sechs exakte Massenlösungen, nur eine Klasse trifft die Winkel, weil P nicht D-invariant ist. Rückwärts bestimmt, verdeckte Wahl im Startwert `START_D`. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), Vermerk bei S3. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
