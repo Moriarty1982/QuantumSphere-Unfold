@@ -1,0 +1,35 @@
+(* Ausgabe der Print-Zeilen von k640b_gegenprobe.wl (Wolfram-Evaluator, zwei Aufrufe: Hauptteil und Nachbesserung der Zeilen C2 Schub v>1 und C6) *)
+beta_sym = 0.5494056488
+A1 vg = k/Sqrt[k^2 - mu^2]
+A2 vg*vph = 1
+A3 E^2-p^2 = -mu^2
+A3 Limits v->1+: Infinity Infinity
+A3 Limits v->Inf: 0 mu
+A4 dE/dv = -(mu v/(-1 + v^2)^(3/2)) ; dp/dv = -(mu/(-1 + v^2)^(3/2))
+A5 E'=0: {{u -> 1/v}}
+A5 E'<0 fuer: mu > 0 && v > 1 && 1/v < u < 1
+A6 rate k<mu: Sqrt[-k^2 + mu^2]
+A8 massiv (E=Sqrt[1+k^2], k=3/4): dim = 5
+A8 masselos: dim TT = 5 minus Eichbahn 3 = 2
+A8 tachyonisch (E=Sqrt[k^2-1], k=3/2): dim = 5
+C2 JB: (w,k)->(k,w): v' = 1/vv (1/v)
+C2 JB: omega'^2-k'^2 = k^2-w^2 = -m^2: 0 (Summe m^2 + m'^2 = 0)
+C2 Schub (v+bb)/(1+v bb) bei v=Infinity: 1/bb; bei bb=beta: 1.820148741
+C2 Schub v=1: 1
+C2 Schub v>1 bleibt >1: (v+bb)/(1+v bb) - 1 = -((-1 + bb) (-1 + v))/(1 + bb v) ; positiv fuer v>1, 0<bb<1: True
+C2 B_k: v=9/10 -> v' = 1.143001143 ; v=beta: 2-1/v^2 = -1.31294 (<0: evaneszent)
+C2 B_w: v'^2 = 2 - v^2; v=beta -> 1.303132163
+C2 Schub(-beta) auf v=1/beta: Nenner 1 - v b = 0 -> omega'=0, v'=Infinity
+C4 w = (k^2/6)/(om^2/2) mit k = v om: v^2/3 = v^2/3
+C6 p+ - p- = 0.5362793518 ; 1/gamma_L = 0.5362793518
+C6 w=-1 (M-Lesart) v1 = 11/10: v2 = {1.0301197}, rho = -0.06703491897 ; -(p+-p-)/8 = -0.06703491897
+C6 w=-1 (M-Lesart) v1 = 3/2: v2 = {1.1444356}, rho = -0.06703491897 ; -(p+-p-)/8 = -0.06703491897
+C6 w=-1 (M-Lesart) v1 = 3: v2 = {1.4169354}, rho = -0.06703491897 ; -(p+-p-)/8 = -0.06703491897
+C5 f=30 Hz: mu_max = 4.6422755*10^-21 eV (E = 1.24070*10^-13)
+C5 f=100 Hz: mu_max = 1.5474252*10^-20 eV (E = 4.13567*10^-13)
+C5 f=300 Hz: mu_max = 4.6422755*10^-20 eV (E = 1.24070*10^-12)
+C5 v-1 bei H0*hbar (1.4377e-33 eV), 100 Hz: 6.042*10^-42 (Series: 6.042*10^-42)
+
+Rueckgabewert beider Aufrufe: Null. Warnungen: Symbol::undefined2 (globales Symbol Ev im Hauptaufruf, ohne Folge fuer die Print-Werte);
+im ersten Aufruf blieben die Zeilen "C2 Schub v>1" (Reduce/ForAll unausgewertet) und "C6 w=-1" (leere Loesungsliste bei symbolischem v1) ohne Ergebnis; sie wurden durch die hier abgedruckten Zeilen ersetzt und separat ausgewertet. Die Zeilen der .wl-Datei entsprechen dem Endstand.
+Vergleich Python/Wolfram: mu_max 4.64228e-21 / 1.54743e-20 / 4.64228e-20 eV gleich; Schwelle u>1/v, Grenzwerte, dE/dv, dp/dv, Polarisationen 5/2/5, v'=1/v, B_k 1.143001, B_w 1.303132, rho(w=-1) = -0.0670349, 1/beta = 1.820149 gleich.

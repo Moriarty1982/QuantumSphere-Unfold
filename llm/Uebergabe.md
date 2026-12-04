@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 04.12.2026 · H412 (k640) · Claude-Thread „weitermachen“
+
+- **H412** (Vorab-Notiz `Vorab_H412.md` vor der Rechnung, Ordner `notes/research/gedankenexperiment_proben_2026_11_26/graviton_ueberlicht_h412/`, `Ergebnis_H412.md`): Was folgt im Bestand, wenn sich das Graviton mit v > c bewegt (Energie bei kaum Masse, negative Masse)? **Widerlegt.** Kinematik: v > c ⇔ m² < 0, E → 0 bei p → μ, negative Energie nur beobachterabhängig, keine rahmenunabhängige negative Masse. Das masselose Graviton ist unter allen sieben geprüften Frame-Abbildungen fest (lichtschnell); Bestandsgeschwindigkeiten 1,30–3,31 c entstehen nur mit von Hand gesetztem m² > 0 und sind durch GW170817 um 14–15 Größenordnungen ausgeschlossen (μ ≲ 1,5·10⁻²⁰ eV bei 100 Hz); Gas tachyonischer Gravitonen hat w ≥ ⅓. Python (k640) + Wolfram (k640b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen** (μ² < 0 wäre ein neuer Eintrag, nicht übernommen). Seed-Liste, Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (Stand v5-r13).
+- **Weggabel bei Marc:** (a) Strang ruhen lassen (Empfehlung); (b) Gravitonmasse ~H₀ als Erkundung; (c) Graviton als Doppelkopie des Photons.
+- Nächste Runde v5-r14 (enthält dann H412). Zuletzt vergeben H412, k640; nächste freie Nummern H413, k641.
+
 ## 03.12.2026 · Runde v5-r13 gebaut · Claude-Thread „weitermachen“
 
 - **Runde v5-r13** (H407–H411, Ladungsachse aus der Uhr, CT-003 auf ein Bit; Label `sec:v5-r13-charge-axis-clock`, Ordner `notes/research/v5_r13_ladungsachse_uhr/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`, CT-003 im Gegenterm-Register neu gefasst. Theoremlets v5-r13.1 H407 (widerlegt; Berichtigung zu H406: Q(e₇) = ½ + (i/3)·G₈), v5-r13.2 H408 (Erkundung), v5-r13.3 H409 (trägt teilweise; Achse e₈ aus Ladungserhaltung), v5-r13.4 H410 (trägt teilweise; Typ L aus S6), v5-r13.5 H411 (widerlegt; Berichtigung der H410-Bemerkung zur Massenordnung), v5-r13.6 CT-003 neu = „geladenes Lepton im Kern“ + Bilanz H409–H411. Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen. Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.

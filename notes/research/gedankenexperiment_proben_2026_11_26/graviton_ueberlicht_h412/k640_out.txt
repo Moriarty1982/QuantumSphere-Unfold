@@ -1,0 +1,305 @@
+k640 H412 Hauptrechnung (Python). Kein Urteil.
+Eingaben: beta_sym = 0.5494056, gamma_L = 1.8646998, x = beta^2 = 0.3018465
+Kontrolle beta = sqrt((gL-1)/(gL+1)) = 0.5494056
+Konvention F: p+ = 0.7681397, p- = 0.2318603, p+ - p- = 0.5362794, 1/gamma_L = 0.5362794
+
+====================================================================================================
+A. Kinematik: Spin-2-Feld mit Fierz-Pauli-Masse m^2 = -mu^2  (omega^2 = k^2 - mu^2)
+====================================================================================================
+A1 Dispersion: omega^2 = k^2 - mu^2;  v_g = d omega/dk = k/sqrt(k**2 - mu**2)  = k/omega
+A2 v_ph = omega/k = sqrt(k**2 - mu**2)/k ;  v_g * v_ph = 1 (= 1 exakt)
+A3 E(v) = mu/sqrt(v**2 - 1) ;  p(v) = mu*v/sqrt(v**2 - 1)
+   E^2 - p^2 = -mu**2  (= -mu^2, raumartiger Viererimpuls)
+   p/E = v  (= v)
+   Grenzwerte:
+   v -> 1+ : E -> oo , p -> oo
+   v -> oo : E -> 0 , p -> mu (Druck ohne Energie)
+A4 dE/dv = -mu*v/(v**2 - 1)**(3/2)  (<0);  dp/dv = -mu/(v**2 - 1)**(3/2)  (<0: negative traege Masse im Sinn dp/dv)
+   Vergleich subluminal, Masse m: dp/dv = gamma^3 m > 0.
+A5 E' = gamma_u (E - u p) = gamma_u E (1 - u v); E' = 0 bei u = [1/v] ; E' < 0 fuer u > 1/v (u < 1 verlangt v > 1)
+   v = 1.82015   : u_krit = 1/v = 0.5494056   (= beta_sym, Frame M)
+   v = 1.8647    : u_krit = 1/v = 0.5362794
+   v = 1.01      : u_krit = 1/v = 0.9900990
+   v = 2         : u_krit = 1/v = 0.5000000
+   v = 10        : u_krit = 1/v = 0.1000000
+   v = 1000      : u_krit = 1/v = 0.0010000
+   Energievorzeichen des Einzelquants ist rahmenabhaengig; E'^2 - p'^2 = -mu^2 bleibt invariant.
+A6 Instabilitaet: fuer k < mu ist omega^2 = k^2 - mu^2 < 0; Wachstumsrate Gamma(k) = sqrt(mu^2 - k^2), Maximum mu bei k = 0
+   k/mu = 0.00: Gamma/mu = 1.000000
+   k/mu = 0.50: Gamma/mu = 0.866025
+   k/mu = 0.90: Gamma/mu = 0.435890
+   k/mu = 0.99: Gamma/mu = 0.141067
+   k/mu = 1.00: Gamma/mu = 0.000000
+   Zeitskala 1/mu.
+A7 Vergleich negative Masse m < 0 mit m^2 > 0: omega^2 = k^2 + m^2 haengt nur von m^2 ab.
+   k =   0.1, m = -1.0: omega = 1.004988, v_g = k/omega = 0.099504 < 1, v_ph = 10.049876 > 1
+   k =   1.0, m = -1.0: omega = 1.414214, v_g = k/omega = 0.707107 < 1, v_ph = 1.414214 > 1
+   k =  10.0, m = -1.0: omega = 10.049876, v_g = k/omega = 0.995037 < 1, v_ph = 1.004988 > 1
+   => m < 0 (m^2 > 0) ist kinematisch von m > 0 nicht zu unterscheiden, v_g < 1. v > 1 heisst m^2 < 0, nicht m < 0.
+
+A8 Polarisationszahl (Rang der Fierz-Pauli-Bedingungen p^mu h_mu_nu = 0, Spur = 0 auf 10 Komponenten):
+   massiv m^2 = +1 (zeitartig)         : Rang 5, Nullraum-Dimension 5; Signatur der Norm h_mn h^mn auf dem Nullraum (+,-,0) = (5, 0, 0)
+   masselos m^2 = 0                    : Rang 5, Nullraum-Dimension 5; Signatur der Norm h_mn h^mn auf dem Nullraum (+,-,0) = (2, 0, 3); Eichbahn h = p xi + xi p (p.xi=0): Rang 3, Rest in TT 2.2e-16; physikalisch 5-3 = 2
+   tachyonisch m^2 = -1 (raumartig)    : Rang 5, Nullraum-Dimension 5; Signatur der Norm h_mn h^mn auf dem Nullraum (+,-,0) = (3, 2, 0)
+   Lesart (kleine Gruppe): massiv SO(3) -> Spin 2 -> 5; masselos ISO(2) -> Helizitaet +-2 -> 2;
+   tachyonisch (raumartiger Impuls): kleine Gruppe SO(2,1) nichtkompakt, 5 Komponenten, die Norm ist indefinit (siehe Signatur oben).
+
+====================================================================================================
+C(ii). Wirkung der Bestandsabbildungen auf (omega, k, m^2)
+====================================================================================================
+Konvention: Mode (omega, k) mit omega^2 = k^2 + m^2; v = v_g = k/omega (subluminal) bzw. dw/dk = k/omega (tachyonisch).
+Abbildungen (je mit Quelle im Katalog k640_katalog.md):
+  Z   : z -> iz (Drehung im Feldraum, kommutiert mit Lorentz, r07/r20.1): (omega,k,m^2) -> (omega,k,m^2); nur bilineare Invarianten wechseln das Vorzeichen.
+  H79 : Tachyonbild der Wirkung, Rapiditaet i*pi: (omega,k_z) -> (-omega,-k_z): v_g -> v_g, m^2 -> m^2 (Vorzeichen auf der Wirkung, kein Dispersionswechsel).
+  J_B : Rapiditaet i*pi/2 (M-T-Achse, r51), reell gelesen (der Faktor i faellt weg): (omega,k) -> (k,omega), m^2 -> -m^2, v -> 1/v.
+  B_k : H77 Lesart B bei festem k: omega^2 = k^2 - m^2, m^2 -> -m^2.
+  B_w : H77 Lesart B bei festem omega: k'^2 = omega^2 + m^2.
+  S_b : Schub (H170, H285) mit tanh(eta) = b: v -> (v + b)/(1 + v b); m^2 invariant; Lichtkegel fest.
+
+Tabelle C(ii): Bild von v_g (und m^2 bei k = 1) je Abbildung und Eingangsgeschwindigkeit
+Eingang v            m^2 |           Z            |          H79           |          J_B           |          B_k           |          B_w           |         S_beta         |        S_-beta        
+0.3              10.1111 | v'= 0.30000 m2'= 10.1111 | v'= 0.30000 m2'= 10.1111 | v'= 3.33333 m2'=-10.1111 |       evaneszent       | v'= 1.38203 m2'=-10.1111 | v'= 0.72922 m2'= 10.1111 | v'=-0.29863 m2'= 10.1111
+beta_sym          2.3129 | v'= 0.54941 m2'=  2.3129 | v'= 0.54941 m2'=  2.3129 | v'= 1.82015 m2'= -2.3129 |       evaneszent       | v'= 1.30313 m2'= -2.3129 | v'= 0.84404 m2'=  2.3129 | v'= 0.00000 m2'=  2.3129
+0.9               0.2346 | v'= 0.90000 m2'=  0.2346 | v'= 0.90000 m2'=  0.2346 | v'= 1.11111 m2'= -0.2346 | v'= 1.14300 m2'= -0.2346 | v'= 1.09087 m2'= -0.2346 | v'= 0.96985 m2'=  0.2346 | v'= 0.69351 m2'=  0.2346
+1 (masselos)      0.0000 | v'= 1.00000 m2'=  0.0000 | v'= 1.00000 m2'=  0.0000 | v'= 1.00000 m2'= -0.0000 | v'= 1.00000 m2'= -0.0000 | v'= 1.00000 m2'= -0.0000 | v'= 1.00000 m2'=  0.0000 | v'= 1.00000 m2'=  0.0000
+1.2              -0.3056 | v'= 1.20000 m2'= -0.3056 | v'= 1.20000 m2'= -0.3056 | v'= 0.83333 m2'=  0.3056 | v'= 0.87519 m2'=  0.3056 | v'= 0.74833 m2'=  0.3056 | v'= 1.05431 m2'= -0.3056 | v'= 1.90951 m2'= -0.3056
+1/beta_sym       -0.6982 | v'= 1.82015 m2'= -0.6982 | v'= 1.82015 m2'= -0.6982 | v'= 0.54941 m2'=  0.6982 | v'= 0.76738 m2'=  0.6982 |       evaneszent       | v'= 1.18478 m2'= -0.6982 | v'=     inf m2'= -0.6982
+gamma_L          -0.7124 | v'= 1.86470 m2'= -0.7124 | v'= 1.86470 m2'= -0.7124 | v'= 0.53628 m2'=  0.7124 | v'= 0.76418 m2'=  0.7124 |       evaneszent       | v'= 1.19246 m2'= -0.7124 | v'=-53.73699 m2'= -0.7124
+Hinweis: v' = k'/omega' des Bildimpulses (omega',k'); fuer den Schub ist das gleich (v+b)/(1+vb) (Kontrolle unten). S_-beta bei v = 1/beta_sym: omega' = 0 (Schwellenrahmen, A5).
+
+Kontrolle Geschwindigkeitsaddition S_b: (v+b)/(1+vb) gegen k'/omega' (b = beta_sym):
+  v =  0.30000: k'/omega' = 0.7292151, (v+b)/(1+vb) = 0.7292151
+  v =  0.54941: k'/omega' = 0.8440405, (v+b)/(1+vb) = 0.8440405
+  v =  0.90000: k'/omega' = 0.9698491, (v+b)/(1+vb) = 0.9698491
+  v =  1.00000: k'/omega' = 1.0000000, (v+b)/(1+vb) = 1.0000000
+  v =  1.20000: k'/omega' = 1.0543118, (v+b)/(1+vb) = 1.0543118
+  v =  1.82015: k'/omega' = 1.1847773, (v+b)/(1+vb) = 1.1847773
+  v =  1.86470: k'/omega' = 1.1924591, (v+b)/(1+vb) = 1.1924591
+
+Lichtkegel: masseloses Graviton (v = 1, m^2 = 0) unter allen Abbildungen:
+  Z       : v' = 1.000000000000, m^2' = 0.000e+00  -> fest
+  H79     : v' = 1.000000000000, m^2' = 0.000e+00  -> fest
+  J_B     : v' = 1.000000000000, m^2' = -0.000e+00  -> fest
+  B_k     : v' = 1.000000000000, m^2' = -0.000e+00  -> fest
+  B_w     : v' = 1.000000000000, m^2' = -0.000e+00  -> fest
+  S_beta  : v' = 1.000000000000, m^2' = 0.000e+00  -> fest
+  S_-beta : v' = 1.000000000000, m^2' = 0.000e+00  -> fest
+
+Schub-Bahn der Eckpunkte der Hoehenlinie (b = tanh eta = beta_sym), Koordinate t als Geschwindigkeit gelesen:
+  R         t = 0          -> 0.5494056
+  M         t = 0.549406   -> 0.8440405
+  P         t = 1          -> 1.0000000
+  T         t = 1.82015    -> 1.1847773
+  Gegenpol  t = inf        -> 1.8201489
+  Der Schub mit b = beta_sym bildet den Gegenpol (v = infinity, Schwelle) auf 1/beta_sym = 1.8201489 ab und R auf M; P bleibt fest.
+  Hoehenlinie M <-> T: t -> 1/t: beta_sym -> 1.8201489; t -> -1/t: -1.8201489
+
+Schub-Invarianz der Ueberlichtigkeit: (v+b)/(1+vb) > 1  <=>  v > 1 (fuer |b| < 1). Kein Schub macht aus v < 1 ein v > 1.
+  v =  0.50: b = +-0.99 -> 0.996656 / -0.970297
+  v =  0.90: b = +-0.99 -> 0.999471 / -0.825688
+  v =  0.99: b = +-0.99 -> 0.999949 / 0.000000
+  v =  1.00: b = +-0.99 -> 1.000000 / 1.000000
+  v =  1.01: b = +-0.99 -> 1.000050 / 200.000000
+  v =  2.00: b = +-0.99 -> 1.003356 / -1.030612
+
+Bestandsgeschwindigkeiten > 1, die aus Abbildungen oder Frame-Zahlen entstehen (ohne neue Zahl):
+  1/beta_sym (J_B von v=beta; Schub(beta) von Schwelle; T-Frame)    : v = 1.8201489, v-1 = 8.2015e-01
+  gamma_L (q aus H78: Querlicht)                                    : v = 1.8646998, v-1 = 8.6470e-01
+  1/beta_sym^2 (T-Lage in b/a = v^2, H344)                          : v = 3.3129420, v-1 = 2.3129e+00
+  sqrt(gamma_L)                                                     : v = 1.3655401, v-1 = 3.6554e-01
+  B_w von v=beta: sqrt(2 - beta^2)                                  : v = 1.3031322, v-1 = 3.0313e-01
+  B_k: fuer v < 1/sqrt(2) = 0.7071 ist das Bild evaneszent (k < m, Rate sqrt(m^2-k^2)); v = beta_sym = 0.5494 ist evaneszent.
+  B_k fuer 1/sqrt2 < v < 1: 1/v'^2 = 2 - 1/v^2 (Beispiel v = 0.9 -> v' = 1.143001).
+  Der Eingang v < 1 braucht ein massives Graviton m^2 > 0 mit gegebenem Wert; dieser Eingang steht im Bestand nirgends (nur Vergleichsmodell, gesetzt).
+
+====================================================================================================
+C(iii, iv). Gas tachyonischer Gravitonen: rho, P, w
+====================================================================================================
+Modell: ebene Wellen, zeitlich und isotrop gemittelt, Amplitude A = 1 je Mode (wie H72/H73: Gewichte multiplizieren den Energie-Impuls-Tensor).
+Einzelmode (skalarartiger Beitrag je Polarisation; die 5 Polarisationen haben denselben kinematischen Faktor):
+  rho1 = A^2 omega^2/2,  P1 = A^2 k^2/6 (isotrop gemittelt),  w = k^2/(3 omega^2) = v^2/3  (omega^2 = k^2 - mu^2)
+  Variante gleiche Teilchenzahl n: rho = n omega, P = n k^2/(3 omega) -> dasselbe w = v^2/3 je Schale.
+  Konvention F: Gewicht Materie p+ = 0.7681397, Tachyon p- = 0.2318603; F3: Energie der Mode mit Phase -1 hat das Vorzeichen minus.
+
+C1 Einzelschale (mu = A = 1):
+           v         rho1           P1    w=P/rho      v^2/3
+      1.0001  2.49988e+03  8.33458e+02     0.3334     0.3334
+        1.01  2.48756e+01  8.45854e+00    0.34003    0.34003
+      1.8201  2.16175e-01  2.38725e-01     1.1043     1.1043
+      1.8647  2.01849e-01  2.33950e-01      1.159      1.159
+      3.3129  5.01238e-02  1.83375e-01     3.6584     3.6584
+          10  5.05051e-03  1.68350e-01     33.333     33.333
+        1000  5.00001e-07  1.66667e-01 3.3333e+05 3.3333e+05
+         inf  0.00000e+00  1.66667e-01        inf        inf
+  Schwelle v -> oo: rho1 -> 0, P1 -> 1/6: Druck ohne Energie (w -> +oo); jede Schale hat w = v^2/3 > 1/3, nie -1.
+
+C2 Einzelschale, gelesen in M und in T (F3: Vorzeichen minus im T-Bild), Konvention-F-Gewichte:
+  M-Lesart  : T_ges = p+ T_M(v) + p- (-T_M(v)) = (p+ - p-) T_M(v): Faktor 0.5362794 = 1/gamma_L, rho > 0, w = v^2/3 unveraendert.
+  T-Lesart  : Gewichte vertauscht (H73 nachtraeglich): T_ges = (p- - p+) T_M(v): Faktor -0.5362794, rho < 0, w = v^2/3 unveraendert (negatives rho, positives P/rho).
+  v = 1.82015: M-Lesart rho = 0.11593, P = 0.12802, w = 1.10431; T-Lesart rho = -0.11593, P = -0.12802, w = 1.10431
+  v = 1.86470: M-Lesart rho = 0.10825, P = 0.12546, w = 1.15904; T-Lesart rho = -0.10825, P = -0.12546, w = 1.15904
+
+C3 Verteilung gleichverteilt in der Rapiditaet theta (v = coth theta, omega = mu sinh theta, k = mu cosh theta), theta in (0, Theta]:
+  rho = int sinh^2/2, P = int cosh^2/6 (A = 1, dtheta):
+   Theta            rho              P          w   v(Theta)
+    0.10   1.670003e-04   1.672233e-02  100.13354   10.03331
+    0.50   2.190015e-02   9.063338e-02    4.13848    2.16395
+    1.00   2.033576e-01   2.344525e-01    1.15291    1.31304
+    2.00   2.911240e+00   1.303747e+00    0.44783    1.03731
+    5.00   1.375404e+03   4.593014e+02    0.33394    1.00009
+   10.00   3.032282e+07   1.010761e+07    0.33333    1.00000
+  Theta -> oo: w -> 1/3 von oben; Theta -> 0 (nahe der Schwelle): w -> +oo. Nie unter 1/3.
+
+C4 Boltzmann-artige Verteilung (f = exp(-omega/T), k >= mu, d^3k/(2pi)^2... Faktor 1/(2 pi^2) gekuerzt), T in Einheiten mu:
+  (Bose-Verteilung 1/(e^{omega/T}-1) ist infrarot logarithmisch divergent bei omega -> 0 und hier nicht verwendbar.)
+    T/mu            rho              P          w
+    0.10   2.112717e-03   3.436206e-02   16.26439
+    0.50   4.655786e-01   3.525362e-01    0.75720
+    1.00   6.430481e+00   2.656448e+00    0.41310
+    3.00   4.903434e+02   1.667646e+02    0.34010
+   10.00   6.004972e+04   2.005040e+04    0.33390
+  100.00   6.000050e+08   2.000050e+08    0.33334
+  w >= 1/3 in allen Faellen; fuer T >> mu -> 1/3 (Strahlung), fuer T << mu groesser.
+
+C5 Zwei Schalen mit Konvention-F-Gewichten: Schale 1 (Geschwindigkeit v1) in M mit Gewicht p+, Schale 2 (v2) im T-Bild mit Gewicht p- und F3-Vorzeichen minus:
+  rho = p+ rho1 - p- rho2, P = p+ P1 - p- P2; w = P/rho. (H72: Lambda-artig verlangt beide Normvorzeichen und zwei Schalen.)
+  M-Lesart (p+ auf Schale 1, p- auf Schale 2):  w(v1, v2) und Vorzeichen rho
+  v1 \ v2                       1/beta               gamma_L              1/beta^2          oo(Schwelle)
+  1/beta              w=   1.1043 rho+      w=   1.0828 rho+      w=   0.9121 rho+      w=   0.8716 rho+
+  gamma_L             w=   1.1852 rho+      w=   1.1590 rho+      w=   0.9565 rho+      w=   0.9098 rho+
+  1/beta^2            w=  -7.3576 rho-      w= -10.4358 rho-      w=   3.6585 rho+      w=   2.6548 rho+
+  oo(Schwelle)        w=  -1.4499 rho-      w=  -1.5765 rho-      w=  -7.3576 rho-       rho=0 (P=0.089)
+  T-Lesart (Gewichte vertauscht: p- auf Schale 1, p+ auf Schale 2):
+  v1 \ v2                       1/beta               gamma_L              1/beta^2          oo(Schwelle)
+  1/beta              w=   1.1043 rho-      w=   1.1852 rho-      w=  -7.3576 rho+      w=  -1.4499 rho+
+  gamma_L             w=   1.0828 rho-      w=   1.1590 rho-      w= -10.4358 rho+      w=  -1.5765 rho+
+  1/beta^2            w=   0.9121 rho-      w=   0.9565 rho-      w=   3.6585 rho-      w=  -7.3576 rho+
+  oo(Schwelle)        w=   0.8716 rho-      w=   0.9098 rho-      w=   2.6548 rho-      rho=0 (P=-0.089)
+
+C6 Bedingung w = -1 (rho + P = 0): p+ (rho1+P1) = p- (rho2+P2), mit (rho+P) ~ (3+v^2)/(v^2-1) =: g(v), g: (1,oo) -> (oo,1), monoton fallend.
+  M-Lesart: g(v2)/g(v1) = p+/p- = 1/x = 3.31294. Zu jedem v1 gibt es hoechstens ein v2 (v2 < v1): ein freier Parameter bleibt.
+  T-Lesart: g(v2)/g(v1) = x = 0.30185 (verlangt g(v1) >= 1/x = 3.31294, also v1 <= 1.65209).
+            v1    v2 (M-Lesart)        rho    v2 (T-Lesart)        rho
+        1/beta         1.223670 -6.7035e-02              nan        nan
+       gamma_L         1.233699 -6.7035e-02              nan        nan
+           1.1         1.030120 -6.7035e-02         1.338609 6.7035e-02
+           1.5         1.144436 -6.7035e-02         3.992369 6.7035e-02
+             3         1.416935 -6.7035e-02              nan        nan
+            oo         1.652089 -6.7035e-02              nan        nan
+  Analytisch: bei w = -1 gilt rho = (1/8)[p+ (g1-1) - p- (g2-1)] = -(p+ - p-)/8 = -1/(8 gamma_L) (M-Lesart), +1/(8 gamma_L) (T-Lesart), in Einheiten A^2 mu^2,
+  unabhaengig von v1: numerisch -0.067034 gegen -1/(8 gamma_L) = -0.067035.
+  Das Vorzeichen von rho_Lambda folgt der Lesart (M: rho < 0, P > 0; T: rho > 0, P < 0); die Hoehe hat den Faktor 1/(8 gamma_L) bei gleicher Amplitude A beider Schalen,
+  aber A^2 mu^2 und das Paar (v1, v2) sind frei. Eine bestimmte Groesse ohne freien Parameter entsteht nicht.
+
+C7 Rahmenabhaengigkeit der Energie:
+  Einzelquant: E' = gamma_u E (1 - u v): negativ fuer u > 1/v. Anteil der Richtungen mit E' < 0 im isotropen Gas: (1 - 1/(u v))/2 fuer u v > 1.
+           v        u   Anteil E<0
+     1.82015  0.30000     0.000000
+     1.82015  0.54941     0.000000
+     1.82015  0.80000     0.156621
+     1.82015  0.95000     0.210839
+     1.86470  0.30000     0.000000
+     1.86470  0.54941     0.011946
+     1.86470  0.80000     0.164825
+     1.86470  0.95000     0.217748
+     3.00000  0.30000     0.000000
+     3.00000  0.54941     0.196642
+     3.00000  0.80000     0.291667
+     3.00000  0.95000     0.324561
+   100.00000  0.30000     0.483333
+   100.00000  0.54941     0.490899
+   100.00000  0.80000     0.493750
+   100.00000  0.95000     0.494737
+  Isotropes Gas, gelesen im bewegten Rahmen u < 1: rho' = gamma_u^2 (rho + u^2 P) = gamma_u^2 rho (1 + u^2 w); Vorzeichen von rho' = Vorzeichen von rho, solange w > -1/u^2.
+  w =  0.33333: 1 + u^2 w > 0 fuer alle u < 1: True
+  w =  1.10431: 1 + u^2 w > 0 fuer alle u < 1: True
+  w = -1.00000: 1 + u^2 w > 0 fuer alle u < 1: True
+  => Das Vorzeichen von rho des Gases ist unter allen u < 1 invariant, wenn w > -1. Bei w = -1 ist rho' = rho (Lorentz-invariant).
+  Negatives rho entsteht im Bestand nur ueber die F3-Vorzeichenkonvention des T-Bildes (Lesart), nicht aus der Kinematik der Mode.
+
+====================================================================================================
+C(v). GW170817: -3e-15 < v - 1 < 7e-16
+====================================================================================================
+Exakt: omega^2 = k^2 - mu^2 -> v_g = k/omega = sqrt(1 + mu^2/E^2) mit E = hbar omega (beobachtete Frequenz).
+       v - 1 = sqrt(1 + mu^2/E^2) - 1 ; obere Schranke delta+ = 7e-16 -> mu_max = E sqrt((1+delta)^2 - 1).
+       Aufgabenformel v = 1/sqrt(1 - mu^2/E^2) entspricht 1/v_ph mit E = hbar k; Kontrolle unten (Unterschied relativ ~1e-15).
+       Untere Schranke -3e-15 trifft Tachyonen nicht (v > 1 immer).
+
+  f [Hz]         E [eV]      mu_max [eV]   mu_max(E=hbar k)    rel. Abw.   v-1 bei mu_max   1/mu_max [s]      [Jahre]
+      30     1.2407e-13      4.64228e-21        4.64228e-21      7.0e-16          7.0e-16      1.4179e+5    0.0044929
+     100    4.13567e-13      1.54743e-20        1.54743e-20      7.0e-16          7.0e-16        42536.0    0.0013479
+     300     1.2407e-12      4.64228e-20        4.64228e-20      7.0e-16          7.0e-16        14179.0   0.00044929
+  Naeherung mu_max ~ E sqrt(2 delta) =  1.54743e-20 eV bei 100 Hz (gleich dem exakten Wert auf ~1e-15 relativ).
+
+Bestandsgeschwindigkeiten (aus C(ii) und Frame-Zahlen): v - 1 und Verhaeltnis zur oberen Schranke; benoetigtes mu bei f = 100 Hz:
+Bestandsgeschwindigkeit                                           v        v-1   (v-1)/7e-16  Ordn.    mu bei 100Hz [eV]   mu/mu_max  ausgeschl.
+1/beta_sym (J_B, Schub(beta)(oo), T-Frame)                 1.820149     0.8201      1.17e+15   15.1             6.29e-13     4.06e+7          ja
+gamma_L                                                      1.8647     0.8647      1.24e+15   15.1            6.509e-13     4.21e+7          ja
+1/beta_sym^2                                               3.312942      2.313       3.3e+15   15.5            1.306e-12     8.44e+7          ja
+sqrt(gamma_L)                                               1.36554     0.3655      5.22e+14   14.7            3.846e-13     2.49e+7          ja
+sqrt(2 - beta^2) (B_w von v = beta)                        1.303132     0.3031      4.33e+14   14.6            3.456e-13     2.23e+7          ja
+B_k von v = 0.9 (Beispiel)                                 1.143001      0.143      2.04e+14   14.3            2.289e-13     1.48e+7          ja
+  Kein Bestandsbild einer Abbildung liefert v - 1 unter 7e-16; jedes liegt 14 bis 16 Groessenordnungen darueber.
+
+Bestandsmassen-Skalen als Gravitonmasse mu (Skalen von aussen oder Frame-Zahlen):
+Skala                                                         mu [eV]   v-1 bei 30 Hz       100 Hz       300 Hz   GW170817   1/mu [Jahre]   mu/mu_max(100)
+H0 (67,4 km/s/Mpc)                                          1.438e-33        6.89e-41          0.0          0.0    erlaubt      1.451e+10         9.29e-14
+sqrt(Lambda) (Lambda = 1.1056e-52 /m^2, gemessen)           2.075e-33        1.38e-40          0.0          0.0    erlaubt      1.005e+10         1.34e-13
+H0 * beta_sym                                               7.899e-34         2.3e-41          0.0          0.0    erlaubt      2.641e+10          5.1e-14
+H0 * sqrt(1 - beta^2) (Omega_Lambda = 1 - beta^2)           1.201e-33        4.59e-41          0.0          0.0    erlaubt      1.736e+10         7.76e-14
+mu_max(100 Hz)                                              1.547e-20        7.78e-15      7.0e-16     7.78e-17 ausgeschl.       0.001348              1.0
+Planck-Masse                                                1.221e+28        9.84e+40     2.95e+40     9.84e+39 ausgeschl.      1.708e-51         7.89e+47
+
+H0 = 2.18429e-18 /s, hbar H0 = 1.4377e-33 eV (Hubble-Zeit 1/H0 = 14.51 Gyr).
+Instabilitaet fuer k < mu: Zeitskala 1/mu. Bei mu = mu_max (100 Hz):  4.254e+4 s = 11.82 h; bei mu = H0:  1.451e+10 Jahre (Hubble-Zeit). Die Moden mit k < mu haben Wellenlaenge > 2 pi / mu:
+   lambda_c = 2 pi hbar c / mu: mu_max -> 8.012e+13 m, mu = H0 -> 8.624e+26 m (91.15 Gly)
+
+====================================================================================================
+D. Tabelle: Pruefpunkt x (Ergebnis | aus Bestand oder gesetzt | GW170817 ok?)
+====================================================================================================
+* (i) Kinematik v > 1
+    Ergebnis      : m^2 = -mu^2 (nicht m < 0); v_g = k/omega > 1, v_ph = omega/k < 1, v_g v_ph = 1; E = mu/sqrt(v^2-1), p = mu v/sqrt(v^2-1); v -> 1+: E,p -> oo; v -> oo: E -> 0, p -> mu; dE/dv, dp/dv < 0
+    Bestand/gesetzt: Standardkinematik, exakt; Spin-2: 5 Komponenten, aber raumartiger Impuls (Norm indefinit); mu^2 < 0 ist im Bestand nirgends gegeben (neue Setzung)
+    GW170817      : ja, wenn mu <= mu_max (1.5e-20 eV bei 100 Hz)
+* (i) Rahmen mit E' < 0
+    Ergebnis      : Einzelquant: u > 1/v (u < 1); fuer v = 1/beta_sym genau u > beta_sym; isotropes Gas: rho' = gamma_u^2 rho (1+u^2 w) behaelt sein Vorzeichen
+    Bestand/gesetzt: Kinematik; Vorzeichen des Gases ueber F3-Konvention gesetzt (Lesart)
+    GW170817      : unabhaengig von mu
+* (i) Instabilitaet
+    Ergebnis      : Rate sqrt(mu^2 - k^2) fuer k < mu, Zeitskala 1/mu; mu_max -> 1/mu = 4.3e4 s; mu = H0 -> 14.5 Gyr
+    Bestand/gesetzt: Standardfeldtheorie; Bestand: tachyonische Moden mit k < m schon in H71/H76 als instabil benannt
+    GW170817      : mu = mu_max: Instabilitaet nach Stunden (nur Moden mit k < mu_max, Wellenlaenge > 8e13 m); mu = H0: Hubble-Zeit
+* (ii) Abbildungen auf (omega,k,m^2)
+    Ergebnis      : Z (z -> iz), H79 (i pi): v, m^2 unveraendert; J_B (i pi/2): v -> 1/v, m^2 -> -m^2; H77 B: m^2 -> -m^2 (v' bei festem k bzw. omega: 1/v'^2 = 2 - 1/v^2 bzw. v'^2 = 2 - v^2); Schub: v -> (v+b)/(1+vb), Lichtkegel fest, v<1 bleibt <1
+    Bestand/gesetzt: Abbildungen aus dem Bestand (hergeleitet bzw. Lesart); Eingang m^2 > 0 (massives Graviton) steht im Bestand nicht (gesetzt)
+    GW170817      : alle Bildgeschwindigkeiten > 1 (1.30, 1.365, 1.820, 1.865, 3.31) sind um 14-16 Groessenordnungen ausgeschlossen
+* (ii) masseloses Graviton
+    Ergebnis      : v = 1, m^2 = 0 ist unter Z, H79, J_B, H77 B, Schub (beide Vorzeichen) fest
+    Bestand/gesetzt: hergeleitet (Lichtkegel = Fixpunkt)
+    GW170817      : ja (v = 1)
+* (iii) rahmenunabhaengige negative Masse/Energie
+    Ergebnis      : Einzelmode: E-Vorzeichen rahmenabhaengig; isotropes Gas: Vorzeichen rho invariant fuer w > -1; rho < 0 nur ueber F3 (T-Lesart); dp/dv < 0 (kinematisch, rahmenunabhaengig, aber keine negative Energie)
+    Bestand/gesetzt: F3-Vorzeichen: Lesart/gesetzt; H78/H79: keine unabhaengigen T-Quanten
+    GW170817      : unabhaengig von mu (Vorzeichen)
+* (iv) Gas, w
+    Ergebnis      : Einzelschale w = v^2/3 > 1/3 (Schwelle: w -> oo, Druck ohne Energie); gleichverteilt in Rapiditaet und Boltzmann: w >= 1/3; M- und T-Lesart gleiches w, rho_M > 0, rho_T < 0 mit Faktor 1/gamma_L
+    Bestand/gesetzt: hergeleitet (Kinematik); Gewichte aus Konvention F
+    GW170817      : unabhaengig von mu
+* (iv) Lambda-artig (w = -1)
+    Ergebnis      : nur mit zwei Schalen und Vorzeichen +/- (H72); zu jedem v1 ein v2, ein freier Parameter bleibt; bei w = -1 ist rho = -+1/(8 gamma_L) A^2 mu^2 unabhaengig von v1 (M: rho<0, T: rho>0), A^2 mu^2 und v1 frei; Bestandspaare (1/beta, gamma_L, 1/beta^2, Schwelle) ergeben w(Paar) siehe C5, keines -1
+    Bestand/gesetzt: nicht festgelegt (Hoehe und Paar frei); keine bestimmte Groesse
+    GW170817      : unabhaengig von mu
+* (v) Schranke mu_max
+    Ergebnis      : 30 Hz: 4.64e-21 eV; 100 Hz: 1.55e-20 eV; 300 Hz: 4.64e-20 eV
+    Bestand/gesetzt: Daten (gemessene Eingabe); Bestand gibt keine Gravitonmasse
+    GW170817      : per Konstruktion
+* (v) Bestandsgeschwindigkeiten
+    Ergebnis      : 1.30 ... 3.31 alle ausgeschlossen (v-1 ~ 0.3-2.3 gegen 7e-16)
+    Bestand/gesetzt: aus Abbildungen/Frame-Zahlen
+    GW170817      : nein (14-16 Groessenordnungen)
+* (v) Bestandsmassen-Skalen
+    Ergebnis      : H0 (1.4e-33 eV), sqrt(Lambda) (2.1e-33), H0*beta (7.9e-34): v-1 ~ 1e-42 erlaubt; Planck-Masse ausgeschlossen
+    Bestand/gesetzt: H0 und Lambda gemessen (Eingabe); Omega_m = beta^2 liefert H0*sqrt(1-beta^2)
+    GW170817      : H0-Skalen ja; Planck nein
+
+Ende k640.
