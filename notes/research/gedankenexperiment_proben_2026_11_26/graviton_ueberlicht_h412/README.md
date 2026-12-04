@@ -1,6 +1,6 @@
 # H412 Gravitonen mit v > c (Graviton überlichtschnell): Rechenordner
 
-Stand 03.12.2026, **Urteil: **widerlegt** (`Ergebnis_H412.md`). Der Bestand liefert kein überlichtschnelles Graviton; Bestandsgeschwindigkeiten sind durch GW170817 ausgeschlossen, negative Masse entsteht nicht.
+Stand 04.12.2026: **Urteil widerlegt** (`Ergebnis_H412.md`). Der Bestand liefert kein überlichtschnelles Graviton; Bestandsgeschwindigkeiten sind durch GW170817 ausgeschlossen, negative Masse entsteht nicht.
 
 | Datei | Inhalt |
 |---|---|
