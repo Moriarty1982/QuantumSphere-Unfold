@@ -14,6 +14,7 @@ FROZEN_V560 = "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d"
 FROZEN_V570 = "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e"
 FROZEN_V580 = "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca"
 FROZEN_V590 = "807dc206cf24237f6d9f42b432667fbf1d11fb0bbbcd21d99c4f9e7fb027d8d1"
+FROZEN_V5100 = "d081408fe6d4397839f5aae145783cf4193bb606b890dbafc5a2d8d1e4c6bb5c"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -235,7 +236,6 @@ class RegisterV590(unittest.TestCase):
         self.assertEqual(pr.FROZEN["v5.9.0"], FROZEN_V590)
         self.assertEqual(pr.check_frozen(self.new), FROZEN_V590)
         self.assertEqual(pr.check_frozen(self.old), FROZEN_V580)
-        self.assertEqual(pr.LATEST, "v5.9.0")
         self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
         self.assertEqual((self.new["round"], self.new["published"]), ("v5-r05", "2026-12-02"))
         self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
@@ -274,6 +274,67 @@ class RegisterV590(unittest.TestCase):
         ok = pr.compare_measurement(request("Full-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO"),
                                             version="v5.9.0"))
         self.assertEqual((ok["result"]["verdict"], ok["result"]["register"]["version"]), ("compatible", "v5.9.0"))
+
+
+class RegisterV5100(unittest.TestCase):
+    """Register v5-r18 (v5.10.0): every row and dependency row of v5.9.0 unchanged in value; earlier registers stay frozen."""
+
+    def setUp(self):
+        self.old = pr.load_register("v5.9.0")
+        self.new = pr.load_register("v5.10.0")
+
+    def test_frozen_and_successor(self):
+        self.assertEqual(pr.FROZEN["v5.10.0"], FROZEN_V5100)
+        self.assertEqual(pr.check_frozen(self.new), FROZEN_V5100)
+        self.assertEqual(pr.check_frozen(self.old), FROZEN_V590)
+        self.assertEqual(pr.check_frozen(pr.load_register("v5.8.0")), FROZEN_V580)
+        self.assertEqual(pr.check_frozen(pr.load_register("v5.7.0")), FROZEN_V570)
+        self.assertEqual(pr.check_frozen(pr.load_register("v5.6.0")), FROZEN_V560)
+        self.assertEqual(pr.LATEST, "v5.10.0")
+        self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
+        self.assertEqual((self.new["round"], self.new["published"]), ("v5-r18", "2026-12-04"))
+        self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
+                         ("v5.9.0", self.old["doi"]))
+
+    def test_versions_sort_numerically(self):
+        order = list(pr.REGISTERS)
+        key = lambda version: tuple(int(part) for part in version.lstrip("v").split("."))
+        self.assertEqual(order, sorted(order, key=key))
+        self.assertGreater(key("v5.10.0"), key("v5.9.0"))
+        self.assertLess("v5.10.0", "v5.9.0")  # plain string order is wrong, so no code may use it
+
+    def test_every_row_of_v590_unchanged(self):
+        old = {e["id"]: e for e in self.old["entries"]}
+        self.assertEqual([e["id"] for e in self.new["entries"]], [e["id"] for e in self.old["entries"]])
+        self.assertEqual(len(self.new["entries"]), 27)
+        for entry in self.new["entries"]:
+            self.assertEqual(entry["change"], "unchanged")
+            self.assertEqual(entry, old[entry["id"]])
+        self.assertEqual(self.new["dependencies"], self.old["dependencies"])
+        self.assertEqual(self.new["withdrawn"], [])
+
+    def test_descriptive_changes_move_no_value(self):
+        changes = self.new["changes"]
+        self.assertEqual(len(changes), 8)
+        self.assertTrue(all(c["values_change"] is False and c["reason"] == "model progress" for c in changes))
+        ordering = next(c for c in changes if "H227-ordering" in c["row"])
+        self.assertIn("N-hat real (H357)", ordering["in_v5_10_0"])
+        whats = [item["what"] for item in self.new["not_registered"]]
+        for tag in ("H333", "H325", "H347", "H358", "H417", "H412"):
+            self.assertTrue(any(tag in w for w in whats), tag)
+        self.assertEqual(self.new["model_state"][-1]["input"], "seed list (7 numbers, 2 bits, 9 structural settings)")
+        self.assertEqual(len(self.new["model_state"]), len(self.old["model_state"]) + 1)
+
+    def test_qam_record_v5100(self):
+        path = pr.DATA / "register_v5_10_0.qam"
+        _, _, _, errors = verify(str(path))
+        self.assertEqual(errors, [])
+        self.assertEqual(path.read_text(encoding="utf-8"), pr.qam_record(self.new)[0])
+
+    def test_compare_against_v5100(self):
+        ok = pr.compare_measurement(request("Full-s12", value("sin2_theta12", "0.3040", "0.003", source="JUNO"),
+                                            version="v5.10.0"))
+        self.assertEqual((ok["result"]["verdict"], ok["result"]["register"]["version"]), ("compatible", "v5.10.0"))
 
 
 class Comparison(unittest.TestCase):
