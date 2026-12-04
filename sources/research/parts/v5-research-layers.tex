@@ -4486,3 +4486,168 @@ The layer does not imply exact finite \(C5\) zero closure, exact all-readout ter
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 \clearpage
 % ============================================================================
+\clearpage
+% ============================================================================
+\section*{v5-r16 Source-Only: Self-Stabilisation Refuted, Seed Landscape, Seed as Initial Condition (H416, H417)}
+\addcontentsline{toc}{section}{v5-r16 Source-Only: Self-Stabilisation Refuted, Seed Landscape, Seed as Initial Condition (H416, H417)}
+\label{sec:v5-r16-stability-landscape}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r15 left the seed list at \(7\) numbers, \(2\) bits, \(9\) structural settings.  On 4 December 2026 two further tests were run, each with an advance note committed before the computation.
+H416 asks whether the system stabilises itself and whether a stability principle fixes several seed entries at once; it is refuted.  H417 asks whether the seed is one of many possible initial configurations; it holds partly.
+Both results are recorded as they stand; the layer adds a short classification, ``seed as initial condition: no inner selection of the bits'', which states only what the two result notes say.
+No new data enter; no row of the register moves; the seed list stays at \(7\) numbers, \(2\) bits, \(9\) settings; OP1 to OP5 stay open.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r16 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.
+
+The notation and inputs of v5-r09 to v5-r15 are used throughout; the layer introduces no new input.
+
+\subsection*{v5-r16 strand self-stabilisation (H416)}
+\label{subsec:v5-r16-strand-1}
+
+\paragraph{Theoremlet v5-r16.1 (H416, k644 in Python, k644b in Wolfram; advance note 9777145).  Refuted.}
+The flow of the stock preserves every norm, the seed state is neutrally stable and no attractor.  Three dampings with a sign fixed by the stock (closure F1, energy from S6 as F2, current defect from S10 as F3) never choose the data at Z2, S4, the S11 branch or B2; only F1 chooses at S4, but (G), against the data.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Dynamics of the stock (not blind, exact).  \(G\) has on \(\mathbb S\) the eigenvalues \(\pm3i/2\) (once each, kernel) and \(\pm i/2\) (seven times each, directions), characteristic polynomial \((1+4x^2)^7(9+4x^2)/65536\).  \(D_\theta+cG\) is real antisymmetric for every tested \(\theta\) and \(c=\pm1\) (Python \(\max|\mathrm{Re}|\le2\cdot10^{-15}\); Wolfram exact).  The linearisation at the seed state (kernel \(45^\circ\), \(U_k\) at \(\pi/12\), positions (N) and (G)) has only multipliers of modulus \(1\) (deviation \(\le4\cdot10^{-11}\)).  A perturbation circles and does not decay; ``self-stabilising'' in the sense of an attractor needs a damping, and a damping is not in the stock.
+\item[(B)] Dampings (blind).  Mean of the two alternatives, smaller is more stable:
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+entry (choice of the data) & F1 closure & F2 energy (S6) & F3 current defect (S10)\\
+\midrule
+Z2 (\(45^\circ\) against \(0^\circ\)) & \(0/0\) & \(1.5/1.5\) & \(0/0\)\\
+S4 ((N) against (G)) & \(24/\approx0\) (\(\le1.6\cdot10^{-29}\)), chooses (G) & \(0.75/0.75\) & \(0/0\)\\
+S11 branch (\(\sigma_{\rm Re}=\sigma_{\rm Im}\) against \(\ne\)) & \(42/42\) & \(1.5/1.5\) & \(0/0\)\\
+B2 (\(\sin\delta_{CP}<0\) against \(>0\)) & \(12/12\) & \(0.75/0.75\) & \(0/0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every cell except F1 at S4 does not decide.  At S4 the closure defect is exactly \(24\) in all \(1344\) configurations of (N) and zero in all \(336\) of (G); F1 chooses (G), against the data, as expected from H298 (not blind).  \(H=R_8G\) is \(3/2\) on the kernel and \(1/2\) on all directions without coupling, so F2 sees neither angle nor position.  With the weights \((1\pm mz)/2\) the mean current is a martingale, so the defect F3 is identically zero (symbolic, Wolfram) for every \(m\) tested (\(\beta_{\rm sym}\), \(m_M\), core strength): S10 selects nothing, it is fulfilled wherever it applies.
+\end{enumerate}
+Verdict by the advance criterion: refuted, since no cell of the table lets a functional choose the data.
+\emph{Derived:} norm conservation, neutral stability, no attractor (exact, not blind); F2 and F3 flat on all four entries (structure of \(R_8G\), martingale; blind); F1 chooses (G) at S4 (not blind).
+\emph{Set (stays):} Z2, S4, the S11 branch and B2 as in the seed list.
+\emph{After the fact:} the alternatives at Z2, at the S11 branch and at B2 are images of one another under a symmetry of the stock (\(C\) or \(J_B\), time reversal; k552, \(C\,S(\theta)=S(-\theta)\,C\)); F1 and F2 are invariant under them (\(C\,H\,C=H\)), and an invariant functional takes the same value on a pair of image points.  A stability principle could choose such a bit only by breaking the symmetry that connects the two choices, and this breaking would itself be the setting.  This is the situation of H386/H387 (sign of \(2a-b\), channel of \(\mathcal H_C\)) and of H256.  At S4 no symmetry connects (N) and (G).
+Limits (notes of the small model, without influence on the verdict): Z2 as kernel alone is flat; read as a ray instead of a line F1 would give the defect \(\sin^2a\) (\(0\) at \(0^\circ\), \(\tfrac12\) at \(45^\circ\)), against the data, and coupled to the flow (\(45^\circ\leftrightarrow\delta=\pi/12\)) F1 gives \(24\) at \(\pi/12\) against \(18\) at \(\delta=0\) in (N), also against the data; no reading chooses \(45^\circ\).  For S11, F1 depends on the phase but symmetrically about the tree (\(42\) against \(42\)).  B2 was evaluated on the representatives \(+\theta\), \(-\theta\) of \(\mathbb S\) (k552 A); whether this meets the question of the sign of \(\delta_{CP}\) completely is a reading.  Wolfram checked the class means over all \(1344/336\) configurations and the loop over the \(36\) representations only on samples; Qiskit was not used.
+Seed list: unchanged (\(7\), \(2\), \(9\)).  Strand ``self-stabilisation'' halted (decision of the author, 4 December 2026).
+
+\subsection*{v5-r16 strand seed landscape (H417)}
+\label{subsec:v5-r16-strand-2}
+
+\paragraph{Theoremlet v5-r16.2 (H417, k647 in Python, k647b in Wolfram; advance note committed before the computation).  Holds partly.}
+The stock allows a small finite landscape: \(256\) configurations of \(8\) open discrete choices give \(N_{\rm phys}=85\) physically different classes, \(72\) of them capable of matter without data.  Our seed is one of many; it is singled out only by an anthropic threshold (an external number) and by data.  Without a measure over the landscape there is no prediction.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Counts.  All: \(85\) classes (\(256\) configurations).  F0 (capable of matter, data-free): \(72\) (\(96\)).  F0 and F1 (\(m_\ell<m_n-m_p=1.2933\) MeV, Hogan): \(24\) (\(32\)).  F2 (data, \(\chi^2<11.07\), \(5\) d.o.f.): \(4\) classes (\(6\) configurations, all also F0 and F1).  Our class has exactly one member, \(\chi^2=3.99\); at the register point it gives \(\sin^2\theta_{12}=0.30405\), \(\sin^2\theta_{13}=0.02180\), \(\sin^2\theta_{23}=0.49449\), \(\delta_{CP}=101.5^\circ\) (raw difference \(\le4.5\cdot10^{-5}\), because the Brannen masses lie \(2\cdot10^{-5}\) from the measured ones; with the measured masses exactly \(0\)) and the neutrino masses \(0.379\), \(8.81\), \(50.11\) meV as in H227.
+\item[(B)] Axis by axis.  D1 kernel angle (\(K=\tfrac13\) or \(\tfrac23\)): fixed by F0, \(K=\tfrac13\) gives three equal masses, all \(128\) configurations one class (analytic, not blind).  D4 offset in the Re sector (\(\pi/6\mp\varphi\)): fixed by F0, \(\pi/6+\varphi\) gives \(b^2=-0.0335<0\), \(\hat N\) not real; this is H245, not new.  D2 tree assignment (Im at \(\pi/12\) or \(\pi/6\)): fixed by F1; interchanged, the lightest charged lepton is \(13.4\) or \(23.4\) MeV, above \(1.29\) MeV, so hydrogen captures its electron; capable of matter in the model, but without atoms (anthropic, external number).  D3 offset in the Im sector (\(\pi/12\mp\varphi\)): fixed by F2; \(\pi/12+\varphi\) gives \(m_e=0.484\), \(m_\mu=152\) MeV, passes F1 and fails the data (\(\chi^2\approx2\cdot10^5\)).  D5 plane, D6 branch, D7 position, D8 edge: fixed by F2; four classes remain in the data window: ours (\(3.99\)), edge \(+1\) (\(3.49\)), and plane off with \((D6,D7)=(+,+)\) or \((-,-)\) (\(8.99\) each; \(\delta_{CP}=91.1^\circ\) or \(268.9^\circ\)).  D8 is mere notation only with plane off; at fixed \(\lambda,a_0\) D7 and D8 change the angles (for free \(\lambda,a_0\) they are notations by H347).
+\end{enumerate}
+Verdict by the advance rule: holds partly.
+\emph{Derived:} nothing new from F0; D1 is analytic and D4 is H245.
+\emph{Observation, not counted as a derivation:} under the assumption ``kernel potential \(D_4\)-invariant and stationary'' (H392) F0 would leave only \(45^\circ\), so \(K=\tfrac23\); Z2 would then be renamed ``kernel potential stationary under \(D_4\)''; this assumption is not forced by the stock (H387, H390: channel and sign open).  Renaming, no removal.
+\emph{Anthropically selected (external number \(m_n-m_p\)):} the tree assignment of S3 (charged leptons at the Im tree \(\pi/12\)); with interchanged trees the model has a world with a heavy electron (\(13\)--\(23\) MeV) and without hydrogen.  By the counting rule of the seed list this lowers nothing, because the condition comes from outside.
+\emph{Selected by data:} the sign of the Im offset (part of S3), B1, B2, S4 and the edge; the four classes of the data window; two of them (plane off) differ in \(\delta_{CP}\) (\(91^\circ\) against \(269^\circ\)), which future measurements may separate.
+\emph{Set (stays):} everything else; the continuous measured numbers \(\varphi\), \(m_\tau\), \(\Delta m^2_{31}\) were not part of the landscape.
+\emph{Not blind:} D1 (named beforehand), the values of D4 (followed from H245).  Blind were F1 for the interchanged trees and the counts.
+Limits: only discrete choices along the eight axes named beforehand; continuous values (\(\varphi\), scales, \(\beta_{\rm sym}\)) and structural settings (S1, S2, S6, S8, S10) are not varied; F2 depends on the chosen model errors (\(0.1\,\%\) on \(m_e\), \(m_\mu\); symmetric \(0.0155\) on \(\sin^2\theta_{23}\)), \(\delta_{CP}\) does not enter; F1 is only a threshold, quarks and \(m_n-m_p\) do not come from the model.
+Seed list: unchanged (\(7\), \(2\), \(9\)).
+
+\subsection*{v5-r16 classification: seed as initial condition}
+\label{subsec:v5-r16-classification}
+
+\paragraph{Theoremlet v5-r16.3 (classification, no test of its own; nothing new is claimed).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] H416: the flow of the stock gives no inner selection.  It preserves the norm, the seed is neutrally stable and no attractor, and the dampings with a sign fixed by the stock do not choose the bits Z2, S11 branch, B2 (S4 only against the data).  The bits are pairs of images under symmetries of the stock; an invariant functional cannot separate them, and a principle that does would have to break the symmetry, which would be the setting.
+\item[(b)] H417: the stock itself leaves a finite landscape of \(85\) different worlds from \(8\) discrete choices, \(72\) capable of matter without data.  One choice (tree assignment) falls anthropically, the others only by measurement.  Without a measure over the landscape there is no prediction.
+\item[(c)] Together: the seed behaves like an initial condition, not like the result of a selection inside the model.  This is the form ``initial condition plus selection'' that the literature describes; the model offers no measure that would turn it into a prediction.
+\item[(d)] Seed list after H416 and H417: \(7\) numbers, \(2\) bits, \(9\) structural settings; since H406 no entry has fallen (H407 to H417).
+\end{enumerate}
+
+\subsection*{v5-r16 derived, set, after the fact}
+\label{subsec:v5-r16-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H416 & norm conservation, neutral stability, no attractor; F2 and F3 flat; F1 chooses (G) at S4 (not blind) & Z2, S4, S11 branch, B2 stay & the alternatives are images under symmetries of the stock; an invariant functional cannot separate them\\
+H417 & \(85\) classes from \(256\) configurations, \(72\) capable of matter, \(4\) in the data window; D1 analytic, D4 is H245 & everything else; continuous numbers not varied & tree assignment anthropic (external number); \(D_4\)-stationary kernel would rename Z2\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r16 frames}
+\label{subsec:v5-r16-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+flow of \(G\), dampings F1 to F3, symmetries \(C\), \(J_B\) (H416) & internal algebra of the field equation and the kernel; time reversal and \(J_B\) are maps of the frames, not identified with one another & none across frames; \(z\mapsto iz\) is not a time reversal (r51, r81)\\
+landscape of the discrete choices, masses and mixing angles (H417) & mixing angles read in M as in v5.9.0; the masses are those of the Brannen chain & only within M; the threshold \(m_n-m_p\) is an external number\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r16 register entries}
+\label{subsec:v5-r16-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r16\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+seed list & \(7\) numbers, \(2\) bits, \(9\) settings, unchanged; since H406 no entry has fallen\\
+H416 & refuted; strand self-stabilisation halted\\
+H417 & holds partly; seed is one of many, no measure over the landscape\\
+strands halted & self-stabilisation (H416), S11 (v5-r15), graviton over light (H412, at rest)\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r16 notes}
+\label{subsec:v5-r16-notes}
+
+{\raggedright
+Two folders: \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak selbststabilisierung\_\allowbreak h416/} (k644) and
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak seed\_\allowbreak landschaft\_\allowbreak h417/} (k647).
+Each folder holds the advance note, the result note, the script with its output (\texttt{k6NN\_out.txt}) and the Wolfram cross-check with its output (\texttt{k6NNb\_out.txt}); H417 holds in addition the source list \texttt{Quellen\_\allowbreak Multiversum.md}; the advance note of H416 was committed before the computation (9777145), that of H417 likewise.
+Tools: Python as the main computation and Wolfram Language as the independent cross-check with the actual evaluator output kept; Python and Wolfram agree in all common quantities (H417: largest relative deviation of the masses \(3.6\cdot10^{-13}\)); in H416 Wolfram checked the class means and the loop over the representations only on samples.  Qiskit was not used.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r16\_\allowbreak stabilitaet\_\allowbreak landschaft/}.
+\par}
+
+\subsection*{v5-r16 ledger and guard update}
+\label{subsec:v5-r16-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r16}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r16,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r16}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
