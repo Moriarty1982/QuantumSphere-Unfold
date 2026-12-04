@@ -1,0 +1,126 @@
+==============================================================================================================
+H431 (k661)  Legt das Bahn-Woerterbuch den Zweig B2 fest? T1-T4 gemaess Vorab_H431.md (ohne Urteil)
+==============================================================================================================
+S8 (aus k659): c>0: (s, sign delta_e) = (-1, -1);  c<0 (Spiegel): (1, 1);  x = 0.0395773407 rad = 2.26761 Grad;  kappa = 0.064625;  Basis-Lage a = -30 - x/2 = -31.13381 Grad
+Kontrolle gegen k658: Basis (s_b=+1, a_eff=+148.8662): s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.97989 dCP=258.49
+                      B2    (s_b=-1, a_eff=+391.1338): s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.97989 dCP=101.51
+
+==============================================================================================================
+T1  N-hat(delta_nu), delta_nu = pi/6 - x, als Operator aus g, psi, tau, D (wie C(1,d) in H300)?
+==============================================================================================================
+(a) Eigenschaften: Spektrum N-hat = Brannen(delta_nu) = Spektrum C(1, delta_nu): True, True; b = 0.18714159, c = -1.19580770; b^2 = cos(dnu) cos(dnu + pi/3) = 0.03502198 (b^2 = 0.03502198) und = cos(pi/6 - x) sin x = 0.03502198
+    c = -sqrt2 sin(dnu + pi/6): -1.19580770; A = -D R: True; A N A = N: True; Diagonale gleich 1: True; N-hat reell symmetrisch: True; N-hat(-b) = R N-hat(b) R: True
+    Wirkung der Konjugation auf N-hat: N-hat konjugiert gleich N-hat (reell): True
+(b) Abstand von N-hat - 1 zur komplexen Algebra, die g, psi, tau, I und D im Ortsbild liefern (Zirkulanten span{1, T, T^2}; mit D-Konjugation span{1, S, S^2}; R-Konjugation liefert dieselbe Algebra, R T R = T^T):
+    N-hat(+b)                         : relativer Abstand zu span{1,T,T^2} = 0.82597; zu span{1,S,S^2} = 0.82597
+    N-hat(-b)                         : relativer Abstand zu span{1,T,T^2} = 0.82597; zu span{1,S,S^2} = 0.82597
+    N-hat Baum (b = 0, delta = pi/6)  : relativer Abstand zu span{1,T,T^2} = 0.81650; zu span{1,S,S^2} = 0.81650
+    Kontrolle C(1, delta_nu) selbst: Abstand 2.4e-16 (liegt in der Algebra)
+    Reell-symmetrische Elemente der Algebra haben (S-Form) gleiche Nebendiagonalen (a1, a1, a1); N-hat hat (b, c, -b) = (+0.18714, -1.19581, -0.18714); D N-hat D hat (-0.18714, -1.19581, +0.18714).
+(c) Basiswechsel W = F^dagger U_N (Fourier-Eigenbasis von T gegen Eigenbasis von N-hat, nach |Eigenwert| sortiert): |W|^2 =
+[[0.16667 0.34046 0.49287]
+ [0.16667 0.34046 0.49287]
+ [0.66667 0.31907 0.01426]]
+    Die Dictionary-Unitaeren (Phase, T^k, D, Diagonalphasen) sind monomial (eine Eins je Zeile); W hat vollbesetzte Beitraege: kleinster |W|^2-Eintrag 0.01426; monomial: False
+    Re-Baum als Zirkulant C(1, delta_nu) (Eigenbasis = Fourier): Mischung mit U_e der Basis: s12 0.94975, s23 0.94946, s13 0.99622 (Daten 0.30405, 0.49449, 0.0218), |Ue1|^2 0.00019
+(d) In der Basis w = (e0+e2)/sqrt2, u = (e0-e2)/sqrt2, v = e1 (det Q = +1.0): N-hat = diag(1+c) (+) [[1-c, sqrt2 b],[sqrt2 b, 1]]: True
+    Drehwinkel im (u, v)-Block: tan 2 phi = 2 sqrt2 b/(-c): phi_blk = +11.93813 Grad; geschlossene Form aus k368: phi = 1/2 arctan sqrt(3 tan^2(dnu + 2pi/3) - 1) = 11.93813 Grad (sin^2 phi / 3 = 0.014263)
+    Vorzeichen: sign(phi_blk) = sign(b) * sign(-c) = +1 bei b = +0.18714, c = -1.19581; N-hat(-b) dreht den Block in die andere Richtung (R: u -> -u).
+(e) Abhaengigkeit von x (Dictionary-Operatoren sind trigonometrische Polynome in e^{i delta}, rot(d) = cos d + sin d I):
+    x = 1e-02: b = 9.332564e-02, b/sqrt(x) = 0.933256, b^2/x = 0.870968, c = -1.217613
+    x = 1e-03: b = 2.943679e-02, b/sqrt(x) = 0.930873, b^2/x = 0.866525, c = -1.224037
+    x = 1e-04: b = 9.306317e-03, b/sqrt(x) = 0.930632, b^2/x = 0.866075, c = -1.224674
+    x = 1e-06: b = 9.306051e-04, b/sqrt(x) = 0.930605, b^2/x = 0.866026, c = -1.224744
+    Differenzenquotient (b(2h) - b(h))/h fuer h = 1e-8: 3.855e+03 (divergiert wie 1/sqrt(h)); b^2 ist trigonometrisch (cos dnu cos(dnu + pi/3)), b = +-sqrt(b^2) hat bei x = 0 einen Verzweigungspunkt, das Vorzeichen s_b ist die Wahl des Zweigs.
+    Der Teil c(delta_nu) = -sqrt2 sin(delta_nu + pi/6) ist dagegen linear in e^{i delta} (eine Kante, ein Strom); b und der Drehwinkel phi sind es nicht.
+(f) Was fehlt: Das Dictionary (g, psi, tau, D, i, R ausgeschlossen) liefert nur Zirkulanten (Z3-symmetrisch); N-hat ist nur invariant unter A = -D R (Z2, Orientierungsumkehr) und braucht (1) eine Basis-Drehung phi(delta_nu) ~ sqrt(x) im (u, v)-Block mit (2) einem Drehsinn (Vorzeichen s_b). Eine Bauvorschrift dafuer steht im Bestand nicht (H173 baut N-hat aus dem Spektrum + Ein-Feld-Form + A-Invarianz).
+
+==============================================================================================================
+T2  Lage a aus den Kantenstroemen der Kettenfelder (Ortsreihenfolge aus der Bahn)
+==============================================================================================================
+Kontrolle (E1, E2 in der j_ab-Basis): E1 = (-j01 + j12)/2, E2 = (j01 + j12 - 2 j02)/(2 sqrt3): alpha = c12 - c01, beta = (c01 + c12 - 2 c02)/sqrt3 (assert gegen Spur-Projektion)
+Kantenstrom-Phase (Rechnung): [U_a, U_b] hat Phase -(theta_a + theta_b) = 2 pi c/3 + 2 dc (c = dritte Kopie), nicht theta_c = 2 pi c/3 - dc: (0,1): -85.623 gegen 274.377, (1,2): +34.377 gegen 34.377, (0,2): +154.377 gegen 154.377 (dc = 0.3)
+
+Varianten (Bahn-Reihenfolge, Kettenphase dc des Re-Sektors in Bezug auf delta_nu, Z3-Klasse j: dc -> dc - 2 pi j/3); Delta = Strom(delta_nu = pi/6 - x) - Strom(Baum pi/6):
+  Reihenfolge | dc            | j | Delta c (c01, c12, c02)            | Lage a [Grad] | a - a_Z01 | Gruppe
+  g           | +dnu/2        | 0 | (-0.03957, +0.01911, +0.02046) |   -31.1338    |    -0.000 | a (Z01)
+  g           | +dnu/2        | 1 | (+0.01911, +0.02046, -0.03957) |   +88.8662    |  +120.000 | a + 120
+  g           | +dnu/2        | 2 | (+0.02046, -0.03957, +0.01911) |  -151.1338    |  -120.000 | a + 240
+  g           | -dnu/2        | 0 | (+0.02046, +0.01911, -0.03957) |   +91.1338    |  +122.268 | sonst
+  g           | -dnu/2        | 1 | (+0.01911, -0.03957, +0.02046) |  -148.8662    |  -117.732 | 180 - a
+  g           | -dnu/2        | 2 | (-0.03957, +0.02046, +0.01911) |   -28.8662    |    +2.268 | sonst
+  g           | +dnu          | 0 | (-0.07004, +0.06691, +0.00313) |    -2.2676    |   +28.866 | sonst
+  g           | +dnu          | 1 | (+0.06691, +0.00313, -0.07004) |  +117.7324    |  +148.866 | sonst
+  g           | +dnu          | 2 | (+0.00313, -0.07004, +0.06691) |  -122.2676    |   -91.134 | sonst
+  g           | -dnu          | 0 | (+0.00313, +0.06691, -0.07004) |   +62.2676    |   +93.401 | sonst
+  g           | -dnu          | 1 | (+0.06691, -0.07004, +0.00313) |  -177.7324    |  -146.599 | sonst
+  g           | -dnu          | 2 | (-0.07004, +0.00313, +0.06691) |   -57.7324    |   -26.599 | sonst
+  g^-1        | +dnu/2        | 0 | (+0.02046, +0.01911, -0.03957) |   +91.1338    |  +122.268 | sonst
+  g^-1        | +dnu/2        | 1 | (-0.03957, +0.02046, +0.01911) |   -28.8662    |    +2.268 | sonst
+  g^-1        | +dnu/2        | 2 | (+0.01911, -0.03957, +0.02046) |  -148.8662    |  -117.732 | 180 - a
+  g^-1        | -dnu/2        | 0 | (-0.03957, +0.01911, +0.02046) |   -31.1338    |    -0.000 | a (Z01)
+  g^-1        | -dnu/2        | 1 | (+0.02046, -0.03957, +0.01911) |  -151.1338    |  -120.000 | a + 240
+  g^-1        | -dnu/2        | 2 | (+0.01911, +0.02046, -0.03957) |   +88.8662    |  +120.000 | a + 120
+  g^-1        | +dnu          | 0 | (+0.00313, +0.06691, -0.07004) |   +62.2676    |   +93.401 | sonst
+  g^-1        | +dnu          | 1 | (-0.07004, +0.00313, +0.06691) |   -57.7324    |   -26.599 | sonst
+  g^-1        | +dnu          | 2 | (+0.06691, -0.07004, +0.00313) |  -177.7324    |  -146.599 | sonst
+  g^-1        | -dnu          | 0 | (-0.07004, +0.06691, +0.00313) |    -2.2676    |   +28.866 | sonst
+  g^-1        | -dnu          | 1 | (+0.00313, -0.07004, +0.06691) |  -122.2676    |   -91.134 | sonst
+  g^-1        | -dnu          | 2 | (+0.06691, +0.00313, -0.07004) |  +117.7324    |  +148.866 | sonst
+  (Z01 = -30 - x/2 = -31.1338; die H258-Ablesung o_k = cos(delta_nu + 2 pi k/3), Kopie k <-> Kante gegenueber Ort k, (+,+,+) gibt -31.1338 (k480))
+  Mit globalem Strom-Vorzeichen s (L <-> R, j_ab <-> -[u_a,u_b]) kommt zu jeder Zeile a + 180 hinzu. Kleinster Abstand der Lagen {a_i, a_i + 180} zu 180 - a_Z01 = 211.1338: 0.0000 Grad; zu a_Z01: 0.00000 Grad
+  Lagen-Mengen je (Bahn-Reihenfolge, Vorzeichen der Kettenphase dc); jede Menge ist ein Z3-Orbit (j = 0, 1, 2), das globale Vorzeichen s addiert 180 Grad:
+    g     dc = +dnu/2 : Lagen [-31.1338, 88.8662, -151.1338] -> Klassen ['a (Z01)', 'a + 120', 'a + 240']
+    g     dc = -dnu/2 : Lagen [91.1338, -148.8662, -28.8662] -> Klassen ['sonst', '180 - a', 'sonst']
+    g^-1  dc = +dnu/2 : Lagen [91.1338, -28.8662, -148.8662] -> Klassen ['sonst', 'sonst', '180 - a']
+    g^-1  dc = -dnu/2 : Lagen [-31.1338, -151.1338, 88.8662] -> Klassen ['a (Z01)', 'a + 240', 'a + 120']
+  Reihenfolge g^-1 mit dc ist dieselbe Menge wie g mit -dc (Zeilen oben: g^-1, +dnu/2, j = g, -dnu/2, -j): die Ortsreihenfolge und das Vorzeichen der Kettenphase sind ein und dieselbe Wahl.
+  Faktor 1/2: Nur dc = +-dnu/2 (Halbwinkel, Strom-Phase 2 dc = +-dnu) liefert Z01 bzw. die Spiegel-Familie; die volle Phase dc = +-dnu (Zeilen 'sonst') trifft das Fenster nicht.
+  H258-Ablesung (o_k = cos(dnu + 2 pi k/3), c01 <- o2, c12 <- o0, c02 <- o1): Lage -31.13381 (= Z01: True); mit s = -1: +148.86619; erste Ordnung (x/2, x/2, -x): c = (-x, x/2, x/2)? -> alpha = 3x/2, beta = -3x/(2 sqrt3): Lage -30 Grad
+  Ergebnis T2 (Zahlen oben): globales Strom-Vorzeichen s: a -> a + 180 (nicht 180 - a). 180 - a (+120 k) ist die Spiegel-Familie: sie entsteht bei Umkehr der Ortsreihenfolge (g <-> g^-1) oder des Vorzeichens der Kettenphase dc (dieselbe Wahl), nicht durch s.
+
+==============================================================================================================
+T3  Zweig (s_b, a), Winkel, sin dCP bezueglich der Zeit-Einheit
+==============================================================================================================
+Kanonisch c > 0: S8: s = -1, sign delta_e = -1; P = s kappa (cos a E1 + sin a E2); a_eff = a + 180 fuer s = -1.
+  Punkt (s_b, a)                 | a_eff [Grad] | Winkel passen (Daten, <0.01) | gleich Basis (1e-4) | max.Abw. zur Basis | Zeile
+  Basis: (+1, Z01)                 |  +148.8662   | True                         | True                | 0.00000            | s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.97989 dCP=258.49
+  (-1, Z01) nur s_b gedreht        |  +148.8662   | False                        | False               | 0.01352            | s12=0.31353 s23=0.50547 s13=0.00828 |Ue1|^2=0.68078 sin dCP=+0.96991 dCP=104.09
+  B2: (-1, 180 - a)                |  +391.1338   | True                         | True                | 0.00000            | s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.97989 dCP=101.51
+  (+1, 180 - a) nur a gedreht      |  +391.1338   | False                        | False               | 0.01352            | s12=0.31353 s23=0.50547 s13=0.00828 |Ue1|^2=0.68078 sin dCP=-0.96991 dCP=255.91
+  (+1, a + 120)                    |  +268.8662   | False                        | False               | 0.05036            | s12=0.35440 s23=0.49736 s13=0.01830 |Ue1|^2=0.63379 sin dCP=-0.92402 dCP=292.48
+  (+1, a + 240)                    |  +388.8662   | False                        | False               | 0.01367            | s12=0.31468 s23=0.50559 s13=0.00813 |Ue1|^2=0.67975 sin dCP=-0.97445 dCP=257.02
+  (-1, a + 120)                    |  +268.8662   | False                        | False               | 0.05054            | s12=0.35459 s23=0.49759 s13=0.01802 |Ue1|^2=0.63379 sin dCP=+0.92230 dCP=67.26
+  (-1, a + 240)                    |  +388.8662   | True                         | False               | 0.00103            | s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=+0.98233 dCP=100.79
+  (+1, a + 180) (s innen umgedreht) |  +328.8662   | False                        | False               | 0.04030            | s12=0.34434 s23=0.50399 s13=0.01012 |Ue1|^2=0.64902 sin dCP=-0.95085 dCP=288.04
+  (-1, a + 180)                    |  +328.8662   | False                        | False               | 0.03188            | s12=0.33592 s23=0.49377 s13=0.02267 |Ue1|^2=0.64902 sin dCP=+0.98694 dCP=80.73
+  Reichweite des Woerterbuchs (T2): Lagen a_Z01 + 120 k (dc = +dnu/2, g) oder die Spiegel-Familie 180 - a_Z01 + 120 k (dc = -dnu/2, g; gleich g^-1 mit +dnu/2), s-Bit aus S8, Klasse j und s_b frei. Die Menge {a + 120 k} mit s_b = -1 enthaelt (-1, a + 240) als Naeherung an B2 (max.Abw. 0.001, siehe Zeile).
+
+sin dCP bezueglich Flavor-i = fest I / Zeit-Einheit (sign(c) I):
+  c > 0 (kanonisch), Basis (s_b +1, a): sin dCP(fest I) = -0.979888; bez. Zeit-Einheit (c = +1) -0.979888; dCP = 258.49 Grad
+  c > 0, B2: sin dCP(fest I) = +0.979888; bez. Zeit-Einheit +0.979888; dCP = 101.51 Grad
+  Spiegel c < 0 (S8: s = +1, sign delta_e = +1), Basis-Form (s_b +1, a): s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.97989 dCP=101.51; bez. Zeit-Einheit (c = -1): sin = -0.979888
+  Spiegel c < 0, B2-Form: s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.97989 dCP=258.49; bez. Zeit-Einheit: sin = +0.979888
+  Winkel gleich zwischen kanonischer Basis und Spiegel-Basis: True; sin dCP bez. Zeit-Einheit gleich: True
+
+==============================================================================================================
+T4  Offene Wahlen einzeln umgedreht (kanonisch c > 0, Basis = (s_b +1, a_Z01, s = S8))
+==============================================================================================================
+  Wahl (einzeln)                                          | Punkt (s_b, a_eff)         | Winkel passen | = B2 (Winkel gleich, sin gedreht) | Bestand: S8 / Dictionary-Reichweite
+  Wurzelvorzeichen s_b = -1 (N-hat(-b))                    | (-1, +148.8662)         | False         | False                              | T1: im Dictionary nicht festgelegt; Winkel verfehlt (H268)
+  Strom-Vorzeichen s -> -s (L <-> R, a + 180)              | (+1,  -31.1338)         | False         | False                              | a + 180 liegt in der Dictionary-Menge; widerspricht S8 (s = -1)
+  Konjugation von N-hat (N-hat reell)                      | (+1, +148.8662)         | True          | False                              | exakt wirkungslos (N-hat = conj N-hat); keine freie Wahl
+  Konjugation des Ladungssektors C+P (K, H268)             | (+1, Basis, K an)          | True          | True                               | sign delta_e -> +1 gegen S8 (-1); K ist die antilineare Seite von R K (H428)
+  Re-Sektor g^-1 statt g (gleiche Kettenphase dc = +dnu/2, Klasse j = 0), s_b = +1 | (+1, +271.1338)         | False         | False                              | Lage +91.134 = sonst; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Re-Sektor g^-1 statt g (gleiche Kettenphase dc = +dnu/2, Klasse j = 0), s_b = -1 | (-1, +271.1338)         | False         | False                              | Lage +91.134 = sonst; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Re-Sektor g^-1 statt g (dc = +dnu/2) und Klasse j = 2 (Z3-Bit mitgedreht), s_b = +1 | (+1,  +31.1338)         | False         | False                              | Lage -148.866 = 180 - a; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Re-Sektor g^-1 statt g (dc = +dnu/2) und Klasse j = 2 (Z3-Bit mitgedreht), s_b = -1 | (-1,  +31.1338)         | True          | True                               | Lage -148.866 = 180 - a; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Vorzeichen der Kettenphase dc -> -dc (g, Klasse j = 0), s_b = +1 | (+1, +271.1338)         | False         | False                              | Lage +91.134 = sonst; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Vorzeichen der Kettenphase dc -> -dc (g, Klasse j = 0), s_b = -1 | (-1, +271.1338)         | False         | False                              | Lage +91.134 = sonst; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Vorzeichen der Kettenphase dc -> -dc (g) und Klasse j = 1, s_b = +1 | (+1,  +31.1338)         | False         | False                              | Lage -148.866 = 180 - a; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Vorzeichen der Kettenphase dc -> -dc (g) und Klasse j = 1, s_b = -1 | (-1,  +31.1338)         | True          | True                               | Lage -148.866 = 180 - a; Bahn-Reihenfolge und Vorzeichen von dc sind dieselbe Wahl, im Bestand fuer den Re-Sektor nicht festgelegt
+  Ortsspiegelung R auf beiden Sektoren (B2 = R K, H428)    | (-1, +391.1338)         | True          | True                               | a -> 180 - a: Spiegel-Familie des Re-Sektors (T2), mit s_b = -1 und Klasse j; fuer den Im-Sektor ist R durch die Bahn ausgeschlossen (H430)
+
+Ende k661.
+
+Startwerte fuer die Wolfram-Gegenprobe (Basis): rho = 0.999300378632, delta_e(Cmat) = -2.314964928206 rad, a_eff = 148.8661927068 Grad, x = 0.039577340700
