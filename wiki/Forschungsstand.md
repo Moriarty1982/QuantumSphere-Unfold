@@ -1,11 +1,11 @@
 # Forschungsstand
 
-### Companion-Runde v5-r18 (04.12.2026): Register v5.10.0, Version v5.10.0 in Vorbereitung
+### Companion-Runde v5-r18 (04.12.2026): Register v5.10.0, Version v5.10.0 veröffentlicht
 Runde v5-r18 ist das datierte Vorhersage-Register der nächsten Version v5.10.0 (Stand 04.12.2026), Nachfolger von v5-r05 (v5.9.0). Keine Rechnung.
 - **Alle 27 Vorhersagezeilen von v5.9.0 bleiben unverändert**, auch jede Abhängigkeitszeile (Neutrinomassen NO, Σm_ν = 59,30 ± 0,24 meV, Mischungswinkel aller Lesarten, Ω_m, m_W = 80,3615 GeV, m_τ).
 - Schärfer beschrieben sind nur Eingaben und eine Zeile, jeweils mit Begründung (Modellfortschritt aus v5-r06 bis v5-r17): Die normale Massenordnung folgt aus K = ⅔, der Größe von φ, den Bäumen mit Versatz und N̂ reell (H357), nicht aus dem Zweig allein; die Seed-Liste (7 Zahlen, 2 Bits, 9 Setzungen) ist als Buchführung genannt; Zählregel, K = ⅔ (aus S1 und einem Vorzeichen, H386), N̂ reell (zwei Rollen, H413/H414), Lage (N) (vierte Richtung als Etikett, H418), Vorzeichen von δ_CP (eigenes Bit, H419) und Ladungsachse e₈ (CT-003 ein Bit, H409–H411).
 - Neu festgehalten, nicht registriert: rückwärts bestimmte Werte (H347, H358), Seed-Landschaft (H417), Graviton (H412).
-- Mit v5.10.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): Preprint 0.9.0, „One Object, Three Frames“ 1.6.0, QAM-Paper 1.3.0 (nur Werkzeugseite).
+- Am 4.12.2026 veröffentlicht und gegenseitig verlinkt: Companion v5.10.0 [10.5281/zenodo.24830837](https://doi.org/10.5281/zenodo.24830837), „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen …“ 0.9.0 [10.5281/zenodo.24830838](https://doi.org/10.5281/zenodo.24830838), „One Object, Three Frames“ 1.6.0 [10.5281/zenodo.24830839](https://doi.org/10.5281/zenodo.24830839), QAM-Paper 1.3.0 [10.5281/zenodo.24830842](https://doi.org/10.5281/zenodo.24830842) (QAM-Paper nur Werkzeugseite).
   [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r18_vorhersage_register_v5_10_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.10.0/README.md)
 
 ### OP1/OP4: Was im vierten Bereich lebt (04.12.2026, Test H420/k650)
