@@ -6,6 +6,12 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 04.12.2026 · Runde v5-r14 gebaut · Claude-Thread „weitermachen“
+
+- **Runde v5-r14** (H412, H413, Graviton über Licht, Baum und Rand b = 0; Label `sec:v5-r14-graviton-tree-edge`, Ordner `notes/research/v5_r14_graviton_baum_rand/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`. Theoremlets v5-r14.1 H412 (widerlegt; v > c ⇔ m² < 0, masseloses Graviton fest unter allen Frame-Abbildungen, GW170817, Strang ruht), v5-r14.2 H413 (widerlegt; S11 zwei Rollen, Baum und Rand teilen o = cos(δ + π/3)), v5-r14.3 Berichtigungen (Vorab_H413) und Präzisierung zu H245. Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen. Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.
+- Artikel auf dem Stand v5-r14 (Entwürfe, Versionen/DOIs/Register unverändert): Preprint 0.8.0-Entwurf und „One Object, Three Frames“ 1.5.0-Entwurf, Wiki nachgezogen. Seitenzahlen siehe PR.
+- Nächste Runde v5-r15. Nächste freie Nummern H414, k642.
+
 ## 04.12.2026 · H413 (k641) · Claude-Thread „weitermachen“
 
 - **H413** (Vorab-Notiz `Vorab_H413.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s3_s11_rand_h413/`, `Ergebnis_H413.md`): Ist S11 („N̂ reell“) aus S3 am Rand b = 0 herleitbar? **Widerlegt.** S11 hat zwei Rollen: Zweig (⇔ σ_Re = σ_Im, H378, Umbenennung) und reelle Form (⇔ CP-Bedingung G = 1; Familie 3 bis 4 Dimensionen, ändert θ₁₃, θ₂₃, δ_CP). Nachträglich: Re-Baum π/6 und Rand b = 0 teilen den Faktor cos(δ + π/3), wählt nichts. Berichtigungen zur Vorab-Notiz: φ_Re* = π/6 ist Versatz, nicht Baum; Im-Gegenzweig π/4 + φ. Python (k641) + Wolfram (k641b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen** (S11 genauer gefasst). Seed-Liste, Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (Stand v5-r13).

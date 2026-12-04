@@ -250,3 +250,7 @@ Nachtrag 03.12.2026 (nach 0.8.0, Entwurf, achter Schritt): Grundlage zusätzlich
 5.4/Tests: ein neuer Absatz „Die Ladungsachse folgt aus der Uhr, CT-003 schrumpft auf ein Bit (H407 bis H411)“; die Sätze zu Typ L/R und zur Achse (CT-003) angepasst, Satz zur Seed-Liste ergänzt. Zusammenfassung um einen
 Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ und zwei unter „Korrigiert“ (Typ L aus S6, Achse nicht mehr gesetzt) ergänzt. Neuer Literatureintrag
 `layerv5r13`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
+
+Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, neunter Schritt): Grundlage zusätzlich die Companion-Runde v5-r14 (Graviton über dem Licht, Baum und Rand b = 0, H412, H413; Quellstand nach v5.9.0, ohne eigene DOI).
+06-geometry: ein Absatz „Kein Graviton über dem Licht (H412)“; 5.4/Tests: ein Absatz zu H413 und ein Satz zur Seed-Liste. Zusammenfassung um einen Satz ergänzt. Anhang D.1 um zwei Einträge unter „Neu“ ergänzt. Neuer Literatureintrag
+`layerv5r14`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
