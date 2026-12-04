@@ -1,6 +1,6 @@
 # H414 · Folgt „N̂ reell“ (S11) aus einer antilinearen Symmetrie des Bestands (CP-Bedingung mit G = 1)?
 
-Stand 04.12.2026: **Rechnung fertig, Urteil folgt** (schreibt das starke Modell).
+Stand 04.12.2026: **Urteil widerlegt** (siehe `Ergebnis_H414.md`). S11 bleibt; gleichwertig mit dem Träger s aus k262.
 
 Frage: Gibt es eine antilineare Symmetrie Θ des Bestands, die im Re-Sektor exakt ist und auf dem neutralen Generationen-Träger (Platzbasis von N̂) als z ↦ G z̄ mit G = ±1 wirkt?
 Dann folgten R2 (reelle Form) und R1 (Zweig π/6 − φ). Weggabel (b) aus H413.
