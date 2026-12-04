@@ -9,7 +9,7 @@ OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert i
 ## 04.12.2026 · H412 (k640) · Claude-Thread „weitermachen“
 
 - **H412** (Vorab-Notiz `Vorab_H412.md` vor der Rechnung, Ordner `notes/research/gedankenexperiment_proben_2026_11_26/graviton_ueberlicht_h412/`, `Ergebnis_H412.md`): Was folgt im Bestand, wenn sich das Graviton mit v > c bewegt (Energie bei kaum Masse, negative Masse)? **Widerlegt.** Kinematik: v > c ⇔ m² < 0, E → 0 bei p → μ, negative Energie nur beobachterabhängig, keine rahmenunabhängige negative Masse. Das masselose Graviton ist unter allen sieben geprüften Frame-Abbildungen fest (lichtschnell); Bestandsgeschwindigkeiten 1,30–3,31 c entstehen nur mit von Hand gesetztem m² > 0 und sind durch GW170817 um 14–15 Größenordnungen ausgeschlossen (μ ≲ 1,5·10⁻²⁰ eV bei 100 Hz); Gas tachyonischer Gravitonen hat w ≥ ⅓. Python (k640) + Wolfram (k640b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen** (μ² < 0 wäre ein neuer Eintrag, nicht übernommen). Seed-Liste, Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (Stand v5-r13).
-- **Weggabel bei Marc:** (a) Strang ruhen lassen (Empfehlung); (b) Gravitonmasse ~H₀ als Erkundung; (c) Graviton als Doppelkopie des Photons.
+- **Entscheidung Marc (04.12.2026):** Graviton-Strang ruht (Empfehlung (a) angenommen). Keine weitere Rechnung dazu ohne neuen Auftrag. Nicht gewählt: (b) Gravitonmasse ~H₀ als Erkundung; (c) Graviton als Doppelkopie des Photons.
 - Nächste Runde v5-r14 (enthält dann H412). Zuletzt vergeben H412, k640; nächste freie Nummern H413, k641.
 
 ## 03.12.2026 · Runde v5-r13 gebaut · Claude-Thread „weitermachen“
