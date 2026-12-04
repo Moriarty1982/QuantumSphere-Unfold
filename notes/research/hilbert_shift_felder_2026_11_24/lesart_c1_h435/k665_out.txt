@@ -1,0 +1,151 @@
+============================================================================================================================
+H435 (k665)  Lesart C1 begruenden: T1-T3 gemaess Vorab_H435.md (ohne Urteil)
+============================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad (k525-Messzahl); x-Raster [0.03, 0.0325, 0.035, 0.0375, 0.0388, 0.0396, 0.04, 0.0404, 0.0425, 0.0448, 0.045, 0.0475, 0.05] (enthaelt [0,03; 0,05] und phi); Z01(phi) = -31.133807 Grad; da/dx_Z01 = -1/2
+S8: c>0 (s, sign delta_e) = (-1, -1); c<0 = (1, 1); Kontrolle Aufbau: k661-Basis passt True, B2 passt True
+
+============================================================================================================================
+V  Auf welcher Ebene (Feld oder Strom) sind das Re-Fluss-Objekt (k662/H432) und Z01 (H263/H264) definiert?
+============================================================================================================================
+Zitate (Fundstellen relativ zu hilbert_shift_felder_2026_11_24/):
+  Z01, Ebene Strom: kopie_kante_h263/k480_test_h263.py Z. 1 + Basis der Stroeme: 'Basis der Stroeme (j01, j12, j02); Woerterbuch: j01 <- o2, j12 <- o0, j02 <- o1'; P = sum c_ab j_ab (Kantenstroeme in G_anti).
+  Z01, Ebene Strom, Phase delta_nu: b2_bahn_woerterbuch_h431/k661_b2_bahn_h431.py Z. 139: 'die H258-Ablesung o_k = cos(delta_nu + 2 pi k/3), Kopie k <-> Kante gegenueber Ort k, (+,+,+) gibt Z01'; Z. 129: Kantenstrom-Phase 2 pi c/3 + 2 dc.
+  H263 Ergebnis: 'Kopie k <-> Kante gegenueber Ort k ... Z01'; H264 Ergebnis: 'Kantenstrom j_ab <-> Kommutator [u_a, u_b]' (gesetzt), [u_a(p), u_b(q)] = 2 u_c(p x q) - 2 (p.q) sin(theta_b - theta_a) e8.
+  H293 Ergebnis (nachtraeglich (i)): 'Die Stroeme tragen die Phase delta' = -2 delta. Felder am Baum pi/12 des Im-Sektors haben Stroeme bei |delta'| = pi/6, der Baumphase des Re-Sektors aus H173.'
+  Re-Fluss-Objekt: re_sektor_woerterbuch_h432/k662_re_sektor_h432.py, flow_fields(): U_m = S(theta) u(2 pi (pos+j)/3, n_m) = FELD (16-dim Vektor, Richtungsphase theta/2); der Strom ist erst [U_a, U_b] (edge_amp).
+(V1) Z01 auf Stromebene: H258-Ablesung o_k = cos(delta_nu + 2 pi k/3) als Kantenstrom-Koeffizienten (c01 <- o2, c12 <- o0, c02 <- o1), Delta = o(delta_nu) - o(Baum): Lage -31.133807 Grad; Z01 = -31.133807; gleich: True
+(V2) Kantenstrom-Phase aus Feldern (Rechnung, nicht angenommen): Koeffizienten c_ab = edge_amp(Felder mit Kettenphase dc) gegen s * cos(delta' + 2 pi c/3), delta' = Strom-Phase; Anpassung von s und delta':
+    dc =   0.00000 Grad: bester Strom-Phasenwinkel delta' =   +0.0000 Grad (2 dc =   0.00000; Anpassung verfeinert, Faktor s > 0 verlangt), Faktor s = +1.0000, Rest 7.2e-16
+    dc =   5.72958 Grad: bester Strom-Phasenwinkel delta' =  +11.4592 Grad (2 dc =  11.45916; Anpassung verfeinert, Faktor s > 0 verlangt), Faktor s = +1.0000, Rest 3.3e-12
+    dc =  17.18873 Grad: bester Strom-Phasenwinkel delta' =  +34.3775 Grad (2 dc =  34.37747; Anpassung verfeinert, Faktor s > 0 verlangt), Faktor s = +1.0000, Rest 1.9e-12
+    dc =  15.00000 Grad: bester Strom-Phasenwinkel delta' =  +30.0000 Grad (2 dc =  30.00000; Anpassung verfeinert, Faktor s > 0 verlangt), Faktor s = +1.0000, Rest 2.7e-16
+    dc =  27.73239 Grad: bester Strom-Phasenwinkel delta' =  +55.4648 Grad (2 dc =  55.46477; Anpassung verfeinert, Faktor s > 0 verlangt), Faktor s = +1.0000, Rest 3.8e-12
+    => Der Strom (Kommutator) traegt die doppelte Feldphase: delta'_Strom = 2 dc (H264/H293). Z01 verlangt delta'_Strom = delta_nu, also dc = delta_nu/2.
+(V3) Re-Fluss S(theta) bei theta = 2 delta_nu (= pi/3 - 2x, H325/H432): Feld-Kettenphase dc = [27.73239 27.73239 27.73239] Grad; delta_nu = 27.732385 Grad (Faktor 1); Strom-Phase 2 dc = 55.464771 Grad = 2 delta_nu
+     Es gibt im Re-Fluss kein Objekt, das ein Strom ist, ausser dem Kommutator [U_a, U_b] der Felder; dessen Phase ist 2 delta_nu, nicht delta_nu.
+     Befund Ebenen: Re-Fluss-Objekt = Feld (Phase delta_nu); Z01 = Strom (Phase delta_nu). Gleiche Zahl, verschiedene Ebenen: Der Fluss liefert FELD delta_nu (Strom 2 delta_nu), Z01 braucht STROM delta_nu (Feld delta_nu/2).
+
+============================================================================================================================
+T1  dc(x) und Lage a(x) fuer L1-L4 gegen Z01 = -30 - x/2 (Ordnung g, Klasse j = 0, sRe = +1; Wert und Ableitung da/dx)
+============================================================================================================================
+Lage a(x) = lage_of(Strom(x) - Strom(0)), Strom = Kommutatoren der Felder u(2 pi k/3 - dc, n_k) (wie k663). dc(x) in Grad bei x = phi und Ableitung d(dc)/dx:
+  Kandidat / Lesart                                                                 | dc(phi) [Grad] | d dc/dx | a(phi) [Grad] | Z01(phi)  | a - Z01     | da/dx (phi) | da/dx Mittel [0,03;0,05] | max|a-Z01| Raster | Treffer | Familie
+  L1a Re-Fluss = Feld, Strom = Kommutator (2 x Feldphase); Z01 auf Stromebene        |      27.73239 | -1.000  |    -2.267615 | -31.13381 |  +28.866193 |  -1.0000000 |  -1.0000000              |    2.91e+01       | False   | ['sonst']
+  L1b Re-Fluss-Objekt als STROM gelesen (Strom-Phase delta_nu, Feld = delta_nu/2)    |      13.86619 | -0.500  |   -31.133807 | -31.13381 |   -0.000000 |  -0.5000000 |  -0.5000000              |    1.71e-13       | True    | ['Z01+0']
+  L1c Z01 auf FELDebene gelesen (o_k als Feldphase delta_nu)                         |      27.73239 | -1.000  |    -2.267615 | -31.13381 |  +28.866193 |  -1.0000000 |  -1.0000000              |    2.91e+01       | False   | ['sonst']
+  L2a ein Spin-Lift: dc = theta/2 (H247, Bestand), theta = 2 delta_nu                |      27.73239 | -1.000  |    -2.267615 | -31.13381 |  +28.866193 |  -1.0000000 |  -1.0000000              |    2.91e+01       | False   | ['sonst']
+  L2b zweiter Spin-Lift: dc = theta/4                                                |      13.86619 | -0.500  |   -31.133807 | -31.13381 |   -0.000000 |  -0.5000000 |  -0.5000000              |    1.71e-13       | True    | ['Z01+0']
+  L3a W additiv +pi/2 auf der Feldphase (W = diag(1,-i), Faktor -i = e^{-i pi/2}; Vorzeichen +) |     117.73239 | -1.000  |  +177.732385 | -31.13381 | -151.133807 |  -1.0000000 |  -1.0000000              |    1.51e+02       | False   | ['sonst']
+  L3b W additiv -pi/2 auf der Feldphase                                              |     -62.26761 | -1.000  |  +177.732385 | -31.13381 | -151.133807 |  -1.0000000 |  -1.0000000              |    1.51e+02       | False   | ['sonst']
+  L3c W auf der Stromphase (+pi/2 = +pi/4 Feld)                                      |      72.73239 | -1.000  |   +87.732385 | -31.13381 | +118.866193 |  -1.0000000 |  -1.0000000              |    1.19e+02       | False   | ['sonst']
+  L3d W auf der Stromphase (-pi/2 = -pi/4 Feld)                                      |     -17.26761 | -1.000  |   -92.267615 | -31.13381 |  -61.133807 |  -1.0000000 |  -1.0000000              |    6.14e+01       | False   | ['sonst']
+  L4a Vorzeichen-Abbildung delta_I = sign(c) delta_R (H426): dc = +- delta_nu        |      27.73239 | -1.000  |    -2.267615 | -31.13381 |  +28.866193 |  -1.0000000 |  -1.0000000              |    2.91e+01       | False   | ['sonst']
+  L4b Baum-Verhaeltnis pi/12 : pi/6 als lineare Abbildung delta_Re -> delta_Im: dc = delta_nu/2 |      13.86619 | -0.500  |   -31.133807 | -31.13381 |   -0.000000 |  -0.5000000 |  -0.5000000              |    1.71e-13       | True    | ['Z01+0']
+  L4c Baum-Differenz pi/6 - pi/12 als Verschiebung: dc = delta_nu - pi/12            |      12.73239 | -1.000  |   -32.267615 | -31.13381 |   -1.133807 |  -1.0000000 |  -1.0000000              |    1.43e+00       | False   | ['sonst']
+  Kontrolle: L1b/L2b/L4b sind als Feldphase dieselbe Funktion dc = delta_nu/2 (die Zeilen sind durch die Lesart verschieden, nicht durch die Zahl).
+  Kontrolle mit S(theta) statt fields_dc: Fluss theta = 2 delta_nu (L1a, L2a): a(phi) = -2.267615, Treffer False, max|a-Z01| 2.9e+01, da/dx(phi) = -1.0000000
+  Kontrolle mit S(theta) statt fields_dc: Fluss theta = delta_nu (L1b, L2b, L4b: Re-Zustand beim Im-Winkel pi/6 - x): a(phi) = -31.133807, Treffer True, max|a-Z01| 1.7e-13, da/dx(phi) = -0.5000000
+  Kleine x (erste Ordnung), a(x):
+    L1a Re-Fluss = Feld, Strom = Kommutator (2 x Feldphase); Z01: x = 1e-04:   -0.0057, x = 1e-03:   -0.0573, x = 1e-02:   -0.5730; Z01 -> -30.0029
+    L1b Re-Fluss-Objekt als STROM gelesen (Strom-Phase delta_nu,: x = 1e-04:  -30.0029, x = 1e-03:  -30.0286, x = 1e-02:  -30.2865; Z01 -> -30.0029
+    L1c Z01 auf FELDebene gelesen (o_k als Feldphase delta_nu)  : x = 1e-04:   -0.0057, x = 1e-03:   -0.0573, x = 1e-02:   -0.5730; Z01 -> -30.0029
+    L2a ein Spin-Lift: dc = theta/2 (H247, Bestand), theta = 2 d: x = 1e-04:   -0.0057, x = 1e-03:   -0.0573, x = 1e-02:   -0.5730; Z01 -> -30.0029
+    L2b zweiter Spin-Lift: dc = theta/4                         : x = 1e-04:  -30.0029, x = 1e-03:  -30.0286, x = 1e-02:  -30.2865; Z01 -> -30.0029
+    L3a W additiv +pi/2 auf der Feldphase (W = diag(1,-i), Fakto: x = 1e-04: +179.9943, x = 1e-03: +179.9427, x = 1e-02: +179.4270; Z01 -> -30.0029
+    L3b W additiv -pi/2 auf der Feldphase                       : x = 1e-04: +179.9943, x = 1e-03: +179.9427, x = 1e-02: +179.4270; Z01 -> -30.0029
+    L3c W auf der Stromphase (+pi/2 = +pi/4 Feld)               : x = 1e-04:  +89.9943, x = 1e-03:  +89.9427, x = 1e-02:  +89.4270; Z01 -> -30.0029
+    L3d W auf der Stromphase (-pi/2 = -pi/4 Feld)               : x = 1e-04:  -90.0057, x = 1e-03:  -90.0573, x = 1e-02:  -90.5730; Z01 -> -30.0029
+    L4a Vorzeichen-Abbildung delta_I = sign(c) delta_R (H426): d: x = 1e-04:   -0.0057, x = 1e-03:   -0.0573, x = 1e-02:   -0.5730; Z01 -> -30.0029
+    L4b Baum-Verhaeltnis pi/12 : pi/6 als lineare Abbildung delt: x = 1e-04:  -30.0029, x = 1e-03:  -30.0286, x = 1e-02:  -30.2865; Z01 -> -30.0029
+    L4c Baum-Differenz pi/6 - pi/12 als Verschiebung: dc = delta: x = 1e-04:  -30.0057, x = 1e-03:  -30.0573, x = 1e-02:  -30.5730; Z01 -> -30.0029
+  Ueberblick Treffer je Kandidat (Wert und Ableitung): L1a: False; L1b: True; L1c: False; L2a: False; L2b: True; L3a: False; L3b: False; L3c: False; L3d: False; L4a: False; L4b: True; L4c: False
+
+============================================================================================================================
+T2  Gleiche Regel im Im-Sektor: Im-Baum pi/12 (Feld), Kettenbaum (H425/H427), Klasse (H430)
+============================================================================================================================
+Regel je Kandidat, auf den Im-Sektor angewandt (Im-Feldphase des Bestands: dc_Im = delta_R = pi/12 = 15 Grad, H325 Teil A: Fluss theta = pi/6, Feld theta/2; Strom pi/6, H293):
+  (a) Pruefgleichung (H293: Rest^2 = cos^2(6 delta), loesbar genau bei delta = pi/12 + n pi/6) fuer die Im-Feldphase, alle 1344 (N)-Faelle fuer die beiden ersten Zeilen, sonst jeder 8. Fall (168):
+      Bestand: dc_Im = pi/12 (Feld; keine Regel)                                                                       delta =   15.000 Grad: Rest min/max 0.0000/0.0000 (Formel |cos 6 delta| = 0.0000), loesbar in 1344/1344 Faellen
+      Halbierung der Im-Feldphase (L1b/L2b/L4b als Regel 'delta/2' auch im Im-Sektor): dc_Im = pi/24                   delta =    7.500 Grad: Rest min/max 0.7071/0.7071 (Formel |cos 6 delta| = 0.7071), loesbar in 0/1344 Faellen
+      L3a/b W additiv +-pi/2 auf der Feldphase: dc_Im = pi/12 + pi/2                                                   delta =  105.000 Grad: Rest min/max 0.0000/0.0000 (Formel |cos 6 delta| = 0.0000), loesbar in 168/168 Faellen
+                                             dc_Im = pi/12 - pi/2                                                      delta =  -75.000 Grad: Rest min/max 0.0000/0.0000 (Formel |cos 6 delta| = 0.0000), loesbar in 168/168 Faellen
+      L3c/d W auf der Stromphase: dc_Im = pi/12 + pi/4                                                                 delta =   60.000 Grad: Rest min/max 1.0000/1.0000 (Formel |cos 6 delta| = 1.0000), loesbar in 0/168 Faellen
+                                    dc_Im = pi/12 - pi/4                                                               delta =  -30.000 Grad: Rest min/max 1.0000/1.0000 (Formel |cos 6 delta| = 1.0000), loesbar in 0/168 Faellen
+  (b) Kettenbaum (H425: Kernwinkel psi = 60 Grad - delta, K = 1/(3 cos^2 psi), Baum K = 2/3 <=> cos^2 psi = 1/2):
+      Bestand: dc_Im = pi/12 (Feld; keine Regel)                                                                       delta =   15.000: psi =   45.0000 Grad (60 - delta =   45.0000), cos^2 psi = 0.500000, K = 0.666667, K = 2/3: True
+      Halbierung der Im-Feldphase (L1b/L2b/L4b als Regel 'delta/2' auch im Im-Sektor): dc_Im = pi/24                   delta =    7.500: psi =   52.5000 Grad (60 - delta =   52.5000), cos^2 psi = 0.370590, K = 0.899465, K = 2/3: False
+      L3a/b W additiv +-pi/2 auf der Feldphase: dc_Im = pi/12 + pi/2                                                   delta =  105.000: psi =  135.0000 Grad (60 - delta =  -45.0000), cos^2 psi = 0.500000, K = 0.666667, K = 2/3: True
+                                             dc_Im = pi/12 - pi/2                                                      delta =  -75.000: psi =  135.0000 Grad (60 - delta =  135.0000), cos^2 psi = 0.500000, K = 0.666667, K = 2/3: True
+      L3c/d W auf der Stromphase: dc_Im = pi/12 + pi/4                                                                 delta =   60.000: psi =    0.0000 Grad (60 - delta =    0.0000), cos^2 psi = 1.000000, K = 0.333333, K = 2/3: False
+                                    dc_Im = pi/12 - pi/4                                                               delta =  -30.000: psi =   90.0000 Grad (60 - delta =   90.0000), cos^2 psi = 0.000000, K = 88903126270452367368593424252928.000000, K = 2/3: False
+  (c) Klasse (H430): Kopie-Massen amp_k = 1 + sqrt2 cos(Phase von U_k), g-Operator mit Spektrum = Kopie-Massen (Suche Schritt 0,05 Grad, Rest < 1e-6), Elektron auf g-fester Richtung F (eF = 1), S8-Vorzeichen; Basis: d = 225 Grad, j_e = 0:
+      Bestand: dc_Im = pi/12 (Feld; keine Regel)                                                                       delta =   15.000: Kopie-Massen [-0.       0.63397  2.36603], Ablesung Kopie 0 -15.000 (S8-Vorz. -1); g-Spektrum-Loesungen (x, j_e, eF) [(15.0, 1, 0.0), (105.0, 1, 0.0), (135.0, 0, 1.0), (225.0, 0, 1.0), (255.0, 2, 0.0), (345.0, 2, 0.0)]; mit eF = 1 und S8-Vorzeichen: [(225.0, 0, 1.0)]
+      Halbierung der Im-Feldphase (L1b/L2b/L4b als Regel 'delta/2' auch im Im-Sektor): dc_Im = pi/24                   delta =    7.500: Kopie-Massen [0.13908 0.4588  2.40211], Ablesung Kopie 0 -7.500 (S8-Vorz. -1); g-Spektrum-Loesungen (x, j_e, eF) [(7.5, 1, 0.0), (112.5, 1, 0.0), (127.5, 0, 1.0), (232.5, 0, 1.0), (247.5, 2, 0.0), (352.5, 2, 0.0)]; mit eF = 1 und S8-Vorzeichen: [(232.5, 0, 1.0)]
+      L3a/b W additiv +-pi/2 auf der Feldphase: dc_Im = pi/12 + pi/2                                                   delta =  105.000: Kopie-Massen [0.      0.63397 2.36603], Ablesung Kopie 0 -105.000 (S8-Vorz. -1); g-Spektrum-Loesungen (x, j_e, eF) [(15.0, 1, 0.0), (105.0, 1, 0.0), (135.0, 0, 1.0), (225.0, 0, 1.0), (255.0, 2, 0.0), (345.0, 2, 0.0)]; mit eF = 1 und S8-Vorzeichen: [(225.0, 0, 1.0)]
+                                             dc_Im = pi/12 - pi/2                                                      delta =  -75.000: Kopie-Massen [-0.36603  1.36603  2.     ], Ablesung Kopie 0 +75.000 (S8-Vorz. +1); g-Spektrum-Loesungen (x, j_e, eF) [(45.0, 1, 0.0), (75.0, 1, 0.0), (165.0, 0, 1.0), (195.0, 0, 1.0), (285.0, 2, 0.0), (315.0, 2, 0.0)]; mit eF = 1 und S8-Vorzeichen: [(165.0, 0, 1.0)]
+      L3c/d W auf der Stromphase: dc_Im = pi/12 + pi/4                                                                 delta =   60.000: Kopie-Massen [-0.41421  1.70711  1.70711], Ablesung Kopie 0 -60.000 (S8-Vorz. -1); g-Spektrum-Loesungen (x, j_e, eF) [(60.0, 1, 0.0), (180.0, 0, 1.0), (300.0, 2, 0.0)]; mit eF = 1 und S8-Vorzeichen: [(180.0, 0, 1.0)]
+                                    dc_Im = pi/12 - pi/4                                                               delta =  -30.000: Kopie-Massen [-0.22474  1.       2.22474], Ablesung Kopie 0 +30.000 (S8-Vorz. +1); g-Spektrum-Loesungen (x, j_e, eF) [(30.0, 1, 0.0), (90.0, 1, 0.0), (150.0, 0, 1.0), (210.0, 0, 1.0), (270.0, 2, 0.0), (330.0, 2, 0.0)]; mit eF = 1 und S8-Vorzeichen: [(150.0, 0, 1.0)]
+      Anmerkung: Fuer pi/24 bleibt eine formale Loesung (x = 232,5 Grad, j_e = 0, eF = 1) der g-Form; ihre Kopie-Massen sind aber nicht die des Baums (kleinste Masse 0,139 statt 0; K = 0,899 statt 2/3, Rest der Pruefgleichung 0,707). Die Klasse j_e = 0 ist nur als Etikett erhalten, der Baum nicht.
+  (d) Zusammenfassung T2 (konkret nachgerechnet): Regel 'Phase delta ist Strom-Phase, Feld = delta/2' in beiden Sektoren: Im-Feld pi/24, Pruefgleichung Rest, Kettenbaum K, H430-Klasse siehe oben.
+      Regel nur im Re-Sektor (Re: Strom-Ebene, Im: Feld-Ebene): Im-Befunde bleiben trivial unveraendert (dc_Im = pi/12, Bestand), aber das ist eine Zuordnung, die nur im Re-Sektor gilt.
+      Regel 'Phase delta ist Feld-Phase in beiden Sektoren' (Bestand von H325/H247/k662): Re bleibt bei kappa = 2 (L1a/L2a/L4a), a = -2,27 Grad, kein Z01.
+
+  Bestandssuche L2 (zweiter Spin-Lift im Re-Sektor), Textsuche in notes/research/hilbert_shift_felder_2026_11_24/**/*.md und v5_r*/ (Trefferzahl je Muster, ohne Vorab_H435/Ergebnis_H435):
+    Muster 'zweiter Spin-Lift': 0 Treffer
+    Muster 'zweiten Spin-Lift': 0 Treffer
+    Muster 'zweite Spin-Lift': 0 Treffer
+    Muster 'Spin-Lift.{0,80}Re-Sektor': 0 Treffer
+    Muster 'Re-Sektor.{0,80}Spin-Lift': 0 Treffer
+    Muster 'doppelter Spin': 0 Treffer
+    Muster 'Spin-Lift.{0,60}Viertel': 0 Treffer
+    Muster 'Viertelwinkel': 0 Treffer
+  Im Bestand tragen beide Baeume genau einen Spin-Lift: Im theta = pi/6 -> Feld pi/12; Re theta = pi/3 -> Feld pi/6 (H325 Teil A, k552/k662). L2b (zwei Stufen) haette fuer den Re-Sektor eine Stufe mehr als fuer den Im-Sektor.
+
+============================================================================================================================
+T3  Basis/Partner-Pruefung wie k664 fuer die Treffer (dc = delta_nu/2, kappa = 1): +G, S6 (Zeitrichtung), Reihenfolge g, j = 0..2; exakt (Winkel 1e-4) und Toleranz 0,01
+============================================================================================================================
+Treffer aus T1: L1b Re-Fluss-Objekt als STROM gelesen (Strom-Phase delta_nu, Feld = delta_nu/2); L2b zweiter Spin-Lift: dc = theta/4; L4b Baum-Verhaeltnis pi/12 : pi/6 als lineare Abbildung delta_Re -> delta_Im: dc = delta_nu/2
+Kontrolle: Ure(kappa = 1, sRe = +1, g, j = 0) aus k664 = fields_dc(dc_Re/2): 0.0e+00; alle Treffer sind als Feldkonfiguration identisch (dc = delta_nu/2), die T3-Tabelle gilt daher fuer jeden von ihnen einzeln.
+Rollen: Basis = Winkel auf 1e-4 gleich k661-Basis und sin dCP wie Basis; Partner = Winkel gleich, sin dCP gedreht; passt(0,01) = Winkel innerhalb 0,01, nicht exakt Basis-Winkel.
+Basis: s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.97989 dCP=258.49
+ B2  : s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.97989 dCP=101.51
+  sRe | sIm | Reihenf. | j | Lage a [Grad] | Familie                | Ergebnis (s_b: Rolle, sin dCP bezueglich Zeit-Einheit, max.Abw. Winkel)
+  +1  | +1  | g        | 0 |    -31.13381  | ['Z01+0']              | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  +1  | +1  | g        | 1 |    +88.86619  | ['Z01+120']            | keins
+  +1  | +1  | g        | 2 |   -151.13381  | ['Z01+240']            | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  +1  | -1  | g        | 0 |    -31.13381  | ['Z01+0']              | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  +1  | -1  | g        | 1 |    +88.86619  | ['Z01+120']            | keins
+  +1  | -1  | g        | 2 |   -151.13381  | ['Z01+240']            | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  -1  | +1  | g        | 0 |    +91.13381  | ['180-Z01+240']        | keins
+  -1  | +1  | g        | 1 |   -148.86619  | ['180-Z01+0']          | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  -1  | +1  | g        | 2 |    -28.86619  | ['180-Z01+120']        | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  -1  | -1  | g        | 0 |    +91.13381  | ['180-Z01+240']        | keins
+  -1  | -1  | g        | 1 |   -148.86619  | ['180-Z01+0']          | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  -1  | -1  | g        | 2 |    -28.86619  | ['180-Z01+120']        | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  +1  | +1  | g^-1     | 0 |    +91.13381  | ['180-Z01+240']        | keins
+  +1  | +1  | g^-1     | 1 |    -28.86619  | ['180-Z01+120']        | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  +1  | +1  | g^-1     | 2 |   -148.86619  | ['180-Z01+0']          | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  +1  | -1  | g^-1     | 0 |    +91.13381  | ['180-Z01+240']        | keins
+  +1  | -1  | g^-1     | 1 |    -28.86619  | ['180-Z01+120']        | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  +1  | -1  | g^-1     | 2 |   -148.86619  | ['180-Z01+0']          | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  -1  | +1  | g^-1     | 0 |    -31.13381  | ['Z01+0']              | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  -1  | +1  | g^-1     | 1 |   -151.13381  | ['Z01+240']            | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  -1  | +1  | g^-1     | 2 |    +88.86619  | ['Z01+120']            | keins
+  -1  | -1  | g^-1     | 0 |    -31.13381  | ['Z01+0']              | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  -1  | -1  | g^-1     | 1 |   -151.13381  | ['Z01+240']            | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  -1  | -1  | g^-1     | 2 |    +88.86619  | ['Z01+120']            | keins
+Zaehlung (48 Kombinationen): exakt Basis 4, exakt Partner 4, passt(0,01) mit anderen Winkeln 8
+Gemeinsame Hand und Zeitrichtung (+G in beiden Sektoren: sRe = sIm = +1; S6 schliesst -G aus, k664/H434), Reihenfolge g (H432):
+    sRe = sIm = +1 (g), j = 0: a =  -31.13381 ['Z01+0'] -> s_b +1: Basis (sin dCP -0.97989)
+    sRe = sIm = +1 (g), j = 1: a =  +88.86619 ['Z01+120'] -> keins
+    sRe = sIm = +1 (g), j = 2: a = -151.13381 ['Z01+240'] -> s_b -1: passt(0,01) (sin dCP +0.98233)
+    sRe = sIm = -1 (g), j = 0: a =  +91.13381 ['180-Z01+240'] -> keins
+    sRe = sIm = -1 (g), j = 1: a = -148.86619 ['180-Z01+0'] -> s_b -1: Partner (sin dCP +0.97989)
+    sRe = sIm = -1 (g), j = 2: a =  -28.86619 ['180-Z01+120'] -> s_b +1: passt(0,01) (sin dCP -0.98233)
+Exakter Partner mit +G, S6 (sRe = sIm = +1), g ueber irgendein j: nein (ausgeschlossen)
+Im Toleranzband 0,01 (kein exakter Partner, Winkelabweichung gegen Basis ~1e-3) bei +G, g: (j, s_b, sin dCP) = [(2, -1, 0.98233)]
+Partner mit gespiegeltem Fluss (nicht +G): (sRe -1, sIm +1, g, j 1, s_b -1); (sRe -1, sIm -1, g, j 1, s_b -1); (sRe +1, sIm +1, g^-1, j 2, s_b -1); (sRe +1, sIm -1, g^-1, j 2, s_b -1)
+
+Ende k665.
+
+Startwerte fuer die Wolfram-Gegenprobe: x = 0.039577340700; a(L1a) = -2.2676145865; a(L1b) = -31.1338072932; a(L3a) = 177.7323854135; a(L3c) = 87.7323854135; a(L4c) = -32.2676145865
