@@ -1,0 +1,37 @@
+Wortlaut der Ausgaben des MCP-Servers Wolfram (Print-Zeilen; Mehrzeiliges Formatierung des Servers). Drei Auswertungen (Block 1-3, siehe .wl).
+Hinweise: Die ersten zwei Gesamtlaeufe liefen in das 60-s-Limit (kein Ergebnis); ein Lauf von Block 1 mit dem Symbol E scheiterte (Set::wrsym: Symbol E is Protected, Ausgabe unbrauchbar) -> Neulauf mit Ef/Bf (unten).
+Warnungen "Symbol::undefined2: Global symbols ..." sind nur Lint-Hinweise des Servers (keine Nullreste); "MinValue::lpsub/MaxValue::lpsub" in Block 3 entstehen bei Simplify unter Annahmen (kein Einfluss auf Ergebnisse). Gam in der Reihe erscheint als Sqrt[Gam^2] (Gam nicht als positiv angenommen in Series), = Gam fuer Gam>0.
+
+--- Block 1 (T1) ---
+== T1 (Neulauf, E->Ef, B->Bf, Symbole R,al reell) ==
+E.B = 0
+|B|^2/|E|^2 - v^2 sin^2 = 0
+|p|^2-|q|^2 = 0
+p.q - E^2(1-v^2 sin^2)/4 = 0
+Exponent |p| in R: -2
+Exponent p.q in R: -4
+al=Pi/2: |B|/|E| = 686757/1250000   (= 0.5494056 = beta)
+
+--- Block 2 (T2) ---
+== T2 ==
+W = (a1 a2 + b1 b2 s1 s2)/(Pi r)
+Reduktion s^2=1: 0
+Kreuzterme (s1 allein, s2=0): 0
+Radialintegral (Halbraum, r=1): 1/(4 Pi)
+Bewegt N-Zerlegung (Null): 0
+Bewegt parallel (1+b^2)=1.30185 perp gamma=1.19681
+
+--- Block 3 (T3, T4) ---
+== T3 ==
+Reihe: -2 Sqrt[Gam^2] + Sqrt[Gam^2] kap^4/(64 Gam^4 r^4) - kap^2/(4 Sqrt[Gam^2] r^2)
+F = -(kap^2/(r^2 Sqrt[kap^2 + 4 Gam^2 r^2]))
+F<0 ?: True
+F Reihe r->oo: kap^4/(16 (Gam^2)^(3/2) r^5) - kap^2/(2 Sqrt[Gam^2] r^3) ; r->0: -(kap^2/(Sqrt[kap^2/r^2] r^3)) + 2 Gam^2/(Sqrt[kap^2/r^2] r)   (= -kap/r^2 + 2 Gam^2/kap fuer kap,r>0)
+Hellmann-Feynman <ZZ> = dE0/dJ: -(J/Sqrt[4 Gam^2 + J^2])
+{r/ell,E0,<ZZ>} kappa=2,Gam=1: {{1/10, -20.0998, -0.995037}, {1/2, -4.47214, -0.894427}, {1, -2.82843, -0.707107}, {2, -2.23607, -0.447214}, {10, -2.00998, -0.0995037}}
+== T4 ==
+radial: (a - m) (2 + a + m)
+Loesungen: {{a -> -2 - m}, {a -> m}}
+m=0..4: {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}}
+E0 4D Reihe: -2 Sqrt[Gam^2] + Sqrt[Gam^2] k4^4/(64 Gam^4 r^8) - k4^2/(4 Sqrt[Gam^2] r^4)
+4D: Delta4 (1/r^2) = 0 bei r>0: 0

@@ -1,0 +1,99 @@
+======================================================================
+T1  chirale Drehung = Dualitaetsdrehung der Bilineare?
+======================================================================
+[Dirac] gamma5^2=1 ok; E'+iB' = exp(-2i*theta)(E+iB) exakt: False;  exp(+2i*theta): True
+[Dirac] E_i (Beispiel i=1) = -2*(x0*y3 + x1*y2 - x2*y1 - x3*y0)
+[Dirac] Konvention: E'+iB' = exp(+2i*theta)(E+iB), d.h. E' = cos2t E - sin2t B, B' = cos2t B + sin2t E (Drehung um +2theta in der (E,B)-Ebene)
+[Dirac] |E|^2+|B|^2 invariant: True;  (E+iB).(E+iB) = E^2-B^2+2iE.B -> exp(4i*theta)*(...) : True (E.B und E^2-B^2 einzeln nicht invariant, erwartet)
+[chiral] gamma5^2=1 ok; E'+iB' = exp(-2i*theta)(E+iB) exakt: False;  exp(+2i*theta): True
+[chiral] E_i (Beispiel i=1) = -2*(x0*y3 + x1*y2 - x2*y1 - x3*y0)
+[chiral] Konvention: E'+iB' = exp(+2i*theta)(E+iB), d.h. E' = cos2t E - sin2t B, B' = cos2t B + sin2t E (Drehung um +2theta in der (E,B)-Ebene)
+[chiral] |E|^2+|B|^2 invariant: True;  (E+iB).(E+iB) = E^2-B^2+2iE.B -> exp(4i*theta)*(...) : True (E.B und E^2-B^2 einzeln nicht invariant, erwartet)
+
+======================================================================
+T2  Spinor-Bild von J_B: O mit Bilinear(O psi) = J_B(Bilinear(psi))
+======================================================================
+(a) diskret: M = Gamma_A * exp(i t gamma5), t = k*pi/8 (k=0..7), 16 Basismatrizen; Phase ist irrelevant (|Phase|^2 = 1)
+    Kandidaten mit Bilinear(M psi) im Raum span(E,B) exakt: 256
+    linear    Ziel E'=+B,B'=+E (J_B)                            : Treffer 2  z.B. [('g0', 2), ('g0g5', 6)]
+    linear    Ziel E'=+B,B'=-E (J_B o P, Drehung +90)           : Treffer 2  z.B. [('1', 6), ('g5', 2)]
+    linear    Ziel E'=-B,B'=+E (P o J_B, Drehung -90)           : Treffer 2  z.B. [('1', 2), ('g5', 6)]
+    linear    Ziel E'=-B,B'=-E (J_B o ChargeSign)               : Treffer 2  z.B. [('g0', 6), ('g0g5', 2)]
+    antilinear Ziel E'=+B,B'=+E (J_B)                            : Treffer 2  z.B. [('s02', 6), ('s13', 2)]
+    antilinear Ziel E'=+B,B'=-E (J_B o P, Drehung +90)           : Treffer 2  z.B. [('g2', 2), ('g2g5', 6)]
+    antilinear Ziel E'=-B,B'=+E (P o J_B, Drehung -90)           : Treffer 2  z.B. [('g2', 6), ('g2g5', 2)]
+    antilinear Ziel E'=-B,B'=-E (J_B o ChargeSign)               : Treffer 2  z.B. [('s02', 2), ('s13', 6)]
+
+(b) kontinuierlich: min ||M^dag A_a M - (R A)_a|| ueber alle M in C^(4x4), 300 Zufallsstarts je Fall (Referenzfaelle: Drehung exp(i pi/4 g5), P=g0 mit E->-E,B->B)
+    Referenz exp(i pi/4 g5): induzierte Wirkung E->+0E-1B? (Restfehler 0.0e+00); E'=[ 0.  0.  0. -1.  0.  0.], B'=[1. 0. 0. 0. 0. 0.]
+    Referenz Parität g0: E'=[-1.  0.  0.  0.  0.  0.], B'=[0. 0. 0. 1. 0. 0.] (Restfehler 0.0e+00)
+    Kontrolle: Ziel = Drehung exp(i pi/4 g5) linear   : min Residuum 1.640e-16
+    Kontrolle: Ziel = Drehung exp(i pi/4 g5) antilinear: min Residuum 2.801e-16
+    linear    Ziel E'=+B,B'=+E (J_B)                            : min Residuum 1.007e-16
+    linear    Ziel E'=+B,B'=-E (J_B o P, Drehung +90)           : min Residuum 6.443e-17
+    linear    Ziel E'=-B,B'=+E (P o J_B, Drehung -90)           : min Residuum 1.932e-16
+    linear    Ziel E'=-B,B'=-E (J_B o ChargeSign)               : min Residuum 4.080e-17
+    antilinear Ziel E'=+B,B'=+E (J_B)                            : min Residuum 1.100e-16
+    antilinear Ziel E'=+B,B'=-E (J_B o P, Drehung +90)           : min Residuum 2.827e-17
+    antilinear Ziel E'=-B,B'=+E (P o J_B, Drehung -90)           : min Residuum 5.297e-17
+    antilinear Ziel E'=-B,B'=-E (J_B o ChargeSign)               : min Residuum 3.753e-17
+
+(c) Strukturargument: det der Wirkung auf (E,B) in R^6
+    E'=+B,B'=+E (J_B)                            : det_6 = -1;  det auf Ebene (E_i,B_i) je i = -1
+    E'=+B,B'=-E (J_B o P, Drehung +90)           : det_6 = +1;  det auf Ebene (E_i,B_i) je i = +1
+    E'=-B,B'=+E (P o J_B, Drehung -90)           : det_6 = +1;  det auf Ebene (E_i,B_i) je i = +1
+    E'=-B,B'=-E (J_B o ChargeSign)               : det_6 = -1;  det auf Ebene (E_i,B_i) je i = -1
+
+======================================================================
+T3  Ruhe-Hamiltonian H = m g0: Zwei-Zustands-Block
+======================================================================
+Eigenschaft O^2 fuer O = g0 exp(i pi/4 g5): ||O^2 - 1|| = 0.0 ; g0*O = exp(i pi/4 g5), O*g0 = exp(-i pi/4 g5) -> [H,O] = 2.82842712474619
+antilineare J_B-Loesung fuer T3: psi -> s02 exp(i 6pi/8 g5) psi*
+O = g0 (Paritaet, Basis {psi, g0 psi}): |H01|/m in [0.2090,1.0000], |H00|/m in [0.0007,0.9779], Luecke/(2m) in [1.000000,1.000000]
+O = g0 exp(i pi/4 g5) (LINEARE J_B-Loesung aus T2): |H01|/m in [0.0351,0.9980], |H00|/m in [0.0000,0.9962], Luecke/(2m) in [0.707175,0.999942]
+O = antilineare J_B-Loesung: |H01|/m in [0.0103,0.7040], |H00|/m in [0.0002,0.9919], Luecke/(2m) in [0.044338,0.707034]
+O = exp(i pi/4 g5) (Drehung +90 grad): |H01|/m in [0.0101,0.9878], |H00|/m in [0.0003,0.9723], Luecke/(2m) in [0.026394,0.999838]
+O = g5: |H01|/m in [0.0193,0.9972], |H00|/m in [0.0000,0.9892], Luecke/(2m) in [0.030966,0.999967]
+  (H00 = <psi|H|psi> = m psibar psi; reine X-Form -Gamma X nur wenn H00 = 0, d.h. psibar psi = 0)
+Chiralitaetsbasis {chi, g0 chi} (chi = P_L psi bzw. P_R psi): max |H - m X| ueber 400 Zufallsspinoren = 7.86e-16 (g0 chi hat die andere Chiralitaet)
+  => exakt H = m X, Gamma = m (c = 1, Vorzeichen per Basiswahl), Luecke 2m. Aber der Partner g0 chi ist die Paritaets-/Chiralitaetsspiegelung, kein J_B-Bild (T2).
+Qiskit H = m X, m = 1 (Einheiten): max|P_flip(t) - sin^2(m t)| = 4.44e-16; Rabi-Kreisfrequenz Omega = 2m = 2.00000000 (E-Einheiten), halber Flip bei t = pi/(2m) = 1.570796 /MeV
+Qiskit H = m X, Elektron 0.51099895 MeV: max|P_flip(t) - sin^2(m t)| = 6.66e-16; Rabi-Kreisfrequenz Omega = 2m = 1.02199790 (E-Einheiten), halber Flip bei t = pi/(2m) = 3.073972 /MeV = 2.0233e-21 s
+
+======================================================================
+T4  Zwei Paare: H = -G1 X1 - G2 X2 + J Z1 Z2
+======================================================================
+charpoly: (Gamma1**2 - 2*Gamma1*Gamma2 + Gamma2**2 + J**2 - lambda**2)*(Gamma1**2 + 2*Gamma1*Gamma2 + Gamma2**2 + J**2 - lambda**2)
+Eigenwerte: [-sqrt(Gamma1**2 - 2*Gamma1*Gamma2 + Gamma2**2 + J**2), sqrt(Gamma1**2 - 2*Gamma1*Gamma2 + Gamma2**2 + J**2), -sqrt(Gamma1**2 + 2*Gamma1*Gamma2 + Gamma2**2 + J**2), sqrt(Gamma1**2 + 2*Gamma1*Gamma2 + Gamma2**2 + J**2)]
+Grundenergie E0 = -sqrt(J^2+(G1+G2)^2); Nullstelle des charpoly: 0
+Reihe in J: (J**4/8 - J**2*(Gamma1 + Gamma2)**2/2 - (Gamma1 + Gamma2)**4)/(Gamma1 + Gamma2)**3
+2. Ordnung: -1/(2*Gamma1 + 2*Gamma2) * J^2   (erwartet -1/(2(G1+G2)))
+4. Ordnung: 1/(8*(Gamma1 + Gamma2)**3) * J^4
+Grenzfall G2->0 (Quelle springt nicht, Z2 erhalten): E0 = -sqrt(Gamma1**2 + J**2)  = -G1 - J^2/(2 G1) + ...;  Koeff J^2: -1/(2*Gamma1)
+Grenzfall G2->oo: E0 + G1 + G2 = 0  ; Koeff J^2 ->  0
+Gleiche Gamma (G1=G2=G): J^2-Koeff = -1/(4*Gamma1)  (-J^2/(4G), H440)
+numerisch: max |E0_exakt - (-sqrt(J^2+(G1+G2)^2))| ueber 200 Zufallswerte = 4.44e-15
+
+Vergleich mit -V^2/(2 m1), V = -alpha/r (Koeffizient von alpha^2/r^2):
+   unser Term: -1/(2(G1+G2)); KG: -1/(2 m1).  Verhaeltnis ours/KG = m1/(G1+G2) mit G1=m1 -> m1/(m1+G2).
+   G2 = G1 (gleiche Masse, H440: -J^2/(4G))          : Verhaeltnis = 0.5
+   G2 = 0.001 G1 (Quelle springt kaum)               : Verhaeltnis = 0.999001
+   G2 = 1000 G1 (schwere Quelle mit G2=m2)           : Verhaeltnis = 0.000999001
+   G2 = 1e6 G1                                       : Verhaeltnis = 9.99999e-07
+   => Gamma2 = m2 -> oo (statische Quelle) gibt Verhaeltnis -> 0; das KG-Verhalten (Verhaeltnis 1) entsteht nur fuer Gamma2 -> 0.
+
+======================================================================
+T5  Zahlen (nur Zahlen, kein Treffer gesucht)
+======================================================================
+hbar c = 197.3269804 MeV fm, alpha = 1/137.035999 = 7.297352574e-03
+ell_e = alpha/(2 m_e) = 1.408970e+00 fm   (alpha/m_e = 2.817940e+00 fm)
+ell_mu = alpha/(2 m_mu) = 6.814247e-03 fm   (alpha/m_mu = 1.362849e-02 fm)
+ell_tau = alpha/(2 m_tau) = 4.051992e-04 fm   (alpha/m_tau = 8.103984e-04 fm)
+r_e = alpha/m_e = 2.817940e+00 fm; ell_e/r_e = 0.5000
+Lambda-Laenge hbar c / (2.24 meV) = 8.809240e+10 fm = 8.809240e+01 um... (1 fm=1e-15 m): 88.0924 um
+ell_e/L_Lambda = 1.599423e-11;  L_Lambda/ell_e = 6.252255e+10
+ell_mu/L_Lambda = 7.735340e-14;  L_Lambda/ell_mu = 1.292768e+13
+ell_tau/L_Lambda = 4.599707e-15;  L_Lambda/ell_tau = 2.174052e+14
+ell_mu/ell_e = 0.004836 (= m_e/m_mu = 0.004836); ell_tau/ell_e = 2.875854e-04; ell_tau/ell_mu = 5.946353e-02
+log10(L_Lambda/ell_e) = 10.7960; log10(L_Lambda/ell_mu) = 13.1115; log10(L_Lambda/ell_tau) = 14.3373
+Hinweis: keine Treffersuche; die Laengen liegen ca. 10 Groessenordnungen auseinander.

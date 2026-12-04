@@ -1,0 +1,36 @@
+(* k672b_out.txt: Ausgabe der Wolfram-Gegenprobe k672b_gegenprobe.wl (MCP-Evaluator, drei Bloecke).
+   Die Print-Ausgaben sind sinngemaess uebernommen: die Zeilen tragen im Original das Praefix "During evaluation of In[1]:=";
+   die zweidimensionale Formelsatzdarstellung (Bruch-/Exponentenzeilen) ist in Eine-Zeile-Form aufgeloest, Inhalt unveraendert.
+   Nicht wortwoertlich, weil der Evaluator die Ausgabe als Textbild mit Exponentenzeilen liefert.
+   Vorgeschichte: Ein Gesamtlauf lief ins 60-s-Zeitlimit (keine Ausgabe); ein erster T1-Lauf mit LeviCivita meldete
+   "Symbol::undefined2: Global symbols ... LeviCivita ... undefined" (A_a nicht hermitesch, Nullreste ungleich 0) und wurde verworfen;
+   die abgelegte Fassung setzt B_i = sigma^{23}, sigma^{31}, sigma^{12} explizit. Warnungen im Block 3 (MinValue::lpsub / MaxValue::lpsub,
+   "Message text not found") traten bei Simplify/Limit auf und beeinflussten kein Ergebnis. Nullreste unten sind symbolisch exakt 0 (T1, Charpoly) bzw.
+   numerisch mit 40 Stellen und Toleranz 1e-30 (T2). *)
+
+--- Block 1 ---
+=== T1 ===
+Dirac: g5^2 = 1: True; A_a hermitesch: True
+Dirac: E'+iB' = exp(+2 i t)(E+iB): Nullreste {0, 0, 0, 0, 0, 0} -> exakt: True; exp(-2 i t) exakt: False
+chiral: g5^2 = 1: True; A_a hermitesch: True
+chiral: E'+iB' = exp(+2 i t)(E+iB): Nullreste {0, 0, 0, 0, 0, 0} -> exakt: True; exp(-2 i t) exakt: False
+
+--- Block 2 ---
+=== T2 (linear; Clifford-Basis x exp(i t g5), t=k Pi/8; Pruefung mit 40-stelliger Zahlenarithmetik, Toleranz 1e-30) ===
+Basisgroesse 16, Rang 16
+linear Ziel (E'=1 B, B'=1 E): Treffer 2 {{g0, 2}, {g0g5, 6}}
+linear Ziel (E'=1 B, B'=-1 E): Treffer 2 {{1, 6}, {g5, 2}}
+linear Ziel (E'=-1 B, B'=1 E): Treffer 2 {{1, 2}, {g5, 6}}
+linear Ziel (E'=-1 B, B'=-1 E): Treffer 2 {{g0, 6}, {g0g5, 2}}
+
+--- Block 3 ---
+=== T4 ===
+Eigenwerte: {-Sqrt[g1^2 - 2 g1 g2 + g2^2 + jj^2], Sqrt[g1^2 - 2 g1 g2 + g2^2 + jj^2], -Sqrt[g1^2 + 2 g1 g2 + g2^2 + jj^2], Sqrt[g1^2 + 2 g1 g2 + g2^2 + jj^2]}
+charpoly(E0) Nullrest: 0
+Reihe: (-8 (g1 + g2)^2 - 4 jj^2 + jj^4/(g1 + g2)^2) / (8 Sqrt[(g1 + g2)^2])
+J^2-Koeff: -(1/2) 1/Sqrt[(g1 + g2)^2]; J^4-Koeff: 1/(8 ((g1 + g2)^2)^(3/2))
+G1=G2: J^2-Koeff = -(1/4) 1/Sqrt[g1^2]
+G2->0: -Sqrt[g1^2] - jj^2/(2 Sqrt[g1^2]); Verhaeltnis ours/(-1/(2 G1)) = g1/Sqrt[g1^2]
+Verhaeltnis allgemein ours/KG = g1/Sqrt[(g1 + g2)^2]
+G2->oo: Limit E0+G1+G2 = 0; Limit J^2-Koeff = 0
+(* Sqrt[x^2] = x fuer positive Gamma; Verhaeltnis = Gamma1/(Gamma1+Gamma2) *)

@@ -10,6 +10,12 @@ Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, [
 Wörterbuch, S1 aus H125, Stromerhaltung beim Spalten des HC (seit H359 statt „Gewichte des HC“), N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
 wenn er aus den übrigen hergeleitet ist, Umbenennen zählt nicht. Quarks sind noch nicht enthalten. [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
 
+**H442 vom 04.12.2026 (OP5, Seed-Liste).** Urteil widerlegt (Vorab-Notiz vor der Rechnung). Frage: Legt eine Masse des Bestands die Sprungamplitude Γ aus H440/H441 fest?
+Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand und E↔B-Bild (linear nur mit γ⁰); dafür gibt es keinen festen Faktor. Γ bleibt gesetzt, OP5 offen
+(negativer Schluss r56). Nachträglich: Bindung bei nur einem springenden Paar hat die Klein-Gordon-Form −V²/(2m). Seed-Liste gleich.
+
+**H441 vom 04.12.2026 (OP5, Seed-Liste).** Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage: Gibt der Bestand ein Abstandsprofil für die Kopplung zweier J_B-Paare? Mit der Lesart „Sonde = Punktquelle“ ja: J = κ/r (κ = α für eine elektrische Ladung), die Bindung aus H440 wird eine anziehende Kraft (1/r² nah, 1/r³ weit). Eine Länge gibt es nur als ℓ = α/(2Γ) mit gesetzter Sprungamplitude Γ. OP5 bleibt beim Negativ-Schluss r56; Seed-Liste gleich.
+
 **H440 vom 04.12.2026 (OP5, Seed-Liste).** Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage: Binden korrelierte J_B-Sprünge zweier Paare in zweiter Ordnung? Ja: Die Kopplung J = 4 q₁·q₂ der unterscheidenden Anteile gibt mit Sprungamplitude Γ immer eine negative Verschiebung (−J²/(4Γ) + …), unabhängig von σ, Hand und Lage; kein gerichteter Impuls. Eine Kraft bräuchte ein Abstandsprofil, eine Skala Γ; beides fehlt im Bestand. OP5 bleibt beim Negativ-Schluss r56; Seed-Liste gleich.
 
 **H439 vom 04.12.2026 (OP5, Seed-Liste).** Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage: Legt der Bestand fest, ob der J_B-Austausch anzieht oder abstößt? Nur mit einem neuen Vorzeichen: Einzig die Zeitrichtung S6 zusammen mit der Rolle der Sonde (M oder T) hat die passenden Paritäten, die Hand von G nicht. Eine mittlere Kraft gibt es auch dann nicht, weil Sprung und Rücksprung sich exakt aufheben (J_B² = 1). OP5 bleibt beim Negativ-Schluss r56; Seed-Liste gleich.

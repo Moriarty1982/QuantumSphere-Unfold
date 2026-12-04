@@ -8,6 +8,16 @@
 - **Artikel-Stand:** Physik-Paper und deutscher Preprint nicht auf v5-r19 nachgezogen (außerhalb dieses Auftrags); beim nächsten Artikelabgleich ergänzen.
 - Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten, H441 nicht; H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
 
+## 04.12.2026 · H442 (k672) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H442** (Marc Karte „Γ an Massenskala binden“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/`): widerlegt. Chirale Drehung = Dualitätsdrehung (2θ); Masse = Sprungamplitude nur zwischen Chiralitäten, J_B linear nur als γ⁰e^{iπ/4γ₅}, kein fester Faktor. Nachträglich Klein-Gordon-Form −V²/(2m) bei einem springenden Paar. Seed-Liste gleich. H441 und H442 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H442, k672; **nächste freie Nummern ab H443, k673** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H441 (k671) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H441** (Marc Karte „Abstandsprofil im Bestand suchen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/abstandsprofil_h441/`): trägt teilweise. Mit Lesart Punktquelle J = κ/r (κ = α), Kraft anziehend, Länge nur ℓ = α/(2Γ). Bilanz H436–H441 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen. PR #700 (H438–H440) gemergt.
+- Zuletzt hier vergeben H441, k671; **nächste freie Nummern ab H442, k672** (gegen parallele Threads prüfen).
+
 ## 04.12.2026 · H440 (k670) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H440** (Marc Karte „Schwankungen zweiter Ordnung“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/`): trägt teilweise. W = 4p₁·p₂ + 4s₁s₂ q₁·q₂, Bindung −J²/(4Γ) immer negativ, kein mittlerer Impuls; Kraft nur mit gesetztem Profil, Γ gesetzt. Bilanz H436–H440 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
