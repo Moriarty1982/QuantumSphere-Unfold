@@ -1,0 +1,93 @@
+beta = 0.5494056  x = 0.30184651331136003  gamma_L = 1.8646995798675325  1/gamma_L = 0.5362794150846752
+u(M) = 1.0000000000000002  Scheibe M = [0.53627942 0.         0.84404051]  |b|= 1.0
+Scheibe T=J_B(M) = [-0.53627942  0.          0.84404051]
+Scheibe R_pi/2(M) = [-5.36279415e-01  6.56752869e-17  8.44040514e-01]  Scheibe J_B(M) = [-0.53627942  0.          0.84404051]
+b_3 = 2beta/(1+beta^2)?  0.8440405138122452
+
+======== T1 Platz ========
+Schub: s' - s = 0 (symbolischer Nullrest)
+Schub: u' - u = 2*v*(-B1**2*v - 2*B1*E2 - B2**2*v + 2*B2*E1 - E1**2*v - E2**2*v)/(v**2 - 1) (nicht null, u ist nicht Schub-invariant; s ist es)
+=> Schuebe lassen s fest; b_S=Re(s)/u wechselt Vorzeichen nicht beliebig: s(M)>0 reell, s(T)<0 reell, s fest => M nie T (Re s hat festes Vorzeichen).
+s(M) = 0.5362794150846752  s(T) = -0.5362794150846752
+J_B R_a J_B - R_(-a):  Matrix([[0, 0, 0]]) Matrix([[0, 0, 0]]) (Nullrest: JRJ = R_-a)
+J_B R_a J_B - R_(+a) ungleich 0 (Beispiel a=pi/3, E=x,B=y): [0, sqrt(3), 0]
+s(R_a)/s = exp(2*I*alpha)  -> s -> exp(+2 i a) s bei z=E+iB -> e^{ia} z (Vorab-Notiz schreibt e^{-2ia}: Konvention)
+s'(R_a) - e^{2ia}s = 0
+b_S' - (bS cos2a - bC sin2a) = 0
+b_C' - (bS sin2a + bC cos2a) = 0
+=> R_a dreht (b_S,b_C) um +2a um die b_3-Achse (b_S -> b_C positiv); b_3 fest (|S|/u fest, s. T2)
+alpha=pi/2: b_S' = (B1**2 + B2**2 + B3**2 - E1**2 - E2**2 - E3**2)/(B1**2 + B2**2 + B3**2 + E1**2 + E2**2 + E3**2) (= -b_S), also R_pi/2 M -> T-Scheibe; numerisch [-5.36279415e-01  6.56752869e-17  8.44040514e-01]
+Numerisch: R_{pi/2}(M) = T bis auf E,B-Vektoren? E'= [ 5.36662147e-17 -4.81518735e-01  0.00000000e+00] B'= [8.76435798e-01 2.94845189e-17 0.00000000e+00]  vs J_B(M): E= [0.         0.48151874 0.        ] B= [0.8764358 0.        0.       ]
+
+======== T2 Energie ========
+u(R_a)-u = 0
+S(R_a)-S = Matrix([[0, 0, 0]])
+sigma(R_a)-sigma = Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])
+|s|^2 - u^2 + 4|S|^2 = 0
+|s(R_a)|^2-|s|^2 = 0
+E-Anteil E'^2/u von M: 1/(1+x) - sin^2(a)/gamma_L ; Mittel <sin^2(a0 sin tau)> = (1-J0(2 a0))/2
+Reihe <sin^2 alpha> = alpha0**6/72 - alpha0**4/8 + alpha0**2/2
+<sin^2> exakt (alpha0=0.1) = 0.004987513880211847  numerisch = 0.004987513880211805  alpha0^2/2 = 0.005000000000000001
+E-Anteil statisch = 0.7681397075423376  Zeitmittel = 0.765465006515931  Aenderung = -0.0026747010264067082  (= -<sin^2>/gamma_L:  -0.0026747010264067082 )
+num. Zeitmittel E-Anteil = 0.7654650065159309  u min/max = 0.9999999999999999 1.0000000000000004  max|S-S0| = 1.1102230246251565e-16
+Mittel u = 1.0  Mittel S = [0.         0.         0.42202026]  S0 = [0.         0.         0.42202026]
+J_B: u'-u = 0  S'+S = Matrix([[-2*B2*E3 + 2*B3*E2, 2*B1*E3 - 2*B3*E1, -2*B1*E2 + 2*B2*E1]])  s' + conj(s) = 0
+J_B: sigma'-sigma = Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])
+Paritaet E->-E: S -> Matrix([[0, 0, 0]]) (S'=-S); s' - conj(s) = 0
+
+======== T3 Sichtbarkeit ========
+S(M) = [0.         0.         0.42202026]  |S|/u = 0.42202025690612255  = b_3/2 = 0.42202025690612255
+R_a: Delta S = 0 (T2 symbolisch), bei fester u.
+J_B: Delta S = [ 0.          0.         -0.84404051]  |Delta S|/u = 0.8440405138122451  = b_3 = 0.8440405138122451
+Rot_x(pi)∘D (M): E = [5.36662147e-17 4.81518735e-01 0.00000000e+00] B = [ 8.76435798e-01 -2.94845189e-17  0.00000000e+00]  J_B(M): E = [0.         0.48151874 0.        ] B = [0.8764358 0.        0.       ]  gleich: True
+  S nach Rot∘D = [ 0.          0.         -0.42202026]  (Delta S = [ 0.          0.         -0.84404051] ); D allein: Delta S = [-0.  0.  0.]
+  allgemein: Rot_x(pi)∘D = J_B nur auf M (E||x, B||y), nicht fuer beliebige E,B; Rot erhaelt die Scheibenkoordinaten.
+  => nur eine rauemliche Drehung (kein Feldfreiheitsgrad, Symmetrie des Vakuums) kehrt S um; Duality allein nie.
+F(alpha)=E' = [0.876435797729838*cos(a), -0.48151873531324*sin(a), 0] 
+  Entwicklung 2. Ordnung: [0.876435797729838 - 0.438217898864919*a**2, -0.48151873531324*a, 0]
+  <F_x>(a0) exakt = J0(a0)/sqrt(1+x) =  0.8742460772861095  F_x(0)= 0.8764357977298382  Delta<F_x> = -0.002189720443728708  ~ -a0^2/4/sqrt(1+x) = -0.002191089494324596
+  <F_y> = 0 (sin a ungerade):  0.0 num.; num. <F_x> = 0.8742460772861095
+  <|F|^2> = <E'^2> = u*E-Anteil: 0.7654650065159312
+  => Kraft: 1. Ordnung ~ y-Richtung, Mittel 0; 2. Ordnung: F_x -a^2/2, Mittel -a0^2/4/sqrt(1+x) NICHT null (Betrag der Kraft aendert sich, Zyklusmittel ungleich null).
+
+-- Qiskit 2.6.3 --
+Bloch(Z,X,Y) praepariert = [5.36279415e-01 5.16825757e-17 8.44040514e-01]  erwartet [0.53627942 0.         0.84404051]
+  alpha=0.0000: Bloch=[5.36279415e-01 5.16825757e-17 8.44040514e-01], R_a-Vorhersage=[0.53627942 0.         0.84404051], max|diff|=1.11e-16
+  alpha=0.0500: Bloch=[0.53360025 0.05353861 0.84404051], R_a-Vorhersage=[0.53360025 0.05353861 0.84404051], max|diff|=1.11e-16
+  alpha=0.1000: Bloch=[0.52558953 0.10654227 0.84404051], R_a-Vorhersage=[0.52558953 0.10654227 0.84404051], max|diff|=3.33e-16
+  alpha=0.7854: Bloch=[0.         0.53627942 0.84404051], R_a-Vorhersage=[3.28376435e-17 5.36279415e-01 8.44040514e-01], max|diff|=1.11e-16
+  alpha=1.5708: Bloch=[-5.36279415e-01  1.39927112e-17  8.44040514e-01], R_a-Vorhersage=[-5.36279415e-01  6.56752869e-17  8.44040514e-01], max|diff|=1.11e-16
+  => RY(+2a) reproduziert R_a (Drehung b_S->b_C um 2a um Y=b_3); alpha=pi/2: b_S = -0.5362794150846751 = -b_S(M)
+  b_S(alpha) = [np.float64(0.5363), np.float64(0.0), np.float64(-0.5363), np.float64(0.0), np.float64(0.5363), np.float64(0.0), np.float64(-0.5363), np.float64(-0.0), np.float64(0.5363)] (alpha= k*pi/4)
+Delta = 2/gamma_L = 1.0725588301693505
+g/Delta | max dZ (aus M) | mean dZ (aus M) | max dZ (aus |0>, b_S=1) | mean (|0>) | Rabi P_max=(2g/D)^2/(1+(2g/D)^2) | (g/D)^2
+0.00932 | 0.031094 | 0.015537 | 0.000695 | 0.000347 | P_max 0.000348 P_mean 0.000174 Rabi 0.000348 | 0.000087
+0.04662 | 0.146789 | 0.073349 | 0.017236 | 0.008612 | P_max 0.008618 P_mean 0.004306 Rabi 0.008618 | 0.002173
+0.09323 | 0.268158 | 0.133995 | 0.067205 | 0.033582 | P_max 0.033603 P_mean 0.016791 Rabi 0.033603 | 0.008693
+0.27970 | 0.463603 | 0.231657 | 0.476700 | 0.238201 | P_max 0.238350 P_mean 0.119101 Rabi 0.238350 | 0.078235
+  Konvention: P(|0>->|1>) = (1-<Z>)/2; Rabi-Formel P_max = g^2/(g^2+(Delta/2)^2). Aus M startend: Bloch-Komponente Y=b_3 liegt in Richtung g -> Praezession um (Delta/2 Z + g Y) mit Achse n=(Delta/2,g) in (Z,Y).
+
+======== T4 Skala ========
+(a) Erzeuger invariant unter J_B (symbolisch): u: True  |S|^2: True  |s|^2: True
+    unter R_a: u, |S|, |s|, b_3 invariant (T2); b_S -> -b_S unter J_B: True
+    Identitaet u^2 = |s|^2 + 4|S|^2 (T2, Nullrest). Damit jedes f(u,|S|,|s|) gleich an M und T: E_M = E_T, keine Luecke.
+    numerisch M: u,|S|,|s| = 1.0000000000000002 0.42202025690612266 0.5362794150846752  T: 1.0000000000000002 0.42202025690612266 0.5362794150846752
+(b) Delta/u = 2/gamma_L = 1.0725588301693505  = 2 b_S(M) ; Amplitude g/Delta (Verschiebung g^2/Delta in u); Zeitskala hbar/Delta = u^-1 gL/2
+    g=0.01: g/Delta=0.00932, g^2/Delta=0.000093 u, max. Rabi-Amplitude P=0.000348
+    g=0.05: g/Delta=0.04662, g^2/Delta=0.002331 u, max. Rabi-Amplitude P=0.008618
+    g=0.1: g/Delta=0.09323, g^2/Delta=0.009323 u, max. Rabi-Amplitude P=0.033603
+    g=0.3: g/Delta=0.27970, g^2/Delta=0.083911 u, max. Rabi-Amplitude P=0.238350
+(c) sigma_ij, T^{0mu}=(u, S) unter R_a invariant (T2: Nullreste) -> Gravitation (T^{mu nu}) sieht R_a nicht. J_B: u, sigma_ij invariant, S -> -S (T^{0i} wechselt Vorzeichen).
+(d) Groessen des Lecks: Winkel alpha, 2alpha, g/Delta (dimensionslos); u, |S|, Spannungen, Delta=2u/gamma_L, g (∝u); omega (Rate), nur wenn alpha(t) mit gesetzter Rate omega laeuft (∝ omega, nicht aus Bestand); alpha0 (freie Amplitude, dimensionslos, nicht gesetzt). Einheit liefert nur u (Feldskala).
+    b_S, b_C, b_3, gamma_L, beta: dimensionslos; <F>: ∝ sqrt(u); Energiezuwachs T-Anteil: ∝ u*alpha0^2.
+
+======== T5 Medium ========
+T-Anteil (B^2/u) von M unter R_a: x/(1+x) + sin^2(a)/gamma_L ; Zuwachs <B^2> = u*(1-J0(2 a0))/(2 gamma_L) = u*(a0^2/2 - a0^4/6 + ...)/gamma_L
+Reihe: alpha0**6/(72*gL) - alpha0**4/(8*gL) + alpha0**2/(2*gL)
+Zuwachs/u (a0=0.1) = 0.0026747010264067082  T-Anteil gesamt Mittel = 0.23453499348406914  numerisch: 0.2345349934840691
+  u=0.5: <delta B^2> = 0.001337  (Zuwachs/u konstant = 0.002675) -> proportional zu u
+  u=1: <delta B^2> = 0.002675  (Zuwachs/u konstant = 0.002675) -> proportional zu u
+  u=2: <delta B^2> = 0.005349  (Zuwachs/u konstant = 0.002675) -> proportional zu u
+  u=10: <delta B^2> = 0.026747  (Zuwachs/u konstant = 0.002675) -> proportional zu u
+Zustandsgleichung: Energiedichte rho ∝ u*frac; Druck (Spannungstensor) invariant unter R_a (T2). Zuwachs ist Umverteilung E<->B bei konstanter u, sigma_ij; kein Beitrag zu rho, p; Zuwachs ∝ u (nicht u-unabhaengig).
+Zusatz: Bloch-Ueberlapp mit T-Zustand P_T(alpha)=(1-bS^2 cos2a+b3^2)/2: alpha=0 -> 0.7124043889564388  alpha=pi/2 -> 1.0  Zyklusmittel (a0=0.1): 0.7138387760584065
