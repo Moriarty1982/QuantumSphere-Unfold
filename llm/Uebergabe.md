@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · Runde v5-r19 (H421–H439) · Claude-Thread „Companion-Runde v5-r19“
+
+- **Runde v5-r19** eingebaut (Zweig `claude/project-thread-co2g5b`, Draft-PR): Schicht `sec:v5-r19-b2-leak` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r19.1 bis v5-r19.19), Ordner `notes/research/v5_r19_b2_leck/` (README, `rounds/v5_r19_round.tex`), Eintrag `layer-v5-r19-b2-leak` in `qam/editions/v5_research_notes.json`, AGENTS.md (Rundenliste, nächste Runde v5-r20), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Wiki-Pflege).
+- **Inhalt in drei Strängen:** (1) vierter Bereich H421–H425 (Brücke 45° exakt, Massenordnung legt Start fest, ein Klammerungs-Bit ⇔ sign(c) mit Lesart „Ankunft“); (2) Bit B2 und Vorzeichen von δ_CP H426–H435, H437 (B2 = R∘K, Klasse des geladenen Sektors hergeleitet H430, +G und S6 schließen den exakten Partner aus, offen Ebenen-Zuordnung je Sektor und Klasse j im Re-Sektor); (3) Leck M↔T H436, H438, H439 (Dualitätsdrehung unsichtbar, J_B-Sprung tauscht Impuls, kein Vorzeichen ohne σ, keine mittlere Kraft, keine Skala).
+- Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt. **H438/H439 stammen aus PR #700 (Zweig `claude/project-thread-y8yvuo`); der PR dieser Runde erst nach dessen Merge mergen.** Die Ordner von H438/H439 wurden nicht kopiert.
+- **Artikel-Stand:** Physik-Paper und deutscher Preprint nicht auf v5-r19 nachgezogen (außerhalb dieses Auftrags); beim nächsten Artikelabgleich ergänzen.
+- Nummern: nächste Runde v5-r20; H440 gehört dem Leck-Thread (siehe PR #700), H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
+
 ## 04.12.2026 · H437 (k667) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H437** (Vorab `Vorab_H437.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/neutral_als_strom_h437/`, `Ergebnis_H437.md`, Skripte `k667_neutral_als_strom_h437.py`, `k667b_gegenprobe.wl`): widerlegt. Die Ströme der geladenen Felder bilden ein assoziatives Tripel auf einer Fano-Geraden (Assoziator 0), die Kopien (neutrale Felder) nicht (Assoziator 2); kein Automorphismus, Rest 1. Nur mit Richtungsetikett und −G im Re-Sektor (gegen S6) passt der Phasenvergleich. Bilanz B2 H426–H437 im Ergebnis: zwölf Tests, offen genau Ebenen-Zuordnung je Sektor und Klasse j. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), H437- und B2-Zeile ergänzt. Wiki (Forschungsstand, Offene Probleme) nachgezogen.
