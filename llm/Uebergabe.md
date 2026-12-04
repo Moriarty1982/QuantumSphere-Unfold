@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H418 (k648) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H418** (Vorab `Vorab_H418.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierte_richtung_seed_h418/`, `Ergebnis_H418.md`): trägt teilweise. Vierte Komplement-Richtung existiert genau in Lage „keine Gerade“ (Assoziator ≠ 0); Multiplikation mit ihr schaltet die Lage um; Auswahl nur als Umbenennung von S4. Seed-Liste gleich.
+- **Weggabel bei Marc:** (1) Strang anhalten (Empfehlung); (2) prüfen, ob S4 und das Versatzvorzeichen über L(n₃) dasselbe Bit sind; (3) Maß über die Landschaft (H417).
+- Zuletzt vergeben H418, k648; **nächste freie Nummern H419, k649**. Runde v5-r16 baut der andere Thread (H416, H417); H418 dort oder in v5-r17 nachtragen.
+
 ## 04.12.2026 · Runde v5-r16 gebaut · Claude-Thread „weitermachen“
 
 - **Runde v5-r16** (H416, H417, Selbststabilisierung, Seed-Landschaft, Einordnung „Seed als Anfangsbedingung“; Label `sec:v5-r16-stability-landscape`, Ordner `notes/research/v5_r16_stabilitaet_landschaft/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`. Theoremlets v5-r16.1 H416 (k644, widerlegt; Bestandsfluss normerhaltend, Seed neutral stabil, kein Attraktor; drei Dämpfungen mit Bestandsvorzeichen wählen bei Z2, S4, S11-Zweig, B2 nie die Daten, der Abschluss wählt nur bei S4, aber (G); Bits sind Bildpaare unter Bestandssymmetrien), v5-r16.2 H417 (k647, trägt teilweise; 85 Welten aus 8 diskreten Wahlen, 72 datenfrei materiefähig, Baumzuordnung nur anthropisch, ohne Maß keine Vorhersage), v5-r16.3 Einordnung (nur Zusammenfassung beider Ergebnis-Notizen). Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.
