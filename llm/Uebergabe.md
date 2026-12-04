@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H434 (k664) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H434** (Vorab `Vorab_H434.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/chirale_kopplung_h434/`, `Ergebnis_H434.md`, Skripte `k664_chirale_kopplung_h434.py`, `k664b_gegenprobe.wl`): trägt teilweise. Gemeinsame Hand +G und S6 schließen den exakten B2-Partner aus (Partner nur mit −G in beiden Sektoren oder einem Sektor allein gespiegelt); K mischt Basis und Partner nicht. Offen nur Lesart C1 und Klasse j im Re-Sektor (der Nachbar j = 2 weicht um etwa 1e-3 ab, in der Toleranz 0,01 passen beide s_b). Kopplungsterm W unterscheidet Basis und Partner nur in der Phase. Bilanz H432–H434: B2 auf „Lesart C1 und Klasse j“ geschrumpft. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Folgt die Klasse j im Re-Sektor wie in H430 aus einer g-festen Richtung? Ungeprüft.
+- H418–H434 sind noch in keiner Companion-Runde. Zuletzt vergeben H434, k664; **nächste freie Nummern H435, k665**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H433 (k663) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H433** (Vorab `Vorab_H433.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/re_liest_im_baum_h433/`, `Ergebnis_H433.md`, Skripte `k663_re_liest_im_h433.py`, `k663b_gegenprobe.wl`): widerlegt. C2 (Relativphase) und C3 (Basiswechsel U_e† U_ν) treffen Z01 nicht, die relative Basis verschiebt die Lage nicht. Nur die Lesart C1 (Re-Zustand beim Im-Winkel θ = π/6 − x) trifft Z01, lässt aber die Klasse j offen; bei freiem j passen beide s_b, die gespiegelte Eingabe gibt den B2-Partner. Kernaussage: B2 = relative Orientierung des Re-Sektors gegen den Im-Sektor. Bilanz H426–H433: B2 über acht Tests eingegrenzt, keiner legt es fest. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
