@@ -7,3 +7,5 @@
 
 Kernzahlen (Rohbefund): W = 4 p₁·p₂ + 4 s₁s₂ q₁·q₂; S_int = 2 s₁ q₁×p₂ − 2 s₂ p₁×q₂ (linear in s); E₀(J) = −√(J²+4Γ²), Verschiebung −J²/(4Γ) + J⁴/(64Γ³) − …, gerade in J und ≤ 0; ⟨S_int⟩_GS = 0.
 Das Abstandsprofil in T4 ist gesetzt, nicht hergeleitet.
+
+- `Ergebnis_H440.md`: Urteil **trägt teilweise** (Bindung zweiter Ordnung mit festem Vorzeichen; keine Kraft ohne Abstandsprofil, keine Skala).

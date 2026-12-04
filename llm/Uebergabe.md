@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H440 (k670) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H440** (Marc Karte „Schwankungen zweiter Ordnung“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/`): trägt teilweise. W = 4p₁·p₂ + 4s₁s₂ q₁·q₂, Bindung −J²/(4Γ) immer negativ, kein mittlerer Impuls; Kraft nur mit gesetztem Profil, Γ gesetzt. Bilanz H436–H440 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
+- Zuletzt hier vergeben H440, k670; **nächste freie Nummern ab H441, k671** (gegen parallele Threads prüfen).
+
 ## 04.12.2026 · H439 (k669) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H439** (Marc Karte „Vorzeichen aus der Lage suchen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_lage_h439/`): trägt teilweise. Vorzeichen nur als σ·sign(c)·r_A (σ neu), Hand von G scheidet aus, mittlere Kraft null (J_B² = 1). Bilanz H436–H439 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
