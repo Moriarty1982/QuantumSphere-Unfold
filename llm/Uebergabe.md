@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H424 (k654) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H424** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/hand_klammer_h424/`, `Ergebnis_H424.md`, Skripte `k654_hand_klammer_h424.py`, `k654b_gegenprobe.wl`): widerlegt. Das Klammerungs-Bit aus H422 hängt nicht an der Hand von G; die Spiegelung K bildet beide Klassen auf sich ab (1344 Fälle). Mit den Gewichten von G gebaute Produkte trennen π/12 und π/4 nicht durch die Hand; das Bit kehrt als Schachtelungsrichtung zurück. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Weggabel nach H424 (wird Marc als Entscheidungskarte vorgelegt):** (1) Zeitordnung aus S6 als Grund für die Schachtelungsrichtung prüfen; (2) Lesart der Masse (Ort/Mode) entscheiden; (3) Companion-Runde v5-r19 mit H421–H424 bauen; (4) Strang ruhen lassen.
+- **Regel von Marc (04.12.2026):** Kein Standard-Rat zum Anhalten eines Strangs; jede Weggabel kommt als Entscheidungskarte.
+- Zuletzt vergeben H424, k654; **nächste freie Nummern H425, k655**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H422 (k652), H423 (k653) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H422** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/masse_waehlt_generation_h422/`, `Ergebnis_H422.md`, Skripte `k652_masse_generation_h422.py`, `k652b_gegenprobe.wl`): trägt teilweise. Die Massenordnung der Kopien legt die Startgeneration fest (U₀ im Fenster (0°, 60°) am schwersten); (U₀U₁)U₂ trägt 45° bei δ = 15°. Es bleibt ein Klammerungs-Bit (andere Klammerung: 45° bei δ = 45°). C wählt keinen Ort. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen).
