@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · Runde v5-r15 gebaut – Stand festgehalten · Claude-Thread „weitermachen“
+
+- **Runde v5-r15** (H414, H415, S11 und Träger s, S10 gegen S2, Bilanz; Label `sec:v5-r15-s11-carrier-s10-s2`, Ordner `notes/research/v5_r15_traeger_kette/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`. Theoremlets v5-r15.1 H414 (k642, widerlegt; keine antilineare Symmetrie des Bestands gibt unter S6 G = ±1; Cayley–Dickson-Involution aus H8 nur bezüglich L(e₇) antilinear; Trägergruppe nur Spiegelungen det −1; R#23 gibt G′ = 1, sin δ_CP = 0; nachträglich S11 ⇔ Träger s), v5-r15.2 H415 (k643, widerlegt; S10-Kette = Gemisch H345, schließt nur bei m = 0; Schluss + Erhaltungssätze s = 0, S10 s = 1; Qiskit k643c), v5-r15.3 Bilanz H407–H415, v5-r15.4 Berichtigungen zu Vorab_H414 (H327-Symmetrien unter S6; Sektor-c ≠ Flussrate c). Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.
+- **Seed-Liste: 7 Zahlen, 2 Bits, 9 Setzungen.** Bilanz seit H406: H407–H411 verkleinerten CT-003 auf ein Bit, H413–H415 fanden nur Umbenennungen (S11) oder eine gerechnete Spannung (S10/S2); kein Eintrag ist seit H406 gefallen.
+- **Offene Weggabel (Marc):** (1) Regel „Zählung vor dem Zweig, Messung im Zweig“ aus S6/H343 prüfen (Strom unter dem Fluss exakt, beim Spalten nur im Mittel); gelingt das, sind S2 und S10 verträglich ohne neuen Eintrag. (2) Z4 (λ = ⅔, Anteils-Lesart) mit Z2 (Variante V8). (3) Träger s aus der Ladung (Majorana ungeladen, Achse e₈) als eigene Frage zu S11.
+- **Angehaltene Stränge:** S11 (Entscheidung des Autors 04.12.2026; Fassungen „N̂ reell“, Träger s, CP mit G = 1 sind Umbenennungen) und Graviton über Licht (H412, ruht).
+- **Artikelstände:** Preprint 0.8.0-Entwurf und „One Object, Three Frames“ 1.5.0-Entwurf auf dem Stand v5-r15 (Mischung/Seed-Liste, Zählregel/HC, Anhang Änderungen, Literatureintrag `layerv5r15`); Versionen, DOIs und Register unverändert. Wiki nachgezogen. Seitenzahlen siehe PR.
+- Zuletzt vergeben H415, k643; **nächste freie Nummern H416, k644**. Nächste Runde v5-r16.
+
 ## Projekterinnerung vom 03.12.2026 · Lokales LLM und QAM
 
 Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einsetzen. Es formuliert Ansätze und MML-Anfragen, MMA führt sie aus. Das Modell liest die Belege und reagiert auf CONTINUE, GUARD oder REJECT. Codex prüft anschließend Mathematik, Prämissenspuren und offene Guards und korrigiert bei Bedarf. Bei der nächsten Übergabe mitnehmen.

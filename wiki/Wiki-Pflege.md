@@ -338,6 +338,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **03.12.2026, H380 (Kernanteil ½ als faire Hälfte eines HC, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**04.12.2026, Companion-Runde v5-r15 (H414, H415, S11 und Träger s, S10 gegen S2, Bilanz der Seed-Tests):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt, Content-overview und Gesamtbild ergänzt.
+
 **04.12.2026, Companion-Runde v5-r14 (H412, H413, Graviton über Licht, Baum und Rand b = 0):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt und Content-overview ergänzt.
 
 **03.12.2026, Companion-Runde v5-r13 (H407–H411, Ladungsachse aus der Uhr, CT-003 auf ein Bit):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Inhalt und Content-overview ergänzt.
