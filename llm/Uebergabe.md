@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H425 (k655) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H425** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/zeitordnung_s6_h425/`, `Ergebnis_H425.md`, Skripte `k655_zeitordnung_h425.py`, `k655b_gegenprobe.wl`): trägt teilweise. Die Zeit ordnet die Generationen. Für c > 0 gibt die Kette „Start bei der schwersten, dann im Umlaufsinn der Zeit“ das Wort (U₀U₁)U₂ mit K = ⅔ nur bei π/12; für c < 0 kehrt sich der Umlaufsinn um, und das Wort trifft im Fenster keinen Baum. Das Klammerungs-Bit ist in sign(c) mit der Lesart „Ankunft“ gewandert (Bestand: c > 0 als Konvention, kein Beweis). Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 und S6 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Weggabel nach H425 (wird Marc als Entscheidungskarte vorgelegt):** (1) H426: prüfen, ob der Bestand c > 0 festlegt; (2) Companion-Runde v5-r19 mit H421–H425 bauen; (3) Lesart der Masse (Ort/Mode) entscheiden; (4) Strang ruhen lassen.
+- Zuletzt vergeben H425, k655; **nächste freie Nummern H426, k656**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H424 (k654) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H424** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/hand_klammer_h424/`, `Ergebnis_H424.md`, Skripte `k654_hand_klammer_h424.py`, `k654b_gegenprobe.wl`): widerlegt. Das Klammerungs-Bit aus H422 hängt nicht an der Hand von G; die Spiegelung K bildet beide Klassen auf sich ab (1344 Fälle). Mit den Gewichten von G gebaute Produkte trennen π/12 und π/4 nicht durch die Hand; das Bit kehrt als Schachtelungsrichtung zurück. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.

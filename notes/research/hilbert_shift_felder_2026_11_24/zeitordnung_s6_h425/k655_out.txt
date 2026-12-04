@@ -1,0 +1,230 @@
+==============================================================================================================
+H425 (k655)  Zeitordnung aus S6 und Klammerungs-Bit. T1-T4 gemaess Vorab_H425.md (ohne Urteil)
+==============================================================================================================
+Kontrolle: Faelle (N) 1344, (G) 336, phi = 0.0395773407, delta_I = 15 deg
+Massenordnung im Fenster (0,60 deg): schwerste Generation = U0 fuer alle getesteten delta: True
+   delta= 5 deg: Ordnung (schwer->leicht) (0, 1, 2), m = [2.4088, 0.4023, 0.1888]
+   delta=15 deg: Ordnung (schwer->leicht) (0, 1, 2), m = [2.3660, 0.6340, -0.0000]
+   delta=30 deg: Ordnung (schwer->leicht) (0, 1, 2), m = [2.2247, 1.0000, -0.2247]
+   delta=45 deg: Ordnung (schwer->leicht) (0, 1, 2), m = [2.0000, 1.3660, -0.3660]
+   delta=55 deg: Ordnung (schwer->leicht) (0, 1, 2), m = [1.8112, 1.5977, -0.4088]
+
+==============================================================================================================
+T1  Umlaufsinn unter exp(t c G), t > 0 klein
+==============================================================================================================
+  G = -1/2 L(e8) - R(e8) (Bestand H404/k650). I = sign(c) R(e8) (H404). Konvention G = -I H, H = I (cG) > 0, e^{-i Omega t}.
+  Kontrolle: Spektrum von -G^2 auf Richtungen = 1/4: [np.float64(0.25), np.float64(2.25)]
+  sign(c) = +1: dtheta/dt aus (cos,sin)-Ablesung (alle 1344 Faelle x 3 delta x 3 Felder = 12096): min -0.500000, max -0.500000  -> theta FAELLT mit Rate c/2*(-1) = -0.500
+      Eigenwert bzgl. I = sign(c) R(e8): c G U = lam (I U), lam in [-0.500000, -0.500000], Rest 0.0e+00  -> cG = lam I mit lam = -|c|/2 (= -H): exp(tcG) = exp(-H t I), also e^{-i H t} in der I-Ablesung (positive Frequenz).
+      delta= 15.0 deg: Ankunftsreihenfolgen bei 5 Bezugswinkeln ['U1->U2->U0', 'U1->U2->U0', 'U2->U0->U1', 'U0->U1->U2', 'U1->U2->U0']; zyklisch ab U0: ['U0->U1->U2']
+      delta= 17.2 deg: Ankunftsreihenfolgen bei 5 Bezugswinkeln ['U1->U2->U0', 'U1->U2->U0', 'U2->U0->U1', 'U0->U1->U2', 'U1->U2->U0']; zyklisch ab U0: ['U0->U1->U2']
+      delta= 45.8 deg: Ankunftsreihenfolgen bei 5 Bezugswinkeln ['U1->U2->U0', 'U2->U0->U1', 'U2->U0->U1', 'U0->U1->U2', 'U1->U2->U0']; zyklisch ab U0: ['U0->U1->U2']
+      alle Faelle (thref = 0): zyklische Reihenfolge ab U0 {'U0->U1->U2': 4032}
+  sign(c) = -1: dtheta/dt aus (cos,sin)-Ablesung (alle 1344 Faelle x 3 delta x 3 Felder = 12096): min 0.500000, max 0.500000  -> theta STEIGT mit Rate c/2*(-1) = +0.500
+      Eigenwert bzgl. I = sign(c) R(e8): c G U = lam (I U), lam in [-0.500000, -0.500000], Rest 0.0e+00  -> cG = lam I mit lam = -|c|/2 (= -H): exp(tcG) = exp(-H t I), also e^{-i H t} in der I-Ablesung (positive Frequenz).
+      delta= 15.0 deg: Ankunftsreihenfolgen bei 5 Bezugswinkeln ['U0->U2->U1', 'U0->U2->U1', 'U1->U0->U2', 'U2->U1->U0', 'U0->U2->U1']; zyklisch ab U0: ['U0->U2->U1']
+      delta= 17.2 deg: Ankunftsreihenfolgen bei 5 Bezugswinkeln ['U0->U2->U1', 'U0->U2->U1', 'U1->U0->U2', 'U2->U1->U0', 'U0->U2->U1']; zyklisch ab U0: ['U0->U2->U1']
+      delta= 45.8 deg: Ankunftsreihenfolgen bei 5 Bezugswinkeln ['U0->U2->U1', 'U1->U0->U2', 'U1->U0->U2', 'U2->U1->U0', 'U0->U2->U1']; zyklisch ab U0: ['U0->U2->U1']
+      alle Faelle (thref = 0): zyklische Reihenfolge ab U0 {'U0->U2->U1': 4032}
+  Lesart in der I-Ablesung: phi_k = sign(c) theta_k (Winkel bzgl. I), phi faellt unter dem Fluss fuer beide sign(c) (e^{-iHt}); die k-Reihenfolge der Felder
+  im I-Winkel kehrt mit sign(c) um (phi_k = sign(c)(2 pi k/3 - delta)). Netto: Umlaufsinn der Felder (U_k-Folge) wechselt mit sign(c) (siehe oben).
+
+==============================================================================================================
+T2  Kette: Start schwerste (U0), Umlaufsinn, spaetere von rechts / (Gegenprobe) von links
+==============================================================================================================
+  Umlaufsinn aus T1 (zyklisch ab U0): c>0: (0, 1, 2), c<0: (0, 2, 1)
+
+  sign(c) = +1, spaetere von RECHTS (Hauptfall): Wort ((U0U1)U2)  [links]
+     kanonisch (e1,e2,e4), n3.W: psi(delta) = 60.0000 - delta (mod 180), |Kern| = 1.000000, Rest ausserhalb Kern 0.0e+00
+       delta in (0,60) mit cos^2 = 1/2 (direkt, Gitter 0.01 + Bisektion): [15.0]; aus Formel [np.float64(15.0)]
+       delta = 15 deg: psi = 45.0000, cos^2 = 0.500000, |Kern| = 1.00000
+       delta = 30 deg: psi = 30.0000, cos^2 = 0.750000, |Kern| = 1.00000
+       delta = 45 deg: psi = 15.0000, cos^2 = 0.933013, |Kern| = 1.00000
+     alle 1344 (N)-Faelle (n3.W): (Steigung s, Trefferliste) -> Anzahl: {(-1, (np.float64(15.0),)): 1344} (ohne lineares Gesetz: 0)
+
+  sign(c) = +1, spaetere von LINKS (Gegenprobe): Wort (U2(U1U0))  [links]
+     kanonisch (e1,e2,e4), n3.W: psi(delta) = 60.0000 - delta (mod 180), |Kern| = 1.000000, Rest ausserhalb Kern 0.0e+00
+       delta in (0,60) mit cos^2 = 1/2 (direkt, Gitter 0.01 + Bisektion): [15.0]; aus Formel [np.float64(15.0)]
+       delta = 15 deg: psi = 45.0000, cos^2 = 0.500000, |Kern| = 1.00000
+       delta = 30 deg: psi = 30.0000, cos^2 = 0.750000, |Kern| = 1.00000
+       delta = 45 deg: psi = 15.0000, cos^2 = 0.933013, |Kern| = 1.00000
+     alle 1344 (N)-Faelle (n3.W): (Steigung s, Trefferliste) -> Anzahl: {(-1, (np.float64(15.0),)): 1344} (ohne lineares Gesetz: 0)
+
+  sign(c) = -1, spaetere von RECHTS (Hauptfall): Wort ((U0U2)U1)  [AUSSERHALB der Klassen (links/rechts) aus H422]
+     kanonisch (e1,e2,e4), n3.W: psi(delta) = 120.0000 - delta (mod 180), |Kern| = 1.000000, Rest ausserhalb Kern 0.0e+00
+       delta in (0,60) mit cos^2 = 1/2 (direkt, Gitter 0.01 + Bisektion): []; aus Formel []
+       delta = 15 deg: psi = 105.0000, cos^2 = 0.066987, |Kern| = 1.00000
+       delta = 30 deg: psi = 90.0000, cos^2 = 0.000000, |Kern| = 1.00000
+       delta = 45 deg: psi = 75.0000, cos^2 = 0.066987, |Kern| = 1.00000
+     alle 1344 (N)-Faelle (n3.W): (Steigung s, Trefferliste) -> Anzahl: {(-1, ()): 1344} (ohne lineares Gesetz: 0)
+
+  sign(c) = -1, spaetere von LINKS (Gegenprobe): Wort (U1(U2U0))  [AUSSERHALB der Klassen (links/rechts) aus H422]
+     kanonisch (e1,e2,e4), n3.W: psi(delta) = 120.0000 - delta (mod 180), |Kern| = 1.000000, Rest ausserhalb Kern 0.0e+00
+       delta in (0,60) mit cos^2 = 1/2 (direkt, Gitter 0.01 + Bisektion): []; aus Formel []
+       delta = 15 deg: psi = 105.0000, cos^2 = 0.066987, |Kern| = 1.00000
+       delta = 30 deg: psi = 90.0000, cos^2 = 0.000000, |Kern| = 1.00000
+       delta = 45 deg: psi = 75.0000, cos^2 = 0.066987, |Kern| = 1.00000
+     alle 1344 (N)-Faelle (n3.W): (Steigung s, Trefferliste) -> Anzahl: {(-1, ()): 1344} (ohne lineares Gesetz: 0)
+
+  Kontrolle (G) (kollineare Tripel, kein R4): Kern von n3.W nach Wort (nur Anzahl Faelle mit |Kern| > 1e-9, Trefferlisten):
+     sign(c) = +1, ((U0U1)U2): {'sonst': 200} (erste 200 von 336)
+     sign(c) = -1, ((U0U2)U1): {'sonst': 200} (erste 200 von 336)
+
+==============================================================================================================
+T3  Zeitgeordnetes Produkt U(t_k) = exp(t_k c G) U_ref_k, t_k aus theta_k, spaetere rechts
+==============================================================================================================
+  U_ref_k = u(thref, n_k) (Phase thref, Richtung n_k). t_k = (theta_k - thref)/omega mod Periode (Fluss von U_ref nach U_k) (omega = -c/2), t_k in [0, 4 pi/|c|).
+  Produkt sortiert nach t_k aufsteigend: Fruehestes links, spaeter rechts: ((U_f U_m) U_s). Kontrolle: exp(t_k cG) U_ref_k = U_k.
+
+  sign(c) = +1
+    delta=15, thref=   0.0 deg: t_k = [0.5236, 8.9012, 4.7124], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 105.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 7.8e-16
+    delta=15, thref=  40.0 deg: t_k = [1.9199, 10.2974, 6.1087], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 105.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 9.4e-16
+    delta=15, thref= 100.0 deg: t_k = [4.0143, 12.3918, 8.2030], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 105.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 3.3e-16
+    delta=15, thref= 200.0 deg: t_k = [7.5049, 3.3161, 11.6937], Zeitordnung [np.int64(1), np.int64(0), np.int64(2)], Wort ((U1U0)U2) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 45.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 3.9e-16
+    delta=15, thref= 300.0 deg: t_k = [10.9956, 6.8068, 2.6180], Zeitordnung [np.int64(2), np.int64(1), np.int64(0)], Wort ((U2U1)U0) [rechts]; Kern psi = 165.000, cos^2 = 0.933013; Kontrolle U(t_k)=U_k 7.8e-16
+    delta=15, thref= -15.0 deg: t_k = [0.0000, 8.3776, 4.1888], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 105.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 7.2e-16
+    delta=30, thref=   0.0 deg: t_k = [1.0472, 9.4248, 5.2360], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 90.000, cos^2 = 0.000000; Kontrolle U(t_k)=U_k 3.3e-16
+    delta=30, thref=  40.0 deg: t_k = [2.4435, 10.8210, 6.6323], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 90.000, cos^2 = 0.000000; Kontrolle U(t_k)=U_k 7.2e-16
+    delta=30, thref= 100.0 deg: t_k = [4.5379, 0.3491, 8.7266], Zeitordnung [np.int64(1), np.int64(0), np.int64(2)], Wort ((U1U0)U2) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 30.000, cos^2 = 0.750000; Kontrolle U(t_k)=U_k 4.4e-16
+    delta=30, thref= 200.0 deg: t_k = [8.0285, 3.8397, 12.2173], Zeitordnung [np.int64(1), np.int64(0), np.int64(2)], Wort ((U1U0)U2) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 30.000, cos^2 = 0.750000; Kontrolle U(t_k)=U_k 6.1e-16
+    delta=30, thref= 300.0 deg: t_k = [11.5192, 7.3304, 3.1416], Zeitordnung [np.int64(2), np.int64(1), np.int64(0)], Wort ((U2U1)U0) [rechts]; Kern psi = 150.000, cos^2 = 0.750000; Kontrolle U(t_k)=U_k 6.1e-16
+    delta=30, thref= -15.0 deg: t_k = [0.5236, 8.9012, 4.7124], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 90.000, cos^2 = 0.000000; Kontrolle U(t_k)=U_k 7.8e-16
+    delta=45, thref=   0.0 deg: t_k = [1.5708, 9.9484, 5.7596], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 75.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 1.1e-15
+    delta=45, thref=  40.0 deg: t_k = [2.9671, 11.3446, 7.1558], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 75.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 8.3e-16
+    delta=45, thref= 100.0 deg: t_k = [5.0615, 0.8727, 9.2502], Zeitordnung [np.int64(1), np.int64(0), np.int64(2)], Wort ((U1U0)U2) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 15.000, cos^2 = 0.933013; Kontrolle U(t_k)=U_k 6.7e-16
+    delta=45, thref= 200.0 deg: t_k = [8.5521, 4.3633, 0.1745], Zeitordnung [np.int64(2), np.int64(1), np.int64(0)], Wort ((U2U1)U0) [rechts]; Kern psi = 135.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 3.3e-16
+    delta=45, thref= 300.0 deg: t_k = [12.0428, 7.8540, 3.6652], Zeitordnung [np.int64(2), np.int64(1), np.int64(0)], Wort ((U2U1)U0) [rechts]; Kern psi = 135.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 8.9e-16
+    delta=45, thref= -15.0 deg: t_k = [1.0472, 9.4248, 5.2360], Zeitordnung [np.int64(0), np.int64(2), np.int64(1)], Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 75.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 3.3e-16
+
+  sign(c) = -1
+    delta=15, thref=   0.0 deg: t_k = [12.0428, 3.6652, 7.8540], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 165.000, cos^2 = 0.933013; Kontrolle U(t_k)=U_k 4.4e-16
+    delta=15, thref=  40.0 deg: t_k = [10.6465, 2.2689, 6.4577], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 165.000, cos^2 = 0.933013; Kontrolle U(t_k)=U_k 7.8e-16
+    delta=15, thref= 100.0 deg: t_k = [8.5521, 0.1745, 4.3633], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 165.000, cos^2 = 0.933013; Kontrolle U(t_k)=U_k 3.3e-16
+    delta=15, thref= 200.0 deg: t_k = [5.0615, 9.2502, 0.8727], Zeitordnung [np.int64(2), np.int64(0), np.int64(1)], Wort ((U2U0)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 105.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 5.6e-16
+    delta=15, thref= 300.0 deg: t_k = [1.5708, 5.7596, 9.9484], Zeitordnung [np.int64(0), np.int64(1), np.int64(2)], Wort ((U0U1)U2) [links]; Kern psi = 45.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 2.2e-16
+    delta=15, thref= -15.0 deg: t_k = [0.0000, 4.1888, 8.3776], Zeitordnung [np.int64(0), np.int64(1), np.int64(2)], Wort ((U0U1)U2) [links]; Kern psi = 45.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 6.7e-16
+    delta=30, thref=   0.0 deg: t_k = [11.5192, 3.1416, 7.3304], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 150.000, cos^2 = 0.750000; Kontrolle U(t_k)=U_k 5.6e-16
+    delta=30, thref=  40.0 deg: t_k = [10.1229, 1.7453, 5.9341], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 150.000, cos^2 = 0.750000; Kontrolle U(t_k)=U_k 1.2e-15
+    delta=30, thref= 100.0 deg: t_k = [8.0285, 12.2173, 3.8397], Zeitordnung [np.int64(2), np.int64(0), np.int64(1)], Wort ((U2U0)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 90.000, cos^2 = 0.000000; Kontrolle U(t_k)=U_k 3.9e-16
+    delta=30, thref= 200.0 deg: t_k = [4.5379, 8.7266, 0.3491], Zeitordnung [np.int64(2), np.int64(0), np.int64(1)], Wort ((U2U0)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 90.000, cos^2 = 0.000000; Kontrolle U(t_k)=U_k 8.4e-16
+    delta=30, thref= 300.0 deg: t_k = [1.0472, 5.2360, 9.4248], Zeitordnung [np.int64(0), np.int64(1), np.int64(2)], Wort ((U0U1)U2) [links]; Kern psi = 30.000, cos^2 = 0.750000; Kontrolle U(t_k)=U_k 5.0e-16
+    delta=30, thref= -15.0 deg: t_k = [12.0428, 3.6652, 7.8540], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 150.000, cos^2 = 0.750000; Kontrolle U(t_k)=U_k 4.4e-16
+    delta=45, thref=   0.0 deg: t_k = [10.9956, 2.6180, 6.8068], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 135.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 7.8e-16
+    delta=45, thref=  40.0 deg: t_k = [9.5993, 1.2217, 5.4105], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 135.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 6.7e-16
+    delta=45, thref= 100.0 deg: t_k = [7.5049, 11.6937, 3.3161], Zeitordnung [np.int64(2), np.int64(0), np.int64(1)], Wort ((U2U0)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 75.000, cos^2 = 0.066987; Kontrolle U(t_k)=U_k 1.1e-16
+    delta=45, thref= 200.0 deg: t_k = [4.0143, 8.2030, 12.3918], Zeitordnung [np.int64(0), np.int64(1), np.int64(2)], Wort ((U0U1)U2) [links]; Kern psi = 15.000, cos^2 = 0.933013; Kontrolle U(t_k)=U_k 6.1e-16
+    delta=45, thref= 300.0 deg: t_k = [0.5236, 4.7124, 8.9012], Zeitordnung [np.int64(0), np.int64(1), np.int64(2)], Wort ((U0U1)U2) [links]; Kern psi = 15.000, cos^2 = 0.933013; Kontrolle U(t_k)=U_k 4.4e-16
+    delta=45, thref= -15.0 deg: t_k = [11.5192, 3.1416, 7.3304], Zeitordnung [np.int64(1), np.int64(2), np.int64(0)], Wort ((U1U2)U0) [AUSSERHALB der Klassen (links/rechts) aus H422]; Kern psi = 135.000, cos^2 = 0.500000; Kontrolle U(t_k)=U_k 3.9e-16
+  sign(c) = +1: Woerter ueber alle thref/delta: {'((U0U2)U1)': 10, '((U1U0)U2)': 4, '((U2U1)U0)': 4}; Wort aus T2 (Start U0): ((U0U1)U2); stimmt fuer 0 von 18 Wahlen
+  sign(c) = -1: Woerter ueber alle thref/delta: {'((U1U2)U0)': 9, '((U2U0)U1)': 4, '((U0U1)U2)': 5}; Wort aus T2 (Start U0): ((U0U2)U1); stimmt fuer 0 von 18 Wahlen
+  Abhaengigkeit von U_ref: Das Wort haengt vom Bezugswinkel thref nur ueber den ANFANG der Zyklik ab (Startfeld = erstes, das thref erreicht); die zyklische Reihenfolge bleibt.
+  Weitere Wahl U_ref_k = u(2 pi k/3, n_k) (delta = 0 als Referenz): t_k = delta-Verschiebung gleich fuer alle k -> c=+1: t = [np.float64(0.5236), np.float64(0.5236), np.float64(0.5236)] (gleich), Zeitordnung leer (Fall degeneriert, ordnet nicht); c=-1: t = [np.float64(12.0428), np.float64(12.0428), np.float64(12.0428)] (gleich), Zeitordnung leer (Fall degeneriert, ordnet nicht); 
+  Alle 1344 Faelle (delta = 15 deg und 30 deg): thref knapp vor theta_0 (U0 zuerst), Zeitordnung und Wort; Vergleich mit T2-Woertern:
+     sign(c) = +1: Zeitordnung (U0 zuerst) {(0, 2, 1): 2688}; T2-Ordnung (T1: Ankunft am Bezugswinkel) (0, 1, 2); Gegen-Zyklik (0, 2, 1)
+     sign(c) = -1: Zeitordnung (U0 zuerst) {(0, 1, 2): 2688}; T2-Ordnung (T1: Ankunft am Bezugswinkel) (0, 2, 1); Gegen-Zyklik (0, 1, 2)
+  BEFUND T3 vs T1: Die Ordnung 'Fluss von U_ref nach U_k' (T3) ist die UMGEKEHRTE Zyklik zur 'Ankunft der U_k am Bezugswinkel' (T1/T2) - zwei Lesarten der Uhrzeit t_k.
+
+==============================================================================================================
+T4  Fundstellen (nur Zitate, siehe Anhang aus grep, k655_grep.txt)
+==============================================================================================================
+  (Grep wird von der Shell ausgefuehrt und unten an k655_out.txt angehaengt.)
+
+ZUSAMMENFASSUNG
+  sign(c)=+1: theta faellt unter exp(tcG) (Rate -c/2); Umlaufsinn ab U0: U0->U1->U2
+     spaetere von RECHTS (Hauptfall): Wort ((U0U1)U2) [links]; Treffer cos^2=1/2 (Mengen ueber 1344 Faelle): {(-1, (np.float64(15.0),)): 1344}
+     spaetere von LINKS (Gegenprobe): Wort (U2(U1U0)) [links]; Treffer cos^2=1/2 (Mengen ueber 1344 Faelle): {(-1, (np.float64(15.0),)): 1344}
+  sign(c)=-1: theta steigt unter exp(tcG) (Rate -c/2); Umlaufsinn ab U0: U0->U2->U1
+     spaetere von RECHTS (Hauptfall): Wort ((U0U2)U1) [AUSSERHALB der Klassen (links/rechts) aus H422]; Treffer cos^2=1/2 (Mengen ueber 1344 Faelle): {(-1, ()): 1344}
+     spaetere von LINKS (Gegenprobe): Wort (U1(U2U0)) [AUSSERHALB der Klassen (links/rechts) aus H422]; Treffer cos^2=1/2 (Mengen ueber 1344 Faelle): {(-1, ()): 1344}
+Ende k655.
+
+-- Ergebnis T4 (Befund): Suche nach einer Regel 'Zeit wirkt von rechts'/'Zeitordnung von Produkten' (Gruppen 1 und 2) ergibt NUR: Gruppe 1 qam_hc_flaechenquantum_2026_11_07.md:925 (zeitgeordnete Einfuegungen in Pulsfolge, QAM, nicht Sedenionen-Produkt); Gruppe 2 op3_hurwitz_2t_neutral_qubit_2026_11_14.md:52 ('von rechts' bei Hurwitz-Einheit, keine Zeit). Gruppe 3 zeigt R(e8) als Einheit I (H325/H343/H345/H404), aber als Operator auf einem Vektor, keine Regel fuer die Reihenfolge von Faktoren in Produkten. Gruppe 4 (Companion-Teile) ohne Treffer. ---
+
+=== T4 Anhang: Fundstellen (grep, nur Zitate; Muster-Gruppen) ===
+--- (1) Zeitordnung / time-ordered / zeitgeordnet / Zeit wirkt von rechts (notes/research, sources/research/parts) ---
+notes/research/qam_hc_flaechenquantum_2026_11_07.md:925:Erkundung. Für die fest gewählte Pulsfolge gilt $H_\epsilon(t)=H_0(t)+\epsilon Z$. Zweimalige Ableitung der unitären Propagation nach $\epsilon$ ergibt zwei zeitgeordnete Einfügungen von $Z$ in die Ev
+--- (2) 'von rechts' im Umfeld von Zeit/Einheit/Fluss ---
+notes/research/op3_hurwitz_2t_neutral_qubit_2026_11_14.md:52:  - der Bezug als Eigenzustand einer Hurwitz-Einheit von H_n (2T, von rechts).
+--- (3) R(e8)/R(e_8)/R_{e_8} als Zeit-Einheit in H343, H404, H325, H327, H345 ---
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:34:2. **Welche Einheit „i“ heißt (Teil B, exakt).** Die Polarzerlegung ist
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:36:   Frequenz. Von den vier Einheiten ±L(e₈), ±R(e₈) leistet das nur +R(
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:37:   das Verhältnis −3 : 1 aus H267). Im Spiegelzweig ist die positive Einh
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:58:(k525 mit dem von den Daten verlangten s), δ_e = δ_I, und δ_I ist in der 
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:67:| C | δ_I = −15° bezüglich I = R(e₈), +15° bezüglich L(e₈) | – 
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:68:| D | σ eindeutig in 1344 (N) und 336 (G) Fällen; sin δ_CP = −0,97989 b
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:74:- **K1 erfüllt.** Es gibt genau eine Einheit, in der Kern und Richtungen l�
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:75:- **K2 erfüllt.** Für beide ℂ-linearen Wörterbücher und beide Zweige i
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:80:- **Fortschritt (Rechnung blind):** G hat eine ausgezeichnete komplexe Einhe
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:97:| sin δ_CP < 0 bezüglich der Zeit-Einheit, gleich in beiden Zweigen und f�
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:124:2. **Die zwei Anker verbinden:** prüfen, ob die Struktur aus H125 ([R_a, R
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Vorab_H325_Delta_CP_Vorzeichen.md:16:  Brannen-Phase und Flavor-Algebra) ist σ = ℓ·sign(sin 6δ), gleich für I 
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Vorab_H325_Delta_CP_Vorzeichen.md:61:Der Prüfer hat die Kette vor dieser Notiz auf Papier skizziert und erwartet: I
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:19:  - Positiv ist sie genau für K = 1. Die Positive-Frequenz-Einheit ist also eindeutig: I = sign(c)·R(e
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:21:- **B (blind, Katalog):** Jede Stelle, die S7 auf eine Zeitentwicklung anwendet, meint den Fluss von c·
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:22:  - **Feste Einheit I = +R(e₈) ohne Zweigangabe** (H326, H328, H329, H331, H340, H341): Diese Tests re
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:26:  - **Andere Bedeutungen:** Konforme Zeit oder Minkowski-Zeit ohne G (B1–B3, B6), „imaginäre Zeit-E
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:35:Die Vorab-Notiz schreibt J₊ = sign(c)·G/|G| mit dem Kriterium „−J·G ≥ 0“. Das ist das Negati
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:46:  - Das Vorzeichen von c ist an die Orientierung der Tiefe gebunden (H327) und für sich nicht beobachtb
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:49:  - Im Bestand gibt es zwei i: das der Ladung (abstrakt, außerhalb von 𝕊, H343) und die Zeit-Einheit
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/README.md:4:Urteil: **trägt** (die Positive-Frequenz-Einheit von c·G ist eindeutig, I = sign(c)·R(e₈); kein Gebrauch vo
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Vorab_H404.md:11:- **H325 Teil B:** Die Polarzerlegung von G ist eindeutig, G = −I·H mit I = R(e₈) und H > 0 (3/2 auf d
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Vorab_H404.md:26:S7 ist keine eigene Setzung. Unter S6 (Zeit = Fluss von c·G, c ≠ 0) ist das i der Quantenmechanik die Po
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Vorab_H404.md:36:- H343 (`zeit_fliessen_h343/`: Strom j ∝ c·z, Vorzeichen bezüglich der eigenen Einheit, Ladungs-i ≠ Z
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Vorab_H404.md:51:- **B (blind) · Katalog:** Jede Stelle im Bestand, an der S7, „positive Frequenz“, „positive frequen
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:1:# Katalog k632 (Teil B zu H404): Wo steht „positive Frequenz“, „Zeit-Einheit“, I = R(e₈) im Best
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:7:- Suchmuster (Regex, ohne Beachtung der Groß-/Kleinschreibung nur dort, wo vermerkt): `positive[nr]? Freq
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:8:  `I = ±R(e`, `I = ±i`, `Polarzerlegung`, `polar decomposition`, `Polar-Einheit`, `S7`. Ordner: `sources
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:15:- Konvention (aus der Rechnung, Teil A): Die Vorab-Notiz schreibt J₊ = sign(c)·G/|G| = sign(c)·(−R(
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:17:  Katalog heißt „= J₊“: stimmt mit der in H325 benutzten Einheit I = sign(c)·R(e₈) überein (e^
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:23:| A1 | `H/delta_cp_vorzeichen_h325/Vorab_H325_Delta_CP_Vorzeichen.md:37–39, 55` | „Polarzerlegung G =
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:24:| A2 | `H/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:25, 34–38` | „positive Freque
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:25:| A3 | `…/Ergebnis_H325_Delta_CP_Vorzeichen.md:56–58, 71, 74, 100` | „Brannen-Phase δ_e = Feldphas
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:26:| A4 | CL:1333 (v5-r04.16 (b)), 1336, 1340–1341 | „unique polar decomposition G = −I H, I = R(e₈)
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:28:| A6 | `H/zeitrichtung_dtheta_h327/Ergebnis_H327_Zeitrichtung_Feldgleichung.md:35–38` und CL:1373 | „
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:30:| A8 | `H/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:38–43` (Antwort 4) und CL:493 (v5-r04, (d))
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:32:| A10 | `H/zeit_feld_hc_h345/Ergebnis_H345_Zeit_Feld_HC.md:57–67` und CL:530 | „Der Erzeuger der Fami
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:35:| A13 | `H/s1_zeiteinheit_h326/Ergebnis_H326_S1_Zeiteinheit.md:32–37, 39–40, 85`, CL:1355–1356 | �
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:36:| A14 | `H/lepton_quark_spiegel_h328/Ergebnis_H328_Lepton_Quark_Spiegel.md:38, 60, 78–79` | „der Spie
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:37:| A15 | `H/steriles_teilchen_h340/Vorab_H340_Steriles_Teilchen.md:19`, `…/Ergebnis_H340_Steriles_Teilch
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:39:| A17 | `H/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:44–48`, CL:496 | „Das i der Ladung ist n
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:40:| A18 | `H/lage_vertraeglich_h295/Ergebnis_H295_Lage_Vertraeglich.md:13–16`, `delta_cp_vorzeichen_h325/
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:41:| A19 | `H/tiefen_erzeuger_h318/Ergebnis_H318_Tiefen_Erzeuger.md:24, 26, 42–46, 50–51, 67` | „Mit e
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:43:## B. Stellen mit anderer Bedeutung von „positive Frequenz“ / „Zeit-Einheit“ (Erzeuger ≠ c·G, 
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:50:| B4 | `sources/research/parts/v470/10_sphaera_and_physics.tex:133, 492, 637` (= `sources/parts/03_core_s
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:51:| B5 | `notes/research/predictions/Vorab_Notiz_H48_Einfrieren_beta.md:17`, `v490-post-release-layers.tex:
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:56:Diese Stellen geben die Setzung (b) „positive Frequenz legt i fest“ oder „relativ zur Zeit-Einheit�
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:71:| A8 acht Erzeuger (H343) | ±G, ±KGK, ±L(e₈), ±R(e₈) | eigene Einheit: ja (immer negativ relativ 
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:75:| A13/A14 feste I = R(e₈) (H326, H328, H340, H341, H331) | G (c > 0) | nein (feste Referenz) | ja für 
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:81:| B4 „imaginäre Zeit-Einheit it“ (Kern des Hauptpapers) | i·t im Biquaternion | nein | nein | n. a.
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:84:1. **Jede Stelle, die S7 auf einen Zeit-Erzeuger anwendet (A1–A10, A13), nennt c·G (bzw. den Erzeuger 
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:86:3. **Stellen mit einem Vorzeichen, das nicht an sign(c) hängt:** (a) feste Einheit I = +R(e₈) ohne Zwe
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:87:4. **Zwei verschiedene i:** das i der Ladung (abstrakt, außerhalb 𝕊; A17, A16) und die Zeit-Einheit R
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:88:5. **Das Vorzeichen der Fourier-Konvention trennt die Vorab-Notiz von H325:** Vorab-Notiz J₊ = sign(c)�
+notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/k632_katalog.md:95:- B4 ist wegen des Namens „Zeit-Einheit“ gelistet; ob der Hauptpaper-Kern „it“ und R(e₈) späte
+notes/research/hilbert_shift_felder_2026_11_24/zeit_feld_hc_h345/Ergebnis_H345_Zeit_Feld_HC.md:35:  daraus Ψ ∝ F₀ ∓ i·ε·I·F₀ mit I = R(e₈) und ε = tanh(μ/2). Er erzeugt also ein 
+notes/research/hilbert_shift_felder_2026_11_24/zeit_feld_hc_h345/Ergebnis_H345_Zeit_Feld_HC.md:59:  G + λ·1; antisymmetrisch ist nur G (Wolfram exakt). Seine Zeit-Einheit ist R(e₈), auf Kern 
+notes/research/hilbert_shift_felder_2026_11_24/zeit_feld_hc_h345/Vorab_H345_Zeit_Feld_HC.md:12:  Vorzeichen nur relativ zur eigenen Zeit-Einheit; nachträglich: nur bei ±G und ±R(e₈) haben Ke
+notes/research/hilbert_shift_felder_2026_11_24/zeit_feld_hc_h345/Vorab_H345_Zeit_Feld_HC.md:37:Objekte wie k554 (D_θ, T₈ = −L(e₈)R(e₈)) und k570 (G, S, C, K, I = R(e₈), H).
+notes/research/hilbert_shift_felder_2026_11_24/zeit_feld_hc_h345/Vorab_H345_Zeit_Feld_HC.md:43:  mit der Tangente des Flusses G F₀. Zwei Fassungen des HC auf dem ganzen Feld: gleich stark läng
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:39:   Richtungsfelder bezüglich der **eigenen** Zeit-Einheit negativ (−θ/2 bzw. −θ; K3 erf
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:41:   Vorzeichen. Mit einer **festen** Einheit R(e₈) wechselt das Vorzeichen dagegen mit dem Zw
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:44:5. **Frage 2: Das i der Ladung ist nicht die Zeit-Einheit.** Ersetzt man in Q = ½ − (i/6)L(
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:47:   (Kontrolle zu H140). Die Ladung braucht ein i außerhalb von 𝕊; die Zeit-Einheit aus G k
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:67:  - Für ±G und ±R(e₈) haben Kern und Richtungen dieselbe Zeit-Einheit; für ±KGK und ±L
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Ergebnis_H343_Zeit_Fliessen.md:78:| H325 | (a) Zeit längs des Flusses aus dem reellen Feld, (b), (c) | sin δ < 0 relativ zur Z
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/README.md:15:Zweigen gleich. Das Vorzeichen von δ_CP folgt nur relativ zur eigenen Zeit-Einheit. Das i der Ladung ist nicht die
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:14:- **H325 (k552):** G = −I·H mit I = R(e₈), H = 3/2 (Kern), ½ (Richtungen); Phase der Richtu
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:19:- **H295:** σ ist für I = L(e₈) und I = R(e₈) gleich. **H140:** Ladung Q_k = ½ − (i/6)L(
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:25:Drei Kandidaten für „t“ stehen im Bestand: die Koordinate x₀, der Flussparameter θ und di
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:32:- (3) ist das reelle, C-feste Feld. Liegt es in der Vergangenheit, ist die Richtungsphase bezügl
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:43:  Zeit-Einheit (für θ < 0: −I_A). Für die Übersetzung in sin δ_CP wird H325/k552c benutzt 
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:44:- **Teil D (Frage 2: Ist das i der Ladung die Zeit-Einheit?).** Q_I = ½ − (1/6)·I·L(e₇) �
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:52:- **K3 (Vorzeichen):** Für alle acht Erzeuger und beide Zweige ist die Phase der Richtungsfelder
+notes/research/hilbert_shift_felder_2026_11_24/zeit_fliessen_h343/Vorab_H343_Zeit_Fliessen.md:61:Submartingal (K2 folgt aus Jensen). Die Phase bezüglich der Zeit-Einheit aus der Polarzerlegung 
+notes/research/hilbert_shift_felder_2026_11_24/zeitrichtung_dtheta_h327/Ergebnis_H327_Zeitrichtung_Feldgleichung.md:35:3. **Mit Minkowski-Zeit (Teil B).** f = S(c·t)·exp(−i·c·x₈·(
+notes/research/hilbert_shift_felder_2026_11_24/zeitrichtung_dtheta_h327/Ergebnis_H327_Zeitrichtung_Feldgleichung.md:75:- **Fortschritt (blind):** Die lichtartige Mode aus H318 mit Polarisa
+notes/research/hilbert_shift_felder_2026_11_24/zeitrichtung_dtheta_h327/Ergebnis_H327_Zeitrichtung_Feldgleichung.md:99:| H325 | (a) Zeit längs des Flusses von G, (b) positive Frequenz, (c
+notes/research/hilbert_shift_felder_2026_11_24/zeitrichtung_dtheta_h327/Ergebnis_H327_Zeitrichtung_Feldgleichung.md:103:- **Muster:** Jeder Test hat das offene Vorzeichen an eine andere Or
+notes/research/hilbert_shift_felder_2026_11_24/zeitrichtung_dtheta_h327/Ergebnis_H327_Zeitrichtung_Feldgleichung.md:121:   sin δ_PMNS < 0 (H125 über die Quarks, H325 über die Zeit-Einhe
+notes/research/hilbert_shift_felder_2026_11_24/zeitrichtung_dtheta_h327/Vorab_H327_Zeitrichtung_Feldgleichung.md:18:- **H324 (k551):** Der Zeitumkehr-Spiegel C lässt alle Beträge fest; C
+--- (4) Companion-Quelle (sources/research/parts): Zeit-Einheit / Rechtsmultiplikation mit e8 ---
