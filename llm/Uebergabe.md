@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H431 (k661) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H431** (Vorab `Vorab_H431.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/b2_bahn_woerterbuch_h431/`, `Ergebnis_H431.md`, Skripte `k661_b2_bahn_h431.py`, `k661b_gegenprobe.wl`): widerlegt. Das Bahn-Wörterbuch erzeugt nur Zirkulanten und baut N̂ nicht; N̂ braucht eine Drehung φ(δ_ν) ~ √x, deren Drehsinn s_b ist. B2 = gemeinsame Umkehr von s_b, Ortsreihenfolge im Re-Sektor und Z₃-Klasse; keine Einzelwahl dreht B2. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Re-Sektor-Wörterbuch nach dem Muster von H430 (Phase der Neutrino-Kopien gegen δ_ν, Halbwinkel, Vorzeichen, Ortsreihenfolge). Die Weggabel nach H425–H431 liegt bei Marc als Entscheidungskarte.
+- H418–H431 sind noch in keiner Companion-Runde. Zuletzt vergeben H431, k661; **nächste freie Nummern H432, k662**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H430 (k660) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H430** (Vorab `Vorab_H430.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/versatz_woerterbuch_h430/`, `Ergebnis_H430.md`, Skripte `k660_klasse_woerterbuch_h430.py`, `k660b_gegenprobe.wl`): trägt. Das Wörterbuch (T ↔ g, Elektron auf der g-festen Richtung H174/H300, Bahn τ = ψ∘g, S8) legt die Z₃-Klasse von δ_e auf die Datenklasse (227,36°, j = k + 1; Spiegel j = k − 1); der Versatz 2π/3 ist ψ. Verdeckte Wahl aus H429 hergeleitet. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), Vermerk bei S3 ersetzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
