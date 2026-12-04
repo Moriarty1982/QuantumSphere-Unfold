@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: numpy
+        run: pip install numpy
       - name: Tests
         run: python -m unittest discover -s tools/krypto -p 'test_*.py' -v
       - name: Methoden-Katalog

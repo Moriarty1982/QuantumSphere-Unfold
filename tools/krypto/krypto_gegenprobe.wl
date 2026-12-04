@@ -35,3 +35,18 @@ Print["LFSR-Folge Periode 15: ", st[[1 ;; 15]] == st[[16 ;; 30]]];
 (* Erweiterung methoden/laeufe.py (04.12.2026): Laeufe und Erwartung bei gleichen Haeufigkeiten *)
 runs = Length[Split[s]]; erw = 1 + (Length[s]^2 - Total[Values[Counts[s]]^2])/Length[s];
 Print["Laeufe = ", runs, "  erwartet = ", N[erw, 12], "  Statistik |R-E| = ", N[Abs[runs - erw], 12]];
+(* Erweiterung methoden/spektrum.py (04.12.2026): Wiener-Chintschin exakt, Fisher-g-Verteilung, Feldsignal *)
+wk[s_] := Module[{n = Length[s], al = Union[s], S, C},
+  S = Table[Total[Table[Abs[Sum[Boole[s[[t + 1]] == a] Exp[-2 Pi I k t/n], {t, 0, n - 1}]]^2, {a, al}]], {k, 0, n - 1}];
+  C = Table[Sum[Boole[s[[t + 1]] == s[[Mod[t + d, n] + 1]]], {t, 0, n - 1}], {d, 0, n - 1}];
+  Simplify[S - Table[Sum[C[[d + 1]] Exp[-2 Pi I k d/n], {d, 0, n - 1}], {k, 0, n - 1}]]];
+Print["Wiener-Chintschin exakt, alle 3^5 Stroeme N=5 Alphabet 3: ", AllTrue[Tuples[{0, 1, 2}, 5], Union[FullSimplify /@ wk[#]] === {0} &]];
+Print["Wiener-Chintschin exakt, alle 2^6 Stroeme N=6: ", AllTrue[Tuples[{0, 1}, 6], Union[FullSimplify /@ wk[#]] === {0} &]];
+fisher[x_, m_] := Sum[(-1)^(j - 1) Binomial[m, j] (1 - j x)^(m - 1), {j, 1, Floor[1/x]}];
+Print["m=2, x=3/5: ", fisher[3/5, 2], "  direkt: ", Probability[Max[u, 1 - u] > 3/5, u \[Distributed] UniformDistribution[{0, 1}]]];
+p3 = Integrate[Boole[Max[a, b, 1 - a - b] > 2/5] 2, {a, 0, 1}, {b, 0, 1 - a}];
+Print["m=3, x=2/5: Formel ", fisher[2/5, 3], "  Integral ", p3];
+Print["m=3, x=1/3: ", fisher[1/3, 3]];
+SeedRandom[1]; d = RandomVariate[ExponentialDistribution[1], {200000, 4}]; g = Max /@ d/Total /@ d;
+Print["m=4, x=0.4: Formel ", N[fisher[2/5, 4]], "  MC ", N[Count[g, _?(# > 0.4 &)]/200000]];
+Print["Sinus Periode 7, N=420: Leistung k=60: ", FullSimplify[Abs[Sum[Sin[2 Pi t/7] Exp[-2 Pi I 60 t/420], {t, 0, 419}]]^2], " (N^2/4 = ", 420^2/4, "), k=61: ", Chop[N[Abs[Sum[Sin[2 Pi t/7] Exp[-2 Pi I 61 t/420], {t, 0, 419}]]^2]]];

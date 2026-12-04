@@ -543,6 +543,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--mode", choices=["sign", "diff", "bin"], default="sign")
     p.add_argument("--bins", type=int, default=4)
     p.add_argument("--tol", type=float, default=0.0)
+    p = sub.add_parser("spektrum", help="reelle Folge (z. B. Feldsignal): Periodogramm und Fisher-g mit exakter Nullverteilung")
+    p.add_argument("path")
+    p.add_argument("--column", type=int, default=0)
+    p.add_argument("--top", type=int, default=5)
+    p.add_argument("--json")
     p = sub.add_parser("chance", help="Zufalls-/Look-elsewhere-Abschätzung (k235)")
     p.add_argument("--p", type=float, nargs="*", help="Einzelwahrscheinlichkeiten belegter Suchen")
     p.add_argument("--observed", type=int)
@@ -563,6 +568,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                 except ValueError:
                     continue
         print(" ".join(symbolize(vals, a.mode, a.bins, a.tol)))
+        return 0
+    if a.cmd == "spektrum":
+        sp = load_methods()["spektrum"]
+        text = sys.stdin.read() if a.path == "-" else open(a.path, encoding="utf-8").read()
+        vals = []
+        for line in text.splitlines():
+            cells = [c for c in re.split(r"[\s,;]+", line.strip()) if c]
+            if len(cells) > a.column:
+                try:
+                    vals.append(float(cells[a.column]))
+                except ValueError:
+                    continue
+        pw = sp.periodogram_numeric(vals)
+        n = len(vals)
+        m = (n - 1) // 2
+        g, k = sp.fisher_g(pw)
+        top = sorted(range(1, m + 1), key=lambda j: -pw[j])[:a.top]
+        out = {"N": n, "m": m, "g": g, "k": k, "periode": n / k if k else None,
+               "fisher_p_exakt_gauss": sp.fisher_g_pvalue(g, m),
+               "top": [{"k": j, "periode": n / j, "anteil": pw[j] / sum(pw[1:m + 1])} for j in top]}
+        print(f"N={n}  m={m}  Fisher g={g:.5f} bei k={k} (Periode {out['periode']:.4g})  p={out['fisher_p_exakt_gauss']:.4g} "
+              f"(exakt unter unabhängigem Gauß-Rauschen)")
+        for e in out["top"]:
+            print(f"  k={e['k']:4d}  Periode={e['periode']:.4g}  Anteil={e['anteil']:.4f}")
+        if a.json:
+            with open(a.json, "w", encoding="utf-8") as fh:
+                json.dump(out, fh, ensure_ascii=False, indent=1)
         return 0
     if a.cmd == "chance":
         out = chance_estimate(a.p, a.observed, a.p_single, a.trials)
