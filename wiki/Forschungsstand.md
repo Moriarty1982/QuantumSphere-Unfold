@@ -1,5 +1,9 @@
 # Forschungsstand
 
+### OP1/OP4: Was im vierten Bereich lebt (04.12.2026, Test H420/k650)
+
+Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage (Marc): Was lebt im vierten Bereich R₄ = span{n₃, n₃e₈}, und legt eine Bedingung dort mehrere Seed-Einträge zusammen fest? R₄ trägt genau die 18 Dreierprodukte der drei Generationsfelder (12 Produkte, 6 Assoziatoren), ganz in R₄, Betrag 1, Phase a − δ mit a in 60°-Schritten; der Assoziator ist e^{i(−60° − δ)}·n₃. G dreht R₄ mit der Frequenz der Generationen. Ladung: q = ⅓, ⅔ für n₃ ∈ {e₁…e₆}, q = 0, 1 für n₃ = ±e₇. Keine Bedingung im Bestand (Kernzustand, Betrag, Summenfeld, reell, 45°) trifft die Bäume; das Gewicht |A|² unterscheidet nur die Lage. Nachträglich: Ein Dreierprodukt hat die Phase 45° genau bei δ ≡ 15° (mod 60°), also am Im-Baum; Kandidat für einen eigenen Test. Seed-Liste: Zahl gleich. [Ergebnis H420](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/vierter_bereich_h420/Ergebnis_H420.md)
+
 ### OP1/OP4: Lage und Vorzeichen von δ, ein Bit? (04.12.2026, Test H419/k649)
 
 Urteil widerlegt (Vorab-Notiz vor der Rechnung; nicht blind). Frage (Marc, Anschluss an H418): Sind die Lage (S4 ⇔ SÂ) und das Vorzeichen der Brannen-Phase δ dasselbe Bit? Das Feldbild sieht nur ihr Produkt (σ·λ = 2ℓ sin 6δ, H378), und L(n₃) wechselt beide zusammen. Im Mischungsmodell ist das Bild von L(n₃) aber eine andere Welt (sin²θ₁₂ 0,344, sin²θ₁₃ 0,010, δ_CP 288°); sie ist die Konjugierte der Welt mit umgelegtem Lage-Bit. Physikalisch gleich ist nur der gemeinsame Wechsel von δ und Lage-Bit, und das ist die komplexe Konjugation (Wechsel von i, durch S6 festgelegt). Zwei getrennte Bits; Seed-Liste: Zahl gleich. [Ergebnis H419](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/lage_delta_ein_bit_h419/Ergebnis_H419.md)

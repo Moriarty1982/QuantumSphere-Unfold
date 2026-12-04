@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H420 (k650) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H420** (Vorab `Vorab_H420.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierter_bereich_h420/`, `Ergebnis_H420.md`, Grafik `h420_ergebnis.png`): trägt teilweise. Vierter Bereich trägt genau die Dreierprodukte der Generationen (Betrag 1, Phase a − δ); keine Bestandsbedingung legt Seed-Einträge fest. Marc will den Strang „vierter Bereich“ weiter verfolgen (04.12.2026).
+- **Weggabel bei Marc:** (1) Test H421: Grund für das Dreierprodukt mit Phase 45° am Baum π/12 (Empfehlung); (2) n₃ = e₇ mit Ladungen 0, 1; (3) anhalten.
+- Zuletzt vergeben H420, k650; **nächste freie Nummern H421, k651**. H418–H420 in die nächste Runde (v5-r17).
+
 ## 04.12.2026 · H419 (k649) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H419** (Vorab `Vorab_H419.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/lage_delta_ein_bit_h419/`, `Ergebnis_H419.md`): widerlegt. Lage und Vorzeichen von δ sind getrennte Bits; nur der gemeinsame Wechsel ist die Konjugation (S6). Seed-Liste gleich.
