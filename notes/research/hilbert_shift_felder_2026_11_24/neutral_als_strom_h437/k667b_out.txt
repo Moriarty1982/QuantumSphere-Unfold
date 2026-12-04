@@ -1,0 +1,29 @@
+(* Echte Ausgabe des Wolfram-Aufrufs (WolframLanguageEvaluator) mit dem Inhalt von k667b_gegenprobe.wl, unveraendert (Print-Zeilen; Praefix "During evaluation of In[1]:=" entfernt). *)
+Warnung: Symbol::undefined2: Global symbols "U, Y, Um, Jc, JJ, PP16, W" (mehrfach) are undefined -- betrifft lokale Namen in Module/Table, keine Rechenfehler. Zusaetzlich General::messages (Sammelhinweis).
+Rueckgabewert: Out[1]= Null
+Die .wl-Datei lief unveraendert im Evaluator (kein Anpassen).
+
+=== k667b Gegenprobe (Wolfram): T1 Strom J_k, T3 Lagen, kanonisch (e1,e2,e4), 30 Stellen ===
+x = 0.03957734069999999798605827550090907607`15. rad; Z01(x) = -31.1338072932306695025487011495562460485`12. Grad
+n'_k (Index der Komponente 0..7): {6, 5, 3} Vorzeichen {1, -1, 1}
+|J_k| = {2.`12., 2.`12., 2.`12.}; Phase bezueglich n'_k [Grad] = {30.0, 150.0, -90.0} (30 Stellen, Abweichung < 1e-36); Rest ausserhalb der Feldform = {0, 0, 0}
+Assoziator |(ab)c - a(bc)| Kopien: 2.`6.; Stroeme (n'_k): 0
+Rest J gegen P V(dcV = 30 Grad, sRe = 1, g, j 0): lam = 1 (1.0000), rel. Rest = 0.8660254037844386371`8.; roh ohne P: {0, 1.`8.}
+Rest J gegen P V(dcV = 30 Grad, sRe = -1, g, j 0): lam = 2, rel. Rest = 0; roh ohne P: {0, 1.`8.}
+Rest J gegen P V(dcV = 15 Grad, sRe = 1, g, j 0): lam = 1.41421356237309504880168872420968140705`12., rel. Rest = 0.7071067811865475244`8.; roh ohne P: {0, 1.`8.}
+Rest J gegen P V(dcV = 15 Grad, sRe = -1, g, j 0): lam = 1.93185165257813657349948639945777196155`12., rel. Rest = 0.2588190451025207623`8.; roh ohne P: {0, 1.`8.}
+jI = 0: Rest gegen P V(Pi/6, sRe -1, g, j): {0, 1.`6., 1.`6.}
+jI = 1: Rest gegen P V(Pi/6, sRe -1, g, j): {1.`6., 0, 1.`6.}
+jI = 2: Rest gegen P V(Pi/6, sRe -1, g, j): {1.`6., 1.`6., 0}
+Antikommutator max |.|: 0
+sig = 1, j = 0: a(phi) = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0``28.036924326242904; da/dx = -0.49999999999999999999999999999997510793`10.; max|a-Z01| (9 Punkte) = 0``28.035153151962007; Treffer: True
+sig = 1, j = 1: a(phi) = 88.8661927067693304974512988504437539515`12.; a - Z01 = 120.`8.; da/dx = -0.4999999999999999999999999999999751`10.; max|a-Z01| (9 Punkte) = 120.`4.; Treffer: False
+sig = 1, j = 2: a(phi) = -151.1338072932306695025487011495562460485`12.; a - Z01 = -120.`8.; da/dx = -0.4999999999999999999999999999999751`10.; max|a-Z01| (9 Punkte) = 120.`4.; Treffer: False
+sig = -1, j = 0: a(phi) = 91.1338072932306695025487011495562460485`12.; a - Z01 = 122.2676145864613390051`8.; da/dx = 0.49999999999999999999999999999997510793`10.; max|a-Z01| (9 Punkte) = 122.8647889756541162028`4.; Treffer: False
+sig = -1, j = 1: a(phi) = -148.8661927067693304974512988504437539515`12.; a - Z01 = -117.7323854135386609949`8.; da/dx = 0.4999999999999999999999999999999751`10.; max|a-Z01| (9 Punkte) = 118.2811266146075304373`4.; Treffer: False
+sig = -1, j = 2: a(phi) = -28.8661927067693304974512988504437539515`12.; a - Z01 = 2.2676145864613390051`8.; da/dx = 0.49999999999999999999999999999997510793`10.; max|a-Z01| (9 Punkte) = 2.8647889756541162028`4.; Treffer: False
+Kettenbaum dI(x = 0) = 15.`10. Grad: cos^2 = 0.5`12., K = 0.66666666666666666666666666666666666667`12., K = 2/3: True; Pruefgleichung |cos 6 dI| = 0
+Kettenbaum dI(x = 0.03) = 14.140563307303763 Grad: cos^2 = 0.48500224989875196, K = 0.6872820350893616, K = 2/3: False; Pruefgleichung |cos 6 dI| = 0.08987854919801141
+Kettenbaum dI(x = 0.039577340699999998`6.) = 13.8661927067693304975`10. Grad: cos^2 = 0.48021649529514903676936611123524977074`12., K = 0.69413136907856763303891245149069503343`12., K = 2/3: False; Pruefgleichung |cos 6 dI| = 0.1184532519823406627`8.
+Kettenbaum dI(x = 0.05) = 13.56760551217294 Grad: cos^2 = 0.4750104153646608, K = 0.7017389988752912, K = 2/3: False; Pruefgleichung |cos 6 dI| = 0.1494381324735994
+Ende k667b.

@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H437 (k667) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H437** (Vorab `Vorab_H437.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/neutral_als_strom_h437/`, `Ergebnis_H437.md`, Skripte `k667_neutral_als_strom_h437.py`, `k667b_gegenprobe.wl`): widerlegt. Die Ströme der geladenen Felder bilden ein assoziatives Tripel auf einer Fano-Geraden (Assoziator 0), die Kopien (neutrale Felder) nicht (Assoziator 2); kein Automorphismus, Rest 1. Nur mit Richtungsetikett und −G im Re-Sektor (gegen S6) passt der Phasenvergleich. Bilanz B2 H426–H437 im Ergebnis: zwölf Tests, offen genau Ebenen-Zuordnung je Sektor und Klasse j. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), H437- und B2-Zeile ergänzt. Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- H436/k666 gehört dem Leck-Thread (H438/k668 vergeben auf `claude/project-thread-y8yvuo`). Zuletzt vergeben H437, k667; **nächste freie Nummern H439, k669** (gegen parallele Threads prüfen). H418–H437 (ohne H436) noch in keiner Companion-Runde. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H436 (k666) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H436** (Vorab `Vorab_H436.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/leck_m_t_h436/`, `Ergebnis_H436.md`, Skripte `k666_leck_h436.py`, `k666b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). Leck M ↔ T = Dualitätsdrehung, Rückleck = J_B-Bild (S1), u, E × B und Spannungstensor exakt erhalten, für M zweite Ordnung sichtbar, keine Skala. Seed-Liste gleich; Wiki (Forschungsstand, Offene Probleme) nachgezogen. H435/k665 gehören dem Seed-Thread.
