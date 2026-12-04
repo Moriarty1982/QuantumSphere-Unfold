@@ -6,7 +6,7 @@
 - **Inhalt:** H441 trägt teilweise (Profil 1/r nur mit Lesart Punktquelle, Länge nur mit Γ), H442 widerlegt (Γ = m nur in der Chiralitätsbasis; chirale Drehung = Dualitätsdrehung), H443 trägt teilweise (Chiralitätssprung, Γ = m keine Setzung, Bindung zweiter Ordnung bei positiver Energie abstoßend), H444 trägt teilweise (Paar bindet im Triplett aus erster Ordnung; Felder sind Dipol-Bilinear), H445 trägt teilweise (Ladung sieht den Sprung nicht, Dipol-Bindung abstoßend ∝ r⁻⁶, Länge ~ α^{1/3}/m; Lesart „Punktquelle mit κ = α“ abgelöst, 1,41 fm entfällt). Keine anziehende Leck-Kraft zwischen Teilchen positiver Energie; OP5 offen (r56).
 - Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt.
 - **Prüfung:** Guard-Linter 0 Treffer; kein pdflatex in dieser Umgebung, LaTeX-Build offen (nur Klammer-/Umgebungs-/Referenzprüfung); CI-Build auf dem Zweig starten.
-- **Artikel-Stand:** Physik-Paper und deutscher Preprint nicht auf v5-r19/v5-r20 nachgezogen; beim nächsten Artikelabgleich ergänzen.
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0) und „One Object, Three Frames“ (Entwurf nach 1.6.0) auf Stand v5-r20 (H441–H445; v5-r19 bereits enthalten), je Anhang „Nächste Fassung (in Vorbereitung)“, inkl. Korrektur der Anziehung/Länge aus H440/H441 (H445); Versionen, DOIs und Register unverändert, kein Zenodo-Schritt. QAM-Paper nicht betroffen.
 - Nummern: nächste Runde v5-r21; H445 ist in v5-r20 enthalten, H446 nicht; k675 ist die letzte vergebene k-Nummer dieses Strangs.
 
 ## 04.12.2026 · Runde v5-r19 (H421–H440) · Claude-Thread „Companion-Runde v5-r19“
