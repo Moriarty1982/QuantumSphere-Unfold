@@ -1,0 +1,258 @@
+======================================================================================================================
+H433 (k663)  Liest der Re-Sektor den Im-Baum? T1-T4 gemaess Vorab_H433.md (ohne Urteil)
+======================================================================================================================
+S8 (aus k659): c>0: (s, sign delta_e) = (-1, -1); c<0 (Spiegel): (1, 1); x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(x) = -30 - x/2 = -31.13381 Grad
+x-Raster fuer T1: [np.float64(0.03), np.float64(0.0325), np.float64(0.035), np.float64(0.0375), 0.0388, 0.0395773407, np.float64(0.04), 0.0404, np.float64(0.0425), 0.04478, np.float64(0.045), np.float64(0.0475), np.float64(0.05)] (k525: phi = 0.0395773407 +- 7.8e-7; xH176 = 0.04478 +- 0.00091); kleine x: [0.0001, 0.001, 0.01]; Ableitung: zentrale Differenz h = 1e-6 rad
+Kontrolle Aufbau: k661-Basis passt: True, B2 passt: True
+
+======================================================================================================================
+V   Eingaben: Re-Kettenphase aus dem Fluss (H432), Im-Kettenphase aus der Kette (H425/H430), Klasse des geladenen Sektors (H430)
+======================================================================================================================
+  Re-Fluss theta = pi/3 - 2x, x = 0.000000: Kettenphase dc_k = [30. 30. 30.] Grad; pi/6 - x = 30.00000000 Grad
+  Re-Fluss theta = pi/3 - 2x, x = 0.010000: Kettenphase dc_k = [29.42704 29.42704 29.42704] Grad; pi/6 - x = 29.42704220 Grad
+  Re-Fluss theta = pi/3 - 2x, x = 0.039577: Kettenphase dc_k = [27.73239 27.73239 27.73239] Grad; pi/6 - x = 27.73238541 Grad
+  Im-Kette delta_R = +15 Grad (H425/H430): Phase von U_k bezueglich u(0, n_k) = [345. 105. 225.] Grad  (= -15 mod 360 fuer k = 0: True) -> dc_Im = +15 Grad, x-unabhaengig
+  Klasse des geladenen Sektors (H430, T1): g-Operator, Spektrum = Kopie-Massen, Elektron auf g-fester Richtung F, S8-Vorzeichen -1: Phase d = [225.0] Grad, j_e = 0, Ordnung g (g n_k = n_k+1: True)
+
+======================================================================================================================
+T1  Lage a(x) fuer C1-C5 gegen Z01 = -30 - x/2 (natuerliche Beschriftung: Ordnung g, Klasse j = 0; Wert und Ableitung nach x)
+======================================================================================================================
+Lage a(x) = lage_of(Strom(x) - Strom(0)); Treffer = |a - Z01| < 2e-6 Grad auf dem ganzen x-Raster UND |da/dx + 1/2| < 2e-5.
+  Konstruktion                                      | a(phi) [Grad] | Z01(phi)  | a - Z01     | da/dx (Grad/Grad) | max|a-Z01| Raster | max|da/dx+1/2| | Treffer | Familie
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         |    -2.267615  | -31.13381 |  +28.866193 |    -1.00000000    |       2.91e+01    |     5.00e-01   | False   | ['sonst']
+  C1 dc = dc_Re/2                                   |   -31.133807  | -31.13381 |   -0.000000 |    -0.50000000    |       1.71e-13    |     1.92e-09   | True    | ['Z01+0']
+  C2 dc = dc_Re - dc_Im                             |   -32.267615  | -31.13381 |   -1.133807 |    -1.00000000    |       1.43e+00    |     5.00e-01   | False   | ['sonst']
+  C4 dc = (dc_Re + dc_Im)/2                         |   -16.133807  | -31.13381 |  +15.000000 |    -0.50000000    |       1.50e+01    |     2.48e-09   | False   | ['sonst']
+  C5(a) W_Im * V_Re (links)                         |   +87.732385  | -31.13381 | +118.866193 |    -1.00000000    |       1.19e+02    |     5.00e-01   | False   | ['sonst']
+  C5(b) V_Re * W_Im (rechts)                        |   +87.732385  | -31.13381 | +118.866193 |    -1.00000000    |       1.19e+02    |     5.00e-01   | False   | ['sonst']
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       |   +27.732385  | -31.13381 |  +58.866193 |    -1.00000000    |       5.91e+01    |     5.00e-01   | False   | ['sonst']
+  Kleine x (erste Ordnung), a(x) fuer j = 0, Ordnung g:
+    REF Re-Fluss (kappa = 2, H432, Kontrolle)        : x = 1e-04:   -0.0057, x = 1e-03:   -0.0573, x = 1e-02:   -0.5730; Z01 -> -30.0029 Grad
+    C1 dc = dc_Re/2                                  : x = 1e-04:  -30.0029, x = 1e-03:  -30.0286, x = 1e-02:  -30.2865; Z01 -> -30.0029 Grad
+    C2 dc = dc_Re - dc_Im                            : x = 1e-04:  -30.0057, x = 1e-03:  -30.0573, x = 1e-02:  -30.5730; Z01 -> -30.0029 Grad
+    C4 dc = (dc_Re + dc_Im)/2                        : x = 1e-04:  -15.0029, x = 1e-03:  -15.0286, x = 1e-02:  -15.2865; Z01 -> -30.0029 Grad
+    C5(a) W_Im * V_Re (links)                        : x = 1e-04:  +89.9943, x = 1e-03:  +89.9427, x = 1e-02:  +89.4270; Z01 -> -30.0029 Grad
+    C5(b) V_Re * W_Im (rechts)                       : x = 1e-04:  +89.9943, x = 1e-03:  +89.9427, x = 1e-02:  +89.4270; Z01 -> -30.0029 Grad
+    C5(d) dc = dc_Re + dc_Im (Flusskomposition)      : x = 1e-04:  +29.9943, x = 1e-03:  +29.9427, x = 1e-02:  +29.4270; Z01 -> -30.0029 Grad
+
+C3  Basiswechsel V_rel = U_e^dagger V_Re, U_e aus der Kette in der Klasse von H430 (Elektron auf F, j_e = 0, Ordnung g, S8-Vorzeichen):
+  (a) 3x3-Matrix von C_g(d), d = 225.0 Grad, im Feldbild (n_k, I n_k): hermitesch: True; I6 = i (Block [[0,-1],[1,0]]): True
+      Eigenwerte (nach |.| sortiert; e, mu, tau) = [-0.       0.63397  2.36603] = Kopie-Massen amp_k [0.      0.63397 2.36603]; |U_e| = [[0.57735, 0.57735, 0.57735], [0.57735, 0.57735, 0.57735], [0.57735, 0.57735, 0.57735]]; Eigenvektoren = Fourier-Vektoren (Eichung erste Komponente reell): [True, True, True]
+      Elektron-Vektor = (1,1,1)/sqrt3 (g-feste Richtung F): True
+  (b) V_Re(x) = diag(e^(-i phi_m + ...)) in der Positionsbasis (Spalte m = Koeffizienten von U_m): |V_Re| = Einheitsmatrix: True; V_rel = U_e^dagger V_Re, |V_rel|^2 =
+[[0.33333 0.33333 0.33333]
+ [0.33333 0.33333 0.33333]
+ [0.33333 0.33333 0.33333]]
+      Eintraege von V_rel haben Betrag 1/sqrt3 (Fourier); die Phasen von V_rel (Grad) je Eintrag: [[-27.7324, 92.2676, -147.7324], [-27.7324, -27.7324, -27.7324], [-27.7324, -147.7324, 92.2676]]
+      Rueckabbildung U_e V_rel = V_Re: True (der Basiswechsel allein aendert die Re-Felder nicht: das Modell k525 bildet die relative Basis V = U_e^dagger U_nu ohnehin; a(x) ist in der Positionsbasis definiert).
+  Lesart (a) 'Basiswechsel ohne Rueckabbildung = identisch zu REF': Lage = Lage des Re-Flusses (REF, kappa = 2).
+      C3(a): a(phi) = -2.267615, a - Z01 = +28.866193, da/dx = -1.00000000; Treffer False; Familie ['sonst']; Spiegelfall und U_e der Klasse spielen keine Rolle (U_e hebt sich auf)
+  Lesart (b) 'Felder im Rahmen von U_e (Massenindex statt Ort)': a(phi) = -30.000000, a - Z01 = +1.133807, da/dx = +0.00000001; max|a-Z01| Raster 1.43e+00; Treffer False; Familie ['sonst']
+      (b) j = 0: a(phi) = -30.000000 ['sonst']
+      (b) j = 1: a(phi) = +150.000000 ['sonst']
+      (b) j = 2: a(phi) = -30.000000 ['sonst']
+
+C5(c) Wort aus den Re-Feldern gelesen: W_Re = (V0 V1) V2 mit V_k = Re-Fluss-Feldern; Kernwinkel psi = Winkel von (n3 W) in der (e0, e8)-Ebene (k655: psi = 60 Grad - delta fuer die Kette):
+    x = 0.000000: Kernwinkel (Re-Felder, dc = pi/6 - x) psi = 30.000000 Grad, cos^2 = 0.750000 -> delta_eff = 60 - psi = 30.000000 Grad (dc_Re = 30.000000); Im-Kette: psi = 45.000000 (60 - 15 = 45)
+    x = 0.010000: Kernwinkel (Re-Felder, dc = pi/6 - x) psi = 30.572958 Grad, cos^2 = 0.741290 -> delta_eff = 60 - psi = 29.427042 Grad (dc_Re = 29.427042); Im-Kette: psi = 45.000000 (60 - 15 = 45)
+    x = 0.039577: Kernwinkel (Re-Felder, dc = pi/6 - x) psi = 32.267615 Grad, cos^2 = 0.714978 -> delta_eff = 60 - psi = 27.732385 Grad (dc_Re = 27.732385); Im-Kette: psi = 45.000000 (60 - 15 = 45)
+      => das Wort liest dieselbe Kettenphase wie der Re-Fluss (delta_eff = dc_Re, Faktor 1): C5(c) = REF, Lage -2,27 Grad bei j = 0, kein Z01.
+
+======================================================================================================================
+T2  Legt jede treffende Konstruktion j und die Reihenfolge fest (bei Uebernahme der H430-Klasse: Ordnung g, j_e = 0)?
+======================================================================================================================
+Lage a(phi) je (Ordnung, Klasse j der Re-Beschriftung relativ zur Massenordnung) und Familie; 'Treffer' = Z01 exakt auf dem x-Raster (Wert und Ableitung).
+  Konstruktion                                      | Ordnung | j | a(phi) [Grad] | Familie                    | Treffer Z01 exakt
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g       | 0 |     -2.26761  | ['sonst']                  | False
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g       | 1 |   +117.73239  | ['sonst']                  | False
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g       | 2 |   -122.26761  | ['sonst']                  | False
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g^-1    | 0 |    +62.26761  | ['sonst']                  | False
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g^-1    | 1 |    -57.73239  | ['sonst']                  | False
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g^-1    | 2 |   -177.73239  | ['sonst']                  | False
+  C1 dc = dc_Re/2                                   | g       | 0 |    -31.13381  | ['Z01+0']                  | True
+  C1 dc = dc_Re/2                                   | g       | 1 |    +88.86619  | ['Z01+120']                | False
+  C1 dc = dc_Re/2                                   | g       | 2 |   -151.13381  | ['Z01+240']                | False
+  C1 dc = dc_Re/2                                   | g^-1    | 0 |    +91.13381  | ['180-Z01+240']            | False
+  C1 dc = dc_Re/2                                   | g^-1    | 1 |    -28.86619  | ['180-Z01+120']            | False
+  C1 dc = dc_Re/2                                   | g^-1    | 2 |   -148.86619  | ['180-Z01+0']              | False
+  C2 dc = dc_Re - dc_Im                             | g       | 0 |    -32.26761  | ['sonst']                  | False
+  C2 dc = dc_Re - dc_Im                             | g       | 1 |    +87.73239  | ['sonst']                  | False
+  C2 dc = dc_Re - dc_Im                             | g       | 2 |   -152.26761  | ['sonst']                  | False
+  C2 dc = dc_Re - dc_Im                             | g^-1    | 0 |    +92.26761  | ['sonst']                  | False
+  C2 dc = dc_Re - dc_Im                             | g^-1    | 1 |    -27.73239  | ['sonst']                  | False
+  C2 dc = dc_Re - dc_Im                             | g^-1    | 2 |   -147.73239  | ['sonst']                  | False
+  C4 dc = (dc_Re + dc_Im)/2                         | g       | 0 |    -16.13381  | ['sonst']                  | False
+  C4 dc = (dc_Re + dc_Im)/2                         | g       | 1 |   +103.86619  | ['sonst']                  | False
+  C4 dc = (dc_Re + dc_Im)/2                         | g       | 2 |   -136.13381  | ['sonst']                  | False
+  C4 dc = (dc_Re + dc_Im)/2                         | g^-1    | 0 |    +76.13381  | ['sonst']                  | False
+  C4 dc = (dc_Re + dc_Im)/2                         | g^-1    | 1 |    -43.86619  | ['sonst']                  | False
+  C4 dc = (dc_Re + dc_Im)/2                         | g^-1    | 2 |   -163.86619  | ['sonst']                  | False
+  C5(a) W_Im * V_Re (links)                         | g       | 0 |    +87.73239  | ['sonst']                  | False
+  C5(a) W_Im * V_Re (links)                         | g       | 1 |   -152.26761  | ['sonst']                  | False
+  C5(a) W_Im * V_Re (links)                         | g       | 2 |    -32.26761  | ['sonst']                  | False
+  C5(a) W_Im * V_Re (links)                         | g^-1    | 0 |    +92.26761  | ['sonst']                  | False
+  C5(a) W_Im * V_Re (links)                         | g^-1    | 1 |    -27.73239  | ['sonst']                  | False
+  C5(a) W_Im * V_Re (links)                         | g^-1    | 2 |   -147.73239  | ['sonst']                  | False
+  C5(b) V_Re * W_Im (rechts)                        | g       | 0 |    +87.73239  | ['sonst']                  | False
+  C5(b) V_Re * W_Im (rechts)                        | g       | 1 |   -152.26761  | ['sonst']                  | False
+  C5(b) V_Re * W_Im (rechts)                        | g       | 2 |    -32.26761  | ['sonst']                  | False
+  C5(b) V_Re * W_Im (rechts)                        | g^-1    | 0 |    +92.26761  | ['sonst']                  | False
+  C5(b) V_Re * W_Im (rechts)                        | g^-1    | 1 |    -27.73239  | ['sonst']                  | False
+  C5(b) V_Re * W_Im (rechts)                        | g^-1    | 2 |   -147.73239  | ['sonst']                  | False
+  C3(a) (= REF, U_e hebt sich auf)                  | g       | 0 |     -2.26761  | ['sonst']                  | False
+  C3(a) (= REF, U_e hebt sich auf)                  | g       | 1 |   +117.73239  | ['sonst']                  | False
+  C3(a) (= REF, U_e hebt sich auf)                  | g       | 2 |   -122.26761  | ['sonst']                  | False
+  C3(a) (= REF, U_e hebt sich auf)                  | g^-1    | 0 |    +62.26761  | ['sonst']                  | False
+  C3(a) (= REF, U_e hebt sich auf)                  | g^-1    | 1 |    -57.73239  | ['sonst']                  | False
+  C3(a) (= REF, U_e hebt sich auf)                  | g^-1    | 2 |   -177.73239  | ['sonst']                  | False
+  C3(b) Felder im U_e-Rahmen                        | g       | 0 |    -30.00000  | ['sonst']                  | False
+  C3(b) Felder im U_e-Rahmen                        | g       | 1 |   +150.00000  | ['sonst']                  | False
+  C3(b) Felder im U_e-Rahmen                        | g       | 2 |    -30.00000  | ['sonst']                  | False
+  C3(b) Felder im U_e-Rahmen                        | g^-1    | 0 |    +30.00000  | ['sonst']                  | False
+  C3(b) Felder im U_e-Rahmen                        | g^-1    | 1 |   -150.00000  | ['sonst']                  | False
+  C3(b) Felder im U_e-Rahmen                        | g^-1    | 2 |   -150.00000  | ['sonst']                  | False
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g       | 0 |    +27.73239  | ['sonst']                  | False
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g       | 1 |   +147.73239  | ['sonst']                  | False
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g       | 2 |    -92.26761  | ['sonst']                  | False
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g^-1    | 0 |    +32.26761  | ['sonst']                  | False
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g^-1    | 1 |    -87.73239  | ['sonst']                  | False
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g^-1    | 2 |   +152.26761  | ['sonst']                  | False
+Zusammenfassung T2 (Treffer Z01 exakt in x):
+    REF Re-Fluss (kappa = 2, H432, Kontrolle)        : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+    C1 dc = dc_Re/2                                  : Treffer bei (Ordnung, j) = [('g', 0)]; natuerliche Beschriftung (g, 0): True
+    C2 dc = dc_Re - dc_Im                            : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+    C4 dc = (dc_Re + dc_Im)/2                        : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+    C5(a) W_Im * V_Re (links)                        : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+    C5(b) V_Re * W_Im (rechts)                       : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+    C3(a) (= REF, U_e hebt sich auf)                 : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+    C3(b) Felder im U_e-Rahmen                       : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+    C5(d) dc = dc_Re + dc_Im (Flusskomposition)      : Treffer bei (Ordnung, j) = keine; natuerliche Beschriftung (g, 0): False
+  Hinweis: j und Ordnung sind in der Konstruktion Eingaben der Re-Beschriftung (S(theta) und der Phasenabzug vertauschen mit dem Z3-Zyklus); eine Konstruktion 'legt j fest', wenn aus ihr (ohne Blick auf Z01) ein einziges (Ordnung, j) folgt.
+  Verteilung: Der Im-Sektor (H430) bringt Ordnung g und j_e = 0 fuer den geladenen Sektor; die Re-Beschriftung relativ dazu (Differenz der Z3-Klassen) ist in C2/C4/C5 nicht durch H430 bestimmt: dc_Re und dc_Im enthalten die Klasse nicht (nur das gemeinsame Phasenraster 2 pi m/3).
+  Kontrolle der Behauptung 'Klasse des Re-Sektors relativ zum geladenen Sektor ist frei': Phase der Relativfelder 2 pi (pos + j)/3 - dc_Re  gegen  2 pi pos/3 - dc_Im: Differenz je Ort =
+      j = 0: Differenz pro Ort m = 2 pi j/3 - (dc_Re - dc_Im) = [-12.73239, -12.73239, -12.73239] Grad (unabhaengig von m: die Klasse j bleibt additive Konstante)
+      j = 1: Differenz pro Ort m = 2 pi j/3 - (dc_Re - dc_Im) = [107.26761, 107.26761, 107.26761] Grad (unabhaengig von m: die Klasse j bleibt additive Konstante)
+      j = 2: Differenz pro Ort m = 2 pi j/3 - (dc_Re - dc_Im) = [227.26761, 227.26761, 227.26761] Grad (unabhaengig von m: die Klasse j bleibt additive Konstante)
+
+======================================================================================================================
+T3  s_b (+-1) gegen die Registerwinkel (Toleranz 0,01) und Vorzeichen von sin delta_CP, fuer jede Konstruktion mit Treffer (natuerliche Beschriftung) und im Ueberblick fuer alle
+======================================================================================================================
+Basis (k661): (s_b +1, a_Z01): s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.97989 dCP=258.49
+B2 (k661):    (s_b -1, 180 - a_Z01): s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.97989 dCP=101.51
+  Konstruktion                                      | Ordnung | j | Lage a [Grad] | s_b | passt | Winkel = Basis (1e-4) | max.Abw.Daten | sin dCP (Zeit-Einheit) | Zeile
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g       | 0 |     -2.2676   | +1  | False | False                 | 0.01408       | -0.99948               | s12=0.31813 s23=0.49359 s13=0.02289 |Ue1|^2=0.66626 sin dCP=-0.99948 dCP=268.14
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g       | 0 |     -2.2676   | -1  | False | False                 | 0.02456       | +0.99924               | s12=0.32861 s23=0.50599 s13=0.00763 |Ue1|^2=0.66626 sin dCP=+0.99924 dCP=87.77
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | g       | 2 |   -122.2676   | -1  | True  | False                 | 0.00849       | +0.94508               | s12=0.29556 s23=0.49629 s13=0.01960 |Ue1|^2=0.69063 sin dCP=+0.94508 dCP=109.08
+  C1 dc = dc_Re/2                                   | g       | 0 |    -31.1338   | +1  | True  | True                  | 0.00000       | -0.97989               | s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.97989 dCP=258.49
+  C1 dc = dc_Re/2                                   | g       | 0 |    -31.1338   | -1  | False | False                 | 0.01352       | +0.96991               | s12=0.31353 s23=0.50547 s13=0.00828 |Ue1|^2=0.68078 sin dCP=+0.96991 dCP=104.09
+  C1 dc = dc_Re/2                                   | g       | 2 |   -151.1338   | -1  | True  | False                 | 0.00096       | +0.98233               | s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=+0.98233 dCP=100.79
+  C2 dc = dc_Re - dc_Im                             | g       | 0 |    -32.2676   | +1  | True  | False                 | 0.00047       | -0.97862               | s12=0.30358 s23=0.49454 s13=0.02173 |Ue1|^2=0.68129 sin dCP=-0.97862 dCP=258.13
+  C2 dc = dc_Re - dc_Im                             | g       | 0 |    -32.2676   | -1  | False | False                 | 0.01344       | +0.96759               | s12=0.31297 s23=0.50540 s13=0.00836 |Ue1|^2=0.68129 sin dCP=+0.96759 dCP=104.63
+  C2 dc = dc_Re - dc_Im                             | g       | 2 |   -152.2676   | -1  | True  | False                 | 0.00145       | +0.98350               | s12=0.30550 s23=0.49433 s13=0.02199 |Ue1|^2=0.67922 sin dCP=+0.98350 dCP=100.42
+  C4 dc = (dc_Re + dc_Im)/2                         | g       | 0 |    -16.1338   | +1  | True  | False                 | 0.00689       | -0.99340               | s12=0.31094 s23=0.49389 s13=0.02252 |Ue1|^2=0.67354 sin dCP=-0.99340 dCP=263.41
+  C4 dc = (dc_Re + dc_Im)/2                         | g       | 0 |    -16.1338   | -1  | False | False                 | 0.01725       | +0.99450               | s12=0.32130 s23=0.50601 s13=0.00760 |Ue1|^2=0.67354 sin dCP=+0.99450 dCP=96.01
+  C4 dc = (dc_Re + dc_Im)/2                         | g       | 2 |   -136.1338   | -1  | True  | False                 | 0.00476       | +0.96423               | s12=0.29929 s23=0.49523 s13=0.02090 |Ue1|^2=0.68607 sin dCP=+0.96423 dCP=105.37
+  C5(a) W_Im * V_Re (links)                         | g       | 0 |    +87.7324   | +1  | False | False                 | 0.05024       | -0.92493               | s12=0.35429 s23=0.49725 s13=0.01843 |Ue1|^2=0.63381 sin dCP=-0.92493 dCP=292.34
+  C5(a) W_Im * V_Re (links)                         | g       | 0 |    +87.7324   | -1  | False | False                 | 0.05061       | +0.92150               | s12=0.35466 s23=0.49771 s13=0.01787 |Ue1|^2=0.63381 sin dCP=+0.92150 dCP=67.15
+  C5(a) W_Im * V_Re (links)                         | g       | 1 |   -152.2676   | -1  | True  | False                 | 0.00145       | +0.98350               | s12=0.30550 s23=0.49433 s13=0.02199 |Ue1|^2=0.67922 sin dCP=+0.98350 dCP=100.42
+  C5(a) W_Im * V_Re (links)                         | g       | 2 |    -32.2676   | +1  | True  | False                 | 0.00047       | -0.97862               | s12=0.30358 s23=0.49454 s13=0.02173 |Ue1|^2=0.68129 sin dCP=-0.97862 dCP=258.13
+  C5(b) V_Re * W_Im (rechts)                        | g       | 0 |    +87.7324   | +1  | False | False                 | 0.05024       | -0.92493               | s12=0.35429 s23=0.49725 s13=0.01843 |Ue1|^2=0.63381 sin dCP=-0.92493 dCP=292.34
+  C5(b) V_Re * W_Im (rechts)                        | g       | 0 |    +87.7324   | -1  | False | False                 | 0.05061       | +0.92150               | s12=0.35466 s23=0.49771 s13=0.01787 |Ue1|^2=0.63381 sin dCP=+0.92150 dCP=67.15
+  C5(b) V_Re * W_Im (rechts)                        | g       | 1 |   -152.2676   | -1  | True  | False                 | 0.00145       | +0.98350               | s12=0.30550 s23=0.49433 s13=0.02199 |Ue1|^2=0.67922 sin dCP=+0.98350 dCP=100.42
+  C5(b) V_Re * W_Im (rechts)                        | g       | 2 |    -32.2676   | +1  | True  | False                 | 0.00047       | -0.97862               | s12=0.30358 s23=0.49454 s13=0.02173 |Ue1|^2=0.68129 sin dCP=-0.97862 dCP=258.13
+  C3(a) (= REF, U_e hebt sich auf)                  | g       | 0 |     -2.2676   | +1  | False | False                 | 0.01408       | -0.99948               | s12=0.31813 s23=0.49359 s13=0.02289 |Ue1|^2=0.66626 sin dCP=-0.99948 dCP=268.14
+  C3(a) (= REF, U_e hebt sich auf)                  | g       | 0 |     -2.2676   | -1  | False | False                 | 0.02456       | +0.99924               | s12=0.32861 s23=0.50599 s13=0.00763 |Ue1|^2=0.66626 sin dCP=+0.99924 dCP=87.77
+  C3(a) (= REF, U_e hebt sich auf)                  | g       | 2 |   -122.2676   | -1  | True  | False                 | 0.00849       | +0.94508               | s12=0.29556 s23=0.49629 s13=0.01960 |Ue1|^2=0.69063 sin dCP=+0.94508 dCP=109.08
+  C3(b) Felder im U_e-Rahmen                        | g       | 0 |    -30.0000   | +1  | True  | False                 | 0.00047       | -0.98112               | s12=0.30452 s23=0.49443 s13=0.02186 |Ue1|^2=0.68027 sin dCP=-0.98112 dCP=258.85
+  C3(b) Felder im U_e-Rahmen                        | g       | 0 |    -30.0000   | -1  | False | False                 | 0.01360       | +0.97220               | s12=0.31410 s23=0.50553 s13=0.00820 |Ue1|^2=0.68027 sin dCP=+0.97220 dCP=103.54
+  C3(b) Felder im U_e-Rahmen                        | g       | 2 |    -30.0000   | +1  | True  | False                 | 0.00047       | -0.98112               | s12=0.30452 s23=0.49443 s13=0.02186 |Ue1|^2=0.68027 sin dCP=-0.98112 dCP=258.85
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g       | 0 |    +27.7324   | +1  | False | False                 | 0.03016       | -0.98978               | s12=0.33421 s23=0.49369 s13=0.02277 |Ue1|^2=0.65064 sin dCP=-0.98978 dCP=278.20
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g       | 0 |    +27.7324   | -1  | False | False                 | 0.03892       | +0.95686               | s12=0.34297 s23=0.50430 s13=0.00974 |Ue1|^2=0.65064 sin dCP=+0.95686 dCP=73.11
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | g       | 2 |    -92.2676   | +1  | True  | False                 | 0.00998       | -0.90814               | s12=0.29407 s23=0.49988 s13=0.01520 |Ue1|^2=0.69519 sin dCP=-0.90814 dCP=245.25
+Zusammenfassung T3 (c>0-Paarung S8; passende s_b je Konstruktion, (g, j)):
+    REF Re-Fluss (kappa = 2, H432, Kontrolle)         j = 0: Lage   -2.2676: passende s_b = []
+    REF Re-Fluss (kappa = 2, H432, Kontrolle)         j = 1: Lage +117.7324: passende s_b = []
+    REF Re-Fluss (kappa = 2, H432, Kontrolle)         j = 2: Lage -122.2676: passende s_b = [-1]; sin dCP (Zeit-Einheit) = [np.float64(0.94508)]
+    C1 dc = dc_Re/2                                   j = 0: Lage  -31.1338: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.97989)]
+    C1 dc = dc_Re/2                                   j = 1: Lage  +88.8662: passende s_b = []
+    C1 dc = dc_Re/2                                   j = 2: Lage -151.1338: passende s_b = [-1]; sin dCP (Zeit-Einheit) = [np.float64(0.98233)]
+    C2 dc = dc_Re - dc_Im                             j = 0: Lage  -32.2676: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.97862)]
+    C2 dc = dc_Re - dc_Im                             j = 1: Lage  +87.7324: passende s_b = []
+    C2 dc = dc_Re - dc_Im                             j = 2: Lage -152.2676: passende s_b = [-1]; sin dCP (Zeit-Einheit) = [np.float64(0.9835)]
+    C4 dc = (dc_Re + dc_Im)/2                         j = 0: Lage  -16.1338: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.9934)]
+    C4 dc = (dc_Re + dc_Im)/2                         j = 1: Lage +103.8662: passende s_b = []
+    C4 dc = (dc_Re + dc_Im)/2                         j = 2: Lage -136.1338: passende s_b = [-1]; sin dCP (Zeit-Einheit) = [np.float64(0.96423)]
+    C5(a) W_Im * V_Re (links)                         j = 0: Lage  +87.7324: passende s_b = []
+    C5(a) W_Im * V_Re (links)                         j = 1: Lage -152.2676: passende s_b = [-1]; sin dCP (Zeit-Einheit) = [np.float64(0.9835)]
+    C5(a) W_Im * V_Re (links)                         j = 2: Lage  -32.2676: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.97862)]
+    C5(b) V_Re * W_Im (rechts)                        j = 0: Lage  +87.7324: passende s_b = []
+    C5(b) V_Re * W_Im (rechts)                        j = 1: Lage -152.2676: passende s_b = [-1]; sin dCP (Zeit-Einheit) = [np.float64(0.9835)]
+    C5(b) V_Re * W_Im (rechts)                        j = 2: Lage  -32.2676: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.97862)]
+    C3(a) (= REF, U_e hebt sich auf)                  j = 0: Lage   -2.2676: passende s_b = []
+    C3(a) (= REF, U_e hebt sich auf)                  j = 1: Lage +117.7324: passende s_b = []
+    C3(a) (= REF, U_e hebt sich auf)                  j = 2: Lage -122.2676: passende s_b = [-1]; sin dCP (Zeit-Einheit) = [np.float64(0.94508)]
+    C3(b) Felder im U_e-Rahmen                        j = 0: Lage  -30.0000: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.98112)]
+    C3(b) Felder im U_e-Rahmen                        j = 1: Lage +150.0000: passende s_b = []
+    C3(b) Felder im U_e-Rahmen                        j = 2: Lage  -30.0000: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.98112)]
+    C5(d) dc = dc_Re + dc_Im (Flusskomposition)       j = 0: Lage  +27.7324: passende s_b = []
+    C5(d) dc = dc_Re + dc_Im (Flusskomposition)       j = 1: Lage +147.7324: passende s_b = []
+    C5(d) dc = dc_Re + dc_Im (Flusskomposition)       j = 2: Lage  -92.2676: passende s_b = [1]; sin dCP (Zeit-Einheit) = [np.float64(-0.90814)]
+
+======================================================================================================================
+T4  B2-Partner (s_b -> -s_b, a -> 180 - a, j -> j+2): ausgeschlossen oder nur mitgedreht?  Konstruktion mit konjugierter/gespiegelter Eingabe
+======================================================================================================================
+Eingaben konjugiert/gespiegelt: Vorzeichen der Re-Phase sRe (theta -> -theta), der Im-Phase sIm (delta_R -> -delta_R, Spiegel c<0) und Ortsreihenfolge g <-> g^-1 (k -> -k).
+Je Kombination werden alle Klassen j und beide s_b gegen die Registerwinkel geprueft (c>0-Paarung S8 = (-1,-1); c<0-Paarung S8 = (+1,+1), sin bezueglich Zeit-Einheit -I):
+  'Basis-Zeile' = Winkel gleich k661-Basis und sin dCP wie Basis; 'B2-Zeile' = Winkel gleich, sin dCP gedreht.
+  Konstruktion                                      | Ordnung | sRe | sIm | j | Lage a [Grad] | Paarung | s_b | Zeile (Winkel passen -> sin dCP (Zeit-Einheit)) | Rolle
+  REF Re-Fluss (kappa = 2, H432, Kontrolle)         | (+ 16 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C1 dc = dc_Re/2                                   | g       | +1  | +1  | 0 |    -31.1338   | c>0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | g       | +1  | +1  | 0 |    -31.1338   | c<0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | g       | +1  | -1  | 0 |    -31.1338   | c>0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | g       | +1  | -1  | 0 |    -31.1338   | c<0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | g       | -1  | +1  | 1 |   -148.8662   | c>0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g       | -1  | +1  | 1 |   -148.8662   | c<0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g       | -1  | -1  | 1 |   -148.8662   | c>0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g       | -1  | -1  | 1 |   -148.8662   | c<0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g^-1    | +1  | +1  | 2 |   -148.8662   | c>0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g^-1    | +1  | +1  | 2 |   -148.8662   | c<0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g^-1    | +1  | -1  | 2 |   -148.8662   | c>0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g^-1    | +1  | -1  | 2 |   -148.8662   | c<0     | -1  | sin dCP = +0.97989                           | B2-Partner
+  C1 dc = dc_Re/2                                   | g^-1    | -1  | +1  | 0 |    -31.1338   | c>0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | g^-1    | -1  | +1  | 0 |    -31.1338   | c<0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | g^-1    | -1  | -1  | 0 |    -31.1338   | c>0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | g^-1    | -1  | -1  | 0 |    -31.1338   | c<0     | +1  | sin dCP = -0.97989                           | Basis
+  C1 dc = dc_Re/2                                   | (+ 16 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C2 dc = dc_Re - dc_Im                             | (+ 24 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C4 dc = (dc_Re + dc_Im)/2                         | (+ 32 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C5(a) W_Im * V_Re (links)                         | (+ 24 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C5(b) V_Re * W_Im (rechts)                        | (+ 24 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C3(a) (= REF, U_e hebt sich auf)                  | (+ 16 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C3(b) Felder im U_e-Rahmen                        | (+ 32 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+  C5(d) dc = dc_Re + dc_Im (Flusskomposition)       | (+ 24 Kombinationen, in denen die Winkel innerhalb 0,01 passen, aber nicht auf 1e-4 gleich der Basis sind: 'andere Winkel', nicht aufgelistet)
+
+Zusammenfassung T4 je Konstruktion: Kombinationen, in denen die Winkel passen, nach Rolle; Vollspiegel = (g^-1, sRe = -1, sIm = -1):
+    REF Re-Fluss (kappa = 2, H432, Kontrolle)        : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): []; Vollspiegel: [(1, 'c>0', -1, 'andere Winkel'), (1, 'c<0', -1, 'andere Winkel')]
+    C1 dc = dc_Re/2                                  : Basis-Zeilen 8, B2-Partner-Zeilen 8; natuerliche Eingabe (g, +, +, j=0): [('c>0', 1, 'Basis'), ('c<0', 1, 'Basis')]; Vollspiegel: [(0, 'c>0', 1, 'Basis'), (0, 'c<0', 1, 'Basis'), (1, 'c>0', -1, 'andere Winkel'), (1, 'c<0', -1, 'andere Winkel')]
+    C2 dc = dc_Re - dc_Im                            : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): [('c>0', 1, 'andere Winkel'), ('c<0', 1, 'andere Winkel')]; Vollspiegel: [(0, 'c>0', 1, 'andere Winkel'), (0, 'c<0', 1, 'andere Winkel'), (1, 'c>0', -1, 'andere Winkel'), (1, 'c<0', -1, 'andere Winkel')]
+    C4 dc = (dc_Re + dc_Im)/2                        : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): [('c>0', 1, 'andere Winkel'), ('c<0', 1, 'andere Winkel')]; Vollspiegel: [(0, 'c>0', 1, 'andere Winkel'), (0, 'c<0', 1, 'andere Winkel'), (1, 'c>0', -1, 'andere Winkel'), (1, 'c<0', -1, 'andere Winkel')]
+    C5(a) W_Im * V_Re (links)                        : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): []; Vollspiegel: [(1, 'c>0', 1, 'andere Winkel'), (1, 'c<0', 1, 'andere Winkel'), (2, 'c>0', -1, 'andere Winkel'), (2, 'c<0', -1, 'andere Winkel')]
+    C5(b) V_Re * W_Im (rechts)                       : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): []; Vollspiegel: [(1, 'c>0', 1, 'andere Winkel'), (1, 'c<0', 1, 'andere Winkel'), (2, 'c>0', -1, 'andere Winkel'), (2, 'c<0', -1, 'andere Winkel')]
+    C3(a) (= REF, U_e hebt sich auf)                 : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): []; Vollspiegel: [(1, 'c>0', -1, 'andere Winkel'), (1, 'c<0', -1, 'andere Winkel')]
+    C3(b) Felder im U_e-Rahmen                       : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): [('c>0', 1, 'andere Winkel'), ('c<0', 1, 'andere Winkel')]; Vollspiegel: [(0, 'c>0', -1, 'andere Winkel'), (0, 'c<0', -1, 'andere Winkel'), (1, 'c>0', -1, 'andere Winkel'), (1, 'c<0', -1, 'andere Winkel')]
+    C5(d) dc = dc_Re + dc_Im (Flusskomposition)      : Basis-Zeilen 0, B2-Partner-Zeilen 0; natuerliche Eingabe (g, +, +, j=0): []; Vollspiegel: [(1, 'c>0', 1, 'andere Winkel'), (1, 'c<0', 1, 'andere Winkel')]
+
+B2-Partner-Lage (180 - a_nat + 120 k, mit a_nat = Lage der natuerlichen Eingabe (g, +, +, j = 0)) erreichbar? Alle Eingabekombinationen (Ordnung, sRe, sIm, j) mit Lage in der Partnerfamilie (1e-6) bzw. in der Basisfamilie a_nat + 120 k:
+    REF Re-Fluss (kappa = 2, H432, Kontrolle)        : a_nat =   -2.2676; Partnerfamilie erreicht von 4 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g', -1, 1), ('g^-1', 1, -1), ('g^-1', 1, 1)]
+    C1 dc = dc_Re/2                                  : a_nat =  -31.1338; Partnerfamilie erreicht von 4 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g', -1, 1), ('g^-1', 1, -1), ('g^-1', 1, 1)]
+    C2 dc = dc_Re - dc_Im                            : a_nat =  -32.2676; Partnerfamilie erreicht von 2 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g^-1', 1, 1)]
+    C4 dc = (dc_Re + dc_Im)/2                        : a_nat =  -16.1338; Partnerfamilie erreicht von 2 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g^-1', 1, 1)]
+    C5(a) W_Im * V_Re (links)                        : a_nat =  +87.7324; Partnerfamilie erreicht von 2 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g^-1', 1, 1)]
+    C5(b) V_Re * W_Im (rechts)                       : a_nat =  +87.7324; Partnerfamilie erreicht von 2 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g^-1', 1, 1)]
+    C3(a) (= REF, U_e hebt sich auf)                 : a_nat =   -2.2676; Partnerfamilie erreicht von 4 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g', -1, 1), ('g^-1', 1, -1), ('g^-1', 1, 1)]
+    C3(b) Felder im U_e-Rahmen                       : a_nat =  -30.0000; Partnerfamilie erreicht von 8 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g', -1, 1), ('g', 1, -1), ('g', 1, 1), ('g^-1', -1, -1), ('g^-1', -1, 1), ('g^-1', 1, -1), ('g^-1', 1, 1)]
+    C5(d) dc = dc_Re + dc_Im (Flusskomposition)      : a_nat =  +27.7324; Partnerfamilie erreicht von 2 der 8 Orientierungskombinationen (Ordnung, sRe, sIm): [('g', -1, -1), ('g^-1', 1, 1)]
+
+Ende k663.
+
+Startwerte fuer die Wolfram-Gegenprobe: x = 0.039577340700, dc_Im = pi/12, Lagen j=0 (REF, C1, C2, C4, C5d): REF -2.2676145865, C1 -31.1338072932, C2 -32.2676145865, C4 -16.1338072932, C5(d) 27.7323854135
