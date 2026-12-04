@@ -1,14 +1,15 @@
 # Quantum Sphaera Companion v5.10.0
 
-Status (4 December 2026): release files prepared, **nothing reserved, nothing uploaded, nothing published**. Every Zenodo step needs the
-author's explicit approval.
+Status (4 December 2026): **DOIs reserved** with the author's approval (decision card "Reservieren und veröffentlichen"); upload and
+publication follow with the same approval. Companion v5.10.0 10.5281/zenodo.24830837, German preprint 0.9.0 10.5281/zenodo.24830838,
+"One Object, Three Frames" 1.6.0 10.5281/zenodo.24830839, QAM paper 1.3.0 10.5281/zenodo.24830842. From now on `deposition_id` only.
 
 - Target version: v5.10.0 (full Companion only, as from v5.7.0).
-- Version DOI: to be reserved (new version of deposition 24749833; afterwards `deposition_id` only).
+- Version DOI: https://doi.org/10.5281/zenodo.24830837 (deposition 24830837, reserved 4 December 2026 as new version of 24749833).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.9.0, DOI 10.5281/zenodo.24749833, record https://zenodo.org/records/24749833 (published 2 December 2026).
-- Metadata draft: `release/zenodo/metadata_v5_10_0.json` (publication date provisional, 2026-12-04). The `isSupplementedBy` entries for the
-  German preprint 0.9.0, "One Object, Three Frames" 1.6.0 and the QAM paper 1.3.0 are added once their DOIs are reserved (standing rule of 28 November 2026).
+- Metadata draft: `release/zenodo/metadata_v5_10_0.json` (publication date provisional, 2026-12-04). `isSupplementedBy` the German
+  preprint 0.9.0 (24830838), "One Object, Three Frames" 1.6.0 (24830839) and the QAM paper 1.3.0 (24830842) (standing rule of 28 November 2026).
 - Prepared together with the German preprint 0.9.0 (`release/preprint-de-v0.9.0/README.md`), "One Object, Three Frames" 1.6.0
   (`release/papers/physics-standalone-1.6.0-prep.md`) and the QAM paper 1.3.0 (`release/papers/qam-standalone-1.3.0-prep.md`; tool side only).
 - Before the release: Windows CI test (`tests (windows-latest)`, `qam-batch.yml`) already sped up in PR #621 (3 December 2026); runs on

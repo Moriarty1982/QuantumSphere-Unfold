@@ -1,8 +1,6 @@
 # QAM-Paper „What a Conclusion Rests On“, Fassung 1.3.0
 
-**Status (04.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI (Platzhalter
-„Version DOI to be reserved“, Platzhalter RESERVE-QAM-PAPER-1.3.0). Reservierung, Upload und
-Veröffentlichung nur mit ausdrücklicher Freigabe des Autors. Vorfassung: 1.2.0, Record 24749832, Version-DOI 10.5281/zenodo.24749832
+**Status (04.12.2026): Version-DOI 10.5281/zenodo.24830842 reserviert (Deposition 24830842), gestempelt mit `paper_release.py stamp`; Upload und Veröffentlichung folgen.** DOIs reserviert am 4.12.2026 mit Freigabe des Autors (Karte „Reservieren und veröffentlichen“): Companion v5.10.0 10.5281/zenodo.24830837, Preprint 0.9.0 10.5281/zenodo.24830838, „One Object, Three Frames“ 1.6.0 10.5281/zenodo.24830839, QAM-Paper 1.3.0 10.5281/zenodo.24830842. Ab jetzt nur `deposition_id`. Die Platzhalter sind ersetzt; die Tabelle beschreibt den Stand der Vorbereitung. Vorfassung: 1.2.0, Record 24749832, Version-DOI 10.5281/zenodo.24749832
 (veröffentlicht 02.12.2026, Tag `qam-paper-v1.2.0`), Concept-DOI 10.5281/zenodo.24655029 (in den Metadaten `isVersionOf`). Ablauf:
 `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“; Reservierung mit `new_version_of=24749832`, danach nur `deposition_id`.
 

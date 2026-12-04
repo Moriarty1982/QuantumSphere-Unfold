@@ -1,7 +1,6 @@
 # Physik-Artikel „One Object, Three Frames“, Fassung 1.6.0
 
-**Status (04.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI. Ob und wann
-die Fassung erscheint, entscheidet der Autor; jeder Zenodo-Schritt nur mit seiner ausdrücklichen Freigabe. Vorfassung: 1.5.0, Record
+**Status (04.12.2026): Version-DOI 10.5281/zenodo.24830839 reserviert (Deposition 24830839), gestempelt mit `paper_release.py stamp`; Upload und Veröffentlichung folgen.** DOIs reserviert am 4.12.2026 mit Freigabe des Autors (Karte „Reservieren und veröffentlichen“): Companion v5.10.0 10.5281/zenodo.24830837, Preprint 0.9.0 10.5281/zenodo.24830838, „One Object, Three Frames“ 1.6.0 10.5281/zenodo.24830839, QAM-Paper 1.3.0 10.5281/zenodo.24830842. Ab jetzt nur `deposition_id`. Die Platzhalter unten sind ersetzt; die Tabelle beschreibt den Stand der Vorbereitung. Vorfassung: 1.5.0, Record
 24749857, Version-DOI 10.5281/zenodo.24749857 (veröffentlicht 02.12.2026); Concept-DOI des Records 10.5281/zenodo.24539643.
 Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“.
 
