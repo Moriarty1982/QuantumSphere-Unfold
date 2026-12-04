@@ -1,0 +1,31 @@
+name: Krypto-Werkzeuge
+
+on:
+  pull_request:
+    paths: ["tools/krypto/**", "skills/**", ".github/workflows/krypto-tools.yml"]
+  push:
+    branches: [main]
+    paths: ["tools/krypto/**", ".github/workflows/krypto-tools.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tests
+        run: python -m unittest discover -s tools/krypto -p 'test_*.py' -v
+      - name: Beispielbericht
+        run: python tools/krypto/krypto_scan.py report tools/krypto/beispiel_k419_strom.txt
+      - name: Skill-Kopfzeilen
+        run: |
+          for f in skills/*/SKILL.md; do
+            head -1 "$f" | grep -qx -- '---' || { echo "fehlt Frontmatter: $f"; exit 1; }
+            grep -q '^name: ' "$f" && grep -q '^description: ' "$f" || { echo "name/description fehlt: $f"; exit 1; }
+          done
