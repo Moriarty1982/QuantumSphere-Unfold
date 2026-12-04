@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H429 (k659) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H429** (Vorab `Vorab_H429.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/versatz_brannen_h429/`, `Ergebnis_H429.md`, Skripte `k659_versatz_h429.py`, `k659b_gegenprobe.wl`): trägt teilweise. Der Versatz j = k + 1 ist die Z₃-Klasse von δ_e (mod 120°); sechs exakte Massenlösungen, nur eine Klasse trifft die Winkel, weil P nicht D-invariant ist. Rückwärts bestimmt, verdeckte Wahl im Startwert `START_D`. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), Vermerk bei S3. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Legt das Wörterbuch Kopie k ↔ Kante (H263/H264) mit den Massenrängen die Z₃-Klasse fest? Dann hergeleitet, sonst eigenes Bit. B2 gegen das Wörterbuch und die Kettenorientierung (R∘K, H428). Die Weggabel nach H425–H429 liegt bei Marc als Entscheidungskarte.
+- H418–H429 sind noch in keiner Companion-Runde. Zuletzt vergeben H429, k659; **nächste freie Nummern H430, k660**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H428 (k658) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H428** (Vorab `Vorab_H428.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/zweig_b2_masse_h428/`, `Ergebnis_H428.md`, Skripte `k658_zweig_masse_h428.py`, `k658b_gegenprobe.wl`): widerlegt. B2 = Ort-Spiegelung R(0 ↔ 2) mit Konjugation K, spektrum-invariant; beide Bijektionen passen zu jeder Massenablesung, keine reine Massengröße legt B2 fest (verschärft H272 A1). Nachträglich: Z₃-Verschiebung j = k + 1 zwischen Brannen-Index und Kopie, unerklärt. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in B2 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
