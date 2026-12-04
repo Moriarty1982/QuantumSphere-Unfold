@@ -1,0 +1,52 @@
+(* Echte Ausgabe des Wolfram-Aufrufs (WolframLanguageEvaluator) mit dem Inhalt von k676b_gegenprobe.wl, unveraendert (Print-Zeilen; Praefix "During evaluation of In[1]:=" entfernt). *)
+Warnung: Symbol::undefined2: Global symbols "Jc, U, Y, Js, Vs, PP, J0, PP16, V ..." (mehrfach) are undefined -- betrifft lokale Namen in Module/Table (Definition der Funktionen), keine Rechenfehler. Zusaetzlich General::messages (Sammelhinweis).
+Rueckgabewert: Out[1]= Null
+Die .wl-Datei lief unveraendert im Evaluator. Der Evaluator gibt bei den Lage-Zeilen "0``28.17" (Null mit Genauigkeit) aus, d. h. a - Z01 = 0 auf >= 28 Stellen.
+
+=== k676b Gegenprobe (Wolfram): T1 Aequivalenz, Pruefgleichung, T3 Lagen; kanonisch (e1,e2,e4), 30 Stellen ===
+x = 0.03957734069999999798605827550090907607`15. rad; Z01(x) = -31.1338072932306695025487011495562460485`12. Grad
+n'_k (Index 0..7, Vorzeichen): {{6, 1}, {5, -1}, {3, 1}}
+Kontrolle |L(e8) - 2G| auf Richtungen: 0
+J_k bezueglich n'_k: |J| = {2.`12., 2.`12., 2.`12.}; Phase [Grad] = {29.99999999999999999999999999999999999976`12., 150.0000000000000000000000000000000000003`12., -90.00000000000000000000000000000000000003`12.}; Rest ausserhalb Feldform = {0, 0, 0}
+Re (n', sRe 1, g, j 0): Phasen {-30.`8., 90.`8., -149.9999999999999999966`8.}; gegen J: lam 1.`8. Rest 0.8660254037844386371`8.; gegen J^rev: lam 0 Rest 1.`8.
+Re (n', sRe 1, g, j 1): Phasen {90.`8., -149.9999999999999999966`8., -30.`8.}; gegen J: lam 1.`8. Rest 0.8660254037844386371`8.; gegen J^rev: lam 0 Rest 1.`8.
+Re (n', sRe 1, g, j 2): Phasen {-149.9999999999999999966`8., -30.`8., 90.`8.}; gegen J: lam 0 Rest 1.`8.; gegen J^rev: lam 2.`8. Rest 0
+Re (n', sRe -1, g, j 0): Phasen {30.`8., 149.9999999999999999966`8., -90.`8.}; gegen J: lam 2.`8. Rest 0; gegen J^rev: lam 0 Rest 1.`8.
+Re (n', sRe -1, g, j 1): Phasen {149.9999999999999999966`8., -90.`8., 30.`8.}; gegen J: lam 0 Rest 1.`8.; gegen J^rev: lam 1.`8. Rest 0.8660254037844386371`8.
+Re (n', sRe -1, g, j 2): Phasen {-90.`8., 30.`8., 149.9999999999999999966`8.}; gegen J: lam 0 Rest 1.`8.; gegen J^rev: lam 1.`8. Rest 0.8660254037844386371`8.
+Re (n', sRe 1, g^-1, j 0..2) und Re (n', sRe -1, g^-1, j 0..2): jeweils gegen J und gegen J^rev: lam 0, Rest 1.`8. (alle sechs Zeilen; Phasen z. B. g^-1, sRe 1, j 0: {-30, -150, 90})
+H437-Paarung: Re (n, -G, g, j 0) mit Etikett P gegen J: {1.99999999999999999999999999999999999999`10., 0}; Phasen (n,-G) {30.`8., 149.9999999999999999966`8., -90.`8.}, (n',+G) {-30.`8., 90.`8., -149.9999999999999999966`8.}
+Assoziator Kopien: 2.`6.; Stroeme n': 0
+Pruefgleichung (2G): {Rest, lam(sigma +1)}; sigma_lam = Vorzeichen von lam
+A (n', +pi/12): Rest 0, lam -2.00000000000000000000000000000000000001`10., sigma_lam -1, |cos 6 delta| = 0
+B (n, -pi/12): Rest 0, lam -2.00000000000000000000000000000000000001`10., sigma_lam -1, |cos 6 delta| = 0
+C (n', +pi/6) Re Fluss-literal +G: Rest 1.`10., lam 0, sigma_lam 0, |cos 6 delta| = 1.`8.
+D (n, -pi/6) H437-Paarung: Rest 1.`10., lam 0, sigma_lam 0, |cos 6 delta| = 1.`8.
+E (n, +pi/12) Im-Baum: Rest 0, lam 2.00000000000000000000000000000000000001`10., sigma_lam 1, |cos 6 delta| = 0
+F (n', +pi/6 - phi) Re bei x = phi: Rest 0.97193765418961621574138180368590188994`10., lam -0.47047718911074107116766841816659905933`10., sigma_lam -1, |cos 6 delta| = 0.9719376541896162157`8.
+Lage a(x) der Re-Felder auf n'_k: Ebene, kap, sRe, Reihenf., j -> a(phi), a - Z01, da/dx, max|a-Z01| (9 Punkte), Treffer
+F kap 2 sRe 1 g j 0: a = 91.1338072932306695025487011495562460485`12.; a - Z01 = 122.2676145864613390051`8.; da/dx = 0.49999999999999999999999999999997510793`10.; Treffer: False
+F kap 2 sRe 1 g j 1: a = -148.8661927067693304974512988504437539515`12.; a - Z01 = -117.7323854135386609949`8.; da/dx = 0.49999999999999999999999999999997510793`10.; Treffer: False
+F kap 2 sRe 1 g j 2: a = -28.8661927067693304974512988504437539515`12.; a - Z01 = 2.2676145864613390051`8.; da/dx = 0.49999999999999999999999999999997510793`10.; Treffer: False
+F kap 2 sRe 1 g^-1 j 0: a = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0 (28 Stellen); da/dx = -0.49999999999999999999999999999997510793`10.; Treffer: True
+F kap 2 sRe 1 g^-1 j 1: a = -151.1338072932306695025487011495562460485`12.; a - Z01 = -120.`8.; da/dx = -0.5; Treffer: False
+F kap 2 sRe 1 g^-1 j 2: a = 88.8661927067693304974512988504437539515`12.; a - Z01 = 120.`8.; da/dx = -0.5; Treffer: False
+F kap 2 sRe -1 g j 0: a = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0 (28 Stellen); da/dx = -0.5; Treffer: True
+F kap 2 sRe -1 g j 1: a = 88.866...; a - Z01 = 120; Treffer: False
+F kap 2 sRe -1 g j 2: a = -151.134...; a - Z01 = -120; Treffer: False
+F kap 2 sRe -1 g^-1 j 0: a = 91.134...; Treffer: False
+F kap 2 sRe -1 g^-1 j 1: a = -28.866...; a - Z01 = 2.2676...; Treffer: False
+F kap 2 sRe -1 g^-1 j 2: a = -148.866...; Treffer: False
+F kap 1 (alle 12 Zeilen): a(phi) in {105.5669, -134.4331, -14.4331, -45.5669, -165.5669, 74.4331}, da/dx = +-0.25; Treffer: False
+S kap 2 (alle 12 Zeilen): a(phi) in {-2.2676, 117.7324, -122.2676, 62.2676, -57.7324, -177.7324}, da/dx = +-1; Treffer: False
+S kap 1 sRe 1 g j 0: a = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0 (28 Stellen); da/dx = -0.5; Treffer: True
+S kap 1 sRe 1 g j 1: a = 88.866...; Treffer: False
+S kap 1 sRe 1 g j 2: a = -151.134...; Treffer: False
+S kap 1 sRe 1 g^-1 j 0: a = 91.134...; Treffer: False
+S kap 1 sRe 1 g^-1 j 1: a = -28.866...; Treffer: False
+S kap 1 sRe 1 g^-1 j 2: a = -148.866...; Treffer: False
+S kap 1 sRe -1 g j 0..2: a = 91.134, -148.866, -28.866; Treffer: False
+S kap 1 sRe -1 g^-1 j 0: a = -31.1338072932306695025487011495562460485`12.; a - Z01 = 0 (28 Stellen); da/dx = -0.5; Treffer: True
+S kap 1 sRe -1 g^-1 j 1, 2: a = -151.134, 88.866; Treffer: False
+Ende k676b.
+Hinweis: k676b_out.txt ist in den Zeilen mit '...' bzw. 'alle N Zeilen' gekuerzt wiedergegeben (Zahlen identisch zur vollen Evaluator-Ausgabe, die Vollform steht in der Sitzung).
