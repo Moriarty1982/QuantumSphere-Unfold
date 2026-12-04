@@ -1,0 +1,25 @@
+# Ausgabe des Wolfram-Dienstes zu k659b_gegenprobe.wl (letzter, gueltiger Lauf; keine Warnmeldungen im Lauf).
+# Vorlaeufe verworfen: (1) FindRoot auf sortierten Betragsverhaeltnissen lief auf einen falschen Zweig (rho = 14.38, Fehlschlaege); (2) SortBy[exakt, Abs] sortierte die
+# Neutrino-Wurzeln falsch (c = 1,2518 statt -0,1958), die Winkel waren dadurch falsch. Beide Fehler im Skript behoben (eigenes Newton, Abs[N[...]]).
+=== k659b Gegenprobe (Wolfram): T2 Kommutator, Fit, Winkel; T3 exakt ===
+T2 C(r,d+2Pi/3) - D C D^-1 = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+T2 E1: max|D E1 D^-1 - E1| = 0.8660254038; E2: 1.000000000
+T2 max|D P D^-1 - P| (s=-1) = 0.0646126558011; Dbar: 0.0646126558011 -> D P D^-1 != P
+--- s = 1   (Ausgabe: s12, s23, s13, |Ue1|^2, sin dCP)
+Start 12.7 -> rho = 0.9993, delta_e = 12.7448 Grad, Residuum 8.8e-17; {0.660488, 0.970333, 0.494412, 0.171653, 0.980852}
+Start 107.3 -> rho = 0.9993, delta_e = 107.338 Grad, Residuum 2.7e-16; {0.62265, 0.0128432, 0.498608, 0.1892, -0.963335}
+Start 132.6 -> rho = 0.9993, delta_e = 132.638 Grad, Residuum 1.9e-16; {0.304046, 0.494488, 0.0217967, 0.680785, 0.979888}
+Start 227.4 -> rho = 0.9993, delta_e = 227.362 Grad, Residuum 9.3e-17; {0.344344, 0.503989, 0.0101214, 0.64902, -0.950849}
+Start 252.7 -> rho = 0.9993, delta_e = 252.662 Grad, Residuum 2.0e-16; {0.713512, 0.0505958, 0.483458, 0.147983, 0.99874}
+Start 347.3 -> rho = 0.9993, delta_e = 347.255 Grad, Residuum 2.3e-16; {0.681534, 0.9726, 0.490911, 0.162128, -0.999801}
+--- s = -1   (Ausgabe: s12, s23, s13, |Ue1|^2, sin dCP)
+Start 12.7 -> rho = 0.9993, delta_e = 12.7448 Grad, Residuum 3.0e-17; {0.681534, 0.9726, 0.490911, 0.162128, 0.999801}
+Start 107.3 -> rho = 0.9993, delta_e = 107.338 Grad, Residuum 5.6e-17; {0.713512, 0.0505958, 0.483458, 0.147983, -0.99874}
+Start 132.6 -> rho = 0.9993, delta_e = 132.638 Grad, Residuum 1.3e-16; {0.344344, 0.503989, 0.0101214, 0.64902, 0.950849}
+Start 227.4 -> rho = 0.9993, delta_e = 227.362 Grad, Residuum 1.4e-16; {0.304046, 0.494488, 0.0217967, 0.680785, -0.979888}
+Start 252.7 -> rho = 0.9993, delta_e = 252.662 Grad, Residuum 7.9e-17; {0.62265, 0.0128432, 0.498608, 0.1892, 0.963335}
+Start 347.3 -> rho = 0.9993, delta_e = 347.255 Grad, Residuum 1.8e-16; {0.660488, 0.970333, 0.494412, 0.171653, -0.980852}
+T3 exakt: Paare {j,k} mit cos(-d - 2Pi/3 + 2Pi j/3) == cos(2Pi k/3 - d) (H422, Matrix delta_e = -d - 2Pi/3):
+{{0, 2}, {1, 0}, {2, 1}}
+T3 exakt: H247-Text cos(d+2Pi k/3) = H422 cos(2Pi(-k)/3 - d) fuer alle k: True
+T3 exakt: H247-Text gegen Matrix delta_e = -d - 2Pi/3, Paare {j,k}: {{0, 1}, {1, 0}, {2, 2}}
