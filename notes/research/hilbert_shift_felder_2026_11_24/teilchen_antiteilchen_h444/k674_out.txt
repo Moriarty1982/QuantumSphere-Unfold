@@ -1,0 +1,249 @@
+========================================================================
+T1  Lesart A (Dirac-See): Partner 2 im Zweig negativer Energie (X2 = -1)
+========================================================================
+Chirale 4x4 in X-Basis (|++>,|+->,|-+>,|-->), s = s1.s2 (Triplett +1, Singulett -3), symbolisch:
+⎡m₁ + m₂ + s⋅x        0              0              -s⋅x     ⎤
+⎢                                                            ⎥
+⎢      0        m₁ - m₂ - s⋅x       s⋅x              0       ⎥
+⎢                                                            ⎥
+⎢      0             s⋅x       -m₁ + m₂ - s⋅x        0       ⎥
+⎢                                                            ⎥
+⎣    -s⋅x             0              0         -m₁ - m₂ + s⋅x⎦
+Mischsektor {|+->,|-+>}:
+⎡m₁ - m₂ - s⋅x       s⋅x      ⎤
+⎢                             ⎥
+⎣     s⋅x       -m₁ + m₂ - s⋅x⎦
+Sektor geschlossen (Kopplung zu |++>,|--> null): True
+Eigenwerte Mischsektor (sympy): [-s*x - sqrt(m1**2 - 2*m1*m2 + m2**2 + s**2*x**2), -s*x + sqrt(m1**2 - 2*m1*m2 + m2**2 + s**2*x**2)]
+Formel H443: E = -s x +- sqrt((m1-m2)^2 + s^2 x^2).  Abweichung: per Eigenwertvergleich unten (numerisch + Wolfram)
+16x16 (aus Dirac-Bilinearen), Sektorprojektion: max |E - (-s x +- sqrt(D^2+s^2x^2))| = 1.07e-14; Sektor-Abgeschlossenheit max ||H P - P H_sec|| = 9.33e-15  => Formel aus H443 exakt bestaetigt
+
+Einordnung der Formel E = -s x +- sqrt(D^2 + s^2 x^2), D = m1 - m2:
+  D = 0 (m1 = m2): entartet, E = -s x +- |s| x: Triplett (s=+1): {-2x, 0}; Singulett (s=-3): {0, +6x} (Aufspaltung 2|s|x, ERSTE Ordnung, Resonanz |+-> <-> |-+>).
+  D != 0: E_a = D - s x + s^2x^2/(2|D|) - ..., E_b = -D - s x - s^2x^2/(2|D|) + ...: erste Ordnung -s x beider Zweige (Mittelwert), zweite Ordnung +-s^2x^2/(2|D|).
+  Erste Ordnung -s x = <+-|W|+-> = x s <X1X2> = -s x (X1X2 = -1 im Sektor), <Y1Y2> = 0.
+Gleiche Massen, exakte Aufspaltung (Energie relativ zum ungestoerten Wert 0), anziehender Zweig:
+   Triplett s=+1: Zweige  -2 x  und +0 x  ->  anziehend: -2x (erste Ordnung, fester Faktor 2s... = 2|s|-s)
+   Singulett s=-3: Zweige  +0 x  und +6 x  ->  anziehend: keiner (0 und +6x)
+Unterscheiden der Massen (Beispiel m1=1, m2=2.5, x klein): Triplett beide Zweige um -x gesenkt (anziehend), Singulett beide um +3x gehoben (abstossend).
+   m1=1.0, m2=2.5, s=+1: oberer Zweig (E - |D| + s x)/x^2 = +0.333333, unterer Zweig (E + |D| + s x)/x^2 = -0.333333; s^2/(2|D|) = +0.333333 (oberer +, unterer -)
+   m1=1.0, m2=2.5, s=-3: oberer Zweig (E - |D| + s x)/x^2 = +2.999997, unterer Zweig (E + |D| + s x)/x^2 = -2.999997; s^2/(2|D|) = +3.000000 (oberer +, unterer -)
+
+Gesamtenergie (Lesart A, Loch-Reinterpretation): ungestoert E = m1 - m2 ('Teilchen m1 plus Zustand -m2'), Loch-Lesart: Teilchen m1 plus Loch +m2 -> m1 + m2.
+  Wechselwirkungsanteil DeltaE = E - (m1 - m2) (Modell), Gesamtenergie E_tot = m1 + m2 + DeltaE. Gleiche Masse, Triplett: E_tot = 2m - 2x = 2m - 2 alpha hbar c/r (positiv nur fuer r > alpha hbar c/m).
+  Vorbehalt: Seeterme (Austausch mit dem gefuellten See) und eine eventuelle Vorzeichenumkehr der Loch-Wechselwirkung stehen nicht im Zwei-Zustands-Modell; E_tot ist die Reinterpretation des Modell-Eigenwerts, keine Herleitung.
+
+========================================================================
+T2  Lesart C (Ladungskonjugation): C = i g2 in Weyl-Basis
+========================================================================
+C = i g2 (Matrix):
+[[ 0.  0.  0.  1.]
+ [ 0.  0. -1.  0.]
+ [-0. -1.  0.  0.]
+ [ 1. -0.  0.  0.]]  (reell) ; C = -Y(x)s_y (i g2 = i*(iY(x)s_y) = -Y(x)s_y): True ; C^T = +C (symmetrisch): True ; C^2 = +1: True ; C unitaer: True
+  C (g^0)* C^-1 = -g^0: True; = +g^0: False
+  C (g^1)* C^-1 = -g^1: True; = +g^1: False
+  C (g^2)* C^-1 = -g^2: True; = +g^2: False
+  C (g^3)* C^-1 = -g^3: True; = +g^3: False
+  => C gamma^mu* C^-1 = -gamma^mu fuer alle mu (Standardbedingung, hier konstruktiv bestaetigt).
+  psi positive Energie (g0 = +1): g0 psi = 1.0 psi;  psi^c hat g0-Erwartung -1.0, Eigenvektor von g0 mit Eigenwert -1.0
+  psi negative Energie (g0 = -1): g0 psi = -1.0 psi;  psi^c hat g0-Erwartung 1.0, Eigenvektor von g0 mit Eigenwert 1.0
+  => C bildet Zustand negativer Energie (H = m g0 = -m) auf positive Energie (+m) ab (und umgekehrt); H -> -H fuer c-Zahl-Zustaende: C g0* C^-1 = -g0.
+
+Bilineare des C-Bilds. psi^c = C psi*:  <psi^c|M|psi^c> = <psi| M^cn |psi>,  M^cn = (C^dag M C)^T.  Operatorform: O^c = C O* C^-1 (wirkt auf psi^c).
+  (C^dag M C)^T = C M* C^-1 fuer dieses C: True
+   1 (psi^dag psi, Vektor-Null-Komp.)   c-Zahl-Bilinear des C-Bilds = +M
+   g0 (psibar psi = H/m)                c-Zahl-Bilinear des C-Bilds = -M
+   g5                                   c-Zahl-Bilinear des C-Bilds = -M
+   E_1                                  c-Zahl-Bilinear des C-Bilds = +M
+   E_2                                  c-Zahl-Bilinear des C-Bilds = +M
+   E_3                                  c-Zahl-Bilinear des C-Bilds = +M
+   B_1                                  c-Zahl-Bilinear des C-Bilds = +M
+   B_2                                  c-Zahl-Bilinear des C-Bilds = +M
+   B_3                                  c-Zahl-Bilinear des C-Bilds = +M
+   Sigma_1=1(x)s_1                      c-Zahl-Bilinear des C-Bilds = -M
+   Sigma_2=1(x)s_2                      c-Zahl-Bilinear des C-Bilds = -M
+   Sigma_3=1(x)s_3                      c-Zahl-Bilinear des C-Bilds = -M
+  Ergebnis c-Zahl: E_i, B_i (Tensor) -> +E_i, +B_i (c-Zahl-Bilinear des C-Bilds ist GLEICH); g0 -> -g0 (Energie kehrt um); 1 -> +1 (Dichte gleich).
+  Feldoperator (zweitquantisiert, antikommutierende Felder): jedes Bilinear traegt ein zusaetzliches Vorzeichen (-1) gegenueber dem c-Zahl-Ergebnis:
+   1 (psi^dag psi, Vektor-Null-Komp.)   Feldoperator-Vorzeichen -M (Ladungsdichte: Antiteilchen traegt Gegenladung)
+   g0 (psibar psi = H/m)                Feldoperator-Vorzeichen +M (Skalar C-gerade)
+   g5                                   Feldoperator-Vorzeichen +M
+   E_1                                  Feldoperator-Vorzeichen -M
+   E_2                                  Feldoperator-Vorzeichen -M
+   E_3                                  Feldoperator-Vorzeichen -M
+   B_1                                  Feldoperator-Vorzeichen -M
+   B_2                                  Feldoperator-Vorzeichen -M
+   B_3                                  Feldoperator-Vorzeichen -M
+   Sigma_1=1(x)s_1                      Feldoperator-Vorzeichen +M
+   Sigma_2=1(x)s_2                      Feldoperator-Vorzeichen +M
+   Sigma_3=1(x)s_3                      Feldoperator-Vorzeichen +M
+  => Tensor-Bilinear (E, B) C-UNGERADE (Feldoperator-Lesart, wie im Vorab), das Antiteilchen traegt -E, -B; Ladungsdichte und Spin-Dichte-Vorzeichen siehe Tabelle.
+  Erwartung: das Feldoperator-Vorzeichen ist die Hole-Lesart: Loch eines Zustands phi hat Feld -<phi|M|phi>; c-Zahl-Bilinear von psi^c = <phi|M|phi> (Tensor), also Feld(Loch) = -(c-Zahl-Bilinear von psi^c) fuer E,B.
+  Zufallstest (200 Zustaende): max |<psi^c|E,B|psi^c> - <phi|E,B|phi>| = 1.11e-16;  Loch-Operator -C O* C^-1: Erwartung in psi^c = -<phi|O|phi>: max Abw. 1.11e-16
+
+Antilinear: phi -> C phi* (antiunitaer, K = komplexe Konjugation). Uebersetzung in den Zwei-Paar-Raum: Partner 2 wird durch die lineare Hole-Operatorabbildung  O2 -> O2^hole = -C O2* C^-1 ersetzt (wirkt auf psi2 = C phi2*).
+  Einzeloperatoren (Partner 2) nach dieser Abbildung:
+   m2 g0  ->   = +m2 g0 (Antiteilchen positive Energie): True (opc(g0) = -g0: True )
+   E_i    ->   [True, True, True] (= -E_i);  B_i  -> [True, True, True] (= -B_i)
+  Zwei-Paar-Hamiltonian Lesart C aus Hole-Abbildung (H1 + H2^hole + x sum(E1 E2^hole + B1 B2^hole)) = H2(m1,m2,-x) = H0 - W: max Abweichung 0.00e+00
+  => W -> -W (Tensor-Bilinear des Antiteilchens C-ungerade), Energie des Antiteilchens +m2 (positiv). Keine Wahl ausser dem Feldoperator-Vorzeichen (siehe oben); mit rein c-Zahl-Vorzeichen waere W -> +W (das ist H443 unveraendert, Teilchen-Teilchen).
+Spektrum Lesart C (exakt): Sektor {|++>,|-->}: E = -s x +- sqrt(M^2 + s^2 x^2), M = m1 + m2 (s = s1.s2). Zweig ++ : E++ = -s x + sqrt(M^2+s^2x^2) = M - s x + s^2x^2/(2M) - ...
+  16x16-Check (Hamiltonian H0 - W): max Abweichung 6.84e-15
+  Erste Ordnung: DeltaE1 = -s x <XX+YY>_{++} = -s x (Triplett -x ANZIEHEND, Singulett +3x ABSTOSSEND); zweite Ordnung +s^2 x^2/(2M) (abstossend, gleiche Form wie H443, Vorzeichen unabhaengig von W -> -W).
+  Gleiche Form wie Lesart A mit D -> M = m1 + m2 (Z2-Konjugation 2: X2 -> -X2, Y2 -> -Y2 bildet X1X2+Y1Y2 -> -(...) und m2 -> -m2 ab): C ist der entartungsfreie Fall von A.
+  Vergleich A/C: erste Ordnung -s x in beiden (A, m1 != m2: beide Zweige; A, m1 = m2: Aufspaltung -s x +- |s|x); zweite Ordnung A: +-s^2x^2/(2|D|) (beide Vorzeichen), C: +s^2x^2/(2M) (ein Vorzeichen, abstossend, im Positiv-Sektor).
+  K1-relevante Gleichung: Vorzeichen der ersten Ordnung (Bindung): A: -s x, C: -s x -> gleich (Triplett anziehend, Singulett abstossend) bei m1 != m2; bei m1 = m2 hat A zusaetzlich den entarteten Zweig -2x (Triplett)/0 (Singulett).
+Vernichtungskanal: Zwei-Zustands-Modell (feste Teilchenzahl 2, 16-dim Raum, kein Vakuumzustand) enthaelt kein Paar -> Vakuum; NICHT darstellbar. Darstellbar nur der Austausch |+-> <-> |-+> (Lesart A, Resonanz) bzw. |++> <-> |--> (Lesart C, Z-Graph, Abstand 2M).
+
+========================================================================
+T3  Leck in der Summe: Zeitentwicklung, Erwartungswerte der Feldbilineare (Feldlesart = Bilinear-Erwartungswerte)
+========================================================================
+
+[A] m1=1.0 m2=1.0 x=0.05 Spin uu: Energien im Anfangszustand [np.float64(-0.1), np.float64(-0.0)]; Bohr-Frequenzen [np.float64(0.1)]
+   <E1> max |.|=6.49e-16, <E2> max |.|=5.82e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.00000,1.00000] (Frequenz 0.1999), u2 in [0.00000,1.00000] (Frequenz 0.1999), u1+u2 in [0.00000,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 2.22e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,4.00000] (Frequenz 0.1999), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 6.46e-16, |E2xB2| max 5.54e-16
+   <B1_z> in [-1.00000,1.00000], <B2_z> in [-1.00000,1.00000]; <B1_x> [-0.00000,0.00000]
+
+[A] m1=1.0 m2=1.0 x=0.05 Spin ud: Energien im Anfangszustand [np.float64(-0.1), np.float64(-0.0), np.float64(0.3)]; Bohr-Frequenzen [np.float64(0.1), np.float64(0.3), np.float64(0.4)]
+   <E1> max |.|=6.80e-16, <E2> max |.|=8.32e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.00000,1.00000] (Frequenz 0.1999), u2 in [0.00000,1.00000] (Frequenz 0.1999), u1+u2 in [0.00000,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 2.22e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.00000,4.00000] (Frequenz 0.1999), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   |E1xB1| max 4.82e-16, |E2xB2| max 2.40e-16
+   <B1_z> in [-1.00000,1.00000], <B2_z> in [-1.00000,1.00000]; <B1_x> [-0.00000,0.00000]
+
+[A] m1=1.0 m2=1.0 x=0.05 Spin uz,ux: Energien im Anfangszustand [np.float64(-0.1), np.float64(-0.0), np.float64(0.3)]; Bohr-Frequenzen [np.float64(0.1), np.float64(0.3), np.float64(0.4)]
+   <E1> max |.|=7.93e-16, <E2> max |.|=7.25e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.00000,1.00000] (Frequenz 0.1999), u2 in [0.00000,1.00000] (Frequenz 0.1999), u1+u2 in [0.00000,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 1.06e-13 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.00000,2.00000] (Frequenz 0.1999), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,2.00000] (Frequenz 0.1999), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 7.01e-16, |E2xB2| max 6.59e-16
+   <B1_z> in [-1.00000,1.00000], <B2_z> in [-0.38490,0.38490]; <B1_x> [-0.38490,0.38490]
+
+[A] m1=1.0 m2=2.5 x=0.05 Spin uu: Energien im Anfangszustand [np.float64(-1.550833102), np.float64(1.450833102)]; Bohr-Frequenzen [np.float64(3.001666)]
+   <E1> max |.|=7.19e-16, <E2> max |.|=6.66e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.99557,1.00000] (Frequenz 3.0018), u2 in [0.99557,1.00000] (Frequenz 3.0018), u1+u2 in [1.99113,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 4.44e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [3.98226,4.00000] (Frequenz 3.0018), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 3.37e-16, |E2xB2| max 2.36e-16
+   <B1_z> in [0.99778,1.00000], <B2_z> in [-1.00000,-0.99778]; <B1_x> [-0.00000,0.00000]
+
+[A] m1=1.0 m2=2.5 x=0.05 Spin ud: Energien im Anfangszustand [np.float64(-1.550833102), np.float64(-1.357481343), np.float64(1.450833102), np.float64(1.657481343)]; Bohr-Frequenzen [np.float64(0.193352), np.float64(0.206648), np.float64(2.808314), np.float64(3.001666), np.float64(3.014963), np.float64(3.208314)]
+   <E1> max |.|=1.07e-15, <E2> max |.|=5.27e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.00000,1.00000] (Frequenz 0.3869), u2 in [0.00000,1.00000] (Frequenz 0.3869), u1+u2 in [0.00000,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 4.44e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.00000,4.00000] (Frequenz 0.3869), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   |E1xB1| max 3.05e-16, |E2xB2| max 4.28e-16
+   <B1_z> in [-0.99990,1.00000], <B2_z> in [-0.99990,1.00000]; <B1_x> [-0.00000,0.00000]
+
+[A] m1=1.0 m2=2.5 x=0.05 Spin uz,ux: Energien im Anfangszustand [np.float64(-1.550833102), np.float64(-1.357481343), np.float64(1.450833102), np.float64(1.657481343)]; Bohr-Frequenzen [np.float64(0.193352), np.float64(0.206648), np.float64(2.808314), np.float64(3.001666), np.float64(3.014963), np.float64(3.208314)]
+   <E1> max |.|=8.36e-16, <E2> max |.|=4.95e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.74674,1.00000] (Frequenz 0.3869), u2 in [0.74674,1.00000] (Frequenz 0.3869), u1+u2 in [1.49348,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 1.22e-15 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.99039,2.00000] (Frequenz 0.3869), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [1.99113,2.00000] (Frequenz 3.0018), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 8.26e-16, |E2xB2| max 4.59e-16
+   <B1_z> in [-0.00077,1.00000], <B2_z> in [-0.99961,0.00079]; <B1_x> [-0.00079,0.99961]
+
+[C] m1=1.0 m2=1.0 x=0.05 Spin uu: Energien im Anfangszustand [np.float64(-2.050624902), np.float64(1.950624902)]; Bohr-Frequenzen [np.float64(4.00125)]
+   <E1> max |.|=1.69e-16, <E2> max |.|=2.03e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.99750,1.00000] (Frequenz 4.0013), u2 in [0.99750,1.00000] (Frequenz 4.0013), u1+u2 in [1.99501,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 4.44e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [3.99001,4.00000] (Frequenz 4.0013), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   |E1xB1| max 5.72e-17, |E2xB2| max 2.03e-16
+   <B1_z> in [0.99875,1.00000], <B2_z> in [0.99875,1.00000]; <B1_x> [-0.00000,0.00000]
+
+[C] m1=1.0 m2=1.0 x=0.05 Spin ud: Energien im Anfangszustand [np.float64(-2.050624902), np.float64(-1.855617112), np.float64(1.950624902), np.float64(2.155617112)]; Bohr-Frequenzen [np.float64(0.195008), np.float64(0.204992), np.float64(3.806242), np.float64(4.00125), np.float64(4.011234), np.float64(4.206242)]
+   <E1> max |.|=4.46e-16, <E2> max |.|=5.27e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.00000,1.00000] (Frequenz 0.4099), u2 in [0.00000,1.00000] (Frequenz 0.4099), u1+u2 in [0.00000,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 5.55e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,4.00000] (Frequenz 0.4099), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 2.19e-16, |E2xB2| max 2.22e-16
+   <B1_z> in [-0.99997,1.00000], <B2_z> in [-1.00000,0.99997]; <B1_x> [-0.00000,0.00000]
+
+[C] m1=1.0 m2=1.0 x=0.05 Spin uz,ux: Energien im Anfangszustand [np.float64(-2.050624902), np.float64(-1.855617112), np.float64(1.950624902), np.float64(2.155617112)]; Bohr-Frequenzen [np.float64(0.195008), np.float64(0.204992), np.float64(3.806242), np.float64(4.00125), np.float64(4.011234), np.float64(4.206242)]
+   <E1> max |.|=3.13e-16, <E2> max |.|=6.68e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.74814,1.00000] (Frequenz 0.4099), u2 in [0.74814,1.00000] (Frequenz 0.4099), u1+u2 in [1.49628,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 1.22e-15 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [1.99501,2.00000] (Frequenz 4.0013), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.99458,2.00000] (Frequenz 0.4099), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 2.62e-16, |E2xB2| max 6.67e-16
+   <B1_z> in [-0.00046,1.00000], <B2_z> in [-0.00042,0.99980]; <B1_x> [-0.00042,0.99980]
+
+[C] m1=1.0 m2=2.5 x=0.05 Spin uu: Energien im Anfangszustand [np.float64(-3.550357125), np.float64(3.450357125)]; Bohr-Frequenzen [np.float64(7.000714)]
+   <E1> max |.|=6.87e-16, <E2> max |.|=6.11e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.99918,1.00000] (Frequenz 7.0007), u2 in [0.99918,1.00000] (Frequenz 7.0007), u1+u2 in [1.99837,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 4.44e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [3.99674,4.00000] (Frequenz 7.0007), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   |E1xB1| max 7.11e-17, |E2xB2| max 1.95e-16
+   <B1_z> in [0.99959,1.00000], <B2_z> in [0.99959,1.00000]; <B1_x> [0.00000,0.00000]
+
+[C] m1=1.0 m2=2.5 x=0.05 Spin ud: Energien im Anfangszustand [np.float64(-3.550357125), np.float64(-3.353212811), np.float64(3.450357125), np.float64(3.653212811)]; Bohr-Frequenzen [np.float64(0.197144), np.float64(0.202856), np.float64(6.80357), np.float64(7.000714), np.float64(7.006426), np.float64(7.20357)]
+   <E1> max |.|=1.08e-15, <E2> max |.|=1.10e-15  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.00000,1.00000] (Frequenz 0.4055), u2 in [0.00000,1.00000] (Frequenz 0.4055), u1+u2 in [0.00000,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 4.44e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [0.00000,0.00000] (Frequenz 0.0000), konstant: True;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.00000,4.00000] (Frequenz 0.4055), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 1.91e-16, |E2xB2| max 2.65e-16
+   <B1_z> in [-0.99999,1.00000], <B2_z> in [-1.00000,0.99999]; <B1_x> [-0.00000,0.00000]
+
+[C] m1=1.0 m2=2.5 x=0.05 Spin uz,ux: Energien im Anfangszustand [np.float64(-3.550357125), np.float64(-3.353212811), np.float64(3.450357125), np.float64(3.653212811)]; Bohr-Frequenzen [np.float64(0.197144), np.float64(0.202856), np.float64(6.80357), np.float64(7.000714), np.float64(7.006426), np.float64(7.20357)]
+   <E1> max |.|=1.02e-15, <E2> max |.|=8.21e-16  (E verbindet +/- Energie: im Sektor nur ueber Z-Graph)
+   u1 in [0.74939,1.00000] (Frequenz 0.4055), u2 in [0.74939,1.00000] (Frequenz 0.4055), u1+u2 in [1.49879,2.00000]
+   corr(u1,u2) = +1.0000; max |u1 - u2| = 6.66e-16 (Gegenphase nur bei corr < 0); max |E1|,|E2| (jede Komponente) siehe oben
+   u_sum[roh] in [1.99837,2.00000] (Frequenz 7.0007), konstant: False;  |ExB_sum| max 0.00000
+   u_sum[Feld-(-)] in [0.99843,2.00000] (Frequenz 0.4055), konstant: False;  |ExB_sum| max 0.00000
+   |E1xB1| max 1.02e-15, |E2xB2| max 8.23e-16
+   <B1_z> in [-0.00007,1.00000], <B2_z> in [-0.00015,0.99993]; <B1_x> [-0.00015,0.99993]
+
+Qiskit-Kontrolle (PauliEvolutionGate, exaktes Matrix-Exponential, 4 Qubits c1 s1 c2 s2):
+   max Abweichung Qiskit gegen exaktes numpy (alle 12 Feldkomponenten, Zustandsvektor bis Phase), 4 Modelle x 3 Spins x 5 Zeiten: 6.15e-13
+
+Analytische Kontrolle (A, m1=m2, Spin uu): <B1_z> = cos(2 x t), <B2_z> = -cos(2 x t), also u1 = u2 = cos^2(2xt) (in Phase!), B1+B2 = 0 (roh).
+   max |<B1_z> - cos(2xt)| = 3.77e-15 ; max|<B2_z> + cos(2xt)| = 3.77e-15
+Feldlesart: E_i, B_i sind Erwartungswerte der Bilineare psi^dag M psi je Partner (Punktquellen am selben Ort); u = |E|^2+|B|^2 aus Erwartungswerten (nicht Erwartungswert von u); u_sum = |E1 +- E2|^2 + |B1 +- B2|^2, '+' roh (beide c-Zahl-Bilineare wie im Operator), '-' = Feld des Antiteilchens/Lochs mit Feldoperator-Vorzeichen.
+
+========================================================================
+T4  Zahlen
+========================================================================
+hbar c = 197.3269804 MeV fm, alpha = 1/137.035999; x = alpha hbar c / r (MeV); gleiche Massen m1 = m2 = m, M = 2m; r_J = alpha hbar c/(2m) (x = M).
+Modelle: A (m1=m2, Triplett): DeltaE = -2x (exakt); A Singulett: Zweige 0 und +6x; C (Triplett, ++): DeltaE = sqrt(M^2+x^2) - x - M; C Singulett: sqrt(M^2+9x^2) + 3x - M; Coulomb-Vergleich: -x.
+Gesamtenergie A Triplett: 2m - 2x; C Triplett: sqrt(M^2+x^2) - x (immer > 0).
+
+e+e-: m = 0.51099895 MeV, M = 1.02199790 MeV, r_J = alpha hbar c/(2m) = 1.408970e+00 fm; alpha hbar c/m = 2.817940e+00 fm (A: Gesamtenergie 0)
+   r = r_J = 1.408970e+00 fm: x = 1.021998e+00 MeV (x/M = 1.0000e+00); A-Triplett DeltaE = -2.043996e+00 MeV (Bindung 2.043996e+00); A-Singulett 0 / +6.131987e+00; C-Triplett DeltaE = -5.986725e-01 (Bindung 5.986725e-01, erste Ordnung -x = -1.021998e+00); C-Singulett +5.275837e+00; Coulomb -alpha hbar c/r = -1.021998e+00
+      Gesamtenergie A-Triplett -1.021998e+00 MeV; C-Triplett +4.233254e-01 MeV; Aufspaltung C Singulett - Triplett = +5.874509e+00 MeV (erste Ordnung 4x = 4.087992e+00)
+   r = 1 fm = 1.000000e+00 fm: x = 1.439965e+00 MeV (x/M = 1.4090e+00); A-Triplett DeltaE = -2.879929e+00 MeV (Bindung 2.879929e+00); A-Singulett 0 / +8.639787e+00; C-Triplett DeltaE = -6.961828e-01 (Bindung 6.961828e-01, erste Ordnung -x = -1.439965e+00); C-Singulett +7.737035e+00; Coulomb -alpha hbar c/r = -1.439965e+00
+      Gesamtenergie A-Triplett -1.857931e+00 MeV; C-Triplett +3.258151e-01 MeV; Aufspaltung C Singulett - Triplett = +8.433218e+00 MeV (erste Ordnung 4x = 5.759858e+00)
+   r = 100 fm = 1.000000e+02 fm: x = 1.439965e-02 MeV (x/M = 1.4090e-02); A-Triplett DeltaE = -2.879929e-02 MeV (Bindung 2.879929e-02); A-Singulett 0 / +8.639787e-02; C-Triplett DeltaE = -1.429821e-02 (Bindung 1.429821e-02, erste Ordnung -x = -1.439965e-02); C-Singulett +4.411152e-02; Coulomb -alpha hbar c/r = -1.439965e-02
+      Gesamtenergie A-Triplett +9.931986e-01 MeV; C-Triplett +1.007700e+00 MeV; Aufspaltung C Singulett - Triplett = +5.840973e-02 MeV (erste Ordnung 4x = 5.759858e-02)
+
+mu+mu-: m = 105.6583755 MeV, M = 211.31675100 MeV, r_J = alpha hbar c/(2m) = 6.814247e-03 fm; alpha hbar c/m = 1.362849e-02 fm (A: Gesamtenergie 0)
+   r = r_J = 6.814247e-03 fm: x = 2.113168e+02 MeV (x/M = 1.0000e+00); A-Triplett DeltaE = -4.226335e+02 MeV (Bindung 4.226335e+02); A-Singulett 0 / +1.267901e+03; C-Triplett DeltaE = -1.237865e+02 (Bindung 1.237865e+02, erste Ordnung -x = -2.113168e+02); C-Singulett +1.090876e+03; Coulomb -alpha hbar c/r = -2.113168e+02
+      Gesamtenergie A-Triplett -2.113168e+02 MeV; C-Triplett +8.753026e+01 MeV; Aufspaltung C Singulett - Triplett = +1.214662e+03 MeV (erste Ordnung 4x = 8.452670e+02)
+   r = 1 fm = 1.000000e+00 fm: x = 1.439965e+00 MeV (x/M = 6.8142e-03); A-Triplett DeltaE = -2.879929e+00 MeV (Bindung 2.879929e+00); A-Singulett 0 / +8.639787e+00; C-Triplett DeltaE = -1.435058e+00 (Bindung 1.435058e+00, erste Ordnung -x = -1.439965e+00); C-Singulett +4.364044e+00; Coulomb -alpha hbar c/r = -1.439965e+00
+      Gesamtenergie A-Triplett +2.084368e+02 MeV; C-Triplett +2.098817e+02 MeV; Aufspaltung C Singulett - Triplett = +5.799103e+00 MeV (erste Ordnung 4x = 5.759858e+00)
+   r = 100 fm = 1.000000e+02 fm: x = 1.439965e-02 MeV (x/M = 6.8142e-05); A-Triplett DeltaE = -2.879929e-02 MeV (Bindung 2.879929e-02); A-Singulett 0 / +8.639787e-02; C-Triplett DeltaE = -1.439915e-02 (Bindung 1.439915e-02, erste Ordnung -x = -1.439965e-02); C-Singulett +4.320335e-02; Coulomb -alpha hbar c/r = -1.439965e-02
+      Gesamtenergie A-Triplett +2.112880e+02 MeV; C-Triplett +2.113024e+02 MeV; Aufspaltung C Singulett - Triplett = +5.760251e-02 MeV (erste Ordnung 4x = 5.759858e-02)
+
+tau+tau-: m = 1776.86 MeV, M = 3553.72000000 MeV, r_J = alpha hbar c/(2m) = 4.051992e-04 fm; alpha hbar c/m = 8.103984e-04 fm (A: Gesamtenergie 0)
+   r = r_J = 4.051992e-04 fm: x = 3.553720e+03 MeV (x/M = 1.0000e+00); A-Triplett DeltaE = -7.107440e+03 MeV (Bindung 7.107440e+03); A-Singulett 0 / +2.132232e+04; C-Triplett DeltaE = -2.081721e+03 (Bindung 2.081721e+03, erste Ordnung -x = -3.553720e+03); C-Singulett +1.834529e+04; Coulomb -alpha hbar c/r = -3.553720e+03
+      Gesamtenergie A-Triplett -3.553720e+03 MeV; C-Triplett +1.471999e+03 MeV; Aufspaltung C Singulett - Triplett = +2.042701e+04 MeV (erste Ordnung 4x = 1.421488e+04)
+   r = 1 fm = 1.000000e+00 fm: x = 1.439965e+00 MeV (x/M = 4.0520e-04); A-Triplett DeltaE = -2.879929e+00 MeV (Bindung 2.879929e+00); A-Singulett 0 / +8.639787e+00; C-Triplett DeltaE = -1.439673e+00 (Bindung 1.439673e+00, erste Ordnung -x = -1.439965e+00); C-Singulett +4.322519e+00; Coulomb -alpha hbar c/r = -1.439965e+00
+      Gesamtenergie A-Triplett +3.550840e+03 MeV; C-Triplett +3.552280e+03 MeV; Aufspaltung C Singulett - Triplett = +5.762192e+00 MeV (erste Ordnung 4x = 5.759858e+00)
+   r = 100 fm = 1.000000e+02 fm: x = 1.439965e-02 MeV (x/M = 4.0520e-06); A-Triplett DeltaE = -2.879929e-02 MeV (Bindung 2.879929e-02); A-Singulett 0 / +8.639787e-02; C-Triplett DeltaE = -1.439962e-02 (Bindung 1.439962e-02, erste Ordnung -x = -1.439965e-02); C-Singulett +4.319920e-02; Coulomb -alpha hbar c/r = -1.439965e-02
+      Gesamtenergie A-Triplett +3.553691e+03 MeV; C-Triplett +3.553706e+03 MeV; Aufspaltung C Singulett - Triplett = +5.759882e-02 MeV (erste Ordnung 4x = 5.759858e-02)
+
+Form-Vergleich mit Positronium (keine Anpassung): C-Triplett ist in erster Ordnung -alpha hbar c/r (= Coulomb) mit Faktor 1; C-Singulett +3 alpha hbar c/r (Positronium: spinunabhaengiges Coulomb, Singulett/Triplett nur ~alpha^4 m); Vorzeichen der Aufspaltung umgekehrt (hier Triplett tiefer, Positronium Triplett hoeher); Aufspaltung hier ERSTE Ordnung in alpha, nicht alpha^4. Lesart A (m1=m2): Triplett -2 alpha hbar c/r.

@@ -11,6 +11,11 @@ Runde v5-r18 ist das datierte Vorhersage-Register der nächsten Version v5.10.0 
 - Mit v5.10.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): Preprint 0.9.0, „One Object, Three Frames“ 1.6.0, QAM-Paper 1.3.0 (nur Werkzeugseite).
   [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r18_vorhersage_register_v5_10_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.10.0/README.md)
 
+### OP5: Bindet ein Teilchen-Antiteilchen-Paar über den Chiralitätssprung? (04.12.2026, Test H444/k674)
+
+Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Folgefrage des Autors nach H443. Ergebnis: Im Bild des Dirac-Sees und per Ladungskonjugation bindet das Paar nur im Triplett (−2α/r bzw. −α/r), im Singulett stößt es ab. Die Bindung kommt aus der ersten Ordnung, nicht aus dem Leck; dessen Bindung zweiter Ordnung bleibt abstoßend. Das Leck ist in der Summe beider Felder nicht unsichtbar: Die Energien der Partner schwanken im Gleichtakt. Nachträglich: Die Felder des Strangs kommen aus dem Tensor-Bilinear, also aus dem Dipolmoment, nicht aus der Ladung; deshalb Spin-Spin-Kopplung statt Coulomb, und die Lesart „Punktquelle mit κ = α“ aus H441 passt nicht dazu. Seed-Liste gleich.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/teilchen_antiteilchen_h444/Ergebnis_H444.md)
+
 ### OP5: Trägt ein Chiralitätssprung die Leck-Kopplung zweier Paare? (04.12.2026, Test H443/k673)
 
 Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Folgefrage des Autors nach H442: Statt des Sprungs J_B den Sprung zwischen den Chiralitäten nehmen, dessen Amplitude die Masse ist. Ergebnis: Die Felder eines ruhenden Paares sind im Chiralitätsraum E = −Y⊗σ, B = X⊗σ; das Leck erscheint als Zitterbewegung, der Dualitätswinkel pendelt mit 2m und kehrt nach π/m zurück, sichtbar aber in der Energiedichte. Zwei Paare koppeln exakt mit (κ/r)(X₁X₂ + Y₁Y₂)(σ₁·σ₂). Die Länge α/(m₁ + m₂) folgt ohne neue Setzung (Elektronpaar 1,41 fm). Die Bindung zweiter Ordnung ist bei positiver Energie abstoßend und nur im Paarzweig negativer Energie anziehend. Seed-Liste gleich.

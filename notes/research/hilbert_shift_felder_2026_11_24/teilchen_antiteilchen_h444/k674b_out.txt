@@ -1,0 +1,36 @@
+k674b Ausgabe (Wolfram Language, mcp__Wolfram__WolframLanguageEvaluator, 3 Bloecke T1/T2/T3 je mit Basisdefinitionen).
+HINWEIS: NICHT woertlich kopiert. Die Print-Zeilen sind aus der Evaluator-Ausgabe uebernommen, nur Zeilenumbrueche/2D-Formatierung der Formeln
+(MatrixForm, Exponenten) zu einer Zeile zusammengezogen; kein Wert veraendert. Das Skript k674b_gegenprobe.wl ist die Zusammenfassung der Bloecke
+(Variablenumbenennung C -> Cc, D -> Dd wegen geschuetzter WL-Symbole; Bloecke zusaetzlich mit U4 in der Basis).
+Warnungen (keine Rechenfehler): "Symbol::undefined2: Global symbols ... are undefined" (Evaluator-Hinweis auf nicht vordefinierte globale Symbole);
+"MinValue::lpsub / MaxValue::lpsub: Message text not found" und "General::messages" bei Series[...] mit Sqrt[Dd^2 + ...] bzw. Sqrt[M^2 + ...] (Reihe wurde trotzdem korrekt geliefert).
+Rueckgaben: Out[1]= Null je Block. Nullreste: alle symbolischen Differenzen exakt 0 (keine numerischen Reste ausser 16x16-Spektrumsvergleich, unten).
+
+=== Block 1 (T1) ===
+E_i = -Y(x)s_i: True; B_i = X(x)s_i: True
+H in X-Basis (|++>,|+->,|-+>,|-->): {{m1+m2+s x, 0, 0, -s x}, {0, m1-m2-s x, s x, 0}, {0, s x, -m1+m2-s x, 0}, {-s x, 0, 0, -m1-m2+s x}}
+Mischsektor: {{m1-m2-s x, s x}, {s x, -m1+m2-s x}}; Kopplung zu |++>,|-->: {{0, 0}, {0, 0}}
+Eigenwerte Mischsektor: {-(s x) - Sqrt[m1^2 - 2 m1 m2 + m2^2 + s^2 x^2], -(s x) + Sqrt[m1^2 - 2 m1 m2 + m2^2 + s^2 x^2]}
+Differenz zur Formel (m1=3,m2=1,x=1/5,s=1; als Mengen): {0, 0}
+Gleichmasse m1=m2: {-2 s x, 0}
+Eigenwerte s1.s2: {-3, 1, 1, 1}
+16x16 Spektrum gegen chi-Bloecke (3x s=1, 1x s=-3): max Abweichung 0.*10^-14   (numerisch, 15 Stellen; Rueckgabe 0 bis Rundung)
+Reihe oberer Zweig: Sqrt[Dd^2] - s x + s^2 x^2/(2 Sqrt[Dd^2]) + O[x]^3
+
+=== Block 2 (T2) ===
+Cc = i g2 = {{0,0,0,1},{0,0,-1,0},{0,-1,0,0},{1,0,0,0}}; Cc = -Y(x)s_y: True; symmetrisch: True; Cc.Cc = 1: True
+Cc Conjugate[g^mu] Cc^-1 = -g^mu (mu=0..3): {True, True, True, True}
+c-Zahl-Bilinear des C-Bilds: 1: +M; g0: -M; E_i: {+M, +M, +M}; B_i: {+M, +M, +M}; Sigma_i: {-M, -M, -M}
+(C^+ M C)^T == C M* C^-1: True
+Hole-Abbildung -C O* C^-1: g0 -> +g0: True; E_i -> -E_i: {True, True, True}; B_i -> -B_i: {True, True, True}
+Symbolisch <psi^c|E_i|psi^c> - <phi|E_i|phi>: {0, 0, 0}
+Symbolisch B_i: {0, 0, 0}; g0 (c-Zahl-Bilinear + Original): 0
+H_C(Hole-Abbildung) - (H0 - W) == 0 symbolisch: True
+C-Sektor {|++>,|-->}: {{m1+m2-s x, s x}, {s x, -m1-m2-s x}}; Eigenwerte: {-(s x) - Sqrt[m1^2 + 2 m1 m2 + m2^2 + s^2 x^2], -(s x) + Sqrt[m1^2 + 2 m1 m2 + m2^2 + s^2 x^2]}
+Reihe C ++-Zweig (M = m1+m2): Sqrt[M^2] - s x + s^2 x^2/(2 Sqrt[M^2]) + O[x]^3
+
+=== Block 3 (T3) ===
+Sektor A, m1=m2, Spin uu (s=1), Start |+->: <B1_z>=<X1> = Cos[2 t x]; <B2_z> = -Cos[2 t x]; u1 = Cos[2 t x]^2; u2 = Cos[2 t x]^2; B1+B2 = 0; u_sum roh = 0; u_sum Feld-(-) = 4 Cos[2 t x]^2
+<Y1> im Sektor: Sektorblock von Y1 = {{0, 0}, {0, 0}}; Kopplung Sektor -> |++>,|-->: {{0, I}, {-I, 0}}
+C, m1=m2=m, Spin uu: <X1> = <X2> = (4 m^2 + x^2 Cos[2 t Sqrt[4 m^2 + x^2]])/(4 m^2 + x^2)   [Zeile des Evaluators: u1 = u2 = <X>^2 usw. als Text gedruckt]
+Reihe <X> in x (m=1, t=1): 1 - (x^2 Sin[2])/2 + O[x]^3  (wie ausgegeben)
