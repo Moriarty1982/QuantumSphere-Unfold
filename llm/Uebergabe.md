@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H436 (k666) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H436** (Vorab `Vorab_H436.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/leck_m_t_h436/`, `Ergebnis_H436.md`, Skripte `k666_leck_h436.py`, `k666b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). Leck M ↔ T = Dualitätsdrehung, Rückleck = J_B-Bild (S1), u, E × B und Spannungstensor exakt erhalten, für M zweite Ordnung sichtbar, keine Skala. Seed-Liste gleich; Wiki (Forschungsstand, Offene Probleme) nachgezogen. H435/k665 gehören dem Seed-Thread.
+- Zuletzt vergeben H436, k666; **nächste freie Nummern H437, k667** (gegen parallele Threads prüfen). H418–H436 noch in keiner Companion-Runde.
+
 ## 04.12.2026 · H434 (k664) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H434** (Vorab `Vorab_H434.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/chirale_kopplung_h434/`, `Ergebnis_H434.md`, Skripte `k664_chirale_kopplung_h434.py`, `k664b_gegenprobe.wl`): trägt teilweise. Gemeinsame Hand +G und S6 schließen den exakten B2-Partner aus (Partner nur mit −G in beiden Sektoren oder einem Sektor allein gespiegelt); K mischt Basis und Partner nicht. Offen nur Lesart C1 und Klasse j im Re-Sektor (der Nachbar j = 2 weicht um etwa 1e-3 ab, in der Toleranz 0,01 passen beide s_b). Kopplungsterm W unterscheidet Basis und Partner nur in der Phase. Bilanz H432–H434: B2 auf „Lesart C1 und Klasse j“ geschrumpft. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
