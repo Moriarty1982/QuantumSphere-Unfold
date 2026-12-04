@@ -1,0 +1,20 @@
+# k673b_out.txt: Ausgabe von k673b_gegenprobe.wl (Wolfram Language, mcp__Wolfram__WolframLanguageEvaluator).
+# NICHT woertlich: Die Print-Zeilen sind aus der Evaluator-Rueckgabe uebernommen, die mehrzeilige 2D-Formatierung (Bruchstriche) ist
+# in eine Zeile umgeschrieben. Die Hermitesch-Zeile stammt aus einem zweiten Aufruf (nur Setup + diese Zeile) mit derselben Zeile wie im .wl;
+# der erste Aufruf gab dort "False" (direkter Vergleich mit ConjugateTranspose, Conjugate[m1] bleibt symbolisch; kein Befund, Artefakt).
+# Warnung (Rueckgabe): Symbol::undefined2 (globale Symbole Ef, Bf, P, Pn, ... undefiniert; Evaluator-Hinweis, ohne Wirkung);
+# General::messages. Rueckgabewert Out[1] = Null.
+g5 = {{Z(x)I, -1}}
+E1 = {{Y(x)X, -1}}   B1 = {{X(x)X, 1}}
+E2 = {{Y(x)Y, -1}}   B2 = {{X(x)Y, 1}}
+E3 = {{Y(x)Z, -1}}   B3 = {{X(x)Z, 1}}
+P_L M P_L, P_R M P_R Null fuer alle E,B: True
+E+iB -> exp(+2 i th)(E+iB) unter exp(i th g5): True
+Sum_i (E_i(x)E_i + B_i(x)B_i) = Sum_i (XX+YY)_chi sigma_i(x)sigma_i (Ordnung c1 s1 c2 s2): True
+Eigenwerte sigma1.sigma2: {-3, 1, 1, 1}
+H in X-Basis (++,+-,-+,--) = {{m1 + m2 + ss x, 0, 0, -(ss x)}, {0, m1 - m2 - ss x, ss x, 0}, {0, ss x, -m1 + m2 - ss x, 0}, {-(ss x), 0, 0, -m1 - m2 + ss x}}
+Block {++,--}: {{m1 + m2 + ss x, -(ss x)}, {-(ss x), -m1 - m2 + ss x}} ; Eigenwerte: {ss x - Sqrt[m1^2 + 2 m1 m2 + m2^2 + ss^2 x^2], ss x + Sqrt[m1^2 + 2 m1 m2 + m2^2 + ss^2 x^2]}
+Reihe E++ = m1 + m2 + ss x (8 + 4 ss x/(m1 + m2) - ss^3 x^3/(m1 + m2)^3)/8      [= M + ss x + ss^2 x^2/(2M) - ss^4 x^4/(8 M^3)]
+Koeff x^2 = ss^2/(2 (m1 + m2)) ; Grenzwert m2->Inf: 0
+Mischblock {+-,-+}: {{m1 - m2 - ss x, ss x}, {ss x, -m1 + m2 - ss x}} Eigenwerte: {-(ss x) - Sqrt[m1^2 - 2 m1 m2 + m2^2 + ss^2 x^2], -(ss x) + Sqrt[m1^2 - 2 m1 m2 + m2^2 + ss^2 x^2]}
+Hermitesch (Hchi - ConjugateTranspose, ComplexExpand): True

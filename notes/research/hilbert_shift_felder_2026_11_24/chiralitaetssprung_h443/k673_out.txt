@@ -1,0 +1,117 @@
+======================================================================
+T1  Operator-Form von E, B im Raum Chiralitaet (x) Spin (Weyl-Darstellung)
+======================================================================
+g0 = {'X(x)i': 1} ; g5 = {'Z(x)i': -1} (g5 = -Z (x) 1: L = Z=+1, R = Z=-1)
+E_1 = g0 s^(01) = {'Y(x)x': -1} ;  B_1 = {'X(x)x': 1}
+E_2 = g0 s^(02) = {'Y(x)y': -1} ;  B_2 = {'X(x)y': 1}
+E_3 = g0 s^(03) = {'Y(x)z': -1} ;  B_3 = {'X(x)z': 1}
+=> E_i = -Y (x) sigma_i : True;  B_i = +X (x) sigma_i : True;  H = m g0 = m X (x) 1
+Kommutatoren mit H = m X(x)1: [H,B_i] = 0 (B diagonal in Energie), {H,E_i} = 0 (E verbindet positive und negative Energie)
+   True True
+Reine Chiralitaet: P_L E_i P_L, P_R E_i P_R, P_L B_i P_L, P_R B_i P_R alle Null: True
+Nur Blockdiagonal-fremd: P_L E_i P_R + P_R E_i P_L = E_i (E_i ist rein ausserdiagonal in {L,R}): True
+
+Feste Spinrichtung n (Spin-Zustand |n,s>, sigma.n = s = +-1): <E_i> = -n_i s <Y>_chi, <B_i> = n_i s <X>_chi
+  s=+1: <sigma_i> = s n_i fuer alle i: True  => Form im Chiralitaetsraum: E ~ -1*Y n, B ~ +1*X n: unabhaengig von n bis auf die Richtung n und das Vorzeichen s
+  s=-1: <sigma_i> = s n_i fuer alle i: True  => Form im Chiralitaetsraum: E ~ +1*Y n, B ~ -1*X n: unabhaengig von n bis auf die Richtung n und das Vorzeichen s
+Gemischter Spinzustand mit Bloch-Vektor p (rho = (1 + p.sigma)/2): <E> = -p <Y>_chi, <B> = p <X>_chi  (immer parallel zu p, daher E x B = 0)
+Fuer p = 0 (unpolarisiert) verschwinden E und B im Mittel; Betrag |p| nur ein Faktor.  (n = z: E_3 = -Y(x)sz, B_3 = X(x)sz.)
+
+======================================================================
+T2  Zitterbewegung mit H = m g0 = m X
+======================================================================
+Eigenzustand positiver Energie (beta=0): <X>=1, <Y>(t)=0 => E = 0, B = p, Winkel arg(E+iB) = pi/2 stationaer:
+   t=0: <X>=+1.000000 <Y>=+0.000000
+   t=0.7: <X>=+1.000000 <Y>=+0.000000
+   t=2.1: <X>=+1.000000 <Y>=+0.000000
+Eigenzustand negativer Energie (beta=pi): <X>=-1, <Y>=0, E=0, B=-p: Winkel -pi/2 stationaer (Gegenzustand).
+Ueberlagerung: <X> = cos(beta) = |a|^2-|b|^2 (konstant), <Y>(t) = sin(beta) * cos(2 m t + chi0)-artig (Frequenz 2m); analytischer Test gegen Numerik:
+   max |<Y>_num - 2Re(a* b i e^(2imt))| = 4.44e-16;  max |<X> - cos(beta)| = 6.66e-16
+Formeln (E = -p<Y>, B = p<X>; Winkel delta = arg(E+iB) - pi/2 = -atan2.. ): tan(pi/2 - arg(E+iB)) = E/B = -<Y>/<X>
+  arg(E+iB) = atan2(cos beta, -sin beta cos(2mt+chi0)); Pendeln um pi/2 mit Amplitude beta zwischen pi/2 - beta und pi/2 + beta (Extremwerte bei cos = +-1), Frequenz 2m, Rueckkehr T = pi/m
+  u = |p|^2 (cos^2 beta + sin^2 beta cos^2(2mt+chi0)) (NICHT konstant), E.B = -|p|^2 cos(beta) sin(beta) cos(2mt+chi0), E^2-B^2 = |p|^2 (sin^2 beta cos^2(.) - cos^2 beta), E x B = 0 (immer parallel)
+  Ausnahme: beta = pi/2 (gleiche Mischung): B = 0, E = -p cos(2mt+chi0): Winkel springt zwischen 0 und pi (E wechselt Vorzeichen), u = |p|^2 cos^2(.) schwankt zwischen 0 und |p|^2
+  beta = 0 oder pi: nur eine Energie: nichts schwingt, u konstant = |p|^2.
+Numerische Tabelle (beta = 1.0, chi0 = 0.3, |p| = 1, m = 1), Periode pi/m = 3.141593:
+   t=0.0000: E=+0.24867 B=+0.54030 arg(E+iB)=1.13946 u=0.35376 E.B=+0.13436 E^2-B^2=-0.23009
+   t=0.3927: E=+0.74427 B=+0.54030 arg(E+iB)=0.62793 u=0.84587 E.B=+0.40213 E^2-B^2=+0.26201
+   t=0.7854: E=+0.80389 B=+0.54030 arg(E+iB)=0.59176 u=0.93816 E.B=+0.43434 E^2-B^2=+0.35431
+   t=1.1781: E=+0.39260 B=+0.54030 arg(E+iB)=0.94242 u=0.44606 E.B=+0.21212 E^2-B^2=-0.13779
+   t=1.5708: E=-0.24867 B=+0.54030 arg(E+iB)=2.00214 u=0.35376 E.B=-0.13436 E^2-B^2=-0.23009
+   t=1.9635: E=-0.74427 B=+0.54030 arg(E+iB)=2.51366 u=0.84587 E.B=-0.40213 E^2-B^2=+0.26201
+   t=2.3562: E=-0.80389 B=+0.54030 arg(E+iB)=2.54983 u=0.93816 E.B=-0.43434 E^2-B^2=+0.35431
+   t=2.7489: E=-0.39260 B=+0.54030 arg(E+iB)=2.19917 u=0.44606 E.B=-0.21212 E^2-B^2=-0.13779
+   t=3.1416: E=+0.24867 B=+0.54030 arg(E+iB)=1.13946 u=0.35376 E.B=+0.13436 E^2-B^2=-0.23009
+   Rueckkehr: |<psi(0)|psi(pi/m)>|^2 = 1.000000 (Zustand selbst kehrt bis auf Phase zurueck); <Y>(pi/m) - <Y>(0) = 1.67e-16
+Kontrolle 4x4: <E>,<B> aus Dirac-Bilinearen = -<Y>n, <X>n fuer 100 Zufallszustaende/-richtungen: max Abweichung 7.97e-16
+Qiskit (PauliEvolutionGate X, m=1) <Y>(t) gegen analytisch: max Abweichung 5.00e-16
+Zitterbewegung: Kreisfrequenz 2m: Elektron: 2m = 1.0219979 MeV -> T = pi/m = 4.0466e-21 s (hbar=6.5821e-22 MeV s)
+
+======================================================================
+T3  Zwei Paare: H2 = m1 g0(x)1 + 1(x)m2 g0 + (kappa/r) sum_i (E_i(x)E_i + B_i(x)B_i)
+======================================================================
+W aus 4x4-Bilinearen (16x16) = (XX+YY)_chi (sigma1.sigma2): max Abweichung 0.00e+00
+=> W_op = (kappa/r) (X1X2 + Y1Y2)_chi * (sigma1.sigma2)_spin; sigma1.sigma2 = +1 (Triplett), -3 (Singulett); [W, S_tot] = 0, nur S=0/1 zaehlt, keine Richtung n.
+sigma1.sigma2 Eigenwerte: [-3.  1.  1.  1.] (Triplett x3: +1, Singulett: -3)
+Beispiel-Matrix in der X-Basis (|++>,|+->,|-+>,|-->), m1=1.0, m2=2.5, x=0.37, s=+1:
+[[ 3.87 -0.   -0.   -0.37]
+ [-0.   -1.87  0.37 -0.  ]
+ [ 0.    0.37  1.13  0.  ]
+ [-0.37  0.    0.   -3.13]]  (Imaginaerteil max 0.0e+00)
+  => Bloecke {|++>,|-->}: [[M+x s, x s],[x s, -M+x s]] mit M = m1+m2 ; {|+->,|-+>}: [[D - x s, -x s],[-x s, -D - x s]] mit D = m1-m2 (Vorzeichen der Aussendiagonalen siehe Matrix)
+  Wahl des Sektors: |++> = beide Teilchen im Zustand positiver Energie (H0 = +(m1+m2)); |--> hat H0 = -(m1+m2). Der Zustand |++> wird adiabatisch (x von 0 an hochgefahren, Ueberlapp-Verfolgung) in den exakten Eigenzustand mit Namen '++' ueberfuehrt.
+
+Exakte Energie des '++'-Zweigs vs. geschlossene Form E++ = s x + sqrt(M^2 + (s x)^2) (numerisch, adiabatisch verfolgt):
+  m1=1.0, m2=1.0, s=+1: max |E_num - E_closed| = 5.33e-15
+  m1=1.0, m2=1.0, s=-3: max |E_num - E_closed| = 4.02e-15
+  m1=1.0, m2=2.5, s=+1: max |E_num - E_closed| = 8.88e-15
+  m1=1.0, m2=2.5, s=-3: max |E_num - E_closed| = 7.77e-15
+  m1=1.0, m2=50.0, s=+1: max |E_num - E_closed| = 1.42e-13
+  m1=1.0, m2=50.0, s=-3: max |E_num - E_closed| = 8.53e-14
+Analog '--'-Zweig: E-- = s x - sqrt(M^2 + (s x)^2). Gemischter Sektor |+->,|-+>: E = -s x +- sqrt(D^2 + (s x)^2).
+  '--'-Zweig m1=1.0, m2=2.5, s=+1: max |E_num - E_closed| = 3.11e-15
+  '--'-Zweig m1=1.0, m2=2.5, s=-3: max |E_num - E_closed| = 2.84e-14
+
+Stoerungsreihe: E++ = M + s x + s^2 x^2/(2M) - s^4 x^4/(8 M^3) + ...  (Reihe von sqrt). Numerischer Koeffizient (E - M - s x)/x^2 bei x -> 0:
+  m1=1.0, m2=1.0, s=+1: c2 = 0.24999994; s^2/(2M) = 0.25000000
+  m1=1.0, m2=1.0, s=-3: c2 = 2.24999494; s^2/(2M) = 2.25000000
+  m1=1.0, m2=2.5, s=+1: c2 = 0.14285711; s^2/(2M) = 0.14285714
+  m1=1.0, m2=2.5, s=-3: c2 = 1.28571139; s^2/(2M) = 1.28571429
+  m1=1.0, m2=100.0, s=+1: c2 = 0.00495049; s^2/(2M) = 0.00495050
+  m1=1.0, m2=100.0, s=-3: c2 = 0.04455436; s^2/(2M) = 0.04455446
+  m1=1.0, m2=10000.0, s=+1: c2 = 0.00004999; s^2/(2M) = 0.00005000
+  m1=1.0, m2=10000.0, s=-3: c2 = 0.00044995; s^2/(2M) = 0.00044996
+Qiskit-Kontrolle: 4 Qubits (c1,s1,c2,s2), SparsePauliOp, exakte Diagonalisierung, Zweig ++ ueber Ueberlapp mit |++>(x)Spin-Zustand (Triplett |uu>):
+  Qiskit-Matrix vs. 16x16 aus Dirac-Bilinearen: max Abweichung 0.00e+00
+  Qiskit m1=1.0, m2=1.0, Triplett |uu>: max |E_qiskit - (s x + sqrt(M^2+(s x)^2))| = 9.77e-15
+  Qiskit m1=1.0, m2=1.0, Singulett: max |E_qiskit - (s x + sqrt(M^2+(s x)^2))| = 4.83e-15
+  Qiskit m1=1.0, m2=2.5, Triplett |uu>: max |E_qiskit - (s x + sqrt(M^2+(s x)^2))| = 1.15e-14
+  Qiskit m1=1.0, m2=2.5, Singulett: max |E_qiskit - (s x + sqrt(M^2+(s x)^2))| = 7.66e-15
+
+Spinmittel/Spinzustaende, erste Ordnung <W>/(kappa/r) im Zustand |++>(x)Spin:  <XX+YY>_{++} = 1, <sigma1.sigma2>:
+  Triplett: +1 (alle m, jede Quantisierungsachse); Singulett: -3; unpolarisiert (Mittel ueber 4 Spinzustaende): +0.0; Produktzustand parallel (n,n): +1; antiparallel (n,-n): -1 (= 1/2*(Triplett,m=0 +  Singulett): (1-3)/2); orthogonale Richtungen: 0
+  Zweite Ordnung <(sigma1.sigma2)^2> = 1 (Triplett), 9 (Singulett), Mittel (3*1+9)/4 = 3; Produkt n,-n: 5.
+Brown-Ravenhall-Projektion auf Zwei-Teilchen-Sektor positiver Energie (|++>): Effektiv-W = <++|W|++> = s kappa/r exakt, kein Term zweiter Ordnung; der Term zweiter Ordnung ist der Beitrag der Kopplung an |--> (Paar-/Z-Graph, Abstand 2M).
+
+======================================================================
+T4  Form der Bindung zweiter Ordnung
+======================================================================
+Reihe E++ = M + s*x + s**2*x**2/(2*M) - s**4*x**4/(8*M**3)
+Reihe E-- = -M + s*x - s**2*x**2/(2*M) + s**4*x**4/(8*M**3)
+Mit x = kappa/r, kappa = alpha (hbar c): Delta E2(++) = + s^2 alpha^2 (hbar c)^2 / (2 (m1+m2) r^2)  (ABSTOSSEND, c = +1/2 s^2),  Delta E2(--) = - s^2 alpha^2 (hbar c)^2/(2(m1+m2) r^2) (anziehend, = H442-Form mit Gamma = m).
+Massenabhaengigkeit f(m1,m2) = m1+m2 (nur Summe); Grenzfall m2 -> oo: Delta E2 ~ 1/(m1+m2) -> 0 (keine Bindung, auch kein KG-Term -V^2/(2 m1)); Gleiche Masse: s^2 alpha^2/(4 m r^2).
+Vergleich -V^2/(2 m1) (Klein-Gordon, V = -+alpha/r): Verhaeltnis ours/KG = (m1/(m1+m2)) * s^2 mit umgekehrtem Vorzeichen fuer ++ (|++> abgestossen, KG anziehend). Verhaeltnis zu H442 (-J^2/(2(G1+G2)), G=m): +s^2 fuer '++', -> Betrag gleich, wenn s^2=1 (Triplett); H442 betrifft den unteren Zweig.
+Tiefster Zweig des vollen H2 (nicht positive Energie) ist '--': E = -M + s x - s^2 x^2/(2M): zweite Ordnung anziehend, Betrag gleich dem von '++' (Spiegelung H0 -> -H0 mit festem W).
+Mischsektor (Teilchen 1 positiv, Teilchen 2 negativ, |+->,|-+>): E = -s x +- sqrt(D^2 + (s x)^2), D = m1-m2; zweite Ordnung +- s^2x^2/(2|D|) (m1 != m2), divergiert bei m1 = m2 (entartet: erste Ordnung +-s x, Aufspaltung).
+
+hbar c = 197.3269804 MeV fm, alpha = 1/137.035999 = 7.297352574e-03
+Kennlaengen (gleiche Massen m1=m2=m, M=2m, Triplett s=1): r_J = alpha hbar c/(2m) (J = M, Stoerungsreihe bricht zusammen), r_* = alpha hbar c/(4m) (zweite Ordnung = erste Ordnung); sowie Kopplung bei dem x = kappa/r = M => nur diese Skala, keine weitere Setzung:
+  ee: r_J = alpha hbar c/(2 m_e) = 1.408970e+00 fm;  r_* = 7.044851e-01 fm;  Koeffizient alpha^2 hbar^2c^2/(4 m) = 1.0144e+00 MeV fm^2 (Stoerungsreihe gilt nur fuer r >> r_J)
+  mumu: r_J = alpha hbar c/(2 m_mu) = 6.814247e-03 fm;  r_* = 3.407124e-03 fm;  Koeffizient alpha^2 hbar^2c^2/(4 m) = 4.9061e-03 MeV fm^2 (Stoerungsreihe gilt nur fuer r >> r_J)
+  tautau: r_J = alpha hbar c/(2 m_tau) = 4.051992e-04 fm;  r_* = 2.025996e-04 fm;  Koeffizient alpha^2 hbar^2c^2/(4 m) = 2.9174e-04 MeV fm^2 (Stoerungsreihe gilt nur fuer r >> r_J)
+  emu: M = 106.169374 MeV, r_J = 1.356290e-02 fm, Koeffizient s^2 alpha^2 hbar^2c^2/(2M) = 9.765047e-03 MeV fm^2 (Triplett)
+  etau: M = 1777.370999 MeV, r_J = 8.101654e-04 fm, Koeffizient s^2 alpha^2 hbar^2c^2/(2M) = 5.833048e-04 MeV fm^2 (Triplett)
+  mutau: M = 1882.518375 MeV, r_J = 7.649139e-04 fm, Koeffizient s^2 alpha^2 hbar^2c^2/(2M) = 5.507245e-04 MeV fm^2 (Triplett)
+  alpha^2 hbar^2 c^2 / (2M) fuer Gleichmasse: e:  1.014434e+00 MeV fm^2
+Vergleich ell = alpha/(2 Gamma) aus H441/H442 (Gamma = m, 1 Teilchen): ell_e =  1.408970e+00 fm = r_J(ee)*1 (r_J(ee) = alpha hbar c/(2m) = ell(Gamma=m)) -> gleiche Skala.
+Normierungsvorbehalt: kappa = alpha folgt H441 (Normierung W = 2(E1.E2 + B1.B2), Bilinear |psi|=1); in der Normierung ohne den Faktor 2 ist kappa = alpha/2, Koeffizient dann 1/4 davon. Der Faktor ist KEINE Folge von T1-T3 und bleibt eine Konvention der Quellennormierung.
