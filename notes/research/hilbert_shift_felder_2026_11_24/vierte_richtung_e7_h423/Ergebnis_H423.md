@@ -52,3 +52,23 @@ Deshalb fällt S4 nicht.
 
 ## Seed-Liste
 Zahl gleich. Kein Eintrag fällt weg.
+
+## Bilanz der Setzungen H418–H423 (Regel nach zwei „trägt teilweise“ in Folge)
+
+| Test | gesetzt | hergeleitet | wohin die offene Wahl gewandert ist |
+|---|---|---|---|
+| H418 | S4 | vierte Richtung = Etikett der Lage | S4 umbenannt |
+| H419 | — | Lage und δ-Vorzeichen getrennte Bits | keine Wanderung |
+| H420 | S3, S4, Z2 | R₄ trägt genau die Dreierprodukte | Beobachtung: 45° am Baum |
+| H421 | Startgeneration | τ dreht R₄, symmetriefest nur H293-Menge | Wahl der Startgeneration |
+| H422 | Klammerungs-Bit | Massenordnung wählt den Start | ein Bit (Klammerung) |
+| H423 | generationsblinde Ladung (neu, nicht aufgenommen) | ⇔ n₃ = ±e₇ bzw. Gerade ohne e₇ | Ausrichtung gegen e₇, beide Lagen |
+
+- **Ist das Ziel gesetzt?** Ja, teilweise. Z2 (K = ⅔) ist selbst gesetzt. Die Brücke koppelt den Im-Baum an Z2, erzeugt aber keine der
+  beiden Größen.
+- **Entsteht die Frage nur in einer Zerlegung?** Ja. Die Startgeneration gibt es nur in der Orts-Zerlegung der Bahn (H263). Im Operator C
+  (Fourier-Zerlegung) gibt es sie nicht.
+- **Stillschweigende Weggabel:** Es gibt zwei Lesarten der Masse, Ort gegen Mode. Nur die Ortslesart wählt eine Generation. Das ist dem Autor
+  vorzulegen.
+- **Empfehlung:** Strang „vierter Bereich“ anhalten. Alternativ als nächsten Test fragen, ob der Bestand das Klammerungs-Bit aus H422
+  festlegt, z. B. über die Händigkeit von G (H267, linkshändig).
