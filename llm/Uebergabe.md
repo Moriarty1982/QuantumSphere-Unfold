@@ -8,6 +8,11 @@
 - **Artikel-Stand:** Physik-Paper und deutscher Preprint nicht auf v5-r19 nachgezogen (außerhalb dieses Auftrags); beim nächsten Artikelabgleich ergänzen.
 - Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten, H441 nicht; H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
 
+## 04.12.2026 · H444 (k674) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H444** (Marc Karte „Teilchen-Antiteilchen-Paar“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/teilchen_antiteilchen_h444/`): trägt teilweise. Triplett bindet (Dirac-See −2α/r, C −α/r), Singulett abgestoßen; Leck in der Summe sichtbar (u₁ = u₂ Gleichtakt). Nachträglich: Tensor-Bilinear = Dipolfeld, Lesart Punktquelle κ = α passt nicht. Seed-Liste gleich. H441–H444 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H444, k674; **nächste freie Nummern ab H445, k675** (gegen parallele Threads prüfen).
+
 ## 04.12.2026 · H443 (k673) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H443** (Marc Karte „Chiralitätssprung statt J_B“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/`): trägt teilweise. E = −Y⊗σ, B = X⊗σ, Kopplung (κ/r)(X₁X₂+Y₁Y₂)(σ₁·σ₂); Γ = m ohne Setzung, Länge α/(m₁+m₂); Bindung 2. Ordnung bei positiver Energie abstoßend, anziehend nur im Paarzweig; Leck sichtbar in u. Seed-Liste gleich. H441–H443 gehören in Runde v5-r20.

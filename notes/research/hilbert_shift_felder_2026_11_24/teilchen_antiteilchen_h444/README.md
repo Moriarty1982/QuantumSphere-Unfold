@@ -10,3 +10,5 @@ Kernzahlen (x = alpha hbar c / r, s = sigma1.sigma2: Triplett +1, Singulett -3, 
 - T3: E = 0 exakt, E x B = 0, u1 = u2 immer (in Phase); u_sum konstant nur als Null (Aufhebung), nie konstant ungleich Null bei schwankendem u1 in beiden Spinfaellen; Details in `k674_out.txt`.
 - T4 Zahlen in `k674_out.txt` (e, mu, tau bei r_J, 1 fm, 100 fm).
 Python, Qiskit (Abweichung 6e-13) und Wolfram stimmen ueberein. Kein Urteil; Ergebnis-Notiz folgt gesondert.
+
+- `Ergebnis_H444.md`: Urteil **trägt teilweise** (Triplett bindet in beiden Lesarten, Leck in der Summe sichtbar; nachträglich: Tensor-Bilinear = Dipolfeld, nicht Ladungsfeld).
