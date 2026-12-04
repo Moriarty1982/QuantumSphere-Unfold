@@ -1,0 +1,127 @@
+========================================================================
+T1  Gordon-Zerlegung (symbolisch, sympy): Superposition zweier ebener Wellen positiver Energie
+========================================================================
+m = 12, p1 = (0, 3, 4) (E1 = 13), p2 = (1, 4, 8) (E2 = 15); u = (E + alpha.p + m beta) chi (rational, positive Energie)
+Freie Dirac-Gleichung i d_t psi = (-i alpha.grad + m beta) psi, Residuum: [0, 0, 0, 0]
+Gordon-Identitaet  psibar g^mu psi - (1/2m)[psibar i d^mu psi - (i d^mu psibar) psi] - (1/2m) d_nu(psibar sigma^{mu nu} psi) :
+  mu = 0: symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+  mu = 1: symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+  mu = 2: symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+  mu = 3: symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+Gordon-Identitaet fuer alle 4 Komponenten symbolisch exakt: True
+Ablesung: Spin-/Tensorteil von j^i = (1/2m)[d_t(psibar sigma^{i0} psi) + d_k(psibar sigma^{ik} psi)], sigma^{ik} = eps^{ikl} Sigma^l, psibar Sigma^l psi = psi^dag X(x)s_l psi, psibar sigma^{i0} psi = psi^dag Y(x)s_i psi
+  i = 1: Tensorteil - (rot M + d_t P): symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+  i = 2: Tensorteil - (rot M + d_t P): symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+  i = 3: Tensorteil - (rot M + d_t P): symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+  mu = 0: Tensorteil + div P (also rho_Tensor = -div P): symbolisch simplify -> 0; numerisch (3 Zufallspunkte, 40 Stellen) max |.| = 0
+=> j_el = e[ Konvektion + rot M + d_t P ],  rho_el = e[ Konvektion_0 - div P ],  M = (e/2m) psi^dag (X(x)sigma) psi  (Vorzeichen +),  P = (e/2m) psi^dag (Y(x)sigma) psi  (Vorzeichen +; im E-Bilinear E_i = -Y(x)s_i: P = -(e/2m) E-Bilinear). Gesamt: True
+Ladungsdichte psi^dag psi = psibar g0 psi: Operator 1(x)1 (Identitaet im Raum Chiralitaet (x) Spin): True
+Kommutatoren mit H = m X(x)1 (sympy, exakt):
+  [1(x)1, H] = 0 (Ladungsdichte sieht den Sprung nicht)
+  [X(x)s_l, H] (M_l) = 0 fuer l=1,2,3: True
+  {Y(x)s_l, H} (P_l) = 0 fuer l=1,2,3: True ; [Y(x)s_l, H] = [[0, -2*I*m, 0, 0], [-2*I*m, 0, 0, 0], [0, 0, 0, 2*I*m], [0, 0, 2*I*m, 0]] (= 2 i m Z(x)s_1 -> ungleich 0: P wirkt zwischen +m und -m)
+  => M_l diagonal in Energie (vertauscht mit H), P_l antidiagonal (antivertauscht mit H, verbindet E=+m und E=-m).
+Ruhe-Eigenzustand E = +m (X=+1) mit Spinor chi: <psi^dag X(x)s psi> = <sigma> (max Abw. 4.4e-16), <psi^dag Y(x)s psi> = 0 => <M> = (e/2m)<sigma>, d.h. magnetisches Moment e/(2m) sigma = g (e/2m) S mit g = 2: Faktor 1, keine Anpassung noetig.
+E = -m (X=-1): <X(x)s> = -<sigma> (Abw. 4.4e-16), <Y(x)s> = 0 (Zustand negativer Energie traegt das umgekehrte Moment).
+Faktor-Festlegung: m_k = q_k e/(2 m_k) (X(x)sigma) (Ladungsvorzeichen q_k = +-1, e = sqrt(4 pi alpha)), p_k = q_k e/(2 m_k) (Y(x)sigma).
+
+========================================================================
+T2  Ladungsteil  W_Q = q1 q2 alpha/r (1(x)1)(x)(1(x)1)  im Zwei-Paar-Raum (16-dim)
+========================================================================
+[W_Q, H0] = 0:  ||W_Q H0 - H0 W_Q|| = 0.0e+00  (W_Q = c*1 mit c = q1 q2 alpha/r)
+Erste Ordnung: <W_Q> = q1 q2 alpha/r auf jedem Zustand (spin- und chiralitaetsunabhaengig): Eigenwerte von W_Q: [np.float64(0.001042478939)] (q1q2 = +1, gleiche Ladungen: +alpha/r, abstossend); [np.float64(-0.001042478939)] (q1q2 = -1, Teilchen/Antiteilchen: -alpha/r, anziehend)
+Zweite Ordnung: ||Q W_Q P|| = 8.7e-19 => Matrixelemente zu allen anderen Zwischenzustaenden null, Delta E2 = 0 (exakt, W_Q vertauscht mit H0).
+  q1q2 = +1: Eigenwerte von H0 + W_Q + W_D  minus  (Eigenwerte von H0 + W_D + q alpha/r): max Abw. 4.7e-15 (exakt: Ladungsteil verschiebt das ganze Spektrum um q alpha/r, mischt nichts)
+  q1q2 = -1: Eigenwerte von H0 + W_Q + W_D  minus  (Eigenwerte von H0 + W_D + q alpha/r): max Abw. 4.7e-15 (exakt: Ladungsteil verschiebt das ganze Spektrum um q alpha/r, mischt nichts)
+=> Ladungsteil: nur erste Ordnung q1 q2 alpha/r (1/r, spinunabhaengig, ohne Sprung), zweite Ordnung 0 exakt; es gibt in ihm keine Laenge (kein Matrixelement, das H = mX verbindet).
+
+========================================================================
+T3  Dipolteil  W_D = U_M + U_P  (16-dim, H0 = m1 X1 + m2 X2)
+========================================================================
+Struktur: U_M = A X1X2 (x) S(r^), U_P = A Y1Y2 (x) S(r^), S(r^) = sigma1.(1 - 3 r^r^).sigma2, A = q1 q2 alpha/(4 m1 m2 r^3); Pruefung unten.
+  U_M = A (X1X2)(x)S: True ;  U_P = A (Y1Y2)(x)S: True (A = 2.127508e-06 bei m1=1.0, m2=2.5, r=7.0, q1q2=+1)
+  W_D = A (X1X2 + Y1Y2)(x)S: nur X1X2 (diagonal in X-Basis) und Y1Y2 (Y kehrt X um: |++> <-> |-->, |+-> <-> |-+>); nie ein einzelnes Y -> |++> koppelt NUR an |-->.
+  Spektrum S(z^) (spin) : [-2. -2.  0.  4.] ; Eigenzustaende: Singulett 0, T(+-1): -2, T(0): +4;  Tr S = 0, Tr S^2 = 24 fuer jede Richtung (Zufallsrichtungen: [24.0, 24.0, 24.0] )
+  S|Singulett> = 0 (rotationsinvariant: sigma2 = -sigma1 auf Singulett, Spur von T = 0): 4.710277376051325e-16
+Block-Normen (r^ = z, m1=1, m2=2.5, r=7, q=+1) ||P_ab W_D P_cd|| / A:
+    ++<-++:  4.8990  ++<-+-:  0.0000  ++<--+:  0.0000  ++<---:  4.8990
+    +-<-++:  0.0000  +-<-+-:  4.8990  +-<--+:  4.8990  +-<---:  0.0000
+    -+<-++:  0.0000  -+<-+-:  4.8990  -+<--+:  4.8990  -+<---:  0.0000
+    --<-++:  4.8990  --<-+-:  0.0000  --<--+:  0.0000  --<---:  4.8990
+   (Zeile = Ziel, Spalte = Quelle)  => |++> <-> |--> mit ||.||/A = 2 sqrt(6)... (Frobenius ueber 4 Spinzustaende: sqrt(Tr S^2) = sqrt(24)); keine Kopplung zu |+-> oder |-+>.
+  Spinblock <--|W_D|++> / A = u * S(z^) mit Phase u = (-1-0j) (|u| = 1): True (spaetere Rechnung braucht nur |u|^2 = 1)
+  Mischsektor: <+-|W|-+>/A = u' S: True ; <+-|W|+-> = -A S, <++|W|++> = <--|W|--> = +A S: True True True
+
+--- 3b  Erste Ordnung in |++> (x) Spin (Delta E1 = <W_D>) ---
+  r^ = z: Delta E1/A (A = q alpha/(4 m1 m2 r^3), q = q1q2): Singulett: +0.000000, T(+1)=uu: -2.000000, T(0): +4.000000, T(-1)=dd: -2.000000
+   (parallele Momente laengs der Verbindungsachse (uu): -2 A, anziehend fuer q=+1 (gleiche Ladungen); T(0): +4 A; Singulett 0)
+   mit q = -1 (Teilchen/Antiteilchen) kehrt sich das Vorzeichen jeder ersten Ordnung um (A -> -A).
+  r^ = x: Singulett: +0.000000, T(+1)=uu: +1.000000, T(0): -2.000000, T(-1)=dd: +1.000000
+  Kugelmittel (Gauss-Legendre 12 x 24, exakt fuer Polynome bis Grad 23): <Delta E1>_r^/A pro Spinzustand: Singulett: -2.10e-16, T(+1)=uu: +7.10e-16, T(0): +9.19e-16, T(-1)=dd: +7.10e-16  -> erste Ordnung mittelt sich fuer jeden Spinzustand zu 0 (S spurfrei, Quadrupol)
+  Spinmittel (Spur/4) bei fester Richtung:  +0.00e+00 (Tr S = 0)
+
+--- 3c  Zweite Ordnung in |++> (x) Spin ---
+  Zwischenzustaende (E0 = m1+m2): Beitrag Tr(.)/4 zu Delta E2 und Norm ||P W Pi||:
+     |+->: ||P W P_+-|| = 2.395e-22,  Beitrag Delta E2 (Spinmittel) = -8.072151e-46
+     |-+>: ||P W P_-+|| = 2.395e-22,  Beitrag Delta E2 (Spinmittel) = -2.018038e-45
+     |-->: ||P W P_--|| = 1.042e-05,  Beitrag Delta E2 (Spinmittel) = 3.879678e-12
+  Summe = 3.879678e-12; Formel 3 alpha^2/(16 m1^2 m2^2 (m1+m2) r^6) = 3.879678e-12  (Differenz 5.7e-27)
+  => nur |--> (Paarzweig, Abstand E0 - E_n = +2(m1+m2) > 0) traegt; Mischsektor |+->, |-+> traegt 0 (kein Matrixelement von |++> aus).
+     Weil |--> UNTER |++> liegt, ist die Verschiebung durch Level-Repulsion nach OBEN: Delta E2 = + |<-- W ++>|^2/(2(m1+m2)) > 0 (ABSTOSSEND).
+  H_eff2 = A^2 S^2/(2M) im Spinraum (r^=z), Eigenwerte/A^2*(2M): [ 0.  4.  4. 16.]  (= S^2: 0, 4, 4, 16) ; Spinmittel = 6.000000 x A^2/(2M) (= Tr S^2/4 = 6)
+  Kugelmittel von <Delta E2> pro Spinzustand (in Einheiten A^2/(2M)): Singulett: -0.000000, T(+1)=uu: 8.000000, T(0): 8.000000, T(-1)=dd: 8.000000
+   (Singulett: 0 exakt; Triplett: 8 fuer jede Komponente; Mittel 3*8/4 = 6)
+  Kugel- und Spinmittel: <Delta E2> = 3.879678e-12 = 1.000000000 x Formel
+
+--- 3d  Exakte Diagonalisierung (16x16), adiabatisch verfolgter Zweig |++> (x) 4 Spinzustaende ---
+  r^ = z, m1=1.0, m2=2.5, r=7.0: Zweig-Eigenwerte [3.499996 3.499996 3.5      3.500009]; Gewichte in |++>-Sektor [1. 1. 1. 1.]; analytisch a + sqrt(M^2 + a^2), a = A s: [3.499996 3.499996 3.5      3.500009]; max Abw. 3.6e-15
+  (exakt: E_Zweig = A s + sqrt((m1+m2)^2 + A^2 s^2), s in {0,-2,-2,4} fuer r^ = z; Mischsektor-Zweige -A s +- sqrt((m1-m2)^2 + A^2 s^2))
+  Koeffizient aus exakter Diagonalisierung (Spinmittel, r^-Mittel; Delta E = Mittel der 4 Zweig-Eigenwerte minus (m1+m2)), r in Einheiten 1/m1, m1 = 1:
+     m1=1.0, m2=1.0, r=4.0: Delta E_exakt = +1.218827e-09;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18750000  (Erwartung 3/16 = 0.18750000)
+     m1=1.0, m2=1.0, r=8.0: Delta E_exakt = +1.904411e-11;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18749946  (Erwartung 3/16 = 0.18750000)
+     m1=1.0, m2=1.0, r=16.0: Delta E_exakt = +2.974939e-13;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18745514  (Erwartung 3/16 = 0.18750000)
+     m1=1.0, m2=2.5, r=4.0: Delta E_exakt = +1.114355e-10;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18749992  (Erwartung 3/16 = 0.18750000)
+     m1=1.0, m2=2.5, r=8.0: Delta E_exakt = +1.741197e-12;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18750175  (Erwartung 3/16 = 0.18750000)
+     m1=1.0, m2=2.5, r=16.0: Delta E_exakt = +2.725182e-14;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18781612  (Erwartung 3/16 = 0.18750000)
+     m1=0.3, m2=7.0, r=4.0: Delta E_exakt = +7.572039e-11;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18750100  (Erwartung 3/16 = 0.18750000)
+     m1=0.3, m2=7.0, r=8.0: Delta E_exakt = +1.183761e-12;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.18760083  (Erwartung 3/16 = 0.18750000)
+     m1=0.3, m2=7.0, r=16.0: Delta E_exakt = +1.912772e-14;  Delta E * m1^2 m2^2 (m1+m2) r^6/alpha^2 = 0.19400542  (Erwartung 3/16 = 0.18750000)
+  Vorzeichen: Delta E_exakt > 0 (abstossend) fuer alle gepruefte Faelle; Fuer q1q2 = -1:  +1.904415e-11 vs q1q2 = +1: +1.904411e-11 (gleich: nur A^2 geht ein; erste Ordnung kehrt sich um, mittelt sich weg)
+  Gleiche Massen: Delta E2 = + (3/32) alpha^2/(m^5 r^6) (Spinmittel, Kugelmittel); in der Form Delta E2 = -c alpha^2/(m^5 r^6): c = -3/32 = -0.093750 (negativ: kein Anziehungskoeffizient).
+  Allgemein: Delta E2 = + 3 alpha^2/(16 m1^2 m2^2 (m1+m2) r^6)  [Spinmittel];  Triplett (kugelgemittelt) + alpha^2/(4 m1^2 m2^2 (m1+m2) r^6) = 4 A^2/(m1+m2);  Singulett 0.
+  Exponent: r^-6 (van-der-Waals-artig), Massen: m^-5 bei m1=m2 (m1^-2 m2^-2 (m1+m2)^-1).
+  Mischsektor (nicht |++>): <+-|W|-+> koppelt |+-> <-> |-+> (Abstand 2|m1-m2|): exakt E = -A s +- sqrt((m1-m2)^2 + A^2 s^2) [H443 mit x s -> A S]; bei m1 = m2 erste Ordnung, entartet. Sektor geschlossen; |++> bleibt davon unberuehrt.
+  Vollspektrum (16 Eigenwerte) = Vereinigung der Zweige (++,--): a +- sqrt(M^2+a^2) und (+-,-+): -a +- sqrt(D^2+a^2): max Abw. 4.2e-15
+
+--- 3e  Qiskit-Kontrolle (SparsePauliOp, exakte Diagonalisierung, Statevector) ---
+  SparsePauliOp-W_D (6 Pauli-Terme bei r^ = z) gegen numpy-W_D: max Abw. 1.7e-21; Eigenwerte H: max Abw. 6.2e-15
+  <W_D> Statevector auf |++> (x) Spin (r^ = z, in Einheiten A): Singulett: +0.000000, T(+1)=uu: -2.000000, T(0): +4.000000, T(-1)=dd: -2.000000
+  Zweite Ordnung (Qiskit-Operatoren, Resolvente auf Q): Spur(P W Q (E0-H0)^-1 Q W P)/4 = 3.879678e-12 vs Formel 3.879678e-12
+  Exakte Diagonalisierung (Qiskit-Operator): Zweig-Eigenwerte - (m1+m2) = [-0.000004 -0.000004  0.        0.000009]; Spinmittel 3.880452e-12 (numpy: 3.879119e-12); Singulett-Zweig-Eigenwert exakt m1+m2? True
+  Qiskit, 20 Zufallsrichtungen, m1=m2=1, r=8: spingemittelte Zweig-Verschiebung min/max = 1.904255e-11 / 1.904521e-11; Formel 3 alpha^2/(32 r^6) (+ O(A^4)) = 1.904417e-11
+
+========================================================================
+T4  Laenge r*:  |<-- W_D |++>| = m1 + m2
+========================================================================
+Definition: Operatornorm des Kopplungsterms |++> -> |-->: ||A S|| = A * s_max, s_max = 4 (Betrag des groessten Eigenwerts von S, Triplett T(0) bei r^ = z; fuer jede Richtung gilt Spektrum {0,-2,-2,4} bis auf Drehung).
+  Bedingung A s = m1 + m2 (Halbluecke M = m1+m2; bei a = A s = M ist der Stoerungsparameter a/M = 1, die exakten Zweige a +- sqrt(M^2 + a^2) weichen von der Reihe a + a^2/(2M) ab).
+  A = alpha/(4 m1 m2 r^3), s = 4  ->  r*^3 = alpha/(m1 m2 (m1+m2))  ->  gleiche Massen: r* = (alpha/2)^{1/3}/m = 2^{-1/3} alpha^{1/3}/m;  allgemein r* = [alpha/(m1 m2 (m1+m2))]^{1/3}.
+  Varianten (Konvention s): r*(s) = [s alpha/(4 m1 m2 (m1+m2))]^{1/3}:  s=4 (Norm): C = 2^{-1/3} = 0.793701;  s=sqrt(6) (Spin-RMS): C = (sqrt(6)/8)^{1/3} = 0.674003;  s=2: C = 4^{-1/3}... = 0.629961
+  Numerik exakt: Operatornorm von P(--) W_D P(++) bei r = r*:
+     m1=1.0, m2=1.0: r* = 0.153949557 (1/m1); ||P-- W P++||_2 = 2.000000000  vs m1+m2 = 2.0
+     m1=1.0, m2=2.5: r* = 0.094128057 (1/m1); ||P-- W P++||_2 = 3.500000000  vs m1+m2 = 3.5
+  Tabelle (hbar c = 197.3269804 MeV fm, alpha = 1/137.035999):
+        lam_C [fm]   alpha/(2m)   alpha/m      r*(s=4)      r*(s=sqrt6)  r*/lam_C     r*/(a/m)   r*/(a/2m) 
+   e    386.159268   1.408970     2.817940     59.449048    50.483577    0.153950     21.097     42.193    
+   mu   1.867594     0.006814     0.013628     0.287515     0.244155     0.153950     21.097     42.193    
+   tau  0.111054     0.000405     0.000810     0.017097     0.014518     0.153950     21.097     42.193    
+  Hinweis: alpha/(m1+m2) = alpha/(2m) (H443: 1,41 fm bei e); alle Laengen skalieren mit 1/m, r*/lam_C = 2^{-1/3} alpha^{1/3} = 0.153950 unabhaengig von m.
+  r*/(alpha/m) = 2^{-1/3} alpha^{-2/3} = 21.097 ; r*/(alpha/(2m)) = 42.193.
+  gemischt e-mu: r* = [alpha/(m1 m2 (m1+m2))]^(1/3) = 2.138621 fm;  alpha/(m1+m2) = 0.013563 fm
+  gemischt e-tau: r* = [alpha/(m1 m2 (m1+m2))]^(1/3) = 0.326306 fm;  alpha/(m1+m2) = 0.000810 fm
+  gemischt mu-tau: r* = [alpha/(m1 m2 (m1+m2))]^(1/3) = 0.054135 fm;  alpha/(m1+m2) = 0.000765 fm
+Was bleibt von alpha/(m1+m2): Die Laenge entstand in H443 aus der Kopplung kappa/r (sigma1.sigma2) mit der Ladungsnorm kappa = alpha; |kappa s/r| = m1+m2 gibt r = alpha s/(m1+m2).
+  Die Gordon-Zerlegung gibt den Tensorteil nicht mit kappa/r, sondern mit A/r^3-Dipolgesetz (alpha/(4 m1 m2)), die Laenge wird r* ~ alpha^{1/3}/m statt alpha/m (Faktor 2^{2/3} alpha^{-2/3} = 42,2 groesser; 59,4 fm vs 1,41 fm bei e (s=4)).
+  Im Ladungsteil gibt es keine Laenge (kein Sprung). Die Laenge alpha/(m1+m2) bleibt nur als Lesart 'Tensor-Bilinear mit Ladungsnorm' (H441/H443) bestehen, die jetzt als Lesart, nicht aus der Gordon-Zerlegung, steht.
+
+Done.
