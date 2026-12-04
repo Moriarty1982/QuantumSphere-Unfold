@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H433 (k663) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H433** (Vorab `Vorab_H433.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/re_liest_im_baum_h433/`, `Ergebnis_H433.md`, Skripte `k663_re_liest_im_h433.py`, `k663b_gegenprobe.wl`): widerlegt. C2 (Relativphase) und C3 (Basiswechsel U_e† U_ν) treffen Z01 nicht, die relative Basis verschiebt die Lage nicht. Nur die Lesart C1 (Re-Zustand beim Im-Winkel θ = π/6 − x) trifft Z01, lässt aber die Klasse j offen; bei freiem j passen beide s_b, die gespiegelte Eingabe gibt den B2-Partner. Kernaussage: B2 = relative Orientierung des Re-Sektors gegen den Im-Sektor. Bilanz H426–H433: B2 über acht Tests eingegrenzt, keiner legt es fest. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Eine Herleitung von B2 bräuchte einen Term, der beide Sektoren chiral koppelt (vgl. gemeinsame Hypothese 29.11.: G bricht Sektortausch und Seitentausch); ungeprüft. Die Weggabel nach H425–H433 liegt bei Marc als Entscheidungskarte.
+- H418–H433 sind noch in keiner Companion-Runde. Zuletzt vergeben H433, k663; **nächste freie Nummern H434, k664**. Nächste Runde v5-r19.
+
 ## 04.12.2026 · H432 (k662) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H432** (Vorab `Vorab_H432.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/re_sektor_woerterbuch_h432/`, `Ergebnis_H432.md`, Skripte `k662_re_sektor_h432.py`, `k662b_gegenprobe.wl`): widerlegt. Der Re-Zustand liegt auf der Bahn τ^k V₀, der Fluss von G gibt Kettenphase dc = +δ_ν (Faktor 1) und die Reihenfolge g, lässt aber die Klasse j frei und gibt kein s. Bei freiem j passen beide s_b mit entgegengesetztem sin δ_CP (κ = 1: j0/s_b = +1 gibt −0,980, j2/s_b = −1 gibt +0,982). B2 = gemeinsame Wahl aus Reihenfolge, Phasenvorzeichen und Klasse im Re-Sektor. Nachträglich: Z01 braucht den Im-Baum-Winkel θ = π/6 − x und den Faktor ½. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
