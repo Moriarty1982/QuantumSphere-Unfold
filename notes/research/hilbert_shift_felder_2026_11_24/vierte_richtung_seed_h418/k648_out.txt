@@ -1,0 +1,208 @@
+====================================================================================================
+H418 (k648)  Vierte Richtung n3 = (n0 n1) n2 als Seed-Traeger?  (Vorab_H418.md)
+====================================================================================================
+Kontrolle: mul gegen rekursives Produkt, Anzahl Faelle (N) 1344, (G) 336, Geraden 7, Phasen delta = pi/12, pi/12 - phi (phi = 0.0395773407)
+  Kontrolle H293: (N) sigma [1], (G) sigma [-1]
+
+T1 Bestimmtheit: w = (n0 n1) n2
+  (N): 1344 Faelle: imag 1344, einheit 1344, orth_n 1344, orth_strom 1344, real+1 0, real-1 0, komplement_ok 1344
+      (Produkt der Vorzeichen, <w, w_unsigniert>): {(1, 1): 672, (-1, -1): 672}  [(+1,+1) und (-1,-1) heisst: w = (Produkt der Vorzeichen) * w_unsigniert]
+      verschiedene w (Index, Vorzeichen): 14
+  (G): 336 Faelle: imag 0, einheit 336, orth_n 336, orth_strom 336, real+1 168, real-1 168, komplement_ok 0
+      (Produkt der Vorzeichen, <w, w_unsigniert>): {(1, 1): 168, (-1, -1): 168}  [(+1,+1) und (-1,-1) heisst: w = (Produkt der Vorzeichen) * w_unsigniert]
+      verschiedene w (Index, Vorzeichen): 2
+  (N) w(Permutation)/w(Identitaet): {(1, 1): 84, (-1, -1): 84}  [(Parit,+-1): w wechselt Vorzeichen mit der Paritaet der Permutation, wenn (+1,+1),(-1,-1) allein vorkommen]
+  (G) w(Permutation)/w(Identitaet): {(1, 1): 21, (-1, -1): 21}
+  Assoziator [n0,n1,n2] != 0: (N) 1344 von 1344, (G) 0 von 336
+  Hinweis: w haengt nur von den n_k ab (nicht von delta); die Phasen gehen nicht ein.
+
+T2 Wirkung: Operationen O aus n3 auf den drei Feldern, alle Faelle, delta = pi/12 und pi/12 - phi
+  Konvention: u(theta, q) = [cos theta q, sin theta q] auf S = O + O e8. Wandprodukt (Cayley-Dickson): (n,0)(c,d) = (n c, d n): L(n3) wirkt auf der ersten Haelfte als Links-,
+  auf der zweiten als Rechtsmultiplikation (mischt die Haelften nicht). Varianten: 'L voll' = x -> n3 x (Wandprodukt), 'R voll' = x -> x n3, 'L blockdiag' = Linksmult. auf beiden Haelften,
+  'R blockdiag' = Rechtsmult. auf beiden Haelften, 'Spiegelung' x -> x - 2<x,n3>n3 auf beiden Haelften, 'Ad(n3)' = x -> n3 x conj(n3) (voll), plus Umordnungen/Vorzeichen und Hinzufuegen eines vierten Feldes.
+
+  --- delta = pi/12 (15.000000 Grad) ---
+  (N): n3 = w = (n0 n1) n2
+   (N) | L voll: rein=0/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[1], delta' d'vorzeichen, gemischt, rein False
+   (N) | R voll: rein=0/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[1], delta' d'vorzeichen, gemischt, rein False
+   (N) | L blockdiag: rein=1344/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[-1], delta' d'gleich, S4gewechselt, rein True
+   (N) | R blockdiag: rein=1344/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[-1], delta' d'gleich, S4gewechselt, rein True
+   (N) | Spiegelung: rein=0/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+   (N) | Ad(n3): rein=0/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+  (G): w = +-1 (reell): Operation mit w
+   (G) | L(w) = R(w) = w * Id:
+          168  Bilder Feld, Lage Gerade, loes sigma[-1], delta' d'gleich, S4gleich, rein False, w = -1
+          168  Bilder Feld, Lage Gerade, loes sigma[-1], delta' d'gleich, S4gleich, rein False, w = +1
+  (G): Komplement-Richtungen m der Geraden (4 Stueck; Faelle x 4 Richtungen):
+   (G, Komplement, beide Vorzeichen von m) | L voll: rein=0/2688
+         2688  Bilder Feld, Lage keine, loes sigma[-1], delta' d'vorzeichen, gemischt, rein False
+   (G, Komplement, beide Vorzeichen von m) | R voll: rein=0/2688
+         2688  Bilder Feld, Lage keine, loes sigma[-1], delta' d'vorzeichen, gemischt, rein False
+   (G, Komplement, beide Vorzeichen von m) | L blockdiag: rein=2688/2688
+         2688  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gewechselt, rein True
+   (G, Komplement, beide Vorzeichen von m) | R blockdiag: rein=2688/2688
+         2688  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gewechselt, rein True
+   (G, Komplement, beide Vorzeichen von m) | Spiegelung: rein=0/2688
+         2688  Bilder Feld, Lage Gerade, loes sigma[-1], delta' d'gleich, S4gleich, rein False
+   (G, Komplement, beide Vorzeichen von m) | Ad(n3): rein=0/2688
+         2688  Bilder Feld, Lage Gerade, loes sigma[-1], delta' d'gleich, S4gleich, rein False
+
+  --- delta = pi/12-phi (12.732385 Grad) ---
+  (N): n3 = w = (n0 n1) n2
+   (N) | L voll: rein=0/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[], delta' d'vorzeichen, gemischt, rein False
+   (N) | R voll: rein=0/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[], delta' d'vorzeichen, gemischt, rein False
+   (N) | L blockdiag: rein=0/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[], delta' d'gleich, gemischt, rein False
+   (N) | R blockdiag: rein=0/1344
+         1344  Bilder Feld, Lage Gerade, loes sigma[], delta' d'gleich, gemischt, rein False
+   (N) | Spiegelung: rein=0/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+   (N) | Ad(n3): rein=0/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+  (G): w = +-1 (reell): Operation mit w
+   (G) | L(w) = R(w) = w * Id:
+          168  Bilder Feld, Lage Gerade, loes sigma[], delta' d'gleich, S4gleich, rein False, w = -1
+          168  Bilder Feld, Lage Gerade, loes sigma[], delta' d'gleich, S4gleich, rein False, w = +1
+  (G): Komplement-Richtungen m der Geraden (4 Stueck; Faelle x 4 Richtungen):
+   (G, Komplement, beide Vorzeichen von m) | L voll: rein=0/2688
+         2688  Bilder Feld, Lage keine, loes sigma[], delta' d'vorzeichen, gemischt, rein False
+   (G, Komplement, beide Vorzeichen von m) | R voll: rein=0/2688
+         2688  Bilder Feld, Lage keine, loes sigma[], delta' d'vorzeichen, gemischt, rein False
+   (G, Komplement, beide Vorzeichen von m) | L blockdiag: rein=0/2688
+         2688  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, gemischt, rein False
+   (G, Komplement, beide Vorzeichen von m) | R blockdiag: rein=0/2688
+         2688  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, gemischt, rein False
+   (G, Komplement, beide Vorzeichen von m) | Spiegelung: rein=0/2688
+         2688  Bilder Feld, Lage Gerade, loes sigma[], delta' d'gleich, S4gleich, rein False
+   (G, Komplement, beide Vorzeichen von m) | Ad(n3): rein=0/2688
+         2688  Bilder Feld, Lage Gerade, loes sigma[], delta' d'gleich, S4gleich, rein False
+
+  Vorzeichenwechsel n3 -> -n3 als Umordnung (wirkt auf die Ordnung/Vorzeichen der Tripel, nicht auf den Feldern selbst):
+   delta = pi/12
+    (N) Vorzeichen von n_0: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+    (N) Vorzeichen von n_1: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+    (N) Vorzeichen von n_2: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+    (N) Transposition n_0<->n_1 (Phasen an den Plaetzen): w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+    (N) Transposition n_1<->n_2: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+    (N) zyklisch: w -> -w in 0/1344
+         1344  Bilder Feld, Lage keine, loes sigma[1], delta' d'gleich, S4gleich, rein False
+   delta = pi/12-phi
+    (N) Vorzeichen von n_0: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+    (N) Vorzeichen von n_1: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+    (N) Vorzeichen von n_2: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+    (N) Transposition n_0<->n_1 (Phasen an den Plaetzen): w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+    (N) Transposition n_1<->n_2: w -> -w in 1344/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+    (N) zyklisch: w -> -w in 0/1344
+         1344  Bilder Feld, Lage keine, loes sigma[], delta' d'gleich, S4gleich, rein False
+
+  Hinzufuegen eines vierten Feldes eps*u(alpha3, n3): loes mit 4 Feldern (ALG[4], so(4)-Pruefgleichung) und Bestand der 3-Feld-Gleichung
+   delta = pi/12
+    (N) eps = 1.0, alpha3 = 0: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.9718 max 0.9718
+    (N) eps = 1.0, alpha3 = pi/12: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.9718 max 0.9718
+    (N) eps = 1.0, alpha3 = pi/6: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.9718 max 0.9718
+    (N) eps = 1.0, alpha3 = pi/4: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.9718 max 0.9718
+    (N) eps = 1.0, alpha3 = pi/3: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.9718 max 0.9718
+    (N) eps = 1.0, alpha3 = pi/2: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.9718 max 0.9718
+    (N) eps = 0.1, alpha3 = 0: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.7191 max 0.7191
+    (N) eps = 0.1, alpha3 = pi/12: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.7191 max 0.7191
+    (N) eps = 0.1, alpha3 = pi/6: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.7191 max 0.7191
+    (N) eps = 0.1, alpha3 = pi/4: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.7191 max 0.7191
+    (N) eps = 0.1, alpha3 = pi/3: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.7191 max 0.7191
+    (N) eps = 0.1, alpha3 = pi/2: loes(4 Felder) / loes(3 Felder) -> {('[]', '[1]'): 1344}; Rest(4 Felder) min 0.7191 max 0.7191
+   delta = pi/12-phi
+    (N) eps = 1.0, alpha3 = 0: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.9734 max 0.9734
+    (N) eps = 1.0, alpha3 = pi/12: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.9734 max 0.9734
+    (N) eps = 1.0, alpha3 = pi/6: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.9734 max 0.9734
+    (N) eps = 1.0, alpha3 = pi/4: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.9734 max 0.9734
+    (N) eps = 1.0, alpha3 = pi/3: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.9734 max 0.9734
+    (N) eps = 1.0, alpha3 = pi/2: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.9734 max 0.9734
+    (N) eps = 0.1, alpha3 = 0: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.7374 max 0.7374
+    (N) eps = 0.1, alpha3 = pi/12: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.7374 max 0.7374
+    (N) eps = 0.1, alpha3 = pi/6: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.7374 max 0.7374
+    (N) eps = 0.1, alpha3 = pi/4: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.7374 max 0.7374
+    (N) eps = 0.1, alpha3 = pi/3: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.7374 max 0.7374
+    (N) eps = 0.1, alpha3 = pi/2: loes(4 Felder) / loes(3 Felder) -> {('[]', '[]'): 1344}; Rest(4 Felder) min 0.7374 max 0.7374
+   (G): viertes Feld auf einer der 4 Komplement-Richtungen m der Geraden:
+   delta = pi/12
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = 0: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.9747 max 0.9747
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/12: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.9747 max 0.9747
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/6: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.9747 max 0.9747
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/4: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.9747 max 0.9747
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/3: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.9747 max 0.9747
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/2: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.9747 max 0.9747
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = 0: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.7207 max 0.7207
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/12: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.7207 max 0.7207
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/6: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.7207 max 0.7207
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/4: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.7207 max 0.7207
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/3: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.7207 max 0.7207
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/2: loes(4)/loes(3) -> {('[]', '[-1]'): 672}; Rest min 0.7207 max 0.7207
+   delta = pi/12-phi
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = 0: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.9761 max 0.9761
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/12: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.9761 max 0.9761
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/6: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.9761 max 0.9761
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/4: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.9761 max 0.9761
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/3: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.9761 max 0.9761
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 1.0, alpha3 = pi/2: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.9761 max 0.9761
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = 0: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.7389 max 0.7389
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/12: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.7389 max 0.7389
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/6: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.7389 max 0.7389
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/4: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.7389 max 0.7389
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/3: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.7389 max 0.7389
+    (G, jeder 4. Fall, alle m, beide Vorz.) eps = 0.1, alpha3 = pi/2: loes(4)/loes(3) -> {('[]', '[]'): 672}; Rest min 0.7389 max 0.7389
+
+T3 Auswahl ohne Daten
+ (i) Assoziator != 0 ist aequivalent zu (N): (N) 1344/1344 ungleich null, (G) 0/336 ungleich null  => Assoziator [n0,n1,n2] != 0 <=> Lage (N) (Rechnung).
+ (i) Suche nach unabhaengiger Assoziator-Forderung im Bestand (git grep; Treffer von 'Assoziator|associator|nicht assoziativ' mit Kontext):
+   sources/research/parts/v4100-post-release-layers.tex: 6 Treffer
+     sources/research/parts/v4100-post-release-layers.tex:7629:\(1\) and \(e_8\), so the associator drops out.  A new attempt needs another pairing, a new number and a new advance note.  (\texttt{k257})
+     sources/research/parts/v4100-post-release-layers.tex:8512:An ansatz \(L_{n+1}[\psi+\chi\ell]=L_n[\psi]+\Delta_n[\psi,\chi]\) with one new term per step (area, commutator, associator, norm defect) has the
+     sources/research/parts/v4100-post-release-layers.tex:12401:basis zero divisors (exact); \(M\) is the negative associator, the leak of k452 as a map.
+     sources/research/parts/v4100-post-release-layers.tex:12410:\emph{Blind:} in all \(28\) non-associative wall patterns (dimensions \(8\), \(16\), \(32\), also with an outer mirror wall) the intertwining enforces the weights \(\tfrac12:1\) uniquely; only in
+     sources/research/parts/v4100-post-release-layers.tex:12431:(e) The shear does not depend on the common phase of the pair: it does not see the three copies.  The associator energy is constant on the circle (\(1344\)); the leak energy
+     sources/research/parts/v4100-post-release-layers.tex:13206:changed.  Tools: Python with Wolfram Language cross-checks in all three tests; Qiskit and the HDL/MMA comparison are not applicable (non-associative algebra, no circuit, no
+   sources/research/parts/v5-research-layers.tex: 1 Treffer
+     sources/research/parts/v5-research-layers.tex:342:with Wolfram Language cross-checks in all four tests; Qiskit and the HDL/MMA comparison are not applicable (non-associative algebra, no circuit, no RUN\_TAPE, no finite search
+   notes/research: 94 Dateien mit Treffern (ohne H418); Auszug der Zeilen mit Forderung (fordert/muss/ungleich/nonzero), Vorab_H418 ausgenommen:
+     notes/research/hilbert_shift_felder_2026_11_24/eingabe_halb_h288/README.md:9:| `Ergebnis_H288_Eingabe_Halb.md` | Ergebnis (trägt teilweise: Die ½ ist das Gewicht des Spin-Lifts G = −L(e₈)(½ + J), ½ ln 3 ist die Rapidität von G in der Ebene (1, J), eindeutig in allen 28 nicht assoziativen Wandmustern
+     notes/research/hilbert_shift_felder_2026_11_24/null_fluss_h276/Kurzfassung_fuer_Artikel.md:299:  L_x L_y nilpotent (Exponent 3) für alle 336 Nullteiler-Paare und gleich dem negativen Assoziator; gesetzt ein Durchgang durch zwei Wände
+     notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/k634_katalog.md:81:| (6) G auf 𝕆 und 𝕊: Verflechtung [X, L(e_i)] = L(e_i′) (H288, H345) | ja (H288: alle 28 nicht assoziativen Muster, a = −½, b = −1) | Hand von G = Hand der verflochtenen Operatoren (L) | Verflechtung | hergelei
+ (ii) Feld auf n3 entkoppelt? so(4)-Rest ueber alpha3 (Schritt 0.25 Grad) bei eps = 1, jeweils beste sigma mit lambda > 0:
+    delta = pi/12, (N) n3 = w, 7 Faelle: Rest min 0.971825, max 0.971825, Rest^2 min 0.944444 (17/18 = 0.944444)
+    delta = pi/12, (G) 4. Feld auf Komplement-Richtung: Rest min 0.974679, max 0.974679
+    delta = pi/12-phi, (N) n3 = w, 7 Faelle: Rest min 0.973406, max 0.973406, Rest^2 min 0.947519 (17/18 = 0.944444)
+    delta = pi/12-phi, (G) 4. Feld auf Komplement-Richtung: Rest min 0.976098, max 0.976098
+ (ii) Befund: der Rest ist von alpha3 unabhaengig, falls min = max (oben); in (G) siehe Zeile; das 4. Feld entkoppelt nicht von den drei (Rest > 0), es traegt in keiner Lage eine so(4)-Darstellung.
+ (iii) 'Bild unter O wieder loesbar mit lambda > 0': Anzahl loesbarer Bilder je Operation aus T2 (Zeilen 'loes [..]' dort), nach Ausgangslage getrennt (siehe oben).
+   Kompakte Tabelle (delta = pi/12): Operation | Ausgangslage | Faelle | Bilder Felder | loesbar (lambda>0) | Bildlage | Bild-sigma
+    L voll | (N) | 1344 | 1344x ('Feld', 'Gerade', 'sigma[1]')
+    R voll | (N) | 1344 | 1344x ('Feld', 'Gerade', 'sigma[1]')
+    L blockdiag | (N) | 1344 | 1344x ('Feld', 'Gerade', 'sigma[-1]')
+    R blockdiag | (N) | 1344 | 1344x ('Feld', 'Gerade', 'sigma[-1]')
+    Spiegelung | (N) | 1344 | 1344x ('Feld', 'keine', 'sigma[1]')
+    Ad(n3) | (N) | 1344 | 1344x ('Feld', 'keine', 'sigma[1]')
+
+T4 Bericht (nicht urteilsrelevant)
+  Verschiedene n3 (Index, Vorzeichen) in (N): 14; je Komplement-Gerade: 7 Geraden der Strom-Lage ergibt je 4 Komplementrichtungen; n3 liegt in 1 von 4 davon (n0,n1,n2 die uebrigen).
+  Diskrete Zustaende der vierten Richtung: Vorzeichen von n3 (2) x Multiplikationsseite L/R (2) x Lage (N/G) (2) = 8 Zustaende (formal); davon haengt in den Rechnungen oben
+  die Seite L/R an der Bildphase: 'L voll' kehrt theta -> -theta (delta -> -delta), 'L/R blockdiag' erhalten delta bis auf q -> +-q (Phase +pi). Gegenueber den 4 Klassen im Datenfenster von H417: siehe Bericht.
+  H417-Achsen D1..D8 (aus Ergebnis_H417.md): D1 Kernwinkel, D2 Baumzuordnung, D3 Versatz Im-Sektor, D4 Versatz Re-Sektor, D5 Ebene, D6 Zweig, D7 Lage, D8 Kante;
+  im Oktonion-Bild direkt dargestellt: D7 (Lage = N/G, sigma, hier T1/T2); D3, D4 als Vorzeichen von delta (T2: delta' = -delta); D1, D2, D5, D6, D8 nicht (Kernwinkel, Baumzuordnung, Ebene, Zweig, Kante liegen ausserhalb der Felder u(theta, n)).
+Ende k648.

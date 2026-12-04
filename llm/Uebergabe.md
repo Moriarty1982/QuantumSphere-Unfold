@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H418 (k648) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H418** (Vorab `Vorab_H418.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierte_richtung_seed_h418/`, `Ergebnis_H418.md`): trägt teilweise. Vierte Komplement-Richtung existiert genau in Lage „keine Gerade“ (Assoziator ≠ 0); Multiplikation mit ihr schaltet die Lage um; Auswahl nur als Umbenennung von S4. Seed-Liste gleich.
+- **Weggabel bei Marc:** (1) Strang anhalten (Empfehlung); (2) prüfen, ob S4 und das Versatzvorzeichen über L(n₃) dasselbe Bit sind; (3) Maß über die Landschaft (H417).
+- Zuletzt vergeben H418, k648; **nächste freie Nummern H419, k649**. Runde v5-r16 baut der andere Thread (H416, H417); H418 dort oder in v5-r17 nachtragen.
+
 ## 04.12.2026 · H416 Selbststabilisierung (widerlegt) · Claude-Thread „weitermachen“
 
 - **H416** (k644, Vorab `Vorab_H416.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/selbststabilisierung_h416/`, `Ergebnis_H416.md`): Will sich das System selbst stabilisieren, und legt ein Stabilitätsprinzip mehrere Seed-Einträge zugleich fest? **Widerlegt.** Teil A: Der Bestandsfluss erhält jede Norm, der Seed ist neutral stabil, kein Attraktor (Dämpfung nicht im Bestand). Teil B: Keine der Dämpfungen F1 (Abschluss), F2 (Energie aus S6), F3 (Strom aus S10) wählt Z2, S4, S11-Zweig oder B2 im Sinn der Daten; nur F1 wählt bei S4, aber (G), gegen die Daten (nicht blind, H298). Grund: Die Alternativen sind Bilder unter Symmetrien des Bestands (C, J_B); ein invariantes Funktional trennt sie nicht. Python (k644) + Wolfram (k644b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen.** Seed-Liste und Wiki nachgezogen; Artikel nicht berührt (H416 kommt in Runde v5-r16).
