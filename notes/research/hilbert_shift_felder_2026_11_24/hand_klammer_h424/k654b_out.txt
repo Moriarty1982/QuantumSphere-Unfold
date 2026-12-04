@@ -1,0 +1,41 @@
+Ausgabe des Wolfram-Evaluators (zwei Aufrufe; Rueckgabewert Null, Meldung General::messages / Symbol::undefined2 = nur Lint-Warnung des Evaluators).
+Hinweis: Im ersten Aufruf war der Name Up geschuetzt (Set::wrsym), die Zeilen "K U_k = -U_k: False" und "K(W) +- W': False/False" dort sind deshalb ungueltig;
+die Skriptdatei k654b_gegenprobe.wl benutzt jetzt Upr. Gueltige Ausgabe dieses Teils (zweiter Aufruf, wortlich):
+
+K U_k = -U_k symbolisch: True
+== K auf die sechs Woerter ==
+((U0U1)U2): K(W) - W'(umgekehrt) = 0: True; K(W) + W'(umgekehrt) = 0: False
+(U2(U1U0)): K(W) - W'(umgekehrt) = 0: True; K(W) + W'(umgekehrt) = 0: False
+((U2U1)U0): K(W) - W'(umgekehrt) = 0: True; K(W) + W'(umgekehrt) = 0: False
+(U0(U1U2)): K(W) - W'(umgekehrt) = 0: True; K(W) + W'(umgekehrt) = 0: False
+A[U0,U1,U2]: K(W) - W'(umgekehrt) = 0: False; K(W) + W'(umgekehrt) = 0: True
+A[U2,U1,U0]: K(W) - W'(umgekehrt) = 0: False; K(W) + W'(umgekehrt) = 0: True
+
+Erster Aufruf (unabhaengig von Up, wortlich in Textform; "Sqrt[3]" etc. wie ausgegeben):
+n3 = {7} Wert {1}
+== Kernkomponenten (1,e8), n3.W / W.n3 (symbolisch in dl); Bild K(W) mit unveraendertem n3 ==
+((U0U1)U2) n3.W : (1,e8) = {(Cos[dl] + Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] - Sin[dl])/2}; Rest 0
+((U0U1)U2) W.n3 : (1,e8) = {(Cos[dl] + Sqrt[3] Sin[dl])/2, (-(Sqrt[3] Cos[dl]) + Sin[dl])/2}
+   K(W): n3.K(W): {(-Cos[dl] - Sqrt[3] Sin[dl])/2, (-(Sqrt[3] Cos[dl]) + Sin[dl])/2} ; K(W).n3: {(-Cos[dl] - Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] - Sin[dl])/2}
+(U2(U1U0)) n3.W : (1,e8) = {(Cos[dl] + Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] - Sin[dl])/2}; Rest 0
+(U2(U1U0)) W.n3 : (1,e8) = {(Cos[dl] + Sqrt[3] Sin[dl])/2, (-(Sqrt[3] Cos[dl]) + Sin[dl])/2}
+((U2U1)U0) n3.W : (1,e8) = {Cos[dl], -Sin[dl]}; Rest 0
+((U2U1)U0) W.n3 : (1,e8) = {Cos[dl], Sin[dl]}
+   K(W): n3.K(W): {-Cos[dl], Sin[dl]} ; K(W).n3: {-Cos[dl], -Sin[dl]}
+(U0(U1U2)) n3.W : (1,e8) = {Cos[dl], -Sin[dl]}; Rest 0
+(U0(U1U2)) W.n3 : (1,e8) = {Cos[dl], Sin[dl]}
+A[U0,U1,U2] n3.W : (1,e8) = {(-Cos[dl] + Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] + Sin[dl])/2}; Rest 0
+A[U0,U1,U2] W.n3 : (1,e8) = {(-Cos[dl] + Sqrt[3] Sin[dl])/2, (-(Sqrt[3] Cos[dl]) - Sin[dl])/2}
+A[U2,U1,U0] n3.W : (1,e8) = {(Cos[dl] - Sqrt[3] Sin[dl])/2, (-(Sqrt[3] Cos[dl]) - Sin[dl])/2}; Rest 0
+A[U2,U1,U0] W.n3 : (1,e8) = {(Cos[dl] - Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] + Sin[dl])/2}
+(Bild-Zeilen der Woerter U2(U1U0), U0(U1U2), A[...] analog im Evaluator-Protokoll; Kernwinkel des Bildes = -Kernwinkel, siehe Python T1(d).)
+== (p1) symbolisch ==
+B_G abs: R4 (z1,z2) = {(-5 Cos[dl] - Sqrt[3] Sin[dl])/4, (-(Sqrt[3] Cos[dl]) + 5 Sin[dl])/4}; |B|^2 = 7/4; n3.B Kern = {(5 Cos[dl] + Sqrt[3] Sin[dl])/4, (Sqrt[3] Cos[dl] - 5 Sin[dl])/4}; B.n3 Kern = {(5 Cos[dl] + Sqrt[3] Sin[dl])/4, (-(Sqrt[3] Cos[dl]) + 5 Sin[dl])/4}
+    cos^2 n3.B = (5 Cos[dl] + Sqrt[3] Sin[dl])^2/28; Kernwinkel deg bei dl=15: 4.10661
+    Loesungen cos^2=1/2, dl in (0,Pi/3): {}
+B_G auf: R4 (z1,z2) = {-Cos[dl] - (Sqrt[3] Sin[dl])/2, -(1/2)(Sqrt[3] Cos[dl]) + Sin[dl]}; |B|^2 = 7/4; n3.B Kern = {Cos[dl] + (Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl])/2 - Sin[dl]}; B.n3 Kern = {Cos[dl] + (Sqrt[3] Sin[dl])/2, -(1/2)(Sqrt[3] Cos[dl]) + Sin[dl]}
+    cos^2 n3.B = (2 Cos[dl] + Sqrt[3] Sin[dl])^2/7; Kernwinkel deg bei dl=15: 25.8934
+    Loesungen cos^2=1/2, dl in (0,Pi/3): {}
+B_KGK abs: (Ausdruecke wie B_G auf, cos^2 = (2 Cos[dl] + Sqrt[3] Sin[dl])^2/7; Kernwinkel bei dl=15: 25.8934; Loesungen in (0,Pi/3): {})
+B_KGK auf: (Ausdruecke wie B_G abs, cos^2 = (5 Cos[dl] + Sqrt[3] Sin[dl])^2/28; Kernwinkel bei dl=15: 4.10661; Loesungen in (0,Pi/3): {})
+Ende k654b.
