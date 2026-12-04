@@ -32,3 +32,6 @@ Print["Poisson-Binomial: Summe p = ", Total[ps], "  P(>=4) = ", pb[[5]], "  Bonf
 (* lineare Komplexitaet: LFSR x^4+x+1 *)
 st = {1, 0, 0, 0}; Do[AppendTo[st, BitXor[st[[-4]], st[[-3]]]], {56}];
 Print["LFSR-Folge Periode 15: ", st[[1 ;; 15]] == st[[16 ;; 30]]];
+(* Erweiterung methoden/laeufe.py (04.12.2026): Laeufe und Erwartung bei gleichen Haeufigkeiten *)
+runs = Length[Split[s]]; erw = 1 + (Length[s]^2 - Total[Values[Counts[s]]^2])/Length[s];
+Print["Laeufe = ", runs, "  erwartet = ", N[erw, 12], "  Statistik |R-E| = ", N[Abs[runs - erw], 12]];

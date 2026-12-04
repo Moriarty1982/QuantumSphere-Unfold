@@ -80,5 +80,28 @@ class TestPieces(unittest.TestCase):
         self.assertEqual(ks.window_hash(("a", "b")), ks.window_hash(["a", "b"]))
 
 
+class TestErweiterungen(unittest.TestCase):
+    """Vertrag jeder Methode in methoden/ (selbstadaptive Erweiterung): Felder, Nullmodell, Katalogeintrag."""
+
+    def test_contract(self):
+        methods = ks.load_methods()
+        self.assertGreaterEqual(len(methods), 1)
+        katalog = open(os.path.join(HERE, "METHODEN.md"), encoding="utf-8").read()
+        for name, mod in methods.items():
+            with self.subTest(methode=name):
+                for feld in ("NAME", "BESCHREIBUNG", "ANLASS", "statistik", "selbsttest"):
+                    self.assertTrue(hasattr(mod, feld), f"{name}: {feld} fehlt")
+                self.assertIn(f"`{name}`", katalog, f"{name} fehlt in METHODEN.md")
+                struktur, zufall = mod.selbsttest()
+                _, p1 = ks.permutation_pvalue(struktur, mod.statistik, n_perm=199, seed=1)
+                _, p2 = ks.permutation_pvalue(zufall, mod.statistik, n_perm=199, seed=1)
+                self.assertLessEqual(p1, 0.01, f"{name} erkennt die eigene Struktur nicht")
+                self.assertGreater(p2, 0.01, f"{name} schlägt bei Zufall an")
+
+    def test_in_report(self):
+        rep = ks.full_report(k419_stream(), n_perm=49)
+        self.assertIn("laeufe", rep["erweiterungen"])
+
+
 if __name__ == "__main__":
     unittest.main()
