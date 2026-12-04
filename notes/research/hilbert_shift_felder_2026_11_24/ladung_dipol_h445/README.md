@@ -15,3 +15,5 @@ Kernzahlen (e = sqrt(4 pi alpha), q1q2 = +-1, A = q1q2 alpha/(4 m1 m2 r^3), S(r^
   Exakt: Zweig a + sqrt((m1+m2)^2 + a^2), a = A s (numpy, Qiskit, Wolfram stimmen).
 - T4: r* aus ||A S|| = m1+m2 (s_max = 4): r*^3 = alpha/(m1 m2 (m1+m2)), m1=m2: r* = 2^{-1/3} alpha^{1/3}/m = 0.153950 lambda_C: e 59.449 fm, mu 0.28752 fm, tau 0.017097 fm (Variante s = sqrt 6: 50.484 / 0.24416 / 0.014518 fm). 1.409 fm = alpha/(2m), 2.818 fm = alpha/m: r* ist das 42.19- bzw. 21.10-fache.
 Python, Qiskit und Wolfram stimmen ueberein. Kein Urteil; Ergebnis-Notiz folgt gesondert.
+
+- `Ergebnis_H445.md`: Urteil **trägt teilweise** (Ladung sieht Sprung nicht, Dipol-Bindung abstoßend +3α²/(32m⁵r⁶), Länge r* ∝ α^{1/3}/m, 1,41 fm entfällt).

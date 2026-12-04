@@ -8,6 +8,11 @@
 - **Artikel-Stand:** Physik-Paper und deutscher Preprint nicht auf v5-r19 nachgezogen (außerhalb dieses Auftrags); beim nächsten Artikelabgleich ergänzen.
 - Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten, H441 nicht; H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
 
+## 04.12.2026 · H445 (k675) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H445** (Marc Karte „Ladung und Dipol trennen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/ladung_dipol_h445/`): trägt teilweise. Gordon: Ladung vertauscht mit H = mX (kein Leck), nur Polarisation P verbindet Energiezweige; Dipol-Bindung 2. Ordnung abstoßend +3α²/(16m₁²m₂²(m₁+m₂)r⁶); Länge r*³ = α/(m₁m₂(m₁+m₂)) (e 59 fm), 1,41 fm entfällt; Lesart Punktquelle κ = α abgelöst. Bilanz H436–H445 im Ergebnis. Seed-Liste gleich. H441–H445 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H445, k675; **nächste freie Nummern ab H446, k676** (gegen parallele Threads prüfen).
+
 ## 04.12.2026 · H444 (k674) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H444** (Marc Karte „Teilchen-Antiteilchen-Paar“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/teilchen_antiteilchen_h444/`): trägt teilweise. Triplett bindet (Dirac-See −2α/r, C −α/r), Singulett abgestoßen; Leck in der Summe sichtbar (u₁ = u₂ Gleichtakt). Nachträglich: Tensor-Bilinear = Dipolfeld, Lesart Punktquelle κ = α passt nicht. Seed-Liste gleich. H441–H444 gehören in Runde v5-r20.

@@ -11,6 +11,11 @@ Runde v5-r18 ist das datierte Vorhersage-Register der nächsten Version v5.10.0 
 - Mit v5.10.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): Preprint 0.9.0, „One Object, Three Frames“ 1.6.0, QAM-Paper 1.3.0 (nur Werkzeugseite).
   [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r18_vorhersage_register_v5_10_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.10.0/README.md)
 
+### OP5: Ladung und Dipol getrennt: Trägt das Leck eine Kraft? (04.12.2026, Test H445/k675)
+
+Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Folgefrage des Autors nach H444. Ergebnis: Die Gordon-Zerlegung trennt den Strom exakt in Ladung und Dipol (Faktor e/(2m), g = 2). Die Ladung sieht den Chiralitätssprung nicht (reines Coulomb, kein Leck, keine Länge). Nur der Dipolteil sieht ihn; seine Bindung zweiter Ordnung ist abstoßend, im Mittel +3α²/(32m⁵r⁶) bei gleichen Massen (Niveauabstoßung vom Paarzweig). Die Länge 1,41 fm aus H443 entfällt; an ihre Stelle tritt r* = 2^{−1/3}α^{1/3}/m (Elektron etwa 59 fm). Die Strang-Lesart „Punktquelle mit κ = α“ ist abgelöst. Bilanz H436–H445: keine anziehende Leck-Kraft zwischen Teilchen positiver Energie. Seed-Liste gleich.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/ladung_dipol_h445/Ergebnis_H445.md)
+
 ### OP5: Bindet ein Teilchen-Antiteilchen-Paar über den Chiralitätssprung? (04.12.2026, Test H444/k674)
 
 Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Folgefrage des Autors nach H443. Ergebnis: Im Bild des Dirac-Sees und per Ladungskonjugation bindet das Paar nur im Triplett (−2α/r bzw. −α/r), im Singulett stößt es ab. Die Bindung kommt aus der ersten Ordnung, nicht aus dem Leck; dessen Bindung zweiter Ordnung bleibt abstoßend. Das Leck ist in der Summe beider Felder nicht unsichtbar: Die Energien der Partner schwanken im Gleichtakt. Nachträglich: Die Felder des Strangs kommen aus dem Tensor-Bilinear, also aus dem Dipolmoment, nicht aus der Ladung; deshalb Spin-Spin-Kopplung statt Coulomb, und die Lesart „Punktquelle mit κ = α“ aus H441 passt nicht dazu. Seed-Liste gleich.

@@ -10,6 +10,10 @@ Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, [
 Wörterbuch, S1 aus H125, Stromerhaltung beim Spalten des HC (seit H359 statt „Gewichte des HC“), N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
 wenn er aus den übrigen hergeleitet ist, Umbenennen zählt nicht. Quarks sind noch nicht enthalten. [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
 
+**H445 vom 04.12.2026 (OP5, Seed-Liste).** Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage: Welcher Teil des Feldes (Ladung oder Dipol) sieht den Chiralitätssprung, und trägt er
+eine Kraft? Nur der Dipol; seine Bindung ist abstoßend (∝ r⁻⁶), die Länge 1,41 fm aus H443 entfällt (neu α^{1/3}/m-Skala, Elektron etwa 59 fm). Bilanz H436–H445: keine anziehende
+Leck-Kraft zwischen Teilchen. OP5 offen (r56). Seed-Liste gleich.
+
 **H444 vom 04.12.2026 (OP5, Seed-Liste).** Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage: Bindet ein Teilchen-Antiteilchen-Paar über den Chiralitätssprung, und bleibt das
 Leck in der Summe unsichtbar? Bindung nur im Triplett (beide Lesarten), Leck in der Summe sichtbar (Gleichtakt). Nachträglich: Tensor-Bilinear = Dipolfeld, nicht Ladungsfeld; die
 Lesart Punktquelle mit κ = α trägt dafür nicht. OP5 offen (r56). Seed-Liste gleich.
