@@ -41,8 +41,38 @@ Der Thread, der den Scan ausführt, erweitert Werkzeug und Skill **ohne Rückfra
 | `markov` | `krypto_scan.py` (`markov`) | Information in Übergängen zwischen Hash-Fenstern | `def:markov-persistence-surface` |
 | `vernam` | `krypto_scan.py` (`report`) | Muster je Spalte, Deckung, Kompression, lineare Komplexität | `def:vernam-like-persistence-stream-heuristic` |
 | `chance` | `krypto_scan.py` (`chance`) | Versuchsfaktor, Poisson-Binomial | k235 |
+| `spektrum` | `methoden/spektrum.py`; reelle Folgen: `krypto_scan.py spektrum` | Periode als Spitze im Periodogramm (Fisher-g), auch ohne exakte Wiederholung | Feldsignale streng mathematisch, 04.12.2026 |
 | `laeufe` | `methoden/laeufe.py` | Klumpen oder erzwungener Wechsel (Wald–Wolfowitz) | erster Eintrag des Erweiterungspunkts, 04.12.2026 |
+
+## Grundlage der Methode `spektrum` (streng, ohne Messdaten)
+**Setzung.** Strom s_0 … s_{N−1} über dem Alphabet A; Indikatoren x_a(n) = [s_n = a]; DFT X_a(k) = Σ_n x_a(n) e^{−2πikn/N};
+Periodogramm S(k) = Σ_a |X_a(k)|²; zyklische Koinzidenzzahl C(d) = #{n : s_n = s_{(n+d) mod N}}.
+
+**Satz (diskreter Wiener–Chintschin, exakt).** S(k) = Σ_{d=0}^{N−1} C(d) e^{−2πikd/N}.
+*Beweis.* |X_a(k)|² = Σ_{n,n'} x_a(n) x_a(n') e^{−2πik(n−n')/N}. Mit d = n' − n mod N und Summe über a gilt
+Σ_a x_a(n) x_a(n+d) = [s_n = s_{n+d}], also Σ_a |X_a(k)|² = Σ_d e^{2πikd/N} C(d). Da C(d) = C(N−d), ist das gleich Σ_d C(d) e^{−2πikd/N}. ∎
+**Folgerungen.** S(0) = Σ_a n_a² = N²·IC·(N−1)/N + N trägt nur Häufigkeiten; Σ_k S(k) = N·C(0) = N² (Parseval).
+Friedman (Koinzidenz bei Verschiebung) und Spektrum (Leistung je Frequenz) sind also Fourier-Paare derselben Größe C(d);
+das Spektrum sieht eine Periode L auch dann, wenn N kein Vielfaches von L ist oder die Periode nicht ganzzahlig ist.
+Wolfram prüft die Identität symbolisch für alle Ströme N = 5 (3 Symbole) und N = 6 (2 Symbole).
+
+**Statistik.** g = max_k S(k) / Σ_k S(k) über k = 1 … m, m = ⌊(N−1)/2⌋ (ohne k = 0 und ohne Nyquist-Bin).
+**Exakte Nullverteilung (Fisher 1929).** Sind die Werte unabhängig und gaußverteilt, sind die S(k)/Σ S Dirichlet(1,…,1)-verteilt und
+P(G > x) = Σ_{j=1}^{⌊1/x⌋} (−1)^{j−1} C(m,j) (1 − jx)^{m−1}. Wolfram bestätigt m = 2 (4/5), m = 3 (24/25 als Integral über den Simplex)
+und m = 4 (Monte Carlo). Für reelle Feldsignale gibt `krypto_scan.py spektrum` diesen exakten p-Wert aus.
+Für Symbolströme sind die Indikatoren nicht gaußverteilt; dort zählt das Permutations-Nullmodell, Fisher-p ist nur Näherung.
+
+**Grenzen der Diskretisierung.**
+- *Abtasttheorem:* Frequenzen über k = N/2 (Perioden unter 2 Abtastschritten) erscheinen gespiegelt (Aliasing). Periode 2 liegt
+  genau im Nyquist-Bin und ist ausgeschlossen; sie findet Friedman (Test `test_grenze_nyquist`).
+- *Auflösung und Leckage:* Auflösung Δk = 1, also Periode N/k. Ist N/L nicht ganzzahlig, verteilt sich die Leistung auf Nachbar-Bins
+  (Leckage) und g sinkt; die Aussage bleibt gültig, wird aber konservativ.
+- *Quantisierung:* Symbolisieren (z. B. Quartile) ist nichtlinear und erzeugt Oberschwingungen k, 2k, 3k …; eine Spitze bei 2k ist dann
+  keine eigene Periode. Für Feldsignale die reelle Folge mit `spektrum` prüfen, nicht nur die Symbole.
+- *Stationarität:* Die Nullverteilung setzt gleich verteilte, unabhängige Werte voraus; Trends vorher entfernen (Mittelwert wird abgezogen).
+- *Mehrere Spitzen:* g prüft nur die größte; weitere Perioden mit neuer Vorab-Festlegung prüfen (Versuchsfaktor).
 
 ## Änderungslog
 - 04.12.2026: Grundwerkzeug (PR #677).
 - 04.12.2026: Erweiterungspunkt `methoden/`, Vertrag mit Nullmodell-Test in der CI, Bonferroni über Erweiterungen, erste Methode `laeufe`.
+- 04.12.2026: Methode `spektrum` (Periodogramm, Fisher-g, exakte Nullverteilung, Wiener–Chintschin), Befehl `spektrum` für reelle Feldsignale, CI mit numpy.

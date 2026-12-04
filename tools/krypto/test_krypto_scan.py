@@ -103,5 +103,63 @@ class TestErweiterungen(unittest.TestCase):
         self.assertIn("laeufe", rep["erweiterungen"])
 
 
+class TestSpektrum(unittest.TestCase):
+    """Spektral-Methode: exakte Identitäten, Fisher-Verteilung, Grenzen (METHODEN.md, Abschnitt spektrum)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sp = ks.load_methods()["spektrum"]
+
+    def test_wiener_chintschin_exakt(self):
+        import cmath
+        import math
+        s = k419_stream()[:84]
+        S = self.sp.periodogram(s)
+        C = self.sp.cyclic_coincidences(s)
+        n = len(s)
+        for k in range(n):
+            wk = sum(C[d] * cmath.exp(-2j * math.pi * k * d / n) for d in range(n))
+            self.assertAlmostEqual(S[k], wk.real, delta=1e-9)
+            self.assertAlmostEqual(0.0, wk.imag, delta=1e-9)
+        # k = 0: S(0) = sum n_a^2 (nur Häufigkeiten); Parseval: sum_k S(k) = N * C(0) = N^2
+        from collections import Counter
+        self.assertAlmostEqual(S[0], sum(v * v for v in Counter(s).values()), delta=1e-9)
+        self.assertAlmostEqual(sum(S), n * n, delta=1e-6)
+
+    def test_fisher_formel(self):
+        # Referenz Wolfram (krypto_gegenprobe_out.txt): m = 2: P(G > x) = 2(1-x) für x >= 1/2 ... allgemein siehe Formel
+        self.assertAlmostEqual(self.sp.fisher_g_pvalue(0.6, 2), 0.8, places=12)
+        self.assertAlmostEqual(self.sp.fisher_g_pvalue(0.4, 3), 3 * 0.6 ** 2 - 3 * 0.2 ** 2, places=12)
+        self.assertAlmostEqual(self.sp.fisher_g_pvalue(1 / 3, 3), 1.0, places=12)
+
+    def test_fisher_monte_carlo(self):
+        import random
+        r = random.Random(7)
+        n, x = 41, 0.2
+        m = (n - 1) // 2
+        hits = 0
+        trials = 600
+        for _ in range(trials):
+            g, _ = self.sp.fisher_g(self.sp.periodogram_numeric([r.gauss(0, 1) for _ in range(n)]))
+            hits += g > x
+        p = self.sp.fisher_g_pvalue(x, m)
+        self.assertLess(abs(hits / trials - p), 4 * (p * (1 - p) / trials) ** 0.5 + 0.01)
+
+    def test_feldsignal(self):
+        x = self.sp.feldsignal(n=420, perioden=(7.0,), amplituden=(1.0,), rauschen=1.0, seed=2)
+        g, k = self.sp.fisher_g(self.sp.periodogram_numeric(x))
+        self.assertEqual(k, 60)  # 420 / 7
+        self.assertLess(self.sp.fisher_g_pvalue(g, 209), 1e-6)
+        noise = self.sp.feldsignal(n=420, perioden=(), amplituden=(), rauschen=1.0, seed=2)
+        g0, _ = self.sp.fisher_g(self.sp.periodogram_numeric(noise))
+        self.assertGreater(self.sp.fisher_g_pvalue(g0, 209), 0.01)
+
+    def test_grenze_nyquist(self):
+        # Periode 2 liegt im Nyquist-Bin k = N/2 und ist ausgeschlossen; Friedman sieht sie.
+        s = list("01" * 60)
+        self.assertEqual(ks.friedman_scan(s, lmax=10)["fundamental"], 2)
+        self.assertAlmostEqual(self.sp.statistik(s), 0.0, places=9)
+
+
 if __name__ == "__main__":
     unittest.main()
