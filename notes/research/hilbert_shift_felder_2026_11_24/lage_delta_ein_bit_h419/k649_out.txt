@@ -1,0 +1,56 @@
+====================================================================================================
+H419 (k649): Lage und Vorzeichen von delta ein Bit?  (Vorab_H419.md)
+====================================================================================================
+
+T1 (Kontrolle): sigma*lambda = 2 l sin 6 delta, l = +1 (N), -1 (G); sigma*lambda = lambda der sigma=+1-Anpassung
+  delta = +pi/12: 2 sin 6 delta = +2.000000; (N) 1344 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 1.86e-30, loes-Mengen [(1,)] | (G) 336 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 1.86e-30, loes-Mengen [(-1,)]
+  delta = -pi/12: 2 sin 6 delta = -2.000000; (N) 1344 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 3.28e-30, loes-Mengen [(-1,)] | (G) 336 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 3.28e-30, loes-Mengen [(1,)]
+  delta = +pi/4: 2 sin 6 delta = -2.000000; (N) 1344 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 1.06e-30, loes-Mengen [(-1,)] | (G) 336 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 1.06e-30, loes-Mengen [(1,)]
+  delta = -pi/4: 2 sin 6 delta = +2.000000; (N) 1344 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 3.00e-30, loes-Mengen [(1,)] | (G) 336 Faelle: max|sigma*lambda - 2 l sin6d| = 0.00e+00, max|Rest^2 - cos^2 6d| = 3.00e-30, loes-Mengen [(-1,)]
+  Bild von L(n3), n3 = (n0 n1) n2, auf (N)-Faellen bei delta = +pi/12 (L voll = x -> n3 x): Lage des Bildes, sigma des Bildes, delta' des Bildes
+   1344 Faelle: Original Lage N sigma [1] -> Bild Lage G sigma [1] delta' (Grad, mod 180) [-75.0, -15.0, 45.0]  [Original delta = 15]
+
+T2: Welten (delta_e, delta_nu, s) x Varianten; Eingaben wie k525-Registerpunkt (phi, K, lam, a0, gemessene geladene Massen, dm31)
+  delta_e0 = pi/12 - phi = 0.2222220471; delta_nu0 = pi/6 - phi = 0.4840214349; START_D = 2.3166171495
+
+  Welt Var  s  d_start        d_gefunden     rho      | m_e[MeV] | m_mu[MeV] | m_tau[MeV] | m1[meV] | m2[meV] | m3[meV] | s12 | s13 | s23 | dCP[deg] | J
+  W0  V1  +1 +2.31661715 +2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.304045593 | 0.02179667261 | 0.4944875987 | 101.5106372 | 0.03254646998
+  W1  V1  +1 -2.31661715 -2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.3443437485 | 0.01012137072 | 0.5039890251 | 288.0384041 | -0.02249591362
+  W2  V1  -1 +2.31661715 +2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.3443437485 | 0.01012137072 | 0.5039890251 | 71.96159587 | 0.02249591362
+  W3  V1  -1 -2.31661715 -2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.304045593 | 0.02179667261 | 0.4944875987 | 258.4893628 | -0.03254646998
+  W0  V2  +1 +2.31661715 +2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.3359238696 | 0.02267212774 | 0.4937659992 | 80.73058339 | 0.03429600999
+  W1  V2  +1 -2.31661715 -2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.3135321944 | 0.008278449292 | 0.5054683613 | 255.9100553 | -0.02029985804
+  W2  V2  -1 +2.31661715 +2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.3135321944 | 0.008278449292 | 0.5054683613 | 104.0899447 | 0.02029985804
+  W3  V2  -1 -2.31661715 -2.31496493 0.99930038 | 0.51099895 | 105.6583755 | 1776.93 | 0.3789217952 | 8.80794018 | 50.11131191 | 0.3359238696 | 0.02267212774 | 0.4937659992 | 279.2694166 | -0.03429600999
+  (d_gefunden: Phase d der Cmat(rho, d); mod 2pi gelesen. d_W0 = +2.3149649282 )
+  d_gefunden(W1) + d_gefunden(W0) mod 2pi (V1): 0.000e+00 | W3 + W2 (V1): 0.000e+00 | W1 + W0 (V2): 0.000e+00 | W3 + W2 (V2): 0.000e+00
+
+  Gleichheitsmatrix (1 = alle 11 Groessen relativ gleich auf 1e-9; dCP kreisfoermig mod 360):  Zeilen/Spalten:
+                 W0V1      W1V1      W2V1      W3V1      W0V2      W1V2      W2V2      W3V2 conj(W0V1 conj(W1V1 conj(W2V1 conj(W3V1 conj(W0V2 conj(W1V2 conj(W2V2 conj(W3V2
+       W0V1         1         0         0         0         0         0         0         0         0         0         0         1         0         0         0         0
+       W1V1         0         1         0         0         0         0         0         0         0         0         1         0         0         0         0         0
+       W2V1         0         0         1         0         0         0         0         0         0         1         0         0         0         0         0         0
+       W3V1         0         0         0         1         0         0         0         0         1         0         0         0         0         0         0         0
+       W0V2         0         0         0         0         1         0         0         0         0         0         0         0         0         0         0         1
+       W1V2         0         0         0         0         0         1         0         0         0         0         0         0         0         0         1         0
+       W2V2         0         0         0         0         0         0         1         0         0         0         0         0         0         1         0         0
+       W3V2         0         0         0         0         0         0         0         1         0         0         0         0         1         0         0         0
+
+  W1 gegen W0, W2, W3 und konj(W0), konj(W2) (max. relative Abweichung):
+   W1 V1 | W0V1: verschieden (dev 1.69e+00) | W2V1: verschieden (dev 2.00e+00) | W3V1: verschieden (dev 5.36e-01) | conj(W0V1): verschieden (dev 5.36e-01) | conj(W2V1): GLEICH (dev 1.90e-14)
+   W1 V2 | W0V2: verschieden (dev 1.59e+00) | W2V2: verschieden (dev 2.00e+00) | W3V2: verschieden (dev 6.35e-01) | conj(W0V2): verschieden (dev 6.35e-01) | conj(W2V2): GLEICH (dev 2.05e-14)
+
+  Klassen (Gleichheit auf 1e-9) ueber alle 16 Eintraege (8 Welten/Varianten, 8 konjugiert):
+   {W0V1, conj(W3V1)}
+   {W1V1, conj(W2V1)}
+   {W2V1, conj(W1V1)}
+   {W3V1, conj(W0V1)}
+   {W0V2, conj(W3V2)}
+   {W1V2, conj(W2V2)}
+   {W2V2, conj(W1V2)}
+   {W3V2, conj(W0V2)}
+
+T3: Ist W1 (bzw. W3) die Konjugation von W0 (bzw. W2)?
+   V1: W1 = conj(W2)? True (dev 1.90e-14); W1 = conj(W0)? False; W3 = conj(W0)? True (dev 1.31e-14); W1 = W0? False
+   V2: W1 = conj(W2)? True (dev 2.05e-14); W1 = conj(W0)? False; W3 = conj(W0)? True (dev 1.36e-14); W1 = W0? False
+Ende k649.

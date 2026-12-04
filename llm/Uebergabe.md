@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H419 (k649) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H419** (Vorab `Vorab_H419.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/lage_delta_ein_bit_h419/`, `Ergebnis_H419.md`): widerlegt. Lage und Vorzeichen von δ sind getrennte Bits; nur der gemeinsame Wechsel ist die Konjugation (S6). Seed-Liste gleich.
+- **Weggabel bei Marc:** (1) Strang „vierte Richtung / Lage“ anhalten (Empfehlung); (2) Maß über die Landschaft (H417).
+- Zuletzt vergeben H419, k649; **nächste freie Nummern H420, k650**. H418 und H419 in die nächste Runde (v5-r17) aufnehmen.
+
 ## 04.12.2026 · H418 (k648) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H418** (Vorab `Vorab_H418.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierte_richtung_seed_h418/`, `Ergebnis_H418.md`): trägt teilweise. Vierte Komplement-Richtung existiert genau in Lage „keine Gerade“ (Assoziator ≠ 0); Multiplikation mit ihr schaltet die Lage um; Auswahl nur als Umbenennung von S4. Seed-Liste gleich.
