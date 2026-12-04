@@ -254,3 +254,7 @@ Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ und zwei unter „Kor
 Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, neunter Schritt): Grundlage zusätzlich die Companion-Runde v5-r14 (Graviton über dem Licht, Baum und Rand b = 0, H412, H413; Quellstand nach v5.9.0, ohne eigene DOI).
 06-geometry: ein Absatz „Kein Graviton über dem Licht (H412)“; 5.4/Tests: ein Absatz zu H413 und ein Satz zur Seed-Liste. Zusammenfassung um einen Satz ergänzt. Anhang D.1 um zwei Einträge unter „Neu“ ergänzt. Neuer Literatureintrag
 `layerv5r14`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
+
+Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, zehnter Schritt): Grundlage zusätzlich die Companion-Runde v5-r15 (S11 und Träger s, Stromerhaltung gegen Zählregel, Bilanz der Seed-Tests, H414, H415; Quellstand nach v5.9.0, ohne eigene DOI).
+5.4/Tests: drei Absätze (H414, H415, Bilanz seit H406) und ein Satz zur Seed-Liste. Zusammenfassung um einen Satz ergänzt. Anhang D.1 um zwei Einträge unter „Neu“ ergänzt. Neuer Literatureintrag
+`layerv5r15`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.

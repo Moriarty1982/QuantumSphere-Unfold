@@ -1,0 +1,194 @@
+\clearpage
+% ============================================================================
+\section*{v5-r15 Source-Only: \(\hat N\) Real Is the Choice of the Carrier \(s\), S10 Against S2, Balance of the Seed Tests (H414, H415)}
+\addcontentsline{toc}{section}{v5-r15 Source-Only: \(\hat N\) Real Is the Choice of the Carrier \(s\), S10 Against S2, Balance of the Seed Tests (H414, H415)}
+\label{sec:v5-r15-s11-carrier-s10-s2}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r14 left the seed list at \(7\) numbers, \(2\) bits, \(9\) structural settings and stated S11 with two roles.  On 4 December 2026 two further tests were run, each with an advance note committed before the computation.
+H414 asks whether S11 (``\(\hat N\) real'') follows from an antilinear symmetry of the stock that acts as the CP condition with \(G=\pm1\) on the neutral carrier; it is refuted.  H415 asks whether S10 (current conservation when splitting) and S2 (counting rule) are compatible and whether one follows from the other; it is refuted, the tension is now computed.
+H414 corrects two statements of its own advance note.  The layer closes with a balance of the seed tests H407 to H415.
+No new data enter; no row of the register moves; the seed list stays at \(7\) numbers, \(2\) bits, \(9\) settings; OP1 to OP5 stay open.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r15 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed:
+no row moves, no value moves.
+
+The notation and inputs of v5-r09 to v5-r14 are used throughout; the new inputs are fixed in the next block as (lii)--(liii).
+
+\subsection*{v5-r15 setting}
+\label{subsec:v5-r15-setting}
+
+\begin{enumerate}[leftmargin=2.8em]
+\item[(lii)] \emph{Carrier and CP condition (H414).}  S11: \(\hat N\) is built real (H173); S6: the flow of \(G\) is the time, \(i=\mathrm{sign}(c)\,R(e_8)\); the symmetries of the field equation are the four classes of H327 (all depend on \(C\) or on \(c\mapsto-c\)); CD\(_{\mathbb O}\) is the Cayley--Dickson involution of H8 (reflection \(x_4,\dots,x_7\)).  The carrier of the neutral field is the Albert carrier of k262 (\(z_k=s_k+iv_k\), \(v_k\) along \(\rho^ke_7\)); its group has \(24\) elements (R, M), the \(12\) odd ones act as \(z\mapsto A\bar z\).  The generalised CP condition is \(m=G\,m^*G^T\) in the position basis.  Two quantities named \(c\) are kept apart: in the sector families \(c\) is the charge mixing, family \(1+c\,e_7\) (H168--H170); in the field equation \(c\) is the flow rate in \(D_\theta+c\,G\) (H327, H404).
+\item[(liii)] \emph{Chain under S10 (H415).}  S2: the count of a split follows the fair chain, \(2x^{k+1}\) outcomes at step \(k\) (H356); S10: the current is conserved at every split; with strength \(m\) the weights of the two branches are \(a,b=(1\pm m)/2\) (H345); \(z\) is the difference of the two branch probabilities.  The stock names for M the strengths \(\beta_{\rm sym}\) (list of H356, H359 D) and \(m_M=2\beta/(1+\beta^2)=0.8440405\) (H324, H343, H345); for the core \(\tanh(3\,\mathrm{artanh}\,m_M)\).  The family \(w(\eta)\) of H359 interpolates the weights with a parameter \(s\); \(s=0\) gives the weights \(\tfrac12\), \(s=1\) the current-conserving weights.
+\end{enumerate}
+
+\subsection*{v5-r15 strand S11: no antilinear symmetry gives \(G=\pm1\) (H414)}
+\label{subsec:v5-r15-strand-1}
+
+\paragraph{Theoremlet v5-r15.1 (H414, k642 in Python, k642b in Wolfram; catalogue \texttt{k642\_\allowbreak katalog.md}; advance note ea3aa24).  Refuted.}
+No antilinear symmetry of the stock acts on the neutral carrier under S6 as the CP condition with \(G=\pm1\).  The Cayley--Dickson involution of H8 is a symmetry of the field equation, but it is antilinear only with respect to \(L(e_7)\), not under S6 (and not under S8, which binds \(i\) to \(R(e_8)\)).  Another compatible map of the stock gives \(G'=1\) in the \(\mathbb Z_3\) basis and thereby other measured quantities.  S11 stays; after the fact it is equivalent to the choice of the carrier \(s\) of k262.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Fixed points (not blind, exact).  The real solution of \(\hat N\) is the fixed point of \(m\mapsto G\,m^*G^T\) for \(G=+1\) and for \(G=-1\); both give the same \(4\)-dimensional space.  At \(\delta=\pi/6-\varphi\): \(\sin^2\theta_{13}=0.014263\), \(\sin^2\theta_{12}=0.323687\), \(\sin^2\theta_{23}=0.5\), \(\sin\delta_{CP}=\pm1\); the Majorana invariants vanish.  The sign of \(\sin\delta_{CP}\) (sign of \(b\)) is not fixed by \(G=1\).  Only a common phase \(G=e^{i\alpha}\mathbb 1\) is neutral for the measured quantities (Jacobi matrix and a grid of \(24^3\) points); single phases change \(\theta_{23}\) and the Majorana invariants.
+\item[(K1,K2)] Symmetries of the field equation (blind).
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+map & symmetry & \(c'/c\) & under S6 & w.r.t.\ \(L(e_7)\)\\
+\midrule
+reflection of all coordinates & yes & \(-1\) & antilinear & linear\\
+\(C\) (\(\ell=e_8\); \(x_8\mapsto-x_8\)) & yes & \(-1\) & linear & linear\\
+\(C\) with \(x_0,\dots,x_7\) reflected & yes & \(+1\) & antilinear & linear\\
+CD\(_{\mathbb O}\) (H8) & yes & \(+1\) & linear & antilinear\\
+\(K_0\), \(C\cdot K_0\) & no (residue \(8\)) & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Cayley--Dickson involution on \(\mathbb S\) is the map \(C\) of H327, no further symmetry.  CD\(_{\mathbb O}\) is a spatial reflection at fixed \(c\) and fixed unit \(R(e_8)\).  The row for the reflection of all coordinates is written, not computed separately; its antilinearity comes only from the label of S6.
+\item[(K3)] Uniqueness (blind).  Field level: all \(2688\) automorphisms of \(\mathbb S\) from signed permutations (\(1344\) of \(\mathbb O\), each with and without \(C\)) are symmetries; products with \(K_0\) are not; exactly four classes as in H327.  Carrier level: the \(12\) odd elements of the group of k262 act as \(z\mapsto A\bar z\), every \(A\) a reflection with \(\det=-1\); \(-1\) does not occur, \(+1\) only for the identity.  With linear \(A\)-invariance, Brannen roots and equal diagonal at \(\delta=\pi/6-\varphi\): \(G=\pm1\) and \(G=A\) of \(\hat N\) (R\#21) give the same set of \(7\) measurement vectors (it contains the real solution and branches with another sign pattern of the eigenvalues, \(\sin^2\theta_{13}\) up to \(0.15\)); \(G=A\) of R\#23 is \(G'=1\) in the \(\mathbb Z_3\) basis and gives \(\sin\delta_{CP}=0\) with \(\sin^2\theta_{23}\) between \(0.02\) and \(0.98\); the other odd elements have no solution (residue \(\ge0.61\)).  \(\Theta=A\bar z\) together with linear \(A\)-invariance forces a real \(m\); the carrier of k262 does not offer both, since \(A\) acts antilinearly on \(z\) and linearly on \(s\): the form becomes real exactly when the neutral field lives on \(s\).  \(K\circ S_0\) (k256) is linear, a real Householder reflection about \((2,-1,-1)/\sqrt6\), and no \(G=\pm1\).
+\item[(K4)] Neutrality (blind).  \(C\circ K\) (\(C\) with conjugation of the outer \(i\)) commutes exactly with \(Q=Q^L_{+e_8}\) and maps \(q=0\) to \(q=0\); \(C\) alone and the reflection of all coordinates with \(K\) map \(q=0\) to \(q=1\); CD\(_{\mathbb O}\circ K\) does not commute with \(Q\).  The field equation does not choose between \(Z\) and \(Z\circ K\).  At flow rate \(c=0\) every candidate is exact; at \(c=1\) only the maps with \(c'=c\) stay exact.
+\item[(R1)] Branch (blind).  With signed Brannen roots only \(\pi/6-\varphi\) has real solutions, exactly two (\(b=\pm0.18714\), \(\sin\delta_{CP}=\pm1\)); at \(\pi/6+\varphi\) there is none (residue \(5.4\cdot10^{-2}\)).  With absolute values of the roots (singular values) there are real solutions at \(\pi/6+\varphi\) as well, with another sign pattern.  R1 follows from R2 only together with the signs of the roots; in the Takagi language these signs are phases, a further input.
+\item[(B)] Catalogue (blind).  Antilinear maps in the stock: \(C\) and the symmetries of H327 (derived symmetries); CD\(_{\mathbb O}\) of H8 (structure, as CP a reading); \(K\circ S_0\) (k256, structure); \(J_B=i\bar z\) (H385, frame exchange); time reversal under S6 (H404); charge conjugation (H168, H169, a reading).  The carrier of the neutral field (\(s\) or \(z\)) is open in the stock (k262, ``whether the algebra fixes the carrier'').
+\end{enumerate}
+Verdict by the advance criterion: both conditions for ``refuted'' hold (under S6 the antilinear maps give \(G\neq\pm1\) on the carrier; CD\(_{\mathbb O}\) is linear under S6 and no other map takes its place).  ``Partly holds'' does not apply: the reading H8 needs the complex structure \(L(e_7)\), which contradicts S6 and S8; the reading ``carrier \(s\)'' forces the real form but is only another name for S11; and R\#23 gives other measured quantities.
+\emph{Derived:} the antilinearity of all symmetries of the field equation depends on \(C\) or on \(c\mapsto-c\) (four classes); under S6 CD\(_{\mathbb O}\) is linear and no odd element of the carrier group acts as \(G=\pm1\); only a common phase is neutral.
+\emph{Set (stays):} S11.
+\emph{After the fact:} S11 has three equivalent forms: ``\(\hat N\) real''; carrier \(s\) (k262, reading B); CP with \(G=\pm1\) in the position basis.  The branch role R1 follows from the form only with the signs of the Brannen roots.  \(C\circ K\) keeps the neutrality without the reading \(c=0\) (K4), but the field equation does not choose between \(Z\) and \(Z\circ K\).
+\emph{Balance S11 (H413, H414).}  H413: two roles, branch (\(\Leftrightarrow\sigma_{\rm Re}=\sigma_{\rm Im}\)) and form (\(\Leftrightarrow G=1\)), none follows from S3.  H414: no antilinear symmetry of the stock gives \(G=\pm1\) under S6.  The choice has moved from ``\(\hat N\) real'' via ``CP with \(G=1\)'' to the question of k262 whether the neutral field lives on the real part \(s\).  Nothing is derived; every form is a renaming.  Strand S11 halted (decision of the author, 4 December 2026).  An attack would only make sense through a reason why the neutral field has no component along the charge directions \(\rho^ke_7\) (k262, ``Majorana is uncharged''), a question of its own.
+Limits: the Albert carrier of k262 was used; on \(\mathbb S\) alone the three copy directions span only a plane; the assignment to the triplet of H8 is not in the stock, only the group \((T,A)\) was compared; which element (R, reflection) belongs to \(C\) is not unique, all four are listed; ``antilinear under S6'' is operationalised (\(i'=\mathrm{sign}(c')R(e_8)\) against the carried unit); solution sets and ranges are numerical (optimiser with random starts); the script was corrected twice after the first run (optimiser \texttt{trf}; mode with the signs of the roots), the second run is stored; the catalogue is targeted.
+Seed list: unchanged (\(7\), \(2\), \(9\)); S11 stated more precisely (three equivalent forms).
+
+\subsection*{v5-r15 strand S10 against S2 (H415)}
+\label{subsec:v5-r15-strand-2}
+
+\paragraph{Theoremlet v5-r15.2 (H415, k643 in Python, k643b in Wolfram, k643c in Qiskit; catalogue \texttt{k643\_\allowbreak katalog.md}; advance note 81ddadc).  Refuted.}
+S10 and S2 are incompatible except at strength \(m=0\), and neither follows from the other.  The stock uses for M only \(m\neq0\) (\(\beta_{\rm sym}\) or \(m_M\)), where the current-conserving chain does not close.  A rule that separates the count (fair) from the measurement (current-conserving) is not in the stock.  Both entries stay; the tension is now computed.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Exact (not blind).  The mixture of H345 gives for \(k+1\) equal outcomes \(a^{k+1}+b^{k+1}\) with \(a,b=(1\pm m)/2\).  The sum over \(k\ge1\) is \(4/(1-m^2)-3\), so sum \(-1=4m^2/(1-m^2)\), zero only at \(m=0\) (as in H356).  The Bayes update of \(z\) under S10 gives exactly the mixture in all \(126\) histories with \(n\le6\).  Under S10 the drift \(E[z']-z\) vanishes at every node; with fair weights it is \(-m^2z(z^2-1)/((mz)^2-1)\neq0\).
+\item[(K1)] Count chain from S10 (blind).  The sum is \(1.167\) at \(m=0.2\), \(2.729\) at \(\beta_{\rm sym}\), \(10.91\) at \(m_M\), \(1652\) at the core.  Normalised, the distance to the Casimir distribution (total variation) is larger than for the fair chain (\(0.0492\)) at every \(m>0\) of the catalogue; at \(\beta_{\rm sym}\) it is \(0.378\), the distance to the smooth chain \(0.337\).  The distribution is not geometric.  Determined backwards, not counted: the first term meets the Casimir \(p_1\) at \(m=0.3136\), a strength that is not in the stock.
+\item[(K2)] Closure forces \(m\) (blind).  The chain closes only at \(m=0\).  For the count of M the stock has no strength there; \(m=0\) occurs only as the first kick from the real field (H324).
+\item[(K3)] Does one follow from the other? (blind).  In the family \(w(\eta)\) of H359 the sum rises monotonically with \(s\); sum \(=1\) at \(\mu\neq0\) exists only at \(s=0\) (weights \(\tfrac12\)), not at \(s=1\) (S10).  The drift has exactly one zero in \(2000\) random states, \(s=1\).  ``Sum \(=1\), two outcomes'' with the conservation laws of the field equation (H359 B, \(\tfrac12:\tfrac12\)) leads to \(s=0\), not to S10.  Conversely S10 fixes \(s=1\), which gives \(a^{k+1}+b^{k+1}\), a sum of two geometric sequences; the form \(2x^{k+1}\) of S2 exists only at \(m=0\).  The factor \(2\) (two outcomes) comes from the two steps \(\pm\sigma\) of the field equation, not from S10.
+\item[(K4)] Other current-conserving readings (blind, versions fixed in the catalogue).  (i) Weights from \(\langle z\rangle\): \(\langle z\rangle\) is \(0\) at every step, so the weights are \(\tfrac12\); the chain closes for every \(m\) and is the fair chain; but the current is conserved only on average over all branches, not at every node (drift \(-0.085\) at \(\beta_{\rm sym}\)); S10 does not act here.  (ii) Change of current: \(P(T=2r+2)=2\,C_r(ab)^{r+1}\), total mass \(1-m\); closes only at \(m=0\), and there very slowly because of the long tail; at \(m_M\) the distance to the smooth chain is \(0.422\), to Casimir \(0.373\).  (iii) Norm of the branch: identical with K1, no chain of its own.
+\item[(B)] Catalogue (blind).  For M the stock names two strengths, \(\beta_{\rm sym}\) (list of H356, H359 D) and \(m_M=0.8440405\) (H324, H343, H345); for the core \(\tanh(3\,\mathrm{artanh}\,m_M)\) is added.  A rule when S10 and when S2 holds stands nowhere; the tension is only named (H359 addendum; H356: no rule that gives M such a chain).
+\item[(Qiskit)] Cross-check (k643c).  The chain of K1 as a circuit with state-dependent rotations, \(k=1\dots6\), confirms the courses to \(7\cdot10^{-16}\); at \(m=0\) it meets H356 (\(2^{-k}\)).
+\end{enumerate}
+Verdict by the advance criterion: both conditions for ``refuted'' hold (for every strength \(m\neq0\) used in the stock the S10 chain does not close, and of the readings of K4 only (i) closes, where S10 does not act; a separation of the ranges does not follow from the stock).  ``Partly holds'' does not apply: the factor \(2\) per spin does not come from S10 but from the two steps of the field equation; the geometric form exists only at \(m=0\), where S10 is empty.
+\emph{Derived:} under S10 the chain from the real field is exactly the mixture of H345 (Bayes \(=\) mixture); it closes exactly at \(m=0\); the conservation laws of the field equation together with closure choose \(s=0\) (fair weights), S10 chooses \(s=1\): two different points of one family.
+\emph{Set (stays):} S2 and S10, both unchanged.
+\emph{After the fact:} the only computed reading under which both hold at once is K4 (i): the count sees the ensemble of all branches (weights from \(\langle z\rangle=0\), fair chain), the measurement sees the single branch (S10).  That would be a new rule ``count before the branch, measurement in the branch''; it is not in the stock and is not adopted; it would raise the seed list by one entry if it were needed.
+Limits: K4 (ii) and (iii) are versions fixed in the catalogue (``fixing of the readings''), other versions are not tested; in K3 the sum was scanned only for \(s\in(0.01,3]\) with at most \(200\,000\) terms and the drift only for \(s\le6\); K2 reports three grid points with \(|\mathrm{sum}-1|<10^{-9}\), these have \(m\lesssim3\cdot10^{-5}\) and are no second zero; the catalogue is targeted (not read among others: the register JSON, the round texts, H316 and H386).
+Seed list: unchanged (\(7\), \(2\), \(9\)); S2 and S10 stay.
+
+\subsection*{v5-r15 balance of the seed tests after H406 (H407--H415)}
+\label{subsec:v5-r15-balance}
+
+\paragraph{Theoremlet v5-r15.3 (balance, no test of its own).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] H404 to H406: the seed list fell from \(11\) to \(9\) settings (v5-r12).
+\item[(b)] H407 to H411 (CT-003): CT-003 was reduced to one bit; the list stayed (v5-r13).
+\item[(c)] H412, H413: H412 is no seed test (gravitation is not in the list); H413 refuted, S11 stated with two roles (v5-r14).
+\item[(d)] H414 (S11): refuted; S11 only renamed (branch, CP with \(G=1\), carrier \(s\)).
+\item[(e)] H415 (S10, S2): refuted; tension computed.
+\item[(f)] Pattern: the last attacks on the seed list (H413 to H415) found only renamings or tensions.  The remaining settings are independent of each other as far as the stock fixes them today.
+\end{enumerate}
+Seed list after the balance: \(7\) numbers, \(2\) bits, \(9\) structural settings; since H406 no entry has fallen.
+
+\subsection*{v5-r15 corrections}
+\label{subsec:v5-r15-corrections}
+
+\paragraph{Theoremlet v5-r15.4 (corrections of the advance note of H414).}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Advance note H414, starting position and advance analysis.}  Not every symmetry of H327 with \(c\mapsto-c\) is antilinear under S6.  Antilinear are the ``reflection of all coordinates'' and ``\(C\) with \(c\) fixed''.  ``\(C\) with \(x_8\mapsto-x_8\) and \(c\mapsto-c\)'' is linear under S6; it is antilinear only with respect to a fixed unit \(R(e_8)\).
+\item[(b)] \emph{Advance note H414, K4.}  The advance note equates the \(c\) of the sectors with the \(c\) of the field equation.  These are two quantities: in the \(\mathrm{Re}\)/\(\mathrm{Im}\) sectors \(c\) is the charge mixing, family \(1+c\,e_7\) (H168--H170); in the field equation \(c\) is the flow rate in \(D_\theta+c\,G\) (H327, H404).  An equation of the two does not stand in the stock read.  ``Unbroken at \(c=0\)'' concerns the flow rate, not the sector.
+\end{enumerate}
+The verdict of H414 does not depend on (a) and (b): K3 was computed with the group of the carrier, and K4 with both readings of \(c\) kept apart.
+
+\subsection*{v5-r15 derived, set, after the fact}
+\label{subsec:v5-r15-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & derived (exact or computed) & set & after the fact / not blind\\
+\midrule
+\endhead
+H414 & antilinearity of the symmetries depends on \(C\) or \(c\mapsto-c\) (four classes); under S6 CD\(_{\mathbb O}\) is linear and no odd element of the carrier group is \(G=\pm1\); only a common phase is neutral & S11 stays & S11 \(\Leftrightarrow\) carrier \(s\) (k262) \(\Leftrightarrow\) CP with \(G=\pm1\); \(C\circ K\) keeps \(q=0\)\\
+H415 & S10 chain \(=\) mixture of H345, closes only at \(m=0\); closure with the conservation laws gives \(s=0\), S10 gives \(s=1\); factor \(2\) from the two steps \(\pm\sigma\) & S2 and S10 stay & only the rule ``count before the branch, measurement in the branch'' (K4 (i)) reconciles both; not adopted\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r15 frames}
+\label{subsec:v5-r15-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+carrier \(s\) or \(z\), CP condition \(G\), symmetries of the field equation (H414) & internal algebra of the neutral field; the maps \(z\mapsto i\bar z\) (\(J_B\)) and time reversal are maps of the frames, not identified with CP & none across frames; the mixing angles are read in M as in v5.9.0; \(z\mapsto iz\) is not a time reversal (r51, r81)\\
+count chain, strengths \(\beta_{\rm sym}\), \(m_M\), core (H415) & counting in M (H343, H345); the strengths are those of M & only within M; no assignment to R, T, P\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r15 register entries}
+\label{subsec:v5-r15-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r15\\
+\midrule
+register of v5.9.0 (v5-r05) & unchanged; no row and no value moves\\
+seed list & \(7\) numbers, \(2\) bits, \(9\) settings, unchanged; since H406 no entry has fallen\\
+S11 & stays; three equivalent forms (\(\hat N\) real, carrier \(s\), CP with \(G=\pm1\)); strand halted\\
+S2, S10 & stay; incompatible except at \(m=0\); only the rule ``count before the branch, measurement in the branch'' would reconcile them, not adopted\\
+H414, H415 & refuted\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r15 notes}
+\label{subsec:v5-r15-notes}
+
+{\raggedright
+Two folders: \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak s11\_\allowbreak cp\_\allowbreak g1\_\allowbreak h414/} (k642) and
+\texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/\allowbreak s10\_\allowbreak s2\_\allowbreak kette\_\allowbreak h415/} (k643).
+Each folder holds the advance note, the catalogue, the result note, the script with its output (\texttt{k6NN\_out.txt}) and the Wolfram cross-check with its output (\texttt{k6NNb\_out.txt}); H415 holds in addition the Qiskit check \texttt{k643c\_\allowbreak qiskit.py} with its output; the advance notes were committed before the computations (H414 ea3aa24, H415 81ddadc).
+Tools: Python as the main computation and Wolfram Language as the independent cross-check with the actual evaluator output kept (return value zero; only evaluator warnings, \texttt{Symbol::undefined2} and \texttt{General::messages}); Python and Wolfram agree in all common quantities; Python only: the search over \(5376\) maps, the group of k262 on the carrier, the H8 triplet, the charge operators and the solution sets in H414, the distances, the drift scan and the table of K4 (ii) in H415.  In H414 the Wolfram run \(1\) had a faulty fixed-point call; run \(2\) corrects it, both runs are in the file; the comparison with \(K_0\) stayed unevaluated.  Qiskit is used in H415 only for the chain of K1 (circuit with state-dependent rotations); in H414 it was not used.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r15\_\allowbreak traeger\_\allowbreak kette/}.
+\par}
+
+\subsection*{v5-r15 ledger and guard update}
+\label{subsec:v5-r15-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r15}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, in H415 also in Qiskit; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r15,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r15}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
