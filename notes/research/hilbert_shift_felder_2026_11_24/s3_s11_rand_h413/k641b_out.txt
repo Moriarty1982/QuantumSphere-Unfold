@@ -1,0 +1,23 @@
+Lauf ueber den Wolfram-Language-Evaluator (Cloud-Kern; wolframscript lokal nicht vorhanden), 04.12.2026. Unten die Print-Ausgaben wörtlich (Zeilenumbrüche der Bruch-Darstellung wie vom Kern geliefert).
+WARNUNG (getrennt vom Ergebnis): Symbol::undefined2: Warning: Global symbols "Nh, T, Ue, W, V, P, A, Mt, M ..." are undefined. (Hinweis des Kerns zu globalen Symbolen in Modulen; kein Rechenfehler erkennbar.) Am Ende General::messages: Messages were generated which may indicate errors.
+RUECKGABEWERT: Out[1]= {"fertig"} (im Skript-Datei-Fassung entfaellt die letzte Zeile).
+
+H413 k641b Gegenprobe (Wolfram)
+A1 b2c - Cos[d]Cos[d+Pi/3] = 0
+A1 Wurzeln bei Pi/6 exakt: {1 + Sqrt[3/2], 1 - Sqrt[3/2], 1}; b2c[Pi/6] = 0
+A1 Nullstellen von b2c in [0,Pi/3]: {{d -> Pi/6}}
+A1 b2c Pi/6 -+ x (x=0.0395773407): 0.035022 -0.0334564
+A2 d->-d, d->d+2Pi/3 erhalten Spektrum; d->d+Pi/3 gibt r->2-r: {True, True, True}
+A2 Spiegelung um Baum Pi/6: Spektrum gleich? False; um Pi/12: False
+A3 Versatz unter eps: o' = eps o: x ; Z2 Re: x ; Z2 Im: Pi/6 + x
+K2 reelle Loesung: Eigenwerte {-0.1958076966, 0.9440437987, 2.251763898} ; b2 = 0.03502197635 ; b2 geschlossen 0.03502197635
+K2 reelle Loesung (s13, s12, s23): {0.014263042, 0.32368705, 0.50000000} ; geschlossen s13 = Sin[phi]^2/3 mit tan 2phi = 0.44264338
+K2 Familie: M symmetrisch True, A-invariant True, Singulaerwerte {2.25176, 0.944044, 0.195808} gegen {0.19580770, 0.94404380, 2.2517639}
+K2 Beobachtung (s13,s12,s23) fuer 5 Parameterpunkte der Familie (ohne |f|=|d|): {{{0.320177, 0.0193528, 0.5}, {0.320177, 0.0193528, 0.316816}, {0.320177, 0.0193528, 0.287357}}, {{0.194995, 0.171848, 0.5}, {0.194995, 0.171848, 0.108526}, {0.194995, 0.171848, 0.0455711}}}
+K2 Punkte mit |f|=|d| (th, eta, erfuellt, {s13,s12,s23}): 
+{1.2, 0, True, {0.0437677, 0.302819, 0.5}}
+{1.2, 2.2, True, {0.0437677, 0.302819, 0.266847}}
+K3 V' / Cos[d+Pi/3] = -2 (Sqrt[3] Cos[d] + Sin[d]) ; b2c / Cos[d+Pi/3] = Cos[d] ; V - (2Cos[d+Pi/3]^2-1) = 0
+K3 Stationaritaet V' = 0 auf [0,Pi/3]: {{d -> Pi/6}}; b2=0: {{d -> Pi/6}}
+K3 e_Re(phi) LO: Minimum auf [0,Pi/3] bei {-1.0852, {ph -> 0.523599}} ; Pi/6 = 0.523599 ; e_Re(0) = -1. ; b2 bei delta=Pi/6-Pi/6=0: 1/2 ; b2 bei phi=0 (delta=Pi/6): 0
+K3 K-Abhaengigkeit: b2 = -(a^2/2) o_p o_q, Nullstelle r=1 <=> Cos[d+2Pi k/3]=0, K-frei: {{d -> Pi/6}}

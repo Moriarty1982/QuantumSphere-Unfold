@@ -1,0 +1,228 @@
+==============================================================================================================
+H413 (k641)  S3 und S11 am Rand b = 0.  Test A (exakt/numerisch), C (K1, K2, K3), D (Tabelle)
+==============================================================================================================
+phi0 = x = 0.0395773407; Baeume: Re pi/6 = 0.5235987756, Im pi/12 = 0.2617993878
+Kontrolle A-Invarianz der Form {{f,b,c},{b,d,-b},{c,-b,f}}: True
+Kontrolle k262b: Ue^dagger Ue^* = Vertauschung der Zeilen 2,3 (ZZ3-Basis) -> [[1.0, -0.0, -0.0], [-0.0, 0.0, 1.0], [-0.0, 1.0, 0.0]]
+
+==============================================================================================================
+TEIL A (nicht blind): b^2(delta), Bereiche, Symmetrien, Verhalten des gemeinsamen Versatzes
+==============================================================================================================
+A1  b^2 geschlossen = b^2 aus Bau (sortiert nach |r|) auf [0, pi/3]: max Abweichung 9.99e-16
+    b^2 >= 0 auf [0.000000, 0.523599] (pi/6 = 0.523599); b^2(pi/6) = 9.615e-17; b^2(0) = 0.500000
+    b^2(pi/6 - x) = +0.035022;  b^2(pi/6 + x) = -0.033456;  b^2(pi/12 - x) = +0.289536
+    Anteil des Kreises mit b^2 >= 0: geschlossene Form 0.6667; Bau nach |r| sortiert 0.5000
+    Faktorisierung (K-frei): b^2 = -(a^2/2) o_p o_q mit o = cos(delta + 2 pi k/3) der beiden nicht-kleinsten |r|; fuer K = 2/3 (a^2 = 2) b^2 = cos(d) cos(d + pi/3)
+    Pruefung cos(d) cos(d+pi/3) = b2_closed: max Abweichung 3.89e-16
+    b^2 = 0 genau dann, wenn eine der beiden groesseren Wurzeln gleich dem Mittel 1 ist: r(pi/6) = [2.2247448714, -0.2247448714, 1.0]
+
+A2  Symmetrien der Brannen-Form (Spektrum je Sektor); N vor Sort
+    delta -> eps*delta + 2 pi k/3 (eps = +-1, k = 0,1,2; 6 Elemente, Gruppe D3) erhaelt das Spektrum: True
+    delta -> pi/3 - delta (Z2, Gegenphase aus H245): Wurzeln r -> 2 - r (Spektrum NICHT erhalten): True
+    Spiegelung um den Baum Re pi/6: delta -> 2T - delta bildet T - x auf T + x ab; Spektrum gleich (N vor Sort): False; liegt 2T in (2 pi/3) Z (dann Element von D3)? False
+    Spiegelung um den Baum Im pi/12: delta -> 2T - delta bildet T - x auf T + x ab; Spektrum gleich (N vor Sort): False; liegt 2T in (2 pi/3) Z (dann Element von D3)? False
+
+A3  Gemeinsamer Versatz unter D3 x D3 (Elemente je Sektor eigene Darstellung): Versatz o_S = x_S - g_S(Baum_S)
+    unter g: x -> eps x + 2 pi k/3 gilt o' = eps * o. Gemeinsam bleibt er nur, wenn eps_Re = eps_Im.
+    eps_Re = -1, eps_Im = -1: o_Re = +0.0395773, o_Im = +0.0395773; gemeinsam: True
+    eps_Re = -1, eps_Im = +1: o_Re = +0.0395773, o_Im = -0.0395773; gemeinsam: False
+    eps_Re = +1, eps_Im = -1: o_Re = -0.0395773, o_Im = +0.0395773; gemeinsam: False
+    eps_Re = +1, eps_Im = +1: o_Re = -0.0395773, o_Im = -0.0395773; gemeinsam: True
+    von 36 Elementen von D3 x D3 erhalten den gemeinsamen Versatz: 18 (Anteil 0.500); das ist die diagonale Untergruppe eps_Re = eps_Im
+    Z2 (delta -> pi/3 - delta) auf beide Sektoren: Re-Versatz +0.0395773 (= +x), Im-Versatz +0.5631761 (= pi/6 + x, Baum Im ist kein Fixpunkt); gemeinsam: False
+
+==============================================================================================================
+TEIL C, K1 (blind): Waehlt 'vorzeichenbehafteter gemeinsamer Versatz + Positivitaet im Im-Sektor' OHNE b^2 >= 0 den Re-Datenzweig?
+==============================================================================================================
+K1-a  (Definition der Vorab-Notiz): x_S = Baum_S' + phi mit Baum_S' = eps_S * Baum_S + 2 pi k_S/3 (Darstellung des Baums je Sektor), phi in +-[0,01; 0,06] (52 Werte)
+      Spalten: eps_Re eps_Im | phi-Vorzeichen, das die Im-Positivitaet (alle Wurzeln >= 0) zulaesst | Re-Datenzweig (gefaltet pi/6 - |phi|) fuer alle zulaessigen phi
+      eps_Re = -1, eps_Im = -1 | phi-Vorzeichen [1] | Re-Datenzweig: True | (alle 9 k-Kombinationen gleich: True)
+      eps_Re = -1, eps_Im = +1 | phi-Vorzeichen [-1] | Re-Datenzweig: False | (alle 9 k-Kombinationen gleich: True)
+      eps_Re = +1, eps_Im = -1 | phi-Vorzeichen [1] | Re-Datenzweig: False | (alle 9 k-Kombinationen gleich: True)
+      eps_Re = +1, eps_Im = +1 | phi-Vorzeichen [-1] | Re-Datenzweig: True | (alle 9 k-Kombinationen gleich: True)
+      Von 36 Darstellungswahlen (eps, k je Sektor) waehlt K1-a den Re-Datenzweig bei 18: Anteil 0.5000; es sind genau die mit eps_Re = eps_Im: True
+      Vorzeichen von phi, das die Im-Positivitaet erzwingt, je eps_Im: { -1: [1], +1: [-1] }  -> 'phi > 0' ist darstellungsabhaengig
+      Kontrolle: wo K1-a den Datenzweig waehlt, ist b^2 >= 0 (b2 aus dem Bau, D3-invariant) erfuellt: True
+      Regel sigma_Re = sigma_Im (H378), beide Sektoren in derselben Darstellung eps gelesen (eps = +-1, 26 Werte phi): Re-Zweig 'unten' pi/6 - |phi| erfuellt 52/52, 'oben' pi/6 + |phi| erfuellt 0/52
+      Gleiche Darstellung in beiden Sektoren = eps_Re = eps_Im: das ist dieselbe Bedingung, die K1-a oben als einzige durchlaesst. K1-a und die H378-Regel sind in dieser Lesart dieselbe Gleichsetzung der Orientierungen.
+
+K1-b  (Lesart des Bestands, H221/H245/k490): gemeinsame Drehung des Feldwinkels d -> d + phi in BEIDEN Potentialen (vorzeichenbehaftet, sektoruebergreifend im Feldwinkel).
+      V_Re(d) = cos 2(d - phi) (+ q cos 3d, q -> 0-), V_Im(d) = -cos 2(d - pi/4 - phi). Je Sektor zwei gleich tiefe Minima (Z2-Etikett z = 0, 1):
+      Kontrolle: alle vier Minima haben V = -1: True
+      phi = +0.0300:
+        Im z=0: d = 0.8154 -> delta = 0.8154, kleinste Wurzel -0.3764, b^2 -0.1972
+        Im z=1: d = 3.9570 -> delta = 0.2318, kleinste Wurzel +0.0304, b^2 +0.2800
+        Re z=0: d = 1.6008 -> delta = 0.4936, kleinste Wurzel -0.2030, b^2 +0.0264
+        Re z=1: d = 4.7424 -> delta = 0.5536, kleinste Wurzel -0.2454, b^2 -0.0255
+      phi = -0.0300:
+        Im z=0: d = 0.7554 -> delta = 0.7554, kleinste Wurzel -0.3544, b^2 -0.1672
+        Im z=1: d = 3.8970 -> delta = 0.2918, kleinste Wurzel -0.0295, b^2 +0.2200
+        Re z=0: d = 1.5408 -> delta = 0.5536, kleinste Wurzel -0.2454, b^2 -0.0255
+        Re z=1: d = 4.6824 -> delta = 0.4936, kleinste Wurzel -0.2030, b^2 +0.0264
+      phi = +0.0396:
+        Im z=0: d = 0.8250 -> delta = 0.8250, kleinste Wurzel -0.3794, b^2 -0.2014
+        Im z=1: d = 3.9666 -> delta = 0.2222, kleinste Wurzel +0.0404, b^2 +0.2895
+        Re z=0: d = 1.6104 -> delta = 0.4840, kleinste Wurzel -0.1958, b^2 +0.0350
+        Re z=1: d = 4.7520 -> delta = 0.5632, kleinste Wurzel -0.2518, b^2 -0.0335
+      Im-Positivitaet laesst zu: phi > 0: Etikett z_Im in [1]; phi < 0: []  (leer = kein zulaessiger Zweig)
+      Orientierung eps(d) jedes Minimums (d = eps*delta + 2 pi k/3, delta gefaltet), phi = +0,03: Im z=0: eps = +1; Im z=1: eps = -1; Re z=0: eps = -1; Re z=1: eps = +1
+      Datenzweige (Im z=1, Re z=0) tragen beide eps = -1, die anderen beiden (Im z=0, Re z=1) beide eps = +1: die Etikettenverknuepfung ist dieselbe Gleichsetzung eps_Re = eps_Im wie in K1-a.
+      Beide Re-Minima (z_Re = 0, 1) bleiben fuer jedes phi gleich tief (V = -1): die Im-Positivitaet beruehrt den Re-Zweig nicht.
+      Verknuepfung der Z2-Etiketten (Konvention, nicht im Bestand): von 4 (z_Im, z_Re) mit Im-zulaessig (z_Im = 1) bleiben 2, davon waehlt genau 1 den Re-Datenzweig (z_Re = 0, d = pi/2 + phi, delta = pi/6 - phi).
+        z_Re = 0: delta_Re(phi = 0,03) = 0.49360 (pi/6 - 0,03 = 0.49360, pi/6 + 0,03 = 0.55360)
+        z_Re = 1: delta_Re(phi = 0,03) = 0.55360 (pi/6 - 0,03 = 0.49360, pi/6 + 0,03 = 0.55360)
+      Ob 'z_Re = 0 mit z_Im = 1' dasselbe Etikett ist, haengt an der Wahl der Referenz d0 je Sektor (Re: pi/2 oder 3 pi/2; Im: pi/4 oder 5 pi/4): Konvention.
+
+==============================================================================================================
+TEIL C, K2 (blind): allgemeine Form von N-hat mit den Brannen-Eigenwerten bei delta = pi/6 - phi (phi = x), ohne Realitaet
+==============================================================================================================
+Wurzeln bei delta = pi/6 - x: [2.2517639, -0.1958077, 0.9440438]; nach |r| sortiert [-0.1958077, 0.9440438, 2.2517639]
+reelle Loesung (H173), b > 0: s13 = +0.01426304, s12 = +0.32368705, s23 = +0.50000000, sd = +1.00000000, cd = -0.00000000
+reelle Loesung (H173), b < 0: s13 = +0.01426304, s12 = +0.32368705, s23 = +0.50000000, sd = -1.00000000, cd = +0.00000000
+geschlossen (H173): sin^2 th13 = sin^2(phi)/3 = 0.01426304, sin^2 th12 = 0.32368705, th23 = 45 Grad, |sin d_CP| = 1
+Majorana-Invarianten der reellen Loesung (b > 0): I1 = +0.000000, I2 = +0.000000
+
+Einbettung der reellen Loesung (b > 0) in die Familie 'sym', Diagonalbedingung 'abs': max Rest 4.44e-16
+    am reellen Punkt: Tangentialraum Dimension 4; Rang der Observablen-Ableitung (th13, th12, th23, sin d_CP) = 1 (Singulaerwerte [0.347272, 0.0, 0.0, 0.0])
+
+Einbettung der reellen Loesung (b > 0) in die Familie 'sym', Diagonalbedingung 'eq': max Rest 4.44e-16
+    am reellen Punkt: Tangentialraum Dimension 3; Rang der Observablen-Ableitung (th13, th12, th23, sin d_CP) = 1 (Singulaerwerte [0.339257, 0.0, 0.0])
+
+Einbettung der reellen Loesung (b > 0) in die Familie 'sym', Diagonalbedingung 'none': max Rest 4.44e-16
+    am reellen Punkt: Tangentialraum Dimension 5; Rang der Observablen-Ableitung (th13, th12, th23, sin d_CP) = 2 (Singulaerwerte [0.347272, 0.153568, 0.0, 0.0])
+
+Einbettung der reellen Loesung (b > 0) in die Familie 'herm', Diagonalbedingung 'abs': max Rest 1.11e-16
+    am reellen Punkt: Tangentialraum Dimension 1; Rang der Observablen-Ableitung (th13, th12, th23, sin d_CP) = 1 (Singulaerwerte [0.895764])
+
+Einbettung der reellen Loesung (b > 0) in die Familie 'herm', Diagonalbedingung 'eq': max Rest 1.11e-16
+    am reellen Punkt: Tangentialraum Dimension 1; Rang der Observablen-Ableitung (th13, th12, th23, sin d_CP) = 1 (Singulaerwerte [0.895764])
+
+Einbettung der reellen Loesung (b > 0) in die Familie 'herm', Diagonalbedingung 'none': max Rest 1.11e-16
+    am reellen Punkt: Tangentialraum Dimension 2; Rang der Observablen-Ableitung (th13, th12, th23, sin d_CP) = 2 (Singulaerwerte [0.895764, 0.153568])
+
+--- Majorana (komplex-symmetrisch), |Diagonale| gleich: 1507 von 3000 Startpunkten konvergiert (Rest < 1e-11) ---
+    Parameter 8; Rang der Nebenbedingungen (Stichprobe von 60): [4] -> lokale Dimension der Familie: [4]
+    sin^2 th13  : min +0.014276, max +0.150727, Spannweite 0.136451, Mittel +0.081532, Streuung 0.041577
+    sin^2 th12  : min +0.215015, max +0.323678, Spannweite 0.108663, Mittel +0.272650, Streuung 0.033225
+    sin^2 th23  : min +0.027694, max +0.977360, Spannweite 0.949666, Mittel +0.494363, Streuung 0.262440
+    sin d_CP    : min -1.000000, max +1.000000, Spannweite 2.000000, Mittel +0.003340, Streuung 0.796445
+    cos d_CP    : min -0.999989, max +0.999997, Spannweite 1.999986, Mittel -0.012131, Streuung 0.604580
+    J           : min -0.067667, max +0.067471, Spannweite 0.135138, Mittel +0.000142, Streuung 0.039811
+    Majorana I1 : min -0.209356, max +0.209581, Spannweite 0.418937, Mittel +0.006166, Streuung 0.119683
+    Majorana I2 : min -0.099417, max +0.099284, Spannweite 0.198701, Mittel -0.000914, Streuung 0.041817
+    Rang der Ableitung (th13, th12, th23, sin d_CP) entlang der Familie an 12 Loesungen: [2]
+
+--- Majorana (komplex-symmetrisch), Diagonale exakt gleich (Ein-Feld-Form): 1712 von 3000 Startpunkten konvergiert (Rest < 1e-11) ---
+    Parameter 8; Rang der Nebenbedingungen (Stichprobe von 60): [5] -> lokale Dimension der Familie: [3]
+    sin^2 th13  : min +0.014268, max +0.150669, Spannweite 0.136401, Mittel +0.087063, Streuung 0.041757
+    sin^2 th12  : min +0.215068, max +0.323683, Spannweite 0.108615, Mittel +0.268228, Streuung 0.033423
+    sin^2 th23  : min +0.302951, max +0.697063, Spannweite 0.394112, Mittel +0.497492, Streuung 0.118367
+    sin d_CP    : min -1.000000, max +0.999999, Spannweite 1.999999, Mittel -0.017635, Streuung 0.972578
+    cos d_CP    : min -0.461266, max +0.459877, Spannweite 0.921143, Mittel -0.007330, Streuung 0.231791
+    J           : min -0.067706, max +0.067713, Spannweite 0.135419, Mittel -0.001107, Streuung 0.054383
+    Majorana I1 : min -0.202120, max +0.201829, Spannweite 0.403949, Mittel +0.002803, Streuung 0.117281
+    Majorana I2 : min -0.095924, max +0.095875, Spannweite 0.191799, Mittel -0.000821, Streuung 0.045826
+    Rang der Ableitung (th13, th12, th23, sin d_CP) entlang der Familie an 12 Loesungen: [2]
+
+--- hermitesch, |Diagonale| gleich: 129 von 1500 Startpunkten konvergiert (Rest < 1e-11) ---
+    Parameter 5; Rang der Nebenbedingungen (Stichprobe von 60): [4] -> lokale Dimension der Familie: [1]
+    sin^2 th13  : min +0.014263, max +0.014263, Spannweite 0.000000, Mittel +0.014263, Streuung 0.000000
+    sin^2 th12  : min +0.323687, max +0.323687, Spannweite 0.000000, Mittel +0.323687, Streuung 0.000000
+    sin^2 th23  : min +0.332376, max +0.667601, Spannweite 0.335224, Mittel +0.494539, Streuung 0.119397
+    sin d_CP    : min -0.999971, max +0.996684, Spannweite 1.996655, Mittel -0.011320, Streuung 0.712848
+    cos d_CP    : min -0.999927, max +0.999771, Spannweite 1.999698, Mittel -0.033547, Streuung 0.700424
+    J           : min -0.027540, max +0.027438, Spannweite 0.054978, Mittel -0.000287, Streuung 0.019309
+    Majorana I1 : min -0.212634, max +0.212713, Spannweite 0.425346, Mittel +0.030406, Streuung 0.155936
+    Majorana I2 : min -0.009505, max +0.009509, Spannweite 0.019014, Mittel +0.001359, Streuung 0.006971
+    Rang der Ableitung (th13, th12, th23, sin d_CP) entlang der Familie an 12 Loesungen: [1]
+
+--- hermitesch, Diagonale exakt gleich (Ein-Feld-Form): 150 von 1500 Startpunkten konvergiert (Rest < 1e-11) ---
+    Parameter 5; Rang der Nebenbedingungen (Stichprobe von 60): [4] -> lokale Dimension der Familie: [1]
+    sin^2 th13  : min +0.014263, max +0.014263, Spannweite 0.000000, Mittel +0.014263, Streuung 0.000000
+    sin^2 th12  : min +0.323687, max +0.323687, Spannweite 0.000000, Mittel +0.323687, Streuung 0.000000
+    sin^2 th23  : min +0.332396, max +0.667592, Spannweite 0.335196, Mittel +0.497678, Streuung 0.126647
+    sin d_CP    : min -0.995791, max +0.999857, Spannweite 1.995649, Mittel +0.014269, Streuung 0.666719
+    cos d_CP    : min -0.999796, max +0.999713, Spannweite 1.999509, Mittel -0.012099, Streuung 0.745074
+    J           : min -0.027410, max +0.027536, Spannweite 0.054946, Mittel +0.000431, Streuung 0.018034
+    Majorana I1 : min -0.212714, max +0.212711, Spannweite 0.425425, Mittel -0.004354, Streuung 0.153947
+    Majorana I2 : min -0.009509, max +0.009509, Spannweite 0.019017, Mittel -0.000195, Streuung 0.006882
+    Rang der Ableitung (th13, th12, th23, sin d_CP) entlang der Familie an 12 Loesungen: [1]
+
+Hinweis zur Stichprobe: die Spannweiten sind die der gefundenen Loesungen (Zufallsstarts, Levenberg-Marquardt), keine gleichmaessige Verteilung auf der Familie; sie sind untere Grenzen der wahren Spannweite.
+
+Explizite Konstruktion (Majorana): m = W diag(|r|) W^T mit w = (1,0,1)/sqrt2, u = (1,0,-1)/sqrt2, v = (0,1,0); W2 in U(2) frei.
+    M ist komplex-symmetrisch und A-invariant fuer alle Stichproben: True
+    freie Parameter: 3 Spaltenphasen + 4 aus U(2) (theta, eta, g1, g2) = 7 reell, davon 2 Spaltenphasen von W2 in den Spaltenphasen enthalten -> 5 reell; -1 durch |f| = |d| -> 4 (gleich der Zaehlung der Nebenbedingungen)
+    Observablen haengen nur von theta und eta ab (Spaltenphasen aendern |V|^2, J nicht): in den Rechnungen oben ist der Rang der Observablen-Ableitung der Pruefstein.
+
+Einschraenkung durch Bestandsbedingungen (soweit operationalisierbar):
+  (i) CP im Bestand (H8, k256 K o S0, k262b): Ue^dagger Ue^* = Vertauschung der Zeilen 2,3. In der Ortsbasis ist das die komplexe Konjugation (G = 1): m = m^* (reell).
+      Verallgemeinerte CP-Bedingung m = G m^* G^T mit G = diag(e^{ia}, e^{ib}, e^{ia}) (A-vertraeglich): Loesungen sind m = D R D mit reellem R, D = diag(e^{ia/2}, e^{ib/2}, e^{ia/2}).
+      G = diag(e^ia, e^ib, e^ia), a, b frei (400 Stichproben): s13 in [+0.014263, +0.014263], s12 in [+0.323687, +0.323687], s23 in [+0.332366, +0.667614], sd in [-0.989232, +0.999995]
+      G = 1 (a = b = 0): sin^2 th13 = 0.014263, sin^2 th12 = 0.323687, sin^2 th23 = 0.500000, sin d_CP = +1.000000
+      -> Die CP-Bedingung schraenkt auf die reelle Loesung nur ein, wenn G = 1 festgelegt ist (H8-Involution = Ortsraum-Konjugation); mit offenem G bleibt eine 2-parametrige Schar; darauf sind th13 und th12 konstant, th23 und sin d_CP aber nicht (siehe Spannweiten).
+  (ii) Tausch J (S1): im Bestand wirkt J auf (delta, phi) (k462 D: (d, phi) -> (-d, pi/4 - phi)) und laesst das Brannen-Spektrum invariant (delta -> -delta). Eine antilineare Wirkung auf N-hat ist nicht definiert -> fuer die Phasen von N-hat: nicht operationalisierbar.
+  (iii) Zeitrichtung S6 und C-lineares Woerterbuch S8 legen die Einheit i fest (Vorzeichen von i), nicht ob N-hat eine Phase traegt: keine Bedingung an arg(N_ij) im Bestand -> nicht operationalisierbar.
+  (iv) CP-Fairness (H325, H380): bezieht das Vorzeichen von sin d_CP auf die Zeitrichtung; setzt eine bereits reelle Form voraus (|sin d| = 1 am Baum) -> keine unabhaengige Einschraenkung; nicht operationalisierbar ohne die reelle Form.
+
+==============================================================================================================
+TEIL C, K3 (blind): Vakuumenergie e_Re aus H273 gegen b^2
+==============================================================================================================
+Variablen laut k490: V_Re(d; phi) = cos 2(d - phi) + q cos 3d; d = Brannen-delta (gefaltet), phi = Versatz (Drehwinkel). off_Re = pi/6 - fold(d).
+fuehrende Ordnung q -> 0-: e_Re(phi) = -1 + q |sin 3 phi|  (phi = Versatz, nicht delta). Mit delta = pi/6 - phi: e_Re(delta) = -1 + q |cos 3 delta|.
+Kontrolle LO gegen exakte Minimierung bei q = -1e-4:
+    phi = 0.03: e_Re exakt -1.0000089990, LO -1.0000089879, Abweichung 1.12e-08
+    phi = 0.1: e_Re exakt -1.0000295623, LO -1.0000295520, Abweichung 1.03e-08
+    phi = 0.2: e_Re exakt -1.0000564719, LO -1.0000564642, Abweichung 7.66e-09
+K3-a  e_Re(phi) im LO (q = -0.0852): Minimum bei phi = 0.523599 (pi/6 = 0.523599), also delta = pi/6 - phi = 0.000000; dort b^2 = +0.500000
+      Maximum (Knick) bei phi = 0.000000, delta = 0.523599; dort b^2 = +9.615e-17; e_Re = -1.000000
+      e_Re(phi = 0, Baum) = -1.000000 ist das Maximum; e_Re faellt mit |phi| (Kraft vom Baum weg, H273 A1): Ableitung bei phi -> 0+: -0.2556
+      -> Das Minimum von e_Re(phi) liegt bei b^2 = 1/2 (delta = 0, entartetes Spektrum), nicht bei b^2 = 0. Bei b^2 = 0 hat e_Re einen Knick am HOECHSTEN Punkt.
+K3-b  Tree-Potential (phi = 0): V_Re(d) = cos 2d, Minimum bei d = pi/2, 3 pi/2; gefaltet delta = pi/6 -> dort b^2 = 0 (Baum Re).
+      V_Re als Funktion des gefalteten delta (Darstellung d = 2 pi/3 - delta): Minimum bei delta = 0.523599 (pi/6 = 0.523599)
+      Faktorisierung (exakt): V_Re = cos 2(delta + pi/3) = 2 cos^2(delta + pi/3) - 1 = 2 o^2 - 1 mit o = cos(delta + pi/3) = -cos(delta + 4 pi/3) (Amplitude einer Kopie);
+      dV/d delta = -4 sin(delta + pi/3) cos(delta + pi/3);  b^2 = cos(delta) cos(delta + pi/3). Gemeinsamer Faktor: cos(delta + pi/3) = -o.
+      Pruefung: V-Identitaet 3.3e-16, V'-Identitaet 4.4e-16, b^2-Identitaet 3.3e-16
+      b^2 / cos(delta + pi/3) = cos(delta): max Abweichung 7.3e-14; (dV/d delta) / cos(delta + pi/3) = -4 sin(delta + pi/3)
+      Nullstellen auf delta in [0, pi/3] (Gitter, |.| < 1e-5): V'(delta): 0.5236 .. 0.5236; b^2(delta): 0.52359 .. 0.52361; pi/6 = 0.52360
+      auf [0, pi/3] ist sin(delta + pi/3) > 0 und cos(delta) > 0: beide Nullstellen kommen allein vom Faktor cos(delta + pi/3), also delta = pi/6 (jeweils einfache Nullstelle)
+      -> Am Baum fallen Stationaritaet von V_Re und b^2 = 0 zusammen, weil beide den Faktor o = cos(delta + pi/3) tragen (V_Re = 2 o^2 - 1, b^2 = -(a^2/2) o_p o_q mit o = o_p).
+
+K3-c  Gegenprobe bei anderem K (K = 0,6; 2/3; 0,7): Lage der Nullstelle von b^2 und Lage der Minima des Tree-Potentials
+    K = 0.6000: a^2 = 1.6000; Nullstelle(n) von b^2 auf [0, pi/3]: [0.523598776] (pi/6 = 0.523598776); b^2 = -(a^2/2) o_p o_q gilt: True
+    K = 0.6667: a^2 = 2.0000; Nullstelle(n) von b^2 auf [0, pi/3]: [0.523598776] (pi/6 = 0.523598776); b^2 = -(a^2/2) o_p o_q gilt: True
+    K = 0.7000: a^2 = 2.2000; Nullstelle(n) von b^2 auf [0, pi/3]: [0.523598776] (pi/6 = 0.523598776); b^2 = -(a^2/2) o_p o_q gilt: True
+    Das Tree-Potential V_Re(d) = cos 2d und e_Re(phi) (k490) enthalten K nicht: K geht nur ueber a in die Wurzeln, also in b^2 ein. Die Lage delta = pi/6 beider Bedingungen ist K-frei (o_p = 0 heisst r = 1).
+    Folge: die Koinzidenz (Baum = Stationaritaet von V_Re = Nullstelle von b^2) haengt NICHT am Wert K = 2/3; sie haengt am gemeinsamen Faktor o = 0. e_Re(phi): Minimum bei phi = pi/6 (delta = 0) fuer jedes K (K-frei).
+    Grenze: Annahme, dass das Potential (H225/H273) fuer K != 2/3 dieselbe Form hat; der Bestand rechnet es nur bei K = 2/3.
+
+==============================================================================================================
+TEIL D: Tabelle Kandidat x (Ergebnis | ersetzt R1? | ersetzt R2? | neue Setzung noetig?)  [rein beschreibend, kein Urteil]
+==============================================================================================================
+- K1 vorzeichenbehafteter gemeinsamer Versatz (delta-Koordinate) + Im-Positivitaet
+    Ergebnis: waehlt den Re-Datenzweig in 18 von 36 Darstellungswahlen (0.50); genau die mit eps_Re = eps_Im; phi-Vorzeichen darstellungsabhaengig
+    ersetzt R1 (Zweig)? nur bei gemeinsamer Darstellung (eps_Re = eps_Im), sonst nein
+    ersetzt R2 (Form)? nein
+    neue Setzung noetig? ja: 'gleiche Orientierung der Sektoren' (= sigma_Re = sigma_Im, H378)
+- K1' gemeinsame Drehung im Feldwinkel d (Bestand H221/H273)
+    Ergebnis: beide Re-Minima bleiben gleich tief; Im-Positivitaet waehlt nur Im (z_Im = 1, phi > 0); Re-Etikett offen (1 von 2 per Konvention)
+    ersetzt R1 (Zweig)? nein (nur Etikettenverknuepfung per Konvention)
+    ersetzt R2 (Form)? nein
+    neue Setzung noetig? ja: Verknuepfung der Z2-Etiketten beider Sektoren
+- K2 allgemeine komplex-symmetrische Form (|Diag| gleich)
+    Ergebnis: Familie 4-dimensional (Diagonale exakt gleich: 3); Stichprobe: sin^2 th13 in [+0.0143, +0.1507]; sin^2 th12 in [+0.2150, +0.3237]; sin^2 th23 in [+0.0277, +0.9774]; sin d_CP in [-1.0000, +1.0000]; reelle Loesung: th13 0.01426, th12 0.32369, th23 0.500, |sin d_CP| 1
+    ersetzt R1 (Zweig)? nein
+    ersetzt R2 (Form)? nein: th13, th12, th23, d_CP aendern sich; reelle Form = Schnitt mit G = 1 (Ortsraum-Konjugation, H8-Involution)
+    neue Setzung noetig? offen: noetig ist die Bedingung G = 1 (CP), im Bestand nur als H8/k256-Involution, nicht als Einschraenkung auf N-hat operationalisiert
+- K2' hermitesche Form (zum Vergleich)
+    Ergebnis: Familie 1-dimensional (Phase von b); Stichprobe: sin^2 th13 in [+0.0143, +0.0143]; sin^2 th12 in [+0.3237, +0.3237]; sin^2 th23 in [+0.3324, +0.6676]; sin d_CP in [-1.0000, +0.9967]; th13 und th12 auf der Familie konstant (gleich dem reellen Wert), th23 und d_CP nicht
+    ersetzt R1 (Zweig)? nein
+    ersetzt R2 (Form)? nein: th23 und d_CP aendern sich
+    neue Setzung noetig? ja, wie K2
+- K3 e_Re-Minimum bei b^2 = 0
+    Ergebnis: e_Re(phi) hat bei b^2 = 0 (phi = 0) einen Knick am Maximum, Minimum bei delta = 0 (b^2 = 1/2); Tree-Potential V_Re = 2 o^2 - 1 und b^2 teilen den Faktor o = cos(delta + pi/3), K-frei
+    ersetzt R1 (Zweig)? nein (erklaert, warum der Baum auf dem Rand liegt, waehlt aber keinen Zweig)
+    ersetzt R2 (Form)? nein
+    neue Setzung noetig? nein fuer die Koinzidenz selbst (Faktor o); die Zweigwahl bleibt offen
+
+Ende.
