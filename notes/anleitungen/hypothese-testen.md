@@ -53,6 +53,7 @@ Regeln:
   laufen lassen (Methoden `skills/crypto-pattern-scan/`, `skills/chance-look-elsewhere/`). Einstellungen nach Möglichkeit
   in der Vorab-Notiz nennen; Ausgabe als `kNNNk_krypto_out.txt` ablegen. Der Befund geht nicht in das Urteil
   trägt/widerlegt ein, er bestimmt höchstens die nächste Prüfung; in der Ergebnis-Notiz unter „Kontrollen“ einen Satz.
+  Fehlt dabei eine Methode oder bestätigt sich ein Befund, Werkzeug nach `tools/krypto/METHODEN.md` erweitern (eigener PR).
 
 ## 4. Ergebnis-Notiz `llm/Ergebnis_HNN_<Thema>.md`
 ```

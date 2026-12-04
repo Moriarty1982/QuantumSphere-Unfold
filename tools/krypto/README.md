@@ -31,6 +31,9 @@ Symbole durch Leerzeichen, Komma oder Zeilenumbruch getrennt (`--chars`: jedes Z
 - Permutationen erhalten die Häufigkeiten und zerstören die Reihenfolge. Kleinster erreichbarer p-Wert = 1/(perm+1).
 - Mehrere Ströme oder Fenster geprüft? Dann `chance` für den Versuchsfaktor nutzen und die Zahl der Versuche in der Notiz nennen.
 
+## Erweitern
+Neue Methoden als Datei in `methoden/` (automatisch geladen, Nullmodell-Test in der CI). Regel, Grenzen, Katalog und Änderungslog: [`METHODEN.md`](METHODEN.md).
+
 ## Prüfung
 - Tests: `python3 -m unittest discover -s tools/krypto -p 'test_*.py'` (CI: `.github/workflows/krypto-tools.yml`).
   Sie reproduzieren k419 (IC 0,31357, Spalten-IC(7) 0,73374, Periode 7) und k235 (P(≥4) = 0,0043, 36·p = 0,81) und prüfen,

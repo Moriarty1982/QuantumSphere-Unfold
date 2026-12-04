@@ -21,6 +21,8 @@ jobs:
           python-version: "3.11"
       - name: Tests
         run: python -m unittest discover -s tools/krypto -p 'test_*.py' -v
+      - name: Methoden-Katalog
+        run: test -f tools/krypto/METHODEN.md
       - name: Beispielbericht
         run: python tools/krypto/krypto_scan.py report tools/krypto/beispiel_k419_strom.txt
       - name: Skill-Kopfzeilen

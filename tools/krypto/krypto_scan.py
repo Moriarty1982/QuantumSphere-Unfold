@@ -27,7 +27,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
+import os
 import math
 import random
 import re
@@ -387,6 +389,42 @@ def chance_estimate(ps: Sequence[float] | None = None, observed: int | None = No
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# Erweiterungen (selbstadaptiv: neue Methoden als Datei in methoden/, siehe METHODEN.md)
+# ---------------------------------------------------------------------------------------------------------------
+
+METHODEN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "methoden")
+
+
+def load_methods(directory: str = METHODEN_DIR) -> dict:
+    """Lädt jede Datei methoden/*.py (ohne _-Präfix) als Methode mit dem Vertrag aus methoden/__init__.py."""
+    out = {}
+    if not os.path.isdir(directory):
+        return out
+    for fn in sorted(os.listdir(directory)):
+        if not fn.endswith(".py") or fn.startswith("_"):
+            continue
+        spec = importlib.util.spec_from_file_location(f"krypto_methode_{fn[:-3]}", os.path.join(directory, fn))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        out[mod.NAME] = mod
+    return out
+
+
+def run_methods(stream: Sequence[Sym], n_perm: int = 199, seed: int = 0) -> dict:
+    """Alle Erweiterungen mit Permutations-p; dazu Bonferroni über die Zahl der Erweiterungen (Look-elsewhere)."""
+    res = {}
+    for i, (name, mod) in enumerate(load_methods().items()):
+        obs, p = permutation_pvalue(stream, mod.statistik, n_perm=n_perm, seed=seed + 10 + i)
+        res[name] = {"statistik": obs, "perm_p": p}
+        if hasattr(mod, "details"):
+            res[name]["details"] = mod.details(stream)
+    k = len(res)
+    for v in res.values():
+        v["perm_p_bonferroni"] = min(1.0, v["perm_p"] * k)
+    return res
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # Gesamtbericht
 # ---------------------------------------------------------------------------------------------------------------
 
@@ -417,6 +455,7 @@ def full_report(stream: Sequence[Sym], lmax: int = 21, window: int = 1, n_perm: 
         bits = [int(str(s)) for s in stream]
         rep["vernam"]["linear_complexity"] = berlekamp_massey_gf2(bits)
         rep["vernam"]["linear_complexity_random"] = len(bits) / 2
+    rep["erweiterungen"] = run_methods(stream, n_perm=n_perm, seed=seed)
     rep["verdict"] = verdict(rep)
     return rep
 
@@ -433,6 +472,9 @@ def verdict(rep: dict, alpha: float = 0.01) -> str:
     pm = rep["markov"]["perm_p_information_gain"]
     parts.append("Übergänge tragen Information" if pm <= alpha else "Übergänge nicht von Zufall zu trennen")
     parts[-1] += f" (Markov p={pm:.3g})"
+    ext = [n for n, v in rep.get("erweiterungen", {}).items() if v["perm_p_bonferroni"] <= alpha]
+    if ext:
+        parts.append("Erweiterungen schlagen an: " + ", ".join(ext))
     pf = rep["frequency"]["chi2_p"]
     parts.append("Häufigkeiten ungleich" if pf <= alpha else "Häufigkeiten mit Gleichverteilung verträglich")
     parts[-1] += f" (χ² p={pf:.3g})"
@@ -462,6 +504,9 @@ def _print_report(rep: dict) -> None:
     if "linear_complexity" in v:
         line += f"  lineare Komplexität={v['linear_complexity']} (Zufall ~{v['linear_complexity_random']:.0f})"
     print(line)
+    for n, e in rep.get("erweiterungen", {}).items():
+        print(f"METHODE  {n}: Statistik={e['statistik']:.5g} Perm-p={e['perm_p']:.4g} (Bonferroni {e['perm_p_bonferroni']:.4g})"
+              + (f"  {e['details']}" if "details" in e else ""))
     print("LESART  ", rep["verdict"])
 
 

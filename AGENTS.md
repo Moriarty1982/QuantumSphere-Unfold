@@ -168,6 +168,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   jede Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Ein Eintrag fällt nur weg, wenn er aus den
   übrigen hergeleitet ist (Urteil „trägt“); Umbenennen zählt nicht. Die Liste im selben PR fortschreiben. Rückwärts aus Messwerten
   bestimmte Größen heißen „rückwärts bestimmt“ und zählen nicht als Herleitung.
+- **Krypto-Werkzeuge wachsen mit** (Wunsch des Autors vom 04.12.2026): Beim optionalen Krypto-/Zufallscheck (`tools/krypto/`, Skills `crypto-pattern-scan`, `chance-look-elsewhere`) erweitert der ausführende Thread Werkzeug und Skill ohne Rückfrage per PR, wenn eine Methode fehlt oder ein bestätigter Befund gesichert werden soll; Regel, Vertrag und Änderungslog in `tools/krypto/METHODEN.md`. Nur diagnostisch, jede neue Methode mit Nullmodell-Test in der CI, Schwellen nie an Wunschergebnisse anpassen.
 - **Ehrlicher Status:** offene Probleme (OP1–OP5, C5, C6/T2) nicht als geschlossen darstellen. Die Guards stehen im
   jeweiligen Ledger der Runde.
 - **Gesamtbild zuerst:** vor inhaltlicher Arbeit `wiki/Gesamtbild.md` lesen (Mindmap, Thesen T1–T15, Dokumentkarte) und jede Einzelfrage dort einordnen.
