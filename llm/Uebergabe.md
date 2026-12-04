@@ -8,6 +8,11 @@
 - **Artikel-Stand:** Physik-Paper und deutscher Preprint nicht auf v5-r19 nachgezogen (außerhalb dieses Auftrags); beim nächsten Artikelabgleich ergänzen.
 - Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten, H441 nicht; H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
 
+## 04.12.2026 · H443 (k673) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H443** (Marc Karte „Chiralitätssprung statt J_B“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/`): trägt teilweise. E = −Y⊗σ, B = X⊗σ, Kopplung (κ/r)(X₁X₂+Y₁Y₂)(σ₁·σ₂); Γ = m ohne Setzung, Länge α/(m₁+m₂); Bindung 2. Ordnung bei positiver Energie abstoßend, anziehend nur im Paarzweig; Leck sichtbar in u. Seed-Liste gleich. H441–H443 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H443, k673; **nächste freie Nummern ab H444, k674** (gegen parallele Threads prüfen).
+
 ## 04.12.2026 · H442 (k672) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H442** (Marc Karte „Γ an Massenskala binden“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/`): widerlegt. Chirale Drehung = Dualitätsdrehung (2θ); Masse = Sprungamplitude nur zwischen Chiralitäten, J_B linear nur als γ⁰e^{iπ/4γ₅}, kein fester Faktor. Nachträglich Klein-Gordon-Form −V²/(2m) bei einem springenden Paar. Seed-Liste gleich. H441 und H442 gehören in Runde v5-r20.

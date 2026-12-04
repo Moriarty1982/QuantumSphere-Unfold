@@ -10,6 +10,10 @@ Setzungen (Tausch J, Zählregel, Bäume mit gemeinsamem Versatz, Lage ⇔ SÂ, [
 Wörterbuch, S1 aus H125, Stromerhaltung beim Spalten des HC (seit H359 statt „Gewichte des HC“), N̂ reell). Jeder Test wird daran gemessen, ob er die Zahl der Einträge senkt; ein Eintrag fällt nur weg,
 wenn er aus den übrigen hergeleitet ist, Umbenennen zählt nicht. Quarks sind noch nicht enthalten. [Seed-Liste](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/Seed_Liste.md)
 
+**H443 vom 04.12.2026 (OP5, Seed-Liste).** Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Frage: Trägt ein Chiralitätssprung (Amplitude m) die Leck-Kopplung zweier Paare?
+Γ = m ist damit keine Setzung mehr, die Länge α/(m₁ + m₂) folgt ohne Wahl. Offen: Die Bindung zweiter Ordnung ist bei positiver Energie abstoßend, anziehend nur im Paarzweig;
+das Leck (Zitterbewegung mit 2m) ist in der Energiedichte sichtbar. Gesetzt bleibt die Lesart Punktquelle. OP5 offen (r56). Seed-Liste gleich.
+
 **H442 vom 04.12.2026 (OP5, Seed-Liste).** Urteil widerlegt (Vorab-Notiz vor der Rechnung). Frage: Legt eine Masse des Bestands die Sprungamplitude Γ aus H440/H441 fest?
 Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand und E↔B-Bild (linear nur mit γ⁰); dafür gibt es keinen festen Faktor. Γ bleibt gesetzt, OP5 offen
 (negativer Schluss r56). Nachträglich: Bindung bei nur einem springenden Paar hat die Klein-Gordon-Form −V²/(2m). Seed-Liste gleich.

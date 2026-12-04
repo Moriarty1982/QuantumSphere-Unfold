@@ -11,6 +11,11 @@ Runde v5-r18 ist das datierte Vorhersage-Register der nächsten Version v5.10.0 
 - Mit v5.10.0 vorbereitet (nicht veröffentlicht, keine DOI reserviert): Preprint 0.9.0, „One Object, Three Frames“ 1.6.0, QAM-Paper 1.3.0 (nur Werkzeugseite).
   [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/v5_r18_vorhersage_register_v5_10_0/README.md), [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.10.0/README.md)
 
+### OP5: Trägt ein Chiralitätssprung die Leck-Kopplung zweier Paare? (04.12.2026, Test H443/k673)
+
+Urteil trägt teilweise (Vorab-Notiz vor der Rechnung). Folgefrage des Autors nach H442: Statt des Sprungs J_B den Sprung zwischen den Chiralitäten nehmen, dessen Amplitude die Masse ist. Ergebnis: Die Felder eines ruhenden Paares sind im Chiralitätsraum E = −Y⊗σ, B = X⊗σ; das Leck erscheint als Zitterbewegung, der Dualitätswinkel pendelt mit 2m und kehrt nach π/m zurück, sichtbar aber in der Energiedichte. Zwei Paare koppeln exakt mit (κ/r)(X₁X₂ + Y₁Y₂)(σ₁·σ₂). Die Länge α/(m₁ + m₂) folgt ohne neue Setzung (Elektronpaar 1,41 fm). Die Bindung zweiter Ordnung ist bei positiver Energie abstoßend und nur im Paarzweig negativer Energie anziehend. Seed-Liste gleich.
+  [Notizen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/Ergebnis_H443.md)
+
 ### OP5: Legt eine Masse des Bestands die Sprungamplitude Γ fest? (04.12.2026, Test H442/k672)
 
 Urteil widerlegt (Vorab-Notiz vor der Rechnung). Folgefrage des Autors nach H441: Kann man Γ an eine Massenskala binden? Ergebnis: Die chirale Drehung eines Spinors ist exakt die Dualitätsdrehung seiner Felder (Winkel 2θ), also das Leck aus H436 auf Spinor-Ebene. Die Masse koppelt genau die beiden Chiralitäten mit Amplitude m (H = mX). Der Sprung J_B ist aber eine Spiegelung und linear nur als γ⁰e^{iπ/4γ₅} darstellbar; zwischen einem Zustand und seinem J_B-Bild hat die Masse keine feste Amplitude (Übergang 0,035 m bis 0,998 m). Γ = m ist damit nur eine Umbenennung, Γ bleibt gesetzt. Mit Γ = m wäre ℓ = r_e/2 = 1,41 fm, ohne Anschluss an die Λ-Länge (88 µm). Nachträglich: Springt nur ein Paar, hat die Bindung die Form des Klein-Gordon-Terms −V²/(2m). Seed-Liste gleich.

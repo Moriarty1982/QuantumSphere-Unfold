@@ -11,3 +11,5 @@ Kernzahlen (Weyl-Darstellung, Chiralität ⊗ Spin; Normierung κ = α wie H441,
 - T4: 2. Ordnung +s²κ²/(2(m1+m2)r²) für |++> (abstoßend), −… für |−−>; r_J = α ħc/(m1+m2).
 
 Kein Urteil; Ergebnis-Notiz steht aus.
+
+- `Ergebnis_H443.md`: Urteil **trägt teilweise** (Γ = m ohne Setzung, Länge α/(m₁+m₂); Bindung bei positiver Energie abstoßend, Leck sichtbar in u).
