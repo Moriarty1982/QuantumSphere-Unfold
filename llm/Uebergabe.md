@@ -1,6 +1,5 @@
 # Übergabe: Stand der letzten Sitzung
 
-<<<<<<< HEAD
 ## 04.12.2026 · H439 (k669) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
 - **H439** (Marc Karte „Vorzeichen aus der Lage suchen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_lage_h439/`): trägt teilweise. Vorzeichen nur als σ·sign(c)·r_A (σ neu), Hand von G scheidet aus, mittlere Kraft null (J_B² = 1). Bilanz H436–H439 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
@@ -10,12 +9,11 @@
 
 - **H438** (Marc Karte „J_B-Sprung als Austausch“; Vorab `Vorab_H438.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/jb_sprung_austausch_h438/`, `Ergebnis_H438.md`, Skripte `k668_jb_sprung_h438.py`, `k668b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). J_B = D ∘ Schub(2η_M), Austausch b_3·u zwischen M und T = J_B(M), Vorzeichen −cos ϑ frei, Rate gesetzt, keine Länge. Bilanz H436/H438 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen. H437/k667 gehören dem Seed-Thread.
 - Zuletzt hier vergeben H438, k668; **nächste freie Nummern ab H439, k669** (gegen parallele Threads prüfen). H418–H438 noch in keiner Companion-Runde.
-=======
+
 ## 04.12.2026 · H437 (k667) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H437** (Vorab `Vorab_H437.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/neutral_als_strom_h437/`, `Ergebnis_H437.md`, Skripte `k667_neutral_als_strom_h437.py`, `k667b_gegenprobe.wl`): widerlegt. Die Ströme der geladenen Felder bilden ein assoziatives Tripel auf einer Fano-Geraden (Assoziator 0), die Kopien (neutrale Felder) nicht (Assoziator 2); kein Automorphismus, Rest 1. Nur mit Richtungsetikett und −G im Re-Sektor (gegen S6) passt der Phasenvergleich. Bilanz B2 H426–H437 im Ergebnis: zwölf Tests, offen genau Ebenen-Zuordnung je Sektor und Klasse j. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), H437- und B2-Zeile ergänzt. Wiki (Forschungsstand, Offene Probleme) nachgezogen.
 - H436/k666 gehört dem Leck-Thread (H438/k668 vergeben auf `claude/project-thread-y8yvuo`). Zuletzt vergeben H437, k667; **nächste freie Nummern H439, k669** (gegen parallele Threads prüfen). H418–H437 (ohne H436) noch in keiner Companion-Runde. Nächste Runde v5-r19.
->>>>>>> origin/main
 
 ## 04.12.2026 · H436 (k666) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
 
