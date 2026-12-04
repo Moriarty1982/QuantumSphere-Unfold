@@ -2,7 +2,7 @@
 
 Frage (Vorab_H415.md, Commit 81ddadc): Sind S10 (Strom c·z bleibt beim Spalten im Mittel erhalten) und S2 (Zählregel) verträglich, und folgt eine aus der anderen?
 
-Stand: **Rechnung fertig, Urteil folgt.** Kein Urteil in dieser Ablage.
+Stand 04.12.2026: **Urteil widerlegt** (siehe `Ergebnis_H415.md`). S10 und S2 nur bei m = 0 verträglich; beide bleiben.
 
 ## Dateien
 - `Vorab_H415.md`: festgeschriebene Vorab-Notiz (nicht geändert).
