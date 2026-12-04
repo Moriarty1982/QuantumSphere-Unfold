@@ -6,6 +6,13 @@ Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einset
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
 
+## 04.12.2026 · H415 (k643) · Claude-Thread „weitermachen“
+
+- **H415** (Vorab-Notiz `Vorab_H415.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s10_s2_kette_h415/`, `Ergebnis_H415.md`): Sind S10 (Stromerhaltung beim Spalten) und S2 (Zählregel) verträglich, und folgt eine aus der anderen? **Widerlegt.** Die stromerhaltende Kette schließt nur bei Stärke m = 0 (Summe − 1 = 4m²/(1 − m²)); der Bestand benutzt für M β_sym oder m_M. Keine folgt aus der anderen (Erhaltungssätze mit Schluss wählen s = 0, S10 wählt s = 1). Die Regel „Zählung vor dem Zweig, Messung im Zweig“ würde beide verträglich machen, steht aber nicht im Bestand und wird nicht übernommen. Python (k643), Wolfram (k643b) und Qiskit (k643c) stimmen überein. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen.** Seed-Liste und Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (H414 und H415 kommen in Runde v5-r15).
+- **Bilanz der Seed-Tests H407–H415** steht in `Ergebnis_H415.md`.
+- **Weggabel bei Marc:** (a) Runde v5-r15 bauen mit H414, H415 (Empfehlung); (b) Regel „Zählung vor dem Zweig, Messung im Zweig“ aus S6/H343 prüfen; (c) nächster Seed-Eintrag Z4 mit Z2 (V8).
+- Zuletzt vergeben H415, k643; nächste freie Nummern H416, k644.
+
 ## 04.12.2026 · H414 (k642) · Claude-Thread „weitermachen“
 
 - **H414** (Vorab-Notiz `Vorab_H414.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/s11_cp_g1_h414/`, `Ergebnis_H414.md`): Folgt S11 („N̂ reell“) aus einer antilinearen Symmetrie des Bestands mit G = ±1 (CP-Bedingung)? **Widerlegt.** Unter S6 gibt keine G = ±1: Die ungeraden Elemente der Trägergruppe (k262) wirken als z ↦ A z̄ mit Spiegelungen A (det −1); die Cayley–Dickson-Involution aus H8 ist nur bezüglich L(e₇) antilinear, unter S6 linear. R#23 gibt G′ = 1 in der ℤ₃-Basis mit anderen Messgrößen. Nachträglich: S11 ⇔ Träger s aus k262. Python (k642) + Wolfram (k642b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen.** Seed-Liste und Wiki (Forschungsstand, Offene-Probleme, Gesamtbild) nachgezogen. Artikel nicht berührt (H414 kommt in die nächste Runde v5-r15).

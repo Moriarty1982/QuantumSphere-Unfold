@@ -1,0 +1,129 @@
+k643 / H415: S10 (Stromerhaltung beim Spalten) gegen S2 (Zaehlregel)
+========================================================================
+
+Teil A (nicht blind, exakt, sympy)
+A1: Gemisch (je Zweig Gewicht 1/2, Trefferw. a, b = (1 +- m)/2): P(n gleiche Ausgaenge) = a^n + b^n fuer n = 2..7: True
+A1: Summe_{k>=1} (a^(k+1) + b^(k+1)) = -(3*m**2 + 1)/((m - 1)*(m + 1)) ; Rest gegen 4/(1-m^2) - 3: 0
+A1: Summe = 1 fuer m in: [0] ; Summe - 1 = -4*m**2/((m - 1)*(m + 1))
+A1: m = 0: Term k = [1/2, 1/4, 1/8, 1/16, 1/32, 1/64] (= 2^(-k), H356)
+A2: Bayessche Fortschreibung z' = (z +- m)/(1 +- m z), w+- = (1 +- m z)/2, z_0 = 0: Verlaufswahrscheinlichkeit = Gemisch aus H345 fuer alle 126 Verlaeufe n <= 6: Abweichungen 0 (0 = exakt gleich)
+A2: z nach dem Verlauf = Posterior-Differenz des Zweigs (P(+) - P(-)) fuer alle 126 Verlaeufe: Abweichungen 0
+A2: S10 erhaelt den Strom je Knoten: E[z'] - z = 0
+A2: faire Gewichte 1/2 je Knoten: E[z'] - z = -m**2*z0*(z0 - 1)*(z0 + 1)/((m*z0 - 1)*(m*z0 + 1))
+
+Casimir-Verteilung wie H356: gamma_L = 1.864699764609, Summe bis 400000: 1.000000000000000; p_1..p_3 = [0.54916068 0.24231541 0.1111365 ]
+glatte Verteilung 2^(-k): Summe 1.000000000000000; TV(glatt, Casimir) = 0.0491607 (H356: 0.0491607)
+
+K1 (S10-Kette ab dem reellen Feld, Gemisch aus H345): p_k = a^(k+1) + b^(k+1), k >= 1
+   Spalten: m | Summe (Zahl) | 4/(1-m^2)-3 | p_1 unnorm | p_1 norm | TV glatt (norm) | TV Casimir (norm) | halbe L1 glatt (unnorm) | halbe L1 Casimir (unnorm)
+   m = 0.0000000 0.0                                                  S = 1.0000000     (1.0000000) p1 = 0.500000/0.500000 TVg = 0.000000 TVc = 0.049161  L1g = 0.000000 L1c = 0.049161
+   m = 0.1000000 0.1                                                  S = 1.0404040     (1.0404040) p1 = 0.505000/0.485388 TVg = 0.017112 TVc = 0.063772  L1g = 0.020202 L1c = 0.064363
+   m = 0.2000000 0.2                                                  S = 1.1666667     (1.1666667) p1 = 0.520000/0.445714 TVg = 0.064286 TVc = 0.105762  L1g = 0.083333 L1c = 0.112494
+   m = 0.3000000 0.3                                                  S = 1.3956044     (1.3956044) p1 = 0.545000/0.390512 TVg = 0.131988 TVc = 0.173464  L1g = 0.197802 L1c = 0.201963
+   m = 0.4000000 0.4                                                  S = 1.7619048     (1.7619048) p1 = 0.580000/0.329189 TVg = 0.210811 TVc = 0.252287  L1g = 0.380952 L1c = 0.380952
+   m = 0.5000000 0.5                                                  S = 2.3333333     (2.3333333) p1 = 0.625000/0.267857 TVg = 0.294643 TVc = 0.336119  L1g = 0.666667 L1c = 0.666667
+   m = 0.6000000 0.6                                                  S = 3.2500000     (3.2500000) p1 = 0.680000/0.209231 TVg = 0.380769 TVc = 0.422245  L1g = 1.125000 L1c = 1.125000
+   m = 0.7000000 0.7                                                  S = 4.8431373     (4.8431373) p1 = 0.745000/0.153826 TVg = 0.485787 TVc = 0.513399  L1g = 1.921569 L1c = 1.921569
+   m = 0.8000000 0.8                                                  S = 8.1111111     (8.1111111) p1 = 0.820000/0.101096 TVg = 0.603003 TVc = 0.630615  L1g = 3.555556 L1c = 3.555556
+   m = 0.9000000 0.9                                                  S = 18.0526316    (18.0526316) p1 = 0.905000/0.050131 TVg = 0.751888 TVc = 0.768683  L1g = 8.526316 L1c = 8.526316
+   m = 0.0000000 0 (erster Stoss, H324)                               S = 1.0000000     (1.0000000) p1 = 0.500000/0.500000 TVg = 0.000000 TVc = 0.049161  L1g = 0.000000 L1c = 0.049161
+   m = 0.2000000 0.2 (Testwert H345 Teil C)                           S = 1.1666667     (1.1666667) p1 = 0.520000/0.445714 TVg = 0.064286 TVc = 0.105762  L1g = 0.083333 L1c = 0.112494
+   m = 0.3333333 1/3 (Liste H356)                                     S = 1.5000000     (1.5000000) p1 = 0.555556/0.370370 TVg = 0.157407 TVc = 0.198883  L1g = 0.250000 L1c = 0.250000
+   m = 0.5000000 1/2 (Liste H356)                                     S = 2.3333333     (2.3333333) p1 = 0.625000/0.267857 TVg = 0.294643 TVc = 0.336119  L1g = 0.666667 L1c = 0.666667
+   m = 0.6000000 0.6 (Testwert H345/H359)                             S = 3.2500000     (3.2500000) p1 = 0.680000/0.209231 TVg = 0.380769 TVc = 0.422245  L1g = 1.125000 L1c = 1.125000
+   m = 0.5773503 1/sqrt3 (Liste H356)                                 S = 3.0000000     (3.0000000) p1 = 0.666667/0.222222 TVg = 0.361111 TVc = 0.402587  L1g = 1.000000 L1c = 1.000000
+   m = 0.5494056 beta_sym (H356 Liste, H359 D)                        S = 2.7293992     (2.7293992) p1 = 0.650923/0.238486 TVg = 0.336976 TVc = 0.378452  L1g = 0.864700 L1c = 0.864700
+   m = 0.8000000 4/5 (eps = 1/2, H324 B2)                             S = 8.1111111     (8.1111111) p1 = 0.820000/0.101096 TVg = 0.603003 TVc = 0.630615  L1g = 3.555556 L1c = 3.555556
+   m = 0.8440405 m_M = 2b/(1+b^2) (H324, H343, H345)                  S = 10.9084181    (10.9084181) p1 = 0.856202/0.078490 TVg = 0.659769 TVc = 0.685968  L1g = 4.954209 L1c = 4.954209
+   m = 0.9987908 m_Kern = tanh(3 artanh m_M) (H345/H359 Kern 3 mu)    S = 1652.0125345  (1652.0125345) p1 = 0.998792/0.000605 TVg = 0.992994 TVc = 0.993503  L1g = 825.506267 L1c = 825.506267
+   Verhaeltnisse p_(k+1)/p_k, k = 1..6, m = 1/3: [0.6, 0.62963, 0.647059, 0.656566, 0.661538, 0.664083]  Grenzwert (1+m)/2 = 0.666667
+   Verhaeltnisse p_(k+1)/p_k, k = 1..6, m = beta_sym: [0.73186, 0.761514, 0.770801, 0.773562, 0.774371, 0.774606]  Grenzwert (1+m)/2 = 0.774703
+   Verhaeltnisse p_(k+1)/p_k, k = 1..6, m = m_M: [0.916026, 0.92151, 0.921977, 0.922017, 0.92202, 0.92202]  Grenzwert (1+m)/2 = 0.92202
+   (rueckwaerts bestimmt, zaehlt nicht) unnormiertes p_1 = (1+m^2)/2 gleich Casimir p_1 = 0.5491607 bei m = 0.313562; dort S = 1.436170
+
+K2: Menge der m, fuer die die S10-Kette schliesst
+   Summe - 1 = 4 m^2/(1 - m^2) (exakt, A1): Nullstelle nur m = 0; Summe steigt monoton in |m| und geht gegen unendlich fuer |m| -> 1.
+   numerisch: kleinstes Summe-1 auf [0, 0.999] bei m = 0, Wert 0; Anzahl m > 0 mit |Summe - 1| < 1e-9: 3
+   Erster Stoss aus z = 0 ist fuer jede Staerke fair (w = 1/2): P(+) =  0.5 (H324); die Zaehlung ab k = 1 braucht k + 1 >= 2 Ausgaenge, also auch Schritt 2 mit z = +-m.
+   P(2 gleiche Ausgaenge) = (1 + m^2)/2 gegen 1/2 (m = 0): Abweichung m^2/2; fuer m_M = 0.8440405: 0.856202
+   Katalog: Staerke 0 im Bestand nur als erster Stoss (z = 0), keine Stufe/Frame mit m = 0 fuer die Zaehlung von M (siehe k643_katalog.md).
+
+K3: Familie w_s(eta) = cosh(s(eta + mu)) / (2 cosh(s eta) cosh(s mu)) (H359), mu = artanh m
+   Kontrolle: w_s(eta) + w_s(-eta) = 1 (Rest): 2.220446049250313e-16
+   Kontrolle: s = 1 gibt (1 + m z)/2: 1.1102230246251565e-16 ; s = 0 gibt 1/2: 0.5
+   Summe_s (Zaehlkette, Faktor 2 je Spin) fuer s = 0, .25, .5, ..., 2 und mu = artanh m:
+   m = 1/3        s=0.00:1.0000000 s=0.25:1.0301035 s=0.50:1.1213203 s=0.75:1.2763964 s=1.00:1.5000000 s=1.50:2.1819805 s=2.00:3.2500000 ; s = 1 geschlossen: 1.5
+   m = beta_sym   s=0.00:1.0000000 s=0.25:1.0960955 s=0.50:1.3936163 s=0.75:1.9211529 s=1.00:2.7293992 s=1.50:5.5331344 s=2.00:10.9084181 ; s = 1 geschlossen: 2.7293992
+   m = m_M        s=0.00:1.0000000 s=0.25:1.3936163 s=0.50:2.7293992 s=0.75:5.5331344 s=1.00:10.9084181 s=1.50:39.6818453 s=2.00:138.8104215 ; s = 1 geschlossen: 10.9084181
+   Schlussbedingung Summe_s(mu) = 1: Nullstellen in s (Suche auf (0.01, 3], Vorzeichenwechsel von Summe_s - 1):
+   m = 1/3        Summe_s - 1 bei s = 0.01: 4.805e-05, bei s = 3: 6.125e+00; Vorzeichenwechsel in (0.01, 3]: 0; monoton steigend in s: True
+   m = beta_sym   Summe_s - 1 bei s = 0.01: 1.525e-04, bei s = 3: 3.868e+01; Vorzeichenwechsel in (0.01, 3]: 0; monoton steigend in s: True
+   m = m_M        Summe_s - 1 bei s = 0.01: 6.102e-04, bei s = 3: 1.651e+03; Vorzeichenwechsel in (0.01, 3]: 0; monoton steigend in s: True
+   m = 0.9        Summe_s - 1 bei s = 0.01: 8.670e-04, bei s = 3: 6.857e+03; Vorzeichenwechsel in (0.01, 3]: 0; monoton steigend in s: True
+   also: Summe_s = 1 bei mu != 0 nur bei s = 0 (Gewichte 1/2), nicht bei s = 1 (S10).
+   Stromerhaltung (Drift E[z'] - z = 0): Nullstellen in s (Zufallszustaende (eta, mu), Suche (0.001, 6], mehrfach?):
+   2000 Zustaende: genau eine Nullstelle in (0.001, 6] bei 2000; Abweichung der Nullstellen von s = 1: max 1.8e-13
+   Drift bei s = 0 (faire Gewichte), eta = 0.3, mu = 0.6: -0.078820 ; bei s = 1: -5.6e-17 ; Drift bei eta = 0 (erster Stoss) fuer jedes s: 0.0
+   Folge (Rechnung, kein Urteil): Summe = 1 mit Faktor 2 je Spin wird bei mu != 0 von s = 0 erfuellt, Stromerhaltung von s = 1; die Erhaltungssaetze der Feldgleichung (H359 B) geben ebenfalls 1/2 : 1/2, also s = 0.
+   Umgekehrt S10: legt s = 1 fest, daraus p_k = a^(k+1) + b^(k+1): zwei verschiedene geometrische Terme (keine Form 2 x^(k+1) ausser a = b).
+   m = 1/3        Mass der Abweichung von der geometrischen Form: max_k |p_k^2/(p_(k-1) p_(k+1)) - 1| (k = 2..6) = 4.7059e-02
+   m = beta_sym   Mass der Abweichung von der geometrischen Form: max_k |p_k^2/(p_(k-1) p_(k+1)) - 1| (k = 2..6) = 3.8941e-02
+   m = m_M        Mass der Abweichung von der geometrischen Form: max_k |p_k^2/(p_(k-1) p_(k+1)) - 1| (k = 2..6) = 5.9513e-03
+
+K4: drei vorab festgelegte andere stromerhaltende Lesarten (Operationalisierung steht im Kopf von k643_katalog.md, Abschnitt Festlegung)
+
+(i) Gewichte aus der Erwartung <z> ueber die Zweige: w_j = (1 + m <z_j>)/2, <z_j> = Erwartung ueber alle Verlaeufe (Ensemble), Rekursion
+   m = beta_sym <z_j>, j = 0..15: max |<z_j>| = 0.0
+   m = m_M      <z_j>, j = 0..15: max |<z_j>| = 0.0
+   m = 0.9      <z_j>, j = 0..15: max |<z_j>| = 0.0
+   Folge: w_j = 1/2 fuer alle j und m; Kette = faire Kette, P(k+1 gleiche) = 2^(-k), Summe = 1 fuer jedes m.
+   Stromerhaltung dieser Lesart: im Ensemble-Mittel (E z_{j+1} = E z_j = 0, Rest 0), je Knoten nicht: E[z'] - z bei z = 0.3, m = beta_sym: -0.084705 ; bei m = m_M: -0.207810
+   Summe_(k>=1) 2^(-k) = 1.000000000000; TV glatt = 0.000e+00; TV Casimir = 0.0491607 (unabhaengig von m)
+
+(ii) Zaehlung ueber Stromwechsel: T = erster Schritt n >= 2, an dem das Vorzeichen von z wechselt oder z = 0 wird (Strom c z aendert die Richtung);
+     p_k := P(T = k+1), k >= 1; Tail t_k := P(T > k+1) = P(kein Stromwechsel in k+1 Schritten)
+     exakt (Erststuerzzeit der Irrfahrt): P(T = 2r+2) = 2 C_r (ab)^(r+1), C_r Catalan, nur gerade T; Summe = 1 - sqrt(1 - 4ab) = 1 - m
+   sympy: Summe_r 2 C_r (ab)^(r+1) = Piecewise((1 - m, m <= sqrt(2)), ((1 - m**2)*Sum((1/4 - m**2/4)**r*catalan(r), (r, 0, oo))/2, True))  (erwartet 1 - m)
+   Kontrolle Verlaufsaufzaehlung (n <= 14, m = 0.6) gegen Formel: max Abweichung 3.47e-18
+   Spalten: m | Masse bis k=400000 (1 - m) | p_1 | Tail-Summe_(k<=1000) | Tail-Summe_(k<=100000) | TV glatt (norm) | TV Casimir (norm) | halbe L1 glatt (unnorm) | halbe L1 Casimir (unnorm)
+   m = 0.0000000 0.0                                                Masse 0.9987384 (1.0000000) p1 = 0.500000 Tail<=1000: 48.500 Tail<=1e5: 502.630 TVg = 0.333333 TVc = 0.357147 L1g = 0.332703 L1c = 0.357148
+   m = 0.1000000 0.1                                                Masse 0.9000000 (0.9000000) p1 = 0.495000 Tail<=1000: 108.098 Tail<=1e5: 10008.100 TVg = 0.333333 TVc = 0.308618 L1g = 0.290821 L1c = 0.312779
+   m = 0.2000000 0.2                                                Masse 0.8000000 (0.8000000) p1 = 0.480000 Tail<=1000: 203.200 Tail<=1e5: 20003.200 TVg = 0.333333 TVc = 0.308618 L1g = 0.263133 L1c = 0.277779
+   m = 0.3000000 0.3                                                Masse 0.7000000 (0.7000000) p1 = 0.455000 Tail<=1000: 301.633 Tail<=1e5: 30001.633 TVg = 0.333333 TVc = 0.308618 L1g = 0.249821 L1c = 0.260403
+   m = 0.4000000 0.4                                                Masse 0.6000000 (0.6000000) p1 = 0.420000 Tail<=1000: 400.900 Tail<=1e5: 40000.900 TVg = 0.333333 TVc = 0.308618 L1g = 0.250133 L1c = 0.260715
+   m = 0.5000000 0.5                                                Masse 0.5000000 (0.5000000) p1 = 0.375000 Tail<=1000: 500.500 Tail<=1e5: 50000.500 TVg = 0.333333 TVc = 0.308618 L1g = 0.267904 L1c = 0.273603
+   m = 0.6000000 0.6                                                Masse 0.4000000 (0.4000000) p1 = 0.320000 Tail<=1000: 600.267 Tail<=1e5: 60000.267 TVg = 0.333333 TVc = 0.308618 L1g = 0.303258 L1c = 0.305526
+   m = 0.7000000 0.7                                                Masse 0.3000000 (0.3000000) p1 = 0.255000 Tail<=1000: 700.129 Tail<=1e5: 70000.129 TVg = 0.353573 TVc = 0.311380 L1g = 0.350087 L1c = 0.350267
+   m = 0.8000000 0.8                                                Masse 0.2000000 (0.2000000) p1 = 0.180000 Tail<=1000: 800.050 Tail<=1e5: 80000.050 TVg = 0.400000 TVc = 0.350852 L1g = 0.400000 L1c = 0.400000
+   m = 0.9000000 0.9                                                Masse 0.1000000 (0.1000000) p1 = 0.095000 Tail<=1000: 900.011 Tail<=1e5: 90000.011 TVg = 0.450000 TVc = 0.400839 L1g = 0.450000 L1c = 0.450000
+   m = 0.2000000 0.2 (Testwert H345 Teil C)                         Masse 0.8000000 (0.8000000) p1 = 0.480000 Tail<=1000: 203.200 Tail<=1e5: 20003.200 TVg = 0.333333 TVc = 0.308618 L1g = 0.263133 L1c = 0.277779
+   m = 0.3333333 1/3 (Liste H356)                                   Masse 0.6666667 (0.6666667) p1 = 0.444444 Tail<=1000: 334.667 Tail<=1e5: 33334.667 TVg = 0.333333 TVc = 0.308618 L1g = 0.248457 L1c = 0.259039
+   m = 0.5000000 1/2 (Liste H356)                                   Masse 0.5000000 (0.5000000) p1 = 0.375000 Tail<=1000: 500.500 Tail<=1e5: 50000.500 TVg = 0.333333 TVc = 0.308618 L1g = 0.267904 L1c = 0.273603
+   m = 0.6000000 0.6 (Testwert H345/H359)                           Masse 0.4000000 (0.4000000) p1 = 0.320000 Tail<=1000: 600.267 Tail<=1e5: 60000.267 TVg = 0.333333 TVc = 0.308618 L1g = 0.303258 L1c = 0.305526
+   m = 0.5773503 1/sqrt3 (Liste H356)                               Masse 0.4226497 (0.4226497) p1 = 0.333333 Tail<=1000: 577.660 Tail<=1e5: 57735.336 TVg = 0.333333 TVc = 0.308618 L1g = 0.293597 L1c = 0.297028
+   m = 0.5494056 beta_sym (H356 Liste, H359 D)                      Masse 0.4505944 (0.4505944) p1 = 0.349077 Tail<=1000: 549.775 Tail<=1e5: 54940.930 TVg = 0.333333 TVc = 0.308618 L1g = 0.283608 L1c = 0.287135
+   m = 0.8000000 4/5 (eps = 1/2, H324 B2)                           Masse 0.2000000 (0.2000000) p1 = 0.180000 Tail<=1000: 800.050 Tail<=1e5: 80000.050 TVg = 0.400000 TVc = 0.350852 L1g = 0.400000 L1c = 0.400000
+   m = 0.8440405 m_M = 2b/(1+b^2) (H324, H343, H345)                Masse 0.1559595 (0.1559595) p1 = 0.143798 Tail<=1000: 844.069 Tail<=1e5: 84404.080 TVg = 0.422020 TVc = 0.372860 L1g = 0.422020 L1c = 0.422020
+   m = 0.9987908 m_Kern = tanh(3 artanh m_M) (H345/H359 Kern 3 mu)  Masse 0.0012092 (0.0012092) p1 = 0.001208 Tail<=1000: 998.791 Tail<=1e5: 99879.082 TVg = 0.499395 TVc = 0.450235 L1g = 0.499395 L1c = 0.499395
+   Folge: Der Tail P(T > k+1) geht gegen m (m > 0) bzw. wie k^(-1/2) (m = 0): die Summe der Tails divergiert; die Wahrscheinlichkeitsmasse der T-Verteilung ist 1 - m (schliesst nur bei m = 0).
+
+(iii) Zaehlung ueber die Norm des Zweigs: Term = Norm^2 des Verlaufs 'k+1 gleiche Ausgaenge' mit den Norm-Koeffizienten c+-^2 = 1/(2 cosh 2 kappa) (H359 A) auf dem reellen Feld (N_A = N_B)
+   Term_norm(n) - (a^n + b^n) mit a = e^mu/(2 cosh mu) (m = tanh mu): n = 2..7: [0, 0, 0, 0, 0, 0]
+   Das ist dieselbe Kette wie K1 (Born-Gewicht = Anteil der Norm, H359 A); numerisch: groesste Differenz Norm-Term gegen K1-Term fuer k = 1..50, m = m_M: 6.106226635438361e-16
+   Summe, Schluss, TV: wie K1 (Tabelle oben); die Lesart ist keine neue Kette.
+
+   (Bericht, nicht Hauptergebnis) (iii-b) Gewicht je Schritt = Norm (erste Potenz) statt Norm^2 der Zweigamplituden:
+   m = beta_sym Summe_(k=1..399) = 1.5929292 (Berichtswert; K1: 2.7293992); Stromerhaltung je Knoten: nicht gegeben (Gewicht ist nicht der Norm-Anteil)
+   m = m_M      Summe_(k=1..399) = 3.1243590 (Berichtswert; K1: 10.9084181); Stromerhaltung je Knoten: nicht gegeben (Gewicht ist nicht der Norm-Anteil)
+
+Teil D: Tabelle Kandidat x (schliesst? | bei welchem m | Abstand glatt / Casimir | S2 aus S10? | S10 aus S2?)
+  K1  S10-Kette ab z = 0 (Summe a^(k+1) + b^(k+1))
+      schliesst: nur m = 0 (Summe - 1 = 4m^2/(1-m^2)); Bestandsstaerken (alle m > 0): Summe von 1.1667 (m = 0.2) bis 1652 (m_Kern)
+      Abstand (normiert, m aus Katalog m > 0): glatt 0.0643 bis 0.9930; Casimir 0.1058 bis 0.9935; bei m = 0: glatt 3.8e-17, Casimir 0.0491607
+      S2 aus S10: nur bei m = 0 (dann glatte Kette, nicht Casimir); S10 aus S2: siehe K3
+  K2  Schluss erzwingt m: m = 0 allein; S10 dort leer (Gewichte (1 +- 0*z)/2 = 1/2); Bestand: m = 0 nur als erster Stoss
+  K3  Familie s: Summe = 1 bei mu != 0 nur s = 0 (Gewichte 1/2); Stromerhaltung nur s = 1 (Summe - 1 = 9.9084 bei m_M); Erhaltungssaetze der Feldgleichung: s = 0
+      S10 aus S2 (Summe 1, Faktor 2) + Erhaltungssaetze: Nein (liefert s = 0, Strom nicht erhalten, Drift -0.0788 bei eta = 0.3, mu = 0.6); S2-Form aus S10: Faktor 2 und geometrische Form nur bei m = 0
+  (i) Gewichte aus <z>: schliesst fuer jedes m (w = 1/2); Abstand glatt 0, Casimir 0.0491607; Strom nur im Ensemble-Mittel erhalten, je Knoten nicht; keine m-Abhaengigkeit, S10 wirkt nicht
+  (ii) Stromwechsel: schliesst bei m = 0 (Masse 1) fuer die Wahrscheinlichkeit (T-Verteilung), Masse 1 - m sonst; Tail-Summe divergiert fuer jedes m; Abstand bei m = m_M: glatt 0.4220, Casimir 0.3729 (normiert)
+  (iii) Norm des Zweigs: identisch mit K1 (Born-Gewicht = Normanteil), keine eigene Kette; Zahlen wie K1
