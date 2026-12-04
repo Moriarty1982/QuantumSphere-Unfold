@@ -286,3 +286,5 @@ Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, elfter Schritt): Grundlage zusätzlich
 Nachtrag 04.12.2026 (nach 0.8.0, Entwurf, zwölfter Schritt): Grundlage zusätzlich die Companion-Runde v5-r17 (vierte Richtung und vierter Bereich, H418, H419, H420; Quellstand nach v5.9.0, ohne eigene DOI).
 5.4/Tests: ein Absatz (H418 bis H420) und ein Satz zur Seed-Liste. Zusammenfassung um einen Satz ergänzt. Anhang D.1 um einen Eintrag unter „Neu“ ergänzt. Neuer Literatureintrag
 `layerv5r17`. Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen). Fassungsnummer, DOIs und Register der Fassung 0.8.0 unverändert. Prüfbau siehe PR.
+
+Prüfbau 04.12.2026 (pdfLaTeX, drei Läufe, TeX Live 2023 im Container): Preprint 0.9.0 117 Seiten, 0 Overfull, keine undefinierten Verweise (Eingabetabelle von 5.11 als longtable, Paket `longtable` ergänzt).
