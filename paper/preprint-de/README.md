@@ -226,6 +226,8 @@ neu `layerv5r18` (Links auf `main`, vor dem Release auf den Merge-Commit pinnen)
 vorhanden ist; Klammern, Umgebungen, Labels (keine doppelten, keine undefinierten außer den Abbildungslabels aus `figures/`) und Zitate per Skript geprüft.
 Jeder Zenodo-Schritt nur mit Freigabe des Autors.
 
+Nachtrag 4.12.2026 (Entwurf 0.9.0, kein Release): Stand der Companion-Runde v5-r19 (H421–H440; Quellstand, `notes/research/v5_r19_b2_leck/`) eingearbeitet: Absatz „Der vierte Bereich, das Bit B2 und das Leck zwischen M und T“ (`08-tests.tex`, vor der Bilanz der Seed-Tests), Zusammenfassung um einen Satz ergänzt, Literatureintrag `layerv5r19` (gepinnt auf bea1a324), Anhang D neuer Abschnitt „Nächste Fassung (in Vorbereitung): Stand v5-r19 gegenüber Fassung 0.9.0“ (Label `app:changes-next`). Fassungsnummer, DOIs und Register unverändert; Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen); OP1–OP5, C5, C6/T2 offen.
+
 ## Querverweise
 
 - [QuantumSphere-Unfold auf GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold). Grundlage der Fassung 0.1.0 war der [`main`-Stand nach PR #211](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/f2a4e687273f2ec7f4124d490e696e07c00f387a) vom 20. November 2026; die Links des heutigen Entwurfs sind auf Commit [`d2020d17`](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/d2020d178a483d1baa7be3871ca2e9d597992059) (Merge von PR #268, Runden bis v4.10.0-r55) gepinnt.
