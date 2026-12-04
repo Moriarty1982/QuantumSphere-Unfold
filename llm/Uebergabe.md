@@ -4,7 +4,7 @@
 
 - **H416** (k644, Vorab `Vorab_H416.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/selbststabilisierung_h416/`, `Ergebnis_H416.md`): Will sich das System selbst stabilisieren, und legt ein Stabilitätsprinzip mehrere Seed-Einträge zugleich fest? **Widerlegt.** Teil A: Der Bestandsfluss erhält jede Norm, der Seed ist neutral stabil, kein Attraktor (Dämpfung nicht im Bestand). Teil B: Keine der Dämpfungen F1 (Abschluss), F2 (Energie aus S6), F3 (Strom aus S10) wählt Z2, S4, S11-Zweig oder B2 im Sinn der Daten; nur F1 wählt bei S4, aber (G), gegen die Daten (nicht blind, H298). Grund: Die Alternativen sind Bilder unter Symmetrien des Bestands (C, J_B); ein invariantes Funktional trennt sie nicht. Python (k644) + Wolfram (k644b) stimmen überein; Qiskit nicht eingesetzt. **Seed-Liste gleich: 7 Zahlen, 2 Bits, 9 Setzungen.** Seed-Liste und Wiki nachgezogen; Artikel nicht berührt (H416 kommt in Runde v5-r16).
 - **Weggabel bei Marc:** (a) Strang anhalten, H416 in Runde v5-r16 aufnehmen (Empfehlung); (b) Seed als Wahl eines Symmetriebruchs führen und prüfen, ob ein einziger Bruch (etwa von C) alle vier Bits festlegt; (c) Abschluss gegen Parität (H298) wieder aufnehmen.
-- Zuletzt vergeben H416, k644; **nächste freie Nummern H417, k645**. Nächste Runde v5-r16 (soll H416 aufnehmen).
+- Zuletzt vergeben H416, k644 (dieser Strang) und H417, k647 (paralleler Thread, Seed-Landschaft); **nächste freie Nummern H418, k648**. Nächste Runde v5-r16 (soll H416 und H417 aufnehmen).
 
 ## 04.12.2026 · Runde v5-r15 gebaut – Stand festgehalten · Claude-Thread „weitermachen“
 
@@ -20,6 +20,12 @@
 Bei lokalen Forschungsversuchen das LLM als Rechenwerk nach dem QAM-Paper einsetzen. Es formuliert Ansätze und MML-Anfragen, MMA führt sie aus. Das Modell liest die Belege und reagiert auf CONTINUE, GUARD oder REJECT. Codex prüft anschließend Mathematik, Prämissenspuren und offene Guards und korrigiert bei Bedarf. Bei der nächsten Übergabe mitnehmen.
 
 OP1 ist der Pilotfall. Das Zählpostulat bleibt offen. Der bekannte Zahlenwert im Systemtext von sphaera-test schließt einen blinden Nachweis aus. Bei Modellvergleichen Zielwerte ausblenden und die tatsächlich eingesparte Prüfarbeit messen.
+
+## 04.12.2026 · H417 (k647) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H417** (Vorab `Vorab_H417.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/seed_landschaft_h417/`, `Ergebnis_H417.md`, `Quellen_Multiversum.md`): trägt teilweise. 85 verschiedene Welten aus 8 diskreten Wahlen, 72 datenfrei materiefähig; Baumzuordnung fällt nur anthropisch (m_e 13–23 MeV vertauscht), Rest durch Daten. Seed-Liste gleich.
+- **Weggabel bei Marc:** (1) Maß über die Landschaft suchen (Empfehlung); (2) Landschaft auf Quarks ausdehnen; (3) ruhen.
+- H416 und k644–k646 gehören dem parallelen Strang „Selbststabilisierung“. Zuletzt vergeben hier H417, k647.
 
 ## 04.12.2026 · H415 (k643) · Claude-Thread „weitermachen“
 
