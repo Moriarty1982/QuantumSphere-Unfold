@@ -1,22 +1,18 @@
 # Deutscher Preprint, Fassung 0.9.0: Release-Paket
 
-**Status (4.12.2026): vorbereitet (Entwurf); nicht reserviert, nicht hochgeladen, nicht veröffentlicht.** Es gibt keinen Zenodo-Entwurf und keine
-Version-DOI. Jeder Zenodo-Schritt braucht die ausdrückliche Freigabe des Autors. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.8.0 vom
+**Status (4.12.2026): Version-DOI 10.5281/zenodo.24830838 reserviert (Deposition 24830838); Upload und Veröffentlichung folgen.** DOIs reserviert am 4.12.2026 mit Freigabe des Autors (Karte „Reservieren und veröffentlichen“): Companion v5.10.0 10.5281/zenodo.24830837, Preprint 0.9.0 10.5281/zenodo.24830838, „One Object, Three Frames“ 1.6.0 10.5281/zenodo.24830839, QAM-Paper 1.3.0 10.5281/zenodo.24830842. Ab jetzt nur `deposition_id`. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.8.0 vom
 2.12.2026, [Record 24749856](https://zenodo.org/records/24749856), DOI 10.5281/zenodo.24749856 (99 Seiten). Ältere Fassungen bleiben sichtbar.
 
-- Quelle: `paper/preprint-de/` (Fassung 0.9.0, Entwurf; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` leer bis zur
-  Reservierung, dann erscheint auf Titelseite, Zusammenfassung und Literatur jeweils die DOI statt „Version-DOI wird reserviert“). Ein Prüfbau
-  (pdfLaTeX) ist bei der Vorbereitung nicht gelaufen (kein TeX im Container); Klammern, Umgebungen, Labels, Verweise und Zitate sind per Skript
-  geprüft. Vor dem Upload bauen und Overfull-Meldungen, undefinierte Verweise und Seitenzahl prüfen.
-- Grundlage: Companion v5.10.0 (Runden v5-r06 bis v5-r17 und Register v5-r18, Stand 4.12.2026; Version-DOI noch nicht reserviert; Vorgänger
-  v5.9.0, 10.5281/zenodo.24749833). Auf demselben Stand: „One Object, Three Frames“ 1.6.0 (Vorgänger 1.5.0, 10.5281/zenodo.24749857) und das
-  QAM-Paper 1.3.0 (Vorgänger 1.2.0, 10.5281/zenodo.24749832; Concept-DOI 10.5281/zenodo.24655029), beide noch nicht reserviert.
+- Quelle: `paper/preprint-de/` (Fassung 0.9.0, Entwurf; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` seit der
+  Reservierung gesetzt, Titelseite, Zusammenfassung und Literatur zeigen die DOIs). Prüfbau mit pdfLaTeX im Container: 0 Overfull, keine
+  undefinierten Verweise.
+- Grundlage: Companion v5.10.0 (Runden v5-r06 bis v5-r17 und Register v5-r18, Stand 4.12.2026; Version-DOI 10.5281/zenodo.24830837; Vorgänger
+  v5.9.0, 10.5281/zenodo.24749833). Auf demselben Stand: „One Object, Three Frames“ 1.6.0 (10.5281/zenodo.24830839; Vorgänger 1.5.0, 10.5281/zenodo.24749857) und das
+  QAM-Paper 1.3.0 (10.5281/zenodo.24830842; Vorgänger 1.2.0, 10.5281/zenodo.24749832; Concept-DOI 10.5281/zenodo.24655029).
 - Metadaten: `release/zenodo/metadata_preprint_de_0_9_0.json` (isVersionOf 24405552, isNewVersionOf 0.8.0 24749856, isSupplementTo Companion
-  v5.10.0, references Companion v5.9.0, „One Object, Three Frames“ 1.6.0, QAM-Paper 1.3.0 und Repository). Die drei noch nicht reservierten DOIs
-  stehen dort als Platzhalter `10.5281/zenodo.RESERVE-COMPANION-V5.10.0`, `10.5281/zenodo.RESERVE-OOTF-1.6.0` und
-  `10.5281/zenodo.RESERVE-QAM-PAPER-1.3.0`; vor dem Upload ersetzen, sonst lehnt Zenodo die Metadaten ab. Gegenstück: der Platzhalter
-  `10.5281/zenodo.RESERVE-PREPRINT-DE-0.9.0` gilt in den Metadaten der drei anderen Veröffentlichungen (`references` bzw. `isSupplementedBy`).
-- Payload: `Quantum_Sphaera_Preprint_0.9.0.pdf` (noch zu bauen, nach der Reservierung mit Version-DOI auf der Titelseite) und `SHA256SUMS.txt`.
+  v5.10.0, references Companion v5.9.0, „One Object, Three Frames“ 1.6.0, QAM-Paper 1.3.0 und Repository). Die Platzhalter sind am 4.12.2026 durch die reservierten DOIs
+  ersetzt (24830837, 24830839, 24830842); die drei anderen Records verweisen auf 24830838.
+- Payload: `Quantum_Sphaera_Preprint_0.9.0.pdf` (mit Version-DOI auf der Titelseite) und `SHA256SUMS.txt`.
 - Beschreibung, Kurzfassung und Prüfliste: `paper/preprint-de/ZENODO.md`.
 
 ## Änderungen gegenüber 0.8.0
