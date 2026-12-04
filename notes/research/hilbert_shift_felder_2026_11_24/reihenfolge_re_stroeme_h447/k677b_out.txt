@@ -1,0 +1,57 @@
+(* Echte Ausgabe des Wolfram-Aufrufs (WolframLanguageEvaluator) mit dem Inhalt von k677b_gegenprobe.wl, in drei Aufrufen (Zeitlimit 60 s): (1) T1 symbolisch; (2) T3 cv-Reste; (3) T3 Lagen.
+   Aenderungen gegenueber der .wl-Datei nur zur Laufzeit: prec = 20 statt 30 und x-Raster {0, x0, 0.05} in (2)/(3) (30 Stellen und 5 Punkte liefen ueber 60 s; dreifacher Aufruf mit gleichen Definitionen, cvS mit vorab berechneter Richtung dS und Zwischenspeicher cvC).
+   Praefix "During evaluation of In[1]:=" entfernt. GEKUERZT: in Teil (2) stehen 96 Zeilen (Ebene, kap, sRe, Reihenf., Zuordnung, j, j', s, Rest); hier nur 12 Beispielzeilen und die Zusammenfassung; alle 96 Reste waren 0 (Genauigkeit >= 20 Stellen). *)
+Warnung (getrennt): Symbol::undefined2: Global symbols "Kc, Kop, V, Y, A, B ..." (lokale Namen in Module/With/Table; keine Rechenfehler). Dazu General::messages (Sammelhinweis). Rueckgabewert jeweils Out[1]= Null.
+
+=== (1) T1 symbolisch in delta ===
+=== k677b Gegenprobe (Wolfram): T1 symbolisch in delta, T3 Reste; kanonisch (e1,e2,e4), 30 Stellen ===
+T1 (symbolisch in delta): K(fdc[sRe delta, order, j]) - fdc[-sRe delta, rev(order), Mod[-j,3]] -> Simplify (Komponentenliste ueber 3 Orte x 16), alle sRe, Reihenfolge, j
+  (sRe, Reihenf., j, identisch 0): {{1, "g", 0, True}, {1, "g", 1, True}, {1, "g", 2, True}, {1, "g^-1", 0, True}, {1, "g^-1", 1, True}, {1, "g^-1", 2, True}, {-1, "g", 0, True}, {-1, "g", 1, True}, {-1, "g", 2, True}, {-1, "g^-1", 0, True}, {-1, "g^-1", 1, True}, {-1, "g^-1", 2, True}}
+  Anzahl identisch: 12 von 12
+  Kontrolle nur G -> -G (gleiche Reihenfolge, beliebiges j') identisch 0 fuer: {} (leer = nie)
+  Kontrolle ohne K (Feld(sRe,g,j) = Feld(-sRe,g^-1,j'), j' beliebig) identisch 0 fuer: {} (leer = nie)
+  Nur Realteil (Re8): Feld8(sRe,g,j) = Feld8(-sRe,g^-1,j') identisch 0 fuer (sRe, Reihenf., j, j'): {{1, "g", 0, 0, True}, {1, "g", 1, 2, True}, {1, "g", 2, 1, True}}
+Operator K = diag(1_8,-1_8): K(ab) - K(a) K(b) fuer symbolische a, b:
+  Automorphismus: True
+  K u(al, n) = u(-al, n): True
+T1 cv_F und cv_S symbolisch in delta: cv(Feld(sRe, g, j)) = cv(Feld(-sRe, g^-1, -j)) ?
+  (sRe, Reihenf., j, cvF identisch, cvS identisch): {{1, "g", 0, True, True}, {1, "g", 1, True, True}, {1, "g", 2, True, True}, {1, "g^-1", 0, True, True}, {1, "g^-1", 1, True, True}, {1, "g^-1", 2, True, True}, {-1, "g", 0, True, True}, {-1, "g", 1, True, True}, {-1, "g", 2, True, True}, {-1, "g^-1", 0, True, True}, {-1, "g^-1", 1, True, True}, {-1, "g^-1", 2, True, True}}
+  Anzahl (F, S) identisch: {12, 12} von 12
+Ende T1.
+
+=== (2) T3 cv-Reste (20 Stellen, x in {0, x0, 0.05}) ===
+T3 (numerisch, 20 Stellen): max Rest ||cv(Zuordnung, j) - cv(gegenueber, j')|| ueber x in {0, x0, 0.05}; je (Ebene, kap, sRe, Reihenf., Zuordnung, j): j', Shift s = (j'-j) mod 3, Rest
+{"F", 2, 1, "g", "k", 0, 2, 2, 0``20.9}
+{"F", 2, 1, "g", "k", 1, 0, 2, 0``20.9}
+{"F", 2, 1, "g", "k", 2, 1, 2, 0``20.9}
+{"F", 2, 1, "g", "k1", 0, 1, 1, 0``20.9}
+{"F", 2, 1, "g^-1", "k", 0, 1, 1, 0``20.9}
+{"F", 2, 1, "g^-1", "k1", 0, 2, 2, 0``20.9}
+{"F", 1, 1, "g", "k", 0, 2, 2, 0``21.2}
+{"S", 2, 1, "g", "k", 0, 2, 2, 0``20.5}
+{"S", 1, 1, "g", "k", 0, 2, 2, 0``20.8}
+{"S", 1, 1, "g", "k1", 0, 1, 1, 0``20.8}
+{"S", 1, -1, "g^-1", "k", 0, 1, 1, 0``20.8}
+{"S", 1, -1, "g^-1", "k1", 0, 2, 2, 0``20.8}
+  Verschiebung s je (Reihenf., sRe, Zuordnung) (Menge): {{{{"g", 1, "k", {2}}, {"g", 1, "k1", {1}}}, {{"g", -1, "k", {2}}, {"g", -1, "k1", {1}}}}, {{{"g^-1", 1, "k", {1}}, {"g^-1", 1, "k1", {2}}}, {{"g^-1", -1, "k", {1}}, {"g^-1", -1, "k1", {2}}}}}
+  groesster Rest ueber alle Zeilen: 0``20.51519486299545
+
+=== (3) T3 Lagen ===
+T3 Lage a(x0) je Zuordnung, j = 0,1,2; a - Z01 [Grad]:
+S kap 1 sRe 1 g g j 0: a = -31.13380729323066950254870114955624606139; a - Z01 = 0 (18 Stellen)
+S kap 1 sRe 1 g g j 1: a = 88.86619270676933049745129885044375393848; a - Z01 = 120
+S kap 1 sRe 1 g g j 2: a = -151.13380729323066950254870114955624606025; a - Z01 = -120
+S kap 1 sRe 1 g k j 0: a - Z01 = -120; j 1: a - Z01 = 0 (18 Stellen); j 2: a - Z01 = 120
+S kap 1 sRe 1 g k1 j 0: a - Z01 = 120; j 1: -120; j 2: 0 (18 Stellen)
+F kap 2 sRe 1 g^-1 g j 0: a = -31.1338072932306695025487011495562460464; a - Z01 = 0 (18 Stellen); j 1: -120; j 2: +120
+F kap 2 sRe 1 g^-1 k j 0: -120; j 1: +120; j 2: 0 (18 Stellen)
+F kap 2 sRe 1 g^-1 k1 j 0: +120; j 1: 0 (18 Stellen); j 2: -120
+S kap 1 sRe 1 g^-1 g j 0,1,2: a - Z01 = 122.2676145864613390051, 2.2676145864613390051, -117.7323854135386609949
+S kap 1 sRe 1 g^-1 k j 0,1,2: 2.2676145864613390051, -117.7323854135386609949, 122.2676145864613390051
+S kap 1 sRe 1 g^-1 k1 j 0,1,2: -117.7323854135386609949, 122.2676145864613390051, 2.2676145864613390051
+F kap 2 sRe 1 g g j 0,1,2: a - Z01 = 122.2676145864613390051, -117.7323854135386609949, 2.2676145864613390051
+F kap 2 sRe 1 g k j 0,1,2: 2.2676145864613390051, 122.2676145864613390051, -117.7323854135386609949
+F kap 2 sRe 1 g k1 j 0,1,2: -117.7323854135386609949, 2.2676145864613390051, 122.2676145864613390051
+T1 Lage: a(Feld(sRe=+1,g,j)) - a(Feld(-1,g^-1,-j)) an x0 {Ebene, kap, j, Differenz}:
+alle 12 Differenzen (F/S, kap 2/1, j 0,1,2) = 0 auf >= 17 Stellen
+Ende k677b.
