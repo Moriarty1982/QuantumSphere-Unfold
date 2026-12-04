@@ -1,0 +1,393 @@
+
+======================================================================================================================
+H414 (k642)  CP-Bedingung m = G m* G^T mit G = +-1 aus einer antilinearen Symmetrie?  Teil A, C (K1-K4, R1), D
+======================================================================================================================
+phi = x = 0.0395773407; delta = pi/6 - phi = 0.4840214349; Brannen-Wurzeln (nach |r| sortiert) [-0.1958077, 0.9440438, 2.2517639]
+Platzbasis: T = [[0, 0, 1], [-1, 0, 0], [0, -1, 0]], A = [[0, 0, -1], [0, 1, 0], [-1, 0, 0]] (k262b, k368, k641); A-invariante Form {f,b,c},{b,d,-b},{c,-b,f}
+
+======================================================================================================================
+TEIL A (nicht blind): reelle Loesung von N-hat = Fixpunkt von m -> G m* G^T bei G = +1 und G = -1; messneutrale Umphasungen
+======================================================================================================================
+A1  reelle Loesung (H173) b > 0: s13 +0.014263, s12 +0.323687, s23 +0.500000, sd +1.000000, I1 -0.000000, I2 -0.000000
+    reelle Loesung (H173) b < 0: s13 +0.014263, s12 +0.323687, s23 +0.500000, sd -1.000000, I1 -0.000000, I2 -0.000000
+    G = +1: Rest von m - G m* G^T fuer beide reellen Loesungen 0.0e+00; Loesungsraum in der A-invarianten komplex-symmetrischen Form: Dimension 4 (von 8 reellen Parametern)
+    G = -1: Rest von m - G m* G^T fuer beide reellen Loesungen 0.0e+00; Loesungsraum in der A-invarianten komplex-symmetrischen Form: Dimension 4 (von 8 reellen Parametern)
+    Raeume fuer G = +1 und G = -1 gleich (Projektoren, Abstand): 0.0e+00
+    Der Raum ist die reelle A-invariante Form {f,d,b,c} reell (4 Parameter); +1 und -1 geben dieselbe Bedingung, da G m* G^T das Vorzeichen von G nicht sieht.
+A2  Loesungen im Raum G = 1 bei delta = pi/6 - phi, Diagonale 'abs' (Brannen-Singulaerwerte, w-Bedingung): 31 von 120 Starts, 8 verschiedene Beobachtungsvektoren
+      (s13, s12, s23, sd, I1, I2) = +0.15074, +0.21500, +0.50000, +1.00000, +0.00000, +0.00000   [7x]
+      (s13, s12, s23, sd, I1, I2) = +0.04754, +0.30006, +0.50000, +1.00000, +0.00000, +0.00000   [3x]
+      (s13, s12, s23, sd, I1, I2) = +0.15074, +0.21500, +0.50000, -1.00000, +0.00000, +0.00000   [11x]
+      (s13, s12, s23, sd, I1, I2) = +0.13713, +0.22739, +0.50000, +1.00000, +0.00000, +0.00000   [2x]
+      (s13, s12, s23, sd, I1, I2) = +0.04754, +0.30006, +0.50000, -1.00000, +0.00000, +0.00000   [1x]
+      (s13, s12, s23, sd, I1, I2) = +0.01426, +0.32369, +0.50000, +1.00000, +0.00000, +0.00000   [1x]
+      (s13, s12, s23, sd, I1, I2) = +0.13713, +0.22739, +0.50000, -1.00000, +0.00000, +0.00000   [5x]
+      (s13, s12, s23, sd, I1, I2) = +0.01426, +0.32369, +0.50000, -1.00000, +0.00000, +0.00000   [1x]
+A2  Loesungen im Raum G = 1 bei delta = pi/6 - phi, Diagonale 'eq' (Brannen-Singulaerwerte, w-Bedingung): 68 von 120 Starts, 8 verschiedene Beobachtungsvektoren
+      (s13, s12, s23, sd, I1, I2) = +0.15074, +0.21500, +0.50000, -1.00000, +0.00000, +0.00000   [21x]
+      (s13, s12, s23, sd, I1, I2) = +0.13713, +0.22739, +0.50000, -1.00000, +0.00000, +0.00000   [18x]
+      (s13, s12, s23, sd, I1, I2) = +0.15074, +0.21500, +0.50000, +1.00000, +0.00000, +0.00000   [15x]
+      (s13, s12, s23, sd, I1, I2) = +0.04754, +0.30006, +0.50000, +1.00000, +0.00000, +0.00000   [3x]
+      (s13, s12, s23, sd, I1, I2) = +0.13713, +0.22739, +0.50000, +1.00000, +0.00000, +0.00000   [8x]
+      (s13, s12, s23, sd, I1, I2) = +0.04754, +0.30006, +0.50000, -1.00000, +0.00000, +0.00000   [1x]
+      (s13, s12, s23, sd, I1, I2) = +0.01426, +0.32369, +0.50000, +1.00000, +0.00000, +0.00000   [1x]
+      (s13, s12, s23, sd, I1, I2) = +0.01426, +0.32369, +0.50000, -1.00000, +0.00000, +0.00000   [1x]
+
+A3  diagonale Umphasungen G = diag(e^{i a1}, e^{i a2}, e^{i a3}): m = D R D, D = diag(e^{i a_k/2}), R = reelle Loesung (b > 0).
+    Jacobi-Matrix der Messgroessen (s13, s12, s23, sd, I1, I2) nach (a1, a2, a3) bei a = 0 (b > 0): Singulaerwerte [0.311546, 0.157539, 0.0]
+    Nullrichtung (Singulaerwert 3.4e-12): [-1.0, -1.0, -1.0]  (= (1,1,1): gemeinsame Phase e^{i a} * 1)
+    Spalten der Jacobi-Matrix (Wirkung von a1, a2, a3 einzeln):
+      d/d a1: +0.00000, +0.00000, +0.09825, +0.00000, +0.07456, +0.03656
+      d/d a2: +0.00000, +0.00000, +0.08382, -0.00000, -0.21271, -0.00951
+      d/d a3: +0.00000, +0.00000, -0.18207, -0.00000, +0.13816, -0.02705
+    Gitter a_k in (2 pi/24) Z: 13824 Punkte; messneutral (alle 6 Groessen auf 1e-8): 24
+      davon mit a1 = a2 = a3 (G = e^{i a} 1): 24 (Erwartung 24); andere messneutrale Punkte: []
+    G = 1 mit D = diag(1,-1,1) (Vorzeichen von b): Beobachtungsvektor [0.014263, 0.323687, 0.5, -1.0, -0.0, -0.0] (sd wechselt das Vorzeichen: G = 1 legt das Vorzeichen von b nicht fest)
+    Ergebnis A3: messneutral ist nur die gemeinsame Phase G = e^{i a} * 1 (Majorana-Invarianten I1, I2 eingeschlossen); die Einzelphasen a_k aendern Messgroessen.
+
+======================================================================================================================
+TEIL C, K1/K2, Feldebene (blind): Z gegen D_theta und G; S6-Einheit i = sign(c) R(e8); Abbildung c -> c' = eps g c
+======================================================================================================================
+Konvention: Symmetrie (Z, Koordinatenspiegelungen): s_i Z L(u_i(theta)) Z^T = eps L(u_i'(thp theta)), s8 Z L(e8) Z^T = eps L(e8), x0-Vorzeichen = eps (k554 Teil C).
+  g: Z G Z^T = g G. Neue Rate c' = eps g c (Herleitung: Z (D + c G) Z^T = eps D' + c g G). zeta: Z R(e8) Z^T = zeta R(e8).
+  Antilinear bezueglich fester Einheit R(e8): zeta = -1. Antilinear unter S6 (Einheit i = sign(c) R(e8) wird mitgenommen): Z i Z^T = sign(c) zeta R(e8), i' = sign(c') R(e8) = eps g sign(c) R(e8):
+  unter S6 linear genau dann, wenn zeta = eps g, antilinear genau dann, wenn zeta = -eps g. Zusaetzlich: Verhalten gegen L(e7), R(e7) (Einheit i der Ladungsrichtung e7, H8/k262).
+
+Cayley-Dickson-Involution auf O (H8, e1,e2,e3 fest, e4..e7 negiert), fortgesetzt (a,b) -> (phi a, phi b) auf S: Automorphismus-Defekt 0.0e+00
+Cayley-Dickson-Involution auf S mit l = e8 (p + q l -> p - q l, p, q in O): Z = C = diag(1^8, -1^8): Automorphismus-Defekt 0.0e+00; K0 Anti-Automorphismus-Defekt 0.0e+00
+
+Kandidaten und Eigenschaften (Restnorm: kleinste ueber eps, thp und die Vorzeichen je Richtung, ohne Vertauschung der x_i):
+Z                                    Rest D_theta  Rest G(+-)    [Z,G] zeta(R8) zeta(L8)  z(L7)  z(R7)  Symmetrien (nur Spiegelungen | mit Vertauschung)
+1                                        0.00e+00    0.00e+00  0.0e+00        1        1      1      1  2 | 2
+C  (CD-Involution auf S, l = e8)         0.00e+00    0.00e+00  5.7e+00       -1       -1      1      1  2 | 2
+K0 (Konjugation)                         8.00e+00    3.74e+00  4.2e+00        0        0      0      0  0 | 0
+C K0                                     8.00e+00    3.74e+00  3.7e+00        0        0      0      0  0 | 0
+CD_O (CD-Involution auf O, H8)           0.00e+00    0.00e+00  0.0e+00        1        1     -1     -1  2 | 2
+CD_O C                                   0.00e+00    0.00e+00  5.7e+00       -1       -1     -1     -1  2 | 2
+K0 CD_O                                  8.00e+00    3.74e+00  4.2e+00        0        0      0      0  0 | 0
+K0 C CD_O                                8.00e+00    3.74e+00  3.7e+00        0        0      0      0  0 | 0
+
+Symmetrien der Feldgleichung je Kandidat (Z, eps = Vorzeichen von x0, thp, g, c' = eps g c, zeta; linear/antilinear):
+  Z = 1                                  x0 +1, x1..x7 +++++++, x8 +1; D -> +1 D; theta -> +1 theta; G -> +1 G; c -> +1 c; zeta(R8) = +1; feste Einheit R(e8): linear; unter S6: linear
+  Z = 1                                  x0 -1, x1..x7 -------, x8 -1; D -> -1 D; theta -> +1 theta; G -> +1 G; c -> -1 c; zeta(R8) = +1; feste Einheit R(e8): linear; unter S6: antilinear
+  Z = C  (CD-Involution auf S, l = e8)   x0 +1, x1..x7 +++++++, x8 -1; D -> +1 D; theta -> -1 theta; G -> -1 G; c -> -1 c; zeta(R8) = -1; feste Einheit R(e8): antilinear; unter S6: linear
+  Z = C  (CD-Involution auf S, l = e8)   x0 -1, x1..x7 -------, x8 +1; D -> -1 D; theta -> -1 theta; G -> -1 G; c -> +1 c; zeta(R8) = -1; feste Einheit R(e8): antilinear; unter S6: antilinear
+  Z = CD_O (CD-Involution auf O, H8)     x0 +1, x1..x7 +++----, x8 +1; D -> +1 D; theta -> +1 theta; G -> +1 G; c -> +1 c; zeta(R8) = +1; feste Einheit R(e8): linear; unter S6: linear
+  Z = CD_O (CD-Involution auf O, H8)     x0 -1, x1..x7 ---++++, x8 -1; D -> -1 D; theta -> +1 theta; G -> +1 G; c -> -1 c; zeta(R8) = +1; feste Einheit R(e8): linear; unter S6: antilinear
+  Z = CD_O C                             x0 +1, x1..x7 +++----, x8 -1; D -> +1 D; theta -> -1 theta; G -> -1 G; c -> -1 c; zeta(R8) = -1; feste Einheit R(e8): antilinear; unter S6: linear
+  Z = CD_O C                             x0 -1, x1..x7 ---++++, x8 +1; D -> -1 D; theta -> -1 theta; G -> -1 G; c -> +1 c; zeta(R8) = -1; feste Einheit R(e8): antilinear; unter S6: antilinear
+Anzahl Symmetrien (nur Spiegelungen): 8
+Kontrolle k554: Z in {1, C} liefert 4 Symmetrien, K0 und C K0 keine: {'1': 2, 'C  (CD-Involution auf S, l = e8)': 2, 'K0 (Konjugation)': 0, 'C K0': 0}
+
+======================================================================================================================
+TEIL C, K3, Feldebene (blind): Suche ueber alle Vorzeichen-Permutations-Automorphismen und -Anti-Automorphismen von S
+======================================================================================================================
+Oktonion-Automorphismen mit Vorzeichen-Permutationsmatrix (1, 2, 4 -> Bilder), fortgesetzt auf S: 1344 (Erwartung 1344); mit C: 2688 (H341: 2688)
+Z geprueft: 5376 (4 Familien je 1344); Z mit mindestens einer Symmetrie (mit Vertauschung der x_1..x_7): {'Aut': 1344, 'Aut C': 1344, 'K0 Aut': 0, 'K0 Aut C': 0}; Rechenzeit 358 s
+Klassen (Familie, eps, thp, g, zeta, c'/c, fest-R(e8), unter S6, Vertauschung = id?) : Anzahl
+  ('Aut C', -1, -1, -1, -1, 1, 'antilinear', 'antilinear', False): 1336
+  ('Aut C', -1, -1, -1, -1, 1, 'antilinear', 'antilinear', True): 8
+  ('Aut C', 1, -1, -1, -1, -1, 'antilinear', 'linear', False): 1336
+  ('Aut C', 1, -1, -1, -1, -1, 'antilinear', 'linear', True): 8
+  ('Aut', -1, 1, 1, 1, -1, 'linear', 'antilinear', False): 1336
+  ('Aut', -1, 1, 1, 1, -1, 'linear', 'antilinear', True): 8
+  ('Aut', 1, 1, 1, 1, 1, 'linear', 'linear', False): 1336
+  ('Aut', 1, 1, 1, 1, 1, 'linear', 'linear', True): 8
+Verschiedene Klassen (eps, thp, g, zeta, c'/c, fest, S6) ueber alle Z: 4
+  (-1, -1, -1, -1, 1, 'antilinear', 'antilinear')
+  (-1, 1, 1, 1, -1, 'linear', 'antilinear')
+  (1, -1, -1, -1, -1, 'antilinear', 'linear')
+  (1, 1, 1, 1, 1, 'linear', 'linear')
+Davon unter S6 antilinear: 2: [(-1, -1, -1, -1, 1, 'antilinear', 'antilinear'), (-1, 1, 1, 1, -1, 'linear', 'antilinear')]
+
+======================================================================================================================
+TEIL C, K1/K2, Traeger (blind): Wirkung auf z_k = s_k + i v_k (k262, Platzbasis), induziertes G
+======================================================================================================================
+Traegerdefinition (k262, Zeilen 1-60 von k262_setzungen.py): Platz k = Schlitz pos[k] der Albert-Matrix; s_k = Skalaranteil des Schlitzes k, v_k = Anteil laengs u_k = rho^k e7 (Ladungsrichtung der Kopie k); z_k = s_k + i v_k.
+  S3 der Kopien: rho = Drehung (e_i, e_{i+8}) um 2 pi/3 (i = 1..7), refl = C = diag(1^8, -1^8); M-Nummern 0..5 = 1, rho, rho^2, refl, refl rho, refl rho^2.
+  Elemente der Gruppe (R, M) mit R in den 24 Wuerfeldrehungen: 24; je M-Nummer: {0: 4, 3: 4, 5: 4, 2: 4, 1: 4, 4: 4}
+  T (Z3 der geladenen Leptonen, k262b) = A-Matrix von (R, M) = [(17, 'rho', 'linear')]
+  A (ungerade Z2 von N-hat, k262b)     = A-Matrix von (R, M) = [(21, 'refl rho', 'antilinear auf z')]
+  Elemente nach M (A-Matrix auf s, Wirkung auf v = +-A, det A):
+   M = 1          : R#0: A = [[1, 0, 0], [0, 1, 0], [0, 0, 1]] linear det 1; R#1: A = [[1, 0, 0], [0, -1, 0], [0, 0, -1]] linear det 1; R#2: A = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]] linear det 1; R#3: A = [[-1, 0, 0], [0, -1, 0], [0, 0, 1]] linear det 1
+   M = rho        : R#16: A = [[0, 0, 1], [1, 0, 0], [0, 1, 0]] linear det 1; R#17: A = [[0, 0, 1], [-1, 0, 0], [0, -1, 0]] linear det 1; R#18: A = [[0, 0, -1], [1, 0, 0], [0, -1, 0]] linear det 1; R#19: A = [[0, 0, -1], [-1, 0, 0], [0, 1, 0]] linear det 1
+   M = rho^2      : R#12: A = [[0, 1, 0], [0, 0, 1], [1, 0, 0]] linear det 1; R#13: A = [[0, 1, 0], [0, 0, -1], [-1, 0, 0]] linear det 1; R#14: A = [[0, -1, 0], [0, 0, 1], [-1, 0, 0]] linear det 1; R#15: A = [[0, -1, 0], [0, 0, -1], [1, 0, 0]] linear det 1
+   M = refl = C   : R#4: A = [[-1, 0, 0], [0, 0, -1], [0, 1, 0]] antilinear det -1; R#5: A = [[-1, 0, 0], [0, 0, 1], [0, -1, 0]] antilinear det -1; R#6: A = [[1, 0, 0], [0, 0, -1], [0, -1, 0]] antilinear det -1; R#7: A = [[1, 0, 0], [0, 0, 1], [0, 1, 0]] antilinear det -1
+   M = refl rho   : R#20: A = [[0, 0, -1], [0, -1, 0], [1, 0, 0]] antilinear det -1; R#21: A = [[0, 0, -1], [0, 1, 0], [-1, 0, 0]] antilinear det -1; R#22: A = [[0, 0, 1], [0, -1, 0], [-1, 0, 0]] antilinear det -1; R#23: A = [[0, 0, 1], [0, 1, 0], [1, 0, 0]] antilinear det -1
+   M = refl rho^2 : R#8: A = [[0, -1, 0], [-1, 0, 0], [0, 0, 1]] antilinear det -1; R#9: A = [[0, -1, 0], [1, 0, 0], [0, 0, -1]] antilinear det -1; R#10: A = [[0, 1, 0], [-1, 0, 0], [0, 0, -1]] antilinear det -1; R#11: A = [[0, 1, 0], [1, 0, 0], [0, 0, 1]] antilinear det -1
+  ungerade (antilineare) Elemente: 12; alle mit M in ['refl = C', 'refl rho', 'refl rho^2']; ihre A-Matrizen sind Spiegelungen/Drehspiegelungen (det -1), nie +-1: True
+  +-1 unter den 24 A-Matrizen: +1 1 (nur die Identitaet), -1: 0
+
+  Induziertes G im Platzbasis -> in der Z3-Eigenbasis der geladenen Leptonen (G' = Ue^dagger G Ue^*):
+    G = 1:        G' = [[1.0, -0.0, -0.0], [-0.0, 0.0, 1.0], [-0.0, 1.0, 0.0]]   (Vertauschung der Zeilen 2,3: mu-tau-Spiegelung, k262b)
+    G = A von (R#4, M = refl = C): A = [[-1, 0, 0], [0, 0, -1], [0, 1, 0]];  G' = [[(-0.3333+0j), (0.3333-0.5774j), (0.3333+0.5774j)], [(-0.6667+0j), (0.1667-0.2887j), (-0.3333-0.5774j)], [(-0.6667-0j), (-0.3333+0.5774j), (0.1667+0.2887j)]]  [gemischt]
+    G = A von (R#5, M = refl = C): A = [[-1, 0, 0], [0, 0, 1], [0, -1, 0]];  G' = [[(-0.3333+0j), (-0.6667+0j), (-0.6667-0j)], [(0.3333-0.5774j), (0.1667-0.2887j), (-0.3333+0.5774j)], [(0.3333+0.5774j), (-0.3333-0.5774j), (0.1667+0.2887j)]]  [gemischt]
+    G = A von (R#6, M = refl = C): A = [[1, 0, 0], [0, 0, -1], [0, -1, 0]];  G' = [[(1+0j), (-0-0j), (-0+0j)], [(-0-0j), (-0.5+0.866j), (-0+0j)], [(-0+0j), (-0-0j), (-0.5-0.866j)]]  [Vertauschung/Permutation]
+    G = A von (R#7, M = refl = C): A = [[1, 0, 0], [0, 0, 1], [0, 1, 0]];  G' = [[(-0.3333+0j), (0.3333+0.5774j), (0.3333-0.5774j)], [(0.3333+0.5774j), (0.1667-0.2887j), (0.6667+0j)], [(0.3333-0.5774j), (0.6667-0j), (0.1667+0.2887j)]]  [gemischt]
+    G = A von (R#8, M = refl rho^2): A = [[0, -1, 0], [-1, 0, 0], [0, 0, 1]];  G' = [[(1+0j), (-0-0j), (-0+0j)], [(-0-0j), (-0.5-0.866j), (-0+0j)], [(-0+0j), (-0-0j), (-0.5+0.866j)]]  [Vertauschung/Permutation]
+    G = A von (R#9, M = refl rho^2): A = [[0, -1, 0], [1, 0, 0], [0, 0, -1]];  G' = [[(-0.3333+0j), (-0.6667+0j), (-0.6667-0j)], [(0.3333+0.5774j), (0.1667+0.2887j), (-0.3333-0.5774j)], [(0.3333-0.5774j), (-0.3333+0.5774j), (0.1667-0.2887j)]]  [gemischt]
+    G = A von (R#10, M = refl rho^2): A = [[0, 1, 0], [-1, 0, 0], [0, 0, -1]];  G' = [[(-0.3333+0j), (0.3333+0.5774j), (0.3333-0.5774j)], [(-0.6667+0j), (0.1667+0.2887j), (-0.3333+0.5774j)], [(-0.6667-0j), (-0.3333-0.5774j), (0.1667-0.2887j)]]  [gemischt]
+    G = A von (R#11, M = refl rho^2): A = [[0, 1, 0], [1, 0, 0], [0, 0, 1]];  G' = [[(-0.3333+0j), (0.3333-0.5774j), (0.3333+0.5774j)], [(0.3333-0.5774j), (0.1667+0.2887j), (0.6667-0j)], [(0.3333+0.5774j), (0.6667+0j), (0.1667-0.2887j)]]  [gemischt]
+    G = A von (R#20, M = refl rho): A = [[0, 0, -1], [0, -1, 0], [1, 0, 0]];  G' = [[(-0.3333+0j), (0.3333+0.5774j), (0.3333-0.5774j)], [(0.3333-0.5774j), (-0.3333+0j), (-0.3333-0.5774j)], [(0.3333+0.5774j), (-0.3333+0.5774j), (-0.3333-0j)]]  [gemischt]
+    G = A von (R#21, M = refl rho): A = [[0, 0, -1], [0, 1, 0], [-1, 0, 0]];  G' = [[(-0.3333+0j), (-0.6667-0j), (-0.6667+0j)], [(-0.6667-0j), (-0.3333+0j), (0.6667-0j)], [(-0.6667+0j), (0.6667+0j), (-0.3333-0j)]]  [gemischt]
+    G = A von (R#22, M = refl rho): A = [[0, 0, 1], [0, -1, 0], [-1, 0, 0]];  G' = [[(-0.3333+0j), (0.3333-0.5774j), (0.3333+0.5774j)], [(0.3333+0.5774j), (-0.3333-0j), (-0.3333+0.5774j)], [(0.3333-0.5774j), (-0.3333-0.5774j), (-0.3333+0j)]]  [gemischt]
+    G = A von (R#23, M = refl rho): A = [[0, 0, 1], [0, 1, 0], [1, 0, 0]];  G' = [[(1+0j), (-0+0j), (-0-0j)], [(-0+0j), (1-0j), 0j], [(-0-0j), -0j, (1+0j)]]  [Vertauschung/Permutation]
+
+======================================================================================================================
+TEIL C, K2, Traeger H8 (blind): Cayley-Dickson-Involution auf O, Triplett (e4, e5, e6), komplexe Struktur L(e7), Basis des vorzeichenfreien Triolen-Lifts
+======================================================================================================================
+CD-Involution Jcd = [1, 1, 1, -1, -1, -1, -1] (e1..e7); auf (e1..e6) antikommutiert mit der komplexen Struktur L(e7): True
+Wirkung auf z (komplexe Koordinaten z_k = Koeffizient von e_(k+3) + i * Koeffizient von L(e7) e_(k+3)): z -> X conj(z) mit X = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]], Rest 0.0e+00
+Basis: Triolen-Lift lifts3[3] (vorzeichenfrei), g3 = zyklische Vertauschung: [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
+TM1-Involutionen h (reelle 3x3, Platzbasis des H8): [[[0, 1, 0], [1, 0, 0], [0, 0, -1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 0, 1], [0, -1, 0], [1, 0, 0]]]; alle det +1: True
+  Jcd vertauscht mit g3 und jedem h (Kommutatorrest): 0.0e+00
+k262-T = g3 nach Vorzeichen-Diagonalbasis D = diag(-1, 1, -1) (Orientierung g3: True); dort A_k262 = [[0, 0, -1], [0, 1, 0], [-1, 0, 0]]; gleich +-h fuer ein h der TM1-Liste: True
+  Folgerung (Rechnung): H8-Triplett und k262-Traeger tragen dieselbe Gruppe S4 (g3, h); CD_O wirkt dort als G = -1 (z -> -z*), in k262 gibt es kein Element mit A = +-1.
+  Induziertes G (H8): [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]; in der Z3-Eigenbasis G' = [[-1.0, 0.0, 0.0], [0.0, -0.0, -1.0], [0.0, -1.0, -0.0]]
+
+K o S0 (k256, V_w mit Koordinaten (1, w f0, w f0_perp), Kopienbasis g_k orthonormal): Matrix in der Kopienbasis
+  S0  = [[1.0, 0.0, -0.0], [0.0, -0.0, 1.0], [-0.0, 1.0, 0.0]] (Vertauschung der Kopien 1, 2: A-Typ, Platz 0 fest)
+  K S0 = [[-0.333333, 0.666667, 0.666667], [0.666667, 0.666667, -0.333333], [0.666667, -0.333333, 0.666667]] (reelle Spiegelung, -1-Eigenvektor (2,-1,-1)/sqrt6); kein Vorzeichen-Permutationsmatrix: True
+  K S0 ist auf V_w linear und reell; in V_w = R + C (C = Doppelebene der Kopien, z -> e^{i theta}) wirkt S0 als z -> z*, K S0 als z -> -z*; die Z3-Fourierbasis macht daraus die Vertauschung (omega <-> omega^2).
+
+======================================================================================================================
+TEIL C, K4 (blind): Wirkung von Theta auf den Term c G und auf die Ladung Q (Neutralitaet q = 0), ohne die Lesart c = 0
+======================================================================================================================
+c G unter Theta (aus der Tabelle oben): c' = eps g c. Theta ist fuer den festen Wert c eine Symmetrie der Gleichung genau dann, wenn c' = c oder c = 0.
+Kandidat                            x0 thp   g  c->  exakt bei c = 0   exakt bei c = 1 (fester Zweig)  S6
+1                                   +1  +1  +1   +1  ja                ja                      linear
+1                                   -1  +1  +1   -1  ja                nein (c=1 -> c=-1)                      antilinear
+C  (CD-Involution auf S, l = e8)    +1  -1  -1   -1  ja                nein (c=1 -> c=-1)                      linear
+C  (CD-Involution auf S, l = e8)    -1  -1  -1   +1  ja                ja                      antilinear
+CD_O (CD-Involution auf O, H8)      +1  +1  +1   +1  ja                ja                      linear
+CD_O (CD-Involution auf O, H8)      -1  +1  +1   -1  ja                nein (c=1 -> c=-1)                      antilinear
+CD_O C                              +1  -1  -1   -1  ja                nein (c=1 -> c=-1)                      linear
+CD_O C                              -1  -1  -1   +1  ja                ja                      antilinear
+
+Ladung Q = Q^L_{+e8} (H409/H410, k637): Spektrum [-0.0, 0.0, 0.3333, 0.3333, 0.3333, 0.3333, 0.3333, 0.3333, 0.6667, 0.6667, 0.6667, 0.6667, 0.6667, 0.6667, 1.0, 1.0]; Dimension q = 0: 2, q = 1: 2; Q hermitesch: 0.0e+00
+  Q^L_(-e8) = konj(Q^L_(+e8)) (Konjugation des aeusseren i): 1.2e+00; Q-bar = 1 - Q: 8.7e-16
+  Vergleich: Q^L_(-e8) gegen 1 - Q^L_(+e8) (Konjugation aendert q -> 1 - q auf dem neutralen Block): 1.2e+00
+  Theta_lin = Z (linear auf C (x) S), Theta_anti = Z o K (K = Konjugation des aeusseren i, eintragsweise wie k637). Rest ||Theta Q Theta^-1 - Q'||, q = 0 -> q = 0 (Projektorrest):
+  Z                                  | linear:  Q(=Q)  Q(=Q^L_-e8)  Q(=1-Q)  P(q0)->P(q0)  P(q0)->P(q1) | antilinear: Q(=Q)  Q(=Q^L_-e8)  Q(=1-Q)  P(q0)->P(q0)  P(q0)->P(q1)
+  1                                  |  0.0e+00  2.0e+00  2.3e+00    0.0e+00    2.0e+00   |  2.3e+00  1.2e+00  8.7e-16    2.0e+00    1.0e-15
+  C  (CD-Involution auf S, l = e8)   |  2.0e+00  6.1e-16  1.2e+00    2.0e+00    9.5e-16   |  1.2e+00  2.3e+00  2.0e+00    8.8e-16    2.0e+00
+  C K0                               |  1.4e+00  1.4e+00  1.8e+00    1.4e+00    1.4e+00   |  1.8e+00  1.8e+00  1.4e+00    1.4e+00    1.4e+00
+  CD_O (CD-Involution auf O, H8)     |  1.2e+00  2.3e+00  2.0e+00    6.3e-16    2.0e+00   |  2.0e+00  5.1e-16  1.2e+00    2.0e+00    9.8e-16
+  CD_O C                             |  2.3e+00  1.2e+00  8.7e-16    2.0e+00    9.2e-16   |  4.5e-16  2.0e+00  2.3e+00    8.7e-16    2.0e+00
+  K0 (Konjugation von S, keine Symmetrie der Feldgleichung), nur zur Kontrolle:
+  K0 (Konjugation)                   | linear: Q  1.4e+00, Q^L_-e8  1.4e+00; antilinear: Q  1.8e+00, Q^L_-e8  1.8e+00
+  C K0                               | linear: Q  1.4e+00, Q^L_-e8  1.4e+00; antilinear: Q  1.8e+00, Q^L_-e8  1.8e+00
+  Lesart: Theta vertauscht mit Q (Rest 0 in der Spalte 'Q(=Q)') genau dann, wenn Z o K (antilinear) mit Z = C; Z = 1 mit K bildet q = 0 auf q = 1 ab (Q-bar = 1 - Q).
+  Das ist die Ladungskonjugation H168/H169 (Re/Im-Sektor als Real- und Imaginaerteil derselben Form), hier als Operator auf C (x) S gerechnet; ob Theta ueber Z o K oder Z allein wirkt, legt die Feldgleichung nicht fest (beide vertauschen mit D_theta und G).
+
+======================================================================================================================
+TEIL C, K3 und R1, Traeger (blind): alle antilinearen Kandidaten G, Vertraeglichkeit mit T und A, Loesungen bei delta = pi/6 -+ phi
+======================================================================================================================
+Kandidatenliste G (Wirkung z -> G z* in der Platzbasis):
+  Theta_K       : G = +1   (S6-Label bei c -> -c mit Z = 1, Symmetrie #2; Wirkung auf den Komponenten trivial)
+  Theta_H8      : G = -1   (CD_O auf dem H8-Triplett, X = -1)
+  Theta_odd_k   : G = A von (R, M) fuer die 12 ungeraden Elemente der k262-Gruppe (Z = C o Kopienverschiebung o Wuerfeldrehung)
+
+Kandidat                         Theta T Theta^-1 Theta A Theta^-1 = A  dim L(CP, A-inv.) dim CP allein (12)
+Theta_K (G=1)                                   T                   ja                  4                  6
+Theta_H8 (G=-1)                                 T                   ja                  4                  6
+odd (R#4, M=refl = C)                        nein                 nein                  1                  4
+odd (R#5, M=refl = C)                        nein                 nein                  1                  4
+odd (R#6, M=refl = C)                        T^-1                 nein                  2                  6
+odd (R#7, M=refl = C)                        nein                 nein                  2                  6
+odd (R#8, M=refl rho^2)                      T^-1                 nein                  2                  6
+odd (R#9, M=refl rho^2)                      nein                 nein                  1                  4
+odd (R#10, M=refl rho^2)                     nein                 nein                  1                  4
+odd (R#11, M=refl rho^2)                     nein                 nein                  2                  6
+odd (R#20, M=refl rho)                       nein                 nein                  3                  4
+odd (R#21, M=refl rho)                       nein                   ja                  4                  6
+odd (R#22, M=refl rho)                       nein                 nein                  3                  4
+odd (R#23, M=refl rho)                       T^-1                   ja                  4                  6
+  (dim L = Dimension von {A-invariante komplex-symmetrische Form m mit m = G m* G^T}; Gesamtraum A-invariant: 8; CP allein: komplex-symmetrisch 12.)
+
+b^2 der A-invarianten Ein-Feld-Form (H173): bei delta = pi/6 - phi: +0.035022; bei delta = pi/6 + phi: -0.033456
+Loesungen von {m = G m* G^T, A-invariant, Brannen-Singulaerwerte, w-Bedingung, |f| = |d|} je Kandidat; Zahl der Starts 150; Beobachtungsvektor (s13, s12, s23, sd, I1, I2):
+  Theta_K (G=1):
+    delta = pi/6 - phi: Dimension 4; Loesungen 46; kleinster Rest 5.55e-17; verschiedene Beobachtungsvektoren 7
+        +0.01426, +0.32369, +0.50000, -1.00000, +0.00000, +0.00000   [4x]
+        +0.13713, +0.22739, +0.50000, -1.00000, +0.00000, +0.00000   [9x]
+        +0.13713, +0.22739, +0.50000, +1.00000, +0.00000, +0.00000   [16x]
+        +0.15074, +0.21500, +0.50000, +1.00000, +0.00000, +0.00000   [9x]
+        +0.15074, +0.21500, +0.50000, -1.00000, +0.00000, +0.00000   [6x]
+        +0.01426, +0.32369, +0.50000, +1.00000, +0.00000, +0.00000   [1x]
+    delta = pi/6 + phi: Dimension 4; Loesungen 73; kleinster Rest 5.55e-17; verschiedene Beobachtungsvektoren 7
+        +0.13859, +0.22608, +0.50000, -1.00000, +0.00000, +0.00000   [8x]
+        +0.13859, +0.22608, +0.50000, +1.00000, +0.00000, +0.00000   [12x]
+        +0.15580, +0.21030, +0.50000, +1.00000, +0.00000, +0.00000   [9x]
+        +0.01721, +0.32166, +0.50000, +1.00000, +0.00000, +0.00000   [20x]
+        +0.01721, +0.32166, +0.50000, -1.00000, +0.00000, +0.00000   [17x]
+        +0.15580, +0.21030, +0.50000, -1.00000, +0.00000, +0.00000   [6x]
+  Theta_H8 (G=-1):
+    delta = pi/6 - phi: Dimension 4; Loesungen 46; kleinster Rest 5.55e-17; verschiedene Beobachtungsvektoren 7
+        +0.01426, +0.32369, +0.50000, -1.00000, +0.00000, +0.00000   [4x]
+        +0.13713, +0.22739, +0.50000, -1.00000, +0.00000, +0.00000   [9x]
+        +0.13713, +0.22739, +0.50000, +1.00000, +0.00000, +0.00000   [16x]
+        +0.15074, +0.21500, +0.50000, +1.00000, +0.00000, +0.00000   [9x]
+        +0.15074, +0.21500, +0.50000, -1.00000, +0.00000, +0.00000   [6x]
+        +0.01426, +0.32369, +0.50000, +1.00000, +0.00000, +0.00000   [1x]
+    delta = pi/6 + phi: Dimension 4; Loesungen 73; kleinster Rest 5.55e-17; verschiedene Beobachtungsvektoren 7
+        +0.13859, +0.22608, +0.50000, -1.00000, +0.00000, +0.00000   [8x]
+        +0.13859, +0.22608, +0.50000, +1.00000, +0.00000, +0.00000   [12x]
+        +0.15580, +0.21030, +0.50000, +1.00000, +0.00000, +0.00000   [9x]
+        +0.01721, +0.32166, +0.50000, +1.00000, +0.00000, +0.00000   [20x]
+        +0.01721, +0.32166, +0.50000, -1.00000, +0.00000, +0.00000   [17x]
+        +0.15580, +0.21030, +0.50000, -1.00000, +0.00000, +0.00000   [6x]
+  odd (R#4, M=refl = C):
+    delta = pi/6 - phi: Dimension 1; Loesungen 0; kleinster Rest 1.68e+00; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 1; Loesungen 0; kleinster Rest 1.59e+00; verschiedene Beobachtungsvektoren 0
+  odd (R#5, M=refl = C):
+    delta = pi/6 - phi: Dimension 1; Loesungen 0; kleinster Rest 1.68e+00; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 1; Loesungen 0; kleinster Rest 1.59e+00; verschiedene Beobachtungsvektoren 0
+  odd (R#6, M=refl = C):
+    delta = pi/6 - phi: Dimension 2; Loesungen 0; kleinster Rest 6.11e-01; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 2; Loesungen 0; kleinster Rest 6.57e-01; verschiedene Beobachtungsvektoren 0
+  odd (R#7, M=refl = C):
+    delta = pi/6 - phi: Dimension 2; Loesungen 0; kleinster Rest 6.11e-01; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 2; Loesungen 0; kleinster Rest 6.57e-01; verschiedene Beobachtungsvektoren 0
+  odd (R#8, M=refl rho^2):
+    delta = pi/6 - phi: Dimension 2; Loesungen 0; kleinster Rest 6.11e-01; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 2; Loesungen 0; kleinster Rest 6.57e-01; verschiedene Beobachtungsvektoren 0
+  odd (R#9, M=refl rho^2):
+    delta = pi/6 - phi: Dimension 1; Loesungen 0; kleinster Rest 1.68e+00; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 1; Loesungen 0; kleinster Rest 1.59e+00; verschiedene Beobachtungsvektoren 0
+  odd (R#10, M=refl rho^2):
+    delta = pi/6 - phi: Dimension 1; Loesungen 0; kleinster Rest 1.68e+00; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 1; Loesungen 0; kleinster Rest 1.59e+00; verschiedene Beobachtungsvektoren 0
+  odd (R#11, M=refl rho^2):
+    delta = pi/6 - phi: Dimension 2; Loesungen 0; kleinster Rest 6.11e-01; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 2; Loesungen 0; kleinster Rest 6.57e-01; verschiedene Beobachtungsvektoren 0
+  odd (R#20, M=refl rho):
+    delta = pi/6 - phi: Dimension 3; Loesungen 0; kleinster Rest 1.33e+00; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 3; Loesungen 0; kleinster Rest 1.28e+00; verschiedene Beobachtungsvektoren 0
+  odd (R#21, M=refl rho):
+    delta = pi/6 - phi: Dimension 4; Loesungen 46; kleinster Rest 5.55e-17; verschiedene Beobachtungsvektoren 7
+        +0.01426, +0.32369, +0.50000, -1.00000, +0.00000, +0.00000   [4x]
+        +0.13713, +0.22739, +0.50000, -1.00000, +0.00000, +0.00000   [9x]
+        +0.13713, +0.22739, +0.50000, +1.00000, +0.00000, +0.00000   [16x]
+        +0.15074, +0.21500, +0.50000, +1.00000, +0.00000, +0.00000   [9x]
+        +0.15074, +0.21500, +0.50000, -1.00000, +0.00000, +0.00000   [6x]
+        +0.01426, +0.32369, +0.50000, +1.00000, +0.00000, +0.00000   [1x]
+    delta = pi/6 + phi: Dimension 4; Loesungen 73; kleinster Rest 5.55e-17; verschiedene Beobachtungsvektoren 7
+        +0.13859, +0.22608, +0.50000, -1.00000, +0.00000, +0.00000   [8x]
+        +0.13859, +0.22608, +0.50000, +1.00000, +0.00000, +0.00000   [12x]
+        +0.15580, +0.21030, +0.50000, +1.00000, +0.00000, +0.00000   [9x]
+        +0.01721, +0.32166, +0.50000, +1.00000, +0.00000, +0.00000   [20x]
+        +0.01721, +0.32166, +0.50000, -1.00000, +0.00000, +0.00000   [17x]
+        +0.15580, +0.21030, +0.50000, -1.00000, +0.00000, +0.00000   [6x]
+  odd (R#22, M=refl rho):
+    delta = pi/6 - phi: Dimension 3; Loesungen 0; kleinster Rest 1.33e+00; verschiedene Beobachtungsvektoren 0
+    delta = pi/6 + phi: Dimension 3; Loesungen 0; kleinster Rest 1.28e+00; verschiedene Beobachtungsvektoren 0
+  odd (R#23, M=refl rho):
+    delta = pi/6 - phi: Dimension 4; Loesungen 53; kleinster Rest 2.78e-17; verschiedene Beobachtungsvektoren 8
+        +0.15074, +0.21500, +0.02149, +0.00000, +0.00000, +0.00000   [11x]
+        +0.15074, +0.21500, +0.97851, +0.00000, +0.00000, +0.00000   [18x]
+        +0.04754, +0.30006, +0.79976, +0.00000, +0.00000, +0.00000   [3x]
+        +0.13713, +0.22739, +0.03437, +0.00000, +0.00000, +0.00000   [5x]
+        +0.01426, +0.32369, +0.66763, +0.00000, +0.00000, +0.00000   [2x]
+        +0.13713, +0.22739, +0.96563, +0.00000, +0.00000, +0.00000   [10x]
+    delta = pi/6 + phi: Dimension 4; Loesungen 81; kleinster Rest 5.55e-17; verschiedene Beobachtungsvektoren 8
+        +0.01721, +0.32166, +0.31617, +0.00000, +0.00000, +0.00000   [18x]
+        +0.15580, +0.21030, +0.01744, +0.00000, +0.00000, +0.00000   [12x]
+        +0.15580, +0.21030, +0.98256, +0.00000, +0.00000, +0.00000   [17x]
+        +0.03272, +0.31078, +0.75115, +0.00000, +0.00000, +0.00000   [2x]
+        +0.01721, +0.32166, +0.68383, +0.00000, +0.00000, +0.00000   [16x]
+        +0.13859, +0.22608, +0.03284, +0.00000, +0.00000, +0.00000   [4x]
+
+Vergleich der Messgroessen bei delta = pi/6 - phi ueber alle Kandidaten mit nichtleerer Loesungsmenge:
+  Theta_K (G=1): 7 Beobachtungsvektor(en); sin^2 th13 in [0.014260, 0.150740], sin^2 th12 in [0.215000, 0.323690], sin^2 th23 in [0.500000, 0.500000], sd in [-1.000000, +1.000000]
+  Theta_H8 (G=-1): 7 Beobachtungsvektor(en); sin^2 th13 in [0.014260, 0.150740], sin^2 th12 in [0.215000, 0.323690], sin^2 th23 in [0.500000, 0.500000], sd in [-1.000000, +1.000000]
+  odd (R#4, M=refl = C): keine Loesung
+  odd (R#5, M=refl = C): keine Loesung
+  odd (R#6, M=refl = C): keine Loesung
+  odd (R#7, M=refl = C): keine Loesung
+  odd (R#8, M=refl rho^2): keine Loesung
+  odd (R#9, M=refl rho^2): keine Loesung
+  odd (R#10, M=refl rho^2): keine Loesung
+  odd (R#11, M=refl rho^2): keine Loesung
+  odd (R#20, M=refl rho): keine Loesung
+  odd (R#21, M=refl rho): 7 Beobachtungsvektor(en); sin^2 th13 in [0.014260, 0.150740], sin^2 th12 in [0.215000, 0.323690], sin^2 th23 in [0.500000, 0.500000], sd in [-1.000000, +1.000000]
+  odd (R#22, M=refl rho): keine Loesung
+  odd (R#23, M=refl rho): 8 Beobachtungsvektor(en); sin^2 th13 in [0.014260, 0.150740], sin^2 th12 in [0.215000, 0.323690], sin^2 th23 in [0.021490, 0.978510], sd in [+0.000000, +0.000000]
+  Kandidaten mit exakt derselben Menge von Beobachtungsvektoren wie G = 1: ['Theta_K (G=1)', 'Theta_H8 (G=-1)', 'odd (R#21, M=refl rho)']
+
+Ohne lineare A-Invarianz (Lesart A: A wirkt auf z antilinear, nur Theta): komplex-symmetrische 3x3 m mit m = G m* G^T und Brannen-Singulaerwerten
+  Theta_K (G=1)                 : Dimension 6; 120 Loesungen; s13 in [0.0000, 0.9880], s12 in [0.0000, 0.9997], s23 in [0.5000, 0.5000], sd in [-1.0000, +1.0000], I1 in [-0.0000, +0.0000]
+  odd (R#4, M=refl = C)         : Dimension 4; keine Loesung
+  odd (R#5, M=refl = C)         : Dimension 4; keine Loesung
+  odd (R#6, M=refl = C)         : Dimension 6; 120 Loesungen; s13 in [0.0000, 0.9976], s12 in [0.0007, 0.9998], s23 in [0.0001, 1.0000], sd in [-0.0000, +0.0000], I1 in [-0.0000, +0.0000]
+  odd (R#7, M=refl = C)         : Dimension 6; 120 Loesungen; s13 in [0.0096, 0.6488], s12 in [0.0474, 0.9187], s23 in [0.0157, 0.9699], sd in [-0.9998, +1.0000], I1 in [-0.1503, +0.1569]
+  odd (R#8, M=refl rho^2)       : Dimension 6; 120 Loesungen; s13 in [0.0002, 0.9959], s12 in [0.0000, 0.9992], s23 in [0.0000, 1.0000], sd in [-0.0000, +0.0000], I1 in [-0.0000, +0.0000]
+  odd (R#9, M=refl rho^2)       : Dimension 4; keine Loesung
+  odd (R#10, M=refl rho^2)      : Dimension 4; keine Loesung
+  odd (R#11, M=refl rho^2)      : Dimension 6; 120 Loesungen; s13 in [0.0010, 0.6631], s12 in [0.0198, 0.9547], s23 in [0.0082, 0.9997], sd in [-1.0000, +0.9997], I1 in [-0.1649, +0.1581]
+  odd (R#20, M=refl rho)        : Dimension 4; keine Loesung
+  odd (R#21, M=refl rho)        : Dimension 6; 120 Loesungen; s13 in [0.0167, 0.6362], s12 in [0.0003, 0.9950], s23 in [0.0544, 0.9641], sd in [-1.0000, +0.9999], I1 in [-0.1539, +0.1664]
+  odd (R#22, M=refl rho)        : Dimension 4; keine Loesung
+  odd (R#23, M=refl rho)        : Dimension 6; 120 Loesungen; s13 in [0.0000, 0.9892], s12 in [0.0006, 0.9989], s23 in [0.0000, 1.0000], sd in [-0.0000, +0.0000], I1 in [-0.0000, +0.0000]
+
+======================================================================================================================
+R1 (blind): mit G = +-1 hat nur delta = pi/6 - phi eine invariante Loesung (Brannen-Eigenwerte, gleiche Diagonale)
+======================================================================================================================
+  delta = pi/6 - phi: b^2 = +0.035022; Loesungen (G = 1, abs): 38 von 150, kleinster Rest 5.55e-17; (G = 1, eq): 84, Rest 5.55e-17
+  delta = pi/6 + phi: b^2 = -0.033456; Loesungen (G = 1, abs): 73 von 150, kleinster Rest 5.55e-17; (G = 1, eq): 77, Rest 1.11e-16
+  Hinweis: Im Modus der Betraege (Singulaerwerte |r|) gibt es auch bei pi/6 + phi reelle Loesungen (andere Vorzeichenmuster der Eigenwerte, andere Beobachtungsvektoren); mit den signierten Brannen-Wurzeln (naechster Block) nicht.
+
+  Mit VORZEICHEN der Brannen-Wurzeln (reelle Form: Eigenwerte von m = signierte Wurzeln r, w-Bedingung f + c = r_min, f = d; so ist N-hat in H173/k368 definiert):
+  delta = pi/6 - phi: 39 von 200 Starts mit Rest < 1e-11; kleinster Rest 2.498e-16; verschiedene Beobachtungsvektoren 2
+      +0.01426, +0.32369, +0.50000, -1.00000, +0.00000, +0.00000   [19x]
+      +0.01426, +0.32369, +0.50000, +1.00000, +0.00000, +0.00000   [20x]
+  delta = pi/6 + phi: 0 von 200 Starts mit Rest < 1e-11; kleinster Rest 5.446e-02; verschiedene Beobachtungsvektoren 0
+  b^2 >= 0 auf delta in [0, pi/3] (61 Punkte): 31 von 61; Nullstelle bei pi/6 = 0.523599
+
+======================================================================================================================
+TEIL D: Tabelle Kandidat x (Symmetrie der Feldgleichung? | antilinear unter S6? | G in der Platzbasis | ungebrochen im Re-Sektor wegen ... | Status)
+======================================================================================================================
+- Sym #2: Z = 1, x -> -x (alle Koordinaten), D -> -D, c -> -c
+    Symmetrie der Feldgleichung?  ja (exakt, 4 Symmetrien nach k554/k642)
+    antilinear unter S6?          antilinear (zeta = +1, eps g = -1)
+    G in der Platzbasis           G = +1 (Komponenten unveraendert; Antilinearitaet nur ueber das S6-Label)
+    ungebrochen im Re-Sektor wegen c = 0 (c -> -c ist dort die Identitaet); bei c = 1 auf den Spiegelzweig c = -1 abgebildet, kein Fixpunkt
+    Status                        Symmetrie der Gleichung; antilinear nur ueber S6; Re-Sektor = c = 0 ist Lesart (H99)
+- Sym #3: Z = C, x8 -> -x8, theta -> -theta, G -> -G, c -> -c
+    Symmetrie der Feldgleichung?  ja (exakt)
+    antilinear unter S6?          linear (zeta = -1 = eps g)
+    G in der Platzbasis           Traeger: Z = C = M refl; induziert die ungeraden Elemente (R, refl): G = A (Spiegelung), nie +-1
+    ungebrochen im Re-Sektor wegen c = 0; bei c = 1 auf c = -1 abgebildet
+    Status                        linear unter S6, antilinear nur bezueglich fester Einheit R(e8); G ist Permutationstyp
+- Sym #4: Z = C, x0..x7 gespiegelt, theta -> -theta, G -> -G, c fest
+    Symmetrie der Feldgleichung?  ja (exakt, fuer jedes c)
+    antilinear unter S6?          antilinear (zeta = -1, eps g = +1)
+    G in der Platzbasis           wie #3: G = A (Spiegelung) im k262-Traeger (vier Elemente (R, refl), vier verschiedene A, siehe oben); G' in der Z3-Basis je nach R gemischt oder diagonal (R#6)
+    ungebrochen im Re-Sektor wegen ungebrochen bei jedem c (auch c = 1): nicht an c = 0 gebunden, trennt Re und Im nicht
+    Status                        Symmetrie der Gleichung, antilinear unter S6, aber G = A (nicht +-1)
+- Cayley-Dickson-Involution auf S (l = e8) = C
+    Symmetrie der Feldgleichung?  ja, als Z von #3 und #4; allein (ohne Spiegelung der Koordinaten) nein
+    antilinear unter S6?          siehe #3/#4
+    G in der Platzbasis           G = A
+    ungebrochen im Re-Sektor wegen siehe #3/#4
+    Status                        = C; keine eigene Symmetrie neben #3/#4
+- Cayley-Dickson-Involution auf O (H8) = CD_O
+    Symmetrie der Feldgleichung?  ja: raeumliche Spiegelung x4..x7 (eps = +1, c fest, g = +1)
+    antilinear unter S6?          linear (zeta(R8) = +1, eps g = +1)
+    G in der Platzbasis           G = -1 auf dem H8-Triplett (antilinear bezueglich L(e7), nicht R(e8))
+    ungebrochen im Re-Sektor wegen ungebrochen fuer jedes c; Antilinearitaet haengt an der Einheit L(e7) (Ladungsrichtung), nicht an I
+    Status                        Spiegelungssymmetrie; als CP nur bei Einheit i = L(e7)
+- K0 (Konjugation), C K0
+    Symmetrie der Feldgleichung?  nein (Restnorm > 0)
+    antilinear unter S6?          -
+    G in der Platzbasis           -
+    ungebrochen im Re-Sektor wegen -
+    Status                        keine Symmetrie (H327)
+- K o S0 (k256)
+    Symmetrie der Feldgleichung?  nicht auf S gerechnet (V_w)
+    antilinear unter S6?          linear auf V_w
+    G in der Platzbasis           reelle Spiegelung (kein G = +-1); in Z3-Basis Vertauschung
+    ungebrochen im Re-Sektor wegen -
+    Status                        Struktur/Lesart (k256)
+
+Hinweis: Die Tabelle fasst die oben gedruckten Rechenergebnisse zusammen; Urteil nicht in dieser Datei.

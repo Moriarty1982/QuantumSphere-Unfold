@@ -1,0 +1,41 @@
+Ausgabe der Gegenprobe k642b (Wolfram Language, MCP-Werkzeug WolframLanguageEvaluator, zustandsloser Kern, 2 Laeufe).
+Die Print-Ausgaben sind woertlich uebernommen; die Matrixdarstellungen der Z3-Basis-Ausgaben (mehrzeilig) sind in eine Zeile gesetzt, Inhalt unveraendert.
+Lauf 1 = Datei k642b_gegenprobe.wl (Teile 1, 2, 3, 4). Lauf 2 = Wiederholung von Teil 2 (siehe unten) und der K0-Pruefung.
+
+=== Lauf 1 ===
+Rueckgabewert: Null.
+Warnungen: Symbol::undefined2 (nur Hinweis auf globale Symbole in den Definitionen); General::messages ohne Folgen.
+(1) Z G Z^T = g G, Z R8 Z^T = zeta R8, Z L7 Z^T = z7 L7 (Z orthogonal):
+1: ZGZ=G True; ZGZ=-G False; ZR8Z=R8 True; ZR8Z=-R8 False; ZL7Z=L7 True; ZL7Z=-L7 False
+C: ZGZ=G False; ZGZ=-G True; ZR8Z=R8 False; ZR8Z=-R8 True; ZL7Z=L7 True; ZL7Z=-L7 False
+CD_O: ZGZ=G True; ZGZ=-G False; ZR8Z=R8 True; ZR8Z=-R8 False; ZL7Z=L7 False; ZL7Z=-L7 True
+CD_O C: ZGZ=G False; ZGZ=-G True; ZR8Z=R8 False; ZR8Z=-R8 True; ZL7Z=L7 False; ZL7Z=-L7 True
+K0: ZGZ=G False; ZGZ=-G False; ZR8Z=R8 False; ZR8Z=-R8 False; ZL7Z=L7 False; ZL7Z=-L7 False
+(1b) D_theta-Kovarianz symbolisch: Z L(u_i(t)) Z^T = s_i L(u_i(thp t)), u_i(t) = cos t e_i + sin t e_(i+8)
+C: s_i = +, thp = -1: True
+CD_O: s_i = (+,+,+,-,-,-,-), thp = +1: True
+K0 L(e_i) K0 = -R(e_i) (i>0): True
+(K0 L(u_1(t)) K0 gegen L(u_1(t)): die Differenz ist ein nichtverschwindender Matrixausdruck (Eintraege 2 Cos[t], 2 Sin[t]); in Lauf 1 stand dort ein unausgewerteter Vergleich, siehe Lauf 2.)
+C L8 C = -L8, CD_O L8 CD_O = L8: {True, True}
+(2) A-invariante komplex-symmetrische Form m = {{f,b,c},{b,d,-b},{c,-b,f}}
+G = 1: Loesung von m = G m* G^T: {{}}      <- Fehler im Aufruf (nur Im-Anteil; Re-Anteil fehlte), ersetzt durch Lauf 2
+G = -1: Loesung von m = G m* G^T: {{}}     <- ebenso
+(3) Eigenwerte von T (1, w, w^2): {1, -(I + Sqrt[3])/2, (-1/2 I)(-I + Sqrt[3])}; Ue unitaer: True
+G = +1 = {{1,0,0},{0,1,0},{0,0,1}};  G' = Ue^+ G Ue^* = {{1,0,0},{0,0,1},{0,1,0}};  G T G^-1 = T: True;  = T^-1: False;  G A G^-1 = A: True
+G = -1 = {{-1,0,0},{0,-1,0},{0,0,-1}};  G' = {{-1,0,0},{0,0,-1},{0,-1,0}};  G T G^-1 = T: True;  = T^-1: False;  G A G^-1 = A: True
+G = A21 (= A von N-hat) = {{0,0,-1},{0,1,0},{-1,0,0}};  G' = {{-1/3, -1/3 - I/Sqrt[3], -(I + Sqrt[3])/3 ...}} (gemischt, voll nicht diagonal, nicht Permutation);  G T G^-1 = T: False;  = T^-1: False;  G A G^-1 = A: True
+G = A23 = {{0,0,1},{0,1,0},{1,0,0}};  G' = {{1,0,0},{0,-(I+Sqrt[3])/2,0},{0,0,(-1/2 I)(-I+Sqrt[3])}} (diagonal: Phasen e^{+-2 pi i/3});  G T G^-1 = T: False;  = T^-1: True;  G A G^-1 = A: True
+G = A6 = {{1,0,0},{0,0,-1},{0,-1,0}};  G' = {{1,0,0},{0,(-1/2 I)(-I+Sqrt[3]),0},{0,0,-(I+Sqrt[3])/2}} (diagonal);  G T G^-1 = T: False;  = T^-1: True;  G A G^-1 = A: False
+G = A4 = {{-1,0,0},{0,0,-1},{0,1,0}};  G' = gemischt, nicht diagonal;  G T G^-1 = T: False;  = T^-1: False;  G A G^-1 = A: False
+G = A21 mit linearer A-Invarianz: {{f2 -> 0, d2 -> 0, b2 -> 0, c2 -> 0}}
+(4) b^2 bei delta = pi/6 - phi: 0.0350219763456;  bei pi/6 + phi: -0.0334564281120
+cos(d) cos(d + pi/3): 0.0350219763456, -0.0334564281120; am Baum exakt: 0
+delta = pi/6 - phi: Loesungen (f,c,b) der reellen Form: {{ff -> 1.0, cc -> -1.195807696625470157467485574502603754320, bb -> -0.1871415943761401320140540813926550882003}, {ff -> 1.0, cc -> -1.195807696625470157467485574502603754320, bb -> 0.1871415943761401320140540813926550882003}}
+delta = pi/6 + phi: Loesungen (f,c,b) der reellen Form: {{ff -> 1.0, cc -> -1.251763897955214494399100124594684724074, bb -> -0.1829109841207365078784506076360323218610 I}, {ff -> 1.0, cc -> -1.251763897955214494399100124594684724074, bb -> 0.1829109841207365078784506076360323218610 I}}
+Eigenwertkontrolle (pi/6 - phi): {0, 0, 0}
+
+=== Lauf 2 (Wiederholung Teil 2 mit Re- und Im-Anteil; K0-Pruefung) ===
+Rueckgabewert: Null. Warnungen: Symbol::undefined2, General::messages ohne Folgen.
+(2') G = 1: Loesung von m = G m* G^T (Re- und Im-Anteil): {{f2 -> 0, d2 -> 0, b2 -> 0, c2 -> 0}}
+(2') G = -1: Loesung von m = G m* G^T (Re- und Im-Anteil): {{f2 -> 0, d2 -> 0, b2 -> 0, c2 -> 0}}
+K0 L(u_1(t)) K0 gegen L(u_1(t)), -L(u_1(t)) und L(u_1(-t)): alle drei Differenzen sind nichtverschwindende Matrizen (Eintraege 2 Cos[t], 2 Sin[t]); der Evaluator liess den Vergleich unausgewertet (== mit einer Nullmatrix), die Matrizen standen ausgeschrieben da.
