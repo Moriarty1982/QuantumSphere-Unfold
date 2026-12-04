@@ -1,0 +1,257 @@
+==============================================================================================================
+H421 (k651)  Bruecke 45 Grad: T1-T4 gemaess Vorab_H421.md (ohne Urteil)
+==============================================================================================================
+Kontrolle: Faelle (N) 1344, (G) 336, phi = 0.0395773407, e8*e8 = -1
+
+==============================================================================================================
+T1  Symmetrien auf R4 = span{n3, n3 e8}, n3 = (n0 n1) n2
+==============================================================================================================
+kanonischer Fall (e1,e2,e4): n3 = +1 e7
+  tau = psi g: Automorphismus-Defekt 5.6e-16, tau^3 = 1: True, g n3 = +1 n3 (Rest 0.0e+00)
+  Rest (tau b - P_R4 tau b) fuer b1, b2: 0.0e+00  -> R4 tau-invariant: True
+  2x2-Matrix auf R4 (Basis b1=(n3,0), b2=(0,n3); Spalten = Bilder): [[-0.5, -0.866025403784], [0.866025403784, -0.5]]
+  Drehwinkel von tau auf R4: +120.000000 deg, det = +1.000000
+  Eigenwerte auf R4: [(-0.5+0.866025j), (-0.5-0.866025j)]  -> tau-fester Vektor in R4: False
+  tau-fester Unterraum in R4 hat Dimension 0
+  Kontrolle tau(xy) = tau(x) tau(y) an 20 Zufallspaaren: max Abweichung 8.9e-15
+  tau((U0U1)U2) = (U1U2)U0: Abweichung 9.4e-16
+
+  alle 1344 (N)-Faelle: tau konstruierbar fuer jeden Fall (g aus Rahmen (n0,n1,n2) -> (n1,n2,n0))
+    max Automorphismus-Defekt (tau und g): 5.6e-16; tau^3 = 1 in 1344/1344 Faellen
+    max Rest aus R4 heraus: 0.0e+00; Drehwinkel auf R4 (Menge, Anzahl): {120.0: 1344}; det: {1.0: 1344}; g n3 = s n3, s: {1.0: 1344}
+    Dimension des tau-festen Raums in R4: {0: 1344}
+    Bahn tau U_k = U_k+1 (4 delta, alle Faelle): max Abweichung 7.8e-16; tau((U0U1)U2) = (U1U2)U0: max Abweichung 9.4e-16
+
+  Konjugation C: (a,b) -> (a,-b), U = u(th,n) -> u(-th,n) (komplexe Konjugation der Felder; zugleich e8 -> -e8; Lage x delta-Flip aus H419 im Feldbild)
+  C Automorphismus-Defekt 0.0e+00; C e8 = -e8: True; C auf R4 (b1, b2): [[1.0, 0.0], [0.0, -1.0]] (Spiegelung, kein fester Anteil ausser b1)
+  C u(th,n) = u(-th,n): ja per Definition. Bahn: C U_k(delta; n0,n1,n2) = U'_(-k)(-delta; n0,n2,n1) (Richtungen n1<->n2)
+  alle 1344 (N)-Faelle: C bildet R4 auf sich ab als diag(1,-1): max Abweichung 0.0e+00
+  Wortphase unter C: z((CU0 CU1) CU2) = conj z((U0U1)U2) (200 Faelle): max Abweichung 0.0e+00  -> Phase a - delta geht in -(a - delta) ueber
+  Vorzeichen e8 -> -e8: als Automorphismus definierbar und gleich C (Cayley-Dickson-Spiegelung); eine andere Wahl wird nicht untersucht.
+  Lage-Flip allein = L(n3) (H418/H419): x -> n3 x ist kein Automorphismus; Defekt 1.00; Bild von R4: L(n3) b1 = -1*1 + +0*e8, L(n3) b2 = +0*1 + -1*e8 (R4 -> Kern, siehe T4)
+
+  Umkehr k -> -k: Fall t=(n0,n1,n2) bei delta  gegen  t'=(n0,n2,n1) bei -delta; Wort W (Schluessel wie Reihenfolge der U) mit Phase a(t) - delta gegen a(t') + delta
+   ((U0U1)U2)     (a, a', Anzahl): [(240.0, 240.0, 1344)]
+   (U0(U1U2))     (a, a', Anzahl): [(180.0, 180.0, 1344)]
+   ((U0U2)U1)     (a, a', Anzahl): [(300.0, 300.0, 1344)]
+   (U0(U2U1))     (a, a', Anzahl): [(0.0, 0.0, 1344)]
+   ((U1U0)U2)     (a, a', Anzahl): [(60.0, 60.0, 1344)]
+   (U1(U0U2))     (a, a', Anzahl): [(120.0, 120.0, 1344)]
+   ((U1U2)U0)     (a, a', Anzahl): [(0.0, 0.0, 1344)]
+   (U1(U2U0))     (a, a', Anzahl): [(300.0, 300.0, 1344)]
+   ((U2U0)U1)     (a, a', Anzahl): [(120.0, 120.0, 1344)]
+   (U2(U0U1))     (a, a', Anzahl): [(60.0, 60.0, 1344)]
+   ((U2U1)U0)     (a, a', Anzahl): [(180.0, 180.0, 1344)]
+   (U2(U1U0))     (a, a', Anzahl): [(240.0, 240.0, 1344)]
+   A[U0,U1,U2]    (a, a', Anzahl): [(300.0, 300.0, 1344)]
+   A[U0,U2,U1]    (a, a', Anzahl): [(240.0, 240.0, 1344)]
+   A[U1,U0,U2]    (a, a', Anzahl): [(0.0, 0.0, 1344)]
+   A[U1,U2,U0]    (a, a', Anzahl): [(60.0, 60.0, 1344)]
+   A[U2,U0,U1]    (a, a', Anzahl): [(180.0, 180.0, 1344)]
+   A[U2,U1,U0]    (a, a', Anzahl): [(120.0, 120.0, 1344)]
+   (a = Phase(t, +15 deg) + 15 deg; a' = Phase(t', -15 deg) - 15 deg, d.h. z = e^{i(a - delta)}, z' = e^{i(a' - (-delta))} = e^{i(a' + delta)}; a' = a in allen Faellen)
+   Phase von z'(t',-delta)/z(t,delta) je Wort (deg, Anzahl ueber 1344 Faelle):
+     ((U0U1)U2)     {30.0: 1344}
+     (U0(U1U2))     {30.0: 1344}
+     ((U0U2)U1)     {30.0: 1344}
+     (U0(U2U1))     {30.0: 1344}
+     ((U1U0)U2)     {30.0: 1344}
+     (U1(U0U2))     {30.0: 1344}
+     ((U1U2)U0)     {30.0: 1344}
+     (U1(U2U0))     {30.0: 1344}
+     ((U2U0)U1)     {30.0: 1344}
+     (U2(U0U1))     {30.0: 1344}
+     ((U2U1)U0)     {30.0: 1344}
+     (U2(U1U0))     {30.0: 1344}
+     A[U0,U1,U2]    {30.0: 1344}
+     A[U0,U2,U1]    {30.0: 1344}
+     A[U1,U0,U2]    {30.0: 1344}
+     A[U1,U2,U0]    {30.0: 1344}
+     A[U2,U0,U1]    {30.0: 1344}
+     A[U2,U1,U0]    {30.0: 1344}
+   |z'/z| ueber alle Woerter/Faelle: [1.0]
+
+  Uhr exp(tG) (Kontrolle):
+  G auf R4: [[0.0, 0.5], [-0.5, 0.0]]; Leck aus R4: 0.0e+00
+   t = 0.3000: Defekt exp(tG) als Automorphismus 0.445; auf R4 Drehwinkel -8.5944 deg (= -8.5944); Rest 0.0e+00
+   t = 1.0000: Defekt exp(tG) als Automorphismus 1.321; auf R4 Drehwinkel -28.6479 deg (= -28.6479); Rest 0.0e+00
+   t = 3.1416: Defekt exp(tG) als Automorphismus 1.000; auf R4 Drehwinkel -90.0000 deg (= -90.0000); Rest 0.0e+00
+   -> exp(tG) ist kein Automorphismus (Defekt > 0), dreht aber R4 gleichfoermig (Uhr); die Wortphase a - delta verschiebt sich um t*G_21.
+
+==============================================================================================================
+T2  Regeln R1-R5: Betrag, Geradenphase, delta mit Gerade = 45 (mod 90)
+==============================================================================================================
+  R1 (U0U1)U2                          |z| = 1.000000  Phase =  240.0000 - delta (Rest ausser R4 0.0e+00; |Wort| 1.0000); Gerade = 60.0000 - delta (mod 180); Gerade=45 (mod 90) bei delta in [0,180) = 15.0000, 105.0000 deg; Gerade bei 15 deg: 45.0000, bei 30: 30.0000, bei 15 deg - phi: 47.2676 deg
+  R2 A[U0,U1,U2]                       |z| = 1.000000  Phase =  300.0000 - delta (Rest ausser R4 0.0e+00; |Wort| 1.0000); Gerade = 120.0000 - delta (mod 180); Gerade=45 (mod 90) bei delta in [0,180) = 75.0000, 165.0000 deg; Gerade bei 15 deg: 105.0000, bei 30: 90.0000, bei 15 deg - phi: 107.2676 deg
+  R4 Summe links                       |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R4 sgn-Summe links                   |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R4 Summe rechts                      |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R4 sgn-Summe rechts                  |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R4 Summe Assoziator                  |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R4 sgn-Summe Assoziator              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme ((U0U1)U2)              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme (U0(U1U2))              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme ((U0U2)U1)              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme (U0(U2U1))              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme ((U1U0)U2)              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme (U1(U0U2))              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme ((U1U2)U0)              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme (U1(U2U0))              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme ((U2U0)U1)              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme (U2(U0U1))              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme ((U2U1)U0)              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme (U2(U1U0))              |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme A[U0,U1,U2]             |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme A[U0,U2,U1]             |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme A[U1,U0,U2]             |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme A[U1,U2,U0]             |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme A[U2,U0,U1]             |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+  R3 Bahnsumme A[U2,U1,U0]             |z| = 0 (verschwindet fuer alle delta; Rest ausserhalb R4 0.0e+00, |Wort| 0.0000)
+
+  Hinweis: Fuer R3 'tau-fester Anteil' = Bahnsumme/3, hat denselben Betrag/3; R3 Wort-weise: siehe oben (alle 18 Woerter) .
+
+  Ueber alle 1344 (N)-Faelle (delta-Form z = z0 e^{-i delta} geprueft; Menge (Betrag, Phase c mod 360) je Bildung):
+   (Form z = z0 e^(-i delta) in allen Faellen bei delta = 0 und 0.7 rad geprueft: max Abweichung 9.7e-16)
+   R1 (U0U1)U2                          {(1.0, 240.0): 1344}
+   R2 A[U0,U1,U2]                       {(1.0, 300.0): 1344}
+   R4 Summe links                       {'null': 1344}
+   R4 sgn-Summe links                   {'null': 1344}
+   R4 Summe rechts                      {'null': 1344}
+   R4 sgn-Summe rechts                  {'null': 1344}
+   R4 Summe Assoziator                  {'null': 1344}
+   R4 sgn-Summe Assoziator              {'null': 1344}
+   R3 Bahnsumme ((U0U1)U2)              {'null': 1344}
+   R3 Bahnsumme (U0(U1U2))              {'null': 1344}
+   R3 Bahnsumme ((U0U2)U1)              {'null': 1344}
+   R3 Bahnsumme (U0(U2U1))              {'null': 1344}
+   R3 Bahnsumme ((U1U0)U2)              {'null': 1344}
+   R3 Bahnsumme (U1(U0U2))              {'null': 1344}
+   R3 Bahnsumme ((U1U2)U0)              {'null': 1344}
+   R3 Bahnsumme (U1(U2U0))              {'null': 1344}
+   R3 Bahnsumme ((U2U0)U1)              {'null': 1344}
+   R3 Bahnsumme (U2(U0U1))              {'null': 1344}
+   R3 Bahnsumme ((U2U1)U0)              {'null': 1344}
+   R3 Bahnsumme (U2(U1U0))              {'null': 1344}
+   R3 Bahnsumme A[U0,U1,U2]             {'null': 1344}
+   R3 Bahnsumme A[U0,U2,U1]             {'null': 1344}
+   R3 Bahnsumme A[U1,U0,U2]             {'null': 1344}
+   R3 Bahnsumme A[U1,U2,U0]             {'null': 1344}
+   R3 Bahnsumme A[U2,U0,U1]             {'null': 1344}
+   R3 Bahnsumme A[U2,U1,U0]             {'null': 1344}
+
+  R3: tau-fester Anteil (Bahnsumme/3) jedes der 18 Woerter, norm (kanonisch, 3 delta; ueber alle Faelle max):
+    ((U0U1)U2)     |P_fix w| = [8.275113844157577e-17, 1.3343220141622404e-16, 1.2142513613484033e-16]
+    (U0(U1U2))     |P_fix w| = [1.1702778228589004e-16, 1.4802973661668753e-16, 1.4802973661668753e-16]
+    ((U0U2)U1)     |P_fix w| = [1.0467283057891834e-16, 1.2853092654502116e-16, 1.1702778228589004e-16]
+    (U0(U2U1))     |P_fix w| = [1.1702778228589004e-16, 1.4802973661668753e-16, 1.4802973661668753e-16]
+    ((U1U0)U2)     |P_fix w| = [8.275113844157577e-17, 1.3343220141622404e-16, 1.2142513613484033e-16]
+    (U1(U0U2))     |P_fix w| = [1.0467283057891834e-16, 1.2853092654502116e-16, 1.1702778228589004e-16]
+    ((U1U2)U0)     |P_fix w| = [1.1702778228589004e-16, 1.4802973661668753e-16, 1.4802973661668753e-16]
+    (U1(U2U0))     |P_fix w| = [1.0467283057891834e-16, 1.2853092654502116e-16, 1.1702778228589004e-16]
+    ((U2U0)U1)     |P_fix w| = [1.0467283057891834e-16, 1.2853092654502116e-16, 1.1702778228589004e-16]
+    (U2(U0U1))     |P_fix w| = [8.275113844157577e-17, 1.3343220141622404e-16, 1.2142513613484033e-16]
+    ((U2U1)U0)     |P_fix w| = [1.1702778228589004e-16, 1.4802973661668753e-16, 1.4802973661668753e-16]
+    (U2(U1U0))     |P_fix w| = [8.275113844157577e-17, 1.3343220141622404e-16, 1.2142513613484033e-16]
+    A[U0,U1,U2]    |P_fix w| = [1.3343220141622404e-16, 1.1140712962147224e-16, 1.2412670766236366e-16]
+    A[U0,U2,U1]    |P_fix w| = [1.184815992988891e-16, 1.184815992988891e-16, 1.3730518647666085e-16]
+    A[U1,U0,U2]    |P_fix w| = [1.1102230246251565e-16, 1.4802973661668753e-16, 1.4802973661668753e-16]
+    A[U1,U2,U0]    |P_fix w| = [1.184815992988891e-16, 1.184815992988891e-16, 1.3730518647666085e-16]
+    A[U2,U0,U1]    |P_fix w| = [1.1102230246251565e-16, 1.4802973661668753e-16, 1.4802973661668753e-16]
+    A[U2,U1,U0]    |P_fix w| = [1.3343220141622404e-16, 1.1140712962147224e-16, 1.2412670766236366e-16]
+    max |Bahnsumme| ueber alle 1344 Faelle, 18 Woerter, delta = pi/12 - phi: 4.4e-16
+
+  Phase a (z = e^{i(a - delta)}) von w, tau w, tau^2 w fuer die 18 Woerter, kanonischer Fall (a in deg mod 360):
+    ((U0U1)U2)     a:  240.000    0.000  120.000  (Verschiebung je tau: +120.000, +120.000)
+    (U0(U1U2))     a:  180.000  300.000   60.000  (Verschiebung je tau: +120.000, +120.000)
+    ((U0U2)U1)     a:  300.000   60.000  180.000  (Verschiebung je tau: +120.000, +120.000)
+    (U0(U2U1))     a:  360.000  120.000  240.000  (Verschiebung je tau: +120.000, +120.000)
+    ((U1U0)U2)     a:   60.000  180.000  300.000  (Verschiebung je tau: +120.000, +120.000)
+    (U1(U0U2))     a:  120.000  240.000  360.000  (Verschiebung je tau: +120.000, +120.000)
+    ((U1U2)U0)     a:  360.000  120.000  240.000  (Verschiebung je tau: +120.000, +120.000)
+    (U1(U2U0))     a:  300.000   60.000  180.000  (Verschiebung je tau: +120.000, +120.000)
+    ((U2U0)U1)     a:  120.000  240.000  360.000  (Verschiebung je tau: +120.000, +120.000)
+    (U2(U0U1))     a:   60.000  180.000  300.000  (Verschiebung je tau: +120.000, +120.000)
+    ((U2U1)U0)     a:  180.000  300.000   60.000  (Verschiebung je tau: +120.000, +120.000)
+    (U2(U1U0))     a:  240.000    0.000  120.000  (Verschiebung je tau: +120.000, +120.000)
+    A[U0,U1,U2]    a:  300.000   60.000  180.000  (Verschiebung je tau: +120.000, +120.000)
+    A[U0,U2,U1]    a:  240.000  360.000  120.000  (Verschiebung je tau: +120.000, +120.000)
+    A[U1,U0,U2]    a:    0.000  120.000  240.000  (Verschiebung je tau: +120.000, +120.000)
+    A[U1,U2,U0]    a:   60.000  180.000  300.000  (Verschiebung je tau: +120.000, +120.000)
+    A[U2,U0,U1]    a:  180.000  300.000   60.000  (Verschiebung je tau: +120.000, +120.000)
+    A[U2,U1,U0]    a:  120.000  240.000  360.000  (Verschiebung je tau: +120.000, +120.000)
+
+  R5 (Fester Startpunkt der Bahn): nur Bericht, siehe Fundstellen am Ende dieser Ausgabe (grep, Python gibt sie nicht neu aus).
+
+==============================================================================================================
+T3  Vereinigung ueber die tau-Bahn: delta in [0,360) mit irgendeinem Wort der Bahn bei Gerade 45 (mod 90)
+==============================================================================================================
+  Woerter mit a = 60 deg im kanonischen Fall: ['((U1U0)U2)', '(U2(U0U1))', 'A[U1,U2,U0]']
+   Bahn von ((U1U0)U2): Phasen a_m = [60.0, 180.0, 300.0]; delta in [0,360) = [15.0, 45.0, 75.0, 105.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0]; gleich {15+30n}: True
+   Bahn von (U2(U0U1)): Phasen a_m = [60.0, 180.0, 300.0]; delta in [0,360) = [15.0, 45.0, 75.0, 105.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0]; gleich {15+30n}: True
+   Bahn von A[U1,U2,U0]: Phasen a_m = [60.0, 180.0, 300.0]; delta in [0,360) = [15.0, 45.0, 75.0, 105.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0]; gleich {15+30n}: True
+  alle 1344 Faelle: Woerter mit a(0) = 60 deg: (Wort, delta-Menge = H293-Menge {15+30n}) -> Anzahl: {('((U1U0)U2)', True): 1344, ('(U2(U0U1))', True): 1344, ('A[U1,U2,U0]', True): 1344}
+  cos 6 delta = 0: delta = 15 + 30 n deg (12 Werte in [0,360)): [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345]
+  Zum Vergleich ein Einzelwort a = 60 deg: delta in [0,360) mit Gerade 45 (mod 90): [15.0, 105.0, 195.0, 285.0]  (4 Werte)
+  Vereinigung ueber die Bahn eines beliebigen Wortes (alle 18 Woerter, kanonischer Fall): Counter({True: 18})
+
+==============================================================================================================
+T4  Transport R6: Kernanteil von n3 W und W n3 (Komponenten auf 1 und e8)
+==============================================================================================================
+  kanonischer (N)-Fall, delta = 15 deg:
+    ((U0U1)U2)     n3.W: Kern (1, e8) = (+0.707107, +0.707107), Rest ausserhalb Kern 0.0e+00; Kernwinkel +45.0000 deg (mod 180: 45.0000); cos^2 = 0.500000
+    ((U0U1)U2)     W.n3: Kern (1, e8) = (+0.707107, -0.707107), Rest ausserhalb Kern 0.0e+00; Kernwinkel -45.0000 deg (mod 180: 135.0000); cos^2 = 0.500000
+    A[U0,U1,U2]    n3.W: Kern (1, e8) = (-0.258819, +0.965926), Rest ausserhalb Kern 0.0e+00; Kernwinkel +105.0000 deg (mod 180: 105.0000); cos^2 = 0.066987
+    A[U0,U1,U2]    W.n3: Kern (1, e8) = (-0.258819, -0.965926), Rest ausserhalb Kern 0.0e+00; Kernwinkel -105.0000 deg (mod 180: 75.0000); cos^2 = 0.066987
+    ((U1U0)U2)     n3.W: Kern (1, e8) = (-0.707107, -0.707107), Rest ausserhalb Kern 0.0e+00; Kernwinkel -135.0000 deg (mod 180: 45.0000); cos^2 = 0.500000
+    ((U1U0)U2)     W.n3: Kern (1, e8) = (-0.707107, +0.707107), Rest ausserhalb Kern 0.0e+00; Kernwinkel +135.0000 deg (mod 180: 135.0000); cos^2 = 0.500000
+  kanonischer (N)-Fall, delta = 15 deg - phi:
+    ((U0U1)U2)     n3.W: Kern (1, e8) = (+0.678575, +0.734531), Rest ausserhalb Kern 0.0e+00; Kernwinkel +47.2676 deg (mod 180: 47.2676); cos^2 = 0.460464
+    ((U0U1)U2)     W.n3: Kern (1, e8) = (+0.678575, -0.734531), Rest ausserhalb Kern 0.0e+00; Kernwinkel -47.2676 deg (mod 180: 132.7324); cos^2 = 0.460464
+    A[U0,U1,U2]    n3.W: Kern (1, e8) = (-0.296835, +0.954929), Rest ausserhalb Kern 0.0e+00; Kernwinkel +107.2676 deg (mod 180: 107.2676); cos^2 = 0.088111
+    A[U0,U1,U2]    W.n3: Kern (1, e8) = (-0.296835, -0.954929), Rest ausserhalb Kern 0.0e+00; Kernwinkel -107.2676 deg (mod 180: 72.7324); cos^2 = 0.088111
+    ((U1U0)U2)     n3.W: Kern (1, e8) = (-0.678575, -0.734531), Rest ausserhalb Kern 0.0e+00; Kernwinkel -132.7324 deg (mod 180: 47.2676); cos^2 = 0.460464
+    ((U1U0)U2)     W.n3: Kern (1, e8) = (-0.678575, +0.734531), Rest ausserhalb Kern 0.0e+00; Kernwinkel +132.7324 deg (mod 180: 132.7324); cos^2 = 0.460464
+  kanonischer (N)-Fall, delta = 30 deg:
+    ((U0U1)U2)     n3.W: Kern (1, e8) = (+0.866025, +0.500000), Rest ausserhalb Kern 0.0e+00; Kernwinkel +30.0000 deg (mod 180: 30.0000); cos^2 = 0.750000
+    ((U0U1)U2)     W.n3: Kern (1, e8) = (+0.866025, -0.500000), Rest ausserhalb Kern 0.0e+00; Kernwinkel -30.0000 deg (mod 180: 150.0000); cos^2 = 0.750000
+    A[U0,U1,U2]    n3.W: Kern (1, e8) = (+0.000000, +1.000000), Rest ausserhalb Kern 0.0e+00; Kernwinkel +90.0000 deg (mod 180: 90.0000); cos^2 = 0.000000
+    A[U0,U1,U2]    W.n3: Kern (1, e8) = (+0.000000, -1.000000), Rest ausserhalb Kern 0.0e+00; Kernwinkel -90.0000 deg (mod 180: 90.0000); cos^2 = 0.000000
+    ((U1U0)U2)     n3.W: Kern (1, e8) = (-0.866025, -0.500000), Rest ausserhalb Kern 0.0e+00; Kernwinkel -150.0000 deg (mod 180: 30.0000); cos^2 = 0.750000
+    ((U1U0)U2)     W.n3: Kern (1, e8) = (-0.866025, +0.500000), Rest ausserhalb Kern 0.0e+00; Kernwinkel +150.0000 deg (mod 180: 150.0000); cos^2 = 0.750000
+  alle 1344 (N)-Faelle: Betrag des Kernanteils, Rest ausserhalb Kern, Kernwinkel-Menge (mod 360), cos^2-Menge:
+    delta = 15 deg       ((U0U1)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {45.0: 1344}; cos^2 {0.5: 1344}
+    delta = 15 deg       ((U0U1)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {315.0: 1344}; cos^2 {0.5: 1344}
+    delta = 15 deg       A[U0,U1,U2]    n3.W: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {105.0: 1344}; cos^2 {0.066987: 1344}
+    delta = 15 deg       A[U0,U1,U2]    W.n3: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {255.0: 1344}; cos^2 {0.066987: 1344}
+    delta = 15 deg       ((U1U0)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {225.0: 1344}; cos^2 {0.5: 1344}
+    delta = 15 deg       ((U1U0)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {135.0: 1344}; cos^2 {0.5: 1344}
+    delta = 15 deg - phi ((U0U1)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {47.268: 1344}; cos^2 {0.460464: 1344}
+    delta = 15 deg - phi ((U0U1)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {312.732: 1344}; cos^2 {0.460464: 1344}
+    delta = 15 deg - phi A[U0,U1,U2]    n3.W: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {107.268: 1344}; cos^2 {0.088111: 1344}
+    delta = 15 deg - phi A[U0,U1,U2]    W.n3: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {252.732: 1344}; cos^2 {0.088111: 1344}
+    delta = 15 deg - phi ((U1U0)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {227.268: 1344}; cos^2 {0.460464: 1344}
+    delta = 15 deg - phi ((U1U0)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest max 0.0e+00; Kernwinkel {132.732: 1344}; cos^2 {0.460464: 1344}
+
+  Kontrolle Lage (G): n3 = (n0 n1) n2 = +-1 (kein R4); Kernanteil von n3 W und W n3, 336 Faelle:
+    delta = 15 deg       ((U0U1)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {315.0: 336}; cos^2 {0.5: 336}
+    delta = 15 deg       ((U0U1)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {315.0: 336}; cos^2 {0.5: 336}
+    delta = 15 deg       A[U0,U1,U2]    n3.W: |Kern| in [1.414214,1.414214], Rest ausserhalb Kern max 0.0000; Kernwinkel {270.0: 336}; cos^2 {0.0: 336}
+    delta = 15 deg       A[U0,U1,U2]    W.n3: |Kern| in [1.414214,1.414214], Rest ausserhalb Kern max 0.0000; Kernwinkel {270.0: 336}; cos^2 {0.0: 336}
+    delta = 15 deg       ((U1U0)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {135.0: 336}; cos^2 {0.5: 336}
+    delta = 15 deg       ((U1U0)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {135.0: 336}; cos^2 {0.5: 336}
+    delta = 15 deg - phi ((U0U1)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {321.803: 336}; cos^2 {0.617619: 336}
+    delta = 15 deg - phi ((U0U1)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {321.803: 336}; cos^2 {0.617619: 336}
+    delta = 15 deg - phi A[U0,U1,U2]    n3.W: |Kern| in [1.236739,1.236739], Rest ausserhalb Kern max 0.0000; Kernwinkel {270.0: 336}; cos^2 {0.0: 336}
+    delta = 15 deg - phi A[U0,U1,U2]    W.n3: |Kern| in [1.236739,1.236739], Rest ausserhalb Kern max 0.0000; Kernwinkel {270.0: 336}; cos^2 {0.0: 336}
+    delta = 15 deg - phi ((U1U0)U2)     n3.W: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {141.803: 336}; cos^2 {0.617619: 336}
+    delta = 15 deg - phi ((U1U0)U2)     W.n3: |Kern| in [1.000000,1.000000], Rest ausserhalb Kern max 0.0000; Kernwinkel {141.803: 336}; cos^2 {0.617619: 336}
+  n3 in (G) ueber 336 Faelle: Counter({-1.0: 168, 1.0: 168}) (Komponente auf 1)
+
+==============================================================================================================
+ZUSAMMENFASSUNG (Zahlen aus den Abschnitten oben)
+==============================================================================================================
+  tau dreht R4 um {120.0: 1344} deg (Anzahl der 1344 Faelle), R4 tau-invariant in allen Faellen: True, Automorphismus-Defekt max 5.6e-16
+  tau-fester Raum in R4: Dimension {0: 1344}; max |Bahnsumme eines Worts| = 4.4e-16
+  Konjugation C (= e8 -> -e8): Automorphismus, spiegelt R4 (diag(1,-1)); Wortphase a - delta -> -(a - delta).
+  Uhr exp(tG): dreht R4 gleichfoermig, kein Automorphismus (Kontrolle).
+Ende k651.

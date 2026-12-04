@@ -1,5 +1,20 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 04.12.2026 · H422 (k652), H423 (k653) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H422** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/masse_waehlt_generation_h422/`, `Ergebnis_H422.md`, Skripte `k652_masse_generation_h422.py`, `k652b_gegenprobe.wl`): trägt teilweise. Die Massenordnung der Kopien legt die Startgeneration fest (U₀ im Fenster (0°, 60°) am schwersten); (U₀U₁)U₂ trägt 45° bei δ = 15°. Es bleibt ein Klammerungs-Bit (andere Klammerung: 45° bei δ = 45°). C wählt keinen Ort. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen).
+- **H423** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierte_richtung_e7_h423/`, `Ergebnis_H423.md`, Skripte `k653_e7_h423.py`, `k653b_gegenprobe.wl`): trägt teilweise. Generationsblinde Ladung ([Q_*, τ] = 0) wählt in (N) n₃ = ±e₇, in (G) Geraden ohne e₇; keine Regel im Bestand, wählt die Lage nicht. Seed-Liste: Zahl gleich. Enthält die Bilanz H418–H423.
+- **Weggabel bei Marc (aus der Bilanz):** (1) Strang „vierter Bereich“ anhalten (Empfehlung); (2) Klammerungs-Bit aus H422 über die Händigkeit von G (H267) prüfen; (3) die zwei Lesarten der Masse (Ort, Mode) als Weggabel entscheiden.
+- **Stand:** PR #685 enthält H421–H423. Die Companion-Runde mit H421–H423 ist noch nicht gebaut. Seed-Liste, Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- Zuletzt vergeben H423, k653; **nächste freie Nummern H424, k654**. Nächste Runde v5-r19 (v5-r18 ist vom Release-Thread belegt, Register v5.10.0).
+
+## 04.12.2026 · H421 (k651) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H421** (Vorab `Vorab_H421.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/bruecke_45_h421/`, `Ergebnis_H421.md`, Skripte `k651_bruecke_h421.py`, `k651b_gegenprobe.wl`): trägt teilweise. Die Brücke ist exakt: (U₀U₁)U₂ trägt am Im-Baum π/12 den Kernwinkel 45° (K = ⅔), 1344/1344 Fälle, auch Lage (G). Sie gilt nur für eine Wahl der Startgeneration; τ dreht R₄ um 120°, jede symmetriefeste Bildung ist 0, die symmetriefeste Fassung ist die H293-Menge. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen).
+- **Weggabel bei Marc:** (1) Strang „vierter Bereich“ anhalten (Empfehlung); (2) Grund für eine ausgezeichnete Generation aus dem Massen-Operator C (H300) suchen, neuer Test mit Vorab-Notiz; (3) Beobachtung (ii) aus H420 (n₃ = e₇, Ladungen 0 und 1) prüfen.
+- **Artikelstände:** Preprint und Physik-Paper „One Object, Three Frames“ auf dem Stand v5-r17; H421 noch nicht in einer Runde (nächste Runde v5-r18).
+- Zuletzt vergeben H421, k651; **nächste freie Nummern H422, k652**. Nächste Runde v5-r18.
+
 ## 04.12.2026 · Runde v5-r17 gebaut · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **Runde v5-r17** (H418, H419, H420, vierte Richtung und vierter Bereich; Label `sec:v5-r17-fourth-direction`, Ordner `notes/research/v5_r17_vierte_richtung/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`. Theoremlets v5-r17.1 H418 (k648, trägt teilweise; vierte Komplement-Richtung existiert genau in Lage (N), Multiplikation mit n₃ schaltet die Lage; Etikett für S4, kein Grund), v5-r17.2 H419 (k649, widerlegt; Lage und Vorzeichen von δ getrennte Bits, gemeinsamer Wechsel = Konjugation über S6), v5-r17.3 H420 (k650, trägt teilweise; R₄ trägt die 18 Dreierprodukte, Betrag 1, Phase a − δ, gleiche Uhr; keine Bestandsbedingung legt Seed-Einträge fest). Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.

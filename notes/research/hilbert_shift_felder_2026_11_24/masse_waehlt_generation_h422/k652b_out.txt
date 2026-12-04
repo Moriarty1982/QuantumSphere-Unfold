@@ -1,0 +1,46 @@
+(Wortlaut der Ausgabe von WolframLanguageEvaluator, Lauf des Skripts k652b_gegenprobe.wl am 04.12.2026; Zeilenumbrueche der 2D-Formatierung wie ausgegeben.
+ Das Skript wurde ohne die zwei Zusatz-Prints [C,tau]-Max und Ausgabekopf direkt in den Evaluator uebergeben; Print-Zeilen sonst identisch. Warnung: Symbol::undefined2 (globale Symbole U, M, A, ... nur Warnung, kein Fehler).)
+
+tau^3 = 1: True
+[C, tau] == 0: True
+Spann C-invariant (Rest): {0}
+charakt. Polynom C auf Spann: (2 + (-2 + x) x (3 + 2 (-3 + x) x) (-1 + 2 (-1 + x) x) - 2 Sqrt[2] (1 + x (3 + 2 (-3 + x) x)) Cos[3 d] + Cos[6 d])/4
+Differenz zu Prod_k (x - (1 + Sqrt2 Cos[d + 2Pi/3 + 2Pi k/3]))^2: 0
+Numerisch bei d = delta* : {0.0403501, 0.0403501, 0.580212, 0.580212, 2.37944, 2.37944}
+Kopienmassen m_k(d): {1 + Sqrt[2] Cos[d], 1 + Sqrt[2] Sin[d - Pi/6], 1 - Sqrt[2] Sin[d + Pi/6]}
+Werte bei 15 Grad: {(3 + Sqrt[3])/2, (3 - Sqrt[3])/2, 0} = {2.36603, 0.633975, 0.}
+m0 - m1 = Sqrt[2] (Cos[d] - Sin[d - Pi/6]); Nullstelle in (0,Pi/2): {{d -> Pi/3}}
+m1 - m2 = Sqrt[6] Sin[d]; bei d=0: 0
+Ordnung m0>m1>m2 an Punkten (Grad) 1,10,15,30,45,59,59.999: {True, True, True, True, True, True, True}
+(U0U1)U2: n3.W Kern (1,e8) = {(Cos[d] + Sqrt[3] Sin[d])/2, (Sqrt[3] Cos[d] - Sin[d])/2}; Rest ausserhalb Kern: {0}
+   cos^2 = (2 - Cos[2 d] + Sqrt[3] Sin[2 d])/4; bei d = 15, 12.732385, 30 Grad: {0.5, 0.460464, 0.75}
+   Kernwinkel n3.W (Grad mod 180) bei 15/12.732385/30: {45., 47.2676, 30.}
+   W.n3 Kern (1,e8) = {(Cos[d] + Sqrt[3] Sin[d])/2, (-(Sqrt[3] Cos[d]) + Sin[d])/2}
+   cos^2 = 1/2 in (0,Pi/3): {{d -> Pi/12}}
+U2(U1U0): n3.W Kern (1,e8) = {(Cos[d] + Sqrt[3] Sin[d])/2, (Sqrt[3] Cos[d] - Sin[d])/2}; Rest ausserhalb Kern: {0}
+   cos^2 = (2 - Cos[2 d] + Sqrt[3] Sin[2 d])/4; bei d = 15, 12.732385, 30 Grad: {0.5, 0.460464, 0.75}
+   Kernwinkel n3.W (Grad mod 180) bei 15/12.732385/30: {45., 47.2676, 30.}
+   W.n3 Kern (1,e8) = {(Cos[d] + Sqrt[3] Sin[d])/2, (-(Sqrt[3] Cos[d]) + Sin[d])/2}
+   cos^2 = 1/2 in (0,Pi/3): {{d -> Pi/12}}
+(U2U1)U0: n3.W Kern (1,e8) = {Cos[d], -Sin[d]}; Rest ausserhalb Kern: {0}
+   cos^2 = Cos[d]^2; bei d = 15, 12.732385, 30 Grad: {0.933013, 0.951425, 0.75}
+   Kernwinkel n3.W (Grad mod 180) bei 15/12.732385/30: {165., 167.268, 150.}
+   W.n3 Kern (1,e8) = {Cos[d], Sin[d]}
+   cos^2 = 1/2 in (0,Pi/3): {{d -> Pi/4}}
+U0(U1U2): n3.W Kern (1,e8) = {Cos[d], -Sin[d]}; Rest ausserhalb Kern: {0}
+   cos^2 = Cos[d]^2; bei d = 15, 12.732385, 30 Grad: {0.933013, 0.951425, 0.75}
+   Kernwinkel n3.W (Grad mod 180) bei 15/12.732385/30: {165., 167.268, 150.}
+   W.n3 Kern (1,e8) = {Cos[d], Sin[d]}
+   cos^2 = 1/2 in (0,Pi/3): {{d -> Pi/4}}
+A[U0,U1,U2]: n3.W Kern (1,e8) = {(-Cos[d] + Sqrt[3] Sin[d])/2, (Sqrt[3] Cos[d] + Sin[d])/2}; Rest ausserhalb Kern: {0}
+   cos^2 = Sin[d - Pi/6]^2; bei d = 15, 12.732385, 30 Grad: {0.0669873, 0.0881111, 0.}
+   Kernwinkel n3.W (Grad mod 180) bei 15/12.732385/30: {105., 107.268, 90.}
+   W.n3 Kern (1,e8) = {(-Cos[d] + Sqrt[3] Sin[d])/2, (-(Sqrt[3] Cos[d]) - Sin[d])/2}
+   cos^2 = 1/2 in (0,Pi/3): {}
+A[U2,U1,U0]: n3.W Kern (1,e8) = {(Cos[d] - Sqrt[3] Sin[d])/2, (Sqrt[3] Cos[d] + Sin[d])/2}; Rest ausserhalb Kern: {0}
+   cos^2 = Sin[d - Pi/6]^2; bei d = 15, 12.732385, 30 Grad: {0.0669873, 0.0881111, 0.}
+   Kernwinkel n3.W (Grad mod 180) bei 15/12.732385/30: {105., 107.268, 90.}
+   W.n3 Kern (1,e8) = {(Cos[d] - Sqrt[3] Sin[d])/2, (Sqrt[3] Cos[d] + Sin[d])/2}
+   cos^2 = 1/2 in (0,Pi/3): {}
+W1 + Konj(W2) = 0: True; W1 - Konj(W2) = 0: {0, 0, 0, 0, 0, 0, 0, -Cos[d] - Sqrt[3] Sin[d], 0, 0, 0, 0, 0, 0, 0, -(Sqrt[3] Cos[d]) + Sin[d]} == {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+Ende k652b.

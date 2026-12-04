@@ -1,0 +1,305 @@
+==============================================================================================================
+H422 (k652)  Masse waehlt Generation? T1-T4 gemaess Vorab_H422.md (ohne Urteil)
+==============================================================================================================
+Kontrolle: Faelle (N) 1344, (G) 336, phi = 0.0395773407, delta_I = 15 deg, delta* = delta_I - phi = 12.732385 deg
+
+==============================================================================================================
+T1  C und tau: [C, tau], Eigenzustaende, Gewicht auf Orten
+==============================================================================================================
+Komplexe Struktur: |Imat + 2G| auf Richtungen = 6.1e-17 (I = -2G); Imat^2 = -1 auf Richtungen: True
+  d = delta*            : |[C, tau]|_max auf ganz C x S (16x16) = 1.1e-16; C = 1 + (e^(I d*) tau + inv)/sqrt2 stimmt: 0.0e+00
+  d = delta_I = 15 deg  : |[C, tau]|_max auf ganz C x S (16x16) = 0.0e+00; C = 1 + (e^(I d*) tau + inv)/sqrt2 stimmt: 2.2e-16
+  d = 30 deg            : |[C, tau]|_max auf ganz C x S (16x16) = 1.9e-16; C = 1 + (e^(I d*) tau + inv)/sqrt2 stimmt: 2.2e-16
+  d = zufaellig 0.77    : |[C, tau]|_max auf ganz C x S (16x16) = 5.6e-17; C = 1 + (e^(I d*) tau + inv)/sqrt2 stimmt: 1.1e-16
+  C ist ein Polynom in tau (auch auf dem Kern 1, e8: dort ist rot = 1, g = 1, tau = 1, C = 1 + sqrt2)
+  alle 1344 (N)-Faelle, delta*: max |[C,tau]| = 1.1e-16
+  Kontrolle: rot(a) cvec(c) = cvec(e^(Ia) c): 0.0e+00; Imat cvec(c) = cvec(i c): 5.6e-17
+  Komplexe 3x3-Matrix von tau auf dem Spann (komplexe Struktur I=-2G):
+[[ 0. +0.j        0. +0.j       -0.5+0.866025j]
+ [-0.5+0.866025j  0. +0.j        0. +0.j      ]
+ [ 0. +0.j       -0.5+0.866025j  0. +0.j      ]]
+  [C,tau] auf dem komplexen Spann: 1.1e-16; C hermitesch: 1.1e-16; tau unitaer: 1.1e-16
+  Spann (reell 6) C-invariant: Rest 0.0e+00; tau-invariant: 0.0e+00
+
+  Eigenzustaende von C (komplex, Spann), delta* = 12.7324 deg, nach Eigenwert aufsteigend:
+    l = +0.040350: Gewicht auf Ort 0/1/2 = [0.333333, 0.333333, 0.333333] (max 0.333333); tau-Eigenwert (-0.5+0.866025j) (arg +120.000 deg, Rest 9.0e-16)
+    l = +0.580212: Gewicht auf Ort 0/1/2 = [0.333333, 0.333333, 0.333333] (max 0.333333); tau-Eigenwert (-0.5-0.866025j) (arg -120.000 deg, Rest 5.2e-16)
+    l = +2.379438: Gewicht auf Ort 0/1/2 = [0.333333, 0.333333, 0.333333] (max 0.333333); tau-Eigenwert (1-0j) (arg -0.000 deg, Rest 4.5e-16)
+    Kontrolle Spektrum = 1 + sqrt2 cos(d + 2 pi k/3), d = delta+2pi/3: [0.04035, 0.580212, 2.379438] gegen [0.04035, 0.580212, 2.379438]
+    leichtester Eigenzustand (|l| minimal): Ueberlapp mit (1,1,1)/sqrt3 (g-fest, reell): 1.000000
+    Fourier-Moden f_j = (1, w^j, w^2j)/sqrt3: Ueberlapp mit Eigenzustaenden (Zeile j):
+      f_0: 1.000000 0.000000 0.000000
+      f_1: 0.000000 0.000000 1.000000
+      f_2: 0.000000 1.000000 0.000000
+
+  Eigenzustaende von C (komplex, Spann), delta_I = 15.0000 deg, nach Eigenwert aufsteigend:
+    l = +0.000000: Gewicht auf Ort 0/1/2 = [0.333333, 0.333333, 0.333333] (max 0.333333); tau-Eigenwert (-0.5+0.866025j) (arg +120.000 deg, Rest 8.6e-16)
+    l = +0.633975: Gewicht auf Ort 0/1/2 = [0.333333, 0.333333, 0.333333] (max 0.333333); tau-Eigenwert (-0.5-0.866025j) (arg -120.000 deg, Rest 7.0e-16)
+    l = +2.366025: Gewicht auf Ort 0/1/2 = [0.333333, 0.333333, 0.333333] (max 0.333333); tau-Eigenwert (1-0j) (arg -0.000 deg, Rest 4.0e-16)
+    Kontrolle Spektrum = 1 + sqrt2 cos(d + 2 pi k/3), d = delta+2pi/3: [0.0, 0.633975, 2.366025] gegen [0.0, 0.633975, 2.366025]
+    leichtester Eigenzustand (|l| minimal): Ueberlapp mit (1,1,1)/sqrt3 (g-fest, reell): 1.000000
+    Fourier-Moden f_j = (1, w^j, w^2j)/sqrt3: Ueberlapp mit Eigenzustaenden (Zeile j):
+      f_0: 1.000000 0.000000 0.000000
+      f_1: 0.000000 0.000000 1.000000
+      f_2: 0.000000 1.000000 0.000000
+
+  Ergebnis T1: siehe Zahlen; Eigenzustaende sind Fourier-Moden mit Gewicht 1/3 je Ort.
+
+==============================================================================================================
+T2  Massengeordnete Woerter (Kopien-Lesart m_k = 1 + sqrt2 cos(2 pi k/3 - delta))
+==============================================================================================================
+  Kopienmassen (signiert) bei verschiedenen delta:
+    delta = 15 deg       : m0, m1, m2 = 2.366025, 0.633975, -0.000000; Ordnung U0>U1>U2
+    delta = 15 deg - phi : m0, m1, m2 = 2.379438, 0.580212, 0.040350; Ordnung U0>U1>U2
+    delta = 30 deg       : m0, m1, m2 = 2.224745, 1.000000, -0.224745; Ordnung U0>U1>U2
+    delta = 7 deg        : m0, m1, m2 = 2.403672, 0.447423, 0.148905; Ordnung U0>U1>U2
+    delta = 45 deg       : m0, m1, m2 = 2.000000, 1.366025, -0.366025; Ordnung U0>U1>U2
+  Fenster m0 > m1 > m2 in (0,60): erfuellt fuer alle 6000/6000 Gitterpunkte; ausserhalb (60..120)? Counter({'012': 60, '102': 60, '120': 60, '210': 60, '201': 60, '021': 60})
+  Rand: m0 = m1 bei delta = 60 deg (m0 - m1 =  0.0e+00), m1 = m2 bei delta = 0 (m1 - m2 = 1.0e-15)
+
+  Kanonischer Fall (e1,e2,e4): Kernwinkel (mod 180, cos^2) von n3.W und W.n3, Rest ausserhalb Kern, und R4-Phase a:
+   delta = 15 deg:
+    absteigend links  (U0U1)U2             a = 240.000; n3.W:  45.0000 deg, cos^2 0.500000, |Kern| 1.0000, Rest 0.0e+00 | W.n3: 135.0000 deg, cos^2 0.500000, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend rechts U2(U1U0)            a = 240.000; n3.W:  45.0000 deg, cos^2 0.500000, |Kern| 1.0000, Rest 0.0e+00 | W.n3: 135.0000 deg, cos^2 0.500000, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend links  (U2U1)U0            a = 180.000; n3.W: 165.0000 deg, cos^2 0.933013, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  15.0000 deg, cos^2 0.933013, |Kern| 1.0000, Rest 0.0e+00
+    absteigend rechts U0(U1U2)             a = 180.000; n3.W: 165.0000 deg, cos^2 0.933013, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  15.0000 deg, cos^2 0.933013, |Kern| 1.0000, Rest 0.0e+00
+    absteigend Assoziator A[U0,U1,U2]      a = 300.000; n3.W: 105.0000 deg, cos^2 0.066987, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  75.0000 deg, cos^2 0.066987, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend Assoziator A[U2,U1,U0]     a = 120.000; n3.W: 105.0000 deg, cos^2 0.066987, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  75.0000 deg, cos^2 0.066987, |Kern| 1.0000, Rest 0.0e+00
+   delta = 15 deg - phi:
+    absteigend links  (U0U1)U2             a = 240.000; n3.W:  47.2676 deg, cos^2 0.460464, |Kern| 1.0000, Rest 0.0e+00 | W.n3: 132.7324 deg, cos^2 0.460464, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend rechts U2(U1U0)            a = 240.000; n3.W:  47.2676 deg, cos^2 0.460464, |Kern| 1.0000, Rest 0.0e+00 | W.n3: 132.7324 deg, cos^2 0.460464, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend links  (U2U1)U0            a = 180.000; n3.W: 167.2676 deg, cos^2 0.951425, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  12.7324 deg, cos^2 0.951425, |Kern| 1.0000, Rest 0.0e+00
+    absteigend rechts U0(U1U2)             a = 180.000; n3.W: 167.2676 deg, cos^2 0.951425, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  12.7324 deg, cos^2 0.951425, |Kern| 1.0000, Rest 0.0e+00
+    absteigend Assoziator A[U0,U1,U2]      a = 300.000; n3.W: 107.2676 deg, cos^2 0.088111, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  72.7324 deg, cos^2 0.088111, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend Assoziator A[U2,U1,U0]     a = 120.000; n3.W: 107.2676 deg, cos^2 0.088111, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  72.7324 deg, cos^2 0.088111, |Kern| 1.0000, Rest 0.0e+00
+   delta = 30 deg:
+    absteigend links  (U0U1)U2             a = 240.000; n3.W:  30.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00 | W.n3: 150.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend rechts U2(U1U0)            a = 240.000; n3.W:  30.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00 | W.n3: 150.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend links  (U2U1)U0            a = 180.000; n3.W: 150.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  30.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00
+    absteigend rechts U0(U1U2)             a = 180.000; n3.W: 150.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  30.0000 deg, cos^2 0.750000, |Kern| 1.0000, Rest 0.0e+00
+    absteigend Assoziator A[U0,U1,U2]      a = 300.000; n3.W:  90.0000 deg, cos^2 0.000000, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  90.0000 deg, cos^2 0.000000, |Kern| 1.0000, Rest 0.0e+00
+    aufsteigend Assoziator A[U2,U1,U0]     a = 120.000; n3.W:  90.0000 deg, cos^2 0.000000, |Kern| 1.0000, Rest 0.0e+00 | W.n3:  90.0000 deg, cos^2 0.000000, |Kern| 1.0000, Rest 0.0e+00
+
+  Alle 1344 (N)-Faelle: Menge (Kernwinkel mod 180 deg, cos^2) je Wort und Seite, delta = 15 deg, 15 deg - phi, 30 deg;
+  zugleich Gesetz Kernwinkel(delta) = Kernwinkel(15 deg) -+ (delta - 15 deg) (mod 180; n3.W: minus, W.n3: plus) an delta = 7, 41 deg, Rest ausserhalb Kern, |Kern|
+   absteigend links  (U0U1)U2             n3.W: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 0.0e+00 deg
+        delta=15     : {(45.0, 0.5): 1344}
+        delta=15-phi : {(47.2676, 0.46046): 1344}
+        delta=30     : {(30.0, 0.75): 1344}
+   absteigend links  (U0U1)U2             W.n3: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 0.0e+00 deg
+        delta=15     : {(135.0, 0.5): 1344}
+        delta=15-phi : {(132.7324, 0.46046): 1344}
+        delta=30     : {(150.0, 0.75): 1344}
+   aufsteigend rechts U2(U1U0)            n3.W: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 0.0e+00 deg
+        delta=15     : {(45.0, 0.5): 1344}
+        delta=15-phi : {(47.2676, 0.46046): 1344}
+        delta=30     : {(30.0, 0.75): 1344}
+   aufsteigend rechts U2(U1U0)            W.n3: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 0.0e+00 deg
+        delta=15     : {(135.0, 0.5): 1344}
+        delta=15-phi : {(132.7324, 0.46046): 1344}
+        delta=30     : {(150.0, 0.75): 1344}
+   aufsteigend links  (U2U1)U0            n3.W: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 2.8e-14 deg
+        delta=15     : {(165.0, 0.93301): 1344}
+        delta=15-phi : {(167.2676, 0.95142): 1344}
+        delta=30     : {(150.0, 0.75): 1344}
+   aufsteigend links  (U2U1)U0            W.n3: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 1.4e-14 deg
+        delta=15     : {(15.0, 0.93301): 1344}
+        delta=15-phi : {(12.7324, 0.95142): 1344}
+        delta=30     : {(30.0, 0.75): 1344}
+   absteigend rechts U0(U1U2)             n3.W: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 2.8e-14 deg
+        delta=15     : {(165.0, 0.93301): 1344}
+        delta=15-phi : {(167.2676, 0.95142): 1344}
+        delta=30     : {(150.0, 0.75): 1344}
+   absteigend rechts U0(U1U2)             W.n3: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 1.4e-14 deg
+        delta=15     : {(15.0, 0.93301): 1344}
+        delta=15-phi : {(12.7324, 0.95142): 1344}
+        delta=30     : {(30.0, 0.75): 1344}
+   absteigend Assoziator A[U0,U1,U2]      n3.W: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 1.4e-14 deg
+        delta=15     : {(105.0, 0.06699): 1344}
+        delta=15-phi : {(107.2676, 0.08811): 1344}
+        delta=30     : {(90.0, 0.0): 1344}
+   absteigend Assoziator A[U0,U1,U2]      W.n3: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 1.4e-14 deg
+        delta=15     : {(75.0, 0.06699): 1344}
+        delta=15-phi : {(72.7324, 0.08811): 1344}
+        delta=30     : {(90.0, 0.0): 1344}
+   aufsteigend Assoziator A[U2,U1,U0]     n3.W: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 0.0e+00 deg
+        delta=15     : {(105.0, 0.06699): 1344}
+        delta=15-phi : {(107.2676, 0.08811): 1344}
+        delta=30     : {(90.0, 0.0): 1344}
+   aufsteigend Assoziator A[U2,U1,U0]     W.n3: |Kern| in [1.00000,1.00000], Rest max 0.0e+00, Gesetz-Abweichung 0.0e+00 deg
+        delta=15     : {(75.0, 0.06699): 1344}
+        delta=15-phi : {(72.7324, 0.08811): 1344}
+        delta=30     : {(90.0, 0.0): 1344}
+
+  Liste aller delta in (0, 60 deg) mit cos^2(Kernwinkel) = 1/2 (Gerade 45 mod 90), kanonischer Fall, Gitterscan 0.002 deg + Bisektion, je Wort/Seite:
+    absteigend links  (U0U1)U2             n3.W: delta = [15.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 240 deg)
+    absteigend links  (U0U1)U2             W.n3: delta = [15.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 240 deg)
+    aufsteigend rechts U2(U1U0)            n3.W: delta = [15.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 240 deg)
+    aufsteigend rechts U2(U1U0)            W.n3: delta = [15.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 240 deg)
+    aufsteigend links  (U2U1)U0            n3.W: delta = [45.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 180 deg)
+    aufsteigend links  (U2U1)U0            W.n3: delta = [45.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 180 deg)
+    absteigend rechts U0(U1U2)             n3.W: delta = [45.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 180 deg)
+    absteigend rechts U0(U1U2)             W.n3: delta = [45.0] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 180 deg)
+    absteigend Assoziator A[U0,U1,U2]      n3.W: delta = [] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 300 deg)
+    absteigend Assoziator A[U0,U1,U2]      W.n3: delta = [] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 300 deg)
+    aufsteigend Assoziator A[U2,U1,U0]     n3.W: delta = [] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 120 deg)
+    aufsteigend Assoziator A[U2,U1,U0]     W.n3: delta = [] deg   (aus dem Gesetz: Gerade = a - delta (mod 180), a_Vorab = 120 deg)
+  (gleiche Rechnung in (G)-Kontrolle weiter unten)
+
+  Ist (U0U1)U2 = +-Konjugat von U2(U1U0)? (kanonisch, mehrere delta, alle 1344 Faelle bei delta*)
+    kanonisch: max |W1 - conj W2| = 1.8e+00; max |W1 + conj W2| = 0.0e+00
+    alle 1344 (N)-Faelle, delta*: max |W1 - conj W2| = 1.5e+00; max |W1 + conj W2| = 0.0e+00
+    conj(U_k) = -U_k (U_k rein imaginaer): 0.0e+00; also W1 = -conj(W2)  (dreimal Vorzeichen).
+    delta = 15.0000: Kernwinkel n3.W1 = 45.0000; W2.n3 = 135.0000; n3.W2 = 45.0000; W1.n3 = 135.0000  (deg mod 180)
+    delta = 12.7324: Kernwinkel n3.W1 = 47.2676; W2.n3 = 132.7324; n3.W2 = 47.2676; W1.n3 = 132.7324  (deg mod 180)
+
+  Kontrolle (G) (336 Faelle): n3 = +-1; Kernanteil von n3 W / W n3 der sechs Woerter, delta = 15 deg: Menge (Kernwinkel mod 180, cos^2)
+    absteigend links  (U0U1)U2             n3.W: {(135.0, 0.5, 1.0): 336}
+    absteigend links  (U0U1)U2             W.n3: {(135.0, 0.5, 1.0): 336}
+    aufsteigend rechts U2(U1U0)            n3.W: {(45.0, 0.5, 1.0): 336}
+    aufsteigend rechts U2(U1U0)            W.n3: {(45.0, 0.5, 1.0): 336}
+    aufsteigend links  (U2U1)U0            n3.W: {(135.0, 0.5, 1.0): 336}
+    aufsteigend links  (U2U1)U0            W.n3: {(135.0, 0.5, 1.0): 336}
+    absteigend rechts U0(U1U2)             n3.W: {(45.0, 0.5, 1.0): 336}
+    absteigend rechts U0(U1U2)             W.n3: {(45.0, 0.5, 1.0): 336}
+    absteigend Assoziator A[U0,U1,U2]      n3.W: {(90.0, 0.0, 1.4142): 336}
+    absteigend Assoziator A[U0,U1,U2]      W.n3: {(90.0, 0.0, 1.4142): 336}
+    aufsteigend Assoziator A[U2,U1,U0]     n3.W: {(90.0, 0.0, 1.4142): 336}
+    aufsteigend Assoziator A[U2,U1,U0]     W.n3: {(90.0, 0.0, 1.4142): 336}
+
+==============================================================================================================
+T3  Eigenmoden-Produkte (blind): R4-Phase gegen freie Phase e^{I alpha_j}
+==============================================================================================================
+  Konstruktion (Wahl, offen ausgegeben): Felder V_j = reelle 16-Vektoren zu den normierten Eigenvektoren c_j von C (komplex, Spann, I = -2G),
+  V_j = sum_k [Re c_jk (n_k,0) + Im c_jk (0,n_k)] (= sum_k c_jk n_k mit u(th,n) = e^{I th} n). Natuerlichste Phasenwahl: Elektron = reeller g-fester Vektor (1,1,1)/sqrt3;
+  Myon/Tau: Fourier-Moden f_j = (1, w^j, w^2j)/sqrt3 (erste Komponente reell positiv). Freie Phase: V_j -> rot(alpha_j) V_j = e^{I alpha_j} V_j.
+  Massenordnung: absteigend (tau-artig = schwerster Eigenwert, myon, elektron = leichtester |l|); Worte V_a V_b V_c analog U0 U1 U2 (U0 schwerste Kopie).
+  Eigenwerte absteigend: [2.379438, 0.580212, 0.04035] (alle positiv: True)
+    tau-artig      : c = [(0.57735+0j), (-0.288675+0.5j), (-0.288675-0.5j)]
+    myon-artig     : c = [(0.57735+0j), (-0.288675-0.5j), (-0.288675+0.5j)]
+    elektron-artig : c = [(0.57735+0j), (0.57735-0j), (0.57735-0j)]
+  Elektron-artig = reeller g-fester Vektor (1,1,1)/sqrt3: 4.0e-16
+
+  Kanonischer Fall, alpha = 0: Betrag, Phase, Anteil in R4 (|z|^2/|W|^2), Rest ausserhalb R4 je Wort (V-Reihenfolge wie U):
+    absteigend links  (U0U1)U2             |W| = 1.000000, z = 0.000000-1.000000j, |z| = 1.000000, arg z =  -90.000 deg, Anteil R4 1.000000, Rest 0.000000
+    aufsteigend rechts U2(U1U0)            |W| = 1.000000, z = 0.000000-1.000000j, |z| = 1.000000, arg z =  -90.000 deg, Anteil R4 1.000000, Rest 0.000000
+    aufsteigend links  (U2U1)U0            |W| = 0.000000, z = 0.000000+0.000000j, |z| = 0.000000, arg z =   68.199 deg, Anteil R4 nan, Rest 0.000000
+    absteigend rechts U0(U1U2)             |W| = 0.000000, z = 0.000000+0.000000j, |z| = 0.000000, arg z =   80.538 deg, Anteil R4 nan, Rest 0.000000
+    absteigend Assoziator A[U0,U1,U2]      |W| = 1.000000, z = 0.000000-1.000000j, |z| = 1.000000, arg z =  -90.000 deg, Anteil R4 1.000000, Rest 0.000000
+    aufsteigend Assoziator A[U2,U1,U0]     |W| = 1.000000, z = -0.000000+1.000000j, |z| = 1.000000, arg z =   90.000 deg, Anteil R4 1.000000, Rest 0.000000
+
+  Abhaengigkeit von der freien Phase (kanonischer Fall): fuer jedes Wort max. Abweichung von |z|/|z0| = 1 und Phasenaenderung arg(z/z0) (deg) bei einzelner / gemeinsamer / zufaelliger Phase:
+    absteigend links  (U0U1)U2             |z0| = 1.000000
+        alpha_e: |z|/|z0| in [1.0000,1.0000], dArg in [-157.6,+157.7]
+        alpha_mu: |z|/|z0| in [1.0000,1.0000], dArg in [-157.7,+157.6]
+        alpha_tau: |z|/|z0| in [1.0000,1.0000], dArg in [-157.7,+157.6]
+        alle gleich: |z|/|z0| in [1.0000,1.0000], dArg in [-157.7,+157.6]
+        zufaellig: |z|/|z0| in [1.0000,1.0000], dArg in [-173.7,+117.6]
+    aufsteigend rechts U2(U1U0)            |z0| = 1.000000
+        alpha_e: |z|/|z0| in [1.0000,1.0000], dArg in [-169.6,+160.7]
+        alpha_mu: |z|/|z0| in [1.0000,1.0000], dArg in [-160.7,+169.6]
+        alpha_tau: |z|/|z0| in [1.0000,1.0000], dArg in [-160.7,+169.6]
+        alle gleich: |z|/|z0| in [1.0000,1.0000], dArg in [-160.7,+169.6]
+        zufaellig: |z|/|z0| in [1.0000,1.0000], dArg in [-171.4,+100.9]
+    aufsteigend links  (U2U1)U0            |z0| = 0.000000
+        alpha_e: |z|/|z0| in [0.8884,1.6215], dArg n/a
+        alpha_mu: |z|/|z0| in [0.8759,1.8662], dArg n/a
+        alpha_tau: |z|/|z0| in [0.8560,1.4681], dArg n/a
+        alle gleich: |z|/|z0| in [0.2626,2.0761], dArg n/a
+        zufaellig: |z|/|z0| in [0.6695,1.9497], dArg n/a
+    absteigend rechts U0(U1U2)             |z0| = 0.000000
+        alpha_e: |z|/|z0| in [0.3676,1.4046], dArg n/a
+        alpha_mu: |z|/|z0| in [0.4650,1.7164], dArg n/a
+        alpha_tau: |z|/|z0| in [0.7755,1.6522], dArg n/a
+        alle gleich: |z|/|z0| in [0.3288,1.3950], dArg n/a
+        zufaellig: |z|/|z0| in [0.5927,1.9172], dArg n/a
+    absteigend Assoziator A[U0,U1,U2]      |z0| = 1.000000
+        alpha_e: |z|/|z0| in [1.0000,1.0000], dArg in [-134.3,+162.3]
+        alpha_mu: |z|/|z0| in [1.0000,1.0000], dArg in [-162.3,+134.3]
+        alpha_tau: |z|/|z0| in [1.0000,1.0000], dArg in [-162.3,+134.3]
+        alle gleich: |z|/|z0| in [1.0000,1.0000], dArg in [-162.3,+134.3]
+        zufaellig: |z|/|z0| in [1.0000,1.0000], dArg in [-154.6,+177.1]
+    aufsteigend Assoziator A[U2,U1,U0]     |z0| = 1.000000
+        alpha_e: |z|/|z0| in [1.0000,1.0000], dArg in [-170.5,+176.5]
+        alpha_mu: |z|/|z0| in [1.0000,1.0000], dArg in [-176.5,+170.5]
+        alpha_tau: |z|/|z0| in [1.0000,1.0000], dArg in [-176.5,+170.5]
+        alle gleich: |z|/|z0| in [1.0000,1.0000], dArg in [-176.5,+170.5]
+        zufaellig: |z|/|z0| in [1.0000,1.0000], dArg in [-176.8,+162.4]
+
+  Test auf dArg = c_tau alpha_tau + c_mu alpha_mu + c_e alpha_e (mod 360), c ganz in -3..3, ueber 5 x 12 Stichproben je Wort:
+    absteigend links  (U0U1)U2             Loesungen (c_tau, c_mu, c_e): [(1, 1, -1)]   (|z| konstant)
+    aufsteigend rechts U2(U1U0)            Loesungen (c_tau, c_mu, c_e): [(1, 1, -1)]   (|z| konstant)
+    aufsteigend links  (U2U1)U0            z0 = 0 (|z| haengt von der Phase ab; kein Phasengesetz)
+    absteigend rechts U0(U1U2)             z0 = 0 (|z| haengt von der Phase ab; kein Phasengesetz)
+    absteigend Assoziator A[U0,U1,U2]      Loesungen (c_tau, c_mu, c_e): [(1, 1, -1)]   (|z| konstant)
+    aufsteigend Assoziator A[U2,U1,U0]     Loesungen (c_tau, c_mu, c_e): [(1, 1, -1)]   (|z| konstant)
+
+  Alle 1344 (N)-Faelle, alpha = 0: Menge (|z|, Phase mod 360) und Anteil in R4; danach Phasen-Abhaengigkeit (3 Zufallsphasen je Fall, max |dArg|, max Betragsaenderung)
+    absteigend links  (U0U1)U2             Menge {(1.0, 270.0): 1344}; Anteil R4 [1.0000,1.0000]; max|dArg| 179.88 deg; max Betragsaend. 4.44e-16
+    aufsteigend rechts U2(U1U0)            Menge {(1.0, 270.0): 1344}; Anteil R4 [1.0000,1.0000]; max|dArg| 179.86 deg; max Betragsaend. 4.44e-16
+/home/user/QuantumSphere-Unfold/notes/research/hilbert_shift_felder_2026_11_24/masse_waehlt_generation_h422/k652_masse_generation_h422.py:303: RuntimeWarning: All-NaN axis encountered
+  print(f"    {nm:38s} Menge {dict(cnt) if len(cnt) < 8 else str(len(cnt)) + ' Werte'}; Anteil R4 [{np.nanmin(fr):.4f},{np.nanmax(fr):.4f}]; max|dArg| {maxd:.2f} deg; max Betragsaend. {maxb:.2e}")
+    aufsteigend links  (U2U1)U0            Menge {(0.0, None): 1344}; Anteil R4 [nan,nan]; max|dArg| 0.00 deg; max Betragsaend. 3.10e-16
+    absteigend rechts U0(U1U2)             Menge {(0.0, None): 1344}; Anteil R4 [nan,nan]; max|dArg| 0.00 deg; max Betragsaend. 3.10e-16
+    absteigend Assoziator A[U0,U1,U2]      Menge {(1.0, 270.0): 1344}; Anteil R4 [1.0000,1.0000]; max|dArg| 179.98 deg; max Betragsaend. 7.77e-16
+    aufsteigend Assoziator A[U2,U1,U0]     Menge {(1.0, 90.0): 1344}; Anteil R4 [1.0000,1.0000]; max|dArg| 179.98 deg; max Betragsaend. 7.77e-16
+
+  Bestandsgroesse? Phase ist nur dann Bestandsgroesse, wenn dArg = 0 fuer jede freie Phase; sonst haengt sie an der willkuerlichen Phasenwahl (ausser an der des Elektrons, die der Bestand fixiert: reell).
+
+==============================================================================================================
+T4  Fenster der Massenordnung und die 45-Grad-Bedingung
+==============================================================================================================
+  Massenordnung absteigend p (Kopie-Indizes), Wort (U_p0 U_p1) U_p2 (n3.W, kanonisch), bei delta = 15 + 30 n (H293-Menge):
+    delta =  15 deg: Ordnung (0, 1, 2); Kernwinkel  45.0000 deg (mod 180), cos^2 0.500000
+    delta =  45 deg: Ordnung (0, 1, 2); Kernwinkel  15.0000 deg (mod 180), cos^2 0.933013
+    delta =  75 deg: Ordnung (1, 0, 2); Kernwinkel 165.0000 deg (mod 180), cos^2 0.933013
+    delta = 105 deg: Ordnung (1, 0, 2); Kernwinkel 135.0000 deg (mod 180), cos^2 0.500000
+    delta = 135 deg: Ordnung (1, 2, 0); Kernwinkel  45.0000 deg (mod 180), cos^2 0.500000
+    delta = 165 deg: Ordnung (1, 2, 0); Kernwinkel  15.0000 deg (mod 180), cos^2 0.933013
+    delta = 195 deg: Ordnung (2, 1, 0); Kernwinkel 165.0000 deg (mod 180), cos^2 0.933013
+    delta = 225 deg: Ordnung (2, 1, 0); Kernwinkel 135.0000 deg (mod 180), cos^2 0.500000
+    delta = 255 deg: Ordnung (2, 0, 1); Kernwinkel  45.0000 deg (mod 180), cos^2 0.500000
+    delta = 285 deg: Ordnung (2, 0, 1); Kernwinkel  15.0000 deg (mod 180), cos^2 0.933013
+    delta = 315 deg: Ordnung (0, 2, 1); Kernwinkel 165.0000 deg (mod 180), cos^2 0.933013
+    delta = 345 deg: Ordnung (0, 2, 1); Kernwinkel 135.0000 deg (mod 180), cos^2 0.500000
+  Fenster der Ordnung (0,1,2) = m0>m1>m2: delta in (0, 60 deg), Kernwinkel von n3.((U0U1)U2) = 60 - delta (mod 180):
+    delta =    0.0000 deg: Kernwinkel  60.0000, cos^2 0.250000 (cos^2 - 1/2 = -0.250000); Ordnung (0, 1, 2)
+    delta =    5.0000 deg: Kernwinkel  55.0000, cos^2 0.328990 (cos^2 - 1/2 = -0.171010); Ordnung (0, 1, 2)
+    delta =   10.0000 deg: Kernwinkel  50.0000, cos^2 0.413176 (cos^2 - 1/2 = -0.086824); Ordnung (0, 1, 2)
+    delta =   14.0000 deg: Kernwinkel  46.0000, cos^2 0.482550 (cos^2 - 1/2 = -0.017450); Ordnung (0, 1, 2)
+    delta =   15.0000 deg: Kernwinkel  45.0000, cos^2 0.500000 (cos^2 - 1/2 = -0.000000); Ordnung (0, 1, 2)
+    delta =   15.5000 deg: Kernwinkel  44.5000, cos^2 0.508726 (cos^2 - 1/2 = +0.008726); Ordnung (0, 1, 2)
+    delta =   16.0000 deg: Kernwinkel  44.0000, cos^2 0.517450 (cos^2 - 1/2 = +0.017450); Ordnung (0, 1, 2)
+    delta =   20.0000 deg: Kernwinkel  40.0000, cos^2 0.586824 (cos^2 - 1/2 = +0.086824); Ordnung (0, 1, 2)
+    delta =   30.0000 deg: Kernwinkel  30.0000, cos^2 0.750000 (cos^2 - 1/2 = +0.250000); Ordnung (0, 1, 2)
+    delta =   45.0000 deg: Kernwinkel  15.0000, cos^2 0.933013 (cos^2 - 1/2 = +0.433013); Ordnung (0, 1, 2)
+    delta =   59.0000 deg: Kernwinkel   1.0000, cos^2 0.999695 (cos^2 - 1/2 = +0.499695); Ordnung (0, 1, 2)
+    delta =   60.0000 deg: Kernwinkel   0.0000, cos^2 1.000000 (cos^2 - 1/2 = +0.500000); Ordnung (0, 1, 2)
+  Randwerte (exakt delta = 0 und 60 deg): Kernwinkel / cos^2 der sechs Woerter, n3.W, kanonisch:
+    delta =   0.0 deg: m = [np.float64(2.414214), np.float64(0.292893), np.float64(0.292893)]
+       absteigend links  (U0U1)U2             Kernwinkel  60.0000, cos^2 0.250000
+       aufsteigend rechts U2(U1U0)            Kernwinkel  60.0000, cos^2 0.250000
+       aufsteigend links  (U2U1)U0            Kernwinkel 180.0000, cos^2 1.000000
+       absteigend rechts U0(U1U2)             Kernwinkel 180.0000, cos^2 1.000000
+       absteigend Assoziator A[U0,U1,U2]      Kernwinkel 120.0000, cos^2 0.250000
+       aufsteigend Assoziator A[U2,U1,U0]     Kernwinkel 120.0000, cos^2 0.250000
+    delta =  60.0 deg: m = [np.float64(1.707107), np.float64(1.707107), np.float64(-0.414214)]
+       absteigend links  (U0U1)U2             Kernwinkel   0.0000, cos^2 1.000000
+       aufsteigend rechts U2(U1U0)            Kernwinkel   0.0000, cos^2 1.000000
+       aufsteigend links  (U2U1)U0            Kernwinkel 120.0000, cos^2 0.250000
+       absteigend rechts U0(U1U2)             Kernwinkel 120.0000, cos^2 0.250000
+       absteigend Assoziator A[U0,U1,U2]      Kernwinkel  60.0000, cos^2 0.250000
+       aufsteigend Assoziator A[U2,U1,U0]     Kernwinkel  60.0000, cos^2 0.250000
+  Fenster-Treffer der sechs Woerter (n3.W und W.n3, kanonisch): delta in (0,60 deg) mit cos^2 = 1/2 siehe T2; hier Zaehlung aus dem Gesetz a - delta = 45 mod 90:
+    absteigend links  (U0U1)U2             a = 240: delta in (0,60) = [15]
+    aufsteigend rechts U2(U1U0)            a = 240: delta in (0,60) = [15]
+    aufsteigend links  (U2U1)U0            a = 180: delta in (0,60) = [45]
+    absteigend rechts U0(U1U2)             a = 180: delta in (0,60) = [45]
+    absteigend Assoziator A[U0,U1,U2]      a = 300: delta in (0,60) = []
+    aufsteigend Assoziator A[U2,U1,U0]     a = 120: delta in (0,60) = []
+
+ZUSAMMENFASSUNG (Zahlen aus den Abschnitten oben)
+  T1: [C,tau] = 0 (siehe Zahlen oben); Eigenzustaende von C = Fourier-Moden mit Gewicht 1/3 je Ort; kein Eigenzustand auf einem Ort.
+  T2/T4: siehe Tabellen der sechs Woerter; Hinweis: Gesetz-Abweichungen: {'((U0U1)U2)|n3.W': '0.0e+00', '((U0U1)U2)|W.n3': '0.0e+00', '(U2(U1U0))|n3.W': '0.0e+00', '(U2(U1U0))|W.n3': '0.0e+00', '((U2U1)U0)|n3.W': '2.8e-14', '((U2U1)U0)|W.n3': '1.4e-14', '(U0(U1U2))|n3.W': '2.8e-14', '(U0(U1U2))|W.n3': '1.4e-14', 'A[U0,U1,U2]|n3.W': '1.4e-14', 'A[U0,U1,U2]|W.n3': '1.4e-14', 'A[U2,U1,U0]|n3.W': '0.0e+00', 'A[U2,U1,U0]|W.n3': '0.0e+00'}
+  T3: dArg-Gesetze (c_tau,c_mu,c_e) je Wort: {'((U0U1)U2)': [(1, 1, -1)], '(U2(U1U0))': [(1, 1, -1)], '((U2U1)U0)': 'z0=0', '(U0(U1U2))': 'z0=0', 'A[U0,U1,U2]': [(1, 1, -1)], 'A[U2,U1,U0]': [(1, 1, -1)]}
+Ende k652.

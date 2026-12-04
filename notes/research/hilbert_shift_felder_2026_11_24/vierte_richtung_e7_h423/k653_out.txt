@@ -1,0 +1,194 @@
+==============================================================================================================
+H423 (k653)  Legt der Bestand die vierte Richtung auf e7? T1-T4 gemaess Vorab_H423.md (ohne Urteil)
+==============================================================================================================
+Kontrolle: Faelle (N) 1344, (G) 336, Geraden 7, phi = 0.0395773407, e8*e8 = -1
+Kontrolle: Q^L_e8 = Q_* aus fs.setup(): 0.0e+00; |[Q^L,G]| = 3.2e-16, |[Q^R,G]| = 3.2e-16; |[Q^L,psi]| = 5.5e-16, |[Q^R,psi]| = 5.5e-16; |[Q^L, psi(fs)]| = 5.5e-16
+  (psi(fs) gegen rot(2pi/3): |diff| = 0.0e+00)
+Spektrum Q^L: {np.float64(-0.0): 2, np.float64(0.333333): 6, np.float64(0.666667): 6, np.float64(1.0): 2} ; Q^R: {np.float64(-0.0): 2, np.float64(0.333333): 6, np.float64(0.666667): 6, np.float64(1.0): 2}
+
+==============================================================================================================
+T1  Normen [Q_*, g], [Q_*, tau], [Q^R_e8, tau] je Fall (tau = psi g)
+==============================================================================================================
+(N): 1344 Faelle; n3 = (n0 n1) n2. n3 = +-e7 in 192 Faellen (n3 = +e7: 96 , -e7: 96 )
+   Kreuztabelle (n3 = +-e7?, Norm < 1e-9?) -> Anzahl:
+   [Q^L_e8, g]   : n3=+-e7 & Norm0:  192 | n3=+-e7 & Norm>0:    0 | n3!=e7 & Norm0:    0 | n3!=e7 & Norm>0: 1152
+      Normwerte (gerundet 1e-6, Anzahl): {0.0: 192, 1.290994: 1152}
+   [Q^L_e8, tau] : n3=+-e7 & Norm0:  192 | n3=+-e7 & Norm>0:    0 | n3!=e7 & Norm0:    0 | n3!=e7 & Norm>0: 1152
+      Normwerte (gerundet 1e-6, Anzahl): {0.0: 192, 1.290994: 1152}
+   [Q^R_e8, g]   : n3=+-e7 & Norm0:  192 | n3=+-e7 & Norm>0:    0 | n3!=e7 & Norm0:    0 | n3!=e7 & Norm>0: 1152
+      Normwerte (gerundet 1e-6, Anzahl): {0.0: 192, 1.290994: 1152}
+   [Q^R_e8, tau] : n3=+-e7 & Norm0:  192 | n3=+-e7 & Norm>0:    0 | n3!=e7 & Norm0:    0 | n3!=e7 & Norm>0: 1152
+      Normwerte (gerundet 1e-6, Anzahl): {0.0: 192, 1.290994: 1152}
+   (c1) [Q_*,g]=0 und [Q_*,tau]=0: 192 Faelle; davon n3 = +-e7: 192; genau die Menge n3 = +-e7: True
+   (c1) mit Q^R_e8: 192 Faelle; davon n3 = +-e7: 192; Menge gleich der von Q^L: True
+   |g e7 - e7| = 0 in 192 Faellen; deckungsgleich mit [Q_*,g]=0: True
+   [Q_*, psi] = 0 (alle Faelle, unabhaengig von g): 5.5e-16;  also [Q_*,tau] = [Q_*, psi g] = psi [Q_*, g]: |[Q_*,tau]| - |[Q_*,g]| max 4.4e-16
+   n3 pro Basisrichtung (Anzahl Faelle) und Faelle mit [Q_*,g]=0 darin: e1: 192/0, e2: 192/0, e3: 192/0, e4: 192/0, e5: 192/0, e6: 192/0, e7: 192/192
+   Beispiele n3 = e3 (Fall, Norm [Q_*,g]): [(('+1e1', '+1e4', '+1e6'), 1.291), (('+1e1', '+1e4', '-1e6'), 1.291), (('+1e1', '-1e4', '+1e6'), 1.291)]
+
+(G): g nicht eindeutig (H300: Familie, feste Raeume dim 1 und 3). Je Fall Stichprobe der Loesungen g^3 = 1, g n_k = n_k+1 (BFGS, 12 Starts) plus Sonderfall g e7 = e7 (nur wenn e7 nicht auf der Geraden).
+   336 (G)-Faelle bearbeitet in 101 s; Loesungen je Fall (min/max): 1/11; Faelle mit e7 auf der Geraden: 144
+   Stichprobe insgesamt 1896 g; feste Raeume (Dimension -> Anzahl): {1: 211, 3: 1685}
+   Stichprobe: [Q_*,g] = 0 in 0 von 1896; [Q_*,tau] = 0 in 0; [Q^R,tau] = 0 in 0; min [Q_*,g] = 0.0602
+   Geraden ohne e7: 192 Faelle (je 10.. Loesungen), Geraden mit e7: 144 Faelle
+   Sonderfall g e7 = e7 (nur Geraden ohne e7, 192 Faelle): Automorphismus-Defekt max 0.0e+00, g^3 = 1 in 192, g n_k = n_k+1 in 192; feste Raeume {3: 192}; |g e7 - e7| max 0.0e+00
+      [Q_*,g] = 0 in 192/192; [Q_*,tau] = 0 in 192/192; [Q^R,tau] = 0 in 192/192; Normwerte [Q_*,g]: {0.0: 192}
+   Geraden mit e7: kein g kann e7 festlassen (g n_k = n_k+1 verschiebt e7 auf eine andere Richtung): [Q_*,g] in Stichprobe min 1.2910
+   (c1) in (G): mindestens ein g mit [Q_*,g]=[Q_*,tau]=0 gibt es in 192 der 336 (G)-Faelle (alle ohne e7 auf der Geraden); in 144 Faellen (e7 auf der Geraden) keines in der Stichprobe: True
+   Abgedeckte (G)-Faelle und g: alle 336 (7 Geraden x 6 Permutationen x 8 Vorzeichen); g = Stichprobe aus der in k517 gefundenen Familie (feste Raeume dim 1 und 3) je Fall, nicht die ganze kontinuierliche Familie, plus der Sonderfall g e7 = e7.
+
+==============================================================================================================
+T2  Ladungsverteilung von U_k und K_a (c2: alles auf q in {1/3, 2/3}), delta = pi/12 (Baum) und pi/12 - phi (Registerpunkt)
+==============================================================================================================
+  Q^L_e8: (N) c2 erfuellt (Gewicht ausserhalb {1/3,2/3} < 1e-9) in 192/1344 Faellen; davon n3=+-e7: 192, n3!=e7: 0; max Gewicht ausserhalb: 1.00e+00
+           (G) c2 erfuellt in 192/336 Faellen; max Gewicht ausserhalb: 1.00e+00
+  Q^R_e8: (N) c2 erfuellt (Gewicht ausserhalb {1/3,2/3} < 1e-9) in 192/1344 Faellen; davon n3=+-e7: 192, n3!=e7: 0; max Gewicht ausserhalb: 1.00e+00
+           (G) c2 erfuellt in 192/336 Faellen; max Gewicht ausserhalb: 1.00e+00
+  Kanonischer (N)-Fall e1,e2,e4 (n3 = e7), delta = pi/12: Sektorgewichte je Feld und Kantenstrom
+     Q^L  U_0: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^L  U_1: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^L  U_2: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^L  K_1: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^L  K_2: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^L  K_3: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^R  U_0: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^R  U_1: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^R  U_2: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^R  K_1: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^R  K_2: q=0.3333: 0.5000; q=0.6667: 0.5000
+     Q^R  K_3: q=0.3333: 0.5000; q=0.6667: 0.5000
+  H407: U_k und K_a liegen genau auf q = 1/3, 2/3, je 1/4 auf den vier Zellen (q, g=+-1/2).
+  Sektormuster aller Felder/Stroeme ueber 1344 (N)-Faelle (Q^L): {((np.float64(0.333), 0.5), (np.float64(0.667), 0.5)): 6912, ((np.float64(-0.0), 0.5), (np.float64(1.0), 0.5)): 1152}
+  Zahl der Objekte (6 je delta, 2 delta) ausserhalb {1/3,2/3} je Fall (Q^L) -> Anzahl Faelle: (N) n3=+-e7: {0: 192}; (N) n3!=e7: {2: 1152}
+  (G): c2 erfuellt  <=> e7 nicht auf der Geraden? True; Objekte ausserhalb (G) mit e7 auf Gerade: {4: 144}
+
+==============================================================================================================
+T4  Bericht fuer n3 = +-e7: R4 = span{n3, n3 e8} als Ladungs-/G-Raum
+==============================================================================================================
+  192 Faelle mit n3 = +-e7. Sektorgewichte von b1 = (n3,0), b2 = (0,n3) ueber diese Faelle (Ladung, b1-Muster, b2-Muster -> Anzahl):
+     ('L', ((np.float64(-0.0), 0.5), (np.float64(1.0), 0.5)), ((np.float64(-0.0), 0.5), (np.float64(1.0), 0.5))) -> 192
+     ('R', ((np.float64(-0.0), 0.5), (np.float64(1.0), 0.5)), ((np.float64(-0.0), 0.5), (np.float64(1.0), 0.5))) -> 192
+  Q^L: b1 q=-0.0000: 0.5000; q=1.0000: 0.5000 | b2 q=-0.0000: 0.5000; q=1.0000: 0.5000 | b1+i b2 q=1.0000: 1.0000 | b1-i b2 q=-0.0000: 1.0000
+        Kern: e0 q=-0.0000: 0.5000; q=1.0000: 0.5000 | e8 q=-0.0000: 0.5000; q=1.0000: 0.5000 | e0+i e8 q=-0.0000: 1.0000 | e0-i e8 q=1.0000: 1.0000
+        Q auf span{b1,b2,e0,e8} (Basis b1,b2,e0,e8):
+[[0.5+0.j  0. -0.5j 0. +0.j  0. +0.j ]
+ [0. +0.5j 0.5+0.j  0. +0.j  0. +0.j ]
+ [0. -0.j  0. +0.j  0.5+0.j  0. +0.5j]
+ [0. +0.j  0. +0.j  0. -0.5j 0.5+0.j ]]
+        Leck aus span{b1,b2,e0,e8}: 6.9e-17
+  Q^R: b1 q=-0.0000: 0.5000; q=1.0000: 0.5000 | b2 q=-0.0000: 0.5000; q=1.0000: 0.5000 | b1+i b2 q=-0.0000: 1.0000 | b1-i b2 q=1.0000: 1.0000
+        Kern: e0 q=-0.0000: 0.5000; q=1.0000: 0.5000 | e8 q=-0.0000: 0.5000; q=1.0000: 0.5000 | e0+i e8 q=-0.0000: 1.0000 | e0-i e8 q=1.0000: 1.0000
+        Q auf span{b1,b2,e0,e8} (Basis b1,b2,e0,e8):
+[[0.5+0.j  0. +0.5j 0. +0.j  0. +0.j ]
+ [0. -0.5j 0.5+0.j  0. +0.j  0. +0.j ]
+ [0. -0.j  0. +0.j  0.5+0.j  0. +0.5j]
+ [0. +0.j  0. +0.j  0. -0.5j 0.5+0.j ]]
+        Leck aus span{b1,b2,e0,e8}: 6.9e-17
+  G auf R4 (b1,b2): [[0.0, 0.5], [-0.5, 0.0]]  Frequenz |G| = 0.5000; Leck 0.0e+00
+  G auf Kern (e0,e8): G e0 = -1.5000 e8, G e8 = +1.5000 e0 (Frequenz 1.5000)
+  [Q^L, G] auf R4: 4.3e-18; Q^L-Eigenwerte der Zustaende b1+-i b2 und G-Eigenwert: 1: q-Gewichte q=1.0000: 1.0000, G-Eigenwert 0.0000+0.5000j; -1: q-Gewichte q=-0.0000: 1.0000, G-Eigenwert 0.0000-0.5000j
+  [Q^R, G] auf R4: 4.3e-18; Q^R-Eigenwerte der Zustaende b1+-i b2 und G-Eigenwert: 1: q-Gewichte q=-0.0000: 1.0000, G-Eigenwert 0.0000+0.5000j; -1: q-Gewichte q=1.0000: 1.0000, G-Eigenwert 0.0000-0.5000j
+  H409 (geladenes Lepton im Kern): hier nur die Zahlen oben; Vergleich: Kernzustaende e0, e8 tragen unter Q^L q = (siehe Zeile Kern), R4-Zustaende b1, b2 tragen (siehe Zeile b1, b2). Keine Deutung.
+
+==============================================================================================================
+T3  Fundstellen (Datei:Zeile, nur Zitate, ohne Bewertung)
+==============================================================================================================
+  'gleiche Ladung':
+     notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Vorab_Notiz_H144_Rest_als_Sektoren.md:52:  Vor dem Urteil wird geprüft, ob die Übertragung in den Materie-Frame der Kopie stimmt (gleiche Träger, gleiche Ladungskonvention).
+     notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_katalog.md:21:| 6 | **Chiralitätsauswahl** (J, C = (1+J)/2) | CL:12–40 (gelesen); V490 r43.1 (übernommen aus `Ladungen.lean:17`); V4100:7631 ff. (r59.12 (b)) | J ∈ {±iL(e₇), ±iR(e₇)}; bei
+     notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_katalog.md:43:| Chiralitätsauswahl (6) | ja (anomaliefrei ±iR bezüglich Q'_K, gleiche Ladungspaare und Koeffizienten) | die Auswahl hängt nur an Q, nicht an D_θ; Hand(J_frei) = Hand(D_θ) 
+     notes/research/hilbert_shift_felder_2026_11_24/vorzeichenbit_s6_h410/Ergebnis_H410.md:25:  - Die Vorab-Analyse hatte das erwartet. Berichtigt ist nur ein Detail: Q^R gibt die gleiche Ladung auf den zwei neutralen Zuständen von E₊ (je nach Vorzeichen und sign(c
+     notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts/generationen/README.md:53:  - Die Slots (Im ℍ)⊗ℂ⊗𝕆 (K77.3, H19e) geben das Triplett mit gleicher Ladung, sind aber als Tensorfaktor gesetzt und nicht aus dem Turm erzeugt.
+     notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/Anhang_Energie_k293.md:50:- Verglichen wird bei gleichen a, b, k, k′. Die Ladungen der beiden Lösungen sind verschieden (k292), ein Vergleich bei gleichen Ladungen ist nicht gemacht.
+     notes/research/koide_original_op3_cycle_phase.md:47:Fortsetzung nach dem Merge: Sind die signierten Ströme zweier Beiträge j₂ = −j₁, so ist der Torsionsstrom null. Der Maxwell-Quellstrom ist aber q(s₁−s₂)j₁, wobei s₁ und s₂ die Eigenladungen ohne gemeinsames q
+     notes/research/op5_bifocal_response_2026_11_18/W2_Z_Nullmoden.md:37:denn $N_{B-L}=2q_{\rm em}/e-i_J/g_J$ und $I_{B-L}=2i_{\rm em}/e-q_J/g_J$. Im Ein-Generationen-Modell verschwinden unter den vier Neutralitätsbedingungen auch alle vier aggregierten Besetzungsd
+     notes/research/op5_bifocal_response_2026_11_18/OP5_Strahlungseinfang.md:38:Einlaufverteilungen, J-Strahlungshintergrund, Verlustraten und Expansion gehen als Eingaben ein. Bei bloßem Einfang und Rückionisation bleiben $S^3(n_\pm+n_b)$ einzeln erhalten. Das kle
+  'kopientreu':
+     notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/README.md:4:Urteil: **trägt teilweise.** Hergeleitet: [Q, G] = 0 liefert [Q, ψ] = 0 (exp((2π/3)G) = −ψ); die Lösungsmenge der Ladungen im Kommutant von {G, su(3)_c} ist endlich (16), au
+     notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/Vorab_H409.md:21:- Nach H408 schließt dieselbe Bedingung die Kopientreue aus. Das Aufgeben von Q|_𝕆 = Q₈ (erster Guard) wäre dann keine Wahl, sondern erzwungen.
+     notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/Ergebnis_H409.md:21:  - **Auf dem neutralen Block H_n ist jede der 16 Lösungen gleich einer der vier Ladungen Q^L_{±e₈}, Q^R_{±e₈}** (Abstand ≤ 10⁻¹⁵). Eine andere Achse kommt nicht vor
+     notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/Ergebnis_H409.md:37:  - Die Ladungsachse auf dem neutralen Block ist ±e₈; Kopientreue ist ausgeschlossen (mit H408).
+     notes/research/hilbert_shift_felder_2026_11_24/lepton_im_kern_h411/Ergebnis_H411.md:62:- **H408:** Kopientreue Ladung mit G unverträglich (Erkundung).
+     notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/Ergebnis_H407.md:52:  - Die beiden Ziele der Brücke widersprechen sich auf 𝕊: Die Ladung, die die Kopie treu fortsetzt (Q^L_{e₇}, Turm-Hebung), steht quer zur Uhr. Die Ladung, die mit der 
+     notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/Ergebnis_H407.md:67:(c) **Die Spannung e₈ gegen e₇ direkt angehen:** prüfen, ob eine Ladung auf 𝕊 zugleich kopientreu und uhr-verträglich sein kann, wenn man die Ladung nicht nur auf H_n, 
+     notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/README.md:4:Urteil: **widerlegt** (die Brücke Q − ½ ∝ i·G besteht nur auf 𝕆; auf 𝕊 vertauschen nur Q^L_{e₈} und Q^R_{e₈} mit G und legen das Vorzeichen von 2G gegen das äußere i auf den Se
+     notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/README.md:8:Weggabel: (a) Strang „Brücke“ anhalten, H407 mit der Berichtigung in v5-r13 (Empfehlung); (b) nächster Seed-Eintrag nach dem Muster von H404–H406 (S10 gegen S2/Z1 oder S3/S11 a
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:10:- **e₇ (und die zwei gedrehten Kopienachsen):** kopientreu. Q^L_{e₇} lässt ℂ ⊗ 𝕆₀ invariant und ist dort die oktonionische Ladung Q₈ einer Generation.
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:12:H407 fand nachträglich, dass die kopientreue Ladung quer zur Uhr G steht. Die Frage ist, ob irgendeine Ladung auf 𝕊 beides kann, auch außerhalb der Familie Q^{L/R}_u aus 
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:35:**Abgrenzung:** Vertauschen nur mit der Zeit-Einheit I = R(e₈) statt mit G ist mit Kopientreue verträglich (R(e₈)² = −1 trennt 1 nicht von Im 𝕆_k). Physikalisch ist aber 
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:48:- Nachträglich: Unter S6 (Zeit = Fluss von c·G) und der Forderung „Ladung ist erhalten“ ist die Achse e₈ erzwungen und Kopientreue ausgeschlossen. Ob CT-003 damit entfäll
+     notes/research/predictions/Ergebnis_H162_Ladungsachse_e7_WegA_CP.md:50:  (ψ-fest oder kopientreu). H125 Stufe B (sin δ_PMNS < 0) bleibt offen bis 2035 und hängt weiter an der Setzung S1. Keine Vorhersage gegen Messdaten.
+        ... (15 Treffer insgesamt, 14 gezeigt)
+  'Ladung vertauscht mit psi/tau':
+     notes/research/hilbert_shift_felder_2026_11_24/ladungsachse_h162/README.md:20:   Q^R_{e8} vertauscht mit ψ, Q^R_{e7} setzt Q₈ auf der Kopie 𝕆₀ fort (Leck 0), genau wie beim Linkstyp. Kein Kriterium aus H162 trennt die Typen.
+     notes/research/hilbert_shift_felder_2026_11_24/r13/README.md:19:  e₈ einzig im farbneutralen Block; „keine Fortsetzung mit Q|_O = Q8 vertauscht mit ψ“; Bezug unter dem magischen Winkel nicht nativ),
+     notes/research/hilbert_shift_felder_2026_11_24/r13/README.md:28:   S₃-invarianten Teil. Jede Ladung über e₈ vertauscht deshalb mit ψ, und ψ kann nur Phasen zwischen Ladungssektoren geben.
+     notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/Ergebnis_H407.md:52:  - Die beiden Ziele der Brücke widersprechen sich auf 𝕊: Die Ladung, die die Kopie treu fortsetzt (Q^L_{e₇}, Turm-Hebung), steht quer zur Uhr. Die Ladung, die mit der 
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:9:- **e₈:** ψ-fest. Q_* = Q^L_{e₈} vertauscht mit ψ, und nach H407 auch mit G.
+     notes/research/op3_third_generation_singlet_2026_11_14.md:71:**3. Weg B hat ein τ-symmetrisches 2 + 1 für alle Teilchenarten.** Mit Q8 je Slot vertauscht τ mit Farbe und Ladung,
+     notes/research/op3_sedenion_charge_2026_11_13.md:12:  - Nachtrag: **Keine Fortsetzung mit Q|_O = Q8 vertauscht mit ψ.** Die über e_7 fortgesetzte Ladung Q_S macht den
+  'r65.3':
+     sources/research/parts/v5-research-layers.tex:3875:\item[(iii)] Tower lift of \(G_{e_7}\) to \(\mathbb S\) (blind).  Lift as Cayley--Dickson multiplication by \((e_7,0)\): does not commute with \(G\); \(\tfrac12+\tfrac i3\)(lift) is no stock charge (distance \
+     sources/research/parts/v5-research-layers.tex:3886:\emph{After the fact:} the two goals of the bridge contradict each other on \(\mathbb S\) (the charge faithful to the copy stands across the clock; the charge commuting with the clock binds it only on the sing
+     sources/research/parts/v5-research-layers.tex:3898:\item[(c)] Consequences.  The tension of r65.3(c) is no defect of the family \(Q^{L/R}_u\) but structural: a charge conserved under the flow of \(G\) cannot be faithful to a copy.  The reason is the kernel/dir
+     sources/research/parts/v5-research-layers.tex:3905:Limits: fidelity in the sense of r65.3(a) (invariant and equal to \(Q_8\) on \(\mathbb C\otimes\mathbb O_k\)); a weaker fidelity (equal spectrum, equal up to conjugation inside the copy) is not covered; Wolfra
+     sources/research/parts/v5-research-layers.tex:4035:H407 & tower rule: unique intertwiner from dimension \(8\); only \(Q^{L/R}_{e_8}\) commute with \(G\); no fixed sign of \(2G\) on \(q=\tfrac13,\tfrac23\); correction \(Q(e_7)=\tfrac12+\tfrac i3G_8\) & S8 (\(\m
+     sources/research/parts/v4100-post-release-layers.tex:8706:\paragraph{Theoremlet v4.10.0-r65.3 (what distinguishes \(e_8\) and what distinguishes \(e_7\); H162d, not blind, and exploration H162e).}
+     sources/research/parts/v4100-post-release-layers.tex:8758:setting S-side below''.  The statements of r13.1--r13.3 that use \(\psi\) stay conditional on the axis \(e_8\) (r65.3).
+     notes/research/v5_r13_ladungsachse_uhr/rounds/v5_r13_round.tex:46:\item[(iii)] Tower lift of \(G_{e_7}\) to \(\mathbb S\) (blind).  Lift as Cayley--Dickson multiplication by \((e_7,0)\): does not commute with \(G\); \(\tfrac12+\tfrac i3\)(lift) is no stock cha
+     notes/research/v5_r13_ladungsachse_uhr/rounds/v5_r13_round.tex:57:\emph{After the fact:} the two goals of the bridge contradict each other on \(\mathbb S\) (the charge faithful to the copy stands across the clock; the charge commuting with the clock binds it o
+     notes/research/v5_r13_ladungsachse_uhr/rounds/v5_r13_round.tex:69:\item[(c)] Consequences.  The tension of r65.3(c) is no defect of the family \(Q^{L/R}_u\) but structural: a charge conserved under the flow of \(G\) cannot be faithful to a copy.  The reason is
+     notes/research/v5_r13_ladungsachse_uhr/rounds/v5_r13_round.tex:76:Limits: fidelity in the sense of r65.3(a) (invariant and equal to \(Q_8\) on \(\mathbb C\otimes\mathbb O_k\)); a weaker fidelity (equal spectrum, equal up to conjugation inside the copy) is not 
+     notes/research/v5_r13_ladungsachse_uhr/rounds/v5_r13_round.tex:206:H407 & tower rule: unique intertwiner from dimension \(8\); only \(Q^{L/R}_{e_8}\) commute with \(G\); no fixed sign of \(2G\) on \(q=\tfrac13,\tfrac23\); correction \(Q(e_7)=\tfrac12+\tfrac i3
+     notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/k634_katalog.md:18:| Q7 | V4100 r65.3(a) (Z. 8708, gelesen) | Q^L_{e₇} auf 𝕆₀ ist die oktonionische Ladung Q₈ (Abweichung 0). | – |
+     notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/k637_katalog.md:18:| e4 | V4100:8711–8719 (r65.3(b), (c)) | ψ vertauscht mit Q^L_u nur für u = ±e₈; die Aussagen r13.1–r13.3, die ψ auf dem Kern benutzen, gelten für e₇ nicht. | ψ-Verta
+        ... (29 Treffer insgesamt, 14 gezeigt)
+  'Ladung ... gleich fuer alle Generationen/Kopien':
+     notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H140_Kopien_als_Generationen.md:33:  ψ verschiebt Q_k nach Q_{k+1}; S₃ vertauscht also nicht mit der Ladung. Eine Ladung, die alle drei Kopien zugleich erhält, gibt es in der
+     notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H142_Vier_Kopien_HS5.md:44:- **Was nicht entsteht:** eine gemeinsame erhaltene Ladung für alle Kopien (H142c), und auch hier lecken zwei Singuletts mit ½.
+     notes/research/hilbert_shift_felder_2026_11_24/woerterbuecher_platz_h342/Vorab_H342_Woerterbuecher_Platz.md:10:  Dixon-Generation mit Ladung Q_k (Spektrum 0, ⅓³, ⅔³, 1); die su(3) ist für alle drei Kopien dieselbe; Φ: C₀ ⊕ C₁₂₀ ⊕ C₂₄₀ → ℂ⊗𝕊 hat
+     notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/Vorab_Notiz_H179_Standarderwartung_Up_Down.md:13:1. **Eichladungen wirken generationsblind.** Ladung, Hyperladung und schwacher Isospin sind für alle drei Generationen eines Sektors gleich. Jed
+  'Q ... ψ-fest / psi-fest':
+     notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/k637_katalog.md:16:| e2 | V4100:1651–1654 (r13.1), `R/op3_sedenion_charge_2026_11_13.md:50` | Rückwärtssuche mit [Q, ψ] = 0, [Q, su(3)_c] = 0, Q̄ = 1 − Q; „e₈, die einzige ψ-feste imagi
+     notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/Ergebnis_H407.md:52:  - Die beiden Ziele der Brücke widersprechen sich auf 𝕊: Die Ladung, die die Kopie treu fortsetzt (Q^L_{e₇}, Turm-Hebung), steht quer zur Uhr. Die Ladung, die mit der 
+     notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/README.md:8:Weggabel: (a) Strang „Brücke“ anhalten, H407 mit der Berichtigung in v5-r13 (Empfehlung); (b) nächster Seed-Eintrag nach dem Muster von H404–H406 (S10 gegen S2/Z1 oder S3/S11 a
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/README.md:9:| `k563_test_h336.py`, `k563_out.txt` | Python: ψ-feste Formen, Produkt zweier farbiger Felder, K_q auf tauschfesten Feldern, Ladung |
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Vorab_H336_Kopienfeste_Groesse_Quarks.md:16:- Nicht gefunden: eine Rechnung, die ψ-feste Größen im farbigen Block aufzählt oder das Produkt zweier farbiger Felder als Ablesung benut
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Vorab_H336_Kopienfeste_Groesse_Quarks.md:29:- Auf ψ-festen quadratischen Formen wirken alle Tausche gleich: ψ^k und S(θ₀) sind dort Phasen und fallen heraus, übrig bleibt C.
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Vorab_H336_Kopienfeste_Groesse_Quarks.md:33:- **Blind:** Zahl und Zerlegung der ψ-festen Formen, wohin a·b wirklich fällt, die Werte von K_q auf tauschfesten Feldern und ob sie fest
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Vorab_H336_Kopienfeste_Groesse_Quarks.md:36:- **Teil A (Zählung).** Dimension der ψ-festen Vektoren im farbigen Block und in jedem V_c. Dimension der ψ-festen quadratischen Formen (
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Vorab_H336_Kopienfeste_Groesse_Quarks.md:47:- **K1:** Kein ψ-fester Vektor im farbigen Block; ψ-feste quadratische Formen gibt es; alle fünf Tausche wirken auf ihnen gleich.
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Vorab_H336_Kopienfeste_Groesse_Quarks.md:48:- **K2:** a·b liegt für a, b aus demselben V_c im Leptonblock, mit Kernanteil ungleich null für generische Felder, und K_q ist ψ-fest.
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Ergebnis_H336_Kopienfeste_Groesse_Quarks.md:4:**Urteil: trägt teilweise** (K1 und K2 erfüllt, K3 und K4 nicht). **Teilweise nicht blind:** Dass die Tausche auf ψ-festen Formen gleic
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Ergebnis_H336_Kopienfeste_Groesse_Quarks.md:35:| A | Farbiger Block: kein ψ-fester Vektor (Leptonblock: 2, der Kern). ψ-feste quadratische Formen: 36 im ganzen Block, 4 je Bildraum.
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Ergebnis_H336_Kopienfeste_Groesse_Quarks.md:36:| B | a·b für a, b aus demselben V_c: farbiger Anteil exakt null, Re(a·b) = −⟨a, b⟩, \|a·b\| = \|a\|·\|b\|. Kern (1, e₈) des Produkts 
+     notes/research/hilbert_shift_felder_2026_11_24/kopienfeste_groesse_quarks_h336/Ergebnis_H336_Kopienfeste_Groesse_Quarks.md:52:   Felder selbst. Auf allen 36 ψ-festen Formen wirken sämtliche Tausche gleich. Die Mehrdeutigkeit aus H335 ist damit kein Hindernis m
+        ... (27 Treffer insgesamt, 14 gezeigt)
+  'Ladungsachse' (Wahl):
+     notes/research/hilbert_shift_felder_2026_11_24/s1_zeiteinheit_h326/Vorab_H326_S1_Zeiteinheit.md:11:- **H162, Erkundung k361 (r65):** Das relative Vorzeichen von H125 hängt nicht an Ladungsachse und Ladungstyp, aber an der Setzung, dass
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:8:r65.3(c) lässt die Ladungsachse als Setzung zwischen zwei Kriterien stehen:
+
+  Woertliche Zitate (Datei:Zeile) zu den oben gefundenen Stellen:
+     sources/research/parts/v4100-post-release-layers.tex:8706: \paragraph{Theoremlet v4.10.0-r65.3 (what distinguishes \(e_8\) and what distinguishes \(e_7\); H162d, not blind, and exploration H162e).}
+     sources/research/parts/v4100-post-release-layers.tex:8707: \begin{enumerate}[leftmargin=2em]
+     sources/research/parts/v4100-post-release-layers.tex:8708: \item[(a)] \(Q^L_{e_7}\) leaves \(\mathbb C\otimes\mathbb O_0\) invariant (leak \(0\)) and equals there the octonionic charge \(Q_8\) of one complete
+     sources/research/parts/v4100-post-release-layers.tex:8709: generation (deviation \(0\), exact).  \(Q_*\) does not: squared leak \(\tfrac12\).  On the other two copies \(\mathbb O_{120}\), \(\mathbb O_{240}\) the
+     sources/research/parts/v4100-post-release-layers.tex:8710: squared leak of \(Q^L_{e_7}\) is \(\tfrac38\).  Each of the three copy axes does the same for its own copy.  H162d \textbf{confirmed}.
+     sources/research/parts/v4100-post-release-layers.tex:8711: \item[(b)] The \(S_3\) cycle \(\psi\) commutes with \(Q^L_u\) only for \(u=\pm e_8\); \(\lVert[Q^L_{e_7},\psi]\rVert=\sqrt3\), and \(\psi\) does not
+     sources/research/parts/v4100-post-release-layers.tex:8712: map the neutral kernel of \(Q^L_{e_7}\) into itself.
+     sources/research/parts/v4100-post-release-layers.tex:8713: \item[(c)] No axis satisfies both.  The statements that use \(\psi\) on the neutral kernel (r13.1, r13.2, the phase per generation in r13.3) do not
+     sources/research/parts/v4100-post-release-layers.tex:8714: hold in that form for \(e_7\).  A substitute cycle \(\exp(-(\pi/3)R_u)\) reproduces \(\rho^2=\tfrac12\) and the phase \(\pi/4\) for \(u=e_7\) and
+     sources/research/parts/v4100-post-release-layers.tex:8715: \(u=e_8\) (for the rotated copy axes \(\rho^2=0.283\) or \(0.717\)); it is a set right rotation and not an automorphism.  As in r13.2 this is a
+     sources/research/parts/v4100-post-release-layers.tex:8716: construction and not a derivation of Koide.
+     sources/research/parts/v4100-post-release-layers.tex:8717: \end{enumerate}
+     sources/research/parts/v4100-post-release-layers.tex:8718: The choice of the axis stays a setting, now between two named criteria: \(\psi\)-fixed (\(e_8\)) or faithful to a copy (\(e_7\) and its two
+     sources/research/parts/v4100-post-release-layers.tex:8719: rotations).
+     sources/research/parts/v5-research-layers.tex:3898: \item[(c)] Consequences.  The tension of r65.3(c) is no defect of the family \(Q^{L/R}_u\) but structural: a charge conserved under the flow of \(G\) cannot be faithful to a copy.  The reason is the kernel/direction split \(3:1\) of \(G\) (H267), the same from which H406 derived the magnitude \(1:2\): the clock singles out the unit \(1\) against all imaginary directions, while the octonionic charge needs an imaginary
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:8: r65.3(c) lässt die Ladungsachse als Setzung zwischen zwei Kriterien stehen:
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:9: - **e₈:** ψ-fest. Q_* = Q^L_{e₈} vertauscht mit ψ, und nach H407 auch mit G.
+     notes/research/hilbert_shift_felder_2026_11_24/ladung_kopie_uhr_h408/Erkundung_H408.md:48: - Nachträglich: Unter S6 (Zeit = Fluss von c·G) und der Forderung „Ladung ist erhalten“ ist die Achse e₈ erzwungen und Kopientreue ausgeschlossen. Ob CT-003 damit entfällt, ist eine Frage an den Autor (Weggabel a).
+     notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/Ergebnis_H409.md:37:   - Die Ladungsachse auf dem neutralen Block ist ±e₈; Kopientreue ist ausgeschlossen (mit H408).
+     notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/Vorab_Notiz_H179_Standarderwartung_Up_Down.md:13: 1. **Eichladungen wirken generationsblind.** Ladung, Hyperladung und schwacher Isospin sind für alle drei Generationen eines Sektors gleich. Jede
+     notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H140_Kopien_als_Generationen.md:33:   ψ verschiebt Q_k nach Q_{k+1}; S₃ vertauscht also nicht mit der Ladung. Eine Ladung, die alle drei Kopien zugleich erhält, gibt es in der
+
+Ende k653.
