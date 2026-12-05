@@ -1,0 +1,59 @@
+==============================================================================================================
+H471 (k701)  Casimir/glatt als ko-/kontravarianter Teil; Koide-Erkundung
+==============================================================================================================
+
+Teil A: Herkunft der zwei Teile (sympy exakt)
+  k=1: Delta w0^k = 0, Delta Kelvin = 0, Euler-Exponenten 1, -3; Produkt -lam+lam- = 3 = k(k+2) = 3
+  k=2: Delta w0^k = 0, Delta Kelvin = 0, Euler-Exponenten 2, -4; Produkt -lam+lam- = 8 = k(k+2) = 8
+  k=3: Delta w0^k = 0, Delta Kelvin = 0, Euler-Exponenten 3, -5; Produkt -lam+lam- = 15 = k(k+2) = 15
+  k=4: Delta w0^k = 0, Delta Kelvin = 0, Euler-Exponenten 4, -6; Produkt -lam+lam- = 24 = k(k+2) = 24
+  k=5: Delta w0^k = 0, Delta Kelvin = 0, Euler-Exponenten 5, -7; Produkt -lam+lam- = 35 = k(k+2) = 35
+  allgemein (Gewicht w): Kontraktion -lam+ lam- = -(k + w)*(-k + w - 2) ; Rest gegen (k+1)^2-(1-w)^2: 0
+  halber Abstand (lam+ - lam-)/2 = k + 1  (unabhaengig von w)
+  Spin-Einheiten j=k/2, durch 4: Kontraktion/4 = (j+1/2)^2 - ((1-w)/2)^2 ; Casimir j(j+1) <=> (1-w)^2 = 1 <=> w in [2] (w=0 und 2)
+  Bestandsgewichte: w=0 roh (Euler, H365 a=0 flach), w=1 Kern als Skalar (H370, kubisch, glatt), w=3/2 Feld selbst (H371, Levi-Civita), w=2 Spiegelbild von 0
+   w=0 (Casimir)         : Flaeche(j) ~ sqrt((j+1/2)^2-0.2500);  x=0.274580340  gamma=1.8646998  beta=0.5494056  im m_W-Fenster: True
+   w=1 (glatt)           : Flaeche(j) ~ sqrt((j+1/2)^2-0.0000);  x=0.250000000  gamma=2.0000000  beta=0.5773503  im m_W-Fenster: False
+   w=3/2 (Feld, blind)   : Flaeche(j) ~ sqrt((j+1/2)^2-0.0625);  x=0.255446004  gamma=1.9689097  beta=0.5712723  im m_W-Fenster: False
+   w=2                   : Flaeche(j) ~ sqrt((j+1/2)^2-0.2500);  x=0.274580340  gamma=1.8646998  beta=0.5494056  im m_W-Fenster: True
+  Howe-sl(2) {Delta/2, r^2/2, E+d/2} auf harmonischen Polynomen Grad k in R^d: niedrigstes Gewicht kappa=(k+d/2)/2, Casimir kappa(kappa-1)
+   d= 4: Casimir = k*(k + 2)/4;  gleich j(j+1)=k(k+2)/4 fuer alle k: True
+   d= 8: Casimir = (k + 2)*(k + 4)/4;  gleich j(j+1)=k(k+2)/4 fuer alle k: False
+   d=16: Casimir = (k + 6)*(k + 8)/4;  gleich j(j+1)=k(k+2)/4 fuer alle k: False
+
+Teil B: Operationen auf der Ebene (1, J) (Sedenionen, alle Waende -1)
+  Rest J^2-1 = 0.0e+00;  [L8,R8] = 0.0e+00;  R8^-1 L8 - J = 0.0e+00
+  G  + L8 g      = 0.0e+00   (Hand 1, mit L8 ausgeklammert: Ebenenelement g = 1/2 + J)
+  G' + L8 (J g)  = 0.0e+00   (Hand 2, mit L8 ausgeklammert: J g = 1 + J/2, Komponenten vertauscht)
+  G' + R8 g      = 0.0e+00   (Hand 2, mit R8 ausgeklammert: wieder g = 1/2 + J)
+  => Der Handtausch ist L8 <-> R8 bei festem g; 'g -> J g' entsteht nur, wenn man in beiden Haenden L8 ausklammert (Wahl der Ausklammerung).
+  Kandidat                     | Schub exp(pJ)                | Tausch (a,b)->(b,a)          | Gewichtsverschiebung a->a+p 
+  sqrt|a^2-b^2| (Casimir)      | invariant                    | invariant                    | nicht (1.97)                
+  |b| (glatt, J-Anteil)        | nicht (4.49)                 | nicht (2.90)                 | invariant                   
+  a+b (kontravariant j+1)      | nicht (8.96)                 | invariant                    | nicht (1.00)                
+  sqrt(a^2+b^2)                | nicht (6.22)                 | invariant                    | nicht (0.89)                
+  sqrt(|a b|)                  | nicht (4.50)                 | invariant                    | nicht (1.18)                
+  analytisch: Schub+Tausch => f = c sqrt|N| (eindeutig); Tausch allein => a+b, sqrt(a^2+b^2), sqrt|ab|, sqrt|N| u.a.; Gewichtsverschiebung => |b|;
+  Tausch+Gewichtsverschiebung => nur f = 0.
+  g_j-Werte: j | a+b (kontra) | Casimir | glatt b | a (ko-Versatz)
+   1/2  | 3/2 | sqrt(3)/2 | 1 | 1/2
+   1    | 2 | sqrt(2) | 3/2 | 1/2
+   3/2  | 5/2 | sqrt(15)/2 | 2 | 1/2
+   2    | 3 | sqrt(6) | 5/2 | 1/2
+
+Teil C / K4 (Erkundung, Frame-Zuordnung vorab: Spur <-> Spin-1/2-Term (T), Ganzes <-> alle Spins (M); K = (1+R)/3 = 1/(3 p_1/2))
+  Messwerte: K_e = 0.666661 +- 7e-06 (aus m_e, m_mu, m_tau); K_nu (Register H227) = 0.521577
+   C1 glatt/glatt (nicht blind)  : K = 0.666667;  R = 1.000000;  (K-K_e)/sigma = +0.8;  K-K_nu = +0.1451
+   C2 Casimir/Casimir (blind)    : K = 0.606987;  R = 0.820961;  (K-K_e)/sigma = -8524.9;  K-K_nu = +0.0854
+   C3 R=(1-p^M_Cas)/p^T_gl       : K = 0.633893;  R = 0.901679;  (K-K_e)/sigma = -4681.2;  K-K_nu = +0.1123
+   C4 R=(1-p^T_gl)/p^M_Cas       : K = 0.636827;  R = 0.910480;  (K-K_e)/sigma = -4262.0;  K-K_nu = +0.1153
+   C6 A^2=Casimir(j=1)=2         : K = 0.666667;  R = 1.000000;  (K-K_e)/sigma = +0.8;  K-K_nu = +0.1451
+   C6' A^2=glatt(j=1)^2=9/4      : K = 0.708333;  R = 1.125000;  (K-K_e)/sigma = +5953.2;  K-K_nu = +0.1868
+  K4: R_Cas = (1-p)/p mit p = 2^(1-gamma_L) = 0.549161: R = 0.820961; |R-1| = 1.790e-01 (Schranke 1e-6) -> K4 nicht erfuellt
+  2x2-Tensor: Spur^2 = Rest^2 im Paar (ko, kontra) = (j, j+1): Spur (j+1/2)^2*2, Rest 2*(1/2)^2 -> gleich nur bei j = 0 (Spin 0)
+  Ebene (1,J): Spur^2 = Rest^2 <=> a^2 = b^2 <=> N = 0 (lichtartig) <=> Casimir 0 <=> j = 0: g_0 = 1/2 + J/2 = C = (1+J)/2 (Kernprojektor)
+   Probe: g_0 - C = 0.0e+00; C^2 - C = 0.0e+00; Norm a^2-b^2 = 0.0
+  C5 (Gewicht 2 als Z3-Paar): R = |Dublett|^2/|Singulett|^2 haengt an der Amplitude A, nicht an der Zahl 2 der Paarzustaende;
+     Gewicht 2 legt nur fest, dass der Rest aus zwei konjugierten Moden besteht (A^2/2 = R), R = 1 braucht A^2 = 2 zusaetzlich.
+
+Ende k701.
