@@ -1,5 +1,7 @@
 # Deutscher Preprint, Fassung 0.9.0: Release-Paket
 
+**Veröffentlicht am 4.12.2026 mit Freigabe des Autors** (Entscheidungskarte „Reservieren und veröffentlichen“). Record https://zenodo.org/records/24830838, Version-DOI 10.5281/zenodo.24830838 (Workflow „Zenodo Release“, Upload Lauf 47336231362, Veröffentlichung Lauf 47337071152). Dateien: `Quantum_Sphaera_Preprint_0.9.0.pdf` (117 Seiten) und `SHA256SUMS.txt`. Vorschau danach geprüft (`zenodo-fix-preview.yml`, Lauf 47339496447): `Quantum_Sphaera_Preprint_0.9.0.pdf`, nichts zu korrigieren.
+
 **Status (4.12.2026): Version-DOI 10.5281/zenodo.24830838 reserviert (Deposition 24830838); Upload und Veröffentlichung folgen.** DOIs reserviert am 4.12.2026 mit Freigabe des Autors (Karte „Reservieren und veröffentlichen“): Companion v5.10.0 10.5281/zenodo.24830837, Preprint 0.9.0 10.5281/zenodo.24830838, „One Object, Three Frames“ 1.6.0 10.5281/zenodo.24830839, QAM-Paper 1.3.0 10.5281/zenodo.24830842. Ab jetzt nur `deposition_id`. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.8.0 vom
 2.12.2026, [Record 24749856](https://zenodo.org/records/24749856), DOI 10.5281/zenodo.24749856 (99 Seiten). Ältere Fassungen bleiben sichtbar.
 

@@ -1,5 +1,7 @@
 # Physik-Artikel „One Object, Three Frames“, Fassung 1.6.0
 
+**Veröffentlicht am 4.12.2026 mit Freigabe des Autors** (Entscheidungskarte „Reservieren und veröffentlichen“). Record https://zenodo.org/records/24830839, Version-DOI 10.5281/zenodo.24830839 (Workflow „Paper release“, Upload Lauf 47336188780, Veröffentlichung Lauf 47337063574, Paketquellstand `83a58193f66e120ab0897f610ba5522fc3b2abf8`). Dateien: PDF (89 Seiten), Quellarchiv des Papers, `SHA256SUMS.txt`. Vorschau im Veröffentlichungslauf geprüft: `Quantum_Sphaera_One_Object_Three_Frames_v1.6.0.pdf`, nichts zu korrigieren. Der Text unten ist der Stand der Vorbereitung.
+
 **Status (04.12.2026): Version-DOI 10.5281/zenodo.24830839 reserviert (Deposition 24830839), gestempelt mit `paper_release.py stamp`; Upload und Veröffentlichung folgen.** DOIs reserviert am 4.12.2026 mit Freigabe des Autors (Karte „Reservieren und veröffentlichen“): Companion v5.10.0 10.5281/zenodo.24830837, Preprint 0.9.0 10.5281/zenodo.24830838, „One Object, Three Frames“ 1.6.0 10.5281/zenodo.24830839, QAM-Paper 1.3.0 10.5281/zenodo.24830842. Ab jetzt nur `deposition_id`. Die Platzhalter unten sind ersetzt; die Tabelle beschreibt den Stand der Vorbereitung. Vorfassung: 1.5.0, Record
 24749857, Version-DOI 10.5281/zenodo.24749857 (veröffentlicht 02.12.2026); Concept-DOI des Records 10.5281/zenodo.24539643.
 Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“.

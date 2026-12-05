@@ -1378,3 +1378,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **02.12.2026, Veröffentlichung v5.9.0:** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen auf „veröffentlicht“ gesetzt, DOIs der vier Werke eingetragen (Companion 24749833, Preprint 0.8.0 24749856, OOTF 1.5.0 24749857, QAM-Paper 1.2.0 24749832).
 
 **04.12.2026, Vorbereitung v5.10.0 (Runde v5-r18, Register v5.10.0):** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Register v5.10.0 übernimmt alle Zeilen unverändert, Beschreibung der Massenordnung nach H357; Companion v5.10.0, Preprint 0.9.0, OOTF 1.6.0 und QAM-Paper 1.3.0 vorbereitet, nicht veröffentlicht.
+
+**04.12.2026, Veröffentlichung v5.10.0:** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen auf „veröffentlicht“ gesetzt, DOIs der vier Werke eingetragen (Companion 24830837, Preprint 0.9.0 24830838, OOTF 1.6.0 24830839, QAM-Paper 1.3.0 24830842).
