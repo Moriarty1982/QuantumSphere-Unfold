@@ -23,6 +23,8 @@ Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔,
 
 **Schicht v5-r25 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H460–H467 betreffen die relative Orientierung von Re- und Im-Sektor hinter B4 (Drehrichtung in ψ, Hand von G, Kopplung W, Energiezweig, Wörterbuch, positive Energie, Auswahlregel, Überlapp-Energie); keine Vorhersage, kein Test gegen Messdaten. Die Seed-Liste bleibt bei 6 Zahlen, 1 Bit, 9 Setzungen; OP4 bleibt offen.
 
+**Schicht v5-r27 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H470–H477 betreffen die Zählregel S2 (β_sym), den Koide-Wert Z2, S11/B4 sowie Zeitpfeil und Generationen; keine neue Vorhersage, keine Zahl verschoben. Die Seed-Liste bleibt bei 6 Zahlen, 1 Bit, 8 Setzungen; OP1 und OP3 bleiben offen.
+
 **Schicht v5-r26 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H468 und H469 betreffen das Vorzeichen von sin δ_CP ohne S9 und die Ein-Feld-Zeile H176; Berichtigung: der Quadrant „≈ 282°“ der Registerzeile ist im Modell 257,71° (Register eingefroren, Zeile „full model“ nicht betroffen). Keine neue Vorhersage. Die Seed-Liste steht nach Streichung von S9 bei 6 Zahlen, 1 Bit, 8 Setzungen; OP4 bleibt offen.
 
 **Schicht v5-r23 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H452–H454 betreffen die Lesart C1, die Re-Klasse j und die Zuordnung Generation → Kopie; Z5 (a₀ = 30°) wird als Bit B4 geführt (diskrete Wahl t ∈ ℤ₃, kein Test), es entsteht keine neue Vorhersage. Die Seed-Liste steht bei 6 Zahlen, 1 Bit, 9 Setzungen; OP4 bleibt offen.
