@@ -1,0 +1,54 @@
+(* Echte Print-Ausgaben der beiden Bloecke (MCP-Evaluator; Praefix "During evaluation of In[1]:=" entfernt, 2D-Formatierung der Kernel-Ausgabe unveraendert). Meldung "Symbol::undefined2" = nur Warnung zu globalen Symbolen. *)
+=== BLOCK A ===
+                                                                        Pi              Pi                 Pi              Pi
+A: F_k als Summe (TrigReduce): {-3 (Cos[5 d] - Cos[7 d]), -3 (Sin[5 d - --] + Sin[7 d + --]), 3 (Sin[7 d - --] + Sin[5 d + --])}
+                                                                        6               6                  6               6
+A: Vergleich mit -3[cos(5d - 2Pi k/3) - cos(7d + 2Pi k/3)]: {0, 0, 0}
+A: F, Harmonische n=0: cos-Koeff {0, 0, 0}, sin-Koeff {0, 0, 0}
+A: F, Harmonische n=1: cos-Koeff {0, 0, 0}, sin-Koeff {0, 0, 0}
+A: F, Harmonische n=2: cos-Koeff {0, 0, 0}, sin-Koeff {0, 0, 0}
+A: F, Harmonische n=3: cos-Koeff {0, 0, 0}, sin-Koeff {0, 0, 0}
+A: F, Harmonische n=4: cos-Koeff {0, 0, 0}, sin-Koeff {0, 0, 0}
+                                      3  3                 -3 Sqrt[3]  3 Sqrt[3]
+A: F, Harmonische n=5: cos-Koeff {-3, -, -}, sin-Koeff {0, ----------, ---------}
+                                      2  2                     2           2
+A: F, Harmonische n=6: cos-Koeff {0, 0, 0}, sin-Koeff {0, 0, 0}
+                                       3     3                  -3 Sqrt[3]  3 Sqrt[3]
+A: F, Harmonische n=7: cos-Koeff {3, -(-), -(-)}, sin-Koeff {0, ----------, ---------}
+                                       2     2                      2           2
+A: F, Harmonische n=8: cos-Koeff {0, 0, 0}, sin-Koeff {0, 0, 0}
+A: F, Rest nach Abzug von n = 0, 1 (Quadratintegral/Pi) = 54 ; Quadratintegral selbst: 54
+A: Anteil n=0,1 an F: Integral F_k dd = {0, 0, 0}
+                                   5 Pi  5 Pi  -5 Pi
+A: N, Harmonische n=0: cos-Koeff {----, ----, -----}, sin-Koeff {0, 0, 0}
+                                    6     6      3
+A: N, Harmonische n=1: cos-Koeff {0, 0, 0}, sin-Koeff {-1, -1, 2}
+                                                         1     1
+A: N, Harmonische n=2: cos-Koeff {0, 0, 0}, sin-Koeff {-(-), -(-), 1}
+                                                         2     2
+                                                         1     1   2
+A: N, Harmonische n=3: cos-Koeff {0, 0, 0}, sin-Koeff {-(-), -(-), -}
+                                                         3     3   3
+                                                 2 c0
+A: N, sin-Koeff allgemein n>=1, Komponente k=0: ----
+                                                  n
+                                             1     1         1           Sqrt[3]
+A: Kontrolle Delta o: Harmonische n=1: {1, -(-), -(-)} {0, -(-) Sqrt[3], -------}; n=5: {0, 0, 0}
+                                             2     2         2              2
+A: Nicht affin, da F keinen Anteil in n = 0, 1 hat (alle Koeffizienten 0) und F != 0: True
+=== BLOCK B ===
+B: Paare (t,s): 12; o_Baum = {Sqrt[3]/2, -(1/2) Sqrt[3], 0}, Summe = 0
+B: je Zuordnung {n, raw(a), eff(a), raw(b), eff(b), raw(c), eff(c)}:
+B: {1, 0, 0, 1, 1, 1, 1}
+B: {2, 1, 0, 2, 1, 2, 1}
+B: {3, 0, 0, 1, 1, 1, 1}
+B: {4, 1, 0, 2, 1, 2, 1}
+B: {5, 0, 0, 1, 1, 1, 1}
+B: {6, 1, 0, 2, 1, 2, 1}
+B: {7, 0, 0, 1, 1, 1, 1}
+B: {8, 1, 0, 2, 1, 2, 1}
+B: {9, 0, 0, 1, 1, 1, 1}
+B: {10, 1, 0, 2, 1, 2, 1}
+B: {11, 0, 0, 1, 1, 1, 1}
+B: {12, 1, 0, 2, 1, 2, 1}
+B: eff(b) = 1 fuer alle 12: True; eff(a) = 0 fuer alle: True; eff(c) = 1 fuer alle: True
