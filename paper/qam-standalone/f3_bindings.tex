@@ -10,7 +10,7 @@ may \emph{read} a record or \emph{add} a receipt, but no binding raises a status
 Table~\ref{tab:bindings} gives the overview.
 
 \begin{table}[ht]\centering\small
-\caption{Bindings of QAM (4 December 2026). ``Receipt'' says whether the binding produces stored MMA receipts.}\label{tab:bindings}
+\caption{Bindings of QAM (5 December 2026). ``Receipt'' says whether the binding produces stored MMA receipts.}\label{tab:bindings}
 \begin{tabular}{@{}p{0.13\textwidth}p{0.38\textwidth}p{0.3\textwidth}p{0.09\textwidth}@{}}
 \toprule
 Binding & What crosses & Checked by & Receipt\\
@@ -128,7 +128,7 @@ frozen hashes and the check of their records, list and read entries with their d
 versions entry by entry: for v5.6.0 and v5.7.0 they find 22 entries unchanged, 5 new and 1 withdrawn, one dependency row moved while
 no value moved, and no disagreement with the labels the newer register gives itself; for v5.7.0 and v5.8.0 they find all 27 entries
 unchanged, again with one dependency row moved and no disagreement; for v5.8.0 and v5.9.0 they find all 27 entries unchanged, no
-dependency row moved, five restated descriptions in the table of changes, none of which moves a value, and no disagreement; the same holds for v5.9.0 and v5.10.0, the latest version, which is also the default of the comparison and of the entry listing. A measurement is compared with a frozen entry by
+dependency row moved, five restated descriptions in the table of changes, none of which moves a value, and no disagreement; the same holds for v5.9.0 and v5.10.0; for v5.10.0 and v5.11.0, the latest version, they find 26 entries unchanged and one changed (the wording of one prediction row, with the reason \emph{error}), no dependency row moved and no disagreement, and v5.11.0 is also the default of the entry listing, while the default of the comparison is v5.10.0 against v5.11.0. A measurement is compared with a frozen entry by
 the register recipe; the tool fills in the frozen entry hash, runs as a dry run without a receipt, or, on the full server, as a request
 whose receipt is stored. For the secure boot they list the sealed kernels with their seal check, read kernel entries, and boot any
 sealed kernel, returning every rejection, the kernel entries each statement rests on and whether the stored report is in sync. Kernel~v5
@@ -188,8 +188,10 @@ your answer with \texttt{run\_secure\_boot}.
 unchanged, new and withdrawn, and does the comparison agree with the labels the newer register gives itself?
 \item \rate{P15}\label{ex:f3-compare59} Compare the prediction registers 5.8.0 and 5.9.0 with the research tools. How many entries
 are unchanged, how many dependency rows move, and what does the table of changes record?
-\item \rate{P15}\label{ex:f3-compare510} Compare the prediction registers 5.9.0 and 5.10.0 with the research tools. Which version is the default for the latest
-register, and does the comparison find a value that moved?
+\item \rate{P15}\label{ex:f3-compare510} Compare the prediction registers 5.9.0 and 5.10.0 with the research tools. Does the comparison find a
+value that moved, and how many dependency rows move?
+\item \rate{P15}\label{ex:f3-compare511} Compare the prediction registers 5.10.0 and 5.11.0 with the research tools. Which version is the default for the
+latest register, how many entries are unchanged and how many are changed, and what reason does the table of changes give for the changed one?
 \item \rate{P15}\label{ex:f3-typed} Call the typed tool for a framework operation with a mask union that lacks its right operand.
 What comes back, and at which point is the call stopped?
 \item \rate{P20}\label{ex:f3-maps} Apply the quarter turn twice to a value in frame $M$. What does the tool return, and why is this

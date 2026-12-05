@@ -9,7 +9,7 @@
    - the frozen prediction registers (hash) and their QAM records (``qamhash``): every root claim of a record must
      be a set-premise claim whose items all map to kernel entries, and every QAM input must be a kernel measured input;
      a kernel boots the register versions it lists in ``registers`` (kernels v4 and v5: v5.6.0 and v5.7.0), older kernels
-     boot v5.6.0 only; registers no kernel lists (v5.8.0, v5.9.0 and v5.10.0 under kernel v5) are still checked for hash and QAM record;
+     boot v5.6.0 only; registers no kernel lists (v5.8.0 to v5.11.0 under kernel v5) are still checked for hash and QAM record;
    - every research recipe in ``qam.recipes``: a fixed probe per recipe is run, its status must be ``continue`` and
      each declared set premise must map to at least one kernel entry;
    - the set premises that the statement store registers (frame profiles, PR #436): each postulate object must be a

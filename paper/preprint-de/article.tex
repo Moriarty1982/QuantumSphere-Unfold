@@ -12,19 +12,19 @@
 \definecolor{qs axis}{HTML}{565F68}
 \definecolor{qs blue}{HTML}{174D75}
 \definecolor{qs rust}{HTML}{99471C}
-\usepackage[hidelinks,pdftitle={Quantum Sphaera},pdfauthor={Marc Brendecke},pdfsubject={Preprint, Fassung 0.9.0}]{hyperref}
+\usepackage[hidelinks,pdftitle={Quantum Sphaera},pdfauthor={Marc Brendecke},pdfsubject={Preprint, Fassung 0.10.0}]{hyperref}
 
-% Version-DOI der Fassung 0.9.0: nach der Reservierung auf Zenodo eintragen, z. B. \newcommand*{\versiondoi}{10.5281/zenodo.NNNNNNNN}
-% (Fassung 0.8.0: 10.5281/zenodo.24749856; Fassung 0.7.0: 10.5281/zenodo.24685192; Fassung 0.6.0: 10.5281/zenodo.24648449; Fassung 0.5.0: 10.5281/zenodo.24632440;
-% Fassung 0.4.0: 10.5281/zenodo.24563916; Fassung 0.3.0: 10.5281/zenodo.24497991; Fassung 0.2.0: 10.5281/zenodo.24481107)
-% Companion v5.10.0, One Object, Three Frames 1.6.0 und QAM-Paper 1.3.0: Version-DOIs am 4.12.2026 reserviert und in
-% \companionvdoi, \oneobjectvdoi und \qampapervdoi eingetragen (leer = Text ohne DOI).
-% Vorgänger: Companion v5.9.0 10.5281/zenodo.24749833, One Object, Three Frames 1.5.0 10.5281/zenodo.24749857,
-% QAM-Paper 1.2.0 10.5281/zenodo.24749832 (fest in der Literatur eingetragen).
-\newcommand*{\versiondoi}{10.5281/zenodo.24830838}
-\newcommand*{\companionvdoi}{10.5281/zenodo.24830837}
-\newcommand*{\oneobjectvdoi}{10.5281/zenodo.24830839}
-\newcommand*{\qampapervdoi}{10.5281/zenodo.24830842}
+% Version-DOI der Fassung 0.10.0: nach der Reservierung auf Zenodo eintragen, z. B. \newcommand*{\versiondoi}{10.5281/zenodo.NNNNNNNN}
+% (Fassung 0.9.0: 10.5281/zenodo.24830838; Fassung 0.8.0: 10.5281/zenodo.24749856; Fassung 0.7.0: 10.5281/zenodo.24685192; Fassung 0.6.0: 10.5281/zenodo.24648449;
+% Fassung 0.5.0: 10.5281/zenodo.24632440; Fassung 0.4.0: 10.5281/zenodo.24563916; Fassung 0.3.0: 10.5281/zenodo.24497991; Fassung 0.2.0: 10.5281/zenodo.24481107)
+% Companion v5.11.0, One Object, Three Frames 1.7.0 und QAM-Paper 1.4.0: Version-DOIs noch nicht reserviert; nach der Reservierung in
+% \companionvdoi, \oneobjectvdoi und \qampapervdoi eintragen (leer = Text ohne DOI, wie bei der Vorbereitung von 0.9.0).
+% Vorgänger: Companion v5.10.0 10.5281/zenodo.24830837, One Object, Three Frames 1.6.0 10.5281/zenodo.24830839,
+% QAM-Paper 1.3.0 10.5281/zenodo.24830842 (fest in der Literatur eingetragen).
+\newcommand*{\versiondoi}{}
+\newcommand*{\companionvdoi}{}
+\newcommand*{\oneobjectvdoi}{}
+\newcommand*{\qampapervdoi}{}
 \newcommand*{\companiondoi}{\ifx\companionvdoi\empty Version-DOI wird reserviert\else\href{https://doi.org/\companionvdoi}{doi:\companionvdoi}\fi}
 \newcommand*{\oneobjectdoi}{\ifx\oneobjectvdoi\empty Version-DOI wird reserviert\else\href{https://doi.org/\oneobjectvdoi}{doi:\oneobjectvdoi}\fi}
 \newcommand*{\qampaperdoi}{\ifx\qampapervdoi\empty Version-DOI wird reserviert\else\href{https://doi.org/\qampapervdoi}{doi:\qampapervdoi}\fi}
@@ -41,7 +41,7 @@
 \noindent{\large Auf dem Weg zu einem gemeinsamen Rahmen\\
 für Materie, Eichstruktur und Raumzeitgeometrie\par}
 \vspace{0.7em}
-\noindent Marc Brendecke\hfill{\small Fassung 0.9.0 \enspace$\cdot$\enspace 4. Dezember 2026}\par
+\noindent Marc Brendecke\hfill{\small Fassung 0.10.0 (Entwurf) \enspace$\cdot$\enspace 5. Dezember 2026}\par
 \noindent{\small Version-DOI: \ifx\versiondoi\empty wird bei der Reservierung auf Zenodo vergeben\else\href{https://doi.org/\versiondoi}{doi:\versiondoi}\fi\par}
 \noindent{\small Concept-DOI (alle Fassungen): \href{https://doi.org/10.5281/zenodo.24405552}{doi:10.5281/zenodo.24405552}\par}
 \vspace{0.55em}
@@ -77,8 +77,8 @@ Zwei in \(K=2\) folgt aus der Projektoreigenschaft des Kompensators, \(u^2=0\) a
 \(\delta_{\rm CP}\) lässt sich unter drei Setzungen relativ zur Zeitrichtung lesen und hängt an der Wahl zwischen zwei Wörterbüchern, die in den
 Sedenionen nicht zugleich gelten; für die Koide-Werte der Quarks findet sich kein Mechanismus, eine vierte Generation lässt der Bestand nicht zu,
 und ein Gedankenexperiment mit zwei Sonden gibt die Lichtablenkung der allgemeinen Relativitätstheorie wieder, ohne eine neue Zahl. Fassung 0.9.0
-nimmt die Runden v5-r06 bis v5-r17 und das Register v5-r18 auf (der Entwurf führt zusätzlich die Runden v5-r19 bis v5-r27 nach) und prüft, was die Setzungen tragen; die Seed-Liste, der Maßstab dessen, was das Modell
-zusammen setzen muss, sinkt in Fassung 0.9.0 von elf auf neun strukturelle Setzungen (sieben Zahlen, zwei Bits; im Entwurf nach Runde v5-r27 sechs Zahlen, ein Bit (B4 der Zuordnung Generation \(\to\) Kopie) und acht strukturelle Setzungen; nach v5-r22 waren es sieben Zahlen und kein Bit). Die Ordnung der Neutrinomassen ist keine eigene Wahl,
+nahm die Runden v5-r06 bis v5-r17 und das Register v5-r18 auf und prüfte, was die Setzungen tragen; die Seed-Liste, der Maßstab dessen, was das Modell
+zusammen setzen muss, sank in Fassung 0.9.0 von elf auf neun strukturelle Setzungen (sieben Zahlen, zwei Bits). Die Ordnung der Neutrinomassen ist keine eigene Wahl,
 sie folgt aus den Setzungen der Leptonphase; die Gewichte des Kompensators folgen aus der Erhaltung eines Stroms beim Spalten, einer Forderung, die die
 Feldgleichung nicht liefert; jeder Teil des Zählpostulats hat einen benannten Träger auf der Hopf-Sphäre, ohne dass einer begründet ist. Eine Massenwand
 des Kopienerzeugers gibt die Rapidität \(\tfrac12\ln3\) nur unter der Setzung, dass M die Rapidität der Stufe abliest, und der Fluss mit Querimpuls
@@ -88,16 +88,28 @@ und \(W\) sind angehalten, ebenso der Strang zu \(\hat N\) reell: Keine antiline
 reell ist die Wahl des Trägers \(s\), und Stromerhaltung beim Spalten ist mit der Zählregel nur bei \(m=0\) verträglich. Die Ladungsachse \(e_8\) folgt aus
 der Erhaltung der Ladung, der Gegenterm CT-003 ist auf ein Bit verkleinert (geladenes Lepton im Kern). Ein überlichtschnelles Graviton ist im Bestand
 ausgeschlossen. Kein Stabilitätsprinzip wählt die verbleibenden Bits, und der Seed ist einer von 85 Welten aus acht diskreten Wahlen, ausgezeichnet nur
-anthropisch und durch Daten; die vierte Komplement-Richtung ist ein Etikett für eine bestehende Setzung. Die Runde v5-r19 leitet die Klasse des geladenen Sektors her; das Bit B2, das das Vorzeichen von \(\sin\delta_{\rm CP}\) umkehrt, bleibt dort zunächst gesetzt, und offen sind die Zuordnung der Ebene je Sektor und die Klasse im Re-Sektor, und ein Leck zwischen Materie-Frame und Dual-Frame gibt weder Vorzeichen noch Skala. Die Runde v5-r20 zeigt, dass das Leck auf Spinor-Ebene die chirale Drehung ist und die Masse die Sprungamplitude zwischen den Chiralitäten (\(\Gamma=m\) ohne Setzung); die Ladung sieht den Sprung nicht, nur der Dipolteil, dessen Bindung zweiter Ordnung abstoßend ist, sodass keine anziehende Leck-Kraft zwischen Teilchen positiver Energie folgt. Die Runde v5-r21 streicht das Bit B2 aus der Seed-Liste (Entscheidung des Autors vom 5.~Dezember 2026): Es folgt aus S6, S8 und der Zuordnung der Kopien zu den Kanten (H263), mit der Prüfgleichung im Re-Sektor und der Lesart C1, die als Bestand gezählt und offen vermerkt sind; die Seed-Liste steht damit bei sieben Zahlen, einem Bit (Ebene) und neun strukturellen Setzungen, und \(\sin\delta_{\rm CP}=-0{,}980\) ist eine Folgerung, rückwärts geprüft und nicht blind gegenüber den Daten; OP4 bleibt offen. Die Runde v5-r22 streicht das letzte Bit B1 (Ebene der \(\theta_{12}\)-Störung, Entscheidung des Autors vom 5.~Dezember 2026) als Doppelzählung zu Z5: Die Ebene ist das \(S_3\)-Dublett von \(G_{\rm anti}\), jede äquivariante Kopien-Kopplung liegt darin und keine exakt bei \(a\equiv0\) (H450), und die Versatz-Lesart folgt aus Z4 und S3, während die Kopplung ans ganze \(o\) den Baum um mindestens \(20\sigma\) verletzt (H451); die Seed-Liste steht bei sieben Zahlen, \emph{null} Bits und neun strukturellen Setzungen. Die Runde v5-r23 führt Z5 (\(a_0=30^\circ\)) als Bit B4 und nicht mehr als stetige Zahl: Es ist eine diskrete Wahl \(t\in\mathbb Z_3\) der Zuordnung Generation \(\to\) Kopie (\(a_0\in\{30^\circ,150^\circ,270^\circ\}\)); die Ebenen-Zuordnung der Lesart C1 folgt aus Prüfgleichung, S3 und H264, die Klasse \(j\) im Re-Sektor aber legt der Bestand ohne Z5 nicht fest (H452 bis H454). Die Seed-Liste steht damit bei sechs Zahlen, \emph{einem} Bit (B4) und neun strukturellen Setzungen; die Streichungen von B1 und B2 hängen an der Wahl \(t=0\). Die Runde v5-r24 findet keinen Sektor-Transport, keine Lesart von S8 und keine Wahl zwischen Strom und Feld, die \(t=0\) aus dem Bestand festlegt (H455 bis H457): B4 ist eine echte Setzung. Die Feld-Lesart \(t=2\) liegt durch Daten und Bahn außerhalb (H458), sodass \(t=0\) rückwärts bestimmt ist, nicht hergeleitet; der Bahn-Ausschluss von \(g^{-1}\) ruht auf der Hand von \(G\) im \(\psi\)-Faktor und auf B4, nicht auf S6 allein (H459). Die Runde v5-r25 zeigt, dass B4 in der Sache die Wahl eines relativen \(S_3\)-Elements der Zuordnung Generation \(\to\) Kopie ist: Drehrichtung im \(\psi\)-Faktor, gemeinsame Hand von \(G\), Kopplung \(W\neq0\), Energiezweig, Wörterbuch Sektor \(\leftrightarrow\) Teilchen, positive Energie, Auswahlregeln und Überlappenergie legen die relative Orientierung und die Klasse \(j\) nicht aus dem Bestand fest (H460 bis H467; nur die gemeinsame Hand trägt teilweise und gibt \(\sigma_{\rm rel}=+1\) mit der Aussage \glqq ein \(g\)\grqq{}); die Energie wählt nicht, denn die beiden Orientierungen sind getrennte Hamiltonoperatoren. Die Runde v5-r26 streicht die Setzung S9 (\(J_{\rm CKM}>0\Leftrightarrow\sin\delta_{\rm PMNS}<0\), Setzung S1 aus H125) als Doppelzählung zu B4 (Entscheidung des Autors vom 5.~Dezember 2026): Das Vorzeichen \(\sin\delta_{\rm CP}=-0{,}980\) folgt aus S6, S8 und B4 ohne S9 (H468), S9 bleibt als Brückenaussage zur Quarkseite, und die Ein-Feld-Zeile H176 ist keine Stellung des vollen Modells (H469; der Quadrant \(\approx282^\circ\) ist berichtigt auf \(257{,}71^\circ\)). Die Seed-Liste steht damit bei sechs Zahlen, einem Bit und acht strukturellen Setzungen. Das Register ändert dadurch keinen Wert. Der Artikel beansprucht keine Lösung
+anthropisch und durch Daten; die vierte Komplement-Richtung ist ein Etikett für eine bestehende Setzung. Fassung 0.10.0 nimmt die Runden v5-r19 bis v5-r27 und das Register v5-r28 auf. Die Seed-Liste steht jetzt bei sechs Zahlen, \emph{einem} Bit (B4,
+die Zuordnung Generation \(\to\) Kopie als diskrete Wahl \(t\in\mathbb Z_3\)) und acht strukturellen Setzungen. Auf Entscheidung des Autors vom
+5.~Dezember 2026 sind B2 (Zweig), B1 (Ebene) und S9 gestrichen (B2 als Folgerung aus S6, S8 und der Zuordnung der Kopien zu den Kanten, B1 und S9 als
+Doppelzählungen zu Z5 beziehungsweise B4), und Z5 zählt als Bit B4. Das Vorzeichen von \(\delta_{\rm CP}\) folgt im vollen Mischungsmodell aus S6, S8 und B4
+(\(\sin\delta_{\rm CP}=-0{,}980\), \(258{,}49^\circ\); rückwärts geprüft, nicht blind), mit der Prüfgleichung im Re-Sektor und der Lesart C1 als offen vermerktem
+Bestand; B4 ist in der Sache die Wahl eines relativen \(S_3\)-Elements, die kein Prinzip des Bestands festlegt (H455 bis H467). Das Leck zwischen
+Materie-Frame und Dual-Frame ist auf Spinor-Ebene die chirale Drehung und die Masse die Sprungamplitude (\(\Gamma=m\) ohne Setzung); die Ladung sieht den
+Sprung nicht, und keine anziehende Leck-Kraft zwischen Teilchen positiver Energie folgt (H436 bis H445). Die Zählregel lässt sich als konformes Gewicht \(w\)
+der Kern-Moden darstellen (die Herleitung ist widerlegt, die Darstellung trägt), \(K=\tfrac23\) heißt lichtartig in derselben Ebene \((1,J)\), und die Zahl
+Zwei ist hergeleitet; \glqq nur der Kern zählt\grqq{} bleibt gesetzt, und die Zeit erzwingt \(d=4\) nicht (H470 bis H477). Das Register v5-r28
+(Stand 5.~Dezember 2026) lässt 26 von 27 Zeilen unverändert; eine Zeile ist als Fehler berichtigt: Gedruckt war \glqq etwa \(282^\circ\)\grqq{}
+(\(360^\circ-77{,}7^\circ\), der Arkussinus-Quadrant), der Modellwert der Ein-Feld-Form ist \(257{,}71^\circ\) (H469); \(\sin\delta<0\), Kriterium und Datum
+bleiben. Der Artikel beansprucht keine Lösung
 der offenen Probleme. Er legt offen, welche Annahmen jede Rechnung mitführt und wo eine Herleitung ansetzen müsste. Die
 Rechnungen sind mit Wolfram Language geprüft, einzelne mit Python; maßgebliche Fassung ist der Quantum Sphaera Companion.
-Abschnitt~\ref{sec:predictions-0-9} hält die Vorhersagen dieser Fassung mit Datum fest (Stand 4.~Dezember 2026, Register des Companion v5.10.0);
-gegenüber Fassung 0.8.0 ändert sich keine Zeile und kein Wert, nur die Beschreibung einer Zeile (Massenordnung) und mehrerer Eingaben. Anhang~\ref{app:changes} nennt die Änderungen
-gegenüber Fassung 0.8.0 mit Begründung und gibt die Register der Fassungen 0.8.0, 0.7.0, 0.6.0 und 0.5.0 unverändert wieder. Diese Fassung 0.9.0 ersetzt
-die Fassung 0.8.0 vom 2.~Dezember 2026 (\href{https://doi.org/10.5281/zenodo.24749856}{doi:10.5281/zenodo.24749856}); die älteren Fassungen
-bleiben unter der Concept-DOI sichtbar. Sie baut auf dem Companion v5.10.0 auf (\companiondoi; Vorgänger v5.9.0,
-\href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}); auf demselben Stand bauen der englische Artikel
-\emph{One Object, Three Frames}, Fassung 1.6.0 (\oneobjectdoi) \cite{oneobject}, und der QAM-Artikel, Fassung 1.3.0 (\qampaperdoi) \cite{qampaper}, auf.
+Abschnitt~\ref{sec:predictions-0-10} hält die Vorhersagen dieser Fassung mit Datum fest (Stand 5.~Dezember 2026, Register des Companion v5.11.0);
+gegenüber Fassung 0.9.0 ändert sich kein Wert und keine Aussage der Vorhersagen; eine Zeile (H125, gedruckter Quadrant) ist als Fehler berichtigt, und die Beschreibung mehrerer Eingaben ist geschärft. Anhang~\ref{app:changes} nennt die Änderungen
+gegenüber Fassung 0.9.0 mit Begründung und gibt die Register der Fassungen 0.9.0, 0.8.0, 0.7.0, 0.6.0 und 0.5.0 unverändert wieder. Diese Fassung 0.10.0 ersetzt
+die Fassung 0.9.0 vom 4.~Dezember 2026 (\href{https://doi.org/10.5281/zenodo.24830838}{doi:10.5281/zenodo.24830838}); die älteren Fassungen
+bleiben unter der Concept-DOI sichtbar. Sie baut auf dem Companion v5.11.0 auf (\companiondoi; Vorgänger v5.10.0,
+\href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}); auf demselben Stand bauen der englische Artikel
+\emph{One Object, Three Frames}, Fassung 1.7.0 (\oneobjectdoi) \cite{oneobject}, und der QAM-Artikel, Fassung 1.4.0 (\qampaperdoi) \cite{qampaper}, auf.
 \end{quote}
 \section*{Vorwort}
 Was soll ein Heisenberg-Kompensator eigentlich kompensieren? Und wenn man dann mal endlich erfährt, was er kompensieren soll, fragt man sich ziemlich erstaunt: \glqq Wie verdammt noch mal soll er das machen?\grqq{}
@@ -149,12 +161,12 @@ M.~Brendecke, \emph{Quantum Sphaera Companion: A Structure-First Mathematical Un
 M.~Brendecke, Quantum Sphaera Companion v5.3.0, Physik-Ausgabe, 2026.
 \href{https://doi.org/10.5281/zenodo.24434403}{Gemeinsame Zenodo-Veröffentlichung}.
 \bibitem{oneobject}
-M.~Brendecke, \emph{One Object, Three Frames: The Quantum Sphaera Construction}, englischer Artikel, Fassung 1.6.0, 2026,
-\oneobjectdoi; baut auf Companion v5.10.0 auf. Vorgänger 1.5.0: \href{https://doi.org/10.5281/zenodo.24749857}{doi:10.5281/zenodo.24749857}.
+M.~Brendecke, \emph{One Object, Three Frames: The Quantum Sphaera Construction}, englischer Artikel, Fassung 1.7.0, 2026,
+\oneobjectdoi; baut auf Companion v5.11.0 auf. Vorgänger 1.6.0: \href{https://doi.org/10.5281/zenodo.24830839}{doi:10.5281/zenodo.24830839}.
 \bibitem{qampaper}
 M.~Brendecke, \emph{What a Conclusion Rests On: Checked Bookkeeping of Status, Inputs and Frames in Long Research Records}, englischer Artikel
-zu QAM, Fassung 1.3.0, 2026, \qampaperdoi; baut auf Companion v5.10.0 auf. Vorgänger 1.2.0:
-\href{https://doi.org/10.5281/zenodo.24749832}{doi:10.5281/zenodo.24749832}.
+zu QAM, Fassung 1.4.0, 2026, \qampaperdoi; baut auf Companion v5.11.0 auf. Vorgänger 1.3.0:
+\href{https://doi.org/10.5281/zenodo.24830842}{doi:10.5281/zenodo.24830842}.
 \bibitem{repo}
 M.~Brendecke, \emph{QuantumSphere-Unfold}, Quellrepository.
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold}{GitHub}.
@@ -332,145 +344,152 @@ Kompakte Tabelle in
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/99fd90c6b04d02cde445f386af52104a8cff7939/notes/research/v5_r05_vorhersage_register_v5_9_0}{\texttt{v5\_r05\_vorhersage\_register\_v5\_9\_0/}}.
 \bibitem{layerv5r06}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r06: Seed-Liste, Ordnung der Neutrinomassen, Gewichte des Kompensators und
-die Zählung auf der Hopf-Sphäre (H347, H355 bis H367)}, 2. Dezember 2026 (erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+die Zählung auf der Hopf-Sphäre (H347, H355 bis H367)}, 2. Dezember 2026 (veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Ergebnis-Notizen und Skripte k574, k583 bis k595 in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}; Seed-Liste in
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/notes/research/Seed_Liste.md}{\texttt{notes/research/Seed\_Liste.md}}.
 \bibitem{layerv5r07}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r07: Tiefe als Logarithmus, die Wand zu M und der Kern; eine Massenwand von
-\(G\) in der Feldgleichung (H368 bis H376)}, 2. Dezember 2026 (erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+\(G\) in der Feldgleichung (H368 bis H376)}, 2. Dezember 2026 (veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Ergebnis-Notizen und Skripte k596 bis k604 in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}; Rundennotizen in
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/notes/research/v5_r07_tiefe_wand_kern}{\texttt{v5\_r07\_tiefe\_wand\_kern/}}.
 \bibitem{layerv5r08}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r08: der Fluss längs \(x_8\) mit Querimpuls und der Zweig der neutralen Form
-gegen die Lage der Generationen (H377, H378)}, 3. Dezember 2026 (erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+gegen die Lage der Generationen (H377, H378)}, 3. Dezember 2026 (veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Ergebnis-Notizen und Skripte k605 und k606 in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}; Rundennotizen in
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/notes/research/v5_r08_wandfluss_zweig}{\texttt{v5\_r08\_wandfluss\_zweig/}}.
 
 \bibitem{layerv5r09}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r09: der Kern als faire Hälfte unter der Zeitumkehr und die Nullmode des Vermittlers
-für den Viertelphasen-Operator (H379 bis H381)}, 3. Dezember 2026 (erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+für den Viertelphasen-Operator (H379 bis H381)}, 3. Dezember 2026 (veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (\texttt{zwei\_drittel\_h379/}, \texttt{kern\_hc\_halb\_h380/}, \texttt{w\_nullmode\_koframe\_h381/}) und OP5-Erkundungen in \texttt{analysis/}.
 \bibitem{layerv5r10}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r10: der Vermittler von \(W\), der Kompensator und das Vorzeichen von Z2 (H382 bis H392)}, 3. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r10\_w\_vermittler\_kompensator\_z2/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H382 bis H392).
 
 \bibitem{layerv5r11}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r11: der Strang \(W\) von den Sonden zum Erzeuger \(G\) (H393 bis H403), angehalten}, 3. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r11\_w\_strang\_angehalten/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H393 bis H403).
 
 \bibitem{layerv5r12}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r12: die Seed-Liste sinkt von 11 auf 9 strukturelle Setzungen (Erkundung, H404 bis H406)}, 3. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r12\_seed\_liste\_elf\_auf\_neun/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H404 bis H406 und Erkundung der Seed-Liste).
 
 \bibitem{layerv5r13}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r13: die Ladungsachse folgt aus der Uhr, CT-003 auf ein Bit verkleinert (H407 bis H411)}, 3. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r13\_ladungsachse\_uhr/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H407 bis H411).
 
 \bibitem{layerv5r14}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r14: ein überlichtschnelles Graviton ist ausgeschlossen, Baum und Rand \(b=0\) teilen einen Faktor (H412, H413)}, 4. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r14\_graviton\_baum\_rand/}, Ergebnis-Notizen in \texttt{gedankenexperiment\_proben\_2026\_11\_26/} (Ordner H412) und \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H413).
 
 \bibitem{layerv5r15}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r15: \(\hat N\) reell ist die Wahl des Trägers \(s\), Stromerhaltung gegen Zählregel, Bilanz der Seed-Tests (H414, H415)}, 4. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r15\_traeger\_kette/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H414 und H415).
 
 \bibitem{layerv5r16}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r16: Selbststabilisierung widerlegt, Seed-Landschaft, Seed als Anfangsbedingung (H416, H417)}, 4. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r16\_stabilitaet\_landschaft/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H416 und H417).
 
 \bibitem{layerv5r17}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r17: Vierte Richtung und vierter Bereich (H418, H419, H420)}, 4. Dezember 2026
-(erscheint mit Companion v5.10.0, \companiondoi; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
+(veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}; Basis davor v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{doi:10.5281/zenodo.24749833}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub};
 Rundennotizen in \texttt{notes/research/v5\_r17\_vierte\_richtung/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/} (Ordner H418, H419 und H420).
 
 \bibitem{layerv5r18}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r18: Datiertes Register des Modellstands und seiner Vorhersagen für die
-Version v5.10.0 (Stand 4. Dezember 2026)}, 4. Dezember 2026 (erscheint mit Companion v5.10.0, \companiondoi).
+Version v5.10.0 (Stand 4. Dezember 2026)}, 4. Dezember 2026 (veröffentlicht mit Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r18-register}). Kompakte Tabelle in
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/3a7e20b91d68a6d23a1f8c576600685f0db3bc87/notes/research/v5_r18_vorhersage_register_v5_10_0}{\texttt{v5\_r18\_vorhersage\_register\_v5\_10\_0/}}.
 
 \bibitem{layerv5r19}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r19: Vierter Bereich, Bit B2 und Energie-Leck M--T (H421 bis H440)}, 4. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/bea1a32472b33522b1ce32598f8b83c326dcf28b/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r19-b2-leak});
 Rundennotizen in \texttt{notes/research/v5\_r19\_b2\_leck/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r20}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r20: Leck M--T auf Spinor-Ebene, chirale Drehung, Masse als Sprungamplitude, Ladung und Dipol (H441 bis H445)}, 4. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/9e2f7c14f724ad2abd4f68987e67d615560674fd/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r20-leak-chiral});
 Rundennotizen in \texttt{notes/research/v5\_r20\_leck\_chiral/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r21}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r21: Reihenfolge der Re-Phasen, Prüfgleichung im Re-Sektor, Spannung \(\kappa\) aufgelöst, Bit B2 gestrichen (H446 bis H449)}, 5. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/5ef27bc1118867599a31547c6662d7d8ba419908/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r21-b2-order});
 Rundennotizen in \texttt{notes/research/v5\_r21\_b2\_reihenfolge/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r22}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r22: Ebene der \(\theta_{12}\)-Störung, Versatz-Lesart, Bit B1 gestrichen (H450 bis H451)}, 5. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/9f769d6a/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r22-plane-b1});
 Rundennotizen in \texttt{notes/research/v5\_r22\_ebene\_b1/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r23}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r23: Lesart C1, Klasse \(j\) ohne Z5, Z5 als Bit B4 (H452 bis H454)}, 5. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/2c9a65fa/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r23-copy-assignment-b4});
 Rundennotizen in \texttt{notes/research/v5\_r23\_zuordnung\_b4/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r24}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r24: Lesarten hinter B4, Sektor-Transport, S8 im Re-Sektor, Strom oder Feld, Bahn gegen Spiegel (H455 bis H459)}, 5. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/1f7fa765/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r24-b4-readings});
 Rundennotizen in \texttt{notes/research/v5\_r24\_b4\_lesarten/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r25}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r25: Relative Orientierung hinter B4, Drehrichtung in \(\psi\), Hand von \(G\), Kopplung, Energiezweig, Wörterbuch, positive Energie, Auswahlregel, Überlappenergie (H460 bis H467)}, 5. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/d9b92163/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r25-b4-orientation});
 Rundennotizen in \texttt{notes/research/v5\_r25\_b4\_orientierung/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r26}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r26: Die Setzung S9 nach der Streichung von B2, die Ein-Feld-Zeile H176, Berichtigungen zu H458 und zum Quadranten des Registers (H468, H469)}, 5. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/d61ccde0/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r26-s9-bridge});
 Rundennotizen in \texttt{notes/research/v5\_r26\_s9\_bruecke/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{layerv5r27}
 M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r27: Der S11-Zweig gegen B4, die Zählregel S2 als Gewicht in der Ebene \((1,J)\), die Regel \glqq nur der Kern\grqq{}, der Zeitpfeil und die Generationen (H470 bis H477)}, 5. Dezember 2026
-(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+(erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/10f79f8d/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r27-counting-weight-time});
 Rundennotizen in \texttt{notes/research/v5\_r27\_zaehlregel\_zeit/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
+
+\bibitem{layerv5r28}
+M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r28: Datiertes Register des Modellstands und seiner Vorhersagen für die
+Version v5.11.0 (Stand 5. Dezember 2026)}, 5. Dezember 2026 (erscheint mit Companion v5.11.0, \companiondoi; Basis davor v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830837}).
+\href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
+(Label \texttt{sec:v5-r28-register}). Kompakte Tabelle in
+\href{https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/notes/research/v5_r28_vorhersage_register_v5_11_0}{\texttt{v5\_r28\_vorhersage\_register\_v5\_11\_0/}}.
 
 \bibitem{branchsign}
 M.~Brendecke, \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/93819275b14eee577d273713c274fa01567161e9/notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245}{\(\mathbb Z_6=\mathbb Z_3\times\mathbb Z_2\) und das Zweigvorzeichen},

@@ -70,6 +70,24 @@
       "new_entries": [],
       "change": "Status change only: the sign bit is now the named setting S-A-hat (A-hat=+1, copy product along the kernel), set and read off after the fact; no value and no criterion changes.",
       "values_change": false
+    },
+    {
+      "id": "C-v5r26-quadrant",
+      "date": "2026-12-05",
+      "frozen_version": "v5.10.0",
+      "targets": ["v5-r18.3: delta_CP row 'sin delta < 0 (H125); together approximately 282 deg'", "register entry H125-sign-delta"],
+      "entries": ["H125-sign-delta"],
+      "reason": "error",
+      "source": "H469 (k699), v5-r26.2: the printed 282 deg is 360 deg minus 77.7 deg (arcsine quadrant with cos delta > 0); the model value of the one-field form is 257.71 deg (cos delta < 0)",
+      "status": "recorded in round v5-r26 (register v5.10.0 frozen and unchanged); entered in the register v5.11.0 (v5-r28.3, v5-r28.4)",
+      "change": "Wording of one prediction row: 'together with H176 about 258 deg (257.71 deg for the one-field form)' instead of 'about 282 deg'. sin delta < 0, refutation criterion and fixing date unchanged. The one-field form of H176 is a detached fit candidate (k373), not a position of the full model; its sign stays open without S9.",
+      "values_change": true,
+      "reason_text": "printing error of the quadrant, found while checking S9 (H469)",
+      "entered_in": "v5.11.0",
+      "new_entries": [],
+      "status_history": [
+        {"date": "2026-12-05", "status": "recorded in round v5-r26; enters the register of the next version"}
+      ]
     }
   ]
 }

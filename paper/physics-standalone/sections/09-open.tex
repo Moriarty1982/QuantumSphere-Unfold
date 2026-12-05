@@ -1,8 +1,8 @@
 % Section 9 (group D): open problems and testable statements.
-% Sources: Companion rounds v4.10.0-r05, r08, r18, r21, r28, r30, r31, r55, r56, r59, r60, r72--r86; layers v5-r02--v5-r04, v5-r06--v5-r27;
+% Sources: Companion rounds v4.10.0-r05, r08, r18, r21, r28, r30, r31, r55, r56, r59, r60, r72--r86; layers v5-r02--v5-r04, v5-r06--v5-r28;
 % wiki/Vorhersagen-und-Tests.md, wiki/Offene-Probleme.md, wiki/Gesamtbild.md.
 % The open single tests are folded into the dated table of Section 9.3 (changes by version: Appendix C, sections/C-changes.tex);
-% deciding data, refutation criteria and deadlines stay in the advance notes and in the Companion registers r75, r80 (with addendum r81.8), r85 (with addendum r86.14), v5-r05 and v5-r18.
+% deciding data, refutation criteria and deadlines stay in the advance notes and in the Companion registers r75, r80 (with addendum r81.8), r85 (with addendum r86.14), v5-r05, v5-r18 and v5-r28.
 \section{Open problems and testable statements}
 \label{sec:open}
 
@@ -102,7 +102,7 @@ C6/T2, no global photon-clock theorem (wording of \rnd{r72}) and no global all-r
 Each prediction of the Companion is fixed in a pre-registration note (hypothesis, data, decision criterion) committed before the decisive
 data exist; a value counts as tested only with a measurement after the stated cutoff. The open tests are collected in
 Table~\ref{tab:open-predictions}, which gives value, source and inputs. Deciding data, refutation criteria and deadlines
-are those of the advance notes, collected in the registers \rnd{r75}, \rnd{r80} (with \rnd{r81}.8), \rnd{r85} (with \rnd{r86}.14), \rnd{v5-r05} and \rnd{v5-r18}. The older single tests that stay open are H2 (ordering
+are those of the advance notes, collected in the registers \rnd{r75}, \rnd{r80} (with \rnd{r81}.8), \rnd{r85} (with \rnd{r86}.14), \rnd{v5-r05}, \rnd{v5-r18} and \rnd{v5-r28}. The older single tests that stay open are H2 (ordering
 and $\sum m_\nu$, \rnd{r18}), H9 ($\sin^2\theta_{12}=0.3086$, JUNO), H15 ($m_W$, first world average after 21.10.2026), H42 and H46
 ($\theta_{23}$, \rnd{r08}), H96 ($\Omega_m$, DESI DR3 or Euclid), H100 (three values of $R$ for the next NuFIT version, \rnd{r12}), H102
 ($m_\tau$, \rnd{r28}), H112 (the same number in $\sin^2\theta_{12}\cos^2\theta_{13}$ and $\Omega_m$, deadline 2029) and H125
@@ -127,7 +127,7 @@ H125 is a separate sign test through 31~December 2035 and is refuted when $\sin\
 excluded at at least $3\sigma$. These criteria reproduce the corresponding register rows and inherit their premises.
 
 \Open\ \textbf{No blind prediction of the Companion has so far been confirmed against measurement data.} The confirmed tests without the mark
-``not blind'' all check inner mathematics (\rnd{r05}, r05.2), and no later test, up to \rnd{r86} and layer \rnd{v5-r17}, has changed this.
+``not blind'' all check inner mathematics (\rnd{r05}, r05.2), and no later test, up to \rnd{r86} and layer \rnd{v5-r27}, has changed this.
 
 \subsection{What the predictions depend on}
 \label{sec:open-map}
@@ -170,21 +170,28 @@ variants are compatible (H102 instead of Koide $14.1$, $p=0.08$; Planck instead 
 postulate against $\tfrac12\ln3$: $\Delta\chi^2=+0.43$ in the core set (undecided), clearly for $\tfrac12\ln3$ only with H102 ($\Delta\chi^2=-4.2$), as in
 k527. Most rows were fixed with known data, so the number summarises the present situation; the tests remain the criteria fixed per row.
 
-\subsection{Predictions of this version (as of 4 December 2026)}
+\subsection{Predictions of this version (as of 5 December 2026)}
 \label{sec:open-predictions}
 
-Version 1.6.0 of the article states the model of Companion v5.10.0 (\cite{QSC}; \href{https://doi.org/10.5281/zenodo.24830837}{\nolinkurl{doi:10.5281/zenodo.24830837}}; predecessor v5.9.0,
-\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833}), as of 4~December 2026; the German preprint 0.9.0
+Version 1.7.0 of the article states the model of Companion v5.11.0 (\cite{QSC}; Version DOI to be reserved; predecessor v5.10.0,
+\href{https://doi.org/10.5281/zenodo.24830837}{10.5281/zenodo.24830837}), as of 5~December 2026; the German preprint 0.10.0
 \cite{QS-preprint-de} records the same register. The full dated register, with deciding experiments, deadlines and refutation criteria, is
-layer \rnd{v5-r18} of the Companion, which is authoritative. It succeeds the register of v5.9.0 (\rnd{v5-r05}) and
-carries all $27$ prediction rows of it over unchanged: no row is added or withdrawn and no value moves; the binding wording of each row stays
-that of \rnd{r80}.3 and \rnd{r81}.8. No measurement published after 2~December 2026 is used. Only descriptions of inputs change, each
-with its reason (Appendix~\ref{sec:changes-160}). The mass ordering is no separate choice: it follows from $K=\tfrac23$, the size of
+layer \rnd{v5-r28} of the Companion (machine-readable form \nolinkurl{qam/recipes/data/register_v5_11_0.json}), which is authoritative. It succeeds the register of v5.10.0 (\rnd{v5-r18}) and
+carries $26$ of its $27$ prediction rows over unchanged: no row is added or withdrawn and no value moves; all dependency rows are unchanged; the binding wording of each row stays
+that of \rnd{r80}.3 and \rnd{r81}.8. \emph{One row changes in its printed text, reason: error.} The row H125 (sign of $\sin\delta_{\rm CP}$) printed ``together with H176 about $282^\circ$''; that number
+is the arcsine quadrant $360^\circ-77.7^\circ$ with $\cos\delta>0$ and no model number. The model value of the one-field form of H176 is $257.71^\circ$ ($\cos\delta<0$), so the row now reads
+``about $258^\circ$''; the sign criterion ($\sin\delta<0$, refuted when $\sin\delta\le0$ is excluded at $3\sigma$ or more), the fixing date and the deadline of H125 are unchanged (found in layer \rnd{v5-r26}, H469). The register of v5.10.0 stays visible and is the test for measurements
+published between 4~December 2026 and the publication of v5.11.0. Otherwise only descriptions of inputs change, each
+with its reason (Appendix~\ref{sec:changes-170}), all \emph{progress of the model}, none of them moves a value. The mass ordering is no separate choice: it follows from $K=\tfrac23$, the size of
 $\varphi_\ell$, the trees with a common offset and $\hat N$ real (H357), and holds on both sides of the offset and after a swap of the sectors.
-$K=\tfrac23$ follows exactly from the equal standing of the frames and one set sign, the value no longer fitted (H386). The sign of
-$\delta_{\rm CP}$ was the bit B2 of the seed list, independent of the position bit S$\hat A$ (only the joint change of $\delta$ and the branch is
-equivalent, H419; B2 is the position mirror with conjugation, $R\circ K$, and is measured by the sign of $\sin\delta_{\rm CP}$, H428, H430, H434; layer \rnd{v5-r19}); since layer \rnd{v5-r21} B2 is struck from the seed list as a consequence of S6, S8 and the assignment copy $\leftrightarrow$ edge (H263) with the check equation in the $\mathrm{Re}$ sector and reading C1 (H446--H449; $\sin\delta_{\rm CP}=-0.980$ is a consequence, checked backwards, not blind; no row moves; the last bit B1, the plane of the $\theta_{12}$ perturbation, is struck in layer \rnd{v5-r22}, H450, H451; the strikes rest on the choice $t=0$ of the assignment generation $\to$ copy, carried since \rnd{v5-r23} as the bit B4, solved back and not derived, and the orbit exclusion of $g^{-1}$ rests on the hand of $G$ in $\psi$ and on B4, H455--H459; B4 is in substance the choice of a relative $S_3$ element of the assignment generation $\to$ copy, which none of the tests H460--H467 of \rnd{v5-r25} fixes from the stock; the sign of $\delta_{\rm CP}$ follows from S6, S8 and B4 without S9, which since \rnd{v5-r26} is struck from the seed list as a double count to B4 and kept as a bridge statement to the quark side, H468; the number about $282^\circ$ in the H176 part of the row $\delta_{\rm CP}$ above is the arcsine quadrant $360^\circ-77.7^\circ$, no model number, the model value of the one-field form is $257.71^\circ$ and the row is no state of the full model, H469), and no damping with a sign fixed by the stock selects it (H416). The counting postulate is unchanged as a postulate;
-its Casimir area is the modulus of $\tfrac12+(j+\tfrac12)J$ (H360), the weight $2$ counts the two harmonic modes of the $2$-dimensional kern (H474), Casimir means weight $w=0$ of the kern modes and ``only the kern the side $(1+J)/2$ of the lightlike edge, both still set (H471, H476; \rnd{v5-r27}), and conservation of the current on splitting (S10) is compatible with it only at $m=0$ (H415).
+$K=\tfrac23$ follows exactly from the equal standing of the frames and one set sign, the value no longer fitted (H386); in the plane $(1,J)$ of the counting weight it reads
+$K=\tfrac23-N/(3a^2)$ with $N$ the Minkowski norm, so $K=\tfrac23$ exactly when the $\sqrt m$ vector is lightlike, a rewriting without a new derivation, and a kern fraction with two different weights stays below $\tfrac23$ (H471, H472). The sign of
+$\delta_{\rm CP}$ in the full mixing model was in the register of v5.10.0 the bit B2 of the seed list. B2 is struck by decision of the author of 5~December 2026 (H446--H449): the sign follows from S6, S8 and
+the bit B4 (the assignment generation $\to$ copy, $t\in\mathbb Z_3$, which is in substance the choice of a relative $S_3$ element and which no stock rule fixes, H452--H467), with $\sin\delta_{\rm CP}=-0.97989$ ($258.49^\circ$; H468).
+This is \emph{derived} only under S6, S8 and B4, \emph{backward checked, not blind} (B4 and $t=0$ are solved back from the data window, not derived), and it is a consequence of settings that are already in the register, not a new prediction. The setting S1 of H125 is kept as a bridge statement to the quark side and is no longer a seed-list entry
+(S9 struck, decision of the author of 5~December 2026; H468). The row of the one-field form (H176) is a detached fit candidate, not a position of the full model, and its sign stays open without S9 (H469). No damping with a sign fixed by the stock selects the bits (H416). The branch role of $\hat N$ real (S11) is not the relative orientation of B4 (H470).
+The counting postulate is unchanged as a postulate;
+its Casimir area is the modulus of $\tfrac12+(j+\tfrac12)J$ (H360); Casimir and smooth area are one conformal weight $w$ of the kern modes (representation holds, derivation refuted, H471); the weight $2$ counts the two harmonic modes of the $2$-dimensional kern (H474); ``only the kern counts'' and the side $(1+J)/2$ of the lightlike edge stay set (H475, H476); time does not force $d=4$ (H473), and generations and time steps have no natural bijection (H477); and conservation of the current on splitting (S10) is compatible with it only at $m=0$ (H415).
 The last column says what each value rests on:
 \emph{derived} means computed from the stated inputs, \emph{set} a postulate or a setting, \emph{measured} a measured input or a fitted scale,
 \emph{post hoc} found after the data were known. Common to the lepton rows: the Brannen form \eqref{eq:B-brannen-sector} is set,
@@ -193,7 +200,7 @@ and no closed phase sum fixes it, \rnd{r82}), the branch sign follows from $\sqr
 and $\mu_e$, $\mu_\nu$ are fitted. Common to the rows with $\bsym$: $\bsym=0.5494056410$ is computed from the counting postulate of \rnd{r67},
 not derived. The sign bit S$\hat A$ of the copy-model rows is a setting, equivalent to position (N) of the generations, for which no reason was
 found (\rnd{r82}.15, \rnd{r84}); the fourth complement direction exists exactly in that position and is a label for the setting, not a reason (H418), and no damping selects it (H416); that the generation directions are orthonormal follows numerically from the test equation (\rnd{r84}.1); the axis
-of Convention~F is fixed by convention and moves no number (\rnd{r83}.3). The charge axis $e_8$ follows from charge conservation under the time evolution (S6; H409, H410) and is used by no row. The seed list of what the model must set jointly (six numbers, one bit (B4), eight structural settings after \rnd{v5-r26} and \rnd{v5-r27}, nine after \rnd{v5-r23} to \rnd{v5-r25}; seven numbers and no bit after \rnd{v5-r22}, one bit after \rnd{v5-r21}, two bits before) is a bookkeeping device, not a register.
+of Convention~F is fixed by convention and moves no number (\rnd{r83}.3). The charge axis $e_8$ follows from charge conservation under the time evolution (S6; H409, H410) and is used by no row. The seed list of what the model must set jointly (six numbers, one bit (B4) and eight structural settings in this register; seven numbers, two bits and nine structural settings in the register of v5.10.0, the difference being B2 and B1 struck, Z5 moved to the bits as B4 and S9 struck, decisions of the author of 5~December 2026) is a bookkeeping device, not a register.
 
 \begin{table}[htp]
 \centering
@@ -208,17 +215,17 @@ $\sum m_\nu$ & $59.30\pm0.24$\,meV & H227; \rnd{r73} & derived; $\varphi_\ell$ m
 $m_1$, $m_2$, $m_3$ & $0.379$, $8.81$, $50.11$\,meV & H227 & as for $\sum m_\nu$\\
 $m_\beta$; $m_{\beta\beta}$ & $8.87$\,meV; $1.3$ to $4.0$\,meV (Majorana phases free) & H227 & as for $\sum m_\nu$; mixing data measured\\
 $R=\Delta m^2_{21}/\Delta m^2_{31}$ & A $0.030839$ (not blind); B $0.030087$; C $0.030375$ & H99, H100 & A derived from $\varphi_\ell$ with H99 and form set; B, C other readings\\
-$\sin^2\theta_{12}$ & copy model $0.30405$; minimal $0.3195$ ($K_2$ alone; $0.3198$ with strength $\tan\varphi_\ell$); $0.3086$ (H9); $0.3019$ (H176) & H261, H263; H246; H9; H176 & copy model: Z01 and dictionary, ``copy $=$ generation'', share $\tfrac23$ set, sign bit set (S$\hat A$ $\Leftrightarrow$ position (N), labelled by the fourth complement direction, no reason found, no damping selects it; read off the data), not blind; minimal: tree and $K_2$ set; H9: $\bsym^2$ (postulate), post hoc; H176 fitted direction\\
+$\sin^2\theta_{12}$ & copy model $0.30405$; minimal $0.3195$ ($K_2$ alone; $0.3198$ with strength $\tan\varphi_\ell$); $0.3086$ (H9); $0.3019$ (H176) & H261, H263; H246; H9; H176 & copy model: Z01 and dictionary, ``copy $=$ generation'', share $\tfrac23$ set, sign bit set (S$\hat A$ $\Leftrightarrow$ position (N), labelled by the fourth complement direction; unchanged setting S4, the assignment generation $\to$ copy is the bit B4 (H452--H467); no reason found, no damping selects it; read off the data), not blind; minimal: tree and $K_2$ set; H9: $\bsym^2$ (postulate), post hoc; H176 fitted direction\\
 $\sin^2\theta_{13}$ & copy model $0.02180$ (a prediction); $0.0223$ (H176); $0.0216$ (H207) & H261; H176; H207 & as above; $\theta_{13}$ an output of the share $\tfrac23$, not an input; H207 partly not blind\\
 $\sin^2\theta_{23}$ & copy model $0.49449$; $0.4954$ (H176); $0.4945$ (H207); $\le0.54$ (H42); $[0.49,0.50]$ (H46) & H261; H176, H207; H42, H46 & set readouts; $\bsym$ from the postulate (H46)\\
-$\delta_{\rm CP}$ & copy model $|\delta|=101.5^\circ$, sign not fixed (with H125 about $258.5^\circ$); H176 $|\sin\delta|\approx0.977$, with H125 about $282^\circ$; $\sin\delta<0$ (H125) & H261, H268; H176; H125 & the sign of $\delta$ is not fixed by the model (bit B2, independent of the position bit; no damping selects it, H416, H419); both branches give the same modulus rows (H324); relative to the time direction of its own branch $\sin\delta<0$ ($258.5^\circ$) under three settings (H325; prior odds $\tfrac12$); H125 rests on S1, the same-side setting and the Dixon dictionary, which excludes the copy dictionary (H342)\\
+$\delta_{\rm CP}$ & copy model $|\delta|=101.5^\circ$, sign not fixed by the register (with H125 about $258.5^\circ$); H176 $|\sin\delta|\approx0.977$, with H125 about $258^\circ$ ($257.71^\circ$ for the one-field form; the $282^\circ$ printed before was an error); $\sin\delta<0$ (H125) & H261, H268; H176; H125 & in the full model the sign follows from S6, S8 and B4 ($\sin\delta_{\rm CP}=-0.97989$, $258.49^\circ$; H468), backward checked, not blind; B2 struck; the one-field row H176 is a detached fit candidate (k373), not a position of the full model (H469); both branches give the same modulus rows (H324); relative to the time direction of its own branch $\sin\delta<0$ ($258.5^\circ$) under three settings (H325; prior odds $\tfrac12$); H125 rests on S1 (a bridge statement to the quark side), the same-side setting and the Dixon dictionary, which excludes the copy dictionary (H342)\\
 $\Omega_m$ (flat $\Lambda$CDM) & $\bsym^2=0.30185$ & H96 & $\bsym$ from the postulate; $\Omega_M=\bsym^2$ set, today only (way-out (a)); a running $\bsym$ not adopted (H323)\\
 $m_W$ & $80.3615\pm0.0018$\,GeV & H15 & $\gamma_L$ (mutual Lorentz factor of M and $\bar{\mathrm M}$) from the postulate; $\cot\theta_W=\gamma_L$ set, post hoc; $m_Z$ measured\\
-$m_\tau$ & $1776.969$\,MeV (Koide; not blind); alternative $1777.134$\,MeV & H227; H102 & $K=\tfrac23$ postulate, fixed as a reading under the swap $X$ (H317, H322), exact from the equal standing of the frames and one set sign, not adjusted (H386); $m_e$, $m_\mu$ measured; the alternative post hoc\\
+$m_\tau$ & $1776.969$\,MeV (Koide; not blind); alternative $1777.134$\,MeV & H227; H102 & $K=\tfrac23$ postulate, fixed as a reading under the swap $X$ (H317, H322), exact from the equal standing of the frames and one set sign, not adjusted (H386), lightlike in the plane $(1,J)$ (rewriting, H471, H472); $m_e$, $m_\mu$ measured; the alternative post hoc\\
 \bottomrule
 \end{tabularx}
-\caption{Predictions of version 1.6.0, as of 4 December 2026 (Companion v5.10.0, register \rnd{v5-r18}; rows and values those of \rnd{r80} with
-\rnd{r81}.8, unchanged in \rnd{r85} with \rnd{r86}.14 and in \rnd{v5-r05}; H112 and H105 as in the text). The rows are not independent: H15, H46 and H96 share the counting core; H9, H96 and H112 share
+\caption{Predictions of version 1.7.0, as of 5 December 2026 (Companion v5.11.0, register \rnd{v5-r28}; rows and values those of \rnd{r80} with
+\rnd{r81}.8, unchanged in \rnd{r85} with \rnd{r86}.14, in \rnd{v5-r05} and in \rnd{v5-r18}, except the printed quadrant of the row $\delta_{\rm CP}$; H112 and H105 as in the text). The rows are not independent: H15, H46 and H96 share the counting core; H9, H96 and H112 share
 $\bsym^2$; the readings of each angle exclude one another (the minimal and the copy-model value of $\theta_{12}$ are two points of one family,
 $a=0$ and $a=-31.13^\circ$); the copy-model values come from one computation (variant V1 of H261), are not blind and count only against data
 published after version 1.3.0 (Companion v5.7.0).}
@@ -243,18 +250,21 @@ in tension with $p=0.017$; decided anew when one of the uncertainties is halved,
 Recorded in \rnd{v5-r18}, and likewise not registered: the values solved back from the data in H347 and the parameters tuned backwards in H358 (backward determined, not derived;
 Section~\ref{sec:beta-data-higgs}); the seed landscape of H417 (85 worlds from eight discrete choices, 72 able to carry matter, no measure over the landscape, hence no prediction);
 and the result that the massless graviton is fixed under all maps of the frames and that a superluminal graviton is excluded by GW170817 (H412; no prediction beyond general relativity).
-H125 is not adjusted. This version brings no new prediction and withdraws none.
+Recorded in \rnd{v5-r28}, and likewise not registered: the sign of $\delta_{\rm CP}$ in the full model from S6, S8 and B4 without S9 ($\sin\delta_{\rm CP}=-0.97989$, $258.49^\circ$; a consequence of settings already in the register, backward checked, not blind; H468); the one-field row H176 as a detached fit candidate with quadrant $257.71^\circ$ (H469); and the explorations of \rnd{v5-r19} and \rnd{v5-r20} on the fourth region and the energy leak between M and T, which give no scale and no value (H421--H445).
+H125 is not adjusted. This version brings no new prediction and withdraws none; its one correction (the quadrant of H125, error) moves no value used by a test.
 
-\paragraph{Earlier registers.} Version 1.5.0 of 2~December 2026 (\href{https://doi.org/10.5281/zenodo.24749857}{10.5281/zenodo.24749857};
+\paragraph{Earlier registers.} Version 1.6.0 of 4~December 2026 (\href{https://doi.org/10.5281/zenodo.24830839}{10.5281/zenodo.24830839};
+Companion v5.10.0, \href{https://doi.org/10.5281/zenodo.24830837}{10.5281/zenodo.24830837}, register \rnd{v5-r18}), version 1.5.0 of 2~December 2026 (\href{https://doi.org/10.5281/zenodo.24749857}{10.5281/zenodo.24749857};
 Companion v5.9.0, \href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833}, register \rnd{v5-r05}), version 1.4.0 of 30~November 2026 (\href{https://doi.org/10.5281/zenodo.24685199}{10.5281/zenodo.24685199};
 Companion v5.8.0, \href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.24685167}, register \rnd{r85} with \rnd{r86}.14), version 1.3.0 of 29~November 2026 (\href{https://doi.org/10.5281/zenodo.24648450}{10.5281/zenodo.24648450};
 Companion v5.7.0, register \rnd{r80} with \rnd{r81}.8) and version 1.2.0 of 28~November 2026
 (\href{https://doi.org/10.5281/zenodo.24632621}{10.5281/zenodo.24632621}; Companion v5.6.0, register \rnd{r75}) stay visible under their DOIs;
-their tables are reproduced as printed in Appendices~\ref{sec:changes-register150}, \ref{sec:changes-register140}, \ref{sec:changes-register130}
-and~\ref{sec:changes-register120}. For measurements published before this version the register of 1.5.0 remains the test, before
+their tables are reproduced as printed in Appendices~\ref{sec:changes-register160}, \ref{sec:changes-register150}, \ref{sec:changes-register140}, \ref{sec:changes-register130}
+and~\ref{sec:changes-register120}. For measurements published before this version the register of 1.6.0 remains the test, before
+4~December 2026 that of 1.5.0, before
 2~December 2026 that of 1.4.0, before 30~November 2026 that of 1.3.0 and before 29~November 2026 that of 1.2.0; since no value changed, a measurement published between versions
-1.3.0 and 1.6.0 tests the same numbers under the older version. The changes, each with its reason, are listed in
-Appendices~\ref{sec:changes-160}, \ref{sec:changes-150}, \ref{sec:changes-140} and~\ref{sec:changes-130}. No row changes after a new measurement.
+1.3.0 and 1.7.0 tests the same numbers under the older version (the quadrant printed for H125 up to 1.6.0 is corrected, not a value used by a test). The changes, each with its reason, are listed in
+Appendices~\ref{sec:changes-170}, \ref{sec:changes-160}, \ref{sec:changes-150}, \ref{sec:changes-140} and~\ref{sec:changes-130}. No row changes after a new measurement.
 
 \paragraph{Version rule.} By a standing rule of the author (28 November 2026; \rnd{r75}.1) every public version records its predictions with
 date and DOI. The numbers are not readjusted after a new measurement; a correction appears only in a later version with its reason (progress
