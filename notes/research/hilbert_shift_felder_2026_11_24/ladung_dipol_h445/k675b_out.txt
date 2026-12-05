@@ -1,0 +1,45 @@
+(* k675b_out.txt: Ausgabe der Wolfram-Gegenprobe k675b_gegenprobe.wl.  NICHT wortgetreu kopiert: aus den Rueckgaben des WolframLanguageEvaluator
+   uebertragen (Print-Zeilen, gekuerzt: Formatierungsreste/MatrixForm-Layout weggelassen).  Bloecke einzeln ausgefuehrt.
+   Warnungen: Symbol::undefined2 (nur Schattenwarnung fuer X, Y, T, S ... im MCP-Evaluator, ohne Folgen); General::messages.
+   Ein erster Block 2 (volle 16x16-symbolische Rechnung mit theta, phi) lief in das 60-s-Limit und lieferte nichts; er wurde durch Block 2A (rationale Richtung)
+   und Block 2B (Spinraum 4x4, symbolisch) ersetzt.  Ein erster Lauf von 2B ohne Flatten (Dot::dotsh) war fehlerhaft; Ausgabe unten aus dem korrigierten Lauf.
+   Block 2A: N::meprec bei der 40-stelligen Differenz (Praezisionsgrenze) -> Ergebnis 0 mit Praezision, kein Befund. *)
+
+--- Block 1 ---
+[1,H]=True
+[X(x)s_l,H]=0: True
+{Y(x)s_l,H}=0: True
+[Y(x)s_1,H]= {{0,-2 I mm,0,0},{-2 I mm,0,0,0},{0,0,0,2 I mm},{0,0,2 I mm,0}}
+Dirac: {0, 0, 0, 0}
+Gordon mu=0 Residuum: 0
+Gordon mu=1 Residuum: 0
+Gordon mu=2 Residuum: 0
+Gordon mu=3 Residuum: 0
+Tensorteil_1 - (rot M + d_t P): 0
+Tensorteil_2 - (rot M + d_t P): 0
+Tensorteil_3 - (rot M + d_t P): 0
+mu=0: Tensorteil + div P: 0
+g0.sm[i,0] = Y(x)s_i: True
+
+--- Block 2A (rationale Richtung n=(1/3,2/3,2/3), m1=1, m2=5/2, A=1/100) ---
+Spinmittel Tr(Heff)/4 = 3/35000 ; Formel 3 A^2/(m1+m2) = 3/35000
+Normen ||P W P_{+-}||, ||P W P_{-+}||, ||P W P_{--}||: 0, 0, Sqrt[3/2]/25
+Eigenwerte S(n): {4, -2, -2, 0}
+max |exakt - analytisch| (16 Eigenwerte, 40 Stellen): 0. x 10^-88 (mit N::meprec-Warnung)
+
+--- Block 2B (Spinraum symbolisch, Kugelmittel) ---
+Tr S = 0, Tr S^2/4 = 6      [Zeile aus dem ersten (fehlerhaften) Lauf; Werte sonst unveraendert]
+Singulett: <S>(z)=0  Kugelmittel <S> = 0  Kugelmittel <S^2> = 0
+uu: <S>(z)=-2  Kugelmittel <S> = 0  Kugelmittel <S^2> = 8
+T0: <S>(z)=4  Kugelmittel <S> = 0  Kugelmittel <S^2> = 8
+dd: <S>(z)=-2  Kugelmittel <S> = 0  Kugelmittel <S^2> = 8
+Eigenwerte S^2 bei z: {16, 4, 4, 0}; S.Singulett = {0, 0, 0, 0}
+
+--- Block 3 (T4) ---
+r*^3 (s=4) = alpha/(m1 m2 (m1+m2)): 1000000/(137035999 a b (a+b))   [alpha = 1/137035999 * 10^6 im Skript, d.h. 1/137.035999]
+Loesung A s = m1+m2: rr -> Root[-alpha + (a^2 b + a b^2) #1^3 &, 1]
+e: lam_C=386.15927 fm, alpha/(2m)=1.4089702, alpha/m=2.8179403, r*(s=4)=59.449048, r*(s=Sqrt[6])=50.483577, r*/lamC=0.15394956
+mu: lam_C=1.8675943 fm, alpha/(2m)=0.0068142471, alpha/m=0.013628494, r*(s=4)=0.28751532, r*(s=Sqrt[6])=0.24415532, r*/lamC=0.15394956
+tau: lam_C=0.11105376 fm, alpha/(2m)=0.00040519921, alpha/m=0.00081039843, r*(s=4)=0.017096677, r*(s=Sqrt[6])=0.014518338, r*/lamC=0.15394956
+2^(-1/3) al^(1/3) = 0.15394956; 2^(-1/3) al^(-2/3) = 21.096631; 2^(2/3) al^(-2/3) = 42.193263
+Reihe a+Sqrt[M^2+a^2]-M: (-M + Sqrt[M^2]) + a + a^2/(2 Sqrt[M^2]) - a^4/(8 M^2 Sqrt[M^2]) + O[a]^5

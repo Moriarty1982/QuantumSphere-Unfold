@@ -1,0 +1,119 @@
+======================================================================================================================================================
+H462 (k692)  Folgt Kopplung W != 0 zwischen Re- und Im-Sektor aus dem Bestand?  Teile A-D gemaess Vorab_H462.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 13 s; (N)-Tripel 1344; kanonisch (e1,e2,e4); delta_I = pi/12 = 0.261799; Z01-Lesart delta_Re = (pi/6 - x)/2 = 0.242011 (x = phi = 0.0395773407).
+Bezeichnung wie H461: eps = Drehsinn der Phase an den Richtungen; sigma_rel = eps_R*eps_I; Bezug eps_I = +1 (H293), also sigma_rel = eps_R (Re: Reihenfolge g = +1, g^-1 = -1).
+
+======================================================================================================================================================
+Z  Aufbau-Kontrollen (H461): |W[G]| = 3/2 gegen 0, W = -(i/2) sum <R_m, I_m> (G wirkt auf den Richtungen als Phase -i/2), S_K
+======================================================================================================================================================
+  (eps_R,eps_I)=(+1,+1) sigma_rel +1: W[G] = +0.000000-1.500000j (|W| 1.500000); -(i/2) sum <R_m,I_m> = +0.000000-1.500000j; Differenz 6.9e-17
+  (eps_R,eps_I)=(-1,-1) sigma_rel +1: W[G] = +0.000000-1.500000j (|W| 1.500000); -(i/2) sum <R_m,I_m> = +0.000000-1.500000j; Differenz 6.9e-17
+  (eps_R,eps_I)=(+1,-1) sigma_rel -1: W[G] = -0.000000-0.000000j (|W| 0.000000); -(i/2) sum <R_m,I_m> = -0.000000-0.000000j; Differenz 0.0e+00
+  (eps_R,eps_I)=(-1,+1) sigma_rel -1: W[G] = +0.000000-0.000000j (|W| 0.000000); -(i/2) sum <R_m,I_m> = +0.000000-0.000000j; Differenz 6.2e-17
+  Z2  W[G] = -(i/2) sum_m <R_m, I_m> (hermitesches Skalarprodukt der Feld-Dreiergruppen): max Abweichung 2.2e-16 ueber 64512 Zeilen (1344 Tripel x 2 (dI,dR) x s_Re x j x 4 Kombinationen).
+  Folge: |W| = (1/2)|sum_m <R_m, I_m>|; die Hand G geht nur als feste Phase -i/2 ein; die Kopplung ist das Skalarprodukt zweier Z3-Phasentripel (Orthogonalitaet der Z3-Charaktere): 3 bei gleichem, 0 bei verschiedenem Drehsinn.
+
+======================================================================================================================================================
+A  Wert je Kandidat bei sigma_rel = +1 / -1
+======================================================================================================================================================
+C1  Energie, Form wie H440: H = -Gamma (X1 + X2) + J Z1 Z2, E0 = -sqrt(J^2 + 4 Gamma^2) (Gamma = 1 gesetzt, nur Ordnung zaehlt); J aus W: Formen F1 |W[G]|, F2 Re W[G], F3 Im W[G], F4 ov = sum_m R_m . I_m (reelles Skalarprodukt, H440 W = 4 p1.p2 + ...)
+    kanonisch, physikalische Z01-Zeile (eps_I = +1, s_Re = +1, delta_I = pi/12, delta_Re = (pi/6-x)/2), alle j:
+      eps_R | sigma_rel | j | W[G]                     | |W|      | Re W      | Im W      | ov        | E0(F1) = -sqrt(|W|^2+4) | Mischung (k664 rows: s_b, Rolle)
+      +1    | +1        | 0 | -0.02968-1.49971j         | 1.50000 | -0.02968 | -1.49971 | +2.99941 | -2.500000              | s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+      +1    | +1        | 1 | -1.28394+0.77556j         | 1.50000 | -1.28394 | +0.77556 | -1.55112 | -2.500000              | keins
+      +1    | +1        | 2 | +1.31362+0.72415j         | 1.50000 | +1.31362 | +0.72415 | -1.44830 | -2.500000              | s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+      -1    | -1        | 0 | +0.00000-0.00000j         | 0.00000 | +0.00000 | -0.00000 | +0.00000 | -2.000000              | keins
+      -1    | -1        | 1 | -0.00000-0.00000j         | 0.00000 | -0.00000 | -0.00000 | +0.00000 | -2.000000              | s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+      -1    | -1        | 2 | +0.00000+0.00000j         | 0.00000 | +0.00000 | +0.00000 | -0.00000 | -2.000000              | s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+    alle Zeilen sigma_rel = +1 (32256): F1 |W|: |J| min 1.500000, max 1.500000, Anteil J = 0 0.000; F2 ReW: |J| min 0.000000, max 1.500000, Anteil J = 0 0.083; F3 ImW: |J| min 0.000000, max 1.500000, Anteil J = 0 0.083; F4 ov: |J| min 0.000000, max 3.000000, Anteil J = 0 0.083
+    alle Zeilen sigma_rel = -1 (32256): F1 |W|: |J| min 0.000000, max 0.000000, Anteil J = 0 1.000; F2 ReW: |J| min 0.000000, max 0.000000, Anteil J = 0 1.000; F3 ImW: |J| min 0.000000, max 0.000000, Anteil J = 0 1.000; F4 ov: |J| min 0.000000, max 0.000000, Anteil J = 0 1.000
+    F1 |W|: E0(sigma_rel=+1) - E0(sigma_rel=-1 = -2): min -0.500000, max -0.500000 (alle <= 0: True); E0(-1) = -2.000000..-2.000000; Anteil der +1-Zeilen mit E0 strikt tiefer 1.000
+    F2 ReW: E0(sigma_rel=+1) - E0(sigma_rel=-1 = -2): min -0.500000, max +0.000000 (alle <= 0: True); E0(-1) = -2.000000..-2.000000; Anteil der +1-Zeilen mit E0 strikt tiefer 0.917
+    F3 ImW: E0(sigma_rel=+1) - E0(sigma_rel=-1 = -2): min -0.500000, max +0.000000 (alle <= 0: True); E0(-1) = -2.000000..-2.000000; Anteil der +1-Zeilen mit E0 strikt tiefer 0.917
+    F4 ov: E0(sigma_rel=+1) - E0(sigma_rel=-1 = -2): min -1.605551, max +0.000000 (alle <= 0: True); E0(-1) = -2.000000..-2.000000; Anteil der +1-Zeilen mit E0 strikt tiefer 0.917
+    Aussage C1(Ground): fuer jede Form ist E0(sigma_rel=-1) = -2 Gamma (J = 0 exakt), E0(+1) <= -2 Gamma: das Energieminimum waehlt nie sigma_rel = -1; strikt tiefer ist +1 nur dort, wo J != 0 (Form F1: immer, F2/F3/F4: nicht fuer jede Phase).
+    Gegenstueck H443 (Zweig positiver Energie): Block [[M + sx, -sx], [-sx, -M + sx]], E_pm = sx +- sqrt(M^2 + s^2 x^2); spingemittelt (s = sigma1.sigma2, Mittel 0) Verschiebung des positiven Zweigs +s^2x^2/(2M) > 0 (abstossend).
+      M = 1.0, x = J = 0.0: E_+(sx=0-Anteil) = sqrt(M^2+J^2) = 1.000000 (Verschiebung +0.000000); E_- = -sqrt(M^2+J^2) = -1.000000; H440-Grundenergie -sqrt(J^2+4) = -2.000000
+      M = 1.0, x = J = 1.5: E_+(sx=0-Anteil) = sqrt(M^2+J^2) = 1.802776 (Verschiebung +0.802776); E_- = -sqrt(M^2+J^2) = -1.802776; H440-Grundenergie -sqrt(J^2+4) = -2.500000
+      M = 1.0, x = J = 3.0: E_+(sx=0-Anteil) = sqrt(M^2+J^2) = 3.162278 (Verschiebung +2.162278); E_- = -sqrt(M^2+J^2) = -3.162278; H440-Grundenergie -sqrt(J^2+4) = -3.605551
+    => Die Richtung der Energie haengt vom Zweig ab: Grundzustand des ganzen Spektrums (negativer Zweig/Sprungform H440) senkt sich mit |J|; der Zweig positiver Energie (H443) hebt sich mit |J|, J = 0 ist dort das Minimum.
+    Kontrolle H440 (Qiskit SparsePauliOp, Gamma = 1) J = 0.0: E0 = -2.0000000000 gegen -sqrt(J^2+4) = -2.0000000000; Spektrum [-2.0, 0.0, 0.0, 2.0]; max Abw. gegen {+-J, +-sqrt(J^2+4)} 6.9e-18
+    Kontrolle H440 (Qiskit SparsePauliOp, Gamma = 1) J = 0.5: E0 = -2.0615528128 gegen -sqrt(J^2+4) = -2.0615528128; Spektrum [-2.061553, -0.5, 0.5, 2.061553]; max Abw. gegen {+-J, +-sqrt(J^2+4)} 4.4e-16
+    Kontrolle H440 (Qiskit SparsePauliOp, Gamma = 1) J = 1.5: E0 = -2.5000000000 gegen -sqrt(J^2+4) = -2.5000000000; Spektrum [-2.5, -1.5, 1.5, 2.5]; max Abw. gegen {+-J, +-sqrt(J^2+4)} 8.9e-16
+    Kontrolle H440 (Qiskit SparsePauliOp, Gamma = 1) J = 2.0: E0 = -2.8284271247 gegen -sqrt(J^2+4) = -2.8284271247; Spektrum [-2.828427, -2.0, 2.0, 2.828427]; max Abw. gegen {+-J, +-sqrt(J^2+4)} 1.3e-15
+    Kontrolle H440 (Qiskit SparsePauliOp, Gamma = 1) J = 3.0: E0 = -3.6055512755 gegen -sqrt(J^2+4) = -3.6055512755; Spektrum [-3.605551, -3.0, 3.0, 3.605551]; max Abw. gegen {+-J, +-sqrt(J^2+4)} 8.9e-16
+
+C2  Mischung (TM1-Baum H173, Richtung K2 H206, Staerke phi H207, U_e^dagger U_nu): was geht von Re/Im in die Mischungsgroessen ein?
+    Signatur der Mischungs-Funktion rows(kap, sRe, sIm, order, j): Argumente (kappa, s_Re, s_Im, Reihenfolge, j); kein eps_I und kein Im-Feld. Re-Sektor geht ueber Ure(x,kappa,s_Re,Reihenfolge,j) (nur Re-Felder) und die Lage a = lage_of(Kantenstrom(x) - Kantenstrom(0)) ein; der Im-Sektor nur ueber s_Im (S8-Paarung c > 0 / c < 0) und delta_I = pi/12 im Massenmodell.
+    Re-Sektor-Kantenstroeme (c01, c12, c02) und Lage a, |P| je Reihenfolge und Klasse j (s_Re = +1, kappa = 1):
+      g     j=0: Delta c = [-0.039567, 0.019105, 0.020462], Lage a = -31.13381 Grad ['Z01+0'], |P|-Betrag (alpha,beta) = 0.068545
+      g     j=1: Delta c = [0.019105, 0.020462, -0.039567], Lage a = +88.86619 Grad ['Z01+120'], |P|-Betrag (alpha,beta) = 0.068545
+      g     j=2: Delta c = [0.020462, -0.039567, 0.019105], Lage a = -151.13381 Grad ['Z01+240'], |P|-Betrag (alpha,beta) = 0.068545
+      g^-1  j=0: Delta c = [0.020462, 0.019105, -0.039567], Lage a = +91.13381 Grad ['180-Z01+240'], |P|-Betrag (alpha,beta) = 0.068545
+      g^-1  j=1: Delta c = [-0.039567, 0.020462, 0.019105], Lage a = -28.86619 Grad ['180-Z01+120'], |P|-Betrag (alpha,beta) = 0.068545
+      g^-1  j=2: Delta c = [0.019105, -0.039567, 0.020462], Lage a = -148.86619 Grad ['180-Z01+0'], |P|-Betrag (alpha,beta) = 0.068545
+    Mischungsergebnis (s_Re = s_Im = +1, +G beider Sektoren), nach sigma_rel (= eps_R bei eps_I = +1):
+      sigma_rel +1 (g, j = 0): a = -31.13381 ['Z01+0']: s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+      sigma_rel +1 (g, j = 1): a = +88.86619 ['Z01+120']: keins
+      sigma_rel +1 (g, j = 2): a = -151.13381 ['Z01+240']: s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+      sigma_rel -1 (g^-1, j = 0): a = +91.13381 ['180-Z01+240']: keins
+      sigma_rel -1 (g^-1, j = 1): a = -28.86619 ['180-Z01+120']: s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+      sigma_rel -1 (g^-1, j = 2): a = -148.86619 ['180-Z01+0']: s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+    Baum (P = 0, keine Re-Stroeme): s_b = +1: s12 0.32369, s13 0.01426, s23 0.50000; s_b = -1: s12 0.32369, s13 0.01426, s23 0.50000: unabhaengig von sigma_rel (P = 0, kein Feld eingeht).
+    Querbezug: eine Re-Im-Kopplung W oder ein Skalarprodukt <R_m, I_m> kommt in rows/ev/model nicht vor (Python-Quelltext k664 Zeilen 'Ure', 'lage', 'rows', k661 'ev', 'model').
+
+C3  Massenoperator aus der Bahn (H300 T2): C(1, d) = 1 + (1/sqrt2)(A + A^-1), A = e^{Id} g; ein Operator auf dem Spann der drei Richtungen; Kreuzterme Re-Im
+    d = delta_I = pi/12: Spektrum 1 + sqrt2 cos(d + 2 pi k/3) = [0.0, 0.633975, 2.366025]
+      (eps_R,eps_I)=(+1,+1) sigma_rel +1: EW(A^R) [-0.0, 0.633975, 2.366025], EW(A^I) [0.0, 0.633975, 2.366025]; SW(X) [0.0, 0.633975, 2.366025]; |EW(X)| [0.0, 0.633975, 2.366025]; tr X = +2.999413-0.059362j (|tr X| 3.000000); |tr S| = 3.000000; ||X_offdiag||_F = 1.732051
+      (eps_R,eps_I)=(-1,-1) sigma_rel +1: EW(A^R) [-0.0, 0.633975, 2.366025], EW(A^I) [-0.0, 0.633975, 2.366025]; SW(X) [0.0, 0.633975, 2.366025]; |EW(X)| [0.0, 0.633975, 2.366025]; tr X = +2.999413-0.059362j (|tr X| 3.000000); |tr S| = 3.000000; ||X_offdiag||_F = 1.732051
+      (eps_R,eps_I)=(+1,-1) sigma_rel -1: EW(A^R) [-0.0, 0.633975, 2.366025], EW(A^I) [-0.0, 0.633975, 2.366025]; SW(X) [0.0, 0.633975, 2.366025]; |EW(X)| [8e-06, 8e-06, 8e-06]; tr X = +0.000000-0.000000j (|tr X| 0.000000); |tr S| = 0.000000; ||X_offdiag||_F = 1.732051
+      (eps_R,eps_I)=(-1,+1) sigma_rel -1: EW(A^R) [-0.0, 0.633975, 2.366025], EW(A^I) [0.0, 0.633975, 2.366025]; SW(X) [0.0, 0.633975, 2.366025]; |EW(X)| [7e-06, 7e-06, 7e-06]; tr X = +0.000000+0.000000j (|tr X| 0.000000); |tr S| = 0.000000; ||X_offdiag||_F = 1.732051
+    d = delta_nu = pi/6 - x: Spektrum 1 + sqrt2 cos(d + 2 pi k/3) = [-0.195808, 0.944044, 2.251764]
+      (eps_R,eps_I)=(+1,+1) sigma_rel +1: EW(A^R) [-0.195808, 0.944044, 2.251764], EW(A^I) [-0.195808, 0.944044, 2.251764]; SW(X) [0.195808, 0.944044, 2.251764]; |EW(X)| [0.195808, 0.944044, 2.251764]; tr X = +2.999413-0.059362j (|tr X| 3.000000); |tr S| = 3.000000; ||X_offdiag||_F = 1.732051
+      (eps_R,eps_I)=(-1,-1) sigma_rel +1: EW(A^R) [-0.195808, 0.944044, 2.251764], EW(A^I) [-0.195808, 0.944044, 2.251764]; SW(X) [0.195808, 0.944044, 2.251764]; |EW(X)| [0.195808, 0.944044, 2.251764]; tr X = +2.999413-0.059362j (|tr X| 3.000000); |tr S| = 3.000000; ||X_offdiag||_F = 1.732051
+      (eps_R,eps_I)=(+1,-1) sigma_rel -1: EW(A^R) [-0.195808, 0.944044, 2.251764], EW(A^I) [-0.195808, 0.944044, 2.251764]; SW(X) [0.195808, 0.944044, 2.251764]; |EW(X)| [0.746646, 0.746646, 0.746646]; tr X = +0.000000-0.000000j (|tr X| 0.000000); |tr S| = 0.000000; ||X_offdiag||_F = 1.732051
+      (eps_R,eps_I)=(-1,+1) sigma_rel -1: EW(A^R) [-0.195808, 0.944044, 2.251764], EW(A^I) [-0.195808, 0.944044, 2.251764]; SW(X) [0.195808, 0.944044, 2.251764]; |EW(X)| [0.746646, 0.746646, 0.746646]; tr X = +0.000000+0.000000j (|tr X| 0.000000); |tr S| = 0.000000; ||X_offdiag||_F = 1.732051
+    Formale Verdoppelung H2(lam) = [[A^R, lam X], [lam X^dagger, A^I]] (6x6, NEUE Konstruktion: der Bestand hat einen Operator auf einem Spann, keinen auf Re (+) Im); max |Eigenwert-Verschiebung| gegen lam = 0, lam = 0.1, d = delta_nu:
+      sigma_rel +1 (+1,+1): max |dE| = 0.22518
+      sigma_rel +1 (-1,-1): max |dE| = 0.22518
+      sigma_rel -1 (+1,-1): max |dE| = 0.22518
+      sigma_rel -1 (-1,+1): max |dE| = 0.22518
+
+C4  Lesart: W = Amplitude des geladenen Stroms nu <-> e (Hand G = linkshaendige Kopplung)
+    Zahlen: |W[G]| = 3/2 (sigma_rel = +1, jede Klasse j, jedes Tripel), 0 (sigma_rel = -1); L(e8) = 2W, R(e8) = -2W; arg W haengt an j, s_Re, delta (H461 G2).  Die Zuordnung 'W = geladener Strom' ist keine Rechnung, sondern eine Lesart; Bestand siehe Ergebnis (git grep).
+    Kontrolle der Bestandsbedeutung 'geladene Stroeme' (H437/H447): Kommutator-Kantenstroeme Y = [U_a, U_b] der Im-Felder (Fano-Gerade); Re-Felder sind nicht diese Stroeme (H437 T1: Rest != 0).
+    Norm der Im-Kantenstroeme |Y_ab| = [2.0, 2.0, 2.0]; Skalarprodukt W' = sum <R_m, G Y_m> haengt von der Zuordnung Strom -> Kopie ab (nicht gerechnet; Auswahl).
+
+C5  Kernanteil der Produktformel H290 (Sedenionenprodukt R_a * I_b), Kernanteil z = P[0] + i P[8]
+      (eps_R,eps_I)=(+1,+1) sigma_rel +1: S_K(R*I) = -2.999413+0.059362j (|.| 3.000000); gleicher Sektor: S_K(R*R) = -3.000000+0.000000j, S_K(I*I) = -3.000000+0.000000j; einzelnes Feld Kern: [0.0, 0.0, 0.0]
+      (eps_R,eps_I)=(-1,-1) sigma_rel +1: S_K(R*I) = -2.999413+0.059362j (|.| 3.000000); gleicher Sektor: S_K(R*R) = -3.000000+0.000000j, S_K(I*I) = -3.000000+0.000000j; einzelnes Feld Kern: [0.0, 0.0, 0.0]
+      (eps_R,eps_I)=(+1,-1) sigma_rel -1: S_K(R*I) = -0.000000+0.000000j (|.| 0.000000); gleicher Sektor: S_K(R*R) = -3.000000+0.000000j, S_K(I*I) = -3.000000+0.000000j; einzelnes Feld Kern: [0.0, 0.0, 0.0]
+      (eps_R,eps_I)=(-1,+1) sigma_rel -1: S_K(R*I) = -0.000000-0.000000j (|.| 0.000000); gleicher Sektor: S_K(R*R) = -3.000000+0.000000j, S_K(I*I) = -3.000000+0.000000j; einzelnes Feld Kern: [0.0, 0.0, 0.0]
+    alle Zeilen sigma_rel = +1 (32256): |S_K| min 3.000000, max 3.000000
+    alle Zeilen sigma_rel = -1 (32256): |S_K| min 0.000000, max 0.000000
+    H290: (F/sqrt2)^3 = -1 genau bei Kern 45 Grad ist eine Aussage ueber das Kernelement EINES Feldes F (Einzel-Kern oben = 0: die Feld-Richtungen tragen keinen Kern); der Kernanteil des gemischten Produkts R*I kommt im Bestand nicht als Vorgabe vor.
+
+======================================================================================================================================================
+B  Invarianz: gemeinsames Umbenennen (k -> -k in beiden Sektoren), gemeinsames A (Automorphismus n1 <-> n2), Umbenennen nur in einem Sektor (Kontrolle)
+======================================================================================================================================================
+B1  (5376 Zeilen = 1344 Tripel x 4 Kombinationen, j = 1, s_Re = +1, delta_I = pi/12, delta_Re = (pi/6-x)/2):
+    F1 |W|  : max Aenderung gemeinsam umbenannt: sigma_rel +1 0.0e+00, -1 2.7e-17; gemeinsames A: +1 0.0e+00, -1 0.0e+00; nur Re umbenannt (Etikettpaarung, keine physikalische Aenderung): +1 1.00e+00, -1 5.00e-01
+    F2 ReW  : max Aenderung gemeinsam umbenannt: sigma_rel +1 2.2e-16, -1 2.8e-17; gemeinsames A: +1 0.0e+00, -1 0.0e+00; nur Re umbenannt (Etikettpaarung, keine physikalische Aenderung): +1 8.56e-01, -1 4.28e-01
+    F3 ImW  : max Aenderung gemeinsam umbenannt: sigma_rel +1 0.0e+00, -1 2.8e-17; gemeinsames A: +1 0.0e+00, -1 0.0e+00; nur Re umbenannt (Etikettpaarung, keine physikalische Aenderung): +1 5.17e-01, -1 2.59e-01
+    F4 ov   : max Aenderung gemeinsam umbenannt: sigma_rel +1 0.0e+00, -1 0.0e+00; gemeinsames A: +1 0.0e+00, -1 0.0e+00; nur Re umbenannt (Etikettpaarung, keine physikalische Aenderung): +1 1.03e+00, -1 5.17e-01
+    S_K     : max Aenderung gemeinsam umbenannt: sigma_rel +1 0.0e+00, -1 5.1e-17; gemeinsames A: +1 0.0e+00, -1 0.0e+00; nur Re umbenannt (Etikettpaarung, keine physikalische Aenderung): +1 2.00e+00, -1 1.00e+00
+    |trX|   : max Aenderung gemeinsam umbenannt: sigma_rel +1 0.0e+00, -1 5.1e-17; gemeinsames A: +1 0.0e+00, -1 0.0e+00; nur Re umbenannt (Etikettpaarung, keine physikalische Aenderung): +1 2.80e+00, -1 2.25e+00
+    |W[L]|  : max Aenderung gemeinsam umbenannt: sigma_rel +1 0.0e+00, -1 5.5e-17; gemeinsames A: +1 0.0e+00, -1 0.0e+00; nur Re umbenannt (Etikettpaarung, keine physikalische Aenderung): +1 2.00e+00, -1 1.00e+00
+B2  C2 (Mischung): rows() haengt nur von den Re-Feldern als Menge nach Richtung ab; gemeinsames Umbenennen aendert die Feldmenge nicht. Die Mischung ignoriert eps_I, ist also fuer sigma_rel nicht definiert, sondern nur fuer eps_R (mit eps_I = +1 als Bezug):
+      eps_R = +1, j = 0 (zweimal gerechnet): s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)  ==  s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+      eps_R = -1, j = 0 (zweimal gerechnet): keins  ==  keins
+
+======================================================================================================================================================
+D  Kontrollen
+======================================================================================================================================================
+D1  H461: |W[G]| = 1.500000 bei sigma_rel = +1; 5.33e-16 bei -1 (H461: 3/2 gegen 0); S_K 3.000000 gegen 1.1e-15 (3 gegen 0).
+D2  H440 (E0 = -sqrt(J^2+4 Gamma^2)) siehe C1 (Qiskit).
+D3  H434 T3: W[G] Basis (+,+,g,j0) = -0.0297-1.4997j (H434: -0,0297 - 1,4997i); L(e8) = 2W: 0.0e+00; R(e8) = -2W: 0.0e+00
+
+Laufzeit 24 s.  Ende k692.

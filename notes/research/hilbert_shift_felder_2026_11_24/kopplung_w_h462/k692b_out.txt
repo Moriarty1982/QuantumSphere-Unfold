@@ -1,0 +1,18 @@
+(* Ausgabe von k692b_gegenprobe.wl, Wolfram Language (MCP-Evaluator), ein Lauf, unter 60 s; Ausgabe wie vom Evaluator geliefert (2D-Textform, Zeilenumbrueche des Evaluators).
+   Einzige Warnung: Symbol::undefined2 (lokale Namen in Module/Do), kein Nullrest. Zahlen < 1e-5 sind numerische Nullen (N[...] vor Eigenwerten). *)
+C1/Z: W[G] = -(3/2) I e^{-I(d-d0)}  fuer (eps_R,eps_I) = (1,1) und (-1,-1), j=0, s=1;   ov = 3 Cos[d - d0]
+      j=0, s=-1: W = -(3/2)(I Cos[d+d0] + Sin[d+d0]),  ov = 3 Cos[d+d0]
+      j=1, s=1:  W = -3(-I + Sqrt[3]) e^{-I(d-d0)}/4,  ov = -3(Cos[d-d0] + Sqrt[3] Sin[d-d0])/2
+      j=1, s=-1: W = -3(-I + Sqrt[3])(Cos[d+d0] - I Sin[d+d0])/4,  ov = -3(Cos[d+d0] + Sqrt[3] Sin[d+d0])/2
+      (-1,-1) identisch zu (1,1) in allen vier Faellen.
+      (1,-1) und (-1,1): W = 0, ov = 0 in allen vier Faellen (j=0,1; s=+-1).
+      W + (I/2) Summe herm(R_k, I_k) = 0 in allen 16 Faellen.
+C1/D2: Eigenwerte von H = -(XI+IX) + JJ ZZ: {-JJ, JJ, -Sqrt[4 + JJ^2], Sqrt[4 + JJ^2]};  E0 bei J=|W|=3/2: -5/2;  bei J=0: -2
+C5: S_K(R*I) = -3 e^{-I(d-d0)} fuer (1,1) und (-1,-1);  S_K(R*I) = 0 fuer (1,-1) und (-1,1);  S_K(R*R) = -3, S_K(I*I) = -3 in allen vier Faellen
+C3: C = 1 + (A + A^T)/Sqrt[2], A = rot[Pi/12].g; X_kl = herm(R_k, C I_l); R: j=0, s=1, d0=Pi/12; I: d=Pi/12
+  {1,1}:   tr X = 3; Tr[X^+X] = 6; Singulaerwerte {2.4595*10^-8, 0.633975, 2.36603}; |Eigenwerte X| {3.16*10^-16, 0.633975, 2.36603}
+  {-1,-1}: tr X = 3; Tr[X^+X] = 6; Singulaerwerte {2.7775*10^-8, 0.633975, 2.36603}; |Eigenwerte X| {9.46*10^-17, 0.633975, 2.36603}
+  {1,-1}:  tr X = 0; Tr[X^+X] = 6; Singulaerwerte {7.8246*10^-9, 0.633975, 2.36603}; |Eigenwerte X| {8.26*10^-6, 8.26*10^-6, 8.26*10^-6}
+  {-1,1}:  tr X = 0; Tr[X^+X] = 6; Singulaerwerte {1.4708*10^-8, 0.633975, 2.36603}; |Eigenwerte X| {6.81*10^-6, 6.81*10^-6, 6.81*10^-6}
+  Spektrum C auf dem Spann (dd=Pi/12): {0., 0.633975, 2.36603}
+Invarianz gemeinsames Umbenennen k -> -k, W und ov unveraendert: True, True fuer alle vier Kombinationen.

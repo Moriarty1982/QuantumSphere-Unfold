@@ -1,0 +1,127 @@
+======================================================================================================================================================
+H464 (k694)  Lassen sich Re- und Im-Sektor ohne Wahl auf Teilchen, Chiralitaet und Masse abbilden?  Teile A-C gemaess Vorab_H464.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 13 s; (N)-Tripel 1344; delta_I = pi/12; delta_Re(Z01) = (pi/6 - x)/2 = 0.242011.
+
+======================================================================================================================================================
+C  Kontrollen (zuerst, damit Teil A/B auf geprueftem Boden steht)
+======================================================================================================================================================
+C0  Aufbau: eigenes Cayley-Dickson L(e8), R(e8), G = -L/2 - R gegen k691-Operatoren: max |Delta| L 0.0e+00, R 0.0e+00, G 0.0e+00
+C1  H290 A5 / H247 A3: Eigenwerte von G/i: [-1.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.5]  (erwartet -3/2, -1/2 x7, +1/2 x7, +3/2); G^2 = -9/4 auf Kern {e0,e8}, -1/4 sonst: True / True
+C2  H463: Delta E Z-a (F1 = 1,5, M = 2) = +1.106107 gegen (sqrt(97)-1)/8 = +1.106107; Z-b = -0.500000 (erwartet -0,5); Z-c1 = -1.106107
+C3  H443 T1: E_i = -Y (x) sigma_i, B_i = X (x) sigma_i, H = mX: max |[H,B_i]|, |{H,E_i}| = 0.0e+00; X^2 = Y^2 = 1, {X,Y} = 0: 0e+00 0e+00 0e+00
+C4  H462: W[G] = 0.000000-1.500000j (|W| = 1.500000) bei sigma_rel = +1, |W| = 5.3e-16 bei -1; -(i/2) sum <R_m, I_m> = 0.000000-1.500000j; Abweichung 6.9e-17
+
+======================================================================================================================================================
+A  Strukturpruefung der Bilder (E1-E7)
+======================================================================================================================================================
+A-E1  Sektoren Re/Im (Neutrino-Familie / geladene Familie) und Generation = Kopie
+  Kernanteil von R_m: [0.0, 0.0, 0.0], von I_m: [0.0, 0.0, 0.0]  (Re und Im liegen beide auf den Richtungen, nicht im Kern)
+  <R_m, G R_m> = [-0.5j, -0.5j, -0.5j], <I_m, G I_m> = [-0.5j, -0.5j, -0.5j]: dieselbe G-Ladung -i/2 in beiden Sektoren
+  Folge: Der Unterschied neutral/geladen sitzt nicht im Feldtyp, sondern im Baumwinkel (delta_Re gegen delta_I = pi/12), in Reihenfolge g/g^-1 und Klasse j (H432, H170).
+  E1-Symmetrie Re <-> Teilchen 1: Spektrum von H4(m1, m2, a) gegen H4(m2, m1, a) (a = 0,3, -1,1, 4,0; m = 1 / 2,5): max Differenz 3.6e-15; in H443 T3 geht die Masse in E++ nur als Summe M ein (H443:25 T3, :27 T4) -> Vertauschung ist eine Symmetrie, die Delta E nicht aendert
+  Generation = Kopie (H265, B4): Kopienfelder sind R_m, I_m an den drei Richtungen des Tripels (Z1/Z2 aus k691); die Zuordnung t in Z3 (B4) laeuft ueber die Massenreihenfolge (H456) - Wahl innerhalb B4.
+  Dixon- gegen Kopien-Woerterbuch (H342:20): Kopien-Woerterbuch gewaehlt, weil R_m/I_m Kopienfelder sind; beide zugleich sind in S ausgeschlossen -> hier nicht gemischt.
+
+A-E2  Chiralitaet X/Y: Kandidat Pauli-Tripel aus Bestandsoperatoren auf den 2-Ebenen (e0,e8) und (e_a, e_{a+8}), a = 1..7
+  Ebene 0: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (-1.500) * L(e8)|Ebene
+  Ebene 1: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (+0.500) * L(e8)|Ebene
+  Ebene 2: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (+0.500) * L(e8)|Ebene
+  Ebene 3: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (+0.500) * L(e8)|Ebene
+  Ebene 4: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (+0.500) * L(e8)|Ebene
+  Ebene 5: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (+0.500) * L(e8)|Ebene
+  Ebene 6: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (+0.500) * L(e8)|Ebene
+  Ebene 7: geschlossen unter K_C, L(e8), R(e8), G (Abweichung 0e+00); X = K_C, Z = L(e8), Y = X Z: |X^2-1| 0e+00, |Y^2-1| 0e+00, |{X,Y}| 0e+00, |Z^2+1| 0e+00; |[X,Z]| = 2.83 (antikommutiert: 0e+00); G|Ebene = (+0.500) * L(e8)|Ebene
+  Befund: Auf jeder der 8 Ebenen liefern K_C und L(e8) ein Pauli-Tripel (X, Y, Z), H = mX, {H,Y} = 0, [H,X] = 0 trivial; G = g_k Z mit g = -3/2 auf dem Kern und +1/2 auf den Richtungsebenen (bezogen auf Z = L(e8)): der G-Fluss ist die Drehung exp(theta_chir Z) mit Rate 3/2 bzw. 1/2, auf dem Kern mit entgegengesetzter Hand zu den Richtungsebenen. Re- und Im-Feld liegen beide auf Richtungsebenen (A-E1), haben also dieselbe Hand.
+  Eindeutigkeit (Ebene 1): von 36 x 36 Winkelpaaren (X, Y) auf dem Kreis span{K_C, K_C L8} erfuellen 72 X^2 = Y^2 = 1, {X,Y} = 0: nur Paare mit Winkeldifferenz +-90 Grad (eine Schar, 2 x 36), d. h. das Tripel ist bis auf die Drehung um Z (exp(phi Z), phi = G-Fluss) und Spiegelung festgelegt
+  Symmetrie dieser Schar: gemeinsame Drehung/Spiegelung von (X, Y) beider Sektoren laesst (X1X2 + Y1Y2) invariant; die RELATIVE Drehung phi und Hand o der zwei Sektoren tut es nicht (Teil B: Tests auf Delta E).
+  Dimension: Kern 1 Ebene (G-Gewicht 3/2), Richtungen 7 Ebenen (G-Gewicht 1/2); ein H443-Teilchen hat EIN Chiralitaets-Doublett, ein Sektor-Tripel R_m belegt DREI Richtungsebenen (m = 1..3): Teilchen <-> 3 Doublette, nicht 1 Doublett (Massenwerte l_k = 1 + sqrt2 cos(d + 2 pi k/3) je Kopie, H300:20).
+  Kandidat 'Kern gegen Richtung' als Grading (P_K - P_D): reelle Dimensionen 2 : 14 (komplex 1 : 7), also kein Zwei-Zustands-Chiralitaetsraum (L : R = 1 : 1 in H443). L(e8)/R(e8): auf dem Kern R = L, auf den Richtungen R = -L:
+    Kern: |R(e8) - L(e8)| auf (e0,e8) = 0.0e+00; Richtungen: |R(e8) + L(e8)| auf (e1,e9) = 0.0e+00  (G = -3/2 L(e8) auf dem Kern, +1/2 L(e8) auf den Richtungen)
+  J_B-Paar (M, T) (H436, H438, H440): wirkt auf (E, B)-Felder bzw. Frames, nicht auf die Sedenionenfelder R_m, I_m; kein Bild in den 2-Ebenen (H463 A). Spiegelung E<->B, nicht die Masse-Chiralitaets-Kopplung (H442:13). In H442 ist [H, O] != 0 (|[H,O]| = 2,83 m, 'Kein fester Faktor').
+  Kontrolle (Chiralitaetsraum): O = (X+Y)/sqrt2 (E<->B als X<->Y): O^2 = 1: 3e-16; O X O = Y: 3e-16; |[H,O]|/m = 2.0000 ungleich 0: J_B-Sprung und Masse-Sprung sind verschieden (H442).
+
+A-E3  Masse M, Gamma (Brannen-Massen je Kopie, Gamma = m aus H443):
+  Massenwerte l_k (Im, d = pi/12): [2.366025, 0.0, 0.633975]; (Re, d = delta_Re): [2.373001, 0.019983, 0.607016]  (m_k ~ l_k^2: Im [5.59808, 0.0, 0.40192], Re [5.63113, 0.0004, 0.36847]; Skala/Einheit gesetzt)
+  Gamma = m folgt aus dem Chiralitaetssprung (H443); Bestand gibt Verhaeltnisse (Koide-Lage, Brannen), keinen absoluten Wert; welches l_k zu welcher Generation und welche Paarung (k, l) der Sektoren: Wahl innerhalb B4/H456 (Massenrang).
+
+A-E4  Spin s = sigma1.sigma2: Strukturpruefung (su(2) aus Bestandsoperatoren, vertraeglich mit X, Y, Z der Chiralitaet?)
+  L(e_a) auf den 7 Quaternion-Geraden: min/max Rest der su(2)-Relationen 11.314/11.314; Vertauschung mit X, Y, Z (K_C, K_C L8, L8): min/max 8.000/8.000; mit X allein 0.0e+00/0.0e+00
+  R(e_a) auf den 7 Quaternion-Geraden: min/max Rest der su(2)-Relationen 11.314/11.314; Vertauschung mit X, Y, Z (K_C, K_C L8, L8): min/max 6.928/6.928; mit X allein 0.0e+00/0.0e+00
+  Kommentar: Die Operatoren L(e_a), R(e_a) bilden wegen Nichtassoziativitaet kein su(2) auf S (Rest > 0); ihre Vertauschung mit Y, Z (also der Hand G) ist verletzt. Ein Spin-su(2), das mit X, Y, Z vertauscht, fehlt in diesem Operatorensatz.
+  Spinor-Holonomie: exp(2 pi G) = -1: Abweichung 4.2e-15 (H247 A2); das ist ein Z2-Vorzeichen (Spin 1/2 als Holonomie), kein Pauli-Tripel sigma_i und kein Skalarprodukt sigma1.sigma2 mit Zustaenden Triplett/Singulett.
+  Befund E4: Kein Gegenstueck fuer sigma1.sigma2; der Spin-Zustand (Triplett s = +1, Singulett s = -3, Spinmittel) ist eine Zustandswahl (Teil B: sie aendert das Vorzeichen von Delta E im Zweig Z-a).
+
+A-E5  Ladung c = 0/1, Ladungsachse (H407-H411, CT-003): welche Wahlen bleiben, aendern sie |J| oder das Vorzeichen von Delta E?
+  |W[Op]| bei sigma_rel = +1 / -1 fuer Op in {G, L(e8), R(e8)}, Vorzeichen +-, Re<->Im vertauscht (Etikett):
+    Op G      Vorzeichen +1 vertauscht False: |W| = 1.500000 / 5.3e-16
+    Op G      Vorzeichen +1 vertauscht True : |W| = 1.500000 / 5.6e-16
+    Op G      Vorzeichen -1 vertauscht False: |W| = 1.500000 / 5.3e-16
+    Op G      Vorzeichen -1 vertauscht True : |W| = 1.500000 / 5.6e-16
+    Op L(e8)  Vorzeichen +1 vertauscht False: |W| = 3.000000 / 1.1e-15
+    Op L(e8)  Vorzeichen +1 vertauscht True : |W| = 3.000000 / 1.1e-15
+    Op L(e8)  Vorzeichen -1 vertauscht False: |W| = 3.000000 / 1.1e-15
+    Op L(e8)  Vorzeichen -1 vertauscht True : |W| = 3.000000 / 1.1e-15
+    Op R(e8)  Vorzeichen +1 vertauscht False: |W| = 3.000000 / 1.1e-15
+    Op R(e8)  Vorzeichen +1 vertauscht True : |W| = 3.000000 / 1.1e-15
+    Op R(e8)  Vorzeichen -1 vertauscht False: |W| = 3.000000 / 1.1e-15
+    Op R(e8)  Vorzeichen -1 vertauscht True : |W| = 3.000000 / 1.1e-15
+  verschiedene |W| bei +1: [1.5, 3.0]; bei -1 immer 0. Die Ladungs-Wahlen (Typ L/R, Vorzeichen der Achse, Etikett) aendern die Staerke (1,5 oder 3), nicht 'J != 0' und nicht das Vorzeichen von Delta E (Teil B, Staerken-Scan).
+  Fundstellen: H407:24 (Ladung bindet je Sektor nicht, Q* nur fuer q = 0, 1), H409:14,26 (Typ L/R, Vorzeichen der Achse: Konvention bzw. Bit), H411:14,25 (geladenes Lepton im Kern: ungestuetzt; Ruhe-Rate |G| als Masse scheitert).
+
+A-E6  Abstand r bzw. kappa/r: homogene Felder (H440:20, 'Bestand hat kein solches Profil'); kein Gegenstueck. Einfluss auf das Vorzeichen von Delta E: siehe B3 (x in [1e-3, 1e3]).
+
+A-E7  Kopplungsform: (i) H440 J = 4 q1.q2 mit Sprung X (ZZ-Kopplung), (ii) H443 (kappa/r)(X1X2 + Y1Y2)(sigma1.sigma2), (iii) W[G] (nur Staerke).
+  (M, a) = (2.0, 1.5): H443-Spektrum [-3.0, -1.0, -0.0, 4.0]; kleinster Abstand zu irgendeinem H440-Spektrum (G in [0,01; 5], J in [-6; 6]): 0.5056
+  (M, a) = (2.0, 0.3): H443-Spektrum [-1.7224, -0.6, 0.0, 2.3224]; kleinster Abstand zu irgendeinem H440-Spektrum (G in [0,01; 5], J in [-6; 6]): 0.3324
+  (M, a) = (1.0, 1.0): H443-Spektrum [-2.0, -0.4142, -0.0, 2.4142]; kleinster Abstand zu irgendeinem H440-Spektrum (G in [0,01; 5], J in [-6; 6]): 0.2142
+  (M, a) = (2.0, -1.5): H443-Spektrum [-4.0, 0.0, 1.0, 3.0]; kleinster Abstand zu irgendeinem H440-Spektrum (G in [0,01; 5], J in [-6; 6]): 0.5056
+  Befund E7: Die Formen (i) und (ii) sind keine Umbenennung voneinander (kleinster Spektrumsabstand 0.214 > 0); H440-Spektrum ist symmetrisch {+-J, +-sqrt(J^2+4G^2)}, das H443-Spektrum (a != 0) nicht. (iii) hat keine Energieform, nur die Staerke.
+
+======================================================================================================================================================
+B  Energiezweig und Delta E mit dem Woerterbuch; Vorzeichen-Test fuer jede verbleibende Wahl
+======================================================================================================================================================
+B0  Kontrolle: stetig verfolgtes E++ / E-- aus der 4x4-Matrix gegen H443 T3 sx +- sqrt(M^2+s^2x^2): max Abweichung 3.6e-15
+B1  Delta E_a(s) = s x + sqrt(M^2 + s^2 x^2) - M je Spin-Zustand (x > 0), exakt (Wolfram: k694b):
+        M     x |  Triplett s=+1  Singulett s=-3  Spinmittel 3:1  Mittel 1:1 | tiefer bei sigma_rel =
+      1.0   0.3 |      +0.344031       -0.554638       +0.119364   -0.105303 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 +1
+      1.0   1.5 |      +2.302776       -0.890228       +1.504525   +0.706274 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 -1
+      1.0   3.0 |      +5.162278       -0.944615       +3.635555   +2.108831 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 -1
+      2.0   0.3 |      +0.322375       -0.706829       +0.065074   -0.192227 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 +1
+      2.0   1.5 |      +2.000000       -1.575571       +1.106107   +0.212214 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 -1
+      2.0   3.0 |      +4.605551       -1.780456       +3.009050   +1.412548 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 -1
+      5.0   0.3 |      +0.308992       -0.819646       +0.026833   -0.255327 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 +1
+      5.0   1.5 |      +1.720153       -2.773188       +0.596818   -0.526517 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 +1
+      5.0   3.0 |      +3.830952       -3.704370       +1.947121   +0.063291 | Tripl. -1, Singul. +1, 3:1 -1, 1:1 -1
+
+B2  Scan: relativer Chiralitaets-Rahmen der Sektoren (Winkel phi in 24 Schritten, Hand o = +-1), Massenpaare, x in {0,3; 1,5}, je Spin-Zustand; Vorzeichen von Delta E = E_a(x) - E_a(0) (Zweig Z-a, stetig verfolgt)
+    (288 Zeilen, 27 s; Spalten: Anteil Delta E < 0 / = 0 / > 0)
+    Triplett s=+1, x>0                                        :  0.208 /  0.000 /  0.792
+    Singulett s=-3, x>0                                       :  0.097 /  0.000 /  0.903
+    Spinmittel 3:1, x>0                                       :  0.000 /  0.000 /  1.000
+    Spinmittel 1:1 (nicht physikalisch gewichtet), x>0        :  0.062 /  0.000 /  0.938
+    Triplett s=+1, x<0 (relatives Vorzeichen der Kopplung)    :  0.208 /  0.000 /  0.792
+    Singulett s=-3, x<0                                       :  0.097 /  0.000 /  0.903
+    nur phi = 0, o = +1 (6 Zeilen): Triplett Delta E in [+0.3062, +2.0000], Singulett in [-3.2245, -0.7068]
+    (m1, m2) = (1, 1), x = 1.5, Hand o = +1: Delta E_Triplett(phi) min/max = -1.0000/+2.0000; Singulett min/max = -1.5756/+7.4244
+    (m1, m2) = (1, 1), x = 1.5, Hand o = -1: Delta E_Triplett(phi) min/max = -1.0000/+2.0000; Singulett min/max = -1.5756/+7.4244
+    Folge: Im Zweig Z-a haengt das Vorzeichen von Delta E am Spin-Zustand und am relativen Vorzeichen der Kopplung (Rahmen/Hand der Sektoren), nicht am Abstand und nicht an der Masse.
+
+B3  Staerke x (Abstand r), Masse M: Vorzeichen je Zweig und Spin-Zustand ueber ein Gitter M, x in [1e-3, 1e3] (log, 61 x 61), phi = 0, o = +1
+    Z-a Triplett: min Delta E = 1.00e-03 (>0 im ganzen Gitter: True); Singulett: max = -8.38e-04 (<0 im ganzen Gitter: True); Spinmittel 3:1: min 1.50e-09 (>0: True)
+    Z-b (G = M-Gitter, x = J): max Delta E = -2.50e-10 (<0 im ganzen Gitter: True); Z-c1 (Spinmittel): max Delta E = -1.50e-09 (<0: True)
+    Folge: Masse M und Staerke x (also Abstand r, E6) aendern das Vorzeichen nicht; die Wahl Spin-Zustand (E4), das relative Vorzeichen der Kopplung (Rahmen/Hand, E2/E7) und die Zweig-/Formwahl (E7) tun es.
+
+B4  Delta E bei den Bestandswerten x = F1 = 1,5 (sigma_rel = +1 gegen J = 0 bei -1), M = 2 (E3 gesetzt), nach Dictionary-Variante:
+    V1  Chiralitaet (H443), Zweig positive Energie Z-a, Spinmittel 3:1, Rahmen gleich           : Delta E = +1.106107  -> sigma_rel = -1 tiefer
+    V2  wie V1, Triplett s = +1                                                                 : Delta E = +2.000000  -> sigma_rel = -1 tiefer
+    V3  wie V1, Singulett s = -3                                                                : Delta E = -1.575571  -> sigma_rel = +1 tiefer
+    V4  Chiralitaet (H443), Paarzweig Z-c1, Spinmittel                                          : Delta E = -1.106107  -> sigma_rel = +1 tiefer
+    V5  J_B-Paar (H440), Grundzustand Z-b, Gamma = 1                                            : Delta E = -0.500000  -> sigma_rel = +1 tiefer
+    V6  wie V1 mit gespiegeltem Rahmen (x -> -x), Triplett                                      : Delta E = -1.000000  -> sigma_rel = +1 tiefer
+    Das Vorzeichen wechselt zwischen V1/V2/V6/V3-V5: Das Woerterbuch (E2, E4, E7) legt es nicht fest.
+
+B5  Energiezweig unter dem Woerterbuch: positive Energie (V1-V3), Paarzweig (V4) oder Grundzustand der J_B-Form (V5)?
+    Lepton-Familien sind im Bestand Spektren der Operatoren C(1, d) (H300:20, Massen l_k^2 >= 0) -> 'positive Energie' ist die einzige Lesart mit Gegenstueck fuer ein massives Teilchen; der Paarzweig ist der H443-Antiteilchen-Zweig (H444 Lesart A/C: C tauscht nicht Re <-> Im); die H440-Form hat kein Sedenionen-Bild. Ein Bestandssatz, der 'Leptonen = Zweig positiver Energie' sagt, fehlt jedoch (H463 C: 0 Treffer).
+
+Laufzeit 45 s.  Ende k694.

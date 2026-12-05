@@ -1,0 +1,27 @@
+# k656b_out.txt: Ausgabe von k656b_gegenprobe.wl (Wolfram Language, MCP-Evaluator). Lauf in zwei Teilen, weil der Evaluator im ersten Lauf
+# nach dem T1-Teil mit $Failed abbrach (FullSimplify der Symmetrie-Differenz zu schwer); die Symmetrie wurde danach mit Simplify je Komponente
+# gerechnet (so steht es jetzt im .wl). Zeilen unten sind aus der 2D-Formatierung der Print-Ausgabe in eine Zeile uebertragen (Inhalt unveraendert).
+# Warnungen: erster Lauf: Do::write "Tag List in {lo, hi} is Protected" (Iteratorvariablen lo, hi) -> behoben (Variable w), Fenster-Zeilen aus dem
+#            zweiten Lauf; Symmetrie-Lauf: Symbol::undefined2 "Global symbols U ... undefined" (Modul-Variable U, nur Warnung, Ergebnis unberuehrt);
+#            General::messages. Im ersten Lauf "Out[1]= $Failed" nach dem T1-Teil (Symmetrie-Block). Zweiter Lauf: Out[1]= Null.
+
+Massenamplituden 1+Sqrt2 Cos(2Pi k/3 - d), schwerste Generation (numerisch, d = -59..59 Grad Schritt 1): {0}
+--- sign(c) = 1, Wort ((U0U1)U2)
+Kernvektor (Komponenten 1 und 9, Rest): {(Cos[dl] + Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] - Sin[dl])/2}; Rest = {0}
+cos^2(psi) = (Cos[dl] + Sqrt[3] Sin[dl])^2/4  (|Kern|^2 = 1)
+psi(delta) = ArcTan[Cos[dl] + Sqrt[3] Sin[dl], Sqrt[3] Cos[dl] - Sin[dl]]
+  Fenster (0,60) Grad: cos^2 = 1/2 bei delta = {{dl -> 2 ArcTan[Root[1 - 8 #1 + 2 #1^2 + 8 #1^3 + #1^4 & , 3]]}} = {15.} Grad
+  Fenster (-60,0) Grad: cos^2 = 1/2 bei delta = {} = 57.2958 dl Grad      (leere Loesungsmenge; "57.2958 dl" ist nur die unausgewertete Formatierung von N[(dl /. {})/Degree])
+  delta=15 Grad: cos^2 = 1/2; delta=-15 Grad: cos^2 = (2 - Sqrt[3])/4
+--- sign(c) = -1, Wort ((U0U2)U1)
+Kernvektor (Komponenten 1 und 9, Rest): {(-Cos[dl] + Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] + Sin[dl])/2}; Rest = {0}
+cos^2(psi) = (Cos[dl] - Sqrt[3] Sin[dl])^2/4  (|Kern|^2 = 1)
+psi(delta) = ArcTan[-Cos[dl] + Sqrt[3] Sin[dl], Sqrt[3] Cos[dl] + Sin[dl]]
+  Fenster (0,60) Grad: cos^2 = 1/2 bei delta = {} = 57.2958 dl Grad      (leere Loesungsmenge)
+  Fenster (-60,0) Grad: cos^2 = 1/2 bei delta = {{dl -> 2 ArcTan[Root[1 + 8 #1 + 2 #1^2 - 8 #1^3 + #1^4 & , 2]]}} = {-15.} Grad
+  delta=15 Grad: cos^2 = (2 - Sqrt[3])/4; delta=-15 Grad: cos^2 = 1/2
+Symmetrie: Komponenten (c=+,d): {(Cos[dl] + Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] - Sin[dl])/2}; (c=-,-d,t'): {(-Cos[dl] - Sqrt[3] Sin[dl])/2, (Sqrt[3] Cos[dl] - Sin[dl])/2}
+Differenz der Komponenten 1: Cos[dl] + Sqrt[3] Sin[dl]; Summe der Komponenten 9: Sqrt[3] Cos[dl] - Sin[dl]; Differenz Komponenten 9: 0
+cos^2-Differenz: 0; Rest beider: {0}
+Ende Symmetrie.
+Out[1]= Null

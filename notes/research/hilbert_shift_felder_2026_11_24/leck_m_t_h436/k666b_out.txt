@@ -1,0 +1,24 @@
+# Ausgabe von k666b_gegenprobe.wl (Wolfram-Kernel ueber MCP-Evaluator, woertlich; wolframscript lokal nicht vorhanden)
+# Warnung (kein Rechenfehler): Symbol::undefined2: Global symbols "Ra, JB, S, Ev, Bv, ... EM, BM" are undefined. (Linter-Hinweis auf Definitionen im selben Aufruf)
+# Warnung: General::messages: Messages were generated which may indicate errors. (nur Folge der Linter-Meldung; Rueckgabewert Out[1]= Null)
+gamma_L = 1.864699580
+T1 JRJ - R(-a) = {{0, 0, 0}, {0, 0, 0}}
+T1 JRJ - R(+a) = {{2 b1 Sin[a], 2 b2 Sin[a], 2 b3 Sin[a]}, {-2 e1 Sin[a], -2 e2 Sin[a], -2 e3 Sin[a]}}
+T1 s(R_a) - e^(2ia) s = 0
+T2 u(R)-u = 0
+T2 S(R)-S = {0, 0, 0}
+T2 sigma(R)-sigma = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+T2 J_B: u'-u, S'+S, sigma'-sigma = {0, {0, 0, 0}, {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}}
+T2 J_B: s' + Conjugate[s] = 0
+T2 <sin^2(a0 sin t)> exakt = ConditionalExpression[(1 - BesselJ[0, 2 a0])/2, a0 \[Element] Reals]
+T2 Reihe = a0^2/2 - a0^4/8 + a0^6/72 + O[a0]^7
+T2 Zahl a0=0.1: 0.00498751388021  numerisch NIntegrate: 0.00498751
+T2 Aenderung E-Anteil = -0.00267470102641
+T3 S(M) = {0, 0, 0.4220202569}  S(J_B M) = {0, 0, -0.4220202569}  |Delta S|/u = 0.8440405138
+T3 b3 = 2beta/(1+x) = 0.8440405138
+T3 F(a)=E' = {1250000 Cos[a]/Sqrt[2034135177049], -686757 Sin[a]/Sqrt[2034135177049], 0}  Serie: {1250000/Sqrt[2034135177049] - 625000 a^2/Sqrt[2034135177049] + O[a]^3, -686757 a/Sqrt[2034135177049] + O[a]^3, 0}
+T3 <F_x> = 0.8742460773
+T4a u^2-|s|^2-4|S|^2 = 0
+T4b Delta/u = 2/gL = 1.07255883017
+T5 Zuwachs/u (a0=0.1) = 0.00267470102641
+T5 B^2 unter R_a - (x/(1+x)+Sin[a]^2/gL) = 0

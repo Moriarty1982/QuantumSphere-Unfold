@@ -1,0 +1,345 @@
+==============================================================================================================
+H424 (k654)  Legt die Linkshaendigkeit von G das Klammerungs-Bit fest? T1-T3 gemaess Vorab_H424.md (ohne Urteil)
+==============================================================================================================
+Kontrolle: Faelle (N) 1344, (G) 336, phi = 0.0395773407, delta_I = 15 deg
+K Antiautomorphismus K(xy)=K(y)K(x): 1.8e-15; K G K = L8 + R8/2: True; K e8 = -e8 und K n = -n fuer n in Im O: True
+
+==============================================================================================================
+T1  Spiegelung K auf Felder, Massen, die sechs Woerter, Kernwinkel
+==============================================================================================================
+
+  (a) K auf U_k = u(theta_k, n_k), theta_k = 2 pi k/3 - delta: K U_k = -U_k (U_k rein imaginaer). Gleich u(theta_k, -n_k) = u(theta_k + pi, n_k).
+      K U_k + U_k = 0 (kanonisch, delta = 15 deg): 0.0e+00
+      Suche: fuer welche delta' und welche (N)-Faelle t' gilt (K U_0, K U_1, K U_2) = fields_from(delta', t') (gleiche Reihenfolge k)?
+      delta = 15 deg: delta' (mod 360, deg) mit mindestens einem passenden Fall, Anzahl Faelle: {15.0: 1, 195.0: 1}
+        darunter delta' = delta: 1 Fall (Triple mit n -> -n); delta' = -delta: 0; delta' = -delta + 180: 0
+      delta = 30 deg: delta' (mod 360, deg) mit mindestens einem passenden Fall, Anzahl Faelle: {30.0: 1, 210.0: 1}
+        darunter delta' = delta: 1 Fall (Triple mit n -> -n); delta' = -delta: 0; delta' = -delta + 180: 0
+      Folgerung (a): K U_k(delta; n) = U_k(delta; -n) (gleiche k, gleiche delta, Richtung gespiegelt) bzw. = U_k(delta + pi; n). k -> -k mit delta -> -delta kommt nicht vor (siehe Suchergebnis).
+
+  (b) K auf Massen (Kopien-Lesart m_k = 1 + sqrt2 cos theta_k):
+      delta = 15 deg: Original m = [2.3660, 0.6340, -0.0000] (U0>U1>U2); Lesart (theta, -n): m' = [2.3660, 0.6340, -0.0000] (gleich, U0>U1>U2); Lesart phase theta+pi: m' = [-0.3660, 1.3660, 2.0000] = 2 - m (U2>U1>U0, Ordnung umgekehrt)
+      delta = 30 deg: Original m = [2.2247, 1.0000, -0.2247] (U0>U1>U2); Lesart (theta, -n): m' = [2.2247, 1.0000, -0.2247] (gleich, U0>U1>U2); Lesart phase theta+pi: m' = [-0.2247, 1.0000, 2.2247] = 2 - m (U2>U1>U0, Ordnung umgekehrt)
+      delta = 45 deg: Original m = [2.0000, 1.3660, -0.3660] (U0>U1>U2); Lesart (theta, -n): m' = [2.0000, 1.3660, -0.3660] (gleich, U0>U1>U2); Lesart phase theta+pi: m' = [0.0000, 0.6340, 2.3660] = 2 - m (U2>U1>U0, Ordnung umgekehrt)
+      (Die Massenordnung bleibt unter K erhalten, wenn das Bild als Feld mit gespiegelter Richtung n -> -n gelesen wird (Fall t' = -t, gleiches delta); sie kehrt sich um, wenn man die Phase theta -> theta + pi statt der Richtung liest.)
+
+  (c) K auf die sechs massengeordneten Woerter: K(W) = Wort in den gespiegelten Feldern U'_k = K U_k = -U_k; Identifikation unter allen 18 Schluesseln
+      absteigend links  (U0U1)U2             K(W) = Counter({(('+', '((U0U1)U2)'), ('-', '((U1U0)U2)'), ('-', '(U2(U0U1))'), ('+', '(U2(U1U0))'), ('+', 'A[U0,U2,U1]'), ('-', 'A[U1,U2,U0]')): 111})
+      aufsteigend rechts U2(U1U0)            K(W) = Counter({(('+', '((U0U1)U2)'), ('-', '((U1U0)U2)'), ('-', '(U2(U0U1))'), ('+', '(U2(U1U0))'), ('+', 'A[U0,U2,U1]'), ('-', 'A[U1,U2,U0]')): 111})
+      aufsteigend links  (U2U1)U0            K(W) = Counter({(('+', '(U0(U1U2))'), ('-', '(U0(U2U1))'), ('-', '((U1U2)U0)'), ('+', '((U2U1)U0)'), ('-', 'A[U1,U0,U2]'), ('+', 'A[U2,U0,U1]')): 111})
+      absteigend rechts U0(U1U2)             K(W) = Counter({(('+', '(U0(U1U2))'), ('-', '(U0(U2U1))'), ('-', '((U1U2)U0)'), ('+', '((U2U1)U0)'), ('-', 'A[U1,U0,U2]'), ('+', 'A[U2,U0,U1]')): 111})
+      absteigend Assoziator A[U0,U1,U2]      K(W) = Counter({(('+', '((U0U2)U1)'), ('-', '(U1(U0U2))'), ('+', '(U1(U2U0))'), ('-', '((U2U0)U1)'), ('+', 'A[U0,U1,U2]'), ('-', 'A[U2,U1,U0]')): 111})
+      aufsteigend Assoziator A[U2,U1,U0]     K(W) = Counter({(('-', '((U0U2)U1)'), ('+', '(U1(U0U2))'), ('-', '(U1(U2U0))'), ('+', '((U2U0)U1)'), ('-', 'A[U0,U1,U2]'), ('+', 'A[U2,U1,U0]')): 111})
+      -> Bild ist jeweils das umgekehrte Wort in den gespiegelten Feldern (Vorzeichen + : K((U0U1)U2) = U'2(U'1U'0) mit U' = K U).
+      Klassen: Paare gleicher Kernwinkel-Geraden (siehe (e)); hier die Zuordnung Original -> Bild:
+        ((U0U1)U2)     -> (('+', '((U0U1)U2)'), ('-', '((U1U0)U2)'), ('-', '(U2(U0U1))'), ('+', '(U2(U1U0))'), ('+', 'A[U0,U2,U1]'), ('-', 'A[U1,U2,U0]'))
+        (U2(U1U0))     -> (('+', '((U0U1)U2)'), ('-', '((U1U0)U2)'), ('-', '(U2(U0U1))'), ('+', '(U2(U1U0))'), ('+', 'A[U0,U2,U1]'), ('-', 'A[U1,U2,U0]'))
+        ((U2U1)U0)     -> (('+', '(U0(U1U2))'), ('-', '(U0(U2U1))'), ('-', '((U1U2)U0)'), ('+', '((U2U1)U0)'), ('-', 'A[U1,U0,U2]'), ('+', 'A[U2,U0,U1]'))
+        (U0(U1U2))     -> (('+', '(U0(U1U2))'), ('-', '(U0(U2U1))'), ('-', '((U1U2)U0)'), ('+', '((U2U1)U0)'), ('-', 'A[U1,U0,U2]'), ('+', 'A[U2,U0,U1]'))
+        A[U0,U1,U2]    -> (('+', '((U0U2)U1)'), ('-', '(U1(U0U2))'), ('+', '(U1(U2U0))'), ('-', '((U2U0)U1)'), ('+', 'A[U0,U1,U2]'), ('-', 'A[U2,U1,U0]'))
+        A[U2,U1,U0]    -> (('-', '((U0U2)U1)'), ('+', '(U1(U0U2))'), ('-', '(U1(U2U0))'), ('+', '((U2U0)U1)'), ('-', 'A[U0,U1,U2]'), ('+', 'A[U2,U1,U0]'))
+
+  (d) Anti-Automorphismus-Identitaet fuer den Transport: K(n3 W) = K(W) K(n3) = W' n3', K(W n3) = n3' W'  (n3' = K n3 = n3 der gespiegelten Felder = -n3). Pruefung ueber alle 1344 Faelle, 6 Woerter, delta = pi/12, pi/12 - phi:
+      max |K(n3 W) - W' n3'| = 0.0e+00; max |K(W n3) - n3' W'| = 0.0e+00; Kernwinkel des Bildes = -(Kernwinkel des Originals) mod 180: max Abweichung 0.0e+00 deg (32256 Pruefungen)
+      Der Kernwinkel des Bildes ist -psi (K flippt e8): Gerade psi -> -psi; cos^2 unveraendert.
+
+  (e) Treffer cos^2(Kernwinkel) = 1/2 in delta in (0,60 deg): Original (n3.W und W.n3) und Bild (Wort in U', gespiegelter Transport), kanonischer Fall, direkt (Gitter 0.05 deg + Bisektion):
+      absteigend links  (U0U1)U2             n3.W: Treffer delta = [15.0] | Bild ((U0U1)U2) W.n3 (in t' = K t): [15.0]
+      absteigend links  (U0U1)U2             W.n3: Treffer delta = [15.0] | Bild ((U0U1)U2) n3.W (in t' = K t): [15.0]
+      aufsteigend rechts U2(U1U0)            n3.W: Treffer delta = [15.0] | Bild ((U0U1)U2) W.n3 (in t' = K t): [15.0]
+      aufsteigend rechts U2(U1U0)            W.n3: Treffer delta = [15.0] | Bild ((U0U1)U2) n3.W (in t' = K t): [15.0]
+      aufsteigend links  (U2U1)U0            n3.W: Treffer delta = [45.0] | Bild (U0(U1U2)) W.n3 (in t' = K t): [45.0]
+      aufsteigend links  (U2U1)U0            W.n3: Treffer delta = [45.0] | Bild (U0(U1U2)) n3.W (in t' = K t): [45.0]
+      absteigend rechts U0(U1U2)             n3.W: Treffer delta = [45.0] | Bild (U0(U1U2)) W.n3 (in t' = K t): [45.0]
+      absteigend rechts U0(U1U2)             W.n3: Treffer delta = [45.0] | Bild (U0(U1U2)) n3.W (in t' = K t): [45.0]
+      absteigend Assoziator A[U0,U1,U2]      n3.W: Treffer delta = [] | Bild ((U0U2)U1) W.n3 (in t' = K t): []
+      absteigend Assoziator A[U0,U1,U2]      W.n3: Treffer delta = [] | Bild ((U0U2)U1) n3.W (in t' = K t): []
+      aufsteigend Assoziator A[U2,U1,U0]     n3.W: Treffer delta = [] | Bild ((U0U2)U1) W.n3 (in t' = K t): []
+      aufsteigend Assoziator A[U2,U1,U0]     W.n3: Treffer delta = [] | Bild ((U0U2)U1) n3.W (in t' = K t): []
+      Klassen nach Trefferlisten (n3.W, kanonisch):
+        Treffer [15.0]: ['((U0U1)U2)', '(U2(U1U0))']
+        Treffer [45.0]: ['((U2U1)U0)', '(U0(U1U2))']
+        Treffer []: ['A[U0,U1,U2]', 'A[U2,U1,U0]']
+      Klassen nach Trefferlisten (W.n3, kanonisch):
+        Treffer [15.0]: ['((U0U1)U2)', '(U2(U1U0))']
+        Treffer [45.0]: ['((U2U1)U0)', '(U0(U1U2))']
+        Treffer []: ['A[U0,U1,U2]', 'A[U2,U1,U0]']
+      Bild-Klassen (die Trefferliste des Bildes steht oben je Zeile; Original-Klasse = Bild-Klasse, wenn die Listen gleich sind):
+        alle sechs Woerter, beide Seiten: Trefferliste Bild = Trefferliste Original (Seitentausch): True
+
+  (f) alle 1344 (N)-Faelle: Treffer delta in (0,60) aus dem Gesetz psi(delta) = psi0 -+ delta (an 5 delta geprueft, sonst direkt). Menge der Trefferlisten je Wort/Seite (Original | Bild):
+      absteigend links  (U0U1)U2             n3.W: Original {(np.float64(15.0),): 1344} | Bild {(np.float64(15.0),): 1344}
+      absteigend links  (U0U1)U2             W.n3: Original {(np.float64(15.0),): 1344} | Bild {(np.float64(15.0),): 1344}
+      aufsteigend rechts U2(U1U0)            n3.W: Original {(np.float64(15.0),): 1344} | Bild {(np.float64(15.0),): 1344}
+      aufsteigend rechts U2(U1U0)            W.n3: Original {(np.float64(15.0),): 1344} | Bild {(np.float64(15.0),): 1344}
+      aufsteigend links  (U2U1)U0            n3.W: Original {(np.float64(45.0),): 1344} | Bild {(np.float64(45.0),): 1344}
+      aufsteigend links  (U2U1)U0            W.n3: Original {(np.float64(45.0),): 1344} | Bild {(np.float64(45.0),): 1344}
+      absteigend rechts U0(U1U2)             n3.W: Original {(np.float64(45.0),): 1344} | Bild {(np.float64(45.0),): 1344}
+      absteigend rechts U0(U1U2)             W.n3: Original {(np.float64(45.0),): 1344} | Bild {(np.float64(45.0),): 1344}
+      absteigend Assoziator A[U0,U1,U2]      n3.W: Original {(): 1344} | Bild {(): 1344}
+      absteigend Assoziator A[U0,U1,U2]      W.n3: Original {(): 1344} | Bild {(): 1344}
+      aufsteigend Assoziator A[U2,U1,U0]     n3.W: Original {(): 1344} | Bild {(): 1344}
+      aufsteigend Assoziator A[U2,U1,U0]     W.n3: Original {(): 1344} | Bild {(): 1344}
+      Faelle ohne einfaches Gesetz (direkt gerechnet): 0
+
+  (g) Kernwinkel des Bildes bei delta = 15 deg (kanonisch) und Lage des 45-Grad-Treffers: Tabelle Original/Bild
+      absteigend links  (U0U1)U2             n3.W: psi =  45.0000, cos^2 0.500000 | Bild ((U0U1)U2) W.n3: psi = 135.0000, cos^2 0.500000
+      absteigend links  (U0U1)U2             W.n3: psi = 135.0000, cos^2 0.500000 | Bild ((U0U1)U2) n3.W: psi =  45.0000, cos^2 0.500000
+      aufsteigend rechts U2(U1U0)            n3.W: psi =  45.0000, cos^2 0.500000 | Bild ((U0U1)U2) W.n3: psi = 135.0000, cos^2 0.500000
+      aufsteigend rechts U2(U1U0)            W.n3: psi = 135.0000, cos^2 0.500000 | Bild ((U0U1)U2) n3.W: psi =  45.0000, cos^2 0.500000
+      aufsteigend links  (U2U1)U0            n3.W: psi = 165.0000, cos^2 0.933013 | Bild (U0(U1U2)) W.n3: psi =  15.0000, cos^2 0.933013
+      aufsteigend links  (U2U1)U0            W.n3: psi =  15.0000, cos^2 0.933013 | Bild (U0(U1U2)) n3.W: psi = 165.0000, cos^2 0.933013
+      absteigend rechts U0(U1U2)             n3.W: psi = 165.0000, cos^2 0.933013 | Bild (U0(U1U2)) W.n3: psi =  15.0000, cos^2 0.933013
+      absteigend rechts U0(U1U2)             W.n3: psi =  15.0000, cos^2 0.933013 | Bild (U0(U1U2)) n3.W: psi = 165.0000, cos^2 0.933013
+      absteigend Assoziator A[U0,U1,U2]      n3.W: psi = 105.0000, cos^2 0.066987 | Bild ((U0U2)U1) W.n3: psi =  75.0000, cos^2 0.066987
+      absteigend Assoziator A[U0,U1,U2]      W.n3: psi =  75.0000, cos^2 0.066987 | Bild ((U0U2)U1) n3.W: psi = 105.0000, cos^2 0.066987
+      aufsteigend Assoziator A[U2,U1,U0]     n3.W: psi = 105.0000, cos^2 0.066987 | Bild ((U0U2)U1) W.n3: psi =  75.0000, cos^2 0.066987
+      aufsteigend Assoziator A[U2,U1,U0]     W.n3: psi =  75.0000, cos^2 0.066987 | Bild ((U0U2)U1) n3.W: psi = 105.0000, cos^2 0.066987
+
+==============================================================================================================
+T2  G-gewichtete Produkte (blind): (p1) gewichtete Klammer, (p2) Ableitungsdefekt
+==============================================================================================================
+  Kontrolle D_G: D_G(x,y) fuer Zufallsvektoren ist nicht null (G keine Ableitung), D_G(x,1)?  |D_G(x,e0)| = 5.4993  (G e0 = Kern-Drehung)
+
+  Kanonischer Fall (e1,e2,e4): Anteil in R4 (|z|^2/|W|^2), Rest ausserhalb R4, |W| bei delta = 15 deg und 40 deg; Kernwinkelgesetz je Seite:
+
+   (p1) B_G  = 1/2 (xy)z + x(yz) | absteigend (U0,U1,U2)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/1.3229; delta=40: 1.000000/0.0000/1.3229
+      n3.W: psi(delta) = 19.1066 - delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 14.107, |Kern|=1.3229; 15: psi=  4.107, |Kern|=1.3229; 30: psi=169.107, |Kern|=1.3229; 45: psi=154.107, |Kern|=1.3229; 55: psi=144.107, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+      W.n3: psi(delta) = 160.8934 + delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=165.893, |Kern|=1.3229; 15: psi=175.893, |Kern|=1.3229; 30: psi= 10.893, |Kern|=1.3229; 45: psi= 25.893, |Kern|=1.3229; 55: psi= 35.893, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+
+   (p1) B_G  = 1/2 (xy)z + x(yz) | aufsteigend (U2,U1,U0)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/1.3229; delta=40: 1.000000/0.0000/1.3229
+      n3.W: psi(delta) = 40.8934 - delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 35.893, |Kern|=1.3229; 15: psi= 25.893, |Kern|=1.3229; 30: psi= 10.893, |Kern|=1.3229; 45: psi=175.893, |Kern|=1.3229; 55: psi=165.893, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+      W.n3: psi(delta) = 139.1066 + delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=144.107, |Kern|=1.3229; 15: psi=154.107, |Kern|=1.3229; 30: psi=169.107, |Kern|=1.3229; 45: psi=  4.107, |Kern|=1.3229; 55: psi= 14.107, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+
+   (p1) B_KGK = (xy)z + 1/2 x(yz) | absteigend (U0,U1,U2)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/1.3229; delta=40: 1.000000/0.0000/1.3229
+      n3.W: psi(delta) = 40.8934 - delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 35.893, |Kern|=1.3229; 15: psi= 25.893, |Kern|=1.3229; 30: psi= 10.893, |Kern|=1.3229; 45: psi=175.893, |Kern|=1.3229; 55: psi=165.893, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+      W.n3: psi(delta) = 139.1066 + delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=144.107, |Kern|=1.3229; 15: psi=154.107, |Kern|=1.3229; 30: psi=169.107, |Kern|=1.3229; 45: psi=  4.107, |Kern|=1.3229; 55: psi= 14.107, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+
+   (p1) B_KGK = (xy)z + 1/2 x(yz) | aufsteigend (U2,U1,U0)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/1.3229; delta=40: 1.000000/0.0000/1.3229
+      n3.W: psi(delta) = 19.1066 - delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 14.107, |Kern|=1.3229; 15: psi=  4.107, |Kern|=1.3229; 30: psi=169.107, |Kern|=1.3229; 45: psi=154.107, |Kern|=1.3229; 55: psi=144.107, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+      W.n3: psi(delta) = 160.8934 + delta (mod 180), |Kern| = 1.322876 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=165.893, |Kern|=1.3229; 15: psi=175.893, |Kern|=1.3229; 30: psi= 10.893, |Kern|=1.3229; 45: psi= 25.893, |Kern|=1.3229; 55: psi= 35.893, |Kern|=1.3229
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) []; aus Formel []
+
+   (p2) D_G(D_G(x,y),z) | absteigend (U0,U1,U2)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 60.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 55.000, |Kern|=2.2500; 15: psi= 45.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 15.000, |Kern|=2.2500; 55: psi=  5.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+      W.n3: psi(delta) = 120.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=125.000, |Kern|=2.2500; 15: psi=135.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=165.000, |Kern|=2.2500; 55: psi=175.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+
+   (p2) D_G(x,D_G(y,z)) | absteigend (U0,U1,U2)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 180.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=175.000, |Kern|=2.2500; 15: psi=165.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=135.000, |Kern|=2.2500; 55: psi=125.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+      W.n3: psi(delta) = 0.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=  5.000, |Kern|=2.2500; 15: psi= 15.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 45.000, |Kern|=2.2500; 55: psi= 55.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+
+   (p2) D_G(D_G(x,y),z) | aufsteigend (U2,U1,U0)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 180.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=175.000, |Kern|=2.2500; 15: psi=165.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=135.000, |Kern|=2.2500; 55: psi=125.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+      W.n3: psi(delta) = 0.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=  5.000, |Kern|=2.2500; 15: psi= 15.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 45.000, |Kern|=2.2500; 55: psi= 55.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+
+   (p2) D_G(x,D_G(y,z)) | aufsteigend (U2,U1,U0)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 60.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 55.000, |Kern|=2.2500; 15: psi= 45.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 15.000, |Kern|=2.2500; 55: psi=  5.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+      W.n3: psi(delta) = 120.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=125.000, |Kern|=2.2500; 15: psi=135.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=165.000, |Kern|=2.2500; 55: psi=175.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+
+   (p2) D_KGK(D_KGK(x,y),z) | absteigend (U0,U1,U2)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 60.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 55.000, |Kern|=2.2500; 15: psi= 45.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 15.000, |Kern|=2.2500; 55: psi=  5.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+      W.n3: psi(delta) = 120.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=125.000, |Kern|=2.2500; 15: psi=135.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=165.000, |Kern|=2.2500; 55: psi=175.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+
+   (p2) D_KGK(x,D_KGK(y,z)) | absteigend (U0,U1,U2)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 180.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=175.000, |Kern|=2.2500; 15: psi=165.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=135.000, |Kern|=2.2500; 55: psi=125.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+      W.n3: psi(delta) = 0.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=  5.000, |Kern|=2.2500; 15: psi= 15.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 45.000, |Kern|=2.2500; 55: psi= 55.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+
+   (p2) D_KGK(D_KGK(x,y),z) | aufsteigend (U2,U1,U0)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 180.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=175.000, |Kern|=2.2500; 15: psi=165.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=135.000, |Kern|=2.2500; 55: psi=125.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+      W.n3: psi(delta) = 0.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=  5.000, |Kern|=2.2500; 15: psi= 15.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 45.000, |Kern|=2.2500; 55: psi= 55.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [45.0]; aus Formel [np.float64(45.0)]
+
+   (p2) D_KGK(x,D_KGK(y,z)) | aufsteigend (U2,U1,U0)
+      R4-Anteil/Rest/|W|: delta=15: 1.000000/0.0000/2.2500; delta=40: 1.000000/0.0000/2.2500
+      n3.W: psi(delta) = 60.0000 - delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi= 55.000, |Kern|=2.2500; 15: psi= 45.000, |Kern|=2.2500; 30: psi= 30.000, |Kern|=2.2500; 45: psi= 15.000, |Kern|=2.2500; 55: psi=  5.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+      W.n3: psi(delta) = 120.0000 + delta (mod 180), |Kern| = 2.250000 konstant; Rest ausserhalb Kern 0.00e+00
+          Stichproben: 5: psi=125.000, |Kern|=2.2500; 15: psi=135.000, |Kern|=2.2500; 30: psi=150.000, |Kern|=2.2500; 45: psi=165.000, |Kern|=2.2500; 55: psi=175.000, |Kern|=2.2500
+          delta in (0,60) mit cos^2 = 1/2: direkt (Gitter 0.01 deg + Bisektion) [15.0]; aus Formel [np.float64(15.0)]
+
+  Alle 1344 (N)-Faelle: Treffermengen (Menge der Trefferlisten, Anzahl Faelle) und R4-Anteil-Bereich je Bildung/Seite; Faelle ohne lineares Gesetz direkt (Gitter 0.25 deg):
+   (p1) B_G  = 1/2 (xy)z + x(yz) | absteigend (U0,U1,U2): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(): 1344}  (ohne Gesetz: 0)
+      W.n3: {(): 1344}  (ohne Gesetz: 0)
+   (p1) B_G  = 1/2 (xy)z + x(yz) | aufsteigend (U2,U1,U0): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(): 1344}  (ohne Gesetz: 0)
+      W.n3: {(): 1344}  (ohne Gesetz: 0)
+   (p1) B_KGK = (xy)z + 1/2 x(yz) | absteigend (U0,U1,U2): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(): 1344}  (ohne Gesetz: 0)
+      W.n3: {(): 1344}  (ohne Gesetz: 0)
+   (p1) B_KGK = (xy)z + 1/2 x(yz) | aufsteigend (U2,U1,U0): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(): 1344}  (ohne Gesetz: 0)
+      W.n3: {(): 1344}  (ohne Gesetz: 0)
+   (p2) D_G(D_G(x,y),z) | absteigend (U0,U1,U2): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+   (p2) D_G(x,D_G(y,z)) | absteigend (U0,U1,U2): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+   (p2) D_G(D_G(x,y),z) | aufsteigend (U2,U1,U0): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+   (p2) D_G(x,D_G(y,z)) | aufsteigend (U2,U1,U0): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+   (p2) D_KGK(D_KGK(x,y),z) | absteigend (U0,U1,U2): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+   (p2) D_KGK(x,D_KGK(y,z)) | absteigend (U0,U1,U2): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+   (p2) D_KGK(D_KGK(x,y),z) | aufsteigend (U2,U1,U0): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(45.0),): 1344}  (ohne Gesetz: 0)
+   (p2) D_KGK(x,D_KGK(y,z)) | aufsteigend (U2,U1,U0): R4-Anteil in [1.00000, 1.00000]
+      n3.W: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+      W.n3: {(np.float64(15.0),): 1344}  (ohne Gesetz: 0)
+
+==============================================================================================================
+T3  G -> KGK bei festem Q: Aenderung der Klassen/Treffer; relative Hand; Fundstellen
+==============================================================================================================
+  (a) Vergleich G- gegen KGK-Bildung (kanonisch, direkte Trefferlisten aus T2):
+      (p1) absteigend (U0,U1,U2) n3.W: B_G [] | B_KGK [] | gleich: True
+      (p1) absteigend (U0,U1,U2) W.n3: B_G [] | B_KGK [] | gleich: True
+      (p1) aufsteigend (U2,U1,U0) n3.W: B_G [] | B_KGK [] | gleich: True
+      (p1) aufsteigend (U2,U1,U0) W.n3: B_G [] | B_KGK [] | gleich: True
+      (p2) D_.(D_.(x,y),z) absteigend (U0,U1,U2) n3.W: G [15.0] | KGK [15.0] | gleich: True
+      (p2) D_.(D_.(x,y),z) absteigend (U0,U1,U2) W.n3: G [15.0] | KGK [15.0] | gleich: True
+      (p2) D_.(x,D_.(y,z)) absteigend (U0,U1,U2) n3.W: G [45.0] | KGK [45.0] | gleich: True
+      (p2) D_.(x,D_.(y,z)) absteigend (U0,U1,U2) W.n3: G [45.0] | KGK [45.0] | gleich: True
+      (p2) D_.(D_.(x,y),z) aufsteigend (U2,U1,U0) n3.W: G [45.0] | KGK [45.0] | gleich: True
+      (p2) D_.(D_.(x,y),z) aufsteigend (U2,U1,U0) W.n3: G [45.0] | KGK [45.0] | gleich: True
+      (p2) D_.(x,D_.(y,z)) aufsteigend (U2,U1,U0) n3.W: G [15.0] | KGK [15.0] | gleich: True
+      (p2) D_.(x,D_.(y,z)) aufsteigend (U2,U1,U0) W.n3: G [15.0] | KGK [15.0] | gleich: True
+
+  (b) Relative Hand: Q = Q(e8) = 1/2 - (i/6)(L8 + 2 R8) (H334, k633), Q'_K = K Q K.
+      Q(e8) - 1/2 - (i/3) G: 0.0e+00; Q'_K - 1/2 - (i/3) KGK: 0.0e+00; gemischt Q - 1/2 - (i/3) KGK: 1.41
+      Kommutatoren: |[Q,G]| = 0.0e+00, |[Q,KGK]| = 0.0e+00, |[Q'_K,G]| = 0.0e+00, |[Q'_K,KGK]| = 0.0e+00
+      Ladungssektor-Gewichte unter festem Q (Q = Q(e8)) der Bildungen (kanonisch, delta = 15 deg), voller Vektor W und sein R4-Anteil:
+        (p1) B_G  = 1/2 (xy)z + x(yz) | absteigend (U0,U1,U2): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p1) B_G  = 1/2 (xy)z + x(yz) | aufsteigend (U2,U1,U0): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p1) B_KGK = (xy)z + 1/2 x(yz) | absteigend (U0,U1,U2): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p1) B_KGK = (xy)z + 1/2 x(yz) | aufsteigend (U2,U1,U0): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_G(D_G(x,y),z) | absteigend (U0,U1,U2): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_G(x,D_G(y,z)) | absteigend (U0,U1,U2): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_G(D_G(x,y),z) | aufsteigend (U2,U1,U0): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_G(x,D_G(y,z)) | aufsteigend (U2,U1,U0): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_KGK(D_KGK(x,y),z) | absteigend (U0,U1,U2): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_KGK(x,D_KGK(y,z)) | absteigend (U0,U1,U2): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_KGK(D_KGK(x,y),z) | aufsteigend (U2,U1,U0): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+        (p2) D_KGK(x,D_KGK(y,z)) | aufsteigend (U2,U1,U0): W {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}; R4-Anteil {np.float64(0.333333): 0.5, np.float64(0.666667): 0.5}
+      Folgerung (b): die Produkte selbst (T2) enthalten Q nicht; Q tritt nur ueber die Sektorgewichte ein. Fuer die Klassen/Treffer (Kernwinkel, cos^2) ist Q nicht beteiligt: die Treffer von G- und KGK-Bildung stehen in (a).
+
+  (c) Fundstellen-Suche nach einer Regel zur relativen Hand D_theta gegen Q: siehe Grep-Ausgabe im Anhang unten (aus dem Repo, nur Zitate).
+
+ZUSAMMENFASSUNG (Zahlen aus den Abschnitten oben)
+  T1: siehe (a)-(g). T2: siehe Tabellen je Bildung. T3: siehe (a)-(c).
+Ende k654.
+
+ANHANG Fundstellen-Grep (T3): relative Hand D_theta gegen Q (Zitate Datei:Zeile), Befehl: grep -rnE 'relative Hand|gleiche Hand|dieselbe Hand|Hand von D_|D_theta.*gegen Q|Hand der Feldgleichung.*Ladung|Hand.*Ladung Q' notes/research sources/research/parts (ohne Ausgabe-Dateien k*_out)
+notes/research/v5_r12_seed_liste_elf_auf_neun/README.md:10:| r12.3 | H405 (k633) | absolute Hand Konvention, K spiegelt Hand, Uhr, Ladung, Anomalie-Auswahl, Wörterbuch, Lage, δ_CP gemeinsam; relative Hand D_θ/Q(e₈) bleibt (Q(e₈) − ½ = (i/3)G nur bei 
+notes/research/v5_r12_seed_liste_elf_auf_neun/README.md:11:| r12.4 | H406 (k634) | 1 : 2 in Q und G aus der Aufspaltung 3 : 1; nachträglich Q(e₇) = ½ − (i/3)·G₈ auf 𝕆; kein Ergebnis hängt an der relativen Hand, S5 entfällt | trägt (nach Abgrenzu
+notes/research/v4_10_0_r78_theta12_kopien_bit/README.md:20:| r78.9 | H266/k483: Händigkeitsregel gibt unter Matrix-Konvention den verworfenen Zweig; „gleiche Hand“ gibt die Daten | trägt teilweise |
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/README.md:3:Frage: Haben die Gewichte L : R = 1 : 2 in der Ladung Q und im Erzeuger G (D_θ) einen gemeinsamen Ursprung, oder braucht S5 („Feldgleichung und Ladung haben dieselbe Hand“)
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/README.md:6:Grenze: Das Urteil hängt an der Abgrenzung „eine relative Hand, die kein Ergebnis benutzt, ist kein Eintrag“; sonst „trägt teilweise“ und Zahl 10.
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Ergebnis_H406.md:28:  - Q(e₈), auf dem die relative Hand aus H405 beruhte, wird außerhalb von H334/H405 nirgends benutzt. Die Berichtigung v5-r04.26 sagt selbst, dass Q(e₈) nicht der L
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Ergebnis_H406.md:33:Die relative Hand, die nach H405 S5 tragen sollte, ist damit eine Eigenschaft der Erkundungsgröße Q(e₈). Ein Ergebnis braucht sie nicht. Nach dem Vorab-Kriterium ent
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Ergebnis_H406.md:51:- S5 entfällt. Seine Nummer bleibt stehen, mit dem Vermerk „entfallen (H406): G = Erzeuger von D_θ hergeleitet (H345), absolute Hand Konvention (H405), keine relativ
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Ergebnis_H406.md:57:- **Abgrenzung (b):** Das Urteil hängt an der vorab festgelegten Abgrenzung (b): Eine relative Hand, die kein Ergebnis benutzt, ist kein Eintrag. Wer sie trotzdem zähl
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Vorab_H406.md:7:- **H405:** Die absolute Hand ist Konvention. S5 heißt jetzt „Feldgleichung D_θ und Ladung Q haben dieselbe Hand“, sichtbar an der exakten Identität Q(e₈) − ½ = 
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Vorab_H406.md:23:Die Gewichte haben einen gemeinsamen Ursprung, und dieselbe Hand ist im Bestand keine eigene Setzung. Dafür müssen zwei Dinge gelten:
+notes/research/hilbert_shift_felder_2026_11_24/ursprung_eins_zwei_h406/Vorab_H406.md:27:  - (b) Kein Ergebnis des Bestands außerhalb der Erkundung H334 benutzt die relative Hand zwischen D_θ und Q. Dann ist sie nicht Teil des Modells.
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Vorab_H405.md:30:S5 ist keine eigene Setzung. Der Teil „G = Erzeuger von D_θ“ ist hergeleitet (H345). Die Händigkeit von D_θ ist eine Konvention: Eine Bestandsoperation (K, gegebenenfal
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Vorab_H405.md:53:  - Fällt ein Ergebnis in der gemischten Kombination anders aus, ist die relative Hand messbar. Dann ist zu prüfen, ob der Bestand sie festlegt oder nur setzt.
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Vorab_H405.md:54:- **D:** Tabelle Objekt × (Bild unter K gültig? | Relation zu D_θ erhalten? | relative Hand messbar? | im Bestand festgelegt oder gesetzt?).
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Vorab_H405.md:58:- **trägt teilweise:** Eine relative Hand ist messbar, aber sie ist bereits ein anderer Eintrag (etwa S4, S8 oder S11) oder folgt aus einer Bestandsregel, etwa der Anomalie-A
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Vorab_H405.md:59:- **widerlegt:** Eine relative Hand zwischen D_θ und einem Bestandsobjekt ist messbar, nicht mitgespiegelt und durch nichts festgelegt. Dann ist S5 eine echte eigene Wahl, ge
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_test_h405.py:319:print("\n##### TEIL D: Tabelle Objekt x (Bild gueltig? | Relation erhalten? | relative Hand messbar? | festgelegt/gesetzt?) #####")
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/README.md:4:Urteil: **trägt teilweise** (die absolute Hand ist Konvention; K spiegelt Hand, Uhr, Ladung, Anomalie-Auswahl, Wörterbuch, Lage und δ_CP gemeinsam; G als Erzeuger von D_θ ist h
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:20:Die **absolute** Hand ist Konvention. Es bleibt aber **eine relative Hand**, die kein anderer Eintrag nennt: die zwischen der Feldgleichung D_θ und der Ladung Q. S5 wird d
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:35:4. **D_θ gegen Q:** Die exakte Identität **Q(e₈) − ½ = (i/3)·G** aus H334 gilt nur, wenn D_θ und Q dieselbe Hand haben, also (L, Q) oder (R, Q′_K). In der gemisc
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:37:   - Der Bestand stellt beide Objekte getrennt auf. Keine Regel verlangt, dass sie dieselbe Hand haben. Die Identität zeigt nur, dass sie es tun.
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:38:   - Diese relative Hand ist messbar und steht in keinem anderen Eintrag.
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:40:Nach dem Vorab-Kriterium ist das „trägt teilweise“: Eine relative Hand ist messbar, und sie folgt nicht aus einer Regel, die selbst keine Setzung ist. Nicht „widerle
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:47:- **Gesetzt (S5, neu gefasst):** „Die Feldgleichung D_θ und die Ladung Q haben dieselbe Hand.“ Gleichbedeutend: Die Gewichte L : R = 1 : 2 in Q und in G liegen auf der
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:49:  - S5 sagte bisher „Hand von G = Hand von D_θ“. Das ist hergeleitet (A). Die eigentliche Setzung hinter S5 ist die relative Hand zur Ladung.
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:53:**Gleich: 7 Zahlen, 2 Bits, 10 strukturelle Setzungen.** S5 ist neu gefasst als „Feldgleichung und Ladung Q haben dieselbe Hand (Gewichte 1 : 2, Q(e₈) − ½ = (i/3)G, 
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_katalog.md:30:| 15 | **H267 Lesart A/B** | `H/hand_feldgleichung_h267/Ergebnis_H267_Hand_Feldgleichung.md:1–30` (gelesen) | T1: G = −3/2 L(e₈) Kern, +½ L(e₈) Richtungen; Lesart A
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_katalog.md:34:## Teil D: Tabelle Objekt × (Bild unter K gültig? | Relation zu D_θ erhalten? | relative Hand messbar? | festgelegt/gesetzt?)
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_katalog.md:36:„Relative Hand messbar“ heißt hier: es gibt in der Rechnung eine Kombination (D_θ L/R) × (Objekt wie im Bestand / gespiegelt), in der ein Ergebnis anders ausfällt. D
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_katalog.md:38:| Objekt | Bild unter K gültig? | Relation zu D_θ erhalten? | relative Hand messbar? | festgelegt/gesetzt? (Fundstelle) |
+notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/k633_katalog.md:43:| Chiralitätsauswahl (6) | ja (anomaliefrei ±iR bezüglich Q'_K, gleiche Ladungspaare und Koeffizienten) | die Auswahl hängt nur an Q, nicht an D_θ; Hand(J_frei) = Hand(
+notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Vorab_H325_Delta_CP_Vorzeichen.md:14:- **H266:** L(e₈) = R(e₈) auf dem Kern, L(e₈) = −R(e₈) auf den Richtungen. Die Daten verlangen „gleiche Hand“ unter Matrix-Konvention (i)
+notes/research/hilbert_shift_felder_2026_11_24/l_statt_r_h401/Ergebnis_H401.md:52:- **Lesarten H267:** J = L gibt Kern : Richtung = −3 (Lesart A, gleiche Hand). J = R gibt +3 (Lesart B). L/R in H400 ist also genau die offene Wahl A/B aus H267.
+notes/research/hilbert_shift_felder_2026_11_24/l_statt_r_h401/Vorab_H401.md:13:    - A: Brannen-Phase, gleiche Hand, Verhältnis −3.
+notes/research/hilbert_shift_felder_2026_11_24/haendigkeit_h266/Ergebnis_H266_Haendigkeit.md:4:(T3 stützt die Matrix-Konvention nicht). Inhaltlich: **Unter der Matrix-Konvention gibt die Händigkeitsregel den verworfenen Zweig; „gleiche Hand“ gibt die
+notes/research/hilbert_shift_felder_2026_11_24/haendigkeit_h266/Ergebnis_H266_Haendigkeit.md:11:  - **gleiche Hand** (i wirkt wie die Masse als L(e₈), H265 T4): s = +1, das Fenster (−31,13°, Daten);
+notes/research/hilbert_shift_felder_2026_11_24/haendigkeit_h266/Ergebnis_H266_Haendigkeit.md:25:- **Ergebnis der Kette (keine neue Setzung):** gleiche Hand ⇒ Daten; Händigkeitsregel ⇒ verworfener Zweig, beides unter (i).
+notes/research/hilbert_shift_felder_2026_11_24/haendigkeit_h266/Ergebnis_H266_Haendigkeit.md:27:  Flavor-Index wie der Ableitungsindex über L(u_θ(eᵢ)) in D_θ, H247? Dann wäre „links“ und damit „gleiche Hand“ vorgegeben). Dieser Hinweis ist ungepr
+notes/research/hilbert_shift_felder_2026_11_24/haendigkeit_h266/README.md:4:Faktor“ gibt „gleiche Hand“ für Masse und Strom das Daten-Vorzeichen; die Händigkeitsregel gibt den verworfenen Zweig. Die Matrix-Konvention selbst wird von der
+notes/research/hilbert_shift_felder_2026_11_24/haendigkeit_h266/Vorab_H266_Haendigkeit.md:23:- **T2:** Vorzeichen s der Störung in der Kette für „gleiche Hand“ (i ↔ L(e₈)) und „Händigkeitsregel“ (i ↔ R(e₈)), gemessen am Vergleich mit dem L-F
+notes/research/hilbert_shift_felder_2026_11_24/haendigkeit_h266/Vorab_H266_Haendigkeit.md:28:  (verworfener Zweig) gibt, während „gleiche Hand“ das Fenster gibt. **Trägt teilweise**, wenn T3 die Kette nicht stützt (Ergebnis hängt dann an Setzung (i)).
+notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/k635_katalog.md:16:| i6 | `H/hand_feldgleichung_h267/Ergebnis_H267_Hand_Feldgleichung.md:1–10, 13` | „Ladungssektor“ ist hier der Sektor der Generationenmatrix C(ρ, δ) der geladene
+notes/research/hilbert_shift_felder_2026_11_24/bruecke_ladung_zeit_h407/Vorab_H407.md:48:- H405 (relative Hand, K-Spiegelung), H404 (Polar-Einheit I = sign(c)R(e₈), zwei i).
+notes/research/hilbert_shift_felder_2026_11_24/hand_feldgleichung_h267/Vorab_H267_Hand_Feldgleichung.md:4:wie die Richtungen über L(·) (H247)? Dann wäre „gleiche Hand“ vorgegeben. Mit Opus. Nummern H267/k484 gegen `origin/main` (8a31535) geprüft.
+notes/research/hilbert_shift_felder_2026_11_24/hand_feldgleichung_h267/Vorab_H267_Hand_Feldgleichung.md:11:- **H266:** L(e₈) = R(e₈) auf dem Kern, L(e₈) = −R(e₈) auf den Richtungen; unter der Matrix-Konvention gibt „gleiche Hand“ (Flavor-i als L(
+notes/research/hilbert_shift_felder_2026_11_24/hand_feldgleichung_h267/Vorab_H267_Hand_Feldgleichung.md:27:- **Urteil:** **trägt**, wenn genau eine Lesart (L oder R auf den Richtungen) das Verhältnis von C trifft und diese Lesart „gleiche Hand“ ist (dann
+notes/research/hilbert_shift_felder_2026_11_24/hand_feldgleichung_h267/k484_test_h267.py:27:for nm, sgn in (("Flavor-i auf Richtungen = L(e8) (gleiche Hand)", +1), ("Flavor-i auf Richtungen = R(e8) = -L(e8) (Haendigkeitsregel)", -1)):
+notes/research/hilbert_shift_felder_2026_11_24/hand_feldgleichung_h267/Ergebnis_H267_Hand_Feldgleichung.md:10:  - Flavor-i auf den Richtungen als L(e₈) (**gleiche Hand**): Kern −3δ, Richtungen +δ, Verhältnis −3;
+notes/research/hilbert_shift_felder_2026_11_24/hand_feldgleichung_h267/Ergebnis_H267_Hand_Feldgleichung.md:20:Ströme dieselbe Hand hat, hängt daran, welche Phase von C man als Richtungsphase liest. Flavor-Ströme leben auf Kanten, was für Lesart B spräche;
+  (sources/research/parts: keine Fundstelle fuer diese Muster)
+Ende Anhang.

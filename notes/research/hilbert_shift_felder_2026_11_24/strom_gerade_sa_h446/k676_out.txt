@@ -1,0 +1,288 @@
+============================================================================================================================
+H446 (k676)  Strom-Gerade und SA: T1-T5 gemaess Vorab_H446.md (ohne Urteil)
+============================================================================================================================
+Annahmen: siehe Kopf der Skriptdatei; Kurzfassung: (A1) Im dI = +pi/12, g, jI = 0; (A2) J_k = [U_k+1, U_k+2]; (A3) Re-Feld u(2 pi (pos+j)/3 - sRe*dc, n'_k), +G <=> sRe = +1, dc = pi/6 - x (kappa 2) bzw. (pi/6 - x)/2 (kappa 1);
+   (A4) Pruefgleichung mit 2G, sigma_lam = sigma mit lam > 0; (A5) Lage aus Kopien-Vektor F (Feldebene) oder Kantenstroemen S (Stromebene), Ziel Z01; (A6) S6 = +G beider Sektoren und lam > 0.
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; S8: c>0 (-1, -1), c<0 (1, 1); Kontrolle Basis passt True, B2 passt True
+Kanonisch (N): n_k = (e1,e2,e4); n'_k = [6, -5, 3] (Index mit Vorzeichen); Assoziator Kopien 2.0000, Stroeme 0.0000
+Kanonisch (G): n_k = (e1,e2,s e_k12); n'_k Index/Vorzeichen [1, 2, 3], n_k Index/Vorzeichen [1, 2, 3]; Assoziator Kopien 0.0000
+Faelle (N): 1344, (G): 336
+Kontrolle Pruefgleichung (H293 T2, Erwartung (N) +1, (G) -1 bei +pi/12): (N) [1], (G) [-1]; bei -pi/12: (N) [-1], (G) [1]
+Kontrolle |L(e8) - 2G|_Richtungen max = 0.0e+00
+
+============================================================================================================================
+T1  Aequivalenz: Re auf der Strom-Geraden n'_k mit +G (sRe = +1, delta_nu = pi/6) gegen die Stroeme J_k der geladenen Felder; Vergleich mit der H437-Paarung (n_k, -G)
+============================================================================================================================
+(a) Kanonischer Fall: J_k auf n'_k (Betrag, Phase, Rest ausserhalb der Feldform):
+    k = 0: A = 2.000000, Phase  +30.0000 Grad, Rest 0.00e+00
+    k = 1: A = 2.000000, Phase +150.0000 Grad, Rest 0.00e+00
+    k = 2: A = 2.000000, Phase  -90.0000 Grad, Rest 0.00e+00
+(b) Re-Felder V'_k = u(2 pi (pos+j)/3 - sRe*pi/6, n'_k), Phase und Rest (ohne Etikett P, positive gemeinsame Normierung) gegen J_k = [U_k+1,U_k+2] und gegen J^rev_k = [U_k+2,U_k+1] = -J_k:
+   Reihenf. | sRe | j | Phasen V' [Grad]            | lam,Rest gegen J          | lam,Rest gegen J^rev      | Rest0
+   g        | +1  | 0 | [-30.0, 90.0, -150.0]       | 1.0000, 8.660e-01      | 0.0000, 1.000e+00      | 
+   g        | +1  | 1 | [90.0, -150.0, -30.0]       | 1.0000, 8.660e-01      | 0.0000, 1.000e+00      | 
+   g        | +1  | 2 | [-150.0, -30.0, 90.0]       | 0.0000, 1.000e+00      | 2.0000, 1.144e-15      | R
+   g        | -1  | 0 | [30.0, 150.0, -90.0]        | 2.0000, 7.281e-16      | 0.0000, 1.000e+00      | J
+   g        | -1  | 1 | [150.0, -90.0, 30.0]        | 0.0000, 1.000e+00      | 1.0000, 8.660e-01      | 
+   g        | -1  | 2 | [-90.0, 30.0, 150.0]        | 0.0000, 1.000e+00      | 1.0000, 8.660e-01      | 
+   g^-1     | +1  | 0 | [-30.0, -150.0, 90.0]       | 0.0000, 1.000e+00      | 0.0000, 1.000e+00      | 
+   g^-1     | +1  | 1 | [90.0, -30.0, -150.0]       | 0.0000, 1.000e+00      | 0.0000, 1.000e+00      | 
+   g^-1     | +1  | 2 | [-150.0, 90.0, -30.0]       | 0.0000, 1.000e+00      | 0.0000, 1.000e+00      | 
+   g^-1     | -1  | 0 | [30.0, -90.0, 150.0]        | 0.0000, 1.000e+00      | 0.0000, 1.000e+00      | 
+   g^-1     | -1  | 1 | [150.0, 30.0, -90.0]        | 0.0000, 1.000e+00      | 0.0000, 1.000e+00      | 
+   g^-1     | -1  | 2 | [-90.0, 150.0, 30.0]        | 0.0000, 1.000e+00      | 0.0000, 1.000e+00      | 
+   Rest-0-Faelle gegen J (positive Normierung, ohne Etikett): [('g', -1, 0)]; gegen J^rev: [('g', 1, 2)]
+(c) H437-Paarung: Re-Feld auf n_k mit -G (sRe = -1) gegen J_k mit Etikett P (orthogonal, P n_k = n'_k, kein Automorphismus):
+    lam 2.0000, Rest 7.281e-16; ohne P (roh): 1.0000
+    Phasen (n', +G, j 0): [-30.0, 90.0, -150.0]; Phasen (n, -G, j 0): [30.0, 150.0, -90.0]; Differenz (n,-G) - (n',+G): [60.0, 60.0, 60.0]
+    Eine C-lineare Abbildung A mit A (n'_k, +G) = (n_k, -G): A = e^{i 60 Grad} P (zentrale Phase mal Richtungs-Etikett). Existiert P als Algebra-Automorphismus? Assoziator Kopien (n) = 2.000 gegen Stroeme (n') = 0.000 -> nein (Automorphismus erhaelt den Assoziator).
+    Pruefgleichung auf beiden Seiten (kanonisch), Rest / sigma_lam / loesend: 
+      A: (n', +pi/12)                           : Rest 0.000000 (|cos 6 delta| = 0.000000), sigma_lam -1, loesend [-1]
+      B: (n, -pi/12)                            : Rest 0.000000 (|cos 6 delta| = 0.000000), sigma_lam -1, loesend [-1]
+      C: (n', +pi/6) Re Fluss-literal +G        : Rest 1.000000 (|cos 6 delta| = 1.000000), sigma_lam +1, loesend []
+      D: (n, -pi/6) H437-Paarung                : Rest 1.000000 (|cos 6 delta| = 1.000000), sigma_lam -1, loesend []
+      E: (n, +pi/12) Im-Baum                    : Rest 0.000000 (|cos 6 delta| = 0.000000), sigma_lam +1, loesend [1]
+      F: (n', +pi/6+pi/3) = (n', pi/2)          : Rest 1.000000 (|cos 6 delta| = 1.000000), sigma_lam +1, loesend []
+      G: (n, -pi/6 + pi/3 = +pi/6)              : Rest 1.000000 (|cos 6 delta| = 1.000000), sigma_lam -1, loesend []
+
+(d) Alle (N)-Faelle (1344): je Fall J_k (Im, dI = +pi/12, g, j 0), n'_k, Re auf n'_k, H437-Paarung mit Etikett P je Fall:
+    Feldform der J_k (Rest = 0, Betraege): {(True, (2.0, 2.0, 2.0)): 1344}
+    Phasen der J_k (Grad) ueber alle Faelle: {(30.0, 150.0, -90.0): 1344}
+    (Assoziator Kopien, Assoziator n') je Fall: {(2.0, 0.0): 1344}  -> Automorphismus n_k -> n'_k existiert in keinem Fall, wenn die Kopien nicht assoziativ sind (2) und n' assoziativ (0).
+    Re auf n'_k gegen J_k ohne Etikett, Rest-0-Kombinationen (Reihenf., sRe, j) je Fall: {(('g', -1, 0),): 1344}
+    Re auf n'_k gegen J^rev_k = [U_k+2, U_k+1], Rest-0-Kombinationen: {(('g', 1, 2),): 1344}
+    H437-Paarung (Re auf n_k, alle Reihenf./sRe/j) gegen J mit Etikett P je Fall, Rest-0-Kombinationen: {(('g', -1, 0),): 1344}
+    Phasendifferenz (n,-G, j0) - (n',+G, j0) ueber alle Faelle: {(60.0,): 1344}
+    Pruefgleichung ueber alle 1344 Faelle, Verteilung (Rest, sigma_lam, loesend):
+      A: (n', +pi/12)                           : {(0.0, -1, (-1,)): 1344}
+      B: (n, -pi/12)                            : {(0.0, -1, (-1,)): 1344}
+      C: (n', +pi/6) Re Fluss-literal +G        : {(1.0, 1, ()): 1344}
+      D: (n, -pi/6) H437-Paarung                : {(1.0, -1, ()): 1344}
+      E: (n, +pi/12) Im-Baum                    : {(0.0, 1, (1,)): 1344}
+      F: (n', +pi/6+pi/3) = (n', pi/2)          : {(1.0, 1, ()): 1344}
+      G: (n, -pi/6 + pi/3 = +pi/6)              : {(1.0, -1, ()): 1344}
+
+============================================================================================================================
+T2  Ebene: Pruefgleichung des Re-Sektors an Feld- und Stromebene, x = 0 und x != 0
+============================================================================================================================
+Hinweis: bei Rest = 1 ist lam ~ 0 (z. B. x = 0), sigma_lam dort ohne Aussage.
+Feldebene: Re-Felder V'_k(x) = u(2 pi k/3 - sRe*(pi/6 - x), n'_k) als Generationsfelder in der Pruefgleichung (Y = 1/2 [V_a, V_b]); Erwartung Rest = |cos 6 delta_nu|, delta_nu = pi/6 - x.
+   x            | delta_nu [Grad] | |cos 6 dnu| | (n',+G): Rest   sigma_lam loesend | (n',-G): Rest   sigma_lam loesend | (n,+G): Rest   sigma_lam | (n,-G): Rest   sigma_lam
+   0.00000000 |  30.00000      | 1.000000   | 1.000000  +1  []         | 1.000000  +1  []         | 1.000000  -1   | 1.000000  -1
+   0.03000000 |  28.28113      | 0.983844   | 0.983844  -1  []         | 0.983844  +1  []         | 0.983844  +1   | 0.983844  -1
+   0.03250000 |  28.13789      | 0.981048   | 0.981048  -1  []         | 0.981048  +1  []         | 0.981048  +1   | 0.981048  -1
+   0.03500000 |  27.99465      | 0.978031   | 0.978031  -1  []         | 0.978031  +1  []         | 0.978031  +1   | 0.978031  -1
+   0.03750000 |  27.85141      | 0.974794   | 0.974794  -1  []         | 0.974794  +1  []         | 0.974794  +1   | 0.974794  -1
+   0.03880000 |  27.77692      | 0.973024   | 0.973024  -1  []         | 0.973024  +1  []         | 0.973024  +1   | 0.973024  -1
+   0.03957734 |  27.73239      | 0.971938   | 0.971938  -1  []         | 0.971938  +1  []         | 0.971938  +1   | 0.971938  -1
+   0.04000000 |  27.70817      | 0.971338   | 0.971338  -1  []         | 0.971338  +1  []         | 0.971338  +1   | 0.971338  -1
+   0.04040000 |  27.68525      | 0.970765   | 0.970765  -1  []         | 0.970765  +1  []         | 0.970765  +1   | 0.970765  -1
+   0.04250000 |  27.56493      | 0.967663   | 0.967663  -1  []         | 0.967663  +1  []         | 0.967663  +1   | 0.967663  -1
+   0.04478000 |  27.43429      | 0.964122   | 0.964122  -1  []         | 0.964122  +1  []         | 0.964122  +1   | 0.964122  -1
+   0.04500000 |  27.42169      | 0.963771   | 0.963771  -1  []         | 0.963771  +1  []         | 0.963771  +1   | 0.963771  -1
+   0.04750000 |  27.27845      | 0.959662   | 0.959662  -1  []         | 0.959662  +1  []         | 0.959662  +1   | 0.959662  -1
+   0.05000000 |  27.13521      | 0.955336   | 0.955336  -1  []         | 0.955336  +1  []         | 0.955336  +1   | 0.955336  -1
+Stromebene (K-Relation H295): K_a K_b = p K_c + q (2G) K_c (a,b,c zyklisch), erwartet p = l cos 6d, q = l sin 6d mit K = 1/2 [U_a, U_b] der Felder U(delta); hier Re-Felder V' als K (Phase 2 pi k/3 - phi_K):
+  Referenz Im-Baum (N), K_k = 1/2 J_k = 1/2 [U_k+1, U_k+2] (dI = pi/12): (p 0, q -1.0000, Rest 0.0e+00); (p 0, q -1.0000, Rest 0.0e+00); (p 0, q -1.0000, Rest 0.0e+00)
+  Referenz Im-Baum (G), K_k = 1/2 J_k: (p 0, q +1.0000, Rest 0.0e+00); (p 0, q +1.0000, Rest 0.0e+00); (p 0, q +1.0000, Rest 0.0e+00)
+  Re-Felder auf n' (Strom-Gerade):
+     x = 0.00000000, sRe +1: phi_K = -30.00000 Grad, cos/sin(3 phi_K) = (+0.00000, -1.00000); (p 0, q +1.0000, Rest 5.6e-17); (p 0, q +1.0000, Rest 5.6e-17); (p 0, q +1.0000, Rest 0.0e+00)
+     x = 0.00000000, sRe -1: phi_K =  30.00000 Grad, cos/sin(3 phi_K) = (+0.00000, +1.00000); (p 0, q -1.0000, Rest 4.9e-32); (p 0, q -1.0000, Rest 0.0e+00); (p 0, q -1.0000, Rest 0.0e+00)
+     x = 0.03957734, sRe +1: phi_K = -27.73239 Grad, cos/sin(3 phi_K) = (+0.11845, -0.99296); (p -0.1185, q +0.9930, Rest 1.1e-16); (p -0.1185, q +0.9930, Rest 1.1e-16); (p -0.1185, q +0.9930, Rest 0.0e+00)
+     x = 0.03957734, sRe -1: phi_K =  27.73239 Grad, cos/sin(3 phi_K) = (+0.11845, +0.99296); (p -0.1185, q -0.9930, Rest 0.0e+00); (p -0.1185, q -0.9930, Rest 0.0e+00); (p -0.1185, q -0.9930, Rest 1.2e-16)
+     x = 0.03000000, sRe +1: phi_K = -28.28113 Grad, cos/sin(3 phi_K) = (+0.08988, -0.99595); (p -0.0899, q +0.9960, Rest 1.2e-16); (p -0.0899, q +0.9960, Rest 1.1e-16); (p -0.0899, q +0.9960, Rest 0.0e+00)
+     x = 0.03000000, sRe -1: phi_K =  28.28113 Grad, cos/sin(3 phi_K) = (+0.08988, +0.99595); (p -0.0899, q -0.9960, Rest 6.9e-18); (p -0.0899, q -0.9960, Rest 1.1e-16); (p -0.0899, q -0.9960, Rest 1.2e-16)
+     x = 0.05000000, sRe +1: phi_K = -27.13521 Grad, cos/sin(3 phi_K) = (+0.14944, -0.98877); (p -0.1494, q +0.9888, Rest 0.0e+00); (p -0.1494, q +0.9888, Rest 1.6e-16); (p -0.1494, q +0.9888, Rest 1.4e-17)
+     x = 0.05000000, sRe -1: phi_K =  27.13521 Grad, cos/sin(3 phi_K) = (+0.14944, +0.98877); (p -0.1494, q -0.9888, Rest 1.1e-16); (p -0.1494, q -0.9888, Rest 1.6e-16); (p -0.1494, q -0.9888, Rest 1.2e-16)
+  Re-Felder auf n (N, kanonisch):
+     x = 0.00000000, sRe +1: phi_K = -30.00000 Grad, cos/sin(3 phi_K) = (+0.00000, -1.00000); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+     x = 0.00000000, sRe -1: phi_K =  30.00000 Grad, cos/sin(3 phi_K) = (+0.00000, +1.00000); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+     x = 0.03957734, sRe +1: phi_K = -27.73239 Grad, cos/sin(3 phi_K) = (+0.11845, -0.99296); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+     x = 0.03957734, sRe -1: phi_K =  27.73239 Grad, cos/sin(3 phi_K) = (+0.11845, +0.99296); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+     x = 0.03000000, sRe +1: phi_K = -28.28113 Grad, cos/sin(3 phi_K) = (+0.08988, -0.99595); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+     x = 0.03000000, sRe -1: phi_K =  28.28113 Grad, cos/sin(3 phi_K) = (+0.08988, +0.99595); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+     x = 0.05000000, sRe +1: phi_K = -27.13521 Grad, cos/sin(3 phi_K) = (+0.14944, -0.98877); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+     x = 0.05000000, sRe -1: phi_K =  27.13521 Grad, cos/sin(3 phi_K) = (+0.14944, +0.98877); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00); (p 0, q 0, Rest 1.0e+00)
+  Setzung: Gilt die Pruefgleichung in beiden Sektoren (Feldebene fuer Im: 0 Rest bei pi/12; Re an der Feldebene bei pi/6: Rest 1), so ist sie fuer Re nur auf der Stromebene erfuellbar; die Tabelle zeigt, ob die K-Relation fuer die Re-Felder den Rest 0 hat (siehe Spalten p,q,Rest).
+
+============================================================================================================================
+T3  Gesamtkette: Im (N), +G, H430, S8; Re auf der Strom-Geraden n'_k mit +G. Lage a(x) gegen Z01 und s_b-Fit
+============================================================================================================================
+Kontrolle (k667 T3): geladene Felder dI(x) = (pi/6 - x)/2, Kantenstroeme [U_a,U_b] entlang n_a x n_b: Lage j = 0 -> a(phi) = -31.1338072932 (Z01), da/dx = -1/2; reproduziert hier ueber J = Re-Felder (F, kap 2, sRe -1, g, j 0):
+    a(phi) = -31.1338072932, da/dx = -0.5000000 (Z01 -31.1338072932)
+
+Lage a(x) und s_b-Fit, Re auf der Strom-Geraden der kanonischen (N)-Kette: n' = [6, -5, 3] (Index mit Vorzeichen)
+  Ebene | kap | sRe | Reihenf. | j | a(phi) [Grad] | a - Z01     | da/dx(phi) | max|a-Z01| Raster | Treffer | Familie              | s_b-Fit (sIm +1)
+  F     | 2   | +1  | g        | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  F     | 2   | +1  | g        | 1 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  F     | 2   | +1  | g        | 2 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  F     | 2   | +1  | g^-1     | 0 |   -31.133807  |   +0.000000 | -0.5000000 |   1.71e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  F     | 2   | +1  | g^-1     | 1 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  F     | 2   | +1  | g^-1     | 2 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  F     | 2   | -1  | g        | 0 |   -31.133807  |   +0.000000 | -0.5000000 |   1.42e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  F     | 2   | -1  | g        | 1 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  F     | 2   | -1  | g        | 2 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  F     | 2   | -1  | g^-1     | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  F     | 2   | -1  | g^-1     | 1 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  F     | 2   | -1  | g^-1     | 2 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  F     | 1   | +1  | g        | 0 |  +105.566904  | +136.700711 | +0.2500000 |   1.37e+02        | False   | ['sonst']            | keins
+  F     | 1   | +1  | g        | 1 |  -134.433096  | -103.299289 | +0.2500000 |   1.04e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0.00531)
+  F     | 1   | +1  | g        | 2 |   -14.433096  |  +16.700711 | +0.2500000 |   1.71e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0.00774)
+  F     | 1   | +1  | g^-1     | 0 |   -45.566904  |  -14.433096 | -0.2500000 |   1.46e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.96194, Abw. 0.00531)
+  F     | 1   | +1  | g^-1     | 1 |  -165.566904  | -134.433096 | -0.2500000 |   1.35e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.99450, Abw. 0.00774)
+  F     | 1   | +1  | g^-1     | 2 |   +74.433096  | +105.566904 | -0.2500000 |   1.06e+02        | False   | ['sonst']            | keins
+  F     | 1   | -1  | g        | 0 |   -45.566904  |  -14.433096 | -0.2500000 |   1.46e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.96194, Abw. 0.00531)
+  F     | 1   | -1  | g        | 1 |   +74.433096  | +105.566904 | -0.2500000 |   1.06e+02        | False   | ['sonst']            | keins
+  F     | 1   | -1  | g        | 2 |  -165.566904  | -134.433096 | -0.2500000 |   1.35e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.99450, Abw. 0.00774)
+  F     | 1   | -1  | g^-1     | 0 |  +105.566904  | +136.700711 | +0.2500000 |   1.37e+02        | False   | ['sonst']            | keins
+  F     | 1   | -1  | g^-1     | 1 |   -14.433096  |  +16.700711 | +0.2500000 |   1.71e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0.00774)
+  F     | 1   | -1  | g^-1     | 2 |  -134.433096  | -103.299289 | +0.2500000 |   1.04e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0.00531)
+  S     | 2   | +1  | g        | 0 |    -2.267615  |  +28.866193 | -1.0000000 |   2.91e+01        | False   | ['sonst']            | keins
+  S     | 2   | +1  | g        | 1 |  +117.732385  | +148.866193 | -1.0000000 |   1.49e+02        | False   | ['sonst']            | keins
+  S     | 2   | +1  | g        | 2 |  -122.267615  |  -91.133807 | -1.0000000 |   9.14e+01        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+  S     | 2   | +1  | g^-1     | 0 |   +62.267615  |  +93.401422 | +1.0000000 |   9.43e+01        | False   | ['sonst']            | keins
+  S     | 2   | +1  | g^-1     | 1 |   -57.732385  |  -26.598578 | +1.0000000 |   2.74e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.94508, Abw. 0.00849)
+  S     | 2   | +1  | g^-1     | 2 |  -177.732385  | -146.598578 | +1.0000000 |   1.47e+02        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g        | 0 |   +62.267615  |  +93.401422 | +1.0000000 |   9.43e+01        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g        | 1 |  -177.732385  | -146.598578 | +1.0000000 |   1.47e+02        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g        | 2 |   -57.732385  |  -26.598578 | +1.0000000 |   2.74e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.94508, Abw. 0.00849)
+  S     | 2   | -1  | g^-1     | 0 |    -2.267615  |  +28.866193 | -1.0000000 |   2.91e+01        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g^-1     | 1 |  -122.267615  |  -91.133807 | -1.0000000 |   9.14e+01        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+  S     | 2   | -1  | g^-1     | 2 |  +117.732385  | +148.866193 | -1.0000000 |   1.49e+02        | False   | ['sonst']            | keins
+  S     | 1   | +1  | g        | 0 |   -31.133807  |   -0.000000 | -0.5000000 |   1.71e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  S     | 1   | +1  | g        | 1 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  S     | 1   | +1  | g        | 2 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  S     | 1   | +1  | g^-1     | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  S     | 1   | +1  | g^-1     | 1 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  S     | 1   | +1  | g^-1     | 2 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  S     | 1   | -1  | g        | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  S     | 1   | -1  | g        | 1 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  S     | 1   | -1  | g        | 2 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  S     | 1   | -1  | g^-1     | 0 |   -31.133807  |   -0.000000 | -0.5000000 |   3.41e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  S     | 1   | -1  | g^-1     | 1 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  S     | 1   | -1  | g^-1     | 2 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  Zusammenfassung T3 (Treffer = Z01 exakt auf dem Raster und da/dx = -1/2):
+    Treffer: Ebene F, kap 2, sRe +1, g^-1, j 0: a = -31.133807; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    Treffer: Ebene F, kap 2, sRe -1, g, j 0: a = -31.133807; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    Treffer: Ebene S, kap 1, sRe +1, g, j 0: a = -31.133807; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    Treffer: Ebene S, kap 1, sRe -1, g^-1, j 0: a = -31.133807; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+    Anzahl Treffer: 4; davon mit +G (sRe +1): [('F', 2, 1, 'g^-1', 0), ('S', 1, 1, 'g', 0)]; mit -G: [('F', 2, -1, 'g', 0), ('S', 1, -1, 'g^-1', 0)]
+    +G-Zeilen mit nichtleerem s_b-Fit (exakt oder Toleranz 0,01): [(('F', 2, 1, 'g', 1), [-1]), (('F', 2, 1, 'g', 2), [1]), (('F', 2, 1, 'g^-1', 0), [1]), (('F', 2, 1, 'g^-1', 1), [-1]), (('F', 1, 1, 'g', 1), [-1]), (('F', 1, 1, 'g', 2), [1]), (('F', 1, 1, 'g^-1', 0), [1]), (('F', 1, 1, 'g^-1', 1), [-1]), (('S', 2, 1, 'g', 2), [-1]), (('S', 2, 1, 'g^-1', 1), [1]), (('S', 1, 1, 'g', 0), [1]), (('S', 1, 1, 'g', 2), [-1]), (('S', 1, 1, 'g^-1', 1), [1]), (('S', 1, 1, 'g^-1', 2), [-1])]
+    -G-Zeilen mit nichtleerem s_b-Fit: [(('F', 2, -1, 'g', 0), [(1, 'Basis')]), (('F', 2, -1, 'g', 2), [(-1, 'passt(0,01)')]), (('F', 2, -1, 'g^-1', 1), [(1, 'passt(0,01)')]), (('F', 2, -1, 'g^-1', 2), [(-1, 'Partner')]), (('F', 1, -1, 'g', 0), [(1, 'passt(0,01)')]), (('F', 1, -1, 'g', 2), [(-1, 'passt(0,01)')]), (('F', 1, -1, 'g^-1', 1), [(1, 'passt(0,01)')]), (('F', 1, -1, 'g^-1', 2), [(-1, 'passt(0,01)')]), (('S', 2, -1, 'g', 2), [(1, 'passt(0,01)')]), (('S', 2, -1, 'g^-1', 1), [(-1, 'passt(0,01)')]), (('S', 1, -1, 'g', 1), [(-1, 'Partner')]), (('S', 1, -1, 'g', 2), [(1, 'passt(0,01)')]), (('S', 1, -1, 'g^-1', 0), [(1, 'Basis')]), (('S', 1, -1, 'g^-1', 1), [(-1, 'passt(0,01)')])]
+
+============================================================================================================================
+T4  Gegenstueck nicht-SA: Generationen in Lage (G): Stroeme auf derselben Geraden wie die Felder; Re auf dieser Geraden mit +G
+============================================================================================================================
+
+Lage a(x) und s_b-Fit, Re auf der Geraden der (G)-Kette: n' = [1, 2, 3] (Index mit Vorzeichen)
+  Ebene | kap | sRe | Reihenf. | j | a(phi) [Grad] | a - Z01     | da/dx(phi) | max|a-Z01| Raster | Treffer | Familie              | s_b-Fit (sIm +1)
+  F     | 2   | +1  | g        | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  F     | 2   | +1  | g        | 1 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  F     | 2   | +1  | g        | 2 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  F     | 2   | +1  | g^-1     | 0 |   -31.133807  |   +0.000000 | -0.5000000 |   1.71e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  F     | 2   | +1  | g^-1     | 1 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  F     | 2   | +1  | g^-1     | 2 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  F     | 2   | -1  | g        | 0 |   -31.133807  |   +0.000000 | -0.5000000 |   1.42e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  F     | 2   | -1  | g        | 1 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  F     | 2   | -1  | g        | 2 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  F     | 2   | -1  | g^-1     | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  F     | 2   | -1  | g^-1     | 1 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  F     | 2   | -1  | g^-1     | 2 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  F     | 1   | +1  | g        | 0 |  +105.566904  | +136.700711 | +0.2500000 |   1.37e+02        | False   | ['sonst']            | keins
+  F     | 1   | +1  | g        | 1 |  -134.433096  | -103.299289 | +0.2500000 |   1.04e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0.00531)
+  F     | 1   | +1  | g        | 2 |   -14.433096  |  +16.700711 | +0.2500000 |   1.71e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0.00774)
+  F     | 1   | +1  | g^-1     | 0 |   -45.566904  |  -14.433096 | -0.2500000 |   1.46e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.96194, Abw. 0.00531)
+  F     | 1   | +1  | g^-1     | 1 |  -165.566904  | -134.433096 | -0.2500000 |   1.35e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.99450, Abw. 0.00774)
+  F     | 1   | +1  | g^-1     | 2 |   +74.433096  | +105.566904 | -0.2500000 |   1.06e+02        | False   | ['sonst']            | keins
+  F     | 1   | -1  | g        | 0 |   -45.566904  |  -14.433096 | -0.2500000 |   1.46e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.96194, Abw. 0.00531)
+  F     | 1   | -1  | g        | 1 |   +74.433096  | +105.566904 | -0.2500000 |   1.06e+02        | False   | ['sonst']            | keins
+  F     | 1   | -1  | g        | 2 |  -165.566904  | -134.433096 | -0.2500000 |   1.35e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.99450, Abw. 0.00774)
+  F     | 1   | -1  | g^-1     | 0 |  +105.566904  | +136.700711 | +0.2500000 |   1.37e+02        | False   | ['sonst']            | keins
+  F     | 1   | -1  | g^-1     | 1 |   -14.433096  |  +16.700711 | +0.2500000 |   1.71e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0.00774)
+  F     | 1   | -1  | g^-1     | 2 |  -134.433096  | -103.299289 | +0.2500000 |   1.04e+02        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0.00531)
+  S     | 2   | +1  | g        | 0 |    -2.267615  |  +28.866193 | -1.0000000 |   2.91e+01        | False   | ['sonst']            | keins
+  S     | 2   | +1  | g        | 1 |  +117.732385  | +148.866193 | -1.0000000 |   1.49e+02        | False   | ['sonst']            | keins
+  S     | 2   | +1  | g        | 2 |  -122.267615  |  -91.133807 | -1.0000000 |   9.14e+01        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+  S     | 2   | +1  | g^-1     | 0 |   +62.267615  |  +93.401422 | +1.0000000 |   9.43e+01        | False   | ['sonst']            | keins
+  S     | 2   | +1  | g^-1     | 1 |   -57.732385  |  -26.598578 | +1.0000000 |   2.74e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.94508, Abw. 0.00849)
+  S     | 2   | +1  | g^-1     | 2 |  -177.732385  | -146.598578 | +1.0000000 |   1.47e+02        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g        | 0 |   +62.267615  |  +93.401422 | +1.0000000 |   9.43e+01        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g        | 1 |  -177.732385  | -146.598578 | +1.0000000 |   1.47e+02        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g        | 2 |   -57.732385  |  -26.598578 | +1.0000000 |   2.74e+01        | False   | ['sonst']            | s_b +1: passt(0,01) (sin dCP -0.94508, Abw. 0.00849)
+  S     | 2   | -1  | g^-1     | 0 |    -2.267615  |  +28.866193 | -1.0000000 |   2.91e+01        | False   | ['sonst']            | keins
+  S     | 2   | -1  | g^-1     | 1 |  -122.267615  |  -91.133807 | -1.0000000 |   9.14e+01        | False   | ['sonst']            | s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)
+  S     | 2   | -1  | g^-1     | 2 |  +117.732385  | +148.866193 | -1.0000000 |   1.49e+02        | False   | ['sonst']            | keins
+  S     | 1   | +1  | g        | 0 |   -31.133807  |   -0.000000 | -0.5000000 |   1.71e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  S     | 1   | +1  | g        | 1 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  S     | 1   | +1  | g        | 2 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  S     | 1   | +1  | g^-1     | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  S     | 1   | +1  | g^-1     | 1 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  S     | 1   | +1  | g^-1     | 2 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  S     | 1   | -1  | g        | 0 |   +91.133807  | +122.267615 | +0.5000000 |   1.23e+02        | False   | ['180-Z01+240']      | keins
+  S     | 1   | -1  | g        | 1 |  -148.866193  | -117.732385 | +0.5000000 |   1.18e+02        | False   | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+  S     | 1   | -1  | g        | 2 |   -28.866193  |   +2.267615 | +0.5000000 |   2.86e+00        | False   | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+  S     | 1   | -1  | g^-1     | 0 |   -31.133807  |   -0.000000 | -0.5000000 |   3.41e-13        | True    | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  S     | 1   | -1  | g^-1     | 1 |  -151.133807  | -120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+  S     | 1   | -1  | g^-1     | 2 |   +88.866193  | +120.000000 | -0.5000000 |   1.20e+02        | False   | ['Z01+120']          | keins
+  Lage a(phi) (alle 48 Konfigurationen) (G) gegen (N): identisch auf 1e-9: True; Treffer (G): [('F', 2, 1, 'g^-1', 0), ('F', 2, -1, 'g', 0), ('S', 1, 1, 'g', 0), ('S', 1, -1, 'g^-1', 0)]
+  Alle (G)-Faelle (336): n'_k gegen n_k, Im-Strom, Re auf n'_k gegen J_k (Rest-0-Kombinationen), Pruefgleichung:
+    n'_k . n_k Vorzeichen (s0,s1,s2): {(1, 1, 1): 168, (-1, -1, -1): 168}
+    Feldform der J_k (Rest 0?, Betraege, Phasen): {(True, (2.0, 2.0, 2.0), (30.0, 150.0, -90.0)): 336}
+    (Assoziator Kopien, n'): {(0.0, 0.0): 336} (beide Tripel assoziativ: Felder und Stroeme liegen auf einer Geraden)
+    Re auf n'_k gegen J_k: {(('g', -1, 0),): 336}; gegen J^rev: {(('g', 1, 2),): 336}
+    Pruefgleichung Im (n'=n-Linie: Rest, sigma_lam, loesend bei +pi/12) | Re (n', +pi/6: Rest, sigma_lam) | Re (n', +pi/12): {((0.0, -1, (-1,)), (1.0, 1), (0.0, -1, (-1,))): 336}
+  s_b-Vergleich T3 gegen T4: Lage a(phi) und damit der s_b-Fit stimmen in allen 48 Konfigurationen ueberein (siehe 'identisch'); Unterschiede zwischen (N) und (G) zeigen sich nur in sigma (T1, T5).
+
+============================================================================================================================
+T5  Fallen
+============================================================================================================================
+(a) S6: +G beider Sektoren, positive Frequenz. Konfiguration T3: Im (N) delta_I = +pi/12 (Phase 2 pi k/3 - delta, delta > 0 = +G), Re (n', sRe = +1, delta_nu = pi/6 - x > 0 = +G):
+    Im (N), +pi/12                              : Rest 0.000000, lam(sigma +1) +2.000000, sigma_lam +1, loesend [1]
+    Re (n'), +pi/6 (x = 0)                      : Rest 1.000000, lam(sigma +1) +0.000000, sigma_lam +1, loesend []
+    Re (n'), +pi/6 - phi (x = phi)              : Rest 0.971938, lam(sigma +1) -0.470477, sigma_lam -1, loesend []
+    Re (n'), +pi/12 (Referenz loesbarer Wert)   : Rest 0.000000, lam(sigma +1) -2.000000, sigma_lam -1, loesend [-1]
+    Re (n), +pi/12 (Referenz, falls Re auf n)   : Rest 0.000000, lam(sigma +1) +2.000000, sigma_lam +1, loesend [1]
+    Vorzeichenregel H293 T5(c): sigma * sign(delta) * eps * l = +1 mit eps = +1 (i := +2G), l = +1 (N) bzw. -1 (G): Im (N, +): sigma = +1; Re (n' = G-Linie, +): sigma = -1; Re (n' = G-Linie, -G, delta < 0): sigma = +1.
+    Re (n'), -pi/12 (-G)                        : Rest 0.000000, lam(sigma +1) +2.000000, sigma_lam +1, loesend [1]
+    Im (N), -pi/12 (-G, Spiegel)                : Rest 0.000000, lam(sigma +1) -2.000000, sigma_lam -1, loesend [-1]
+    Lesart S6: +G in beiden Sektoren heisst delta > 0 in beiden; dann ist sigma_Im = +1 (N) und sigma_Re = -1 (G-Linie): das Vorzeichen sigma unterscheidet sich, wenn die Pruefgleichung in beiden Sektoren mit demselben i := +2G gelesen wird.
+    Bei gleichem sigma in beiden Sektoren braucht der Re-Sektor auf der G-Linie delta < 0 (-G) -- das ist die H437-Paarung (n, -G) im Vorzeichen sigma, siehe T1 (Zeilen B, D).
+(b) Gemischte Paarung (Phase mit I, Algebra mit -I) nach k512 T1: exp(delta I_ph) auf u(2 pi k/3, n_k), Pruefgleichung mit I_alg, delta = +pi/12, alle Faelle; L(e8) = +2G, R(e8) = -2G auf Richtungen:
+    Phase mit L(e8), Algebra mit L(e8) (C-linear): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+    Phase mit L(e8), Algebra mit R(e8) (gemischt (antilinear)): (N) {'[-1]': 1344};  (G) {'[1]': 336}
+    Phase mit R(e8), Algebra mit L(e8) (gemischt (antilinear)): (N) {'[-1]': 1344};  (G) {'[1]': 336}
+    Phase mit R(e8), Algebra mit R(e8) (C-linear): (N) {'[1]': 1344};  (G) {'[-1]': 336}
+    Gemischt auf der Strom-Geraden (n') der kanonischen (N)-Kette: Phase +delta (L) bzw. -delta (R), Algebra +2G bzw. -2G:
+      Phase L(e8), Algebra L(e8), delta = pi/6: Rest 1.000000, sigma_lam +1
+      Phase L(e8), Algebra R(e8), delta = pi/6: Rest 1.000000, sigma_lam -1
+      Phase R(e8), Algebra L(e8), delta = pi/6: Rest 1.000000, sigma_lam +1
+      Phase R(e8), Algebra R(e8), delta = pi/6: Rest 1.000000, sigma_lam -1
+(c) Reihenfolge im Kommutator und Zuordnung Kopie k <-> Kante k (kanonisch, Re (n', +G, g, j) gegen verschiedene Stroeme, positive Normierung):
+    Strom-Wahl                                         | Phasen [Grad]                | passende Re-Basis (Reihenf., sRe, j) mit Rest 0
+    J_k = [U_k+1, U_k+2] (Bestand, gegenueber)           | [30.0, 150.0, -90.0]         | [('g', -1, 0)]
+    J^rev_k = [U_k+2, U_k+1] = -J_k                      | [-150.0, -30.0, 90.0]        | [('g', 1, 2)]
+    Kopie k <-> Kante k: [U_k, U_k+1] = J_k+2            | [-90.0, 30.0, 150.0]         | [('g', -1, 2)]
+    [U_k+2, U_k] = J_k+1 (zyklisch verschoben)           | [150.0, -90.0, 30.0]         | [('g', -1, 1)]
+    Antikommutator {U_k+1, U_k+2}                        | identisch 0 (kein Strom)
+    Ueber alle (N)-Faelle gegen J^rev (siehe T1 (d)): {(('g', 1, 2),): 1344}
+    Lage bei x: Re (n', +G) in Feld/Stromebene gegen die Lage der Kopie<->Kante-k-Zuordnung (Z3-Verschiebung der Kantenamplituden um eine Stelle):
+      Ebene F, kap 2, +G: gegenueber: a = +91.1338 (Fam. ['180-Z01+240']; s_b keins) | Kante k (c01<-o0,c12<-o1,c02<-o2): a = -28.8662 (Fam. ['180-Z01+120']; s_b s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)) | verschoben: a = -148.8662 (Fam. ['180-Z01+0']; s_b s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000))
+      Ebene F, kap 1, +G: gegenueber: a = +105.5669 (Fam. ['sonst']; s_b keins) | Kante k (c01<-o0,c12<-o1,c02<-o2): a = -14.4331 (Fam. ['sonst']; s_b s_b +1: passt(0,01) (sin dCP -0.99450, Abw. 0.00774)) | verschoben: a = -134.4331 (Fam. ['sonst']; s_b s_b -1: passt(0,01) (sin dCP +0.96194, Abw. 0.00531))
+      Ebene S, kap 2, +G: gegenueber: a = -2.2676 (Fam. ['sonst']; s_b keins) | Kante k (c01<-o0,c12<-o1,c02<-o2): a = -122.2676 (Fam. ['sonst']; s_b s_b -1: passt(0,01) (sin dCP +0.94508, Abw. 0.00849)) | verschoben: a = +117.7324 (Fam. ['sonst']; s_b keins)
+      Ebene S, kap 1, +G: gegenueber: a = -31.1338 (Fam. ['Z01+0']; s_b s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)) | Kante k (c01<-o0,c12<-o1,c02<-o2): a = -151.1338 (Fam. ['Z01+240']; s_b s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)) | verschoben: a = +88.8662 (Fam. ['Z01+120']; s_b keins)
+(d) Kontrolle Re auf einer anderen Fano-Geraden (nicht der Strom-Geraden). Strom-Gerade der kanonischen Kette = Indizes [3, 5, 6] ; Geraden: [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]
+    Gerade (1, 2, 3): Re (+pi/6): Rest 1.0000 sigma_lam +1; (+pi/12): sigma_lam -1 loesend [-1]; (-pi/12): sigma_lam +1 loesend [1]; Rest 0 gegen J_k (Re +/-G, alle j): []; Lage F kap 2 +G j 2: a = -28.8662
+    Gerade (1, 4, 5): Re (+pi/6): Rest 1.0000 sigma_lam +1; (+pi/12): sigma_lam -1 loesend [-1]; (-pi/12): sigma_lam +1 loesend [1]; Rest 0 gegen J_k (Re +/-G, alle j): []; Lage F kap 2 +G j 2: a = -28.8662
+    Gerade (1, 6, 7): Re (+pi/6): Rest 1.0000 sigma_lam +1; (+pi/12): sigma_lam -1 loesend [-1]; (-pi/12): sigma_lam +1 loesend [1]; Rest 0 gegen J_k (Re +/-G, alle j): []; Lage F kap 2 +G j 2: a = -28.8662
+    Gerade (2, 4, 6): Re (+pi/6): Rest 1.0000 sigma_lam +1; (+pi/12): sigma_lam -1 loesend [-1]; (-pi/12): sigma_lam +1 loesend [1]; Rest 0 gegen J_k (Re +/-G, alle j): []; Lage F kap 2 +G j 2: a = -28.8662
+    Gerade (2, 5, 7): Re (+pi/6): Rest 1.0000 sigma_lam +1; (+pi/12): sigma_lam -1 loesend [-1]; (-pi/12): sigma_lam +1 loesend [1]; Rest 0 gegen J_k (Re +/-G, alle j): []; Lage F kap 2 +G j 2: a = -28.8662
+    Gerade (3, 4, 7): Re (+pi/6): Rest 1.0000 sigma_lam +1; (+pi/12): sigma_lam -1 loesend [-1]; (-pi/12): sigma_lam +1 loesend [1]; Rest 0 gegen J_k (Re +/-G, alle j): []; Lage F kap 2 +G j 2: a = -28.8662
+    Gerade (3, 5, 6): Re (+pi/6): Rest 1.0000 sigma_lam +1; (+pi/12): sigma_lam -1 loesend [-1]; (-pi/12): sigma_lam +1 loesend [1]; Rest 0 gegen J_k (Re +/-G, alle j): []; Lage F kap 2 +G j 2: a = -28.8662
+    Verteilung sigma_lam (Re +pi/12) ueber die 7 Geraden: {-1: 7}; (-pi/12): {1: 7}; Lage a(phi) auf allen 7 Geraden gleich: True
+    Alle 336 geordneten/vorzeichenbehafteten Re-Tripel auf Geraden: Rest 0 gegen J_k (positive Normierung, Re +-G, j, Reihenf.):
+      {(): 334, (('g', -1, 0),): 1, (('g', 1, 2),): 1}
+    sigma_lam (+pi/12) aller 336 Geradenfaelle: {(-1, (-1,)): 336} -> nur l = -1 zaehlt fuers Vorzeichen, die Strom-Gerade selbst ist dafuer nicht ausgezeichnet.
+
+Ende k676.
+
+Startwerte fuer die Wolfram-Gegenprobe: x = 0.039577340700; a(F, kap2, sRe -1, g, j0) = -31.1338072932; a(F, kap2, sRe +1, g, j0..2) = [91.13380729, -148.86619271, -28.86619271]; Z01(phi) = -31.1338072932

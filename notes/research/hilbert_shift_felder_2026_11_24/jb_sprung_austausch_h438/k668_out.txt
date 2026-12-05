@@ -1,0 +1,182 @@
+beta = 0.5494056  x = 0.30184651331136003  gamma_L = 1.8646995798675325  theta_M = 2 arctan beta = 1.0047734864436084 rad = 57.569280139864 deg
+E_M = [0.876436 0.       0.      ]  B_M = [0.       0.481519 0.      ]  u = 1.0000000000000002  S_M = [0.      0.      0.42202]  |S_M| = 0.42202025690612266  2beta/(1+x) = 0.8440405138122452
+Kugel M (b_S,b_C,b_3) = [0.536279 0.       0.844041]  |b| = 1.0
+p = (E+B)/2 = [0.438218 0.240759 0.      ]  q = (E-B)/2 = [ 0.438218 -0.240759  0.      ]
+
+======== T1 Zerlegung und Kugel mit Vorzeichen ========
+u - 2(|p|^2+|q|^2)        = 0
+S + 2 p x q               = Matrix([[0, 0, 0]])  (S = E x B = -2 p x q)
+E^2-B^2 - 4 p.q           = 0
+E.B - (|p|^2-|q|^2)       = 0
+=> u hat keinen Kreuzterm p.q, S nur Kreuzterm p x q; J_B: q -> -q (p gerade, q ungerade): u fest, S -> -S, E^2-B^2 -> -(E^2-B^2), E.B fest.
+Konsistenz u^2 = (E^2-B^2)^2 + 4(E.B)^2 + 4|S|^2 symbolisch: 0
+
+Frame                              psi[deg] theta[deg]    |p|,|q|   Kugel(b_S,b_C,b_3)
+R (reines E)                         0.0000     0.0000  0.5000,0.5000   [1. 0. 0.]
+M                                  -57.5693    57.5693  0.5000,0.5000   [0.536279 0.       0.844041]
+P (Nullfeld, E.B=0, |E|=|B|)       -90.0000    90.0000  0.5000,0.5000   [0. 0. 1.]
+T = J_B(M)                         122.4307   122.4307  0.5000,0.5000   [-0.536279  0.       -0.844041]
+D(M)                              -122.4307   122.4307  0.5000,0.5000   [-0.536279  0.        0.844041]
+Gegenpol (reines B)                180.0000   180.0000  0.5000,0.5000   [-1.  0.  0.]
+Beziehung: bei E.B=0 (|p|=|q|) ist cos psi = (E^2-B^2)/u = cos theta; psi = -sign(n.S)*theta (ψ negativ, wenn S || +n). ψ(M) = -57.569280139864  -theta_M = -57.569280139864
+ψ(T) =  122.43071986013601  ψ(D(M)) = -122.43071986013601 (T hat theta = pi - theta_M, Vorzeichen von S umgekehrt)
+
+Matrizen der Operationen auf (b_S,b_C,b_3) (Anpassung an 12 Zufallszustaende in der xy-Ebene, max. Rest in Klammern):
+J_B  Rest=4.4e-16 det=1.000000
+[[-1.  0.  0.]
+ [-0.  1.  0.]
+ [ 0. -0. -1.]]
+   Drehung um Achse [-0. -1.  0.]  Winkel[deg]= 179.99999879258172
+D=R_pi/2  Rest=2.6e-15 det=1.000000
+[[-1. -0. -0.]
+ [-0. -1. -0.]
+ [ 0. -0.  1.]]
+   Drehung um Achse [-0.  0. -1.]  Winkel[deg]= 179.99999758516347
+T (B->-B)  Rest=8.9e-16 det=1.000000
+[[ 1. -0.  0.]
+ [ 0. -1. -0.]
+ [ 0. -0. -1.]]
+   Drehung um Achse [1. 0. 0.]  Winkel[deg]= 180.0
+Paritaet (E->-E)  Rest=6.7e-16 det=1.000000
+[[ 1.  0.  0.]
+ [-0. -1.  0.]
+ [-0.  0. -1.]]
+   Drehung um Achse [1. 0. 0.]  Winkel[deg]= 179.99999829245272
+R_alpha, alpha=pi/6  Rest=7.2e-16 det=1.000000
+[[ 0.5      -0.866025 -0.      ]
+ [ 0.866025  0.5       0.      ]
+ [ 0.        0.        1.      ]]
+   Drehung um Achse [-0.  0.  1.]  Winkel[deg]= 60.00000000000001
+=> J_B = Drehung um pi um die b_C-Achse; D = Drehung um pi um b_3; T = Paritaet = Drehung um pi um b_S; R_alpha = Drehung 2alpha um b_3 (alle det=+1).
+(Hinweis: T und Paritaet wirken auf der Kugel gleich; sie unterscheiden sich um J_B-Komposition mit D? Pruefe: Par∘T = D^2-artig:)
+  Mt-Mp = 4.440892098500626e-16
+  J_B = T ∘ D auf Kugel?   2.8168806989689272e-15  (Rest)  | D∘T: 3.1922195724913203e-15
+
+Raumdrehung (Kugel-Abbildung wirkt nur auf b_3 = 2 n.S/u, b_S,b_C fest):
+  Drehung um E (x) um 60.0 deg: Kugel = [0.536279 0.       0.42202 ]
+  Drehung um E (x) um 180.0 deg: Kugel = [ 0.536279  0.       -0.844041]
+  Drehung um B (y) um 60.0 deg: Kugel = [0.536279 0.       0.42202 ]
+  Drehung um B (y) um 180.0 deg: Kugel = [ 0.536279  0.       -0.844041]
+  Drehung um n (z) um 60.0 deg: Kugel = [0.536279 0.       0.844041]
+  Drehung um n (z) um 180.0 deg: Kugel = [0.536279 0.       0.844041]
+=> Drehung um pi um E-Achse: (b_S,b_C,b_3) -> (b_S,b_C,-b_3) fuer M (S -> -S wegen B -> -B und z -> -z); allgemein b_3 -> b_3 cos(Theta) bei Drehung um x.
+J_B(M) = Rot_pi(E-Achse) ∘ D (M) auf Feldern: E,B = [ 0.        0.481519 -0.      ] [ 0.876436 -0.        0.      ]  | J_B(M): [0.       0.481519 0.      ] [0.876436 0.       0.      ]  Differenz: 5.896903779308415e-17 2.9484518896542075e-17
+(auf der Kugel nur Reflexion b_3 -> -b_3 nach D; allein ist D·Rot keine Kugel-Drehung um b_C, da Raumdrehung kein Kugelelement ist)
+
+Schub von M laengs n (Felder normiert mit neuem u): v, u'/u, S'/u', Kugel
+  v=0.0000000  u'=1.000000  S'z=0.422020  Kugel=[0.536279 0.       0.844041]
+  v=0.5494056  u'=0.536279  S'z=0.000000  Kugel=[1. 0. 0.]
+  v=0.7000000  u'=0.604595  S'z=-0.139588  Kugel=[ 0.887007  0.       -0.461757]
+  v=0.8440405  u'=1.000000  S'z=-0.422020  Kugel=[ 0.536279  0.       -0.844041]
+  v=0.9500000  u'=3.064852  S'z=-1.508784  Kugel=[ 0.174977  0.       -0.984572]
+  v=-0.5494056  u'=3.193120  S'z=1.573882  Kugel=[0.167948 0.       0.985796]
+  v=-0.7000000  u'=5.238543  S'z=2.605510  Kugel=[0.102372 0.       0.994746]
+eta_M = artanh beta = 0.6175295262233049  tanh(2 eta_M) = 2beta/(1+x) = 0.8440405138122451
+Schub mit v=beta liefert reines E (R): Kugel = [1. 0. 0.]
+Schub v = tanh(2 eta_M) = 0.8440405138122451  -> M' Kugel = [ 0.536279  0.       -0.844041]  (b_S fest, b_3 -> -b_3, b_C = 0): S gespiegelt
+  Bei Geschwindigkeitsaddition: M ist 'Schub von R um -eta_M' (v=beta macht R); M' = Schub von R um -eta_M - 2 eta_M? Nachrechnen: Rapiditaet gegenueber M: +2 eta_M (v=+0.844); M' liegt bei Rapiditaet -eta_M relativ R (b_3 -> -b_3 mit gleichem b_S).
+  v=+0.20: b_S=0.732973 vs sech(2 eta')=0.732973 ; b_3=0.680258 vs tanh(2 eta')=0.680258
+  v=+0.50: b_S=0.990763 vs sech(2 eta')=0.990763 ; b_3=0.135606 vs tanh(2 eta')=0.135606
+  v=-0.30: b_S=0.305692 vs sech(2 eta')=0.305692 ; b_3=0.952130 vs tanh(2 eta')=0.952130
+  v=+0.90: b_S=0.350477 vs sech(2 eta')=0.350477 ; b_3=-0.936571 vs tanh(2 eta')=-0.936571
+
+Pruefung J_B(M) = D ∘ Schub(2 eta_M)(M):
+  Kugel D(Schub(M)) = [-0.536279  0.       -0.844041]  Kugel J_B(M) = [-0.536279  0.       -0.844041]
+  Feldverhaeltnisse (normiert): E''/|E''| = [0. 1. 0.]  B''/|B''| = [ 1. -0.  0.] | J_B(M):  [0. 1. 0.] [1. 0. 0.]
+  Verhaeltnis |E''|/|E_JB|, |B''|/|B_JB| = 1.0 1.0  (gleich -> J_B(M) = D(Schub) bis auf Skalierung u'/u = 1.0000000000000002 )
+  Variante: Schub (Spiegel der Geschwindigkeit von M gegen R, d.h. S -> -S bei festem s) dann D (pi-Drehung um b_3); Reihenfolge D∘Schub; Reihenfolge Schub∘D:
+   Schub∘D Kugel = [-0.536279  0.       -0.844041]
+   Schub(-v)∘D Kugel = [-0.049162  0.        0.998791]
+
+Stetiger Weg M -> J_B(M): Drehung um die b_C-Achse um chi in [0,pi]; Punkt (b_S,b_C,b_3)=(cos(phi),0,sin(phi)), phi_M = theta_M = 57.569280139864
+ Richtung positiv (b_S->b_3, ueber P=(0,0,1) zum Gegenpol=(-1,0,0))
+   chi=   0.0  b=(0.5363,0.0000,0.8440)  b_S > 0 (Schub erreichbar)
+   chi=  15.0  b=(0.2996,0.0000,0.9541)  b_S > 0 (Schub erreichbar)
+   chi=  32.0  b=(0.0075,0.0000,1.0000)  b_S > 0 (Schub erreichbar)
+   chi=  60.0  b=(-0.4628,0.0000,0.8865)  b_S < 0 (nicht durch Schub von M erreichbar)
+   chi=  90.0  b=(-0.8440,0.0000,0.5363)  b_S < 0 (nicht durch Schub von M erreichbar)
+   chi= 122.0  b=(-1.0000,0.0000,0.0075)  b_S < 0 (nicht durch Schub von M erreichbar)
+   chi= 148.0  b=(-0.9021,0.0000,-0.4316)  b_S < 0 (nicht durch Schub von M erreichbar)
+   chi= 180.0  b=(-0.5363,0.0000,-0.8440)  b_S < 0 (nicht durch Schub von M erreichbar)
+ Richtung negativ (ueber R=(1,0,0) zu P_rev=(0,0,-1))
+   chi=   0.0  b=(0.5363,0.0000,0.8440)  b_S > 0 (Schub erreichbar)
+   chi=  15.0  b=(0.7365,0.0000,0.6765)  b_S > 0 (Schub erreichbar)
+   chi=  32.0  b=(0.9021,0.0000,0.4316)  b_S > 0 (Schub erreichbar)
+   chi=  60.0  b=(0.9991,0.0000,-0.0424)  b_S > 0 (Schub erreichbar)
+   chi=  90.0  b=(0.8440,0.0000,-0.5363)  b_S > 0 (Schub erreichbar)
+   chi= 122.0  b=(0.4316,0.0000,-0.9021)  b_S > 0 (Schub erreichbar)
+   chi= 148.0  b=(-0.0075,0.0000,-1.0000)  b_S < 0 (nicht durch Schub von M erreichbar)
+   chi= 180.0  b=(-0.5363,0.0000,-0.8440)  b_S < 0 (nicht durch Schub von M erreichbar)
+ Positiv: P bei chi=32.431 deg, Gegenpol (reines B, S=0) bei chi=122.431 deg, Ziel T bei 180.
+ Negativ: R bei chi=57.569 deg, P_rev (S umgekehrt, Nullfeld) bei chi=147.569 deg, Ziel T bei 180.
+ Schub-erreichbar (b_C=0, b_S>0): nur der Bogen phi in (-90,90) deg, d.h. M, R und M'=(b_S,0,-b_3) (chi = 2 theta_M = 115.139 deg negativ); J_B(M) hat b_S<0 und ist nicht durch Schuebe von M erreichbar (Schuebe erhalten s=E^2-B^2+2iE.B bis Skalierung u'/u, b_S-Vorzeichen fest).
+ J_B(M) = M' gedreht um pi um b_3 (D). Beide Wege laufen durch einen S=0- bzw. S-umgekehrten Punkt: positiv durch Gegenpol (S=0), negativ durch R (S=0).
+
+Qiskit-Kontrolle (Bloch-Vektor = (b_S,b_C,b_3)): M -> [0.536279 0.       0.844041]
+   J_B = RY(pi) -> [-0.536279  0.       -0.844041]
+   D = RZ(pi) -> [-0.536279  0.        0.844041]
+   T/Par = RX(pi) -> [ 0.536279 -0.       -0.844041]
+
+======== T2 Austausch zweier Sonden ========
+
+Fall 1: A = M, B = J_B(M):
+  u_A vorher/nachher = 1.000000/1.000000 ; u_B = 1.000000/1.000000
+  S_A = [0.      0.      0.42202]  ->  [ 0.       0.      -0.42202]   dS_A = [ 0.        0.       -0.844041]
+  S_B = [ 0.       0.      -0.42202]  ->  [0.      0.      0.42202]   dS_B = [0.       0.       0.844041]
+  Summe S vorher = [0. 0. 0.]  nachher = [0. 0. 0.]   Summe dS = [0. 0. 0.]
+  dS_A + dS_B = 0 (Gesamtimpuls erhalten, A gibt/B nimmt)?  True  | Summe u = 2.0000000000000004 -> 2.0000000000000004
+  Sprung+Ruecksprung: dS_A,netto = [0. 0. 0.]  dS_B,netto = [0. 0. 0.]
+
+Fall 2: A = M, B = D(M):
+  u_A vorher/nachher = 1.000000/1.000000 ; u_B = 1.000000/1.000000
+  S_A = [0.      0.      0.42202]  ->  [ 0.       0.      -0.42202]   dS_A = [ 0.        0.       -0.844041]
+  S_B = [-0.       0.       0.42202]  ->  [ 0.       0.      -0.42202]   dS_B = [ 0.        0.       -0.844041]
+  Summe S vorher = [0.       0.       0.844041]  nachher = [ 0.        0.       -0.844041]   Summe dS = [ 0.        0.       -1.688081]
+  dS_A + dS_B = 0 (Gesamtimpuls erhalten, A gibt/B nimmt)?  False  | Summe u = 2.0000000000000004 -> 2.0000000000000004
+  Sprung+Ruecksprung: dS_A,netto = [0. 0. 0.]  dS_B,netto = [0. 0. 0.]
+
+Verweilanteil f im gesprungenen Zustand J_B(M) (A-Sonde, Zeitmittel der Felder):
+  Formeln: <E>=((1-f)xhat + f beta yhat)/sqrt(1+x); <E^2>/u=(1-f+f x)/(1+x) (Mittel der Quadrate); |<E>|^2/u = ((1-f)^2+f^2 x)/(1+x); <S>=(1-2f) S_M
+   f      <E^2>/u   dE-Anteil   F=<E> (Fx,Fy)               |F|        |F|/|F(0)|  <S>_z        S(<E>,<B>)_z
+  0.00   0.768140  +0.000000  (0.876436,0.000000)  0.876436   1.000000   0.422020   0.422020
+  0.01   0.762777  -0.005363  (0.867671,0.004815)  0.867685   0.990015   0.413580   0.413580
+  0.10   0.714512  -0.053628  (0.788792,0.048152)  0.790261   0.901675   0.337616   0.337616
+  0.50   0.500000  -0.268140  (0.438218,0.240759)  0.500000   0.570492   0.000000   0.000000
+  Ordnung f: dF = f (-xhat + beta yhat)/sqrt(1+x) = f (B_M - E_M); d<E^2>/u = -f (1-x)/(1+x) = -f/gamma_L; f=0.5: <E> = (E+B)/2 = p, <S>=0 (Mittel gleich dem J_B-geraden Anteil p, Kompensator).
+  Ordnung f in |F|: |F|/|F0| = 1 - f + O(f^2)?  ->  d|F|/df|_0 = -1.0 (Betrag, wegen F_y quadratisch)
+  Fall 2 (B = D(M)): B-Sonde, ihr E-Anteil im Mittel analog; Rate der Verweilzeit gleich fuer beide Sonden angenommen (gemeinsamer Sprung)
+  Fall 2, f=0.1: <E>_B = [ 0.087644 -0.433367  0.      ]  |.|= 0.4421405138257859  <S>_B(z) = 0.3376162055248981
+
+======== T3 Vorzeichen der Kraft gegen die Lage der Verbindungslinie ========
+Konvention: e = Einheitsvektor A -> B; Impuls auf A := dS_A; positiv bei dS_A.e > 0 (A bewegt sich auf B zu = Anziehung). Fuer B: e_B = -e.
+Azimut-Test (e = (sin th cos ph, sin th sin ph, cos th)): dS_A.e haengt nur von cos th ab (S || z):
+   th[deg]  cos      Fall1 dS_A.e  Fall1 dS_B.(-e)  Fall2 dS_A.e  Fall2 dS_B.(-e)   Vorzeichen F1(A,B) / F2(A,B)
+      0.0  +1.0000   -0.844041     -0.844041        -0.844041     +0.844041        -- / -+
+     30.0  +0.8660   -0.730961     -0.730961        -0.730961     +0.730961        -- / -+
+     60.0  +0.5000   -0.422020     -0.422020        -0.422020     +0.422020        -- / -+
+     90.0  +0.0000   -0.000000     -0.000000        -0.000000     +0.000000        00 / 00
+    120.0  -0.5000   +0.422020     +0.422020        +0.422020     -0.422020        ++ / +-
+    180.0  -1.0000   +0.844041     +0.844041        +0.844041     -0.844041        ++ / +-
+Zweite Variante: A startet in J_B(M) statt M (Fall 1 mit vertauschten Rollen): dS_A = [0.       0.       0.844041]  -> Vorzeichen kehrt um.
+Vorzeichen von dS_A.e = -2|S| cos(th): Wechsel bei th = pi/2; Wert 2|S|=2beta/(1+x)= 0.8440405138122452  fest, Vorzeichen frei (Lage von S zur Verbindungslinie und Startzustand M/J_B(M)).
+
+======== T4 Skala ========
+|dS_A|/u = 2|S|/u = 2beta/(1+x) = 0.8440405138122451  = b_3 = 0.8440405138122451  = 2/gamma_L? 2/gL = 1.0725588301693505 (nein, = sin(theta_M)= 0.8440405138122451 )
+1/gamma_L = (1-x)/(1+x) = 0.5362794150846752  = cos theta_M = b_S = 0.5362794150846751 ; (b_S)^2+(b_3)^2 = 1.0
+Dimensionszaehlung (alle in Einheiten c=1):
+  dimensionslos: b_S,b_C,b_3, |dS|/u = 2 beta/(1+beta^2), E-Anteil, f, theta, psi, beta, gamma_L
+  ∝ u (Feldenergiedichte): u, |S| = (b_3/2) u, dS = b_3 u (Impulsdichte/c, je Sprung), sigma, E^2, B^2
+  ∝ gesetzte Rate Gamma: Kraftdichte = Gamma * dS pro Zeit (Impulsubertrag pro Zeit) ≈ Gamma b_3 u; Verweilanteil f = Gamma_ab / ... (frei)
+  keine Laenge: |dS_A|/u hat keine Laengenskala; Reichweite nicht aus dem Bestand (r56, H283); Kraftgesetz F(r) nicht festgelegt
+  Zahl: |dS_A|/u = 0.8440405138122451  bei beta = 0.5494056
+
+======== T5 Zwei-Sonden-Bild (H344) ========
+symbolisch: delta(1/beta)/delta(beta) = beta**2   (= beta^2)
+symbolisch: delta(1/beta) - beta^2 delta(beta) = 0
+delta(beta)    in 2m/b = 4.312942028150851 
+delta(1/beta)  in 2m/b = 1.30184651331136  (H344: 2.604 m/b)  -> in m/b: 2.60369302662272
+delta(beta)/delta(1/beta) = 1/x = 3.3129420281508515  = 1/beta^2 = 3.312942028150851
+allgemein: (1/v^2+1) = (1+v^2)/v^2, (v^2+1) = v^2 (1/v^2+1): delta(1/v) = v^2 delta(v) fuer jedes v (nur PPN-gamma=1; fuer allgemeines gamma_PPN: 1/v^2+gamma -> v^2+gamma, Faktor v^2 nur bei gamma=1).
+allgemeines gamma_PPN: delta(1/b)/delta(b) = beta**2*(beta**2 + gamma_p)/(beta**2*gamma_p + 1)
+J_B bildet Feldverhaeltnis |B|/|E| = beta auf 1/beta ab (E<->B):  1.8201489027414353  = 1/beta = 1.8201489027414353 . Diese Zuordnung der Geschwindigkeit (v = |B|/|E| bzw. 1/ .) ist die H344-Zuordnung (M-Sonde v=beta, T-Sonde v=1/beta); J_B bildet die Sonden ab, nicht die Ablenkung: delta_T = beta^2 delta_M ist eine Eigenschaft von 1/v^2+1, nicht von J_B (Abbildung v -> 1/v kommt aus J_B).
+Zahlen: delta_M = 4.312942 (2m/b), delta_T = 1.301847 (2m/b), Verhaeltnis delta_M/delta_T = 3.312942, delta_T/delta_M = 0.301847 = beta^2 = 0.301847

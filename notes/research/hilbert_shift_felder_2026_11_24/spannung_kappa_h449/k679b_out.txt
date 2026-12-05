@@ -1,0 +1,39 @@
+(* Echte Ausgabe des Wolfram-Aufrufs (WolframLanguageEvaluator) mit dem Inhalt von k679b_gegenprobe.wl in zwei zustandslosen Aufrufen (je unter 60 s): (A) Teil (1)+(2) = T1; (B) Teil (1)+(3) = T2.
+   In (A) wurden die fuer T1 nicht noetigen Definitionen cvS, cvF, lageOf, z01, wr, dlt, Wf, lage, dadx weggelassen; sonst identisch mit der .wl-Datei. Praefix "During evaluation of In[1]:=" entfernt.
+   Warnungen getrennt: Symbol::undefined2 (Global symbols "Lm, Rm, G2, Y, Ls, Rs, W, V, Wf, W0 ..." sind lokale Namen in Module/Table, keine Rechenfehler); General::messages (Sammelhinweis). *)
+
+=== (A) T1 ===
+=== k679b T1: Kommutator-Strom K_k = 1/2 [W_k+1, W_k+2] mit allgemeinen Phasen ===
+  Richtungen Gerade (e1,e2,e3):
+    k = 0: Re-Teil = Cos[b + c]; Im-Teil = -Sin[b + c]; Rest^2 = 0
+    k = 1: Re-Teil = Cos[a + c]; Im-Teil = -Sin[a + c]; Rest^2 = 0
+    k = 2: Re-Teil = Cos[a + b]; Im-Teil = -Sin[a + b]; Rest^2 = 0
+  Richtungen ohne Gerade (e1,e2,e4):
+    k = 0: Re-Teil = Cos[b + c]; Im-Teil = -Sin[b + c]; Rest^2 = 0
+    k = 1: Re-Teil = Cos[a + c]; Im-Teil = -Sin[a + c]; Rest^2 = 0
+    k = 2: Re-Teil = Cos[a + b]; Im-Teil = -Sin[a + b]; Rest^2 = 0
+  Lesart: Re-Teil = Cos[Summe der beiden anderen Phasen], Im-Teil = -Sin[Summe] (k = 0: b + c; k = 1: c + a; k = 2: a + b) -> p_K = -(Summe), Betrag 1.
+=== k679b T1: Pruefgleichung Y = 1/2 [W_a, W_b] (Ebene F = S), lam und Rest^2 symbolisch in delta (x = 0, sRe = +1, j = 0) ===
+  Gerade o=+1 (e1,e2,e3), g, j 0: lam = -2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  Gerade o=+1 (e1,e2,e3), g^-1, j 0: lam = -2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  Gerade o=-1 (e2,e1,e3), g, j 0: lam = -2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  Gerade o=-1 (e2,e1,e3), g^-1, j 0: lam = -2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  ohne Gerade (e1,e2,e4), g, j 0: lam = 2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  ohne Gerade (e1,e2,e4), g^-1, j 0: lam = 2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  Strom-Ebene (Form S an den echten K_k) gleich: 
+  Gerade o=+1, g, j 0: lam = -2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  ohne Gerade, g, j 0: lam = 2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  Form W (W selbst als Y, k678-Lesart), g, j 0: 
+  Gerade o=+1: lam = 2*Sin[3*d]; Rest^2 = Cos[3*d]^2
+  ohne Gerade: lam = 0; Rest^2 = 1
+
+=== (B) T2 ===
+=== k679b T2: konsistente Lesarten (delta = Pi/12, g, +G, j = 0) und Gegenstuecke ===
+  Gerade o=+1: delta = Pi/12, g, +G, j 0: lam = -2, Rest^2 = 0; Lage S: a(phi) = -31.1338072932306695025487011495562460485`20., Z01 = -31.1338072932306695025487011495562460485`20., Differenz = 0``28.036924326242904, da/dx = -0.50000000000000000000000000000000075324`12.; Lage F: a(phi) = 105.56690364661533475127435057477812302425`12., da/dx = 0.25`8.
+  Gerade o=-1: delta = Pi/12, g, +G, j 0: lam = -2, Rest^2 = 0; Lage S: a(phi) = -31.1338072932306695025487011495562460485`20., Z01 = -31.1338072932306695025487011495562460485`20., Differenz = 0``28.036924326242904, da/dx = -0.50000000000000000000000000000000075324`12.; Lage F: a(phi) = 105.56690364661533475127435057477812302425`12., da/dx = 0.25`8.
+  ohne Gerade (N): delta = Pi/12, g, +G, j 0: lam = 2, Rest^2 = 0; Lage S: a(phi) = -31.1338072932306695025487011495562460485`20., Z01 = -31.1338072932306695025487011495562460485`20., Differenz = 0``28.036924326242904, da/dx = -0.50000000000000000000000000000000075324`12.; Lage F: a(phi) = 105.56690364661533475127435057477812302425`12., da/dx = 0.25`8.
+  Gegenstuecke: delta = Pi/6, g^-1, +G, j 0 (Lage F getroffen, Pruefgleichung nicht exakt):
+  Gerade o=+1: lam = 0, Rest^2 = 1; Lage F: a(phi) = -31.1338072932306695025487011495562460485`20., da/dx = -0.50000000000000000000000000000000075324`12.; Lage S: a(phi) = 62.26761458646133900509740229911249209699`12., da/dx = 1.`8.; Form W: {2, 0}
+  Gerade o=-1: lam = 0, Rest^2 = 1; Lage F: a(phi) = -31.1338072932306695025487011495562460485`20., da/dx = -0.50000000000000000000000000000000075324`12.; Lage S: a(phi) = 62.26761458646133900509740229911249209699`12., da/dx = 1.`8.; Form W: {-2, 0}
+  ohne Gerade (N): lam = 0, Rest^2 = 1; Lage F: a(phi) = -31.1338072932306695025487011495562460485`20., da/dx = -0.50000000000000000000000000000000075324`12.; Lage S: a(phi) = 62.26761458646133900509740229911249209699`12., da/dx = 1.`8.; Form W: {0, 1}
+  Antikommutator-Kontrolle entfaellt (Python: Rest 1).

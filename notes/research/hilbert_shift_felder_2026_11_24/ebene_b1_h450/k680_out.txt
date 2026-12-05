@@ -1,0 +1,125 @@
+==============================================================================================================
+H450 (k680)  Bit B1 (Ebene) aus Z5 (Woerterbuch H263) und Z4 (Versatz-Lesart H261)?
+==============================================================================================================
+
+Konvention: e1, e2 (k471) = E1, E2 (k525); K1 = j02; K2/sqrt2 = E1
+  ||e1 - E1||_F = 4.0e-16, ||e2 - E2||_F = 2.2e-16, ||K1 - j02|| = 0.0e+00, ||K2 - (-j01 + j12)/sqrt2|| = 0.0e+00
+  Orthonormalitaet bei Frobenius: <E1,E1> = 1.000000000000, <E2,E2> = 1.000000000000, <E1,E2> = 0.0e+00, <UML,E1> = 0.0e+00, <UML,E2> = 0.0e+00
+  Gleiche Basis in k475 und k525: True
+  X (k466) = 0.0395773407, phi (k525) = 0.0395773407
+  Rundreise a =  -17.19 -> ganti: a =  -17.19, kappa = 0.050000 (soll 0.050000)
+  Rundreise a =  +40.11 -> ganti: a =  +40.11, kappa = 0.050000 (soll 0.050000)
+  Rundreise a = +114.59 -> ganti: a = +114.59, kappa = 0.050000 (soll 0.050000)
+
+==============================================================================================================
+Teil A: S3-Zerlegung von G_anti = span(j01, j12, j02); Projektor auf Dublett gegen Projektor auf span{E1, E2}
+==============================================================================================================
+  Projektor auf span{E1,E2} (Koeffizientenraum), Rang 2; PE + P_Umlauf = 1: True
+
+A0 (wörtliche Aufgabe): Orts-S3 = reine Permutationsmatrizen, A -> P A P^T
+  Vielfachheiten (triv, sign, Dublett): {'triv': np.float64(0.0), 'sign': np.float64(1.0), 'dub': np.float64(1.0)}
+  Spur 3-Zyklus 0.0, Spur Transposition -1.0
+  Vorzeichen-Vektor (Koeffizienten bzgl. j01, j12, j02) = [0.57735, 0.57735, -0.57735]; Umlauf der Aufgabe (1,1,1)/sqrt3: Betrag des Skalarprodukts 0.333333
+  ||P_Dublett - P_span(E1,E2)||_F = 1.333333  (0 hiesse gleich)
+  A0: Dublett = Ebene bei reiner Permutation: False
+  Reine Permutationen, die die Familie C(rho, .) (T, T^2, -T, -T^2) erhalten: 2 von 6 (nur diese gehoeren zur Orts-Symmetrie): [(0, 1, 2), (2, 1, 0)]
+
+A1: die 12 Zuordnungen (Bilder von Verschiebung t und Spiegelung s der Kopien, H258) als S3-Darstellung auf G_anti
+  Z00: Homomorphismus True; Vielfachheiten {'triv': np.float64(0.0), 'sign': np.float64(1.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 7.91e-16; Umlauf-Gewicht in triv/sign/Dublett = 0.000/1.000/0.000
+  Z01: Homomorphismus True; Vielfachheiten {'triv': np.float64(1.0), 'sign': np.float64(0.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 7.91e-16; Umlauf-Gewicht in triv/sign/Dublett = 1.000/0.000/0.000
+  Z02: Homomorphismus True; Vielfachheiten {'triv': np.float64(0.0), 'sign': np.float64(1.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 7.91e-16; Umlauf-Gewicht in triv/sign/Dublett = 0.000/1.000/0.000
+  Z03: Homomorphismus True; Vielfachheiten {'triv': np.float64(1.0), 'sign': np.float64(0.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 7.91e-16; Umlauf-Gewicht in triv/sign/Dublett = 1.000/0.000/0.000
+  Z04: Homomorphismus True; Vielfachheiten {'triv': np.float64(0.0), 'sign': np.float64(1.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 7.91e-16; Umlauf-Gewicht in triv/sign/Dublett = 0.000/1.000/0.000
+  Z05: Homomorphismus True; Vielfachheiten {'triv': np.float64(1.0), 'sign': np.float64(0.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 7.91e-16; Umlauf-Gewicht in triv/sign/Dublett = 1.000/0.000/0.000
+  Z06: Homomorphismus True; Vielfachheiten {'triv': np.float64(0.0), 'sign': np.float64(1.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 8.14e-16; Umlauf-Gewicht in triv/sign/Dublett = 0.000/1.000/0.000
+  Z07: Homomorphismus True; Vielfachheiten {'triv': np.float64(1.0), 'sign': np.float64(0.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 8.14e-16; Umlauf-Gewicht in triv/sign/Dublett = 1.000/0.000/0.000
+  Z08: Homomorphismus True; Vielfachheiten {'triv': np.float64(0.0), 'sign': np.float64(1.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 8.14e-16; Umlauf-Gewicht in triv/sign/Dublett = 0.000/1.000/0.000
+  Z09: Homomorphismus True; Vielfachheiten {'triv': np.float64(1.0), 'sign': np.float64(0.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 8.14e-16; Umlauf-Gewicht in triv/sign/Dublett = 1.000/0.000/0.000
+  Z10: Homomorphismus True; Vielfachheiten {'triv': np.float64(0.0), 'sign': np.float64(1.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 8.14e-16; Umlauf-Gewicht in triv/sign/Dublett = 0.000/1.000/0.000
+  Z11: Homomorphismus True; Vielfachheiten {'triv': np.float64(1.0), 'sign': np.float64(0.0), 'dub': np.float64(1.0)}; ||P_Dub - P_Ebene|| = 8.14e-16; Umlauf-Gewicht in triv/sign/Dublett = 1.000/0.000/0.000
+  A1: Zuordnungen mit Dublett-Projektor = Ebenen-Projektor (exakt): 12 von 12; Zerlegung Dublett + Vorzeichen: 6 Zuordnungen, Dublett + trivial: 6 Zuordnungen
+  Hinweis: die Orts-S3 der Zuordnungen wirkt durch vorzeichenbehaftete Permutationen (teils mit K), nicht durch reine Permutationsmatrizen: T = Verschiebung mit Vorzeichen, nur 2 von 6 reinen Permutationen erhalten die Familie C(rho, .) (siehe A0).
+  Umlauf ganz in Vorzeichen-Komponente fuer: [0, 2, 4, 6, 8, 10]
+
+==============================================================================================================
+Teil B: Summe der Komponenten von Delta o(x) = o(pi/6 - x) - o(pi/6)
+==============================================================================================================
+  max |Summe der Komponenten| ueber 16 Werte von x (inkl. x = phi, Zufallswerte): 6.94e-16
+  Analytisch: sum_k cos(d + 2 pi k/3) = 0 fuer jedes d, also auch fuer die Differenz (siehe k680b, Wolfram).
+  Singulett-Anteil <1/sqrt3, Delta o>: max 4.03e-16; auch o selbst und o_Baum haben Summe 0 (Dublett).
+  Dublett-Basis D: Spaltensumme 0.0e+00
+  Schur-Pruefung (auch ohne Notwendigkeit): Singulett-Eingang. Kopien-Singulett ist trivial unter t, s; G_anti enthaelt (A1) keine triviale Komponente:
+    triviale Vielfachheit in G_anti je Zuordnung: [np.float64(0.0), np.float64(1.0)]; also wird ein Singulett-Anteil von jeder aequivarianten Kopplung vernichtet.
+    Singulett von jeder aequivarianten Kopplung vernichtet (Schur): 6 von 12 Zuordnungen (die uebrigen 6 haben den Umlauf als triviale Komponente; dort waere Singulett -> Umlauf erlaubt, aber Delta o hat kein Singulett).
+
+==============================================================================================================
+Teil C: Umlauf-Anteil und Lage a (k525-Konvention, mod 180) der 12 aequivarianten Kopplungen
+==============================================================================================================
+  Konventions-Kontrolle: Z01 gibt a = -31.1338 Grad bei x = 0.0395773407 (H263: -31,1338)
+  Z00: Umlauf-Anteil 1.1e-15 (Dublett-Eingang 1.3e-15); a_lin =  +60.000, a(x=phi) =  +58.8662 -> mod 180:  +58.8662; (a - a_lin)/(x/2) = [-1.0, -1.0, -1.0, -1.0]; kappa(Delta o) = 0.096938
+  Z01: Umlauf-Anteil 4.4e-16 (Dublett-Eingang 4.4e-16); a_lin =  -30.000, a(x=phi) =  -31.1338 -> mod 180:  -31.1338; (a - a_lin)/(x/2) = [-1.0, -1.0, -1.0, -1.0]; kappa(Delta o) = 0.096938
+  Z02: Umlauf-Anteil 1.2e-14 (Dublett-Eingang 1.3e-14); a_lin =   -0.000, a(x=phi) =   -1.1338 -> mod 180:   -1.1338; (a - a_lin)/(x/2) = [-1.0, -1.0, -1.0, -1.0]; kappa(Delta o) = 0.096938
+  Z03: Umlauf-Anteil 6.4e-15 (Dublett-Eingang 1.7e-14); a_lin =  +90.000, a(x=phi) =  -91.1338 -> mod 180:  +88.8662; (a - a_lin)/(x/2) = [-1.0, -1.0, -1.0, -1.0]; kappa(Delta o) = 0.096938
+  Z04: Umlauf-Anteil 7.8e-15 (Dublett-Eingang 8.2e-15); a_lin =  -60.000, a(x=phi) =  -61.1338 -> mod 180:  -61.1338; (a - a_lin)/(x/2) = [-1.0, -1.0, -1.0, -1.0]; kappa(Delta o) = 0.096938
+  Z05: Umlauf-Anteil 3.8e-15 (Dublett-Eingang 4.0e-15); a_lin =  +30.000, a(x=phi) = -151.1338 -> mod 180:  +28.8662; (a - a_lin)/(x/2) = [-1.0, -1.0, -1.0, -1.0]; kappa(Delta o) = 0.096938
+  Z06: Umlauf-Anteil 2.1e-14 (Dublett-Eingang 2.2e-14); a_lin =   +0.000, a(x=phi) =   +1.1338 -> mod 180:   +1.1338; (a - a_lin)/(x/2) = [1.0, 1.0, 1.0, 1.0]; kappa(Delta o) = 0.096938
+  Z07: Umlauf-Anteil 5.6e-17 (Dublett-Eingang 4.4e-16); a_lin =  -90.000, a(x=phi) =  -88.8662 -> mod 180:  -88.8662; (a - a_lin)/(x/2) = [1.0, 1.0, 1.0, 1.0]; kappa(Delta o) = 0.096938
+  Z08: Umlauf-Anteil 5.0e-16 (Dublett-Eingang 2.2e-15); a_lin =  -60.000, a(x=phi) =  -58.8662 -> mod 180:  -58.8662; (a - a_lin)/(x/2) = [1.0, 1.0, 1.0, 1.0]; kappa(Delta o) = 0.096938
+  Z09: Umlauf-Anteil 4.4e-16 (Dublett-Eingang 1.2e-15); a_lin =  +30.000, a(x=phi) = -148.8662 -> mod 180:  +31.1338; (a - a_lin)/(x/2) = [1.0, 1.0, 1.0, 1.0]; kappa(Delta o) = 0.096938
+  Z10: Umlauf-Anteil 2.2e-16 (Dublett-Eingang 1.8e-15); a_lin =  +60.000, a(x=phi) =  +61.1338 -> mod 180:  +61.1338; (a - a_lin)/(x/2) = [1.0, 1.0, 1.0, 1.0]; kappa(Delta o) = 0.096938
+  Z11: Umlauf-Anteil 5.6e-16 (Dublett-Eingang 1.6e-15); a_lin =  -30.000, a(x=phi) =  -28.8662 -> mod 180:  -28.8662; (a - a_lin)/(x/2) = [1.0, 1.0, 1.0, 1.0]; kappa(Delta o) = 0.096938
+  C: alle 12 Zuordnungen umlauffrei (exakt, < 1e-10): True
+  Geraden (mod 180, 1. Ordnung): [np.float64(-90.0), np.float64(-60.0), np.float64(-30.0), np.float64(-0.0), np.float64(30.0), np.float64(60.0), np.float64(90.0)]; Staerke kappa(Delta o) fuer alle gleich: 4.7e-16 (Spannweite)
+  Soll-Staerke (Anteil 2/3, H261): kappa = 4 sqrt(2/3) sin(x/2) = 0.064625; (2/3)*kappa(Delta o) = 0.064625
+
+==============================================================================================================
+Teil D: welche Zuordnung gibt a = 0 (mod 180)? Vergleich mit full_model(plane=False)
+==============================================================================================================
+  Zuordnungen mit a(x = phi) = 0 mod 180 exakt: keine
+  Zuordnungen mit a = 0 mod 180 nur in erster Ordnung in x: [2, 6]; ihr exaktes a = [np.float64(-1.133807), np.float64(1.133807)] Grad (x/2 = 1.133807 Grad)
+  k525 plane=False (a = 0 exakt): P = s*kappa*E1, kappa = 0.064625
+    k525 plane=False, s = +1: sin2 th12 0.31935 (+2.46s), th23 0.49356 (+1.39s), th13 0.02292 (+0.79s), dCP 91.08
+    k525 plane=False, s = -1: sin2 th12 0.32979 (+4.09s), th23 0.50594 (+2.11s), th13 0.00769 (-26.41s), dCP 86.44
+  Z02, Vorzeichen +1: Lage   -1.1338 Grad, kappa 0.064625 (plane=False: 0.064625, Verhaeltnis 1.000000), cos(Winkel zu kappa E1) = +0.99980421, Winkel 1.1338 Grad
+    Z02 Zuordnung (+1) (k475-Maschinerie): th13 0.02290 (+0.76s), th12 0.31874 (+2.37s), th23 0.49357 (+1.39s), dCP +91.47
+  Z02, Vorzeichen -1: Lage +178.8662 Grad, kappa 0.064625 (plane=False: 0.064625, Verhaeltnis 1.000000), cos(Winkel zu kappa E1) = -0.99980421, Winkel 178.8662 Grad
+    Z02 Zuordnung (-1) (k475-Maschinerie): th13 0.00773 (-26.34s), th12 0.33038 (+4.18s), th23 0.50591 (+2.11s), dCP +85.79
+  Z06, Vorzeichen +1: Lage   +1.1338 Grad, kappa 0.064625 (plane=False: 0.064625, Verhaeltnis 1.000000), cos(Winkel zu kappa E1) = +0.99980421, Winkel 1.1338 Grad
+    Z06 Zuordnung (+1) (k475-Maschinerie): th13 0.02293 (+0.81s), th12 0.31996 (+2.56s), th23 0.49355 (+1.39s), dCP +90.69
+  Z06, Vorzeichen -1: Lage -178.8662 Grad, kappa 0.064625 (plane=False: 0.064625, Verhaeltnis 1.000000), cos(Winkel zu kappa E1) = -0.99980421, Winkel 178.8662 Grad
+    Z06 Zuordnung (-1) (k475-Maschinerie): th13 0.00766 (-26.47s), th12 0.32921 (+4.00s), th23 0.50597 (+2.12s), dCP +87.10
+    k525 a0 = 0, edge = -1 (a = -1*x/2): sin2 th12 0.31874 (+2.37s), th23 0.49357 (+1.39s), th13 0.02290 (+0.76s), dCP 91.47
+    k525 a0 = 0, edge = +1 (a = 1*x/2): sin2 th12 0.31996 (+2.56s), th23 0.49355 (+1.39s), th13 0.02293 (+0.81s), dCP 90.69
+  D: keine der 12 Zuordnungen gibt a = 0 mod 180 exakt: True
+
+==============================================================================================================
+Teil E: Kontrolle full_model(a0 = 30, edge = -1) gegen P aus H263 (Z01); K4: Z5 gibt keine Kopplung a = 0
+==============================================================================================================
+  k525-Konvention: P = kappa (cos a E1 + sin a E2), a = -31.13380729 Grad, kappa = 0.06462531
+  P(H263, Z01) = (2/3) toP(Delta o): Lage -31.13380729 Grad, kappa 0.06462531
+  ||P_k525 - P_H263||_F = 2.36e-16;  Richtungen: ||dir_k - dir_h|| = 2.39e-15
+  E: gleiche Richtung (und Staerke) auf 1e-10: True
+  Mischung: k525 full_model: s12 0.30404559, s23 0.49448760, s13 0.02179667, dCP 101.51064;  k475-Maschinerie mit P(H263): 0.30404559, 0.49448760, 0.02179667, 101.51064
+  Differenzen: 8.3e-16, 4.4e-16, 1.3e-16, 2.4e-13 Grad
+  K4: Z5 (H263) trifft nur die Vorzeichenklassen (+,+,+) und (-,-,-) = +Z01 und -Z01 (k480):
+    Vorzeichen +1: a =  -31.1338 Grad, mod 180 =  -31.1338; Abstand zu 0 mod 180: 31.1338 Grad
+    Vorzeichen -1: a = +148.8662 Grad, mod 180 =  -31.1338; Abstand zu 0 mod 180: 31.1338 Grad
+  Zusatz: Vorzeichenklassen des Woerterbuchs (s01, s12, s02), Umlauf-Anteil von P(Delta o):
+    (1, 1, 1): Umlauf 6.11e-16, a =  -31.1338
+    (1, 1, -1): Umlauf 8.18e-02, a =  +11.3842
+    (1, -1, 1): Umlauf 7.64e-02, a =  -70.4121
+    (1, -1, -1): Umlauf 1.58e-01, a =  -26.6021
+    (-1, 1, 1): Umlauf 1.58e-01, a = +153.3979
+    (-1, 1, -1): Umlauf 7.64e-02, a = +109.5879
+    (-1, -1, 1): Umlauf 8.18e-02, a = -168.6158
+    (-1, -1, -1): Umlauf 6.11e-16, a = +148.8662
+
+==============================================================================================================
+Kriterien (Vorab_H450)
+==============================================================================================================
+  K1 Ebene = Dublett exakt (Projektoren gleich, 12 Zuordnungen H258): True   [wörtliche Permutations-Konjugation A0: False]
+  K2 Delta o im Dublett fuer alle x (Summe 0 exakt; Zweig 'Singulett vernichtet' nur bei 6 von 12 Zuordnungen noetig/gegeben): True
+  K3 alle 12 Kopplungen umlauffrei: True
+  K4 unter Z5 kein a = 0 mod 180, Kontrolle E auf 1e-10: True
+  K5 (Z4/H261, Seed-Liste, Textpruefung): siehe Ergebnis_H450.md
+Ende k680.

@@ -1,0 +1,138 @@
+==============================================================================================================
+H428 (k658)  Legt die Massen-Zuordnung der Kopien den Zweig B2 fest? T1-T4 gemaess Vorab_H428.md (ohne Urteil)
+==============================================================================================================
+T^3 = 1: True; T^2 = T^T: True; R T R = T^T: True
+Ort-Spiegelung R(0<->2): R E1 R = +E1
+Ort-Spiegelung R(0<->2): R E2 R = -E2
+R Nhat(sb) R = Nhat(-sb): True; R C(rho,d) R = C(rho,-d): True
+
+S8-Ablesung Kettenbaum (Lage (N), Konvention (i), wie k657/k657c): (sigma = s, sign delta_e)
+   c=+1, Flavor-i = fest I       : s = -1, sign delta_e = -1
+   c=+1, Flavor-i = Zeit-Einheit : s = -1, sign delta_e = -1
+   c=-1, Flavor-i = fest I       : s = +1, sign delta_e = +1
+   c=-1, Flavor-i = Zeit-Einheit : s = -1, sign delta_e = -1
+Kanonischer Fall dieser Notiz: c > 0, delta_R = +15 Grad, Flavor-i = fest I: s = -1, sign delta_e = -1, s_b = +1, Zweig a (Basis).
+
+==============================================================================================================
+T1  Was B2 ist (exakt)
+==============================================================================================================
+Basis  (s_b +1, a = -31.1338 Grad):   s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.979888 dCP=258.49;  J = -0.032546
+B2     (s_b -1, a -> 180-a = +211.1338): s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.979888 dCP=101.51;  J = +0.032546
+K      (s_b +1, id, K an):               s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.979888 dCP=101.51;  J = +0.032546
+|V|^2 Basis gegen B2: max Differenz 4.44e-16; Basis gegen K: 0.00e+00; B2 gegen K: 4.44e-16
+Rephasierung  V_B2 = diag(e^ia) conj(V_Basis) diag(e^ib):  Abweichung 5.00e-15;  V_K = diag conj(V_Basis) diag: 1.11e-16;  V_B2 gegen V_K (gleiche Klasse, Phasen): 5.00e-15
+Gegenprobe Basis selbst (muss ~O(1) sein, da V nicht reell): V_Basis = diag conj(V_Basis) diag?  2.00e+00
+Eigenwerte C+P (Basis): [0.04035 0.58022 2.37943]; (B2): [0.04035 0.58022 2.37943]; Differenz 8.88e-16; (K): [0.04035 0.58022 2.37943]
+P_B2 = -R P_Basis R: True;   C(rho,d) + P_B2 = conj( R (C(rho,d) + P) R ): True
+  -> Ue_B2 = R conj(Ue_Basis) D (Ort-Spiegelung und Konjugation), Un(s_b=-1) = R Un(s_b=+1) D' (R Nhat(sb) R = Nhat(-sb)): V_B2 = Ue^T Un = conj(V_Basis) bis auf Spaltenphasen/Vorzeichen
+  Kontrolle: |Un(-1)| = |R Un(+1)|: True
+
+k485 (Maschinerie k475, Basis dort anders; verglichen werden Winkel und J, s = +1):
+   (s_b +1, id,   K aus): Lage  -31.134, delta_e +132.638, s12=0.30405 s23=0.49449 s13=0.02180, dCP  +101.51, J +0.03255
+   (s_b -1, (0 2), K aus): Lage -148.866, delta_e +132.638, s12=0.30405 s23=0.49449 s13=0.02180, dCP  -101.51, J -0.03255
+   (s_b +1, id,   K an ): Lage  -31.134, delta_e -132.638, s12=0.30405 s23=0.49449 s13=0.02180, dCP  -101.51, J -0.03255
+   (s_b -1, (0 2), K an ): Lage -148.866, delta_e -132.638, s12=0.30405 s23=0.49449 s13=0.02180, dCP  +101.51, J +0.03255
+   (s_b -1, id,   K aus): Lage  -31.134, delta_e +132.638, s12=0.31353 s23=0.50547 s13=0.00828, dCP  -104.09, J -0.02030
+   (Dort delta_e = +132.638 und s = +1 aus der Datenablesung; hier S8: sign delta_e, s = -1, -1; Vergleich der Struktur, nicht der Vorzeichen.)
+   k525-Basis in der Datenwahl (sign delta_e = s = +1) zum direkten Vergleich:
+   k525 Basis: delta_e +132.638, s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.979888 dCP=101.51, J +0.03255
+   k525 B2   : delta_e +132.638, s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.979888 dCP=258.49, J -0.03255
+   k525 K    : delta_e -132.638, s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.979888 dCP=258.49, J -0.03255
+
+==============================================================================================================
+T2  Massen-Abgleich Kopien gegen Plaetze
+==============================================================================================================
+  Kopien Kettenzustand c > 0, Lage (N) (delta_R = +15.0 Grad): k=0: amp +2.36603 (amp^2 5.59808), k=1: amp +0.63397 (amp^2 0.40192), k=2: amp -0.00000 (amp^2 0.00000);  Rang schwer->leicht: Kopien [0, 1, 2]
+
+Matrixmodell, kanonischer Fall (sign delta_e = -1, s = -1, S8 aus der Kette):
+  Basis (s_b +1, a): rho = 0.999300, delta_e = -132.6377 Grad; ungestoerte Brannen-Werte 1 + sqrt2 rho cos(delta_e + 2 pi j/3): j=0: +0.04274, j=1: +2.37899, j=2: +0.57828
+    Platz 0 (e  ): Eigenwert +0.040350, |Eigenwert|/max = 0.016958, Brannen-Index j(Eigenwert) = 0, j(T-Eigenvektor) = 0 (Gewicht 0.9962), Gewichte auf den Orten 0,1,2: [0.3188 0.3177 0.3635]
+    Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvektor) = 2 (Gewicht 0.9964), Gewichte auf den Orten 0,1,2: [0.3522 0.3536 0.2941]
+    Platz 2 (tau): Eigenwert +2.379433, |Eigenwert|/max = 1.000000, Brannen-Index j(Eigenwert) = 1, j(T-Eigenvektor) = 1 (Gewicht 0.9998), Gewichte auf den Orten 0,1,2: [0.329  0.3286 0.3424]
+  B2    (s_b -1, a -> 180-a): rho = 0.999300, delta_e = -132.6377 Grad; ungestoerte Brannen-Werte 1 + sqrt2 rho cos(delta_e + 2 pi j/3): j=0: +0.04274, j=1: +2.37899, j=2: +0.57828
+    Platz 0 (e  ): Eigenwert +0.040350, |Eigenwert|/max = 0.016958, Brannen-Index j(Eigenwert) = 0, j(T-Eigenvektor) = 0 (Gewicht 0.9962), Gewichte auf den Orten 0,1,2: [0.3635 0.3177 0.3188]
+    Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvektor) = 2 (Gewicht 0.9964), Gewichte auf den Orten 0,1,2: [0.2941 0.3536 0.3522]
+    Platz 2 (tau): Eigenwert +2.379433, |Eigenwert|/max = 1.000000, Brannen-Index j(Eigenwert) = 1, j(T-Eigenvektor) = 1 (Gewicht 0.9998), Gewichte auf den Orten 0,1,2: [0.3424 0.3286 0.329 ]
+
+  Tabelle (Platz, Masse, Rang, Brannen-Index, Kopie gleichen Rangs):
+    Platz | |Eigenwert| (sqrt-Masse-Einheit) | Rang | j(Eigenwert) | j(T) | Kopie gleichen Rangs | amp der Kopie | amp (normiert auf schwerste)
+    0 (e  ) | 0.040350 | 0 (0 = leicht) | 0 | 0 | 2 | -0.000000 | 0.000000   [Platz normiert: 0.016958]
+    1 (mu ) | 0.580217 | 1 (0 = leicht) | 2 | 2 | 1 | +0.633975 | 0.267949   [Platz normiert: 0.243847]
+    2 (tau) | 2.379433 | 2 (0 = leicht) | 1 | 1 | 0 | +2.366025 | 1.000000   [Platz normiert: 1.000000]
+    [Basis] Platz -> Kopie nach Rang: {0: 2, 1: 1, 2: 0}; dominanter Ort je Platz: [2, 1, 2] (NICHT bijektiv); pi(Ort -> Kopie) Rang+dominanter Ort: None; Rang+Zuordnung maximales Gesamtgewicht (Ort->Platz (2, 1, 0); Gesamtgewicht bester/zweitbester/schlechtester Zuordnung 1.0461/1.0444/0.9408, Gleichverteilung 1.0000): (0, 1, 2); Brannen-Index j(Eigenwert)=k: (1, 2, 0); j(T-Eigenvektor)=k: (1, 2, 0)
+    [B2   ] Platz -> Kopie nach Rang: {0: 2, 1: 1, 2: 0}; dominanter Ort je Platz: [0, 1, 0] (NICHT bijektiv); pi(Ort -> Kopie) Rang+dominanter Ort: None; Rang+Zuordnung maximales Gesamtgewicht (Ort->Platz (0, 1, 2); Gesamtgewicht bester/zweitbester/schlechtester Zuordnung 1.0461/1.0444/0.9408, Gleichverteilung 1.0000): (2, 1, 0); Brannen-Index j(Eigenwert)=k: (0, 2, 1); j(T-Eigenvektor)=k: (0, 2, 1)
+  Ortsgewichte Basis [Platz][Ort]:
+[[0.3188  0.31771 0.36349]
+ [0.35223 0.35365 0.29412]
+ [0.32897 0.32864 0.34238]]
+  Ortsgewichte B2:
+[[0.36349 0.31771 0.3188 ]
+ [0.29412 0.35365 0.35223]
+ [0.34238 0.32864 0.32897]]
+  Eigenwerte gleich in Basis und B2 (Massenplaetze selbst unterscheiden die Zweige nicht): 8.88e-16; Ortsprofil B2 = Ort-Spiegelung (0 2) des Basisprofils: True
+
+==============================================================================================================
+T3  Spiegel (c, delta) -> (-c, -delta), k -> -k
+==============================================================================================================
+
+  Spiegelzustand c < 0, delta_R = -15 Grad, Kette t' = (n0, n2, n1), Flavor-i = fest I: S8: s = +1, sign delta_e = +1
+  Kopien Spiegel (delta_R = -15.0 Grad): k=0: amp +2.36603 (amp^2 5.59808), k=1: amp +0.00000 (amp^2 0.00000), k=2: amp +0.63397 (amp^2 0.40192);  Rang schwer->leicht: Kopien [0, 2, 1]
+  Kopien des Spiegels: Rang schwer->leicht [np.int64(0), np.int64(2), np.int64(1)] = k -> -k von [np.int64(0), np.int64(1), np.int64(2)] ([np.int64(0), np.int64(2), np.int64(1)]): True; amp_k'(delta'=-delta) = amp_(-k)(delta): True
+  Matrix Basis: s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.979888 dCP=101.51;  B2: s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.979888 dCP=258.49;  delta_e = +132.638
+  Spiegel Basis: rho = 0.999300, delta_e = +132.6377 Grad; ungestoerte Brannen-Werte 1 + sqrt2 rho cos(delta_e + 2 pi j/3): j=0: +0.04274, j=1: +0.57828, j=2: +2.37899
+    Platz 0 (e  ): Eigenwert +0.040350, |Eigenwert|/max = 0.016958, Brannen-Index j(Eigenwert) = 0, j(T-Eigenvektor) = 0 (Gewicht 0.9962), Gewichte auf den Orten 0,1,2: [0.3188 0.3177 0.3635]
+    Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 1, j(T-Eigenvektor) = 1 (Gewicht 0.9964), Gewichte auf den Orten 0,1,2: [0.3522 0.3536 0.2941]
+    Platz 2 (tau): Eigenwert +2.379433, |Eigenwert|/max = 1.000000, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvektor) = 2 (Gewicht 0.9998), Gewichte auf den Orten 0,1,2: [0.329  0.3286 0.3424]
+  Spiegel B2   : rho = 0.999300, delta_e = +132.6377 Grad; ungestoerte Brannen-Werte 1 + sqrt2 rho cos(delta_e + 2 pi j/3): j=0: +0.04274, j=1: +0.57828, j=2: +2.37899
+    Platz 0 (e  ): Eigenwert +0.040350, |Eigenwert|/max = 0.016958, Brannen-Index j(Eigenwert) = 0, j(T-Eigenvektor) = 0 (Gewicht 0.9962), Gewichte auf den Orten 0,1,2: [0.3635 0.3177 0.3188]
+    Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 1, j(T-Eigenvektor) = 1 (Gewicht 0.9964), Gewichte auf den Orten 0,1,2: [0.2941 0.3536 0.3522]
+    Platz 2 (tau): Eigenwert +2.379433, |Eigenwert|/max = 1.000000, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvektor) = 2 (Gewicht 0.9998), Gewichte auf den Orten 0,1,2: [0.3424 0.3286 0.329 ]
+    [Spiegel Basis] Platz -> Kopie nach Rang: {0: 1, 1: 2, 2: 0}; dominanter Ort je Platz: [2, 1, 2] (NICHT bijektiv); pi(Ort -> Kopie) Rang+dominanter Ort: None; Rang+Zuordnung maximales Gesamtgewicht (Ort->Platz (2, 1, 0); Gesamtgewicht bester/zweitbester/schlechtester Zuordnung 1.0461/1.0444/0.9408, Gleichverteilung 1.0000): (0, 2, 1); Brannen-Index j(Eigenwert)=k: (2, 1, 0); j(T-Eigenvektor)=k: (2, 1, 0)
+    [Spiegel B2   ] Platz -> Kopie nach Rang: {0: 1, 1: 2, 2: 0}; dominanter Ort je Platz: [0, 1, 0] (NICHT bijektiv); pi(Ort -> Kopie) Rang+dominanter Ort: None; Rang+Zuordnung maximales Gesamtgewicht (Ort->Platz (0, 1, 2); Gesamtgewicht bester/zweitbester/schlechtester Zuordnung 1.0461/1.0444/0.9408, Gleichverteilung 1.0000): (1, 2, 0); Brannen-Index j(Eigenwert)=k: (0, 1, 2); j(T-Eigenvektor)=k: (0, 1, 2)
+
+  Spiegelzustand c < 0, delta_R = -15 Grad, Kette t' = (n0, n2, n1), Flavor-i = Zeit-Einheit: S8: s = -1, sign delta_e = -1
+  Kopien Spiegel (delta_R = -15.0 Grad): k=0: amp +2.36603 (amp^2 5.59808), k=1: amp +0.00000 (amp^2 0.00000), k=2: amp +0.63397 (amp^2 0.40192);  Rang schwer->leicht: Kopien [0, 2, 1]
+  Kopien des Spiegels: Rang schwer->leicht [np.int64(0), np.int64(2), np.int64(1)] = k -> -k von [np.int64(0), np.int64(1), np.int64(2)] ([np.int64(0), np.int64(2), np.int64(1)]): True; amp_k'(delta'=-delta) = amp_(-k)(delta): True
+  Matrix Basis: s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=-0.979888 dCP=258.49;  B2: s12=0.30405 s23=0.49449 s13=0.02180 |Ue1|^2=0.68078 sin dCP=+0.979888 dCP=101.51;  delta_e = -132.638
+  Spiegel Basis: rho = 0.999300, delta_e = -132.6377 Grad; ungestoerte Brannen-Werte 1 + sqrt2 rho cos(delta_e + 2 pi j/3): j=0: +0.04274, j=1: +2.37899, j=2: +0.57828
+    Platz 0 (e  ): Eigenwert +0.040350, |Eigenwert|/max = 0.016958, Brannen-Index j(Eigenwert) = 0, j(T-Eigenvektor) = 0 (Gewicht 0.9962), Gewichte auf den Orten 0,1,2: [0.3188 0.3177 0.3635]
+    Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvektor) = 2 (Gewicht 0.9964), Gewichte auf den Orten 0,1,2: [0.3522 0.3536 0.2941]
+    Platz 2 (tau): Eigenwert +2.379433, |Eigenwert|/max = 1.000000, Brannen-Index j(Eigenwert) = 1, j(T-Eigenvektor) = 1 (Gewicht 0.9998), Gewichte auf den Orten 0,1,2: [0.329  0.3286 0.3424]
+  Spiegel B2   : rho = 0.999300, delta_e = -132.6377 Grad; ungestoerte Brannen-Werte 1 + sqrt2 rho cos(delta_e + 2 pi j/3): j=0: +0.04274, j=1: +2.37899, j=2: +0.57828
+    Platz 0 (e  ): Eigenwert +0.040350, |Eigenwert|/max = 0.016958, Brannen-Index j(Eigenwert) = 0, j(T-Eigenvektor) = 0 (Gewicht 0.9962), Gewichte auf den Orten 0,1,2: [0.3635 0.3177 0.3188]
+    Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvektor) = 2 (Gewicht 0.9964), Gewichte auf den Orten 0,1,2: [0.2941 0.3536 0.3522]
+    Platz 2 (tau): Eigenwert +2.379433, |Eigenwert|/max = 1.000000, Brannen-Index j(Eigenwert) = 1, j(T-Eigenvektor) = 1 (Gewicht 0.9998), Gewichte auf den Orten 0,1,2: [0.3424 0.3286 0.329 ]
+    [Spiegel Basis] Platz -> Kopie nach Rang: {0: 1, 1: 2, 2: 0}; dominanter Ort je Platz: [2, 1, 2] (NICHT bijektiv); pi(Ort -> Kopie) Rang+dominanter Ort: None; Rang+Zuordnung maximales Gesamtgewicht (Ort->Platz (2, 1, 0); Gesamtgewicht bester/zweitbester/schlechtester Zuordnung 1.0461/1.0444/0.9408, Gleichverteilung 1.0000): (0, 2, 1); Brannen-Index j(Eigenwert)=k: (1, 2, 0); j(T-Eigenvektor)=k: (1, 2, 0)
+    [Spiegel B2   ] Platz -> Kopie nach Rang: {0: 1, 1: 2, 2: 0}; dominanter Ort je Platz: [0, 1, 0] (NICHT bijektiv); pi(Ort -> Kopie) Rang+dominanter Ort: None; Rang+Zuordnung maximales Gesamtgewicht (Ort->Platz (0, 1, 2); Gesamtgewicht bester/zweitbester/schlechtester Zuordnung 1.0461/1.0444/0.9408, Gleichverteilung 1.0000): (1, 2, 0); Brannen-Index j(Eigenwert)=k: (0, 2, 1); j(T-Eigenvektor)=k: (0, 2, 1)
+
+  sin dCP bezueglich der Zeit-Einheit des Zweigs (sign(c) I): Basis c>0: -0.979888; Spiegel (Flavor-i = fest I, c<0): -0.979888; Spiegel (Flavor-i = Zeit-Einheit): -0.979888
+
+==============================================================================================================
+T4  Freie Wahlen beim Abgleich, einzeln umgedreht
+==============================================================================================================
+Regel zur Auswertung: Die Daten (Winkel) lassen nur zu: Basis mit pi = id ODER B2 mit pi = (0 2). Die Kette legt Kopie k auf Ort k (pi_Kette = id; Definition U_k = u(.., n_k), H265-Grundzuordnung).
+Fuer jede Lesart wird aus dem Ortsprofil der Eigenvektoren (dominanter Ort bzw. maximales Gesamtgewicht) die Bijektion pi(Ort -> Kopie) bestimmt; 'passt' = pi = id.
+
+Zustand (c, sign delta_e, s)       | Zweig | Winkel passen | sin dCP | pi Rang+dom.Ort | pi Rang+max.Gewicht | pi j(Eigenwert)=k | pi j(T)=k
+kanonisch c>0, S8 (sd,s) = (-1,-1)             | base  | True  | -0.9799 | unbestimmt | id         | (1, 2, 0)  | (1, 2, 0) 
+kanonisch c>0, S8 (sd,s) = (-1,-1)             | B2    | True  | +0.9799 | unbestimmt | (0 2)      | (1 2)      | (1 2)     
+Spiegel c<0 (fest I) (+1,+1)                   | base  | True  | +0.9799 | unbestimmt | (1 2)      | (0 2)      | (0 2)     
+Spiegel c<0 (fest I) (+1,+1)                   | B2    | True  | -0.9799 | unbestimmt | (1, 2, 0)  | id         | id        
+Lage (G)/(i) c>0: S8 sd, sigma anders (-1,+1)  | base  | False | -0.9508 | unbestimmt | (1 2)      | (0 1)      | (0 1)     
+Lage (G)/(i) c>0: S8 sd, sigma anders (-1,+1)  | B2    | False | +0.9508 | unbestimmt | (1, 2, 0)  | (2, 0, 1)  | (2, 0, 1) 
+sign delta_e umgedreht allein (c>0) (+1,-1)    | base  | False | +0.9508 | unbestimmt | (1 2)      | (2, 0, 1)  | (2, 0, 1) 
+sign delta_e umgedreht allein (c>0) (+1,-1)    | B2    | False | -0.9508 | unbestimmt | (1, 2, 0)  | (0 1)      | (0 1)     
+s umgedreht allein (c>0) (-1,+1)               | base  | False | -0.9508 | unbestimmt | (1 2)      | (0 1)      | (0 1)     
+s umgedreht allein (c>0) (-1,+1)               | B2    | False | +0.9508 | unbestimmt | (1, 2, 0)  | (2, 0, 1)  | (2, 0, 1) 
+
+T4-Einzelumdrehungen (Basis = kanonisch, Lesart 'Rang + max. Gesamtgewicht'):
+   Rang (Basis-Lesart)                                           : pi(Basis-Zweig) = id    , pi(B2-Zweig) = (0 2)   -> der Zweig mit pi = id ist Basis
+   Rang statt Brannen-Index j(Eigenwert) = k                     : pi(Basis-Zweig) = (1, 2, 0), pi(B2-Zweig) = (1 2)   -> der Zweig mit pi = id ist keiner
+   Plaetze nach T-Eigenvektor j(T) = k statt |Eigenwert|         : pi(Basis-Zweig) = (1, 2, 0), pi(B2-Zweig) = (1 2)   -> der Zweig mit pi = id ist keiner
+   Lage (G) Kontrolle: Treffer delta_R = +15 (wie (N)) und +45 Grad: Kopien-amp bei 45: [ 2.       1.36603 -0.36603], Rang [np.int64(0), np.int64(1), np.int64(2)] (|amp|); bei 15: Rang [np.int64(0), np.int64(1), np.int64(2)]
+      (G), delta_R = +15: Zweig Basis: pi(Rang+max.Gewicht) = id, pi(Rang+dom.Ort) = unbestimmt
+      (G), delta_R = +15: Zweig B2   : pi(Rang+max.Gewicht) = (0 2), pi(Rang+dom.Ort) = unbestimmt
+      (G), delta_R = +45: Zweig Basis: pi(Rang+max.Gewicht) = id, pi(Rang+dom.Ort) = unbestimmt
+      (G), delta_R = +45: Zweig B2   : pi(Rang+max.Gewicht) = (0 2), pi(Rang+dom.Ort) = unbestimmt
+
+Ende k658.

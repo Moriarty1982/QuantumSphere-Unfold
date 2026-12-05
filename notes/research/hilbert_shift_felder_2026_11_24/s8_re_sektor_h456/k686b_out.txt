@@ -1,0 +1,34 @@
+Ausgabe von k686b_gegenprobe.wl (Wolfram Language, zustandslos, zwei Laeufe unter 60 s). Hinweise zu Wiederholungen:
+- Erster Versuch von Lauf A (mit Symbol P fuer die Verschiebung und Position/Simplify-Suche) war fehlerhaft (P als globales Symbol, Zeilenaufbau ohne Treffer): verworfen, nicht verwendet.
+- Zweiter Versuch von Lauf A lieferte Teil 1, 3, 4, 5 korrekt; sein Im-Teil (Teil 2) war falsch, weil die x-Menge fuer Re (30 +- 120 m) fest eingebaut war und 'First[{}]'-Meldungen erzeugte. Er ist verworfen und durch Lauf B ersetzt (x-Menge aus theta_0 = -15).
+- Die Zeilen unten sind die tatsaechlich gedruckten Zeilen der verwendeten Laeufe (Lauf A Teil 1, 3, 4, 5; Lauf B Teil 2). Warnungen: Symbol::undefined2 im verworfenen Versuch; Lauf A (verwendet) und Lauf B ohne Meldungen.
+
+--- Lauf A ---
+1 Spektrum exakt: Det[C-lam_m]=0 fuer m=0,1,2: {0, 0, 0}
+j=0 Strom-Phasen mod 360 {30, 150, 270} amp {2.22474, -0.224745, 1.00000} Ablesung Strom0 30 Feld0 -15
+j=1 Strom-Phasen mod 360 {150, 270, 30} amp {-0.224745, 1.00000, 2.22474} Ablesung Strom0 150 Feld0 105
+j=2 Strom-Phasen mod 360 {270, 30, 150} amp {1.00000, 2.22474, -0.224745} Ablesung Strom0 -90 Feld0 -135
+3 Rang0, S8a-Strom: alle Zweige {0, 1, 2} Zweig+ {0, 1}
+3 Rang0, S8a-Feld : alle Zweige {0, 1, 2} Zweig+ {1}
+3 Rang0, S8b       : {0, 1, 2}
+3 Rang0, S8c       : alle Zweige {0, 1, 2} Zweig+ {}
+3 Index2 Zweig+: S8a-Strom {1} S8a-Feld {0, 1} S8c {0}
+3 t=-j mod 3 fuer Rang0,S8a-Strom,Zweig+: {0, 2}
+4 leichteste Kopie je j: {1, 0, 2} schwerste: {0, 2, 1}
+5 Re 30 m~ {0.0505103, 1., 4.94949}
+5 Re 30-phi m~ {0.0383407, 0.891219, 5.07044}
+5 Re 30+phi m~ {0.063385, 1.11504, 4.82157}
+5 Betraege am Baum exakt: {1, -1 + Sqrt[3/2], 1 + Sqrt[3/2]}  (Ausgabe des Evaluators in zweizeiliger Textdarstellung; Wert so gelesen, entspricht 0,2247 / 1 / 2,2247)
+
+--- Lauf B ---
+2 Im-Zeilen {x,cF,Rang(0=leichteste),Zweig,sgn x,S8a,S8b,S8c}:
+{15, 0, 2, -, 1, False, False, False}
+{105, 1, 1, +, 1, False, True, False}
+{135, 2, 0, -, 1, False, False, False}
+{225, 2, 0, +, -1, True, True, True}
+{255, 1, 1, -, -1, True, False, True}
+{345, 0, 2, +, -1, True, True, True}
+2b Im Rang0+S8a: {225} ; Rang0+S8b: {225} ; Rang0+S8c: {225} ; Kopie 2 auf F: {135, 225}
+2c Im Betraege |amp| exakt: {(3 + Sqrt[3])/2, (3 - Sqrt[3])/2, 0}
+
+Abgleich mit k686_out.txt: Re-Klassentabelle (S8a-Strom/-Feld, S8b, S8c, Index/Rang, Zweig +), leichteste/schwerste Kopie je j, Massen an 30, 30 -+ phi und die Im-Zeilen stimmen mit Python ueberein. Nicht in Wolfram wiederholt: Pruefgleichung, Bahn, Strom-Phasen aus den echten Kommutatoren (Python, k683-Maschinerie; Wolfram prueft nur die daraus folgende Winkeltabelle th_k = 30 + 120 (k + j)), s_Re = -1.

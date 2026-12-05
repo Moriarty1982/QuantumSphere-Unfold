@@ -1,0 +1,52 @@
+(* Ausgabe woertlich aus dem Wolfram-MCP-Evaluator (Print-Zeilen; Zeilenpraefix "During evaluation of In[1]:=" entfernt) *)
+WARNUNG (Evaluator, kein Rechenfehler): Symbol::undefined2: Global symbols "SS, JB, Ra, Dd, ..., M, EM, BM ..." are undefined. (Lint-Hinweis zu eigenen Definitionen; Rechnung unberuehrt.)
+WARNUNG am Ende: General::messages: Messages were generated which may indicate errors. (Hinweis auf die Symbol-Meldung oben; Out[1]= Null)
+gamma_L = 1.864699580
+T1 u-2(p.p+q.q) = 0
+T1 S+2 p x q = {0, 0, 0}
+T1 E^2-B^2-4p.q = 0   E.B-(p.p-q.q) = 0
+T1 u^2-(E^2-B^2)^2-4(E.B)^2-4|S|^2 = 0
+T1 J_B: Rest = {0, 0, 0}  Det = 1  Spur = -1
+T1 D: Rest = {0, 0, 0}  Det = 1  Spur = -1
+T1 T: Rest = {0, 0, 0}  Det = 1  Spur = -1
+T1 Par: Rest = {0, 0, 0}  Det = 1  Spur = -1
+T1 R_alpha: Rest = {0, 0, 0}  Det = 1  Spur = 1 + 2 Cos[2 al]
+T1 J_B = T.D auf Kugel: True
+T1 Kugel M = {0.5362794151, 0, 0.8440405138}   u = 1.000000000  S = {0, 0, 0.4220202569}
+T1 psi[deg] R = 0   Kugel = {1.0000000, 0, 0}
+T1 psi[deg] M = -57.56928014   Kugel = {0.53627942, 0, 0.84404051}
+T1 psi[deg] P = -90.00000000   Kugel = {0, 0, 1.0000000}
+T1 psi[deg] T=J_B(M) = 122.4307199   Kugel = {-0.53627942, 0, -0.84404051}
+T1 psi[deg] D(M) = -122.4307199   Kugel = {-0.53627942, 0, 0.84404051}
+T1 psi[deg] Gegenpol = 180.0000000   Kugel = {-1.0000000, 0, 0}
+T1 theta_M [deg] = 57.56928014
+T1 chi bis P (positiv) = 32.430720  bis Gegenpol = 122.43072  bis R (negativ) = 57.569280  bis P_rev = 147.56928
+T1 Schub v=beta: Kugel = {1, 0, 0}   u' = 0.53627942
+T1 Schub v=2beta/(1+x)=0.8440405138: Kugel = {0.5362794151, 0, -0.8440405138}  u' = 1.000000000
+T1 Kugel D(Schub(M)) = {-0.5362794151, 0, -0.8440405138}   Kugel J_B(M) = {-0.5362794151, 0, -0.8440405138}
+T1 D(Schub(M)) - J_B(M) (exakt, Felder) = {{0, 0, 0}, {0, 0, 0}}
+T1 Rot_pi(x) o D (M) - J_B(M) = {{0, 0, 0}, {0, 0, 0}}
+--- T2 ---
+T2 Fall 1: u_A,u_B vorher/nachher = {1, 1, 1, 1}  S_A={0, 0, 858446250000/2034135177049} S_B={0, 0, -(858446250000/2034135177049)}
+T2 Fall 1: dS_A = {0, 0, -(1716892500000/2034135177049)}  dS_B = {0, 0, 1716892500000/2034135177049}  dS_A+dS_B = {0, 0, 0}  netto Sprung+Rueck: {{0, 0, 0}, {0, 0, 0}}
+T2 Fall 2: u_A,u_B vorher/nachher = {1, 1, 1, 1}  S_A={0, 0, 858446250000/2034135177049} S_B={0, 0, 858446250000/2034135177049}
+T2 Fall 2: dS_A = {0, 0, -(1716892500000/2034135177049)}  dS_B = {0, 0, -(1716892500000/2034135177049)}  dS_A+dS_B = {0, 0, -(3433785000000/2034135177049)}  netto Sprung+Rueck: {{0, 0, 0}, {0, 0, 0}}
+T2 |dS_A|/u = 0.844040513812  2beta/(1+x) = 0.844040513812
+T2 f=1/100: <E^2>/u = 0.7627769134  <E> = {0.86767144, 0.0048151874, 0}  |<E>| = 0.8676848007  <S>_z = 0.4135798518
+T2 f=1/10: <E^2>/u = 0.7145117660  <E> = {0.78879222, 0.048151874, 0}  |<E>| = 0.7902605684  <S>_z = 0.3376162055
+T2 f=1/2: <E^2>/u = 0.5000000000  <E> = {0.43821790, 0.24075937, 0}  |<E>| = 0.5000000000  <S>_z = 0
+T2 <E^2>/u = (1562500000000 - 1090864822951 f)/2034135177049   |<E>|^2 = 1562500000000/2034135177049 - 3125000000000 f/2034135177049 + f^2   <S>_z = -858446250000 (-1 + 2 f)/2034135177049
+T2 d|<E>|/df bei f=0 relativ = -Abs'[1]      (NULLREST-ARTEFAKT: Wolfram laesst Abs'[1] unausgewertet; Wert = -1, in Python -1.0; kein Befund)
+--- T3 ---
+T3 th=0. deg: Fall1 (A,B) = {-0.84404051, -0.84404051}  Fall2 (A,B) = {-0.84404051, 0.84404051}
+T3 th=30. deg: Fall1 (A,B) = {-0.73096053, -0.73096053}  Fall2 (A,B) = {-0.73096053, 0.73096053}
+T3 th=60. deg: Fall1 (A,B) = {-0.42202026, -0.42202026}  Fall2 (A,B) = {-0.42202026, 0.42202026}
+T3 th=90. deg: Fall1 (A,B) = {0, 0}  Fall2 (A,B) = {0, 0}
+T3 th=120. deg: Fall1 (A,B) = {0.42202026, 0.42202026}  Fall2 (A,B) = {0.42202026, -0.42202026}
+T3 th=180. deg: Fall1 (A,B) = {0.84404051, 0.84404051}  Fall2 (A,B) = {0.84404051, -0.84404051}
+T3 allgemein dS_A.e = -1716892500000 Cos[th]/2034135177049  (-2|S| cos th, |S|=beta/(1+x))
+T4 |dS|/u = 2 beta/(1+x) = 0.844040513812   = Sin[theta_M] = 0.844040513812   cos theta_M = 1/gamma_L = 0.536279415085
+--- T5 ---
+T5 delta(1/beta)/delta(beta) = bt^2    Differenz zu bt^2: 0
+T5 delta(beta) [2m/b] = 4.31294202815  delta(1/beta) [2m/b] = 1.30184651331  Verhaeltnis delta_M/delta_T = 3.31294202815  1/beta^2 = 3.31294202815
+T5 allgemeines gamma_PPN: delta(1/v)/delta(v) = (gp + v^2)/(gp + 1/v^2)

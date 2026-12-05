@@ -1,0 +1,367 @@
+======================================================================================================================================================
+H466 (k696)  Gibt es im Bestand eine Regel, die zwischen getrennten diskreten Wahlen auswaehlt?  Teile A-D gemaess Vorab_H466.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 13 s; (N)-Tripel 1344; kanonisch (e1,e2,e4); Baum delta_I = pi/12 = 15.0000 Grad; Re-Winkel DR = (pi/6 - phi)/2 = 0.242011, DRp = (pi/6 + phi)/2 = 0.281588; Z3-Messzahl phi = 0.0395773.
+
+======================================================================================================================================================
+Z  Aufbau und Kontrollen (Reproduktion der Vorgaenger)
+======================================================================================================================================================
+Z1  W[G] fuer (eps_R = +1, j = 0, s = +1, d0 = DR, delta_I = pi/12), kanonisch: -0.02968 -1.49971i  (H462 C1: -0,02968 -1,49971i)  |W| = 1.500000
+Z2  sigma_rel = -1: |W[G]| fuer j = 0, 1, 2: [5e-16, 4e-16, 5e-16] (H461/H462: 0)
+Z3  Eigenwerte von G/i: [-1.5, -0.5, 0.5, 1.5] mit Vielfachheiten [1, 7, 7, 1] (H247: +-3/2 einmal, +-1/2 siebenmal)
+Z4  Holonomie exp(2 pi G) + 1: max |.| = 7.5e-15 (H247: S(2 pi) = -1)
+Z5  Cm = diag(1^8, -1^8): Cm G Cm + G = 0.0e+00 (C G C = -G, H324); G = -L(e8)/2 - R(e8): 0.0e+00; [G, R(e8)] = 0.0e+00; [L(e8), R(e8)] = 0.0e+00
+Z6  volle Konjugation K = diag(1, -1^7, -1^8): K G K - (L(e8) + R(e8)/2) = 0.0e+00 (H324: K G K = L(e8) + R(e8)/2, weder G noch -G)
+Fundstellen der Vorgaenger (Datei:Zeile, per Zeilensuche geprueft):
+   [H460-Urteil] notes/research/hilbert_shift_felder_2026_11_24/psi_drehrichtung_h460/Ergebnis_H460.md:6  | ## Urteil: widerlegt (K2 invariant gelesen nicht erfüllt, K3 nicht erfüllt)
+   [H461-G1] notes/research/hilbert_shift_felder_2026_11_24/hand_g_orientierung_h461/Ergebnis_H461.md:8  | Kernbefund (G1): Unter gemeinsamer Hand +G ist σ_rel = b_R·b_I, also +1 genau dann, wenn beide Sektoren densel
+   [H462-W] notes/research/hilbert_shift_felder_2026_11_24/kopplung_w_h462/Ergebnis_H462.md:13  | Zentraler Strukturbefund: **W[G] = −(i/2)·Σ_m ⟨R_m, I_m⟩** (Abweichung ≤ 2,2·10⁻¹⁶ über 64512 Zeilen, Wolfram
+   [H463-Urteil] notes/research/hilbert_shift_felder_2026_11_24/energiezweig_h463/Ergebnis_H463.md:6  | ## Urteil: widerlegt (K1 nicht erfüllt)
+   [H464-Urteil] notes/research/hilbert_shift_felder_2026_11_24/woerterbuch_sektor_teilchen_h464/Ergebnis_H464.md:6  | ## Urteil: widerlegt (K1 nicht erfüllt)
+   [H465-K3] notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:5  | K1 streng nicht erfüllt, K3 nicht erfüllt)
+   [H454-Bahn] notes/research/hilbert_shift_felder_2026_11_24/z5_zuordnung_h454/Ergebnis_H454.md:24  | Bahn und Datenfenster.** Bahn K_k = τᵏK₀ (H430, hier für alle sechs neu gerechnet): ε = +1 Rest 3·10⁻¹⁶ bis 7·
+   [H455-Urteil] notes/research/hilbert_shift_felder_2026_11_24/t_null_sektor_transport_h455/Ergebnis_H455.md:7  | ## Urteilsvorschlag (Regel der Vorab-Notiz): widerlegt
+   [Seed-B4] notes/research/Seed_Liste.md:29  | | B4 | Zuordnung Generation → Kopie, t ∈ ℤ₃ (bisher Z5, a₀ = 30°) | **gesetzt, diskrete Wahl aus 3 (Entscheidu
+   [Seed-S4] notes/research/Seed_Liste.md:38  | | S4 | Lage „keine Gerade“ ⇔ SÂ | H295; H416: keine Dämpfung mit Bestandsvorzeichen wählt sie; nur der Abschlu
+   [Seed-S6] notes/research/Seed_Liste.md:40  | | S6 | c ≠ 0, und die Zeitentwicklung ist der Fluss von c·G; positive Frequenz bezüglich dieser Zeit (Spektral
+   [Seed-S10] notes/research/Seed_Liste.md:44  | | S10 | Der Strom c·z bleibt beim Spalten (HC) im Mittel erhalten | H359: daraus folgen die Gewichte (1 ± mz)/
+   [Seed-S11] notes/research/Seed_Liste.md:45  | | S11 | N̂ reell aus den Brannen-Wurzeln gebaut | H173; legt mit S3 den Zweig π/6 − φ fest (H245); fällt nicht
+   [Seed-S3] notes/research/Seed_Liste.md:37  | | S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273; H422: Im-Baumwert ⇔ K = ⅔ + Massenordnung (Kop
+
+======================================================================================================================================================
+A  Matrix Mechanismus x Wahl.  Rechnungen A1 (M1) ... A6 (M6), danach Zusammenfassung der 36 Zellen.
+======================================================================================================================================================
+
+A1  M1 Symmetrie-Aequivalenz.  Bestandssymmetrien, gemeinsam auf Re und Im angewandt: A (G2-Automorphismus n1 <-> n2, [A,G] = [A,I] = [A,psi] = 0, H460), Cm (C: G -> -G, H324),
+    psi (Phase +2 pi/3 auf beiden).  Kontrollen (keine Bestandssymmetrie, weil sie nur einen Sektor drehen): A nur auf Re, Cm nur auf Re, psi nur auf Re.
+    Je Symmetrie: Bild der Felder als Element der Familie (eps_R, j, s) bzw. (eps_I, delta-Zweig, Versatz k) bestimmt (Mengenvergleich der drei Felder, Rest < 1e-9),
+    Aenderung von sigma_rel und j, und der Invarianten (|W[G]|, Im W, |S_K|).
+    kanonisches Tripel, delta_I = pi/12, d0 = DR; Spalte Bild: (eps_R', j', s') des Re-Sektors; Im-Bild: (eps_I', Zweig, Versatz k):
+    A   beide  Re (+,j=0) s=+ -> Re-Bild (-1, 0, 1), Im-Bild (-1, 1, 0); sigma_rel +1 -> +1; Delta j = 0; |W| 1.5000 -> 1.5000, ImW -1.4997 -> -1.4997, |S_K| 3.0000 -> 3.0000
+    A   beide  Re (+,j=1) s=+ -> Re-Bild (-1, 1, 1), Im-Bild (-1, 1, 0); sigma_rel +1 -> +1; Delta j = 0; |W| 1.5000 -> 1.5000, ImW +0.7756 -> +0.7756, |S_K| 3.0000 -> 3.0000
+    A   beide  Re (+,j=2) s=+ -> Re-Bild (-1, 2, 1), Im-Bild (-1, 1, 0); sigma_rel +1 -> +1; Delta j = 0; |W| 1.5000 -> 1.5000, ImW +0.7241 -> +0.7241, |S_K| 3.0000 -> 3.0000
+    A   beide  Re (-,j=0) s=+ -> Re-Bild (1, 0, 1), Im-Bild (-1, 1, 0); sigma_rel -1 -> -1; Delta j = 0; |W| 0.0000 -> 0.0000, ImW -0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    A   beide  Re (-,j=1) s=+ -> Re-Bild (1, 1, 1), Im-Bild (-1, 1, 0); sigma_rel -1 -> -1; Delta j = 0; |W| 0.0000 -> 0.0000, ImW -0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    A   beide  Re (-,j=2) s=+ -> Re-Bild (1, 2, 1), Im-Bild (-1, 1, 0); sigma_rel -1 -> -1; Delta j = 0; |W| 0.0000 -> 0.0000, ImW +0.0000 -> +0.0000, |S_K| 0.0000 -> 0.0000
+    A   nur Re Re (+,j=0) s=+ -> Re-Bild (-1, 0, 1), Im-Bild (1, 1, 0); sigma_rel +1 -> -1; Delta j = 0; |W| 1.5000 -> 0.5000, ImW -1.4997 -> -0.4999, |S_K| 3.0000 -> 1.0000
+    A   nur Re Re (+,j=1) s=+ -> Re-Bild (-1, 1, 1), Im-Bild (1, 1, 0); sigma_rel +1 -> -1; Delta j = 0; |W| 1.5000 -> 0.5000, ImW +0.7756 -> +0.2585, |S_K| 3.0000 -> 1.0000
+    A   nur Re Re (+,j=2) s=+ -> Re-Bild (-1, 2, 1), Im-Bild (1, 1, 0); sigma_rel +1 -> -1; Delta j = 0; |W| 1.5000 -> 0.5000, ImW +0.7241 -> +0.2414, |S_K| 3.0000 -> 1.0000
+    A   nur Re Re (-,j=0) s=+ -> Re-Bild (1, 0, 1), Im-Bild (1, 1, 0); sigma_rel -1 -> +1; Delta j = 0; |W| 0.0000 -> 0.5000, ImW -0.0000 -> -0.4999, |S_K| 0.0000 -> 1.0000
+    A   nur Re Re (-,j=1) s=+ -> Re-Bild (1, 1, 1), Im-Bild (1, 1, 0); sigma_rel -1 -> +1; Delta j = 0; |W| 0.0000 -> 0.5000, ImW -0.0000 -> +0.2585, |S_K| 0.0000 -> 1.0000
+    A   nur Re Re (-,j=2) s=+ -> Re-Bild (1, 2, 1), Im-Bild (1, 1, 0); sigma_rel -1 -> +1; Delta j = 0; |W| 0.0000 -> 0.5000, ImW +0.0000 -> +0.2414, |S_K| 0.0000 -> 1.0000
+    Cm  beide  Re (+,j=0) s=+ -> Re-Bild (-1, 0, -1), Im-Bild (-1, -1, 0); sigma_rel +1 -> +1; Delta j = 0; |W| 1.5000 -> 1.5000, ImW -1.4997 -> -1.4997, |S_K| 3.0000 -> 3.0000
+    Cm  beide  Re (+,j=1) s=+ -> Re-Bild (-1, 2, -1), Im-Bild (-1, -1, 0); sigma_rel +1 -> +1; Delta j = 1; |W| 1.5000 -> 1.5000, ImW +0.7756 -> +0.7756, |S_K| 3.0000 -> 3.0000
+    Cm  beide  Re (+,j=2) s=+ -> Re-Bild (-1, 1, -1), Im-Bild (-1, -1, 0); sigma_rel +1 -> +1; Delta j = 2; |W| 1.5000 -> 1.5000, ImW +0.7241 -> +0.7241, |S_K| 3.0000 -> 3.0000
+    Cm  beide  Re (-,j=0) s=+ -> Re-Bild (1, 0, -1), Im-Bild (-1, -1, 0); sigma_rel -1 -> -1; Delta j = 0; |W| 0.0000 -> 0.0000, ImW -0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    Cm  beide  Re (-,j=1) s=+ -> Re-Bild (1, 2, -1), Im-Bild (-1, -1, 0); sigma_rel -1 -> -1; Delta j = 1; |W| 0.0000 -> 0.0000, ImW -0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    Cm  beide  Re (-,j=2) s=+ -> Re-Bild (1, 1, -1), Im-Bild (-1, -1, 0); sigma_rel -1 -> -1; Delta j = 2; |W| 0.0000 -> 0.0000, ImW +0.0000 -> +0.0000, |S_K| 0.0000 -> 0.0000
+    Cm  nur Re Re (+,j=0) s=+ -> Re-Bild (-1, 0, -1), Im-Bild (1, 1, 0); sigma_rel +1 -> -1; Delta j = 0; |W| 1.5000 -> 0.0000, ImW -1.4997 -> -0.0000, |S_K| 3.0000 -> 0.0000
+    Cm  nur Re Re (+,j=1) s=+ -> Re-Bild (-1, 2, -1), Im-Bild (1, 1, 0); sigma_rel +1 -> -1; Delta j = 1; |W| 1.5000 -> 0.0000, ImW +0.7756 -> +0.0000, |S_K| 3.0000 -> 0.0000
+    Cm  nur Re Re (+,j=2) s=+ -> Re-Bild (-1, 1, -1), Im-Bild (1, 1, 0); sigma_rel +1 -> -1; Delta j = 2; |W| 1.5000 -> 0.0000, ImW +0.7241 -> +0.0000, |S_K| 3.0000 -> 0.0000
+    Cm  nur Re Re (-,j=0) s=+ -> Re-Bild (1, 0, -1), Im-Bild (1, 1, 0); sigma_rel -1 -> +1; Delta j = 0; |W| 0.0000 -> 1.5000, ImW -0.0000 -> -1.3136, |S_K| 0.0000 -> 3.0000
+    Cm  nur Re Re (-,j=1) s=+ -> Re-Bild (1, 2, -1), Im-Bild (1, 1, 0); sigma_rel -1 -> +1; Delta j = 1; |W| 0.0000 -> 1.5000, ImW -0.0000 -> +0.0297, |S_K| 0.0000 -> 3.0000
+    Cm  nur Re Re (-,j=2) s=+ -> Re-Bild (1, 1, -1), Im-Bild (1, 1, 0); sigma_rel -1 -> +1; Delta j = 2; |W| 0.0000 -> 1.5000, ImW +0.0000 -> +1.2839, |S_K| 0.0000 -> 3.0000
+    psi beide  Re (+,j=0) s=+ -> Re-Bild (1, 1, 1), Im-Bild (1, 1, 1); sigma_rel +1 -> +1; Delta j = 1; |W| 1.5000 -> 1.5000, ImW -1.4997 -> -1.4997, |S_K| 3.0000 -> 3.0000
+    psi beide  Re (+,j=1) s=+ -> Re-Bild (1, 2, 1), Im-Bild (1, 1, 1); sigma_rel +1 -> +1; Delta j = 1; |W| 1.5000 -> 1.5000, ImW +0.7756 -> +0.7756, |S_K| 3.0000 -> 3.0000
+    psi beide  Re (+,j=2) s=+ -> Re-Bild (1, 0, 1), Im-Bild (1, 1, 1); sigma_rel +1 -> +1; Delta j = 1; |W| 1.5000 -> 1.5000, ImW +0.7241 -> +0.7241, |S_K| 3.0000 -> 3.0000
+    psi beide  Re (-,j=0) s=+ -> Re-Bild (-1, 1, 1), Im-Bild (1, 1, 1); sigma_rel -1 -> -1; Delta j = 1; |W| 0.0000 -> 0.0000, ImW -0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    psi beide  Re (-,j=1) s=+ -> Re-Bild (-1, 2, 1), Im-Bild (1, 1, 1); sigma_rel -1 -> -1; Delta j = 1; |W| 0.0000 -> 0.0000, ImW -0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    psi beide  Re (-,j=2) s=+ -> Re-Bild (-1, 0, 1), Im-Bild (1, 1, 1); sigma_rel -1 -> -1; Delta j = 1; |W| 0.0000 -> 0.0000, ImW +0.0000 -> +0.0000, |S_K| 0.0000 -> 0.0000
+    psi nur Re Re (+,j=0) s=+ -> Re-Bild (1, 1, 1), Im-Bild (1, 1, 0); sigma_rel +1 -> +1; Delta j = 1; |W| 1.5000 -> 1.5000, ImW -1.4997 -> +0.7756, |S_K| 3.0000 -> 3.0000
+    psi nur Re Re (+,j=1) s=+ -> Re-Bild (1, 2, 1), Im-Bild (1, 1, 0); sigma_rel +1 -> +1; Delta j = 1; |W| 1.5000 -> 1.5000, ImW +0.7756 -> +0.7241, |S_K| 3.0000 -> 3.0000
+    psi nur Re Re (+,j=2) s=+ -> Re-Bild (1, 0, 1), Im-Bild (1, 1, 0); sigma_rel +1 -> +1; Delta j = 1; |W| 1.5000 -> 1.5000, ImW +0.7241 -> -1.4997, |S_K| 3.0000 -> 3.0000
+    psi nur Re Re (-,j=0) s=+ -> Re-Bild (-1, 1, 1), Im-Bild (1, 1, 0); sigma_rel -1 -> -1; Delta j = 1; |W| 0.0000 -> 0.0000, ImW -0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    psi nur Re Re (-,j=1) s=+ -> Re-Bild (-1, 2, 1), Im-Bild (1, 1, 0); sigma_rel -1 -> -1; Delta j = 1; |W| 0.0000 -> 0.0000, ImW -0.0000 -> +0.0000, |S_K| 0.0000 -> 0.0000
+    psi nur Re Re (-,j=2) s=+ -> Re-Bild (-1, 0, 1), Im-Bild (1, 1, 0); sigma_rel -1 -> -1; Delta j = 1; |W| 0.0000 -> 0.0000, ImW +0.0000 -> -0.0000, |S_K| 0.0000 -> 0.0000
+    Auswertung (Bestandssymmetrien = Zeilen 'beide'; Bild ohne Familienelement = Zeile mit '--' wird gezaehlt, aber nicht identifiziert):
+    18 Zeilen 'beide' (3 Symmetrien x 6 Elemente): sigma_rel geaendert in 0, j geaendert in 10; |W|, |Im W|, |S_K| erhalten in allen: True
+    Kontrollen 'nur Re': sigma_rel geaendert in 12 von 18 Zeilen, groesste Aenderung von |W| = 1.5000 (also keine Symmetrie des Gesamtsystems: |W| aendert sich)
+    psi auf beiden: Re (eps_R, j) -> j + 1, Im-Baum delta -> delta - 2 pi/3 (Versatz k), W bleibt (|W|, Im W erhalten).  Dann gilt: j ist relativ zum Im-Anker (k = 0, delta_I = pi/12, S3/H430) definiert:
+      psi^0: Re-Bild (1, 1, 1), Im-Bild (1, 1, 1), |W| 1.5000, arg W -91.134 Grad
+      psi^1: Re-Bild (1, 2, 1), Im-Bild (1, 1, 2), |W| 1.5000, arg W -91.134 Grad
+      psi^2: Re-Bild (1, 0, 1), Im-Bild (1, 1, 0), |W| 1.5000, arg W -91.134 Grad
+    Folge A1: keine Bestandssymmetrie bildet sigma_rel = +1 auf -1 ab (0 von 9 Zeilen 'beide'); keine bildet j auf j' ab, ohne den Im-Anker mitzuverschieben (psi) oder s zu kehren (Cm: (j, s) -> (-j, -s)).
+    Orbits unter {A, Cm, psi}: sigma_rel: 2 Klassen (nicht aequivalent); (j, s): Cm identifiziert (j, +) mit (-j, -): bei festem s = +1 bleiben 3 Klassen.
+
+A2  M2 Abschluss/Konsistenz.  (a) Pruefgleichung [Y_e, Y_f] = lambda sigma_P (2G) Y_g im Sektor (H293, H460 B2), (b) Pruefgleichung ueber die Sektorgrenze (H461 G4: Y = cross(R_a, I_b)),
+    (c) Bahn K_k = tau^k K_0 (H430, H459), (d) Kantenstroeme.  Hier mit allen sechs relativen Elementen (eps_R, j) x s und neu mit der Klasse j.
+    (a) im Re-Sektor, loesende sigma_P je (eps_R, j, s) [d0 = pi/12, kanonisch]:
+        (1, 0, 1): [1]; (1, 0, -1): [-1]; (1, 1, 1): [1]; (1, 1, -1): [-1]; (1, 2, 1): [1]; (1, 2, -1): [-1]; (-1, 0, 1): [1]; (-1, 0, -1): [-1]; (-1, 1, 1): [1]; (-1, 1, -1): [-1]; (-1, 2, 1): [1]; (-1, 2, -1): [-1]
+        Im-Sektor eps_I = +1: [1]; eps_I = -1: [1].  Re-Faelle mit loesender sigma_P: 12 von 12
+    (b) ueber die Sektorgrenze (Erweiterung der Pruefgleichung, neu gegenueber der Bestandsfassung), loesende sigma_P je (eps_R, j, s):
+        (eps_R, j, s) = (1, 0, 1): loest [1], kleinster Rest 0.0000
+        (eps_R, j, s) = (1, 0, -1): loest [], kleinster Rest 1.0000
+        (eps_R, j, s) = (1, 1, 1): loest [1], kleinster Rest 0.0000
+        (eps_R, j, s) = (1, 1, -1): loest [], kleinster Rest 1.0000
+        (eps_R, j, s) = (1, 2, 1): loest [1], kleinster Rest 0.0000
+        (eps_R, j, s) = (1, 2, -1): loest [], kleinster Rest 1.0000
+        (eps_R, j, s) = (-1, 0, 1): loest [], kleinster Rest 0.8660
+        (eps_R, j, s) = (-1, 0, -1): loest [], kleinster Rest 0.5000
+        (eps_R, j, s) = (-1, 1, 1): loest [], kleinster Rest 0.8660
+        (eps_R, j, s) = (-1, 1, -1): loest [], kleinster Rest 0.5000
+        (eps_R, j, s) = (-1, 2, 1): loest [], kleinster Rest 0.8660
+        (eps_R, j, s) = (-1, 2, -1): loest [], kleinster Rest 0.5000
+        Z01-Lesart (d0 = DR = (pi/6 - phi)/2 statt pi/12, s = +1): (eps_R, j) = (1, 0): loest [], Rest 0.0593; (eps_R, j) = (1, 1): loest [], Rest 0.0593; (eps_R, j) = (1, 2): loest [], Rest 0.0593; (eps_R, j) = (-1, 0): loest [], Rest 0.8348; (eps_R, j) = (-1, 1): loest [], Rest 0.8348; (eps_R, j) = (-1, 2): loest [], Rest 0.8348
+        => die erweiterte Pruefgleichung gilt nur am Baumpunkt (gleiche Re- und Im-Phase, x = 0); bei x = phi (Z01) loest sie fuer keines der sechs Elemente (H455 T_b: Rest |cos 6 delta|).
+        Zaehlung: sigma_rel = +1: 3 von 6 (j, s) loesen; sigma_rel = -1: 0 von 6 loesen; j-Aufschluesselung bei sigma_rel = +1: [1, 1, 1] (je 2 Werte von s)
+        192 Tripel (jedes 7.), s = +1, d0 = pi/12: sigma_rel = +1 (j, loest): {(0, True): 192, (1, True): 192, (2, True): 192}; sigma_rel = -1: {(0, False): 192, (1, False): 192, (2, False): 192}
+    (c) Bahn: Rest der Bahn tau_(a,b)^k U_0 gegen die Im-Felder mit Etikett (H460 B1): tau = psi g (sigma = +1) und psi g^-1 (sigma = -1)
+        (a, b) = (+1,+1): max Rest 1.110e-16
+        (a, b) = (+1,-1): max Rest 9.659e-01
+        Re-Bahn: nur Reihenfolge g bestehen (H459 A1: 6,7e-16 gegen 1,50/1,73) -- wird unten zitiert.
+   [H459-Bahn] notes/research/hilbert_shift_felder_2026_11_24/bahn_spiegel_h459/Ergebnis_H459.md:1  | sschluss der umgekehrten Reihenfolge g⁻¹ durch die Bahn robust?
+    (e) Fundstellen M2 auf D4/D5/D6:
+   [H416-F1] notes/research/hilbert_shift_felder_2026_11_24/selbststabilisierung_h416/Ergebnis_H416.md:10  | - Die einzige Zelle mit einer Wahl ist der Abschluss (F1) bei S4. Er wählt (G), also gegen die Daten, wie aus
+   [H245-A] notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245/Ergebnis_H245_Z6_Zweig.md:21  | | A | b² = cos δ (cos δ − √3 sin δ)/2 ≥ 0 genau für δ ∈ [0, π/6]; von π/6 ∓ φ ist nur π/6 − \|φ\| reell (bei φ
+   [H245-B] notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245/Ergebnis_H245_Z6_Zweig.md:22  | | B | alle Wurzeln ≥ 0 genau für δ ∈ [0, π/12]; bei π/12 verschwindet eine Wurzel ((3+√3)/2, 0, (3−√3)/2) | gi
+   [H413-S11] notes/research/hilbert_shift_felder_2026_11_24/s3_s11_rand_h413/Ergebnis_H413.md:19  | S11 bleibt eine eigene Setzung. Keine ihrer zwei Rollen folgt aus S3 oder den übrigen Einträgen:
+    M2 x D6: Pruefgleichung mit +G gegen -G (Gm -> -Gm in resid_Y), Im-Sektor eps_I = +1: loesende sigma_P (+G) [1], (-G) [-1]; Re (+,0,+): (+G) [1], (-G) [-1]
+        => die Hand von G wird in sigma_P absorbiert (sigma_P -> -sigma_P); die Pruefgleichung loest fuer beide Haende, sie waehlt die Hand nicht (Konvention, H405).
+    M2/M3 x D4: Assoziator-Norm |[n0, n1, n2]| des Tripels: (N) kanonisch 2.000000, (G) 0.000000; alle 1344 (N)-Tripel: min 2.000000, max 2.000000
+
+A3  M3 Topologie (ernsthaft).  A3a Z2-Holonomie, A3b Windungszahlen, A3c Hopf-Wert / Verschlingungszahl der G-Bahnen, A3d Z3-Ladung der Kopplung, A3e Z2 von Z6 (Gegenphase), A3f Assoziator.
+  A3a  Z2-Holonomie exp(2 pi G) = -1:
+       exp(2 pi G) x = -x fuer die Re- und Im-Felder: max Rest 3.3e-16; exp(-2 pi G) + 1: 7.5e-15; exp(4 pi G) - 1: 1.5e-14
+       Holonomie auf beiden Sektoren (R -> -R, I -> -I): W = -0.02968-1.49971j gegen W = -0.02968-1.49971j: Rest 0.0e+00; relative Holonomie Re/Im = (-1)(-1) = +1.
+       zum Vergleich nur ein Sektor (kein Bestandsvorgang): W(-R, I) = 0.02968+1.49971j = -W (Rest 0.0e+00).
+       alle 6 relativen Elemente (eps_R, j): max Rest der Holonomie auf Re-Feldern 3.3e-16  -> die Holonomie ist fuer jede Alternative von D1 und D2 dieselbe Zahl (-1); sie unterscheidet nichts.
+  A3b  Windungszahl der Phase um die Kopienschleife (m = 0 -> 1 -> 2 -> 0), Phase theta_m aus F_m = u(theta_m, n_m):
+       Im-Sektor: w_I(eps_I = +1) = +1.000000, w_I(-1) = -1.000000
+       Re (+,j=0): w_R = +1.000000; w_R*w_I = +1.000000 (= sigma_rel); w_R + w_I = +2.000; w_R - w_I = +0.000
+       Re (+,j=1): w_R = +1.000000; w_R*w_I = +1.000000 (= sigma_rel); w_R + w_I = +2.000; w_R - w_I = +0.000
+       Re (+,j=2): w_R = +1.000000; w_R*w_I = +1.000000 (= sigma_rel); w_R + w_I = +2.000; w_R - w_I = +0.000
+       Re (-,j=0): w_R = -1.000000; w_R*w_I = -1.000000 (= sigma_rel); w_R + w_I = -0.000; w_R - w_I = -2.000
+       Re (-,j=1): w_R = -1.000000; w_R*w_I = -1.000000 (= sigma_rel); w_R + w_I = -0.000; w_R - w_I = -2.000
+       Re (-,j=2): w_R = -1.000000; w_R*w_I = -1.000000 (= sigma_rel); w_R + w_I = -0.000; w_R - w_I = -2.000
+       j-Abhaengigkeit: w_R fuer j = 0, 1, 2 bei eps_R = +1: [1.0, 1.0, 1.0] (gleich: j ist keine Windung, nur eine Gesamtphase); bei eps_R = -1: [-1.0, -1.0, -1.0]
+       A (n1 <-> n2) auf beiden Sektoren: w_I -> -1.000000, w_R -> -1.000000 (beide kehren sich um), Produkt w_R w_I = +1.000000 bleibt +1.
+       Folge: die Windungszahl ist genau eps; w_R w_I = sigma_rel ist dieselbe Wahl in anderer Schreibweise.  Keine Windungsbedingung des Bestands ('Summe der Windungen = 0' oder 'alle gleich') ist im Bestand gesetzt;
+       'Summe 0' gaebe sigma_rel = -1 (gegen die Daten), 'Differenz 0' gaebe sigma_rel = +1: beide sind nur Umbenennungen von sigma_rel.
+  A3c  Hopf-Wert / Verschlingungszahl der G-Bahnen (gewichtete Hopf-Faserung der komplexen Ebene Kern + Richtung, komplexe Struktur I = +-R(e8), Fluss c h G):
+       Cm R(e8) Cm = -R(e8): 0.0e+00; K R(e8) K = -L(e8): 0.0e+00; K L(e8) K = -R(e8): 0.0e+00
+       Fluss, komplexe Struktur I -> Ladungen auf E_+ (alle gleichen Vorzeichens = positive Frequenz moeglich) und Gauss-Verschlingungszahl lk (N = 700, Diskretisierungsfehler ~3e-4):
+         G      mit I = +R8          : Kern [-1.5], Richtungen [-0.5] (x7); einheitliches Vorzeichen: True ; lk = +3.0003
+         G      mit I = -R8          : Kern [1.5], Richtungen [0.5] (x7); einheitliches Vorzeichen: True ; lk = +3.0003
+         -G     mit I = +R8          : Kern [1.5], Richtungen [0.5] (x7); einheitliches Vorzeichen: True ; lk = +3.0003
+         -G     mit I = -R8          : Kern [-1.5], Richtungen [-0.5] (x7); einheitliches Vorzeichen: True ; lk = +3.0003
+         C G C  mit I = C R8 C       : Kern [-1.5], Richtungen [-0.5] (x7); einheitliches Vorzeichen: True ; lk = +3.0003
+         K G K  mit I = K R8 K = -L8 : Kern [-1.5], Richtungen [-0.5] (x7); einheitliches Vorzeichen: True ; lk = +3.0003
+         G      mit I = +L8          : Kern [-1.5], Richtungen [0.5] (x7); einheitliches Vorzeichen: False; lk = -3.0003
+         G      mit I = -L8          : Kern [1.5], Richtungen [-0.5] (x7); einheitliches Vorzeichen: False; lk = -3.0003
+         K G K  mit I = +R8          : Kern [1.5], Richtungen [-0.5] (x7); einheitliches Vorzeichen: False; lk = -3.0003
+         K G K  mit I = -R8          : Kern [-1.5], Richtungen [0.5] (x7); einheitliches Vorzeichen: False; lk = -3.0003
+       Folge: (1) Fuer die Struktur I = +-R(e8) (Einheit, S6/H404) ist die Spektralbedingung (alle Ladungen gleichen Vorzeichens) erfuellt, fuer I = +-L(e8) nicht (gemischte Vorzeichen).
+       (2) lk = +3 fuer G, -G und C G C (D3, Zeitvorzeichen); die Zeitvorzeichenwahl aendert den Hopf-Wert nicht.  (3) K G K mit I = +-R(e8) gibt -3: die Hand ist das Vorzeichen von lk (relativ zu I).
+       (4) Die globale Spiegelung (K G K, K R8 K = -L8) gibt wieder +3: die absolute Hand ist Konvention (H405), nur G relativ zu I ist ein Datum; und dieses ist durch S6 (I = R-Typ) und G = Erzeuger von D_theta (H345) festgelegt.
+  A3d  Z3-Ladung der Kopplung: relative Phase psi^a auf Re allein: W -> ?
+       psi^1 nur auf Re, Re (+,j=0): W' = -1.28394+0.77556j, W = -0.02968-1.49971j; |W'| = 1.50000; W'/W = -0.50000-0.86603j
+       psi^1 nur auf Re, Re (-,j=0): W' = -0.00000-0.00000j, W = 0.00000-0.00000j; |W'| = 0.00000; W'/W = nan
+       psi^2 nur auf Re, Re (+,j=0): W' = 1.31362+0.72415j, W = -0.02968-1.49971j; |W'| = 1.50000; W'/W = -0.50000+0.86603j
+       psi^2 nur auf Re, Re (-,j=0): W' = 0.00000+0.00000j, W = 0.00000-0.00000j; |W'| = 0.00000; W'/W = nan
+       Eine relative Z3-Symmetrie (psi auf Re allein) verlangt W' = W und verbietet W fuer jedes j und jedes sigma_rel (W' = e^{-2 pi i a/3} W); die Regel 'W != 0 <=> gleicher Z3-Charakter' (H462) ist
+       also nur eine Auswahl, wenn die Kopplung als vorhanden gesetzt ist, nicht aus der Topologie.
+  A3e  Z2 von Z6 (Gegenphase, H245) und Holonomie (H247):
+       rot(pi) + 1 auf den 14 Richtungen: 1.2e-16; auf der Kernebene (0, 8): rot(pi) = [1.0, 1.0] (bleibt +1), exp(2 pi G) = [-1.0, -1.0]
+       Auf den Feldern (nur Richtungen) ist die Holonomie die Gegenphase theta -> theta + pi: u(theta + pi, q) = -u(theta, q): 2.8e-16; sie unterscheidet sich von rot(pi) nur auf dem Kern.
+       Massenoperator C(d) = 1 + (X + X^T)/sqrt2, X = rot(d) g (ein Sektor), vollstaendige Spektren: d = pi/12: [-0.0, 0.63397, 2.36603, 2.41421]; d = pi/12 + pi: [-0.36603, 1.36603, 2.0, 2.41421]
+       Die Holonomie wirkt als Konjugation und laesst C fest (S C S^-1 = C); die Gegenphase d -> d + pi ersetzt X durch -X (anderes Spektrum): die Holonomie ist NICHT die Gegenphase des Operators;
+       das Z2 von Z6 bleibt eine Zweigwahl, die in H245 durch Gueltigkeit (Wurzeln >= 0; N^ reell = S11) festgelegt ist.
+  A3f  Assoziator/Lage: topologisch (G2-invariant) ist 'Tripel assoziativ ja/nein' (Z2), es trennt (N) von (G), waehlt aber nicht (D4).
+  A3g  Ist sigma_rel oder j topologisch geschuetzt?  Stetige Verformung der Re-Phasen (Felder u(phi_m, n_m), alle normiert, nie singulaer):
+       Pfad 1 (j-Richtung): Gesamtphase chi von 0 bis 4 pi/3 (j = 0 -> 2 liegt auf dem Pfad bei chi = 0, 2 pi/3, 4 pi/3, mit Re_f(+1, j, +1, DR) = Re_cont(+1, 2 pi j/3)):
+         Kontrolle Re_f = Re_cont: 8.6e-16
+         chi =    0.00 Grad: Windung +1, |W| 1.5000, arg W   -91.13, |Im W| 1.4997, ov +2.9994, Pruefgleichung ueber die Grenze (d0 = pi/12): [1], Rest 0.0000
+         chi =   30.00 Grad: Windung +1, |W| 1.5000, arg W  -121.13, |Im W| 1.2839, ov +2.5679, Pruefgleichung ueber die Grenze (d0 = pi/12): [], Rest 1.0000
+         chi =   60.00 Grad: Windung +1, |W| 1.5000, arg W  -151.13, |Im W| 0.7241, ov +1.4483, Pruefgleichung ueber die Grenze (d0 = pi/12): [-1], Rest 0.0000
+         chi =   90.00 Grad: Windung +1, |W| 1.5000, arg W  +178.87, |Im W| 0.0297, ov -0.0594, Pruefgleichung ueber die Grenze (d0 = pi/12): [], Rest 1.0000
+         chi =  120.00 Grad: Windung +1, |W| 1.5000, arg W  +148.87, |Im W| 0.7756, ov -1.5511, Pruefgleichung ueber die Grenze (d0 = pi/12): [1], Rest 0.0000
+         chi =  150.00 Grad: Windung +1, |W| 1.5000, arg W  +118.87, |Im W| 1.3136, ov -2.6272, Pruefgleichung ueber die Grenze (d0 = pi/12): [], Rest 1.0000
+         chi =  180.00 Grad: Windung +1, |W| 1.5000, arg W   +88.87, |Im W| 1.4997, ov -2.9994, Pruefgleichung ueber die Grenze (d0 = pi/12): [-1], Rest 0.0000
+         chi =  210.00 Grad: Windung +1, |W| 1.5000, arg W   +58.87, |Im W| 1.2839, ov -2.5679, Pruefgleichung ueber die Grenze (d0 = pi/12): [], Rest 1.0000
+         chi =  240.00 Grad: Windung +1, |W| 1.5000, arg W   +28.87, |Im W| 0.7241, ov -1.4483, Pruefgleichung ueber die Grenze (d0 = pi/12): [1], Rest 0.0000
+         => entlang des ganzen Pfads sind Windung (+1), |W| (3/2) und Holonomie konstant; j = 0, 1, 2 sind drei Punkte auf einem Kreis, keine getrennten topologischen Klassen.
+            Einzige chi-abhaengige Groesse des Bestands: die auf gemischte Stroeme erweiterte Pruefgleichung (nur am Baumpunkt d0 = pi/12): sie loest bei chi = 60 Grad * n mit sigma_P = (-1)^n und nicht dazwischen;
+            bei fester Hand (sigma_P = +1) bleibt chi in {0, 120, 240} Grad = Z3 (j = 0, 1, 2), die ungeraden Vielfachen von 60 Grad gehoeren zur anderen Hand (sigma_P = -1).  Das erklaert Z3, waehlt aber unter den drei j nicht.
+       Pfad 2 (sigma_rel-Richtung): Drehsinn eps(lambda) = 1 - 2 lambda, Phasen phi_m = 2 pi eps m/3 - d0 (T^3 zusammenhaengend):
+         lambda = 0.0 (eps = +1.0): Windung +1, |W| 1.5000, ov +2.9994, E0(F4) = -3.6051
+         lambda = 0.1 (eps = +0.8): Windung +1, |W| 1.4135, ov +2.6049, E0(F4) = -3.2841
+         lambda = 0.2 (eps = +0.6): Windung +0, |W| 1.1691, ov +1.5987, E0(F4) = -2.5604
+         lambda = 0.3 (eps = +0.4): Windung +0, |W| 0.8090, ov +0.5304, E0(F4) = -2.0691
+         lambda = 0.4 (eps = +0.2): Windung +0, |W| 0.3955, ov -0.0671, E0(F4) = -2.0011
+         lambda = 0.5 (eps = +0.0): Windung +0, |W| 0.0000, ov -0.0000, E0(F4) = -2.0000
+         lambda = 0.6 (eps = -0.2): Windung -0, |W| 0.3090, ov +0.4927, E0(F4) = -2.0598
+         lambda = 0.7 (eps = -0.4): Windung +0, |W| 0.4781, ov +0.9313, E0(F4) = -2.2062
+         lambda = 0.8 (eps = -0.6): Windung -0, |W| 0.4781, ov +0.9391, E0(F4) = -2.2095
+         lambda = 0.9 (eps = -0.8): Windung -1, |W| 0.3090, ov +0.5071, E0(F4) = -2.0633
+         lambda = 1.0 (eps = -1.0): Windung -1, |W| 0.0000, ov +0.0000, E0(F4) = -2.0000
+         => |W| und ov laufen stetig von (+,0) nach (-,0) (E0 steigt von -3,605 auf -2,000, kein Maximum dazwischen); die Windung springt nur dort, wo eine Phasendifferenz durch pi geht (Schnitt der Zaehlung, kein Feldsingular).
+         Der Bestand fixiert die Werte eps = +-1 und j in Z3 durch psi^3 = g^3 = 1 (Z3-Quantisierung der Kopien), nicht durch eine topologische Schranke zwischen ihnen.
+
+A4  M4 Entscheidung am HC (S10, H324, H359): Ausgang 1/2 : 1/2, z ein Martingal, die Ausgaenge sind Zeitumkehr-Bilder (C).
+    Martingal E[z'] = z: max Rest 2.2e-16 ueber 117 Punkte (z, m); Gewicht bei z = 0: 1/2 : 1/2 (Abweichung 0.0e+00).
+    Wirkung der zwei Ausgaenge (Bilder unter Cm, A1): sigma_rel unveraendert, j -> -j bei s -> -s (Teil A1, Cm 'beide'); also hat der Ausgang keine Wirkung auf D1, D2 (bei festem s); er wechselt nur Vorzeichen von Zeit/Ladung (D3).
+   [H324-1zu1] notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:38  | Hand, ψ ändert nichts. **Hand und Zeitrichtung sind zwei
+
+A5  M5 Energie/Stabilitaet.  Energie waehlt nur innerhalb eines Hamiltonoperators (H465).  Hier trotzdem die j-aufgeloeste Kopplungsenergie fuer alle sechs Elemente (neu: H462 hat nur sigma_rel gezeigt):
+    (+,j=0): W = -0.0297 -1.4997i; F1 |W| = 1.5000; F2 |ReW| = 0.0297; F3 |ImW| = 1.4997; F4 |ov| = 2.9994
+    (+,j=1): W = -1.2839 +0.7756i; F1 |W| = 1.5000; F2 |ReW| = 1.2839; F3 |ImW| = 0.7756; F4 |ov| = 1.5511
+    (+,j=2): W = +1.3136 +0.7241i; F1 |W| = 1.5000; F2 |ReW| = 1.3136; F3 |ImW| = 0.7241; F4 |ov| = 1.4483
+    (-,j=0): W = +0.0000 -0.0000i; F1 |W| = 0.0000; F2 |ReW| = 0.0000; F3 |ImW| = 0.0000; F4 |ov| = 0.0000
+    (-,j=1): W = -0.0000 -0.0000i; F1 |W| = 0.0000; F2 |ReW| = 0.0000; F3 |ImW| = 0.0000; F4 |ov| = 0.0000
+    (-,j=2): W = +0.0000 +0.0000i; F1 |W| = 0.0000; F2 |ReW| = 0.0000; F3 |ImW| = 0.0000; F4 |ov| = 0.0000
+    Grundenergie E0 = -sqrt(J^2 + 4 Gam^2) (H440, Gam = 1; J = jeweilige Form); tiefstes Element je Form (Entartungen mit Toleranz 1e-9):
+      F1 |W|: E0 = (+,j=0) -2.50000, (+,j=1) -2.50000, (+,j=2) -2.50000, (-,j=0) -2.00000, (-,j=1) -2.00000, (-,j=2) -2.00000  -> tiefstes Element ['(+,j=0)', '(+,j=1)', '(+,j=2)']; Daten (+, j=0) enthalten (Entartung)
+      F2 |ReW|: E0 = (+,j=0) -2.00022, (+,j=1) -2.37666, (+,j=2) -2.39282, (-,j=0) -2.00000, (-,j=1) -2.00000, (-,j=2) -2.00000  -> tiefstes Element ['(+,j=2)']; Daten (+, j=0) verfehlt
+      F3 |ImW|: E0 = (+,j=0) -2.49982, (+,j=1) -2.14511, (+,j=2) -2.12706, (-,j=0) -2.00000, (-,j=1) -2.00000, (-,j=2) -2.00000  -> tiefstes Element ['(+,j=0)']; Daten (+, j=0) getroffen
+      F4 |ov|: E0 = (+,j=0) -3.60506, (+,j=1) -2.53100, (+,j=2) -2.46932, (-,j=0) -2.00000, (-,j=1) -2.00000, (-,j=2) -2.00000  -> tiefstes Element ['(+,j=0)']; Daten (+, j=0) getroffen
+    Zweig positiver Energie (H443, Spinmittel 3:1, E++ - E++(J=0) = (3 d2(x) + d2(3x))/4 >= 0 mit x = J): hebt die Energie mit |J|, tiefstes Element = kleinste Form
+      F1 |W|: tiefstes Element im Zweig ++ (M = 2): ['(-,j=0)', '(-,j=1)', '(-,j=2)']; Daten verfehlt
+      F2 |ReW|: tiefstes Element im Zweig ++ (M = 2): ['(-,j=0)', '(-,j=1)', '(-,j=2)']; Daten verfehlt
+      F3 |ImW|: tiefstes Element im Zweig ++ (M = 2): ['(-,j=0)', '(-,j=1)', '(-,j=2)']; Daten verfehlt
+      F4 |ov|: tiefstes Element im Zweig ++ (M = 2): ['(-,j=0)', '(-,j=1)', '(-,j=2)']; Daten verfehlt
+    Natuerliche hermitesche Kopplung: G ist antihermitesch bezueglich herm; der hermitesche Kopplungsoperator ist iG, Re<R, iG I> = -Im W (Form F3). Rechenprobe:
+      Re sum_m <R_m, (I G) I_m> mit der komplexen Struktur Imx (i G = Imx G auf dem Spann) = +1.49971 gegen Im W = -1.49971 und Re W = -0.02968
+    Kontinuierliche Relativphase chi (Josephson-artig, W -> e^{i chi} W): E1(chi) = -|W| cos(chi + arg W) ... Minimum bei chi = -arg W; Z3-Werte j = 0, 1, 2 bei arg W:
+      j = 0: arg W = -91.134 Grad
+      j = 1: arg W = +148.866 Grad
+      j = 2: arg W = +28.866 Grad
+      Ohne Dissipation (H416, A6) wird kein Minimum angelaufen; chi ist unter dem gemeinsamen Fluss erhalten (A6).
+
+A6  M6 Selbstkonsistenz/Fixpunkt (H416: Selbststabilisierung widerlegt).  Gemeinsamer Fluss exp(t G) auf beiden Sektoren: Erhaltung von (|W|, arg W) fuer alle sechs Elemente:
+    max |W(t) - W(0)| ueber 6 Elemente x 4 Zeiten: 4.4e-16; als Fixpunkte des Flusses (|W|, arg W erhalten): 6 von 6 -> keine Alternative ist ausgezeichnet.
+    Linearisierung (H416): Fluss D_theta + cG reell antisymmetrisch, Multiplikatoren vom Betrag 1: kein Attraktor, daher keine Selbstwahl.
+    Kontrolle: G reell antisymmetrisch: 0.0e+00; Eigenwerte rein imaginaer: max |Re| = 0.0e+00
+    gegenlaeufig (Re mit exp(-tG), Im mit exp(tG)): arg W = [-91.134, -131.241, 154.275] (aendert sich: nur die Relativphase wandert; gemeinsame S6-Zeit haelt sie fest, H465 C).
+
+======================================================================================================================================================
+C  Kopplungen zwischen Wahlen
+======================================================================================================================================================
+C1  sigma_rel und t sind ein Objekt: (eps_R, j) <-> sigma(g) = eps g + t, ein Element von S3 (6).  |W[G]| je Klasse (kanonisch, 1344 Tripel, beide delta, beide Zweige d0):
+      (+,j=0): |W| min 1.500000, max 1.500000 (5376 Zeilen)
+      (+,j=1): |W| min 1.500000, max 1.500000 (5376 Zeilen)
+      (+,j=2): |W| min 1.500000, max 1.500000 (5376 Zeilen)
+      (-,j=0): |W| min 0.000000, max 0.000000 (5376 Zeilen)
+      (-,j=1): |W| min 0.000000, max 0.000000 (5376 Zeilen)
+      (-,j=2): |W| min 0.000000, max 0.000000 (5376 Zeilen)
+    Struktur: Drehungen (eps_R = +1: t = 0, 1, 2) |W| = 3/2, Spiegelungen (eps_R = -1) |W| = 0: die Zahl der Fixpunkte von sigma als Zeichen ist nicht |W|, sondern |sum_m e^{2 pi i (sigma(m) - m)/3}|/2 (Z3-Charakter).
+    Das Element der Bahn-Wahl (H454): eps_R = -1 ist ausgeschlossen, wenn die Bahn K_k = tau^k K_0 in beiden Sektoren dieselbe Reihenfolge verlangt (H460: das ist dieselbe Orientierung, keine Herleitung).
+C2  sigma_rel an D3/D6: W[G] mit herm_c (komplexe Struktur c*Imx) und Operator h*G, alle vier Kombinationen (c, h): Re (eps_R = +1, j = 0) und Re (eps_R = -1):
+      c = +1, h = +1: W(sigma_rel = +1) = -0.02968 -1.49971i (|W| 1.5000), W(sigma_rel = -1): |W| = 5.1e-16; sign(Im W) = -1
+      c = +1, h = -1: W(sigma_rel = +1) = +0.02968 +1.49971i (|W| 1.5000), W(sigma_rel = -1): |W| = 5.1e-16; sign(Im W) = +1
+      c = -1, h = +1: W(sigma_rel = +1) = -0.02968 +1.49971i (|W| 1.5000), W(sigma_rel = -1): |W| = 5.1e-16; sign(Im W) = +1
+      c = -1, h = -1: W(sigma_rel = +1) = +0.02968 -1.49971i (|W| 1.5000), W(sigma_rel = -1): |W| = 5.1e-16; sign(Im W) = -1
+      => |W| und das Muster 3/2 gegen 0 haengen weder an c noch an h; nur das Vorzeichen von Im W haengt am Produkt c*h.  Hier ist h das Vorzeichen des Operators (G -> -G), nicht die Spiegelung K (Hand).
+      S6 (positive Frequenz): Fluss F = c G (D3: Vorzeichen von c), komplexe Struktur I = eta R(e8); die Frequenzen (Ladungen von F auf E_+) sind alle negativ (Konvention e^{-i omega t}, omega > 0) genau fuer eta = sign(c):
+      c = +1: eta mit positiver Frequenz [1]; Fluss c G mit I = eta R(e8) ist das Cm-Bild von (-c) G mit (-eta) R(e8): 0.0e+00, 0.0e+00
+      c = -1: eta mit positiver Frequenz [-1]; Fluss c G mit I = eta R(e8) ist das Cm-Bild von (-c) G mit (-eta) R(e8): 0.0e+00, 0.0e+00
+      => S6 fixiert I = sign(c) R(e8) und damit je c genau eine Struktur; die beiden Faelle c = +-1 sind Bilder voneinander unter Cm (C: G -> -G, R8 -> -R8).  D3 (sign c) ist eine Konvention bis auf den Ausgang des HC (M4);
+         |W|, das Muster 3/2 gegen 0 und lk = +3 sind unabhaengig von c; nur sign(Im W) kehrt sich (Tabelle oben).  D6 (absolute Hand) ist die Wahl zwischen (G, R8) und seiner globalen Spiegelung (K G K, K R8 K): lk = +3 in beiden (A3c), also Konvention (H405).
+   [H405-Kon] notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:20  | Die **absolute** Hand ist Konvention. Es bleibt aber **eine relative Hand**, die kein anderer Eintrag nennt: d
+   [H426-Sym] notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_c_h426/Ergebnis_H426.md:25  | −δ) mit k ↦ −k ist eine Symmetrie der Kette: gleiche Ordnung nach Umbenennung (161 280 Vergleiche), Abweichun
+   [H404-Einheit] notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:14  | tive Frequenz“ festlegt, eindeutig. Sie dreht mit sign(c) mit. Alle drei Teile des Vorab-Kriteriums sind erfül
+   [H247-Holonomie] notes/research/hilbert_shift_felder_2026_11_24/spin_lift_kreis_h247/Ergebnis_H247_Spin_Lift_Kreis.md:21  | - **A2 Holonomie:** **S(2π) = −1**, S(4π) = +1. Das Feld ist auf dem Kreis ein Spinor. Kriterium erfüllt.
+   [H324-Martingal] notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:45  | n (1 ± m z)/2; z ist ein Martingal (exakt). Nach einem ersten Stoß bleibt
+   [H430-Bahn] notes/research/hilbert_shift_felder_2026_11_24/versatz_woerterbuch_h430/Ergebnis_H430.md:22  | | T ↔ g⁻¹ | nein: Bahn nur mit k ↦ −k, Ortsreihenfolge gegen H263/H300 | gleiche Klasse |
+C3  t an D4/D5 (S8-Lesart, Zweig im Re-Sektor): Fundstellen H455-H458
+   [H455-S8] notes/research/hilbert_shift_felder_2026_11_24/t_null_sektor_transport_h455/Ergebnis_H455.md:14  | nach Massenrang auf F′ (Index + S8-Im: t = 0; Index + S8-R: t = 2; Rang + S8-R: t ∈ {0, 2}; Rang + S8-Im: kei
+   [H456-Ablesung] notes/research/hilbert_shift_felder_2026_11_24/s8_re_sektor_h456/Ergebnis_H456.md:11  | n von x = Vorzeichen der Ablesung der Kopie 0 bezüglich I“ (= „S8-R“ aus H453, wenn die Masse tragende Kopie,
+   [H457-Setzung] notes/research/hilbert_shift_felder_2026_11_24/strom_feld_ablesung_h457/Ergebnis_H457.md:10  | urück. B4 ist damit eine echte Setzung, keine verdeckte Folge des Bestands.
+   [H458-t2] notes/research/hilbert_shift_felder_2026_11_24/feld_lesart_t2_h458/Ergebnis_H458.md:1  | bnis H458 · Feld-Lesart (t = 2) gegen die gemessene Mischung: ist die Spannung echt?
+   [H459-Bahn] notes/research/hilbert_shift_felder_2026_11_24/bahn_spiegel_h459/Ergebnis_H459.md:1  | umgekehrten Reihenfolge g⁻¹ durch die Bahn robust?
+    Zweig D5 und |W|/arg W: Re-Winkel DR (pi/6 - phi)/2 gegen DRp (pi/6 + phi)/2, kanonisch (eps_R = +1):
+      j = 0: |W| 1.50000 / 1.50000; arg W -91.134 / -88.866 Grad; Differenz +2.268 Grad (= phi = 2.268 Grad)
+      j = 1: |W| 1.50000 / 1.50000; arg W +148.866 / +151.134 Grad; Differenz +2.268 Grad (= phi = 2.268 Grad)
+      j = 2: |W| 1.50000 / 1.50000; arg W +28.866 / +31.134 Grad; Differenz +2.268 Grad (= phi = 2.268 Grad)
+      => D5 (Zweig) aendert |W| nicht (sigma_rel unberuehrt) und verschiebt arg W um phi; die Klasse j (120-Grad-Raster) bleibt unterscheidbar, D5 und D2 koppeln nur ueber die Lage a(phi) = -a0 - edge x/2 (H454), nicht ueber |W|.
+      D5 und Gueltigkeit (H245 A): b^2(pi/6 - phi) = +0.0350, b^2(pi/6 + phi) = -0.0335 (nur der Zweig pi/6 - phi ist reell; H245: +0,0350 gegen -0,0335); Spiegelung delta -> pi/3 - delta bildet die Zweige ineinander ab: 0.0e+00
+C4  D4 an D1/D2: (G)-Tripel (G3 aus k517) gegen (N): W, S_K, Pruefgleichung ueber die Sektorgrenze
+      (N): |W| fuer (eps_R, j) = [(1, 0), (1, 1), (1, 2), (-1, 0), (-1, 1), (-1, 2)]: [1.5, 1.5, 1.5, 0.0, 0.0, 0.0]
+      (G): |W| fuer (eps_R, j) = [(1, 0), (1, 1), (1, 2), (-1, 0), (-1, 1), (-1, 2)]: [1.5, 1.5, 1.5, 0.0, 0.0, 0.0]
+      => D4 koppelt nicht an D1/D2 (|W| gleich); die Lage trennt (N)/(G) nur ueber den Assoziator und die Spektren (H416, S4).
+
+======================================================================================================================================================
+D  Kontrollen
+======================================================================================================================================================
+D1  H460: sigma in einem Sektor Konvention.  A bildet die sigma = +1-Felder des Im-Sektors auf die sigma = -1-Felder ab:
+    A F^(+,+)_k - F^(+,-)_k: max 0.0e+00; A g A^-1 = g^-1: 0.0e+00; [A, G] = 0.0e+00; Bahnrest sigma = -1 gegen H293-Felder: 0.966 (H460 B1: 0,966)
+D2  H454: Bahn schliesst eps = - aus (dieselbe Reihenfolge in beiden Sektoren): Re-Bahn nur aus H459 zitiert; Im-Seite oben (Rest 0 gegen 0,966).
+D3  H405: Hand von G Konvention: C G C = -G (Rest oben, Z5); Pruefgleichung absorbiert die Hand in sigma_P (A2 M2 x D6); |W|, |Im W| unabhaengig von h (C2).
+D4  H324: 1/2 : 1/2 und Martingal (A4).
+D5  Kontrolle H461: |W| unter gemeinsamem A (jedes 3. der 1344 Tripel, beide eps_R):
+    max ||W| - |W_A|| ueber 448 Tripel x 2: 0.0e+00 (H461: <= 2,2e-16 fuer gemeinsames A und Umbenennen)
+
+======================================================================================================================================================
+Z2  Matrix Mechanismus x Wahl (36 Zellen). Spalten: Urteil (wirkt / wirkt nicht / bedingt), Alternativen vorher -> nachher (physikalisch verschieden), verbucht/neu, Beleg.
+======================================================================================================================================================
+Zelle    | Urteil                         | vorher -> nachher                    | Status                                                     | Beleg
+M1 x D1  | wirkt nicht                    | 2 -> 2                               | verbucht (H460, H461 K1); Zeilen neu                       | 18 Symmetrie-Zeilen (A, Cm, psi beide), sigma_rel geaendert in 0; Kontrolle 'nur Re': 12 von 18 aendern sigma_rel, aber |W| 1,5 -> 0,5/0 (keine Symmetrie)
+M1 x D2  | wirkt nicht                    | 3 -> 3                               | verbucht (H455 T_a, H430); psi-Anker neu                   | Cm: (j, s) -> (-j, -s), psi: j -> j+1 nur mit Anker-Versatz k; bei festem s = + und Anker k = 0 keine Identifizierung (|W|, arg W invariant, Zeilen oben)
+M1 x D3  | wirkt (Konvention)             | 2 -> 1                               | verbucht (H426, H404, S6)                                  | Cm bildet (c, I = c R8) auf (-c, -c R8) ab (Rest 0); |W|, lk gleich; nur sign(Im W) haengt an c
+M1 x D4  | wirkt nicht                    | 2 -> 2                               | verbucht (H416 S4, H295)                                   | Assoziator-Norm 2.000 gegen 0.000 (G2-invariant): keine Symmetrie bildet (N) auf (G) ab; alle 1344 (N)-Tripel gleich
+M1 x D5  | wirkt nicht                    | 2 -> 2                               | verbucht (H245 A)                                          | Spiegelung delta -> pi/3 - delta tauscht die Zweige, ist aber keine Symmetrie der Gueltigkeit: b^2 +0.0350 gegen -0.0335
+M1 x D6  | wirkt (Konvention)             | 2 -> 1                               | verbucht (H405, S5 entfallen)                              | globale Spiegelung (K G K, K R8 K) gibt lk +3.00 wie (G, R8) +3.00; relativ zu I ist die Hand durch S6 + H345 festgelegt
+M2 x D1  | bedingt                        | 2 -> 1                               | verbucht (H461 G4); j, s neu                               | Pruefgleichung im Sektor: 12 von 12 Re-Faellen loesen (beide eps_R); ueber die Grenze (Erweiterung): sigma_rel = +1 3 von 6, sigma_rel = -1 0 von 6; Erweiterung ist neue Regel
+M2 x D2  | wirkt nicht                    | 3 -> 3                               | verbucht (H454 K3, H455); Z3-Quantisierung und j-Aufloesung neu | erweiterte Pruefgleichung (Baumpunkt) loest bei chi = 60 Grad n mit sigma_P = (-1)^n: bei fester Hand Z3; j-Aufschluesselung der loesenden (j, s) bei sigma_rel = +1: [1, 1, 1], 192 Tripel: alle j loesen; Bahn schliesst nur eps = -1 aus (Rest 0 gegen 0,966); bei x = phi (Z01) loest kein Element
+M2 x D3  | wirkt nicht                    | 2 -> 2                               | verbucht (S6, H404)                                        | positive Frequenz legt I = sign(c) R(e8) fest (C2), nicht c selbst
+M2 x D4  | wirkt (gegen Daten)            | 2 -> 1                               | verbucht (H416 F1)                                         | Fano-Abschluss F1 waehlt (G), also gegen die Daten (nicht blind, H298)
+M2 x D5  | wirkt                          | 2 -> 1                               | verbucht (H245 A/B, H413, S11)                             | Im: Wurzeln >= 0 (herleitbar); Re: N^ reell = Setzung S11; b^2 nur bei pi/6 - phi reell
+M2 x D6  | wirkt nicht                    | 2 -> 2                               | verbucht (H405)                                            | Pruefgleichung loest mit +G (sigma_P = +1) und -G (sigma_P = -1): die Hand wird in sigma_P absorbiert
+M3 x D1  | wirkt nicht                    | 2 -> 2                               | neu (Rechnung); Windung = eps verbucht (H460)              | Holonomie exp(2 pi G) = -1 gleich (3e-16); Windung w_R w_I = sigma_rel (Umschreibung); Pfad 2: |W|, E0 stetig, kein topologischer Schutz; Z3-Neutralitaet (W != 0) nur bei gesetzter Kopplung
+M3 x D2  | wirkt nicht                    | 3 -> 3                               | neu                                                        | Windung, Holonomie, lk, |W| und Pruefgleichung ueber die Grenze entlang des j-Pfads (chi 0..4 pi/3) konstant: j ist ein Punkt auf einem Kreis, kein topologisches Merkmal
+M3 x D3  | wirkt nicht                    | 2 -> 2                               | neu                                                        | Hopf-Wert lk = +3.00 (I = +R8), +3.00 (I = -R8), +3.00 (-G): Zeitvorzeichen aendert ihn nicht
+M3 x D4  | wirkt nicht                    | 2 -> 2                               | neu (Zahl), inhaltlich verbucht (S4)                       | Assoziator (Z2-Klasse) trennt (N) von (G), waehlt nicht; |W|, Windung, Holonomie gleich fuer beide (C4)
+M3 x D5  | wirkt nicht                    | 2 -> 2                               | neu                                                        | Holonomie = Gegenphase theta + pi nur auf den Feldern, nicht als Operatorparameter: C(d) und C(d + pi) haben verschiedene Spektren; der Zweig bleibt M2
+M3 x D6  | wirkt nicht (stuetzt Konvention) | 2 -> 1                               | neu                                                        | lk(G, R8) = +3.00, lk(K G K, R8) = -3.00: relative Hand ist Datum, absolute (globale Spiegelung +3.00) Konvention
+M4 x D1  | wirkt nicht                    | 2 -> 2                               | verbucht (H324); Zeilen neu                                | Ausgaenge 1/2 : 1/2 (Martingal, Rest 2e-16) sind Cm-Bilder; sigma_rel unter Cm erhalten (A1)
+M4 x D2  | wirkt nicht                    | 3 -> 3                               | verbucht (H455 T_a)                                        | Cm: (j, s) -> (-j, -s), t = 0 <-> j = 0 bleibt
+M4 x D3  | wirkt (statistisch)            | 2 -> Ausgang                         | verbucht (H324, S10)                                       | der HC-Ausgang ist die Wahl sign(c) bzw. des Zweigs, 1/2 : 1/2, kein Grund fuer eine Seite
+M4 x D4  | wirkt nicht                    | 2 -> 2                               | verbucht (H324: SÂ gerade)                                 | Lage unter Cm gerade (H324 Ergebnis Z. 38 ff.)
+M4 x D5  | wirkt nicht                    | 2 -> 2                               | neu (nicht eigens gerechnet; aus A1 abgeleitet)            | Cm vertauscht die Zweige nicht (|W|, arg-W-Differenz phi unveraendert, C3)
+M4 x D6  | wirkt nicht                    | 2 -> 2                               | verbucht (H324: Hand unter C gerade)                       | lk(C G C, R8) = +3.00
+M5 x D1  | bedingt                        | 2 -> 1 (Grundzustand, F3/F4)         | teils verbucht (H462 C1, H463, H465); j-aufgeloest neu     | Grundzustand: sigma_rel = +1 tiefer (E0 -2,5/-3,6 gegen -2,0); Zweig ++ (H443): sigma_rel = -1 tiefer; Bestand nennt keinen Zweig fuer (Re, Im)
+M5 x D2  | bedingt                        | 3 -> 1 (F3, F4), 3 -> 1 (F2: j = 2), 3 -> 3 (F1) | neu                                                        | j-aufgeloeste Grundenergie: F4/F3 tiefstes Element (+, j = 0) allein, F2 (+, j = 2), F1 entartet; Form und Zweig nicht aus dem Bestand
+M5 x D3  | wirkt nicht                    | 2 -> 2                               | verbucht (H465)                                            | Energie invariant unter Cm (|W|, |Im W|)
+M5 x D4  | wirkt nicht                    | 2 -> 2                               | verbucht (H416 F1-F3)                                      | Funktionale gleich fuer beide (G ueber Abschluss F1 nur)
+M5 x D5  | wirkt nicht                    | 2 -> 2                               | neu                                                        | |W| = 1,5 fuer beide Zweige (C3); nur arg W verschiebt um phi
+M5 x D6  | wirkt nicht                    | 2 -> 2                               | verbucht (H405)                                            | Spektren aller Q-Varianten gleich (H405)
+M6 x D1  | wirkt nicht                    | 2 -> 2                               | verbucht (H416, H465 C); j neu                             | Fluss erhaelt (|W|, arg W): 6 von 6 Elementen Fixpunkt, max Abw. 4e-16; Multiplikatoren Betrag 1
+M6 x D2  | wirkt nicht                    | 3 -> 3                               | verbucht (H416); j neu                                     | dieselbe Rechnung: j ist unter dem gemeinsamen Fluss erhalten
+M6 x D3  | wirkt nicht                    | 2 -> 2                               | verbucht (H416, H324)                                      | kein Attraktor, keine spontane Brechung
+M6 x D4  | wirkt nicht                    | 2 -> 2                               | verbucht (H416: neutral stabil, F1 waehlt (G))             | siehe H416 Teil A
+M6 x D5  | wirkt nicht                    | 2 -> 2                               | verbucht (H416 F1-F3)                                      | gleich fuer beide Zweige
+M6 x D6  | wirkt nicht                    | 2 -> 2                               | verbucht (H405, H416)                                      | Hand Konvention
+Zaehlung: {'wirkt nicht': 28, 'wirkt': 5, 'bedingt': 3}; Status: {'verbucht': 27, 'neu': 9}; Zellen D1/D2 (12): Counter({'wirkt nicht': 9, 'bedingt': 3})
+
+Laufzeit 15 s.
+
+FUNDSTELLEN (geprueft):
+  H460-Urteil    notes/research/hilbert_shift_felder_2026_11_24/psi_drehrichtung_h460/Ergebnis_H460.md:6
+  H461-G1        notes/research/hilbert_shift_felder_2026_11_24/hand_g_orientierung_h461/Ergebnis_H461.md:8
+  H462-W         notes/research/hilbert_shift_felder_2026_11_24/kopplung_w_h462/Ergebnis_H462.md:13
+  H463-Urteil    notes/research/hilbert_shift_felder_2026_11_24/energiezweig_h463/Ergebnis_H463.md:6
+  H464-Urteil    notes/research/hilbert_shift_felder_2026_11_24/woerterbuch_sektor_teilchen_h464/Ergebnis_H464.md:6
+  H465-K3        notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:5
+  H454-Bahn      notes/research/hilbert_shift_felder_2026_11_24/z5_zuordnung_h454/Ergebnis_H454.md:24
+  H455-Urteil    notes/research/hilbert_shift_felder_2026_11_24/t_null_sektor_transport_h455/Ergebnis_H455.md:7
+  Seed-B4        notes/research/Seed_Liste.md:29
+  Seed-S4        notes/research/Seed_Liste.md:38
+  Seed-S6        notes/research/Seed_Liste.md:40
+  Seed-S10       notes/research/Seed_Liste.md:44
+  Seed-S11       notes/research/Seed_Liste.md:45
+  Seed-S3        notes/research/Seed_Liste.md:37
+  H459-Bahn      notes/research/hilbert_shift_felder_2026_11_24/bahn_spiegel_h459/Ergebnis_H459.md:1
+  H416-F1        notes/research/hilbert_shift_felder_2026_11_24/selbststabilisierung_h416/Ergebnis_H416.md:10
+  H245-A         notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245/Ergebnis_H245_Z6_Zweig.md:21
+  H245-B         notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245/Ergebnis_H245_Z6_Zweig.md:22
+  H413-S11       notes/research/hilbert_shift_felder_2026_11_24/s3_s11_rand_h413/Ergebnis_H413.md:19
+  H324-1zu1      notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:38
+  H405-Kon       notes/research/hilbert_shift_felder_2026_11_24/hand_konvention_h405/Ergebnis_H405.md:20
+  H426-Sym       notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_c_h426/Ergebnis_H426.md:25
+  H404-Einheit   notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:14
+  H247-Holonomie notes/research/hilbert_shift_felder_2026_11_24/spin_lift_kreis_h247/Ergebnis_H247_Spin_Lift_Kreis.md:21
+  H324-Martingal notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:45
+  H430-Bahn      notes/research/hilbert_shift_felder_2026_11_24/versatz_woerterbuch_h430/Ergebnis_H430.md:22
+  H455-S8        notes/research/hilbert_shift_felder_2026_11_24/t_null_sektor_transport_h455/Ergebnis_H455.md:14
+  H456-Ablesung  notes/research/hilbert_shift_felder_2026_11_24/s8_re_sektor_h456/Ergebnis_H456.md:11
+  H457-Setzung   notes/research/hilbert_shift_felder_2026_11_24/strom_feld_ablesung_h457/Ergebnis_H457.md:10
+  H458-t2        notes/research/hilbert_shift_felder_2026_11_24/feld_lesart_t2_h458/Ergebnis_H458.md:1

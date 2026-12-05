@@ -1,0 +1,97 @@
+==============================================================================================================
+H426 (k656)  Vorzeichen von c. T1-T3 gemaess Vorab_H426.md (ohne Urteil)
+==============================================================================================================
+Kontrolle: Faelle (N) 1344; delta_I = sign(c) delta_R; Kette: schwerste Generation zuerst, Umlaufsinn c>0: U0->U1->U2, c<0: U0->U2->U1 (zyklisch ab Start), Linksklammerung.
+
+Massenordnung (schwer->leicht), m_k ~ 1 + sqrt2 cos(2 pi k/3 - delta):
+   delta_R=-59 deg: Ordnung (0, 2, 1), m = [1.7284, -0.4140, 1.6856]
+   delta_R=-55 deg: Ordnung (0, 2, 1), m = [1.8112, -0.4088, 1.5977]
+   delta_R=-45 deg: Ordnung (0, 2, 1), m = [2.0000, -0.3660, 1.3660]
+   delta_R=-30 deg: Ordnung (0, 2, 1), m = [2.2247, -0.2247, 1.0000]
+   delta_R=-15 deg: Ordnung (0, 2, 1), m = [2.3660, 0.0000, 0.6340]
+   delta_R= -5 deg: Ordnung (0, 2, 1), m = [2.4088, 0.1888, 0.4023]
+   delta_R= +5 deg: Ordnung (0, 1, 2), m = [2.4088, 0.4023, 0.1888]
+   delta_R=+15 deg: Ordnung (0, 1, 2), m = [2.3660, 0.6340, -0.0000]
+   delta_R=+30 deg: Ordnung (0, 1, 2), m = [2.2247, 1.0000, -0.2247]
+   delta_R=+45 deg: Ordnung (0, 1, 2), m = [2.0000, 1.3660, -0.3660]
+   delta_R=+55 deg: Ordnung (0, 1, 2), m = [1.8112, 1.5977, -0.4088]
+   delta_R=+59 deg: Ordnung (0, 1, 2), m = [1.7284, 1.6856, -0.4140]
+   Fenster (0,60): schwerste Generation in [0]
+   Fenster (-60,0): schwerste Generation in [0]
+
+==============================================================================================================
+T1  Vier Welten (sign(c), Fenster von delta_R), alle 1344 (N)-Faelle
+==============================================================================================================
+
+--- Welt sign(c) = +1, delta_R in (0,60) deg ---
+  Ordnung ueber Fenster (Raster 0.1): [(0, 1, 2)] -> Woerter ['((U0U1)U2)']
+  (Steigung s, Treffer delta_R mit cos^2=1/2 im Fenster) -> Anzahl Faelle: {(-1, (np.float64(15.0),)): 1344}
+  kanonisch (e1,e2,e4): psi(delta_R) = 60.0000 - delta_R (mod 180)
+  kanonisch direkt (Raster 0.01 + Bisektion): delta_R mit cos^2 = 1/2: [15.0]
+  alle 1344 direkt (Raster 1 deg, Bisektion): Trefferlisten -> Anzahl: {(15.0,): 1344}
+    delta_R = +15 deg: Wort ((U0U1)U2), psi = 45.0000, cos^2 = 0.500000, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = +30 deg: Wort ((U0U1)U2), psi = 30.0000, cos^2 = 0.750000, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = +45 deg: Wort ((U0U1)U2), psi = 15.0000, cos^2 = 0.933013, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    Raster 1 deg kanonisch: min |cos^2-1/2| = 0.0000 bei delta_R = +15
+
+--- Welt sign(c) = +1, delta_R in (-60,0) deg ---
+  Ordnung ueber Fenster (Raster 0.1): [(0, 1, 2)] -> Woerter ['((U0U1)U2)']
+  (Steigung s, Treffer delta_R mit cos^2=1/2 im Fenster) -> Anzahl Faelle: {(-1, ()): 1344}
+  kanonisch (e1,e2,e4): psi(delta_R) = 60.0000 - delta_R (mod 180)
+  kanonisch direkt (Raster 0.01 + Bisektion): delta_R mit cos^2 = 1/2: []
+  alle 1344 direkt (Raster 1 deg, Bisektion): Trefferlisten -> Anzahl: {(): 1344}
+    delta_R = -45 deg: Wort ((U0U1)U2), psi = 105.0000, cos^2 = 0.066987, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = -30 deg: Wort ((U0U1)U2), psi = 90.0000, cos^2 = 0.000000, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = -15 deg: Wort ((U0U1)U2), psi = 75.0000, cos^2 = 0.066987, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    Raster 1 deg kanonisch: min |cos^2-1/2| = 0.2650 bei delta_R = -59
+
+--- Welt sign(c) = -1, delta_R in (0,60) deg ---
+  Ordnung ueber Fenster (Raster 0.1): [(0, 2, 1)] -> Woerter ['((U0U2)U1)']
+  (Steigung s, Treffer delta_R mit cos^2=1/2 im Fenster) -> Anzahl Faelle: {(-1, ()): 1344}
+  kanonisch (e1,e2,e4): psi(delta_R) = 120.0000 - delta_R (mod 180)
+  kanonisch direkt (Raster 0.01 + Bisektion): delta_R mit cos^2 = 1/2: []
+  alle 1344 direkt (Raster 1 deg, Bisektion): Trefferlisten -> Anzahl: {(): 1344}
+    delta_R = +15 deg: Wort ((U0U2)U1), psi = 105.0000, cos^2 = 0.066987, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = +30 deg: Wort ((U0U2)U1), psi = 90.0000, cos^2 = 0.000000, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = +45 deg: Wort ((U0U2)U1), psi = 75.0000, cos^2 = 0.066987, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    Raster 1 deg kanonisch: min |cos^2-1/2| = 0.2650 bei delta_R = +59
+
+--- Welt sign(c) = -1, delta_R in (-60,0) deg ---
+  Ordnung ueber Fenster (Raster 0.1): [(0, 2, 1)] -> Woerter ['((U0U2)U1)']
+  (Steigung s, Treffer delta_R mit cos^2=1/2 im Fenster) -> Anzahl Faelle: {(-1, (np.float64(-15.0),)): 1344}
+  kanonisch (e1,e2,e4): psi(delta_R) = 120.0000 - delta_R (mod 180)
+  kanonisch direkt (Raster 0.01 + Bisektion): delta_R mit cos^2 = 1/2: [-15.0]
+  alle 1344 direkt (Raster 1 deg, Bisektion): Trefferlisten -> Anzahl: {(-15.0,): 1344}
+    delta_R = -45 deg: Wort ((U0U2)U1), psi = 165.0000, cos^2 = 0.933013, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = -30 deg: Wort ((U0U2)U1), psi = 150.0000, cos^2 = 0.750000, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    delta_R = -15 deg: Wort ((U0U2)U1), psi = 135.0000, cos^2 = 0.500000, |Kern| = 1.00000, Rest ausserhalb Kern 0.0e+00
+    Raster 1 deg kanonisch: min |cos^2-1/2| = 0.0000 bei delta_R = -15
+
+==============================================================================================================
+T2  Lesart bezueglich I: delta_I = sign(c) delta_R
+==============================================================================================================
+  Tabelle (sign(c), delta_R-Fenster) -> sign(delta_I), Woerter, kanonische Treffer in delta_R und in delta_I = sign(c) delta_R, psi-Gesetz:
+   c=+1 (0,60)  : sign(delta_I)=+1, Wort ['((U0U1)U2)'], Treffer delta_R [15.0], delta_I [15.0], Gesetz (s,psi0) (-1, np.float64(60.00000000000001))
+   c=+1 (-60,0) : sign(delta_I)=-1, Wort ['((U0U1)U2)'], Treffer delta_R [], delta_I [], Gesetz (s,psi0) (-1, np.float64(60.000000000000014))
+   c=-1 (0,60)  : sign(delta_I)=-1, Wort ['((U0U2)U1)'], Treffer delta_R [], delta_I [], Gesetz (s,psi0) (-1, np.float64(120.0))
+   c=-1 (-60,0) : sign(delta_I)=+1, Wort ['((U0U2)U1)'], Treffer delta_R [-15.0], delta_I [15.0], Gesetz (s,psi0) (-1, np.float64(119.99999999999997))
+  sign(delta_I)=+1: Welten (1, '(0,60)') und (-1, '(-60,0)'): Woerter gleich bis auf Umbenennung k->-k? [(0, 1, 2)] vs [(0, 2, 1)]; Treffer in delta_I: [15.0] vs [15.0]; Fallverteilung ueber 1344: {(-1, (np.float64(15.0),)): 1344} vs {(-1, (np.float64(-15.0),)): 1344}
+  sign(delta_I)=-1: Welten (1, '(-60,0)') und (-1, '(0,60)'): Woerter gleich bis auf Umbenennung k->-k? [(0, 1, 2)] vs [(0, 2, 1)]; Treffer in delta_I: [] vs []; Fallverteilung ueber 1344: {(-1, ()): 1344} vs {(-1, ()): 1344}
+
+  Vergleich der beiden Welten mit gleichem sign(delta_I), cos^2(|delta_I|) gleich? (max. Abweichung ueber alle 1344 Faelle, delta_I-Raster 1 deg; kernang-Winkel psi mod 180 verglichen bis auf Vorzeichen):
+   sign(delta_I)=+1, Welten [(1, '(0,60)'), (-1, '(-60,0)')]: max |dcos^2| = 7.772e-16, max |psi1 - psi2| = 8.600e+01 deg, max |psi1 + psi2| (mod 180) = 5.684e-14 deg
+   sign(delta_I)=-1, Welten [(1, '(-60,0)'), (-1, '(0,60)')]: max |dcos^2| = 5.551e-16, max |psi1 - psi2| = 5.800e+01 deg, max |psi1 + psi2| (mod 180) = 5.684e-14 deg
+
+  Symmetrie (c, delta, t=(n0,n1,n2)) -> (-c, -delta, t'=(n0,n2,n1)) (k -> -k): cos^2, psi, |Kern|, Wort-Ordnung (ueber alle 1344 Faelle, delta_R = +-1..59 Schritt 2):
+   161280 Vergleiche: Ordnung (nach Umbenennung k->-k) identisch: True; max |dcos^2| = 9.992e-16; max ||Kern| diff| = 3.331e-16; max Rest-Diff = 0.000e+00
+   max |psi1 - psi2| (mod 180) = 9.000e+01 deg; max |psi1 + psi2| (mod 180) = 5.684e-14 deg
+   Gegenprobe ohne Umbenennung t' = t: max |dcos^2| zwischen (c,delta) und (-c,-delta) = 9.992e-16
+  Kanonischer Fall, cos^2(delta_R) fuer (c,delta) und (-c,-delta) mit t'=(e1,e4,e2):
+    delta_R=-45, c=+1: cos^2 = 0.066987 psi = 105.0000;  (-c, -delta, t'): cos^2 = 0.066987 psi = 75.0000;  (-c, -delta, t) : cos^2 = 0.066987 psi = 75.0000
+    delta_R=-30, c=+1: cos^2 = 0.000000 psi = 90.0000;  (-c, -delta, t'): cos^2 = 0.000000 psi = 90.0000;  (-c, -delta, t) : cos^2 = 0.000000 psi = 90.0000
+    delta_R=-15, c=+1: cos^2 = 0.066987 psi = 75.0000;  (-c, -delta, t'): cos^2 = 0.066987 psi = 105.0000;  (-c, -delta, t) : cos^2 = 0.066987 psi = 105.0000
+    delta_R=+15, c=+1: cos^2 = 0.500000 psi = 45.0000;  (-c, -delta, t'): cos^2 = 0.500000 psi = 135.0000;  (-c, -delta, t) : cos^2 = 0.500000 psi = 135.0000
+    delta_R=+30, c=+1: cos^2 = 0.750000 psi = 30.0000;  (-c, -delta, t'): cos^2 = 0.750000 psi = 150.0000;  (-c, -delta, t) : cos^2 = 0.750000 psi = 150.0000
+    delta_R=+45, c=+1: cos^2 = 0.933013 psi = 15.0000;  (-c, -delta, t'): cos^2 = 0.933013 psi = 165.0000;  (-c, -delta, t) : cos^2 = 0.933013 psi = 165.0000
+
+Ende k656 (T3 siehe Anhang grep).

@@ -1,0 +1,21 @@
+Ausgabe des Wolfram-Evaluators (wörtlich, "During evaluation"-Präfixe entfernt; Rückgabewert Null; Warnungen: Symbol::undefined2 (globale Symbole E8, Lm, Rm, Gm, U, W), General::messages)
+Kontrolle G^2-Spektrum: {-1/4, -9/4}   (2D-Ausgabe: "{-, -}" mit 1 und 9 über 4)
+sign(c) = 1
+  Feld U0: dtheta/dt = -(1/2)  (Rest ausserhalb Span: 0)
+  Feld U1: dtheta/dt = -(1/2)  (Rest ausserhalb Span: 0)
+  Feld U2: dtheta/dt = -(1/2)  (Rest ausserhalb Span: 0)
+  cG U_0 + (1/2) I U_0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}  (I = sign(c) R(e8); lam = -1/2 = -H)
+  Ankunftsreihenfolge am Bezugswinkel 0 (delta = Pi/12): {1, 2, 0} ; zyklisch ab U0: {0, 1, 2}
+  Wort ((U0U1)U2): Kern (x1, x8) von n3.W = {(Cos[delta] + Sqrt[3] Sin[delta])/2, (Sqrt[3] Cos[delta] - Sin[delta])/2}; Rest ausserhalb Kern: 0
+  Kern bei delta=Pi/12: {1/Sqrt[2], 1/Sqrt[2]} ; cos^2 psi = 1/2; allgemein cos^2 psi = (Cos[delta] + Sqrt[3] Sin[delta])^2/4
+  Loesungen cos^2 psi = 1/2 in delta in (0,Pi/3): delta == Pi/12
+sign(c) = -1
+  Feld U0: dtheta/dt = 1/2  (Rest ausserhalb Span: 0)
+  Feld U1: dtheta/dt = 1/2  (Rest ausserhalb Span: 0)
+  Feld U2: dtheta/dt = 1/2  (Rest ausserhalb Span: 0)
+  cG U_0 + (1/2) I U_0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}  (I = sign(c) R(e8); lam = -1/2 = -H)
+  Ankunftsreihenfolge am Bezugswinkel 0 (delta = Pi/12): {0, 2, 1} ; zyklisch ab U0: {0, 2, 1}
+  Wort ((U0U2)U1): Kern (x1, x8) von n3.W = {(-Cos[delta] + Sqrt[3] Sin[delta])/2, (Sqrt[3] Cos[delta] + Sin[delta])/2}; Rest ausserhalb Kern: 0
+  Kern bei delta=Pi/12: {-(1/2)(-1 + Sqrt[3])/Sqrt[2], (1 + Sqrt[3])/(2 Sqrt[2])} ; cos^2 psi = (2 - Sqrt[3])/4; allgemein cos^2 psi = (Cos[delta] - Sqrt[3] Sin[delta])^2/4
+  Loesungen cos^2 psi = 1/2 in delta in (0,Pi/3): False
+Ende k655b.

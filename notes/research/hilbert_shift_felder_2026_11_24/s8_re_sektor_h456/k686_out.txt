@@ -1,0 +1,163 @@
+======================================================================================================================================================
+H456 (k686)  Legt der Bestand die S8-Lesart und die Kopien-Zaehlung im Re-Sektor fest?  Teile A-D gemaess Vorab_H456.md (ohne Urteil)
+======================================================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad; Re-Feldphase delta0 = pi/12 (Strom-Phase 2 delta0 = 30 Grad = Re-Baum pi/6), Richtungen tN = (e1,e2,e4), s_Re = +-1, Reihenfolge g/g^-1, j = 0,1,2 (12 Konfigurationen, j = -t fuer Reihenfolge g); eine Einheit I = Imat60 fuer Ablesung und Operator.
+Konfigurationen (s_Re, Reihenfolge, j) -> Loesungen x des Spektrums (6 je Konfiguration): {(1, 'g', 0): 6, (1, 'g', 1): 6, (1, 'g', 2): 6, (1, 'g^-1', 0): 6, (1, 'g^-1', 1): 6, (1, 'g^-1', 2): 6, (-1, 'g', 0): 6, (-1, 'g', 1): 6, (-1, 'g', 2): 6, (-1, 'g^-1', 0): 6, (-1, 'g^-1', 1): 6, (-1, 'g^-1', 2): 6}
+
+======================================================================================================================================================
+A  S8-Vorzeichen im Re-Sektor: dieselbe Regel mit einem i (S8 + S6 + H325-Ablesung)  (K1)
+======================================================================================================================================================
+A0  Im-Referenz (H430, c > 0, delta_R = +15 Grad, I = R(e8)): die Regel und ihr Wert
+    Kopien-Phasen theta_k bezueglich I [Grad]: [345. 105. 225.]  (= -15, 105, 225); Ablesung der Kopie 0 = -15.000 Grad (Vorzeichen -); amp = [ 2.36603  0.63397 -0.     ]; Rang (0 = leichteste) je Kopie: [2, 1, 0]
+    Spiegelwelt c < 0 (delta_R = -15): Ablesung der Kopie 0 bezueglich I = +15.000; bezueglich der Zeit-Einheit sign(c) I = -15.000 Grad: gleiche Zahl -15 in beiden Welten (H427 T1) -> 'S8 = -1' ist ein Wert BEZUEGLICH der Zeit-Einheit.
+    Spektrum-Loesungen x (6), Gewicht eF des leichtesten Eigenvektors auf F, Kopie auf F, deren Rang, S8a (Vorzeichen x = Vorzeichen Ablesung Kopie 0), Zweig:
+      x =   15.0: eF = 0.000, c_F = 0, Rang schwerste , Zweig -, sign x = +, S8a erfuellt: False
+      x =  105.0: eF = 0.000, c_F = 1, Rang mittlere  , Zweig +, sign x = +, S8a erfuellt: False
+      x =  135.0: eF = 1.000, c_F = 2, Rang leichteste, Zweig -, sign x = +, S8a erfuellt: False
+      x =  225.0: eF = 1.000, c_F = 2, Rang leichteste, Zweig +, sign x = -, S8a erfuellt: True
+      x =  255.0: eF = 0.000, c_F = 1, Rang mittlere  , Zweig -, sign x = -, S8a erfuellt: True
+      x =  345.0: eF = 0.000, c_F = 0, Rang schwerste , Zweig +, sign x = -, S8a erfuellt: True
+    Auswahl (leichtester Eigenvektor auf F, S8a): x = [225.0] (H430: d = 225), Kopie [2], Zweig ['+']; mit S8c (Wert -1) dieselbe Auswahl: [225.0].
+    Lesart: Im ist S8 eine Beziehung (sign x = Vorzeichen der Ablesung); S8-Im (fest -1) und S8a fallen im Im-Sektor zusammen, weil die Ablesung -15 Grad ist. Welche der beiden im Re-Sektor mitkommt, ist die Frage.
+
+A1  Re: Ablesung der Kopie 0 bezueglich DERSELBEN Einheit I (S6: s_Re = +1 entspricht +G; s_Re = -1 zur Vollstaendigkeit); zwei Objekte: Strom-Kopie K_0 (Masse tragend, N2) und Feld W_0 (H325 Teil C):
+    s_Re | Reihenfolge | j | t | Ablesung Strom K_0 [Grad] (Vorz.) | Ablesung Feld W_0 [Grad] (Vorz.) | Kopien-Phasen (Strom)
+    +1   | g           | 0 | 0    |  +30.000 (+)                  |  -15.000 (-)                 | [ 30. 150. 270.]
+    +1   | g           | 1 | 2    | +150.000 (+)                  | +105.000 (+)                 | [150. 270.  30.]
+    +1   | g           | 2 | 1    |  -90.000 (-)                  | -135.000 (-)                 | [270.  30. 150.]
+    +1   | g^-1        | 0 | None |  +30.000 (+)                  |  -15.000 (-)                 | [ 30. 270. 150.]
+    +1   | g^-1        | 1 | None | +150.000 (+)                  | +105.000 (+)                 | [150.  30. 270.]
+    +1   | g^-1        | 2 | None |  -90.000 (-)                  | -135.000 (-)                 | [270. 150.  30.]
+    -1   | g           | 0 | 0    |  -30.000 (-)                  |  +15.000 (+)                 | [330.  90. 210.]
+    -1   | g           | 1 | 2    |  +90.000 (+)                  | +135.000 (+)                 | [ 90. 210. 330.]
+    -1   | g           | 2 | 1    | -150.000 (-)                  | -105.000 (-)                 | [210. 330.  90.]
+    -1   | g^-1        | 0 | None |  -30.000 (-)                  |  +15.000 (+)                 | [330. 210.  90.]
+    -1   | g^-1        | 1 | None |  +90.000 (+)                  | +135.000 (+)                 | [ 90. 330. 210.]
+    -1   | g^-1        | 2 | None | -150.000 (-)                  | -105.000 (-)                 | [210.  90. 330.]
+    Befund A1: Strom-Ablesung = 30 + 120 (pos + j) bei s_Re = +1 (Strom-Phase = -(Summe der Feldphasen) = +2 delta0 + ...), Feld-Ablesung = -15 + 120 (pos + j); beide Objekte tragen in der Klasse j VERSCHIEDENE Vorzeichen:
+      s_Re = +1, g   : Vorzeichen Strom (j = 0,1,2) = ['+', '+', '-'], Feld = ['-', '+', '-']
+      s_Re = +1, g^-1: Vorzeichen Strom (j = 0,1,2) = ['+', '+', '-'], Feld = ['-', '+', '-']
+      s_Re = -1, g   : Vorzeichen Strom (j = 0,1,2) = ['-', '+', '-'], Feld = ['+', '+', '-']
+      s_Re = -1, g^-1: Vorzeichen Strom (j = 0,1,2) = ['-', '+', '-'], Feld = ['+', '+', '-']
+    -> 'Ablesung negativ' (der Wert, den S8c als Zahl fest setzt) gilt fuer Strom nur in j = 2, fuer Feld in j = 0 und 2 (s_Re = +1, Reihenfolge g).
+
+A2  Vergleich der Lesarten als Mengen von Loesungszeilen (s_Re = +1, Reihenfolge g, 3 j x 6 x = 18 Zeilen; Teilmengen: leichteste auf F'):
+    S8a-Strom           :  9 von 18 Zeilen; leichteste auf F': 3 von 6; (j, x): [(0, 150.0), (1, 150.0), (2, 210.0)]
+    S8a-Feld            :  9 von 18 Zeilen; leichteste auf F': 3 von 6; (j, x): [(0, 210.0), (1, 150.0), (2, 210.0)]
+    S8b (x=+theta_cF)   :  9 von 18 Zeilen; leichteste auf F': 3 von 6; (j, x): [(0, 150.0), (1, 150.0), (2, 150.0)]
+    S8c (S8-Im, -1)     :  9 von 18 Zeilen; leichteste auf F': 3 von 6; (j, x): [(0, 210.0), (1, 210.0), (2, 210.0)]
+    Paarvergleich (alle 18 Zeilen | nur leichteste auf F'):  gleich?  Teilmenge?
+      S8a-Strom            vs S8a-Feld            : gleich False | False;  S8a-Strom in S8a-Feld: False | False;  S8a-Feld in S8a-Strom: False | False
+      S8a-Strom            vs S8b (x=+theta_cF)   : gleich False | False;  S8a-Strom in S8b (x=+theta_cF): False | False;  S8b (x=+theta_cF) in S8a-Strom: False | False
+      S8a-Strom            vs S8c (S8-Im, -1)     : gleich False | False;  S8a-Strom in S8c (S8-Im, -1): False | False;  S8c (S8-Im, -1) in S8a-Strom: False | False
+      S8a-Feld             vs S8b (x=+theta_cF)   : gleich False | False;  S8a-Feld in S8b (x=+theta_cF): False | False;  S8b (x=+theta_cF) in S8a-Feld: False | False
+      S8a-Feld             vs S8c (S8-Im, -1)     : gleich False | False;  S8a-Feld in S8c (S8-Im, -1): False | False;  S8c (S8-Im, -1) in S8a-Feld: False | False
+      S8b (x=+theta_cF)    vs S8c (S8-Im, -1)     : gleich False | False;  S8b (x=+theta_cF) in S8c (S8-Im, -1): False | False;  S8c (S8-Im, -1) in S8b (x=+theta_cF): False | False
+    Eindeutigkeit des x je Klasse j (leichteste auf F', Reihenfolge g, s_Re = +1): Anzahl x je (Form, j):
+      S8a-Strom           : {0: [150.0], 1: [150.0], 2: [210.0]}
+      S8a-Feld            : {0: [210.0], 1: [150.0], 2: [210.0]}
+      S8b (x=+theta_cF)   : {0: [150.0], 1: [150.0], 2: [150.0]}
+      S8c (S8-Im, -1)     : {0: [210.0], 1: [210.0], 2: [210.0]}
+
+A3  Welche Klassen j (t = -j) lassen die Re-Regeln zu, je S8-Form und Zaehlregel (s_Re = +1, Reihenfolge g); zweite Zeile je Form: nur Zweig '+' (wie im Im-Sektor):
+    S8a-Strom           : Rang (: j [0, 1, 2] (Zweig +: [0, 1]) | Index : j [0, 1, 2] (Zweig +: [1]) | ohne Z: j [0, 1, 2] (Zweig +: [0, 1, 2])
+    S8a-Feld            : Rang (: j [0, 1, 2] (Zweig +: [1]) | Index : j [0, 1, 2] (Zweig +: [0, 1]) | ohne Z: j [0, 1, 2] (Zweig +: [0, 1, 2])
+    S8b (x=+theta_cF)   : Rang (: j [0, 1, 2] (Zweig +: [0, 1, 2]) | Index : j [0, 1, 2] (Zweig +: [0, 1, 2]) | ohne Z: j [0, 1, 2] (Zweig +: [0, 1, 2])
+    S8c (S8-Im, -1)     : Rang (: j [0, 1, 2] (Zweig +: []) | Index : j [0, 1, 2] (Zweig +: [0]) | ohne Z: j [0, 1, 2] (Zweig +: [0, 1, 2])
+    Zweig je Klasse j bei leichtester auf F' und S8a-Strom (x = +-150 Grad; Zweig + heisst x = +theta_cF):
+      j = 0 (t = 0): c_F = 1, x = 150, Zweig +
+      j = 1 (t = 2): c_F = 0, x = 150, Zweig +
+      j = 2 (t = 1): c_F = 2, x = 210, Zweig -
+
+======================================================================================================================================================
+B  Zaehlregel: H174/H300 lesen im Im-Sektor nach Rang oder nach Index?  Uebertragung mit der Massenordnung aus H357  (K2)
+======================================================================================================================================================
+B0  Wortlaut im Bestand: H174: 'Zweig mit dem Elektron auf dem T-Eigenwert 1'; H300 T2: 'Das Elektron sitzt auf der g-festen Richtung (n0 + n1 + n2)/sqrt3'; H430 T1: 'Elektron auf der g-festen Richtung (H174, H300) laesst davon nur +-(delta_R + 120) zu'; k660 analyse(): Elektron = Eigenvektor zum kleinsten |Eigenwert| (np.argsort(abs(w)), o[0]); sel_im verlangt eF = 1 fuer genau diesen Vektor.
+    -> Die Regel ist eine Rang-Aussage (Elektron = leichteste Generation); ein Kopien-Index kommt in H174/H300/H430 als Bedingung nicht vor.
+B1  Im-Sektor, exakt an der Kette: fuer alle 6 Spektrum-Loesungen: liegt der leichteste Eigenvektor auf F (eF = 1), welche Kopie (Index), welcher Rang:
+      eF = 1 bei x = [135.0, 225.0]: Kopie-Index [2, 2], Rang ['leichteste', 'leichteste']; eF < 1 bei x = [15.0, 105.0, 255.0, 345.0] (dort liegt eine andere Kopie auf F: Index [0, 1, 1, 0]).
+      Menge {x : leichtester auf F} = Menge {x : Kopie 2 auf F}: True  -> im Im-Sektor sind Rang- und Index-Lesart nicht unterscheidbar.
+    Grund: Kopien-Index ist im Im-Sektor die Reihenfolge der Ankunft (U_0 schwerste, dann im Umlaufsinn, H425/H426): Index 2 = leichteste ist Folge der Kette, kein eigenes Postulat.  Im Re-Sektor gibt es keine solche Kette; der Index folgt aus pos + j:
+B2  Re: welche Kopie ist die schwerste/leichteste je Klasse j (s_Re = +1, Reihenfolge g), und ob Index- und Rang-Lesart zusammenfallen:
+      j = 0 (t = 0): Strom-Phasen [ 30. 150. 270.], amp [ 2.2247 -0.2247  1.    ], Rang je Kopie [2, 0, 1]: schwerste = Kopie 0, leichteste = Kopie 1; 'leichteste = Kopie 2' (Index-Lesart faellt mit Rang zusammen): False
+      j = 1 (t = 2): Strom-Phasen [150. 270.  30.], amp [-0.2247  1.      2.2247], Rang je Kopie [0, 1, 2]: schwerste = Kopie 2, leichteste = Kopie 0; 'leichteste = Kopie 2' (Index-Lesart faellt mit Rang zusammen): False
+      j = 2 (t = 1): Strom-Phasen [270.  30. 150.], amp [ 1.      2.2247 -0.2247], Rang je Kopie [1, 2, 0]: schwerste = Kopie 1, leichteste = Kopie 2; 'leichteste = Kopie 2' (Index-Lesart faellt mit Rang zusammen): True
+    Index- und Rang-Lesart fallen im Re-Sektor nur in j = 2 (t = 1) zusammen; sonst sind sie verschiedene Aussagen.  (Im Im-Sektor: schwerste = Kopie 0, leichteste = Kopie 2.)
+B3  Massenordnung im Re-Sektor (H357-Aussage): die Rang-Regel braucht eine eindeutige leichteste Re-Generation.  Betrag amp_k = |1 + sqrt2 cos(theta_k)|, m_k ~ amp_k^2 an den Punkten Re-Baum pi/6 und pi/6 +- phi (Brannen-Phase der Strom-Kopien), sowie Im-Baum:
+      Re-Baum 30        : |amp| sortiert [0.2247 1.     2.2247], m ~ [0.0505 1.     4.9495]; kleinster Abstand der m: 0.9495; leichteste eindeutig: True; Delta m_21/Delta m_31 = 0.1938
+      Re 30 - phi       : |amp| sortiert [0.1958 0.944  2.2518], m ~ [0.0383 0.8912 5.0704]; kleinster Abstand der m: 0.8529; leichteste eindeutig: True; Delta m_21/Delta m_31 = 0.1695
+      Re 30 + phi       : |amp| sortiert [0.2518 1.056  2.1958], m ~ [0.0634 1.115  4.8216]; kleinster Abstand der m: 1.0517; leichteste eindeutig: True; Delta m_21/Delta m_31 = 0.2210
+      Im-Baum -15 (15)  : |amp| sortiert [0.    0.634 2.366], m ~ [0.     0.4019 5.5981]; kleinster Abstand der m: 0.4019; leichteste eindeutig: True; Delta m_21/Delta m_31 = 0.0718
+      Im 15 + phi       : |amp| sortiert [0.0388 0.6883 2.3505], m ~ [0.0015 0.4738 5.5247]; kleinster Abstand der m: 0.4723; leichteste eindeutig: True; Delta m_21/Delta m_31 = 0.0855
+    H357 (Ergebnis, nicht neu gerechnet): die normale Ordnung (enges Paar leicht, schwerste einzeln) gilt an allen vier Punkten pi/6 +- phi, pi/12 +- phi; die Grenzen der invertierten Fenster liegen >= 10,2 phi entfernt (K1 von H357: Grenze >= 3 phi).  Die Zahlen oben zeigen dasselbe fuer die Kopien-Beträge: die leichteste Re-Kopie ist ueberall eindeutig.
+B4  Was NICHT im Bestand steht: H174/H300 sprechen vom geladenen Lepton (Im-Sektor).  'Die leichteste Re-Generation (nu_1, normale Ordnung H357) liegt auf der g-festen Richtung F'' ist die Uebertragung der Rang-Regel auf den Re-Sektor (Analogie); dass die LEICHTESTE und nicht eine andere Re-Generation auf F' liegt, folgt aus H174/H357 nicht (H453: 'welche Re-Generation auf F' liegt, steht nicht im Bestand').  Die Uebertragung ist hier benannt (N-Rang), nicht hergeleitet.
+    Prueffrage: Wie viele der drei Re-Kopien koennten auf F' liegen (Spektrum + F'-Eigenvektor): alle drei (je zwei x = +-theta_c, 6 Loesungen je Konfiguration, Rest < 1e-15) -> die Regel waehlt, sie folgt nicht aus dem Spektrum: True
+
+======================================================================================================================================================
+C  Zulaessige t unter A + B, OHNE Z01, ohne Datenfenster und ohne s_b; dann Pruefgleichung, Bahn, S3
+======================================================================================================================================================
+C0  Zulaessige t (= -j mod 3, Reihenfolge g, s_Re = +1) je (S8-Form, Zaehlregel):
+    S8-Form              | Zaehlregel               | alle Zweige: j -> t       | nur Zweig '+': j -> t
+    S8a-Strom            | Rang (leichteste auf F') | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1]     -> t [0, 2]
+    S8a-Strom            | Index (c_F = 2)          | [0, 1, 2]  -> t [0, 1, 2]  | [1]        -> t [2]
+    S8a-Strom            | ohne Zaehlregel          | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1, 2]  -> t [0, 1, 2]
+    S8a-Feld             | Rang (leichteste auf F') | [0, 1, 2]  -> t [0, 1, 2]  | [1]        -> t [2]
+    S8a-Feld             | Index (c_F = 2)          | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1]     -> t [0, 2]
+    S8a-Feld             | ohne Zaehlregel          | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1, 2]  -> t [0, 1, 2]
+    S8b (x=+theta_cF)    | Rang (leichteste auf F') | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1, 2]  -> t [0, 1, 2]
+    S8b (x=+theta_cF)    | Index (c_F = 2)          | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1, 2]  -> t [0, 1, 2]
+    S8b (x=+theta_cF)    | ohne Zaehlregel          | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1, 2]  -> t [0, 1, 2]
+    S8c (S8-Im, -1)      | Rang (leichteste auf F') | [0, 1, 2]  -> t [0, 1, 2]  | []         -> t []
+    S8c (S8-Im, -1)      | Index (c_F = 2)          | [0, 1, 2]  -> t [0, 1, 2]  | [0]        -> t [0]
+    S8c (S8-Im, -1)      | ohne Zaehlregel          | [0, 1, 2]  -> t [0, 1, 2]  | [0, 1, 2]  -> t [0, 1, 2]
+    Kern: S8a (Beziehung) waehlt je Klasse j den ZWEIG, nicht die Klasse: bei leichtester auf F' ist S8a-Strom in jeder Klasse j mit genau einem x erfuellbar (j = 0, 1: Zweig +; j = 2: Zweig -); die Einschraenkung auf j in {0, 1} entsteht erst mit 'Zweig +' (x = +theta_cF = S8b, delta_e = delta_I).
+    Zusatz zum Zweig: Im Im-Sektor folgt der Zweig '+' aus S8a (x = 135 widerspricht der Ablesung -15); im Re-Sektor folgt aus S8a der Zweig '+' nur in j = 0, 1.  Die Forderung 'Zweig +' (S8b) als eigene Aussage ist die ℂ-Linearitaet 'Brannen-Phase = Feldphase der Elektron-Kopie' (H325-Nachtrag) und gilt fuer jedes j.
+C1  Kandidatenmengen (j -> t = -j mod 3), s_Re = +1, Reihenfolge g:
+    Rang + S8a-Strom (nur Zweig +, wie H455)                : j [0, 1]     -> t [0, 2]
+    Rang + S8a-Strom (alle Zweige, S8 waehlt den Zweig)     : j [0, 1, 2]  -> t [0, 1, 2]
+    Rang + S8a-Feld                                         : j [0, 1, 2]  -> t [0, 1, 2]
+    Rang + S8b                                              : j [0, 1, 2]  -> t [0, 1, 2]
+    Rang + S8c (S8-Im)                                      : j [0, 1, 2]  -> t [0, 1, 2]
+    Index + S8a-Strom                                       : j [0, 1, 2]  -> t [0, 1, 2]
+    Index + S8a-Feld                                        : j [0, 1, 2]  -> t [0, 1, 2]
+    Index + S8b                                             : j [0, 1, 2]  -> t [0, 1, 2]
+    Index + S8c (S8-Im)                                     : j [0, 1, 2]  -> t [0, 1, 2]
+C1b Zweig '+' und einheitlicher Brannen-Versatz (b_k - k = const, T <-> g als gleichmaessige Verschiebung): Zweig '+' <=> einheitlich? (alle 18 Zeilen s_Re = +1, Reihenfolge g; Brannen-Index b_k aus amp_k = 1 + sqrt2 cos(x + 120 b_k)):
+    Zweig '+' genau dann einheitlicher Versatz: True (in 18 von 18 Zeilen).  Die Bahn (C_tau(x - 120) = C_g(x)) gilt fuer beide Zweige (k683 B2, Rest 1e-16): sie schliesst Zweig '-' nicht aus.
+    s_Re = -1 (Spiegel, S6 mit -G): (Rang, S8a-Strom) j [0, 1, 2] (Zweig +: [0, 2]); s_Re = +1: j [0, 1, 2] (Zweig +: [0, 1])
+    s_Re = -1 (Spiegel, S6 mit -G): (Rang, S8a-Feld) j [0, 1, 2] (Zweig +: [2]); s_Re = +1: j [0, 1, 2] (Zweig +: [1])
+C2  Unterscheiden Pruefgleichung (H449/H452), Bahn (H430) oder S3 die Klassen j (s_Re = +1, Reihenfolge g)?
+    j | t | Pruefgleichung Rest x = 0 | Rest x = phi | Bahn tau^k K_0 = K_k (Rest) | Strom-Betraege |amp| sortiert x = 0 | x = phi
+    0 | 0 | 1.36e-15 | 0.118453 | 2.7e-16 | [0.2247 1.     2.2247] | [0.1958 0.944  2.2518]
+    1 | 2 | 1.27e-15 | 0.118453 | 6.7e-16 | [0.2247 1.     2.2247] | [0.1958 0.944  2.2518]
+    2 | 1 | 2.00e-15 | 0.118453 | 6.7e-16 | [0.2247 1.     2.2247] | [0.1958 0.944  2.2518]
+    Reihenfolge g^-1: Bahn-Rest [1.5   1.5   1.732] (nein, H430 'T <-> g^-1 nein', H454); g^-1 ist damit ausgeschlossen (eps = -1).
+    Pruefgleichung, Bahn und die Massen-Betraege (S3: Baeume pi/6, pi/12 mit Versatz) sind in j gleich oder permutiert: sie sehen nur die Menge der drei Kopien, nicht, welche Generation welche Kopie traegt (H453: 'Klasse j geht in keine Regel ein').
+    H449/H452-Restwert 0,118453 = |cos 6 delta(phi)| ist fuer alle j gleich: True
+C3  Nur zur Einordnung (NICHT zur Auswahl benutzt): Lage a(phi), Z01 und s_b der in C0 uebrig bleibenden t aus der Tabelle TABA (k683):
+    t = 0: j_eff = 0, a(phi) =   -31.1338, Z01 exakt True, s_b +1 (Basis)
+    t = 1: j_eff = 2, a(phi) =  -151.1338, Z01 exakt False, s_b -1 (passt(0,01))
+    t = 2: j_eff = 1, a(phi) =   +88.8662, Z01 exakt False, s_b keiner
+
+======================================================================================================================================================
+D  Kontrolle: H455-Tabelle (Index/Rang x S8-Im/S8-R, Zweig +) reproduzieren
+======================================================================================================================================================
+    Lesart der Uebertragung (Wahl, S8) | H455 (k685 TSET) | k686 (Zweig +, Strom-Ablesung)
+    Index | S8-Im  | t [0] | t [0]  gleich: True
+    Index | S8-R   | t [2] | t [2]  gleich: True
+    Rang  | S8-Im  | t [] | t []  gleich: True
+    Rang  | S8-R   | t [0, 2] | t [0, 2]  gleich: True
+    H455-Tabelle reproduziert: True  (Index + S8-Im: t = 0; Index + S8-R: t = 2; Rang + S8-R: t in {0, 2}; Rang + S8-Im: keine Klasse)
+    H453 Ca (Index, Zweig +): S8-Im j = [0], S8-R j = [1]: gleich True
+    Neu gegenueber H455: ohne die Beschraenkung 'Zweig +' lassen auch (Rang, S8-Im) und (Rang, S8a) jede Klasse zu; die H455-Zeile 'Rang, S8-Im: keine Klasse' gilt nur im Zweig +.
+
+======================================================================================================================================================
+Kriterien (Zahlen; das Urteil steht in Ergebnis_H456.md)
+======================================================================================================================================================
+K1  S8-Lesart im Re-Sektor: Im ist S8a eine Beziehung (sign x = Ablesung Kopie 0 bezueglich I); mit einer Einheit I gibt dieselbe Regel im Re-Sektor S8a-Strom (Masse tragende Kopie) bzw. S8a-Feld (H325-Objekt). Gleichheit der Zeilenmengen (leichteste auf F'): Strom = S8-Im: False; Feld = S8-Im: False; Feld = Strom: False.
+    j-Mengen (Rang, alle Zweige): Strom [0, 1, 2], Feld [0, 1, 2], S8-Im [0, 1, 2]; nur Zweig +: Strom [0, 1], Feld [1], S8-Im [].
+K2  Zaehlregel: Im Rang (wortlich, k660 analyse) = Index (Kette); Re: Rang-Lesart ist die wortliche, Index ist keine Bestandsregel; H357 liefert eine eindeutige leichteste Re-Kopie; die Uebertragung auf den Re-Sektor (leichteste auf F') ist Analogie (N-Rang).
+K3  Eindeutiges t unter (A + B): (Rang, S8a-Strom, alle Zweige): t in [0, 1, 2]; mit Zweig +: t in [0, 2]; Pruefgleichung, Bahn, S3 unterscheiden die Klassen nicht (C2).
+K4  Das eindeutige t ist t = 0: es gibt kein eindeutiges t; t = 0 ist in jeder Lesart enthalten, die den Zweig + zulaesst und die leichteste auf F' legt (j = 0), aber t = 2 (j = 1) ebenso.
+
+Ende k686.

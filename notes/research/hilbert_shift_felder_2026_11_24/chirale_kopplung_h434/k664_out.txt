@@ -1,0 +1,232 @@
+================================================================================================================================
+H434 (k664)  Chirale Kopplung der Sektoren durch G: T1-T4 gemaess Vorab_H434.md (ohne Urteil)
+================================================================================================================================
+S8 (k659): c>0: (s, sign delta_e) = (-1, -1); c<0: (1, 1); x = phi = 0.0395773407 rad = 2.26761 Grad; Z01 = -31.13381; 180 - Z01 = 211.13381
+Kontrolle: Basis passt True (sin dCP -0.97989), B2 passt True (sin dCP +0.97989), gleiche Winkel True
+Aufbau: Re-Felder U_m = u(2 pi (pos(m)+j)/3 - sRe*dc, n_m), m = 0,1,2 (Kopien n_m = e1, e2, e4), 16-dim reell; dc = (pi/6 - x)/2 (kappa = 1, Z01-Lesart) bzw. pi/6 - x (kappa = 2, Fluss-literal).
+Lage a = lage_of(Kantenstrom(x) - Kantenstrom(0)) wie k663; 'Flussrichtung Im' waehlt nur die S8-Paarung (c>0 / c<0) und das Vorzeichen c in sin dCP (Annahme).
+
+================================================================================================================================
+T1  Volle Tabelle: Flussrichtung Re, Flussrichtung Im, Reihenfolge (g, g^-1), j = 0,1,2
+================================================================================================================================
+
+--- kappa = 1 (Z01-Lesart, dc = +-(pi/6-x)/2; Basis aus k662/k663 C1) ---
+  sRe | sIm | Reihenf. | j | Lage a [Grad] | Familie (Z01/Partner)      | Ergebnis (s_b: Rolle, sin dCP Zeit-Einheit)
+  +1  | +1  | g        | 0 |    -31.13381  | ['Z01+0']                  | s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+  +1  | +1  | g        | 1 |    +88.86619  | ['Z01+120']                | keins
+  +1  | +1  | g        | 2 |   -151.13381  | ['Z01+240']                | s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+  +1  | -1  | g        | 0 |    -31.13381  | ['Z01+0']                  | s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+  +1  | -1  | g        | 1 |    +88.86619  | ['Z01+120']                | keins
+  +1  | -1  | g        | 2 |   -151.13381  | ['Z01+240']                | s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+  -1  | +1  | g        | 0 |    +91.13381  | ['180-Z01+240']            | keins
+  -1  | +1  | g        | 1 |   -148.86619  | ['180-Z01+0']              | s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+  -1  | +1  | g        | 2 |    -28.86619  | ['180-Z01+120']            | s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+  -1  | -1  | g        | 0 |    +91.13381  | ['180-Z01+240']            | keins
+  -1  | -1  | g        | 1 |   -148.86619  | ['180-Z01+0']              | s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+  -1  | -1  | g        | 2 |    -28.86619  | ['180-Z01+120']            | s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+  +1  | +1  | g^-1     | 0 |    +91.13381  | ['180-Z01+240']            | keins
+  +1  | +1  | g^-1     | 1 |    -28.86619  | ['180-Z01+120']            | s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+  +1  | +1  | g^-1     | 2 |   -148.86619  | ['180-Z01+0']              | s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+  +1  | -1  | g^-1     | 0 |    +91.13381  | ['180-Z01+240']            | keins
+  +1  | -1  | g^-1     | 1 |    -28.86619  | ['180-Z01+120']            | s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+  +1  | -1  | g^-1     | 2 |   -148.86619  | ['180-Z01+0']              | s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+  -1  | +1  | g^-1     | 0 |    -31.13381  | ['Z01+0']                  | s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+  -1  | +1  | g^-1     | 1 |   -151.13381  | ['Z01+240']                | s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+  -1  | +1  | g^-1     | 2 |    +88.86619  | ['Z01+120']                | keins
+  -1  | -1  | g^-1     | 0 |    -31.13381  | ['Z01+0']                  | s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+  -1  | -1  | g^-1     | 1 |   -151.13381  | ['Z01+240']                | s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+  -1  | -1  | g^-1     | 2 |    +88.86619  | ['Z01+120']                | keins
+  Zaehlung kappa = 1: Eintraege Basis 4, Partner 4, passt(0,01) mit anderen Winkeln 8 (von 48 Kombinationen)
+
+--- kappa = 2 (Fluss-literal H432, dc = +-(pi/6-x); nur zur Kontrolle, trifft Z01 nicht) ---
+  sRe | sIm | Reihenf. | j | Lage a [Grad] | Familie (Z01/Partner)      | Ergebnis (s_b: Rolle, sin dCP Zeit-Einheit)
+  +1  | +1  | g        | 0 |     -2.26761  | ['sonst']                  | keins
+  +1  | +1  | g        | 1 |   +117.73239  | ['sonst']                  | keins
+  +1  | +1  | g        | 2 |   -122.26761  | ['sonst']                  | s_b -1: passt(0,01) (sin dCP +0.94508, max.Abw. 0.00849)
+  +1  | -1  | g        | 0 |     -2.26761  | ['sonst']                  | keins
+  +1  | -1  | g        | 1 |   +117.73239  | ['sonst']                  | keins
+  +1  | -1  | g        | 2 |   -122.26761  | ['sonst']                  | s_b -1: passt(0,01) (sin dCP +0.94508, max.Abw. 0.00849)
+  -1  | +1  | g        | 0 |    +62.26761  | ['sonst']                  | keins
+  -1  | +1  | g        | 1 |   -177.73239  | ['sonst']                  | keins
+  -1  | +1  | g        | 2 |    -57.73239  | ['sonst']                  | s_b +1: passt(0,01) (sin dCP -0.94508, max.Abw. 0.00849)
+  -1  | -1  | g        | 0 |    +62.26761  | ['sonst']                  | keins
+  -1  | -1  | g        | 1 |   -177.73239  | ['sonst']                  | keins
+  -1  | -1  | g        | 2 |    -57.73239  | ['sonst']                  | s_b +1: passt(0,01) (sin dCP -0.94508, max.Abw. 0.00849)
+  +1  | +1  | g^-1     | 0 |    +62.26761  | ['sonst']                  | keins
+  +1  | +1  | g^-1     | 1 |    -57.73239  | ['sonst']                  | s_b +1: passt(0,01) (sin dCP -0.94508, max.Abw. 0.00849)
+  +1  | +1  | g^-1     | 2 |   -177.73239  | ['sonst']                  | keins
+  +1  | -1  | g^-1     | 0 |    +62.26761  | ['sonst']                  | keins
+  +1  | -1  | g^-1     | 1 |    -57.73239  | ['sonst']                  | s_b +1: passt(0,01) (sin dCP -0.94508, max.Abw. 0.00849)
+  +1  | -1  | g^-1     | 2 |   -177.73239  | ['sonst']                  | keins
+  -1  | +1  | g^-1     | 0 |     -2.26761  | ['sonst']                  | keins
+  -1  | +1  | g^-1     | 1 |   -122.26761  | ['sonst']                  | s_b -1: passt(0,01) (sin dCP +0.94508, max.Abw. 0.00849)
+  -1  | +1  | g^-1     | 2 |   +117.73239  | ['sonst']                  | keins
+  -1  | -1  | g^-1     | 0 |     -2.26761  | ['sonst']                  | keins
+  -1  | -1  | g^-1     | 1 |   -122.26761  | ['sonst']                  | s_b -1: passt(0,01) (sin dCP +0.94508, max.Abw. 0.00849)
+  -1  | -1  | g^-1     | 2 |   +117.73239  | ['sonst']                  | keins
+  Zaehlung kappa = 2: Eintraege Basis 0, Partner 0, passt(0,01) mit anderen Winkeln 8 (von 48 Kombinationen)
+
+Partner-Eintraege (kappa = 1) im Klartext, alle Realisierungen (Winkel auf 1e-4 gleich k661-Basis, sin dCP gedreht):
+    sRe -1, sIm +1, g, j = 1: a = -148.86619 (['180-Z01+0']), s_b -1, sin dCP +0.97989
+    sRe -1, sIm -1, g, j = 1: a = -148.86619 (['180-Z01+0']), s_b -1, sin dCP +0.97989
+    sRe +1, sIm +1, g^-1, j = 2: a = -148.86619 (['180-Z01+0']), s_b -1, sin dCP +0.97989
+    sRe +1, sIm -1, g^-1, j = 2: a = -148.86619 (['180-Z01+0']), s_b -1, sin dCP +0.97989
+Basis-Eintraege (kappa = 1):
+    sRe +1, sIm +1, g, j = 0: a = -31.13381 (['Z01+0']), s_b +1, sin dCP -0.97989
+    sRe +1, sIm -1, g, j = 0: a = -31.13381 (['Z01+0']), s_b +1, sin dCP -0.97989
+    sRe -1, sIm +1, g^-1, j = 0: a = -31.13381 (['Z01+0']), s_b +1, sin dCP -0.97989
+    sRe -1, sIm -1, g^-1, j = 0: a = -31.13381 (['Z01+0']), s_b +1, sin dCP -0.97989
+Eintraege 'passt(0,01)' mit anderen Winkeln (kappa = 1):
+    sRe +1, sIm +1, g, j = 2: a = -151.13381 (['Z01+240']), s_b -1, sin dCP +0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=+0.98233 dCP=100.79
+    sRe +1, sIm -1, g, j = 2: a = -151.13381 (['Z01+240']), s_b -1, sin dCP +0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=-0.98233 dCP=259.21
+    sRe -1, sIm +1, g, j = 2: a = -28.86619 (['180-Z01+120']), s_b +1, sin dCP -0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=-0.98233 dCP=259.21
+    sRe -1, sIm -1, g, j = 2: a = -28.86619 (['180-Z01+120']), s_b +1, sin dCP -0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=+0.98233 dCP=100.79
+    sRe +1, sIm +1, g^-1, j = 1: a = -28.86619 (['180-Z01+120']), s_b +1, sin dCP -0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=-0.98233 dCP=259.21
+    sRe +1, sIm -1, g^-1, j = 1: a = -28.86619 (['180-Z01+120']), s_b +1, sin dCP -0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=+0.98233 dCP=100.79
+    sRe -1, sIm +1, g^-1, j = 1: a = -151.13381 (['Z01+240']), s_b -1, sin dCP +0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=+0.98233 dCP=100.79
+    sRe -1, sIm -1, g^-1, j = 1: a = -151.13381 (['Z01+240']), s_b -1, sin dCP +0.98233, Winkel: s12=0.30501 s23=0.49438 s13=0.02193 |Ue1|^2=0.67975 sin dCP=-0.98233 dCP=259.21
+
+================================================================================================================================
+T2  Gemeinsame Hand: gleiches Flussvorzeichen beider Sektoren (sRe = sIm), Reihenfolge g (H432), j frei
+================================================================================================================================
+
+  kappa = 1, sRe = sIm = +1, Reihenfolge g (Fluss +G beider Sektoren):
+    j = 0: a =  -31.13381 ['Z01+0']              -> s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+    j = 1: a =  +88.86619 ['Z01+120']            -> keins
+    j = 2: a = -151.13381 ['Z01+240']            -> s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+    Eintraege: 2; davon Basis 1, Partner 0, passt(0,01) andere Winkel 1; verschiedene s_b: [-1, 1]; verschiedene sin-dCP-Vorzeichen: [-1, 1]
+
+  kappa = 1, sRe = sIm = -1, Reihenfolge g (Fluss -G beider Sektoren):
+    j = 0: a =  +91.13381 ['180-Z01+240']        -> keins
+    j = 1: a = -148.86619 ['180-Z01+0']          -> s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+    j = 2: a =  -28.86619 ['180-Z01+120']        -> s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+    Eintraege: 2; davon Basis 0, Partner 1, passt(0,01) andere Winkel 1; verschiedene s_b: [-1, 1]; verschiedene sin-dCP-Vorzeichen: [-1, 1]
+
+  kappa = 2, sRe = sIm = +1, Reihenfolge g (Fluss +G beider Sektoren):
+    j = 0: a =   -2.26761 ['sonst']              -> keins
+    j = 1: a = +117.73239 ['sonst']              -> keins
+    j = 2: a = -122.26761 ['sonst']              -> s_b -1: passt(0,01) (sin dCP +0.94508, max.Abw. 0.00849)
+    Eintraege: 1; davon Basis 0, Partner 0, passt(0,01) andere Winkel 1; verschiedene s_b: [-1]; verschiedene sin-dCP-Vorzeichen: [1]
+
+  kappa = 2, sRe = sIm = -1, Reihenfolge g (Fluss -G beider Sektoren):
+    j = 0: a =  +62.26761 ['sonst']              -> keins
+    j = 1: a = -177.73239 ['sonst']              -> keins
+    j = 2: a =  -57.73239 ['sonst']              -> s_b +1: passt(0,01) (sin dCP -0.94508, max.Abw. 0.00849)
+    Eintraege: 1; davon Basis 0, Partner 0, passt(0,01) andere Winkel 1; verschiedene s_b: [1]; verschiedene sin-dCP-Vorzeichen: [-1]
+
+Erreichbarkeit des Partners (kappa = 1, Winkel exakt gleich Basis, sin dCP gedreht) mit gleicher Hand:
+    sRe = sIm = +1, g: Partner ueber irgendein j: nein
+    sRe = sIm = -1, g: Partner ueber irgendein j: [(1, -1)]
+  Toleranzweite (0,01) statt exakt: Eintraege 'passt(0,01)' mit gedrehtem sin dCP unter gleicher Hand (+,+,g):
+    j = 2, s_b -1: sin dCP +0.98233 (Basis -0.97989); Winkelabweichung von der Basis: s12: +0.00096, s13: +0.00013, s23: -0.00011, Ue1: -0.00103
+Konjugation K (komplexe Konjugation der Felder, k -> -k): Abbildung (sRe, sIm, Reihenf., j) -> (-sRe, -sIm, andere Reihenf., -j mod 3); Kontrolle: K = C = diag(1^8,-1^8) auf den Feldern:
+    C U_m(sRe, order, j) = U_m(-sRe, flip(order), -j) fuer alle 12 Faelle: True
+  K-Bild der Basis- und Partner-Eintraege (kappa = 1):
+    Basis   (sRe +1, sIm +1, g, j 0, s_b +1) --K--> (sRe -1, sIm -1, g^-1, j 0): Lage -31.1338 (gleich: True), Eintraege [(1, 'Basis')]
+    Basis   (sRe +1, sIm -1, g, j 0, s_b +1) --K--> (sRe -1, sIm +1, g^-1, j 0): Lage -31.1338 (gleich: True), Eintraege [(1, 'Basis')]
+    Partner (sRe -1, sIm +1, g, j 1, s_b -1) --K--> (sRe +1, sIm -1, g^-1, j 2): Lage -148.8662 (gleich: True), Eintraege [(-1, 'Partner')]
+    Partner (sRe -1, sIm -1, g, j 1, s_b -1) --K--> (sRe +1, sIm +1, g^-1, j 2): Lage -148.8662 (gleich: True), Eintraege [(-1, 'Partner')]
+    Partner (sRe +1, sIm +1, g^-1, j 2, s_b -1) --K--> (sRe -1, sIm -1, g, j 1): Lage -148.8662 (gleich: True), Eintraege [(-1, 'Partner')]
+    Partner (sRe +1, sIm -1, g^-1, j 2, s_b -1) --K--> (sRe -1, sIm +1, g, j 1): Lage -148.8662 (gleich: True), Eintraege [(-1, 'Partner')]
+    Basis   (sRe -1, sIm +1, g^-1, j 0, s_b +1) --K--> (sRe +1, sIm -1, g, j 0): Lage -31.1338 (gleich: True), Eintraege [(1, 'Basis')]
+    Basis   (sRe -1, sIm -1, g^-1, j 0, s_b +1) --K--> (sRe +1, sIm +1, g, j 0): Lage -31.1338 (gleich: True), Eintraege [(1, 'Basis')]
+
+================================================================================================================================
+T3  W = <V_Re, G V_Im> (dazu L(e8), R(e8) statt G) fuer Basis und Partner-Realisierungen
+================================================================================================================================
+Komplexe Struktur I: I^2 = -1: True, I antisymmetrisch: True; I u(phi,n) = u(phi+pi/2,n): True
+Hermitesch <a,Ib> = i<a,b> (Stichprobe): True
+  G: antisymmetrisch (G, L, R sind es auf den Richtungen): True; [Op, I] = 0.000 (0 = komplex-linear); Op u(phi, n) = ? G u = (1/2) L(e8) u auf Richtungen: |G u - L8 u/2| = 0.0e+00
+  L(e8): antisymmetrisch (G, L, R sind es auf den Richtungen): True; [Op, I] = 0.000 (0 = komplex-linear); Op u(phi, n) = ? G u = (1/2) L(e8) u auf Richtungen: |G u - L8 u/2| = 0.0e+00
+  R(e8): antisymmetrisch (G, L, R sind es auf den Richtungen): True; [Op, I] = 0.000 (0 = komplex-linear); Op u(phi, n) = ? G u = (1/2) L(e8) u auf Richtungen: |G u - L8 u/2| = 0.0e+00
+V_Re = (U_0, U_1, U_2) wie T1 (kappa = 1); V_Im = Im-Kette (H425/H430): U_m = u(2 pi pos(m)/3 - sIm*pi/12, n_m), Reihenfolge g, j = 0 (Basis: sIm = +1). W = sum_m <V_Re,m, Op V_Im,m>.
+Variante (i): V_Im immer Ordnung g, j = 0 (Im-Sektor natuerlich, Spiegel des Im-Sektors = sIm -> -sIm, Ordnung g^-1);  Variante (ii): V_Im mit derselben Reihenfolge wie V_Re.
+  Rolle   | sRe | sIm | Reihenf. | j | s_b | Op     | Var | W = Re + i Im                 | |W|      | Phase [Grad] | Pro-Kopie (m = 0,1,2)
+  Basis   | +1  | +1  | g       | 0 | +1  | G      | i   | -0.029681 -1.499706i | 1.500000 |   -91.134  | [(-0.00989-0.4999j), (-0.00989-0.4999j), (-0.00989-0.4999j)]
+  Basis   | +1  | +1  | g       | 0 | +1  | L(e8)  | i   | -0.059362 -2.999413i | 3.000000 |   -91.134  | [(-0.01979-0.9998j), (-0.01979-0.9998j), (-0.01979-0.9998j)]
+  Basis   | +1  | +1  | g       | 0 | +1  | R(e8)  | i   | +0.059362 +2.999413i | 3.000000 |   +88.866  | [(0.01979+0.9998j), (0.01979+0.9998j), (0.01979+0.9998j)]
+  Basis   | +1  | +1  | g       | 0 | +1  | G      | ii  | -0.029681 -1.499706i | 1.500000 |   -91.134  | [(-0.00989-0.4999j), (-0.00989-0.4999j), (-0.00989-0.4999j)]
+  Basis   | +1  | +1  | g       | 0 | +1  | L(e8)  | ii  | -0.059362 -2.999413i | 3.000000 |   -91.134  | [(-0.01979-0.9998j), (-0.01979-0.9998j), (-0.01979-0.9998j)]
+  Basis   | +1  | +1  | g       | 0 | +1  | R(e8)  | ii  | +0.059362 +2.999413i | 3.000000 |   +88.866  | [(0.01979+0.9998j), (0.01979+0.9998j), (0.01979+0.9998j)]
+  Basis   | +1  | -1  | g       | 0 | +1  | G      | i   | +0.000000 -0.000000i | 0.000000 |      +nan  | [(0.24138-0.43787j), (0.25852+0.42798j), (-0.4999+0.00989j)]
+  Basis   | +1  | -1  | g       | 0 | +1  | L(e8)  | i   | +0.000000 -0.000000i | 0.000000 |      +nan  | [(0.48277-0.87575j), (0.51704+0.85596j), (-0.9998+0.01979j)]
+  Basis   | +1  | -1  | g       | 0 | +1  | R(e8)  | i   | -0.000000 +0.000000i | 0.000000 |      +nan  | [(-0.48277+0.87575j), (-0.51704-0.85596j), (0.9998-0.01979j)]
+  Basis   | +1  | -1  | g       | 0 | +1  | G      | ii  | +0.724149 -1.313624i | 1.500000 |   -61.134  | [(0.24138-0.43787j), (0.24138-0.43787j), (0.24138-0.43787j)]
+  Basis   | +1  | -1  | g       | 0 | +1  | L(e8)  | ii  | +1.448297 -2.627249i | 3.000000 |   -61.134  | [(0.48277-0.87575j), (0.48277-0.87575j), (0.48277-0.87575j)]
+  Basis   | +1  | -1  | g       | 0 | +1  | R(e8)  | ii  | -1.448297 +2.627249i | 3.000000 |  +118.866  | [(-0.48277+0.87575j), (-0.48277+0.87575j), (-0.48277+0.87575j)]
+  Partner | -1  | +1  | g       | 1 | -1  | G      | i   | -0.775558 +1.283943i | 1.500000 |  +121.134  | [(-0.25852+0.42798j), (-0.25852+0.42798j), (-0.25852+0.42798j)]
+  Partner | -1  | +1  | g       | 1 | -1  | L(e8)  | i   | -1.551115 +2.567886i | 3.000000 |  +121.134  | [(-0.51704+0.85596j), (-0.51704+0.85596j), (-0.51704+0.85596j)]
+  Partner | -1  | +1  | g       | 1 | -1  | R(e8)  | i   | +1.551115 -2.567886i | 3.000000 |   -58.866  | [(0.51704-0.85596j), (0.51704-0.85596j), (0.51704-0.85596j)]
+  Partner | -1  | +1  | g       | 1 | -1  | G      | ii  | -0.775558 +1.283943i | 1.500000 |  +121.134  | [(-0.25852+0.42798j), (-0.25852+0.42798j), (-0.25852+0.42798j)]
+  Partner | -1  | +1  | g       | 1 | -1  | L(e8)  | ii  | -1.551115 +2.567886i | 3.000000 |  +121.134  | [(-0.51704+0.85596j), (-0.51704+0.85596j), (-0.51704+0.85596j)]
+  Partner | -1  | +1  | g       | 1 | -1  | R(e8)  | ii  | +1.551115 -2.567886i | 3.000000 |   -58.866  | [(0.51704-0.85596j), (0.51704-0.85596j), (0.51704-0.85596j)]
+  Partner | -1  | -1  | g       | 1 | -1  | G      | i   | -0.000000 +0.000000i | 0.000000 |      +nan  | [(-0.43787+0.24138j), (0.00989-0.4999j), (0.42798+0.25852j)]
+  Partner | -1  | -1  | g       | 1 | -1  | L(e8)  | i   | -0.000000 +0.000000i | 0.000000 |      +nan  | [(-0.87575+0.48277j), (0.01979-0.9998j), (0.85596+0.51704j)]
+  Partner | -1  | -1  | g       | 1 | -1  | R(e8)  | i   | +0.000000 -0.000000i | 0.000000 |      +nan  | [(0.87575-0.48277j), (-0.01979+0.9998j), (-0.85596-0.51704j)]
+  Partner | -1  | -1  | g       | 1 | -1  | G      | ii  | -1.313624 +0.724149i | 1.500000 |  +151.134  | [(-0.43787+0.24138j), (-0.43787+0.24138j), (-0.43787+0.24138j)]
+  Partner | -1  | -1  | g       | 1 | -1  | L(e8)  | ii  | -2.627249 +1.448297i | 3.000000 |  +151.134  | [(-0.87575+0.48277j), (-0.87575+0.48277j), (-0.87575+0.48277j)]
+  Partner | -1  | -1  | g       | 1 | -1  | R(e8)  | ii  | +2.627249 -1.448297i | 3.000000 |   -28.866  | [(0.87575-0.48277j), (0.87575-0.48277j), (0.87575-0.48277j)]
+  Partner | +1  | +1  | g^-1    | 2 | -1  | G      | i   | +0.000000 +0.000000i | 0.000000 |      +nan  | [(0.43787+0.24138j), (-0.00989-0.4999j), (-0.42798+0.25852j)]
+  Partner | +1  | +1  | g^-1    | 2 | -1  | L(e8)  | i   | +0.000000 +0.000000i | 0.000000 |      +nan  | [(0.87575+0.48277j), (-0.01979-0.9998j), (-0.85596+0.51704j)]
+  Partner | +1  | +1  | g^-1    | 2 | -1  | R(e8)  | i   | -0.000000 -0.000000i | 0.000000 |      +nan  | [(-0.87575-0.48277j), (0.01979+0.9998j), (0.85596-0.51704j)]
+  Partner | +1  | +1  | g^-1    | 2 | -1  | G      | ii  | +1.313624 +0.724149i | 1.500000 |   +28.866  | [(0.43787+0.24138j), (0.43787+0.24138j), (0.43787+0.24138j)]
+  Partner | +1  | +1  | g^-1    | 2 | -1  | L(e8)  | ii  | +2.627249 +1.448297i | 3.000000 |   +28.866  | [(0.87575+0.48277j), (0.87575+0.48277j), (0.87575+0.48277j)]
+  Partner | +1  | +1  | g^-1    | 2 | -1  | R(e8)  | ii  | -2.627249 -1.448297i | 3.000000 |  -151.134  | [(-0.87575-0.48277j), (-0.87575-0.48277j), (-0.87575-0.48277j)]
+  Partner | +1  | -1  | g^-1    | 2 | -1  | G      | i   | +0.775558 +1.283943i | 1.500000 |   +58.866  | [(0.25852+0.42798j), (0.25852+0.42798j), (0.25852+0.42798j)]
+  Partner | +1  | -1  | g^-1    | 2 | -1  | L(e8)  | i   | +1.551115 +2.567886i | 3.000000 |   +58.866  | [(0.51704+0.85596j), (0.51704+0.85596j), (0.51704+0.85596j)]
+  Partner | +1  | -1  | g^-1    | 2 | -1  | R(e8)  | i   | -1.551115 -2.567886i | 3.000000 |  -121.134  | [(-0.51704-0.85596j), (-0.51704-0.85596j), (-0.51704-0.85596j)]
+  Partner | +1  | -1  | g^-1    | 2 | -1  | G      | ii  | +0.775558 +1.283943i | 1.500000 |   +58.866  | [(0.25852+0.42798j), (0.25852+0.42798j), (0.25852+0.42798j)]
+  Partner | +1  | -1  | g^-1    | 2 | -1  | L(e8)  | ii  | +1.551115 +2.567886i | 3.000000 |   +58.866  | [(0.51704+0.85596j), (0.51704+0.85596j), (0.51704+0.85596j)]
+  Partner | +1  | -1  | g^-1    | 2 | -1  | R(e8)  | ii  | -1.551115 -2.567886i | 3.000000 |  -121.134  | [(-0.51704-0.85596j), (-0.51704-0.85596j), (-0.51704-0.85596j)]
+  Basis   | -1  | +1  | g^-1    | 0 | +1  | G      | i   | -0.000000 -0.000000i | 0.000000 |      +nan  | [(-0.24138-0.43787j), (-0.25852+0.42798j), (0.4999+0.00989j)]
+  Basis   | -1  | +1  | g^-1    | 0 | +1  | L(e8)  | i   | -0.000000 -0.000000i | 0.000000 |      +nan  | [(-0.48277-0.87575j), (-0.51704+0.85596j), (0.9998+0.01979j)]
+  Basis   | -1  | +1  | g^-1    | 0 | +1  | R(e8)  | i   | +0.000000 +0.000000i | 0.000000 |      +nan  | [(0.48277+0.87575j), (0.51704-0.85596j), (-0.9998-0.01979j)]
+  Basis   | -1  | +1  | g^-1    | 0 | +1  | G      | ii  | -0.724149 -1.313624i | 1.500000 |  -118.866  | [(-0.24138-0.43787j), (-0.24138-0.43787j), (-0.24138-0.43787j)]
+  Basis   | -1  | +1  | g^-1    | 0 | +1  | L(e8)  | ii  | -1.448297 -2.627249i | 3.000000 |  -118.866  | [(-0.48277-0.87575j), (-0.48277-0.87575j), (-0.48277-0.87575j)]
+  Basis   | -1  | +1  | g^-1    | 0 | +1  | R(e8)  | ii  | +1.448297 +2.627249i | 3.000000 |   +61.134  | [(0.48277+0.87575j), (0.48277+0.87575j), (0.48277+0.87575j)]
+  Basis   | -1  | -1  | g^-1    | 0 | +1  | G      | i   | +0.029681 -1.499706i | 1.500000 |   -88.866  | [(0.00989-0.4999j), (0.00989-0.4999j), (0.00989-0.4999j)]
+  Basis   | -1  | -1  | g^-1    | 0 | +1  | L(e8)  | i   | +0.059362 -2.999413i | 3.000000 |   -88.866  | [(0.01979-0.9998j), (0.01979-0.9998j), (0.01979-0.9998j)]
+  Basis   | -1  | -1  | g^-1    | 0 | +1  | R(e8)  | i   | -0.059362 +2.999413i | 3.000000 |   +91.134  | [(-0.01979+0.9998j), (-0.01979+0.9998j), (-0.01979+0.9998j)]
+  Basis   | -1  | -1  | g^-1    | 0 | +1  | G      | ii  | +0.029681 -1.499706i | 1.500000 |   -88.866  | [(0.00989-0.4999j), (0.00989-0.4999j), (0.00989-0.4999j)]
+  Basis   | -1  | -1  | g^-1    | 0 | +1  | L(e8)  | ii  | +0.059362 -2.999413i | 3.000000 |   -88.866  | [(0.01979-0.9998j), (0.01979-0.9998j), (0.01979-0.9998j)]
+  Basis   | -1  | -1  | g^-1    | 0 | +1  | R(e8)  | ii  | -0.059362 +2.999413i | 3.000000 |   +91.134  | [(-0.01979+0.9998j), (-0.01979+0.9998j), (-0.01979+0.9998j)]
+
+Kurzfassung W[G] (Variante i): Basis und Partner
+    Basis   (sRe +1, sIm +1, g, j 0): W[G] = -0.029681-1.499706j, W[L] = -0.059362-2.999413j, W[R] = 0.059362+2.999413j
+    Basis   (sRe +1, sIm -1, g, j 0): W[G] = 0.000000-0.000000j, W[L] = 0.000000-0.000000j, W[R] = -0.000000+0.000000j
+    Partner (sRe -1, sIm +1, g, j 1): W[G] = -0.775558+1.283943j, W[L] = -1.551115+2.567886j, W[R] = 1.551115-2.567886j
+    Partner (sRe -1, sIm -1, g, j 1): W[G] = -0.000000+0.000000j, W[L] = -0.000000+0.000000j, W[R] = 0.000000-0.000000j
+    Partner (sRe +1, sIm +1, g^-1, j 2): W[G] = 0.000000+0.000000j, W[L] = 0.000000+0.000000j, W[R] = -0.000000-0.000000j
+    Partner (sRe +1, sIm -1, g^-1, j 2): W[G] = 0.775558+1.283943j, W[L] = 1.551115+2.567886j, W[R] = -1.551115-2.567886j
+    Basis   (sRe -1, sIm +1, g^-1, j 0): W[G] = -0.000000-0.000000j, W[L] = -0.000000-0.000000j, W[R] = 0.000000+0.000000j
+    Basis   (sRe -1, sIm -1, g^-1, j 0): W[G] = 0.029681-1.499706j, W[L] = 0.059362-2.999413j, W[R] = -0.059362+2.999413j
+
+================================================================================================================================
+T4  W unter gemeinsamem Spiegel (beide Sektoren, K = C = diag(1^8,-1^8) auf den Feldern) und unter Spiegel eines Sektors allein
+================================================================================================================================
+Spiegel eines Sektors = Neuaufbau mit (s -> -s, Reihenfolge gedreht, j -> -j) = Anwendung von C auf die Felder dieses Sektors (oben geprueft). G wird beim Spiegel (a) festgehalten, (b) zu -G (Fluss theta -> -theta) gemacht; beide Faelle gelistet.
+  Ausgangspunkt Basis (sRe +, sIm +, g, j 0):
+    Op = G     : W(Basis) = -0.029681-1.499706j; gemeinsamer Spiegel W(CV_Re, Op CV_Im) = 0.029681-1.499706j; mit -Op: -0.029681+1.499706j; nur Re gespiegelt = 0.000000-0.000000j; nur Im gespiegelt = -0.000000-0.000000j
+             |W|: Basis 1.500000, gemeinsam 1.500000, nur Re 0.000000, nur Im 0.000000;  W(gemeinsam) = W(Basis)? False; = conj(W)? False; = -W? False; = -conj(W)? True (Im W und |W| invariant, Re W wechselt); mit -Op gleich W? False
+    Op = L(e8) : W(Basis) = -0.059362-2.999413j; gemeinsamer Spiegel W(CV_Re, Op CV_Im) = 0.059362-2.999413j; mit -Op: -0.059362+2.999413j; nur Re gespiegelt = 0.000000-0.000000j; nur Im gespiegelt = -0.000000-0.000000j
+             |W|: Basis 3.000000, gemeinsam 3.000000, nur Re 0.000000, nur Im 0.000000;  W(gemeinsam) = W(Basis)? False; = conj(W)? False; = -W? False; = -conj(W)? True (Im W und |W| invariant, Re W wechselt); mit -Op gleich W? False
+    Op = R(e8) : W(Basis) = 0.059362+2.999413j; gemeinsamer Spiegel W(CV_Re, Op CV_Im) = -0.059362+2.999413j; mit -Op: 0.059362-2.999413j; nur Re gespiegelt = -0.000000+0.000000j; nur Im gespiegelt = 0.000000+0.000000j
+             |W|: Basis 3.000000, gemeinsam 3.000000, nur Re 0.000000, nur Im 0.000000;  W(gemeinsam) = W(Basis)? False; = conj(W)? False; = -W? False; = -conj(W)? True (Im W und |W| invariant, Re W wechselt); mit -Op gleich W? False
+  Per Neuaufbau (T1-Parameter) statt C: Spiegel = (sRe,sIm,order,j) -> mirror: 
+    Basis   (sRe +1, sIm +1, g, j 0): W[G] = -0.029681-1.499706j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = 0.029681-1.499706j; Rolle des K-Bildes in T1: ['Basis']
+    Basis   (sRe +1, sIm -1, g, j 0): W[G] = 0.000000-0.000000j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = -0.000000-0.000000j; Rolle des K-Bildes in T1: ['Basis']
+    Partner (sRe -1, sIm +1, g, j 1): W[G] = -0.775558+1.283943j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = 0.775558+1.283943j; Rolle des K-Bildes in T1: ['Partner']
+    Partner (sRe -1, sIm -1, g, j 1): W[G] = -0.000000+0.000000j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = 0.000000+0.000000j; Rolle des K-Bildes in T1: ['Partner']
+    Partner (sRe +1, sIm +1, g^-1, j 2): W[G] = 0.000000+0.000000j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = -0.000000+0.000000j; Rolle des K-Bildes in T1: ['Partner']
+    Partner (sRe +1, sIm -1, g^-1, j 2): W[G] = 0.775558+1.283943j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = -0.775558+1.283943j; Rolle des K-Bildes in T1: ['Partner']
+    Basis   (sRe -1, sIm +1, g^-1, j 0): W[G] = -0.000000-0.000000j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = 0.000000-0.000000j; Rolle des K-Bildes in T1: ['Basis']
+    Basis   (sRe -1, sIm -1, g^-1, j 0): W[G] = 0.029681-1.499706j -> W[G] nach K beider Sektoren (Neuaufbau, G fest) = -0.029681-1.499706j; Rolle des K-Bildes in T1: ['Basis']
+  Spiegel eines Sektors allein: Basis -> Partner? (T1, kappa = 1, nur Re gespiegelt: (sRe -> -sRe, order g -> g^-1 ... ) aus H433: Partner = (g, sRe = -1, j = 1) und (g^-1, +, j = 2) ueber sIm = +1):
+    Re allein, (g, -, +, j 1): Lage -148.8662, Rolle ['Partner'], W[G] = -0.775558+1.283943j, W[L] = -1.551115+2.567886j, W[R] = 1.551115-2.567886j
+    Re allein, (g^-1, +, +, j 2): Lage -148.8662, Rolle ['Partner'], W[G] = 0.000000+0.000000j, W[L] = 0.000000+0.000000j, W[R] = -0.000000-0.000000j
+
+Hinweis T3/T4: W = -(3/2) i exp(i (phi_Im - phi_Re)), phi = Feldphase u(phi,n) (G = (1/2) L(e8) auf den Richtungen, komplex-linear), Summe ueber die drei Kopien; sie verschwindet, wenn die Orts-Reihenfolgen beider Sektoren verschieden sind (Z3-Mittel), Einzelspiegel gibt daher 0 (Z3-Mittelung, nicht Orientierungs-Unterscheidung).
+
+Ende k664.
+
+Startwerte fuer die Wolfram-Gegenprobe: x = 0.039577340700; W[G] Basis (i) = (-0.029681068294-1.499706315978j); Lagen kappa=1 (g, sRe +, j 0..2): [np.float64(-31.13380729), np.float64(88.86619271), np.float64(-151.13380729)]

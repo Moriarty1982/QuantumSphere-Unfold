@@ -1,0 +1,126 @@
+======================================================================================================================================================
+H460 (k690)  Folgt die Drehrichtung +2pi/3 im psi-Faktor der Bahn (H300) aus dem Bestand?  Teile A-D gemaess Vorab_H460.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 13 s; (N)-Tripel 1344; delta_Baum = pi/12 = 15.0000 Grad, Registerpunkt delta* = pi/12 - phi = 12.73239 Grad.
+Bezeichnung: sigma = a*b (Orientierung, Vorab H460) fuer tau_{a,b} = psi^a g^b; sigma_P = Vorzeichen des Woerterbuchs in der Pruefgleichung (H293). Vertreter: sigma = +1: tau = psi g, sigma = -1: tau = psi g^-1.
+
+======================================================================================================================================================
+A  Umbenennungs-Invarianz (psi, g) -> (psi^-1, g^-1) unter k -> -k; sigma als einzige Invariante
+======================================================================================================================================================
+A0  Kontrolle Operatoren: psi^3 = 1 True; g^3 = 1 True; [g, psi] = 0: 0.0e+00; tau_(++)^-1 = tau_(--): 1.1e-16; tau_(+-)^-1 = tau_(-+): 1.1e-16; K tau_(++) K = tau_(-+) (G -> -G, kein Umbenennen): 0.0e+00; tau_(++) != tau_(+-): 0.87
+A1  Felder F^{a,b}_k = tau_{a,b}^k U_0 (kanonisch, delta = pi/12): Rest gegen die Umbenennung F^{-a,-b}_k = F^{a,b}_{-k} und gegen die H293-Felder U_k (Etikett k):
+    (a, b) = (+1, +1), sigma = +1: |F^(-a,-b)_k - F^(a,b)_-k| = 6.1e-16; |F_k - U_k (H293, Etikett)| = 1.110e-16
+    (a, b) = (+1, -1), sigma = -1: |F^(-a,-b)_k - F^(a,b)_-k| = 6.1e-16; |F_k - U_k (H293, Etikett)| = 9.659e-01
+    (a, b) = (-1, +1), sigma = -1: |F^(-a,-b)_k - F^(a,b)_-k| = 6.1e-16; |F_k - U_k (H293, Etikett)| = 1.673e+00
+    (a, b) = (-1, -1), sigma = +1: |F^(-a,-b)_k - F^(a,b)_-k| = 6.1e-16; |F_k - U_k (H293, Etikett)| = 9.659e-01
+A2  Alle 1344 (N)-Tripel x delta in {pi/12, 0.3}: gleiche Groessen (Maximum):
+    Umbenennung exakt (F^(-a,-b)_k = F^(a,b)_-k), sigma = +1: 6.4e-16; sigma = -1: 6.4e-16   <- K1-Zahl (Schwelle 1e-12)
+    Rest gegen H293-Felder MIT Etikett, sigma = +1: min 1.110e-16, max 2.220e-16; Anteil Rest < 1e-12: 1.0000; Anteil Rest >= 0,1: 0.0000
+    Rest gegen die H293-Felder als MENGE (beliebige Zuordnung k -> k'), sigma = +1: max ueber alle Faelle 2.2e-16
+    Rest gegen H293-Felder MIT Etikett, sigma = -1: min 9.659e-01, max 9.751e-01; Anteil Rest < 1e-12: 0.0000; Anteil Rest >= 0,1: 1.0000
+    Rest gegen die H293-Felder als MENGE (beliebige Zuordnung k -> k'), sigma = -1: max ueber alle Faelle 9.8e-01
+    C-Operator Cop(g^b, d) = 1 + (e^(Id) g^b + Inverse)/sqrt2 stimmt mit direkter Formel ueberein: 0.0e+00
+A3  Weitere Invarianten gesucht (Die vier Paare (a, b) bilden Z2 x Z2; Umbenennen = (a,b) -> (-a,-b); K (G -> -G) = (a,b) -> (-a,b)):
+    Gruppenorbit F-Menge je Paar gleich unter Umbenennung (A1/A2), C-Operator C_tau = 1 + (tau + tau^-1)/sqrt2 mit e^(I delta*) ist unter tau -> tau^-1 gleich (Definition);
+    (a,b) = (+1,+1): C(X) - C(X^-1) = 0.0e+00 (trivial); Spektrum auf den 14 Richtungen: [-0.       0.       0.63397  2.36603]
+    (a,b) = (+1,-1): C(X) - C(X^-1) = 0.0e+00 (trivial); Spektrum auf den 14 Richtungen: [-0.       0.       0.63397  2.36603]
+A4  Oktonion-Automorphismus A (n0 -> n0, n1 -> n2, n2 -> n1), A_both = diag(A, A): Defekt 0.0e+00; A g A^-1 = g^-1: 0.0e+00; [A, psi] = 0.0e+00; [A, G] = 0.0e+00; [A, I] = 0.0e+00; A tau_(++) A^-1 = tau_(+-): 0.0e+00
+    A U_0 = U_0: 0.0e+00; A F^(++)_k = F^(+-)_k fuer k = 0, 1, 2: 0.0e+00; F^(+-) = H293-Felder des umgekehrten Tripels (n0, n2, n1): 1.1e-16
+    Folge: Jede Bedingung, die unter Automorphismen A mit [A, G] = 0 (G2-Konjugation) invariant ist, gibt fuer sigma = +1 (Tripel T) und sigma = -1 (Tripel A T) dieselben Zahlen.
+    Fuer alle 1344 (N)-Tripel gibt es ein solches A (Maximum der Rest-Normen 0.0e+00); die Tripel-Menge ist unter der Umkehr der Reihenfolge abgeschlossen (H293 T3 zaehlt 6 Reihenfolgen).
+
+======================================================================================================================================================
+B  Im-Sektor mit sigma = +1 (tau = psi g) und sigma = -1 (tau = psi g^-1): jede Bedingung getrennt
+======================================================================================================================================================
+B1  Bahnrest: max_k |tau^k U_0 - U_k| gegen die H293-Felder U_k = u(2 pi k/3 - delta, n_k) (Etikett k = Ort), delta = pi/12 (Baum) und delta* (Registerpunkt)
+    Baum          sigma = +1: Rest je k = [0.0, 1.11e-16, 1.11e-16]; gegen k -> -k: [0.0, 0.966, 0.966]
+    Baum          sigma = -1: Rest je k = [0.0, 0.966, 0.707]; gegen k -> -k: [0.0, 1.67, 1.67]
+    Registerpunkt sigma = +1: Rest je k = [0.0, 1.11e-16, 0.0]; gegen k -> -k: [0.0, 0.955, 0.955]
+    Registerpunkt sigma = -1: Rest je k = [0.0, 0.955, 0.735]; gegen k -> -k: [0.0, 1.69, 1.69]
+B2  Pruefgleichung (H293: [sY_e, sY_f] = lambda c s (2G) Y_g, gemeinsames lambda > 0) fuer die Felder F^sigma_k, Ströme Y_ab = 1/2 [F_a, F_b]
+    Baum pi/12    sigma = +1 (kanonisch): sigma_P = +1: Rest 0.0000, lambda 2.0000; sigma_P = -1: Rest 0.0000, lambda -2.0000; loesende sigma_P [1]
+    Baum pi/12    sigma = -1 (kanonisch): sigma_P = +1: Rest 0.0000, lambda 2.0000; sigma_P = -1: Rest 0.0000, lambda -2.0000; loesende sigma_P [1]
+    Registerpunkt sigma = +1 (kanonisch): sigma_P = +1: Rest 0.2352, lambda 1.9439; sigma_P = -1: Rest 0.2352, lambda -1.9439; loesende sigma_P []
+    Registerpunkt sigma = -1 (kanonisch): sigma_P = +1: Rest 0.2352, lambda 1.9439; sigma_P = -1: Rest 0.2352, lambda -1.9439; loesende sigma_P []
+    Baum -pi/12   sigma = +1 (kanonisch): sigma_P = +1: Rest 0.0000, lambda -2.0000; sigma_P = -1: Rest 0.0000, lambda 2.0000; loesende sigma_P [-1]
+    Baum -pi/12   sigma = -1 (kanonisch): sigma_P = +1: Rest 0.0000, lambda -2.0000; sigma_P = -1: Rest 0.0000, lambda 2.0000; loesende sigma_P [-1]
+    alle 1344 Tripel, Baum pi/12, sigma = +1: loesende sigma_P -> Anzahl {(1,): 1344}; groesster kleinster Rest 1.2e-15  (2 s)
+    alle 1344 Tripel, Baum pi/12, sigma = -1: loesende sigma_P -> Anzahl {(1,): 1344}; groesster kleinster Rest 1.2e-15  (2 s)
+    Stichprobe jedes 7. Tripel (192), Baum -pi/12 (Spiegel von delta), sigma = +1: loesende sigma_P -> Anzahl {(-1,): 192}
+    Stichprobe jedes 7. Tripel (192), Baum -pi/12 (Spiegel von delta), sigma = -1: loesende sigma_P -> Anzahl {(-1,): 192}
+B3  C-Operator (H300 T2): C_X(x) = 1 + (e^(Ix) X + inverse)/sqrt2 auf dem Spann der drei Richtungen; Spektrum = Kopienmassen amp_k = 1 + sqrt2 cos(Phase von F_k bezueglich I)?
+    sigma = +1: Phasen der Kopien (Grad) [345. 105. 225.], Massen amp_k = [ 2.36603  0.63397 -0.     ]; gegen build()['amp'] (k660): 0.0e+00
+      Operator X = g: x mit Spektrum = Massen (Raster 5 Grad): [15.0, 105.0, 135.0, 225.0, 255.0, 345.0]
+        x =   15.0: j_e = 1, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: False
+        x =  105.0: j_e = 1, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: False
+        x =  135.0: j_e = 0, Gewicht des Elektrons auf der g-festen Richtung F eF = 1.000, S8-Vorzeichen ok: False
+        x =  225.0: j_e = 0, Gewicht des Elektrons auf der g-festen Richtung F eF = 1.000, S8-Vorzeichen ok: True
+        x =  255.0: j_e = 2, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: True
+        x =  345.0: j_e = 2, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: True
+    sigma = -1: Phasen der Kopien (Grad) [345. 105. 225.], Massen amp_k = [ 2.36603  0.63397 -0.     ]; gegen build()['amp'] (k660): 0.0e+00
+      Operator X = g^-1: x mit Spektrum = Massen (Raster 5 Grad): [15.0, 105.0, 135.0, 225.0, 255.0, 345.0]
+        x =   15.0: j_e = 1, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: False
+        x =  105.0: j_e = 1, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: False
+        x =  135.0: j_e = 0, Gewicht des Elektrons auf der g-festen Richtung F eF = 1.000, S8-Vorzeichen ok: False
+        x =  225.0: j_e = 0, Gewicht des Elektrons auf der g-festen Richtung F eF = 1.000, S8-Vorzeichen ok: True
+        x =  255.0: j_e = 2, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: True
+        x =  345.0: j_e = 2, Gewicht des Elektrons auf der g-festen Richtung F eF = 0.000, S8-Vorzeichen ok: True
+B3b Operator aus tau (H300: e^(I d) g = e^(I delta*) tau): C_tau(delta*) mit delta* = x - 120 Grad gegen C_g(x) und gegen die Massen, sigma = +1 und sigma = -1
+    sigma = +1, x = 135, delta* = 15: |C_tau(delta*) - C_X(x)| = 2.2e-16; Eigenwerte (verschieden, auf den 14 Richtungen) [-0.0, 0.63397, 2.36603]
+    sigma = +1, x = 225, delta* = 105: |C_tau(delta*) - C_X(x)| = 2.2e-16; Eigenwerte (verschieden, auf den 14 Richtungen) [-0.0, 0.63397, 2.36603]
+    sigma = -1, x = 135, delta* = 15: |C_tau(delta*) - C_X(x)| = 2.2e-16; Eigenwerte (verschieden, auf den 14 Richtungen) [-0.0, 0.63397, 2.36603]
+    sigma = -1, x = 225, delta* = 105: |C_tau(delta*) - C_X(x)| = 2.2e-16; Eigenwerte (verschieden, auf den 14 Richtungen) [-0.0, 0.63397, 2.36603]
+B4  Elektron auf der g-festen Richtung F = (n0 + n1 + n2)/sqrt3 (H174/H300): fuer beide sigma gleich (g und g^-1 haben denselben festen Raum):
+    Dimension des festen Raums: g 3, g^-1 3; Projektor gleich: 2.8e-16
+    Matrixmodell (k660 matrix_eval, T <-> X): Klasse delta_e und Platz-Versatz j-k bei x = 225 Grad (S8-Vorzeichen), sigma = +1 (X = g) und sigma = -1 (X = g^-1) [Operator-Spektrum gleich, daher gleiche Zahl]:
+      sigma = +1: delta_e(Fit) = 227.3623, rho = 0.99930, max. Abweichung Winkel 0.00000, j-k je Platz [1, 1, 1]   (matrix_eval haengt nur an x, nicht an X)
+      sigma = -1: delta_e(Fit) = 227.3623, rho = 0.99930, max. Abweichung Winkel 0.00000, j-k je Platz [1, 1, 1]   (matrix_eval haengt nur an x, nicht an X)
+B5  Baumwert der Kette H422-H427 (Klammerung, Lesart 'Ankunft', Fenster (0, 60) Grad in delta_R, c > 0): Treffer cos^2 = 1/2 fuer die Felder F^sigma_k
+    Kontrolle: F^(-)_k(T) = fields_from(delta, (n0, n2, n1)): 2.2e-16
+    sigma = +1: alle 1344 Tripel: {(('Ankunft', (15.0,)), ('Fluss', (-15.0,))): 1344}
+    sigma = -1: alle 1344 Tripel: {(('Ankunft', (15.0,)), ('Fluss', (-15.0,))): 1344}
+    sigma = +1 kanonisch (Raster 0.01): Ankunft (U0U1)U2 im Fenster (0,60): [15.0]; (-60,0): []; Fluss (U0U2)U1 im Fenster (0,60): []; (-60,0): [-15.0]
+    sigma = -1 kanonisch (Raster 0.01): Ankunft (U0U1)U2 im Fenster (0,60): [15.0]; (-60,0): []; Fluss (U0U2)U1 im Fenster (0,60): []; (-60,0): [-15.0]
+    Lesart: delta_I = c delta_R; 'Ankunft' c > 0 -> (U0U1)U2, Treffer delta_R = +15 -> delta_I = +15; 'Fluss' c > 0 -> (U0U2)U1, Treffer delta_R = -15 -> delta_I = -15 (H425 T3, H426 T1):
+    Die Kette trennt also die Lesart (Ankunftsschritt gegen den psi-Vorschub bezueglich I_t), nicht die Orientierung sigma von g gegen psi: beide sigma geben dieselben Treffer.
+B5b Verknuepfung Pruefgleichung - Baum: sigma_P * sign(delta) * eps * ell = +1 (H293 T5): bei delta = +pi/12, (N): sigma_P = +1 fuer beide sigma (B2); bei delta = -pi/12: sigma_P = -1 (B2 Stichprobe), SÂ/S8 verlangt s = +1 -> delta_R > 0 (c > 0).
+
+======================================================================================================================================================
+C  Welche Bedingung trennt sigma? Zusammenfassung der Rechnung A, B (keine neue Rechnung ausser den Zeilen C1-C3)
+======================================================================================================================================================
+C0  Stock-Abschluss: F^(sigma=-1)(T) = H293-Felder des Tripels (n0, n2, n1): max Rest ueber alle 1344 Tripel 1.1e-16; (n0, n2, n1) liegt wieder unter den 1344 Tripeln: True
+C1  Trennt eine Bedingung im Im-Sektor? Nur 'Bahnrest gegen die H293-Felder mit Etikett': sigma = -1 verletzt um >= 0.707 (K2 wortgemaess), sigma = +1 exakt 0. Gegen die H293-Felder des umgekehrten Tripels (das im Bestand liegt, C0) ist der Rest fuer sigma = -1 ebenfalls < 1e-12; als Menge gegen das gleiche Tripel nicht (A2: 0,98).
+    Pruefgleichung, Spektrum (mit Elektron auf F, S8-Vorzeichen) und Baumwert der Kette: gleiche Zahlen fuer beide sigma (B2-B5), wie es der Automorphismus A aus A4 erzwingt.
+C2  Wo steckt das Etikett im Bestand?  U_k = u(2 pi k/3 - delta, n_k) mit g n_k = n_(k+1): 'Kopie k = Generation k' (H265), Phase +2 pi k/3 gegen I (H247/H300), Ortsreihenfolge n_k (H263/H264, B4), g als Schrittoperator (H300 T1).
+    Im Im-Sektor ist g DURCH das Etikett definiert (Schritt n_k -> n_(k+1)); sigma = +1 ist dort eine Benennung. Physikalisch wird sigma erst, wenn ein zweites Objekt dieselbe Ortsreihenfolge benutzt: der Re-Sektor (H459, D) und die Matrix-Verschiebung T <-> g (H430).
+C3  Der Ausschluss von g^-1 in H430 (T3: 'Bahn nur mit k -> -k, Ortsreihenfolge gegen H263/H300') ist genau dieses Etikett; B4 nennt ihn ('die Bahn aus H430 schliesst die gespiegelten Zuordnungen (eps = -) aus').
+
+======================================================================================================================================================
+D  Kontrolle: H459 Teil A (Bahnreste g/g^-1 mit tau_{+-G}) und H300 T1/T2 reproduzieren
+======================================================================================================================================================
+D1  H459 A1 (Re-Sektor, kanonisch, delta0 = pi/12): s_Re | Reihenfolge | j | Rest mit tau_{+G} = psi g | Rest mit tau_{-G} = psi^-1 g   [sigma_Re = Reihenfolge-Vorzeichen * Drehrichtung]
+    +1 | g    | 0 | 2.72e-16 | 1.50e+00
+    +1 | g    | 1 | 6.66e-16 | 1.50e+00
+    +1 | g    | 2 | 6.66e-16 | 1.73e+00
+    +1 | g^-1 | 0 | 1.50e+00 | 8.82e-16
+    +1 | g^-1 | 1 | 1.50e+00 | 8.36e-16
+    +1 | g^-1 | 2 | 1.73e+00 | 2.78e-16
+    -1 | g    | 0 | 3.33e-16 | 1.50e+00
+    -1 | g    | 1 | 3.33e-16 | 1.73e+00
+    -1 | g    | 2 | 3.89e-16 | 1.50e+00
+    -1 | g^-1 | 0 | 1.50e+00 | 7.77e-16
+    -1 | g^-1 | 1 | 1.73e+00 | 8.88e-16
+    -1 | g^-1 | 2 | 1.50e+00 | 5.28e-16
+    Reihenfolge g    mit psi_{+G} g: min 2.72e-16, max 6.66e-16 -> Bahn ja
+    Reihenfolge g    mit psi_{-G} g: min 1.50e+00, max 1.73e+00 -> Bahn nein
+    Reihenfolge g^-1 mit psi_{+G} g: min 1.50e+00, max 1.73e+00 -> Bahn nein
+    Reihenfolge g^-1 mit psi_{-G} g: min 2.78e-16, max 8.88e-16 -> Bahn ja
+    Die Bahn besteht genau fuer sigma_Re = (Vorzeichen der Reihenfolge) * (Vorzeichen von psi) = +1: Das ist die physikalische Orientierung (Re-Phasen gegen Im-psi); sie haengt an G in psi (K1 von H459) und an dem Etikett (a).
+    gleiche Zeilen wie k689_out.txt (s_Re = +1, 6 Zeilen): True
+D2  H300 T1 (nicht blind, exakt): tau = psi g Automorphismus der Ordnung 3, U_k = tau^k U_0:
+    Defekt tau 5.6e-16; tau^3 = 1: True; |tau^k U_0 - U_k| (delta = delta*) = 1.1e-16; H247-Bild g = 1: |psi^k u(-delta, e1) - u(2 pi k/3 - delta, e1)| = 1.1e-16
+D3  H300 T2: C(1, d = delta* + 2 pi/3) auf dem Spann der drei Richtungen gegen den Zirkulanten des Modells (Eigenwerte, Verhaeltnisse):
+    Spann invariant (Rest 0.0e+00); Eigenwerte [0.04035  0.04035  0.580212 0.580212 2.379438 2.379438] (je doppelt); Zirkulant [0.04035  0.580212 2.379438]; Verhaeltnisse 0.016958, 0.243844 (H300: 0,016958 und 0,243844)
+    sigma = -1 (X = g^-1): Eigenwerte [0.04035  0.04035  0.580212 0.580212 2.379438 2.379438]; gleich: 8.9e-16
+Gesamtrechenzeit 48 s.
+Ende k690.

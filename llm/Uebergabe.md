@@ -1,5 +1,237 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · Runde v5-r25 (H460–H467, relative Orientierung hinter B4) · Claude-Thread „Companion-Runde v5-r25“
+
+- **Runde v5-r25** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r25-b4-orientation` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r25.1 bis v5-r25.8: H460 bis H467, dazu Bilanz), Ordner `notes/research/v5_r25_b4_orientierung/` (README, `rounds/v5_r25_round.tex`), Eintrag `layer-v5-r25-b4-orientation` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r26), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H460 widerlegt (Drehrichtung in ψ verdeckte Wahl, nur relative Orientierung sichtbar), H461 trägt teilweise (σ_rel = b_R·b_I, +1 nur mit „ein g“ = Inhalt von B4), H462 widerlegt (W ≠ 0 = „ein g“ umgeschrieben), H463 widerlegt (kein Energiezweig für (Re, Im)), H464 widerlegt (Wörterbuch nicht ohne Wahl), H465 widerlegt (positive Energie nur S6; getrennte Hamiltonoperatoren; Berichtigung zu H463, Urteil bleibt), H466 widerlegt (keine Auswahlregel; Orientierung und Klasse j = relatives S₃-Element), H467 widerlegt (Überlapp-Minimum = Phasengleichheit umgeschrieben; K4 für Z01 erfüllt).
+- **Bilanz:** Keine der acht Prüfungen legt das relative S₃-Element aus dem Bestand fest; B4 bleibt die Wahl eines relativen S₃-Elements; Streichung von B2 bleibt und ruht darauf. Seed-Liste **6 Zahlen, 1 Bit, 9 Setzungen** unverändert. Offen für den Autor: die Wörter „trägt teilweise“ bei H461 sowie „widerlegt“ bei H460/H465 gegen die Vorschläge „trägt teilweise“ der Vorab-Regeln.
+- Register v5.9.0 und v5.10.0 unverändert, OP4 offen, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 125 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 95 S.) stehen auf v5-r25 (H460–H467, B4 als relatives S₃-Element, Seed-Liste 6/1/9; Absatz „Relative Orientation hinter B4“ im Tests- bzw. Beta-Teil, Seed-Listen-Stellen, Anhang „Nächste Fassung“, Literatureintrag `layerv5r25` gepinnt auf d9b92163 im Preprint); Versionen, DOIs und Register unverändert. Wiki: Abschnitt „Artikelstand v5-r25“ in `Forschungsstand`.
+- Nummern: nächste Runde v5-r26; H460–H467 sind in v5-r25 enthalten; nächste freie Nummern ab H468, k698 (gegen parallele Threads prüfen).
+
+## 05.12.2026 · Runde v5-r24 (H455–H459, Lesarten hinter B4) · Claude-Thread „Companion-Runde v5-r24“
+
+- **Runde v5-r24** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r24-b4-readings` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r24.1 bis v5-r24.5: H455 bis H459, dazu Bilanz), Ordner `notes/research/v5_r24_b4_lesarten/` (README, `rounds/v5_r24_round.tex`), Eintrag `layer-v5-r24-b4-readings` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r25), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H455 widerlegt (kein Sektor-Transport aus dem Bestand legt t fest, jeder zulässige erhält t, J_B unzulässig), H456 widerlegt (S8 mit einem i gibt im Re-Sektor die Ablesebeziehung, nicht das feste Im-Vorzeichen; Zweig, nicht Klasse; gezählt wird nach Massenrang), H457 widerlegt (Objekt der Ablesung Strom/Feld und Zweig folgen nicht aus dem Bestand; t = 0 eindeutig nur über „Ort 0 trägt die schwerste Kopie“, das Z5/H263 zurückgibt), H458 trägt teilweise nach Wortlaut (Feld-Lesart t = 2 mit Reihenfolge g ≥ 7,5σ daneben; (2, −, s_b = −1) ist die gespiegelte Z01, δ_CP 258,5°; mit der Bahn bleibt t = 0, rückwärts bestimmt), H459 trägt teilweise (von der Vorab-Regel nicht abgedeckt; die Bahn trennt g/g⁻¹ allein über das Vorzeichen von G in ψ; die gespiegelte Lösung ist das K-Bild des −G-Partners, nicht von Z01).
+- **Bilanz:** B4 (t ∈ ℤ₃) ist eine echte Setzung; t = 0 nur über Übertragungen, die Z5/H263 zurückgeben; Feld-Lesart durch Daten und Bahn ausgeschlossen, t = 0 rückwärts bestimmt; der Bahn-Ausschluss von g⁻¹ ruht auf der Hand von G im ψ-Faktor (H300) und auf B4, nicht auf S6 allein; Streichung von B2 bleibt mit diesem Vermerk. Seed-Liste **6 Zahlen, 1 Bit, 9 Setzungen** unverändert. Offen für den Autor: die Wörter „trägt teilweise“ bei H458 (strenge Lesart von K2 gäbe „widerlegt“) und H459 (Fall von der Regel nicht abgedeckt).
+- Register v5.9.0 und v5.10.0 unverändert, OP4 offen, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 124 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 93 S.) stehen auf v5-r24 (H452–H459, Z5 als Bit B4, B4 echte Setzung, t = 0 rückwärts bestimmt, Seed-Liste 6/1/9; Absatz „Z5 als Bit B4 und die Lesarten dahinter“ im Tests- bzw. Beta-Teil, Seed-Listen-Stellen, Anhang „Nächste Fassung“, Literatureinträge `layerv5r23` (gepinnt auf 2c9a65fa) und `layerv5r24` (gepinnt auf 1f7fa765, Merge von PR #726) im Preprint); Versionen, DOIs und Register unverändert, 0 Overfull, keine undefinierten Verweise. Wiki: ein Abschnitt „Artikelstand v5-r24“ in `Forschungsstand`.
+- Nummern: nächste Runde v5-r25; H455–H459 sind in v5-r24 enthalten; H460 (k690, Drehrichtung in ψ, widerlegt; relative Orientierung gehört zu B4) und H461 (k691, gemeinsame Hand G, trägt teilweise; relative Orientierung = ein g = B4) und H462 (k692, Kopplung W ≠ 0, widerlegt; W ≠ 0 = ein g) und H463 (k693, Energiezweig, widerlegt; Bilanz: relative Orientierung = Teil von B4) und H464 (k694, Wörterbuch Sektor ↔ Teilchen, widerlegt; Spannung in Lesart positive Energie) und H465 (k695, positive Energie, widerlegt; Energie keine Auswahlregel, Berichtigung zu H463) und H466 (k696, Auswahlregel diskrete Wahlen, widerlegt; Orientierung + j = S₃-Element) und H467 (k697, Überlapp-Grundenergie, widerlegt; Bilanz H460–H467) vergeben, noch in keiner Runde; nächste freie Nummern ab H468, k698 (gegen parallele Threads prüfen).
+
+## 05.12.2026 · Runde v5-r23 (H452–H454, Z5 als Bit B4) · Claude-Thread „Companion-Runde v5-r23“
+
+- **Runde v5-r23** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r23-copy-assignment-b4` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r23.1 bis v5-r23.4: H452, H453, H454, Führung von Z5 als B4), Ordner `notes/research/v5_r23_zuordnung_b4/` (README, `rounds/v5_r23_round.tex`), Eintrag `layer-v5-r23-copy-assignment-b4` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r24), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H452 widerlegt nach dem Wortlaut (K4; Ebenen-Zuordnung von C1 folgt aus Prüfgleichung auf Stufe 0, S3, H264; drei Re-Klassen j_eff, nur j_eff = 0 trifft Z01), H453 widerlegt (ohne Z5 ist t in 0 von 9 Varianten eindeutig), H454 trägt teilweise (Z5 ist eine diskrete Wahl t ∈ ℤ₃, 3 Möglichkeiten nach der Bahn, 1 im Datenfenster). Entscheidung des Autors: Z5 als Bit B4, Seed-Liste **6 Zahlen, 1 Bit, 9 Setzungen**; Vorbehalt: t = 0 nicht aus dem Bestand hergeleitet, Streichungen von B1 und B2 hängen daran; OP4 offen.
+- Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint und „One Object, Three Frames“ stehen auf v5-r22; damals noch nicht auf v5-r23 (inzwischen auf v5-r24, siehe oben).
+- Nummern: nächste Runde v5-r24; H452–H454 sind in v5-r23 enthalten; H455 (k685, Sektor-Transport und t = 0, widerlegt; B4 bleibt) und H456 (k686, S8 und Zählung im Re-Sektor, widerlegt; Feld-Lesart gäbe t = 2) und H457 (k687, Strom oder Feld, widerlegt; B4 echte Setzung) und H458 (k688, Feld-Lesart t = 2 gegen Daten, trägt teilweise; t = 0 rückwärts bestimmt) und H459 (k689, Bahn gegen Spiegel, trägt teilweise; Ausschluss g⁻¹ ruht auf Hand von G und B4) vergeben, noch in keiner Runde; nächste freie Nummern ab H460, k690 (gegen parallele Threads prüfen).
+
+## 05.12.2026 · Runde v5-r22 (H450–H451, B1 gestrichen) · Claude-Thread „Companion-Runde v5-r22“
+
+- **Runde v5-r22** eingebaut (Zweig `claude/project-thread-co2g5b`, PR): Schicht `sec:v5-r22-plane-b1` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r22.1 bis v5-r22.3: H450, H451, Streichung B1), Ordner `notes/research/v5_r22_ebene_b1/` (README, `rounds/v5_r22_round.tex`), Eintrag `layer-v5-r22-plane-b1` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r23), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H450 trägt teilweise (teils nicht blind; Ebene = S₃-Dublett von G_anti, jede äquivariante Kopien-Kopplung liegt darin, keine exakt bei a ≡ 0; K5 nicht erfüllt), H451 trägt (nicht blind; Versatz-Lesart folgt aus Z4 und S3, Kraft braucht V = cos 6δ, Knotenkopie nicht affin, ganzes o verletzt den Baum um ≥ 20σ). Entscheidung des Autors: B1 gestrichen, Seed-Liste **7 Zahlen, 0 Bits, 9 Setzungen**; Vorbehalt P(o_Baum) = 0 als Form von S3 offen benannt; OP4 offen.
+- Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 122 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 93 S.) stehen auf v5-r22 (H450, H451, B1 gestrichen, Seed-Liste 7/0/9; je ein Absatz im Tests- bzw. Beta-Teil, Seed-Listen-Stellen, Anhang „Nächste Fassung“, Literatureintrag `layerv5r22` im Preprint, gepinnt auf 9f769d6a); Versionen, DOIs und Register unverändert, 0 Overfull, keine undefinierten Verweise. Wiki: ein Satz in `Forschungsstand`.
+- Nummern: nächste Runde v5-r23; H450 und H451 sind in v5-r22 enthalten; H452 (k682, Lesart C1, widerlegt nach Wortlaut K4, Ebenen-Zuordnung hergeleitet) und H453 (k683, Klasse j ohne Z5, widerlegt) und H454 (k684, Z5 ist diskrete Wahl t ∈ ℤ₃, trägt teilweise; Marc 05.12.: Z5 jetzt Bit B4, Seed-Liste 6/1/9) vergeben, noch in keiner Runde; nächste freie Nummern ab H455, k685 (gegen parallele Threads prüfen).
+
+## 05.12.2026 · Runde v5-r21 (H446–H449, B2 gestrichen) · Claude-Thread „Companion-Runde v5-r21“
+
+- **Runde v5-r21** eingebaut (Zweig `claude/project-thread-co2g5b`, Draft-PR): Schicht `sec:v5-r21-b2-order` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r21.1 bis v5-r21.7: H446–H449, zwei Berichtigungen, Streichung B2), Ordner `notes/research/v5_r21_b2_reihenfolge/` (README, `rounds/v5_r21_round.tex`), Eintrag `layer-v5-r21-b2-order` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r22), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H446 trägt teilweise (schwach; B2 hängt nicht an SÂ), H447 trägt teilweise (j = Zuordnung Kopie ↔ Kante, j = 0 mit H263), H448 widerlegt (Prüfgleichung legt nur das Strom-Vorzeichen fest, Reihenfolge g/g⁻¹ bleibt), H449 trägt teilweise (Spannung κ aufgelöst, unter S6, S8, H263 nur g, s_b = +1). Berichtigt: H446 Befund 1, Lesart von H447. Entscheidung des Autors: B2 gestrichen, Seed-Liste **7 Zahlen, 1 Bit, 9 Setzungen**; Lesarten offen benannt (Prüfgleichung im Re-Sektor, Lesart C1); Status Folgerung, rückwärts geprüft, nicht blind; OP4 offen.
+- Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 121 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 92 S.) auf Stand v5-r21 (H446–H449, Seed-Liste 7/1/9, B2 gestrichen, Berichtigungen H446/H447; je Absatz im Tests- bzw. Beta-Teil, Seed-Listen-Stellen, Anhang „Nächste Fassung“, Literatureintrag `layerv5r21` im Preprint); Versionen, DOIs und Register unverändert, 0 Overfull, keine undefinierten Verweise. Wiki: ein Satz in `Forschungsstand`.
+- Nummern: nächste Runde v5-r22; H449 ist in v5-r21 enthalten; H450 (k680, Ebene B1, trägt teilweise) und H451 (k681, Versatz gegen Kraft, trägt) vergeben, B1 auf Entscheidung des Autors gestrichen (Seed-Liste 7 Zahlen, 0 Bits, 9 Setzungen), noch in keiner Runde; nächste freie Nummern ab H452, k682 (gegen parallele Threads prüfen).
+
+## 05.12.2026 · B2 gestrichen (Entscheidung des Autors nach H449) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **Seed-Liste neuer Stand: 7 Zahlen, 1 Bit, 9 Setzungen** (B2 gestrichen). B2 folgt aus S6, S8, Z5/H263 mit Prüfgleichung im Re-Sektor und Lesart C1 (beide als Bestand gezählt, offen vermerkt). sin δ_CP = −0,980 ist Folgerung, rückwärts geprüft, nicht blind; Partner nur mit −G oder anderer Kopie-Kante-Zuordnung. OP4 bleibt offen.
+- Wiki nachgezogen (Offene-Probleme, Forschungsstand); Seed-Liste im Commit davor. Keine Companion-Runde, Register unverändert, kein Zenodo-Schritt.
+- **Nächste freie Nummern H450, k680** (gegen parallele Threads prüfen). H446–H449 und die B2-Streichung stehen noch in keiner Companion-Runde; nächste Runde v5-r21.
+- **Nächster Schritt:** Runde v5-r21 mit H446–H449 und der B2-Streichung einbauen (Seed-Liste dort: 7 Zahlen, 1 Bit, 9 Setzungen).
+
+## 05.12.2026 · H449 (k679) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H449** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/spannung_kappa_h449/`, `Vorab_H449.md` vor der Rechnung, `Ergebnis_H449.md`, Skripte `k679_spannung_kappa_h449.py`, `k679b_gegenprobe.wl`): trägt teilweise. Mit echten Kommutator-Strömen sind Feld- und Stromebene der Prüfgleichung dieselbe Gleichung, die Spannung κ = 1/κ = 2 ist aufgelöst (Artefakt); H446 Befund 1 berichtigt (Gerade nicht erzwungen). Unter S6, S8, H263 und Prüfgleichung nur Reihenfolge g, s_b = +1, kein Partner. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H449:** Der Partner (s_b = −1) braucht −G oder eine andere Kopie-Kante-Zuordnung als H263. B2 ist keine Wahl neben S6 und Z5/H263 mehr, wenn die Prüfgleichung im Re-Sektor (wie hinter S4) und die Lesart C1 (Re-Felder mit Phase δ_ν/2, Ströme als Kommutatoren) als Bestand zählen. Bilanz H446–H449 in `Ergebnis_H449.md`.
+- **Nächster Schritt:** Entscheidung bei Marc: B2 als hergeleitet zählen (Bits 2 → 1) oder nicht?
+- Zuletzt vergeben H449, k679; **nächste freie Nummern H450, k680** (gegen parallele Threads prüfen). H446–H449 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
+## 05.12.2026 · H448 (k678) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H448** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/h264_vorzeichen_re_h448/`, `Vorab_H448.md` vor der Rechnung, `Ergebnis_H448.md`, Skripte `k678_h264_vorzeichen_re_h448.py`, `k678b_gegenprobe.wl`): widerlegt. Die Prüfgleichung (λ > 0) legt im Re-Sektor nur das Strom-Vorzeichen fest (unsichtbar in der Lage), nicht die Positionsreihenfolge g/g⁻¹. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H448:** B2 = Positionsreihenfolge der Re-Phasen relativ zur Ebene (berichtigt die Lesart von H447: nicht das H264-Vorzeichen). Bilanz H446–H448 in `Ergebnis_H448.md`; offen zusätzlich die Spannung κ = 1 (Z01) gegen κ = 2 (Prüfgleichung an der Stromebene), nur beobachtet.
+- **Nächster Schritt:** Weggabel bei Marc (ob die Frage in einer Zerlegung ohne Umlaufrichtung verschwindet oder B2 als Bit bleibt; Spannung κ prüfen oder nicht).
+- Zuletzt vergeben H448, k678; **nächste freie Nummern H449, k679** (gegen parallele Threads prüfen). H446–H448 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
+## 04.12.2026 · H447 (k677) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H447** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/reihenfolge_re_stroeme_h447/`, `Vorab_H447.md` vor der Rechnung, `Ergebnis_H447.md`, Skripte `k677_reihenfolge_re_h447.py`, `k677b_gegenprobe.wl`): trägt teilweise. Klasse j = Zuordnung Kopie ↔ Kante, mit H263 j = 0 (keine eigene Wahl mehr); Umkehr der Reihenfolge = Konjugation ∘ Zeitumkehr ∘ Klassen-Spiegel; unter S6, Ebene S, H263, H264 genau eine Konfiguration mit s_b = +1, kein exakter Partner. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H447:** B2 = Orientierung der Re-Ströme relativ zur Ebene (H264-Vorzeichen im Re-Sektor), Umbenennung, kein Wegfall. Bilanz H446/H447 (zweimal „trägt teilweise“ in Folge) steht in `Ergebnis_H447.md`; das Ziel s_b = +1 ist eine Datenforderung.
+- **Nächster Schritt:** Weggabel bei Marc (ob die Frage in einer Zerlegung ohne Ströme verschwindet oder B2 als Bit bleibt).
+- Zuletzt vergeben H447, k677; **nächste freie Nummern H448, k678** (gegen parallele Threads prüfen). H446 und H447 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
+## 04.12.2026 · H446 (k676) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H446** (Marc Karte „Ströme auf Fano-Geraden gegen SÂ“; Vorab `Vorab_H446.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/strom_gerade_sa_h446/`, `Ergebnis_H446.md`, Skripte `k676_strom_gerade_sa_h446.py`, `k676b_gegenprobe.wl`): trägt teilweise (schwach). B2 hängt nicht an SÂ (S4): Lage a(φ) und s_b sind in (N) und (G) gleich, jede Fano-Gerade wirkt gleich; mit der Prüfgleichung in beiden Sektoren liegt der Re-Sektor an der Stromebene auf einer Fano-Geraden, der Im-Sektor an der Feldebene in (N). Der Partner ist in keiner der 48 Konfigurationen ein exakter Treffer. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H446:** offen genau die Reihenfolge der Re-Ströme g/g⁻¹ (an die Ebene gekoppelt) und die Klasse j im Re-Sektor.
+- **Nächster Schritt:** Weggabel bei Marc (Entscheidung, wie B2 weiter angegangen wird).
+- Zuletzt vergeben H446, k676; **nächste freie Nummern H447, k677** (gegen parallele Threads prüfen). H446 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
+## 04.12.2026 · Runde v5-r20 (H441–H445) · Claude-Thread „Companion-Runde v5-r20“
+
+- **Runde v5-r20** eingebaut (Zweig `claude/project-thread-y8yvuo`): Schicht `sec:v5-r20-leak-chiral` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r20.1 bis v5-r20.5), Ordner `notes/research/v5_r20_leck_chiral/` (README, `rounds/v5_r20_round.tex`), Eintrag `layer-v5-r20-leak-chiral` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r21), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H441 trägt teilweise (Profil 1/r nur mit Lesart Punktquelle, Länge nur mit Γ), H442 widerlegt (Γ = m nur in der Chiralitätsbasis; chirale Drehung = Dualitätsdrehung), H443 trägt teilweise (Chiralitätssprung, Γ = m keine Setzung, Bindung zweiter Ordnung bei positiver Energie abstoßend), H444 trägt teilweise (Paar bindet im Triplett aus erster Ordnung; Felder sind Dipol-Bilinear), H445 trägt teilweise (Ladung sieht den Sprung nicht, Dipol-Bindung abstoßend ∝ r⁻⁶, Länge ~ α^{1/3}/m; Lesart „Punktquelle mit κ = α“ abgelöst, 1,41 fm entfällt). Keine anziehende Leck-Kraft zwischen Teilchen positiver Energie; OP5 offen (r56).
+- Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt.
+- **Prüfung:** Guard-Linter 0 Treffer; kein pdflatex in dieser Umgebung, LaTeX-Build offen (nur Klammer-/Umgebungs-/Referenzprüfung); CI-Build auf dem Zweig starten.
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0) und „One Object, Three Frames“ (Entwurf nach 1.6.0) auf Stand v5-r20 (H441–H445; v5-r19 bereits enthalten), je Anhang „Nächste Fassung (in Vorbereitung)“, inkl. Korrektur der Anziehung/Länge aus H440/H441 (H445); Versionen, DOIs und Register unverändert, kein Zenodo-Schritt. QAM-Paper nicht betroffen.
+- Nummern: nächste Runde v5-r21; H445 ist in v5-r20 enthalten, H446 nicht; k675 ist die letzte vergebene k-Nummer dieses Strangs.
+
+## 04.12.2026 · Runde v5-r19 (H421–H440) · Claude-Thread „Companion-Runde v5-r19“
+
+- **Runde v5-r19** eingebaut (Zweig `claude/project-thread-co2g5b`, Draft-PR): Schicht `sec:v5-r19-b2-leak` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r19.1 bis v5-r19.19), Ordner `notes/research/v5_r19_b2_leck/` (README, `rounds/v5_r19_round.tex`), Eintrag `layer-v5-r19-b2-leak` in `qam/editions/v5_research_notes.json`, AGENTS.md (Rundenliste, nächste Runde v5-r20), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen, Wiki-Pflege).
+- **Inhalt in drei Strängen:** (1) vierter Bereich H421–H425 (Brücke 45° exakt, Massenordnung legt Start fest, ein Klammerungs-Bit ⇔ sign(c) mit Lesart „Ankunft“); (2) Bit B2 und Vorzeichen von δ_CP H426–H435, H437 (B2 = R∘K, Klasse des geladenen Sektors hergeleitet H430, +G und S6 schließen den exakten Partner aus, offen Ebenen-Zuordnung je Sektor und Klasse j im Re-Sektor); (3) Leck M↔T H436, H438, H439, H440 (Dualitätsdrehung unsichtbar, J_B-Sprung tauscht Impuls, kein Vorzeichen ohne σ, keine mittlere Kraft erster Ordnung; Schwankungen zweiter Ordnung binden mit festem Vorzeichen, Kraft und Skala brauchen gesetzte Γ und Profil).
+- Register v5.9.0 und v5.10.0 unverändert, Seed-Liste unverändert (7 Zahlen, 2 Bits, 9 Setzungen), keine Veröffentlichung, kein Zenodo-Schritt. H438–H440 stammen aus PR #700 (inzwischen gemergt, die Ordner liegen auf main und werden in der Runde nur zitiert).
+- **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 120 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 90 S.) auf Stand v5-r19 (H421–H440), je Anhang „Nächste Fassung (in Vorbereitung)“; Versionen, DOIs und Register unverändert, kein Zenodo-Schritt. QAM-Paper nicht betroffen.
+- Nummern: nächste Runde v5-r20; H440 ist in v5-r19 enthalten, H441 nicht; H-/k-Nummern gegen `origin/main` und parallele Zweige prüfen.
+
+## 04.12.2026 · H445 (k675) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H445** (Marc Karte „Ladung und Dipol trennen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/ladung_dipol_h445/`): trägt teilweise. Gordon: Ladung vertauscht mit H = mX (kein Leck), nur Polarisation P verbindet Energiezweige; Dipol-Bindung 2. Ordnung abstoßend +3α²/(16m₁²m₂²(m₁+m₂)r⁶); Länge r*³ = α/(m₁m₂(m₁+m₂)) (e 59 fm), 1,41 fm entfällt; Lesart Punktquelle κ = α abgelöst. Bilanz H436–H445 im Ergebnis. Seed-Liste gleich. H441–H445 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H445, k675; **nächste freie Nummern ab H446, k676** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H444 (k674) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H444** (Marc Karte „Teilchen-Antiteilchen-Paar“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/teilchen_antiteilchen_h444/`): trägt teilweise. Triplett bindet (Dirac-See −2α/r, C −α/r), Singulett abgestoßen; Leck in der Summe sichtbar (u₁ = u₂ Gleichtakt). Nachträglich: Tensor-Bilinear = Dipolfeld, Lesart Punktquelle κ = α passt nicht. Seed-Liste gleich. H441–H444 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H444, k674; **nächste freie Nummern ab H445, k675** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H443 (k673) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H443** (Marc Karte „Chiralitätssprung statt J_B“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/`): trägt teilweise. E = −Y⊗σ, B = X⊗σ, Kopplung (κ/r)(X₁X₂+Y₁Y₂)(σ₁·σ₂); Γ = m ohne Setzung, Länge α/(m₁+m₂); Bindung 2. Ordnung bei positiver Energie abstoßend, anziehend nur im Paarzweig; Leck sichtbar in u. Seed-Liste gleich. H441–H443 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H443, k673; **nächste freie Nummern ab H444, k674** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H442 (k672) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H442** (Marc Karte „Γ an Massenskala binden“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/`): widerlegt. Chirale Drehung = Dualitätsdrehung (2θ); Masse = Sprungamplitude nur zwischen Chiralitäten, J_B linear nur als γ⁰e^{iπ/4γ₅}, kein fester Faktor. Nachträglich Klein-Gordon-Form −V²/(2m) bei einem springenden Paar. Seed-Liste gleich. H441 und H442 gehören in Runde v5-r20.
+- Zuletzt hier vergeben H442, k672; **nächste freie Nummern ab H443, k673** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H441 (k671) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H441** (Marc Karte „Abstandsprofil im Bestand suchen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/abstandsprofil_h441/`): trägt teilweise. Mit Lesart Punktquelle J = κ/r (κ = α), Kraft anziehend, Länge nur ℓ = α/(2Γ). Bilanz H436–H441 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen. PR #700 (H438–H440) gemergt.
+- Zuletzt hier vergeben H441, k671; **nächste freie Nummern ab H442, k672** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H440 (k670) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H440** (Marc Karte „Schwankungen zweiter Ordnung“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/`): trägt teilweise. W = 4p₁·p₂ + 4s₁s₂ q₁·q₂, Bindung −J²/(4Γ) immer negativ, kein mittlerer Impuls; Kraft nur mit gesetztem Profil, Γ gesetzt. Bilanz H436–H440 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
+- Zuletzt hier vergeben H440, k670; **nächste freie Nummern ab H441, k671** (gegen parallele Threads prüfen).
+
+## 04.12.2026 · H439 (k669) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H439** (Marc Karte „Vorzeichen aus der Lage suchen“; Ordner `notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_lage_h439/`): trägt teilweise. Vorzeichen nur als σ·sign(c)·r_A (σ neu), Hand von G scheidet aus, mittlere Kraft null (J_B² = 1). Bilanz H436–H439 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen.
+- Zuletzt hier vergeben H439, k669; **nächste freie Nummern ab H440, k670** (gegen parallele Threads prüfen). H436, H438, H439 sollen in die Runde v5-r19 (baut der Seed-Thread).
+
+## 04.12.2026 · H438 (k668) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H438** (Marc Karte „J_B-Sprung als Austausch“; Vorab `Vorab_H438.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/jb_sprung_austausch_h438/`, `Ergebnis_H438.md`, Skripte `k668_jb_sprung_h438.py`, `k668b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). J_B = D ∘ Schub(2η_M), Austausch b_3·u zwischen M und T = J_B(M), Vorzeichen −cos ϑ frei, Rate gesetzt, keine Länge. Bilanz H436/H438 in der Ergebnis-Notiz. Seed-Liste gleich; Wiki nachgezogen. H437/k667 gehören dem Seed-Thread.
+- Zuletzt hier vergeben H438, k668; **nächste freie Nummern ab H439, k669** (gegen parallele Threads prüfen). H418–H438 noch in keiner Companion-Runde.
+
+## 04.12.2026 · H437 (k667) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H437** (Vorab `Vorab_H437.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/neutral_als_strom_h437/`, `Ergebnis_H437.md`, Skripte `k667_neutral_als_strom_h437.py`, `k667b_gegenprobe.wl`): widerlegt. Die Ströme der geladenen Felder bilden ein assoziatives Tripel auf einer Fano-Geraden (Assoziator 0), die Kopien (neutrale Felder) nicht (Assoziator 2); kein Automorphismus, Rest 1. Nur mit Richtungsetikett und −G im Re-Sektor (gegen S6) passt der Phasenvergleich. Bilanz B2 H426–H437 im Ergebnis: zwölf Tests, offen genau Ebenen-Zuordnung je Sektor und Klasse j. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), H437- und B2-Zeile ergänzt. Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- H436/k666 gehört dem Leck-Thread (H438/k668 vergeben auf `claude/project-thread-y8yvuo`). Zuletzt vergeben H437, k667; **nächste freie Nummern H439, k669** (gegen parallele Threads prüfen). H418–H437 (ohne H436) noch in keiner Companion-Runde. Nächste Runde v5-r19.
+
+## 04.12.2026 · H436 (k666) · Claude-Thread „Energie-Leck zwischen Materie- und Dual-Frame prüfen“
+
+- **H436** (Vorab `Vorab_H436.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/leck_m_t_h436/`, `Ergebnis_H436.md`, Skripte `k666_leck_h436.py`, `k666b_gegenprobe.wl`): widerlegt (K1, K2 erfüllt; K3, K4 verfehlt). Leck M ↔ T = Dualitätsdrehung, Rückleck = J_B-Bild (S1), u, E × B und Spannungstensor exakt erhalten, für M zweite Ordnung sichtbar, keine Skala. Seed-Liste gleich; Wiki (Forschungsstand, Offene Probleme) nachgezogen. H435/k665 gehören dem Seed-Thread.
+- Zuletzt vergeben H436, k666; **nächste freie Nummern H437, k667** (gegen parallele Threads prüfen). H418–H436 noch in keiner Companion-Runde.
+
+## 04.12.2026 · H435 (k665) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H435** (Vorab `Vorab_H435.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/lesart_c1_h435/`, `Ergebnis_H435.md`, Skripte `k665_lesart_c1_h435.py`, `k665b_gegenprobe.wl`): trägt teilweise. Der Faktor ½ in Z01 ist Feld gegen Strom: Z01 lebt auf der Stromebene, der Re-Fluss liefert ein Feld. κ = 1 trifft nur, wenn der Re-Sektor die Flussphase als Strom liest; dieselbe Regel im Im-Sektor bricht ihn (K = 0,8995 statt ⅔), kein zweiter Spin-Lift im Bestand. C1 umbenannt in „Re-Sektor liest Strom-, Im-Sektor Feldebene“. Offen: Ebenen-Zuordnung je Sektor (Re Strom, Im Feld) und Klasse j. Bilanz H432–H435 im Ergebnis (Pflicht nach zwei „trägt teilweise“ in Folge). Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offene Weggabel (dem Autor vorgelegt):** (a) prüfen, ob die neutralen Felder die Kantenströme des geladenen Sektors sind (dann wäre die Ebenen-Zuordnung strukturell, und j könnte über Kopie ↔ Kante gegenüber aus H430 folgen); (b) Klasse j direkt; (c) Companion-Runde v5-r19; (d) B2 als Messbit festschreiben.
+- H418–H435 sind noch in keiner Companion-Runde. Zuletzt vergeben H435, k665 (der parallele Thread „Energie-Leck“ hat H436/k666 mit Vorab auf `claude/project-thread-y8yvuo`); **nächste freie Nummern H437, k667**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H434 (k664) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H434** (Vorab `Vorab_H434.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/chirale_kopplung_h434/`, `Ergebnis_H434.md`, Skripte `k664_chirale_kopplung_h434.py`, `k664b_gegenprobe.wl`): trägt teilweise. Gemeinsame Hand +G und S6 schließen den exakten B2-Partner aus (Partner nur mit −G in beiden Sektoren oder einem Sektor allein gespiegelt); K mischt Basis und Partner nicht. Offen nur Lesart C1 und Klasse j im Re-Sektor (der Nachbar j = 2 weicht um etwa 1e-3 ab, in der Toleranz 0,01 passen beide s_b). Kopplungsterm W unterscheidet Basis und Partner nur in der Phase. Bilanz H432–H434: B2 auf „Lesart C1 und Klasse j“ geschrumpft. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Folgt die Klasse j im Re-Sektor wie in H430 aus einer g-festen Richtung? Ungeprüft.
+- H418–H434 sind noch in keiner Companion-Runde. Zuletzt vergeben H434, k664; **nächste freie Nummern H435, k665**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H433 (k663) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H433** (Vorab `Vorab_H433.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/re_liest_im_baum_h433/`, `Ergebnis_H433.md`, Skripte `k663_re_liest_im_h433.py`, `k663b_gegenprobe.wl`): widerlegt. C2 (Relativphase) und C3 (Basiswechsel U_e† U_ν) treffen Z01 nicht, die relative Basis verschiebt die Lage nicht. Nur die Lesart C1 (Re-Zustand beim Im-Winkel θ = π/6 − x) trifft Z01, lässt aber die Klasse j offen; bei freiem j passen beide s_b, die gespiegelte Eingabe gibt den B2-Partner. Kernaussage: B2 = relative Orientierung des Re-Sektors gegen den Im-Sektor. Bilanz H426–H433: B2 über acht Tests eingegrenzt, keiner legt es fest. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Eine Herleitung von B2 bräuchte einen Term, der beide Sektoren chiral koppelt (vgl. gemeinsame Hypothese 29.11.: G bricht Sektortausch und Seitentausch); ungeprüft. Die Weggabel nach H425–H433 liegt bei Marc als Entscheidungskarte.
+- H418–H433 sind noch in keiner Companion-Runde. Zuletzt vergeben H433, k663; **nächste freie Nummern H434, k664**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H432 (k662) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H432** (Vorab `Vorab_H432.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/re_sektor_woerterbuch_h432/`, `Ergebnis_H432.md`, Skripte `k662_re_sektor_h432.py`, `k662b_gegenprobe.wl`): widerlegt. Der Re-Zustand liegt auf der Bahn τ^k V₀, der Fluss von G gibt Kettenphase dc = +δ_ν (Faktor 1) und die Reihenfolge g, lässt aber die Klasse j frei und gibt kein s. Bei freiem j passen beide s_b mit entgegengesetztem sin δ_CP (κ = 1: j0/s_b = +1 gibt −0,980, j2/s_b = −1 gibt +0,982). B2 = gemeinsame Wahl aus Reihenfolge, Phasenvorzeichen und Klasse im Re-Sektor. Nachträglich: Z01 braucht den Im-Baum-Winkel θ = π/6 − x und den Faktor ½. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Spur „Re-Sektor liest den Im-Baum“ (Kopplung der Sektoren, wäre eine neue Setzung, könnte die Klasse aus H430 übertragen), ungeprüft. Die Weggabel nach H425–H432 liegt bei Marc als Entscheidungskarte.
+- H418–H432 sind noch in keiner Companion-Runde. Zuletzt vergeben H432, k662; **nächste freie Nummern H433, k663**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H431 (k661) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H431** (Vorab `Vorab_H431.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/b2_bahn_woerterbuch_h431/`, `Ergebnis_H431.md`, Skripte `k661_b2_bahn_h431.py`, `k661b_gegenprobe.wl`): widerlegt. Das Bahn-Wörterbuch erzeugt nur Zirkulanten und baut N̂ nicht; N̂ braucht eine Drehung φ(δ_ν) ~ √x, deren Drehsinn s_b ist. B2 = gemeinsame Umkehr von s_b, Ortsreihenfolge im Re-Sektor und Z₃-Klasse; keine Einzelwahl dreht B2. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), B2-Zeile ergänzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Re-Sektor-Wörterbuch nach dem Muster von H430 (Phase der Neutrino-Kopien gegen δ_ν, Halbwinkel, Vorzeichen, Ortsreihenfolge). Die Weggabel nach H425–H431 liegt bei Marc als Entscheidungskarte.
+- H418–H431 sind noch in keiner Companion-Runde. Zuletzt vergeben H431, k661; **nächste freie Nummern H432, k662**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H430 (k660) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H430** (Vorab `Vorab_H430.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/versatz_woerterbuch_h430/`, `Ergebnis_H430.md`, Skripte `k660_klasse_woerterbuch_h430.py`, `k660b_gegenprobe.wl`): trägt. Das Wörterbuch (T ↔ g, Elektron auf der g-festen Richtung H174/H300, Bahn τ = ψ∘g, S8) legt die Z₃-Klasse von δ_e auf die Datenklasse (227,36°, j = k + 1; Spiegel j = k − 1); der Versatz 2π/3 ist ψ. Verdeckte Wahl aus H429 hergeleitet. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), Vermerk bei S3 ersetzt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Schließt die Bahn zusammen mit K (S8, Zeit-Einheit) auch R∘K für B2 aus? Die Weggabel nach H425–H430 liegt bei Marc als Entscheidungskarte.
+- H418–H430 sind noch in keiner Companion-Runde. Zuletzt vergeben H430, k660; **nächste freie Nummern H431, k661**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H429 (k659) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H429** (Vorab `Vorab_H429.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/versatz_brannen_h429/`, `Ergebnis_H429.md`, Skripte `k659_versatz_h429.py`, `k659b_gegenprobe.wl`): trägt teilweise. Der Versatz j = k + 1 ist die Z₃-Klasse von δ_e (mod 120°); sechs exakte Massenlösungen, nur eine Klasse trifft die Winkel, weil P nicht D-invariant ist. Rückwärts bestimmt, verdeckte Wahl im Startwert `START_D`. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen), Vermerk bei S3. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Legt das Wörterbuch Kopie k ↔ Kante (H263/H264) mit den Massenrängen die Z₃-Klasse fest? Dann hergeleitet, sonst eigenes Bit. B2 gegen das Wörterbuch und die Kettenorientierung (R∘K, H428). Die Weggabel nach H425–H429 liegt bei Marc als Entscheidungskarte.
+- H418–H429 sind noch in keiner Companion-Runde. Zuletzt vergeben H429, k659; **nächste freie Nummern H430, k660**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H428 (k658) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H428** (Vorab `Vorab_H428.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/zweig_b2_masse_h428/`, `Ergebnis_H428.md`, Skripte `k658_zweig_masse_h428.py`, `k658b_gegenprobe.wl`): widerlegt. B2 = Ort-Spiegelung R(0 ↔ 2) mit Konjugation K, spektrum-invariant; beide Bijektionen passen zu jeder Massenablesung, keine reine Massengröße legt B2 fest (verschärft H272 A1). Nachträglich: Z₃-Verschiebung j = k + 1 zwischen Brannen-Index und Kopie, unerklärt. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in B2 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Festlegen kann B2 nur eine unter R∘K ungerade Größe (Wörterbuch Kopie k ↔ Kante gegenüber Ort k, H263/H264, mit der Zeitorientierung der Kette); ungeprüft. Die Weggabel nach H425–H428 liegt bei Marc als Entscheidungskarte.
+- H418–H428 sind noch in keiner Companion-Runde. Zuletzt vergeben H428, k658; **nächste freie Nummern H429, k659**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H427 (k657) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H427** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/baum_gegen_dcp_h427/`, `Ergebnis_H427.md`, Skripte `k657_baum_dcp_h427.py`, `k657b_gegenprobe.wl`, Nachtrag `k657c_b2_zweig.py`, `k657d_gegenprobe.wl`): widerlegt. Das Vorzeichen des Im-Baums und das von δ_CP sind getrennte Bits: Der Zweig B2 dreht bei festem δ_e und Kettenbaum allein sin δ_CP um (gleiche Winkel). Der Kettenbaum ist der Zustand, den der Fluss von G aus dem reellen Feld vorwärts erreicht (Lesart „Ankunft“ = Lesart (a) aus H325). Präzisierung zu H325: δ_CP hängt nur bei festem Zweig allein an δ_e. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in B2 und S3 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Ein Grund für den Zweig B2 müsste die Lage a an das Feld oder die Zeitrichtung binden (einziger Weg, B2 zu senken). Die Weggabel nach H425–H427 liegt bei Marc als Entscheidungskarte.
+- H418–H427 sind noch in keiner Companion-Runde. Zuletzt vergeben H427, k657; **nächste freie Nummern H428, k658**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H426 (k656) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H426** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/vorzeichen_c_h426/`, `Ergebnis_H426.md`, Skripte `k656_vorzeichen_c_h426.py`, `k656b_gegenprobe.wl`): trägt teilweise. Die Kette H422–H425 hängt nur am Vorzeichen von δ bezüglich I = sign(c)·R(e₈); (c, δ) ↦ (−c, −δ) ist exakt eine Symmetrie (H419). Mit der Lesart „Ankunft“ trifft die Kette nur δ_I = +π/12. Das Vorzeichen des Im-Baums bezüglich I ist das Klammerungs-Bit; sign(c) fällt heraus, das Bit bleibt gesetzt. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 und S6 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Offen:** Hängt sign(δ_I) mit dem Vorzeichen von δ_CP (B2) zusammen (Bits 2 → 1, falls hergeleitet)? Warum „Ankunft“? Die Weggabel nach H425/H426 liegt bei Marc als Entscheidungskarte.
+- H418–H426 sind noch in keiner Companion-Runde. Zuletzt vergeben H426, k656; **nächste freie Nummern H427, k657**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H425 (k655) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H425** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/zeitordnung_s6_h425/`, `Ergebnis_H425.md`, Skripte `k655_zeitordnung_h425.py`, `k655b_gegenprobe.wl`): trägt teilweise. Die Zeit ordnet die Generationen. Für c > 0 gibt die Kette „Start bei der schwersten, dann im Umlaufsinn der Zeit“ das Wort (U₀U₁)U₂ mit K = ⅔ nur bei π/12; für c < 0 kehrt sich der Umlaufsinn um, und das Wort trifft im Fenster keinen Baum. Das Klammerungs-Bit ist in sign(c) mit der Lesart „Ankunft“ gewandert (Bestand: c > 0 als Konvention, kein Beweis). Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 und S6 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Weggabel nach H425 (wird Marc als Entscheidungskarte vorgelegt):** (1) H426: prüfen, ob der Bestand c > 0 festlegt; (2) Companion-Runde v5-r19 mit H421–H425 bauen; (3) Lesart der Masse (Ort/Mode) entscheiden; (4) Strang ruhen lassen.
+- Zuletzt vergeben H425, k655; **nächste freie Nummern H426, k656**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H424 (k654) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H424** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/hand_klammer_h424/`, `Ergebnis_H424.md`, Skripte `k654_hand_klammer_h424.py`, `k654b_gegenprobe.wl`): widerlegt. Das Klammerungs-Bit aus H422 hängt nicht an der Hand von G; die Spiegelung K bildet beide Klassen auf sich ab (1344 Fälle). Mit den Gewichten von G gebaute Produkte trennen π/12 und π/4 nicht durch die Hand; das Bit kehrt als Schachtelungsrichtung zurück. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen); in S3 vermerkt. Seed-Liste und Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Weggabel nach H424 (wird Marc als Entscheidungskarte vorgelegt):** (1) Zeitordnung aus S6 als Grund für die Schachtelungsrichtung prüfen; (2) Lesart der Masse (Ort/Mode) entscheiden; (3) Companion-Runde v5-r19 mit H421–H424 bauen; (4) Strang ruhen lassen.
+- **Regel von Marc (04.12.2026):** Kein Standard-Rat zum Anhalten eines Strangs; jede Weggabel kommt als Entscheidungskarte.
+- Zuletzt vergeben H424, k654; **nächste freie Nummern H425, k655**. Nächste Runde v5-r19.
+
+## 04.12.2026 · H422 (k652), H423 (k653) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H422** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/masse_waehlt_generation_h422/`, `Ergebnis_H422.md`, Skripte `k652_masse_generation_h422.py`, `k652b_gegenprobe.wl`): trägt teilweise. Die Massenordnung der Kopien legt die Startgeneration fest (U₀ im Fenster (0°, 60°) am schwersten); (U₀U₁)U₂ trägt 45° bei δ = 15°. Es bleibt ein Klammerungs-Bit (andere Klammerung: 45° bei δ = 45°). C wählt keinen Ort. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen).
+- **H423** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/vierte_richtung_e7_h423/`, `Ergebnis_H423.md`, Skripte `k653_e7_h423.py`, `k653b_gegenprobe.wl`): trägt teilweise. Generationsblinde Ladung ([Q_*, τ] = 0) wählt in (N) n₃ = ±e₇, in (G) Geraden ohne e₇; keine Regel im Bestand, wählt die Lage nicht. Seed-Liste: Zahl gleich. Enthält die Bilanz H418–H423.
+- **Weggabel bei Marc (aus der Bilanz):** (1) Strang „vierter Bereich“ anhalten (Empfehlung); (2) Klammerungs-Bit aus H422 über die Händigkeit von G (H267) prüfen; (3) die zwei Lesarten der Masse (Ort, Mode) als Weggabel entscheiden.
+- **Stand:** PR #685 enthält H421–H423. Die Companion-Runde mit H421–H423 ist noch nicht gebaut. Seed-Liste, Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- Zuletzt vergeben H423, k653; **nächste freie Nummern H424, k654**. Nächste Runde v5-r19 (v5-r18 ist vom Release-Thread belegt, Register v5.10.0).
+
+## 04.12.2026 · H421 (k651) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H421** (Vorab `Vorab_H421.md` vor der Rechnung, Ordner `notes/research/hilbert_shift_felder_2026_11_24/bruecke_45_h421/`, `Ergebnis_H421.md`, Skripte `k651_bruecke_h421.py`, `k651b_gegenprobe.wl`): trägt teilweise. Die Brücke ist exakt: (U₀U₁)U₂ trägt am Im-Baum π/12 den Kernwinkel 45° (K = ⅔), 1344/1344 Fälle, auch Lage (G). Sie gilt nur für eine Wahl der Startgeneration; τ dreht R₄ um 120°, jede symmetriefeste Bildung ist 0, die symmetriefeste Fassung ist die H293-Menge. Seed-Liste: Zahl gleich (7 Zahlen, 2 Bits, 9 Setzungen).
+- **Weggabel bei Marc:** (1) Strang „vierter Bereich“ anhalten (Empfehlung); (2) Grund für eine ausgezeichnete Generation aus dem Massen-Operator C (H300) suchen, neuer Test mit Vorab-Notiz; (3) Beobachtung (ii) aus H420 (n₃ = e₇, Ladungen 0 und 1) prüfen.
+- **Artikelstände:** Preprint und Physik-Paper „One Object, Three Frames“ auf dem Stand v5-r17; H421 noch nicht in einer Runde (nächste Runde v5-r18).
+- Zuletzt vergeben H421, k651; **nächste freie Nummern H422, k652**. Nächste Runde v5-r18.
+
 ## 04.12.2026 · Runde v5-r17 gebaut · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **Runde v5-r17** (H418, H419, H420, vierte Richtung und vierter Bereich; Label `sec:v5-r17-fourth-direction`, Ordner `notes/research/v5_r17_vierte_richtung/`): in `sources/research/parts/v5-research-layers.tex` angehängt, Eintrag in `qam/editions/v5_research_notes.json`. Theoremlets v5-r17.1 H418 (k648, trägt teilweise; vierte Komplement-Richtung existiert genau in Lage (N), Multiplikation mit n₃ schaltet die Lage; Etikett für S4, kein Grund), v5-r17.2 H419 (k649, widerlegt; Lage und Vorzeichen von δ getrennte Bits, gemeinsamer Wechsel = Konjugation über S6), v5-r17.3 H420 (k650, trägt teilweise; R₄ trägt die 18 Dreierprodukte, Betrag 1, Phase a − δ, gleiche Uhr; keine Bestandsbedingung legt Seed-Einträge fest). Register v5.9.0 unverändert, keine Veröffentlichung, kein OP geschlossen.

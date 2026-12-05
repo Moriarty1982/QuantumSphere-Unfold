@@ -1,0 +1,61 @@
+(* Echte Ausgabe des Wolfram-Aufrufs (WolframLanguageEvaluator) mit dem Inhalt von k682b_gegenprobe.wl in drei zustandslosen Aufrufen (je unter 60 s): (A) Teil 1+2; (B1) Teil 1 (ohne die fuer B1 nicht noetigen
+   G2, Lm, Rm, cf, fieldY, lsrs, formS, Wf, tG) + Teil 3; (B2) nur pr + Teil 4. Praefix "During evaluation of In[1]:=" entfernt. Erster A-Lauf mit Solve[Cos[6 d]^2 == 0] gab jede Nullstelle doppelt (24, Vergleich False);
+   korrigiert auf Cos[6 d] == 0 und DeleteDuplicates (hier die Ausgabe des korrigierten Laufs). Warnungen: Symbol::undefined2 (lokale Namen in Module/Table), General::messages (Sammelhinweis). *)
+
+=== (A) ===
+=== k682b A: Pruefgleichung Y = 1/2 [W_a, W_b], symbolisch in delta (g, j = 0, +G) ===
+  N (e1,e2,e4): lam = 2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  Nullstellen von Rest^2 in [0, 2 Pi): {Pi/12, Pi/4, (5*Pi)/12, (7*Pi)/12, (3*Pi)/4, (11*Pi)/12, (13*Pi)/12, (5*Pi)/4, (17*Pi)/12, (19*Pi)/12, (7*Pi)/4, (23*Pi)/12}
+  Anzahl 12; gleich Pi/12 + (Pi/6) n, n = 0..11: True
+  lam an den Nullstellen: {-2, 2}
+  Gerade (e1,e2,e3): lam = -2*Sin[6*d]; Rest^2 = Cos[6*d]^2
+  Nullstellen von Rest^2 in [0, 2 Pi): {Pi/12, Pi/4, (5*Pi)/12, (7*Pi)/12, (3*Pi)/4, (11*Pi)/12, (13*Pi)/12, (5*Pi)/4, (17*Pi)/12, (19*Pi)/12, (7*Pi)/4, (23*Pi)/12}
+  Anzahl 12; gleich Pi/12 + (Pi/6) n, n = 0..11: True
+  lam an den Nullstellen: {-2, 2}
+  Ausserhalb (Beispiele): Rest^2 bei Pi/24 = 1/2, bei Pi/6 = 1, bei Pi/48 = Cos[Pi/8]^2
+
+=== (B1) ===
+=== k682b B1: Strom K_k = 1/2 [W_k+1, W_k+2] (Stufe 1) und Strom des Stroms K2_k = 1/2 [K_k+1, K_k+2] (Stufe 2), allgemeine Phasen, Richtungen N ===
+  Stufe 1, k = 0: (Re, Im, Rest) entlang n'_k = {Cos[b + c], -Sin[b + c], 0}
+  Stufe 1, k = 1: (Re, Im, Rest) entlang n'_k = {Cos[a + c], -Sin[a + c], 0}
+  Stufe 1, k = 2: (Re, Im, Rest) entlang n'_k = {Cos[a + b], -Sin[a + b], 0}
+  => Phase p1_k = -(Summe der beiden anderen Feldphasen), Betrag 1, Rest 0.
+  Stufe 2, k = 0: (Re, Im, Rest) entlang n''_k = {Cos[2*a + b + c], Sin[2*a + b + c], 0}
+  Stufe 2, k = 1: (Re, Im, Rest) entlang n''_k = {Cos[a + 2*b + c], Sin[a + 2*b + c], 0}
+  Stufe 2, k = 2: (Re, Im, Rest) entlang n''_k = {Cos[a + b + 2*c], Sin[a + b + 2*c], 0}
+  => Phase p2_k = -(Summe der beiden Stufe-1-Phasen); mit a = -d, b = 2 Pi/3 - d, c = 4 Pi/3 - d:
+     Stufe-1-Phasen p1_k = {2*(d - Pi), 2*d - (4*Pi)/3, 2*d - (2*Pi)/3}  (delta-Anteil +2 d)
+     Stufe-2-Phasen p2_k = {-4*d + 2*Pi, -4*d + (8*Pi)/3, -4*d + (10*Pi)/3}  (delta-Anteil -4 d)
+
+=== (B2) ===
+=== k682b B2: exakte Tabelle Sektor x Stufe l (Phase 2^l delta = +-tau mod 2 Pi/3 (Klasse) bzw. mod 2 Pi (streng); delta in [0, 2 Pi) in Einheiten Pi; Pruefgleichung: 12 delta ungerade) ===
+  Im l=0 (Klasse, +-): Phase allein 6 Loesungen; mit Pruefgleichung 6 Loesungen, 2 Klassen mod Periode (Pi/3/2); delta/Pi = {1/12, 7/12, 3/4, 5/4, 17/12, 23/12}
+  Im l=1 (Klasse, +-): Phase allein 12 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/3); delta/Pi = {}
+  Im l=2 (Klasse, +-): Phase allein 24 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/6); delta/Pi = {}
+  Im l=3 (Klasse, +-): Phase allein 48 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/12); delta/Pi = {}
+  Im l=4 (Klasse, +-): Phase allein 96 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/24); delta/Pi = {}
+  Re l=0 (Klasse, +-): Phase allein 6 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/3/2); delta/Pi = {}
+  Re l=1 (Klasse, +-): Phase allein 12 Loesungen; mit Pruefgleichung 12 Loesungen, 2 Klassen mod Periode (Pi/3); delta/Pi = {1/12, 1/4, 5/12, 7/12, 3/4, 11/12, 13/12, 5/4, 17/12, 19/12, 7/4, 23/12}
+  Re l=2 (Klasse, +-): Phase allein 24 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/6); delta/Pi = {}
+  Re l=3 (Klasse, +-): Phase allein 48 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/12); delta/Pi = {}
+  Re l=4 (Klasse, +-): Phase allein 96 Loesungen; mit Pruefgleichung 0 Loesungen, 0 Klassen mod Periode (Pi/24); delta/Pi = {}
+  Im l=0 (Klasse, +): 3 Loesungen, 1 Klassen; delta/Pi = {1/12, 3/4, 17/12}
+  Im l=1 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Im l=2 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Im l=3 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Im l=4 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Re l=0 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Re l=1 (Klasse, +): 6 Loesungen, 1 Klassen; delta/Pi = {1/12, 5/12, 3/4, 13/12, 17/12, 7/4}
+  Re l=2 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Re l=3 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Re l=4 (Klasse, +): 0 Loesungen, 0 Klassen; delta/Pi = {}
+  Im l=0 (streng, +): 1 Loesungen; delta/Pi = {1/12}
+  Im l=1 (streng, +): 0 Loesungen; delta/Pi = {}
+  Im l=2 (streng, +): 0 Loesungen; delta/Pi = {}
+  Im l=3 (streng, +): 0 Loesungen; delta/Pi = {}
+  Im l=4 (streng, +): 0 Loesungen; delta/Pi = {}
+  Re l=0 (streng, +): 0 Loesungen; delta/Pi = {}
+  Re l=1 (streng, +): 2 Loesungen; delta/Pi = {1/12, 13/12}
+  Re l=2 (streng, +): 0 Loesungen; delta/Pi = {}
+  Re l=3 (streng, +): 0 Loesungen; delta/Pi = {}
+  Re l=4 (streng, +): 0 Loesungen; delta/Pi = {}

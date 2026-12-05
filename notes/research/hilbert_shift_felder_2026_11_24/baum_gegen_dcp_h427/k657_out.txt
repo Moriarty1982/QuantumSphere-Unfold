@@ -1,0 +1,117 @@
+==============================================================================================================
+H427 (k657)  Baum der Kette gegen Vorzeichen von delta_CP. T1-T4 gemaess Vorab_H427.md (ohne Urteil)
+==============================================================================================================
+Kontrolle H325 Teil C (x0 = u(2pi/3, e2), x1 = S(pi/6) x0): d = -15.000000 Grad bezueglich I = R(e8), +15.000000 bezueglich -I (H325: -15 / +15)
+Konventionen: Felder H426 U_k = u(2 pi k/3 - delta_R, n_k); delta_I(H426) = sign(c) delta_R; H325-Ablesung d = Phase der Kopie bezueglich der Einheit.
+
+==============================================================================================================
+T1  Richtungsphase der Kopien im Trefferzustand der Kette, abgelesen wie H325 Teil C
+==============================================================================================================
+
+--- (N) 1344 Faelle, c = +1, Fenster delta_R in (+0,+60) ---
+  Faelle ohne Treffer: 0; cos^2 am Treffer: {0.5: 1344}
+   1344 Faelle: delta_R(Treffer) = +15.000; H325-Ablesung d_k bezueglich I (k=0,1,2, gegen u(2pi k/3)) = (np.float64(-15.0), np.float64(-15.0), np.float64(-15.0)); Kopie 0 absolut = -15.0000; absolut minus 2pi k/3 = (np.float64(-15.0), np.float64(-15.0), np.float64(-15.0))
+         -> bezueglich I: d = -15.000 = -delta_R; delta_I(H426) = sign(c) delta_R = +15.000; d/delta_I(H426) = -1.000;  bezueglich der Zeit-Einheit sign(c) I: d_t = -15.000, d_t/delta_I(H426) = -1.000
+
+--- (N) 1344 Faelle, c = -1, Fenster delta_R in (-60,+0) ---
+  Faelle ohne Treffer: 0; cos^2 am Treffer: {0.5: 1344}
+   1344 Faelle: delta_R(Treffer) = -15.000; H325-Ablesung d_k bezueglich I (k=0,1,2, gegen u(2pi k/3)) = (np.float64(15.0), np.float64(15.0), np.float64(15.0)); Kopie 0 absolut = +15.0000; absolut minus 2pi k/3 = (np.float64(15.0), np.float64(15.0), np.float64(15.0))
+         -> bezueglich I: d = +15.000 = -delta_R; delta_I(H426) = sign(c) delta_R = +15.000; d/delta_I(H426) = +1.000;  bezueglich der Zeit-Einheit sign(c) I: d_t = -15.000, d_t/delta_I(H426) = -1.000
+
+--- (G) 336 Faelle (Kontrolle), c = +1, Fenster delta_R in (+0,+60) ---
+  Faelle ohne Treffer: 0; cos^2 am Treffer: {0.5: 672}
+    336 Faelle: delta_R(Treffer) = +15.000; H325-Ablesung d_k bezueglich I (k=0,1,2, gegen u(2pi k/3)) = (np.float64(-15.0), np.float64(-15.0), np.float64(-15.0)); Kopie 0 absolut = -15.0000; absolut minus 2pi k/3 = (np.float64(-15.0), np.float64(-15.0), np.float64(-15.0))
+         -> bezueglich I: d = -15.000 = -delta_R; delta_I(H426) = sign(c) delta_R = +15.000; d/delta_I(H426) = -1.000;  bezueglich der Zeit-Einheit sign(c) I: d_t = -15.000, d_t/delta_I(H426) = -1.000
+    336 Faelle: delta_R(Treffer) = +45.000; H325-Ablesung d_k bezueglich I (k=0,1,2, gegen u(2pi k/3)) = (np.float64(-45.0), np.float64(-45.0), np.float64(-45.0)); Kopie 0 absolut = -45.0000; absolut minus 2pi k/3 = (np.float64(-45.0), np.float64(-45.0), np.float64(-45.0))
+         -> bezueglich I: d = -45.000 = -delta_R; delta_I(H426) = sign(c) delta_R = +45.000; d/delta_I(H426) = -1.000;  bezueglich der Zeit-Einheit sign(c) I: d_t = -45.000, d_t/delta_I(H426) = -1.000
+
+--- (G) 336 Faelle (Kontrolle), c = -1, Fenster delta_R in (-60,+0) ---
+  Faelle ohne Treffer: 0; cos^2 am Treffer: {0.5: 672}
+    336 Faelle: delta_R(Treffer) = -45.000; H325-Ablesung d_k bezueglich I (k=0,1,2, gegen u(2pi k/3)) = (np.float64(45.0), np.float64(45.0), np.float64(45.0)); Kopie 0 absolut = +45.0000; absolut minus 2pi k/3 = (np.float64(45.0), np.float64(45.0), np.float64(45.0))
+         -> bezueglich I: d = +45.000 = -delta_R; delta_I(H426) = sign(c) delta_R = +45.000; d/delta_I(H426) = +1.000;  bezueglich der Zeit-Einheit sign(c) I: d_t = -45.000, d_t/delta_I(H426) = -1.000
+    336 Faelle: delta_R(Treffer) = -15.000; H325-Ablesung d_k bezueglich I (k=0,1,2, gegen u(2pi k/3)) = (np.float64(15.0), np.float64(15.0), np.float64(15.0)); Kopie 0 absolut = +15.0000; absolut minus 2pi k/3 = (np.float64(15.0), np.float64(15.0), np.float64(15.0))
+         -> bezueglich I: d = +15.000 = -delta_R; delta_I(H426) = sign(c) delta_R = +15.000; d/delta_I(H426) = +1.000;  bezueglich der Zeit-Einheit sign(c) I: d_t = -15.000, d_t/delta_I(H426) = -1.000
+
+==============================================================================================================
+T2  Fluss exp(theta G) aus dem reellen Feld gegen die Kette
+==============================================================================================================
+Fluss S(theta) u(2pi k/3, n_k) = U_k(delta_R = theta/2) (Rest 2.5e-16): delta_R = +theta/2 (H325 Teil A), Kernwinkel -3theta/2
+  (N), c = +1: Treffer cos^2 = 1/2 in delta_R (-60,60), also theta = 2 delta_R: {(30.0,): 1344}
+  (N), c = -1: Treffer cos^2 = 1/2 in delta_R (-60,60), also theta = 2 delta_R: {(-30.0,): 1344}
+  (G) Kontrolle, c = +1: Treffer cos^2 = 1/2 in delta_R (-60,60), also theta = 2 delta_R: {(-90.0, -30.0, 30.0, 90.0): 336}
+  (G) Kontrolle, c = -1: Treffer cos^2 = 1/2 in delta_R (-60,60), also theta = 2 delta_R: {(-90.0, -30.0, 30.0, 90.0): 336}
+  kanonisch c = +1, theta = +30: Ordnung (0, 1, 2), Wort ((U0U1)U2), Kernwinkel 45.0000, cos^2 = 0.500000
+  kanonisch c = -1, theta = -30: Ordnung (0, 2, 1), Wort ((U0U2)U1), Kernwinkel 135.0000, cos^2 = 0.500000
+  kanonisch c = +1, theta = -30: Ordnung (0, 1, 2), Wort ((U0U1)U2), Kernwinkel 75.0000, cos^2 = 0.066987
+  kanonisch c = -1, theta = +30: Ordnung (0, 2, 1), Wort ((U0U2)U1), Kernwinkel 105.0000, cos^2 = 0.066987
+  Zeit: Unter exp(t c G) ist theta = c t. Phase der Richtungen d(t) bezueglich R(e8) und Rate:
+   c = +1: dphi/dt bezueglich R(e8) = -0.50000 (H425: -c/2 = -0.5); bezueglich I = sign(c) R(e8): -0.50000 (positiv)
+   c = -1: dphi/dt bezueglich R(e8) = +0.50000 (H425: -c/2 = +0.5); bezueglich I = sign(c) R(e8): -0.50000 (positiv)
+  Hit in Uhrzeit t = theta/c: c = +1: theta = +30 Grad -> t = +30 Grad > 0; c = -1: theta = -30 Grad -> t = (-30)/(-1) = +30 Grad > 0 (beide Welten laufen vorwaerts in t)
+
+==============================================================================================================
+T3  sin delta_CP fuer den Kettenbaum
+==============================================================================================================
+Zustand: c>0 -> delta_R=+15, Baum der Kette. Spiegelbild (c,delta)->(-c,-delta) mit k->-k: c<0, delta_R=-15, t'=(n0,n2,n1).
+Flavor-i = fest I = R(e8) oder Zeit-Einheit des Zweigs sign(c) I. delta_e: (S8) delta_e = H325-Ablesung d in der Flavor-i-Einheit; (Daten) sign delta_e = s = sigma.
+  c=+1, Flavor-i = fest I                  (i) von links   (N): sigma=-1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888, dCP=258.49]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888]
+  c=+1, Flavor-i = fest I                  (i) von links   (G): sigma=+1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit +0.979888, dCP=101.51]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=-0.950849, bez. Zeit-Einheit -0.950849]
+  c=+1, Flavor-i = fest I                  (ii) von rechts (N): sigma=+1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit +0.979888, dCP=101.51]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=-0.950849, bez. Zeit-Einheit -0.950849]
+  c=+1, Flavor-i = fest I                  (ii) von rechts (G): sigma=-1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888, dCP=258.49]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888]
+  c=+1, Flavor-i = Zeit-Einheit sign(c)I   (i) von links   (N): sigma=-1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888, dCP=258.49]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888]
+  c=+1, Flavor-i = Zeit-Einheit sign(c)I   (i) von links   (G): sigma=+1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit +0.979888, dCP=101.51]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=-0.950849, bez. Zeit-Einheit -0.950849]
+  c=+1, Flavor-i = Zeit-Einheit sign(c)I   (ii) von rechts (N): sigma=+1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit +0.979888, dCP=101.51]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=-0.950849, bez. Zeit-Einheit -0.950849]
+  c=+1, Flavor-i = Zeit-Einheit sign(c)I   (ii) von rechts (G): sigma=-1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888, dCP=258.49]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888]
+  c=-1, Flavor-i = fest I                  (i) von links   (N): sigma=+1, d_I(Flavor-i)=+15.000, S8: sign delta_e=+1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit -0.979888, dCP=101.51]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit -0.979888]
+  c=-1, Flavor-i = fest I                  (i) von links   (G): sigma=-1, d_I(Flavor-i)=+15.000, S8: sign delta_e=+1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit +0.979888, dCP=258.49]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=+0.950849, bez. Zeit-Einheit -0.950849]
+  c=-1, Flavor-i = fest I                  (ii) von rechts (N): sigma=-1, d_I(Flavor-i)=+15.000, S8: sign delta_e=+1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit +0.979888, dCP=258.49]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=+0.950849, bez. Zeit-Einheit -0.950849]
+  c=-1, Flavor-i = fest I                  (ii) von rechts (G): sigma=+1, d_I(Flavor-i)=+15.000, S8: sign delta_e=+1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit -0.979888, dCP=101.51]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit -0.979888]
+  c=-1, Flavor-i = Zeit-Einheit sign(c)I   (i) von links   (N): sigma=-1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888, dCP=258.49]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888]
+  c=-1, Flavor-i = Zeit-Einheit sign(c)I   (i) von links   (G): sigma=+1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit +0.979888, dCP=101.51]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=-0.950849, bez. Zeit-Einheit -0.950849]
+  c=-1, Flavor-i = Zeit-Einheit sign(c)I   (ii) von rechts (N): sigma=+1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=-1 (WIDERSPRUCH zu Daten); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=+0.979888, bez. Zeit-Einheit +0.979888, dCP=101.51]  [S8: sin2 th13=0.01012, |Ue1|^2=0.6490, sin dCP(Flavor-i)=-0.950849, bez. Zeit-Einheit -0.950849]
+  c=-1, Flavor-i = Zeit-Einheit sign(c)I   (ii) von rechts (G): sigma=-1, d_I(Flavor-i)=-15.000, S8: sign delta_e=-1 -> s*sign=+1 (konsistent); [Daten: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888, dCP=258.49]  [S8: sin2 th13=0.02180, |Ue1|^2=0.6808, sin dCP(Flavor-i)=-0.979888, bez. Zeit-Einheit -0.979888]
+
+Beantwortung Kernfrage T3 (Konvention (i)+(N) und (ii)+(G), konsistent mit S8):
+   c=+1 Flavor-i = fest I                  (i) von links   (N): konsistent=True, sin dCP bez. Flavor-i = -0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 258.49
+   c=+1 Flavor-i = fest I                  (ii) von rechts (G): konsistent=True, sin dCP bez. Flavor-i = -0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 258.49
+   c=+1 Flavor-i = Zeit-Einheit sign(c)I   (i) von links   (N): konsistent=True, sin dCP bez. Flavor-i = -0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 258.49
+   c=+1 Flavor-i = Zeit-Einheit sign(c)I   (ii) von rechts (G): konsistent=True, sin dCP bez. Flavor-i = -0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 258.49
+   c=-1 Flavor-i = fest I                  (i) von links   (N): konsistent=True, sin dCP bez. Flavor-i = +0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 101.51
+   c=-1 Flavor-i = fest I                  (ii) von rechts (G): konsistent=True, sin dCP bez. Flavor-i = +0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 101.51
+   c=-1 Flavor-i = Zeit-Einheit sign(c)I   (i) von links   (N): konsistent=True, sin dCP bez. Flavor-i = -0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 258.49
+   c=-1 Flavor-i = Zeit-Einheit sign(c)I   (ii) von rechts (G): konsistent=True, sin dCP bez. Flavor-i = -0.979888, bez. Zeit-Einheit des Zweigs = -0.979888, dCP(Flavor-i) = 258.49
+
+==============================================================================================================
+T4  Unabhaengigkeit: jede Bestandswahl einzeln umdrehen (alle anderen auf Basis)
+==============================================================================================================
+Basis: c>0, (i) von links, Lage (N), Flavor-i = I = R(e8), pi = id, s_b = +1, k-Numerierung +, Wirkungsseite n3.W.
+Marker: tau = Vorzeichen von d (H325-Ablesung bezueglich fest I) des Kettenbaums (Treffer delta_R, c>0). sin = sin dCP bezueglich I mit sign delta_e = s = sigma (Daten, wie k552c).
+Winkel passen = (sin2 th13, |Ue1|^2) = (0.02180, 0.6808) der Basis.
+  Basis                                           : Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = -1; sin dCP = -0.979888 (258.49 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  Konvention (i) -> (ii)                          : Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = +1; sin dCP = +0.979888 (101.51 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  Lage (N) -> (G), Treffer delta_R > 0 (kleinster): Treffer delta_R [(15.0, 45.0)] (112 Faelle, ohne 0); tau = -1; sigma = +1; sin dCP = +0.979888 (101.51 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  Lage (N) -> (G), Treffer delta_R < 0 (kleinster): Treffer delta_R [(-15.0, -45.0)] (112 Faelle, ohne 0); tau = +1; sigma = -1; sin dCP = -0.979888 (258.49 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  pi = id -> (0 1)                                : Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = -1; sin dCP = -0.979888 (258.49 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  pi = id -> (0 2)                                : Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = -1; sin dCP = -0.979888 (258.49 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  pi = id -> (1 2) (k -> -k Numerierung der Kopien im Pruefgl.): Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = -1; sin dCP = -0.979888 (258.49 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  s_b = +1 -> -1                                  : Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = -1; sin dCP = +0.969915 (104.09 Grad); Winkel passen: NEIN (s13 0.00828, Ue1^2 0.6808)
+  Numerierung der Phasen k -> -k (nu = -1) in Feldern: Treffer delta_R [(-15.0,)] (224 Faelle, ohne 0); tau = +1; sigma = +1; sin dCP = +0.979888 (101.51 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  Seite der Wirkung n3.W -> W.n3                  : Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = -1; sin dCP = -0.979888 (258.49 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  Flavor-i = I -> -I                              : Treffer delta_R [(15.0,)] (224 Faelle, ohne 0); tau = -1; sigma = +1; sin dCP = +0.979888 (101.51 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+  Zeit c = +1 -> -1                               : Treffer delta_R [(-15.0,)] (224 Faelle, ohne 0); tau = +1; sigma = +1; sin dCP = +0.979888 (101.51 Grad); Winkel passen: ja (s13 0.02180, Ue1^2 0.6808)
+
+Tabelle T4 (relativ zur Basis; tau = Vorzeichen Kettenbaum bez. I, sin = sin dCP bez. I):
+  Basis                                                       : tau bleibt, sin dCP bleibt, Winkel ok -> inert
+  Konvention (i) -> (ii)                                      : tau bleibt, sin dCP flippt, Winkel ok -> GETRENNT: nur sin dCP
+  Lage (N) -> (G), Treffer delta_R > 0 (kleinster)            : tau bleibt, sin dCP flippt, Winkel ok -> GETRENNT: nur sin dCP
+  Lage (N) -> (G), Treffer delta_R < 0 (kleinster)            : tau flippt, sin dCP bleibt, Winkel ok -> GETRENNT: nur Baum
+  pi = id -> (0 1)                                            : tau bleibt, sin dCP bleibt, Winkel ok -> inert
+  pi = id -> (0 2)                                            : tau bleibt, sin dCP bleibt, Winkel ok -> inert
+  pi = id -> (1 2) (k -> -k Numerierung der Kopien im Pruefgl.): tau bleibt, sin dCP bleibt, Winkel ok -> inert
+  s_b = +1 -> -1                                              : tau bleibt, sin dCP flippt, Winkel verworfen -> GETRENNT: nur sin dCP
+  Numerierung der Phasen k -> -k (nu = -1) in Feldern         : tau flippt, sin dCP flippt, Winkel ok -> GEMEINSAM
+  Seite der Wirkung n3.W -> W.n3                              : tau bleibt, sin dCP bleibt, Winkel ok -> inert
+  Flavor-i = I -> -I                                          : tau bleibt, sin dCP flippt, Winkel ok -> GETRENNT: nur sin dCP
+  Zeit c = +1 -> -1                                           : tau flippt, sin dCP flippt, Winkel ok -> GEMEINSAM
+
+Ende k657.

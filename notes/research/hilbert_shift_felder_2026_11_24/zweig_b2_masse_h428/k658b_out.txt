@@ -1,0 +1,19 @@
+Tatsaechliche Ausgabe des Wolfram-Kernels (WolframLanguageEvaluator) fuer k658b_gegenprobe.wl, Print-Zeilen; Matrizen-Nullen gekuerzt; keine Warnungen/Messages.
+T1 exakt (symbolisch, rho, d, kp, a, b, c reell)
+tm^3 = 1: True; rr.tm.rr = tm^T: True
+rr.em1.rr - em1: 0 (3x3 Nullmatrix)   rr.em2.rr + em2: 0 (3x3 Nullmatrix)
+R Nhat(b,c) R = Nhat(-b,c): True
+R C(rho,d) R - C(rho,-d) (Null erwartet): 3x3 Nullmatrix
+P(pi-a) + R P(a) R (Null erwartet): 3x3 Nullmatrix
+conj(R (C+P(a)) R) - (C + P(pi-a)) (Null erwartet): 3x3 Nullmatrix
+conj(C+P(a)) - (C(rho,-d) - P(a)) (K, Null erwartet): 3x3 Nullmatrix
+Charakteristische Polynome C+P(a) und C+P(pi-a) gleich: True
+Folgerung: Ue(B2) = R conj(Ue) (Phasen), Un(-b) = R Un(b), V_B2 = Ue(B2)^+ Un(-b) = Ue^T Un = conj(V) (Un reell), also |V|^2 gleich, J -> -J, sin dCP -> -sin dCP (Rephasierung diag.conj(V).diag).
+T2 exakt im kanonischen Fall (phi = 0, rho = 1, P = 0, delta_R = Pi/12, delta_e = -(Pi/12 + 2 Pi/3), S8: sign delta_e = -1)
+Kopien amp_k (k = 0,1,2): {(3 + Sqrt[3])/2, (3 - Sqrt[3])/2, 0} = {2.36603, 0.633975, 0.}
+Brannen-Werte 1 + Sqrt2 cos(delta_e + 2 Pi j/3) (j = 0,1,2): {0, (3 + Sqrt[3])/2, (3 - Sqrt[3])/2} = {0., 2.36603, 0.633975}
+Eigenwerte C(1, delta_e) exakt: {(3 + Sqrt[3])/2, (3 - Sqrt[3])/2, 0} = {2.36603 - 2.22045*10^-16 I, 0.633975 - 5.55112*10^-17 I, 0.}   (numerische Restimaginaerteile 1e-16, Rundung)
+Mengen gleich (Platzmassen = Kopienmassen als Menge): True
+Zuordnung nach Rang: Platz tau (j=1) <-> Kopie 0: True; Platz mu (j=2) <-> Kopie 1: True; Platz e (j=0) <-> Kopie 2: True
+Brannen-Index j = k+1 (mod 3) reproduziert die Rangzuordnung exakt; j = k (wortgleich) tut es nicht: j=k Werte gleich? {False, False, False}
+Spiegel (c<0, delta_R = -Pi/12): Kopien amp'_k = {(3 + Sqrt[3])/2, 0, (3 - Sqrt[3])/2} = amp_(-k): {True, True, True}

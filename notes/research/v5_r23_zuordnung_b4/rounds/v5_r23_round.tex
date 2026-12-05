@@ -1,0 +1,171 @@
+\clearpage
+% ============================================================================
+\section*{v5-r23 Source-Only: Reading C1, Class \texorpdfstring{\(j\)}{j} Without Z5, Z5 as Bit B4 (H452--H454)}
+\addcontentsline{toc}{section}{v5-r23 Source-Only: Reading C1, Class \texorpdfstring{\(j\)}{j} Without Z5, Z5 as Bit B4 (H452--H454)}
+\label{sec:v5-r23-copy-assignment-b4}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r22 (Section~\ref{sec:v5-r22-plane-b1}) had struck the bit B1 and left the seed list at \(7\) numbers, \(0\) bits and \(9\) structural settings.  The strike of B2 (v5-r21, Section~\ref{sec:v5-r21-b2-order}) rested on S6, S8, Z5/H263 (dictionary copy \(\leftrightarrow\) edge, \(a_0=30^\circ\)) and on two readings counted as stock, the check equation in the Re sector and reading C1.  On 5 December 2026 three tests followed, each with an advance note committed before the computation: whether reading C1 (Im sector reads the field plane, Re sector the current plane) follows from the check equation, S3 and H264 (H452); whether the Re class \(j\) (assignment copy \(\leftrightarrow\) edge) follows without Z5 from H264 and the dictionary of H430 (H453); whether Z5 is a number or a discrete choice of the assignment generation \(\to\) copy (H454).  H452 is refuted by the wording of its advance rule (criterion K4), H453 is refuted, H454 holds partly.  On the basis of H454 the author decided on 5 December 2026 to carry Z5 as a bit, B4.  The list now has \(6\) numbers, \(1\) bit and \(9\) structural settings.
+All results are recorded as they stand.  The layer contains no computation of its own: it records the four items (three tests and the decision) with their verdicts, reservations and status.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r23 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed; the register of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) is not touched either: no row moves, no value moves.
+
+The notation of the earlier layers is used; the layer introduces no new input.  Write \(\delta\) for the phase of the copies, \(j\) for the Re class (assignment copy \(\leftrightarrow\) edge, H447), \(j_{\rm eff}\in\{0,1,2\}\) for the effective class of the Re currents, \((t,\varepsilon)\) for the assignment \(\sigma(g)=\varepsilon g+t\) of generation \(g\) to copy \(\sigma(g)\) (setting N1 of k683), \(a(x)=-a_0-\mathrm{edge}\cdot x/2\) for the position of the perturbation at \(x\), \(\mathrm{Z01}=-31.1338^\circ\) for the position of the Z01 hit (\(a_0=30^\circ\), edge \(=+1\), \(x=\varphi=2.26761^\circ\)), \(s_b\) for the branch sign, and the Bahn \(K_k=\tau^kK_0\) of H430 for the orbit of the Re-current copies.  The seed entries are as in the list of 5 December 2026: Z5 (\(a_0=30^\circ\), dictionary H263) is the entry that becomes B4 here.
+
+\subsection*{v5-r23 strand reading C1, class \texorpdfstring{\(j\)}{j}, Z5 (H452--H454)}
+\label{subsec:v5-r23-strand}
+
+\paragraph{Theoremlet v5-r23.1 (H452, k682 in Python, true commutators, k682b in Wolfram, exact for the phases; advance note 9bb476fe; scripts \texttt{k682\_\allowbreak c1\_\allowbreak h452.py}, \texttt{k682b\_\allowbreak gegenprobe.wl}).  Refuted by the wording of the advance rule (K4 violated); mostly not blind.}
+Does reading C1 follow from the check equation (on the stage-0 fields), S3 and H264?  K1, K2, K3 and K5 are met, K4 is not.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Check equation (K1, met).  Remainder \(=|\cos6\delta|\), \(\lambda=\pm2\sin6\delta\) (Python \(10^{-14}\), Wolfram symbolic).  Exactly solvable at \(\delta\in\pi/12+(\pi/6)\mathbb Z\) only: \(12\) points in \([0,2\pi)\) (grid \(\pi/1200\): \(12\) of \(2400\); Wolfram \(12\), equality True); on all \(1344\) N and \(336\) line triples \(16128/16128\) resp.\ \(4032/4032\) for the candidates, \(0\) of \(40320\) for non-candidates.
+\item[(B)] Im sector (K2, met).  Field \(1\) class (\(\delta=\pi/12\); \(2\) with sign \(\pm\)), current \(0\), current of the current \(0\) (also stages \(3\), \(4\): \(0\)).  Example: current at \(\delta=\pi/24\) gives remainder \(0.7071\) (as H435).
+\item[(C)] Re sector (K3, met).  Field \(0\) (\(\delta=\pi/6\): remainder \(1\)), current \(1\) class (\(\delta=\pi/12\bmod\pi/3\); \(2\) with \(\pm\)), current of the current \(0\) (stages \(3\), \(4\): \(0\)).  The variant ``strict'' (without class change \(j\)) gives the same table (Im \(1/0/0\), Re \(0/1/0\)).
+\item[(D)] Tower and period (K5, met with a remark).  True commutators: modulus \(1\) and remainder \(0\) on \(n'_k=n_{k+1}\times n_{k+2}/|\cdot|\) in all \(1680\) direction sets, stages \(0\)--\(3\); the stage-\(l\) phase is \((-2)^l\delta\) (symbolic for \(l=1,2\), numerical \(l\le4\): \(-1,2,-4,8,-16\)).  So the uniqueness of (B) and (C) holds without a bound on the commutator stage (stages \(0\)--\(4\) checked; computationally for all \(l\): phase \(2^l\delta\equiv\pm\tau\bmod2\pi/3\) with \(\delta\in\pi/12+(\pi/6)\mathbb Z\) gives Im only \(l=0\), Re only \(l=1\)).  Period (B2) from the commutators: with class change \((2\pi/3)/2^l\), strict \(2\pi/2^l\).
+\item[(E)] Class \(j_{\rm eff}\) (K4, \emph{not} met).  Under S1/S3 and equality of the currents three current classes remain in the Re sector, \(j_{\rm eff}=0,1,2\), per (order, direction set).  Z01 exactly is met only by \(j_{\rm eff}=0\) (order \(g\), \(+G\); \(1\) of \(6\)); \(s_b=+1\) there.  Modulo \(120^\circ\) (copy step in the position) all three lie at \(\mathrm{Z01}+120^\circ k\), but \(s_b=(+1,\text{none},-1)\): \(j_{\rm eff}=2\) gives \(s_b=-1\) within the tolerance band (deviation \(0.00096\), \(\sin\delta_{CP}=+0.982\), the known partner of H435), \(j_{\rm eff}=1\) does not fit.  The class \(j_{\rm eff}\) is no symmetry of the result.
+\item[(F)] Control D (met, H449 reproduced).  432 configurations (\(\delta_0=m\pi/12\), \(m\) odd, \(\delta(x)=\delta_0-x/2\), \(\pm s_{\rm Re}\), \(2\) orders, \(j=0..2\), \(3\) direction sets): check equation exact in \(432/432\); Z01 (position S) exact in \(36\) (\(g/{+G}\) and \(g^{-1}/{-G}\), \(18\) each), all with \(s_b=+1\), \(\sin\delta_{CP}=-0.98\) and all with \(j_{\rm eff}=0\); the direction set (N, line \(o=\pm1\)) has no influence; position F: \(0\) hits; S6 (\(+G\)) drops the \(g^{-1}/{-G}\) half.  Remainder at \(x=\varphi\) \(0.118453=|\cos6\delta(\varphi)|\), position \(-31.13381^\circ=\mathrm{Z01}(\varphi)\), \(da/dx=-\tfrac12\), check equation exact in \(36\) of \(72\) (all at \(\pi/12\), none at \(\pi/6\)), field plane \(=\) current plane (difference \(0\)).
+\end{enumerate}
+Verdict (rule of the advance note): refuted by the wording, because K4 asked for a single class under symmetries.  Python and Wolfram agree (phases of stages \(1\) and \(2\) symbolic on the direction N and in general phases \(a,b,c\); exact fraction table).  Not repeated in Wolfram: remainder, position, Z01, \(s_b\) and the \(1344/336\) direction sets (Python only).
+\emph{Derived:} the stage-\(l\) phase of the true commutators is \((-2)^l\delta\); the check equation on the fields allows only \(\delta\in\pi/12+(\pi/6)\mathbb Z\); so the stage follows for every tree value (Im \(\pi/12\to l=0\), Re \(\pi/6\to l=1\), never another).  The plane assignment per sector (Im field, Re current) is a consequence, not a choice, \emph{under the rule}.  \emph{Set (stays):} (a) the rule ``tree value \(=\) phase of field or commutator current'' with the check equation on stage \(0\) (fields as \(U\)) in both sectors; applied to the object that carries the tree value the check equation is not solvable in the Re sector (remainder \(1\) at \(\pi/6\)); the stage-\(0\) reading is part of C1, not forced by the check equation (it is the reading in which the check equation is a relation ``fields \(\to\) currents'', cf.\ H264); (b) S3 (tree values), H264, Z5 (position formula with \(a_0=30^\circ\), checked backwards), S6, S8, H263; (c) the class \(j_{\rm eff}\) (E).  \emph{After the fact:} order \(g\) against \(g^{-1}\) and \(j_{\rm eff}=0\) are selected through Z01 (as in H449), not through the check equation or the rule.  \emph{Not blind:} (A), (B), (C) and the Im half were foreseeable from H293/H435/H449 and one line of arithmetic; new are the enumeration over all stages and direction sets, the measurement of the period from the commutators, the uniqueness without a stage bound, and the classification of the classes \(j_{\rm eff}\) (E), which the advance note had summarized under ``stock symmetries''.
+\emph{What it means for the remark C1 at the strike of B2.}  The plane assignment of C1 follows from the check equation on stage \(0\), S3 and H264 and is no choice of its own any more; the remark C1 shrinks to the stage-\(0\) reading of the check equation and to the class \(j_{\rm eff}\) (Z5/H263), which separates the partner \(s_b=-1\) (\(j_{\rm eff}=2\)).  Read narrowly (K4 only on the plane assignment) the verdict would be ``holds partly''; which reading applies is for the author.  Seed list at the moment of the test unchanged (\(7\), \(0\), \(9\)).
+
+\paragraph{Theoremlet v5-r23.2 (H453, k683 in Python, k683b in Wolfram, exact in three stateless blocks; advance note 182bbfa8; scripts \texttt{k683\_\allowbreak klasse\_\allowbreak j\_\allowbreak h453.py}, \texttt{k683b\_\allowbreak gegenprobe.wl}).  Refuted (rule of the advance note).}
+Does the Re class \(j=0\) follow without Z5 from H264 and the dictionary of H430?  K1 is met, K2 and K3 are not: without an additional choice H264 and the H430 rules do not fix the offset \(t\) in the Re sector (\(0\) of \(9\) variants unique).
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] \((t,\varepsilon)\mapsto j_{\rm eff}\) (K1, met).  Setting (N1): generation \(g\) sits on copy \(\sigma(g)=\varepsilon g+t\).  This is exactly \texttt{fields}\((\delta,\text{order},j)\) with \(j=-\varepsilon t\) (\(\varepsilon=+1\), order \(g\)) resp.\ \(j=+t\) (\(\varepsilon=-1\), order \(g^{-1}\)) (Python \(1.3\cdot10^{-15}\) over \(1344\) triples; Wolfram symbolic in \(\delta\)).  H264 on the generations: the edge current \(J_g\) lies in copy \(\sigma(g)\) (modulus \(1\), remainder \(0\), all \(6\)).  Current phases exact (Wolfram, \(\delta=\pi/12\)): \(K_k=u(2\delta+2\pi(\mathrm{pos}_k+j)/3,n'_k)\).  The \(6\) assignments give \(6\) different current signatures; the map is unique and injective.  Only \((t=0,\varepsilon=+)\) is Z01 (\(j_{\rm eff}=0\), phases \(30^\circ,150^\circ,270^\circ\), \(a(\varphi)=-31.1338^\circ\), \(s_b=+1\)); \((1,+)\): \(j_{\rm eff}=2\), \(a=-151.1338^\circ\) (\(-120^\circ\) from Z01), \(s_b=-1\) (fits to \(0.01\)); \((2,+)\): \(j_{\rm eff}=1\), \(a=+88.8662^\circ\), no \(s_b\); \((0,-)\): \(j_{\rm eff}=0\), \(a=+91.1338^\circ\), none; \((1,-)\): \(j_{\rm eff}=1\), \(a=-28.8662^\circ\) (\(+2.27^\circ\) from Z01), \(s_b=+1\) (fits to \(0.01\)); \((2,-)\): \(j_{\rm eff}=2\), \(a=-148.8662^\circ\), \(s_b=-1\) (the partner).  Control D: \(36\) of \(72\) exact, Z01 hits only \((+1,g,0)\) and the \(K\) mirror \((-1,g^{-1},0)\); remainder \(0.118453\) at \(x=\varphi\), \(a=-31.13380729^\circ\), \(s_b=+1\) as H449/H452.
+\item[(B)] H430 rules in the Re sector.  (Re-current copies as copies; operator \(C_g(x)\), \(g\,n'_k=n'_{k+1}\); \(F'=(n'_0+n'_1+n'_2)/\sqrt3\); S8.)  The Bahn \(K_k=\tau^kK_0\) holds for order \(g\) and \emph{every} class \(j\), for \(g^{-1}\) never (Wolfram True/True/True against False/False/False): it excludes \(\varepsilon=-1\), it does not fix \(j\).  The spectrum of \(C_g(x)\) \(=\) copy masses for six \(x=\pm\theta_c\) (\(30^\circ,90^\circ,\dots,330^\circ\)) in every class \(j\); \(F'\) always carries one copy (eigenvalue \(1+\sqrt2\cos x\)), \(C_\tau(x-120^\circ)=C_g(x)\) (symbolic).  The class \(j\) enters none of these rules; \(j\) only shifts which copy carries which mass; only the S8 sign (reading of copy \(0\): \(j=0,1\): \(+\); \(j=2\): \(-\)) depends on \(j\).  Table ``which \(t\) the rules allow'' (order \(g\), \(t=-j\)): \emph{without a choice of the Re generation on \(F'\), \(t\) is unique in \(0\) of \(9\) (S8, branch) variants} (always \(j=0,1,2\)).  With a choice (copy index \(c_F\) or mass rank; \(3\) S8 variants \(\times\,3\) branch variants \(\times\,6\) choices \(=54\) cells) \(t\) is unique in \(8\) cells, of which \(j_{\rm eff}=0\) in \(2\): (\(c_F=1\), S8-R, branch \(+\)) and (\(c_F=2\), S8-Im, branch \(+\)); the other six unique cells give \(j=1\) or \(2\).  The Im rule ``lightest Re generation on \(F'\), branch \(+\), S8 as Im (sign \(-\))'' allows \emph{no} class; with S8-R \(j=0,1\) remain.  Brannen offset \(b_k-k\) (exact): in branch \(+\) uniformly \(=-c_F\), in branch \(-\) not uniform; Im sector (H430): \(c_F=2\), offset \((1,1,1)\), branch \(+\).
+\item[(C)] One offset for both sectors.  (Ca) Same uniform Brannen offset \((1,1,1)\) as Im \(\Rightarrow\) branch \(+\), \(c_F=2\): allowed \(j=0\) with S8-Im (\(j_{\rm eff}=0\), Z01, \(s_b=+1\)), but \(j=1\) with S8-R (\(j_{\rm eff}=1\)) and all three without S8.  (Cb) Im rank assignment \((e,\mu,\tau)\to\) copies \((2,1,0)\) as \((t=2,\varepsilon=-)\): \(g^{-1}\), \(j=2\), \(j_{\rm eff}=2\), \(s_b=-1\) (the exact partner, no Z01 hit).  (Cc) Class of the Im chain \(j=0\) as \(t=0\): \(j_{\rm eff}=0\) (that is Z5/H263 itself, not derived).  (Cd/Ce) Brannen offset \(+1\) as \(t=\pm1\): \(j_{\rm eff}=2\) resp.\ \(1\), no Z01.
+\end{enumerate}
+Verdict (rule of the advance note): refuted.  K1 met (\(6\) of \(6\), Wolfram exact; the translation \(t\leftrightarrow j\) is setting N1, a renaming of the fields, checked; the content of H264 is ``the edge current lies in the third copy'', checked for all \(6\)).  K2 not met (\(0\) of \(9\) unique without a choice; unique only with a choice, \(8\) of \(54\) cells, then dependent on the S8 reading in the Re sector, which the stock does not fix).  K3 not met without an additional reading (\(j_{\rm eff}=0\) in single cells; with another reading (S8-R in Ca) \(j_{\rm eff}=1\), with the Im rank rule no class).  Python and Wolfram agree (current phases of all \(6\) assignments, \(n'_k\), Bahn, spectrum, table \((j,x)\to c_F\), branch, offset); not repeated in Wolfram: position \(a(\varphi)\) and \(s_b\) (Python only, numerical, values identical with k682).
+\emph{Derived:} (1) \((t,\varepsilon)\leftrightarrow(\text{order},j)\) and \(j_{\rm eff}\) are unique (A); H264 puts the current of generation \(g\) in copy \(\sigma(g)\).  (2) The Re rules (spectrum, Bahn, \(F'\), \(\tau\) form) are exactly invariant under the class \(j\); only \(\varepsilon=+\) follows from the Bahn.  (3) Branch \(+\) gives the uniform offset \(-c_F\).  (4) Ca with S8-Im: \(j=0\).  \emph{Set / choices, named openly:} (N1) \(\sigma(g)=\varepsilon g+t\) and phase \(2\pi g/3-s\delta\) per generation; (N2) transfer of the H430 rules to the current copies with \(n'_k\), \(F'\), Bahn from \(\tau\); \emph{which Re generation lies on \(F'\)} (not in the stock); \emph{S8 in the Re sector} (R: reading of copy \(0\), Im: sign \(-\), free); branch \(+\) or \(-\).  Z5/H263 (copy \(k\leftrightarrow\) generation \(k\)) stands behind \(t=0\) as before.  \emph{After the fact:} that (\(c_F=2\), S8-Im, branch \(+\)) gives \(j=0\) was noticed only after the computation and follows from repeating the Im configuration (same copy, same S8 sign); the cells were not chosen beforehand.  \emph{Not blind:} (A) at \(t=0\) (H264 a); that the rules are invariant under \(j\) was near after H431/H432.  \emph{New:} the full map \((t,\varepsilon)\to j_{\rm eff}\) and the table of cells.  \emph{Limit:} Re ``masses'' \(1+\sqrt2\cos(\text{current phase})\) is the transfer of the Im Brannen formula; not checked against data for Re.
+\emph{What it means for the strike of B2.}  B2 stays struck, because Z5 is an entry of the seed list and the derivation of B2 from S6, S8 and Z5 holds unchanged; but the Re class \(j=0\) is \emph{not} derived without Z5 from H264 and H430: the dependence on Z5/H263 (alternatively on ``Re generation on \(F'\)'' and ``S8 in the Re sector'') stays and is recorded openly.  Confirms the early warning of H431/H432 (the Re flow leaves \(j\) free).  Seed list at the moment of the test unchanged (\(7\), \(0\), \(9\)).
+
+\paragraph{Theoremlet v5-r23.3 (H454, k684 in Python, importing k475 and k683 without their outputs, k684b in Wolfram, exact in two stateless programs A and B with their own set-up as k475b; advance note 9b02ba3c; scripts \texttt{k684\_\allowbreak z5\_\allowbreak h454.py}, \texttt{k684b\_\allowbreak gegenprobe.wl}).  Holds partly (largely not blind).}
+Is Z5 (\(a_0=30^\circ\)) a number or a discrete choice of the assignment generation \(\to\) copy?  K1 met, K2 met (with the Bahn of H430), K3 not met.  Z5 is no continuous number but a discrete choice; the stock without Z5 does not fix it.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Admissible positions (K1, met).  Convention \(a(x)=-a_0-\mathrm{edge}\cdot x/2\), edge \(=+1\) (Z01 type, \(da/dx=-\tfrac12\)), edge \(=-1\) (Z11 type, \(da/dx=+\tfrac12\)); \(x=\varphi\).  The \(12\) assignments of H258: \(a_0\bmod180^\circ\in\{0,30,60,90,120,150\}\), each with edge \(\pm1\): \(12\) different \((a_0,\mathrm{edge})\), \(a_0\) exactly a multiple of \(30^\circ\) (Python \(1.4\cdot10^{-13}\); Wolfram exact: line \(\theta\) and \(\tan\) position \(=\tan(\theta\mp y/2)\) symbolic).  In the data window (H347: \(a_0\in[16.95^\circ,39.71^\circ]\)) lie \(2\) of \(12\): Z01 (\(a_0=30^\circ\), edge \(+1\), \(a=-31.1338^\circ\)) and Z11 (\(a_0=30^\circ\), edge \(-1\), \(a=-28.8662^\circ\)); they differ only in the sign of the \(x/2\) term.  The \(6\) assignments \((t,\varepsilon)\) of H453 (\(s_{\rm Re}=+1\)): \((0,+)\) \(a_0=30^\circ\), \((1,+)\) \(150^\circ\), \((2,+)\) \(270^\circ\), all edge \(+1\) (Z01, Z05, Z03); \((0,-)\) \(270^\circ\), \((1,-)\) \(30^\circ\), \((2,-)\) \(150^\circ\), all edge \(-1\) (Z07, Z11, Z09).  They are exactly the six H258 assignments with antilinear mirror (\(s\): \(K=\)True); the six with \(K=\)False (Z00, Z02, Z04, Z06, Z08, Z10) are no generation permutations.  \(a_0=30^\circ\) occurs twice: \((0,+)\) [Z01 exact, \(s_b=+1\)] and \((1,-)\) [Z11].
+\item[(B)] Continuity (K1, met).  (1) The dimension of the space of equivariant \(L\) per assignment is \(1\) for all \(12\) (Python SVD, Wolfram Solve); the doublet occurs once in the current representation, \(L\) is free only up to the factor \(\lambda\); the position does not depend on \(\lambda\) (scales \(0.25/1/4\): difference \(0\)).  (2) Mixing \(L(\eta)=\cos\eta\,L_i+\sin\eta\,L_j\): the equivariance remainder under \(i\) is \(\sin\eta\cdot\mathrm{res}_i(L_j)\) and \(\mathrm{res}_i(L_j)\neq0\) for all \(66\) pairs (exact, Wolfram; smallest value \(2/\sqrt3=1.1547\), otherwise \(2\) and \(4/\sqrt3\)); \(0\) of \(66\) pairs have a mixture equivariant under \(i\) or \(j\) for \(\eta\in(0^\circ,90^\circ)\) (Python \(1^\circ\)--\(89^\circ\), smallest remainder \(0.0202\) at \(\eta=1^\circ\)); no two \(L\) are parallel.  (3) Z01 mixed with each of the \(11\) others: the position runs continuously (e.g.\ \(-31.13^\circ\to-26.13^\circ\) at \(\eta=5^\circ\) with Z00), the remainder grows linearly in \(\eta\) (remainder/\(\eta=1.15\) to \(2.31\)); continuous deviations from \(a_0=30^\circ\) are \emph{not} equivariant.  (4) The equivariant \(L\) form the union of \(12\) lines; \(12\) different positions \(a(\varphi)\).
+\item[(C)] Bahn and data window (K2, met with the Bahn).  Bahn \(K_k=\tau^kK_0\) (H430, recomputed here for all six): \(\varepsilon=+1\) remainder \(3\cdot10^{-16}\) to \(7\cdot10^{-16}\) (yes), \(\varepsilon=-1\) remainder \(1.5\) to \(1.73\) (no).  Counts:
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+selection & possibilities & in the data window\\
+\midrule
+H258 assignments & \(12\) (\(6\) values \(a_0\bmod180^\circ\) \(\times\) edge \(\pm\)) & \(2\)\\
+\((t,\varepsilon)\) of H453 & \(6\) & \(2\) (\((0,+)\) and \((1,-)\))\\
+after the Bahn (\(\varepsilon=+\)) & \(3\) (\(t\in\mathbb Z_3\), \(a_0=30^\circ,150^\circ,270^\circ\)) & \(1\) (\((0,+)\))\\
+\bottomrule
+\end{tabular}
+\end{center}
+Without the Bahn \(a_0=30^\circ\) also hits \((t,\varepsilon)=(1,-)=\) Z11; the Bahn (stock) excludes \(\varepsilon=-1\), as foreseen in the hypothesis.  Sharper than ``exactly one of 6'' this holds only with the Bahn.
+\item[(D)] Control (met).  \((0,+)\): \(a(\varphi)=-31.133807^\circ=\mathrm{Z01}(\varphi)\) (difference \(-8\cdot10^{-14}\)), \(a_0=30^\circ\), edge \(+1\), \(j_{\rm eff}=0\), \(s_b=+1\) (as H449/H452); the other five do not hit Z01.
+\end{enumerate}
+Not met (K3): the stock (without Z5) excludes \(\varepsilon=-1\) (Bahn) but leaves \(t\in\mathbb Z_3\) open: three assignments with \(a_0=30^\circ,150^\circ,270^\circ\) remain (consistent with H453: in the Re sector the stock does not fix \(t\), \(0\) of \(9\) variants unique).  That only \(t=0\) lies in the data window is a backward reading (H347), not a derivation.
+Verdict (rule of the advance note): holds partly.  Python and Wolfram agree (line, edge, \(a_0\) of the \(12\) assignments; dimension \(1\); mixing remainders \(2/\sqrt3\), \(2\), \(4/\sqrt3\)).  Not repeated in Wolfram: the positions \(a(\varphi)\) of the six \((t,\varepsilon)\) (Python only, k683 machinery; Wolfram checks only that the six values are exactly six of the twelve exact assignments).  The window is \(\pm11.38^\circ\) wide (backward), so ``\(1\) of \(3\) in the window'' is a compatibility, no test.
+\emph{Derived:} (1) the admissible \(a_0\) under equivariance form a finite set (K1), \(a_0\) is not continuously shiftable; (2) assignment \(\leftrightarrow(a_0,\mathrm{edge})\) is injective, the six \((t,\varepsilon)\) lie among the twelve H258 assignments; (3) \(a_0=30^\circ\) hits \((0,+)\) and, without the Bahn, \((1,-)\); (4) the Bahn allows only \(\varepsilon=+1\).  \emph{Set / named openly:} setting (N1) \(\sigma(g)=\varepsilon g+t\) from k683; the transfer of the Bahn to the current copies (N2, k683); the choice \(t\in\mathbb Z_3\) (Z5/H263 says \(t=0\)); the data window of H347 is determined backwards.  \emph{After the fact:} that the six \((t,\varepsilon)\) are exactly the six H258 assignments with antilinear mirror, and the pattern \(a_0=30^\circ+120^\circ t'\) (\(\varepsilon=+\)) resp.\ \(270^\circ,30^\circ,150^\circ\) (\(\varepsilon=-\)), was noticed only in the evaluation.  \emph{Not blind:} K1 follows largely from H258 (lines on multiples of \(30^\circ\), dimension \(1\)), K2 from H453 part A, K3 from H453 B; \emph{new} are the full set of \((a_0,\mathrm{edge})\) for all twelve, the mixing test (\(0\) of \(66\), exact) and the count by Bahn and window.
+Seed list at the moment of the test unchanged (\(7\), \(0\), \(9\)); proposal of the note: shift Z5 from the numbers to the discrete choices (\(6\) numbers, \(1\) discrete choice \(t\in\mathbb Z_3\), \(9\) settings); a strike is not covered.
+
+\paragraph{Theoremlet v5-r23.4 (decision of the author of 5 December 2026 after H454: Z5 carried as bit B4).}
+\emph{Statement.}  Z5 (\(a_0=30^\circ\)) moves from the numbers to the bits and is called B4: the assignment generation \(\to\) copy, \(t\in\mathbb Z_3\) (\(\sigma(g)=g+t\)).  The number of entries stays the same, the classification is corrected: the list reads \(6\) numbers, \(1\) bit, \(9\) structural settings.  B4 is \emph{set}, a discrete choice from \(3\): \(a_0\in\{30^\circ,150^\circ,270^\circ\}\) (\(t=0,1,2\)), only \(t=0\) in the backward-determined data window (compatibility, no test); information content \(\log_23\approx1.58\) bit.  The strikes of B1 and B2 depend on \(t=0\) (in older entries ``Z5/H263'').
+\emph{Proof sketch.}  H454 (A), (B): \(a_0\) is a multiple of \(30^\circ\), each assignment has a one-dimensional space of equivariant couplings, no mixture of two assignments is equivariant (\(0\) of \(66\)); (C): the Bahn of H430 excludes the mirrored assignments (\(\varepsilon=-\)), three remain; H453 (B): the stock without Z5 leaves \(t\) open (\(0\) of \(9\) variants unique), H452 (E): the class \(j_{\rm eff}\) is no symmetry of the result.  So the entry is no continuous number but a discrete choice; a strike is not covered because K3 of H454 is not met.
+\emph{Status.}  A reclassification, no derivation and no new data: nothing is derived that was not set before, nothing is set that was not counted before; no entry falls away.  \emph{Open (reservation stays):} the choice \(t=0\) is not derived from the stock (H453, H454 K3); the strikes of B1 and B2 stay valid as consequences \emph{of B4}, not of the stock alone; the stage-\(0\) reading of the check equation (H452) stays recorded as stock.  OP4 stays open.
+Seed list: \(6\) numbers, \(1\) bit, \(9\) settings (number of entries unchanged by the reclassification).
+
+\subsection*{v5-r23 balance of the strand H452--H454 and the carry of Z5 as B4}
+\label{subsec:v5-r23-balance}
+
+Rule of the author: after two layers in a row with ``holds partly'' on the same open premise, a balance is drawn.  H452 (refuted by the wording, partly ``holds partly'' in the narrow reading), H453 (refuted) and H454 (holds partly) all end at the same premise, the Re class \(j\) resp.\ the offset \(t\) (Z5/H263); the balance is drawn.
+\begin{enumerate}[leftmargin=2em]
+\item[(1)] \emph{Derived by the strand.}  The plane assignment of reading C1 (Im field, Re current) follows from the check equation on stage \(0\), S3 and H264, for all commutator stages (H452).  The map \((t,\varepsilon)\mapsto j_{\rm eff}\) is unique and injective (\(6\) of \(6\)); the Bahn excludes \(\varepsilon=-\) (H453, H454).  The admissible \(a_0\) form a finite set of multiples of \(30^\circ\); no continuous deviation is equivariant (\(0\) of \(66\), H454).
+\item[(2)] \emph{Set.}  H452 the stage-\(0\) reading of the check equation, Z5/H263, S6, S8; H453 N1, N2, the Re generation on \(F'\), S8 in the Re sector, the branch; H454 N1, N2, the choice \(t\in\mathbb Z_3\).  Nothing new on the list; Z5 is reclassified as B4.
+\item[(3)] \emph{Wandering of the open choice.}  Reading C1 \(\to\) the class \(j_{\rm eff}\) (H452) \(\to\) the offset \(t\) of the assignment (H453) \(\to\) the discrete choice \(t\in\mathbb Z_3\) (H454).  The wandering ends in the entry that stood behind it from the start (Z5, now B4), not in a new number: the open choice was named in the right place and is carried as a bit.
+\item[(4)] \emph{Is the target itself set?  Does the question arise only in a chosen decomposition?}  The target (\(t=0\), the assignment copy \(k\leftrightarrow\) generation \(k\)) is set in the stock (H263) and checked backwards (\(-0.15\sigma\)); the question ``number or choice'' arose in the decomposition ``\(a_0=30^\circ\) as a number''.  With the equivariant couplings it is a discrete choice from three; this is now stated in the book-keeping.  No derivation of \(t=0\) from the stock exists.
+\end{enumerate}
+
+\subsection*{v5-r23 derived, set, after the fact}
+\label{subsec:v5-r23-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endhead
+H452 & refuted (wording, K4); mostly not blind & check equation exact only at \(\delta\in\pi/12+(\pi/6)\mathbb Z\); plane assignment Im field, Re current unique for all stages (\(\le4\)); three Re classes \(j_{\rm eff}\) & stage-\(0\) reading of the check equation, S3, H264, Z5/H263, S6, S8; class \(j_{\rm eff}=0\) through Z5 & order \(g\) and \(j_{\rm eff}=0\) selected through Z01; (A)--(C) foreseeable from H293/H435/H449\\
+H453 & refuted & \((t,\varepsilon)\to j_{\rm eff}\) unique, injective (\(6/6\)); Bahn excludes \(\varepsilon=-\); rules invariant under \(j\); \(t\) unique in \(0\) of \(9\) variants & N1, N2, Re generation on \(F'\), S8 in the Re sector, branch; Z5/H263 behind \(t=0\) & \(j=0\) in (\(c_F=2\), S8-Im, \(+\)) noticed after the computation; (A) at \(t=0\) not blind\\
+H454 & holds partly (largely not blind) & admissible \(a_0\) multiples of \(30^\circ\) (\(12\) assignments); dim \(1\) each; \(0\) of \(66\) mixtures equivariant; \(3\) after the Bahn, \(1\) in the window & N1, N2, choice \(t\in\mathbb Z_3\); window of H347 backward & six \((t,\varepsilon)=\) six H258 assignments with mirror noticed in the evaluation\\
+decision & Z5 \(\to\) B4 (seed list \(6/1/9\)) & discrete choice from \(3\) (\(\log_23\) bit) & \(t=0\); strikes of B1 and B2 depend on it & reclassification, not blind\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r23 frames}
+\label{subsec:v5-r23-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+reading C1, check equation, classes \(j_{\rm eff}\) of the Re currents (H452, H453) & Re sector (neutral leptons) and Im sector (charged leptons); the copies of the phase \(\delta\) in M; the dual frame T does not enter & only within M; the Im sector reads the field plane, the Re sector the current plane; position \(a\) compared with data only through Z01 and the mixing angles, set and checked backwards\\
+assignment \((t,\varepsilon)\), \(a_0\), edge (H454) & M; copies and perturbation in the charged-lepton mixing in M & only within M; the data window of H347 is backward and a compatibility, no test\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r23 register entries}
+\label{subsec:v5-r23-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r23\\
+\midrule
+register of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(9\) settings; Z5 carried as bit B4 by decision of the author of 5 December 2026 (number of entries unchanged, classification corrected); H452--H454 themselves leave the list unchanged\\
+H452--H454 & H452 refuted by the wording (K4), H453 refuted, H454 holds partly (largely not blind); the plane assignment of C1 follows from check equation, S3 and H264; the Re class \(j\) is not fixed without Z5 (\(0\) of \(9\) variants); Z5 is a discrete choice \(t\in\mathbb Z_3\) (\(3\) possibilities after the Bahn, \(1\) in the data window)\\
+open reservation behind B4 & the choice \(t=0\) is not derived from the stock; the strikes of B1 and B2 depend on it; the stage-\(0\) reading of the check equation stays recorded as stock\\
+OP1 to OP5, C5, C6/T2 & open; OP4 not closed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r23 notes}
+\label{subsec:v5-r23-notes}
+
+{\raggedright
+Three folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{lesart\_\allowbreak c1\_\allowbreak begruenden\_\allowbreak h452/} (k682), \texttt{klasse\_\allowbreak j\_\allowbreak ohne\_\allowbreak z5\_\allowbreak h453/} (k683) and \texttt{z5\_\allowbreak zuordnung\_\allowbreak h454/} (k684).
+Each folder holds the advance note (\texttt{Vorab\_\allowbreak H45x.md}, committed before the computation; commits \texttt{9bb476fe} for H452, \texttt{182bbfa8} for H453 and \texttt{9b02ba3c} for H454), the result note (\texttt{Ergebnis\_\allowbreak H45x.md}), the script with its output (\texttt{k68N\_\allowbreak out.txt}) and the Wolfram cross-check with its output (\texttt{k68Nb\_\allowbreak out.txt}).  The decision on Z5/B4 stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy; true commutators and the k676/k679 machinery for H452; the k475 and k683 machinery imported for H454) and Wolfram Language as the independent cross-check (exact; evaluated in stateless blocks each under \(60\) s; warnings \texttt{Symbol::undefined2} only because of local names, \texttt{Solve::svars} expected in H454 because the solution space is one-dimensional); Python and Wolfram agree in the common quantities named in the theoremlets.  Limits: Wolfram checks the phases of H452 only on the direction N and in general phases \(a,b,c\); remainder, position, Z01, \(s_b\) and the \(1344/336\) direction sets only in Python.  H453: position \(a(\varphi)\) and \(s_b\) only in Python (numerical).  H454: positions of the six \((t,\varepsilon)\) only in Python; the window of H347 is backward.  The layer itself contains no computation of its own.  Qiskit and the HDL/MMA comparison are not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r23\_\allowbreak zuordnung\_\allowbreak b4/}.
+\par}
+
+\subsection*{v5-r23 ledger and guard update}
+\label{subsec:v5-r23-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r23}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r23,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r23}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

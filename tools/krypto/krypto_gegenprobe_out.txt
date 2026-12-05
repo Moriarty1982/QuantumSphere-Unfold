@@ -32,3 +32,15 @@ m=4, x=0.4: Formel 0.816  MC 0.81522
 Sinus Periode 7, N=420: Leistung k=60: 44100 (N^2/4 = 44100), k=61: 0
 Abgleich: Python-Tests prüfen dieselben Werte (Identität numerisch ≤ 1e-9 an k419-Ausschnitt N=84, Fisher 0,8 / 0,96 / 1,
 Monte Carlo m=20, Feldsignal-Spitze bei k=60) — übereinstimmend. Die Identität ist in Wolfram exakt (symbolisch), nicht nur numerisch.
+
+Nachtrag 05.12.2026 (Erweiterung persistenz.py, separat evaluiert mit den ersten 300 Symbolen der Beispieldatei; Rückgabe Null;
+Warnung Symbol::undefined2 zu Mustervariablen L, P, A = Lint-Meldung, kein Rechenfehler):
+vielfaches 7->14: {22.2530372677, 18, 0.220944613723}   7->21: {40.6095832908, 36, 0.274414020293}
+kasiski s(7)=5.25605966439 s(14)=4.25543816035
+Periodogramm-Maximum: {9939.65951127820872262622598254, {w -> 0.860831451698534442291715794811}}
+gedaempft FindFit: {mu -> 0.3, A -> 1.5, g -> 0.01, w -> 0.8, ph -> 0.2} (25 Stellen)  omega0 = 0.8000624975587845  Q = 40.00312487793922
+Abgleich Python (persistenz.py): vielfaches_test (22.253037267743146, 18, 0.22094461372274457), (40.60958329080619, 36, 0.2744140202927236);
+kasiski_scores 5.256059664388 / 4.255438160348; newton_frequenz ω = 0.860831451698535 (6 Schritte, ab Bin k=27);
+newton_gedaempft μ 0.3, A 1.5, γ 0.01, ω 0.8, φ 0.2, ω₀ 0.8000624975587846, Q 40.00312487793924 — übereinstimmend (≥ 12 Stellen).
+Hinweis: das Periodogramm-Maximum 0.86083 liegt neben der wahren Frequenz 2π/7.3 = 0.86071 (Leckage der negativen Frequenz bei
+endlichem N); Newton schärft das Maximum, nicht die Wahrheit. Die gedämpfte Anpassung hat diese Verzerrung nicht.
