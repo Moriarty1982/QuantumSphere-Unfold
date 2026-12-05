@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · Runde v5-r23 (H452–H454, Z5 als Bit B4) · Claude-Thread „Companion-Runde v5-r23“
+
+- **Runde v5-r23** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r23-copy-assignment-b4` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r23.1 bis v5-r23.4: H452, H453, H454, Führung von Z5 als B4), Ordner `notes/research/v5_r23_zuordnung_b4/` (README, `rounds/v5_r23_round.tex`), Eintrag `layer-v5-r23-copy-assignment-b4` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r24), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H452 widerlegt nach dem Wortlaut (K4; Ebenen-Zuordnung von C1 folgt aus Prüfgleichung auf Stufe 0, S3, H264; drei Re-Klassen j_eff, nur j_eff = 0 trifft Z01), H453 widerlegt (ohne Z5 ist t in 0 von 9 Varianten eindeutig), H454 trägt teilweise (Z5 ist eine diskrete Wahl t ∈ ℤ₃, 3 Möglichkeiten nach der Bahn, 1 im Datenfenster). Entscheidung des Autors: Z5 als Bit B4, Seed-Liste **6 Zahlen, 1 Bit, 9 Setzungen**; Vorbehalt: t = 0 nicht aus dem Bestand hergeleitet, Streichungen von B1 und B2 hängen daran; OP4 offen.
+- Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint und „One Object, Three Frames“ stehen auf v5-r22; **noch nicht auf v5-r23** nachgezogen (nächster Schritt: Artikel auf Stand v5-r23, Seed-Liste 6/1/9, Z5 als B4).
+- Nummern: nächste Runde v5-r24; H452–H454 sind in v5-r23 enthalten; nächste freie Nummern ab H455, k685 (gegen parallele Threads prüfen).
+
 ## 05.12.2026 · Runde v5-r22 (H450–H451, B1 gestrichen) · Claude-Thread „Companion-Runde v5-r22“
 
 - **Runde v5-r22** eingebaut (Zweig `claude/project-thread-co2g5b`, PR): Schicht `sec:v5-r22-plane-b1` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r22.1 bis v5-r22.3: H450, H451, Streichung B1), Ordner `notes/research/v5_r22_ebene_b1/` (README, `rounds/v5_r22_round.tex`), Eintrag `layer-v5-r22-plane-b1` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r23), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
