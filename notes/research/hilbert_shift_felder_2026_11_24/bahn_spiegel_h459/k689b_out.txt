@@ -1,0 +1,34 @@
+(* Echte Print-Ausgaben des Wolfram-Dienstes zu k689b_gegenprobe.wl (Praefix "During evaluation of In[1]:= " entfernt, sonst unveraendert).
+   Drei zustandslose Aufrufe (Block 1, 2, 3), jeder unter 60 s, jeder mit dem Vorspann aus der .wl-Datei (in Block 1 und 2 nur die jeweils benoetigten Definitionen; die Definitionen
+   fuer die Aufrufe wurden pro Block auf das Noetige gekuerzt, die Rechenzeilen stehen unveraendert in der .wl-Datei). Kein Wiederholungslauf noetig.
+   Warnung Symbol::undefined2 (lokale Namen) und General::messages. In Block 3 gab die Zeile "C Feld(c0) = Feld(cm)?" statt False die unausgewertete Gleichung (Differenz ungleich 0:
+   {Cos[d] + Sin[d + Pi/6], ..., -2 Cos[d - Pi/6], ...}) zurueck; das ist das erwartete Nicht-Gleichsein (Differenz symbolisch ungleich null), keine Bestaetigung als Boolean. *)
+
+--- Block 1 ---
+=== k689b Block 1: I = -2 Gm, psi_{+-G}, K tau K ===
+I + 2 Gm = 0 auf den Richtungen: True; I - 2 Gm = 0: False; I^2 = -1 auf den Richtungen: True
+psi_{+G} = cos + sin I_{+G} = rot(2Pi/3): True; psi_{-G} = rot(-2Pi/3): True
+C psi C = psibar: True; C g C = g: True; g psi = psi g: True; tau_{+G}^3 = 1: True; tau_{-G}^3 = 1: True; C tau_{+G} C = tau_{-G}: True
+
+--- Block 2 ---
+=== k689b Block 2: Bahn tau^k K_0 = K_k exakt (d = Pi/12), (s_Re, Reihenfolge, j) -> {tau_{+G}, tau_{-G}} ===
+  {1, "g", 0}: tau_{+G}: True, tau_{-G}: False
+  {1, "g", 1}: tau_{+G}: True, tau_{-G}: False
+  {1, "g", 2}: tau_{+G}: True, tau_{-G}: False
+  {1, "g^-1", 0}: tau_{+G}: False, tau_{-G}: True
+  {1, "g^-1", 1}: tau_{+G}: False, tau_{-G}: True
+  {1, "g^-1", 2}: tau_{+G}: False, tau_{-G}: True
+  {-1, "g", 0}: tau_{+G}: True, tau_{-G}: False
+  {-1, "g", 1}: tau_{+G}: True, tau_{-G}: False
+  {-1, "g", 2}: tau_{+G}: True, tau_{-G}: False
+  {-1, "g^-1", 0}: tau_{+G}: False, tau_{-G}: True
+  {-1, "g^-1", 1}: tau_{+G}: False, tau_{-G}: True
+  {-1, "g^-1", 2}: tau_{+G}: False, tau_{-G}: True
+
+--- Block 3 ---
+=== k689b Block 3: C Feld(s,o,j) = Feld(-s, flip o, -j) (symbolisch in d), Strom ebenso; K-Bild von Z01 ===
+Felder, 12 Konfigurationen: True
+Stroeme, 12 Konfigurationen: True
+M(c0) = {-1, "g^-1", 0}, M(cm) = {-1, "g", 1}; M(c0) = cm: False; M(M(cm)) = cm (cm = K-Bild von (-1, g, 1)): True
+Felder: C Feld(c0) = Feld(cm)? {{0, Cos[d] + Sin[d + Pi/6], 0, 0, 0, 0, 0, 0, 0, Cos[d + Pi/6] + Sin[d], 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2*Cos[d - Pi/6], 0, 0, 0, 0, 0}, {0, 0, 0, 0, -Cos[d] - Sin[d + Pi/6], 0, 0, 0, 0, 0, 0, 0, Cos[d + Pi/6] + Sin[d], 0, 0, 0}} == {{0, ..., 0}, {0, ..., 0}, {0, ..., 0}} (Erwartung False, unausgewertete Gleichung, siehe Kopf); C Feld(-1, g, 1) = Feld(cm)? True (Erwartung True)
+Bahn-Rest-Gleichheit: Bahn(c; tau_{+G}) = Bahn(M c; tau_{-G}) fuer alle 12: True
