@@ -1,0 +1,104 @@
+============================================================================================================================================
+H454 (k684)  Ist Z5 (a0 = 30 Grad) eine Zahl oder eine diskrete Wahl?  Teile A-D gemaess Vorab_H454.md (ohne Urteil)
+============================================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad; x/2 = 1.13381 Grad; Datenfenster H347 a0 in [16.95, 39.71] Grad (rueckwaerts bestimmt).
+
+============================================================================================================================================
+A  Zulaessige Lagen a0: (A1) die 12 Zuordnungen aus H258, (A2) die 6 (t, eps) aus H453 (N1)
+============================================================================================================================================
+A1  12 Zuordnungen H258 (k475): Lage a(phi) exakt (Wirkung von L auf Delta o_exakt), Gerade mod 180; edge aus da/dx; a0 = -a - edge*x/2 (mod 180)
+    Z   | a(phi) [Grad] | a_lin (1. Ordn.) | edge | a0 = -a - edge x/2 [mod 180] | a0 - Vielfaches von 30 | a0 im Fenster H347 | a im k475-Fenster
+    Z00 |  +58.866193  |  +60.0000        | +1   | -60.00000                    | 1.3e-13                | False              | False
+    Z01 |  -31.133807  |  -30.0000        | +1   | +30.00000                    | 1.3e-13                | True               | True
+    Z02 |   -1.133807  |   -0.0000        | +1   |  -0.00000                    | 1.4e-14                | False              | False
+    Z03 |  -91.133807  |  -90.0000        | +1   | -90.00000                    | 5.3e-14                | False              | False
+    Z04 |  -61.133807  |  -60.0000        | +1   | +60.00000                    | 1.4e-13                | False              | False
+    Z05 | -151.133807  | -150.0000        | +1   | -30.00000                    | 1.1e-13                | False              | False
+    Z06 |   +1.133807  |   +0.0000        | -1   |  +0.00000                    | 2.8e-14                | False              | False
+    Z07 |  -88.866193  |  -90.0000        | -1   | -90.00000                    | 1.2e-13                | False              | False
+    Z08 |  -58.866193  |  -60.0000        | -1   | +60.00000                    | 1.2e-13                | False              | False
+    Z09 | -148.866193  | -150.0000        | -1   | -30.00000                    | 8.7e-14                | False              | False
+    Z10 |  +61.133807  |  +60.0000        | -1   | -60.00000                    | 1.0e-13                | False              | False
+    Z11 |  -28.866193  |  -30.0000        | -1   | +30.00000                    | 1.0e-13                | True               | True
+    Menge der a0 (mod 180) = [0.0, 30.0, 60.0, 90.0, 120.0, 150.0]  (6 Werte mod 180, alle Vielfache von 30 Grad: True, max Abweichung 1.4e-13)
+    Paare (a0 mod 180, edge): 12 verschiedene von 12 Zuordnungen (Abbildung Zuordnung -> (a0, edge) injektiv: True)
+    im Datenfenster (a0): Zuordnungen ['Z01', 'Z11'] (2 von 12); a0-Werte dort [30.0, 30.0], edge [1, -1]; (k475-Lagefenster: ['Z01', 'Z11'])
+
+A2  6 Zuordnungen (t, eps) aus H453 (N1: sigma(g) = eps g + t), s_Re = +1: a(phi) mod 360, edge = -2 da/dx, a0 = -a - edge x/2 (mod 360)
+    t | eps | a(phi) [Grad] | da/dx   | edge | a0 [mod 360] | a0 mod 180 | gleiche H258-Zuordnung (Gerade mod 180, edge) | im Fenster | j_eff | Z01 exakt | s_b
+    0 | +1  |  -31.133807  | -0.500 | +1   | +30.00000    |  +30.000  | ['Z01']                                      | True       | 0     | True    | +1 (Basis)
+    1 | +1  | -151.133807  | -0.500 | +1   | +150.00000    |  -30.000  | ['Z05']                                      | False      | 2     | False    | -1 (passt(0,01))
+    2 | +1  |  +88.866193  | -0.500 | +1   | -90.00000    |  +90.000  | ['Z03']                                      | False      | 1     | False    | keiner
+    0 | -1  |  +91.133807  | +0.500 | -1   | -90.00000    |  +90.000  | ['Z07']                                      | False      | 0     | False    | keiner
+    1 | -1  |  -28.866193  | +0.500 | -1   | +30.00000    |  +30.000  | ['Z11']                                      | True       | 1     | False    | +1 (passt(0,01))
+    2 | -1  | -148.866193  | +0.500 | -1   | +150.00000    |  -30.000  | ['Z09']                                      | False      | 2     | False    | -1 (Partner)
+    a0 (mod 360) der 6: [30.0, 30.0, 150.0, 150.0, 270.0, 270.0]; max Abweichung von Vielfachen von 30: 1.2e-13
+    Muster: eps = +1: a0 = 30 + 120 * t' (30, 150, 270) mit edge +1 (Z01-Typ);  eps = -1: a0 = 270, 30, 150 (t = 0, 1, 2) mit edge -1 (Z11-Typ).
+    im Datenfenster: (t, eps) = [(0, 1), (1, -1)] (2 von 6)
+    Alle 6 (t, eps) liegen in den 12 H258-Zuordnungen (je genau eine): True; verwendete Zuordnungen [1, 3, 5, 7, 9, 11]
+    Kontrolle edge aus A1 gegen A2 (eps = +1 -> edge +1, eps = -1 -> edge -1): True
+
+============================================================================================================================================
+B  Dimension der aequivarianten Kopplungen, Mischungstest, Stetigkeit von a0
+============================================================================================================================================
+B1  Dimension des Raums aequivarianter L (3x2) je Zuordnung (H258 C1), und Skalenunabhaengigkeit der Lage:
+    Z00: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z01: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z02: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z03: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z04: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z05: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z06: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z07: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z08: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z09: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z10: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    Z11: dim 1; Lage bei Skalen 0,25 / 1 / 4 gleich bis 0.0e+00 Grad
+    alle 12 haben dim 1: True  (Dublett kommt in der Strom-Darstellung genau einmal vor: Schur => L nur bis auf Faktor lambda frei, Lage fest bis auf Vorzeichen)
+B2  Mischung zweier Zuordnungen L(eta) = cos eta L_i + sin eta L_j (Normierung ||L u||_F = 2 je Dublett-Vektor, Vorzeichen +-L_j): Rest der Aequivarianz unter Zuordnung i bzw. j
+    Paare (i < j): 66; Minimum ueber eta in [1, 89] Grad (Schritt 1) und Vorzeichen von min(Rest_i, Rest_j); Parallelitaet |<L_i, L_j>|/(|L_i||L_j|)
+    Paare mit paralleler L (|cos| = 1): 0; Paare mit einer Mischung (eta in 1..89 Grad), die unter i oder j aequivariant bleibt: 0 von 66
+    kleinster Rest ueber alle Paare und eta: 0.0202 (Paar Z00, Z05, |cos| = 0.8660); Skala: Rest einer Randzuordnung bei eta = 90: 0
+B3  Stetige Abweichung von a0: Z01 (a0 = 30) gemischt mit jeder der 11 anderen; Lage a(eta) der Mischung bei x = phi und Aequivarianzrest unter Z01:
+    j    | |cos(L_Z01, L_j)| | a(eta=0) | a(eta=5) | a(eta=15) | a(eta=45) | Rest(eta=5) | Rest(eta=15) | Rest(eta=45) | Rest/eta(5)
+    Z00 | 0.0000            |  -31.134 |  -26.134 |  -16.134 |  +13.866 | 0.2013      | 0.5977       | 1.6330       | 2.306
+    Z02 | 0.8660            |  -31.134 |  -28.805 |  -24.928 |  -16.134 | 0.1006      | 0.2989       | 0.8165       | 1.153
+    Z03 | 0.5000            |  -31.134 |  -35.286 |  -42.699 |  -61.134 | 0.1743      | 0.5176       | 1.4142       | 1.997
+    Z04 | 0.8660            |  -31.134 |  -33.462 |  -37.340 |  -46.134 | 0.1006      | 0.2989       | 0.8165       | 1.153
+    Z05 | 0.5000            |  -31.134 |  -35.664 |  -46.134 |  -91.134 | 0.1743      | 0.5176       | 1.4142       | 1.997
+    Z06 | 0.0000            |  -31.134 |  -28.644 |  -24.482 |  -15.000 | 0.2013      | 0.5977       | 1.6330       | 2.306
+    Z07 | 0.0000            |  -31.134 |  -35.177 |  -42.345 |  -60.000 | 0.1743      | 0.5176       | 1.4142       | 1.997
+    Z08 | 0.0000            |  -31.134 |  -33.298 |  -36.889 |  -45.000 | 0.1743      | 0.5176       | 1.4142       | 1.997
+    Z09 | 0.0000            |  -31.134 |  -35.749 |  -46.294 |  -90.000 | 0.1743      | 0.5176       | 1.4142       | 1.997
+    Z10 | 0.0000            |  -31.134 |  -26.120 |  -15.992 |  +15.000 | 0.1743      | 0.5176       | 1.4142       | 1.997
+    Z11 | 0.0000            |  -31.134 |  -30.951 |  -30.655 |  -30.000 | 0.1743      | 0.5176       | 1.4142       | 1.997
+    Lesart: Die Lage der Mischung laeuft stetig durch (a0 = 30 -> a0 der anderen Geraden), aber jede Mischung verletzt die Aequivarianz (Rest ~ eta, linear). Aequivariant sind nur die 12 isolierten Geraden (Randpunkte).
+B4  Menge aller L, die unter irgendeiner der 12 Zuordnungen aequivariant sind = Vereinigung von 12 eindimensionalen Raeumen (je dim 1). Anzahl verschiedener Lagen a(phi) (mod 180, Toleranz 1e-6): 12; verschiedene Geraden a_lin (mod 180): 7
+
+============================================================================================================================================
+C  Bahn (H430) und Datenfenster
+============================================================================================================================================
+C1  Bahn K_k = tau^k K_0 je (t, eps) (H453 B1, hier neu gerechnet fuer die 6 Zuordnungen; Reihenfolge g (eps = +1) bzw. g^-1 (eps = -1)):
+    t = 0, eps = +1 (g, j = 0): Orbit-Rest 2.72e-16 -> Bahn ja
+    t = 1, eps = +1 (g, j = 2): Orbit-Rest 6.66e-16 -> Bahn ja
+    t = 2, eps = +1 (g, j = 1): Orbit-Rest 6.66e-16 -> Bahn ja
+    t = 0, eps = -1 (g^-1, j = 0): Orbit-Rest 1.50e+00 -> Bahn nein
+    t = 1, eps = -1 (g^-1, j = 1): Orbit-Rest 1.50e+00 -> Bahn nein
+    t = 2, eps = -1 (g^-1, j = 2): Orbit-Rest 1.73e+00 -> Bahn nein
+C2  Auswahl:   (t, eps) | Bahn | a0 [mod 360] | edge | im Datenfenster | Z01 exakt
+                   (0, 1)   | ja   |  +30.0000    | +1   | True             | True
+                   (1, 1)   | ja   | +150.0000    | +1   | False            | False
+                   (2, 1)   | ja   |  -90.0000    | +1   | False            | False
+                   (0, -1)   | nein |  -90.0000    | -1   | False            | False
+                   (1, -1)   | nein |  +30.0000    | -1   | True             | False
+                   (2, -1)   | nein | +150.0000    | -1   | False            | False
+    Zahlen: 6 Moeglichkeiten (t, eps); Bahn laesst 3 zu (alle mit eps = +1); im Datenfenster 2 von 6 (ohne Bahn), 1 von 3 (mit Bahn). H258: 12 Zuordnungen, 2 im Fenster (beide a0 = 30, edge +1 und -1).
+    Die zwei Fenster-Zuordnungen ohne Bahn: [((0, 1), 1), ((1, -1), -1)]  (edge +1 = Z01, edge -1 = Z11); Bahn schliesst Z11 aus (eps = -1).
+
+============================================================================================================================================
+D  Kontrolle: (t, eps) = (0, +) reproduziert Z01 und H449
+============================================================================================================================================
+    a(phi) = -31.133807; Z01(phi) = -31.133807; Differenz -7.8e-14; a0 = 30.000000; edge +1; Z01 exakt: True; s_b = +1 (Basis); j_eff = 0
+    entspricht H258 ['Z01']; H449/H452: s_b = +1 (Basis), Rest bei x = phi aus k683: a = -31,1338 Grad.
+    Alle anderen 5 (t, eps) treffen Z01 nicht: True
+Ende k684.

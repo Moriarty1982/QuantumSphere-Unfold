@@ -1,0 +1,46 @@
+(Lauf über den Wolfram-Kernel des Wolfram-MCP-Evaluators, 2026-12-05; wolframscript fehlt im Container. Zwei zustandslose Aufrufe, je ein Programm der Datei (Block A, Block B), je unter 60 s.
+ Das Präfix "During evaluation of In[1]:=" ist entfernt; die Print-Ausgaben sind sonst unverändert (Brüche stehen im 2D-Format des Evaluators).
+ Warnungen: Symbol::undefined2 (nur lokale Namen), Solve::svars (erwartet: Lösungsraum eindimensional, ein Parameter bleibt frei), General::stop.)
+
+=== Programm 1 (Block A) ===
+Ortsgruppe: 12 Elemente
+Zuordnungen: 12
+Block A: Zuordnung n | dim | Gerade theta [Grad] | edge (tan Lage = tan(theta - edge y/2) exakt) | a0 = -theta mod 180 | Rest Aequivarianz
+Z0 | dim 1 | theta = 60 | edge 1 | a0 mod 180 = 120 | Rest 0
+Z1 | dim 1 | theta = 150 | edge 1 | a0 mod 180 = 30 | Rest 0
+Z2 | dim 1 | theta = 0 | edge 1 | a0 mod 180 = 0 | Rest 0
+Z3 | dim 1 | theta = -90 | edge 1 | a0 mod 180 = 90 | Rest 0
+Z4 | dim 1 | theta = 120 | edge 1 | a0 mod 180 = 60 | Rest 0
+Z5 | dim 1 | theta = 30 | edge 1 | a0 mod 180 = 150 | Rest 0
+Z6 | dim 1 | theta = 180 | edge -1 | a0 mod 180 = 0 | Rest 0
+Z7 | dim 1 | theta = -90 | edge -1 | a0 mod 180 = 90 | Rest 0
+Z8 | dim 1 | theta = 120 | edge -1 | a0 mod 180 = 60 | Rest 0
+Z9 | dim 1 | theta = 30 | edge -1 | a0 mod 180 = 150 | Rest 0
+Z10 | dim 1 | theta = -120 | edge -1 | a0 mod 180 = 120 | Rest 0
+Z11 | dim 1 | theta = 150 | edge -1 | a0 mod 180 = 30 | Rest 0
+alle dim 1: True; alle edge in {+1,-1}: True
+verschiedene a0 mod 180: {0, 30, 60, 90, 120, 150}; verschiedene (a0, edge): 12 von 12
+a0 im Datenfenster [16.95, 39.71] (mod 180): {{1, 1, 30}, {11, -1, 30}}
+(t, eps, a0 aus Python k683, edge) -> Zuordnung mit gleichem (a0 mod 180, edge): {{0, 1, {1}}, {1, 1, {5}}, {2, 1, {3}}, {0, -1, {7}}, {1, -1, {11}}, {2, -1, {9}}}
+Ende Block A.
+
+=== Programm 2 (Block B) ===
+Ortsgruppe: 12 Elemente
+Zuordnungen: 12
+Block B: Dimensionen {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}; alle 1: True
+Rest res_i(L_i) exakt: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+Paare i<j mit res_i(L_j) = 0 oder res_j(L_i) = 0: 0 von 66
+kleinster Wert min(res_i(L_j), res_j(L_i)) ueber alle 66 Paare: 2/Sqrt[3] = 1.1547
+Mischung Z01 mit Z(j): res_Z01(L_j) exakt, numerisch, |cos| zwischen L_Z01 und L_j:
+  Z0: 4/Sqrt[3] = 2.3094; |cos| = 0
+  Z2: 2/Sqrt[3] = 1.1547; |cos| = Sqrt[3]/2
+  Z3: 2 = 2.; |cos| = 1/2
+  Z4: 2/Sqrt[3] = 1.1547; |cos| = Sqrt[3]/2
+  Z5: 2 = 2.; |cos| = 1/2
+  Z6: 4/Sqrt[3] = 2.3094; |cos| = 0
+  Z7: 2 = 2.; |cos| = 0
+  Z8: 2 = 2.; |cos| = 0
+  Z9: 2 = 2.; |cos| = 0
+  Z10: 2 = 2.; |cos| = 0
+  Z11: 2 = 2.; |cos| = 0
+Ende Block B.
