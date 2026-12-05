@@ -52,6 +52,20 @@ def read_stream(path: str, chars: bool = False) -> list[str]:
     return [t for t in re.split(r"[\s,;]+", text) if t]
 
 
+def read_values(path: str, column: int = 0) -> list[float]:
+    """Zahlenspalte aus Datei (Leerzeichen, Komma, Semikolon getrennt; nicht-numerische Zeilen werden übersprungen)."""
+    text = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
+    vals = []
+    for line in text.splitlines():
+        cells = [c for c in re.split(r"[\s,;]+", line.strip()) if c]
+        if len(cells) > column:
+            try:
+                vals.append(float(cells[column]))
+            except ValueError:
+                continue
+    return vals
+
+
 def symbolize(values: Sequence[float], mode: str = "sign", bins: int = 4, tol: float = 0.0) -> list[str]:
     """Residuen/Zahlen -> Signaturwort (def. residual-signature word).
 
@@ -548,6 +562,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--column", type=int, default=0)
     p.add_argument("--top", type=int, default=5)
     p.add_argument("--json")
+    p = sub.add_parser("pipeline", help="Persistenz-Kette: Kasiski -> Hash -> Markov -> Bombe/Sieb -> Menü-Auslese -> Newton")
+    p.add_argument("path", help="Symbolstrom, oder mit --werte eine Zahlenspalte")
+    p.add_argument("--chars", action="store_true")
+    p.add_argument("--werte", action="store_true", help="Datei enthält Zahlen: symbolisieren (--mode/--bins), Newton auf den Zahlen")
+    p.add_argument("--column", type=int, default=0)
+    p.add_argument("--mode", choices=["sign", "diff", "bin"], default="bin")
+    p.add_argument("--bins", type=int, default=4)
+    p.add_argument("--gedaempft", action="store_true", help="zusätzlich gedämpfte Schwingung anpassen (γ, ω₀, Q)")
+    p.add_argument("--lmax", type=int, default=21)
+    p.add_argument("--window", type=int, default=1)
+    p.add_argument("--alpha", type=float, default=0.01)
+    p.add_argument("--perm", type=int, default=199)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--json")
+    p = sub.add_parser("newton", help="Newton-Nachschärfung einer schon gewählten Periode (reelle Folge)")
+    p.add_argument("path")
+    p.add_argument("--column", type=int, default=0)
+    p.add_argument("--start-periode", type=float, required=True, help="aus dem vorherigen Schritt gewählte Periode")
+    p.add_argument("--gedaempft", action="store_true")
+    p.add_argument("--json")
     p = sub.add_parser("chance", help="Zufalls-/Look-elsewhere-Abschätzung (k235)")
     p.add_argument("--p", type=float, nargs="*", help="Einzelwahrscheinlichkeiten belegter Suchen")
     p.add_argument("--observed", type=int)
@@ -595,6 +629,24 @@ def main(argv: Sequence[str] | None = None) -> int:
         if a.json:
             with open(a.json, "w", encoding="utf-8") as fh:
                 json.dump(out, fh, ensure_ascii=False, indent=1)
+        return 0
+    if a.cmd in ("pipeline", "newton"):
+        import persistenz as pz
+        if a.cmd == "newton" or a.werte:
+            vals = read_values(a.path, a.column)
+        if a.cmd == "newton":
+            out = pz.newton_frequenz(vals, a.start_periode)
+            if a.gedaempft:
+                out["gedaempft"] = pz.newton_gedaempft(vals, out["omega"])
+            print(json.dumps({k: v for k, v in out.items() if k != "verlauf"}, ensure_ascii=False, indent=1))
+        else:
+            stream = symbolize(vals, a.mode, a.bins) if a.werte else read_stream(a.path, chars=a.chars)
+            out = pz.pipeline(stream, werte=vals if a.werte else None, lmax=a.lmax, window=a.window, alpha=a.alpha,
+                              n_perm=a.perm, seed=a.seed, gedaempft=a.gedaempft)
+            pz.print_pipeline(out)
+        if a.json:
+            with open(a.json, "w", encoding="utf-8") as fh:
+                json.dump(out, fh, ensure_ascii=False, indent=1, default=str)
         return 0
     if a.cmd == "chance":
         out = chance_estimate(a.p, a.observed, a.p_single, a.trials)
