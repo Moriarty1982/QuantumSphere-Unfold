@@ -8,6 +8,12 @@ Python und Wolfram stimmen überein (C-Spiegel und J_B auf den 12 Konfiguratione
 
 K3 ist in der regelkovarianten Lesart verletzt (t = 2 statt 0), und K2 ist ohne neue Lesart nicht erfüllbar: Jeder zulässige Kandidat erhält t, bildet es also nur durch; eindeutig wird t erst mit zwei Wahlen im Re-Sektor (Kopien-Index statt Massenrang, dazu S8-Lesart), und t = 0 entsteht nur mit der S8-Lesart „Im“ (fester Wert −1), also mit genau der freien S8-Wahl, die K2 ausschließt. B4 bleibt. Seed-Liste **gleich (6 Zahlen, 1 Bit, 9 Setzungen)**; nicht angefasst. Entscheidung beim Autor.
 
+## Urteil: widerlegt
+
+Nach der Regel der Vorab-Notiz: K2 und K3 sind nicht erfüllt, K1 nur im weiten Sinn (T_a innerhalb eines Sektors, T_b nur für den Winkel, T_c nur mit der neuen Setzung N-T, T_d unzulässig, T_e Setzung), K4 erfüllt, aber leer.
+Der Kernbefund ist einfacher als die Frage: Jeder zulässige Transport erhält t. Ein Transport kann t deshalb nicht festlegen, er reicht nur weiter, was der Re-Sektor selbst mitbringt. Was t entscheidet, sind zwei Lesarten im Re-Sektor, die der Bestand offen lässt: S8 als fester Wert (Im) oder als Ablesung (R), und Kopie nach Index oder nach Massenrang auf F′ (Index + S8-Im: t = 0; Index + S8-R: t = 2; Rang + S8-R: t ∈ {0, 2}; Rang + S8-Im: keine Klasse). Die Einordnung „Rang + S8-R ist regelkovariant“ ist eine Lesart, kein Befund.
+Seed-Liste: **Zahl gleich (6 Zahlen, 1 Bit, 9 Setzungen).** B4 bleibt; der Hebel für B4 ist die S8-Lesart im Re-Sektor, nicht ein Transport zwischen den Sektoren.
+
 ## Befunde (Zahlen)
 Konkretisierung der Kandidaten (jeweils aus dem Bestand; was sich nicht ohne Zusatz konkretisieren lässt, ist als solches benannt): T_a = Konjugation C = diag(1⁸, −1⁸) (u(θ,q) ↦ u(−θ,q)) mit k ↦ −k; T_b = nur die Winkelabbildung δ_Re = θ_Im/2 mit θ_Im = π/6 − x; T_c = S = L_j auf ψ = c_Im + c_Re·j (E2); T_d = J_B = L8·C als 16×16-Matrix; T_e = gleiches x, Identität. Der Sektor-Teil „Re wiederholt Im“ ist die Variante Ca aus H453 (Brannen-Versatz (1,1,1), Zweig +, entweder Kopie c_F = 2 = „Index“ oder leichteste Re-Generation = „Rang“; S8 in Lesart Im oder R).
 
