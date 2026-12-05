@@ -1,0 +1,37 @@
+k714b: Ausgaben der WolframLanguageEvaluator-Laeufe (Stueck 1 und 2), vom 2D-Format in Einzeilen uebertragen (Zahlen unveraendert).
+Warnungen: Symbol::undefined2 (nur Hinweis auf freie Symbole t0 bzw. Nf, kein Fehler), General::messages.
+
+--- Stueck 1 ---
+K1 Konv Punkt, Vorzeichen 1: Faktoren (i,j,k) = {2, -2, 2}
+K1 Konv Punkt, Vorzeichen -1: Faktoren (i,j,k) = {-2, -2, -2}
+K1 Kommutatoren V: {0, 0, 0}
+K1 Matrix-Kommutatoren [i,j]-2k, [j,k]+2i, [k,i]-2j: {{{0,0},{0,0}},{{0,0},{0,0}},{{0,0},{0,0}}}
+N^2 = {{0,0},{0,0}}; N.(1,t0) = {0,0}; Vektorfeld t: -(t - t0)^2
+K1 k=1..8: rho(N)(xe-t0 x0)^k = 0 (jeweils); dim ker bei t0=3/11, 0, 1, I: je 1; Kernpoly(3/11) ~ (3 x0 - 11 xe)^k (bis auf Zahlfaktor, k=1..8)
+K1 K+I k=1 dim ker=1 Kern: x0; k=2: x0^2; k=3: -x0^3
+K3a k=1..8: ggT Minoren = (-1 + s)(1 + s); Nullstellen s: {{s -> -1}, {s -> 1}}; s=oo fest: False
+K3b k=1: dim(+1)=1, dim(-1)=1; k=2: 2,1; k=3: 2,2; k=4: 3,2; k=5: 3,3; k=6: 4,3; k=7: 4,4; k=8: 5,4
+K3c kappa (xe->-xe): {{s -> 0}} und oo; J_B: {{s -> -1}, {s -> 1}}; kappa.J_B (s -> -1/s): {{s -> -I}, {s -> I}}
+K3d (k=1..4; Eig rho(i); harmonisch; Welle):
+ s=0:  Eig None fuer k=1..4; harm: True,False,False,False; Welle: True,False,False,False
+ s=oo: Eig None; harm: True,False,False,False; Welle: True,False,False,False
+ s=1:  Eig None; harm: True,False,False,False; Welle: True,True,True,True
+ s=-1: Eig None; harm: True,False,False,False; Welle: True,True,True,True
+ s=I:  Eig -I,-2I,-3I,-4I; harm: True,True,True,True; Welle: True,False,False,False
+ s=-I: Eig I,2I,3I,4I; harm: True,True,True,True; Welle: True,False,False,False
+
+--- Stueck 2 ---
+K4 (x0 + xe)^k, c_a (a=0..k), |c|^2/Summe:
+ k=1: {1/2+I/2, 1/2-I/2}; {1/2,1/2}; 2/2 besetzt
+ k=2: {I/2, 1, -I/2}; {1/6,2/3,1/6}; 3/3
+ k=3: {-1/4+I/4, 3/4+3I/4, 3/4-3I/4, -1/4-I/4}; {1/20,9/20,9/20,1/20}; 4/4
+ k=4: {-1/4, I, 3/2, -I, -1/4}; {1/70,8/35,18/35,8/35,1/70}; 5/5
+ k=5: Koeffizienten im 2D-Ausdruck nicht uebertragen; |c|^2/Summe = {1/252,25/252,25/63,25/63,25/252,1/252}; 6/6
+ k=6: Koeffizienten nicht uebertragen; |c|^2/Summe = {1/924,3/77,75/308,100/231,75/308,3/77,1/924}; 7/7
+K4 (x0 - xe)^k: Betragsquadrate identisch zu (x0 + xe)^k fuer k=1..6; alle k+1 Stufen besetzt; k=2: {-I/2,1,I/2}; k=4: {-1/4,-I,3/2,I,-1/4}
+K5b k=1..8: dim ker Schub = 0,1,0,1,0,1,0,1; dim ker Drehung = 0,1,0,1,0,1,0,1; dim ker Dehnung = 0,1,0,1,0,1,0,1
+K5a/K6 N=2 (kmax=120) {x, gamma, beta}: {0.2745803397, 1.864699765, 0.5494056410}
+K6 N=k+1: {0.2250783130, 2.151501040, 0.6044681743}
+K5b N = Schub + Drehung (2 bei geradem k): {0.4726374387, 1.081194182, 0.1975177607}
+K5b N = Schub allein (1 bei geradem k): {0.6080209831, 0.7178069823, 0.4053087224 I}
+K5a Rang {1,-1}: {2,2,2,2,2,2}; {M,T}: {2,2,2,2,2,2}; {i,-i}: {2,2,2,2,2,2}   (k=1..6)

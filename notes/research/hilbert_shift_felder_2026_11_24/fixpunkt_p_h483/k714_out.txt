@@ -1,0 +1,168 @@
+====================================================================================================
+H483 (k714)  Fixpunkt P: Frame-Zustaende l_t^k, J_B, kappa
+====================================================================================================
+
+====================================================================================================
+K1: Wirkung der Erzeuger auf t = xe/x0; Vergleich mit H285
+====================================================================================================
+  Konvention ('pt', 1): Faktoren (i, j, k) = (2, -2, 2); Reste d - Faktor*V: {'i': 0, 'j': 0, 'k': 0}; gemeinsamer Faktor: False
+  Konvention ('pt', -1): Faktoren (i, j, k) = (-2, -2, -2); Reste d - Faktor*V: {'i': 0, 'j': 0, 'k': 0}; gemeinsamer Faktor: True
+  Konvention ('form', 1): Faktoren (i, j, k) = (-2, -2, 2); Reste d - Faktor*V: {'i': 0, 'j': 0, 'k': 0}; gemeinsamer Faktor: False
+  Konvention ('form', -1): Faktoren (i, j, k) = (2, -2, -2); Reste d - Faktor*V: {'i': 0, 'j': 0, 'k': 0}; gemeinsamer Faktor: False
+  Kommutatoren H285-Felder: [V_i,V_j] - V_k = 0 ; [V_j,V_k] + V_i = 0 ; [V_k,V_i] - V_j = 0
+  (Hinweis: [V_j,V_k] = -V_i, [V_k,V_i] = V_j nach Rechnung; Zeile zeigt die Reste der gewaehlten Vorzeichen.)
+  Matrix-Kommutatoren: [i,j] - 2k = [[0, 0], [0, 0]] ; [j,k] - (-2 i)... [j,k] = [[0, 2], [-2, 0]] = 2*i*(-1)? [[0, 0], [0, 0]] ; [k,i] = [[2, 0], [0, -2]]  [k,i]-2j = [[0, 0], [0, 0]]
+  Konvention ('pt', 1): [X_i,X_j] gegen X_([i,j]): Rest(Homomorphie +) = 4*t**2 - 4; Rest(Antihomomorphie -) = 0
+  Konvention ('pt', 1): [X_j,X_k] gegen X_([j,k]): Rest(Homomorphie +) = 4*t**2 + 4; Rest(Antihomomorphie -) = 0
+  Konvention ('pt', 1): [X_k,X_i] gegen X_([k,i]): Rest(Homomorphie +) = 8*t; Rest(Antihomomorphie -) = 0
+  Konvention ('pt', -1): [X_i,X_j] gegen X_([i,j]): Rest(Homomorphie +) = 4 - 4*t**2; Rest(Antihomomorphie -) = 0
+  Konvention ('pt', -1): [X_j,X_k] gegen X_([j,k]): Rest(Homomorphie +) = -4*t**2 - 4; Rest(Antihomomorphie -) = 0
+  Konvention ('pt', -1): [X_k,X_i] gegen X_([k,i]): Rest(Homomorphie +) = 8*t; Rest(Antihomomorphie -) = 0
+
+  Nilpotente N_{t0} = (1,t0)^T (-t0, 1): N^2 = [[0, 0], [0, 0]] ; N (1,t0)^T = [[0, 0]]
+  N_{t0} = a i + b j + c k mit a, b, c = -(t0**2 + 1)/2 , -t0 , -(t0 - 1)*(t0 + 1)/2  (a = -(1+t0^2)/2, b = -t0, c = (1-t0^2)/2: N = -(V_i-Koeff*i + t0 j - V_k-Koeff*k))
+  Vektorfeld von N_{t0} auf t = xe/x0: -(-t + t0)**2 (Soll -(t-t0)^2: Rest 0 )
+  Kern von rho_k(N_{t0}) (symbolisch t0): 
+    k=1: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+    k=2: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+    k=3: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+    k=4: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+    k=5: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+    k=6: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+    k=7: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+    k=8: rho(N_t0) (xe - t0 x0)^k = 0 (Rest); dim ker bei t0 in {0,beta,1,1/beta,-1,i,-i,2/7}: [1, 1, 1, 1, 1, 1, 1, 1]; dim ker bei 3/11: 1; Kernpolynom prop. zu (xe - t0 x0)^k: True
+  Grenzfall t0 = oo (Einbahn K+I): Kern von rho_k(K+I): [1, 1, 1, 1, 1, 1, 1, 1] ; Kernpolynom k=3: x0**3
+  K1 Reste alle 0, Kern genau (xe - t0 x0)^k fuer k=1..8: True
+  Woerterbuch: die ruhende Linearform ist w.x = xe - t0 x0 (verschwindet auf dem festen Punkt (1,t0)), d.h. die zum Punkt t0 ORTHOGONALE/duale Form;
+    in der Vorab-Form l_s = x0 + s xe ist s = -1/t0. Punkt-Frames: R t0=0 -> xe^k (s=oo); M t0=beta -> s=-1/beta; P t0=1 -> s=-1; T t0=1/beta -> s=-beta; Gegenpol oo -> x0^k (s=0).
+    beta = 0.5494056, 1/beta = 1.8201489, -1/beta = -1.8201489, -beta = -0.5494056
+
+====================================================================================================
+K2: J_B und kappa auf Sym^k ueber S_k <-> Sym^k
+====================================================================================================
+  n=4, k=1: S_k-invariant unter f->f(JB^-1 x): 2.2e-16, unter f->f(kappa x): 2.2e-16; J_B = lam*Tausch: lam = 1.000000+0.000000j (|lam| = 1.000000), Rest = 1.1e-16; kappa = lam*(xe->-xe): lam = 1.000000+0.000000j, Rest = 2.2e-16
+  n=4, k=2: S_k-invariant unter f->f(JB^-1 x): 5.0e-16, unter f->f(kappa x): 8.9e-16; J_B = lam*Tausch: lam = 1.000000+0.000000j (|lam| = 1.000000), Rest = 2.6e-16; kappa = lam*(xe->-xe): lam = 1.000000+0.000000j, Rest = 3.7e-16
+  n=4, k=3: S_k-invariant unter f->f(JB^-1 x): 6.9e-16, unter f->f(kappa x): 6.2e-16; J_B = lam*Tausch: lam = 1.000000-0.000000j (|lam| = 1.000000), Rest = 6.0e-16; kappa = lam*(xe->-xe): lam = 1.000000-0.000000j, Rest = 6.3e-16
+  n=4, k=4: S_k-invariant unter f->f(JB^-1 x): 1.3e-15, unter f->f(kappa x): 1.5e-15; J_B = lam*Tausch: lam = 1.000000-0.000000j (|lam| = 1.000000), Rest = 1.2e-15; kappa = lam*(xe->-xe): lam = 1.000000-0.000000j, Rest = 1.2e-15
+  n=4, k=5: S_k-invariant unter f->f(JB^-1 x): 3.0e-15, unter f->f(kappa x): 2.9e-15; J_B = lam*Tausch: lam = 1.000000+0.000000j (|lam| = 1.000000), Rest = 2.7e-15; kappa = lam*(xe->-xe): lam = 1.000000+0.000000j, Rest = 3.0e-15
+  n=8, k=1: S_k-invariant unter f->f(JB^-1 x): 2.2e-16, unter f->f(kappa x): 2.2e-16; J_B = lam*Tausch: lam = 1.000000+0.000000j (|lam| = 1.000000), Rest = 1.1e-16; kappa = lam*(xe->-xe): lam = 1.000000+0.000000j, Rest = 2.2e-16
+  n=8, k=2: S_k-invariant unter f->f(JB^-1 x): 4.2e-16, unter f->f(kappa x): 6.0e-16; J_B = lam*Tausch: lam = 1.000000-0.000000j (|lam| = 1.000000), Rest = 4.4e-16; kappa = lam*(xe->-xe): lam = 1.000000-0.000000j, Rest = 3.2e-16
+  n=8, k=3: S_k-invariant unter f->f(JB^-1 x): 1.0e-15, unter f->f(kappa x): 1.2e-15; J_B = lam*Tausch: lam = 1.000000+0.000000j (|lam| = 1.000000), Rest = 6.7e-16; kappa = lam*(xe->-xe): lam = 1.000000+0.000000j, Rest = 6.7e-16
+
+  2x2-Wirkung auf (x0, xe) aus k=1 (Basis x0, xe; f -> f(g x), Spalten = Bilder von x0, xe):
+   n=4: g_J = [[-0j, (1+0j)], [(1+0j), -0j]] ; g_kappa = [[(1+0j), -0j], [-0j, (-1+0j)]]
+     n=4, k=1, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 1.1e-16
+     n=4, k=1, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 5.6e-17
+     n=4, k=2, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 4.5e-16
+     n=4, k=2, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 3.7e-16
+     n=4, k=3, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000-0.000000j, |lam| = 1.000000, Rest = 6.0e-16
+     n=4, k=3, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000-0.000000j, |lam| = 1.000000, Rest = 6.7e-16
+     n=4, k=4, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000-0.000000j, |lam| = 1.000000, Rest = 1.2e-15
+     n=4, k=4, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000-0.000000j, |lam| = 1.000000, Rest = 1.2e-15
+     n=4, k=5, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 2.7e-15
+     n=4, k=5, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 3.0e-15
+   n=8: g_J = [[-0j, (1+0j)], [(1+0j), -0j]] ; g_kappa = [[(1+0j), -0j], [-0j, (-1+0j)]]
+     n=8, k=1, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 1.1e-16
+     n=8, k=1, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 5.6e-17
+     n=8, k=2, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000-0.000000j, |lam| = 1.000000, Rest = 4.4e-16
+     n=8, k=2, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000-0.000000j, |lam| = 1.000000, Rest = 6.7e-16
+     n=8, k=3, J_B: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 6.7e-16
+     n=8, k=3, kappa: A_k = lam * Sym^k(g(k=1)): lam = 1.000000+0.000000j, |lam| = 1.000000, Rest = 8.9e-16
+  Hinweis: Matrizen sind reell/komplexlinear in c-Koordinaten (Antilinearitaet tritt nicht auf: Wirkung f->f(Mx) mit reeller Matrix M).
+  Gefunden (bis auf Phase, normiert): g_J(n=4) = [[0, 1], [1, 0]], g_J(n=8) = [[0, 1], [1, 0]], g_kappa(n=4) = [[-1, 0], [0, 1]], g_kappa(n=8) = [[-1, 0], [0, 1]]
+  Erwartung: J_B = Tausch (ja), kappa = xe->-xe (ja)
+
+====================================================================================================
+K3: Fixpunkte (J_B = Tausch)
+====================================================================================================
+  K3(a) [Tausch], g = [[0, 1], [1, 0]]: Menge der s mit l_s^k o g prop. l_s^k (s komplex):
+    k=1: ggT der 2x2-Minoren = -(tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    k=2: ggT der 2x2-Minoren = (tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    k=3: ggT der 2x2-Minoren = (tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    k=4: ggT der 2x2-Minoren = (tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    k=5: ggT der 2x2-Minoren = (tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    k=6: ggT der 2x2-Minoren = (tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    k=7: ggT der 2x2-Minoren = (tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    k=8: ggT der 2x2-Minoren = (tt - 1)*(tt + 1); feste s (verifiziert) = ['-1', '1']
+    genau zwei feste Frame-Zustaende fuer jedes k=1..8: True
+
+  K3(b): Dimension der Eigenraeume von J_B auf Sym^k (aus der Uebertragung, n=4/8) und fuer den reinen Tausch:
+    k=1: reiner Tausch: dim(+1) = 1, dim(-1) = 1; n=4: Eigenwerte J_B (Phasen, Vielfachheit) = [((1-0j), 1), ((-1-0j), 1)]; n=8: Eigenwerte J_B (Phasen, Vielfachheit) = [((1-0j), 1), ((-1-0j), 1)]
+    k=2: reiner Tausch: dim(+1) = 2, dim(-1) = 1; n=4: Eigenwerte J_B (Phasen, Vielfachheit) = [((-1-0j), 1), ((1+0j), 2)]; n=8: Eigenwerte J_B (Phasen, Vielfachheit) = [((-1+0j), 1), ((1-0j), 2)]
+    k=3: reiner Tausch: dim(+1) = 2, dim(-1) = 2; n=4: Eigenwerte J_B (Phasen, Vielfachheit) = [((1-0j), 2), ((-1+0j), 2)]; n=8: Eigenwerte J_B (Phasen, Vielfachheit) = [((1+0j), 2), ((-1+0j), 2)]
+    k=4: reiner Tausch: dim(+1) = 3, dim(-1) = 2; n=4: Eigenwerte J_B (Phasen, Vielfachheit) = [((1+0j), 3), ((-1+0j), 2)]
+    k=5: reiner Tausch: dim(+1) = 3, dim(-1) = 3; n=4: Eigenwerte J_B (Phasen, Vielfachheit) = [((-1-0j), 3), ((1+0j), 3)]
+    k=6: reiner Tausch: dim(+1) = 4, dim(-1) = 3
+    k=7: reiner Tausch: dim(+1) = 4, dim(-1) = 4
+    k=8: reiner Tausch: dim(+1) = 5, dim(-1) = 4
+
+  K3(c)/(d) [J_B = Tausch, kappa = xe->-xe] Frame-Zustaende s in C u {oo} fest unter kappa, J_B, kappa*J_B (l o g prop l):
+    kappa: g = [[1, 0], [0, -1]], feste s = ['0', 'oo']
+    J_B: g = [[0, 1], [1, 0]], feste s = ['-1', '1']
+    kappa.J_B: g = [[0, 1], [-1, 0]], feste s = ['-I', 'I']
+  K3(d): Eigenzustand der Drehung rho_k(i) (f -> xe d0 f - x0 de f), harmonisch (d0^2+de^2), Wellengleichung (d0^2-de^2); k = 1..8:
+    s = 0: Eigenwert rho(i) [None = kein Eigenzustand] k=1..8: ['None', 'None', 'None', 'None', 'None', 'None', 'None', 'None']; harmonisch: [True, False, False, False, False, False, False, False]; Wellengl.: [True, False, False, False, False, False, False, False]
+    s = oo: Eigenwert rho(i) [None = kein Eigenzustand] k=1..8: ['None', 'None', 'None', 'None', 'None', 'None', 'None', 'None']; harmonisch: [True, False, False, False, False, False, False, False]; Wellengl.: [True, False, False, False, False, False, False, False]
+    s = 1: Eigenwert rho(i) [None = kein Eigenzustand] k=1..8: ['None', 'None', 'None', 'None', 'None', 'None', 'None', 'None']; harmonisch: [True, False, False, False, False, False, False, False]; Wellengl.: [True, True, True, True, True, True, True, True]
+    s = -1: Eigenwert rho(i) [None = kein Eigenzustand] k=1..8: ['None', 'None', 'None', 'None', 'None', 'None', 'None', 'None']; harmonisch: [True, False, False, False, False, False, False, False]; Wellengl.: [True, True, True, True, True, True, True, True]
+    s = I: Eigenwert rho(i) [None = kein Eigenzustand] k=1..8: ['-I', '-2*I', '-3*I', '-4*I', '-5*I', '-6*I', '-7*I', '-8*I']; harmonisch: [True, True, True, True, True, True, True, True]; Wellengl.: [True, False, False, False, False, False, False, False]
+    s = -I: Eigenwert rho(i) [None = kein Eigenzustand] k=1..8: ['I', '2*I', '3*I', '4*I', '5*I', '6*I', '7*I', '8*I']; harmonisch: [True, True, True, True, True, True, True, True]; Wellengl.: [True, False, False, False, False, False, False, False]
+
+====================================================================================================
+K4: (x0 +- xe)^k nach Stufen w0^a conj(w0)^b, w0 = x0 + i xe
+====================================================================================================
+
+  (x0 + xe)^k:
+    k=1: Koeffizienten c_(a,b=k-a) a=0..k: ['1/2 + I/2', '1/2 - I/2']
+    k=1: besetzte Stufen 2 von 2; |c|^2/Summe (a=0..k) = ['1/2', '1/2']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/2', '1/2']
+    k=2: Koeffizienten c_(a,b=k-a) a=0..k: ['I/2', '1', '-I/2']
+    k=2: besetzte Stufen 3 von 3; |c|^2/Summe (a=0..k) = ['1/6', '2/3', '1/6']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/4', '1/2', '1/4']
+    k=3: Koeffizienten c_(a,b=k-a) a=0..k: ['-1/4 + I/4', '3/4 + 3*I/4', '3/4 - 3*I/4', '-1/4 - I/4']
+    k=3: besetzte Stufen 4 von 4; |c|^2/Summe (a=0..k) = ['1/20', '9/20', '9/20', '1/20']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/8', '3/8', '3/8', '1/8']
+    k=4: Koeffizienten c_(a,b=k-a) a=0..k: ['-1/4', 'I', '3/2', '-I', '-1/4']
+    k=4: besetzte Stufen 5 von 5; |c|^2/Summe (a=0..k) = ['1/70', '8/35', '18/35', '8/35', '1/70']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/16', '1/4', '3/8', '1/4', '1/16']
+    k=5: besetzte Stufen 6 von 6; |c|^2/Summe (a=0..k) = ['1/252', '25/252', '25/63', '25/63', '25/252', '1/252']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/32', '5/32', '5/16', '5/16', '5/32', '1/32']
+    k=6: besetzte Stufen 7 von 7; |c|^2/Summe (a=0..k) = ['1/924', '3/77', '75/308', '100/231', '75/308', '3/77', '1/924']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/64', '3/32', '15/64', '5/16', '15/64', '3/32', '1/64']
+    k=7: besetzte Stufen 8 von 8; |c|^2/Summe (a=0..k) = ['1/3432', '49/3432', '147/1144', '1225/3432', '1225/3432', '147/1144', '49/3432', '1/3432']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/128', '7/128', '21/128', '35/128', '35/128', '21/128', '7/128', '1/128']
+    k=8: besetzte Stufen 9 von 9; |c|^2/Summe (a=0..k) = ['1/12870', '32/6435', '392/6435', '1568/6435', '490/1287', '1568/6435', '392/6435', '32/6435', '1/12870']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/256', '1/32', '7/64', '7/32', '35/128', '7/32', '7/64', '1/32', '1/256']
+
+  (x0 - xe)^k:
+    k=1: Koeffizienten c_(a,b=k-a) a=0..k: ['1/2 - I/2', '1/2 + I/2']
+    k=1: besetzte Stufen 2 von 2; |c|^2/Summe (a=0..k) = ['1/2', '1/2']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/2', '1/2']
+    k=2: Koeffizienten c_(a,b=k-a) a=0..k: ['-I/2', '1', 'I/2']
+    k=2: besetzte Stufen 3 von 3; |c|^2/Summe (a=0..k) = ['1/6', '2/3', '1/6']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/4', '1/2', '1/4']
+    k=3: Koeffizienten c_(a,b=k-a) a=0..k: ['-1/4 - I/4', '3/4 - 3*I/4', '3/4 + 3*I/4', '-1/4 + I/4']
+    k=3: besetzte Stufen 4 von 4; |c|^2/Summe (a=0..k) = ['1/20', '9/20', '9/20', '1/20']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/8', '3/8', '3/8', '1/8']
+    k=4: Koeffizienten c_(a,b=k-a) a=0..k: ['-1/4', '-I', '3/2', 'I', '-1/4']
+    k=4: besetzte Stufen 5 von 5; |c|^2/Summe (a=0..k) = ['1/70', '8/35', '18/35', '8/35', '1/70']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/16', '1/4', '3/8', '1/4', '1/16']
+    k=5: besetzte Stufen 6 von 6; |c|^2/Summe (a=0..k) = ['1/252', '25/252', '25/63', '25/63', '25/252', '1/252']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/32', '5/32', '5/16', '5/16', '5/32', '1/32']
+    k=6: besetzte Stufen 7 von 7; |c|^2/Summe (a=0..k) = ['1/924', '3/77', '75/308', '100/231', '75/308', '3/77', '1/924']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/64', '3/32', '15/64', '5/16', '15/64', '3/32', '1/64']
+    k=7: besetzte Stufen 8 von 8; |c|^2/Summe (a=0..k) = ['1/3432', '49/3432', '147/1144', '1225/3432', '1225/3432', '147/1144', '49/3432', '1/3432']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/128', '7/128', '21/128', '35/128', '35/128', '21/128', '7/128', '1/128']
+    k=8: besetzte Stufen 9 von 9; |c|^2/Summe (a=0..k) = ['1/12870', '32/6435', '392/6435', '1568/6435', '490/1287', '1568/6435', '392/6435', '32/6435', '1/12870']; Fischer-Gewichte |c|^2 a!b!2^k/Summe = ['1/256', '1/32', '7/64', '7/32', '35/128', '7/32', '7/64', '1/32', '1/256']
+
+====================================================================================================
+K5(a): S1-symmetrische Auswahlen von Frame-Zustaenden (l_s = x0 + s xe)
+====================================================================================================
+  {+1,-1}: Zustaende je Spin (lin. unabh., k=1..12 exakt) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; k>12 als 2 gesetzt (Vandermonde, verschiedene Linien); Zaehlsumme: x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+  {M,T}: s = beta, 1/beta: Zustaende je Spin (lin. unabh., k=1..12 exakt) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; k>12 als 2 gesetzt (Vandermonde, verschiedene Linien); Zaehlsumme: x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+  {M,T} Punkt-Woerterbuch: s = -1/beta, -beta: Zustaende je Spin (lin. unabh., k=1..12 exakt) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; k>12 als 2 gesetzt (Vandermonde, verschiedene Linien); Zaehlsumme: x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+  {+i,-i}: Zustaende je Spin (lin. unabh., k=1..12 exakt) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; k>12 als 2 gesetzt (Vandermonde, verschiedene Linien); Zaehlsumme: x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+  {R,Gegenpol}: s = 0, oo: Zustaende je Spin (lin. unabh., k=1..12 exakt) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; k>12 als 2 gesetzt (Vandermonde, verschiedene Linien); Zaehlsumme: x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+
+----------------------------------------------------------------------------------------------------
+K5(b): Bahn {R, Gegenpol} als Wand gelesen
+----------------------------------------------------------------------------------------------------
+  k=1..8: dim ker rho_k(k) (reiner Schub) = [0, 1, 0, 1, 0, 1, 0, 1]; dim ker rho_k(i) (reine Drehung) = [0, 1, 0, 1, 0, 1, 0, 1]
+  Zusatz Dehnung rho_k(j): dim ker = [0, 1, 0, 1, 0, 1, 0, 1]
+  Verallgemeinerung k>8: Eigenwerte (k-2m)*sqrt(s) (k713 K2a, symbolisch k<=6), dim ker = 1 bei geradem, 0 bei ungeradem k.
+  N(k) = Schub + Drehung = [0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2]...; Zaehlsumme (f_T(1) unveraendert, N(1) = 0): x = 0.4726374387, gamma_L = 1.0811942, beta = 0.1975178, im Fenster (0.549074, 0.549784): nein
+  N(k) = Schub allein = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]...; Zaehlsumme: x = 0.6080209831, gamma_L = 0.7178070 (< 1: (gamma-1)/(gamma+1) = -0.1642752 < 0, beta nicht reell)
+
+====================================================================================================
+K6: Kontrolle
+====================================================================================================
+  N = 2: beta = 0.5494056; |beta - 0.5494056| = 4.10e-08; < 1e-6: True
+  N = 2j+1 = k+1: beta = 0.6044682; |beta - 0.6044682| = 2.57e-08; < 1e-6: True
+
+Laufzeit 4.8 s
+Ende k714.
