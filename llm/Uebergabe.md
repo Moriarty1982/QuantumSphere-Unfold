@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · Runde v5-r25 (H460–H467, relative Orientierung hinter B4) · Claude-Thread „Companion-Runde v5-r25“
+
+- **Runde v5-r25** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r25-b4-orientation` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r25.1 bis v5-r25.8: H460 bis H467, dazu Bilanz), Ordner `notes/research/v5_r25_b4_orientierung/` (README, `rounds/v5_r25_round.tex`), Eintrag `layer-v5-r25-b4-orientation` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r26), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H460 widerlegt (Drehrichtung in ψ verdeckte Wahl, nur relative Orientierung sichtbar), H461 trägt teilweise (σ_rel = b_R·b_I, +1 nur mit „ein g“ = Inhalt von B4), H462 widerlegt (W ≠ 0 = „ein g“ umgeschrieben), H463 widerlegt (kein Energiezweig für (Re, Im)), H464 widerlegt (Wörterbuch nicht ohne Wahl), H465 widerlegt (positive Energie nur S6; getrennte Hamiltonoperatoren; Berichtigung zu H463, Urteil bleibt), H466 widerlegt (keine Auswahlregel; Orientierung und Klasse j = relatives S₃-Element), H467 widerlegt (Überlapp-Minimum = Phasengleichheit umgeschrieben; K4 für Z01 erfüllt).
+- **Bilanz:** Keine der acht Prüfungen legt das relative S₃-Element aus dem Bestand fest; B4 bleibt die Wahl eines relativen S₃-Elements; Streichung von B2 bleibt und ruht darauf. Seed-Liste **6 Zahlen, 1 Bit, 9 Setzungen** unverändert. Offen für den Autor: die Wörter „trägt teilweise“ bei H461 sowie „widerlegt“ bei H460/H465 gegen die Vorschläge „trägt teilweise“ der Vorab-Regeln.
+- Register v5.9.0 und v5.10.0 unverändert, OP4 offen, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint und „One Object, Three Frames“ stehen weiter auf v5-r24; **nicht auf v5-r25** nachgezogen (nächster Schritt: Artikel auf Stand v5-r25, B4 als relatives S₃-Element, Seed-Liste 6/1/9).
+- Nummern: nächste Runde v5-r26; H460–H467 sind in v5-r25 enthalten; nächste freie Nummern ab H468, k698 (gegen parallele Threads prüfen).
+
 ## 05.12.2026 · Runde v5-r24 (H455–H459, Lesarten hinter B4) · Claude-Thread „Companion-Runde v5-r24“
 
 - **Runde v5-r24** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r24-b4-readings` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r24.1 bis v5-r24.5: H455 bis H459, dazu Bilanz), Ordner `notes/research/v5_r24_b4_lesarten/` (README, `rounds/v5_r24_round.tex`), Eintrag `layer-v5-r24-b4-readings` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r25), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).

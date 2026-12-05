@@ -1,0 +1,188 @@
+\clearpage
+% ============================================================================
+\section*{v5-r25 Source-Only: Relative Orientation Behind B4, Rotation in \texorpdfstring{\(\psi\)}{psi}, Hand of \texorpdfstring{\(G\)}{G}, Coupling, Energy Branch, Dictionary, Positive Energy, Selection Rule, Overlap Energy (H460--H467)}
+\addcontentsline{toc}{section}{v5-r25 Source-Only: Relative Orientation Behind B4, Rotation in psi, Hand of G, Coupling, Energy Branch, Dictionary, Positive Energy, Selection Rule, Overlap Energy (H460--H467)}
+\label{sec:v5-r25-b4-orientation}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r24 (Section~\ref{sec:v5-r24-b4-readings}) had left B4 (the discrete choice \(t\in\mathbb Z_3\) of the assignment generation \(\to\) copy) as a genuine setting and had noted that the exclusion of the reversed order \(g^{-1}\) by the orbit of H430 rests on the hand of \(G\) in the \(\psi\) factor (H300) and on B4.  On 5 December 2026 eight tests followed, each with an advance note committed before the computation (H460 \texttt{ff46d35c}; for H461 to H467 the advance note first stands on \texttt{main} in the commits \texttt{12a1fda3}, \texttt{0f234a5d}, \texttt{ce5dea22}, \texttt{ce5dea22}, \texttt{d6a3b7f8}, \texttt{def1f0d9}, \texttt{da39cb32}).  They ask whether the \emph{relative orientation} of the Re and the Im sector (and with it the class \(j\)) follows from the stock: from the rotation direction \(+2\pi/3\) in \(\psi\) (H460), from the common hand \(+G\) (H461), from a coupling \(W\neq0\) (H462), from an energy branch (H463), from a dictionary sector \(\leftrightarrow\) particle (H464), from the reading ``leptons are states of positive energy'' (H465), from any selection rule between separate discrete choices (H466) and from the ground energy with an overlap coupling (H467).  H460, H462, H463, H464, H465, H466 and H467 are refuted, H461 holds partly.
+All results are recorded as they stand.  The layer contains no computation of its own: it records the eight tests with verdicts, reservations and status and draws a balance.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r25 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed; the register of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) is not touched either: no row moves, no value moves.
+
+The notation of the earlier layers is used; the layer introduces no new input.  Write \(\varepsilon_{\rm R}\), \(\varepsilon_{\rm I}\) for the sense of the phase at the directions of the triple in the Re and the Im sector (Im: \(+1\), H293), \(\sigma_{\rm rel}=\varepsilon_{\rm R}\varepsilon_{\rm I}\) for the relative orientation, \(\tau_{a,b}=\psi^ag^b\) with \(\sigma=ab\) for the orientation of the orbit operator of H430, \(j\in\mathbb Z_3\) for the class of the Re phases (phase \(2\pi(\varepsilon m+j)/3\) at the direction \(n_m\)), \(R_m\), \(I_m\) for the Re and Im phase vectors at the direction \(m\), \(W[G]=\langle V_{\rm Re},GV_{\rm Im}\rangle\) for the coupling term (H434), \(S_K\) for the kernel part of the product formula (H290), \(\mathrm{ov}\) for the overlap of the two phase triples, \(\Delta E=E(\sigma_{\rm rel}=+1)-E(\sigma_{\rm rel}=-1)\) for the energy difference of the two-particle models of H440/H443, ``branch \(++\)'' for the branch of positive energy of H443, and the seed entries as in the list of 5 December 2026 (B4: \(t\in\mathbb Z_3\)).
+
+\subsection*{v5-r25 strand: what fixes the relative orientation (H460--H467)}
+\label{subsec:v5-r25-strand}
+
+\paragraph{Theoremlet v5-r25.1 (H460, k690 in Python importing k689 and k683, k688, k660, k656, k517 without outputs, k690b in Wolfram, exact and symbolic in \(\delta\); advance note \texttt{ff46d35c}; scripts \texttt{k690\_\allowbreak psi\_\allowbreak drehrichtung\_\allowbreak h460.py}, \texttt{k690b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Does the rotation direction \(+2\pi/3\) in the \(\psi\) factor of the orbit (H300) follow from the stock?  K1 is met, K2 is not met read invariantly, K3 is not met.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Renaming \((\psi,g)\mapsto(\psi^{-1},g^{-1})\) with \(k\mapsto-k\) maps the fields \(F^{a,b}_k\) onto \(F^{-a,-b}_{-k}\) (remainder \(6.4\cdot10^{-16}\) over all \(1344\) triples \(\times\ \delta\in\{\pi/12,0.3\}\), both \(\sigma\); Wolfram exact).  The four pairs \((a,b)\) form \(\mathbb Z_2\times\mathbb Z_2\); renaming is \((-,-)\), \(K\) (\(G\to-G\)) is \((-,+)\) and exchanges the \(\sigma\).  \(\sigma=ab\) is the only invariant.
+\item[(B)] The only condition that separates \(\sigma\) in the Im sector is the orbit remainder against the H293 fields \emph{with label} \(U_k=u(2\pi k/3-\delta,n_k)\), \(gn_k=n_{k+1}\): \(\sigma=+1\) at most \(2.2\cdot10^{-16}\), \(\sigma=-1\) \(0.966\) to \(0.975\) (all \(1344\)).  An octonion automorphism \(A\) (\(n_1\leftrightarrow n_2\)) commutes with \(\psi\), \(G\), \(I\), reverses \(g\) and maps \(F^+_k\) exactly onto \(F^-_k\) (remainder \(0\); exists for all \(1344\) triples; Wolfram exact).  The \(\sigma=-1\) fields are the H293 fields of the reversed triple \((n_0,n_2,n_1)\), which belongs to the stock itself.
+\item[(C)] Check equation (\(\lambda=2\), \(\sigma_P=+1\) in \(1344\) of \(1344\) for both \(\sigma\)), spectrum of the C operator, electron on the \(g\)-fixed direction (H174), chain H422--H427: the same numbers for both \(\sigma\).
+\end{enumerate}
+Verdict: refuted (K2 read invariantly not met, K3 not met).  The proposal of the advance rule ``holds partly by the wording'' (K2 only with the label) is not adopted: the label \(gn_k=n_{k+1}\) is no property of the stock apart from the naming, and \(A\) maps the \(\sigma=+1\) fields onto the \(\sigma=-1\) fields.  Consequence: the rotation direction in \(\psi\) is in the Im sector a hidden choice, the orientation of the location order; physically only the \emph{relative} orientation between the Re and the Im sector becomes visible (H459), and that is the orientation of the assignment generation \(\to\) copy, a part of B4.  \emph{Derived:} \(\sigma=ab\) as the only invariant; \(A\) exchanges \(\sigma\); the equal numbers (C).  \emph{Set:} the label copy \(k\leftrightarrow\) phase \(+2\pi k/3\leftrightarrow\) direction \(n_k\) (H263/H265/H300), carried in B4.  \emph{After the fact:} that in the Im sector \(g\) is \emph{defined} by the label; the distinction of \(\sigma\) from the orientation \(\sigma_t\) of the arrival step.  \emph{Not blind:} K1 clear beforehand.  Limits: (N) triples only; check equation and chain only in Python.  Seed list unchanged (\(6\), \(1\), \(9\)); note on B4.
+
+\paragraph{Theoremlet v5-r25.2 (H461, k691 in Python importing k690, k689, k683, k660, k517, k664, k661, k552 without outputs, k691b in Wolfram, exact and symbolic in \(\delta\), \(\delta_0\); advance note first on \texttt{main} in \texttt{12a1fda3}; scripts \texttt{k691\_\allowbreak hand\_\allowbreak g\_\allowbreak orientierung\_\allowbreak h461.py}, \texttt{k691b\_\allowbreak gegenprobe.wl}).  Holds partly.}
+Does the common hand \(+G\) fix \(\sigma_{\rm rel}\)?  K1 and K3 are met, K2 only with a named choice.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Under a common hand \(+G\), \(\sigma_{\rm rel}=b_{\rm R}b_{\rm I}\): it is \(+1\) exactly when both sectors use the same step \(g\) (one \(\tau\) orbit).  Per sector the orbit holds exactly for \(\varepsilon=ab\); a common operator on \(64512\) rows admits \(\sigma_{\rm rel}=+1\) only (\(16128\) rows per operator passed).  The code (k660/k689) uses the same triple and the same operator (\(g_{\rm Im}=g_{\rm Re}\), difference \(0\)): that is the identification ``copy \(k\) of the Re sector sits on the direction \(n_k\) of the Im sector with the same cyclic order'', exactly the assignment generation \(\to\) copy of B4.
+\item[(B)] Separating candidates: \(|W[G]|=3/2\) (\(\sigma_{\rm rel}=+1\), all \(32256\) rows, \(\min=\max\)) against exactly \(0\) (\(\sigma_{\rm rel}=-1\)); \(W[L(e_8)]=2W[G]\), \(W[R(e_8)]=-2W[G]\); kernel part \(|S_K|=3\) against \(0\), the direction part is complementary (\(0\) against \(3\)); the cross currents \(\tfrac12[R_a,I_b]\) solve the check equation (\(\sigma_P=+1\), \(\lambda=2\)) only for \(\sigma_{\rm rel}=+1\) and only at the tree point (not invariant under renaming for all triples).  All are invariant under common renaming and common \(A\) (Wolfram exact).  Each demands \(\sigma_{\rm rel}=+1\) only with its own statement (``one \(g\)'', ``\(W\neq0\)'', ``kernel part \(\neq0\)'', ``check equation across the sector border'').
+\item[(C)] \(\sigma_{\rm rel}=+1\) with \(+G\) and \(j=0\) gives Z01 (\(s_b=+1\), \(\sin\delta_{CP}=-0.980\)); \(\sigma_{\rm rel}=-1\) gives only the exact partner (\(g^{-1}\), \(j=2\), \(s_b=-1\)); no admissible candidate demands \(-1\).  Controls H434 T3/T4, H459, H460 reproduced.
+\end{enumerate}
+Verdict: holds partly (K1 and K3 met; K2 only with a named choice).  \(\sigma_{\rm rel}\) is not derived from the stock; the shift is onto the named statement ``one \(g\) for both sectors'', which is the content of B4 (\(t\in\mathbb Z_3\) and ``one \(g\)''); the strike of B2 stands and rests on B4 so read.  \emph{Derived:} \(\sigma_{\rm rel}=b_{\rm R}b_{\rm I}\); \(|W|=3/2\) or \(0\); kernel and direction part complementary; invariance under common renaming and \(A\).  \emph{Set:} ``one \(g\)'' (B4); every selection \(W\neq0\), kernel \(\neq0\), check equation across the border.  \emph{After the fact:} that \(\sigma_{\rm rel}\) paired by direction is label-free (the correlation of the windings) and label-dependent when paired by list index.  \emph{Not blind:} \(W=0\) for a one-sided mirror and \(|W|=3/2\) were known from H434; G1 was analytically foreseeable.  Limits: (N) triples only; observable only Python (k664 model, \(\kappa=1\)); conventions of the two \(\delta_{CP}\) tables not compared.  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r25.3 (H462, k692 in Python importing k691, k690, k689, k664, k661, k517 without outputs, Qiskit~2.6.3 for the H440 control, k692b in Wolfram, exact; advance note first on \texttt{main} in \texttt{0f234a5d}; scripts \texttt{k692\_\allowbreak kopplung\_\allowbreak w\_\allowbreak h462.py}, \texttt{k692b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Does ``coupling \(W\neq0\)'' follow from the stock?  K1 is met, K2 is met for no candidate, K3 is violated.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Exactly \(W[G]=-\tfrac i2\sum_m\langle R_m,I_m\rangle\); \(G\) enters only as a fixed phase.  ``\(W\neq0\)'' says only that both phase triples carry the same \(\mathbb Z_3\) character, that is \(\sigma_{\rm rel}=+1\) (``one \(g\)'') in another notation.  Overlap, kernel part and trace of the mass operator separate exactly and invariantly, and are one number written differently.
+\item[(B)] Mixing (k664 model) contains no Re--Im coupling, \(|P|\) is equal for both \(\sigma_{\rm rel}\); the mass spectrum and the singular values of \(X\) are equal.  The H440 spectrum \(\{\pm J,\pm\sqrt{J^2+4\Gamma^2}\}\) (Qiskit, Wolfram) transferred to \((\mathrm{Re},\mathrm{Im})\) chooses the form of the coupling (\(J=4q_1q_2\) without \(G\) in H440); the same transfer in the positive branch of H443 has its minimum at \(J=0\) and demands \(\sigma_{\rm rel}=-1\).
+\end{enumerate}
+Verdict: refuted (K2 not met for any candidate: no separating rule is already used for an object with both sectors; K3 violated by the branch).  The coupling is no independent reason; ``one \(g\)'' stays in B4.  \emph{Derived:} \(W[G]=-\tfrac i2\sum\langle R_m,I_m\rangle\) (exact), \(|W|\in\{3/2,0\}\), equal mixing and mass spectrum, H440 spectrum.  \emph{Set:} transfer of the H440 rule to \((\mathrm{Re},\mathrm{Im})\), form of \(J\), \(\Gamma\), branch, reading \(W\) as charged current, kernel \(\neq0\), formal doubling.  \emph{After the fact:} the identity \(W\neq0\Leftrightarrow\) same \(\mathbb Z_3\) character \(\Leftrightarrow\sigma_{\rm rel}=+1\); the dependence of the sign of the energy on the branch.  \emph{Not blind:} the direction \(C_1\) of the advance note, \(W=0\) at \(\sigma_{\rm rel}=-1\) from H434/H461.  Limits: (N) triples only; the H440 coupling of the sectors over Ising pairs is a picture, not a model of the stock.  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r25.4 (H463, k693 in Python with Qiskit and Wolfram, exact; advance note first on \texttt{main} in \texttt{ce5dea22}; scripts \texttt{k693\_\allowbreak energiezweig\_\allowbreak h463.py}, \texttt{k693b\_\allowbreak gegenprobe.wl}).  Refuted.  See the correction in Theoremlet v5-r25.6.}
+Does an energy branch choose between the orientations?  K1 is not met; K2 only with choices; K3 depends on the branch.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] The stock names no energy branch for an object made of a Re and an Im sector: the branch statements (H440 ground state, H443 positive branch and pair branch, H444 sea) concern two \(J_B\) pairs or two particles without reference to the lepton sectors.  For the same transferred object the two branches contradict each other: Z-a gives \(\Delta E=+(\sqrt{97}-1)/8\approx+1.106\) (\(\sigma_{\rm rel}=-1\) lower), Z-b gives \(\Delta E=-0.5\) (\(\sigma_{\rm rel}=+1\) lower), in all \(32256\) rows with \(|W|=3/2\).  The equilibrium of both branches (\(\tfrac12\) each) gives \(\Delta E=0\), no preference.  The spectrum of the mass operator alone (Z-d) prefers nothing.
+\item[(B)] The dictionary Re \(\leftrightarrow\) particle~1, chirality, \(M\), \(\Gamma\), spin, form of the coupling needs choices; the distance \(r\) has no counterpart; the form \(W[G]\) maps without a choice but belongs to no branch.
+\end{enumerate}
+Verdict: refuted (K1 not met).  The energy does not decide the relative orientation; ``one \(g\)'' stays in B4.  Balance H460--H463 as noted there: the relative orientation of Re against Im is a choice that belongs to the assignment generation \(\to\) copy (B4); rotation direction in \(\psi\), common hand, coupling \(W\) and energy branch do not fix it.  \emph{Derived:} \(\Delta E\) per branch and form with sign and monotonicity; mirror symmetry Z-a \(\leftrightarrow\) Z-c1; \(16\times16\) control of H443/H444; equal spectra at \(\sigma_{\rm rel}=\pm1\).  \emph{Set:} Re \(\leftrightarrow\) particle~1, \(M\), \(\Gamma\), spin average instead of a spin state, \(J:=F_1\)--\(F_4\), the reading ``Re, Im behave like two particles of the models H440/H443''.  \emph{After the fact:} the balance of the two branches.  \emph{Not blind:} the signs in both branches were known from H440/H443.  Seed list unchanged.  \emph{Correction by H465:} the word ``the stock names no branch'' must read ``no branch for the H443 energy''; S6 (positive frequency) had been overlooked; the verdict stands.
+
+\paragraph{Theoremlet v5-r25.5 (H464, k694 in Python and Wolfram, exact; advance note first on \texttt{main} in \texttt{ce5dea22}; scripts \texttt{k694\_\allowbreak woerterbuch\_\allowbreak h464.py}, \texttt{k694b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Is a dictionary sector \(\leftrightarrow\) particle, chirality, mass, spin possible without a choice?  K1 is not met, so K2 and K3 cannot be reached.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Spin (E4) has no counterpart in the stock (only the \(\mathbb Z_2\) holonomy \(\exp(2\pi G)=-1\); \(L(e_a)\), \(R(e_a)\) form no \(\mathfrak{su}(2)\)); triplet (\(\Delta E=+2\)) and singlet (\(\Delta E=-1.58\)) have opposite signs.  Chirality and form of the coupling (E2/E7) have two inequivalent candidates (chirality doublet H443 against \(J_B\) pair H440) with opposite signs, and the relative chirality frame of the sectors is free.  Particle (E1) and mass (E3) are unique up to symmetries without influence; the distance (E6) has no counterpart but demonstrably no influence on the sign.
+\end{enumerate}
+Verdict: refuted (K1 not met).  The energy reason for the relative orientation has no basis in the stock.  \emph{After the fact, stated openly:} in the reading ``leptons are states of positive energy'' (no rule of the stock) \(\sigma_{\rm rel}=-1\) lies lower in the spin average, for every frame and every mass (second-order shift of the top level \(\ge0\), Wolfram exact); whoever introduces this reading obtains a tension with the measurement (Z01 needs \(\sigma_{\rm rel}=+1\)); not readjusted.  \emph{Derived:} Pauli triple on the eight planes and the \(G\) weights; sign of \(\Delta E\) per spin state for all \(M\), \(x>0\); positivity of the spin average (\(c_2\ge0\)); inequivalence of the forms H440/H443.  \emph{Set:} the Pauli triple \((K_C,L(e_8))\) as candidate for E2 (other operators not searched exhaustively), \(M=2\), \(x=F_1\), spin average \(3{:}1\).  \emph{Not blind:} the signs of the branches were known.  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r25.6 (H465, k695 in Python importing k694, k693, k691 without outputs, k695b in Wolfram, exact in one run under \(55\) s; advance note first on \texttt{main} in \texttt{d6a3b7f8}; scripts \texttt{k695\_\allowbreak positive\_\allowbreak energie\_\allowbreak h465.py}, \texttt{k695b\_\allowbreak gegenprobe.wl}).  Refuted; with a correction to H463.}
+Is ``leptons are states of positive energy'' founded in the stock, and does the tension of H464 to Z01 then hold?  K1 is not met strictly, K2 not met, K3 not met and decisive.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] The only rule of the stock with a counterpart is S6: positive frequency with respect to the \(G\) flow in the one-particle space \(E_+\) (flow rate \(|G|\), not jump energy \(m\); the dictionary flow frequency \(\leftrightarrow\) jump energy is missing, \(\Gamma=m\) is a renaming after H442).  For the two-particle branch \(++\) there is no rule.
+\item[(B)] Robust side finding: in branch \(++\) with the spin average \(\sigma_{\rm rel}=-1\) lies lower for all masses, frames and coupling strengths (\(\Delta E\) depends on the masses only through \(M=m_{\rm R}+m_{\rm I}\); the singlet weight from \(p^*>\tfrac14\) reverses it).  But the spin weight \(3{:}1\) is an equal weighting, no rule of the stock, and triplet and singlet have opposite signs.
+\item[(C)] \(\sigma_{\rm rel}=\pm1\) are two different Hamiltonians (\(x=3/2\) against \(x=0\)), not two states of one system; \(\sigma_{\rm rel}\) is conserved under the \(G\) flow, no flow connects the cases; the only energy selection rule (ground state, H440) holds for \(J_B\) pairs without image in Re/Im.  Energy cannot select between the orientations (as in H324: separate initial conditions).
+\end{enumerate}
+Verdict: refuted (the proposal ``holds partly'' is not adopted).  The tension of H464 is no statement of the stock; even with the reading ``positive energy'' no contradiction to Z01 arises, because energy is no selection rule between the orientations; ``one \(g\)'' stays in B4.  \emph{Correction to H463 (labelled as such):} H463 had searched the stock for ``positive energy'' by keyword and overlooked S6; its literal finding (no hit) stands, the sentence ``the stock names no branch'' is made precise to ``no branch for the H443 energy''; the contradiction Z-a against Z-b arises in the transfer to the models H443/H440, not in S6; the verdict of H463 stays.  \emph{Derived:} sign of \(\Delta E\) for all \(M\), \(x>0\); dependence on the masses only through \(M\); \(p^*\); the spin-free H440 form; conservation of \(\sigma_{\rm rel}\); list of places.  \emph{Set:} Re, Im as two H443 particles in branch \(++\), spin average \(3{:}1\), masses \(l_k^2\) (scale set), \(x=|W[G]|=3/2\) in mass units (not from the stock), Brannen \(d=2/9\) is backward determined input.  \emph{After the fact:} S6/\(E_+\) as the only rule with a counterpart; \(p^*\) as break point.  \emph{Not blind:} the signs per spin state were known from H464.  Limits: very small masses excluded by the frame numerics (the exact formula holds); the judgment ``S6 suffices'' is a reading.  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r25.7 (H466, k696 in Python importing k691, k690, k664, k517 without outputs, k696b in Wolfram, exact or \(20\)-digit, one run under \(58\) s; advance note first on \texttt{main} in \texttt{def1f0d9}; scripts \texttt{k696\_\allowbreak auswahlregel\_\allowbreak diskret\_\allowbreak h466.py}, \texttt{k696b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Is there a rule in the stock that selects between separate discrete choices?  K1 is not met strictly, K3 not met.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Structure: \((\varepsilon_{\rm R},j)\) is the relative element \(\sigma(g)=\varepsilon g+t\in S_3\) of the assignment generation \(\to\) copy (H454), described only by phases at fixed directions; \(\sigma_{\rm rel}\) and \(j\) are two coordinates of \emph{one} object (\(t\leftrightarrow j\) secured only for \(t=0\); for \(t=1,2\) it hangs on the S8 reading, H455/H456).
+\item[(B)] Matrix of mechanisms against the choices of D1 (\(\sigma_{\rm rel}\)) and D2 (\(t\)): of \(12\) cells \(0\) act, \(9\) do not act, \(3\) only conditionally with a new rule.  Symmetries of the stock leave \(\sigma_{\rm rel}\) unchanged (\(0\) of \(18\)); topology separates nothing beyond the definition (holonomy equal for all, winding number \(=\varepsilon\), linking number \(\pm3\) only the relative hand); decision at the HC and flow do not act.  Conditional: the check equation across the sector border (new; \(\sigma_{\rm rel}=+1\), \(j\) free, not solvable at Z01, remainder \(0.0593\)) and the ground energy in the H440 form (new transfer and the branch ``ground state'').
+\item[(C)] Energy resolved in \(j\): in \(E_0=-\sqrt{J^2+4}\) the element \((\sigma_{\rm rel}=+1,j=0)\) is the unique lowest of the six elements of \(S_3\) for \(J=F_4=|\mathrm{ov}|\) (\(-3.6051\) against \(-2.531\), \(-2.469\), \(-2.000\)) and for \(F_3=|\mathrm{Im}\,W|\) (\(-2.4998\) against \(-2.145\), \(-2.127\), \(-2.000\)); for \(F_2=|\mathrm{Re}\,W|\) \(j=2\) lies lowest, for \(F_1=|W|\) the three rotations are degenerate; in branch \(++\) the reflections (\(\sigma_{\rm rel}=-1\), any \(j\)) lie lowest for all four forms.  This is a property of a Hamiltonian with a relative phase degree of freedom, no selection in the stock (the flow conserves \(j\) and \(\sigma_{\rm rel}\)); H462 had said ``the energy does not see \(j\)'' for \(F_1\) only.
+\end{enumerate}
+Verdict: refuted (no mechanism of the stock reduces the alternatives without a new rule; K3 violated: branch \(++\) demands \(\sigma_{\rm rel}=-1\), the form \(|\mathrm{Re}\,W|\) demands \(j=2\)).  Structure finding: B4 is in substance the choice of one element of \(S_3\) (six alternatives) for phases at fixed directions; the orbit excludes the mirrored ones only as far as the orientation is chosen equal (H460--H465).  Noted afterwards as a candidate: the ground energy with \(J=|\mathrm{ov}|\) selects exactly the register configuration \((+1,0)\) as the only minimum; it needs two new rules and other forms choose differently; no derivation.  B4 stays a separate initial condition.  \emph{Derived:} action of the symmetries on \((\sigma_{\rm rel},j,s)\); winding number, holonomy, Hopf value, associator; \(W=-\tfrac i2\cdot3\,e^{-i(2\pi j/3-sd_0+\delta)}\) (Wolfram symbolic) and the \(S_3\) table; \(j\)-resolved ground energies; extension of the check equation with \(j\), \(s\), continuous \(\chi\); martingale.  \emph{Set:} \((\varepsilon_{\rm R},j)\leftrightarrow S_3/t\) (reading of H454~D), the H440 form with \(\Gamma=1\), branch \(++\), extension of the check equation to mixed currents.  \emph{After the fact:} that \((\sigma_{\rm rel},t)\) is an \(S_3\) element; that the extended check equation quantizes \(\chi\) in steps of \(60^\circ\); that \(F_3\), \(F_4\) hit \(j=0\) alone (not expected beforehand).  \emph{Not blind:} Part D and most cells (H460--H465, H416, H405, H324).  Limits: check equation, Sedenion product and \(16\times16\) symmetries only Python; Hopf number numerical (\(\sim3\cdot10^{-4}\)).  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r25.8 (H467, k697 in Python importing k696, k691, k690, k664, k517 without outputs, Qiskit~2.6.3 for the H440 control, k697b in Wolfram, exact or \(20\)-digit, one run under \(58\) s; advance note first on \texttt{main} in \texttt{da39cb32}; scripts \texttt{k697\_\allowbreak ueberlapp\_\allowbreak h467.py}, \texttt{k697b\_\allowbreak gegenprobe.wl}).  Refuted; K4 met for Z01.}
+Does the ground energy with an overlap coupling follow from the stock, and does it select the register configuration?  K1, K2 and K3 are not met, K4 is met.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Exactly \(\mathrm{ov}=-\mathrm{Re}\,S_K\) and \(W[G]=\tfrac i2S_K\), with \(S_K\) the kernel part of the product formula (H290); \(\mathrm{ov}=3\cos(2\pi j/3-sd_0+d_{\rm I})\).  The overlap is a quantity of the stock, but all coupling forms are functions of the same complex number \(S_K\) and choose differently: \(|\mathrm{Re}\,S_K|\) chooses \(j=0\), \(|\mathrm{Im}\,S_K|\) chooses \(j=2\), \(|S_K|\) is degenerate.  That the real part is the energy stands nowhere (K1: a choice); a dictionary from the H440 coupling to \((\mathrm{Re},\mathrm{Im})\) does not exist without a choice (object, bond number, normalization, \(\Gamma\)).
+\item[(B)] The branch ``ground state'' has no rule for \((\mathrm{Re},\mathrm{Im})\) (\(W_0\) is the vacuum of a one-field potential without Re--Im coupling; branch \(++\) demands \(\sigma_{\rm rel}=-1\)).  No process selects between the \(S_3\) elements: the common flow conserves them, a relative flow has no stationary ground state, relaxation removes the distinction instead of choosing.  The two orientations are separate Hamiltonians.
+\item[(C)] K4: for Z01 the element \((\sigma_{\rm rel}=+1,j=0)\) is the unique minimum in \(1800\) of \(1800\) cases with gap \(\ge1.007\); analytically the minimum is phase equality of the Re and the Im triple, that is ``one \(g\), \(j=0\)'' in another form.
+\end{enumerate}
+Verdict: refuted (K1, K2, K3 not met; K4 met for Z01).  The overlap minimum is a rewriting of the register configuration (phase equality) under a chosen form, no derivation; ``one \(g\)'' and \(j\) stay in B4.  \emph{Derived:} \(\mathrm{ov}=-\mathrm{Re}\,S_K\), \(W=\tfrac i2S_K\), \(\mathrm{ov}=3\cos(\dots)\); forms (K) and (P) both with minimum \((+,0)\); \(F_1\) degenerate, \(F_2\to j=2\); branch \(++\) reverses the order; uniqueness range \(|x|<\pi/6\); robustness in lattice and \(\Gamma\).  \emph{Set:} form \(\mathrm{Re}\,S_K\) instead of \(|S_K|\) or \(\mathrm{Im}\,S_K\), bond number and \(c\), \(\Gamma\), branch ``ground state'', every relaxation (dissipation).  \emph{After the fact:} the relation to the product formula; the reduction of \(F_3\) to \(F_4\); the statement ``minimum \(=\) phase equality''; the rows for \(s=-1\).  \emph{Not blind:} K4 in its basic form (H466 knew the values).  Limits: (N) triples only; mixing (\(s_b\)) not recomputed; (P)/(K) and relaxation are readings; places by line search of the named files.  Seed list unchanged.
+
+\subsection*{v5-r25 balance of the strand H460--H467}
+\label{subsec:v5-r25-balance}
+
+H460, H462, H463, H464, H465, H466 and H467 (refuted) and H461 (holds partly) end at the same premise; the balance is drawn without a recommendation for the strand.
+\begin{enumerate}[leftmargin=2em]
+\item[(1)] \emph{The relative orientation and the class \(j\) form one element of \(S_3\).}  \((\varepsilon_{\rm R},j)\) is the relative element \(\sigma(g)=\varepsilon g+t\) of the assignment generation \(\to\) copy, described by phases at fixed directions (H466).  B4 is in substance the choice of one element of \(S_3\); the earlier reading ``\(t\in\mathbb Z_3\)'' is one coordinate of it.
+\item[(2)] \emph{None of the eight tests fixes it from the stock.}  Rotation direction in \(\psi\) (H460: hidden choice, \(A\) exchanges \(\sigma\)), common hand (H461: \(\sigma_{\rm rel}=b_{\rm R}b_{\rm I}\), \(+1\) only with ``one \(g\)''), coupling (H462: \(W\neq0\) is ``one \(g\)'' rewritten), energy branch (H463), dictionary sector \(\leftrightarrow\) particle (H464), positive energy (H465), selection rules (H466) and overlap energy (H467) leave it open.
+\item[(3)] \emph{Structure findings.}  \(W[G]=-\tfrac i2\sum_m\langle R_m,I_m\rangle=\tfrac i2S_K\) and \(\mathrm{ov}=-\mathrm{Re}\,S_K\) (exact): coupling, overlap, kernel part and trace of the mass operator are one complex number.  In the two-particle branch \(++\) with the spin average \(\sigma_{\rm rel}=-1\) lies lower, but the two orientations are separate Hamiltonians conserved under the \(G\) flow: energy does not choose.  The ground energy with the overlap coupling picks \((+1,0)\), which is phase equality of the two triples, the register configuration rewritten.
+\item[(4)] \emph{B2 and the register.}  The strike of B2 (H449) stands and rests on B4 so read, including ``one \(g\)'' (H461) and the hand of \(G\) in \(\psi\) (H459).  Registers of v5.9.0 and v5.10.0 unchanged; no new prediction.
+\item[(5)] \emph{Seed list.}  Unchanged: \(6\) numbers, \(1\) bit, \(9\) settings.  Nothing is derived that was not set before, nothing is struck.  Whoever fixes the orientation by one of the readings above trades B4 for new choices (form of the coupling, branch, transfer), which does not lower the list (renaming does not count).  The word ``holds partly'' at H461 and the refuted verdicts of H460 and H465 (against the proposals of the advance rule ``holds partly'') are for the author.
+\end{enumerate}
+
+\subsection*{v5-r25 derived, set, backward, after the fact}
+\label{subsec:v5-r25-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endhead
+H460 & refuted & \(\sigma=ab\) only invariant; \(A\) exchanges \(\sigma\); equal numbers for check equation, spectrum, chain & label copy \(k\leftrightarrow\) phase \(\leftrightarrow\) direction (B4) & \(g\) defined by the label; K1 clear beforehand\\
+H461 & holds partly & \(\sigma_{\rm rel}=b_{\rm R}b_{\rm I}\); \(|W|=3/2\) or \(0\); kernel and direction part complementary & ``one \(g\)'' (B4); selections \(W\neq0\), kernel \(\neq0\) & label-free pairing by direction; partly foreseeable\\
+H462 & refuted & \(W[G]=-\tfrac i2\sum\langle R_m,I_m\rangle\); equal mixing and masses & transfer of H440, form of \(J\), branch & \(W\neq0\Leftrightarrow\sigma_{\rm rel}=+1\); branch dependence\\
+H463 & refuted & \(\Delta E\) per branch; Z-a against Z-b for one object & Re \(\leftrightarrow\) particle~1, \(M\), \(\Gamma\), spin average & balance of both branches; corrected by H465\\
+H464 & refuted & spin without counterpart; two inequivalent chirality candidates & Pauli triple \((K_C,L(e_8))\), \(M=2\), \(3{:}1\) & ``positive energy'' reading lowers \(-1\), not readjusted\\
+H465 & refuted; correction to H463 & S6 only one-particle; separate Hamiltonians; \(\sigma_{\rm rel}=-1\) lower in \(++\) with spin average & Re, Im as H443 particles, \(3{:}1\), \(x=3/2\) & \(p^*\); S6 overlooked in H463\\
+H466 & refuted & \((\sigma_{\rm rel},j)\) one \(S_3\) element; \(12\) cells: \(0\), \(9\), \(3\); \(j\)-resolved energies & H440 form, branch \(++\), extended check equation & \(F_3\), \(F_4\) hit \(j=0\) alone\\
+H467 & refuted; K4 met & \(\mathrm{ov}=-\mathrm{Re}\,S_K\), \(W=\tfrac i2S_K\); forms choose differently; \((+,0)\) unique minimum for Z01 & form \(\mathrm{Re}\,S_K\), branch, relaxation & relation to the product formula; minimum \(=\) phase equality\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r25 frames}
+\label{subsec:v5-r25-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+orientation, hand of \(G\), coupling, selection rules, overlap (H460--H462, H466, H467) & Re sector (neutral leptons) and Im sector (charged leptons); the phase triples in M; the dual frame T does not enter & only within M; the Re and the Im phases are compared at the same directions; no quantity of different frames is compared\\
+energy branches, dictionary, positive energy (H463--H465) & two-particle models H440/H443 transferred to \((\mathrm{Re},\mathrm{Im})\) as a reading; flow of \(G\) in M & transfer by a stated reading (set); the Hamiltonians for \(\sigma_{\rm rel}=\pm1\) are compared only as separate operators\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r25 register entries}
+\label{subsec:v5-r25-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r25\\
+\midrule
+register of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(9\) settings, unchanged; B4 is the choice of a relative \(S_3\) element of the assignment generation \(\to\) copy; H460--H467 lower no entry\\
+H460--H467 & H460, H462, H463, H464, H465, H466, H467 refuted; H461 holds partly; relative orientation and class \(j\) form one element of \(S_3\); none of the tests fixes it from the stock\\
+energy and orientation & the two orientations are separate Hamiltonians conserved under the \(G\) flow; energy does not choose; branch \(++\) with the spin average lies lower at \(\sigma_{\rm rel}=-1\), no contradiction to Z01\\
+strike of B2 (H449) & stands; rests on B4 so read (including ``one \(g\)'') and on the hand of \(G\) in \(\psi\)\\
+OP1 to OP5, C5, C6/T2 & open; OP4 not closed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r25 notes}
+\label{subsec:v5-r25-notes}
+
+{\raggedright
+Eight folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{psi\_\allowbreak drehrichtung\_\allowbreak h460/} (k690), \texttt{hand\_\allowbreak g\_\allowbreak orientierung\_\allowbreak h461/} (k691), \texttt{kopplung\_\allowbreak w\_\allowbreak h462/} (k692), \texttt{energiezweig\_\allowbreak h463/} (k693), \texttt{woerterbuch\_\allowbreak sektor\_\allowbreak teilchen\_\allowbreak h464/} (k694), \texttt{positive\_\allowbreak energie\_\allowbreak h465/} (k695), \texttt{auswahlregel\_\allowbreak diskret\_\allowbreak h466/} (k696) and \texttt{ueberlapp\_\allowbreak grundenergie\_\allowbreak h467/} (k697).
+Each folder holds the advance note (\texttt{Vorab\_\allowbreak H46x.md}, committed before the computation), the result note (\texttt{Ergebnis\_\allowbreak H46x.md}), the script with its output (\texttt{k69N\_\allowbreak out.txt}) and the Wolfram cross-check with its output (\texttt{k69Nb\_\allowbreak out.txt}).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy; the k683/k689/k691 machinery imported; Qiskit~2.6.3 for the H440 controls of H462 and H467) and Wolfram Language as the independent cross-check (exact or \(20\)-digit; stateless runs each under \(60\) s; messages \texttt{Symbol::undefined2} and \texttt{General::messages} only because of local names).  Limits: Wolfram does not repeat the check equation, the Sedenion product, the \(16\times16\) symmetries, the observables and \(s_b\), the \(1344\) triples and the counting in the matrix of H466 (Python only); H460 needed a second Wolfram run after a wrongly worded test line (recorded in the output file); all computations use (N) triples only.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r25\_\allowbreak b4\_\allowbreak orientierung/}.
+\par}
+
+\subsection*{v5-r25 ledger and guard update}
+\label{subsec:v5-r25-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r25}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r25,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r25}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
