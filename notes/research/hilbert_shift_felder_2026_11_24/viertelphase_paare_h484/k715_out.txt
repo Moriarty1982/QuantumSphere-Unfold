@@ -1,0 +1,262 @@
+====================================================================================================
+H484 (k715)  Viertelphase V = diag(1, i): P-Paar -> Kern-Paar?
+====================================================================================================
+
+====================================================================================================
+K1: Algebra (sympy exakt)
+====================================================================================================
+  V = diag(1, i); J_B = [[0,1],[1,0]]; kappa = diag(1,-1); (x0, xe)^T, t = xe/x0
+  V J_B V^-1 = [[0, -I], [I, 0]]  ; kappa J_B = [[0, 1], [-1, 0]]  ; V J_B V^-1 = c * kappa J_B mit c = -I
+     projektiv: J_B: t ->  1/t ; V: t ->  I*t ; V J_B V^-1: t ->  -1/t ; kappa J_B: t ->  -1/t
+  V J_B V^-1 = c * (Wand-Erzeuger i = [[0,-1],[1,0]]): c = I
+  V kappa V^-1 = [[1, 0], [0, -1]]  ; = kappa: True  ; Rest V kappa V^-1 - kappa = [[0, 0], [0, 0]]
+  V^2 = [[1, 0], [0, -1]]  ; = kappa: True  ; V^4 = [[1, 0], [0, 1]] ; V^-1 = [[1, 0], [0, -I]]
+  Gruppe erzeugt von V, J_B: projektiv (mod Skalar) 8 Elemente; als Matrizen 32 Elemente
+  Elemente als Moebius-Abbildungen t -> ...  (Ordnung projektiv):
+     -1/t         Ordnung 2
+     -I*t         Ordnung 4
+     -I/t         Ordnung 2
+     -t           Ordnung 2
+     1/t          Ordnung 2
+     I*t          Ordnung 4
+     I/t          Ordnung 2
+     t            Ordnung 1
+  Ordnungsverteilung (Ordnung: Anzahl): {2: 5, 4: 2, 1: 1}  (D4: 1x1, 5x2, 2x4)
+  Dieder-Relationen projektiv: V^4 = 1: True ; J_B^2 = 1: True ; (J_B V)^2 = 1: True ; J_B V J_B^-1 = V^-1: True
+     als Matrizen: J_B V J_B^-1 = [[I, 0], [0, 1]] = c V^-1 mit c = I
+  Z(Gruppe) projektiv: V^2 (= kappa, t -> -t) kommutiert mit J_B projektiv: True
+
+  Bild von (x0 + s xe)^k, s = +-1, unter drei Konventionen (k = 1..8):
+   (A) Sym^k(V): V wirkt auf die Basisvektoren x0 -> x0, xe -> i xe (Substitution xe -> i xe)
+   (B) f(V^-1 x): xe -> -i xe     (C) f(V x): xe -> i xe (gleich (A) fuer diagonales V)
+   s = +1: (A) Sym^k(V) / (C) f(Vx): ['(x0 + i xe)^1', '(x0 + i xe)^2', '(x0 + i xe)^3', '(x0 + i xe)^4', '(x0 + i xe)^5', '(x0 + i xe)^6', '(x0 + i xe)^7', '(x0 + i xe)^8']
+          (B) f(V^-1 x): ['(x0 - i xe)^1', '(x0 - i xe)^2', '(x0 - i xe)^3', '(x0 - i xe)^4', '(x0 - i xe)^5', '(x0 - i xe)^6', '(x0 - i xe)^7', '(x0 - i xe)^8']
+   s = -1: (A) Sym^k(V) / (C) f(Vx): ['(x0 - i xe)^1', '(x0 - i xe)^2', '(x0 - i xe)^3', '(x0 - i xe)^4', '(x0 - i xe)^5', '(x0 - i xe)^6', '(x0 - i xe)^7', '(x0 - i xe)^8']
+          (B) f(V^-1 x): ['(x0 + i xe)^1', '(x0 + i xe)^2', '(x0 + i xe)^3', '(x0 + i xe)^4', '(x0 + i xe)^5', '(x0 + i xe)^6', '(x0 + i xe)^7', '(x0 + i xe)^8']
+  Operatoren: f generisch Grad 4 (Koeffizienten c_ij); g = f(x0, i xe) (= f o V) bzw. f o V^-1:
+   f o V   (xe -> i xe): (d0^2+de^2)(g) - [(d0^2-de^2) f] o A = 0;  (d0^2-de^2)(g) - [(d0^2+de^2) f] o A = 0   (g = f o A, A = V bzw. V^-1)
+   f o V^-1 (xe -> -i xe): (d0^2+de^2)(g) - [(d0^2-de^2) f] o A = 0;  (d0^2-de^2)(g) - [(d0^2+de^2) f] o A = 0   (g = f o A, A = V bzw. V^-1)
+  Wand-Erzeuger i = [[0,-1],[1,0]], j = diag(1,-1), k = [[0,1],[1,0]]; Konjugation X -> V X V^-1:
+     V i V^-1 = [[0, I], [I, 0]] = {'k': I}
+     V j V^-1 = [[1, 0], [0, -1]] = {'j': 1}
+     V k V^-1 = [[0, -I], [I, 0]] = {'i': I}
+   u = a i + b j + c k: u^2 = [[-a**2 + b**2 + c**2, 0], [0, -a**2 + b**2 + c**2]]   (= (b^2 + c^2 - a^2) * 1)
+   V u V^-1 = [[b, I*(a - c)], [I*(a + c), -b]]  ; (V u V^-1)^2 = [[-a**2 + b**2 + c**2, 0], [0, -a**2 + b**2 + c**2]]  ; Rest (VuV^-1)^2 - u^2 = [[0, 0], [0, 0]]
+   Koeffizienten von V u V^-1 in (i, j, k): i-Koeff. I*c , j-Koeff. b , k-Koeff. I*a  (V: a <-> c mit Faktor i, b fest)
+   V u V (statt V^-1) = [[b, I*(-a + c)], [I*(a + c), b]]  (Gegenprobe, nicht Konjugation)
+
+====================================================================================================
+K2: V_C und V_kappa im Turm (numerisch, komplex)
+====================================================================================================
+
+----------------------------------------------------------------------------------------------------
+V_C = 1/2(1+C) + i 1/2(1-C)  [Funktion von C: Hälften]
+----------------------------------------------------------------------------------------------------
+  (a) Leiter S_k unter f -> f o V^-1 und f -> f o V:
+   n=4, k=1 (dim S_k = 2, Lap S_k = 0.0e+00):
+      f o V^-1: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+   n=4, k=2 (dim S_k = 3, Lap S_k = 2.2e-16):
+      f o V^-1: Rest(Bild in S_k) = 3.6e-01; dim(S_k ∩ Bild) = 1; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 2.2e-16; Rest Laplace Bild = 1.4e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 3.6e-01; dim(S_k ∩ Bild) = 1; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 2.2e-16; Rest Laplace Bild = 1.4e+00; dim(Bild ∩ harmonisch) = 2
+   n=4, k=3 (dim S_k = 4, Lap S_k = 3.7e-16):
+      f o V^-1: Rest(Bild in S_k) = 3.3e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 3.7e-16; Rest Laplace Bild = 1.7e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 3.3e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 3.7e-16; Rest Laplace Bild = 1.7e+00; dim(Bild ∩ harmonisch) = 2
+   n=4, k=4 (dim S_k = 5, Lap S_k = 5.8e-16):
+      f o V^-1: Rest(Bild in S_k) = 3.4e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 5.8e-16; Rest Laplace Bild = 2.4e+00; dim(Bild ∩ harmonisch) = 1
+      f o V: Rest(Bild in S_k) = 3.4e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 5.8e-16; Rest Laplace Bild = 2.4e+00; dim(Bild ∩ harmonisch) = 1
+   n=4, k=5 (dim S_k = 6, Lap S_k = 8.7e-16):
+      f o V^-1: Rest(Bild in S_k) = 2.3e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 8.7e-16; Rest Laplace Bild = 2.1e+00; dim(Bild ∩ harmonisch) = 0
+      f o V: Rest(Bild in S_k) = 2.3e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 8.7e-16; Rest Laplace Bild = 2.1e+00; dim(Bild ∩ harmonisch) = 0
+   n=8, k=1 (dim S_k = 2, Lap S_k = 0.0e+00):
+      f o V^-1: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+   n=8, k=2 (dim S_k = 3, Lap S_k = 2.9e-16):
+      f o V^-1: Rest(Bild in S_k) = 1.6e-01; dim(S_k ∩ Bild) = 1; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 2.9e-16; Rest Laplace Bild = 1.4e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.6e-01; dim(S_k ∩ Bild) = 1; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 2.9e-16; Rest Laplace Bild = 1.4e+00; dim(Bild ∩ harmonisch) = 2
+   n=8, k=3 (dim S_k = 4, Lap S_k = 1.6e-15):
+      f o V^-1: Rest(Bild in S_k) = 2.1e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.6e-15; Rest Laplace Bild = 2.2e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 2.1e-01; dim(S_k ∩ Bild) = 0; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.6e-15; Rest Laplace Bild = 2.2e+00; dim(Bild ∩ harmonisch) = 2
+  (b) V G V^-1 gegen G (G = -1/2 L(e) - R(e); Bloecke: Kern = {0, n/2}, Richtungen = Rest):
+   n=4: ||VGV^-1 - G||max = 2.121, ||VGV^-1 + G||max = 2.121; ||G||max = 1.500
+      Block Kern                  : ||VGV^-1 - G|| = 2.121; ||VGV^-1 + G|| = 2.121; ||G|| = 1.500
+      Block Richtungen            : ||VGV^-1 - G|| = 0.707; ||VGV^-1 + G|| = 0.707; ||G|| = 0.500
+      Block gemischt Kern-Richt.  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Block gemischt Richt.-Kern  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Kernblock G = [[-0.0, 1.5], [-1.5, -0.0]]; VGV^-1 = [[0j, -1.5j], [-1.5j, 0j]]
+      Eigenwerte G (gerundet): [(-0-1.5j), (-0-0.5j), (-0+0.5j), (-0+1.5j)]
+      Eigenwerte VGV^-1 (gerundet): [-1.5j, -0.5j, 0.5j, 1.5j]; max Abstand der sortierten Mengen = 2.2e-16
+      G reell: True, antisymmetrisch G + G^T = 0.0e+00; VGV^-1 reell (max|Im|) = 1.500, hermitesch (||M-M^H||) = 3.000, antihermitesch (||M+M^H||) = 0.000; komplex-symmetrisch (M-M^T) = 0.000
+   n=8: ||VGV^-1 - G||max = 2.121, ||VGV^-1 + G||max = 2.121; ||G||max = 1.500
+      Block Kern                  : ||VGV^-1 - G|| = 2.121; ||VGV^-1 + G|| = 2.121; ||G|| = 1.500
+      Block Richtungen            : ||VGV^-1 - G|| = 0.707; ||VGV^-1 + G|| = 0.707; ||G|| = 0.500
+      Block gemischt Kern-Richt.  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Block gemischt Richt.-Kern  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Kernblock G = [[-0.0, 1.5], [-1.5, -0.0]]; VGV^-1 = [[0j, -1.5j], [-1.5j, 0j]]
+      Eigenwerte G (gerundet): [(-0-1.5j), (-0-0.5j), -0.5j, (-0-0.5j), (-0+0.5j), (-0+0.5j), (-0+0.5j), (-0+1.5j)]
+      Eigenwerte VGV^-1 (gerundet): [-1.5j, -0.5j, -0.5j, -0.5j, 0.5j, 0.5j, 0.5j, 1.5j]; max Abstand der sortierten Mengen = 2.2e-16
+      G reell: True, antisymmetrisch G + G^T = 0.0e+00; VGV^-1 reell (max|Im|) = 1.500, hermitesch (||M-M^H||) = 3.000, antihermitesch (||M+M^H||) = 0.000; komplex-symmetrisch (M-M^T) = 0.000
+  (c) Automorphismus/Antiautomorphismus des komplexifizierten Produkts (Basispaare):
+   n=4: max Rest V(xy) - V(x)V(y) = 2.000 (4 von 16 Paaren); max Rest V(xy) - V(y)V(x) = 2.000 (6 von 16 Paaren); [V, Cayley-Dickson-Konjugation] = 0.0e+00
+   n=8: max Rest V(xy) - V(x)V(y) = 2.000 (16 von 64 Paaren); max Rest V(xy) - V(y)V(x) = 2.000 (34 von 64 Paaren); [V, Cayley-Dickson-Konjugation] = 0.0e+00
+  (d) Kommutatoren [V, X] (max-Norm) und V X V^-1 gegen Phase * Y:
+   n=4: [V,J_B] = 1.414; [V,kappa] = 0.000; [V,L(e)] = 1.414; [V,R(e)] = 1.414; [V,C] = 0.000; [V,G] = 2.121
+       V J_B V^-1 gegen Phase*kappa J_B: kleinster Rest 1.4e+00 bei Phase 1
+       V J_B V^-1 gegen Phase*C J_B: kleinster Rest 0.0e+00 bei Phase (-0-1j)
+       V J_B V^-1 gegen Phase*J_B: kleinster Rest 1.4e+00 bei Phase 1
+       V J_B V^-1 gegen Phase*J_B^-1 kappa: kleinster Rest 1.4e+00 bei Phase 1
+       V L(e) V^-1 gegen Phase*L(e): kleinster Rest 1.414 bei Phase 1
+       V R(e) V^-1 gegen Phase*R(e): kleinster Rest 1.414 bei Phase 1
+   n=8: [V,J_B] = 1.414; [V,kappa] = 0.000; [V,L(e)] = 1.414; [V,R(e)] = 1.414; [V,C] = 0.000; [V,G] = 2.121
+       V J_B V^-1 gegen Phase*kappa J_B: kleinster Rest 1.4e+00 bei Phase 1
+       V J_B V^-1 gegen Phase*C J_B: kleinster Rest 0.0e+00 bei Phase (-0-1j)
+       V J_B V^-1 gegen Phase*J_B: kleinster Rest 1.4e+00 bei Phase 1
+       V J_B V^-1 gegen Phase*J_B^-1 kappa: kleinster Rest 1.4e+00 bei Phase 1
+       V L(e) V^-1 gegen Phase*L(e): kleinster Rest 1.414 bei Phase 1
+       V R(e) V^-1 gegen Phase*R(e): kleinster Rest 1.414 bei Phase 1
+
+----------------------------------------------------------------------------------------------------
+V_kappa = 1/2(1+kappa) + i 1/2(1-kappa)  [kappa = volle Konjugation diag(1,-1,...,-1)]
+----------------------------------------------------------------------------------------------------
+  (a) Leiter S_k unter f -> f o V^-1 und f -> f o V:
+   n=4, k=1 (dim S_k = 2, Lap S_k = 0.0e+00):
+      f o V^-1: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+   n=4, k=2 (dim S_k = 3, Lap S_k = 2.2e-16):
+      f o V^-1: Rest(Bild in S_k) = 1.9e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.4e+00; Rest Laplace Bild = 1.5e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.9e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.4e+00; Rest Laplace Bild = 1.5e+00; dim(Bild ∩ harmonisch) = 2
+   n=4, k=3 (dim S_k = 4, Lap S_k = 3.7e-16):
+      f o V^-1: Rest(Bild in S_k) = 3.2e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.2e+00; Rest Laplace Bild = 2.6e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 3.2e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.2e+00; Rest Laplace Bild = 2.6e+00; dim(Bild ∩ harmonisch) = 2
+   n=4, k=4 (dim S_k = 5, Lap S_k = 5.8e-16):
+      f o V^-1: Rest(Bild in S_k) = 1.8e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.3e+00; Rest Laplace Bild = 2.4e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.8e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.3e+00; Rest Laplace Bild = 2.4e+00; dim(Bild ∩ harmonisch) = 2
+   n=4, k=5 (dim S_k = 6, Lap S_k = 8.7e-16):
+      f o V^-1: Rest(Bild in S_k) = 1.4e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.1e+00; Rest Laplace Bild = 2.3e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.4e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.1e+00; Rest Laplace Bild = 2.3e+00; dim(Bild ∩ harmonisch) = 2
+   n=8, k=1 (dim S_k = 2, Lap S_k = 0.0e+00):
+      f o V^-1: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.4e-16; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 0.0e+00; Rest Laplace Bild = 0.0e+00; dim(Bild ∩ harmonisch) = 2
+   n=8, k=2 (dim S_k = 3, Lap S_k = 2.9e-16):
+      f o V^-1: Rest(Bild in S_k) = 1.3e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.5e+00; Rest Laplace Bild = 2.0e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 1.3e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.5e+00; Rest Laplace Bild = 2.0e+00; dim(Bild ∩ harmonisch) = 2
+   n=8, k=3 (dim S_k = 4, Lap S_k = 1.6e-15):
+      f o V^-1: Rest(Bild in S_k) = 2.5e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.8e+00; Rest Laplace Bild = 2.7e+00; dim(Bild ∩ harmonisch) = 2
+      f o V: Rest(Bild in S_k) = 2.5e-01; dim(S_k ∩ Bild) = 2; Rest Wellen-Op. (Σ_erste d² − Σ_zweite d²) Bild = 1.8e+00; Rest Laplace Bild = 2.7e+00; dim(Bild ∩ harmonisch) = 2
+  (b) V G V^-1 gegen G (G = -1/2 L(e) - R(e); Bloecke: Kern = {0, n/2}, Richtungen = Rest):
+   n=4: ||VGV^-1 - G||max = 2.121, ||VGV^-1 + G||max = 2.121; ||G||max = 1.500
+      Block Kern                  : ||VGV^-1 - G|| = 2.121; ||VGV^-1 + G|| = 2.121; ||G|| = 1.500
+      Block Richtungen            : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 1.000; ||G|| = 0.500
+      Block gemischt Kern-Richt.  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Block gemischt Richt.-Kern  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Kernblock G = [[-0.0, 1.5], [-1.5, -0.0]]; VGV^-1 = [[0j, -1.5j], [-1.5j, 0j]]
+      Eigenwerte G (gerundet): [(-0-1.5j), (-0-0.5j), (-0+0.5j), (-0+1.5j)]
+      Eigenwerte VGV^-1 (gerundet): [-1.5j, -0.5j, 0.5j, 1.5j]; max Abstand der sortierten Mengen = 2.2e-16
+      G reell: True, antisymmetrisch G + G^T = 0.0e+00; VGV^-1 reell (max|Im|) = 1.500, hermitesch (||M-M^H||) = 3.000, antihermitesch (||M+M^H||) = 0.000; komplex-symmetrisch (M-M^T) = 1.000
+   n=8: ||VGV^-1 - G||max = 2.121, ||VGV^-1 + G||max = 2.121; ||G||max = 1.500
+      Block Kern                  : ||VGV^-1 - G|| = 2.121; ||VGV^-1 + G|| = 2.121; ||G|| = 1.500
+      Block Richtungen            : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 1.000; ||G|| = 0.500
+      Block gemischt Kern-Richt.  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Block gemischt Richt.-Kern  : ||VGV^-1 - G|| = 0.000; ||VGV^-1 + G|| = 0.000; ||G|| = 0.000
+      Kernblock G = [[-0.0, 1.5], [-1.5, -0.0]]; VGV^-1 = [[0j, -1.5j], [-1.5j, 0j]]
+      Eigenwerte G (gerundet): [(-0-1.5j), (-0-0.5j), -0.5j, (-0-0.5j), (-0+0.5j), (-0+0.5j), (-0+0.5j), (-0+1.5j)]
+      Eigenwerte VGV^-1 (gerundet): [-1.5j, -0.5j, -0.5j, -0.5j, 0.5j, 0.5j, 0.5j, 1.5j]; max Abstand der sortierten Mengen = 2.2e-16
+      G reell: True, antisymmetrisch G + G^T = 0.0e+00; VGV^-1 reell (max|Im|) = 1.500, hermitesch (||M-M^H||) = 3.000, antihermitesch (||M+M^H||) = 0.000; komplex-symmetrisch (M-M^T) = 1.000
+  (c) Automorphismus/Antiautomorphismus des komplexifizierten Produkts (Basispaare):
+   n=4: max Rest V(xy) - V(x)V(y) = 2.000 (9 von 16 Paaren); max Rest V(xy) - V(y)V(x) = 2.000 (9 von 16 Paaren); [V, Cayley-Dickson-Konjugation] = 0.0e+00
+   n=8: max Rest V(xy) - V(x)V(y) = 2.000 (49 von 64 Paaren); max Rest V(xy) - V(y)V(x) = 2.000 (49 von 64 Paaren); [V, Cayley-Dickson-Konjugation] = 0.0e+00
+  (d) Kommutatoren [V, X] (max-Norm) und V X V^-1 gegen Phase * Y:
+   n=4: [V,J_B] = 1.414; [V,kappa] = 0.000; [V,L(e)] = 1.414; [V,R(e)] = 1.414; [V,C] = 0.000; [V,G] = 2.121
+       V J_B V^-1 gegen Phase*kappa J_B: kleinster Rest 1.4e+00 bei Phase -1
+       V J_B V^-1 gegen Phase*C J_B: kleinster Rest 1.4e+00 bei Phase (-0-1j)
+       V J_B V^-1 gegen Phase*J_B: kleinster Rest 1.4e+00 bei Phase 1
+       V J_B V^-1 gegen Phase*J_B^-1 kappa: kleinster Rest 1.4e+00 bei Phase -1
+       V L(e) V^-1 gegen Phase*L(e): kleinster Rest 1.414 bei Phase 1
+       V R(e) V^-1 gegen Phase*R(e): kleinster Rest 1.414 bei Phase 1
+   n=8: [V,J_B] = 1.414; [V,kappa] = 0.000; [V,L(e)] = 1.414; [V,R(e)] = 1.414; [V,C] = 0.000; [V,G] = 2.121
+       V J_B V^-1 gegen Phase*kappa J_B: kleinster Rest 1.4e+00 bei Phase -1
+       V J_B V^-1 gegen Phase*C J_B: kleinster Rest 1.4e+00 bei Phase (-0-1j)
+       V J_B V^-1 gegen Phase*J_B: kleinster Rest 1.4e+00 bei Phase 1
+       V J_B V^-1 gegen Phase*J_B^-1 kappa: kleinster Rest 1.4e+00 bei Phase -1
+       V L(e) V^-1 gegen Phase*L(e): kleinster Rest 1.414 bei Phase 1
+       V R(e) V^-1 gegen Phase*R(e): kleinster Rest 1.414 bei Phase 1
+
+  Unterschied V_C / V_kappa: Diagonaleintraege
+   n=4: V_C = [(1+0j), (1+0j), 1j, 1j]; V_kappa = [(1+0j), 1j, 1j, 1j]; verschieden an Indizes [1] (Kern {0,2} gleich: True)
+   n=8: V_C = [(1+0j), (1+0j), (1+0j), (1+0j), 1j, 1j, 1j, 1j]; V_kappa = [(1+0j), 1j, 1j, 1j, 1j, 1j, 1j, 1j]; verschieden an Indizes [1, 2, 3] (Kern {0,4} gleich: True)
+
+====================================================================================================
+K3(a): Koide als Funktion des Kern-Winkels (Formel: H471 Ergebnis (a)2 und H379 A1)
+====================================================================================================
+  Formel aus Ergebnis_H471.md (a) Punkt 2 (k701 selbst enthaelt keinen Code dafuer, nur Teil-C-Varianten): K = 2/3 - N/(3 a^2), N = a^2 - b^2 (Minkowski-Norm der Ebene (1,J)),
+  a = Spur-Komponente (x0), b = spurfreie Komponente (xe), t = b/a = tan(theta). Gleichwertig H379 A1: K = 1/(N_Kopien cos^2 theta) mit N_Kopien = 3.
+  K(t) = t**2/3 + 1/3  = (1 + t^2)/3 ; K(theta) = 1/(3*cos(theta)**2) ; 1/(3 cos^2 theta) - K = 0
+  Loesungen K = 2/3 in t (komplex): [-1, 1] ; K = 2/3 in theta (0..2pi): theta = +-45°, +-135° (cos^2 = 1/2)
+   t = 1: K = 2/3; Q_M/x0^2 = (1 - t^2) = 0; Q_E/x0^2 = (1 + t^2) = 2   [Q_M = x0^2 - xe^2, Q_E = x0^2 + xe^2]
+   t = -1: K = 2/3; Q_M/x0^2 = (1 - t^2) = 0; Q_E/x0^2 = (1 + t^2) = 2   [Q_M = x0^2 - xe^2, Q_E = x0^2 + xe^2]
+   t = I: K = 0; Q_M/x0^2 = (1 - t^2) = 2; Q_E/x0^2 = (1 + t^2) = 0   [Q_M = x0^2 - xe^2, Q_E = x0^2 + xe^2]
+   t = -I: K = 0; Q_M/x0^2 = (1 - t^2) = 2; Q_E/x0^2 = (1 + t^2) = 0   [Q_M = x0^2 - xe^2, Q_E = x0^2 + xe^2]
+   t = 0: K = 1/3; Q_M/x0^2 = (1 - t^2) = 1; Q_E/x0^2 = (1 + t^2) = 1   [Q_M = x0^2 - xe^2, Q_E = x0^2 + xe^2]
+   t = 1/2: K = 5/12; Q_M/x0^2 = (1 - t^2) = 3/4; Q_E/x0^2 = (1 + t^2) = 5/4   [Q_M = x0^2 - xe^2, Q_E = x0^2 + xe^2]
+  Q_M, Q_E exakt am Punkt (x0, xe) = (1, t): t=1: (0, 2); t=-1: (0, 2); t=i: (2, 0); t=-i: (2, 0)
+  Anmerkung: K(t=+-i) = 0 mit Spur a = x0 (nicht normiert auf Q_E); bei t = +-i ist a^2 - b^2 = 2 a^2, also N/(3a^2) = 2/3.
+  V: t -> i t; K(V t) = (1 - t^2)/3 = 2/3 - (1+t^2)/3 +... : K(i t) = 1/3 - t**2/3 ; K(t) + K(i t) = 2/3 ; Q_M(V x) = x0^2 + xe^2 = Q_E(x): True ; Q_E(V x) = Q_M(x): True
+
+====================================================================================================
+K3(b): Schub rho_k(k), Drehung rho_k(i) auf Sym^k; Casimir; Zaehlsumme
+====================================================================================================
+  k=1: Schub: Eigenwerte ['-1', '1']; Drehung: Eigenwerte ['-I', 'I']; 
+      rho(k)(x0+xe)^k = -1*(.) [Rest 0]; rho(k)(x0-xe)^k = 1*(.) [Rest 0]; rho(i)(x0+i xe)^k = -I*(.) [Rest 0]; rho(i)(x0-i xe)^k = I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 3 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 3 * 1 (Skalar: True); k(k+2) = 3; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  k=2: Schub: Eigenwerte ['-2', '0', '2']; Drehung: Eigenwerte ['-2*I', '0', '2*I']; 
+      rho(k)(x0+xe)^k = -2*(.) [Rest 0]; rho(k)(x0-xe)^k = 2*(.) [Rest 0]; rho(i)(x0+i xe)^k = -2*I*(.) [Rest 0]; rho(i)(x0-i xe)^k = 2*I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 8 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 8 * 1 (Skalar: True); k(k+2) = 8; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  k=3: Schub: Eigenwerte ['-3', '-1', '1', '3']; Drehung: Eigenwerte ['-3*I', '-I', 'I', '3*I']; 
+      rho(k)(x0+xe)^k = -3*(.) [Rest 0]; rho(k)(x0-xe)^k = 3*(.) [Rest 0]; rho(i)(x0+i xe)^k = -3*I*(.) [Rest 0]; rho(i)(x0-i xe)^k = 3*I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 15 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 15 * 1 (Skalar: True); k(k+2) = 15; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  k=4: Schub: Eigenwerte ['-4', '-2', '0', '2', '4']; Drehung: Eigenwerte ['-4*I', '-2*I', '0', '2*I', '4*I']; 
+      rho(k)(x0+xe)^k = -4*(.) [Rest 0]; rho(k)(x0-xe)^k = 4*(.) [Rest 0]; rho(i)(x0+i xe)^k = -4*I*(.) [Rest 0]; rho(i)(x0-i xe)^k = 4*I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 24 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 24 * 1 (Skalar: True); k(k+2) = 24; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  k=5: Schub: Eigenwerte ['-5', '-3', '-1', '1', '3', '5']; Drehung: Eigenwerte ['-5*I', '-3*I', '-I', 'I', '3*I', '5*I']; 
+      rho(k)(x0+xe)^k = -5*(.) [Rest 0]; rho(k)(x0-xe)^k = 5*(.) [Rest 0]; rho(i)(x0+i xe)^k = -5*I*(.) [Rest 0]; rho(i)(x0-i xe)^k = 5*I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 35 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 35 * 1 (Skalar: True); k(k+2) = 35; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  k=6: Schub: Eigenwerte ['-6', '-4', '-2', '0', '2', '4', '6']; Drehung: Eigenwerte ['-6*I', '-4*I', '-2*I', '0', '2*I', '4*I', '6*I']; 
+      rho(k)(x0+xe)^k = -6*(.) [Rest 0]; rho(k)(x0-xe)^k = 6*(.) [Rest 0]; rho(i)(x0+i xe)^k = -6*I*(.) [Rest 0]; rho(i)(x0-i xe)^k = 6*I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 48 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 48 * 1 (Skalar: True); k(k+2) = 48; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  k=7: Schub: Eigenwerte ['-7', '-5', '-3', '-1', '1', '3', '5', '7']; Drehung: Eigenwerte ['-7*I', '-5*I', '-3*I', '-I', 'I', '3*I', '5*I', '7*I']; 
+      rho(k)(x0+xe)^k = -7*(.) [Rest 0]; rho(k)(x0-xe)^k = 7*(.) [Rest 0]; rho(i)(x0+i xe)^k = -7*I*(.) [Rest 0]; rho(i)(x0-i xe)^k = 7*I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 63 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 63 * 1 (Skalar: True); k(k+2) = 63; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  k=8: Schub: Eigenwerte ['-8', '-6', '-4', '-2', '0', '2', '4', '6', '8']; Drehung: Eigenwerte ['-8*I', '-6*I', '-4*I', '-2*I', '0', '2*I', '4*I', '6*I', '8*I']; 
+      rho(k)(x0+xe)^k = -8*(.) [Rest 0]; rho(k)(x0-xe)^k = 8*(.) [Rest 0]; rho(i)(x0+i xe)^k = -8*I*(.) [Rest 0]; rho(i)(x0-i xe)^k = 8*I*(.) [Rest 0]
+      Casimir in V-konjugierten Erzeugern (i' = i k, k' = i i, j' = j): 80 * 1, gleich: True
+      Casimir (rho(j)^2 + rho(k)^2 - rho(i)^2) = 80 * 1 (Skalar: True); k(k+2) = 80; Homomorphie-Rest [rho j, rho k] - rho([j,k]) = 0
+  Anmerkung: Eigenwerte (x0+xe)^k bzw. (x0-xe)^k unter dem Schub sind -k bzw. +k (Extremwerte der Leiter -k, -k+2, ..., k);
+             (x0 -+ i xe)^k unter der Drehung: Eigenwerte -+ i k bzw. entsprechend (siehe Zeilen oben).
+
+  Rang der Zustandsmengen je k (lin. unabhaengig in Sym^k, exakt k<=12; k>12 als min(Anzahl, k+1) gesetzt, verschiedene Linien):
+   P-Paar {(x0+xe)^k, (x0-xe)^k}: Rang k=1..12 = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Zaehlsumme N(k) mit Casimir-Flaeche f_k = sqrt(Cas_k/3) (Cas_k aus Matrix k<=8): x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+        dieselbe mit f_k = sqrt(k(k+2)/3): x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+   Kern-Paar {(x0+i xe)^k, (x0-i xe)^k}: Rang k=1..12 = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Zaehlsumme N(k) mit Casimir-Flaeche f_k = sqrt(Cas_k/3) (Cas_k aus Matrix k<=8): x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+        dieselbe mit f_k = sqrt(k(k+2)/3): x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+   beide Paare (4 Linien): Rang k=1..12 = [2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+        Zaehlsumme N(k) mit Casimir-Flaeche f_k = sqrt(Cas_k/3) (Cas_k aus Matrix k<=8): x = 0.2314037327, gamma_L = 2.1115160, beta = 0.5976843, im Fenster (0.549074, 0.549784): nein
+        dieselbe mit f_k = sqrt(k(k+2)/3): x = 0.2314037327, gamma_L = 2.1115160, beta = 0.5976843, im Fenster (0.549074, 0.549784): nein
+  Anmerkung: die Zaehlsumme sieht nur N(k) und die Casimir-Flaeche; die Zustaende selbst gehen nicht ein.
+
+====================================================================================================
+K5: Kontrolle
+====================================================================================================
+  N = 2 (alle k): beta = 0.5494056; |beta - 0.5494056| = 4.10e-08; < 1e-6: True
+  K(45°) = K(t=1) = 2/3 ; = 2/3 exakt: True ; K(t=-1) = 2/3 ; 1/(3 cos^2(pi/4)) = 2/3
+
+Laufzeit 2.9 s
+Ende k715.
