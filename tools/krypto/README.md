@@ -14,12 +14,16 @@ Basislinie um und ersetzt keinen Beweis.
 | Hash-Fenster + Markov-Fläche | `def:hashed-persistence-window`, `def:markov-persistence-surface` | `markov --window m` |
 | Vernam-Heuristik (Muster je Spalte, Deckung, Kompression, lineare Komplexität) | `def:vernam-like-persistence-stream-heuristic` | `report` |
 | Residuen → Signaturwort | residual-signature word (Teil 08) | `symbolize` |
+| Persistenz-Kette Kasiski → Hash → Markov → Bombe/Sieb → Menü-Auslese → Newton | `def:crypto-guided-persistence-analysis-pipeline` | `pipeline` (`--werte`, `--gedaempft`, `--null markov`) |
+| Newton-Nachschärfung einer gewählten Periode, gedämpfte Schwingung | `def:newton-persistence-refinement` | `newton --start-periode P [--gedaempft]` |
 | Zufalls-/Look-elsewhere-Abschätzung | k235 (`notes/research/chance_estimate_2026_11_18/`) | `chance` |
 
 ## Aufruf
 ```
 python3 tools/krypto/krypto_scan.py report  <strom.txt> [--lmax 21] [--window 1] [--perm 199] [--seed 0] [--json out.json]
 python3 tools/krypto/krypto_scan.py symbolize <werte.csv> --column 2 --mode sign|diff|bin  > strom.txt
+python3 tools/krypto/krypto_scan.py pipeline <strom.txt> | <werte.txt> --werte [--gedaempft] [--null markov] [--json out.json]
+python3 tools/krypto/krypto_scan.py newton <werte.txt> --start-periode 7.27 [--gedaempft]
 python3 tools/krypto/krypto_scan.py chance --p 0.73 0.12 0.17 0.29 --observed 4 --p-single 0.0226 --trials 36
 ```
 Symbole durch Leerzeichen, Komma oder Zeilenumbruch getrennt (`--chars`: jedes Zeichen ein Symbol). Keine festen Pfade.

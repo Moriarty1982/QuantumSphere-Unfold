@@ -50,3 +50,22 @@ Print["m=3, x=1/3: ", fisher[1/3, 3]];
 SeedRandom[1]; d = RandomVariate[ExponentialDistribution[1], {200000, 4}]; g = Max /@ d/Total /@ d;
 Print["m=4, x=0.4: Formel ", N[fisher[2/5, 4]], "  MC ", N[Count[g, _?(# > 0.4 &)]/200000]];
 Print["Sinus Periode 7, N=420: Leistung k=60: ", FullSimplify[Abs[Sum[Sin[2 Pi t/7] Exp[-2 Pi I 60 t/420], {t, 0, 419}]]^2], " (N^2/4 = ", 420^2/4, "), k=61: ", Chop[N[Abs[Sum[Sin[2 Pi t/7] Exp[-2 Pi I 61 t/420], {t, 0, 419}]]^2]]];
+(* Erweiterung persistenz.py (05.12.2026): Vielfaches-Test, Kasiski-Kennzahl, Newton-Ziel, gedaempfte Schwingung *)
+s300 = s[[1 ;; 300]];
+vt[s_, d_, L_] := Module[{chi = 0, dof = 0},
+  Do[Module[{rows = Table[Counts[s[[r + j d + 1 ;; ;; L]]], {j, 0, L/d - 1}], col, tot, syms},
+     col = Merge[rows, Total]; tot = Total[col]; syms = Keys[col];
+     chi += Total[Flatten[Table[(Lookup[rw, a, 0] - Total[rw] col[a]/tot)^2/(Total[rw] col[a]/tot), {rw, rows}, {a, syms}]]];
+     dof += (Length[rows] - 1) (Length[syms] - 1)], {r, 0, d - 1}]; {N[chi, 12], dof, N[SurvivalFunction[ChiSquareDistribution[dof], chi], 12]}];
+Print["vielfaches 7->14: ", vt[s300, 7, 14], "   7->21: ", vt[s300, 7, 21]];
+kd[s_] := Module[{n = Length[s], res = {}, L = 3, found = True},
+  While[found && L <= Floor[n/2], found = False; Module[{last = <||>},
+     Do[With[{b = s[[i ;; i + L - 1]]}, If[KeyExistsQ[last, b], AppendTo[res, i - last[b]]; found = True]; last[b] = i], {i, 1, n - L + 1}]]; L++]; res];
+dd = kd[s300]; ksc[L_] := L Count[dd, x_ /; Divisible[x, L]]/Length[dd] - 1;
+Print["kasiski s(7)=", N[ksc[7], 12], " s(14)=", N[ksc[14], 12]];
+xs = Table[Cos[2 Pi n/73*10 + 2/5], {n, 0, 199}]; xs = xs - Mean[xs];
+Pw[w_?NumericQ] := Abs[Sum[xs[[n + 1]] Exp[-I w n], {n, 0, 199}]]^2;
+Print["Periodogramm-Maximum: ", FindMaximum[Pw[w], {w, 2 Pi 27/200}, WorkingPrecision -> 30]];
+ys = Table[3/10 + 3/2 Exp[-n/100] Cos[4 n/5 + 1/5], {n, 0, 149}];
+Print["gedaempft FindFit: ", FindFit[Transpose[{Range[0, 149], N[ys, 30]}], mu + A Exp[-g t] Cos[w t + ph], {{mu, 0.3}, {A, 1.4}, {g, 0.}, {w, 0.79}, {ph, 0.2}}, t, WorkingPrecision -> 25],
+  "  omega0 = ", N[Sqrt[(4/5)^2 + (1/100)^2], 16], "  Q = ", N[Sqrt[(4/5)^2 + (1/100)^2]/(2/100), 16]];

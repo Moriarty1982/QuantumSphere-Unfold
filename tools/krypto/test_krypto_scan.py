@@ -163,3 +163,65 @@ class TestSpektrum(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPersistenz(unittest.TestCase):
+    """Persistenz-Kette (persistenz.py); Referenzwerte aus der Wolfram-Gegenprobe vom 05.12.2026."""
+
+    @classmethod
+    def setUpClass(cls):
+        import persistenz
+        cls.pz = persistenz
+
+    def test_k419_kette(self):
+        out = self.pz.pipeline(k419_stream(), n_perm=99)
+        self.assertEqual(out["bombe_sieb"]["ueberlebende"], [7])
+        status = {r["L"]: r["status"] for r in out["bombe_sieb"]["protokoll"]}
+        self.assertEqual(status[14], "Bombe")
+        self.assertEqual(status[21], "Bombe")
+        self.assertEqual(out["auslese"]["rangfolge"][0]["L"], 7)
+        self.assertAlmostEqual(out["newton"]["periode"], 7.0, delta=0.05)
+
+    def test_zufall_keine_periode(self):
+        r = random.Random(8)
+        out = self.pz.pipeline([r.choice("0123") for _ in range(400)], n_perm=99)
+        self.assertEqual(out["bombe_sieb"]["ueberlebende"], [])
+        self.assertNotIn("newton", out)
+
+    def test_rotes_rauschen_markov_null(self):
+        r = random.Random(9)
+        s = ["0"]
+        for _ in range(399):
+            s.append(s[-1] if r.random() < 0.6 else r.choice([a for a in "0123" if a != s[-1]]))
+        out = self.pz.pipeline(s, n_perm=99, null="markov")
+        self.assertEqual(out["bombe_sieb"]["ueberlebende"], [])
+
+    def test_wolfram_werte(self):
+        s = k419_stream()[:300]
+        chi, dof, p = self.pz.vielfaches_test(s, 7, 14)
+        self.assertAlmostEqual(chi, 22.2530372677, places=8)
+        self.assertEqual(dof, 18)
+        self.assertAlmostEqual(p, 0.220944613723, places=9)
+        sc = self.pz.kasiski_scores(s)
+        self.assertAlmostEqual(sc[7], 5.25605966439, places=9)
+        self.assertAlmostEqual(sc[14], 4.25543816035, places=9)
+
+    def test_newton_frequenz(self):
+        import math
+        x = [math.cos(2 * math.pi * n / 7.3 + 0.4) for n in range(200)]
+        nf = self.pz.newton_frequenz(x, 200 / 27)
+        self.assertTrue(nf["konvergiert"])
+        self.assertAlmostEqual(nf["omega"], 0.860831451698534442, places=10)  # Wolfram FindMaximum
+
+    def test_newton_gedaempft(self):
+        import math
+        y = [0.3 + 1.5 * math.exp(-0.01 * n) * math.cos(0.8 * n + 0.2) for n in range(150)]
+        g = self.pz.newton_gedaempft(y, 0.79)
+        for k, v in (("gamma", 0.01), ("omega", 0.8), ("amplitude", 1.5), ("mu", 0.3)):
+            self.assertAlmostEqual(g[k], v, places=8)
+        self.assertAlmostEqual(g["guete_Q"], 40.00312487793922, places=6)
+
+    def test_teilerregel(self):
+        self.assertEqual(self.pz.teilerregel({2: 0.1, 3: 0.2, 4: 0.1, 6: 0.5, 12: 1.0}), 12)
+        self.assertEqual(self.pz.teilerregel({2: 0.0, 3: 0.95, 6: 0.97, 9: 1.0}), 3)
+        self.assertIsNone(self.pz.teilerregel({2: -0.1, 3: -0.2}))
