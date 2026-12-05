@@ -128,6 +128,8 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   die Vorschau kontrollieren und bei Bedarf korrigieren (`zenodo-fix-preview.yml`; Einzelheiten in `notes/anleitungen/zenodo-release.md`).
 - **Zenodo-Vorbereitung:** Vor jeder neuen Veröffentlichung die
   [Anleitung zur Vorbereitung der Aussagen-Datenbank und des LLM-Kontexts](notes/anleitungen/zenodo-datenbank-vorbereiten.md) anwenden.
+  Danach die Pflichtliste in [zenodo-release.md, Abschnitt 0.2](notes/anleitungen/zenodo-release.md) abarbeiten; `python tools/release_check.py`
+  (Workflow `docs-check.yml`, läuft bei jedem PR) muss ohne Fehler sein. Releases mindestens mit Opus vorbereiten (Entscheidung des Autors vom 05.12.2026).
 - **Issues nachziehen** (Dauerauftrag des Autors vom 15.11.2026): Nach jeder inhaltlichen Änderung (Runde, Erkundung mit
   OP-Bezug, Merge, Release) das OP-Register #17 und die berührten OP-Issues ohne Rückfrage aktualisieren, im selben Schritt
   wie das Wiki. Fehlt einem offenen Problem ein Issue, eines anlegen und in #17 verlinken. Ehrlicher Status: kein OP als
