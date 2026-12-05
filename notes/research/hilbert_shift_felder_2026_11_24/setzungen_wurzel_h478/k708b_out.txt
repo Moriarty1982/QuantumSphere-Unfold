@@ -1,0 +1,85 @@
+AUSFÜHRUNG: wolframscript nicht installiert; k708b_gegenprobe.wl wurde mit dem Werkzeug mcp__Wolfram__WolframLanguageEvaluator (Wolfram-Kernel, exakte Arithmetik) ausgeführt. Unten die zurückgegebene Print-Ausgabe, nur das Präfix "During evaluation of In[1]:= " je Zeile entfernt; sonst unverändert (Print läuft über PP = Print mit InputForm). Die Kernel-Warnung zu "Global symbols ... undefined" (Symbol::undefined2) und "General::messages" sind reine Hinweise der Umgebung (kein Rechenfehler).
+Symbol::undefined2: Warning: Global symbols "PP, Lmat, Rmat, Id, L8, ... Mt, PP, PP, PP" are undefined.
+=== k708b K1 (exakt) ===
+Involutionen J_B^2=1, X^2=1, J_L^2=1: {True, True, True}
+Kernbloecke J_B, X, L8.C16, L8, C16, G: {{{0, 1}, {1, 0}}, {{0, 1}, {1, 0}}, {{0, 1}, {1, 0}}, {{0, -1}, {1, 0}}, {{1, 0}, {0, -1}}, {{0, 3/2}, {-3/2, 0}}}
+K1a erfüllt: True
+K1b Rang C_B.C_X = 1; C_B.C_X == |v+><v+| : True
+K1b erfüllt: True
+K1c C_L == P_Kern: True; Rang 2
+K1c erfüllt: True
+K1d Gewichte von v+ unter C16: {1/2, 1/2}
+K1d erfüllt: True
+K1e (1+sx)/2 == |v+><v+| auf Kern: True
+K1e erfüllt: True
+Involutionen: <|"C16" -> True, "J_B" -> True, "X" -> True, "J_L" -> True, "J_L.C16" -> True|>
+[C16,J_B] vertauschen nicht
+[C16,X] vertauschen nicht
+[C16,J_L] Dimensionen (++,+-,-+,--): {1, 7, 1, 7}
+   1-dim Eigenraum (C16=1,J_L=1): Vektor {0 -> 1}
+   1-dim Eigenraum (C16=-1,J_L=1): Vektor {8 -> 1}
+[C16,J_L.C16] Dimensionen (++,+-,-+,--): {1, 7, 7, 1}
+   1-dim Eigenraum (C16=1,J_L.C16=1): Vektor {0 -> 1}
+   1-dim Eigenraum (C16=-1,J_L.C16=-1): Vektor {8 -> 1}
+[J_B,X] Dimensionen (++,+-,-+,--): {1, 7, 7, 1}
+   1-dim Eigenraum (J_B=1,X=1): Vektor {0 -> 1/2, 8 -> 1/2}
+   1-dim Eigenraum (J_B=-1,X=-1): Vektor {0 -> 1/2, 8 -> -1/2}
+[J_B,J_L] Dimensionen (++,+-,-+,--): {1, 7, 1, 7}
+   1-dim Eigenraum (J_B=1,J_L=1): Vektor {0 -> 1/2, 8 -> 1/2}
+   1-dim Eigenraum (J_B=-1,J_L=1): Vektor {0 -> 1/2, 8 -> -1/2}
+[J_B,J_L.C16] vertauschen nicht
+[X,J_L] Dimensionen (++,+-,-+,--): {1, 7, 1, 7}
+   1-dim Eigenraum (X=1,J_L=1): Vektor {0 -> 1/2, 8 -> 1/2}
+   1-dim Eigenraum (X=-1,J_L=1): Vektor {0 -> 1/2, 8 -> -1/2}
+[X,J_L.C16] vertauschen nicht
+[J_L,J_L.C16] Dimensionen (++,+-,-+,--): {1, 1, 7, 7}
+   1-dim Eigenraum (J_L=1,J_L.C16=1): Vektor {0 -> 1}
+   1-dim Eigenraum (J_L=1,J_L.C16=-1): Vektor {8 -> 1}
+=== k708b K2 (exakt; Wirkung f(e^{-tG}x), Orbit-Spann = span{D^m h}) ===
+G_K = {{0, 3/2}, {-3/2, 0}}; Eigenwerte {(3*I)/2, (-3*I)/2}
+Kern v+ (45 Grad) k=0: Lap h = 0; dim Orbit = 1; dim Moden = 1; dim(Orbit+Moden) = 1; Spann gleich: True
+Kern v+ (45 Grad) k=1: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern v+ (45 Grad) k=2: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern v+ (45 Grad) k=3: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern v+ (45 Grad) k=4: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern v+ (45 Grad) k=5: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern e0 (0 Grad) k=0: Lap h = 0; dim Orbit = 1; dim Moden = 1; dim(Orbit+Moden) = 1; Spann gleich: True
+Kern e0 (0 Grad) k=1: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern e0 (0 Grad) k=2: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern e0 (0 Grad) k=3: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern e0 (0 Grad) k=4: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+Kern e0 (0 Grad) k=5: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Spann gleich: True
+G4 = {{0, 0, 3/2, 0}, {0, 0, 0, 1/2}, {-3/2, 0, 0, 0}, {0, -1/2, 0, 0}}; Eigenwerte {(3*I)/2, (-3*I)/2, I/2, -1/2*I}
+Quaternion (e0+e1)/sqrt2 k=1: Lap h = 0; dim Orbit = 4; dim Moden = 2; dim(Orbit+Moden) = 4; Orbit im Mode-Raum: False; Orbit=Mode-Raum: False
+Quaternion (e0+e1)/sqrt2 k=2: Lap h = 0; dim Orbit = 6; dim Moden = 2; dim(Orbit+Moden) = 6; Orbit im Mode-Raum: False; Orbit=Mode-Raum: False
+Quaternion (e0+e1)/sqrt2 k=3: Lap h = 0; dim Orbit = 10; dim Moden = 2; dim(Orbit+Moden) = 10; Orbit im Mode-Raum: False; Orbit=Mode-Raum: False
+Quaternion (e0+e2)/sqrt2 (Kern) k=1: Lap h = 0; dim Orbit = 2; dim Moden = 2; dim(Orbit+Moden) = 2; Orbit im Mode-Raum: True; Orbit=Mode-Raum: True
+Quaternion (e0+e2)/sqrt2 (Kern) k=2: Lap h = 0; dim Orbit = 3; dim Moden = 2; dim(Orbit+Moden) = 3; Orbit im Mode-Raum: False; Orbit=Mode-Raum: False
+Quaternion (e0+e2)/sqrt2 (Kern) k=3: Lap h = 0; dim Orbit = 4; dim Moden = 2; dim(Orbit+Moden) = 4; Orbit im Mode-Raum: False; Orbit=Mode-Raum: False
+=== k708b K3 (exakt) ===
+i, j, k = {{{0, -1}, {1, 0}}, {{0, 1}, {1, 0}}, {{1, 0}, {0, -1}}}; Quadrate {{{-1, 0}, {0, -1}}, {{1, 0}, {0, 1}}, {{1, 0}, {0, 1}}}
+-- Strahl 45 Grad --
+   u v=0  : Rang = 2, Dim Loesungsraum = 1; Basis (a,b,c) = {1, 0, 1}; u = {{1, -1}, {1, -1}}; u^2 = {{0, 0}, {0, 0}}; -a^2+b^2+c^2 = 0
+      n+ Koordinaten (a,b,c) = {1/2, 0, -1/2}; parallel zur Annullatorlinie: False
+      n- Koordinaten (a,b,c) = {1/2, 0, 1/2}; parallel zur Annullatorlinie: True
+   u^T v=0: Rang = 2, Dim Loesungsraum = 1; Basis (a,b,c) = {-1, 0, 1}; u = {{1, 1}, {-1, -1}}; u^2 = {{0, 0}, {0, 0}}; -a^2+b^2+c^2 = 0
+      n+ Koordinaten (a,b,c) = {1/2, 0, -1/2}; parallel zur Annullatorlinie: True
+      n- Koordinaten (a,b,c) = {1/2, 0, 1/2}; parallel zur Annullatorlinie: False
+   n+ = e- i e+ = {{-1/2, -1/2}, {1/2, 1/2}}; n- = e+ i e- = {{1/2, -1/2}, {1/2, -1/2}}; n+^2 = {{0, 0}, {0, 0}}; n-^2 = {{0, 0}, {0, 0}}
+-- Strahl 0 Grad --
+   u v=0  : Rang = 2, Dim Loesungsraum = 1; Basis (a,b,c) = {-1, 1, 0}; u = {{0, 2}, {0, 0}}; u^2 = {{0, 0}, {0, 0}}; -a^2+b^2+c^2 = 0
+      n+ Koordinaten (a,b,c) = {1/2, 1/2, 0}; parallel zur Annullatorlinie: False
+      n- Koordinaten (a,b,c) = {1/2, -1/2, 0}; parallel zur Annullatorlinie: True
+   u^T v=0: Rang = 2, Dim Loesungsraum = 1; Basis (a,b,c) = {1, 1, 0}; u = {{0, 0}, {2, 0}}; u^2 = {{0, 0}, {0, 0}}; -a^2+b^2+c^2 = 0
+      n+ Koordinaten (a,b,c) = {1/2, 1/2, 0}; parallel zur Annullatorlinie: True
+      n- Koordinaten (a,b,c) = {1/2, -1/2, 0}; parallel zur Annullatorlinie: False
+   n+ = e- i e+ = {{0, 0}, {1, 0}}; n- = e+ i e- = {{0, -1}, {0, 0}}; n+^2 = {{0, 0}, {0, 0}}; n-^2 = {{0, 0}, {0, 0}}
+-- Strahl 20 Grad --
+   u v=0  : Rang = 2, Dim Loesungsraum = 1; Basis (a,b,c) = {Csc[40*Degree], (-Cot[20*Degree] + Tan[20*Degree])/2, 1}; u = {{1, -Cot[20*Degree]}, {Tan[20*Degree], -1}}; u^2 = {{0, 0}, {0, 0}}; -a^2+b^2+c^2 = 0
+      n+ Koordinaten (a,b,c) = {1/2, Cos[40*Degree]/2, -1/2*Sin[40*Degree]}; parallel zur Annullatorlinie: False
+      n- Koordinaten (a,b,c) = {1/2, -1/2*Cos[40*Degree], Sin[40*Degree]/2}; parallel zur Annullatorlinie: True
+   u^T v=0: Rang = 2, Dim Loesungsraum = 1; Basis (a,b,c) = {-Csc[40*Degree], (-Cot[20*Degree] + Tan[20*Degree])/2, 1}; u = {{1, Tan[20*Degree]}, {-Cot[20*Degree], -1}}; u^2 = {{0, 0}, {0, 0}}; -a^2+b^2+c^2 = 0
+      n+ Koordinaten (a,b,c) = {1/2, Cos[40*Degree]/2, -1/2*Sin[40*Degree]}; parallel zur Annullatorlinie: True
+      n- Koordinaten (a,b,c) = {1/2, -1/2*Cos[40*Degree], Sin[40*Degree]/2}; parallel zur Annullatorlinie: False
+   n+ = e- i e+ = {{-1/2*Sin[40*Degree], -Sin[20*Degree]^2}, {Cos[20*Degree]^2, Sin[40*Degree]/2}}; n- = e+ i e- = {{Sin[40*Degree]/2, -Cos[20*Degree]^2}, {Sin[20*Degree]^2, -1/2*Sin[40*Degree]}}; n+^2 = {{0, 0}, {0, 0}}; n-^2 = {{0, 0}, {0, 0}}
+=== Ende k708b (kein Urteil) ===
