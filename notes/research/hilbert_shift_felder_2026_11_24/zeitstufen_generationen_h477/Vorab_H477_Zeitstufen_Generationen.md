@@ -71,3 +71,10 @@ Turm A_n wie k253/k703, (a,b)(c,d) = (ac − d̄b, da + b c̄), n = 0 … 4.
 - Bei „teilweise“ über K5: Die Zahl 3 der Kopien bleibt in H138 begründet; neu wäre nur, dass sie und das Ende der gemeinsamen Zeit dieselbe
   Ursache haben (Nichtkommutativität der unteren Stufe). Die Lesart „Mächtigkeit der Menge der Zeitrichtungen“ wäre dann **nicht** gedeckt.
 - In keinem Fall wird B4 oder OP3 als geschlossen dargestellt.
+
+## Nachtrag 05.12.2026, vor dem ersten Lauf (nicht blind, auf Papier überlegt)
+Teil B wird um eine Prüfung ergänzt, Kriterien unverändert: die Quaternion-Unteralgebra ℍ_t = span{1, e₈, e_a, e_{a+8}}, die die
+Zeit-Einheit des Bestands e₈ enthält (Stufe 3 + 1 mit Bestandszeit). Auf Papier: ψ lässt ℍ_t fest und dreht die Ebene span{e_a, e_{a+8}}
+senkrecht zur Zeit um 120°; die drei Kopien schneiden ℍ_t in drei Geraden dieser Ebene unter 60°, die ψ zyklisch vertauscht. Das wären drei
+**Raum**-Geraden senkrecht zur Zeit, keine drei Zeitrichtungen; für K3 zählt es nur, wenn ψ ein Tripel mit gemeinsamer Zeit (i, j, k von
+ℍ_t) zyklisch vertauscht. Gerechnet werden: Invarianz von ℍ_t, Wirkung auf {e₈, e_a, e_{a+8}}, Schnittgeraden der Kopien mit ℍ_t.
