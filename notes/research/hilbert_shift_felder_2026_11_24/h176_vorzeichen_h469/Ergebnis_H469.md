@@ -59,6 +59,13 @@ Zwei Folgerungen: (i) Die Komponente außerhalb der Ebene (zyklische Richtung) �
 - **K3: bedingt.** Mit der Übertragung ist sin δ = −0,977 < 0 (δ = 257,71°); ohne sie bleibt es offen (±, komplex konjugierte Zweige).
 - **K4 (Kontrolle, zählt nicht): in der Größenordnung ja, in der Ordnung nein.** Die Abweichung der PMNS-Größen H176 gegen Voll Z01 (bis 9e-3 in \|U\|, 2–3e-3 in den Quadratwinkeln) hat dieselbe Größe wie H176 gegen Register-Zeile full model; sie ist aber von erster Ordnung in x, nicht höherer.
 
+## Urteil
+
+**widerlegt** (Vorab-Notiz vor der Rechnung; teilweise nicht blind). Der Urteilsvorschlag wird übernommen. K1 verletzt: Die Störrichtung (K₁+K₂)/√2 der Ein-Feld-Form liegt zu 1/6 ihrer Norm² außerhalb der Ebene des vollen Modells (zyklische Richtung), ihre Projektion hat a = −arctan√(2/3) = −39,23° und gehört nicht zur H263-Familie (−30° − x/2 + 120°k); kleinster Rest zu den sechs Stellungen 0,4387 (Wolfram exakt). Die Abweichung der PMNS-Größen ist erster Ordnung in x. K2 verletzt: (s, sign δ_e) = (−1, −1) ist die komplexe Konjugation von (+1, +1); das Produkt kommt aus dem Fit (Wahl κ = +tan x unter 16 Fällen in k373), der Absolutwert und damit sin δ < 0 nur aus der S8-Ablesung der Kette, die für die Ein-Feld-Form keine Feldkonfiguration hat. K3 nur mit dieser Übertragung (sin δ = −0,97708, δ = 257,71°; die Registerzahl „≈ 282°“ liegt im falschen Quadranten).
+Folge: Die Ein-Feld-Zeile H176 ist kein Stand des vollen Modells, sondern ein nachträglich gewählter Fit-Kandidat (k373); ihr Vorzeichen ist ohne S9 offen. Die maßgebliche Zeile „δ_CP, full model“ trägt das Vorzeichen ohne S9 (H468). Vermerk für die nächste Runde: Ein-Feld-Zeile durch das volle Modell abgelöst; Quadrant „≈ 282°“ berichtigen (257,71°).
+Hergeleitet: Abbildung und Rest der Richtungen, Konjugationsbeziehung. Gesetzt: Wahl κ = +tan x (k373, Fit). Nachträglich: Ebenen-Äquivalenz a = −39,23°, κ_p = 0,0578 (nur numerisch).
+Seed-Liste **gleich** (6 Zahlen, 1 Bit, 9 Setzungen); ob S9 mit dem Vermerk fällt, entscheidet der Autor.
+
 ## Urteilsvorschlag
 
 **Widerlegt** nach der Urteilsregel (K1 und K2 verletzt): keine Abbildung der Ein-Feld-Form auf eine Stellung des vollen Modells, das Vorzeichen von sin δ_CP der Zeile H176 bleibt ohne Übertragung der S8-Ablesung offen. S9 bleibt bis zur Entscheidung des Autors; Vermerk für die nächste Runde: „Ein-Feld-Zeile durch das volle Modell abgelöst“ (die Zeile H176 ist weder Stellung noch Grenzfall des vollen Modells; die Registerzeile full model trägt das Vorzeichen ohne S9, siehe H468). Entscheidung beim Autor.
