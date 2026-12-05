@@ -6,7 +6,7 @@
 - **Inhalt:** H446 trägt teilweise (schwach; B2 hängt nicht an SÂ), H447 trägt teilweise (j = Zuordnung Kopie ↔ Kante, j = 0 mit H263), H448 widerlegt (Prüfgleichung legt nur das Strom-Vorzeichen fest, Reihenfolge g/g⁻¹ bleibt), H449 trägt teilweise (Spannung κ aufgelöst, unter S6, S8, H263 nur g, s_b = +1). Berichtigt: H446 Befund 1, Lesart von H447. Entscheidung des Autors: B2 gestrichen, Seed-Liste **7 Zahlen, 1 Bit, 9 Setzungen**; Lesarten offen benannt (Prüfgleichung im Re-Sektor, Lesart C1); Status Folgerung, rückwärts geprüft, nicht blind; OP4 offen.
 - Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung, kein Zenodo-Schritt.
 - **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 121 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 92 S.) auf Stand v5-r21 (H446–H449, Seed-Liste 7/1/9, B2 gestrichen, Berichtigungen H446/H447; je Absatz im Tests- bzw. Beta-Teil, Seed-Listen-Stellen, Anhang „Nächste Fassung“, Literatureintrag `layerv5r21` im Preprint); Versionen, DOIs und Register unverändert, 0 Overfull, keine undefinierten Verweise. Wiki: ein Satz in `Forschungsstand`.
-- Nummern: nächste Runde v5-r22; H449 ist in v5-r21 enthalten; nächste freie Nummern ab H450, k680 (gegen parallele Threads prüfen).
+- Nummern: nächste Runde v5-r22; H449 ist in v5-r21 enthalten; H450 (k680, Ebene B1, trägt teilweise) und H451 (k681, Versatz gegen Kraft, trägt) vergeben, B1 auf Entscheidung des Autors gestrichen (Seed-Liste 7 Zahlen, 0 Bits, 9 Setzungen), noch in keiner Runde; nächste freie Nummern ab H452, k682 (gegen parallele Threads prüfen).
 
 ## 05.12.2026 · B2 gestrichen (Entscheidung des Autors nach H449) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 

@@ -1,0 +1,142 @@
+==============================================================================================================
+H451 (k681)  Folgt die Versatz-Lesart (Kopplung an Delta o) aus S3 und der Anteils-Lesart von Z4?
+==============================================================================================================
+x = phi (k525/k466) = 0.0395773407;  o_Baum = o(pi/6) = [0.866025, -0.866025, -0.0]
+
+==============================================================================================================
+Teil A: Ist Kraft F bzw. Knotenkopie N als Funktion von delta affin in o(delta), also M o(delta) + b?
+==============================================================================================================
+
+A1: Fourier ueber delta in [0, 2pi), 1440 Gitterpunkte (FFT); Harmonische n mit Betrag > 1e-10 (max ueber die 3 Komponenten), Energieanteil der ersten Harmonischen
+  Delta o = o(d) - o_Baum (Kontrolle, affin): Harmonische [0, 1]; Beitrag n = 0 und 1: 1.000000 der Energie; Amplituden n=1: 1.000e+00, n=5: 2.035e-17, n=7: 1.418e-17
+  F = 6 sin(6d) do/dd (Kraft, V = cos 6d): Harmonische [5, 7]; Beitrag n = 0 und 1: 0.000000 der Energie; Amplituden n=1: 3.415e-16, n=5: 3.000e+00, n=7: 3.000e+00
+  N = (pi/6 - d) do/dd|_Baum (Knotenkopie): Harmonische [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, '...']; Beitrag n = 0 und 1: 0.807801 der Energie; Amplituden n=1: 2.000e+00, n=5: 4.000e-01, n=7: 2.857e-01
+  Analytisch (siehe k681b): F_k = -3 [cos(5d - 2 pi k/3) - cos(7d + 2 pi k/3)] (nur 5. und 7. Harmonische), N linear in d (Saegezahn auf [0, 2pi): alle Harmonischen).
+
+A2: Affiner Ansatz M o(d) + b (M 3x3, b 3-Vektor), kleinste Quadrate
+  (a) Gitter ueber [0, 2pi) (1440 Punkte):
+    Delta o = o(d) - o_Baum (Kontrolle, affin): max |Rest| = 1.388e-15, RMS-Rest = 5.934e-16, RMS(f - Mittel) = 7.071e-01, relativ 8.393e-16
+    F = 6 sin(6d) do/dd (Kraft, V = cos 6d): max |Rest| = 5.801e+00, RMS-Rest = 3.000e+00, RMS(f - Mittel) = 3.000e+00, relativ 1.000e+00
+    N = (pi/6 - d) do/dd|_Baum (Knotenkopie): max |Rest| = 3.135e+00, RMS-Rest = 8.031e-01, RMS(f - Mittel) = 1.283e+00, relativ 6.262e-01
+  (b) Intervall pi/6 +- 0.2 (401 Punkte):
+    Delta o = o(d) - o_Baum (Kontrolle, affin): max |Rest| = 4.441e-16, RMS-Rest = 1.393e-16, relativ zu RMS(f - Mittel) 1.707e-15
+    F = 6 sin(6d) do/dd (Kraft, V = cos 6d): max |Rest| = 6.417e-01, RMS-Rest = 1.797e-01, relativ zu RMS(f - Mittel) 7.100e-02
+    N = (pi/6 - d) do/dd|_Baum (Knotenkopie): max |Rest| = 5.306e-04, RMS-Rest = 1.439e-04, relativ zu RMS(f - Mittel) 1.758e-03
+  (b) Intervall pi/6 +- 0.1 (401 Punkte):
+    Delta o = o(d) - o_Baum (Kontrolle, affin): max |Rest| = 1.221e-15, RMS-Rest = 4.250e-16, relativ zu RMS(f - Mittel) 1.039e-14
+    F = 6 sin(6d) do/dd (Kraft, V = cos 6d): max |Rest| = 8.784e-02, RMS-Rest = 2.402e-02, relativ zu RMS(f - Mittel) 1.693e-02
+    N = (pi/6 - d) do/dd|_Baum (Knotenkopie): max |Rest| = 6.621e-05, RMS-Rest = 1.796e-05, relativ zu RMS(f - Mittel) 4.388e-04
+  (b) Intervall pi/6 +- 0.05 (401 Punkte):
+    Delta o = o(d) - o_Baum (Kontrolle, affin): max |Rest| = 4.441e-16, RMS-Rest = 2.033e-16, relativ zu RMS(f - Mittel) 9.936e-15
+    F = 6 sin(6d) do/dd (Kraft, V = cos 6d): max |Rest| = 1.123e-02, RMS-Rest = 3.053e-03, relativ zu RMS(f - Mittel) 4.183e-03
+    N = (pi/6 - d) do/dd|_Baum (Knotenkopie): max |Rest| = 8.272e-06, RMS-Rest = 2.244e-06, relativ zu RMS(f - Mittel) 1.097e-04
+  (b) Intervall pi/6 +- 0.0395773407 (401 Punkte):
+    Delta o = o(d) - o_Baum (Kontrolle, affin): max |Rest| = 8.882e-16, RMS-Rest = 4.050e-16, relativ zu RMS(f - Mittel) 2.501e-14
+    F = 6 sin(6d) do/dd (Kraft, V = cos 6d): max |Rest| = 5.585e-03, RMS-Rest = 1.517e-03, relativ zu RMS(f - Mittel) 2.617e-03
+    N = (pi/6 - d) do/dd|_Baum (Knotenkopie): max |Rest| = 4.102e-06, RMS-Rest = 1.113e-06, relativ zu RMS(f - Mittel) 6.871e-05
+  Skalierung des lokalen Rests von F und N mit der Intervallbreite w (max|Rest| / w^k):
+    F = 6 sin(6d) do/dd (Kraft, V = cos 6d): max|Rest| bei w = [0.2, 0.1, 0.05, 0.025]: ['6.42e-01', '8.78e-02', '1.12e-02', '1.41e-03']; Exponent k (Rest ~ w^k): [2.869, 2.968, 2.992]
+    N = (pi/6 - d) do/dd|_Baum (Knotenkopie): max|Rest| bei w = [0.2, 0.1, 0.05, 0.025]: ['5.31e-04', '6.62e-05', '8.27e-06', '1.03e-06']; Exponent k (Rest ~ w^k): [3.003, 3.001, 3.0]
+  Erste Ordnung am Baum: F = 36 N + O(x^2) (sin 6d = -6 x ... mit x = pi/6 - d), N = -(o - o_Baum) + O(x^2): beide lokal bis auf Terme zweiter Ordnung affin in o.
+  A: Kontrolle Delta o affin (Rest < 1e-12): True;  F, N nicht affin (Rest > 1e-6): Gitter ganz True, lokal +-0,2 True
+
+==============================================================================================================
+Teil B: affine, S3-aequivariante Kopplungen P(o) = A o + b mit P(o_Baum) = 0, je Zuordnung (12 aus k475)
+==============================================================================================================
+  Unbekannte: A (3x3: Kopien -> Kantenstroeme (j01, j12, j02)) und b (3); raw = Dimension des Loesungsraums in (A, b); eff = Dimension der Funktionen auf dem Datenraum sum o = 0
+  Z00: (a) A aequivariant, b invariant, P(o_B) = 0: raw 0, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 1, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 1, eff 1
+  Z01: (a) A aequivariant, b invariant, P(o_B) = 0: raw 1, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 2, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 2, eff 1
+  Z02: (a) A aequivariant, b invariant, P(o_B) = 0: raw 0, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 1, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 1, eff 1
+  Z03: (a) A aequivariant, b invariant, P(o_B) = 0: raw 1, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 2, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 2, eff 1
+  Z04: (a) A aequivariant, b invariant, P(o_B) = 0: raw 0, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 1, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 1, eff 1
+  Z05: (a) A aequivariant, b invariant, P(o_B) = 0: raw 1, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 2, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 2, eff 1
+  Z06: (a) A aequivariant, b invariant, P(o_B) = 0: raw 0, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 1, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 1, eff 1
+  Z07: (a) A aequivariant, b invariant, P(o_B) = 0: raw 1, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 2, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 2, eff 1
+  Z08: (a) A aequivariant, b invariant, P(o_B) = 0: raw 0, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 1, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 1, eff 1
+  Z09: (a) A aequivariant, b invariant, P(o_B) = 0: raw 1, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 2, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 2, eff 1
+  Z10: (a) A aequivariant, b invariant, P(o_B) = 0: raw 0, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 1, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 1, eff 1
+  Z11: (a) A aequivariant, b invariant, P(o_B) = 0: raw 1, eff 0   (b) A aequivariant, b frei, P(o_B) = 0: raw 2, eff 1   (c) nur A aequivariant (Hom_S3), b = 0, ohne Baum-Bedingung: raw 2, eff 1
+  (a) streng: der Baum o_B ist unter der Kopien-S3 nicht fest; b muss invariant sein, A o_B ist Dublett: beide muessen einzeln verschwinden -> nur A_Singulett (wirkt auf Summe der Kopien = 0).
+  (b) A aequivariant, Baum-Abzug b = -A o_B frei gewaehlt (Kopplung 'Strom plus fester Bezug'): 
+
+  Vergleich der Loesung (b) mit L(Delta o) (k475, Normierung ||L u|| = 2): Funktion P(o_vac(x)) gegen toP(Delta o(x))
+    Z00: nichttriviale Loesungen: 1, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z01: nichttriviale Loesungen: 2, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z02: nichttriviale Loesungen: 1, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z03: nichttriviale Loesungen: 2, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z04: nichttriviale Loesungen: 1, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z05: nichttriviale Loesungen: 2, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z06: nichttriviale Loesungen: 1, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z07: nichttriviale Loesungen: 2, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z08: nichttriviale Loesungen: 1, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z09: nichttriviale Loesungen: 2, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+    Z10: nichttriviale Loesungen: 1, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 1.1e-16
+    Z11: nichttriviale Loesungen: 2, max |1 - |cos| zu L(Delta o(x))| ueber 5 Werte von x = 2.2e-16
+  B: Variante (b) je Zuordnung eff. Dimension 1: True; P parallel zu L(Delta o): True
+  Variante (a) streng: effektive Dimension je Zuordnung: [0] (Rohdimension [0, 1])
+  Variante (c) Hom_S3 (nur A): effektive Dimension je Zuordnung: [1] (Rohdimension [1, 2]; Rest = Singulett -> trivialer Anteil, wirkt nicht auf sum o = 0)
+
+  Zusatz B3: nur der Baum-Stabilisator Sb (o_k -> -o_{1-k}) als Symmetrie, Bild +-sigma; P(o_B) = 0, b frei bzw. b symmetrisch
+    Bild +1*sigma, b frei: raw 4, eff 3
+    Bild +1*sigma, b symmetrisch: raw 4, eff 3
+    Bild -1*sigma, b frei: raw 5, eff 3
+    Bild -1*sigma, b symmetrisch: raw 5, eff 3
+
+==============================================================================================================
+Teil C: Kopplung ans ganze o (keine Subtraktion), P = lam (2/3) L(o), Baum bei x = 0 gegen TM1
+==============================================================================================================
+  Baum ohne Stoerung (TM1): P = 0, neutrinoseitig x = 0
+    TM1 (P = 0, x = 0): th13 0.00000 (-40.14s), th12 0.33333 (+4.65s), th23 0.50000 (+1.76s), dCP 90.00
+    zum Vergleich: P = 0, x = phi (nur Neutrino-Seite verschoben): th13 0.01426 (-14.67s), th12 0.32369 (+3.14s), th23 0.50000 (+1.76s), dCP 90.00
+  Kopplung ans ganze o bei x = 0: P = lam (2/3) toP(o_Baum), alle 12 Zuordnungen, beide Vorzeichen
+    Z00 lam +1 (kappa 1.6330, Lage  +150.00): th13 0.57355 (+984.06s), th12 0.49329 (+29.64s), th23 0.96092 (+28.88s), dCP 194.29 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z00 lam -1 (kappa 1.6330, Lage   -30.00): th13 0.57355 (+984.06s), th12 0.79579 (+76.90s), th23 0.96092 (+28.88s), dCP 357.02 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z01 lam +1 (kappa 1.6330, Lage   +60.00): th13 0.39814 (+670.82s), th12 0.46537 (+25.28s), th23 0.91915 (+26.42s), dCP 162.15 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z01 lam -1 (kappa 1.6330, Lage  -120.00): th13 0.39814 (+670.82s), th12 0.83661 (+83.28s), th23 0.91915 (+26.42s), dCP 349.78 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z02 lam +1 (kappa 1.6330, Lage   +90.00): th13 0.31043 (+514.19s), th12 0.46591 (+25.36s), th23 0.90623 (+25.66s), dCP 180.00 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z02 lam -1 (kappa 1.6330, Lage   -90.00): th13 0.31043 (+514.19s), th12 0.84005 (+83.82s), th23 0.90623 (+25.66s), dCP 360.00 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z03 lam +1 (kappa 1.6330, Lage    +0.00): th13 0.66126 (+1140.68s), th12 0.63881 (+52.38s), th23 0.99803 (+31.06s), dCP 258.93 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z03 lam -1 (kappa 1.6330, Lage  -180.00): th13 0.66126 (+1140.68s), th12 0.63881 (+52.38s), th23 0.99803 (+31.06s), dCP 101.07 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z04 lam +1 (kappa 1.6330, Lage   +30.00): th13 0.57355 (+984.06s), th12 0.49329 (+29.64s), th23 0.96092 (+28.88s), dCP 165.71 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z04 lam -1 (kappa 1.6330, Lage  -150.00): th13 0.57355 (+984.06s), th12 0.79579 (+76.90s), th23 0.96092 (+28.88s), dCP 2.98 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z05 lam +1 (kappa 1.6330, Lage   -60.00): th13 0.39814 (+670.81s), th12 0.83661 (+83.28s), th23 0.91915 (+26.42s), dCP 10.22 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z05 lam -1 (kappa 1.6330, Lage  +120.00): th13 0.39814 (+670.82s), th12 0.46537 (+25.28s), th23 0.91915 (+26.42s), dCP 197.85 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z06 lam +1 (kappa 1.6330, Lage   -90.00): th13 0.31043 (+514.19s), th12 0.84005 (+83.82s), th23 0.90623 (+25.66s), dCP 360.00 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z06 lam -1 (kappa 1.6330, Lage   +90.00): th13 0.31043 (+514.19s), th12 0.46591 (+25.36s), th23 0.90623 (+25.66s), dCP 180.00 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z07 lam +1 (kappa 1.6330, Lage  +180.00): th13 0.66126 (+1140.68s), th12 0.63881 (+52.38s), th23 0.99803 (+31.06s), dCP 101.07 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z07 lam -1 (kappa 1.6330, Lage    -0.00): th13 0.66126 (+1140.68s), th12 0.63881 (+52.38s), th23 0.99803 (+31.06s), dCP 258.93 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z08 lam +1 (kappa 1.6330, Lage  -150.00): th13 0.57355 (+984.06s), th12 0.79579 (+76.90s), th23 0.96092 (+28.88s), dCP 2.98 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z08 lam -1 (kappa 1.6330, Lage   +30.00): th13 0.57355 (+984.06s), th12 0.49329 (+29.64s), th23 0.96092 (+28.88s), dCP 165.71 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z09 lam +1 (kappa 1.6330, Lage  +120.00): th13 0.39814 (+670.82s), th12 0.46537 (+25.28s), th23 0.91915 (+26.42s), dCP 197.85 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z09 lam -1 (kappa 1.6330, Lage   -60.00): th13 0.39814 (+670.81s), th12 0.83661 (+83.28s), th23 0.91915 (+26.42s), dCP 10.22 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z10 lam +1 (kappa 1.6330, Lage   -30.00): th13 0.57355 (+984.06s), th12 0.79579 (+76.90s), th23 0.96092 (+28.88s), dCP 357.02 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z10 lam -1 (kappa 1.6330, Lage  +150.00): th13 0.57355 (+984.06s), th12 0.49329 (+29.64s), th23 0.96092 (+28.88s), dCP 194.29 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z11 lam +1 (kappa 1.6330, Lage  -120.00): th13 0.39814 (+670.82s), th12 0.83661 (+83.28s), th23 0.91915 (+26.42s), dCP 349.78 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z11 lam -1 (kappa 1.6330, Lage   +60.00): th13 0.39814 (+670.82s), th12 0.46537 (+25.28s), th23 0.91915 (+26.42s), dCP 162.15 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+  Zuordnungen/Vorzeichen: 24; Einzelstart-Massenfit (k525-Weg) scheitert: 24; Mehrfachstart ohne Loesung: 0; max Abweichung von TM1 in sigma (nur gelungene Fits): 1180.82
+  Z01 (H258-Normierung, Faktor 2/3), Winkel gegen TM1 in sigma:
+    lam +1: Abweichung von TM1 (th13, th12, th23) in sigma = [710.958, 20.63, 24.656]; Differenz dCP = +72.15 Grad
+    lam -1: Abweichung von TM1 (th13, th12, th23) in sigma = [710.958, 78.636, 24.656]; Differenz dCP = +259.78 Grad
+  Zusatz: Stoerungs-Betrag |L(o_Baum)| = 1.6330 gegen kappa(Delta o) = 0.064625 (Faktor 25.3)
+  C: Zuordnungen/Vorzeichen, die S3 (TM1 innerhalb 1 sigma in jedem Winkel) bei x = 0 erhalten: 0 von 24; K4-Bedingung (keine): True
+  Zusatz (Vergleich H258 C5): ganzes o am Vakuum x = phi, Z01 (lam +-1, Faktor 2/3), neutrinoseitig x = phi:
+    Z01 lam +1, ganzes o_vac: th13 0.43988 (+745.36s), th12 0.43755 (+20.93s), th23 0.90587 (+25.64s), dCP 188.84 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+    Z01 lam -1, ganzes o_vac: th13 0.48335 (+822.99s), th12 0.81247 (+79.51s), th23 0.91330 (+26.08s), dCP 311.19 [Mehrfachstart: 8 Loesungen, erste (rho, delta) = (1.9823, 0.1866)]
+
+==============================================================================================================
+Teil D: Kontrolle gegen H261 V1 (Versatz Z01, Faktor 2/3)
+==============================================================================================================
+  Z01 Versatz: Lage -31.133807 Grad (H261: -31,1338), kappa 0.06462531 (H261: 0,064625)
+    Z01 Versatz (k525.mixing, x = phi): th13 0.02180 (-1.22s), th12 0.30405 (+0.07s), th23 0.49449 (+1.44s), dCP 101.51
+  (k478: th13 0.02180 (-1.22s), th12 0.30405 (+0.07s), th23 0.49449 (+1.44s), dCP +101.51)
+  D: Lage und kappa wie H261 V1: True; Mischung wie k478 V1 (5e-5): True
+
+==============================================================================================================
+Kriterien (Vorab_H451)
+==============================================================================================================
+  K1 Kraft und Knotenkopie nicht affin in o(delta_Vak): True   (Fourier: F nur n = 5, 7; N Saegezahn; Rest siehe A2)
+  K2 affine aequivariante P mit P(o_Baum) = 0: je Zuordnung eindimensional, gleich L(Delta o): True   [nur in Lesart (b); streng (a): Raum null-wirksam]
+  K3 Textpruefung (Anteils-Lesart linear in o; V = cos 6d und Knotenkopie-Regel in keiner Seed-Zeile): siehe Ergebnis_H451.md
+  K4 Kopplung ans ganze o verletzt S3 bei x = 0: True
+  D  Kontrolle H261 V1: True
+Ende k681.
