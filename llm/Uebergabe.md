@@ -7,7 +7,7 @@
 - **Bilanz:** Keine der acht Prüfungen legt das relative S₃-Element aus dem Bestand fest; B4 bleibt die Wahl eines relativen S₃-Elements; Streichung von B2 bleibt und ruht darauf. Seed-Liste **6 Zahlen, 1 Bit, 9 Setzungen** unverändert. Offen für den Autor: die Wörter „trägt teilweise“ bei H461 sowie „widerlegt“ bei H460/H465 gegen die Vorschläge „trägt teilweise“ der Vorab-Regeln.
 - Register v5.9.0 und v5.10.0 unverändert, OP4 offen, keine Veröffentlichung, kein Zenodo-Schritt.
 - **Artikel-Stand:** Deutscher Preprint (Entwurf nach 0.9.0, 125 S.) und „One Object, Three Frames“ (Entwurf nach 1.6.0, 95 S.) stehen auf v5-r25 (H460–H467, B4 als relatives S₃-Element, Seed-Liste 6/1/9; Absatz „Relative Orientation hinter B4“ im Tests- bzw. Beta-Teil, Seed-Listen-Stellen, Anhang „Nächste Fassung“, Literatureintrag `layerv5r25` gepinnt auf d9b92163 im Preprint); Versionen, DOIs und Register unverändert. Wiki: Abschnitt „Artikelstand v5-r25“ in `Forschungsstand`.
-- Nummern: nächste Runde v5-r26; H460–H467 sind in v5-r25 enthalten; nächste freie Nummern ab H468, k698 (gegen parallele Threads prüfen).
+- Nummern: nächste Runde v5-r26; H460–H467 sind in v5-r25 enthalten; H468 (k698, S9 nach B2-Streichung, trägt teilweise; Streichung von S9 beim Autor) noch in keiner Runde; nächste freie Nummern ab H469, k699 (gegen parallele Threads prüfen).
 
 ## 05.12.2026 · Runde v5-r24 (H455–H459, Lesarten hinter B4) · Claude-Thread „Companion-Runde v5-r24“
 
