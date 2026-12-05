@@ -5,6 +5,15 @@ Datum 05.12.2026. Vorab: `Vorab_H453.md` (Commit 182bbfa8, vor der Rechnung, unv
 Wolfram stimmen überein (Strom-Phasen aller 6 Zuordnungen, n'_k, Bahn, Spektrum, Tabelle (j, x) → c_F, Zweig, Versatz). Nicht in Wolfram wiederholt: Lage a(φ) und s_b (nur
 Python, numerisch; Werte identisch mit k682). Seed-Liste unverändert (7 Zahlen, 0 Bits, 9 Setzungen), nicht angefasst.
 
+## Urteil: widerlegt (Regel der Vorab-Notiz)
+
+K1 erfüllt, K2 und K3 nicht: Ohne zusätzliche Wahl legen H264 und die H430-Regeln den Versatz t im Re-Sektor nicht fest (0 von 9 Varianten eindeutig).
+j_eff = 0 entsteht nur mit zwei Wahlen, die der Bestand im Re-Sektor nicht trifft (welche Kopie auf der g-festen Richtung liegt, und die S8-Lesart);
+mit S8 nach der Re-Ablesung gibt dieselbe Rechnung j_eff = 1. Die Re-Klasse j = 0 hängt damit an Z5/H263. B2 bleibt gestrichen, weil Z5 ein
+Eintrag der Seed-Liste ist (die Herleitung von B2 aus S6, S8 und Z5 gilt unverändert); die Abhängigkeit von Z5 wird offen vermerkt. Seed-Liste gleich
+(7 Zahlen, 0 Bits, 9 Setzungen). Bestätigt die Vorwarnung aus H431/H432 (Re-Fluss lässt j frei).
+
+
 ## Befunde (Zahlen)
 **A · H264 bildet (t, Orientierung) auf j_eff ab.** Setzung (N1): Generation g sitzt auf Kopie σ(g) = ε·g + t. Das ist exakt `fields(δ, order, j)` mit j = −ε·t (ε = +1,
 Reihenfolge g) bzw. j = +t (ε = −1, Reihenfolge g⁻¹) (Python 1,3·10⁻¹⁵ über 1344 Tripel; Wolfram symbolisch in δ). H264 an den Generationen: der Kantenstrom J_g liegt in Kopie
