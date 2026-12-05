@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · H477 Zeitstufen und drei Generationen · Claude-Thread „Drei Generationen aus den Zeitstufen herleiten (Opus)“
+
+- **H477** (k707, Vorab 0d35c2e + Nachtrag e549f71, teilweise nicht blind, trägt teilweise): Stufen mit gemeinsamer Zeitrichtung sind zwei (1 + 1, 3 + 1), nicht drei; Zeitrichtungen = Kugel bzw. eine Einheit (S6); keine natürliche Bijektion zu den Kopien (0 Treffer). Die drei Kopien sind die drei Stellen je Umlauf, an denen der Fluss von G eine Symmetrie ist (t = 0, 4π/3, 8π/3; mit R(e₈), L(e₈) allein nur t = 0), und entstehen am ersten Schritt über 3 + 1 hinaus aus derselben Ursache (yx ≠ xy) wie das Ende der gemeinsamen Zeit. Seed-Liste gleich (6/1/8). Ordner `notes/research/hilbert_shift_felder_2026_11_24/zeitstufen_generationen_h477/`.
+- Nummern: H477, k707 vergeben (H476/k706 im parallelen Zählregel-Thread). Noch in keiner Runde. Nächste freie ab H478, k708 (gegen parallele Threads prüfen).
+- Mögliche nächste Frage: Für welche Mischungen a·L(e₈) + b·R(e₈) hat der Zeitfluss eine Symmetrie der Ordnung 3 (Bezug zu den Gewichten ½ : 1 von G, H288)?
+
 ## 05.12.2026 · H473 Zeitpfeil als Grenze bei 3 + 1 · Claude-Thread „Zeitpfeil als Grenze bei 3+1 Dimensionen prüfen (Opus)“
 
 - **H473** (k703, Vorab e52b107, teilweise nicht blind, widerlegt): Zeitstrom und HC-Pfeil ab HS(1), Holonomie ab HS(2); kein Kriterium (S6, S10, drei Entropien) sperrt genau 3 + 1 → 1 + 1, die Zeit sperrt nur den Abstieg in HS(0). Nachträglich: 3 + 1 ist in der strengen Linkseinheit-Fassung die höchste Stufe mit gemeinsamer Zeitrichtung. Ordner `notes/research/hilbert_shift_felder_2026_11_24/zeitpfeil_dimension_h473/`. Seed-Liste gleich (6/1/8).

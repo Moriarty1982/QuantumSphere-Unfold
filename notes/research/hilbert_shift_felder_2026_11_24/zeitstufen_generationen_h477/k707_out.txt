@@ -1,0 +1,69 @@
+# k707 / H477  Zeitstufen und Generationen
+
+== Kontrollen ==
+n=1: L_e1^2+1 0.0e+00, R_e1^2+1 0.0e+00
+n=2: L_e1^2+1 0.0e+00, R_e1^2+1 0.0e+00
+n=3: L_e1^2+1 0.0e+00, R_e1^2+1 0.0e+00
+n=4: L_e1^2+1 0.0e+00, R_e1^2+1 0.0e+00
+
+== Teil A: Zaehlung der Stufen mit gemeinsamer Zeitrichtung ==
+Schritt n -> n-1, u = e1 im alten Teil. Rest des b-Blocks gegen die untere Zeit (I: b -> b, II: b -> conj b), nur gleiche Richtung (+).
+  L-Fassung 2->1: Nebendiag 0.0e+00, a-Block 0.0e+00, b-Block I 0.00, II 2.00 (rueckwaerts: I 2.00, II 0.00) -> gemeinsame Richtung: True
+  R-Fassung 2->1: Nebendiag 0.0e+00, a-Block 0.0e+00, b-Block I 2.00, II 0.00 (rueckwaerts: I 0.00, II 2.00) -> gemeinsame Richtung: True
+  L-Fassung 3->2: Nebendiag 0.0e+00, a-Block 0.0e+00, b-Block I 2.00, II 2.00 (rueckwaerts: I 2.00, II 0.00) -> gemeinsame Richtung: False
+  R-Fassung 3->2: Nebendiag 0.0e+00, a-Block 0.0e+00, b-Block I 2.00, II 2.00 (rueckwaerts: I 0.00, II 2.00) -> gemeinsame Richtung: False
+  L-Fassung 4->3: Nebendiag 0.0e+00, a-Block 0.0e+00, b-Block I 2.00, II 2.00 (rueckwaerts: I 2.00, II 0.00) -> gemeinsame Richtung: False
+  R-Fassung 4->3: Nebendiag 0.0e+00, a-Block 0.0e+00, b-Block I 2.00, II 2.00 (rueckwaerts: I 0.00, II 2.00) -> gemeinsame Richtung: False
+Z_L (Stufen ab HS(1) mit durchgehend gemeinsamer Zeitrichtung, bis n = 4): ['HS(1) = 1+1', 'HS(2) = 3+1'], |Z_L| = 2
+Z_R (Stufen ab HS(1) mit durchgehend gemeinsamer Zeitrichtung, bis n = 4): ['HS(1) = 1+1', 'HS(2) = 3+1'], |Z_R| = 2
+Bestand (S6): Zeit = R der jeweils neuen Einheit (e8 auf S); kein Abstieg noetig, H473 Teil C: kein Kriterium sperrt -> Z = alle n >= 1 (unbeschraenkt).
+HS(0) = 0+1 traegt keine Zeitrichtung (keine imaginaere Einheit, S6 c != 0 unmoeglich).
+Richtungen: Basis von Im der hoechsten Stufe in Z_L: dim Im H = 3; Menge der Einheiten u mit L_u^2 = -1 in Im H: Kugel S^2 (keine endliche Menge).
+
+== Kontrollen Sedenionen ==
+g: Automorphismus-Rest 0.0e+00, Ordnung 3
+psi: Automorphismus-Rest 6.1e-16, Ordnung 3
+tau: Automorphismus-Rest 6.1e-16, Ordnung 3
+kappa: Automorphismus-Rest 0.0e+00, Ordnung 2
+H138 reproduziert: Abschluss der Kopien 0, 60, 120 Grad: ['0.0e+00', '2.2e-16', '6.7e-16']; bei 30 Grad: 0.87
+
+== Teil B: natuerliche Bijektion (Aequivarianz) ==
+Gruppe aus g, psi, kappa: 18 Elemente, alle Automorphismen: True
+Basis-Tripel (Quaternion-Unteralgebren span{1, e_a, e_b, e_ab}) in S: 35
+Elemente, die die Kopien zyklisch vertauschen: 6 von 18
+  Kopien zyklisch: False | Quaternion-Tripel: fest/Transposition                                 | Faelle (Element x Tripel): 74
+  Kopien zyklisch: False | Quaternion-Tripel: invariant, dreht (keine Permutation der Einheiten) | Faelle (Element x Tripel): 18
+  Kopien zyklisch: False | Quaternion-Tripel: nicht invariant                                    | Faelle (Element x Tripel): 324
+  Kopien zyklisch: False | Quaternion-Tripel: zyklisch                                           | Faelle (Element x Tripel): 4
+  Kopien zyklisch: True  | Quaternion-Tripel: invariant, dreht (keine Permutation der Einheiten) | Faelle (Element x Tripel): 18
+  Kopien zyklisch: True  | Quaternion-Tripel: nicht invariant                                    | Faelle (Element x Tripel): 192
+K3-Treffer (Kopien zyklisch UND ein Quaternion-Tripel zyklisch auf sich): 0 []
+Stufen-Unteralgebren HS(0..3) in S: Dimensionen 1, 2, 4, 8 (paarweise verschieden) -> kein Automorphismus bildet eine auf eine andere ab.
+  C = span{1,e1}: invariant unter 2 Elementen, davon vertauschen die Kopien zyklisch: 0
+  H = span{1,e1,e2,e3}: invariant unter 2 Elementen, davon vertauschen die Kopien zyklisch: 0
+H_t = span{1, e8, e_a, e_(a+8)} (Stufe 3+1 mit Bestandszeit):
+  a=1: Tripel (1, 8, 9) ist Basis-Tripel: True; psi: invariant, dreht (keine Permutation der Einheiten); tau: nicht invariant; psi e8 = e8: 4.4e-16; Drehwinkel in span(e1, e9): -120.0 Grad
+  a=2: Tripel (2, 8, 10) ist Basis-Tripel: True; psi: invariant, dreht (keine Permutation der Einheiten); tau: nicht invariant
+  a=3: Tripel (3, 8, 11) ist Basis-Tripel: True; psi: invariant, dreht (keine Permutation der Einheiten); tau: nicht invariant
+  a=4: Tripel (4, 8, 12) ist Basis-Tripel: True; psi: invariant, dreht (keine Permutation der Einheiten); tau: nicht invariant
+  a=5: Tripel (5, 8, 13) ist Basis-Tripel: True; psi: invariant, dreht (keine Permutation der Einheiten); tau: nicht invariant
+  a=6: Tripel (6, 8, 14) ist Basis-Tripel: True; psi: invariant, dreht (keine Permutation der Einheiten); tau: nicht invariant
+  a=7: Tripel (7, 8, 15) ist Basis-Tripel: True; psi: invariant, dreht (keine Permutation der Einheiten); tau: invariant, dreht (keine Permutation der Einheiten)
+  Schnitt Kopie k mit H_1: Gerade cos(th_k) e1 + sin(th_k) e9, th_k = 0, 60, 120 Grad; Winkel zwischen den Geraden: [60.0, 60.0, 60.0] ; Winkel zur Zeit-Einheit e8: 90 Grad (Geraden in der Ebene senkrecht zur Zeit)
+  Bahn von e1 unter psi (als Geraden): Winkel th = [0.0, 60.0, 120.0] -> Kopien [0, 1, 2]
+
+== Teil C: Stufenschritt gegen tau ==
+Dimensionen der Stufen: [1, 2, 4, 8, 16]; tau: Ordnung 3 auf fester Dimension 16, Spur +1.000; ein Verdopplungsschritt aendert die Dimension, keine Potenz kehrt zurueck.
+
+== Teil D: Fassung der Zeit, Automorphismen im Zeitfluss ==
+G (Bestand, S6): Periode 4.000 pi; Automorphismen bei t/pi = [np.float64(0.0), np.float64(1.333333), np.float64(2.666667)] (Ordnung 3); Kopien-Permutation [[0, 1, 2], [1, 2, 0], [2, 0, 1]]
+R(e8): Periode 2.000 pi; Automorphismen bei t/pi = [np.float64(0.0)] (Ordnung 1); Kopien-Permutation [[0, 1, 2]]
+L(e8): Periode 2.000 pi; Automorphismen bei t/pi = [np.float64(0.0)] (Ordnung 1); Kopien-Permutation [[0, 1, 2]]
+-R(e8): Periode 2.000 pi; Automorphismen bei t/pi = [np.float64(0.0)] (Ordnung 1); Kopien-Permutation [[0, 1, 2]]
+-2G (I auf Richtungen, H293): Periode 2.000 pi; Automorphismen bei t/pi = [np.float64(0.0), np.float64(0.666667), np.float64(1.333333)] (Ordnung 3); Kopien-Permutation [[0, 1, 2], [2, 0, 1], [1, 2, 0]]
+
+== Teil E: Kopien je Verdopplung A_n -> A_(n+1) ==
+A_1 -> A_2 (2-dim -> 4-dim): Kopien span{1} + Im A_1 (x) v: alle Winkel (Kreis, unendlich viele); max Abschlussdefekt 0.00; A_1 kommutativ: True (|L_e1 - R_e1| = 0.0)
+A_2 -> A_3 (4-dim -> 8-dim): Kopien span{1} + Im A_2 (x) v: 3 Winkel: [0.0, 60.0, 120.0]; max Abschlussdefekt 1.00; A_2 kommutativ: False (|L_e1 - R_e1| = 2.0)
+A_3 -> A_4 (8-dim -> 16-dim): Kopien span{1} + Im A_3 (x) v: 3 Winkel: [0.0, 60.0, 120.0]; max Abschlussdefekt 1.00; A_3 kommutativ: False (|L_e1 - R_e1| = 2.0)
+Neben H473 (L-Fassung): Rest 0 am Schritt C <-> H, ungleich 0 ab H <-> O (Teil A oben).

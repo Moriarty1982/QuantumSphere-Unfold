@@ -1,0 +1,23 @@
+k707b_gegenprobe.wl, ausgefuehrt ueber den Wolfram-MCP-Server (zwei Aufrufe: Teil A + E, dann Teil D + B), 05.12.2026.
+Warnungen: nur Symbol::undefined2 (Pruefung des MCP-Werkzeugs auf globale Symbole vor der Auswertung) und der Sammelhinweis
+General::messages dazu; keine Auswertungsfehler. Ausgabe (Print) woertlich, 2D-Formeln einzeilig abgeschrieben:
+
+Teil A L 2->1: b-Block = untere Zeit (I) True, (II) False
+Teil A R 2->1: b-Block = untere Zeit (I) False, (II) True
+Teil A L 3->2: b-Block = untere Zeit (I) False, (II) False
+Teil A R 3->2: b-Block = untere Zeit (I) False, (II) False
+Teil A L 4->3: b-Block = untere Zeit (I) False, (II) False
+Teil A R 4->3: b-Block = untere Zeit (I) False, (II) False
+Teil E A_1 -> A_2: Bedingungen {}; Loesungen th in [0, Pi): alle
+Teil E A_2 -> A_3: Bedingungen {-(t2 (3 t1^2 - t2^2)), t2 (3 t1^2 - t2^2)}; Loesungen th in [0, Pi): {{th -> 0}, {th -> Pi/3}, {th -> 2 Pi/3}}
+Teil E A_3 -> A_4: Bedingungen {-(t2 (3 t1^2 - t2^2)), t2 (3 t1^2 - t2^2)}; Loesungen th in [0, Pi): {{th -> 0}, {th -> Pi/3}, {th -> 2 Pi/3}}
+R8^2 = -1: True; L8^2 = -1: True
+Teil D G: Automorphismus bei t = {0, 4 Pi/3, 8 Pi/3}
+Teil D R8: Automorphismus bei t = {0, 2 Pi}
+Teil D L8: Automorphismus bei t = {0, 2 Pi}
+Teil D -2G: Automorphismus bei t = {0, 2 Pi/3, 4 Pi/3, 2 Pi, 8 Pi/3, 10 Pi/3}
+psi Automorphismus: True; psi e8 = e8: True; psi e1 = -(1/2) e_1 - (Sqrt[3]/2) e_9; psi^3 = 1: True
+
+Lesart: Suchbereich t in [0, 4 Pi). Periode von exp(t R8), exp(t L8) ist 2 Pi, von exp(-2G t) 2 Pi, von exp(t G) 4 Pi;
+also je Periode: G Ordnung 3, -2G Ordnung 3, R8 und L8 Ordnung 1 (nur t = 0). Stimmt mit k707_out.txt ueberein.
+psi e1 = cos(240 Grad) e1 + sin(240 Grad) e9: Drehung um -120 Grad in span{e1, e9}, wie in k707 (Gerade bei 60 Grad).
