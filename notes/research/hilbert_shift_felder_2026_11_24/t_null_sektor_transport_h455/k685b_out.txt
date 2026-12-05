@@ -1,0 +1,46 @@
+k685b Ausgabe (Wolfram Language, zwei zustandslose Auswertungen: Lauf 1 = alles ausser B0 in dieser Datei; Lauf 2 = nur B0 mit korrigiertem Select (im ersten Lauf lieferte B0 leere Listen, weil der Slot # fehlte; diese Ausgabe ist hier nicht uebernommen).
+Warnung Symbol::undefined2 (lokale Namen TT, JB, W, M, Q, B ...) nur wegen Block/Modul-Namen; keine inhaltliche Meldung.
+
+=== Lauf 1 ===
+=== k685b: exakte Gegenprobe H455 (kanonisch (e1,e2,e4), delta0 = Pi/12) ===
+B1  J_B = L8.C: J_B^2 = 1: True; J_B e0 = e8: True; J_B e8 = e0: True
+    J_B u(th, q) = u(-th - Pi/2, q) symbolisch fuer q = e1, e2, e4: True
+    C u(th, q) = u(-th, q): True
+A1  T_a (C): Bild der 12 Konfigurationen exakt (Quelle -> Ziel, t, eps):
+    {1, "g", 0} {0, 1} -> {{-1, "g^-1", 0}} {0, -1}
+    {1, "g", 1} {2, 1} -> {{-1, "g^-1", 2}} {2, -1}
+    {1, "g", 2} {1, 1} -> {{-1, "g^-1", 1}} {1, -1}
+    {1, "g^-1", 0} {0, -1} -> {{-1, "g", 0}} {0, 1}
+    {1, "g^-1", 1} {1, -1} -> {{-1, "g", 2}} {1, 1}
+    {1, "g^-1", 2} {2, -1} -> {{-1, "g", 1}} {2, 1}
+    {-1, "g", 0} {0, 1} -> {{1, "g^-1", 0}} {0, -1}
+    {-1, "g", 1} {2, 1} -> {{1, "g^-1", 2}} {2, -1}
+    {-1, "g", 2} {1, 1} -> {{1, "g^-1", 1}} {1, -1}
+    {-1, "g^-1", 0} {0, -1} -> {{1, "g", 0}} {0, 1}
+    {-1, "g^-1", 1} {1, -1} -> {{1, "g", 2}} {1, 1}
+    {-1, "g^-1", 2} {2, -1} -> {{1, "g", 1}} {2, 1}
+    jedes Bild genau eine Konfiguration: True; t erhalten: True; eps gekehrt: True
+A4  T_d (J_B): Bild der 12 Konfigurationen exakt:
+    {1, "g", 0} {0, 1} -> {} kein Bild in der Familie
+    {1, "g", 1} {2, 1} -> {} kein Bild in der Familie
+    {1, "g", 2} {1, 1} -> {} kein Bild in der Familie
+    {1, "g^-1", 0} {0, -1} -> {} kein Bild in der Familie
+    {1, "g^-1", 1} {1, -1} -> {} kein Bild in der Familie
+    {1, "g^-1", 2} {2, -1} -> {} kein Bild in der Familie
+    {-1, "g", 0} {0, 1} -> {{-1, "g^-1", 2}} {2, -1}
+    {-1, "g", 1} {2, 1} -> {{-1, "g^-1", 1}} {1, -1}
+    {-1, "g", 2} {1, 1} -> {{-1, "g^-1", 0}} {0, -1}
+    {-1, "g^-1", 0} {0, -1} -> {{-1, "g", 2}} {1, 1}
+    {-1, "g^-1", 1} {1, -1} -> {{-1, "g", 1}} {2, 1}
+    {-1, "g^-1", 2} {2, -1} -> {{-1, "g", 0}} {0, 1}
+    Quellen mit Bild: 6 von 12, alle mit s = -1: True; Quellen s = +1 ohne Bild: True
+A3  T_c: L_j auf psi = c_Im + c_Re j (i = {{0,-1},{1,0}}, j = diag(1,-1), k = j i), c = a + b i, symbolisch:
+    L_j psi = c' + c'' j mit c' = a2 - I*b2, c'' = a1 - I*b1  (erwartet: conj c_Re = a2 - I b2, conj c_Im = a1 - I b1)
+    erfuellt: True
+
+=== Lauf 2 (nur B0, korrigiert) ===
+B0  Variante Ca exakt: Zweig +, c_F = 2: x = theta_2; theta_k = 30 + 120 (k + j) Grad (Reihenfolge g, s = +1):
+    j = 0: t = 0, x = -90 Grad, Brannen-Index b_k = {1, 2, 0}, Versatz b_k - k = {1, 1, 1}; S8-Im (Vorz. x = -1): True; S8-R (Vorz. x = Vorz. theta_0): False
+    j = 1: t = 2, x = 30 Grad, Brannen-Index b_k = {1, 2, 0}, Versatz b_k - k = {1, 1, 1}; S8-Im (Vorz. x = -1): False; S8-R (Vorz. x = Vorz. theta_0): True
+    j = 2: t = 1, x = 150 Grad, Brannen-Index b_k = {1, 2, 0}, Versatz b_k - k = {1, 1, 1}; S8-Im (Vorz. x = -1): False; S8-R (Vorz. x = Vorz. theta_0): False
+Ende k685b.
