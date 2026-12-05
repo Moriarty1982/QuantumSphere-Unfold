@@ -1,0 +1,480 @@
+====================================================================================================
+H485 (k716)  S6 in der Spiegel-Lesart?  rho(A) f = d/ds f(e^{-sA} x); Rate = Eigenwert von rho(A)
+====================================================================================================
+
+====================================================================================================
+K1: Woerterbuch auf dem Kern (sympy exakt, k = 1..8)
+====================================================================================================
+  Rot = [[0,-1],[1,0]], S = [[0,1],[1,0]] (= J_B auf dem Kern), kappa = diag(1,-1), V = diag(1, i)
+  (a) V Rot V^-1 = [[0, I], [I, 0]] = c*S mit c = I
+      V S V^-1   = [[0, -I], [I, 0]] = c*Rot mit c = I
+      V kappa V^-1 = [[1, 0], [0, -1]] (= kappa:  True )
+      G auf dem Kern (Turm n=4, Block Indizes 0, n/2) = [[0, 3/2], [-3/2, 0]] ; = c_G*Rot mit c_G = -3/2 (Rest [[0, 0], [0, 0]]); |c_G| = 3/2
+      G auf dem Kern (Turm n=8, Block Indizes 0, n/2) = [[0, 3/2], [-3/2, 0]] ; = c_G*Rot mit c_G = -3/2 (Rest [[0, 0], [0, 0]]); |c_G| = 3/2
+      e^{tG} auf dem Kern (Matrix auf x) = [[cos(3*t/2), sin(3*t/2)], [-sin(3*t/2), cos(3*t/2)]]
+      V e^{tG} V^-1 = [[cos(3*t/2), -I*sin(3*t/2)], [-I*sin(3*t/2), cos(3*t/2)]]
+      geschlossen: V e^{tG} V^-1 = cos(c_G t)*1 + i sin(c_G t)*S = exp(i c_G t S); Rest [[0, 0], [0, 0]]; (c_G = -3/2)
+      Einsetzen t -> i t: [[cosh(3*t/2), sinh(3*t/2)], [sinh(3*t/2), cosh(3*t/2)]]
+      = cosh(c_G t)*1 - sinh(c_G t)*S = exp(-c_G t S)  Rest [[0, 0], [0, 0]]  (reell, Schub-Fluss mit Rate -c_G = 3/2 (auf x))
+  (b) Eigenwerte rho_k(Rot) auf (x0 +- i xe)^k, rho_k(S) auf (x0 +- xe)^k (Eigenwert, Rest):
+   k=1: rho(Rot)(x0+i xe)^1: -I [Rest 0]; rho(Rot)(x0-i xe)^1: I [Rest 0]; rho(S)(x0+xe)^1: -1 [Rest 0]; rho(S)(x0-xe)^1: 1 [Rest 0]
+   k=2: rho(Rot)(x0+i xe)^2: -2*I [Rest 0]; rho(Rot)(x0-i xe)^2: 2*I [Rest 0]; rho(S)(x0+xe)^2: -2 [Rest 0]; rho(S)(x0-xe)^2: 2 [Rest 0]
+   k=3: rho(Rot)(x0+i xe)^3: -3*I [Rest 0]; rho(Rot)(x0-i xe)^3: 3*I [Rest 0]; rho(S)(x0+xe)^3: -3 [Rest 0]; rho(S)(x0-xe)^3: 3 [Rest 0]
+   k=4: rho(Rot)(x0+i xe)^4: -4*I [Rest 0]; rho(Rot)(x0-i xe)^4: 4*I [Rest 0]; rho(S)(x0+xe)^4: -4 [Rest 0]; rho(S)(x0-xe)^4: 4 [Rest 0]
+   k=5: rho(Rot)(x0+i xe)^5: -5*I [Rest 0]; rho(Rot)(x0-i xe)^5: 5*I [Rest 0]; rho(S)(x0+xe)^5: -5 [Rest 0]; rho(S)(x0-xe)^5: 5 [Rest 0]
+   k=6: rho(Rot)(x0+i xe)^6: -6*I [Rest 0]; rho(Rot)(x0-i xe)^6: 6*I [Rest 0]; rho(S)(x0+xe)^6: -6 [Rest 0]; rho(S)(x0-xe)^6: 6 [Rest 0]
+   k=7: rho(Rot)(x0+i xe)^7: -7*I [Rest 0]; rho(Rot)(x0-i xe)^7: 7*I [Rest 0]; rho(S)(x0+xe)^7: -7 [Rest 0]; rho(S)(x0-xe)^7: 7 [Rest 0]
+   k=8: rho(Rot)(x0+i xe)^8: -8*I [Rest 0]; rho(Rot)(x0-i xe)^8: 8*I [Rest 0]; rho(S)(x0+xe)^8: -8 [Rest 0]; rho(S)(x0-xe)^8: 8 [Rest 0]
+  Volles Spektrum:
+   k=1: rho_k(S): ['-1', '1'] (je Vielfachheit [1]); rho_k(Rot): ['-I', 'I']
+   k=2: rho_k(S): ['-2', '0', '2'] (je Vielfachheit [1]); rho_k(Rot): ['-2*I', '0', '2*I']
+   k=3: rho_k(S): ['-3', '-1', '1', '3'] (je Vielfachheit [1]); rho_k(Rot): ['-3*I', '-I', 'I', '3*I']
+   k=4: rho_k(S): ['-4', '-2', '0', '2', '4'] (je Vielfachheit [1]); rho_k(Rot): ['-4*I', '-2*I', '0', '2*I', '4*I']
+   k=5: rho_k(S): ['-5', '-3', '-1', '1', '3', '5'] (je Vielfachheit [1]); rho_k(Rot): ['-5*I', '-3*I', '-I', 'I', '3*I', '5*I']
+   k=6: rho_k(S): ['-6', '-4', '-2', '0', '2', '4', '6'] (je Vielfachheit [1]); rho_k(Rot): ['-6*I', '-4*I', '-2*I', '0', '2*I', '4*I', '6*I']
+   k=7: rho_k(S): ['-7', '-5', '-3', '-1', '1', '3', '5', '7'] (je Vielfachheit [1]); rho_k(Rot): ['-7*I', '-5*I', '-3*I', '-I', 'I', '3*I', '5*I', '7*I']
+   k=8: rho_k(S): ['-8', '-6', '-4', '-2', '0', '2', '4', '6', '8'] (je Vielfachheit [1]); rho_k(Rot): ['-8*I', '-6*I', '-4*I', '-2*I', '0', '2*I', '4*I', '6*I', '8*I']
+  (c) Tabelle: Wirkung f -> f o g (g = J_B = S, kappa, kappa*J_B) auf die Paare; Faktor c in f o g = c * (Zustand):
+   Kern-Paar {(x0 + i xe)^k, (x0 - i xe)^k}
+     J_B       : k1: tausch,tausch; k2: tausch,tausch; k3: tausch,tausch; k4: tausch,tausch; k5: tausch,tausch; k6: tausch,tausch; k7: tausch,tausch; k8: tausch,tausch   => vertauscht
+                  Faktoren (+ ,-): k1: (I, -I); k2: (-1, -1); k3: (-I, I); k4: (1, 1); k5: (I, -I); k6: (-1, -1); k7: (-I, I); k8: (1, 1)
+     kappa     : k1: tausch,tausch; k2: tausch,tausch; k3: tausch,tausch; k4: tausch,tausch; k5: tausch,tausch; k6: tausch,tausch; k7: tausch,tausch; k8: tausch,tausch   => vertauscht
+                  Faktoren (+ ,-): k1: (1, 1); k2: (1, 1); k3: (1, 1); k4: (1, 1); k5: (1, 1); k6: (1, 1); k7: (1, 1); k8: (1, 1)
+     kappa*J_B : k1: fest,fest; k2: fest,fest; k3: fest,fest; k4: fest,fest; k5: fest,fest; k6: fest,fest; k7: fest,fest; k8: fest,fest   => festgehalten (je Zustand)
+                  Faktoren (+ ,-): k1: (-I, I); k2: (-1, -1); k3: (I, -I); k4: (1, 1); k5: (-I, I); k6: (-1, -1); k7: (I, -I); k8: (1, 1)
+   P-Paar {(x0 + xe)^k, (x0 - xe)^k}
+     J_B       : k1: fest,fest; k2: fest,fest; k3: fest,fest; k4: fest,fest; k5: fest,fest; k6: fest,fest; k7: fest,fest; k8: fest,fest   => festgehalten (je Zustand)
+                  Faktoren (+ ,-): k1: (1, -1); k2: (1, 1); k3: (1, -1); k4: (1, 1); k5: (1, -1); k6: (1, 1); k7: (1, -1); k8: (1, 1)
+     kappa     : k1: tausch,tausch; k2: tausch,tausch; k3: tausch,tausch; k4: tausch,tausch; k5: tausch,tausch; k6: tausch,tausch; k7: tausch,tausch; k8: tausch,tausch   => vertauscht
+                  Faktoren (+ ,-): k1: (1, 1); k2: (1, 1); k3: (1, 1); k4: (1, 1); k5: (1, 1); k6: (1, 1); k7: (1, 1); k8: (1, 1)
+     kappa*J_B : k1: tausch,tausch; k2: tausch,tausch; k3: tausch,tausch; k4: tausch,tausch; k5: tausch,tausch; k6: tausch,tausch; k7: tausch,tausch; k8: tausch,tausch   => vertauscht
+                  Faktoren (+ ,-): k1: (-1, 1); k2: (1, 1); k3: (-1, 1); k4: (1, 1); k5: (-1, 1); k6: (1, 1); k7: (-1, 1); k8: (1, 1)
+  (d) Konjugation g X g^-1 (g = J_B, kappa, kappa*J_B) von Rot und S:
+     J_B        Rot J_B^-1 = [[0, 1], [-1, 0]]  = {'Rot': -1}
+     J_B        S   J_B^-1 = [[0, 1], [1, 0]]  = {'S': 1}
+     kappa      Rot kappa^-1 = [[0, 1], [-1, 0]]  = {'Rot': -1}
+     kappa      S   kappa^-1 = [[0, -1], [-1, 0]]  = {'S': -1}
+     kappa*J_B  Rot kappa*J_B^-1 = [[0, -1], [1, 0]]  = {'Rot': 1}
+     kappa*J_B  S   kappa*J_B^-1 = [[0, -1], [-1, 0]]  = {'S': -1}
+
+====================================================================================================
+K2: Turm (numerisch, komplex): W_k = {f o V_C^-1 : f in S_k}; n=4: k<=5, n=8: k<=3
+====================================================================================================
+  rho(A) = -lie_matrix(A) (Monombasis); Invarianz-Rest = max|rho(A) B - B Q|, Q = pinv(B) rho(A) B, B = Basis des Raums; 'Kern-Einschraenkung' = Setzen aller x_a ausser x_0, x_{n/2} auf 0.
+  n=4: J_B^2 = 1: Rest 0.0e+00; C*J_B^2: 2.0e+00; L(e)^2+1: 0.0e+00
+     C*J_B gegen Kandidaten (max-Rest): +L(e): 2.00e+00; -L(e): 0.00e+00; +R(e): 2.00e+00; -R(e): 2.00e+00; +J_B: 2.00e+00; -J_B: 2.00e+00; +C: 1.00e+00; -C: 1.00e+00; +JB^-1 C: 2.00e+00; -C J_B C: 2.00e+00
+     J_B = L(e) C ; C*J_B*C =  2.00e+00 (gegen J_B), 0.00e+00 (gegen -J_B); [L(e), C]: 2.00e+00; {L(e), C}: 0.00e+00
+     Kernblock (Indizes 0, n/2): J_B = [[0.0, 1.0], [1.0, 0.0]]; C J_B = [[0.0, 1.0], [-1.0, 0.0]]; L(e) = [[0.0, -1.0], [1.0, 0.0]]; R(e) = [[0.0, -1.0], [1.0, 0.0]]; G = [[-0.0, 1.5], [-1.5, -0.0]]
+  n=8: J_B^2 = 1: Rest 0.0e+00; C*J_B^2: 2.0e+00; L(e)^2+1: 0.0e+00
+     C*J_B gegen Kandidaten (max-Rest): +L(e): 2.00e+00; -L(e): 0.00e+00; +R(e): 2.00e+00; -R(e): 2.00e+00; +J_B: 2.00e+00; -J_B: 2.00e+00; +C: 1.00e+00; -C: 1.00e+00; +JB^-1 C: 2.00e+00; -C J_B C: 2.00e+00
+     J_B = L(e) C ; C*J_B*C =  2.00e+00 (gegen J_B), 0.00e+00 (gegen -J_B); [L(e), C]: 2.00e+00; {L(e), C}: 0.00e+00
+     Kernblock (Indizes 0, n/2): J_B = [[0.0, 1.0], [1.0, 0.0]]; C J_B = [[0.0, 1.0], [-1.0, 0.0]]; L(e) = [[0.0, -1.0], [1.0, 0.0]]; R(e) = [[0.0, -1.0], [1.0, 0.0]]; G = [[-0.0, 1.5], [-1.5, -0.0]]
+
+----------------------------------------------------------------------------------------------------
+K2(a): Lie-Ableitung rho(A) auf W_k = S_k o V_C^-1
+----------------------------------------------------------------------------------------------------
+   n=4, k=1 (dim 2):
+      A = J_B   : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000x1, +1.0000x1]
+         extremer Eigenwert -1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.6e-16, (x0-xe)^k:1.0e+00, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+         extremer Eigenwert +1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.0e+00, (x0-xe)^k:3.1e-16, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+      A = C*J_B : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.5e-16
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.5e-16, (x0-i xe)^k:1.0e+00
+      A = L(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.5e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.5e-16
+      A = R(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.5e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.5e-16
+      A = G     : Invarianz-Rest 4.4e-16 -> invariant; Eigenwerte [-1.5000ix1, +1.5000ix1]
+         extremer Eigenwert -1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+         extremer Eigenwert +1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.1e-16, (x0-i xe)^k:1.0e+00
+   n=4, k=2 (dim 3):
+      A = J_B   : Invarianz-Rest 7.9e-16 -> invariant; Eigenwerte [-2.0000x1, -0.0000x1, +2.0000x1]
+         extremer Eigenwert -2.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:3.1e-16, (x0-xe)^k:6.7e-01, (x0+i xe)^k:6.0e-01, (x0-i xe)^k:6.0e-01
+         extremer Eigenwert +2.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.7e-01, (x0-xe)^k:3.5e-16, (x0+i xe)^k:6.0e-01, (x0-i xe)^k:6.0e-01
+      A = C*J_B : Invarianz-Rest 1.4e+00
+      A = L(e)  : Invarianz-Rest 1.4e+00
+      A = R(e)  : Invarianz-Rest 1.4e+00
+      A = G     : Invarianz-Rest 7.0e-01
+   n=4, k=3 (dim 4):
+      A = J_B   : Invarianz-Rest 1.2e-15 -> invariant; Eigenwerte [-3.0000x1, -1.0000x1, +1.0000x1, +3.0000x1]
+         extremer Eigenwert -3.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:2.6e-16, (x0-xe)^k:1.0e+00, (x0+i xe)^k:7.2e-01, (x0-i xe)^k:7.2e-01
+         extremer Eigenwert +3.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.0e+00, (x0-xe)^k:3.9e-16, (x0+i xe)^k:7.2e-01, (x0-i xe)^k:7.2e-01
+      A = C*J_B : Invarianz-Rest 1.2e+00
+      A = L(e)  : Invarianz-Rest 1.2e+00
+      A = R(e)  : Invarianz-Rest 1.2e+00
+      A = G     : Invarianz-Rest 7.3e-01
+   n=4, k=4 (dim 5):
+      A = J_B   : Invarianz-Rest 1.9e-15 -> invariant; Eigenwerte [-4.0000x1, -2.0000x1, +0.0000x1, +2.0000x1, +4.0000x1]
+         extremer Eigenwert -4.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.1e-15, (x0-xe)^k:9.1e-01, (x0+i xe)^k:7.4e-01, (x0-i xe)^k:7.4e-01
+         extremer Eigenwert +4.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:9.1e-01, (x0-xe)^k:1.9e-16, (x0+i xe)^k:7.4e-01, (x0-i xe)^k:7.4e-01
+      A = C*J_B : Invarianz-Rest 1.3e+00
+      A = L(e)  : Invarianz-Rest 1.3e+00
+      A = R(e)  : Invarianz-Rest 1.3e+00
+      A = G     : Invarianz-Rest 6.4e-01
+   n=4, k=5 (dim 6):
+      A = J_B   : Invarianz-Rest 3.0e-15 -> invariant; Eigenwerte [-5.0000x1, -3.0000x1, -1.0000x1, +1.0000x1, +3.0000x1, +5.0000x1]
+         extremer Eigenwert -5.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:3.8e-16, (x0-xe)^k:1.0e+00, (x0+i xe)^k:7.6e-01, (x0-i xe)^k:7.6e-01
+         extremer Eigenwert +5.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.0e+00, (x0-xe)^k:5.8e-16, (x0+i xe)^k:7.6e-01, (x0-i xe)^k:7.6e-01
+      A = C*J_B : Invarianz-Rest 8.5e-01
+      A = L(e)  : Invarianz-Rest 8.5e-01
+      A = R(e)  : Invarianz-Rest 8.5e-01
+      A = G     : Invarianz-Rest 4.3e-01
+   n=8, k=1 (dim 2):
+      A = J_B   : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000x1, +1.0000x1]
+         extremer Eigenwert -1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.6e-16, (x0-xe)^k:1.0e+00, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+         extremer Eigenwert +1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.0e+00, (x0-xe)^k:3.1e-16, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+      A = C*J_B : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.5e-16
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.5e-16, (x0-i xe)^k:1.0e+00
+      A = L(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.5e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.5e-16
+      A = R(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.5e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.5e-16
+      A = G     : Invarianz-Rest 4.4e-16 -> invariant; Eigenwerte [-1.5000ix1, +1.5000ix1]
+         extremer Eigenwert -1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+         extremer Eigenwert +1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:3.1e-16, (x0-i xe)^k:1.0e+00
+   n=8, k=2 (dim 3):
+      A = J_B   : Invarianz-Rest 7.8e-16 -> invariant; Eigenwerte [-2.0000x1, +0.0000x1, +2.0000x1]
+         extremer Eigenwert -2.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:3.5e-16, (x0-xe)^k:6.7e-01, (x0+i xe)^k:6.0e-01, (x0-i xe)^k:6.0e-01
+         extremer Eigenwert +2.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.7e-01, (x0-xe)^k:3.3e-16, (x0+i xe)^k:6.0e-01, (x0-i xe)^k:6.0e-01
+      A = C*J_B : Invarianz-Rest 4.9e-01
+      A = L(e)  : Invarianz-Rest 4.9e-01
+      A = R(e)  : Invarianz-Rest 4.9e-01
+      A = G     : Invarianz-Rest 2.8e-01
+   n=8, k=3 (dim 4):
+      A = J_B   : Invarianz-Rest 1.8e-15 -> invariant; Eigenwerte [-3.0000x1, -1.0000x1, +1.0000x1, +3.0000x1]
+         extremer Eigenwert -3.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:3.2e-16, (x0-xe)^k:1.0e+00, (x0+i xe)^k:7.2e-01, (x0-i xe)^k:7.2e-01
+         extremer Eigenwert +3.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.0e+00, (x0-xe)^k:2.8e-16, (x0+i xe)^k:7.2e-01, (x0-i xe)^k:7.2e-01
+      A = C*J_B : Invarianz-Rest 6.0e-01
+      A = L(e)  : Invarianz-Rest 6.0e-01
+      A = R(e)  : Invarianz-Rest 6.0e-01
+      A = G     : Invarianz-Rest 6.0e-01
+
+----------------------------------------------------------------------------------------------------
+K2(b): Lie-Ableitung rho(A) auf S_k
+----------------------------------------------------------------------------------------------------
+   n=4, k=1 (dim 2):
+      A = J_B   : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000x1, +1.0000x1]
+         extremer Eigenwert -1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:2.2e-16, (x0-xe)^k:1.0e+00, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+         extremer Eigenwert +1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.0e+00, (x0-xe)^k:2.2e-16, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+      A = C*J_B : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+      A = L(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+      A = R(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+      A = G     : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.5000ix1, +1.5000ix1]
+         extremer Eigenwert -1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+         extremer Eigenwert +1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+   n=4, k=2 (dim 3):
+      A = J_B   : Invarianz-Rest 1.4e+00
+      A = C*J_B : Invarianz-Rest 7.9e-16 -> invariant; Eigenwerte [-2.0000ix1, +0.0000x1, +2.0000ix1]
+         extremer Eigenwert -2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:3.5e-16
+         extremer Eigenwert +2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:3.1e-16, (x0-i xe)^k:6.7e-01
+      A = L(e)  : Invarianz-Rest 7.9e-16 -> invariant; Eigenwerte [-2.0000ix1, -0.0000x1, +2.0000ix1]
+         extremer Eigenwert -2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:3.1e-16, (x0-i xe)^k:6.7e-01
+         extremer Eigenwert +2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:3.5e-16
+      A = R(e)  : Invarianz-Rest 7.7e-16 -> invariant; Eigenwerte [-2.0000ix1, +0.0000x1, +2.0000ix1]
+         extremer Eigenwert -2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:3.1e-16, (x0-i xe)^k:6.7e-01
+         extremer Eigenwert +2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:2.8e-16
+      A = G     : Invarianz-Rest 6.2e-16 -> invariant; Eigenwerte [-3.0000ix1, +0.0000x1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:2.8e-16
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:3.1e-16, (x0-i xe)^k:6.7e-01
+   n=4, k=3 (dim 4):
+      A = J_B   : Invarianz-Rest 1.2e+00
+      A = C*J_B : Invarianz-Rest 1.2e-15 -> invariant; Eigenwerte [-3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:2.7e-16
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.8e-16, (x0-i xe)^k:1.0e+00
+      A = L(e)  : Invarianz-Rest 1.2e-15 -> invariant; Eigenwerte [-3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.8e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:2.7e-16
+      A = R(e)  : Invarianz-Rest 1.3e-15 -> invariant; Eigenwerte [-3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:2.9e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.0e-16
+      A = G     : Invarianz-Rest 1.7e-15 -> invariant; Eigenwerte [-4.5000ix1, -1.5000ix1, +1.5000ix1, +4.5000ix1]
+         extremer Eigenwert -4.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:1.3e-16
+         extremer Eigenwert +4.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:2.6e-16, (x0-i xe)^k:1.0e+00
+   n=4, k=4 (dim 5):
+      A = J_B   : Invarianz-Rest 1.3e+00
+      A = C*J_B : Invarianz-Rest 1.9e-15 -> invariant; Eigenwerte [-4.0000ix1, -2.0000ix1, -0.0000x1, +2.0000ix1, +4.0000ix1]
+         extremer Eigenwert -4.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:9.1e-01, (x0-i xe)^k:2.0e-16
+         extremer Eigenwert +4.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:9.1e-16, (x0-i xe)^k:9.1e-01
+      A = L(e)  : Invarianz-Rest 1.9e-15 -> invariant; Eigenwerte [-4.0000ix1, -2.0000ix1, +0.0000x1, +2.0000ix1, +4.0000ix1]
+         extremer Eigenwert -4.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:9.1e-16, (x0-i xe)^k:9.1e-01
+         extremer Eigenwert +4.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:9.1e-01, (x0-i xe)^k:2.0e-16
+      A = R(e)  : Invarianz-Rest 1.8e-15 -> invariant; Eigenwerte [-4.0000ix1, -2.0000ix1, +0.0000x1, +2.0000ix1, +4.0000ix1]
+         extremer Eigenwert -4.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:1.0e-15, (x0-i xe)^k:9.1e-01
+         extremer Eigenwert +4.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:9.1e-01, (x0-i xe)^k:1.9e-16
+      A = G     : Invarianz-Rest 2.6e-15 -> invariant; Eigenwerte [-6.0000ix1, -3.0000ix1, +0.0000x1, +3.0000ix1, +6.0000ix1]
+         extremer Eigenwert -6.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:9.1e-01, (x0-i xe)^k:2.9e-16
+         extremer Eigenwert +6.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.4e-01, (x0-xe)^k:7.4e-01, (x0+i xe)^k:9.2e-16, (x0-i xe)^k:9.1e-01
+   n=4, k=5 (dim 6):
+      A = J_B   : Invarianz-Rest 8.5e-01
+      A = C*J_B : Invarianz-Rest 3.0e-15 -> invariant; Eigenwerte [-5.0000ix1, -3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1, +5.0000ix1]
+         extremer Eigenwert -5.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:4.6e-16
+         extremer Eigenwert +5.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:4.9e-16, (x0-i xe)^k:1.0e+00
+      A = L(e)  : Invarianz-Rest 3.0e-15 -> invariant; Eigenwerte [-5.0000ix1, -3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1, +5.0000ix1]
+         extremer Eigenwert -5.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:4.9e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +5.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:4.6e-16
+      A = R(e)  : Invarianz-Rest 1.5e-15 -> invariant; Eigenwerte [-5.0000ix1, -3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1, +5.0000ix1]
+         extremer Eigenwert -5.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:4.3e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +5.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:6.1e-16
+      A = G     : Invarianz-Rest 1.9e-15 -> invariant; Eigenwerte [-7.5000ix1, -4.5000ix1, -1.5000ix1, +1.5000ix1, +4.5000ix1, +7.5000ix1]
+         extremer Eigenwert -7.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:5.2e-16
+         extremer Eigenwert +7.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.6e-01, (x0-xe)^k:7.6e-01, (x0+i xe)^k:5.4e-16, (x0-i xe)^k:1.0e+00
+   n=8, k=1 (dim 2):
+      A = J_B   : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000x1, +1.0000x1]
+         extremer Eigenwert -1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:2.2e-16, (x0-xe)^k:1.0e+00, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+         extremer Eigenwert +1.0000 (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:1.0e+00, (x0-xe)^k:2.2e-16, (x0+i xe)^k:7.1e-01, (x0-i xe)^k:7.1e-01
+      A = C*J_B : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+      A = L(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+      A = R(e)  : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.0000ix1, +1.0000ix1]
+         extremer Eigenwert -1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +1.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+      A = G     : Invarianz-Rest 2.2e-16 -> invariant; Eigenwerte [-1.5000ix1, +1.5000ix1]
+         extremer Eigenwert -1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.1e-16
+         extremer Eigenwert +1.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.1e-01, (x0-xe)^k:7.1e-01, (x0+i xe)^k:1.6e-16, (x0-i xe)^k:1.0e+00
+   n=8, k=2 (dim 3):
+      A = J_B   : Invarianz-Rest 4.9e-01
+      A = C*J_B : Invarianz-Rest 7.8e-16 -> invariant; Eigenwerte [-2.0000ix1, +0.0000x1, +2.0000ix1]
+         extremer Eigenwert -2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:4.0e-16
+         extremer Eigenwert +2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:4.3e-16, (x0-i xe)^k:6.7e-01
+      A = L(e)  : Invarianz-Rest 7.8e-16 -> invariant; Eigenwerte [-2.0000ix1, -0.0000x1, +2.0000ix1]
+         extremer Eigenwert -2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:4.3e-16, (x0-i xe)^k:6.7e-01
+         extremer Eigenwert +2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:4.0e-16
+      A = R(e)  : Invarianz-Rest 5.5e-16 -> invariant; Eigenwerte [-2.0000ix1, +0.0000x1, +2.0000ix1]
+         extremer Eigenwert -2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:4.0e-16, (x0-i xe)^k:6.7e-01
+         extremer Eigenwert +2.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:3.9e-16
+      A = G     : Invarianz-Rest 9.2e-16 -> invariant; Eigenwerte [-3.0000ix1, -0.0000x1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:6.7e-01, (x0-i xe)^k:2.5e-16
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:6.0e-01, (x0-xe)^k:6.0e-01, (x0+i xe)^k:4.2e-16, (x0-i xe)^k:6.7e-01
+   n=8, k=3 (dim 4):
+      A = J_B   : Invarianz-Rest 6.0e-01
+      A = C*J_B : Invarianz-Rest 1.8e-15 -> invariant; Eigenwerte [-3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:2.7e-16
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:2.6e-16, (x0-i xe)^k:1.0e+00
+      A = L(e)  : Invarianz-Rest 1.8e-15 -> invariant; Eigenwerte [-3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:2.6e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:2.7e-16
+      A = R(e)  : Invarianz-Rest 2.1e-15 -> invariant; Eigenwerte [-3.0000ix1, -1.0000ix1, +1.0000ix1, +3.0000ix1]
+         extremer Eigenwert -3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:2.7e-16, (x0-i xe)^k:1.0e+00
+         extremer Eigenwert +3.0000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:2.3e-16
+      A = G     : Invarianz-Rest 3.0e-15 -> invariant; Eigenwerte [-4.5000ix1, -1.5000ix1, +1.5000ix1, +4.5000ix1]
+         extremer Eigenwert -4.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:1.0e+00, (x0-i xe)^k:3.2e-16
+         extremer Eigenwert +4.5000i (Eigenraum-Dim 1): Rang der Kern-Einschraenkung 1; relativer Rest gegen (x0+xe)^k:7.2e-01, (x0-xe)^k:7.2e-01, (x0+i xe)^k:3.9e-16, (x0-i xe)^k:1.0e+00
+
+----------------------------------------------------------------------------------------------------
+K2(b) Zusatz: gemeinsame Eigenwerte von G und L(e) auf S_k (Verhaeltnis G/L(e))
+----------------------------------------------------------------------------------------------------
+   n=4, k=1: ||[Q_L, Q_G]|| = 1.1e-16; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-1.000, +1.500, -1.000, -1.5000, 1e-16); (+1.000, -1.500, +1.000, -1.5000, 3e-16)
+   n=4, k=2: ||[Q_L, Q_G]|| = 6.2e-16; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-2.000, +3.000, -2.000, -1.5000, 5e-16); (-0.000, -0.000, -0.000, nan, 3e-16); (+2.000, -3.000, +2.000, -1.5000, 1e-15)
+   n=4, k=3: ||[Q_L, Q_G]|| = 2.0e-15; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-3.000, +4.500, -3.000, -1.5000, 4e-15); (-1.000, +1.500, -1.000, -1.5000, 2e-15); (+1.000, -1.500, +1.000, -1.5000, 3e-15); (+3.000, -4.500, +3.000, -1.5000, 3e-15)
+   n=4, k=4: ||[Q_L, Q_G]|| = 2.6e-15; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-4.000, +6.000, -4.000, -1.5000, 2e-15); (-2.000, +3.000, -2.000, -1.5000, 3e-15); (+0.000, -0.000, +0.000, nan, 2e-15); (+2.000, -3.000, +2.000, -1.5000, 2e-15); (+4.000, -6.000, +4.000, -1.5000, 3e-15)
+   n=4, k=5: ||[Q_L, Q_G]|| = 5.6e-15; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-5.000, +7.500, -5.000, -1.5000, 6e-15); (-3.000, +4.500, -3.000, -1.5000, 5e-15); (-1.000, +1.500, -1.000, -1.5000, 8e-15); (+1.000, -1.500, +1.000, -1.5000, 4e-15); (+3.000, -4.500, +3.000, -1.5000, 2e-14); (+5.000, -7.500, +5.000, -1.5000, 6e-15)
+   n=8, k=1: ||[Q_L, Q_G]|| = 1.1e-16; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-1.000, +1.500, -1.000, -1.5000, 1e-16); (+1.000, -1.500, +1.000, -1.5000, 3e-16)
+   n=8, k=2: ||[Q_L, Q_G]|| = 1.0e-15; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-2.000, +3.000, -2.000, -1.5000, 2e-15); (+0.000, -0.000, +0.000, nan, 1e-15); (+2.000, -3.000, +2.000, -1.5000, 2e-15)
+   n=8, k=3: ||[Q_L, Q_G]|| = 5.2e-15; (Im lam_L, Im lam_G, Im lam_R, G/L, max Eigen-Rest): (-3.000, +4.500, -3.000, -1.5000, 7e-15); (-1.000, +1.500, -1.000, -1.5000, 4e-15); (+1.000, -1.500, +1.000, -1.5000, 3e-15); (+3.000, -4.500, +3.000, -1.5000, 5e-15)
+
+----------------------------------------------------------------------------------------------------
+K2(c): Fluesse auf W_k und S_k (Rest = max|Bild - Projektion auf Raum|, dim(Raum ∩ Bild))
+----------------------------------------------------------------------------------------------------
+   n=4, k=1, s=0.3:
+      f o e^{sG} auf W_k: Rest 1.7e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sG} auf S_k: Rest 1.2e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf W_k: Rest 3.3e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf S_k: Rest 2.2e-16; dim(Raum ∩ Bild) = 2 von 2   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=4, k=1, s=1.0:
+      f o e^{sG} auf W_k: Rest 2.2e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sG} auf S_k: Rest 1.1e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf W_k: Rest 4.4e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf S_k: Rest 2.5e-16; dim(Raum ∩ Bild) = 2 von 2   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+   n=4, k=2, s=0.3:
+      f o e^{sG} auf W_k: Rest 2.1e-01; dim(Raum ∩ Bild) = 1 von 3
+      f o e^{sG} auf S_k: Rest 2.8e-16; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf W_k: Rest 4.5e-16; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf S_k: Rest 4.5e-01; dim(Raum ∩ Bild) = 1 von 3   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=4, k=2, s=1.0:
+      f o e^{sG} auf W_k: Rest 5.9e-01; dim(Raum ∩ Bild) = 1 von 3
+      f o e^{sG} auf S_k: Rest 4.2e-16; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf W_k: Rest 1.3e-15; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf S_k: Rest 2.5e+00; dim(Raum ∩ Bild) = 1 von 3   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+   n=4, k=3, s=0.3:
+      f o e^{sG} auf W_k: Rest 1.9e-01; dim(Raum ∩ Bild) = 0 von 4
+      f o e^{sG} auf S_k: Rest 4.5e-16; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf W_k: Rest 7.1e-16; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf S_k: Rest 4.2e-01; dim(Raum ∩ Bild) = 0 von 4   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=4, k=3, s=1.0:
+      f o e^{sG} auf W_k: Rest 5.2e-01; dim(Raum ∩ Bild) = 0 von 4
+      f o e^{sG} auf S_k: Rest 4.5e-16; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf W_k: Rest 5.0e-15; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf S_k: Rest 3.7e+00; dim(Raum ∩ Bild) = 0 von 4   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+   n=4, k=4, s=0.3:
+      f o e^{sG} auf W_k: Rest 1.4e-01; dim(Raum ∩ Bild) = 0 von 5
+      f o e^{sG} auf S_k: Rest 5.7e-16; dim(Raum ∩ Bild) = 5 von 5
+      f o e^{sJ_B} auf W_k: Rest 8.5e-16; dim(Raum ∩ Bild) = 5 von 5
+      f o e^{sJ_B} auf S_k: Rest 6.3e-01; dim(Raum ∩ Bild) = 0 von 5   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=4, k=4, s=1.0:
+      f o e^{sG} auf W_k: Rest 5.4e-01; dim(Raum ∩ Bild) = 0 von 5
+      f o e^{sG} auf S_k: Rest 1.0e-15; dim(Raum ∩ Bild) = 5 von 5
+      f o e^{sJ_B} auf W_k: Rest 1.8e-14; dim(Raum ∩ Bild) = 5 von 5
+      f o e^{sJ_B} auf S_k: Rest 1.4e+01; dim(Raum ∩ Bild) = 0 von 5   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+   n=4, k=5, s=0.3:
+      f o e^{sG} auf W_k: Rest 1.0e-01; dim(Raum ∩ Bild) = 0 von 6
+      f o e^{sG} auf S_k: Rest 4.8e-16; dim(Raum ∩ Bild) = 6 von 6
+      f o e^{sJ_B} auf W_k: Rest 6.9e-16; dim(Raum ∩ Bild) = 6 von 6
+      f o e^{sJ_B} auf S_k: Rest 4.3e-01; dim(Raum ∩ Bild) = 0 von 6   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=4, k=5, s=1.0:
+      f o e^{sG} auf W_k: Rest 3.5e-01; dim(Raum ∩ Bild) = 0 von 6
+      f o e^{sG} auf S_k: Rest 1.3e-15; dim(Raum ∩ Bild) = 6 von 6
+      f o e^{sJ_B} auf W_k: Rest 2.6e-14; dim(Raum ∩ Bild) = 6 von 6
+      f o e^{sJ_B} auf S_k: Rest 1.9e+01; dim(Raum ∩ Bild) = 0 von 6   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+   n=8, k=1, s=0.3:
+      f o e^{sG} auf W_k: Rest 1.7e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sG} auf S_k: Rest 1.2e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf W_k: Rest 3.3e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf S_k: Rest 2.2e-16; dim(Raum ∩ Bild) = 2 von 2   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=8, k=1, s=1.0:
+      f o e^{sG} auf W_k: Rest 2.2e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sG} auf S_k: Rest 1.1e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf W_k: Rest 4.4e-16; dim(Raum ∩ Bild) = 2 von 2
+      f o e^{sJ_B} auf S_k: Rest 2.5e-16; dim(Raum ∩ Bild) = 2 von 2   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+   n=8, k=2, s=0.3:
+      f o e^{sG} auf W_k: Rest 8.0e-02; dim(Raum ∩ Bild) = 1 von 3
+      f o e^{sG} auf S_k: Rest 4.2e-16; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf W_k: Rest 8.9e-16; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf S_k: Rest 1.6e-01; dim(Raum ∩ Bild) = 1 von 3   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=8, k=2, s=1.0:
+      f o e^{sG} auf W_k: Rest 2.1e-01; dim(Raum ∩ Bild) = 1 von 3
+      f o e^{sG} auf S_k: Rest 4.4e-16; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf W_k: Rest 1.9e-15; dim(Raum ∩ Bild) = 3 von 3
+      f o e^{sJ_B} auf S_k: Rest 8.9e-01; dim(Raum ∩ Bild) = 1 von 3   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+   n=8, k=3, s=0.3:
+      f o e^{sG} auf W_k: Rest 1.6e-01; dim(Raum ∩ Bild) = 0 von 4
+      f o e^{sG} auf S_k: Rest 7.1e-16; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf W_k: Rest 7.1e-16; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf S_k: Rest 2.4e-01; dim(Raum ∩ Bild) = 0 von 4   [e^{sJ_B} = cosh + sinh J_B: Rest 0.0e+00]
+   n=8, k=3, s=1.0:
+      f o e^{sG} auf W_k: Rest 2.5e-01; dim(Raum ∩ Bild) = 0 von 4
+      f o e^{sG} auf S_k: Rest 7.0e-16; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf W_k: Rest 8.1e-15; dim(Raum ∩ Bild) = 4 von 4
+      f o e^{sJ_B} auf S_k: Rest 2.5e+00; dim(Raum ∩ Bild) = 0 von 4   [e^{sJ_B} = cosh + sinh J_B: Rest 1.6e-15]
+
+====================================================================================================
+K3(a): Schub-Fluss e^{s rho(S)} auf Sym^k der Kern-Ebene (exakt)
+====================================================================================================
+  k=1: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-1', '1']; max Rest -1 (-1 = alle 0); Rate<0: 1, Rate=0: 0, Rate>0: 1;  ceil(k/2) = 1, floor(k/2)+1 = 1
+  k=2: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-2', '0', '2']; max Rest -1 (-1 = alle 0); Rate<0: 1, Rate=0: 1, Rate>0: 1;  ceil(k/2) = 1, floor(k/2)+1 = 2
+  k=3: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-3', '-1', '1', '3']; max Rest -1 (-1 = alle 0); Rate<0: 2, Rate=0: 0, Rate>0: 2;  ceil(k/2) = 2, floor(k/2)+1 = 2
+  k=4: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-4', '-2', '0', '2', '4']; max Rest -1 (-1 = alle 0); Rate<0: 2, Rate=0: 1, Rate>0: 2;  ceil(k/2) = 2, floor(k/2)+1 = 3
+  k=5: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-5', '-3', '-1', '1', '3', '5']; max Rest -1 (-1 = alle 0); Rate<0: 3, Rate=0: 0, Rate>0: 3;  ceil(k/2) = 3, floor(k/2)+1 = 3
+  k=6: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-6', '-4', '-2', '0', '2', '4', '6']; max Rest -1 (-1 = alle 0); Rate<0: 3, Rate=0: 1, Rate>0: 3;  ceil(k/2) = 3, floor(k/2)+1 = 4
+  k=7: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-7', '-5', '-3', '-1', '1', '3', '5', '7']; max Rest -1 (-1 = alle 0); Rate<0: 4, Rate=0: 0, Rate>0: 4;  ceil(k/2) = 4, floor(k/2)+1 = 4
+  k=8: Eigenzustaende (x0+xe)^(k-m)(x0-xe)^m, m=0..k: Raten ['-8', '-6', '-4', '-2', '0', '2', '4', '6', '8']; max Rest -1 (-1 = alle 0); Rate<0: 4, Rate=0: 1, Rate>0: 4;  ceil(k/2) = 4, floor(k/2)+1 = 5
+  Frame-Zustaende l_t^k = (x0 + t xe)^k, t in C u {oo} (l_oo = xe^k): Eigenzustaende von rho_k(S)?  (ggT der 2x2-Minoren von (l^k, rho(S) l^k) in t)
+   k=1: ggT = (tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '1'), ('1', '-1')] ; davon Rate<0: ['1']
+   k=2: ggT = 2*(tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '2'), ('1', '-2')] ; davon Rate<0: ['1']
+   k=3: ggT = 3*(tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '3'), ('1', '-3')] ; davon Rate<0: ['1']
+   k=4: ggT = 4*(tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '4'), ('1', '-4')] ; davon Rate<0: ['1']
+   k=5: ggT = 5*(tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '5'), ('1', '-5')] ; davon Rate<0: ['1']
+   k=6: ggT = 6*(tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '6'), ('1', '-6')] ; davon Rate<0: ['1']
+   k=7: ggT = 7*(tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '7'), ('1', '-7')] ; davon Rate<0: ['1']
+   k=8: ggT = 8*(tt - 1)*(tt + 1); Eigenzustaende unter den Frame-Zustaenden: [('-1', '8'), ('1', '-8')] ; davon Rate<0: ['1']
+  Tower: J_B-Fluss auf W_k und S_k: Zahl der Eigenwerte mit Re<0 / =0 / >0 (aus K2; mit Vielfachheit):
+   n=4, k=1, S_k: <0: 1, =0: 0, >0: 1; Eigenwerte [-1.0000x1, +1.0000x1]
+   n=4, k=1, W_k: <0: 1, =0: 0, >0: 1; Eigenwerte [-1.0000x1, +1.0000x1]
+   n=4, k=2, W_k: <0: 1, =0: 1, >0: 1; Eigenwerte [-2.0000x1, -0.0000x1, +2.0000x1]
+   n=4, k=3, W_k: <0: 2, =0: 0, >0: 2; Eigenwerte [-3.0000x1, -1.0000x1, +1.0000x1, +3.0000x1]
+   n=4, k=4, W_k: <0: 2, =0: 1, >0: 2; Eigenwerte [-4.0000x1, -2.0000x1, +0.0000x1, +2.0000x1, +4.0000x1]
+   n=4, k=5, W_k: <0: 3, =0: 0, >0: 3; Eigenwerte [-5.0000x1, -3.0000x1, -1.0000x1, +1.0000x1, +3.0000x1, +5.0000x1]
+   n=8, k=1, S_k: <0: 1, =0: 0, >0: 1; Eigenwerte [-1.0000x1, +1.0000x1]
+   n=8, k=1, W_k: <0: 1, =0: 0, >0: 1; Eigenwerte [-1.0000x1, +1.0000x1]
+   n=8, k=2, W_k: <0: 1, =0: 1, >0: 1; Eigenwerte [-2.0000x1, +0.0000x1, +2.0000x1]
+   n=8, k=3, W_k: <0: 2, =0: 0, >0: 2; Eigenwerte [-3.0000x1, -1.0000x1, +1.0000x1, +3.0000x1]
+   n=4, k=2, S_k: J_B-Fluss erhaelt den Raum NICHT (siehe K2)
+   n=4, k=3, S_k: J_B-Fluss erhaelt den Raum NICHT (siehe K2)
+   n=4, k=4, S_k: J_B-Fluss erhaelt den Raum NICHT (siehe K2)
+   n=4, k=5, S_k: J_B-Fluss erhaelt den Raum NICHT (siehe K2)
+   n=8, k=2, S_k: J_B-Fluss erhaelt den Raum NICHT (siehe K2)
+   n=8, k=3, S_k: J_B-Fluss erhaelt den Raum NICHT (siehe K2)
+
+====================================================================================================
+K3(b): kappa auf dem Schub
+====================================================================================================
+  kappa S kappa^-1 = [[0, -1], [-1, 0]] = c*S mit c = -1 ; kappa Rot kappa^-1 = [[0, 1], [-1, 0]] = c*Rot mit c = -1
+  k=1: abklingend unter S: (x0+xe)^k, Rate -1 (unter -S: 1); kappa-Bild = x0 - xe: Rate unter S = 1, unter -S = -1
+  k=2: abklingend unter S: (x0+xe)^k, Rate -2 (unter -S: 2); kappa-Bild = (x0 - xe)**2: Rate unter S = 2, unter -S = -2
+  k=3: abklingend unter S: (x0+xe)^k, Rate -3 (unter -S: 3); kappa-Bild = (x0 - xe)**3: Rate unter S = 3, unter -S = -3
+  k=4: abklingend unter S: (x0+xe)^k, Rate -4 (unter -S: 4); kappa-Bild = (x0 - xe)**4: Rate unter S = 4, unter -S = -4
+  k=5: abklingend unter S: (x0+xe)^k, Rate -5 (unter -S: 5); kappa-Bild = (x0 - xe)**5: Rate unter S = 5, unter -S = -5
+  k=6: abklingend unter S: (x0+xe)^k, Rate -6 (unter -S: 6); kappa-Bild = (x0 - xe)**6: Rate unter S = 6, unter -S = -6
+  k=7: abklingend unter S: (x0+xe)^k, Rate -7 (unter -S: 7); kappa-Bild = (x0 - xe)**7: Rate unter S = 7, unter -S = -7
+  k=8: abklingend unter S: (x0+xe)^k, Rate -8 (unter -S: 8); kappa-Bild = (x0 - xe)**8: Rate unter S = 8, unter -S = -8
+  => unter -S ist (x0-xe)^k abklingend (Rate -k); unter S ist es (x0+xe)^k. Je Seite (S bzw. -S) ein abklingender Frame-Zustand.
+
+====================================================================================================
+K3(c): Zaehlsumme beta
+====================================================================================================
+  Kontrolle Casimir rho(j)^2 + rho(S)^2 - rho(Rot)^2 = k(k+2)*1 fuer k=1..8: [True, True, True, True, True, True, True, True]
+  N = 2 (Frame-Zustand: ein abklingender je Seite, zwei Seiten): N(1..10) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]: x = 0.2745803397, gamma_L = 1.8646998, beta = 0.5494056, im Fenster (0.549074, 0.549784): ja
+  N(k) = 2 * (Zahl Rate<0)  = 2*ceil(k/2): N(1..10) = [2, 2, 4, 4, 6, 6, 8, 8, 10, 10]: x = 0.2404065244, gamma_L = 2.0564520, beta = 0.5879171, im Fenster (0.549074, 0.549784): nein
+  N(k) = 2 * (Zahl Rate<=0) = 2*(floor(k/2)+1): N(1..10) = [2, 4, 4, 6, 6, 8, 8, 10, 10, 12]: x = 0.2120708748, gamma_L = 2.2373816, beta = 0.6182368, im Fenster (0.549074, 0.549784): nein
+  ohne Faktor 2: ceil(k/2) (Rate<0, eine Seite): N(1..10) = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]: x = 0.3451249173, gamma_L = 1.5348095, beta = 0.4593322, im Fenster (0.549074, 0.549784): nein
+  ohne Faktor 2: floor(k/2)+1 (Rate<=0, eine Seite): N(1..10) = [1, 2, 2, 3, 3, 4, 4, 5, 5, 6]: x = 0.3105255845, gamma_L = 1.6872160, beta = 0.5057028, im Fenster (0.549074, 0.549784): nein
+  N(k) = k+1 (alle Zustaende): N(1..10) = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: x = 0.2250783130, gamma_L = 2.1515010, beta = 0.6044682, im Fenster (0.549074, 0.549784): nein
+
+====================================================================================================
+K4(a): H375 gegen Eigenwert-Betraege von G im Turm
+====================================================================================================
+  Zitat Ergebnis_H375.md Z. 6-8: 'Am Antikink sind genau die zwei Kernmoden gebunden (Abklingrate 3/2·mu), am Kink genau die 14 Richtungsmoden (Rate 1/2·mu)... Ratenverhaeltnis 3 : 1';
+  Z. 17: 'G gibt 3/2 / -1/2' (Gamma_8 G auf Kern/Richtungen); Z. 18: 'psi = cosh(x_8)^(mu*lambda) v ... Normierbar: Kink 14 (Richtungen), Antikink 2 (Kern)'.
+  n=4: |Eigenwerte G| Kern-Block = [1.5] ; Richtungs-Block = [0.5]; Verhaeltnis 3.000000; Kopplung Kern-Richtungen max|G| = 0.0e+00
+  n=8: |Eigenwerte G| Kern-Block = [1.5] ; Richtungs-Block = [0.5]; Verhaeltnis 3.000000; Kopplung Kern-Richtungen max|G| = 0.0e+00
+  Eigenwert-Betraege aus dem Turm (K2): max |Eigenwert| von G auf S_k, von L(e) auf S_k, von J_B auf W_k, jeweils je k:
+   n=4, k=1: max|G| auf S_k = 1.5000 (= 3k/2 = 1.5); max|L(e)| auf S_k = 1.0000; max|J_B| auf W_k = 1.0000; Verhaeltnis G/J_B(W) = 1.5000
+   n=4, k=2: max|G| auf S_k = 3.0000 (= 3k/2 = 3.0); max|L(e)| auf S_k = 2.0000; max|J_B| auf W_k = 2.0000; Verhaeltnis G/J_B(W) = 1.5000
+   n=4, k=3: max|G| auf S_k = 4.5000 (= 3k/2 = 4.5); max|L(e)| auf S_k = 3.0000; max|J_B| auf W_k = 3.0000; Verhaeltnis G/J_B(W) = 1.5000
+   n=4, k=4: max|G| auf S_k = 6.0000 (= 3k/2 = 6.0); max|L(e)| auf S_k = 4.0000; max|J_B| auf W_k = 4.0000; Verhaeltnis G/J_B(W) = 1.5000
+   n=4, k=5: max|G| auf S_k = 7.5000 (= 3k/2 = 7.5); max|L(e)| auf S_k = 5.0000; max|J_B| auf W_k = 5.0000; Verhaeltnis G/J_B(W) = 1.5000
+   n=8, k=1: max|G| auf S_k = 1.5000 (= 3k/2 = 1.5); max|L(e)| auf S_k = 1.0000; max|J_B| auf W_k = 1.0000; Verhaeltnis G/J_B(W) = 1.5000
+   n=8, k=2: max|G| auf S_k = 3.0000 (= 3k/2 = 3.0); max|L(e)| auf S_k = 2.0000; max|J_B| auf W_k = 2.0000; Verhaeltnis G/J_B(W) = 1.5000
+   n=8, k=3: max|G| auf S_k = 4.5000 (= 3k/2 = 4.5); max|L(e)| auf S_k = 3.0000; max|J_B| auf W_k = 3.0000; Verhaeltnis G/J_B(W) = 1.5000
+  G auf dem Kern: |c_G| = 3/2 (K1); Schub-Rate auf Grad 1 ohne G: 1 (rho_1(S) = -+1); e^{tG} -> (V, t -> it) -> exp(-c_G t S) mit Rate |c_G| = 3/2 auf (x0 +- xe); Richtungen: |G| = 1/2 (Turm oben).
+
+====================================================================================================
+K4(b): Schub-Raten -+k gegen Tiefen-Exponenten innen k + w, aussen -(k + 2 - w)
+====================================================================================================
+  innen: k + w = +k: w = [0]
+  innen: k + w = -k: w = [-2*k]
+  aussen: -(k + 2 - w) = -k: w = [2]
+  aussen: -(k + 2 - w) = +k: w = [2*k + 2]
+  Flaeche^2 = (j+1/2)^2 - ((1-w)/2)^2, j = k/2:  Flaeche^2 - j(j+1) = -w*(w - 2)/4 (= w(2-w)/4)
+   w=0 (innen = +k): Flaeche^2 = k*(k + 2)/4; Casimir j(j+1) = k*(k + 2)/4; Differenz = 0
+   w=2 (aussen = -k): Flaeche^2 = k*(k + 2)/4; Casimir j(j+1) = k*(k + 2)/4; Differenz = 0
+   w=1: Flaeche^2 = (k + 1)**2/4; Casimir j(j+1) = k*(k + 2)/4; Differenz = 1/4
+   w=-2k (innen = -k): Flaeche^2 = -k*(3*k + 2)/4; Casimir j(j+1) = k*(k + 2)/4; Differenz = -k*(k + 1)
+   w=2k+2 (aussen = +k): Flaeche^2 = -k*(3*k + 2)/4; Casimir j(j+1) = k*(k + 2)/4; Differenz = -k*(k + 1)
+  Zusatz H480-Exponenten fuer w=0: innen k, aussen -(k+2)  (Schub-Raten -k/+k nur fuer die innen-Seite; die aussen-Rate -(k+2) ist nicht +-k);
+  w=2: innen k+2, aussen -k;  w=1: innen k+1, aussen -(k+1): Raten +-(k+1) (Zylinderfrequenz H370), also nicht +-k.
+   w=0: innen k, aussen -k - 2; Differenz innen+aussen = -2; Flaeche^2 = k*(k + 2)/4
+   w=1: innen k + 1, aussen -k - 1; Differenz innen+aussen = 0; Flaeche^2 = (k + 1)**2/4
+   w=2: innen k + 2, aussen -k; Differenz innen+aussen = 2; Flaeche^2 = k*(k + 2)/4
+
+====================================================================================================
+K5: Kontrolle
+====================================================================================================
+  N = 2: beta = 0.5494056; |beta - 0.5494056| = 4.10e-08; < 1e-6: True
+  N = 2j+1 = k+1: beta = 0.6044682; |beta - 0.6044682| = 2.57e-08; < 1e-6: True
+
+Laufzeit 4.4 s
+Ende k716.
