@@ -1,7 +1,7 @@
 # Ergebnis H450 (k680): Folgt das Bit B1 (Ebene) aus Z5 (Wörterbuch H263)?
 
-**Datum:** 2026-12-05. **Vorab:** `Vorab_H450.md` (Commit f7eba153, unverändert). **Urteilsvorschlag nach der Regel der Vorab-Notiz: trägt teilweise**
-(K1–K4 erfüllt, K5 nicht). Das endgültige Urteil schreibt der Autor. Python (k680) und Wolfram (k680b) stimmen.
+**Datum:** 2026-12-05. **Vorab:** `Vorab_H450.md` (Commit f7eba153, unverändert). **Urteil nach der Regel der Vorab-Notiz: trägt teilweise**
+(K1–K4 erfüllt, K5 nicht). Ob B1 gestrichen wird, entscheidet der Autor (siehe „Urteil“ unten). Python (k680) und Wolfram (k680b) stimmen.
 
 ## Befund (mit Zahlen)
 - **Konvention (Vorprüfung):** Die Basis e₁, e₂ der k471/k475-Maschinerie ist die Basis E₁, E₂ von k525 (Rest 4·10⁻¹⁶), K₁ = j₀₂, K₂/√2 = E₁; Winkel a mit
@@ -59,12 +59,23 @@ Anteils-Lesart (λ = ⅔, H261/H379), Z5 nur a₀ = 30° (H263, „Kante gegenü
 - Die Hälfte der Zuordnungen (6 von 12) hat den Umlauf als triviale Darstellung. Das ändert K1 und K3 nicht.
 - Der k525-Schalter `plane=False` (a = 0 exakt) ist kein Wert einer S₃-äquivarianten Kopplung; Z02/Z06 liegen bei ∓x/2.
 
-## Seed-Liste (Vorschlag, Urteil beim Autor)
-**Zahl gleich** (7 Zahlen, 1 Bit, 9 Setzungen nach der Streichung von B2 am 05.12.2026): kein Eintrag fällt weg, B1 wird durch die benannte Lesart ersetzt
-(„Kopplung der Störung an Δo = o_Vakuum − o_Baum in der S₃-äquivarianten Kopplung, Kopien-Freiheitsgrad H258, Versatz- statt Kraft-Lesart“); Umbenennen zählt nach der Regel nicht.
-Die Aussage „Ebene ist von (θ₁₂, θ₁₃) verlangt (ohne Ebene 2,48 σ)“ bleibt richtig und wird zu: „Ebene folgt aus der äquivarianten Δo-Kopplung unter Z5; ‚Ebene aus‘ ist unter ihr
-nicht realisierbar (nächste Z02/Z06: 2,37σ/2,56σ)“. Würde der Autor die Δo-Lesart als Folge von S3 (Baum + Versatz) werten, wäre das Urteil „trägt“ und B1 entfiele
-(7 Zahlen, 0 Bits, 9 Setzungen); das tut diese Notiz nicht, weil Kraft- und Versatz-Lesart verschiedene Lagen geben (H261) und der Baum-Abzug in H258 als Hypothese eingeführt wurde.
+## Urteil
+
+**Trägt teilweise** (Regel der Vorab-Notiz: K1–K4 erfüllt, K5 nicht). Teilweise nicht blind: K1–K3 standen über Schur bzw. H258/H263 vorab fest.
+
+**Nachträglich (nach der Rechnung gesehen, nicht Teil der Kriterien):** K5 betrifft den *Wert* von Z5, nicht die Ebene. Alle Kopien-Kopplungen des Bestands
+liegen in der Ebene und weit weg von a ≡ 0: Versatz Z01 −31,13°, Kraft Z01 −32,27°, Knotenkopie −30° (Tabelle in Ergebnis H261), ganzes o +57,73° (H258, C5).
+„Ebene aus“ (P ∥ K₂, a = 0 exakt) gibt keine der 12 äquivarianten Kopplungen; am nächsten liegen Z02/Z06 mit a = ∓x/2 (θ₁₂ ≈ +2,4σ). Die Ebene folgt also aus
+„Störung = S₃-äquivariante Kopplung der Kopien“ (H258, Voraussetzung des Wörterbuchs in Z5) allein; die offene Lesart Versatz gegen Kraft (H261) entscheidet nur
+die Lage innerhalb der Ebene (Unterschied 1,1°) und gehört zu Z5. „Ebene aus“ verlangt, die Kopien-Kopplung aufzugeben und stattdessen K₂ aus der
+Massenerhaltung erster Ordnung (H206) zu setzen, ein anderes Prinzip, das mit Z5 nicht zusammengeht. B1 ist damit eine Doppelzählung zu Z5; eine neue
+Herleitung ist das nicht.
+
+## Seed-Liste
+**Zahl gleich** (7 Zahlen, 1 Bit, 9 Setzungen): nach der Regel fällt ein Eintrag nur bei „trägt“ oder durch Entscheidung des Autors. B1 bekommt den Vermerk:
+„H450: Ebene = S₃-Dublett von G_anti; jede äquivariante Kopien-Kopplung (Versatz, Kraft, Knotenkopie, ganzes o) liegt in ihr, keine bei a ≡ 0; ‚Ebene aus‘
+braucht K₂ aus H206 statt der Kopien-Kopplung und ist mit Z5 unverträglich; B1 ist Doppelzählung zu Z5.“ Streicht der Autor B1 als Doppelzählung, steht die Liste
+bei 7 Zahlen, 0 Bits, 9 Setzungen; die Lesart Versatz gegen Kraft (H261) bleibt dann als offener Vermerk bei Z5 (sie verschiebt die Lage um 1,1°, nicht die Ebene).
 
 ## Werkzeuge und Grenzen
 Python (k680, importiert k475 und k525), Wolfram exakt (k680b; Auswertung über den MCP-Evaluator, `wolframscript` fehlt im Container). Qiskit und HDL nicht einschlägig.
