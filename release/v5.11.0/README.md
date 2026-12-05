@@ -1,6 +1,6 @@
 # Quantum Sphaera Companion v5.11.0
 
-Status (5 December 2026): **DOIs reserved** with the author's approval (decision card "Reservieren und veröffentlichen"); upload and publication follow with the same approval. Companion v5.11.0 10.5281/zenodo.24867351, German preprint 0.10.0 10.5281/zenodo.24867366, "One Object, Three Frames" 1.7.0 10.5281/zenodo.24867378, QAM paper 1.4.0 10.5281/zenodo.24867382. From now on `deposition_id` only.
+Status (5 December 2026): **published** with the author's approval (decision card "Reservieren und veröffentlichen"; DOIs reserved, uploaded and published the same day, preview of the published record checked). Companion v5.11.0 10.5281/zenodo.24867351, German preprint 0.10.0 10.5281/zenodo.24867366, "One Object, Three Frames" 1.7.0 10.5281/zenodo.24867378, QAM paper 1.4.0 10.5281/zenodo.24867382. Only `deposition_id` is used for these records. This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
 
 - Target version: v5.11.0 (full Companion only, as from v5.7.0).
 - Version DOI: https://doi.org/10.5281/zenodo.24867351 (deposition 24867351, reserved 5 December 2026 as new version of 24830837).
@@ -52,3 +52,5 @@ This minor version changes content, not the status of the open physical question
 2. DOI stamping (`qam/editions/v5_release.json`, metadata, `.zenodo.json`, `CITATION.cff`, `working-preamble.tex`, `DOI_ROLES` in `tools/qs.py`, register `register_v5_11_0.json` with new frozen hash, `AGENTS.md`, preprint and papers), mutual `related_identifiers`, rebuild, `tools/qs.py doi`.
 3. Candidate build (check `python -m qam.tools.build_v5_documents` for overfull boxes first), upload with `replace_files=true` and `default_preview` set to the full PDF; check of the draft, its file list (no LLM files) and its preview.
 4. Publication; afterwards tags and GitHub releases (remote control thread on the author's computer) and the preview check.
+
+**Veröffentlicht am 5.12.2026 mit der Freigabe des Autors** (Entscheidungskarte „Reservieren und veröffentlichen“): Version-DOI Companion 10.5281/zenodo.24867351, Preprint 0.10.0 10.5281/zenodo.24867366, OOTF 1.7.0 10.5281/zenodo.24867378, QAM-Paper 1.4.0 10.5281/zenodo.24867382. Upload und Veröffentlichung mit den Workflows `zenodo-v5-candidate.yml` (Läufe 47542323353 Upload, 47542604320 Veröffentlichung, gepaarter Lauf 47542108000), `zenodo_release.yml` (47542390171, 47542606705) und `paper-release.yml` (Upload 47542461347/47542463672, Veröffentlichung 47542608774/47542611053); Vorschau des veröffentlichten Records geprüft (Standardvorschau korrekt). Paketquellstand Companion b8a4127599d11ddf142acd8b50b80b905213e3a3 (Merge von PR #754).

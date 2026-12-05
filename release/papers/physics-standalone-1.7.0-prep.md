@@ -59,3 +59,5 @@ Vollmodell ist unter S6, S8, B4 hergeleitet, aber rückwärts geprüft und nicht
 3. `build --final`, Payload committen, `check --final`.
 4. **Upload**, Vorschau prüfen; **Veröffentlichen** zusammen mit oder nach Companion v5.11.0.
 5. Release-Notiz, Tag `physics-paper-v1.7.0`, Wiki „Versionen und Quellen“, `AGENTS.md`, Übergabe, Register #17.
+
+**Veröffentlicht am 5.12.2026** (Freigabe des Autors, Vorschau des veröffentlichten Records geprüft): Version-DOI 10.5281/zenodo.24867378.

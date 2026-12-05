@@ -45,3 +45,5 @@ der Artikel gibt sie verkürzt wieder, der Companion ist maßgeblich. Kein offen
 
 1. Erledigt: Merge der Vorbereitung (PR #753) und Reservierung der vier DOIs (5.12.2026); DOIs, Pins, Titelseite und PDF sind eingetragen.
 2. Upload (Deposition 24867366, nur `deposition_id`), Prüfung des Entwurfs und der Vorschau, Veröffentlichung mit Freigabe des Autors, Vorschau erneut prüfen.
+
+**Veröffentlicht am 5.12.2026** (Freigabe des Autors, Vorschau des veröffentlichten Records geprüft): Version-DOI 10.5281/zenodo.24867366.
