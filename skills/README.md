@@ -21,6 +21,7 @@ Jede Methode liegt als lesbare Datei `SKILL.md` vor. Wähle die Methode passend 
 | Orientierungen und Vorzeichen bis zur Messgröße verfolgen | [Händigkeit und Vorzeichen](orientation-sign-audit/SKILL.md) |
 | Schaltkreise, Messstatistik und ihre klassische Auswertung prüfen | [Quantenprotokolle](quantum-protocol-verification/SKILL.md) |
 | Zählregeln, Entartungen und Zustandssummen vergleichen | [Zählregeln und Zustandssummen](state-counting-audit/SKILL.md) |
+| QAM-Aussagen, MML-Anfragen und MMA-Quittungen anlegen, prüfen und einordnen (Frame, Status, Prämissen, Hash, Register, Kern, feste Regeln) | [QAM, MML, MMA](qam-mma-mml/SKILL.md) |
 | Folgen und Residuen auf Wiederholung, Periode und Übergänge prüfen (Frequenz, Kasiski, Friedman, Markov, Vernam) | [Krypto-Musterscan](crypto-pattern-scan/SKILL.md) |
 | Treffer und Muster gegen Zufall und durchsuchte Lesarten abwägen | [Zufall und Look-elsewhere](chance-look-elsewhere/SKILL.md) |
 
