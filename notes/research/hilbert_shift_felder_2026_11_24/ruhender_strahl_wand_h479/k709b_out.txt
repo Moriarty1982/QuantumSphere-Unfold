@@ -1,0 +1,106 @@
+Ausgefuehrt am 05.12.2026 mit dem Werkzeug mcp__Wolfram__WolframLanguageEvaluator (Wolfram-Kernel ueber MCP, kein wolframscript) mit dem Inhalt von k709b_gegenprobe.wl (Code bis auf Kommentarzeilen identisch uebergeben); unten die zurueckgegebene Ausgabe; entfernt wurde nur das Praefix "During evaluation of In[1]:= " vor jeder Print-Zeile. ACHTUNG: Die Bloecke der Muster {1,-1,1}, {-1,1,1}, {-1,-1,1} sind unten von Hand zusammengefasst (der Kernel lieferte sie vollstaendig, strukturgleich zu {1,1,1}, nur mit anderen Parameternamen t..); alles uebrige ist die Kernel-Ausgabe (Rückgabewert der Auswertung: Null; Hinweis des Kernels: "Symbol::undefined2 ... Global symbols ... are undefined" ist eine statische Vorab-Warnung zu Definitionen im selben Aufruf, "General::messages" ohne weitere Meldungen).
+Frueherer Versuch (im selben Werkzeug) schlug fehl: Reduce brauchte "And @@ Thread[...]" statt "Thread[...]" (Fehler Reduce::naqs); die Variante hier ist die korrigierte Fassung aus k709b_gegenprobe.wl.
+------------------------------------------------------------------------------------------------------------------------
+Symbol::undefined2: Warning: Global symbols "E8, Lmat, E8, Rmat, E8, Gmat, X, Lmat, X, Rmat, ... ll, V, Gx, V, Nfull, Nfull, V, V, Nfull, Nfull" are undefined.
+H479 (k709b) exakte Gegenprobe, Wolfram Language
+
+=== Verifikation ===
+i^2 = {-1, 0, 0, 0}, j^2 = {1, 0, 0, 0}, k^2 = {1, 0, 0, 0}, k = j i = {0, 0, 0, 1}, i j = {0, 0, 0, -1}
+e+ idempotent: True, e- idempotent: True, e+ e- = {0, 0, 0, 0}
+n+ = e- i e+ = {0, 0, 1/2, -(1/2)} (== (i-k)/2: True), n- = e+ i e- = {0, 0, 1/2, 1/2} (== (i+k)/2: True)
+u = A n+ + B n-: u^2 = {-(A B), 0, 0, 0};  u = a i + b j + c k: u^2 = {-a^2 + b^2 + c^2, 0, 0, 0}
+G_j auf e+, e-, n+, n- (Eigenwert): {True, True, True, True}  Spektrum G_j: {-(3/2), -(1/2), 1/2, 3/2}
+Produkte: n+ e+ == n+ True; e- n+ == n+ True; n+ e- == 0 True; e+ n+ == 0 True
+
+=== K1: Kern von L_u, u = A n+ + B n- ===
+Det L_u = A^2 B^2;  Rang(L_u) symbolisch (generisch): 4
+Kern von L_u fuer A != 0, B = 0 (in Komponenten 1,j,i,k): {{0, 0, -1, 1}, {-1, 1, 0, 0}}  in Koordinaten (e+,e-,n+,n-): {{0, 0, -2, 0}, {0, -2, 0, 0}}
+Kern von L_u fuer A = 0, B != 0: {{0, 0, 1, 1}, {1, 1, 0, 0}}  in Koordinaten: {{0, 0, 0, 2}, {2, 0, 0, 0}}
+span{e-, n+} == Kern(B=0)? True;  span{e+, n-} == Kern(A=0)? True
+(A,B) = {1, 0}: dim Kern = 2, Kern in (e+,e-,n+,n-): {{0, 0, -2, 0}, {0, -2, 0, 0}}
+(A,B) = {0, 1}: dim Kern = 2, Kern in (e+,e-,n+,n-): {{0, 0, 0, 2}, {2, 0, 0, 0}}
+(A,B) = {1, 1}: dim Kern = 0, Kern in (e+,e-,n+,n-): {}
+(A,B) = {1, -1}: dim Kern = 0, Kern in (e+,e-,n+,n-): {}
+(A,B) = {2, 1/2}: dim Kern = 0, Kern in (e+,e-,n+,n-): {}
+
+=== K2: u = a i + b j + c k != 0 mit L_u (x + y j) = 0, (x,y) != 0 ===
+L_u (x + y j) = {b y, b x, a x - c y, c x - a y}
+Reduce (reell): ((a < 0 && b == 0 && ((c == -Sqrt[a^2] && (x < 0 || x > 0)) || (c == Sqrt[a^2] && (x < 0 || x > 0)))) || (a > 0 && b == 0 && ((c == -Sqrt[a^2] && (x < 0 || x > 0)) || (c == Sqrt[a^2] && (x < 0 || x > 0))))) && y == (a x)/c
+  Schnitt der Loesungsmenge mit dem Nullkegel a^2 = b^2 + c^2:
+  (a < 0 && b == 0 && ((c == -Sqrt[a^2] && ((x < 0 && y == (c x)/a) || (x > 0 && y == (c x)/a))) || (c == Sqrt[a^2] && ((x < 0 && y == (c x)/a) || (x > 0 && y == (c x)/a))))) || (a > 0 && b == 0 && ((c == -Sqrt[a^2] && ((x < 0 && y == (c x)/a) || (x > 0 && y == (c x)/a))) || (c == Sqrt[a^2] && ((x < 0 && y == (c x)/a) || (x > 0 && y == (c x)/a)))))
+Ruhende Strahlen: L_n+ auf span{1,j} Kern: {{-1, 1}},  L_n- : {{1, 1}}
+  also n+ ~ (a,b,c) = (1,0,-1) annulliert (x,y) ~ (1,-1) = e- (135 Grad), n- ~ (1,0,1) annulliert (1,1) = e+ (45 Grad)
+Nullkegel: u = a i + b j + c k mit a^2 = b^2 + c^2 (Parametrisierung a = s^2+t^2, b = s^2-t^2, c = 2 s t; Pruefung: 0)
+Nullelement (a,b,c) = {1, 0, 1}: u^2 = 0, Kern(L_u) = {{0, 0, 1, 1}, {1, 1, 0, 0}}, in (e+,e-,n+,n-): {{0, 0, 0, 2}, {2, 0, 0, 0}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 1
+Nullelement (a,b,c) = {1, 0, -1}: u^2 = 0, Kern(L_u) = {{0, 0, -1, 1}, {-1, 1, 0, 0}}, in (e+,e-,n+,n-): {{0, 0, -2, 0}, {0, -2, 0, 0}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 1
+Nullelement (a,b,c) = {5, 3, 4}: u^2 = 0, Kern(L_u) = {{-5, -4, 0, 3}, {4, 5, 3, 0}}, in (e+,e-,n+,n-): {{-9, -1, -3, 3}, {9, -1, 3, 3}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 0
+Nullelement (a,b,c) = {5, -3, 4}: u^2 = 0, Kern(L_u) = {{5, 4, 0, 3}, {-4, -5, 3, 0}}, in (e+,e-,n+,n-): {{9, 1, -3, 3}, {-9, 1, 3, 3}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 0
+Nullelement (a,b,c) = {5, 4, 3}: u^2 = 0, Kern(L_u) = {{-5, -3, 0, 4}, {3, 5, 4, 0}}, in (e+,e-,n+,n-): {{-8, -2, -4, 4}, {8, -2, 4, 4}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 0
+Nullelement (a,b,c) = {1, 1, 0}: u^2 = 0, Kern(L_u) = {{-1, 0, 0, 1}, {0, 1, 1, 0}}, in (e+,e-,n+,n-): {{-1, -1, -1, 1}, {1, -1, 1, 1}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 0
+Nullelement (a,b,c) = {1, -1, 0}: u^2 = 0, Kern(L_u) = {{1, 0, 0, 1}, {0, -1, 1, 0}}, in (e+,e-,n+,n-): {{1, 1, -1, 1}, {-1, 1, 1, 1}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 0
+Nullelement (a,b,c) = {13, 5, 12}: u^2 = 0, Kern(L_u) = {{-13, -12, 0, 5}, {12, 13, 5, 0}}, in (e+,e-,n+,n-): {{-25, -1, -5, 5}, {25, -1, 5, 5}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 0
+Nullelement (a,b,c) = {13, 12, 5}: u^2 = 0, Kern(L_u) = {{-13, -5, 0, 12}, {5, 13, 12, 0}}, in (e+,e-,n+,n-): {{-18, -8, -12, 12}, {18, -8, 12, 12}}, Dimension des Schnitts Kern(L_u) mit span{1,j}: 0
+Nullkegel symbolisch: Rang L_u (generisch, s,t) = 2, also dim Kern = 2
+Ruhende Vektoren in span{1,j} auf dem Nullkegel: Reduce = (s < 0 && ((t == s && ((x < 0 && y == (2 s t x)/(s^2 + t^2)) || (x > 0 && y == (2 s t x)/(s^2 + t^2)))) || (t == -s && ((x < 0 && y == (2 s t x)/(s^2 + t^2)) || (x > 0 && y == (2 s t x)/(s^2 + t^2)))))) || (s > 0 && ((t == -s && ((x < 0 && y == (2 s t x)/(s^2 + t^2)) || (x > 0 && y == (2 s t x)/(s^2 + t^2)))) || (t == s && ((x < 0 && y == (2 s t x)/(s^2 + t^2)) || (x > 0 && y == (2 s t x)/(s^2 + t^2))))))
+
+=== K3: Woerterbuecher Kern -> Wand ===
+G_K = {{0,3/2},{-3/2,0}}: Eigensystem = {{(3 I)/2, (-3 I)/2}, {{-I, 1}, {I, 1}}}  (Eigenvektor (1,-I) hat Eigenwert -3I/2: G_K.(1,-I) = {(-3 I)/2, -(3/2)})
+Konvention: 1 - i e8 = (1,-i) hat G_K-Eigenwert -(3/2) i  <->  G_j e+ = -3/2, also (1 - i e8) -> 2 e+ ist DW; 1 + i e8 -> 2 e- (Eigenwert +(3/2) i <-> +3/2); DW' ist die vertauschte Zuordnung.
+
+--- D1: 1 -> 1, e8 -> j
+  D(v+) = {1/Sqrt[2], 1/Sqrt[2], 0, 0} in (e+,e-,n+,n-) = {Sqrt[2], 0, 0, 0}; Seitengewichte e+ : e- (Nenner 0 -> unbestimmt) = {1, 0}
+  D(v-) = {1/Sqrt[2], -(1/Sqrt[2]), 0, 0} in (e+,e-,n+,n-) = {0, Sqrt[2], 0, 0}; Seitengewichte e+ : e- (Nenner 0 -> unbestimmt) = {0, 1}
+  L_u D(x + y e8) = {b y, b x, a x - cc y, cc x - a y}
+  ruhende (x,y) bei reellem Null-Erzeuger u (a,b,cc = i,j,k-Koeffizienten), Reduce: (a < 0 && b == 0 && ((cc == -Sqrt[a^2] && ((x < 0 && y == (cc x)/a) || (x > 0 && y == (cc x)/a))) || (cc == Sqrt[a^2] && ((x < 0 && y == (cc x)/a) || (x > 0 && y == (cc x)/a))))) || (a > 0 && b == 0 && ((cc == -Sqrt[a^2] && ((x < 0 && y == (cc x)/a) || (x > 0 && y == (cc x)/a))) || (cc == Sqrt[a^2] && ((x < 0 && y == (cc x)/a) || (x > 0 && y == (cc x)/a)))))
+
+--- D2: 1 -> 1, e8 -> i
+  D(v+) = {1/Sqrt[2], 0, 1/Sqrt[2], 0} in (e+,e-,n+,n-) = {1/Sqrt[2], 1/Sqrt[2], 1/Sqrt[2], 1/Sqrt[2]}; Seitengewichte e+ : e- (Nenner 0 -> unbestimmt) = {1/2, 1/2}
+  D(v-) = {1/Sqrt[2], 0, -(1/Sqrt[2]), 0} in (e+,e-,n+,n-) = {1/Sqrt[2], 1/Sqrt[2], -(1/Sqrt[2]), -(1/Sqrt[2])}; Seitengewichte e+ : e- (Nenner 0 -> unbestimmt) = {1/2, 1/2}
+  L_u D(x + y e8) = {-(a y), b x - cc y, a x, cc x + b y}
+  ruhende (x,y) bei reellem Null-Erzeuger u (a,b,cc = i,j,k-Koeffizienten), Reduce: False
+
+--- D3: 1 -> 1, e8 -> k
+  D(v+) = {1/Sqrt[2], 0, 0, 1/Sqrt[2]} in (e+,e-,n+,n-) = {1/Sqrt[2], 1/Sqrt[2], -(1/Sqrt[2]), 1/Sqrt[2]}; Seitengewichte e+ : e- (Nenner 0 -> unbestimmt) = {1/2, 1/2}
+  D(v-) = {1/Sqrt[2], 0, 0, -(1/Sqrt[2])} in (e+,e-,n+,n-) = {1/Sqrt[2], 1/Sqrt[2], 1/Sqrt[2], -(1/Sqrt[2])}; Seitengewichte e+ : e- (Nenner 0 -> unbestimmt) = {1/2, 1/2}
+  L_u D(x + y e8) = {cc y, b x + a y, a x + b y, cc x}
+  ruhende (x,y) bei reellem Null-Erzeuger u (a,b,cc = i,j,k-Koeffizienten), Reduce: (a < 0 && ((b == a && cc == Sqrt[a^2 - b^2] && ((x < 0 && y == -((b x)/a)) || (x > 0 && y == -((b x)/a)))) || (b == -a && cc == Sqrt[a^2 - b^2] && ((x < 0 && y == -((b x)/a)) || (x > 0 && y == -((b x)/a)))))) || (a > 0 && ((b == -a && cc == Sqrt[a^2 - b^2] && ((x < 0 && y == -((b x)/a)) || (x > 0 && y == -((b x)/a)))) || (b == a && cc == Sqrt[a^2 - b^2] && ((x < 0 && y == -((b x)/a)) || (x > 0 && y == -((b x)/a))))))
+
+--- DW (komplex-linear): D(x + y e8) = x + I y j = (x + I y) e+ + (x - I y) e-
+  DW(1 - I e8) = 1 - I (I j) = 1 + j = 2 e+: True;  1 + I (I j) = 1 - j = 2 e-: True
+  Seitengewichte: |x + I y|^2 : |x - I y|^2 = x^2 + y^2 : x^2 + y^2 (x,y reell) => stets 1/2 : 1/2
+  D(v+) = (1 + I j)/Sqrt[2] = (1+I)/Sqrt[2] e+ + (1-I)/Sqrt[2] e-;  Betraege 1/Sqrt[2]... Gewichte: {1/2, 1/2}
+  L_u (p e+ + q e-) = {(b (p - q))/2, (b (p + q))/2, (c (-p + q) + a (p + q))/2, (a (-p + q) + c (p + q))/2}
+  Reduce ueber Complexes (p,q unabhaengig komplex, u komplexer Nullerzeuger): (b == 0 && c == -a && p == 0 && a q != 0) || (b == 0 && c == a && q == 0 && a p != 0)
+  => ruhend sind nur p = 0 oder q = 0 (also nur e- bzw. e+ selbst); fuer reelle kappa ist (p,q) = (e^{I kappa}, e^{-I kappa}) beide != 0, also keiner.
+  Kontrolle: p = e^{I ka}, q = e^{-I ka}: Reduce nach u: E^((2 I) ka) == 0 && b == 0 && c == -a && a E^(I ka) != 0
+  Fuer beliebige komplexe u: L_u (p e+ + q e-) = 0 mit p q != 0 ?: False
+  (Eigenvektoren e+ bzw. e- ruhen unter n- bzw. n+: {True, True})
+
+=== K4: drei Waende, aeusserer Spiegel X = e4, Muster (g1,g2,+1) ===
+
+Muster {1, 1, 1}: X^2 = {1, 0, 0, 0, 0, 0, 0, 0}, Spektrum G_X = {-(3/2), -(1/2), -(1/2), -(1/2), 1/2, 1/2, 1/2, 3/2}, e+ idempotent True
+  Eigenraum G_X = -(1/2): Dimension 3, Basis (Positionen 0..7): {{0, 0, 0, 1, 0, 0, 0, 1}, {0, 0, 1, 0, 0, 0, 1, 0}, {0, 1, 0, 0, 0, 1, 0, 0}}
+    v e+ (Basis): {{0, 0, 0, 1, 0, 0, 0, 1}, {0, 0, 1, 0, 0, 0, 1, 0}, {0, 1, 0, 0, 0, 1, 0, 0}};  v e- (Basis): {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}}
+    allgemeines v = t.Basis:  v e+ = {0, t13, t11, t10, 0, t13, t11, t10};  v e- = {0, 0, 0, 0, 0, 0, 0, 0};  v^2 = {0, 0, 0, 0, 0, 0, 0, 0}
+    Linksmultiplikation e+ v = {0, 0, 0, 0, 0, 0, 0, 0};  e- v = {0, t13, t11, t10, 0, t13, t11, t10}
+  Eigenraum G_X = 1/2: Dimension 3, Basis (Positionen 0..7): {{0, 0, 0, -1, 0, 0, 0, 1}, {0, 0, -1, 0, 0, 0, 1, 0}, {0, -1, 0, 0, 0, 1, 0, 0}}
+    v e+ (Basis): {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};  v e- (Basis): {{0, 0, 0, -1, 0, 0, 0, 1}, {0, 0, -1, 0, 0, 0, 1, 0}, {0, -1, 0, 0, 0, 1, 0, 0}}
+    allgemeines v = t.Basis:  v e+ = {0, 0, 0, 0, 0, 0, 0, 0};  v e- = {0, -t16, -t15, -t14, 0, t16, t15, t14};  v^2 = {0, 0, 0, 0, 0, 0, 0, 0}
+    Linksmultiplikation e+ v = {0, -t16, -t15, -t14, 0, t16, t15, t14};  e- v = {0, 0, 0, 0, 0, 0, 0, 0}
+  {u ohne 1-Anteil : L_u e- = 0}: Dimension 3 (mit 1-Anteil: 4); Basis: {{0, 0, 0, 1, 0, 0, 0, 1}, {0, 0, 1, 0, 0, 0, 1, 0}, {0, 1, 0, 0, 0, 1, 0, 0}}
+     == Eigenraum G_X = -(1/2) ? True
+     == Eigenraum G_X = 1/2 ? False
+     u^2 fuer allgemeines u im Raum: {0, 0, 0, 0, 0, 0, 0, 0}
+  {u ohne 1-Anteil : L_u e+ = 0}: Dimension 3 (mit 1-Anteil: 4); Basis: {{0, 0, 0, -1, 0, 0, 0, 1}, {0, 0, -1, 0, 0, 0, 1, 0}, {0, -1, 0, 0, 0, 1, 0, 0}}
+     == Eigenraum G_X = -(1/2) ? False
+     == Eigenraum G_X = 1/2 ? True
+     u^2 fuer allgemeines u im Raum: {0, 0, 0, 0, 0, 0, 0, 0}
+
+Muster {1, -1, 1}: X^2 = {1, 0, 0, 0, 0, 0, 0, 0}, Spektrum G_X = {-(3/2), -(1/2), -(1/2), -(1/2), 1/2, 1/2, 1/2, 3/2}, e+ idempotent True
+  (Eigenraeume, Basen, v e+, v e-, e+ v, e- v, {u ohne 1-Anteil ...}-Raeume und v^2/u^2 = 0 identisch zum Muster {1, 1, 1}: Basisvektoren {{0,0,0,1,0,0,0,1},{0,0,1,0,0,0,1,0},{0,1,0,0,0,1,0,0}} fuer G_X = -(1/2) mit v e- = 0, v e+ = v; {{0,0,0,-1,0,0,0,1},{0,0,-1,0,0,0,1,0},{0,-1,0,0,0,1,0,0}} fuer G_X = +1/2 mit v e+ = 0, v e- = v; {u ohne 1-Anteil : L_u e- = 0} = Eigenraum -(1/2) True / +1/2 False; {L_u e+ = 0} = Eigenraum -(1/2) False / +1/2 True; Dimension jeweils 3, mit 1-Anteil 4; u^2 = {0,0,0,0,0,0,0,0}. Der Kernel lieferte diese Zeilen im Original mit anderen Zufallsnamen der Parameter t.)
+Muster {-1, 1, 1}: wie {1, 1, 1} (gleiche Basen, gleiche Ergebnisse, X^2 = {1,0,...}, Spektrum {-(3/2), -(1/2)x3, 1/2 x3, 3/2}, e+ idempotent True).
+Muster {-1, -1, 1}: wie {1, 1, 1} (gleiche Basen, gleiche Ergebnisse, X^2 = {1,0,...}, Spektrum {-(3/2), -(1/2)x3, 1/2 x3, 3/2}, e+ idempotent True).
+
+=== K5 ===
+K(kappa) - 2/3 = (Tan[kappa]^2 - 1)/6 bei kappa = Pi/4: 0;  K = 2/3
+1/2 Log[3] = 0.549306144334055;  ArcTanh[1/2] = 0.549306144334055;  gleich exakt: 2 ArcTanh[1/2] == Log[3]
