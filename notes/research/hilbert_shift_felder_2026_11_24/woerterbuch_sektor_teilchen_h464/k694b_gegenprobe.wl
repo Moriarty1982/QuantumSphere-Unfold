@@ -1,0 +1,43 @@
+(* k694b (H464) Gegenprobe in Wolfram Language, exakt. Zwei Bloecke (je < 60 s), zustandsloser Evaluator. Kein LeviCivita. *)
+(* ---------- Block 1: Sedenionen (Cayley-Dickson wie k517), G, Pauli-Tripel auf den 2-Ebenen ---------- *)
+conj[x_List]:=Join[{First[x]},-Rest[x]];
+mul[x_List,y_List]:=If[Length[x]==1,x*y,Module[{h=Length[x]/2,a,b,c,d},a=x[[;;h]];b=x[[h+1;;]];c=y[[;;h]];d=y[[h+1;;]];Join[mul[a,c]-mul[conj[d],b],mul[d,a]+mul[b,conj[c]]]]];
+e[i_]:=UnitVector[16,i+1];
+Lm[x_]:=Transpose[Table[mul[x,e[j]],{j,0,15}]];
+Rm[x_]:=Transpose[Table[mul[e[j],x],{j,0,15}]];
+L8=Lm[e[8]];R8=Rm[e[8]];G=-L8/2-R8;
+Print["G-Eigenwerte/I: ",Sort[Im[Eigenvalues[N[G]]]]//Round[#,10^-9]&];
+Print["G^2 diag Kern, Richtung: ",{(G.G)[[1,1]],(G.G)[[9,9]],(G.G)[[2,2]]}];
+KC=DiagonalMatrix[Join[Table[1,8],Table[-1,8]]];
+Do[ix={If[a==0,1,a+1],If[a==0,9,a+9]};
+ sub=Function[A,A[[ix,ix]]];
+ X=sub[KC];Z=sub[L8];Y=X.Z;
+ rel={X.X==IdentityMatrix[2],Y.Y==IdentityMatrix[2],X.Y+Y.X==0*IdentityMatrix[2],Z.Z==-IdentityMatrix[2]};
+ gk=sub[G]; ratio=Simplify[gk[[1,2]]/Z[[1,2]]];
+ Print["Ebene ",a,": Relationen ",rel," G/L8 = ",ratio];,{a,0,7}];
+Print["Ebene 1 geschlossen (Nichtebenen-Eintraege 0): ",Total[Abs[Flatten[{L8[[Complement[Range[16],{2,10}],{2,10}]],KC[[Complement[Range[16],{2,10}],{2,10}]],G[[Complement[Range[16],{2,10}],{2,10}]]}]]]];
+Print["exp(2 pi G) = -1: ",Simplify[MatrixExp[2 Pi G]==-IdentityMatrix[16]]];
+(* ---------- Block 2: Zweige, Vorzeichen, Spektren, zweite Ordnung ---------- *)
+Ea[x_,M_,s_]:=s x+Sqrt[M^2+s^2 x^2];
+dT[x_,M_]:=Ea[x,M,1]-M; dS[x_,M_]:=Ea[x,M,-3]-M; dA[x_,M_]:=(3 dT[x,M]+dS[x,M])/4;
+Print["Z-a Spinmittel M=2,x=3/2: ",Simplify[dA[3/2,2]]," = (Sqrt[97]-1)/8: ",Simplify[dA[3/2,2]==(Sqrt[97]-1)/8]];
+Print["Z-b: ",Simplify[-Sqrt[(3/2)^2+4]+2]];
+Print["Triplett >0 (M,x>0): ",Reduce[ForAll[{M,x},M>0&&x>0,dT[x,M]>0],Reals]];
+Print["Singulett <0 (M,x>0): ",Reduce[ForAll[{M,x},M>0&&x>0,dS[x,M]<0],Reals]];
+Print["Spinmittel >0 (M,x>0): ",Reduce[ForAll[{M,x},M>0&&x>0,dA[x,M]>0],Reals]];
+sx=PauliMatrix[1];sy=PauliMatrix[2];sz=PauliMatrix[3];id=IdentityMatrix[2];
+k2[a_,b_]:=KroneckerProduct[a,b];
+H440[J_,g_]:=-g (k2[sx,id]+k2[id,sx])+J k2[sz,sz];
+H443[m1_,m2_,a_,ph_,o_]:=Module[{X1=k2[sx,id],Y1=k2[sy,id],X2=k2[id,sx],Y2=k2[id,sy],X2p,Y2p},X2p=Cos[ph]X2+Sin[ph]Y2;Y2p=o(-Sin[ph]X2+Cos[ph]Y2);m1 X1+m2 X2+a (X1.X2p+Y1.Y2p)];
+Print["Tr H440^3 = ",Simplify[Tr[MatrixPower[H440[J,g],3]]]];
+Print["Tr H443^3 (m1=m2=1, ph=0,o=1) = ",Simplify[Tr[MatrixPower[H443[1,1,a,0,1],3]]]];
+Print["Eigenwerte H443 (M=2,a=3/2): ",Eigenvalues[H443[1,1,3/2,0,1]]," ; a=-3/2: ",Eigenvalues[H443[1,1,-3/2,0,1]]];
+Print["Eigenwerte H440 J=2,g=1: ",Eigenvalues[H440[2,1]]];
+Wc[ph_]:=k2[sx,id].(Cos[ph]k2[id,sx]+Sin[ph]k2[id,sy])+k2[sy,id].(-Sin[ph]k2[id,sx]+Cos[ph]k2[id,sy]);
+rot=MatrixExp[-I t/2 (k2[sz,id]+k2[id,sz])];
+Print["gemeinsame Drehung exp(-i t Z/2) auf beiden: W(0) invariant: ",Simplify[ConjugateTranspose[rot].Wc[0].rot==Wc[0]]];
+pl={1,1}/Sqrt[2];mi={1,-1}/Sqrt[2];
+vpp=Flatten[KroneckerProduct[pl,pl]];vpm=Flatten[KroneckerProduct[pl,mi]];vmp=Flatten[KroneckerProduct[mi,pl]];vmm=Flatten[KroneckerProduct[mi,mi]];
+c2=Simplify[(Abs[vpm.Wc[ph].vpp]^2/(2 m2)+Abs[vmp.Wc[ph].vpp]^2/(2 m1)+Abs[vmm.Wc[ph].vpp]^2/(2(m1+m2))),Assumptions->{m1>0,m2>0,Element[ph,Reals]}];
+Print["c2(ph) [o=+1] = ",c2];
+Print["erste Ordnung <++|W|++> = ",Simplify[vpp.Wc[ph].vpp]," ; Spinmittel 3x+(-3x) = 0"];
