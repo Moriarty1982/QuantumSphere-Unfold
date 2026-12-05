@@ -137,6 +137,20 @@ class SecureBoot(unittest.TestCase):
             for premise in register["dependencies"][entry["depends_on"]]["set"]:
                 self.assertTrue(sb.resolve(kernel, premise), premise)
 
+    def test_register_v5110_needs_no_new_setting(self):
+        """v5-r28 (v5.11.0) is verified by hash and QAM record; its dependency rows equal those of v5.10.0."""
+        from qam.recipes import prediction_register as pr
+        kernel = sb.load_kernel()
+        self.assertNotIn("v5.11.0", kernel["registers"])
+        result = sb.boot(kernel)
+        self.assertTrue(result["passed"], result["rejections"])
+        self.assertIn("v5.11.0", pr.REGISTERS)
+        register = pr.load_register("v5.11.0")
+        self.assertEqual(register["dependencies"], pr.load_register("v5.10.0")["dependencies"])
+        for entry in register["entries"]:
+            for premise in register["dependencies"][entry["depends_on"]]["set"]:
+                self.assertTrue(sb.resolve(kernel, premise), premise)
+
     def test_overtaken_entry_is_rejected_outside_its_register(self):
         state = sb.Boot(sb.load_kernel())
         state.rests_on("register v5.7.0 H227-masses", "prediction", ["branch sign (author)"])
