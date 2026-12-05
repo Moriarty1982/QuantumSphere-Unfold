@@ -1,0 +1,39 @@
+Vermerk: wörtliche Ausgaben der Stücke von k713b_gegenprobe.wl (2D-Potenzschreibweise in Textform wiedergegeben; Stück 1 lieferte sie so).
+=== Stück 1 ===
+u^2 allg: diag(-a^2+b^2+c^2, -a^2+b^2+c^2)
+N+^2={{0, 0}, {0, 0}} N-^2={{0, 0}, {0, 0}}
+J+I k=1..6 dim=1: Basis -x0+xe, (x0-xe)^2, -(x0-xe)^3, (x0-xe)^4, -(x0-xe)^5, (x0-xe)^6
+J-I k=1..6 dim=1: (x0+xe)^k
+K+I k=1..6 dim=1: x0, x0^2, -x0^3, x0^4, -x0^5, x0^6
+K-I k=1..6 dim=1: xe, xe^2, -xe^3, xe^4, -xe^5, xe^6
+J  k=1..6 dim=0,1,0,1,0,1: x0 xe, x0^2 xe^2, -(x0 xe)^3 (k=2,4,6)
+K  k=1..6 dim=0,1,0,1,0,1: -((x0-xe)(x0+xe)), (x0-xe)^2 (x0+xe)^2, -((x0-xe)^3 (x0+xe)^3)
+I  k=1..6 dim=0,1,0,1,0,1: (x0-I xe)(x0+I xe), (x0-I xe)^2 (x0+I xe)^2, -((x0-I xe)^3 (x0+I xe)^3)
+N+ k=1..6 dim=1: I x0+xe, -(x0-I xe)^2, -I (x0-I xe)^3, (x0-I xe)^4, (I x0+xe)^5, -(x0-I xe)^6
+N- k=1..6 dim=1: -I x0+xe, -(x0+I xe)^2, I (x0+I xe)^3, (x0+I xe)^4, (-I x0+xe)^5, -(x0+I xe)^6
+k=1 CharPoly: lam^2 - s ; Differenz zu Prod: 0
+k=2 CharPoly: -(lam (lam^2 - 4 s)) ; Differenz zu Prod: -2 lam^3 + 8 lam s
+k=3 CharPoly: (lam^2 - 9 s) (lam^2 - s) ; Differenz zu Prod: 0
+k=4 CharPoly: -(lam (lam^2 - 16 s) (lam^2 - 4 s)) ; Differenz zu Prod: -2 (lam^5 - 20 lam^3 s + 64 lam s^2)
+(Mathematica-CharacteristicPolynomial[m,x] = Det[m - x 1]; bei geradem k Vorzeichen -1 gegenüber Det[x 1 - m]; Faktoren identisch. Vgl. Stück 2.)
+K2(c) (Laplace, Wellen) je Kernvektor, k=1..4:
+J+I, J-I: k=1 {True}{True}; k=2,3,4 {False}{True}
+K+I, K-I: k=1 {True}{True}; k=2,3,4 {False}{False}
+J: k=2 {True}{True}; k=4 {False}{False}  (k=1,3 leer)
+K: k=2 {True}{False}; k=4 {False}{False}
+I: k=2 {False}{True}; k=4 {False}{False}
+N+, N-: k=1 {True}{True}; k=2,3,4 {True}{False}
+=== Stück 2 ===
+Symbol::undefined2: Warning: Global symbols "Nf, Nf" are undefined.
+k=1 Det[lam 1 - rho] - Prod = 0
+k=2 Det[lam 1 - rho] - Prod = 0
+k=3 Det[lam 1 - rho] - Prod = 0
+k=4 Det[lam 1 - rho] - Prod = 0
+K6 (kmax=120): N=2: beta = 0.549405640975; N=k+1: beta = 0.604468174270
+=== Stück 3 ===
+F_1(0)=0.6044681743 F_1(1)=0.5494056410 F_1(0.5494056)=0.5904304778
+F_2(0)=0.6044681743 F_2(1)=0.5494056410 F_2(0.5494056)=0.5794503230
+=== Stück 4 ===
+(FindRoot::nlnum/ReplaceAll::reps/FindRoot::precw-Warnungen bei Probeschritten im Maschinen-Genauigkeitsbereich; Ergebnisse trotzdem ausgegeben)
+p=1: Fixpunkt beta* = 0.58821639740024; F_p(beta*) = 0.58821639740024; im Fenster [0.549074,0.549784]: False
+p=2: Fixpunkt beta* = 0.57709862927292; F_p(beta*) = 0.57709862927292; im Fenster [0.549074,0.549784]: False
