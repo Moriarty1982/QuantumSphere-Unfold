@@ -1,0 +1,26 @@
+name: Docs and release check
+
+# Laeuft bei jedem PR ohne Pfadfilter, damit auch reine Vermerke-PRs (AGENTS.md, release/, wiki/)
+# eine CI bekommen. Prueft Release-Vollstaendigkeit (Release-Notiz, Metadaten, LLM-Kontext)
+# und lokale Links; Einzelheiten in tools/release_check.py.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: release_check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python tools/release_check.py

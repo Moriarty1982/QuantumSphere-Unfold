@@ -42,6 +42,26 @@ unveröffentlichten Entwurf lässt sich keine neue Version abzweigen.
 
 Vor den Metadaten die [Anleitung zur Vorbereitung der Aussagen-Datenbank und des LLM-Kontexts](zenodo-datenbank-vorbereiten.md) ausführen.
 
+### 0.2. Pflichtliste ab v5 (Anlass v5.10.0/v5.11.0)
+
+Die Abschnitte 1–7 unten stammen aus der v4-Zeit (Payload unter `release/vX.Y.Z/*`). Ab v5 baut und verpackt die CI das Paket
+(Abschnitt 5); die Release-Notiz `release/vX.Y.Z/README.md` liegt **nur im Repository** und ist nicht Teil des Zenodo-Pakets (das
+Paket enthält ein eigenes, vom Packer erzeugtes `README.md`). Bei v5.10.0 und v5.11.0 fehlte deshalb nichts auf Zenodo, aber der
+LLM-Kontext blieb auf v5.9.0 stehen, und der Vermerke-PR bekam keine CI. Ab jetzt gilt diese Liste; der Release-Thread hakt sie in
+seiner Checkliste ab. Releases mindestens mit Opus vorbereiten (Entscheidung des Autors vom 05.12.2026); Tags und GitHub-Releases
+auf dem Rechner des Autors dürfen ein kleineres Modell setzen.
+
+| Schritt | Ergebnis | Wo |
+|---|---|---|
+| Vorbereitungs-PR | `release/vX.Y.Z/README.md`, `release/zenodo/metadata_vX_Y_Z.json`, Version in `qam/editions/v5_release.json`, Register-Runde, Artikel | ein PR |
+| LLM-Kontext (Schritt 3 der [Datenbank-Anleitung](zenodo-datenbank-vorbereiten.md)) | Kernkarte `notes/research/v4_8_0_r03_r12/llm/Kernkarte_Quantum_Sphaera_v1.md` (Kopfzeile nennt vX.Y.Z), `wiki/Hinweise-fuer-LLMs.md`, Stand-Zeile in `llm/training/README.md` | im Vorbereitungs-PR |
+| Prüfung | `python tools/release_check.py` ohne Fehler; läuft als Workflow `docs-check.yml` bei jedem PR und auf `main` | CI |
+| Reservieren, Stempeln, Hochladen, Veröffentlichen | nur mit Freigabe des Autors; Stempel-PR mit reservierten DOIs | Abschnitte 2, 6 |
+| Vermerke-PR | AGENTS.md-Baseline, Status in allen vier Release-Notizen auf „veröffentlicht“, Wiki | eigener PR; `docs-check` muss grün sein, dann Merge nach der Dauerregel |
+| Tags, GitHub-Releases | v5.x.y und die drei Paper-Tags auf dem Paketquellstand | Abschnitt 7 |
+| Lokaler Klon des Autors | `git pull` im lokalen Ordner, damit dort `release/vX.Y.Z/` erscheint (bei v5.11.0 fehlte der Ordner lokal, weil der Klon nicht nachgezogen war) | Remote Control, zusammen mit den Tags |
+| Zweige | erst nach dem Merge löschen (`git merge-base --is-ancestor`); den Zweig eines offenen PRs nie löschen | nach jedem Merge |
+
 ### 1. Metadaten
 
 `release/zenodo/metadata_vX_Y_Z.json` nach dem Muster der Vorversion anlegen:
@@ -149,6 +169,9 @@ Kontrolle danach: die Record-Seite öffnen (die Vorschau steht oben im Dateibere
 `apply=true` starten. Das ist ein Metadaten-Edit, Dateien, DOI und Version bleiben gleich. Das Ergebnis in der Release-Notiz festhalten.
 
 ### 7. Danach
+
+Ab v5 zuerst die Pflichtliste in Abschnitt 0.2 abarbeiten (Vermerke-PR mit grüner `docs-check`-CI, lokaler Klon, Zweige).
+
 
 Tag `vX.Y.Z` und GitHub-Release auf dem Release-Commit, mit Version-DOI und Record-Link in der Release-Notiz (Regel in
 `AGENTS.md`), in `AGENTS.md` die DOI-Disziplin umstellen (neue Version-DOI aktuell, bisherige als
