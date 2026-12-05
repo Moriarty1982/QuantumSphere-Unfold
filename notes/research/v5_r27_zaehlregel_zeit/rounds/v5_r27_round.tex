@@ -1,0 +1,201 @@
+\clearpage
+% ============================================================================
+\section*{v5-r27 Source-Only: The S11 Branch Against B4, the Counting Rule S2 as a Weight in the Plane \texorpdfstring{\((1,J)\)}{(1,J)}, the Kern-Only Rule, the Time Arrow and the Generations (H470--H477)}
+\addcontentsline{toc}{section}{v5-r27 Source-Only: The S11 Branch Against B4, the Counting Rule S2 as a Weight in the Plane (1,J), the Kern-Only Rule, the Time Arrow and the Generations (H470--H477)}
+\label{sec:v5-r27-counting-weight-time}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r26 (Section~\ref{sec:v5-r26-s9-bridge}) left the seed list at \(6\) numbers, \(1\) bit and \(8\) settings.  On 5 December 2026 eight further tests followed, each with an advance note committed before the computation: H470 (\texttt{9dd437b4}; pull request \#744, \texttt{f736bed}), H471 (\texttt{44b60a5}, addendum \texttt{2d6c7a7}; \#745, \texttt{c3a5f84}), H472 (\texttt{83002a7}; \#746, \texttt{e22c20b}), H473 (\texttt{e52b107}; \#747, \texttt{f11677a}), H474 (\texttt{3350799}, first numbered H473 and renamed after a parallel assignment; \#748, \texttt{783773e}), H475 (\texttt{edcb8d3}) and H476 (\texttt{c981904}; both \#749, \texttt{8c48f64}), H477 (\texttt{0d35c2e}, addendum \texttt{e549f71}; \#750, \texttt{15bd942}).  H470 asks whether the branch role of S11 is the relative orientation inside B4.  H471, H472 and H474--H476 form one strand on the counting rule S2 (weight \(2\) per spin, Casimir area, all spins) and its relation to the Koide value Z2.  H473 and H477 form a strand on time: whether the time arrow (entropy) bounds the dimension at \(3+1\), and whether the steps with a common time direction are the three generations.  The layer records the tests with verdicts, reservations and status, and draws a balance for each strand.
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r27 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) are not touched: no row moves, no value moves.
+
+The notation of the earlier layers is used.  Write \(J=L(e)^{-1}R(e)\) for the involution of the wall product with \(J=+1\) on the kern \(\mathrm{span}\{1,e\}\) and \(J=-1\) on the directions, \(G=-\tfrac12L(e)-R(e)=-L(e)(\tfrac12+J)\) for the generator of time, \(w_0=x_0+i\,x_e\) for the complex kern coordinate, \(H_k\) for the harmonic homogeneous polynomials of degree \(k\) (spin \(j=k/2\)), \(J_B=L(e)\,C\) for the frame swap of S1 with \(C=\mathrm{diag}(1^{n/2},-1^{n/2})\), and C1/C2 for the two parts of S2 (``M counts only the kern modes'', ``area = Casimir'').
+
+\subsection*{v5-r27 strand A: the branch role of S11 against B4 (H470)}
+\label{subsec:v5-r27-s11}
+
+\paragraph{Theoremlet v5-r27.1 (H470, k700 in Python importing k691 and the check equation of k606, k700b in Wolfram, exact; advance note \texttt{9dd437b4}; scripts \texttt{k700\_\allowbreak s11\_\allowbreak b4\_\allowbreak h470.py}, \texttt{k700b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Is the branch role of S11 (\(\sigma_{\rm Re}=\sigma_{\rm Im}\), H378) the same choice as the relative orientation \(\sigma_{\rm rel}=\varepsilon_R\varepsilon_I\) of B4 (H461)?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] In all \(100\,800\) rows (\(1344\) (N) and \(336\) (G) triples, five angles, \(\varepsilon=\pm1\), \(j=0,1,2\), \(s=\pm1\)) the sign of the check equation is \(\sigma_X=\ell\,s\,\mathrm{sign}(\sin6\delta_X)\) (Python \(8\cdot10^{-15}\), Wolfram symbolically exact); the rotation sense \(\varepsilon_X\) and the class \(j\) do not enter.
+\item[(B)] Over \(161\,280\) pair rows, \(\sigma_{\rm Re}\sigma_{\rm Im}=\sigma_{\rm rel}\) holds in exactly \(50\%\); the product depends only on \(s_Rs_I\,\mathrm{sign}(\sin6\delta_{\rm Re})\,\mathrm{sign}(\sin6\delta_{\rm Im})\), that is on the Re branch \(\pi/6\mp\varphi\).
+\item[(C)] Under B4 (Z01, one \(g\), \(j=0\)), S6 and S8 both Re branches are compatible with \(\sigma_{\rm rel}=+1\); \(\pi/6-\varphi\) follows only from \(\sigma_{\rm Re}=\sigma_{\rm Im}\) itself or from the data.  The real form is not forced under B4 (H414 confirmed; new only: Z01 at the data values has no antilinear self-symmetry, \(0\) of \(1344\)).
+\end{enumerate}
+Verdict: refuted.  The equality of H378 (sign of the dictionary in the check equation) and the relative orientation of H461 (rotation sense) are different quantities; the hypothesis identified them through the shared letter \(\sigma\) (name conflict; the rotation sense is written \(\varepsilon_X\) from now on).  S11 keeps both roles; B4 does not contain the branch role.  \emph{Not blind:} the \(\varepsilon\)-independence was foreseeable from H378 (D) and H460.  Seed list unchanged.
+
+\subsection*{v5-r27 strand B: the counting rule S2 as a weight, Koide in the plane \texorpdfstring{\((1,J)\)}{(1,J)}, and the kern-only rule (H471, H472, H474--H476)}
+\label{subsec:v5-r27-s2}
+
+\paragraph{Theoremlet v5-r27.2 (H471, k701 in Python/sympy, exact, k701b in Wolfram; advance note \texttt{44b60a5}, addendum \texttt{2d6c7a7}; scripts \texttt{k701\_\allowbreak ko\_\allowbreak kontra\_\allowbreak h471.py}, \texttt{k701b\_\allowbreak gegenprobe.wl}).  Derivation refuted; representation holds.}
+At the request of the author the verdict is split into (a) representation and (b) derivation.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] The two ``parts'' of a spin-\(j\) kern mode are its two exponents: \(r^k\) (\(w_0^k\) harmonic) and the Kelvin partner \(r^{-k-2}\).  With a conformal weight \(w\) they read \(k+w\) and \(-(k+2-w)\); exactly, contraction \(=(k+1)^2-(1-w)^2\), i.e.\ area\(^2=(j+\tfrac12)^2-((1-w)/2)^2\), and the half gap is \(k+1\) for every \(w\).  Casimir holds for \(w\in\{0,2\}\), the smooth area \(j+\tfrac12\) for \(w=1\).
+\item[(B)] The stock has three weights: raw \(w=0\) (Euler degree, H365), kern as a scalar \(w=1\) (H370), the field itself \(w=3/2\) (H371).  The weight of the field equation gives \(\beta=0.571272\) (blind, outside the \(m_W\) window).  The hand swap exchanges \(L(e_8)\) and \(R(e_8)\) at fixed \(g=\tfrac12+J\) (\(G'=-R(e_8)\,g\)), so it is no map \(g\mapsto Jg\).  In the frame assignment fixed in advance, the Casimir offset gives \(K=0.6070\), not \(\tfrac23\).
+\item[(C)] Representation: with trace \(a\) and traceless part \(b\) of the \(\sqrt m\) vector, \(K=\tfrac23-N/(3a^2)\) with \(N=a^2-b^2\), the Minkowski norm of H360.  \(K=\tfrac23\Leftrightarrow N=0\) (lightlike) \(\Leftrightarrow\) Casimir \(0\) (\(j=0\)) \(\Leftrightarrow\) \(g_0=\tfrac12+\tfrac12J=(1+J)/2\), the kern projector.  S2 (area = norm) and Z2 (\(\sqrt m\) vector lightlike) stand in the same plane \((1,J)\).
+\end{enumerate}
+Verdict: (b) refuted; (a) holds as a simplification (a renaming of C2 as ``weight \(w=0\) of the kern modes'' and of Z2 as ``lightlike in \((1,J)\)''), not as a derivation.  Named tension: \(m_W\) wants \(w=0\) in M, Koide wants \(w=1\) at the kern.  \emph{Not blind:} the smooth/smooth Koide variant (seen while drafting).  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r27.3 (H472, k702 in Python/sympy and mpmath, k702b in Wolfram; advance note \texttt{83002a7}; scripts \texttt{k702\_\allowbreak zwei\_\allowbreak gewichte\_\allowbreak h472.py}, \texttt{k702b\_\allowbreak gegenprobe.wl}).  Holds partly.}
+Does M read with \(w=0\) and the kern with \(w=1\), and does a swap \(w\mapsto2-w\) order this?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] The depth reflection \(D\mapsto-D\) maps the exponent pair of weight \(w\) exactly onto that of weight \(2-w\); the area depends only on \(|1-w|\), the only fixed point is \(w=1\); M and T read the same area for every \(w\) (consistent with S1).
+\item[(B)] The swap is realized by the Weyl element of the depth \(sl(2)\), the twist unit \(i\) (quarter phase, \(t=it\)), not by \(J_B\): \(J_B\) is linear, keeps the Euler degree and exchanges \(m=+j\leftrightarrow-j\).  \(i\,C\) is the reflection at the \(45^\circ\) axis (T1 of H380); the kern is fixed under \(i\) exactly at \(45^\circ\), so ``kern self-dual'' is Z2.
+\item[(C)] The share \(p(w)\) of the spin-\(\tfrac12\) term satisfies \(p(w)\ge\tfrac12\) with its minimum at \(w=1\) (\(p(0)=0.549161\), \(p(3/2)=0.510892\)); a Koide fraction with two different weights is always below \(\tfrac23\) (\(K(0,1)=0.6339\), \(K(1,0)=0.6368\)).
+\item[(D)] The spin-\(0\) element \(g_0=(1-w)/2+\tfrac12J\) is the kern projector \((1+J)/2\) exactly for \(w=0\) (idempotent, lightlike, area \(0\)).
+\end{enumerate}
+Verdict: holds partly.  Two frames in one fraction do not give \(\tfrac23\); Koide belongs to \(w=1\), \(m_W\) to \(w\in\{0,2\}\), as two separate readouts.  \(w=0\) for M stays a reading (spin-\(0\) part = kern projector).  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r27.4 (H474, k704 in Python/sympy, k704b in Wolfram, exact; advance note \texttt{3350799}; scripts \texttt{k704\_\allowbreak gewicht\_\allowbreak zwei\_\allowbreak s1\_\allowbreak h474.py}, \texttt{k704b\_\allowbreak gegenprobe.wl}).  Holds partly.}
+Does the weight \(2\) of S2 follow from S1 (frame swap \(J_B\)) and S6?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] \(J_BGJ_B^{-1}=-G\) exactly in dimension \(4\), \(8\), \(16\); \(J_B^2=+1\); \(J_Bw_0^k=i^k\,\overline{w_0}^{\,k}\) (\(k\le5\) in dimension \(4\), \(k\le3\) in dimension \(8\)).  The two modes of largest charge \(\pm3ik/2\) form one \(J_B\) orbit; S6 (positive frequency) picks one of them.
+\item[(B)] Harmonic polynomials of degree \(k\) in the kern variables alone: dimension \(2\) for every \(k\ge1\), spanned by \(\mathrm{Re},\mathrm{Im}\,w_0^k\) (blind).  On \(\mathbb R^m\) the count is \(1,1,0,\dots\) (\(m=1\)), \(2\) (\(m=2\)), \(2k+1\) (\(m=3\)), \((k+1)^2\) (\(m=4\)): a weight equal for all spins exists only for a \(2\)-dimensional kern (blind).
+\item[(C)] Because \(J_B\) reverses \(G\), every charge level has its \(J_B\) partner; S1 pairs all levels, not only the extremal one.
+\end{enumerate}
+Verdict: holds partly.  The number \(2\) in C1 is derived (harmonic modes \(z^k\), \(\bar z^k\) of the \(2\)-dimensional kern, the sign of \(m\)); ``M counts only the kern'' stays set.  \emph{Renaming note:} the test was first numbered H473/k703; that number was assigned in parallel (H473 below); contents unchanged.  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r27.5 (H475, k705 in Python/sympy and numpy, n = 4 up to k = 4 and n = 8 up to k = 3, k705b in Wolfram, exact for n = 4; advance note \texttt{edcb8d3}; scripts \texttt{k705\_\allowbreak nur\_\allowbreak kern\_\allowbreak h475.py}, \texttt{k705b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Does a symmetry or ground-state rule of the stock pick exactly the kern modes in each \(H_k\)?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] For all \(15\) subsets of \(\{J_L=+1,\ J_B=\pm1,\ C=+1,\ \text{stabilizer of the kern in }\mathrm{Der}\}\) (\(J_L=L(e)^{-1}R(e)\); stabilizer \(so(2)\) for \(n=4\), \(su(3)\) for \(n=8\)) the constrained space equals the kern space for no \(k\ge2\).  The stabilizer leaves \(k+1\) modes per degree (functions of \(x_0\), \(x_e\) and the radius of the directions); combinations with \(C\) and \(J_B\) often give \(0\) for odd \(k\).  Wolfram confirms all dimensions for \(n=4\) (e.g.\ \(J_L\): \(2,5,8,13\); stabilizer: \(2,3,4,5\)).
+\item[(B)] The ground-state rule ``per charge \(q\) only the smallest degree'' also picks direction modes, already at \(k=1\) the doublets with \(|q|=\tfrac12\) (charge of \(x_1\pm i x_3\) is \(\mp i/2\)).
+\item[(C)] Control: ``only \(|q|=3k/2\)'' gives the kern space for all tested \(k\) in \(n=4\) and \(8\) (H363 confirmed).
+\end{enumerate}
+Verdict: refuted (neither K1 nor K2).  C1 stays set, now in the form ``only the largest \(G\) charge per degree''.  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r27.6 (H476, k706 in Python/sympy and numpy, n = 4 up to k = 5 and n = 8 up to k = 3, k706b in Wolfram, exact for n = 4 and dimension formulas for n = 8; advance note \texttt{c981904}; scripts \texttt{k706\_\allowbreak lichtrand\_\allowbreak h476.py}, \texttt{k706b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Is ``largest charge per degree'' the lightlike edge of the plane \((1,J)\) behind \(K=\tfrac23\), with a rule of the stock excluding the other side?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Deviation from the advance note, stated openly: the derivation \(D_Jf=\nabla f\cdot(Jx)\) does not leave \(H_k\) invariant (\(J\) is symmetric); it is replaced by the invariant decomposition \(H_k=\bigoplus H_a(\text{kern})\otimes H_b(\text{directions})\cdot\rho\)-factor (Casimirs of \(O(2)\times O(n-2)\)) with \(J\) grade \(\lambda=a-b\) and trace \(k\).  On the edges \(\lambda=\pm k\) both versions agree.
+\item[(B)] The edge \(\lambda=+k\) is exactly the kern space and exactly the space of largest charge \(|q|=3k/2\) (partly not blind).  The largest charge of a component \((a,b)\) is \(|q|=(3a+b)/2=k+\lambda/2\), exactly (Python and Wolfram), because \(G=-L(e)(\tfrac12+J)\) carries \(\tfrac32\) on the kern and \(\tfrac12\) on the directions.
+\item[(C)] Lightlike, \(N=k^2-\lambda^2=0\), holds on both edges \(\lambda=\pm k\); the Koide form \(K(k,\lambda)=\tfrac23-N/(3k^2)\) is symmetric in \(\lambda\).  No rule of the stock excludes the direction edge without a circle: the projector \((1+J)/2\) rather than \((1-J)/2\) is the choice itself; ``weight \(2\) for all spins'' excludes it only for \(n\ge8\) (direction edge \(6,20,50,105\); \(n=4\): \(2,2,\dots\)) and inverts H474; S6 fixes only the sign of the frequency; \(J_BJJ_B^{-1}=+J\) keeps each edge.
+\end{enumerate}
+Verdict: refuted (K1 met, K2 violated, K3 only as a new assignment).  C1 is equivalent in three forms: largest \(G\) charge per degree, largest \(J\) grade, and the side \((1+J)/2\) of the lightlike edge.  The lightlike condition of Z2 gives only the two-sided edge; the side remains the setting.  Seed list unchanged.
+
+\subsection*{v5-r27 strand C: the time arrow and the generations (H473, H477)}
+\label{subsec:v5-r27-time}
+
+\paragraph{Theoremlet v5-r27.7 (H473, k703 in Python/numpy on the tower of k253, k703b in Wolfram, exact for the blocks, k703c addendum on the Berry phase; advance note \texttt{e52b107}; scripts \texttt{k703\_\allowbreak test\_\allowbreak h473.py}, \texttt{k703b\_\allowbreak gegenprobe.wl}, \texttt{k703c\_\allowbreak berry\_\allowbreak konvergenz.py}).  Refuted.}
+Does time (entropy) block the descent of the tower below \(3+1\)?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] The time current \(c\cdot z\) (conserved, odd under time reversal) and the arrow of the HC (H343) exist from HS(1) \(=1+1\) on; holonomy (\(\gamma=-\pi/4=-\Omega/2\)) only from HS(2) \(=3+1\), but the arrow of the stock does not need it.
+\item[(B)] Descent \(n\to n-1\) with \(u=e_1\), exact: \(L_u\) splits into \(L_u\) of the lower step (old half) and \(R_u\) of the lower step (new half), different from \(\mathbb H\) on; with \(b\mapsto\bar b\) the new half carries \(-L_u\) (time runs backwards).
+\item[(C)] No criterion (S6a, S6b, S10, the entropies \(E_B\), \(E_H\), \(E_D\) with both signs) blocks exactly \(3+1\to1+1\) while leaving \(7+1\to3+1\) and the ascent free.  Time blocks only the step into HS(0) \(=0+1\).  One control first missed (Berry phase \(2.1\cdot10^{-7}\) at \(4000\) points), repeated in k703c (\(2.1\cdot10^{-11}\) at \(4\cdot10^5\), Wolfram exactly \(-\pi/4\)).
+\end{enumerate}
+Verdict: refuted.  \emph{After the fact, not blind:} in the strict version (one left unit for both halves) \(3+1\) is the \emph{highest} step with a common time direction (an upper bound depending on the version; the stock uses \(R(e_8)\) as time, S6).  The lower bound \(3+1\) stays where it was (holonomy, chirality and continuous symmetry begin at HS(2); \(d=4\) part of S2, H369).  Seed list unchanged.
+
+\paragraph{Theoremlet v5-r27.8 (H477, k707 in Python/numpy and scipy, k707b in Wolfram, exact; advance note \texttt{0d35c2e}, addendum \texttt{e549f71}; scripts \texttt{k707\_\allowbreak test\_\allowbreak h477.py}, \texttt{k707b\_\allowbreak gegenprobe.wl}).  Holds partly.}
+Are the steps with a common time direction and the three generations the same set?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] The steps with a common time are HS(1) \(=1+1\) and HS(2) \(=3+1\), that is \emph{two} (left and right version alike); three arise only by counting HS(0), which carries no time (K1 missed).  The time units of \(\mathrm{Im}\,\mathbb H\) form a sphere \(S^2\), the stock has one (S6, H404) (K2 missed).
+\item[(B)] \(6\) of \(18\) elements permute the copies cyclically; none maps any of the \(35\) quaternion triples cyclically onto itself; no copy-permuting element fixes \(\mathbb C\) or \(\mathbb H\) (K3 missed, \(0\) hits).
+\item[(C)] Automorphisms inside the time flow: \(G\) at \(t=0,\,4\pi/3,\,8\pi/3\) (order \(3\), permuting the copies cyclically, \(\psi=\exp(\tfrac{4\pi}3G)\) of H300); \(-2G\) order \(3\); \(R(e_8)\), \(L(e_8)\) alone only \(t=0\) (K4 missed).  The threefold needs the mixture \(\tfrac12L(e_8)+R(e_8)\) of \(G\) (weights \(\tfrac12:1\), H288).
+\item[(D)] Copies per doubling: \(\mathbb C\to\mathbb H\) a circle, \(\mathbb H\to\mathbb O\) and \(\mathbb O\to\mathbb S\) exactly three (\(0^\circ,60^\circ,120^\circ\); condition \(t_2(3t_1^2-t_2^2)=0\) from \(\mathbb H\) on), at the same step where the common time ends (K5 met).
+\end{enumerate}
+Verdict: holds partly.  The \(3\) is neither the number of time directions nor of the steps with common time (two).  The generations read as three positions on the clock of \(G\), and the first threefold choice of copies arises at the first step beyond \(3+1\), from the same cause (\(yx\neq xy\) in the lower step) as the end of the common time: same cause, not the same set.  \emph{Not blind:} part A in the left version, part C and the derivation \(\bar v^2\propto v\).  The copy count was already forced in H138; copy = generation (OP3) and the assignment (B4) stay set.  Seed list unchanged.
+
+\subsection*{v5-r27 balance}
+\label{subsec:v5-r27-balance}
+
+Drawn without a recommendation for the strands.
+\begin{enumerate}[leftmargin=2em]
+\item[(1)] \emph{S11 against B4.}  Branch role and relative orientation are different quantities (name conflict \(\sigma\)); S11 keeps both roles, B4 is unchanged (H470).
+\item[(2)] \emph{S2 as a weight.}  The shift between Casimir and smooth area is one conformal weight \(w\) of the kern modes; C2 reads ``\(w=0\)'', equivalently ``the spin-\(0\) part is the kern projector''.  The stock does not choose \(w\) (field \(w=3/2\)); the swap \(w\mapsto2-w\) is the quarter phase, and the kern fixed under it is Z2 (H471, H472).
+\item[(3)] \emph{Koide in the same plane.}  \(K=\tfrac23-N/(3\,\mathrm{tr}^2)\): Z2 says the \(\sqrt m\) vector is lightlike in \((1,J)\).  Two weights in one fraction never give \(\tfrac23\); \(m_W\) (\(w=0\)) and Koide (\(w=1\)) are two readouts (H471, H472).
+\item[(4)] \emph{C1 narrowed.}  The weight \(2\) is derived (two harmonic modes of the \(2\)-dimensional kern; S6 picks one, \(J_B\) the other; constant for all spins only with kern dimension \(2\)) (H474).  ``Only the kern'' is not chosen by any symmetry or ground-state rule (H475); it is the largest charge per degree, \(|q|=k+\lambda/2\), i.e.\ the side \((1+J)/2\) of the lightlike edge; Koide sees both sides (H476).  What remains set in C1 is this side.
+\item[(5)] \emph{Time.}  Time blocks only the descent into HS(0); \(3+1\) is at most an upper bound in a strict version (H473).  The generations are not the steps with common time; the threefold of copies and the end of the common time share one cause (H477).
+\item[(6)] \emph{Seed list.}  Unchanged at \(6\) numbers, \(1\) bit, \(8\) settings.  S2 stays with C1 (side \((1+J)/2\)) and C2 (weight \(w=0\)); Z2, S11, B4 unchanged.
+\end{enumerate}
+
+\subsection*{v5-r27 results at a glance}
+\label{subsec:v5-r27-results}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\toprule
+test & verdict & result & set / reservation\\
+\midrule
+\endfirsthead
+\toprule
+test & verdict & result & set / reservation\\
+\midrule
+\endhead
+H470 & refuted & \(\sigma_X=\ell s\,\mathrm{sign}\sin6\delta_X\), independent of \(\varepsilon\), \(j\); equality with \(\sigma_{\rm rel}\) in \(50\%\) & S11 both roles; B4 unchanged; partly not blind\\
+H471 & (b) refuted, (a) holds & area\(^2=(j+\tfrac12)^2-((1-w)/2)^2\); \(K=\tfrac23-N/(3a^2)\), lightlike \(\Leftrightarrow\) kern projector & field weight \(3/2\) gives \(\beta=0.5713\); Casimir in the fraction \(K=0.607\)\\
+H472 & holds partly & \(w\mapsto2-w\) = quarter phase; kern self-dual \(\Leftrightarrow\) Z2; two weights give \(K<\tfrac23\) & \(w=0\) for M a reading\\
+H474 & holds partly & weight \(2\) = harmonic modes of the \(2\)-dim kern; S6 one, \(J_B\) the other & ``only the kern'' set\\
+H475 & refuted & no symmetry subset, no ground-state rule picks the kern & C1 = largest charge per degree\\
+H476 & refuted & \(|q|=k+\lambda/2\); largest charge = edge \(\lambda=+k\); lightlike also \(\lambda=-k\) & side \((1+J)/2\) set; deviation from the advance note stated\\
+H473 & refuted & time blocks only HS(0); no criterion blocks exactly \(3+1\to1+1\) & upper bound \(3+1\) only in a strict version, not blind\\
+H477 & holds partly & two steps with common time; three copies from \(\mathbb H\) on, same cause as the end of common time; \(G\) has order-\(3\) points & OP3, B4 set; partly not blind\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r27 frames}
+\label{subsec:v5-r27-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+counting rule S2 and \(\beta_{\rm sym}\) (H471, H472, H474--H476) & matter frame M (count of kern modes); the dual frame T reads the same area (H472 A) & M against T only through \(J_B\) (S1); weights \(w\) and \(2-w\) compared through the stated map \(D\mapsto-D\)\\
+Koide value Z2 (H471, H472, H476) & kern of the matter frame M (charged leptons) & compared with S2 only inside the plane \((1,J)\); the mode quantity \(K(k,\lambda)\) is a new assignment\\
+sign of the check equation and rotation sense (H470) & matter frame M, Re and Im sector & within M\\
+time current, HC arrow, tower steps, copies (H473, H477) & rest frame R and the steps HS(\(n\)) of the tower & no quantity of different frames compared\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r27 register entries}
+\label{subsec:v5-r27-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r27\\
+\midrule
+register of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged; notes at S2 (C2 = weight \(w=0\); weight \(2\) derived; C1 = side \((1+J)/2\) of the lightlike edge) and Z2 (lightlike in \((1,J)\); kern self-dual under the quarter phase)\\
+H470--H477 & H470, H473, H475, H476 refuted; H471 (b) refuted, (a) holds; H472, H474, H477 hold partly\\
+OP1 to OP5, C5, C6/T2 & open; OP1 (\(\beta_{\rm sym}\)) and OP3 (generations) not closed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r27 notes}
+\label{subsec:v5-r27-notes}
+
+{\raggedright
+Eight folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{s11\_\allowbreak zweig\_\allowbreak b4\_\allowbreak h470/} (k700), \texttt{ko\_\allowbreak kontra\_\allowbreak versatz\_\allowbreak h471/} (k701), \texttt{zwei\_\allowbreak gewichte\_\allowbreak h472/} (k702), \texttt{zeitpfeil\_\allowbreak dimension\_\allowbreak h473/} (k703), \texttt{gewicht\_\allowbreak zwei\_\allowbreak s1\_\allowbreak h474/} (k704), \texttt{nur\_\allowbreak kern\_\allowbreak zaehlt\_\allowbreak h475/} (k705), \texttt{hoechstgewicht\_\allowbreak lichtrand\_\allowbreak h476/} (k706), \texttt{zeitstufen\_\allowbreak generationen\_\allowbreak h477/} (k707).
+Each folder holds the advance note (committed before the computation), the result note, the script with its output and the Wolfram cross-check with its output.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, sympy, scipy, mpmath) and Wolfram Language as the independent cross-check (exact where stated); Qiskit not used (no quantum circuit, no measurement protocol).  Limits: wall pattern with all walls \(-1\) only (H471--H476); the cross-checks of H475 and H476 are exact for \(n=4\) only, \(n=8\) by Python and dimension formulas; the Koide mode quantity of H476 is an assignment by analogy.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r27\_\allowbreak zaehlregel\_\allowbreak zeit/}.
+\par}
+
+\subsection*{v5-r27 ledger and guard update}
+\label{subsec:v5-r27-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r27}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r27,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r27}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

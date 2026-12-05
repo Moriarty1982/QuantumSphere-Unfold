@@ -344,6 +344,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **05.12.2026, Companion-Runde v5-r26 (H468, H469, S9 gestrichen, Berichtigungen):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
 
+**05.12.2026, Companion-Runde v5-r27 (H470–H477, Zählregel S2, Koide, Zeit, Generationen):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
+
 **05.12.2026, Companion-Runde v5-r23 (H452–H454, Lesart C1, Klasse j, Z5 als Bit B4):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
 
 **05.12.2026, Companion-Runde v5-r22 (H450–H451, Ebene der θ₁₂-Störung, Bit B1 gestrichen):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.

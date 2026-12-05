@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · Runde v5-r27 (H470–H477) · Claude-Thread „Zählregel S2 begründen (Opus)“
+
+- **Runde v5-r27** eingebaut (Zweig `claude/project-thread-j6esit`): Schicht `sec:v5-r27-counting-weight-time` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r27.1 bis v5-r27.8: H470, H471, H472, H474, H475, H476, H473, H477, dazu Bilanz), Ordner `notes/research/v5_r27_zaehlregel_zeit/` (README, `rounds/v5_r27_round.tex`), Eintrag `layer-v5-r27-counting-weight-time` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r28), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege). Auftrag des Autors 05.12.2026 („baue beide offenen sachen in eine runde“).
+- **Inhalt:** H470 widerlegt (S11-Zweig ≠ relative Orientierung B4). S2-Strang: H471 (Herleitung widerlegt, Darstellung trägt: Gewicht w, Koide lichtartig in (1, J)), H472 trägt teilweise (w ↦ 2 − w = Viertelphase, Z2), H474 trägt teilweise (Zahl 2 hergeleitet), H475 und H476 widerlegt (C1 = Seite (1 + J)/2 des Lichtrands). Zeit: H473 widerlegt (Zeit sperrt nur HS(0)), H477 trägt teilweise (zwei Zeitstufen, drei Kopien aus derselben Ursache).
+- **Seed-Liste:** gleich, 6 Zahlen, 1 Bit, 8 Setzungen. Register v5.9.0 und v5.10.0 unverändert, OP1–OP5 offen, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint und „One Object, Three Frames“ stehen auf v5-r26; **nicht auf v5-r27** nachgezogen (Nachzug folgt als eigener PR, Merge nur mit Freigabe des Autors).
+- Nummern: nächste Runde v5-r28; H470–H477 (k700–k707) sind in v5-r27; nächste freie Nummern ab H478, k708 (gegen main und offene PRs prüfen).
+
 ## 05.12.2026 · H477 Zeitstufen und drei Generationen · Claude-Thread „Drei Generationen aus den Zeitstufen herleiten (Opus)“
 
 - **H477** (k707, Vorab 0d35c2e + Nachtrag e549f71, teilweise nicht blind, trägt teilweise): Stufen mit gemeinsamer Zeitrichtung sind zwei (1 + 1, 3 + 1), nicht drei; Zeitrichtungen = Kugel bzw. eine Einheit (S6); keine natürliche Bijektion zu den Kopien (0 Treffer). Die drei Kopien sind die drei Stellen je Umlauf, an denen der Fluss von G eine Symmetrie ist (t = 0, 4π/3, 8π/3; mit R(e₈), L(e₈) allein nur t = 0), und entstehen am ersten Schritt über 3 + 1 hinaus aus derselben Ursache (yx ≠ xy) wie das Ende der gemeinsamen Zeit. Seed-Liste gleich (6/1/8). Ordner `notes/research/hilbert_shift_felder_2026_11_24/zeitstufen_generationen_h477/`.
