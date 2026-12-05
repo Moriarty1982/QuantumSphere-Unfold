@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · H449 (k679) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H449** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/spannung_kappa_h449/`, `Vorab_H449.md` vor der Rechnung, `Ergebnis_H449.md`, Skripte `k679_spannung_kappa_h449.py`, `k679b_gegenprobe.wl`): trägt teilweise. Mit echten Kommutator-Strömen sind Feld- und Stromebene der Prüfgleichung dieselbe Gleichung, die Spannung κ = 1/κ = 2 ist aufgelöst (Artefakt); H446 Befund 1 berichtigt (Gerade nicht erzwungen). Unter S6, S8, H263 und Prüfgleichung nur Reihenfolge g, s_b = +1, kein Partner. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H449:** Der Partner (s_b = −1) braucht −G oder eine andere Kopie-Kante-Zuordnung als H263. B2 ist keine Wahl neben S6 und Z5/H263 mehr, wenn die Prüfgleichung im Re-Sektor (wie hinter S4) und die Lesart C1 (Re-Felder mit Phase δ_ν/2, Ströme als Kommutatoren) als Bestand zählen. Bilanz H446–H449 in `Ergebnis_H449.md`.
+- **Nächster Schritt:** Entscheidung bei Marc: B2 als hergeleitet zählen (Bits 2 → 1) oder nicht?
+- Zuletzt vergeben H449, k679; **nächste freie Nummern H450, k680** (gegen parallele Threads prüfen). H446–H449 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
 ## 05.12.2026 · H448 (k678) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H448** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/h264_vorzeichen_re_h448/`, `Vorab_H448.md` vor der Rechnung, `Ergebnis_H448.md`, Skripte `k678_h264_vorzeichen_re_h448.py`, `k678b_gegenprobe.wl`): widerlegt. Die Prüfgleichung (λ > 0) legt im Re-Sektor nur das Strom-Vorzeichen fest (unsichtbar in der Lage), nicht die Positionsreihenfolge g/g⁻¹. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
