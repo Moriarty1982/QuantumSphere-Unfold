@@ -47,3 +47,5 @@ Kleine Fassung nur auf der Werkzeugseite (Muster 1.3.0); Kern (Teil I), Schaltun
 
 - `python tools/paper_release.py check --paper qam-standalone` nicht ausgeführt (vor der Reservierung ausführen).
 - Version-DOIs von Companion v5.11.0, Preprint 0.10.0 und OOTF 1.7.0 fehlen bis zur Reservierung (Metadaten, `references.tex`).
+
+**Veröffentlicht am 5.12.2026** (Freigabe des Autors, Vorschau des veröffentlichten Records geprüft): Version-DOI 10.5281/zenodo.24867382.
