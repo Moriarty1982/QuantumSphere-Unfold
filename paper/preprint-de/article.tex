@@ -77,8 +77,8 @@ Zwei in \(K=2\) folgt aus der Projektoreigenschaft des Kompensators, \(u^2=0\) a
 \(\delta_{\rm CP}\) lässt sich unter drei Setzungen relativ zur Zeitrichtung lesen und hängt an der Wahl zwischen zwei Wörterbüchern, die in den
 Sedenionen nicht zugleich gelten; für die Koide-Werte der Quarks findet sich kein Mechanismus, eine vierte Generation lässt der Bestand nicht zu,
 und ein Gedankenexperiment mit zwei Sonden gibt die Lichtablenkung der allgemeinen Relativitätstheorie wieder, ohne eine neue Zahl. Fassung 0.9.0
-nimmt die Runden v5-r06 bis v5-r17 und das Register v5-r18 auf (der Entwurf führt zusätzlich die Runden v5-r19 und v5-r20 nach) und prüft, was die Setzungen tragen; die Seed-Liste, der Maßstab dessen, was das Modell
-zusammen setzen muss, sinkt von elf auf neun strukturelle Setzungen (sieben Zahlen, zwei Bits). Die Ordnung der Neutrinomassen ist keine eigene Wahl,
+nimmt die Runden v5-r06 bis v5-r17 und das Register v5-r18 auf (der Entwurf führt zusätzlich die Runden v5-r19 bis v5-r21 nach) und prüft, was die Setzungen tragen; die Seed-Liste, der Maßstab dessen, was das Modell
+zusammen setzen muss, sinkt in Fassung 0.9.0 von elf auf neun strukturelle Setzungen (sieben Zahlen, zwei Bits; im Entwurf nach Runde v5-r21 nur noch ein Bit). Die Ordnung der Neutrinomassen ist keine eigene Wahl,
 sie folgt aus den Setzungen der Leptonphase; die Gewichte des Kompensators folgen aus der Erhaltung eines Stroms beim Spalten, einer Forderung, die die
 Feldgleichung nicht liefert; jeder Teil des Zählpostulats hat einen benannten Träger auf der Hopf-Sphäre, ohne dass einer begründet ist. Eine Massenwand
 des Kopienerzeugers gibt die Rapidität \(\tfrac12\ln3\) nur unter der Setzung, dass M die Rapidität der Stufe abliest, und der Fluss mit Querimpuls
@@ -88,7 +88,7 @@ und \(W\) sind angehalten, ebenso der Strang zu \(\hat N\) reell: Keine antiline
 reell ist die Wahl des Trägers \(s\), und Stromerhaltung beim Spalten ist mit der Zählregel nur bei \(m=0\) verträglich. Die Ladungsachse \(e_8\) folgt aus
 der Erhaltung der Ladung, der Gegenterm CT-003 ist auf ein Bit verkleinert (geladenes Lepton im Kern). Ein überlichtschnelles Graviton ist im Bestand
 ausgeschlossen. Kein Stabilitätsprinzip wählt die verbleibenden Bits, und der Seed ist einer von 85 Welten aus acht diskreten Wahlen, ausgezeichnet nur
-anthropisch und durch Daten; die vierte Komplement-Richtung ist ein Etikett für eine bestehende Setzung. Die Runde v5-r19 leitet die Klasse des geladenen Sektors her; das Bit B2, das das Vorzeichen von \(\sin\delta_{\rm CP}\) umkehrt, bleibt gesetzt und offen sind die Zuordnung der Ebene je Sektor und die Klasse im Re-Sektor, und ein Leck zwischen Materie-Frame und Dual-Frame gibt weder Vorzeichen noch Skala. Die Runde v5-r20 zeigt, dass das Leck auf Spinor-Ebene die chirale Drehung ist und die Masse die Sprungamplitude zwischen den Chiralitäten (\(\Gamma=m\) ohne Setzung); die Ladung sieht den Sprung nicht, nur der Dipolteil, dessen Bindung zweiter Ordnung abstoßend ist, sodass keine anziehende Leck-Kraft zwischen Teilchen positiver Energie folgt. Das Register ändert dadurch keinen Wert. Der Artikel beansprucht keine Lösung
+anthropisch und durch Daten; die vierte Komplement-Richtung ist ein Etikett für eine bestehende Setzung. Die Runde v5-r19 leitet die Klasse des geladenen Sektors her; das Bit B2, das das Vorzeichen von \(\sin\delta_{\rm CP}\) umkehrt, bleibt dort zunächst gesetzt, und offen sind die Zuordnung der Ebene je Sektor und die Klasse im Re-Sektor, und ein Leck zwischen Materie-Frame und Dual-Frame gibt weder Vorzeichen noch Skala. Die Runde v5-r20 zeigt, dass das Leck auf Spinor-Ebene die chirale Drehung ist und die Masse die Sprungamplitude zwischen den Chiralitäten (\(\Gamma=m\) ohne Setzung); die Ladung sieht den Sprung nicht, nur der Dipolteil, dessen Bindung zweiter Ordnung abstoßend ist, sodass keine anziehende Leck-Kraft zwischen Teilchen positiver Energie folgt. Die Runde v5-r21 streicht das Bit B2 aus der Seed-Liste (Entscheidung des Autors vom 5.~Dezember 2026): Es folgt aus S6, S8 und der Zuordnung der Kopien zu den Kanten (H263), mit der Prüfgleichung im Re-Sektor und der Lesart C1, die als Bestand gezählt und offen vermerkt sind; die Seed-Liste steht damit bei sieben Zahlen, einem Bit (Ebene) und neun strukturellen Setzungen, und \(\sin\delta_{\rm CP}=-0{,}980\) ist eine Folgerung, rückwärts geprüft und nicht blind gegenüber den Daten; OP4 bleibt offen. Das Register ändert dadurch keinen Wert. Der Artikel beansprucht keine Lösung
 der offenen Probleme. Er legt offen, welche Annahmen jede Rechnung mitführt und wo eine Herleitung ansetzen müsste. Die
 Rechnungen sind mit Wolfram Language geprüft, einzelne mit Python; maßgebliche Fassung ist der Quantum Sphaera Companion.
 Abschnitt~\ref{sec:predictions-0-9} hält die Vorhersagen dieser Fassung mit Datum fest (Stand 4.~Dezember 2026, Register des Companion v5.10.0);
@@ -422,6 +422,13 @@ M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r20: Leck M-
 \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/9e2f7c14f724ad2abd4f68987e67d615560674fd/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
 (Label \texttt{sec:v5-r20-leak-chiral});
 Rundennotizen in \texttt{notes/research/v5\_r20\_leck\_chiral/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
+
+\bibitem{layerv5r21}
+M.~Brendecke, \emph{Quantum Sphaera Companion, Forschungsschicht v5-r21: Reihenfolge der Re-Phasen, Prüfgleichung im Re-Sektor, Spannung \(\kappa\) aufgelöst, Bit B2 gestrichen (H446 bis H449)}, 5. Dezember 2026
+(Quellstand, erscheint mit einer späteren Companion-Version; Basis davor v5.10.0, \companiondoi).
+\href{https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/5ef27bc1118867599a31547c6662d7d8ba419908/sources/research/parts/v5-research-layers.tex}{Schichtdatei auf GitHub}
+(Label \texttt{sec:v5-r21-b2-order});
+Rundennotizen in \texttt{notes/research/v5\_r21\_b2\_reihenfolge/}, Ergebnis-Notizen in \texttt{hilbert\_shift\_felder\_2026\_11\_24/}.
 
 \bibitem{branchsign}
 M.~Brendecke, \href{https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/93819275b14eee577d273713c274fa01567161e9/notes/research/hilbert_shift_felder_2026_11_24/z6_zweig_h245}{\(\mathbb Z_6=\mathbb Z_3\times\mathbb Z_2\) und das Zweigvorzeichen},
