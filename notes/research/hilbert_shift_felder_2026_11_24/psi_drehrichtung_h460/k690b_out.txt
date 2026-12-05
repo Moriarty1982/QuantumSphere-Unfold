@@ -1,0 +1,16 @@
+k690b (H460), Wolfram exakt (mcp__Wolfram__WolframLanguageEvaluator), ein zustandsloser Block unter 60 s, symbolisch in delta, kanonischer Fall (e1,e2,e4).
+Warnung Symbol::undefined2 (nur lokale Namen in Module) und General::messages: harmlos. Nicht in Wolfram: Pruefgleichung, Kette, Re-Sektor (nur Python, k690).
+LAUF 1 (Fehler im Test, nicht im Befund): Zeile 3 verglich tau_-^k U0 mit H293[-k] (Phase -2 pi k/3), richtig ist Phase +2 pi k/3 mit Richtung n_(-k); sie gab {False, False}.
+Alle uebrigen Zeilen von Lauf 1 waren mit Lauf 2 gleich. Zeile 3 im Skript korrigiert, ganzer Block erneut gelaufen (Lauf 2, unten, das ist das Skript k690b_gegenprobe.wl).
+LAUF 2 (massgeblich):
+g n_k = n_k+1: True; g^3 = 1: True
+sigma=+1: tau^k U0 == H293_k (k=1,2): {True, True}
+sigma=-1: tau^k U0 == u(2Pi k/3 - d, n_(-k)) (Phase +, Richtung rueckwaerts = H293-Felder des Tripels (n0,n2,n1), k=1,2): {True, True}
+sigma=-1: tau^k U0 == H293_k (Etikett wie gegeben, k=1,2) [erwartet False]: {False, False}
+Umbenennung: tau_(++)^-k U0 == U_-k: {True, True}; (psi^-1 g^-1) = tau_(++)^-1: True
+Automorphismus A (n1<->n2): A g A^T == g^T: True; [A,psi]=0: True; A tau+ A^T == tau-: True
+[A,G]=0 (G = -L(e8)/2 - R(e8), Sedenionen): True; [g,G]=0: True
+A F+_k == F-_k (k=1,2): {True, True}
+x = 3Pi/4 (135 Grad): charpoly C_g == charpoly C_g^-1 (14 Richtungen): True; Eigenwerte C_g: {0., 0.633975, 2.36603}; C_g^-1: {0., 0.633975, 2.36603}
+x = 5Pi/4 (225 Grad): charpoly C_g == charpoly C_g^-1 (14 Richtungen): True; Eigenwerte C_g: {0., 0.633975, 2.36603}; C_g^-1: {0., 0.633975, 2.36603}
+C_tau(delta*=x-2pi/3) == C_g(x), sigma=+1 und -1 (x = 5Pi/4): {True, True}
