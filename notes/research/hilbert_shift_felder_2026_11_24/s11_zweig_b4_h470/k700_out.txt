@@ -1,0 +1,131 @@
+======================================================================================================================================================
+H470 (k700)  Zweig-Rolle von S11 (sigma_Re = sigma_Im, H378) gegen relative Orientierung sigma_rel (H461); Teile A-D gemaess Vorab_H470.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 14 s. Fano-Geraden [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]; Konfigurationen (N) 1344, (G) 336 (k606: 1344, 336); (N) gleich k691-TRIPS als Menge: True.
+Definitionen: sigma_X := sign(sigma*lambda) der Pruefgleichung (H378 k606 sl, = sigma_P in H460/H461); eps_X := Drehsinn der Phasen (H461). Feld u(2 pi (eps m + j)/3 - s delta, n_m).
+Z1 Kontrolle gegen k606_out.txt (kanonisch (e1,e2,e4), eps = +1, j = 0, s = +1): sigma*lambda, Rest^2
+    pi/12 - phi (Im)            : +1.9438753084, 0.0553371964   (k606 N: +1.9438753084, 0.0553371964; Abw. 2.1e-11, 3.2e-11)
+    pi/6 - phi (Re)             : +0.4704771891, 0.9446628036   (k606 N: +0.4704771891, 0.9446628036; Abw. 1.1e-11, 3.2e-11)
+    pi/6 + phi (Re verworfen)   : -0.4704771891, 0.9446628036   (k606 N: -0.4704771891, 0.9446628036; Abw. 1.1e-11, 3.2e-11)
+    erste G-Konfiguration, pi/12 - phi: -1.9438753084, 0.0553371964   (k606 G: -1.9438753084, 0.0553371964)
+    k517 loes (sigma_P) am Baumpunkt delta = pi/12, eps = +1: [1]  (sigma*lambda dort: +2.000000)
+
+======================================================================================================================================================
+A  Beziehung sigma_X <-> eps_X je Sektor ueber alle Konfigurationszeilen (Lagen N, G; Kopien = Zuordnung j und Reihenfolge eps; Zeitvorzeichen s; delta-Zweig)
+======================================================================================================================================================
+A0 Zeilen gerechnet: 100800 (Lage x delta-Zweig x eps x j x s x Tripel); Rechenzeit 15 s
+A1 Formel sigma*lambda = 2 l sin(6 s delta), Rest^2 = cos^2(6 delta) (l = +1 N, -1 G) gegen ALLE Zeilen: max |Abw.| sigma*lambda 8.0e-15, Rest^2 2.2e-15
+A2 sigma_X = sign(sigma*lambda) nach (Lage, delta-Zweig, s) und eps; Mengen der auftretenden Werte ueber alle j und alle Tripel:
+   Lage delta                    s | eps=+1: sigma (Zeilen) | eps=-1: sigma (Zeilen) | eps-unabhaengig | = l*s*sign sin 6 delta
+   N    Im: pi/12 - phi         +1 | {1: 4032} | {1: 4032} | True | +1 True
+   N    Im: pi/12 - phi         -1 | {-1: 4032} | {-1: 4032} | True | -1 True
+   N    Im/Re: pi/12 (Baum)     +1 | {1: 4032} | {1: 4032} | True | +1 True
+   N    Im/Re: pi/12 (Baum)     -1 | {-1: 4032} | {-1: 4032} | True | -1 True
+   N    Re: pi/6 - phi          +1 | {1: 4032} | {1: 4032} | True | +1 True
+   N    Re: pi/6 - phi          -1 | {-1: 4032} | {-1: 4032} | True | -1 True
+   N    Re: pi/6 + phi          +1 | {-1: 4032} | {-1: 4032} | True | -1 True
+   N    Re: pi/6 + phi          -1 | {1: 4032} | {1: 4032} | True | +1 True
+   N    Re: 0,3                 +1 | {1: 4032} | {1: 4032} | True | +1 True
+   N    Re: 0,3                 -1 | {-1: 4032} | {-1: 4032} | True | -1 True
+   G    Im: pi/12 - phi         +1 | {-1: 1008} | {-1: 1008} | True | -1 True
+   G    Im: pi/12 - phi         -1 | {1: 1008} | {1: 1008} | True | +1 True
+   G    Im/Re: pi/12 (Baum)     +1 | {-1: 1008} | {-1: 1008} | True | -1 True
+   G    Im/Re: pi/12 (Baum)     -1 | {1: 1008} | {1: 1008} | True | +1 True
+   G    Re: pi/6 - phi          +1 | {-1: 1008} | {-1: 1008} | True | -1 True
+   G    Re: pi/6 - phi          -1 | {1: 1008} | {1: 1008} | True | +1 True
+   G    Re: pi/6 + phi          +1 | {1: 1008} | {1: 1008} | True | +1 True
+   G    Re: pi/6 + phi          -1 | {-1: 1008} | {-1: 1008} | True | -1 True
+   G    Re: 0,3                 +1 | {-1: 1008} | {-1: 1008} | True | -1 True
+   G    Re: 0,3                 -1 | {1: 1008} | {1: 1008} | True | +1 True
+A3 Ergebnis: sigma_X ist in allen Zeilen eps_X-unabhaengig (und j-unabhaengig): True; sigma_X = l * s * sign(sin 6 delta) in allen Zeilen: True.
+A4 Zahlenwert: Streuung von sigma*lambda ueber Tripel innerhalb je (Lage, delta, eps, j, s): max 6.7e-16; |sigma*lambda(eps=+1) - sigma*lambda(eps=-1)| (Stichprobe, alle j): max 9.5e-15
+   => eps_X (Drehsinn) und j (Kopie-Klasse) gehen in sigma_X nicht ein; sigma_X haengt nur an (Lage l, Zeitvorzeichen s, Winkel delta).
+A5 Zusatzlesart 'Sektor als Ganzes konjugiert' (s_X = eps_X; K auf einem Sektor allein bildet (eps,s) auf (-eps,-s) ab): dann gilt in den Zeilen s = eps:  sigma_X = l * eps_X * sign(sin 6 delta) (Gegenprobe aus der Tabelle A2: eps = s = -1 gibt das Vorzeichen von s = -1).
+   geprueft in allen Zeilen mit s = eps: True
+
+======================================================================================================================================================
+B  sigma_Re * sigma_Im gegen sigma_rel = eps_R * eps_I (gleiches Tripel in beiden Sektoren, wie k691/Bestand)
+======================================================================================================================================================
+Re-Zeilen: eps_R, j_R, s_R, delta_R in {pi/6 - phi, pi/6 + phi}; Im-Zeilen: eps_I, j_I = 0, s_I in {+1, -1}, delta_I = pi/12 - phi (H293 hat s_I = +1, j_I = 0; s_I = -1 als Erweiterung).
+B1 alle 161280 Paarzeilen: sigma_Re*sigma_Im == sigma_rel in 80640 Zeilen (0.5000).
+B2 Zaehlung (Lage, Re-Zweig, sigma_Re*sigma_Im, sigma_rel): Zeilen, alle s_R, s_I:
+    ('G', 'pi/6 + phi', -1, -1): 4032
+    ('G', 'pi/6 + phi', -1, 1): 4032
+    ('G', 'pi/6 + phi', 1, -1): 4032
+    ('G', 'pi/6 + phi', 1, 1): 4032
+    ('G', 'pi/6 - phi', -1, -1): 4032
+    ('G', 'pi/6 - phi', -1, 1): 4032
+    ('G', 'pi/6 - phi', 1, -1): 4032
+    ('G', 'pi/6 - phi', 1, 1): 4032
+    ('N', 'pi/6 + phi', -1, -1): 16128
+    ('N', 'pi/6 + phi', -1, 1): 16128
+    ('N', 'pi/6 + phi', 1, -1): 16128
+    ('N', 'pi/6 + phi', 1, 1): 16128
+    ('N', 'pi/6 - phi', -1, -1): 16128
+    ('N', 'pi/6 - phi', -1, 1): 16128
+    ('N', 'pi/6 - phi', 1, -1): 16128
+    ('N', 'pi/6 - phi', 1, 1): 16128
+B3 nur gemeinsame Hand S6 (s_R = s_I = +1), Zaehlung (Lage, Re-Zweig, sigma_Re*sigma_Im, sigma_rel):
+    ('G', 'pi/6 + phi', -1, -1): 2016
+    ('G', 'pi/6 + phi', -1, 1): 2016
+    ('G', 'pi/6 - phi', 1, -1): 2016
+    ('G', 'pi/6 - phi', 1, 1): 2016
+    ('N', 'pi/6 + phi', -1, -1): 8064
+    ('N', 'pi/6 + phi', -1, 1): 8064
+    ('N', 'pi/6 - phi', 1, -1): 8064
+    ('N', 'pi/6 - phi', 1, 1): 8064
+B4 Faktor F = (sigma_Re*sigma_Im) * sigma_rel je (Re-Zweig, s_R, s_I, sigma_rel); F ist konstant, wenn der Faktor nur an Zweig und s liegt:
+    Zweig pi/6 + phi, s_R -1, s_I -1, sigma_rel -1: F in [1]
+    Zweig pi/6 + phi, s_R -1, s_I -1, sigma_rel +1: F in [-1]
+    Zweig pi/6 + phi, s_R -1, s_I +1, sigma_rel -1: F in [-1]
+    Zweig pi/6 + phi, s_R -1, s_I +1, sigma_rel +1: F in [1]
+    Zweig pi/6 + phi, s_R +1, s_I -1, sigma_rel -1: F in [-1]
+    Zweig pi/6 + phi, s_R +1, s_I -1, sigma_rel +1: F in [1]
+    Zweig pi/6 + phi, s_R +1, s_I +1, sigma_rel -1: F in [1]
+    Zweig pi/6 + phi, s_R +1, s_I +1, sigma_rel +1: F in [-1]
+    Zweig pi/6 - phi, s_R -1, s_I -1, sigma_rel -1: F in [-1]
+    Zweig pi/6 - phi, s_R -1, s_I -1, sigma_rel +1: F in [1]
+    Zweig pi/6 - phi, s_R -1, s_I +1, sigma_rel -1: F in [1]
+    Zweig pi/6 - phi, s_R -1, s_I +1, sigma_rel +1: F in [-1]
+    Zweig pi/6 - phi, s_R +1, s_I -1, sigma_rel -1: F in [1]
+    Zweig pi/6 - phi, s_R +1, s_I -1, sigma_rel +1: F in [-1]
+    Zweig pi/6 - phi, s_R +1, s_I +1, sigma_rel -1: F in [-1]
+    Zweig pi/6 - phi, s_R +1, s_I +1, sigma_rel +1: F in [1]
+B5 Folge: sigma_Re*sigma_Im = s_R * s_I * beta_Re * beta_Im  mit beta_X = sign(sin 6 delta_X) (l kuerzt sich, eps und j gehen nicht ein). Der Faktor zwischen beiden Groessen ist s_R*s_I*beta_Re*beta_Im*eps_R*eps_I.
+   Bei S6 (s_R = s_I = +1) bleibt beta_Re*beta_Im: +1 am Zweig pi/6 - phi, -1 am Zweig pi/6 + phi. sigma_rel nimmt in jedem dieser Faelle beide Werte an (Tabelle B3).
+B6 mit der Zusatzlesart A5 (s_X = eps_X, j = 0): Zaehlung (Re-Zweig, sigma_rel, sigma_Re*sigma_Im):
+    ('pi/6 + phi', -1, 1): 3360
+    ('pi/6 + phi', 1, -1): 3360
+    ('pi/6 - phi', -1, -1): 3360
+    ('pi/6 - phi', 1, 1): 3360
+   Ergebnis: auch dann gilt sigma_Re*sigma_Im = sigma_rel nur am Zweig pi/6 - phi (dort Gleichheit); am Zweig pi/6 + phi ist sie Gegenzeichen. Die Gleichsetzung ist nur mit dem Zweig selbst als Eingabe moeglich (zirkulaer).
+
+======================================================================================================================================================
+C  Zweig unter B4 (Z01: t = 0, ein g, j = 0), S6 (s_Re = +1), S8 ohne die Zweig-Rolle von S11
+======================================================================================================================================================
+C1 B4-Zeile Z01: eps_R = eps_I = +1 (ein g, sigma_rel = +1), j_R = 0, s_R = s_I = +1 (S6: +G). Beide Re-Zweige, alle Tripel:
+    Lage N, Zweig pi/6 - phi: (sigma_Re, sigma_Im, Produkt) -> Zeilen {(1, 1, 1): 1344}; |sigma*lambda|_Re 0.47048, Rest^2 0.94466
+    Lage N, Zweig pi/6 + phi: (sigma_Re, sigma_Im, Produkt) -> Zeilen {(-1, 1, -1): 1344}; |sigma*lambda|_Re 0.47048, Rest^2 0.94466
+    Lage G, Zweig pi/6 - phi: (sigma_Re, sigma_Im, Produkt) -> Zeilen {(-1, -1, 1): 336}; |sigma*lambda|_Re 0.47048, Rest^2 0.94466
+    Lage G, Zweig pi/6 + phi: (sigma_Re, sigma_Im, Produkt) -> Zeilen {(1, -1, -1): 336}; |sigma*lambda|_Re 0.47048, Rest^2 0.94466
+C2 Was B4/S6 an den beiden Zweigen unterscheidet: Kopplungsterm |W[G]| (H461 G2), Bahn und Prüfgleichung loesbar am Zweig? (alle 1344 (N)-Tripel, Z01-Zeile):
+    |W[G]| (24 Tripel): {'pi/6 - phi': (1.5, 1.5), 'pi/6 + phi': (1.5, 1.5)}  -> Kopplung ist an beiden Zweigen gleich (3/2), waehlt den Zweig nicht.
+    Bahn Re-Felder (eps_R = +1, j = 0) unter tau_(+G) = psi g, kanonisch: Zweig pi/6 - phi 2.2e-16 , Zweig pi/6 + phi 1.1e-16  (beide Bahn ja, Rest 0).
+C3 Observable im k664-Modell (kappa = 1, Z01-Lesart, s_Re = +1, s_Im = +1, ein g, j = 0) mit x = +phi (Re-Phase aus pi/6 - phi) und x = -phi (aus pi/6 + phi); `rows` aus k664 (Rollen: Basis/Partner/passt/keins):
+    x = +phi (Zweig pi/6 - phi): Lage a = -31.13381; s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+    x = -phi (Zweig pi/6 + phi): Lage a = +151.13381; keins
+    Anmerkung: Das Observable-Modell k664 nimmt den Datenwert phi als Eingabe (x); dass x = -phi die Daten nicht trifft, ist Daten-Eingabe (H245/H413: Positivitaet), nicht Folge von B4, S6, S8.
+C4 Ergebnis: Unter B4 (Z01), S6, S8 bleiben beide Zweige zulaessig (sigma_rel = +1, Kopplung |W| = 3/2, Bahn ja an beiden). Den Zweig wechselt nur das Vorzeichen von sin 6 delta_Re, das mit eps_R, j, t nicht zusammenhaengt.
+
+======================================================================================================================================================
+D  Kontrolle: Erzwingt B4 die reelle Form (G = 1)?  Feldebene: antilineare Selbstsymmetrie K*A der Z01-Konfiguration (A in den 1344 Automorphismen aus signierten Permutationen)
+======================================================================================================================================================
+D1 Z01, Datenzweig (pi/6 - phi, pi/12 - phi): Automorphismen A (von 1344) mit A K F = F (beide Sektoren, als Menge): 0; mit A F = F (linear): 1; kleinster Rest antilinear 5.94e-01
+D1 Z01, Baum (pi/12, pi/12): Automorphismen A (von 1344) mit A K F = F (beide Sektoren, als Menge): 0; mit A F = F (linear): 1; kleinster Rest antilinear 5.18e-01
+D1 Kontrolle delta = 0 beide Sektoren: Automorphismen A (von 1344) mit A K F = F (beide Sektoren, als Menge): 1; mit A F = F (linear): 1; kleinster Rest antilinear 6.66e-16
+D1 Kontrolle delta = pi/6 (Sektoren): Automorphismen A (von 1344) mit A K F = F (beide Sektoren, als Menge): 1; mit A F = F (linear): 1; kleinster Rest antilinear 2.22e-16
+D2 B4 selbst: die Optionen (eps, j, t) sind lineare Abbildungen (psi-Potenzen, g-Schritte, Umbenennen k -> -k = Automorphismus A der G2, H460 K1: Rest 6e-16); sie waehlen unter den Bestandsabbildungen, erzeugen keine antilineare Symmetrie.
+D3 Uebernommen (nicht neu hergeleitet): H414 K1-K3 (2688 Abbildungen, vier Klassen; unter S6 wirken die ungeraden Elemente als z -> A z-quer mit det A = -1, nie G = +/-1), H413 K2 (reelle Form nicht erzwungen, aendert Messgroessen).
+
+Gesamtrechenzeit 29 s.
+Ende k700.
