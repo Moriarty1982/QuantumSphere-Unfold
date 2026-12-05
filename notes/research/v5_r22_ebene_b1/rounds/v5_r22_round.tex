@@ -1,0 +1,147 @@
+\clearpage
+% ============================================================================
+\section*{v5-r22 Source-Only: Plane of the \texorpdfstring{\(\theta_{12}\)}{theta12} Perturbation, Offset Reading, Bit B1 Struck from the Seed List (H450--H451)}
+\addcontentsline{toc}{section}{v5-r22 Source-Only: Plane of the \texorpdfstring{\(\theta_{12}\)}{theta12} Perturbation, Offset Reading, Bit B1 Struck from the Seed List (H450--H451)}
+\label{sec:v5-r22-plane-b1}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r21 (Section~\ref{sec:v5-r21-b2-order}) had struck the bit B2 and left the seed list at \(7\) numbers, \(1\) bit and \(9\) structural settings.  The last bit, B1 (the plane of the \(\theta_{12}\) perturbation: without the plane \(\theta_{12}\) lies \(2.48\,\sigma\) off), was set and demanded by \((\theta_{12},\theta_{13})\).  On 5 December 2026 two tests followed, each with an advance note committed before the computation: whether B1 follows from Z5 (dictionary copy \(\leftrightarrow\) edge, H263) (H450); whether the reading of the coupling as offset \(\Delta o\) (and not as force or node copy) follows from Z4 (linear share reading) and S3 (tree undisturbed) (H451).  H450 held partly (criterion K5, the offset reading as a counted entry, was not met); H451 closes exactly this gap.  On the basis of both the author then decided on 5 December 2026 to strike B1 as a double count of Z5.  The list now has \(7\) numbers, \(0\) bits and \(9\) structural settings.
+All results are recorded as they stand.  The layer contains no computation of its own: it records the three items (two tests and the decision) with their verdicts, reservations and status.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r22 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed; the register of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) is not touched either: no row moves, no value moves.
+
+The notation of the earlier layers is used; the layer introduces no new input.  Write \(o_k(\delta)=\cos(\delta+2\pi k/3)\) for the three copies, \(\delta_{\rm vac}=\pi/6-x\) and \(\delta_{\rm tree}=\pi/6\) for the phase at the vacuum and at the tree, \(\Delta o=o(\delta_{\rm vac})-o(\delta_{\rm tree})\) for the offset (H261), \(P=\kappa(\cos a\,E_1+\sin a\,E_2)\) for the perturbation with strength \(\kappa\) and position \(a\) in the plane \(\mathrm{span}\{E_1,E_2\}\) (H258, k525), \(G_{\rm anti}\) for the antisymmetric block of the \(3\times3\) space, \(L\) for the equivariant map from the copies to \(G_{\rm anti}\) (normalization \(\|Lu\|=2\), single-copy rule of H258), \(\mathrm{Z01}=-31.1338^\circ\) for the position of the Z01 hit (formula of H263 with \(a_0=30^\circ\), seed Z5), and \(S_3\) for the group of the twelve assignments of the copies (H258).  Z4 is the share reading (\(\lambda=\tfrac23\), H261/H379), S3 the tree as undisturbed reference with common offset, Z5 the dictionary of H263 with its global sign.
+
+\subsection*{v5-r22 strand plane and offset reading (H450--H451)}
+\label{subsec:v5-r22-strand}
+
+\paragraph{Theoremlet v5-r22.1 (H450, k680 in Python, importing the k475 and k525 machinery, k680b in Wolfram, exact; advance note f7eba153; scripts \texttt{k680\_\allowbreak ebene\_\allowbreak b1\_\allowbreak h450.py}, \texttt{k680b\_\allowbreak gegenprobe.wl}).  Holds partly (partly not blind).}
+Does the bit B1 (plane) follow from Z5?  The plane is fixed by the equivariant copy coupling; B1 is not a choice of its own.  Criterion K5 (the offset reading as a counted entry) is not met.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Plane \(=\) doublet (K1, met).  For all \(12\) assignments of the copies \(S_3\) (H258) the projector onto the doublet in \(G_{\rm anti}\) equals the projector onto \(\mathrm{span}\{E_1,E_2\}\) exactly (remainder \(\le8\cdot10^{-16}\); Wolfram: \(P_d-P_E=0\) symbolically, \(12\) of \(12\)).  The remainder, the circulation, is the sign representation in only \(6\) of \(12\), in the other \(6\) it is the trivial representation; this does not matter for ``plane \(=\) doublet''.  Read literally as pure permutation matrices (\(A\to PAP^T\)) the identification does not hold (sign vector \(j_{01}+j_{12}-j_{02}\), \(\|P_{\rm Dub}-P_{\rm plane}\|_F=4/3\)): \(T\) carries a sign, and the position \(S_3\) of the assignments acts through signed permutations (\(6\) with, \(6\) without \(K\)).  The basis \(e_1,e_2\) of the k471/k475 machinery equals the basis \(E_1,E_2\) of k525 (remainder \(4\cdot10^{-16}\)), the angle \(a\) is the same quantity; Z01 gives \(-31.1338^\circ\) at \(x=\varphi=0.0395773407\) (H263).
+\item[(B)] Offset in the doublet (K2, met).  \(\sum_k\Delta o_k(x)=0\) exactly for every \(x\) (Wolfram \(0\) symbolically; Python at most \(7\cdot10^{-16}\) over \(16\) values including \(x=\varphi\)), likewise \(\sum_ko_k(d)=0\) for every \(d\).  So \(\Delta o\) lies in the doublet, \(\|\Delta o\|^2=6\sin^2(x/2)\) exactly.  The Schur argument is not needed; it would exist only in \(6\) of \(12\) assignments.
+\item[(C)] All couplings circulation-free (K3, met).  All \(12\) equivariant couplings (dimension \(1\) each, \(\|Lu\|=2\)) are free of circulation (share \(\le2\cdot10^{-14}\) in Python, \(0\) symbolically in Wolfram).  Strength \(\kappa(\Delta o)=2\sqrt6\sin(x/2)=0.096938\) for all (with the share \(\tfrac23\): \(4\sqrt{2/3}\sin(x/2)=0.064625\), as in k525).  Position exactly \(a=k\cdot30^\circ\pm x/2\) (Wolfram, symbolic test \(c_1+ic_2=\kappa e^{ia}\) for all \(12\)).
+\item[(D)] No assignment with \(a\equiv0\) (K4, met).  The position is always \(k\cdot30^\circ\pm x/2\) with \(x\ne0\), so none of the \(12\) gives \(a\equiv0\) (mod \(180^\circ\)) exactly.  Two assignments have the line \(0^\circ\) in first order: Z02 (\(a=-x/2=-1.1338^\circ\)) and Z06 (\(a=+x/2\)), with the same strength as k525 \texttt{plane=False} (ratio \(1.000000\)); direction differs by \(1.1338^\circ\) (\(\cos=0.99980421\)).  Mixing against data: \texttt{plane=False} (\(a=0\) exactly) \(\theta_{12}\) \(+2.46\sigma\) (\(\sin^2=0.31935\)), \(\theta_{13}\) \(+0.79\sigma\), \(\theta_{23}\) \(+1.39\sigma\), \(\delta_{CP}=91.08^\circ\); Z02 \(\theta_{12}\) \(+2.37\sigma\) (\(0.31874\)), \(\theta_{13}\) \(+0.76\sigma\), \(\delta_{CP}=91.47^\circ\); Z06 \(\theta_{12}\) \(+2.56\sigma\) (\(0.31996\)), \(\theta_{13}\) \(+0.81\sigma\), \(\delta_{CP}=90.69^\circ\).  With reversed global sign (\(s=-1\)): \(\theta_{13}\) \(-26\sigma\), excluded.  ``Plane off'' (\(a=0\) exactly, \(2.46\sigma\)) is no value of an equivariant coupling; the nearest, Z02 and Z06 at \(\mp x/2\), lie in the rejection zone of H347.
+\item[(E)] Control (met).  \texttt{full\_model} with \(a_0=30^\circ\), edge \(=-1\) gives \(a=-31.13380729^\circ\), \(\kappa=0.06462531\), equal to \(P(\mathrm{H263},\mathrm{Z01})=\tfrac23L(\Delta o)\) with \(\|\Delta P\|_F=2.4\cdot10^{-16}\) (criterion \(10^{-10}\)); the mixing agrees in both machineries (\(\sin^2\theta_{12}=0.30404559\), \(\sin^2\theta_{23}=0.49448760\), \(\sin^2\theta_{13}=0.02179667\), \(\delta_{CP}=101.51064^\circ\); difference \(\le10^{-15}\)).
+\end{enumerate}
+Not met (K5): the coupling to \(\Delta o\) (``offset reading'', subtraction of the tree) stands in H261 as one of two readings (offset, force) with the same factor \(\tfrac23\) and in leading order the same strength \(2\sqrt{2/3}\,x\), which differ in position (Z01: offset \(-31.13^\circ\), force \(-32.27^\circ\)); H258 (C5) shows that the coupling to the whole \(o\) instead of \(\Delta o\) destroys the mixing.  In the seed list Z4 names only the share reading, Z5 only \(a_0=30^\circ\), S3 the tree \(\pi/6\) with common offset: no row carries ``\(P\) couples to \(\Delta o\)''.  The reading is named but not counted.
+Verdict (criterion of the advance note): holds partly (K1--K4 met, K5 not).  Python and Wolfram agree (projectors, \(\sum\Delta o_k\), circulation share and positions symbolically; mixing numbers to \(10^{-15}\)).
+\emph{Derived (not blind, fixed beforehand by Schur and computation):} plane \(=\) doublet and circulation-freedom of the doublet couplings follow from representation theory (every equivariant map from the copy doublet lands in the doublet of \(G_{\rm anti}\)); \(\sum\Delta o_k=0\) is an identity; the position \(k\cdot30^\circ\pm x/2\) is exact.  \emph{Blind/new:} the split \(6+6\) (sign/trivial), that the doublet is the k525 plane in both cases, and the assignment ``plane off'' \(\to\) Z02/Z06 with their \(\sigma\) values.  \emph{Set (stays):} the dictionary H263 (Z5) with its global sign, the share reading \(\lambda=\tfrac23\) (Z4), the reading ``coupling to \(\Delta o\)'' (tree subtraction), the single-copy normalization.  \emph{After the fact:} Z01 \(=\) W2\(\Delta\) of H254 stays after the fact and not blind (H263); all copy couplings of the stock lie in the plane and far from \(a\equiv0\) (offset \(-31.13^\circ\), force \(-32.27^\circ\), node copy \(-30^\circ\), whole \(o\) \(+57.73^\circ\)); ``plane off'' needs \(K_2\) from first-order mass conservation (H206) instead of the copy coupling, a different principle that does not go with Z5.  K1--K3 stood before the computation through Schur and H258/H263; their fulfilment is a tidying of the book-keeping, not a new derivation.
+Seed list: unchanged at the moment of the test (\(7\), \(1\), \(9\)); B1 gets the remark ``H450: plane \(=\) \(S_3\) doublet of \(G_{\rm anti}\); every equivariant copy coupling lies in it, none exactly at \(a\equiv0\); `plane off' needs \(K_2\) from H206 and is incompatible with Z5; B1 is a double count of Z5''.
+
+\paragraph{Theoremlet v5-r22.2 (H451, k681 in Python, importing the k475 and k525 machinery, k681b in Wolfram, exact; advance note 92cae0c3; scripts \texttt{k681\_\allowbreak versatz\_\allowbreak kraft\_\allowbreak h451.py}, \texttt{k681b\_\allowbreak gegenprobe.wl}).  Holds (not blind).}
+Does the offset reading (coupling to \(\Delta o\)) follow from S3 and the share reading of Z4?  Yes, with two reservations.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Force and node copy not affine in \(o\) (K1, met formally).  The force \(F(\delta)=6\sin6\delta\,\partial o/\partial\delta\) contains exactly the 5th and 7th harmonic only (\(F_k=-3[\cos(5\delta-2\pi k/3)-\cos(7\delta+2\pi k/3)]\); Wolfram: coefficients \(n=0\)--\(4,6,8\) symbolically \(0\), \(n=5,7\) modulus \(3\) per component); the share of \(n=0,1\) in \(F\) is \(0\), so there is no affine representation \(M\cdot o+b\) (\(o\) has only \(n=0,1\)).  Least squares \(M\cdot o(\delta)+b\) on \([0,2\pi)\) (\(1440\) points): remainder of \(F\) RMS \(3.0\) (relative \(1.0\), the whole energy); node copy \(N=(\pi/6-\delta)\,\partial o/\partial\delta|_{\rm tree}\) (sawtooth, all harmonics, energy share \(n\le1\): \(0.808\)) RMS \(0.80\) (relative \(0.63\)); control \(\Delta o\): remainder \(1.4\cdot10^{-15}\).  Locally around \(\pi/6\pm0.2\): maximal remainder \(F\) \(6.4\cdot10^{-1}\), \(N\) \(5.3\cdot10^{-4}\) (both \(>10^{-6}\)).  But locally the remainder scales with \(w^3\) (exponent \(2.87\)--\(3.00\) for \(F\), \(3.00\) for \(N\)): \(F=36\,N+O(x^2)\), and both are affine in \(o\) at the tree up to terms of third order in \(x\).  At \(x=\varphi\) (interval \(\pm0.0396\)) the maximal remainder is \(5.6\cdot10^{-3}\) for \(F\) (relative \(2.6\cdot10^{-3}\)) and \(4.1\cdot10^{-6}\) for \(N\) (relative \(6.9\cdot10^{-5}\)).  ``Not affine'' holds formally (criterion \(>10^{-6}\)); numerically the difference to \(\Delta o\) is small (position \(1.1^\circ\), H261).
+\item[(B)] Affine equivariant couplings (K2, met in reading (b), not in the strict reading).  Unknown \(P(o)=A\,o+b\) (\(A\): \(3\times3\), \(b\in G_{\rm anti}\)), \(12\) assignments from k475, equations \(AS_c=M_tA\), \(AR=M_sA\), \(P(o_{\rm tree})=0\).  (b) \(A\) equivariant, \(b\) free (\(=-A\,o_{\rm tree}\)): raw dimension \(1\) (\(6\) assignments) or \(2\) (the other \(6\); the extra is the singlet input, which does not act on \(\sum o=0\)); \emph{effective dimension} (functions on the data space) \(1\) in all \(12\), and \(P(o_{\rm vac}(x))\parallel L(\Delta o(x))\) (\(|1-|\cos||\le2.2\cdot10^{-16}\) at \(5\) values of \(x\)); Wolfram: the same numbers exactly.  (c) only \(A\) equivariant (without the tree condition): effective dimension \(1\).  (a) strict (\(b\) also invariant): effective dimension \(0\) in all \(12\) (raw dimension \(0\) or \(1\), the rest is the singlet input): a fixed tree \(o_{\rm tree}\) is not fixed under the copy \(S_3\), the subtraction \(b=-A\,o_{\rm tree}\) is \emph{not} equivariant.  The tree subtraction is therefore no result of equivariance but the additional input ``no share at the tree'' (S3, \(x\to0\)).  If only the tree stabilizer \(S_b\) (\(o_k\to-o_{1-k}\)) is demanded, the space is \(3\)-dimensional (effective): equivariance under the whole \(S_3\) reduces it to \(1\).
+\item[(C)] The whole \(o\) violates S3 (K4, met).  \(P=\lambda\cdot\tfrac23\cdot L(o_{\rm tree})\) (whole \(o\), Z01, H258 normalization) at \(x=0\) has \(|P|=1.633\) (\(25.3\times\kappa(\Delta o)=0.0646\)).  The mass fit of the charged leptons fails in the single-start path (k525, as H258/H261) in \(24\) of \(24\) (\(12\) assignments \(\times\,\lambda=\pm1\)); an own multi-start (\(72\) starts) finds \(8\) solutions each, with which the tree is not TM1: deviation from TM1 \((\theta_{13},\theta_{12},\theta_{23})\) for Z01 \(\lambda=+1\) \((+711\sigma,+20.6\sigma,+24.7\sigma)\), \(\lambda=-1\) \((+711\sigma,+78.6\sigma,+24.7\sigma)\); over all \(24\) at least \(>20\sigma\), at most \(1181\sigma\); none of the \(24\) stays within \(1\sigma\) of TM1 (TM1 itself, \(P=0\), \(x=0\): \(\sin^2\theta_{13}=0\), \(\sin^2\theta_{12}=\tfrac13\), \(\sin^2\theta_{23}=\tfrac12\), \(\delta_{CP}=90^\circ\)).  Compare H258 C5: whole \(o\) at the vacuum \(x=\varphi\) also gives \(>20\sigma\).  The coupling to the whole \(o\) violates S3 (tree \(=\) undisturbed).
+\item[(D)] Control (met).  Z01 offset: position \(-31.133807^\circ\), \(\kappa=0.06462531\) (H261 V1: \(-31.1338^\circ\), \(0.064625\)); mixing \(\theta_{13}\) \(0.02180\) (\(-1.22\sigma\)), \(\theta_{12}\) \(0.30405\) (\(+0.07\sigma\)), \(\theta_{23}\) \(0.49449\) (\(+1.44\sigma\)), \(\delta_{CP}=101.51^\circ\) as in k478.
+\end{enumerate}
+Text check (K3, met): H261 (advance note, idea): the currents see \(c_k=\tfrac23o_k\), the share reading is linear in \(o\).  The seed list (Z4: \(\lambda=\tfrac23\), ``set is the share reading (H379)'') carries no row ``\(V=\cos6\delta\)'' (only in H261 result as set for the force reading), no row ``node copy rule'' and no row ``force''; a search for ``cos 6'' in \texttt{Seed\_\allowbreak Liste.md} has no hit.  The offset reading needs no further input beyond share (Z4), tree (S3) and plane/normalization (H258).
+Verdict (criterion of the advance note): holds (K1--K4 met), with two reservations.  Python and Wolfram agree (Fourier coefficients, ranks of the equation systems for all \(12\) assignments exactly).  The result stood analytically largely before the computation (Fourier content, Schur, representation theory); the note is a tidying of the book-keeping, not a new derivation.
+\emph{Derived (not blind):} Fourier content of \(F\) (5th, 7th harmonic), equivariance space (Schur: doublet to doublet, one-dimensional), violation of S3 by the whole \(o\) (\(25\times\kappa\)).  \emph{Blind/new:} the numbers of the local remainder (\(w^3\) scaling), the dimension of the affine space per assignment including the derivation that strict equivariance is empty, and the multi-start search in (C).  \emph{Set (stays):} Z4 (share reading, \(\lambda=\tfrac23\)), S3 (tree as undisturbed reference, here inserted as \(P(o_{\rm tree})=0\)), Z5/H263 (assignment, sign), the H258 normalization \(\|Lu\|=2\) (single-copy rule).  \emph{After the fact:} nothing new.
+\emph{Reservations.} (1) \(P(o_{\rm tree})=0\) is an additional input and no consequence of equivariance (variant (a) is empty).  It is the form in which S3 (``tree undisturbed, offset common'') enters the coupling; it stands in S3 and is counted there, not anew.  (2) Force and node copy are only formally not affine: at the tree they deviate from \(\Delta o\) only in third order of the strength (position up to \(2.3^\circ\)).  The choice of offset against force or node copy is therefore a choice of form (affine, without further input), not of number, within the measurement accuracy.
+Seed list: unchanged at the moment of the test (\(7\), \(1\), \(9\)); proposal: strike B1 (K5 of H450 made up for: the \(\Delta o\) reading follows from Z4 and S3, the plane from Z5/H258); the author decides.
+
+\paragraph{Theoremlet v5-r22.3 (decision of the author of 5 December 2026 after H450/H451: bit B1 struck from the seed list).}
+\emph{Statement.}  B1 falls from the seed list; the list now reads \(7\) numbers, \(0\) bits, \(9\) structural settings.  The number of entries has fallen by one bit.  The plane of the \(\theta_{12}\) perturbation follows from Z5 (dictionary H263, equivariant copy coupling H258), Z4 (share reading) and S3 (tree undisturbed) without a new choice.  B1 was a double count of Z5.
+\emph{Proof sketch.}  H450 (A)--(D): the plane is the \(S_3\) doublet of \(G_{\rm anti}\); every equivariant copy coupling (offset, force, node copy, whole \(o\)) lies in it, none exactly at \(a\equiv0\); ``plane off'' needs \(K_2\) from H206 instead of the copy coupling and does not go with Z5.  H451 (B): the offset reading is the only affine equivariant coupling with undisturbed tree (one-dimensional per assignment), it follows from Z4 and S3; (C): the coupling to the whole \(o\) violates the tree by at least \(20\sigma\).  So K5 of H450 is made up for.
+\emph{Status.}  A consequence of the stock (Z4, Z5, S3), not blind: K1--K3 of H450 and the Fourier content and Schur argument of H451 stood beforehand.  \emph{Open (reservation stays):} \(P(o_{\rm tree})=0\) is the form in which S3 enters; the choice of offset against force (H261) shifts the position by \(1.1^\circ\), not the plane, and stays an open remark at Z5.  The strike is no new derivation from the data; OP4 stays open.
+Seed list: \(7\) numbers, \(0\) bits, \(9\) settings (number fallen by one).
+
+\subsection*{v5-r22 balance of the strand H450--H451 and the strike of B1}
+\label{subsec:v5-r22-balance}
+
+Rule of the author: after two layers in a row with ``holds partly'' on the same open premise, a balance is drawn.  The rule is not triggered here (H450 holds partly, H451 holds); the balance is drawn all the same because the strike of the last bit closes the strand.
+\begin{enumerate}[leftmargin=2em]
+\item[(1)] \emph{Derived by the strand.}  Plane \(=\) \(S_3\) doublet of \(G_{\rm anti}\) in \(12\) of \(12\) assignments; every equivariant copy coupling lies in it, none exactly at \(a\equiv0\) (H450).  The offset reading is the only affine equivariant coupling with undisturbed tree; force and node copy are not affine in \(o\), the whole \(o\) violates the tree by at least \(20\sigma\) (H451).
+\item[(2)] \emph{Set.}  Per test: H450 Z5/H263 with its global sign, Z4, the reading ``coupling to \(\Delta o\)''; H451 Z4, S3 (as \(P(o_{\rm tree})=0\)), Z5/H263, the H258 normalization.  Nothing new on the list.
+\item[(3)] \emph{Wandering of the open choice.}  B1 (plane) \(\to\) the reading offset against force (K5 of H450) \(\to\) the form in which S3 enters the coupling, \(P(o_{\rm tree})=0\) (H451).  The wandering ends in a reading already counted in S3, not in a new number.
+\item[(4)] \emph{Is the target itself set?  Does the question arise only in a chosen decomposition?}  The target (plane of the \(\theta_{12}\) perturbation) was a demand of the data (\(2.48\sigma\) without the plane), not a derivation; it is now a consequence of the copy coupling of Z5.  The question B1 arose in the decomposition ``plane as a free choice next to the dictionary''; with the equivariant copy coupling it falls away.  The remaining reservation (\(P(o_{\rm tree})=0\) as the form of S3) is named openly.
+\end{enumerate}
+
+\subsection*{v5-r22 derived, set, after the fact}
+\label{subsec:v5-r22-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endhead
+H450 & holds partly (partly not blind) & plane \(=\) \(S_3\) doublet of \(G_{\rm anti}\) (\(12/12\)); \(\sum\Delta o_k=0\); all \(12\) couplings circulation-free, position \(k\cdot30^\circ\pm x/2\), none at \(a\equiv0\) & Z5/H263 with sign, Z4, reading ``coupling to \(\Delta o\)'' (K5 not met) & K1--K3 fixed by Schur beforehand; ``plane off'' needs \(K_2\) from H206, incompatible with Z5\\
+H451 & holds (not blind) & force only 5th/7th harmonic, not affine; affine equivariant \(P\) with \(P(o_{\rm tree})=0\) one-dimensional per assignment, \(\parallel L(\Delta o)\); whole \(o\) violates tree by \(\ge20\sigma\) & Z4, S3 (as \(P(o_{\rm tree})=0\)), Z5/H263, H258 normalization & result largely analytic beforehand; force and node copy deviate only in third order\\
+decision & B1 struck (seed list \(7/0/9\)) & consequence of Z5, Z4, S3 & reservation \(P(o_{\rm tree})=0\); offset against force an open remark at Z5 & consequence of the stock, not blind\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r22 frames}
+\label{subsec:v5-r22-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+plane \(\mathrm{span}\{E_1,E_2\}\), doublet of \(G_{\rm anti}\), copies \(o_k\) (H450) & M; copies and perturbation in the charged-lepton mixing in M; the dual frame T does not enter & only within M; the position \(a\) compared with the data only through the mixing angles and Z01, set and checked backwards\\
+offset \(\Delta o\), force, node copy, whole \(o\) (H451) & M; \(\delta_{\rm vac}\), \(\delta_{\rm tree}\) phases of the copies in M & only within M; the tree TM1 as undisturbed reference (S3); the map to the data through the k525 mixing routine\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r22 register entries}
+\label{subsec:v5-r22-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r22\\
+\midrule
+register of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(7\) numbers, \(0\) bits, \(9\) settings; B1 struck by decision of the author of 5 December 2026 (number fallen by one); H450--H451 themselves leave the list unchanged\\
+H450--H451 & H450 holds partly (partly not blind), H451 holds (not blind); the plane is the \(S_3\) doublet of \(G_{\rm anti}\), every equivariant copy coupling lies in it, none exactly at \(a\equiv0\); the offset reading follows from Z4 and S3, the force reading needs \(V=\cos6\delta\), the node copy is not affine, the whole \(o\) violates the tree by \(\ge20\sigma\)\\
+open reservation behind the strike & \(P(o_{\rm tree})=0\) is the form in which S3 enters; offset against force shifts the position by \(1.1^\circ\) and stays an open remark at Z5\\
+OP1 to OP5, C5, C6/T2 & open; OP4 not closed by the strike\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r22 notes}
+\label{subsec:v5-r22-notes}
+
+{\raggedright
+Two folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{ebene\_\allowbreak b1\_\allowbreak h450/} (k680) and \texttt{versatz\_\allowbreak kraft\_\allowbreak h451/} (k681).
+Each folder holds the advance note (\texttt{Vorab\_\allowbreak H45x.md}, committed before the computation; commits \texttt{f7eba153} for H450 and \texttt{92cae0c3} for H451), the result note (\texttt{Ergebnis\_\allowbreak H45x.md}), the script with its output (\texttt{k68N\_\allowbreak out.txt}) and the Wolfram cross-check with its output (\texttt{k68Nb\_\allowbreak out.txt}).  The decision on B1 stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy; the k475 and k525 machinery imported) and Wolfram Language as the independent cross-check (exact; evaluated through the MCP evaluator, \texttt{wolframscript} missing in the container; H451 in two blocks); Python and Wolfram agree in the common quantities named in the theoremlets.  Limits: H450 checks only the \(12\) assignments with a one-dimensional coupling of the H258 frame and the dictionary ``edge opposite place \(k\)''; other readings (force) were not recomputed there.  H451: the mass-fit part uses the k525 mixing routine without readjusting further inputs, the multi-start is a local extension in k681; sigma values of several hundred are to be read only as ``far outside''; the local part (A) depends on the chosen interval.  The layer itself contains no computation of its own.  Qiskit and the HDL/MMA comparison are not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r22\_\allowbreak ebene\_\allowbreak b1/}.
+\par}
+
+\subsection*{v5-r22 ledger and guard update}
+\label{subsec:v5-r22-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r22}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r22,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r22}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
