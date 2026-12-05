@@ -5,6 +5,19 @@ Datum 05.12.2026. Vorab: `Vorab_H452.md` (Commit 9bb476fe, vor der Rechnung, unv
 symbolische Phasen der Stufen 1 und 2, exakte Bruchtabelle für B); beide stimmen überein. Grenzen: Wolfram prüft die Phasen nur auf der Richtung N und in
 allgemeinen Phasen a, b, c; Rest, Lage, Z01, s_b und die 1344/336 Richtungssätze nur in Python. Wolfram lief in drei Blöcken unter 60 s (Kopf der out-Datei).
 
+## Urteil: widerlegt (nach dem Wortlaut der Vorab-Regel, K4 verletzt)
+
+K1, K2, K3 und K5 sind erfüllt, K4 nicht: Unter den Bestandssymmetrien bleiben im Re-Sektor drei Strom-Klassen j_eff = 0, 1, 2; nur j_eff = 0 trifft
+Z01 mit s_b = +1, j_eff = 2 ist der bekannte Toleranz-Nachbar mit s_b = −1 (H435), j_eff = 1 hat keinen Fit. Die Vorab-Regel verlangte eine einzige Klasse
+unter Symmetrien; das ist nicht erfüllt, also „widerlegt“. Weitgehend nicht blind.
+
+**Nachträglich (nicht Teil der Kriterien):** j_eff ist die Klasse j aus H447 (Zuordnung Kopie ↔ Kante). Sie wird nicht durch eine Symmetrie, sondern durch
+H263 (Seed Z5) auf j = 0 festgelegt (H447, H449). Mit Z5 bleibt genau j_eff = 0, also Z01 und s_b = +1, wie in H449. Der widerlegte Teil der Hypothese
+ist damit nur die Formulierung von K4 („eine Klasse unter Symmetrien“); die Ebenen-Zuordnung von C1 (Im Feld, Re Strom) ist aus Prüfgleichung, S3 und H264
+hergeleitet und ohne Schranke an die Kommutatorstufe eindeutig (geprüft bis Stufe 4). Die Streichung von B2 ruht damit auf S6, S8, Z5, Prüfgleichung, S3
+und H264; der Vermerk „Lesart C1“ schrumpft auf „Prüfgleichung gilt für die Generationsfelder (Stufe 0)“, wie sie in H293 definiert ist. Ob die Streichung
+so stehen bleibt, entscheidet der Autor.
+
 ## Kriterien
 | | Ergebnis | Zahl |
 |---|---|---|
