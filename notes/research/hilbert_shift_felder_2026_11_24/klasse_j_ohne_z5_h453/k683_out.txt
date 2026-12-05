@@ -1,0 +1,192 @@
+======================================================================================================================================================
+H453 (k683)  Folgt die Re-Klasse j = 0 ohne Z5 aus H264 und H430?  Teile A-D gemaess Vorab_H453.md (ohne Urteil)
+======================================================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; Re-Feldphase delta0 = pi/12 (m = 1), Richtungen tN = (e1,e2,e4); j_eff = Index der Referenz (m = 1) mit gleicher Strom-Signatur.
+Benannte Setzungen (N1), (N2): siehe Kopf der Datei.
+
+======================================================================================================================================================
+A  H264 uebersetzt (t, Orientierung) in die Strom-Klasse j_eff  (K1)
+======================================================================================================================================================
+A1  (N1): Generation g mit Phase 2 pi g/3 - s*delta auf Kopie sigma(g) = eps*g + t.  Aequivalenz zu fields(.., order, j) mit j = -eps*t, Reihenfolge g (eps = +1) bzw. g^-1 (eps = -1) (alle Faelle, s_Re = +-1, 1344 (N)-Tripel):
+    max |Generations-Felder - fields(delta, order, j)| ueber 2 s_Re x 6 (t, eps) x 1344 Tripel x 2 delta = 1.3e-15
+A2  H264 an den Generationen: J_g = 1/2 [G_{g+1}, G_{g+2}] (g-Folge, G_g = Feld der Generation g auf Kopie sigma(g)); liegt J_g in der Kopie sigma(g) (= dritte Kopie von sigma(g+1), sigma(g+2))? Richtung +-n'_{sigma(g)}, Betrag, Rest ausserhalb:
+    eps = +1, t = 0: g=0: Kopie 0 (dritte 0), Betrag 1.0000, Phase auf n'_0  +30.000, Rest 0.0e+00 | g=1: Kopie 1 (dritte 1), Betrag 1.0000, Phase auf n'_1 +150.000, Rest 0.0e+00 | g=2: Kopie 2 (dritte 2), Betrag 1.0000, Phase auf n'_2  -90.000, Rest 0.0e+00
+    eps = +1, t = 1: g=0: Kopie 1 (dritte 1), Betrag 1.0000, Phase auf n'_1  +30.000, Rest 0.0e+00 | g=1: Kopie 2 (dritte 2), Betrag 1.0000, Phase auf n'_2 +150.000, Rest 0.0e+00 | g=2: Kopie 0 (dritte 0), Betrag 1.0000, Phase auf n'_0  -90.000, Rest 0.0e+00
+    eps = +1, t = 2: g=0: Kopie 2 (dritte 2), Betrag 1.0000, Phase auf n'_2  +30.000, Rest 0.0e+00 | g=1: Kopie 0 (dritte 0), Betrag 1.0000, Phase auf n'_0 +150.000, Rest 0.0e+00 | g=2: Kopie 1 (dritte 1), Betrag 1.0000, Phase auf n'_1  -90.000, Rest 0.0e+00
+    eps = -1, t = 0: g=0: Kopie 0 (dritte 0), Betrag 1.0000, Phase auf n'_0 -150.000, Rest 0.0e+00 | g=1: Kopie 2 (dritte 2), Betrag 1.0000, Phase auf n'_2  -30.000, Rest 0.0e+00 | g=2: Kopie 1 (dritte 1), Betrag 1.0000, Phase auf n'_1  +90.000, Rest 0.0e+00
+    eps = -1, t = 1: g=0: Kopie 1 (dritte 1), Betrag 1.0000, Phase auf n'_1 -150.000, Rest 0.0e+00 | g=1: Kopie 0 (dritte 0), Betrag 1.0000, Phase auf n'_0  -30.000, Rest 0.0e+00 | g=2: Kopie 2 (dritte 2), Betrag 1.0000, Phase auf n'_2  +90.000, Rest 0.0e+00
+    eps = -1, t = 2: g=0: Kopie 2 (dritte 2), Betrag 1.0000, Phase auf n'_2 -150.000, Rest 0.0e+00 | g=1: Kopie 1 (dritte 1), Betrag 1.0000, Phase auf n'_1  -30.000, Rest 0.0e+00 | g=2: Kopie 0 (dritte 0), Betrag 1.0000, Phase auf n'_0  +90.000, Rest 0.0e+00
+    Lesart: die dritte Kopie ist fuer jede Permutation sigma die Kopie sigma(g) (H264 'unter k -> -k bleibt die dritte die dritte'); die Orientierung eps = -1 dreht das Vorzeichen des Kantenstroms (Kommutator antisymmetrisch).
+
+A3  Tabelle (t, Orientierung) -> (j, Reihenfolge) -> j_eff, Lage a(phi) (Ebene S), Abstand zu Z01, Familie, s_b.  (s_Re = +1: S6 = +G; zweiter Block s_Re = -1 nur zur Vollstaendigkeit)
+  s_Re = +1:   t | eps | order j  | Strom-Phasen [Grad] (k = 0,1,2) bei delta0 | j_eff | a(phi)      | a - Z01   | Familie | da/dx   | Z01 exakt | s_b (Lage S)
+            0 | +1  | g    0  | [30.0, 150.0, -90.0]         | 0     |  -31.133807 |   -0.0000 | 0       | -0.5000 | True      | +1 (Basis)
+            1 | +1  | g    2  | [-90.0, 30.0, 150.0]         | 2     | -151.133807 | -120.0000 | -1      | -0.5000 | False     | -1 (passt(0,01))
+            2 | +1  | g    1  | [150.0, -90.0, 30.0]         | 1     |  +88.866193 | +120.0000 | 1       | -0.5000 | False     | keiner
+            0 | -1  | g^-1 0  | [30.0, -90.0, 150.0]         | 0     |  +91.133807 | +122.2676 | None    | +0.5000 | False     | keiner
+            1 | -1  | g^-1 1  | [150.0, 30.0, -90.0]         | 1     |  -28.866193 |   +2.2676 | None    | +0.5000 | False     | +1 (passt(0,01))
+            2 | -1  | g^-1 2  | [-90.0, 150.0, 30.0]         | 2     | -148.866193 | -117.7324 | None    | +0.5000 | False     | -1 (Partner)
+  s_Re = -1:   t | eps | order j  | Strom-Phasen [Grad] (k = 0,1,2) bei delta0 | j_eff | a(phi)      | a - Z01   | Familie | da/dx   | Z01 exakt | s_b (Lage S)
+            0 | +1  | g    0  | [-30.0, 90.0, -150.0]        | 0     |  +91.133807 | +122.2676 | None    | +0.5000 | False     | keiner
+            1 | +1  | g    2  | [-150.0, -30.0, 90.0]        | 2     |  -28.866193 |   +2.2676 | None    | +0.5000 | False     | +1 (passt(0,01))
+            2 | +1  | g    1  | [90.0, -150.0, -30.0]        | 1     | -148.866193 | -117.7324 | None    | +0.5000 | False     | -1 (Partner)
+            0 | -1  | g^-1 0  | [-30.0, -150.0, 90.0]        | 0     |  -31.133807 |   -0.0000 | 0       | -0.5000 | True      | +1 (Basis)
+            1 | -1  | g^-1 1  | [90.0, -30.0, -150.0]        | 1     | -151.133807 | -120.0000 | -1      | -0.5000 | False     | -1 (passt(0,01))
+            2 | -1  | g^-1 2  | [-150.0, 90.0, -30.0]        | 2     |  +88.866193 | +120.0000 | 1       | -0.5000 | False     | keiner
+  Eindeutigkeit s_Re = +1: (t, eps) -> (Reihenfolge, j_eff) injektiv: True; j_eff in [0, 1, 2]; kein None: True
+  Eindeutigkeit s_Re = -1: (t, eps) -> (Reihenfolge, j_eff) injektiv: True; j_eff in [0, 1, 2]; kein None: True
+  Strom-Signaturen der 6 (t, eps) paarweise verschieden (s_Re = +1): True
+  Kontrolle Z01-Treffer (s_Re = +1): [(0, 1)]   (Erwartung H447/H452: nur (t = 0, eps = +1))
+  Aequivalenz S2 (andere m = 1 mod 4, g, s_Re = +1): j_eff aus der Strom-Signatur; erwartet j_eff = (j + (m-1)/4) mod 3:
+      m =  1: j = 0,1,2 -> j_eff [0, 1, 2]
+      m =  5: j = 0,1,2 -> j_eff [1, 2, 0]
+      m =  9: j = 0,1,2 -> j_eff [2, 0, 1]
+      m = 13: j = 0,1,2 -> j_eff [0, 1, 2]
+      m = 17: j = 0,1,2 -> j_eff [1, 2, 0]
+      m = 21: j = 0,1,2 -> j_eff [2, 0, 1]
+      Erwartung erfuellt fuer alle m: True
+  Lesart: bei delta0 = pi/12 ist t (mit eps) die gesamte Re-Klasse; j_eff = j (Reihenfolge g: j = -t; Reihenfolge g^-1: j = +t).
+  Nur t = 0, eps = +1 ist Z01 (Z5/H263: Kopie k <-> Generation k, gleiche Laufrichtung). Alle anderen Zuordnungen liegen auf Z01 + 120 k oder, bei eps = -1, auf der Spiegel-Lage (a - Z01 ~ +-117,7 / +2,3 / 122,3).
+
+======================================================================================================================================================
+B  H430-Regeln im Re-Sektor (Re-Strom-Kopien als 'Kopien', Operator aus g, Elektron-Analogon auf der g-festen Richtung F, S8)  (K2)
+======================================================================================================================================================
+B0  Aufbau (Re, g, j = 0, s_Re = +1, delta0 = pi/12): Strom-Kopien K_k = u(theta_k, n'_k): Phasen [Grad] [ 30. 150. 270.], Betrag-Rest 2.7e-16
+    amp_k = 1 + sqrt2 cos(theta_k) = [ 2.22474 -0.22474  1.     ]; amp^2 = [4.94949 0.05051 1.     ]; Rang (0 = leichteste) je Kopie k = 0,1,2: [2, 0, 1]
+    n'_k (Index der groessten Komponente mit Vorzeichen, e_i): [(6, 1), (5, -1), (3, 1)]   (Wolfram k683b: ((6, 1), (5, -1), (3, 1)), gleich)
+    g n'_k = n'_(k+1): True; Spann (n'_k, I n'_k) invariant unter g, tau: Rest 0.0e+00, 0.0e+00; g F' = F': True
+B1  Bahn (Orientierung, H430 T3): K_k = X^k K_0 fuer X = tau (k -> +k) bzw. mit k -> -k fuer tau^-1; je Konfiguration (order, j), s_Re = +1:
+    g    j = 0: Orbit-Rest tau^k K_0 = K_k: 2.72e-16; tau^-k K_0 = K_(-k): 8.60e-16; g^k K_0 = K_k (ohne psi): 1.73e+00   -> Bahn mit Ortsreihenfolge k -> +k: ja
+    g    j = 1: Orbit-Rest tau^k K_0 = K_k: 6.66e-16; tau^-k K_0 = K_(-k): 8.36e-16; g^k K_0 = K_k (ohne psi): 1.73e+00   -> Bahn mit Ortsreihenfolge k -> +k: ja
+    g    j = 2: Orbit-Rest tau^k K_0 = K_k: 6.66e-16; tau^-k K_0 = K_(-k): 2.78e-16; g^k K_0 = K_k (ohne psi): 1.50e+00   -> Bahn mit Ortsreihenfolge k -> +k: ja
+    g^-1 j = 0: Orbit-Rest tau^k K_0 = K_k: 1.50e+00; tau^-k K_0 = K_(-k): 1.50e+00; g^k K_0 = K_k (ohne psi): 1.73e+00   -> Bahn mit Ortsreihenfolge k -> +k: nein
+    g^-1 j = 1: Orbit-Rest tau^k K_0 = K_k: 1.50e+00; tau^-k K_0 = K_(-k): 1.50e+00; g^k K_0 = K_k (ohne psi): 1.73e+00   -> Bahn mit Ortsreihenfolge k -> +k: nein
+    g^-1 j = 2: Orbit-Rest tau^k K_0 = K_k: 1.73e+00; tau^-k K_0 = K_(-k): 1.73e+00; g^k K_0 = K_k (ohne psi): 1.50e+00   -> Bahn mit Ortsreihenfolge k -> +k: nein
+    (Ergebnis: tau^k K_0 = K_k gilt genau fuer die Reihenfolge g, fuer jede Klasse j; g^-1 gibt die Bahn nur mit k -> -k = H430 'T <-> g^-1 nein'. Die Klasse j geht in die Bahn nicht ein: j verschiebt nur die Phase von K_0.)
+
+B2  Spektrum-Loesungen x des Operators C_g(x) auf den Re-Strom-Kopien (Spektrum = Kopien-Massen), Kopie c_F auf der g-festen Richtung F', Zweig, S8-Vorzeichen.
+    Spalten: order j | Kopien-Phasen theta_k | x [Grad] | F'-Eigenwert 1+sqrt2 cos x | c_F (Rang) | Zweig (+: x = theta_cF, -: x = -theta_cF) | Vorz. x | S8-R (Vorz. = Ablesung Kopie 0) | S8-Im (Vorz. = -1) | C_tau(x-120) = C_g(x)
+    g    0 | [ 30. 150. 270.]       |   30.0 |  +2.2247 (F'-Rest 2e-16) | 0 (schwerste ) | + | +1 | ja  | nein | 1.1e-16
+    g    0 | [ 30. 150. 270.]       |   90.0 |  +1.0000 (F'-Rest 1e-16) | 2 (mittlere  ) | - | +1 | ja  | nein | 1.0e-17
+    g    0 | [ 30. 150. 270.]       |  150.0 |  -0.2247 (F'-Rest 1e-16) | 1 (leichteste) | + | +1 | ja  | nein | 2.2e-16
+    g    0 | [ 30. 150. 270.]       |  210.0 |  -0.2247 (F'-Rest 1e-16) | 1 (leichteste) | - | -1 | nein | ja  | 3.3e-16
+    g    0 | [ 30. 150. 270.]       |  270.0 |  +1.0000 (F'-Rest 1e-16) | 2 (mittlere  ) | + | -1 | nein | ja  | 8.9e-17
+    g    0 | [ 30. 150. 270.]       |  330.0 |  +2.2247 (F'-Rest 0e+00) | 0 (schwerste ) | - | -1 | nein | ja  | 2.2e-16
+    g    1 | [150. 270.  30.]       |   30.0 |  +2.2247 (F'-Rest 2e-16) | 2 (schwerste ) | + | +1 | ja  | nein | 1.1e-16
+    g    1 | [150. 270.  30.]       |   90.0 |  +1.0000 (F'-Rest 1e-16) | 1 (mittlere  ) | - | +1 | ja  | nein | 1.0e-17
+    g    1 | [150. 270.  30.]       |  150.0 |  -0.2247 (F'-Rest 1e-16) | 0 (leichteste) | + | +1 | ja  | nein | 2.2e-16
+    g    1 | [150. 270.  30.]       |  210.0 |  -0.2247 (F'-Rest 1e-16) | 0 (leichteste) | - | -1 | nein | ja  | 3.3e-16
+    g    1 | [150. 270.  30.]       |  270.0 |  +1.0000 (F'-Rest 1e-16) | 1 (mittlere  ) | + | -1 | nein | ja  | 8.9e-17
+    g    1 | [150. 270.  30.]       |  330.0 |  +2.2247 (F'-Rest 0e+00) | 2 (schwerste ) | - | -1 | nein | ja  | 2.2e-16
+    g    2 | [270.  30. 150.]       |   30.0 |  +2.2247 (F'-Rest 2e-16) | 1 (schwerste ) | + | +1 | nein | nein | 1.1e-16
+    g    2 | [270.  30. 150.]       |   90.0 |  +1.0000 (F'-Rest 1e-16) | 0 (mittlere  ) | - | +1 | nein | nein | 1.0e-17
+    g    2 | [270.  30. 150.]       |  150.0 |  -0.2247 (F'-Rest 1e-16) | 2 (leichteste) | + | +1 | nein | nein | 2.2e-16
+    g    2 | [270.  30. 150.]       |  210.0 |  -0.2247 (F'-Rest 1e-16) | 2 (leichteste) | - | -1 | ja  | ja  | 3.3e-16
+    g    2 | [270.  30. 150.]       |  270.0 |  +1.0000 (F'-Rest 1e-16) | 0 (mittlere  ) | + | -1 | ja  | ja  | 8.9e-17
+    g    2 | [270.  30. 150.]       |  330.0 |  +2.2247 (F'-Rest 0e+00) | 1 (schwerste ) | - | -1 | ja  | ja  | 2.2e-16
+    g^-1 0 | [ 30. 270. 150.]       |   30.0 |  +2.2247 (F'-Rest 2e-16) | 0 (schwerste ) | + | +1 | ja  | nein | 1.1e-16
+    g^-1 0 | [ 30. 270. 150.]       |   90.0 |  +1.0000 (F'-Rest 1e-16) | 1 (mittlere  ) | - | +1 | ja  | nein | 1.0e-17
+    g^-1 0 | [ 30. 270. 150.]       |  150.0 |  -0.2247 (F'-Rest 1e-16) | 2 (leichteste) | + | +1 | ja  | nein | 2.2e-16
+    g^-1 0 | [ 30. 270. 150.]       |  210.0 |  -0.2247 (F'-Rest 1e-16) | 2 (leichteste) | - | -1 | nein | ja  | 3.3e-16
+    g^-1 0 | [ 30. 270. 150.]       |  270.0 |  +1.0000 (F'-Rest 1e-16) | 1 (mittlere  ) | + | -1 | nein | ja  | 8.9e-17
+    g^-1 0 | [ 30. 270. 150.]       |  330.0 |  +2.2247 (F'-Rest 0e+00) | 0 (schwerste ) | - | -1 | nein | ja  | 2.2e-16
+    g^-1 1 | [150.  30. 270.]       |   30.0 |  +2.2247 (F'-Rest 2e-16) | 1 (schwerste ) | + | +1 | ja  | nein | 1.1e-16
+    g^-1 1 | [150.  30. 270.]       |   90.0 |  +1.0000 (F'-Rest 1e-16) | 2 (mittlere  ) | - | +1 | ja  | nein | 1.0e-17
+    g^-1 1 | [150.  30. 270.]       |  150.0 |  -0.2247 (F'-Rest 1e-16) | 0 (leichteste) | + | +1 | ja  | nein | 2.2e-16
+    g^-1 1 | [150.  30. 270.]       |  210.0 |  -0.2247 (F'-Rest 1e-16) | 0 (leichteste) | - | -1 | nein | ja  | 3.3e-16
+    g^-1 1 | [150.  30. 270.]       |  270.0 |  +1.0000 (F'-Rest 1e-16) | 2 (mittlere  ) | + | -1 | nein | ja  | 8.9e-17
+    g^-1 1 | [150.  30. 270.]       |  330.0 |  +2.2247 (F'-Rest 0e+00) | 1 (schwerste ) | - | -1 | nein | ja  | 2.2e-16
+    g^-1 2 | [270. 150.  30.]       |   30.0 |  +2.2247 (F'-Rest 2e-16) | 2 (schwerste ) | + | +1 | nein | nein | 1.1e-16
+    g^-1 2 | [270. 150.  30.]       |   90.0 |  +1.0000 (F'-Rest 1e-16) | 0 (mittlere  ) | - | +1 | nein | nein | 1.0e-17
+    g^-1 2 | [270. 150.  30.]       |  150.0 |  -0.2247 (F'-Rest 1e-16) | 1 (leichteste) | + | +1 | nein | nein | 2.2e-16
+    g^-1 2 | [270. 150.  30.]       |  210.0 |  -0.2247 (F'-Rest 1e-16) | 1 (leichteste) | - | -1 | ja  | ja  | 3.3e-16
+    g^-1 2 | [270. 150.  30.]       |  270.0 |  +1.0000 (F'-Rest 1e-16) | 0 (mittlere  ) | + | -1 | ja  | ja  | 8.9e-17
+    g^-1 2 | [270. 150.  30.]       |  330.0 |  +2.2247 (F'-Rest 0e+00) | 2 (schwerste ) | - | -1 | ja  | ja  | 2.2e-16
+    Anzahl Loesungen je Konfiguration: {('g', 0): 6, ('g', 1): 6, ('g', 2): 6, ('g^-1', 0): 6, ('g^-1', 1): 6, ('g^-1', 2): 6}; alle Zweige '+' oder '-': True; max F'-Rest 2.2e-16; max |C_tau(x - 120) - C_g(x)| 3.3e-16
+    Lesart: Fuer jede Kopie c gibt es genau zwei Loesungen x = +-theta_c, bei denen c auf F' liegt; die Klasse j verschiebt nur, welche Kopie welche Masse traegt.
+
+B3  Welche Klassen t (Reihenfolge g: j = -t; die Bahn B1 schliesst eps = -1 aus) lassen die H430-Regeln im Re-Sektor zu, je Wahl?
+    Regeln: Spektrum (alle j), Bahn (eps = +1), Elektron-Analogon = die gewaehlte Re-Generation liegt auf F' (Wahl), S8-Vorzeichen (Variante), Zweig (Variante). Wahl nach Kopien-Index c_F oder nach Massenrang (Re-Generation = leichteste/mittlere/schwerste).
+    (a) ohne Wahl der Re-Generation (es genuegt, dass irgendeine Kopie auf F' liegt): zugelassene j (Reihenfolge g) -> t = -j mod 3
+        frei   | beide Zweige: j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        frei   | Zweig +     : j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        frei   | Zweig -     : j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        S8-R   | beide Zweige: j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        S8-R   | Zweig +     : j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        S8-R   | Zweig -     : j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        S8-Im  | beide Zweige: j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        S8-Im  | Zweig +     : j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+        S8-Im  | Zweig -     : j = [0, 1, 2]  -> t = [0, 2, 1]  -> j_eff = [0, 1, 2]; eindeutig: False
+    (b) mit Wahl Kopien-Index c_F: zugelassene j je Wahl (Reihenfolge g):
+        frei   | beide Zweige | c_F = 0   : j [0, 1, 2]  | c_F = 1   : j [0, 1, 2]  | c_F = 2   : j [0, 1, 2] 
+        frei   | Zweig +      | c_F = 0   : j [0, 1, 2]  | c_F = 1   : j [0, 1, 2]  | c_F = 2   : j [0, 1, 2] 
+        frei   | Zweig -      | c_F = 0   : j [0, 1, 2]  | c_F = 1   : j [0, 1, 2]  | c_F = 2   : j [0, 1, 2] 
+        S8-R   | beide Zweige | c_F = 0   : j [0, 1, 2]  | c_F = 1   : j [0, 1, 2]  | c_F = 2   : j [0, 1, 2] 
+        S8-R   | Zweig +      | c_F = 0   : j [0, 1, 2]  | c_F = 1   : j [0]        | c_F = 2   : j [1]       
+        S8-R   | Zweig -      | c_F = 0   : j []         | c_F = 1   : j [1, 2]     | c_F = 2   : j [0, 2]    
+        S8-Im  | beide Zweige | c_F = 0   : j [0, 1, 2]  | c_F = 1   : j [0, 1, 2]  | c_F = 2   : j [0, 1, 2] 
+        S8-Im  | Zweig +      | c_F = 0   : j [2]        | c_F = 1   : j [1]        | c_F = 2   : j [0]       
+        S8-Im  | Zweig -      | c_F = 0   : j [0, 1]     | c_F = 1   : j [0, 2]     | c_F = 2   : j [1, 2]    
+    (b) mit Wahl Massenrang der Re-Generation auf F': zugelassene j je Wahl (Reihenfolge g):
+        frei   | beide Zweige | leichteste: j [0, 1, 2]  | mittlere  : j [0, 1, 2]  | schwerste : j [0, 1, 2] 
+        frei   | Zweig +      | leichteste: j [0, 1, 2]  | mittlere  : j [0, 1, 2]  | schwerste : j [0, 1, 2] 
+        frei   | Zweig -      | leichteste: j [0, 1, 2]  | mittlere  : j [0, 1, 2]  | schwerste : j [0, 1, 2] 
+        S8-R   | beide Zweige | leichteste: j [0, 1, 2]  | mittlere  : j [0, 1, 2]  | schwerste : j [0, 1, 2] 
+        S8-R   | Zweig +      | leichteste: j [0, 1]     | mittlere  : j [2]        | schwerste : j [0, 1]    
+        S8-R   | Zweig -      | leichteste: j [2]        | mittlere  : j [0, 1]     | schwerste : j [2]       
+        S8-Im  | beide Zweige | leichteste: j [0, 1, 2]  | mittlere  : j [0, 1, 2]  | schwerste : j [0, 1, 2] 
+        S8-Im  | Zweig +      | leichteste: j []         | mittlere  : j [0, 1, 2]  | schwerste : j []        
+        S8-Im  | Zweig -      | leichteste: j [0, 1, 2]  | mittlere  : j []         | schwerste : j [0, 1, 2] 
+    Anzahl (Wahl, S8, Zweig)-Kombinationen mit genau einer zugelassenen Klasse: 8 von 54; davon j_eff = 0: 2
+    Ohne Wahl (a) ist die Klasse nie eindeutig, ausser (S8 und Zweig) schraenken ein; siehe Zeilen oben. Mit Wahl ist sie in den ausgewiesenen Zellen eindeutig; welche Zelle gilt, legt der Bestand fuer den Re-Sektor nicht fest (H174 nennt nur das Elektron).
+    Zellen mit genau einer zugelassenen Klasse (Wahl | S8 | Zweig -> j, j_eff):
+        cF = 1  | S8-R | Zweig + -> j = 0 (t = 0), j_eff = 0
+        cF = 2  | S8-R | Zweig + -> j = 1 (t = 2), j_eff = 1
+        cF = 0  | S8-Im | Zweig + -> j = 2 (t = 1), j_eff = 2
+        cF = 1  | S8-Im | Zweig + -> j = 1 (t = 2), j_eff = 1
+        cF = 2  | S8-Im | Zweig + -> j = 0 (t = 0), j_eff = 0
+        rk = 1  | S8-R | Zweig + -> j = 2 (t = 1), j_eff = 2
+        rk = 0  | S8-R | Zweig - -> j = 2 (t = 1), j_eff = 2
+        rk = 2  | S8-R | Zweig - -> j = 2 (t = 1), j_eff = 2
+    Ohne Wahl der Re-Generation: eindeutige Klasse in 0 von 9 (S8, Zweig)-Varianten.
+
+======================================================================================================================================================
+C  Variante: ein Versatz fuer beide Sektoren (Zuordnung Generation -> Kopie gehoert den Generationen); t aus H430 (Im) in den Re-Sektor uebertragen
+======================================================================================================================================================
+C0  Im (H430, kanonisch c > 0, delta_R = 15 Grad): Kopien-Phasen [345. 105. 225.], amp [ 2.36603  0.63397 -0.     ], gewaehlte g-Phase x = 225.0 Grad (Spektrum + Elektron auf F + S8), Brannen-Index b_k der Kopie k (amp_k = 1 + sqrt2 cos(x + 120 b)) = [1, 2, 0], Versatz b_k - k = [1, 1, 1]  (H430: j = k + 1)
+    Elektron-Kopie auf F: c_F = 2, Zweig '+' (x = theta_cF = 225.0): True; Allgemein im Zweig '+': b_k = k - c_F, Versatz b_k - k = -c_F mod 3 = 1.
+C1  Re: Brannen-Versatz b_k - k je Loesung x der Tabelle B2 (Reihenfolge g); im Zweig '+' einheitlich -c_F, im Zweig '-' nicht einheitlich:
+      j = 0, x =  30.0: c_F = 0, b = [0, 1, 2], Versatz [0, 0, 0]
+      j = 0, x =  90.0: c_F = 2, b = [2, 1, 0], Versatz [2, 0, 1]
+      j = 0, x = 150.0: c_F = 1, b = [2, 0, 1], Versatz [2, 2, 2]
+      j = 0, x = 210.0: c_F = 1, b = [1, 0, 2], Versatz [1, 2, 0]
+      j = 0, x = 270.0: c_F = 2, b = [1, 2, 0], Versatz [1, 1, 1]
+      j = 0, x = 330.0: c_F = 0, b = [0, 2, 1], Versatz [0, 1, 2]
+    Einheitlicher Versatz bei 9 von 18 Loesungen; davon Zweig '+': 9 (alle einheitlich: True); Versatz = -c_F: True
+C2  Variante Ca (gleicher einheitlicher Brannen-Versatz wie Im, b_k - k = (1,1,1), Zweig '+'): zugelassene j je S8-Variante (Reihenfolge g):
+      frei  : j = [0, 1, 2]  (c_F = 2 = Kopie 2)
+      S8-R  : j = [1]  (c_F = 2 = Kopie 2)
+      S8-Im : j = [0]  (c_F = 2 = Kopie 2)
+C3  Weitere Lesarten der Uebertragung von t (Im -> Re) und ihre Folge (Zeilen aus A3, s_Re = +1):
+      Cb  Platz -> Kopie nach Rang im Im-Sektor (e, mu, tau) -> (2, 1, 0) = sigma(g) = -g + 2 (t = 2, eps = -1) -> g^-1 j = 2: j_eff 2, a(phi) =  -148.8662, a - Z01 = -117.7324, Z01 exakt False, s_b -1 (Partner)
+      Cc  Klasse der Im-Kette j = 0 (Kopie k <-> Generation k, gleiche Laufrichtung) als t = 0 (t = 0, eps = +1) -> g    j = 0: j_eff 0, a(phi) =   -31.1338, a - Z01 =   -0.0000, Z01 exakt True , s_b +1 (Basis)
+      Cd  Brannen-Versatz +1 (H430, j = k + 1) als Versatz t = +1 der Zuordnung      (t = 1, eps = +1) -> g    j = 2: j_eff 2, a(phi) =  -151.1338, a - Z01 = -120.0000, Z01 exakt False, s_b -1 (passt(0,01))
+      Ce  Brannen-Versatz +1 als t = -1 (gegenlaeufige Konvention)                   (t = 2, eps = +1) -> g    j = 1: j_eff 1, a(phi) =   +88.8662, a - Z01 = +120.0000, Z01 exakt False, s_b keiner
+      (Ca siehe C2: j-Menge je S8-Variante; mit S8-Im ist es j = 0 und j_eff = 0, mit S8-R j = 1 und j_eff = 1.)
+
+======================================================================================================================================================
+D  Kontrolle: t = 0, Orientierung + (Reihenfolge g, j = 0, s_Re = +1) gegen H449/H452
+======================================================================================================================================================
+  x = 0: Pruefgleichung Rest 1.4e-15, lam +2.0000; x = phi: Rest 0.118453 (= |cos 6 delta(phi)| = 0.118453; H449/H452: 0,118); Lage S a(phi) = -31.13380729 (Z01 = -31.13380729), da/dx = -0.500000, Treffer True (max Abw. 1.7e-13/1.9e-09); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  Referenz-Signatur (g, +1, j = 0) = Signatur von A3 (t = 0, eps = +1): True; j_eff = 0
+  H449-Zaehlung (72 Konfigurationen): Pruefgleichung exakt in 36 (H449: 36 von 72, alle bei pi/12)
+  Z01-Treffer unter den 12 Konfigurationen (s_Re, Reihenfolge, j) auf Ebene S bei delta0 = pi/12: [(1, 'g', 0), (-1, 'g^-1', 0)]  (H452: (+1, g, 0) und der K-Spiegel (-1, g^-1, 0))
+
+======================================================================================================================================================
+Kriterien (Zahlen; das Urteil steht in Ergebnis_H453.md)
+======================================================================================================================================================
+K1  (t, eps) -> j_eff eindeutig (numerisch): injektiv auf 6 Klassen fuer s_Re = +-1: True; Generations-Felder = fields(): 1.3e-15; Strom-Klassen j_eff (eps = +1, t = 0, 2, 1): [0, 1, 2]
+K2  Re-Regeln ohne Wahl der Re-Generation eindeutig: 0 von 9 (S8, Zweig)-Varianten; mit Wahl eindeutig in 8 von 54 Zellen, davon j = 0 in 2; Bahn schliesst eps = -1 aus (alle j).
+K3  Zellen mit eindeutigem t und j_eff = 0: [('cF', 1, 'S8-R', 'Zweig +'), ('cF', 2, 'S8-Im', 'Zweig +')]; Variante Ca: {'frei': [0, 1, 2], 'S8-R': [1], 'S8-Im': [0]}; Cb: j_eff 2; Cc: j_eff 0; Cd/Ce: j_eff 2/1
+
+Ende k683.

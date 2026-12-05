@@ -1,0 +1,67 @@
+(* Echte Print-Ausgaben des Wolfram-Dienstes zu k683b_gegenprobe.wl (Praefix "During evaluation of In[1]:= " entfernt, sonst unveraendert).
+   Drei Aufrufe (Bloecke A, B1, B2), jeder unter 60 s. Block B1 lief zweimal: der erste Lauf gab die Kontrollzeile (nicht-Loesungen) als unausgewertete Polynomgleichungen zurueck
+   (Simplify[...] == 0 mit freiem z); in der .wl-Datei steht die korrigierte Fassung (=== 0), deren Ausgabe hier steht. *)
+
+--- Block A ---
+Symbol::undefined2: Warning: Global symbols "TT, TT, M, M, M, M, M, M, Kc, W, W, W, W, W, Kk ...  Kc, W, W, W, Kc, W, G, J, G, G, G, G, J, J, J" are undefined.
+=== k683b Block A: K1 exakt (kanonisch (e1,e2,e4), s_Re = +1) ===
+n'_k = p(n_(k+1), n_(k+2)): Index mit Vorzeichen (e_i = Position-1): {{6, 1}, {5, -1}, {3, 1}}; Norm: {1, 1, 1}
+Generations-Felder (Generation g, Phase 2Pi g/3 - d, auf Kopie eps g + t) = fields(d, order, j), j = -eps t (g) bzw. +t (g^-1), symbolisch in d:
+  (t, eps) = {0, 1} -> {"g", 0}: Differenz = 0: True
+  (t, eps) = {1, 1} -> {"g", 2}: Differenz = 0: True
+  (t, eps) = {2, 1} -> {"g", 1}: Differenz = 0: True
+  (t, eps) = {0, -1} -> {"g^-1", 0}: Differenz = 0: True
+  (t, eps) = {1, -1} -> {"g^-1", 1}: Differenz = 0: True
+  (t, eps) = {2, -1} -> {"g^-1", 2}: Differenz = 0: True
+Strom K_k = 1/2 [W_(k+1), W_(k+2)] bei d = Pi/12: Phase (Grad) auf n'_k, Betrag, Rest ausserhalb; Formel 2d + 2Pi(pos_k + j)/3:
+  (t, eps) = {0, 1} {"g", 0}: Phasen [Grad] {30, 150, 270}; K_k = u(2d + 2Pi(pos+j)/3, n'_k) exakt fuer k = 0,1,2: {True, True, True}
+  (t, eps) = {1, 1} {"g", 2}: Phasen [Grad] {270, 30, 150}; K_k = u(2d + 2Pi(pos+j)/3, n'_k) exakt fuer k = 0,1,2: {True, True, True}
+  (t, eps) = {2, 1} {"g", 1}: Phasen [Grad] {150, 270, 30}; K_k = u(2d + 2Pi(pos+j)/3, n'_k) exakt fuer k = 0,1,2: {True, True, True}
+  (t, eps) = {0, -1} {"g^-1", 0}: Phasen [Grad] {30, 270, 150}; K_k = u(2d + 2Pi(pos+j)/3, n'_k) exakt fuer k = 0,1,2: {True, True, True}
+  (t, eps) = {1, -1} {"g^-1", 1}: Phasen [Grad] {150, 30, 270}; K_k = u(2d + 2Pi(pos+j)/3, n'_k) exakt fuer k = 0,1,2: {True, True, True}
+  (t, eps) = {2, -1} {"g^-1", 2}: Phasen [Grad] {270, 150, 30}; K_k = u(2d + 2Pi(pos+j)/3, n'_k) exakt fuer k = 0,1,2: {True, True, True}
+Die 6 Phasentripel paarweise verschieden: True
+symbolisch in d, alle 6: K_k = u(2d + 2Pi(pos+j)/3, n'_k): True
+H264 (Kommutatorformel) fuer die Generationen: J_g = 1/2[G_(g+1), G_(g+2)] liegt in Kopie eps g + t (Rest ausserhalb von n'_c, Betrag 1), t, eps alle:
+{{{0, 1, {{0, 1}, {0, 1}, {0, 1}}}, {1, 1, {{0, 1}, {0, 1}, {0, 1}}}, {2, 1, {{0, 1}, {0, 1}, {0, 1}}}}, {{0, -1, {{0, 1}, {0, 1}, {0, 1}}}, {1, -1, {{0, 1}, {0, 1}, {0, 1}}}, {2, -1, {{0, 1}, {0, 1}, {0, 1}}}}}
+General::messages: Messages were generated which may indicate errors.
+
+--- Block B1 ---
+Symbol::undefined2: Warning: Global symbols "TT, TT, M, M, M, M, M, M, Kc, W, W, W, W, W, Kk ... B6, B6, B6, Fp, Fp, M6, B6, B6, M6, M6, Fp, Fp" are undefined.
+=== k683b Block B1: Re-Strom-Kopien, Bahn, Spektrum, F'-Eigenwert (exakt) ===
+g: e1->e2->e4->e1: {True, True, True}; g^3 = 1: True; g n'_k = n'_(k+1): {True, True, True}
+Bahn: tau^k K_0 = K_k (k = 1,2) exakt, Reihenfolge g, j = 0,1,2, d = Pi/12: {True, True, True}
+Bahn: tau^k K_0 = K_k, Reihenfolge g^-1, j = 0,1,2 (Erwartung False): {False, False, False}
+Spann(n'_k, I n'_k) invariant unter g und tau: True, True; g F' = F': True
+Kopien-Massen amp_k (j = 0): {1 + Sqrt[3/2], 1 - Sqrt[3/2], 1} = {2.2247448713915890491`6., -0.2247448713915890491`6., 1.`6.}
+Spektrum von C_g(x) auf dem Spann = (x - amp_k)^2-Produkt, fuer x in {30,90,150,210,270,330} Grad, j = 0,1,2 (Differenz des charakt. Polynoms = 0): {{True, True, True, True, True, True}, {True, True, True, True, True, True}, {True, True, True, True, True, True}}
+Kontrolle: nicht-Loesungen x = 0, Pi/12, Pi/4, 2Pi/3 (j = 0) (Erwartung False): {False, False, False, False}
+F'-Eigenwert: C_g(x) F' = (1 + Sqrt2 Cos x) F', symbolisch in x: True
+tau-Form: C_tau(x - 2Pi/3) = C_g(x), symbolisch in x: True
+General::messages: Messages were generated which may indicate errors.
+
+--- Block B2 ---
+=== k683b Block B2: Tabelle (j, x) -> c_F, Zweig, Vorzeichen, Brannen-Versatz (exakt, Reihenfolge g, s_Re = +1) ===
+j = 0: Kopien-Phasen [Grad] {Pi/(6*Degree), (5*Pi)/(6*Degree), (3*Pi)/(2*Degree)}, amp = {1 + Sqrt[3/2], 1 - Sqrt[3/2], 1}, Rang (Kopien nach amp^2 aufsteigend) {1, 2, 0}, Ablesung Kopie 0: Vorzeichen 1
+   x = Pi/(6*Degree) Grad: F'-Eigenwert 1 + Sqrt[3/2], c_F = 0, Zweig +, Vorz. x 1, S8-R True, S8-Im False, Brannen-Index b_k = {0, 1, 2}, Versatz b_k - k = {0, 0, 0} (einheitlich)
+   x = Pi/(2*Degree) Grad: F'-Eigenwert 1, c_F = 2, Zweig -, Vorz. x 1, S8-R True, S8-Im False, Brannen-Index b_k = {2, 1, 0}, Versatz b_k - k = {2, 0, 1}
+   x = (5*Pi)/(6*Degree) Grad: F'-Eigenwert 1 - Sqrt[3/2], c_F = 1, Zweig +, Vorz. x 1, S8-R True, S8-Im False, Brannen-Index b_k = {2, 0, 1}, Versatz b_k - k = {2, 2, 2} (einheitlich)
+   x = (7*Pi)/(6*Degree) Grad: F'-Eigenwert 1 - Sqrt[3/2], c_F = 1, Zweig -, Vorz. x -1, S8-R False, S8-Im True, Brannen-Index b_k = {1, 0, 2}, Versatz b_k - k = {1, 2, 0}
+   x = (3*Pi)/(2*Degree) Grad: F'-Eigenwert 1, c_F = 2, Zweig +, Vorz. x -1, S8-R False, S8-Im True, Brannen-Index b_k = {1, 2, 0}, Versatz b_k - k = {1, 1, 1} (einheitlich)
+   x = (11*Pi)/(6*Degree) Grad: F'-Eigenwert 1 + Sqrt[3/2], c_F = 0, Zweig -, Vorz. x -1, S8-R False, S8-Im True, Brannen-Index b_k = {0, 2, 1}, Versatz b_k - k = {0, 1, 2}
+j = 1: Kopien-Phasen [Grad] {(5*Pi)/(6*Degree), (3*Pi)/(2*Degree), -360 + (13*Pi)/(6*Degree)}, amp = {1 - Sqrt[3/2], 1, 1 + Sqrt[3/2]}, Rang (Kopien nach amp^2 aufsteigend) {0, 1, 2}, Ablesung Kopie 0: Vorzeichen 1
+   x = Pi/(6*Degree) Grad: F'-Eigenwert 1 + Sqrt[3/2], c_F = 2, Zweig +, Vorz. x 1, S8-R True, S8-Im False, Brannen-Index b_k = {1, 2, 0}, Versatz b_k - k = {1, 1, 1} (einheitlich)
+   x = Pi/(2*Degree) Grad: F'-Eigenwert 1, c_F = 1, Zweig -, Vorz. x 1, S8-R True, S8-Im False, Brannen-Index b_k = {1, 0, 2}, Versatz b_k - k = {1, 2, 0}
+   x = (5*Pi)/(6*Degree) Grad: F'-Eigenwert 1 - Sqrt[3/2], c_F = 0, Zweig +, Vorz. x 1, S8-R True, S8-Im False, Brannen-Index b_k = {0, 1, 2}, Versatz b_k - k = {0, 0, 0} (einheitlich)
+   x = (7*Pi)/(6*Degree) Grad: F'-Eigenwert 1 - Sqrt[3/2], c_F = 0, Zweig -, Vorz. x -1, S8-R False, S8-Im True, Brannen-Index b_k = {0, 2, 1}, Versatz b_k - k = {0, 1, 2}
+   x = (3*Pi)/(2*Degree) Grad: F'-Eigenwert 1, c_F = 1, Zweig +, Vorz. x -1, S8-R False, S8-Im True, Brannen-Index b_k = {2, 0, 1}, Versatz b_k - k = {2, 2, 2} (einheitlich)
+   x = (11*Pi)/(6*Degree) Grad: F'-Eigenwert 1 + Sqrt[3/2], c_F = 2, Zweig -, Vorz. x -1, S8-R False, S8-Im True, Brannen-Index b_k = {2, 1, 0}, Versatz b_k - k = {2, 0, 1}
+j = 2: Kopien-Phasen [Grad] {(3*Pi)/(2*Degree), -360 + (13*Pi)/(6*Degree), -360 + (17*Pi)/(6*Degree)}, amp = {1, 1 + Sqrt[3/2], 1 - Sqrt[3/2]}, Rang (Kopien nach amp^2 aufsteigend) {2, 0, 1}, Ablesung Kopie 0: Vorzeichen -1
+   x = Pi/(6*Degree) Grad: F'-Eigenwert 1 + Sqrt[3/2], c_F = 1, Zweig +, Vorz. x 1, S8-R False, S8-Im False, Brannen-Index b_k = {2, 0, 1}, Versatz b_k - k = {2, 2, 2} (einheitlich)
+   x = Pi/(2*Degree) Grad: F'-Eigenwert 1, c_F = 0, Zweig -, Vorz. x 1, S8-R False, S8-Im False, Brannen-Index b_k = {0, 2, 1}, Versatz b_k - k = {0, 1, 2}
+   x = (5*Pi)/(6*Degree) Grad: F'-Eigenwert 1 - Sqrt[3/2], c_F = 2, Zweig +, Vorz. x 1, S8-R False, S8-Im False, Brannen-Index b_k = {1, 2, 0}, Versatz b_k - k = {1, 1, 1} (einheitlich)
+   x = (7*Pi)/(6*Degree) Grad: F'-Eigenwert 1 - Sqrt[3/2], c_F = 2, Zweig -, Vorz. x -1, S8-R True, S8-Im True, Brannen-Index b_k = {2, 1, 0}, Versatz b_k - k = {2, 0, 1}
+   x = (3*Pi)/(2*Degree) Grad: F'-Eigenwert 1, c_F = 0, Zweig +, Vorz. x -1, S8-R True, S8-Im True, Brannen-Index b_k = {0, 1, 2}, Versatz b_k - k = {0, 0, 0} (einheitlich)
+   x = (11*Pi)/(6*Degree) Grad: F'-Eigenwert 1 + Sqrt[3/2], c_F = 1, Zweig -, Vorz. x -1, S8-R True, S8-Im True, Brannen-Index b_k = {1, 0, 2}, Versatz b_k - k = {1, 2, 0}
+Im-Vergleich (H430, kanonisch): Kopien-Phasen 345, 105, 225 Grad (= -Pi/12 + 2Pi k/3), x = 225 Grad: c_F = 2, Zweig +, b = {1,2,0}, Versatz {1,1,1}: 
+   b_k: {1, 2, 0}; x = theta_2 (mod 2Pi): True
