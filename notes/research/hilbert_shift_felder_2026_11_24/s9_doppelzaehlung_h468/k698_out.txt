@@ -1,0 +1,40 @@
+=============================================================================================================================
+H468 (k698)  Z01 ohne S9: sin delta_CP, delta_CP, J_PMNS (Teile B, E gemaess Vorab_H468.md, ohne Urteil)
+=============================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01: a = -30 - x/2 = -31.133807 Grad; S8 aus der Kette (k658): c>0 -> (s, sign delta_e) = (-1, -1); c<0 (Spiegel) -> (1, 1)
+Eingaben: P0 aus k525 (beta, K, phi, m_e, m_mu, m_tau, lam, a0), S8 aus der Kette (S6, S8, H263-Paarung); keine S9/H125/J_CKM-Eingabe.
+
+--- (K) Kette: model(sd, +1, s_b, 'base', Pover = P(a_eff(a, s)))  [wie k661 ev]
+  s_b = +1, a = Z01      : s12 0.3040456 s13 0.0217967 s23 0.4944876 | sin dCP -0.9798876743 dCP 258.48936 Grad | J_PMNS -3.254647e-02
+  s_b = +1, a -> 180 - a : s12 0.3135322 s13 0.0082784 s23 0.5054684 | sin dCP -0.9699147544 dCP 255.91006 Grad | J_PMNS -2.029986e-02
+  s_b = -1, a = Z01      : s12 0.3135322 s13 0.0082784 s23 0.5054684 | sin dCP +0.9699147544 dCP 104.08994 Grad | J_PMNS +2.029986e-02
+  s_b = -1, a -> 180 - a : s12 0.3040456 s13 0.0217967 s23 0.4944876 | sin dCP +0.9798876743 dCP 101.51064 Grad | J_PMNS +3.254647e-02
+
+Basis (s_b = +1, Z01) gegen Register 'delta_CP, full model, with H125':
+  sin dCP = -0.979887674251; Register -0.97989; |Differenz| gegen die gedruckte 5-Stellen-Zahl = 0.00e+00
+  dCP = 258.489363 Grad; Register ~258.5; |Differenz| (0.1 Grad gerundet) = 0.00e+00; Vorzeichen sin dCP < 0: True
+  J_PMNS = -3.25464700e-02  (Standardformel J = c12 s12 c23 s23 c13^2 s13 sin d mit d in Grad: -3.25464700e-02)
+  Partner B2 (s_b = -1, a -> 180 - a): sin dCP = +0.9798876743, dCP = 101.51064; gleiche Winkel: 4.4e-16; sin-Summe +6.44e-15
+
+--- (F) k525/k688-Konvention: full_model(P0) (sign delta_e = +1, s = +1, edge = -1)
+  sin dCP = +0.979887674250666; dCP = 101.510637; |sin dCP(K)| - |sin dCP(F)| = 0.00e+00; sin dCP(K) + sin dCP(F) = +0.00e+00 (Spiegelung); dCP(K) + dCP(F) = 360.000000
+  Deutung: (F) liest delta_e und s nicht aus der Kette; die Kette (S8: sign delta_e = -1, s = -1) spiegelt delta_CP -> 360 - delta_CP. Das Vorzeichen kommt aus S8 (Kette), nicht aus S9.
+  Rest |Betrag|(K) - |Betrag|(F) < 1e-12: True; Register-Betrag |dCP| = 101.5: |360 - dCP(K)| = 101.51064
+  k684 A2[(0,+1)]: a0 = 30.000000, edge_H = +1, a = -31.133807, Z01 exakt True, s_b-Etikett +1 (Basis)
+
+--- Zeile 'delta_CP' (H176: +-77.7 Grad, 'sin delta < 0 (H125)'): Ein-Feld-Form P = tan(x)(K1 + K2)/sqrt2, x = 0.04478; Vorzeichen bei (s, sign delta_e) = (+1,+1) und = S8 (-1,-1)
+  (s, sign delta_e) = (+1,+1): s12 0.30185 s13 0.02229 s23 0.49537 sin d +0.97708 dCP 102.29 (Fit-Rest 2.0e-15)
+  (s, sign delta_e) = (-1,-1): s12 0.30185 s13 0.02229 s23 0.49537 sin d -0.97708 dCP 257.71 (Fit-Rest 2.0e-15)
+  (s, sign delta_e) = (+1,-1): s12 0.34379 s13 0.01281 s23 0.50310 sin d -0.95699 dCP 286.87 (Fit-Rest 7.6e-15)
+  (s, sign delta_e) = (-1,+1): s12 0.34379 s13 0.01281 s23 0.50310 sin d +0.95699 dCP 73.13 (Fit-Rest 7.6e-15)
+
+=============================================================================================================================
+E  S9 als Beziehung (J_CKM > 0 <=> sin delta_PMNS < 0) auf das Ergebnis der Kette angewandt (nicht blind, nur Vertraeglichkeit, K4)
+=============================================================================================================================
+  sin dPMNS (Basis, Kette) = -0.97989 < 0: True  ->  mit S9: sign J_CKM = -sign(sin dPMNS) = +
+  PDG: J_CKM = 3.08e-05 (+1.50e-06 / -1.30e-06) > 0; Vorzeichen stimmt: True
+  Partner (sin dPMNS = +0.97989 > 0) gaebe mit S9 J_CKM < 0, gegen die Messung; H449: Partner unter S6, S8, H263 nicht erreichbar.
+  S9 gibt nur ein Vorzeichen, keinen Betrag. Ohne S9 ist J_CKM > 0 eine Folgerung (nicht blind: H125 und H325 kannten es; Messung bekannt).
+
+Vergleich mit Wolfram (k698b_out.txt, 30 Stellen): sin dCP Python -0.9798876742506664 | WL -0.9798876742506685 | |Diff| 2.11e-15; dCP |Diff| 1.71e-13; J |Diff| 2.08e-17
+Ende k698.

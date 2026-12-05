@@ -1,0 +1,26 @@
+Ausgaben der Wolfram-Gegenprobe k698b_gegenprobe.wl (Wolfram-MCP-Kernel, tatsaechlich erzeugt; Lauf 1 und Lauf 2 je in frischem Kernel; WorkingPrecision 50-60).
+Hinweis: Die Warnung "Symbol::undefined2: Global symbols ... undefined" und "General::messages" kommen vom Kernel-Wrapper (globale Symbole T, E1m, V ... ohne Kontext), kein Rechenfehler.
+Hinweis: Lauf 1 enthaelt in der abgelegten .wl-Fassung zusaetzlich die Eingabezeile "sb = 1" und die Kopf-Prints; Zahlen sind die ausgegebenen.
+
+=== Lauf 1 (Basis s_b = +1, Z01, (s, sign delta_e) = (-1, -1)) ===
+a(Z01) [Grad] = -31.133807293230669560  a_eff [Grad] = 148.86619270676933044  kappa = 0.064625308748168982831
+P hermitesch: True
+Nhat Eigenwerte (sortiert) = {-0.19580769662547015747, 0.94404379867025566307, 2.2517638979552144944}  Brannen-Wurzeln = {-0.19580769662547015747, 0.94404379867025566307, 2.2517638979552144944}
+rho = 0.9993003786315879988538218  delta_e (Fit-Parameter d) = 2.314964928206150853556928  Fit-Rest = {0. x 10^-49, 0. x 10^-49}
+sin^2 th12 = 0.304045592979073511755109426857
+sin^2 th13 = 0.0217966726090800635621178281243
+sin^2 th23 = 0.494487598688304001479525156634
+sin dCP    = -0.979887674250668440267180028070
+cos dCP    = -0.199549858059623520695214968141
+dCP [Grad] = 258.489362801269028355974637046
+J_PMNS     = -0.0325464699794037783754350307741
+sin^2 + cos^2 - 1 = 0. x 10^-47
+Differenz sin dCP gegen Python (-0.979887674251): 3.31513 x 10^-13   (Python-Zahl war auf 12 Stellen gerundet; gegen den ungerundeten k525-Wert 0.979887674250666 liegt die Differenz bei 2e-15)
+sin dCP < 0: True; J_PMNS < 0: True
+
+=== Lauf 2 (Basis und Partner B2: s_b = -1, a -> 180 - a) ===
+Basis  (s_b=+1, a=Z01):       s12,s13,s23,sin d,dCP,J = {0.3040455929790735117551094, 0.02179667260908006356211783, 0.4944875986883040014795252, -0.9798876742506684402671800, 258.4893628012690283559746, -0.03254646997940377837543503}
+Partner(s_b=-1, a->180-a):    s12,s13,s23,sin d,dCP,J = {0.3040455929790735117551094, 0.02179667260908006356211783, 0.4944875986883040014795252, 0.9798876742506684402671800, 101.5106371987309716440254, 0.03254646997940377837543503}
+max |Winkel Basis - Partner| = 0. x 10^-49; sin d(Basis)+sin d(Partner) = 0. x 10^-47
+Basis: sin dCP < 0: True; J_PMNS < 0: True; Partner sin dCP > 0: True
+Mit S9 (J_CKM > 0 <=> sin dPMNS < 0): Basis gibt J_CKM > 0: True; Partner gaebe J_CKM < 0; PDG J_CKM = 3.08e-5 > 0.
