@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · B2 gestrichen (Entscheidung des Autors nach H449) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **Seed-Liste neuer Stand: 7 Zahlen, 1 Bit, 9 Setzungen** (B2 gestrichen). B2 folgt aus S6, S8, Z5/H263 mit Prüfgleichung im Re-Sektor und Lesart C1 (beide als Bestand gezählt, offen vermerkt). sin δ_CP = −0,980 ist Folgerung, rückwärts geprüft, nicht blind; Partner nur mit −G oder anderer Kopie-Kante-Zuordnung. OP4 bleibt offen.
+- Wiki nachgezogen (Offene-Probleme, Forschungsstand); Seed-Liste im Commit davor. Keine Companion-Runde, Register unverändert, kein Zenodo-Schritt.
+- **Nächste freie Nummern H450, k680** (gegen parallele Threads prüfen). H446–H449 und die B2-Streichung stehen noch in keiner Companion-Runde; nächste Runde v5-r21.
+- **Nächster Schritt:** Runde v5-r21 mit H446–H449 und der B2-Streichung einbauen (Seed-Liste dort: 7 Zahlen, 1 Bit, 9 Setzungen).
+
 ## 05.12.2026 · H449 (k679) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H449** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/spannung_kappa_h449/`, `Vorab_H449.md` vor der Rechnung, `Ergebnis_H449.md`, Skripte `k679_spannung_kappa_h449.py`, `k679b_gegenprobe.wl`): trägt teilweise. Mit echten Kommutator-Strömen sind Feld- und Stromebene der Prüfgleichung dieselbe Gleichung, die Spannung κ = 1/κ = 2 ist aufgelöst (Artefakt); H446 Befund 1 berichtigt (Gerade nicht erzwungen). Unter S6, S8, H263 und Prüfgleichung nur Reihenfolge g, s_b = +1, kein Partner. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
