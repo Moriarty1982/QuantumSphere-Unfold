@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · Runde v5-r21 (H446–H449, B2 gestrichen) · Claude-Thread „Companion-Runde v5-r21“
+
+- **Runde v5-r21** eingebaut (Zweig `claude/project-thread-co2g5b`, Draft-PR): Schicht `sec:v5-r21-b2-order` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r21.1 bis v5-r21.7: H446–H449, zwei Berichtigungen, Streichung B2), Ordner `notes/research/v5_r21_b2_reihenfolge/` (README, `rounds/v5_r21_round.tex`), Eintrag `layer-v5-r21-b2-order` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r22), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H446 trägt teilweise (schwach; B2 hängt nicht an SÂ), H447 trägt teilweise (j = Zuordnung Kopie ↔ Kante, j = 0 mit H263), H448 widerlegt (Prüfgleichung legt nur das Strom-Vorzeichen fest, Reihenfolge g/g⁻¹ bleibt), H449 trägt teilweise (Spannung κ aufgelöst, unter S6, S8, H263 nur g, s_b = +1). Berichtigt: H446 Befund 1, Lesart von H447. Entscheidung des Autors: B2 gestrichen, Seed-Liste **7 Zahlen, 1 Bit, 9 Setzungen**; Lesarten offen benannt (Prüfgleichung im Re-Sektor, Lesart C1); Status Folgerung, rückwärts geprüft, nicht blind; OP4 offen.
+- Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint und „One Object, Three Frames“ stehen noch auf v5-r20; **noch nicht auf v5-r21** nachgezogen (nächster Schritt: Artikel auf Stand v5-r21, Seed-Liste 7/1/9, Berichtigungen H446/H447).
+- Nummern: nächste Runde v5-r22; H449 ist in v5-r21 enthalten; nächste freie Nummern ab H450, k680 (gegen parallele Threads prüfen).
+
 ## 05.12.2026 · B2 gestrichen (Entscheidung des Autors nach H449) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **Seed-Liste neuer Stand: 7 Zahlen, 1 Bit, 9 Setzungen** (B2 gestrichen). B2 folgt aus S6, S8, Z5/H263 mit Prüfgleichung im Re-Sektor und Lesart C1 (beide als Bestand gezählt, offen vermerkt). sin δ_CP = −0,980 ist Folgerung, rückwärts geprüft, nicht blind; Partner nur mit −G oder anderer Kopie-Kante-Zuordnung. OP4 bleibt offen.

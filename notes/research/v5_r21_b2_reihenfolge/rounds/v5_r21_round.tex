@@ -1,0 +1,189 @@
+\clearpage
+% ============================================================================
+\section*{v5-r21 Source-Only: Order of the Re Phases, Check Equation in the Re Sector, Tension \(\kappa\) Resolved, Bit B2 Struck from the Seed List (H446--H449)}
+\addcontentsline{toc}{section}{v5-r21 Source-Only: Order of the Re Phases, Check Equation in the Re Sector, Tension \(\kappa\) Resolved, Bit B2 Struck from the Seed List (H446--H449)}
+\label{sec:v5-r21-b2-order}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r19 (Section~\ref{sec:v5-r19-b2-leak}) had reduced the bit B2 (the sign of \(\delta_{CP}\), the branch \(s_b\) together with \(a\mapsto180^\circ-a\)) to the choice of the plane assignment per sector and of the class \(j\) in the Re sector (H431--H435, H437).  Between 4 and 5 December 2026 four further tests followed, each with an advance note committed before the computation (H446--H449): whether the plane assignment behind B2 is the same choice as the position S\(\hat{A}\) (H446); whether the stock fixes the order of the Re currents and thereby the class \(j\) (H447); whether the sign of H264 in the Re sector goes into position and \(\sigma\) as in H293 (H448); whether the tension between the check equation (exactly solvable only at \(\kappa=2\)) and the Z01 hit (needs \(\kappa=1\)) is real (H449).
+The last test corrects two statements of the strand (H446 finding 1 and the reading of H447).  On 5 December 2026 the author then decided, on the basis of H446--H449, to strike the bit B2 from the seed list.  The list now has \(7\) numbers, \(1\) bit and \(9\) structural settings.
+All results are recorded as they stand.  The layer contains no computation of its own: it records the five items (four tests and the decision) with their verdicts, corrections and status.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten; corrections stand here and in the result note of H449.
+
+\noindent\textbf{Source-only status.}
+This v5-r21 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed; the register of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) is not touched either: no row moves, no value moves.
+
+The notation of v5-r19 is used; the layer introduces no new input.  Write \(\sigma=\pm1\) for the sign in the check equation \([Y_e,Y_f]=\lambda\,\sigma\,c\,(2G)\,Y_g\) of H293, \(\lambda\) for its coefficient, \(s_{\rm Re}=\pm1\) for the sign of the Re phase shift, \(s_J\) for the sign of a current (\(Y\mapsto s_JY\)), \(g\) and \(g^{-1}\) for the two cyclic orders of the three Re phases, \(j\in\{0,1,2\}\) for the \(\mathbb Z_3\) class, \(\kappa\in\{1,2\}\) for the factor between field phase and flow phase, \(x\) for the offset of the phase, \(s_b=\pm1\) for the branch of B2 (\(s_b=+1\): basis, \(\sin\delta_{CP}=-0.980\)), \(\mathrm{Z01}=-31.1338^\circ\) for the position of the Z01 hit (formula of H263 with \(a_0=30^\circ\), seed Z5), \(\pm G\) for the hand, \(K\) for the complex conjugation, and (N), (G) for the two positions of the generations (H295).  The strand H421--H440 is the background; its balance stands in Section~\ref{subsec:v5-r19-balance}.
+
+\subsection*{v5-r21 strand order of the Re phases and bit B2 (H446--H449)}
+\label{subsec:v5-r21-strand}
+
+\paragraph{Theoremlet v5-r21.1 (H446, k676 in Python with sympy and numpy, k676b in Wolfram; advance note 261b4c0d, cross-check 14218ff3; scripts \texttt{k676\_\allowbreak strom\_\allowbreak gerade\_\allowbreak sa\_\allowbreak h446.py}, \texttt{k676b\_\allowbreak gegenprobe.wl}).  Holds partly (weakly); the key question is answered in the negative.}
+Is the plane assignment behind B2 the same choice as the position S\(\hat A\) (seed S4)?  No: B2 does not hang on S\(\hat A\).
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Equivalence (T1).  In all \(1344\) cases of position (N) the currents \(J_k\) lie exactly in field form on \(n'_k=n_{k+1}\times n_{k+2}\) (modulus \(2\), phases \(+30^\circ\), \(+150^\circ\), \(-90^\circ\); associator \(0\) on \(n'\), \(2\) on \(n\)).  Re fields on \(n'\) with \(+G\) do not meet \(J\) (remainder \(0.866\)); remainder \(0\) against \(J\) only for \((-G,g,j=0)\) and, against the reversed order, for \((+G,g,j=2)\).  The pairings \((n,-G)\) and \((n',+G)\) of H437 differ by the constant phase \(60^\circ\): \(A=e^{i\pi/3}P\) is \(\mathbb C\)-linear, but \(P\) is no automorphism.  They agree only in the sign of the check equation at the field phase \(\pm\pi/12\): \((n',+\pi/12)\) and \((n,-\pi/12)\) both give \(\sigma=-1\).
+\item[(B)] Plane (T2).  Field plane: remainder \(|\cos6\delta_\nu|\) (\(1\) at \(x=0\), \(0.972\) at \(x=\varphi\)), never solvable for \(n\) and \(n'\) and both signs (not blind, H293).  Current plane (K relation of H295): Re on a line satisfies it exactly for every \(x\) (remainder \(\sim10^{-16}\)); Re on the directions \(n\) (no line) has remainder \(1\) on the current plane.  With the setting ``the check equation holds in both sectors'' this gave: Im sector on the field plane at \(\pi/12\) in position (N), Re sector on the current plane in position (G).  (This conclusion is corrected in Theoremlet v5-r21.5.)
+\item[(C)] Whole chain (T3), \(48\) configurations (plane F/S, \(\kappa=\tfrac12\), \(s_{\rm Re}=\pm1\), \(g/g^{-1}\), \(j=0,1,2\)): four exact Z01 hits (\(a=-31.1338^\circ\), \(da/dx=-\tfrac12\)), all with \(s_b=+1\).  The partner (\(s_b=-1\)) is in no configuration an exact hit.
+\item[(D)] Counterpart not S\(\hat A\) (T4).  In the \(336\) cases of position (G) \(n'_k=\pm n_k\); currents and fields lie on the same line.  The position \(a(\varphi)\) is identical with (N) in all \(48\) configurations (to \(10^{-9}\)), hence also \(s_b\): (N) and (G) differ only in \(\sigma\).  Traps (T5): the mixed pairing (phase with L, algebra with R) turns \(\sigma\) in all cases; all \(7\) Fano lines give \(\sigma=-1\) at \(+\pi/12\) and the same position; only for \(\sigma\) the value \(\ell=-1\) counts, not which line.
+\end{enumerate}
+Verdict (criterion of the advance note): the \(-G\) of H437 can be read in the sign \(\sigma\) as the position ``line'' with \(+G\), but \(s_b\) is independent of the position and every Fano line acts alike.  The conjecture ``B2 and S4 are one choice'' is excluded.  Python and Wolfram agree in all cross-computed quantities (T1 phases, remainder, \(\sigma\); position \(a(x)\)); the Wolfram output is abridged at marked places and reports only \texttt{Symbol::undefined2} for local names.
+\emph{Derived:} B2 is separate from S4; \(a(\varphi)\) and \(s_b\) hang neither on the position of the generations nor on the chosen line; no exact Z01 hit gives the B2 partner.  \emph{Set (stays):} S4, H264, S8, the check equation as criterion in both sectors.  \emph{After the fact:} the \(-G\) of H437 equals the position (G) with \(+G\) in \(\sigma\) but not in the phases (offset \(60^\circ\)); the four Z01 hits all give the basis.  Not blind: T2 field plane, the sign in T1; \(s_b\) is determined backwards from the angles; counts \(1344/336\) and T5(b) only in Python.
+Seed list: unchanged (\(7\), \(2\), \(9\)); no entry falls.
+
+\paragraph{Theoremlet v5-r21.2 (H447, k677 in Python, k677b in Wolfram; advance note 78e514dd, cross-check 5d89c758; scripts \texttt{k677\_\allowbreak reihenfolge\_\allowbreak re\_\allowbreak h447.py}, \texttt{k677b\_\allowbreak gegenprobe.wl}).  Holds partly.}
+Does the stock fix the order of the Re currents and thereby the class \(j\)?  The class \(j\) falls as a choice of its own; the order stays.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Identity (T1).  Reversal of the order is not merely \(G\to-G\) (remainder \(1.0\) and \(0.52\)) and no permutation of places (remainder \(1.155\)).  Exactly, for all \(48\) configurations and all \(1344\) cases of (N) (Wolfram symbolically in \(\delta\)):
+\[
+K\cdot\mathrm{Field}(s_{\rm Re},g,j)=\mathrm{Field}(-s_{\rm Re},g^{-1},-j\bmod3),
+\]
+with \(K\) the antilinear automorphism of the algebra, \(K\cdot u(\alpha,n)=u(-\alpha,n)\).  Reversal of the order is thus conjugation together with time reversal of the flow and mirror of the class (\(0\leftrightarrow0\), \(1\leftrightarrow2\)).  At fixed hand (S6) and \(\mathbb C\)-linear dictionary (S8) it is a genuine second possibility, not a renaming.
+\item[(B)] Order (T2).  Under \(+G\) Z01 is hit on plane S only with \(g\), on plane F only with \(g^{-1}\) (\(1344\) of \(1344\)).  The order does not follow from S6 alone but from S6 together with the pairing plane \(\leftrightarrow\) order.
+\item[(C)] Class \(j\) (T3).  For all planes, \(\kappa\) and \(s_{\rm Re}\): (edge \(k\), \(j\)) \(=\) (opposite, \(j+s\)) and (edge \(k+1\), \(j\)) \(=\) (opposite, \(j+s'\)) with \(s=2\), \(s'=1\) for \(g\) (exchanged for \(g^{-1}\)), remainder \(0\) (\(96\) of \(96\)).  Class and assignment copy \(\leftrightarrow\) edge are the same statement; with H263 (copy \(k\leftrightarrow\) opposite edge, seed Z5) it follows \(j=0\).
+\item[(D)] Result (T4).  Under S6, plane S, H263, H264 exactly one configuration remains: \((S,\kappa=1,+G,g,j=0)\), position \(\mathrm{Z01}\), \(da/dx=-\tfrac12\), \(s_b=+1\).  No exact partner.  The tolerance neighbours with \(s_b=-1\) lie on position \(\mathrm{Z01}-120^\circ\) and drop out with T3.  Traps (T5): the order of the charged currents couples through \(J\) to that of the Re currents (\(1344\) of \(1344\)), but the coupling again carries the \(-G\) or \(j=2\) of H437; a common mirror of both sectors leaves \(s_b\) (\(+1\)); the plane does not change \(s_b\) when the order is paired accordingly.
+\end{enumerate}
+Verdict: T3 and T4 carry, T1 carries in another form than conjectured, T2 needs H264 as a setting in the Re sector, and the plane S needs the demand ``check equation in both sectors'', which is no seed entry.  Python and Wolfram agree (T1 symbolically in \(\delta\), all \(96\) T3 remainders, positions); the Wolfram run used accuracy \(20\) instead of \(30\) and a coarser grid in three calls; two intermediate stores of the run are not in the \texttt{.wl} file; both are noted in the header of \texttt{k677b\_\allowbreak out.txt}.
+\emph{Derived:} class \(j\) of the Re sector \(=\) assignment copy \(\leftrightarrow\) edge, with H263 \(j=0\); reversal \(=K\circ(G\to-G)\circ(j\to-j)\), exact; every exact Z01 configuration with \(+G\) has \(s_b=+1\) on plane S and on plane F; the partner occurs only away from Z01.  \emph{Set (stays):} the pairing plane \(\leftrightarrow\) order (S with \(g\), F with \(g^{-1}\)), i.e.\ H264 in the Re sector; for plane S the demand ``check equation in both sectors''.  \emph{After the fact:} the coupling through \(J\) shows that the orientation of the Re sector hangs on that of the charged sector, but only with the \(-G\) or \(j=2\) of H437.  Not blind: T1 in the position (from the H446 table); \(s_b\) determined backwards from the angles.
+The stated reading ``B2 \(=\) orientation of the Re currents, i.e.\ the H264 sign'' is corrected in Theoremlet v5-r21.6.
+Seed list: unchanged (\(7\), \(2\), \(9\)).
+
+\paragraph{Theoremlet v5-r21.3 (H448, k678 in Python, k678b in Wolfram; advance note 81785e68, cross-check 7e4316e0; scripts \texttt{k678\_\allowbreak h264\_\allowbreak vorzeichen\_\allowbreak re\_\allowbreak h448.py}, \texttt{k678b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Does the H264 sign in the Re sector go into position and \(\sigma\) as in H293?  No: the check equation fixes the sign of the current but not the order of the phases, and only the order determines the position and thereby B2.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Form.  Re currents in the role of the \(Y_{ab}\) of H293/H295 (assignment ``opposite'', H263: \(Y_{01}=V_2\), \(Y_{12}=V_0\), \(Y_{02}=-V_1\)); check equation \([Y_e,Y_f]=\lambda\sigma c(2G)Y_g\).  Current sign \(s_J\) and positional order \(g/g^{-1}\) are kept apart.  Control: the form reproduces H293 in the Im sector (\(\sigma=+1\) for (N), \(-1\) for (G), \(1344/1344\)).
+\item[(B)] T1.  For all \(336\) line triples (\(16128\) evaluations): \(\lambda=2\,o\,s_{\rm Re}\sin3\delta\), remainder \(|\cos3\delta|\) (Wolfram symbolically); \(o=\pm1\) is the orientation of the direction triple (\(168\) each).  Solvable only at \(\kappa=2\), \(x=0\) (\(\lambda=\pm2\)); at \(x=\varphi\) remainder \(0.1185\); at \(\kappa=1\) \(0.707\) and \(0.748\).  \(\sigma\) hangs only on \(o\) and \(s_{\rm Re}\); rule \(\sigma s_{\rm Re}\varepsilon\ell_{\rm Re}=-o\).  For the directions of the Im(N) chain \(o=-1\) (\(1344/1344\)), then the constant is \(+1\) as in the Im sector.
+\item[(C)] T2, T3.  \(\lambda>0\) under \(+G\) demands \(s_J=-o\), with the (N) directions \(s_J=+1\); \(g\) and \(g^{-1}\) both remain, and so do \(j=0,1,2\).  \(s_J\) does not change the position (it is quadratic in the currents): plane S, \(\kappa=1\), \(+G\), \(j=0\): \(g\) gives Z01 (\(s_b=+1\)), \(g^{-1}\) gives \(+91.13^\circ\) without a hit.  No exact partner, also not in the tolerance band; this is the result of H447, unchanged.
+\item[(D)] T4, T5.  \(\varepsilon_{\rm Re}=\varepsilon_{\rm Im}\) only for \(o=-1\); with the mixed pairing (\(I\to-2G\)) \(\sigma\) flips in both sectors.  Re without a line: remainder \(1\), \(\lambda=0\) (\(1344/1344\)); robust over all \(1344\) cases of (N).
+\end{enumerate}
+Verdict (criterion of the advance note): \(\lambda>0\) admits both orders \(g\) and \(g^{-1}\).  Python and Wolfram agree (\(\lambda\), remainder, \(\sigma\) symbolically in \(\delta\); \(a(\varphi)\), \(da/dx\) to \(30\) digits); only in Python: the comparison \(o=-1\) against \(o=+1\) over all \(336\) line triples (Wolfram checks two canonical triples and the (N) triple).
+\emph{Derived:} in the Re sector the check equation with \(\lambda>0\) fixes the current sign \(s_J=-o\) (with the Im(N) directions \(s_J=+1\), the same constant and the same \(\varepsilon\) as in the Im sector); the current sign is invisible for the position.  \emph{Set (stays):} the positional order \(g\) in the Re sector, plus S6, S8, H263.  \emph{After the fact, tension:} the check equation on the current plane is exactly solvable only at \(\kappa=2\), the Z01 hit on the current plane needs \(\kappa=1\); on the field plane it is the other way round.  Observed, not checked at that point; it touches H446 finding 1 and is resolved in Theoremlet v5-r21.4.  Not blind: T5(c); \(s_b\) determined backwards from the angles.
+Seed list: unchanged (\(7\), \(2\), \(9\)); the reading of H447 is corrected in Theoremlet v5-r21.6.
+
+\paragraph{Theoremlet v5-r21.4 (H449, k679 in Python, k679b in Wolfram; advance note 8f1f2e46, cross-check 9675ee14; scripts \texttt{k679\_\allowbreak spannung\_\allowbreak kappa\_\allowbreak h449.py}, \texttt{k679b\_\allowbreak gegenprobe.wl}).  Holds partly (by the wording of the criterion); the tension is resolved.}
+Do the check equation and Z01 fit the same reading in the Re sector?  Yes: the tension \(\kappa=1\) against \(\kappa=2\) was an artefact.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Commutator map (T1; \(72\) configurations, \(336\) line and \(1344\) (N) cases, \(40320\) currents).  The current \([W_{k+1},W_{k+2}]\) is exactly a field of modulus \(1\) on \(n'_k=n_{k+1}\times n_{k+2}\) with phase \(-(\varphi_{k+1}+\varphi_{k+2})=2\pi(\mathrm{pos}_k-2j)/3+2s_{\rm Re}\delta\) (Wolfram symbolically).  So \(\delta\to2\delta\) with the opposite sign of the \(\delta\) shift, class \(j\to j\).  The sense of circulation stays the same in this convention; the conjecture of the advance note (reversal) holds only in the paper form ``\(+\)sum'' (H293).
+\item[(B)] The tension was an artefact (T2).  With the true commutator currents the check equation on the field plane and on the current plane are the same equation (\(Y_{(ab)}=\tfrac12[W_a,W_b]\); difference \(0\)): remainder \(|\cos6\delta|\), \(\lambda=\mp2\sin6\delta\), exact only at \(\delta=\pi/12\) (\(36\) of \(72\)), never at \(\pi/6\).  In k676--k678 plane and \(\kappa\) were chosen independently, hence the apparent incompatibility.  Z01 hits on the position of the currents at \(\pi/12\) with \(g\) and \(+G\), on the position of the fields at \(\pi/6\) with \(g^{-1}\) and \(+G\) (there the check equation is not solvable); with \(g^{-1}\) the phase \(\pi/12\) hits Z01 only under \(-G\).
+\item[(C)] Consistent readings (T3).  Under S6, S8, H263 there are three, all \((\delta=\pi/12,g,+G,j=0)\), position of the currents \(a(\varphi)=-31.1338^\circ=\mathrm{Z01}\), \(da/dx=-\tfrac12\), \(s_b=+1\) (\(\sin\delta_{CP}=-0.980\)).  No exact partner, no tolerance partner.  \(g^{-1}\) is in no consistent reading (\(1344/1344\) and \(336/336\)).  They differ only in the direction set (line with \(o=\pm1\), no line) and in \(\sigma\) (\(-1/+1\)), as the H293 rule demands (\(C=+1\)).
+\item[(D)] Against H325 and H446 (T4) and traps (T5).  The consistent reading has Re fields with phase \(\pi/12\) (reading C1, \(\kappa=1\) from H433/H435), whose currents carry the phase \(\pi/6\).  The check equation does not hang on the line.  Traps: the current sign \(s_J\) turns \(\lambda\) and the position by \(180^\circ\) and gives anticommutator remainder \(1\); at \(x=\varphi\) remainder \(0.118\) (\(=|\cos6\delta|\), as in the Im sector) for \(\pi/12\), \(0.972\) for \(\pi/6\); the Im control reproduces H293 (\(\lambda=+2\) for (N), \(-2\) for (G), \(C=+1\)) and Z01 with \(s_b=+1\); robust over all \(1344\) and \(336\) cases.  The variant ``Re fields themselves as currents'' (k678 reading) gives one reading (line \(o=-1\), \(\pi/6\), \(g^{-1}\), \(+G\)), \(s_b=+1\), counted separately.
+\end{enumerate}
+Verdict (criterion of the advance note): not exactly one but three consistent readings, with the same order \(g\), the same class \(j=0\), the same phase \(\pi/12\) and the same \(s_b=+1\), without a partner; the criterion calls this ``holds partly''.  The data that matter for B2 are unique.  Python and Wolfram agree (commutator phases symbolically, \(\lambda\), remainder, \(a(\varphi)\) and \(da/dx\), distance to Z01 to \(28\) digits \(0\)); Wolfram ran in two blocks, block A without the definitions not needed for T1 (noted in the header); warnings only \texttt{Symbol::undefined2} and \texttt{General::messages} (local names).
+\emph{Derived:} (1) field and current plane of the check equation are one equation once the currents are the true commutators; (2) under S6, S8, H263 and the check equation (the one behind S4) only the order \(g\) remains in the Re sector, with it Z01 and \(s_b=+1\), without a partner; (3) the position of the Re directions (line or not) is immaterial for B2.  \emph{Corrected:} H446 finding 1 and the conjecture ``commutator reverses the circulation'' of the advance note (Theoremlets v5-r21.5, v5-r21.6).  \emph{Set (stays):} S6, S8, H263 (assignment copy \(\leftrightarrow\) opposite edge, seed Z5), the check equation in the Re sector and the reading ``Re sector as fields with commutator currents'' (C1, \(\kappa=1\)); H264 (``\(g\) order'') is no longer needed for the order.  \emph{After the fact:} the choice \(g\) against \(g^{-1}\) is made through the Z01 hit, not through the check equation (which is exact at \(\pi/12\) for both orders); Z01 is the position formula of H263 with \(a_0=30^\circ\) (seed Z5, set and checked backwards); the alternative \(g^{-1}\) hits no data point under \(+G\) and H263, and the B2 partner needs \(g^{-1}\) together with another assignment copy \(\leftrightarrow\) edge (H447 T3) or \(-G\).  Not blind: T1 (expected on paper); \(s_b\) is determined backwards from the angles; the sign of \(\delta_{CP}\) is a consequence, not blind with respect to the data.
+Seed list: unchanged at the moment of the test (\(7\), \(2\), \(9\)); the decision on B2 is taken by the author and recorded in Theoremlet v5-r21.7.
+
+\paragraph{Theoremlet v5-r21.5 (correction to H446 finding 1; basis: H449 T2 and T4).}
+H446 finding 1 (and T2 of H446) stated: under the setting ``the check equation holds in both sectors'' the Re sector lies on the current plane necessarily on a Fano line (position (G)), the Im sector on the field plane in position (N); the plane assignment would be an assignment of the positions per sector.  This is corrected: the Re sector need not lie on a Fano line.  The statement was a consequence of choosing plane and \(\kappa\) independently in k676--k678.  With the true commutator currents (H449 T1) both planes give the same check equation, and directions on a line and without a line are equally consistent; only \(\sigma\) differs (\(-1/+1\)), as the H293 rule demands.  What stands from H446: B2 does not hang on S\(\hat A\) (the position \(a(\varphi)\) and \(s_b\) are equal in (N) and (G)); no exact Z01 hit gives the B2 partner.  H446 and its result note stay unchanged (append-only); the correction stands in this layer and in the result note of H449.
+Seed list: unchanged by the correction.
+
+\paragraph{Theoremlet v5-r21.6 (correction to the reading of H447; basis: H448 and H449 T1).}
+H447 read the remaining open choice as ``B2 \(=\) orientation of the Re currents relative to the plane, i.e.\ the sign of H264 (commutator orientation) in the Re sector''.  H448 corrects this: the sign of the current follows from the check equation with \(\lambda>0\) (\(s_J=-o\)) and is invisible for the position; B2 is the positional order of the Re phases (\(g\) or \(g^{-1}\)) relative to the plane, separate from \(s_J\).  H449 corrects the second statement: the conjecture of the advance note that the commutator reverses the circulation holds only in the paper form ``\(+\)sum'' of H293; with the true commutator currents the sense of circulation stays the same (\(\delta\to2\delta\), class \(j\to j\)).  H447 itself (results T1 to T5, the identity \(K\cdot\mathrm{Field}(s_{\rm Re},g,j)=\mathrm{Field}(-s_{\rm Re},g^{-1},-j)\), the reduction of \(j\) to H263) stays unchanged and is used as stated; only the reading of what remains open is replaced.  The verdict ``renaming, no removal'' of H447 for the step ``B2 \(\to\) H264 sign'' falls with it: the step went to the order of the phases, and there H449 closes it with the Z01 hit (Theoremlet v5-r21.4).
+Seed list: unchanged by the correction.
+
+\paragraph{Theoremlet v5-r21.7 (decision of the author of 5 December 2026 after H449: bit B2 struck from the seed list).}
+\emph{Statement.}  B2 falls from the seed list; the list now reads \(7\) numbers, \(1\) bit, \(9\) structural settings.  The number of entries has fallen by one bit.  The Z01 hit with \(s_b=+1\) (\(\sin\delta_{CP}=-0.980\)) follows from S6, S8 and Z5/H263 together with two readings that are named openly:
+\begin{enumerate}[leftmargin=2em]
+\item[(i)] the \emph{check equation in the Re sector}: the same equation on which S4 rests, now also demanded in the Re sector (not a seed entry; counted as part of the stock);
+\item[(ii)] the \emph{reading C1}: Re fields with half the phase (\(\delta_\nu/2\), phase \(\pi/12\), \(\kappa=1\) from H433/H435), their currents the true commutators (phase \(\pi/6\)).
+\end{enumerate}
+Both readings are no new numbers; they are counted as stock and noted openly in the seed list.  The B2 partner (\(\sin\delta_{CP}\approx+0.98\)) is reachable only with \(-G\) (against S6) or with another assignment copy \(\leftrightarrow\) edge than H263 (against Z5).
+\emph{Proof sketch.}  H449 T3: under S6, S8, H263 and the check equation exactly the consistent readings \((\pi/12,g,+G,j=0)\) remain (\(1344/1344\), \(336/336\)); \(g^{-1}\) is in none; H447 T3: \(j=0\) from H263; H448: current sign invisible; H446 T3 and H449 T3: no exact or tolerance partner.
+\emph{Status: a consequence, checked backwards, not blind.}  The deletion is a consequence of the stock under the two named readings.  The sign of \(\delta_{CP}\) is determined by the angles and the Z01 formula (\(a_0=30^\circ\), seed Z5, set and checked backwards against the data); it is therefore a consequence checked backwards and not blind with respect to the data.  The selection \(g\) against \(g^{-1}\) is made by the Z01 hit, not by the check equation (H449, after the fact).  Z5 itself stays on the list.  \emph{Open:} whether the check equation in the Re sector and the reading C1 can be derived from the stock instead of being counted as stock; the statement of the plane assignment per sector (H431--H435) is replaced by H449; OP4 stays open.  The entry is not ``derived from the remaining ones'' in the sense of a proof independent of the data; the author counted both readings as stock and recorded this in the seed list (entry of 5 December 2026).
+Seed list: \(7\) numbers, \(1\) bit, \(9\) settings (number fallen by one).
+
+\subsection*{v5-r21 balance of the strand H446--H449 and the strike of B2}
+\label{subsec:v5-r21-balance}
+
+Rule of the author: after two layers in a row (or two rounds) with ``holds partly'' on the same open premise, a balance is drawn.  H446 and H447 hold partly, H448 is refuted, H449 holds partly; the strand B2 (H426--H437, Section~\ref{subsec:v5-r19-balance}) continues here.
+\begin{enumerate}[leftmargin=2em]
+\item[(1)] \emph{Derived by the strand.}  B2 does not hang on S\(\hat A\) (H446).  The class \(j\) of the Re sector is the assignment copy \(\leftrightarrow\) edge, with H263 \(j=0\) (H447); reversal of the order \(=K\circ(G\to-G)\circ(j\to-j)\) (H447).  The check equation fixes in the Re sector the current sign, which is invisible in the position (H448).  With the true commutator currents field plane and current plane are one equation; the tension \(\kappa=1\) against \(\kappa=2\) was an artefact (H449).  Under S6, S8, H263 and the check equation only \(g\) remains, with Z01 and \(s_b=+1\); no exact or tolerance partner (H449).
+\item[(2)] \emph{Set.}  Per test: H446 S4, S8, H264, the check equation as criterion; H447 S6, H263 (Z5), H264 in the Re sector, the check equation in both sectors; H448 the order \(g\), S6, S8, H263; H449 S6, S8, H263, the check equation in the Re sector, the reading C1.  Nothing new on the list; the two readings of H449 are counted as stock by the decision of the author.
+\item[(3)] \emph{Wandering of the open choice.}  Plane assignment per sector (H431--H435) \(\to\) order \(g/g^{-1}\) and class \(j\) (H446) \(\to\) orientation of the Re currents, the H264 sign (H447) \(\to\) positional order of the Re phases (H448) \(\to\) resolved under S6, S8, H263 with the check equation and reading C1 (H449).  The wandering ends in two readings, not in a new number.
+\item[(4)] \emph{Is the target itself set?  Does the question arise only in a chosen decomposition?}  The target (\(s_b=+1\), \(\sin\delta_{CP}<0\)) is a demand of the data, not a derivation (H447, H448); it enters through the Z01 hit (seed Z5, set and checked backwards).  The question arose in the decomposition ``Re sector as currents'' (H447); with the true commutator currents (H449) the open orientation falls away.  The apparent tension \(\kappa=1/\kappa=2\) arose only from choosing plane and \(\kappa\) independently.
+\end{enumerate}
+
+\subsection*{v5-r21 derived, set, after the fact}
+\label{subsec:v5-r21-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & verdict & derived (exact or computed) & set (stays) & after the fact / not blind\\
+\midrule
+\endhead
+H446 & holds partly (weakly) & B2 separate from S\(\hat A\); \(a(\varphi)\), \(s_b\) independent of position and line; no exact partner & S4, H264, S8, check equation as criterion & \(-G\) of H437 \(=\) position (G) in \(\sigma\), not in phases; finding 1 corrected (v5-r21.5)\\
+H447 & holds partly & \(j=\) assignment copy \(\leftrightarrow\) edge, \(j=0\) with H263; reversal \(=K\circ(G\to-G)\circ(j\to-j)\) & pairing plane \(\leftrightarrow\) order; check equation in both sectors & coupling through \(J\) only with \(-G\) or \(j=2\); reading corrected (v5-r21.6)\\
+H448 & refuted & check equation fixes the current sign \(s_J=-o\); invisible for the position & order \(g\) of the Re phases & tension \(\kappa=1/\kappa=2\) observed, resolved in H449\\
+H449 & holds partly & field and current plane are one equation; three consistent readings, all \((\pi/12,g,+G,j=0)\), \(s_b=+1\), no partner & S6, S8, H263 (Z5), check equation in the Re sector, reading C1 & \(g\) against \(g^{-1}\) through the Z01 hit; \(s_b\) backwards from the angles; T1 on paper\\
+decision & B2 struck (seed list \(7/1/9\)) & consequence of S6, S8, Z5/H263 with the two readings & check equation in the Re sector, reading C1 (counted as stock, noted openly) & consequence, checked backwards, not blind; partner needs \(-G\) or another assignment\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r21 frames}
+\label{subsec:v5-r21-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+field and current planes of the Im sector (charged leptons), position (N) and (G) (H446) & M; the currents \(J_k=[U_{k+1},U_{k+2}]\) and the fields lie in M; the dual frame T enters only through the frame swap S1 behind the hand (\(\pm G\)) & only within M; the sign \(\sigma\) of the check equation is read in M\\
+order of the Re phases, class \(j\), reversal by \(K\) (H447, H448) & Re sector (neutral leptons), phases of the flow in M; \(K\) is the complex conjugation (antilinear automorphism), here combined with time reversal of the flow and mirror of the class & through the stated maps; \(K\) is time reversal (\(z\mapsto\bar z\)), not the tachyon map \(z\mapsto iz\); both are not confused (r51, r81)\\
+commutator map, check equation in both sectors, reading C1 (H449) & M; Re fields with phase \(\pi/12\), currents as commutators with phase \(\pi/6\); the position \(a(\varphi)\) is the position of the currents; \(\beta_{\rm sym}\) as in v5.9.0 & only within M; comparison with the data (\(\sin\delta_{CP}\)) only through the position \(a\) and Z01, set and checked backwards\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r21 register entries}
+\label{subsec:v5-r21-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r21\\
+\midrule
+register of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18) & unchanged; no row and no value moves; the sign of \(\delta_{CP}\) is not a new prediction (a consequence checked backwards)\\
+seed list & \(7\) numbers, \(1\) bit, \(9\) settings; B2 struck by decision of the author of 5 December 2026 (number fallen by one); H446--H449 themselves leave the list unchanged\\
+H446--H449 & twice holds partly (H446 weakly, H447), once refuted (H448), once holds partly with the tension resolved (H449); B2 does not hang on S\(\hat A\); \(j=0\) from H263; current sign invisible; under S6, S8, H263 and the check equation only \(g\) with \(s_b=+1\); corrections: H446 finding 1, reading of H447\\
+open readings behind the strike & check equation in the Re sector and reading C1 are counted as stock, not derived independently of the data; the partner needs \(-G\) or another assignment copy \(\leftrightarrow\) edge\\
+OP1 to OP5, C5, C6/T2 & open; OP4 not closed by the strike\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r21 notes}
+\label{subsec:v5-r21-notes}
+
+{\raggedright
+Four folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{strom\_\allowbreak gerade\_\allowbreak sa\_\allowbreak h446/} (k676), \texttt{reihenfolge\_\allowbreak re\_\allowbreak stroeme\_\allowbreak h447/} (k677), \texttt{h264\_\allowbreak vorzeichen\_\allowbreak re\_\allowbreak h448/} (k678), \texttt{spannung\_\allowbreak kappa\_\allowbreak h449/} (k679).
+Each folder holds the advance note (\texttt{Vorab\_\allowbreak H44x.md}, committed before the computation; commits \texttt{261b4c0d}, \texttt{78e514dd}, \texttt{81785e68}, \texttt{8f1f2e46}), the result note (\texttt{Ergebnis\_\allowbreak H44x.md}), the script with its output (\texttt{k67N\_\allowbreak out.txt}) and the Wolfram cross-check with its output (\texttt{k67Nb\_\allowbreak out.txt}; commits \texttt{14218ff3}, \texttt{5d89c758}, \texttt{7e4316e0}, \texttt{9675ee14}).  The decision on B2 stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (sympy, numpy) and Wolfram Language as the independent cross-check; Python and Wolfram agree in the common quantities named in the theoremlets (H447: Wolfram with accuracy \(20\) and a coarser grid; H446, H447, H449: Wolfram output abridged or run in blocks, stated in the file headers).  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r21\_\allowbreak b2\_\allowbreak reihenfolge/}.
+\par}
+
+\subsection*{v5-r21 ledger and guard update}
+\label{subsec:v5-r21-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r21}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r21,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r21}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
