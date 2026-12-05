@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · H448 (k678) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
+
+- **H448** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/h264_vorzeichen_re_h448/`, `Vorab_H448.md` vor der Rechnung, `Ergebnis_H448.md`, Skripte `k678_h264_vorzeichen_re_h448.py`, `k678b_gegenprobe.wl`): widerlegt. Die Prüfgleichung (λ > 0) legt im Re-Sektor nur das Strom-Vorzeichen fest (unsichtbar in der Lage), nicht die Positionsreihenfolge g/g⁻¹. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
+- **Stand B2 nach H448:** B2 = Positionsreihenfolge der Re-Phasen relativ zur Ebene (berichtigt die Lesart von H447: nicht das H264-Vorzeichen). Bilanz H446–H448 in `Ergebnis_H448.md`; offen zusätzlich die Spannung κ = 1 (Z01) gegen κ = 2 (Prüfgleichung an der Stromebene), nur beobachtet.
+- **Nächster Schritt:** Weggabel bei Marc (ob die Frage in einer Zerlegung ohne Umlaufrichtung verschwindet oder B2 als Bit bleibt; Spannung κ prüfen oder nicht).
+- Zuletzt vergeben H448, k678; **nächste freie Nummern H449, k679** (gegen parallele Threads prüfen). H446–H448 noch in keiner Companion-Runde; nächste Runde v5-r21.
+
 ## 04.12.2026 · H447 (k677) · Claude-Thread „Seed als eine von vielen Startkonfigurationen prüfen“
 
 - **H447** (Ordner `notes/research/hilbert_shift_felder_2026_11_24/reihenfolge_re_stroeme_h447/`, `Vorab_H447.md` vor der Rechnung, `Ergebnis_H447.md`, Skripte `k677_reihenfolge_re_h447.py`, `k677b_gegenprobe.wl`): trägt teilweise. Klasse j = Zuordnung Kopie ↔ Kante, mit H263 j = 0 (keine eigene Wahl mehr); Umkehr der Reihenfolge = Konjugation ∘ Zeitumkehr ∘ Klassen-Spiegel; unter S6, Ebene S, H263, H264 genau eine Konfiguration mit s_b = +1, kein exakter Partner. Seed-Liste gleich (7 Zahlen, 2 Bits, 9 Setzungen); Wiki (Forschungsstand, Offene Probleme) nachgezogen.
