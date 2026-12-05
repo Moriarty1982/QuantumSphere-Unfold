@@ -1,0 +1,218 @@
+======================================================================================================================================================
+H449 (k679)  Spannung kappa = 1 gegen kappa = 2: T1-T5 gemaess Vorab_H449.md (ohne Urteil)
+======================================================================================================================================================
+Annahme: (A1) Feldphase delta(x): 'pi/12' (Im-Baum, kappa 1) delta = (pi/6 - x)/2; 'pi/6' (Re-Baum, kappa 2) delta = pi/6 - x; s_Re = +1 <=> +G (S6); Phase des Feldes W_k = 2 pi (pos_k + j)/3 - s_Re delta.
+Annahme: (A2) Richtungen: 'Gerade o=+1' tG, 'Gerade o=-1' (tG1,tG0,tG2), 'ohne Gerade (N)' tN = (e1,e2,e4); T1/T5(d): alle 336 Geradentripel bzw. alle 1344 (N)-Faelle; Reihenfolge g=(0,1,2), g^-1=(0,2,1); j = 0,1,2.
+Annahme: (A3) Pruefgleichung [Y_e,Y_f] = lam sigma c (2G) Y_g (k510/k512); Ebene F: Y = 1/2 [W_a,W_b]; Ebene S: Y_(01) = K_2, Y_(12) = K_0, Y_(02) = -K_1 mit den echten Kommutator-Stroemen K_k = 1/2 [W_k+1, W_k+2] (H263 'gegenueber');
+         F und S sind dieselbe Gleichung (Identitaet unten geprueft); Zusatzspalte W: Form S mit den Feldern W selbst als Y (k678-Lesart, W schon ein Strom). 'exakt' = Rest < 1e-9, |lam| > 1e-12.
+Annahme: (A4) lam > 0 unter +G wie k678 T2: sigma_lam = sigma_req = C / (s_Re eps l), C = +1 (H293 Im (N)), eps = +1 (S8), l = +1 ohne Gerade, l = -1 auf Gerade (H446); Zaehlungen ohne diese Regel zusaetzlich.
+Annahme: (A5) Lage F = Komponenten der FELDER W entlang n (cv_F), Lage S = Komponenten der echten Kommutator-Stroeme entlang n' (cv_S = cv_F(K, n'), geprueft); Ziel Z01 = -30 Grad - x/2, Treffer 2e-6/2e-5 ueber das x-Raster; s_b-Fit rows_a (sIm +1, S8 c>0).
+Annahme: (A6) konsistent = Pruefgleichung exakt (x = 0, Ebene F = S) UND sigma_lam = sigma_req UND s_Re = +1 UND Z01 exakt auf Lage F oder S; Varianten getrennt gezaehlt.
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; (N)-Faelle 1344, Geradentripel 336; Orientierungen: o(tG) = +1, o(tG-vertauscht) = -1, o(tN) = +0; Basis passt True, B2 passt True
+
+======================================================================================================================================================
+T1  Kommutator-Abbildung: Phase, Betrag, Umlaufrichtung, Richtung, Klasse j der Stroeme K_k = 1/2 [W_k+1, W_k+2] fuer Felder W_k (alle Konfigurationen)
+======================================================================================================================================================
+  Konvention: Phase p_k = atan2(Im-Teil, Re-Teil) der Komponente von K_k entlang n'_k = n_k+1 x n_k+2 / |.| (field_params); Feldphase phi_k = 2 pi (pos_k + j)/3 - s_Re delta;
+  Abbildung geprueft: p_K,k = -(phi_k+1 + phi_k+2) (mod 360)? Umlauf = Vorzeichen von wr(p_1 - p_0) (Schritt in k-Richtung, in Positionen: g = +, g^-1 = -); Betrag = |K_k . n'_k|; Rest = Anteil von K_k ausserhalb n'_k.
+  Konfiguration (delta, s_Re, Reihenf., j) | Feldphasen phi_k [Grad] | Strom-Phasen p_k [Grad] (Gerade o=+1) | -(Summe der beiden anderen) | max Abw. (alle 3 Richtungssaetze) | Betrag min..max | Rest max | Umlauf Feld/Strom | delta_K = (p_0 - 2 pi pos_0/3 ...)
+  pi/12 +1 g     0 | [-15.0, 105.0, -135.0] | [30.0, 150.0, -90.0] | [30.0, 150.0, -90.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=0)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 +1 g     1 | [105.0, -135.0, -15.0] | [150.0, -90.0, 30.0] | [150.0, -90.0, 30.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=1)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 +1 g     2 | [-135.0, -15.0, 105.0] | [-90.0, 30.0, 150.0] | [-90.0, 30.0, 150.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=2)/3 + (+1) 2 s_Re delta, Abw. 1.1e-13
+  pi/12 -1 g     0 | [15.0, 135.0, -105.0] | [-30.0, 90.0, -150.0] | [-30.0, 90.0, -150.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=0)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 -1 g     1 | [135.0, -105.0, 15.0] | [90.0, -150.0, -30.0] | [90.0, -150.0, -30.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=1)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 -1 g     2 | [-105.0, 15.0, 135.0] | [-150.0, -30.0, 90.0] | [-150.0, -30.0, 90.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=2)/3 + (+1) 2 s_Re delta, Abw. 1.1e-13
+  pi/12 +1 g^-1  0 | [-15.0, -135.0, 105.0] | [30.0, -90.0, 150.0] | [30.0, -90.0, 150.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=0)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 +1 g^-1  1 | [105.0, -15.0, -135.0] | [150.0, 30.0, -90.0] | [150.0, 30.0, -90.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=1)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 +1 g^-1  2 | [-135.0, 105.0, -15.0] | [-90.0, 150.0, 30.0] | [-90.0, 150.0, 30.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=2)/3 + (+1) 2 s_Re delta, Abw. 1.1e-13
+  pi/12 -1 g^-1  0 | [15.0, -105.0, 135.0] | [-30.0, -150.0, 90.0] | [-30.0, -150.0, 90.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=0)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 -1 g^-1  1 | [135.0, 15.0, -105.0] | [90.0, -30.0, -150.0] | [90.0, -30.0, -150.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=1)/3 + (+1) 2 s_Re delta, Abw. 5.7e-14
+  pi/12 -1 g^-1  2 | [-105.0, 135.0, 15.0] | [-150.0, 90.0, -30.0] | [-150.0, 90.0, -30.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=2)/3 + (+1) 2 s_Re delta, Abw. 1.1e-13
+  pi/6  +1 g     0 | [-30.0, 90.0, -150.0] | [60.0, -180.0, -60.0] | [60.0, -180.0, -60.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=1)/3 + (-1) 2 s_Re delta, Abw. 2.8e-14
+  pi/6  +1 g     1 | [90.0, -150.0, -30.0] | [-180.0, -60.0, 60.0] | [-180.0, -60.0, 60.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=2)/3 + (-1) 2 s_Re delta, Abw. 5.7e-14
+  pi/6  +1 g     2 | [-150.0, -30.0, 90.0] | [-60.0, 60.0, -180.0] | [-60.0, 60.0, -180.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=0)/3 + (-1) 2 s_Re delta, Abw. 8.5e-14
+  pi/6  -1 g     0 | [30.0, 150.0, -90.0] | [-60.0, 60.0, -180.0] | [-60.0, 60.0, -180.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=0)/3 + (+1) 2 s_Re delta, Abw. 2.8e-14
+  pi/6  -1 g     1 | [150.0, -90.0, 30.0] | [60.0, -180.0, -60.0] | [60.0, -180.0, -60.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=1)/3 + (+1) 2 s_Re delta, Abw. 0.0e+00
+  pi/6  -1 g     2 | [-90.0, 30.0, 150.0] | [-180.0, -60.0, 60.0] | [-180.0, -60.0, 60.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F +120 / K +120 | Strom = 2 pi (pos + j'=2)/3 + (+1) 2 s_Re delta, Abw. 1.1e-13
+  pi/6  +1 g^-1  0 | [-30.0, -150.0, 90.0] | [60.0, -60.0, -180.0] | [60.0, -60.0, -180.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=1)/3 + (-1) 2 s_Re delta, Abw. 2.8e-14
+  pi/6  +1 g^-1  1 | [90.0, -30.0, -150.0] | [-180.0, 60.0, -60.0] | [-180.0, 60.0, -60.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=2)/3 + (-1) 2 s_Re delta, Abw. 5.7e-14
+  pi/6  +1 g^-1  2 | [-150.0, 90.0, -30.0] | [-60.0, -180.0, 60.0] | [-60.0, -180.0, 60.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=0)/3 + (-1) 2 s_Re delta, Abw. 8.5e-14
+  pi/6  -1 g^-1  0 | [30.0, -90.0, 150.0] | [-60.0, -180.0, 60.0] | [-60.0, -180.0, 60.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=0)/3 + (+1) 2 s_Re delta, Abw. 2.8e-14
+  pi/6  -1 g^-1  1 | [150.0, 30.0, -90.0] | [60.0, -60.0, -180.0] | [60.0, -60.0, -180.0] | 0.0e+00 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=1)/3 + (+1) 2 s_Re delta, Abw. 0.0e+00
+  pi/6  -1 g^-1  2 | [-90.0, 150.0, 30.0] | [-180.0, 60.0, -60.0] | [-180.0, 60.0, -60.0] | 1.1e-13 | 1.000000..1.000000 | 0.0e+00 | F -120 / K -120 | Strom = 2 pi (pos + j'=2)/3 + (+1) 2 s_Re delta, Abw. 1.1e-13
+  Zusammenfassung (3 Richtungssaetze x 24 Konfigurationen = 72): p_K,k = -(phi_k+1 + phi_k+2) exakt (< 1e-8) in 72 von 72; Betrag |K_k . n'_k| = 1 und Rest 0 in allen: min 1.000000, max 1.000000, Rest max 0.0e+00
+  Alle 336 Geradentripel und alle 1344 (N)-Faelle (je 8 Konfigurationen mit j = 0, 3 Strome): 40320 Strome, Abbildung p_K = -(Summe der beiden anderen) verletzt in 0; max Phasenabw. 0.0e+00 Grad; max |Betrag - 1| + Rest 0.0e+00  (Rechenzeit 1 s)
+  Lesart der Abbildung: p_K,k = -(phi_k+1 + phi_k+2) = 2 pi (pos_k - 2j)/3 + 2 s_Re delta  (Summe der drei Positionen = 3 = 0 mod 3).
+   -> Phase: delta -> 2 delta (doppelt); das Vorzeichen des delta-Anteils kehrt um (Feld -s_Re delta, Strom +2 s_Re delta); der Positionsanteil pos_k bleibt, der Umlauf in k ist in der Konvention p_K = -Summe gleich dem des Feldes (Spalte 'Umlauf': F und K gleich);
+      Klasse: j' = -2j = j (mod 3), also j -> j (bei delta = pi/6 ist 2 delta = 60 Grad = -60 Grad mod 120 Grad; die Anpassung 'Strom = 2 pi (pos + j')/3 +- 2 s_Re delta' ist dort mehrdeutig, die Abbildung p_K = -Summe ist es nicht); Betrag 1 (Normierung 1/2 [,]);
+      Richtung n'_k = n_k+1 x n_k+2 / |.| (Kopie k <-> Kante gegenueber, H263), Rest 0 (Strom liegt in der Ebene der Richtung n'_k).
+      Umlaufrichtung: in der Konvention p_K = +Summe (H293-Papierform 'Summe der beiden anderen') ist sie gegenueber dem Feld umgekehrt (Positionsanteil -2 pi pos_k/3); in der gerechneten Konvention p_K = -Summe (Phase relativ zur Richtung n'_k) ist sie gleich. Beide Lesarten haben 2 delta und umgekehrtes delta-Vorzeichen.
+
+======================================================================================================================================================
+T2  Tabelle aller Kombinationen (x = 0 fuer die Pruefgleichung; Lage a(phi), da/dx am x-Raster); 'F'/'S' = Pruefgleichung Feld-/Stromebene, 'W' = Form S mit W als Y
+======================================================================================================================================================
+  Richtung           delta  Reihenf. s_Re j | F: lam / sigma / Rest | S (echte K): lam / sigma / Rest | W: lam / sigma / Rest | sigma_req | Lage F: a(phi) da/dx Z01 | Lage S: a(phi) da/dx Z01 | konsistent
+  Gerade o=+1      pi/12 g       +1  0 |  -2.0000 -1 1.4e-15 |  -2.0000 -1 1.4e-15 |  +1.4142 +1 7.1e-01 | -1 | +105.5669 +0.25000 nein |  -31.1338 -0.50000 ja  | KONSISTENT
+  Gerade o=+1      pi/12 g       +1  1 |  -2.0000 -1 1.3e-15 |  -2.0000 -1 1.3e-15 |  +1.4142 +1 7.1e-01 | -1 | -134.4331 +0.25000 nein |  +88.8662 -0.50000 nein | 
+  Gerade o=+1      pi/12 g       +1  2 |  -2.0000 -1 2.0e-15 |  -2.0000 -1 2.0e-15 |  +1.4142 +1 7.1e-01 | -1 |  -14.4331 +0.25000 nein | -151.1338 -0.50000 nein | 
+  Gerade o=+1      pi/12 g       -1  0 |  +2.0000 +1 1.8e-15 |  +2.0000 +1 1.8e-15 |  -1.4142 -1 7.1e-01 | +1 |  -45.5669 -0.25000 nein |  +91.1338 +0.50000 nein | 
+  Gerade o=+1      pi/12 g       -1  1 |  +2.0000 +1 2.8e-15 |  +2.0000 +1 2.8e-15 |  -1.4142 -1 7.1e-01 | +1 |  +74.4331 -0.25000 nein | -148.8662 +0.50000 nein | 
+  Gerade o=+1      pi/12 g       -1  2 |  +2.0000 +1 4.9e-15 |  +2.0000 +1 4.9e-15 |  -1.4142 -1 7.1e-01 | +1 | -165.5669 -0.25000 nein |  -28.8662 +0.50000 nein | 
+  Gerade o=+1      pi/12 g^-1    +1  0 |  -2.0000 -1 1.4e-15 |  -2.0000 -1 1.4e-15 |  +1.4142 +1 7.1e-01 | -1 |  -45.5669 -0.25000 nein |  +91.1338 +0.50000 nein | 
+  Gerade o=+1      pi/12 g^-1    +1  1 |  -2.0000 -1 1.3e-15 |  -2.0000 -1 1.3e-15 |  +1.4142 +1 7.1e-01 | -1 | -165.5669 -0.25000 nein |  -28.8662 +0.50000 nein | 
+  Gerade o=+1      pi/12 g^-1    +1  2 |  -2.0000 -1 2.0e-15 |  -2.0000 -1 2.0e-15 |  +1.4142 +1 7.1e-01 | -1 |  +74.4331 -0.25000 nein | -148.8662 +0.50000 nein | 
+  Gerade o=+1      pi/12 g^-1    -1  0 |  +2.0000 +1 1.8e-15 |  +2.0000 +1 1.8e-15 |  -1.4142 -1 7.1e-01 | +1 | +105.5669 +0.25000 nein |  -31.1338 -0.50000 ja  | 
+  Gerade o=+1      pi/12 g^-1    -1  1 |  +2.0000 +1 2.8e-15 |  +2.0000 +1 2.8e-15 |  -1.4142 -1 7.1e-01 | +1 |  -14.4331 +0.25000 nein | -151.1338 -0.50000 nein | 
+  Gerade o=+1      pi/12 g^-1    -1  2 |  +2.0000 +1 4.9e-15 |  +2.0000 +1 4.9e-15 |  -1.4142 -1 7.1e-01 | +1 | -134.4331 +0.25000 nein |  +88.8662 -0.50000 nein | 
+  Gerade o=+1      pi/6  g       +1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 2.9e-16 | -1 |  +91.1338 +0.50000 nein |   -2.2676 -1.00000 nein | 
+  Gerade o=+1      pi/6  g       +1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 8.8e-16 | -1 | -148.8662 +0.50000 nein | +117.7324 -1.00000 nein | 
+  Gerade o=+1      pi/6  g       +1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 2.0e-15 | -1 |  -28.8662 +0.50000 nein | -122.2676 -1.00000 nein | 
+  Gerade o=+1      pi/6  g       -1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 6.3e-16 | +1 |  -31.1338 -0.50000 ja  |  +62.2676 +1.00000 nein | 
+  Gerade o=+1      pi/6  g       -1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 5.2e-16 | +1 |  +88.8662 -0.50000 nein | -177.7324 +1.00000 nein | 
+  Gerade o=+1      pi/6  g       -1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 1.7e-15 | +1 | -151.1338 -0.50000 nein |  -57.7324 +1.00000 nein | 
+  Gerade o=+1      pi/6  g^-1    +1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 2.9e-16 | -1 |  -31.1338 -0.50000 ja  |  +62.2676 +1.00000 nein | 
+  Gerade o=+1      pi/6  g^-1    +1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 8.8e-16 | -1 | -151.1338 -0.50000 nein |  -57.7324 +1.00000 nein | 
+  Gerade o=+1      pi/6  g^-1    +1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 2.0e-15 | -1 |  +88.8662 -0.50000 nein | -177.7324 +1.00000 nein | 
+  Gerade o=+1      pi/6  g^-1    -1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 6.3e-16 | +1 |  +91.1338 +0.50000 nein |   -2.2676 -1.00000 nein | 
+  Gerade o=+1      pi/6  g^-1    -1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 5.2e-16 | +1 |  -28.8662 +0.50000 nein | -122.2676 -1.00000 nein | 
+  Gerade o=+1      pi/6  g^-1    -1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 1.7e-15 | +1 | -148.8662 +0.50000 nein | +117.7324 -1.00000 nein | 
+  Gerade o=-1      pi/12 g       +1  0 |  -2.0000 -1 1.4e-15 |  -2.0000 -1 1.4e-15 |  -1.4142 -1 7.1e-01 | -1 | +105.5669 +0.25000 nein |  -31.1338 -0.50000 ja  | KONSISTENT
+  Gerade o=-1      pi/12 g       +1  1 |  -2.0000 -1 1.3e-15 |  -2.0000 -1 1.3e-15 |  -1.4142 -1 7.1e-01 | -1 | -134.4331 +0.25000 nein |  +88.8662 -0.50000 nein | 
+  Gerade o=-1      pi/12 g       +1  2 |  -2.0000 -1 2.0e-15 |  -2.0000 -1 2.0e-15 |  -1.4142 -1 7.1e-01 | -1 |  -14.4331 +0.25000 nein | -151.1338 -0.50000 nein | 
+  Gerade o=-1      pi/12 g       -1  0 |  +2.0000 +1 1.8e-15 |  +2.0000 +1 1.8e-15 |  +1.4142 +1 7.1e-01 | +1 |  -45.5669 -0.25000 nein |  +91.1338 +0.50000 nein | 
+  Gerade o=-1      pi/12 g       -1  1 |  +2.0000 +1 2.8e-15 |  +2.0000 +1 2.8e-15 |  +1.4142 +1 7.1e-01 | +1 |  +74.4331 -0.25000 nein | -148.8662 +0.50000 nein | 
+  Gerade o=-1      pi/12 g       -1  2 |  +2.0000 +1 4.9e-15 |  +2.0000 +1 4.9e-15 |  +1.4142 +1 7.1e-01 | +1 | -165.5669 -0.25000 nein |  -28.8662 +0.50000 nein | 
+  Gerade o=-1      pi/12 g^-1    +1  0 |  -2.0000 -1 1.4e-15 |  -2.0000 -1 1.4e-15 |  -1.4142 -1 7.1e-01 | -1 |  -45.5669 -0.25000 nein |  +91.1338 +0.50000 nein | 
+  Gerade o=-1      pi/12 g^-1    +1  1 |  -2.0000 -1 1.3e-15 |  -2.0000 -1 1.3e-15 |  -1.4142 -1 7.1e-01 | -1 | -165.5669 -0.25000 nein |  -28.8662 +0.50000 nein | 
+  Gerade o=-1      pi/12 g^-1    +1  2 |  -2.0000 -1 2.0e-15 |  -2.0000 -1 2.0e-15 |  -1.4142 -1 7.1e-01 | -1 |  +74.4331 -0.25000 nein | -148.8662 +0.50000 nein | 
+  Gerade o=-1      pi/12 g^-1    -1  0 |  +2.0000 +1 1.8e-15 |  +2.0000 +1 1.8e-15 |  +1.4142 +1 7.1e-01 | +1 | +105.5669 +0.25000 nein |  -31.1338 -0.50000 ja  | 
+  Gerade o=-1      pi/12 g^-1    -1  1 |  +2.0000 +1 2.8e-15 |  +2.0000 +1 2.8e-15 |  +1.4142 +1 7.1e-01 | +1 |  -14.4331 +0.25000 nein | -151.1338 -0.50000 nein | 
+  Gerade o=-1      pi/12 g^-1    -1  2 |  +2.0000 +1 4.9e-15 |  +2.0000 +1 4.9e-15 |  +1.4142 +1 7.1e-01 | +1 | -134.4331 +0.25000 nein |  +88.8662 -0.50000 nein | 
+  Gerade o=-1      pi/6  g       +1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 2.9e-16 | -1 |  +91.1338 +0.50000 nein |   -2.2676 -1.00000 nein | 
+  Gerade o=-1      pi/6  g       +1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 8.8e-16 | -1 | -148.8662 +0.50000 nein | +117.7324 -1.00000 nein | 
+  Gerade o=-1      pi/6  g       +1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 2.0e-15 | -1 |  -28.8662 +0.50000 nein | -122.2676 -1.00000 nein | 
+  Gerade o=-1      pi/6  g       -1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 6.3e-16 | +1 |  -31.1338 -0.50000 ja  |  +62.2676 +1.00000 nein | 
+  Gerade o=-1      pi/6  g       -1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 5.2e-16 | +1 |  +88.8662 -0.50000 nein | -177.7324 +1.00000 nein | 
+  Gerade o=-1      pi/6  g       -1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 1.7e-15 | +1 | -151.1338 -0.50000 nein |  -57.7324 +1.00000 nein | 
+  Gerade o=-1      pi/6  g^-1    +1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 2.9e-16 | -1 |  -31.1338 -0.50000 ja  |  +62.2676 +1.00000 nein | 
+  Gerade o=-1      pi/6  g^-1    +1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 8.8e-16 | -1 | -151.1338 -0.50000 nein |  -57.7324 +1.00000 nein | 
+  Gerade o=-1      pi/6  g^-1    +1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  -2.0000 -1 2.0e-15 | -1 |  +88.8662 -0.50000 nein | -177.7324 +1.00000 nein | 
+  Gerade o=-1      pi/6  g^-1    -1  0 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 6.3e-16 | +1 |  +91.1338 +0.50000 nein |   -2.2676 -1.00000 nein | 
+  Gerade o=-1      pi/6  g^-1    -1  1 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 5.2e-16 | +1 |  -28.8662 +0.50000 nein | -122.2676 -1.00000 nein | 
+  Gerade o=-1      pi/6  g^-1    -1  2 |  +0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 |  +2.0000 +1 1.7e-15 | +1 | -148.8662 +0.50000 nein | +117.7324 -1.00000 nein | 
+  ohne Gerade (N)  pi/12 g       +1  0 |  +2.0000 +1 1.4e-15 |  +2.0000 +1 1.4e-15 |  +0.0000 +0 1.0e+00 | +1 | +105.5669 +0.25000 nein |  -31.1338 -0.50000 ja  | KONSISTENT
+  ohne Gerade (N)  pi/12 g       +1  1 |  +2.0000 +1 1.3e-15 |  +2.0000 +1 1.3e-15 |  +0.0000 +0 1.0e+00 | +1 | -134.4331 +0.25000 nein |  +88.8662 -0.50000 nein | 
+  ohne Gerade (N)  pi/12 g       +1  2 |  +2.0000 +1 2.0e-15 |  +2.0000 +1 2.0e-15 |  +0.0000 +0 1.0e+00 | +1 |  -14.4331 +0.25000 nein | -151.1338 -0.50000 nein | 
+  ohne Gerade (N)  pi/12 g       -1  0 |  -2.0000 -1 1.8e-15 |  -2.0000 -1 1.8e-15 |  +0.0000 +0 1.0e+00 | -1 |  -45.5669 -0.25000 nein |  +91.1338 +0.50000 nein | 
+  ohne Gerade (N)  pi/12 g       -1  1 |  -2.0000 -1 2.8e-15 |  -2.0000 -1 2.8e-15 |  +0.0000 +0 1.0e+00 | -1 |  +74.4331 -0.25000 nein | -148.8662 +0.50000 nein | 
+  ohne Gerade (N)  pi/12 g       -1  2 |  -2.0000 -1 4.9e-15 |  -2.0000 -1 4.9e-15 |  +0.0000 +0 1.0e+00 | -1 | -165.5669 -0.25000 nein |  -28.8662 +0.50000 nein | 
+  ohne Gerade (N)  pi/12 g^-1    +1  0 |  +2.0000 +1 1.4e-15 |  +2.0000 +1 1.4e-15 |  +0.0000 +0 1.0e+00 | +1 |  -45.5669 -0.25000 nein |  +91.1338 +0.50000 nein | 
+  ohne Gerade (N)  pi/12 g^-1    +1  1 |  +2.0000 +1 1.3e-15 |  +2.0000 +1 1.3e-15 |  +0.0000 +0 1.0e+00 | +1 | -165.5669 -0.25000 nein |  -28.8662 +0.50000 nein | 
+  ohne Gerade (N)  pi/12 g^-1    +1  2 |  +2.0000 +1 2.0e-15 |  +2.0000 +1 2.0e-15 |  +0.0000 +0 1.0e+00 | +1 |  +74.4331 -0.25000 nein | -148.8662 +0.50000 nein | 
+  ohne Gerade (N)  pi/12 g^-1    -1  0 |  -2.0000 -1 1.8e-15 |  -2.0000 -1 1.8e-15 |  +0.0000 +0 1.0e+00 | -1 | +105.5669 +0.25000 nein |  -31.1338 -0.50000 ja  | 
+  ohne Gerade (N)  pi/12 g^-1    -1  1 |  -2.0000 -1 2.8e-15 |  -2.0000 -1 2.8e-15 |  +0.0000 +0 1.0e+00 | -1 |  -14.4331 +0.25000 nein | -151.1338 -0.50000 nein | 
+  ohne Gerade (N)  pi/12 g^-1    -1  2 |  -2.0000 -1 4.9e-15 |  -2.0000 -1 4.9e-15 |  +0.0000 +0 1.0e+00 | -1 | -134.4331 +0.25000 nein |  +88.8662 -0.50000 nein | 
+  ohne Gerade (N)  pi/6  g       +1  0 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | +1 |  +91.1338 +0.50000 nein |   -2.2676 -1.00000 nein | 
+  ohne Gerade (N)  pi/6  g       +1  1 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | +1 | -148.8662 +0.50000 nein | +117.7324 -1.00000 nein | 
+  ohne Gerade (N)  pi/6  g       +1  2 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | +1 |  -28.8662 +0.50000 nein | -122.2676 -1.00000 nein | 
+  ohne Gerade (N)  pi/6  g       -1  0 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | -1 |  -31.1338 -0.50000 ja  |  +62.2676 +1.00000 nein | 
+  ohne Gerade (N)  pi/6  g       -1  1 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | -1 |  +88.8662 -0.50000 nein | -177.7324 +1.00000 nein | 
+  ohne Gerade (N)  pi/6  g       -1  2 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | -1 | -151.1338 -0.50000 nein |  -57.7324 +1.00000 nein | 
+  ohne Gerade (N)  pi/6  g^-1    +1  0 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | +1 |  -31.1338 -0.50000 ja  |  +62.2676 +1.00000 nein | 
+  ohne Gerade (N)  pi/6  g^-1    +1  1 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | +1 | -151.1338 -0.50000 nein |  -57.7324 +1.00000 nein | 
+  ohne Gerade (N)  pi/6  g^-1    +1  2 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | +1 |  +88.8662 -0.50000 nein | -177.7324 +1.00000 nein | 
+  ohne Gerade (N)  pi/6  g^-1    -1  0 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | -1 |  +91.1338 +0.50000 nein |   -2.2676 -1.00000 nein | 
+  ohne Gerade (N)  pi/6  g^-1    -1  1 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | -1 |  -28.8662 +0.50000 nein | -122.2676 -1.00000 nein | 
+  ohne Gerade (N)  pi/6  g^-1    -1  2 |  -0.0000 +0 1.0e+00 |  -0.0000 +0 1.0e+00 |  +0.0000 +0 1.0e+00 | -1 | -148.8662 +0.50000 nein | +117.7324 -1.00000 nein | 
+  (Rechenzeit T2-Tabelle 0 s) Identitaet Ebene F = Ebene S (echte K) der Pruefgleichung: max |lam_F - lam_S| + |Rest_F - Rest_S| = 0.0e+00
+  Pruefgleichung exakt (x = 0, alle s_Re): 36 von 72; davon delta = pi/12: 36, delta = pi/6: 0; Form W exakt: 24 (delta = pi/6: 24, delta = pi/12: 0)
+  Z01-Treffer Lage F: [('Gerade o=+1', 'pi/6', 'g', -1, 0), ('Gerade o=+1', 'pi/6', 'g^-1', 1, 0), ('Gerade o=-1', 'pi/6', 'g', -1, 0), ('Gerade o=-1', 'pi/6', 'g^-1', 1, 0), ('ohne Gerade (N)', 'pi/6', 'g', -1, 0), ('ohne Gerade (N)', 'pi/6', 'g^-1', 1, 0)]
+  Z01-Treffer Lage S: [('Gerade o=+1', 'pi/12', 'g', 1, 0), ('Gerade o=+1', 'pi/12', 'g^-1', -1, 0), ('Gerade o=-1', 'pi/12', 'g', 1, 0), ('Gerade o=-1', 'pi/12', 'g^-1', -1, 0), ('ohne Gerade (N)', 'pi/12', 'g', 1, 0), ('ohne Gerade (N)', 'pi/12', 'g^-1', -1, 0)]
+  Zusammen Z01 (F oder S) und sRe = +1: [('pi/12', 'g', '', 'S'), ('pi/6', 'g^-1', 'F', '')]
+  Pruefgleichung exakt UND Z01 (F oder S) [ohne sigma-Regel, alle s_Re]: 6: [('Gerade o=+1', 'pi/12', 'g', 1, 0, '', 'S'), ('Gerade o=+1', 'pi/12', 'g^-1', -1, 0, '', 'S'), ('Gerade o=-1', 'pi/12', 'g', 1, 0, '', 'S'), ('Gerade o=-1', 'pi/12', 'g^-1', -1, 0, '', 'S'), ('ohne Gerade (N)', 'pi/12', 'g', 1, 0, '', 'S'), ('ohne Gerade (N)', 'pi/12', 'g^-1', -1, 0, '', 'S')]
+  ... mit sRe = +1: 3; mit sRe = +1 und sigma_lam = sigma_req: 3
+  KONSISTENTE Lesarten (Definition A6): 3: [('Gerade o=+1', 'pi/12', 'g', 1, 0, '', 'S'), ('Gerade o=-1', 'pi/12', 'g', 1, 0, '', 'S'), ('ohne Gerade (N)', 'pi/12', 'g', 1, 0, '', 'S')]
+  Variante 'W' (die Re-Felder selbst sind schon die Stroeme, k678-Lesart; NICHT die echten Kommutator-Stroeme): Form W exakt UND sigma = sigma_req UND s_Re = +1 UND Z01 (F oder S): 1: [('Gerade o=-1', 'pi/6', 'g^-1', 1, 0, 'F', '')]
+  Konsistent bei Spiegelung der Regel (Strom-Vorzeichen s_K = -s_Re, d. h. '+G' im Strom-Sinn: s_Re = -1 der Felder), sigma_lam = sigma_req(s_Re = +1) und s_Re = -1:
+     0: []
+
+======================================================================================================================================================
+T3  Unter S6 (+G), S8, H263: Anzahl konsistenter Lesarten, Reihenfolge, Ebene, s_b (exakt / Toleranz 0,01), Partner
+======================================================================================================================================================
+  Anzahl konsistenter Lesarten (A6): 3; Reihenfolgen darunter: ['g']; delta darunter: ['pi/12']; j darunter: [0]; Richtungen: ['Gerade o=+1', 'Gerade o=-1', 'ohne Gerade (N)']
+   Gerade o=+1      delta pi/12, g, s_Re +1, j 0: Lage S: a(phi) = -31.13380729, Z01 = -31.13380729, Pruefgleichung -2.0000/-1/1.4e-15; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+   Gerade o=-1      delta pi/12, g, s_Re +1, j 0: Lage S: a(phi) = -31.13380729, Z01 = -31.13380729, Pruefgleichung -2.0000/-1/1.4e-15; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+   ohne Gerade (N)  delta pi/12, g, s_Re +1, j 0: Lage S: a(phi) = -31.13380729, Z01 = -31.13380729, Pruefgleichung +2.0000/+1/1.4e-15; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+   Variante W: Gerade o=-1      delta pi/6, g^-1, s_Re +1, j 0: Lage F: a(phi) = -31.13380729; Form W lam -2.0000 sigma -1; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  Exakter Partner (s_b = -1, exakte Winkel) unter den konsistenten Lesarten: []
+  Toleranz-Partner (s_b = -1, passt 0,01): []
+  Reihenfolge erzwungen? Konsistente Lesarten je Reihenfolge g / g^-1 (gleiche j-Menge, sonst gleich?):
+     g: [('Gerade o=+1', 'pi/12', 'g', 1, 0), ('Gerade o=-1', 'pi/12', 'g', 1, 0), ('ohne Gerade (N)', 'pi/12', 'g', 1, 0)]
+     g^-1: []
+  Zum Vergleich (Z01 getroffen und Pruefgleichung exakt, ohne sigma-Regel, s_Re = +1) und mit sigma-Regel verletzt:
+  Alle Z01-Treffer mit s_Re = +1 (Pruefgleichung unabhaengig) und ihre Pruefgleichung (x = 0), Lage und s_b:
+     Gerade o=+1      delta pi/12, g, j 0, Lage S: a = -31.13380729, Pruefgleichung Rest 1.365e-15, lam -2.0000, sigma -1 (req -1); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     Gerade o=+1      delta pi/6, g^-1, j 0, Lage F: a = -31.13380729, Pruefgleichung Rest 1.000e+00, lam +0.0000, sigma +0 (req -1); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     Gerade o=-1      delta pi/12, g, j 0, Lage S: a = -31.13380729, Pruefgleichung Rest 1.365e-15, lam -2.0000, sigma -1 (req -1); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     Gerade o=-1      delta pi/6, g^-1, j 0, Lage F: a = -31.13380729, Pruefgleichung Rest 1.000e+00, lam +0.0000, sigma +0 (req -1); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     ohne Gerade (N)  delta pi/12, g, j 0, Lage S: a = -31.13380729, Pruefgleichung Rest 1.365e-15, lam +2.0000, sigma +1 (req +1); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     ohne Gerade (N)  delta pi/6, g^-1, j 0, Lage F: a = -31.13380729, Pruefgleichung Rest 1.000e+00, lam -0.0000, sigma +0 (req +1); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+
+======================================================================================================================================================
+T4  Gegen H325 und H446: Baum und Richtungen der konsistenten Lesarten
+======================================================================================================================================================
+   Gerade o=+1      delta pi/12 -> Im-Baum (theta = +-pi/6, H325 Teil A); Richtungen auf einer Fano-Geraden (l = -1); Reihenf. g, j 0; Strom-Phase (x = 0) = 2 delta = 30.0 Grad
+   Gerade o=-1      delta pi/12 -> Im-Baum (theta = +-pi/6, H325 Teil A); Richtungen auf einer Fano-Geraden (l = -1); Reihenf. g, j 0; Strom-Phase (x = 0) = 2 delta = 30.0 Grad
+   ohne Gerade (N)  delta pi/12 -> Im-Baum (theta = +-pi/6, H325 Teil A); Richtungen ohne Gerade (l = +1); Reihenf. g, j 0; Strom-Phase (x = 0) = 2 delta = 30.0 Grad
+  Lage der exakten Pruefgleichung (x = 0), s_Re = +1, je delta/Richtung: sigma_lam, sigma_req, Rest (j = 0, g):
+     Gerade o=+1      delta pi/12: Rest 1.365e-15, lam -2.0000, sigma_lam -1, sigma_req -1
+     Gerade o=+1      delta pi/6: Rest 1.000e+00, lam +0.0000, sigma_lam +0, sigma_req -1
+     Gerade o=-1      delta pi/12: Rest 1.365e-15, lam -2.0000, sigma_lam -1, sigma_req -1
+     Gerade o=-1      delta pi/6: Rest 1.000e+00, lam +0.0000, sigma_lam +0, sigma_req -1
+     ohne Gerade (N)  delta pi/12: Rest 1.365e-15, lam +2.0000, sigma_lam +1, sigma_req +1
+     ohne Gerade (N)  delta pi/6: Rest 1.000e+00, lam -0.0000, sigma_lam +0, sigma_req +1
+  Alle 7 Geraden / 336 Geradentripel: Pruefgleichung (x = 0, +G, g, j 0) exakt? sigma_lam je Orientierung o:
+     (delta, o, exakt, sigma_lam) -> Anzahl: {('pi/12', -1, True, -1): 168, ('pi/12', 1, True, -1): 168, ('pi/6', -1, False, 0): 168, ('pi/6', 1, False, 0): 168}
+  Welche Richtungssaetze (336 Gerade / 1344 N) erfuellen die konsistente Bedingung A6 (ohne Lage; Lage siehe T5(d)): sigma_lam = sigma_req mit l(Gerade) = -1, l(N) = +1:
+     Gerade: (delta, exakt, sigma_lam = sigma_req) -> Anzahl {('pi/12', True, True): 336, ('pi/6', False, False): 336}
+     N: (delta, exakt, sigma_lam = sigma_req) -> Anzahl {('pi/12', True, True): 1344, ('pi/6', False, False): 1344}
+
+======================================================================================================================================================
+T5  Fallen
+======================================================================================================================================================
+(a) Strom-Vorzeichen s_J (Y -> s_J Y: lam -> s_J lam, sigma_lam -> s_J sigma_lam) und Antikommutator (Y = 1/2 {W_a,W_b}) statt Kommutator; Lage: s_J = -1 kehrt den Kopien-Vektor c(phi) - c(0) um (Winkel +180 Grad, siehe unten):
+     Gerade o=+1      delta pi/12: s_J = +1: Rest 1.4e-15, lam -2.0000; s_J = -1: Rest 1.4e-15, lam +2.0000; Antikommutator: Rest 1.000e+00, lam +0.0000
+     Gerade o=+1      delta pi/6: s_J = +1: Rest 1.0e+00, lam +0.0000; s_J = -1: Rest 1.0e+00, lam -0.0000; Antikommutator: Rest 1.000e+00, lam +0.0000
+     Gerade o=-1      delta pi/12: s_J = +1: Rest 1.4e-15, lam -2.0000; s_J = -1: Rest 1.4e-15, lam +2.0000; Antikommutator: Rest 1.000e+00, lam +0.0000
+     Gerade o=-1      delta pi/6: s_J = +1: Rest 1.0e+00, lam +0.0000; s_J = -1: Rest 1.0e+00, lam -0.0000; Antikommutator: Rest 1.000e+00, lam +0.0000
+     ohne Gerade (N)  delta pi/12: s_J = +1: Rest 1.4e-15, lam +2.0000; s_J = -1: Rest 1.4e-15, lam -2.0000; Antikommutator: Rest 1.000e+00, lam +0.0000
+     ohne Gerade (N)  delta pi/6: s_J = +1: Rest 1.0e+00, lam -0.0000; s_J = -1: Rest 1.0e+00, lam +0.0000; Antikommutator: Rest 1.000e+00, lam +0.0000
+     Lage-Winkel a(phi) fuer c und -c (s_J = +-1): delta pi/12: -31.133807 / +148.866193 Grad (Differenz = -180.000000)
+     Lage-Winkel a(phi) fuer c und -c (s_J = +-1): delta pi/6: -2.267615 / +177.732385 Grad (Differenz = -180.000000)
+(b) x = phi != 0: Rest der Pruefgleichung Ebene F = S bei x = phi (delta(phi)), gegen |cos 6 delta|, |sin 3 phi|, |sin 6 phi|:
+     Gerade o=+1      delta pi/12: x = 0: Rest 1.365e-15 (lam -2.0000); x = phi: delta(phi) = 13.86619 Grad, Rest F=S 0.118453 (lam -1.98592), |cos 6 delta| = 0.118453, |sin 3 phi| = 0.118453, |sin 6 phi| = 0.235239; Form W: x = 0 Rest 7.071e-01, x = phi Rest 0.747815, |cos 3 delta| = 0.747815
+     Gerade o=+1      delta pi/6: x = 0: Rest 1.000e+00 (lam +0.0000); x = phi: delta(phi) = 27.73239 Grad, Rest F=S 0.971938 (lam -0.47048), |cos 6 delta| = 0.971938, |sin 3 phi| = 0.118453, |sin 6 phi| = 0.235239; Form W: x = 0 Rest 2.938e-16, x = phi Rest 0.118453, |cos 3 delta| = 0.118453
+     Gerade o=-1      delta pi/12: x = 0: Rest 1.365e-15 (lam -2.0000); x = phi: delta(phi) = 13.86619 Grad, Rest F=S 0.118453 (lam -1.98592), |cos 6 delta| = 0.118453, |sin 3 phi| = 0.118453, |sin 6 phi| = 0.235239; Form W: x = 0 Rest 7.071e-01, x = phi Rest 0.747815, |cos 3 delta| = 0.747815
+     Gerade o=-1      delta pi/6: x = 0: Rest 1.000e+00 (lam +0.0000); x = phi: delta(phi) = 27.73239 Grad, Rest F=S 0.971938 (lam -0.47048), |cos 6 delta| = 0.971938, |sin 3 phi| = 0.118453, |sin 6 phi| = 0.235239; Form W: x = 0 Rest 2.938e-16, x = phi Rest 0.118453, |cos 3 delta| = 0.118453
+     ohne Gerade (N)  delta pi/12: x = 0: Rest 1.365e-15 (lam +2.0000); x = phi: delta(phi) = 13.86619 Grad, Rest F=S 0.118453 (lam +1.98592), |cos 6 delta| = 0.118453, |sin 3 phi| = 0.118453, |sin 6 phi| = 0.235239; Form W: x = 0 Rest 1.000e+00, x = phi Rest 1.000000, |cos 3 delta| = 0.747815
+     ohne Gerade (N)  delta pi/6: x = 0: Rest 1.000e+00 (lam -0.0000); x = phi: delta(phi) = 27.73239 Grad, Rest F=S 0.971938 (lam +0.47048), |cos 6 delta| = 0.971938, |sin 3 phi| = 0.118453, |sin 6 phi| = 0.235239; Form W: x = 0 Rest 1.000e+00, x = phi Rest 1.000000, |cos 3 delta| = 0.118453
+(c) Im-Sektor zur Kontrolle durch dieselbe Konsistenz-Pruefung (Im: Felder U = W mit delta = pi/12, +G, g, j = 0; Richtungen (N) kanonisch bzw. Gerade; Erwartung H293: sigma_Feld (N) = +1, (G) = -1, Rest 0; H430: B2/Basis-Lage):
+     Gerade o=+1     : Pruefgleichung F/S Rest 1.4e-15/1.4e-15, lam -2.0000, sigma_lam -1; Lage F: a(phi) +105.566904 da/dx +0.25000 Z01 False; Lage S: a(phi) -31.133807 da/dx -0.50000 Z01 True (max Abw. Wert 1.7e-13, Ableitung 1.9e-09)
+         s_b (Lage S): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     ohne Gerade (N) : Pruefgleichung F/S Rest 1.4e-15/1.4e-15, lam +2.0000, sigma_lam +1; Lage F: a(phi) +105.566904 da/dx +0.25000 Z01 False; Lage S: a(phi) -31.133807 da/dx -0.50000 Z01 True (max Abw. Wert 1.7e-13, Ableitung 1.9e-09)
+         s_b (Lage S): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     Kontrolle H293: pg (N) 1.4e-15/+2.0000, pg (G) 1.4e-15/-2.0000; C = sigma * sign(delta) * eps * l: (N) +1, (G) +1 (C = +1 in beiden: Regel reproduziert)
+     Basis-/B2-Lage (k661): Basis passt True, B2 passt True; in der Im-(N)-Zeile (delta = pi/12, g) oben die Lage S/F und ihr s_b-Fit.
+(d) Robustheit ueber die 1344 (N)-Faelle und die 336 Geradentripel (+G, j = 0, g/g^-1, delta pi/12 und pi/6): Pruefgleichung exakt, sigma_lam = sigma_req, Z01 auf Lage F / S, konsistent (A6):
+   N (1344): (Rechenzeit 31 s)
+      (delta, Reihenf., Pruefgleichung exakt, sigma ok) -> Anzahl: {('pi/12', 'g', True, True): 1344, ('pi/12', 'g^-1', True, True): 1344, ('pi/6', 'g', False, False): 1344, ('pi/6', 'g^-1', False, False): 1344}
+      (delta, Reihenf., Z01 Lage F, Z01 Lage S) -> Anzahl: {('pi/12', 'g', False, True): 1344, ('pi/12', 'g^-1', False, False): 1344, ('pi/6', 'g', False, False): 1344, ('pi/6', 'g^-1', True, False): 1344}
+      konsistent (A6): {('pi/12', 'g', True): 1344, ('pi/12', 'g^-1', False): 1344, ('pi/6', 'g', False): 1344, ('pi/6', 'g^-1', False): 1344}
+   Gerade (336): (Rechenzeit 8 s)
+      (delta, Reihenf., Pruefgleichung exakt, sigma ok) -> Anzahl: {('pi/12', 'g', True, True): 336, ('pi/12', 'g^-1', True, True): 336, ('pi/6', 'g', False, False): 336, ('pi/6', 'g^-1', False, False): 336}
+      (delta, Reihenf., Z01 Lage F, Z01 Lage S) -> Anzahl: {('pi/12', 'g', False, True): 336, ('pi/12', 'g^-1', False, False): 336, ('pi/6', 'g', False, False): 336, ('pi/6', 'g^-1', True, False): 336}
+      konsistent (A6): {('pi/12', 'g', True): 336, ('pi/12', 'g^-1', False): 336, ('pi/6', 'g', False): 336, ('pi/6', 'g^-1', False): 336}
+
+Ende k679.
+
+Startwerte fuer die Wolfram-Gegenprobe: x = 0.039577340700; Z01(phi) = -31.1338072932; a_S(pi/12, g, +G, j0, N) = -31.1338072932; a_F(pi/6, g^-1, +G, j0, N) = -31.1338072932; a_S(pi/12, g, +G, j0, Gerade o+1) = -31.1338072932; lam F (pi/12, g, N) = +2.0000000000
