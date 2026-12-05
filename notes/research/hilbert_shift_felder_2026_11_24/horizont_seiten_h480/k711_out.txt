@@ -1,0 +1,36 @@
+Erkundung, kein Test; Standard-ART nachgerechnet
+====================================================================================================
+(i) Schwarzschild, M = 1, radiale raumartige Geodaete
+  g(u,u) = rdot**2/(1 - 2/r) + tdot**2*(-1 + 2/r) = +1 (raumartig, Normierung)
+  rdot^2 = f + (f tdot)^2 = 1 - 2/r + tdot**2*(r - 2)**2/r**2
+  mit eps = f tdot (Killing-Energie je Masse): rdot^2 = epsilon**2 + 1 - 2/r; Rest gegen eps^2 + 1 - 2/r: 0
+  Umkehrpunkt r_min = 2/(epsilon**2 + 1); Rest gegen 2/(1+eps^2): 0
+  Tabelle: eps | r_min | r_min/2M | Eigenlaenge unter dem Horizont (beide Schenkel) | v_inf = sqrt(1+1/eps^2)
+   eps=      0 | r_min = 2.0000000 | r_min/2M = 1.0000000 | Laenge = 0.0000000 | v_inf = unendlich
+   eps=   0.01 | r_min = 1.9998000 | r_min/2M = 0.9999000 | Laenge = 0.0799893 | v_inf = 100.0049999
+   eps=    0.1 | r_min = 1.9801980 | r_min/2M = 0.9900990 | Laenge = 0.7894599 | v_inf = 10.0498756
+   eps=    0.5 | r_min = 1.6000000 | r_min/2M = 0.8000000 | Laenge = 2.9773086 | v_inf = 2.2360680
+   eps=      1 | r_min = 1.0000000 | r_min/2M = 0.5000000 | Laenge = 3.2464505 | v_inf = 1.4142136
+   eps=      3 | r_min = 0.2000000 | r_min/2M = 0.1000000 | Laenge = 1.4300173 | v_inf = 1.0540926
+   eps=     10 | r_min = 0.0198020 | r_min/2M = 0.0099010 | Laenge = 0.4078548 | v_inf = 1.0049876
+   eps=    100 | r_min = 0.0002000 | r_min/2M = 0.0001000 | Laenge = 0.0400172 | v_inf = 1.0000500
+  Kontrolle eps->0: r_min -> 2 (Horizont), Laenge -> 0, v_inf -> unendlich; eps->inf: r_min -> 0, v_inf -> 1+ (lichtnah)
+
+  Painleve-Gullstrand: T = t + int sqrt(2/r)/f dr  =>  dt = dT - sqrt(2/r)/f dr
+  ds^2 (radial) = -dT**2 + 2*dT**2/r - 4*sqrt(2)*dT*dr/(r**(3/2) - 2*sqrt(r)) + 2*sqrt(2)*dT*dr/(sqrt(r) - 2/sqrt(r)) + 4*dr**2/(r**2 - 4*r + 4) - 2*dr**2/(r - 4 + 4/r) + dr**2/(1 - 2/r);  PG-Form -dT^2 + (dr + sqrt(2/r) dT)^2 = -dT**2 + 2*dT**2/r + 2*sqrt(2)*dT*dr/sqrt(r) + dr**2; Rest 0
+  Freifallender Beobachter: dr/dT = -sqrt(2/r); lokal gemessene Radialgeschwindigkeit v = (dr + sqrt(2/r) dT)/dT
+  => dr/dT = v - sqrt(2)/sqrt(r)
+  am Horizont r = 2: dr/dT = v - 1; > 0 genau fuer v > 1: 1 < v
+  Zeitartig (v<1): dr/dT < 0 am Horizont (keine Querung nach aussen); v = 1 (Licht): 0 (Horizont); v > 1: Querung nach aussen.
+
+====================================================================================================
+(ii) Rindler: x = rho cosh eta, t = rho sinh eta
+  A: eta -> eta + i pi/2, rho -> -i rho: x' = rho*sinh(eta), t' = rho*cosh(eta);  Rest x' - rho sinh eta = 0, t' - rho cosh eta = 0  (Zukunftskeil t = rho cosh eta, x = rho sinh eta)
+  B: eta -> eta - i pi/2, rho -> +i rho: x' = rho*sinh(eta), t' = rho*cosh(eta);  Rest x' - rho sinh eta = 0, t' - rho cosh eta = 0  (Zukunftskeil t = rho cosh eta, x = rho sinh eta)
+  Ohne rho-Drehung (nur eta -> eta + i pi/2): (cosh, sinh) -> (i sinh, i cosh), also (x, t) -> (i t, i x):
+   cosh(eta + i pi/2) - i sinh(eta) = 0; sinh(eta + i pi/2) - i cosh(eta) = 0
+  Lichtkegelkoordinaten: x + t = rho e^eta (rechter Keil), x - t = rho e^-eta; nach A: x'+t' = rho (sinh+cosh) = rho e^eta (unveraendert), x'-t' = rho(sinh - cosh) = -rho e^-eta (Vorzeichenwechsel)
+   Rest (x'+t') - (x+t) = 0; (x'-t') + (x-t) = 0
+  Invariante: x^2 - t^2 = rho^2 (rechter Keil); x'^2 - t'^2 = -rho^2 (Zukunftskeil): -rho**2  -> raumartig <-> zeitartig bei Vertauschung der Rollen von cosh und sinh
+
+Ende k711.

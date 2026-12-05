@@ -1,0 +1,225 @@
+Vermerk: Ausgaben wortlich aus WolframLanguageEvaluator, in vier Stuecken (Stueck 1 bis 4, Reihenfolge wie in k710b_gegenprobe.wl) ausgefuehrt und hier in Reihenfolge zusammengefuegt.
+Aenderung gegenueber der Rohausgabe: der Praefix "During evaluation of In[1]:= " vor jeder Print-Zeile wurde entfernt; sonst unveraendert (Zeilenumbrueche der Werkzeug-Formatierung von Brueche/Potenzen bleiben).
+Warnungen des Werkzeugs: Stueck 3 und 4 meldeten "Symbol::undefined2: Warning: Global symbols ... are undefined" (Linter-Hinweis auf Modulvariablen/Symbole, keine Auswirkung auf die Ergebnisse) und "General::messages".
+
+################ Stueck 1 ################
+H480 (k710b) Gegenprobe Wolfram Language -- Stueck 1: K1, K2a, K2b, K5
+
+=== K1 (exakt) ===
+Bild-Paar: -k - s - w und 2 + k - s - w; w' = 2 - s - w; Rest aeusserer Exponent: 0
+                         2          2                  2          2                  2                                               2
+Flaeche^2 vorher: 2 k + k  + 2 w - w ; nachher: 2 k + k  + 2 s - s  + 2 w - 2 s w - w ; Versatz-Differenz (1-w')^2-(1-w)^2 = -2 s + s  + 2 s w
+Casimir(w=0)->glatt (w'=1): s = {1}; Casimir(w=2)->glatt: s = {-1}; glatt(w=1)->Casimir ((1-w')^2=1): s = {-1, 1}
+Tabelle s | w | w' | (1-w)^2 -> (1-w')^2 | Casimir->glatt
+s=0 w=0 w'=2 1 -> 1 nein
+s=0 w=1 w'=1 0 -> 0 nein
+      3    1 1    1
+s=0 w=- w'=- - -> - nein
+      2    2 4    4
+s=0 w=2 w'=0 1 -> 1 nein
+s=2 w=0 w'=0 1 -> 1 nein
+s=2 w=1 w'=-1 0 -> 4 nein
+      3      3  1    25
+s=2 w=- w'=-(-) - -> -- nein
+      2      2  4    4
+s=2 w=2 w'=-2 1 -> 9 nein
+s=3 w=0 w'=-1 1 -> 4 nein
+s=3 w=1 w'=-2 0 -> 9 nein
+      3      5  1    49
+s=3 w=- w'=-(-) - -> -- nein
+      2      2  4    4
+s=3 w=2 w'=-3 1 -> 16 nein
+s=1 w=0 w'=1 1 -> 0 JA
+s=1 w=1 w'=0 0 -> 1 nein
+      3      1  1    9
+s=1 w=- w'=-(-) - -> - nein
+      2      2  4    4
+s=1 w=2 w'=-1 1 -> 4 nein
+s=-1 w=0 w'=3 1 -> 4 nein
+s=-1 w=1 w'=2 0 -> 1 nein
+       3    3 1    1
+s=-1 w=- w'=- - -> - nein
+       2    2 4    4
+s=-1 w=2 w'=1 1 -> 0 JA
+
+=== K2a: 49 Paare (FindRoot, WorkingPrecision 40, 400 Terme) ===
+L0 L0 x=0.333333333333 gamma=1.584962501 beta=0.4757040945 Fenster: nein
+L0 L1/2 x=0.192450089730 gamma=2.377443751 beta=0.6386205274 Fenster: nein
+L0 L1 x=0.111111111111 gamma=3.169925001 beta=0.7213702703 Fenster: nein
+L0 L3/2 x=0.0641500299100 gamma=3.962406252 beta=0.7726381535 Fenster: nein
+L0 L2 x=0.0370370370370 gamma=4.754887502 beta=0.8077557268 Fenster: nein
+L0 G0 x=0.149142612221 gamma=2.745235579 beta=0.6826332823 Fenster: nein
+L0 G3/2 x=0.119140292823 gamma=3.069266685 beta=0.7130995402 Fenster: nein
+L1/2 L0 x=0.432040800333 gamma=1.210760533 beta=0.3087619627 Fenster: nein
+L1/2 L1/2 x=0.283979599833 gamma=1.816140800 beta=0.5383384036 Fenster: nein
+L1/2 L1 x=0.186659253152 gamma=2.421521067 beta=0.6445654770 Fenster: nein
+L1/2 L3/2 x=0.122690773590 gamma=3.026901333 beta=0.7094647297 Fenster: nein
+L1/2 L2 x=0.0806444131216 gamma=3.632281600 beta=0.7538218085 Fenster: nein
+L1/2 G0 x=0.233727799092 gamma=2.097098759 beta=0.5951758966 Fenster: nein
+L1/2 G3/2 x=0.196877794865 gamma=2.344627691 beta=0.6340552967 Fenster: nein
+                                                     -20
+L1 L0 x=0.500000000000 gamma=1.000000000 beta=0. × 10    Fenster: nein
+L1 L1/2 x=0.353553390593 gamma=1.500000000 beta=0.4472135955 Fenster: nein
+L1 L1 x=0.250000000000 gamma=2.000000000 beta=0.5773502692 Fenster: nein
+L1 L3/2 x=0.176776695297 gamma=2.500000000 beta=0.6546536707 Fenster: nein
+L1 L2 x=0.125000000000 gamma=3.000000000 beta=0.7071067812 Fenster: nein
+L1 G0 x=0.301023743931 gamma=1.732050808 beta=0.5176380902 Fenster: nein
+L1 G3/2 x=0.261250975069 gamma=1.936491673 beta=0.5647257271 Fenster: nein
+L3/2 L0 x=0.550434113200 gamma=0.8613582109 beta=gamma<1 kein beta Fenster: nein
+L3/2 L1/2 x=0.408373932518 gamma=1.292037316 beta=0.3569507777 Fenster: nein
+L3/2 L1 x=0.302977712975 gamma=1.722716422 beta=0.5152081876 Fenster: nein
+L3/2 L3/2 x=0.224782943400 gamma=2.153395527 beta=0.6047834635 Fenster: nein
+L3/2 L2 x=0.166769268761 gamma=2.584074633 beta=0.6648126849 Fenster: nein
+L3/2 G0 x=0.355540007583 gamma=1.491916185 beta=0.4443025855 Fenster: nein
+L3/2 G3/2 x=0.314686457091 gamma=1.668013003 beta=0.5003783229 Fenster: nein
+L2 L0 x=0.589754512301 gamma=0.7618135431 beta=gamma<1 kein beta Fenster: nein
+L2 L1/2 x=0.452904784529 gamma=1.142720315 beta=0.2580834489 Fenster: nein
+L2 L1 x=0.347810384780 gamma=1.523627086 beta=0.4555105728 Fenster: nein
+L2 L3/2 x=0.267102640319 gamma=1.904533858 beta=0.5580513873 Fenster: nein
+L2 L2 x=0.205122743849 gamma=2.285440629 beta=0.6255027157 Fenster: nein
+L2 G0 x=0.400673843631 gamma=1.319499763 beta=0.3711402908 Fenster: nein
+L2 G3/2 x=0.359672164620 gamma=1.475245583 beta=0.4381773226 Fenster: nein
+G0 L0 x=0.474149884270 gamma=1.076584911 beta=0.1920422383 Fenster: nein
+G0 L1/2 x=0.326492698454 gamma=1.614877367 beta=0.4849183185 Fenster: nein
+G0 L1 x=0.224818112753 gamma=2.153169822 beta=0.6047459291 Fenster: nein
+G0 L3/2 x=0.154806475187 gamma=2.691462278 beta=0.6769115758 Fenster: nein
+G0 L2 x=0.106597482144 gamma=3.229754733 beta=0.7260573976 Fenster: nein
+G0 G0 x=0.274580339678 gamma=1.864699765 beta=0.5494056410 Fenster: ja
+G0 G3/2 x=0.235729183918 gamma=2.084797716 beta=0.5930086601 Fenster: nein
+G3/2 L0 x=0.494231677637 gamma=1.016740612 beta=0.09110886683 Fenster: nein
+G3/2 L1/2 x=0.347452840843 gamma=1.525110918 beta=0.4560214743 Fenster: nein
+G3/2 L1 x=0.244264951180 gamma=2.033481224 beta=0.5836878322 Fenster: nein
+G3/2 L3/2 x=0.171722200430 gamma=2.541851530 beta=0.6597905667 Fenster: nein
+G3/2 L2 x=0.120723476610 gamma=3.050221836 beta=0.7114772569 Fenster: nein
+G3/2 G0 x=0.295034097127 gamma=1.761046398 beta=0.5250113775 Fenster: nein
+G3/2 G3/2 x=0.255446003695 gamma=1.968909729 beta=0.5712722942 Fenster: nein
+Anzahl Paare im Fenster: 1; Paare: {{G0, G0}}
+Anzahl gamma<1: 2
+
+=== K2b: sechs Zuordnungen (+ Kontrolle w=1) ===
+w=0 M innen/T aussen: f_T(1)=3 gamma=4.754887502 beta=0.8077557268
+w=0 M aussen/T innen: f_T(1)=1 gamma=0.7618135431 beta=gamma<1 kein beta
+w=1 M innen/T aussen: f_T(1)=2 gamma=2.000000000 beta=0.5773502692
+w=1 M aussen/T innen: f_T(1)=2 gamma=2.000000000 beta=0.5773502692
+  3                          3
+w=- M innen/T aussen: f_T(1)=- gamma=1.292037316 beta=0.3569507777
+  2                          2
+  3                          5
+w=- M aussen/T innen: f_T(1)=- gamma=3.026901333 beta=0.7094647297
+  2                          2
+w=2 M innen/T aussen: f_T(1)=1 gamma=0.7618135431 beta=gamma<1 kein beta
+w=2 M aussen/T innen: f_T(1)=3 gamma=4.754887502 beta=0.8077557268
+
+=== K5 ===
+                                                               -8
+(G0,G0): beta=0.549405640975 |Delta zu 0.5494056| = 4.0975 × 10
+                                                                     -40
+(L1,L1): beta=0.577350269190 1/Sqrt[3]=0.577350269190 |Delta|=0. × 10
+
+################ Stueck 2 ################
+H480 (k710b) Stueck 2: K2c
+Fenstermitte = 0.5494290000
+Grobraster w=0..2 Schritt 0.1 (WorkingPrecision 30): beta_A, beta_B
+w=0 beta_A=0.80775573 beta_B=Indeterminate
+w=0.100 beta_A=0.78969717 beta_B=Indeterminate
+w=0.200 beta_A=0.77098051 beta_B=Indeterminate
+w=0.300 beta_A=0.75146914 beta_B=0.17516667
+w=0.400 beta_A=0.73101752 beta_B=0.28331565
+w=0.500 beta_A=0.70946473 beta_B=0.35695078
+w=0.600 beta_A=0.68662717 beta_B=0.41513067
+w=0.700 beta_A=0.66228954 beta_B=0.46391616
+w=0.800 beta_A=0.63619255 beta_B=0.50620381
+w=0.900 beta_A=0.60801556 beta_B=0.54365901
+w=1.00 beta_A=0.57735027 beta_B=0.57735027
+w=1.10 beta_A=0.54365901 beta_B=0.60801556
+w=1.20 beta_A=0.50620381 beta_B=0.63619255
+w=1.30 beta_A=0.46391616 beta_B=0.66228954
+w=1.40 beta_A=0.41513067 beta_B=0.68662717
+w=1.50 beta_A=0.35695078 beta_B=0.70946473
+w=1.60 beta_A=0.28331565 beta_B=0.73101752
+w=1.70 beta_A=0.17516667 beta_B=0.75146914
+w=1.80 beta_A=Indeterminate beta_B=0.77098051
+w=1.90 beta_A=Indeterminate beta_B=0.78969717
+w=2.00 beta_A=Indeterminate beta_B=0.80775573
+Kurve A (M innen/T aussen) beta = untere Grenze 0.549074 bei w* = 1.08459193733198; beta(w*) = 0.549074000000000; Abstand zu w=0: 1.0845919, w=1: 0.084591937, w=3/2: 0.41540806, w=2: 0.91540806
+Kurve A (M innen/T aussen) beta = Mitte bei w* = 1.08357311733402; beta(w*) = 0.549429000000000; Abstand zu w=0: 1.0835731, w=1: 0.083573117, w=3/2: 0.41642688, w=2: 0.91642688
+Kurve A (M innen/T aussen) beta = obere Grenze 0.549784 bei w* = 1.08255322307637; beta(w*) = 0.549784000000000; Abstand zu w=0: 1.0825532, w=1: 0.082553223, w=3/2: 0.41744678, w=2: 0.91744678
+Kurve B (M aussen/T innen) beta = untere Grenze 0.549074 bei w* = 0.915408062668024; beta(w*) = 0.549074000000000; Abstand zu w=0: 0.91540806, w=1: 0.084591937, w=3/2: 0.58459194, w=2: 1.0845919
+Kurve B (M aussen/T innen) beta = Mitte bei w* = 0.916426882665983; beta(w*) = 0.549429000000000; Abstand zu w=0: 0.91642688, w=1: 0.083573117, w=3/2: 0.58357312, w=2: 1.0835731
+Kurve B (M aussen/T innen) beta = obere Grenze 0.549784 bei w* = 0.917446776923629; beta(w*) = 0.549784000000000; Abstand zu w=0: 0.91744678, w=1: 0.082553223, w=3/2: 0.58255322, w=2: 1.0825532
+Vorzeichenwechsel von beta - Mitte auf dem Raster Schritt 0.02 (WorkingPrecision 30):
+A: Wechsel zwischen w-Paaren: {{1.080, 1.100}}; Indeterminate (gamma<1) an 13 von 101 Punkten
+B: Wechsel zwischen w-Paaren: {{0.9000, 0.9200}}; Indeterminate (gamma<1) an 13 von 101 Punkten
+
+################ Stueck 3 ################
+H480 (k710b) Stueck 3: K3b
+
+n = 4: e^2 = -1; G antisymmetrisch: True; Kern-Richtungs-Block von G (Frobenius-Norm): 0 / 0
+                   3      3                              3     1   1  3
+G Kernblock = {{0, -}, {-(-), 0}}; Spektrum G (Imag): {-(-), -(-), -, -}
+                   2      2                              2     2   2  2
+kappa: X G X^-1 == -G (ganz): False; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G False, +G True | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+C: X G X^-1 == -G (ganz): True; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G True, +G False | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+J_B: X G X^-1 == -G (ganz): True; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G True, +G False | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+kappa L(e) kappa^-1 == -R(e): True; == +R(e): False; == -L(e): False; == +L(e): False; kappa R(e) kappa^-1 == -L(e): True
+J_B^2 = -1: False; J_B orthogonal: True
+
+n = 8: e^2 = -1; G antisymmetrisch: True; Kern-Richtungs-Block von G (Frobenius-Norm): 0 / 0
+                   3      3                              3     1     1     1   1  1  1  3
+G Kernblock = {{0, -}, {-(-), 0}}; Spektrum G (Imag): {-(-), -(-), -(-), -(-), -, -, -, -}
+                   2      2                              2     2     2     2   2  2  2  2
+kappa: X G X^-1 == -G (ganz): False; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G False, +G True | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+C: X G X^-1 == -G (ganz): True; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G True, +G False | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+J_B: X G X^-1 == -G (ganz): True; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G True, +G False | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+kappa L(e) kappa^-1 == -R(e): True; == +R(e): False; == -L(e): False; == +L(e): False; kappa R(e) kappa^-1 == -L(e): True
+J_B^2 = -1: False; J_B orthogonal: True
+
+n = 16: e^2 = -1; G antisymmetrisch: True; Kern-Richtungs-Block von G (Frobenius-Norm): 0 / 0
+                   3      3                              3     1     1     1     1     1     1     1   1  1  1  1  1  1  1  3
+G Kernblock = {{0, -}, {-(-), 0}}; Spektrum G (Imag): {-(-), -(-), -(-), -(-), -(-), -(-), -(-), -(-), -, -, -, -, -, -, -, -}
+                   2      2                              2     2     2     2     2     2     2     2   2  2  2  2  2  2  2  2
+kappa: X G X^-1 == -G (ganz): False; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G False, +G True | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+C: X G X^-1 == -G (ganz): True; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G True, +G False | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+J_B: X G X^-1 == -G (ganz): True; == +G (ganz): False | Kern: -G True, +G False | Richtungen: -G True, +G False | Kern-Richt/Richt-Kern-Bloecke alle 0 (G und X G X^-1): True
+kappa L(e) kappa^-1 == -R(e): True; == +R(e): False; == -L(e): False; == +L(e): False; kappa R(e) kappa^-1 == -L(e): True
+J_B^2 = -1: False; J_B orthogonal: True
+
+################ Stueck 4 ################
+H480 (k710b) Stueck 4: K4
+i^2 = {-1, 0, 0, 0}, j^2 = {1, 0, 0, 0}, k = j i = {0, 0, 0, 1}, k^2 = {1, 0, 0, 0}
+      1  1               1    1                                1    1                          1  1
+e+ = {-, -, 0, 0}, e- = {-, -(-), 0, 0}, n+ = e- i e+ = {0, 0, -, -(-)}, n- = e+ i e- = {0, 0, -, -}
+      2  2               2    2                                2    2                          2  2
+e+ idempotent: True, e- idempotent: True, e+ e- = {0, 0, 0, 0}
+            1    1
+conj(e+) = {-, -(-), 0, 0}; Koordinaten (e+,e-,n+,n-): {0, 1, 0, 0}
+            2    2
+            1  1
+conj(e-) = {-, -, 0, 0}; Koordinaten (e+,e-,n+,n-): {1, 0, 0, 0}
+            2  2
+                    1   1
+conj(n+) = {0, 0, -(-), -}; Koordinaten (e+,e-,n+,n-): {0, 0, -1, 0}
+                    2   2
+                    1     1
+conj(n-) = {0, 0, -(-), -(-)}; Koordinaten (e+,e-,n+,n-): {0, 0, 0, -1}
+                    2     2
+conj(xy) - conj(y) conj(x) (symbolisch): {0, 0, 0, 0}
+conj(xy) - conj(x) conj(y) (Kontrolle, symbolisch): {0, 2 X[4] Y[3] - 2 X[3] Y[4], 2 X[4] Y[2] - 2 X[2] Y[4], 2 X[3] Y[2] - 2 X[2] Y[3]}
+Produkte, Koordinaten (e+,e-,n+,n-):
+  n+ e+ = {0, 0, 1, 0};   e+ n+ = {0, 0, 0, 0}
+  n+ e- = {0, 0, 0, 0};   e- n+ = {0, 0, 1, 0}
+  n- e+ = {0, 0, 0, 0};   e+ n- = {0, 0, 0, 1}
+  n- e- = {0, 0, 0, 1};   e- n- = {0, 0, 0, 0}
+Konjugierte: conj(n e) vs conj(e) conj(n):
+  conj(n+ e+) = {0, 0, -1, 0}; conj(e+) conj(n+) = {0, 0, -1, 0}; gleich: True
+  conj(n+ e-) = {0, 0, 0, 0}; conj(e-) conj(n+) = {0, 0, 0, 0}; gleich: True
+  conj(n- e+) = {0, 0, 0, 0}; conj(e+) conj(n-) = {0, 0, 0, 0}; gleich: True
+  conj(n- e-) = {0, 0, 0, -1}; conj(e-) conj(n-) = {0, 0, 0, -1}; gleich: True
+L_{n+} e- = {0, 0, 0, 0}; L_{n-} e+ = {0, 0, 0, 0}; e+ n+ (R_{n+} e+) = {0, 0, 0, 0}; e- n- (R_{n-} e-) = {0, 0, 0, 0}
+conj(n+) = -n+: True; conj(n-) = -n-: True; conj(e+) = e-: True; conj(e-) = e+: True
+                                                           -A - B  A - B
+u = A n+ + B n-: u^2 = {-(A B), 0, 0, 0}; conj(u) = {0, 0, ------, -----}; conj(u)^2 = {-(A B), 0, 0, 0}
+                                                            2       2
+D1: 1->1, e8->j: v(a) = cos a + sin a j; conj(v(a)) = {Cos[a], -Sin[a], 0, 0}; = v(-a): True
+v(45 Grad) = Sqrt[2] e+: True; v(135 Grad) = -Sqrt[2] e-: True
+conj(v(45)) = -v(135): True
