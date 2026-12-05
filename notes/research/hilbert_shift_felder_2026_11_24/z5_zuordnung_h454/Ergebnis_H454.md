@@ -12,7 +12,7 @@ K1 erfüllt, K2 erfüllt (mit der Bahn aus H430), K3 nicht erfüllt. Z5 ist kein
 
 Nach der Regel der Vorab-Notiz: K1 erfüllt (endlich viele zulässige a₀, je Zuordnung ein eindimensionaler Raum äquivarianter Kopplungen, keine stetige Mischung äquivariant), K2 erfüllt mit der Bahn aus H430 (ohne Bahn trifft a₀ = 30° auch (t, ε) = (1, −) = Z11; die Bahn ist Bestand und schließt ε = − aus), K3 nicht erfüllt (der Bestand lässt t ∈ ℤ₃ offen, wie H453).
 Z5 ist damit keine Zahl, sondern eine diskrete Wahl aus 3 Möglichkeiten (a₀ = 30°, 150°, 270°), von denen 1 im rückwärts bestimmten Datenfenster liegt (nur Verträglichkeit, kein Test). Weitgehend nicht blind: dass a₀ ein Vielfaches von 30° ist, stand aus H258 fest; neu sind die Zählung und der Mischungstest.
-Seed-Liste: **Zahl gleich (7 Zahlen, 0 Bits, 9 Setzungen).** Vorschlag an den Autor: Z5 von den Zahlen zu den Bits verschieben (6 Zahlen, 1 diskrete Wahl t ∈ ℤ₃, 9 Setzungen); Streichen ist nicht gedeckt. Die Streichungen von B1 und B2 hängen weiter an dieser Wahl (t = 0). Geändert wird die Liste erst nach der Entscheidung des Autors.
+Seed-Liste: **Zahl gleich (7 Zahlen, 0 Bits, 9 Setzungen).** Vorschlag an den Autor: Z5 von den Zahlen zu den Bits verschieben (6 Zahlen, 1 diskrete Wahl t ∈ ℤ₃, 9 Setzungen); Streichen ist nicht gedeckt. Die Streichungen von B1 und B2 hängen weiter an dieser Wahl (t = 0). Entscheidung des Autors 05.12.2026 (Karte „Ja, Z5 als Bit führen“): Z5 wird als Bit B4 geführt, Seed-Liste 6 Zahlen, 1 Bit, 9 Setzungen.
 
 ## Befunde (Zahlen)
 **A · Zulässige Lagen.** Konvention: a(x) = −a₀ − edge·x/2, edge = +1 (Z01-Typ, da/dx = −½), edge = −1 (Z11-Typ, da/dx = +½); x = φ = 2,26761°.
