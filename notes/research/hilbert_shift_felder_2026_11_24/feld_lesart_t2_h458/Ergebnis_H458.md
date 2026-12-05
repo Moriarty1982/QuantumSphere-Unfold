@@ -5,6 +5,13 @@ Python und Wolfram stimmen in allen 16 nachgerechneten Zeilen überein (t = 0, t
 
 **Datenquelle:** wie H347 (`rueckwaerts_seed_h347/k574_test_h347.py`, Zeilen 20–27), NO, globaler Fit: sin²θ₁₂ = 0,3036 ± 0,0064 (JUNO 2026), sin²θ₁₃ = 0,02248 ± 0,00056 (NuFIT 6.1), sin²θ₂₃ = 0,470 +0,017/−0,014, δ_CP = 212 +26/−41°. Modellpunkt: Register v5.10.0 (`v5_r18_vorhersage_register_v5_10_0/register_v5_10_0.md`; eine `register_v5_10_0.json` ist im Repo nicht verfolgt, die Registerzahlen stehen dort als Text und stammen aus H261/H263, k478/k480). σ je Größe = (Modell − Messung)/Fehler der Seite des Modells; δ_CP getrennt (schwach gemessen), kleinster Abstand zu δ und 360° − δ; χ₂ = θ₁₂ + θ₁₃, χ₃ = + θ₂₃, χ₄ = + δ_CP. Konventionsübersetzung: H454 a = −a₀ − edge·x/2, full_model a = −a₀ + edge·x/2, also edge_fm = −edge_H (Kontrolle: (0, +1) = Z01 = Standard).
 
+## Urteil: trägt teilweise (nach Wortlaut)
+
+K1 erfüllt (Register reproduziert, 8,5·10⁻¹⁴ gegen k525). K2 erfüllt für alle t = 2-Konfigurationen mit Reihenfolge g (Feld-Lesart, Lage +88,87°): mindestens 7,5σ in θ₁₂ oder θ₁₃, auch mit freier Kante, s und s_b. K3 nach Wortlaut nicht erfüllt: mit Reihenfolge g⁻¹ (ε = −) und s_b = −1 gibt t = 2 exakt die gespiegelte Z01 (χ₂ = 1,49, δ_CP 258,49° statt 101,51°).
+Einordnung (Urteil, nicht Rechnung): Die Vorab-Notiz führte die Reihenfolge unter den offenen Wahlen; das war zu weit. Die Bahn aus H430 (Bestand) schließt ε = − aus (H454: Rest 1,5 bis 1,73; H456: g⁻¹ scheidet durch die Bahn aus). Mit der Bahn ist keine Rettung von t = 2 im Bestand zulässig; dann wären K2 und K3 erfüllt. Die Feld-Lesart ist damit durch Daten plus Bahn ausgeschlossen, und aus der Strom-Lesart (t ∈ {0, 2}) bleibt t = 0. Das ist **rückwärts bestimmt**, keine Herleitung.
+Nachträglich: (t, ε, s_b) = (2, −, −1) ist das Spiegelbild von (0, +, +1); die Daten trennen beide nur über das Vorzeichen von δ_CP (schwach gemessen).
+Seed-Liste: **Zahl gleich (6 Zahlen, 1 Bit, 9 Setzungen).** B4 bleibt; Vermerk „Feld-Lesart durch Daten und Bahn ausgeschlossen, t = 0 rückwärts bestimmt“.
+
 ## Urteilsvorschlag (Regel der Vorab-Notiz): trägt teilweise
 
 K1 erfüllt. K2 erfüllt, wenn t = 2 die Feld-Lesart mit Reihenfolge g (eps = +1, Lage +88,87°) meint, so wie die Hypothese und H456/H457 es führen. K3 nicht erfüllt: **eine Wahl rettet t = 2, nämlich die Reihenfolge g⁻¹ (eps = −1) mit dem Zweigpartner s_b = −1.** Das ist die Konfiguration (t, eps) = (2, −1), Lage −148,87° (Z09), s = +1, s_b = −1; sie liefert genau die Z01-Zahlen (sin²θ₁₂ 0,30405, sin²θ₁₃ 0,02180, sin²θ₂₃ 0,49449, 1,2σ bei θ₁₃) mit gespiegeltem δ_CP = 258,49° statt 101,51° (das ist der Zweig sin δ < 0 von H125).
