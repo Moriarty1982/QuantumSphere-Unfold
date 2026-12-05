@@ -1,0 +1,223 @@
+====================================================================================================
+H486 (k717)  Tiefen-Erzeuger = Fluss von J_B auf der Spiegel-Leiter?
+====================================================================================================
+KONVENTION: rho(A) f = d/ds f(e^{-sA}x); Fluss e^{s rho(A)} f = f o e^{-sA} (Substitution); S = [[0,1],[1,0]] = J_B auf dem Kern;
+  t = xe/x0 (Strahl (1,t)); Frame-Zustand zu t0: F_t0 = (xe - t0*x0)^k, verschwindet auf dem Strahl t = t0.
+  Nullstelle von f o g = g^{-1}(Nullstelle von f): Substitution mit e^{-sS} fuehrt F_t0 in ein Vielfaches von F_t0', t0' = e^{+sS}.t0 = (t0 + tanh s)/(1 + t0 tanh s).
+  (Bei t = -xe/x0 waeren alle Vorzeichen von t0 vertauscht.)
+
+beta_sym aus Zaehlsumme (N=2, Casimir-Flaeche, 400 Terme): x = 0.274580339678432, gamma = 1.86469976460937, beta_sym = 0.549405640974529, s_beta = artanh(beta_sym) = 0.617529584913165
+
+====================================================================================================
+K1(a): Moebius-Wirkung von e^{+-sS} auf t = xe/x0 (sympy exakt)
+====================================================================================================
+  e^{+sS} = cosh s*1 + sinh s*S = [[cosh(s), sinh(s)], [sinh(s), cosh(s)]]; exp-Kontrolle: Rest [[0, 0], [0, 0]]
+    t' = (sinh s*(+-1) + t cosh s)/(cosh s + t (+-)sinh s) = (t*cosh(s) + sinh(s))/(t*sinh(s) + cosh(s))
+    Differenz zu (t + tanh s)/(1 + t tanh s): 0
+    Bild von t=0 bei s = artanh b: b;  numerisch bei b = beta_sym = 0.5494056410: +0.5494056410
+    Fixpunkte (t' = t): [-1, 1]  [Eigenstrahlen von S: (1,+1) Eigenwert +1, (1,-1) Eigenwert -1]
+    Bild von t=+1: 1, t=-1: -1; Bild von t=oo (xe-Achse, x0=0): 1/tanh(s) = coth s
+    Bild von t=1/beta bei s=artanh(beta) (symbolisch): (b**2 + 1)/(2*b)
+  e^{-sS} = cosh s*1 - sinh s*S = [[cosh(s), -sinh(s)], [-sinh(s), cosh(s)]]; exp-Kontrolle: Rest [[0, 0], [0, 0]]
+    t' = (sinh s*(+-1) + t cosh s)/(cosh s + t (+-)sinh s) = -(t*cosh(s) - sinh(s))/(t*sinh(s) - cosh(s))
+    Differenz zu (t - tanh s)/(1 - t tanh s): 0
+    Bild von t=0 bei s = artanh b: -b;  numerisch bei b = beta_sym = 0.5494056410: -0.5494056410
+    Fixpunkte (t' = t): [-1, 1]  [Eigenstrahlen von S: (1,+1) Eigenwert +1, (1,-1) Eigenwert -1]
+    Bild von t=+1: 1, t=-1: -1; Bild von t=oo (xe-Achse, x0=0): -1/tanh(s) = coth s
+    Bild von t=1/beta bei s=artanh(beta) (symbolisch): oo (Nenner 1 - t*tanh s = 0; sympy-Ausgabe nan = Pol)
+  Erreichbarkeit von t = 1/beta_sym aus t = 0 (Moebius-Bahn von 0 unter e^{sS}: t = tanh s):
+    1/beta_sym = 1.8201487670 > 1; reelles s: |tanh s| < 1, also Bahn von 0 = offenes Intervall (-1,1): NICHT erreichbar. (t=0 und t=oo liegen fuer reelles s in verschiedenen Bahnen: t=oo -> coth s, |.|>1.)
+    komplexes s: tanh s = 1/beta -> s = artanh(1/beta) = (0.617529584913 - 1.57079632679j) (Realteil 0.617529584913 = arcoth(beta) = artanh(beta)? Differenz zu s_beta: -4.29482e-32; Imaginaerteil/pi = -0.5)
+    Gegenpol-Weg: t -> 1/t (Strahltausch x0 <-> xe, = S-Spiegel, nicht im Fluss e^{sS} zu reellem s): 1/(tanh s_beta) = 1.8201487670 = Bild von t=oo bei s = s_beta.
+
+====================================================================================================
+K1(b): D_w = E + w, d_e, K_e^{(w)} auf Sym^k (sympy exakt)
+====================================================================================================
+  rho(S) = -(xe d_0 + x0 d_e);  D_w = E + w (E = x0 d_0 + xe d_e);  P = d_e;  K_e^{(w)} = 2 xe (E + w) - (x0^2 + xe^2) d_e
+  k=1: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [0] (soll 0); Grad von K_e f: [2] (soll 2); Grad von rho(S) f: [1]
+  k=2: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [1] (soll 1); Grad von K_e f: [3] (soll 3); Grad von rho(S) f: [2]
+  k=3: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [2] (soll 2); Grad von K_e f: [4] (soll 4); Grad von rho(S) f: [3]
+  k=4: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [3] (soll 3); Grad von K_e f: [5] (soll 5); Grad von rho(S) f: [4]
+  k=5: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [4] (soll 4); Grad von K_e f: [6] (soll 6); Grad von rho(S) f: [5]
+  k=6: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [5] (soll 5); Grad von K_e f: [7] (soll 7); Grad von rho(S) f: [6]
+  k=7: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [6] (soll 6); Grad von K_e f: [8] (soll 8); Grad von rho(S) f: [7]
+  k=8: D_w m = (k+w) m fuer alle Monome: Rest {0}; [rho(S), D_w] auf Basis: max|.| = 0; Grad von d_e f: [7] (soll 7); Grad von K_e f: [9] (soll 9); Grad von rho(S) f: [8]
+  Kommutatoren als Differentialoperatoren auf allgemeiner Funktion F(x0, xe) (sympy):
+    [rho(S), d_e] F = Derivative(F(x0, xe), x0)   (= d_0 F, ungleich 0: True)
+    [rho(S), K_e] F = -2*w*x0*F(x0, xe) - 3*x0**2*Derivative(F(x0, xe), x0) + 2*x0*xe*Derivative(F(x0, xe), xe) - xe**2*Derivative(F(x0, xe), x0)
+    [rho(S), D_w] F = 0
+    Zusatz: [rho(S), K_e] - (-2*(...)) siehe oben; Nichtverschwinden auf Monom x0^2:  -2*w*x0**3 - 6*x0**3 - 2*x0*xe**2 ; auf x0:  -2*w*x0**2 - 3*x0**2 - xe**2
+  Ansatz a*D_w + b*d_e + c*K_e^{(w)} = rho(S) auf allen Polynomen vom Grad <= 4 (a, b, c, w Unbekannte; Koeffizientenvergleich in f0..f14):
+    Zahl der Gleichungen 26; Loesungen in (a, b, c) bei beliebigem w: []  (leere Liste = keine Loesung)
+  Pro Sym^k (grad-erhaltender Anteil): a*D_w -> a*(k+w)*1 gegen rho_k(S): Eigenwerte rho_k(S):
+    k=1: Eigenwerte [-1, 1]; Vielfache der Eins? False
+    k=2: Eigenwerte [-2, 0, 2]; Vielfache der Eins? False
+    k=3: Eigenwerte [-3, -1, 1, 3]; Vielfache der Eins? False
+    k=4: Eigenwerte [-4, -2, 0, 2, 4]; Vielfache der Eins? False
+    k=5: Eigenwerte [-5, -3, -1, 1, 3, 5]; Vielfache der Eins? False
+    k=6: Eigenwerte [-6, -4, -2, 0, 2, 4, 6]; Vielfache der Eins? False
+    k=7: Eigenwerte [-7, -5, -3, -1, 1, 3, 5, 7]; Vielfache der Eins? False
+    k=8: Eigenwerte [-8, -6, -4, -2, 0, 2, 4, 6, 8]; Vielfache der Eins? False
+
+====================================================================================================
+K2: Turm n=4 (k<=5), n=8 (k<=3), numerisch. W_k = {f o V_C^-1 : f in S_k}
+====================================================================================================
+
+ n=4: J_B^2 = 1: Rest 0.0e+00; Kernblock J_B = [[0.0, 1.0], [1.0, 0.0]]; Kopplung Kern<->Richtungen max|J_B| = 0.0e+00, 0.0e+00
+  --- n=4, k=1: dim W_k = 2, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 2 (kleinster Singulaerwert 1.00e+00) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 1.1e-16; M(+beta): 2.2e-16; M(-beta): 1.1e-16; P(+1): 2.2e-16; P(-1): 3.3e-16; M(+0.3-Bild): 0.0e+00; R-Bild s=0.3 (-tanh): 1.7e-16
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 0.0e+00); Frame(+tanh s): Faktor +1.19680821+0.0e+00i, relativer Rest 0.00e+00; Frame(-tanh s): Faktor +0.64182354+0.0e+00i, relativer Rest 8.44e-01   [Erwartung Faktor cosh^k s = 1.19680821 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 2.2e-16); Frame(+tanh s): Faktor +0.64182354+0.0e+00i, relativer Rest 8.44e-01; Frame(-tanh s): Faktor +1.19680821+0.0e+00i, relativer Rest 2.30e-16   [Erwartung Faktor cosh^k s = 1.19680821 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 5.6e-17); Frame(+tanh s): Faktor +1.04533851+0.0e+00i, relativer Rest 1.02e-16; Frame(-tanh s): Faktor +0.88179602+0.0e+00i, relativer Rest 5.37e-01   [Erwartung Faktor cosh^k s = 1.04533851 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 1.1e-16); Frame(+tanh s): Faktor +0.88179602+0.0e+00i, relativer Rest 5.37e-01; Frame(-tanh s): Faktor +1.04533851+0.0e+00i, relativer Rest 0.00e+00   [Erwartung Faktor cosh^k s = 1.04533851 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +1.34985881+0.0e+00i (Erwartung e^(+1*k*s) = 1.34985881; Differenz 2.2e-16), Rest 0.00e+00; P(-1): Faktor +0.74081822+0.0e+00i (Erwartung e^(-1*k*s) = 0.74081822; Differenz 0.0e+00), Rest 2.37e-16
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.74081822+0.0e+00i (Erwartung e^(-1*k*s) = 0.74081822; Differenz 0.0e+00), Rest 1.50e-16; P(-1): Faktor +1.34985881+0.0e+00i (Erwartung e^(+1*k*s) = 1.34985881; Differenz 2.2e-16), Rest 0.00e+00
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +1.85434139+0.0e+00i (Erwartung e^(+1*k*s) = 1.85434139; Differenz 2.2e-16), Rest 8.47e-17; P(-1): Faktor +0.53927503+0.0e+00i (Erwartung e^(-1*k*s) = 0.53927503; Differenz 0.0e+00), Rest 3.26e-16
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.53927503+0.0e+00i (Erwartung e^(-1*k*s) = 0.53927503; Differenz 0.0e+00), Rest 2.06e-16; P(-1): Faktor +1.85434139+0.0e+00i (Erwartung e^(+1*k*s) = 1.85434139; Differenz 2.2e-16), Rest 8.47e-17
+  --- n=4, k=2: dim W_k = 3, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 3 (kleinster Singulaerwert 5.00e-01) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 2.4e-16; M(+beta): 3.9e-16; M(-beta): 4.0e-16; P(+1): 8.9e-16; P(-1): 7.1e-16; M(+0.3-Bild): 2.2e-16; R-Bild s=0.3 (-tanh): 4.8e-16
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 9.1e-16); Frame(+tanh s): Faktor +1.43234988+3.5e-16i, relativer Rest 6.74e-16; Frame(-tanh s): Faktor +0.07179998-1.7e-16i, relativer Rest 9.99e-01   [Erwartung Faktor cosh^k s = 1.43234988 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 1.1e-15); Frame(+tanh s): Faktor +0.07179998-7.0e-17i, relativer Rest 9.99e-01; Frame(-tanh s): Faktor +1.43234988+1.6e-16i, relativer Rest 7.84e-16   [Erwartung Faktor cosh^k s = 1.43234988 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 3.3e-16); Frame(+tanh s): Faktor +1.09273261+1.1e-16i, relativer Rest 4.55e-16; Frame(-tanh s): Faktor +0.67250810-3.2e-17i, relativer Rest 7.88e-01   [Erwartung Faktor cosh^k s = 1.09273261 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 3.7e-16); Frame(+tanh s): Faktor +0.67250810-4.9e-18i, relativer Rest 7.88e-01; Frame(-tanh s): Faktor +1.09273261+3.7e-17i, relativer Rest 4.90e-16   [Erwartung Faktor cosh^k s = 1.09273261 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +1.82211880+1.3e-17i (Erwartung e^(+1*k*s) = 1.82211880; Differenz 4.4e-16), Rest 3.38e-16; P(-1): Faktor +0.54881164-8.5e-17i (Erwartung e^(-1*k*s) = 0.54881164; Differenz 8.5e-17), Rest 8.69e-16
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.54881164-1.3e-17i (Erwartung e^(-1*k*s) = 0.54881164; Differenz 1.1e-16), Rest 5.16e-16; P(-1): Faktor +1.82211880+8.5e-17i (Erwartung e^(+1*k*s) = 1.82211880; Differenz 4.5e-16), Rest 3.37e-16
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +3.43858197+3.1e-17i (Erwartung e^(+1*k*s) = 3.43858197; Differenz 4.5e-16), Rest 2.44e-16; P(-1): Faktor +0.29081755-2.1e-16i (Erwartung e^(-1*k*s) = 0.29081755; Differenz 2.7e-16), Rest 3.81e-15
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.29081755-3.1e-17i (Erwartung e^(-1*k*s) = 0.29081755; Differenz 6.4e-17), Rest 1.88e-15; P(-1): Faktor +3.43858197+2.1e-16i (Erwartung e^(+1*k*s) = 3.43858197; Differenz 9.1e-16), Rest 4.33e-16
+  --- n=4, k=3: dim W_k = 4, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 4 (kleinster Singulaerwert 2.52e-01) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 4.5e-16; M(+beta): 7.5e-16; M(-beta): 7.2e-16; P(+1): 2.3e-15; P(-1): 2.0e-15; M(+0.3-Bild): 3.9e-16; R-Bild s=0.3 (-tanh): 1.1e-15
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 1.5e-15); Frame(+tanh s): Faktor +1.71424809+2.7e-17i, relativer Rest 8.41e-16; Frame(-tanh s): Faktor +0.14028969+3.1e-17i, relativer Rest 9.97e-01   [Erwartung Faktor cosh^k s = 1.71424809 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 3.5e-15); Frame(+tanh s): Faktor +0.14028969+2.3e-16i, relativer Rest 9.97e-01; Frame(-tanh s): Faktor +1.71424809+3.6e-16i, relativer Rest 1.27e-15   [Erwartung Faktor cosh^k s = 1.71424809 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 8.4e-16); Frame(+tanh s): Faktor +1.14227548+3.8e-17i, relativer Rest 5.68e-16; Frame(-tanh s): Faktor +0.72371379-6.9e-17i, relativer Rest 7.74e-01   [Erwartung Faktor cosh^k s = 1.14227548 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 1.0e-15); Frame(+tanh s): Faktor +0.72371379+1.4e-16i, relativer Rest 7.74e-01; Frame(-tanh s): Faktor +1.14227548-3.9e-17i, relativer Rest 6.78e-16   [Erwartung Faktor cosh^k s = 1.14227548 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +2.45960311-9.2e-17i (Erwartung e^(+1*k*s) = 2.45960311; Differenz 9.2e-17), Rest 1.05e-15; P(-1): Faktor +0.40656966+1.6e-17i (Erwartung e^(-1*k*s) = 0.40656966; Differenz 1.7e-16), Rest 3.96e-15
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.40656966+5.0e-17i (Erwartung e^(-1*k*s) = 0.40656966; Differenz 1.7e-16), Rest 3.43e-15; P(-1): Faktor +2.45960311-2.9e-17i (Erwartung e^(+1*k*s) = 2.45960311; Differenz 2.9e-17), Rest 8.68e-16
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +6.37630486-3.1e-16i (Erwartung e^(+1*k*s) = 6.37630486; Differenz 9.4e-16), Rest 1.49e-15; P(-1): Faktor +0.15683064+2.8e-17i (Erwartung e^(-1*k*s) = 0.15683064; Differenz 3.6e-16), Rest 2.77e-14
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.15683064+9.1e-17i (Erwartung e^(-1*k*s) = 0.15683064; Differenz 1.1e-16), Rest 2.25e-14; P(-1): Faktor +6.37630486-9.7e-17i (Erwartung e^(+1*k*s) = 6.37630486; Differenz 8.9e-16), Rest 1.22e-15
+  --- n=4, k=4: dim W_k = 5, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 5 (kleinster Singulaerwert 9.20e-02) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 5.4e-16; M(+beta): 2.0e-15; M(-beta): 2.2e-15; P(+1): 8.9e-15; P(-1): 8.9e-15; M(+0.3-Bild): 8.9e-16; R-Bild s=0.3 (-tanh): 9.3e-16
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 1.4e-14); Frame(+tanh s): Faktor +2.05162619-8.6e-17i, relativer Rest 3.09e-15; Frame(-tanh s): Faktor -0.12347405-4.8e-16i, relativer Rest 9.98e-01   [Erwartung Faktor cosh^k s = 2.05162619 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 1.5e-14); Frame(+tanh s): Faktor -0.12347405-7.1e-16i, relativer Rest 9.98e-01; Frame(-tanh s): Faktor +2.05162619+7.0e-16i, relativer Rest 3.39e-15   [Erwartung Faktor cosh^k s = 2.05162619 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 3.1e-15); Frame(+tanh s): Faktor +1.19406456-1.0e-16i, relativer Rest 1.51e-15; Frame(-tanh s): Faktor +0.53560455-1.0e-16i, relativer Rest 8.94e-01   [Erwartung Faktor cosh^k s = 1.19406456 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 4.7e-15); Frame(+tanh s): Faktor +0.53560455-3.7e-16i, relativer Rest 8.94e-01; Frame(-tanh s): Faktor +1.19406456+1.9e-18i, relativer Rest 1.43e-15   [Erwartung Faktor cosh^k s = 1.19406456 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +3.32011692-5.6e-17i (Erwartung e^(+1*k*s) = 3.32011692; Differenz 4.5e-16), Rest 1.60e-15; P(-1): Faktor +0.30119421+3.4e-17i (Erwartung e^(-1*k*s) = 0.30119421; Differenz 1.2e-16), Rest 1.13e-14
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.30119421-3.1e-18i (Erwartung e^(-1*k*s) = 0.30119421; Differenz 5.6e-17), Rest 8.01e-15; P(-1): Faktor +3.32011692-1.6e-16i (Erwartung e^(+1*k*s) = 3.32011692; Differenz 1.6e-16), Rest 1.70e-15
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +11.82384600-2.8e-16i (Erwartung e^(+1*k*s) = 11.82384600; Differenz 3.6e-15), Rest 2.02e-15; P(-1): Faktor +0.08457485-6.1e-18i (Erwartung e^(-1*k*s) = 0.08457485; Differenz 1.8e-16), Rest 1.16e-13
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.08457485-7.7e-17i (Erwartung e^(-1*k*s) = 0.08457485; Differenz 7.7e-16), Rest 8.56e-14; P(-1): Faktor +11.82384600-7.4e-16i (Erwartung e^(+1*k*s) = 11.82384600; Differenz 1.9e-15), Rest 2.05e-15
+  --- n=4, k=5: dim W_k = 6, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 6 (kleinster Singulaerwert 3.23e-02) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 1.4e-15; M(+beta): 2.2e-15; M(-beta): 1.5e-15; P(+1): 5.7e-15; P(-1): 7.6e-15; M(+0.3-Bild): 1.2e-15; R-Bild s=0.3 (-tanh): 1.1e-15
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 4.5e-13); Frame(+tanh s): Faktor +2.45540305-4.4e-16i, relativer Rest 3.10e-14; Frame(-tanh s): Faktor -0.33720496+1.9e-16i, relativer Rest 9.91e-01   [Erwartung Faktor cosh^k s = 2.45540305 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 9.8e-14); Frame(+tanh s): Faktor -0.33720496+3.0e-16i, relativer Rest 9.91e-01; Frame(-tanh s): Faktor +2.45540305-1.6e-16i, relativer Rest 6.75e-15   [Erwartung Faktor cosh^k s = 2.45540305 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 6.2e-14); Frame(+tanh s): Faktor +1.24820167-3.0e-16i, relativer Rest 1.01e-14; Frame(-tanh s): Faktor +0.33171146+1.6e-16i, relativer Rest 9.64e-01   [Erwartung Faktor cosh^k s = 1.24820167 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 1.9e-14); Frame(+tanh s): Faktor +0.33171146+7.4e-17i, relativer Rest 9.64e-01; Frame(-tanh s): Faktor +1.24820167-2.7e-17i, relativer Rest 3.59e-15   [Erwartung Faktor cosh^k s = 1.24820167 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +4.48168907-1.7e-17i (Erwartung e^(+1*k*s) = 4.48168907; Differenz 1.7e-17), Rest 2.11e-15; P(-1): Faktor +0.22313016-4.6e-17i (Erwartung e^(-1*k*s) = 0.22313016; Differenz 5.4e-17), Rest 2.13e-14
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.22313016-1.7e-17i (Erwartung e^(-1*k*s) = 0.22313016; Differenz 8.5e-17), Rest 1.89e-14; P(-1): Faktor +4.48168907+3.2e-16i (Erwartung e^(+1*k*s) = 4.48168907; Differenz 9.4e-16), Rest 2.24e-15
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +21.92544697-1.6e-16i (Erwartung e^(+1*k*s) = 21.92544697; Differenz 3.6e-15), Rest 2.48e-15; P(-1): Faktor +0.04560910-2.7e-17i (Erwartung e^(-1*k*s) = 0.04560910; Differenz 5.2e-16), Rest 3.46e-13
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.04560910-6.9e-17i (Erwartung e^(-1*k*s) = 0.04560910; Differenz 1.3e-15), Rest 3.30e-13; P(-1): Faktor +21.92544697+2.0e-15i (Erwartung e^(+1*k*s) = 21.92544697; Differenz 4.1e-15), Rest 2.63e-15
+
+ n=8: J_B^2 = 1: Rest 0.0e+00; Kernblock J_B = [[0.0, 1.0], [1.0, 0.0]]; Kopplung Kern<->Richtungen max|J_B| = 0.0e+00, 0.0e+00
+  --- n=8, k=1: dim W_k = 2, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 2 (kleinster Singulaerwert 1.00e+00) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 1.1e-16; M(+beta): 2.2e-16; M(-beta): 1.1e-16; P(+1): 2.2e-16; P(-1): 3.3e-16; M(+0.3-Bild): 0.0e+00; R-Bild s=0.3 (-tanh): 1.7e-16
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 0.0e+00); Frame(+tanh s): Faktor +1.19680821+0.0e+00i, relativer Rest 0.00e+00; Frame(-tanh s): Faktor +0.64182354+0.0e+00i, relativer Rest 8.44e-01   [Erwartung Faktor cosh^k s = 1.19680821 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 2.2e-16); Frame(+tanh s): Faktor +0.64182354+0.0e+00i, relativer Rest 8.44e-01; Frame(-tanh s): Faktor +1.19680821+0.0e+00i, relativer Rest 2.30e-16   [Erwartung Faktor cosh^k s = 1.19680821 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 5.6e-17); Frame(+tanh s): Faktor +1.04533851+0.0e+00i, relativer Rest 1.02e-16; Frame(-tanh s): Faktor +0.88179602+0.0e+00i, relativer Rest 5.37e-01   [Erwartung Faktor cosh^k s = 1.04533851 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 1.1e-16); Frame(+tanh s): Faktor +0.88179602+0.0e+00i, relativer Rest 5.37e-01; Frame(-tanh s): Faktor +1.04533851+0.0e+00i, relativer Rest 0.00e+00   [Erwartung Faktor cosh^k s = 1.04533851 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +1.34985881+0.0e+00i (Erwartung e^(+1*k*s) = 1.34985881; Differenz 2.2e-16), Rest 0.00e+00; P(-1): Faktor +0.74081822+0.0e+00i (Erwartung e^(-1*k*s) = 0.74081822; Differenz 0.0e+00), Rest 2.37e-16
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.74081822+0.0e+00i (Erwartung e^(-1*k*s) = 0.74081822; Differenz 0.0e+00), Rest 1.50e-16; P(-1): Faktor +1.34985881+0.0e+00i (Erwartung e^(+1*k*s) = 1.34985881; Differenz 2.2e-16), Rest 0.00e+00
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +1.85434139+0.0e+00i (Erwartung e^(+1*k*s) = 1.85434139; Differenz 2.2e-16), Rest 8.47e-17; P(-1): Faktor +0.53927503+0.0e+00i (Erwartung e^(-1*k*s) = 0.53927503; Differenz 1.1e-16), Rest 4.37e-16
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.53927503+0.0e+00i (Erwartung e^(-1*k*s) = 0.53927503; Differenz 0.0e+00), Rest 2.06e-16; P(-1): Faktor +1.85434139+0.0e+00i (Erwartung e^(+1*k*s) = 1.85434139; Differenz 2.2e-16), Rest 8.47e-17
+  --- n=8, k=2: dim W_k = 3, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 3 (kleinster Singulaerwert 6.12e-01) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 4.2e-16; M(+beta): 8.0e-16; M(-beta): 6.1e-16; P(+1): 1.3e-15; P(-1): 9.2e-16; M(+0.3-Bild): 2.6e-16; R-Bild s=0.3 (-tanh): 3.1e-16
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 6.2e-16); Frame(+tanh s): Faktor +1.43234988+1.5e-16i, relativer Rest 9.46e-16; Frame(-tanh s): Faktor -0.02108951-5.7e-16i, relativer Rest 1.00e+00   [Erwartung Faktor cosh^k s = 1.43234988 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 6.7e-16); Frame(+tanh s): Faktor -0.02108951+7.3e-16i, relativer Rest 1.00e+00; Frame(-tanh s): Faktor +1.43234988-2.6e-16i, relativer Rest 8.72e-16   [Erwartung Faktor cosh^k s = 1.43234988 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 2.4e-16); Frame(+tanh s): Faktor +1.09273261+2.3e-16i, relativer Rest 6.22e-16; Frame(-tanh s): Faktor +0.59357750-2.0e-17i, relativer Rest 8.40e-01   [Erwartung Faktor cosh^k s = 1.09273261 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 4.5e-16); Frame(+tanh s): Faktor +0.59357750+1.9e-16i, relativer Rest 8.40e-01; Frame(-tanh s): Faktor +1.09273261-1.7e-16i, relativer Rest 6.92e-16   [Erwartung Faktor cosh^k s = 1.09273261 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +1.82211880-1.4e-16i (Erwartung e^(+1*k*s) = 1.82211880; Differenz 1.4e-16), Rest 5.00e-16; P(-1): Faktor +0.54881164+2.9e-18i (Erwartung e^(-1*k*s) = 0.54881164; Differenz 1.1e-16), Rest 9.73e-16
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.54881164+1.4e-16i (Erwartung e^(-1*k*s) = 0.54881164; Differenz 2.6e-16), Rest 1.28e-15; P(-1): Faktor +1.82211880-2.9e-18i (Erwartung e^(+1*k*s) = 1.82211880; Differenz 4.4e-16), Rest 4.83e-16
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +3.43858197-3.4e-16i (Erwartung e^(+1*k*s) = 3.43858197; Differenz 3.4e-16), Rest 6.79e-16; P(-1): Faktor +0.29081755+7.3e-18i (Erwartung e^(-1*k*s) = 0.29081755; Differenz 2.2e-16), Rest 4.23e-15
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.29081755+3.4e-16i (Erwartung e^(-1*k*s) = 0.29081755; Differenz 3.8e-16), Rest 5.50e-15; P(-1): Faktor +3.43858197-7.3e-18i (Erwartung e^(+1*k*s) = 3.43858197; Differenz 7.3e-18), Rest 5.56e-16
+  --- n=8, k=3: dim W_k = 4, Rang der Kern-Einschraenkung W_k -> Sym^k(x0,xe): 4 (kleinster Singulaerwert 3.31e-01) => Kern der Einschraenkung auf W_k: Dim 0
+    Frame-Zustand-Existenz (max|Einschraenkung - Soll|): R(t0=0): 4.8e-16; M(+beta): 2.3e-15; M(-beta): 1.0e-15; P(+1): 4.8e-15; P(-1): 1.8e-15; M(+0.3-Bild): 1.1e-15; R-Bild s=0.3 (-tanh): 5.0e-16
+    (a) R -> M, s = artanh beta_sym, f o e^{-s J_B}: Bild in W_k (Rest 5.3e-15); Frame(+tanh s): Faktor +1.71424809+1.3e-15i, relativer Rest 4.59e-15; Frame(-tanh s): Faktor -0.12856367-5.3e-16i, relativer Rest 9.97e-01   [Erwartung Faktor cosh^k s = 1.71424809 bei Frame(+tanh s)]
+    (a) R -> M, s = artanh beta_sym, f o e^{+s J_B}: Bild in W_k (Rest 2.6e-15); Frame(+tanh s): Faktor -0.12856367-7.0e-17i, relativer Rest 9.97e-01; Frame(-tanh s): Faktor +1.71424809-3.7e-17i, relativer Rest 2.86e-15   [Erwartung Faktor cosh^k s = 1.71424809 bei Frame(-tanh s)]
+    (a) R -> M, s = 0.3, f o e^{-s J_B}: Bild in W_k (Rest 1.5e-15); Frame(+tanh s): Faktor +1.14227548+6.6e-16i, relativer Rest 2.58e-15; Frame(-tanh s): Faktor +0.51890450-2.4e-16i, relativer Rest 8.91e-01   [Erwartung Faktor cosh^k s = 1.14227548 bei Frame(+tanh s)]
+    (a) R -> M, s = 0.3, f o e^{+s J_B}: Bild in W_k (Rest 1.1e-15); Frame(+tanh s): Faktor +0.51890450+2.6e-16i, relativer Rest 8.91e-01; Frame(-tanh s): Faktor +1.14227548+3.4e-17i, relativer Rest 1.94e-15   [Erwartung Faktor cosh^k s = 1.14227548 bei Frame(-tanh s)]
+    (b) s = 0.3, f o e^{-s J_B}: P(+1): Faktor +2.45960311+1.9e-16i (Erwartung e^(+1*k*s) = 2.45960311; Differenz 1.9e-16), Rest 1.27e-15; P(-1): Faktor +0.40656966-2.3e-17i (Erwartung e^(-1*k*s) = 0.40656966; Differenz 2.8e-16), Rest 3.74e-15
+    (b) s = 0.3, f o e^{+s J_B}: P(+1): Faktor +0.40656966-1.0e-16i (Erwartung e^(-1*k*s) = 0.40656966; Differenz 2.0e-16), Rest 3.95e-15; P(-1): Faktor +2.45960311+4.3e-17i (Erwartung e^(+1*k*s) = 2.45960311; Differenz 4.3e-17), Rest 9.91e-16
+    (b) s = artanh beta_sym, f o e^{-s J_B}: P(+1): Faktor +6.37630486+6.4e-16i (Erwartung e^(+1*k*s) = 6.37630486; Differenz 6.4e-16), Rest 1.79e-15; P(-1): Faktor +0.15683064-4.2e-17i (Erwartung e^(-1*k*s) = 0.15683064; Differenz 5.3e-16), Rest 2.45e-14
+    (b) s = artanh beta_sym, f o e^{+s J_B}: P(+1): Faktor +0.15683064-1.9e-16i (Erwartung e^(-1*k*s) = 0.15683064; Differenz 2.7e-16), Rest 2.43e-14; P(-1): Faktor +6.37630486+1.4e-16i (Erwartung e^(+1*k*s) = 6.37630486; Differenz 1.8e-15), Rest 1.38e-15
+  Hinweis: Restwerte sind relative Normabweichungen im Monomkoeffizientenraum des Turms (komplex), Faktor = <ref,img>/<ref,ref>.
+
+====================================================================================================
+K3: Zaehlsummen  sum_{k>=1} N*g(k,eta) = 1,  eta > 0  (mpmath, 30 Stellen)
+====================================================================================================
+  Fenster [0.549074, 0.549784]
+   #  N Gewicht                    Exponent                          eta           tanh eta eta im Fenster  tanh eta im Fenster
+   1  2 Intensitaet e^{-2 a eta}   a=k                   0.5493061443341                0.5             JA               nein
+   2  2 Intensitaet e^{-2 a eta}   a=k+1                   0.34657359028    0.3333333333333           nein               nein
+   3  2 Intensitaet e^{-2 a eta}   a=sqrt(k(k+2))        0.3731158978656     0.356714145109           nein               nein
+   4  2 Intensitaet e^{-2 a eta}   a=k/2                  1.098612288668                0.8           nein               nein
+   5  2 Intensitaet e^{-2 a eta}   a=(k+1)/2             0.6931471805599                0.6           nein               nein
+   6  2 Intensitaet e^{-2 a eta}   a=sqrt(k(k+2))/2      0.7462317957312    0.6328955125461           nein               nein
+   7  2 Amplitude e^{-a eta}       a=k                    1.098612288668                0.8           nein               nein
+   8  2 Amplitude e^{-a eta}       a=k+1                 0.6931471805599                0.6           nein               nein
+   9  2 Amplitude e^{-a eta}       a=sqrt(k(k+2))        0.7462317957312    0.6328955125461           nein               nein
+  10  2 Amplitude e^{-a eta}       a=k/2                  2.197224577336    0.9756097560976           nein               nein
+  11  2 Amplitude e^{-a eta}       a=(k+1)/2               1.38629436112    0.8823529411765           nein               nein
+  12  2 Amplitude e^{-a eta}       a=sqrt(k(k+2))/2       1.492463591462    0.9037770467691           nein               nein
+  13  1 Intensitaet e^{-2 a eta}   a=k                     0.34657359028    0.3333333333333           nein               nein
+  14  1 Intensitaet e^{-2 a eta}   a=k+1                 0.2406059125298    0.2360679774998           nein               nein
+  15  1 Intensitaet e^{-2 a eta}   a=sqrt(k(k+2))        0.2538183405574    0.2485045883018           nein               nein
+  16  1 Intensitaet e^{-2 a eta}   a=k/2                 0.6931471805599                0.6           nein               nein
+  17  1 Intensitaet e^{-2 a eta}   a=(k+1)/2             0.4812118250596       0.4472135955           nein               nein
+  18  1 Intensitaet e^{-2 a eta}   a=sqrt(k(k+2))/2      0.5076366811148    0.4681017715206           nein               nein
+  19  1 Amplitude e^{-a eta}       a=k                   0.6931471805599                0.6           nein               nein
+  20  1 Amplitude e^{-a eta}       a=k+1                 0.4812118250596       0.4472135955           nein               nein
+  21  1 Amplitude e^{-a eta}       a=sqrt(k(k+2))        0.5076366811148    0.4681017715206           nein               nein
+  22  1 Amplitude e^{-a eta}       a=k/2                   1.38629436112    0.8823529411765           nein               nein
+  23  1 Amplitude e^{-a eta}       a=(k+1)/2             0.9624236501192    0.7453559924999           nein               nein
+  24  1 Amplitude e^{-a eta}       a=sqrt(k(k+2))/2        1.01527336223     0.767934333605           nein               nein
+  Geschlossene Formen:
+   1 N=2 Intensitaet e^{-2 a eta} a=k: geschlossen: q = 1/(N+1) = 1/3, eta = ln(3)/(2*1) = 0.549306144334055
+   2 N=2 Intensitaet e^{-2 a eta} a=k+1: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.5, eta = -ln(q)/(2*1) = 0.346573590279973
+   3 N=2 Intensitaet e^{-2 a eta} a=sqrt(k(k+2)): keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+   4 N=2 Intensitaet e^{-2 a eta} a=k/2: geschlossen: q = 1/(N+1) = 1/3, eta = ln(3)/(2*0.5) = 1.09861228866811
+   5 N=2 Intensitaet e^{-2 a eta} a=(k+1)/2: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.5, eta = -ln(q)/(2*0.5) = 0.693147180559945
+   6 N=2 Intensitaet e^{-2 a eta} a=sqrt(k(k+2))/2: keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+   7 N=2 Amplitude e^{-a eta} a=k: geschlossen: q = 1/(N+1) = 1/3, eta = ln(3)/(1*1) = 1.09861228866811
+   8 N=2 Amplitude e^{-a eta} a=k+1: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.5, eta = -ln(q)/(1*1) = 0.693147180559945
+   9 N=2 Amplitude e^{-a eta} a=sqrt(k(k+2)): keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+  10 N=2 Amplitude e^{-a eta} a=k/2: geschlossen: q = 1/(N+1) = 1/3, eta = ln(3)/(1*0.5) = 2.19722457733622
+  11 N=2 Amplitude e^{-a eta} a=(k+1)/2: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.5, eta = -ln(q)/(1*0.5) = 1.38629436111989
+  12 N=2 Amplitude e^{-a eta} a=sqrt(k(k+2))/2: keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+  13 N=1 Intensitaet e^{-2 a eta} a=k: geschlossen: q = 1/(N+1) = 1/2, eta = ln(2)/(2*1) = 0.346573590279973
+  14 N=1 Intensitaet e^{-2 a eta} a=k+1: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.618033988749895, eta = -ln(q)/(2*1) = 0.240605912529802
+  15 N=1 Intensitaet e^{-2 a eta} a=sqrt(k(k+2)): keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+  16 N=1 Intensitaet e^{-2 a eta} a=k/2: geschlossen: q = 1/(N+1) = 1/2, eta = ln(2)/(2*0.5) = 0.693147180559945
+  17 N=1 Intensitaet e^{-2 a eta} a=(k+1)/2: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.618033988749895, eta = -ln(q)/(2*0.5) = 0.481211825059603
+  18 N=1 Intensitaet e^{-2 a eta} a=sqrt(k(k+2))/2: keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+  19 N=1 Amplitude e^{-a eta} a=k: geschlossen: q = 1/(N+1) = 1/2, eta = ln(2)/(1*1) = 0.693147180559945
+  20 N=1 Amplitude e^{-a eta} a=k+1: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.618033988749895, eta = -ln(q)/(1*1) = 0.481211825059603
+  21 N=1 Amplitude e^{-a eta} a=sqrt(k(k+2)): keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+  22 N=1 Amplitude e^{-a eta} a=k/2: geschlossen: q = 1/(N+1) = 1/2, eta = ln(2)/(1*0.5) = 1.38629436111989
+  23 N=1 Amplitude e^{-a eta} a=(k+1)/2: geschlossen: N q^2 + q - 1 = 0, q = (-1 + sqrt(1+4N))/(2N) = 0.618033988749895, eta = -ln(q)/(1*0.5) = 0.962423650119207
+  24 N=1 Amplitude e^{-a eta} a=sqrt(k(k+2))/2: keine geschlossene Form (numerisch, Summe bis Term < 1e-34)
+
+  Zahl der Kombinationen: 24
+  Treffer mit Lesart beta = eta (Null-Fluss H276): 1: #1 N=2, Intensitaet e^{-2 a eta}, a=k, eta = 0.5493061443
+  Treffer mit Lesart beta = tanh eta (Rapiditaet H275): 0: 
+  Treffer insgesamt (eta oder tanh eta): 1
+  Hauptvariante (N=2, Intensitaet, a=k): eta = 0.549306144334055; e^(-2 eta) = 0.333333333333333 (1/3 = 0.333333333333333); 1/2 ln 3 = 0.549306144334055; tanh eta = 0.5
+  Uebrige Kombinationen im Fenster (ohne Hauptvariante): beta=eta: 0, beta=tanh eta: 0
+
+  1/2 ln 3 = 0.549306144334055; artanh(1/2) = 0.549306144334055; Differenz = 0.0
+  beta_sym (Zaehlsumme) = 0.549405640975; beta_sym - 1/2 ln 3 = 9.949664e-5 (relativ 0.0001811); Fenster-Mitte 0.549429, Halbbreite 0.000355
+
+====================================================================================================
+K5: Kontrolle
+====================================================================================================
+  N=2, Casimir-Flaeche^2 = k(k+2)/3: beta = 0.5494056; |beta - 0.5494056| = 4.10e-08
+  1/2 ln 3 = 0.5493061; artanh(1/2) = 0.5493061; Differenz 0.0
+
+Laufzeit 11.4 s
+Ende k717.
