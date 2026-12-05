@@ -1,0 +1,339 @@
+==============================================================================================================
+H482 (k713)  Multiplett-Enden: ruhende Zustaende unter den Wand-Erzeugern
+==============================================================================================================
+Algebra: u = a I + b J + c K ; u^2 = Matrix([[-a**2 + b**2 + c**2, 0], [0, -a**2 + b**2 + c**2]]) (Soll (-a^2+b^2+c^2) 1)
+N+^2 = [[0, 0], [0, 0]] ; N-^2 = [[0, 0], [0, 0]]
+[I,N+] = [[-2, 2*I], [2*I, 2]]; Faktor gegen N+: 2*I; Rest [I,N+] - (2*I) N+: [[0, 0], [0, 0]]
+[I,N-] = [[-2, -2*I], [-2*I, 2]]; Faktor gegen N-: -2*I; Rest [I,N-] - (-2*I) N-: [[0, 0], [0, 0]]
+  Homomorphie k=1: |[rho u, rho v] - rho([u,v])| = 0 ; |[rho u, rho v] + rho([u,v])| = 8*sqrt(23)
+  Homomorphie k=1: |[rho u, rho v] - rho([u,v])| = 0 ; |[rho u, rho v] + rho([u,v])| = 8*sqrt(7)
+  Homomorphie k=1: |[rho u, rho v] - rho([u,v])| = 0 ; |[rho u, rho v] + rho([u,v])| = 4*sqrt(118)
+  Homomorphie k=2: |[rho u, rho v] - rho([u,v])| = 0 ; |[rho u, rho v] + rho([u,v])| = 4*sqrt(442)
+  Homomorphie k=2: |[rho u, rho v] - rho([u,v])| = 0 ; |[rho u, rho v] + rho([u,v])| = 4*sqrt(122)
+  Homomorphie k=2: |[rho u, rho v] - rho([u,v])| = 0 ; |[rho u, rho v] + rho([u,v])| = 8*sqrt(123)
+
+==============================================================================================================
+K1: Kern von rho_k(u), k = 1..8
+==============================================================================================================
+
+  u = J+I (real, u^2=0); u = [[1, -1], [1, -1]]; u^2 = [[0, 0], [0, 0]]
+    k=1: dim ker = 1; Basis: [-x0 + xe]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+    k=2: dim ker = 1; Basis: [(x0 - xe)**2]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+    k=3: dim ker = 1; Basis: [-(x0 - xe)**3]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+    k=4: dim ker = 1; Basis: [(x0 - xe)**4]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+    k=5: dim ker = 1; Basis: [-(x0 - xe)**5]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+    k=6: dim ker = 1; Basis: [(x0 - xe)**6]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+    k=7: dim ker = 1; Basis: [-(x0 - xe)**7]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+    k=8: dim ker = 1; Basis: [(x0 - xe)**8]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - xe]
+
+  u = J-I (real, u^2=0); u = [[1, 1], [-1, -1]]; u^2 = [[0, 0], [0, 0]]
+    k=1: dim ker = 1; Basis: [x0 + xe]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+    k=2: dim ker = 1; Basis: [(x0 + xe)**2]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+    k=3: dim ker = 1; Basis: [(x0 + xe)**3]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+    k=4: dim ker = 1; Basis: [(x0 + xe)**4]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+    k=5: dim ker = 1; Basis: [(x0 + xe)**5]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+    k=6: dim ker = 1; Basis: [(x0 + xe)**6]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+    k=7: dim ker = 1; Basis: [(x0 + xe)**7]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+    k=8: dim ker = 1; Basis: [(x0 + xe)**8]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + xe]
+
+  u = K+I (real, u^2=0); u = [[0, 0], [2, 0]]; u^2 = [[0, 0], [0, 0]]
+    k=1: dim ker = 1; Basis: [x0]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+    k=2: dim ker = 1; Basis: [x0**2]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+    k=3: dim ker = 1; Basis: [x0**3]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+    k=4: dim ker = 1; Basis: [x0**4]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+    k=5: dim ker = 1; Basis: [x0**5]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+    k=6: dim ker = 1; Basis: [x0**6]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+    k=7: dim ker = 1; Basis: [x0**7]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+    k=8: dim ker = 1; Basis: [x0**8]; k-te Potenz einer Linearform: [True]; Linearform: [x0]
+
+  u = K-I (real, u^2=0); u = [[0, 2], [0, 0]]; u^2 = [[0, 0], [0, 0]]
+    k=1: dim ker = 1; Basis: [xe]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+    k=2: dim ker = 1; Basis: [xe**2]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+    k=3: dim ker = 1; Basis: [xe**3]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+    k=4: dim ker = 1; Basis: [xe**4]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+    k=5: dim ker = 1; Basis: [xe**5]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+    k=6: dim ker = 1; Basis: [xe**6]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+    k=7: dim ker = 1; Basis: [xe**7]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+    k=8: dim ker = 1; Basis: [xe**8]; k-te Potenz einer Linearform: [True]; Linearform: [xe]
+
+  u = J (u^2=+1); u = [[1, 0], [0, -1]]; u^2 = [[1, 0], [0, 1]]
+    k=1: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=2: dim ker = 1; Basis: [x0*xe]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=3: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=4: dim ker = 1; Basis: [x0**2*xe**2]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=5: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=6: dim ker = 1; Basis: [x0**3*xe**3]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=7: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=8: dim ker = 1; Basis: [x0**4*xe**4]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+
+  u = K (u^2=+1); u = [[0, 1], [1, 0]]; u^2 = [[1, 0], [0, 1]]
+    k=1: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=2: dim ker = 1; Basis: [-(x0 - xe)*(x0 + xe)]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=3: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=4: dim ker = 1; Basis: [(x0 - xe)**2*(x0 + xe)**2]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=5: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=6: dim ker = 1; Basis: [-(x0 - xe)**3*(x0 + xe)**3]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=7: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=8: dim ker = 1; Basis: [(x0 - xe)**4*(x0 + xe)**4]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+
+  u = I (u^2=-1); u = [[0, -1], [1, 0]]; u^2 = [[-1, 0], [0, -1]]
+    k=1: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=2: dim ker = 1; Basis: [(x0 - I*xe)*(x0 + I*xe)]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=3: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=4: dim ker = 1; Basis: [(x0 - I*xe)**2*(x0 + I*xe)**2]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=5: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=6: dim ker = 1; Basis: [(x0 - I*xe)**3*(x0 + I*xe)**3]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+    k=7: dim ker = 0; Basis: []; k-te Potenz einer Linearform: []; Linearform: []
+    k=8: dim ker = 1; Basis: [(x0 - I*xe)**4*(x0 + I*xe)**4]; k-te Potenz einer Linearform: [False]; Linearform: [None]
+
+  u = N+ = K+iJ (komplex, u^2=0); u = [[I, 1], [1, -I]]; u^2 = [[0, 0], [0, 0]]
+    k=1: dim ker = 1; Basis: [I*(x0 - I*xe)]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+    k=2: dim ker = 1; Basis: [-(x0 - I*xe)**2]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+    k=3: dim ker = 1; Basis: [-I*(x0 - I*xe)**3]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+    k=4: dim ker = 1; Basis: [(x0 - I*xe)**4]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+    k=5: dim ker = 1; Basis: [I*(x0 - I*xe)**5]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+    k=6: dim ker = 1; Basis: [-(x0 - I*xe)**6]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+    k=7: dim ker = 1; Basis: [-I*(x0 - I*xe)**7]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+    k=8: dim ker = 1; Basis: [(x0 - I*xe)**8]; k-te Potenz einer Linearform: [True]; Linearform: [x0 - I*xe]
+
+  u = N- = K-iJ (komplex, u^2=0); u = [[-I, 1], [1, I]]; u^2 = [[0, 0], [0, 0]]
+    k=1: dim ker = 1; Basis: [-I*(x0 + I*xe)]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+    k=2: dim ker = 1; Basis: [-(x0 + I*xe)**2]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+    k=3: dim ker = 1; Basis: [I*(x0 + I*xe)**3]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+    k=4: dim ker = 1; Basis: [(x0 + I*xe)**4]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+    k=5: dim ker = 1; Basis: [-I*(x0 + I*xe)**5]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+    k=6: dim ker = 1; Basis: [-(x0 + I*xe)**6]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+    k=7: dim ker = 1; Basis: [I*(x0 + I*xe)**7]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+    k=8: dim ker = 1; Basis: [(x0 + I*xe)**8]; k-te Potenz einer Linearform: [True]; Linearform: [x0 + I*xe]
+
+  K1 Tabelle: dim ker (k = 1..8) und Linearform-Potenz (L=ja)
+    J+I          1L 1L 1L 1L 1L 1L 1L 1L
+    J-I          1L 1L 1L 1L 1L 1L 1L 1L
+    K+I          1L 1L 1L 1L 1L 1L 1L 1L
+    K-I          1L 1L 1L 1L 1L 1L 1L 1L
+    J            0- 1- 0- 1- 0- 1- 0- 1-
+    K            0- 1- 0- 1- 0- 1- 0- 1-
+    I            0- 1- 0- 1- 0- 1- 0- 1-
+    N+ = K+iJ    1L 1L 1L 1L 1L 1L 1L 1L
+    N- = K-iJ    1L 1L 1L 1L 1L 1L 1L 1L
+  J+I: Linksnullvektor l^T u = 0 -> [{l0: -l1}] (l0*x0 + l1*xe)
+  J-I: Linksnullvektor l^T u = 0 -> [{l0: l1}] (l0*x0 + l1*xe)
+  K+I: Linksnullvektor l^T u = 0 -> [{l1: 0}] (l0*x0 + l1*xe)
+  K-I: Linksnullvektor l^T u = 0 -> [{l0: 0}] (l0*x0 + l1*xe)
+  N+ = K+iJ: Linksnullvektor l^T u = 0 -> [{l0: I*l1}] (l0*x0 + l1*xe)
+  N- = K-iJ: Linksnullvektor l^T u = 0 -> [{l0: -I*l1}] (l0*x0 + l1*xe)
+
+==============================================================================================================
+K2(a): symbolisch k = 1..6, allgemeines u
+==============================================================================================================
+  k=1: charpoly(lam) = lam**2 - s
+       Differenz zu Prod_m (lam - (k-2m) sqrt(s)): 0  -> identisch; Eigenwerte (k-2m)*sqrt(s), m=0..1
+  k=2: charpoly(lam) = -lam*(-lam**2 + 4*s)
+       Differenz zu Prod_m (lam - (k-2m) sqrt(s)): 0  -> identisch; Eigenwerte (k-2m)*sqrt(s), m=0..2
+  k=3: charpoly(lam) = (-lam**2 + s)*(-lam**2 + 9*s)
+       Differenz zu Prod_m (lam - (k-2m) sqrt(s)): 0  -> identisch; Eigenwerte (k-2m)*sqrt(s), m=0..3
+  k=4: charpoly(lam) = lam*(-lam**2 + 4*s)*(-lam**2 + 16*s)
+       Differenz zu Prod_m (lam - (k-2m) sqrt(s)): 0  -> identisch; Eigenwerte (k-2m)*sqrt(s), m=0..4
+  k=5: charpoly(lam) = -(-lam**2 + s)*(-lam**2 + 9*s)*(-lam**2 + 25*s)
+       Differenz zu Prod_m (lam - (k-2m) sqrt(s)): 0  -> identisch; Eigenwerte (k-2m)*sqrt(s), m=0..5
+  k=6: charpoly(lam) = -lam*(-lam**2 + 4*s)*(-lam**2 + 16*s)*(-lam**2 + 36*s)
+       Differenz zu Prod_m (lam - (k-2m) sqrt(s)): 0  -> identisch; Eigenwerte (k-2m)*sqrt(s), m=0..6
+  K2(a) Eigenwertformel fuer k=1..6 identisch: True
+  dim ker fuer s != 0 (algebraische Vielfachheit von 0 = 1 bei geradem k, 0 bei ungeradem k; Matrix diagonalisierbar bei s != 0 da Eigenwerte (k-2m)sqrt(s) einfach);
+  Exakter Rang/Kern an Beispielen (sympy):
+   s=0: reell r=1: J*cos+K*sin+I, (cos,sin)=(3/5,4/5), +I: u^2 = 0; Linksnullvektor l = [-3, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: reell (3/5,4/5), -I: u^2 = 0; Linksnullvektor l = [1/3, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: reell r=2 (cos,sin)=(5/13,12/13), +I: u^2 = 0; Linksnullvektor l = [-5, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: reell (cos,sin)=(0,1), +I: u^2 = 0; Linksnullvektor l = [1, 0]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: komplex (0,1,i): u^2 = 0; Linksnullvektor l = [-I, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: komplex (0,1,-i): u^2 = 0; Linksnullvektor l = [I, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: komplex (2i,1,i sqrt5): u^2 = 0; Linksnullvektor l = [-sqrt(5)*I - 2*I, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: komplex (5,3,4): u^2 = 0; Linksnullvektor l = [-3, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=0: komplex (1+i,1+i,0): u^2 = 0; Linksnullvektor l = [-1, 1]; (k, Rang, dim ker, l^k in ker): [(1, 1, 1, True), (2, 2, 1, True), (3, 3, 1, True), (4, 4, 1, True), (5, 5, 1, True), (6, 6, 1, True)]
+   s=1: (a,b,c)=(0,1,0): (k, dim ker, erwartet, Kern ist k-te Linearform-Potenz): [(1, 0, 0, []), (2, 1, 1, [False]), (3, 0, 0, []), (4, 1, 1, [False]), (5, 0, 0, []), (6, 1, 1, [False])]
+   s=-1: (1,0,0): (k, dim ker, erwartet, Kern ist k-te Linearform-Potenz): [(1, 0, 0, []), (2, 1, 1, [False]), (3, 0, 0, []), (4, 1, 1, [False]), (5, 0, 0, []), (6, 1, 1, [False])]
+   s=5: (0,2,1): (k, dim ker, erwartet, Kern ist k-te Linearform-Potenz): [(1, 0, 0, []), (2, 1, 1, [False]), (3, 0, 0, []), (4, 1, 1, [False]), (5, 0, 0, []), (6, 1, 1, [False])]
+   s=1: (1,1,1): (k, dim ker, erwartet, Kern ist k-te Linearform-Potenz): [(1, 0, 0, []), (2, 1, 1, [False]), (3, 0, 0, []), (4, 1, 1, [False]), (5, 0, 0, []), (6, 1, 1, [False])]
+   s=12: (1,2,3): (k, dim ker, erwartet, Kern ist k-te Linearform-Potenz): [(1, 0, 0, []), (2, 1, 1, [False]), (3, 0, 0, []), (4, 1, 1, [False]), (5, 0, 0, []), (6, 1, 1, [False])]
+   s=-4: (2,1,i): (k, dim ker, erwartet, Kern ist k-te Linearform-Potenz): [(1, 0, 0, []), (2, 1, 1, [False]), (3, 0, 0, []), (4, 1, 1, [False]), (5, 0, 0, []), (6, 1, 1, [False])]
+  K2(a) Ausnahmen in den exakten Beispielen: 0
+
+--------------------------------------------------------------------------------------------------------------
+K2(b): 200 Zufallsproben je k = 1..8 (100 mit u^2 != 0, 100 mit u^2 = 0), SVD-Toleranz 1e-9
+--------------------------------------------------------------------------------------------------------------
+   k | s!=0: dim ker (Haeufigkeit)      | s=0: dim ker (Haeufigkeit)       | Ausn. s!=0 | Ausn. s=0 | min Res(Potenz) bei s!=0 gerade k | max Res s=0
+   1 | {0: 100}                         | {1: 100}                         |           0 |         0 |                                 - | 0.0e+00
+   2 | {1: 100}                         | {1: 100}                         |           0 |         0 |                         6.714e-02 | 5.3e-16
+   3 | {0: 100}                         | {1: 100}                         |           0 |         0 |                                 - | 9.5e-16
+   4 | {1: 100}                         | {1: 100}                         |           0 |         0 |                         7.048e-02 | 2.1e-15
+   5 | {0: 100}                         | {1: 100}                         |           0 |         0 |                                 - | 1.5e-15
+   6 | {1: 100}                         | {1: 100}                         |           0 |         0 |                         7.328e-02 | 3.9e-15
+   7 | {0: 100}                         | {1: 100}                         |           0 |         0 |                                 - | 5.6e-15
+   8 | {1: 100}                         | {1: 100}                         |           0 |         0 |                         1.022e-01 | 7.5e-15
+  K2(b) Ausnahmen gesamt: 0
+
+--------------------------------------------------------------------------------------------------------------
+K2(c): Laplace (d0^2+de^2) und Wellenoperator (d0^2-de^2) der ruhenden Zustaende aus K1
+--------------------------------------------------------------------------------------------------------------
+  J+I          (k, Laplace=0, Wellen=0): [(1, True, True), (2, False, True), (3, False, True), (4, False, True), (5, False, True), (6, False, True), (7, False, True), (8, False, True)]
+      harmonisch fuer k in [1]; Wellenoperator null fuer k in [1, 2, 3, 4, 5, 6, 7, 8]
+  J-I          (k, Laplace=0, Wellen=0): [(1, True, True), (2, False, True), (3, False, True), (4, False, True), (5, False, True), (6, False, True), (7, False, True), (8, False, True)]
+      harmonisch fuer k in [1]; Wellenoperator null fuer k in [1, 2, 3, 4, 5, 6, 7, 8]
+  K+I          (k, Laplace=0, Wellen=0): [(1, True, True), (2, False, False), (3, False, False), (4, False, False), (5, False, False), (6, False, False), (7, False, False), (8, False, False)]
+      harmonisch fuer k in [1]; Wellenoperator null fuer k in [1]
+  K-I          (k, Laplace=0, Wellen=0): [(1, True, True), (2, False, False), (3, False, False), (4, False, False), (5, False, False), (6, False, False), (7, False, False), (8, False, False)]
+      harmonisch fuer k in [1]; Wellenoperator null fuer k in [1]
+  J            (k, Laplace=0, Wellen=0): [(2, True, True), (4, False, False), (6, False, False), (8, False, False)]
+      harmonisch fuer k in [2]; Wellenoperator null fuer k in [2]
+  K            (k, Laplace=0, Wellen=0): [(2, True, False), (4, False, False), (6, False, False), (8, False, False)]
+      harmonisch fuer k in [2]; Wellenoperator null fuer k in []
+  I            (k, Laplace=0, Wellen=0): [(2, False, True), (4, False, False), (6, False, False), (8, False, False)]
+      harmonisch fuer k in []; Wellenoperator null fuer k in [2]
+  N+ = K+iJ    (k, Laplace=0, Wellen=0): [(1, True, True), (2, True, False), (3, True, False), (4, True, False), (5, True, False), (6, True, False), (7, True, False), (8, True, False)]
+      harmonisch fuer k in [1, 2, 3, 4, 5, 6, 7, 8]; Wellenoperator null fuer k in [1]
+  N- = K-iJ    (k, Laplace=0, Wellen=0): [(1, True, True), (2, True, False), (3, True, False), (4, True, False), (5, True, False), (6, True, False), (7, True, False), (8, True, False)]
+      harmonisch fuer k in [1, 2, 3, 4, 5, 6, 7, 8]; Wellenoperator null fuer k in [1]
+
+==============================================================================================================
+K3: Anteil ohne Richtungen R: S_k -> Poly(x0, x_{n/2}) vom Grad k
+==============================================================================================================
+
+  n=4, k=1: dim S_k = 2 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 2; dim z = 0; Rang R|S_k = 2 (Soll k+1 = 2); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 3.5e-16; max |q_K - 3(b-a)/2| = 2.2e-16
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  1     1.50000     1.500     2.2e-16          3.5e-16
+      1  0    -1.50000    -1.500     3.5e-16          2.2e-16
+
+  n=4, k=2: dim S_k = 3 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 3; dim z = 0; Rang R|S_k = 3 (Soll k+1 = 3); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 2.0e-15; max |q_K - 3(b-a)/2| = 3.0e-31
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  2     3.00000     3.000     4.4e-16          1.6e-15
+      1  1     0.00000     0.000     5.8e-16          1.4e-15
+      2  0    -3.00000    -3.000     1.2e-15          2.0e-15
+
+  n=4, k=3: dim S_k = 4 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 4; dim z = 0; Rang R|S_k = 4 (Soll k+1 = 4); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 7.0e-15; max |q_K - 3(b-a)/2| = 8.9e-16
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  3     4.50000     4.500     2.3e-15          6.8e-15
+      1  2     1.50000     1.500     1.6e-15          1.8e-15
+      2  1    -1.50000    -1.500     2.4e-15          2.3e-15
+      3  0    -4.50000    -4.500     3.1e-15          7.0e-15
+
+  n=4, k=4: dim S_k = 5 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 5; dim z = 0; Rang R|S_k = 5 (Soll k+1 = 5); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 1.3e-14; max |q_K - 3(b-a)/2| = 8.9e-16
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  4     6.00000     6.000     9.5e-15          1.1e-14
+      1  3     3.00000     3.000     2.1e-15          3.9e-15
+      2  2    -0.00000     0.000     2.7e-15          2.8e-15
+      3  1    -3.00000    -3.000     1.8e-15          5.8e-15
+      4  0    -6.00000    -6.000     1.3e-14          1.2e-14
+
+  n=4, k=5: dim S_k = 6 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 6; dim z = 0; Rang R|S_k = 6 (Soll k+1 = 6); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 2.3e-14; max |q_K - 3(b-a)/2| = 8.9e-16
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  5     7.50000     7.500     4.6e-15          2.3e-14
+      1  4     4.50000     4.500     3.0e-15          2.2e-14
+      2  3     1.50000     1.500     2.4e-15          6.9e-15
+      3  2    -1.50000    -1.500     2.6e-15          4.5e-15
+      4  1    -4.50000    -4.500     3.3e-15          4.2e-15
+      5  0    -7.50000    -7.500     7.3e-15          2.2e-14
+
+  n=8, k=1: dim S_k = 2 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 2; dim z = 3; Rang R|S_k = 2 (Soll k+1 = 2); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 3.5e-16; max |q_K - 3(b-a)/2| = 2.2e-16
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  1     1.50000     1.500     2.2e-16          3.5e-16
+      1  0    -1.50000    -1.500     3.5e-16          2.2e-16
+
+  n=8, k=2: dim S_k = 3 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 11; dim z = 3; Rang R|S_k = 3 (Soll k+1 = 3); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 3.0e-15; max |q_K - 3(b-a)/2| = 4.4e-16
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  2     3.00000     3.000     7.7e-16          3.0e-15
+      1  1    -0.00000     0.000     7.1e-16          1.8e-15
+      2  0    -3.00000    -3.000     1.3e-15          2.4e-15
+
+  n=8, k=3: dim S_k = 4 (k712: n=4 -> k+1; n=8 -> k+1); dim F_k = 20; dim z = 3; Rang R|S_k = 4 (Soll k+1 = 4); injektiv: True; surjektiv: True
+     Rest |R L_K - rho R| auf S_k = 0.0e+00; max Rest Urbild/Eigenvektor = 9.4e-15; max |q_K - 3(b-a)/2| = 8.9e-16
+      a  b  q_K (num.)  3(b-a)/2  Rest R P_h Rest L_K-Eigenw.
+      0  3     4.50000     4.500     5.8e-15          9.4e-15
+      1  2     1.50000     1.500     1.1e-15          5.3e-15
+      2  1    -1.50000    -1.500     1.5e-15          7.2e-15
+      3  0    -4.50000    -4.500     2.0e-15          7.2e-15
+
+  K3 formal (Bijektion, Vertauschung mit Drehung, Ladungen 3(b-a)/2, Reste < 1e-9) fuer alle gerechneten (n,k): erfuellt
+  Tabelle (n,k): dim S_k / Rang R / Rest comm / max Rest / max q-Fehler
+    (4, 1): 2 / 2 / 0.0e+00 / 3.5e-16 / 2.2e-16
+    (4, 2): 3 / 3 / 0.0e+00 / 2.0e-15 / 3.0e-31
+    (4, 3): 4 / 4 / 0.0e+00 / 7.0e-15 / 8.9e-16
+    (4, 4): 5 / 5 / 0.0e+00 / 1.3e-14 / 8.9e-16
+    (4, 5): 6 / 6 / 0.0e+00 / 2.3e-14 / 8.9e-16
+    (8, 1): 2 / 2 / 0.0e+00 / 3.5e-16 / 2.2e-16
+    (8, 2): 3 / 3 / 0.0e+00 / 3.0e-15 / 4.4e-16
+    (8, 3): 4 / 4 / 0.0e+00 / 9.4e-15 / 8.9e-16
+
+==============================================================================================================
+K4: S6 mit J_B auf der Leiter q_K = 3m, m = -j..j (j = k/2)
+==============================================================================================================
+   k | Stufen q_K | #(q>0) | #Partner(-q) | #Stufe 0 | N_A (ohne 0) | N_B (mit 0) | 2? A | 2? B
+   1 | [-1.5, 1.5]                          |      1 |            1 |        0 |            2 |           2 | True  | True
+   2 | [-3.0, 0.0, 3.0]                     |      1 |            1 |        1 |            2 |           3 | True  | False
+   3 | [-4.5, -1.5, 1.5, 4.5]               |      2 |            2 |        0 |            4 |           4 | False | False
+   4 | [-6.0, -3.0, 0.0, 3.0, 6.0]          |      2 |            2 |        1 |            4 |           5 | False | False
+   5 | [-7.5, -4.5, -1.5, 1.5, 4.5, 7.5]    |      3 |            3 |        0 |            6 |           6 | False | False
+   6 | [-9.0, -6.0, -3.0, 0.0, 3.0, 6.0, 9.0] |      3 |            3 |        1 |            6 |           7 | False | False
+   7 | (...)                                |      4 |            4 |        0 |            8 |           8 | False | False
+   8 | (...)                                |      4 |            4 |        1 |            8 |           9 | False | False
+   9 | (...)                                |      5 |            5 |        0 |           10 |          10 | False | False
+  10 | (...)                                |      5 |            5 |        1 |           10 |          11 | False | False
+  11 | (...)                                |      6 |            6 |        0 |           12 |          12 | False | False
+  12 | (...)                                |      6 |            6 |        1 |           12 |          13 | False | False
+  N_A(k) = k+1 fuer ungerades k, k fuer gerades k: True; N_B(k) = k+1: True
+  Zahl gleich 2 fuer alle k=1..400: N_A: False, N_B: False  (nur k=1 liefert 2: N_A(1) = 2, N_A(2) = 2)
+  Zaehlung                                 |              x      gamma_L         beta | Fenster
+  N_A (ohne Stufe 0)                       |   0.2404065244    2.0564520    0.5879171 | nein
+  N_B (mit Stufe 0) = k+1                  |   0.2250783130    2.1515010    0.6044682 | nein
+  N = 2 (Kontrolle K6)                     |   0.2745803397    1.8646998    0.5494056 | ja
+  N = k+1 (Kontrolle K6)                   |   0.2250783130    2.1515010    0.6044682 | nein
+
+==============================================================================================================
+K5(a): Frames, Vorzeichen u^2 nach H296 (Text aus Vorab_H482), ruhende Zustaende nach K2
+==============================================================================================================
+  Frame | u^2   | k ungerade: dim ker | k gerade: dim ker | Kern = k-te Potenz einer Linearform (Ende)?
+  R   | >0    |                   0 |                 1 | nein (K2: keine Linearform-Potenz)
+  M   | >0    |                   0 |                 1 | nein
+  P   | =0    |                   1 |                 1 | ja (genau l^k, ein Ende je Erzeuger)
+  T   | <0    |                   0 |                 1 | nein
+  (Dimensionen aus K1/K2: u=J,K [u^2=+1], u=I [u^2=-1]: dim 0/1 bei k ungerade/gerade; nilpotente u: dim 1 mit l^k)
+
+--------------------------------------------------------------------------------------------------------------
+K5(b): Abkopplung N_beta(j) = sum_m (1-beta^2)^(p (j-|m|)), j=k/2; F_p(beta) = beta der Zaehlung
+--------------------------------------------------------------------------------------------------------------
+        beta |    F_1(beta) |    F_2(beta)
+   0.0000000 |    0.6044682 |    0.6044682
+   0.1000000 |    0.6040317 |    0.6035978
+   0.2000000 |    0.6027111 |    0.6009961
+   0.3000000 |    0.6004725 |    0.5967001
+   0.4000000 |    0.5972566 |    0.5907996
+   0.5000000 |    0.5929752 |    0.5834845
+   0.6000000 |    0.5875050 |    0.5751171
+   0.7000000 |    0.5806785 |    0.5663276
+   0.8000000 |    0.5722707 |    0.5581130
+   0.9000000 |    0.5619810 |    0.5518890
+   0.9500000 |    0.5560093 |    0.5500640
+   0.9900000 |    0.5507803 |    0.5494331
+   1.0000000 |    0.5494056 |    0.5494056
+   0.5494056 |    0.5904305 |    0.5794503
+  Kontrolle: F_p(0) = 0.6044682 -> p=1: 0.6044682, p=2: 0.6044682; F_p(1) = 0.5494056 -> p=1: 0.5494056, p=2: 0.5494056
+  p=1: f(0) = +0.604468, f(1) = -0.450594; Fixpunkt beta* = 0.588216397401; F_p(beta*) = 0.5882163974; im Fenster (0.549074, 0.549784): nein
+  p=2: f(0) = +0.604468, f(1) = -0.450594; Fixpunkt beta* = 0.577098629273; F_p(beta*) = 0.577098629273; im Fenster (0.549074, 0.549784): nein
+  p=1: F_p monoton fallend auf dem Gitter: True
+  p=2: F_p monoton fallend auf dem Gitter: True
+  K5 formal: (b) Fixpunkt im Fenster: nicht erfuellt; (a) Bestand ordnet M nilpotenten Erzeuger zu: nicht erfuellt (u^2 > 0 fuer M nach Vorab/H296)
+
+==============================================================================================================
+K6: Kontrollen
+==============================================================================================================
+  N = 2: beta = 0.5494056; |beta - 0.5494056| = 4.10e-08; < 1e-6: True
+  N = k+1 = 2j+1: beta = 0.6044682; |beta - 0.6044682| = 2.57e-08; < 1e-6: True
+
+Laufzeit 63.9 s
+Ende k713.
