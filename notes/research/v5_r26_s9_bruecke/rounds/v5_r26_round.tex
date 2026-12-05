@@ -1,0 +1,149 @@
+\clearpage
+% ============================================================================
+\section*{v5-r26 Source-Only: S9 After the Strike of B2, the One-Field Row H176, and Corrections to H458 and the Register Quadrant (H468, H469)}
+\addcontentsline{toc}{section}{v5-r26 Source-Only: S9 After the Strike of B2, the One-Field Row H176, and Corrections to H458 and the Register Quadrant (H468, H469)}
+\label{sec:v5-r26-s9-bridge}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r25 (Section~\ref{sec:v5-r25-b4-orientation}) had left the seed list at \(6\) numbers, \(1\) bit and \(9\) settings, with B4 the choice of a relative \(S_3\) element and the strike of B2 (H449, Section~\ref{sec:v5-r21-b2-order}) resting on it.  On 5 December 2026 two further tests followed, each with an advance note committed before the computation (H468 \texttt{671de28a}, H469 \texttt{b6be2689}; merged in the pull requests \#739 \texttt{f2366d39}, \#740 \texttt{6ae50eab}).  H468 asks whether S9 (setting S1 of H125: \(J_{\rm CKM}>0\Leftrightarrow\sin\delta_{\rm PMNS}<0\)) is a double count to B4 since B2 has been struck.  H469 asks whether the sign of \(\sin\delta_{CP}\) in the one-field row H176 of the register follows without S9 from the stock.  H468 holds partly, H469 is refuted.  On the basis of both results the author decided on 5 December 2026 (card ``Yes, strike S9 with a note''; merged in the pull request \#741 \texttt{d3201461}) to strike S9 from the seed list.  The layer records the two tests, the decision and two corrections to earlier statements (H458 and the quadrant in the register of v5.10.0).
+All results are recorded as they stand.  The layer contains no computation of its own: it records the two tests with verdicts, reservations and status, the decision of the author and the corrections.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r26 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed; the register of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) is not touched either: no row moves, no value moves.  The wrong quadrant in one of its rows is corrected here in this layer, not in the register.
+
+The notation of the earlier layers is used; the layer introduces no new input.  Write \(\delta_{CP}\) for the phase of the lepton mixing, \(Z01\) for the configuration of the register (\(t=0\), order \(g\), \(s_b=+1\), \(a=-30^\circ-x/2\)), \((s,\mathrm{sign}\,\delta_e)\) for the S8 reading of the chain, ``chain convention'' (K) for the convention with the S8 values \((-1,-1)\) (Z01: \(\sin\delta_{CP}<0\), \(\delta_{CP}=258.49^\circ\), with respect to the time unit) and ``convention F'' for the one of k688 without the S8 values (Z01: \(\sin\delta_{CP}>0\), \(\delta_{CP}=101.51^\circ\)); K and F are exactly mirrored (\(\delta+\delta'=360^\circ\)).
+
+\subsection*{v5-r26 strand: S9 and the one-field row (H468, H469)}
+\label{subsec:v5-r26-strand}
+
+\paragraph{Theoremlet v5-r26.1 (H468, k698 in Python importing k659, k658, k525, k684 as in k661, k679, k688, k698b in Wolfram, \(30\) digits at \(60\) digits of working precision; advance note \texttt{671de28a}; scripts \texttt{k698\_\allowbreak s9\_\allowbreak h468.py}, \texttt{k698b\_\allowbreak gegenprobe.wl}).  Holds partly.}
+Is S9 (setting S1 of H125) a double count to B4 since the strike of B2?  K1, K3 and K4 are met, K2 is met for the decisive row and with a reservation for the row H176.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Count of the places (K1, all five search patterns over the register of v5.10.0, the seed list, the layer file, the notes and scripts H446--H467): S9 appears in the scope of the list (leptons, boson masses, \(\Omega_m\)) only at the register rows on the sign of \(\delta_{CP}\) (value rows ``\(\pm77.7^\circ\)'' and ``full model, with H125''; the status row ``sign of \(\sin\delta_{CP}\), bit B2'' dates from before the strike), in the origin (H326) and the backward reading (H325), and as a label in H458.  No script of the chain k657c to k688 uses S9, H125 or \(J_{\rm CKM}\) as an input.
+\item[(B)] Z01 without S9 (K2): configuration \(t=0\), order \(g\), \(a=-31.133807^\circ\), \(s_b=+1\), \((s,\mathrm{sign}\,\delta_e)=(-1,-1)\) from S6 and S8.  \(\sin^2\theta_{12}/\theta_{13}/\theta_{23}=0.3040456/0.0217967/0.4944876\); \(\sin\delta_{CP}=-0.9798876742506664\) (Python), \(-0.979887674250668440267\ldots\) (Wolfram), remainder \(2.1\cdot10^{-15}\); \(\delta_{CP}=258.4894^\circ\); \(J_{\rm PMNS}=-3.2546\cdot10^{-2}\).  This is the number of the row ``full model, with H125 \(\approx258.5^\circ\)'': the sign comes from the S8 reading of the chain, not from S9.  The partner (\(s_b=-1\)) has the same three angles (remainder \(10^{-49}\)) and \(\sin\delta_{CP}=+0.97989\); it is not reached under S6, S8 and H263 (H449).
+\item[(C)] Role (K3): the derivation after H449 uses S9 nowhere; S9 has no second role.  S11 with \(G=1\) fixes \(|\sin\delta_{CP}|\) and not the sign (H413, H414); S4 is separate (H446); the sign depends on the matrix convention \(V=U_e^\dagger U_\nu\) and on the time unit (\((c,\delta)\mapsto(-c,-\delta)\) exact symmetry, H419, H426), which already stand at S6 and S8.
+\item[(D)] The row ``\(\delta_{CP}\) \(\pm77.7^\circ\) (H176), \(\sin\delta<0\) (H125), together \(\approx282^\circ\)'' (one-field form, \(x=0.04478\)): with \((s,\mathrm{sign}\,\delta_e)=(-1,-1)\) applied, \(|\sin\delta|=0.97708\), \(\sin\delta<0\), \(\delta=257.71^\circ\).  The sign then comes without S9, but only by applying the S8 reading to a form that is not part of the chain; the printed number \(\approx282^\circ\) is \(360^\circ-77.7^\circ\) (arcsine quadrant with \(\cos\delta>0\)), the model value is \(257.71^\circ\) (\(\cos\delta<0\)).
+\item[(E)] K4 (not blind, does not count): with S9 as a bridge statement \(\sin\delta_{\rm PMNS}<0\) gives \(J_{\rm CKM}>0\); measured \((3.08^{+0.15}_{-0.13})\cdot10^{-5}>0\), the sign agrees.  S9 gives only the sign, no size.
+\end{enumerate}
+Verdict: holds partly (K1, K3, K4 met; K2 met for ``full model'', for the row H176 only with the transfer of the S8 reading, a named reading of the stock; the proposal of the advance rule ``holds'' is not adopted because the rule demands K2 for every row of (A)).  Proposal: strike S9 with a note (\(6\) numbers, \(1\) bit, \(8\) settings); decision with the author (taken, see below).  \emph{Derived:} \(\sin\delta_{CP}=-0.97989\) and \(\delta_{CP}=258.49^\circ\) of the basis from S6, S8, B4, check equation and rule C1 without S9; equal angles of the partner and its unreachability; no second role of S9.  \emph{Set (stock):} \((s,\mathrm{sign}\,\delta_e)=(-1,-1)\) as the S8 reading of the chain (applied, not rederived here); S6 (\(c>0\)); matrix convention \(V=U_e^\dagger U_\nu\); B4 (\(t=0\)).  \emph{After the fact / not blind:} H125 and H325 knew the sign and \(J_{\rm CKM}\) is measured; the agreement of the chain with the register number \(258.5^\circ\) was not tested against an independent prediction (reproduction, no new test); the convention finding on the label in H458 and the quadrant \(\approx282^\circ\).  \emph{Backward determined:} nothing.  Limits: (N) triples only; the cross-check repeats the numbers of the configuration, not the derivation of \((-1,-1)\) from the chain.  Seed list: S9 can be lowered (see the decision below).
+
+\paragraph{Theoremlet v5-r26.2 (H469, k699 in Python importing \texttt{k525\_\allowbreak modell} and S8 from k658, k659 as in k698, k699b in Wolfram, exact; advance note \texttt{b6be2689}; scripts \texttt{k699\_\allowbreak h176\_\allowbreak h469.py}, \texttt{k699b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Does the sign of \(\sin\delta_{CP}\) in the one-field row H176 follow from the stock without S9?  K1 is violated, K2 is violated, K3 holds only conditionally.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Direction against the plane of the full model (K1, Frobenius scalar product on \(G_{\rm anti}\), \(E_1\), \(E_2\) orthonormal plane of H261, \(u=(K_1+K_2)/\sqrt2\)): the coordinates of \(u\) in \((E_1,E_2)\) are \((1,-\sqrt{2/3})\); the part outside the plane is \(|{\rm res}|^2/|u|^2=1/6\) (angle to the plane \(24.09^\circ\), purely the cyclic direction \(n=i(A_{01}+A_{02}+A_{12})\)); the direction of the projection is \(a_{176}=-\arctan\sqrt{2/3}=-39.23^\circ\), independent of \(x\); Z01 has \(a=-30^\circ-\varphi/2=-31.13^\circ\); the difference is \(-8.10^\circ\) at \(\varphi\) and \(-9.23^\circ\) in the limit \(\varphi\to0\).  The smallest remainder of the unit directions to the six positions (three copies \(\times\ \pm\), Z01) is \(0.43870502774\) (Wolfram exact; K1 demands \(<10^{-12}\)); Z11 (\(a=-30^\circ+\varphi/2\)) lies at \(0.4517\).  The one-field form is not a position of the full model, not even in the leading order of the direction.
+\item[(B)] PMNS comparison: the part outside the plane does not change the PMNS quantities (remainder \(8\cdot10^{-16}\), the mass fit absorbs it); the one-field form is physically the position \((a=-39.23^\circ,\kappa_p)\) of the plane.  Against Z01 at the same \(x\) the deviation is of first order in \(x\) (\(\max|\Delta U|=9.1\cdot10^{-3},\ 4.6\cdot10^{-3},\ 2.3\cdot10^{-3}\) at \(x,\,x/2,\,x/4\)); \(x_{H176}=0.04478\) lies \(5.7\sigma\) beside \(\varphi=0.039577\), no identification \(x=\varphi\) holds; there is no map \(x\mapsto\kappa\) that equalizes the strengths.
+\item[(C)] Sign (K2): \((s,\mathrm{sign}\,\delta_e)=(-1,-1)\) is exactly the complex conjugate of \((+1,+1)\) (same \(|U|\), \(\sin\delta\to-\sin\delta\)), for the one-field form as for Z01; the product \(s\cdot\mathrm{sign}\,\delta_e=+1\) comes from the angle fit (choice \(\kappa=+\tan x\) among \(16\) cases in k373), the absolute value, that is \(\sin\delta<0\), only from the S8 reading of the chain, which has no field configuration for the one-field form (direction outside the plane).  The transfer of the S8 reading to the one-field form must be set anew, not derived.  Conditional on it: \(\sin\delta=-0.97708\), \(\delta=257.709^\circ\), \(\cos\delta=-0.2129\); the register number \(\approx282^\circ\) is the quadrant \(\cos\delta>0\).
+\item[(D)] Opposite sign: the mirror \(R\) (\(0\leftrightarrow2\)) gives \(RK_1R=-K_1\), \(RK_2R=+K_2\) (Wolfram exact); the B2 partner of \(+\tan x\cdot u\) has \(s_b=-1\), the same angles (\(2\cdot10^{-16}\)) and \(\sin\delta\to-\sin\delta\).  \(\tan x\to-\tan x\) at fixed \(\mathrm{sign}\,\delta_e\) or \(x\to-x\) give other angles (\(\sin^2\theta_{12}=0.344\) or \(0.351\)): another branch, no partner.
+\item[(E)] K4 (control, does not count): the deviation H176 against Z01 has the size of the deviation H176 against the register row ``full model'' (up to \(9\cdot10^{-3}\) in \(|U|\), \(2\)--\(3\cdot10^{-3}\) in the squared sines), but of first order in \(x\), not of higher order.
+\end{enumerate}
+Verdict: refuted (K1 and K2 violated; the proposal of the advance rule is adopted).  Consequence: the one-field row H176 is no position of the full model but a later chosen fit candidate (k373); its sign of \(\sin\delta_{CP}\) is open without S9 and without the transfer of the S8 reading.  The row ``full model'' carries the sign without S9 (H468).  \emph{Derived:} map and remainder of the directions; the conjugation relation; the mirror relations of the B2 partner; independence of the PMNS quantities from the part outside the plane (numerically \(10^{-15}\), not proved).  \emph{Set / fitted:} direction \((K_1+K_2)/\sqrt2\), strength \(\tan x\), \(x=0.04478\) (H176, k373, chosen afterwards among \(16\) cases); the S8 reading \((-1,-1)\) of the chain (transferred here).  \emph{After the fact:} \(a_{176}\neq\) Z01 and the part \(1/6\); the plane equivalence \(a=-39.23^\circ\), \(\kappa_p=0.0578\) (numerical only); the quadrant of \(\approx282^\circ\).  \emph{Not blind:} H261 arose from the one-field form, so the map was expected and does not hold.  Limits: the cross-check repeats only the direction geometry (K1) and the mirror relations, not the PMNS numbers; the derivation of \((-1,-1)\) from the chain is taken over.  Seed list unchanged by the test itself.
+
+\paragraph{Decision of the author of 5 December 2026 (card ``Yes, strike S9 with a note'').}
+S9 is struck from the seed list: \(6\) numbers, \(1\) bit, \(8\) settings.  The entry fell because it is, in the scope of the list, a double count to B4: the sign of \(\sin\delta_{CP}\) follows from S6, S8 and B4 without S9 (H468).  S9 is kept as a bridge statement to the quark side (\(J_{\rm CKM}>0\), measured \(>0\), not blind), not as a setting of the lepton part.  Note: the one-field row H176 has, as a detached fit candidate (k373), no fixed sign of \(\sin\delta_{CP}\) without S9 (H469).  The register of v5.10.0 stays as published (hash frozen); its rows ``with H125'' remain as text, their printed numbers agree with the chain.  The seed list itself (\texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}) already stands in this state and is not changed by this layer.
+
+\subsection*{v5-r26 corrections}
+\label{subsec:v5-r26-corrections}
+
+\paragraph{Correction to H458 (v5-r24.4; from H468, observation 1).}
+H458 labels the configuration (\(t=2\), \(\varepsilon=-1\), \(s_b=-1\)) with the ``mirrored \(\delta_{CP}=258.49^\circ\) (the branch \(\sin\delta<0\) of H125)''.  That label holds only in convention F of k688, where Z01 is \(101.51^\circ\).  In the chain convention (K, S8 values \((-1,-1)\); k676, k679) the same configuration is the \emph{partner} with \(\sin\delta=+0.97989\) (k676 output: ``\(s_b=-1\): partner (\(\sin\delta_{CP}=+0.97989\))'').  The statement of H458 that the rescue of \(t=2\) delivers the branch \(\sin\delta<0\) is therefore convention dependent and reads \(\sin\delta>0\) in the sense of the chain.  This is no S9 input and changes no verdict of H458 (the exclusion of \(t=2\) rests on the data and the orbit, not on the label); it exchanges one mirror between two conventions.  H458 is not rewritten (append-only); this paragraph is the correction.
+
+\paragraph{Correction to the quadrant in the register of v5.10.0 (from H468 and H469).}
+The row ``\(\delta_{CP}\) \(\pm77.7^\circ\) (H176), \(\sin\delta<0\) (H125), together \(\approx282^\circ\)'' prints \(360^\circ-77.7^\circ\), the arcsine quadrant with \(\cos\delta>0\).  The model value of the one-field form is \(257.71^\circ\) (\(\cos\delta<0\)).  The printed number \(\approx282^\circ\) is therefore no model number, with and without S9.  The row ``full model'' (\(258.5^\circ\)) is not affected.  The register is frozen and is not changed; the correction stands here.  In addition the status row ``sign of \(\sin\delta_{CP}\) (B2; rows full-delta, H125)'' of the register (``not fixed; bit B2'') is outdated since the strike of B2 (H449) and of S9 (this layer); also left unchanged in the register.
+
+\subsection*{v5-r26 balance of the strand H468--H469}
+\label{subsec:v5-r26-balance}
+
+H468 (holds partly) and H469 (refuted) end at the following balance, drawn without a recommendation for the strand.
+\begin{enumerate}[leftmargin=2em]
+\item[(1)] \emph{S9 is a double count to B4 in the scope of the list.}  The sign of \(\sin\delta_{CP}\) of the full model follows from S6, S8 and B4 with the check equation and rule C1 (H449); the register number \(258.5^\circ\) is reproduced without S9 (remainder \(2\cdot10^{-15}\)).  S9 has no second role.
+\item[(2)] \emph{The one-field row is not a position of the full model.}  \(1/6\) of the direction lies outside the plane, the projection stands \(-9.23^\circ\) from Z01, the deviation is of first order in \(x\) (H469).  Its sign is open without a transferred S8 reading.
+\item[(3)] \emph{Seed list.}  Lowered by the decision of the author: S9 struck, \(6\) numbers, \(1\) bit, \(8\) settings.  The entry falls because it is derived from the others (H468, verdict ``holds partly'' with the decision of the author), not by renaming.  B4 stays a genuine setting; the strike of B2 stands.
+\item[(4)] \emph{Corrections.}  The label of H458 is convention dependent (K against F); the quadrant \(\approx282^\circ\) of the register is \(257.71^\circ\) in the model.  Register unchanged.
+\item[(5)] \emph{Bridge statement.}  \(J_{\rm CKM}>0\Leftrightarrow\sin\delta_{\rm PMNS}<0\) is kept as a statement of the quark side (measured \(>0\), not blind), no input of the lepton part.
+\end{enumerate}
+
+\subsection*{v5-r26 results at a glance}
+\label{subsec:v5-r26-results}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\toprule
+test & verdict & result & set / reservation\\
+\midrule
+\endfirsthead
+\toprule
+test & verdict & result & set / reservation\\
+\midrule
+\endhead
+H468 & holds partly & \(\sin\delta_{CP}=-0.97989\), \(258.49^\circ\) from S6, S8, B4 without S9 (\(2\cdot10^{-15}\)); no second role of S9 & S8 reading \((-1,-1)\) taken over; row H176 only with the transfer; not blind (\(J_{\rm CKM}\) measured)\\
+H469 & refuted & one-field form: \(1/6\) outside the plane, \(a=-39.23^\circ\), remainder \(0.4387\); sign only with the transferred S8 reading; row is a detached fit candidate (k373) & direction, strength, \(x\) fitted; transfer set anew; quadrant \(\approx282^\circ\) wrong (\(257.71^\circ\))\\
+decision & S9 struck & seed list \(6\) numbers, \(1\) bit, \(8\) settings & S9 as a bridge statement to the quark side\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r26 frames}
+\label{subsec:v5-r26-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+sign and size of \(\delta_{CP}\) of the lepton mixing (H468, H469) & matter frame M (neutral and charged leptons, \(V=U_e^\dagger U_\nu\)); the dual frame T enters only through the sign convention of the time unit & within M; the conventions K and F are mirrored images (\(\delta+\delta'=360^\circ\)), compared only after this stated map\\
+\(J_{\rm CKM}\) as bridge statement & quark side (up and down sector), measured value & only the sign is compared with the measurement; no quantity of different frames\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r26 register entries}
+\label{subsec:v5-r26-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r26\\
+\midrule
+register of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18) & unchanged; no row and no value moves; no new prediction; the quadrant \(\approx282^\circ\) of the one-field row is corrected in this layer (model \(257.71^\circ\)), not in the register\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings; S9 struck by decision of the author (H468, H469); B4 stays a genuine setting\\
+H468, H469 & H468 holds partly; H469 refuted; S9 is a double count to B4, the one-field row is no position of the full model\\
+corrections & H458: label ``branch \(\sin\delta<0\) of H125'' only in convention F; chain convention: partner; register: quadrant \(\approx282^\circ\) is \(257.71^\circ\)\\
+strike of B2 (H449) & stands; \(\sin\delta_{CP}<0\) without S9 from S6, S8, B4\\
+OP1 to OP5, C5, C6/T2 & open; OP4 not closed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r26 notes}
+\label{subsec:v5-r26-notes}
+
+{\raggedright
+Two folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{s9\_\allowbreak doppelzaehlung\_\allowbreak h468/} (k698) and \texttt{h176\_\allowbreak vorzeichen\_\allowbreak h469/} (k699).
+Each folder holds the advance note (\texttt{Vorab\_\allowbreak H46x.md}, committed before the computation), the result note (\texttt{Ergebnis\_\allowbreak H46x.md}), the script with its output (\texttt{k69N\_\allowbreak out.txt}) and the Wolfram cross-check with its output (\texttt{k69Nb\_\allowbreak out.txt}).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy; the k525/k658/k659/k684 machinery imported) and Wolfram Language as the independent cross-check (exact or \(30\)-digit); Qiskit not used (no quantum circuit).  Limits: the Wolfram runs repeat the numbers of the configuration (H468) and the direction geometry with the mirror relations (H469), not the derivation of \((s,\mathrm{sign}\,\delta_e)=(-1,-1)\) from the chain and not the PMNS numbers of H469; all computations use (N) triples only.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r26\_\allowbreak s9\_\allowbreak bruecke/}.
+\par}
+
+\subsection*{v5-r26 ledger and guard update}
+\label{subsec:v5-r26-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r26}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r26,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r26}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
