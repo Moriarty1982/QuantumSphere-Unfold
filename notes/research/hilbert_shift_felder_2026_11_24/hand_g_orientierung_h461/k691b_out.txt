@@ -1,0 +1,25 @@
+k691b (H461) Wolfram-Ausgabe (mcp Wolfram Language Evaluator, ein zustandsloser Block, < 60 s, ein Lauf, kein Wiederholungslauf).
+Meldung Symbol::undefined2 betrifft nur lokale Namen (P, M, PSI, U0, R, Ii, ...); die Bildschirmausgabe wurde zeilenweise ohne Formelsatz abgeschrieben (1D-Form), Inhalt unveraendert.
+G2: W[G] = Summe herm(R_m, G I_m), symbolisch in d (Im-Phase delta), d0 (Re-Phase delta0), s, j
+  (eps_R,eps_I)={1, 1} j=0 s=1: W[G] = -(3 I)/(2 E^(I (d - d0)))
+  (eps_R,eps_I)={1, 1} j=0 s=-1: W[G] = (-3 I/2) Cos[d + d0] - (3/2) Sin[d + d0]   (= -(3I/2) E^(-I(d+d0)) )
+  (eps_R,eps_I)={1, 1} j=1 s=1: W[G] = -3 (-I + Sqrt[3]) / (4 E^(I (d - d0)))
+  (eps_R,eps_I)={1, 1} j=1 s=-1: W[G] = -3 (-I + Sqrt[3]) (Cos[d + d0] - I Sin[d + d0]) / 4
+  (eps_R,eps_I)={-1, -1}: dieselben vier Ausdruecke wie bei {1, 1}
+  (eps_R,eps_I)={1, -1}, {-1, 1}, je j = 0, 1 und s = +-1: W[G] = 0 (alle acht Zeilen)
+  W[L]/W[G] bei (+,+): 2; W[R]/W[G]: -2
+G3: Kernanteil S_K = Summe Kern(R_m I_m) und Richtungsanteil sum_{a!=b} (14 Komponenten)
+  {1, 1}: S_K = (3 + 3 I Sqrt[3]) / (2 E^(I (d - d0))); S_D == 0: True; Norm^2 S_D = 0
+  {-1, -1}: S_K = (3 + 3 I Sqrt[3]) / (2 E^(I (d - d0))); S_D == 0: True; Norm^2 S_D = 0
+  {1, -1}: S_K = 0; S_D == 0: False; Norm^2 S_D = 9
+  {-1, 1}: S_K = 0; S_D == 0: False; Norm^2 S_D = 9
+Invarianz: gemeinsames A (n1<->n2) und gemeinsames Umbenennen k->-k, W[G] (j = 1, s = 1):
+  {1, 1}: A: True; Umbenennen beide: True; nur Re umbenannt (Etikettpaarung): W = (-1)^(5/6) / (2 E^(I (d - d0)))
+  {-1, -1}: A: True; Umbenennen beide: True; nur Re umbenannt (Etikettpaarung): W = (-1)^(5/6) / (2 E^(I (d - d0)))
+  {1, -1}: A: True; Umbenennen beide: True; nur Re umbenannt (Etikettpaarung): W = (-1)^(5/6) / (2 E^(I (d - d0)))
+  {-1, 1}: A: True; Umbenennen beide: True; nur Re umbenannt (Etikettpaarung): W = (-1)^(5/6) / (2 E^(I (d - d0)))
+G1: gemeinsamer Operator: tau_(a,b) = psi^a g^b; Bahn tau^k F_0 == F_k (k=1,2), Vergleich nach Etikett (Index k), j=0, s=1:
+  (a,b)={1, 1}: Im eps=+1,-1: {True, False}; Re eps=+1,-1: {True, False}
+  (a,b)={1, -1}: Im eps=+1,-1: {False, False}; Re eps=+1,-1: {False, False}   (Etikettvergleich; g^-1-Schritt landet auf n_(-k), siehe k691_out.txt: Mengenvergleich)
+  (a,b)={-1, 1}: Im eps=+1,-1: {False, True}; Re eps=+1,-1: {False, True}
+  (a,b)={-1, -1}: Im eps=+1,-1: {False, False}; Re eps=+1,-1: {False, False}

@@ -1,0 +1,147 @@
+======================================================================================================================================================
+H461 (k691)  Legt die gemeinsame Hand +G die relative Orientierung sigma_rel = sigma_Re*sigma_Im fest?  Teile A-D gemaess Vorab_H461.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 13 s; (N)-Tripel 1344; kanonisch (e1,e2,e4); delta_Baum = pi/12.
+Bezeichnung: eps = Drehsinn der Phase um das Tripel (Im: H293 = +1; Re: Reihenfolge g = +1, g^-1 = -1); sigma_rel = eps_R*eps_I; Einzelorientierungen (eps_R, eps_I): sigma_rel = +1: (+,+), (-,-); -1: (+,-), (-,+).
+
+======================================================================================================================================================
+Z  Aufbau: Sektorfelder gegen die Bestandsfelder (W_ aus k682/k689, H293, tau_{a,b}-Bahn aus k690)
+======================================================================================================================================================
+Z1  Re_f(eps, j, s) = W_(delta0, trip, s, Reihenfolge, j): max Rest ueber 1344 Tripel x 2 delta0 x s x eps x j: 1.3e-15
+Z2  Im_f(+1) = H293-Felder: 0.0e+00; Im_f(-1) = Menge tau_(+-)^k U_0 (Richtung n_(-k), Phase 2 pi k/3 - delta, H460): 9.4e-16
+Z3  Folge: sigma = +1 (H460 Vertreter tau = psi g): Phase +2 pi m/3 an n_m; sigma = -1 (tau = psi g^-1): Phase -2 pi m/3 an n_m. Der Drehsinn eps ist die Invariante von H460.
+
+======================================================================================================================================================
+A  Wert je Kandidat bei sigma_rel = +1 / -1 (je beide Einzelorientierungen); alle 1344 (N)-Tripel x delta in {pi/12, 0,3} x Re-Klasse j x Re-Zeitvorzeichen s_Re
+======================================================================================================================================================
+G2  Kopplungsterm W = sum_m <R_m, Op I_m> (Paarung nach Richtung = nach Etikett, gleiche Abbildung), Op in {G, L(e8), R(e8)}
+    kanonisch (e1,e2,e4), delta = d0 = pi/12, s_Re = +1, j = 0:
+      (eps_R, eps_I) = (+1,+1) sigma_rel +1: W[G] = +0.000000-1.500000j (1.500000); W[L(e8)] = +0.000000-3.000000j (3.000000); W[R(e8)] = +0.000000+3.000000j (3.000000)
+      (eps_R, eps_I) = (-1,-1) sigma_rel +1: W[G] = +0.000000-1.500000j (1.500000); W[L(e8)] = +0.000000-3.000000j (3.000000); W[R(e8)] = +0.000000+3.000000j (3.000000)
+      (eps_R, eps_I) = (+1,-1) sigma_rel -1: W[G] = -0.000000-0.000000j (0.000000); W[L(e8)] = -0.000000-0.000000j (0.000000); W[R(e8)] = +0.000000+0.000000j (0.000000)
+      (eps_R, eps_I) = (-1,+1) sigma_rel -1: W[G] = +0.000000-0.000000j (0.000000); W[L(e8)] = +0.000000-0.000000j (0.000000); W[R(e8)] = -0.000000+0.000000j (0.000000)
+    alle Faelle sigma_rel = +1: |W[G]| min 1.500000, max 1.500000; |W[L(e8)]| min 3.000000, max 3.000000; |W[R(e8)]| min 3.000000, max 3.000000  (32256 Zeilen)
+    alle Faelle sigma_rel = -1: |W[G]| min 0.000000, max 0.000000; |W[L(e8)]| min 0.000000, max 0.000000; |W[R(e8)]| min 0.000000, max 0.000000  (32256 Zeilen)
+    Phase von W (G) bei sigma_rel = +1 haengt an j, s_Re, delta (arg W = -90 Grad + (phi_Im - phi_Re)); Extremum/Re W/arg W waehlt nur unter sigma_rel = +1 (j, s), nicht zwischen +1 und -1.
+    Pro-Kopie-Beitraege (kanonisch, G):  {'+1(1, 1)': [-0.5j, -0.5j, -0.5j], '+1(-1, -1)': [-0.5j, -0.5j, -0.5j], '-1(1, -1)': [-0.5j, (0.433+0.25j), (-0.433+0.25j)], '-1(-1, 1)': [-0.5j, (-0.433+0.25j), (0.433+0.25j)]}
+G3  Produktformel H290 (Sedenionenprodukt R_a * I_b): Kernanteil z = P[0] + i P[8], Richtungsanteil (14 Komponenten)
+    S_K = sum_m Kern(R_m I_m) (gleiche Richtung);  S_D = || sum_{a != b} Richtungsanteil(R_a I_b) || ( Paare verschiedener Richtungen);  K_all = sum_{a,b} Kern(R_a I_b)
+      (eps_R, eps_I) = (+1,+1) sigma_rel +1: S_K = -3.000000+0.000000j (|.| 3.000000); ||S_D|| = 0.000000; Richtungsanteil gleicher Richtung ||.|| = 0.0e+00
+      (eps_R, eps_I) = (-1,-1) sigma_rel +1: S_K = -3.000000+0.000000j (|.| 3.000000); ||S_D|| = 0.000000; Richtungsanteil gleicher Richtung ||.|| = 0.0e+00
+      (eps_R, eps_I) = (+1,-1) sigma_rel -1: S_K = -0.000000+0.000000j (|.| 0.000000); ||S_D|| = 3.000000; Richtungsanteil gleicher Richtung ||.|| = 0.0e+00
+      (eps_R, eps_I) = (-1,+1) sigma_rel -1: S_K = -0.000000-0.000000j (|.| 0.000000); ||S_D|| = 3.000000; Richtungsanteil gleicher Richtung ||.|| = 0.0e+00
+    alle 1344 Tripel x 2 delta x 2 s_Re (j = 1) sigma_rel = +1: |S_K| min 3.000000, max 3.000000; ||S_D|| min 0.000000, max 0.000000 (10752 Zeilen)
+    alle 1344 Tripel x 2 delta x 2 s_Re (j = 1) sigma_rel = -1: |S_K| min 0.000000, max 0.000000; ||S_D|| min 3.000000, max 3.000000 (10752 Zeilen)
+G4  Kantenstroeme als Kommutatoren ueber Sektorgrenzen: Y^x_e = cross(R_a, I_b), e = (a, b) in EDGES (und Y^x'_e = cross(I_a, R_b)); Pruefgleichung [Y_e, Y_f] = lambda sigma_P (2G) Y_g, lambda > 0 (k517 resid_Y / loes)
+    Kontrolle: gleicher Sektor (Im, Im) und (Re, Re): Y = currents(F) loest (sigma_P):  [1] [1]
+      (eps_R, eps_I) = (+1,+1) sigma_rel +1 Y^x : |Y| max 1.0000; sigma_P = +1: Rest 0.0000, lambda +2.0000; sigma_P = -1: Rest 0.0000, lambda -2.0000; loest [1]
+      (eps_R, eps_I) = (+1,+1) sigma_rel +1 Y^x': |Y| max 1.0000; sigma_P = +1: Rest 0.0000, lambda +2.0000; sigma_P = -1: Rest 0.0000, lambda -2.0000; loest [1]
+      (eps_R, eps_I) = (-1,-1) sigma_rel +1 Y^x : |Y| max 1.0000; sigma_P = +1: Rest 0.0000, lambda +2.0000; sigma_P = -1: Rest 0.0000, lambda -2.0000; loest [1]
+      (eps_R, eps_I) = (-1,-1) sigma_rel +1 Y^x': |Y| max 1.0000; sigma_P = +1: Rest 0.0000, lambda +2.0000; sigma_P = -1: Rest 0.0000, lambda -2.0000; loest [1]
+      (eps_R, eps_I) = (+1,-1) sigma_rel -1 Y^x : |Y| max 1.0000; sigma_P = +1: Rest 0.8660, lambda -1.0000; sigma_P = -1: Rest 0.8660, lambda +1.0000; loest []
+      (eps_R, eps_I) = (+1,-1) sigma_rel -1 Y^x': |Y| max 1.0000; sigma_P = +1: Rest 0.8660, lambda -1.0000; sigma_P = -1: Rest 0.8660, lambda +1.0000; loest []
+      (eps_R, eps_I) = (-1,+1) sigma_rel -1 Y^x : |Y| max 1.0000; sigma_P = +1: Rest 0.8660, lambda -1.0000; sigma_P = -1: Rest 0.8660, lambda +1.0000; loest []
+      (eps_R, eps_I) = (-1,+1) sigma_rel -1 Y^x': |Y| max 1.0000; sigma_P = +1: Rest 0.8660, lambda -1.0000; sigma_P = -1: Rest 0.8660, lambda +1.0000; loest []
+    alle 1344 Tripel x 2 delta x 2 s_Re (j = 0), sigma_rel = +1: Zaehlung loesender sigma_P {(1,): 2688, (): 8064}; kleinster Rest 0.0000
+       aufgeschluesselt (delta, s_Re, loesende sigma_P): {(0.2618, 1, (1,)): 2688, (0.2618, -1, ()): 2688, (0.3, 1, ()): 2688, (0.3, -1, ()): 2688}
+    alle 1344 Tripel x 2 delta x 2 s_Re (j = 0), sigma_rel = -1: Zaehlung loesender sigma_P {(): 10752}; kleinster Rest 0.5000
+       aufgeschluesselt (delta, s_Re, loesende sigma_P): {(0.2618, 1, ()): 2688, (0.2618, -1, ()): 2688, (0.3, 1, ()): 2688, (0.3, -1, ()): 2688}
+G5  Gemeinsame Zeitrichtung S6: Fluss e^{tG} auf beiden Sektoren zugleich (G = -I/2 auf den Richtungen), W(t) = sum <e^{tG} R_m, G e^{tG} I_m>; gegenlaeufig: Re mit e^{-tG}
+      (eps_R, eps_I) = (+1,+1) sigma_rel +1: W(t) gemeinsam t = 0,0.7,2,pi: |W| [1.5, 1.5, 1.5, 1.5], max |W(t) - W(0)| = 0.0e+00; gegenlaeufig |W|: [1.5, 1.5, 1.5, 1.5], arg [-90.0, -130.11, 155.41, 90.0]
+      (eps_R, eps_I) = (-1,-1) sigma_rel +1: W(t) gemeinsam t = 0,0.7,2,pi: |W| [1.5, 1.5, 1.5, 1.5], max |W(t) - W(0)| = 0.0e+00; gegenlaeufig |W|: [1.5, 1.5, 1.5, 1.5], arg [-90.0, -130.11, 155.41, 90.0]
+      (eps_R, eps_I) = (+1,-1) sigma_rel -1: W(t) gemeinsam t = 0,0.7,2,pi: |W| [0.0, 0.0, 0.0, 0.0], max |W(t) - W(0)| = 1.0e-16; gegenlaeufig |W|: [0.0, 0.0, 0.0, 0.0], arg [None, None, None, None]
+      (eps_R, eps_I) = (-1,+1) sigma_rel -1: W(t) gemeinsam t = 0,0.7,2,pi: |W| [0.0, 0.0, 0.0, 0.0], max |W(t) - W(0)| = 1.2e-16; gegenlaeufig |W|: [0.0, 0.0, 0.0, 0.0], arg [None, None, None, None]
+G1  Eine Bahn fuer beide Sektoren: tau = psi_a g^b; Im auf der Bahn: max_k |tau^k I_0 - I_k| ueber Felder; Re auf der Bahn: max_k |tau^k R_0 - R_k| (Felder) und Strom-Bahn nach H459 (orbit_rest)
+    kanonisch, delta = d0 = pi/12, s_Re = +1, j = 0; Operator tau_(a,b) = psi^a g^b (a: Hand von G im psi, b: Richtung des g-Schritts); Bahn besteht genau fuer eps = a*b (Rest je Sektor; Vergleich nach Richtung: der g^-1-Schritt landet auf n_(-k)):
+      (a,b) | a*b | Im eps=+1 | Im eps=-1 | Re eps=+1 | Re eps=-1
+      (+1,+1) | +1 | 1.11e-16 | 1.67e+00 | 1.11e-16 | 1.67e+00
+      (+1,-1) | -1 | 1.67e+00 | 9.44e-16 | 1.67e+00 | 9.44e-16
+      (-1,+1) | -1 | 1.67e+00 | 3.33e-16 | 1.67e+00 | 3.33e-16
+      (-1,-1) | +1 | 5.55e-16 | 1.67e+00 | 5.55e-16 | 1.67e+00
+    Gemeinsamer Operator (beide Sektoren auf derselben tau-Bahn): bestandene Paare (eps_R, eps_I) je Operator (alle 1344 Tripel x 2 delta x s_Re x j, Rest < 1e-9):
+      tau_(+1,+1): bestanden: {(1, 1): 16128}; sigma_rel der bestandenen: [1]
+      tau_(+1,-1): bestanden: {(-1, -1): 16128}; sigma_rel der bestandenen: [1]
+      tau_(-1,+1): bestanden: {(-1, -1): 16128}; sigma_rel der bestandenen: [1]
+      tau_(-1,-1): bestanden: {(1, 1): 16128}; sigma_rel der bestandenen: [1]
+    (64512 Zeilen = 1344 x 2 x 2 x 3 x 4 Kombinationen)
+    Je Sektor eigener Operator (Hand a gemeinsam = +G, g je Sektor b_R, b_I): Bahn je Sektor besteht fuer eps_s = a*b_s  =>  sigma_rel = b_R * b_I  (Hand gemeinsam):
+      (b_R, b_I) = (+1,+1) -> eps_R = +1, eps_I = +1 -> sigma_rel = +1; g gemeinsam: True
+      (b_R, b_I) = (+1,-1) -> eps_R = +1, eps_I = -1 -> sigma_rel = -1; g gemeinsam: False
+      (b_R, b_I) = (-1,+1) -> eps_R = -1, eps_I = +1 -> sigma_rel = -1; g gemeinsam: False
+      (b_R, b_I) = (-1,-1) -> eps_R = -1, eps_I = -1 -> sigma_rel = +1; g gemeinsam: True
+    Folgerung: unter gemeinsamer Hand ist sigma_rel = +1  <=>  g gemeinsam (derselbe Schritt fuer beide Sektoren).  Ob der Bestand ein gemeinsames g hergibt:
+      Im-g (kanonisch) schiebt das Re-Tripel t_R aus den 1344 (N)-Tripeln zyklisch: Vorzeichen-Zaehlung {1: 6, 0: 1332, -1: 6} (+1 = n_k -> n_(k+1), -1 = rueckwaerts, 0 = nicht zyklisch)
+      gleiche Zaehlung ueber 24 Im-Tripel x 1344 Re-Tripel: zyklisch geschoben in 288 von 32256 Paaren (0.0089)
+      Fuer dasselbe Tripel (t_R = t_I als Menge): g und g^-1 schieben beide Dreier zyklisch (g n_k = n_(k+1), g^-1 n_k = n_(k-1)): True; also gibt es zu jedem Paar mit gleichem Tripel genau zwei gemeinsame Schritte, g und g^-1 (G2-Automorphismen, beide mit psi, G, I vertauschbar).
+
+======================================================================================================================================================
+B  Invarianz: gemeinsames Umbenennen (k -> -k in beiden Sektoren), gemeinsames A (Automorphismus n1 <-> n2), Umbenennen in einem Sektor allein
+======================================================================================================================================================
+B1  Kandidatenwerte (Paarung nach Etikett) kanonisch, j = 1, s_Re = +1, delta = pi/12; Aenderung unter (a) gemeinsames Umbenennen, (b) gemeinsames A, (c) Umbenennen nur im Re-Sektor
+    (+1,+1) sigma_rel +1: Werte W[G] 1.5000, W[L] 3.0000, W[R] 3.0000, S_K 3.0000, ||S_D|| 0.0000, Y^x Rest(min) 0.0000
+        (a) gemeinsam umbenannt max Aenderung 1.1e-15; (b) gemeinsames A 0.0e+00; (c) nur Re umbenannt 2.000 (|W[G]| 1.5000 -> 0.5000); Paarung nach Richtung: |W| 1.5000 vor, 1.5000 nach Umbenennen nur Re
+    (-1,-1) sigma_rel +1: Werte W[G] 1.5000, W[L] 3.0000, W[R] 3.0000, S_K 3.0000, ||S_D|| 0.0000, Y^x Rest(min) 0.0000
+        (a) gemeinsam umbenannt max Aenderung 5.9e-16; (b) gemeinsames A 0.0e+00; (c) nur Re umbenannt 2.000 (|W[G]| 1.5000 -> 0.5000); Paarung nach Richtung: |W| 1.5000 vor, 1.5000 nach Umbenennen nur Re
+    (+1,-1) sigma_rel -1: Werte W[G] 0.0000, W[L] 0.0000, W[R] 0.0000, S_K 0.0000, ||S_D|| 3.0000, Y^x Rest(min) 0.8660
+        (a) gemeinsam umbenannt max Aenderung 6.7e-16; (b) gemeinsames A 0.0e+00; (c) nur Re umbenannt 1.000 (|W[G]| 0.0000 -> 0.5000); Paarung nach Richtung: |W| 0.0000 vor, 0.0000 nach Umbenennen nur Re
+    (-1,+1) sigma_rel -1: Werte W[G] 0.0000, W[L] 0.0000, W[R] 0.0000, S_K 0.0000, ||S_D|| 3.0000, Y^x Rest(min) 0.8660
+        (a) gemeinsam umbenannt max Aenderung 1.2e-15; (b) gemeinsames A 0.0e+00; (c) nur Re umbenannt 1.000 (|W[G]| 0.0000 -> 0.5000); Paarung nach Richtung: |W| 0.0000 vor, 0.0000 nach Umbenennen nur Re
+B2  Alle 1344 Tripel x 2 delta x j = 0..2 x s_Re x 4 Kombinationen: max Aenderung unter (a) gemeinsames Umbenennen und (b) gemeinsames A (Etikett-Paarung, W[G], S_K, ||S_D||, Y^x Rest +-):
+    64512 Zeilen; max Aenderung je Kandidat (a) gemeinsames Umbenennen: W[G] 2.5e-16, W[L] 5.0e-16, W[R] 5.0e-16, S_K 2.2e-16, ||S_D|| 0.0e+00, Y^x Rest(min) 2.3e-01; (b) gemeinsames A: W[G] 0.0e+00, W[L] 0.0e+00, W[R] 0.0e+00, S_K 0.0e+00, ||S_D|| 4.4e-16, Y^x Rest(min) 1.1e-16   <- Schwelle 1e-12
+B3  Das etikettdefinierte sigma_rel = eps_R*eps_I (eps relativ zur Etikett-Reihenfolge): (a) gemeinsam k -> -k: eps_R, eps_I beide -> -eps: Produkt gleich; (b) gemeinsames A: dito; (c) nur Re umbenannt: eps_R -> -eps_R, Produkt wechselt.
+    Aber: die Kandidaten mit Paarung nach RICHTUNG (physikalisch) sehen eine Umbenennung nur eines Sektors nicht (gleiche Felder); dann ist sigma_rel die Drehsinn-Korrelation der Phasen an denselben Richtungen, W(Richtung) = (3/2)|.| fuer eps_R = eps_I, 0 sonst (B1, rechts).
+B4  Konjugation K (u(a,n) -> u(-a,n)) auf beiden Sektoren: eps -> -eps in beiden, sigma_rel gleich, |W| 1.500000 (vorher 1.500000); K nur auf Re: |W| 5.7e-16
+
+======================================================================================================================================================
+C  Welche Bestandsregel verlangt welchen Wert von sigma_rel?
+======================================================================================================================================================
+C1  Regeln im Im-Sektor allein (H460) trennen eps_I nicht (S3, S6, H174, Prüfgleichung, Spektrum: gleiche Zahlen); hier fuer den RE-Sektor: Prüfgleichung (Re-Strom-Kopien K_k = 1/2 [W_{k+1}, W_{k+2}]) und Bahn je eps_R, s_Re, j
+      Re eps_R = +1 (Reihenfolge g), s_Re = +1: Prüfgleichung loest (sigma_P) je j = 0,1,2: [(-1,), (-1,), (-1,)]; Bahn-Rest mit tau_(+G) 6.66e-16, mit tau_(-G) 1.73e+00
+      Re eps_R = +1 (Reihenfolge g), s_Re = -1: Prüfgleichung loest (sigma_P) je j = 0,1,2: [(1,), (1,), (1,)]; Bahn-Rest mit tau_(+G) 3.89e-16, mit tau_(-G) 1.73e+00
+      Re eps_R = -1 (Reihenfolge g^-1), s_Re = +1: Prüfgleichung loest (sigma_P) je j = 0,1,2: [(-1,), (-1,), (-1,)]; Bahn-Rest mit tau_(+G) 1.73e+00, mit tau_(-G) 8.82e-16
+      Re eps_R = -1 (Reihenfolge g^-1), s_Re = -1: Prüfgleichung loest (sigma_P) je j = 0,1,2: [(1,), (1,), (1,)]; Bahn-Rest mit tau_(+G) 1.73e+00, mit tau_(-G) 8.88e-16
+    Ergebnis C1: Die Prüfgleichung loest im Re-Sektor fuer beide eps_R gleich (siehe oben); nur die Bahn (H459) trennt eps_R, und zwar nur ueber das Vorzeichen von G in psi (tau_(+G): eps_R = +1, tau_(-G): eps_R = -1), nicht ueber s_Re.
+C2  Eingaben zu sigma_rel:  sigma_rel = eps_R * eps_I; Bahn Re: eps_R = a (Hand von G in psi) mal b_R (g-Schritt des Re-Operators); Bahn Im: eps_I = a * b_I.  Gemeinsame Hand a (S6: +G in beiden Sektoren, H434): sigma_rel = b_R*b_I.
+    b_R = b_I (gleicher g-Schritt) ist keine Folge der Bahn, S3, S6, S8, H174 oder der Prüfgleichung: alle sind unter g <-> g^-1 je Sektor (b_s -> -b_s mit eps_s -> -eps_s) invariant, ausser der Bahn selbst, die dann mit dem anderen b_s besteht (G1-Tabelle).
+
+======================================================================================================================================================
+K3  sigma_rel und Observable: k664-Modell (Re-Reihenfolge g <-> eps_R = +1 mit Im-Reihenfolge g, kappa = 1, Z01-Lesart), H434 T1-Zeilen mit s_Im = +1
+======================================================================================================================================================
+    Spalten: eps_R (Reihenfolge) | s_Re | j | Lage a [Grad] | Familie | Ergebnis  (sigma_rel = eps_R bei eps_I = +1)
+    +1 (g   ) | +1 | 0 |  -31.13381 | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+    +1 (g   ) | +1 | 1 |  +88.86619 | ['Z01+120']          | keins
+    +1 (g   ) | +1 | 2 | -151.13381 | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+    +1 (g   ) | -1 | 0 |  +91.13381 | ['180-Z01+240']      | keins
+    +1 (g   ) | -1 | 1 | -148.86619 | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+    +1 (g   ) | -1 | 2 |  -28.86619 | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+    -1 (g^-1) | +1 | 0 |  +91.13381 | ['180-Z01+240']      | keins
+    -1 (g^-1) | +1 | 1 |  -28.86619 | ['180-Z01+120']      | s_b +1: passt(0,01) (sin dCP -0.98233, max.Abw. 0.00096)
+    -1 (g^-1) | +1 | 2 | -148.86619 | ['180-Z01+0']        | s_b -1: Partner (sin dCP +0.97989, max.Abw. 0.00000)
+    -1 (g^-1) | -1 | 0 |  -31.13381 | ['Z01+0']            | s_b +1: Basis (sin dCP -0.97989, max.Abw. 0.00000)
+    -1 (g^-1) | -1 | 1 | -151.13381 | ['Z01+240']          | s_b -1: passt(0,01) (sin dCP +0.98233, max.Abw. 0.00096)
+    -1 (g^-1) | -1 | 2 |  +88.86619 | ['Z01+120']          | keins
+    Exakte Basis/Partner-Eintraege bei s_Re = +1 (S6 = +G): 
+      sigma_rel = +1 (g), j = 0: Basis, s_b +1, sin dCP -0.97989
+      sigma_rel = -1 (g^-1), j = 2: Partner, s_b -1, sin dCP +0.97989
+    Mit gemeinsamer Hand -G (s_Re = -1, Operatoren psi_{-G}, beide Sektoren; K-Bild): sigma_rel gleich, Observable gespiegelt (H459 B3): hier die s_Re = -1-Zeilen mit sigma_rel = +1 (g^-1 fuer Re bei eps_I = -1 entspricht sigma_rel = +1; k664 fuehrt Im nur mit g):
+      s_Re = -1, Re g, j = 1: Partner, s_b -1, sin dCP +0.97989
+      s_Re = -1, Re g^-1, j = 0: Basis, s_b +1, sin dCP -0.97989
+
+======================================================================================================================================================
+D  Kontrollen: H434 T3/T4, H459 Teil A, H460 K1
+======================================================================================================================================================
+D1  H434 T3: W[G] Basis (+,+,g,j0) = -0.0297-1.4997j (H434: -0,0297 - 1,4997i), arg -91.13 (H434 -91,13); Partner (-,+,g,j1) = -0.7756+1.2839j (H434: -0,7756 + 1,2839i), arg 121.13 (H434 +121,13); |W| = 1.500000, 1.500000 (3/2)
+    L(e8): W = -0.0594-2.9994j (= 2W: 0.0e+00); R(e8): 0.0594+2.9994j (= -2W: 0.0e+00)
+    H434 T4: gemeinsamer Spiegel W = 0.0297-1.4997j (= -conj W: 2.2e-16; |W| 1.500000); nur Re gespiegelt 5.2e-16; nur Im gespiegelt 4.7e-16  (H434: 0)
+    |W| in den exakten Basis/Partner-Zeilen mit Im-Reihenfolge g (sIm = +1): [0.0, 1.5]; Zeilen 4; (|W| = 3/2 bei gleichem Drehsinn der Phasen an gleichen Richtungen; Reihenfolge g^-1 im Re-Sektor mit Im g: Wert siehe oben)
+    Anmerkung: k664 Variante (i) fuehrt V_Im immer mit Reihenfolge g; fuer Re mit g^-1 gibt Variante (i) W = 0 (Z3-Mittelung), (ii) mit gleicher Reihenfolge |W| = 3/2.
+    Re g^-1 (j = 2, s_Re = +1) mit Im g (i): |W| = 4.8e-16 ; mit Im g^-1 (ii): |W| = 1.500000
+D2  H459 Teil A: Bahn-Rest je (Reihenfolge, Operator) ueber 12 Konfigurationen (kanonisch):
+    Reihenfolge g    mit tau_(+G): min 2.72e-16, max 6.66e-16 -> Bahn ja
+    Reihenfolge g    mit tau_(-G): min 1.50e+00, max 1.73e+00 -> Bahn nein
+    Reihenfolge g^-1 mit tau_(+G): min 1.50e+00, max 1.73e+00 -> Bahn nein
+    Reihenfolge g^-1 mit tau_(-G): min 2.78e-16, max 8.88e-16 -> Bahn ja
+    k689_out.txt (Teil A3): ['Reihenfolge g    mit tau_{+G}: min 2.72e-16, max 6.66e-16  -> Bahn ja', 'Reihenfolge g^-1 mit tau_{+G}: min 1.50e+00, max 1.73e+00  -> Bahn nein', 'Reihenfolge g    mit tau_{+G}: 16128 Zeilen, min 1.11e-16, max 8.33e-16; Anteil Rest < 1e-9: 1.0000; Anteil Re', 'Reihenfolge g^-1 mit tau_{+G}: 16128 Zeilen, min 1.43e+00, max 1.73e+00; Anteil Rest < 1e-9: 0.0000; Anteil Re']
+D3  H460 K1: Umbenennung (psi, g) -> (psi^-1, g^-1), k -> -k: F^(-a,-b)_k = F^(a,b)_-k, Rest 6.4e-16 (jedes 6. (N)-Tripel; H460: 6,4e-16 ueber alle 1344)
+Gesamtrechenzeit 127 s.
+Ende k691.
