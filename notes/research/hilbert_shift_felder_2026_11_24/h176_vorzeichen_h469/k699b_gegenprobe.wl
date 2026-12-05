@@ -1,0 +1,21 @@
+(* k699b (H469): exakte Gegenprobe zu K1 (Richtung der Ein-Feld-Stoerung gegen die Ebene des vollen Modells). Kein LeviCivita. Hinweis: E ist geschuetzt, deshalb Em. *)
+Em[i_,j_]:=Normal[SparseArray[{i,j}->1,{3,3}]];
+r2=Sqrt[2];
+K1=I(Em[1,3]-Em[3,1]); K2=I(-Em[1,2]+Em[2,1]+Em[2,3]-Em[3,2])/r2;
+E1=K2/r2; E2=I(Em[1,2]-Em[2,1]+Em[2,3]-Em[3,2])/(2Sqrt[3])-I(Em[1,3]-Em[3,1])/Sqrt[3];
+ip[A_,B_]:=Simplify[Expand[Tr[ConjugateTranspose[A].B]]];
+u=(K1+K2)/r2; c1=ip[E1,u]; c2=ip[E2,u];
+Print["<E1,E1>,<E2,E2>,<E1,E2> = ",{ip[E1,E1],ip[E2,E2],ip[E1,E2]}];
+Print["c1,c2 = ",{c1,c2}];
+res=u-c1 E1-c2 E2; Print["|res|^2/|u|^2 = ",ip[res,res]/ip[u,u]];
+phi=0.0395773407`60;
+a176=ArcTan[c1,c2]; Print["a176 exakt = ",a176," = ",N[a176 180/Pi,30]," Grad"];
+un=u/Sqrt[ip[u,u]];
+rest[a_]:=Re[Sqrt[ip[un-(Cos[a] E1+Sin[a] E2),un-(Cos[a] E1+Sin[a] E2)]]];
+cands=Flatten[Table[{k,sg,-Pi/6-phi/2+2Pi k/3+sg Pi},{k,0,2},{sg,0,1}],1];
+Do[Print["Kopie ",c[[1]]," +180:",c[[2]]," a=",N[Mod[c[[3]] 180/Pi,360],12]," Rest |u^-d| = ",N[rest[c[[3]]],20]],{c,cands}];
+Print["min Rest (K1 verlangt < 1e-12): ",N[Min[rest/@cands[[All,3]]],20]];
+Print["Differenz a176 - a(Z01) = ",N[(a176-(-Pi/6-phi/2))180/Pi,20]," Grad; im Limes phi->0: ",N[(a176+Pi/6)180/Pi,20]," Grad"];
+Print["Winkel zur Ebene = ",N[ArcSin[Sqrt[1/6]]180/Pi,20]];
+Rr={{0,0,1},{0,1,0},{1,0,0}};
+Print["R K1 R = -K1: ",Rr.K1.Rr==-K1,"; R K2 R = K2: ",Rr.K2.Rr==K2,"; -R u R = (K1-K2)/sqrt2: ",Simplify[-Rr.u.Rr-(K1-K2)/r2]==ConstantArray[0,{3,3}]];

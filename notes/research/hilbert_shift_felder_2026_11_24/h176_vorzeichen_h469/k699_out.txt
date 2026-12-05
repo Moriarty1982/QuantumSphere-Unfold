@@ -1,0 +1,96 @@
+=============================================================================================================================
+H469 (k699)  Vorzeichen der Ein-Feld-Zeile H176 ohne S9: Teile A-D gemaess Vorab_H469.md (ohne Urteil)
+=============================================================================================================================
+phi = 0.0395773407 (voll), x_H176 = 0.04478; Differenz x - phi = 0.005203; Z01: a = -30 - phi/2 = -31.133807 Grad; S8 (Kette, c>0): (s, sign delta_e) = (-1, -1)
+
+=============================================================================================================================
+A  Richtung der Ein-Feld-Stoerung gegen die Ebene des vollen Modells (gleiche Basis: Frobenius-Koordinaten in G_anti)
+=============================================================================================================================
+Orthonormal: <E1,E1> = 1.000000000000, <E2,E2> = 1.000000000000, <E1,E2> = +0.0e+00; K1, K2: <K1,K1> = 2.000000, <K2,K2> = 2.000000, <K1,K2> = +0.0e+00
+u = (K1+K2)/sqrt2: |u|^2 = 2.000000000000; Koordinaten (E1, E2) = (+1.000000000000, -0.816496580928); exakt (1, -sqrt(2/3)) = (1, -0.816496580928)
+Anteil ausserhalb der Ebene |res|^2/|u|^2 = 0.166666666667 (exakt 1/6 = 0.166666666667); Winkel zur Ebene = 24.094843 Grad
+Rest liegt in Richtung des zyklischen Erzeugers n = i(A01 + A02 + A12)/|.|: |<n,res>| / |res| = 1.000000000000; <n,E1> = +0.0e+00, <n,E2> = -1.4e-17
+Richtungswinkel der Projektion von +u in der Ebene: a_176 = -39.23152048 Grad (= -arctan sqrt(2/3), unabhaengig von x); Z01: a = -31.13380729 Grad; Differenz = -8.097713 Grad
+Naechste Stellungen (Kopie k, Vorzeichen s) des vollen Modells: Abstand der Einheitsrichtungen |u/|u| - d(a)|:
+   a =  328.8662 Grad (a=-30-phi/2+120k, Kopie 0, +180: 0): Abstand 0.438705
+   a =  331.1338 Grad (a=-30+phi/2+120k (Z11), Kopie 0, +180: 0): Abstand 0.451723
+   a =  271.1338 Grad (a=-30+phi/2+120k (Z11), Kopie 1, +180: 180): Abstand 0.904180
+   a =  268.8662 Grad (a=-30-phi/2+120k, Kopie 1, +180: 180): Abstand 0.934617
+Kleinster Abstand 0.438705 (K1 verlangt < 1e-12); Winkel zwischen u und der naechsten Stellung = 25.3420 Grad
+In der Ebene allein (Projektion von u gegen d(a)): Abstand der Einheitsrichtungen: 0.141214
+Fazit A: die Richtung (K1+K2)/sqrt2 liegt nicht in der Ebene (1/6 ausserhalb, zyklische Richtung) und ihre Projektion hat a = -39,23 Grad, nicht -31,13 Grad (und nicht eine der Kopien); x kommt in a_176 nicht vor, in a(Z01) nur als -x/2.
+
+=============================================================================================================================
+B  Abbildung x <-> (phi, kappa, a, s, sb) und PMNS-Vergleich
+=============================================================================================================================
+Staerke: Ein-Feld: tan x |u| = 0.063371 (Gesamt), in der Ebene tan x sqrt(5/3) = 0.057849; voll: kappa(phi) = 0.064625, kappa(x_H176) = 0.073119 (H261: 2 sqrt(2/3) x = 0.073125)
+Verhaeltnis Ein-Feld (Ebene) / voll bei x_H176: 0.791164; bei phi: 0.895151. Keine Abbildung x -> kappa macht beide gleich, die Richtung bleibt verschieden (A).
+  H176 Ein-Feld (x=0.04478, +tan x u):
+      s12 0.3018522 s13 0.0222940 s23 0.4953712 | sin d +0.97707884 d 102.2911 Grad | J +3.273812e-02 | Fit-Rest 2.0e-15
+  Projektion in die Ebene (a_176, kappa_p, x=0.04478):
+      s12 0.3018522 s13 0.0222940 s23 0.4953712 | sin d +0.97707884 d 102.2911 Grad | J +3.273812e-02 | Fit-Rest 5.5e-15
+  Voll Z01 bei x = 0.04478 (a = -30 - x/2, kappa(x)):
+      s12 0.2999695 s13 0.0251054 s23 0.4933619 | sin d +0.97737235 d 102.2118 Grad | J +3.458834e-02 | Fit-Rest 2.9e-15
+  Voll Z01 nativ (phi = 0.03958; Register Zeile full model):
+      s12 0.3040456 s13 0.0217967 s23 0.4944876 | sin d +0.97988767 d 101.5106 Grad | J +3.254647e-02 | Fit-Rest 5.3e-15
+
+|U| und Abweichungen (Basis sd = +1, d. h. Konvention F; die Spiegelung sd = -1 aendert |U| und J nicht):
+  H176 Ein-Feld (x=0.04478, +tan x u)                        max|dU| gegen H176 = 0.0000e+00; dJ = +0.000e+00; d(sin d) = +0.000e+00; d(s12, s13, s23) = (+0.0e+00, +0.0e+00, +0.0e+00)
+  Projektion in die Ebene (a_176, kappa_p, x=0.04478)        max|dU| gegen H176 = 7.7716e-16; dJ = +0.000e+00; d(sin d) = +4.441e-16; d(s12, s13, s23) = (+0.0e+00, -1.7e-17, -4.4e-16)
+  Voll Z01 bei x = 0.04478 (a = -30 - x/2, kappa(x))         max|dU| gegen H176 = 9.1351e-03; dJ = +1.850e-03; d(sin d) = +2.935e-04; d(s12, s13, s23) = (-1.9e-03, +2.8e-03, -2.0e-03)
+  Voll Z01 nativ (phi = 0.03958; Register Zeile full model)  max|dU| gegen H176 = 2.8812e-03; dJ = -1.917e-04; d(sin d) = +2.809e-03; d(s12, s13, s23) = (+2.2e-03, -5.0e-04, -8.8e-04)
+|U| H176:
+ [[0.826186 0.543252 0.149312]
+ [0.38137  0.608465 0.695936]
+ [0.414697 0.578487 0.702409]]
+|U| Voll Z01 bei x = 0.04478:
+ [[0.826109 0.540776 0.158447]
+ [0.381169 0.611338 0.693524]
+ [0.415035 0.577777 0.702794]]
+Fuehrende Ordnung: Skalierung x -> x/2, x/4 (P und Nhat zusammen; Massenfit gleich), max|dU| H176 gegen Projektion und gegen Voll Z01(x):
+   x = 0.044780: max|dU|(H176,Proj) = 7.772e-16; max|dU|(H176,Voll Z01(x)) = 9.135e-03; s12: H176 0.30185, Voll 0.29997; s13 0.02229, 0.02511
+   x = 0.022390: max|dU|(H176,Proj) = 3.886e-16; max|dU|(H176,Voll Z01(x)) = 4.613e-03; s12: H176 0.31786, Voll 0.31722; s13 0.01049, 0.01146
+   x = 0.011195: max|dU|(H176,Proj) = 2.637e-16; max|dU|(H176,Voll Z01(x)) = 2.320e-03; s12: H176 0.32572, Voll 0.32550; s13 0.00499, 0.00533
+
+K4-Vergleich (Groessenordnung): Abweichung H176-Zeile gegen Register-Zeile full model (gedruckt):
+   s12 0.30185 vs 0.30405 (d -0.00219); s13 0.02229 vs 0.02180 (d +0.00050); s23 0.49537 vs 0.49449 (d +0.00088); |sin d| 0.97708 vs 0.97989
+   Dieselben Groessen H176 gegen Voll Z01 bei x = 0.04478: d s12 +0.00188, d s13 -0.00281, d s23 +0.00201, d|sin d| -0.00029
+
+=============================================================================================================================
+C  Vorzeichen von x unter B4 (t = 0), S6, S8 ohne S9
+=============================================================================================================================
+Bausteine: (i) Z01 (B4, H263): Stellung P_F = +kappa d(a = -30 - phi/2) mit sd = +1 gibt die Konvention F (sin d > 0). (ii) S8-Kette (S6, S8; k658): (s, sign delta_e) = (-1,-1) wirkt als P -> -P und Cmat(rho,d) -> Cmat(rho,-d).
+      Wegen conj(i*reell antisymmetrisch) = -(.) und reeller Nhat ist (s, sd) = (-1,-1) exakt die komplexe Konjugation von (+1,+1): gleiche |U|, sin d -> -sin d.
+  H176-Form, (s, sd) = (+1,+1): s12 0.3018522 s13 0.0222940 s23 0.4953712 | sin d +0.97707884 d 102.2911 Grad | J +3.273812e-02 | Fit-Rest 2.0e-15
+  H176-Form, (s, sd) = (-1,-1): s12 0.3018522 s13 0.0222940 s23 0.4953712 | sin d -0.97707884 d 257.7089 Grad | J -3.273812e-02 | Fit-Rest 2.0e-15
+  H176-Form, (s, sd) = (+1,-1): s12 0.3437857 s13 0.0128112 s23 0.5031009 | sin d -0.95698770 d 286.8656 Grad | J -2.539391e-02 | Fit-Rest 7.6e-15
+  H176-Form, (s, sd) = (-1,+1): s12 0.3437857 s13 0.0128112 s23 0.5031009 | sin d +0.95698770 d 73.1344 Grad | J +2.539391e-02 | Fit-Rest 7.6e-15
+  Konjugationskontrolle: max|dU| (+1,+1)/(-1,-1) = 0.0e+00; sin d-Summe +0.0e+00
+Z01 (Kette) zur Kontrolle, gleiches Verfahren bei phi:
+  Voll Z01, (s, sd) = (+1,+1): s12 0.3040456 s13 0.0217967 s23 0.4944876 | sin d +0.97988767 d 101.5106 Grad | J +3.254647e-02 | Fit-Rest 5.3e-15
+  Voll Z01, (s, sd) = (-1,-1): s12 0.3040456 s13 0.0217967 s23 0.4944876 | sin d -0.97988767 d 258.4894 Grad | J -3.254647e-02 | Fit-Rest 5.3e-15
+  Voll Z01, (s, sd) = (+1,-1): s12 0.3443437 s13 0.0101214 s23 0.5039890 | sin d -0.95084918 d 288.0384 Grad | J -2.249591e-02 | Fit-Rest 2.7e-15
+  Voll Z01, (s, sd) = (-1,+1): s12 0.3443437 s13 0.0101214 s23 0.5039890 | sin d +0.95084918 d 71.9616 Grad | J +2.249591e-02 | Fit-Rest 2.7e-15
+
+Was die Abbildung liefert und was nicht:
+  (a) Die Winkel (s12, s13, s23) passen nur zu den Paaren (s,sd) = (+1,+1), (-1,-1) (Produkt s*sd = +1); (+1,-1), (-1,+1) geben s12 0.3438 (anderer Zweig). Das gilt fuer die H176-Form und fuer Z01 gleich.
+  (b) Das Produkt s*sd = +1 steht in S8 ((-1)*(-1)) und im Winkelfit; der Absolutwert sd = -1 (und damit sin d < 0) kommt in beiden Faellen NUR aus der S8-Ablesung der Kette. Die Abbildung (A) liefert dafuer nichts: sie existiert nicht (K1).
+  (c) Das relative Vorzeichen +tan x (Fall kappa = +tan x aus k373, nach 16 Faellen gewaehlt) gegen die Richtung d(a_176 = -39.23) ist gegen Z01 (a = -31.13) nur naeherungsweise festgelegt: die naechste Stellung ist die mit s = +1 (Abstand 0.439), die mit s = -1 hat Abstand 1.951.
+  (d) S8 (s, sd) stammt aus den Feldern der Kette (k658: fields_from(D15, NC[0]), sigma_of, phase_rel), die zu Z01 gehoeren. Fuer die Ein-Feld-Form gibt es keine solche Felderkonfiguration (Richtung nicht in der Ebene). Der Wert (-1,-1) ist hier ubertragen, nicht hergeleitet.
+  Ergebnis C (bedingt auf die Uebertragung): sin d = -0.97708, d = 257.7089 Grad (= 360 - 102.2911; cos d = -0.2129); Register-Zeile '77,7 Grad / zusammen 282 Grad': 360 - 77.7 = 282.3 ist der Quadrant cos d > 0, das Modell hat cos d < 0 (257.71 Grad), vgl. H468.
+
+=============================================================================================================================
+D  Kontrolle: Gegenvorzeichen von x gegen B2-Partner und -G
+=============================================================================================================================
+R K1 R = -K1: True; R K2 R = +K2: True; R Nhat(sb) R = Nhat(-sb): True; R Cmat(rho,d) R = Cmat(rho,-d): True
+B2-Partner von +tan x u: P' = -R P R = tan x (K1 - K2)/sqrt2: True
+  Partner (sb = -1, sd = +1): s12 0.3018522 s13 0.0222940 s23 0.4953712 | sin d -0.97707884 d 257.7089 Grad | J -3.273812e-02 | Fit-Rest 1.3e-14
+  gleiche Winkel wie H176 (+1,+1): max|d(s12,s13,s23)| = 2.2e-16; sin d + sin d(H176) = -4.44e-16
+  Gegenvorzeichen von tan x bei festem sd: (-1,+1) s12 0.34379 s13 0.01281 sin d +0.95699: andere Winkel, also kein Partner (kein B2, kein G-Spiegel).
+  x -> +x (tan und Neutrinoversatz zusammen), sd = +1: s12 0.3018522 s13 0.0222940 s23 0.4953712 | sin d +0.97707884 d 102.2911 Grad | J +3.273812e-02 | Fit-Rest 2.0e-15
+  x -> -x (tan und Neutrinoversatz zusammen), sd = +1: s12 0.3512954 s13 0.0013829 s23 0.4994241 | sin d -0.58831376 d 323.9626 Grad | J -5.214819e-03 | Fit-Rest 7.6e-15
+  -G als komplexe Konjugation ((s, sd) = (-1,-1) statt (+1,+1)): sin d = -0.97708 bei gleichen Winkeln; das ist die S8-Wahl selbst, nicht ein Partner.
+  B2-Partner in Konvention F (sd = +1, sb = -1): sin d = -0.97708; in der Kette (sd = -1) kehrt sich das um (+0.97708). Gegenvorzeichen heisst also B2-Partner oder -G, nicht ein anderes x (x -> -x oder tan x -> -tan x aendern die Winkel).
+  H449: unter S6, S8, H263 ist fuer Z01 nur die Basis (sb = +1, sd = -1) erreichbar; fuer die H176-Form ist das nicht neu hergeleitet (siehe C(d)).
+
+Ende k699.
