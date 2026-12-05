@@ -1,0 +1,173 @@
+======================================================================================================================================================
+H465 (k695)  Ist 'Leptonen = Zustaende positiver Energie' im Bestand begruendet, und haelt dann die Spannung zu Z01?  Teile A-D gemaess Vorab_H465.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 14 s; (N)-Tripel 1344; delta_I = pi/12; delta_Re(Z01) = (pi/6 - x)/2 = 0.242011; Repo-Wurzel relativ: notes/research/hilbert_shift_felder_2026_11_24
+
+======================================================================================================================================================
+D  Kontrollen (zuerst)
+======================================================================================================================================================
+D1  H464 (M = 2, x = 1,5): Triplett +2.000000 (erwartet +2), Singulett -1.575571 (erwartet -1,575571 = (sqrt97-13)/2 = -1.575571), Spinmittel +1.106107 (erwartet (sqrt97-1)/8 = +1.106107)
+D2  gegen k693/k694-Funktionen: Ea_avg(1,5; 2) - Ea_avg(0; 2) = +1.106107; Ea_trip: +2.000000; H463 Z-b: Eb(1,5) - Eb(0) = -0.500000 (erwartet -0,5); Z-c1 -1.106107
+D3  stetig verfolgtes E++ aus der 4x4-Matrix gegen sx + sqrt(M^2 + s^2 x^2), auch bei ungleichen/stark verschiedenen Massen (0,0016 / 5,6): max Abweichung 1.8e-15
+D4  H440-Form: Eigenwerte (J = 0,5; G = 1) [-2.061553, -0.5, 0.5, 2.061553] gegen {-+sqrt(J^2+4G^2) = 2.061553, +-J}; Grundzustand-Differenz E0(1,5) - E0(0) = -0.500000
+D5  k694 E4 (Kurz): Rest der su(2)-Relationen fuer L(e_a) auf den 7 Quaternion-Geraden min/max 11.314/11.314 (> 0: kein su(2) auf S); |exp(2 pi G) + 1| = 4.2e-15 (nur Z2-Holonomie, H247 A2)
+D6  Brannen: l_k(d = 2/9) = [2.379438, 0.04035, 0.580212] (k517: [2,379438; 0,04035; 0,580212] in anderer Reihenfolge); Sum l = 3.000000, K = Sum l^2/(Sum l)^2 = 0.666667 (2/3); sqrt(m_e/m_tau) = 0.016958 gegen l_e/l_tau = 0.016958; sqrt(m_mu/m_tau) = 0.243844 gegen 0.243844
+
+======================================================================================================================================================
+A  Fundstellen je Kandidat (git grep / Zeilensuche im Bestand; Datei:Zeile), Wortwahl: positive Energie/Frequenz, Teilchen, Anregung, Vakuum, Grundzustand, e^{tG}, Zeitrichtung
+======================================================================================================================================================
+A0  Schlagwort-Zaehlung ueber notes/, sources/research, paper/, wiki/ (ohne H462-H465-Ordner und Wiki-Nachtraege), git grep -nIiE:
+   'Lepton' & 'positive(r) Energie'    :   5 Treffer in  5 Dateien
+        notes/research/Seed_Liste.md:180:- 05.12.2026, H464 (widerlegt): **Zahl gleich (6 Zahlen, 1 Bit, 9 Setzungen).** Der Bestand bildet die Lepton-Sektoren nicht ohne Wahl auf die Zwei-Teilchen-Rechnung a
+        paper/physics-standalone/sections/03-frames.tex:176:\paragraph{Do M and T leak energy into each other? (H436, H438--H445; \rnd{v5-r19}, \rnd{v5-r20}).} Layers v5-r19 and v5-r20 ask whether the matter 
+        paper/preprint-de/sections/08-tests.tex:307:\emph{Leck zwischen Materie-Frame M und Dual-Frame T} (H436, H438 bis H445): Das stetige Leck ist eine Dualitätsdrehung und im Fluss unsichtbar, die Energie
+        wiki/Inhalt.md:11:**Nachtrag vom 04.12.2026, v5-r20.** Die Tests H441 bis H445 stehen als Runde v5-r20 im Companion (Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung; Seed-Liste durchge
+        wiki/Vorhersagen-und-Tests.md:11:**Nachtrag vom 04.12.2026, v5-r20.** Die Tests H441 bis H445 stehen als Runde v5-r20 im Companion (Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung; See
+   'positive Frequenz' (alle)          : 165 Treffer in 67 Dateien
+   'Ein-Teilchen-Raum' (alle)          :  25 Treffer in 14 Dateien
+   'Leptonvakuum'                      :  41 Treffer in 25 Dateien
+   'Grundzustand' & 'Lepton'           :   4 Treffer in  3 Dateien
+        notes/research/op5_bifocal_response_2026_11_18/OP5_Baryonenfreies_Neutrinopaar.md:11:Für vorgegebene stabile Konstituenten und den festen Zwei-Körper-Hamiltonoperator ist der Coulomb-Grundzustand unte
+        notes/research/op5_bifocal_response_2026_11_18/OP5_Baryonenfreies_Neutrinopaar.md:23:Auch das Paar selbst ist im Modell nicht schwach neutral. Im Coulomb-Grundzustand und in führender nichtrelativisti
+        notes/research/op5_bifocal_response_2026_11_18/OP5_Protonverband.md:47:Mit den gewöhnlichen Nukleonmassen, leichter Neutrinomasse und schwacher J-Kopplung ist er positiv, denn bereits $\Delta_{\rm fre
+        notes/research/op5_bifocal_response_2026_11_18/OP5_Schwacher_Rueckstoss.md:3:19. November 2026. Analytische Erkundung in M. Der [baryonenfreie Kandidat](OP5_Baryonenfreies_Neutrinopaar.md) enthält ein
+
+P1  Zeitrichtung S6 (Fluss e^{tG}, positive Frequenz):
+   P1a  notes/research/Seed_Liste.md:40  | | S6 | c ≠ 0, und die Zeitentwicklung ist der Fluss von c·G; positive Frequenz bezüglich dieser
+   P1b  notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:19  | - Positiv ist sie genau für K = 1. Die Positive-Frequenz-Einheit ist also eindeutig: I = sign
+   P1c  notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:14  | S7 ist keine eigene Setzung. Unter S6 (die Zeitentwicklung ist der Fluss von c·G mit c ≠ 0) ist
+   P1d  notes/research/hilbert_shift_felder_2026_11_24/s6_s7_eine_wahl_h404/Ergebnis_H404.md:32  | gie ≥ 0, Konvention e^{−iΩt}) ein Axiom der Quantenmechanik und kein Eintrag der Liste. S7 folg
+   P1e  notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:66  | eindeutig; I² = −1 (Rest 0); nur +R(e₈) macht beide Frequenzen positiv | K1 | **erfüllt** (Rec
+   P1f  notes/research/hilbert_shift_felder_2026_11_24/delta_cp_vorzeichen_h325/Ergebnis_H325_Delta_CP_Vorzeichen.md:71  | ive Frequenz legt i fest“ ist übliche Quantenmechanik, im Bestand nicht benutzt; (c) ℂ-lineares
+   P1g  notes/research/hilbert_shift_felder_2026_11_24/vorzeichenbit_s6_h410/Ergebnis_H410.md:19  | - Der Ein-Teilchen-Raum E₊ hat 8 komplexe Dimensionen: 1 im Kern, 1 in span{e₇, e₁₅}, 6 im fa
+   P1h  notes/research/hilbert_shift_felder_2026_11_24/vorzeichenbit_s6_h410/Ergebnis_H410.md:22  | - Auf E₊ tragen nur Q^L_{±e₈} den Inhalt einer Generation, also ν (q = 0) und e⁺ (q = 1) je e
+   P1i  notes/research/hilbert_shift_felder_2026_11_24/lepton_im_kern_h411/Ergebnis_H411.md:18  | - Auf E₊ hat der Kernzustand die Ruhe-Rate |G| = 3/2, alle sieben übrigen Zustände ½. Es gilt
+   P1j  notes/research/hilbert_shift_felder_2026_11_24/lepton_im_kern_h411/Ergebnis_H411.md:27  | - Mit Quarks: In keiner Generation und in keiner Wahl ist der Kernzustand der schwerste. Am s
+   P1k  sources/research/parts/v5-research-layers.tex:406  | away from the real field, (b) positive frequency fixes \(i\), (c) a \(\mathbb C\)-linear dictio
+   P1k  sources/research/parts/v5-research-layers.tex:1340  | e author from H317/H324); (b) positive frequency fixes \(i\) (standard,
+     Befund P1: S6 (H325/H404/H410) gibt fuer den Ein-Teilchen-Raum E+ = {v: I v = i v} (8 komplexe Dim., enthaelt nu (q=0) UND e+ (q=1) je einmal) 'positive Frequenz bezueglich des G-Flusses' (Energie H = |c||G|: 3/2 Kern, 1/2 Richtungen). Das ist die einzige Regel mit Gegenstueck zu 'positive Energie' fuer beide Lepton-Sektoren zugleich (H463 fand sie mit dem Schlagwort 'positiver Energie' nicht: 0 Treffer).
+     Grenzen: (i) Energie dort = Rate |G| (Flussfrequenz), nicht die Sprungamplitude m von H443; H411: Ruhe-Rate |G| als Masse scheitert, H442: Gamma = m nur Umbenennung (widerlegt). (ii) E+ ist ein Ein-Teilchen-Raum (Felder), H443/H464 braucht ZWEI Teilchen im Zustand ++ mit Kopplung; dafuer gibt es keine Regel. (iii) 'positive Frequenz' ist als Axiom der Quantenmechanik gefuehrt (H404), im Bestand sonst nicht benutzt (H325 K3 b). (iv) Die geladene Komponente auf E+ heisst e+ (Q = +1; Vorzeichen der Ladungsachse H409/H410 Bit/Konvention): das Etikett 'Teilchen/Antiteilchen' ist dort Konvention.
+
+P2  Teilchen gegen Antiteilchen (H443/H444, Ladungskonjugation C):
+   P2a  notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/Ergebnis_H443.md:18  | 2(m₁ + m₂)r²), **abstoßend**. Im Zweig beider negativer Energie (Paarzweig) gleicher Betrag, an
+   P2b  notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/Ergebnis_H443.md:42  | negative Energie), also dort, wo die Dirac-Theorie Antiteilchen-Zustände liest.
+   P2c  notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/Vorab_H443.md:27  | Vorzeichen so, dass beide im Grundzustand positiver Energie sind) + (κ/r)·W_op, W_op aus T1 (E
+   P2d  notes/research/hilbert_shift_felder_2026_11_24/teilchen_antiteilchen_h444/Ergebnis_H444.md:23  | or (Tensor C-ungerade). Damit H_C = H₀ − W, E₊₊ = M − sx + s²x²/(2M); Vernichtungskanal im Zwei
+   P2e  notes/research/hilbert_shift_felder_2026_11_24/teilchen_antiteilchen_h444/Ergebnis_H444.md:32  | 2, C 1 bei gleichen Massen). C braucht das Fermionen-Vorzeichen des Feldoperators (Standard de
+   P2f  notes/research/hilbert_shift_felder_2026_11_24/ladungserhaltung_ct003_h409/Ergebnis_H409.md:14  | als Konvention ausweist: das Vorzeichen der Achse relativ zur Uhr. CT-003 wird damit auf diese
+   P2g  notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:38  | die Hand, ψ ändert nichts. **Hand und Zeitrichtung sind zwei
+     Befund P2: Der Bestand fuehrt 'Leptonen = Teilchen, nicht Antiteilchen' nirgends als Regel. H443/H444 rechnen beide Zweige (++, --, Dirac-See A, Konjugation C) als Modellvarianten fuer zwei Teilchen ohne Lepton-Bezug; H443 Vorab:27 'beide im Grundzustand positiver Energie' ist eine Modellannahme. C vertauscht Re <-> Im nicht (H464 B5). Lesart C kehrt das Vorzeichen der Kopplung um (x -> -x): im Spinmittel unveraendert, spinaufgeloest vertauscht (Teil B, S-c).
+
+P3  Masse als Sprungamplitude / Brannen-Massen l_k^2 >= 0:
+   P3a  notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/Ergebnis_H442.md:9  | Γ = m ist im Bestand nur eine Umbenennung. Die Masse verbindet die beiden Chiralitäten eines Sp
+   P3b  notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/Ergebnis_H443.md:40  | mit Normierung κ = α (H441). Γ ist **nicht mehr gesetzt**: Γ = m folgt aus dem Chiralitätsspru
+   P3c  notes/research/hilbert_shift_felder_2026_11_24/bilder_zusammen_h300/Ergebnis_H300_Bilder_Zusammen.md:37  | (l_k = 1 + √2cos(d + 2πk/3)). Komplex gezählt: der leichteste Wert dreimal, die anderen je zwei
+   P3d  notes/research/hilbert_shift_felder_2026_11_24/spin_lift_kreis_h247/Ergebnis_H247_Spin_Lift_Kreis.md:21  | - **A2 Holonomie:** **S(2π) = −1**, S(4π) = +1. Das Feld ist auf dem Kreis ein Spinor. Kriteriu
+     Befund P3: l_k^2 >= 0 ist eine Betragsaussage; die Masse tritt in H = mX mit beiden Vorzeichen des Spektrums auf (+-m): sie legt |E| fest, nicht das Vorzeichen. Das Vorzeichen kommt erst aus der Zweigwahl (++ gegen --). Ein negatives l_k (X -> -X) aendert nur die Etiketten (Teil B, B3).
+
+P4  Grundzustand HS(0) gegen Anregung; Leptonvakuum:
+   P4a  notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:14  | **Vakuum.** Ein ruhendes, zirkulantes **Leptonvakuum W₀** mit den drei Diagonal-Eigenwerten
+   P4b  notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:54  | - **Das Vakuum** (K = ⅔, δ = 2/9, die drei l) ist eine Eingabe aus den Leptonen, keine Lösung d
+   P4c  notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:67  | → Der Autor wählte die Lesart „ein Vakuum, Sektoren schwingen".
+   P4d  notes/research/hilbert_shift_felder_2026_11_24/feldgleichung_h183/Ergebnis_H183_Sektoren_als_Vakua_einer_Feldgleichung.md:54  | (1) **Ein Vakuum, Sektoren als Schwingungen.** Das Vakuum ist der farblose Zustand bei 45°; Q
+   P4e  notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts/README.md:80  | Generation (Bild von C) ist der reine Kreis b = 0. HS(0) mit a = b hat in beiden Bildern glei
+   P4e2 notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts/README.md:33  | | HS(1) | Projektor auf eine Generation | Bild von C = reiner Kreisanteil (b = 0) | die Zerlegu
+   P4f  notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts/README.md:84  | - **a = b:** HS(0) ist die gleich gewichtete Summe beider C-Bilder, also Teilchen- und Antiteil
+   P4g  notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:42  | kein Wachstum. HS(0) kippt nicht von selbst. Im üblichen Sinn ist das also **keine spontane S
+     Befund P4: Zwei Lesarten stehen nebeneinander. (a) Leptonen = Vakuum W0 (Bilanz Z. 14, 54; Autor-Lesart 'ein Vakuum, Sektoren schwingen' Z. 67): dann ist ein Lepton keine Anregung ueber einem Vakuum, ++ (zwei Anregungen) hat keinen Stand. (b) HS(0) (a = b, beide Drehsinne) als Ursprungsfeld, eine Generation = reiner Kreis b = 0 (Teilchenbild, nur ein Drehsinn = ein Vorzeichen der Frequenz; Drehsinn ab HS(2) Konvention, rueckwaerts/README.md:33,79-80). Keine der beiden Lesarten ordnet die Lepton-Sektoren einem Energiezweig ++ zu.
+
+A-Gesamt: K1-Pruefung (Objekt = beide Lepton-Sektoren):
+   (1) S6/H404/H410: ja, auf der Ebene 'Ein-Teilchen-Raum E+, positive Frequenz bez. G-Fluss', fuer beide Sektoren zugleich, eindeutig (hergeleitet unter S6).
+   (2) Uebertragung auf die Energie der Sprungamplitude (H443 ++): kein Bestandssatz (H411, H442), Wörterbuch ohne Fundstelle.
+   (3) Widerspruch fuer dasselbe Objekt: kein anderer Satz weist E+ einen anderen Zweig zu; Z-b (H440 Grundzustand) und Dirac-See/Konjugation (H444) gelten fuer J_B-Paare bzw. Zwei-Teilchen-Modelle ohne Lepton-Bezug. Der Widerspruch Z-a gegen Z-b (H463) liegt in der Uebertragung, nicht in S6.
+
+======================================================================================================================================================
+B  Delta E = E(sigma_rel=+1) - E(sigma_rel=-1) im Zweig ++, je Spin-Kandidat, Kopplungsform, Rahmen, Hand und Brannen-Massen
+======================================================================================================================================================
+B0  Massensaetze (aufsteigend; Skala/Einheit je Satz gesetzt, Verhaeltnisse aus dem Bestand):
+    BE-A: Brannen-Einheiten: Im d = 2/9 (Koide, l^2), Re d = delta_Re(Z01)
+          Re: [0.0003993 0.3685 5.631]   Im: [0.001628 0.3366 5.662]
+    BE-B: Brannen-Einheiten: Im d = pi/12 (Baum, H464), Re d = delta_Re(Z01)
+          Re: [0.0003993 0.3685 5.631]   Im: [0 0.4019 5.598]
+    PHYS: Register in MeV: Re = Neutrinomassen H227, Im = e, mu, tau
+          Re: [3.79e-10 8.808e-09 5.011e-08]   Im: [0.511 105.7 1777]
+    Hinweis: In BE-A/B ist das Verhaeltnis der Skalen von Re und Im nicht aus dem Bestand (E3 H464: Skala gesetzt); BE gleiche Skala angenommen.
+
+B1  S-a / S-b / S-c im Zweig ++ (phi = 0, o = +1, exakt): Delta E fuer alle 9 Paare (Re_k, Im_l), x = F1 = 1,5 (BE-Saetze; Einheit wie die Massen), M = m_R + m_I
+    Satz  Paar (k,l)          m_R          m_I            M |    Triplett   Singulett  Spinmittel      p* | tiefer (Tripl./Sing./3:1)
+    BE-A  (0,0)       0.000399327   0.00162812   0.00202744 |   +2.997974   -0.002027   +2.247974  0.9993 | -1 / +1 / -1
+    BE-A  (0,1)       0.000399327     0.336646     0.337045 |   +2.700355   -0.324441   +1.944156  0.8927 | -1 / +1 / -1
+    BE-A  (0,2)       0.000399327      5.66173      5.66213 |   +1.695320   -2.929583   +0.539094  0.3666 | -1 / +1 / -1
+    BE-A  (1,0)          0.368469   0.00162812     0.370097 |   +2.674886   -0.354903   +1.917439  0.8829 | -1 / +1 / -1
+    BE-A  (1,1)          0.368469     0.336646     0.705115 |   +2.452349   -0.650207   +1.676710  0.7904 | -1 / +1 / -1
+    BE-A  (1,2)          0.368469      5.66173      6.03019 |   +1.683761   -3.006017   +0.511317  0.3590 | -1 / +1 / -1
+    BE-A  (2,0)           5.63113   0.00162812      5.63276 |   +1.696304   -2.923184   +0.541432  0.3672 | -1 / +1 / -1
+    BE-A  (2,1)           5.63113     0.336646      5.96778 |   +1.685625   -2.993531   +0.515836  0.3602 | -1 / +1 / -1
+    BE-A  (2,2)           5.63113      5.66173      11.2929 |   +1.599185   -3.636434   +0.290280  0.3054 | -1 / +1 / -1
+    BE-B  (0,0)       0.000399327            0  0.000399327 |   +2.999601   -0.000399   +2.249601  0.9999 | -1 / +1 / -1
+    BE-B  (0,1)       0.000399327     0.401924     0.402323 |   +2.650695   -0.384374   +1.891927  0.8734 | -1 / +1 / -1
+    BE-B  (0,2)       0.000399327      5.59808      5.59848 |   +1.697465   -2.915654   +0.544185  0.3680 | -1 / +1 / -1
+    BE-B  (1,0)          0.368469            0     0.368469 |   +2.676125   -0.353408   +1.918742  0.8833 | -1 / +1 / -1
+    BE-B  (1,1)          0.368469     0.401924     0.770392 |   +2.415877   -0.704924   +1.635677  0.7741 | -1 / +1 / -1
+    BE-B  (1,2)          0.368469      5.59808      5.96654 |   +1.685663   -2.993282   +0.515927  0.3603 | -1 / +1 / -1
+    BE-B  (2,0)           5.63113            0      5.63113 |   +1.696359   -2.922828   +0.541562  0.3672 | -1 / +1 / -1
+    BE-B  (2,1)           5.63113     0.401924      6.03306 |   +1.683677   -3.006585   +0.511111  0.3590 | -1 / +1 / -1
+    BE-B  (2,2)           5.63113      5.59808      11.2292 |   +1.599742   -3.631890   +0.291834  0.3058 | -1 / +1 / -1
+    Vorzeichenmuster (Triplett > 0, Singulett < 0, Spinmittel > 0) in 18 von 18 Zeilen
+
+B2  PHYS-Satz (Verhaeltnisse x/M frei, da die Skala von W[G] gegen die Masse nicht aus dem Bestand folgt): Vorzeichen ueber x/M in [1e-6, 1e6] (log, 241 Punkte) fuer alle 9 Paare, stabile Formel
+    6507 Punkte (3 Saetze x 9 Paare x 241): Verletzungen von (Triplett > 0, Singulett < 0, Spinmittel > 0): 0; noetiges Singulettgewicht p* in [0.250000, 1.000000] (p* > 1/4 genau dann, wenn Spinmittel > 0)
+    analytisch: sqrt(M^2+u^2) - M = u^2/(sqrt(M^2+u^2)+M) > 0 => Triplett x + (..) > 0; Singulett: sqrt(M^2+9x^2) < M + 3x => < 0; Spinmittel (3 d2(x) + d2(3x))/4 > 0 (Summe positiver Terme, erste Ordnung faellt weg).
+
+    Tabelle Delta E / M und p* gegen x/M (Spinmittel, unabhaengig vom Massensatz, nur M-Summe):
+         x/M       dT/M       dS/M         dA/M       p*   Naeherung dA/M: klein 1,5 (x/M)^2, gross 1,5 (x/M)
+       0.001      0.001  -0.002996      1.5e-06  0.25038      1.5e-06 /     0.0015
+        0.01    0.01005   -0.02955   0.00014997  0.25379      0.00015 /      0.015
+         0.1      0.105     -0.256     0.014748  0.29086        0.015 /       0.15
+         0.5      0.618    -0.6972      0.28922  0.46990        0.375 /       0.75
+           1      1.414    -0.8377      0.85123  0.62800          1.5 /        1.5
+           2      3.236    -0.9172       2.1977  0.77915            6 /          3
+          10      19.05    -0.9833       14.042  0.95091          150 /         15
+       1e+03       1999    -0.9998         1499  0.99950      1.5e+06 /       1500
+
+B3  Numerik 4x4 (stetig verfolgtes E++): relativer Rahmen phi (12 Schritte), Hand o = +-1, x/M in {0,1; 0,75; 2}, alle 9 Paare der BE-Saetze (Spin: Triplett, Singulett, Spinmittel, auch x < 0 = Lesart C)
+    ausgeschlossen: 9 von 18 Paaren mit min(m_R, m_I) < 0,01 M (nahezu entartetes Niveau, die stetige Verfolgung ist dort nicht eindeutig; fuer diese Paare gilt nur die exakte Formel bei phi = 0, o = +1, B1/B2)
+    648 Zeilen, 20 s; Anteil Delta E < 0 / = 0 / > 0 (Genauigkeit der Nulltoleranz 1e-12; bei nahezu entarteten Niveaus kann die Verfolgung abweichen):
+    Triplett s=+1, x>0                                      :  0.157 /  0.000 /  0.843
+    Singulett s=-3, x>0                                     :  0.108 /  0.000 /  0.892
+    Spinmittel 3:1, x>0                                     :  0.000 /  0.000 /  1.000
+    Triplett, x<0 (Lesart C / spiegelverkehrte Kopplung)    :  0.157 /  0.000 /  0.843
+    Singulett, x<0                                          :  0.108 /  0.000 /  0.892
+    Spinmittel 3:1, x<0                                     :  0.000 /  0.000 /  1.000
+    phi = 0, o = +1: max Abweichung Numerik gegen exakte Formel 2.1e-14
+    Folge: Spinmittel 3:1 > 0 (sigma_rel = -1 tiefer) in 1.000 (x>0) bzw. 1.000 (x<0) der Zeilen, < 0 in 0.000 / 0.000; spinaufgeloest haengt das Vorzeichen vom Spinzustand, vom Rahmen und vom Kopplungsvorzeichen ab (wie H464).
+
+B4  Kopplungsform J_B-Paar (H440, spinfrei) als Kontrolle: H = -G(X1+X2) + J Z1 Z2, Spektrum {+-J, +-sqrt(J^2+4G^2)}; Zweig 'positive Energie' = oberstes Niveau, Grundzustand = unterstes; G = m (Brannen/Register-Paare), J = x = 1,5 bzw. x = r M
+    6507 Punkte: oberstes Niveau hebt sich (Delta E > 0) in allen? Verletzungen 0; Grundzustand senkt sich (Delta E < 0): Verletzungen 0. Beide Vorzeichen von J geben dasselbe (gerade in J), kein Spin.
+    Beispiel G = 1, J = 1,5: oberes Niveau +0.500000, Grundzustand -0.500000 (= H463 Z-b -0,5)
+    => In der spinfreien H440-Form ist das Vorzeichen fuer alle J, G und beide Vorzeichen von J eindeutig, aber es haengt am Zweig: oberer Zweig (positive Energie) hebt (sigma_rel = -1 tiefer), Grundzustand senkt (sigma_rel = +1 tiefer). H440 hat kein Gegenstueck in Re/Im (H464 B5).
+
+B5  S-b (festes Spinsystem aus dem Bestand): D5 zeigt kein su(2) und kein sigma1.sigma2; die Z2-Holonomie exp(2 pi G) = -1 gibt keinen Zustand und kein Gewicht. Zaehlregel S2 (Gewicht 2 je Spin, H316/H355/H362) zaehlt Moden einer Leiter, nicht die Zustaende von sigma1.sigma2. Es gibt also keinen Bestandssatz, der Triplett:Singulett gewichtet; 3:1 ist die Gleichgewichtung der vier Produktzustaende (Sektoren unterscheidbar, kein Austauschverbot).
+    Noetiges Singulettgewicht fuer 'sigma_rel = +1 tiefer' bei (M = 2, x = 1,5): p* = 0.5594 (Gleichgewichtung 0,25); Triplett allein: sigma_rel = -1 tiefer; Singulett allein: +1 tiefer.
+    S-c: Die erste Ordnung (+-x, spinabhaengig, im Spinmittel null) ist die einzige Quelle spinabhaengiger Vorzeichen; ohne sie (nur zweite Ordnung d2 >= 0) hebt jeder Spinzustand (Vorzeichen spinunabhaengig, -1 tiefer). Die Kopplung (X1X2 + Y1Y2)(sigma1.sigma2) enthaelt die erste Ordnung aber exakt (H443 T3).
+
+======================================================================================================================================================
+C  Gibt es eine Regel/Dynamik, die zwischen sigma_rel = +1 und -1 wechselt und Energie zur Auswahl macht?
+======================================================================================================================================================
+C1  Fluss von G (Zeit, S6) als Phasenverschiebung tau: Re_f(eps, j, +1, d0 + tau) (gemeinsame Phase aller drei m); |W[G]| als Funktion von tau, eps = +1 und -1, ueber alle 1344 (N)-Tripel:
+    |W| bei eps_R = +1: min 1.500000, max 1.500000; bei eps_R = -1: min 4.34e-16, max 8.50e-16  (|W| aendert sich unter dem Fluss nicht: sigma_rel ist eine Erhaltungsgroesse des Flusses)
+    kleinster Abstand zwischen der Fluss-Bahn von Re_f(eps = +1) (tau in 24 Schritten) und Re_f(eps = -1) (j = 0, 1, 2) ueber 200 Tripel: 1.7321 (> 0: kein Fluss verbindet die Zweige)
+C2  Energie und Wechsel: sigma_rel = +1 und -1 sind im Modell zwei Hamiltonians (x = 1,5 gegen x = 0), nicht zwei Zustaende eines Hamiltonians. Unter einem festen H ist die Energie erhalten; ein Wechsel braucht eine aenderung des Parameters x (Abstand r) oder einen Kontakt mit einem Reservoir (Dissipation). Der Bestand nennt weder das eine noch das andere fuer die Orientierung eps_R:
+   H324 notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:42  | üblichen Sinn ist das also **keine spontane Symmetriebrechung** (kein entartetes
+   H324 notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:90  | - **K2 nicht erfüllt.** G und D_θ sind unter der Zeitumkehr kovariant, und HS(0) ist stabil. De
+   H463 notes/research/hilbert_shift_felder_2026_11_24/energiezweig_h463/Ergebnis_H463.md:7  | b, gehört aber keinem Zweig). K3 zweigabhängig; Z-d (nur Spektrum des Massenoperators) bevorzug
+   H462 notes/research/hilbert_shift_felder_2026_11_24/kopplung_w_h462/Ergebnis_H462.md:30  | - **C1 (trennt, Übertragung).** Regel: „Grundzustand = Energieminimum; Bindung zweiter Ordnung
+   H461 notes/research/hilbert_shift_felder_2026_11_24/hand_g_orientierung_h461/Vorab_H461.md:12  | Auswahlregel. Dann ist σ_rel keine Wahl, und B4 ist wieder nur t ∈ ℤ₃.
+   H428 notes/research/Seed_Liste.md:28  | d entgegengesetztes sin δ_CP; H428: B2 = Ort-Spiegelung R(0 ↔ 2) mit Konjugation K; spektrum-in
+    Suche 'Energieminimum / energetisch bevorzugt / Energie waehlt / Auswahlregel' im Bestand: einzige Regel mit Energie als Auswahl ist H440/H462 C1 'Grundzustand = Energieminimum' fuer J_B-Paare (Z-b, senkt mit |J|, ohne Bild in Re/Im, H464 B5); H324: Zweige = getrennte Anfangsbedingungen, 'Anfangsbedingung oder Ausgang einer Messung', keine Instabilitaet; B2/B4: spektrum-invariant bzw. gesetzte diskrete Wahl.
+C3  Groessenordnung: Delta E / M = 1,5 (x/M)^2 fuer x << M, 1,5 x/M fuer x >> M (Spinmittel, Tabelle B2); die Skala von x = |W[G]| (G-Fluss-Einheit) gegen die Masse (Brannen-Einheit l^2 bzw. MeV) ist im Bestand nicht festgelegt (E3). Mit x = 1,5 in Brannen-Einheiten ist Delta E / M zwischen:
+    BE-A: 0.0257 ... 1109 (Spinmittel); fuer gleiche Rangpaare (k = l): 1109, 2.378, 0.0257
+    BE-B: 0.02599 ... 5633 (Spinmittel); fuer gleiche Rangpaare (k = l): 5633, 2.123, 0.02599
+    Fuer eine Auswahl muesste Delta E gegen eine Energie des Reservoirs/der Fluktuation verglichen werden; eine solche Skala (kT, Hubble, Lambda) steht nicht im Modell der Kopplung (H462, H463).
+
+Laufzeit 35 s.  Ende k695.
