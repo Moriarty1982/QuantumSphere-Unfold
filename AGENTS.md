@@ -166,6 +166,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   jede Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Ein Eintrag fällt nur weg, wenn er aus den
   übrigen hergeleitet ist (Urteil „trägt“); Umbenennen zählt nicht. Die Liste im selben PR fortschreiben. Rückwärts aus Messwerten
   bestimmte Größen heißen „rückwärts bestimmt“ und zählen nicht als Herleitung.
+- **Runde bei gefallenem Seed-Eintrag selbstständig** (Auftrag des Autors vom 05.12.2026): Sobald nachgewiesen ist, dass ein Bit oder ein Input der Seed-Liste nicht mehr gebraucht wird, weil er aus dem Modell selbst folgt, und keine weiteren Prüfungen dazu offen sind, baut der ausführende Thread die zugehörige Companion-Runde ohne Rückfrage ein (samt Wiki und Übergabe; Merge wie üblich bei grüner CI). Die Streichung des Eintrags selbst bleibt Entscheidung des Autors.
 - **Krypto-Werkzeuge wachsen mit** (Wunsch des Autors vom 04.12.2026): Beim optionalen Krypto-/Zufallscheck (`tools/krypto/`, Skills `crypto-pattern-scan`, `chance-look-elsewhere`) erweitert der ausführende Thread Werkzeug und Skill ohne Rückfrage per PR, wenn eine Methode fehlt oder ein bestätigter Befund gesichert werden soll; Regel, Vertrag und Änderungslog in `tools/krypto/METHODEN.md`. Nur diagnostisch, jede neue Methode mit Nullmodell-Test in der CI, Schwellen nie an Wunschergebnisse anpassen.
 - **Ehrlicher Status:** offene Probleme (OP1–OP5, C5, C6/T2) nicht als geschlossen darstellen. Die Guards stehen im
   jeweiligen Ledger der Runde.

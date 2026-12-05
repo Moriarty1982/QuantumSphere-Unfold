@@ -10,6 +10,8 @@ Werkzeugunabhängig. Gilt für das Projekt Quantum Sphaera: lokaler Ordner `Quan
 > Wo unten `v4.10.0-rNN`/`v4100` steht, gilt für neue Runden diese Zählung. Die Runden bis v4.10.0-r86 behalten ihre Namen.
 
 ## Vorher
+
+- Fällt ein Seed-Eintrag (Bit oder Input folgt aus dem Modell, keine Prüfungen dazu offen), die Runde ohne Rückfrage einbauen (Auftrag des Autors vom 05.12.2026, siehe `AGENTS.md`); die Streichung selbst entscheidet der Autor.
 1. **Stand lesen, nicht raten.** Lokal `AGENTS.md` (Rundentabelle, aktueller Stand) und `git log --oneline -5` ansehen,
    auf GitHub `git log origin/main`. Die letzte Runde steht am Ende von
    `sources/research/parts/v4100-post-release-layers.tex` (Runden bis v4.9.0-r86 in `v490-post-release-layers.tex`).
