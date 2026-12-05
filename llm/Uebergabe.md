@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · Runde v5-r26 (H468, H469, S9 gestrichen) · Claude-Thread „Companion-Runde v5-r26“
+
+- **Runde v5-r26** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r26-s9-bridge` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r26.1 und v5-r26.2: H468, H469, dazu Entscheidung, Berichtigungen, Bilanz), Ordner `notes/research/v5_r26_s9_bruecke/` (README, `rounds/v5_r26_round.tex`), Eintrag `layer-v5-r26-s9-bridge` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r27), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
+- **Inhalt:** H468 trägt teilweise (sin δ_CP = −0,97989, 258,49° aus S6, S8, B4 ohne S9; Zeile H176 nur mit übertragener S8-Ablesung), H469 widerlegt (Ein-Feld-Form keine Stellung des vollen Modells; abgelöster Fit-Kandidat k373). Entscheidung des Autors 05.12.2026: S9 gestrichen, Brückenaussage zur Quarkseite. Berichtigungen: Etikett in H458 nur in Konvention F; Quadrant „≈ 282°“ im Register v5.10.0 ist 257,71°.
+- **Seed-Liste:** 6 Zahlen, 1 Bit, 8 Setzungen (`Seed_Liste.md` bereits aktuell). Register v5.9.0 und v5.10.0 unverändert, OP4 offen, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Artikel-Stand:** Deutscher Preprint und „One Object, Three Frames“ stehen weiter auf v5-r25; **nicht auf v5-r26** nachgezogen (S9 gestrichen, Seed-Liste 6/1/8, Berichtigungen).
+- Nummern: nächste Runde v5-r27; H468, H469 (k698, k699) sind in v5-r26; nächste freie Nummern ab H470, k700 (gegen parallele Threads prüfen).
+
 ## 05.12.2026 · Runde v5-r25 (H460–H467, relative Orientierung hinter B4) · Claude-Thread „Companion-Runde v5-r25“
 
 - **Runde v5-r25** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r25-b4-orientation` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r25.1 bis v5-r25.8: H460 bis H467, dazu Bilanz), Ordner `notes/research/v5_r25_b4_orientierung/` (README, `rounds/v5_r25_round.tex`), Eintrag `layer-v5-r25-b4-orientation` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r26), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
