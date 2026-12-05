@@ -1,0 +1,134 @@
+======================================================================================================================================================
+H459 (k689)  Ist der Ausschluss der umgekehrten Reihenfolge g^-1 durch die Bahn robust?  Teile A-D gemaess Vorab_H459.md (ohne Urteil)
+======================================================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; Re-Feldphase delta0 = pi/12, Richtungen tN = (e1,e2,e4); (N)-Tripel 1344; Importzeit 13 s.
+Konventionen: siehe Kopf der Datei (tau_{+G} = PSI g, tau_{-G} = PSIB g = K tau K; Konfiguration c = (s_Re, Reihenfolge, j); K-Abbildung M(s,o,j) = (-s, flip o, -j)).
+
+======================================================================================================================================================
+C0  Wie wird der Bahnoperator tau gebaut? (zuerst, A und C benutzen es)
+======================================================================================================================================================
+C0.1 I = -2 Gm auf den Richtungen (k517): |I + 2 Gm| = 6.1e-17; |I - 2 Gm| = 2.0e+00; I^2 = -1 auf den Richtungen: 1.2e-16
+C0.2 psi_{+G} := exp((2pi/3) I_{+G}) aus Gm gebaut: |psi_{+G} - PSI| = 0.0e+00; psi_{-G} (G -> -G): |psi_{-G} - PSIB| = 0.0e+00; PSIB = K PSI K: 0.0e+00
+     Beide nur durch das Vorzeichen von G verschieden; die Drehung +2 pi/3 (nicht -2 pi/3) als Faktor des Operators ist H300 (tau = psi g), nicht aus G hergeleitet.
+C0.3 g = both(autom(n_k -> n_(k+1))) (k683 g_op, k660 build): |g(k683) - g_for(tN)| = 0.0e+00; g n'_k = n'_(k+1): True; g^3 = 1: True; [g, psi] = 0: 0.0e+00; K g K = g: 0.0e+00
+C0.4 Im-Sektor (k660 build(tN, 15 Grad)): g_Im = g_Re: 0.0e+00; tau_Im = tau_Re (PSI g): 0.0e+00; Objekt PSI identisch (k660 gegen k683): True; Im-Bahn U_k = tau^k U_0: 1.1e-16
+C0.5 tau^3 = 1: True, True; K tau_{+G} K = tau_{-G}: 0.0e+00
+     In den Bahnoperator geht s_Re (das Vorzeichen der Zeitrichtung im Feld) NICHT ein: tau_{+-G} haengt nur von Gm (Vorzeichen in psi) und der Richtungsfolge g ab; s_Re steckt nur in den Feldern W_k (Phase -s_Re delta).
+
+======================================================================================================================================================
+A  Bahn-Rest fuer Reihenfolge g und g^-1, alle t (j = 0,1,2), s_Re = +-1; Operator tau_{+G} (PSI g) und tau_{-G} (PSIB g)
+======================================================================================================================================================
+A1  Kanonisch (e1,e2,e4), delta0 = pi/12.  Spalten: s_Re | Reihenfolge | j | (t, eps) | Rest mit tau_{+G} | Rest mit tau_{-G}
+    +1 | g    | 0 | t = 0, eps = +1 | 2.72e-16 | 1.50e+00
+    +1 | g    | 1 | t = 2, eps = +1 | 6.66e-16 | 1.50e+00
+    +1 | g    | 2 | t = 1, eps = +1 | 6.66e-16 | 1.73e+00
+    +1 | g^-1 | 0 | t = 0, eps = -1 | 1.50e+00 | 8.82e-16
+    +1 | g^-1 | 1 | t = 1, eps = -1 | 1.50e+00 | 8.36e-16
+    +1 | g^-1 | 2 | t = 2, eps = -1 | 1.73e+00 | 2.78e-16
+    -1 | g    | 0 | t = 0, eps = +1 | 3.33e-16 | 1.50e+00
+    -1 | g    | 1 | t = 2, eps = +1 | 3.33e-16 | 1.73e+00
+    -1 | g    | 2 | t = 1, eps = +1 | 3.89e-16 | 1.50e+00
+    -1 | g^-1 | 0 | t = 0, eps = -1 | 1.50e+00 | 7.77e-16
+    -1 | g^-1 | 1 | t = 1, eps = -1 | 1.73e+00 | 8.88e-16
+    -1 | g^-1 | 2 | t = 2, eps = -1 | 1.50e+00 | 5.28e-16
+A2  Abhaengigkeit von s_Re (feste Reihenfolge, j, Operator): Bahn-Entscheidung (Rest < 1e-9) bei s_Re = +1 und -1 gleich in 12 von 12 Faellen; max Abweichung der bestandenen Reste 3.3e-16; die Reste der durchgefallenen Faelle (1,50 oder 1,73) unterscheiden sich je j (beobachtet: 1,50/1,73 zwischen j = 1 und j = 2 vertauscht), die Entscheidung nicht. Die Bahn sieht s_Re nicht.
+A3  Die vier Paarungen (Reihenfolge x Operator), alle j und beide s_Re: kleinster / groesster Rest
+    Reihenfolge g    mit tau_{+G}: min 2.72e-16, max 6.66e-16  -> Bahn ja
+    Reihenfolge g    mit tau_{-G}: min 1.50e+00, max 1.73e+00  -> Bahn nein
+    Reihenfolge g^-1 mit tau_{+G}: min 1.50e+00, max 1.73e+00  -> Bahn nein
+    Reihenfolge g^-1 mit tau_{-G}: min 2.78e-16, max 8.88e-16  -> Bahn ja
+A4  Exponent umgekehrt (tau^-k K_0 = K_(-k)) statt tau^k K_0 = K_k, g^-1 mit tau_{+G}/tau_{-G}, g mit tau_{+G}/tau_{-G} (s_Re = +1, j = 0,1,2): max Rest
+    g    tau_{+G}: tau^k K_0 = K_k: 6.66e-16; tau^-k K_0 = K_(-k): 8.60e-16
+    g    tau_{-G}: tau^k K_0 = K_k: 1.73e+00; tau^-k K_0 = K_(-k): 1.73e+00
+    g^-1 tau_{+G}: tau^k K_0 = K_k: 1.73e+00; tau^-k K_0 = K_(-k): 1.73e+00
+    g^-1 tau_{-G}: tau^k K_0 = K_k: 8.82e-16; tau^-k K_0 = K_(-k): 6.66e-16
+A5  Alle (N)-Tripel (1344), delta0 = pi/12 und 0.3, 12 Konfigurationen (s_Re, Reihenfolge, j) x Operator tau_{+-G} (g aus dem eigenen Tripel gebaut): Rest-Verteilung je (Reihenfolge, Operator)
+    Reihenfolge g    mit tau_{+G}: 16128 Zeilen, min 1.11e-16, max 8.33e-16; Anteil Rest < 1e-9: 1.0000; Anteil Rest >= 1: 0.0000
+    Reihenfolge g    mit tau_{-G}: 16128 Zeilen, min 1.43e+00, max 1.73e+00; Anteil Rest < 1e-9: 0.0000; Anteil Rest >= 1: 1.0000
+    Reihenfolge g^-1 mit tau_{+G}: 16128 Zeilen, min 1.43e+00, max 1.73e+00; Anteil Rest < 1e-9: 0.0000; Anteil Rest >= 1: 1.0000
+    Reihenfolge g^-1 mit tau_{-G}: 16128 Zeilen, min 2.78e-16, max 1.39e-15; Anteil Rest < 1e-9: 1.0000; Anteil Rest >= 1: 0.0000
+A6  Sechs (t, eps) wie H454 Teil C1 (s_Re = +1, tau_{+G}) und deren G-Spiegel (s_Re = -1, tau_{-G}, gleiche (t, eps)):
+    t = 0, eps = +1 (g, j = 0): +G (s_Re = +1, tau_{+G}) Rest 2.72e-16 -> Bahn; -G (s_Re = -1, tau_{-G}) Rest 1.50e+00 -> keine Bahn
+    t = 1, eps = +1 (g, j = 2): +G (s_Re = +1, tau_{+G}) Rest 6.66e-16 -> Bahn; -G (s_Re = -1, tau_{-G}) Rest 1.50e+00 -> keine Bahn
+    t = 2, eps = +1 (g, j = 1): +G (s_Re = +1, tau_{+G}) Rest 6.66e-16 -> Bahn; -G (s_Re = -1, tau_{-G}) Rest 1.73e+00 -> keine Bahn
+    t = 0, eps = -1 (g^-1, j = 0): +G (s_Re = +1, tau_{+G}) Rest 1.50e+00 -> keine Bahn; -G (s_Re = -1, tau_{-G}) Rest 7.77e-16 -> Bahn
+    t = 1, eps = -1 (g^-1, j = 1): +G (s_Re = +1, tau_{+G}) Rest 1.50e+00 -> keine Bahn; -G (s_Re = -1, tau_{-G}) Rest 8.88e-16 -> Bahn
+    t = 2, eps = -1 (g^-1, j = 2): +G (s_Re = +1, tau_{+G}) Rest 1.73e+00 -> keine Bahn; -G (s_Re = -1, tau_{-G}) Rest 5.28e-16 -> Bahn
+    Bahn laesst zu: mit +G [(0, 1), (1, 1), (2, 1)] (alle eps = +1: True); mit -G [(0, -1), (1, -1), (2, -1)] (alle eps = -1: True)
+A7  Gemischte Lesarten (nur zur Einordnung): s_Re = -1 mit tau_{+G} (Operator nicht umgebaut) und s_Re = +1 mit tau_{-G}:
+    s_Re = -1, tau_{+G}: Reihenfolge g: max Rest 3.89e-16; Reihenfolge g^-1: min Rest 1.50e+00
+    s_Re = +1, tau_{-G}: Reihenfolge g: max Rest 1.73e+00; Reihenfolge g^-1: min Rest 2.78e-16
+    (kanonisch: +G: g exakt 0 (<1e-12), g^-1 >= 1 in allen 16128 Zeilen: True; -G: umgekehrt: True)
+
+======================================================================================================================================================
+B  Ist (t, eps, s_b) = (2, -, -1) das Bild von (0, +, +1) unter K o (G -> -G) o (j -> -j)?
+======================================================================================================================================================
+B1  Identitaet H447 T1: C . Feld(s, o, j) = Feld(-s, flip o, -j mod 3) und C . Strom = Strom, 12 Konfigurationen x 1344 Tripel x 2 delta0 (Rest max), sowie C PSI C = PSIB, C g C = g:
+    max |C W_k(c) - W_k(M c)| = 2.2e-15; max |C K_k(c) - K_k(M c)| = 2.7e-15; |C PSI C - PSIB| = 0.0e+00
+    Folge: Bahn-Rest(c; tau_{+G}) = Bahn-Rest(M c; tau_{-G}) exakt: max Abweichung ueber 12 Konfigurationen 2.4e-15
+B2  Lage a(phi) (Ebene S) und s_b fuer die 12 Konfigurationen (kanonisch, delta0 = pi/12), K-Bild M(c):
+    c = (s_Re, o, j) | (t, eps) | a(phi) [Grad] | a - Z01 | Z01 exakt | Klasse (rows_a, sIm = +1) | M(c) | a(M c) | Klasse(M c)
+    (1, 'g', 0)        | t=0,eps=+1 |  -31.133807 |   -0.0000 | True  | s_b +1 Basis                       | (-1, 'g^-1', 0)    |  -31.133807 | s_b +1 Basis
+    (1, 'g', 1)        | t=2,eps=+1 |  +88.866193 | +120.0000 | False | keiner                             | (-1, 'g^-1', 2)    |  +88.866193 | keiner
+    (1, 'g', 2)        | t=1,eps=+1 | -151.133807 | -120.0000 | False | s_b -1 passt(0,01)                 | (-1, 'g^-1', 1)    | -151.133807 | s_b -1 passt(0,01)
+    (1, 'g^-1', 0)     | t=0,eps=-1 |  +91.133807 | +122.2676 | False | keiner                             | (-1, 'g', 0)       |  +91.133807 | keiner
+    (1, 'g^-1', 1)     | t=1,eps=-1 |  -28.866193 |   +2.2676 | False | s_b +1 passt(0,01)                 | (-1, 'g', 2)       |  -28.866193 | s_b +1 passt(0,01)
+    (1, 'g^-1', 2)     | t=2,eps=-1 | -148.866193 | -117.7324 | False | s_b -1 Partner                     | (-1, 'g', 1)       | -148.866193 | s_b -1 Partner
+    (-1, 'g', 0)       | t=0,eps=+1 |  +91.133807 | +122.2676 | False | keiner                             | (1, 'g^-1', 0)     |  +91.133807 | keiner
+    (-1, 'g', 1)       | t=2,eps=+1 | -148.866193 | -117.7324 | False | s_b -1 Partner                     | (1, 'g^-1', 2)     | -148.866193 | s_b -1 Partner
+    (-1, 'g', 2)       | t=1,eps=+1 |  -28.866193 |   +2.2676 | False | s_b +1 passt(0,01)                 | (1, 'g^-1', 1)     |  -28.866193 | s_b +1 passt(0,01)
+    (-1, 'g^-1', 0)    | t=0,eps=-1 |  -31.133807 |   -0.0000 | True  | s_b +1 Basis                       | (1, 'g', 0)        |  -31.133807 | s_b +1 Basis
+    (-1, 'g^-1', 1)    | t=1,eps=-1 | -151.133807 | -120.0000 | False | s_b -1 passt(0,01)                 | (1, 'g', 2)        | -151.133807 | s_b -1 passt(0,01)
+    (-1, 'g^-1', 2)    | t=2,eps=-1 |  +88.866193 | +120.0000 | False | keiner                             | (1, 'g', 1)        |  +88.866193 | keiner
+B3  Quelle Z01: c0 = (1, 'g', 0) = (t = 0, eps = +); gespiegelte Loesung: cm = (1, 'g^-1', 2) = (t = 2, eps = -) (H458: Lage -148,87 Grad = Z09, s_b = -1).
+    M(c0) = (-1, 'g^-1', 0) (a = -31.133807, s_b +1 Basis); M(cm) = (-1, 'g', 1) (a = -148.866193, s_b -1 Partner).
+    Ist M(c0) = cm? False.  Ist cm = M(c) fuer c = (-1, 'g', 1) (j = 1, s_Re = -1)? True; Feld-Rest |C W(c) - W(cm)| = 1.3e-15
+    Lage: a(M c0) - a(c0) = -8.53e-14 Grad (K-Bild von Z01 liegt auf Z01); Spiegelrelation a(cm) = -180 - a(c0): Rest -8.53e-14 Grad.
+    Observable (Registerpunkt, k525-Modell, s_b aus rows_a): Konfiguration | s_b | sin2 th12 | sin2 th13 | sin2 th23 | delta_CP [Grad]
+      Z01 = c0                 | +1 | 0.3040456 | 0.0217967 | 0.4944876 |  101.5106
+      K-Bild M(c0)             | +1 | 0.3040456 | 0.0217967 | 0.4944876 |  101.5106
+      gespiegelt cm = (2,-)    | -1 | 0.3040456 | 0.0217967 | 0.4944876 |  258.4894
+      M(cm) = (-,g,1)          | -1 | 0.3040456 | 0.0217967 | 0.4944876 |  258.4894
+    Rest K-Bild gegen Z01 (Winkel, delta_CP): 1.4e-13; Rest gespiegelt gegen K-Bild von Z01: Winkel 6.7e-16, delta_CP 156.9787 Grad.
+    Spiegelung delta -> 360 - delta: gespiegelt gegen Z01: Winkel 3.3e-16, |delta_m - (360 - delta_Z01)| = 2.8e-13 Grad
+    K2 wortgemaess (Rest < 1e-12): gespiegelte Loesung = K-Bild von Z01 (c0)?  False   (Rest delta_CP 156.98 Grad)
+    exakt gilt dagegen (Feld-Rest 1e-15, Lage und Observable gleich): gespiegelte Loesung cm = K-Bild der -G-Konfiguration (-1, 'g', 1) (Klasse Partner), nicht von Z01.
+B4  Klassen der 12 Konfigurationen und K-Bahnen (M ist Involution): Basis = Z01-Lage mit s_b = +1, Partner = Spiegel-Lage mit s_b = -1 (rows_a)
+    K-Bahn (-1, 'g', 0) <-> (1, 'g^-1', 0): Klassen -, -; Lagen +91.1338, +91.1338
+    K-Bahn (-1, 'g', 1) <-> (1, 'g^-1', 2): Klassen Partner, Partner; Lagen -148.8662, -148.8662
+    K-Bahn (-1, 'g', 2) <-> (1, 'g^-1', 1): Klassen -, -; Lagen -28.8662, -28.8662
+    K-Bahn (-1, 'g^-1', 0) <-> (1, 'g', 0): Klassen Basis, Basis; Lagen -31.1338, -31.1338
+    K-Bahn (-1, 'g^-1', 1) <-> (1, 'g', 2): Klassen -, -; Lagen -151.1338, -151.1338
+    K-Bahn (-1, 'g^-1', 2) <-> (1, 'g', 1): Klassen -, -; Lagen +88.8662, +88.8662
+    Basis-Konfigurationen: [(1, 'g', 0), (-1, 'g^-1', 0)]; Partner: [(1, 'g^-1', 2), (-1, 'g', 1)]; M bildet Basis auf Basis und Partner auf Partner ab: True
+    Bahn (A): Partner-Konfigurationen mit tau_{+G} / tau_{-G}: (1, 'g^-1', 2): 1.73e+00 / 2.78e-16; (-1, 'g', 1): 3.33e-16 / 1.73e+00
+
+======================================================================================================================================================
+C  Was geht in den Bahnoperator des Re-Sektors ein? (Zusammenfassung der Rechnung C0 und A)
+======================================================================================================================================================
+C1  Aufbau: tau_Re = PSI g_Re mit demselben Code und denselben Objekten wie im Im-Sektor (k660 build): g = both(autom(n_k -> n_(k+1))) aus dem Richtungstripel, PSI = rot(2 pi/3) aus k517 (C0.3, C0.4: Differenz 0). Es wird nichts aus dem Im-Sektor uebertragen (kein H455-Transport, kein Winkelabbild); beide Sektoren benutzen dieselbe Matrix.
+C2  Eingang G: psi_{sigma G} = exp((2 pi/3) I_{sigma G}) mit I = -2 Gm (k517, auf den Richtungen exakt, C0.1/C0.2). Nur das Vorzeichen von G wechselt zwischen PSI und PSIB; K tau_{+G} K = tau_{-G} (C0.5). Das ist abgeleitet (Rechnung), soweit man tau = psi g (H300) hat.
+C3  Was ausser dem Vorzeichen von G eintritt (aus A und C0, keine Rechnung zusaetzlich):
+     (a) Das Vorzeichen s_Re der Zeitrichtung im Feld geht NICHT in tau ein und aendert die Bahn-Entscheidung nicht (A2, A7): Die Bahn unterscheidet g und g^-1 nur ueber das Vorzeichen von G in psi (A3). Ein 'nur-Zeit-umgekehrt'-Re-Sektor (s_Re = -1, tau_{+G}) hat dieselbe Bahn wie +G (A7).
+     (b) 'Mit -G' heisst deshalb nur dann 'umgekehrt', wenn der Operator mit umgebaut wird (psi_{-G}); K1 gilt in dieser Lesart (A3, A5, A6), nicht mit s_Re allein (A7).
+     (c) Die Bahn-Bedingung selbst (tau^k K_0 = K_k) und die Reihenfolge-Familie fields(order) (Phasenvorschub +-2 pi/3 je Kopie k) sind die Re-Analoga der Im-Kette U_k = psi^k U_0 (k682 A1, k683 N1/N2, H263/H264): Gesetzt bleibt, dass die Re-Felder dem Muster des Im-Sektors folgen; der Ausschluss besagt dann genau: 'der Vorschub der Re-Felder laeuft in Richtung von psi_{+G}'. Mit -G in psi wuerde g^-1 passen und g ausfallen (A3).
+     (d) Die Zaehlrichtung des Exponenten ist keine zusaetzliche Wahl: tau^3 = 1, daher gleichwertig tau^k K_0 = K_k und tau^-k K_0 = K_(-k) (A4: gleiche Entscheidung in allen vier Paarungen).
+     (e) Die Drehung +2 pi/3 als Faktor von psi (statt -2 pi/3) ist H300 (tau = psi g, am Im-Sektor gefunden); nach meiner Einordnung (Urteil, keine Rechnung) ist das dieselbe Festlegung wie 'Vorschub +2 pi/3 je Kopie in Richtung g' und folgt nicht allein aus dem Vorzeichen von G (C0.2).
+     (f) Nicht von der Wahl abhaengig: Richtungstripel (alle 1344 (N)-Tripel, A5), Klasse j (A1: alle j gleich), delta0 (pi/12 und 0.3, A5), Kopien-Index t (alle drei bei fester Reihenfolge).
+
+======================================================================================================================================================
+D  Kontrolle: H454 Teil C (Bahnreste) und H458-Tabelle reproduzieren
+======================================================================================================================================================
+D1  H454 C1 (k684_out.txt): Orbit-Reste [2.72e-16, 6.66e-16, 6.66e-16, 1.5, 1.5, 1.73]; hier (s_Re = +1, tau_{+G}): [2.72e-16, 6.66e-16, 6.66e-16, 1.5, 1.5, 1.73]
+    gleiche Bahn-Entscheidung: [True, True, True, True, True, True]; grosse Reste (>= 1) gleich bis 2.1e-03; Bahn-Zaehlung nach H454: 3 von 6 (nur eps = +1) wie H454
+    k684 BAHN (aus dem Namensraum): [True, True, True, False, False, False]
+D2  H458 K1: t = 0, eps = +1, s = +1, s_b = +1: |Maschine - k525-Standard| = 8.5e-14 (H458: 8,5e-14); Lage a = -31.1338
+D3  H458-Tabelle t = 2 (s = +1): eps, s_b | sin2 th12 | sin2 th13 | sin2 th23 | dCP | z12 | z13 | chi2_2 | max|z12,z13|
+    eps +1, s_b +1: 0.35440 | 0.01830 | 0.49736 | 67.5 | +7.94 | -7.47 | 118.84 | 7.94
+    eps +1, s_b -1: 0.35459 | 0.01802 | 0.49759 | 292.7 | +7.97 | -7.97 | 127.01 | 7.97
+    eps -1, s_b +1: 0.31353 | 0.00828 | 0.50547 | 104.1 | +1.55 | -25.36 | 645.53 | 25.36
+    eps -1, s_b -1: 0.30405 | 0.02180 | 0.49449 | 258.5 | +0.07 | -1.22 | 1.49 | 1.22
+    (H458: eps = +1: >= 7,5 sigma, theta13 bei s_b = +1 -7,47; eps = -1, s_b = -1: chi2_2 1,49, delta_CP 258,5 Grad.)
+    Spiegel-Kontrolle (H458): (t, eps, s_b) = (2, -1, -1) gegen (0, +1, +1): Winkel-Abweichung 3.3e-16, |delta_CP + delta_CP' - 360| = 2.8e-13
+Gesamtrechenzeit 19 s.
+Ende k689.
