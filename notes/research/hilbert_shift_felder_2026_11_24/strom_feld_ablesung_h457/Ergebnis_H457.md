@@ -3,6 +3,13 @@
 Datum 05.12.2026. Vorab: `Vorab_H457.md` (Commit ba2fd1a1, vor der Rechnung, unverändert). Rechnung `k687_strom_feld_h457.py` → `k687_out.txt` (importiert k686, darüber k683/k682/k660 per exec ohne deren Ausgaben); exakte Gegenprobe `k687b_gegenprobe.wl` → `k687b_out.txt` (Wolfram, ein zustandsloser Lauf unter 60 s, keine Wiederholung; kleine Angleichung der Datei an den gelaufenen Code im Kopf der Ausgabe vermerkt).
 Python und Wolfram stimmen überein (Im-Zeilen, Im-Auswahl, t-Mengen aller vier Regeln, Zweig + ⇔ einheitlicher Versatz, Ablesungen, schwerste/leichteste Kopie, Spektrum C(x) = C(−x) exakt). Nur in Python: Kommutator-Ströme des Im-Sektors (Wolfram nur die Regel „Phase = −(Summe der beiden anderen)“), Prüfgleichung, Bahn, H264-λ, Z01/TABA.
 
+## Urteil: widerlegt
+
+Nach der Regel der Vorab-Notiz: K1 nicht erfüllt. Die C1-Regel reproduziert den Im-Sektor (−15°, Zweig +), aber die Regel „beide lesen das Feld“ reproduziert ihn ebenso. Der Im-Sektor trennt die beiden nicht, und „Re liest den Strom“ folgt nur aus der Zusatzwahl W1 (das Masse tragende Objekt wird abgelesen). K2 nicht erfüllt: S3 im Wortlaut sieht den Zweig nicht (Spektrum unter x → −x gleich, exakt), Zweig + ist genau der einheitliche Z₃-Versatz, also die Übertragung W2. K3 und K4 nicht erfüllt: unter C1, Rang und Zweig + bleibt t ∈ {0, 2}; eindeutig t = 0 nur mit W4 („Ort 0 trägt die schwerste Kopie“, H422 aus dem Im-Sektor), die dem Satz H263/Z5 nahesteht.
+Hinweis an den Autor (Sonderfall nach Wortlaut nicht ausgelöst): Der Bestand schließt die Feld-Lesart nicht aus; Feld mit Zweig + gibt eindeutig t = 2 (Lage +88,87°, kein Z01). Nichts nachjustiert.
+Bilanz H453–H457: t = 0 entsteht nur über eine Kette von Übertragungen vom Im- in den Re-Sektor (Objekt W1, Zweig W2, schwerste Kopie auf Ort 0 W4); jede davon ist eine Wahl, zusammen geben sie die Aussage von Z5/H263 zurück. B4 ist damit eine echte Setzung, keine verdeckte Folge des Bestands.
+Seed-Liste: **Zahl gleich (6 Zahlen, 1 Bit, 9 Setzungen).** B4 bleibt.
+
 ## Urteilsvorschlag (Regel der Vorab-Notiz): widerlegt
 
 K1 und K2 sind im strengen Sinn nicht erfüllt, K3 und K4 nicht. B4 bleibt. Seed-Liste **gleich (6 Zahlen, 1 Bit, 9 Setzungen)**; `Seed_Liste.md`, Wiki und PRs nicht angefasst. Entscheidung beim Autor. Kein Sonderfall im Wortlaut, aber ein Hinweis (unten): K1 schließt die Feld-Lesart nicht aus, und Feld + Zweig + gibt eindeutig t = 2.
