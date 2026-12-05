@@ -1,0 +1,27 @@
+k700b (H470), Ausgaben der Wolfram-Aufrufe vom 05.12.2026 (mcp__Wolfram__WolframLanguageEvaluator, je < 60 s). In jedem Aufruf erscheint die Warnung Symbol::undefined2 (nur lokale Namen, kein Fehler) und General::messages; die Print-Werte sind davon nicht betroffen.
+
+== Aufruf 1 (Vorprobe, exakt bei d = Pi/12; Zeit 0,6 s je Auswertung) ==
+sigma*lambda, Rest^2 {N kanonisch, eps = +1} = {2, 0};  {eps = -1} = {2, 0}
+
+== Aufruf 2 (K1 exakt symbolisch in d; Zeit 6,0 s) ==
+Fuer alle vier Konfigurationen N (e1,e2,e4), N (e3,e1,-e5) (l = 1) und G (e1,e2,e3), G (-e6,e4,e2) (l = -1) und alle 12 Zeilen (eps = +-1, j = 0,1,2, s = +-1) ist
+   FullSimplify[sigma*lambda - 2 l Sin[6 s d]] = 0   und   FullSimplify[Rest^2 - Cos[6 d]^2] = 0
+(Ausgabe je Konfiguration: {{1,0,1,0,0}, {1,0,-1,0,0}, {1,1,1,0,0}, {1,1,-1,0,0}, {1,2,1,0,0}, {1,2,-1,0,0}, {-1,0,1,0,0}, ..., {-1,2,-1,0,0}} in der Form {eps, j, s, Abw., Abw.}; alle Abweichungen 0.)
+
+== Aufruf 3 (Konfigurationen) ==
+Geraden {{1,2,3},{1,4,5},{1,6,7},{2,4,6},{2,5,7},{3,4,7},{3,5,6}}; Konfigurationen (N),(G) = {1344, 336}
+
+== Aufrufe 4-8 (alle Konfigurationen, eps = +-1, j = 0, s = +1, d = Pi/12 exakt, Abweichungen {sigma*lambda - 2 l Sin[6 d], Rest^2 - Cos[6 d]^2}) ==
+G 1 bis 168:      Zeit 18,3 s; Tally {{0, 672}}   (672 = 168 x 2 eps x 2 Groessen)
+G 169 bis 336:    Zeit 17,7 s; Tally {{0, 672}}
+N 1 bis 336:      Zeit 27,1 s; Tally {{0, 1344}}
+N 337 bis 672:    Zeit 29,3 s; Tally {{0, 1344}}
+N 673 bis 1008:   Zeit 26,1 s; Tally {{0, 1344}}
+N 1009 bis 1344:  Zeit 26,6 s; Tally {{0, 1344}}
+=> alle 1344 (N) und alle 336 (G) Konfigurationen: sigma*lambda = 2 l Sin[6 d] und Rest^2 = Cos[6 d]^2 exakt, fuer eps = +1 und eps = -1 gleich.
+
+== Aufruf 9 (K2 exakt symbolisch in x; Zeit 1,4 s) ==
+Re-Zweig pi/6 - x, Im pi/12 - x, s = +1, j_R = 0; Lage N und G (identisch): Produkt sigma*lambda_Re * sigma*lambda_Im = 4 Cos[6 x] Sin[6 x] fuer (eps_R, eps_I, sigma_rel) = (1,1,+1), (1,-1,-1), (-1,1,-1), (-1,-1,+1)
+Re-Zweig pi/6 + x (sonst gleich): Produkt = -4 Cos[6 x] Sin[6 x] fuer dieselben vier (eps_R, eps_I, sigma_rel)
+Kontrolle: 4 Sin[6 (Pi/6 - x)] Sin[6 (Pi/12 - x)] -> 2 Sin[12 x];  Re-Zweig Pi/6 + x: -2 Sin[12 x]
+=> das Produkt haengt nur am Re-Zweig (Vorzeichen), nicht an (eps_R, eps_I); sigma_rel nimmt je Zweig beide Werte an.
