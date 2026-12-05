@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 05.12.2026 · H473 Zeitpfeil als Grenze bei 3 + 1 · Claude-Thread „Zeitpfeil als Grenze bei 3+1 Dimensionen prüfen (Opus)“
+
+- **H473** (k703, Vorab e52b107, teilweise nicht blind, widerlegt): Zeitstrom und HC-Pfeil ab HS(1), Holonomie ab HS(2); kein Kriterium (S6, S10, drei Entropien) sperrt genau 3 + 1 → 1 + 1, die Zeit sperrt nur den Abstieg in HS(0). Nachträglich: 3 + 1 ist in der strengen Linkseinheit-Fassung die höchste Stufe mit gemeinsamer Zeitrichtung. Ordner `notes/research/hilbert_shift_felder_2026_11_24/zeitpfeil_dimension_h473/`. Seed-Liste gleich (6/1/8).
+- Nummern: H473, k703 vergeben (H472/k702 im parallelen Thread „Zählregel S2“). Noch in keiner Runde (Kandidat v5-r27 mit H470–H472). Nächste freie Nummern ab H474, k704 (gegen parallele Threads prüfen).
+
 ## 05.12.2026 · Runde v5-r26 (H468, H469, S9 gestrichen) · Claude-Thread „Companion-Runde v5-r26“
 
 - **Runde v5-r26** eingebaut (Zweig `claude/project-thread-co2g5b`, noch ohne PR): Schicht `sec:v5-r26-s9-bridge` am Ende von `sources/research/parts/v5-research-layers.tex` (Theoremlets v5-r26.1 und v5-r26.2: H468, H469, dazu Entscheidung, Berichtigungen, Bilanz), Ordner `notes/research/v5_r26_s9_bruecke/` (README, `rounds/v5_r26_round.tex`), Eintrag `layer-v5-r26-s9-bridge` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r27), Wiki (Forschungsstand, Forschungslinie, Inhalt, Content-overview, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Wiki-Pflege).
