@@ -135,14 +135,33 @@ def _fisher_max(stream) -> float:
     return max(pw[1:m + 1]) / tot if tot > 0 else 0.0
 
 
-def nullschwellen(stream: Sequence[Sym], lmax: int, alpha: float, n_perm: int, seed: int) -> dict:
-    """(1 − α)-Quantile unter Permutationen (Look-elsewhere eingerechnet):
-    friedman = max_{L ≤ lmax} Spalten-IC-Überschuss, spektrum = Fisher-g (max über alle Bins)."""
+def markov_surrogat(stream: Sequence[Sym], rng: random.Random) -> list:
+    """Ersatzstrom gleicher Länge aus der empirischen Übergangsmatrix erster Ordnung (Startsymbol wie im Original).
+    Behält Häufigkeiten und kurze Korrelationen (rotes Rauschen), zerstört Perioden > 1."""
+    trans: dict = {}
+    for a, b in zip(stream, stream[1:]):
+        trans.setdefault(a, []).append(b)
+    allsyms = list(stream)
+    out = [stream[0]]
+    for _ in range(len(stream) - 1):
+        nxt = trans.get(out[-1]) or allsyms
+        out.append(rng.choice(nxt))
+    return out
+
+
+def nullschwellen(stream: Sequence[Sym], lmax: int, alpha: float, n_perm: int, seed: int, null: str = "perm") -> dict:
+    """(1 − α)-Quantile unter dem Nullmodell (Look-elsewhere eingerechnet):
+    friedman = max_{L ≤ lmax} Spalten-IC-Überschuss, spektrum = Fisher-g (max über alle Bins).
+    null = "perm" (Permutationen: unabhängige Werte) oder "markov" (Ersatzströme aus der Übergangsmatrix erster
+    Ordnung: nötig bei korrelierten Signalen, sonst meldet das Spektrum rotes Rauschen als Periode, siehe vergleich/)."""
     rng = random.Random(seed)
     s = list(stream)
     vf, vg = [], []
     for _ in range(n_perm):
-        rng.shuffle(s)
+        if null == "markov":
+            s = markov_surrogat(stream, rng)
+        else:
+            rng.shuffle(s)
         vf.append(friedman_stat(s, lmax))
         vg.append(_fisher_max(s))
     i = min(n_perm - 1, int(math.ceil((1 - alpha) * (n_perm + 1))) - 1)
@@ -159,7 +178,7 @@ def _halbtest_spektral(stream, P, h) -> float:
 
 
 def bombe_sieb(stream: Sequence[Sym], menu: dict | None = None, lmax: int = 21, alpha: float = 0.01,
-               n_perm: int = 199, seed: int = 0, z_halb: float = 3.0) -> dict:
+               n_perm: int = 199, seed: int = 0, z_halb: float = 3.0, null: str = "perm") -> dict:
     """`def:bombe-sieve-persistence-elimination` auf einem Periodenmenü.
 
     (1) Sieb: ganzzahliges L bleibt, wenn sein Spalten-IC-Überschuss die globale Friedman-Nullschwelle erreicht;
@@ -175,7 +194,7 @@ def bombe_sieb(stream: Sequence[Sym], menu: dict | None = None, lmax: int = 21, 
             zweiten Hälfte das −ln α-fache der Nullerwartung erreichen.
     (3) Verschachtelt: je überlebender ganzzahliger Periode die Phasen, deren Spalten-IC über dem globalen IC liegt."""
     menu = periodenmenue(stream, lmax=lmax) if menu is None else menu
-    thr = nullschwellen(stream, lmax, alpha, n_perm, seed)
+    thr = nullschwellen(stream, lmax, alpha, n_perm, seed, null=null)
     log, alive = [], []
     for P in sorted(menu, key=float):
         if _ganz(P):
@@ -240,7 +259,7 @@ def bombe_sieb(stream: Sequence[Sym], menu: dict | None = None, lmax: int = 21, 
             nested[P] = {"muster": [str(t) for t in _template(stream, P)],
                          "phasen_mit_struktur": [j for j, v in enumerate(cols) if v > ico], "spalten_ic": cols}
         log.append({"L": P, "quellen": menu[P], "status": "überlebt", "grund": "Sieb und Bombe bestanden"})
-    return {"nullschwellen": thr, "alpha": alpha, "n_perm": n_perm, "seed": seed, "ueberlebende": final,
+    return {"nullschwellen": thr, "null": null, "alpha": alpha, "n_perm": n_perm, "seed": seed, "ueberlebende": final,
             "protokoll": sorted(log, key=lambda r: float(r["L"])), "verschachtelt": nested}
 
 
@@ -471,7 +490,7 @@ def newton_gedaempft(values: Sequence[float], omega0: float, gamma0: float = 0.0
 
 
 def pipeline(stream: Sequence[Sym], werte: Sequence[float] | None = None, lmax: int = 21, window: int = 1,
-             alpha: float = 0.01, n_perm: int = 199, seed: int = 0, gedaempft: bool = False) -> dict:
+             alpha: float = 0.01, n_perm: int = 199, seed: int = 0, gedaempft: bool = False, null: str = "perm") -> dict:
     """Kasiski -> Hash -> Markov -> Bombe/Sieb -> Menü-Auslese -> Newton (auf `werte`, falls gegeben, sonst auf
     den Symbol-Indikatoren). Newton läuft nur, wenn Bombe/Sieb eine Periode übrig lässt."""
     out: dict = {"N": len(stream), "lmax": lmax, "alpha": alpha, "n_perm": n_perm, "seed": seed}
@@ -483,7 +502,7 @@ def pipeline(stream: Sequence[Sym], werte: Sequence[float] | None = None, lmax: 
     out["markov"] = {"informationsgewinn_bits": mk["information_gain_bits"], "perm_p": mp}
     menu = periodenmenue(stream, lmax=lmax)
     out["menue"] = menu
-    bs = bombe_sieb(stream, menu, lmax=lmax, alpha=alpha, n_perm=n_perm, seed=seed + 2)
+    bs = bombe_sieb(stream, menu, lmax=lmax, alpha=alpha, n_perm=n_perm, seed=seed + 2, null=null)
     out["bombe_sieb"] = bs
     ra = menue_auslese(stream, bs["ueberlebende"])
     out["auslese"] = {k: v for k, v in ra.items() if k != "operator"}
@@ -530,7 +549,7 @@ def print_pipeline(out: dict) -> None:
     print(f"3 MARKOV    Gewinn={out['markov']['informationsgewinn_bits']:.4f} Bit  Perm-p={out['markov']['perm_p']:.4g}")
     print(f"  MENÜ      {out['menue']}")
     bs = out["bombe_sieb"]
-    print(f"4 BOMBE/SIEB Nullschwellen Friedman={bs['nullschwellen']['friedman']:.5f} Spektrum={bs['nullschwellen']['spektrum']:.5f}")
+    print(f"4 BOMBE/SIEB Nullmodell={bs['null']}  Nullschwellen Friedman={bs['nullschwellen']['friedman']:.5f} Spektrum={bs['nullschwellen']['spektrum']:.5f}")
     for r in bs["protokoll"]:
         print(f"    L={r['L']!s:>7} {r['status']:9s} {r['grund']}  [{', '.join(r['quellen'])}]")
     for L, v in bs["verschachtelt"].items():

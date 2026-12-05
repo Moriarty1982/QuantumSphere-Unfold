@@ -570,6 +570,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--mode", choices=["sign", "diff", "bin"], default="bin")
     p.add_argument("--bins", type=int, default=4)
     p.add_argument("--gedaempft", action="store_true", help="zusätzlich gedämpfte Schwingung anpassen (γ, ω₀, Q)")
+    p.add_argument("--null", choices=["perm", "markov"], default="perm",
+                   help="Nullmodell für das Sieb; 'markov' bei korrelierten Signalen (rotes Rauschen)")
     p.add_argument("--lmax", type=int, default=21)
     p.add_argument("--window", type=int, default=1)
     p.add_argument("--alpha", type=float, default=0.01)
@@ -642,7 +644,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             stream = symbolize(vals, a.mode, a.bins) if a.werte else read_stream(a.path, chars=a.chars)
             out = pz.pipeline(stream, werte=vals if a.werte else None, lmax=a.lmax, window=a.window, alpha=a.alpha,
-                              n_perm=a.perm, seed=a.seed, gedaempft=a.gedaempft)
+                              n_perm=a.perm, seed=a.seed, gedaempft=a.gedaempft, null=a.null)
             pz.print_pipeline(out)
         if a.json:
             with open(a.json, "w", encoding="utf-8") as fh:
