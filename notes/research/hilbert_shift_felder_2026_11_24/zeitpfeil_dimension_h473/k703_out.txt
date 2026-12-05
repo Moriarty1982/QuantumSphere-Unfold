@@ -1,0 +1,35 @@
+# k703 / H473  Zeitpfeil und Turmstufe
+Stufe n | Raum+Zeit | A1 Strom | A2 HC-Pfeil | A3 Holonomie | Kontrollen
+n=0 | 0+1 | 0 (keine imaginaere Einheit) | 0 (z = 0 identisch) | 0 | -
+n=1 | 1+1 | 1 (max|J| 5.873, Drift 1.3e-15) | 1 (min dH -0.6049) | 0 (C-Dimension 1: Zustandsraum Punkt) | L^2+1 0.0e+00, Orth 0.0e+00
+n=2 | 3+1 | 1 (max|J| 8.185, Drift 3.6e-15) | 1 (min dH -0.6049) | 1 (gamma=-0.7853979514, -Omega/2=-0.7853981634, |gamma|-pi/4=-2.12e-07) | L^2+1 0.0e+00, Orth 0.0e+00
+n=3 | 7+1 | 1 (max|J| 9.624, Drift 3.6e-15) | 1 (min dH -0.6049) | 1 (gamma=-0.7853979514, -Omega/2=-0.7853981634, |gamma|-pi/4=-2.12e-07) | L^2+1 0.0e+00, Orth 0.0e+00
+n=4 | 15+1 | 1 (max|J| 13.480, Drift 3.6e-15) | 1 (min dH -0.6049) | 1 (gamma=-0.7853979514, -Omega/2=-0.7853981634, |gamma|-pi/4=-2.12e-07) | L^2+1 0.0e+00, Orth 0.0e+00
+
+## Teil B: Abstieg n -> n-1, u = e1
+n=1->0: Block-Rest S6b n/a (u = neue Einheit), S10: z nach Abstieg 0, z vorher bis 0.994
+   Entropie: dE_B -1.000 Bit, mittleres dE_H +0.2731, mittleres dE_D +0.7251
+n=2->1: Nebenblock 0.0e+00; a-Block - L_u 0.0e+00; b-Block: -L_u (I) 0.000e+00, -R_u 0.0e+00, (II) C B C - L_u 2.000e+00, C B C + L_u 0.0e+00
+   S6b Rest (min I, II) 0.000e+00; S10 Rest I 2.220e-16, II 1.891e+00
+   Entropie: dE_B -1.000 Bit, mittleres dE_H -0.1144, mittleres dE_D +0.8379
+n=3->2: Nebenblock 0.0e+00; a-Block - L_u 0.0e+00; b-Block: -L_u (I) 2.000e+00, -R_u 0.0e+00, (II) C B C - L_u 2.000e+00, C B C + L_u 0.0e+00
+   S6b Rest (min I, II) 2.000e+00; S10 Rest I 1.364e+00, II 1.594e+00
+   Entropie: dE_B -1.000 Bit, mittleres dE_H -0.0690, mittleres dE_D +0.9154
+n=4->3: Nebenblock 0.0e+00; a-Block - L_u 0.0e+00; b-Block: -L_u (I) 2.000e+00, -R_u 0.0e+00, (II) C B C - L_u 2.000e+00, C B C + L_u 0.0e+00
+   S6b Rest (min I, II) 2.000e+00; S10 Rest I 1.191e+00, II 1.348e+00
+   Entropie: dE_B -1.000 Bit, mittleres dE_H -0.0384, mittleres dE_D +0.9538
+
+## Teil C: Gegenprobe (verbotene Abstiege n->n-1; Aufstiege n-1->n als Zeitumkehr)
+Kriterium | verbotene Abstiege | verbotene Aufstiege | K2 (2->1 gesperrt) | K3 (nur 2->1 [+1->0], Aufstiege 1->2, 2->3 frei)
+S6a | ['1->0'] | ['0->1'] | False | False
+S6b | ['1->0', '3->2', '4->3'] | ['0->1', '2->3', '3->4'] | False | False
+S10 | ['1->0', '3->2', '4->3'] | ['0->1', '2->3', '3->4'] | False | False
+E_B faellt | [] | ['0->1', '1->2', '2->3', '3->4'] | False | False
+E_B steigt | ['1->0', '2->1', '3->2', '4->3'] | [] | True | False
+E_H faellt | ['1->0'] | ['1->2', '2->3', '3->4'] | False | False
+E_H steigt | ['2->1', '3->2', '4->3'] | ['0->1'] | True | False
+E_D faellt | ['1->0', '2->1', '3->2', '4->3'] | [] | True | False
+E_D steigt | [] | ['0->1', '1->2', '2->3', '3->4'] | False | False
+
+K1 (A1, A2 erst ab n=2): False
+Kriterium des Bestands mit K2 und K3: False
