@@ -1,7 +1,7 @@
 # Ergebnis H451 (k681): Folgt die Versatz-Lesart (Kopplung an Δo) aus S3 und der Anteils-Lesart von Z4?
 
 **Datum:** 2026-12-05. **Vorab:** `Vorab_H451.md` (Commit 92cae0c3, unverändert). Python (k681) und Wolfram (k681b, exakt) stimmen.
-**Urteilsvorschlag nach der Regel der Vorab-Notiz: trägt** (K1–K4 erfüllt), mit zwei Vorbehalten (siehe „Vorbehalte“); das Urteil schreibt der Autor.
+**Urteil nach der Regel der Vorab-Notiz: trägt** (K1–K4 erfüllt), mit zwei Vorbehalten (siehe „Vorbehalte“). P(o_Baum) = 0 ist die Form, in der S3 eingeht (Hypothese der Vorab-Notiz); K4 zeigt, dass ohne sie der Baum um mindestens 20σ verletzt ist. Kraft und Knotenkopie weichen erst in dritter Ordnung ab; unter der linearen Anteils-Lesart (Z4) sind sie ausgeschlossen. Ob B1 entfällt, entscheidet der Autor.
 **Nicht blind:** das Ergebnis stand analytisch weitgehend vorab fest (Fourier-Gehalt, Schur, Darstellungstheorie); die Notiz ist eine Bereinigung der Buchführung, keine neue Herleitung.
 
 ## Befund (mit Zahlen)
@@ -43,7 +43,7 @@ keine Zeile „Knotenkopie-Regel“ und keine „Kraft“ als Setzung; Suche nac
 2. Kraft und Knotenkopie sind nur formal nicht affin: am Baum weichen sie von Δo erst in dritter Ordnung der Stärke ab (Lage bis 2,3°). Die Wahl Versatz statt Kraft/Knotenkopie ist daher eine Wahl der Form (affin, ohne weitere Eingabe), nicht der Zahl im Rahmen der Messgenauigkeit.
 
 ## Seed-Liste
-**Zahl gleich nach der Regel** (7 Zahlen, 1 Bit, 9 Setzungen), wenn das Urteil „trägt“ lautet und der Autor B1 streicht: dann 7 Zahlen, 0 Bits, 9 Setzungen. Vorschlag: B1 streichen (K5 aus H450 nachgeholt: die Δo-Lesart folgt aus Z4 und S3; die Ebene aus Z5/H258); Seed-Liste und Wiki nicht angefasst.
+**Zahl vorerst gleich** (7 Zahlen, 1 Bit, 9 Setzungen); streicht der Autor B1, dann 7 Zahlen, 0 Bits, 9 Setzungen. Vorschlag: B1 streichen (K5 aus H450 nachgeholt: die Δo-Lesart folgt aus Z4 und S3; die Ebene aus Z5/H258); 
 
 ## Bedeutung für B1 (H450 K5)
 K5 ist nachgeholt: Die Δo-Lesart ist die einzige affine äquivariante Kopplung mit ungestörtem Baum (eindimensional je Zuordnung), B1 damit reine Doppelzählung zu Z5; Vorschlag: B1 streichen (Autor entscheidet).
