@@ -5,6 +5,7 @@ FRIEDMAN Kamm=[7, 14, 21]  fundamental=7  Ein-Zahl-Schätzung=7.61
 NULLMODELL Periode: max Überschuss=0.42528, p_global=0.005 (199 Permutationen, Seed 0)
 MARKOV   Fenster=1 Zustände=4 H(next)=1.7671 H(next|Fenster)=1.4211 Gewinn=0.3459 Bit  χ²=184.53 (dof 9, p=5.74e-35)  Perm-p=0.005
 VERNAM   Läufe=349 Kompression/Zufall=0.749  Muster=2021120 Deckung=0.852 (Perm-p=0.005)
-METHODE  laeufe: Statistik=60.386 Perm-p=0.005 (Bonferroni 0.01)  {'laeufe': 349, 'erwartet': 288.6142857142857}
-METHODE  spektrum: Statistik=0.33514 Perm-p=0.005 (Bonferroni 0.01)  {'g': 0.33513606171522675, 'k': 180, 'periode_N_durch_k': 2.3333333333333335, 'm': 209, 'fisher_p_gauss_naeherung': 2.809079729442397e-35}
-LESART   Periode 7 deutlich über Zufall (p_global=0.005, look-elsewhere über L≤21); Übergänge tragen Information (Markov p=0.005); Erweiterungen schlagen an: laeufe, spektrum; Häufigkeiten ungleich (χ² p=1.38e-23). Rein diagnostisch: bestimmt höchstens die Reihenfolge der nächsten Prüfung.
+METHODE  kasiski: Statistik=5.2775 Perm-p=0.005 (Bonferroni 0.015)  {'fundamental': 7, 'kamm': [7, 14, 21]}
+METHODE  laeufe: Statistik=60.386 Perm-p=0.005 (Bonferroni 0.015)  {'laeufe': 349, 'erwartet': 288.6142857142857}
+METHODE  spektrum: Statistik=0.33514 Perm-p=0.005 (Bonferroni 0.015)  {'g': 0.33513606171522675, 'k': 180, 'periode_N_durch_k': 2.3333333333333335, 'm': 209, 'fisher_p_gauss_naeherung': 2.809079729442397e-35}
+LESART   Periode 7 deutlich über Zufall (p_global=0.005, look-elsewhere über L≤21); Übergänge tragen Information (Markov p=0.005); Häufigkeiten ungleich (χ² p=1.38e-23). Rein diagnostisch: bestimmt höchstens die Reihenfolge der nächsten Prüfung.

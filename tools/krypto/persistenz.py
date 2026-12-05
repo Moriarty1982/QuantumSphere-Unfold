@@ -87,6 +87,10 @@ def periodenmenue(stream: Sequence[Sym], lmax: int = 21, top: int = 4) -> dict:
         menu.setdefault(L, set()).add("kasiski")
     for L in ks.friedman_scan(stream, lmax=lmax)["peaks"]:
         menu.setdefault(L, set()).add("friedman")
+    lm = max(2, min(lmax, len(stream) // 2))
+    T = teilerregel({L: ks.period_score(stream, L) for L in range(2, lm + 1)})
+    if T:
+        menu.setdefault(T, set()).add("friedman-teiler")
     n = len(stream)
     if n >= 8:
         pw = _spektrum(stream)
@@ -168,6 +172,43 @@ def nullschwellen(stream: Sequence[Sym], lmax: int, alpha: float, n_perm: int, s
     return {"friedman": sorted(vf)[i], "spektrum": sorted(vg)[i]}
 
 
+def vielfaches_test(stream: Sequence[Sym], d: int, L: int) -> tuple[float, int, float]:
+    """Trägt Periode L (Vielfaches von d) mehr als d? Je Restklasse r mod d eine Kontingenztafel
+    (Unterspalten r, r+d, …, r+L−d) × Symbol; χ² summiert über r, Freiheitsgrade Σ (Zeilen−1)(Spalten−1).
+    Unter „nur Periode d“ sind die Unterspalten gleich verteilt (p groß) -> L ist redundant (Bombe, Minimalität)."""
+    chi = 0.0
+    dof = 0
+    for r in range(d):
+        rows = [Counter(stream[r + j * d::L]) for j in range(L // d)]
+        rows = [c for c in rows if sum(c.values()) > 0]
+        col = Counter()
+        for c in rows:
+            col.update(c)
+        tot = sum(col.values())
+        syms = [a for a in col if col[a] > 0]
+        for c in rows:
+            rs = sum(c.values())
+            for a in syms:
+                e = rs * col[a] / tot
+                chi += (c.get(a, 0) - e) ** 2 / e
+        dof += max(0, (len(rows) - 1) * (len(syms) - 1))
+    return chi, dof, ks.chi2_sf(chi, dof) if dof > 0 else 1.0
+
+
+def teilerregel(scores: dict, anteil: float = 0.9):
+    """L* = argmax, dann kleinster Teiler d ≥ 2 von L* mit Kennzahl(d) ≥ anteil · Kennzahl(L*).
+    Vergleich vom 05.12.2026 (vergleich/): macht Friedman in allen Zellen mindestens so gut wie Kasiski."""
+    if not scores:
+        return None
+    Ls = max(scores, key=lambda L: (scores[L], -L))
+    if scores[Ls] <= 0:
+        return None
+    for d in range(2, Ls + 1):
+        if Ls % d == 0 and d in scores and scores[d] >= anteil * scores[Ls]:
+            return d
+    return Ls
+
+
 def _halbtest_spektral(stream, P, h) -> float:
     """Verhältnis P(ω)/E_Null P(ω) auf der zweiten Hälfte; unter Zufall etwa Exp(1)-verteilt."""
     sec = list(stream[h:])
@@ -185,7 +226,8 @@ def bombe_sieb(stream: Sequence[Sym], menu: dict | None = None, lmax: int = 21, 
         eine Spektral-Periode N/k bleibt, wenn der Anteil ihres Bins die globale Fisher-g-Nullschwelle erreicht.
         Beide Schwellen sind (1 − α)-Quantile der Maxima unter Permutationen (Look-elsewhere eingerechnet).
     (2) Bombe (Widerspruch):
-        (a) Minimalität: L fällt, wenn ein überlebender echter Teiler d | L dasselbe Muster nur wiederholt;
+        (a) Minimalität: L fällt, wenn ein überlebender echter Teiler d | L es erklärt (χ²-Test der Unterspalten,
+            `vielfaches_test`, p > α);
             eine Spektral-Periode fällt als Oberschwingung, wenn eine überlebende längere Periode P sie als P/j
             (j = 2..4, auf ein Bin genau) enthält: jede Struktur der Periode P trägt ihre Oberschwingungen schon,
             und Symbolisieren erzeugt sie zusätzlich (METHODEN.md, Quantisierung).
@@ -214,9 +256,12 @@ def bombe_sieb(stream: Sequence[Sym], menu: dict | None = None, lmax: int = 21, 
         reason = None
         if _ganz(P):
             for d in [q for q in keep if _ganz(q)]:
-                if P % d == 0 and _template(stream, d) * (P // d) == _template(stream, P):
-                    reason = f"wiederholt nur das Muster der Periode {d} (Vielfaches)"
-                    break
+                if P % d == 0:
+                    chi, dof, pv = vielfaches_test(stream, d, P)
+                    if pv > alpha:
+                        reason = (f"Vielfaches von {d}: Unterspalten unterscheiden sich nicht "
+                                  f"(χ²={chi:.1f}, dof {dof}, p={pv:.3g} > α)")
+                        break
             if reason is None:
                 tpl1 = _template(first, P)
                 cov = _coverage(second, tpl1, offset=h)
@@ -372,35 +417,39 @@ def _solve(M, y):
 
 
 def newton_frequenz(data, periode0: float, max_iter: int = 50, tol: float = 1e-12) -> dict:
-    """Newton auf P'(ω) = 0 ab ω₀ = 2π/periode0. Schritt nur, wenn P'' < 0 (Maximum); sonst Halbierung.
-    Der Schritt bleibt im Bin des Startwerts (|ω − ω₀| ≤ π/N); verlässt er ihn, wird abgebrochen: Newton
-    schärft nur den schon gewählten Bereich (`rem:why-newton-comes-last`), er wählt keinen neuen."""
+    """Gedämpfter Newton auf P'(ω) = 0 ab ω₀ = 2π/periode0: Schritt −P'/P'' wenn P'' < 0 (Maximum), sonst ein
+    Viertel-Bin bergauf; Schritt halbieren, bis P steigt und ω im Fenster |ω − ω₀| ≤ 2π/N bleibt (ein Bin um den
+    Start). Newton schärft nur den schon gewählten Bereich (`rem:why-newton-comes-last`), er wählt keinen neuen."""
     N = len(data)
     w0 = 2 * math.pi / periode0
+    win = 2 * math.pi / N
     w = w0
     hist = []
     conv = False
     P, dP, d2P = leistung(data, w)
     for it in range(max_iter):
-        if d2P >= 0:
-            step = math.copysign(math.pi / (4 * N), dP) if dP else 0.0
-        else:
-            step = -dP / d2P
+        step = -dP / d2P if d2P < 0 else math.copysign(math.pi / (2 * N), dP) if dP else 0.0
         lam = 1.0
-        while lam > 1e-6:
+        moved = False
+        while lam > 1e-9:
             wn = w + lam * step
-            Pn, dPn, d2Pn = leistung(data, wn)
-            if Pn >= P - 1e-12 * max(1.0, P):
-                break
+            if abs(wn - w0) <= win:
+                Pn, dPn, d2Pn = leistung(data, wn)
+                if Pn >= P - 1e-12 * max(1.0, P):
+                    moved = True
+                    break
             lam /= 2
-        if abs(wn - w0) > math.pi / N:
-            hist.append({"iter": it + 1, "omega": wn, "abbruch": "Bin verlassen"})
+        if not moved:
+            conv = abs(dP) <= 1e-8 * max(1.0, P) * N
             break
         w, P, dP, d2P = wn, Pn, dPn, d2Pn
         hist.append({"iter": it + 1, "omega": w, "P": P, "dP": dP})
         if abs(lam * step) < tol:
             conv = True
             break
+    if abs(w - w0) >= win * (1 - 1e-9):
+        hist.append({"abbruch": "Fensterrand erreicht: Maximum liegt nicht im gewählten Bereich"})
+        conv = False
     out = {"N": N, "periode_start": periode0, "omega": w, "periode": 2 * math.pi / w, "konvergiert": conv,
            "iterationen": len(hist), "verlauf": hist, "P": P, "P2": d2P}
     if all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in data):

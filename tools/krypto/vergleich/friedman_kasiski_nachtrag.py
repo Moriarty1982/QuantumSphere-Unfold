@@ -5,7 +5,8 @@
    für Kasiski und Friedman gleich angewandt, auf alle Zellen von Teil A.
 2. Rotes Rauschen: Fehlalarm in Teil C, wenn die Schwelle aus Markov-Ersatzströmen statt aus Gleichverteilung kommt,
    und verbliebene Nachweisstärke bei Schwingungen (Teil B) unter diesem Nullmodell.
-3. Ganze Kette (`persistenz.pipeline`): Anteil richtig gewählter Perioden in zwei schweren Zellen von Teil A.
+3. Ganze Kette (`persistenz.pipeline`): Anteil richtig gewählter Perioden in vier Zellen von Teil A.
+   Lauf 1 (nachtrag_out_lauf1.txt) mit Bombe „Muster gleich wiederholt“; Lauf 2 mit χ²-Test der Unterspalten.
 """
 import math
 import os
@@ -23,12 +24,7 @@ import friedman_kasiski as fk  # noqa: E402
 LMAX = 21
 
 
-def teilerregel(scores: dict) -> int:
-    Ls = max(scores, key=lambda L: (scores[L], -L))
-    for d in range(2, Ls + 1):
-        if Ls % d == 0 and scores[d] >= 0.9 * scores[Ls]:
-            return d
-    return Ls
+from persistenz import teilerregel  # noqa: E402  (gleiche Regel wie im Werkzeug)
 
 
 def job_A(args):
