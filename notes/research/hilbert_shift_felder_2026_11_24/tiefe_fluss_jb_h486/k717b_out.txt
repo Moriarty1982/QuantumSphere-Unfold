@@ -1,0 +1,61 @@
+(* Ausgabe k717b_gegenprobe.wl, WolframLanguageEvaluator. Print-Zeilen uebertragen (2D-Formatierung des Evaluators in Textform gebracht, Zahlen unveraendert).
+   Lauf 1 (K5, K1a, K1b): ausgefuehrt; die Eigenwert-Zeile von Lauf 1 war fehlerhaft (Laufvariable i unbelegt in verschachtelter Table; Ausgabe unbrauchbar) und wurde in Lauf 2 korrigiert wiederholt.
+   Lauf 2 (K3, 24 Kombinationen): erster Durchlauf unbrauchbar (Schliessende Form fuer a=k+1, (k+1)/2 falsch: q^2+Nq-N=0 statt N q^2+q-1=0; Summenrest 3.00 zeigte es; ausserdem N::meprec und ein durchgesickertes q in der letzten Zeile); korrigiert wiederholt, unten die korrigierten Laeufe.
+   K2 (Turm) in Wolfram nicht umgesetzt. *)
+=== Lauf 1 ===
+K5 x = 0.274580339678432; gamma = 1.86469976460937; beta_sym = 0.549405640974529; |beta - 0.5494056| = 4.09745e-8
+K5 1/2 Log[3] = 0.549306144334055; ArcTanh[1/2] = 0.549306144334055; Differenz exakt: ArcTanh[1/2] - Log[3]/2 (Simplify gibt keine Vereinfachung auf 0 zurueck; numerisch 0); beta_sym - 1/2 Log[3] = 0.000099496640
+K1a sg=1 MatrixExp - (cosh 1 + sg sinh S) = {{0, 0}, {0, 0}}
+K1a t' = (tt Cosh[s] + Sinh[s])/(Cosh[s] + tt Sinh[s]); Differenz zu (t + sg Tanh s)/(1 + sg t Tanh s): 0
+K1a Bild von t=0 bei s=ArcTanh[b]: b; numerisch b=beta_sym: 0.549405640975
+K1a Fixpunkte: {{tt -> -1}, {tt -> 1}}; Bild t=oo: Coth[s]
+K1a sg=-1 MatrixExp - (cosh 1 + sg sinh S) = {{0, 0}, {0, 0}}
+K1a t' = (tt Cosh[s] - Sinh[s])/(Cosh[s] - tt Sinh[s]); Differenz zu (t + sg Tanh s)/(1 + sg t Tanh s): 0
+K1a Bild von t=0 bei s=ArcTanh[b]: -b; numerisch b=beta_sym: -0.549405640975
+K1a Fixpunkte: {{tt -> -1}, {tt -> 1}}; Bild t=oo: -Coth[s]
+K1a ArcTanh[1/beta_sym] = 0.61752958491 - 1.57079632679 I (Realteil 0.617529584913, Im/Pi = -0.500000); ArcTanh[beta_sym] = 0.617529584913
+K1a Reell: Reduce[Tanh[s]==1/beta_sym, s, Reals] = False
+K1b k=1: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {0, -Infinity} (soll 0); Grade K_e: {2} (soll 2)
+K1b k=2: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {1, -Infinity} (soll 1); Grade K_e: {3} (soll 3)
+K1b k=3: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {2, -Infinity} (soll 2); Grade K_e: {4} (soll 4)
+K1b k=4: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {3, -Infinity} (soll 3); Grade K_e: {5} (soll 5)
+K1b k=5: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {4, -Infinity} (soll 4); Grade K_e: {6} (soll 6)
+K1b k=6: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {5, -Infinity} (soll 5); Grade K_e: {7} (soll 7)
+K1b k=7: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {6, -Infinity} (soll 6); Grade K_e: {8} (soll 8)
+K1b k=8: Dw m/m - (k+w) = {0}; [rho(S),Dw] = {0}; Grade d_e: {7, -Infinity} (soll 7); Grade K_e: {9} (soll 9)
+   (-Infinity = Exponent von 0: d_e x0^k = 0)
+K1b [rho(S), d_e] F = Derivative[1,0][Fn][xz, xe]
+K1b [rho(S), K_e] F = -2 w xz Fn[xz, xe] + 2 xe xz Derivative[0,1][Fn][xz, xe] - (xe^2 + 3 xz^2) Derivative[1,0][Fn][xz, xe]
+K1b [rho(S), D_w] F = 0
+K1b Ansatz a Dw + b d_e + c K_e = rho(S): Gleichungen 26; Solve fuer {a,b,c} (w beliebig): {}
+K1b Solve mit w mitgeloest {a,b,c,w}: {}
+=== Lauf 2 (korrigiert), Eigenwerte ===
+K1b Eigenwerte rho_k(S) auf Sym^k (korrigiert): {{-1, 1}, {-2, 0, 2}, {-3, -1, 1, 3}, {-4, -2, 0, 2, 4}, {-5, -3, -1, 1, 3, 5}, {-6, -4, -2, 0, 2, 4, 6}, {-7, -5, -3, -1, 1, 3, 5, 7}, {-8, -6, -4, -2, 0, 2, 4, 6, 8}}
+=== Lauf 3 (korrigiert), K3 ===
+K3 Spalten: N, Gewicht, Exponent, eta, tanh eta, eta im Fenster, tanh eta im Fenster, Summenrest(Summe-1)
+K3 {2, Intensitaet, a=k, 0.5493061443341, 0.5000000000000, True, False, 0.e-39}
+K3 {2, Intensitaet, a=k+1, 0.3465735902800, 0.3333333333333, False, False, 0.e-39}
+K3 {2, Intensitaet, a=Sqrt[k(k+2)], 0.3731158978656, 0.3567141451090, False, False, 0.e-29}
+K3 {2, Intensitaet, a=k/2, 1.098612288668, 0.8000000000000, False, False, 0.e-39}
+K3 {2, Intensitaet, a=(k+1)/2, 0.6931471805599, 0.6000000000000, False, False, 0.e-39}
+K3 {2, Intensitaet, a=Sqrt[k(k+2)]/2, 0.7462317957312, 0.6328955125461, False, False, 0.e-29}
+K3 {2, Amplitude, a=k, 1.098612288668, 0.8000000000000, False, False, 0.e-39}
+K3 {2, Amplitude, a=k+1, 0.6931471805599, 0.6000000000000, False, False, 0.e-39}
+K3 {2, Amplitude, a=Sqrt[k(k+2)], 0.7462317957312, 0.6328955125461, False, False, 0.e-29}
+K3 {2, Amplitude, a=k/2, 2.197224577336, 0.9756097560976, False, False, 0.e-39}
+K3 {2, Amplitude, a=(k+1)/2, 1.386294361120, 0.8823529411765, False, False, 0.e-39}
+K3 {2, Amplitude, a=Sqrt[k(k+2)]/2, 1.492463591462, 0.9037770467691, False, False, 0.e-29}
+K3 {1, Intensitaet, a=k, 0.3465735902800, 0.3333333333333, False, False, 0.e-39}
+K3 {1, Intensitaet, a=k+1, 0.2406059125298, 0.2360679774998, False, False, 0.e-39}
+K3 {1, Intensitaet, a=Sqrt[k(k+2)], 0.2538183405574, 0.2485045883018, False, False, 0.e-29}
+K3 {1, Intensitaet, a=k/2, 0.6931471805599, 0.6000000000000, False, False, 0.e-39}
+K3 {1, Intensitaet, a=(k+1)/2, 0.4812118250596, 0.4472135955000, False, False, 0.e-39}
+K3 {1, Intensitaet, a=Sqrt[k(k+2)]/2, 0.5076366811148, 0.4681017715206, False, False, 7.e-29}
+K3 {1, Amplitude, a=k, 0.6931471805599, 0.6000000000000, False, False, 0.e-39}
+K3 {1, Amplitude, a=k+1, 0.4812118250596, 0.4472135955000, False, False, 0.e-39}
+K3 {1, Amplitude, a=Sqrt[k(k+2)], 0.5076366811148, 0.4681017715206, False, False, 7.e-29}
+K3 {1, Amplitude, a=k/2, 1.386294361120, 0.8823529411765, False, False, 0.e-39}
+K3 {1, Amplitude, a=(k+1)/2, 0.9624236501192, 0.7453559924999, False, False, 0.e-39}
+K3 {1, Amplitude, a=Sqrt[k(k+2)]/2, 1.015273362230, 0.7679343336050, False, False, 0.e-29}
+K3 Zahl Kombinationen: 24; Treffer beta=eta: 1 {{2, Intensitaet, a=k}}; Treffer beta=tanh eta: 0 {}
+K3 Hauptvariante exakt: Solve[2 qq/(1-qq) == 1, qq] = {{qq -> 1/3}}; eta = Log[3]/2 = 0.549306144334055; tanh eta = 1/2
