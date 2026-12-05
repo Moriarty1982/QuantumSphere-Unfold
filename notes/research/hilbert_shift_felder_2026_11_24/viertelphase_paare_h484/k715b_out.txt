@@ -1,0 +1,24 @@
+(* Tatsaechliche Print-Ausgaben des WolframLanguageEvaluator (zwei Aufrufe, Stueck 1 und 2 aus k715b_gegenprobe.wl). Bruchformatierung der Textausgabe linearisiert; Wortlaut der Zahlen unveraendert. Warnung beider Laeufe: "Symbol::undefined2: Global symbols ... are undefined" und "General::messages" (Harness-Meldungen, keine Rechenfehler). *)
+K1 V.JB.V^-1 = {{0, -I}, {I, 0}}; ka.JB = {{0, 1}, {-1, 0}}; Verhaeltnis: -I, -I
+K1 V.ka.V^-1 = {{1, 0}, {0, -1}}; V^2 = {{1, 0}, {0, -1}}; V^4 = {{1, 0}, {0, 1}}
+K1 Moebius: JB 1/tt; V I tt; V JB V^-1 -(1/tt); ka JB -(1/tt)
+K1 projektive Gruppe: 8 Elemente: {tt, I tt, 1/tt, -tt, -I/tt, I/tt, -I tt, -(1/tt)}   (Brueche in der Textausgabe mehrzeilig, hier linearisiert)
+K1 Ordnungen: {{1, 1}, {4, 2}, {2, 5}}
+K1 JB V JB^-1 = {{I, 0}, {0, 1}}; V^-1 = {{1, 0}, {0, -I}}
+K1 k=1..8, s=+1 und s=-1: Sym^k(V): True (=(x0 + s i xe)^k); f(V^-1 x): True (=(x0 - s i xe)^k)   [alle 16 Zeilen True]
+K1 Operatoren: 0 ; 0
+K1 V i V^-1 = {{0, I}, {I, 0}}; V j V^-1 = {{1, 0}, {0, -1}}; V k V^-1 = {{0, -I}, {I, 0}}
+K1 u^2 = {{-a1^2 + b1^2 + c1^2, 0}, {0, -a1^2 + b1^2 + c1^2}}; (VuV^-1)^2 = {{-a1^2 + b1^2 + c1^2, 0}, {0, -a1^2 + b1^2 + c1^2}}; V u V^-1 = {{b1, -I (-a1 + c1)}, {I (a1 + c1), -b1}}
+K3a K(t) = (1 + tt^2)/3; Loesungen K=2/3: {{tt -> -1}, {tt -> 1}}; K(1), K(-1), K(i), K(-i): {2/3, 2/3, 0, 0}
+K3a Q_M/x0^2=1-t^2 bei t=1,-1,i,-i: {0, 0, 2, 2}; Q_E/x0^2=1+t^2: {2, 2, 0, 0}
+K3a Theta: Solve 1/(3 cos^2 th) == 2/3 in (0,2Pi): {{th -> Pi/4}, {th -> 3 Pi/4}, {th -> 5 Pi/4}, {th -> 7 Pi/4}}
+K3b k=1: Eig Schub {-1, 1}; Eig Drehung {-I, I}; rho(k)(x0+xe)^k = -1*; rho(k)(x0-xe)^k: 1; rho(i)(x0+i xe)^k: -I; rho(i)(x0-i xe)^k: I; Rest (Eigen) {{0, 0}, {0, 0}}; Casimir = 3 skalar: True k(k+2)=3
+K3b k=2: Eig Schub {-2, 0, 2}; Eig Drehung {-2 I, 0, 2 I}; rho(k)(x0+xe)^k = -2*; rho(k)(x0-xe)^k: 2; rho(i)(x0+i xe)^k: -2 I; rho(i)(x0-i xe)^k: 2 I; Rest (Eigen) {{0, 0, 0}, {0, 0, 0}}; Casimir = 8 skalar: True k(k+2)=8
+K3b k=3: Eig Schub {-3, -1, 1, 3}; Eig Drehung {-3 I, -I, I, 3 I}; rho(k)(x0+xe)^k = -3*; rho(k)(x0-xe)^k: 3; rho(i)(x0+i xe)^k: -3 I; rho(i)(x0-i xe)^k: 3 I; Rest (Eigen) {{0, 0, 0, 0}, {0, 0, 0, 0}}; Casimir = 15 skalar: True k(k+2)=15
+K3b k=4: Eig Schub {-4, -2, 0, 2, 4}; Eig Drehung {-4 I, -2 I, 0, 2 I, 4 I}; rho(k)(x0+xe)^k = -4*; rho(k)(x0-xe)^k: 4; rho(i)(x0+i xe)^k: -4 I; rho(i)(x0-i xe)^k: 4 I; Rest (Eigen) {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0}}; Casimir = 24 skalar: True k(k+2)=24
+K3b k=5: Eig Schub {-5, -3, -1, 1, 3, 5}; Eig Drehung {-5 I, -3 I, -I, I, 3 I, 5 I}; rho(k)(x0+xe)^k = -5*; rho(k)(x0-xe)^k: 5; rho(i)(x0+i xe)^k: -5 I; rho(i)(x0-i xe)^k: 5 I; Rest (Eigen) {{0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}}; Casimir = 35 skalar: True k(k+2)=35
+K3b k=6: Eig Schub {-6, -4, -2, 0, 2, 4, 6}; Eig Drehung {-6 I, -4 I, -2 I, 0, 2 I, 4 I, 6 I}; rho(k)(x0+xe)^k = -6*; rho(k)(x0-xe)^k: 6; rho(i)(x0+i xe)^k: -6 I; rho(i)(x0-i xe)^k: 6 I; Rest (Eigen) {{0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0}}; Casimir = 48 skalar: True k(k+2)=48
+K5 N=2 (kmax=120) {x, gamma, beta}: {0.2745803397, 1.864699765, 0.5494056410}; |beta-0.5494056| = 4.09745*10^-8
+K3b Rang P-Paar k=1..6: {2, 2, 2, 2, 2, 2}; Kern-Paar: {2, 2, 2, 2, 2, 2}; beide: {2, 3, 4, 4, 4, 4}
+K3b beta P-Paar (N=2): {0.2745803397, 1.864699765, 0.5494056410}; Kern-Paar (N=2): {0.2745803397, 1.864699765, 0.5494056410}; beide Paare N=min(4,k+1): {0.2314037327, 2.111515959, 0.5976842820}
+K5 K(45 Grad) = 2/3 = 2/3
