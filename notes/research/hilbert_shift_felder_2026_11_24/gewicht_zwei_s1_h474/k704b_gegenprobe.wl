@@ -1,4 +1,4 @@
-(* k703b Gegenprobe zu H473 (Wolfram, exakt), Dimension 4; L(e), R(e) aus k703 (Wandprodukt, Waende -1). *)
+(* k704b Gegenprobe zu H474 (Wolfram, exakt), Dimension 4; L(e), R(e) aus k704 (Wandprodukt, Waende -1). *)
 lm = {{0, 0, -1, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}, {0, -1, 0, 0}}; rm = {{0, 0, -1, 0}, {0, 0, 0, -1}, {1, 0, 0, 0}, {0, 1, 0, 0}};
 gm = -lm/2 - rm; cm = DiagonalMatrix[{1, 1, -1, -1}]; jb = lm.cm;
 Print["K1 jb.gm.jb^-1 + gm = ", jb.gm.Inverse[jb] + gm, "  jb^2 = ", jb.jb];

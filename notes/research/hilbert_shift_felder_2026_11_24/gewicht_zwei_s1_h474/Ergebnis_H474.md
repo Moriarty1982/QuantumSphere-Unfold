@@ -1,7 +1,9 @@
-# Ergebnis H473 · Gewicht 2 aus S1 (Frame-Tausch J_B) und S6
+# Ergebnis H474 · Gewicht 2 aus S1 (Frame-Tausch J_B) und S6
 
-Datum 05.12.2026. Vorab: `Vorab_H473.md` (Commit 3350799, vor der Rechnung, unverändert). Rechnung `k703_gewicht_zwei_s1_h473.py` → `k703_out.txt`
-(Python/sympy, 2 s). Gegenprobe `k703b_gegenprobe.wl` → `k703b_out.txt` (Wolfram, exakt; gleiche Werte). Modell: Opus.
+Datum 05.12.2026. Vorab: `Vorab_H474.md` (Commit 3350799, vor der Rechnung, unverändert). Rechnung `k704_gewicht_zwei_s1_h474.py` → `k704_out.txt`
+(Python/sympy, 2 s). Gegenprobe `k704b_gegenprobe.wl` → `k704b_out.txt` (Wolfram, exakt; gleiche Werte). Modell: Opus.
+
+**Umbenennung (05.12.2026, nach der Rechnung):** zuerst als H473/k703 festgeschrieben (Commit 3350799); die Nummer war parallel im Thread „Zeitpfeil“ vergeben (PR #747). Inhalt, Kriterien und Ergebnis unverändert, nur Nummer, Ordner- und Dateinamen auf H474/k704 geändert.
 
 ## Urteil: trägt teilweise
 Die Zahl 2 hat jetzt eine Herleitung. Die Regel, dass M nur die Kern-Moden zählt, bleibt gesetzt.

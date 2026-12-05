@@ -1,5 +1,5 @@
-"""k703 (Test H473): Gewicht 2 aus S1 (J_B = L(e) C) und S6. Vorab: Vorab_H473.md (Commit 3350799).
-Wandprodukt wie k591, alle Waende -1. Aufruf aus diesem Ordner: python3 k703_gewicht_zwei_s1_h473.py > k703_out.txt"""
+"""k704 (Test H474): Gewicht 2 aus S1 (J_B = L(e) C) und S6. Vorab: Vorab_H474.md (Commit 3350799).
+Wandprodukt wie k591, alle Waende -1. Aufruf aus diesem Ordner: python3 k704_gewicht_zwei_s1_h474.py > k704_out.txt"""
 import numpy as np
 import sympy as sp
 
@@ -25,7 +25,7 @@ def LRe(n):
     return L, R
 
 
-print("=" * 100); print("H473 (k703)  Gewicht 2 aus S1 (J_B) und S6"); print("=" * 100)
+print("=" * 100); print("H474 (k704)  Gewicht 2 aus S1 (J_B) und S6"); print("=" * 100)
 mats = {}
 print("\nK1: J_B G J_B^-1 gegen +-G")
 for n in (4, 8, 16):
@@ -94,4 +94,4 @@ for m in (1, 2, 3, 4):
         dims.append(int(d))
     print(f"  m={m}: k=0..5 -> {dims}  konstant fuer k>=1: {len(set(dims[1:])) == 1}")
 print("  => Gewicht fuer alle k >= 1 gleich nur bei m = 2 (Kern des Bestands), dort genau 2 je Stufe.")
-print("\nEnde k703.")
+print("\nEnde k704.")

@@ -1,7 +1,9 @@
-# Vorab H473 · Gewicht 2 aus S1 (Frame-Tausch J_B) und S6
+# Vorab H474 · Gewicht 2 aus S1 (Frame-Tausch J_B) und S6
 
-Datum 05.12.2026, vor der Rechnung festgeschrieben. Rechnung k703 (Python/sympy), Gegenprobe k703b (Wolfram). Ordner `gewicht_zwei_s1_h473/`.
-Modell: Opus. Auftrag des Autors: Karte nach H472, 15:54 MEZ „Gewicht 2 aus S1 (H473)“.
+Datum 05.12.2026, vor der Rechnung festgeschrieben. Rechnung k704 (Python/sympy), Gegenprobe k704b (Wolfram). Ordner `gewicht_zwei_s1_h474/`.
+Modell: Opus. Auftrag des Autors: Karte nach H472, 15:54 MEZ „Gewicht 2 aus S1 (H474)“.
+
+**Umbenennung (05.12.2026, nach der Rechnung):** zuerst als H473/k703 festgeschrieben (Commit 3350799); die Nummer war parallel im Thread „Zeitpfeil“ vergeben (PR #747). Inhalt, Kriterien und Ergebnis unverändert, nur Nummer, Ordner- und Dateinamen auf H474/k704 geändert.
 
 ## Frage
 S2 zählt je Spin genau zwei Zustände. H363: G hat je Stufe k genau zwei Moden größter Ladung, w₀^k und sein Konjugiertes (w₀ = Kern-Koordinate);
