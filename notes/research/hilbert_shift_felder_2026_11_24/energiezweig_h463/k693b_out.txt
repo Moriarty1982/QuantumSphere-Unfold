@@ -1,0 +1,19 @@
+(* Ausgabe von k693b_gegenprobe.wl, Wolfram ueber MCP (WolframLanguageEvaluator), ein Lauf, Zeitlimit 55 s; Text der Rueckgabe unveraendert (zweidimensionale Textsetzung), nur "During evaluation of In[1]:=" jeweils am Zeilenanfang unveraendert uebernommen.
+   Meldungen: Symbol::undefined2 (Lint), General::messages. Gelaufen ist der Code der abgelegten .wl (die Formel-Niveaus-Zeile ist mit Klammer-Rendering der 2D-Ausgabe in eine Zeile uebertragen). Ein erster Lauf mit Reduce/ForAll ueber Complexes gab False (Artefakt, kein Befund), ein Lauf mit fehlerhaftem Table-Ausdruck fuer die Formel-Niveaus wurde korrigiert. *)
+Symbol::undefined2: Warning: Global symbols "H440, G, J, H440, G, J, M, M, M, M, M, Epp, M,  ... , G, J, G, J, H0, SS, Wop, SS, Hf, H0, Wop, Hf" are undefined.
+k693b Gegenprobe H463
+D1 H440 Eigenwerte (G>0, J reell): {-J, J, -Sqrt[4 G^2 + J^2], Sqrt[4 G^2 + J^2]}
+D2 H443 Block Eigenwerte: {s x - Sqrt[M^2 + s^2 x^2], s x + Sqrt[M^2 + s^2 x^2]}
+Z-a Spinmittel E++ = (3 Sqrt[M^2 + x^2] + Sqrt[M^2 + 9 x^2])/4; Z-c1 Spinmittel E-- = (-3 Sqrt[M^2 + x^2] - Sqrt[M^2 + 9 x^2])/4; Summe (Spiegelsymmetrie): 0
+Z-a DE (M=2, x=3/2) = (-1 + Sqrt[97])/8 = 1.10611
+Z-c1 DE (M=2, x=3/2) = (1 - Sqrt[97])/8 = -1.10611
+Z-b DE (G=1, J=3/2) = -1/2
+Z-a: D[avgA,x] = 3 x (1/Sqrt[M^2 + x^2] + 3/Sqrt[M^2 + 9 x^2])/4  >0 fuer x>0: True
+Z-b: D[-Sqrt[J^2+4G^2], J] < 0 fuer J>0: True
+D3 H444 Lesart A Eigenwerte: Triplett {-2 x, 0}, Singulett {6 x, 0}
+Z-c2 Spinmittel tiefstes Niveau bei x = 1: -3/2 (Triplett -2, Singulett 0 bei x=1; also -3/2 x, fuer x=3/2: -9/4)
+D4 16x16 Eigenwerte (exakt), x = 1/2: {-4, (1 - Sqrt[17])/2 (3x), -1, -1, -1, 0, 0, 0, 0, 1, (1 + Sqrt[17])/2 (3x), 3}
+D4 Formel-Niveaus: {-4, 1/2 - Sqrt[17]/2 (3x), -1, -1, -1, 0, 0, 0, 0, 1, 1/2 + Sqrt[17]/2 (3x), 3}
+D4 max Abweichung gegen Formel: 0  exakt gleich: True
+General::messages: Messages were generated which may indicate errors.
+Out[1]= Null
