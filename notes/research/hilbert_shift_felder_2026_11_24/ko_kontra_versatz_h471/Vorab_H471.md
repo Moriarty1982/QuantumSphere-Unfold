@@ -70,3 +70,11 @@ oberem und unterem Teil als Metrik; dann ist C2 (Casimir statt glatt) in S2 herg
   Neutrino-Kontrolle.
 Seed-Eintrag, den der Test berührt: S2 (Teil C2 = Casimir-Fläche); Zahl sinkt nicht, auch bei „trägt“ (S2 bleibt mit C1, Gewicht 2,
 Leiter). Teil C berührt Z2 (K = ⅔): fällt nur, wenn K aus S2/S1 ohne neue Wahl folgt (dann Vorschlag an den Autor).
+
+## Nachtrag 05.12.2026, vor der Rechnung (Autor 15:37 MEZ: „unser neuer tensor muss ja beide teile gleichzeitig tragen“)
+- **K4 (Kernfrage Koide):** Ein gemischter Tensor T^μ_ν zerfällt in Spur und spurfreien Teil; Σm misst beide, (Σ√m)² nur die Spur;
+  K = ⅔ ⇔ R = 1 (Spur = Rest, 45°, Inhalt von Z2). Geprüft wird: Erzwingt der Versatz ½ zwischen oberem und unterem Teil (Casimir) in der
+  Zuordnung aus C (Spur ↔ Spin-½-Term/T, Ganzes ↔ alle Spins/M) R = 1? Rechnerisch: R_Cas = (1 − p_½^Cas)/p_½^Cas gegen 1 (Schranke 10⁻⁶);
+  zusätzlich, ob ein gemischter 2×2-Tensor aus dem Paar (j, j+1) bzw. (½, j+½) für alle j oder nur bei einem j Spur² = Rest² hat.
+  Gelingt K4 ohne neue Wahl, hängen S2 und Z2 an derselben Stelle (Vorschlag an den Autor). Misslingt K4 oder gelingt es nur mit der
+  glatten Fläche (Versatz 0), ist es Z2 umbenannt (H356 + H380). K4 geht als eigenes Teilurteil in die Ergebnis-Notiz ein.
