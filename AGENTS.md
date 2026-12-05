@@ -160,10 +160,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   offen kennzeichnen, was hergeleitet, was gesetzt (Postulat, Setzung), was gemessene Eingabe und was nachträglich gefunden ist. Korrekturen nur in
   einer neuen Version mit Begründung (Modellfortschritt oder Fehler), nie Nachjustieren nach einer neuen Messung. Als Test zählt die Version, die vor
   der Messung festgeschrieben war. Maßgeblich ist das Register im Companion (zuerst Runde v4.10.0-r75 für v5.6.0).
-- **Bilanz der Setzungen:** Nach zwei Runden in Folge mit „trägt teilweise“ zur selben offenen Voraussetzung vor der nächsten Runde
-  eine Bilanz ziehen: je Runde, was gesetzt, was hergeleitet und wohin die offene Wahl gewandert ist. Dabei prüfen, ob das Ziel selbst eine
-  gesetzte Eingabe ist und ob die Frage nur in einer gewählten Zerlegung entsteht; eine stillschweigend gewählte Weggabelung dem Autor vorlegen
-  (Anlass: r45).
+- **Keine Anhalte-Empfehlung als Standard** (Entscheidung des Autors vom 04.12.2026): Die frühere Regel „Bilanz der Setzungen nach zwei Runden mit ‚trägt teilweise‘ und Empfehlung, den Strang anzuhalten“ ist gestrichen. Ergebnis-Notizen und Antworten empfehlen nicht von sich aus „Strang anhalten“. Umbenennungen und gesetzte Eingaben bleiben ehrlich gekennzeichnet (hergeleitet / gesetzt / nur umbenannt). Vom Autor bereits angehaltene Stränge bleiben angehalten, bis er sie wieder aufnimmt.
 - **Seed-Liste als Maßstab** (Entscheidung des Autors vom 02.12.2026, Anlass H347): `notes/research/Seed_Liste.md` führt, was das Modell
   zusammen als gesetzt braucht (Zahlen, Bits, strukturelle Setzungen). Jede Vorab-Notiz nennt, welchen Eintrag der Test senken könnte, und
   jede Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Ein Eintrag fällt nur weg, wenn er aus den
