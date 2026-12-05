@@ -1,0 +1,263 @@
+============================================================================================================================
+H448 (k678)  H264-Vorzeichen im Re-Sektor gegen H293: T1-T5 gemaess Vorab_H448.md (ohne Urteil)
+============================================================================================================================
+FORM DER PRUEFGLEICHUNG AN DER STROMEBENE (Form S): Y_(01) = V_2, Y_(12) = V_0, Y_(02) = -V_1 ('gegenueber', H263; Y_(02) = 1/2 [U_0,U_2] = -K_1); [Y_e, Y_f] = lam * sigma * c_ef^g * (2G) Y_g (k510/k512-Kantenbasis, G = -1/2 L(e8) - R(e8));
+   lam = Kleinste-Quadrate-Anpassung mit sigma = +1, sigma_lam = sign(lam) (= sigma mit lam > 0), 'loesbar' = Rest < 1e-9. Daneben die K-Relation K_0 K_1 = p K_2 + q (2G) K_2 (H295: p = l cos 6d, q = +-sin; Vorzeichen q <-> sigma_lam unten geprueft).
+Annahme: (A1) Im (N) kanonisch (e1,e2,e4), dI = +pi/12, g, jI = 0; (A2) K_k = 1/2 [U_k+1, U_k+2], n'_k = n_k+1 x n_k+2; (A3) Re V_k = u(2 pi (pos+j)/3 - sRe*dc, n'_k), +G <=> sRe = +1, kap 2: dc = pi/6 - x, kap 1: dc = (pi/6 - x)/2; Re-Richtungen auf Geraden = alle 336 Geradentripel;
+Annahme: (A4) Form S wie oben; Strom-Vorzeichen s_J = +-1 = Reihenfolge im Kommutator (Y -> s_J Y); (A5) eps = +1 (i := +2G), l_Im = +1 (N), l_Re = -1 (Gerade), sign(delta) = sRe, Regel sigma * sign(delta) * eps * l = C;
+Annahme: (A6) Lage a(x) Ebene S, Zuordnung 'gegenueber', Ziel Z01 = -30 Grad - x/2, s_b-Fit rows_a (sIm +1, S8 c>0); (A7) Positionsreihenfolge g = (0,1,2), g^-1 = (0,2,1) der Re-Phasen ist nicht das Strom-Vorzeichen s_J.
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; x-Raster 14 Punkte; (N)-Faelle 1344, Geradentripel 336; Kontrolle Basis passt True, B2 passt True
+Kanonische Geradentripel: tG = (e1,e2,e3?) Index/Vorzeichen [1, 2, 3], Orientierung o = +1; n'_k von (N): [6, -5, 3], o = -1
+
+============================================================================================================================
+Kontrolle: Form S an den Im-Stroemen K_k = 1/2 J_k gegen die Feld-Pruefgleichung (H293)
+============================================================================================================================
+  Im (N), dI = +pi/12: Feld pg Rest/lam = 1.4e-15/+2.0000 (sigma_Feld +1); Form S: Rest 1.4e-15, lam +2.0000, sigma_lam +1; K-Relation p +0.0000, q -1.0000, Rest 0.0e+00
+  Im (G), dI = +pi/12: Feld pg Rest/lam = 1.4e-15/-2.0000 (sigma_Feld -1); Form S: Rest 1.4e-15, lam -2.0000, sigma_lam -1; K-Relation p -0.0000, q +1.0000, Rest 0.0e+00
+  Regel H293 Feldebene: sigma sign(delta) eps l = C: Im (N): 1 * (+1) * 1 * 1 = +1; Im (G): -1 * (+1) * 1 * (-1) = +1
+  Form-S-Kontrolle: sigma_lam(Form S) = sigma_Feld in (N) und (G): True; Konstante C_Im (Feldebene, H293) = +1
+  1344 (N)-Faelle: Form S loesbar und sigma_lam = sigma_Feld in 1344 von 1344; Verteilung (sigma_lam, q): {(1, -1.0): 1344}
+
+============================================================================================================================
+T1  Vorzeichen-Regel im Re-Sektor: Form S an den Re-Stroemen auf allen 336 Geradentripeln; lam, sigma_lam je Orientierung o, kap, x, sRe, Reihenfolge, j; Regel sigma * sign(delta) * eps * l_Re
+============================================================================================================================
+  Orientierungen o der 336 Geradentripel: {1: 168, -1: 168}; Vorzeichenmuster (Produkt der drei Vorzeichen) x o: {(1, 1): 84, (-1, -1): 84, (1, -1): 84, (-1, 1): 84}
+  (Rechenzeit T1-Schleife 3 s; 16128 Auswertungen)
+  o  kap x   sRe Reihenf. j | n   | Rest (min..max)        | lam (min..max)         | sigma_lam {Menge} | q (min..max)      | p (min..max)       | l_eff = sigma_lam*sRe*eps | C = sigma_lam*sRe*eps*l_Re
+  -1  1   0   +1  g       0 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   +1  g       1 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   +1  g       2 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   +1  g^-1    0 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   +1  g^-1    1 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   +1  g^-1    2 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | -0.7071            | [-1]                     | [1]
+  +1  1   0   +1  g       0 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   +1  g       1 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   +1  g       2 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   +1  g^-1    0 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   +1  g^-1    1 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   +1  g^-1    2 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | +0.7071            | [1]                      | [-1]
+  -1  1   0   -1  g       0 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   -1  g       1 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   -1  g       2 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   -1  g^-1    0 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   -1  g^-1    1 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | -0.7071            | [-1]                     | [1]
+  -1  1   0   -1  g^-1    2 | 168 | 0.7071                 | +1.4142                | [1]              | -0.7071           | -0.7071            | [-1]                     | [1]
+  +1  1   0   -1  g       0 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   -1  g       1 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   -1  g       2 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   -1  g^-1    0 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   -1  g^-1    1 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | +0.7071            | [1]                      | [-1]
+  +1  1   0   -1  g^-1    2 | 168 | 0.7071                 | -1.4142                | [-1]             | +0.7071           | +0.7071            | [1]                      | [-1]
+  -1  1   phi +1  g       0 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi +1  g       1 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi +1  g       2 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi +1  g^-1    0 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi +1  g^-1    1 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi +1  g^-1    2 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | -0.7478            | [-1]                     | [1]
+  +1  1   phi +1  g       0 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi +1  g       1 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi +1  g       2 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi +1  g^-1    0 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi +1  g^-1    1 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi +1  g^-1    2 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | +0.7478            | [1]                      | [-1]
+  -1  1   phi -1  g       0 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi -1  g       1 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi -1  g       2 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi -1  g^-1    0 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi -1  g^-1    1 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | -0.7478            | [-1]                     | [1]
+  -1  1   phi -1  g^-1    2 | 168 | 0.7478                 | +1.3278                | [1]              | -0.6639           | -0.7478            | [-1]                     | [1]
+  +1  1   phi -1  g       0 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi -1  g       1 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi -1  g       2 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi -1  g^-1    0 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi -1  g^-1    1 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | +0.7478            | [1]                      | [-1]
+  +1  1   phi -1  g^-1    2 | 168 | 0.7478                 | -1.3278                | [-1]             | +0.6639           | +0.7478            | [1]                      | [-1]
+  -1  2   0   +1  g       0 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [-1]                     | [1]
+  -1  2   0   +1  g       1 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [-1]                     | [1]
+  -1  2   0   +1  g       2 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [-1]                     | [1]
+  -1  2   0   +1  g^-1    0 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [-1]                     | [1]
+  -1  2   0   +1  g^-1    1 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [-1]                     | [1]
+  -1  2   0   +1  g^-1    2 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [-1]                     | [1]
+  +1  2   0   +1  g       0 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [1]                      | [-1]
+  +1  2   0   +1  g       1 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [1]                      | [-1]
+  +1  2   0   +1  g       2 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [1]                      | [-1]
+  +1  2   0   +1  g^-1    0 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [1]                      | [-1]
+  +1  2   0   +1  g^-1    1 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [1]                      | [-1]
+  +1  2   0   +1  g^-1    2 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [1]                      | [-1]
+  -1  2   0   -1  g       0 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [-1]                     | [1]
+  -1  2   0   -1  g       1 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [-1]                     | [1]
+  -1  2   0   -1  g       2 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [-1]                     | [1]
+  -1  2   0   -1  g^-1    0 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [-1]                     | [1]
+  -1  2   0   -1  g^-1    1 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [-1]                     | [1]
+  -1  2   0   -1  g^-1    2 | 168 | 0.0000                 | +2.0000                | [1]              | -1.0000           | -0.0000            | [-1]                     | [1]
+  +1  2   0   -1  g       0 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [1]                      | [-1]
+  +1  2   0   -1  g       1 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [1]                      | [-1]
+  +1  2   0   -1  g       2 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [1]                      | [-1]
+  +1  2   0   -1  g^-1    0 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [1]                      | [-1]
+  +1  2   0   -1  g^-1    1 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [1]                      | [-1]
+  +1  2   0   -1  g^-1    2 | 168 | 0.0000                 | -2.0000                | [-1]             | +1.0000           | +0.0000            | [1]                      | [-1]
+  -1  2   phi +1  g       0 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi +1  g       1 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi +1  g       2 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi +1  g^-1    0 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi +1  g^-1    1 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi +1  g^-1    2 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | -0.1185            | [-1]                     | [1]
+  +1  2   phi +1  g       0 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi +1  g       1 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi +1  g       2 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi +1  g^-1    0 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi +1  g^-1    1 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi +1  g^-1    2 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | +0.1185            | [1]                      | [-1]
+  -1  2   phi -1  g       0 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi -1  g       1 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi -1  g       2 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi -1  g^-1    0 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi -1  g^-1    1 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | -0.1185            | [-1]                     | [1]
+  -1  2   phi -1  g^-1    2 | 168 | 0.1185                 | +1.9859                | [1]              | -0.9930           | -0.1185            | [-1]                     | [1]
+  +1  2   phi -1  g       0 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi -1  g       1 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi -1  g       2 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi -1  g^-1    0 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi -1  g^-1    1 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | +0.1185            | [1]                      | [-1]
+  +1  2   phi -1  g^-1    2 | 168 | 0.1185                 | -1.9859                | [-1]             | +0.9930           | +0.1185            | [1]                      | [-1]
+  Konstante C = sigma_lam * sign(delta) * eps * l_Re (sign(delta) = sRe, eps = +1, l_Re = -1), Menge ueber Reihenfolge und j und Tripel, je (kap, x, sRe, o):
+     kap 1, x 0  , sRe +1, o -1: C in [1]
+     kap 1, x 0  , sRe +1, o +1: C in [-1]
+     kap 1, x 0  , sRe -1, o -1: C in [1]
+     kap 1, x 0  , sRe -1, o +1: C in [-1]
+     kap 1, x phi, sRe +1, o -1: C in [1]
+     kap 1, x phi, sRe +1, o +1: C in [-1]
+     kap 1, x phi, sRe -1, o -1: C in [1]
+     kap 1, x phi, sRe -1, o +1: C in [-1]
+     kap 2, x 0  , sRe +1, o -1: C in [1]
+     kap 2, x 0  , sRe +1, o +1: C in [-1]
+     kap 2, x 0  , sRe -1, o -1: C in [1]
+     kap 2, x 0  , sRe -1, o +1: C in [-1]
+     kap 2, x phi, sRe +1, o -1: C in [1]
+     kap 2, x phi, sRe +1, o +1: C in [-1]
+     kap 2, x phi, sRe -1, o -1: C in [1]
+     kap 2, x phi, sRe -1, o +1: C in [-1]
+  Je Fano-Gerade (kanonisches Tripel jeder Gerade, beide Orientierungen; kap 2, x = 0, sRe = +1, g, j = 0): lam, sigma_lam, Rest, q; und kap 1, x = phi:
+     Gerade (1, 2, 3), o -1, Tripel [1, 2, -3]: kap 2 x 0: Rest 2.9e-16 lam -2.0000 sigma -1 q +1.0000 | kap 1 x phi: Rest 0.748 lam -1.3278 sigma -1 q +0.6639
+     Gerade (1, 2, 3), o +1, Tripel [1, 2, 3]: kap 2 x 0: Rest 2.9e-16 lam +2.0000 sigma +1 q -1.0000 | kap 1 x phi: Rest 0.748 lam +1.3278 sigma +1 q -0.6639
+     Gerade (1, 4, 5), o -1, Tripel [1, 4, -5]: kap 2 x 0: Rest 2.9e-16 lam -2.0000 sigma -1 q +1.0000 | kap 1 x phi: Rest 0.748 lam -1.3278 sigma -1 q +0.6639
+     Gerade (1, 4, 5), o +1, Tripel [1, 4, 5]: kap 2 x 0: Rest 2.9e-16 lam +2.0000 sigma +1 q -1.0000 | kap 1 x phi: Rest 0.748 lam +1.3278 sigma +1 q -0.6639
+     Gerade (1, 6, 7), o -1, Tripel [1, 6, 7]: kap 2 x 0: Rest 2.9e-16 lam -2.0000 sigma -1 q +1.0000 | kap 1 x phi: Rest 0.748 lam -1.3278 sigma -1 q +0.6639
+     Gerade (1, 6, 7), o +1, Tripel [1, 6, -7]: kap 2 x 0: Rest 2.9e-16 lam +2.0000 sigma +1 q -1.0000 | kap 1 x phi: Rest 0.748 lam +1.3278 sigma +1 q -0.6639
+     Gerade (2, 4, 6), o -1, Tripel [2, 4, -6]: kap 2 x 0: Rest 2.9e-16 lam -2.0000 sigma -1 q +1.0000 | kap 1 x phi: Rest 0.748 lam -1.3278 sigma -1 q +0.6639
+     Gerade (2, 4, 6), o +1, Tripel [2, 4, 6]: kap 2 x 0: Rest 2.9e-16 lam +2.0000 sigma +1 q -1.0000 | kap 1 x phi: Rest 0.748 lam +1.3278 sigma +1 q -0.6639
+     Gerade (2, 5, 7), o -1, Tripel [2, 5, -7]: kap 2 x 0: Rest 2.9e-16 lam -2.0000 sigma -1 q +1.0000 | kap 1 x phi: Rest 0.748 lam -1.3278 sigma -1 q +0.6639
+     Gerade (2, 5, 7), o +1, Tripel [2, 5, 7]: kap 2 x 0: Rest 2.9e-16 lam +2.0000 sigma +1 q -1.0000 | kap 1 x phi: Rest 0.748 lam +1.3278 sigma +1 q -0.6639
+     Gerade (3, 4, 7), o -1, Tripel [3, 4, -7]: kap 2 x 0: Rest 2.9e-16 lam -2.0000 sigma -1 q +1.0000 | kap 1 x phi: Rest 0.748 lam -1.3278 sigma -1 q +0.6639
+     Gerade (3, 4, 7), o +1, Tripel [3, 4, 7]: kap 2 x 0: Rest 2.9e-16 lam +2.0000 sigma +1 q -1.0000 | kap 1 x phi: Rest 0.748 lam +1.3278 sigma +1 q -0.6639
+     Gerade (3, 5, 6), o -1, Tripel [3, 5, 6]: kap 2 x 0: Rest 2.9e-16 lam -2.0000 sigma -1 q +1.0000 | kap 1 x phi: Rest 0.748 lam -1.3278 sigma -1 q +0.6639
+     Gerade (3, 5, 6), o +1, Tripel [3, 5, -6]: kap 2 x 0: Rest 2.9e-16 lam +2.0000 sigma +1 q -1.0000 | kap 1 x phi: Rest 0.748 lam +1.3278 sigma +1 q -0.6639
+  x-Raster (kanonische Vertreter je Gerade und o, kap 2, sRe = +1, g, j = 0 bzw. alle j, Reihenfolgen): sigma_lam und Vorzeichen von q ueber das Raster (gleich?):
+     (kap, o, sRe, sigma konstant, sign q konstant) -> Anzahl: {(1, -1, -1, True, True): 42, (1, -1, 1, True, True): 42, (1, 1, -1, True, True): 42, (1, 1, 1, True, True): 42, (2, -1, -1, True, True): 42, (2, -1, 1, True, True): 42, (2, 1, -1, True, True): 42, (2, 1, 1, True, True): 42}
+  Produkt sigma_lam (Form S) * sign(q) (K-Relation, K_0 K_1 = p K_2 + q 2G K_2) ueber alle Auswertungen: {-1: 16128} (-1 heisst: sigma_lam = -sign(q))
+  Hangt (sigma_lam, lam, Rest) an Reihenfolge/j? Je (o, kap, x, sRe) Anzahl verschiedener (sigma-Menge, lam, Rest) ueber (Reihenf., j): (-1,1,0,+1): 1; (+1,1,0,+1): 1; (-1,1,0,-1): 1; (+1,1,0,-1): 1; (-1,1,phi,+1): 1; (+1,1,phi,+1): 1; (-1,1,phi,-1): 1; (+1,1,phi,-1): 1; (-1,2,0,+1): 1; (+1,2,0,+1): 1; (-1,2,0,-1): 1; (+1,2,0,-1): 1; (-1,2,phi,+1): 1; (+1,2,phi,+1): 1; (-1,2,phi,-1): 1; (+1,2,phi,-1): 1
+  Innerhalb einer Orientierung o alle Tripel gleich (sigma, lam, Rest)? Zellen mit gleichem Wert: {True: 96}
+
+============================================================================================================================
+T2  Unter S6 (+G, sRe = +1), S8 (eps = +1) und lam > 0: welche Reihenfolge bleibt? sigma_Re muss der Regel genuegen
+============================================================================================================================
+  Forderung aus der Regel: sigma_Re = C_Im / (sign(delta) eps l_Re) mit C_Im = +1 (H293 Feldebene), sign(delta) = +1 (+G), eps = +1, l_Re = -1: sigma_Re,req = -1
+  Verbleibende Konfigurationen (o, Reihenf., j, s_J) unter +G mit sigma_lam(s_J) = sigma_Re,req und 'loesbar' (Rest < 1e-9) bzw. ohne Restforderung (nur Vorzeichen von lam):
+  kap x   | alle (o, Reihenf., j, s_J)-Zellen: loesbar & sigma ok | nur sigma ok | davon s_J = +1: (o: Reihenf.-Menge, j-Menge) | s_J = -1 | Reihenf.-Menge ueber alle sigma-ok-Zellen | j-Menge
+  2   0   | loesbar&ok  12 von 24 | sigma ok  12 von 24 | s_J=+1: o -1: ['g', 'g^-1'], j [0, 1, 2] | s_J=-1: o +1: ['g', 'g^-1'], j [0, 1, 2] | Reihenf. ['g', 'g^-1'] | j [0, 1, 2]
+  2   phi | loesbar&ok   0 von 24 | sigma ok  12 von 24 | s_J=+1: o -1: ['g', 'g^-1'], j [0, 1, 2] | s_J=-1: o +1: ['g', 'g^-1'], j [0, 1, 2] | Reihenf. ['g', 'g^-1'] | j [0, 1, 2]
+  1   0   | loesbar&ok   0 von 24 | sigma ok  12 von 24 | s_J=+1: o -1: ['g', 'g^-1'], j [0, 1, 2] | s_J=-1: o +1: ['g', 'g^-1'], j [0, 1, 2] | Reihenf. ['g', 'g^-1'] | j [0, 1, 2]
+  1   phi | loesbar&ok   0 von 24 | sigma ok  12 von 24 | s_J=+1: o -1: ['g', 'g^-1'], j [0, 1, 2] | s_J=-1: o +1: ['g', 'g^-1'], j [0, 1, 2] | Reihenf. ['g', 'g^-1'] | j [0, 1, 2]
+  Zahlen T2: sigma_lam haengt in den Zellen nur an (o, s_J, sRe), nicht an Reihenfolge g/g^-1 oder j (T1: je (o, kap, x, sRe) genau ein Wert (sigma, lam, Rest)); das geforderte sigma_Re,req verlangt s_J = -o (o = -1: s_J = +1; o = +1: s_J = -1).
+  Orientierung der Re-Richtungen n'_k, wenn sie aus der Im-(N)-Kette kommen (T5(d)): o = -1 in allen 1344 Faellen, daher dort s_J = +1 (Kommutator [U_k+1, U_k+2], H264 g-Folge) gefordert.
+  Kopplung an die realen Im-Stroeme (k677 T5(a)): Re-Konfigurationen (Reihenf., sRe, j) mit Rest 0 gegen +J_k bzw. -J_k (positive Normierung) im kanonischen (N)-Fall, Im g, dI = +pi/12:
+     gegen J (s_J = +1): [('g', -1, 0)]; gegen J^rev = -J (s_J = -1): [('g', 1, 2)]; (Feld-Phase pi/6 = Re-Strom-Phase bei kap 2, x = 0; sRe wie in Re_fields)
+     Re-Konfigurationen mit +G (sRe = +1) und realer Kopplung: [(('g', 1, 2), -1)]
+
+============================================================================================================================
+T3  Mit erzwungener Reihenfolge und j = 0: Lage a(phi), da/dx, s_b (exakt und Toleranz 0,01), Nachbarn
+============================================================================================================================
+  Die Prüfgleichung (T2) erzwingt weder g noch g^-1 (Positionsreihenfolge); s_J aendert die Lage nicht (cv_S ist quadratisch in V). Daher alle (Ebene S, +G, j = 0)-Zeilen und zum Vergleich -G:
+  kap | sRe | Reihenf. | j | a(phi) [Grad] | a - Z01 | da/dx | Treffer | s_b-Fit (exakt / Toleranz 0,01)
+  2   | +1  | g        | 0 |    -2.267615 | +28.866193 | -1.000000 | False | keins
+  2   | +1  | g^-1     | 0 |   +62.267615 | +93.401422 | +1.000000 | False | keins
+  2   | -1  | g        | 0 |   +62.267615 | +93.401422 | +1.000000 | False | keins
+  2   | -1  | g^-1     | 0 |    -2.267615 | +28.866193 | -1.000000 | False | keins
+  1   | +1  | g        | 0 |   -31.133807 |  -0.000000 | -0.500000 | True  | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  1   | +1  | g^-1     | 0 |   +91.133807 | +122.267615 | +0.500000 | False | keins
+  1   | -1  | g        | 0 |   +91.133807 | +122.267615 | +0.500000 | False | keins
+  1   | -1  | g^-1     | 0 |   -31.133807 |  -0.000000 | -0.500000 | True  | s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  Z01-Treffer Ebene S (kap, sRe, Reihenf., j): [(1, 1, 'g', 0), (1, -1, 'g^-1', 0)]
+  unter +G: [(1, 1, 'g', 0)]
+  Nachbarn der +G-Konfigurationen mit j = 0 (Lage-Differenz zu Z01, Grad) und Zuordnung (Kante k / Kante k+1), kap 1:
+     +G, kap 1, g    , gegenueber: j 0:    -0.000T s_b [1] | j 1:  +120.000  s_b [] | j 2:  -120.000  s_b [-1]
+     +G, kap 1, g    , Kante k   : j 0:  -120.000  s_b [-1] | j 1:    +0.000T s_b [1] | j 2:  +120.000  s_b []
+     +G, kap 1, g    , Kante k+1 : j 0:  +120.000  s_b [] | j 1:  -120.000  s_b [-1] | j 2:    +0.000T s_b [1]
+     +G, kap 1, g^-1 , gegenueber: j 0:  +122.268  s_b [] | j 1:    +2.268  s_b [1] | j 2:  -117.732  s_b [-1]
+     +G, kap 1, g^-1 , Kante k   : j 0:    +2.268  s_b [1] | j 1:  -117.732  s_b [-1] | j 2:  +122.268  s_b []
+     +G, kap 1, g^-1 , Kante k+1 : j 0:  -117.732  s_b [-1] | j 1:  +122.268  s_b [] | j 2:    +2.268  s_b [1]
+  Gesamtergebnis T3 unter H263 (j = 0), +G, Ebene S, kap 1, Reihenfolge g bzw. g^-1:
+     g    : a = -31.13380729, da/dx = -0.50000000, Treffer True, s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+     g^-1 : a = +91.13380729, da/dx = +0.50000000, Treffer False, s_b: keins
+  Exakter Partner (s_b = -1 mit exakten Winkeln) in einer der +G-Konfigurationen j = 0: []; Toleranz-Partner (passt 0,01): []
+
+============================================================================================================================
+T4  Konsistenz mit dem Im-Sektor: gleiche Regel/Konstante, epsilon je Sektor
+============================================================================================================================
+  Regel sigma * sign(delta) * eps * l = C; epsilon je Sektor aus eps = sigma * sign(delta) * l / C (C aus Im-Feldebene = +1):
+  Im (N), Feldebene H293: sigma +1, sign(delta) +1, l +1 -> eps_Im = +1
+  Im (N), Stromebene Form S (K = 1/2 J): sigma_lam +1 -> eps_Im(S) = +1
+  Re (Form S, Gerade, l_Re = -1, sign(delta) = sRe), eps_Re = sigma_lam * sRe * l_Re / C_Im je (o, kap, x, sRe) (Mengen ueber Reihenfolge, j, Tripel; nur loesbare Zellen markiert):
+     kap 2, x 0  , sRe +1, o +1: eps_Re in [-1]; loesbar True
+     kap 2, x 0  , sRe +1, o -1: eps_Re in [1]; loesbar True
+     kap 2, x 0  , sRe -1, o +1: eps_Re in [-1]; loesbar True
+     kap 2, x 0  , sRe -1, o -1: eps_Re in [1]; loesbar True
+     kap 2, x phi, sRe +1, o +1: eps_Re in [-1]; loesbar False
+     kap 2, x phi, sRe +1, o -1: eps_Re in [1]; loesbar False
+     kap 2, x phi, sRe -1, o +1: eps_Re in [-1]; loesbar False
+     kap 2, x phi, sRe -1, o -1: eps_Re in [1]; loesbar False
+     kap 1, x 0  , sRe +1, o +1: eps_Re in [-1]; loesbar False
+     kap 1, x 0  , sRe +1, o -1: eps_Re in [1]; loesbar False
+     kap 1, x 0  , sRe -1, o +1: eps_Re in [-1]; loesbar False
+     kap 1, x 0  , sRe -1, o -1: eps_Re in [1]; loesbar False
+     kap 1, x phi, sRe +1, o +1: eps_Re in [-1]; loesbar False
+     kap 1, x phi, sRe +1, o -1: eps_Re in [1]; loesbar False
+     kap 1, x phi, sRe -1, o +1: eps_Re in [-1]; loesbar False
+     kap 1, x phi, sRe -1, o -1: eps_Re in [1]; loesbar False
+  Im-Sektor in Lage (G) (Gegenstueck, H293 T5(c)): sigma_Feld (G) = -1 -> Regel mit l = -1: sigma sign(delta) eps l = +1
+  Gemischte Paarung nach H295 Befund 1 (Phase mit +2G, Algebra mit -2G, d. h. eps -> -eps): Form S mit I2 = -2G an Im (N) und Re (kap 2, x = 0, sRe = +1, g, j = 0, alle o):
+     Im (N): sigma_lam(I2 = +2G) = +1, (I2 = -2G) = -1
+     Re o +1: sigma_lam(I2 = +2G) = +1, (I2 = -2G) = -1; Rest 2.9e-16
+     Re o -1: sigma_lam(I2 = +2G) = -1, (I2 = -2G) = +1; Rest 2.9e-16
+  Gleiche Paarung in beiden Sektoren heisst: Im und Re haben dasselbe eps (aus gleichem C); gemischte Paarung heisst eps_Re = -eps_Im. Zahlen s. o.
+
+============================================================================================================================
+T5  Fallen
+============================================================================================================================
+(a) lam > 0 gegen |lam|: mit |lam| (Normierung ohne Vorzeichen) loesen beide sigma = +-1 jede Zelle mit Rest 0; lam > 0 waehlt eins. lam = 0 / unloesbare Faelle:
+    16128 Auswertungen (Geradentripel x kap x x x sRe x Reihenf. x j): lam = 0: 0; loesbar (Rest < 1e-9, lam != 0): 4032; nicht loesbar (Rest >= 1e-9): 12096
+    loesbar nach (kap, x): {(1, '0', False): 4032, (1, 'phi', False): 4032, (2, '0', True): 4032, (2, 'phi', False): 4032}
+    lam = 0 Faelle (Rest 1 gesetzt, sigma ohne Aussage) bei Form S auf Geraden: keine
+    Re (Form S) auf Richtungen ohne Gerade (N, kanonisch (e1,e2,e4) und n'): siehe (c).
+(b) Feldebene statt Stromebene (nicht blind; Erwartung nicht loesbar ausser dort, wo cos 6 delta = 0): Re-Felder V als Felder in der Feld-Pruefgleichung (Y = 1/2 [V_a, V_b]) auf Geraden (336 Tripel), delta = dc:
+    kap 1, x 0  , sRe +1: delta = 15.00000 Grad, |cos 6 delta| = 0.000000; (Rest, sigma_lam, lam) Menge: [(0.0, -1, -2.0)]; loesbar: True
+    kap 1, x 0  , sRe -1: delta = 15.00000 Grad, |cos 6 delta| = 0.000000; (Rest, sigma_lam, lam) Menge: [(0.0, 1, 2.0)]; loesbar: True
+    kap 1, x phi, sRe +1: delta = 13.86619 Grad, |cos 6 delta| = 0.118453; (Rest, sigma_lam, lam) Menge: [(0.118453, -1, -1.98592)]; loesbar: False
+    kap 1, x phi, sRe -1: delta = 13.86619 Grad, |cos 6 delta| = 0.118453; (Rest, sigma_lam, lam) Menge: [(0.118453, 1, 1.98592)]; loesbar: False
+    kap 2, x 0  , sRe +1: delta = 30.00000 Grad, |cos 6 delta| = 1.000000; (Rest, sigma_lam, lam) Menge: [(1.0, 0, 0.0)]; loesbar: False
+    kap 2, x 0  , sRe -1: delta = 30.00000 Grad, |cos 6 delta| = 1.000000; (Rest, sigma_lam, lam) Menge: [(1.0, 0, 0.0)]; loesbar: False
+    kap 2, x phi, sRe +1: delta = 27.73239 Grad, |cos 6 delta| = 0.971938; (Rest, sigma_lam, lam) Menge: [(0.971938, -1, -0.47048)]; loesbar: False
+    kap 2, x phi, sRe -1: delta = 27.73239 Grad, |cos 6 delta| = 0.971938; (Rest, sigma_lam, lam) Menge: [(0.971938, 1, 0.47048)]; loesbar: False
+(c) l_Re = +1 Kontrolle (Re auf Richtungen ohne Gerade): Re-Stroeme auf n (N, e1,e2,e4) und n' (N) bzw. alle 1344 (N)-Faelle n_k selbst, Form S (kap 2, x = 0, sRe = +1, g, j = 0):
+    n (N, kanonisch)    : Rest 1.000e+00, lam +0.0000, sigma_lam +0; K-Relation p +0.000, q +0.000, Rest 1.0e+00
+    n' (N, kanonisch)   : Rest 2.938e-16, lam -2.0000, sigma_lam -1; K-Relation p +0.000, q +1.000, Rest 5.6e-17
+    alle 1344 (N)-Faelle als Re-Richtungen (Form S, kap 2, x = 0, +G): (loesbar, sigma_lam) -> Anzahl {(False, 0): 1344}
+    (Re auf Richtungen ohne Gerade hat an der Stromebene Rest 1, lam = 0: kein sigma_Re mit l_Re = +1 ablesbar; l = +1 liegt nur im Im-Sektor (N), Feldebene, vor.)
+(d) Robustheit ueber die 1344 (N)-Faelle des Im-Sektors: Re-Richtungen n'_k = n_k+1 x n_k+2 je Fall; Form S (loesbar, sigma_lam, o) und Z01-Treffer der Lage (S, +G, j = 0, kap 1/2, g/g^-1):
+    Orientierung o der n'_k ueber die 1344 Faelle: {-1: 1344}; Form S (kap 2, x 0, +G, g, 0): (o, loesbar, sigma_lam) -> Anzahl {(-1, True, -1): 1344}
+    Z01-Treffer (+G, j = 0, Ebene S) je (kap, Reihenf.): {(1, 'g', True): 1344, (1, 'g^-1', False): 1344, (2, 'g', False): 1344, (2, 'g^-1', False): 1344}; Rechenzeit 2 s
+    (o, Reihenf., s_J, sigma_lam) -> Anzahl ueber 1344 Faelle (kap 2, x 0, +G, j 0): {(-1, 'g', -1, 1): 1344, (-1, 'g', 1, -1): 1344, (-1, 'g^-1', -1, 1): 1344, (-1, 'g^-1', 1, -1): 1344}
+
+Ende k678.
+
+Startwerte fuer die Wolfram-Gegenprobe: x = 0.039577340700; Form S Re (tG, kap 2, x 0, sRe +1, g, j 0): lam +2.00000000 sigma +1; Z01(phi) = -31.1338072932; a(S, kap 1, +G, g, 0) = -31.1338072932; a(S, kap 1, +G, g^-1, 0) = 91.1338072932
