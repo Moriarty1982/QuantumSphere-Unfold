@@ -4,6 +4,13 @@ Datum 05.12.2026. Vorab: `Vorab_H470.md` (Commit 9dd437b4, vor der Rechnung, unv
 
 **Bezeichnung (wichtig).** *σ_X* (H378, Vorab) ist das Vorzeichen des Wörterbuchs in der Prüfgleichung [Y,Y] = σλ(2G)Y, σ_X := sign(σλ) mit σλ aus k606 `sl`; in H460/H461 heißt dieselbe Größe σ_P. *ε_X* (H461) ist der Drehsinn der Phasen an den Richtungen des Tripels (in k691 dort „σ_Re = ε_R, σ_Im = ε_I“ genannt, hier zur Unterscheidung ε_X). σ_rel = ε_R·ε_I. Felder: u(2π(ε m + j)/3 − s·δ, n_m); ε = −1 und j laufen zusammen alle 6 Bijektionen der Kopien (H378 D), s ist das Zeitvorzeichen (S6: s = +1).
 
+## Urteil
+
+**widerlegt** (Vorab-Notiz vor der Rechnung; teilweise nicht blind). Der Urteilsvorschlag wird übernommen. K1 erfüllt in der Form „Unabhängigkeit“: In allen 100 800 Zeilen gilt σ_X = ℓ·s·sign(sin 6δ_X) (Python 8·10⁻¹⁵, Wolfram symbolisch exakt); der Drehsinn ε_X und die Klasse j gehen nicht ein. K2 verletzt: σ_Re·σ_Im = σ_rel gilt in genau 50 % der 161 280 Paarzeilen; das Produkt hängt nur an s_R·s_I·sign(sin 6δ_Re)·sign(sin 6δ_Im), also am Re-Zweig π/6 ∓ φ, nicht an σ_rel. K3 verletzt: Unter B4 (Z01, ein g, j = 0), S6 und S8 sind beide Re-Zweige mit σ_rel = +1 verträglich; π/6 − φ folgt nur aus σ_Re = σ_Im selbst (Zweig-Rolle von S11) oder aus den Daten. K4: reelle Form unter B4 nicht erzwungen (H414 bestätigt; neu nur: Z01 hat bei den Datenwerten keine antilineare Selbstsymmetrie A∘K, 0 von 1344).
+Befund: Die „gleiche Orientierung beider Sektoren“ aus H378 (Vorzeichen des Wörterbuchs in der Prüfgleichung, σ_X) und die relative Orientierung aus H461 (Drehsinn ε_X) sind verschiedene Größen; die Hypothese setzte sie wegen gleicher Bezeichnung σ gleich (Namenskonflikt, im Ergebnis ε_X für den Drehsinn). S11 behält beide Rollen; B4 enthält die Zweig-Rolle nicht.
+Hergeleitet: σ_X = ℓ·s·sign(sin 6δ_X), Unabhängigkeit von ε_X und j. Gesetzt: S11 (beide Rollen), B4. Nachträglich: Zusatzlesart „Sektor als Ganzes konjugiert“ (s_X = ε_X) gibt die Gleichheit nur am Zweig π/6 − φ (zirkulär); Zuordnung D₃-ε ↔ s in H413 nur gelesen.
+Seed-Liste **gleich** (6 Zahlen, 1 Bit, 8 Setzungen).
+
 ## Urteilsvorschlag (Regel der Vorab-Notiz): widerlegt
 K2 ist verletzt: σ_Re·σ_Im und σ_rel sind verschiedene Größen. Auch K3 ist nicht erfüllt. S11 bleibt mit beiden Rollen. Das Urteil legt der Autor fest (ich lege keines fest).
 
@@ -38,7 +45,7 @@ Nur eine Zusatzlesart lässt σ_X von ε_X abhängen: „ein Sektor wird als Gan
 **Nicht blind:** Dass σ_P ε-unabhängig ist, war aus H378 D (alle 6 Bijektionen gleiches σλ) und H460 B2 (Prüfgleichung trennt σ nicht) vorhersehbar. Blind waren die Abzählungen über alle Konfigurationen und Zweige, der Faktor F und der Z01-Zweigtest.
 
 ## Seed-Liste
-Nicht angefasst. **Zahl gleich (6 Zahlen, 1 Bit, 9 Setzungen).** S11 behält beide Rollen (Zweig und reelle Form); B4 enthält die Zweig-Rolle nicht (anders als in der Hypothese). Vermerk-Vorschlag für S11/B4 (Entscheidung des Autors): „H470: σ_Re = σ_Im (Prüfgleichungs-Vorzeichen, H378) ist eine andere Größe als σ_rel = ε_R·ε_I (Drehsinn, H461); σ_P = ℓ·s·sign sin 6δ hängt weder an ε noch an j; B4, S6, S8 wählen den Zweig π/6 − φ nicht.“ Wiki, Seed_Liste.md und Übergabe nicht angefasst.
+Nicht angefasst. **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen; S9 seit H468/H469 gestrichen).** S11 behält beide Rollen (Zweig und reelle Form); B4 enthält die Zweig-Rolle nicht (anders als in der Hypothese). Vermerk-Vorschlag für S11/B4 (Entscheidung des Autors): „H470: σ_Re = σ_Im (Prüfgleichungs-Vorzeichen, H378) ist eine andere Größe als σ_rel = ε_R·ε_I (Drehsinn, H461); σ_P = ℓ·s·sign sin 6δ hängt weder an ε noch an j; B4, S6, S8 wählen den Zweig π/6 − φ nicht.“ Wiki, Seed_Liste.md und Übergabe nicht angefasst.
 
 ## Werkzeuge und Grenzen
 Python (Hauptrechnung, importierte Bestandsskripte), Wolfram exakt (K1 symbolisch und vollständig bei δ = π/12; K2 symbolisch in x). Qiskit nicht einschlägig. Grenzen: nur Feldbild aus H293/H295/H378 (Ströme = Kommutatoren der Generationsfelder); Tripel gleich in beiden Sektoren (Bestand k660/k689); Re-δ-Werte bei π/6 ± φ mit dem Datenwert φ; die Gegenprobe prüft σ_X-Formel und Produkt exakt, nicht die Observablen (k664), die Bahn-Reste und den Test A∘K (nur Python). In Aufruf 9 hießen Hilfsnamen im Lauf anders als in der abgelegten Datei (`sg`, `br` gegen `sgp`), inhaltlich gleich. D-Test nur für die kanonische Z01-Konfiguration mit Automorphismen aus signierten Permutationen.
