@@ -1,0 +1,214 @@
+======================================================================================================================================================
+H452 (k682)  Folgt die Lesart C1 aus Pruefgleichung, S3 und H264? Teile A-D gemaess Vorab_H452.md (ohne Urteil)
+======================================================================================================================================================
+Annahme (A1)-(A5): siehe Kopf der Datei. Gerechnet in Python (numerisch, 16-dim Cayley-Dickson wie k676); exakte Gegenprobe in k682b_gegenprobe.wl.
+x = phi = 0.0395773407 rad = 2.26761 Grad; Z01(phi) = -31.133807 Grad; (N)-Faelle 1344, Geradentripel 336; Orientierungen o(tG) = +1, o(tGm) = -1, o(tN) = +0
+
+======================================================================================================================================================
+A  Loesungsmenge der Pruefgleichung fuer die Feldphase delta in [0, 2 pi)  (K1)
+======================================================================================================================================================
+A1  Rest(delta) und lam(delta) gegen die Formeln |cos 6 delta| und sigma_dir * 2 sin 6 delta (sigma_N = +1, sigma_G = -1), 252 delta je Richtung, Reihenfolgen g/g^-1, j = 0,1,2:
+    N (e1,e2,e4)            : max |Rest - |cos 6d|| = 5.0e-15; max |lam - sigma*2 sin 6d| = 1.1e-14   (sigma = +1)
+    Gerade o=+1 (e1,e2,e3)  : max |Rest - |cos 6d|| = 5.0e-15; max |lam - sigma*2 sin 6d| = 1.1e-14   (sigma = -1)
+    Gerade o=-1             : max |Rest - |cos 6d|| = 5.0e-15; max |lam - sigma*2 sin 6d| = 1.1e-14   (sigma = -1)
+A2  Nullstellen: feines Raster delta = m pi/1200 (m = 0..2399), Richtung N, g, j = 0: exakte Punkte (Rest < 1e-9, |lam| > 1e-12):
+    Anzahl 12; Schritte m = [100, 300, 500, 700, 900, 1100, 1300, 1500, 1700, 1900, 2100, 2300]; erwartet pi/12 + (pi/6) n = Schritte 100 + 200 n (12 Stueck): gleich; |lam| dort: [2.0]
+    kleinster Rest ausserhalb der exakten Punkte (Raster): 1.571e-02 (= |cos 6d| am Nachbarpunkt, Raster pi/1200 -> |cos(6 d)| >= 1.571e-02)
+A3  Alle 1344 (N)- und 336 Geradentripel (g, j = 0, +G): Zahl exakter Faelle bei den 12 Kandidaten delta = (2n+1) pi/12 gegen den 12 Nichtkandidaten delta = n pi/6 (n = 0..11) und delta = (2n+1) pi/24 (12 Werte):
+    N (1344): Kandidaten exakt 16128 von 16128, |lam| = [2.0]; Nichtkandidaten exakt 0 von 32256
+    Gerade (336): Kandidaten exakt 4032 von 4032, |lam| = [2.0]; Nichtkandidaten exakt 0 von 8064
+A4  Ergebnis K1 (numerisch): die Pruefgleichung ist exakt loesbar genau fuer delta in pi/12 + (pi/6) Z (12 Stellen in [0, 2 pi)), unabhaengig von Richtungssatz, Reihenfolge und Klasse j; Rest = |cos 6 delta|.
+
+======================================================================================================================================================
+B  Je Sektor und Ebene: welche Ebene traegt den Baumwert (Turm der Kommutator-Stufen, echte Kommutatoren)
+======================================================================================================================================================
+B1  Turm: Betrag, Rest (ausserhalb der Richtung), Steigung a_l = d theta_l / d delta, Linearitaet, Phasenregel p_{l+1,k} = -(p_{l,k+1} + p_{l,k+2}), Konfiguration (delta = pi/12; Phasen der drei Kopien, Grad):
+    N (e1,e2,e4)            : Steigungen a_0..a_4 = [-1, 2, -4, 8, -16]; Linearitaet max |theta_l - a_l delta| = 9.1e-13 Grad; theta in den 3 Kopien gleich: max Abw. 8.5e-14; max |Betrag-1| = 1.1e-15; max Rest = 0.0e+00; Regel p_(l+1,k) = -(Summe der beiden anderen): max Abw. 5.7e-14 Grad
+        Stufe 0: Phasen [-15.0, 105.0, -135.0]  (Steigung -1: delta-Anteil -15 Grad bei delta = 15 Grad)
+        Stufe 1: Phasen [30.0, 150.0, -90.0]  (Steigung +2: delta-Anteil +30 Grad bei delta = 15 Grad)
+        Stufe 2: Phasen [-60.0, 60.0, 180.0]  (Steigung -4: delta-Anteil -60 Grad bei delta = 15 Grad)
+        Stufe 3: Phasen [120.0, -120.0, 0.0]  (Steigung +8: delta-Anteil +120 Grad bei delta = 15 Grad)
+        Stufe 4: Phasen [120.0, -120.0, -0.0]  (Steigung -16: delta-Anteil -240 Grad bei delta = 15 Grad)
+    Gerade o=+1 (e1,e2,e3)  : Steigungen a_0..a_4 = [-1, 2, -4, 8, -16]; Linearitaet max |theta_l - a_l delta| = 9.1e-13 Grad; theta in den 3 Kopien gleich: max Abw. 8.5e-14; max |Betrag-1| = 1.1e-15; max Rest = 0.0e+00; Regel p_(l+1,k) = -(Summe der beiden anderen): max Abw. 5.7e-14 Grad
+        Stufe 0: Phasen [-15.0, 105.0, -135.0]  (Steigung -1: delta-Anteil -15 Grad bei delta = 15 Grad)
+        Stufe 1: Phasen [30.0, 150.0, -90.0]  (Steigung +2: delta-Anteil +30 Grad bei delta = 15 Grad)
+        Stufe 2: Phasen [-60.0, 60.0, 180.0]  (Steigung -4: delta-Anteil -60 Grad bei delta = 15 Grad)
+        Stufe 3: Phasen [120.0, -120.0, 0.0]  (Steigung +8: delta-Anteil +120 Grad bei delta = 15 Grad)
+        Stufe 4: Phasen [120.0, -120.0, -0.0]  (Steigung -16: delta-Anteil -240 Grad bei delta = 15 Grad)
+    Gerade o=-1             : Steigungen a_0..a_4 = [-1, 2, -4, 8, -16]; Linearitaet max |theta_l - a_l delta| = 9.1e-13 Grad; theta in den 3 Kopien gleich: max Abw. 8.5e-14; max |Betrag-1| = 1.1e-15; max Rest = 0.0e+00; Regel p_(l+1,k) = -(Summe der beiden anderen): max Abw. 5.7e-14 Grad
+        Stufe 0: Phasen [-15.0, 105.0, -135.0]  (Steigung -1: delta-Anteil -15 Grad bei delta = 15 Grad)
+        Stufe 1: Phasen [30.0, 150.0, -90.0]  (Steigung +2: delta-Anteil +30 Grad bei delta = 15 Grad)
+        Stufe 2: Phasen [-60.0, 60.0, 180.0]  (Steigung -4: delta-Anteil -60 Grad bei delta = 15 Grad)
+        Stufe 3: Phasen [120.0, -120.0, 0.0]  (Steigung +8: delta-Anteil +120 Grad bei delta = 15 Grad)
+        Stufe 4: Phasen [120.0, -120.0, -0.0]  (Steigung -16: delta-Anteil -240 Grad bei delta = 15 Grad)
+    Alle Richtungssaetze: Steigungen und Rest der Stufen 0..3 ueber 1344 N- und 336 Geradentripel (delta = pi/12 und 0,3 rad, g, j = 0):
+      N (1344): (Stufe, Steigung) -> Anzahl {(0, -1): 8064, (1, 2): 8064, (2, -4): 8064, (3, 8): 8064}; max Rest 0.0e+00; max |Betrag-1| 2.2e-16 (Rechenzeit 1 s)
+      Gerade (336): (Stufe, Steigung) -> Anzahl {(0, -1): 2016, (1, 2): 2016, (2, -4): 2016, (3, 8): 2016}; max Rest 0.0e+00; max |Betrag-1| 2.2e-16 (Rechenzeit 0 s)
+    (Steigung a_l = (-2)^l; fuer theta in Grad modulo 360 ist die Steigung nur auf Vielfache von 360/delta messbar, hier an delta = pi/12 und 0,3 rad bestaetigt.)
+
+B2  Periode der Konfiguration je Stufe aus den echten Kommutatoren (kleinster Schritt Delta > 0 im Raster pi/96 mit config(delta + Delta) = config(delta) bis auf gemeinsame Verschiebung s):
+    Stufe 0: Periode Klasse = 64 pi/96 = pi/1.5  (erwartet (2 pi/3)/2^l = pi/1.5); streng = 192 pi/96 = pi/0.5 (erwartet 2 pi/2^l = pi/0.5)
+    Stufe 1: Periode Klasse = 32 pi/96 = pi/3  (erwartet (2 pi/3)/2^l = pi/3); streng = 96 pi/96 = pi/1 (erwartet 2 pi/2^l = pi/1)
+    Stufe 2: Periode Klasse = 16 pi/96 = pi/6  (erwartet (2 pi/3)/2^l = pi/6); streng = 48 pi/96 = pi/2 (erwartet 2 pi/2^l = pi/2)
+    Stufe 3: Periode Klasse = 8 pi/96 = pi/12  (erwartet (2 pi/3)/2^l = pi/12); streng = 24 pi/96 = pi/4 (erwartet 2 pi/2^l = pi/4)
+    Stufe 4: Periode Klasse = 4 pi/96 = pi/24  (erwartet (2 pi/3)/2^l = pi/24); streng = 12 pi/96 = pi/8 (erwartet 2 pi/2^l = pi/8)
+
+B3  Tabelle Sektor x Ebene: verträgliche Feldphasen delta in [0, 2 pi). Bedingung (i) Pruefgleichung exakt bei delta (12 Stellen), (ii) theta_l(delta) = s*tau modulo Periode, s = +1 bzw. +-1.
+    Phasenbedingung exakt in Bruechen von pi (Fraction) mit den gemessenen Steigungen a_l und Perioden; die Phasen selbst werden fuer jede verträgliche delta nochmals an den echten Kommutatoren geprueft (max Abw. unten).
+    Konvention: Phase der Stufe l im Sinn der Baumwerte = |a_l| delta (a_l = (-2)^l gemessen); '+' heisst |a_l| delta = +tau, '+-' laesst auch -tau zu (das gemessene Vorzeichen (-2)^l wechselt mit l und wird nicht ausgewertet).
+    Kontrolle der Phasen an echten Kommutatoren bei allen verträglichen delta (Richtung N): max Abw. 1.1e-13 Grad
+    Spalten: Sektor, Stufe l (0 Feld, 1 Strom, 2 Strom des Stroms, 3/4 zusaetzlich), Variante, Vorzeichen | nur Phase: Loesungen in [0,2pi) / Klassen | Phase und Pruefgleichung: Loesungen / Klassen (modulo Periode) | Klassen (delta/pi mod Periode)
+    Im l=0 Klasse + |   3 / 1 |   3 / 1 | ['1/12']   delta/pi = ['1/12', '3/4', '17/12']
+    Im l=0 Klasse +- |   6 / 2 |   6 / 2 | ['1/12', '7/12']   delta/pi = ['1/12', '7/12', '3/4', '5/4', '17/12', '23/12']
+    Im l=0 streng + |   1 / 1 |   1 / 1 | ['1/12']   delta/pi = ['1/12']
+    Im l=0 streng +- |   2 / 2 |   2 / 2 | ['1/12', '23/12']   delta/pi = ['1/12', '23/12']
+    Im l=1 Klasse + |   6 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=1 Klasse +- |  12 / 2 |   0 / 0 | []   delta/pi = []
+    Im l=1 streng + |   2 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=1 streng +- |   4 / 2 |   0 / 0 | []   delta/pi = []
+    Im l=2 Klasse + |  12 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=2 Klasse +- |  24 / 2 |   0 / 0 | []   delta/pi = []
+    Im l=2 streng + |   4 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=2 streng +- |   8 / 2 |   0 / 0 | []   delta/pi = []
+    Im l=3 Klasse + |  24 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=3 Klasse +- |  48 / 2 |   0 / 0 | []   delta/pi = []
+    Im l=3 streng + |   8 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=3 streng +- |  16 / 2 |   0 / 0 | []   delta/pi = []
+    Im l=4 Klasse + |  48 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=4 Klasse +- |  96 / 2 |   0 / 0 | []   delta/pi = []
+    Im l=4 streng + |  16 / 1 |   0 / 0 | []   delta/pi = []
+    Im l=4 streng +- |  32 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=0 Klasse + |   3 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=0 Klasse +- |   6 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=0 streng + |   1 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=0 streng +- |   2 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=1 Klasse + |   6 / 1 |   6 / 1 | ['1/12']   delta/pi = ['1/12', '5/12', '3/4', '13/12', '17/12', '7/4']
+    Re l=1 Klasse +- |  12 / 2 |  12 / 2 | ['1/12', '1/4']   delta/pi = ['1/12', '1/4', '5/12', '7/12', '3/4', '11/12']...
+    Re l=1 streng + |   2 / 1 |   2 / 1 | ['1/12']   delta/pi = ['1/12', '13/12']
+    Re l=1 streng +- |   4 / 2 |   4 / 2 | ['1/12', '11/12']   delta/pi = ['1/12', '11/12', '13/12', '23/12']
+    Re l=2 Klasse + |  12 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=2 Klasse +- |  24 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=2 streng + |   4 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=2 streng +- |   8 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=3 Klasse + |  24 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=3 Klasse +- |  48 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=3 streng + |   8 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=3 streng +- |  16 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=4 Klasse + |  48 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=4 Klasse +- |  96 / 2 |   0 / 0 | []   delta/pi = []
+    Re l=4 streng + |  16 / 1 |   0 / 0 | []   delta/pi = []
+    Re l=4 streng +- |  32 / 2 |   0 / 0 | []   delta/pi = []
+
+    Tabelle (Hauptvariante: Klasse, Vorzeichen +-, Anzahl verträglicher Klassen = Zahl der Klassen modulo Periode, die Phase UND Pruefgleichung erfuellen):
+    Sektor | Feld (l=0) | Strom (l=1) | Strom des Stroms (l=2) | l=3 | l=4
+    Im     | 2 | 0 | 0 | 0 | 0
+    Re     | 0 | 2 | 0 | 0 | 0
+    Tabelle (streng, Vorzeichen +): Sektor | l=0..4
+    Im     | 1 | 0 | 0 | 0 | 0
+    Re     | 0 | 1 | 0 | 0 | 0
+    Tabelle (Klasse, Vorzeichen +):  Sektor | l=0..4
+    Im     | 1 | 0 | 0 | 0 | 0
+    Re     | 0 | 1 | 0 | 0 | 0
+    Nur Phasenbedingung (ohne Pruefgleichung), Klasse, +-: Sektor | Klassen je Stufe (Rest kommt von der Pruefgleichung):
+    Im     | 2 | 2 | 2 | 2 | 2
+    Re     | 2 | 2 | 2 | 2 | 2
+    Die nicht verträglichen Felder: Rest der Pruefgleichung bei der Phasenloesung der falschen Stufe (Beispiele):
+      Im, Stufe 1: delta = 7.5000 Grad: Rest 0.707107 = |cos 6 delta| = 0.707107, lam +1.4142
+      Im, Stufe 2: delta = 3.7500 Grad: Rest 0.923880 = |cos 6 delta| = 0.923880, lam +0.7654
+      Re, Stufe 0: delta = 30.0000 Grad: Rest 1.000000 = |cos 6 delta| = 1.000000, lam -0.0000
+      Re, Stufe 2: delta = 7.5000 Grad: Rest 0.707107 = |cos 6 delta| = 0.707107, lam +1.4142
+    Robustheit der Zaehlung ueber alle Richtungssaetze: Pruefgleichung ist direkt-unabhaengig (A3); die Phasen theta_l sind es (B1, Steigungen).
+B4  Zusatz (nicht Kriterium): Pruefgleichung auf Stufen-Objekte statt auf die Felder (Y = 1/2 [U_a, U_b] mit U = Strom K bzw. K2; U = Objekt auf der Richtung n'):
+    N (e1,e2,e4)             delta =  15.000 Grad: Feld Rest 0.0000; U = Strom (Phase 30.0 Grad): Rest 1.0000; U = Strom des Stroms (Phase 60.0 Grad): Rest 1.0000
+    N (e1,e2,e4)             delta =   7.500 Grad: Feld Rest 0.7071; U = Strom (Phase 15.0 Grad): Rest 0.0000; U = Strom des Stroms (Phase 30.0 Grad): Rest 1.0000
+    N (e1,e2,e4)             delta =  30.000 Grad: Feld Rest 1.0000; U = Strom (Phase 60.0 Grad): Rest 1.0000; U = Strom des Stroms (Phase 120.0 Grad): Rest 1.0000
+    N (e1,e2,e4)             delta =   3.750 Grad: Feld Rest 0.9239; U = Strom (Phase 7.5 Grad): Rest 0.7071; U = Strom des Stroms (Phase 15.0 Grad): Rest 0.0000
+    Gerade o=+1 (e1,e2,e3)   delta =  15.000 Grad: Feld Rest 0.0000; U = Strom (Phase 30.0 Grad): Rest 1.0000; U = Strom des Stroms (Phase 60.0 Grad): Rest 1.0000
+    Gerade o=+1 (e1,e2,e3)   delta =   7.500 Grad: Feld Rest 0.7071; U = Strom (Phase 15.0 Grad): Rest 0.0000; U = Strom des Stroms (Phase 30.0 Grad): Rest 1.0000
+    Gerade o=+1 (e1,e2,e3)   delta =  30.000 Grad: Feld Rest 1.0000; U = Strom (Phase 60.0 Grad): Rest 1.0000; U = Strom des Stroms (Phase 120.0 Grad): Rest 1.0000
+    Gerade o=+1 (e1,e2,e3)   delta =   3.750 Grad: Feld Rest 0.9239; U = Strom (Phase 7.5 Grad): Rest 0.7071; U = Strom des Stroms (Phase 15.0 Grad): Rest 0.0000
+    Lesart: Die Prüfgleichung gilt fuer die Felder der Stufe 0 (U = Felder, Y = ihre Ströme); auf einen Strom als U angewandt (Re: Strom bei pi/6) ist sie bei pi/6 nicht loesbar (Rest 1), siehe oben.
+
+======================================================================================================================================================
+C  Re-Loesungen: Aequivalenz unter Bestandssymmetrien, Z01-Treffer, s_b (K4)
+======================================================================================================================================================
+  Aufzaehlung 432 Konfigurationen (3 Richtungen x 12 delta0 x 2 s_Re x 2 Reihenfolgen x 3 Klassen j), Rechenzeit 2 s; delta0 = m pi/12 (m ungerade), delta(x) = delta0 - x/2
+  Pruefgleichung exakt (x = 0): 432 von 432 (alle ungeraden m, alle Richtungen, Reihenfolgen, Klassen, Vorzeichen)
+  davon Re-Phasenbedingung Stufe 1 (2 delta0 = +pi/6 mod 2pi/3, d. h. m = 1 mod 4): 216; (2 delta0 = -pi/6, m = 3 mod 4): 216
+  Aequivalenzen: Felder-Signatur (S1: delta0 -> delta0 + 2 pi/3 ist j -> j-1 (gleiche Felder); S3: (s_Re, delta0) -> (-s_Re, -delta0) gleiche Felder) und Strom-Signatur (S2: delta0 -> delta0 + pi/3 ist j'-Wechsel der Stroeme):
+    m = 1 mod 4 (+)   : 216 Konfigurationen; verschiedene Felder-Konfigurationen 72; verschiedene Strom-Konfigurationen 36 (je Richtungssatz und Reihenfolge: 12 bzw. 6)
+    m = 3 mod 4 (-)   : 216 Konfigurationen; verschiedene Felder-Konfigurationen 72; verschiedene Strom-Konfigurationen 36 (je Richtungssatz und Reihenfolge: 12 bzw. 6)
+    beide             : 432 Konfigurationen; verschiedene Felder-Konfigurationen 144; verschiedene Strom-Konfigurationen 72 (je Richtungssatz und Reihenfolge: 24 bzw. 12)
+  Zuordnung (Richtung N, g, s_Re = +1): m -> j -> Strom-Klasse j_eff (Gleichheit der Strom-Signatur mit der von (m=1, j=0, j_eff=0; sonst j_eff = 1, 2 nach der Signatur der m = 1-Konfigurationen)):
+      m =  1 (delta0 =  15 Grad): j = 0,1,2 -> j_eff [0, 1, 2]
+      m =  5 (delta0 =  75 Grad): j = 0,1,2 -> j_eff [1, 2, 0]
+      m =  9 (delta0 = 135 Grad): j = 0,1,2 -> j_eff [2, 0, 1]
+      m = 13 (delta0 = 195 Grad): j = 0,1,2 -> j_eff [0, 1, 2]
+      m = 17 (delta0 = 255 Grad): j = 0,1,2 -> j_eff [1, 2, 0]
+      m = 21 (delta0 = 315 Grad): j = 0,1,2 -> j_eff [2, 0, 1]
+      m =  3 (delta0 =  45 Grad): j = 0,1,2 -> j_eff ['-', '-', '-']
+      m =  7 (delta0 = 105 Grad): j = 0,1,2 -> j_eff ['-', '-', '-']
+      m = 11 (delta0 = 165 Grad): j = 0,1,2 -> j_eff ['-', '-', '-']
+  Z01-Treffer (Lage S oder F) unter den Re-verträglichen Konfigurationen (Pruefgleichung exakt UND Phasenbedingung Stufe 1), nach s_Re / sigma-Regel / Reihenfolge / m mod 4 / j_eff:
+      (-1, 'g', 'm mod 4 = 1', 'sigma ok', 'kein Z01'): 54
+      (-1, 'g', 'm mod 4 = 3', 'sigma falsch', 'kein Z01'): 54
+      (-1, 'g^-1', 'm mod 4 = 1', 'sigma ok', 'Z01 S'): 18
+      (-1, 'g^-1', 'm mod 4 = 1', 'sigma ok', 'kein Z01'): 36
+      (-1, 'g^-1', 'm mod 4 = 3', 'sigma falsch', 'kein Z01'): 54
+      (1, 'g', 'm mod 4 = 1', 'sigma ok', 'Z01 S'): 18
+      (1, 'g', 'm mod 4 = 1', 'sigma ok', 'kein Z01'): 36
+      (1, 'g', 'm mod 4 = 3', 'sigma falsch', 'kein Z01'): 54
+      (1, 'g^-1', 'm mod 4 = 1', 'sigma ok', 'kein Z01'): 54
+      (1, 'g^-1', 'm mod 4 = 3', 'sigma falsch', 'kein Z01'): 54
+  Konfigurationen mit Z01 (Lage S) und sigma-Regel, s_Re = +1 (S6) [+G], Richtung N: Liste (m, order, j) und s_b:
+      s_Re +1, m =  1 (15 Grad), g, j = 0: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re -1, m =  1 (15 Grad), g^-1, j = 0: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re +1, m =  5 (75 Grad), g, j = 2: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re -1, m =  5 (75 Grad), g^-1, j = 1: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re +1, m =  9 (135 Grad), g, j = 1: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re -1, m =  9 (135 Grad), g^-1, j = 2: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re +1, m = 13 (195 Grad), g, j = 0: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re -1, m = 13 (195 Grad), g^-1, j = 0: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re +1, m = 17 (255 Grad), g, j = 2: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re -1, m = 17 (255 Grad), g^-1, j = 1: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re +1, m = 21 (315 Grad), g, j = 1: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      s_Re -1, m = 21 (315 Grad), g^-1, j = 2: Lage S a(phi) = -31.13380729; s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  Alle Richtungssaetze (N, G+, G-): Z01-Treffer (Lage S) mit sigma-Regel, nach (s_Re, m, order, j):
+      N (e1,e2,e4)            : [(-1, 1, 'g^-1', 0), (-1, 5, 'g^-1', 1), (-1, 9, 'g^-1', 2), (-1, 13, 'g^-1', 0), (-1, 17, 'g^-1', 1), (-1, 21, 'g^-1', 2), (1, 1, 'g', 0), (1, 5, 'g', 2), (1, 9, 'g', 1), (1, 13, 'g', 0), (1, 17, 'g', 2), (1, 21, 'g', 1)]
+      Gerade o=+1 (e1,e2,e3)  : [(-1, 1, 'g^-1', 0), (-1, 5, 'g^-1', 1), (-1, 9, 'g^-1', 2), (-1, 13, 'g^-1', 0), (-1, 17, 'g^-1', 1), (-1, 21, 'g^-1', 2), (1, 1, 'g', 0), (1, 5, 'g', 2), (1, 9, 'g', 1), (1, 13, 'g', 0), (1, 17, 'g', 2), (1, 21, 'g', 1)]
+      Gerade o=-1             : [(-1, 1, 'g^-1', 0), (-1, 5, 'g^-1', 1), (-1, 9, 'g^-1', 2), (-1, 13, 'g^-1', 0), (-1, 17, 'g^-1', 1), (-1, 21, 'g^-1', 2), (1, 1, 'g', 0), (1, 5, 'g', 2), (1, 9, 'g', 1), (1, 13, 'g', 0), (1, 17, 'g', 2), (1, 21, 'g', 1)]
+  Alle Z01-Treffer ohne die sigma-Regel (Re-verträglich, Lage S oder F):
+      N (e1,e2,e4)            : S: [(-1, 1, 'g^-1', 0), (-1, 5, 'g^-1', 1), (-1, 9, 'g^-1', 2), (-1, 13, 'g^-1', 0), (-1, 17, 'g^-1', 1), (-1, 21, 'g^-1', 2), (1, 1, 'g', 0), (1, 5, 'g', 2), (1, 9, 'g', 1), (1, 13, 'g', 0), (1, 17, 'g', 2), (1, 21, 'g', 1)] | F: []
+      Gerade o=+1 (e1,e2,e3)  : S: [(-1, 1, 'g^-1', 0), (-1, 5, 'g^-1', 1), (-1, 9, 'g^-1', 2), (-1, 13, 'g^-1', 0), (-1, 17, 'g^-1', 1), (-1, 21, 'g^-1', 2), (1, 1, 'g', 0), (1, 5, 'g', 2), (1, 9, 'g', 1), (1, 13, 'g', 0), (1, 17, 'g', 2), (1, 21, 'g', 1)] | F: []
+      Gerade o=-1             : S: [(-1, 1, 'g^-1', 0), (-1, 5, 'g^-1', 1), (-1, 9, 'g^-1', 2), (-1, 13, 'g^-1', 0), (-1, 17, 'g^-1', 1), (-1, 21, 'g^-1', 2), (1, 1, 'g', 0), (1, 5, 'g', 2), (1, 9, 'g', 1), (1, 13, 'g', 0), (1, 17, 'g', 2), (1, 21, 'g', 1)] | F: []
+  s_b ueber alle Treffer (Lage S, sigma-Regel): Counter({((1, 'Basis'),): 36})
+  Strom-Klassen der Treffer (Signatur-Gleichheit): 6 verschiedene (je Richtungssatz und Reihenfolge)
+  Prufung der Aequivalenz S2 (delta0 + pi/3 mit j -> j-1 gleiche Strom-Konfiguration): Treffer (m, j) und (m+4, j+1 mod 3) sind identisch?
+      72 Konfigurationen geprueft; ohne Partner (delta0 + pi/3, anderes j, gleiche Strome): 0
+  Klasse j_eff der Strom-Konfiguration (Richtung N, +G, delta0 = pi/12 + (pi/3) n mit passendem j: gleiche Stroeme wie j = j_eff bei m = 1): Lage a(phi), Abstand zu Z01, Familie Z01 + 120 k, s_b:
+      g    s_Re +1 j_eff 0: a(phi) = -31.133807, a - Z01 =   -0.0000 Grad, da/dx = -0.5000, Z01-Familie k = [0], Z01 exakt True; s_b (Lage S): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      g    s_Re +1 j_eff 1: a(phi) = +88.866193, a - Z01 = +120.0000 Grad, da/dx = -0.5000, Z01-Familie k = [1], Z01 exakt False; s_b (Lage S): keins
+      g    s_Re +1 j_eff 2: a(phi) = -151.133807, a - Z01 = -120.0000 Grad, da/dx = -0.5000, Z01-Familie k = [-1], Z01 exakt False; s_b (Lage S): s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+      g    s_Re -1 j_eff 0: a(phi) = +91.133807, a - Z01 = +122.2676 Grad, da/dx = +0.5000, Z01-Familie k = -, Z01 exakt False; s_b (Lage S): keins
+      g    s_Re -1 j_eff 1: a(phi) = -148.866193, a - Z01 = -117.7324 Grad, da/dx = +0.5000, Z01-Familie k = -, Z01 exakt False; s_b (Lage S): s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+      g    s_Re -1 j_eff 2: a(phi) = -28.866193, a - Z01 =   +2.2676 Grad, da/dx = +0.5000, Z01-Familie k = -, Z01 exakt False; s_b (Lage S): s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+      g^-1 s_Re +1 j_eff 0: a(phi) = +91.133807, a - Z01 = +122.2676 Grad, da/dx = +0.5000, Z01-Familie k = -, Z01 exakt False; s_b (Lage S): keins
+      g^-1 s_Re +1 j_eff 1: a(phi) = -28.866193, a - Z01 =   +2.2676 Grad, da/dx = +0.5000, Z01-Familie k = -, Z01 exakt False; s_b (Lage S): s_b +1: passt(0,01) (sin dCP -0.98233, Abw. 0.00096)
+      g^-1 s_Re +1 j_eff 2: a(phi) = -148.866193, a - Z01 = -117.7324 Grad, da/dx = +0.5000, Z01-Familie k = -, Z01 exakt False; s_b (Lage S): s_b -1: Partner (sin dCP +0.97989, Abw. 0.00000)
+      g^-1 s_Re -1 j_eff 0: a(phi) = -31.133807, a - Z01 =   -0.0000 Grad, da/dx = -0.5000, Z01-Familie k = [0], Z01 exakt True; s_b (Lage S): s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+      g^-1 s_Re -1 j_eff 1: a(phi) = -151.133807, a - Z01 = -120.0000 Grad, da/dx = -0.5000, Z01-Familie k = [-1], Z01 exakt False; s_b (Lage S): s_b -1: passt(0,01) (sin dCP +0.98233, Abw. 0.00096)
+      g^-1 s_Re -1 j_eff 2: a(phi) = +88.866193, a - Z01 = +120.0000 Grad, da/dx = -0.5000, Z01-Familie k = [1], Z01 exakt False; s_b (Lage S): keins
+  Zaehlung (Richtung N; +G und sigma-Regel: s_Re = +1, Familie '+', m = 1 mod 4): Re-verträgliche Strom-Klassen j_eff = 0,1,2 je Reihenfolge; exakte Z01-Treffer; Z01 modulo 120 Grad; s_b = +1 / -1 / keiner:
+      g   : 3 Klassen; exakte Z01-Treffer 1; Z01 mod 120 Grad 3; s_b je Klasse [(1,), (), (-1,)]
+      g^-1: 3 Klassen; exakte Z01-Treffer 0; Z01 mod 120 Grad 0; s_b je Klasse [(), (1,), (-1,)]
+
+======================================================================================================================================================
+D  Kontrolle gegen H449 (k679): Konfiguration delta = pi/12 (m = 1), g, +G, j = 0
+======================================================================================================================================================
+  N (e1,e2,e4)            : x = 0: Rest 1.4e-15, lam +2.0000; Ebene S (echte K): Rest 1.4e-15, lam +2.0000 (Differenz 0.0e+00); x = phi: Rest 0.118453 (|cos 6 delta(phi)| = 0.118453); Lage S a(phi) = -31.13380729 (Z01 = -31.13380729), da/dx = -0.500000, Treffer True (max Abw. 1.7e-13/1.9e-09); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  Gerade o=+1 (e1,e2,e3)  : x = 0: Rest 1.4e-15, lam -2.0000; Ebene S (echte K): Rest 1.4e-15, lam -2.0000 (Differenz 0.0e+00); x = phi: Rest 0.118453 (|cos 6 delta(phi)| = 0.118453); Lage S a(phi) = -31.13380729 (Z01 = -31.13380729), da/dx = -0.500000, Treffer True (max Abw. 1.7e-13/1.9e-09); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  Gerade o=-1             : x = 0: Rest 1.4e-15, lam -2.0000; Ebene S (echte K): Rest 1.4e-15, lam -2.0000 (Differenz 0.0e+00); x = phi: Rest 0.118453 (|cos 6 delta(phi)| = 0.118453); Lage S a(phi) = -31.13380729 (Z01 = -31.13380729), da/dx = -0.500000, Treffer True (max Abw. 1.7e-13/1.9e-09); s_b: s_b +1: Basis (sin dCP -0.97989, Abw. 0.00000)
+  H449-Zahlen (Wert aus k679_out.txt): Rest bei x = phi: 0,118; Lage -31,1338 Grad; Z01 = -31.1338 Grad. Hier Rest N (x=phi): 0.1185.
+  H449-Zaehlung (3 Richtungen x delta in {pi/12, pi/6} x 2 Reihenfolgen x 2 s_Re x 3 j = 72): Pruefgleichung exakt in 36  (H449: 36 von 72, alle bei pi/12, 0 bei pi/6)
+
+Ende k682.
