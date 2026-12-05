@@ -1,0 +1,24 @@
+Ausgabe von k687b_gegenprobe.wl (Wolfram Language, zustandslos, ein Lauf unter 60 s; Zeilen unten sind die tatsaechlich gedruckten, das Praefix "During evaluation of In[1]:=" des Evaluators ist weggelassen).
+Hinweise: Ein Lauf, keine Wiederholungen. Der gelaufene Code entspricht k687b_gegenprobe.wl; die Datei wurde danach nur an die korrigierte Zeile 3 (Versatzwerte Mod[-cF,3]) und die Beschriftung 2b angeglichen, die beim Einfuegen in den Evaluator schon so standen (erste Dateifassung hatte diese beiden Stellen noch ohne Korrektur). Nicht in Wolfram wiederholt: Kommutator-Stroeme des Im-Sektors (nur die Regel Phase = -(Summe der beiden anderen) exakt), Pruefgleichung, Bahn, H264-lam, Z01/TABA (nur Python).
+1 CharPoly(C(x)) - CharPoly(C(-x)) = 0
+1b Det[C(x)-lam_m] fuer m=0,1,2: {0, 0, 0}
+2 Im Feld-Phasen {-15, 105, 225} Strom-Phasen {30, 150, 270} Ablesung Feld0 -15 Strom0 30
+2a Im Zeilen {x,cF,Rang,Zweig,sgn x,S8a(Ablesung Feld),Zweig+,einheitlich}:
+{15, 0, 2, -, 1, False, False, False}
+{105, 1, 1, +, 1, False, True, True}
+{135, 2, 0, -, 1, False, False, False}
+{225, 2, 0, +, -1, True, True, True}
+{255, 1, 1, -, -1, True, False, False}
+{345, 0, 2, +, -1, True, True, True}
+2b Im Rang0+S8a-Feld: x,Zweig={{225, +}} ; Rang0+S8a-Strom: x,Zweig={{135, -}}
+2c Im: Zweig+ <=> einheitlich: True
+3 R_C1/R_SS (Re Strom, S8a-Strom), Rang0: t alle Zweige {0, 1, 2} Zweig+ {0, 2}
+3 R_FF/R_CS (Re Feld, S8a-Feld),   Rang0: t alle Zweige {0, 1, 2} Zweig+ {2}
+3 Index2 Zweig+: S8a-Strom {2} S8a-Feld {0, 2}
+3 Rang0-Zeilen Zweig+ S8a-Strom: Versatzwerte Mod[-cF,3] = {0, 2} (Im: Versatz 1)
+3b Re: Zweig+ <=> einheitlich: True ; Zeilenzahlen (Zweig,einheitlich): {{{+, True}, 9}, {{-, False}, 9}}
+3c Ablesungen Strom0 je j: {30, 150, -90} Feld0 je j: {-15, 105, -135}
+4 schwerste Kopie je j (Strom-Masse): {0, 2, 1} leichteste: {1, 0, 2} ; Im schwerste: 0
+5 t = -j mod 3 Zuordnung: {{0, 0}, {1, 2}, {2, 1}}
+
+Abgleich mit k687_out.txt: Im-Zeilen, Im-Auswahl (Feld: 225/+, Strom: 135/-), t-Mengen (R_C1/R_SS {0,2}, R_FF/R_CS {2}, Index {2} bzw. {0,2}), Zweig+ <=> einheitlich (Re s_Re=+1: 9/9; Python mit s_Re=-1 zusammen 18/18), Ablesungen, schwerste/leichteste Kopie, Spektrum C(x) = C(-x) exakt: gleich.
