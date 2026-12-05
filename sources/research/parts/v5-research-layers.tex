@@ -6029,3 +6029,231 @@ R_{\rm glob}^{(v5\text{-}r23,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\clearpage
+% ============================================================================
+\section*{v5-r24 Source-Only: Readings Behind B4, Sector Transport, S8 in the Re Sector, Current or Field, Orbit Against Mirror (H455--H459)}
+\addcontentsline{toc}{section}{v5-r24 Source-Only: Readings Behind B4, Sector Transport, S8 in the Re Sector, Current or Field, Orbit Against Mirror (H455--H459)}
+\label{sec:v5-r24-b4-readings}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r23 (Section~\ref{sec:v5-r23-copy-assignment-b4}) had carried Z5 as the bit B4, the discrete choice \(t\in\mathbb Z_3\) of the assignment generation \(\to\) copy, and had left the seed list at \(6\) numbers, \(1\) bit and \(9\) structural settings; the choice \(t=0\) was recorded as not derived from the stock, and the strikes of B1 and B2 depend on it.  On 5 December 2026 five tests followed, each with an advance note committed before the computation (H455 \texttt{f89083a2}, H456 \texttt{24a19f94}, H457 \texttt{ba2fd1a1}, H458 \texttt{ac075d9e}, H459 \texttt{f1ce2942}).  They ask whether a reading of the stock fixes \(t=0\): a transport of the Im configuration into the Re sector (H455), S8 and the counting of copies in the Re sector (H456), the object that S8 reads, current or field (H457), the field reading \(t=2\) against the measured mixing (H458), and the robustness of the exclusion of the reversed order \(g^{-1}\) by the orbit of H430 against the mirrored solution (H459).  H455, H456 and H457 are refuted, H458 holds partly (by the wording), H459 holds partly (a case the advance rule does not cover).
+All results are recorded as they stand.  The layer contains no computation of its own: it records the five tests with their verdicts, reservations and status and draws a balance.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r24 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.9.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register of v5.9.0 (v5-r05) is published and is not changed; the register of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) is not touched either: no row moves, no value moves.
+
+The notation of the earlier layers is used; the layer introduces no new input.  Write \((t,\varepsilon)\) for the assignment \(\sigma(g)=\varepsilon g+t\) of generation \(g\) to copy \(\sigma(g)\) (setting N1 of k683), \(j\) for the Re class and \(j_{\rm eff}\) for the effective class of the Re currents, \(g\) and \(g^{-1}\) for the two orders of the Re phases, \(\tau=\psi g\) with \(\psi=\psi_{\pm G}=\mathrm{rot}(\pm2\pi/3)\) for the orbit operator of H430 (Bahn \(K_k=\tau^kK_0\)), \(x\) for the offset phase, \(a(x)\) for the position of the perturbation, \(\mathrm{Z01}=-31.1338^\circ\), \(s_b\) for the branch sign, \(s_{\rm Re}\) for the time direction of the Re fields, S8 for the setting that reads the sign of the copy~\(0\) with one unit \(i\), ``branch \(+\)'' for the uniform \(\mathbb Z_3\) offset \(b_k-k\) of the Brannen phases, and ``current'' (C1, N2) against ``field'' for the object whose phase S8 reads in the Re sector.  The seed entries are as in the list of 5 December 2026 (B4: \(t\in\mathbb Z_3\); strikes of B1 and B2 as recorded).
+
+\subsection*{v5-r24 strand: what fixes \texorpdfstring{\(t=0\)}{t=0} (H455--H459)}
+\label{subsec:v5-r24-strand}
+
+\paragraph{Theoremlet v5-r24.1 (H455, k685 in Python importing k683 and k684 without their outputs, k685b in Wolfram, exact in two stateless runs; advance note \texttt{f89083a2}; scripts \texttt{k685\_\allowbreak t\_\allowbreak null\_\allowbreak h455.py}, \texttt{k685b\_\allowbreak gegenprobe.wl}).  Refuted; partly not blind.}
+Does a transport of the Im configuration into the Re sector, built from the stock, fix the choice \(t=0\)?  K2 and K3 are not met, K1 only in the wide sense, K4 is met but empty.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Candidates, each made concrete from the stock.  T\(_a\): the conjugation \(C=\mathrm{diag}(1^8,-1^8)\) with \(k\mapsto-k\) (exact symmetry of the Re fields, remainder \(1.7\cdot10^{-15}\), Wolfram exact): \((s,o,j)\mapsto(-s,\text{flip},-j)\), \(t\) is kept, \(\varepsilon\) is reversed; it acts \emph{within} a sector (H426), not from Im to Re.  T\(_b\): only the angle map \(\delta_{\rm Re}=\theta_{\rm Im}/2\); spectrum, \(F'\) and orbit hold at \(x=0\) and \(x=\varphi\) (remainder \(10^{-15}\)), the check equation only at \(x=0\) (remainder \(0.118453=|\cos6\delta|\) at \(x=\varphi\)); it carries no discrete data.  T\(_c\): the sector swap \(L_j\psi=\overline{c_{\rm Re}}+\overline{c_{\rm Im}}\,j\) (Wolfram symbolic) conjugates both coefficients; whether the generation factor \(2\pi k/3\) moves along is not fixed by H281 (two concretizations, one of them a new setting N-T).  T\(_d\): \(J_B u(\theta,q)=u(-\theta-\pi/2,q)\), \(J_B^2=1\) (Wolfram exact): only \(6\) of \(12\) configurations (those with \(s=-1\)) have an image in the family, and \(t\) changes (\(0\to2\), \(2\to1\), \(1\to0\)); not admissible.  T\(_e\): the common offset of H273/H291 is a setting and keeps \(t\).
+\item[(B)] Every admissible candidate \emph{keeps} \(t\); it can only pass on what the Re sector brings along.  The Re part of the transfer (Brannen offset \((1,1,1)\) exact for every \(j\); \(\theta_k=30^\circ+120^\circ(k+j)\), \(x=\theta_2\)) gives, with the \emph{counting of the copy} (index \(c_F=2\) or mass rank) and the \emph{S8 reading} (Im: fixed value \(-1\); R: reading of the Re copy):
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & S8-Im (fixed \(-1\)) & S8-R (reading)\\
+\midrule
+index (\(c_F=2\)) & \(j=0\), \(t=0\) & \(j=1\), \(t=2\)\\
+rank (lightest on \(F'\)) & no class & \(j\in\{0,1\}\), \(t\in\{0,2\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item[(C)] Position and branch: \(t=0\) (\(\varepsilon=+\), and T\(_a\) with \(s=-1\)) gives \(j_{\rm eff}=0\), \(a(\varphi)=-31.1338^\circ=\) Z01, \(s_b=+1\); \(t=2\) gives \(j_{\rm eff}=1\) (\(a=+88.8662^\circ\), no Z01, no \(s_b\)) or, for T\(_a\), \(j_{\rm eff}=2\); T\(_c\)-\(\delta\) hits Z01 in no reading.  Control: H453 variant Ca reproduced (S8-Im \(j=0\), S8-R \(j=1\)).
+\end{enumerate}
+Verdict (rule of the advance note): refuted.  K1 only in the wide sense (no exact symmetry \emph{between} the sector rules from the stock), K2 not met (every candidate keeps \(t\)), K3 not met (\(t=0\) only with the free S8 choice \emph{fixed value}, or as one of two), K4 met but empty (all candidates give the same \(t\) per reading because none determines it).  Python and Wolfram agree (C mirror and \(J_B\) on the \(12\) configurations, \(t\) conservation, \(L_j\) on \(\psi\), Brannen offset and S8 of variant Ca); not repeated in Wolfram: the rest of the H430 rules in the image, check equation at \(x=\varphi\), position \(a(\varphi)\) and \(s_b\) (Python only).
+\emph{Derived:} the C mirror (exact), \(L_j\psi\), \(J_B\) as reflection \(\theta\mapsto-\theta-\pi/2\) that maps only the half \(s=-1\) of the family and changes \(t\), the angle map T\(_b\), variant Ca.  \emph{Set / named:} N1; N-T; the choice index or rank; the S8 reading; the H273 offset.  \emph{After the fact:} that all candidates keep \(t\) and that \(J_B\) carries only half the family was noticed in the evaluation; likewise that the conjugation by \(L_j\) hits both coefficients (an early estimate assumed one; corrected before the run).  \emph{Not blind:} largely (H453 had shown that ``Re repeats Im'' gives \(t=0\) with S8-Im and \(t=2\) with S8-R).  Seed list unchanged (\(6\), \(1\), \(9\)); whoever chooses S8-Im in the Re sector sets a new choice there and trades B4 for it.
+
+\paragraph{Theoremlet v5-r24.2 (H456, k686 in Python importing k683 and k685 without their outputs, k686b in Wolfram, exact in two stateless runs; advance note \texttt{24a19f94}; scripts \texttt{k686\_\allowbreak s8\_\allowbreak re\_\allowbreak h456.py}, \texttt{k686b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Does the same rule with one \(i\) fix S8 and the counting of the copies in the Re sector, and with them \(t\)?  K1 is not met in the strict sense, K2 only with a named transfer, K3 and K4 are not met.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] S8 with one \(i\) (one unit \(I\) for reading and operator).  Im reference: copy phases \(-15^\circ,105^\circ,225^\circ\), reading of copy \(0=-15^\circ\); of the six spectrum solutions \(x\) the lightest eigenvector lies on \(F'\) at \(135^\circ\) and \(225^\circ\); S8 as relation (S8a) chooses \(225^\circ\) (branch \(+\)), the fixed value \(-1\) (S8c) the same, so in the Im sector relation and value cannot be told apart.  In the Re sector the relation reads ``sign of \(x\) = sign of the reading of copy \(0\) with respect to \(I\)'' (this is S8-R of H453 if the mass-carrying copy, the current, is read), \emph{not} the fixed value \(-1\).  Re reading of copy \(0\) (\(s_{\rm Re}=+1\), order \(g\)): current \(K_0=+30^\circ,+150^\circ,-90^\circ\) and field \(W_0=-15^\circ,+105^\circ,-135^\circ\) for \(j=0,1,2\); ``reading negative'' holds for the current only in \(j=2\), for the field in \(j=0,2\): it is a class condition, no property of \(i\).  As row sets the four forms S8a-current, S8a-field, S8b (\(x=+\theta_{c,F}\)) and S8c (S8-Im) are pairwise different.  Admissible classes (rank, \(s_{\rm Re}=+1\), order \(g\)): S8a-current all branches \(j\in\{0,1,2\}\), branch \(+\) only \(\{0,1\}\); S8a-field \(\{0,1,2\}\), branch \(+\) \(\{1\}\); S8c all branches \(\{0,1,2\}\), branch \(+\) none.  Branch \(+\iff\) uniform Brannen offset \(b_k-k\) (\(18\) of \(18\) rows); the orbit (\(C_\tau(x-120^\circ)=C_g(x)\), remainder \(10^{-16}\)) holds for both branches and does not exclude the branch \(-\).
+\item[(B)] Counting rule.  Wording: H174 ``electron on the \(T\) eigenvalue \(1\)'', H300 ``electron sits on the \(g\)-fixed direction'', H430 T1; in the code the electron is the eigenvector of the smallest \(|\)eigenvalue\(|\) that lies on \(F'\): a statement by \emph{rank}, an index does not occur as a condition.  In the Im sector rank and index coincide (index \(2=\) lightest follows from the arrival order of the chain, H425/H426).  In the Re sector they coincide only in \(j=2\) (\(t=1\)); the lightest copy is \(1,0,2\) and the heaviest \(0,2,1\) for \(j=0,1,2\).  The mass order (checked on the copy moduli at \(30^\circ\), \(30^\circ\pm\varphi\)) is unique everywhere.  That the lightest Re generation lies on \(F'\) is an analogy (N-Rang), not derived: H174 speaks of the charged lepton only.
+\item[(C)] Admissible \(t\) without Z01 (\(t=-j\bmod3\), order \(g\); order \(g^{-1}\) falls at the orbit, remainder \(1.5\)--\(1.73\)):
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+reading & all branches & branch \(+\) only\\
+\midrule
+rank + S8a-current (\(=\) S8-R) & \(\{0,1,2\}\) & \(\{0,2\}\)\\
+rank + S8a-field & \(\{0,1,2\}\) & \(\{2\}\)\\
+rank + S8b / S8c & \(\{0,1,2\}\) / \(\{0,1,2\}\) & \(\{0,1,2\}\) / none\\
+index + S8a-current & \(\{0,1,2\}\) & \(\{2\}\)\\
+index + S8a-field & \(\{0,1,2\}\) & \(\{0,2\}\)\\
+index + S8c (S8-Im) & \(\{0,1,2\}\) & \(\{0\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check equation (remainder \(10^{-15}\) at \(x=0\), \(0.118453\) at \(x=\varphi\) for all \(j\)), the orbit and S3 (copy moduli at \(30^\circ\), \(30^\circ\pm\varphi\), only permuted) are blind to \(j\).  For orientation only: \(t=0\) has Z01 (\(a=-31.1338^\circ\), \(s_b=+1\)), \(t=1\) \(a=-151.13^\circ\) (\(s_b=-1\)), \(t=2\) \(a=+88.87^\circ\) (no Z01); for \(s_{\rm Re}=-1\) the set (rank, S8a-current, branch \(+\)) becomes \(\{0,1\}\).
+\end{enumerate}
+Verdict (rule of the advance note): refuted.  K1 not met strictly (the H325 rule with one \(i\) gives the relation S8-R, not the fixed \(-1\); \emph{which object is read}, current or field, S8, S6 and H325 do not fix; in the Re sector the relation chooses the branch, not the class), K2 met with a named transfer (the stock counts by rank; the lightest Re generation on \(F'\) is an analogy), K3 and K4 not met (wording: all three \(t\); with branch \(+\) two \(t\) for the current and one, \(t=2\), for the field).  Python and Wolfram agree (spectrum formula, Im rows, Re class table for all S8 forms and counting rules, lightest/heaviest copy per \(j\), masses at \(30^\circ\) and \(30^\circ\pm\varphi\)); not repeated in Wolfram: check equation, orbit, current phases from the real commutators (Python, k683 machinery), \(s_{\rm Re}=-1\).
+\emph{Derived:} S8-Im (the fixed \(-1\)) is \emph{not} the consequence of the rule, so the reading (index, S8-Im) that gave \(t=0\) uniquely in H453/H455 falls; S8a chooses the branch, not the class; branch \(+\iff\) uniform offset; rank and index coincide in the Re sector only for \(j=2\); check equation, orbit and S3 are blind to \(j\).  \emph{Set / named:} N2/C1 (current as the mass-carrying copy, from H453); (N-Rang); ``branch \(+\)'' as its own demand in the Re sector (S8b); the choice field instead of current as an alternative.  \emph{After the fact:} that S8a chooses the branch and not the class in the Re sector, that the H455 row ``rank/S8-Im: no class'' holds only in branch \(+\), and that the field with branch \(+\) gives \(t=2\) uniquely.  \emph{Not blind:} partly (the H455 table was known).  Note for the author (no special case under the rule, K1 not met): whoever reads the field (wording of H325) and demands branch \(+\) obtains \(t=2\) uniquely (position \(+88.87^\circ\), no Z01), a tension with the measured position.  Seed list unchanged (\(6\), \(1\), \(9\)).
+
+\paragraph{Theoremlet v5-r24.3 (H457, k687 in Python importing k686, k683, k682, k660 without their outputs, k687b in Wolfram, exact in one stateless run; advance note \texttt{ba2fd1a1}; scripts \texttt{k687\_\allowbreak strom\_\allowbreak feld\_\allowbreak h457.py}, \texttt{k687b\_\allowbreak gegenprobe.wl}).  Refuted.}
+Does S8 in the Re sector read the current or the field, and does that fix \(t\)?  K1 and K2 are not met in the strict sense, K3 and K4 are not met.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Rule R\(_{\rm C1}\) (Im field, Re current).  Im (H430, \(c>0\), \(\delta_R=+15^\circ\)): field phases \(345^\circ,105^\circ,225^\circ\), reading of copy \(0=-15^\circ\); current phases from the real commutators \(\tfrac12[U_{k+1},U_{k+2}]\) (modulus remainder \(2\cdot10^{-17}\)) \(30^\circ,150^\circ,-90^\circ\), reading \(+30^\circ\) (the rule ``phase \(=-\)(sum of the other two)''); spectrum solutions \(x=15,105,135,225,255,345^\circ\).  Choice (lightest eigenvector on \(F'\) plus S8a): with the field \(x=225^\circ\), copy \(2\), branch \(+\) (\emph{reproduces the known reading}); with the current \(x=135^\circ\), branch \(-\) (does not).  Re under R\(_{\rm C1}\) (current, rank, \(s_{\rm Re}=+1\), order \(g\)): reading of the current \(K_0=+30^\circ,-90^\circ,+150^\circ\) for \(t=0,1,2\); admissible \(t\): all branches \(\{0,1,2\}\), branch \(+\) \(\{0,2\}\); index (\(c_F=2\)) + branch \(+\): \(\{2\}\); mirror \(s_{\rm Re}=-1\): branch \(+\) \(\{0,1\}\).  After the fact (A0b): only the mass-carrying object has all \(x\) in \(\{\pm\theta_c\}\) (Im field, Re current).
+\item[(B)] Rules at the Im sector (Re per rule: rank; all branches | branch \(+\)):
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+rule & Im reproduced? & Re \(t\) (all) & Re \(t\) (branch \(+\))\\
+\midrule
+R\(_{\rm C1}\) (Im field, Re current) & yes & \(\{0,1,2\}\) & \(\{0,2\}\)\\
+R\(_{\rm FF}\) (both field) & \textbf{yes} & \(\{0,1,2\}\) & \(\{2\}\)\\
+R\(_{\rm SS}\) (both current) & no (\(135^\circ\), branch \(-\)) & \(\{0,1,2\}\) & \(\{0,2\}\)\\
+R\(_{\rm CS}\) (Im current, Re field) & no & \(\{0,1,2\}\) & \(\{2\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item[(C)] Branch and S3.  S3 as value/angle (tree values, common phase \(\varphi\)) is blind to the branch: the spectrum is invariant under \(x\to-x\) (matrix difference \(9\cdot10^{-16}\), characteristic polynomials equal symbolically in Wolfram), \(3\) rows with branch \(+\), \(3\) with branch \(-\) each.  Exactly (\(36/36\) Re, \(6/6\) Im): branch \(+\iff\) uniform \(\mathbb Z_3\) offset \(b_k-k\) (Im \(x=225^\circ\): \(b=(1,2,0)\), offset \((1,1,1)\)).  So ``S3 forces branch \(+\)'' holds only with the transfer ``S3 demands the uniform offset in the Re sector as well'' (H453 variant Ca, H456 S8b).  ``Same offset value as Im'' (\(c_F=2\)) and rank exclude each other under R\(_{\rm C1}\): the rank rows with branch \(+\) have offset \(0\) or \(2\), never \(1\).
+\item[(D)] What separates \(t=0\) from \(t=2\) inside \(\{0,2\}\): check equation, orbit (\(\le7\cdot10^{-16}\)), the \(\lambda\) sign of H264 (\(+\)) and the moduli (\(0.2247/1/2.2247\)) are equal for all \(j\); the mass order at the location separates: heaviest copy \(=\) copy \(0\) only for \(j=0\) (\(t=0\)); the copy-\(0\) phase \(30^\circ/150^\circ/270^\circ\) lies in the window \((0^\circ,60^\circ)\) only for \(j=0\).  With the transfer ``location \(0\) carries the heaviest copy'' (derived in the Im sector, H422) \(t=0\) follows uniquely; for the Re sector this sentence is not in the stock (close to the H263/Z5 sentence \(j=0\), equivalence not checked).
+\end{enumerate}
+Verdict (rule of the advance note): refuted.  K1 not met: R\(_{\rm C1}\) reproduces the Im sector, but so does ``both read the field''; the Im sector separates only the Im object, not the C1 rule from the field/field rule, and ``the Re sector reads the current'' follows only from the extra choice W1 (the mass-carrying object is read; in the Im sector field and mass-carrying coincide, the stock states S8a only there).  K2 not met without a transfer (S3 in its wording does not see the branch; the uniform offset is W2).  K3 and K4 not met: under C1, rank and branch \(+\) \(t\in\{0,2\}\); \(t=0\) uniquely only with W4.  Python and Wolfram agree (Im rows, Im choice, \(t\) sets of all four rules, branch \(+\iff\) uniform offset, readings, heaviest/lightest copy, spectrum \(C(x)=C(-x)\) exactly); only in Python: the commutator currents of the Im sector (Wolfram only the rule ``phase \(=-\)(sum of the other two)''), check equation, orbit, H264 \(\lambda\), Z01/TABA.
+\emph{Derived:} R\(_{\rm C1}\) reproduces Im, R\(_{\rm SS}\) and R\(_{\rm CS}\) fail at the Im sector, R\(_{\rm FF}\) does not; Im current phases \(30/150/-90\) from the real commutators; branch \(+\iff\) uniform offset (exact); S3 as value and the spectrum are blind to the branch; check equation, \(\lambda\), orbit and moduli are blind to \(j\).  \emph{Set / extra choices:} (W1) S8a reads the mass-carrying object in the Re sector; (W2) uniform \(\mathbb Z_3\) offset in the Re sector; (W3) rank counting and ``lightest Re generation on \(F'\)''; (W4) ``location \(0\) carries the heaviest copy'' (only for \(t=0\) unique).  \emph{After the fact:} the spectrum membership A0b; that R\(_{\rm FF}\) reproduces the Im sector equally; that ``offset like Im'' and rank exclude each other; the separation by the mass order at the location.  \emph{Not blind:} partly (H456 gave current + branch \(+\) \(\{0,2\}\) and field + branch \(+\) \(\{2\}\)).  Note for the author (special case not triggered by the wording): the Im sector cannot exclude R\(_{\rm FF}\); field with branch \(+\) gives \(t=2\) uniquely (position \(+88.87^\circ\), no Z01), likewise index + current + branch \(+\); not readjusted.
+\emph{Balance H453--H457 (as noted there):} \(t=0\) arises only through a chain of transfers from the Im to the Re sector (object W1, branch W2, heaviest copy at location \(0\) W4); each is a choice, together they return the statement of Z5/H263.  B4 is a genuine setting, not a hidden consequence of the stock.  Seed list unchanged (\(6\), \(1\), \(9\)).
+
+\paragraph{Theoremlet v5-r24.4 (H458, k688 in Python importing \texttt{k525\_\allowbreak modell.full\_\allowbreak model} and k684 without outputs, k688b in Wolfram with its own mixing computation after the pattern k574b, one run under \(60\) s; advance note \texttt{ac075d9e}; scripts \texttt{k688\_\allowbreak feld\_\allowbreak t2\_\allowbreak h458.py}, \texttt{k688b\_\allowbreak gegenprobe.wl}).  Holds partly (by the wording); largely not blind.}
+Is the tension of the field reading (\(t=2\), position \(+88.87^\circ\)) against the measured mixing real?  Data as in H347 (NO, global fit: \(\sin^2\theta_{12}=0.3036\pm0.0064\), \(\sin^2\theta_{13}=0.02248\pm0.00056\), \(\sin^2\theta_{23}=0.470^{+0.017}_{-0.014}\), \(\delta_{CP}=212^{+26}_{-41\,\circ}\)); model point: register v5.10.0 (\(\lambda=2/3\), \(K=2/3\), \(\varphi\), the \(a_0\) dictionary), not refitted.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] K1 (control, met).  \((t,\varepsilon)=(0,+)\), \(s=+1\), \(s_b=+1\): position \(-31.1338^\circ\) (Z01), \(\sin^2\theta_{12}=0.30405\), \(\sin^2\theta_{13}=0.02180\), \(\sin^2\theta_{23}=0.49449\), \(\delta_{CP}=101.51^\circ\); deviation from the k525 standard \(8.5\cdot10^{-14}\); Wolfram the same.  Convention: \(\mathrm{edge}_{fm}=-\mathrm{edge}_H\).
+\item[(B)] The six natural \((t,\varepsilon)\) times \(s\), \(s_b\) (rows with \(\chi_2<10\) and the field rows; \(\chi_2=z_{12}^2+z_{13}^2\)):
+\begin{center}
+\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+\(t\) & \(\varepsilon\) & \(a(\varphi)\) & \(s_b\) & \(\sin^2\theta_{12}\) & \(\sin^2\theta_{13}\) & \(\delta_{CP}\) & \(\chi_2\)\\
+\midrule
+0 & \(+\) & \(-31.13^\circ\) (Z01) & \(+\) & 0.30405 & 0.02180 & \(101.5^\circ\) & 1.49\\
+1 & \(+\) & \(-151.13^\circ\) & \(-\) & 0.30501 & 0.02193 & \(259.2^\circ\) & 1.02\\
+1 & \(-\) & \(-28.87^\circ\) (Z11) & \(+\) & 0.30501 & 0.02193 & \(100.8^\circ\) & 1.02\\
+2 & \(-\) & \(-148.87^\circ\) (Z09) & \(-\) & 0.30405 & 0.02180 & \(258.5^\circ\) & 1.49\\
+2 & \(+\) & \(+88.87^\circ\) (Z03) & \(+\) & 0.35440 & 0.01830 & \(67.5^\circ\) & 118.8\\
+2 & \(+\) & \(+88.87^\circ\) & \(-\) & 0.35459 & 0.01802 & \(292.7^\circ\) & 127.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All \(t=2\), \(\varepsilon=+\) rows (field reading, order \(g\), also with free edge, \(8\) rows): \(z_{12}\) or \(z_{13}\) at least \(7.47\sigma\) off (\(7.94\sigma\) with the natural edge).  Mirror: \((2,-1,s_b=-1)\) is the mirror of \((0,+1,+1)\): same angles, \(\delta_{CP}\to360^\circ-\delta_{CP}\) (\(258.49^\circ\) instead of \(101.51^\circ\); remainder \(3\cdot10^{-16}\)); \((1,+1,s_b=-1)\) is that of \((1,-1,+1)\).  Of the \(8\) natural \((a_0,\mathrm{edge})\) pairs for \(t=2\) exactly \(1\) lies under \(3\sigma\) (\(\varepsilon=-1\), \(s=+\), \(s_b=-\)); with all open choices free (\(16\) configurations) \(2\) lie under \(3\sigma\), the second being the \(t=1\) configuration through the free edge.  Continuous position (\(s=+1\), step \(1^\circ\)): \(\theta_{12}\), \(\theta_{13}\) within \(3\sigma\) for \(a\in[-45^\circ,+6^\circ]\) (\(s_b=+1\)) resp.\ \([-180^\circ,-135^\circ]\cup[174^\circ,180^\circ]\) (\(s_b=-1\)), consistent with the backward determination \(a_0=28.3^\circ\pm11.4^\circ\) of H347.
+\item[(C)] \(t=1\) for orientation: \(a=-151.13^\circ\) (\(\varepsilon=+\), \(s_b=-\)), \(\chi_2=1.02\), slightly better than Z01 (\(1.49\)), the Z11 position known from H347 without fit.  The model does not separate \(t=0,1,2\) through \(\theta_{12}\), \(\theta_{13}\) as long as order and branch partner are free; \(\theta_{23}\) (\(1.4\sigma\)--\(1.6\sigma\)) and \(\delta_{CP}\) do not separate either.
+\end{enumerate}
+Verdict (rule of the advance note): holds partly (by the wording).  K1 met; K2 met for all \(t=2\) configurations with order \(g\) (field reading, \(+88.87^\circ\)); K3 not met by the wording: \emph{one} choice rescues \(t=2\), the order \(g^{-1}\) (\(\varepsilon=-1\)) with the branch partner \(s_b=-1\), the exact mirrored Z01 (\(\chi_2=1.49\), \(\delta_{CP}=258.5^\circ\), the branch \(\sin\delta<0\) of H125).  \emph{Reading of K2 stated openly:} read strictly as ``all \(t=2\) including \(\varepsilon=-1\)'' K2 is not met and the rule would give ``refuted'' (``\(t=2\) compatible with the data, B4 has two compatible values''); both readings agree in substance: the data do \emph{not} exclude \(t=2\), they exclude the combination field reading + order \(g\).  The word is for the author.
+Placement (judgment, not computation): the advance note listed the order among the open choices, which went too far: the orbit of H430 (stock) excludes \(\varepsilon=-1\) (H454: remainder \(1.5\)--\(1.73\); H456: \(g^{-1}\) falls at the orbit).  With the orbit the field reading is excluded by data plus orbit, and of the current reading (\(t\in\{0,2\}\)) \(t=0\) remains.  That is \emph{determined backwards}, not a derivation.
+Python and Wolfram agree in all \(16\) recomputed rows (\(s_{12}\), \(s_{13}\), \(s_{23}\), \(\delta_{CP}\), \(\sigma\)).  \emph{Derived (computation):} observables and \(\sigma\) per configuration; \((2,-1,+,-)\equiv\) mirrored Z01; \(s\to-s\equiv a\to a+180^\circ\); field position \(+88.87^\circ\) at least \(7.5\sigma\) off.  \emph{Set:} the model point (register v5.10.0), the six \((t,\varepsilon)\) (N1), the assignment of positions to \(t\) as in H456/H457.  \emph{Backward:} the selection by the data (values and errors of H347); the continuous scan is orientation only.  \emph{After the fact:} that \((2,-1)\) with \(s_b=-1\) mirrors the Z01 numbers exactly (recognized after the computation, not foreseen); that the free edge reports the \(t=1\) configuration as ``\(t=2\)''.  \emph{Not blind:} partly (H454 had excluded \(a_0=270^\circ\) at about \(5\sigma\) in \(a_0\) for \(\varepsilon=+\)); new is the case \(\varepsilon=-1\) and its rescue by \(s_b=-1\).  \emph{Limits:} whether the field reading with branch \(+\) at order \(g^{-1}\) really demands the partner \(s_b=-1\) was not derived (only the k684 label ``partner''); no fit with free parameters; \(\delta_{CP}\) is weakly measured (Gaussian approximation of the asymmetric errors).  Seed list unchanged (\(6\), \(1\), \(9\)): \(t=2\) is not excluded by data alone, \(t=0\) is not fixed by the data; whoever discards \(t=2\) must fix the order \(g\), an additional choice next to B4.
+
+\paragraph{Theoremlet v5-r24.5 (H459, k689 in Python importing k683, k660/k517 and k688 without outputs, k689b in Wolfram, exact in three stateless calls under \(60\) s; advance note \texttt{f1ce2942}; scripts \texttt{k689\_\allowbreak bahn\_\allowbreak spiegel\_\allowbreak h459.py}, \texttt{k689b\_\allowbreak gegenprobe.wl}).  Holds partly (a case the advance rule does not cover); largely not blind.}
+Is the exclusion of the reversed order \(g^{-1}\) by the orbit robust, so that the mirrored solution of H458 (\(\delta_{CP}=258.5^\circ\)) falls away?  K1 is met, K2 is not met by the wording, K3 is not met.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Orbit remainder (\(\max_k|\tau^kK_0-K_k|\), \(\delta_0=\pi/12\); \(\tau_{+G}=\psi g\), \(\tau_{-G}=\bar\psi g\)).  Canonical \((e_1,e_2,e_4)\), \(12\) configurations \((s_{\rm Re},\text{order},j)\): \(g\) with \(\tau_{+G}\): \(2.7\cdot10^{-16}\) to \(6.7\cdot10^{-16}\); \(g^{-1}\) with \(\tau_{+G}\): \(1.50\) or \(1.73\); with \(\tau_{-G}\) exactly reversed (Wolfram: \(g\leftrightarrow\tau_{+G}\) true, \(g^{-1}\leftrightarrow\tau_{-G}\) true, the other two pairings false, \(12\) of \(12\)).  All \(1344\) N triples \(\times\) \(\delta_0\in\{\pi/12,0.3\}\) \(\times\) \(12\) configurations (\(16128\) rows per pairing, \(g\) built from the own triple): \(g\) with \(\tau_{+G}\) at most \(8.3\cdot10^{-16}\), \(g^{-1}\) with \(\tau_{+G}\) at least \(1.43\) (share of remainder \(\ge1\): \(1.0000\)); with \(\tau_{-G}\) exactly reversed.  \emph{The orbit does not see \(s_{\rm Re}\)}: same decision for \(s_{\rm Re}=\pm1\) in \(12\) of \(12\) cases; mixed readings (\(s_{\rm Re}=-1\) with \(\tau_{+G}\): \(g\) exact, \(g^{-1}\ge1.50\)).  The orbit separates \(g\) and \(g^{-1}\) \emph{only} through the sign of \(G\) in \(\psi\).  Reversed exponent \(\tau^{-k}K_0=K_{-k}\): same decision (\(\tau^3=1\)); the counting direction is no extra choice.
+\item[(B)] Mirror and \(K\) map.  H447 T1 confirmed: \(C\cdot\)field\((s,o,j)=\)field\((-s,\text{flip }o,-j)\), \(C\cdot\)current\(=\)current (remainder \(2.2\cdot10^{-15}\)/\(2.7\cdot10^{-15}\) over \(12\times1344\times2\); Wolfram symbolic in \(\delta\) for all \(12\)); \(C\psi C=\bar\psi\), \(CgC=g\), orbit\((c;\tau_{+G})=\)orbit\((M(c);\tau_{-G})\).  Z01 \(=c_0=(+1,g,0)\) (\(t=0\), \(\varepsilon=+\), \(-31.1338^\circ\), \(s_b=+1\), base); mirrored solution \(c_m=(+1,g^{-1},2)\) (\(t=2\), \(\varepsilon=-\), \(-148.8662^\circ=-180^\circ-a(c_0)\), \(s_b=-1\), partner), same angles, \(\delta_{CP}=258.4894^\circ=360^\circ-101.5106^\circ\).  \(M(c_0)=(-1,g^{-1},0)\) lies at \(-31.1338^\circ\) (base, \(\delta_{CP}=101.51^\circ\)), \(M(c_0)\neq c_m\) (Wolfram: difference of the fields symbolically \(\neq0\)).  \emph{Exactly} (field remainder \(1.3\cdot10^{-15}\), Wolfram true): \(c_m=M(-1,g,1)\), the \(K\) image of the \(-G\) partner of H434.  The \(12\) configurations form six \(K\) orbits; base \(\{(+,g,0),(-,g^{-1},0)\}\) and partner \(\{(+,g^{-1},2),(-,g,1)\}\) are one \(K\) orbit each (H434 ``\(K\) does not mix base and partner'' confirmed).  The partner at \(+G\), \(g^{-1}\) is excluded exactly when \(\psi\) is the one of \(+G\) (\(1.73\) with \(\tau_{+G}\), \(2.8\cdot10^{-16}\) with \(\tau_{-G}\)).
+\item[(C)] Orbit operator of the Re sector.  Built as in the Im sector, not transferred: \(\tau_{\rm Re}=\mathrm{PSI}\cdot g_{\rm Re}\), same code and same object as in k660 (difference \(0\)); no H455 transport, no angle map.  \(G\) enters only through \(\psi\) (\(I=-2G\) on the directions, \(\psi_{\pm G}=\mathrm{rot}(\pm2\pi/3)\) exact, Wolfram true; \(K\tau_{+G}K=\tau_{-G}\)); derived as far as \(\tau=\psi g\) (H300) is taken.  \emph{Besides the sign of \(G\) enter} (readings, not derived): (a) the rotation \(+2\pi/3\) (not \(-2\pi/3\)) as the factor of \(\psi\) (H300, found at the Im sector); (b) the Re fields as the family \texttt{fields(order, j)} with advance \(\pm2\pi/3\) after the pattern of the Im chain (k682, k683 N1/N2, H263/H264, set); (c) the orbit condition \(\tau^kK_0=K_k\) with copy \(k\leftrightarrow\) opposite edge (H263, that is B4).  Not entering: class \(j\), the triples, \(\delta_0\), the counting direction, \(s_{\rm Re}\).
+\end{enumerate}
+Verdict (rule of the advance note): holds partly.  The rule has no step for ``K1 met, K2 not met''; ``refuted'' presupposes a violated K1, so ``holds partly'' is chosen; the word is for the author.  K1 met (with the operator rebuilt from \(G\); restriction: only with \(\psi_{-G}\), with \(s_{\rm Re}=-1\) and an unchanged operator it stays at \(g\)).  K2 not met by the wording: the \(K\circ(G\to-G)\circ(j\to-j)\) image of Z01 is Z01 again (base), not the mirrored solution; exactly, the mirrored solution is the \(K\) image of the \(-G\) configuration \((-1,g,1)\), the partner of H434.  K3 not met: the operator is the same in the Re as in the Im sector (nothing transferred), but besides the sign of \(G\) the rotation \(+2\pi/3\) in the \(\psi\) factor (H300), the Re family after the Im pattern and the assignment copy \(\leftrightarrow\) edge (H263, B4) enter.  In substance: the exclusion of \(g^{-1}\) is robust against the time direction, but rests on the hand of \(G\) in \(\psi\) together with B4, \emph{not on S6 alone}.  The mirrored solution (\(\delta_{CP}=258.5^\circ\)) belongs to the \(-G\) world; with \(+G\) it is not reachable in the stock.
+Python and Wolfram agree (\(\psi_{\pm G}\) from \(G\), orbit exact for \(12\) configurations \(\times\tau_{\pm G}\), \(K\) identity symbolic in \(\delta\), \(M(Z01)\neq\) mirrored solution, mirrored solution \(=M(-1,g,1)\)); not in Wolfram: position \(a(\varphi)\), \(s_b\), observables (Python, k525 model), the \(1344\) triples.  One Wolfram line returned the unevaluated equation (symbolically nonzero difference) instead of \texttt{False}, noted in the output header.  \emph{Derived:} orbit remainders; \(s_{\rm Re}\)-blindness; \(c_m=M(-1,g,1)\); \(M\) maps base to base and partner to partner.  \emph{Set (readings):} \(\tau=\psi g\) with \(+2\pi/3\) (H300); the Re field family after the Im pattern; copy \(\leftrightarrow\) edge (H263/B4); the register point for the observable; ``\(-G\)'' as the \(K\)-conjugate operator is my reading of the order.  \emph{After the fact:} that the orbit does not see \(s_{\rm Re}\) and that K1 hangs on the rebuilding of the operator (clear only in the evaluation); that the \(K\) image of Z01 is Z01 again (known from H434, read anew for the hypothesis).  \emph{Not blind:} largely (H434, H447, H449, H454 suggest the outcome); new: the independence of \(s_{\rm Re}\), the K2 finding, the full list of choices in the Re operator.  \emph{Limits:} only (N) triples (no line triples); ``\(-G\)'' as \(K\)-conjugated operator is a reading; the assignment of base/partner classes comes from \texttt{rows\_a}.
+Seed list unchanged (\(6\), \(1\), \(9\)).  The strike of B2 (H449) stands but rests on the hand of \(G\) in \(\psi\) and on B4, not on S6 alone: the exclusion of the partner needs ``hand \(+G\) in \(\psi\)'' plus the Re family after the Im pattern (readings (b), (c)), which already sits in H449 (reading C1, H263 as a setting).
+
+\subsection*{v5-r24 balance of the strand H455--H459}
+\label{subsec:v5-r24-balance}
+
+H455, H456 and H457 (refuted), H458 and H459 (hold partly) all end at the same premise, the choice \(t=0\) (B4); the balance is drawn without a recommendation for the strand.
+\begin{enumerate}[leftmargin=2em]
+\item[(1)] \emph{B4 is a genuine setting.}  No sector transport from the stock fixes \(t\): every admissible transport keeps \(t\) (H455).  \(t=0\) arises only through a chain of transfers from the Im to the Re sector (object read W1, branch W2, heaviest copy at location \(0\) W4), each of them a choice; together they return the statement of Z5/H263 (H457).  Check equation, orbit, \(\lambda\) of H264 and S3 are blind to the class \(j\) (H456, H457).
+\item[(2)] \emph{S8 with one \(i\) gives a relation, not the fixed Im sign.}  The reading relation (sign of \(x\) \(=\) sign of the reading of copy \(0\)) replaces the fixed value \(-1\); in the Re sector it chooses the branch, not the class (H456).  The reading (index, S8-Im) that gave \(t=0\) uniquely in H453/H455 falls.  Counting is by mass rank (the stock wording of H174/H300/H430); that the lightest Re generation lies on \(F'\) is an analogy.  The \emph{object of the reading} (current or field) and the \emph{branch} stay open: R\(_{\rm FF}\) reproduces the Im sector as well as R\(_{\rm C1}\) (H457).
+\item[(3)] \emph{\(t=0\) only through transfers that return Z5/H263.}  The shortest route to a unique \(t=0\) is ``location \(0\) carries the heaviest copy'' (W4), whose equivalence with the H263/Z5 sentence is not checked; the other routes need the free S8 choice \emph{fixed value} (excluded by the rule with one \(i\), H456).
+\item[(4)] \emph{The field reading \(t=2\) is excluded by data plus orbit, so \(t=0\) is determined backwards.}  With order \(g\) the field reading lies at least \(7.5\sigma\) off (H458); the only rescue is the order \(g^{-1}\) with \(s_b=-1\), the exact mirror of Z01 (\(\delta_{CP}=258.5^\circ\)), which the orbit of H430 excludes.  That is a backward determination, no derivation, and the data do not exclude \(t=2\) alone (the word ``holds partly'' stands by the wording).
+\item[(5)] \emph{The orbit exclusion of \(g^{-1}\) rests on the hand of \(G\) in \(\psi\) (H300) and on B4, not on S6 alone.}  The orbit sees only the sign of \(G\) in \(\psi\), not the time direction \(s_{\rm Re}\) (H459).  The mirrored solution (\(\delta_{CP}=258.5^\circ\)) is the \(K\) image of the \(-G\) partner of H434 (\(c_m=M(-1,g,1)\)), not of Z01 (the \(K\) image of Z01 is Z01); it belongs to the \(-G\) world.
+\item[(6)] \emph{Seed list.}  Unchanged: \(6\) numbers, \(1\) bit, \(9\) settings.  Nothing is derived that was not set before, nothing is struck.  The strikes of B1 and B2 stand as consequences of B4 and of the hand of \(G\) in \(\psi\); whoever fixes a reading in the Re sector trades B4 for new choices (object of the reading, branch \(+\), rank transfer), which does not lower the list (renaming does not count).
+\end{enumerate}
+
+\subsection*{v5-r24 derived, set, backward, after the fact}
+\label{subsec:v5-r24-status}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+test & verdict & derived (exact or computed) & set / backward (stays) & after the fact / not blind\\
+\midrule
+\endfirsthead
+\toprule
+test & verdict & derived (exact or computed) & set / backward (stays) & after the fact / not blind\\
+\midrule
+\endhead
+H455 & refuted; partly not blind & C mirror, \(L_j\psi\), \(J_B\) (half of the family, changes \(t\)), T\(_b\) angle map; every admissible transport keeps \(t\) & N1, N-T, index or rank, S8 reading, H273 offset & all candidates keep \(t\) noticed in the evaluation; H453 had shown the Ca result\\
+H456 & refuted & S8 with one \(i\) \(=\) relation S8-R, not fixed \(-1\); S8a chooses branch, not class; branch \(+\iff\) uniform offset; check equation, orbit, S3 blind to \(j\) & N2/C1, N-Rang, branch \(+\) as demand, field as alternative & S8a chooses branch not class; row ``rank/S8-Im'' only in branch \(+\); field + branch \(+\) gives \(t=2\); partly not blind\\
+H457 & refuted & R\(_{\rm C1}\) reproduces Im, R\(_{\rm FF}\) too; S3 as value blind to the branch; branch \(+\iff\) uniform offset (\(36/36\), \(6/6\)) & W1 object read, W2 uniform offset, W3 rank, W4 heaviest copy at location \(0\) & spectrum membership A0b; R\(_{\rm FF}\) reproduces Im; ``offset like Im'' excludes rank; partly not blind\\
+H458 & holds partly (wording); largely not blind & observables and \(\sigma\) per configuration; field \(t=2\), order \(g\): \(\ge7.5\sigma\); \((2,-1,+,-)\equiv\) mirrored Z01 & register point; N1; \emph{backward:} selection by the data of H347 & mirror recognized after the computation; free edge reports \(t=1\) as ``\(t=2\)''\\
+H459 & holds partly (case not covered); largely not blind & orbit separates \(g\) and \(g^{-1}\) only through the sign of \(G\) in \(\psi\) (\(16128\) rows); blind to \(s_{\rm Re}\); \(c_m=M(-1,g,1)\), \(M(Z01)=\) base & \(\tau=\psi g\), \(+2\pi/3\) (H300), Re family after the Im pattern, copy \(\leftrightarrow\) edge (B4) & blindness to \(s_{\rm Re}\) and the K1 dependence on the operator seen in the evaluation; K image of Z01 known from H434\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{v5-r24 frames}
+\label{subsec:v5-r24-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+sector transport, S8, object of the reading, orbit of the Re phases (H455--H457, H459) & Re sector (neutral leptons) and Im sector (charged leptons); the copies of the phase \(\delta\) in M; the dual frame T does not enter (\(J_B\) is the frame swap, tested and not admissible) & only within M; the Re sector reads the current plane, the Im sector the field plane (C1); no quantity of different frames is compared\\
+position \(a\), mixing angles and \(\delta_{CP}\) against the global fit (H458) & M; charged-lepton mixing with the perturbation, register point of v5.10.0 & compared with the data of H347 (NO global fit) only after the explained map to the PMNS observables; the selection is backward, no test\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r24 register entries}
+\label{subsec:v5-r24-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r24\\
+\midrule
+register of v5.9.0 (v5-r05) and of v5.10.0 (v5-r18) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(9\) settings, unchanged; B4 (\(t\in\mathbb Z_3\)) stays a genuine setting; H455--H459 lower no entry\\
+H455--H459 & H455, H456, H457 refuted; H458 holds partly (wording); H459 holds partly (case not covered by the rule); S8 with one \(i\) gives the reading relation, not the fixed Im sign; counting by mass rank; object of the reading and branch open; \(t=0\) only via transfers that return Z5/H263\\
+\(t=0\) against \(t=2\) & the field reading (\(t=2\)) is excluded by data plus orbit, so \(t=0\) is \emph{determined backwards}, no derivation; the orbit exclusion of \(g^{-1}\) rests on the hand of \(G\) in \(\psi\) (H300) and on B4, not on S6 alone; the mirrored solution (\(\delta_{CP}=258.5^\circ\)) is the \(K\) image of the \(-G\) partner\\
+strike of B2 (H449) & stands; rests on the hand of \(G\) in \(\psi\) and on B4, not on S6 alone\\
+OP1 to OP5, C5, C6/T2 & open; OP4 not closed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r24 notes}
+\label{subsec:v5-r24-notes}
+
+{\raggedright
+Five folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{t\_\allowbreak null\_\allowbreak sektor\_\allowbreak transport\_\allowbreak h455/} (k685), \texttt{s8\_\allowbreak re\_\allowbreak sektor\_\allowbreak h456/} (k686), \texttt{strom\_\allowbreak feld\_\allowbreak ablesung\_\allowbreak h457/} (k687), \texttt{feld\_\allowbreak lesart\_\allowbreak t2\_\allowbreak h458/} (k688) and \texttt{bahn\_\allowbreak spiegel\_\allowbreak h459/} (k689).
+Each folder holds the advance note (\texttt{Vorab\_\allowbreak H45x.md}, committed before the computation; commits \texttt{f89083a2} for H455, \texttt{24a19f94} for H456, \texttt{ba2fd1a1} for H457, \texttt{ac075d9e} for H458 and \texttt{f1ce2942} for H459), the result note (\texttt{Ergebnis\_\allowbreak H45x.md}), the script with its output (\texttt{k68N\_\allowbreak out.txt}) and the Wolfram cross-check with its output (\texttt{k68Nb\_\allowbreak out.txt}).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy; the k683/k684 machinery imported in all five tests, true commutators, the k525 model for H458) and Wolfram Language as the independent cross-check (exact; stateless runs each under \(60\) s; warnings \texttt{Symbol::undefined2} only because of local names); Python and Wolfram agree in the common quantities named in the theoremlets.  Limits: Wolfram does not repeat position \(a(\varphi)\), \(s_b\), the check equation, the commutator currents and the \(1344\) triples (Python only); H455 and H456 each needed a second Wolfram run after a failed first attempt (recorded in the output files); the data of H458 are those of H347 and the selection is backward.  The layer itself contains no computation of its own.  Qiskit and the HDL/MMA comparison are not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r24\_\allowbreak b4\_\allowbreak lesarten/}.
+\par}
+
+\subsection*{v5-r24 ledger and guard update}
+\label{subsec:v5-r24-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r24}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r24,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r24}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
