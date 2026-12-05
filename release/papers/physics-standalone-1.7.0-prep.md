@@ -1,11 +1,11 @@
 # Physik-Artikel „One Object, Three Frames“, Fassung 1.7.0
 
-**Status (05.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI. Ob und wann
+**Status (05.12.2026): reserviert (Version-DOI 10.5281/zenodo.24867378, Deposition 24867378), gestempelt, nicht veröffentlicht.** Ob und wann
 die Fassung erscheint, entscheidet der Autor; jeder Zenodo-Schritt nur mit seiner ausdrücklichen Freigabe. Vorfassung: 1.6.0, Record
 24830839, Version-DOI 10.5281/zenodo.24830839 (veröffentlicht 04.12.2026); Concept-DOI des Records 10.5281/zenodo.24539643.
 Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“.
 
-Grundlage: Companion v5.11.0 (in Vorbereitung, Version-DOI noch nicht reserviert; Vorgänger v5.10.0, 10.5281/zenodo.24830837) mit den
+Grundlage: Companion v5.11.0 (in Veröffentlichung, Version-DOI 10.5281/zenodo.24867351 reserviert; Vorgänger v5.10.0, 10.5281/zenodo.24830837) mit den
 Schichten v5-r19 bis v5-r27 (H421–H477) und v5-r28 (datiertes Register v5.11.0, Stand 05.12.2026) in
 `sources/research/parts/v5-research-layers.tex`; Register maschinenlesbar in `qam/recipes/data/register_v5_11_0.json`, kompakte Tabelle in
 `notes/research/v5_r28_vorhersage_register_v5_11_0/register_v5_11_0.md`.

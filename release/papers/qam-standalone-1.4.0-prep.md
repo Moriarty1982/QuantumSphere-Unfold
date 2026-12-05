@@ -1,10 +1,6 @@
 # QAM-Paper „What a Conclusion Rests On“, Fassung 1.4.0
 
-**Status (05.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI (Platzhalter
-„Version DOI to be reserved“). Reservierung, Upload und Veröffentlichung nur mit ausdrücklicher Freigabe des Autors. Vorfassung: 1.3.0,
-Record 24830842, Version-DOI 10.5281/zenodo.24830842 (veröffentlicht 04.12.2026), Concept-DOI 10.5281/zenodo.24655029 (in den Metadaten
-`isVersionOf`). Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“; Reservierung mit `new_version_of=24830842`,
-danach nur `deposition_id`.
+**Status (05.12.2026): Version-DOI 10.5281/zenodo.24867382 reserviert (Deposition 24867382), gestempelt mit `paper_release.py stamp`; Upload und Veröffentlichung folgen.** DOIs reserviert am 5.12.2026: Companion v5.11.0 10.5281/zenodo.24867351, Preprint 0.10.0 10.5281/zenodo.24867366, „One Object, Three Frames“ 1.7.0 10.5281/zenodo.24867378, QAM-Paper 1.4.0 10.5281/zenodo.24867382. Ab jetzt nur `deposition_id`. Die Platzhalter sind ersetzt; die Tabelle beschreibt den Stand der Vorbereitung. Vorfassung: 1.3.0, Record 24830842, Version-DOI 10.5281/zenodo.24830842 (veröffentlicht 04.12.2026, Tag `qam-paper-v1.3.0`), Concept-DOI 10.5281/zenodo.24655029 (in den Metadaten `isVersionOf`). Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“.
 
 Vorbereitet zusammen mit Companion v5.11.0 (Vorgänger v5.10.0, 10.5281/zenodo.24830837), dem deutschen Artikel 0.10.0 (Vorgänger 0.9.0,
 10.5281/zenodo.24830838) und „One Object, Three Frames“ 1.7.0 (Vorgänger 1.6.0, 10.5281/zenodo.24830839); Regel des Autors: bei jedem
@@ -19,7 +15,7 @@ Kleine Fassung nur auf der Werkzeugseite (Muster 1.3.0); Kern (Teil I), Schaltun
   `qam/recipes/data/register_corrections.json`), keine Abhängigkeitszeile bewegt; `LATEST` und MCP-Standard v5.11.0
   (`qam/recipes/prediction_register.py`, `mcp/`).
 - Secure Boot: Kernel v5 bleibt versiegelt; v5.11.0 wird per Hash und QAM-Record geprüft (`qam/boot/README.md`).
-- Zählerstand: `s8_graph.tex` nennt unverändert „292 (on 2 December 2026)“; nicht neu gezählt (siehe offen).
+- Zählerstand: `s8_graph.tex` nennt nach der Reservierung 400 (on 5 December 2026), neu gemessen mit `python -m qam.tools.readout_db --db <tmp> index` (292 + 54 + 54 für die Register v5.10.0 und v5.11.0); Eintrag in `a_changes.tex`.
 
 ## Was geändert ist (gegenüber 1.3.0)
 
@@ -29,9 +25,9 @@ Kleine Fassung nur auf der Werkzeugseite (Muster 1.3.0); Kern (Teil I), Schaltun
 | `f3_bindings.tex` | Vergleich v5.10.0 → v5.11.0 und „latest = Standard“; Tabelle `tab:bindings` Stand 5. Dezember 2026; `ex:f3-compare510` fragt nicht mehr nach dem Standard; neue Übung `ex:f3-compare511` vor `ex:f3-typed` |
 | `a_answers.tex` | Datum der Prüfungen; Lösung zu `ex:f3-compare510` gekürzt; Lösung der neuen Übung mit Befehl und Ergebnis |
 | `a_reproduction.tex` | Befehl `compare-registers` v5.10.0 → v5.11.0 |
-| `references.tex` | Companion v5.11.0, deutscher Artikel 0.10.0, OOTF 1.7.0, je „Version DOI to be reserved“ mit Vorfassung und Concept-DOI |
-| `a_changes.tex` | neuer Abschnitt „Version 1.4.0 (5 December 2026; Version DOI to be reserved)“ mit new / changed with reason (inkl. Berichtigung des Quadranten, Grund error) / withdrawn: nothing; Verweis auf 1.3.0 unter ihrer DOI |
-| `release-info.tex` | entfernt (Titelseite zeigt die Entwurfszeile); `stamp` schreibt die Datei nach der Reservierung neu |
+| `references.tex` | Companion v5.11.0, deutscher Artikel 0.10.0, OOTF 1.7.0, je mit Version-DOI, Vorfassung und Concept-DOI |
+| `a_changes.tex` | neuer Abschnitt „Version 1.4.0 (5 December 2026; Version DOI 10.5281/zenodo.24867382)“ mit new / changed with reason (inkl. Berichtigung des Quadranten, Grund error) / withdrawn: nothing; Verweis auf 1.3.0 unter ihrer DOI |
+| `release-info.tex` | von `stamp` geschrieben (Titelseite zeigt die Version-DOI) |
 | `README.md` | 1.3.0 als veröffentlicht, 1.4.0 in Vorbereitung |
 | `release/papers/qam-standalone.json` | 1.4.0: Dateinamen, `payload_dir` `release/qam-standalone-v1.4.0`, `tag` `qam-paper-v1.4.0`, Metadaten neu, `new_version_of` 24830842; `deposition_id`, `version_doi` leer; `release_date` 2026-12-05 (vorläufig) |
 | `release/zenodo/metadata_qam_standalone_1_4_0.json` | neu: Absatz „New in version 1.4.0“, Begleitabsatz; `isNewVersionOf` 24830842, `isVersionOf` 24655029, `isSupplementTo`/`references` Companion-Concept-DOI, `references` v5.10.0, Artikel 0.9.0, OOTF 1.6.0, Repository; `isSupplementTo` auf die neuen Version-DOIs nach deren Reservierung |
@@ -49,6 +45,5 @@ Kleine Fassung nur auf der Werkzeugseite (Muster 1.3.0); Kern (Teil I), Schaltun
 
 ## Nicht geprüft / offen
 
-- Zählerstand der Indexierung in `s8_graph.tex` („292 on 2 December 2026“) nicht neu gemessen.
 - `python tools/paper_release.py check --paper qam-standalone` nicht ausgeführt (vor der Reservierung ausführen).
 - Version-DOIs von Companion v5.11.0, Preprint 0.10.0 und OOTF 1.7.0 fehlen bis zur Reservierung (Metadaten, `references.tex`).

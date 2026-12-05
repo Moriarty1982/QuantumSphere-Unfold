@@ -1,11 +1,12 @@
 # Quantum Sphaera Companion v5.11.0
 
-Status (5 December 2026): **prepared, not published, no DOI reserved.** Reservation, upload and publication need the author's approval (decision card); the preparation is in one pull request without any Zenodo step.
+Status (5 December 2026): **DOIs reserved** with the author's approval (decision card "Reservieren und veröffentlichen"); upload and publication follow with the same approval. Companion v5.11.0 10.5281/zenodo.24867351, German preprint 0.10.0 10.5281/zenodo.24867366, "One Object, Three Frames" 1.7.0 10.5281/zenodo.24867378, QAM paper 1.4.0 10.5281/zenodo.24867382. From now on `deposition_id` only.
 
 - Target version: v5.11.0 (full Companion only, as from v5.7.0).
+- Version DOI: https://doi.org/10.5281/zenodo.24867351 (deposition 24867351, reserved 5 December 2026 as new version of 24830837).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.10.0, DOI 10.5281/zenodo.24830837, record https://zenodo.org/records/24830837 (published 4 December 2026).
-- Metadata draft: `release/zenodo/metadata_v5_11_0.json` (publication date provisional, 2026-12-05). `isSupplementedBy` the German preprint 0.10.0, "One Object, Three Frames" 1.7.0 and the QAM paper 1.4.0 are entered when their DOIs are reserved (standing rule of 28 November 2026).
+- Metadata draft: `release/zenodo/metadata_v5_11_0.json` (publication date provisional, 2026-12-05). `isSupplementedBy` the German preprint 0.10.0 (24867366), "One Object, Three Frames" 1.7.0 (24867378) and the QAM paper 1.4.0 (24867382) (standing rule of 28 November 2026).
 - Prepared together with the German preprint 0.10.0 (`release/preprint-de-v0.10.0/README.md`), "One Object, Three Frames" 1.7.0
   (`release/papers/physics-standalone-1.7.0-prep.md`) and the QAM paper 1.4.0 (`release/papers/qam-standalone-1.4.0-prep.md`; tool side only).
 - LLM files never go to Zenodo (file list checked before the publication).
