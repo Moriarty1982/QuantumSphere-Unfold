@@ -85,6 +85,13 @@ Aus sin δ_PMNS < 0 (Kette, Basis) folgt mit S9 (J_CKM > 0 ⇔ sin δ_PMNS < 0) 
 | K3 Herleitung nach H449 ohne S9, keine weitere Rolle | C: keine Eingabe; D: keine weitere Rolle (S11 G = 1 betrifft den Betrag, S4 getrennt) | ja |
 | K4 J_CKM > 0 mit S9 | folgt, stimmt mit der Messung; nur Verträglichkeit | ja (zählt nicht) |
 
+## Urteil
+
+**trägt teilweise** (Vorab-Notiz vor der Rechnung, weitgehend nicht blind). K1 und K3 erfüllt: S9 steht im Geltungsbereich der Liste nur an den Register-Zeilen zum Vorzeichen von δ_CP; die Herleitung nach H449 nutzt S9, H125 oder J_CKM an keiner Stelle, und S9 hat keine zweite Rolle (S11 mit G = 1 legt nur den Betrag fest, S4 getrennt). K2 erfüllt für die maßgebliche Zeile „δ_CP, full model“: ohne S9 sin δ_CP = −0,979887674…, δ_CP = 258,4894° (Python gegen Wolfram 2·10⁻¹⁵), gleich dem Wert „mit H125“. Für die ältere Ein-Feld-Zeile (H176) folgt das Vorzeichen ohne S9 nur, wenn man die S8-Ablesung der Kette auf diese Form überträgt, die nicht Teil der Kette ist; das ist eine benannte Lesart aus dem Bestand, keine Zahl der Liste ändert sich. Deshalb nicht „trägt“, sondern „trägt teilweise“: Vorschlag, S9 mit Vermerk zu streichen (6 Zahlen, 1 Bit, 8 Setzungen), Entscheidung beim Autor. Der Urteilsvorschlag „trägt“ wird nicht übernommen, weil die Urteilsregel K2 für jede Zeile aus A verlangt.
+K4 (nicht blind, zählt nicht): mit S9 als Brückenaussage folgt J_CKM > 0, gemessen +3,08·10⁻⁵.
+Hergeleitet: Vorzeichen von δ_CP im vollen Modell ohne S9 (aus S6, S8, B4, Prüfgleichung, C1). Gesetzt: S6, S8, B4 wie bisher. Nachträglich: Konventionsbefund zum Etikett in H458 (Berichtigung gehört in die nächste Runde), Registerzahl „≈ 282°“ ist arcsin-Quadrant (Modellwert 257,71°).
+Seed-Liste: bis zur Entscheidung des Autors **gleich** (6 Zahlen, 1 Bit, 9 Setzungen).
+
 ## Urteilsvorschlag
 
 **trägt** (K1–K3 erfüllt). Vorschlag nach der Urteilsregel: S9 aus der Seed-Liste streichen (dann 6 Zahlen, 1 Bit, 8 Setzungen) und als Brückenaussage zur Quarkseite führen („J_CKM > 0 ⇔ sin δ_PMNS < 0“ als Folgerung, nicht als Setzung des Leptonenteils). **Entscheidung beim Autor.** Zu vermerken, falls gestrichen wird:
