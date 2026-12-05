@@ -12,6 +12,13 @@ Kern in drei Sätzen:
 2. H174/H300/H430 lesen im Im-Sektor nach **Rang** (Elektron = leichtester Eigenvektor auf F′); der Kopien-Index 2 ist dort nur durch die Ankunfts-Reihenfolge der Kette dasselbe. Im Re-Sektor fallen Rang und Index nur in j = 2 (t = 1) zusammen. Die Rang-Lesart ist die Bestandslesart, ihre Übertragung auf die leichteste Re-Generation (H357: eindeutig, normale Ordnung) ist eine Analogie, nicht hergeleitet.
 3. Prüfgleichung, Bahn und S3 sehen nur die Menge der drei Kopien und unterscheiden die Klassen j nicht.
 
+## Urteil: widerlegt
+
+Nach der Regel der Vorab-Notiz: K1 nicht erfüllt (die H325-Regel mit einem i ergibt die Beziehung „Vorzeichen von x = Vorzeichen der Ablesung von Kopie 0 bezüglich I“, also S8-R und nicht das feste −1; welches Objekt abgelesen wird, Strom oder Feld, legen S8, S6 und H325 nicht fest, und im Re-Sektor wählt die Beziehung nur den Zweig, nicht die Klasse). K2 erfüllt mit einer benannten Übertragung (H174/H300/H430 zählen nach Massenrang; dass die leichteste Re-Generation auf F′ liegt, ist Analogie). K3 und K4 nicht erfüllt: wörtlich bleiben t ∈ {0, 1, 2}, mit Zweig + (einheitlicher Brannen-Versatz) t ∈ {0, 2}.
+Hergeleitet und neu: S8-Im (festes −1) ist **nicht** die Folge der Regel; der Bestand zählt nach Rang, nicht nach Index. Damit fällt die Lesart (Index, S8-Im), die in H453/H455 als einzige eindeutig t = 0 gab.
+Hinweis an den Autor (kein Sonderfall nach Regel, weil K1 nicht gilt): Liest man das Feld (Wortlaut H325) und fordert Zweig +, folgt eindeutig t = 2 (Lage +88,87°, kein Z01) — eine Spannung zur gemessenen Lage. Mit dem Strom (C1) bleibt t ∈ {0, 2}.
+Seed-Liste: **Zahl gleich (6 Zahlen, 1 Bit, 9 Setzungen).** B4 bleibt; wer die Lesart festlegt, tauscht B4 gegen neue Wahlen (Objekt der Ablesung, Zweig + im Re-Sektor, Rang-Übertragung).
+
 ## Befunde (Zahlen)
 **A · S8 im Re-Sektor mit einem i** (Konfigurationen (s_Re, Reihenfolge, j), j = −t, δ₀ = π/12, eine Einheit I für Ablesung und Operator).
 - A0 Im-Referenz: Kopien-Phasen −15°, 105°, 225°; Ablesung der Kopie 0 = −15° (c < 0: +15° bezüglich I, −15° bezüglich der Zeit-Einheit sign(c)·I, wie H427 T1). Von den 6 Spektrum-Lösungen x liegt der leichteste Eigenvektor bei x = 135° und 225° auf F′ (beide Kopie 2); S8 als Beziehung (S8a) wählt 225° (Zweig +). Mit dem Wert −1 (S8c) dieselbe Wahl. Im Im-Sektor sind Beziehung und Wert also nicht unterscheidbar, weil die Ablesung −15° ist.

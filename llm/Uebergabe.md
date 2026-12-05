@@ -6,7 +6,7 @@
 - **Inhalt:** H452 widerlegt nach dem Wortlaut (K4; Ebenen-Zuordnung von C1 folgt aus Prüfgleichung auf Stufe 0, S3, H264; drei Re-Klassen j_eff, nur j_eff = 0 trifft Z01), H453 widerlegt (ohne Z5 ist t in 0 von 9 Varianten eindeutig), H454 trägt teilweise (Z5 ist eine diskrete Wahl t ∈ ℤ₃, 3 Möglichkeiten nach der Bahn, 1 im Datenfenster). Entscheidung des Autors: Z5 als Bit B4, Seed-Liste **6 Zahlen, 1 Bit, 9 Setzungen**; Vorbehalt: t = 0 nicht aus dem Bestand hergeleitet, Streichungen von B1 und B2 hängen daran; OP4 offen.
 - Register v5.9.0 und v5.10.0 unverändert, keine Veröffentlichung, kein Zenodo-Schritt.
 - **Artikel-Stand:** Deutscher Preprint und „One Object, Three Frames“ stehen auf v5-r22; **noch nicht auf v5-r23** nachgezogen (nächster Schritt: Artikel auf Stand v5-r23, Seed-Liste 6/1/9, Z5 als B4).
-- Nummern: nächste Runde v5-r24; H452–H454 sind in v5-r23 enthalten; H455 (k685, Sektor-Transport und t = 0, widerlegt; B4 bleibt) vergeben, noch in keiner Runde; nächste freie Nummern ab H456, k686 (gegen parallele Threads prüfen).
+- Nummern: nächste Runde v5-r24; H452–H454 sind in v5-r23 enthalten; H455 (k685, Sektor-Transport und t = 0, widerlegt; B4 bleibt) und H456 (k686, S8 und Zählung im Re-Sektor, widerlegt; Feld-Lesart gäbe t = 2) vergeben, noch in keiner Runde; nächste freie Nummern ab H457, k687 (gegen parallele Threads prüfen).
 
 ## 05.12.2026 · Runde v5-r22 (H450–H451, B1 gestrichen) · Claude-Thread „Companion-Runde v5-r22“
 
