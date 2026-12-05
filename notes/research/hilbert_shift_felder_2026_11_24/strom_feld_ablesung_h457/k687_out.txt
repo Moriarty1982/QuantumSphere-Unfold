@@ -1,0 +1,116 @@
+======================================================================================================================================================
+H457 (k687)  Liest S8 im Re-Sektor den Strom oder das Feld (und legt das t, Bit B4, fest)?  Teile A-E gemaess Vorab_H457.md (ohne Urteil)
+======================================================================================================================================================
+x = phi = 0.0395773407 rad = 2.26761 Grad; Re-Feldphase delta0 = pi/12 (Strom-Phase 30 Grad = Re-Baum pi/6), Richtungen tN = (e1,e2,e4), s_Re = +-1, Reihenfolge g/g^-1, j = 0,1,2 (j = -t fuer g); eine Einheit I.
+Importiert (nicht kopiert): k686 (ALL, FORMS, COUNT), k683 (build_re, sols_r, stF, Kc, brannen_b, TABA), k660 (Im: build, analyse, spec_solutions), k682 (Kc, stF, Jcur) ueber k683.
+
+======================================================================================================================================================
+A  Regel R_C1 'jeder Sektor liest die Ebene, die C1 ihm zuordnet': Im-Sektor nachrechnen (Pflicht), dann Re-Sektor  (K1)
+======================================================================================================================================================
+A0  Im-Sektor (H430: c > 0, delta_R = +15 Grad, I = R(e8)), beide Objekte aus denselben Feldern U_c:
+    Feld  (Phase der Feldrichtung)       : Kopien-Phasen [345. 105. 225.] (= -15, 105, 225 = 345, 105, 225), Ablesung der Kopie 0 = -15.000 Grad (Vorzeichen -); amp = [ 2.36603  0.63397 -0.     ]
+    Strom (Kommutator K_k = 1/2[U_(k+1), U_(k+2)] auf n'_k): Phasen [ 30. 150. -90.], Betrag-Rest 2.2e-17, Ablesung der Kopie 0 = +30.000 Grad (Vorzeichen +); Regel 'Phase = -(Summe der beiden anderen Feldphasen)': [ 30. 150. -90.]
+    Loesungen x des Im-Spektrums (6): x | leichtester auf F' | Kopie auf F' | Rang | Zweig | sign x | S8a-Feld (sign x = Ablesung Feld) | S8a-Strom (sign x = Ablesung Strom)
+      x =   15.0 | False | c_F = 0 | schwerste  | - | + | False | True 
+      x =  105.0 | False | c_F = 1 | mittlere   | + | + | False | True 
+      x =  135.0 | True  | c_F = 2 | leichteste | - | + | False | True 
+      x =  225.0 | True  | c_F = 2 | leichteste | + | - | True  | False
+      x =  255.0 | False | c_F = 1 | mittlere   | - | - | True  | False
+      x =  345.0 | False | c_F = 0 | schwerste  | + | - | True  | False
+    Auswahl (leichtester Eigenvektor auf F' + S8a): mit Feld    : x = [225.0], Kopie [2], Zweig ['+'];
+                                                    mit Strom   : x = [135.0], Kopie [2], Zweig ['-'].
+    Bekannte Im-Ablesung (H430/H456: Kopie 0 bei -15 Grad, d = 225, Zweig +) von 'Feld' reproduziert: True;  von 'Strom' reproduziert: False.
+    -> Im Im-Sektor liest die Regel das FELD (C1) und gibt die bekannte Ablesung; 'Strom' im Im-Sektor gibt die andere Loesung x = 135 (Zweig -), widerspricht der bekannten Ablesung.
+A0b Spektrum-Mitgliedschaft (nachtraeglich gefunden, nicht Teil der Vorab-Regel): Liegen alle 6 Spektrum-x in {+-theta_c} des Objekts? (das Objekt, dessen Phasen die x-Beziehung x = +-theta_cF tragen)
+      Im: Feld True, Strom False
+      Re (s_Re = +1, g, j = 0,1,2): Feld [False, False, False], Strom [True, True, True]  (Re-Feld-Phasen j = 0: [ -15.  105. -135.], Strom: [ 30. 150. 270.])
+      Das Re-Spektrum traegt die Strom-Phasen (Masse tragend, N2); die Feldphase -15 ist in Re keine Phase aus x = +-theta_c.
+
+A1  Re-Sektor unter R_C1 (Objekt = Strom): Ablesung der Kopie 0 und Auswahl (Rang, s_Re = +1, Reihenfolge g; t = -j mod 3):
+    t | j | Ablesung Strom K_0 (Vorz.) | Ablesung Feld W_0 (Vorz.) | leichteste Kopie | x unter S8a-Strom | Zweig | Zweig + ?
+    0 | 0 |  +30.000 (+)        |  -15.000 (-)       | Kopie 1         | [150.0] | ['+'] | [True]
+    1 | 2 |  -90.000 (-)        | -135.000 (-)       | Kopie 2         | [210.0] | ['-'] | [False]
+    2 | 1 | +150.000 (+)        | +105.000 (+)       | Kopie 0         | [150.0] | ['+'] | [True]
+    Zulaessige t unter R_C1 (Rang, S8a-Strom): alle Zweige t in [0, 1, 2]; nur Zweig '+': t in [0, 2].
+    Zum Vergleich Index (c_F = 2): alle Zweige t in [0, 1, 2]; nur Zweig '+': t in [2].
+    Spiegel s_Re = -1 (S6 mit -G): (Rang, S8a-Strom) alle Zweige t in [0, 1, 2]; Zweig '+': t in [0, 1].
+    Der Wert 'Ablesung negativ' (S8c) gilt fuer Strom nur bei j = 2 (t = 1): S8a ist je Klasse eine eigene Bedingung, kein fester Wert; wie H456 A1.
+
+======================================================================================================================================================
+B  Gegenregeln 'beide Sektoren lesen dasselbe Objekt' und die umgekehrte Zuordnung: was geben sie im Im-Sektor? (K1)
+======================================================================================================================================================
+    Regel                     | Im liest | Im: x, Kopie, Zweig                    | reproduziert Im (225, Zweig +)? | Re liest | Re (Rang): t alle Zweige | Re (Rang): t nur Zweig +
+    R_C1 (Im Feld, Re Strom)  | Feld     | x [225.0], Kopie [2], Zweig ['+']  | True                            | Strom    | [0, 1, 2]                | [0, 2]
+    R_FF (beide Feld)         | Feld     | x [225.0], Kopie [2], Zweig ['+']  | True                            | Feld     | [0, 1, 2]                | [2]
+    R_SS (beide Strom)        | Strom    | x [135.0], Kopie [2], Zweig ['-']  | False                           | Strom    | [0, 1, 2]                | [0, 2]
+    R_CS (Im Strom, Re Feld)  | Strom    | x [135.0], Kopie [2], Zweig ['-']  | False                           | Feld     | [0, 1, 2]                | [2]
+    Befund B1: Im-Sektor trennt NUR nach dem Objekt im Im-Sektor: Feld reproduziert, Strom nicht.  R_FF und R_C1 lesen im Im-Sektor beide das Feld: der Im-Sektor kann sie NICHT unterscheiden.
+    Befund B2: R_SS und R_CS scheitern am Im-Sektor (x = 135, Zweig -).  R_FF scheitert NICHT am Im-Sektor; R_FF unterscheidet sich von R_C1 erst im Re-Sektor (Zweig +: t = 2 gegen t in {0, 2}).
+    Befund B3: Was R_C1 von R_FF trennt, ist allein die Zuordnung 'Re liest die Ebene, die die Re-Massen traegt' (A0b: Spektrum-Mitgliedschaft; N2/C1).  Diese Uebertragung des Kriteriums 'Objekt der S8-Beziehung = Objekt, dessen Phasen x = +-theta_cF tragen' auf den Re-Sektor steht im Bestand nicht als Satz (H430/H325 formulieren S8a nur fuer den Im-Sektor): zusaetzliche Wahl (oder nachtraegliches Kriterium).
+
+======================================================================================================================================================
+C  Zweig: Folgt Zweig '+' im Re-Sektor aus S3 (gemeinsamer Versatz)? Ist Zweig '-' mit S3 unvertraeglich?  (K2)
+======================================================================================================================================================
+C0  S3 im Bestand: 'Baeume pi/6 und pi/12 mit gemeinsamem Versatz' (H173, H273); H291/H455: Versatz = Phase e^{i phi} auf C^7 bei festem Kern; H430: der Versatz j = k + 1 im Im-Sektor ist psi.
+    Zwei Lesarten sind pruefbar: (S3-W) Wert/Winkel: Baumwerte und gemeinsame Verschiebung phi (wirkt auf die Kopien-Phasen theta_k, Betraege amp_k);
+    (S3-Z) Z3-Struktur: Brannen-Versatz b_k - k (amp_k = 1 + sqrt2 cos(x + 120 b_k)) ist in allen Kopien gleich ('einheitlich'), im Im-Sektor (1,1,1) (H430/H453).
+C1  (S3-W) Ist das Spektrum (und damit alles, was S3 ueber Baumwerte und phi sagt) blind gegen den Zweig?  Loesungsmenge unter x -> -x, Zeilenzahlen je Zweig, an Baum und 30 +- phi, Im und Re:
+      Re 30         : x-Menge [ 30.  90. 150. 210. 270. 330.] unter x -> -x abgeschlossen: True; Zeilen mit Zweig + (x = +theta): 3, Zweig - (x = -theta): 3
+      Re 30 - phi   : x-Menge [ 27.732  92.268 147.732 212.268 267.732 332.268] unter x -> -x abgeschlossen: True; Zeilen mit Zweig + (x = +theta): 3, Zweig - (x = -theta): 3
+      Re 30 + phi   : x-Menge [ 32.268  87.732 152.268 207.732 272.268 327.732] unter x -> -x abgeschlossen: True; Zeilen mit Zweig + (x = +theta): 3, Zweig - (x = -theta): 3
+      Im -15        : x-Menge [ 15. 105. 135. 225. 255. 345.] unter x -> -x abgeschlossen: True; Zeilen mit Zweig + (x = +theta): 3, Zweig - (x = -theta): 3
+      Im -15 - phi  : x-Menge [ 17.268 102.732 137.268 222.732 257.268 342.732] unter x -> -x abgeschlossen: True; Zeilen mit Zweig + (x = +theta): 3, Zweig - (x = -theta): 3
+      Im -15 + phi  : x-Menge [ 12.732 107.268 132.732 227.268 252.732 347.268] unter x -> -x abgeschlossen: True; Zeilen mit Zweig + (x = +theta): 3, Zweig - (x = -theta): 3
+    Matrix-Kontrolle: Spektrum von C(x) gegen C(-x) (Re j = 0,1,2 mit C6r, Im mit k660-C6; x = 17, 41,3, phi, 100 Grad): max Abweichung 8.9e-16
+    -> Spektrum, Baumwerte, Betraege und die gemeinsame Verschiebung phi sehen den Zweig nicht (Abgeschlossenheit True); (S3-W) laesst beide Zweige zu.  Die Bahn (C_tau(x - 120) = C_g(x)) gilt fuer beide Zweige (H456, Rest 1e-16).
+C2  (S3-Z) einheitlicher Z3-Versatz  <=>  Zweig '+', exakt ueber alle Konfigurationen (s_Re = +-1, Reihenfolge g, j = 0,1,2: 36 Zeilen mit je 6 x; dazu 6 Im-Zeilen):
+    Re: Zweig + einheitlich 18, Zweig + nicht einheitlich 0, Zweig - einheitlich 0, Zweig - nicht einheitlich 18 (Summe 36)
+    Im: Zweig + einheitlich 3, Zweig + nicht einheitlich 0, Zweig - einheitlich 0, Zweig - nicht einheitlich 3  (gewaehltes x = 225: b = [1, 2, 0], Versatz b_k - k = [1, 1, 1], c_F = 2)
+    Aequivalenz Zweig '+' <=> einheitlicher Versatz im Re-Sektor (und Im): True.  Zweig '-' ist mit (S3-Z) unvertraeglich, mit (S3-W) vertraeglich.
+C3  Welcher Versatz-WERT? (S3-Z mit gleichem Wert wie Im, b_k - k = (1,1,1), d.h. c_F = 2 = Kopie 2 auf F', Zweig '+'): zugelassene t je Regel (s_Re = +1, Reihenfolge g):
+      S8a-Strom : Zweig +, c_F = 2 (Versatz wie Im): t in [2];   Zweig +, Rang 0 (Versatz -c_F beliebig): t in [0, 2]; Versatz-Werte (-c_F mod 3) der Rang-Zeilen: [0, 2]
+      S8a-Feld  : Zweig +, c_F = 2 (Versatz wie Im): t in [0, 2];   Zweig +, Rang 0 (Versatz -c_F beliebig): t in [2]; Versatz-Werte (-c_F mod 3) der Rang-Zeilen: [0]
+      S8c (-1)  : Zweig +, c_F = 2 (Versatz wie Im): t in [0];   Zweig +, Rang 0 (Versatz -c_F beliebig): t in []; Versatz-Werte (-c_F mod 3) der Rang-Zeilen: []
+    Befund C3: 'Versatz wie Im' (Wert 1) und Rang-Lesart schliessen sich unter R_C1 aus (Rang-Zeilen haben Versatz 2 bzw. 0, nicht 1); 'Versatz wie Im' faellt mit der Index-Lesart (c_F = 2) zusammen und gibt t = 2.
+    Ergebnis C: Exakt gilt: Zweig + <=> einheitlicher Z3-Versatz.  S3 im Bestandswortlaut (Baumwerte, gemeinsame Phase phi) sieht den Zweig nicht (C1).  'Zweig + folgt aus S3' ist deshalb nur mit der Uebertragung 'S3 verlangt einheitlichen Z3-Versatz auch im Re-Sektor' wahr (= H453 Variante Ca / H456 S8b): zusaetzliche Wahl.
+
+======================================================================================================================================================
+D  Zulaessige t unter A + C (ohne Z01, Datenfenster, s_b); trennt eine Bestandsbedingung t = 0 von t = 2?  (K3, K4)
+======================================================================================================================================================
+D0  A (R_C1: Strom, Rang): t in [0, 1, 2]; A + C ((S3-Z), Zweig +): t in [0, 2]  -> nicht eindeutig (K3).  Ohne die Uebertragung C bleiben alle drei t.
+D1  Bestandsbedingungen je Klasse j (t = -j mod 3), s_Re = +1, Reihenfolge g; gleich fuer alle j heisst: trennt nicht:
+    t | j | Pruefgl. Rest x=0 | Rest x=phi | lam-Vorzeichen (H264) x=0 | Bahn-Rest | |amp| sortiert (Baum) | leichteste / schwerste Kopie | Strom-Ablesung Kopie 0
+    0 | 0 | 1.36e-15          | 0.118453   | + (x=phi: +)            | 2.7e-16 | [0.2247 1.     2.2247] | Kopie 1 / Kopie 0          | +30.0 Grad
+    1 | 2 | 2.00e-15          | 0.118453   | + (x=phi: +)            | 6.7e-16 | [0.2247 1.     2.2247] | Kopie 2 / Kopie 1          | +270.0 Grad
+    2 | 1 | 1.27e-15          | 0.118453   | + (x=phi: +)            | 6.7e-16 | [0.2247 1.     2.2247] | Kopie 0 / Kopie 2          | +150.0 Grad
+    Pruefgleichung (Rest, lam-Vorzeichen), Bahn und Betrags-Satz (S3) sind fuer alle j gleich: True.  H264-Vorzeichen (lam > 0, nur das Strom-Vorzeichen, H448) ebenso.  -> keine dieser Bedingungen trennt t = 0 von t = 2.
+D2  Bleibt eine Bestandsbedingung, die j = 0 (t = 0) von j = 1 (t = 2) trennt?  Zuordnung der Massenordnung zum Ort (H422/H247/H263, Kopien-Lesart): 'Ort 0 traegt die schwerste Kopie' (im Im-Sektor hergeleitet: U_0 schwerste im Fenster (0, 60 Grad)):
+    Re (Rang, S8a-Strom): schwerste Kopie ist Kopie 0 bei j in [0] (t in [0]); leichteste ist Kopie 0 bei j in [1]; Kopie-0-Phase je j: [ 30. 150. 270.] (Fenster (0, 60) nur j = 0).  Im: Kopie 0 = schwerste (th = -15, amp 2.3660).
+    Kombination A + C + D2: t in [0] (eindeutig: True).  H422 ist im Im-Sektor hergeleitet; fuer den Re-Sektor gibt es keinen Bestandssatz 'Ort 0 traegt die schwerste Kopie' (H453: 'Klasse j geht in keine Regel ein'; H263/Z5 setzt j = 0): Uebertragung = zusaetzliche Wahl, und sie steht dem H263/Z5-Satz 'j = 0' (H447, H449) nahe; ob gleichwertig, ist hier nicht geprueft (nachtraeglich gefunden).
+D3  Einordnung, NICHT zur Auswahl benutzt (Z01 / Datenfenster / s_b): Lage a(phi), Z01-Treffer, s_b je t (k683 TABA, s_Re = +1, eps = +1):
+      t = 0: a(phi) =   -31.1338 Grad, Z01 exakt True, s_b +1 (Basis)
+      t = 1: a(phi) =  -151.1338 Grad, Z01 exakt False, s_b -1 (passt(0,01))
+      t = 2: a(phi) =   +88.8662 Grad, Z01 exakt False, s_b keiner
+    Variante Index (c_F = 2) + Zweig '+' + S8a-Strom: t in [2]  (eindeutig t = 2; Index ist keine Bestandsregel im Re-Sektor, H456 B).  R_FF + Rang + Zweig +: t in [2].
+
+======================================================================================================================================================
+E  Kontrolle: H456-Tabelle (Rang/Index x S8a-Strom/Feld/S8b/S8c; alle Zweige | Zweig +) reproduzieren
+======================================================================================================================================================
+    S8a-Strom            + Rang (leichteste auf F'): alle Zweige t [0, 1, 2] (H456 [0, 1, 2]) | Zweig + t [0, 2] (H456 [0, 2])  gleich: True
+    S8a-Feld             + Rang (leichteste auf F'): alle Zweige t [0, 1, 2] (H456 [0, 1, 2]) | Zweig + t [2] (H456 [2])  gleich: True
+    S8b (x=+theta_cF)    + Rang (leichteste auf F'): alle Zweige t [0, 1, 2] (H456 [0, 1, 2]) | Zweig + t [0, 1, 2] (H456 [0, 1, 2])  gleich: True
+    S8c (S8-Im, -1)      + Rang (leichteste auf F'): alle Zweige t [0, 1, 2] (H456 [0, 1, 2]) | Zweig + t [] (H456 [])  gleich: True
+    S8a-Strom            + Index (c_F = 2)         : alle Zweige t [0, 1, 2] (H456 [0, 1, 2]) | Zweig + t [2] (H456 [2])  gleich: True
+    S8a-Feld             + Index (c_F = 2)         : alle Zweige t [0, 1, 2] (H456 [0, 1, 2]) | Zweig + t [0, 2] (H456 [0, 2])  gleich: True
+    S8c (S8-Im, -1)      + Index (c_F = 2)         : alle Zweige t [0, 1, 2] (H456 [0, 1, 2]) | Zweig + t [0] (H456 [0])  gleich: True
+    H456-Tabelle reproduziert: True.  Zweig je Klasse (Rang, S8a-Strom): {0: ['+'], 1: ['+'], 2: ['-']}  (H456: j = 0, 1 Zweig +, j = 2 Zweig -).
+
+======================================================================================================================================================
+Kriterien (Zahlen; das Urteil steht in Ergebnis_H457.md)
+======================================================================================================================================================
+K1  R_C1 reproduziert Im (225, Zweig +, Ablesung -15): True.  Gegenregeln am Im-Sektor: R_SS scheitert True, R_CS scheitert True, R_FF scheitert False (reproduziert Im).  Re-Objekt = Strom folgt nur ueber die Uebertragung 'Objekt der S8a-Beziehung = Masse tragende Ebene' (A0b, B3).
+K2  Zweig - ist mit (S3-Z) unvertraeglich (Aequivalenz exakt: True); mit S3 im Wortlaut (Baumwerte, phi) vertraeglich (C1: Zweig-blind True).
+K3  t unter A + C: [0, 2] (nicht eindeutig); Pruefgleichung, H264-lam, Bahn, S3-Betraege j-blind: True; nur die Uebertragung 'Ort 0 = schwerste Kopie' (D2) gibt [0].
+K4  Eindeutiges t = 0: unter A + C nein (t in [0, 2]); unter A + C + D2 (Uebertragung) t in [0].
+
+Ende k687.
