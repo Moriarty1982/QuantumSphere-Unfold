@@ -3,11 +3,16 @@
 Datum 05.12.2026. Vorab: `Vorab_H454.md` (Commit 9b02ba3c, vor der Rechnung, unverändert). Rechnung `k684_z5_h454.py` → `k684_out.txt` (importiert k475 und k683 ohne deren Ausgaben); exakte Gegenprobe
 `k684b_gegenprobe.wl` → `k684b_out.txt` (Wolfram, zwei zustandslose Programme A und B mit eigenem Aufbau wie k475b, je unter 60 s; Warnungen `Symbol::undefined2` nur lokale Namen, `Solve::svars` erwartet, Lösungsraum eindimensional).
 Python und Wolfram stimmen überein (Gerade, edge, a₀ der 12 Zuordnungen; dim 1; Mischungsreste 2/√3, 2, 4/√3). Nicht in Wolfram wiederholt: die Lagen a(φ) der sechs (t, ε) (nur Python, k683-Maschinerie; Wolfram prüft nur, dass die sechs Werte (a₀, edge) genau sechs der zwölf exakten Zuordnungen sind).
-Seed-Liste, Wiki und PR nicht angefasst.
 
 ## Urteilsvorschlag (Regel der Vorab-Notiz): trägt teilweise
 
 K1 erfüllt, K2 erfüllt (mit der Bahn aus H430), K3 nicht erfüllt. Z5 ist keine stetige Zahl, sondern eine diskrete Wahl; der Bestand ohne Z5 legt sie nicht fest.
+
+## Urteil: trägt teilweise
+
+Nach der Regel der Vorab-Notiz: K1 erfüllt (endlich viele zulässige a₀, je Zuordnung ein eindimensionaler Raum äquivarianter Kopplungen, keine stetige Mischung äquivariant), K2 erfüllt mit der Bahn aus H430 (ohne Bahn trifft a₀ = 30° auch (t, ε) = (1, −) = Z11; die Bahn ist Bestand und schließt ε = − aus), K3 nicht erfüllt (der Bestand lässt t ∈ ℤ₃ offen, wie H453).
+Z5 ist damit keine Zahl, sondern eine diskrete Wahl aus 3 Möglichkeiten (a₀ = 30°, 150°, 270°), von denen 1 im rückwärts bestimmten Datenfenster liegt (nur Verträglichkeit, kein Test). Weitgehend nicht blind: dass a₀ ein Vielfaches von 30° ist, stand aus H258 fest; neu sind die Zählung und der Mischungstest.
+Seed-Liste: **Zahl gleich (7 Zahlen, 0 Bits, 9 Setzungen).** Vorschlag an den Autor: Z5 von den Zahlen zu den Bits verschieben (6 Zahlen, 1 diskrete Wahl t ∈ ℤ₃, 9 Setzungen); Streichen ist nicht gedeckt. Die Streichungen von B1 und B2 hängen weiter an dieser Wahl (t = 0). Geändert wird die Liste erst nach der Entscheidung des Autors.
 
 ## Befunde (Zahlen)
 **A · Zulässige Lagen.** Konvention: a(x) = −a₀ − edge·x/2, edge = +1 (Z01-Typ, da/dx = −½), edge = −1 (Z11-Typ, da/dx = +½); x = φ = 2,26761°.
