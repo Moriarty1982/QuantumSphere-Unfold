@@ -1,0 +1,242 @@
+======================================================================================================================================================
+H467 (k697)  Folgt die Grundenergie mit Ueberlapp-Kopplung aus dem Bestand und waehlt sie die Register-Konfiguration?  Teile A-E gemaess Vorab_H467.md (ohne Urteil)
+======================================================================================================================================================
+Importzeit 13 s; (N)-Tripel 1344; kanonisch (e1,e2,e4); Baum dI = pi/12 = 15.0000 Grad; DR = 0.242011; DRp = 0.281588; phi = 0.0395773; Brannen 2/9 = 0.222222.
+
+======================================================================================================================================================
+E  Kontrollen (Reproduktion der Vorgaenger; stehen vorn, damit die Teile A-D darauf aufbauen)
+======================================================================================================================================================
+E1  W[G] (eps_R = +1, j = 0, s = +1, d0 = DR, dI = pi/12) = -0.02968 -1.49971i  (H462: -0,02968 -1,49971i); |W| = 1.500000; ov = +2.99941
+E2  H462: W[G] = -(i/2) Sum_m <R_m, I_m>: max Abweichung 2.2e-16 ueber 1614 Zeilen (H462: 2,2e-16 ueber 64512 Zeilen)
+E3  H440-Form H = -Gam (XI + IX) + J ZZ: Grundenergie numpy exakt, Qiskit SparsePauliOp, Formel -sqrt(J^2 + 4 Gam^2):
+      Gam =     1, J =  0.000000: numpy -2.00000000, Qiskit -2.00000000, Formel -2.00000000
+      Gam =     1, J =  0.500000: numpy -2.06155281, Qiskit -2.06155281, Formel -2.06155281
+      Gam =     1, J =  1.500000: numpy -2.50000000, Qiskit -2.50000000, Formel -2.50000000
+      Gam =     1, J =  2.000000: numpy -2.82842712, Qiskit -2.82842712, Formel -2.82842712
+      Gam =     1, J =  2.999413: numpy -3.60506254, Qiskit -3.60506254, Formel -3.60506254
+      Gam =     1, J =  3.000000: numpy -3.60555128, Qiskit -3.60555128, Formel -3.60555128
+      Gam =   0.1, J =  3.000000: numpy -3.00665928, Qiskit -3.00665928, Formel -3.00665928
+      Gam =    10, J =  3.000000: numpy -20.22374842, Qiskit -20.22374842, Formel -20.22374842
+    max Abweichung 3.6e-15
+E4  H466-Werte E0(|ov|), Gam = 1, Z01-Lesart (d0 = DR, dI = pi/12, s = +1, kanonisch):
+      (+,j=0): ov = +2.99941, E0(|ov|) = -3.60506   (H466: -3,60506 / -2,53100 / -2,46932 / -2,00000)
+      (+,j=1): ov = -1.55112, E0(|ov|) = -2.53100   (H466: -3,60506 / -2,53100 / -2,46932 / -2,00000)
+      (+,j=2): ov = -1.44830, E0(|ov|) = -2.46932   (H466: -3,60506 / -2,53100 / -2,46932 / -2,00000)
+      (-,j=0): ov = +0.00000, E0(|ov|) = -2.00000   (H466: -3,60506 / -2,53100 / -2,46932 / -2,00000)
+      (-,j=1): ov = +0.00000, E0(|ov|) = -2.00000   (H466: -3,60506 / -2,53100 / -2,46932 / -2,00000)
+      (-,j=2): ov = -0.00000, E0(|ov|) = -2.00000   (H466: -3,60506 / -2,53100 / -2,46932 / -2,00000)
+   [H466-Ergebnis-Urteil] notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/Ergebnis_H466.md:6  | ## Urteil: widerlegt (K1 streng nicht erfüllt, K3 nicht erfüllt)
+   [H466-j-aufgeloest] notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/Ergebnis_H466.md:8  | ffen benannter Befund: **j-aufgelöst sieht die Energie j** (H462 C1 sagte „die Energie sieht j nicht“ nur für
+   [H466-k696-F4] notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/k696_out.txt:216  | F4 |ov|: E0 = (+,j=0) -3.60506, (+,j=1) -2.53100, (+,j=2) -2.46932, (-,j=0) -2.00000, (-,j=1) -2.00000,
+
+======================================================================================================================================================
+A  Form: Ist ov = Kernanteil der Produktformel H290?  Gibt es ein Woerterbuch ohne Wahl von H440 J = 4 q1.q2 auf ov?
+======================================================================================================================================================
+A1  Strukturformel (H290 A1): (z1 + w1)(z2 + w2) = [z1 z2 - h(w1, w2)] + [...], h(w1, w2) = Sum conj(w1) w2.  Fuer Felder ohne Kern (z = 0): Kernanteil von R_m I_m = -h(R_m, I_m).
+   [H290-Produktformel] notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md:22  | (z₁ + w₁)(z₂ + w₂) = [z₁z₂ − h(w₁, w₂)] + [z̄₁w₂ + z₂w₁ + conj(w₁ × w₂)]
+   [H290-messbar] notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md:11  | - Messbar (im Kern ablesbar) sind nur geschlossene Phasensummen, keine einzelne Brannen-Phase.
+   [H290-A4-S3] notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md:29  | - A4 (H241): Die Phase e^{2πi/3} auf ℂ⁷ bei festem Kern und die Konjugation (w ↦ w̄, z ↦ z̄) sind Automorphism
+   [H462-C5-Kernanteil] notes/research/hilbert_shift_felder_2026_11_24/kopplung_w_h462/Ergebnis_H462.md:34  | - **C5 (neue Auswahl).** H290: (F/√2)³ = −1 genau bei Kern ±45° (⇔ K = ⅔), `gedankenexperiment_proben_2026_11_
+   [H462-Struktur-W] notes/research/hilbert_shift_felder_2026_11_24/kopplung_w_h462/Ergebnis_H462.md:13  | Zentraler Strukturbefund: **W[G] = −(i/2)·Σ_m ⟨R_m, I_m⟩** (Abweichung ≤ 2,2·10⁻¹⁶ über 64512 Zeilen, Wolfram
+   [H440-J=4q1q2] notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Ergebnis_H440.md:15  | de) Teil q eine Kopplung J = 4 q₁·q₂ zwischen den Sprungzuständen s₁, s₂ (wie zwei gekoppelte Spins).
+   [H440-E0] notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Ergebnis_H440.md:16  | prungamplitude Γ ist die Grundenergie −√(J² + 4Γ²), die Verschiebung −J²/(4Γ) + J⁴/(64Γ³) − … ist für jedes J
+   [H440-Modell] notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Vorab_H440.md:23  | Überlagerte Felder E = E₁ + E₂, B = B₁ + B₂, Paar i im Zustand s_i = ±1 mit E_i = p_i + s_i q_i, B_i = p_i − s
+   [H438-pq] notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Vorab_H440.md:9  | prung_austausch_h438/`): Zerlegung p = (E + B)/2 (J_B-gerade), q = (E − B)/2 (J_B-ungerade); u = 2(|p|² + |q|²
+
+A2  Identitaeten auf dem Gitter (Tripel jedes 4., eps_R = +-1, j = 0..2, s = +-1, d0 in {pi/12, DR, DRp, 2/9}, dI in {pi/12, DR, 2/9}); S_K = Sum_m Kern(R_m I_m) mit der Sedenionen-Multiplikation (k517):
+    48384 Zeilen, 3 s.  Max Abweichung je Relation:
+      ov + Re S_K              4.44e-16
+      W - (i/2) S_K            2.22e-16
+      S_K + Sum herm           4.44e-16
+      S_K + conj(Sum herm)     6.00e+00
+      Im W + ov/2              2.22e-16
+      Re W + Im(S_K)/2         0.00e+00
+    => ov = -Re S_K (Skalarteil des Kernanteils) und W = (i/2) S_K gelten exakt; Im W = -ov/2 und Re W = -Im(S_K)/2.  Die hermitesche Summe ist exakt S_K = -Sum_m herm(R_m, I_m) (die konjugierte Version scheitert: Zeile S_K + conj(Sum herm)).
+    Der Kernanteil ist komplex (z0 + z1 e8).  ov ist sein Skalarteil (Realteil, die 1-Komponente).  Kandidaten aus derselben komplexen Zahl S_K:
+      F4 |ov| = |Re S_K|;  F3 |Im W| = |Re S_K|/2 (gleiche Ordnung wie F4);  F2 |Re W| = |Im S_K|/2;  F1 |W| = |S_K|/2 (hermitesch, j-entartet).
+A3  Analytische Form (kanonisches Tripel; ov haengt nicht vom Tripel ab, siehe D1): ov(eps_R = +1, j, s) = 3 cos(2 pi j/3 - s d0 + dI),  ov(eps_R = -1) = 0.  Probe:
+      max Abweichung 2.4e-15 (alle e, j, s, d0, dI)
+      => das Minimum (sigma_rel = +1, j = 0) von E0(|ov|) ist die Aussage |cos(x)| > |cos(x +- 2 pi/3)| mit x = dI - s d0, also |x| < pi/6: Phasengleichheit der Re- und Im-Tripel (mod 2 pi/3).
+
+A4  Woerterbuch H440 -> Re/Im.  H440: W_int = 4 p1.p2 + 4 s1 s2 q1.q2 fuer die E/B-Felder zweier J_B-Paare (3-Vektoren); J = 4 q1.q2 mit q = (E - B)/2 (J_B-ungerade), s_i = Sprungzustand (Qubit, Sprung -Gam sigma_x).
+    Was ein Woerterbuch ohne Wahl liefern muesste (Modell-Bestand H440) und was in Re/Im vorliegt:
+      (i)   Objekt: H440 koppelt zwei Paare (M, T = J_B-Partner); Re und Im sind je drei Felder R_m, I_m auf Richtungen n_m (16-dim Sedenionen-Vektoren), kein E/B-Paar, kein s_i.
+      (ii)  q1.q2 ist das reelle Skalarprodukt der J_B-ungeraden Teile; ov ist das reelle Skalarprodukt Sum_m R_m.I_m (gleiche Bilinearform, euklidisch) -- Strukturgleichheit, kein Woerterbuch.
+      (iii) Zwei Bindungs-Lesarten mit gleichem Skalarprodukt: (K) kollektiv, ein Bond J = c*Sum_m R_m.I_m (H466); (P) pro Richtung m ein eigener Bond J_m = c R_m.I_m (R_m und I_m liegen auf derselben Richtung n_m, Kreuzterme R_a.I_b = 0 fuer a != b), E = Sum_m E0(J_m).
+      (iv)  Normierung: c = 1 oder c = 4 (J = 4 q1.q2 bei |R_m| = |I_m| = 1); Gam unbekannt (H440: gesetzt).
+      Probe Kreuzterme R_a.I_b (a != b), kanonisch: max 0.0e+00
+    Vergleich der Lesarten (K) und (P) fuer die sechs Elemente (Z01-Lesart, s = +1; Gam = 1; c = 1 und c = 4):
+      c = 1  (K) kollektiv: (+,j=0) -3.6051, (+,j=1) -2.5310, (+,j=2) -2.4693, (-,j=0) -2.0000, (-,j=1) -2.0000, (-,j=2) -2.0000  -> tiefstes ['(+,j=0)']
+      c = 1  (P) pro m   : (+,j=0) -6.7079, (+,j=1) -6.1973, (+,j=2) -6.1723, (-,j=0) -6.3592, (-,j=1) -6.3592, (-,j=2) -6.3592  -> tiefstes ['(+,j=0)']
+      c = 4  (K) kollektiv: (+,j=0) -12.1632, (+,j=1) -6.5188, (+,j=2) -6.1287, (-,j=0) -2.0000, (-,j=1) -2.0000, (-,j=2) -2.0000  -> tiefstes ['(+,j=0)']
+      c = 4  (P) pro m   : (+,j=0) -13.4143, (+,j=1) -8.6311, (+,j=2) -8.3403, (-,j=0) -10.1286, (-,j=1) -10.1286, (-,j=2) -10.1286  -> tiefstes ['(+,j=0)']
+      (P) bei sigma_rel = -1: ov_m = +0.9998, -0.5170, -0.4828 (Summe 0, aber einzeln nicht 0); E(P) fuer sigma_rel = -1 ist j-unabhaengig (die drei Werte laufen durch dieselbe Menge der Phasen mod 2 pi/3).
+      Die Zeile 'sigma_rel = -1 hat J = 0' (H462/H466) gilt nur fuer (K); in (P) ist E(sigma_rel = -1) = -6.3592 gegen -6.7079 fuer (+,0): gleiche Reihenfolge am Minimum, andere Lage der uebrigen Elemente.
+    => Ein Woerterbuch ohne Wahl gibt es nicht: Struktur (reelles Skalarprodukt) und Normierung stimmen, aber Objekt (Paar mit Sprungzustand s_i), Bond-Zahl (K/P), c und Gam sind frei.  Das Minimum (+,0) ueberlebt (K) und (P).
+
+A5  Kandidaten (hermitesch, Re W, Im W, |W|, ov) mit Fundstelle und Minimum  (Z01-Lesart, s = +1, kanonisch, Gam = 1):
+      F1 |W| (hermitesch, |S_K|/2)             [H462 C1 (Ergebnis_H462.md), H466 k696 A5]: Werte 1.5000, 1.5000, 1.5000, 0.0000, 0.0000, 0.0000 -> tiefstes ['(+,j=0)', '(+,j=1)', '(+,j=2)']
+      F2 |Re W|                                [H462 C1; H466 k696_out A5]: Werte 0.0297, 1.2839, 1.3136, 0.0000, 0.0000, 0.0000 -> tiefstes ['(+,j=2)']
+      F3 |Im W| (hermitesche Kopplung iG)      [H466 k696 A5 'Natuerliche hermitesche Kopplung']: Werte 1.4997, 0.7756, 0.7241, 0.0000, 0.0000, 0.0000 -> tiefstes ['(+,j=0)']
+      F4 |ov| (reell, bilinear)                [H462 C1 'F4'; H466 k696 A5]: Werte 2.9994, 1.5511, 1.4483, 0.0000, 0.0000, 0.0000 -> tiefstes ['(+,j=0)']
+      => F1 j-entartet (3 Elemente), F2 waehlt j = 2, F3 und F4 waehlen j = 0 (F3 = F4/2 exakt, keine zwei unabhaengigen Kandidaten).  Die Wahl 'F4/F3 statt F1/F2' ist die Wahl 'Realteil von S_K'.
+
+======================================================================================================================================================
+B  Zweig: Gibt es eine Regel, die (Re, Im) als Grundzustand liest?  Fundstellen (Datei:Zeile)
+======================================================================================================================================================
+   [B-Bilanz-Vakuum] notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:14  | **Vakuum.** Ein ruhendes, zirkulantes **Leptonvakuum W₀** mit den drei Diagonal-Eigenwerten
+   [B-Bilanz-EinFeld] notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:12  | Ladung die Untergruppe). Ein Feld, N = 1.
+   [B-Bilanz-Eingabe] notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:54  | - **Das Vakuum** (K = ⅔, δ = 2/9, die drei l) ist eine Eingabe aus den Leptonen, keine Lösung der Quark-Dynami
+   [B-Bilanz-Lesart] notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:67  | Autor wählte die Lesart „ein Vakuum, Sektoren schwingen".
+   [B-Bilanz-Potential] notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:19  | **Potential.** F₄-invariant, ein Polynom in den Jordan-Invarianten (Tr, e₂ = Σl_il_j, e₃ = det). Grad bis **mi
+   [B-H324-stabil] notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:42  | kein Wachstum. HS(0) kippt nicht von selbst. Im üblichen Sinn ist das also **keine spontane Symmetriebrechun
+   [B-H324-A2] notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:68  | = A²ω²(1 + ε²)/2 gerade, Minimum bei ε = 0; allgemeines V: d²E/dv² = 1 | K2 | keine Instabilität |
+   [B-H440-Grundzustand] notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Ergebnis_H440.md:16  | 2. **Binden sie?** Ja. Mit Sprungamplitude Γ ist die Grundenergie −√(J² + 4Γ²), die Verschiebung −J²/(4Γ) + J⁴
+   [B-H465-P1-S6] notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:24  | - **P1 Zeitrichtung S6:** `Seed_Liste.md:40` (S6), H404 Ergebnis :14,19,32; H325 :66,71; H410 :19,22; H411 :18
+   [B-H465-P4] notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:27  | - **P4 Grundzustand/Anregung:** zwei Lesarten nebeneinander. (a) Leptonen = Vakuum W₀: `Bilanz_Feldgleichung_2
+   [B-H465-K3] notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:16  | - **K3 nicht erfüllt.** Keine Regel macht die Energie zur Auswahlregel zwischen σ_rel = ±1 (Teil C): σ_rel ist
+   [B-H465-S-a] notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:34  | - **S-a:** σ_rel = −1 tiefer (Spinmittel > 0) robust für alle Massen, Rahmen, Hände. **S-b:** kein festes Spin
+   [B-H443-Zweig] notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/Ergebnis_H443.md:10  | dung zweiter Ordnung ist im Sektor positiver Energie **abstoßend**. Anziehend ist sie nur im Zweig negativer E
+   [B-Seed-S6] notes/research/Seed_Liste.md:40  | | S6 | c ≠ 0, und die Zeitentwicklung ist der Fluss von c·G; positive Frequenz bezüglich dieser Zeit (Spektral
+   [B-H183-Vakua] notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:66  | n- und Quarkzustand sind nie zugleich Vakua eines Grad-4-Potentials (konvexes Programm, Grund: Vorzeichen b₂).
+
+B1  Gegenprobe zur Lesart 'Zweig ++ (H443/H464/H465)': dasselbe Objekt (Re, Im) unter der Zwei-Teilchen-Energie dA(M, x), x = J je Form: tiefstes Element je M (Z01-Lesart, s = +1):
+      F1 |W|: M = 0.1: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 1.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 2.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 10.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']
+      F3 |ImW|: M = 0.1: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 1.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 2.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 10.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']
+      F4 |ov|: M = 0.1: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 1.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 2.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']; M = 10.0: ['(-,j=0)', '(-,j=1)', '(-,j=2)']
+    => dieselbe Kopplung ov gibt im Zweig ++ sigma_rel = -1 als Minimum (J = 0), im Grundzustandszweig (H440) sigma_rel = +1.  Welcher Zweig fuer (Re, Im) gilt, sagt keine Regel mit Bezug auf (Re, Im) (H465 P4: Leptonen = Vakuum und HS(0) liefern keinen Zweig ++; S6 gibt nur Ein-Teilchen-Raum E+).
+
+======================================================================================================================================================
+C  Auswahl: Gibt es einen Prozess (gemeinsamer Hamiltonoperator) zwischen den sechs S3-Elementen?
+======================================================================================================================================================
+   [C-H416-Urteil] notes/research/hilbert_shift_felder_2026_11_24/selbststabilisierung_h416/Ergebnis_H416.md:8  | **Urteil: widerlegt.**
+   [C-H286-Relaxation] notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md:44  | - (c) Relaxation (blind): Modell ψ′ = (m j + (K/2) i − ν) ψ, m′ = γ(m₀ − m) − ε ψᵀjψ. Die Störung wächst, sola
+   [C-H286-gesetzt] notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md:81  | - **Gesetzt:** ψ′ = u ψ als Strömung; Volumentreue; Haftung bzw. Zähigkeit; die Form des Relaxationsmodells mi
+   [C-H286-Zaehigkeit] notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md:34  | ale Flüssigkeit gleitet. Zähigkeit an
+   [C-H465-C] notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:36  | **C Auswahl/Dynamik.** |W[G]| unter dem Fluss der Re-Phase (τ in 8 Werten, 1344 Tripel): 1,500000 konstant bei
+   [C-H454-Bahn] notes/research/hilbert_shift_felder_2026_11_24/z5_zuordnung_h454/Ergebnis_H454.md:24  | **C · Bahn und Datenfenster.** Bahn K_k = τᵏK₀ (H430, hier für alle sechs neu gerechnet): ε = +1 Rest 3·10⁻¹⁶
+   [C-H455] notes/research/hilbert_shift_felder_2026_11_24/t_null_sektor_transport_h455/Ergebnis_H455.md:7  | ## Urteilsvorschlag (Regel der Vorab-Notiz): widerlegt
+
+C1  Kontrolle rot: rot(0.7) u(0.3, q) = u(1.0, q): Abweichung 1.1e-16.  Fluss exp(t G) auf den Richtungen = rot(-t/2) (k696 A6).
+    (a) gemeinsamer Fluss auf Re und Im (Bestand: ein G, S6): ov(t) in [2.999413, 2.999413] (konstant 2.999413); relatives Element erhalten, j und sigma_rel aendern sich nicht.
+    (b) relativer Fluss (nur Im fliesst, Re ruht; im Bestand nicht vorgesehen: ein c fuer beide, S6): ov(t) in [-3.0000, +3.0000], 4 Vorzeichenwechsel auf t in [0, 8 pi];
+        E0(|ov(t)|) in [-3.6055, -2.0000]: durchlaeuft die Elemente j = 0, 1, 2 (und die Gegenphasen) periodisch, ohne Dissipation (H416) wird kein Minimum angelaufen; die Kopplung wird zeitabhaengig, es gibt keinen stationaeren Grundzustand.
+    (c) Re-only Phasendrehung psi = rot(2 pi/3) (j -> j + 1) ist keine Symmetrie der Kopplung (H466 A1: nur gemeinsam); sie bildet H(j) auf H(j+1) mit anderem J ab:
+        j = 0: ov = +2.99941 -> nach psi_Re: ov = -1.55112 (= ov von j + 1: -1.55112); E0 -3.60506 -> -2.53100
+        j = 1: ov = -1.55112 -> nach psi_Re: ov = -1.44830 (= ov von j + 1: -1.44830); E0 -2.53100 -> -2.46932
+        j = 2: ov = -1.44830 -> nach psi_Re: ov = +2.99941 (= ov von j + 1: +2.99941); E0 -2.46932 -> -3.60506
+        => zwei verschiedene Hamiltonoperatoren (verschiedenes J), nicht unitaer aequivalent (Spektrum {+-J, +-sqrt(J^2 + 4 Gam^2)} haengt an J).
+    (d) Kontinuierliche Relativphase chi (Re -> rot(chi) Re), gradientenartige Relaxation von E0(|ov(chi)|) -- nur als Gedankenversuch, im Bestand keine Dissipation (H416, H286: Zaehigkeit steht nicht im Bestand):
+        Start j = 0 (chi =    0.06 Grad): Endpunkt chi =   -1.134 Grad (mod 180: 178.866), ov = +3.00000, E0 = -3.60555
+        Start j = 1 (chi =  120.06 Grad): Endpunkt chi =  178.866 Grad (mod 180: 178.866), ov = -3.00000, E0 = -3.60555
+        Start j = 2 (chi =  240.06 Grad): Endpunkt chi =  178.866 Grad (mod 180: 178.866), ov = -3.00000, E0 = -3.60555
+        Minimum der Familie: chi* = dRe - dI (mod pi) = -1.1338 Grad (mod 180); die Z3-Punkte 120 Grad j liegen nur bei j = 0 in dessen Naehe (Abstand 1.134 Grad).
+        => Relaxation (falls vorhanden) wuerde alle drei j auf denselben Energiewert E0 = -3,6055 (|ov| = 3 cos(dI - dRe) = 2,9994) bringen und die Z3-Punkte verlassen; sie waehlt NICHT zwischen den S3-Elementen, sie hebt die Unterscheidung auf.
+    (e) Pruefgleichung (b) ueber die Sektorgrenze loest nur am Baumpunkt d0 = dI = pi/12 und bei chi = 60 Grad n (H466 A2 b); an der Z01-Lesart fuer keines der sechs Elemente (siehe D3).
+
+======================================================================================================================================================
+D  Robustheit des Minimums (sigma_rel = +1, j = 0): alle (N)-Tripel, Winkel, Gam, mit/ohne Pruefgleichung, Lage zur gespiegelten Loesung
+======================================================================================================================================================
+D1  Tripel-Unabhaengigkeit: ov, Re W, Im W fuer alle 1344 Tripel (Z01-Lesart, s = +1) gegen kanonisch:
+    max |ov - ov_kan| = 0.0e+00; max |Im W - Im W_kan| = 0.0e+00; max |Re W - Re W_kan| = 0.0e+00; Zeilen mit Re W = 0 (sigma_rel = +1): {(1, 0): 0, (1, 1): 0, (1, 2): 0, (-1, 0): 0, (-1, 1): 0, (-1, 2): 0}
+D2  Gitter (Winkel x Zeitvorzeichen x Gam): tiefstes Element von E0(J) je Form.  Eindeutig = (+,0) einziges Element innerhalb 1e-9.  Zaehlung ueber (d0, dI) mit 4 x 3 Werten, je Tripel-Gruppe (kanonisch + jedes 9.):
+    s = +1, F1 |W|: 1800 Zeilen, (+,0) eindeutig tiefstes in 0, Teil einer Entartung in 1800, anderes Element in 0 
+    s = +1, F2 |ReW|: 1800 Zeilen, (+,0) eindeutig tiefstes in 0, Teil einer Entartung in 0, anderes Element in 1800 {('(+,j=1)', '(+,j=2)'): 450, ('(+,j=1)',): 900, ('(+,j=2)',): 450}
+    s = +1, F3 |ImW|: 1800 Zeilen, (+,0) eindeutig tiefstes in 1800, Teil einer Entartung in 0, anderes Element in 0 
+    s = +1, F4 |ov|: 1800 Zeilen, (+,0) eindeutig tiefstes in 1800, Teil einer Entartung in 0, anderes Element in 0 
+    s = -1, F1 |W|: 1800 Zeilen, (+,0) eindeutig tiefstes in 0, Teil einer Entartung in 1800, anderes Element in 0 
+    s = -1, F2 |ReW|: 1800 Zeilen, (+,0) eindeutig tiefstes in 0, Teil einer Entartung in 0, anderes Element in 1800 {('(+,j=2)',): 1800}
+    s = -1, F3 |ImW|: 1800 Zeilen, (+,0) eindeutig tiefstes in 1350, Teil einer Entartung in 300, anderes Element in 150 {('(+,j=1)',): 150}
+    s = -1, F4 |ov|: 1800 Zeilen, (+,0) eindeutig tiefstes in 1350, Teil einer Entartung in 300, anderes Element in 150 {('(+,j=1)',): 150}
+    Aufschluesselung fuer F4 |ov| nach (d0, dI) (kanonisch, tiefstes Element; Luecke zum Zweiten E2 - E1 bei Gam = 1):
+      s = +1, d0 = pi/12            , dI = pi/12 : x = dI - s d0 =   +0.000 Grad; tiefstes ['(+,j=0)'], Luecke +1.10555
+      s = +1, d0 = pi/12            , dI = DR    : x = dI - s d0 =   -1.134 Grad; tiefstes ['(+,j=0)'], Luecke +1.07406
+      s = +1, d0 = pi/12            , dI = 2/9   : x = dI - s d0 =   -2.268 Grad; tiefstes ['(+,j=0)'], Luecke +1.04133
+      s = +1, d0 = DR=(pi/6-phi)/2  , dI = pi/12 : x = dI - s d0 =   +1.134 Grad; tiefstes ['(+,j=0)'], Luecke +1.07406
+      s = +1, d0 = DR=(pi/6-phi)/2  , dI = DR    : x = dI - s d0 =   +0.000 Grad; tiefstes ['(+,j=0)'], Luecke +1.10555
+      s = +1, d0 = DR=(pi/6-phi)/2  , dI = 2/9   : x = dI - s d0 =   -1.134 Grad; tiefstes ['(+,j=0)'], Luecke +1.07406
+      s = +1, d0 = DRp=(pi/6+phi)/2 , dI = pi/12 : x = dI - s d0 =   -1.134 Grad; tiefstes ['(+,j=0)'], Luecke +1.07406
+      s = +1, d0 = DRp=(pi/6+phi)/2 , dI = DR    : x = dI - s d0 =   -2.268 Grad; tiefstes ['(+,j=0)'], Luecke +1.04133
+      s = +1, d0 = DRp=(pi/6+phi)/2 , dI = 2/9   : x = dI - s d0 =   -3.401 Grad; tiefstes ['(+,j=0)'], Luecke +1.00742
+      s = +1, d0 = 2/9              , dI = pi/12 : x = dI - s d0 =   +2.268 Grad; tiefstes ['(+,j=0)'], Luecke +1.04133
+      s = +1, d0 = 2/9              , dI = DR    : x = dI - s d0 =   +1.134 Grad; tiefstes ['(+,j=0)'], Luecke +1.07406
+      s = +1, d0 = 2/9              , dI = 2/9   : x = dI - s d0 =   +0.000 Grad; tiefstes ['(+,j=0)'], Luecke +1.10555
+      s = -1, d0 = pi/12            , dI = pi/12 : x = dI - s d0 =  +30.000 Grad; tiefstes ['(+,j=0)', '(+,j=1)'], Luecke +0.00000
+      s = -1, d0 = pi/12            , dI = DR    : x = dI - s d0 =  +28.866 Grad; tiefstes ['(+,j=0)'], Luecke +0.04703
+      s = -1, d0 = pi/12            , dI = 2/9   : x = dI - s d0 =  +27.732 Grad; tiefstes ['(+,j=0)'], Luecke +0.09403
+      s = -1, d0 = DR=(pi/6-phi)/2  , dI = pi/12 : x = dI - s d0 =  +28.866 Grad; tiefstes ['(+,j=0)'], Luecke +0.04703
+      s = -1, d0 = DR=(pi/6-phi)/2  , dI = DR    : x = dI - s d0 =  +27.732 Grad; tiefstes ['(+,j=0)'], Luecke +0.09403
+      s = -1, d0 = DR=(pi/6-phi)/2  , dI = 2/9   : x = dI - s d0 =  +26.599 Grad; tiefstes ['(+,j=0)'], Luecke +0.14093
+      s = -1, d0 = DRp=(pi/6+phi)/2 , dI = pi/12 : x = dI - s d0 =  +31.134 Grad; tiefstes ['(+,j=1)'], Luecke +0.04703
+      s = -1, d0 = DRp=(pi/6+phi)/2 , dI = DR    : x = dI - s d0 =  +30.000 Grad; tiefstes ['(+,j=0)', '(+,j=1)'], Luecke +0.00000
+      s = -1, d0 = DRp=(pi/6+phi)/2 , dI = 2/9   : x = dI - s d0 =  +28.866 Grad; tiefstes ['(+,j=0)'], Luecke +0.04703
+      s = -1, d0 = 2/9              , dI = pi/12 : x = dI - s d0 =  +27.732 Grad; tiefstes ['(+,j=0)'], Luecke +0.09403
+      s = -1, d0 = 2/9              , dI = DR    : x = dI - s d0 =  +26.599 Grad; tiefstes ['(+,j=0)'], Luecke +0.14093
+      s = -1, d0 = 2/9              , dI = 2/9   : x = dI - s d0 =  +25.465 Grad; tiefstes ['(+,j=0)'], Luecke +0.18770
+    Kriterium (analytisch, A3): (+,0) ist eindeutig tiefstes genau dann, wenn |dI - s d0| < pi/6 = 30 Grad (bei = 30 Grad Entartung mit (+,1) oder (+,2)).
+
+D2b Gam-Abhaengigkeit (Z01-Lesart, s = +1, kanonisch, F4): tiefstes Element, Luecke E(zweites) - E(erstes), Luecke zur gespiegelten Loesung (-,j) und relative Luecke / Gam:
+      Gam =    0.001: tiefstes ['(+,j=0)'], Luecke zum zweiten 1.448297e+00 (=1.448e+03 Gam), Luecke zu (-,j) 2.997413e+00 (=2.997e+03 Gam)  [Regime: Gam << |ov|]
+      Gam =      0.1: tiefstes ['(+,j=0)'], Luecke zum zweiten 1.442117e+00 (=1.442e+01 Gam), Luecke zu (-,j) 2.806073e+00 (=2.806e+01 Gam)  [Regime: Gam << |ov|]
+      Gam =        1: tiefstes ['(+,j=0)'], Luecke zum zweiten 1.074063e+00 (=1.074e+00 Gam), Luecke zu (-,j) 1.605063e+00 (=1.605e+00 Gam)  [Regime: Gam ~ |ov|]
+      Gam =       10: tiefstes ['(+,j=0)'], Luecke zum zweiten 1.636025e-01 (=1.636e-02 Gam), Luecke zu (-,j) 2.236613e-01 (=2.237e-02 Gam)  [Regime: Gam ~ |ov|]
+      Gam =     1000: tiefstes ['(+,j=0)'], Luecke zum zweiten 1.647628e-03 (=1.648e-06 Gam), Luecke zu (-,j) 2.249118e-03 (=2.249e-06 Gam)  [Regime: Gam >> |ov|]
+    => Reihenfolge unabhaengig von Gam > 0 (E0 monoton in J), die Luecke relativ zu Gam faellt aber absolut wie (J^2 - J'^2)/(4 Gam), relativ zu Gam wie (J^2 - J'^2)/(4 Gam^2), fuer Gam >> J (Wolfram D: Series): bei Gam >> |ov| ist die Auswahl vorhanden, aber winzig.
+
+D3  Mit und ohne Pruefgleichung im Re-Sektor.
+    (a) Pruefgleichung im Sektor (H293: [Y_e, Y_f] = lambda sigma_P (2G) Y_g, Y = Kommutatorstroeme der Re-Felder), loesende sigma_P je (eps_R, j, s) fuer d0 in {pi/12, DR}, kanonisch:
+        d0 = pi/12 : 12 von 12 Faellen loesen; sigma_P je (e, j, s): (1, 0, 1):[1]; (1, 0, -1):[-1]; (1, 1, 1):[1]; (1, 1, -1):[-1]; (1, 2, 1):[1]; (1, 2, -1):[-1]; (-1, 0, 1):[1]; (-1, 0, -1):[-1]; (-1, 1, 1):[1]; (-1, 1, -1):[-1]; (-1, 2, 1):[1]; (-1, 2, -1):[-1]
+        d0 = DR    : 0 von 12 Faellen loesen; sigma_P je (e, j, s): (1, 0, 1):[]; (1, 0, -1):[]; (1, 1, 1):[]; (1, 1, -1):[]; (1, 2, 1):[]; (1, 2, -1):[]; (-1, 0, 1):[]; (-1, 0, -1):[]; (-1, 1, 1):[]; (-1, 1, -1):[]; (-1, 2, 1):[]; (-1, 2, -1):[]
+    Scan d0 (Re-Winkel) fuer (a): Anzahl loesender Faelle von 12 (kanonisch):
+        d0 = 0*pi/12: 0; d0 = 1*pi/12: 12; d0 = 2*pi/12: 0; d0 = 3*pi/12: 12; d0 = 4*pi/12: 0; d0 = 5*pi/12: 12; d0 = 6*pi/12: 0; d0 = 2/9: 0; d0 = DRp: 0
+        => (a) am Baumwinkel pi/12: alle zwoelf Elemente loesen (nur s legt sigma_P fest), keine Einschraenkung; bei der Z01-Lesart d0 = DR (und 2/9, DRp) loest keines (der Versatz phi bricht die Gleichung, H455 T_b): die Pruefgleichung im Re-Sektor waehlt weder (+,0) noch schliesst sie etwas aus, und an Z01 ist sie nicht erfuellt.
+    (b) erweiterte Pruefgleichung ueber die Sektorgrenze (Y = cross(R_a, I_b); neue Regel nach H466 A2), loesende (eps_R, j, s):
+        Baum d0 = dI = pi/12: loesen [(1, 0, 1), (1, 1, 1), (1, 2, 1)]; tiefstes unter den (s = +1)-Zugelassenen: ['(+,j=0)']
+        Z01 d0 = DR, dI = pi/12: loesen []; tiefstes unter den (s = +1)-Zugelassenen: keines zugelassen
+        Brannen d0 = dI = 2/9: loesen []; tiefstes unter den (s = +1)-Zugelassenen: keines zugelassen
+    => (b) gilt nur am Baumpunkt (laesst dort (+,0), (+,1), (+,2) mit s = +1 zu); an der Z01-Lesart loest es fuer keines der Elemente: die Pruefgleichung (b) kann das Minimum an Z01 nicht einschraenken oder bestaetigen.
+    Bahn H430/H454/H459: schliesst eps = -1 (g^-1) aus (nur Reihenfolge g besteht), j nicht; unter Zulassung nur sigma_rel = +1 bleibt die Wahl j aus drei, tiefstes (+,0) (E0-Ordnung wie D2).
+
+D4  Lage zur gespiegelten Loesung (eps = -1, exakter Partner H462: sigma_rel = -1, j = 2, sin delta_CP = +0,97989 gegen -0,97989 im Basiszweig):
+    ov(-,j) = [0.0, 0.0, -0.0]; E0(-,j) = -2 Gam; E0(+,0) = -3.60506  (Gam = 1): Luecke +1.60506  [F1 |W|: +0.50000]
+    Zeilen mit ov(eps_R = -1) != 0 (Rest > 1e-12): 0 von 10800 -> ov = 0 fuer die gespiegelte Seite gilt fuer alle Tripel, d0, dI, j, s.
+    Zweig ++ (H443/H465), dieselbe Kopplung F4 x = |ov|, Z01-Lesart: Energie-Differenz (-,j) minus (+,0) fuer M in {0.1, 1, 10}: M = 0.1: -4.4005, M = 1.0: -3.6347, M = 10.0: -1.1932  (negativ: gespiegelte Seite tiefer)
+    => Grundzustandszweig: Spiegel hoeher (Luecke 1,6055 Gam), Zweig ++: Spiegel tiefer; Vorzeichen der Luecke haengt am Zweig, nicht an der Kopplungsform (H465, H462 C1).
+
+Laufzeit 19 s.
+
+FUNDSTELLEN (geprueft):
+  H466-Ergebnis-Urteil     notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/Ergebnis_H466.md:6
+  H466-j-aufgeloest        notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/Ergebnis_H466.md:8
+  H466-k696-F4             notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/k696_out.txt:216
+  H290-Produktformel       notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md:22
+  H290-messbar             notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md:11
+  H290-A4-S3               notes/research/hilbert_shift_felder_2026_11_24/komplexe_sprache_h290/Ergebnis_H290_Komplexe_Sprache.md:29
+  H462-C5-Kernanteil       notes/research/hilbert_shift_felder_2026_11_24/kopplung_w_h462/Ergebnis_H462.md:34
+  H462-Struktur-W          notes/research/hilbert_shift_felder_2026_11_24/kopplung_w_h462/Ergebnis_H462.md:13
+  H440-J=4q1q2             notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Ergebnis_H440.md:15
+  H440-E0                  notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Ergebnis_H440.md:16
+  H440-Modell              notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Vorab_H440.md:23
+  H438-pq                  notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Vorab_H440.md:9
+  B-Bilanz-Vakuum          notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:14
+  B-Bilanz-EinFeld         notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:12
+  B-Bilanz-Eingabe         notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:54
+  B-Bilanz-Lesart          notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:67
+  B-Bilanz-Potential       notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:19
+  B-H324-stabil            notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:42
+  B-H324-A2                notes/research/hilbert_shift_felder_2026_11_24/stoss_entscheidung_h324/Ergebnis_H324_Stoss_Entscheidung.md:68
+  B-H440-Grundzustand      notes/research/hilbert_shift_felder_2026_11_24/schwankung_zweite_ordnung_h440/Ergebnis_H440.md:16
+  B-H465-P1-S6             notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:24
+  B-H465-P4                notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:27
+  B-H465-K3                notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:16
+  B-H465-S-a               notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:34
+  B-H443-Zweig             notes/research/hilbert_shift_felder_2026_11_24/chiralitaetssprung_h443/Ergebnis_H443.md:10
+  B-Seed-S6                notes/research/Seed_Liste.md:40
+  B-H183-Vakua             notes/research/hilbert_shift_felder_2026_11_24/Bilanz_Feldgleichung_2026_11_27.md:66
+  C-H416-Urteil            notes/research/hilbert_shift_felder_2026_11_24/selbststabilisierung_h416/Ergebnis_H416.md:8
+  C-H286-Relaxation        notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md:44
+  C-H286-gesetzt           notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md:81
+  C-H286-Zaehigkeit        notes/research/hilbert_shift_felder_2026_11_24/stroemungslehre_h286/Ergebnis_H286_Stroemungslehre.md:34
+  C-H465-C                 notes/research/hilbert_shift_felder_2026_11_24/positive_energie_h465/Ergebnis_H465.md:36
+  C-H454-Bahn              notes/research/hilbert_shift_felder_2026_11_24/z5_zuordnung_h454/Ergebnis_H454.md:24
+  C-H455                   notes/research/hilbert_shift_felder_2026_11_24/t_null_sektor_transport_h455/Ergebnis_H455.md:7
