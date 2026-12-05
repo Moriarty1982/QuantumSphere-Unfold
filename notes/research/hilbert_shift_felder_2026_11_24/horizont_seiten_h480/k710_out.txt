@@ -1,0 +1,347 @@
+==============================================================================================================
+H480 (k710)  Horizont-Seiten: Innen/Aussen, Inversion, einseitige Zaehlungen, Algebra-Inversion
+==============================================================================================================
+m_W-Fenster beta in [0.549074, 0.549784]; Mitte 0.549429
+
+==============================================================================================================
+K1: Inversion mit Gewichtsfaktor r^(-s) gegen Flaeche (sympy exakt)
+==============================================================================================================
+  Paar vom Gewicht w: a1 = k + w, a2 = -k + w - 2
+  Inversion f -> r^(-s) f(x/r^2), r^a -> r^(-s) r^(-a): a -> -a - s
+  Bild: -k - s - w und k - s - w + 2
+  Innerer Exponent des Bildes k - s - w + 2 = k + w'  =>  w' = -s - w + 2
+  Kontrolle aeusserer Exponent: -k - s - w = -(k + 2 - w'): Rest 0
+  Flaeche^2 vorher  = k**2 + 2*k - w**2 + 2*w  (Versatz (1-w)^2)
+  Flaeche^2 nachher = k**2 + 2*k - s**2 - 2*s*w + 2*s - w**2 + 2*w  (Versatz (1-w')^2 = s**2 + 2*s*w - 2*s + w**2 - 2*w + 1)
+  Differenz der Versaetze (1-w')^2 - (1-w)^2 = s**2 + 2*s*w - 2*s
+  Allgemein:
+   Casimir (Versatz 1: w in {0,2}) -> glatt (Versatz 0: w' = 1): s = 1 - w, also w=0: s = 1, w=2: s = -1  (s = +-1)
+   Loese (1-w')^2 = 0 nach s bei Casimir-w: [[1], [-1]]
+   Umgekehrt glatt (w=1) -> Casimir: (1-w')^2 = s^2 = 1: s in [-1, 1]
+   Fixpunkt-Bedingung w' = w: s = [2 - 2*w] (Flaeche fest bei s = 2(1-w)); Flaechenfestigkeit |1-w'| = |1-w|: s in [0, 2 - 2*w]
+
+  Tabelle: s | w | w' | (1-w)^2 -> (1-w')^2 | Casimir->glatt?
+   s= 0 | w=  0 | w'=   2 |     1 ->     1 | nein
+   s= 0 | w=  1 | w'=   1 |     0 ->     0 | nein
+   s= 0 | w=3/2 | w'= 1/2 |   1/4 ->   1/4 | nein
+   s= 0 | w=  2 | w'=   0 |     1 ->     1 | nein
+   s= 2 | w=  0 | w'=   0 |     1 ->     1 | nein
+   s= 2 | w=  1 | w'=  -1 |     0 ->     4 | nein
+   s= 2 | w=3/2 | w'=-3/2 |   1/4 ->  25/4 | nein
+   s= 2 | w=  2 | w'=  -2 |     1 ->     9 | nein
+   s= 3 | w=  0 | w'=  -1 |     1 ->     4 | nein
+   s= 3 | w=  1 | w'=  -2 |     0 ->     9 | nein
+   s= 3 | w=3/2 | w'=-5/2 |   1/4 ->  49/4 | nein
+   s= 3 | w=  2 | w'=  -3 |     1 ->    16 | nein
+   s= 1 | w=  0 | w'=   1 |     1 ->     0 | JA
+   s= 1 | w=  1 | w'=   0 |     0 ->     1 | nein
+   s= 1 | w=3/2 | w'=-1/2 |   1/4 ->   9/4 | nein
+   s= 1 | w=  2 | w'=  -1 |     1 ->     4 | nein
+   s=-1 | w=  0 | w'=   3 |     1 ->     4 | nein
+   s=-1 | w=  1 | w'=   2 |     0 ->     1 | nein
+   s=-1 | w=3/2 | w'= 3/2 |   1/4 ->   1/4 | nein
+   s=-1 | w=  2 | w'=   1 |     1 ->     0 | JA
+  Hinweis: Positivitaet des inneren Exponenten k+w' = k + 2 - w - s verlangt k > s + w - 2 (bei s=3, w=0 erst k > 1).
+  K1 formal (Casimir->glatt mit s in {0,2,3} und Gewicht w in {0,2}): Treffer = keine -> nicht erfuellt
+
+==============================================================================================================
+K2a: 49er-Gitter (f_M, f_T)
+==============================================================================================================
+  f_T(1): L0=1.0000000, L1/2=1.5000000, L1=2.0000000, L3/2=2.5000000, L2=3.0000000, G0=1.7320508, G3/2=1.9364917
+  f_M    f_T    |            x      gamma_L                       beta | Fenster
+  L0     L0     |  0.333333333    1.5849625                  0.4757041 | nein
+  L0     L1/2   |  0.192450090    2.3774438                  0.6386205 | nein
+  L0     L1     |  0.111111111    3.1699250                  0.7213703 | nein
+  L0     L3/2   |  0.064150030    3.9624063                  0.7726382 | nein
+  L0     L2     |  0.037037037    4.7548875                  0.8077557 | nein
+  L0     G0     |  0.149142612    2.7452356                  0.6826333 | nein
+  L0     G3/2   |  0.119140293    3.0692667                  0.7130995 | nein
+  L1/2   L0     |  0.432040800    1.2107605                  0.3087620 | nein
+  L1/2   L1/2   |  0.283979600    1.8161408                  0.5383384 | nein
+  L1/2   L1     |  0.186659253    2.4215211                  0.6445655 | nein
+  L1/2   L3/2   |  0.122690774    3.0269013                  0.7094647 | nein
+  L1/2   L2     |  0.080644413    3.6322816                  0.7538218 | nein
+  L1/2   G0     |  0.233727799    2.0970988                  0.5951759 | nein
+  L1/2   G3/2   |  0.196877795    2.3446277                  0.6340553 | nein
+  L1     L0     |  0.500000000    1.0000000                  0.0000000 | nein
+  L1     L1/2   |  0.353553391    1.5000000                  0.4472136 | nein
+  L1     L1     |  0.250000000    2.0000000                  0.5773503 | nein
+  L1     L3/2   |  0.176776695    2.5000000                  0.6546537 | nein
+  L1     L2     |  0.125000000    3.0000000                  0.7071068 | nein
+  L1     G0     |  0.301023744    1.7320508                  0.5176381 | nein
+  L1     G3/2   |  0.261250975    1.9364917                  0.5647257 | nein
+  L3/2   L0     |  0.550434113    0.8613582 n/a (gamma_L<1, kein beta) | nein
+  L3/2   L1/2   |  0.408373933    1.2920373                  0.3569508 | nein
+  L3/2   L1     |  0.302977713    1.7227164                  0.5152082 | nein
+  L3/2   L3/2   |  0.224782943    2.1533955                  0.6047835 | nein
+  L3/2   L2     |  0.166769269    2.5840746                  0.6648127 | nein
+  L3/2   G0     |  0.355540008    1.4919162                  0.4443026 | nein
+  L3/2   G3/2   |  0.314686457    1.6680130                  0.5003783 | nein
+  L2     L0     |  0.589754512    0.7618135 n/a (gamma_L<1, kein beta) | nein
+  L2     L1/2   |  0.452904785    1.1427203                  0.2580834 | nein
+  L2     L1     |  0.347810385    1.5236271                  0.4555106 | nein
+  L2     L3/2   |  0.267102640    1.9045339                  0.5580514 | nein
+  L2     L2     |  0.205122744    2.2854406                  0.6255027 | nein
+  L2     G0     |  0.400673844    1.3194998                  0.3711403 | nein
+  L2     G3/2   |  0.359672165    1.4752456                  0.4381773 | nein
+  G0     L0     |  0.474149884    1.0765849                  0.1920422 | nein
+  G0     L1/2   |  0.326492698    1.6148774                  0.4849183 | nein
+  G0     L1     |  0.224818113    2.1531698                  0.6047459 | nein
+  G0     L3/2   |  0.154806475    2.6914623                  0.6769116 | nein
+  G0     L2     |  0.106597482    3.2297547                  0.7260574 | nein
+  G0     G0     |  0.274580340    1.8646998                  0.5494056 | ja
+  G0     G3/2   |  0.235729184    2.0847977                  0.5930087 | nein
+  G3/2   L0     |  0.494231678    1.0167406                  0.0911089 | nein
+  G3/2   L1/2   |  0.347452841    1.5251109                  0.4560215 | nein
+  G3/2   L1     |  0.244264951    2.0334812                  0.5836878 | nein
+  G3/2   L3/2   |  0.171722200    2.5418515                  0.6597906 | nein
+  G3/2   L2     |  0.120723477    3.0502218                  0.7114773 | nein
+  G3/2   G0     |  0.295034097    1.7610464                  0.5250114 | nein
+  G3/2   G3/2   |  0.255446004    1.9689097                  0.5712723 | nein
+  Anzahl Paare im Fenster: 1 von 49; Paare: [('G0', 'G0')]
+  Anzahl Paare mit gamma_L < 1 (kein beta): 2
+  die 5 Paare mit beta am naechsten der Fenstermitte (nur Bericht): G0/G0: 0.5494056; L2/L3/2: 0.5580514; L1/2/L1/2: 0.5383384; L1/G3/2: 0.5647257; G3/2/G3/2: 0.5712723
+
+==============================================================================================================
+K2b: die sechs zweiseitigen Zuordnungen (gleiches Gewicht w)
+==============================================================================================================
+  w = 0.00 M innen / T aussen: f_M = k+0.0, f_T(1) = 3.0000; x = 0.037037037, gamma_L = 4.7548875, beta = 0.8077557, Fenster: nein
+  w = 0.00 M aussen / T innen: f_M = k+2.0, f_T(1) = 1.0000; x = 0.589754512, gamma_L = 0.7618135, beta = n/a (gamma_L<1, kein beta), Fenster: nein
+  w = 1.00 M innen / T aussen: f_M = k+1.0, f_T(1) = 2.0000; x = 0.250000000, gamma_L = 2.0000000, beta = 0.5773503, Fenster: nein   (Kontrolle w = 1: glatt/glatt)
+  w = 1.00 M aussen / T innen: f_M = k+1.0, f_T(1) = 2.0000; x = 0.250000000, gamma_L = 2.0000000, beta = 0.5773503, Fenster: nein   (Kontrolle w = 1: glatt/glatt)
+  w = 1.50 M innen / T aussen: f_M = k+1.5, f_T(1) = 1.5000; x = 0.408373933, gamma_L = 1.2920373, beta = 0.3569508, Fenster: nein
+  w = 1.50 M aussen / T innen: f_M = k+0.5, f_T(1) = 2.5000; x = 0.122690774, gamma_L = 3.0269013, beta = 0.7094647, Fenster: nein
+  w = 2.00 M innen / T aussen: f_M = k+2.0, f_T(1) = 1.0000; x = 0.589754512, gamma_L = 0.7618135, beta = n/a (gamma_L<1, kein beta), Fenster: nein
+  w = 2.00 M aussen / T innen: f_M = k+0.0, f_T(1) = 3.0000; x = 0.037037037, gamma_L = 4.7548875, beta = 0.8077557, Fenster: nein
+  K2b formal: eine der sechs (w in {0, 3/2, 2}) im Fenster: nicht erfuellt
+
+==============================================================================================================
+K2c: stetig w in [0, 2], Schritt 0.001
+==============================================================================================================
+
+  Kurve A (M innen k+w, T aussen 3-w):
+   gamma_L < 1 (kein beta) fuer 241 von 2001 Punkten (w in [1.760, 2.000])
+   beta: min 0.0138090 bei w=1.759, max 0.8077557 bei w=0.000
+   w = 0.0: gamma_L = 4.7548875, beta = 0.8077557
+   w = 0.5: gamma_L = 3.0269013, beta = 0.7094647
+   w = 1.0: gamma_L = 2.0000000, beta = 0.5773503
+   w = 1.5: gamma_L = 1.2920373, beta = 0.3569508
+   w = 2.0: gamma_L = 0.7618135, beta = nan
+   Nullstellen beta(w) = untere Fenstergrenze (0.549074): [np.float64(1.084591937)]
+   Nullstellen beta(w) = Fenstermitte (0.549429): [np.float64(1.083573117)]
+   Nullstellen beta(w) = obere Fenstergrenze (0.549784): [np.float64(1.082553223)]
+   Gitterpunkte im Fenster: 2 bei w = 1.083 .. 1.084
+   w* = 1.083573117: beta(mp-Kontrolle) = 0.5494290; Abstand zu w=0: 1.083573, w=1: 0.083573, w=3/2: 0.416427, w=2: 0.916427; |w*-w|<1e-3 fuer ein Bestandsgewicht: nein
+
+  Kurve B (M aussen k+2-w, T innen 1+w):
+   gamma_L < 1 (kein beta) fuer 241 von 2001 Punkten (w in [0.000, 0.240])
+   beta: min 0.0138090 bei w=0.241, max 0.8077557 bei w=2.000
+   w = 0.0: gamma_L = 0.7618135, beta = nan
+   w = 0.5: gamma_L = 1.2920373, beta = 0.3569508
+   w = 1.0: gamma_L = 2.0000000, beta = 0.5773503
+   w = 1.5: gamma_L = 3.0269013, beta = 0.7094647
+   w = 2.0: gamma_L = 4.7548875, beta = 0.8077557
+   Nullstellen beta(w) = untere Fenstergrenze (0.549074): [np.float64(0.915408063)]
+   Nullstellen beta(w) = Fenstermitte (0.549429): [np.float64(0.916426883)]
+   Nullstellen beta(w) = obere Fenstergrenze (0.549784): [np.float64(0.917446777)]
+   Gitterpunkte im Fenster: 2 bei w = 0.916 .. 0.917
+   w* = 0.916426883: beta(mp-Kontrolle) = 0.5494290; Abstand zu w=0: 0.916427, w=1: 0.083573, w=3/2: 0.583573, w=2: 1.083573; |w*-w|<1e-3 fuer ein Bestandsgewicht: nein
+
+  K2c formal: ein w* innerhalb 1e-3 eines Bestandsgewichts: nicht erfuellt
+
+==============================================================================================================
+K3a: Pullback mit Kelvin-Faktor (sympy)
+==============================================================================================================
+  n=4: x * x^-1 = 1? Rest 2.8e-17; x^-1 == kappa x/|x|^2? Rest 0.0e+00
+   n=4 k=1: r^-2 w0^k(x^-1) - conj(w0)^k / r^(2k+2) = 0 (R = r^2 als freies Symbol); Laplace in R^4 von conj(w0)^k/r^(2k+2): 0
+   n=4 k=2: r^-2 w0^k(x^-1) - conj(w0)^k / r^(2k+2) = 0 (R = r^2 als freies Symbol); Laplace in R^4 von conj(w0)^k/r^(2k+2): 0
+   n=4 k=3: r^-2 w0^k(x^-1) - conj(w0)^k / r^(2k+2) = 0 (R = r^2 als freies Symbol); Laplace in R^4 von conj(w0)^k/r^(2k+2): 0
+   n=4 k=4: r^-2 w0^k(x^-1) - conj(w0)^k / r^(2k+2) = 0 (R = r^2 als freies Symbol); Laplace in R^4 von conj(w0)^k/r^(2k+2): 0
+   n=4: kappa|_Kern = [[1.0, 0.0], [0.0, -1.0]], C|_Kern = [[1.0, 0.0], [0.0, -1.0]], Rest = 0.0e+00; auf den Richtungen: kappa = -1, C = [-1.0, 1.0]
+  n=8: x * x^-1 = 1? Rest 2.8e-17; x^-1 == kappa x/|x|^2? Rest 0.0e+00
+   n=8 k=1: r^-2 w0^k(x^-1) - conj(w0)^k / r^(2k+2) = 0 (R = r^2 als freies Symbol); Laplace in R^8 von conj(w0)^k/r^(2k+2): ungleich 0 (exakte Werte an 4 Punkten: 0.0555344 + 0.0555344*I, 0.306295 + 0.153147*I, 0.0804584 - 0.0715186*I, 0.293938 - 0.529089*I);  zum Vergleich Faktor r^(2-n): Laplace von conj(w0)^k / r^(2k+n-2) = 0 an 4 exakten Punkten
+   n=8 k=2: r^-2 w0^k(x^-1) - conj(w0)^k / r^(2k+2) = 0 (R = r^2 als freies Symbol); Laplace in R^8 von conj(w0)^k/r^(2k+2): ungleich 0 (exakte Werte an 4 Punkten: 0.e-14 - 0.0143388*I, -0.0634755 - 0.0846341*I, -0.00513106 + 0.0434631*I, 0.208236 + 0.334664*I);  zum Vergleich Faktor r^(2-n): Laplace von conj(w0)^k / r^(2k+n-2) = 0 an 4 exakten Punkten
+   n=8 k=3: r^-2 w0^k(x^-1) - conj(w0)^k / r^(2k+2) = 0 (R = r^2 als freies Symbol); Laplace in R^8 von conj(w0)^k/r^(2k+2): ungleich 0 (exakte Werte an 4 Punkten: -0.00164544 + 0.00164544*I, 0.00519683 + 0.0285826*I, -0.00904898 - 0.0129711*I, -0.227888 + 0.0112899*I);  zum Vergleich Faktor r^(2-n): Laplace von conj(w0)^k / r^(2k+n-2) = 0 an 4 exakten Punkten
+   n=8: kappa|_Kern = [[1.0, 0.0], [0.0, -1.0]], C|_Kern = [[1.0, 0.0], [0.0, -1.0]], Rest = 0.0e+00; auf den Richtungen: kappa = -1, C = [-1.0, 1.0]
+
+==============================================================================================================
+K3b: kappa G kappa^-1 blockweise
+==============================================================================================================
+
+  n = 4: |G Kern-Richtung-Block| = 0.000e+00 / 0.000e+00; |G_Kern| = 2.1213; |G_Richt| = 0.7071
+    G Kernblock = [[-0.0, 1.5], [-1.5, -0.0]]
+    Spektrum G (Imaginaerteile, 8 Stellen): [-1.5 -0.5  0.5  1.5]
+    kappa: |X G X^-1 + G| = 1.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 1.4e+00, vs +G: 0.0e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    C    : |X G X^-1 + G| = 0.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 0.0e+00, vs +G: 1.4e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    J_B  : |X G X^-1 + G| = 0.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 0.0e+00, vs +G: 1.4e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    kappa L(e) kappa^-1: vs -R(e): 0.0e+00; vs +R(e): 2.0e+00; vs -L(e): 2.0e+00; vs +L(e): 2.0e+00
+    kappa R(e) kappa^-1: vs -L(e): 0.0e+00; vs +L(e): 2.0e+00
+    kappa G kappa^-1 vs G_getauscht = -(1/2)R - L: 3.0e+00 ; vs -G_getauscht: 0.0e+00
+
+  n = 8: |G Kern-Richtung-Block| = 0.000e+00 / 0.000e+00; |G_Kern| = 2.1213; |G_Richt| = 1.2247
+    G Kernblock = [[-0.0, 1.5], [-1.5, -0.0]]
+    Spektrum G (Imaginaerteile, 8 Stellen): [-1.5 -0.5 -0.5 -0.5  0.5  0.5  0.5  1.5]
+    kappa: |X G X^-1 + G| = 1.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 2.4e+00, vs +G: 0.0e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    C    : |X G X^-1 + G| = 0.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 0.0e+00, vs +G: 2.4e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    J_B  : |X G X^-1 + G| = 0.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 0.0e+00, vs +G: 2.4e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    kappa L(e) kappa^-1: vs -R(e): 0.0e+00; vs +R(e): 2.0e+00; vs -L(e): 2.0e+00; vs +L(e): 2.0e+00
+    kappa R(e) kappa^-1: vs -L(e): 0.0e+00; vs +L(e): 2.0e+00
+    kappa G kappa^-1 vs G_getauscht = -(1/2)R - L: 3.0e+00 ; vs -G_getauscht: 0.0e+00
+
+  n = 16: |G Kern-Richtung-Block| = 0.000e+00 / 0.000e+00; |G_Kern| = 2.1213; |G_Richt| = 1.8708
+    G Kernblock = [[-0.0, 1.5], [-1.5, -0.0]]
+    Spektrum G (Imaginaerteile, 8 Stellen): [-1.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5 -0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5  1.5]
+    kappa: |X G X^-1 + G| = 1.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 3.7e+00, vs +G: 0.0e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    C    : |X G X^-1 + G| = 0.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 0.0e+00, vs +G: 3.7e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    J_B  : |X G X^-1 + G| = 0.0e+00, |X G X^-1 - G| = 3.0e+00;  [Kern] vs -G: 0.0e+00, vs +G: 4.2e+00;  [Richtungen] vs -G: 0.0e+00, vs +G: 3.7e+00;  [Kern-Richt] vs -G: 0.0e+00, vs +G: 0.0e+00;  [Richt-Kern] vs -G: 0.0e+00, vs +G: 0.0e+00;
+    kappa L(e) kappa^-1: vs -R(e): 0.0e+00; vs +R(e): 2.0e+00; vs -L(e): 2.0e+00; vs +L(e): 2.0e+00
+    kappa R(e) kappa^-1: vs -L(e): 0.0e+00; vs +L(e): 2.0e+00
+    kappa G kappa^-1 vs G_getauscht = -(1/2)R - L: 3.0e+00 ; vs -G_getauscht: 0.0e+00
+
+==============================================================================================================
+K3c: Modenraeume U_k, V_k, W_k
+==============================================================================================================
+
+  --- n = 4, k = 1: dim Monome 4, dim harmonisch 4 (Soll 4); Invarianz-Reste kappa 0.0e+00, J_B 0.0e+00, L_G 0.0e+00
+   Kern-Moden harmonisch? Rest [0.0, 0.0]
+   Spektrum L_G (Ladung q = Eigenwert/i, mit Vielfachheit): [(-1.5, 1), (-0.5, 1), (0.5, 1), (1.5, 1)]; max|Re| 0.0e+00
+   Ladungen der Kern-Moden: -1.500000 (Rest 0.0e+00), +1.500000 (Rest 0.0e+00)
+   U_k: Spektrum von (J_B*)^-1 kappa_* (4 verschiedene Eigenwerte): -1.00000+0.00000j x1; 0.00000-1.00000j x1; 0.00000+1.00000j x1; 1.00000+0.00000j x1
+      lambda = -1.000000+0.000000i: Dimension 1; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000-1.000000i: Dimension 1; enthaelt w0^k: True; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: True
+      lambda = +0.000000+1.000000i: Dimension 1; enthaelt w0^k: False; enthaelt conj(w0)^k: True; Eigenraum liegt in span{w0^k, conj w0^k}: True
+      lambda = +1.000000+0.000000i: Dimension 1; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      Summe der Eigenraum-Dimensionen 4 von 4 (diagonalisierbar: True)
+      w0^k: Eigenvektor von T? Rest 0.0e+00, lambda = +0.000000-1.000000i
+      conj(w0)^k: Eigenvektor von T? Rest 0.0e+00, lambda = +0.000000+1.000000i
+   V_k = Kern(L_G kappa + kappa L_G): Dimension 2; enthaelt span{w0^k, conj w0^k}: True; ist gleich dem Kern-Paar (Dim 2): True; L_G-invariant: True; Ladungen im Raum: [(-1.5, 1), (1.5, 1)]
+   W_k = Kern(L_G kappa - kappa L_G): Dimension 2; enthaelt span{w0^k, conj w0^k}: False; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-0.5, 1), (0.5, 1)]
+   Moden f im Ladungs-Eigenraum q mit kappa_* f im Ladungs-Eigenraum -q (Dimension je q): {-1.5: np.int64(1), -0.5: np.int64(0), 0.5: np.int64(0), 1.5: np.int64(1)}
+
+  --- n = 4, k = 2: dim Monome 10, dim harmonisch 9 (Soll 9); Invarianz-Reste kappa 2.4e-16, J_B 2.4e-16, L_G 4.4e-16
+   Kern-Moden harmonisch? Rest [1.1102230246251565e-16, 1.1102230246251565e-16]
+   Spektrum L_G (Ladung q = Eigenwert/i, mit Vielfachheit): [(-3.0, 1), (-2.0, 1), (-1.0, 2), (0.0, 1), (1.0, 2), (2.0, 1), (3.0, 1)]; max|Re| 1.4e-16
+   Ladungen der Kern-Moden: -3.000000 (Rest 1.4e-15), +3.000000 (Rest 1.4e-15)
+   U_k: Spektrum von (J_B*)^-1 kappa_* (4 verschiedene Eigenwerte): -1.00000+0.00000j x3; 0.00000-1.00000j x2; 0.00000+1.00000j x2; 1.00000+0.00000j x2
+      lambda = -1.000000+0.000000i: Dimension 3; enthaelt w0^k: True; enthaelt conj(w0)^k: True; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000-1.000000i: Dimension 2; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000+1.000000i: Dimension 2; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +1.000000+0.000000i: Dimension 2; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      Summe der Eigenraum-Dimensionen 9 von 9 (diagonalisierbar: True)
+      w0^k: Eigenvektor von T? Rest 5.7e-16, lambda = -1.000000+0.000000i
+      conj(w0)^k: Eigenvektor von T? Rest 5.7e-16, lambda = -1.000000+0.000000i
+   V_k = Kern(L_G kappa + kappa L_G): Dimension 3; enthaelt span{w0^k, conj w0^k}: True; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-3.0, 1), (0.0, 1), (3.0, 1)]
+   W_k = Kern(L_G kappa - kappa L_G): Dimension 3; enthaelt span{w0^k, conj w0^k}: False; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-1.0, 1), (0.0, 1), (1.0, 1)]
+   Moden f im Ladungs-Eigenraum q mit kappa_* f im Ladungs-Eigenraum -q (Dimension je q): {-3.0: np.int64(1), -2.0: np.int64(0), -1.0: np.int64(0), 0.0: np.int64(1), 1.0: np.int64(0), 2.0: np.int64(0), 3.0: np.int64(1)}
+
+  --- n = 4, k = 3: dim Monome 20, dim harmonisch 16 (Soll 16); Invarianz-Reste kappa 4.4e-16, J_B 4.4e-16, L_G 2.2e-15
+   Kern-Moden harmonisch? Rest [9.264908015601719e-16, 9.264908015601719e-16]
+   Spektrum L_G (Ladung q = Eigenwert/i, mit Vielfachheit): [(-4.5, 1), (-3.5, 1), (-2.5, 2), (-1.5, 2), (-0.5, 2), (0.5, 2), (1.5, 2), (2.5, 2), (3.5, 1), (4.5, 1)]; max|Re| 1.8e-15
+   Ladungen der Kern-Moden: -4.500000 (Rest 9.0e-15), +4.500000 (Rest 9.0e-15)
+   U_k: Spektrum von (J_B*)^-1 kappa_* (4 verschiedene Eigenwerte): -1.00000+0.00000j x4; 0.00000-1.00000j x4; 0.00000+1.00000j x4; 1.00000+0.00000j x4
+      lambda = -1.000000+0.000000i: Dimension 4; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000-1.000000i: Dimension 4; enthaelt w0^k: False; enthaelt conj(w0)^k: True; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000+1.000000i: Dimension 4; enthaelt w0^k: True; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +1.000000+0.000000i: Dimension 4; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      Summe der Eigenraum-Dimensionen 16 von 16 (diagonalisierbar: True)
+      w0^k: Eigenvektor von T? Rest 2.4e-15, lambda = +0.000000+1.000000i
+      conj(w0)^k: Eigenvektor von T? Rest 2.4e-15, lambda = +0.000000-1.000000i
+   V_k = Kern(L_G kappa + kappa L_G): Dimension 4; enthaelt span{w0^k, conj w0^k}: True; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-4.5, 1), (-1.5, 1), (1.5, 1), (4.5, 1)]
+   W_k = Kern(L_G kappa - kappa L_G): Dimension 4; enthaelt span{w0^k, conj w0^k}: False; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-1.5, 1), (-0.5, 1), (0.5, 1), (1.5, 1)]
+   Moden f im Ladungs-Eigenraum q mit kappa_* f im Ladungs-Eigenraum -q (Dimension je q): {-4.5: np.int64(1), -3.5: np.int64(0), -2.5: np.int64(0), -1.5: np.int64(1), -0.5: np.int64(0), 0.5: np.int64(0), 1.5: np.int64(1), 2.5: np.int64(0), 3.5: np.int64(0), 4.5: np.int64(1)}
+
+  --- n = 4, k = 4: dim Monome 35, dim harmonisch 25 (Soll 25); Invarianz-Reste kappa 4.4e-16, J_B 3.3e-16, L_G 2.1e-15
+   Kern-Moden harmonisch? Rest [1.9736300816385592e-15, 1.9736300816385592e-15]
+   Spektrum L_G (Ladung q = Eigenwert/i, mit Vielfachheit): [(-6.0, 1), (-5.0, 1), (-4.0, 2), (-3.0, 2), (-2.0, 3), (-1.0, 2), (0.0, 3), (1.0, 2), (2.0, 3), (3.0, 2), (4.0, 2), (5.0, 1), (6.0, 1)]; max|Re| 1.0e-15
+   Ladungen der Kern-Moden: -6.000000 (Rest 3.6e-14), +6.000000 (Rest 3.6e-14)
+   U_k: Spektrum von (J_B*)^-1 kappa_* (4 verschiedene Eigenwerte): -1.00000+0.00000j x6; 0.00000-1.00000j x6; 0.00000+1.00000j x6; 1.00000+0.00000j x7
+      lambda = -1.000000+0.000000i: Dimension 6; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000-1.000000i: Dimension 6; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000+1.000000i: Dimension 6; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +1.000000+0.000000i: Dimension 7; enthaelt w0^k: True; enthaelt conj(w0)^k: True; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      Summe der Eigenraum-Dimensionen 25 von 25 (diagonalisierbar: True)
+      w0^k: Eigenvektor von T? Rest 6.8e-15, lambda = +1.000000+0.000000i
+      conj(w0)^k: Eigenvektor von T? Rest 6.8e-15, lambda = +1.000000-0.000000i
+   V_k = Kern(L_G kappa + kappa L_G): Dimension 5; enthaelt span{w0^k, conj w0^k}: True; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-6.0, 1), (-3.0, 1), (0.0, 1), (3.0, 1), (6.0, 1)]
+   W_k = Kern(L_G kappa - kappa L_G): Dimension 5; enthaelt span{w0^k, conj w0^k}: False; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-2.0, 1), (-1.0, 1), (0.0, 1), (1.0, 1), (2.0, 1)]
+   Moden f im Ladungs-Eigenraum q mit kappa_* f im Ladungs-Eigenraum -q (Dimension je q): {-6.0: np.int64(1), -5.0: np.int64(0), -4.0: np.int64(0), -3.0: np.int64(1), -2.0: np.int64(0), -1.0: np.int64(0), 0.0: np.int64(1), 1.0: np.int64(0), 2.0: np.int64(0), 3.0: np.int64(1), 4.0: np.int64(0), 5.0: np.int64(0), 6.0: np.int64(1)}
+
+  --- n = 8, k = 1: dim Monome 8, dim harmonisch 8 (Soll 8); Invarianz-Reste kappa 0.0e+00, J_B 0.0e+00, L_G 0.0e+00
+   Kern-Moden harmonisch? Rest [0.0, 0.0]
+   Spektrum L_G (Ladung q = Eigenwert/i, mit Vielfachheit): [(-1.5, 1), (-0.5, 3), (0.5, 3), (1.5, 1)]; max|Re| 0.0e+00
+   Ladungen der Kern-Moden: -1.500000 (Rest 0.0e+00), +1.500000 (Rest 0.0e+00)
+   U_k: Spektrum von (J_B*)^-1 kappa_* (4 verschiedene Eigenwerte): -1.00000+0.00000j x3; 0.00000-1.00000j x1; 0.00000+1.00000j x1; 1.00000+0.00000j x3
+      lambda = -1.000000+0.000000i: Dimension 3; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000-1.000000i: Dimension 1; enthaelt w0^k: True; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: True
+      lambda = +0.000000+1.000000i: Dimension 1; enthaelt w0^k: False; enthaelt conj(w0)^k: True; Eigenraum liegt in span{w0^k, conj w0^k}: True
+      lambda = +1.000000+0.000000i: Dimension 3; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      Summe der Eigenraum-Dimensionen 8 von 8 (diagonalisierbar: True)
+      w0^k: Eigenvektor von T? Rest 0.0e+00, lambda = +0.000000-1.000000i
+      conj(w0)^k: Eigenvektor von T? Rest 0.0e+00, lambda = +0.000000+1.000000i
+   V_k = Kern(L_G kappa + kappa L_G): Dimension 2; enthaelt span{w0^k, conj w0^k}: True; ist gleich dem Kern-Paar (Dim 2): True; L_G-invariant: True; Ladungen im Raum: [(-1.5, 1), (1.5, 1)]
+   W_k = Kern(L_G kappa - kappa L_G): Dimension 6; enthaelt span{w0^k, conj w0^k}: False; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-0.5, 3), (0.5, 3)]
+   Moden f im Ladungs-Eigenraum q mit kappa_* f im Ladungs-Eigenraum -q (Dimension je q): {-1.5: np.int64(1), -0.5: np.int64(0), 0.5: np.int64(0), 1.5: np.int64(1)}
+
+  --- n = 8, k = 2: dim Monome 36, dim harmonisch 35 (Soll 35); Invarianz-Reste kappa 6.7e-16, J_B 6.7e-16, L_G 1.1e-15
+   Kern-Moden harmonisch? Rest [6.661338147750939e-16, 6.661338147750939e-16]
+   Spektrum L_G (Ladung q = Eigenwert/i, mit Vielfachheit): [(-3.0, 1), (-2.0, 3), (-1.0, 9), (0.0, 9), (1.0, 9), (2.0, 3), (3.0, 1)]; max|Re| 4.2e-16
+   Ladungen der Kern-Moden: -3.000000 (Rest 4.8e-15), +3.000000 (Rest 4.8e-15)
+   U_k: Spektrum von (J_B*)^-1 kappa_* (4 verschiedene Eigenwerte): -1.00000+0.00000j x11; 0.00000-1.00000j x6; 0.00000+1.00000j x6; 1.00000+0.00000j x12
+      lambda = -1.000000+0.000000i: Dimension 11; enthaelt w0^k: True; enthaelt conj(w0)^k: True; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000-1.000000i: Dimension 6; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +0.000000+1.000000i: Dimension 6; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      lambda = +1.000000+0.000000i: Dimension 12; enthaelt w0^k: False; enthaelt conj(w0)^k: False; Eigenraum liegt in span{w0^k, conj w0^k}: False
+      Summe der Eigenraum-Dimensionen 35 von 35 (diagonalisierbar: True)
+      w0^k: Eigenvektor von T? Rest 1.8e-15, lambda = -1.000000+0.000000i
+      conj(w0)^k: Eigenvektor von T? Rest 1.8e-15, lambda = -1.000000+0.000000i
+   V_k = Kern(L_G kappa + kappa L_G): Dimension 11; enthaelt span{w0^k, conj w0^k}: True; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-3.0, 1), (0.0, 9), (3.0, 1)]
+   W_k = Kern(L_G kappa - kappa L_G): Dimension 21; enthaelt span{w0^k, conj w0^k}: False; ist gleich dem Kern-Paar (Dim 2): False; L_G-invariant: True; Ladungen im Raum: [(-1.0, 6), (0.0, 9), (1.0, 6)]
+   Moden f im Ladungs-Eigenraum q mit kappa_* f im Ladungs-Eigenraum -q (Dimension je q): {-3.0: np.int64(1), -2.0: np.int64(0), -1.0: np.int64(0), 0.0: np.int64(9), 1.0: np.int64(0), 2.0: np.int64(0), 3.0: np.int64(1)}
+
+==============================================================================================================
+K4: Wand-Algebra (+1, -1): Konjugation und Seiten
+==============================================================================================================
+  i^2 = [-1.  0.  0.  0.], j^2 = [1. 0. 0. 0.], k = j i = [0. 0. 0. 1.], k^2 = [1. 0. 0. 0.]
+  e+ = [0.5 0.5 0.  0. ], e- = [ 0.5 -0.5  0.   0. ], n+ = e- i e+ = [ 0.   0.   0.5 -0.5], n- = e+ i e- = [0.  0.  0.5 0.5]
+  conj(e+) = [ 0.5 -0.5 -0.  -0. ] = (+1) e-
+  conj(e-) = [ 0.5  0.5 -0.  -0. ] = (+1) e+
+  conj(n+) = [ 0.  -0.  -0.5  0.5] = (-1) n+
+  conj(n-) = [ 0.  -0.  -0.5 -0.5] = (-1) n-
+  conj(xy) = conj(y) conj(x): max Rest ueber 1000 Zufallspaare 0.0e+00
+  (zur Kontrolle) conj(xy) = conj(x) conj(y)? max Rest 2.19e+01  (nein erwartet)
+  Produkte links (n * e) und rechts (e * n):
+    n+ e+ = (+1) n+;   e+ n+ = 0
+    n+ e- = 0;   e- n+ = (+1) n+
+    n- e+ = 0;   e+ n- = (+1) n-
+    n- e- = (+1) n-;   e- n- = 0
+  Konjugierte Aussagen (conj(n e) = conj(e) conj(n)):
+    conj(n+ e+) = (-1) n+;  conj(e+) conj(n+) = (-1) n+;  Rest 0.0e+00
+    conj(n+ e-) = 0;  conj(e-) conj(n+) = 0;  Rest 0.0e+00
+    conj(n- e+) = 0;  conj(e+) conj(n-) = 0;  Rest 0.0e+00
+    conj(n- e-) = (-1) n-;  conj(e-) conj(n-) = (-1) n-;  Rest 0.0e+00
+  Zusammenfassung (Linkswirkung L_n e = n*e, Rechtswirkung e*n):
+    n+: L_n+ annulliert ['e-']; R_n+ annulliert ['e+']
+    n-: L_n- annulliert ['e+']; R_n- annulliert ['e-']
+  Konjugation tauscht e+ <-> e-: conj(e+) = e-: True, conj(e-) = e+: True;  conj(n+) = -n+: True, conj(n-) = -n-: True
+  u = A n+ + B n- (A=1.3, B=-0.7): conj(u) = (-1.3) n+ + (+0.7) n-; u^2 = +0.9100 (= -AB = +0.9100); conj(u)^2 = +0.9100
+  Einbahn n+ (u^2 = +0.0e+00): conj(u) = (-1.7) n+; conj(u)^2 = +0.0e+00; liegt auf derselben Geraden n+: True
+  Einbahn n- (u^2 = +0.0e+00): conj(u) = (+0.4) n-; conj(u)^2 = +0.0e+00; liegt auf derselben Geraden n-: True
+  D1: 1 -> 1, e8 -> j. Kern-Strahl v(kappa_w) = cos 1 + sin j; Konjugation: Winkel -> -Winkel
+    kappa_w =  45 Grad: v = [0.707107 0.707107 0.       0.      ], conj(v) = [ 0.707107 -0.707107 -0.       -0.      ], Winkel conj = -45.0000 Grad, als Gerade mod 180: 135.0000
+    kappa_w = 135 Grad: v = [-0.707107  0.707107  0.        0.      ], conj(v) = [-0.707107 -0.707107 -0.       -0.      ], Winkel conj = -135.0000 Grad, als Gerade mod 180: 45.0000
+    kappa_w =  30 Grad: v = [0.866025 0.5      0.       0.      ], conj(v) = [ 0.866025 -0.5      -0.       -0.      ], Winkel conj = -30.0000 Grad, als Gerade mod 180: 150.0000
+    kappa_w =   0 Grad: v = [1. 0. 0. 0.], conj(v) = [ 1. -0. -0. -0.], Winkel conj = -0.0000 Grad, als Gerade mod 180: 0.0000
+    kappa_w =  90 Grad: v = [0. 1. 0. 0.], conj(v) = [ 0. -1. -0. -0.], Winkel conj = -90.0000 Grad, als Gerade mod 180: 90.0000
+    v(45) = sqrt2 e+ : Rest 1.1e-16; v(135) = -sqrt2 e-: Rest 1.1e-16
+    conj(v(45)) = v(-45) = -v(135) -> gleiche Gerade wie v(135): True;  45 Grad <-> 135 Grad als Strahl/Gerade: JA/NEIN = True
+  K4 formal: conj tauscht e+ <-> e-: True; Einbahnen -> Einbahnen (conj(n+-) ~ n+-, u^2=0 erhalten): True -> erfuellt
+
+==============================================================================================================
+K5: Kontrollzahlen
+==============================================================================================================
+  (G0, G0): x = 0.2745803397, gamma_L = 1.864699765, beta = 0.549405641; |beta - 0.5494056| = 4.10e-08; auf 7 Stellen gleich: True
+  (L1, L1): x = 0.2500000000, gamma_L = 2.000000000, beta = 0.577350269; 1/sqrt(3) = 0.577350269; |Delta| = 1.11e-16
+  K5 formal (|Delta| < 1e-6 beide): erfuellt
+
+Laufzeit 24.5 s
+Ende k710.
