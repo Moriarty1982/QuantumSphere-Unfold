@@ -1,0 +1,41 @@
+====================================================================================================
+H473 (k703)  Gewicht 2 aus S1 (J_B) und S6
+====================================================================================================
+
+K1: J_B G J_B^-1 gegen +-G
+  n= 4: G antisym 0e+00; |J_B G J_B^-1 + G| = 0.0e+00, |... - G| = 3.0e+00; J_B^2 = +1; J_B orthogonal 0e+00; Kernblock J_B = [[0, 1], [1, 0]]
+  n= 8: G antisym 0e+00; |J_B G J_B^-1 + G| = 0.0e+00, |... - G| = 3.0e+00; J_B^2 = +1; J_B orthogonal 0e+00; Kernblock J_B = [[0, 1], [1, 0]]
+  n=16: G antisym 0e+00; |J_B G J_B^-1 + G| = 0.0e+00, |... - G| = 3.0e+00; J_B^2 = +1; J_B orthogonal 0e+00; Kernblock J_B = [[0, 1], [1, 0]]
+
+K2/K3: J_B auf den Extremalen; Ladungen (Lie-Ableitung laengs Gx, rein imaginaer = Frequenz)
+  n= 4 k=1: Ladung (Lie-Abl. / f) w0^k: -3*I/2, conj: 3*I/2;  J_B w0^k / conj(w0)^k = I
+  n= 4 k=2: Ladung (Lie-Abl. / f) w0^k: -3*I, conj: 3*I;  J_B w0^k / conj(w0)^k = -1
+  n= 4 k=3: Ladung (Lie-Abl. / f) w0^k: -9*I/2, conj: 9*I/2;  J_B w0^k / conj(w0)^k = -I
+  n= 4 k=4: Ladung (Lie-Abl. / f) w0^k: -6*I, conj: 6*I;  J_B w0^k / conj(w0)^k = 1
+  n= 4 k=5: Ladung (Lie-Abl. / f) w0^k: -15*I/2, conj: 15*I/2;  J_B w0^k / conj(w0)^k = I
+  n= 8 k=1: Ladung (Lie-Abl. / f) w0^k: -3*I/2, conj: 3*I/2;  J_B w0^k / conj(w0)^k = I
+  n= 8 k=2: Ladung (Lie-Abl. / f) w0^k: -3*I, conj: 3*I;  J_B w0^k / conj(w0)^k = -1
+  n= 8 k=3: Ladung (Lie-Abl. / f) w0^k: -9*I/2, conj: 9*I/2;  J_B w0^k / conj(w0)^k = -I
+  Lesart K3: w0^k und conj(w0)^k haben Frequenz -+3k/2 bezueglich derselben Zeit (Fluss von G); positive Frequenz (S6, Vorzeichen sign(c)) waehlt genau eine.
+
+K1-Folge: J_B paart jede Ladungsstufe (Beispiel n = 4, k = 2: alle Monome in w_a, conj w_a)
+  Ladungen der Monome vom Grad 2 (Auswahl): [-3*I, -2*I, -I, 0, I, 2*I, 3*I]
+  J_B kehrt G um => jede Ladung q hat ein J_B-Bild mit -q; Paare gibt es auf jeder Stufe, nicht nur bei |q| maximal.
+
+K4: harmonische Polynome vom Grad k, die nur vom Kern (x0, x_e) abhaengen
+  k=0: dim = 1
+  k=1: dim = 2; Re/Im w0^k harmonisch: True  (2 unabhaengige => Raum = span(Re, Im w0^k))
+  k=2: dim = 2; Re/Im w0^k harmonisch: True  (2 unabhaengige => Raum = span(Re, Im w0^k))
+  k=3: dim = 2; Re/Im w0^k harmonisch: True  (2 unabhaengige => Raum = span(Re, Im w0^k))
+  k=4: dim = 2; Re/Im w0^k harmonisch: True  (2 unabhaengige => Raum = span(Re, Im w0^k))
+  k=5: dim = 2; Re/Im w0^k harmonisch: True  (2 unabhaengige => Raum = span(Re, Im w0^k))
+  k=6: dim = 2; Re/Im w0^k harmonisch: True  (2 unabhaengige => Raum = span(Re, Im w0^k))
+
+K5: Dimension der harmonischen Polynome vom Grad k auf R^m (Kern-Dimension m)
+  m=1: k=0..5 -> [1, 1, 0, 0, 0, 0]  konstant fuer k>=1: False
+  m=2: k=0..5 -> [1, 2, 2, 2, 2, 2]  konstant fuer k>=1: True
+  m=3: k=0..5 -> [1, 3, 5, 7, 9, 11]  konstant fuer k>=1: False
+  m=4: k=0..5 -> [1, 4, 9, 16, 25, 36]  konstant fuer k>=1: False
+  => Gewicht fuer alle k >= 1 gleich nur bei m = 2 (Kern des Bestands), dort genau 2 je Stufe.
+
+Ende k703.
