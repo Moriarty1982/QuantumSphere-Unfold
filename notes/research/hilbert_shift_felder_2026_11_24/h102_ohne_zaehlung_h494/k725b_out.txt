@@ -1,0 +1,21 @@
+Tatsaechliche Ausgabe von k725b_gegenprobe.wl (mcp__Wolfram__WolframLanguageEvaluator), Lauf 2 (nach Korrektur, siehe unten) plus Zusatzlauf fuer phi_A.
+Lauf 1 war fehlerhaft: (a) rho^2-Suchintervall {0.49, 0.52} schnitt die Loesung von G4 (rho^2 = 0.4875) ab (Ausgabe rho^2 = 0.49, m_tau = 1646.14, falsch);
+(b) phi_A: FindRoot auf symbolischem Sort lief auf einen falschen Zweig (phi_A = -1.9385, dann 0.0117994, beides falsch); (c) G1..G4 als Symbole
+mit Global-Warnung (Namen umbenannt in gG1..gG4). Korrigiert: rho^2 in [0.30, 0.80], fA[t_?NumericQ]. Die Zahlen von G1 bis G3 und des Scans waren in Lauf 1 und 2 gleich.
+Warnungen (auch in Lauf 2): NSum::nsnum / Infinity::indet beim Aufsummieren von gamma_L bei k = 1500 (Ergebnis trotzdem gamma_L = 1.8646997646093725635, gleich Python bis 20 Stellen); General::messages.
+
+K0: gamma_L = 1.8646997646093725635; gamma_M = 0.23753295796592066435; theta_e = 0.222210561471; m_tau(gG1) = 1777.13415546; rho^2 = 0.5000139825
+(i) gamma(1776.93) = 0.23744775537074279190
+(i) 1sigma [0.23748531805016525167, 0.23741018965840080105]  2sigma [0.23752287769706865105, 0.23737262091273873524]
+Monotonie-Stichprobe m_tau(gamma), 0.20..0.28 Schritt 0.01: {1690.6920, 1713.0570, 1735.8976, 1759.2277, 1783.0617, 1807.4146, 1832.3020, 1857.7398, 1883.7450}
+G1: gamma = 0.237532957966; theta_e = 0.2222105615; phi = 0.03958882633; rho^2 = 0.5000139825; K = 0.666675988340; m_tau = 1777.134155; z = 2.268
+G2: gamma = 0.237475827549; theta_e = 0.2222200832; phi = 0.03957930459; rho^2 = 0.5000023908; K = 0.666668260516; m_tau = 1776.997260; z = 0.7473
+G3: gamma = 0.237462993462; theta_e = 0.2222222222; phi = 0.03957716558; rho^2 = 0.4999997868; K = 0.666666524540; m_tau = 1776.966510; z = 0.4057
+G4: gamma = 0.174532925199; theta_e = 0.2327105669; phi = 0.02908882087; rho^2 = 0.4875253146; K = 0.658350209704; m_tau = 1635.792080; z = -1568.
+Versuche: 264; positive: 226
+min, max: 0.021230671, 4.1588831
+Treffer 1sigma: 2; 2sigma: 2
+p1 = 0.000059952; p2 = 0.00011990; erwartet (264): 0.01583, 0.03165
+Treffer-Werte: {0.2374629934615633, 0.2374629934615633}
+Scan-Eintraege = gG3: 2; = gG4: 1; = gG1: 0; = gG2: 0
+Zusatzlauf phi_A (rho^2 = 1/2, theta aus m_e/m_mu): phi_A = 0.0395773407013; (pi/12 - 2/9) - phi_A = -1.7512*10^-7
