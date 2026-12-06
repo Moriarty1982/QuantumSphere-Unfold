@@ -1,0 +1,77 @@
+# Erkundung: Frames im flachen Vier-Sektoren-Bild (Stand 06.12.2026)
+
+Keine Hypothese, keine H-Nummer. Aufbau schrittweise mit Marc; nichts gerechnet oder festgeschrieben.
+
+1. Ebene mit Achsen Port 1 (E) und Port 2 (B), Lesart r69.4/H296: R (t = 0), M (t = β_sym), P (t = 1), T (t = 1/β_sym), t = |B|/|E|.
+2. Licht als Linie unter 45° durch den Nullpunkt; vertikale Achse als Spiegelachse; zweite Lichtlinie als Spiegelbild ⇒ 8 Oktanten zu je 45°.
+   Achsen = rein E bzw. rein B, Lichtlinien |E| = |B|; welches Paar „rein“ und welches „Licht“ ist, ist Wahl des Dualitätsrahmens (H297).
+3. 8 Halbachsen × 2 querverschränkte Sonden = 16 Sonden, je 16,22° neben ihrer Halbachse (gewählt so, dass das Paar an L1+ genau M und T ist).
+4. Sonden haben Masse (nie auf der Lichtlinie), γ je Lage: v = t ⇒ 1,045 / 1,197; Lesart r70 v = sin 2a ⇒ 1,185 / γ_L = 1,865.
+5. Sonden wandern entlang ihrer Bahnen zum Kern; gegenüberliegende (gleiche Bahn) treffen sich ⇒ 8 Bahnen bei k·45° ± 16,22°.
+6. Zerlegung in zwei Vierer: Symmetrie liefert Achsen-Vierer A und Licht-Vierer L mit Klein-Gruppe ⇒ 1 + 3 (Zeit = Summe, Raum = Vorzeichenmuster).
+   E/B-Vierer sind keine Symmetrie-Aufteilung (nur 2 + 2). 6 Kantenarten der 28 Paare: `k_kanten_out.txt`.
+7. Verschränkung (Marc):
+   - hart, immer: die zwei Sonden auf derselben Bahn (Bahnpartner, 8 Paare);
+   - zusätzlich: alle 16 untereinander je nach ihrer Lage auf den Bahnen;
+   - Lesart (a): Entropie der Lagen, d. h. Sonden liegen zufällig auf ihren Bahnen (kein Gleichschritt);
+   - Struktur: 16×16-Kopplungsmatrix K mit 16×16-Aktivierungsmatrix A (hängt an den Lagen). Noch NICHT belegt (`matrizen_16x16.png`).
+
+Offen: wie A von den Lagen abhängt (Frage 2: stärker je näher? Frage 3: welcher Abstand), wie K und A zusammenwirken, Belegung von K.
+Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equation.md`), dann H-Nummer gegen main und offene Zweige prüfen.
+8. Vereinfachung (Marc 17:24): In mindestens einem Frame existiert sicher eine Zwei-Sonden-Verschränkung mit positiv laufender Zeit.
+   Abgleich mit OP5 (03.12., `analysis/OP5_Triadic_Sonde_Field_Equation.md`): Dort erzwingen genau zwei *klassische* Dirac-Sonden
+   unter FLRW-Symmetrie (X^i = 0) und rein vektorieller Torsion X⁰ = 0, also keine laufende Zeit (X⁰ = t nötig).
+   Kollision nur, wenn das Paar als zwei klassische Spinoren gelesen wird. Ausweg-Kandidaten: (i) echte Verschränkung
+   (kein Produkt zweier klassischer Spinoren, Bilineare anders), (ii) Beitrag der übrigen 14 Sonden über die Aktivierung A,
+   (iii) das Paar ist nicht isotrop (FLRW-Annahme fällt in diesem Frame). Noch nicht geprüft.
+9. Folgerung (Marc 17:27, geometrisch, kein Test): Jeder der 8 Oktanten enthält genau zwei Sonden-Startpunkte,
+   bei 45°(k−1) + 16,2° (Nachbar der unteren Grenze) und 45°k − 16,2° (Nachbar der oberen Grenze).
+   Oktant 1: 16,2° (an E+) und 28,8° (an L1+, = Lage von M); Oktant 2: 61,2° (an L1+, = Lage von T) und 73,8° (an B+); usw.
+   Da wir kein Licht sind, liegen wir in einem Oktanten ⇒ dort ein Zwei-Sonden-Paar mit positiv laufender Zeit (Setzung über „wir“).
+   Die OP5-Ausschlussrechnung (zwei klassische Sonden) betrifft dieses Paar nur, wenn es klassisch und isotrop gelesen wird.
+10. 120 freie Wege der 16 Startpunkte (`k_16wege_out.txt`): nach gekreuzten Grenzen 8 / 32 / 32 / 32 / 16; 0 Grenzen = Oktant-Paare (Punkt 9), 180° = Bahnpartner durch den Kern.
+11. OP5-Routenproblem aufs Zentrum gelegt (Lesart, nicht geprüft). Quelle: `sources/research/parts/v470/32_atlas_and_op_promotion.tex`
+    (Doppel-ε-Halo, Tunnelpunkte T1–T4, Gate blocked / HC-MM absorbed / atlas routed / residual projected), Stand r27.1/r59:
+    lokal geschlossen, offen an Active-Core-Integration und Vollständigkeit. Zuordnung:
+    Kollapskern K ↔ Kern (Nullpunkt); ρ_r ↔ Abstand r auf der Bahn; ρ_h (Nähe zum HC-Kegel) ↔ Winkelabstand zur Lichtlinie;
+    Halo ↔ kleine Scheibe um den Kern mit Keilen an den Lichtlinien; „Routenexplosion“ ↔ 120 Wege; Durchgang durch K (180°) ↔ durch Halo-Invarianz
+    nur über Tunnelpunkt, sonst Umkehrpunkt (Periapsis).
+12. Marc 17:40: Durch den Kern läuft nichts. Will eine Sonde „durch“, lenkt der Kern sie ab; den Schwung holt sie per dynamischer Kopplung
+    von einer oder mehreren der anderen 15 Sonden, die als erste Schale gleich weit vom Kern liegen; die Schale lenkt hart ab (Swing-by).
+    OP5-Bezug angepasst: Halo-Rand ↔ erste Schale; Halo-Invarianz (Umkehrpunkt/Periapsis statt Durchgang durch K) ↔ „nichts läuft durch“;
+    Tunnelpunkt ↔ Kopplungsereignis an der Schale (Gate „umgeleitet“ bzw. „HC/MM absorbiert“); „Rest“ ↔ keine passende Schalen-Sonde.
+13. Marc 17:45: In 16 Dimensionen findet sich immer eine Kopplung: Drehung über eine Bahn aus ≥ 3 Sonden (je 15 Kopplungen), Austrittsbahnen = Eintrittsbahnen;
+    Sonden dürfen sich nicht treffen ⇒ mindestens 16×15 = 240 Nullteiler.
+    Abgleich Sedenionen (`k_nullteiler_out.txt`, nachgerechnet): 84 Nullteiler-Diagonalen e_i ± e_j, 42 Assessoren, 336 geordnete Paare x·y = 0 (wie H287),
+    beteiligt nur 14 Einheiten; e_0 und e_8 (= Kern span{1, e_8} des Bestands) tragen keine. 336 ≥ 240 passt zu „mindestens“.
+    Offen: 16 Sonden vs. 14 nullteilertragende Einheiten; Nullteiler im Bestand sind Scherungen (H287, nilpotent), Drehung mit ruhendem Unterraum (H277 Teil C).
+14. Setzung (Marc 17:47, präzisiert 17:48): Zeit verläuft immer und überall positiv, gesehen aus einem passenden Bezugsrahmen.
+    Zeitumkehr ist erlaubt, solange eine normale Achsendrehung (Wechsel des Bezugsrahmens) sie wieder positiv macht.
+    Lesart: Zeitumkehr zusammen mit einer Spiegelung einer zweiten Achse = Drehung um 180° in dieser Ebene (Determinante +1);
+    zulässig sind also orientierungserhaltende Umlenkungen, ausgeschlossen nur eine einzelne, nicht ausgleichbare Spiegelung.
+    Vgl. H503 (Viertelphase statt Zeitumkehr). Verschärft Punkt 9 (dort „in mindestens einem Frame“).
+15. Marc 17:50: Übergeordnete Zeit immer positiv ⇒ für die lokale Zeitrichtung reicht eine Matrix mit Einträgen −1, 0, +1.
+    Einordnung: Aktivierungsmatrix A ∈ {−1, 0, +1}^{16×16}: +1 gleiche lokale Zeitrichtung, −1 umgekehrt, 0 keine Kopplung (bzw. lichtartig).
+    Folgerung (Satz über vorzeichenbehaftete Graphen, Harary): Eine Wahl lokaler Richtungen τ_i = ±1 mit A_ij = τ_i τ_j auf allen Kopplungen,
+    also eine übergeordnet positive Zeit nach Rahmenwechsel (Punkt 14), gibt es genau dann, wenn jede geschlossene Schleife eine gerade Zahl von −1 trägt.
+    Möglicher Füllkandidat (ungeprüft): Vorzeichentafel der Sedenion-Multiplikation e_i e_j = ±e_k.
+16. Marc 17:54: zwei Vierteldrehungen hintereinander, Map aller zweielementigen Transformationen L(e_i)·L(e_j) („Potenzmatrix“). Gerechnet (`k_viertel_out.txt`):
+    Oktonionen: L(e_i)² = −1 (7×); für i ≠ j (42 Paare) ist L(e_i)L(e_j) nie eine einzelne Vierteldrehung L(e_k) (Nichtassoziativität), aber wieder eine Vierteldrehung im Sinn Quadrat = −1.
+    Sedenionen: 15× −1; 126 Paare Quadrat −1; genau 84 Paare (die 42 Assessoren, i ∈ 1..7, j ∈ 9..15, j ≠ i+8, beide Reihenfolgen) haben Quadrat mit Eigenwerten +1 und −1 je zur Hälfte (Spur 0).
+    Bezug zu Punkt 15: −1 = Halbdrehung (Zeitumkehr, durch Rahmenwechsel aufhebbar), +1 = Eigenraum der Assessor-Doppeldrehung, 0 = Nullteiler-Produkte. Erst in 16 Dim. treten alle drei Werte auf.
+17. Marc 17:57: aus den großen Matrizen eine Zeile und Spalte für die Zeit herauskürzen, um die Dimension frei zu haben. Geprüft (`k_zeit_kuerzen_out.txt`):
+    - Doppeldrehungen M = L(e_i)L(e_j), i ≠ j: M e_0 = e_i e_j = ±e_k mit k ≠ 0, die Zeitachse e_0 wird also immer in eine Raumrichtung gedreht;
+      eine Zeile/Spalte für e_0 lässt sich bei keiner Doppeldrehung sauber abspalten.
+    - 𝕆 (42 Paare) und 126 Paare in 𝕊: keine reelle Achse überhaupt (M² = −1), nichts abspaltbar.
+    - Genau die 84 Assessor-Paare in 𝕊 zerfallen: 8 Richtungen mit M = ±1 (4× +1, 4× −1), ohne jeden Zeitanteil, und 8 Richtungen,
+      in denen M als Vierteldrehung wirkt und die die Zeit enthalten (Beispiel (1,10): e_0 → −e_11, e_11 → e_0).
+      Die „freie Dimension zum Rechnen“ ist damit der 8-dimensionale zeitfreie Teil an den Nullteiler-Paaren.
+    - Für die symmetrischen Matrizen K, A geht das Kürzen als Schur-Komplement K' = K_rr − k kᵀ / K_00 (15×15, Wirkung der Zeit bleibt erhalten),
+      sofern K_00 ≠ 0; bei ternärem A entstehen dabei Einträge bis ±2. Die gemeinsame Zeitrichtung selbst kürzt sich als Vorzeichenwahl D A D = |A|
+      (D = diag(τ)), wenn die Schleifenbedingung aus Punkt 15 gilt.
+18. Marc 17:59: die 15×15 auf 8×8 abbilden und mit einer 2×2 verbinden. Geprüft (`k_8x8_2x2_out.txt`):
+    - 15 zerfällt nicht als Produkt; mit der Zeit zurück gilt 16 = 8 ⊗ 2 über die Cayley-Dickson-Paare (e_k, e_{k+8}), k = 0..7.
+      Der 2×2-Faktor ist die Verdopplung; sein Paar k = 0 ist der Kern span{1, e_8} mit der Zeit e_0.
+    - Einzige Vierteldrehung, die rein X ⊗ Y ist: L(e_8) = X ⊗ J mit J = [[0, −1], [1, 0]] (Vierteldrehung im 2×2). Alle anderen L(e_i): genau 2 Summanden.
+    - Doppeldrehungen: rein X ⊗ Y genau die 14 Paare L(e_i)L(e_{i+8}) (beide Reihenfolgen); alle übrigen 196, darunter die 84 Assessor-Paare, genau 2 Summanden,
+      nie mehr. Jede Doppeldrehung ist also 8×8 ⊗ 2×2 mit höchstens zwei Termen X₁⊗Y₁ + X₂⊗Y₂.
