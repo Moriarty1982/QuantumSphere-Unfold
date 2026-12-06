@@ -411,9 +411,9 @@ Knoten, also eine untere Einheit 1–7).
 
 | Muster | Start zurück | ganze Bahn +1 | H auf dem Kreis konstant (±1) |
 |---|---|---|---|
-| LLLL, RRRR, LLRR, RRLL | 84 | 0 | 42 (nur −1) |
-| eine Kante anders (8 Muster, z. B. LLLR) | 126 | 42 | 42 |
-| LRLR, RLRL, LRRL, RLLR | 84 | 18 | 84 |
+| LLLL, RRRR, LLRR, RRLL | 84 | 0 | 42, nur −1 (gemessen für LLLL, LLRR) |
+| eine Kante anders (8 Muster, z. B. LLLR) | 126 | 42 | 42 (gemessen für LLLR) |
+| LRLR, RLRL, LRRL, RLLR | 84 | 18 | 84 (gemessen für LRLR, LRRL) |
 
 **Befund.**
 - Es gibt zwei Sorten von Kreisen (H517): 42 mit nur zwei Kanten-Indizes (k, k′, k, k′) und 168 mit vier. Ist genau eine Kante anders, kehren auf **allen 42** der ersten Sorte alle vier Sonden zurück. Bei zwei rechten Kanten in getrennter Lage (LRLR, LRRL) ist H auf 84 der 168 Kreise der zweiten Sorte auf dem ganzen Kreis gleich; auf 18 davon ist es +1.
