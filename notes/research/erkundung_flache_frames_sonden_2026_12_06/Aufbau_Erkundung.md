@@ -125,3 +125,11 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Als reine Beschriftung der 6 Knoten einer Trope ist die Zuordnung möglich, aber ohne Inhalt (jede Trope gleichwertig).
     - Einordnung: 16 Knoten ↔ 16 Sonden strukturell passend, Zuordnung offen bis auf eine Wahl aus 28; Seeds als Punkte so nicht tragfähig.
       Register, Seed-Liste unverändert.
+25. Marc 19:00 (Karte „Kummer-Struktur aus dem Bild wählen“): zeichnen die Lagen der 16 Sonden eine der 28 Kummer-Strukturen aus? (`k_kummer_wahl_out.txt`)
+    Fest (Punkt 18): Bahnpartner ↔ Index ⊕ 8. Gewählt: Zuordnung der 8 Bahnpaare zu F₂³ und welches Mitglied +8 trägt (bis auf Translation 645 120 Fälle).
+    Gefordert: die Symmetrien des Bildes wirken auf den 16 Knoten als Kummer-Automorphismen (affin, Form erhalten).
+    - Drehung 45° (D8, Achse ↔ Lichtlinie) wirkt in keiner Zuordnung affin.
+    - D4 (Drehung 90°, Spiegel an E-Achse; enthält J_B) wirkt in 32 256 Zuordnungen (5 %) affin; dann bleiben 0, 2 oder 4 der 28 Strukturen erhalten, nie genau eine.
+      Nur Drehung 90°: 4 oder 8.
+    - Die 2 verbleibenden Strukturen unterscheiden auch die Oktant-Paare (Punkt 9) nicht (0 von 21 504 Fällen).
+    - Ergebnis: das Bild engt 28 auf bestenfalls 2 ein; eine Zweier-Wahl bleibt. Register, Seed-Liste unverändert.
