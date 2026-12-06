@@ -372,6 +372,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **06.12.2026, H490 (Ruhend und getragen als Gewicht-2-Paar, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**06.12.2026, H496 (ρ = 0,9993 im vollen Modell, Folge oder Fit, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **06.12.2026, H495 (Abstand der Lepton-Phase zu 2/9, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **06.12.2026, H494 (H102 ohne Zählung, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.

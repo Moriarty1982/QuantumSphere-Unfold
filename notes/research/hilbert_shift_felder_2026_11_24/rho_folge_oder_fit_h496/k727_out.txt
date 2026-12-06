@@ -1,0 +1,251 @@
+======================================================================================================================
+H496 (k727)  rho = 0,9993: Folge oder Fit?  K0-K5 (Rechenteil) gemaess Vorab_H496.md (ohne Urteil)
+======================================================================================================================
+
+K1 (sympy, exakt): Spuren, Determinante, Hermitizitaet
+  T^3 = 1: True;  E1, E2 hermitesch: True, True;  C hermitesch: True;  M = C + P hermitesch (s^2 = 1 gesetzt, s, kappa, a reell): True
+  Spur(C)      = 3
+  Spur(P)      = 0
+  Spur(C^2)    = 3*rho**2 + 3
+  Spur(C P)    = 0
+  Spur(P^2)    = kappa**2*s**2
+  Spur(E1^2)   = 1
+  Spur(E2^2)   = 1
+  Spur(E1 E2)  = 0
+  Spur(M)      = 3
+  Spur(M^2)    = kappa**2*s**2 + 3*rho**2 + 3
+  Spur(M^3)    = 3*sqrt(2)*kappa**2*rho*s**2*cos(delta)/4 + 3*kappa**2*s**2 + 3*sqrt(2)*rho**3*cos(3*delta)/2 + 9*rho**2 + 3
+  det(M)       = sqrt(2)*kappa**2*rho*s**2*cos(delta)/4 - kappa**2*s**2/2 + sqrt(2)*rho**3*cos(3*delta)/2 - 3*rho**2/2 + 1
+  (mit s^2 = 1) = sqrt(2)*kappa**2*rho*cos(delta)/4 - kappa**2/2 + sqrt(2)*rho**3*cos(3*delta)/2 - 3*rho**2/2 + 1   -> kein Term in a und keine Abhaengigkeit von s: a und s gehen in das Spektrum nicht ein
+  det(C(rho, delta)) = sqrt(2)*rho**3*cos(3*delta)/2 - 3*rho**2/2 + 1
+  K_C = Spur(C^2)/Spur(C)^2 = rho**2/3 + 1/3;   K_M = Spur(M^2)/Spur(M)^2 = kappa**2/9 + rho**2/3 + 1/3
+  K_M = 2/3  <=>  rho^2 = [1 - kappa**2/3]   (geschlossen, unabhaengig von delta, a, s)  =>  c = 1/3, rho = sqrt(1 - kappa^2/3)
+  Entwicklung: rho - 1 = -kappa**2/6 - kappa**4/72 + O(kappa**6)  (fuehrend -kappa^2/6)
+  mit kappa = lam*6*sqrt(2/3)*sin(x/2), lam = 2/3:  kappa^2 = 32*sin(x/2)**2/3,  rho^2 = 1 - (32/9) sin^2(x/2) mit x = phi: 16*cos(x)/9 - 7/9
+  det M(rho_cf) - D = -D + kappa**2*sqrt(18 - 6*kappa**2)*cos(delta)/12 + sqrt(6)*(3 - kappa**2)**(3/2)*cos(3*delta)/18 - 1/2
+  mit D = det der Seed-Eigenwerte = -1/2 + cos(3 theta)/sqrt2 (= det C(1, theta)):  rho^3 cos(3 delta) + (kappa^2 rho/2) cos(delta) = cos(3 theta)  [Probe unten, numerisch und exakt]
+  exakte Probe  det M(rho_cf) + 1/2 - (sqrt2/2)[rho^3 cos3d + kappa^2 rho/2 cos d] = 0
+
+======================================================================================================================
+K0  voller Fit an die gemessenen Massen (me, mmu, mtau aus P0 = k525_modell)
+======================================================================================================================
+  P0: lam = 0.6666666666666666, phi = x = 0.0395773407, a0 = 30.0 Grad, a = -a0 - x/2 = -31.133807 Grad;  kappa = lam*6*sqrt(2/3)*sin(x/2) = 0.064625308748  (kappa^2 = 4.1764305308e-03)
+  Massen (MeV): 0.51099895, 105.6583755, 1776.93
+  s = +1: rho = 0.9993003786, delta_e = 132.637720 Grad   (Start START_D = 132.7324 Grad)
+  s = -1: rho = 0.9993003786, delta_e = 132.637720 Grad   (Start START_D = 132.7324 Grad)
+  Soll: rho = 0,9993004, delta_e = 132,6377 Grad  ->  Abweichung rho: -2.14e-08, delta_e: +2.01e-05 Grad  (Rundung der Sollwerte)
+  Eigenwerte von M am Fitpunkt: [0.04035044 0.58021674 2.37943282]  alle > 0: True;  Summe = 3.000000000000
+  K der gemessenen Massen: K = (sum m)/(sum sqrt m)^2 = 0.6666644634 (K - 2/3 = -2.203e-06)
+  K_M am Fitpunkt = Spur(M^2)/9 = 0.6666644634 (K_M - 2/3 = -2.203e-06);  Kmass aus |lambda| = 0.6666644634
+  rho_cf(kappa) = sqrt(1 - kappa^2/3) = 0.9993036858;  rho_fit - rho_cf = -3.307e-06  (Fit an gemessene Massen, K der Massen nicht exakt 2/3)
+
+======================================================================================================================
+K1/K2  Seed-Massen aus K = 2/3 exakt, phi aus m_e/m_mu (rho = 1), Skala aus m_mu; mpmath 40 Stellen
+======================================================================================================================
+  theta (ungestoerte Form, K = 2/3, m_e/m_mu = 0.51099895/105.6583755) = 0.2222220470978679670469634;  phi_seed = pi/12 - theta = 0.039577340701281469492
+  phi_from_masses (k525, scipy) = 0.039577340701281; Differenz zu mpmath -3.64e-16;  P0['phi'] = 0.0395773407 (Differenz -1.28e-12)
+  Seed-Eigenwerte (sqrt m_j ~ 1 + sqrt2 cos(theta + 2 pi k/3), k = 1, 2, 0): 0.0403500901355574, 0.58021168364679, 2.37943822621765; Summe = 3.0; Summe Quadrate = 6.0 (6 <=> K = 2/3)
+  Skala aus m_mu: m_e = 0.51099895, m_mu = 105.6583755, m_tau(Koide) = 1776.96902708 MeV  (gemessen 1776.93 +- 0.09: +0.0390 MeV = +0.434 sigma)
+  Kontrolle Skala aus m_tau = 1776.93: m_mu = 105.656054954 (gem. 105.6583755), m_e = 0.51098772707 (gem. 0.51099895); m_tau/m_mu Koide 16.8180612154 (Skala unabhaengig)
+  kappa_seed = lam*6*sqrt(2/3)*sin(phi_seed/2) = 0.064625308750261204033 (kappa^2 = 0.00417643053107);  a = -30 Grad - phi/2 = -31.1338072933 Grad;  x = phi = 0.0395773407013
+  Konsistenz mpmath-Matrizen vs km.Cmat/E1/E2: max |Delta| = 5.55e-17
+
+  Seed-Fit (mpmath, Eigenwert-Verhaeltnisse e/tau, mu/tau, rho und delta frei), Klassen delta ~ theta + {0, 120, 240} Grad, beide Vorzeichen s:
+   s = +1, Klasse 0: rho = 0.9993036858181022794966, delta_e = 12.7446000984320401 Grad; Eigenwerte ['0.0403500901356', '0.580211683647', '2.37943822622'] (alle > 0: True, Summe 3.0)
+      rho - sqrt(1 - kappa^2/3) = 6.874e-42 (gefordert < 1e-12: True);  Eigenwerte - Seed: ['-3.23e-41', '-2.3e-41', '4.59e-41']
+   s = +1, Klasse 1: rho = 0.9993036858181022794966, delta_e = 132.637564002999287 Grad; Eigenwerte ['0.0403500901356', '0.580211683647', '2.37943822622'] (alle > 0: True, Summe 3.0)
+      rho - sqrt(1 - kappa^2/3) = 6.874e-42 (gefordert < 1e-12: True);  Eigenwerte - Seed: ['3.37e-41', '3.44e-41', '1.38e-40']
+   s = +1, Klasse 2: rho = 0.9993036858181022794966, delta_e = 252.662200164068444 Grad; Eigenwerte ['0.0403500901356', '0.580211683647', '2.37943822622'] (alle > 0: True, Summe 3.0)
+      rho - sqrt(1 - kappa^2/3) = 6.874e-42 (gefordert < 1e-12: True);  Eigenwerte - Seed: ['-2.65e-41', '-3.44e-41', '0.0']
+   s = -1, Klasse 0: rho = 0.9993036858181022794966, delta_e = 12.7446000984320401 Grad; Eigenwerte ['0.0403500901356', '0.580211683647', '2.37943822622'] (alle > 0: True, Summe 3.0)
+      rho - sqrt(1 - kappa^2/3) = 6.874e-42 (gefordert < 1e-12: True);  Eigenwerte - Seed: ['-2.65e-41', '-2.3e-41', '0.0']
+   s = -1, Klasse 1: rho = 0.9993036858181022794966, delta_e = 132.637564002999287 Grad; Eigenwerte ['0.0403500901356', '0.580211683647', '2.37943822622'] (alle > 0: True, Summe 3.0)
+      rho - sqrt(1 - kappa^2/3) = 6.874e-42 (gefordert < 1e-12: True);  Eigenwerte - Seed: ['2.01e-41', '4.59e-41', '0.0']
+   s = -1, Klasse 2: rho = 0.9993036858181022794966, delta_e = 252.662200164068444 Grad; Eigenwerte ['0.0403500901356', '0.580211683647', '2.37943822622'] (alle > 0: True, Summe 3.0)
+      rho - sqrt(1 - kappa^2/3) = 6.874e-42 (gefordert < 1e-12: True);  Eigenwerte - Seed: ['1.87e-41', '3.44e-41', '4.59e-41']
+  => rho_seed (Klasse der Messung, delta_e ~ 132,6 Grad) = 0.9993036858181022795;  1 - rho_seed = 0.0006963141819;  kappa^2/6 = 0.0006960717552;  geschlossene Form sqrt(1 - kappa^2/3) = 0.9993036858181022795;  Rest = 6.874e-42
+     K_M(seed) = Spur(M^2)/9 = 0.66666666666666666667 (2/3 = 0.66666666666666666667)
+
+K2  delta_e: geschlossene Bedingung  rho^3 cos(3 delta) + (kappa^2 rho/2) cos(delta) = cos(3 theta)  mit rho = sqrt(1 - kappa^2/3), in x = cos(delta) ein Polynom 3. Grades:
+  4 rho^3 x^3 + (-3 rho^3 + kappa^2 rho/2) x - cos(3 theta) = 0; Wurzeln x = cos(delta): ['-0.677358420860503', '-0.298004695180394', '0.975363116040896']
+    delta = 12.7446000984320401 Grad (und 347.25539990156796 Grad), cos = 0.975363116040896
+    delta = 107.337799835931556 Grad (und 252.662200164068444 Grad), cos = -0.298004695180394
+    delta = 132.637564002999287 Grad (und 227.362435997000713 Grad), cos = -0.677358420860503
+  Seed-Fit (Klasse 1) delta_e = 132.637564002999287 Grad; theta = 12.7323854134652381 Grad; delta_e - 120 Grad - theta = -0.09482141047 Grad = -0.001654945814 rad
+  Wurzel der Determinantenbedingung naechst zur Klasse: 132.637564002999287 Grad; Rest zum Seed-Fit = 0.0 Grad
+  Probe: det M am Seed-Fit = 0.0557064410646244251;  Produkt der Seed-Eigenwerte = 0.0557064410646244251;  -1/2 + cos(3 theta)/sqrt2 = 0.0557064410646244251
+  Probe: Spur(M^3) am Seed-Fit = 13.6671193231938733;  Summe Seed-Eigenwerte^3 = 13.6671193231938733
+
+  Unterschied Seed-Fit gegen Fit an gemessene Massen (Klasse der Messung, s = +1):
+    rho:     seed 0.9993036858181  gemessen 0.99930037863159  Differenz seed - gemessen = +3.3072e-06
+    delta_e: seed 132.63756400 Grad  gemessen 132.63772011 Grad  Differenz seed - gemessen = -1.5610e-04 Grad (-2.7245e-06 rad)
+  Unsicherheit aus m_tau = 1776,93 +- 0,09 MeV (gemessene Massen, P bei phi = P0): Fit mit m_tau -/+ 0,09:
+    m_tau-0.09  = 1776.84: rho = 0.9992927516, delta_e = 132.638080 Grad
+    m_tau       = 1776.93: rho = 0.9993003786, delta_e = 132.637720 Grad
+    m_tau+0.09  = 1777.02: rho = 0.9993080052, delta_e = 132.637360 Grad
+    => Unsicherheit aus m_tau: sigma(rho) = 7.627e-06, sigma(delta_e) = 6.283e-06 rad = 3.600e-04 Grad
+    Seed - gemessen in sigma: rho +0.434 sigma, delta_e -0.434 sigma
+    (zur Einordnung: der Seed-Fit hat m_tau(Koide) = 1776.969027 MeV, +0.434 sigma)
+  Variante P mit kappa(P0['phi']) statt kappa(phi_seed): rho = 0.999303685818147381, sqrt(1 - kappa^2/3) = 0.999303685818147381, Rest = -1.63e-43 (Seed-Massen aus phi_seed unveraendert)
+
+  Unabhaengigkeit von a und s (numerisch, Seed-Fit-Eigenwerte bei gleichem (rho, delta)):
+    a =     0.00 Grad: max|Eigenwert - Seed| s=+1: 4.59e-41;  s=-1: 4.59e-41
+    a =    30.00 Grad: max|Eigenwert - Seed| s=+1: 5.74e-41;  s=-1: 4.23e-41
+    a =    77.70 Grad: max|Eigenwert - Seed| s=+1: 1.38e-40;  s=-1: 5.74e-41
+    a =  -123.40 Grad: max|Eigenwert - Seed| s=+1: 4.59e-41;  s=-1: 6.46e-41
+
+======================================================================================================================
+K3  alle Loesungen (rho > 0, delta_e in [0, 360)) zu den Seed-Massen
+======================================================================================================================
+  (A) Raster wie H429 `solutions` (7,5-Grad-Raster x rho0 in {0.5, 1, 1.5} + benannte Starts), s = +1:
+    rho = 0.99930369, delta_e =  132.63756 Grad, Eigenwerte [0.04035 0.58021 2.37944], Summe 3.000000, Vorzeichen +++
+    rho = 0.99930369, delta_e =   12.74460 Grad, Eigenwerte [0.04035 0.58021 2.37944], Summe 3.000000, Vorzeichen +++
+    rho = 0.99930369, delta_e =  252.66220 Grad, Eigenwerte [0.04035 0.58021 2.37944], Summe 3.000000, Vorzeichen +++
+    rho = 0.99930369, delta_e =  347.25540 Grad, Eigenwerte [0.04035 0.58021 2.37944], Summe 3.000000, Vorzeichen +++
+    rho = 0.99930369, delta_e =  227.36244 Grad, Eigenwerte [0.04035 0.58021 2.37944], Summe 3.000000, Vorzeichen +++
+    rho = 0.99930369, delta_e =  107.33780 Grad, Eigenwerte [0.04035 0.58021 2.37944], Summe 3.000000, Vorzeichen +++
+    rho = 1.05390270, delta_e =   14.30519 Grad, Eigenwerte [-0.04147  0.59625  2.44521], Summe 3.000000, Vorzeichen -++
+    rho = 1.05390270, delta_e =  254.23965 Grad, Eigenwerte [-0.04147  0.59625  2.44521], Summe 3.000000, Vorzeichen -++
+    rho = 1.05390270, delta_e =  105.76035 Grad, Eigenwerte [-0.04147  0.59625  2.44521], Summe 3.000000, Vorzeichen -++
+    rho = 1.05390270, delta_e =  134.21710 Grad, Eigenwerte [-0.04147  0.59625  2.44521], Summe 3.000000, Vorzeichen -++
+    rho = 1.05390270, delta_e =  225.78290 Grad, Eigenwerte [-0.04147  0.59625  2.44521], Summe 3.000000, Vorzeichen -++
+    rho = 1.05390270, delta_e =  345.69481 Grad, Eigenwerte [-0.04147  0.59625  2.44521], Summe 3.000000, Vorzeichen -++
+    rho = 2.07790531, delta_e =  251.44811 Grad, Eigenwerte [-0.94622  0.0658   3.88041], Summe 3.000000, Vorzeichen -++
+    rho = 2.07790531, delta_e =  228.55752 Grad, Eigenwerte [-0.94622  0.0658   3.88041], Summe 3.000000, Vorzeichen -++
+    rho = 2.07790531, delta_e =  108.55189 Grad, Eigenwerte [-0.94622  0.0658   3.88041], Summe 3.000000, Vorzeichen -++
+    rho = 2.07790531, delta_e =  131.44248 Grad, Eigenwerte [-0.94622  0.0658   3.88041], Summe 3.000000, Vorzeichen -++
+    rho = 2.07790531, delta_e =  348.53066 Grad, Eigenwerte [-0.94622  0.0658   3.88041], Summe 3.000000, Vorzeichen -++
+    rho = 2.07790531, delta_e =   11.46934 Grad, Eigenwerte [-0.94622  0.0658   3.88041], Summe 3.000000, Vorzeichen -++
+    rho = 2.19476299, delta_e =  129.83542 Grad, Eigenwerte [-0.98963 -0.06882  4.05845], Summe 3.000000, Vorzeichen --+
+    rho = 2.19476299, delta_e =  230.16458 Grad, Eigenwerte [-0.98963 -0.06882  4.05845], Summe 3.000000, Vorzeichen --+
+    rho = 2.19476299, delta_e =  110.15961 Grad, Eigenwerte [-0.98963 -0.06882  4.05845], Summe 3.000000, Vorzeichen --+
+    rho = 2.19476299, delta_e =    9.86271 Grad, Eigenwerte [-0.98963 -0.06882  4.05845], Summe 3.000000, Vorzeichen --+
+    rho = 2.19476299, delta_e =  249.84039 Grad, Eigenwerte [-0.98963 -0.06882  4.05845], Summe 3.000000, Vorzeichen --+
+    rho = 2.19476299, delta_e =  350.13729 Grad, Eigenwerte [-0.98963 -0.06882  4.05845], Summe 3.000000, Vorzeichen --+
+    Anzahl Raster-Loesungen: 24; nach rho: 0.999: 6, 1.054: 6, 2.078: 6, 2.195: 6
+    Mit genau den Start-rho0 von H429 {0.5, 1, 1.5}: 20 Loesungen, nach rho: 0.999: 6, 1.054: 6, 2.078: 6, 2.195: 2  (rho0 = 2, 2.5 ergaenzt die fehlenden des rho ~ 2,19-Zweigs)
+
+  (B) exakt: Eigenwerte von M = eps_j * c * s_j (s_j Seed-Eigenwerte, eps_j = +-1), Spur M = 3 => c = 3/sum(eps_j s_j). Spur(M^2) = 6 c^2 => rho^2 = (6 c^2 - 3 - kappa^2)/3; det M = c^3 prod(eps) prod(s) => Kubik in x = cos(delta).
+    Muster +++: c = 1.00000000, rho = 0.99930369, Kubik-Wurzeln x = cos(delta): [ 0.97536312 -0.67735842 -0.2980047 ]
+       delta =   12.74460 Grad: Eigenwerte [0.04035 0.58021 2.37944], Massenverhaeltnisse = Seed: True
+       delta =  347.25540 Grad: Eigenwerte [0.04035 0.58021 2.37944], Massenverhaeltnisse = Seed: True
+       delta =  132.63756 Grad: Eigenwerte [0.04035 0.58021 2.37944], Massenverhaeltnisse = Seed: True
+       delta =  227.36244 Grad: Eigenwerte [0.04035 0.58021 2.37944], Massenverhaeltnisse = Seed: True
+       delta =  107.33780 Grad: Eigenwerte [0.04035 0.58021 2.37944], Massenverhaeltnisse = Seed: True
+       delta =  252.66220 Grad: Eigenwerte [0.04035 0.58021 2.37944], Massenverhaeltnisse = Seed: True
+    Muster -++ (e neg.): c = 1.02764368, rho = 1.05390270, Kubik-Wurzeln x = cos(delta): [ 0.96899334 -0.69737906 -0.27161429]
+       delta =   14.30519 Grad: Eigenwerte [-0.04147  0.59625  2.44521], Massenverhaeltnisse = Seed: True
+       delta =  345.69481 Grad: Eigenwerte [-0.04147  0.59625  2.44521], Massenverhaeltnisse = Seed: True
+       delta =  134.21710 Grad: Eigenwerte [-0.04147  0.59625  2.44521], Massenverhaeltnisse = Seed: True
+       delta =  225.78290 Grad: Eigenwerte [-0.04147  0.59625  2.44521], Massenverhaeltnisse = Seed: True
+       delta =  105.76035 Grad: Eigenwerte [-0.04147  0.59625  2.44521], Massenverhaeltnisse = Seed: True
+       delta =  254.23965 Grad: Eigenwerte [-0.04147  0.59625  2.44521], Massenverhaeltnisse = Seed: True
+    Muster +-+ (mu neg.): c = 1.63081002, rho = 2.07790531, Kubik-Wurzeln x = cos(delta): [ 0.98003124 -0.66186779 -0.31816345]
+       delta =   11.46934 Grad: Eigenwerte [-0.94622  0.0658   3.88041], Massenverhaeltnisse = Seed: True
+       delta =  348.53066 Grad: Eigenwerte [-0.94622  0.0658   3.88041], Massenverhaeltnisse = Seed: True
+       delta =  131.44248 Grad: Eigenwerte [-0.94622  0.0658   3.88041], Massenverhaeltnisse = Seed: True
+       delta =  228.55752 Grad: Eigenwerte [-0.94622  0.0658   3.88041], Massenverhaeltnisse = Seed: True
+       delta =  108.55189 Grad: Eigenwerte [-0.94622  0.0658   3.88041], Massenverhaeltnisse = Seed: True
+       delta =  251.44811 Grad: Eigenwerte [-0.94622  0.0658   3.88041], Massenverhaeltnisse = Seed: True
+    Muster ++- (tau neg., c < 0): c = -1.70563430, rho = 2.19476299, Kubik-Wurzeln x = cos(delta): [ 0.98522101 -0.64058447 -0.34463654]
+       delta =    9.86271 Grad: Eigenwerte [-0.98963 -0.06882  4.05845], Massenverhaeltnisse = Seed: True
+       delta =  350.13729 Grad: Eigenwerte [-0.98963 -0.06882  4.05845], Massenverhaeltnisse = Seed: True
+       delta =  129.83542 Grad: Eigenwerte [-0.98963 -0.06882  4.05845], Massenverhaeltnisse = Seed: True
+       delta =  230.16458 Grad: Eigenwerte [-0.98963 -0.06882  4.05845], Massenverhaeltnisse = Seed: True
+       delta =  110.15961 Grad: Eigenwerte [-0.98963 -0.06882  4.05845], Massenverhaeltnisse = Seed: True
+       delta =  249.84039 Grad: Eigenwerte [-0.98963 -0.06882  4.05845], Massenverhaeltnisse = Seed: True
+
+  exakte Loesungen: 24 (alle Massenverhaeltnisse = Seed: True); je rho: 0.999: 6, 1.054: 6, 2.078: 6, 2.195: 6
+  im Raster nicht gefunden: [];  Raster ohne exaktes Gegenstueck: []
+
+  Fortsetzung der Stoerung t*P von t = 1 nach t = 0 (Seed-Massenverhaeltnisse fest, Spurbedingung Spur M = 3 fest; kappa -> t kappa):
+    Start t=1: Muster +++                    rho = 0.999304, delta =   12.7446 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.000000, delta =   12.7324 Grad; rho(0) falls erreicht: 1.000000
+    Start t=1: Muster +++                    rho = 0.999304, delta =  107.3378 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.000000, delta =  107.2676 Grad; rho(0) falls erreicht: 1.000000
+    Start t=1: Muster +++                    rho = 0.999304, delta =  132.6376 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.000000, delta =  132.7324 Grad; rho(0) falls erreicht: 1.000000
+    Start t=1: Muster +++                    rho = 0.999304, delta =  227.3624 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.000000, delta =  227.2676 Grad; rho(0) falls erreicht: 1.000000
+    Start t=1: Muster +++                    rho = 0.999304, delta =  252.6622 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.000000, delta =  252.7324 Grad; rho(0) falls erreicht: 1.000000
+    Start t=1: Muster +++                    rho = 0.999304, delta =  347.2554 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.000000, delta =  347.2676 Grad; rho(0) falls erreicht: 1.000000
+    Start t=1: Muster -++ (e neg.)           rho = 1.053903, delta =   14.3052 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.054563, delta =   14.2927 Grad; rho(0) falls erreicht: 1.054563
+    Start t=1: Muster -++ (e neg.)           rho = 1.053903, delta =  105.7603 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.054563, delta =  105.7073 Grad; rho(0) falls erreicht: 1.054563
+    Start t=1: Muster -++ (e neg.)           rho = 1.053903, delta =  134.2171 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.054563, delta =  134.2927 Grad; rho(0) falls erreicht: 1.054563
+    Start t=1: Muster -++ (e neg.)           rho = 1.053903, delta =  225.7829 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.054563, delta =  225.7073 Grad; rho(0) falls erreicht: 1.054563
+    Start t=1: Muster -++ (e neg.)           rho = 1.053903, delta =  254.2397 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.054563, delta =  254.2927 Grad; rho(0) falls erreicht: 1.054563
+    Start t=1: Muster -++ (e neg.)           rho = 1.053903, delta =  345.6948 Grad -> t=0 erreicht               t_end = 0.000000, rho = 1.054563, delta =  345.7073 Grad; rho(0) falls erreicht: 1.054563
+    Start t=1: Muster +-+ (mu neg.)          rho = 2.077905, delta =   11.4693 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.078240, delta =   11.4668 Grad; rho(0) falls erreicht: 2.078240
+    Start t=1: Muster +-+ (mu neg.)          rho = 2.077905, delta =  108.5519 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.078240, delta =  108.5332 Grad; rho(0) falls erreicht: 2.078240
+    Start t=1: Muster +-+ (mu neg.)          rho = 2.077905, delta =  131.4425 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.078240, delta =  131.4668 Grad; rho(0) falls erreicht: 2.078240
+    Start t=1: Muster +-+ (mu neg.)          rho = 2.077905, delta =  228.5575 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.078240, delta =  228.5332 Grad; rho(0) falls erreicht: 2.078240
+    Start t=1: Muster +-+ (mu neg.)          rho = 2.077905, delta =  251.4481 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.078240, delta =  251.4668 Grad; rho(0) falls erreicht: 2.078240
+    Start t=1: Muster +-+ (mu neg.)          rho = 2.077905, delta =  348.5307 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.078240, delta =  348.5332 Grad; rho(0) falls erreicht: 2.078240
+    Start t=1: Muster ++- (tau neg., c < 0)  rho = 2.194763, delta =    9.8627 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.195080, delta =    9.8608 Grad; rho(0) falls erreicht: 2.195080
+    Start t=1: Muster ++- (tau neg., c < 0)  rho = 2.194763, delta =  110.1596 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.195080, delta =  110.1392 Grad; rho(0) falls erreicht: 2.195080
+    Start t=1: Muster ++- (tau neg., c < 0)  rho = 2.194763, delta =  129.8354 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.195080, delta =  129.8608 Grad; rho(0) falls erreicht: 2.195080
+    Start t=1: Muster ++- (tau neg., c < 0)  rho = 2.194763, delta =  230.1646 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.195080, delta =  230.1392 Grad; rho(0) falls erreicht: 2.195080
+    Start t=1: Muster ++- (tau neg., c < 0)  rho = 2.194763, delta =  249.8404 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.195080, delta =  249.8608 Grad; rho(0) falls erreicht: 2.195080
+    Start t=1: Muster ++- (tau neg., c < 0)  rho = 2.194763, delta =  350.1373 Grad -> t=0 erreicht               t_end = 0.000000, rho = 2.195080, delta =  350.1392 Grad; rho(0) falls erreicht: 2.195080
+
+  Zaehlung: an t = 0 mit rho(0) = 1 haengen 6 Loesungen (Muster +++ ), Endpunkte delta(0) in Grad: [np.float64(12.732385), np.float64(107.267615), np.float64(132.732385), np.float64(227.267615), np.float64(252.732385), np.float64(347.267615)]  (theta = 12.732385, theta + 120 = 132.732385, theta + 240 = 252.732385, und gespiegelt)
+  an t = 0 erreicht mit rho(0) != 1: [('-++ (e neg.)', 1.05456, np.float64(14.2927)), ('-++ (e neg.)', 1.05456, np.float64(105.7073)), ('-++ (e neg.)', 1.05456, np.float64(134.2927)), ('-++ (e neg.)', 1.05456, np.float64(225.7073)), ('-++ (e neg.)', 1.05456, np.float64(254.2927)), ('-++ (e neg.)', 1.05456, np.float64(345.7073)), ('+-+ (mu neg.)', 2.07824, np.float64(11.4668)), ('+-+ (mu neg.)', 2.07824, np.float64(108.5332)), ('+-+ (mu neg.)', 2.07824, np.float64(131.4668)), ('+-+ (mu neg.)', 2.07824, np.float64(228.5332)), ('+-+ (mu neg.)', 2.07824, np.float64(251.4668)), ('+-+ (mu neg.)', 2.07824, np.float64(348.5332)), ('++- (tau neg., c < 0)', 2.19508, np.float64(9.8608)), ('++- (tau neg., c < 0)', 2.19508, np.float64(110.1392)), ('++- (tau neg., c < 0)', 2.19508, np.float64(129.8608)), ('++- (tau neg., c < 0)', 2.19508, np.float64(230.1392)), ('++- (tau neg., c < 0)', 2.19508, np.float64(249.8608)), ('++- (tau neg., c < 0)', 2.19508, np.float64(350.1392))]
+  enden vor t = 0: []
+  Die anderen Zweige bei t = 0 (Stoerung ausgeschaltet; C allein, Muster der Eigenvorzeichen bleibt fest, da die Eigenwerte eps_j c s_j von t unabhaengig sind):
+    Muster +++                     : rho(0) = 1.000000, K_C(0) = (1 + rho^2)/3 = 0.666667, K_C(0) - 2/3 = +0.0000e+00; Eigenwerte [0.04035 0.58021 2.37944]; K der Massen (|lambda|) = 0.666666666667; N_C = +0.0000
+    Muster -++ (e neg.)            : rho(0) = 1.054563, K_C(0) = (1 + rho^2)/3 = 0.704034, K_C(0) - 2/3 = +3.7368e-02; Eigenwerte [-0.04147  0.59625  2.44521]; K der Massen (|lambda|) = 0.666666666667; N_C = -1.0089
+    Muster +-+ (mu neg.)           : rho(0) = 2.078240, K_C(0) = (1 + rho^2)/3 = 1.773028, K_C(0) - 2/3 = +1.1064e+00; Eigenwerte [-0.94622  0.0658   3.88041]; K der Massen (|lambda|) = 0.666666666667; N_C = -29.8717
+    Muster ++- (tau neg., c < 0)   : rho(0) = 2.195080, K_C(0) = (1 + rho^2)/3 = 1.939459, K_C(0) - 2/3 = +1.2728e+00; Eigenwerte [-0.98963 -0.06882  4.05845]; K der Massen (|lambda|) = 0.666666666667; N_C = -34.3654
+  Kontrolle Zweig +++ (Klasse der Messung): rho(t)-1 = -t^2 kappa^2/6 - ..., delta(t) - delta(0) in Grad:
+    t =  1.00: rho - 1 = -6.963142e-04, delta - delta(0) = -0.094821 Grad
+    t =  0.50: rho - 1 = -1.740331e-04, delta - delta(0) = -0.023636 Grad
+    t =  0.25: rho - 1 = -4.350543e-05, delta - delta(0) = -0.005905 Grad
+    t =  0.10: rho - 1 = -6.960742e-06, delta - delta(0) = -0.000945 Grad
+    t =  0.00: rho - 1 = +0.000000e+00, delta - delta(0) = +0.000000 Grad
+
+======================================================================================================================
+K4  Kette ohne Zirkel; Selbstkonsistenz-Variante; rho = 1 festgehalten
+======================================================================================================================
+  Kette (Reihenfolge der Eingaben):
+   (1) phi aus (m_e/m_mu, K = 2/3) an der UNGESTOERTEN Form (rho = 1, P = 0): phi = 0.0395773407012815   [phi_from_masses]
+   (2) P aus phi, lam = 2/3, a0 = 30 Grad, Bit s: kappa = 0.064625308750, a = -31.133807 Grad (a und s gehen ins Spektrum nicht ein)
+   (3) Seed-Massen (K = 2/3 exakt, phi, Skala m_mu): m_tau(Koide) = 1776.969027 MeV; Seed-Eigenwerte = Brannen-Wurzeln zu theta = pi/12 - phi
+   (4) (rho, delta_e) aus 'M = C + P hat die Seed-Eigenwerte': rho = sqrt(1 - kappa^2/3) = 0.999303685818102, delta_e aus der Kubik (K2): 132.637564002999 Grad
+   => P haengt von phi ab, phi nicht von (rho, delta_e): kein Zirkel; (rho, delta_e) sind Ausgabe, nicht Eingabe.
+
+  Selbstkonsistenz-Variante: phi' := pi/12 - delta_e,bare + Klasse (delta_e,bare = delta_e - 120 Grad der Klasse der Messung); Fit an die GEMESSENEN Massen:
+    Iter 0: x = 0.0395773407 -> kappa = 0.06462531, rho = 0.999300379, delta_e = 132.637720 Grad -> x' = pi/12 - (delta_e - 120) = 0.0412295620 (x' - x = +1.652e-03)
+    Iter 1: x = 0.0412295620 -> kappa = 0.06732282, rho = 0.999241013, delta_e = 132.629605 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413712044 (x' - x = +1.416e-04)
+    Iter 2: x = 0.0413712044 -> kappa = 0.06755408, rho = 0.999235811, delta_e = 132.628893 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413836212 (x' - x = +1.242e-05)
+    Iter 3: x = 0.0413836212 -> kappa = 0.06757435, rho = 0.999235354, delta_e = 132.628831 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413847117 (x' - x = +1.091e-06)
+    Iter 4: x = 0.0413847117 -> kappa = 0.06757613, rho = 0.999235314, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848075 (x' - x = +9.580e-08)
+    Iter 5: x = 0.0413848075 -> kappa = 0.06757628, rho = 0.999235310, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848159 (x' - x = +8.415e-09)
+    Iter 6: x = 0.0413848159 -> kappa = 0.06757630, rho = 0.999235310, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848167 (x' - x = +7.392e-10)
+    Iter 7: x = 0.0413848167 -> kappa = 0.06757630, rho = 0.999235310, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848167 (x' - x = +6.494e-11)
+    Iter 8: x = 0.0413848167 -> kappa = 0.06757630, rho = 0.999235310, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848167 (x' - x = +5.705e-12)
+    Iter 9: x = 0.0413848167 -> kappa = 0.06757630, rho = 0.999235310, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848167 (x' - x = +5.009e-13)
+    Iter 10: x = 0.0413848167 -> kappa = 0.06757630, rho = 0.999235310, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848167 (x' - x = +4.396e-14)
+    Iter 11: x = 0.0413848167 -> kappa = 0.06757630, rho = 0.999235310, delta_e = 132.628825 Grad -> x' = pi/12 - (delta_e - 120) = 0.0413848167 (x' - x = +3.997e-15)
+    Start x = phi = 0.0395773407; Fixpunkt x_f = 0.0413848167; Abstand zu phi: +1.8075e-03 rad (+2317 sigma_phi mit 7,8e-7); relativ +4.567%
+    Hinweis: ohne P (rho=1, P=0) waere delta_e,bare = theta = pi/12 - phi exakt; P verschiebt delta_e um -0.0947 Grad (= -1.65222e-03 rad); die Verschiebung ist ~kappa^2-gross, die Rueckkopplung ist nicht klein: kappa waechst um +4.57% (nur berichtet).
+    Variante mit festen Seed-Massenverhaeltnissen: Fixpunkt x_f = 0.0413878047 (Abstand zu phi_seed +1.8105e-03 rad)
+
+  rho = 1 festgehalten, mit P (kappa aus phi, Massen gemessen); Verweis H495 C4. Klassen delta_t = 2/9 + {0,120,240} Grad, s = +1 (s = -1 identisch):
+   (a) Klasse 2/9      delta = 2/9 fest: m_mu/m_e = 211.0031 (+2.048%), m_tau = 1782.058 MeV (+57 sigma); K der Massen = 0.66713071 (K-2/3 = +4.640e-04); K_M = 0.66713071; Eigenwerte [0.0399  0.57963 2.38046]
+   (a) Klasse 2/9+120  delta = 2/9 fest: m_mu/m_e = 234.9507 (+13.630%), m_tau = 1765.897 MeV (-123 sigma); K der Massen = 0.66713071 (K-2/3 = +4.640e-04); K_M = 0.66713071; Eigenwerte [0.03798 0.58214 2.37988]
+   (a) Klasse 2/9+240  delta = 2/9 fest: m_mu/m_e = 229.1122 (+10.806%), m_tau = 1769.599 MeV (-81 sigma); K der Massen = 0.66713071 (K-2/3 = +4.640e-04); K_M = 0.66713071; Eigenwerte [0.03842 0.58156 2.38002]
+   (b) Klasse 2/9      rho = 1, delta frei (an m_e/m_mu): delta = 12.71183 Grad; m_tau = 1785.209 MeV (+92 sigma); K der Massen = 0.66713071 (K-2/3 = +4.640e-04)
+   (b) Klasse 2/9+120  rho = 1, delta frei (an m_e/m_mu): delta = 132.60473 Grad; m_tau = 1785.209 MeV (+92 sigma); K der Massen = 0.66713071 (K-2/3 = +4.640e-04)
+   (b) Klasse 2/9+240  rho = 1, delta frei (an m_e/m_mu): delta = 252.62932 Grad; m_tau = 1785.209 MeV (+92 sigma); K der Massen = 0.66713071 (K-2/3 = +4.640e-04)
+   Allgemein bei rho = 1: Spur(M^2) = 6 + kappa^2 => K_M = 2/3 + kappa^2/9 = 2/3 + 4.6405e-04 (alle Eigenwerte > 0 vorausgesetzt, dann K der Massen = K_M).
+   Der Fit mit rho frei kompensiert genau das: rho^2 = 1 - kappa^2/3 gibt K_M = 2/3 (Seed-Massen); bei den gemessenen Massen K der Massen = 2/3 -2.20e-06.
+
+======================================================================================================================
+K5 (Rechenteil)  N aus H471: K = 2/3 - N/(3 a^2), a = Spur des sqrt(m)-Vektors (= Summe der Eigenwerte = 3), N = a^2 (2 - 3K) (N = a^2 - b^2, N = 0 <=> lichtartig)
+======================================================================================================================
+  Allgemein: K_C = (1 + rho^2)/3  =>  N_C = 9 (1 - rho^2);   K_M = (3 + 3 rho^2 + kappa^2)/9 =>  N_M = 3 (3 - 3 rho^2 - kappa^2) = 9 (1 - rho^2) - 3 kappa^2  (exakt aus den Spuren von K1; a = 3 fuer C und M)
+  C allein bei rho = 0.9993004 (Fit): Eigenwerte [0.042738 0.578276 2.378986]; K_C = 0.6662004156 (= (1+rho^2)/3 = 0.6662004156); N_C = 1.258878e-02; 9(1-rho^2) = 1.258878e-02; K_C - 2/3 = -4.6625e-04
+  C allein bei rho = 0,9993004 exakt: K_C - 2/3 = -4.6624e-04, N_C = 1.258840e-02
+  M am Fitpunkt (gemessene Massen): Eigenwerte [0.04035  0.580217 2.379433]; K_M = 0.6666644634 (K_M - 2/3 = -2.2033e-06); N_M = 5.948781e-05; Formel 9(1-rho^2) - 3 kappa^2 = 5.948781e-05
+     Aufteilung: 9(1-rho^2) = 1.258878e-02, 3 kappa^2 = 1.252929e-02; N_M/N_C = 0.0047  (N_M ist 0.005 mal so gross wie N_C; Rest N_M entspricht K der gemessenen Massen - 2/3)
+  M am Seed-Fitpunkt: K_M - 2/3 = +1.110e-16, N_M = 0.000e+00  (Null bis auf Rechengenauigkeit der Seed-Fit-Eigenwerte)
+  C bei rho = 1 (ungestoerte Form): N_C = 7.994e-15, K_C - 2/3 = -2.220e-16
+  Fazit (nur Rechnung): die lichtartige Bedingung N = 0 gilt fuer C allein nur bei rho = 1; fuer M gilt sie bei rho^2 = 1 - kappa^2/3. Beides sind verschiedene Matrizen; die Seed-Massen (K = 2/3) erfuellen N = 0 fuer M, nicht fuer C.
+
+Ende k727.
