@@ -257,3 +257,16 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Statistik (6 Paare × 300 Anfangsdaten): OP5-Kriterien bei t = ½ erfüllt 1,8 % gegen 2,3 %, Dauer J > 0 im Median 2,43 gegen 2,59. Innerhalb der Streuung gleich.
     - Einordnung: die Dynamik bevorzugt keine der zwei Lagen. Mit G als Erzeuger ist das Bit dynamisch unsichtbar; nur ein M, das einzelne Sonden auszeichnet,
       sieht es, und auch dann ohne klare Vorliebe. Das letzte Bit bleibt Wahl. Register, Seed-Liste unverändert, OP5 offen.
+39. Marc 21:33/21:36: Braucht es überhaupt ein Austauschteilchen? Idee: der Vermittler ist eine Energieverteilung auf die anderen Sonden, angeregt vom Kern selbst;
+    Grenzfall zwei Sonden / zwei Sektoren mitgedacht (`k_kern_verteilung_out.txt`; Sonden-Raum, Zuordnung aus Punkt 35, Start: Anregung auf der Kern-Sonde (0, +) = e₀).
+    - Zeitgemittelte Besetzung nach Erzeuger:
+      (a) G: bleibt ganz im Kern-Paar (0+, 4+), nichts geht hinaus (G koppelt nur Bahnpaare).
+      (b) linke Kanten nur auf Oktant-Paaren und Bahnpaaren: 25 % gehen hinaus, aber nur auf eine Nachbar-Sonde (1−).
+      (c) volle Zeitmatrix aus Punkt 33 (alle 120 Paare, linke Kanten): 47 % verlassen den Kern und verteilen sich gleichmäßig auf alle 14 übrigen Sonden (je 1/30).
+      (d) Nullteiler L(z): 50 % auf zwei Sonden.
+    - Grenzfall zwei Sonden: J = tr(u†Cu) = tr C = 0 für jedes unitäre 2×2-u, keine laufende Zeit (Zwei-Sonden-Ausschluss, OP5). Im OP5-Original kommt J > 0 nur, weil
+      eine dritte Mode besetzt ist, die weder M noch C sieht. Die Besetzung weiterer Moden ist also genau das, was den Zwei-Sonden-Ausschluss aufhebt.
+    - Klarstellung zu Punkt 22: die 4 Nullmoden der Nullteiler-Kopplung sind der Kern von L(z) (Blöcke e₄…e₇, e₁₂…e₁₅), nicht das Kern-Paar span{e₀, e₈}; L(z)e₀ ≠ 0.
+    - Einordnung (Lesart): ein eigenes Austauschteilchen ist im Bild nicht nötig. Mit der vollen Zeitmatrix regt der Kern alle übrigen Sonden gleichmäßig an, und diese
+      Verteilung spielt die Rolle der dritten OP5-Mode. Mit G allein bleibt der Kern abgeschlossen; die Verteilung braucht Kopplungen über die Bahnpaare hinaus.
+      Nicht gerechnet: ob diese Verteilung im OP5-Lauf selbst J > 0, H > 0, ä > 0 gibt. Register, Seed-Liste unverändert, OP5 offen.
