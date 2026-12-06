@@ -1,0 +1,18 @@
+Chiralität ω: ω² = 1: True ; Spur ω = 0.0
+Kanten links:
+    ('Kern-Kreis', '−ω (Zeit + auf ω=−1)') : 56
+    ('übrige', '−ω (Zeit + auf ω=−1)') : 168
+Kanten rechts:
+    ('Kern-Kreis', '+ω (Zeit + auf ω=+1)') : 56
+    ('übrige', '+ω (Zeit + auf ω=+1)') : 168
+Kanten gemischt (Bahnpaar rechts, Oktant links):
+    ('Kern-Kreis', 'anders (auf ω=+1 identisch: False, auf ω=−1 identisch: False)') : 56
+    ('übrige', 'anders (auf ω=+1 identisch: False, auf ω=−1 identisch: False)') : 168
+
+G = −½L(e8) − R(e8): schief: True ; Eigenwerte i· [(np.float64(-1.5), 1), (np.float64(-0.5), 7), (np.float64(0.5), 7), (np.float64(1.5), 1)]
+Ĝ vertauscht mit ω: True
+   Hebung exp(2π·Ĝ): −ω (Zeit + auf ω=−1) ; im Vektorbild exp( 2π G) = 1: False
+   Hebung exp(4π·Ĝ): +1 ; im Vektorbild exp( 4π G) = 1: True
+   iĜ auf ω=+1: Spur 0.0, Eigenwerte [(np.float64(-2.5), 1), (np.float64(-1.5), 21), (np.float64(-0.5), 42), (np.float64(0.5), 42), (np.float64(1.5), 21), (np.float64(2.5), 1)]
+   iĜ auf ω=−1: Spur 0.0, Eigenwerte [(np.float64(-2.0), 7), (np.float64(-1.0), 36), (np.float64(-0.0), 42), (np.float64(1.0), 36), (np.float64(2.0), 7)]
+Umlauf mit linken Kanten = Hebung von exp(2πG): 224 von 224 (unabhängig von der γ-Konvention)
