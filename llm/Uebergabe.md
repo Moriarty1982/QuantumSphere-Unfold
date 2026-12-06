@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H508 (k739) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H508)“
+
+- H508 trägt teilweise: J_ab(θ) = ⟨U_a, Γ(θ)U_b⟩ = −cos(θ − θ_ab)(n_a × n_b) exakt (Strom = Projektion auf U_aŪ_b); Richtung folgt aus Kopplung, Winkel θ_ab nur mit Regel „Symbol = Strom“ (nicht im Bestand, Lesart H258). Vorab 7e22205. Ordner `notes/research/hilbert_shift_felder_2026_11_24/stromrichtung_grund_h508/`.
+- Seed gleich (6/1/8), Register unverändert. H503–H508 in keiner Runde (nächste v5-r32). Artikel auf v5-r29.
+- Nächste freie Nummern: H509, k740.
+
 ## 06.12.2026 · H507 (k738) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H507)“
 
 - H507 trägt teilweise: L(U_a)L(U_b) koppelt in (N) nur auf Kante {a,b}, äquivariant, Strom 5/9 + Ũ 4/9, T/C < 1e-31; Assoziator 0 ⇒ L(U_a)L(U_b) = L(U_aU_b). Im Bestand nur Struktur (H287/H289). Vorab 5cb05ee. Ordner `notes/research/hilbert_shift_felder_2026_11_24/zwei_kopien_term_h507/`.
