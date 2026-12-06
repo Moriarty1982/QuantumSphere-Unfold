@@ -232,3 +232,12 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Mit Schnitt längs E bleiben 2 Klassen (je 168 Zuordnungen), getrennt nur durch die Fano-Lage; keine Fano-Gerade liegt ganz auf E/B-Halbachsen.
     - Einordnung: von den 5 Bits aus Punkt 27 bleibt mit den zwei gesetzten Regeln (Halbebene, T tauscht) noch 1 Bit (Fano-Lage). Beide Regeln sind gesetzt,
       nicht hergeleitet. Register, Seed-Liste unverändert.
+36. Marc 20:44 (Karte „Fano-Lage deuten“): was trennt die zwei Klassen, die nach Punkt 35 bleiben? (`k_kummer_fano_out.txt`)
+    - Keine Händigkeit: die Gegen-Algebra (x·y ↦ y·x) ändert nur Vorzeichen, nicht die Fano-Geraden. G und die linken Kanten sehen beide Lagen gleich
+      (alle vier Kreise −1 in beiden).
+    - Die Lagen gehen durch den Tausch der zwei Sonden auf allen vier Lichtlinien-Halbachsen (s ↦ −s für k = 1, 3, 5, 7; E/B-Sonden fest) ineinander über:
+      336 von 336, HC-Regel und Schnitt längs E bleiben erhalten. Tauscht man nur auf einer Lichtlinie oder nur bei k = 1, verlässt man die Auswahl.
+    - Bei k = 1 ist das der Tausch M ↔ T (Paar an L1+). Lesart: das letzte Bit ist der Frame-Tausch J_B (H297, r02.3), gemeinsam auf allen Lichtlinien ausgeführt.
+      Unter dem angenommenen Postulat Frame-Gleichberechtigung (Tausch J) sind die zwei Klassen dann gleichwertig: das Bit ist eine Symmetrie, keine Wahl.
+    - Einordnung: mit den Regeln aus Punkt 27 und 35 (HC auf Licht, Halbebene längs E, T tauscht die Hälften) ist die Zuordnung bis auf GL(3,2) und den Frame-Tausch
+      eindeutig. Dass der Sonden-Tausch auf den Lichtlinien J_B ist, ist Lesart (nicht gerechnet). Register, Seed-Liste unverändert.
