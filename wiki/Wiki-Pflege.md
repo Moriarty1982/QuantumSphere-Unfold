@@ -372,6 +372,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **06.12.2026, H490 (Ruhend und getragen als Gewicht-2-Paar, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**06.12.2026, H494 (H102 ohne Zählung, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **06.12.2026, H493 (lineare Fläche und einseitige Rate, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **06.12.2026, H492 (Lesart ½ ln 3 zu vollständigem Modellstand, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.

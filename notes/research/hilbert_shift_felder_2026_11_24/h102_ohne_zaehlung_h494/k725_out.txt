@@ -1,0 +1,71 @@
+=== k725 H494, mpmath dps=40; Formel wie k224 (H102); Summen bis k = 1500 ===
+
+--- K0 Kontrolle ---
+gamma_L = 1.8646997646093725635  gamma_T = 0.12738402314094803287  gamma_M(G1) = 0.23753295796592066436
+G1: theta_e = 0.222210561471  m_tau = 1777.13415546 +- 4.09e-5 MeV; rho^2 = 0.5000139825 ; Anzahl Wurzeln fuer rho^2 im Bereich 0.30..0.80: 2
+Monotonie m_tau(gamma) auf [0.20, 0.28] (17 Stuetzstellen): True -> keine Nebenloesung im Intervall
+Bestimmung (i): gamma(m_tau = 1776.93) = 0.237447755370743  soll 0.2374478 (H492)
+   +1 sigma (m_tau = 1776.84 -> gamma = 0.23748531805 ), -1 sigma (m_tau = 1777.02 -> 0.237410189658 )
+   1sigma-Intervall gamma: [ 0.237410189658 ; 0.23748531805 ], sigma_gamma = 3.75642e-5
+   2sigma-Intervall gamma: [ 0.237372620913 ; 0.237522877697 ]
+K0 bestanden: True (theta_e = 0.2222106 +-1e-7, m_tau = 1777.134 +-0.001, gamma_i = 0.2374478 +-1e-7)
+
+--- Bestimmung (ii): phi (Z3) ---
+Bestand: phi = x = pi/12 - delta*, delta* aus den Polmassen unter J (K = 2/3, Brannen-Form sqrt(m_k) = mu(1 + sqrt2 cos(delta + 2 pi k/3))).
+Fundstellen: k525_modell.py:26 (phi = 0.0395773407, sigma 7.8e-7, 'aus m_e/m_mu unter J'), k525_modell.py:70 phi_from_masses (rho^2 = 1/2 fest),
+   r73 (v4100_r73_round.tex:38) delta* = 0.2222220 'under J from m_tau', sigma ~ 7.8e-7; H158d: delta_exp = 0.2222217 +- 7.8e-7; v5_r03_round.tex:139: 0.0395773 +- 0.0000016.
+Register/Seed-Liste: 0.0395773; k525: 0.0395773407. Referenz hier: 0.0395773407.
+pi/12 = 0.261799387799149 ; delta*(Bestand) = pi/12 - phi = 0.222222047099
+(A) phi_A = pi/12 - theta (rho^2 = 1/2, aus m_e/m_mu; k525 phi_from_masses): theta = 0.222222047098  phi_A = 0.0395773407013  (m_tau geht nicht ein; sigma aus m_e, m_mu < 1e-9)
+(B) phi_B aus m_tau,obs und m_mu bei rho^2 = 1/2: theta = 0.222226513773  phi_B = 0.0395728740257  +- 1.03e-5 (m_tau +-0.09 fortgepflanzt)
+(C) delta aus sqrt(m_e)/Summe(sqrt m) mit m_tau,obs (H158d-Lesart, K = 2/3 angenommen): delta = 0.222221708772  phi_C = 0.0395776790268  +- 7.8e-7 (m_tau +-0.09)
+    Bestand H158d: delta_exp = 0.2222217 +- 7.8e-7
+(D) H102-Parametrisierung (rho^2 aus m_e/m_mu, theta_e = (pi/4 - gamma/2)/3 aus m_tau,obs): theta_e = 0.222224761904  phi_D = pi/12 - theta_e = 0.0395746258951  +- 6.26e-6
+    Unterschied zur Bestandsdefinition: phi_D - Z3 = -2.7148e-6  ( -0.4336 sigma_i_phi ); phi_(A) - Z3 = 1.2815e-12
+Der Bestand definiert phi mit exaktem K = 2/3 (rho^2 = 1/2, a = sqrt2); H102 haelt rho^2 FREI (rho^2 = 0.5000140 bei G1) und fixiert nur theta_e.
+Bestimmung (ii) in der Vorab-Notiz: gamma_ii = 6 phi (theta_e = pi/12 - phi in der H102-Parametrisierung); Z3 selbst ist aber unter rho^2 = 1/2 bestimmt.
+gamma_ii = 6*phi(Z3) = 0.2374640442 ; sigma_gamma(ii) = 4.68e-6 (sigma_phi 7.8e-7) bzw. 9.6e-6 (1.6e-6)
+Abstand (ii) zu (i): gamma_ii - gamma_i = 1.6289e-5  = 0.4336 sigma_i = 3.481 sigma_ii(7.8e-7) = 1.697 sigma_ii(1.6e-6)
+m_tau bei gamma_ii = 1776.969027 MeV; z = 0.4336
+
+--- K1: Kandidaten G1-G4 ---
+G1: gamma = 0.237532957966; theta_e = 0.2222105615; phi = pi/12 - theta_e = 0.03958882633; rho^2 = 0.5000139825; K_Koide = 0.66667598834 (K - 2/3 = 9.322e-6)
+    m_tau = 1777.134155 +- 4.09e-5 MeV; z = (m_tau - 1776.93)/0.09 = 2.268; Abstand zu (i) = 2.268 sigma_i (gamma-Skala); Abstand zu (ii) = 14.73 sigma (sigma_phi 7.8e-7) / 7.179 sigma (1.6e-6)
+G2: gamma = 0.237475827549; theta_e = 0.2222200832; phi = pi/12 - theta_e = 0.03957930459; rho^2 = 0.5000023908; K_Koide = 0.666668260516 (K - 2/3 = 1.594e-6)
+    m_tau = 1776.99726 +- 4.09e-5 MeV; z = (m_tau - 1776.93)/0.09 = 0.7473; Abstand zu (i) = 0.7473 sigma_i (gamma-Skala); Abstand zu (ii) = 2.518 sigma (sigma_phi 7.8e-7) / 1.227 sigma (1.6e-6)
+G3: gamma = 0.237462993462; theta_e = 0.2222222222; phi = pi/12 - theta_e = 0.03957716558; rho^2 = 0.4999997868; K_Koide = 0.66666652454 (K - 2/3 = -1.421e-7)
+    m_tau = 1776.96651 +- 4.09e-5 MeV; z = (m_tau - 1776.93)/0.09 = 0.4057; Abstand zu (i) = 0.4057 sigma_i (gamma-Skala); Abstand zu (ii) = -0.2245 sigma (sigma_phi 7.8e-7) / -0.1095 sigma (1.6e-6)
+G4: gamma = 0.174532925199; theta_e = 0.2327105669; phi = pi/12 - theta_e = 0.02908882087; rho^2 = 0.4875253146; K_Koide = 0.658350209704 (K - 2/3 = -0.008316)
+    m_tau = 1635.79208 +- 3.76e-5 MeV; z = (m_tau - 1776.93)/0.09 = -1568.0; Abstand zu (i) = -1675.0 sigma_i (gamma-Skala); Abstand zu (ii) = -1.345e+4 sigma (sigma_phi 7.8e-7) / -6555.0 sigma (1.6e-6)
+Exaktes Koide (rho^2 = 1/2) aus m_e, m_mu: m_tau = 1776.969027 MeV (zur Einordnung)
+phi(G3)=pi/12-2/9 = 0.0395771655769 ; Z3 - phi(G3) = 1.751e-7 = 0.225 sigma_phi(7.8e-7) = 0.109 sigma_phi(1.6e-6)
+H166a (Bestand): sigma(delta*) aus m_e/m_mu allein bei exaktem K = 2/3 nur 4e-10; dann liegt phi(G3) um 437.8 sigma daneben (H166a: 442 sigma auf m_mu/m_e). Dort ist K = 2/3 exakt gesetzt, G3 hat aber K = 2/3 - 1.4e-7.
+Registerzahl phi = 0.0395773 gegen phi(G3) = 0.0395771656: Rundung 0.0395773 liegt 1.3e-7 daneben
+
+--- K2: Scan (Zufallsmass), 264 Versuche ---
+Versuche: 264
+positive Werte: 226 ; min = 0.021230671 ; max = 4.1588831
+Erwartung bei log-gleichverteilten Werten ueber [min,max]: p(1sigma) = ln(HI1/LO1)/ln(max/min) = 5.9952e-5 ; p(2sigma) = 0.0001199
+   erwartete Treffer: 1sigma 0.01583  2sigma 0.03165  (264 Versuche); mit nur positiven Werten (226): 0.01355 0.0271
+Treffer 1sigma: 2 ; 2sigma: 2
+   pi/2 - 2*1*K                             gamma = 0.23746299346156  z_gamma = 0.4057  (1sigma)  identisch mit: G3
+   pi/2 - 2*2*e^-2eta                       gamma = 0.23746299346156  z_gamma = 0.4057  (1sigma)  identisch mit: G3
+Scan-Eintraege identisch mit G1..G4 (|Differenz| < 1e-25):
+   G1: keine
+   G2: keine
+   G3: ['pi/2 - 2*1*K', 'pi/2 - 2*2*e^-2eta']
+   G4: ['1/3*arcsin(tanh eta)']
+Mehrfachwerte im Scan (gleiche Zahl, verschiedene Schreibweise), Gruppen mit > 1 Eintrag unter den Treffern:
+    0.2374629934615632859 ['pi/2 - 2*1*K', 'pi/2 - 2*2*e^-2eta']
+Kandidaten G2-G4 innerhalb 1sigma von (i): 2 ; Scan-Treffer 1sigma: 2 ; Kriterium 'widerlegt' wenn Treffer > 3 * Zahl der Kandidaten G2-G4 innerhalb 1sigma = 6
+
+--- K4: Trennung der Kandidaten ---
+|m_tau(G1) - m_tau(G2)| = 0.13689534 MeV; 3 sigma-Trennung braucht sigma_m <= d/3 = 0.045632 MeV (heute 0.09 MeV; Faktor 1.972 kleiner); 5 sigma: 0.027379 MeV
+|m_tau(G1) - m_tau(G3)| = 0.16764595 MeV; 3 sigma-Trennung braucht sigma_m <= d/3 = 0.055882 MeV (heute 0.09 MeV; Faktor 1.611 kleiner); 5 sigma: 0.033529 MeV
+|m_tau(G2) - m_tau(G3)| = 0.030750602 MeV; 3 sigma-Trennung braucht sigma_m <= d/3 = 0.01025 MeV (heute 0.09 MeV; Faktor 8.78 kleiner); 5 sigma: 0.0061501 MeV
+m_tau(G1) = 1777.1342 MeV; Abstand zu 1776.93: 0.20416 MeV
+m_tau(G2) = 1776.9973 MeV; Abstand zu 1776.93: 0.06726 MeV
+m_tau(G3) = 1776.9665 MeV; Abstand zu 1776.93: 0.03651 MeV
+m_tau(G4) = 1635.7921 MeV; Abstand zu 1776.93: -141.14 MeV
+
+Hinweis: Die Vorhersageunsicherheit aus m_e, m_mu ist unter 0.001 MeV und beeinflusst die Trennung nicht.
