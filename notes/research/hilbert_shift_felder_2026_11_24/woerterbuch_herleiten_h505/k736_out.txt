@@ -1,0 +1,204 @@
+======================================================================================================================
+H505 (k736)  Kanten-Woerterbuch aus der Produktregel der Kopien?  K0-K3 (Rechenteil, ohne Urteil)
+======================================================================================================================
+  Registerwert phi: Eingabe 0.0395773407, k732/k525 P0['phi'] = 0.0395773407 (Differenz 0.0e+00); Aufgabe benutzt 0.0395773407.
+
+======================================================================================================================
+K0  Kontrolle: Formel H264 (k481), Produktformel fuer allgemeine Winkel, U_k und Y_ab aus k510, Loesbarkeit der Pruefgleichung (k510 T2)
+======================================================================================================================
+  (a) H264: [u_a(p), u_b(q)] = 2 u_c(p x q) - 2 (p.q) sin(th_b - th_a) e8: max Rest ueber 6 Paare x 200 Stichproben: 1.8e-14   (Schwelle 1e-12; k481 mul)
+  (b) Produktformel (aus Cayley-Dickson hergeleitet) u(ta,p) u(tb,q) = -(p.q)(cos(ta-tb) + sin(tb-ta) e8) + u(-(ta+tb), p x q), beliebige ta, tb: max Rest 1000 Stichproben: 8.0e-15
+  (c) Produkt k510 (Strukturtensor) gegen k481 (rekursiv), 50 Zufallspaare: 2.7e-15
+  (d) U_k = u(2 pi k/3 - delta, n_k) (k510) und Y_ab = 1/2 [U_a, U_b] gegen u(2 pi c/3 + 2 delta, n_a n_b), c = dritte Kopie; Rest je Lage und delta (max ueber Kanten); k510 T2: loesendes sigma bei delta = pi/12:
+     (N) e1,e2,e4: delta=0: 7.2e-16; delta=pi/12: 7.8e-16; delta=pi/12-phi: 7.4e-16;  loesend sigma bei pi/12: [1]  (k510 T2: (N) [1], (G) [-1])  bei pi/12 - phi: []
+     (G+) n2=+n0n1: delta=0: 7.2e-16; delta=pi/12: 7.8e-16; delta=pi/12-phi: 7.4e-16;  loesend sigma bei pi/12: [-1]  (k510 T2: (N) [1], (G) [-1])  bei pi/12 - phi: []
+     (G-) n2=-n0n1: delta=0: 7.2e-16; delta=pi/12: 7.8e-16; delta=pi/12-phi: 7.4e-16;  loesend sigma bei pi/12: [-1]  (k510 T2: (N) [1], (G) [-1])  bei pi/12 - phi: []
+  Orthonormalitaet der n_k (Gram, max Abweichung von 1): (N) e1,e2,e4: 0.0e+00; (G+) n2=+n0n1: 0.0e+00; (G-) n2=-n0n1: 0.0e+00
+
+======================================================================================================================
+K1 exakt (sympy)  Produkt u(ta,p) u(tb,q) mit symbolischen ta, tb und symbolischen imaginaeren Oktonionen p, q (je 7 Komponenten), Cayley-Dickson
+======================================================================================================================
+  u(ta,p) u(tb,q) - [-(p.q)(cos(ta-tb) e0 + sin(tb-ta) e8) + u(-(ta+tb), p x q)] = 0 fuer alle 16 Komponenten (exakt, ta, tb, p, q symbolisch): True
+  Folgerungen (exakt): p.q = 0  =>  Kernteil null und U_a U_b = u(-(ta+tb), p x q) = -U_b U_a (sym. Teil -(p.q)(...) faellt weg); a = b, |p| = 1: u(t,p)^2 = -|p|^2 e0 (kern, t-unabhaengig).
+  Kontrolle a = b symbolisch: u(t,p)^2 - (-(p.p)) e0 = 0: True
+
+======================================================================================================================
+K1  Neun Produkte U_a U_b (beide Reihenfolgen): Kernteil (Komponenten 0, 8), Antisymmetrie, Ebene des Nicht-Kern-Teils, Kopie/Versatz
+======================================================================================================================
+
+  delta = 0 (0.000000 Grad), Lage (N) e1,e2,e4:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 60.000000, |.| = 1.000000  |  2pi c/3 - delta = 60.000000; -(th_a+th_b) = 60.000000; 2pi c/3 + 2 delta = 60.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 0.000000, |.| = 1.000000  |  2pi c/3 - delta = 0.000000; -(th_a+th_b) = 0.000000; 2pi c/3 + 2 delta = 0.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 120.000000, |.| = 1.000000  |  2pi c/3 - delta = 120.000000; -(th_a+th_b) = 120.000000; 2pi c/3 + 2 delta = 120.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 1.1e-16; max ||Nicht-Kern|| 0.0e+00
+
+  delta = 0 (0.000000 Grad), Lage (G+) n2=+n0n1:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 60.000000, |.| = 1.000000  |  2pi c/3 - delta = 60.000000; -(th_a+th_b) = 60.000000; 2pi c/3 + 2 delta = 60.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 0.000000, |.| = 1.000000  |  2pi c/3 - delta = 0.000000; -(th_a+th_b) = 0.000000; 2pi c/3 + 2 delta = 0.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 120.000000, |.| = 1.000000  |  2pi c/3 - delta = 120.000000; -(th_a+th_b) = 120.000000; 2pi c/3 + 2 delta = 120.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 1.1e-16; max ||Nicht-Kern|| 0.0e+00
+
+  delta = 0 (0.000000 Grad), Lage (G-) n2=-n0n1:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 60.000000, |.| = 1.000000  |  2pi c/3 - delta = 60.000000; -(th_a+th_b) = 60.000000; 2pi c/3 + 2 delta = 60.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 0.000000, |.| = 1.000000  |  2pi c/3 - delta = 0.000000; -(th_a+th_b) = 0.000000; 2pi c/3 + 2 delta = 0.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 120.000000, |.| = 1.000000  |  2pi c/3 - delta = 120.000000; -(th_a+th_b) = 120.000000; 2pi c/3 + 2 delta = 120.000000; theta - 2pi c/3 = +0.000000 Grad = +nan delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 1.1e-16; max ||Nicht-Kern|| 0.0e+00
+
+  delta = pi/12 (15.000000 Grad), Lage (N) e1,e2,e4:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 90.000000, |.| = 1.000000  |  2pi c/3 - delta = 45.000000; -(th_a+th_b) = 90.000000; 2pi c/3 + 2 delta = 90.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 30.000000, |.| = 1.000000  |  2pi c/3 - delta = 165.000000; -(th_a+th_b) = 30.000000; 2pi c/3 + 2 delta = 30.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 150.000000, |.| = 1.000000  |  2pi c/3 - delta = 105.000000; -(th_a+th_b) = 150.000000; 2pi c/3 + 2 delta = 150.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 0.0e+00; max ||Nicht-Kern|| 0.0e+00
+
+  delta = pi/12 (15.000000 Grad), Lage (G+) n2=+n0n1:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 90.000000, |.| = 1.000000  |  2pi c/3 - delta = 45.000000; -(th_a+th_b) = 90.000000; 2pi c/3 + 2 delta = 90.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 30.000000, |.| = 1.000000  |  2pi c/3 - delta = 165.000000; -(th_a+th_b) = 30.000000; 2pi c/3 + 2 delta = 30.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 150.000000, |.| = 1.000000  |  2pi c/3 - delta = 105.000000; -(th_a+th_b) = 150.000000; 2pi c/3 + 2 delta = 150.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 0.0e+00; max ||Nicht-Kern|| 0.0e+00
+
+  delta = pi/12 (15.000000 Grad), Lage (G-) n2=-n0n1:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 90.000000, |.| = 1.000000  |  2pi c/3 - delta = 45.000000; -(th_a+th_b) = 90.000000; 2pi c/3 + 2 delta = 90.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 30.000000, |.| = 1.000000  |  2pi c/3 - delta = 165.000000; -(th_a+th_b) = 30.000000; 2pi c/3 + 2 delta = 30.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 150.000000, |.| = 1.000000  |  2pi c/3 - delta = 105.000000; -(th_a+th_b) = 150.000000; 2pi c/3 + 2 delta = 150.000000; theta - 2pi c/3 = +30.000000 Grad = +2.0000 delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 0.0e+00; max ||Nicht-Kern|| 0.0e+00
+
+  delta = pi/12-phi (12.732385 Grad), Lage (N) e1,e2,e4:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 85.464771, |.| = 1.000000  |  2pi c/3 - delta = 47.267615; -(th_a+th_b) = 85.464771; 2pi c/3 + 2 delta = 85.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 9.3e-17, theta = 25.464771, |.| = 1.000000  |  2pi c/3 - delta = 167.267615; -(th_a+th_b) = 25.464771; 2pi c/3 + 2 delta = 25.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 145.464771, |.| = 1.000000  |  2pi c/3 - delta = 107.267615; -(th_a+th_b) = 145.464771; 2pi c/3 + 2 delta = 145.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 1.1e-16; max ||Nicht-Kern|| 0.0e+00
+
+  delta = pi/12-phi (12.732385 Grad), Lage (G+) n2=+n0n1:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 85.464771, |.| = 1.000000  |  2pi c/3 - delta = 47.267615; -(th_a+th_b) = 85.464771; 2pi c/3 + 2 delta = 85.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 25.464771, |.| = 1.000000  |  2pi c/3 - delta = 167.267615; -(th_a+th_b) = 25.464771; 2pi c/3 + 2 delta = 25.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 145.464771, |.| = 1.000000  |  2pi c/3 - delta = 107.267615; -(th_a+th_b) = 145.464771; 2pi c/3 + 2 delta = 145.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 1.1e-16; max ||Nicht-Kern|| 0.0e+00
+
+  delta = pi/12-phi (12.732385 Grad), Lage (G-) n2=-n0n1:
+   a != b (je Kante a < b; c = dritte Kopie):  |Kern(U_aU_b)|, |Kern(U_bU_a)|, ||U_aU_b + U_bU_a||, ||NK(sym)||, Ebene-Rest (2. SW) des Nicht-Kern-Teils, theta mod 180 Grad, Betrag
+     (0,1) c=2: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 85.464771, |.| = 1.000000  |  2pi c/3 - delta = 47.267615; -(th_a+th_b) = 85.464771; 2pi c/3 + 2 delta = 85.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+     (1,2) c=0: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 25.464771, |.| = 1.000000  |  2pi c/3 - delta = 167.267615; -(th_a+th_b) = 25.464771; 2pi c/3 + 2 delta = 25.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+     (0,2) c=1: 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00, theta = 145.464771, |.| = 1.000000  |  2pi c/3 - delta = 107.267615; -(th_a+th_b) = 145.464771; 2pi c/3 + 2 delta = 145.464771; theta - 2pi c/3 = +25.464771 Grad = +2.0000 delta
+   a = b: Kernteil (Komp 0, Komp 8) je k; max Differenz ueber k; ||Nicht-Kern||:
+     Kern = [(-1.0, 0.0), (-1.0, 0.0), (-1.0, 0.0)]; max Differenz ueber k 1.1e-16; max ||Nicht-Kern|| 0.0e+00
+
+  Zusammenfassung (max ueber die drei Kanten bzw. drei k): (a) Kern a!=b, Antisymmetrie-Rest, sym. Nicht-Kern, Ebene-Rest;  (b) Kern-Differenz ueber k, Nicht-Kern-Rest a=b
+   delta 0         (N) e1,e2,e4  : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 1.1e-16, 0.0e+00
+   delta 0         (G+) n2=+n0n1 : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 1.1e-16, 0.0e+00
+   delta 0         (G-) n2=-n0n1 : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 1.1e-16, 0.0e+00
+   delta pi/12     (N) e1,e2,e4  : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 0.0e+00, 0.0e+00
+   delta pi/12     (G+) n2=+n0n1 : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 0.0e+00, 0.0e+00
+   delta pi/12     (G-) n2=-n0n1 : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 0.0e+00, 0.0e+00
+   delta pi/12-phi (N) e1,e2,e4  : (a) 0.0e+00, 0.0e+00, 0.0e+00, 9.3e-17;  (b) 1.1e-16, 0.0e+00
+   delta pi/12-phi (G+) n2=+n0n1 : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 1.1e-16, 0.0e+00
+   delta pi/12-phi (G-) n2=-n0n1 : (a) 0.0e+00, 0.0e+00, 0.0e+00, 0.0e+00;  (b) 1.1e-16, 0.0e+00
+  Schwelle 1e-12: (a) und (b) erfuellt in allen 9 Faellen: True
+
+  K1 (c)  Kontrolle mit nicht orthonormalen n_k (delta = pi/12; je Familie 20 Stichproben; Mittelwert / Maximum; Groessen wie oben):
+   zufaellige Einheitsvektoren (nicht orthogonal, |n_k| = 1):
+     kern: 5.68e-01 / 8.67e-01; anti: 5.68e-01 / 8.67e-01; sym: 6.96e-17 / 1.15e-16; plane: 9.54e-17 / 1.26e-16; kdiff: 2.18e-16 / 6.66e-16; nkr: 4.69e-17 / 6.88e-17; gram: 5.68e-01 / 8.67e-01   (kern = |Kern(U_aU_b)|, anti = ||U_aU_b + U_bU_a||, sym = ||NK(sym)||, plane = Ebenen-Rest, kdiff = Kern-Differenz ueber k bei a=b, nkr = Nicht-Kern bei a=b, gram = Abweichung der Gram-Matrix)
+   zufaellige Gauss-Vektoren (weder orthogonal noch normiert):
+     kern: 3.14e+00 / 7.43e+00; anti: 3.14e+00 / 7.43e+00; sym: 4.65e-16 / 9.24e-16; plane: 7.09e-16 / 1.70e-15; kdiff: 5.65e+00 / 9.59e+00; nkr: 4.16e-16 / 5.91e-16; gram: 3.14e+00 / 7.43e+00   (kern = |Kern(U_aU_b)|, anti = ||U_aU_b + U_bU_a||, sym = ||NK(sym)||, plane = Ebenen-Rest, kdiff = Kern-Differenz ueber k bei a=b, nkr = Nicht-Kern bei a=b, gram = Abweichung der Gram-Matrix)
+
+======================================================================================================================
+K2  Woerterbuch W: Produkte -> Matrizen; Bildraum B; Reste von L_Z(u_k) (Z = S, T, C) in (i) B, (ii) B + Zirkulanten-Fassungen, (iii) kantenweise/aequivariant
+======================================================================================================================
+  Woerterbuch W (fuer den Test gesetzt, aus H263/H264/S8): Kante {a,b} (a<b) = gegenueber c.  antisymmetrischer Nicht-Kern-Teil von U_aU_b -> J_ab = i(E_ab - E_ba);  symmetrischer Nicht-Kern-Teil -> s_ab = E_ab + E_ba;
+  Kernteil: Komponente 0 -> Einheit; Komponente 8 (e8) -> U~ = i(T - T^2) (Kontrolle: auch T + T^2);  a = b, Nicht-Kern -> Pi_a.  Auftreten ab Betrag > 1e-09.
+
+  Tatsaechlich auftretende Bilder (delta = pi/12 und pi/12 - phi, drei Lagen, 9 Produkte je Fall); Anzahl der Faelle je Bild:
+     1                     : 18 Faelle
+     J01                   : 12 Faelle
+     J02                   : 12 Faelle
+     J12                   : 12 Faelle
+  nicht aufgetreten: s01, s12, s02, Pi0, Pi1, Pi2, U~  (Kontroll-Bild e8 -> T+T^2 nur gebaut, falls e8 vorkommt)
+  Bildraum B (ohne Kontrollbild): ['1', 'J01', 'J02', 'J12']; reelle Dimension 4
+
+  ||L_Z(u_k)|| (HS): S: 1.632993, 1.632993, 1.632993, T: 1.632993, 1.632993, 1.632993, C: 1.632993, 1.632993, 1.632993;  ||L_Z(e_j)|| = 2 (K0 von k735); ||u_k|| = 0.816497 (u_k = Dd^T e_k, ||u_k||^2 = 2/3)
+  Gram der Bilder (reell, Rang) und Lage von L_Z(u_k) in den Zirkulanten: S: HS(1, L) = [0.0, 0.0, 0.0], T: HS(1, L) = [0.0, 0.0, 0.0], C: HS(1, L) = [-0.0, -0.0, 0.0]
+
+  (i), (ii)  Rest von L_Z(u_k) nach HS-Projektion auf den reellen Spann: absolut (relativ zu ||L_Z(u_k)||) je k = 0, 1, 2;  danach komplexer Spann (Kommas: reell | komplex)
+   (i)   B  (reelle Dim 4):
+      S: reell 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000) | komplex 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)
+      T: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+      C: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+   (ii-a) B + U~  ('nur mU~', F1)  (reelle Dim 4):
+      S: reell 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000) | komplex 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)
+      T: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+      C: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+   (ii-b) B + {1, U~} (F2)  (reelle Dim 4):
+      S: reell 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000) | komplex 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)
+      T: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+      C: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+   (ii-c) B ohne 1 + {T+T^2, U~} (spurfrei, F3s)  (reelle Dim 4):
+      S: reell 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000) | komplex 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)
+      T: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+      C: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+   (ii-d) B + {1, T+T^2, U~} (alle Zirkulanten, F3)  (reelle Dim 5):
+      S: reell 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000) | komplex 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)
+      T: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+      C: reell 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000) | komplex 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)
+   Hinweis: komplexer Spann enthaelt i*J_ab (antihermitesch) usw.; hermitesche Matrix kann durch komplexe Koeffizienten naeher kommen.
+
+   Kantenbetrag / Orts-Kopplung (PR 790, k735c K3): zusaetzliche Bilder, die das Woerterbuch aus orthonormalen Produkten NICHT liefert (Diagnose, nicht Teil von W):
+   (ii-d) + Kantenbetrag s_ab (3 Kanten) (reelle Dim 7): S: 5.45e-16, 7.08e-16, 4.99e-16; T: 1.33e+00, 1.33e+00, 1.33e+00; C: 9.43e-01, 9.43e-01, 9.43e-01
+   (ii-d) + Orts-Kopplung Pi_a (3 Orte) (reelle Dim 7): S: 1.08e-15, 8.76e-16, 9.12e-16; T: 9.43e-01, 9.43e-01, 9.43e-01; C: 1.33e+00, 1.33e+00, 1.33e+00
+   (ii-d) + Kantenbetrag + Orts-Kopplung (= alles Hermitesche) (reelle Dim 9): S: 7.48e-16, 4.27e-16, 9.80e-16; T: 6.90e-16, 7.83e-16, 7.94e-16; C: 3.46e-16, 8.57e-16, 5.82e-16
+
+  (iii)  kantenweise: L_Z(u_k) - b_k, b_k im Bild der Kante gegenueber k (aus B: J_opp(k) [und s_opp(k), falls aufgetreten]) + Zirkulanten-Fassung; Koeffizienten je k frei  |  gemeinsam: ein Koeffizient c (Stromanteil) und ein gemeinsamer Zirkulant fuer alle k
+   Zirkulanten: keine Zirkulante
+      S: je k frei (abs, rel): 0.942809 (0.577350), 0.942809 (0.577350), 0.942809 (0.577350)  | gemeinsam: Rest 1.632993 (rel 0.577350), c = [0.942809]
+      T: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [-0.0]
+      C: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [-0.0]
+   Zirkulanten: + U~
+      S: je k frei (abs, rel): 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)  | gemeinsam: Rest 0.000000 (rel 0.000000), c = [1.414214, -0.471405]
+      T: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0]
+      C: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0]
+   Zirkulanten: + {1, U~}
+      S: je k frei (abs, rel): 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)  | gemeinsam: Rest 0.000000 (rel 0.000000), c = [1.414214, 0.0, -0.471405]
+      T: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0, -0.0]
+      C: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0, -0.0]
+   Zirkulanten: + {T+T^2, U~} (spurfrei)
+      S: je k frei (abs, rel): 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)  | gemeinsam: Rest 0.000000 (rel 0.000000), c = [1.414214, 0.0, -0.471405]
+      T: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0, -0.0]
+      C: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0, -0.0]
+   Zirkulanten: + {1, T+T^2, U~}
+      S: je k frei (abs, rel): 0.000000 (0.000000), 0.000000 (0.000000), 0.000000 (0.000000)  | gemeinsam: Rest 0.000000 (rel 0.000000), c = [1.414214, 0.0, 0.0, -0.471405]
+      T: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0, 0.0, -0.0]
+      C: je k frei (abs, rel): 1.632993 (1.000000), 1.632993 (1.000000), 1.632993 (1.000000)  | gemeinsam: Rest 2.828427 (rel 1.000000), c = [0.0, -0.0, -0.0, -0.0]
+
+  Kontrolle (iii) mit der PR-790-Basis je Kante {j, s, Pi_a - Pi_b} + Zirkulanten (F3s wie k735c R6; zeigt, welche Teile T, C auf der Kante brauchen):
+   S {j,s,Pi_a-Pi_b} + {T+T^2, U~}: rel Rest k = 0,1,2: 0.000000, 0.000000, 0.000000
+   S {j,s,Pi_a-Pi_b} + {1, T+T^2, U~}: rel Rest k = 0,1,2: 0.000000, 0.000000, 0.000000
+   T {j,s,Pi_a-Pi_b} + {T+T^2, U~}: rel Rest k = 0,1,2: 0.816497, 0.816497, 0.816497
+   T {j,s,Pi_a-Pi_b} + {1, T+T^2, U~}: rel Rest k = 0,1,2: 0.816497, 0.816497, 0.816497
+   C {j,s,Pi_a-Pi_b} + {T+T^2, U~}: rel Rest k = 0,1,2: 0.577350, 0.577350, 0.577350
+   C {j,s,Pi_a-Pi_b} + {1, T+T^2, U~}: rel Rest k = 0,1,2: 0.577350, 0.577350, 0.577350
+
+======================================================================================================================
+K3  Benutzte Eingaben
+======================================================================================================================
+  Aus dem Bestand (Quelle): Kopienfelder u(theta, q) = (cos theta q, sin theta q), Kern span{1, e8}, Sedenionen (Cayley-Dickson) (k481, H264); Kopie = Generation (H265; Winkel 2 pi k/3);
+  U_k = u(2 pi k/3 - delta, n_k), Y_ab = 1/2 [U_a, U_b] (H293, k510); orthonormale n_k (H298: Pruefgleichung); Lagen (N) e1,e2,e4 und (G) n2 = +- n0 n1 (k510); delta = pi/12 (Registerbaum), pi/12 - phi (phi = 0.0395773407, Eingabe);
+  Matrixseite S, T, C = LBAS, Lval, u_k = Dd^T e_k, Zirkulanten 1, T+T^2, U~ = i(T-T^2) (k732, k735; H500/H501/H504); J_ab = i(E_ab - E_ba) (k510/k732); Kante {a,b} = gegenueber c (H263/H264).
+  Fuer den Test gesetzt (nicht aus einem einzelnen Bestandssatz uebernommen): Woerterbuch W als lineare Abbildung der Produktanteile auf Matrizen (antisym -> J_ab, sym -> s_ab, e0 -> 1, e8 -> U~ bzw. T+T^2), mit e8 <-> i (S8/H295);
+  ob die Kopplung (theta12-Stoerung, Kantenstroeme) als Produkt oder Kommutator der Generationsfelder gebaut ist: Eingabe des Tests (Fundstellen in k736_fundstellen.md);
+  Fassungen des gemeinsamen Anteils (nur mU~, spurfrei, alle Zirkulanten) und Basis Kantenbetrag / Orts-Kopplung: aus PR 790 (k735c, k735e), von Hand uebernommen.
+  Schwellen: exakt = Rest < 1e-12 (K1), 'tritt auf' ab 1e-9 (Aufbau von B), 'trennt' T, C > 1e-6 (Vorab); keine Schwelle geaendert.
+Fertig.

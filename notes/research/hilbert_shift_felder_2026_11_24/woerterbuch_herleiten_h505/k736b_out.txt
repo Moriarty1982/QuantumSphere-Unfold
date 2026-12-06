@@ -1,0 +1,21 @@
+k736b_out.txt -- Ausgabe der Wolfram-Gegenprobe k736b_gegenprobe.wl, VON HAND uebertragen aus dem WolframLanguageEvaluator (zwei Aufrufe: K1, dann K2; Code je Aufruf = k736b_gegenprobe.wl, in zwei Teile zerlegt;
+Print-Ausgaben unveraendert).
+Hinweise: k736b_gegenprobe.wl ist die Zusammenfassung der beiden ausgefuehrten Aufrufe (gleicher Code); Eingabe der K2-Matrizen L_Z(e_j) exakt aus sympy (k735c-Normierung, ||L(e_j)||_HS = 2).
+
+--- Ergebnisse (Print) ---
+K1 exakt allgemein: Rest aller 16 Komponenten: {0}      [ta, tb, pp1..pp7, qq1..qq7 symbolisch]
+Lage N, G+, G- (n_k = e1,e2,e4 bzw. e1,e2,e3 bzw. e1,e2,-e3; theta_k = 2 Pi k/3 - del, del symbolisch), je:
+  (0,0), (1,1), (2,2): Kern = {-1, 0}; Nicht-Kern = {0}
+  (0,1), (0,2), (1,0), (1,2), (2,0), (2,1): Kern = {0, 0}; U_aU_b + U_bU_a = {0}; Rest gegen u(-(ta+tb), na nb): {0}
+||L_Z(e_j)||_HS: {{2, 2}, {2, 2}, {2, 2}}   (Zeilen S, T, C)
+Relativer Rest von L_Z(u_k), Zeilen S, T, C; Spalten k = 0, 1, 2 (exakt):
+(i) B = {1, J01, J12, J02}:                         {{0,0,0}, {1,1,1}, {1,1,1}}
+(ii-a) B + U~:                                       {{0,0,0}, {1,1,1}, {1,1,1}}
+(ii-c) spurfrei, J's + {T+T^2, U~}:                  {{0,0,0}, {1,1,1}, {1,1,1}}
+(ii-d) B + {1, T+T^2, U~}:                           {{0,0,0}, {1,1,1}, {1,1,1}}
+(iii) kantenweise J_opp(k) + keine:                  {{1/Sqrt[3],1/Sqrt[3],1/Sqrt[3]}, {1,1,1}, {1,1,1}}
+(iii) + U~ | + {1,U~} | + {T+T^2,U~} | + {1,T+T^2,U~}: je {{0,0,0}, {1,1,1}, {1,1,1}}
+
+--- Warnungen (getrennt) ---
+Symbol::undefined2: Warning: Global symbols "Pex, Lagen, U, P, Pba" (K1-Aufruf) bzw. "LS1, ..., Ls, Fass, LZ, UT, One, CS" (K2-Aufruf) are undefined.  (nur Hinweis auf globale Variablen, ohne Wirkung)
+General::messages: Messages were generated which may indicate errors.  (Folge der obigen Warnung)

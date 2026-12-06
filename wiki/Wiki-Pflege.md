@@ -372,6 +372,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **06.12.2026, H490 (Ruhend und getragen als Gewicht-2-Paar, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**06.12.2026, H505 (Produkte orthonormaler Generationsfelder sind Ströme, T und C fallen in jeder Fassung, Eingabe „Kopplung aus Produkten“ neu benannt, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **06.12.2026, H504 (Gemeinsamer Rahmen entscheidet nicht, Kanten-Wörterbuch H263 lässt nur Ströme zu, C fällt, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **06.12.2026, Nachtrag zu H504 (Fassungen der Trägerbedingung, zweite unabhängige Rechnung, Antisymmetrie folgt aus Träger plus Abschluss, trägt teilweise bleibt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
