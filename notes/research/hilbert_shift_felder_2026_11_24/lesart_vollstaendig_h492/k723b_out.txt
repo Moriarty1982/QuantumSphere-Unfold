@@ -1,0 +1,41 @@
+k723b Gegenprobe (Wolfram Language 15.0.1 Linux, ausgefuehrt ueber MCP WolframLanguageEvaluator, 2 Laeufe)
+Hinweis: "0. 10^-49" o. ae. = numerische Null bei 50 Stellen Arbeitsgenauigkeit (kein symbolischer Rest). Symbolische Zeilen sind exakt.
+Pannen: Erstlauf K4 (FindRoot-Sekante) sprang auf periodische Nebenloesung gamma_M = 25.3702 (= 0.2375 + 8 Pi), verworfen und im Zweitlauf
+durch Bisektion ersetzt (siehe unten). Zweitlauf = nur der K4-Block samt Hilfsfunktionen (zustandsloser Kernel); .wl-Datei enthaelt die Zweitlauf-Fassung.
+Keine Kernel-Warnungen/Messages ausgegeben.
+
+=== LAUF 1 (voll) ===
+[Symbolisch] 2 Sum 3^-k = 1
+[Symbolisch] cosh(2 artanh bA) = Cosh[2 ArcTanh[Log[3]/2]]   (nicht weiter vereinfacht)
+[Symbolisch] 8 Pi gT a(1/2), gT=Log[2]/(Pi Sqrt[3]), a=Sqrt[3]/2 -> Log[16]   (= 4 ln 2)
+[Symbolisch] E3 M-Quant 8 Pi (Log[3]/(Pi Sqrt[3])) Sqrt[3]/2 -> Log[81]   (= 4 ln 3)
+[Symbolisch] E5 beta(5/3) -> 1/2
+[Symbolisch] E1 B1 linear: 2 Sum Exp[-k Log[3]] -> 1
+[Symbolisch] E2 B2: 2 Exp[-2 (Log[2]/2)] - 1 -> 0
+[Zahl] gammaL(R) = 1.86469976460937256352785741676  gammaT = 0.127384023140948032867604166507  gammaM = 0.237532957965920664358377146960  beta_R = 0.549405640974528998667932508967
+[Zahl] R: gT=0.12738402314094803287 gM=0.23753295796592066436 gL=1.8646997646093725635 beta(B4)=0.549405640974528998667932508967 | B1 eigen=0 (~1e-49) B1 Cas=0 (~1e-49) B1 lin=0.80336514184038516074 | B2 eigen=0 (~1e-50) B3=0 | dA_T=2.7725887222397812377 M-Quant=5.1700455377191211226
+[Zahl] E1: gT=0.22063560015265159340 gM=0.34969915256605977800 gL=1.5849625007211561815 beta(B4)=0.475704094507201846787400162337 | B1 eigen=0 (~1e-49) B1 Cas=-0.57020421257497056004 B1 lin=0 (~1e-49) | B2 eigen=0 (~1e-50) B3=0 | dA_T=2.7725887222397812377 M-Quant=4.3944491546724387656
+[Zahl] E3: gT=0.12738402314094803287 gM=0.20189889986939862225 gL=1.5849625007211561815 beta(B4)=0.475704094507201846787400162337 | B1 eigen=0.35935639554286381711 B1 Cas=0.35935639554286381711 B1 lin=1.2581730730047975393 | B2 eigen=0 (~1e-50) B3=0 | dA_T=2.7725887222397812377 M-Quant=4.3944491546724387656
+[Zahl] E4: gT=0.12738402314094803287 gM=0.23747582754909263393 gL=1.8642512749525117758 beta(B4)=0.549306144334054845697622618461 | B1 eigen=0.00047247814151629974671 B1 Cas=0.00047247814151629974671 B1 lin=0.80398081218105889169 | B2 eigen=0 (~1e-50) B3=0 | dA_T=2.7725887222397812377 M-Quant=5.1688020603544677132
+[Zahl] E5: gT=0.12738402314094803287 gM=0.21230670523491338811 gL=1.6666666666666666667 beta(B4)=0.500000000000000000000000000000 | B1 eigen=0.23932746848446019868 B1 Cas=0.23932746848446019868 B1 lin=1.1089332870119443985 | B2 eigen=0 (~1e-50) B3=0 | dA_T=2.7725887222397812377 M-Quant=4.6209812037329687294
+[Zahl] E2: gamma_L = Log2(3) = 1.5849625007211561815 beta(B4) = 0.475704094507201846787400162337 (gamma_M, gamma_T nicht definiert)
+[Zahl] beta_A = 0.54930614433405484570; Fenster [0.549074, 0.549784] -> beta_A drin: True; beta_R drin: True
+[Zahl] K3: log2 3 = 1.5849625007211561815  cosh(2 artanh bA) = 1.8642512749525117758  5/3 = 1.6666666666666666667  Abstaende: 0.2792887742 0.08170416595
+[Zahl] m_tau(R) = 1777.13415546266  (soll 1777.134)
+[Zahl] E1 m_tau = 2082.28767326361  z(sigma_obs) = 3392.86
+[Zahl] E3 m_tau = 1694.90296141785  z(sigma_obs) = -911.412
+[Zahl] E4 m_tau = 1776.99726011885  z(sigma_obs) = 0.747335
+[Zahl] E5 m_tau = 1718.28299468615  z(sigma_obs) = -651.633
+[FEHLERHAFT, verworfen] K4 FindRoot: m_tau=1776.93 -> gamma_M = 25.370188984089088700 ; 1776.75 -> 25.370113849631084643 ; 1777.11 -> 25.370264106415414559 (periodische Nebenloesung, +8 Pi)
+[Info] Kernel: 15.0.1 for Linux x86 (64-bit) (July 2, 2026)
+
+=== LAUF 2 (nur K4, Bisektion) ===
+[Zahl] Vorzeichenkontrolle: m_tau(0.2373)=1776.57604934  m_tau(0.2376)=1777.29482237
+[Zahl] K4 (Bisektion): m_tau=1776.93 -> gamma_M = 0.23744775537074279190
+[Zahl] K4 (Bisektion): m_tau=1776.75 -> gamma_M = 0.23737262091273873524
+[Zahl] K4 (Bisektion): m_tau=1777.11 -> gamma_M = 0.23752287769706865105
+
+=== Vergleich mit Python (k723_out.txt), Zahl fuer Zahl ===
+gamma_L/T/M(R), beta_R, alle gT/gM/gL/beta der E1-E5, B1-Reste (eigen/Casimir/linear), dA_T, M-Quant, K3-Zahlen, m_tau (E1,E3,E4,E5,R), K4-gamma_M: Uebereinstimmung in allen ausgegebenen Stellen
+(Python 40 Stellen vs Wolfram 20-30 ausgegebene Stellen); Python-B1-linear fuer R wurde nicht ausgegeben, Wolfram 0.803365..; Python E4 linear 0.80398081 = Wolfram.
+Keine Abweichung gefunden.
