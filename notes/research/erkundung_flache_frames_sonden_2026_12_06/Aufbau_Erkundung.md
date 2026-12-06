@@ -59,3 +59,13 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     Oktonionen: L(e_i)² = −1 (7×); für i ≠ j (42 Paare) ist L(e_i)L(e_j) nie eine einzelne Vierteldrehung L(e_k) (Nichtassoziativität), aber wieder eine Vierteldrehung im Sinn Quadrat = −1.
     Sedenionen: 15× −1; 126 Paare Quadrat −1; genau 84 Paare (die 42 Assessoren, i ∈ 1..7, j ∈ 9..15, j ≠ i+8, beide Reihenfolgen) haben Quadrat mit Eigenwerten +1 und −1 je zur Hälfte (Spur 0).
     Bezug zu Punkt 15: −1 = Halbdrehung (Zeitumkehr, durch Rahmenwechsel aufhebbar), +1 = Eigenraum der Assessor-Doppeldrehung, 0 = Nullteiler-Produkte. Erst in 16 Dim. treten alle drei Werte auf.
+17. Marc 17:57: aus den großen Matrizen eine Zeile und Spalte für die Zeit herauskürzen, um die Dimension frei zu haben. Geprüft (`k_zeit_kuerzen_out.txt`):
+    - Doppeldrehungen M = L(e_i)L(e_j), i ≠ j: M e_0 = e_i e_j = ±e_k mit k ≠ 0, die Zeitachse e_0 wird also immer in eine Raumrichtung gedreht;
+      eine Zeile/Spalte für e_0 lässt sich bei keiner Doppeldrehung sauber abspalten.
+    - 𝕆 (42 Paare) und 126 Paare in 𝕊: keine reelle Achse überhaupt (M² = −1), nichts abspaltbar.
+    - Genau die 84 Assessor-Paare in 𝕊 zerfallen: 8 Richtungen mit M = ±1 (4× +1, 4× −1), ohne jeden Zeitanteil, und 8 Richtungen,
+      in denen M als Vierteldrehung wirkt und die die Zeit enthalten (Beispiel (1,10): e_0 → −e_11, e_11 → e_0).
+      Die „freie Dimension zum Rechnen“ ist damit der 8-dimensionale zeitfreie Teil an den Nullteiler-Paaren.
+    - Für die symmetrischen Matrizen K, A geht das Kürzen als Schur-Komplement K' = K_rr − k kᵀ / K_00 (15×15, Wirkung der Zeit bleibt erhalten),
+      sofern K_00 ≠ 0; bei ternärem A entstehen dabei Einträge bis ±2. Die gemeinsame Zeitrichtung selbst kürzt sich als Vorzeichenwahl D A D = |A|
+      (D = diag(τ)), wenn die Schleifenbedingung aus Punkt 15 gilt.
