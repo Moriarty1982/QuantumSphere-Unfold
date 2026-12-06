@@ -1,0 +1,16 @@
+k738b: von Hand aus mcp__Wolfram__WolframLanguageEvaluator uebertragen (Lauf mit dem Code von k738b_gegenprobe.wl; die Auswertung lief ueber die Eingabe des Werkzeugs, nicht ueber wolframscript).
+Lage (N), delta = Pi/12, exakt (Simplify). Ausgaben (Print):
+Gram: {{1,0,0},{0,1,0},{0,0,1}}
+(0,0) A: {{-1,0,0},{0,-1,0},{0,0,-1}}  L(UaUb): {{-1,0,0},{0,-1,0},{0,0,-1}}  B: 0
+(0,1) A: {{0,-1,0},{1,0,0},{0,0,0}}  L(UaUb): {{0,-1,0},{1,0,0},{0,0,0}}  B: 0
+(0,2) A: {{0,0,-1},{0,0,0},{1,0,0}}  L(UaUb): gleich A  B: 0
+(1,0) A: {{0,1,0},{-1,0,0},{0,0,0}}  L(UaUb): gleich A  B: 0
+(1,1) A: -1 (Einheit)  L(UaUb): gleich  B: 0
+(1,2) A: {{0,0,0},{0,0,-1},{0,1,0}}  L(UaUb): gleich A  B: 0
+(2,0) A: {{0,0,1},{0,0,0},{-1,0,0}}  L(UaUb): gleich A  B: 0
+(2,1) A: {{0,0,0},{0,0,1},{0,-1,0}}  L(UaUb): gleich A  B: 0
+(2,2) A: -1 (Einheit)  L(UaUb): gleich  B: 0
+Aequivarianz-Rest (absolut, exakt, Pi e_j = e_(j+1)): A = 0, L(UaUb) = 0, B = 0
+||M[A(0,1)]||^2 = 2
+Warnungen (getrennt): Symbol::undefined2 "Global symbols Lm, U, Um, ... are undefined" (Hinweis der Umgebung zu Funktionskoerpern mit globalen Symbolen, kein Rechenfehler); General::messages.
+Abgleich mit Python (k738_out.txt, (N), delta pi/12): ||M_anti|| = 1.414, ||H||^2 = 2, Traeger nur {a,b}, B = 0, Rest Pi 1e-16: uebereinstimmend. (Bei delta pi/12 ist die Kompression exakt delta-unabhaengig ganzzahlig.)
