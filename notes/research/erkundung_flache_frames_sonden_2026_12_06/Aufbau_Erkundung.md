@@ -212,3 +212,12 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Konventionsfrei sind nur Umläufe, in denen jede Bewegung p⊕q gerade oft vorkommt, etwa die Vierer-Kreise (d, 8, d, 8); die sind überall gleich.
     - Einordnung: die zu G passende Zeitmatrix ist bis auf Rahmenwechsel und Basis-Konvention für alle Zuordnungen gleich. Sie wählt keine der 32 Klassen,
       die 5 Bit aus Punkt 27 bleiben frei. Register, Seed-Liste unverändert.
+34. Marc 20:15 (Karte „Bits als Seiten deuten“): welche Sonden tragen die Sedenion-Hälfte (Index +8)? (`k_kummer_seiten_out.txt`)
+    - Von jedem Bahnpaar trägt genau ein Mitglied +8; die 8 Träger bilden das Seiten-Muster. Unter der HC-Regel (Punkt 27) gibt es genau 16 Muster (je 336 Zuordnungen),
+      ein affiner Raum der Dimension 4 über F2. Damit sind 4 der 5 freien Bits Seiten-Bits.
+    - Jedes Muster hat 2 Sonden auf E, 2 auf B und 4 an den Lichtlinien; jedes ist unter genau einem Spiegel fest (E- oder B-Achse) und wird vom anderen in sein
+      Gegenstück (die andere Seite) getauscht. Keine Drehung lässt ein Muster fest.
+    - Zwei der 16 Muster sind echte Halbebenen: untere Hälfte (Schnitt längs der E-Achse) und linke Hälfte (Schnitt längs der B-Achse). Die übrigen 14 sind zerstückelt.
+    - Das fünfte Bit: jedes Muster gehört zu genau 2 Klassen; die zwei unterscheiden sich in der Lage der Fano-Geraden auf den Halbachsen-Paaren (4 Lagen, je 8 Klassen).
+    - Einordnung: die Bits sind fast ganz „Seiten“: welche Hälfte der Ebene die Sedenion-Hälfte trägt. Die geometrisch einfachste Wahl (Halbebene, Schnitt längs E oder B)
+      ist möglich, folgt aber aus nichts bisher Gerechnetem. Register, Seed-Liste unverändert.
