@@ -8012,3 +8012,110 @@ R_{\rm glob}^{(v5\text{-}r33,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+% ============================================================================
+\clearpage
+\section*{v5-r34 Source-Only: Direction of the Core--Core Coupling, Idea I3 in the OP5 Run and the de Sitter Moment}
+\addcontentsline{toc}{section}{v5-r34 Source-Only: Direction of the Core--Core Coupling, Idea I3 in the OP5 Run and the de Sitter Moment}
+\label{sec:v5-r34-core-coupling-i3-desitter}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r33 (Section~\ref{sec:v5-r33-core-third-mode-clock}) recorded that the time unit \(e_8\) as taking core probe keeps \(J\) positive longer than the OP5 original (H514), with the exploration point 45 pointing to the direct coupling \(e_0\)--\(e_8\).  On 6 and 7 December 2026 two further tests with advance notes and one exploration followed: H515 (advance note \texttt{e92094a}; \#822) asks whether the direction of the core--core coupling carries the advantage of \(e_8\); H516 (\texttt{6dc5ea3}; \#823) takes up the deferred idea I3 of the author (``\(\Lambda\) is a consequence of the dark-matter computation'') in the OP5 run of the probe space; the exploration point 48 (\#824) asks why the OP5 original has exactly \(w_{\rm eff}=-1\) at its start.  Point 46 and 47 of the exploration file are the entries of H515 and H516.
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r34 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) and of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) are not touched: no row moves, no value moves.
+
+The notation of layer v5-r33 is used: probe space with \(\tau\), \(C=\mathrm{diag}(\tau)/4\), \(S=\sqrt{15}\,T\) the time matrix from left edges with entries \(\pm1\) (\(S[e_0,e_8]=-1\)), class B start data, hits (\(J,H,\ddot a>0\) at \(t=\tfrac12\)), \(t_0\) the first zero of \(J\), \(a^3=J/t\), \(3H=J'/J-1/t\), \(3\dot H=J''/J-(J'/J)^2+1/t^2\).  In addition \(S(\lambda)\) has \(S[e_0,e_8]=-\lambda=-S[e_8,e_0]\); \(D=\) median \(t_0(e_8)-\) median \(t_0(e_0)\); \(P\) the swap \(e_0\leftrightarrow e_8\); \(w_{\rm eff}=-1-2\dot H/(3H^2)\) where \(H>0\).  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r34 strand A: the core--core coupling (H515)}
+\label{subsec:v5-r34-coupling}
+
+\paragraph{Theoremlet v5-r34.1 (H515, k746 in Python, k746b in Wolfram Language; advance note \texttt{e92094a}; scripts \texttt{k746\_\allowbreak kern\_\allowbreak kopplung\_\allowbreak h515.py}, \texttt{k746b\_\allowbreak gegenprobe.wl}; dated 6 December 2026).  Refuted.}
+Does the direction of the single entry \(S[e_0,e_8]\) carry the advantage of \(e_8\)?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Controls: \(\lambda=1\) is the original; \(\lambda=0\) and \(1\) reproduce point 45 (\(2.08/2.12\)) and H514 (\(1.91/2.40\)); with equal row patterns \(D(-\lambda)=-D(\lambda)\) to \(10^{-15}\) (analytic beforehand, not blind); Wolfram exact: \(PS(\lambda)P=S(-\lambda)\) for equal patterns, \(P\,\mathrm{diag}(\tau)P=\mathrm{diag}(\tau)\); one hit (\(\lambda=-1\), \(e_0\)) recomputed, \(t_0=3.64178\).
+\item[(B)] K1 (direction swaps the roles): \(\lambda=-1\): \(e_0\) \(52\) hits, median \(3.813\); \(e_8\) \(165\), \(2.014\); \(D=-1.80\); met.
+\item[(C)] K2 (strength orders): \(D=-1.80,-1.78,0.04,0.26,0.50,6.12,4.86\) for \(\lambda=-1,\dots,2\); monotone up to \(\lambda=\tfrac32\), then a drop of \(1.27\) at the window edge \(t=8\); not met.
+\item[(D)] K3 (coupling alone separates): equal patterns (both \(\tau\), both uniform) give \(D(+1)=-0.095\), \(-0.148\); not met.
+\end{enumerate}
+Verdict: refuted (one of three).  \emph{Meaning:} the direction of the one entry \(S[e_0,e_8]\) decides which core probe lengthens the run, but only together with the different row patterns (\(e_8\) in the \(\tau\) pattern, \(e_0\) uniform); alone it hardly separates.  After the fact: Wolfram exact \(PS(-1)P=T_S\), so the pattern swap of H514 (K3) was the same as reversing this direction and did not separate pattern from direction.  The sign of \(S[e_0,e_8]\) is fixed by the left edges (point 33).  After the fact and open: at \(\lambda=\tfrac32\) \(J\) stays positive up to \(t=8\) in most \(e_8\) hits; not a coupling from left edges.  \emph{Not blind:} the controls; blind: K1 to K3.  \emph{Limits:} random draws (seed 514), medians over hits, window censored at \(t=8\).  Seed list: unchanged.
+
+\subsection*{v5-r34 strand B: idea I3 and the de Sitter moment (H516, point 48)}
+\label{subsec:v5-r34-i3}
+
+\paragraph{Theoremlet v5-r34.2 (H516, k747 in Python, k747b in Wolfram Language; advance note \texttt{6dc5ea3}; scripts \texttt{k747\_\allowbreak i3\_\allowbreak staub\_\allowbreak spannung\_\allowbreak h516.py}, \texttt{k747b\_\allowbreak gegenprobe.wl}; dated 6 December 2026).  Refuted.}
+Does the OP5 run in the probe space without vacuum term (\(\rho_{\rm vac}=0\)) show, read as a Friedmann background, first a dust phase (\(|w_{\rm eff}|\le0.1\)) and then, with \(H>0\) throughout, a tension phase (\(w_{\rm eff}\le-\tfrac12\)), as idea I3 demands?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Controls: the OP5 original has at \(t=\tfrac12\) exactly \(H=\tfrac23\), \(\dot H=0\), \(w_{\rm eff}=-1\) (Wolfram symbolic); afterwards \(w_{\rm eff}=5.19,14.8,71.5\) at \(t=0.6,0.7,0.8\) (Python and Wolfram); one probe-space hit recomputed (\(w_{\rm eff}=-1.240,6.680,16.766\)).
+\item[(B)] Runs (\(M=iT/\sqrt{15}\)): class O with \(e_0\) \(223\) hits, class B with \(e_0\) \(66\), with \(e_8\) \(122\).  K1 dust section: \(2/411\) (criterion \(\ge5\,\%\)); K2 dust then tension: \(0/411\) (criterion \(\ge1\,\%\)); neither met.
+\item[(C)] Side findings: \(w_{\rm eff}(\tfrac12)\) median \(-27\); \(93.7\,\%\) of the hits start with \(w_{\rm eff}<-1\), \(6.3\,\%\) between \(-1\) and \(-\tfrac13\); within the first expansion phase \(w_{\rm eff}\) rises through \(0\) to large positive values until \(H=0\).
+\end{enumerate}
+Verdict: refuted.  \emph{Meaning:} the order is reversed: every hit starts with tension (mostly stronger than \(\Lambda\)) and runs to stiff matter until the expansion ends; a late tension phase does not occur, since \(J\) is bounded.  A \(\Lambda\)-like tension without an input of its own appears only as the start moment.  Third failed form of I3 (after the exploration with a tachyonic branch and H95); the entry in the list of deferred ideas is updated.  \emph{Reading:} \(w_{\rm eff}\) treats the readout \(a(t)\) like a Friedmann background; the OP5 branch has its own torsion geometry.  Seed list: unchanged; \(\Lambda\) is not on the list and stays an input.
+
+\paragraph{Exploration v5-r34.3 (point 48, \texttt{k\_\allowbreak desitter.py}, \texttt{k\_\allowbreak desitter\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration (exact).}
+Why is \(\dot H=0\) at the start of the OP5 original?  For the family \(u_1=(\cos\chi,e^{i\phi}\sin\chi,0)\), \(u_2=e_3\) started at \(t_0\) (it contains the original): \(3\dot H(t_0)=-4+s\sin\phi/(c\,t_0^3)-4s^2\cos^2\phi/c^2+1/t_0^2\) with \(c=\cos2\chi\), \(s=\sin2\chi\) (sympy and Wolfram exact).  At \(t_0=\tfrac12=1/(2\|M\|)\) the constant \(-4\) and \(1/t_0^2\) cancel and \(\dot H=0\) becomes the curve \(\tan2\chi=2\sin\phi/\cos^2\phi\); the datum \((2,-1+i,0)/\sqrt6\) chosen in the OP5 note lies exactly on it.  With the same columns at another start time \(3\dot H=-(2t_0-1)(10t_0^2+5t_0+2)/t_0^3\ne0\).  In the family at \(t_0=\tfrac12\) \(2.6\,\%\) of the data have \(H,\ddot a>0\); of these \(92.5\,\%\) have \(w_{\rm eff}<-1\).  \emph{Reading:} \(w=-1\) is the boundary curve (measure zero) between ``stronger than \(\Lambda\)'' and ordinary acceleration; the original lies on it by the choice of the note (rational values \(J,J',J''=\tfrac1{12},\tfrac13,1\)), not by a structure of the run.
+
+\subsection*{v5-r34 frames}
+\label{subsec:v5-r34-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+core--core coupling, OP5 run with \(S(\lambda)\) (H515) & OP5 comparison model in the probe space (flat picture, algebra side \(\mathbb S\)) & compared only with H514 and the OP5 original; no value for \(\Lambda\)\\
+\(w_{\rm eff}\), dust and tension phases (H516, point 48) & OP5 comparison model, readout \(a^3=J/t\) read as a Friedmann background (reading) & no comparison with cosmological data; the dust and tension of I3 are compared only as signs of \(w_{\rm eff}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r34 register entries}
+\label{subsec:v5-r34-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r34\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18) and v5.11.0 (v5-r28) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+H515, H516 & both refuted\\
+idea I3 & failed in three forms\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r34 notes}
+\label{subsec:v5-r34-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/}: \texttt{kern\_\allowbreak kopplung\_\allowbreak h515/} (k746), \texttt{i3\_\allowbreak staub\_\allowbreak spannung\_\allowbreak h516/} (k747), each with the advance note (committed before the computation), the result note, the script with its output and the Wolfram cross-check with its output; point 48 as \texttt{k\_\allowbreak desitter.py} with outputs; points 46 to 48 in \texttt{Aufbau\_\allowbreak Erkundung.md}.  Deferred idea I3 updated in \texttt{notes/\allowbreak research/\allowbreak v4\_\allowbreak 10\_\allowbreak 0\_\allowbreak w1/\allowbreak Zurueckgestellte\_\allowbreak Ideen.md}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy DOP853, sympy for point 48) and Wolfram Language as the independent cross-check (exact for the symmetries of H515, the original of H516 and the formula of point 48; one hit per test numerically); Qiskit not used.  Limits: random draws (seeds in the scripts), windows up to \(t=8\); Wolfram outputs transferred by hand, first Wolfram runs of H515 and H516 corrected (protected symbol \(C\), missing real part; stated in the outputs); point 48 has no advance note.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r34\_\allowbreak kern\_\allowbreak kopplung\_\allowbreak i3/}.
+\par}
+
+\subsection*{v5-r34 ledger and guard update}
+\label{subsec:v5-r34-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r34}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r34,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r34}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

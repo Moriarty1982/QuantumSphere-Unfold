@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · Runde v5-r34 (H515, H516, Punkte 46–48) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Runde v5-r34** eingebaut (Auftrag des Autors per Karte 06.12.2026): Schicht `sec:v5-r34-core-coupling-i3-desitter` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r34.1 H515 widerlegt, v5-r34.2 H516 widerlegt, v5-r34.3 Erkundung Punkt 48 de-Sitter-Augenblick), Ordner `notes/research/v5_r34_kern_kopplung_i3/` (README, `rounds/v5_r34_round.tex`), Eintrag `layer-v5-r34-core-coupling-i3-desitter` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r35), Wiki.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
+- Nummern: nächste Runde v5-r35; nächste freie Nummern H517, k748 (gegen main und offene PRs prüfen).
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r34 nachgezogen (Absatz bei der Sondenkoframe, Anhang „Nächste Fassung“). Keine neue Version.
+
 ## 06.12.2026 · Runde v5-r33 (Punkte 39–45, H512–H514) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Runde v5-r33** eingebaut (Auftrag des Autors per Karte 06.12.2026): Schicht `sec:v5-r33-core-third-mode-clock` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r33.1–3 Erkundungen Punkte 39–41, v5-r33.4–6 H512–H514, v5-r33.7 Erkundung Punkt 45), Ordner `notes/research/v5_r33_kern_dritte_mode_takt/` (README, `rounds/v5_r33_round.tex`), Eintrag `layer-v5-r33-core-third-mode-clock` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r34), Wiki.
