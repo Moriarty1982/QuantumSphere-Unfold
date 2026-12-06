@@ -329,3 +329,10 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Ablesung w_eff = −1 − 2Ḣ/(3H²) aus a³ = J/t (ρ_vac = 0, linke Kanten): in 411 Treffern nur 2 mit Staub-Abschnitt, keiner mit Staub → Spannung.
     - Die Treffer starten mit Spannung (93,7 % w_eff < −1, Median −27) und laufen dann zu steifer Materie, bis die Expansion endet; im Original ist t = ½ exakt w = −1
       (Ḣ = 0, de-Sitter-Augenblick). Reihenfolge von I3 umgekehrt; dritte gescheiterte Form von I3. Seed-Liste gleich, Register unverändert, OP5 offen.
+48. Marc 00:11 (Karte „De-Sitter-Augenblick ansehen“): Erkundung ohne Vorab-Notiz, warum das OP5-Original bei t = ½ exakt w_eff = −1 hat (`k_desitter_out.txt`, Gegenprobe `k_desitter_b.wl`).
+    - Familie u₁ = (cos χ, e^{iφ} sin χ, 0), u₂ = e₃ mit Startzeit t₀: 3Ḣ(t₀) = −4 + s sin φ/(c t₀³) − 4 s² cos²φ/c² + 1/t₀² (c = cos 2χ, s = sin 2χ; sympy und Wolfram exakt).
+    - Bei t₀ = ½ = 1/(2‖M‖) heben sich −4 und 1/t₀² auf; Ḣ = 0 wird die Kurve tan 2χ = 2 sin φ/cos²φ, und das gewählte Datum (2, −1 + i, 0)/√6 liegt genau darauf.
+      Mit denselben Spalten bei anderer Startzeit: 3Ḣ = −(2t₀ − 1)(10t₀² + 5t₀ + 2)/t₀³ ≠ 0.
+    - In der Familie bei t₀ = ½ haben 2,6 % der Daten H, ä > 0; davon 92,5 % w < −1, 7,5 % −1 < w < −⅓ (wie im Sonden-Raum, H516: 93,7 %).
+    - Einordnung: w = −1 ist die Grenzkurve (Maß null) zwischen „stärker als Λ“ und gewöhnlicher Beschleunigung; das Original liegt durch die Wahl der OP5-Notiz darauf
+      (rationale Werte 1/12, 1/3, 1), keine Struktur des Laufs. Register, Seed-Liste unverändert, OP5 offen.
