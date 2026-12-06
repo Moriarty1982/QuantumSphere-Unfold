@@ -293,3 +293,9 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       exp(2πG) = −1 (Spinor-Lesart „voller Takt = zwei Schritte“). Mit Takt und T dazwischen hängt das Ergebnis am Taktabstand Δ, der in OP5-Zeit frei ist (keine Skala).
     - Einordnung (Erkundung, nicht blind): Kern-Anteil auf der τ = −1-Seite + volle Zeitmatrix gibt einen dauerhaft positiven Zeitpfeil, aber keine Expansion am Start.
       Der Takt ist mit OP5 nur als Doppeltakt verträglich. Register, Seed-Liste unverändert, OP5 offen.
+42. Marc 22:49 (Karte „Test mit H-Nummer“): Test H512 mit Vorab-Notiz, Ordner `kern_dritte_mode_h512/` (Vorab 9f8d5e4, k743, Gegenprobe Wolfram). Urteil trägt teilweise:
+    - Die Zeitmatrix T aus linken Kanten ist selbst eine Vierteldrehung ((T/√15)² = −1) und kann die gesetzte Kopplung σ_y des OP5-Originals ersetzen; die Kern-Sonde
+      übernimmt die dritte Mode. Klasse O (u₁ = cos χ·e_A + e^{iφ} sin χ·e_B, u₂ = e_Kern): 1,14 % der Anfangsdaten mit J, H, ä > 0 bei t = ½; J > 0 im Median bis t = 2,51 (Original 1,95).
+    - Die Kopplung des Kerns an alle Sonden verlängert den Lauf nicht: mit entkoppeltem Kern gleicher Anteil, J > 0 im Median bis 2,90.
+    - Nachträglich: übernimmt der Kern einen Anteil von der τ = −1-Sonde (Klasse B), gibt es lokale Expansion nur mit gekoppeltem Kern (77 gegen 0), J > 0 bis 1,91.
+    - Seed-Liste gleich, Register unverändert, OP5 offen.
