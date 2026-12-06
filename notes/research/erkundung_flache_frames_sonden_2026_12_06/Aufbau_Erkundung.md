@@ -281,3 +281,15 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Einordnung: hergeleitet sind die Perioden und exp(πG) = L(e₈). Lesart: „Chronotron“ = Takt t₀ = π = ein Sprung längs einer Kante (Vierteldrehung).
       Nicht im Bestand: ein Zwang zu diskreter Zeit (exp(tG) ist für jedes t erklärt) und eine physikalische Länge des Takts (dimensionslose Phase, keine Skala;
       Caldirolas τ₀ = ⅔ e²/(m c³) braucht Ladung und Masse). Register, Seed-Liste unverändert.
+41. Marc 21:40 („wenn beides durch ist, wende es bitte auf op5 an“): Kern-Verteilung (Punkt 39) und Takt exp(πG) = L(e₈) (Punkt 40) im OP5-Lauf
+    (`k_op5_kern_takt_out.txt`; Sonden-Raum wie Punkt 38, τ = +1 obere Hälfte, −1 Sedenion-Seite, 0 Kern-Paar; Start im Zwei-Sonden-Bild, Spalten auf Sonde A (τ = +1)
+    und Sonde B (τ = −1), wahlweise mit Kern-Anteil θ).
+    - Spiegelbild: eine Sonde allein läuft für jedes M (G, T, G + T) mit J_i(t) = τ_i·f(t), f für alle 14 Sonden gleich. Zwei Sonden (oben + unten) geben daher
+      J ≡ 0 für alle Zeiten, auch mit der vollen Zeitmatrix T. Berichtigung der Lesart aus Punkt 39: die Kern-Verteilung allein hebt den Zwei-Sonden-Ausschluss nicht auf.
+    - J > 0 entsteht, wenn der Kern (τ = 0) einen Anteil von der Sonde B übernimmt (J(½) = sin²θ/4). Mit T bleibt J dann bis t = 60 positiv, für alle 49 Paare gleich
+      (stabiler Zeitpfeil); mit G allein oder G + T kippt J ins Negative. Bei t = ½ ist aber in allen Fällen H < 0, ä > 0 (J'/J = −0,52, für H > 0 nötig > 2):
+      keine Expansion am Start, die OP5-Kriterien sind 0/49 erfüllt.
+    - Takt: L(e₈) antivertauscht mit C, also kehrt jeder Takt J exakt um (J_(n+1) = −J_n). Ein fester Zeitpfeil a³ = J/t > 0 passt nur zum Doppeltakt
+      exp(2πG) = −1 (Spinor-Lesart „voller Takt = zwei Schritte“). Mit Takt und T dazwischen hängt das Ergebnis am Taktabstand Δ, der in OP5-Zeit frei ist (keine Skala).
+    - Einordnung (Erkundung, nicht blind): Kern-Anteil auf der τ = −1-Seite + volle Zeitmatrix gibt einen dauerhaft positiven Zeitpfeil, aber keine Expansion am Start.
+      Der Takt ist mit OP5 nur als Doppeltakt verträglich. Register, Seed-Liste unverändert, OP5 offen.

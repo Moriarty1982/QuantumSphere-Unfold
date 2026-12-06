@@ -1,0 +1,48 @@
+τ (Sonden-Reihenfolge): [0, -1, 1, 1, 1, 1, 1, 1, 0, 1, -1, -1, -1, -1, -1, -1]
+Antivertauschen mit C: L8 C L8⁻¹ = −C: True ; G C = −C G: True ; T C = −C T: False
+  ⇒ ein Takt L(e8) kehrt J um: J ↦ −J (Kern τ = 0 bleibt).
+
+Eine Sonde allein, M = i·G: J_i(t) = τ_i·f(t) mit gemeinsamem f für alle 14 Sonden (Abweichung 0.0e+00); f(½) = ¼, min f = -0.2400
+Eine Sonde allein, M = i·T: J_i(t) = τ_i·f(t) mit gemeinsamem f für alle 14 Sonden (Abweichung 4.2e-16); f(½) = ¼, min f = -0.0140
+Eine Sonde allein, M = i·(G+T): J_i(t) = τ_i·f(t) mit gemeinsamem f für alle 14 Sonden (Abweichung 4.4e-16); f(½) = ¼, min f = -0.0730
+  ⇒ Zwei-Sonden-Start (A oben, B unten) gibt J(t) = f(t) − f(t) ≡ 0 für alle t, auch mit Kern-Verteilung T (Spiegelbild der zwei Sonden).
+
+Teil A (stetig), alle 7×7 Paare (A oben, B unten), θ = Kern-Beimischung (Spalte A: J(½) < 0, Spalte B: J(½) > 0):
+   θ =    0° (A), M = i·G     : J(½) Mittel +0.0000; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.00 (max 0.00); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =    0° (A), M = i·T     : J(½) Mittel +0.0000; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.00 (max 0.00); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =    0° (A), M = i·(G+T) : J(½) Mittel +0.0000; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.00 (max 0.00); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   30° (A), M = i·G     : J(½) Mittel -0.0625; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.42 (max 0.42); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   30° (A), M = i·T     : J(½) Mittel -0.0625; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.34 (max 0.34); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   30° (A), M = i·(G+T) : J(½) Mittel -0.0625; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.51 (max 0.51); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   30° (B), M = i·G     : J(½) Mittel +0.0625; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.58 (max 0.58); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   30° (B), M = i·T     : J(½) Mittel +0.0625; Anteil der Zeit [½, 8] mit J > 0 im Mittel 1.00 (max 1.00); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   30° (B), M = i·(G+T) : J(½) Mittel +0.0625; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.88 (max 0.88); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   45° (B), M = i·G     : J(½) Mittel +0.1250; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.58 (max 0.58); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   45° (B), M = i·T     : J(½) Mittel +0.1250; Anteil der Zeit [½, 8] mit J > 0 im Mittel 1.00 (max 1.00); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   θ =   45° (B), M = i·(G+T) : J(½) Mittel +0.1250; Anteil der Zeit [½, 8] mit J > 0 im Mittel 0.86 (max 0.86); OP5-Kriterien bei t = ½ (J,H,ä > 0) 0/49
+   Genauer für θ = 45° (B): Vorzeichen (H, ä) bei t = ½ und kleinstes J bis t = 60:
+     M = i·G     : {('H<0', 'ä>0'): 49}; J'/J(½) = +0.0000 (H > 0 braucht > 2); min J bis t = 60: -0.1202 (alle 49 Paare gleich: True)
+     M = i·T     : {('H<0', 'ä>0'): 49}; J'/J(½) = -0.5164 (H > 0 braucht > 2); min J bis t = 60: +0.0030 (alle 49 Paare gleich: True)
+     M = i·(G+T) : {('H<0', 'ä>0'): 49}; J'/J(½) = -0.5164 (H > 0 braucht > 2); min J bis t = 60: -0.1031 (alle 49 Paare gleich: True)
+
+Teil B (Takt): nur C/t³ zwischen den Takten (diagonal ⇒ J bleibt konstant), an jedem Takt u ↦ L(e8) u.
+   θ = 0°, Takt Δ = 0,5, nur C: J nach Takt 0…6 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   θ = 45°, Takt Δ = 0,5, nur C: J nach Takt 0…6 = [0.125, -0.125, 0.125, -0.125, 0.125, -0.125, 0.125]
+   Zufällige Anfangsdaten (200), Takt allein: J wechselt bei jedem Takt das Vorzeichen; Mittel über zwei Takte:
+     max |J_n + J_(n+1)| = 1.53e-16 ⇒ J_(n+1) = −J_n exakt; über einen Doppeltakt (= exp(2πG) = −1) bleibt J fest.
+
+Teil C (Takt + stetige Kern-Verteilung T zwischen den Takten), Start mit Kern-Anteil in Spalte B (θ = 45°), alle 49 Paare; Δ gescannt:
+   Δ = 0.25: Anteil Takte mit J > 0 0.52; mit (−1)^n·J > 0 (Takt-Vorzeichen herausgerechnet) 0.40
+   Δ = 0.50: Anteil Takte mit J > 0 0.62; mit (−1)^n·J > 0 (Takt-Vorzeichen herausgerechnet) 0.47
+   Δ = 1.00: Anteil Takte mit J > 0 0.88; mit (−1)^n·J > 0 (Takt-Vorzeichen herausgerechnet) 0.57
+   Δ = 1.50: Anteil Takte mit J > 0 0.83; mit (−1)^n·J > 0 (Takt-Vorzeichen herausgerechnet) 0.60
+
+Einordnung (Erkundung, nicht blind, keine Vorab-Notiz):
+  - Kern-Verteilung (T) allein hebt den Zwei-Sonden-Ausschluss NICHT auf: jede Sonde läuft mit J_i = τ_i·f(t), die zwei Sonden spiegeln sich, J ≡ 0.
+    Berichtigung der Lesart aus Punkt 39: die Verteilung ersetzt die dritte OP5-Mode nicht von selbst.
+  - J > 0 entsteht erst, wenn der Kern (τ = 0) Anteil von der Sonde mit τ = −1 übernimmt (Spalte B). Das ist die Rolle der dritten Mode im OP5-Original.
+    Mit T (volle Zeitmatrix) bleibt J dann bis t = 60 positiv (für alle 49 Paare gleich): ein stabiler Zeitpfeil. Bei t = ½ ist aber H < 0 (J'/J ≈ −0,52, nötig > 2),
+    ä > 0: keine Expansion am Start. Mit G allein oder G + T kippt J ins Negative.
+  - Takt L(e8) kehrt J bei jedem Schritt exakt um (L8 antivertauscht mit C). Ein fester Zeitpfeil (a³ = J/t > 0) passt nur zum Doppeltakt exp(2πG) = −1,
+    also zur Spinor-Lesart „voller Takt = zwei Schritte“. Taktlänge Δ in OP5-Zeit bleibt frei (keine Skala).
+  Register, Seed-Liste unverändert, OP5 offen.
