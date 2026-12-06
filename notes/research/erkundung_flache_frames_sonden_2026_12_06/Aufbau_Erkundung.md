@@ -257,3 +257,39 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Statistik (6 Paare × 300 Anfangsdaten): OP5-Kriterien bei t = ½ erfüllt 1,8 % gegen 2,3 %, Dauer J > 0 im Median 2,43 gegen 2,59. Innerhalb der Streuung gleich.
     - Einordnung: die Dynamik bevorzugt keine der zwei Lagen. Mit G als Erzeuger ist das Bit dynamisch unsichtbar; nur ein M, das einzelne Sonden auszeichnet,
       sieht es, und auch dann ohne klare Vorliebe. Das letzte Bit bleibt Wahl. Register, Seed-Liste unverändert, OP5 offen.
+39. Marc 21:33/21:36: Braucht es überhaupt ein Austauschteilchen? Idee: der Vermittler ist eine Energieverteilung auf die anderen Sonden, angeregt vom Kern selbst;
+    Grenzfall zwei Sonden / zwei Sektoren mitgedacht (`k_kern_verteilung_out.txt`; Sonden-Raum, Zuordnung aus Punkt 35, Start: Anregung auf der Kern-Sonde (0, +) = e₀).
+    - Zeitgemittelte Besetzung nach Erzeuger:
+      (a) G: bleibt ganz im Kern-Paar (0+, 4+), nichts geht hinaus (G koppelt nur Bahnpaare).
+      (b) linke Kanten nur auf Oktant-Paaren und Bahnpaaren: 25 % gehen hinaus, aber nur auf eine Nachbar-Sonde (1−).
+      (c) volle Zeitmatrix aus Punkt 33 (alle 120 Paare, linke Kanten): 47 % verlassen den Kern und verteilen sich gleichmäßig auf alle 14 übrigen Sonden (je 1/30).
+      (d) Nullteiler L(z): 50 % auf zwei Sonden.
+    - Grenzfall zwei Sonden: J = tr(u†Cu) = tr C = 0 für jedes unitäre 2×2-u, keine laufende Zeit (Zwei-Sonden-Ausschluss, OP5). Im OP5-Original kommt J > 0 nur, weil
+      eine dritte Mode besetzt ist, die weder M noch C sieht. Die Besetzung weiterer Moden ist also genau das, was den Zwei-Sonden-Ausschluss aufhebt.
+    - Klarstellung zu Punkt 22: die 4 Nullmoden der Nullteiler-Kopplung sind der Kern von L(z) (Blöcke e₄…e₇, e₁₂…e₁₅), nicht das Kern-Paar span{e₀, e₈}; L(z)e₀ ≠ 0.
+    - Einordnung (Lesart): ein eigenes Austauschteilchen ist im Bild nicht nötig. Mit der vollen Zeitmatrix regt der Kern alle übrigen Sonden gleichmäßig an, und diese
+      Verteilung spielt die Rolle der dritten OP5-Mode. Mit G allein bleibt der Kern abgeschlossen; die Verteilung braucht Kopplungen über die Bahnpaare hinaus.
+      Nicht gerechnet: ob diese Verteilung im OP5-Lauf selbst J > 0, H > 0, ä > 0 gibt. Register, Seed-Liste unverändert, OP5 offen.
+40. Marc 21:38 („spaßeshalber … eine Art Chronotron“): Gibt es im Bild einen kleinsten Zeitschritt (vgl. Caldirolas Chronon)? Leicht gehalten, nur Algebra, keine Skala
+    (`k_chronotron_out.txt`).
+    - Der Zeitfluss exp(tG), G = −½L(e₈) − R(e₈), dreht den Kern span{e₀, e₈} mit Frequenz 3/2 (Periode 4π/3), die 14 Richtungen mit ½ (Periode 4π).
+      Gemeinsam: exp(2πG) = −1, exp(4πG) = +1.
+    - Kleinster Schritt, bei dem der Fluss selbst wieder eine Vierteldrehung ist (Quadrat −1, wie jede Kante L_a im Sonden-Graph): t₀ = π, und exakt
+      exp(πG) = L(e₈) (weil L₈ und R₈ vertauschen und beide Quadrat −1 haben: exp(−π/2·L₈)·exp(−π·R₈) = (−L₈)(−1)).
+      Der Takt der Uhr ist also genau die Multiplikation mit der Zeit-Einheit e₈.
+    - Zählen: 1 Takt = L(e₈), 2 Takte = −1, 4 Takte = +1. Spinor-Hebung: 2 Takte −ω (Punkte 30/31), 4 Takte +1. Ein voller Umlauf = 4 Takte in beiden Bildern.
+    - Einordnung: hergeleitet sind die Perioden und exp(πG) = L(e₈). Lesart: „Chronotron“ = Takt t₀ = π = ein Sprung längs einer Kante (Vierteldrehung).
+      Nicht im Bestand: ein Zwang zu diskreter Zeit (exp(tG) ist für jedes t erklärt) und eine physikalische Länge des Takts (dimensionslose Phase, keine Skala;
+      Caldirolas τ₀ = ⅔ e²/(m c³) braucht Ladung und Masse). Register, Seed-Liste unverändert.
+41. Marc 21:40 („wenn beides durch ist, wende es bitte auf op5 an“): Kern-Verteilung (Punkt 39) und Takt exp(πG) = L(e₈) (Punkt 40) im OP5-Lauf
+    (`k_op5_kern_takt_out.txt`; Sonden-Raum wie Punkt 38, τ = +1 obere Hälfte, −1 Sedenion-Seite, 0 Kern-Paar; Start im Zwei-Sonden-Bild, Spalten auf Sonde A (τ = +1)
+    und Sonde B (τ = −1), wahlweise mit Kern-Anteil θ).
+    - Spiegelbild: eine Sonde allein läuft für jedes M (G, T, G + T) mit J_i(t) = τ_i·f(t), f für alle 14 Sonden gleich. Zwei Sonden (oben + unten) geben daher
+      J ≡ 0 für alle Zeiten, auch mit der vollen Zeitmatrix T. Berichtigung der Lesart aus Punkt 39: die Kern-Verteilung allein hebt den Zwei-Sonden-Ausschluss nicht auf.
+    - J > 0 entsteht, wenn der Kern (τ = 0) einen Anteil von der Sonde B übernimmt (J(½) = sin²θ/4). Mit T bleibt J dann bis t = 60 positiv, für alle 49 Paare gleich
+      (stabiler Zeitpfeil); mit G allein oder G + T kippt J ins Negative. Bei t = ½ ist aber in allen Fällen H < 0, ä > 0 (J'/J = −0,52, für H > 0 nötig > 2):
+      keine Expansion am Start, die OP5-Kriterien sind 0/49 erfüllt.
+    - Takt: L(e₈) antivertauscht mit C, also kehrt jeder Takt J exakt um (J_(n+1) = −J_n). Ein fester Zeitpfeil a³ = J/t > 0 passt nur zum Doppeltakt
+      exp(2πG) = −1 (Spinor-Lesart „voller Takt = zwei Schritte“). Mit Takt und T dazwischen hängt das Ergebnis am Taktabstand Δ, der in OP5-Zeit frei ist (keine Skala).
+    - Einordnung (Erkundung, nicht blind): Kern-Anteil auf der τ = −1-Seite + volle Zeitmatrix gibt einen dauerhaft positiven Zeitpfeil, aber keine Expansion am Start.
+      Der Takt ist mit OP5 nur als Doppeltakt verträglich. Register, Seed-Liste unverändert, OP5 offen.
