@@ -1,0 +1,60 @@
+Ausgabe von k718b_gegenprobe.wl (Wolfram-MCP-Evaluator, ein Lauf, Rueckgabewert Null). Die zweidimensionale Textausgabe des Dienstes ist einzeilig umgeschrieben (Werte unveraendert).
+Warnungen: Symbol::undefined2 (globale Symbole Sh, A, Na, Na2 - nur Lint); General::messages. Kein Wert betroffen.
+Hinweis: Der Lauf verwendet in K3 die Teilsummen k<=400 (N[Sum[...,{k,1,400}],25]) statt NSum; Reste < 1e-30.
+
+K1a Solve q: {{q -> 1/(1 + nn)}}
+K1a Summe: -(nn q/(-1 + q))
+K1a tanh eta bei q=1/(N+1): nn/(2 + nn)
+K1a N=1: q=1/2, eta=Log[2]/2=0.346573590280, tanh eta=Tanh[Log[2]/2] (=1/3), Summe=1
+K1a N=2: q=1/3, eta=Log[3]/2=0.549306144334, tanh eta=Tanh[Log[3]/2] (=1/2), Summe=1
+K1a N=3: q=1/4, eta=Log[4]/2=0.693147180560, tanh eta=3/5, Summe=1
+K1a N=4: q=1/5, eta=Log[5]/2=0.804718956217, tanh eta=Tanh[Log[5]/2] (=2/3), Summe=1
+K1a nn q/(1-q) mit q=(1-th)/(1+th) minus nn(1-th)/(2th): 0
+K1a q/(1-q) bei q=Exp[-2eta] minus (1-Tanh)/(2Tanh): 0
+K1a Solve N(1-th)/(2th)=1: {{th -> nn/(2 + nn)}}
+K1a 1/(1-f) Pole: {{q -> 1/(1 + nn)}}
+K1a Anteil k=0 bei Summe=1: 1/2; (1-th)/th bei th=N/(N+2): 2/nn
+K1b g - (Sqrt3/2) S MatrixExp[et S]: {{0, 0}, {0, 0}}
+K1b ArcTanh[1/2]-Log[3]/2: 0
+K1b Eigensystem g: {{3/2, -1/2}, {{1, 1}, {-1, 1}}}; Eigensystem g^T: {{3/2, -1/2}, {{1, 1}, {-1, 1}}}
+K1b k=1 f o g: u-Faktor 3/2, v-Faktor -1/2, |v/u| = 1/3
+K1b k=1 f o g^-1: u-Faktor 2/3, v-Faktor -2, |v/u| = 3
+K1b k=2 f o g: u-Faktor 9/4, v-Faktor 1/4, |v/u| = 1/9
+K1b k=2 f o g^-1: u-Faktor 4/9, v-Faktor 4, |v/u| = 9
+K1b k=3 f o g: u-Faktor 27/8, v-Faktor -1/8, |v/u| = 1/27
+K1b k=3 f o g^-1: u-Faktor 8/27, v-Faktor -8, |v/u| = 27
+K1b k=4 f o g: u-Faktor 81/16, v-Faktor 1/16, |v/u| = 1/81
+K1b k=4 f o g^-1: u-Faktor 16/81, v-Faktor 16, |v/u| = 81
+K1b k=5 f o g: u-Faktor 243/32, v-Faktor -1/32, |v/u| = 1/243
+K1b k=5 f o g^-1: u-Faktor 32/243, v-Faktor -32, |v/u| = 243
+K1b k=6 f o g: u-Faktor 729/64, v-Faktor 1/64, |v/u| = 1/729
+K1b k=6 f o g^-1: u-Faktor 64/729, v-Faktor 64, |v/u| = 729
+K1b k=7 f o g: u-Faktor 2187/128, v-Faktor -1/128, |v/u| = 1/2187
+K1b k=7 f o g^-1: u-Faktor 128/2187, v-Faktor -128, |v/u| = 2187
+K1b k=8 f o g: u-Faktor 6561/256, v-Faktor 1/256, |v/u| = 1/6561
+K1b k=8 f o g^-1: u-Faktor 256/6561, v-Faktor 256, |v/u| = 6561
+K1c N=1: 1/2
+K1c N=2: 1
+K1c N=3: 3/2
+K1d Eigenwerte g_a: {-1 + a, 1 + a}
+K1d g_a - Sqrt[1-a^2](sinh(artanh a) + cosh(artanh a) S): {{0, 0}, {0, 0}}
+K1d q_a - Exp[-2 ArcTanh a]: (1 - a)/(1 + a) - E^(-2 ArcTanh[a])   (von Simplify nicht auf 0 vereinfacht; Python/sympy: Differenz 0)
+K1d N(a): -2 a/(-1 + a); N(1/2)=2
+K1d N=2a+1: {{a -> -1}, {a -> 1/2}}
+K1d Variante q^2: N(a)=4 a/(-1 + a)^2; N(1/2)=8; N=2a+1: {{a -> -1}, {a -> (5 - Sqrt[17])/4}, {a -> (5 + Sqrt[17])/4}}
+K3 N=1,2,3: {1/2, 1, 3/2}
+K3 N=k+1: 5/4
+K3 N=2Ceiling[k/2]: 9/8; Ceiling[k/2]: 9/16
+K3 2*3^-(k+1): 1/3
+K3 2*3^-Sqrt[k(k+2)] numerisch: 0.4297957874250294399573928
+K3 2*3^-(Sqrt[k(k+2)]/Sqrt3) numerisch: 1.359356395542863817107919
+K3 Register: x = 0.27458033967843221521; gamma_L = 1.8646997646093725635
+K3 Faktor k=1->2: 0.441246824234
+K3 Faktor k=2->3: 0.458643956016
+K3 Faktor k=3->4: 0.465040425094
+K3 Faktor k=4->5: 0.468137800231
+K3 Faktor k=5->6: 0.469879642205
+K3 Faktor k=6->7: 0.470958302776
+K3 Grenzwert x^(1/Sqrt3) = 0.474149884270056; k=1000: 0.474149707886600
+K5 beta_sym = 0.549405640974529; |beta - 0.5494056| = 4.09745*10^-8
+K5 Log[3]/2 = 0.549306144334055; ArcTanh[1/2] = 0.549306144334055; Differenz exakt: 0; beta-Log[3]/2 = 0.000099496640
