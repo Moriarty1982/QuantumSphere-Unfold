@@ -14,3 +14,4 @@ kein Urteil; Register, Seed-Liste und offene Probleme unverändert. Nur Zählung
 Werkzeugwahl: einfache Zählungen und Matrixprodukte in numpy (exakt ganzzahlig bzw. mit Toleranz 1e-8 geprüft); Wolfram/Qiskit nicht nötig,
 da keine symbolische Herleitung und keine Schaltung. Grenzen: die Lage der Sonden (16,22° neben den Halbachsen) ist gewählt; γ hängt an der Lesart
 (v = t oder v = sin 2a); die Zuordnung zum OP5-Routenproblem (Atlas-Schicht v4.7.0) und zu den Sedenion-Nullteilern ist ungeprüft.
+- `Zusammenfassung_Punkte_21_38.md`: Zusammenfassung der Punkte 21–38.
