@@ -325,3 +325,7 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       an der Fenstergrenze t = 8 (K2 nicht erfüllt; bei λ = 3/2 bleibt J für e₈ in der Mehrzahl der Treffer bis t = 8 positiv, keine Vierteldrehung).
     - Lesart: der Vorteil von e₈ ist das Zusammenspiel aus verschiedenen Mustern (e₈ τ, e₀ gleichförmig) und der durch linke Kanten festgelegten Richtung von T[e₀, e₈].
       Seed-Liste gleich, Register unverändert, OP5 offen.
+47. Marc 23:53 (Karte „Idee I3 aufgreifen“): Test H516, Ordner `i3_staub_spannung_h516/` (Vorab 6dc5ea3, k747, Gegenprobe Wolfram). Urteil widerlegt:
+    - Ablesung w_eff = −1 − 2Ḣ/(3H²) aus a³ = J/t (ρ_vac = 0, linke Kanten): in 411 Treffern nur 2 mit Staub-Abschnitt, keiner mit Staub → Spannung.
+    - Die Treffer starten mit Spannung (93,7 % w_eff < −1, Median −27) und laufen dann zu steifer Materie, bis die Expansion endet; im Original ist t = ½ exakt w = −1
+      (Ḣ = 0, de-Sitter-Augenblick). Reihenfolge von I3 umgekehrt; dritte gescheiterte Form von I3. Seed-Liste gleich, Register unverändert, OP5 offen.
