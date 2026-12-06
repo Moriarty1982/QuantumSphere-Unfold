@@ -307,3 +307,14 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Mit neuen Ziehungen stabil: Übernimmt e₈ (Zeit-Einheit) den Anteil einer τ = −1-Sonde, bleibt J im Median bis t = 2,40 positiv (Original 1,95, e₀ 1,91); nur mit gekoppeltem Kern.
     - Die Erklärung „e₈-Zeile koppelt im Muster von C (T_{8j} = τ_j)“ trägt nicht: mit getauschten Mustern läuft e₈ noch länger (3,81). Der Takt L(e₈) bildet die e₀-Läufe nicht
       auf die e₈-Läufe ab (L₈ T L₈⁻¹ ≠ ±T). Warum e₈ günstiger ist, bleibt offen.
+45. Marc 23:15 (Karte „Grund für e₈ suchen (Erkundung)“): Erkundung ohne Vorab-Notiz, welche Kopplungen von e₈ den OP5-Lauf aus H514 verlängern (`k_e8_zerlegung_out.txt`;
+    gleiche Ziehungen wie H514, je Variante von T einzelne Einträge der Kern-Zeilen null gesetzt oder im Vorzeichen gedreht).
+    - Kontrolle: Vorzeichen der ganzen e₈-Zeile gedreht (Basiswechsel e₈ → −e₈, bleibt Vierteldrehung) gibt dasselbe (e₈ 2,41, e₀ 1,91).
+    - Ohne die direkte Kopplung e₀–e₈ verhalten sich beide Kern-Sonden fast gleich (Median t₀ e₀ 2,08, e₈ 2,12). Der Unterschied zwischen e₀ und e₈ sitzt also vor allem in
+      dieser einen Kern-Kern-Kopplung, zusammen mit den Mustern der Kern-Zeilen.
+    - Eine gleichförmig koppelnde Kern-Sonde (Muster von e₀) verkürzt die Läufe, eine im τ-Muster koppelnde (Muster von e₈) verlängert sie, egal welche Kern-Sonde den Anteil
+      übernimmt: e₀ zur oberen Hälfte aus ⇒ e₀ 2,91, e₈ 3,48; e₀ im τ-Muster ⇒ 2,69 / 2,77; e₈ gleichförmig ⇒ 1,11 / 1,21; e₀ ganz entkoppelt ⇒ e₈ 3,55; e₈ ganz entkoppelt ⇒ e₀ 1,39.
+    - Ohne Kopplung einer der beiden Kern-Sonden an die untere Hälfte (τ = −1, dort sitzt die abgebende Sonde) gibt es keinen einzigen Treffer.
+    - Einordnung (Lesart, nicht blind): e₈ ist günstiger, weil sie im Muster von C koppelt und die gleichförmig koppelnde e₀ über die direkte Kopplung e₀–e₈ den Lauf bremst.
+      Das widerspricht dem Tausch in H514 (K3) nicht ganz eindeutig, weil dort beide Muster zugleich getauscht und die Kopplung e₀–e₈ behalten wurde; das Verhalten ist nicht
+      additiv. Alle Varianten außer der Kontrolle sind keine Vierteldrehung mehr, also keine Kopplung aus linken Kanten. Register, Seed-Liste unverändert, OP5 offen.
