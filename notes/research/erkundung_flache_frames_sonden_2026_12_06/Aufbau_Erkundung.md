@@ -203,3 +203,12 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Auf den 14 Richtungen ist G = ½L(e₈) (R₈ = −L₈ dort), auf dem Kern 3/2-fache Drehung: das bekannte −3 : 1 (H267).
     - Einordnung: „Kanten links“ ist keine eigene Wahl mehr, sondern folgt aus der Händigkeit von G, sobald die Kanten mit dem G-Fluss mitgehen sollen. Diese
       Forderung selbst ist eine Lesart (gesetzt). Die Vorzeichentafel aus Punkt 28 ist damit nicht die zu G passende Zeitmatrix. Register, Seed-Liste unverändert.
+33. Marc 20:10 (Karte „Zeitmatrix aus G neu bauen“): Zeitmatrix aus linken Kanten, T_pq mit e_{p⊕q}·e_p = T_pq·e_q (antisymmetrisch, ternär) (`k_kummer_zeit_g_out.txt`):
+    - Kriterium aus Punkt 28 (Oktant-Paare + Bahnpaare, Rahmenwechsel): in allen 5376 Zuordnungen sind alle vier Kreise −1 (Vektorbild), im Spinor-Bild alle −ω = volle
+      G-Drehung (Punkt 31). Gleich für alle 32 Klassen, keine Auswahl.
+    - Volle Matrix auf allen 120 Sonden-Paaren (Schalt-Klasse über 560 Dreiecke in Winkel-Reihenfolge): in der Standard-Basis 256 Schalt-Klassen, 8 je Klasse aus Punkt 27.
+      Diese feine Einteilung hängt aber an der Vorzeichen-Konvention der Basis (e_a ↦ ε_a e_a bringt einen Kanten-Faktor ε_{p⊕q}): in zufälligen Konventionen
+      1792 oder 5376 Schalt-Klassen. Sie ist also kein Merkmal des Bildes.
+    - Konventionsfrei sind nur Umläufe, in denen jede Bewegung p⊕q gerade oft vorkommt, etwa die Vierer-Kreise (d, 8, d, 8); die sind überall gleich.
+    - Einordnung: die zu G passende Zeitmatrix ist bis auf Rahmenwechsel und Basis-Konvention für alle Zuordnungen gleich. Sie wählt keine der 32 Klassen,
+      die 5 Bit aus Punkt 27 bleiben frei. Register, Seed-Liste unverändert.
