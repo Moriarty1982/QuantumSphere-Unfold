@@ -1,0 +1,18 @@
+# K7 Fundstellen (H490): Wie führt der Bestand die zwei gezählten Zustände, und gegen welchen Bezug wird ein Gewicht gemessen?
+
+Reine Zusammenstellung (`git grep` in `notes/research/`, `sources/research/parts/`, `wiki/`), ohne Deutung. Pfade relativ zum Repo-Stamm; `HSF` = `notes/research/hilbert_shift_felder_2026_11_24`.
+
+1. `sources/research/parts/v4100-post-release-layers.tex:9040-9046` (r67.P): C1 „in M zählt jeder Spin j mit dem Gewicht 2 (die zwei äußersten Zustände m = ±j; U(1)-Zählung nach Domagala–Lewandowski und Meissner)“; C2 Fläche ∝ √(j(j+1)); C3 T zählt nur j = ½, ein Durchstoß trägt ein Bit; „adopted by the author … not derived“.
+2. `sources/research/parts/v4100-post-release-layers.tex:9050-9052` (r67.1): Zählregel Z(γ_L) = Σ_{k≥1} 2^{1−γ_L c_k} = 1 mit c_k = √(k(k+2)/3), Fläche in Einheiten der Fläche von j = ½; die Summe läuft ab k ≥ 1.
+3. `HSF/gewicht_zwei_h355/Vorab_H355_Gewicht_Zwei.md:15-17`: C1 „jeder Spin mit dem Gewicht 2 (die zwei äußersten Zustände m = ±j)“, C3 ein Bit; „Beides ist gesetzt“; die 2 vorn ist das Gewicht, die Basis 2 stammt aus dem Bit.
+4. `HSF/gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md:17-20`: Die 2 steht in beiden Zählformeln (M und T) vorn für die zwei äußersten Zustände m = ±j; „es ist aber eine Setzung: ‚zwei Zustände je Spin, in M und in T‘“.
+5. `HSF/gewicht_zwei_h355/Ergebnis_H355_Gewicht_Zwei.md:21-24`: Überlapp-Schließung mit Gewicht w: w β²/(1 − β²) = 1, der Hopf-Wert β² = ⅓ verlangt w = 2; Zählen M und T den Spin ½ gleich (w = u), bleibt w = 2.
+6. `notes/research/Seed_Liste.md:36` (S2): „Zählregel (Gewicht 2 je Spin, Casimir-Fläche, alle Spins)“, Postulat; H316, H355, H360 (Casimir = Betrag von ½ + (j+½)J), H361, H362.
+7. `notes/research/Seed_Liste.md:64` (Fortschreibung H363): „G hat auf jeder Stufe der Sphäre genau zwei Moden größter [Ladung]“ (Zeile im Eintrag gekürzt; Gewicht 2 = Kern-Moden).
+8. `HSF/gewicht_zwei_s1_h474/Ergebnis_H474.md:23` (K4): Harmonische Polynome vom Grad k nur in (x₀, x_e): Dimension 1 bei k = 0, sonst 2, aufgespannt von Re und Im w₀^k, „genau die Extremalen aus H363“.
+9. `HSF/gewicht_zwei_s1_h474/Ergebnis_H474.md:29-31` (Einordnung): Gewicht 2 = die harmonischen Moden des 2-dimensionalen Kerns (z^k, z̄^k = Vorzeichen von m); „S6 und S1 setzen das Paar aus einer Mode und ihrem Tauschbild zusammen. Bei k = 0 gibt es nur eine Mode (die Konstante), passend zu Fläche 0 bei Spin 0 (H472 D)“; gesetzt bleibt „M zählt die Moden auf dem Kern“.
+10. `HSF/summe_eins_h487/Ergebnis_H487.md:17` (K1a) und `:43`: Σ_{k≥1} N·q^k = 1 ⇔ q = 1/(N+1) ⇔ tanh η = N/(N+2); „Spin 0 trägt die Hälfte des Gesamtgewichts“; Zeile 43: Dass die Gewichte sich zu 1 summieren sollen, ist in der Zählregel ein Postulat (S2); Zeile 28: Berichtigung des Verhältnisses angeregt : Grundzustand = N(1 − tanh η)/(2 tanh η).
+11. `HSF/wand_kanal_h488/Ergebnis_H488.md:21` (K4): ½ + J_R^W hat auf der ruhenden Seite den Wert 3/2, auf der anderen Seite −½; auf den k-ten Potenzen (3/2)^k und (−½)^k, Betragsverhältnis 3^{−k}; Gewichte werden hier relativ zur ruhenden Seite gelesen.
+12. `HSF/einbahn_aus_s6_h489/Ergebnis_H489.md:22` und `:34-35`: Auf den Einbahn-Moden gilt (ruhend 3/2, getragen −½, Faktor 1/3); „Der nach S6 zugelassene Kern-Zustand wird in eine Richtung getragen“; die Zählung aus H488 gilt unverändert, nur liest sie den zugelassenen Zustand als den getragenen.
+
+Nicht gefunden: eine Stelle, die ausdrücklich sagt, dass in der Zählregel (r67.1, Σ_{k≥1}) je Mitglied des Paares ein Gewicht 3^{−k} gegen einen ruhenden Bezug gemessen wird; die Zählregel selbst (Nr. 1-3) normiert auf Fläche in Einheiten von j = ½ und Summe = 1 und führt das Paar als zwei Zustände m = ±j mit gleichem Gewicht (Faktor 2 vorn).

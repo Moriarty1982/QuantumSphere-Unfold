@@ -1,0 +1,317 @@
+====================================================================================================
+H490 (k721)  Ruhend und getragen = Gewicht-2-Paar aus H474?  (sympy exakt, numpy Saat 721)
+====================================================================================================
+Konventionen: A_C = A (x) C, Produkt C-bilinear; e = e_{n/2}; N+ = {x in Richtungen: x(1 + i e) = 0} (R(e)x = +i x), N- mit 1 - i e (R(e)x = -i x).
+r+ := 1 + i e (ruht unter N+), r- := 1 - i e (ruht unter N-). 'ruhend' = Nullvektor von L_x auf Kern-Ebene, 'getragen' = x*(anderer Kern-Eigenvektor).
+Abbildungen A: J_B = L(e)C, X = R(e)C, C, kappa = diag(1,-1,...,-1), kappa J_B, J_L = L(e)^-1 R(e); 'lin' = A x, 'anti' = A conj(x) (komplexe Konjugation der Koeffizienten).
+
+####################################################################################################
+# n = 8   e = e_4   Richtungen (dim) 6
+####################################################################################################
+  Kontrolle: G == -1/2 L(e) - R(e): True; J_B^2 = +1: True; J_L^2 = +1: True; J_B G J_B^-1 = -G: True
+  dim N+ = 3, dim N- = 3
+
+====================================================================================================
+K1 (n=8): J_B(N+) = N-?  J_B(1 - i e) ~ 1 + i e?
+====================================================================================================
+  J_B(N+): Rang 3; Rang[Bild | N-] = 3 (dim N = 3); Bild = N-
+  J_B(N-): Rang 3; Rang[Bild | N+] = 3 (dim N = 3); Bild = N+
+  J_B(1 - i e) = [-I, 1] (Index 0,4); Vielfaches von 1 + i e mit Faktor -I
+  J_B(1 + i e) = [I, 1]; Vielfaches von 1 - i e mit Faktor I
+  Eigenwerte G auf Kern: G(1 - i e) = -3*I/2 (1 - i e); G(1 + i e) = 3*I/2 (1 + i e); Richtungen: G N+ = -I/2, G N- = I/2
+
+====================================================================================================
+K2 (n=8): Produktverträglichkeit von J_B (C-linear), x in N+
+====================================================================================================
+  Kombinationen: (a) (Jx)(Jv) ~ J(xv); (b) (Jx)(Jv) ~ J(vx); (c) (Jv)(Jx) ~ J(vx); (d) (Jv)(Jx) ~ J(xv)
+  exakt, x = sum c_t b_t symbolisch, v = 1 - i e (getragen): (a) c = -I, Rest 0: True; (b) rechts 0, links != 0; (c) 0 = 0; (d) c = 0, Rest 0: True
+  exakt, x = sum c_t b_t symbolisch, v = 1 + i e (ruhend): (a) 0 = 0; (b) c = 0, Rest 0: True; (c) c = I, Rest 0: True; (d) rechts 0, links != 0
+  exakt, x = sum c_t b_t symbolisch, v = a + b e (allgemein): (a) c = -I, Rest 0: True; (b) c = (-I*a + b)/(a - I*b), Rest 0: True; (c) c = I, Rest 0: True; (d) c = (I*a + b)/(a + I*b), Rest 0: True
+  200 Zufallsproben x in N+ (|x| = 1), J_B C-linear:
+     v = 1 - i e:
+        (a) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+        (b) rechts 0, links != 0 (max|links| = 2)
+        (c) 0 = 0
+        (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     v = 1 + i e:
+        (a) 0 = 0
+        (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+        (c) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+        (d) rechts 0, links != 0 (max|links| = 2)
+     v allgemein (Zufall):
+        (a) c = -2.3221e-18-1i, Streuung 6.7e-16, Rest 4.0e-16  [fest]
+        (b) c = -0.25272-0.19905i, Streuung 4.5e+01, Rest 9.7e-01  [nicht fest]
+        (c) c = +0+1i, Streuung 1.1e-16, Rest 0.0e+00  [fest]
+        (d) c = +0.070129+0.18047i, Streuung 1.5e+01, Rest 9.3e-01  [nicht fest]
+  Direkt: ruhender und getragener Kern-Zustand unter x (fest, x = b1 + 2 b2 - b3 in N+) gegen J_B-Bilder, und unter J_B x
+     J_B x liegt in N-; ruhend unter x: [1, I]; ruhend unter J_B x: [1, -I]
+     J_B(ruhend unter x) = Faktor I * (ruhend unter J_B x);  J_B(ruhend unter x) gegen (getragener Zustand unter J_B x = [1, I]): None
+     J_B(getragener Zustand unter x = 1 - i e) = Faktor -I * (getragener Zustand unter J_B x); gegen ruhend unter J_B x: None
+     getragenes Bild t = x*(1 - i e): J_B t = Faktor 1 * t' mit t' = (J_B x)*(getragener Zustand unter J_B x); |t|^2 = 48, |t'|^2 = 48
+
+====================================================================================================
+K3 (n=8): Tabelle der Abbildungen (lin / anti)
+====================================================================================================
+
+  [J_B lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = I * (1 - i e); A(1 - i e) = -I * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren I, -I)
+     Produkt v=1-ie: (a) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1.9334e-18-1i, Streuung 4.5e-16, Rest 1.8e-16  [fest] | (b) c = +0.0082845-0.065101i, Streuung 5.4e+01, Rest 9.8e-01  [nicht fest] | (c) c = +0+1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.0976-0.060547i, Streuung 7.3e+00, Rest 8.8e-01  [nicht fest]
+
+  [J_B anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = -I * (1 + i e); A(1 - i e) = I * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren -I, I)
+     Produkt v=1-ie: (a) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +2.7514e-18+1i, Streuung 9.1e-16, Rest 6.7e-16  [fest] | (b) c = +0.15937-0.18531i, Streuung 9.1e+00, Rest 8.9e-01  [nicht fest] | (c) c = +0-1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.11249-0.094663i, Streuung 3.4e+01, Rest 9.7e-01  [nicht fest]
+
+  [X=R(e)C lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = I * (1 - i e); A(1 - i e) = -I * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren I, -I)
+     Produkt v=1-ie: (a) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = -1.9058e-18-1i, Streuung 9.0e-16, Rest 4.3e-16  [fest] | (b) c = -0.1694-0.049168i, Streuung 2.8e+01, Rest 9.6e-01  [nicht fest] | (c) c = +0+1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = +0.05415+0.1474i, Streuung 7.5e+00, Rest 8.7e-01  [nicht fest]
+
+  [X=R(e)C anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = -I * (1 + i e); A(1 - i e) = I * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren -I, I)
+     Produkt v=1-ie: (a) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = -7.2128e-19+1i, Streuung 9.6e-16, Rest 6.3e-16  [fest] | (b) c = +0.023179-0.18979i, Streuung 1.3e+01, Rest 9.4e-01  [nicht fest] | (c) c = +0-1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.061775+0.00062164i, Streuung 1.8e+01, Rest 9.5e-01  [nicht fest]
+
+  [C lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = 1 * (1 - i e); A(1 - i e) = 1 * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = -0.10506+0.19964i, Streuung 1.1e+01, Rest 9.0e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.1601+0.038715i, Streuung 2.1e+01, Rest 9.5e-01  [nicht fest]
+
+  [C anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = 1 * (1 + i e); A(1 - i e) = 1 * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = -0.11513-0.098831i, Streuung 7.3e+00, Rest 8.9e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = +0.095646-0.010772i, Streuung 8.1e+00, Rest 9.0e-01  [nicht fest]
+
+  [kappa lin]  A(N+) = N+; A(N-) = N-; A(1 + i e) = 1 * (1 - i e); A(1 - i e) = 1 * (1 + i e); x (fest, in N+) -> Bild in N+; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = +0.0057034+0.10327i, Streuung 1.5e+01, Rest 9.4e-01  [nicht fest] | (b) c = +1+2.2216e-18i, Streuung 7.0e-16, Rest 1.0e-15  [fest] | (c) c = +0.22971+0.12857i, Streuung 6.1e+01, Rest 9.9e-01  [nicht fest] | (d) c = +1+3.4691e-18i, Streuung 4.0e-16, Rest 2.8e-16  [fest]
+
+  [kappa anti]  A(N+) = N-; A(N-) = N+; A(1 + i e) = 1 * (1 + i e); A(1 - i e) = 1 * (1 - i e); x (fest, in N+) -> Bild in N-; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = -0.1697-0.080561i, Streuung 7.8e+00, Rest 8.8e-01  [nicht fest] | (b) c = +1+2.1374e-18i, Streuung 6.9e-16, Rest 4.8e-16  [fest] | (c) c = +0.20873+0.13451i, Streuung 2.9e+01, Rest 9.6e-01  [nicht fest] | (d) c = +1+1.4805e-18i, Streuung 3.3e-16, Rest 3.1e-16  [fest]
+
+  [kappa.J_B lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = I * (1 + i e); A(1 - i e) = -I * (1 - i e); x (fest, in N+) -> Bild in N-; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren I, -I)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = +0.032351+0.13452i, Streuung 1.2e+01, Rest 9.1e-01  [nicht fest] | (b) c = -1.962e-18+1i, Streuung 4.5e-16, Rest 3.1e-16  [fest] | (c) c = +0.095129-0.26952i, Streuung 1.3e+01, Rest 9.2e-01  [nicht fest] | (d) c = +7.1292e-19-1i, Streuung 2.7e-16, Rest 2.6e-16  [fest]
+
+  [kappa.J_B anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = -I * (1 - i e); A(1 - i e) = I * (1 + i e); x (fest, in N+) -> Bild in N+; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren -I, I)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = -0.016095-0.12809i, Streuung 8.9e+00, Rest 8.9e-01  [nicht fest] | (b) c = -4.2673e-19-1i, Streuung 4.4e-16, Rest 2.4e-16  [fest] | (c) c = -0.056421+0.22203i, Streuung 1.6e+01, Rest 9.3e-01  [nicht fest] | (d) c = -4.4502e-18+1i, Streuung 2.3e-16, Rest 1.9e-16  [fest]
+
+  [J_L lin]  A(N+) = N+; A(N-) = N-; A(1 + i e) = 1 * (1 + i e); A(1 - i e) = 1 * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = +0.15767-0.011328i, Streuung 1.1e+01, Rest 9.0e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.0064833+0.080949i, Streuung 1.4e+01, Rest 9.3e-01  [nicht fest]
+
+  [J_L anti]  A(N+) = N-; A(N-) = N+; A(1 + i e) = 1 * (1 - i e); A(1 - i e) = 1 * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = -0.002365+0.028313i, Streuung 1.3e+01, Rest 9.3e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = +0.1844+0.029092i, Streuung 1.4e+01, Rest 9.3e-01  [nicht fest]
+
+====================================================================================================
+K4 (n=8): I = s R(e), Zeit = Fluss von s G (S6: i = sign(c) R(e)), zugelassen = positive Frequenz
+====================================================================================================
+  Lesart: Zeitentwicklung exp(t s G) mit s = sign(c); I = s R(e); G = -omega R(e) auf der reellen Algebra (omega = 1/2 Richtungen, 3/2 Kern), also s G = -omega I.
+  Zugelassen = Eigenraum von s G zum Eigenwert -i omega (omega > 0), Phase exp(-i omega t); gleichwertig: Eigenraum I = +i.
+
+  --- Konvention s = +1: I = +R(e);  zugelassen = Eigenraum I = +i ---
+   zugelassener Kern-Zustand: 1 - i e (s G-Eigenwert -3*I/2, omega = 3/2); I-Eigenwert I
+   nicht zugelassener Kern-Zustand: 1 + i e (s G-Eigenwert 3*I/2); I-Eigenwert -I
+   zugelassene Richtungs-Moden: N+ (s G-Eigenwert -I/2, I-Eigenwert I); nicht zugelassen: N- (s G-Eigenwert I/2)
+   allgemeines Element x der zugelassenen Moden (symbolisch): x*(zugelassener Zustand) = nicht 0 (getragen); x*(nicht zugelassener Zustand) = 0
+   => zugelassene Mode ruht: 1 + i e; trägt: 1 - i e; trägt die zugelassene Mode den zugelassenen Kern-Zustand: True
+   200 Zufallsmoden: |x*(zugelassen)|/|v| in [1.414, 1.414]; |x*(nicht zugelassen)|/|v| max 0.0e+00
+   zum Vergleich: nicht zugelassene Moden (N-): x*(zugelassener Zustand) = 0 (ruht)
+
+  --- Konvention s = -1: I = -R(e);  zugelassen = Eigenraum I = +i ---
+   zugelassener Kern-Zustand: 1 + i e (s G-Eigenwert -3*I/2, omega = 3/2); I-Eigenwert I
+   nicht zugelassener Kern-Zustand: 1 - i e (s G-Eigenwert 3*I/2); I-Eigenwert -I
+   zugelassene Richtungs-Moden: N- (s G-Eigenwert -I/2, I-Eigenwert I); nicht zugelassen: N+ (s G-Eigenwert I/2)
+   allgemeines Element x der zugelassenen Moden (symbolisch): x*(zugelassener Zustand) = nicht 0 (getragen); x*(nicht zugelassener Zustand) = 0
+   => zugelassene Mode ruht: 1 - i e; trägt: 1 + i e; trägt die zugelassene Mode den zugelassenen Kern-Zustand: True
+   200 Zufallsmoden: |x*(zugelassen)|/|v| in [1.414, 1.414]; |x*(nicht zugelassen)|/|v| max 0.0e+00
+   zum Vergleich: nicht zugelassene Moden (N+): x*(zugelassener Zustand) = 0 (ruht)
+
+====================================================================================================
+K5 (nicht n-abhängig, einmal): Zählvarianten, q = 1/3
+====================================================================================================
+  Sum_(k>=1) N q^k = N q/(1-q) = 1  ->  q = 1/(N + 1);  q = e^(-2 eta), tanh eta = (1-q)/(1+q) = N/(N + 2); eta = -(1/2) ln q = log(N + 1)/2
+  (i)  eine Reihe getragener Zustaende, Gewicht 3^-k: Summe = 1/2; schliessendes q = 1/2, tanh eta = 1/3, eta = artanh(1/3) = (1/2) ln 2 = 0.34657359028  Fenster [0,549074; 0,549784]: ausserhalb
+  (ii) zwei Reihen (S6 + J_B-Partner), 2*3^-k: Summe = 1; schliessendes q = 1/3, tanh eta = 1/2, eta = artanh(1/2) = (1/2) ln 3 = 0.549306144334  Fenster [0,549074; 0,549784]: IM FENSTER
+  (iii) ruhend (Gewicht 1) und getragen (3^-k) je Stufe: Teilsummen Sum_{k=1..K} (1 + 3^-k):
+        K = 1: 1.333333333
+        K = 2: 2.444444444
+        K = 5: 5.497942387
+        K = 10: 10.49999153
+        K = 100: 100.5
+        K = 1000: 1000.5
+        Sum_{k>=1}(1 + 3^-k) = divergent (Sum_k 1 = unendlich); ein schliessendes q existiert nicht (Sum q^k + Sum 1 > 1 fuer jedes q > 0), also kein eta.
+  (iii') gleiche Stufen mit ruhend 1 nur bei k = 0: Sum_{k>=0} 1 * 1 + ... entfaellt (nicht vorab festgelegt).
+  (iv)  N = 2, Casimir-Flaeche^2 = k(k+2)/3, Summe = 1: x = 0.274580339678432, gamma_L = 1.86469976460937, beta = sqrt((gamma-1)/(gamma+1)) = 0.549405640975  Fenster [0,549074; 0,549784]: IM FENSTER
+        N = 1 (nur zum Vergleich), Casimir-Flaeche^2 = k(k+2)/3, Summe = 1: x = 0.415093068073291, gamma_L = 1.26849325530862, beta = sqrt((gamma-1)/(gamma+1)) = 0.344031290124  Fenster [0,549074; 0,549784]: ausserhalb
+        N = 3 (nur zum Vergleich), Casimir-Flaeche^2 = k(k+2)/3, Summe = 1: x = 0.20750322627667, gamma_L = 2.26879432711615, beta = sqrt((gamma-1)/(gamma+1)) = 0.623019753026  Fenster [0,549074; 0,549784]: ausserhalb
+  Referenz: Registerwert 0,5494056 (H487/k718); (1/2) ln 3 = 0.549306144334055, artanh(1/2) = 0.549306144334055
+
+====================================================================================================
+K6 (n=8): k-te Potenzen, G-Ladung (Derivation auf Sym^k)
+====================================================================================================
+  x = b1 + 2 b2 - b3 in N+; ruhend r = 1 + i e: G r = 3*I/2 r; getragener Zustand 1 - i e: G = -3*I/2; getragenes Bild t = x*(1 - i e) (Richtungsvektor, nur Richtungs-Koordinaten != 0: True): G t = -I/2 t
+  k = 1: ruhend r^k: Ladung 3*I/2 (|Ladung| = 3/2), Rest D(P) - k lam P = 0; getragen t^k: Ladung -I/2 (|Ladung| = 1/2), Rest D(P) - k lam P = 0; getragener Zustand (1-ie)^k: Ladung -3*I/2 (|Ladung| = 3/2), Rest D(P) - k lam P = 0
+  k = 2: ruhend r^k: Ladung 3*I (|Ladung| = 3), Rest D(P) - k lam P = 0; getragen t^k: Ladung -I (|Ladung| = 1), Rest D(P) - k lam P = 0; getragener Zustand (1-ie)^k: Ladung -3*I (|Ladung| = 3), Rest D(P) - k lam P = 0
+  k = 3: ruhend r^k: Ladung 9*I/2 (|Ladung| = 9/2), Rest D(P) - k lam P = 0; getragen t^k: Ladung -3*I/2 (|Ladung| = 3/2), Rest D(P) - k lam P = 0; getragener Zustand (1-ie)^k: Ladung -9*I/2 (|Ladung| = 9/2), Rest D(P) - k lam P = 0
+  k = 4: ruhend r^k: Ladung 6*I (|Ladung| = 6), Rest D(P) - k lam P = 0; getragen t^k: Ladung -2*I (|Ladung| = 2), Rest D(P) - k lam P = 0; getragener Zustand (1-ie)^k: Ladung -6*I (|Ladung| = 6), Rest D(P) - k lam P = 0
+  k = 1: Polynome in den Kern-Koordinaten: Ladung w0^k: -3*I/2, conj(w0)^k: 3*I/2; J_B w0^k / conj(w0)^k = I
+  k = 2: Polynome in den Kern-Koordinaten: Ladung w0^k: -3*I, conj(w0)^k: 3*I; J_B w0^k / conj(w0)^k = -1
+  k = 3: Polynome in den Kern-Koordinaten: Ladung w0^k: -9*I/2, conj(w0)^k: 9*I/2; J_B w0^k / conj(w0)^k = -I
+  k = 4: Polynome in den Kern-Koordinaten: Ladung w0^k: -6*I, conj(w0)^k: 6*I; J_B w0^k / conj(w0)^k = 1
+
+####################################################################################################
+# n = 16   e = e_8   Richtungen (dim) 14
+####################################################################################################
+  Kontrolle: G == -1/2 L(e) - R(e): True; J_B^2 = +1: True; J_L^2 = +1: True; J_B G J_B^-1 = -G: True
+  dim N+ = 7, dim N- = 7
+
+====================================================================================================
+K1 (n=16): J_B(N+) = N-?  J_B(1 - i e) ~ 1 + i e?
+====================================================================================================
+  J_B(N+): Rang 7; Rang[Bild | N-] = 7 (dim N = 7); Bild = N-
+  J_B(N-): Rang 7; Rang[Bild | N+] = 7 (dim N = 7); Bild = N+
+  J_B(1 - i e) = [-I, 1] (Index 0,8); Vielfaches von 1 + i e mit Faktor -I
+  J_B(1 + i e) = [I, 1]; Vielfaches von 1 - i e mit Faktor I
+  Eigenwerte G auf Kern: G(1 - i e) = -3*I/2 (1 - i e); G(1 + i e) = 3*I/2 (1 + i e); Richtungen: G N+ = -I/2, G N- = I/2
+
+====================================================================================================
+K2 (n=16): Produktverträglichkeit von J_B (C-linear), x in N+
+====================================================================================================
+  Kombinationen: (a) (Jx)(Jv) ~ J(xv); (b) (Jx)(Jv) ~ J(vx); (c) (Jv)(Jx) ~ J(vx); (d) (Jv)(Jx) ~ J(xv)
+  exakt, x = sum c_t b_t symbolisch, v = 1 - i e (getragen): (a) c = -I, Rest 0: True; (b) rechts 0, links != 0; (c) 0 = 0; (d) c = 0, Rest 0: True
+  exakt, x = sum c_t b_t symbolisch, v = 1 + i e (ruhend): (a) 0 = 0; (b) c = 0, Rest 0: True; (c) c = I, Rest 0: True; (d) rechts 0, links != 0
+  exakt, x = sum c_t b_t symbolisch, v = a + b e (allgemein): (a) c = -I, Rest 0: True; (b) c = (-I*a + b)/(a - I*b), Rest 0: True; (c) c = I, Rest 0: True; (d) c = (I*a + b)/(a + I*b), Rest 0: True
+  200 Zufallsproben x in N+ (|x| = 1), J_B C-linear:
+     v = 1 - i e:
+        (a) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+        (b) rechts 0, links != 0 (max|links| = 2)
+        (c) 0 = 0
+        (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     v = 1 + i e:
+        (a) 0 = 0
+        (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+        (c) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+        (d) rechts 0, links != 0 (max|links| = 2)
+     v allgemein (Zufall):
+        (a) c = -2.8794e-18-1i, Streuung 9.2e-16, Rest 5.1e-16  [fest]
+        (b) c = +1.3508+0.26889i, Streuung 2.7e+02, Rest 1.3e+00  [nicht fest]
+        (c) c = +0+1i, Streuung 1.1e-16, Rest 0.0e+00  [fest]
+        (d) c = -0.063221-0.087999i, Streuung 1.3e+01, Rest 9.2e-01  [nicht fest]
+  Direkt: ruhender und getragener Kern-Zustand unter x (fest, x = b1 + 2 b2 - b3 in N+) gegen J_B-Bilder, und unter J_B x
+     J_B x liegt in N-; ruhend unter x: [1, I]; ruhend unter J_B x: [1, -I]
+     J_B(ruhend unter x) = Faktor I * (ruhend unter J_B x);  J_B(ruhend unter x) gegen (getragener Zustand unter J_B x = [1, I]): None
+     J_B(getragener Zustand unter x = 1 - i e) = Faktor -I * (getragener Zustand unter J_B x); gegen ruhend unter J_B x: None
+     getragenes Bild t = x*(1 - i e): J_B t = Faktor 1 * t' mit t' = (J_B x)*(getragener Zustand unter J_B x); |t|^2 = 48, |t'|^2 = 48
+
+====================================================================================================
+K3 (n=16): Tabelle der Abbildungen (lin / anti)
+====================================================================================================
+
+  [J_B lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = I * (1 - i e); A(1 - i e) = -I * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren I, -I)
+     Produkt v=1-ie: (a) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1.7206e-18-1i, Streuung 4.6e-16, Rest 2.8e-16  [fest] | (b) c = +0.19296-0.068284i, Streuung 3.6e+01, Rest 9.7e-01  [nicht fest] | (c) c = +0+1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = +0.12168-0.13424i, Streuung 7.7e+00, Rest 8.9e-01  [nicht fest]
+
+  [J_B anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = -I * (1 + i e); A(1 - i e) = I * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren -I, I)
+     Produkt v=1-ie: (a) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = -4.6417e-18+1i, Streuung 1.4e-15, Rest 1.1e-15  [fest] | (b) c = +0.12437-0.03641i, Streuung 1.9e+01, Rest 9.4e-01  [nicht fest] | (c) c = +0-1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = +0.063975+0.21382i, Streuung 4.5e+01, Rest 9.7e-01  [nicht fest]
+
+  [X=R(e)C lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = I * (1 - i e); A(1 - i e) = -I * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren I, -I)
+     Produkt v=1-ie: (a) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +4.6352e-18-1i, Streuung 4.7e-16, Rest 4.3e-16  [fest] | (b) c = -0.17815-0.016671i, Streuung 1.2e+01, Rest 9.1e-01  [nicht fest] | (c) c = +0+1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = +0.0072238-0.0018907i, Streuung 1.9e+01, Rest 9.5e-01  [nicht fest]
+
+  [X=R(e)C anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = -I * (1 + i e); A(1 - i e) = I * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren -I, I)
+     Produkt v=1-ie: (a) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = -1.3514e-18+1i, Streuung 6.9e-16, Rest 6.1e-16  [fest] | (b) c = +0.080072-0.2549i, Streuung 4.7e+01, Rest 9.7e-01  [nicht fest] | (c) c = +0-1i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.19416-0.12584i, Streuung 2.9e+01, Rest 9.6e-01  [nicht fest]
+
+  [C lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = 1 * (1 - i e); A(1 - i e) = 1 * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = -0.11256+0.047668i, Streuung 8.7e+00, Rest 8.9e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.085057+0.057002i, Streuung 1.2e+01, Rest 9.2e-01  [nicht fest]
+
+  [C anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = 1 * (1 + i e); A(1 - i e) = 1 * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = -0.1484+0.052389i, Streuung 1.7e+01, Rest 9.4e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.075373-0.18614i, Streuung 1.0e+01, Rest 9.0e-01  [nicht fest]
+
+  [kappa lin]  A(N+) = N+; A(N-) = N-; A(1 + i e) = 1 * (1 - i e); A(1 - i e) = 1 * (1 + i e); x (fest, in N+) -> Bild in N+; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = +0.046179-0.10059i, Streuung 1.8e+01, Rest 9.4e-01  [nicht fest] | (b) c = +1-3.7027e-18i, Streuung 5.2e-16, Rest 5.2e-16  [fest] | (c) c = +0.0013557-0.046363i, Streuung 2.3e+01, Rest 9.6e-01  [nicht fest] | (d) c = +1+1.0562e-18i, Streuung 4.2e-16, Rest 3.7e-16  [fest]
+
+  [kappa anti]  A(N+) = N-; A(N-) = N+; A(1 + i e) = 1 * (1 + i e); A(1 - i e) = 1 * (1 - i e); x (fest, in N+) -> Bild in N-; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = -0.059136+0.063536i, Streuung 6.8e+00, Rest 8.8e-01  [nicht fest] | (b) c = +1+2.7646e-19i, Streuung 2.3e-16, Rest 1.4e-16  [fest] | (c) c = +0.071662+0.035222i, Streuung 1.1e+01, Rest 9.1e-01  [nicht fest] | (d) c = +1+1.5119e-18i, Streuung 2.3e-16, Rest 1.9e-16  [fest]
+
+  [kappa.J_B lin]  A(N+) = N-; A(N-) = N+; A(1 + i e) = I * (1 + i e); A(1 - i e) = -I * (1 - i e); x (fest, in N+) -> Bild in N-; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren I, -I)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = +0.082722-0.23321i, Streuung 1.2e+01, Rest 9.1e-01  [nicht fest] | (b) c = -4.1153e-18+1i, Streuung 3.3e-16, Rest 2.8e-16  [fest] | (c) c = -0.047842-0.088593i, Streuung 2.3e+01, Rest 9.6e-01  [nicht fest] | (d) c = +2.706e-18-1i, Streuung 3.3e-16, Rest 3.2e-16  [fest]
+
+  [kappa.J_B anti]  A(N+) = N+; A(N-) = N-; A(1 + i e) = -I * (1 - i e); A(1 - i e) = I * (1 + i e); x (fest, in N+) -> Bild in N+; Rollen VERTAUSCHT (A(ruhend) ~ getragener Zustand des Bildes, A(getragen) ~ ruhender; Faktoren -I, I)
+     Produkt v=1-ie: (a) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) 0 = 0 | (c) rechts 0, links != 0 (max|links| = 2) | (d) c = +0+1i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) rechts 0, links != 0 (max|links| = 2) | (b) c = +0-1i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) 0 = 0
+     Produkt v allg.: (a) c = +0.1119-0.37328i, Streuung 4.4e+01, Rest 9.7e-01  [nicht fest] | (b) c = +5.9982e-19-1i, Streuung 2.6e-16, Rest 4.7e-16  [fest] | (c) c = +0.12556+0.21015i, Streuung 2.4e+01, Rest 9.6e-01  [nicht fest] | (d) c = +9.8398e-19+1i, Streuung 7.5e-16, Rest 9.3e-16  [fest]
+
+  [J_L lin]  A(N+) = N+; A(N-) = N-; A(1 + i e) = 1 * (1 + i e); A(1 - i e) = 1 * (1 - i e); x (fest, in N+) -> Bild in N+; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = +0.092423-0.19271i, Streuung 1.1e+01, Rest 9.1e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = +0.14028+0.025234i, Streuung 4.1e+01, Rest 9.7e-01  [nicht fest]
+
+  [J_L anti]  A(N+) = N-; A(N-) = N+; A(1 + i e) = 1 * (1 - i e); A(1 - i e) = 1 * (1 + i e); x (fest, in N+) -> Bild in N-; Rollen ERHALTEN (A(ruhend) ~ ruhend des Bildes, A(getragen) ~ getragen des Bildes; Faktoren 1, 1)
+     Produkt v=1-ie: (a) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (b) rechts 0, links != 0 (max|links| = 2) | (c) 0 = 0 | (d) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest]
+     Produkt v=1+ie: (a) 0 = 0 | (b) c = +0+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (c) c = +1+0i, Streuung 0.0e+00, Rest 0.0e+00  [fest] | (d) rechts 0, links != 0 (max|links| = 2)
+     Produkt v allg.: (a) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (b) c = +0.097186+0.26221i, Streuung 2.1e+01, Rest 9.4e-01  [nicht fest] | (c) c = +1+0i, Streuung 1.1e-16, Rest 0.0e+00  [fest] | (d) c = -0.06459+0.055871i, Streuung 1.8e+01, Rest 9.5e-01  [nicht fest]
+
+====================================================================================================
+K4 (n=16): I = s R(e), Zeit = Fluss von s G (S6: i = sign(c) R(e)), zugelassen = positive Frequenz
+====================================================================================================
+  Lesart: Zeitentwicklung exp(t s G) mit s = sign(c); I = s R(e); G = -omega R(e) auf der reellen Algebra (omega = 1/2 Richtungen, 3/2 Kern), also s G = -omega I.
+  Zugelassen = Eigenraum von s G zum Eigenwert -i omega (omega > 0), Phase exp(-i omega t); gleichwertig: Eigenraum I = +i.
+
+  --- Konvention s = +1: I = +R(e);  zugelassen = Eigenraum I = +i ---
+   zugelassener Kern-Zustand: 1 - i e (s G-Eigenwert -3*I/2, omega = 3/2); I-Eigenwert I
+   nicht zugelassener Kern-Zustand: 1 + i e (s G-Eigenwert 3*I/2); I-Eigenwert -I
+   zugelassene Richtungs-Moden: N+ (s G-Eigenwert -I/2, I-Eigenwert I); nicht zugelassen: N- (s G-Eigenwert I/2)
+   allgemeines Element x der zugelassenen Moden (symbolisch): x*(zugelassener Zustand) = nicht 0 (getragen); x*(nicht zugelassener Zustand) = 0
+   => zugelassene Mode ruht: 1 + i e; trägt: 1 - i e; trägt die zugelassene Mode den zugelassenen Kern-Zustand: True
+   200 Zufallsmoden: |x*(zugelassen)|/|v| in [1.414, 1.414]; |x*(nicht zugelassen)|/|v| max 0.0e+00
+   zum Vergleich: nicht zugelassene Moden (N-): x*(zugelassener Zustand) = 0 (ruht)
+
+  --- Konvention s = -1: I = -R(e);  zugelassen = Eigenraum I = +i ---
+   zugelassener Kern-Zustand: 1 + i e (s G-Eigenwert -3*I/2, omega = 3/2); I-Eigenwert I
+   nicht zugelassener Kern-Zustand: 1 - i e (s G-Eigenwert 3*I/2); I-Eigenwert -I
+   zugelassene Richtungs-Moden: N- (s G-Eigenwert -I/2, I-Eigenwert I); nicht zugelassen: N+ (s G-Eigenwert I/2)
+   allgemeines Element x der zugelassenen Moden (symbolisch): x*(zugelassener Zustand) = nicht 0 (getragen); x*(nicht zugelassener Zustand) = 0
+   => zugelassene Mode ruht: 1 - i e; trägt: 1 + i e; trägt die zugelassene Mode den zugelassenen Kern-Zustand: True
+   200 Zufallsmoden: |x*(zugelassen)|/|v| in [1.414, 1.414]; |x*(nicht zugelassen)|/|v| max 0.0e+00
+   zum Vergleich: nicht zugelassene Moden (N+): x*(zugelassener Zustand) = 0 (ruht)
+
+====================================================================================================
+K6 (n=16): k-te Potenzen, G-Ladung (Derivation auf Sym^k)
+====================================================================================================
+  x = b1 + 2 b2 - b3 in N+; ruhend r = 1 + i e: G r = 3*I/2 r; getragener Zustand 1 - i e: G = -3*I/2; getragenes Bild t = x*(1 - i e) (Richtungsvektor, nur Richtungs-Koordinaten != 0: True): G t = -I/2 t
+  k = 1: ruhend r^k: Ladung 3*I/2 (|Ladung| = 3/2), Rest D(P) - k lam P = 0; getragen t^k: Ladung -I/2 (|Ladung| = 1/2), Rest D(P) - k lam P = 0; getragener Zustand (1-ie)^k: Ladung -3*I/2 (|Ladung| = 3/2), Rest D(P) - k lam P = 0
+  k = 2: ruhend r^k: Ladung 3*I (|Ladung| = 3), Rest D(P) - k lam P = 0; getragen t^k: Ladung -I (|Ladung| = 1), Rest D(P) - k lam P = 0; getragener Zustand (1-ie)^k: Ladung -3*I (|Ladung| = 3), Rest D(P) - k lam P = 0
+  k = 3: ruhend r^k: Ladung 9*I/2 (|Ladung| = 9/2), Rest D(P) - k lam P = 0; getragen t^k: Ladung -3*I/2 (|Ladung| = 3/2), Rest D(P) - k lam P = 0; getragener Zustand (1-ie)^k: Ladung -9*I/2 (|Ladung| = 9/2), Rest D(P) - k lam P = 0
+  k = 1: Polynome in den Kern-Koordinaten: Ladung w0^k: -3*I/2, conj(w0)^k: 3*I/2; J_B w0^k / conj(w0)^k = I
+  k = 2: Polynome in den Kern-Koordinaten: Ladung w0^k: -3*I, conj(w0)^k: 3*I; J_B w0^k / conj(w0)^k = -1
+  k = 3: Polynome in den Kern-Koordinaten: Ladung w0^k: -9*I/2, conj(w0)^k: 9*I/2; J_B w0^k / conj(w0)^k = -I
+
+Laufzeit 6.5 s
+Ende k721.

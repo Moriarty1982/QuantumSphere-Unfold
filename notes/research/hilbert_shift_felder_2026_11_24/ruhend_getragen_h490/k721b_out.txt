@@ -1,0 +1,123 @@
+Ausgabe der Wolfram-Gegenprobe k721b_gegenprobe.wl (+ k721b_stueck_CD.wl), uebertragen aus dem Rueckgabetext des Wolfram-Language-Evaluators (zustandslos, kein wolframscript im Container).
+Bruchdarstellung (2D-Text) in Zeilenform umgeschrieben, Werte unveraendert; Meldungen "Symbol::undefined2" (Module-Variablenlisten) und "General::messages" ohne Folgen.
+LAEUFE UND FEHLLAEUFE (offengelegt):
+ Lauf 1 (Stueck A, erste Fassung): Fehllauf. `Re` ist in Wolfram ein geschuetztes Symbol (Set::wrsym), Re.Re == -Id und G == ... wurden nicht ausgewertet, die Nullraeume N+- waren leer
+   (MatrixRank[{}] Meldungen), K1/K2/K4 gaben Unsinn. Alle Ausgaben dieses Laufs gelten nicht. Behoben durch Umbenennung Re -> Rr (auch in der Datei).
+ Lauf 2 (Stueck A mit Rr), Lauf 3 (Stueck B, n = 16), Lauf 4 (Stueck C), Lauf 5 (Stueck D): unten.
+ Stueck D: erster Lauf lieferte K5 und K6-Ladungen der Vektorpotenzen richtig; die Polynom-Ladungen conj(w0)^k kamen wegen Conjugate[Symbol] unausgewertet (Conjugate' ...) und J_B w0^k / conj(w0)^k als Ausdruck in x18, x22, conj(x18)...: nicht verwertbar.
+   Lauf 6 wiederholte nur diesen Teil mit explizitem conj(w0) = x1 - I x5 (Koordinaten als reell behandelt): unten.
+ Hilfsfunktionen vorab getestet: fz[{0,0,3,4}] = 3 (mit Heads->False); prop[{2,4,0},{1,2,0}] = 2; prop[{1,2,3},{1,2,0}] = None; prop[{0,0,0},{1,2,0}] = Null; prop[{0,3I,6I},{0,1,2}] = 3 I; mul: e4*e4 (n=8) = -1; Test n=4: Rr.Rr == -Id: True; Le.Le == -Id: True; JB.JB == Id: True.
+
+=== Stueck A: n = 8 (x symbolisch allgemein in N+) ===
+######## n = 8  e = e_4 ########
+Kontrollen: G == -Le/2 - Rr: True; Rr.Rr == -Id: True; JB.JB == Id: True; JB.G.Inverse[JB] == -G: True; dim N+ = 3, dim N- = 3
+--- K1 ---
+Rang[J_B N+ | N-] = 3 (Rang J_B N+ = 3, dim N- = 3)  => J_B(N+) = N-: True
+Rang[J_B N- | N+] = 3 => J_B(N-) = N+: True
+J_B(1 - i e) = {-I, 1} ~ 1 + i e mit Faktor -I;  J_B(1 + i e) = {I, 1} ~ 1 - i e mit Faktor I
+G(1 - i e) = -3I/2 (1 - i e); G(1 + i e) = 3I/2 (1 + i e); G N+ = -I/2; G N- = I/2
+--- K2 (J_B C-linear, x in N+) ---
+x symbolisch (allgemein in N+), v = 1 - i e (getragen): (a) c = -I, Rest 0: True; (b) rechts 0, links != 0; (c) 0 = 0; (d) c = 0, Rest 0: True
+x symbolisch (allgemein in N+), v = 1 + i e (ruhend): (a) 0 = 0; (b) c = 0, Rest 0: True; (c) c = I, Rest 0: True; (d) rechts 0, links != 0
+x symbolisch (allgemein in N+), v = a + b e (allgemein): (a) c = -I, Rest 0: True; (b) c = (-I a + b)/(a - I b), Rest 0: True; (c) c = I, Rest 0: True; (d) c = (I a + b)/(a + I b), Rest 0: True
+Direkt (x fest in N+): x(1-ie)=0 fuer J_B x (N-): True; x(1+ie)=0 (N+): False
+   J_B(ruhend unter x = 1 + i e) = Faktor I * (1 - i e) = ruhend unter J_B x; gegen getragenen Zustand unter J_B x (1 + i e): None
+   J_B(getragen unter x = 1 - i e) = Faktor -I * (1 + i e) = getragener Zustand unter J_B x; gegen ruhend unter J_B x (1 - i e): None
+   t = x*(1 - i e), t' = (J_B x)*(1 + i e): J_B t = Faktor 1 * t'
+--- K4 ---
+s = 1: zugelassener Kern-Zustand 1 - i e (s G-Eigenwert -3I/2); zugelassene Moden N+ (s G-Eigenwert -I/2); I = s R(e) Eigenwert Kern-Zustand I, Mode I
+   allgemeines x der zugelassenen Moden: x*(zugelassener Zustand) = 0: False; x*(nicht zugelassener Zustand) = 0: True
+s = -1: zugelassener Kern-Zustand 1 + i e (s G-Eigenwert -3I/2); zugelassene Moden N- (s G-Eigenwert -I/2); I = s R(e) Eigenwert Kern-Zustand I, Mode I
+   allgemeines x der zugelassenen Moden: x*(zugelassener Zustand) = 0: False; x*(nicht zugelassener Zustand) = 0: True
+
+=== Stueck B: n = 16 (x = b1 + 2 b2 - b3 fest) ===
+######## n = 16  e = e_8 ########
+Kontrollen: G == -Le/2 - Rr: True; Rr.Rr == -Id: True; JB.JB == Id: True; JB.G.Inverse[JB] == -G: True; dim N+ = 7, dim N- = 7
+--- K1 ---
+Rang[J_B N+ | N-] = 7 (Rang J_B N+ = 7, dim N- = 7)  => J_B(N+) = N-: True
+Rang[J_B N- | N+] = 7 => J_B(N-) = N+: True
+J_B(1 - i e) = {-I, 1} ~ 1 + i e mit Faktor -I;  J_B(1 + i e) = {I, 1} ~ 1 - i e mit Faktor I
+G(1 - i e) = -3I/2 (1 - i e); G(1 + i e) = 3I/2 (1 + i e); G N+ = -I/2; G N- = I/2
+--- K2 (J_B C-linear, x in N+) ---
+x fest, v = 1 - i e (getragen): (a) c = -I, Rest 0: True; (b) rechts 0, links != 0; (c) 0 = 0; (d) c = 0, Rest 0: True
+x fest, v = 1 + i e (ruhend): (a) 0 = 0; (b) c = 0, Rest 0: True; (c) c = I, Rest 0: True; (d) rechts 0, links != 0
+x fest, v = a + b e (allgemein): (a) c = -I, Rest 0: True; (b) c = (-I a + b)/(a - I b), Rest 0: True; (c) c = I, Rest 0: True; (d) c = (I a + b)/(a + I b), Rest 0: True
+Direkt (x fest in N+): x(1-ie)=0 fuer J_B x (N-): True; x(1+ie)=0 (N+): False
+   J_B(ruhend unter x = 1 + i e) = Faktor I * (1 - i e) = ruhend unter J_B x; gegen getragenen Zustand unter J_B x (1 + i e): None
+   J_B(getragen unter x = 1 - i e) = Faktor -I * (1 + i e) = getragener Zustand unter J_B x; gegen ruhend unter J_B x (1 - i e): None
+   t = x*(1 - i e), t' = (J_B x)*(1 + i e): J_B t = Faktor 1 * t'
+--- K4 ---
+s = 1: zugelassener Kern-Zustand 1 - i e (s G-Eigenwert -3I/2); zugelassene Moden N+ (s G-Eigenwert -I/2); I = s R(e) Eigenwert Kern-Zustand I, Mode I
+   allgemeines x der zugelassenen Moden (symbolisch): x*(zugelassener Zustand) = 0: False; x*(nicht zugelassener Zustand) = 0: True
+s = -1: zugelassener Kern-Zustand 1 + i e (s G-Eigenwert -3I/2); zugelassene Moden N- (s G-Eigenwert -I/2); I = s R(e) Eigenwert Kern-Zustand I, Mode I
+   allgemeines x der zugelassenen Moden (symbolisch): x*(zugelassener Zustand) = 0: False; x*(nicht zugelassener Zustand) = 0: True
+
+=== Stueck C: K3-Tabelle n = 8 (25 exakte Gauss-rationale Proben x in N+, SeedRandom[721]; v = 1-ie, 1+ie, allgemein) ===
+Jede Zeile: Abbildung A (lin/anti); A(N+), A(N-); A(1+ie), A(1-ie); Bild von x in N+-; Rollen; dann Produktverträglichkeit (a) (Ax)(Av)~A(xv), (b) (Ax)(Av)~A(vx), (c) (Av)(Ax)~A(vx), (d) (Av)(Ax)~A(xv).
+[J_B lin] A(N+) = N-; A(N-) = N+; A(1+ie) = I*(1-ie); A(1-ie) = -I*(1+ie); x in N+ -> Bild in N-; Rollen ERHALTEN (Faktoren I, -I)
+   v=1-ie: (a) c = -I [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = I [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = -I [fest] | (b) nicht fest | (c) c = I [fest] | (d) nicht fest
+[J_B anti] A(N+) = N+; A(N-) = N-; A(1+ie) = -I*(1+ie); A(1-ie) = I*(1-ie); x in N+ -> Bild in N+; Rollen ERHALTEN (Faktoren -I, I)
+   v=1-ie: (a) c = I [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = -I [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = I [fest] | (b) nicht fest | (c) c = -I [fest] | (d) nicht fest
+[X=R(e)C lin] A(N+) = N-; A(N-) = N+; A(1+ie) = I*(1-ie); A(1-ie) = -I*(1+ie); Bild in N-; Rollen ERHALTEN (I, -I)
+   v=1-ie: (a) c = -I [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = I [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = -I [fest] | (b) nicht fest | (c) c = I [fest] | (d) nicht fest
+[X=R(e)C anti] A(N+) = N+; A(N-) = N-; A(1+ie) = -I*(1+ie); A(1-ie) = I*(1-ie); Bild in N+; Rollen ERHALTEN (-I, I)
+   v=1-ie: (a) c = I [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = -I [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = I [fest] | (b) nicht fest | (c) c = -I [fest] | (d) nicht fest
+[C lin] A(N+) = N-; A(N-) = N+; A(1+ie) = 1*(1-ie); A(1-ie) = 1*(1+ie); Bild in N-; Rollen ERHALTEN (1, 1)
+   v=1-ie: (a) c = 1 [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = 1 [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = 1 [fest] | (b) nicht fest | (c) c = 1 [fest] | (d) nicht fest
+[C anti] A(N+) = N+; A(N-) = N-; A(1+ie) = 1*(1+ie); A(1-ie) = 1*(1-ie); Bild in N+; Rollen ERHALTEN (1, 1)
+   v=1-ie: (a) c = 1 [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = 1 [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = 1 [fest] | (b) nicht fest | (c) c = 1 [fest] | (d) nicht fest
+[kappa lin] A(N+) = N+; A(N-) = N-; A(1+ie) = 1*(1-ie); A(1-ie) = 1*(1+ie); Bild in N+; Rollen VERTAUSCHT (1, 1)
+   v=1-ie: (a) c = 0 [fest] | (b) 0=0 | (c) rechts 0, links != 0 | (d) c = 1 [fest]
+   v=1+ie: (a) rechts 0, links != 0 | (b) c = 1 [fest] | (c) c = 0 [fest] | (d) 0=0
+   v allg.: (a) nicht fest | (b) c = 1 [fest] | (c) nicht fest | (d) c = 1 [fest]
+[kappa anti] A(N+) = N-; A(N-) = N+; A(1+ie) = 1*(1+ie); A(1-ie) = 1*(1-ie); Bild in N-; Rollen VERTAUSCHT (1, 1)
+   v=1-ie: (a) c = 0 [fest] | (b) 0=0 | (c) rechts 0, links != 0 | (d) c = 1 [fest]
+   v=1+ie: (a) rechts 0, links != 0 | (b) c = 1 [fest] | (c) c = 0 [fest] | (d) 0=0
+   v allg.: (a) nicht fest | (b) c = 1 [fest] | (c) nicht fest | (d) c = 1 [fest]
+[kappa.J_B lin] A(N+) = N-; A(N-) = N+; A(1+ie) = I*(1+ie); A(1-ie) = -I*(1-ie); Bild in N-; Rollen VERTAUSCHT (I, -I)
+   v=1-ie: (a) c = 0 [fest] | (b) 0=0 | (c) rechts 0, links != 0 | (d) c = -I [fest]
+   v=1+ie: (a) rechts 0, links != 0 | (b) c = I [fest] | (c) c = 0 [fest] | (d) 0=0
+   v allg.: (a) nicht fest | (b) c = I [fest] | (c) nicht fest | (d) c = -I [fest]
+[kappa.J_B anti] A(N+) = N+; A(N-) = N-; A(1+ie) = -I*(1-ie); A(1-ie) = I*(1+ie); Bild in N+; Rollen VERTAUSCHT (-I, I)
+   v=1-ie: (a) c = 0 [fest] | (b) 0=0 | (c) rechts 0, links != 0 | (d) c = I [fest]
+   v=1+ie: (a) rechts 0, links != 0 | (b) c = -I [fest] | (c) c = 0 [fest] | (d) 0=0
+   v allg.: (a) nicht fest | (b) c = -I [fest] | (c) nicht fest | (d) c = I [fest]
+[J_L lin] A(N+) = N+; A(N-) = N-; A(1+ie) = 1*(1+ie); A(1-ie) = 1*(1-ie); Bild in N+; Rollen ERHALTEN (1, 1)
+   v=1-ie: (a) c = 1 [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = 1 [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = 1 [fest] | (b) nicht fest | (c) c = 1 [fest] | (d) nicht fest
+[J_L anti] A(N+) = N-; A(N-) = N+; A(1+ie) = 1*(1-ie); A(1-ie) = 1*(1+ie); Bild in N-; Rollen ERHALTEN (1, 1)
+   v=1-ie: (a) c = 1 [fest] | (b) rechts 0, links != 0 | (c) 0=0 | (d) c = 0 [fest]
+   v=1+ie: (a) 0=0 | (b) c = 0 [fest] | (c) c = 1 [fest] | (d) rechts 0, links != 0
+   v allg.: (a) c = 1 [fest] | (b) nicht fest | (c) c = 1 [fest] | (d) nicht fest
+
+=== Stueck D: K5 und K6 (n = 8) ===
+K5: Sum_{k>=1} N q^k = -N q/(-1 + q); q = {{q -> 1/(1+N)}}; tanh eta = (1-q)/(1+q) bei q = 1/(N+1): N/(2+N); eta = -Log[q]/2 = Log[1+N]/2
+(i)  Sum 3^-k = 1/2; q-schliessend 1/2, tanh eta = 1/3, eta = ArcTanh[1/3] = 0.346573590279973 im Fenster [0.549074,0.549784]: False
+(ii) Sum 2*3^-k = 1; tanh eta = 1/2, eta = ArcTanh[1/2] = 0.549306144334055; ArcTanh[1/2] - Log[3]/2 = 0 (FullSimplify, Lauf 6); im Fenster: True
+     (Meldung N::meprec beim Vergleich ArcTanh[1/2]==Log[3]/2 in Lauf 5, durch FullSimplify in Lauf 6 behoben)
+(iii) Teilsummen Sum_{k=1..K}(1+3^-k): {{1, 1.333333333}, {2, 2.444444444}, {5, 5.497942387}, {10, 10.49999153}, {100, 100.5000000}, {1000, 1000.500000}}; Sum[1 + 3^-k, {k,1,Infinity}]: Sum::div "Sum does not converge" (divergent)
+(iv) N = 2: x = 0.274580339678432, gamma_L = 1.86469976460937, beta = 0.549405640975; im Fenster: True   (NSum-Warnungen NSum::precw / Infinity::indet beim FindRoot-Vorlauf, Ergebnis stimmt mit Python ueberein)
+K6 (n=8): G r = 3I/2 r (r = 1+ie); G t = -I/2 t (t = x*(1-ie), nur Richtungen != 0: True); G (1-ie) = -3I/2
+k = 1: ruhend r^k: Rest D(P)-k lam P = 0 (Ladung 3I/2); getragen t^k: Rest 0 (Ladung -I/2)
+k = 2: ruhend r^k: Rest 0 (Ladung 3I); getragen t^k: Rest 0 (Ladung -I)
+k = 3: ruhend r^k: Rest 0 (Ladung 9I/2); getragen t^k: Rest 0 (Ladung -3I/2)
+k = 4: ruhend r^k: Rest 0 (Ladung 6I); getragen t^k: Rest 0 (Ladung -2I)
+Kern-Polynome (Lauf 6):
+k = 1: Lie-Ladung w0^k = -3I/2; conj(w0)^k = 3I/2; J_B w0^k / conj(w0)^k = I
+k = 2: Lie-Ladung w0^k = -3I; conj(w0)^k = 3I; J_B w0^k / conj(w0)^k = -1
+k = 3: Lie-Ladung w0^k = -9I/2; conj(w0)^k = 9I/2; J_B w0^k / conj(w0)^k = -I
+k = 4: Lie-Ladung w0^k = -6I; conj(w0)^k = 6I; J_B w0^k / conj(w0)^k = 1
+Nicht in Wolfram gelaufen: K3 fuer n = 16, K6 fuer n = 16, K2-Zufallsproben (nur Python); K2 fuer n = 16 nur fuer festes x (nicht symbolisch).
