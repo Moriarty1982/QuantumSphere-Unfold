@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H507 (k738) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H507)“
+
+- H507 trägt teilweise: L(U_a)L(U_b) koppelt in (N) nur auf Kante {a,b}, äquivariant, Strom 5/9 + Ũ 4/9, T/C < 1e-31; Assoziator 0 ⇒ L(U_a)L(U_b) = L(U_aU_b). Im Bestand nur Struktur (H287/H289). Vorab 5cb05ee. Ordner `notes/research/hilbert_shift_felder_2026_11_24/zwei_kopien_term_h507/`.
+- Seed gleich (6/1/8), Register unverändert. H503–H507 in keiner Runde (nächste v5-r32). Artikel auf v5-r29.
+- Nächste freie Nummern: H508, k739.
+
 ## 06.12.2026 · H506 (k737) · Claude-Thread „Kanten-Wörterbuch herleiten (H504, H505)“
 
 - **H506 widerlegt** (Vorab-Regel, S-Anteil null; Anlass: Wahl des Autors nach H505, 11:39 MEZ; Vorab b6d2486): Kompression des Feldgleichungs-Symbols L(V) auf die Generationsfelder in (N) exakt null (Fano), in (G) Strom + Ũ, nicht äquivariant; G, L(e₈), R(e₈) null; kein Operator erzeugt T oder C; in (N) koppelt erst L(U_a)L(U_b) (zweite Ordnung, nicht in D_θ). Ordner `notes/research/hilbert_shift_felder_2026_11_24/c1_feldgleichung_h506/`.
