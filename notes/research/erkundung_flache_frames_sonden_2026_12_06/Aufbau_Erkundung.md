@@ -163,3 +163,14 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Lesart (ungeprüft): mit der Sedenion-Tafel als Zeitmatrix lässt sich die Zeitumkehr nur auf dem Kern-Kreis durch Rahmenwechsel aufheben; auf den drei
       anderen Kreisen bleibt eine ungerade Zahl von −1, also nach Punkt 14 eine nicht aufhebbare Zeitumkehr, es sei denn, eine Drehung (nicht nur Vorzeichen) hilft.
       Die 5 Bit aus Punkt 27 bleiben offen. Register, Seed-Liste unverändert.
+29. Marc 19:43 (Karte „Drehung statt Vorzeichen prüfen“): jede Kante trägt statt eines Vorzeichens eine Drehung, die die Sonde weiterbewegt
+    (Oktant-Paar = Bewegung um d = p⊕q, Bahnpaar = Bewegung um 8; Vierteldrehung L_a bzw. R_a, L_a² = −1). Umlauf-Operator H = X₈X_dX₈X_d (`k_kummer_drehung_out.txt`):
+    - Alle Kanten links (oder alle rechts): L₈ antivertauscht mit jedem L_d, also H = −1 auf allen 16 Richtungen, für jeden Kreis, auch den Kern-Kreis.
+      Die Drehung macht die vier Kreise gleich, aber alle negativ (halbe Drehung in allen acht Ebenen).
+    - Gemischt (Bahnpaar rechts, Oktant links, oder umgekehrt): H = +1 genau auf {e₀, e₈, e_d, e_d⊕8} (Kern-Kreis), −1 auf den 12 übrigen.
+      Diese Lesart trifft das Tafel-Vorzeichen aus Punkt 28 in 224 von 224 Fällen: die Vorzeichen-Zeitmatrix ist die gemischte Drehung.
+    - Rahmenwechsel je Sonde (beliebige Drehung) ändert H nur per Konjugation; H = −1 ist zentral und bleibt. Kein Rahmen hebt die drei Kreise auf.
+    - Zweimal umlaufen gibt in jeder Variante H² = +1 (Lesart, ungeprüft: positive Zeit erst nach doppeltem Umlauf, wie bei Spinoren).
+    - Beidseitig x ↦ e_a x e_a ist diagonal (e_p ↦ ±e_p), bewegt also nichts; der Umlauf ist dann trivial +1, das ist wieder nur ein Vorzeichen.
+    - Einordnung: Drehung statt Vorzeichen hilft nicht, die drei Kreise positiv zu machen. Sie zeigt aber, woher das Muster kommt: einseitig sind alle
+      Kreise gleich (−1), der Kern-Kreis wird erst durch das Mischen von links und rechts besonders. Register, Seed-Liste unverändert.
