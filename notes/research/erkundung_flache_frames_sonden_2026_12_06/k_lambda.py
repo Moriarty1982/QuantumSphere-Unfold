@@ -3,10 +3,10 @@
 import os, sys
 import numpy as np
 from scipy.integrate import solve_ivp
-_me=os.path.abspath(__file__); OUT0=os.path.dirname(_me)
+_me=os.path.abspath(__file__); _SELF=_me; OUT0=os.path.dirname(_me)
 k746=os.path.join(OUT0,'kern_kopplung_h515','k746_kern_kopplung_h515.py')
 src=open(k746).read().split('p(""); p("K1/K2')[0]
-__file__=k746; exec(src); __file__=_me; OUT=os.path.dirname(_me)  # k746 überschreibt OUT0/OUT beim exec
+__file__=k746; exec(src); __file__=_SELF; _me=_SELF; OUT=os.path.dirname(_SELF)  # k746 überschreibt OUT0/OUT beim exec
 lines.clear()
 def p(*a): s=" ".join(str(x) for x in a); print(s); lines.append(s)
 TEND=60.0
