@@ -318,3 +318,10 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Einordnung (Lesart, nicht blind): e₈ ist günstiger, weil sie im Muster von C koppelt und die gleichförmig koppelnde e₀ über die direkte Kopplung e₀–e₈ den Lauf bremst.
       Das widerspricht dem Tausch in H514 (K3) nicht ganz eindeutig, weil dort beide Muster zugleich getauscht und die Kopplung e₀–e₈ behalten wurde; das Verhalten ist nicht
       additiv. Alle Varianten außer der Kontrolle sind keine Vierteldrehung mehr, also keine Kopplung aus linken Kanten. Register, Seed-Liste unverändert, OP5 offen.
+46. Marc 23:42 (Karte „H515: Kern-Kern-Kopplung testen“): Test H515, Ordner `kern_kopplung_h515/` (Vorab e92094a, k746, Gegenprobe Wolfram). Urteil widerlegt (1 von 3):
+    - Dreht man nur die Richtung des Eintrags e₀–e₈, tauschen die Kern-Sonden die Rollen: e₀ läuft bis Median 3,81, e₈ nur 2,01 (K1 erfüllt). Das ist exakt der Muster-Tausch
+      aus H514 (P S(−1) P = T_S, Wolfram exakt); H514 K3 hatte Muster und Richtung also nicht getrennt (nachträglich).
+    - Mit gleichen Mustern beider Kern-Zeilen trennt die Richtung allein kaum (0,1–0,15, umgekehrtes Vorzeichen; K3 nicht erfüllt). Stärke λ ordnet bis 3/2, dann Abfall
+      an der Fenstergrenze t = 8 (K2 nicht erfüllt; bei λ = 3/2 bleibt J für e₈ in der Mehrzahl der Treffer bis t = 8 positiv, keine Vierteldrehung).
+    - Lesart: der Vorteil von e₈ ist das Zusammenspiel aus verschiedenen Mustern (e₈ τ, e₀ gleichförmig) und der durch linke Kanten festgelegten Richtung von T[e₀, e₈].
+      Seed-Liste gleich, Register unverändert, OP5 offen.
