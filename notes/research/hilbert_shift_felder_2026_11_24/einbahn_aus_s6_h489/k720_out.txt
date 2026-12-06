@@ -1,0 +1,247 @@
+====================================================================================================
+H489 (k720)  Folgt die Einbahn aus S6?  (sympy exakt, numpy Saat 720)
+====================================================================================================
+Konvention: komplexe Algebra A_C = A (x) C, Produkt C-bilinear; e = e_{n/2}; Richtungen = Indizes ausser 0, n/2; Kern-Ebene = span{1, e}.
+G = -L(e)(1/2 + J_R) = -1/2 L(e) - R(e), J_R = L(e)^-1 R(e); I := R(e) (S6-Einheit nach Vorab, sign(c)=+1); 'aeusseres i' = sp.I.
+
+####################################################################################################
+# n = 8   e = e_4   Richtungen 6 (dim)   gs = [-1, -1, -1]
+####################################################################################################
+  Kontrolle: e*e = -1; G == -1/2 L(e) - R(e): True; R(e)^2 = -1 auf ganzer Algebra: True; L(e)^2 = -1: True
+  G erhaelt Richtungsraum und Kern (Kopplung Richtungen<->Kern = 0): True
+  L(e)|Richtungen + R(e)|Richtungen = 0 (L = -R auf Richtungen): True;  G|Richtungen + 1/2 R(e)|Richtungen = 0: True
+  G|Kern = [[0, 3/2], [-3/2, 0]]; G|Kern + 3/2 R(e)|Kern = 0: True
+
+====================================================================================================
+K1 (n=8): N+- = {x in Richtungen (x) C : x*(1 +- i e) = 0}, Eigenraeume von G
+====================================================================================================
+  N+: Dimension 3; Gleichung x(1 + i e)=0 <=> R(e) x = +i x: Rest 0; G-Eigenwert-Rest je Basisvektor: [(-I/2, 0), (-I/2, 0), (-I/2, 0)]
+  N-: Dimension 3; Gleichung x(1 - i e)=0 <=> R(e) x = -i x: Rest 0; G-Eigenwert-Rest je Basisvektor: [(I/2, 0), (I/2, 0), (I/2, 0)]
+  G|Richtungen: Eigenwerte (Vielfachheit) {-I/2: 3, I/2: 3}
+     Eigenwert -I/2: algebraische Vielfachheit 3, Eigenraumdimension 3
+     Eigenwert I/2: algebraische Vielfachheit 3, Eigenraumdimension 3
+  Unterraumvergleich N+ (dim 3) gegen Eigenraum G=-I/2 (dim 3): dim(Summe) = 3; gleich: True
+  Unterraumvergleich N+ (dim 3) gegen Eigenraum G=I/2 (dim 3): dim(Summe) = 6; gleich: False
+  Unterraumvergleich N- (dim 3) gegen Eigenraum G=-I/2 (dim 3): dim(Summe) = 6; gleich: False
+  Unterraumvergleich N- (dim 3) gegen Eigenraum G=I/2 (dim 3): dim(Summe) = 3; gleich: True
+  G auf dem Kern (komplex):
+     G (1 - i e) = -3*I/2 * (1 - i e); Rest 0; R(e)(1 - i e) = I * (1 - i e) (Rest 0)
+     G (1 + i e) = 3*I/2 * (1 + i e); Rest 0; R(e)(1 + i e) = -I * (1 + i e) (Rest 0)
+  N+: allgemeines Element x = sum c_t b_t (c_t symbolisch, komplex): x*x = 0 (exakt, alle Komponenten Null)
+     200 Zufallsproben: max |x*x| / |x|^2 = 1.05e-16
+  N-: allgemeines Element x = sum c_t b_t (c_t symbolisch, komplex): x*x = 0 (exakt, alle Komponenten Null)
+     200 Zufallsproben: max |x*x| / |x|^2 = 1.05e-16
+
+====================================================================================================
+K2 (n=8): x = a + b, a in N+, b in N-: Rang L_x|Kern-Ebene (x) C (n x 2-Abbildung L_x iota)
+====================================================================================================
+  200 Zufallsproben (komplexe Koeffizienten, a,b != 0): Rang-Verteilung {np.int64(2): np.int64(200)}; kleinster Singulaerwert (normiert |x|=1): min 0.3486, Median 0.8523, max 0.9991; groesster Sing.-Wert min 1.0009
+  Ausnahmen (Rang < 2): 0 von 200
+  Robustheit (|b|/|a| ~ 1e-3 bzw. 1e3, je 20 Proben, relative Schwelle 1e-9): Raenge {np.int64(2): np.int64(40)}
+  exakt, x = A a0 + B b0 (a0 = b1+2b2-b3 in N+, b0 = 3b1-b2+b3 in N-): verschiedene nichtverschwindende 2x2-Minoren von L_x iota: ['-2*I*A*B', '-4*A*B', '-8*A*B', '-8*I*A*B', '10*A*B', '12*A*B'] ...  (Anzahl 8)
+     ggT aller Minoren (Rang < 2 genau dort, wo alle Minoren verschwinden): 2*A*B
+     Loesungen A,B (alle Minoren = 0): [{A: 0}, {B: 0}]
+  reines a in N+ (Basisvektor 1): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, I]]; Rest [0]
+  reines a in N+ (allgemeines Element (1,2,-1,...)): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, I]]; Rest [0]
+  reines b in N- (Basisvektor 1): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, -I]]; Rest [0]
+  reines b in N- (allgemeines Element (1,2,-1,...)): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, -I]]; Rest [0]
+
+====================================================================================================
+K3 (n=8): ruhender Kern-Zustand, G-Eigenwert, Frequenzvorzeichen
+====================================================================================================
+  Definition: G v = lam v;  'Frequenz' omega := i*lam (lam = -i*omega, Faktor exp(lam t) = exp(-i omega t)); omega>0 'positive Frequenz'.
+  Mode aus N+: ruhender Kern-Vektor w = [1, I] (Index 0, 4); w ist G-Eigenvektor: Rest 0, Eigenwert lam_w = 3*I/2;  Mode G-Eigenwert lam_m = -I/2
+      aeusseres i:  omega_Mode = i*lam_m = 1/2;  omega_ruhend = i*lam_w = -3/2;  Vorzeichen gleich: False
+      I = R(e):     I Mode = I * Mode; I w = -I * w;  G = -omega I auf Kern: omega_ruhend = -3/2 (mit I-Eigenwert -I der Zustand ist I-antiholomorph (-i); Mode ist I-holomorph (+i))
+  Mode aus N-: ruhender Kern-Vektor w = [1, -I] (Index 0, 4); w ist G-Eigenvektor: Rest 0, Eigenwert lam_w = -3*I/2;  Mode G-Eigenwert lam_m = I/2
+      aeusseres i:  omega_Mode = i*lam_m = -1/2;  omega_ruhend = i*lam_w = 3/2;  Vorzeichen gleich: False
+      I = R(e):     I Mode = -I * Mode; I w = I * w;  G = -omega I auf Kern: omega_ruhend = 3/2 (mit I-Eigenwert I der Zustand ist I-holomorph (+i); Mode ist I-antiholomorph (-i))
+  ruhende Zustaende: N+ -> [1, I], N- -> [1, -I]; verschieden: True
+  N+: 200 Zufallsmoden, max(|ruhender Zustand - w|, kleinster Sing.-Wert) = 4.44e-16
+  N-: 200 Zufallsmoden, max(|ruhender Zustand - w|, kleinster Sing.-Wert) = 4.44e-16
+  --- I = R(e) als komplexe Struktur auf der REELLEN Algebra ---
+     Richtungen: Fit G = -omega I: omega = 0.500000, Rest ||G + omega I|| = 0.00e+00; I^2 = -1: 0.0e+00
+     Kern: Fit G = -omega I: omega = 1.500000, Rest ||G + omega I|| = 0.00e+00; I^2 = -1: 0.0e+00
+     => reelle Unterraeume mit G = -omega I, omega > 0: Richtungen (omega s.o.) und Kern; omega < 0: keiner (reell).
+     Komplexifizierung: Projektoren P(+) = (1 - i I)/2 (I x = +i x), P(-) = (1 + i I)/2 (I x = -i x); Frequenz nach Faktor exp(-i omega t) bei G = -omega I.
+     N+: |P(+)x - x| = 0.0e+00, |P(-)x - x| = 1.0e+00  (N+ liegt im I = +i-Raum: True)
+     N-: |P(+)x - x| = 1.0e+00, |P(-)x - x| = 0.0e+00  (N- liegt im I = -i-Raum: True)
+     Kern: 1 + i e: P(-)-Raum (True), G-Eigenwert 1.5j; 1 - i e: P(+)-Raum (True), G-Eigenwert -1.5j
+     Vorzeichenvergleich (I-Lesart): Mode N+ hat I=+i, ruhender Zustand (1 + i e) hat I=-i  -> I-Eigenwerte entgegengesetzt; analog N- (I=-i) gegen 1 - i e (I=+i).
+
+====================================================================================================
+K4 (n=8): Produkte, Rang und Nilpotenz von L_x, R_x
+====================================================================================================
+  exakte Basisprodukte N+ x N+: 9 Paare: Produkt = 0: 3; nur Kern-Anteil: 0; nur N+-Anteil: 0; nur N--Anteil: 6; gemischt: 0; max Zerlegungsrest 0.0e+00
+  exakte Basisprodukte N- x N-: 9 Paare: Produkt = 0: 3; nur Kern-Anteil: 0; nur N+-Anteil: 6; nur N--Anteil: 0; gemischt: 0; max Zerlegungsrest 0.0e+00
+  exakte Basisprodukte N+ x N-: 9 Paare: Produkt = 0: 6; nur Kern-Anteil: 3; nur N+-Anteil: 0; nur N--Anteil: 0; gemischt: 0; max Zerlegungsrest 0.0e+00
+  exakte Basisprodukte N- x N+: 9 Paare: Produkt = 0: 6; nur Kern-Anteil: 3; nur N+-Anteil: 0; nur N--Anteil: 0; gemischt: 0; max Zerlegungsrest 0.0e+00
+  x,y in N+ (200 Proben): |xy|/(|x||y|) max 1.41e+00; Kern-Anteil max 1.51e-15; N+-Anteil max 1.14e-14; N--Anteil max 4.32e+01; Zerlegungsrest max 2.1e-14
+  x in N+, y in N- (200 Proben): |xy|/(|x||y|) max 1.38e+00; Kern-Anteil max 2.91e+01; N+-Anteil max 6.29e-16; N--Anteil max 2.04e-15; Zerlegungsrest max 2.7e-15
+  x in N-, y in N+ (200 Proben): |xy|/(|x||y|) max 1.39e+00; Kern-Anteil max 2.62e+01; N+-Anteil max 2.57e-15; N--Anteil max 6.29e-16; Zerlegungsrest max 2.6e-15
+  x,y in N- (200 Proben): |xy|/(|x||y|) max 1.41e+00; Kern-Anteil max 2.44e-15; N+-Anteil max 3.38e+01; N--Anteil max 1.11e-14; Zerlegungsrest max 1.3e-14
+  L_x, x in N+ (200 Proben): Rang {np.int64(4): np.int64(200)}; Rang(L_x^2) {np.int64(0): np.int64(200)}; max|L_x^2|/|L_x|^2 = 9.14e-17; max|L_x^3|/|L_x|^3 = 5.05e-17  -> L_x^2 = 0: True, L_x^3 = 0: True
+  L_x, x in N- (200 Proben): Rang {np.int64(4): np.int64(200)}; Rang(L_x^2) {np.int64(0): np.int64(200)}; max|L_x^2|/|L_x|^2 = 8.12e-17; max|L_x^3|/|L_x|^3 = 4.43e-17  -> L_x^2 = 0: True, L_x^3 = 0: True
+  R_x, x in N+ (200 Proben): Rang {np.int64(4): np.int64(200)}; Rang(R_x^2) {np.int64(0): np.int64(200)}; max|R_x^2|/|R_x|^2 = 9.74e-17; max|R_x^3|/|R_x|^3 = 4.41e-17  -> R_x^2 = 0: True, R_x^3 = 0: True
+  R_x, x in N- (200 Proben): Rang {np.int64(4): np.int64(200)}; Rang(R_x^2) {np.int64(0): np.int64(200)}; max|R_x^2|/|R_x|^2 = 8.02e-17; max|R_x^3|/|R_x|^3 = 3.70e-17  -> R_x^2 = 0: True, R_x^3 = 0: True
+  L_x, x = a + b gemischt (100 Proben): Rang {np.int64(8): np.int64(100)}; max|L_x^2|/|L_x|^2 = 6.33e-01
+  R_x, x = a + b gemischt (100 Proben): Rang {np.int64(8): np.int64(100)}; max|R_x^2|/|R_x|^2 = 6.49e-01
+  exakt (festes x in N+, Koeffizienten 1,2,3,1,..): Rang L_x = 4, Rang L_x^2 = 0, L_x^2 = 0: True; Rang R_x = 4, R_x^2 = 0: True
+  exakt (festes x in N-, Koeffizienten 1,2,3,1,..): Rang L_x = 4, Rang L_x^2 = 0, L_x^2 = 0: True; Rang R_x = 4, R_x^2 = 0: True
+
+====================================================================================================
+K5 (n=8): Viertelphase V_C = 1/2(1+C) + i 1/2(1-C), C = diag(1 | -1) auf den Haelften
+====================================================================================================
+  V_C = diag([1.0, 1.0, 1.0, 1.0, 1j, 1j, 1j, 1j]); Kern (Indizes 0,4): diag(1, i)
+  N+: dim 3; Rang[N | conj N] = 6 (reell, wenn = 3); Rang[V N | conj(V N)] = 3 (reell, wenn = 3)
+  N-: dim 3; Rang[N | conj N] = 6 (reell, wenn = 3); Rang[V N | conj(V N)] = 3 (reell, wenn = 3)
+  V_C(1 - i e) = [(1+0j), (1+0j)] (Index 0, 4) ~ 1 + e: True; V_C(1 + i e) = [(1+0j), (-1+0j)] ~ 1 - e: True
+  Gewoehnliches Produkt (V x)*(1 +- e): kleinster Singulaerwert der Abbildung x -> (V x)(1 + t e) auf N+ bzw. N- (Basis orthonormiert, Spaltenraum in C^n; 0 <=> Rest 0 fuer alle x):
+     x in N+, (V x)(1 + e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 3 von 3
+     x in N+, (V x)(1 - e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 3 von 3
+     x in N-, (V x)(1 + e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 3 von 3
+     x in N-, (V x)(1 - e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 3 von 3
+  Gegenpruefung linkes Produkt (1 +- e)*(V x): kleinster/groesster Sing.-Wert
+     x in N+, (1 + e)(V x): 1.414214 / 1.414214
+     x in N+, (1 - e)(V x): 1.414214 / 1.414214
+     x in N-, (1 + e)(V x): 1.414214 / 1.414214
+     x in N-, (1 - e)(V x): 1.414214 / 1.414214
+
+====================================================================================================
+K6 (n=8): (1/2 + J_R) auf ruhendem Kern-Vektor und auf L_x(anderer Kern-Eigenvektor)
+====================================================================================================
+  x in N+: ruhend w = [1, I]: (1/2+J_R) w = 3/2 w (Rest 0); x*(anderer Kern-Vektor [1, -I]) = t, |t|^2 = 48, t in Richtungen: True: (1/2+J_R) t = -1/2 t (Rest 0); Verhaeltnis et/ew = -1/3
+  x in N-: ruhend w = [1, -I]: (1/2+J_R) w = 3/2 w (Rest 0); x*(anderer Kern-Vektor [1, I]) = t, |t|^2 = 48, t in Richtungen: True: (1/2+J_R) t = -1/2 t (Rest 0); Verhaeltnis et/ew = -1/3
+  Sum_(k>=1) 2*3^-k = 1; (1/2) ln 3 = 0.5493061
+
+####################################################################################################
+# n = 16   e = e_8   Richtungen 14 (dim)   gs = [-1, -1, -1, -1]
+####################################################################################################
+  Kontrolle: e*e = -1; G == -1/2 L(e) - R(e): True; R(e)^2 = -1 auf ganzer Algebra: True; L(e)^2 = -1: True
+  G erhaelt Richtungsraum und Kern (Kopplung Richtungen<->Kern = 0): True
+  L(e)|Richtungen + R(e)|Richtungen = 0 (L = -R auf Richtungen): True;  G|Richtungen + 1/2 R(e)|Richtungen = 0: True
+  G|Kern = [[0, 3/2], [-3/2, 0]]; G|Kern + 3/2 R(e)|Kern = 0: True
+
+====================================================================================================
+K1 (n=16): N+- = {x in Richtungen (x) C : x*(1 +- i e) = 0}, Eigenraeume von G
+====================================================================================================
+  N+: Dimension 7; Gleichung x(1 + i e)=0 <=> R(e) x = +i x: Rest 0; G-Eigenwert-Rest je Basisvektor: [(-I/2, 0), (-I/2, 0), (-I/2, 0), (-I/2, 0), (-I/2, 0), (-I/2, 0), (-I/2, 0)]
+  N-: Dimension 7; Gleichung x(1 - i e)=0 <=> R(e) x = -i x: Rest 0; G-Eigenwert-Rest je Basisvektor: [(I/2, 0), (I/2, 0), (I/2, 0), (I/2, 0), (I/2, 0), (I/2, 0), (I/2, 0)]
+  G|Richtungen: Eigenwerte (Vielfachheit) {-I/2: 7, I/2: 7}
+     Eigenwert -I/2: algebraische Vielfachheit 7, Eigenraumdimension 7
+     Eigenwert I/2: algebraische Vielfachheit 7, Eigenraumdimension 7
+  Unterraumvergleich N+ (dim 7) gegen Eigenraum G=-I/2 (dim 7): dim(Summe) = 7; gleich: True
+  Unterraumvergleich N+ (dim 7) gegen Eigenraum G=I/2 (dim 7): dim(Summe) = 14; gleich: False
+  Unterraumvergleich N- (dim 7) gegen Eigenraum G=-I/2 (dim 7): dim(Summe) = 14; gleich: False
+  Unterraumvergleich N- (dim 7) gegen Eigenraum G=I/2 (dim 7): dim(Summe) = 7; gleich: True
+  G auf dem Kern (komplex):
+     G (1 - i e) = -3*I/2 * (1 - i e); Rest 0; R(e)(1 - i e) = I * (1 - i e) (Rest 0)
+     G (1 + i e) = 3*I/2 * (1 + i e); Rest 0; R(e)(1 + i e) = -I * (1 + i e) (Rest 0)
+  N+: allgemeines Element x = sum c_t b_t (c_t symbolisch, komplex): x*x = 0 (exakt, alle Komponenten Null)
+     200 Zufallsproben: max |x*x| / |x|^2 = 1.57e-16
+  N-: allgemeines Element x = sum c_t b_t (c_t symbolisch, komplex): x*x = 0 (exakt, alle Komponenten Null)
+     200 Zufallsproben: max |x*x| / |x|^2 = 1.28e-16
+
+====================================================================================================
+K2 (n=16): x = a + b, a in N+, b in N-: Rang L_x|Kern-Ebene (x) C (n x 2-Abbildung L_x iota)
+====================================================================================================
+  200 Zufallsproben (komplexe Koeffizienten, a,b != 0): Rang-Verteilung {np.int64(2): np.int64(200)}; kleinster Singulaerwert (normiert |x|=1): min 0.5113, Median 0.9067, max 0.9996; groesster Sing.-Wert min 1.0004
+  Ausnahmen (Rang < 2): 0 von 200
+  Robustheit (|b|/|a| ~ 1e-3 bzw. 1e3, je 20 Proben, relative Schwelle 1e-9): Raenge {np.int64(2): np.int64(40)}
+  exakt, x = A a0 + B b0 (a0 = b1+2b2-b3 in N+, b0 = 3b1-b2+b3 in N-): verschiedene nichtverschwindende 2x2-Minoren von L_x iota: ['-2*I*A*B', '-4*A*B', '-8*A*B', '-8*I*A*B', '10*A*B', '12*A*B'] ...  (Anzahl 8)
+     ggT aller Minoren (Rang < 2 genau dort, wo alle Minoren verschwinden): 2*A*B
+     Loesungen A,B (alle Minoren = 0): [{A: 0}, {B: 0}]
+  reines a in N+ (Basisvektor 1): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, I]]; Rest [0]
+  reines a in N+ (allgemeines Element (1,2,-1,...)): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, I]]; Rest [0]
+  reines b in N- (Basisvektor 1): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, -I]]; Rest [0]
+  reines b in N- (allgemeines Element (1,2,-1,...)): Rang L_x|Kern-Ebene = 1; Kern (x0, xe) ~ [[1, -I]]; Rest [0]
+
+====================================================================================================
+K3 (n=16): ruhender Kern-Zustand, G-Eigenwert, Frequenzvorzeichen
+====================================================================================================
+  Definition: G v = lam v;  'Frequenz' omega := i*lam (lam = -i*omega, Faktor exp(lam t) = exp(-i omega t)); omega>0 'positive Frequenz'.
+  Mode aus N+: ruhender Kern-Vektor w = [1, I] (Index 0, 8); w ist G-Eigenvektor: Rest 0, Eigenwert lam_w = 3*I/2;  Mode G-Eigenwert lam_m = -I/2
+      aeusseres i:  omega_Mode = i*lam_m = 1/2;  omega_ruhend = i*lam_w = -3/2;  Vorzeichen gleich: False
+      I = R(e):     I Mode = I * Mode; I w = -I * w;  G = -omega I auf Kern: omega_ruhend = -3/2 (mit I-Eigenwert -I der Zustand ist I-antiholomorph (-i); Mode ist I-holomorph (+i))
+  Mode aus N-: ruhender Kern-Vektor w = [1, -I] (Index 0, 8); w ist G-Eigenvektor: Rest 0, Eigenwert lam_w = -3*I/2;  Mode G-Eigenwert lam_m = I/2
+      aeusseres i:  omega_Mode = i*lam_m = -1/2;  omega_ruhend = i*lam_w = 3/2;  Vorzeichen gleich: False
+      I = R(e):     I Mode = -I * Mode; I w = I * w;  G = -omega I auf Kern: omega_ruhend = 3/2 (mit I-Eigenwert I der Zustand ist I-holomorph (+i); Mode ist I-antiholomorph (-i))
+  ruhende Zustaende: N+ -> [1, I], N- -> [1, -I]; verschieden: True
+  N+: 200 Zufallsmoden, max(|ruhender Zustand - w|, kleinster Sing.-Wert) = 4.44e-16
+  N-: 200 Zufallsmoden, max(|ruhender Zustand - w|, kleinster Sing.-Wert) = 4.44e-16
+  --- I = R(e) als komplexe Struktur auf der REELLEN Algebra ---
+     Richtungen: Fit G = -omega I: omega = 0.500000, Rest ||G + omega I|| = 0.00e+00; I^2 = -1: 0.0e+00
+     Kern: Fit G = -omega I: omega = 1.500000, Rest ||G + omega I|| = 0.00e+00; I^2 = -1: 0.0e+00
+     => reelle Unterraeume mit G = -omega I, omega > 0: Richtungen (omega s.o.) und Kern; omega < 0: keiner (reell).
+     Komplexifizierung: Projektoren P(+) = (1 - i I)/2 (I x = +i x), P(-) = (1 + i I)/2 (I x = -i x); Frequenz nach Faktor exp(-i omega t) bei G = -omega I.
+     N+: |P(+)x - x| = 0.0e+00, |P(-)x - x| = 1.0e+00  (N+ liegt im I = +i-Raum: True)
+     N-: |P(+)x - x| = 1.0e+00, |P(-)x - x| = 0.0e+00  (N- liegt im I = -i-Raum: True)
+     Kern: 1 + i e: P(-)-Raum (True), G-Eigenwert 1.5j; 1 - i e: P(+)-Raum (True), G-Eigenwert -1.5j
+     Vorzeichenvergleich (I-Lesart): Mode N+ hat I=+i, ruhender Zustand (1 + i e) hat I=-i  -> I-Eigenwerte entgegengesetzt; analog N- (I=-i) gegen 1 - i e (I=+i).
+
+====================================================================================================
+K4 (n=16): Produkte, Rang und Nilpotenz von L_x, R_x
+====================================================================================================
+  exakte Basisprodukte N+ x N+: 49 Paare: Produkt = 0: 7; nur Kern-Anteil: 0; nur N+-Anteil: 0; nur N--Anteil: 42; gemischt: 0; max Zerlegungsrest 0.0e+00
+  exakte Basisprodukte N- x N-: 49 Paare: Produkt = 0: 7; nur Kern-Anteil: 0; nur N+-Anteil: 42; nur N--Anteil: 0; gemischt: 0; max Zerlegungsrest 0.0e+00
+  exakte Basisprodukte N+ x N-: 49 Paare: Produkt = 0: 42; nur Kern-Anteil: 7; nur N+-Anteil: 0; nur N--Anteil: 0; gemischt: 0; max Zerlegungsrest 0.0e+00
+  exakte Basisprodukte N- x N+: 49 Paare: Produkt = 0: 42; nur Kern-Anteil: 7; nur N+-Anteil: 0; nur N--Anteil: 0; gemischt: 0; max Zerlegungsrest 0.0e+00
+  x,y in N+ (200 Proben): |xy|/(|x||y|) max 1.72e+00; Kern-Anteil max 4.28e-15; N+-Anteil max 2.23e-14; N--Anteil max 7.39e+01; Zerlegungsrest max 3.1e-14
+  x in N+, y in N- (200 Proben): |xy|/(|x||y|) max 1.29e+00; Kern-Anteil max 4.21e+01; N+-Anteil max 9.55e-16; N--Anteil max 6.14e-15; Zerlegungsrest max 3.7e-15
+  x in N-, y in N+ (200 Proben): |xy|/(|x||y|) max 1.07e+00; Kern-Anteil max 3.46e+01; N+-Anteil max 5.42e-15; N--Anteil max 7.85e-16; Zerlegungsrest max 2.9e-15
+  x,y in N- (200 Proben): |xy|/(|x||y|) max 1.76e+00; Kern-Anteil max 4.02e-15; N+-Anteil max 8.15e+01; N--Anteil max 2.49e-14; Zerlegungsrest max 3.8e-14
+  L_x, x in N+ (200 Proben): Rang {np.int64(8): np.int64(200)}; Rang(L_x^2) {np.int64(0): np.int64(200)}; max|L_x^2|/|L_x|^2 = 7.58e-17; max|L_x^3|/|L_x|^3 = 2.44e-17  -> L_x^2 = 0: True, L_x^3 = 0: True
+  L_x, x in N- (200 Proben): Rang {np.int64(8): np.int64(200)}; Rang(L_x^2) {np.int64(0): np.int64(200)}; max|L_x^2|/|L_x|^2 = 8.49e-17; max|L_x^3|/|L_x|^3 = 2.92e-17  -> L_x^2 = 0: True, L_x^3 = 0: True
+  R_x, x in N+ (200 Proben): Rang {np.int64(8): np.int64(200)}; Rang(R_x^2) {np.int64(0): np.int64(200)}; max|R_x^2|/|R_x|^2 = 8.07e-17; max|R_x^3|/|R_x|^3 = 1.88e-17  -> R_x^2 = 0: True, R_x^3 = 0: True
+  R_x, x in N- (200 Proben): Rang {np.int64(8): np.int64(200)}; Rang(R_x^2) {np.int64(0): np.int64(200)}; max|R_x^2|/|R_x|^2 = 7.75e-17; max|R_x^3|/|R_x|^3 = 2.30e-17  -> R_x^2 = 0: True, R_x^3 = 0: True
+  L_x, x = a + b gemischt (100 Proben): Rang {np.int64(16): np.int64(100)}; max|L_x^2|/|L_x|^2 = 3.26e-01
+  R_x, x = a + b gemischt (100 Proben): Rang {np.int64(16): np.int64(100)}; max|R_x^2|/|R_x|^2 = 3.77e-01
+  exakt (festes x in N+, Koeffizienten 1,2,3,1,..): Rang L_x = 8, Rang L_x^2 = 0, L_x^2 = 0: True; Rang R_x = 8, R_x^2 = 0: True
+  exakt (festes x in N-, Koeffizienten 1,2,3,1,..): Rang L_x = 8, Rang L_x^2 = 0, L_x^2 = 0: True; Rang R_x = 8, R_x^2 = 0: True
+
+====================================================================================================
+K5 (n=16): Viertelphase V_C = 1/2(1+C) + i 1/2(1-C), C = diag(1 | -1) auf den Haelften
+====================================================================================================
+  V_C = diag([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1j, 1j, 1j, 1j, 1j, 1j, 1j, 1j]); Kern (Indizes 0,8): diag(1, i)
+  N+: dim 7; Rang[N | conj N] = 14 (reell, wenn = 7); Rang[V N | conj(V N)] = 7 (reell, wenn = 7)
+  N-: dim 7; Rang[N | conj N] = 14 (reell, wenn = 7); Rang[V N | conj(V N)] = 7 (reell, wenn = 7)
+  V_C(1 - i e) = [(1+0j), (1+0j)] (Index 0, 8) ~ 1 + e: True; V_C(1 + i e) = [(1+0j), (-1+0j)] ~ 1 - e: True
+  Gewoehnliches Produkt (V x)*(1 +- e): kleinster Singulaerwert der Abbildung x -> (V x)(1 + t e) auf N+ bzw. N- (Basis orthonormiert, Spaltenraum in C^n; 0 <=> Rest 0 fuer alle x):
+     x in N+, (V x)(1 + e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 7 von 7
+     x in N+, (V x)(1 - e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 7 von 7
+     x in N-, (V x)(1 + e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 7 von 7
+     x in N-, (V x)(1 - e): kleinster Sing.-Wert 1.414214, groesster 1.414214; Rang 7 von 7
+  Gegenpruefung linkes Produkt (1 +- e)*(V x): kleinster/groesster Sing.-Wert
+     x in N+, (1 + e)(V x): 1.414214 / 1.414214
+     x in N+, (1 - e)(V x): 1.414214 / 1.414214
+     x in N-, (1 + e)(V x): 1.414214 / 1.414214
+     x in N-, (1 - e)(V x): 1.414214 / 1.414214
+
+====================================================================================================
+K6 (n=16): (1/2 + J_R) auf ruhendem Kern-Vektor und auf L_x(anderer Kern-Eigenvektor)
+====================================================================================================
+  x in N+: ruhend w = [1, I]: (1/2+J_R) w = 3/2 w (Rest 0); x*(anderer Kern-Vektor [1, -I]) = t, |t|^2 = 48, t in Richtungen: True: (1/2+J_R) t = -1/2 t (Rest 0); Verhaeltnis et/ew = -1/3
+  x in N-: ruhend w = [1, -I]: (1/2+J_R) w = 3/2 w (Rest 0); x*(anderer Kern-Vektor [1, I]) = t, |t|^2 = 48, t in Richtungen: True: (1/2+J_R) t = -1/2 t (Rest 0); Verhaeltnis et/ew = -1/3
+  Sum_(k>=1) 2*3^-k = 1; (1/2) ln 3 = 0.5493061
+
+====================================================================================================
+Kontrolle Wand-Algebra (aus k719): Einbahn-Erzeuger = Eigenraeume von G_X (-1/2 bzw. +1/2); L_n^2 = 0
+====================================================================================================
+  eine Wand (GS=[+1,-1], Spiegel j): n+ = e- i e+ = [[0, 0, 1/2, -1/2]], n- = e+ i e- = [[0, 0, 1/2, 1/2]]
+    n+: L_u^2 = 0: True; u*u = Matrix([[0, 0, 0, 0]]); Rang L_u = 2; G_X-Eigenvektor: [-1/2], Rest 0; annulliert e-: True
+    n-: L_u^2 = 0: True; u*u = Matrix([[0, 0, 0, 0]]); Rang L_u = 2; G_X-Eigenvektor: [1/2], Rest 0; annulliert e+: True
+  drei Waende, Muster (1, 1, 1), X = e4:
+     Eigenraum G_X = -1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+     Eigenraum G_X = +1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+  drei Waende, Muster (1, -1, 1), X = e4:
+     Eigenraum G_X = -1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+     Eigenraum G_X = +1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+  drei Waende, Muster (-1, 1, 1), X = e4:
+     Eigenraum G_X = -1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+     Eigenraum G_X = +1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+  drei Waende, Muster (-1, -1, 1), X = e4:
+     Eigenraum G_X = -1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+     Eigenraum G_X = +1/2: Dim 3; je Basisvektor L_v^2 = 0: [True, True, True]; L_v^2 = 0 fuer (1,2,-1)-Kombination: True; v*v = 0: True; annulliert e+ oder e- (ganze Basis): [True, True, True]; Rang L_v: 4
+
+Laufzeit 2.7 s
+Ende k720.

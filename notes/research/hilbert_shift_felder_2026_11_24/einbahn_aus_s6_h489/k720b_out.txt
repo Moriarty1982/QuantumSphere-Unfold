@@ -1,0 +1,72 @@
+Ausgabe der Wolfram-Gegenprobe k720b_gegenprobe.wl, uebertragen aus dem Rueckgabetext des Evaluators (mcp Wolfram Language Evaluator;
+Bruchdarstellung in Zeilenform umgeschrieben, Werte unveraendert; Meldungen `Symbol::undefined2` (Module-Variablenliste) und `General::messages` ohne Folgen).
+HINWEIS ZUM LAUF: Es gab drei Laeufe (alle Fehllaeufe unten offengelegt). Die Abschnitte K1 (Eigenraeume, x*x), K2, K5 stammen aus Lauf 2
+(Code identisch mit der Datei bis auf die Hilfsfunktion fz, die dort nicht gebraucht wird); K1-Reste, K3 und K6 aus Lauf 3 (nur diese Teile
+mit der korrigierten Hilfsfunktion fz neu ausgefuehrt). Die Datei als Ganzes lief nicht in einem Zug mit der endgueltigen Fassung.
+Fehllauf 1: Kern-Anzeige in K2 falsch formatiert (NullSpace liefert 2-Vektoren, nicht n-Vektoren) und SingularValues statt SingularValueList (blieb unausgewertet).
+Fehllauf 2: Position[..., {1}] ohne Heads -> False nimmt den Kopf List als Element 0 mit; dadurch in K3/K6 die Eigenwert-Quotienten 1 bzw. falsche Reste. Korrigiert in Lauf 3.
+(Die zuerst gezeigten Werte "G-Eigenwert Mode 1", "R(e)-Eigenwert Mode 1", "(1/2+J_R) t = 1 t" waren dieser Fehler und gelten nicht.)
+
+=== H489 Gegenprobe (Wolfram, exakt) ===
+######## n = 8  e = e_4 (Index 5) ########
+G == -Le/2 - Re: True; Re.Re == -Id: True; Le.Le == -Id: True
+--- K1 ---
+N+: Dimension 3; Reste x(1 + i e) = {{0,0,0,0,0,0,0,0}}
+N-: Dimension 3; Reste x(1 - i e) = {{0,0,0,0,0,0,0,0}}
+Eigenwerte G|Richtungen (mit Vielfachheit): {{I/2, 3}, {-I/2, 3}}
+Eigenraum G = -I/2: Dim 3; Eigenraum G = I/2: Dim 3
+Rang[N+ | Eigenraum -I/2] = 3 (dim N = 3, dim E = 3); Rang[N+ | Eigenraum I/2] = 6
+Rang[N- | Eigenraum -I/2] = 6; Rang[N- | Eigenraum I/2] = 3
+G(1 - i e) = {-3I/2, 0,0,0, -3/2, 0,0,0} (= -3I/2 (1 - i e)); G(1 + i e) = {3I/2, 0,0,0, -3/2 ... } mit Komponente Index 5: -(3/2) = (3I/2)(i)  (= 3I/2 (1 + i e))
+N+: allgemeines x = Summe c_t b_t, x*x = {0,0,0,0,0,0,0,0}  (alle Null: True)
+N-: allgemeines x = Summe c_t b_t, x*x = {0,0,0,0,0,0,0,0}  (alle Null: True)
+--- K2 ---
+x = A a0 + B b0: Anzahl verschiedene nichtverschwindende 2x2-Minoren von L_x|Kern-Ebene: 8; ggT: 2 A B; Solve(alle Minoren = 0): {{A -> 0}, {B -> 0}}
+reines a in N+: Rang L_x|Kern-Ebene = 1; Kern (x0,xe) = {{1, I}}
+reines b in N-: Rang L_x|Kern-Ebene = 1; Kern (x0,xe) = {{1, -I}}
+--- K3 ---
+Mode aus N+: ruhender Kern-Vektor {1, I}; G w = (3I/2) w: Rest {0,...,0}; G-Eigenwert Mode -I/2; R(e)-Eigenwert Mode I; R(e)-Eigenwert ruhend -I
+Mode aus N-: ruhender Kern-Vektor {1, -I}; G w = (-3I/2) w: Rest {0,...,0}; G-Eigenwert Mode I/2; R(e)-Eigenwert Mode -I; R(e)-Eigenwert ruhend I
+G + (1/2) R(e) auf Richtungen == 0: True; G + (3/2) R(e) auf Kern == 0: True     (Lauf 2)
+--- K5 ---
+N+: dim 3; Rang[N | conj N] = 6; Rang[V N | conj(V N)] = 3
+N-: dim 3; Rang[N | conj N] = 6; Rang[V N | conj(V N)] = 3
+V(1 - i e) = {1, 1}; V(1 + i e) = {1, -1}
+x in N+, (V x)(1 + e): Rang der Abbildung = 3 von 3; kleinster Singulaerwert (numerisch, orthonormierte Basis) = 1.41421
+x in N+, (V x)(1 - e): Rang 3 von 3; 1.41421
+x in N-, (V x)(1 + e): Rang 3 von 3; 1.41421
+x in N-, (V x)(1 - e): Rang 3 von 3; 1.41421
+--- K6 ---
+x in N+: L_x w (w = 1 + 1 i e) = 0; (1/2+J_R) w = 3/2 w; t = x*(1 - i e) hat Kern-Anteil {0,0}; (1/2+J_R) t = -1/2 t; Rest 0
+x in N-: L_x w (w = 1 - i e) = 0; (1/2+J_R) w = 3/2 w; t = x*(1 + i e) hat Kern-Anteil {0,0}; (1/2+J_R) t = -1/2 t; Rest 0
+Summe 2*3^-k, k>=1: 1   (Lauf 2)
+
+######## n = 16  e = e_8 (Index 9) ########
+G == -Le/2 - Re: True; Re.Re == -Id: True; Le.Le == -Id: True
+--- K1 ---
+N+: Dimension 7; Reste x(1 + i e) = {{0 (16 Komponenten)}}
+N-: Dimension 7; Reste x(1 - i e) = {{0 (16 Komponenten)}}
+Eigenwerte G|Richtungen (mit Vielfachheit): {{I/2, 7}, {-I/2, 7}}
+Eigenraum G = -I/2: Dim 7; Eigenraum G = I/2: Dim 7
+Rang[N+ | Eigenraum -I/2] = 7 (dim N = 7, dim E = 7); Rang[N+ | Eigenraum I/2] = 14
+Rang[N- | Eigenraum -I/2] = 14; Rang[N- | Eigenraum I/2] = 7
+G(1 - i e) = -3I/2 (1 - i e); G(1 + i e) = +3I/2 (1 + i e)  (Komponenten Index 1 und 9 wie bei n = 8)
+N+: allgemeines x = Summe c_t b_t, x*x = {0 (16 Komponenten)}  (alle Null: True)
+N-: allgemeines x = Summe c_t b_t, x*x = {0 (16 Komponenten)}  (alle Null: True)
+--- K2 ---
+x = A a0 + B b0: Anzahl verschiedene nichtverschwindende 2x2-Minoren von L_x|Kern-Ebene: 8; ggT: 2 A B; Solve(alle Minoren = 0): {{A -> 0}, {B -> 0}}
+reines a in N+: Rang L_x|Kern-Ebene = 1; Kern (x0,xe) = {{1, I}}
+reines b in N-: Rang L_x|Kern-Ebene = 1; Kern (x0,xe) = {{1, -I}}
+--- K3 ---
+Mode aus N+: ruhender Kern-Vektor {1, I}; G w = (3I/2) w: Rest {0 (16 Komponenten)}; G-Eigenwert Mode -I/2; R(e)-Eigenwert Mode I; R(e)-Eigenwert ruhend -I
+Mode aus N-: ruhender Kern-Vektor {1, -I}; G w = (-3I/2) w: Rest {0 (16)}; G-Eigenwert Mode I/2; R(e)-Eigenwert Mode -I; R(e)-Eigenwert ruhend I
+G + (1/2) R(e) auf Richtungen == 0: True; G + (3/2) R(e) auf Kern == 0: True     (Lauf 2)
+--- K5 ---
+N+: dim 7; Rang[N | conj N] = 14; Rang[V N | conj(V N)] = 7
+N-: dim 7; Rang[N | conj N] = 14; Rang[V N | conj(V N)] = 7
+V(1 - i e) = {1, 1}; V(1 + i e) = {1, -1}
+Alle vier Kombinationen (V x)(1 +- e), x in N+- : Rang 7 von 7; kleinster Singulaerwert 1.41421
+--- K6 ---
+x in N+: L_x w = 0; (1/2+J_R) w = 3/2 w; (1/2+J_R) t = -1/2 t; Rest 0
+x in N-: L_x w = 0; (1/2+J_R) w = 3/2 w; (1/2+J_R) t = -1/2 t; Rest 0
+Summe 2*3^-k, k>=1: 1
