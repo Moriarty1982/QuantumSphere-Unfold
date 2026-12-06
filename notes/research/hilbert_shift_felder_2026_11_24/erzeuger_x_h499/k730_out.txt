@@ -1,0 +1,200 @@
+======================================================================================================================
+H499 (k730)  Erzeuger X der Drehungsform: geschlossene Form, Drehklassen R und R-Omega, Tensorteil.  K0-K5 (Rechenteil, ohne Urteil)
+======================================================================================================================
+  Kontrolle: expm(i t u.L) = Rot(rotvec = -t u): max Abw. 1.1e-16
+
+======================================================================================================================
+K0  Kontrolle: X, ||X||, Bruchteile (H498) und Form von C und P in der Basis D (H272 A2)
+======================================================================================================================
+  P0: phi = 0.0395773407, kappa = 0.064625308748, a = -31.133807 Grad, s = +1; delta0 = 132.732385 Grad; Eigenwerte C0 = [0.04035  0.580212 2.379438]
+  X hermitesch 7.8e-18; Probe i[X,C0]-P: 4.37e-17; ||X|| = 0.08687099 (H498: 0.08687099); ||P|| = 0.06462531
+  Bruchteile ||X_anti||^2/||X||^2 = 0.280873 (H498: 0.280873), ||X_sym||^2/||X||^2 = 0.719127 (H498: 0.719127); Rest 1.29e-31
+  (sympy exakt) D T D = S (reine Verschiebung): [[0, 0, 1], [1, 0, 0], [0, 1, 0]];  C_D(rho,delta) - [1 + rho/sqrt2 (cos d (S+S^T) + sin d (1,1,1).L)] = 0: True
+  (sympy exakt) S + S^T = 3 n n^T - 1 = 2 - 3 L_n^2 : True   (L_n = n.L, n = (1,1,1)/sqrt3)
+  (sympy) E1, E2 numerisch gleich km.E1, km.E2: 1.1e-16, 1.1e-16
+  (sympy exakt) D P D = B.L mit B_k = Spur(L_k D P D)/2: B = [sqrt(3)*kappa*sin(a + pi/3)/3, -sqrt(3)*kappa*sin(a)/3, -sqrt(3)*kappa*cos(a + pi/6)/3];  Rest = 0: True;  n.B = 0;  |B|^2 = kappa**2/2 (= kappa^2/2)
+  B (Zahlen, Basis D) = [ 0.018013  0.019291 -0.037304]; |B| = 0.0456969941; kappa/sqrt2 = 0.0456969941; n.B = -4.75e-20
+  B x n = [ 0.032675 -0.031937 -0.000738]; |B x n| = 0.0456969941
+  Zahlenprobe C0_D - [1 + (1/sqrt2)(cos d0 (S+S^T) + sin d0 sqrt3 L_n)] : 0.0e+00;  P_D - B.L : 6.9e-18
+
+======================================================================================================================
+K1  Geschlossene Form X = alpha (b.L) + beta {n.L, b.L},  b = B x n  (Basis D)
+======================================================================================================================
+  (sympy exakt, kanonischer Rahmen, allgemeines c, d, b) Loesung des allgemeinen Ansatzes (Vektorteil x1 B + x2 B x n, Tensorteil {L_n, y1 B + y2 B x n}):
+      {x1: 0, x2: b/(b**2 - d**2), y1: 0, y2: -d/(b**2 - d**2)}
+      d.h. x1 = 0, y1 = 0 (B selbst tritt nicht auf); x2 = b/(b^2-d^2) = (g+ - g-)/2 : True;  y2 = -d/(b^2-d^2) = (g+ + g-)/2 : True
+      Rest i[X,C0]-P mit dieser Loesung: True
+      Ergebnis: X = alpha (b.L) + beta {n.L, b.L},  b = B x n,  alpha = (g+ - g-)/2 (halbe Differenz),  beta = (g+ + g-)/2 (Mittel),  g+- = 1/(lambda+- - lambda_0)
+      wobei lambda+ der Eigenwert zum L_n-Eigenwert +1 und lambda- zu -1 ist (Umlaufzustaende), lambda_0 zur Achse (L_n = 0); C0 = c + d L_n^2 + b L_n: lambda_0 = c, lambda+- = c + d +- b.
+  (sympy exakt) Normen: Spur(L_k^2) = 2; Spur({L3,L2}^2) = 2 ; Spur({L3,L1}^2) = 2; Spur(L2 {L3,L2}) = 0 (Vektor- und Tensorteil orthogonal; Tensor reell symmetrisch, Vektor imaginaer antisymmetrisch)
+      => ||X||^2 = 2|b|^2 (alpha^2 + beta^2);  Bruchteil Vektorteil = alpha^2/(alpha^2+beta^2) = ((g+ - g-)^2) / (2 (g+^2 + g-^2)),  Tensorteil = (g+ + g-)^2 / (2 (g+^2 + g-^2))
+  Wirklicher Rahmen (Basis D, delta0 = 132.732385 Grad): lambda_0 = 0.0403500901, lambda_+ = 2.3794382262, lambda_- = 0.5802116836; Eigenwerte C0 numerisch [0.04035  0.580212 2.379438]
+      Zuordnung: lambda_0 = Elektron (Achse), lambda_+ = 2.3794 (tau), lambda_- = 0.5802 (mu); Luecken lambda_+ - lambda_0 = 2.33908814, lambda_- - lambda_0 = 0.53986159
+      g+ = 0.4275170245, g- = 1.8523266186;  alpha = (g+ - g-)/2 = -0.7124047970;  beta = (g+ + g-)/2 = +1.1399218215;  alpha/beta = -0.62495935
+      Rest X_D(numerisch aus H498) - [alpha b.L + beta {n.L, b.L}] = 6.67e-17 (Doppelte Genauigkeit)
+      Bruchteile aus alpha, beta: Vektorteil 0.280873, Tensorteil 0.719127;  Formel alpha^2/(alpha^2+beta^2) = 0.280873;  H498: 0,280873 / 0,719127;  ||X|| aus Formel 0.08687099 = sqrt(2) |b| sqrt(alpha^2+beta^2) = 0.08687099
+      Vektorteil = X_anti aus H498: ||D X_v D - X_anti|| = 1.08e-16; Tensorteil = X_sym: ||D X_t D - X_sym|| = 1.09e-16
+  mpmath (40 Stellen), Basis D: ||i[X_cf, C0] - P||_max = 2.2338e-42;  X_cf hermitesch: 0.0;  n.B = (0.0 + 0.0j)
+      Spektralform C0_D = lambda_0 (1 - L_n^2) + lambda_+ (L_n^2 + L_n)/2 + lambda_- (L_n^2 - L_n)/2: Rest 2.2959e-41
+      ||X|| = 0.0868709917907728855; Bruchteil Vektorteil = 0.280872598780308, Tensorteil = 0.719127401219692; alpha = -0.71240479702164300634, beta = 1.1399218215295662377
+      Differenz zu Doppelte-Genauigkeit-Werten: alpha +7.8e-16, beta -6.7e-16, Bruchteil -1.1e-16
+
+  Tabelle ueber delta (rho = 1, P fest = P0 in Basis D, B x n fest):  alpha = (g+ - g-)/2, beta = (g+ + g-)/2
+   delta/rad delta/Grad |     lam_0     lam_+     lam_- |        g+        g- |     alpha      beta alpha/beta | Bruchteil Vektor   Tensor |     ||X|| | Rest vs direkt
+     2.11662   121.2732 |   0.26585   2.41386   0.32028 |    0.4655   18.3728 |   -8.9536    9.4192    -0.9506 |         0.474677 0.525323 |   0.83985 | 3.6e-16
+     2.26662   129.8676 |   0.09347   2.39329   0.51324 |    0.4348    2.3822 |   -0.9737    1.4085    -0.6913 |         0.323361 0.676639 |   0.11066 | 5.3e-17
+     2.31662   132.7324 |   0.04035   2.37944   0.58021 |    0.4275    1.8523 |   -0.7124    1.1399    -0.6250 |         0.280873 0.719127 |   0.08687 | 6.9e-17 (delta0)
+     2.36662   135.5972 |  -0.01037   2.36214   0.64823 |    0.4215    1.5184 |   -0.5484    0.9699    -0.5654 |         0.242264 0.757736 |   0.07201 | 1.6e-17
+     2.51662   144.1915 |  -0.14690   2.29002   0.85688 |    0.4104    0.9962 |   -0.2929    0.7033    -0.4165 |         0.147845 0.852155 |   0.04924 | 3.5e-17
+     0.30000    17.1887 |   2.35105   0.68641  -0.03746 |   -0.6007   -0.4187 |   -0.0910   -0.5097     0.1786 |         0.030910 0.969090 |   0.03346 | 1.4e-17
+     0.50000    28.6479 |   2.24109   0.96663  -0.20772 |   -0.7846   -0.4084 |   -0.1881   -0.5965     0.3154 |         0.090481 0.909519 |   0.04042 | 1.2e-17
+     1.00000    57.2958 |   1.76410   1.64854  -0.41264 |   -8.6530   -0.4594 |   -4.0968   -4.5562     0.8992 |         0.447057 0.552943 |   0.39597 | 2.5e-16
+     1.57080    90.0000 |   1.00000   2.22474  -0.22474 |    0.8165   -0.8165 |    0.8165    0.0000        nan |         1.000000 0.000000 |   0.05277 | 1.3e-17
+     1.80000   103.1324 |   0.67869   2.35337  -0.03206 |    0.5971   -1.4070 |    1.0020   -0.4049    -2.4747 |         0.859630 0.140370 |   0.06985 | 5.6e-17
+     2.00000   114.5916 |   0.41148   2.40792   0.18060 |    0.5009   -4.3313 |    2.4161   -1.9152    -1.2615 |         0.614118 0.385882 |   0.19925 | 9.4e-17
+     2.60000   148.9690 |  -0.21182   2.23727   0.97455 |    0.4083    0.8429 |   -0.2173    0.6256    -0.3473 |         0.107652 0.892348 |   0.04280 | 1.9e-17
+     3.14159   180.0000 |  -0.41421   1.70711   1.70711 |    0.4714    0.4714 |    0.0000    0.4714     0.0000 |         0.000000 1.000000 |   0.03046 | 2.5e-02
+     4.00000   229.1831 |   0.07561   0.53531   2.38909 |    2.1753    0.4322 |    0.8715    1.3038     0.6685 |         0.308843 0.691157 |   0.10135 | 3.3e-17
+     4.50000   257.8310 |   0.70189  -0.04817   2.34628 |   -1.3332    0.6081 |   -0.9707   -0.3625     2.6774 |         0.877575 0.122425 |   0.06696 | 3.1e-17
+     5.00000   286.4789 |   1.40116  -0.37502   1.97386 |   -0.5630    1.7461 |   -1.1546    0.5916    -1.9517 |         0.792069 0.207931 |   0.08384 | 3.7e-17
+     5.50000   315.1268 |   2.00221  -0.36521   1.36300 |   -0.4224   -1.5644 |    0.5710   -0.9934    -0.5748 |         0.248344 0.751656 |   0.07405 | 2.8e-17
+     6.00000   343.7747 |   2.35789  -0.02116   0.66327 |   -0.4203   -0.5901 |    0.0849   -0.5052    -0.1680 |         0.027453 0.972547 |   0.03311 | 4.9e-18
+  (die Nullstellen der Luecken liegen bei tan(delta) = +-sqrt3, d.h. delta = 60, 120, 240, 300 Grad: dort divergieren g+ bzw. g-)
+
+======================================================================================================================
+K2  Klasse R: W = exp(i t u.L) (reelle Drehung, 3 Parameter), M = W C0 W^dagger, Mischung wie k729
+======================================================================================================================
+  Basis: W ist in der Basis D reell (exp(i t u.L) = reelle Drehung um -t u) und, da D R D wieder in SO(3) liegt, auch in der orig-Basis reell; Klasse R = SO(3) in beiden Basen gleich.
+  Beobachtung: R C0 R^T = c + d (n'.L)^2 + b (n'.L) mit n' = R n (nur die Achse n' zaehlt; die Drehung um n selbst wirkt nicht): effektiv 2 Parameter.
+  Kontrolle Batch gegen km.angles (5 Faelle): max Abw. s12 0.0e+00, s23 0.0e+00, dcp 0.0e+00
+  Stichprobe 200000 gleichverteilte Drehungen (Haar-Mass); erreichte Bereiche:
+      s12 : min 1.51052932188e-10  max 0.999999999925  Perzentile 5/50/95: [0.006307 0.501988 0.993755]
+      s13 : min 1.53925328857e-12  max 0.999998833364  Perzentile 5/50/95: [0.002506 0.250058 0.902368]
+      s23 : min 0.5  max 0.500000000527  Perzentile 5/50/95: [0.5 0.5 0.5]
+      dcp : min 89.9999987366  max 270.000000192  Perzentile 5/50/95: [ 90. 270. 270.]
+      s23 - 1/2: min -9.61e-14 max 5.27e-10;  | |sin d| - 1 |: max 1.26e-05;  dcp in {90, 270} bis 0.0e+00 (90) / Abw. max 1.26e-06
+  Anteil der Stichprobe im Fenster: s12 0.0175, s13 0.0074, s23 1.0000, delta_CP 0.0000; s12&s13&s23 0.0001; alle vier 0.0000; Anzahl alle vier: 0
+  Lokale Verfeinerung (60 Starts, least_squares auf (zReg_s12, zReg_s13, zReg_s23, dd/5 Grad)): kleinster Abstand^2 = 5.395052
+  Variante                                     s12      s13      s23      dCP/Grad 
+  Register (full_model)                        0.304046 0.021797 0.494488  101.5106 | zReg(s12,s13,s23,d/5) =  -0.001   -0.006  -0.000   +0.002 | d2Reg =  4.032e-05 | zMess(s12,s13,s23) =  +0.07   -1.22  +1.44 | Fenster True
+  Klasse R: Minimum Abstand zum Register       0.304050 0.021800 0.500000   90.0000 | zReg(s12,s13,s23,d/5) =  -0.000   -0.000  +0.324   -2.300 | d2Reg =      5.395 | zMess(s12,s13,s23) =  +0.07   -1.21  +1.76 | Fenster False
+  Achse n' = R n (Basis D) = [0.561054 0.56411  0.605804]; Winkel zwischen n' und n = 2.0262 Grad; Beitrag: s12/s13 haengen nur von n' ab
+  Verschiedene lokale Minima (Abstand^2, gerundet): [5.395052, 1135.795052]
+  Je Groesse einzeln erreichbar (kleinster |z| zum Register, Klasse R):
+      s12 : kleinstes |z| = 2.602e-14  (Stichprobe: 9.607e-04);  dabei s12=0.304050 s13=0.009824 s23=0.500000 dcp=90.0000 |Ue1|^2=0.689113
+      s13 : kleinstes |z| = 6.753e-13  (Stichprobe: 2.149e-03);  dabei s12=0.014263 s13=0.021800 s23=0.500000 dcp=270.0000 |Ue1|^2=0.964248
+      s23 : kleinstes |z| = 3.241e-01  (Stichprobe: 3.241e-01);  dabei s12=0.820639 s13=0.999515 s23=0.500000 dcp=270.0000 |Ue1|^2=0.000087
+      dcp : kleinstes |z| = 2.300e+00  (Stichprobe: 2.300e+00);  dabei s12=0.000000 s13=0.999945 s23=0.500000 dcp=90.0000 |Ue1|^2=0.000055
+  Fenster-Suche (Verletzung: Hinge-Residuen zu 2 sigma der Messung und 5 Grad von 101,5): kleinste Verletzung^2 = 1.6900 (in Einheiten sigma^2 bzw. (Grad/5)^2); dabei s12=0.293607 s13=0.021369 s23=0.500000 dcp=90.0000 |Ue1|^2=0.691299; hinge = [0.  0.  0.  1.3]
+  => Fenster erreicht (Klasse R): False   (s23 = 1/2 liegt +1.76 sigma neben der Messung 0,470, innerhalb 2 sigma; delta_CP = 90 oder 270 Grad liegt 11.5 bzw. 168.5 Grad vom Registerwert 101,5)
+
+======================================================================================================================
+K3  Grund fuer s23 = 1/2 und |delta_CP| = 90 Grad in der ganzen Klasse R
+======================================================================================================================
+  Befund aus K2: s23 und delta_CP sind in der Stichprobe auf Rundungsfehler konstant (s23 = 1/2, delta_CP in {90, 270}).
+  (sympy exakt, n' = (nx,ny,nz) reell, |n'| = 1, q reell beliebig) Projektoren auf L_n' = +1/-1: P+- = (L_n'^2 +- L_n')/2
+      q^T P+ q - q^T P- q = q^T L_n' q = 0   (L_n' ist imaginaer antisymmetrisch: q^T L q = 0 fuer reelles q)
+      q^T (P+ + P-) q - (|q|^2 - (n'.q)^2) modulo |n'|^2 = 1 : 0   (P+ + P- = L_n'^2 = 1 - n' n'^T)
+      => |<v_mu|q>|^2 = |<v_tau|q>|^2 = (|q|^2 - (n'.q)^2)/2 fuer jeden reellen Vektor q; die Neutrino-Eigenvektoren (Spalten von N-hat) sind reell (H173/H269)
+      => |U_mu j|^2 = |U_tau j|^2 fuer alle j, und |U_e j|^2 = (n'.q_j)^2 (Achse = Elektron, reell).
+  (sympy exakt) Mit |U_mu j|^2 = |U_tau j|^2 und Einheitlichkeit: s23 = 1/2;  Zaehler von cos(delta_CP): P2[mu,1] - s12 c23^2 - c12^2 s23 s13 = 0  => cos(delta_CP) = 0, |sin(delta_CP)| = 1
+      (kein Zugriff auf Vorzeichen: delta_CP = +90 oder 270 Grad; das Vorzeichen folgt aus Jarlskog J.)
+  Antiunitaere Symmetrie: fuer ein zufaelliges M = R C0 R^T: |Ue^dagger conj(Ue)| (Zeilen/Spalten e, mu, tau) =
+[[1. 0. 0.]
+ [0. 0. 1.]
+ [0. 1. 0.]]  -> conj(v_mu) ~ v_tau, conj(v_tau) ~ v_mu, conj(v_e) ~ v_e (Permutationsmatrix mu <-> tau)
+      d.h. die antiunitaere Abbildung K (komplexe Konjugation) vertauscht die Eigenraeume mu und tau und laesst e fest; sie wirkt auf die reellen Neutrino-Spalten trivial (N-hat reell).
+      Aequivalent: conj(M) = M(-n') = Pi M Pi^T mit Pi = Drehung um pi um eine Achse senkrecht zu n' (A = Pi, A conj(M) A^dagger = M), und conj(C0) = C(-delta) = Pi C0 Pi^T.
+  Probe 1 (Batch, 5000 zufaellige (u, t), t in [0, pi]): max |s23 - 1/2| = 1.71e-11; max ||sin d| - 1| = 2.02e-09; max Abw. delta_CP von {90,270} = 6.63e-10 Grad; Verteilung dcp: 90: 0.538, 270: 0.462
+      groesste Abweichung bei s23: (u, t) = ([0.71345  0.567298 0.411292], 1.8224), s13 = 1.000e+00; bei sin d: ([-0.418318  0.365668  0.831443], 2.1426), s13 = 2.929e-01  (grosse Abweichungen nur nahe s13 -> 0 / Entartungsrauschen)
+  Probe 2 (km.angles, einzeln, 1000 Faelle): max |s23 - 1/2| = 1.03e-11; max ||sin d| - 1| = 7.09e-11
+  Probe 3 (mpmath, 40 Stellen, 12 zufaellige Drehungen): max |s23 - 1/2| = 4.5918e-40; max ||sin d| - 1| = 1.4349e-39
+  Folge (Bereich der erreichbaren Werte, Klasse R): s23 = 1/2 und |delta_CP| = 90 Grad fest; s12 und s13 durch die Achse n' = R n frei (|U_ej|^2 = (n'.q_j)^2), s23 und delta_CP nicht.
+  Zusatz: Achse, die s12 und s13 des Registers trifft (aus dem Minimum oben, Basis D): n' = [0.561054 0.56411  0.605804]; Abstand n' - n = 0.035362 (Winkel 2.0262 Grad)
+
+======================================================================================================================
+K4  Klasse R-Omega: W = Omega R und W = R Omega (Omega = diag(exp(i w_k)), w_0 = 0 gesetzt: 2 Phasen), M = W C0 W^dagger
+======================================================================================================================
+  Omega ist diagonal: es vertauscht mit D, daher gleich in beiden Basen. Reihenfolge 'Omega.R': M = Omega (R C0 R^T) Omega^dagger (effektiv 4 Parameter);  'R.Omega': M = R (Omega C0 Omega^dagger) R^T (5 Parameter).
+
+  Reihenfolge O.R: 160 Starts; Register: kleinster Abstand^2 = 8.557e-28, davon 160 Starts mit Abstand^2 < 1e-12; Fenster-Suche: kleinste Verletzung^2 = 0.000e+00, 160 Starts mit Verletzung 0
+  Variante                                     s12      s13      s23      dCP/Grad 
+  O.R: Minimum Abstand zum Register            0.304050 0.021800 0.494490  101.5000 | zReg(s12,s13,s23,d/5) =  +0.000   +0.000  -0.000   +0.000 | d2Reg =  8.557e-28 | zMess(s12,s13,s23) =  +0.07   -1.21  +1.44 | Fenster True
+  O.R: Fenster-Minimum                         0.311784 0.023599 0.465699  105.0280 | zReg(s12,s13,s23,d/5) =  +1.208   +3.213  -1.694   +0.706 | d2Reg =      15.15 | zMess(s12,s13,s23) =  +1.28   +2.00  -0.25 | Fenster True
+      Fenster erreicht (ja/nein): True
+
+  Reihenfolge R.O: 160 Starts; Register: kleinster Abstand^2 = 9.929e-28, davon 160 Starts mit Abstand^2 < 1e-12; Fenster-Suche: kleinste Verletzung^2 = 0.000e+00, 160 Starts mit Verletzung 0
+  Variante                                     s12      s13      s23      dCP/Grad 
+  R.O: Minimum Abstand zum Register            0.304050 0.021800 0.494490  101.5000 | zReg(s12,s13,s23,d/5) =  +0.000   +0.000  +0.000   -0.000 | d2Reg =  9.929e-28 | zMess(s12,s13,s23) =  +0.07   -1.21  +1.44 | Fenster True
+  R.O: Fenster-Minimum                         0.314291 0.023584 0.478205   98.6367 | zReg(s12,s13,s23,d/5) =  +1.600   +3.185  -0.958   -0.573 | d2Reg =      13.95 | zMess(s12,s13,s23) =  +1.67   +1.97  +0.48 | Fenster True
+      Fenster erreicht (ja/nein): True
+
+  Kleinste Parametergroesse (Kosten = wo (w_1^2 + w_2^2) + wt t^2, t = Drehwinkel in rad = |Drehvektor|, Nebenbedingung per Strafe; je 30 Startwerte aus den Loesungen oben):
+      O.R, register, Kosten |w|^2 + t^2: w = (0, +6.955, +2.429) Grad (|w| = 7.366); t = 1.917 Grad, Kipp n -> R n = 1.917 Grad; ergibt s12=0.304050 s13=0.021800 s23=0.494490 dcp=101.5000 |Ue1|^2=0.680778; Fenster True
+      O.R, register, Kosten nur t^2    : w = (0, +6.955, +2.429) Grad (|w| = 7.366); t = 1.917 Grad, Kipp n -> R n = 1.917 Grad; ergibt s12=0.304050 s13=0.021800 s23=0.494490 dcp=101.5000 |Ue1|^2=0.680778; Fenster True
+      O.R, register, Kosten nur |w|^2  : w = (0, +4.526, -2.429) Grad (|w| = 5.136); t = 71.383 Grad, Kipp n -> R n = 69.621 Grad; ergibt s12=0.304050 s13=0.021800 s23=0.494490 dcp=101.5000 |Ue1|^2=0.680778; Fenster True
+      O.R, fenster , Kosten |w|^2 + t^2: w = (0, +10.827, +1.715) Grad (|w| = 10.962); t = 9.960 Grad, Kipp n -> R n = 1.501 Grad; ergibt s12=0.316331 s13=0.021366 s23=0.479049 dcp=102.6917 |Ue1|^2=0.669062; Fenster True
+      O.R, fenster , Kosten nur t^2    : w = (0, +13.441, +2.122) Grad (|w| = 13.608); t = 9.973 Grad, Kipp n -> R n = 1.445 Grad; ergibt s12=0.316204 s13=0.021366 s23=0.474042 dcp=105.7863 |Ue1|^2=0.669186; Fenster True
+      O.R, fenster , Kosten nur |w|^2  : w = (0, +0.596, -1.784) Grad (|w| = 1.881); t = 131.419 Grad, Kipp n -> R n = 68.807 Grad; ergibt s12=0.290864 s13=0.021366 s23=0.503830 dcp=96.5200 |Ue1|^2=0.693985; Fenster True
+      R.O, register, Kosten |w|^2 + t^2: w = (0, +6.130, +2.427) Grad (|w| = 6.593); t = 2.650 Grad, Kipp n -> R n = 1.913 Grad; ergibt s12=0.304050 s13=0.021800 s23=0.494490 dcp=101.5000 |Ue1|^2=0.680778; Fenster True
+      R.O, register, Kosten nur t^2    : w = (0, +6.740, +2.436) Grad (|w| = 7.167); t = 1.915 Grad, Kipp n -> R n = 1.915 Grad; ergibt s12=0.304050 s13=0.021800 s23=0.494490 dcp=101.5000 |Ue1|^2=0.680778; Fenster True
+      R.O, register, Kosten nur |w|^2  : w = (0, -2.652, +0.810) Grad (|w| = 2.773); t = 98.913 Grad, Kipp n -> R n = 1.917 Grad; ergibt s12=0.304050 s13=0.021800 s23=0.494490 dcp=101.5000 |Ue1|^2=0.680778; Fenster True
+      R.O, fenster , Kosten |w|^2 + t^2: w = (0, +5.647, +1.259) Grad (|w| = 5.785); t = 4.333 Grad, Kipp n -> R n = 1.573 Grad; ergibt s12=0.316336 s13=0.021366 s23=0.494433 dcp=96.6729 |Ue1|^2=0.669057; Fenster True
+      R.O, fenster , Kosten nur t^2    : w = (0, +10.328, +2.359) Grad (|w| = 10.594); t = 3.315 Grad, Kipp n -> R n = 1.474 Grad; ergibt s12=0.316336 s13=0.021379 s23=0.488409 dcp=102.9302 |Ue1|^2=0.669048; Fenster True
+      R.O, fenster , Kosten nur |w|^2  : w = (0, +0.291, -1.542) Grad (|w| = 1.569); t = 81.022 Grad, Kipp n -> R n = 68.808 Grad; ergibt s12=0.290881 s13=0.021366 s23=0.503830 dcp=96.5200 |Ue1|^2=0.693968; Fenster True
+  (Kosten 'nur t^2' fixiert die Eichung der Drehung um n; bei 'nur |w|^2' ist t beliebig.)
+
+  H272 B2 (Fit an gemessene Massen: rho = 0.9993003786, delta_e = 132.637720 Grad): Ortsphasen alpha (Grad), Basis D wie k489: [0.       2.090333 1.078948] (H272: 0; 2,09; 1,08); orig-Basis: [   0.        -57.909667 -118.921052]; Kantenbetraege r = [0.719967 0.720922 0.679639]
+  Vektorteil von X (Basis D: X_v = alpha (b.L)): Drehung W_v = exp(i X_v) ist reell: 0.0e+00; t_v = 1.8653 Grad (0.032555 rad), u_v (Basis D) = [-0.715047  0.69889   0.016156]; |alpha||b|sqrt2... ||X_v||_HS = 0.046039
+      u_v . n = +0.000000 (b = B x n steht senkrecht auf n);  u_v . B = -0.000000; Winkel zu B x n: 0.0000 Grad
+
+  Vergleich der angepassten Loesungen (Fenster / Register) mit Ortsphasen aus H272 B2 (Grad) = (0; 2,09; 1,08) und t_v, u_v des Vektorteils:
+      ('O.R', 'register', '|w|^2 + t^2'): w = (0, +6.955, +2.429); t = 1.917 Grad (t_v = 1.865); u = [-0.696703  0.71707  -0.020367]  Winkel(u, u_v) = 2.56 Grad
+      ('O.R', 'fenster', '|w|^2 + t^2'): w = (0, +10.827, +1.715); t = 9.960 Grad (t_v = 1.865); u = [0.488437 0.691325 0.532447]  Winkel(u, u_v) = 81.81 Grad
+      ('R.O', 'register', '|w|^2 + t^2'): w = (0, +6.130, +2.427); t = 2.650 Grad (t_v = 1.865); u = [-0.898432  0.122004 -0.421824]  Winkel(u, u_v) = 43.87 Grad
+      ('R.O', 'fenster', '|w|^2 + t^2'): w = (0, +5.647, +1.259); t = 4.333 Grad (t_v = 1.865); u = [0.352782 0.831026 0.430047]  Winkel(u, u_v) = 70.40 Grad
+
+  Punkt ohne Anpassung: Omega aus H272 B2 (Basis D) und Drehung = exp(i Vektorteil von X) (Basis orig; X_v in orig = D X_v,D D):
+  Variante                                     s12      s13      s23      dCP/Grad 
+  nur Omega_B2 (ohne Drehung)                  0.323675 0.014368 0.500742   95.3230 | zReg(s12,s13,s23,d/5) =  +3.066  -13.271  +0.368   -1.235 | d2Reg =      187.2 | zMess(s12,s13,s23) =  +3.14  -14.49  +1.81 | Fenster False
+  nur Drehung exp(iX_v) (= H498 K3 Stromanteil) 0.303692 0.020673 0.500000   90.0000 | zReg(s12,s13,s23,d/5) =  -0.056   -2.013  +0.324   -2.300 | d2Reg =       9.45 | zMess(s12,s13,s23) =  +0.01   -3.23  +1.76 | Fenster False
+  Omega_B2 . exp(iX_v)  [M = Om W C W^+ Om^+]  0.303681 0.020776 0.500511   94.4612 | zReg(s12,s13,s23,d/5) =  -0.058   -1.829  +0.354   -1.408 | d2Reg =      5.454 | zMess(s12,s13,s23) =  +0.01   -3.04  +1.79 | Fenster False
+  exp(iX_v) . Omega_B2  [M = W Om C Om^+ W^+]  0.303683 0.020779 0.500406   94.4776 | zReg(s12,s13,s23,d/5) =  -0.057   -1.822  +0.348   -1.404 | d2Reg =      5.418 | zMess(s12,s13,s23) =  +0.01   -3.04  +1.79 | Fenster False
+  Omega_B2^-1 . exp(iX_v)                      0.303681 0.020776 0.499489   85.5388 | zReg(s12,s13,s23,d/5) =  -0.058   -1.829  +0.294   -3.192 | d2Reg =      13.62 | zMess(s12,s13,s23) =  +0.01   -3.04  +1.73 | Fenster False
+  exp(iX_v) . Omega_B2^-1                      0.303683 0.020779 0.499594   85.5224 | zReg(s12,s13,s23,d/5) =  -0.057   -1.822  +0.300   -3.196 | d2Reg =      13.63 | zMess(s12,s13,s23) =  +0.01   -3.04  +1.74 | Fenster False
+  exp(-iX_v) . Omega_B2                        0.343873 0.009119 0.501068   96.5704 | zReg(s12,s13,s23,d/5) =  +6.222  -22.645  +0.387   -0.986 | d2Reg =      552.6 | zMess(s12,s13,s23) =  +6.29  -23.86  +1.83 | Fenster False
+
+  Zusatz K4 (halb angepasst):
+  O.R: Omega_B2 fest, R frei (min Abstand)     0.304036 0.021791 0.500516   94.3595 | zReg(s12,s13,s23,d/5) =  -0.002   -0.015  +0.354   -1.428 | d2Reg =      2.165 | zMess(s12,s13,s23) =  +0.07   -1.23  +1.80 | Fenster False   t = 11.483 Grad
+  R.O: Omega_B2 fest, R frei (min Abstand)     0.304062 0.021791 0.491132   95.9844 | zReg(s12,s13,s23,d/5) =  +0.002   -0.016  -0.198   -1.103 | d2Reg =      1.256 | zMess(s12,s13,s23) =  +0.07   -1.23  +1.24 | Fenster False   t = 31.154 Grad
+  O.R: R = exp(iX_v) fest, Omega frei (min Abstand) 0.303506 0.021615 0.496272  103.6282 | zReg(s12,s13,s23,d/5) =  -0.085   -0.331  +0.105   +0.426 | d2Reg =     0.3087 | zMess(s12,s13,s23) =  -0.01   -1.54  +1.55 | Fenster True   w = (0, +7.598, +3.023) Grad
+  R.O: R = exp(iX_v) fest, Omega frei (min Abstand) 0.303564 0.021630 0.495877  103.5045 | zReg(s12,s13,s23,d/5) =  -0.076   -0.303  +0.082   +0.401 | d2Reg =     0.2652 | zMess(s12,s13,s23) =  -0.01   -1.52  +1.52 | Fenster True   w = (0, +7.441, +2.980) Grad
+  Spektren: C0 = [0.04035  0.580212 2.379438]; Omega.W.C0.W+.Omega+ = [0.04035  0.580212 2.379438]
+  Zum Vergleich: volle Drehungsform (H498) M_D = exp(iX) C0 exp(-iX) und Register:
+  M_D = e^{iX} C0 e^{-iX} (H498)               0.304111 0.021770 0.494409  101.4245 | zReg(s12,s13,s23,d/5) =  +0.009   -0.054  -0.005   -0.015 | d2Reg =   0.003288 | zMess(s12,s13,s23) =  +0.08   -1.27  +1.44 | Fenster True
+  Register (full_model)                        0.304046 0.021797 0.494488  101.5106 | zReg(s12,s13,s23,d/5) =  -0.001   -0.006  -0.000   +0.002 | d2Reg =  4.032e-05 | zMess(s12,s13,s23) =  +0.07   -1.22  +1.44 | Fenster True
+
+======================================================================================================================
+K5  Was traegt der Tensorteil?  Mischung mit nur Vektorteil, nur Tensorteil, beiden; beta-Anstieg
+======================================================================================================================
+  X = X_v + X_t mit X_v = alpha (b.L) (Strom, G_anti), X_t = beta {n.L, b.L} (G_sym); M = exp(iX') C0 exp(-iX')
+  Variante                                     s12      s13      s23      dCP/Grad 
+  C0 allein (X = 0)                            0.323687 0.014263 0.500000   90.0000 | zReg(s12,s13,s23,d/5) =  +3.068  -13.459  +0.324   -2.300 | d2Reg =        196 | zMess(s12,s13,s23) =  +3.14  -14.67  +1.76 | Fenster False
+  nur Vektorteil X_v                           0.303692 0.020673 0.500000   90.0000 | zReg(s12,s13,s23,d/5) =  -0.056   -2.013  +0.324   -2.300 | d2Reg =       9.45 | zMess(s12,s13,s23) =  +0.01   -3.23  +1.76 | Fenster False
+  nur Tensorteil X_t                           0.324089 0.015371 0.495263  104.1418 | zReg(s12,s13,s23,d/5) =  +3.131  -11.480  +0.045   +0.528 | d2Reg =      141.9 | zMess(s12,s13,s23) =  +3.20  -12.69  +1.49 | Fenster False
+  beide: X_v + X_t = X                         0.304111 0.021770 0.494409  101.4245 | zReg(s12,s13,s23,d/5) =  +0.009   -0.054  -0.005   -0.015 | d2Reg =   0.003288 | zMess(s12,s13,s23) =  +0.08   -1.27  +1.44 | Fenster True
+  beta-Anstieg (X_v + s X_t, s = beta/beta_voll):
+  s = 0.00  (beta = +0.00000)                  0.303692 0.020673 0.500000   90.0000 | zReg(s12,s13,s23,d/5) =  -0.056   -2.013  +0.324   -2.300 | d2Reg =       9.45 | zMess(s12,s13,s23) =  +0.01   -3.23  +1.76 | Fenster False
+  s = 0.25  (beta = +0.28498)                  0.303719 0.020741 0.498603   92.9101 | zReg(s12,s13,s23,d/5) =  -0.052   -1.890  +0.242   -1.718 | d2Reg =      6.586 | zMess(s12,s13,s23) =  +0.02   -3.10  +1.68 | Fenster False
+  s = 0.50  (beta = +0.56996)                  0.303797 0.020947 0.497206   95.7980 | zReg(s12,s13,s23,d/5) =  -0.040   -1.523  +0.160   -1.140 | d2Reg =      3.647 | zMess(s12,s13,s23) =  +0.03   -2.74  +1.60 | Fenster False
+  s = 0.75  (beta = +0.85494)                  0.303928 0.021290 0.495808   98.6427 | zReg(s12,s13,s23,d/5) =  -0.019   -0.911  +0.078   -0.571 | d2Reg =      1.162 | zMess(s12,s13,s23) =  +0.05   -2.12  +1.52 | Fenster False
+  s = 1.00  (beta = +1.13992)                  0.304111 0.021770 0.494409  101.4245 | zReg(s12,s13,s23,d/5) =  +0.009   -0.054  -0.005   -0.015 | d2Reg =   0.003288 | zMess(s12,s13,s23) =  +0.08   -1.27  +1.44 | Fenster True
+  Zusatz (erste Ordnung, additiv): C0 + i[X',C0] mit X' = X_v bzw. X_t (die Summe ist C0 + P):
+  C0 + i[X_v,C0]                               0.303734 0.020658 0.499946   89.9441 | zReg(s12,s13,s23,d/5) =  -0.049   -2.039  +0.321   -2.311 | d2Reg =      9.604 | zMess(s12,s13,s23) =  +0.02   -3.25  +1.76 | Fenster False   (Spektrum [0.038826 0.580497 2.380677])
+  C0 + i[X_t,C0]                               0.324173 0.015334 0.495446  104.2071 | zReg(s12,s13,s23,d/5) =  +3.144  -11.546  +0.056   +0.541 | d2Reg =      143.5 | zMess(s12,s13,s23) =  +3.21  -12.76  +1.50 | Fenster False   (Spektrum [0.036455 0.580938 2.382608])
+  C0 + i[X,C0] = C0 + P                        0.304238 0.021713 0.494533  101.4598 | zReg(s12,s13,s23,d/5) =  +0.029   -0.156  +0.003   -0.008 | d2Reg =     0.0253 | zMess(s12,s13,s23) =  +0.10   -1.37  +1.44 | Fenster True   (Spektrum [0.037979 0.582137 2.379885])
+  Zusatz: i[X_v,C0] und i[X_t,C0] einzeln (Beitrag zu P):
+      i[X_v,C0]: ||.|| = 0.078150, <P, .>/||P||^2 = -0.640889, Anteil in G_anti = span(j_ab): 0.1404
+      i[X_t,C0]: ||.|| = 0.125049, <P, .>/||P||^2 = +1.640889, Anteil in G_anti = span(j_ab): 0.3596
+
+Fertig.
