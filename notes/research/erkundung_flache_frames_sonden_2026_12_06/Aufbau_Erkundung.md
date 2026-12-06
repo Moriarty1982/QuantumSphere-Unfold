@@ -250,3 +250,10 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Nebenbei: J_B G J_B⁻¹ = −G (J_B kehrt den G-Fluss um).
     - Berichtigung zu Punkt 36: die Lesart „letztes Bit = Frame-Tausch J_B“ trägt nicht. Das Bit bleibt eine echte Wahl (Fano-Lage = Sonden-Reihenfolge auf
       den Lichtlinien), die Frame-Gleichberechtigung deckt es nicht. Register, Seed-Liste unverändert.
+38. Marc 20:56 (Karte „OP5-Lauf beide Lagen“): OP5-Drei-Moden-Lauf (Punkt 20/23) im Sonden-Raum für beide Fano-Lagen, gleiche Anfangsdaten in Sonden-Koordinaten;
+    Zeitmatrix τ geometrisch: +1 obere Hälfte, −1 untere (Sedenion-Seite), 0 auf dem Kern-Paar (`k_op5_fano_out.txt`).
+    - M = i·G oder i·L(e₈): beide Lagen geben exakt denselben Lauf (|J₁ − J₂| = 0, 24 von 24). Grund: G und L(e₈) koppeln nur Bahnpaare, und die sehen die Fano-Lage nicht.
+    - M = i·L(z) mit einem Nullteiler aus Sonden gebaut (z = (e_M + e_(5,−))/√2, angepasst gewählt): gleiche Spektren, einzelne Läufe verschieden.
+      Statistik (6 Paare × 300 Anfangsdaten): OP5-Kriterien bei t = ½ erfüllt 1,8 % gegen 2,3 %, Dauer J > 0 im Median 2,43 gegen 2,59. Innerhalb der Streuung gleich.
+    - Einordnung: die Dynamik bevorzugt keine der zwei Lagen. Mit G als Erzeuger ist das Bit dynamisch unsichtbar; nur ein M, das einzelne Sonden auszeichnet,
+      sieht es, und auch dann ohne klare Vorliebe. Das letzte Bit bleibt Wahl. Register, Seed-Liste unverändert, OP5 offen.
