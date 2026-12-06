@@ -366,3 +366,30 @@ Mit e₀ als Kern-Sonde bleibt der Median bei 1,89–1,94 (λ = 1; 1,5; 2), kein
 - Der Preis: für λ ≠ 1 geht die Vierteldrehung verloren (H512 brauchte (T/√15)² = −1). Ein λ im Fenster wäre ein angepasster Wert ohne Grund im Bestand.
 
 Einordnung: Erkundung, nicht blind (Fenster aus H515 bekannt). Seed-Liste gleich (6/1/8), OP5 offen, kein Wert für Λ.
+
+## 50. Schwebung als Ursache der Nullstellen von J (Erkundung, ohne Vorab-Notiz)
+
+Anlass: Punkt 49 fand stufenweise Mediane von t₀ (≈ 2,4 → 10 → 6,7 → 3,7) und vermutete feste Nullstellen aus der Schwebung der verschobenen Frequenzen ω± gegen 1. Marc wählte per Karte „Schwebung als Ursache prüfen“. Skripte `k_schwebung.py` (Ausgabe `k_schwebung_out.txt`), Nachtrag `k_schwebung_c.py` (Ausgabe `k_schwebung_c_out.txt`), Wolfram `k_schwebung_b.wl` (Ausgabe `k_schwebung_b_out.txt`). Klasse B, Saat 514, Kern-Sonde e₈, Fenster bis 60.
+
+**Exakt (aus dem Polynom von Punkt 49).** ω₊² + ω₋² = (29 + λ²)/15 und ω₊ω₋ = (λ + 14)/15, also ω₊ − ω₋ = |λ − 1|/√15 und ω₊ + ω₋ = √((λ² + 2λ + 57)/15). J hat zwei Bänder: ein langsames (Differenzen ω₊ − 1, 1 − ω₋, ω₊ − ω₋; Perioden bei λ = 3/2: 76, 137, 49) und ein schnelles um 2 (2ω₋, 1 + ω₋, ω₊ + ω₋, 2, 1 + ω₊, 2ω₊; Breite 2|λ − 1|/√15, Schwebung im Band 2π/Breite = π√15/|λ − 1|, bei 3/2 also 24,3).
+
+**Zerlegung.** Ab t₁ = 3 (C/t³ = 0,009) ist die freie Entwicklung unter M allein exakt genug: die erste Nullstelle stimmt in 100 % der Treffer auf 0,1 mit dem vollen Lauf überein (alle λ von 1 bis 2,6).
+
+| λ | Median t₀ | t₀ mod π (6 Klassen) | übersprungene Minima | langsamer Teil L(t₀)/L(t₁) | schnelle Amplitude / L(t₁) |
+|---|---|---|---|---|---|
+| 1,0 | (< 3) | – | 0 | – | 1,87 |
+| 1,5 | 10,23 | [25, 38, 0, 0, 0, 49] | 2 | 1,000 | 0,97 |
+| 1,6 | 9,94 | [34, 39, 0, 0, 0, 36] | 1 | 1,000 | 1,05 |
+| 2,0 | 6,72 | [71, 20, 0, 0, 0, 8] | 1 | 0,854 | 1,50 |
+| 2,4 | 6,55 | [87, 6, 0, 0, 0, 0] | 1 | 0,525 | 1,40 |
+| 2,6 | 3,71 | [76, 15, 0, 0, 0, 0] | 0 | 0,913 | 1,37 |
+
+(Bei λ = 1 fallen alle Nullstellen vor t₁; Median 2,41 aus dem vollen Lauf.)
+
+**Befund.**
+- Die Vermutung aus Punkt 49 trägt nur halb. Die Nullstellen liegen in festen Lagen der **schnellen** Schwingung (Periode ≈ π, t₀ mod π nur in zwei der sechs Klassen); die Stufen der Mediane sind ganze Perioden π (übersprungene Minima 0, 1, 2).
+- Die **langsame** Schwebung von ω± gegen 1 verursacht sie nicht: im Fenster 1,5–1,6 ist der langsame Teil bei t₀ unverändert (L(t₀)/L(t₁) = 1,000), seine Perioden (49–137) sind viel länger als t₀.
+- Entscheidend ist das Verhältnis der schnellen Amplitude zum Mittel: bei λ = 1 ist es 1,87 (J fällt sofort), bei λ = 1,5 nur 0,97 (J bleibt knapp positiv, bis die Schwebung **im schnellen Band** die Amplitude über das Mittel hebt). Das Fenster aus Punkt 49 ist also der Bereich, in dem das Band schmal genug und die Startamplitude knapp unter dem Mittel ist.
+- Keine neue Zahl: das Band hat die Breite 2|λ − 1|/√15, ohne Auszeichnung von 3/2.
+
+Einordnung: Erkundung, nicht blind (Lesart aus Punkt 49). Seed-Liste gleich (6/1/8), OP5 offen, kein Wert für Λ.
