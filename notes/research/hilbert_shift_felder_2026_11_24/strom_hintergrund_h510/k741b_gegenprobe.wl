@@ -1,0 +1,20 @@
+(* k741b (H510) Gegenprobe, Wolfram Language: (N) e1,e2,e4, delta = Pi/12 exakt. K1(i): Y_ab = 1/2[U_a,U_b] = u(theta_ab, n_a x n_b)? K2: Ueberlapp bester Operator L(e5).R(e10) und Referenzen. *)
+conj[x_]:=Join[{x[[1]]},-Rest[x]];
+cd[x_,y_]:=If[Length[x]==1,x*y,With[{h=Length[x]/2},Module[{a=x[[;;h]],b=x[[h+1;;]],c=y[[;;h]],d=y[[h+1;;]]},Join[cd[a,c]-cd[conj[d],b],cd[d,a]+cd[b,conj[c]]]]]];
+e[i_]:=UnitVector[16,i+1];
+u[th_,q_]:=Join[Cos[th] q[[;;8]],Sin[th] q[[;;8]]];
+del=Pi/12; trip={e[1],e[2],e[4]};
+U=Table[u[2 Pi k/3-del,trip[[k+1]]],{k,0,2}];
+Lm[x_]:=Transpose[Table[cd[x,e[i]],{i,0,15}]]; Rm[x_]:=Transpose[Table[cd[e[i],x],{i,0,15}]];
+edges={{0,1},{1,2},{2,0}};
+Do[{a,b}=edges[[k]]; c=3-a-b; tab=2 Pi c/3+2 del;
+ q=cd[trip[[a+1]],trip[[b+1]]][[;;8]]; q=q/Norm[q];
+ K=(cd[U[[a+1]],U[[b+1]]]-cd[U[[b+1]],U[[a+1]]])/2;
+ Print["Kante ",{a,b},": |K| = ",Simplify[Norm[K]],"; K - u(theta_ab,q) exakt = ",FullSimplify[K-u[tab,q]]//Flatten//Union,"; U_aU_b - u(theta_ab,q) = ",FullSimplify[cd[U[[a+1]],U[[b+1]]]-u[tab,q]]//Union],{k,3}];
+Print["--- K2: Ueberlapp |<O U_c, u(theta_ab,q)>|/|O U_c| ---"];
+ov[O_]:=Table[{a,b}=edges[[k]]; c=3-a-b; tab=2 Pi c/3+2 del; q=cd[trip[[a+1]],trip[[b+1]]][[;;8]]; q=q/Norm[q]; v=O.U[[c+1]]; FullSimplify[Abs[v.u[tab,q]]/Norm[v]],{k,3}];
+G=-Lm[e[8]]/2-Rm[e[8]];
+Print["Identitaet: ",ov[IdentityMatrix[16]]," numerisch ",N[ov[IdentityMatrix[16]]]];
+Print["L(e8): ",ov[Lm[e[8]]],"; R(e8): ",ov[Rm[e[8]]],"; G: ",ov[G]];
+oo=ov[Lm[e[5]].Rm[e[10]]]; Print["bestes O = L(e5).R(e10): ",oo," numerisch ",N[oo]];
+Print["Referenz: 1/Sqrt[2] = ",N[1/Sqrt[2]],", (Sqrt[6]+Sqrt[2])/4 = ",N[(Sqrt[6]+Sqrt[2])/4]];

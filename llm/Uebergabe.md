@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H510 (k741) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H510)“
+
+- H510 trägt teilweise: K_c = ½[U_a,U_b] = U_aU_b = u(θ_ab, n_a×n_b) exakt; L(K_c) = Teil 1 aus H509 (S 2/3, Ũ 1/3, äquivariant); als fester Hintergrund kein Teil 2; Bestand (H242) ohne eigene Kern-Gleichung. M2 (dritte Generation) nein; Summe über N Zustände ∝ 1/N. Vorab 6882442. Ordner `notes/research/hilbert_shift_felder_2026_11_24/strom_hintergrund_h510/`.
+- Seed gleich (6/1/8), Register unverändert. H503–H510 in keiner Runde (nächste v5-r32). Artikel auf v5-r29.
+- Nächste freie Nummern: H511, k742.
+
 ## 06.12.2026 · H509 (k740) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H509)“
 
 - H509 widerlegt: Hesse von g|J|² = Teil 1 („Symbol = Strom“, S + Ũ) + Teil 2 (2gΣvv†, mit T, C bis 0,29/0,18); J = 0 für reelle Amplituden; θ_ab nur mit eigenem θ je Kopie; W1-4f-Term ohne Generationsindex. Vorab 7642192. Ordner `notes/research/hilbert_shift_felder_2026_11_24/strom_strom_wirkung_h509/`.
