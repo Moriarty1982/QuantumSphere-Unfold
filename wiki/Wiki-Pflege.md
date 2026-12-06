@@ -1414,3 +1414,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **05.12.2026, Vorbereitung v5.11.0 (Runde v5-r28, Register v5.11.0):** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen ergänzt: Register v5.11.0 übernimmt 26 von 27 Zeilen unverändert, berichtigt den Quadranten der δ_CP-Zeile (Fehler, H469); Companion v5.11.0, Preprint 0.10.0, OOTF 1.7.0 und QAM-Paper 1.4.0 vorbereitet, nicht veröffentlicht.
 
 **05.12.2026, Veröffentlichung v5.11.0:** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen auf „veröffentlicht“ gesetzt, DOIs der vier Werke eingetragen (Companion 24867351, Preprint 0.10.0 24867366, OOTF 1.7.0 24867378, QAM-Paper 1.4.0 24867382).
+
+**06.12.2026, Companion-Runde v5-r29 (H478–H490, Karte der Setzungen, Wand zu M, Einbahn, getragene Zustände):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
