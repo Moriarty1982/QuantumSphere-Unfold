@@ -393,3 +393,10 @@ Anlass: Punkt 49 fand stufenweise Mediane von t₀ (≈ 2,4 → 10 → 6,7 → 3
 - Keine neue Zahl: das Band hat die Breite 2|λ − 1|/√15, ohne Auszeichnung von 3/2.
 
 Einordnung: Erkundung, nicht blind (Lesart aus Punkt 49). Seed-Liste gleich (6/1/8), OP5 offen, kein Wert für Λ.
+
+## 51. Nullteiler-Drehung (Test H517)
+
+Marc 00:46 (Karte „Nullteiler-Drehung testen (H517)“): Test H517, Ordner `nullteiler_drehung_h517/` (Vorab 6464edb, k748, Gegenprobe Wolfram). Ergebnis **widerlegt**
+(K1 allein): Der Assessor-Graph (42 Nullteiler-Paare auf 14 Einheiten) ist bipartit, unten 1–7 gegen oben 9–15; kein Umlauf über drei Sonden. Von 210 Vierer-Umläufen
+mit linken Vierteldrehungen bringen 84 die Startsonde in Eintrittsrichtung zurück, keiner die ganze Bahn: 168 haben auf dem Kreis das Muster (+, −, +, −), 42 sind
+überall −1 (wie Punkt 29). Nachträglich: abwechselnd links/rechts kehren auf 18 Kreisen alle vier Sonden zurück. Seed-Liste gleich.
