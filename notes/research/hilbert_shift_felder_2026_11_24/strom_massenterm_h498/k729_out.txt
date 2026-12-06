@@ -1,0 +1,220 @@
+======================================================================================================================
+H498 (k729)  Strom -> Massenterm: additiv oder Drehung?  K0-K4 (Rechenteil, ohne Urteil)
+======================================================================================================================
+
+======================================================================================================================
+K0  Kontrolle: Registerwerte und Seed-Fit aus H496
+======================================================================================================================
+  P0: phi = 0.0395773407, kappa = 0.064625308748 (kappa^2 = 4.1764305308e-03), a = -31.133807 Grad, s = +1
+  (i) full_model (Fit (rho, delta_e) an GEMESSENE Massen, solve_charged):  s12=0.304046 s13=0.021797 s23=0.494488 dcp=101.5106 sin_d=+0.979888 |Ue1|^2=0.680785
+      sin^2 th12: Register 0.30405 ; full_model 0.304046 ; Abweichung -4.41e-06
+      sin^2 th13: Register 0.0218 ; full_model 0.021797 ; Abweichung -3.33e-06
+      sin^2 th23: Register 0.49449 ; full_model 0.494488 ; Abweichung -2.40e-06
+      delta_CP: Register 101.5 ; full_model 101.510637 ; Abweichung +1.06e-02
+      Massenfit: rho = 0.9993003786, delta_e = 132.637720 Grad
+  Seed: phi_seed = 0.039577340701 (P0 phi = 0.0395773407, Differenz -1.28e-12); theta = 0.222222047098; lam_k = [2.37943823 0.04035009 0.58021168], Summe^2 = 6.000000000000
+  (ii) Seed-additiv (kappa, a aus P0 phi): rho = sqrt(1-kappa^2/3) = 0.9993036858; Nullstellen der Kubik det(M) = det(Seed) in delta (Grad, Bereich 0.5..4 rad): [107.3378, 132.637564, 227.362436]
+  (ii) Seed-additiv (kappa, a aus phi_seed): rho = sqrt(1-kappa^2/3) = 0.9993036858; Nullstellen der Kubik det(M) = det(Seed) in delta (Grad, Bereich 0.5..4 rad): [107.3378, 132.637564, 227.362436]
+      gewaehlt delta_e = 132.637564003 Grad (Soll H496: 132,637564; rho Soll 0,9993036858 -> Differenz rho +1.81e-11, delta +3.01e-09 Grad)
+      Eigenwerte M_A = [0.04035009 0.58021168 2.37943823]; Seed (sortiert) = [0.04035009 0.58021168 2.37943823]; max Abw. = 8.88e-16; Spur(M_A^2)/Spur(M_A)^2 = 0.666666666667
+  Mischung M_A (additiv, Seed-Massen): s12=0.304045 s13=0.021797 s23=0.494488 dcp=101.5107 sin_d=+0.979888 |Ue1|^2=0.680785
+  Mischung full_model (additiv, gemessene Massen): s12=0.304046 s13=0.021797 s23=0.494488 dcp=101.5106 sin_d=+0.979888 |Ue1|^2=0.680785
+  Differenz M_A - full_model: s12: -2.36e-07, s13: +9.93e-08, s23: -4.77e-08, dcp: +4.51e-05, sd: -1.57e-07, Ue1: +1.62e-07
+
+======================================================================================================================
+K1  Orthogonalitaet, X, Drehungsform M_D = e^{iX} C0 e^{-iX}
+======================================================================================================================
+  (sympy exakt) <A, P>_HS = Spur(A^dagger P) fuer A = 1, T, T^2 (allgemein in s, kappa, a):
+      Spur(1^dagger P) = 0
+      Spur(T^dagger P) = 0
+      Spur(T^2^dagger P) = 0
+      E1, E2 hermitesch: True, True; Spur(E1^2) = 1, Spur(E2^2) = 1, Spur(E1 E2) = 0
+  C0 = C(1, delta0), delta0 = 2pi/3 + pi/12 - phi = 132.732385 Grad; Eigenwerte [0.04035009 0.58021168 2.37943823]; paarweise verschieden: min |Delta| = 0.539862
+  Diagonale von P in der Eigenbasis von C0 (muss 0 sein, <=> P senkrecht auf Kommutant): max = 1.06e-17
+  X hermitesch: 7.76e-18;  <1,X> = -4.23e-18+1.10e-18j, <T,X> = 5.12e-17, <T^2,X> = 6.07e-17
+  Probe i[X,C0] - P: 4.37e-17;  ||X||_HS = 0.08687099, ||P|| = 0.06462531, ||X||/||P|| = 1.344226
+  Vorzeichenkonvention: e^{iX} C0 e^{-iX} = C0 + i[X,C0] + O(X^2) = C0 + P  => i[X,C0] = P, keine -i-Konvention noetig (Probe oben).
+  Eindeutigkeit: Kommutant von C0 (verschiedene Eigenwerte) = span{1,T,T^2} = in der Eigenbasis die Diagonale; X senkrecht dazu => Diagonale 0 => X eindeutig.
+  Skalierung t*kappa (P_t = t P, a fest):  ||M_D - (C0+P_t)||_HS / (t kappa)^2
+      t =  1.000: ||M_D - C0 - P_t|| = 3.525543e-03;  Verhaeltnis zu (t kappa)^2 = 0.844152;  Verhaeltnis zu (t kappa)^3 = 13.0623
+      t =  0.500: ||M_D - C0 - P_t|| = 8.816445e-04;  Verhaeltnis zu (t kappa)^2 = 0.844400;  Verhaeltnis zu (t kappa)^3 = 26.1322
+      t =  0.250: ||M_D - C0 - P_t|| = 2.204273e-04;  Verhaeltnis zu (t kappa)^2 = 0.844462;  Verhaeltnis zu (t kappa)^3 = 52.2682
+      t =  0.125: ||M_D - C0 - P_t|| = 5.510784e-05;  Verhaeltnis zu (t kappa)^2 = 0.844477;  Verhaeltnis zu (t kappa)^3 = 104.5383
+  M_D hermitesch: 1.2e-16; Spektrum M_D = [0.04035009 0.58021168 2.37943823]; C0 = [0.04035009 0.58021168 2.37943823]; max |Delta| = 4.44e-16; K = Spur(M_D^2)/Spur(M_D)^2 = 0.66666666666667 (2/3 = 0.66666666666667)
+  Spur(M_D) = 3.000000000000, Spur(M_D^2) = 6.000000000000, Spur(C0^2) = 6.000000000000 ; rho = 1 gilt (Spur(C0^2) = 3 + 3 rho^2)/ ... 6.000000
+  Zusatz: ||M_D - C0|| = 0.064593 (= ||P|| in erster Ordnung: 0.064625)
+
+======================================================================================================================
+K2  Zerlegung von X nach G_anti, G_sym, Rest
+======================================================================================================================
+  Basis j_ab = i(E_ab - E_ba): E1 = (-j01+j12)/2: Abw. 1.1e-16; E2 = (j01+j12)/(2 sqrt3) - j02/sqrt3: Abw. 0.0e+00; Spur(j_ab j_cd) = 2 delta: 0.0e+00
+  Koeffizienten X_anti = sum x_ab j_ab: x = (j01, j12, j02) = [ 0.00052597 -0.02327817  0.0227522 ];  Summe x = 3.12e-17 (Zirkulant-Richtung i(T-T^2) = j01+j12+j02, X senkrecht dazu)
+  dim G_sym (reell symmetrisch, spurfrei, nicht zirkulant) = 4; Spur der Elemente: 0.0e+00
+  Normquadrat-Bruchteile von X: G_anti 0.280872598780 ; G_sym 0.719127401220 ; zirkulant-symmetrisch 2.00e-31 ; Rest 1.289e-31  (Summe 1.000000000000)
+  ||X||^2 = 7.5465692147e-03; ||X_anti||^2 = 2.1196245072e-03; ||X_sym||^2 = 5.4269447075e-03
+  X reell-symmetrischer Teil Re(X) = [[-0.04301, 0.000486, -0.021019], [0.000486, 0.042038, -0.021505], [-0.021019, -0.021505, 0.000972]];  Im(X) antisymmetrisch: 6.9e-18
+  i[X_anti, C0] = P_anti-Bild: ||i[X_anti,C0] - P|| = 1.250486e-01 (||P|| = 6.462531e-02); i[X_sym, C0] reproduziert den Rest: ||i[X_sym,C0] - (P - i[X_anti,C0])|| = 9.39e-17
+  Anteil von P in G_anti-Richtung durch X_anti: <P, i[X_anti,C0]>/||P||^2 = -0.64088881; senkrechter Anteil 1.025489
+  i[X_anti, C0] liegt in G_anti? Anteil von i[X_anti,C0] ausserhalb span{j_ab}: 9.271e-01
+  X' = c X_anti, c = <P,i[X_anti,C0]>/||i[X_anti,C0]||^2 = -0.43825480; ||i[X',C0] - P|| = 5.480315e-02 (0.8480 von ||P||)
+
+======================================================================================================================
+K3  Mischung: Register, M_A (additiv, Seed), M_D (Drehung), Stromanteil von X
+======================================================================================================================
+  verwendete sigma: s12 0,0064 (JUNO 2026), s13 0,00056 (NuFIT 6.1), s23 0,017 (k257/H126; passt zu +1,44 sigma aus H261), delta_CP 212 +26 -41 Grad (k257/H126; Schranke 'gleichwertig': 1 Grad)
+  Spektren: M_A: [0.04035009 0.58021168 2.37943823]; M_D: [0.04035009 0.58021168 2.37943823]; M(X_anti): [0.04035009 0.58021168 2.37943823]; M(X'): [0.04035009 0.58021168 2.37943823]
+  Register (full_model, gemessene Massen)   : s12=0.304046 s13=0.021797 s23=0.494488 dcp=101.5106 sin_d=+0.979888 |Ue1|^2=0.680785
+  M_A additiv, Seed-Massen                  : s12=0.304045 s13=0.021797 s23=0.494488 dcp=101.5107 sin_d=+0.979888 |Ue1|^2=0.680785
+  M_D = e^{iX} C0 e^{-iX}                   : s12=0.304111 s13=0.021770 s23=0.494409 dcp=101.4245 sin_d=+0.980187 |Ue1|^2=0.680740
+  C0 allein (kein P)                        : s12=0.323687 s13=0.014263 s23=0.500000 dcp=90.0000 sin_d=+1.000000 |Ue1|^2=0.666667
+  M(X_anti) (nur Stromanteil exponiert)     : s12=0.303692 s13=0.020673 s23=0.500000 dcp=90.0000 sin_d=+1.000000 |Ue1|^2=0.681913
+  M(X') (X' = c X_anti)                     : s12=0.332516 s13=0.011819 s23=0.500000 dcp=90.0000 sin_d=+1.000000 |Ue1|^2=0.659595
+
+  Tabelle: Abweichung zum Register (voll) absolut und in sigma; Abstand zur Messung in sigma
+  Variante                                   |           sin2 th12            |           sin2 th13            |           sin2 th23            | d_CP (Grad)       | sin d    | |Ue1|^2
+  Register (full_model, gemessene Massen)    | 0.304046 Dr +0.00e+00 (+0.000s) M +0.07s | 0.021797 Dr +0.00e+00 (+0.000s) M -1.22s | 0.494488 Dr +0.00e+00 (+0.000s) M +1.44s | 101.5106 Dr +0.000 | +0.979888 (Dr +0.0e+00) | 0.680785 (Dr +0.0e+00)
+  M_A additiv, Seed-Massen                   | 0.304045 Dr -2.36e-07 (-0.000s) M +0.07s | 0.021797 Dr +9.93e-08 (+0.000s) M -1.22s | 0.494488 Dr -4.77e-08 (-0.000s) M +1.44s | 101.5107 Dr +0.000 | +0.979888 (Dr -1.6e-07) | 0.680785 (Dr +1.6e-07)
+  M_D = e^{iX} C0 e^{-iX}                    | 0.304111 Dr +6.52e-05 (+0.010s) M +0.08s | 0.021770 Dr -2.71e-05 (-0.048s) M -1.27s | 0.494409 Dr -7.87e-05 (-0.005s) M +1.44s | 101.4245 Dr -0.086 | +0.980187 (Dr +3.0e-04) | 0.680740 (Dr -4.5e-05)
+  C0 allein (kein P)                         | 0.323687 Dr +1.96e-02 (+3.069s) M +3.14s | 0.014263 Dr -7.53e-03 (-13.453s) M -14.67s | 0.500000 Dr +5.51e-03 (+0.324s) M +1.76s | 90.0000 Dr -11.511 | +1.000000 (Dr +2.0e-02) | 0.666667 (Dr -1.4e-02)
+  M(X_anti) (nur Stromanteil exponiert)      | 0.303692 Dr -3.53e-04 (-0.055s) M +0.01s | 0.020673 Dr -1.12e-03 (-2.007s) M -3.23s | 0.500000 Dr +5.51e-03 (+0.324s) M +1.76s | 90.0000 Dr -11.511 | +1.000000 (Dr +2.0e-02) | 0.681913 (Dr +1.1e-03)
+  M(X') (X' = c X_anti)                      | 0.332516 Dr +2.85e-02 (+4.448s) M +4.52s | 0.011819 Dr -9.98e-03 (-17.818s) M -19.04s | 0.500000 Dr +5.51e-03 (+0.324s) M +1.76s | 90.0000 Dr -11.511 | +1.000000 (Dr +2.0e-02) | 0.659595 (Dr -2.1e-02)
+  (Dr = Differenz zum Register-full_model; (..s) = in sigma; M = Abstand zur Messung in sigma; delta_CP Messung 212.0 Grad)
+  Register (full_model, gemessene Massen)   : 'gleichwertig' (< 0,1 sigma und < 1 Grad zum Register) True; in 2-sigma-Fenster der Messung (s12,s13,s23) True; selber Quadrant/gleiches Intervall wie Register True
+  M_A additiv, Seed-Massen                  : 'gleichwertig' (< 0,1 sigma und < 1 Grad zum Register) True; in 2-sigma-Fenster der Messung (s12,s13,s23) True; selber Quadrant/gleiches Intervall wie Register True
+  M_D = e^{iX} C0 e^{-iX}                   : 'gleichwertig' (< 0,1 sigma und < 1 Grad zum Register) True; in 2-sigma-Fenster der Messung (s12,s13,s23) True; selber Quadrant/gleiches Intervall wie Register True
+  C0 allein (kein P)                        : 'gleichwertig' (< 0,1 sigma und < 1 Grad zum Register) False; in 2-sigma-Fenster der Messung (s12,s13,s23) False; selber Quadrant/gleiches Intervall wie Register False
+  M(X_anti) (nur Stromanteil exponiert)     : 'gleichwertig' (< 0,1 sigma und < 1 Grad zum Register) False; in 2-sigma-Fenster der Messung (s12,s13,s23) False; selber Quadrant/gleiches Intervall wie Register False
+  M(X') (X' = c X_anti)                     : 'gleichwertig' (< 0,1 sigma und < 1 Grad zum Register) False; in 2-sigma-Fenster der Messung (s12,s13,s23) False; selber Quadrant/gleiches Intervall wie Register True
+  Abstand der Register-Werte zur Messung in sigma (zum Vergleich): s12: +0.07, s13: -1.22, s23: +1.44
+
+======================================================================================================================
+K4(b)  Algebra-Seite: Sedenionen (wie k517/k728), ad(sigma Y_ab), L(sigma Y_ab) auf dem Spann der drei Richtungen
+======================================================================================================================
+  I = -2G auf den Richtungen: |I - 2G|_max = 2.0e+00; |I + 2G|_max = 6.1e-17 (k517: I = -2G)
+  Lesehilfe: 'Rest' = ||i*Mc - c j_ab||_HS fuer den C-linearen Anteil Mc der Projektion; c = <j,iMc>/<j,j> (komplex, je Kante); Leck = Anteil von Op*B ausserhalb des Spanns; antilinear = Norm des nicht-C-linearen Anteils der reellen 6x6-Projektion, relativ.
+
+  --- Lage (N), delta = pi/12, sigma = +1, Y_ab = 1/2[U_a,U_b] (mit Phase theta_c = 2 pi c/3 + 2 delta);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +180.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +60.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -60.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +180.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +60.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -60.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -0.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -120.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +120.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  --- Lage (N), delta = pi/12, sigma = +1, PHASENFREI (theta_c = 0, Wahl);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  --- Lage (N), delta = pi/12 - phi, sigma = +1, Y_ab = 1/2[U_a,U_b] (mit Phase theta_c = 2 pi c/3 + 2 delta);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -175.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +64.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -55.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -175.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +64.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -55.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +4.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -115.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +124.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  --- Lage (N), delta = pi/12 - phi, sigma = +1, PHASENFREI (theta_c = 0, Wahl);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  --- Lage (G), delta = pi/12, sigma = -1, Y_ab = 1/2[U_a,U_b] (mit Phase theta_c = 2 pi c/3 + 2 delta);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -0.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -120.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +120.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -0.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -120.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +120.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +180.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +60.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -60.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  --- Lage (G), delta = pi/12, sigma = -1, PHASENFREI (theta_c = 0, Wahl);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  --- Lage (G), delta = pi/12 - phi, sigma = -1, Y_ab = 1/2[U_a,U_b] (mit Phase theta_c = 2 pi c/3 + 2 delta);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +4.5d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -115.5d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg +124.5d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +4.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -115.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +124.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -175.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +64.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -55.5d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  --- Lage (G), delta = pi/12 - phi, sigma = -1, PHASENFREI (theta_c = 0, Wahl);  |Y_ab| = [1.0, 1.0, 1.0] ---
+   ad : (0, 1): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=4.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=2.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.447; Schiefheit der 6x6 0.0e+00
+   L  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg -90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+   R  : (0, 1): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (1, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+        (0, 2): ||C-linear||=0.0000, ||antilinear||=2.0000; Mc = c j_ab? c=0.0000+0.0000j Rest 0.0e+00; Ac = c j_ab? |c|=1.0000 arg +90.0d Rest 0.0e+00; Leck rel. 0.577; Schiefheit der 6x6 0.0e+00
+
+  K4(b), Teil 2: Konjugation des H300-Operators C_op = 1 + (A + A^-1)/sqrt2, A = e^{I d} g (d = delta* + 2pi/3 = delta0), g: n_k -> n_{k+1} (Lage (N), eindeutig; Lage (G) braucht eine Wahl von g und wird nicht gerechnet)
+  Spann invariant unter C_op: Rest 0.0e+00
+  C_c (komplexe 3x3 aus C_op, Basis n_k): antilinearer Anteil 1.4e-16; hermitesch 5.6e-17
+  |C_c - Cmat(1,DE)|_max = 1.414e+00;  |D C_c D - Cmat(1,DE)|_max = 5.551e-17  (D = diag(1,-1,1) = Vorzeichen von n_1; k517: T = D S D^-1)
+  C0 aus K1 = Cmat(1, DE): |Cmat(1,DE) - C0|_max = 0.0e+00
+  Kontrolle: realify(C0) gegen D C_op D: 1.1e-16
+   Y: pi/12        op = ad, Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: pi/12        op = ad, Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0.  0.]
+   Y: pi/12        op = L , Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: pi/12        op = L , Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: pi/12        op = R , Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: pi/12        op = R , Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0.  0. -0.]
+   Y: pi/12 - phi  op = ad, Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0.  0. -0.]
+   Y: pi/12 - phi  op = ad, Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [-0.  0. -0.]
+   Y: pi/12 - phi  op = L , Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0.  0. -0.]
+   Y: pi/12 - phi  op = L , Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [-0. -0.  0.]
+   Y: pi/12 - phi  op = R , Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: pi/12 - phi  op = R , Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: phasenfrei   op = ad, Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: phasenfrei   op = ad, Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: phasenfrei   op = L , Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [-0.  0. -0.]
+   Y: phasenfrei   op = L , Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: phasenfrei   op = R , Erzeuger projiziert (6x6)            : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   Y: phasenfrei   op = R , Erzeuger voll 16x16, eingeschraenkt  : x = 0 gibt ||C_c - M_D||_F = 9.1349e-02; freie Anpassung x (3 reelle): min ||U C U^T - M_D||_F = 9.1349e-02 bei x = [ 0. -0. -0.]
+   (Referenz: ||C0 + P - M_D||_HS = 3.5255e-03 (komplex 3x3); die 6x6-Frobenius-Norm ist sqrt(2) mal die HS-Norm der 3x3)
+
+  Diagnose zu Teil 2 (op = ad, Y phasenfrei und Y mit Phase pi/12; Erzeuger projiziert):
+   [phasenfrei] erste Ordnung [G_ab, C_6]: C-linearer Anteil [0.0, 0.0, 0.0], antilinearer Anteil [6.928, 6.928, 6.928]  (M_D - C_c ist C-linear: 0.0913 gegen antilinear 1.4e-16)
+   [phasenfrei] x = [ 0.00026 -0.01164  0.01138] (= +-x_ab(X_anti)/2): ||U C U^T - M_D|| = 1.4760e-01, antilinearer Anteil des Ergebnisses 1.1481e-01, Spektrum erhalten: 4.4e-16
+   [phasenfrei] x = [-0.00026  0.01164 -0.01138] (= +-x_ab(X_anti)/2): ||U C U^T - M_D|| = 1.4760e-01, antilinearer Anteil des Ergebnisses 1.1481e-01, Spektrum erhalten: 8.9e-16
+   [phasenfrei] Zufallsscan 4000 x in [-0.3,0.3]^3: kleinster Abstand zu M_D = 1.1488e-01 (x = 0: 9.1349e-02)
+   [pi/12] erste Ordnung [G_ab, C_6]: C-linearer Anteil [0.0, 0.0, 0.0], antilinearer Anteil [6.928, 6.928, 6.928]  (M_D - C_c ist C-linear: 0.0913 gegen antilinear 1.4e-16)
+   [pi/12] x = [ 0.00026 -0.01164  0.01138] (= +-x_ab(X_anti)/2): ||U C U^T - M_D|| = 1.2466e-01, antilinearer Anteil des Ergebnisses 8.5066e-02, Spektrum erhalten: 5.6e-16
+   [pi/12] x = [-0.00026  0.01164 -0.01138] (= +-x_ab(X_anti)/2): ||U C U^T - M_D|| = 1.2466e-01, antilinearer Anteil des Ergebnisses 8.5066e-02, Spektrum erhalten: 4.4e-16
+   [pi/12] Zufallsscan 4000 x in [-0.3,0.3]^3: kleinster Abstand zu M_D = 1.7829e-01 (x = 0: 9.1349e-02)
+
+Fertig.
