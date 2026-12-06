@@ -1416,3 +1416,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **05.12.2026, Veröffentlichung v5.11.0:** Forschungsstand, Versionen-und-Quellen und Pruefbare-Vorhersagen auf „veröffentlicht“ gesetzt, DOIs der vier Werke eingetragen (Companion 24867351, Preprint 0.10.0 24867366, OOTF 1.7.0 24867378, QAM-Paper 1.4.0 24867382).
 
 **06.12.2026, Companion-Runde v5-r29 (H478–H490, Karte der Setzungen, Wand zu M, Einbahn, getragene Zustände):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
+
+**06.12.2026, Artikel auf v5-r29 nachgezogen (Preprint, OOTF):** Forschungsstand (Abschnitt „Artikelstand v5-r29“) ergänzt; Artikel im Entwurf nach 0.10.0 bzw. 1.7.0, Fassungsnummern, DOIs und Register unverändert.
