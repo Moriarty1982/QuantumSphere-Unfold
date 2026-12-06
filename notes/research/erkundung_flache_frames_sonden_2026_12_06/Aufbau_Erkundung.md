@@ -193,3 +193,13 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Drehung wie eine volle Umdrehung des Flusses von G. Die Hälfte, auf der beide +1 sind, ist dieselbe (unabhängig von der γ-Konvention).
     - Einordnung: mit linken Kanten gibt es eine gemeinsame positive Zeit auf allen Kreisen, für genau die Händigkeit, die G auszeichnet. Gesetzt bleibt, dass die
       Kanten links wirken (die Vorzeichentafel aus Punkt 28 ist die gemischte Lesart und hat keine solche Hälfte). Register, Seed-Liste unverändert.
+32. Marc 20:07 (Karte „Warum links? prüfen“): gibt das Bild vor, dass die Kanten Linksmultiplikationen sind? (`k_kummer_warum_links_out.txt`)
+    - Ja, über G: der Fluss exp(θG) mit G = −½L(e₈) − R(e₈) nimmt die Familie der linken Kanten {L_a} in sich mit ([G, L_a] ∈ span L für alle 15 a; das ist die
+      Verflechtung aus H288), die rechten nicht (nur R₈). Verlangt man, dass die Kanten unter dem G-Fluss Kanten bleiben, sind sie links. Gemischte Kanten
+      (Tafel aus Punkt 28) bleiben unter keinem der beiden G eine Familie.
+    - Spin-Bild (alle 224 Umläufe): linke Kanten = Hebung einer vollen Drehung von G, rechte = von G' = −½R(e₈) − L(e₈) (Spiegelbild), gemischte = weder noch.
+    - Spiegel x ↦ x̄ tauscht L_a ↦ −R_a und G ↦ −G'. Die Paarung „Kanten-Seite = Seite von G“ bleibt also unter dem Spiegel erhalten. Unabhängig ist nur noch eine
+      Händigkeit, die von G (H267, H288).
+    - Auf den 14 Richtungen ist G = ½L(e₈) (R₈ = −L₈ dort), auf dem Kern 3/2-fache Drehung: das bekannte −3 : 1 (H267).
+    - Einordnung: „Kanten links“ ist keine eigene Wahl mehr, sondern folgt aus der Händigkeit von G, sobald die Kanten mit dem G-Fluss mitgehen sollen. Diese
+      Forderung selbst ist eine Lesart (gesetzt). Die Vorzeichentafel aus Punkt 28 ist damit nicht die zu G passende Zeitmatrix. Register, Seed-Liste unverändert.
