@@ -1,0 +1,17 @@
+(* k731b_out.txt: Ausgabe des Wolfram-Evaluators (mcp__Wolfram__WolframLanguageEvaluator), drei Aufrufe (K1; K2; K3), VON HAND uebertragen (gekuerzt auf die Print-Zeilen).
+   Erstlaeufe fehlerhaft und verworfen: (a) Aufruf 1 mit FindRoot ohne NumericQ-Schutz fuer theta (Sort mit symbolischem Abs): theta = -2.2003, rho imaginaer (falsche Wurzel); (b) $MinPrecision = 30 hat N[.,25] auf 30 Stellen gezwungen.
+   Warnungen: Symbol::undefined2 (nicht lokalisierte Namen), FindRoot::precw / bddir / cvmit (Praezision der Argumentfunktion, Eichgleichungen in K2 nur bis ~1e-16 erfuellt), General::messages. *)
+-- Aufruf 1 (K1) --
+theta_seed = 0.2222220470978679644688723  phi_seed = 0.03957734070128147206968128
+K1 kappa = 0.064625308750261208242  rho = 0.9993036858181022794058605  delta_e/Grad = 132.63756400299928727
+K1(i) max|ev(M_A)-ev(C0)| = 0. x 10^-59 (unterhalb der Rechengenauigkeit)   ev(M_A) = {0.040350090135557382276, 0.58021168364678981012, 2.3794382262176528076}
+K1(ii) max|charged(M_A) - P| = 0. x 10^-59   max|circ(M_A) - C(rho,de)| = 0. x 10^-59
+K1(iii) 6 Loesungen delta/Grad = {12.7446000984, 107.337799836, 132.637564003, 227.362435997, 252.662200164, 347.255399902}  Spektrumsabw. max = 4.4371 x 10^-35 (WorkingPrecision 40)
+-- Aufruf 2 (K2, phi_seed, Python rechnet mit phi = 0.0395773407) --
+t=1   kappa_t=0.06462530875 ||X||=0.08687099179 ||X_A-X||/k^2=0.22911558 ||ch(M_D)-P||/k^2=0.40411134 ||circ(M_D)-circ(M_A)||/k^2=0.00327459 delta_t/Grad=132.637564003 gauge Tr,<T,X_A> ~ 3.4e-16, 1.7e-16 ; |W C0 W^+ - M_A| ~ 1e-35
+t=1/2 kappa_t=0.03231265438 ||X||=0.04343549590 ||X_A-X||/k^2=0.22527645 ||ch(M_D)-P||/k^2=0.40329587 ||circ(M_D)-circ(M_A)||/k^2=0.000815718 delta_t/Grad=132.708749614 gauge ~ 7.9e-17, 8.9e-17 ; ~ 1e-33
+t=1/4 kappa_t=0.01615632719 ||X||=0.02171774795 ||X_A-X||/k^2=0.22431759 ||ch(M_D)-P||/k^2=0.40309143 ||circ(M_D)-circ(M_A)||/k^2=0.000203748 delta_t/Grad=132.726480783 gauge ~ 1.1e-16, 1.3e-16 ; ~ 1e-35
+-- Aufruf 3 (K3, exakt) --
+Ortsgruppe Elemente = 12 ; zulaessige Zuordnungen = 12
+Z00 .. Z11 (alle zwoelf identisch): Hom(D->zirkulant, G_anti, G_sym) = {0, 1, 2}  Stroeme-Ziel (k475) = 1
+dim G_sym-Basis = 4 ; Summe Hom je Zuordnung: {3}
