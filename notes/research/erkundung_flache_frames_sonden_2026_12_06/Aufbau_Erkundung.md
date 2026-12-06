@@ -75,3 +75,16 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Einzige Vierteldrehung, die rein X ⊗ Y ist: L(e_8) = X ⊗ J mit J = [[0, −1], [1, 0]] (Vierteldrehung im 2×2). Alle anderen L(e_i): genau 2 Summanden.
     - Doppeldrehungen: rein X ⊗ Y genau die 14 Paare L(e_i)L(e_{i+8}) (beide Reihenfolgen); alle übrigen 196, darunter die 84 Assessor-Paare, genau 2 Summanden,
       nie mehr. Jede Doppeldrehung ist also 8×8 ⊗ 2×2 mit höchstens zwei Termen X₁⊗Y₁ + X₂⊗Y₂.
+20. Marc 18:40: den OP5-Test, der funktioniert hatte, mit dem Aufbau noch einmal laufen lassen. Gemeint (gewählt): der Drei-Moden-Lauf der Sonden-Koframe
+    (`analysis/OP5_Triadic_Sonde_Field_Equation.md`, 03.12.2026): i u̇ = [M + (ρ_vac/t + 1/(κ t³)) C] u, a³ = tr(u†Cu)/t; dort Ausschluss mit zwei Sonden,
+    lokales Beispiel mit H(½) = 2/3, ä/a = 4/9. Erkundung, nicht blind. Gerechnet (`k_op5_lauf_out.txt`, κ = 1, ρ_vac = 0):
+    - Wörterbuch: das dortige M = σ_y = i·J ist eine Vierteldrehung (Punkt 18), der Selektor C = diag(1, −1, 0)/4 ist eine ternäre Zeitmatrix (Punkt 15).
+    - Original reproduziert (1/12, 1/3, 1; 2/3, 4/9). Integration: J > 0 bis t ≈ 1,95, H > 0 nur bis t ≈ 0,89 (begrenzte Expansion, wie im OP5-Text).
+    - 7D mit dem Kreuzprodukt (Punkt 19): M = i(e₇ ×) hat Eigenwerte ±1 (je 3) und eine Nullmode e₇; jede Fano-Gerade durch e₇ trägt genau eine Kopie
+      des OP5-Laufs (gleiche Zahlen). Mit allen 7 Moden: Zufallssuche über alle 3⁷ ternären Zeitmatrizen, ~1 % der Anfangsdaten erfüllen J, H, ä/a > 0,
+      623 von 2187 Zeitmatrizen haben Treffer; τ = 0 nie; M = i(n ×) für beliebige Richtung n gleich (G₂-Bild).
+    - 16D (Sedenionen, τ = (+, −) je Cayley-Dickson-Paar, Kernpaar 0): M = i·L(e₈) (Bahnpartner), i·L(e₁) und i·L(Nullteiler (e₁+e₁₀)/√2, 4 Nullmoden)
+      geben je lokale Beispiele mit H > 0, ä > 0; Gram u†u bleibt erhalten (10⁻¹⁰); Expansion endet jeweils bei t ≈ 0,7–1,2.
+    - Kontrolle: zwei Moden ohne Nullmode ⇒ u unitär, J = tr C = 0, also X⁰ = 0 (Zwei-Sonden-Ausschluss bestätigt).
+    - Einordnung: der Lauf trägt im Aufbau unverändert, ist aber eine Einbettung, keine Herleitung. M, C, κ, ρ_vac und Anfangsdaten bleiben gesetzt; keine Zahl,
+      keine Einbettung in P_{C_7}; Register und Seed-Liste unverändert, OP5 offen.
