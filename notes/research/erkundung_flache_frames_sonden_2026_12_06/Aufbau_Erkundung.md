@@ -303,3 +303,7 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Übernimmt der Kern einen Anteil von der τ = −1-Sonde (auch mit Kern-Anteil in beiden Spalten), gibt es lokale Expansion nur mit gekoppeltem Kern (70 gegen 0), also ist die
       Energieverteilung vom Kern hier nötig. Aber selten (0,36 %) und J > 0 im Median nur bis t = 1,92 (Original 1,95).
     - Nachträglich: Übernimmt die Kern-Sonde e₈ (Zeit-Einheit) den Anteil statt e₀, bleibt J im Median bis t = 2,41 positiv (135 Treffer). Offene Frage für einen eigenen Test.
+44. Marc 23:10 (Karte „e₈ als Kern-Sonde testen (H514)“): Test H514, Ordner `kern_e8_h514/` (Vorab a6bb783, k745, Gegenprobe Wolfram). Urteil trägt teilweise:
+    - Mit neuen Ziehungen stabil: Übernimmt e₈ (Zeit-Einheit) den Anteil einer τ = −1-Sonde, bleibt J im Median bis t = 2,40 positiv (Original 1,95, e₀ 1,91); nur mit gekoppeltem Kern.
+    - Die Erklärung „e₈-Zeile koppelt im Muster von C (T_{8j} = τ_j)“ trägt nicht: mit getauschten Mustern läuft e₈ noch länger (3,81). Der Takt L(e₈) bildet die e₀-Läufe nicht
+      auf die e₈-Läufe ab (L₈ T L₈⁻¹ ≠ ±T). Warum e₈ günstiger ist, bleibt offen.

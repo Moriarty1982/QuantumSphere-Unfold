@@ -1,0 +1,20 @@
+H514 / k745. Kern-Sonden e0 = (0, 1) , e8 = (4, 1)
+Zeile e0 (ohne Kern): [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1] ; Zeile e8: [-1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1] ; τ: [-1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1] ; T[e0,e8] = -1
+T_S antisymmetrisch: True ; (T_S)² = −1: False ; max |(T_S)² + 1| = 0.1333
+t₀(Orig) = 1.9470
+M = (T), K = e0: Treffer 66/19600 = 0.0034; Median t₀ = 1.9068 (10/90 % 1.875/1.989, max 2.048)
+M = (T), K = e8: Treffer 122/19600 = 0.0062; Median t₀ = 2.4040 (10/90 % 2.348/2.491, max 2.552)
+M = (T0), K = e0: Treffer 0/19600 = 0.0000; Median t₀ = nan
+M = (T0), K = e8: Treffer 0/19600 = 0.0000; Median t₀ = nan
+M = (TS), K = e0: Treffer 165/19600 = 0.0084; Median t₀ = 2.0139 (10/90 % 1.928/2.190, max 2.313)
+M = (TS), K = e8: Treffer 52/19600 = 0.0027; Median t₀ = 3.8128 (10/90 % 3.642/3.929, max 3.965)
+K1: Anteil e8 0.0062 (≥ 0,005), Median t₀(e8) 2.4040 (≥ 2,2), Verhältnis zu e0 1.2607 (≥ 1,1) ⇒ erfüllt
+K2: (T0), e8: 0 Treffer gegen 0,1·122 ⇒ erfüllt
+K3: (T_S) Median t₀ e0 = 2.0139 (≥ 2,2), e8 = 3.8128 (< 2,0) ⇒ nicht erfüllt
+Urteil nach Vorab-Regel: K1 True, K2 True, K3 False ⇒ trägt teilweise
+
+Nebenbefunde:
+  (T), K = e0: Kern-Besetzung bei t = ½, 1, 2, 4 (Mittel erste 66 Treffer): [0.011, 0.072, 0.268, 0.055]
+  (T), K = e8: Kern-Besetzung bei t = ½, 1, 2, 4 (Mittel erste 100 Treffer): [0.019, 0.081, 0.25, 0.064]
+  L(e8) bildet e0 auf ±e8 ab: 1.0 ; L8 T L8⁻¹ = ±T: False False
+  erster e8-Treffer (Gegenprobe): Ziehung 30 = ('2', '1', '0.12745813274522302', '3.887759315530031') jets (0.00403945, 0.01195225, 0.01965341) t₀ 2.378512
