@@ -1,0 +1,247 @@
+======================================================================================================================
+H502 (k733)  Folgt die K-Paritaet der Kopplung aus der Feldregel J_B?  K0-K4 (Rechenteil, ohne Urteil)
+======================================================================================================================
+
+======================================================================================================================
+K0  Kontrolle: S, T, C und K-Paritaeten (H501); J_B u(theta,n) = u(-theta - pi/2, n) (H497)
+======================================================================================================================
+  ||do_exact - Delta o|| (Delta o = o(pi/6 - phi) - o(pi/6), o_k(d) = cos(d + 2 pi k/3)) = 0.0e+00;  u(Delta o) = [-0.000959  0.048459]
+  P0: ||(2/3) L_S(Delta o) - P0(km)|| = 2.20e-16   (P1 = kappa (cos a E1 + sin a E2) aus k732)
+  ||L_Z(e_k)|| (Soll 2): S: [2.0, 2.0], T: [2.0, 2.0], C: [2.0, 2.0]
+  K-Paritaet S: conj(L_S(u)) = -1 L_S(u); Reste (e1, e2): 0.0e+00, 0.0e+00   (H501: S ungerade, T und C gerade)
+  K-Paritaet T: conj(L_T(u)) = +1 L_T(u); Reste (e1, e2): 0.0e+00, 0.0e+00   (H501: S ungerade, T und C gerade)
+  K-Paritaet C: conj(L_C(u)) = +1 L_C(u); Reste (e1, e2): 0.0e+00, 0.0e+00   (H501: S ungerade, T und C gerade)
+  J_B u(theta, n = e3) - u(-theta - pi/2, n = e3): exakter Rest (sympy, max-Norm) = 0
+  J_B u(theta, n = e5) - u(-theta - pi/2, n = e5): exakter Rest (sympy, max-Norm) = 0
+  J_B u(theta, n = e1) - u(-theta - pi/2, n = e1): exakter Rest (sympy, max-Norm) = 0
+  J_B^2 u(theta, e3) - u(theta, e3): Rest 0
+
+======================================================================================================================
+K1  Induzierte Abbildung J_K von J_B (Feldphase theta -> -theta - pi/2) auf dem Kopien-Dublett
+======================================================================================================================
+  Lesart des Bestands (k731/k732): Kopien-Amplituden o_k(d) = cos(d + 2 pi k/3), k = 0,1,2 (Summe 0, Dublett).  d ist ENTWEDER die Feldphase theta selbst
+  ('theta direkt', Versatz Delta o = o(pi/6 - phi) - o(pi/6)) ODER die Brannen-Phase delta = theta/2 (H247/H455: delta = theta/2; Massen r_k = 1 + w cos(delta + 2 pi k/3)).
+  Ausserdem zeigt die Feldrechnung k728: Feld der Kopie k = u(theta_k, n_k), theta_k = 2 pi k/3 - delta (Orientierung -; H429: k -> -k ist nur Schreibweise), Ströme Y_c = u(2 pi c/3 + 2 delta, .).
+  J_B wirkt auf jedes Feld einzeln: u(theta_k, n_k) -> u(-theta_k - pi/2, n_k), n_k bleibt.  Zwei Arten, das auf die Amplituden o_k = cos(Phase der Kopie k) zu uebertragen:
+    'f' (feldweise, Index k bleibt):   o'_k = cos(-theta_k + a),  theta_k = d + 2 pi k/3   (a = -pi/2 fuer theta direkt, -pi/4 fuer delta = theta/2 mit Halbwinkel)
+    's' (Parameter-Einsetzung):        o'_k = o_k(-d + a) = cos(-d + a + 2 pi k/3)         (wortlich 'ersetze theta -> -theta - pi/2' in der Formel o_k(theta))
+  Unterschied: 'f' kehrt die Orientierung der Phasenfolge um (k bleibt, die Folge geht 'rueckwaerts'), das sieht cos allein nicht; 's' fuehrt dieselbe Umkehr als k -> -k aus.
+
+  Var   Lesart                                                         | wohldefiniert (Rest o'(d) - J o(d), exakt) | J_K in ON-Koordinaten u (exakt)           | det | Eigenwerte | Ordnung | = S3-Element / Drehung?
+      V1s: Spiegelung, 2*Achsenwinkel = +150.00 Grad (S3-Spiegelungen: 60, 180, -60 Grad)
+  V1s   theta direkt, Einsetzung                                       | 0                                         | [[-sqrt(3)/2, 1/2], [1/2, sqrt(3)/2]]          | -1 | [-1, 1] | 2 | []
+      V1f: Drehung um -90.00 Grad
+  V1f   theta direkt, feldweise                                        | 0                                         | [[0, 1], [-1, 0]]                              | 1 | [-I, I] | 4 | []
+      V2s: Spiegelung, 2*Achsenwinkel = +105.00 Grad (S3-Spiegelungen: 60, 180, -60 Grad)
+  V2s   Brannen delta=theta/2, Einsetzung (delta -> -delta - pi/4)     | 0                                         | [[-sqrt(6)/4 + sqrt(2)/4, sqrt(2)/4 + sqrt(6)/4], [sqrt(2)/4 + sqrt(6)/4, -sqrt(2)/4 + sqrt(6)/4]] | -1 | [-1, 1] | 2 | []
+      V2f: Drehung um -45.00 Grad
+  V2f   Brannen delta=theta/2, feldweise (+45 Grad)                    | 0                                         | [[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]] | 1 | [sqrt(2)*(1 - I)/2, sqrt(2)*(1 + I)/2] | 8 | []
+      V4s: Spiegelung, 2*Achsenwinkel = +60.00 Grad (S3-Spiegelungen: 60, 180, -60 Grad)
+  V4s   reines theta -> -theta (C, H455), Einsetzung                   | 0                                         | [[1/2, sqrt(3)/2], [sqrt(3)/2, -1/2]]          | -1 | [-1, 1] | 2 | ['+R']
+      V4f: Drehung um +0.00 Grad
+  V4f   reines theta -> -theta, feldweise                              | 0                                         | [[1, 0], [0, 1]]                               | 1 | [1] | 1 | ['+1']
+  Lesart der Tabelle: 'wohldefiniert' = 0 heisst: es gibt EINE feste lineare Abbildung J_K des Dubletts (Ebene Sigma o = 0) mit o'(d) = J_K o(d) fuer alle d (exakt, sympy trigsimp).
+  Die Ebene wird von o(d) fuer alle d aufgespannt (Rang 2), also ist J_K durch die Wirkung auf die Kurve d -> o(d) eindeutig; es gibt keinen affinen Anteil (Rest 0).
+  V1s: affiner Fit u'(d) = J u(d) + b ueber 40 Zufallsphasen: max Rest 1.7e-14, |b| = 2.6e-15, ||J_fit - J_exakt|| = 8.9e-15
+  V1f: affiner Fit u'(d) = J u(d) + b ueber 40 Zufallsphasen: max Rest 1.3e-14, |b| = 2.2e-15, ||J_fit - J_exakt|| = 6.8e-15
+  V2s: affiner Fit u'(d) = J u(d) + b ueber 40 Zufallsphasen: max Rest 1.4e-14, |b| = 2.2e-15, ||J_fit - J_exakt|| = 7.5e-15
+  V2f: affiner Fit u'(d) = J u(d) + b ueber 40 Zufallsphasen: max Rest 1.7e-14, |b| = 2.6e-15, ||J_fit - J_exakt|| = 9.3e-15
+  V4s: affiner Fit u'(d) = J u(d) + b ueber 40 Zufallsphasen: max Rest 1.7e-14, |b| = 2.7e-15, ||J_fit - J_exakt|| = 9.1e-15
+  V4f: affiner Fit u'(d) = J u(d) + b ueber 40 Zufallsphasen: max Rest 1.3e-14, |b| = 2.3e-15, ||J_fit - J_exakt|| = 6.8e-15
+
+  (c) Wirkung auf den Register-Versatz Delta o(phi) = o(pi/6 - phi) - o(pi/6)  (Dublett-Vektor u = Dd^T Delta o, exakt in phi):
+  J* (Delta u(-phi) = J* Delta u(phi), aus phi = 0.0395773407, 0.3 bestimmt) = [[1.0, -0.0], [0.0, -1.0]]; Probe bei phi = -0.71: Rest 4.1e-14; det -1.000000
+      J* ist eine Spiegelung: 2*Achsenwinkel = +0.0000 Grad; Vergleich mit -R_j (R_j = S3-Spiegelungen): -R: Abstand 1.5e+00, -RS: Abstand 1.5e+00, -RS^2: Abstand 9.2e-14  -> Delta o(-phi) = -R_j Delta o(phi) exakt fuer alle phi (Reflexion der Kurve o(d) an der Achse d = pi/6 ist -R_j wegen o_k(d + pi) = -o_k(d))
+      Abstand J* gegen jedes J_K aus K1: V1s: 1.866, V1f: 1.000, V2s: 1.259, V2f: 1.707, V4s: 0.866, V4f: 2.000;  gegen +1: 2.000, gegen -1: 2.000
+  ||Delta u(phi)|| bei phi = 0.0395773407: 4.846898e-02;  Delta u(phi) + Delta u(-phi) (zweite Ordnung): 1.918e-03
+  J_K    | Vergleich ||J_K D(phi) - X|| bei phi_Register [Steigung log-log ueber phi = 1e-1..1e-4; 'Steigung 1' = Rest ~ phi (fuehrende Ordnung ungleich), 2 = Rest ~ phi^2]
+  V1s    | +D(phi): 2.694e-02 [+1.02]; -D(phi): 9.312e-02 [+1.00]; R D(phi): 6.855e-02 [+1.00]; -R D(phi): 6.855e-02 [+1.00]; D(-phi): 9.363e-02 [+1.00]; -D(-phi): 2.509e-02 [+1.00]
+  V1f    | +D(phi): 6.855e-02 [+1.00]; -D(phi): 6.855e-02 [+1.00]; R D(phi): 2.694e-02 [+1.02]; -R D(phi): 9.312e-02 [+1.00]; D(-phi): 6.989e-02 [+1.01]; -D(-phi): 6.718e-02 [+0.99]
+  V2s    | +D(phi): 6.052e-02 [+1.01]; -D(phi): 7.572e-02 [+0.99]; R D(phi): 3.710e-02 [+1.00]; -R D(phi): 8.956e-02 [+1.00]; D(-phi): 7.691e-02 [+1.00]; -D(-phi): 5.901e-02 [+1.00]
+  V2f    | +D(phi): 3.710e-02 [+1.00]; -D(phi): 8.956e-02 [+1.00]; R D(phi): 6.052e-02 [+1.01]; -R D(phi): 7.572e-02 [+0.99]; D(-phi): 9.028e-02 [+1.00]; -D(-phi): 3.532e-02 [+0.98]
+  V4s    | +D(phi): 8.489e-02 [+1.00]; -D(phi): 4.680e-02 [+0.99]; R D(phi): 0.000e+00 [-0.00]; -R D(phi): 9.694e-02 [+1.00]; D(-phi): 4.847e-02 [+1.00]; -D(-phi): 8.395e-02 [+1.00]
+  V4f    | +D(phi): 0.000e+00 [-0.00]; -D(phi): 9.694e-02 [+1.00]; R D(phi): 8.489e-02 [+1.00]; -R D(phi): 4.680e-02 [+0.99]; D(-phi): 9.692e-02 [+1.00]; -D(-phi): 1.918e-03 [+2.00]
+  +1     | +D(phi): 0.000e+00 [-0.00]; -D(phi): 9.694e-02 [+1.00]; R D(phi): 8.489e-02 [+1.00]; -R D(phi): 4.680e-02 [+0.99]; D(-phi): 9.692e-02 [+1.00]; -D(-phi): 1.918e-03 [+2.00]
+  -1     | +D(phi): 9.694e-02 [+1.00]; -D(phi): 0.000e+00 [-0.00]; R D(phi): 4.680e-02 [+0.99]; -R D(phi): 8.489e-02 [+1.00]; D(-phi): 1.918e-03 [+2.00]; -D(-phi): 9.692e-02 [+1.00]
+  R      | +D(phi): 8.489e-02 [+1.00]; -D(phi): 4.680e-02 [+0.99]; R D(phi): 0.000e+00 [-0.00]; -R D(phi): 9.694e-02 [+1.00]; D(-phi): 4.847e-02 [+1.00]; -D(-phi): 8.395e-02 [+1.00]
+  Rot90  | +D(phi): 6.855e-02 [+1.00]; -D(phi): 6.855e-02 [+1.00]; R D(phi): 9.312e-02 [+1.00]; -R D(phi): 2.694e-02 [+1.02]; D(-phi): 6.718e-02 [+0.99]; -D(-phi): 6.989e-02 [+1.01]
+  Hinweis: J_K D(phi) = o(F(pi/6 - phi)) - o(F(pi/6)): das Bild ist wieder eine DIFFERENZ zweier Punkte der Kurve, aber um den Basispunkt F(pi/6) statt pi/6.
+
+======================================================================================================================
+K2  Verträglichkeit: Raum der Kopplungen L = alpha S + beta T + gamma C mit A(L(u)) = L(J_K u) fuer alle u im Dublett (exakt, sympy; Gegenprobe SVD)
+======================================================================================================================
+  J* = -RS2 (exakt, S3-Spiegelung mit Vorzeichen)
+  (alpha, beta, gamma) zu den normierten Linien S, T, C (||L(e_k)|| = 2, Vorzeichen wie k732); Dimension exakt (sympy, Linien EXc) | numerisch (SVD, Lücke).
+  A-Wirkungen: 'K' = reine Konjugation; '(g,K)' mit g in der Orts-S3 als UNSIGNIERTE Permutationsmatrix; 'Z[i]' = signierte Ortsgruppen-Elemente aus k732 (G_s, darunter die Z01-Spiegel).
+  Z01 aus k732: Ks (Spiegel) = True, gs = [[1, 0, 0], [0, 0, -1], [0, -1, 0]]
+
+  --- A aus unsignierte Permutationen
+  A                                |   V1s |   V1f |   V2s |   V2f |   V4s |   V4f |    +1 |    -1 |     R | Rot+90 | Rot-90 |     S |    RS |    J*   (Dimension exakt/numerisch)
+  K                                |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   2/2 |   2/2 |   1/1 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  ((12),K)                         |   0/0 |   0/0 |   0/0 |   0/0 |   1/1 |   0/0 |   0/0 |   0/0 |   1/1 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  ((01),K)                         |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  ((012),K)                        |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   1/1 |   0/0 |   0/0
+  ((021),K)                        |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  ((02),K)                         |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   3/3 |   0/0
+
+  --- A aus Ortsgruppe k732 (signiert)
+  A                                |   V1s |   V1f |   V2s |   V2f |   V4s |   V4f |    +1 |    -1 |     R | Rot+90 | Rot-90 |     S |    RS |    J*   (Dimension exakt/numerisch)
+  Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   2/2 |   2/2 |   1/1 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  Z[3][[1, 0, 0], [0, 0, -1], [0, -1, 0]]K |   0/0 |   0/0 |   0/0 |   0/0 |   3/3 |   0/0 |   0/0 |   0/0 |   3/3 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  Z[5][[0, 1, 0], [1, 0, 0], [0, 0, -1]]K |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   2/2 |   0/0 |   0/0
+  Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0
+  Z[11][[0, 0, 1], [0, 1, 0], [1, 0, 0]]K |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   0/0 |   3/3 |   0/0
+
+  Kontrolle Orientierung (k728: theta_k = 2 pi k/3 - delta statt + ): Umnummerierung k -> -k ersetzt J_K durch R J_K R (J^-1 bei Drehungen).  Dimensionen fuer J' = R J R, A = alle Wirkungen:
+      A = K, J_K = R V1s R: Dimension 0 (gegen 0 fuer V1s)
+      A = K, J_K = R V1f R: Dimension 0 (gegen 0 fuer V1f)
+      A = K, J_K = R V2s R: Dimension 0 (gegen 0 fuer V2s)
+      A = K, J_K = R V2f R: Dimension 0 (gegen 0 fuer V2f)
+      A = K, J_K = R V4s R: Dimension 0 (gegen 0 fuer V4s)
+      A = K, J_K = R V4f R: Dimension 2 (gegen 2 fuer V4f)
+      Anzahl (A, J_K)-Paare mit anderer Dimension nach Umnummerierung (von 72): 0  (alle 12 Wirkungen A: Dimensionen unveraendert)
+
+  Basen (normierte Linien S,T,C; (alpha,beta,gamma)) fuer ALLE Faelle mit Dimension >= 1 (numerischer Nullraum):
+    A = K                                        J_K = V4f   : dim 2, Basis (+0.0000, +0.0000, +1.0000); (+0.0000, +1.0000, +0.0000)
+    A = K                                        J_K = +1    : dim 2, Basis (+0.0000, +0.0000, +1.0000); (+0.0000, +1.0000, +0.0000)
+    A = K                                        J_K = -1    : dim 1, Basis (+1.0000, -0.0000, -0.0000)
+    A = ((12),K)                                 J_K = V4s   : dim 1, Basis (+0.0000, +0.8165, +0.5774)
+    A = ((12),K)                                 J_K = R     : dim 1, Basis (+0.0000, +0.8165, +0.5774)
+    A = ((012),K)                                J_K = S     : dim 1, Basis (+0.0000, +0.8165, +0.5774)
+    A = ((02),K)                                 J_K = RS    : dim 3, Basis (+0.0000, +0.0000, +1.0000); (+1.0000, +0.0000, +0.0000); (+0.0000, +1.0000, +0.0000)
+    A = Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K   J_K = V4f   : dim 2, Basis (+0.0000, +0.0000, +1.0000); (+0.0000, +1.0000, +0.0000)
+    A = Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K   J_K = +1    : dim 2, Basis (+0.0000, +0.0000, +1.0000); (+0.0000, +1.0000, +0.0000)
+    A = Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K   J_K = -1    : dim 1, Basis (+1.0000, -0.0000, -0.0000)
+    A = Z[3][[1, 0, 0], [0, 0, -1], [0, -1, 0]]K J_K = V4s   : dim 3, Basis (+0.0000, +1.0000, +0.0000); (+1.0000, +0.0000, +0.0000); (+0.0000, +0.0000, +1.0000)
+    A = Z[3][[1, 0, 0], [0, 0, -1], [0, -1, 0]]K J_K = R     : dim 3, Basis (+0.0000, +1.0000, +0.0000); (+1.0000, +0.0000, +0.0000); (+0.0000, +0.0000, +1.0000)
+    A = Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K  J_K = S     : dim 2, Basis (+0.0000, +1.0000, +0.0000); (+0.0000, +0.0000, +1.0000)
+    A = Z[11][[0, 0, 1], [0, 1, 0], [1, 0, 0]]K  J_K = RS    : dim 3, Basis (+0.0000, +0.0000, +1.0000); (+1.0000, +0.0000, +0.0000); (+0.0000, +1.0000, +0.0000)
+    A = Z01-Spiegel(gs,K)                        J_K = V4s   : dim 3, Basis (+0.0000, +1.0000, +0.0000); (+1.0000, +0.0000, +0.0000); (+0.0000, +0.0000, +1.0000)
+    A = Z01-Spiegel(gs,K)                        J_K = R     : dim 3, Basis (+0.0000, +1.0000, +0.0000); (+1.0000, +0.0000, +0.0000); (+0.0000, +0.0000, +1.0000)
+  Kontrolle H501: J_K = +1 mit A = K: dim 2 (T, C); J_K = -1 mit A = K: dim 1 (S); J_K = R mit A = K: 0; J_K = R mit Z01-Spiegel: 3.
+  Kontrolle: A = K: J = +1 -> 2, J = -1 -> 1, J = R -> 0; Z01-Spiegel mit J = R: 3
+
+======================================================================================================================
+K3  Nur der Versatz: A(L_Z(Delta o(phi))) = L_Z(Delta o(-phi)); und volles M(phi)
+======================================================================================================================
+  (i) Rest r(A, Z, phi) = ||A(L_Z(Delta o(phi))) - L_Z(Delta o(-phi))||  (wortlich, Vorzeichen +; A = nur K, mit Ortsoperation, mit und ohne K; 'exakt' = Rest < 1e-12 bei allen phi = 1e-1..1e-4 und phi_Register)
+      ||L_Z(Delta o(phi_Reg))|| = S: 9.6938e-02, T: 9.6938e-02, C: 9.6938e-02
+      Z  A                                            | Rest(phi_Reg) | relativ    | Ordnung
+      S  A = 1: 1 (keine Wirkung)                     | 1.9384e-01  | 2.000e+00 | Steigung +1.000
+      S  A = K (reine Konjugation): K                 | 3.8363e-03  | 3.957e-02 | Steigung +2.000
+      S  bestes linear (ohne K): Z[4][[0, 1, 0], [1, 0, 0], [0, 0, -1]] | 1.3786e-15  | 1.422e-14 | exakt (alle phi)
+      S  bestes antilinear (mit K): K                 | 3.8363e-03  | 3.957e-02 | Steigung +2.000
+      S  alle A (der 24) mit exaktem Rest 0 fuer alle phi: ['Z[4][[0, 1, 0], [1, 0, 0], [0, 0, -1]]']
+      T  A = 1: 1 (keine Wirkung)                     | 1.9384e-01  | 2.000e+00 | Steigung +1.000
+      T  A = K (reine Konjugation): K                 | 1.9384e-01  | 2.000e+00 | Steigung +1.000
+      T  bestes linear (ohne K): Z[6][[0, 0, -1], [1, 0, 0], [0, 1, 0]] | 9.3597e-02  | 9.655e-01 | Steigung +0.988
+      T  bestes antilinear (mit K): Z[7]K[[0, 0, -1], [1, 0, 0], [0, 1, 0]] | 9.3597e-02  | 9.655e-01 | Steigung +0.988
+      T  alle A (der 24) mit exaktem Rest 0 fuer alle phi: []
+      C  A = 1: 1 (keine Wirkung)                     | 1.9384e-01  | 2.000e+00 | Steigung +1.000
+      C  A = K (reine Konjugation): K                 | 1.9384e-01  | 2.000e+00 | Steigung +1.000
+      C  bestes linear (ohne K): Z[6][[0, 0, -1], [1, 0, 0], [0, 1, 0]] | 9.3597e-02  | 9.655e-01 | Steigung +0.988
+      C  bestes antilinear (mit K): Z[7]K[[0, 0, -1], [1, 0, 0], [0, 1, 0]] | 9.3597e-02  | 9.655e-01 | Steigung +0.988
+      C  alle A (der 24) mit exaktem Rest 0 fuer alle phi: []
+  (ii) Hintergrund: Delta o(-phi) = J* Delta o(phi) mit J* = -R_j (exakt, K1(c)).  Z01-Aequivarianz: (g_j, K)(L_Z(u)) = L_Z(R_j u) fuer alle Z, also (g_j, ohne K)(L_Z(u)) = e_Z L_Z(R_j u) mit e_Z = K-Paritaet von Z (S: -1, T, C: +1).
+      Die Gleichung A(L(Delta o(phi))) = L(Delta o(-phi)) = -L_Z(R_j Delta o(phi)) ist daher mit A = (g_j, ohne K) genau fuer e_Z = -1, also nur fuer S, exakt erfuellt; mit A = (g_j, K) nie (waere +L(R_j u)).
+      Probe: e_Z (aus K0) = {'S': -1, 'T': 1, 'C': 1}; R_j hier = RS^2 (J* = -RS2), zugehoeriges g aus der Tabelle: bestes lineares A fuer S oben.
+      Fuer reines K (ohne Ortsoperation) bleibt der Rest in erster Ordnung (T, C) bzw. in zweiter Ordnung (S) stehen (Zahlen oben).
+
+  (iii) volles M(phi) = C(rho=1, delta(phi)) + (2/3) L_Z(Delta o(phi)),  delta(phi) = 2 pi/3 + pi/12 - phi
+      Probe: Mmirror(S, phi) - [C(1, -delta) + (2/3) L_S(R Delta o)]: 2.9e-16  (gespiegelte Phase gibt R Delta o am Versatz)
+      Z = S: A(M(phi)) gegen M(-phi)            bei phi_Reg (||M|| = 2.4503): A = 1: 1.884e-01; A = K: 2.449e+00; bestes antilinear: ((02),K) 1.515e-01; bestes linear: Z[6][[0, 0, -1], [1, 0, 0], [0, 1, 0]] 1.506e-01
+      Z = S: A(M(phi)) gegen M_gespiegelt(phi)  bei phi_Reg (||M|| = 2.4503): A = 1: 2.547e+00; A = K: 6.240e-02; bestes antilinear: K 6.240e-02; bestes linear: Z[4][[0, 1, 0], [1, 0, 0], [0, 0, -1]] 6.463e-02
+      Z = T: A(M(phi)) gegen M(-phi)            bei phi_Reg (||M|| = 2.4503): A = 1: 1.884e-01; A = K: 2.453e+00; bestes antilinear: ((02),K) 1.515e-01; bestes linear: Z[6][[0, 0, -1], [1, 0, 0], [0, 1, 0]] 1.506e-01
+      Z = T: A(M(phi)) gegen M_gespiegelt(phi)  bei phi_Reg (||M|| = 2.4503): A = 1: 2.547e+00; A = K: 1.132e-01; bestes antilinear: Z[9]K[[0, -1, 0], [0, 0, -1], [1, 0, 0]] 2.558e-03; bestes linear: Z[2][[1, 0, 0], [0, 0, -1], [0, -1, 0]] 3.040e-16
+      Z = C: A(M(phi)) gegen M(-phi)            bei phi_Reg (||M|| = 2.4503): A = 1: 1.884e-01; A = K: 2.453e+00; bestes antilinear: ((02),K) 1.515e-01; bestes linear: Z[6][[0, 0, -1], [1, 0, 0], [0, 1, 0]] 1.506e-01
+      Z = C: A(M(phi)) gegen M_gespiegelt(phi)  bei phi_Reg (||M|| = 2.4503): A = 1: 2.547e+00; A = K: 1.132e-01; bestes antilinear: Z[9]K[[0, -1, 0], [0, 0, -1], [1, 0, 0]] 2.558e-03; bestes linear: Z[2][[1, 0, 0], [0, 0, -1], [0, -1, 0]] 2.937e-16
+      Zerlegung des Rests in Zirkulant-Teil und Versatz-Teil (A = K bzw. bestes antilinear):
+        Z = S, A = K: Zirkulant-Rest ||A(C(1,delta)) - C(1,-delta)|| = 0.00e+00; Versatz-Rest ||(2/3)(A(L(Delta o)) - L(R Delta o))|| = 6.240e-02
+        Z = S, A = bestes antilinear K: Zirkulant-Rest ||A(C(1,delta)) - C(1,-delta)|| = 0.00e+00; Versatz-Rest ||(2/3)(A(L(Delta o)) - L(R Delta o))|| = 6.240e-02
+        Z = T, A = K: Zirkulant-Rest ||A(C(1,delta)) - C(1,-delta)|| = 0.00e+00; Versatz-Rest ||(2/3)(A(L(Delta o)) - L(R Delta o))|| = 1.132e-01
+        Z = T, A = bestes antilinear Z[9]K[[0, -1, 0], [0, 0, -1], [1, 0, 0]]: Zirkulant-Rest ||A(C(1,delta)) - C(1,-delta)|| = 0.00e+00; Versatz-Rest ||(2/3)(A(L(Delta o)) - L(R Delta o))|| = 2.558e-03
+        Z = C, A = K: Zirkulant-Rest ||A(C(1,delta)) - C(1,-delta)|| = 0.00e+00; Versatz-Rest ||(2/3)(A(L(Delta o)) - L(R Delta o))|| = 1.132e-01
+        Z = C, A = bestes antilinear Z[9]K[[0, -1, 0], [0, 0, -1], [1, 0, 0]]: Zirkulant-Rest ||A(C(1,delta)) - C(1,-delta)|| = 0.00e+00; Versatz-Rest ||(2/3)(A(L(Delta o)) - L(R Delta o))|| = 2.558e-03
+
+  (iv) P(-phi) gegen -(Spiegelung der Lage a an -30 Grad) von P(phi);  P(phi) = kappa(phi) (cos a E1 + sin a E2), kappa = (2/3) 6 sqrt(2/3) sin(phi/2), a = -30 Grad - phi/2
+      ||P(-phi) - [-Mirror(P(phi))]|| bei phi_Reg = 0.00e+00;  kappa(-phi) = -6.462531e-02 = -kappa(phi) = -6.462531e-02;  a(-phi) = -28.866193 Grad, Spiegelbild von a(phi) = -28.866193 Grad
+      Vergleich P(phi) = (2/3) L_S(Delta o(phi)): ||P(phi) - (2/3)L_S|| = 2.2e-16;  P(-phi) gegen (2/3) L_S(Delta o(-phi)): 7.35e-16  (S allein trifft die Lage nur bei phi_Reg; Differenz = Abweichung von Lage/Staerke bei -phi)
+      Welche Ortsoperation (Wirkung A auf M) bildet die (E1,E2)-Ebene auf sich ab, und was ist ihre 2x2-Matrix?  Spiegelung an -30 Grad: (c1,c2) -> (cos(-60) c1 + sin(-60) c2, sin(-60) c1 - cos(-60) c2):
+      A                                  | Matrix auf (E1,E2) | Leck aus der Ebene | = +Mirror? (Rest) | = -Mirror? (Rest)
+      1 (keine Wirkung)                  | [[1.0, 0.0], [0.0, 1.0]] | 0.0e+00 | 1.5e+00 | 1.5e+00
+      K                                  | [[-1.0, 0.0], [0.0, -1.0]] | 0.0e+00 | 1.5e+00 | 1.5e+00
+      ((12))                             | [[-0.5, 0.2887], [0.2887, -0.8333]] | 8.2e-01 | 1.2e+00 | 1.3e+00
+      ((01))                             | [[-0.5, -0.2887], [-0.2887, -0.8333]] | 8.2e-01 | 1.0e+00 | 1.3e+00
+      ((012))                            | [[-0.5, -0.2887], [0.2887, 0.8333]] | 8.2e-01 | 1.3e+00 | 1.2e+00
+      ((021))                            | [[-0.5, 0.2887], [-0.2887, 0.8333]] | 8.2e-01 | 1.3e+00 | 1.2e+00
+      ((02))                             | [[1.0, 0.0], [0.0, -1.0]] | 0.0e+00 | 8.7e-01 | 1.5e+00
+      ((12),K)                           | [[0.5, -0.2887], [-0.2887, 0.8333]] | 8.2e-01 | 1.3e+00 | 1.2e+00
+      ((01),K)                           | [[0.5, 0.2887], [0.2887, 0.8333]] | 8.2e-01 | 1.3e+00 | 1.0e+00
+      ((012),K)                          | [[0.5, 0.2887], [-0.2887, -0.8333]] | 8.2e-01 | 1.2e+00 | 1.3e+00
+      ((021),K)                          | [[0.5, -0.2887], [0.2887, -0.8333]] | 8.2e-01 | 1.2e+00 | 1.3e+00
+      ((02),K)                           | [[-1.0, 0.0], [0.0, 1.0]] | 0.0e+00 | 1.5e+00 | 8.7e-01
+      Z[0][[1, 0, 0], [0, 1, 0], [0, 0, 1]] | [[1.0, 0.0], [0.0, 1.0]] | 0.0e+00 | 1.5e+00 | 1.5e+00
+      Z[1]K[[1, 0, 0], [0, 1, 0], [0, 0, 1]] | [[-1.0, 0.0], [0.0, -1.0]] | 0.0e+00 | 1.5e+00 | 1.5e+00
+      Z[2][[1, 0, 0], [0, 0, -1], [0, -1, 0]] | [[-0.5, -0.866], [-0.866, 0.5]] | 7.9e-17 | 1.0e+00 | 1.7e+00
+      Z[3]K[[1, 0, 0], [0, 0, -1], [0, -1, 0]] | [[0.5, 0.866], [0.866, -0.5]] | 7.9e-17 | 1.7e+00 | 1.0e+00
+      Z[4][[0, 1, 0], [1, 0, 0], [0, 0, -1]] | [[-0.5, 0.866], [0.866, 0.5]] | 7.9e-17 | 1.7e+00 | 3.3e-16
+      Z[5]K[[0, 1, 0], [1, 0, 0], [0, 0, -1]] | [[0.5, -0.866], [-0.866, -0.5]] | 7.9e-17 | 3.3e-16 | 1.7e+00
+      Z[6][[0, 0, -1], [1, 0, 0], [0, 1, 0]] | [[-0.5, 0.866], [-0.866, -0.5]] | 7.9e-17 | 1.7e+00 | 1.7e+00
+      Z[7]K[[0, 0, -1], [1, 0, 0], [0, 1, 0]] | [[0.5, -0.866], [0.866, 0.5]] | 7.9e-17 | 1.7e+00 | 1.7e+00
+      Z[8][[0, -1, 0], [0, 0, -1], [1, 0, 0]] | [[-0.5, -0.866], [0.866, -0.5]] | 7.9e-17 | 1.7e+00 | 1.7e+00
+      Z[9]K[[0, -1, 0], [0, 0, -1], [1, 0, 0]] | [[0.5, 0.866], [-0.866, 0.5]] | 7.9e-17 | 1.7e+00 | 1.7e+00
+      Z[10][[0, 0, 1], [0, 1, 0], [1, 0, 0]] | [[1.0, 0.0], [0.0, -1.0]] | 0.0e+00 | 8.7e-01 | 1.5e+00
+      Z[11]K[[0, 0, 1], [0, 1, 0], [1, 0, 0]] | [[-1.0, 0.0], [0.0, 1.0]] | 0.0e+00 | 1.5e+00 | 8.7e-01
+
+======================================================================================================================
+K4  Welche Phasenabbildung bewirkt jede Wirkung A auf dem Zirkulanten C(rho, delta)?  Vergleich mit J_B auf der Feldphase
+======================================================================================================================
+  delta' = s*delta + c (mod 360 Grad), fuer 4 Testphasen bestimmt; 'Leck' = Abstand des Bildes von der Zirkulantenfamilie C(rho, .)
+  A                                    | s | c (Grad) | Leck
+  K                                    | -1 |    0.0000 | 3.8e-16
+  ((12),K)                             | +1 |  180.0000 | 2.0e+00
+  ((01),K)                             | +1 |  180.0000 | 2.0e+00
+  ((012),K)                            | -1 |  180.0000 | 2.0e+00
+  ((021),K)                            | -1 |  180.0000 | 2.0e+00
+  ((02),K)                             | +1 |    0.0000 | 3.8e-16
+  Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K | -1 |    0.0000 | 3.8e-16
+  Z[3][[1, 0, 0], [0, 0, -1], [0, -1, 0]]K | +1 |    0.0000 | 3.8e-16
+  Z[5][[0, 1, 0], [1, 0, 0], [0, 0, -1]]K | +1 |    0.0000 | 3.8e-16
+  Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K | -1 |    0.0000 | 3.8e-16
+  Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K | -1 |    0.0000 | 3.8e-16
+  Z[11][[0, 0, 1], [0, 1, 0], [1, 0, 0]]K | +1 |    0.0000 | 3.8e-16
+  (1)                                  | +1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+  ((12))                               | -1 |  180.0000 | 2.0e+00   (linear, nur zum Vergleich)
+  ((01))                               | -1 |  180.0000 | 2.0e+00   (linear, nur zum Vergleich)
+  ((012))                              | +1 |  180.0000 | 2.0e+00   (linear, nur zum Vergleich)
+  ((021))                              | +1 |  180.0000 | 2.0e+00   (linear, nur zum Vergleich)
+  ((02))                               | -1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+  Z[0][[1, 0, 0], [0, 1, 0], [0, 0, 1]] | +1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+  Z[2][[1, 0, 0], [0, 0, -1], [0, -1, 0]] | -1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+  Z[4][[0, 1, 0], [1, 0, 0], [0, 0, -1]] | -1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+  Z[6][[0, 0, -1], [1, 0, 0], [0, 1, 0]] | +1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+  Z[8][[0, -1, 0], [0, 0, -1], [1, 0, 0]] | +1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+  Z[10][[0, 0, 1], [0, 1, 0], [1, 0, 0]] | -1 |    0.0000 | 3.8e-16   (linear, nur zum Vergleich)
+
+  Zielabbildungen aus J_B auf der Feldphase (J_B u(theta,n) = u(-theta - pi/2, n)):
+    (T-) theta -> -theta - pi/2   : s = -1, c = -90 Grad (270) falls delta = theta ist
+    (D-) Brannen delta = theta/2  : delta -> -delta - pi/4: s = -1, c = -45 Grad (315)
+    (C0) reine Zeitumkehr C       : theta -> -theta: s = -1, c = 0   (H455)
+  Antilineare A mit s = -1 (Umkehr der Phase):
+     K: c = 0.00 Grad, ((012),K): c = 180.00 Grad, ((021),K): c = 180.00 Grad, Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K: c = 0.00 Grad, Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K: c = 0.00 Grad, Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K: c = 0.00 Grad
+  Antilineare A mit s = +1 (Phase fest): ((12),K): c = 180.00, ((01),K): c = 180.00, ((02),K): c = 0.00, Z[3][[1, 0, 0], [0, 0, -1], [0, -1, 0]]K: c = 0.00, Z[5][[0, 1, 0], [1, 0, 0], [0, 0, -1]]K: c = 0.00, Z[11][[0, 0, 1], [0, 1, 0], [1, 0, 0]]K: c = 0.00
+  Ziel T- (theta direkt)             : kleinste Abweichung der Verschiebung unter den A mit s = -1: 90.0000 Grad  (A = K; Anzahl A mit Abweichung < 1e-9: 0)
+  Ziel D- (Brannen delta = theta/2)  : kleinste Abweichung der Verschiebung unter den A mit s = -1: 45.0000 Grad  (A = K; Anzahl A mit Abweichung < 1e-9: 0)
+  Ziel C0 (reines theta -> -theta)   : kleinste Abweichung der Verschiebung unter den A mit s = -1: 0.0000 Grad  (A = K; Anzahl A mit Abweichung < 1e-9: 4)
+  Hinweis: Verschiebungen um Vielfache von 2 pi/3 (Z3-Klassen von delta) sind NICHT gleichwertig (H429/H430: D-Konjugation erhaelt C, nicht P); die Tabelle zeigt, welche Verschiebungen die A selbst bewirken.
+  Passende Paare (A, J_K): A mit s = -1 und c = 0 (theta -> -theta, ohne Verschiebung) gegen J_K aus K1 (V4s: R, V4f: +1), und die K2-Dimensionen oben.
+  A mit (s = -1, c = 0): ['K', 'Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K', 'Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K', 'Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K']
+     J_K = V4s: Dimensionen fuer K: 0, Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K: 0, Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K: 0, Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K: 0
+     J_K = V4f: Dimensionen fuer K: 2, Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K: 2, Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K: 0, Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K: 0
+     J_K = V1s: Dimensionen fuer K: 0, Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K: 0, Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K: 0, Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K: 0
+     J_K = V1f: Dimensionen fuer K: 0, Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K: 0, Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K: 0, Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K: 0
+     J_K = V2s: Dimensionen fuer K: 0, Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K: 0, Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K: 0, Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K: 0
+     J_K = V2f: Dimensionen fuer K: 0, Z[1][[1, 0, 0], [0, 1, 0], [0, 0, 1]]K: 0, Z[7][[0, 0, -1], [1, 0, 0], [0, 1, 0]]K: 0, Z[9][[0, -1, 0], [0, 0, -1], [1, 0, 0]]K: 0
+
+FERTIG
