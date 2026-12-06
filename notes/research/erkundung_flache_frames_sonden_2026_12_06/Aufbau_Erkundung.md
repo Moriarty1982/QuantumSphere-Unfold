@@ -153,3 +153,13 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       jede Bahn hat die volle Größe 168. Frei sind also noch 32 = 2⁵ Wahlen (5 Bit), unter anderem welches Mitglied eines Bahnpaars die Sedenion-Hälfte (+8) trägt.
     - Mit der Regel ist die Kummer-Struktur zu jeder Zuordnung eindeutig (E-Hälfte); die Zuordnung Sonden ↔ Knoten selbst ist nicht eindeutig.
       Register, Seed-Liste unverändert.
+28. Marc 19:21 (Karte „Zeitmatrix als Kriterium“): ternäre Zeitmatrix = Vorzeichentafel der Sedenionen (e_p e_q = ±e_{p⊕q}), gelesen in Umlaufrichtung;
+    Kriterium: nach lokalem Rahmenwechsel (Vorzeichen je Sonde, Punkt 14/15) positive Zeit auf allen Oktant-Paaren und Bahnpaaren (`k_kummer_zeit_out.txt`):
+    - Oktant-Paare allein oder Bahnpaare allein: immer erfüllbar (alle 5376 Zuordnungen, alle 32 Klassen). Beide zusammen bilden vier Kreise der Länge 4
+      (Oktant-Paar, Bahnpaar, Oktant-Paar, Bahnpaar).
+    - Ergebnis: in jeder der 5376 Zuordnungen ist das Umlauf-Vorzeichen (+1, −1, −1, −1): der Kreis durch den Kern {e₀, e₈} ist positiv, die drei anderen negativ.
+      Das Kriterium wählt also keine Klasse aus, es ist nie ganz erfüllbar.
+    - Grund (Tafel allein, unabhängig von der Zuordnung): jeder Umlauf p → q → q⊕8 → p⊕8 → p ist −1, außer er enthält das Kern-Paar (dann +1); 168 bzw. 56 von 224.
+    - Lesart (ungeprüft): mit der Sedenion-Tafel als Zeitmatrix lässt sich die Zeitumkehr nur auf dem Kern-Kreis durch Rahmenwechsel aufheben; auf den drei
+      anderen Kreisen bleibt eine ungerade Zahl von −1, also nach Punkt 14 eine nicht aufhebbare Zeitumkehr, es sei denn, eine Drehung (nicht nur Vorzeichen) hilft.
+      Die 5 Bit aus Punkt 27 bleiben offen. Register, Seed-Liste unverändert.
