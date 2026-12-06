@@ -112,3 +112,16 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Beobachtung (nachträglich): nach dem Ende des Zweigs (J = 0 bei t ≈ 1,95) wird J später wieder positiv (Fenster t ≈ 3,5–5,1 und 6,6–8);
       die OP5-Gleichung gilt nur auf Intervallen mit J > 0, ein Übergang über J = 0 ist im Bestand nicht beschrieben.
     - Einordnung: der Lauf trägt im vollen System, aber wie im OP5-Original ohne dauerhafte Expansion. Register, Seed-Liste unverändert; OP5 offen.
+24. Marc 18:55/18:57: Form mit 16 Löchern → Kummer-Fläche (T⁴/±1, 16 Knoten, Konfiguration 16₆); so konstruieren, dass 6 Punkte mit den 6 Seeds korrespondieren.
+    Gerechnet (`k_kummer_out.txt`, Grafik `kummer_16_6.png`):
+    - Aus sechs Weierstraß-Punkten einer Kurve vom Geschlecht 2 entstehen die 16 Knoten (leere Menge + 15 Paare {i, j}) und 16 Tropen mit je 6 Knoten;
+      jeder Knoten auf 6 Tropen, zwei Tropen teilen 2 Knoten (16₆ bestätigt).
+    - Die 16 Sedenion-Einheiten (= 16 Sonden über 8 ⊗ 2) multiplizieren über den Index als a ⊕ b, also wie die 16 Knoten (F₂⁴). Kern e₀ ↔ Knoten 0,
+      Bahnpartner (k, k+8) ↔ Translation um den Knoten 8. Das passt strukturell.
+    - Aber: auf den 16 Indizes gibt es 28 gleichwertige Kummer-Strukturen (symplektische Formen). Nullteiler (21 Assessor-Ebenen), Fano-Geraden und
+      Kern-Paar wählen keine davon aus (jede Form: 9 von 21 Assessor-Ebenen isotrop, 3 von 7 Fano-Geraden; reine lineare Algebra).
+    - **Angepasst:** die 6 Seed-Zahlen als Weierstraß-Punkte y² = Π(x − Z_i): Z2 = Z4 = ⅔ fallen zusammen, Doppelwurzel, die Fläche entartet
+      (keine 16 getrennten Knoten). Zudem hängt die Fläche nur an 3 Kreuzverhältnissen, und die Einheiten von m_τ und Δm²₃₁ verschieben sie.
+      Als reine Beschriftung der 6 Knoten einer Trope ist die Zuordnung möglich, aber ohne Inhalt (jede Trope gleichwertig).
+    - Einordnung: 16 Knoten ↔ 16 Sonden strukturell passend, Zuordnung offen bis auf eine Wahl aus 28; Seeds als Punkte so nicht tragfähig.
+      Register, Seed-Liste unverändert.
