@@ -91,3 +91,14 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
 21. Marc 18:46: Liste möglicher Kopplungen, danach Werte einsetzen und Matrix reduzieren (ausdrücklich Fitting). Katalog in `Kopplungen_Liste.md`
     (`k_kopplungen_out.txt`): geometrisch 136 / 36 (Z4) / 22 (D4) / 13 (D8) / 5 (gekreuzte Grenzen) freie Stärken, algebraisch B1–B5
     (15 Vierteldrehungen, 210 Doppeldrehungen, 84 Nullteiler mit je 4 Nullmoden, 7D-Kreuzprodukt mit 7 Parametern, 32 Produkte 8 ⊗ 2). Noch nichts angepasst.
+22. Marc 18:48 (Karte „Nullteiler + Kreuzprodukt“): Werte eingesetzt, Matrix reduziert. **Angepasst (Fitting)**: Verhältnis r und Zeitmuster τ gewählt, nicht hergeleitet.
+    Ansatz M = i[√2·L(z) + r·K(n)], z = (e_i ± e_j)/√2, K(n) = 7D-Kreuzprodukt auf e₁..e₇, C = diag(τ)/4 (`k_fit_nullteiler_out.txt`):
+    - Mit n = e_i (ausgerichtet) zerfällt die 16×16-Matrix in der Sondenbasis exakt in vier 4×4-Blöcke; n ≠ e_i gibt nur zwei 8er-Blöcke.
+    - Nullmoden von M treten nur bei r = 0 (4 Stück, Kern des Nullteilers) und r = 2 (β/α = √2, 2 Stück) auf (Raster 0..4).
+    - Bestes Ergebnis r = 0 (nur Nullteiler): zwei Blöcke mit Spektrum ±1 geben mit τ = (+1, −1, −1, +1) je zwei OP5-Paare (λ = 1), die zwei Blöcke mit
+      Spektrum ±√2, 0, 0 liefern mit τ = 0 vier entkoppelte Nullmoden. Ergebnis: 16 = vier exakte Kopien des OP5-Drei-Moden-Laufs (+ Rest), mit genau den
+      OP5-Zahlen (J = 1/12, H = 2/3, ä/a = 4/9). Gilt für alle 84 Nullteiler gleich.
+    - Mit Kreuzprodukt r = 2: zwei Kopien (6 Paare, 2 Nullmoden); jedes andere r zerstört die Nullmoden (0 Kopien). Das Kreuzprodukt hilft hier nicht.
+    - λ = √2-Paare: mit den OP5-Startwerten bremsend (ä/a = −2,97), nicht als Kopie gezählt.
+    - Lesart (ungeprüft): der Kern des Nullteilers liefert die dritte, entkoppelte Mode, die der OP5-Lauf von Hand um eine Null erweitern musste.
+      Register, Seed-Liste unverändert; OP5 offen.
