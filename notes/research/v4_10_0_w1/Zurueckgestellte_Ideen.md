@@ -62,6 +62,8 @@ Ideen des Autors oder aus Sitzungen, die nicht jetzt verfolgt werden, aber wiede
 
 - **6.11., H95 widerlegt (`Ergebnis_H95_Zweiggas_FRW.md`):** Auch das dynamische, frei strömende Zweig-Gas (T-Zweig mit negativer Energie) erreicht nicht zugleich dunkle Materie zur Rekombination und w ≈ −0,7 heute (144 000 Gitterpunkte, 0 Treffer). **Stand: I3 in beiden geprüften Formen gescheitert.**
 
+- **6.12.2026, H516 widerlegt (`notes/research/erkundung_flache_frames_sonden_2026_12_06/i3_staub_spannung_h516/`):** Im OP5-Drei-Moden-Lauf im Sonden-Raum ohne Vakuumterm beginnt die Ablesung a³ = J/t mit Spannung (im Original exakt w = −1, meist stärker als Λ) und läuft zu steifer Materie; nie erst Staub, dann Spannung. **Stand: I3 in drei geprüften Formen gescheitert.**
+
 ## I4: Expansion treibt Tachyon-Moden über die Schwelle – Kondensation als Quelle von Masse (und Vakuumenergie)?
 - **Herkunft:** Autorfrage, 5. November 2026: „Müsste sich die Expansion bei Tachyonen anders auswirken? Wäre das für die nicht eher eine Kompression?“
 - **Befund (Standardkinematik):** Die Expansion senkt jeden physikalischen Impuls, k ∝ 1/a. Materie (ω² = k² + m²) wird dabei langsamer, ihre Energie fällt auf m. Tachyonen (ω² = k² − m²) werden schneller, ihre Energie fällt gegen 0. Bei k = m erreichen sie die Schwelle (unendlich schnell, nur Druck, Bezugszustand von T). Im Materie-Frame ist das eine gespiegelte Bewegung. Im Tachyon-Frame ist es dieselbe Bewegung zum eigenen Bezugszustand (η → η + iπ/2 vertauscht cosh und sinh). Eine Kompression des Raums folgt nicht.
