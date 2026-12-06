@@ -1,0 +1,190 @@
+======================================================================================================================
+H497 (k728)  Gilt Z2 (J_B-Tausch, H386) fuer die volle Matrix M = C + P?  K0-K4 (Rechenteil, ohne Urteil)
+======================================================================================================================
+Eingaben aus k525: phi = 0.0395773407, lam = 0.6666666666666666, a0 = 30.0 Grad, kappa = 0.064625308748, a = -a0 - phi/2 = -31.13380729 Grad
+
+======================================================================================================================
+K0  Kontrolle: J_B auf dem Kern, 8 gegen 8, J_B G J_B^-1 = -G, Spuren aus H496 K1 (Reste exakt, sympy)
+======================================================================================================================
+  L8^2 + 1 = 0 auf S: Rest 0; [L8,R8] = 0: Rest 0; G L8 = L8 G: Rest 0
+  J_B = L8.C: J_B^2 = 1: Rest 0; J_B symmetrisch: Rest 0; Kernblock = [[0, 1], [1, 0]]
+  Charakteristisches Polynom von J_B: (lambda - 1)**8*(lambda + 1)**8  -> 8 Eigenwerte +1, 8 Eigenwerte -1: True
+  Spur J_B: Kern 0, Richtungen 0, ganz S 0  (Kern 1 gegen 1, Richtungen 7 gegen 7)
+  Kern invariant unter J_B: Leck 0
+  J_B G J_B^-1 + G: Rest 0   (= -G auf ganz S);  J_B G J_B^-1 - G: Rest 4*sqrt(2) (zur Gegenprobe ungleich 0)
+  {J_B, L8} = 0 (antilinear bzgl. i := L8): Rest 0;  L8 auf Kern = [[0, -1], [1, 0]], auf Richtungen: L8 = 2G? Rest 0
+  J_B u(theta, n) = u(-theta - pi/2, n) (n = e3): Rest 0;  exp(beta L8) u(theta,n) = u(theta - beta, n) (Richtungen), auf Kern Drehung +beta
+  E1 = (-j01 + j12)/2, E2 = (j01 + j12)/(2 sqrt3) - j02/sqrt3 gleich den Matrizen aus k525 (numerisch): 1.1e-16, 1.1e-16
+  Spur(C)    = 3
+  Spur(P)    = 0
+  Spur(C P)  = 0
+  Spur(P^2)  = kappa**2*s**2
+  Spur(M^2)  = kappa**2*s**2 + 3*rho**2 + 3
+  Spur(E1^2) = 1, Spur(E2^2) = 1, Spur(E1 E2) = 0
+  (Spur(P) = 0, Spur(CP) = 0, Spur(M^2) = 3 + 3 rho^2 + kappa^2 mit s^2 = 1: wie H496 K1)
+
+======================================================================================================================
+K1  Ort und J_B-Paritaet der Felder U_k und der Stroeme Y_ab; Lage (N) und (G); delta = pi/12 (exakt) und delta = pi/12 - phi (40 Stellen)
+======================================================================================================================
+  (N) e1,e2,e4, delta = pi/12 (exakt):
+    U_0     : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.750000000000, -1: 0.250000000000, <v,J_B v>/|v|^2 = 0.500000000000
+    U_1     : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.750000000000, -1: 0.250000000000, <v,J_B v>/|v|^2 = 0.500000000000
+    U_2     : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0, -1: 1.00000000000, <v,J_B v>/|v|^2 = -1.00000000000
+    Y_01    : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.500000000000, -1: 0.500000000000, <v,J_B v>/|v|^2 = 0
+    Y_12    : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.0669872981078, -1: 0.933012701892, <v,J_B v>/|v|^2 = -0.866025403784
+    Y_02    : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.933012701892, -1: 0.0669872981078, <v,J_B v>/|v|^2 = 0.866025403784
+    Rest Y_ab - u(2 pi c/3 + 2 delta, n_a n_b): 3.23E-173
+    max Kernanteil der Y_ab: 0;   Kernanteil des symmetrischen Produkts (1/2){U_a,U_b} (Komp. e0, e8): [0, 0, 0], [0, 0, 0]
+    Rest J_B Y_ab - u(-theta_c - pi/2, m_c): 3.23E-173;  theta_c = 2 pi c/3 + 2 delta; Fixstrahl von J_B: theta = -pi/4 (mod pi)
+  (N) e1,e2,e4, delta = pi/12 - phi (40 Stellen):
+    U_0     : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.714978023654, -1: 0.285021976346, <v,J_B v>/|v|^2 = 0.429956047309
+    U_1     : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.783456428112, -1: 0.216543571888, <v,J_B v>/|v|^2 = 0.566912856224
+    U_2     : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.00156554823363, -1: 0.998434451766, <v,J_B v>/|v|^2 = -0.996868903533
+    Y_01    : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.421175531723, -1: 0.578824468277, <v,J_B v>/|v|^2 = -0.157648936553
+    Y_12    : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.111814260101, -1: 0.888185739899, <v,J_B v>/|v|^2 = -0.776371479798
+    Y_02    : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.967010208175, -1: 0.0329897918245, <v,J_B v>/|v|^2 = 0.934020416351
+    Rest Y_ab - u(2 pi c/3 + 2 delta, n_a n_b): 4.59e-41
+    max Kernanteil der Y_ab: 0.0;   Kernanteil des symmetrischen Produkts (1/2){U_a,U_b} (Komp. e0, e8): ['0.0', '0.0', '0.0'], ['0.0', '0.0', '0.0']
+    Rest J_B Y_ab - u(-theta_c - pi/2, m_c): 5.74e-41;  theta_c = 2 pi c/3 + 2 delta; Fixstrahl von J_B: theta = -pi/4 (mod pi)
+  (G) e1,e2,s e1e2, delta = pi/12 (exakt):
+    U_0     : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.750000000000, -1: 0.250000000000, <v,J_B v>/|v|^2 = 0.500000000000
+    U_1     : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.750000000000, -1: 0.250000000000, <v,J_B v>/|v|^2 = 0.500000000000
+    U_2     : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0, -1: 1.00000000000, <v,J_B v>/|v|^2 = -1.00000000000
+    Y_01    : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.500000000000, -1: 0.500000000000, <v,J_B v>/|v|^2 = 0
+    Y_12    : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.0669872981078, -1: 0.933012701892, <v,J_B v>/|v|^2 = -0.866025403784
+    Y_02    : |v|^2 = 1.00000000000, Kernanteil |v_Kern|^2 = 0, J_B-Anteil +1: 0.933012701892, -1: 0.0669872981078, <v,J_B v>/|v|^2 = 0.866025403784
+    Rest Y_ab - u(2 pi c/3 + 2 delta, n_a n_b): 3.23E-173
+    max Kernanteil der Y_ab: 0;   Kernanteil des symmetrischen Produkts (1/2){U_a,U_b} (Komp. e0, e8): [0, 0, 0], [0, 0, 0]
+    Rest J_B Y_ab - u(-theta_c - pi/2, m_c): 3.23E-173;  theta_c = 2 pi c/3 + 2 delta; Fixstrahl von J_B: theta = -pi/4 (mod pi)
+  (G) e1,e2,s e1e2, delta = pi/12 - phi (40 Stellen):
+    U_0     : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.714978023654, -1: 0.285021976346, <v,J_B v>/|v|^2 = 0.429956047309
+    U_1     : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.783456428112, -1: 0.216543571888, <v,J_B v>/|v|^2 = 0.566912856224
+    U_2     : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.00156554823363, -1: 0.998434451766, <v,J_B v>/|v|^2 = -0.996868903533
+    Y_01    : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.421175531723, -1: 0.578824468277, <v,J_B v>/|v|^2 = -0.157648936553
+    Y_12    : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.111814260101, -1: 0.888185739899, <v,J_B v>/|v|^2 = -0.776371479798
+    Y_02    : |v|^2 = 1.0, Kernanteil |v_Kern|^2 = 0.0, J_B-Anteil +1: 0.967010208175, -1: 0.0329897918245, <v,J_B v>/|v|^2 = 0.934020416351
+    Rest Y_ab - u(2 pi c/3 + 2 delta, n_a n_b): 4.59e-41
+    max Kernanteil der Y_ab: 0.0;   Kernanteil des symmetrischen Produkts (1/2){U_a,U_b} (Komp. e0, e8): ['0.0', '0.0', '0.0'], ['0.0', '0.0', '0.0']
+    Rest J_B Y_ab - u(-theta_c - pi/2, m_c): 5.74e-41;  theta_c = 2 pi c/3 + 2 delta; Fixstrahl von J_B: theta = -pi/4 (mod pi)
+  Phasen theta_c der Y_ab (Grad) und Abstand zum J_B-Fixstrahl (-45 Grad mod 180): sin^2(theta_c + 45 Grad) = Anteil in J_B = -1
+    delta = pi/12: theta_c = [30.0, 150.0, 270.0] Grad; sin^2(theta_c + 45 Grad) = [0.933012702, 0.066987298, 0.5];  cos(2 theta_c) = [0.5, 0.5, -1.0]
+    delta = pi/12 - phi: theta_c = [25.464771, 145.464771, 265.464771] Grad; sin^2(theta_c + 45 Grad) = [0.88818574, 0.032989792, 0.578824468];  cos(2 theta_c) = [0.630275595, 0.357219627, -0.987495222]
+  Erwartung (nicht blind, Vermutung von Fable): (a) Stroeme ganz in den Richtungen.  Befund: siehe 'max Kernanteil der Y_ab' (exakt 0 fuer orthonormale n_k).
+
+======================================================================================================================
+K2  Fixbedingung J_B Psi = Psi (strikt und bis auf Phase exp(beta L8)) als Bedingung an (rho, kappa), je Woerterbuch
+======================================================================================================================
+  Was der Bestand angibt (Fundstellen: k728_fundstellen.md):
+   (W-K)  Kern <-> (Spur, spurfreie Norm) der sqrt(m)-Eigenwerte, tan(kappa_Kern) = b/a  (H471, H379, H380; dort nur fuer die ungestoerte Form, rho = 1);
+          fuer C(rho,delta) im Frobenius-Mass:  a_K = Spur/sqrt3 = sqrt3,  b_K = sqrt(Spur(C^2) - 3) = sqrt3 rho  =>  tan(kappa_Kern) = rho.
+   (W-S)  Stroeme j_ab <-> sigma * Y_ab = sigma * 1/2 [U_a, U_b]  (H264, H293, H295; Lie-Homomorphismus j -> sigma Y/lambda mit lambda = 2 bei delta = pi/12); P liegt in span{j_ab}.
+   (W-C)  Massen-Operator C aus tau (H300 T2) -- ohne P.
+   KEIN Woerterbuch des Bestands bildet M = C + P als Zustand Psi auf S ab.  Getrennt gerechnet werden vier Kandidaten:
+   D1: Kern = (Spur, spurfreie Norm) von ganz M (W-K auf die Eigenwerte von M angewandt; P hat kein eigenes Bild)
+   D2: Kern = (Spur, Norm) von C allein (tan = rho) plus Richtungsanteil W = sigma*nu*kappa*sum_ab p_ab(a) Y_ab (W-S auf P; nu = Normierung = Wahl)
+   D3: wie D2, aber Richtungsanteil mit phasenfreien Richtungen m_c (Y ohne die Phase theta_c; Phase = Wahl)
+   D4: Operator-Lesart: J_B wirkt auf M selbst (antilinear: M -> komplex konjugiertes M)
+  p(a) = Koeffizienten von P/(s kappa) in (j01, j12, j02): a_Baum = -30 Grad: [-0.57735027, 0.28867513, 0.28867513];  a_Soll = -31.133807 Grad: [-0.57723723, 0.27872493, 0.2985123];  |p|^2 = 0.500000000000 (=1/2), Summe p = 5.55e-17
+  P als Hermitesche Matrix: s*kappa*sum p_ab j_ab; Spur(P^2) = kappa^2 (j_ab: Spur j^2 = 2, orthogonal)  =>  Frobenius-Norm von P = kappa.
+  Normierung: |sum_ab p_ab Y_ab| = |p| = 0.707107; Frobenius-Norm von P = kappa = sqrt2 |p| kappa.  Variante nu: W = sigma nu kappa sum p_ab Y_ab * sqrt2 (so dass |W| = nu kappa)
+
+  --- D4: Operator-Lesart. J_B antilinear mit J_B G J_B^-1 = -G, auf Richtungen u(theta) -> u(-theta - pi/2): auf Koeffizienten der Generationsraums z -> -i conj(z); auf Hermitesche M: M -> conj(M) = M^T
+   Eigenwerte M: [0.04035009 0.58021168 2.37943823]; Eigenwerte conj(M): [0.04035009 0.58021168 2.37943823]; max Differenz 0.0e+00  => das Spektrum (und K) ist J_B-invariant fuer jedes (rho, kappa): J_B als Operator-Symmetrie gibt KEINE Bedingung an (rho, kappa).
+   conj(C(rho,delta)) = C(rho,-delta): Rest 0.0e+00;  conj(P) = -P (E1, E2 rein imaginaer): Rest 0.0e+00  => M fest nur bei sin delta = 0 und P = 0; gemessenes delta_e = 132,64 Grad: nicht fest (CP-Verletzung).
+
+  --- D1: Kern = (a_K, b_K) = (sqrt3, sqrt(3 rho^2 + kappa^2)) aus den Eigenwerten von ganz M (Frobenius: a_K^2 + b_K^2 = Spur(M^2) - 0 ...)
+   Kern strikt fest (beta = 0):  a_K = b_K  <=>  3 = 3 rho^2 + kappa^2   (Form (i)); Kern mit freier Phase: stets fest (siehe unten)
+   rho = 1.0000000000: a_K = 1.73205081, b_K = 1.73325602, tan(kappa_Kern) = 1.0006958297, K_M = 0.6671307145;  Rest strikt |(1-J_B)Psi|^2 = 2.905e-06,  bis auf Phase = 0.000e+00
+   rho = 0.9993036858: a_K = 1.73205081, b_K = 1.73205081, tan(kappa_Kern) = 1.0000000000, K_M = 0.6666666667;  Rest strikt |(1-J_B)Psi|^2 = 0.000e+00,  bis auf Phase = 0.000e+00
+   rho = 0.9993004000: a_K = 1.73205081, b_K = 1.73204512, tan(kappa_Kern) = 0.9999967165, K_M = 0.6666644777;  Rest strikt |(1-J_B)Psi|^2 = 6.469e-11,  bis auf Phase = 0.000e+00
+   -> D1: strikte Fixbedingung = Form (i), 3 = 3 rho^2 + kappa^2.  Das ist dieselbe Bedingung wie K_M = 2/3 (H379/H380, W-K) und steckt schon in der Zuordnung 'Kern = (Spur, Norm der Eigenwerte von M)'.
+      Bis auf Phase ist die Kernbedingung leer (Cauchy-Schwarz, siehe Rest 'bis auf Phase' = 0 fuer jedes rho).
+
+  --- D2: Kern aus C allein, tan(kappa_Kern) = rho;  Richtungsanteil W = sigma*nu*kappa*sqrt2*sum_c p_ab Y_ab  (|W| = nu*kappa)
+   Psi = Kern(sqrt3, sqrt3 rho) + W.  Kern und Richtungen sind orthogonal und J_B-invariant getrennt, also addiert sich der Rest: Rest(Psi) = Rest(Kern; rho) + Rest(W).
+   (N) e1,e2,e4       delta = pi/12        a = -30 Grad       nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = -0.000000, Anteil J_B=-1: 0.500000; Rest strikt 8.3529e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (N) e1,e2,e4       delta = pi/12        a = -30 Grad       nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = -0.000000, Anteil J_B=-1: 0.500000; Rest strikt 1.0441e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+   (N) e1,e2,e4       delta = pi/12        a = -31.1338 Grad  nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = +0.019784, Anteil J_B=-1: 0.490108; Rest strikt 8.1876e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (N) e1,e2,e4       delta = pi/12        a = -31.1338 Grad  nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = +0.019784, Anteil J_B=-1: 0.490108; Rest strikt 1.0235e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -30 Grad       nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = -0.078824, Anteil J_B=-1: 0.539412; Rest strikt 9.0113e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -30 Grad       nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = -0.078824, Anteil J_B=-1: 0.539412; Rest strikt 1.1264e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -31.1338 Grad  nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = -0.059227, Anteil J_B=-1: 0.529613; Rest strikt 8.8476e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -31.1338 Grad  nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = -0.059227, Anteil J_B=-1: 0.529613; Rest strikt 1.1059e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+   (G) e1,e2,s e1e2   delta = pi/12        a = -30 Grad       nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = -0.000000, Anteil J_B=-1: 0.500000; Rest strikt 8.3529e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (G) e1,e2,s e1e2   delta = pi/12        a = -30 Grad       nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = -0.000000, Anteil J_B=-1: 0.500000; Rest strikt 1.0441e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+   (G) e1,e2,s e1e2   delta = pi/12        a = -31.1338 Grad  nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = +0.019784, Anteil J_B=-1: 0.490108; Rest strikt 8.1876e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (G) e1,e2,s e1e2   delta = pi/12        a = -31.1338 Grad  nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = +0.019784, Anteil J_B=-1: 0.490108; Rest strikt 1.0235e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -30 Grad       nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = -0.078824, Anteil J_B=-1: 0.539412; Rest strikt 9.0113e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -30 Grad       nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = -0.078824, Anteil J_B=-1: 0.539412; Rest strikt 1.1264e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -31.1338 Grad  nuF: |W|^2 = 4.176431e-03 (= nu^2 kappa^2: 4.176431e-03), <W,J_B W>/|W|^2 = -0.059227, Anteil J_B=-1: 0.529613; Rest strikt 8.8476e-03, Rest bis auf Phase (Richtungen allein) 4.1764e-03
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -31.1338 Grad  nuL: |W|^2 = 5.220538e-04 (= nu^2 kappa^2: 5.220538e-04), <W,J_B W>/|W|^2 = -0.059227, Anteil J_B=-1: 0.529613; Rest strikt 1.1059e-03, Rest bis auf Phase (Richtungen allein) 5.2205e-04
+
+   D2, gemeinsame Phase beta fuer Kern und Richtungen: Rest_min(rho) = 2|Psi|^2 - 2 sqrt(A^2 + B^2) (A, B Summen ueber Kern und W).
+   Nullstelle in rho? Fuer jede Lage/delta Minimum ueber rho in [0.2, 3] (Raster 2e-4, nu = 1, a_Soll); liegt das Minimum am Rasterrand (rho = 3), faellt der Rest dort nur monoton, es gibt keine Nullstelle:
+   (N) e1,e2,e4       delta = pi/12        (nu = 1, a_Soll): min_rho Rest(bis auf Phase) = 4.9152e-03 bei rho = 2.9998;  min_rho Rest(strikt) = 8.1876e-03 bei rho = 1.0000; Rest(W allein, strikt) = 8.1876e-03
+   (N) e1,e2,e4       delta = pi/12 - phi  (nu = 1, a_Soll): min_rho Rest(bis auf Phase) = 5.3321e-03 bei rho = 2.9998;  min_rho Rest(strikt) = 8.8476e-03 bei rho = 1.0000; Rest(W allein, strikt) = 8.8476e-03
+   (G) e1,e2,s e1e2   delta = pi/12        (nu = 1, a_Soll): min_rho Rest(bis auf Phase) = 4.9152e-03 bei rho = 2.9998;  min_rho Rest(strikt) = 8.1876e-03 bei rho = 1.0000; Rest(W allein, strikt) = 8.1876e-03
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  (nu = 1, a_Soll): min_rho Rest(bis auf Phase) = 5.3321e-03 bei rho = 2.9998;  min_rho Rest(strikt) = 8.8476e-03 bei rho = 1.0000; Rest(W allein, strikt) = 8.8476e-03
+   Kern strikt fest: a_K = b_K <=> rho = 1 (Form (ii)).  Der Richtungsanteil W ist unter J_B nicht fest (Rest > 0 in jeder Lage/delta/a/nu der Tabelle);
+   also: strikt Kern allein -> rho = 1; Kern und W zusammen -> keine Loesung mit kappa != 0 (Form (iii)) -- die Wahl, ob W mitfest sein muss, ist K4.
+   Analytisch: W = sum_c w_c u(theta_c, m_c) (m_c orthogonal).  Fest bis auf die Phase  <=>  theta_c = beta' (mod pi) fuer alle c mit w_c != 0.  theta_c = 2 pi c/3 + 2 delta unterscheiden sich um 120 Grad (mod 180 Grad: 60 Grad) =>
+   hoechstens ein w_c != 0; p(a) in der Ebene senkrecht zu (1,1,1) hat nie nur einen Eintrag != 0 (min. zwei).  Also fuer jedes a, delta, kappa != 0 nicht fest.
+   Kleinster |p_c| ueber a: min_a min_c |p_c| = 0 (je Nullstelle ein Eintrag), aber nie zwei Eintraege gleichzeitig 0: min_a (zweitkleinster |p_c|) = 0.288675
+
+  --- D3: Richtungsanteil ohne Stromphase (W = sigma nu kappa sqrt2 sum p_ab m_c, m_c = n_a n_b im ersten Halbraum, theta_c = 0): Paritaet haengt dann an der gewaehlten Phase
+   (N) e1,e2,e4      : <W,J_B W>/|W|^2 = +0.000000 (theta = 0: J_B u(0,m) = u(-pi/2,m), also 0 Anteil im festen Strahl bei strikt; Anteil J_B=-1: 0.5000); bis auf Phase fest: Rest 0.000e+00  (Phase beta = pi/4 macht alle Richtungen fest)
+   (G) e1,e2,s e1e2  : <W,J_B W>/|W|^2 = +0.000000 (theta = 0: J_B u(0,m) = u(-pi/2,m), also 0 Anteil im festen Strahl bei strikt; Anteil J_B=-1: 0.5000); bis auf Phase fest: Rest 0.000e+00  (Phase beta = pi/4 macht alle Richtungen fest)
+   D3: Mit gemeinsamer Phase fuer Kern und Richtungen: beta = pi/4 - kappa_Kern (Kern) und beta = +pi/4 (Richtungen theta = 0: theta - beta = -pi/4) => kappa_Kern = 0 (Kernwinkel 0 Grad, rho = 0, kein spurfreier Teil): unphysikalisch
+      rho = 0.0: Rest(bis auf Phase, Kern + W phasenfrei) = 0.0000e+00
+      rho = 0.5: Rest(bis auf Phase, Kern + W phasenfrei) = 3.3382e-03
+      rho = 0.9993: Rest(bis auf Phase, Kern + W phasenfrei) = 8.3441e-03
+      rho = 1.0: Rest(bis auf Phase, Kern + W phasenfrei) = 8.3500e-03
+      rho = 2.0: Rest(bis auf Phase, Kern + W phasenfrei) = 1.3364e-02
+
+======================================================================================================================
+K3  Quartik V = alpha|z|^4 + beta <z,Cz>^2 (beta > 0, H386 B2), fortgesetzt auf Psi mit festem P-Anteil
+======================================================================================================================
+  Fortsetzungen (der Bestand legt keine fest, Wahl):
+   V1: P nicht im Potential:  V(z) nur auf dem Kern (Kern aus C):  Minimum bei <z,Cz> = 0  <=>  tan(kappa_Kern) = rho = 1  (Form (ii), Abstand zu (i): rho = 1 gegen sqrt(1 - kappa^2/3))
+   V2: C = diag(1^8, -1^8) auf ganz S wirkt auch auf W:  V = alpha|Psi|^4 + beta <Psi,C Psi>^2 mit Psi = Kern(sqrt3, ks) + W;
+       <Psi,C Psi> = 3 - ks^2 + <W,C W>;  <W,C W> = nu^2 kappa^2 Q,  Q = sum_c 2 p_c^2 cos(2 theta_c);  Minimum im Winkel (bei festem |Psi| und festem Spur-Anteil sqrt3) bei <Psi,C Psi> = 0:  ks^2 = 3 + <W,C W>.
+       In D2 ist ks^2 = 3 rho^2:   3 rho^2 = 3 + nu^2 kappa^2 Q.   (i) braucht nu^2 Q = -1.
+   V3: Kern aus ganz M (D1): V = alpha|z|^4 + beta <z,Cz>^2 auf dem Kern allein: Minimum bei a_K = b_K <=> (i) (P steckt in b_K; Wahl aus D1).
+   alpha > 0 vorausgesetzt (V nach unten beschraenkt); Minimierung im Winkel bei festem |Psi|; Spuranteil a_K = sqrt3 (Spur M = 3) fest.
+   Q und rho_min fuer V2:
+   (N) e1,e2,e4       delta = pi/12        a = -30 Grad       nuF: Q = -0.500000000; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996519035;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.482e-04;  zu 1: -3.481e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.500000
+   (N) e1,e2,e4       delta = pi/12        a = -30 Grad       nuL: Q = -0.500000000; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999564946;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.528e-04;  zu 1: -4.351e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.062500
+   (N) e1,e2,e4       delta = pi/12        a = -31.1338 Grad  nuF: Q = -0.499608460; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996521762;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.485e-04;  zu 1: -3.478e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.499608
+   (N) e1,e2,e4       delta = pi/12        a = -31.1338 Grad  nuL: Q = -0.499608460; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999565286;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.528e-04;  zu 1: -4.347e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.062451
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -30 Grad       nuF: Q = -0.493747611; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996562572;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.526e-04;  zu 1: -3.437e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.493748
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -30 Grad       nuL: Q = -0.493747611; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999570386;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.534e-04;  zu 1: -4.296e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.061718
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -31.1338 Grad  nuF: Q = -0.496479815; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996543547;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.507e-04;  zu 1: -3.456e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.496480
+   (N) e1,e2,e4       delta = pi/12 - phi  a = -31.1338 Grad  nuL: Q = -0.496479815; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999568009;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.531e-04;  zu 1: -4.320e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.062060
+   (G) e1,e2,s e1e2   delta = pi/12        a = -30 Grad       nuF: Q = -0.500000000; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996519035;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.482e-04;  zu 1: -3.481e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.500000
+   (G) e1,e2,s e1e2   delta = pi/12        a = -30 Grad       nuL: Q = -0.500000000; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999564946;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.528e-04;  zu 1: -4.351e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.062500
+   (G) e1,e2,s e1e2   delta = pi/12        a = -31.1338 Grad  nuF: Q = -0.499608460; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996521762;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.485e-04;  zu 1: -3.478e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.499608
+   (G) e1,e2,s e1e2   delta = pi/12        a = -31.1338 Grad  nuL: Q = -0.499608460; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999565286;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.528e-04;  zu 1: -4.347e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.062451
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -30 Grad       nuF: Q = -0.493747611; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996562572;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.526e-04;  zu 1: -3.437e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.493748
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -30 Grad       nuL: Q = -0.493747611; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999570386;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.534e-04;  zu 1: -4.296e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.061718
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -31.1338 Grad  nuF: Q = -0.496479815; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9996543547;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +3.507e-04;  zu 1: -3.456e-04;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.496480
+   (G) e1,e2,s e1e2   delta = pi/12 - phi  a = -31.1338 Grad  nuL: Q = -0.496479815; rho_min = sqrt(1 + nu^2 kappa^2 Q/3) = 0.9999568009;  Abstand zu rho_(i) = sqrt(1 - kappa^2/3) = 0.9993036858: +6.531e-04;  zu 1: -4.320e-05;  (i) braucht nu^2 Q = -1: hier nu^2 Q = -0.062060
+   Schranke der Vorab-Notiz: Abstand zu (i) bzw. (ii) < 1e-9 ?
+   V1: rho_min = 1 exakt (Abstand zu (ii) 0; zu (i) = +6.963e-04);  V3: rho = sqrt(1 - kappa^2/3) per Konstruktion (D1) (Abstand zu (i) 0, zu (ii) -6.963e-04)
+   Kontrolle V2 (Lage (N) e1,e2,e4, delta = pi/12-phi, a_Soll, nu = 1, alpha = 1, beta = 0.7; fester Betrag |Kern|^2 = 6): Minimum im Kernwinkel bei tan = 0.999654474  (analytisch: tan^2 = (1 - c)/(1 + c), c = -<W,CW>/6 -> 0.999654474); <W,CW> = -2.0735e-03
+   Hinweis: bei festem |Psi| (Betrag Kern + W) verschiebt W den Kernwinkel; bei festem Spuranteil sqrt3 gilt die Formel 3 rho^2 = 3 + <W,CW> oben. Beide Fixierungen sind eine Wahl.
+
+======================================================================================================================
+K4  Liste der Wahlen (Woerterbuch, Normierung)
+======================================================================================================================
+  W1  Wie wird M = C + P als Zustand Psi auf S abgebildet?  Der Bestand gibt kein Woerterbuch fuer M; (W-K) nur fuer rho = 1, (W-C) ohne P, (W-S) nur Kommutator-Lesart der Stroeme.
+      D1 (Kern aus allen Eigenwerten von M): P hat kein Bild ausser ueber die Norm b_K; D2 (Kern aus C, P als Stroeme in den Richtungen): P hat ein Bild, aber nicht im Kern.
+  W2  Zuordnung der Staerke: Frobenius-Norm von P = kappa (nu = 1) gegen Lie-Homomorphismus j -> sigma Y/lambda mit lambda = 2 (nu = 1/(2 sqrt2) = 0.353553).  H261: 'Massen sehen den Ueberlapp, Stroeme den Anteil' (c = 2/3 o) ist selbst gesetzt, die Norm von W gegen die Spurnorm sqrt3 folgt nicht.
+  W3  Stromphase: Y_ab tragen theta_c = 2 pi c/3 + 2 delta (aus den Feldphasen); ob die Phase des Stromes die des Feldes am Baum oder bei delta = pi/12 - phi ist (Wahl: delta fuer Y; H293 T7: Rest sin 6 phi = 0.2352).
+  W4  Orientierung/Vorzeichen: sigma (N: +1, G: -1), Vorzeichen s von P, Lage (N) gegen (G) (SA-Setzung, H293).
+  W5  Phase der Fixbedingung: strikt (beta = 0) gegen bis auf Phase exp(beta L8) (H386 A2).  Bis auf Phase ist die Kern-Bedingung leer; strikt ist sie Z2 (a_K = b_K).  Die Setzung 'Kernzustand strikt J_B-fest' ist S1/T1 aus H386 (gesetzt).
+  W6  Welche Teile von Psi fest sein muessen: Kern allein (-> Form (ii)), Kern + W (-> (iii)), Kern aus ganz M (-> (i) per Konstruktion).
+  W7  Zuordnung Kernwinkel <-> Matrix: tan(kappa_Kern) = (spurfreie Norm)/(Spurnorm) = b/a (Frobenius); K = (1 + tan^2)/3.  Gilt fuer die Eigenwerte, nicht fuer C und P getrennt.
+  W8  Fortsetzung der Quartik (K3): C auf W (V2) oder nicht (V1/V3); Betrag fest oder Spuranteil fest; alpha > 0 (V nach unten beschraenkt) und beta > 0 (gesetzt, H386).
+  W9  Lage a und Zuordnung der Kanten j_ab <-> Y_ab (+,+,+) (H263/H264), B4 (a0 in {30, 150, 270} Grad, Seed-Liste).
+
+FERTIG

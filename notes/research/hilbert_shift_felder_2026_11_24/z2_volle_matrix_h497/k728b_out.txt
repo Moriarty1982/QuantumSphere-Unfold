@@ -1,0 +1,25 @@
+# k728b: Ausgabe des Wolfram-Evaluators (mcp Wolfram Language), Skript k728b_gegenprobe.wl als Ganzes in EINEM Aufruf ausgefuehrt.
+# VON HAND UEBERTRAGEN (Zeilenumbrueche/Exponentenformat vereinfacht: "0. 10^-30" = Null im 30-Stellen-Rechnen). Warnungen: Symbol::undefined2 (nicht lokalisierte Namen), General::messages.
+K0: L8^2+1 = 0: 0; JB^2=1: 0; Kernblock: {{0, 1}, {1, 0}}
+K0: Eigenwerte JB (+1 / -1): 8 / 8; Spur Kern, Richtungen: 0, 0
+K0: JB G JB^-1 + G: 0; JB G JB^-1 - G: 4 Sqrt[2]
+K0: {JB,L8}: 0
+K0: Spur C, P, CP, P^2, M^2: {3, 0, 0, kap^2, 3 + kap^2 + 3 rho^2}
+K1 (N), delta = Pi/12: {|v|^2, Anteil J_B=+1, Anteil J_B=-1, Kernanteil}
+  U_0: {1, 3/4, 1/4, 0}
+  U_1: {1, 3/4, 1/4, 0}
+  U_2: {1, 0, 1, 0}
+  Y_01: {1, 1/2, 1/2, 0}
+  Y_12: {1, (2 - Sqrt[3])/4, (2 + Sqrt[3])/4, 0}
+  Y_02: {1, (2 + Sqrt[3])/4, (2 - Sqrt[3])/4, 0}
+K1: J_B Y_ab - u(-theta_c - Pi/2, m_c): {0, 0, 0}
+K1: Y_ab - u(2 Pi c/3 + 2 delta, n_a n_b): {0, 0, 0}
+K2: kappa = 0.0646253087481689828307313823979, |p|^2 = 1/2, Summe p = 0
+K2 D2 (N) nu=1, delta=0.261799, a=-0.523599: |W|^2 = 0.004176430531, <W,JB W>/|W|^2 = 0. 10^-30, Rest strikt 2(|W|^2 - <W,JB W>) = 0.008352861062
+K2 D2 (N) nu=1, delta=0.261799, a=-0.543387: |W|^2 = 0.004176430531, <W,JB W>/|W|^2 = 0.01978350470, Rest strikt 2(|W|^2 - <W,JB W>) = 0.008187612195
+K2 D2 (N) nu=1, delta=0.222222, a=-0.523599: |W|^2 = 0.004176430531, <W,JB W>/|W|^2 = -0.07882446828, Rest strikt 2(|W|^2 - <W,JB W>) = 0.009011270893
+K2 D2 (N) nu=1, delta=0.222222, a=-0.543387: |W|^2 = 0.004176430531, <W,JB W>/|W|^2 = -0.05922662599, Rest strikt 2(|W|^2 - <W,JB W>) = 0.008847572840
+K2 D1: strikter Rest bei rho^2 = 1 - kappa^2/3: 0. 10^-64; bei rho = 1: 2.9050735 10^-6
+K2 Kern bis auf Phase: Sqrt[A^2+B^2] = kc^2 + ks^2
+K3: Q(delta=Pi/12, a=-Pi/6) = -1/2; Q(delta=Pi/12-phi, a=-30deg-phi/2) = -0.496479815072; rho_min (nu=1) = 0.999654354688
+FERTIG
