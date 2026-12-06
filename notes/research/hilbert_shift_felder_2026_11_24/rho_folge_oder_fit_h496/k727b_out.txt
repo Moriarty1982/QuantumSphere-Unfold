@@ -1,0 +1,52 @@
+k727b Wolfram-Gegenprobe zu k727 (H496). Ausgabe von Hand aus drei Aufrufen des Wolfram-Evaluators uebertragen
+(Exponentenformat 10^-n statt der zweizeiligen Darstellung; "0. 10^-59 I" = numerischer Imaginaerrest, hier weggelassen bzw. als Re[...] genommen).
+Aufruf 1 = K1 symbolisch, Seed, Kubik, K3-Muster (alle Ausgaben unten gueltig AUSSER den drei mit "Erstlauf fehlerhaft" markierten);
+Aufruf 2 = Seed-Fit und K0-Fit mit Method -> "Newton"; Aufruf 3 = m_tau-Variation.
+
+K1 symbolisch (rho,delta,kappa,a,s reell):
+hermitesch: True
+Spur C = 3; Spur P = 0
+Spur C^2 = 3 (1 + r^2)
+Spur C.P = 0
+Spur P^2 = k^2 s^2
+Spur E1^2, E2^2, E1.E2 = 1, 1, 0
+Spur M^2 = 3 + 3 r^2 + k^2 s^2
+det M = (4 - 6 r^2 + k^2 s^2 (-2 + Sqrt[2] r Cos[d]) + 2 Sqrt[2] r^3 Cos[3 d])/4
+Loesung rho^2 aus K_M = 2/3 (s^2=1): {{rr -> (3 - k^2)/3}}
+theta = 0.2222220470978679644688723; phi = 0.039577340701281472070
+Seed-Eigenwerte: {0.0403500901355574, 0.580211683646790, 2.37943822621765} Summe 3.00000000000000 Summe Quadrate 6.00000000000000
+m_tau Koide = 1776.96902708
+kappa = 0.064625308750261208242
+rho geschlossen = 0.9993036858181022794059
+cos(delta)-Wurzeln: {-0.677358420860503, -0.298004695180394, 0.975363116040896}
+delta (Grad) Klassen: {132.637564002999287, 107.337799835931556, 12.7446000984320399} ; theta+120 Grad = 132.732385413465238
+
+[Erstlauf fehlerhaft, Aufruf 1] Seed-Fit (Standardmethode von FindRoot): rho = 0.01789917934650260390316, delta = 14.7467973661756783 Grad
+   -> falsche Wurzel (Residuum nicht null; Eigenwerte 0.956, 0.988, 1.056); Rest rho_Fit - rho_geschl. = -0.98140; ebenso K0 rho = 0.0178993782704, delta = 14.7469612558, K_M - 2/3 = -0.332762.
+   Der Fehler lag am Solver (Sekantenverfahren, Sprungstelle der Sortierung), nicht an der Matrix: Eigenwerte und det M bei (rho_geschl., delta aus Kubik) stimmen (unten). Aufruf 2 mit Newton gibt die richtige Wurzel.
+
+Aufruf 2 (Newton):
+Seed-Fit: rho = 0.9993036858181022794059, delta = 132.637564002999287 Grad; Residuum {0. 10^-40, 0. 10^-39}
+Rest rho_Fit - rho_geschl. = 0. 10^-39
+Eigenwerte: {0.0403500901355574, 0.580211683646790, 2.37943822621765} Seed {0.0403500901355574, 0.580211683646790, 2.37943822621765}
+K0 Fit gemessene Massen: rho = 0.999300378632, delta = 132.637720107 Grad; Eigenwerte {0.04035044158, 0.5802167373, 2.379432821}
+K_M gemessen - 2/3 = -2.20325 10^-6
+det M seed fit = 0.0557064410646244284 ; Produkt Seed = 0.0557064410646244284   (-1/2 + Cos[3 th]/Sqrt[2] = 0.0557064410646244284, Aufruf 1)
+
+Aufruf 3:
+m_tau-Variation (dm, rho, delta Grad): {{-0.0900, 0.9992927516, 132.6380801}, {0, 0.9993003786, 132.6377201}, {0.0900, 0.9993080052, 132.6373601}}
+sigma(rho) = 7.627 10^-6; sigma(delta) Grad = 0.0003600
+
+K3, Muster der Eigenwert-Vorzeichen (Aufruf 1; Spur M = 3 => c = 3/Sum(eps s); rho^2 = (6 c^2 - 3 - kappa^2)/3; Kubik in cos(delta)):
+Muster {1, 1, 1}: c = 1.000000000 rho = 0.999303685818 delta (Grad) = {12.74460010, 107.3377998, 132.6375640, 227.3624360, 252.6622002, 347.2553999} rho(t=0) = 1.000000000
+   alle sechs delta: Eigenwerte {0.040350090, 0.58021168, 2.3794382}, Verhaeltnis-Rest 0. 10^-29
+Muster {-1, 1, 1}: c = 1.027643677 rho = 1.05390270368 delta (Grad) = {14.30519276, 105.7603488, 134.2171017, 225.7828983, 254.2396512, 345.6948072} rho(t=0) = 1.054562967
+   alle sechs delta: Eigenwerte {-0.041465515, 0.59625087, 2.4452146}, Verhaeltnis-Rest 0. 10^-29
+Muster {1, -1, 1}: c = 1.630810017 rho = 2.07790531084 delta (Grad) = {11.46934343, 108.5518942, 131.4424772, 228.5575228, 251.4481058, 348.5306566} rho(t=0) = 2.078240271
+   alle sechs delta: Eigenwerte {-0.94621503, 0.065803331, 3.8804117}, Verhaeltnis-Rest 0. 10^-29
+Muster {1, 1, -1}: c = -1.705634296 rho = 2.19476298516 delta (Grad) = {9.862711663, 110.1596105, 129.8354156, 230.1645844, 249.8403895, 350.1372883} rho(t=0) = 2.195080113
+   alle sechs delta: Eigenwerte {-0.98962895, -0.068822498, 4.0584514}, Verhaeltnis-Rest 0. 10^-28 bis 10^-29
+
+K5: N_C = 9(1-rho^2) bei rho = 0.9993003786: 0.0125888; N_M = N_C - 3 kappa0^2 = 0.0000594884
+
+Warnungen: Symbol::undefined2 (nur nicht lokalisierte Namen im Modul-freien Skript), General::messages in Aufruf 1/2/3 (Part::partw in einem frueheren Aufruf 2-Versuch mit Table ohne ?NumericQ-Schutz; behoben in Aufruf 3).
