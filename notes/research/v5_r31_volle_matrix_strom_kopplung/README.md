@@ -1,0 +1,23 @@
+# v5-r31: Die volle Massenmatrix der geladenen Leptonen, der Strom als Drehung und die Wahl „nur Ströme“ (H497–H502)
+
+Runde ohne eigene Rechnung. Festgehalten werden sechs Tests vom 06.12.2026, jeder mit Vorab-Notiz vor der Rechnung (H497 ae4f154, #780 6778fb0; H498 2f15bd7, #781 29dd796; H499 7730c7f, #782 b72dc82; H500 22e2e13, #783 4251343; H501 e482385, #784 5ebea4e; H502 93ba106, #785 7c1d683), und eine Bilanz. Register v5.9.0, v5.10.0 und v5.11.0 (v5-r28) unverändert (eingefroren). Seed-Liste: **6 Zahlen, 1 Bit, 8 strukturelle Setzungen** (gleich). Rundentext: `rounds/v5_r31_round.tex` (Label `sec:v5-r31-full-matrix-current-coupling`, Theoremlets v5-r31.1 bis v5-r31.6).
+
+Ordner der Tests: `notes/research/hilbert_shift_felder_2026_11_24/<ordner>/` (je Vorab-, Ergebnis-Notiz, Skript mit Ausgabe, Wolfram-Gegenprobe mit Ausgabe, Textprüfung der Fundstellen). Maßgeblich ist je Ergebnis-Notiz der Abschnitt „Urteil“.
+
+| Teil | Test (Skript) | Ordner | Inhalt | Urteil |
+|---|---|---|---|---|
+| r31.1 | H497 (k728) | `z2_volle_matrix_h497` | der Frame-Tausch J_B trägt Z2 nicht auf M = C + P: Ströme ganz in den Richtungen, keine feste Parität, Anteil W für keine Lage fest; kein Wörterbuch im Bestand; D1 = Lesart (L) per Konstruktion; zwei Klauseln der Vorab-Regel treffen dem Wortlaut nach zu (offen gesagt) | widerlegt |
+| r31.2 | H498 (k729) | `strom_massenterm_h498` | P ist in erster Ordnung eine Drehung von C (X senkrecht zum Kommutanten, i[X, C₀] = P); Drehungsform: ρ = 1, K = ⅔, Mischung gleichwertig (höchstens 0,048σ, 0,086°); X ist kein Strom (28,1 % in G_anti, 71,9 % in G_sym); Bestand nennt P überall additiv, ohne Grund | trägt teilweise |
+| r31.3 | H499 (k730) | `erzeuger_x_h499` | X = α (b·L) + β {n̂·L, b·L} = ad(C₀)⁻¹ P (α halbe Differenz, β Mittel der Kehrwerte der Massenlücken); jede reelle Drehung aus Strömen gibt sin²θ₂₃ = ½, \|δ_CP\| = 90° exakt; Abweichung vom Tensorteil; Klasse RΩ nur mit angepassten Phasen (kein Prüfwert, offen gesagt) | trägt teilweise (nach Wortlaut) |
+| r31.4 | H500 (k731) | `additive_kopplung_h500` | volle Matrix des Registers liegt exakt auf der Bahn von C₀, geladener Teil = P (6 Punkte); äquivarianter Raum Dimension 3 (Zirkulanten 0, G_anti 1, G_sym 2); kein Grund im Bestand für Linearität, „nur Ströme“, Bahn von C₀ | widerlegt |
+| r31.5 | H501 (k732) | `gsym_ausschluss_h501` | Abschluss als Lie-Algebra lässt genau drei Geraden S, T, C; „nur Ströme“ = Wahl S, gleichbedeutend mit „ungerade unter K“; Erwartung der Vorab-Notiz (zwei Geraden) war falsch (Papierrechnung, offen gesagt) | trägt teilweise |
+| r31.6 | H502 (k733) | `paritaet_feldregel_h502` | J_B gibt ein J_K, aber der Bestand legt die Übertragung auf die Amplituden nicht fest; vier Übertragungen, zwölf Wirkungen A: Raum der verträglichen Kopplungen null; S nur beim Paar (K, −1); nachträglich: Versatz-Vorzeichenwechsel = exakte Ortsspiegelung | widerlegt |
+
+Kern:
+- Z2 trägt für die volle Matrix nicht aus dem Frame-Tausch; die Lesart (L) („Z2 und Z3 für die volle Matrix“) bleibt Lesart (H497). OP3 bleibt offen.
+- P ist in erster Ordnung eine Drehung von C, der Erzeuger hat eine geschlossene Form (halbe Differenz und Mittel der Kehrwerte der Massenlücken), ist aber kein Strom; reine Strom-Drehungen sind exakt μ–τ-symmetrisch; die Abweichung des Registers davon kommt aus der additiven Kopplung (H498, H499). Additive Form und Drehungsform sind zwei Fassungen eines Modells; welche gilt, legt der Bestand nicht fest, das Register bleibt eingefroren.
+- Die additive Kopplung ist exakt gekennzeichnet (Bahn von C₀, geladener Teil = P), aber im Bestand gesetzt; der äquivariante Raum hat Dimension 3 (H500).
+- „Nur Ströme“ ist eine Wahl aus drei Geraden (S, T, C), gleichbedeutend mit „die Kopplung ist ungerade unter der Zeitumkehr K“; der Bestand legt sie nicht fest, und J_B liefert sie nicht (H501, H502). Sie hat in der Seed-Liste keinen eigenen Eintrag (Informationsgehalt log₂ 3 ≈ 1,58 Bit unter dem Abschluss aus H264); die Einordnung ist Sache des Autors, nichts geändert.
+- Offen vermerkt: Erwartung der Vorab-Notiz in H501 falsch (Papierrechnung); Kriterium RΩ in H499 ohne Prüfwert; Vorab-Regel in H497 sah nur ein Wörterbuch vor (zwei Klauseln treffen zu, Urteil mit Begründung); Messwerte für sin²θ₂₃ und δ_CP aus einer älteren Tabelle (Aktualität nicht geprüft); Wolfram-Ausgaben aller sechs Tests von Hand aus der Dienstausgabe übertragen; Textprüfungen sind Stichwortsuchen.
+
+Guards unverändert; OP1–OP5, C5, C6/T2 offen. Register v5.11.0 unverändert, Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen). Keine Veröffentlichung, kein Zenodo-Schritt. Nächste Runde: v5-r32.
