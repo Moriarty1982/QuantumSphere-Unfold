@@ -146,3 +146,10 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Radikale zu keiner Halbachse.
     - Einordnung: „die zwei Strukturen = die zwei Hälften des HC auf Licht“ ist eine mögliche Lesart, gilt aber nur für die passende Wahl der Zuordnung;
       sie folgt nicht aus dem Bild allein. Register, Seed-Liste unverändert.
+27. Marc 19:18 (Karte „Ja, als Regel setzen und weiter“): **Regel gesetzt (Erkundung):** die zwei D4-Kummer-Strukturen sind die E- und die B-Hälfte des HC auf Licht
+    (ihre Radikale sitzen auf der E- bzw. B-Halbachse). Gezählt (`k_kummer_regel_out.txt`):
+    - Von 645 120 Zuordnungen (Kern-Sonde (0, +) ↦ e₀ fest) erfüllen 5376 die Regel.
+    - Bis auf Oktonion-Automorphismen (vorzeichentreue Basis-Permutationen, Index-Wirkung GL(3,2), 168 Elemente, e₈ fest) bleiben 32 Klassen,
+      jede Bahn hat die volle Größe 168. Frei sind also noch 32 = 2⁵ Wahlen (5 Bit), unter anderem welches Mitglied eines Bahnpaars die Sedenion-Hälfte (+8) trägt.
+    - Mit der Regel ist die Kummer-Struktur zu jeder Zuordnung eindeutig (E-Hälfte); die Zuordnung Sonden ↔ Knoten selbst ist nicht eindeutig.
+      Register, Seed-Liste unverändert.
