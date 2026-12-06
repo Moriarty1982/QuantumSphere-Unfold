@@ -1444,3 +1444,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **06.12.2026, Artikel auf v5-r29 nachgezogen (Preprint, OOTF):** Forschungsstand (Abschnitt „Artikelstand v5-r29“) ergänzt; Artikel im Entwurf nach 0.10.0 bzw. 1.7.0, Fassungsnummern, DOIs und Register unverändert.
 
 **06.12.2026, Companion-Runde v5-r30 (H491–H496, zwei Lesarten von β, Tau-Beziehung ohne Zählung, Abstand zu 2/9, ρ im vollen Modell):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
+
+**06.12.2026, Companion-Runde v5-r31 (H497–H502, Z2 für die volle Massenmatrix, Strom als Drehung, additive Kopplung, Wahl „nur Ströme“, Zeitumkehr der Kopplung):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
