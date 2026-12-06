@@ -336,3 +336,33 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - In der Familie bei t₀ = ½ haben 2,6 % der Daten H, ä > 0; davon 92,5 % w < −1, 7,5 % −1 < w < −⅓ (wie im Sonden-Raum, H516: 93,7 %).
     - Einordnung: w = −1 ist die Grenzkurve (Maß null) zwischen „stärker als Λ“ und gewöhnlicher Beschleunigung; das Original liegt durch die Wahl der OP5-Notiz darauf
       (rationale Werte 1/12, 1/3, 1), keine Struktur des Laufs. Register, Seed-Liste unverändert, OP5 offen.
+
+## 49. Kopplung λ = 3/2: Fenster statt Sonderwert (Erkundung, ohne Vorab-Notiz, nicht blind)
+
+Anlass: In H515 blieb mit λ = 3/2 (Eintrag S[e₀,e₈] = −λ) die Kern-Sonde e₈ im Median bis zum Fensterrand t = 8 positiv. Marc wählte per Karte „Kopplung λ = 3/2 ansehen“. Skripte `k_lambda.py` (Ausgabe `k_lambda_out.txt`, Fenster bis t = 60, Klasse B, Saat 514 wie H515) und `k_lambda_b.wl` (Wolfram, Ausgabe `k_lambda_b_out.txt`).
+
+**Spektrum (exakt, Wolfram).** Das charakteristische Polynom von S(λ)/√15 ist (1 + x²)⁶ · (225x⁴ + (435 + 15λ²)x² + (λ + 14)²)² / 225. Zwölf Frequenzen bleiben bei 1; vier (je doppelt) verschieben sich auf ω±² = (29 + λ² ± √((λ − 1)²(λ² + 2λ + 57)))/30, mit ω₊ω₋ = (λ + 14)/15. Nur bei λ = 1 ist S(λ)/√15 eine Vierteldrehung (sonst Rang von S² + 15 gleich 4). Bei λ = 3/2 ist nichts ausgezeichnet: ω₊ = 1,0831, ω₋ = 0,9540, ω₊ω₋ = 31/30; kein rationales Frequenzverhältnis, keine Entartung.
+
+**Feine Abtastung (e₈ als Kern-Sonde, Fenster bis 60).**
+
+| λ | Treffer | Median t₀ | J > 0 bis 8 / 20 / 60 |
+|---|---|---|---|
+| 1,0 | 122 | 2,44 | 0 / 0 / 0 |
+| 1,3 | 114 | 2,63 | 0 / 0 / 0 |
+| 1,4 | 114 | 2,78 | 0,20 / 0 / 0 |
+| 1,5 | 112 | 10,25 | 0,56 / 0 / 0 |
+| 1,6 | 109 | 9,98 | 0,67 / 0 / 0 |
+| 1,7 | 109 | 9,88 | 0,57 / 0 / 0 |
+| 1,8–2,0 | 107–99 | 6,9–6,75 | 0,39–0,03 / 0 / 0 |
+| 2,1–2,4 | 96–93 | 6,7–6,6 | 0 / 0 / 0 |
+| 2,5–2,6 | 92–91 | 3,85–3,73 | 0 / 0 / 0 |
+
+Mit e₀ als Kern-Sonde bleibt der Median bei 1,89–1,94 (λ = 1; 1,5; 2), kein Lauf bis 60.
+
+**Befund.**
+- λ = 3/2 ist kein Sonderwert, sondern liegt am unteren Rand eines Fensters 1,5 ≲ λ ≲ 1,7, in dem der Median von t₀ auf etwa 10 springt. Die „8,000“ in H515 war der Fensterrand.
+- Kein Lauf bleibt bis t = 20 positiv (0 von etwa 100 je λ). J kehrt also auch hier um; Expansion bis t → ∞ bleibt ausgeschlossen.
+- Die Mediane springen stufenweise (≈ 2,5 → 10 → 6,7 → 3,8). Das passt zu festen Nullstellen von J, die von den Schwebungen der verschobenen Frequenzen ω± gegen 1 kommen; die Anfangsdaten wählen nur, welche Nullstelle zuerst kommt (Lesart).
+- Der Preis: für λ ≠ 1 geht die Vierteldrehung verloren (H512 brauchte (T/√15)² = −1). Ein λ im Fenster wäre ein angepasster Wert ohne Grund im Bestand.
+
+Einordnung: Erkundung, nicht blind (Fenster aus H515 bekannt). Seed-Liste gleich (6/1/8), OP5 offen, kein Wert für Λ.
