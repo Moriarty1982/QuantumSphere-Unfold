@@ -1,0 +1,24 @@
+H512 / k743. Sonden-Raum, τ = [0, -1, 1, 1, 1, 1, 1, 1, 0, 1, -1, -1, -1, -1, -1, -1]
+Spektrum i·T/√15 (Beträge, gerundet): [np.float64(1.0)] ; Zeilennorm T: [1. 1. 1.]
+K0 Original: (J, J', J'')(½) = [0.083333333333, 0.333333333333, 1.0] Soll (1/12, 1/3, 1); Abweichung 1.1102230246251565e-16
+    H = 0.666667, ä/a = 0.444444; erste Nullstelle von J: t₀(Orig) = 1.9470; Gram 1.8e-09
+K0 Zwei-Sonden-Start (u = (e_A, e_B)), alle 49 Paare, M ∈ (T),(T0),(G): max |J| auf [½, 8] = 2.9e-16 (Schranke 1e-10)
+
+Klasse O, M = (T): J, H, ä > 0 bei t = ½ in 223/19600 = 0.0114
+Klasse O, M = (T0): J, H, ä > 0 bei t = ½ in 227/19600 = 0.0116
+Klasse O, M = (G): J, H, ä > 0 bei t = ½ in 60/19600 = 0.0031
+K1: p_T = 0.0114 (Schranke 0,01) ⇒ erfüllt
+K2: Treffer unter (T): Median t₀ = 2.5106 gegen t₀(Orig) = 1.9470; 10/90 % 2.042/2.579; Anteil t₀ = 8 (keine Nullstelle): 0.027 ⇒ erfüllt  (0 s)
+K3: gleiche Anfangsdaten (227 Ziehungen, Treffer unter (T) oder (T0)): Median t₀ (T) = 2.5114, (T0) = 2.9009, Verhältnis 0.8657; p_T/p_T0 = 0.9824 ⇒ nicht erfüllt (Dauer False, Anteil False)
+    paarweise: (T) länger in 0.423, kürzer in 0.546
+Urteil nach Vorab-Regel: K1 True, K2 True, K3 False ⇒ trägt teilweise
+
+Nebenbefunde (nicht im Urteil):
+  Klasse O, (G): Median t₀ der ersten 60 Treffer = 3.4939
+  Klasse B, M = (T): Treffer 77/19600; Median t₀ (erste 77) = 1.9139
+  Klasse B, M = (T0): Treffer 0/19600
+  Klasse B, M = (G): Treffer 0/19600
+  Skala s = 0.5: Klasse O, (T) Treffer 136/19600
+  Skala s = 2: Klasse O, (T) Treffer 256/19600
+  Skala s = 4: Klasse O, (T) Treffer 125/19600
+  H > 0 bis t (Treffer unter (T), erste 223): Median 0.970; Original H > 0 bis 0,89 (Punkt 23)
