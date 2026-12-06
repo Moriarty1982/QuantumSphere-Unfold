@@ -400,3 +400,27 @@ Marc 00:46 (Karte „Nullteiler-Drehung testen (H517)“): Test H517, Ordner `nu
 (K1 allein): Der Assessor-Graph (42 Nullteiler-Paare auf 14 Einheiten) ist bipartit, unten 1–7 gegen oben 9–15; kein Umlauf über drei Sonden. Von 210 Vierer-Umläufen
 mit linken Vierteldrehungen bringen 84 die Startsonde in Eintrittsrichtung zurück, keiner die ganze Bahn: 168 haben auf dem Kreis das Muster (+, −, +, −), 42 sind
 überall −1 (wie Punkt 29). Nachträglich: abwechselnd links/rechts kehren auf 18 Kreisen alle vier Sonden zurück. Seed-Liste gleich.
+
+## 52. Gemischte Kanten auf Nullteiler-Kreisen (Erkundung, ohne Vorab-Notiz)
+
+Marc 00:56 (Karte „Gemischte Kanten prüfen“): die 18 Kreise aus H517, auf denen abwechselnd linke und rechte Kanten die ganze Bahn zurückbringen. Skript `k_gemischt.py`
+(Ausgabe `k_gemischt_out.txt`), Wolfram `k_gemischt_b.wl` (Ausgabe `k_gemischt_b_out.txt`). Kreise wie in H517 (210 Vierer-Kreise im Assessor-Graph, Start = kleinster
+Knoten, also eine untere Einheit 1–7).
+
+**Alle 16 Seitenmuster** (Kante 1–4 links/rechts):
+
+| Muster | Start zurück | ganze Bahn +1 | H auf dem Kreis konstant (±1) |
+|---|---|---|---|
+| LLLL, RRRR, LLRR, RRLL | 84 | 0 | 42 (nur −1) |
+| eine Kante anders (8 Muster, z. B. LLLR) | 126 | 42 | 42 |
+| LRLR, RLRL, LRRL, RLLR | 84 | 18 | 84 |
+
+**Befund.**
+- Es gibt zwei Sorten von Kreisen (H517): 42 mit nur zwei Kanten-Indizes (k, k′, k, k′) und 168 mit vier. Ist genau eine Kante anders, kehren auf **allen 42** der ersten Sorte alle vier Sonden zurück. Bei zwei rechten Kanten in getrennter Lage (LRLR, LRRL) ist H auf 84 der 168 Kreise der zweiten Sorte auf dem ganzen Kreis gleich; auf 18 davon ist es +1.
+- **Die 18 sind Konvention.** Wechselt man die Vorzeichen der Basis (e_k → s_k e_k, wieder eine Sedenion-Tafel), wird H zu (Π s_k über die Kanten) · H. Bei zwei Indizes (k, k′, k, k′) hebt sich das weg, bei vier verschiedenen nicht. Über 200 zufällige Vorzeichen-Muster (Saat 52) bleibt „H konstant“ fest (42 bzw. 84), aber „ganze Bahn +1“ bei LRLR schwankt zwischen 18 und 26. Auch das Fehlen der Einheit e₄ in den 18 Kreisen gehört zur gewählten Tafel. Invariant ist: 84 Kreise, auf denen alle vier Sonden gleich behandelt werden; ob sie richtig oder umgekehrt ankommen, legt die Basis fest (wie die Warnung in Punkt 33).
+- **H517 bleibt stehen:** mit lauter linken Kanten ist „ganze Bahn +1“ in allen 200 Konventionen 0. Das Muster (+, −, +, −) hängt nicht an der Basis.
+- Bei gemischten Kanten hängt H vom Startknoten ab (Wolfram mit beliebigem Start: 13 bzw. 66 statt 18 bzw. 84). Bei lauter linken Kanten nicht.
+- Box-Kites: die 42 Assessoren zerfallen in 7 Box-Kites zu je 6. Jeder der 18 Kreise läuft über Kanten aus vier verschiedenen Box-Kites, jeder Zwei-Index-Kreis über zwei. Kein Kreis mit ganzer Bahn liegt in einem Box-Kite.
+- Kern e₀, e₈: auf keinem der 18 Kreise ist H auch dort +1.
+
+Einordnung: Erkundung, nicht blind (Anlass H517). Die gemischte Lesart (Punkt 31 verlassen) gibt eine ganze Rückkehr nur auf den 42 Zwei-Index-Kreisen fest, und zwar genau dann, wenn eine Kante die Seite wechselt; die 18 aus H517 sind keine feste Struktur. Seed-Liste gleich (6/1/8).
