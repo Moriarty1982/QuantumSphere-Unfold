@@ -270,3 +270,14 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Einordnung (Lesart): ein eigenes Austauschteilchen ist im Bild nicht nötig. Mit der vollen Zeitmatrix regt der Kern alle übrigen Sonden gleichmäßig an, und diese
       Verteilung spielt die Rolle der dritten OP5-Mode. Mit G allein bleibt der Kern abgeschlossen; die Verteilung braucht Kopplungen über die Bahnpaare hinaus.
       Nicht gerechnet: ob diese Verteilung im OP5-Lauf selbst J > 0, H > 0, ä > 0 gibt. Register, Seed-Liste unverändert, OP5 offen.
+40. Marc 21:38 („spaßeshalber … eine Art Chronotron“): Gibt es im Bild einen kleinsten Zeitschritt (vgl. Caldirolas Chronon)? Leicht gehalten, nur Algebra, keine Skala
+    (`k_chronotron_out.txt`).
+    - Der Zeitfluss exp(tG), G = −½L(e₈) − R(e₈), dreht den Kern span{e₀, e₈} mit Frequenz 3/2 (Periode 4π/3), die 14 Richtungen mit ½ (Periode 4π).
+      Gemeinsam: exp(2πG) = −1, exp(4πG) = +1.
+    - Kleinster Schritt, bei dem der Fluss selbst wieder eine Vierteldrehung ist (Quadrat −1, wie jede Kante L_a im Sonden-Graph): t₀ = π, und exakt
+      exp(πG) = L(e₈) (weil L₈ und R₈ vertauschen und beide Quadrat −1 haben: exp(−π/2·L₈)·exp(−π·R₈) = (−L₈)(−1)).
+      Der Takt der Uhr ist also genau die Multiplikation mit der Zeit-Einheit e₈.
+    - Zählen: 1 Takt = L(e₈), 2 Takte = −1, 4 Takte = +1. Spinor-Hebung: 2 Takte −ω (Punkte 30/31), 4 Takte +1. Ein voller Umlauf = 4 Takte in beiden Bildern.
+    - Einordnung: hergeleitet sind die Perioden und exp(πG) = L(e₈). Lesart: „Chronotron“ = Takt t₀ = π = ein Sprung längs einer Kante (Vierteldrehung).
+      Nicht im Bestand: ein Zwang zu diskreter Zeit (exp(tG) ist für jedes t erklärt) und eine physikalische Länge des Takts (dimensionslose Phase, keine Skala;
+      Caldirolas τ₀ = ⅔ e²/(m c³) braucht Ladung und Masse). Register, Seed-Liste unverändert.
