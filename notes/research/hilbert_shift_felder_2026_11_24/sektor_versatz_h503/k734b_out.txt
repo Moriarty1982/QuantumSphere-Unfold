@@ -1,0 +1,25 @@
+Ausgabe der Wolfram-Laeufe (Wolfram-Evaluator, von Hand uebertragen; Warnungen "Symbol::undefined2 ... Global symbols ... are undefined" und "General::messages" ohne Folge fuer die Print-Werte).
+Teil A (K1):
+K1 Ziel T: {{x -> 0, y -> -1, j00 -> 0, j01 -> 1, j10 -> -1, j11 -> 0}, {x -> 0, y -> 1, j00 -> 0, j01 -> -1, j10 -> 1, j11 -> 0}}
+K1 Ziel S: {{x -> -1, y -> 0, j00 -> -1, j01 -> 0, j10 -> 0, j11 -> -1}, {x -> 1, y -> 0, j00 -> 1, j01 -> 0, j10 -> 0, j11 -> 1}}
+K1 Ziel C: {}
+Teil B (Casimir, K2 numerisch):
+Casimir S: (f,s1,k2,Cas,[Jx,Jy]=iJz) = {-2, -1, 2, {{2, 0, 0}, {0, 2, 0}, {0, 0, 2}}, True} Eigenwerte {2, 2, 2}
+||[L1,L2]||_F^2 = 8
+Casimir T: (f,s1,k2,Cas,[Jx,Jy]=iJz) = {-2, -1, 2, {{2, 0, 0}, {0, 2, 0}, {0, 0, 2}}, True} Eigenwerte {2, 2, 2}
+||[L1,L2]||_F^2 = 8
+Casimir C: (f,s1,k2,Cas,[Jx,Jy]=iJz) = {4, 2, 8, {{0, 0, 0}, {0, 3/4, 0}, {0, 0, 3/4}}, True} Eigenwerte {3/4, 3/4, 0}
+||[L1,L2]||_F^2 = 32
+b = 0.187142, c = -1.19581
+Eigenwerte N: {-0.195808, 0.944044, 2.25176} Brannen: {-0.195808, 0.944044, 2.25176}
+N (1,0,1) = {-0.195808, 0., -0.195808}
+Diagonale N^' bei chi=Pi: {1.78099, -0.0629402, 1.28195}
+max Differenz der Diagonale bei chi=30,90,180 Grad: {0.12352, 0.921966, 1.84393}
+Teil C (K2 symbolisch, b, c, chi reell):
+Im N^' = {{0, (b - c) Sin[chi]/3, -2 b Sin[chi]/3}, {-(b - c) Sin[chi]/3, 0, (b + c) Sin[chi]/3}, {2 b Sin[chi]/3, -(b + c) Sin[chi]/3, 0}}
+||Im N^'||_F^2 - 4 (3 b^2 + c^2)/9 sin^2 chi = 0
+N w0*Sqrt3 = {1 - b + c, -1, 1 + b + c}
+TM1: Wolfram gab (5 - Abs[2 + E^(I chi)]^2 + 4 Cos[chi])/9 (nicht weiter vereinfacht, Re/Abs-Form); mit |2 + e^{i chi}|^2 = 5 + 4 cos chi ist das 0 (von Hand, nicht von Wolfram vereinfacht).
+Re(N^'_00 - N^'_11) = 4 Re[(b - c) Sin[chi/2]^2]/3 (b, c reell: 4 (b - c) sin^2(chi/2)/3)
+Uebereinstimmung mit Python (k734_out.txt): Loesungen (chi, J), Casimir, ||[L1,L2]||^2, Im N^'-Eintraege, Diagonaldifferenzen 0,12352/0,921966/1,84393 identisch.
+Nicht von Wolfram bestaetigt (nur Python): Mischungswinkel der Schar K4, Pruefgleichung (b1), Algebra-Seite (b2), numerische Suche nach W.
