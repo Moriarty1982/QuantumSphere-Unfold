@@ -69,3 +69,9 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Für die symmetrischen Matrizen K, A geht das Kürzen als Schur-Komplement K' = K_rr − k kᵀ / K_00 (15×15, Wirkung der Zeit bleibt erhalten),
       sofern K_00 ≠ 0; bei ternärem A entstehen dabei Einträge bis ±2. Die gemeinsame Zeitrichtung selbst kürzt sich als Vorzeichenwahl D A D = |A|
       (D = diag(τ)), wenn die Schleifenbedingung aus Punkt 15 gilt.
+18. Marc 17:59: die 15×15 auf 8×8 abbilden und mit einer 2×2 verbinden. Geprüft (`k_8x8_2x2_out.txt`):
+    - 15 zerfällt nicht als Produkt; mit der Zeit zurück gilt 16 = 8 ⊗ 2 über die Cayley-Dickson-Paare (e_k, e_{k+8}), k = 0..7.
+      Der 2×2-Faktor ist die Verdopplung; sein Paar k = 0 ist der Kern span{1, e_8} mit der Zeit e_0.
+    - Einzige Vierteldrehung, die rein X ⊗ Y ist: L(e_8) = X ⊗ J mit J = [[0, −1], [1, 0]] (Vierteldrehung im 2×2). Alle anderen L(e_i): genau 2 Summanden.
+    - Doppeldrehungen: rein X ⊗ Y genau die 14 Paare L(e_i)L(e_{i+8}) (beide Reihenfolgen); alle übrigen 196, darunter die 84 Assessor-Paare, genau 2 Summanden,
+      nie mehr. Jede Doppeldrehung ist also 8×8 ⊗ 2×2 mit höchstens zwei Termen X₁⊗Y₁ + X₂⊗Y₂.
