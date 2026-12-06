@@ -1466,3 +1466,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **06.12.2026, Companion-Runde v5-r30 (H491–H496, zwei Lesarten von β, Tau-Beziehung ohne Zählung, Abstand zu 2/9, ρ im vollen Modell):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
 
 **06.12.2026, Companion-Runde v5-r31 (H497–H502, Z2 für die volle Massenmatrix, Strom als Drehung, additive Kopplung, Wahl „nur Ströme“, Zeitumkehr der Kopplung):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt.
+
+**06.12.2026, Companion-Runde v5-r32 (H503–H511 samt Nachtrag zu H504, Sektor-Versatz, gemeinsamer Rahmen, Kanten-Wörterbuch, Feldgleichung, Strom-Strom-Wirkung, Hintergrund, Kern-Gleichung, Wahl „nur Ströme“):** Forschungsstand, Forschungslinie, Offene-Probleme, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt und Content-overview ergänzt (Einzeltest-Absätze H503–H511 standen schon).
