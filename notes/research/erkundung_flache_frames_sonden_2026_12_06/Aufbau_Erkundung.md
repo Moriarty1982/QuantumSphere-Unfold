@@ -133,3 +133,33 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Nur Drehung 90°: 4 oder 8.
     - Die 2 verbleibenden Strukturen unterscheiden auch die Oktant-Paare (Punkt 9) nicht (0 von 21 504 Fällen).
     - Ergebnis: das Bild engt 28 auf bestenfalls 2 ein; eine Zweier-Wahl bleibt. Register, Seed-Liste unverändert.
+26. Marc 19:12 (Karte „Was trennt die 2? prüfen“) und 19:13 („prüfe, ob die zwei Strukturen das sind, was herauskommt, wenn man den HC auf Licht anwendet“).
+    Gerechnet (`k_kummer_trennen_out.txt`), über alle 21 504 Zuordnungen mit genau zwei D4-Strukturen:
+    - Keine geometrische Abbildung außerhalb D4 wirkt auf den Knoten (Drehung 45°, Spiegel unter 22,5°, Tausch der zwei Sonden je Halbachse,
+      Händigkeit ohne Tausch: nie affin); der Bahnpartner (180°) erhält beide.
+    - Was sie trennt: das Radikal der Form auf dem Oktonion-Teil {e₀..e₇} (je eine andere Einheit), dazu 12 der 21 Nullteiler-Ebenen
+      (in genau einer Struktur isotrop); 8^⊥ (Kern-Paar) ist gleich. Tauschen können sie 8 lineare Abbildungen, die mit D4 vertauschen;
+      als Sonden-Permutation z. B. Tausch der zwei Sonden in den Oktanten 1, 2, 5, 6, also keine Bewegung des Bildes.
+    - HC auf Licht (H311 Projektor ½(1 ± j), H312 Lichtanteil s = 0, Teilung ½ : ½): in einem Viertel der Zuordnungen sitzen die zwei Radikale genau auf
+      der E- und der B-Halbachse, also auf den zwei Hälften, in die der HC das Licht (1 : 1) teilt; in einem weiteren Viertel auf den zwei Lichtlinien L1, L2.
+      Die 45°-Drehung (Dualitätsrahmen, H297) bildet diese zwei Klassen exakt aufeinander ab (5376 ↔ 5376). In der Hälfte der Zuordnungen gehören die
+      Radikale zu keiner Halbachse.
+    - Einordnung: „die zwei Strukturen = die zwei Hälften des HC auf Licht“ ist eine mögliche Lesart, gilt aber nur für die passende Wahl der Zuordnung;
+      sie folgt nicht aus dem Bild allein. Register, Seed-Liste unverändert.
+27. Marc 19:18 (Karte „Ja, als Regel setzen und weiter“): **Regel gesetzt (Erkundung):** die zwei D4-Kummer-Strukturen sind die E- und die B-Hälfte des HC auf Licht
+    (ihre Radikale sitzen auf der E- bzw. B-Halbachse). Gezählt (`k_kummer_regel_out.txt`):
+    - Von 645 120 Zuordnungen (Kern-Sonde (0, +) ↦ e₀ fest) erfüllen 5376 die Regel.
+    - Bis auf Oktonion-Automorphismen (vorzeichentreue Basis-Permutationen, Index-Wirkung GL(3,2), 168 Elemente, e₈ fest) bleiben 32 Klassen,
+      jede Bahn hat die volle Größe 168. Frei sind also noch 32 = 2⁵ Wahlen (5 Bit), unter anderem welches Mitglied eines Bahnpaars die Sedenion-Hälfte (+8) trägt.
+    - Mit der Regel ist die Kummer-Struktur zu jeder Zuordnung eindeutig (E-Hälfte); die Zuordnung Sonden ↔ Knoten selbst ist nicht eindeutig.
+      Register, Seed-Liste unverändert.
+28. Marc 19:21 (Karte „Zeitmatrix als Kriterium“): ternäre Zeitmatrix = Vorzeichentafel der Sedenionen (e_p e_q = ±e_{p⊕q}), gelesen in Umlaufrichtung;
+    Kriterium: nach lokalem Rahmenwechsel (Vorzeichen je Sonde, Punkt 14/15) positive Zeit auf allen Oktant-Paaren und Bahnpaaren (`k_kummer_zeit_out.txt`):
+    - Oktant-Paare allein oder Bahnpaare allein: immer erfüllbar (alle 5376 Zuordnungen, alle 32 Klassen). Beide zusammen bilden vier Kreise der Länge 4
+      (Oktant-Paar, Bahnpaar, Oktant-Paar, Bahnpaar).
+    - Ergebnis: in jeder der 5376 Zuordnungen ist das Umlauf-Vorzeichen (+1, −1, −1, −1): der Kreis durch den Kern {e₀, e₈} ist positiv, die drei anderen negativ.
+      Das Kriterium wählt also keine Klasse aus, es ist nie ganz erfüllbar.
+    - Grund (Tafel allein, unabhängig von der Zuordnung): jeder Umlauf p → q → q⊕8 → p⊕8 → p ist −1, außer er enthält das Kern-Paar (dann +1); 168 bzw. 56 von 224.
+    - Lesart (ungeprüft): mit der Sedenion-Tafel als Zeitmatrix lässt sich die Zeitumkehr nur auf dem Kern-Kreis durch Rahmenwechsel aufheben; auf den drei
+      anderen Kreisen bleibt eine ungerade Zahl von −1, also nach Punkt 14 eine nicht aufhebbare Zeitumkehr, es sei denn, eine Drehung (nicht nur Vorzeichen) hilft.
+      Die 5 Bit aus Punkt 27 bleiben offen. Register, Seed-Liste unverändert.
