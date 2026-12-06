@@ -1,0 +1,41 @@
+Angepasst (Fitting): Stärkenverhältnis r und Zeitmuster τ werden gewählt, nicht hergeleitet.
+Beispiel z = (e1 + e10)/√2, n = e1 (ausgerichtet). Spektrum von i·L(z): [-1.4142, -1.0, -0.0, 1.0, 1.4142], Nullmoden 4
+r-Raster 0..4 (Schritt 0,01): Nullmoden von M nur bei [(0.0, 4), (2.0, 2)] (r = 2 ⇔ β/α = √2 bei normiertem z)
+ r = 0.0: Blöcke (Standardbasis) [4, 4, 4, 4]
+   Block ['e0', 'e1', 'e10', 'e11']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (1, 0): (1, 1, 1, -1); (2, 0): (1, -1, -1, 1)
+   Block ['e2', 'e3', 'e8', 'e9']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (1, 0): (1, 1, 1, -1); (2, 0): (1, -1, -1, 1)
+   Block ['e4', 'e5', 'e14', 'e15']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (0, 1): (1, 0, 0, 1); (0, 2): (0, 0, 0, 0); (1, 0): (1, -1, -1, 1)
+   Block ['e6', 'e7', 'e12', 'e13']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (0, 1): (1, 0, 0, 1); (0, 2): (0, 0, 0, 0); (1, 0): (1, -1, -1, 1)
+ r = 1.0: Blöcke (Standardbasis) [4, 4, 4, 4]
+   Block ['e0', 'e1', 'e10', 'e11']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (1, 0): (1, 1, 1, -1); (2, 0): (1, -1, -1, 1)
+   Block ['e2', 'e3', 'e8', 'e9']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (2, 0): (1, -1, -1, 1)
+   Block ['e4', 'e5', 'e14', 'e15']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (2, 0): (1, -1, -1, 1)
+   Block ['e6', 'e7', 'e12', 'e13']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (2, 0): (1, -1, -1, 1)
+ r = 2.0: Blöcke (Standardbasis) [4, 4, 4, 4]
+   Block ['e0', 'e1', 'e10', 'e11']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (1, 0): (1, 1, 1, -1); (2, 0): (1, -1, -1, 1)
+   Block ['e2', 'e3', 'e8', 'e9']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (0, 1): (1, 0, 0, 1); (0, 2): (0, 0, 0, 0); (1, 0): (1, -1, -1, 1)
+   Block ['e4', 'e5', 'e14', 'e15']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (1, 0): (1, 1, 1, -1); (2, 0): (1, -1, -1, 1)
+   Block ['e6', 'e7', 'e12', 'e13']: (OP5-Paare, Nullmoden τ=0) → Beispiel-τ: (1, 0): (1, 1, 1, -1); (2, 0): (1, -1, -1, 1)
+Bestes Ergebnis je r (Zahl exakter OP5-Kopien = min(Paare, Nullmoden)):
+   r = 0.0000: Blöcke [4, 4, 4, 4], Kopien 4 (Paare 4, Nullmoden 4)
+   r = 0.5000: Blöcke [4, 4, 4, 4], Kopien 0 (Paare 8, Nullmoden 0)
+   r = 1.0000: Blöcke [4, 4, 4, 4], Kopien 0 (Paare 8, Nullmoden 0)
+   r = 1.4142: Blöcke [4, 4, 4, 4], Kopien 0 (Paare 8, Nullmoden 0)
+   r = 2.0000: Blöcke [4, 4, 4, 4], Kopien 2 (Paare 6, Nullmoden 2)
+   r = 3.0000: Blöcke [4, 4, 4, 4], Kopien 0 (Paare 8, Nullmoden 0)
+Alle 84 Nullteiler (n = e_i ausgerichtet):
+   r = 0.0: Kopien 4 (Paare 4, Nullmoden 4), Blöcke [4, 4, 4, 4]: 84×
+   r = 2.0: Kopien 2 (Paare 6, Nullmoden 2), Blöcke [4, 4, 4, 4]: 84×
+Nicht ausgerichtet (n ≠ e_i, Stichprobe 12 Nullteiler × 6 Richtungen): Blöcke {(1.0, (8, 8)): 72, (2.0, (8, 8)): 72} (8er-Blöcke, keine Zerlegung in 4er)
+Kopplungsstärken λ der OP5-Paare bei r = 0 (i·L(z), |z| = 1): [1.0, 1.4142]
+   Kopie mit λ = 1.0: J = 0.0833, J' = 0.3333, J'' = 1.0000, H = 0.6667, a''/a = 0.4444
+   Kopie mit λ = 1.4142: J = 0.0833, J' = 0.4714, J'' = 1.2189, H = 1.2189, a''/a = -2.9715
+Stärken λ je Block bei r = 0, τ-Muster (1, −1, −1, 1) bzw. Nullblöcke τ = 0:
+   r = 0.0, Block ['e0', 'e1', 'e10', 'e11']: Spektrum [-1.0, -1.0, 1.0, 1.0], OP5-Paare λ = [1.0, 1.0]
+   r = 0.0, Block ['e2', 'e3', 'e8', 'e9']: Spektrum [-1.0, -1.0, 1.0, 1.0], OP5-Paare λ = [1.0, 1.0]
+   r = 0.0, Block ['e4', 'e5', 'e14', 'e15']: Spektrum [-1.4142, -0.0, 0.0, 1.4142], OP5-Paare λ = [1.4142]
+   r = 0.0, Block ['e6', 'e7', 'e12', 'e13']: Spektrum [-1.4142, -0.0, 0.0, 1.4142], OP5-Paare λ = [1.4142]
+   r = 2.0, Block ['e0', 'e1', 'e10', 'e11']: Spektrum [-1.0, -1.0, 1.0, 1.0], OP5-Paare λ = [1.0, 1.0]
+   r = 2.0, Block ['e2', 'e3', 'e8', 'e9']: Spektrum [-1.4142, -0.0, 0.0, 1.4142], OP5-Paare λ = [1.4142]
+   r = 2.0, Block ['e4', 'e5', 'e14', 'e15']: Spektrum [-1.0, -1.0, 1.0, 1.0], OP5-Paare λ = [1.0, 1.0]
+   r = 2.0, Block ['e6', 'e7', 'e12', 'e13']: Spektrum [-1.0, -1.0, 1.0, 1.0], OP5-Paare λ = [1.0, 1.0]

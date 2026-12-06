@@ -75,3 +75,61 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Einzige Vierteldrehung, die rein X ⊗ Y ist: L(e_8) = X ⊗ J mit J = [[0, −1], [1, 0]] (Vierteldrehung im 2×2). Alle anderen L(e_i): genau 2 Summanden.
     - Doppeldrehungen: rein X ⊗ Y genau die 14 Paare L(e_i)L(e_{i+8}) (beide Reihenfolgen); alle übrigen 196, darunter die 84 Assessor-Paare, genau 2 Summanden,
       nie mehr. Jede Doppeldrehung ist also 8×8 ⊗ 2×2 mit höchstens zwei Termen X₁⊗Y₁ + X₂⊗Y₂.
+20. Marc 18:40: den OP5-Test, der funktioniert hatte, mit dem Aufbau noch einmal laufen lassen. Gemeint (gewählt): der Drei-Moden-Lauf der Sonden-Koframe
+    (`analysis/OP5_Triadic_Sonde_Field_Equation.md`, 03.12.2026): i u̇ = [M + (ρ_vac/t + 1/(κ t³)) C] u, a³ = tr(u†Cu)/t; dort Ausschluss mit zwei Sonden,
+    lokales Beispiel mit H(½) = 2/3, ä/a = 4/9. Erkundung, nicht blind. Gerechnet (`k_op5_lauf_out.txt`, κ = 1, ρ_vac = 0):
+    - Wörterbuch: das dortige M = σ_y = i·J ist eine Vierteldrehung (Punkt 18), der Selektor C = diag(1, −1, 0)/4 ist eine ternäre Zeitmatrix (Punkt 15).
+    - Original reproduziert (1/12, 1/3, 1; 2/3, 4/9). Integration: J > 0 bis t ≈ 1,95, H > 0 nur bis t ≈ 0,89 (begrenzte Expansion, wie im OP5-Text).
+    - 7D mit dem Kreuzprodukt (Punkt 19): M = i(e₇ ×) hat Eigenwerte ±1 (je 3) und eine Nullmode e₇; jede Fano-Gerade durch e₇ trägt genau eine Kopie
+      des OP5-Laufs (gleiche Zahlen). Mit allen 7 Moden: Zufallssuche über alle 3⁷ ternären Zeitmatrizen, ~1 % der Anfangsdaten erfüllen J, H, ä/a > 0,
+      623 von 2187 Zeitmatrizen haben Treffer; τ = 0 nie; M = i(n ×) für beliebige Richtung n gleich (G₂-Bild).
+    - 16D (Sedenionen, τ = (+, −) je Cayley-Dickson-Paar, Kernpaar 0): M = i·L(e₈) (Bahnpartner), i·L(e₁) und i·L(Nullteiler (e₁+e₁₀)/√2, 4 Nullmoden)
+      geben je lokale Beispiele mit H > 0, ä > 0; Gram u†u bleibt erhalten (10⁻¹⁰); Expansion endet jeweils bei t ≈ 0,7–1,2.
+    - Kontrolle: zwei Moden ohne Nullmode ⇒ u unitär, J = tr C = 0, also X⁰ = 0 (Zwei-Sonden-Ausschluss bestätigt).
+    - Einordnung: der Lauf trägt im Aufbau unverändert, ist aber eine Einbettung, keine Herleitung. M, C, κ, ρ_vac und Anfangsdaten bleiben gesetzt; keine Zahl,
+      keine Einbettung in P_{C_7}; Register und Seed-Liste unverändert, OP5 offen.
+21. Marc 18:46: Liste möglicher Kopplungen, danach Werte einsetzen und Matrix reduzieren (ausdrücklich Fitting). Katalog in `Kopplungen_Liste.md`
+    (`k_kopplungen_out.txt`): geometrisch 136 / 36 (Z4) / 22 (D4) / 13 (D8) / 5 (gekreuzte Grenzen) freie Stärken, algebraisch B1–B5
+    (15 Vierteldrehungen, 210 Doppeldrehungen, 84 Nullteiler mit je 4 Nullmoden, 7D-Kreuzprodukt mit 7 Parametern, 32 Produkte 8 ⊗ 2). Noch nichts angepasst.
+22. Marc 18:48 (Karte „Nullteiler + Kreuzprodukt“): Werte eingesetzt, Matrix reduziert. **Angepasst (Fitting)**: Verhältnis r und Zeitmuster τ gewählt, nicht hergeleitet.
+    Ansatz M = i[√2·L(z) + r·K(n)], z = (e_i ± e_j)/√2, K(n) = 7D-Kreuzprodukt auf e₁..e₇, C = diag(τ)/4 (`k_fit_nullteiler_out.txt`):
+    - Mit n = e_i (ausgerichtet) zerfällt die 16×16-Matrix in der Sondenbasis exakt in vier 4×4-Blöcke; n ≠ e_i gibt nur zwei 8er-Blöcke.
+    - Nullmoden von M treten nur bei r = 0 (4 Stück, Kern des Nullteilers) und r = 2 (β/α = √2, 2 Stück) auf (Raster 0..4).
+    - Bestes Ergebnis r = 0 (nur Nullteiler): zwei Blöcke mit Spektrum ±1 geben mit τ = (+1, −1, −1, +1) je zwei OP5-Paare (λ = 1), die zwei Blöcke mit
+      Spektrum ±√2, 0, 0 liefern mit τ = 0 vier entkoppelte Nullmoden. Ergebnis: 16 = vier exakte Kopien des OP5-Drei-Moden-Laufs (+ Rest), mit genau den
+      OP5-Zahlen (J = 1/12, H = 2/3, ä/a = 4/9). Gilt für alle 84 Nullteiler gleich.
+    - Mit Kreuzprodukt r = 2: zwei Kopien (6 Paare, 2 Nullmoden); jedes andere r zerstört die Nullmoden (0 Kopien). Das Kreuzprodukt hilft hier nicht.
+    - λ = √2-Paare: mit den OP5-Startwerten bremsend (ä/a = −2,97), nicht als Kopie gezählt.
+    - Lesart (ungeprüft): der Kern des Nullteilers liefert die dritte, entkoppelte Mode, die der OP5-Lauf von Hand um eine Null erweitern musste.
+      Register, Seed-Liste unverändert; OP5 offen.
+23. Marc 18:54 (Karte „Ganzes 16er-System laufen lassen“): volles 16×16-System mit M = i·L((e₁ + e₁₀)/√2), Zeitmuster aus Punkt 22 (angepasst), integriert bis t = 8
+    (`k_lauf16_out.txt`, Grafik `lauf16.png`):
+    - Die vier OP5-2er-Blöcke haben alle λ = 1 und C-Spektrum (−1, +1); der Kern des Nullteilers liegt in den Blöcken 3, 4.
+    - Eine Kopie, vier Kopien gleich gewichtet und mit Gewichten 1, 2, 3, 4 geben exakt denselben Lauf wie das Original: H > 0 bis t ≈ 0,89,
+      ä > 0 bis t ≈ 0,51, J > 0 bis t ≈ 1,95. Mehr Kopien verlängern die Expansion nicht (gleiche Kopien überlagern sich linear).
+    - Zufällige Startwerte (150 Läufe, gefiltert auf J, H, ä > 0 bei t = ½): Expansion endet im Median bei t ≈ 0,95 (max. 1,28), Beschleunigung bei t ≈ 0,55.
+      Ohne Nullmoden (Zeitmuster auf allen Blöcken): Median 0,93, max. 1,74; 3 % halten J > 0 bis t = 8.
+    - Beobachtung (nachträglich): nach dem Ende des Zweigs (J = 0 bei t ≈ 1,95) wird J später wieder positiv (Fenster t ≈ 3,5–5,1 und 6,6–8);
+      die OP5-Gleichung gilt nur auf Intervallen mit J > 0, ein Übergang über J = 0 ist im Bestand nicht beschrieben.
+    - Einordnung: der Lauf trägt im vollen System, aber wie im OP5-Original ohne dauerhafte Expansion. Register, Seed-Liste unverändert; OP5 offen.
+24. Marc 18:55/18:57: Form mit 16 Löchern → Kummer-Fläche (T⁴/±1, 16 Knoten, Konfiguration 16₆); so konstruieren, dass 6 Punkte mit den 6 Seeds korrespondieren.
+    Gerechnet (`k_kummer_out.txt`, Grafik `kummer_16_6.png`):
+    - Aus sechs Weierstraß-Punkten einer Kurve vom Geschlecht 2 entstehen die 16 Knoten (leere Menge + 15 Paare {i, j}) und 16 Tropen mit je 6 Knoten;
+      jeder Knoten auf 6 Tropen, zwei Tropen teilen 2 Knoten (16₆ bestätigt).
+    - Die 16 Sedenion-Einheiten (= 16 Sonden über 8 ⊗ 2) multiplizieren über den Index als a ⊕ b, also wie die 16 Knoten (F₂⁴). Kern e₀ ↔ Knoten 0,
+      Bahnpartner (k, k+8) ↔ Translation um den Knoten 8. Das passt strukturell.
+    - Aber: auf den 16 Indizes gibt es 28 gleichwertige Kummer-Strukturen (symplektische Formen). Nullteiler (21 Assessor-Ebenen), Fano-Geraden und
+      Kern-Paar wählen keine davon aus (jede Form: 9 von 21 Assessor-Ebenen isotrop, 3 von 7 Fano-Geraden; reine lineare Algebra).
+    - **Angepasst:** die 6 Seed-Zahlen als Weierstraß-Punkte y² = Π(x − Z_i): Z2 = Z4 = ⅔ fallen zusammen, Doppelwurzel, die Fläche entartet
+      (keine 16 getrennten Knoten). Zudem hängt die Fläche nur an 3 Kreuzverhältnissen, und die Einheiten von m_τ und Δm²₃₁ verschieben sie.
+      Als reine Beschriftung der 6 Knoten einer Trope ist die Zuordnung möglich, aber ohne Inhalt (jede Trope gleichwertig).
+    - Einordnung: 16 Knoten ↔ 16 Sonden strukturell passend, Zuordnung offen bis auf eine Wahl aus 28; Seeds als Punkte so nicht tragfähig.
+      Register, Seed-Liste unverändert.
+25. Marc 19:00 (Karte „Kummer-Struktur aus dem Bild wählen“): zeichnen die Lagen der 16 Sonden eine der 28 Kummer-Strukturen aus? (`k_kummer_wahl_out.txt`)
+    Fest (Punkt 18): Bahnpartner ↔ Index ⊕ 8. Gewählt: Zuordnung der 8 Bahnpaare zu F₂³ und welches Mitglied +8 trägt (bis auf Translation 645 120 Fälle).
+    Gefordert: die Symmetrien des Bildes wirken auf den 16 Knoten als Kummer-Automorphismen (affin, Form erhalten).
+    - Drehung 45° (D8, Achse ↔ Lichtlinie) wirkt in keiner Zuordnung affin.
+    - D4 (Drehung 90°, Spiegel an E-Achse; enthält J_B) wirkt in 32 256 Zuordnungen (5 %) affin; dann bleiben 0, 2 oder 4 der 28 Strukturen erhalten, nie genau eine.
+      Nur Drehung 90°: 4 oder 8.
+    - Die 2 verbleibenden Strukturen unterscheiden auch die Oktant-Paare (Punkt 9) nicht (0 von 21 504 Fällen).
+    - Ergebnis: das Bild engt 28 auf bestenfalls 2 ein; eine Zweier-Wahl bleibt. Register, Seed-Liste unverändert.

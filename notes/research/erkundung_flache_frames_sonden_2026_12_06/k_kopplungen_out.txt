@@ -1,0 +1,38 @@
+A. Geometrische (lageabhängige) Kopplungen der 16 Sonden, symmetrische Matrix K = Kᵀ
+   ohne Symmetrie: 16·17/2 = 136 Parameter (136; davon 16 Diagonale)
+   D4 (Drehung 90°, Spiegel an E-Achse; enthält Spiegel an Lichtlinie = J_B): Gruppenordnung 8, Bahnen der Sonden 2, invariante Parameter 22 (Diagonale 2, Kopplungen 20); Bahnpartner-Klasse (hart) 2, übrige 18
+      Klasse: Winkelabstand  32.44°, 4 Paare
+      Klasse: Winkelabstand  45.00°, 8 Paare
+      Klasse: Winkelabstand  12.56°, 8 Paare
+      Klasse: Winkelabstand  90.00°, 8 Paare
+      Klasse: Winkelabstand  57.56°, 4 Paare
+      Klasse: Winkelabstand 135.00°, 8 Paare
+      Klasse: Winkelabstand 102.56°, 8 Paare
+      Klasse: Winkelabstand 180.00°, 4 Paare  (Bahnpartner, hart)
+      Klasse: Winkelabstand 147.56°, 4 Paare
+      Klasse: Winkelabstand 135.00°, 8 Paare
+      Klasse: Winkelabstand 167.44°, 8 Paare
+      Klasse: Winkelabstand 122.44°, 4 Paare
+      Klasse: Winkelabstand  45.00°, 8 Paare
+      Klasse: Winkelabstand  77.44°, 8 Paare
+      Klasse: Winkelabstand  32.44°, 4 Paare
+      Klasse: Winkelabstand  90.00°, 8 Paare
+      Klasse: Winkelabstand  57.56°, 4 Paare
+      Klasse: Winkelabstand 180.00°, 4 Paare  (Bahnpartner, hart)
+      Klasse: Winkelabstand 147.56°, 4 Paare
+      Klasse: Winkelabstand 122.44°, 4 Paare
+   Z4 (nur Drehung 90°, händig): Gruppenordnung 4, Bahnen der Sonden 4, invariante Parameter 36 (Diagonale 4, Kopplungen 32); Bahnpartner-Klasse (hart) 4, übrige 28
+   D8 (auch Drehung 45°: Achse ↔ Lichtlinie, E/B-Konvention H297): Gruppenordnung 16, Bahnen der Sonden 1, invariante Parameter 13 (Diagonale 1, Kopplungen 12); Bahnpartner-Klasse (hart) 1, übrige 11
+   Wege-Klassen nach gekreuzten Grenzen (Punkt 11): 8/32/32/32/16 Paare ⇒ 5 Stärken (0 = Oktant-Paar mit positiver Zeit, 4 = Bahnpartner)
+   Aktivierung A ∈ {−1, 0, +1} je Klasse: 3^5 = 243 Muster; Schleifenbedingung (gerade Zahl −1) nach Punkt 15
+
+B. Algebraische Kopplungen (Hermitesch: i·L für antisymmetrisches reelles L, oder reell symmetrisch)
+   B1 Vierteldrehungen i·L(e_k), k = 1..15: 15 Generatoren; alle antisymmetrisch: True ; Eigenwerte ±1, keine Nullmode
+      darunter i·L(e8) = X ⊗ J (Bahnpartner, Kern-Vierteldrehung, Punkt 18)
+   B2 Doppeldrehungen L(e_i)L(e_j), i ≠ j (210): antisymmetrisch (→ i·M) 126, symmetrisch (reell, direkt) 0, gemischt 84 (die 84 Assessor-Paare; nutzbar als Hermitescher Teil (M + Mᵀ)/2)
+   B3 Nullteiler-Kopplungen i·L(x), x = (e_i ± e_j)/√2 (Assessor-Diagonalen): 84; Nullmoden je [4] (wie der 0-Eintrag im OP5-Selektor)
+   B4 7D-Kreuzprodukt i(n ×), n ∈ Im 𝕆: 7 Parameter (Richtung n), Spektrum immer ±1 (je 3) + 1 Nullmode; Symmetrie G₂; 7 Fano-Geraden = 7 Drei-Moden-Kopien (Punkt 19/20)
+   B5 Produkte 8 ⊗ 2: X = L_𝕆(e_k) (8) ⊗ Y ∈ {1, σ_x, σ_z, J} (4): 32 Bausteine, davon symmetrisch oder antisymmetrisch (Hermitesch machbar) 32
+
+C. Selektor (Zeitmatrix) C = diag(τ)/4, τ ∈ {−1, 0, +1}^n: 7D 3^7 = 2187, 16D 3^16; mit D4-Symmetrie und Kern-Paar 0 nur wenige (siehe A)
+D. Gesetzte Skalare des OP5-Laufs: κ, ρ_vac, Anfangsdaten u (n×2, u†u = I), Stärken der gewählten Kopplungen
