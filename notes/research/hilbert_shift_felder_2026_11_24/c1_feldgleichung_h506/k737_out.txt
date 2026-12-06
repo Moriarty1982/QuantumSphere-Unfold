@@ -1,0 +1,906 @@
+======================================================================================================================
+H506 (k737)  Feldgleichung -> Kopplung der Kopien als Kompression <U_a, Op U_b> (Lesart C1)?  K0-K3 (Rechenteil, ohne Urteil)
+======================================================================================================================
+
+======================================================================================================================
+K0  Kontrolle: Transponierte, Kovarianz [G, L(e_i)], U_k (k736), Gram der Linien
+======================================================================================================================
+  L(x)^T = L(xbar): max Rest 50 Zufalls-x: 0.0e+00;  R(x)^T = R(xbar): 0.0e+00   (Schwelle 1e-12)
+  G = -L(e8)/2 - R(e8): [G, L(e_i)] = L(e_(i+8)) fuer i = 1..7: max Rest 0.0e+00; (i = 0..7: 1.0e+00); [G, L(e8)] = 0.0e+00; G^T + G = 0.0e+00 (G antisymmetrisch)
+  S(th) L(e_i) S(-th) = cos th L(e_i) + sin th L(e_(i+8)) (th = 0.3, pi/6, pi/3): max Rest 2.2e-16; S(th) orthogonal: 1.1e-16
+  (N) e1,e2,e4: delta pi/12: |Gram-1| 0.0e+00, L(U_0) antisymm. Rest 0.0e+00; delta pi/12-phi: |Gram-1| 1.1e-16, L(U_0) antisymm. Rest 0.0e+00; delta 0 (Kontrolle): |Gram-1| 1.1e-16, L(U_0) antisymm. Rest 0.0e+00
+  (G+) n2=+n0n1: delta pi/12: |Gram-1| 0.0e+00, L(U_0) antisymm. Rest 0.0e+00; delta pi/12-phi: |Gram-1| 1.1e-16, L(U_0) antisymm. Rest 0.0e+00; delta 0 (Kontrolle): |Gram-1| 1.1e-16, L(U_0) antisymm. Rest 0.0e+00
+  (G-) n2=-n0n1: delta pi/12: |Gram-1| 0.0e+00, L(U_0) antisymm. Rest 0.0e+00; delta pi/12-phi: |Gram-1| 1.1e-16, L(U_0) antisymm. Rest 0.0e+00; delta 0 (Kontrolle): |Gram-1| 1.1e-16, L(U_0) antisymm. Rest 0.0e+00
+  Gram der Linien (S,T,C) aus k732 (mapgram): [[np.float64(4.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.0), np.float64(4.0), np.float64(0.0)], [np.float64(0.0), np.float64(0.0), np.float64(4.0)]]; Zirkulanten orthogonal zu den Linien (max |HS(Zirk., L_Z(e_k))|): 1.1e-17
+  Kopien-Richtungen u_c (ON-Koordinaten): [[0.707107, 0.408248], [-0.707107, 0.408248], [0.0, -0.816497]], ||u_c||^2 = 0.666667, Summe u_c = [0.0, 0.0]
+
+======================================================================================================================
+K0b/K1 exakt (sympy)  Lage (N), delta symbolisch: Kompression von L(U_c), R(U_c); Antisymmetrie und Eintraege
+======================================================================================================================
+  L(U_c): Kompression M_c = <U_a, L(U_c) U_b> (Lage (N), delta symbolisch): M_c + M_c^T = 0 exakt: [True, True, True]
+     M_0 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+       bei delta = pi/12: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  numerisch [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+     M_1 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+       bei delta = pi/12: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  numerisch [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+     M_2 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+       bei delta = pi/12: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  numerisch [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(U_c): Kompression M_c = <U_a, R(U_c) U_b> (Lage (N), delta symbolisch): M_c + M_c^T = 0 exakt: [True, True, True]
+     M_0 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+       bei delta = pi/12: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  numerisch [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+     M_1 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+       bei delta = pi/12: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  numerisch [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+     M_2 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+       bei delta = pi/12: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]  numerisch [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+
+======================================================================================================================
+K1  Op = L(V(u)) und R(V(u)), V(u) = sum_c <u,u_c> U_c: u-linearer Teil; Zerlegung in L_S(J u), L_T(J u), L_C(J u) + Zirkulanten; einzeln V = U_c
+======================================================================================================================
+
+--- Lage (N) e1,e2,e4, delta = pi/12 (15.000000 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/0.000e+00, 0.0e+00/0.000e+00, 0.0e+00/0.000e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 0.0e+00; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  L(U_1) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  L(U_2) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/0.000e+00, 0.0e+00/0.000e+00, 0.0e+00/0.000e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 0.0e+00; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(U_1) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(U_2) einzeln: H = 0 (||H||^2 = 0.0e+00)
+
+--- Lage (N) e1,e2,e4, delta = pi/12-phi (12.732385 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/0.000e+00, 0.0e+00/0.000e+00, 0.0e+00/0.000e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 0.0e+00; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  L(U_1) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  L(U_2) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/0.000e+00, 0.0e+00/0.000e+00, 0.0e+00/0.000e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 0.0e+00; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(U_1) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(U_2) einzeln: H = 0 (||H||^2 = 0.0e+00)
+
+--- Lage (N) e1,e2,e4, delta = 0 (Kontrolle) (0.000000 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/0.000e+00, 0.0e+00/0.000e+00, 0.0e+00/0.000e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 0.0e+00; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  L(U_1) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  L(U_2) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/0.000e+00, 0.0e+00/0.000e+00, 0.0e+00/0.000e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 0.0e+00; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(U_1) einzeln: H = 0 (||H||^2 = 0.0e+00)
+  R(U_2) einzeln: H = 0 (||H||^2 = 0.0e+00)
+
+--- Lage (G+) n2=+n0n1, delta = pi/12 (15.000000 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.000e+00, 0.0e+00/1.000e+00, 7.9e-17/1.000e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 2.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.197e-32, C 2.694e-32, Zirk 4.444e-01, Rest 1.137e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 4.709e-34, C 7.237e-34, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.712e-34, C 3.424e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 3.756e-34 (Drehung -56.85 Grad), C 2.972e-33 (Drehung -139.35 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 2.229e-33 (Drehung +64.02 Grad), C 8.048e-34 (Drehung -53.44 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.3e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a -3.5355e-01+2.0412e-01i, b -3.5355e-01+2.0412e-01i, c +7.9817e-18+4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a -3.5355e-01+2.0412e-01i, b -3.5355e-01+2.0412e-01i, c -1.6332e-18+4.3865e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 4.68e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.044e-32
+  L(U_1) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a -3.5355e-01-2.0412e-01i, b -3.5355e-01-2.0412e-01i, c -7.9817e-18+4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a -3.5355e-01-2.0412e-01i, b -3.5355e-01-2.0412e-01i, c +1.6332e-18-1.1638e-17i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 1.18e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.179e-32
+  L(U_2) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a -2.2512e-18-4.0825e-01i, b +2.0542e-18-4.0825e-01i, c -2.7756e-17-1.1198e-18i, Rest 4.08e-01;  abc(H - Zirk.): a +1.0482e-19-4.0825e-01i, b +9.8836e-18-4.0825e-01i, c -3.7371e-17+2.6708e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 9.78e-18, |c| 3.75e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.429e-33, C 8.554e-34, Zirk 3.333e-01, Rest 7.107e-32
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.000e+00, 0.0e+00/1.000e+00, 7.9e-17/1.000e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 2.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.197e-32, C 2.694e-32, Zirk 4.444e-01, Rest 1.137e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 4.709e-34, C 7.237e-34, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.712e-34, C 3.424e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 3.756e-34 (Drehung +123.15 Grad), C 2.972e-33 (Drehung +40.65 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 2.229e-33 (Drehung -115.98 Grad), C 8.048e-34 (Drehung +126.56 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.2e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a +3.5355e-01-2.0412e-01i, b +3.5355e-01-2.0412e-01i, c -7.9817e-18-4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a +3.5355e-01-2.0412e-01i, b +3.5355e-01-2.0412e-01i, c +1.6332e-18-4.3865e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 4.68e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.044e-32
+  R(U_1) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a +3.5355e-01+2.0412e-01i, b +3.5355e-01+2.0412e-01i, c +7.9817e-18-4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a +3.5355e-01+2.0412e-01i, b +3.5355e-01+2.0412e-01i, c -1.6332e-18+1.1638e-17i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 1.18e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.179e-32
+  R(U_2) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a +2.2512e-18+4.0825e-01i, b -2.0542e-18+4.0825e-01i, c +2.7756e-17+1.1198e-18i, Rest 4.08e-01;  abc(H - Zirk.): a -1.0482e-19+4.0825e-01i, b -9.8836e-18+4.0825e-01i, c +3.7371e-17-2.6708e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 9.78e-18, |c| 3.75e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.429e-33, C 8.554e-34, Zirk 3.333e-01, Rest 7.107e-32
+
+--- Lage (G+) n2=+n0n1, delta = pi/12-phi (12.732385 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.111e+00, 7.9e-17/1.111e+00, 0.0e+00/1.111e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 2.470477e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.654e-32, C 2.042e-32, Zirk 4.444e-01, Rest 1.460e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 5.198e-34, C 4.172e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 6.930e-34, C 1.386e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 3.186e-34 (Drehung +84.68 Grad), C 1.987e-33 (Drehung -148.89 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 7.440e-36 (Drehung -90.00 Grad), C 1.693e-33 (Drehung -166.20 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.3e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a -3.9294e-01+2.2687e-01i, b -3.9294e-01+2.2687e-01i, c +5.5182e-18-9.3922e-18i, Rest 4.54e-01;  abc(H - Zirk.): a -3.9294e-01+2.2687e-01i, b -3.9294e-01+2.2687e-01i, c -4.9334e-18+2.3387e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 5.55e-17, |c| 5.46e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.237e-34, C 3.108e-34, Zirk 3.333e-01, Rest 4.980e-32
+  L(U_1) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, 0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a -3.9294e-01-2.2687e-01i, b -3.9294e-01-2.2687e-01i, c -5.5182e-18-2.5417e-17i, Rest 4.54e-01;  abc(H - Zirk.): a -3.9294e-01-2.2687e-01i, b -3.9294e-01-2.2687e-01i, c +1.8811e-17-4.1442e-17i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 0.00e+00, |c| 4.55e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.495e-33, C 4.688e-34, Zirk 3.333e-01, Rest 1.835e-32
+  L(U_2) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a -6.8238e-18-4.5373e-01i, b +1.3686e-17-4.5373e-01i, c +0.0000e+00-9.1817e-18i, Rest 4.54e-01;  abc(H - Zirk.): a -3.6929e-19-4.5373e-01i, b +1.9833e-18-4.5373e-01i, c -2.6476e-17-8.0123e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 2.35e-18, |c| 2.77e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.379e-33, C 9.896e-34, Zirk 3.333e-01, Rest 5.630e-32
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.111e+00, 7.9e-17/1.111e+00, 0.0e+00/1.111e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 2.470477e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.654e-32, C 2.042e-32, Zirk 4.444e-01, Rest 1.460e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 5.198e-34, C 4.172e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 6.930e-34, C 1.386e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 3.186e-34 (Drehung -95.32 Grad), C 1.987e-33 (Drehung +31.11 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 7.440e-36 (Drehung +90.00 Grad), C 1.693e-33 (Drehung +13.80 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.2e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a +3.9294e-01-2.2687e-01i, b +3.9294e-01-2.2687e-01i, c -5.5182e-18+9.3922e-18i, Rest 4.54e-01;  abc(H - Zirk.): a +3.9294e-01-2.2687e-01i, b +3.9294e-01-2.2687e-01i, c +4.9334e-18-2.3387e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 5.55e-17, |c| 5.46e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.237e-34, C 3.108e-34, Zirk 3.333e-01, Rest 4.980e-32
+  R(U_1) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a +3.9294e-01+2.2687e-01i, b +3.9294e-01+2.2687e-01i, c +5.5182e-18+2.5417e-17i, Rest 4.54e-01;  abc(H - Zirk.): a +3.9294e-01+2.2687e-01i, b +3.9294e-01+2.2687e-01i, c -1.8811e-17+4.1442e-17i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 0.00e+00, |c| 4.55e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.495e-33, C 4.688e-34, Zirk 3.333e-01, Rest 1.835e-32
+  R(U_2) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a +6.8238e-18+4.5373e-01i, b -1.3686e-17+4.5373e-01i, c +0.0000e+00+9.1817e-18i, Rest 4.54e-01;  abc(H - Zirk.): a +3.6929e-19+4.5373e-01i, b -1.9833e-18+4.5373e-01i, c +2.6476e-17+8.0123e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 2.35e-18, |c| 2.77e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.379e-33, C 9.896e-34, Zirk 3.333e-01, Rest 5.630e-32
+
+--- Lage (G+) n2=+n0n1, delta = 0 (Kontrolle) (0.000000 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.414e+00, 0.0e+00/1.414e+00, 0.0e+00/1.414e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 4.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 2.026e-32, C 2.664e-32, Zirk 4.444e-01, Rest 1.232e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 1.027e-33, C 2.061e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 8.560e-35, C 1.712e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 1.112e-32 (Drehung +44.46 Grad), C 2.327e-32 (Spiegel -160.92 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 3.404e-33 (Drehung +44.27 Grad), C 1.064e-34 (Drehung -40.51 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.3e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +2.3462e-17-1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +2.0599e-17+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.51e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.350e-32
+  L(U_1) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -2.3462e-17-1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +7.1563e-18-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 5.55e-17, |c| 1.91e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.241e-32
+  L(U_2) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +1.0061e-17-5.7735e-01i, b -1.0061e-17-5.7735e-01i, c +0.0000e+00+2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +8.2634e-19-5.7735e-01i, b -3.0664e-18-5.7735e-01i, c -2.8625e-18+1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.414e+00, 0.0e+00/1.414e+00, 0.0e+00/1.414e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 4.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 2.026e-32, C 2.664e-32, Zirk 4.444e-01, Rest 1.232e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 1.027e-33, C 2.061e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 8.560e-35, C 1.712e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 1.112e-32 (Drehung -135.54 Grad), C 2.327e-32 (Spiegel +19.08 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 3.404e-33 (Drehung -135.73 Grad), C 1.064e-34 (Drehung +139.49 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.2e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -2.3462e-17+1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -2.0599e-17-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.51e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.350e-32
+  R(U_1) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +2.3462e-17+1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -7.1563e-18+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 5.55e-17, |c| 1.91e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.241e-32
+  R(U_2) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.0061e-17+5.7735e-01i, c +0.0000e+00-2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -8.2634e-19+5.7735e-01i, b +3.0664e-18+5.7735e-01i, c +2.8625e-18-1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+
+--- Lage (G-) n2=-n0n1, delta = pi/12 (15.000000 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.000e+00, 0.0e+00/1.000e+00, 7.9e-17/1.000e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 2.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.197e-32, C 2.694e-32, Zirk 4.444e-01, Rest 1.137e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 4.709e-34, C 7.237e-34, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.712e-34, C 3.424e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 3.756e-34 (Drehung +123.15 Grad), C 2.972e-33 (Drehung +40.65 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 2.229e-33 (Drehung -115.98 Grad), C 8.048e-34 (Drehung +126.56 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.5e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a +3.5355e-01-2.0412e-01i, b +3.5355e-01-2.0412e-01i, c -7.9817e-18-4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a +3.5355e-01-2.0412e-01i, b +3.5355e-01-2.0412e-01i, c +1.6332e-18-4.3865e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 4.68e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.044e-32
+  L(U_1) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a +3.5355e-01+2.0412e-01i, b +3.5355e-01+2.0412e-01i, c +7.9817e-18-4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a +3.5355e-01+2.0412e-01i, b +3.5355e-01+2.0412e-01i, c -1.6332e-18+1.1638e-17i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 1.18e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.179e-32
+  L(U_2) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a +2.2512e-18+4.0825e-01i, b -2.0542e-18+4.0825e-01i, c +2.7756e-17+1.1198e-18i, Rest 4.08e-01;  abc(H - Zirk.): a -1.0482e-19+4.0825e-01i, b -9.8836e-18+4.0825e-01i, c +3.7371e-17-2.6708e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 9.78e-18, |c| 3.75e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.429e-33, C 8.554e-34, Zirk 3.333e-01, Rest 7.107e-32
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.000e+00, 0.0e+00/1.000e+00, 7.9e-17/1.000e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 2.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.197e-32, C 2.694e-32, Zirk 4.444e-01, Rest 1.137e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 4.709e-34, C 7.237e-34, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.712e-34, C 3.424e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 3.756e-34 (Drehung -56.85 Grad), C 2.972e-33 (Drehung -139.35 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 2.229e-33 (Drehung +64.02 Grad), C 8.048e-34 (Drehung -53.44 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.3e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a -3.5355e-01+2.0412e-01i, b -3.5355e-01+2.0412e-01i, c +7.9817e-18+4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a -3.5355e-01+2.0412e-01i, b -3.5355e-01+2.0412e-01i, c -1.6332e-18+4.3865e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 4.68e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.044e-32
+  R(U_1) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a -3.5355e-01-2.0412e-01i, b -3.5355e-01-2.0412e-01i, c -7.9817e-18+4.3865e-18i, Rest 4.08e-01;  abc(H - Zirk.): a -3.5355e-01-2.0412e-01i, b -3.5355e-01-2.0412e-01i, c +1.6332e-18-1.1638e-17i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 2.78e-17, |c| 1.18e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 8.035e-34, C 5.389e-33, Zirk 3.333e-01, Rest 4.179e-32
+  R(U_2) einzeln: ||H||^2 = 1.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.5773502692] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 6.667e-01
+      abc(H):  a -2.2512e-18-4.0825e-01i, b +2.0542e-18-4.0825e-01i, c -2.7756e-17-1.1198e-18i, Rest 4.08e-01;  abc(H - Zirk.): a +1.0482e-19-4.0825e-01i, b +9.8836e-18-4.0825e-01i, c -3.7371e-17+2.6708e-18i, Rest 4.08e-01;  |a+b| 8.16e-01, |a-b| 9.78e-18, |c| 3.75e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.429e-33, C 8.554e-34, Zirk 3.333e-01, Rest 7.107e-32
+
+--- Lage (G-) n2=-n0n1, delta = pi/12-phi (12.732385 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.111e+00, 7.9e-17/1.111e+00, 0.0e+00/1.111e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 2.470477e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.654e-32, C 2.042e-32, Zirk 4.444e-01, Rest 1.460e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 5.198e-34, C 4.172e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 6.930e-34, C 1.386e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 3.186e-34 (Drehung -95.32 Grad), C 1.987e-33 (Drehung +31.11 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 7.440e-36 (Drehung +90.00 Grad), C 1.693e-33 (Drehung +13.80 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.5e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a +3.9294e-01-2.2687e-01i, b +3.9294e-01-2.2687e-01i, c -5.5182e-18+9.3922e-18i, Rest 4.54e-01;  abc(H - Zirk.): a +3.9294e-01-2.2687e-01i, b +3.9294e-01-2.2687e-01i, c +4.9334e-18-2.3387e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 5.55e-17, |c| 5.46e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.237e-34, C 3.108e-34, Zirk 3.333e-01, Rest 4.980e-32
+  L(U_1) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a +3.9294e-01+2.2687e-01i, b +3.9294e-01+2.2687e-01i, c +5.5182e-18+2.5417e-17i, Rest 4.54e-01;  abc(H - Zirk.): a +3.9294e-01+2.2687e-01i, b +3.9294e-01+2.2687e-01i, c -1.8811e-17+4.1442e-17i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 0.00e+00, |c| 4.55e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.495e-33, C 4.688e-34, Zirk 3.333e-01, Rest 1.835e-32
+  L(U_2) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a +6.8238e-18+4.5373e-01i, b -1.3686e-17+4.5373e-01i, c +0.0000e+00+9.1817e-18i, Rest 4.54e-01;  abc(H - Zirk.): a +3.6929e-19+4.5373e-01i, b -1.9833e-18+4.5373e-01i, c +2.6476e-17+8.0123e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 2.35e-18, |c| 2.77e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.379e-33, C 9.896e-34, Zirk 3.333e-01, Rest 5.630e-32
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.111e+00, 7.9e-17/1.111e+00, 0.0e+00/1.111e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 2.470477e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.654e-32, C 2.042e-32, Zirk 4.444e-01, Rest 1.460e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 5.198e-34, C 4.172e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 6.930e-34, C 1.386e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 3.186e-34 (Drehung +84.68 Grad), C 1.987e-33 (Drehung -148.89 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 7.440e-36 (Drehung -90.00 Grad), C 1.693e-33 (Drehung -166.20 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.3e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a -3.9294e-01+2.2687e-01i, b -3.9294e-01+2.2687e-01i, c +5.5182e-18-9.3922e-18i, Rest 4.54e-01;  abc(H - Zirk.): a -3.9294e-01+2.2687e-01i, b -3.9294e-01+2.2687e-01i, c -4.9334e-18+2.3387e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 5.55e-17, |c| 5.46e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.237e-34, C 3.108e-34, Zirk 3.333e-01, Rest 4.980e-32
+  R(U_1) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, 0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a -3.9294e-01-2.2687e-01i, b -3.9294e-01-2.2687e-01i, c -5.5182e-18-2.5417e-17i, Rest 4.54e-01;  abc(H - Zirk.): a -3.9294e-01-2.2687e-01i, b -3.9294e-01-2.2687e-01i, c +1.8811e-17-4.1442e-17i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 0.00e+00, |c| 4.55e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.495e-33, C 4.688e-34, Zirk 3.333e-01, Rest 1.835e-32
+  R(U_2) einzeln: ||H||^2 = 1.235239e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.6416745267] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 8.235e-01
+      abc(H):  a -6.8238e-18-4.5373e-01i, b +1.3686e-17-4.5373e-01i, c +0.0000e+00-9.1817e-18i, Rest 4.54e-01;  abc(H - Zirk.): a -3.6929e-19-4.5373e-01i, b +1.9833e-18-4.5373e-01i, c -2.6476e-17-8.0123e-18i, Rest 4.54e-01;  |a+b| 9.07e-01, |a-b| 2.35e-18, |c| 2.77e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.379e-33, C 9.896e-34, Zirk 3.333e-01, Rest 5.630e-32
+
+--- Lage (G-) n2=-n0n1, delta = 0 (Kontrolle) (0.000000 Grad) ---
+  L(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.414e+00, 0.0e+00/1.414e+00, 0.0e+00/1.414e+00
+  L(V(u))  [u = e1, e2]: ||H||^2 = 4.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 2.026e-32, C 2.664e-32, Zirk 4.444e-01, Rest 1.232e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 1.027e-33, C 2.061e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 8.560e-35, C 1.712e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 1.112e-32 (Drehung -135.54 Grad), C 2.327e-32 (Spiegel +19.08 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 3.404e-33 (Drehung -135.73 Grad), C 1.064e-34 (Drehung +139.49 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.3e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  L(U_0) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -2.3462e-17+1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -2.0599e-17-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.51e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.350e-32
+  L(U_1) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +2.3462e-17+1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -7.1563e-18+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 5.55e-17, |c| 1.91e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.241e-32
+  L(U_2) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.0061e-17+5.7735e-01i, c +0.0000e+00-2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -8.2634e-19+5.7735e-01i, b +3.0664e-18+5.7735e-01i, c +2.8625e-18-1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  R(V(u)): Symmetrie der Kompression: ||sym||/||anti|| je M_c: 0.0e+00/1.414e+00, 0.0e+00/1.414e+00, 0.0e+00/1.414e+00
+  R(V(u))  [u = e1, e2]: ||H||^2 = 4.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 2.026e-32, C 2.664e-32, Zirk 4.444e-01, Rest 1.232e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 1.027e-33, C 2.061e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 8.560e-35, C 1.712e-34, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 1.112e-32 (Drehung +44.46 Grad), C 2.327e-32 (Spiegel -160.92 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 3.404e-33 (Drehung +44.27 Grad), C 1.064e-34 (Drehung -40.51 Grad), Rest 5.556e-01
+      Linearitaet H(u) = u1 H(e1) + u2 H(e2): max Abweichung 5 Zufalls-u: 2.2e-16; die Zerlegung ist u-unabhaengig (lineare Abbildung R^2 -> Matrizen), Zufalls-u liefern dieselben Anteile
+  R(U_0) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +2.3462e-17-1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +2.0599e-17+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.51e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.350e-32
+  R(U_1) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -2.3462e-17-1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +7.1563e-18-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 5.55e-17, |c| 1.91e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.853e-33, C 6.489e-33, Zirk 3.333e-01, Rest 6.241e-32
+  R(U_2) einzeln: ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +1.0061e-17-5.7735e-01i, b -1.0061e-17-5.7735e-01i, c +0.0000e+00+2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +8.2634e-19-5.7735e-01i, b -3.0664e-18-5.7735e-01i, c -2.8625e-18+1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+
+======================================================================================================================
+K2  Op in {G, L(e8), R(e8), S(pi/6), S(pi/3)}: Kompression (konstante 3x3-Matrix), Zerlegung
+======================================================================================================================
+
+--- Lage (N) e1,e2,e4, delta = pi/12 ---
+  G: ||M_sym|| = 9.880e-18, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 9.8e-35)
+  L(e8): ||M_sym|| = 1.976e-17, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 3.9e-34)
+  R(e8): ||M_sym|| = 1.976e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 3.9e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a -5.5045e-17+3.3627e-17i, b +5.5511e-17-3.1443e-17i, c -9.5542e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -3.2049e-17+1.8504e-17i, b +3.2049e-17-1.8504e-17i, c -1.8504e-17-3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.752e-34, T 1.094e-32, C 1.882e-33, Zirk 1.000e+00, Rest 1.122e-31
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.095e-31
+      abc(H):  a -4.3565e-18+3.2049e-17i, b +0.0000e+00-5.5511e-17i, c -8.7561e-17+1.5403e-18i, Rest 8.66e-01;  abc(H - Zirk.): a -0.0000e+00+3.7007e-17i, b +0.0000e+00-3.7007e-17i, c -3.7007e-17+0.0000e+00i, Rest 2.59e-16;  |a+b| 1.23e-32, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.246e-32, C 4.265e-33, Zirk 1.000e+00, Rest 4.682e-32
+
+--- Lage (N) e1,e2,e4, delta = pi/12-phi ---
+  G: ||M_sym|| = 8.166e-18, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 6.7e-35)
+  L(e8): ||M_sym|| = 1.633e-17, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 2.7e-34)
+  R(e8): ||M_sym|| = 1.633e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 2.7e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 9.861e-32
+      abc(H):  a -5.5045e-17+3.3627e-17i, b +5.5511e-17-3.1443e-17i, c -9.5542e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -6.4099e-17+3.7007e-17i, b +6.4099e-17-3.7007e-17i, c -3.7007e-17-6.4099e-17i, Rest 1.48e-16;  |a+b| 0.00e+00, |a-b| 1.48e-16, |c| 7.40e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.613e-33, C 5.087e-33, Zirk 1.000e+00, Rest 8.705e-32
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 6.163e-32
+      abc(H):  a -3.6406e-17+0.0000e+00i, b +5.5511e-17+6.4099e-17i, c -5.5511e-17-6.9996e-17i, Rest 8.66e-01;  abc(H - Zirk.): a -6.4099e-17-1.2805e-33i, b +6.4099e-17+1.2805e-33i, c +8.3969e-33-6.4099e-17i, Rest 1.11e-16;  |a+b| 0.00e+00, |a-b| 1.28e-16, |c| 6.41e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 3.424e-34, T 3.638e-33, C 7.810e-35, Zirk 1.000e+00, Rest 2.834e-31
+
+--- Lage (N) e1,e2,e4, delta = 0 (Kontrolle) ---
+  G: ||M_sym|| = 1.303e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 1.7e-34)
+  L(e8): ||M_sym|| = 2.607e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 6.8e-34)
+  R(e8): ||M_sym|| = 2.607e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 6.8e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.095e-31
+      abc(H):  a -5.5045e-17-3.0471e-17i, b +5.5511e-17+3.2655e-17i, c -3.1443e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -3.2049e-17-1.8504e-17i, b +3.2049e-17+1.8504e-17i, c +1.8504e-17-3.2049e-17i, Rest 2.59e-16;  |a+b| 1.38e-32, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.752e-34, T 4.613e-33, C 2.859e-33, Zirk 1.000e+00, Rest 8.620e-32
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 3.328e-31
+      abc(H):  a -4.3565e-18+0.0000e+00i, b +0.0000e+00+8.5876e-18i, c -5.5511e-17+1.5403e-18i, Rest 8.66e-01;  abc(H - Zirk.): a +6.1630e-33+8.4844e-33i, b -0.0000e+00+9.0511e-33i, c +1.2865e-32+0.0000e+00i, Rest 3.33e-16;  |a+b| 1.86e-32, |a-b| 6.19e-33, |c| 1.29e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.246e-32, C 9.763e-35, Zirk 1.000e+00, Rest 1.936e-31
+
+--- Lage (G+) n2=+n0n1, delta = pi/12 ---
+  G: ||M_sym|| = 9.880e-18, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 9.8e-35)
+  L(e8): ||M_sym|| = 1.976e-17, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 3.9e-34)
+  R(e8): ||M_sym|| = 1.976e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 3.9e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a -5.5045e-17+3.3627e-17i, b +5.5511e-17-3.1443e-17i, c -9.5542e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -3.2049e-17+1.8504e-17i, b +3.2049e-17-1.8504e-17i, c -1.8504e-17-3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.752e-34, T 1.094e-32, C 1.882e-33, Zirk 1.000e+00, Rest 1.122e-31
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.095e-31
+      abc(H):  a -4.3565e-18+3.2049e-17i, b +0.0000e+00-5.5511e-17i, c -8.7561e-17+1.5403e-18i, Rest 8.66e-01;  abc(H - Zirk.): a -0.0000e+00+3.7007e-17i, b +0.0000e+00-3.7007e-17i, c -3.7007e-17+0.0000e+00i, Rest 2.59e-16;  |a+b| 1.23e-32, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.246e-32, C 4.265e-33, Zirk 1.000e+00, Rest 4.682e-32
+
+--- Lage (G+) n2=+n0n1, delta = pi/12-phi ---
+  G: ||M_sym|| = 8.166e-18, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 6.7e-35)
+  L(e8): ||M_sym|| = 1.633e-17, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 2.7e-34)
+  R(e8): ||M_sym|| = 1.633e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 2.7e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 9.861e-32
+      abc(H):  a -5.5045e-17+3.3627e-17i, b +5.5511e-17-3.1443e-17i, c -9.5542e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -6.4099e-17+3.7007e-17i, b +6.4099e-17-3.7007e-17i, c -3.7007e-17-6.4099e-17i, Rest 1.48e-16;  |a+b| 0.00e+00, |a-b| 1.48e-16, |c| 7.40e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.613e-33, C 5.087e-33, Zirk 1.000e+00, Rest 8.705e-32
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 6.163e-32
+      abc(H):  a -3.6406e-17+0.0000e+00i, b +5.5511e-17+6.4099e-17i, c -5.5511e-17-6.9996e-17i, Rest 8.66e-01;  abc(H - Zirk.): a -6.4099e-17-1.2805e-33i, b +6.4099e-17+1.2805e-33i, c +8.3969e-33-6.4099e-17i, Rest 1.11e-16;  |a+b| 0.00e+00, |a-b| 1.28e-16, |c| 6.41e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 3.424e-34, T 3.638e-33, C 7.810e-35, Zirk 1.000e+00, Rest 2.834e-31
+
+--- Lage (G+) n2=+n0n1, delta = 0 (Kontrolle) ---
+  G: ||M_sym|| = 1.303e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 1.7e-34)
+  L(e8): ||M_sym|| = 2.607e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 6.8e-34)
+  R(e8): ||M_sym|| = 2.607e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 6.8e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.095e-31
+      abc(H):  a -5.5045e-17-3.0471e-17i, b +5.5511e-17+3.2655e-17i, c -3.1443e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -3.2049e-17-1.8504e-17i, b +3.2049e-17+1.8504e-17i, c +1.8504e-17-3.2049e-17i, Rest 2.59e-16;  |a+b| 1.38e-32, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.752e-34, T 4.613e-33, C 2.859e-33, Zirk 1.000e+00, Rest 8.620e-32
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 3.328e-31
+      abc(H):  a -4.3565e-18+0.0000e+00i, b +0.0000e+00+8.5876e-18i, c -5.5511e-17+1.5403e-18i, Rest 8.66e-01;  abc(H - Zirk.): a +6.1630e-33+8.4844e-33i, b -0.0000e+00+9.0511e-33i, c +1.2865e-32+0.0000e+00i, Rest 3.33e-16;  |a+b| 1.86e-32, |a-b| 6.19e-33, |c| 1.29e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.246e-32, C 9.763e-35, Zirk 1.000e+00, Rest 1.936e-31
+
+--- Lage (G-) n2=-n0n1, delta = pi/12 ---
+  G: ||M_sym|| = 9.880e-18, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 9.8e-35)
+  L(e8): ||M_sym|| = 1.976e-17, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 3.9e-34)
+  R(e8): ||M_sym|| = 1.976e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 3.9e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a -5.5045e-17+3.3627e-17i, b +5.5511e-17-3.1443e-17i, c -9.5542e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -3.2049e-17+1.8504e-17i, b +3.2049e-17-1.8504e-17i, c -1.8504e-17-3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.752e-34, T 1.094e-32, C 1.882e-33, Zirk 1.000e+00, Rest 1.122e-31
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.095e-31
+      abc(H):  a -4.3565e-18+3.2049e-17i, b +0.0000e+00-5.5511e-17i, c -8.7561e-17+1.5403e-18i, Rest 8.66e-01;  abc(H - Zirk.): a -0.0000e+00+3.7007e-17i, b +0.0000e+00-3.7007e-17i, c -3.7007e-17+0.0000e+00i, Rest 2.59e-16;  |a+b| 1.23e-32, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.246e-32, C 4.265e-33, Zirk 1.000e+00, Rest 4.682e-32
+
+--- Lage (G-) n2=-n0n1, delta = pi/12-phi ---
+  G: ||M_sym|| = 8.166e-18, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 6.7e-35)
+  L(e8): ||M_sym|| = 1.633e-17, ||M_anti|| = 0.000e+00; M = [[-0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 2.7e-34)
+  R(e8): ||M_sym|| = 1.633e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 2.7e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 9.861e-32
+      abc(H):  a -5.5045e-17+3.3627e-17i, b +5.5511e-17-3.1443e-17i, c -9.5542e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -6.4099e-17+3.7007e-17i, b +6.4099e-17-3.7007e-17i, c -3.7007e-17-6.4099e-17i, Rest 1.48e-16;  |a+b| 0.00e+00, |a-b| 1.48e-16, |c| 7.40e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.613e-33, C 5.087e-33, Zirk 1.000e+00, Rest 8.705e-32
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 6.163e-32
+      abc(H):  a -3.6406e-17+0.0000e+00i, b +5.5511e-17+6.4099e-17i, c -5.5511e-17-6.9996e-17i, Rest 8.66e-01;  abc(H - Zirk.): a -6.4099e-17-1.2805e-33i, b +6.4099e-17+1.2805e-33i, c +8.3969e-33-6.4099e-17i, Rest 1.11e-16;  |a+b| 0.00e+00, |a-b| 1.28e-16, |c| 6.41e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 3.424e-34, T 3.638e-33, C 7.810e-35, Zirk 1.000e+00, Rest 2.834e-31
+
+--- Lage (G-) n2=-n0n1, delta = 0 (Kontrolle) ---
+  G: ||M_sym|| = 1.303e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  G (H = Msym + i Manti): H = 0 (||H||^2 = 1.7e-34)
+  L(e8): ||M_sym|| = 2.607e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, -0.0]]
+  L(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 6.8e-34)
+  R(e8): ||M_sym|| = 2.607e-17, ||M_anti|| = 0.000e+00; M = [[0.0, 0.0, 0.0], [0.0, -0.0, 0.0], [0.0, 0.0, 0.0]]
+  R(e8) (H = Msym + i Manti): H = 0 (||H||^2 = 6.8e-34)
+  S(pi/6): ||M_sym|| = 1.673e+00, ||M_anti|| = 0.000e+00; M = [[0.965926, 0.0, 0.0], [0.0, 0.965926, 0.0], [0.0, 0.0, 0.965926]]
+  S(pi/6) (H = Msym + i Manti): ||H||^2 = 2.799038e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.6730326075, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.095e-31
+      abc(H):  a -5.5045e-17-3.0471e-17i, b +5.5511e-17+3.2655e-17i, c -3.1443e-17-5.4333e-17i, Rest 9.66e-01;  abc(H - Zirk.): a -3.2049e-17-1.8504e-17i, b +3.2049e-17+1.8504e-17i, c +1.8504e-17-3.2049e-17i, Rest 2.59e-16;  |a+b| 1.38e-32, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.752e-34, T 4.613e-33, C 2.859e-33, Zirk 1.000e+00, Rest 8.620e-32
+  S(pi/3): ||M_sym|| = 1.500e+00, ||M_anti|| = 0.000e+00; M = [[0.866025, 0.0, 0.0], [0.0, 0.866025, 0.0], [0.0, 0.0, 0.866025]]
+  S(pi/3) (H = Msym + i Manti): ||H||^2 = 2.250000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [1.5, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 3.328e-31
+      abc(H):  a -4.3565e-18+0.0000e+00i, b +0.0000e+00+8.5876e-18i, c -5.5511e-17+1.5403e-18i, Rest 8.66e-01;  abc(H - Zirk.): a +6.1630e-33+8.4844e-33i, b -0.0000e+00+9.0511e-33i, c +1.2865e-32+0.0000e+00i, Rest 3.33e-16;  |a+b| 1.86e-32, |a-b| 6.19e-33, |c| 1.29e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.246e-32, C 9.763e-35, Zirk 1.000e+00, Rest 1.936e-31
+
+======================================================================================================================
+K3  zweite Ordnung (Bericht): L(U_c)L(U_c'), {L(V(u)), G}, L(V(u))^2
+======================================================================================================================
+
+--- Lage (N) e1,e2,e4, delta = pi/12 ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  L(U_0)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.7669e-18-5.7735e-01i, b -5.7669e-18-5.7735e-01i, c +0.0000e+00+8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a +2.0659e-18-5.7735e-01i, b -1.2318e-17-5.7735e-01i, c -7.1563e-18+3.7185e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 1.44e-17, |c| 8.06e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 5.635e-34, Zirk 3.333e-01, Rest 4.011e-32
+  L(U_0)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_1)L(U_0): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.4731e-18+5.7735e-01i, c +1.1102e-16+2.8834e-18i, Rest 5.77e-01;  abc(H - Zirk.): a -4.7366e-18+5.7735e-01i, b +1.6352e-18+5.7735e-01i, c +3.4912e-17-9.0601e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 6.37e-18, |c| 3.61e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.138e-33, C 1.205e-33, Zirk 3.333e-01, Rest 3.501e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  L(U_1)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.782e-32
+  L(U_2)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_2)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.782e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 8.9e-16
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, -0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.484e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +8.9665e-34-6.1679e-18i, b +0.0000e+00+6.1679e-18i, c -1.2336e-17-6.0570e-33i, Rest 2.22e-16;  |a+b| 8.52e-33, |a-b| 1.23e-17, |c| 1.23e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 2.952e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.506505e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (N) e1,e2,e4, delta = pi/12-phi ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.465e-32
+      abc(H):  a +3.2049e-17-2.0121e-17i, b -5.5511e-17+2.0121e-17i, c +1.3973e-16+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 7.40e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 1.797e-32, C 2.476e-33, Zirk 1.000e+00, Rest 5.019e-32
+  L(U_0)L(U_1): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.7669e-18-5.7735e-01i, b +5.9640e-18-5.7735e-01i, c +0.0000e+00+8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a +4.7366e-18-5.7735e-01i, b -1.7660e-17-5.7735e-01i, c +2.0599e-17-6.9646e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 2.24e-17, |c| 2.17e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 4.836e-33, C 1.342e-34, Zirk 3.333e-01, Rest 5.732e-32
+  L(U_0)L(U_2): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-6.9866e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +3.2330e-17-6.9866e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 7.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.924e-33, C 2.392e-32, Zirk 3.333e-01, Rest 2.166e-32
+  L(U_1)L(U_0): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.7669e-18+5.7735e-01i, b -5.9640e-18+5.7735e-01i, c +0.0000e+00-8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a -4.7366e-18+5.7735e-01i, b +1.7660e-17+5.7735e-01i, c -2.0599e-17+6.9646e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 2.24e-17, |c| 2.17e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 4.836e-33, C 1.342e-34, Zirk 3.333e-01, Rest 5.732e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(U_1)L(U_2): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -8.5876e-18+4.6404e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +3.6624e-17+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 3.93e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.508e-33, C 6.594e-33, Zirk 3.333e-01, Rest 5.013e-32
+  L(U_2)L(U_0): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+6.9866e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -3.2330e-17+6.9866e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 7.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.924e-33, C 2.392e-32, Zirk 3.333e-01, Rest 2.166e-32
+  L(U_2)L(U_1): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +8.5876e-18-4.6404e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -3.6624e-17-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 3.93e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.508e-33, C 6.594e-33, Zirk 3.333e-01, Rest 5.013e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 3.698e-32
+      abc(H):  a -2.3462e-17-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +1.3973e-16-1.1731e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+1.2805e-33i, b +0.0000e+00-1.2805e-33i, c -8.3969e-33+0.0000e+00i, Rest 1.11e-16;  |a+b| 0.00e+00, |a-b| 2.56e-33, |c| 8.40e-33
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 6.822e-33, Zirk 1.000e+00, Rest 3.333e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 8.9e-16
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.140151e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (N) e1,e2,e4, delta = 0 (Kontrolle) ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.233e-32
+      abc(H):  a +3.2049e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +7.5632e-17+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17+1.8504e-17i, b -3.2049e-17-1.8504e-17i, c -1.8504e-17+3.2049e-17i, Rest 3.70e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.961e-32, C 8.066e-33, Zirk 1.000e+00, Rest 6.435e-32
+  L(U_0)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +1.0061e-17-5.7735e-01i, b -1.0061e-17-5.7735e-01i, c +0.0000e+00+2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +8.2634e-19-5.7735e-01i, b -3.0664e-18-5.7735e-01i, c -2.8625e-18+1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  L(U_0)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_1)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.0061e-17+5.7735e-01i, c +0.0000e+00-2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -8.2634e-19+5.7735e-01i, b +3.0664e-18+5.7735e-01i, c +2.8625e-18-1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(U_1)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -8.5876e-18-1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +8.8684e-18+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 1.69e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 1.242e-33, Zirk 3.333e-01, Rest 1.895e-32
+  L(U_2)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_2)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +8.5876e-18+1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -8.8684e-18-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 1.69e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 1.242e-33, Zirk 3.333e-01, Rest 1.895e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.233e-32
+      abc(H):  a +3.2049e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +7.5632e-17+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17+1.8504e-17i, b -3.2049e-17-1.8504e-17i, c -1.8504e-17+3.2049e-17i, Rest 3.70e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.961e-32, C 8.066e-33, Zirk 1.000e+00, Rest 6.435e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 3.6e-15
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 4.930e-32
+      abc(H):  a +6.4099e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +2.0121e-17+5.9805e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +6.4099e-17+3.7007e-17i, b -6.4099e-17-3.7007e-17i, c -3.7007e-17+6.4099e-17i, Rest 7.40e-17;  |a+b| 0.00e+00, |a-b| 1.48e-16, |c| 7.40e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 1.876e-32, C 6.725e-33, Zirk 1.000e+00, Rest 5.025e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.818078e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (G+) n2=+n0n1, delta = pi/12 ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  L(U_0)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.7669e-18-5.7735e-01i, b -5.7669e-18-5.7735e-01i, c +0.0000e+00+8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a +2.0659e-18-5.7735e-01i, b -1.2318e-17-5.7735e-01i, c -7.1563e-18+3.7185e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 1.44e-17, |c| 8.06e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 5.635e-34, Zirk 3.333e-01, Rest 4.011e-32
+  L(U_0)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_1)L(U_0): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.4731e-18+5.7735e-01i, c +1.1102e-16+2.8834e-18i, Rest 5.77e-01;  abc(H - Zirk.): a -4.7366e-18+5.7735e-01i, b +1.6352e-18+5.7735e-01i, c +3.4912e-17-9.0601e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 6.37e-18, |c| 3.61e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.138e-33, C 1.205e-33, Zirk 3.333e-01, Rest 3.501e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  L(U_1)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.782e-32
+  L(U_2)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_2)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.782e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 2.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 3.276e-32, C 6.738e-32, Zirk 4.444e-01, Rest 2.118e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 3.292e-33, C 5.660e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.198e-33, C 2.397e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 1.718e-33 (Drehung +18.59 Grad), C 4.078e-33 (Spiegel +74.14 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 8.323e-34 (Drehung +6.03 Grad), C 5.602e-34 (Drehung +136.69 Grad), Rest 5.556e-01
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 8.9e-16
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, -0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.484e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +8.9665e-34-6.1679e-18i, b +0.0000e+00+6.1679e-18i, c -1.2336e-17-6.0570e-33i, Rest 2.22e-16;  |a+b| 8.52e-33, |a-b| 1.23e-17, |c| 1.23e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 2.952e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.506505e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (G+) n2=+n0n1, delta = pi/12-phi ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.465e-32
+      abc(H):  a +3.2049e-17-2.0121e-17i, b -5.5511e-17+2.0121e-17i, c +1.3973e-16+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 7.40e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 1.797e-32, C 2.476e-33, Zirk 1.000e+00, Rest 5.019e-32
+  L(U_0)L(U_1): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.7669e-18-5.7735e-01i, b +5.9640e-18-5.7735e-01i, c +0.0000e+00+8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a +4.7366e-18-5.7735e-01i, b -1.7660e-17-5.7735e-01i, c +2.0599e-17-6.9646e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 2.24e-17, |c| 2.17e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 4.836e-33, C 1.342e-34, Zirk 3.333e-01, Rest 5.732e-32
+  L(U_0)L(U_2): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-6.9866e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +3.2330e-17-6.9866e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 7.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.924e-33, C 2.392e-32, Zirk 3.333e-01, Rest 2.166e-32
+  L(U_1)L(U_0): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.7669e-18+5.7735e-01i, b -5.9640e-18+5.7735e-01i, c +0.0000e+00-8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a -4.7366e-18+5.7735e-01i, b +1.7660e-17+5.7735e-01i, c -2.0599e-17+6.9646e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 2.24e-17, |c| 2.17e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 4.836e-33, C 1.342e-34, Zirk 3.333e-01, Rest 5.732e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(U_1)L(U_2): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -8.5876e-18+4.6404e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +3.6624e-17+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 3.93e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.508e-33, C 6.594e-33, Zirk 3.333e-01, Rest 5.013e-32
+  L(U_2)L(U_0): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+6.9866e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -3.2330e-17+6.9866e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 7.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.924e-33, C 2.392e-32, Zirk 3.333e-01, Rest 2.166e-32
+  L(U_2)L(U_1): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +8.5876e-18-4.6404e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -3.6624e-17-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 3.93e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.508e-33, C 6.594e-33, Zirk 3.333e-01, Rest 5.013e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 3.698e-32
+      abc(H):  a -2.3462e-17-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +1.3973e-16-1.1731e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+1.2805e-33i, b +0.0000e+00-1.2805e-33i, c -8.3969e-33+0.0000e+00i, Rest 1.11e-16;  |a+b| 0.00e+00, |a-b| 2.56e-33, |c| 8.40e-33
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 6.822e-33, Zirk 1.000e+00, Rest 3.333e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 1.529523e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.834e-32, C 1.529e-32, Zirk 4.444e-01, Rest 1.176e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 3.599e-33, C 2.045e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.119e-33, C 2.239e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 1.359e-33 (Drehung +75.68 Grad), C 4.631e-33 (Spiegel +157.12 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel +120.00 Grad), T 5.557e-34 (Drehung -143.97 Grad), C 2.018e-34 (Drehung +53.59 Grad), Rest 5.556e-01
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 3.6e-15
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.140151e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (G+) n2=+n0n1, delta = 0 (Kontrolle) ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.233e-32
+      abc(H):  a +3.2049e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +7.5632e-17+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17+1.8504e-17i, b -3.2049e-17-1.8504e-17i, c -1.8504e-17+3.2049e-17i, Rest 3.70e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.961e-32, C 8.066e-33, Zirk 1.000e+00, Rest 6.435e-32
+  L(U_0)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +1.0061e-17-5.7735e-01i, b -1.0061e-17-5.7735e-01i, c +0.0000e+00+2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +8.2634e-19-5.7735e-01i, b -3.0664e-18-5.7735e-01i, c -2.8625e-18+1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  L(U_0)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_1)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.0061e-17+5.7735e-01i, c +0.0000e+00-2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -8.2634e-19+5.7735e-01i, b +3.0664e-18+5.7735e-01i, c +2.8625e-18-1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(U_1)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -8.5876e-18-1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +8.8684e-18+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 1.69e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 1.242e-33, Zirk 3.333e-01, Rest 1.895e-32
+  L(U_2)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_2)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +8.5876e-18+1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -8.8684e-18-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 1.69e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 1.242e-33, Zirk 3.333e-01, Rest 1.895e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.233e-32
+      abc(H):  a +3.2049e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +7.5632e-17+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17+1.8504e-17i, b -3.2049e-17-1.8504e-17i, c -1.8504e-17+3.2049e-17i, Rest 3.70e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.961e-32, C 8.066e-33, Zirk 1.000e+00, Rest 6.435e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 2.366499e-30  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0001 / 0.9999)
+      H = 0
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 8.9e-16
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 4.930e-32
+      abc(H):  a +6.4099e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +2.0121e-17+5.9805e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +6.4099e-17+3.7007e-17i, b -6.4099e-17-3.7007e-17i, c -3.7007e-17+6.4099e-17i, Rest 7.40e-17;  |a+b| 0.00e+00, |a-b| 1.48e-16, |c| 7.40e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 1.876e-32, C 6.725e-33, Zirk 1.000e+00, Rest 5.025e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.818078e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (G-) n2=-n0n1, delta = pi/12 ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  L(U_0)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.7669e-18-5.7735e-01i, b -5.7669e-18-5.7735e-01i, c +0.0000e+00+8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a +2.0659e-18-5.7735e-01i, b -1.2318e-17-5.7735e-01i, c -7.1563e-18+3.7185e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 1.44e-17, |c| 8.06e-18
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 5.635e-34, Zirk 3.333e-01, Rest 4.011e-32
+  L(U_0)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_1)L(U_0): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.4731e-18+5.7735e-01i, c +1.1102e-16+2.8834e-18i, Rest 5.77e-01;  abc(H - Zirk.): a -4.7366e-18+5.7735e-01i, b +1.6352e-18+5.7735e-01i, c +3.4912e-17-9.0601e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 6.37e-18, |c| 3.61e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.138e-33, C 1.205e-33, Zirk 3.333e-01, Rest 3.501e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  L(U_1)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.782e-32
+  L(U_2)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_2)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.782e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.479e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+2.5610e-33i, b +0.0000e+00-2.5610e-33i, c -1.6794e-32+0.0000e+00i, Rest 2.22e-16;  |a+b| 0.00e+00, |a-b| 5.12e-33, |c| 1.68e-32
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 3.141e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 2.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 3.276e-32, C 6.738e-32, Zirk 4.444e-01, Rest 2.118e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 3.292e-33, C 5.660e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.198e-33, C 2.397e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 1.718e-33 (Drehung -161.41 Grad), C 4.078e-33 (Spiegel -105.86 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 8.323e-34 (Drehung -173.97 Grad), C 5.602e-34 (Drehung -43.31 Grad), Rest 5.556e-01
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 4.4e-16
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, -0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.484e-31
+      abc(H):  a +0.0000e+00-1.1534e-17i, b -0.0000e+00+1.1534e-17i, c +7.5632e-17+0.0000e+00i, Rest 1.00e+00;  abc(H - Zirk.): a +8.9665e-34-6.1679e-18i, b +0.0000e+00+6.1679e-18i, c -1.2336e-17-6.0570e-33i, Rest 2.22e-16;  |a+b| 8.52e-33, |a-b| 1.23e-17, |c| 1.23e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 4.895e-33, C 6.513e-34, Zirk 1.000e+00, Rest 2.952e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.506505e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (G-) n2=-n0n1, delta = pi/12-phi ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 2.465e-32
+      abc(H):  a +3.2049e-17-2.0121e-17i, b -5.5511e-17+2.0121e-17i, c +1.3973e-16+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 7.40e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 1.797e-32, C 2.476e-33, Zirk 1.000e+00, Rest 5.019e-32
+  L(U_0)L(U_1): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.7669e-18-5.7735e-01i, b +5.9640e-18-5.7735e-01i, c +0.0000e+00+8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a +4.7366e-18-5.7735e-01i, b -1.7660e-17-5.7735e-01i, c +2.0599e-17-6.9646e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 2.24e-17, |c| 2.17e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 4.836e-33, C 1.342e-34, Zirk 3.333e-01, Rest 5.732e-32
+  L(U_0)L(U_2): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-6.9866e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +3.2330e-17-6.9866e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 7.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.924e-33, C 2.392e-32, Zirk 3.333e-01, Rest 2.166e-32
+  L(U_1)L(U_0): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.7669e-18+5.7735e-01i, b -5.9640e-18+5.7735e-01i, c +0.0000e+00-8.8475e-18i, Rest 5.77e-01;  abc(H - Zirk.): a -4.7366e-18+5.7735e-01i, b +1.7660e-17+5.7735e-01i, c -2.0599e-17+6.9646e-18i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 2.24e-17, |c| 2.17e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 4.836e-33, C 1.342e-34, Zirk 3.333e-01, Rest 5.732e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(U_1)L(U_2): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, -0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -8.5876e-18+4.6404e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +3.6624e-17+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 3.93e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.508e-33, C 6.594e-33, Zirk 3.333e-01, Rest 5.013e-32
+  L(U_2)L(U_0): ||M_sym|| 1.570e-16, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+6.9866e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -3.2330e-17+6.9866e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 7.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 6.924e-33, C 2.392e-32, Zirk 3.333e-01, Rest 2.166e-32
+  L(U_2)L(U_1): ||M_sym|| 7.850e-17, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +8.5876e-18-4.6404e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -3.6624e-17-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 3.93e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 2.508e-33, C 6.594e-33, Zirk 3.333e-01, Rest 5.013e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 3.698e-32
+      abc(H):  a -2.3462e-17-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +1.3973e-16-1.1731e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +0.0000e+00+1.2805e-33i, b +0.0000e+00-1.2805e-33i, c -8.3969e-33+0.0000e+00i, Rest 1.11e-16;  |a+b| 0.00e+00, |a-b| 2.56e-33, |c| 8.40e-33
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 6.822e-33, Zirk 1.000e+00, Rest 3.333e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 1.529523e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0000 / 1.0000)
+      allg. J + Zirk.:  S 5.556e-01, T 1.834e-32, C 1.529e-32, Zirk 4.444e-01, Rest 1.176e-31
+      allg. J ohne Zirk.: S 5.556e-01, T 3.599e-33, C 2.045e-33, Rest 4.444e-01;  je Linie allein: S 5.556e-01, T 1.119e-33, C 2.239e-33, Zirk 4.444e-01
+      orth. J + Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 1.359e-33 (Drehung -104.32 Grad), C 4.631e-33 (Spiegel -22.88 Grad), Zirk 4.444e-01, Rest 1.111e-01
+      orth. J ohne Zirk.:  S 4.444e-01 (Spiegel -60.00 Grad), T 5.557e-34 (Drehung +36.03 Grad), C 2.018e-34 (Drehung -126.41 Grad), Rest 5.556e-01
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 8.9e-16
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.140151e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+--- Lage (G-) n2=-n0n1, delta = 0 (Kontrolle) ---
+  L(U_0)L(U_0): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_0)L(U_0): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.233e-32
+      abc(H):  a +3.2049e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +7.5632e-17+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17+1.8504e-17i, b -3.2049e-17-1.8504e-17i, c -1.8504e-17+3.2049e-17i, Rest 3.70e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.961e-32, C 8.066e-33, Zirk 1.000e+00, Rest 6.435e-32
+  L(U_0)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +1.0061e-17-5.7735e-01i, b -1.0061e-17-5.7735e-01i, c +0.0000e+00+2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +8.2634e-19-5.7735e-01i, b -3.0664e-18-5.7735e-01i, c -2.8625e-18+1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  L(U_0)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_0)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c +0.0000e+00-1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01+2.8868e-01i, b +5.0000e-01+2.8868e-01i, c -2.3181e-17+1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_1)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -1.0061e-17+5.7735e-01i, b +1.0061e-17+5.7735e-01i, c +0.0000e+00-2.0578e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -8.2634e-19+5.7735e-01i, b +3.0664e-18+5.7735e-01i, c +2.8625e-18-1.1731e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 3.89e-18, |c| 1.21e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.817e-33, C 3.705e-33, Zirk 3.333e-01, Rest 7.277e-32
+  L(U_1)L(U_1): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_1)L(U_1): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.109e-31
+      abc(H):  a +8.5876e-18-2.0121e-17i, b -0.0000e+00+2.0121e-17i, c +8.4220e-17+4.2938e-18i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17-1.8504e-17i, b -3.2049e-17+1.8504e-17i, c +1.8504e-17+3.2049e-17i, Rest 1.85e-16;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 2.568e-34, T 4.895e-33, C 7.728e-33, Zirk 1.000e+00, Rest 5.675e-32
+  L(U_1)L(U_2): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_1)L(U_2): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, -0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c -8.5876e-18-1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01+2.8868e-01i, b -5.0000e-01+2.8868e-01i, c +8.8684e-18+1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 1.69e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 1.242e-33, Zirk 3.333e-01, Rest 1.895e-32
+  L(U_2)L(U_0): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_0): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c -0.0000e+00+1.0061e-17i, Rest 5.77e-01;  abc(H - Zirk.): a -5.0000e-01-2.8868e-01i, b -5.0000e-01-2.8868e-01i, c +2.3181e-17-1.7695e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 2.92e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 1.093e-32, C 2.932e-33, Zirk 3.333e-01, Rest 4.780e-32
+  L(U_2)L(U_1): ||M_sym|| 0.000e+00, ||M_anti|| 1.414e+00
+  L(U_2)L(U_1): ||H||^2 = 2.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [0.0, 0.0, 0.8164965809] (Anteil 3.333e-01); H - Zirk.: ||.||^2 = 1.333e+00
+      abc(H):  a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c +8.5876e-18+1.3401e-17i, Rest 5.77e-01;  abc(H - Zirk.): a +5.0000e-01-2.8868e-01i, b +5.0000e-01-2.8868e-01i, c -8.8684e-18-1.4354e-17i, Rest 5.77e-01;  |a+b| 1.15e+00, |a-b| 0.00e+00, |c| 1.69e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 6.667e-01, T 3.285e-33, C 1.242e-33, Zirk 3.333e-01, Rest 1.895e-32
+  L(U_2)L(U_2): ||M_sym|| 1.732e+00, ||M_anti|| 0.000e+00
+  L(U_2)L(U_2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 1.233e-32
+      abc(H):  a +3.2049e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +7.5632e-17+4.3780e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +3.2049e-17+1.8504e-17i, b -3.2049e-17-1.8504e-17i, c -1.8504e-17+3.2049e-17i, Rest 3.70e-17;  |a+b| 0.00e+00, |a-b| 7.40e-17, |c| 3.70e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 2.961e-32, C 8.066e-33, Zirk 1.000e+00, Rest 6.435e-32
+  {L(V(u)), G}  [u-linear, u = e1, e2]: ||H||^2 = 0.000000e+00  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: nan / nan)
+      H = 0
+  [L(V(u)), G]  [u-linear, u = e1, e2] (Kontrolle: = L(V'(u)), Kovarianz): ||H||^2 = 2.366499e-30  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 0.0001 / 0.9999)
+      H = 0
+  L(V(u))^2: Zerlegung u^2 = |u|^2 (Singulett) + (u1^2-u2^2, 2u1u2) (E-Paar): max Abweichung 5 Zufalls-u: 4.4e-16
+  L(V(u))^2, Singulett-Teil (Koeff. von |u|^2): ||H||^2 = 3.000000e+00; Zirkulanten (1, T+T^2, U~) Koeff. [-1.7320508076, 0.0, 0.0] (Anteil 1.000e+00); H - Zirk.: ||.||^2 = 4.930e-32
+      abc(H):  a +6.4099e-17+4.3977e-17i, b -5.5511e-17-4.3977e-17i, c +2.0121e-17+5.9805e-17i, Rest 1.00e+00;  abc(H - Zirk.): a +6.4099e-17+3.7007e-17i, b -6.4099e-17-3.7007e-17i, c -3.7007e-17+6.4099e-17i, Rest 7.40e-17;  |a+b| 0.00e+00, |a-b| 1.48e-16, |c| 7.40e-17
+      Stromform (je Linie eigener Vektor w_Z) + Zirk.: S 0.000e+00, T 1.876e-32, C 6.725e-33, Zirk 1.000e+00, Rest 5.025e-32
+  L(V(u))^2, E-Paar (Koeff. von (u1^2-u2^2, 2 u1 u2)), als Dublett behandelt: ||H||^2 = 1.818078e-31  (Anteil Re-symm. / Im-antisymm. Teil der Matrizen: 1.0000 / 0.0000)
+      H = 0
+
+======================================================================================================================
+K1-Zusatz (Bericht)  Koeffizienten der Zirkulanten-Gruppe im u-linearen Teil; Aequivarianz H(R u) gegen T H(u) T^T unter dem Umlauf der Kopien
+======================================================================================================================
+  R mit R u_c = u_(c+1): Rest 1.7e-16, det R = +1.000000
+  (G+) n2=+n0n1, delta pi/12: Zirkulanten-Koeffizienten (Basis 1/sqrt3, (T+T^2)/||.||, U~/||.||; je u1, u2): [-0.0, 0.0, -0.0, 0.0, -0.816497, 0.471405]; Aequivarianz-Rest max|H(R e_j) - T H(e_j) T^T|: T: 1.00e+00, T mit Konj.: 1.15e+00, T^-1: 1.00e+00, T^-1 mit Konj.: 8.66e-01
+  (G+) n2=+n0n1, delta 0 (Kontrolle): Zirkulanten-Koeffizienten (Basis 1/sqrt3, (T+T^2)/||.||, U~/||.||; je u1, u2): [0.0, 0.0, 0.0, 0.0, -1.154701, 0.666667]; Aequivarianz-Rest max|H(R e_j) - T H(e_j) T^T|: T: 1.41e+00, T mit Konj.: 1.63e+00, T^-1: 1.41e+00, T^-1 mit Konj.: 1.22e+00
+  (G-) n2=-n0n1, delta pi/12: Zirkulanten-Koeffizienten (Basis 1/sqrt3, (T+T^2)/||.||, U~/||.||; je u1, u2): [0.0, -0.0, 0.0, -0.0, 0.816497, -0.471405]; Aequivarianz-Rest max|H(R e_j) - T H(e_j) T^T|: T: 1.00e+00, T mit Konj.: 1.15e+00, T^-1: 1.00e+00, T^-1 mit Konj.: 8.66e-01
+  (G-) n2=-n0n1, delta 0 (Kontrolle): Zirkulanten-Koeffizienten (Basis 1/sqrt3, (T+T^2)/||.||, U~/||.||; je u1, u2): [-0.0, -0.0, -0.0, -0.0, 1.154701, -0.666667]; Aequivarianz-Rest max|H(R e_j) - T H(e_j) T^T|: T: 1.41e+00, T mit Konj.: 1.63e+00, T^-1: 1.41e+00, T^-1 mit Konj.: 1.22e+00
+
+======================================================================================================================
+K4  Benutzte Eingaben
+======================================================================================================================
+  Aus dem Bestand (Quelle): Sedenionen, Kopienfelder u(theta, q), U_k = u(2 pi k/3 - delta, n_k), Lagen (N), (G+), (G-), delta = pi/12 bzw. pi/12 - phi (k481, k510, k736/H505);
+  D_theta = sum_i L(u_i(theta)) d_i (+ c G), G = -L(e8)/2 - R(e8), [G, L(e_i)] = L(e_(i+8)) (H327, k554; H288);
+  Matrixseite S, T, C = LBAS, u_c = Dd^T e_c, Zirkulanten 1, T+T^2, U~ = i(T-T^2), Umlauf-Eigenbasis abc (k732; H500/H501).
+  Neu benannt fuer den Test: (i) Kompression <U_a, Op U_b> eines Gleichungs-Operators auf span{U_0,U_1,U_2} als Kopplung (Kopienbasis = Generationsbasis, H265);
+  (ii) V(u) = sum_c <u,u_c> U_c als Richtung der Stoerung (Dublett u -> Feld); (iii) A -> iA fuer antisymmetrische Teile (S8); (iv) Anpassung H(u) ~ sum_Z L_Z(J_Z u) + Zirkulanten:
+  J_Z allgemein (Projektion auf die Linie) bzw. orthogonal (Drehung oder Spiegelung, mal Skala); Zirkulanten-Koeffizienten linear in u.
+  Schwellen: exakt = 1e-12 (K0, T, C-Anteile), 'widerlegt' ab T-/C-Anteil > 1e-6 (Vorab); keine Schwelle geaendert; Fundstellen: k737_fundstellen.md.
+Fertig.

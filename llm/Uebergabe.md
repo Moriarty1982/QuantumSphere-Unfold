@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H506 (k737) · Claude-Thread „Kanten-Wörterbuch herleiten (H504, H505)“
+
+- **H506 widerlegt** (Vorab-Regel, S-Anteil null; Anlass: Wahl des Autors nach H505, 11:39 MEZ; Vorab b6d2486): Kompression des Feldgleichungs-Symbols L(V) auf die Generationsfelder in (N) exakt null (Fano), in (G) Strom + Ũ, nicht äquivariant; G, L(e₈), R(e₈) null; kein Operator erzeugt T oder C; in (N) koppelt erst L(U_a)L(U_b) (zweite Ordnung, nicht in D_θ). Ordner `notes/research/hilbert_shift_felder_2026_11_24/c1_feldgleichung_h506/`.
+- Nummern: nächste freie H507, k738 (gegen main und offene PRs prüfen). Register und Seed-Liste unverändert (6/1/8), OP4 offen. H503–H506 in keiner Runde (nächste v5-r32). Artikel unverändert (v5-r29).
+
 ## 06.12.2026 · H505 (k736) · Claude-Thread „Kanten-Wörterbuch herleiten (H504, H505)“
 
 - **H505 trägt teilweise** (Klausel „neu benannte Eingabe“; Anlass: Wahl des Autors nach H504, 11:02 MEZ; Vorab ff6d3c7; K0, K1 (a) bei δ = 0 nicht blind, sonst blind): Produkte orthonormaler Generationsfelder sind exakt Ströme in der dritten Kopie, Selbstprodukt −1 für alle; Bildraum span{1, J} enthält S, T und C senkrecht (Rest 1) in jeder Fassung aus PR 790. Eingabe „Kopplung aus Produkten der Felder“ neu benannt (Bestand: Lesart C1). Ordner `notes/research/hilbert_shift_felder_2026_11_24/woerterbuch_herleiten_h505/`.
