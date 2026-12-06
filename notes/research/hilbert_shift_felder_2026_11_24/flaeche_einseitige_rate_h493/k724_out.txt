@@ -1,0 +1,80 @@
+==========================================================================================
+H493 (k724)
+Fenster [0.549074, 0.549784]
+==========================================================================================
+
+K0 Kontrolle
+  beide Exponenten k: Summe 2 x/(1-x) = 1 -> [1/3] ; sympy-Summe: Piecewise((-2*x/(x - 1), x < 1), (2*Sum(x**k, (k, 1, oo)), True))
+  eta = -1/2 ln x = log(3)/2 = 0.5493061443340548456976226184612628523237 ; tanh eta = tanh(log(3)/2) = 0.5000000000000000000000000000000000000000
+  Registerregel sum_{k>=1} 2^(1-gamma c_k) = 1, c_k = sqrt(k(k+2)/3):
+    gamma_L (Direktsumme, 2999 Terme) = 1.86469976460937256352785741676 ; (nsum) = 1.86469976460937256352785741676
+    beta = sqrt((gamma_L-1)/(gamma_L+1)) = 0.549405640974528998667932508967 ; im Fenster: True
+  Exponenten k+1: 2 x^2/(1-x) = 1, x = 2^(-gamma/2): Loesungen [1/2]
+    gamma_L = 2  beta = sqrt((g-1)/(g+1)) = sqrt(3)/3 = 0.577350269189625764509148780502
+
+K1 Exponenten einseitig, k=1..8 (exakt)
+  k | a_in(w=0) a_out(w=0) | a_in(w=2) a_out(w=2) | a_in(0)=k? a_out(2)=k? | a=j=k/2 | Flaeche sqrt(a_in a_out)/2 (w=0), (w=2) | sqrt(j(j+1)) | glatt (a_in+a_out)/4
+  1 | 1 3 | 3 1 | True True | j=1/2 | sqrt(3)/2 , sqrt(3)/2 | sqrt(3)/2 | 1  (symb. gleich: True)
+  2 | 2 4 | 4 2 | True True | j=1 | sqrt(2) , sqrt(2) | sqrt(2) | 3/2  (symb. gleich: True)
+  3 | 3 5 | 5 3 | True True | j=3/2 | sqrt(15)/2 , sqrt(15)/2 | sqrt(15)/2 | 2  (symb. gleich: True)
+  4 | 4 6 | 6 4 | True True | j=2 | sqrt(6) , sqrt(6) | sqrt(6) | 5/2  (symb. gleich: True)
+  5 | 5 7 | 7 5 | True True | j=5/2 | sqrt(35)/2 , sqrt(35)/2 | sqrt(35)/2 | 3  (symb. gleich: True)
+  6 | 6 8 | 8 6 | True True | j=3 | 2*sqrt(3) , 2*sqrt(3) | 2*sqrt(3) | 7/2  (symb. gleich: True)
+  7 | 7 9 | 9 7 | True True | j=7/2 | 3*sqrt(7)/2 , 3*sqrt(7)/2 | 3*sqrt(7)/2 | 4  (symb. gleich: True)
+  8 | 8 10 | 10 8 | True True | j=4 | 2*sqrt(5) , 2*sqrt(5) | 2*sqrt(5) | 9/2  (symb. gleich: True)
+  K1 exakt fuer alle k=1..8: True
+  Hinweis: a = j = k/2 ist die Haelfte der einseitigen Rate; einseitig gelesen ist die Flaeche k (bzw. j) und nicht sqrt(j(j+1)).
+
+K2 ein Gewicht, zwei Seiten: Summe_{k>=1} (x^(k+w)+x^(k+2-w)) = (x^(1+w)+x^(3-w))/(1-x) = 1, x = exp(-2 eta)
+  Referenz 'beide k': x=1/3 (siehe K0)
+      w                                  x                      eta=-1/2 ln x                           tanh eta  eta im Fenster / tanh eta im Fenster
+    ref   0.333333333333333333333333333333   0.549306144334054845697622618461                                0.5  True / False
+      0      0.453397651516403767644746539   0.395492860319460627000934663627   0.376085889442093272028641039392  False / False
+    0.5   0.489631900115121490065102855472   0.357050697221326917770567297747   0.342613567717928385866795822144  False / False
+      1                                0.5   0.346573590279972654708616060729   0.333333333333333333333333333333  False / False
+    1.5   0.489631900115121490065102855472   0.357050697221326917770567297747   0.342613567717928385866795822144  False / False
+      2      0.453397651516403767644746539   0.395492860319460627000934663627   0.376085889442093272028641039392  False / False
+  w=1 exakt: 2x^2 = 1-x -> x = 1/2, eta = 1/2 ln 2 = 0.346573590279972654708616060729 ; Abweichung der Wurzel: 0.0
+  w=0 exakt: x^3 + 2x - 1 = 0 -> [0.453397651516403767644746539000]
+  Stetiger Scan w in [0,2] (Schritt 1/200), eta(w), tanh eta(w); Fenster-Test; Wurzelsuche wo Vorzeichenwechsel von (v - Fenstergrenze):
+    eta(w) min/max: 0.346573590279973 0.395492860319461 ; tanh eta min/max: 0.333333333333333 0.376085889442093
+    Rasterpunkte mit eta im Fenster: 0 ; mit tanh eta im Fenster: 0
+    beta=eta: Durchgaenge durch Fenstergrenzen (w): keine (Wertebereich laeuft nicht durch das Fenster)
+    beta=tanh eta: Durchgaenge durch Fenstergrenzen (w): keine (Wertebereich laeuft nicht durch das Fenster)
+    eta minimal bei w = 1.0  eta = 0.34657359027997265471
+    Wertebereich eta(w) schneidet [0.549074,0.549784]? False ; tanh eta(w) schneidet? False
+
+K4 Bekenstein-Hawking (exakt)
+  A_k = 4 k ln 3; 2 exp(-A_k/4) = 2/3**kk ; Summe_{k>=1} = 1
+  kleinste Stufe 4 ln 3 = 4.39444915467243876558098094769
+  T: 2 exp(-A_T/4) = 1 -> [log(16)] = 4 ln 2 = 2.77258872223978123766892848583
+  omega_M/T_H = ln 3 = 1.09861228866810969139524523692 ; omega_T/T_H = ln 2 = 0.693147180559945309417232121458 ; Verhaeltnis = 1.58496250072115618145373894395 = log2 3 exakt: True
+  Register: gamma_M = gamma_L ln2/(pi sqrt3) = 0.23753295796592066436 ; kleinstes M-Quant 8 pi gamma_M (sqrt3/2) = 5.1700455377191211226 (= 4 gamma_L ln 2)
+  erste sechs Flaechenstufen Register A_k = 8 pi gamma_M sqrt(k(k+2))/2 vs. aequidistant 4 k ln 3:
+    k=1: Register 5.17004553771912 | 4k ln3 4.39444915467244 | Diff 0.775596383 | Schritt Register 5.17004553772 (Schritt aequidistant 4.39444915467)
+    k=2: Register 8.44264900957662 | 4k ln3 8.78889830934488 | Diff -0.3462492998 | Schritt Register 3.27260347186 (Schritt aequidistant 4.39444915467)
+    k=3: Register 11.5605732691094 | 4k ln3 13.1833474640173 | Diff -1.622774195 | Schritt Register 3.11792425953 (Schritt aequidistant 4.39444915467)
+    k=4: Register 14.6230970350578 | 4k ln3 17.5777966186898 | Diff -2.954699584 | Schritt Register 3.06252376595 (Schritt aequidistant 4.39444915467)
+    k=5: Register 17.6590673609257 | 4k ln3 21.9722457733622 | Diff -4.313178412 | Schritt Register 3.03597032587 (Schritt aequidistant 4.39444915467)
+    k=6: Register 20.6801821508765 | 4k ln3 26.3666949280346 | Diff -5.686512777 | Schritt Register 3.02111478995 (Schritt aequidistant 4.39444915467)
+
+K5 Hoehenlinie t = tanh s, e^{2s} = (1+t)/(1-t)
+  Kette: R t=0 -> 1 ; M t=1/2 -> 3 (s = 1/2 ln 3 = 0.549306144334054845697622618461 ); P t=1 -> Pol (s -> oo); T t=2 -> -3 (s = artanh 2 = 1/2 ln 3 - i pi/2, Zweig: 0.5493061443340548457 - 1.5707963267948966192*I )
+  Kontrolle e^{2(1/2 ln3 - i pi/2)} = -3.0000000000000000000
+  Register: t_M = beta_R = 0.54940564097452899867 ; t_T = 1/beta_R = 1.8201487669952063919
+    e^{2s_M} = (1+b)/(1-b) = 3.4385819749841672399  ; e^{2s_T} = (1+1/b)/(1-1/b) = -3.4385819749841672399  (= -e^{2s_M}: 4.5918e-41 )
+    zum Vergleich 3 = 3 : e^{2s_M} - 3 = 0.438581975 ; e^{2s_M} = e^{2 artanh b} und 2 artanh(b) = 1.235059169826329391  vs ln 3 = 1.0986122886681096914
+  Variante beta_A = eta = 1/2 ln 3 als Geschwindigkeit t = 0.5493061443340548457 : (1+t)/(1-t) = 3.4376020992005768202 ; T bei 1/t:  -3.4376020992005768202
+
+K5 Literaturvergleich: e^{omega/T_H} = -(1 + 2 cos(pi j)) (Quelle siehe k724_fundstellen.md bzw. Ergebnis; Formel aus Motl/Motl-Neitzke, Beleg dort)
+  j=0: -(1+2cos(pi j)) = -3   (Kette e^{2 s_T} = -3: gleich: True)
+  j=1/2: -(1+2cos(pi j)) = -1   (Kette e^{2 s_T} = -3: gleich: False)
+  j=1: -(1+2cos(pi j)) = 1   (Kette e^{2 s_T} = -3: gleich: False)
+  j=3/2: -(1+2cos(pi j)) = -1   (Kette e^{2 s_T} = -3: gleich: False)
+  j=2: -(1+2cos(pi j)) = -3   (Kette e^{2 s_T} = -3: gleich: True)
+  Verglichene Groessen (ehrlich gezaehlt): 5 Spinwerte x 1 Kettenwert (-3) = 5 Vergleiche; Treffer j=0 und j=2 (beide -3), j=1/2, 3/2 geben -1, j=1 gibt +1 (Sonderfall, dort Re omega = 0). Register: e^{2 s_T} = -3.438581975 vs -3: kein Treffer (Register-Variante 1 weiterer Vergleich je Spinwert, 5 weitere, 0 Treffer)
+
+LITERATURBELEG (nicht vom Skript erzeugt; per WebFetch am 06.12.2026, Zusammenfassung durch das Abrufmodell, keine eigene Volltextlesung)
+- Motl, gr-qc/0212096 (https://arxiv.org/abs/gr-qc/0212096, PDF abgerufen): Eq. (40) in Einheiten 2 G_N M = 1 (β_Hawking = 4π): exp[ε(Re ω)·4π ω] = −1 − 2 cos(π j). j = 0, 2: rechte Seite −3, ω = i(n−1/2)/2 ± ln3/(4π) (Eq. 43), also exp(ω/T_H) = −3. j = 1: rechte Seite +1, ω = i n/2, Realteil null (Eq. 42; „Bose-Einstein-Statistik“). Keine Moden für cos(π j) < −1/2.
+- Motl–Neitzke, hep-th/0301173 (https://arxiv.org/abs/hep-th/0301173, PDF abgerufen): Monodromiebedingung Eq. (46) e^{βω} = −(1 + 2 cos π j) für Schwarzschild in d ≥ 4; d = 4 Eq. (24) e^{4πω} = −(1+2cos πj); j = 0, 2: −3 (Eq. 36), Re ω = ± T_H log 3 (Eq. 48); j = 1: Ausnahme (Koeffizient verschwindet), Formel gäbe 1, „A more careful analysis would be desirable“.
+- Die Abstract-Seiten bestätigen ln 3 / (8πM) bzw. T_H·log 3 (Skalar und einige Gravitationsstörungen). Die Gleichungsnummern stammen aus der Zusammenfassung des Abrufmodells; nicht gegen den Volltext geprüft.
