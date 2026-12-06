@@ -1,0 +1,346 @@
+====================================================================================================
+H487 (k718)  Warum ist die Summe der Zaehlung gleich 1?
+====================================================================================================
+KONVENTION: (f o A)(x) = f(A x); Linearform u = x0+xe = Zeile (1,1), v = x0-xe = Zeile (1,-1); u o A = (1,1) A (Links-Eigenvektor). Variante f o A^-1 jeweils mit angegeben.
+
+====================================================================================================
+K1(a): Sum_{k>=1} N q^k = 1, q = e^{-2 eta}  (sympy exakt)
+====================================================================================================
+  Summe (sympy, |q|<1): Sum_k N q^k = Piecewise((-N*q/(q - 1), q < 1), (N*Sum(q**k, (k, 1, oo)), True))
+  gesammelt: N q/(1-q) = -N*q/(q - 1); Differenz Piecewise((0, q < 1), (N*(q/(q - 1) + Sum(q**k, (k, 1, oo))), True))
+  Loesung N q/(1-q) = 1  ->  q = [1/(N + 1)]
+  eta = -(1/2) ln q = log(N + 1)/2;  tanh eta = N/(N + 2)
+  tanh eta aus q: (1-q)/(1+q) = N/(N + 2)   (soll N/(N+2): Differenz 0)
+  Tabelle N: q, eta, tanh eta (exakt / numerisch)
+    N=1: q = 1/2, eta = (1/2) ln 2 = 0.346573590280, tanh eta = 1/3 = 0.333333333333; Kontrolle Sum N q^k = 1; tanh(eta) numerisch 0.333333333333
+    N=2: q = 1/3, eta = (1/2) ln 3 = 0.549306144334, tanh eta = 1/2 = 0.500000000000; Kontrolle Sum N q^k = 1; tanh(eta) numerisch 0.500000000000
+    N=3: q = 1/4, eta = (1/2) ln 4 = 0.693147180560, tanh eta = 3/5 = 0.600000000000; Kontrolle Sum N q^k = 1; tanh(eta) numerisch 0.600000000000
+    N=4: q = 1/5, eta = (1/2) ln 5 = 0.804718956217, tanh eta = 2/3 = 0.666666666667; Kontrolle Sum N q^k = 1; tanh(eta) numerisch 0.666666666667
+  Aequivalenzen (q = e^{-2 eta}, th = tanh eta):
+    Sum_{k>=1} N q^k  mit q = (1-th)/(1+th):  N*(1 - th)/(2*th)   (Behauptung der Vorab-Notiz/Aufgabe N(1-th)/(2 th): Differenz 0)
+    q/(1-q) bei q = e^(-2 eta) (symbolisch): 1/(exp(2*eta) - 1);  Kontrolle (1-th)/(2 th) bei th=tanh eta: Rest 0
+    Gesamtgewicht 1 + Sum N q^k = 2  <=>  Sum N q^k = 1  (triviale Umformung); Anteil k=0: 1/(1+Sum) = 1/2 <=> Sum = 1.
+    Sum = 1 <=> N (1-th)/(2 th) = 1 <=> th = N/(N+2)  [Loesung: [N/(N + 2)]]
+    Verhaeltnis angeregt:Grundzustand (1-th)/th = 2/N bei Sum=1: =2/N; fuer N=2: 1 (nur N=2 gleich 1).
+    Gesamtgewicht allgemein 1 + N(1-th)/(2th); Anteil k=0 = -2*th/(N*(th - 1) - 2*th); bei th=N/(N+2): 1/2
+    Pol von 1/(1-f), f = N q/(1-q): 1/(1-f) = (1 - q)/(-N*q - q + 1); Nenner-Nullstellen in q: [1/(N + 1)]  (N+1 q = 1: q = 1/(N+1)); weitere Singularitaet q = 1 (Rand von f)
+
+====================================================================================================
+K1(b): g = 1/2 + S = (sqrt3/2) S exp(eta S), eta = (1/2) ln 3
+====================================================================================================
+  g = [[1/2, 1], [1, 1/2]]; (sqrt3/2) S (cosh eta 1 + sinh eta S) - g = [[0, 0], [0, 0]]
+  (sqrt3/2) S exp(eta S) (sympy-exp der Matrix) - g = [[0, 0], [0, 0]]
+  cosh eta = 2*sqrt(3)/3, sinh eta = sqrt(3)/3, tanh eta = 1/2; artanh(1/2) - (1/2) ln 3 = 0
+  Eigensystem von g (Spaltenvektoren, g v = lam v): [(-1/2, 1, [Matrix([
+[-1],
+[ 1]])]), (3/2, 1, [Matrix([
+[1],
+[1]])])]
+  Eigensystem von g^T (= Links-Eigenvektoren: l g = lam l): [(-1/2, 1, [Matrix([
+[-1],
+[ 1]])]), (3/2, 1, [Matrix([
+[1],
+[1]])])]
+  Links-Eigenvektoren: (1,1) g = (3/2)(1,1) -> u o g = (3/2) u;  (1,-1) g = (-1/2)(1,-1) -> v o g = (-1/2) v.  (g symmetrisch: Rechts- = Links-Eigenvektor.)
+  g^-1 = [[-2/3, 4/3], [4/3, -2/3]]; Eigenwerte {-2: 1, 2/3: 1} (u: 2/3, v: -2)
+  Substitution f o g auf u^k, v^k (sympy exakt): Faktor und |Faktor_v / Faktor_u|; Variante f o g^-1
+  k=1: f o g: u^1 -> 3/2 u^1, v^1 -> -1/2 v^1, |v/u| = 1/3; f o g^-1: u^1 -> 2/3 u^1, v^1 -> -2 v^1, |v/u| = 3
+  k=2: f o g: u^2 -> 9/4 u^2, v^2 -> 1/4 v^2, |v/u| = 1/9; f o g^-1: u^2 -> 4/9 u^2, v^2 -> 4 v^2, |v/u| = 9
+  k=3: f o g: u^3 -> 27/8 u^3, v^3 -> -1/8 v^3, |v/u| = 1/27; f o g^-1: u^3 -> 8/27 u^3, v^3 -> -8 v^3, |v/u| = 27
+  k=4: f o g: u^4 -> 81/16 u^4, v^4 -> 1/16 v^4, |v/u| = 1/81; f o g^-1: u^4 -> 16/81 u^4, v^4 -> 16 v^4, |v/u| = 81
+  k=5: f o g: u^5 -> 243/32 u^5, v^5 -> -1/32 v^5, |v/u| = 1/243; f o g^-1: u^5 -> 32/243 u^5, v^5 -> -32 v^5, |v/u| = 243
+  k=6: f o g: u^6 -> 729/64 u^6, v^6 -> 1/64 v^6, |v/u| = 1/729; f o g^-1: u^6 -> 64/729 u^6, v^6 -> 64 v^6, |v/u| = 729
+  k=7: f o g: u^7 -> 2187/128 u^7, v^7 -> -1/128 v^7, |v/u| = 1/2187; f o g^-1: u^7 -> 128/2187 u^7, v^7 -> -128 v^7, |v/u| = 2187
+  k=8: f o g: u^8 -> 6561/256 u^8, v^8 -> 1/256 v^8, |v/u| = 1/6561; f o g^-1: u^8 -> 256/6561 u^8, v^8 -> 256 v^8, |v/u| = 6561
+  Erwartung 3^{-k} (f o g) bzw. 3^{k} (f o g^-1):  3^-1=1/3, 3^-2=1/9, 3^-8=1/6561
+
+====================================================================================================
+K1(c): Sum_{k>=1} N 3^{-k}
+====================================================================================================
+  N=1: 1/2  (= N/2)
+  N=2: 1  (= N/2)
+  N=3: 3/2  (= N/2)
+
+====================================================================================================
+K1(d): g_a = a 1 + S, 0<a<1
+====================================================================================================
+  Eigenwerte von g_a: {a - 1: 1, a + 1: 1}; Eigenvektoren (1,1): a+1, (1,-1): a-1
+  g_a = c S exp(eta S) = c (sinh eta 1 + cosh eta S): c cosh = 1, c sinh = a  ->  tanh eta = a, c = 1/cosh eta = sqrt(1-a^2).  Rapiditaet eta_a = artanh a = -log(1 - a)/2 + log(a + 1)/2
+  Kontrolle: sqrt(1-a^2)(sinh(artanh a) 1 + cosh(artanh a) S) - g_a = [[0, 0], [0, 0]]
+  q_a = |(a-1)/(a+1)| = (1-a)/(1+a) = (1 - a)/(a + 1);  e^{-2 artanh a} = (1 - a)/(a + 1);  q_a^2 = (a - 1)**2/(a + 1)**2
+  Sum_k N q_a^k = 1  ->  N(a) = -2*a/(a - 1)   (Erwartung 2a/(1-a): Differenz 0)
+  N(1/2) = 2; N(1/3) = 1; N(a=2/3) = 4
+  N = 2a+1:  -2*a/(a - 1) = 2a+1  ->  Loesungen a = [1/2]  (Polynom: -(a + 1)*(2*a - 1)/(a - 1))
+  Davon in (0,1): [1/2]; negativ/ausserhalb: []
+  Variante q = ((1-a)/(1+a))^2: N(a) = 4*a/(a**2 - 2*a + 1); N(1/2) = 8 ; mit N=2a+1: Loesungen a = [5/4 - sqrt(17)/4, sqrt(17)/4 + 5/4]
+  Variante q = ((1-a)/(1+a))^2 bei a=1/2: q = 1/9; Sum N q^k = N/8 = 1 -> N = 8; mit N=2: Summe 1/4
+
+====================================================================================================
+K2: Turm n=4 (k<=5), n=8 (k<=3), numerisch
+====================================================================================================
+
+----------------------------------------------------------------------------------------------------
+ n=4
+----------------------------------------------------------------------------------------------------
+  K2(a) J_R = L(e)^-1 R(e):  Rest ||G + L(e)(1/2 + J_R)||_max = 0.00e+00;  ||J_R^2 - 1|| = 0.00e+00; ||J_B^2 - 1|| = 0.00e+00
+     J_R: Kernblock (Indizes 0,2) = [[1.0, 0.0], [-0.0, 1.0]]; Kopplung Kern->Richtungen max|.| = 0.00e+00, Richtungen->Kern = 0.00e+00
+     J_R: Richtungsblock 2x2: Eigenwerte -1.000000 (x2); Block = -1? max|Block + 1| = 0.00e+00; Eigenwerte Kernblock +1.000000 (x2); Gesamtspektrum J_R: -1.000000 (x2), +1.000000 (x2)
+     J_B: Kernblock = [[0.0, 1.0], [1.0, 0.0]]; Kopplung Kern<->Richtungen max|.| = 0.00e+00, 0.00e+00; Richtungsblock Eigenwerte -1.000000, +1.000000; Gesamtspektrum J_B: -1.000000 (x2), +1.000000 (x2)
+     ||[J_R, J_B]||_max = 0.000e+00
+     Vektoren x in Kern (Koordinaten x0, xe) mit J_R x = J_B x: Loesungsraum Dim 1; Basis (Spalten, Koordinaten (x0,xe)): [[0.707107, 0.707107]]  Singulaerwerte [2.0, 0.0]
+     J_R x = J_B x im ganzen Raum: Dim 2
+     gemeinsame Eigenvektoren zum Eigenwert +1 (J_R x = J_B x = +1 x): Dim 1; Basis (Spalten transponiert): [[0.70711, 0.0, 0.70711, -0.0]]
+     gemeinsame Eigenvektoren zum Eigenwert -1 (J_R x = J_B x = -1 x): Dim 1; Basis (Spalten transponiert): [[-0.0, -0.70711, -0.0, -0.70711]]
+     Eigenraum J_R zum Eigenwert +1: Dim 2
+     Eigenraum J_R zum Eigenwert -1: Dim 2
+     Eigenraum J_B zum Eigenwert +1: Dim 2
+     Eigenraum J_B zum Eigenwert -1: Dim 2
+     g_B = 1/2 + J_B: Eigenwerte -0.500000 (x2), +1.500000 (x2)
+     g_R = 1/2 + J_R: Eigenwerte -0.500000 (x2), +1.500000 (x2)
+     g_R Links-Eigenvektoren (Linearformen, Eigenwert: Traeger Kern/Richtung):
+        lam = +1.500000+0.000000i : Gewicht Kern 1.000, Richtungen 0.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+        lam = +1.500000+0.000000i : Gewicht Kern 1.000, Richtungen 0.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+  K2(d) G_B := -L(e)(1/2 + J_B): ||G_B - G||_max = 1.0000; G_B = -1/2 L(e) + C: Rest 0.00e+00 (L(e)^2 = -1: Rest 0.0e+00)
+     Spektrum G: -0.000000-1.500000i, -0.000000-0.500000i, -0.000000+0.500000i, -0.000000+1.500000i
+     Spektrum G_B: -0.866025 (x2), +0.866025 (x2)
+     Kernblock G = [[-0.0, 1.5], [-1.5, -0.0]], Eigenwerte -0.000000-1.500000i, -0.000000+1.500000i; Kernblock G_B = [[1.0, 0.5], [-0.5, -1.0]], Eigenwerte -0.866025, +0.866025
+     G_B Kern-Spur 0.000e+00, det -0.750000 (det<0 reelle Eigenwerte: Schub)
+     Richtungsblock G: Eigenwerte -0.000000-0.500000i, -0.000000+0.500000i; Kern<->Richtungen Kopplung G: 0.00e+00, 0.00e+00
+
+  --- n=4, k=1: dim S_k = 2, dim W_k = 2, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 2
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 3.3e-16; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 2.2e-16
+      f o g_B: W_k invariant? Rest 2.2e-16; Eigenwerte auf W_k: -0.500000, +1.500000; P-Zustaende: u^k: Faktor +1.50000000+0.0e+00i, Rest 1.48e-16; (-v)^k: Faktor -0.50000000+0.0e+00i, Rest 4.44e-16; |v-Faktor/u-Faktor| = 0.33333333 (3^-k = 0.33333333, 3^k = 3.0000)
+      f o g_B^-1: W_k invariant? Rest 2.2e-16; Eigenwerte auf W_k: -2.000000, +0.666667; P-Zustaende: u^k: Faktor +0.66666667+0.0e+00i, Rest 4.25e-16; (-v)^k: Faktor -2.00000000+0.0e+00i, Rest 1.76e-16; |v-Faktor/u-Faktor| = 3.00000000 (3^-k = 0.33333333, 3^k = 3.0000)
+      f o g_R: W_k invariant? Rest 2.2e-16; Eigenwerte auf W_k: +1.500000 (x2)
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +1.50000000+0.0e+00i, Rest 0.00e+00; (-v)^k: Faktor +1.50000000+0.0e+00i, Rest 1.05e-16
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 2.2e-16; Eigenwerte auf S_k: +1.500000 (x2)
+      f o g_R^-1: W_k invariant? Rest 1.7e-16; Eigenwerte auf W_k: +0.666667 (x2)
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.66666667+0.0e+00i, Rest 0.00e+00; (-v)^k: Faktor +0.66666667+0.0e+00i, Rest 0.00e+00
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 1.7e-16; Eigenwerte auf S_k: +0.666667 (x2)
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^1: g_R-Zeile = [0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_1^1? Faktor -0.500000, relativer Rest 0.00e+00
+        x_3^1: g_R-Zeile = [0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_3^1? Faktor -0.500000, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=1: (-0.5)^k : (1.5)^k = -0.500000 : +1.500000; Betrag 0.33333333 (3^-k = 0.33333333)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 2.2e-16; Eigenwerte +0.000000-1.500000i, +0.000000+1.500000i; max|Im| = 1.500000, max|Re| = 0.000000; (3k/2 = 1.5)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 0.500000 (k/2 = 0.5); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+  --- n=4, k=2: dim S_k = 3, dim W_k = 3, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 3
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 7.1e-16; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 8.9e-16
+      f o g_B: W_k invariant? Rest 5.3e-16; Eigenwerte auf W_k: -0.750000, +0.250000, +2.250000; P-Zustaende: u^k: Faktor +2.25000000+1.3e-16i, Rest 7.34e-16; (-v)^k: Faktor +0.25000000-2.0e-17i, Rest 1.65e-15; |v-Faktor/u-Faktor| = 0.11111111 (3^-k = 0.11111111, 3^k = 9.0000)
+      f o g_B^-1: W_k invariant? Rest 9.5e-16; Eigenwerte auf W_k: -1.333333, +0.444444, +4.000000; P-Zustaende: u^k: Faktor +0.44444444-2.4e-16i, Rest 3.29e-15; (-v)^k: Faktor +4.00000000+3.6e-17i, Rest 4.59e-16; |v-Faktor/u-Faktor| = 9.00000000 (3^-k = 0.11111111, 3^k = 9.0000)
+      f o g_R: W_k invariant? Rest 3.5e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +2.25000000+3.3e-32i, Rest 4.08e-16; (-v)^k: Faktor +2.25000000+0.0e+00i, Rest 4.23e-16
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 3.5e-01
+      f o g_R^-1: W_k invariant? Rest 6.2e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.44444444+0.0e+00i, Rest 2.71e-15; (-v)^k: Faktor +0.44444444+0.0e+00i, Rest 1.82e-15
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 6.2e-01
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^2: g_R-Zeile = [0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_1^2? Faktor +0.250000, relativer Rest 0.00e+00
+        x_3^2: g_R-Zeile = [0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_3^2? Faktor +0.250000, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=2: (-0.5)^k : (1.5)^k = +0.250000 : +2.250000; Betrag 0.11111111 (3^-k = 0.11111111)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 6.2e-16; Eigenwerte +0.000000-3.000000i, -0.000000, -0.000000+3.000000i; max|Im| = 3.000000, max|Re| = 0.000000; (3k/2 = 3.0)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 1.000000 (k/2 = 1.0); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+  --- n=4, k=3: dim S_k = 4, dim W_k = 4, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 4
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 2.0e-15; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 2.3e-15
+      f o g_B: W_k invariant? Rest 1.1e-15; Eigenwerte auf W_k: -1.125000, -0.125000, +0.375000, +3.375000; P-Zustaende: u^k: Faktor +3.37500000-5.0e-17i, Rest 1.52e-15; (-v)^k: Faktor -0.12500000-5.3e-17i, Rest 1.49e-14; |v-Faktor/u-Faktor| = 0.03703704 (3^-k = 0.03703704, 3^k = 27.0000)
+      f o g_B^-1: W_k invariant? Rest 2.5e-15; Eigenwerte auf W_k: -8.000000, -0.888889, +0.296296, +2.666667; P-Zustaende: u^k: Faktor +0.29629630+3.9e-17i, Rest 2.11e-14; (-v)^k: Faktor -8.00000000+3.8e-16i, Rest 2.16e-15; |v-Faktor/u-Faktor| = 27.00000000 (3^-k = 0.03703704, 3^k = 27.0000)
+      f o g_R: W_k invariant? Rest 4.6e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +3.37500000+7.9e-32i, Rest 1.36e-15; (-v)^k: Faktor +3.37500000-2.0e-32i, Rest 1.81e-15
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 4.6e-01
+      f o g_R^-1: W_k invariant? Rest 3.7e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.29629630+0.0e+00i, Rest 1.18e-14; (-v)^k: Faktor +0.29629630-1.2e-33i, Rest 1.29e-14
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 3.7e-01
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^3: g_R-Zeile = [0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_1^3? Faktor -0.125000, relativer Rest 0.00e+00
+        x_3^3: g_R-Zeile = [0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_3^3? Faktor -0.125000, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=3: (-0.5)^k : (1.5)^k = -0.125000 : +3.375000; Betrag 0.03703704 (3^-k = 0.03703704)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 1.7e-15; Eigenwerte -0.000000-4.500000i, -0.000000-1.500000i, -0.000000+1.500000i, -0.000000+4.500000i; max|Im| = 4.500000, max|Re| = 0.000000; (3k/2 = 4.5)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 1.500000 (k/2 = 1.5); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+  --- n=4, k=4: dim S_k = 5, dim W_k = 5, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 5
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 8.9e-15; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 8.9e-15
+      f o g_B: W_k invariant? Rest 3.4e-15; Eigenwerte auf W_k: -1.687500, -0.187500, +0.062500, +0.562500, +5.062500; P-Zustaende: u^k: Faktor +5.06250000-3.1e-16i, Rest 2.52e-15; (-v)^k: Faktor +0.06250000-2.9e-17i, Rest 4.85e-14; |v-Faktor/u-Faktor| = 0.01234568 (3^-k = 0.01234568, 3^k = 81.0000)
+      f o g_B^-1: W_k invariant? Rest 7.2e-15; Eigenwerte auf W_k: -5.333333, -0.592593, +0.197531, +1.777778, +16.000000; P-Zustaende: u^k: Faktor +0.19753086+1.8e-17i, Rest 7.25e-14; (-v)^k: Faktor +16.00000000-3.7e-16i, Rest 2.21e-15; |v-Faktor/u-Faktor| = 81.00000000 (3^-k = 0.01234568, 3^k = 81.0000)
+      f o g_R: W_k invariant? Rest 4.3e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +5.06250000+2.3e-32i, Rest 2.25e-15; (-v)^k: Faktor +5.06250000+0.0e+00i, Rest 2.41e-15
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 4.3e-01
+      f o g_R^-1: W_k invariant? Rest 9.6e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.19753086+2.8e-33i, Rest 3.04e-14; (-v)^k: Faktor +0.19753086+0.0e+00i, Rest 2.53e-14
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 9.6e-01
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^4: g_R-Zeile = [0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_1^4? Faktor +0.062500, relativer Rest 0.00e+00
+        x_3^4: g_R-Zeile = [0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_3^4? Faktor +0.062500, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=4: (-0.5)^k : (1.5)^k = +0.062500 : +5.062500; Betrag 0.01234568 (3^-k = 0.01234568)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 2.6e-15; Eigenwerte +0.000000-6.000000i, -0.000000-3.000000i, -0.000000, +0.000000+3.000000i, +0.000000+6.000000i; max|Im| = 6.000000, max|Re| = 0.000000; (3k/2 = 6.0)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 2.000000 (k/2 = 2.0); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+  --- n=4, k=5: dim S_k = 6, dim W_k = 6, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 6
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 7.6e-15; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 5.7e-15
+      f o g_B: W_k invariant? Rest 1.4e-15; Eigenwerte auf W_k: -2.531250, -0.281250, -0.031250, +0.093750, +0.843750, +7.593750; P-Zustaende: u^k: Faktor +7.59375000+6.9e-16i, Rest 2.76e-15; (-v)^k: Faktor -0.03125000+2.6e-17i, Rest 1.79e-13; |v-Faktor/u-Faktor| = 0.00411523 (3^-k = 0.00411523, 3^k = 243.0000)
+      f o g_B^-1: W_k invariant? Rest 5.7e-14; Eigenwerte auf W_k: -32.000000, -3.555556, -0.395062, +0.131687, +1.185185, +10.666667; P-Zustaende: u^k: Faktor +0.13168724-7.0e-17i, Rest 1.91e-13; (-v)^k: Faktor -32.00000000+2.2e-16i, Rest 2.68e-15; |v-Faktor/u-Faktor| = 243.00000000 (3^-k = 0.00411523, 3^k = 243.0000)
+      f o g_R: W_k invariant? Rest 3.7e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +7.59375000+0.0e+00i, Rest 2.59e-15; (-v)^k: Faktor +7.59375000+0.0e+00i, Rest 2.56e-15
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 3.7e-01
+      f o g_R^-1: W_k invariant? Rest 6.1e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.13168724+6.3e-33i, Rest 8.47e-14; (-v)^k: Faktor +0.13168724+0.0e+00i, Rest 8.01e-14
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 6.1e-01
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^5: g_R-Zeile = [0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_1^5? Faktor -0.031250, relativer Rest 0.00e+00
+        x_3^5: g_R-Zeile = [0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_3^5? Faktor -0.031250, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=5: (-0.5)^k : (1.5)^k = -0.031250 : +7.593750; Betrag 0.00411523 (3^-k = 0.00411523)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 1.9e-15; Eigenwerte -0.000000-7.500000i, +0.000000-4.500000i, +0.000000-1.500000i, -0.000000+1.500000i, -0.000000+4.500000i, +0.000000+7.500000i; max|Im| = 7.500000, max|Re| = 0.000000; (3k/2 = 7.5)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 2.500000 (k/2 = 2.5); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+----------------------------------------------------------------------------------------------------
+ n=8
+----------------------------------------------------------------------------------------------------
+  K2(a) J_R = L(e)^-1 R(e):  Rest ||G + L(e)(1/2 + J_R)||_max = 0.00e+00;  ||J_R^2 - 1|| = 0.00e+00; ||J_B^2 - 1|| = 0.00e+00
+     J_R: Kernblock (Indizes 0,4) = [[1.0, 0.0], [-0.0, 1.0]]; Kopplung Kern->Richtungen max|.| = 0.00e+00, Richtungen->Kern = 0.00e+00
+     J_R: Richtungsblock 6x6: Eigenwerte -1.000000 (x6); Block = -1? max|Block + 1| = 0.00e+00; Eigenwerte Kernblock +1.000000 (x2); Gesamtspektrum J_R: -1.000000 (x6), +1.000000 (x2)
+     J_B: Kernblock = [[0.0, 1.0], [1.0, 0.0]]; Kopplung Kern<->Richtungen max|.| = 0.00e+00, 0.00e+00; Richtungsblock Eigenwerte -1.000000 (x3), +1.000000 (x3); Gesamtspektrum J_B: -1.000000 (x4), +1.000000 (x4)
+     ||[J_R, J_B]||_max = 0.000e+00
+     Vektoren x in Kern (Koordinaten x0, xe) mit J_R x = J_B x: Loesungsraum Dim 1; Basis (Spalten, Koordinaten (x0,xe)): [[0.707107, 0.707107]]  Singulaerwerte [2.0, 0.0]
+     J_R x = J_B x im ganzen Raum: Dim 4
+     gemeinsame Eigenvektoren zum Eigenwert +1 (J_R x = J_B x = +1 x): Dim 1; Basis (Spalten transponiert): [[0.70711, 0.0, 0.0, 0.0, 0.70711, -0.0, -0.0, -0.0]]
+     gemeinsame Eigenvektoren zum Eigenwert -1 (J_R x = J_B x = -1 x): Dim 3; Basis (Spalten transponiert): [[-0.0, -0.0, 0.70711, 0.0, 0.0, 0.0, 0.70711, -0.0], [-0.0, -0.0, -0.0, -0.70711, 0.0, 0.0, 0.0, -0.70711], [-0.0, 0.70711, 0.0, 0.0, 0.0, 0.70711, -0.0, -0.0]]
+     Eigenraum J_R zum Eigenwert +1: Dim 2
+     Eigenraum J_R zum Eigenwert -1: Dim 6
+     Eigenraum J_B zum Eigenwert +1: Dim 4
+     Eigenraum J_B zum Eigenwert -1: Dim 4
+     g_B = 1/2 + J_B: Eigenwerte -0.500000 (x4), +1.500000 (x4)
+     g_R = 1/2 + J_R: Eigenwerte -0.500000 (x6), +1.500000 (x2)
+     g_R Links-Eigenvektoren (Linearformen, Eigenwert: Traeger Kern/Richtung):
+        lam = +1.500000+0.000000i : Gewicht Kern 1.000, Richtungen 0.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+        lam = +1.500000+0.000000i : Gewicht Kern 1.000, Richtungen 0.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+        lam = -0.500000+0.000000i : Gewicht Kern 0.000, Richtungen 1.000
+  K2(d) G_B := -L(e)(1/2 + J_B): ||G_B - G||_max = 1.0000; G_B = -1/2 L(e) + C: Rest 0.00e+00 (L(e)^2 = -1: Rest 0.0e+00)
+     Spektrum G: -0.000000-1.500000i, -0.000000-0.500000i (x2), +0.000000-0.500000i, -0.000000+0.500000i (x3), -0.000000+1.500000i
+     Spektrum G_B: -0.866025 (x4), +0.866025 (x4)
+     Kernblock G = [[-0.0, 1.5], [-1.5, -0.0]], Eigenwerte -0.000000-1.500000i, -0.000000+1.500000i; Kernblock G_B = [[1.0, 0.5], [-0.5, -1.0]], Eigenwerte -0.866025, +0.866025
+     G_B Kern-Spur 0.000e+00, det -0.750000 (det<0 reelle Eigenwerte: Schub)
+     Richtungsblock G: Eigenwerte -0.000000-0.500000i (x3), -0.000000+0.500000i (x2), +0.000000+0.500000i; Kern<->Richtungen Kopplung G: 0.00e+00, 0.00e+00
+
+  --- n=8, k=1: dim S_k = 2, dim W_k = 2, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 2
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 3.3e-16; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 2.2e-16
+      f o g_B: W_k invariant? Rest 2.2e-16; Eigenwerte auf W_k: -0.500000, +1.500000; P-Zustaende: u^k: Faktor +1.50000000+0.0e+00i, Rest 1.48e-16; (-v)^k: Faktor -0.50000000+0.0e+00i, Rest 4.44e-16; |v-Faktor/u-Faktor| = 0.33333333 (3^-k = 0.33333333, 3^k = 3.0000)
+      f o g_B^-1: W_k invariant? Rest 2.2e-16; Eigenwerte auf W_k: -2.000000, +0.666667; P-Zustaende: u^k: Faktor +0.66666667+0.0e+00i, Rest 4.25e-16; (-v)^k: Faktor -2.00000000+0.0e+00i, Rest 1.76e-16; |v-Faktor/u-Faktor| = 3.00000000 (3^-k = 0.33333333, 3^k = 3.0000)
+      f o g_R: W_k invariant? Rest 2.2e-16; Eigenwerte auf W_k: +1.500000 (x2)
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +1.50000000+0.0e+00i, Rest 0.00e+00; (-v)^k: Faktor +1.50000000+0.0e+00i, Rest 1.05e-16
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 2.2e-16; Eigenwerte auf S_k: +1.500000 (x2)
+      f o g_R^-1: W_k invariant? Rest 1.7e-16; Eigenwerte auf W_k: +0.666667 (x2)
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.66666667+0.0e+00i, Rest 0.00e+00; (-v)^k: Faktor +0.66666667+0.0e+00i, Rest 0.00e+00
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 1.7e-16; Eigenwerte auf S_k: +0.666667 (x2)
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^1: g_R-Zeile = [0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_1^1? Faktor -0.500000, relativer Rest 0.00e+00
+        x_2^1: g_R-Zeile = [0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_2^1? Faktor -0.500000, relativer Rest 0.00e+00
+        x_3^1: g_R-Zeile = [0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_3^1? Faktor -0.500000, relativer Rest 0.00e+00
+        x_5^1: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_5^1? Faktor -0.500000, relativer Rest 0.00e+00
+        x_6^1: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0]; Bild proportional zu x_6^1? Faktor -0.500000, relativer Rest 0.00e+00
+        x_7^1: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_7^1? Faktor -0.500000, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=1: (-0.5)^k : (1.5)^k = -0.500000 : +1.500000; Betrag 0.33333333 (3^-k = 0.33333333)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 2.2e-16; Eigenwerte +0.000000-1.500000i, +0.000000+1.500000i; max|Im| = 1.500000, max|Re| = 0.000000; (3k/2 = 1.5)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 0.500000 (k/2 = 0.5); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+  --- n=8, k=2: dim S_k = 3, dim W_k = 3, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 3
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 9.2e-16; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 1.3e-15
+      f o g_B: W_k invariant? Rest 6.1e-16; Eigenwerte auf W_k: -0.750000, +0.250000, +2.250000; P-Zustaende: u^k: Faktor +2.25000000-4.6e-18i, Rest 9.16e-16; (-v)^k: Faktor +0.25000000+2.1e-16i, Rest 4.83e-15; |v-Faktor/u-Faktor| = 0.11111111 (3^-k = 0.11111111, 3^k = 9.0000)
+      f o g_B^-1: W_k invariant? Rest 9.7e-16; Eigenwerte auf W_k: -1.333333, +0.444444, +4.000000; P-Zustaende: u^k: Faktor +0.44444444+8.2e-18i, Rest 3.87e-15; (-v)^k: Faktor +4.00000000-3.8e-16i, Rest 1.08e-15; |v-Faktor/u-Faktor| = 9.00000000 (3^-k = 0.11111111, 3^k = 9.0000)
+      f o g_R: W_k invariant? Rest 1.8e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +2.25000000+0.0e+00i, Rest 8.47e-16; (-v)^k: Faktor +2.25000000+0.0e+00i, Rest 1.04e-15
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 1.8e-01
+      f o g_R^-1: W_k invariant? Rest 3.3e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.44444444+0.0e+00i, Rest 4.85e-15; (-v)^k: Faktor +0.44444444+0.0e+00i, Rest 5.53e-15
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 3.3e-01
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^2: g_R-Zeile = [0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_1^2? Faktor +0.250000, relativer Rest 0.00e+00
+        x_2^2: g_R-Zeile = [0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_2^2? Faktor +0.250000, relativer Rest 0.00e+00
+        x_3^2: g_R-Zeile = [0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_3^2? Faktor +0.250000, relativer Rest 0.00e+00
+        x_5^2: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_5^2? Faktor +0.250000, relativer Rest 0.00e+00
+        x_6^2: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0]; Bild proportional zu x_6^2? Faktor +0.250000, relativer Rest 0.00e+00
+        x_7^2: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_7^2? Faktor +0.250000, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=2: (-0.5)^k : (1.5)^k = +0.250000 : +2.250000; Betrag 0.11111111 (3^-k = 0.11111111)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 9.2e-16; Eigenwerte -0.000000-3.000000i, +0.000000, +0.000000+3.000000i; max|Im| = 3.000000, max|Re| = 0.000000; (3k/2 = 3.0)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 1.000000 (k/2 = 1.0); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+  --- n=8, k=3: dim S_k = 4, dim W_k = 4, Rang Kern-Einschraenkung W_k -> Sym^k(x0,xe): 4
+      P-Zustaende in W_k (Fortsetzung): u^k = (xe+x0)^k [t0=-1] Existenzrest 1.8e-15; (-v)^k = (xe-x0)^k [t0=+1] Existenzrest 4.8e-15
+      f o g_B: W_k invariant? Rest 1.6e-15; Eigenwerte auf W_k: -1.125000, -0.125000, +0.375000, +3.375000; P-Zustaende: u^k: Faktor +3.37500000+7.4e-17i, Rest 1.98e-15; (-v)^k: Faktor -0.12500000+1.1e-16i, Rest 1.84e-14; |v-Faktor/u-Faktor| = 0.03703704 (3^-k = 0.03703704, 3^k = 27.0000)
+      f o g_B^-1: W_k invariant? Rest 6.7e-15; Eigenwerte auf W_k: -8.000000, -0.888889, +0.296296, +2.666667; P-Zustaende: u^k: Faktor +0.29629630-5.9e-17i, Rest 1.77e-14; (-v)^k: Faktor -8.00000000-7.8e-16i, Rest 2.92e-15; |v-Faktor/u-Faktor| = 27.00000000 (3^-k = 0.03703704, 3^k = 27.0000)
+      f o g_R: W_k invariant? Rest 5.1e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R: u^k: Faktor +3.37500000+0.0e+00i, Rest 1.72e-15; (-v)^k: Faktor +3.37500000+0.0e+00i, Rest 2.06e-15
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 5.1e-01
+      f o g_R^-1: W_k invariant? Rest 4.0e-01
+        P-Zustaende (W_k, Kern-Fortsetzung) unter f o g_R^-1: u^k: Faktor +0.29629630-4.9e-33i, Rest 1.71e-14; (-v)^k: Faktor +0.29629630+0.0e+00i, Rest 1.96e-14
+        auf S_k (Koeffizienten-Raum Ck): invariant? Rest 4.0e-01
+      (c) reine Richtungs-Potenzen x_a^k unter f o g_R (a in Richtungskoordinaten): Zeile a von g_R:
+        x_1^3: g_R-Zeile = [0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_1^3? Faktor -0.125000, relativer Rest 0.00e+00
+        x_2^3: g_R-Zeile = [0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_2^3? Faktor -0.125000, relativer Rest 0.00e+00
+        x_3^3: g_R-Zeile = [0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0]; Bild proportional zu x_3^3? Faktor -0.125000, relativer Rest 0.00e+00
+        x_5^3: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0]; Bild proportional zu x_5^3? Faktor -0.125000, relativer Rest 0.00e+00
+        x_6^3: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0]; Bild proportional zu x_6^3? Faktor -0.125000, relativer Rest 0.00e+00
+        x_7^3: g_R-Zeile = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5]; Bild proportional zu x_7^3? Faktor -0.125000, relativer Rest 0.00e+00
+        g_R-Linearformen: Eigenwerte Kern-getragen [np.float64(1.5)], Richtungs-getragen [np.float64(-0.5)], gemischt []
+        Verhaeltnis Richtung : Kern je Grad k=3: (-0.5)^k : (1.5)^k = -0.125000 : +3.375000; Betrag 0.03703704 (3^-k = 0.03703704)
+      Lie-Ableitung rho(G) (f -> sum d_a f (G x)_a) auf S_k: invariant? Rest 3.0e-15; Eigenwerte +0.000000-4.500000i, +0.000000-1.500000i, +0.000000+1.500000i, -0.000000+4.500000i; max|Im| = 4.500000, max|Re| = 0.000000; (3k/2 = 4.5)
+        G-Eigenwerte Richtungen: max|Im| 0.500000, max|Re| 0.000000 -> Ladung der Richtungs-Potenz (Einzelkoordinate) k*max|Im| = 1.500000 (k/2 = 1.5); Kern: max|Im| 1.500000, max|Re| 0.000000
+        Verhaeltnis (groesste |Ladung| auf S_k) : (Richtungs-Potenz) = 3.000000 (erwartet 3)
+
+====================================================================================================
+K3: Zaehlsummen bei q = 1/3 (mpmath, 30 Stellen / exakt)
+====================================================================================================
+  exakte ceil-Summen (Paare k=2m-1,2m): 2*ceil(k/2): 9/8; ceil(k/2): 9/16
+  Sum_{k>=1} N=1                          =                            0.5   |Sum - 1| =        0.5   exakt: 1/2
+  Sum_{k>=1} N=2                          =                            1.0   |Sum - 1| = 9.8608e-32   exakt: 1
+  Sum_{k>=1} N=3                          =                            1.5   |Sum - 1| =        0.5   exakt: 3/2
+  Sum_{k>=1} N=k+1                        =                           1.25   |Sum - 1| =       0.25   exakt: 5/4
+  Sum_{k>=1} N=2*ceil(k/2)                =                          1.125   |Sum - 1| =      0.125   exakt: 9/8
+  Sum_{k>=1} N=ceil(k/2)                  =                         0.5625   |Sum - 1| =     0.4375   exakt: 9/16
+  Sum_{k>=1} 2*3^-sqrt(k(k+2))            =    0.4297957874250294399573928   |Sum - 1| =     0.5702   exakt: (keine geschlossene Form)
+  Sum_{k>=1} 2*3^-(k+1)                   =    0.3333333333333333333333333   |Sum - 1| =    0.66667   exakt: 1/3
+  Sum_{k>=1} 2*3^-(sqrt(k(k+2))/sqrt3)    =     1.359356395542863817107919   |Sum - 1| =    0.35936   exakt: (keine geschlossene Form)
+  Zaehlungen mit |Sum - 1| < 1e-12 (q = 1/3):
+    N=2
+
+  Register-Zaehlregel (x = 2^-gamma_L, a_k = sqrt(k(k+2)/3), N=2, Summe=1): x = 0.27458033967843221521, gamma_L = 1.8646997646093725635
+    Kontrollsumme = 1.0; 1/3 = 0.333333333333333
+    Effektiver Faktor zwischen aufeinanderfolgenden Graden: x^(a_{k+1}-a_k):
+      k=1->2: a_k = 1.0, a_(k+1) = 1.63299316186, Delta a = 0.632993161855, Faktor = 0.441246824234;  Faktor - 1/3 = 0.107913
+      k=2->3: a_k = 1.63299316186, a_(k+1) = 2.2360679775, Delta a = 0.603074815644, Faktor = 0.458643956016;  Faktor - 1/3 = 0.125311
+      k=3->4: a_k = 2.2360679775, a_(k+1) = 2.82842712475, Delta a = 0.592359147246, Faktor = 0.465040425094;  Faktor - 1/3 = 0.131707
+      k=4->5: a_k = 2.82842712475, a_(k+1) = 3.41565025532, Delta a = 0.587223130574, Faktor = 0.468137800231;  Faktor - 1/3 = 0.134804
+      k=5->6: a_k = 3.41565025532, a_(k+1) = 4.0, Delta a = 0.58434974468, Faktor = 0.469879642205;  Faktor - 1/3 = 0.136546
+      k=6->7: a_k = 4.0, a_(k+1) = 4.58257569496, Delta a = 0.582575694956, Faktor = 0.470958302776;  Faktor - 1/3 = 0.137625
+      k->oo: Delta a -> 1/sqrt3 = 0.57735026919; Faktor x^(1/sqrt3) = 0.474149884270056; Differenz zu 1/3: 0.140817
+      numerisch k=1000: x^(a_1001-a_1000) = 0.4741497078866
+    Spin 0 (k=0, ein Zustand, Gewicht 1) gegen Summe ab k>=1 (=1): Anteil k=0 = 1/(1+1) = 0.5 bei N=2, q=1/3 (exakt).
+
+====================================================================================================
+K5: Kontrolle
+====================================================================================================
+  N=2, Casimir-Flaeche^2 = k(k+2)/3: beta = 0.5494056 (0.549405640974529); |beta - 0.5494056| = 4.10e-08
+  1/2 ln 3 = 0.549306144334055; artanh(1/2) = 0.549306144334055; Differenz 0.0; beta_sym - 1/2 ln 3 = 9.949664e-5
+
+Laufzeit 1.7 s
+Ende k718.
