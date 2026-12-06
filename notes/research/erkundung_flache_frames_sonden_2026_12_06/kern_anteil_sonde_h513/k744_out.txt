@@ -1,0 +1,20 @@
+H513 / k744. Kern-Sonden: K = (0, 1) , K' = (4, 1)
+K0: t₀(Orig) = 1.9470
+K0: Klasse B (H512, K = (0,+)), (T): 77 Treffer (Soll 77)
+
+Klasse B', M = (T): Treffer 70/19600 = 0.0036
+Klasse B', M = (T0): Treffer 0/19600 = 0.0000
+Klasse B', M = (G): Treffer 0/19600 = 0.0000
+K1: p_T = 0.0036 (≥ 0,01) ⇒ nicht erfüllt
+K2: Median t₀ = 1.9220 (10/90 % 1.885/2.004, max 2.042, Anteil t₀ = 8: 0.000) gegen 1.9470 ⇒ nicht erfüllt
+K3: p_T0 = 0.0000 gegen 0,1·p_T = 0.0004 ⇒ erfüllt
+Urteil nach Vorab-Regel: K1 False, K2 False, K3 True ⇒ widerlegt
+
+Nebenbefunde:
+  α in [0.0°, 11.2°): Treffer 13, Median t₀ 1.906
+  α in [11.2°, 22.5°): Treffer 13, Median t₀ 1.955
+  α in [22.5°, 45.0°): Treffer 44, Median t₀ 1.919
+  θ − α der Treffer: Median 3.0°; J(½) Median 0.0096
+  längster Treffer: Ziehung 15762 (A,B,α,θ,ψ,φ) = (7, 13, 0.703768, 0.709722, 1.873497, 4.868005) t₀ = 2.0419
+  erster Treffer (für Gegenprobe): Ziehung 23 = ('2', '1', '0.31503020006654675', '0.37445433062594163', '2.13121750215973', '4.42046632179149') jets (0.00944495, 0.03286377, 0.11148643) t₀ 1.921244
+  Klasse B mit K = (4,+), (T): 135 Treffer, Median t₀ 2.4135

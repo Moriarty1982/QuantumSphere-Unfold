@@ -299,3 +299,7 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Die Kopplung des Kerns an alle Sonden verlängert den Lauf nicht: mit entkoppeltem Kern gleicher Anteil, J > 0 im Median bis 2,90.
     - Nachträglich: übernimmt der Kern einen Anteil von der τ = −1-Sonde (Klasse B), gibt es lokale Expansion nur mit gekoppeltem Kern (77 gegen 0), J > 0 bis 1,91.
     - Seed-Liste gleich, Register unverändert, OP5 offen.
+43. Marc 23:04 (Karte „Klasse B genauer prüfen (H513)“): Test H513, Ordner `kern_anteil_sonde_h513/` (Vorab 96d6527, k744, Gegenprobe Wolfram). Urteil widerlegt:
+    - Übernimmt der Kern einen Anteil von der τ = −1-Sonde (auch mit Kern-Anteil in beiden Spalten), gibt es lokale Expansion nur mit gekoppeltem Kern (70 gegen 0), also ist die
+      Energieverteilung vom Kern hier nötig. Aber selten (0,36 %) und J > 0 im Median nur bis t = 1,92 (Original 1,95).
+    - Nachträglich: Übernimmt die Kern-Sonde e₈ (Zeit-Einheit) den Anteil statt e₀, bleibt J im Median bis t = 2,41 positiv (135 Treffer). Offene Frage für einen eigenen Test.
