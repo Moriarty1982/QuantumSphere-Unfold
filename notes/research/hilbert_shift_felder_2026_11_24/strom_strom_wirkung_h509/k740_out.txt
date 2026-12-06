@@ -1,0 +1,326 @@
+
+======================================================================================================================
+K0  Hesse bei c0: Gesamt (Wirtinger, exakte gemischte Differenz) = Teil 1 + Teil 2; Teil 1 = -2g i compress(L(u_theta(X))) ('Symbol = Strom'); J antisymm.; J^mu imaginaer
+======================================================================================================================
+  Pruefung: (i) J_ab^mu antisymmetrisch, (ii) J^mu = i X^mu rein imaginaer, (iii) Hfd - (H1 + H2), (iv) H1 - compress-Form, (v) Hermitezitaet.
+  max |J + J^T| = 2.2e-16; max |Re J^mu| = 8.9e-16 (J^mu rein imaginaer); max |Hfd - (Teil1 + Teil2)| = 1.8e-14; max |Teil1 - compress-Form| = 3.6e-15; max Hermitezitaet-Rest 1.4e-14; |W - g|J|^2| 0.0e+00   (3 Lagen x 2 delta x 20 Zufallspunkte (c, theta, g))
+  Rest der Zerlegung insgesamt (Schwelle 1e-12): 1.8e-14
+  Aenderung gegenueber 'Symbol = Strom': Teil 1 hat den Faktor -2g relativ zu i * compress(L(u_theta(X))), X = Strom (Vorzeichen aus |J|^2 = -J J ohne Konjugation).
+
+======================================================================================================================
+K1  ||J0|| = ||X|| (normiertes c, |c| = 1) fuer Klassen (a)-(d); je Lage, delta; theta-Gitter 360 Punkte [0,2pi) und bei theta_ab
+======================================================================================================================
+  (N) e1,e2,e4   delta pi/12     Klasse (a ): ||X|| min/mittel/max ueber theta = 0.000000 / 0.000000 / 0.000000; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, -0.0]
+  (N) e1,e2,e4   delta pi/12     Klasse (b+): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [0.57735, 0.57735, 0.57735]
+  (N) e1,e2,e4   delta pi/12     Klasse (b-): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [-0.57735, -0.57735, -0.57735]
+  (N) e1,e2,e4   delta pi/12     Klasse (c+): ||X|| min/mittel/max ueber theta = 0.000000 / 0.275657 / 0.433013; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.216506), np.float64(0.216506), np.float64(0.433013)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, 0.433013]
+  (N) e1,e2,e4   delta pi/12     Klasse (c-): ||X|| min/mittel/max ueber theta = 0.000000 / 0.275657 / 0.433013; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.216506), np.float64(0.216506), np.float64(0.433013)]; kappa_e = 2 Im(c^_a c_b) = [-0.0, 0.0, -0.433013]
+  (N) e1,e2,e4   delta pi/12     Klasse (d) 1000 zufaellige komplexe (|c|=1, theta zufaellig): ||X|| min/mittel/max = 0.014128 / 0.467348 / 0.963587; Anteil ||X|| > 1e-12: 1.0000
+  (N) e1,e2,e4   delta pi/12-phi Klasse (a ): ||X|| min/mittel/max ueber theta = 0.000000 / 0.000000 / 0.000000; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, -0.0]
+  (N) e1,e2,e4   delta pi/12-phi Klasse (b+): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [0.57735, 0.57735, 0.57735]
+  (N) e1,e2,e4   delta pi/12-phi Klasse (b-): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [-0.57735, -0.57735, -0.57735]
+  (N) e1,e2,e4   delta pi/12-phi Klasse (c+): ||X|| min/mittel/max ueber theta = 0.024814 / 0.255668 / 0.398787; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.201216), np.float64(0.199865), np.float64(0.398794)]; kappa_e = 2 Im(c^_a c_b) = [0.027716, 0.006758, 0.398538]
+  (N) e1,e2,e4   delta pi/12-phi Klasse (c-): ||X|| min/mittel/max ueber theta = 0.024814 / 0.255668 / 0.398787; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.201216), np.float64(0.199865), np.float64(0.398794)]; kappa_e = 2 Im(c^_a c_b) = [-0.027716, -0.006758, -0.398538]
+  (N) e1,e2,e4   delta pi/12-phi Klasse (d) 1000 zufaellige komplexe (|c|=1, theta zufaellig): ||X|| min/mittel/max = 0.014220 / 0.467878 / 0.947575; Anteil ||X|| > 1e-12: 1.0000
+  (G+) n2=+n0n1  delta pi/12     Klasse (a ): ||X|| min/mittel/max ueber theta = 0.000000 / 0.000000 / 0.000000; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, -0.0]
+  (G+) n2=+n0n1  delta pi/12     Klasse (b+): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [0.57735, 0.57735, 0.57735]
+  (G+) n2=+n0n1  delta pi/12     Klasse (b-): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [-0.57735, -0.57735, -0.57735]
+  (G+) n2=+n0n1  delta pi/12     Klasse (c+): ||X|| min/mittel/max ueber theta = 0.000000 / 0.275657 / 0.433013; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.216506), np.float64(0.216506), np.float64(0.433013)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, 0.433013]
+  (G+) n2=+n0n1  delta pi/12     Klasse (c-): ||X|| min/mittel/max ueber theta = 0.000000 / 0.275657 / 0.433013; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.216506), np.float64(0.216506), np.float64(0.433013)]; kappa_e = 2 Im(c^_a c_b) = [-0.0, 0.0, -0.433013]
+  (G+) n2=+n0n1  delta pi/12     Klasse (d) 1000 zufaellige komplexe (|c|=1, theta zufaellig): ||X|| min/mittel/max = 0.014128 / 0.467348 / 0.963587; Anteil ||X|| > 1e-12: 1.0000
+  (G+) n2=+n0n1  delta pi/12-phi Klasse (a ): ||X|| min/mittel/max ueber theta = 0.000000 / 0.000000 / 0.000000; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, -0.0]
+  (G+) n2=+n0n1  delta pi/12-phi Klasse (b+): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [0.57735, 0.57735, 0.57735]
+  (G+) n2=+n0n1  delta pi/12-phi Klasse (b-): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [-0.57735, -0.57735, -0.57735]
+  (G+) n2=+n0n1  delta pi/12-phi Klasse (c+): ||X|| min/mittel/max ueber theta = 0.024814 / 0.255668 / 0.398787; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.201216), np.float64(0.199865), np.float64(0.398794)]; kappa_e = 2 Im(c^_a c_b) = [0.027716, 0.006758, 0.398538]
+  (G+) n2=+n0n1  delta pi/12-phi Klasse (c-): ||X|| min/mittel/max ueber theta = 0.024814 / 0.255668 / 0.398787; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.201216), np.float64(0.199865), np.float64(0.398794)]; kappa_e = 2 Im(c^_a c_b) = [-0.027716, -0.006758, -0.398538]
+  (G+) n2=+n0n1  delta pi/12-phi Klasse (d) 1000 zufaellige komplexe (|c|=1, theta zufaellig): ||X|| min/mittel/max = 0.014220 / 0.467878 / 0.947575; Anteil ||X|| > 1e-12: 1.0000
+  (G-) n2=-n0n1  delta pi/12     Klasse (a ): ||X|| min/mittel/max ueber theta = 0.000000 / 0.000000 / 0.000000; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, -0.0]
+  (G-) n2=-n0n1  delta pi/12     Klasse (b+): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [0.57735, 0.57735, 0.57735]
+  (G-) n2=-n0n1  delta pi/12     Klasse (b-): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [-0.57735, -0.57735, -0.57735]
+  (G-) n2=-n0n1  delta pi/12     Klasse (c+): ||X|| min/mittel/max ueber theta = 0.000000 / 0.275657 / 0.433013; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.216506), np.float64(0.216506), np.float64(0.433013)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, 0.433013]
+  (G-) n2=-n0n1  delta pi/12     Klasse (c-): ||X|| min/mittel/max ueber theta = 0.000000 / 0.275657 / 0.433013; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.216506), np.float64(0.216506), np.float64(0.433013)]; kappa_e = 2 Im(c^_a c_b) = [-0.0, 0.0, -0.433013]
+  (G-) n2=-n0n1  delta pi/12     Klasse (d) 1000 zufaellige komplexe (|c|=1, theta zufaellig): ||X|| min/mittel/max = 0.014128 / 0.467348 / 0.963587; Anteil ||X|| > 1e-12: 1.0000
+  (G-) n2=-n0n1  delta pi/12-phi Klasse (a ): ||X|| min/mittel/max ueber theta = 0.000000 / 0.000000 / 0.000000; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]; kappa_e = 2 Im(c^_a c_b) = [0.0, 0.0, -0.0]
+  (G-) n2=-n0n1  delta pi/12-phi Klasse (b+): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [0.57735, 0.57735, 0.57735]
+  (G-) n2=-n0n1  delta pi/12-phi Klasse (b-): ||X|| min/mittel/max ueber theta = 0.707107 / 0.707107 / 0.707107; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.707107), np.float64(0.707107), np.float64(0.707107)]; kappa_e = 2 Im(c^_a c_b) = [-0.57735, -0.57735, -0.57735]
+  (G-) n2=-n0n1  delta pi/12-phi Klasse (c+): ||X|| min/mittel/max ueber theta = 0.024814 / 0.255668 / 0.398787; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.201216), np.float64(0.199865), np.float64(0.398794)]; kappa_e = 2 Im(c^_a c_b) = [0.027716, 0.006758, 0.398538]
+  (G-) n2=-n0n1  delta pi/12-phi Klasse (c-): ||X|| min/mittel/max ueber theta = 0.024814 / 0.255668 / 0.398787; bei theta_ab(c=2,0,1: Kanten (0,1),(1,2),(2,0)) = [np.float64(0.201216), np.float64(0.199865), np.float64(0.398794)]; kappa_e = 2 Im(c^_a c_b) = [-0.027716, -0.006758, -0.398538]
+  (G-) n2=-n0n1  delta pi/12-phi Klasse (d) 1000 zufaellige komplexe (|c|=1, theta zufaellig): ||X|| min/mittel/max = 0.014220 / 0.467878 / 0.947575; Anteil ||X|| > 1e-12: 1.0000
+
+  Abhaengigkeit von delta (Klassen (b),(c): ||X|| max ueber theta; Differenz pi/12 gegen pi/12 - phi):
+   (N) e1,e2,e4   Klasse (a ): max||X|| 0.000000000 vs 0.000000000 (Differenz +0.000e+00); mittel ||X|| 0.000000000 vs 0.000000000
+   (N) e1,e2,e4   Klasse (b+): max||X|| 0.707106781 vs 0.707106781 (Differenz +0.000e+00); mittel ||X|| 0.707106781 vs 0.707106781
+   (N) e1,e2,e4   Klasse (b-): max||X|| 0.707106781 vs 0.707106781 (Differenz +0.000e+00); mittel ||X|| 0.707106781 vs 0.707106781
+   (N) e1,e2,e4   Klasse (c+): max||X|| 0.433012702 vs 0.398786970 (Differenz -3.423e-02); mittel ||X|| 0.275657450 vs 0.255667921
+   (N) e1,e2,e4   Klasse (c-): max||X|| 0.433012702 vs 0.398786970 (Differenz -3.423e-02); mittel ||X|| 0.275657450 vs 0.255667921
+   (G+) n2=+n0n1  Klasse (a ): max||X|| 0.000000000 vs 0.000000000 (Differenz +0.000e+00); mittel ||X|| 0.000000000 vs 0.000000000
+   (G+) n2=+n0n1  Klasse (b+): max||X|| 0.707106781 vs 0.707106781 (Differenz +0.000e+00); mittel ||X|| 0.707106781 vs 0.707106781
+   (G+) n2=+n0n1  Klasse (b-): max||X|| 0.707106781 vs 0.707106781 (Differenz +0.000e+00); mittel ||X|| 0.707106781 vs 0.707106781
+   (G+) n2=+n0n1  Klasse (c+): max||X|| 0.433012702 vs 0.398786970 (Differenz -3.423e-02); mittel ||X|| 0.275657450 vs 0.255667921
+   (G+) n2=+n0n1  Klasse (c-): max||X|| 0.433012702 vs 0.398786970 (Differenz -3.423e-02); mittel ||X|| 0.275657450 vs 0.255667921
+   (G-) n2=-n0n1  Klasse (a ): max||X|| 0.000000000 vs 0.000000000 (Differenz +0.000e+00); mittel ||X|| 0.000000000 vs 0.000000000
+   (G-) n2=-n0n1  Klasse (b+): max||X|| 0.707106781 vs 0.707106781 (Differenz +0.000e+00); mittel ||X|| 0.707106781 vs 0.707106781
+   (G-) n2=-n0n1  Klasse (b-): max||X|| 0.707106781 vs 0.707106781 (Differenz +0.000e+00); mittel ||X|| 0.707106781 vs 0.707106781
+   (G-) n2=-n0n1  Klasse (c+): max||X|| 0.433012702 vs 0.398786970 (Differenz -3.423e-02); mittel ||X|| 0.275657450 vs 0.255667921
+   (G-) n2=-n0n1  Klasse (c-): max||X|| 0.433012702 vs 0.398786970 (Differenz -3.423e-02); mittel ||X|| 0.275657450 vs 0.255667921
+  Zusatz: Klasse (c) Phase delta unabhaengig? Im(c^_a c_b) haengt nur von r_a r_b sin(2 pi (b-a)/3) ab; Test globale Phase e^{i alpha}: max Abweichung ||X|| ueber alpha = 1.4e-17
+
+======================================================================================================================
+K2  Stationaere Punkte von W_J(theta) (g = +1): (ii) gemeinsames theta, (i) je Kopie eigenes theta_c; Lage relativ zu theta_ab mod pi
+======================================================================================================================
+
+--- (N) e1,e2,e4, delta pi/12: theta_ab (Kanten (0,1),(1,2),(2,0)) = [np.float64(90.0), np.float64(30.0), np.float64(150.0)] Grad mod 180 ---
+  Klasse (b+): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  Klasse (c+): W(theta) in [0.000000, 0.187500] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 150.0 Grad, |sum| = 0.187500; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.0), np.float64(30.0), np.float64(90.0)], [np.float64(60.0), np.float64(-60.0), np.float64(-0.0)]]
+  Klasse (c-): W(theta) in [0.000000, 0.187500] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 150.0 Grad, |sum| = 0.187500; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.0), np.float64(30.0), np.float64(90.0)], [np.float64(60.0), np.float64(-60.0), np.float64(0.0)]]
+  Klasse (b-): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  (i) je Kopie eigenes theta_c, Klasse (b+): Kante (0, 1) kappa 0.57735: stat. [(np.float64(0.0), 'Min'), (np.float64(90.0), 'Max')] (theta_ab 90.0); Kante (1, 2) kappa 0.57735: stat. [(np.float64(30.0), 'Max'), (np.float64(120.0), 'Min')] (theta_ab 30.0); Kante (2, 0) kappa 0.57735: stat. [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')] (theta_ab 150.0)
+  (i) je Kopie eigenes theta_c, Klasse (c+): Kante (0, 1) kappa 0.0: stat. [] (theta_ab 90.0); Kante (1, 2) kappa 0.0: stat. [] (theta_ab 30.0); Kante (2, 0) kappa 0.433013: stat. [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')] (theta_ab 150.0)
+
+--- (N) e1,e2,e4, delta pi/12-phi: theta_ab (Kanten (0,1),(1,2),(2,0)) = [np.float64(85.46477), np.float64(25.46477), np.float64(145.46477)] Grad mod 180 ---
+  Klasse (b+): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  Klasse (c+): W(theta) in [0.000610, 0.159037] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(55.35163), 'Min'), (np.float64(145.35163), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 145.35163 Grad, |sum| = 0.158427; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.1131), np.float64(29.8869), np.float64(89.8869)], [np.float64(59.8869), np.float64(-60.1131), np.float64(-0.1131)]]
+  Klasse (c-): W(theta) in [0.000610, 0.159037] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(55.35163), 'Min'), (np.float64(145.35163), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 145.35163 Grad, |sum| = 0.158427; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.1131), np.float64(29.8869), np.float64(89.8869)], [np.float64(59.8869), np.float64(-60.1131), np.float64(-0.1131)]]
+  Klasse (b-): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  (i) je Kopie eigenes theta_c, Klasse (b+): Kante (0, 1) kappa 0.57735: stat. [(np.float64(85.46477), 'Max'), (np.float64(175.46477), 'Min')] (theta_ab 85.46477); Kante (1, 2) kappa 0.57735: stat. [(np.float64(25.46477), 'Max'), (np.float64(115.46477), 'Min')] (theta_ab 25.46477); Kante (2, 0) kappa 0.57735: stat. [(np.float64(55.46477), 'Min'), (np.float64(145.46477), 'Max')] (theta_ab 145.46477)
+  (i) je Kopie eigenes theta_c, Klasse (c+): Kante (0, 1) kappa 0.027716: stat. [(np.float64(85.46477), 'Max'), (np.float64(175.46477), 'Min')] (theta_ab 85.46477); Kante (1, 2) kappa 0.006758: stat. [(np.float64(25.46477), 'Max'), (np.float64(115.46477), 'Min')] (theta_ab 25.46477); Kante (2, 0) kappa 0.398538: stat. [(np.float64(55.46477), 'Min'), (np.float64(145.46477), 'Max')] (theta_ab 145.46477)
+
+--- (G+) n2=+n0n1, delta pi/12: theta_ab (Kanten (0,1),(1,2),(2,0)) = [np.float64(90.0), np.float64(30.0), np.float64(150.0)] Grad mod 180 ---
+  Klasse (b+): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  Klasse (c+): W(theta) in [0.000000, 0.187500] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 150.0 Grad, |sum| = 0.187500; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.0), np.float64(30.0), np.float64(90.0)], [np.float64(60.0), np.float64(-60.0), np.float64(-0.0)]]
+  Klasse (c-): W(theta) in [0.000000, 0.187500] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 150.0 Grad, |sum| = 0.187500; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.0), np.float64(30.0), np.float64(90.0)], [np.float64(60.0), np.float64(-60.0), np.float64(0.0)]]
+  Klasse (b-): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  (i) je Kopie eigenes theta_c, Klasse (b+): Kante (0, 1) kappa 0.57735: stat. [(np.float64(0.0), 'Min'), (np.float64(90.0), 'Max')] (theta_ab 90.0); Kante (1, 2) kappa 0.57735: stat. [(np.float64(30.0), 'Max'), (np.float64(120.0), 'Min')] (theta_ab 30.0); Kante (2, 0) kappa 0.57735: stat. [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')] (theta_ab 150.0)
+  (i) je Kopie eigenes theta_c, Klasse (c+): Kante (0, 1) kappa 0.0: stat. [] (theta_ab 90.0); Kante (1, 2) kappa 0.0: stat. [] (theta_ab 30.0); Kante (2, 0) kappa 0.433013: stat. [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')] (theta_ab 150.0)
+
+--- (G+) n2=+n0n1, delta pi/12-phi: theta_ab (Kanten (0,1),(1,2),(2,0)) = [np.float64(85.46477), np.float64(25.46477), np.float64(145.46477)] Grad mod 180 ---
+  Klasse (b+): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  Klasse (c+): W(theta) in [0.000610, 0.159037] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(55.35163), 'Min'), (np.float64(145.35163), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 145.35163 Grad, |sum| = 0.158427; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.1131), np.float64(29.8869), np.float64(89.8869)], [np.float64(59.8869), np.float64(-60.1131), np.float64(-0.1131)]]
+  Klasse (c-): W(theta) in [0.000610, 0.159037] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(55.35163), 'Min'), (np.float64(145.35163), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 145.35163 Grad, |sum| = 0.158427; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.1131), np.float64(29.8869), np.float64(89.8869)], [np.float64(59.8869), np.float64(-60.1131), np.float64(-0.1131)]]
+  Klasse (b-): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  (i) je Kopie eigenes theta_c, Klasse (b+): Kante (0, 1) kappa 0.57735: stat. [(np.float64(85.46477), 'Max'), (np.float64(175.46477), 'Min')] (theta_ab 85.46477); Kante (1, 2) kappa 0.57735: stat. [(np.float64(25.46477), 'Max'), (np.float64(115.46477), 'Min')] (theta_ab 25.46477); Kante (2, 0) kappa 0.57735: stat. [(np.float64(55.46477), 'Min'), (np.float64(145.46477), 'Max')] (theta_ab 145.46477)
+  (i) je Kopie eigenes theta_c, Klasse (c+): Kante (0, 1) kappa 0.027716: stat. [(np.float64(85.46477), 'Max'), (np.float64(175.46477), 'Min')] (theta_ab 85.46477); Kante (1, 2) kappa 0.006758: stat. [(np.float64(25.46477), 'Max'), (np.float64(115.46477), 'Min')] (theta_ab 25.46477); Kante (2, 0) kappa 0.398538: stat. [(np.float64(55.46477), 'Min'), (np.float64(145.46477), 'Max')] (theta_ab 145.46477)
+
+--- (G-) n2=-n0n1, delta pi/12: theta_ab (Kanten (0,1),(1,2),(2,0)) = [np.float64(90.0), np.float64(30.0), np.float64(150.0)] Grad mod 180 ---
+  Klasse (b+): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  Klasse (c+): W(theta) in [0.000000, 0.187500] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 150.0 Grad, |sum| = 0.187500; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.0), np.float64(30.0), np.float64(90.0)], [np.float64(60.0), np.float64(-60.0), np.float64(-0.0)]]
+  Klasse (c-): W(theta) in [0.000000, 0.187500] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 150.0 Grad, |sum| = 0.187500; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.0), np.float64(30.0), np.float64(90.0)], [np.float64(60.0), np.float64(-60.0), np.float64(0.0)]]
+  Klasse (b-): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  (i) je Kopie eigenes theta_c, Klasse (b+): Kante (0, 1) kappa 0.57735: stat. [(np.float64(0.0), 'Min'), (np.float64(90.0), 'Max')] (theta_ab 90.0); Kante (1, 2) kappa 0.57735: stat. [(np.float64(30.0), 'Max'), (np.float64(120.0), 'Min')] (theta_ab 30.0); Kante (2, 0) kappa 0.57735: stat. [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')] (theta_ab 150.0)
+  (i) je Kopie eigenes theta_c, Klasse (c+): Kante (0, 1) kappa 0.0: stat. [] (theta_ab 90.0); Kante (1, 2) kappa 0.0: stat. [] (theta_ab 30.0); Kante (2, 0) kappa 0.433013: stat. [(np.float64(60.0), 'Min'), (np.float64(150.0), 'Max')] (theta_ab 150.0)
+
+--- (G-) n2=-n0n1, delta pi/12-phi: theta_ab (Kanten (0,1),(1,2),(2,0)) = [np.float64(85.46477), np.float64(25.46477), np.float64(145.46477)] Grad mod 180 ---
+  Klasse (b+): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  Klasse (c+): W(theta) in [0.000610, 0.159037] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(55.35163), 'Min'), (np.float64(145.35163), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 145.35163 Grad, |sum| = 0.158427; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.1131), np.float64(29.8869), np.float64(89.8869)], [np.float64(59.8869), np.float64(-60.1131), np.float64(-0.1131)]]
+  Klasse (c-): W(theta) in [0.000610, 0.159037] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): [(np.float64(55.35163), 'Min'), (np.float64(145.35163), 'Max')]; exakt (arg sum kappa^2 e^(2i theta_e))/2 = 145.35163 Grad, |sum| = 0.158427; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: [[np.float64(-30.1131), np.float64(29.8869), np.float64(89.8869)], [np.float64(59.8869), np.float64(-60.1131), np.float64(-0.1131)]]
+  Klasse (b-): W(theta) in [0.500000, 0.500000] (g = +1); stationaere Punkte (Grad mod 180, Typ fuer g>0): []; exakt (arg sum kappa^2 e^(2i theta_e))/2 = None Grad, |sum| = 0.000000; fuer g<0 Max<->Min vertauscht; Abstand zu theta_ab mod 180: []
+  (i) je Kopie eigenes theta_c, Klasse (b+): Kante (0, 1) kappa 0.57735: stat. [(np.float64(85.46477), 'Max'), (np.float64(175.46477), 'Min')] (theta_ab 85.46477); Kante (1, 2) kappa 0.57735: stat. [(np.float64(25.46477), 'Max'), (np.float64(115.46477), 'Min')] (theta_ab 25.46477); Kante (2, 0) kappa 0.57735: stat. [(np.float64(55.46477), 'Min'), (np.float64(145.46477), 'Max')] (theta_ab 145.46477)
+  (i) je Kopie eigenes theta_c, Klasse (c+): Kante (0, 1) kappa 0.027716: stat. [(np.float64(85.46477), 'Max'), (np.float64(175.46477), 'Min')] (theta_ab 85.46477); Kante (1, 2) kappa 0.006758: stat. [(np.float64(25.46477), 'Max'), (np.float64(115.46477), 'Min')] (theta_ab 25.46477); Kante (2, 0) kappa 0.398538: stat. [(np.float64(55.46477), 'Min'), (np.float64(145.46477), 'Max')] (theta_ab 145.46477)
+
+======================================================================================================================
+K3  Zerlegung von M (Teil 1, Teil 2, Summe) in S, T, C, U~ (Zirkulanten); Aequivarianz unter Pi; Traeger; Vorzeichen und Staerke (g = +3/16, kappa = 1)
+======================================================================================================================
+
+--- (N) e1,e2,e4, delta pi/12 ---
+  Klasse (a), theta = theta_(0,1): ||M||^2 = 1.4015e-01
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 1.4015e-01: S 0.0000, T 5.2e-02, C 3.6e-01, Zirk 0.5932 (davon U~ 0.0000), Rest 3.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.4161, 0.0019, 0.0035, 0.5786]
+     Summe : n2 1.4015e-01: S 0.0000, T 5.2e-02, C 3.6e-01, Zirk 0.5932 (davon U~ 0.0000), Rest 3.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.4161, 0.0019, 0.0035, 0.5786]
+  Klasse (a), theta = 0.7: ||M||^2 = 5.1705e-02
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 5.1705e-02: S 0.0000, T 2.8e-01, C 7.2e-02, Zirk 0.6445 (davon U~ 0.0000), Rest 4.1e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1943, 0.0761, 0.002, 0.7277]
+     Summe : n2 5.1705e-02: S 0.0000, T 2.8e-01, C 7.2e-02, Zirk 0.6445 (davon U~ 0.0000), Rest 4.1e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1943, 0.0761, 0.002, 0.7277]
+  Klasse (b+), theta = theta_(0,1): ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.7037, T 1.1e-34, C 4.4e-34, Zirk 0.2963 (davon U~ 0.2963), Rest 3.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.8889, 0.0556, 0.0556, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.2111, T 8.6e-03, C 1.3e-01, Zirk 0.6519 (davon U~ 0.0889), Rest 1.3e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3556, 0.0222, 0.0222, 0.6]
+     Summe : n2 2.9883e-01: S 0.5588, T 2.5e-03, C 3.8e-02, Zirk 0.4009 (davon U~ 0.2353), Rest 2.3e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.732, 0.0458, 0.0458, 0.1765]
+  Klasse (b+), theta = 0.7: ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.5233, T 2.7e-33, C 1.3e-34, Zirk 0.4767 (davon U~ 0.4767), Rest 4.0e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1531, 0.835, 0.0119, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.1570, T 6.9e-03, C 1.1e-01, Zirk 0.7240 (davon U~ 0.1430), Rest 8.4e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0612, 0.334, 0.0048, 0.6]
+     Summe : n2 2.9883e-01: S 0.4155, T 2.0e-03, C 3.3e-02, Zirk 0.5495 (davon U~ 0.3786), Rest 3.6e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1261, 0.6876, 0.0098, 0.1765]
+  Klasse (c+), theta = theta_(0,1): ||M||^2 = 1.4223e-01
+     Teil 1: n2 3.2959e-03: S 0.6667, T 4.9e-33, C 6.2e-34, Zirk 0.3333 (davon U~ 0.3333), Rest 5.1e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 1.0, 0.0]
+     Teil 2: n2 1.3564e-01: S 0.0040, T 3.1e-01, C 1.9e-01, Zirk 0.5001 (davon U~ 0.0020), Rest 9.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0081, 0.9919]
+     Summe : n2 1.4223e-01: S 0.0348, T 2.9e-01, C 1.8e-01, Zirk 0.4924 (davon U~ 0.0174), Rest 7.8e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0541, 0.9459]
+  Klasse (c+), theta = 0.7: ||M||^2 = 3.2047e-02
+     Teil 1: n2 7.0690e-04: S 0.6667, T 4.9e-33, C 6.2e-34, Zirk 0.3333 (davon U~ 0.3333), Rest 7.7e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 1.0, 0.0]
+     Teil 2: n2 3.0633e-02: S 0.0038, T 3.1e-01, C 1.9e-01, Zirk 0.4961 (davon U~ 0.0019), Rest 8.2e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0077, 0.9923]
+     Summe : n2 3.2047e-02: S 0.0331, T 3.0e-01, C 1.8e-01, Zirk 0.4889 (davon U~ 0.0165), Rest 6.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0515, 0.9485]
+  Aequivarianz (Zufalls-c, theta): M(Pi c, theta + 2pi/3) = Pi M(c,theta) Pi^T: max Rest 2.0e-15 (Teil 1 und 2); gleiche Gleichung bei festem theta: 3.25; Klasse (b) (Pi-invariant bis Phase) M(c, theta + 2pi/3) = Pi M(c, theta) Pi^T: max Rest 1.7e-16
+
+--- (N) e1,e2,e4, delta pi/12-phi ---
+  Klasse (a), theta = theta_(0,1): ||M||^2 = 1.3730e-01
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 1.3730e-01: S 0.0000, T 5.8e-02, C 3.6e-01, Zirk 0.5847 (davon U~ 0.0000), Rest 4.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3989, 0.0023, 0.0048, 0.5941]
+     Summe : n2 1.3730e-01: S 0.0000, T 5.8e-02, C 3.6e-01, Zirk 0.5847 (davon U~ 0.0000), Rest 4.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3989, 0.0023, 0.0048, 0.5941]
+  Klasse (a), theta = 0.7: ||M||^2 = 5.5803e-02
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 5.5803e-02: S 0.0000, T 2.3e-01, C 1.4e-01, Zirk 0.6255 (davon U~ 0.0000), Rest 4.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2392, 0.0796, 0.0009, 0.6802]
+     Summe : n2 5.5803e-02: S 0.0000, T 2.3e-01, C 1.4e-01, Zirk 0.6255 (davon U~ 0.0000), Rest 4.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2392, 0.0796, 0.0009, 0.6802]
+  Klasse (b+), theta = theta_(0,1): ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.7037, T 1.1e-34, C 4.4e-34, Zirk 0.2963 (davon U~ 0.2963), Rest 4.5e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.8889, 0.0556, 0.0556, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.2111, T 8.6e-03, C 1.3e-01, Zirk 0.6519 (davon U~ 0.0889), Rest 1.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3556, 0.0222, 0.0222, 0.6]
+     Summe : n2 2.9883e-01: S 0.5588, T 2.5e-03, C 3.8e-02, Zirk 0.4009 (davon U~ 0.2353), Rest 3.8e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.732, 0.0458, 0.0458, 0.1765]
+  Klasse (b+), theta = 0.7: ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.4522, T 2.7e-33, C 1.1e-34, Zirk 0.5478 (davon U~ 0.5478), Rest 4.6e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2167, 0.7789, 0.0044, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.1357, T 7.9e-03, C 1.0e-01, Zirk 0.7525 (davon U~ 0.1643), Rest 9.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0867, 0.3116, 0.0017, 0.6]
+     Summe : n2 2.9883e-01: S 0.3591, T 2.3e-03, C 3.1e-02, Zirk 0.6080 (davon U~ 0.4350), Rest 5.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1785, 0.6415, 0.0036, 0.1765]
+  Klasse (c+), theta = theta_(0,1): ||M||^2 = 1.4385e-01
+     Teil 1: n2 3.0088e-03: S 0.8463, T 4.8e-33, C 8.6e-34, Zirk 0.1537 (davon U~ 0.1537), Rest 2.7e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0718, 0.0003, 0.9279, 0.0]
+     Teil 2: n2 1.3783e-01: S 0.0046, T 3.1e-01, C 1.9e-01, Zirk 0.4973 (davon U~ 0.0008), Rest 6.6e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0005, 0.0, 0.0068, 0.9927]
+     Summe : n2 1.4385e-01: S 0.0398, T 2.9e-01, C 1.8e-01, Zirk 0.4830 (davon U~ 0.0072), Rest 6.5e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0035, 0.0, 0.0453, 0.9512]
+  Klasse (c+), theta = 0.7: ||M||^2 = 3.9083e-02
+     Teil 1: n2 2.8371e-04: S 0.9792, T 2.7e-33, C 7.0e-34, Zirk 0.0208 (davon U~ 0.0208), Rest 9.3e-33; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1857, 0.0397, 0.7747, 0.0]
+     Teil 2: n2 3.8515e-02: S 0.0018, T 3.7e-01, C 2.1e-01, Zirk 0.4222 (davon U~ 0.0000), Rest 8.3e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0005, 0.0001, 0.0019, 0.9975]
+     Summe : n2 3.9083e-02: S 0.0160, T 3.6e-01, C 2.1e-01, Zirk 0.4164 (davon U~ 0.0003), Rest 8.2e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0031, 0.0007, 0.0131, 0.9831]
+  Aequivarianz (Zufalls-c, theta): M(Pi c, theta + 2pi/3) = Pi M(c,theta) Pi^T: max Rest 1.8e-15 (Teil 1 und 2); gleiche Gleichung bei festem theta: 2.47; Klasse (b) (Pi-invariant bis Phase) M(c, theta + 2pi/3) = Pi M(c, theta) Pi^T: max Rest 1.4e-16
+
+--- (G+) n2=+n0n1, delta pi/12 ---
+  Klasse (a), theta = theta_(0,1): ||M||^2 = 1.4015e-01
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 1.4015e-01: S 0.0000, T 5.2e-02, C 3.6e-01, Zirk 0.5932 (davon U~ 0.0000), Rest 3.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.4161, 0.0019, 0.0035, 0.5786]
+     Summe : n2 1.4015e-01: S 0.0000, T 5.2e-02, C 3.6e-01, Zirk 0.5932 (davon U~ 0.0000), Rest 3.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.4161, 0.0019, 0.0035, 0.5786]
+  Klasse (a), theta = 0.7: ||M||^2 = 5.1705e-02
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 5.1705e-02: S 0.0000, T 2.8e-01, C 7.2e-02, Zirk 0.6445 (davon U~ 0.0000), Rest 4.1e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1943, 0.0761, 0.002, 0.7277]
+     Summe : n2 5.1705e-02: S 0.0000, T 2.8e-01, C 7.2e-02, Zirk 0.6445 (davon U~ 0.0000), Rest 4.1e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1943, 0.0761, 0.002, 0.7277]
+  Klasse (b+), theta = theta_(0,1): ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.7037, T 1.1e-34, C 4.4e-34, Zirk 0.2963 (davon U~ 0.2963), Rest 3.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.8889, 0.0556, 0.0556, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.2111, T 8.6e-03, C 1.3e-01, Zirk 0.6519 (davon U~ 0.0889), Rest 1.3e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3556, 0.0222, 0.0222, 0.6]
+     Summe : n2 2.9883e-01: S 0.5588, T 2.5e-03, C 3.8e-02, Zirk 0.4009 (davon U~ 0.2353), Rest 2.3e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.732, 0.0458, 0.0458, 0.1765]
+  Klasse (b+), theta = 0.7: ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.5233, T 2.7e-33, C 1.3e-34, Zirk 0.4767 (davon U~ 0.4767), Rest 4.0e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1531, 0.835, 0.0119, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.1570, T 6.9e-03, C 1.1e-01, Zirk 0.7240 (davon U~ 0.1430), Rest 8.4e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0612, 0.334, 0.0048, 0.6]
+     Summe : n2 2.9883e-01: S 0.4155, T 2.0e-03, C 3.3e-02, Zirk 0.5495 (davon U~ 0.3786), Rest 3.6e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1261, 0.6876, 0.0098, 0.1765]
+  Klasse (c+), theta = theta_(0,1): ||M||^2 = 1.4223e-01
+     Teil 1: n2 3.2959e-03: S 0.6667, T 4.9e-33, C 6.2e-34, Zirk 0.3333 (davon U~ 0.3333), Rest 5.1e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 1.0, 0.0]
+     Teil 2: n2 1.3564e-01: S 0.0040, T 3.1e-01, C 1.9e-01, Zirk 0.5001 (davon U~ 0.0020), Rest 9.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0081, 0.9919]
+     Summe : n2 1.4223e-01: S 0.0348, T 2.9e-01, C 1.8e-01, Zirk 0.4924 (davon U~ 0.0174), Rest 7.8e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0541, 0.9459]
+  Klasse (c+), theta = 0.7: ||M||^2 = 3.2047e-02
+     Teil 1: n2 7.0690e-04: S 0.6667, T 4.9e-33, C 6.2e-34, Zirk 0.3333 (davon U~ 0.3333), Rest 7.7e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 1.0, 0.0]
+     Teil 2: n2 3.0633e-02: S 0.0038, T 3.1e-01, C 1.9e-01, Zirk 0.4961 (davon U~ 0.0019), Rest 8.2e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0077, 0.9923]
+     Summe : n2 3.2047e-02: S 0.0331, T 3.0e-01, C 1.8e-01, Zirk 0.4889 (davon U~ 0.0165), Rest 6.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0515, 0.9485]
+  Aequivarianz (Zufalls-c, theta): M(Pi c, theta + 2pi/3) = Pi M(c,theta) Pi^T: max Rest 3.1e-15 (Teil 1 und 2); gleiche Gleichung bei festem theta: 3.64; Klasse (b) (Pi-invariant bis Phase) M(c, theta + 2pi/3) = Pi M(c, theta) Pi^T: max Rest 1.7e-16
+
+--- (G+) n2=+n0n1, delta pi/12-phi ---
+  Klasse (a), theta = theta_(0,1): ||M||^2 = 1.3730e-01
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 1.3730e-01: S 0.0000, T 5.8e-02, C 3.6e-01, Zirk 0.5847 (davon U~ 0.0000), Rest 4.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3989, 0.0023, 0.0048, 0.5941]
+     Summe : n2 1.3730e-01: S 0.0000, T 5.8e-02, C 3.6e-01, Zirk 0.5847 (davon U~ 0.0000), Rest 4.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3989, 0.0023, 0.0048, 0.5941]
+  Klasse (a), theta = 0.7: ||M||^2 = 5.5803e-02
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 5.5803e-02: S 0.0000, T 2.3e-01, C 1.4e-01, Zirk 0.6255 (davon U~ 0.0000), Rest 4.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2392, 0.0796, 0.0009, 0.6802]
+     Summe : n2 5.5803e-02: S 0.0000, T 2.3e-01, C 1.4e-01, Zirk 0.6255 (davon U~ 0.0000), Rest 4.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2392, 0.0796, 0.0009, 0.6802]
+  Klasse (b+), theta = theta_(0,1): ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.7037, T 1.1e-34, C 4.4e-34, Zirk 0.2963 (davon U~ 0.2963), Rest 4.5e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.8889, 0.0556, 0.0556, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.2111, T 8.6e-03, C 1.3e-01, Zirk 0.6519 (davon U~ 0.0889), Rest 1.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3556, 0.0222, 0.0222, 0.6]
+     Summe : n2 2.9883e-01: S 0.5588, T 2.5e-03, C 3.8e-02, Zirk 0.4009 (davon U~ 0.2353), Rest 3.8e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.732, 0.0458, 0.0458, 0.1765]
+  Klasse (b+), theta = 0.7: ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.4522, T 2.7e-33, C 1.1e-34, Zirk 0.5478 (davon U~ 0.5478), Rest 4.6e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2167, 0.7789, 0.0044, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.1357, T 7.9e-03, C 1.0e-01, Zirk 0.7525 (davon U~ 0.1643), Rest 9.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0867, 0.3116, 0.0017, 0.6]
+     Summe : n2 2.9883e-01: S 0.3591, T 2.3e-03, C 3.1e-02, Zirk 0.6080 (davon U~ 0.4350), Rest 5.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1785, 0.6415, 0.0036, 0.1765]
+  Klasse (c+), theta = theta_(0,1): ||M||^2 = 1.4385e-01
+     Teil 1: n2 3.0088e-03: S 0.8463, T 4.8e-33, C 8.6e-34, Zirk 0.1537 (davon U~ 0.1537), Rest 2.7e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0718, 0.0003, 0.9279, 0.0]
+     Teil 2: n2 1.3783e-01: S 0.0046, T 3.1e-01, C 1.9e-01, Zirk 0.4973 (davon U~ 0.0008), Rest 6.6e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0005, 0.0, 0.0068, 0.9927]
+     Summe : n2 1.4385e-01: S 0.0398, T 2.9e-01, C 1.8e-01, Zirk 0.4830 (davon U~ 0.0072), Rest 6.5e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0035, 0.0, 0.0453, 0.9512]
+  Klasse (c+), theta = 0.7: ||M||^2 = 3.9083e-02
+     Teil 1: n2 2.8371e-04: S 0.9792, T 2.7e-33, C 7.0e-34, Zirk 0.0208 (davon U~ 0.0208), Rest 9.3e-33; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1857, 0.0397, 0.7747, 0.0]
+     Teil 2: n2 3.8515e-02: S 0.0018, T 3.7e-01, C 2.1e-01, Zirk 0.4222 (davon U~ 0.0000), Rest 8.3e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0005, 0.0001, 0.0019, 0.9975]
+     Summe : n2 3.9083e-02: S 0.0160, T 3.6e-01, C 2.1e-01, Zirk 0.4164 (davon U~ 0.0003), Rest 8.2e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0031, 0.0007, 0.0131, 0.9831]
+  Aequivarianz (Zufalls-c, theta): M(Pi c, theta + 2pi/3) = Pi M(c,theta) Pi^T: max Rest 2.7e-15 (Teil 1 und 2); gleiche Gleichung bei festem theta: 2.33; Klasse (b) (Pi-invariant bis Phase) M(c, theta + 2pi/3) = Pi M(c, theta) Pi^T: max Rest 1.4e-16
+
+--- (G-) n2=-n0n1, delta pi/12 ---
+  Klasse (a), theta = theta_(0,1): ||M||^2 = 1.4015e-01
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 1.4015e-01: S 0.0000, T 5.2e-02, C 3.6e-01, Zirk 0.5932 (davon U~ 0.0000), Rest 3.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.4161, 0.0019, 0.0035, 0.5786]
+     Summe : n2 1.4015e-01: S 0.0000, T 5.2e-02, C 3.6e-01, Zirk 0.5932 (davon U~ 0.0000), Rest 3.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.4161, 0.0019, 0.0035, 0.5786]
+  Klasse (a), theta = 0.7: ||M||^2 = 5.1705e-02
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 5.1705e-02: S 0.0000, T 2.8e-01, C 7.2e-02, Zirk 0.6445 (davon U~ 0.0000), Rest 4.1e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1943, 0.0761, 0.002, 0.7277]
+     Summe : n2 5.1705e-02: S 0.0000, T 2.8e-01, C 7.2e-02, Zirk 0.6445 (davon U~ 0.0000), Rest 4.1e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1943, 0.0761, 0.002, 0.7277]
+  Klasse (b+), theta = theta_(0,1): ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.7037, T 1.1e-34, C 4.4e-34, Zirk 0.2963 (davon U~ 0.2963), Rest 3.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.8889, 0.0556, 0.0556, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.2111, T 8.6e-03, C 1.3e-01, Zirk 0.6519 (davon U~ 0.0889), Rest 1.3e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3556, 0.0222, 0.0222, 0.6]
+     Summe : n2 2.9883e-01: S 0.5588, T 2.5e-03, C 3.8e-02, Zirk 0.4009 (davon U~ 0.2353), Rest 2.3e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.732, 0.0458, 0.0458, 0.1765]
+  Klasse (b+), theta = 0.7: ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.5233, T 2.7e-33, C 1.3e-34, Zirk 0.4767 (davon U~ 0.4767), Rest 4.0e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1531, 0.835, 0.0119, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.1570, T 6.9e-03, C 1.1e-01, Zirk 0.7240 (davon U~ 0.1430), Rest 8.4e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0612, 0.334, 0.0048, 0.6]
+     Summe : n2 2.9883e-01: S 0.4155, T 2.0e-03, C 3.3e-02, Zirk 0.5495 (davon U~ 0.3786), Rest 3.6e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1261, 0.6876, 0.0098, 0.1765]
+  Klasse (c+), theta = theta_(0,1): ||M||^2 = 1.4223e-01
+     Teil 1: n2 3.2959e-03: S 0.6667, T 4.9e-33, C 6.2e-34, Zirk 0.3333 (davon U~ 0.3333), Rest 5.1e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 1.0, 0.0]
+     Teil 2: n2 1.3564e-01: S 0.0040, T 3.1e-01, C 1.9e-01, Zirk 0.5001 (davon U~ 0.0020), Rest 9.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0081, 0.9919]
+     Summe : n2 1.4223e-01: S 0.0348, T 2.9e-01, C 1.8e-01, Zirk 0.4924 (davon U~ 0.0174), Rest 7.8e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0541, 0.9459]
+  Klasse (c+), theta = 0.7: ||M||^2 = 3.2047e-02
+     Teil 1: n2 7.0690e-04: S 0.6667, T 4.9e-33, C 6.2e-34, Zirk 0.3333 (davon U~ 0.3333), Rest 7.7e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 1.0, 0.0]
+     Teil 2: n2 3.0633e-02: S 0.0038, T 3.1e-01, C 1.9e-01, Zirk 0.4961 (davon U~ 0.0019), Rest 8.2e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0077, 0.9923]
+     Summe : n2 3.2047e-02: S 0.0331, T 3.0e-01, C 1.8e-01, Zirk 0.4889 (davon U~ 0.0165), Rest 6.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0, 0.0, 0.0515, 0.9485]
+  Aequivarianz (Zufalls-c, theta): M(Pi c, theta + 2pi/3) = Pi M(c,theta) Pi^T: max Rest 2.5e-15 (Teil 1 und 2); gleiche Gleichung bei festem theta: 2.09; Klasse (b) (Pi-invariant bis Phase) M(c, theta + 2pi/3) = Pi M(c, theta) Pi^T: max Rest 1.7e-16
+
+--- (G-) n2=-n0n1, delta pi/12-phi ---
+  Klasse (a), theta = theta_(0,1): ||M||^2 = 1.3730e-01
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 1.3730e-01: S 0.0000, T 5.8e-02, C 3.6e-01, Zirk 0.5847 (davon U~ 0.0000), Rest 4.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3989, 0.0023, 0.0048, 0.5941]
+     Summe : n2 1.3730e-01: S 0.0000, T 5.8e-02, C 3.6e-01, Zirk 0.5847 (davon U~ 0.0000), Rest 4.7e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3989, 0.0023, 0.0048, 0.5941]
+  Klasse (a), theta = 0.7: ||M||^2 = 5.5803e-02
+     Teil 1: H = 0; Traeger Kanten (0,1),(1,2),(2,0)/Diag: None
+     Teil 2: n2 5.5803e-02: S 0.0000, T 2.3e-01, C 1.4e-01, Zirk 0.6255 (davon U~ 0.0000), Rest 4.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2392, 0.0796, 0.0009, 0.6802]
+     Summe : n2 5.5803e-02: S 0.0000, T 2.3e-01, C 1.4e-01, Zirk 0.6255 (davon U~ 0.0000), Rest 4.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2392, 0.0796, 0.0009, 0.6802]
+  Klasse (b+), theta = theta_(0,1): ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.7037, T 1.1e-34, C 4.4e-34, Zirk 0.2963 (davon U~ 0.2963), Rest 4.5e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.8889, 0.0556, 0.0556, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.2111, T 8.6e-03, C 1.3e-01, Zirk 0.6519 (davon U~ 0.0889), Rest 1.4e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.3556, 0.0222, 0.0222, 0.6]
+     Summe : n2 2.9883e-01: S 0.5588, T 2.5e-03, C 3.8e-02, Zirk 0.4009 (davon U~ 0.2353), Rest 3.8e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.732, 0.0458, 0.0458, 0.1765]
+  Klasse (b+), theta = 0.7: ||M||^2 = 2.9883e-01
+     Teil 1: n2 1.0547e-01: S 0.4522, T 2.7e-33, C 1.1e-34, Zirk 0.5478 (davon U~ 0.5478), Rest 4.6e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.2167, 0.7789, 0.0044, 0.0]
+     Teil 2: n2 8.7891e-02: S 0.1357, T 7.9e-03, C 1.0e-01, Zirk 0.7525 (davon U~ 0.1643), Rest 9.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0867, 0.3116, 0.0017, 0.6]
+     Summe : n2 2.9883e-01: S 0.3591, T 2.3e-03, C 3.1e-02, Zirk 0.6080 (davon U~ 0.4350), Rest 5.2e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1785, 0.6415, 0.0036, 0.1765]
+  Klasse (c+), theta = theta_(0,1): ||M||^2 = 1.4385e-01
+     Teil 1: n2 3.0088e-03: S 0.8463, T 4.8e-33, C 8.6e-34, Zirk 0.1537 (davon U~ 0.1537), Rest 2.7e-32; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0718, 0.0003, 0.9279, 0.0]
+     Teil 2: n2 1.3783e-01: S 0.0046, T 3.1e-01, C 1.9e-01, Zirk 0.4973 (davon U~ 0.0008), Rest 6.6e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0005, 0.0, 0.0068, 0.9927]
+     Summe : n2 1.4385e-01: S 0.0398, T 2.9e-01, C 1.8e-01, Zirk 0.4830 (davon U~ 0.0072), Rest 6.5e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0035, 0.0, 0.0453, 0.9512]
+  Klasse (c+), theta = 0.7: ||M||^2 = 3.9083e-02
+     Teil 1: n2 2.8371e-04: S 0.9792, T 2.7e-33, C 7.0e-34, Zirk 0.0208 (davon U~ 0.0208), Rest 9.3e-33; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.1857, 0.0397, 0.7747, 0.0]
+     Teil 2: n2 3.8515e-02: S 0.0018, T 3.7e-01, C 2.1e-01, Zirk 0.4222 (davon U~ 0.0000), Rest 8.3e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0005, 0.0001, 0.0019, 0.9975]
+     Summe : n2 3.9083e-02: S 0.0160, T 3.6e-01, C 2.1e-01, Zirk 0.4164 (davon U~ 0.0003), Rest 8.2e-31; Traeger Kanten (0,1),(1,2),(2,0)/Diag: [0.0031, 0.0007, 0.0131, 0.9831]
+  Aequivarianz (Zufalls-c, theta): M(Pi c, theta + 2pi/3) = Pi M(c,theta) Pi^T: max Rest 2.4e-15 (Teil 1 und 2); gleiche Gleichung bei festem theta: 3.13; Klasse (b) (Pi-invariant bis Phase) M(c, theta + 2pi/3) = Pi M(c, theta) Pi^T: max Rest 1.4e-16
+
+  Vorzeichen/Staerke: c = (e_a + i e_b)/sqrt2 (kappa = +1), g = +3/16 (kappa_Spannung = 1), Referenz R_ab = transfer(compress(L(U_aU_b)))[0] (k738-Konvention A -> iA).
+  (N) e1,e2,e4   delta pi/12    : (0,1) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 | (0,1) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 ...
+      (1,2) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (1,2) theta_ab+pi: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab+pi: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+  (N) e1,e2,e4   delta pi/12-phi: (0,1) theta_ab: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 | (0,1) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 ...
+      (1,2) theta_ab: H1 = +0.375000 R (Rest 2.1e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (1,2) theta_ab+pi: H1 = +0.375000 R (Rest 2.1e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+  (G+) n2=+n0n1  delta pi/12    : (0,1) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 | (0,1) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 ...
+      (1,2) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (1,2) theta_ab+pi: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab+pi: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+  (G+) n2=+n0n1  delta pi/12-phi: (0,1) theta_ab: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 | (0,1) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 ...
+      (1,2) theta_ab: H1 = +0.375000 R (Rest 2.1e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (1,2) theta_ab+pi: H1 = +0.375000 R (Rest 2.1e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+  (G-) n2=-n0n1  delta pi/12    : (0,1) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 | (0,1) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 ...
+      (1,2) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (1,2) theta_ab+pi: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab+pi: H1 = +0.375000 R (Rest 0.0e+00), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+  (G-) n2=-n0n1  delta pi/12-phi: (0,1) theta_ab: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 | (0,1) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667 ...
+      (1,2) theta_ab: H1 = +0.375000 R (Rest 2.1e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (1,2) theta_ab+pi: H1 = +0.375000 R (Rest 2.1e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+      (2,0) theta_ab+pi: H1 = +0.375000 R (Rest 5.6e-17), cos(S1, S_R) = +1.000000, lam/(2 g kappa) = +1.000000, S-Anteil H1 0.6667
+  Staerke: H1 = 2 g kappa_e cos^2(theta - theta_ab) R_ab (Teil 1 aendert sich unter theta -> theta + pi nicht: X und Gamma wechseln beide das Vorzeichen; das Vorzeichen folgt aus kappa_e = 2 Im(c^_a c_b), also aus der Phasen-Orientierung des Zustands; kappa_e = 2 Im(c^_a c_b), |kappa_e| <= |c|^2); weitere feste Zahl ausser 2 (aus der Quadrierung) und der Normierung von R_ab ist im Ergebnis nicht enthalten (Pruefung unten).
+  Probe Zwei-Kopien-Zustaende, beliebiges c, theta: max |H1 - 2 g kappa cos^2(theta - theta_ab) R_ab| = 2.7e-15  (3 Lagen x 2 delta x 30)
+
+======================================================================================================================
+Eigene Wahlen und Grenzen
+======================================================================================================================
+  W1: |J|^2 mit Hermitescher Form (positiv); J^mu ist rein imaginaer, J.J ohne Konjugation wuerde -g|J|^2 geben (Vorzeichen von g und Teil 1 kehrt um).
+  W3: Brannen-Amplitude r_k = 1 + sqrt2 cos(d + 2pi k/3), d = delta der Lage; Klasse (a) o_k = cos(d + 2 pi k/3). Keine Rueckwaerts-Anpassung; Schwellen unveraendert.
+  Teil 2 ist nicht Teil der 'Symbol = Strom'-Regel; Teil 2 hat positive Hermitesche Form 2g sum v v^dagger.
+Fertig.

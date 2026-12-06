@@ -1,0 +1,24 @@
+(* AUSGEFUEHRTE Fassung: theta = Pi/5 exakt statt symbolisch (symbolisches theta lief ueber 60 s). Unten steht der ausgefuehrte Code. *)
+conj[x_List] := Prepend[-Rest[x], First[x]];
+mul[x_List, y_List] := If[Length[x] == 1, {x[[1]] y[[1]]}, Module[{h = Length[x]/2, a, b, c, d}, a = x[[;; h]]; b = x[[h + 1 ;;]]; c = y[[;; h]]; d = y[[h + 1 ;;]]; Join[mul[a, c] - mul[conj[d], b], mul[d, a] + mul[b, conj[c]]]]];
+e[i_] := UnitVector[16, i + 1]; Lm[x_] := Transpose[Table[mul[x, e[j]], {j, 0, 15}]];
+delta = Pi/12; ns = {e[1][[;; 8]], e[2][[;; 8]], e[4][[;; 8]]};
+U = Table[With[{th = 2 Pi k/3 - delta}, Join[Cos[th] ns[[k + 1]], Sin[th] ns[[k + 1]]]], {k, 0, 2}];
+uu[th_, q_] := Join[Cos[th] q, Sin[th] q]; Um = Transpose[U];
+Gam[th_, mu_] := If[mu == 8, Lm[e[8]], Lm[uu[th, UnitVector[8, mu + 1]]]];
+Jt[th_] := Table[FullSimplify[Transpose[Um] . Gam[th, mu] . Um], {mu, 1, 8}];
+th0 = Pi/5; J0 = Jt[th0];
+Print["J antisymmetrisch exakt (theta=Pi/5): ", Union[Flatten[Table[Simplify[J0[[m]] + Transpose[J0[[m]]]], {m, 1, 8}]]]];
+cb = {cb0, cb1, cb2}; cc = {c0, c1, c2};
+Wf = g Total[Table[(-I cb . J0[[m]] . cc)^2, {m, 1, 8}]];
+hess = Table[D[Wf, cb[[a]], cc[[b]]], {a, 1, 3}, {b, 1, 3}];
+c = {3/10 + I/2, -1/5 + I/10, 7/10 - 2 I/5};
+Xv = Table[Simplify[Re[-I Conjugate[c] . J0[[m]] . c]], {m, 1, 8}];
+T1 = 2 g Sum[Xv[[m]] (-I J0[[m]]), {m, 1, 8}];
+T2 = 2 g Sum[Outer[Times, J0[[m]] . c, Conjugate[J0[[m]] . c]], {m, 1, 8}];
+H = hess /. Thread[cb -> Conjugate[c]] /. Thread[cc -> c];
+Print["K0 exakt (theta=Pi/5, rationales c): Hesse - Teil1 - Teil2 = ", FullSimplify[H - T1 - T2]];
+o = Table[Cos[Pi/12 + 2 Pi k/3], {k, 0, 2}]; o = o/Norm[o];
+Print["K1 (a) ||X|| exakt: ", FullSimplify[Norm[Table[Re[-I o . J0[[m]] . o], {m, 1, 8}]]]];
+w = Exp[2 Pi I/3]; cbb = {1, w, w^2}/Sqrt[3];
+Print["K1 (b) ||X|| exakt (theta=Pi/5): ", FullSimplify[Norm[Table[Simplify[Re[-I Conjugate[cbb] . J0[[m]] . cbb]], {m, 1, 8}]]], " (Python 0.707107)"];

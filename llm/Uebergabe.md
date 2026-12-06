@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H509 (k740) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H509)“
+
+- H509 widerlegt: Hesse von g|J|² = Teil 1 („Symbol = Strom“, S + Ũ) + Teil 2 (2gΣvv†, mit T, C bis 0,29/0,18); J = 0 für reelle Amplituden; θ_ab nur mit eigenem θ je Kopie; W1-4f-Term ohne Generationsindex. Vorab 7642192. Ordner `notes/research/hilbert_shift_felder_2026_11_24/strom_strom_wirkung_h509/`.
+- Seed gleich (6/1/8), Register unverändert. H503–H509 in keiner Runde (nächste v5-r32). Artikel auf v5-r29.
+- Nächste freie Nummern: H510, k741.
+
 ## 06.12.2026 · H508 (k739) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H508)“
 
 - H508 trägt teilweise: J_ab(θ) = ⟨U_a, Γ(θ)U_b⟩ = −cos(θ − θ_ab)(n_a × n_b) exakt (Strom = Projektion auf U_aŪ_b); Richtung folgt aus Kopplung, Winkel θ_ab nur mit Regel „Symbol = Strom“ (nicht im Bestand, Lesart H258). Vorab 7e22205. Ordner `notes/research/hilbert_shift_felder_2026_11_24/stromrichtung_grund_h508/`.

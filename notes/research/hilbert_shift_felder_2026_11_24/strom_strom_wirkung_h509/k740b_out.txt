@@ -1,0 +1,8 @@
+Tatsaechliche Ausgabe des Wolfram-Laufs (mcp__Wolfram__WolframLanguageEvaluator; ein erster Lauf mit symbolischem theta lief ueber 60 s und lieferte nichts; zweiter Lauf mit theta = Pi/5 exakt, Lage (N), delta = Pi/12):
+J antisymmetrisch exakt (theta=Pi/5): {0, Root[5 - 20 #1^2 + 16 #1^4 & , 2] + Root[5 - 20 #1^2 + 16 #1^4 & , 3]}
+   (das Root-Paar ist eine unvereinfachte Summe zweier Wurzeln dieses Polynoms, vermutlich 0; nicht weiter vereinfacht, offen; Python: max|J+J^T| = 2.2e-16)
+K0 exakt (theta=Pi/5, rationales c): Hesse - Teil1 - Teil2 = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+K1 (a) ||X|| exakt: 0
+K1 (b) ||X|| exakt (theta=Pi/5): 1/Sqrt[2]   (Python 0.707107)
+Warnung: Symbol::undefined2 (Namen Lm, U, ... global, harmlos); General::messages.
+Grenzen: K0 nur fuer ein theta und ein rationales c exakt; K1 (b) nur bei theta = Pi/5 (Python: konstant in theta).
