@@ -102,3 +102,13 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - λ = √2-Paare: mit den OP5-Startwerten bremsend (ä/a = −2,97), nicht als Kopie gezählt.
     - Lesart (ungeprüft): der Kern des Nullteilers liefert die dritte, entkoppelte Mode, die der OP5-Lauf von Hand um eine Null erweitern musste.
       Register, Seed-Liste unverändert; OP5 offen.
+23. Marc 18:54 (Karte „Ganzes 16er-System laufen lassen“): volles 16×16-System mit M = i·L((e₁ + e₁₀)/√2), Zeitmuster aus Punkt 22 (angepasst), integriert bis t = 8
+    (`k_lauf16_out.txt`, Grafik `lauf16.png`):
+    - Die vier OP5-2er-Blöcke haben alle λ = 1 und C-Spektrum (−1, +1); der Kern des Nullteilers liegt in den Blöcken 3, 4.
+    - Eine Kopie, vier Kopien gleich gewichtet und mit Gewichten 1, 2, 3, 4 geben exakt denselben Lauf wie das Original: H > 0 bis t ≈ 0,89,
+      ä > 0 bis t ≈ 0,51, J > 0 bis t ≈ 1,95. Mehr Kopien verlängern die Expansion nicht (gleiche Kopien überlagern sich linear).
+    - Zufällige Startwerte (150 Läufe, gefiltert auf J, H, ä > 0 bei t = ½): Expansion endet im Median bei t ≈ 0,95 (max. 1,28), Beschleunigung bei t ≈ 0,55.
+      Ohne Nullmoden (Zeitmuster auf allen Blöcken): Median 0,93, max. 1,74; 3 % halten J > 0 bis t = 8.
+    - Beobachtung (nachträglich): nach dem Ende des Zweigs (J = 0 bei t ≈ 1,95) wird J später wieder positiv (Fenster t ≈ 3,5–5,1 und 6,6–8);
+      die OP5-Gleichung gilt nur auf Intervallen mit J > 0, ein Übergang über J = 0 ist im Bestand nicht beschrieben.
+    - Einordnung: der Lauf trägt im vollen System, aber wie im OP5-Original ohne dauerhafte Expansion. Register, Seed-Liste unverändert; OP5 offen.
