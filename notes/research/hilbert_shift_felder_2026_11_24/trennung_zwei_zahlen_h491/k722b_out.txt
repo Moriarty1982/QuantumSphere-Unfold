@@ -1,0 +1,37 @@
+Ausgabe von k722b_gegenprobe.wl (Wolfram Language Evaluator, 06.12.2026; Praefix "During evaluation of In[1]:=" der Print-Zeilen entfernt, sonst unveraendert uebernommen).
+Warnungen: Symbol::undefined2 "Global symbols Zs, Zs are undefined" (Hinweis des Vorab-Pruefers; Zs ist im selben Aufruf definiert, kein Einfluss auf Werte); General::messages am Ende. Rueckgabewert Null.
+Hinweis: Simplify[Log[3]/2 - ArcTanh[1/2]] blieb symbolisch als (-2 ArcTanh[1/2] + Log[3])/2 stehen (kein symbolischer Nullrest erzeugt; ArcTanh[1/2] = Log[3]/2 ist bekannt, numerisch Differenz 0 in k722_out.txt).
+
+gamma_L (R) = 1.864699764609372563527857
+beta_R = 0.5494056409745289986679325
+beta_A = ArcTanh[1/2] = 0.5493061443340548456976226 ; Log[3]/2 - ArcTanh[1/2] = (-2 ArcTanh[1/2] + Log[3])/2  (unvereinfacht)
+Delta beta = 0.00009949664047
+Sum_{k>=1} 2*3^-k = 1
+gamma_L(beta_R) = 1.8646997646093725635 ; gamma_L(beta_A) = 1.8642512749525117758
+m_W (R) = 80.3614855290949 GeV ; m_W (A) = 80.3571671986867 GeV ; Differenz [MeV] = 4.31833040826
+sigma(m_W) (R) = 1.762545193 MeV ; (A) = 1.762450480 MeV
+K4: 2 sigma ohne Modell: 2.159165204 MeV ; 3 sigma ohne Modell: 1.439443469 MeV
+K4: 2 sigma mit Modell: 1.247168321 MeV
+K4: 3 sigma mit Modell: (dmW/3)^2 - smod^2 [MeV^2] = -1.034568056 (negativ: nicht erreichbar); noetiges sigma(m_Z) fuer 3 sigma bei sigma_Mess = 0: 1.633369147 MeV
+beta | R = 0.54940564097453 | A = 0.54930614433405 | R-A = 0.000099496640 | rel = 0.000181099
+Omega_m = beta^2 | R = 0.30184655833463 | A = 0.30173724020315 | R-A = 0.00010931813 | rel = 0.000362165
+Omega_Lambda | R = 0.69815344166537 | A = 0.69826275979685 | R-A = -0.00010931813 | rel = -0.000156582
+gamma_L | R = 1.8646997646094 | A = 1.8642512749525 | R-A = 0.00044848966 | rel = 0.000240516
+epsilon = ArcTanh beta | R = 0.61752958491316 | A = 0.61738708206861 | R-A = 0.00014250284 | rel = 0.000230763
+Besetzung 1/(1+beta^2) | R = 0.76813968097687 | A = 0.76820418830757 | R-A = -0.000064507331 | rel = -0.0000839786
+sin^2 theta_W | R = 0.22335861066872 | A = 0.22344207612473 | R-A = -0.000083465456 | rel = -0.000373684
+m_W [GeV] | R = 80.361485529095 | A = 80.357167198687 | R-A = 0.0043183304 | rel = 0.0000537363
+sin^2 theta_12 (s13 = 0.02215) | R = 0.30868390687184 | A = 0.30857211249491 | R-A = 0.00011179438 | rel = 0.000362165
+x = 2^-gamma_L | R = 0.27458033967843 | A = 0.27466571155679 | R-A = -0.000085371878 | rel = -0.000310918
+gamma_M = gamma_L Log[2]/(Pi Sqrt[3]) [bedingt] | R = 0.23753295796592 | A = 0.23747582754909 | R-A = 0.000057130417 | rel = 0.000240516
+Trennung m_W (Vorab, quadratisch): PDG 7.7 MeV: 0.546683 ; 5 MeV: 0.814539
+Trennung m_W FCC-ee (0.39051 MeV, sigma_Mod 0.08813 MeV): 10.7868
+Delta Omega_m = 0.0001093181315 ; Delta sin^2 theta_12 = 0.0001117943769
+Trennung Omega_m (DESI BAO 0.0086, DESI+CMB 0.0036): 0.0127114 ; 0.0303661
+sigma_Modell sin^2 theta_12 = 0.000176779 ; Trennung JUNO 59 d (0.0087): 0.0128473 ; JUNO 6 J (0.001535): 0.072352
+noetig sigma(Omega_m) 2/3 sigma: 0.0000546591 ; 0.0000364394 ; sigma(sin^2 theta_12) 2/3 sigma ohne Modell: 0.0000558972 ; 0.0000372648
+T-Zaehlung 2 Exp[-2 Pi gT Sqrt[3]/2] = 1 ; Flaechenquant 8 Pi gT Sqrt[3]/2 = Log[16]
+K5-a: gamma = Log2[3] = 1.58496250072116 ; beta = Sqrt[(g-1)/(g+1)] = 0.475704094507202 ; beta - 1/2 Ln 3 = -0.073602050 ; m_W = 77.12103806 GeV
+K5-b: x = 2^-gamma_L(beta_A) = 0.274665711556787 (statt 1/3)
+K5-d: glatte Flaeche: beta = 1/Sqrt[3] = 0.577350269189626 ; m_W = 81.56102669
+Ende k722b.
