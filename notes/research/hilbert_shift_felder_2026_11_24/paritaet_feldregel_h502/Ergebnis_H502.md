@@ -1,0 +1,69 @@
+# Ergebnis H502 · Folgt aus der Feldregel, dass die Kopplung der Kopien an die Massenmatrix unter der Zeitumkehr ungerade ist? J_B legt die Paarung nicht fest
+
+Datum 06.12.2026. Vorab `Vorab_H502.md` (Commit 93ba106, vor der Rechnung, unverändert). Rechnung `k733_paritaet_feldregel_h502.py` mit Ausgabe `k733_out.txt` und Fehlerausgabe
+`k733_err.txt` (leer; Python, sympy exakt, numpy; Lauf 25 s), Gegenprobe `k733b_gegenprobe.wl` mit Ausgabe `k733b_out.txt` (Wolfram Language über den Wolfram-Evaluator,
+Ausgabe von Hand übertragen), Fundstellen `k733_fundstellen.md`. Hypothese, Kriterien, Vorwissen und Urteil: Fable. Rechnung, Gegenprobe, Fundstellen und Notizen: Sonnet-Subagent.
+
+## Urteil: widerlegt (nach der Vorab-Regel)
+- Nach der Klausel „das vom Bestand gegebene Paar lässt alle drei, keine oder gerade nicht S zu“: Der Bestand gibt kein Paar (A, J_K). J_B induziert zwar eine wohldefinierte, von der Phase
+  unabhängige lineare Abbildung J_K des Kopien-Dubletts, aber wie die Phasenverschiebung θ → −θ − π/2 auf die Amplituden übertragen wird, legt der Bestand nicht fest. Für alle vier
+  gerechneten Übertragungen und alle 12 antilinearen Wirkungen A auf M ist der Raum der verträglichen Kopplungen null: weder S noch T noch C ist verträglich.
+- Die Erwartungen der Vorab-Notiz zu K2 und K3 trafen zu (mit einer Präzisierung zu K2, siehe unten). K0 und diese zwei Erwartungen waren nicht blind, K1 und K4 blind.
+
+## Befunde
+Kontrolle K0 bestanden: S, T, C und ihre K-Paritäten aus H501 reproduziert (S ungerade, T und C gerade, Reste 0; ‖L_Z(e_k)‖ = 2 für alle drei), P₀ = (2/3) L_S(Δo) gegen P₀ aus k732
+2,2·10⁻¹⁶, Δo exakt (Rest 0), J_B u(θ, n) = u(−θ − π/2, n) für n = e3, e5, e1 exakt (sympy, Rest 0), J_B² u = u (Rest 0).
+
+| Teil | Befund | Status |
+|---|---|---|
+| K1 (a), (b) | Zwei Arten, J_B auf die Amplituden o_k(d) = cos(d + 2πk/3) zu übertragen: „s“ (Einsetzung θ → −θ − π/2 in die Formel o_k(θ), das ist k ↦ −k) und „f“ (feldweise, Index k bleibt), jeweils mit der Phase d = θ direkt oder der Brannen-Phase δ = θ/2 (Verschiebung −π/2 bzw. −π/4). Vier Varianten, alle wohldefiniert (Rest o′(d) − J_K o(d) exakt 0, affiner Fit mit Versatz b unter 3·10⁻¹⁵; die Kurve o(d) spannt das Dublett auf, also ist J_K eindeutig). V1s (θ, Einsetzung): Spiegelung mit 2·Achsenwinkel +150°, Ordnung 2. V1f (θ, feldweise): Drehung um −90°, Ordnung 4. V2s (Brannen, Einsetzung): Spiegelung mit 2·Achsenwinkel +105°, Ordnung 2. V2f (Brannen, feldweise): Drehung um −45°, Ordnung 8. Die S₃-Spiegelungen der Kopien liegen bei 60°, 180°, −60°: keine der vier ist ein Element der Kopien-S₃, und keine ist +1 oder −1. Feldweise ist J_K nicht von der Ordnung 2, obwohl J_B² = 1: Die ausgelesene Amplitude kennt nur den Kosinus, die Umkehr der Orientierung der Phasenfolge sieht sie nicht. Zum Vergleich (nicht Bestandswirkung von J_B): reine Zeitumkehr θ → −θ (H455) gibt V4s = R (Einsetzung) und V4f = +1 (feldweise). | exakt (sympy), Wolfram gleich |
+| K1 (c) | Wirkung auf den Register-Versatz Δo(φ) = o(π/6 − φ) − o(π/6): exakt Δo(−φ) = −RS² Δo(φ) für alle φ (Abstand J* gegen −RS² 9,2·10⁻¹⁴ in der Numerik, Probe bei φ = −0,71: 4,1·10⁻¹⁴, Wolfram symbolisch: Rest {0, 0, 0}). Die Spiegelung J* hat Achsenwinkel 0°; ihr Abstand zu den J_K der vier Varianten ist 1,866 (V1s), 1,000 (V1f), 1,259 (V2s), 1,707 (V2f), zu +1 und zu −1 je 2,000. Keine J_K-Variante wirkt also als J* auf den Versatz. Hinweis der Ausgabe: J_K Δo(φ) ist wieder eine Differenz zweier Punkte der Kurve o(d), aber um den Basispunkt F(π/6) statt π/6. | exakt |
+| K2 (Dimensionstabelle) | Raum der Kopplungen L = αS + βT + γC mit A(L(u)) = L(J_K u) für alle u des Dubletts (exakt in sympy, numerisch SVD gleich). 12 antilineare Wirkungen A: K und fünf (g, K) mit unsignierten Permutationen der Orts-S₃; sechs signierte Elemente der Ortsgruppe aus k732 (darunter die Z01-Spiegel, K enthalten). Für alle vier Varianten V1s, V1f, V2s, V2f ist die Dimension für jedes A gleich 0. Zum Vergleich: A = K mit J_K = +1 oder V4f: Dimension 2 (T und C); A = K mit J_K = −1: Dimension 1, nur S; A = K mit J_K = R oder V4s: 0; A = (g_s, K) mit Z01-Spiegel und J_K = R oder V4s: Dimension 3. Die Orientierungskontrolle (Umnummerierung k → −k, J_K ersetzt durch R J_K R) ändert keine der 72 Dimensionen. Wolfram (A = K, A = (g_s, K), zusätzlich (g_s ohne K)): gleiche Dimensionen (A = K: 0 für die vier Varianten, 2 für V4f und +1, 1 für −1; A = (g_s, K): 3 für V4s und R, sonst 0). | exakt, Wolfram gleich |
+| K2 (nur S) | Genau S bleibt nur beim Paar (A = K, J_K = −1) (dieselbe Wirkung wie die signierte Identität mal K). Dieses Paar folgt aus keiner der Übertragungen von J_B (siehe K4). Präzisierung zur Erwartung: J_K = R lässt mit der Z01-Spiegelung (g_s, K) alles zu (Dimension 3), mit unsignierter Permutation ((12), K) nur eine Gerade (Dimension 1, Mischung aus T und C mit Gewichten 0,8165 und 0,5774). Dimension 3 gilt also nur in der signierten Fassung der Ortsoperation. | exakt |
+| K3 (i), nur der Versatz | Rest ‖A(L_Z(Δo(φ))) − L_Z(Δo(−φ))‖ bei φ des Registers (‖L_Z(Δo)‖ = 9,6938·10⁻² für alle drei). S mit A = K: 3,8363·10⁻³, relativ 3,957·10⁻² (etwa 4 Prozent), Steigung +2,000 (Ordnung φ²). T und C mit A = K: 1,9384·10⁻¹, relativ 2,000, Steigung +1,000 (schon in erster Ordnung ungleich). Ohne Wirkung (A = 1): 1,9384·10⁻¹ für alle drei. Die schwächere Fassung „der Versatz ist ungerade“ gilt mit A = K nur für S und nur in erster Ordnung in φ; das zählt laut Vorab-Notiz nicht als Herleitung. Mit einer linearen Ortsoperation ohne K, g = Z[4] = [[0, 1, 0], [1, 0, 0], [0, 0, −1]], ist die Gleichung für S exakt (Rest 1,4·10⁻¹⁵, kein anderes der 24 A hat Rest 0 für alle φ); für T und C bleibt auch das beste A (linear oder antilinear) bei 9,3597·10⁻², relativ 0,9655, Steigung +0,988. | gerechnet, Rest bei φ = Register |
+| K3 (ii) | Hintergrund: Mit Z01-Äquivarianz gilt (g_j, K)(L_Z(u)) = L_Z(R_j u), also (g_j, ohne K)(L_Z(u)) = e_Z L_Z(R_j u) mit e_Z der K-Parität (S −1, T und C +1). Wegen Δo(−φ) = −R_j Δo(φ) ist die Gleichung mit A = (g_j, ohne K) genau für e_Z = −1 erfüllt, also nur für S; mit (g_j, K) nie. | Rechnung in der Ausgabe, exakt |
+| K3 (iii), volles M(φ) | M(φ) = C(ρ = 1, δ(φ)) + (2/3) L_Z(Δo(φ)), δ(φ) = 2π/3 + π/12 − φ. Der Zirkulant-Teil wird von A = K exakt gespiegelt (Rest 0). Rest A(M(φ)) gegen M(−φ) bei φ des Registers (‖M‖ = 2,4503): für S, T und C mit A = 1: 1,884·10⁻¹, mit A = K: 2,449 (S) bzw. 2,453 (T, C); bestes antilineares A ((02), K): 1,515·10⁻¹, bestes lineares Z[6]: 1,506·10⁻¹ (S, T, C gleich). Kein A bildet M(φ) in M(−φ) ab (bester Rest 0,15). Gegen M mit gespiegelter Gesamtphase (δ → −δ, φ fest): S: A = K 6,240·10⁻², bestes lineares Z[4] 6,463·10⁻²; T und C: A = K 1,132·10⁻¹, bestes antilineares Z[9] 2,558·10⁻³, bestes lineares Z[2] = [[1, 0, 0], [0, 0, −1], [0, −1, 0]] 3,0·10⁻¹⁶ (T) bzw. 2,9·10⁻¹⁶ (C), also exakt. | gerechnet |
+| K3 (iv) | P(φ) = κ(φ) (cos a E₁ + sin a E₂), κ = (2/3)·6·√(2/3)·sin(φ/2), a = −30° − φ/2. κ(−φ) = −κ(φ) (−6,462531·10⁻² gegen +6,462531·10⁻²), a(−φ) ist das Spiegelbild von a(φ) an −30° (−28,866193° bei φ des Registers), P(−φ) = −Spiegel(P(φ)) mit Rest 0. Die Ortsoperationen Z[4] (linear) und Z[5]K bilden die (E₁, E₂)-Ebene so ab, dass sie −Spiegel bzw. +Spiegel mit Rest 3,3·10⁻¹⁶ ergeben. S allein trifft P(−φ) aus (2/3) L_S(Δo(−φ)) mit Rest 7,35·10⁻¹⁶. | gerechnet |
+| K4 | Phasenabbildung δ′ = s·δ + c der Wirkungen A auf dem Zirkulanten: A = K gibt s = −1, c = 0 (Leck 3,8·10⁻¹⁶); ebenfalls s = −1, c = 0 haben die signierten Dreierzyklen Z[7]K und Z[9]K (und Z[1]K = K), also genau vier A mit Umkehr ohne Verschiebung. Ziele aus J_B auf der Feldphase: (T−) θ → −θ − π/2 (c = −90°), (D−) Brannen δ → −δ − π/4 (c = −45°), (C0) reine Zeitumkehr θ → −θ (c = 0). Kleinste Abweichung der Verschiebung unter den A mit s = −1: 90° (T−), 45° (D−), beide mit A = K, keines mit Abweichung unter 10⁻⁹; für C0: 0° (vier A). Die Verschiebung um −π/2 bzw. −π/4 realisiert also kein A. Der Zirkulant legt A nicht fest: Für δ → −δ bleiben K und die zwei Dreierzyklen mit K. Für die Paare (A, J_K) mit den vier A mit (s = −1, c = 0): mit J_K = V4s (R) alle vier Dimension 0; mit J_K = V4f (+1) K und Z[1]K Dimension 2, Z[7]K und Z[9]K Dimension 0; mit den vier J_K aus K1 alle Dimension 0. | gerechnet |
+
+## Was das heißt
+1. **J_B induziert ein J_K, aber der Bestand wählt keine Übertragung (K1):** Aus der Wirkung J_B u(θ, n) = u(−θ − π/2, n) (H497) folgt auf dem Kopien-Dublett eine von θ unabhängige lineare Abbildung, wenn man festlegt,
+   wie die Verschiebung auf die Amplituden übertragen wird. Einsetzung oder feldweise, Phase θ oder Brannen δ = θ/2: vier Varianten, zwei Spiegelungen (Achsen bei 150° und 105°) und zwei Drehungen (−90°, −45°). Der Bestand nennt
+   keine Übertragungsregel (H390, `k733_fundstellen.md`). Keine Variante ist ein Element der Kopien-S₃ oder ±1; feldweise ist J_K nicht von der Ordnung 2, obwohl J_B² = 1.
+2. **Kein Paar lässt eine Kopplung zu (K2):** Für alle vier Varianten und alle 12 Wirkungen A (K, (g, K), unsigniert und signiert) ist der Raum der verträglichen Kopplungen null. J_B, so übertragen, ist keine
+   Symmetrie der Kopplungsregel. Etwas zulassen nur die ergänzten Vergleichsspalten (J_K = −1, +1, R, V4f), die kein Bild von J_B sind.
+3. **Genau S nur beim Paar (K, −1) (K2, K4):** Dieses Paar gibt keine Übertragung von J_B. Der Zirkulant legt A nicht fest, und die Verschiebung um −π/2 (bzw. −π/4) wird von keinem A auf dem Zirkulanten bewirkt (Abweichung 90° bzw. 45°).
+4. **Die schwächere Fassung gilt nur in erster Ordnung (K3 (i)):** „Der Versatz ist ungerade“ mit A = K gilt für S bis auf einen Rest der Ordnung φ² (3,84·10⁻³, relativ 4 Prozent), für T und C schon in
+   erster Ordnung nicht. Das ist nach der Vorab-Notiz keine Herleitung.
+5. **Nachträglich gefunden (nicht Teil des Kriteriums):** Der Vorzeichenwechsel des Versatzes ist exakt eine Ortsspiegelung: Δo(−φ) = −RS² Δo(φ) für alle φ. Die lineare Ortsspiegelung ohne K,
+   g = [[0, 1, 0], [1, 0, 0], [0, 0, −1]], bildet die Störung der Strom-Kopplung exakt ab, L_S(Δo(φ)) ↦ L_S(Δo(−φ)), und P(φ) ↦ P(−φ); für T und C gilt das nicht (Rest 0,094). Umgekehrt hält eine lineare
+   Ortsspiegelung das Modell bei gespiegelter Gesamtphase für T und C exakt (Rest 3·10⁻¹⁶), für S nicht (0,0624 mit K, 0,0646 linear). Das ist eine Eigenschaft, die S von T und C unterscheidet, aber keine Bedingung
+   des Bestands: Das volle M(φ) geht unter keinem A in M(−φ) über (bester Rest 0,15 bei ‖M‖ = 2,45).
+6. **Folge:** „Nur Ströme“ bleibt eine Wahl aus drei (H501); die Zeitumkehr J_B liefert sie nicht. Die Wahl S ist nicht aus S1 (Frame-Tausch J_B) abgeleitet.
+   Eine Empfehlung zum Strang wird nicht ausgesprochen. OP4 bleibt offen und wird nicht als geschlossen dargestellt.
+
+## Hergeleitet / gesetzt / nur umbenannt / nachträglich
+- Hergeleitet (exakt): die vier J_K-Varianten und ihre Eigenschaften, die Dimensionstabelle (K2), Δo(−φ) = −RS² Δo(φ), der Rest der schwächeren Fassung (K3 (i)).
+- Gesetzt: die Wahl S unter den drei Kopplungen, Linearität, Stärke (Z4), Zuordnung (B4); außerdem die Übertragung von J_B auf die Amplituden (hier als vier Varianten, nicht vom Bestand gewählt).
+- Nur umbenannt: „nur Ströme“ ↔ „K-ungerade bei J_K = −1“.
+- Nachträglich gefunden: die exakte Ortsspiegelung φ → −φ der Strom-Kopplung (K3 (ii), (iv) und Punkt 5); sie gehört nicht zum Kriterium.
+
+## Seed-Liste
+Zahl der Einträge **gleich** (6 Zahlen, 1 Bit, 8 Setzungen). Kein Eintrag fällt, keiner kommt hinzu. Die Wahl „nur Ströme“ (H246; nach H501 eine Wahl aus drei) folgt nicht aus S1 (Frame-Tausch J_B) und hat weiter
+keinen eigenen Eintrag; die Einordnung bleibt Sache des Autors. Register unverändert.
+
+## Grenzen
+- Fundstellen nur durch Stichwortsuche; Aussagen ohne die gesuchten Wörter können übersehen sein (`k733_fundstellen.md`; kein Fund gibt die auf den Amplituden o_k induzierte Abbildung von J_B an).
+- Wahlen des kleinen Modells (Bericht in `k733_fundstellen.md`): zwei Übertragungen (Einsetzung „s“, feldweise „f“), jeweils mit θ und mit Brannen δ = θ/2, also vier Varianten; zwei Fassungen der Ortsoperationen
+  (unsignierte Permutationsmatrizen, signierte Elemente der Ortsgruppe aus k732); ergänzte Spalten der Tabelle (+1, −1, R, Drehungen ±90°, S, RS, J*, V4s, V4f). Welche Übertragung der Bestand meint, ist nicht entschieden;
+  alle vier gerechneten Übertragungen geben Dimension 0; ob es noch weitere Übertragungen gibt, ist nicht geprüft.
+- Die Wolfram-Ausgabe `k733b_out.txt` stammt aus einem einzigen Aufruf des Wolfram-Evaluators und ist von Hand übertragen, nicht wörtlich: Print-Texte gekürzt, zweidimensionale Ausgaben in Zeilenschreibweise umgesetzt;
+  der Code im Aufruf entspricht der Datei bis auf Kürzungen der Print-Texte. Warnung Symbol::undefined2 und General::messages (Ergebnisse unberührt). Wolfram deckt nur K1 und K2 ab (A = K, A = (g_s, K), zusätzlich
+  (g_s ohne K)), nicht K3 und K4; die Nullraumbasis ist die von Mathematica, verglichen wurden Dimensionen und J_K.
+- Fehlläufe: Der erste Lauf von K3 (i) führte ein frei wählbares Vorzeichen s = ±1 vor A ein und vermischte „K gerade/ungerade“ mit dem Vorzeichen; korrigiert auf die wörtliche Gleichung (s = +1). Die erste K1-Fassung kannte
+  nur eine Übertragung; erst die Rechnung zeigte, dass Einsetzung und feldweise Übertragung verschiedene J_K geben. Mit unsignierten Permutationen erhält der Zirkulant bei Dreierzyklen eine Verschiebung von 180°, die
+  Z01-Aussagen gelten nur mit den signierten Elementen; beide Tabellen stehen in `k733_out.txt`.
+- Die K3-Reste sind bei φ des Registers gerechnet; der Zusatz „Ordnung φ²“ beruht auf Steigungen im Bereich φ = 10⁻¹ bis 10⁻⁴.
+
+## Mögliche nächste Frage (nicht gerechnet)
+Ist die exakte Ortsspiegelung φ → −φ der Strom-Kopplung eine Symmetrie, die der Bestand an anderer Stelle verlangt (zum Beispiel als Spiegelung der Lage a an −30°, H261), sodass sie S auswählt?

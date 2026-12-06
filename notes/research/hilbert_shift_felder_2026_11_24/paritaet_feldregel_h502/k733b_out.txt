@@ -1,0 +1,17 @@
+k733b_gegenprobe.wl: AUSGABE VON HAND UEBERTRAGEN aus einem einzigen Aufruf des Wolfram-Evaluators (mcp__Wolfram__WolframLanguageEvaluator); der Code im Aufruf ist gleich der Datei,
+ausser: Print-Texte in K1 gekuerzt ("Rest =", "J_K(u) =", "EW ="), die Zeile "Versatz" ohne "/. {}", in K2 Print-Zeilen ohne Zusatztexte. Zweidimensionale Ausgaben des Evaluators (Bruchdarstellung) sind
+von mir in Zeilenschreibweise umgesetzt. Warnung des Evaluators: Symbol::undefined2 (Namen nur gelistet, Ergebnisse unberuehrt), General::messages. Die Nullraumbasis c1,c2,c3 ist die von Mathematica, nicht S,T,C aus Python; verglichen werden Dimensionen.
+
+Dimension des aequivarianten Raums (Z01) = 3
+K1 V1s: Rest = {0,0,0}; J_K(u) = {{-Sqrt[3]/2, 1/2}, {1/2, Sqrt[3]/2}}; det = -1; EW = {-1, 1}; Ordnung = 2
+K1 V1f: Rest = {0,0,0}; J_K(u) = {{0, 1}, {-1, 0}}; det = 1; EW = {I, -I}; Ordnung = 4
+K1 V2s: Rest = {0,0,0}; J_K(u) = {{-(-1+Sqrt[3])/(2 Sqrt[2]), (3+Sqrt[3])/(2 Sqrt[6])}, {(3+Sqrt[3])/(2 Sqrt[6]), (-1+Sqrt[3])/(2 Sqrt[2])}}; det = -1; EW = {-1, 1}; Ordnung = 2
+K1 V2f: Rest = {0,0,0}; J_K(u) = {{1/Sqrt[2], 1/Sqrt[2]}, {-1/Sqrt[2], 1/Sqrt[2]}}; det = 1; EW = {(1+I)/Sqrt[2], (1-I)/Sqrt[2]}; Ordnung = 8
+K1 V4s: Rest = {0,0,0}; J_K(u) = {{1/2, Sqrt[3]/2}, {Sqrt[3]/2, -1/2}}; det = -1; EW = {-1, 1}; Ordnung = 2
+K1 V4f: Rest = {0,0,0}; J_K(u) = {{1, 0}, {0, 1}}; det = 1; EW = {1, 1}; Ordnung = 1
+Versatz: Delta o(-phi) + Rr.Sc.Sc.Delta o(phi) = {0, 0, 0}
+K2 Spalten: {V1s, V1f, V2s, V2f, V4s, V4f, +1, -1, R, Rot+90, Rot-90, S, RS, J*=-RS2}
+A = K       : {0, 0, 0, 0, 0, 2, 2, 1, 0, 0, 0, 0, 0, 0}
+A = (g_s,K) : {0, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 0, 0}
+A = g_s lin : {0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0}
+(g_s = Z01-Spiegel [[1,0,0],[0,0,-1],[0,-1,0]]; "A = g_s lin" = (g_s, ohne K), nur in Wolfram gerechnet.)
