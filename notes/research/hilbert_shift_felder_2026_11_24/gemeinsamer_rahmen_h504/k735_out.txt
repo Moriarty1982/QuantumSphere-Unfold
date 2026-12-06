@@ -1,0 +1,202 @@
+======================================================================================================================
+H504 (k735)  Gemeinsamer Rahmen der Sektoren?  K0-K3 (Rechenteil, ohne Urteil)
+======================================================================================================================
+  Aufbau: exakte Fassung L_S (sympy) gegen numerisches LBAS: max Abweichung 2.2e-16
+  Aufbau: exakte Fassung L_T (sympy) gegen numerisches LBAS: max Abweichung 2.2e-16
+  Aufbau: exakte Fassung L_C (sympy) gegen numerisches LBAS: max Abweichung 1.1e-16
+
+======================================================================================================================
+K0  Kontrolle: S, T, C (a, b, c in der Eigenbasis des Umlaufs) und P_k = L_S(e_k) (+ Umlauf-Anhang) = sqrt2 j_(Kante gegenueber k)
+======================================================================================================================
+  S: (a, b, c) = (2.000000+0.000000j, 2.000000+0.000000j, 0.000000-0.000000j), Rest ausserhalb 2.0e-16; exakt (2, 2, 0): max Abweichung 6.51e-17
+  T: (a, b, c) = (2.000000-0.000000j, -2.000000-0.000000j, -0.000000+0.000000j), Rest ausserhalb 2.5e-16; exakt (2, -2, 0): max Abweichung 6.09e-17
+  C: (a, b, c) = (0.000000+0.000000j, 0.000000-0.000000j, 0.000000+2.828427j), Rest ausserhalb 1.9e-16; exakt (0, 0, 2.8284271247461903j): max Abweichung 4.44e-16
+  ||L_Z(e_j)|| (Soll 2): S: [2.0, 2.0], T: [2.0, 2.0], C: [2.0, 2.0]; Gram (S,T,C): [[np.float64(4.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.0), np.float64(4.0), np.float64(0.0)], [np.float64(0.0), np.float64(0.0), np.float64(4.0)]]
+  P0: ||(2/3) L_S(Delta o) - P0(k732)|| = 2.20e-16; K-Paritaet (conj L = p L): S: -1, T: +1, C: +1 (H501: S ungerade, T, C gerade)
+  Gruppe Z01: Kt (Dreierzyklus, antilinear) = False, Ks (Spiegel, antilinear) = True; gt = [[0, 0, -1], [1, 0, 0], [0, 1, 0]], gs = [[1, 0, 0], [0, 0, -1], [0, -1, 0]]
+  U = n.L (Umlauf) = circ_a/sqrt3 = i(T - T^2)/sqrt3: Rest 0.0e+00;  i(T - T^2) = J01 + J12 + J02: Rest 0.0e+00
+
+  Kantenbilder P_k = L_Z(u_k) (u_k = ON-Koordinaten der Kopie k, Sigma P_k = 0); Anpassung P_k + m U = sigma sqrt2 j_ab (m frei, sigma = +-1), Rest je Kante (a,b):
+  Summe P_k (S, T, C): 0.0e+00, 0.0e+00, 1.4e-16
+   Kopie 0: j01+: 2.8e+00; j01-: 1.6e+00; j12+: 2.5e-16; j12-: 3.3e+00; j02+: 2.8e+00; j02-: 1.6e+00  -> beste Kante (1, 2) (sigma = +1, m = +0.816497); Kante gegenueber Ort 0 = (1, 2): ja
+   Kopie 1: j01+: 2.8e+00; j01-: 1.6e+00; j12+: 2.8e+00; j12-: 1.6e+00; j02+: 2.5e-16; j02-: 3.3e+00  -> beste Kante (0, 2) (sigma = +1, m = +0.816497); Kante gegenueber Ort 1 = (0, 2): ja
+   Kopie 2: j01+: 3.8e-16; j01-: 3.3e+00; j12+: 2.8e+00; j12-: 1.6e+00; j02+: 2.8e+00; j02-: 1.6e+00  -> beste Kante (0, 1) (sigma = +1, m = +0.816497); Kante gegenueber Ort 2 = (0, 1): ja
+  m = sqrt(2/3) = 0.816497 (Soll); Kopie k <-> Kante gegenueber k fuer alle drei: True
+  Exakt (sympy): L_S(e_k) - sqrt2 qproj(j_opp(k)) (qproj = Abzug der Zirkulanten-Anteile 1, T+T^2, i(T-T^2)):
+   k = 0, Kante (1, 2): Rest = 0   (L_S(e_k) liegt im Orthogonalkomplement der Zirkulanten: [0, 0, 0])
+   k = 1, Kante (0, 2): Rest = 0   (L_S(e_k) liegt im Orthogonalkomplement der Zirkulanten: [0, 0, 0])
+   k = 2, Kante (0, 1): Rest = 0   (L_S(e_k) liegt im Orthogonalkomplement der Zirkulanten: [0, 0, 0])
+
+======================================================================================================================
+K1  Lineare Ortsvertauschungen g_c (ohne K) mit theta -> -theta: g (C0(delta) + L_Z(u)) g^+ = C0(-delta) + e_Z L_Z(R_c u)
+======================================================================================================================
+  Orts-Elemente g_c = gs gt^n (signierte Permutationen, linear, ohne K) und Kopien-Matrizen R_c = Dd^T (Rr Sc^n) Dd (ON-Koordinaten, exakt):
+   R    : g = [[1, 0, 0], [0, 0, -1], [0, -1, 0]],  R_c = [[1/2, sqrt(3)/2], [sqrt(3)/2, -1/2]],  g T g^T = T^2
+   RS   : g = [[0, 0, -1], [0, -1, 0], [-1, 0, 0]],  R_c = [[1/2, -sqrt(3)/2], [-sqrt(3)/2, -1/2]],  g T g^T = T^2
+   RS^2 : g = [[0, -1, 0], [-1, 0, 0], [0, 0, 1]],  R_c = [[-1, 0], [0, 1]],  g T g^T = T^2
+  (a) Exakt (sympy), Zirkulant: g C0(delta) g^T - C0(-delta) = 0 ?  und (b) g L_Z(u) g^T - e_Z L_Z(R_c u) = 0 mit e_Z = K-Paritaet (S -1, T +1, C +1) fuer symbolisches u = (u1, u2); (c) Summe:
+   g_R    : Zirkulant Rest 0;  S: e_Z = -1 (Rest e=+1: 4*sqrt(u1**2 + u2**2), e=-1: 0), Summe Rest 0; T: e_Z = 1 (Rest e=+1: 0, e=-1: 4*sqrt(u1**2 + u2**2)), Summe Rest 0; C: e_Z = 1 (Rest e=+1: 0, e=-1: 4*sqrt(u1**2 + u2**2)), Summe Rest 0
+   g_RS   : Zirkulant Rest 0;  S: e_Z = -1 (Rest e=+1: 4*sqrt(u1**2 + u2**2), e=-1: 0), Summe Rest 0; T: e_Z = 1 (Rest e=+1: 0, e=-1: 4*sqrt(u1**2 + u2**2)), Summe Rest 0; C: e_Z = 1 (Rest e=+1: 0, e=-1: 4*sqrt(u1**2 + u2**2)), Summe Rest 0
+   g_RS^2 : Zirkulant Rest 0;  S: e_Z = -1 (Rest e=+1: 4*sqrt(u1**2 + u2**2), e=-1: 0), Summe Rest 0; T: e_Z = 1 (Rest e=+1: 0, e=-1: 4*sqrt(u1**2 + u2**2)), Summe Rest 0; C: e_Z = 1 (Rest e=+1: 0, e=-1: 4*sqrt(u1**2 + u2**2)), Summe Rest 0
+  e_Z aus den K-Paritaeten (K0): S -1, T +1, C +1; gefunden (alle drei g_c gleich): S: [-1], T: [1], C: [1]
+  Register-Versatz Delta o(phi): Delta o(-phi) + R_c Delta o(phi) (Rest, phi des Registers und phi = 0.3), je Spiegelung c (R_c in o-Koordinaten Rr Sc^n):
+   R    : 6.00e-02, 4.82e-01
+   RS   : 6.00e-02, 4.82e-01
+   RS^2 : 8.95e-16, 8.88e-16
+  -> Spiegelung(en) mit Delta o(-phi) = -R_c Delta o(phi): ['RS^2']
+   S (g_RS^2): g M(phi) g^T - [C0(-delta(phi)) - e_Z P_S(-phi)] = 9.1e-16   (e_Z = -1: S: gespiegelter Zirkulant und +P_S(-phi), also P(phi) -> P(-phi))
+        Vergleich mit gespiegelter Phase UND +P(-phi) (S-Form): 9.1e-16
+   T (g_RS^2): g M(phi) g^T - [C0(-delta(phi)) - e_Z P_T(-phi)] = 8.8e-16   (e_Z = +1: T/C: gespiegelter Zirkulant und -P(-phi): P(phi) -> -P(-phi))
+        Vergleich mit gespiegelter Phase UND +P(-phi) (S-Form): 1.3e-01
+   C (g_RS^2): g M(phi) g^T - [C0(-delta(phi)) - e_Z P_C(-phi)] = 9.0e-16   (e_Z = +1: T/C: gespiegelter Zirkulant und -P(-phi): P(phi) -> -P(-phi))
+        Vergleich mit gespiegelter Phase UND +P(-phi) (S-Form): 1.3e-01
+
+  Raum der Kopplungen L: Dublett -> Herm_0(3) (reell-linear) mit g_c L(w) g_c^T = L(-R_c w) fuer alle drei c (w-Koordinaten o_perp = Dsp w; exakt, sympy):
+   Ziel Herm_0(3) (8-dim), Vorzeichen -: Dimension 3; Rest gegen span{S,T,C} je Basisvektor: ['4*sqrt(3)/3', '0', '2*sqrt(6)/3']; Koeffizienten (S,T,C) bei Rest 0: [['sqrt(2)/2', '0', '0']]
+   Ziel Herm_0(3) (8-dim), Vorzeichen +: Dimension 3; Rest gegen span{S,T,C} je Basisvektor: ['0', '4*sqrt(3)/3', '0']; Koeffizienten (S,T,C) bei Rest 0: [['0', '-sqrt(6)/6', 'sqrt(3)/3'], ['0', '-sqrt(6)/6', '-sqrt(3)/6']]
+   Ziel Q = Orthogonalkomplement der Zirkulanten (6-dim), Vorzeichen -: Dimension 3; Rest gegen span{S,T,C} je Basisvektor: ['0', '2*sqrt(3)/3', '2*sqrt(6)/3']; Koeffizienten (S,T,C) bei Rest 0: [['-sqrt(2)/6', '0', '0']]
+   Ziel Q = Orthogonalkomplement der Zirkulanten (6-dim), Vorzeichen +: Dimension 3; Rest gegen span{S,T,C} je Basisvektor: ['0', '2*sqrt(3)/3', '0']; Koeffizienten (S,T,C) bei Rest 0: [['0', 'sqrt(6)/18', '-sqrt(3)/9'], ['0', '-sqrt(6)/6', '-sqrt(3)/6']]
+   L = alpha S + beta T + gamma C mit g_c L(u) g_c^T = L(-R_c u) fuer alle drei c: Dimension 1, Basis (alpha, beta, gamma) = [[1, 0, 0]]
+      nur g_R: Dimension 1
+      nur g_RS: Dimension 1
+      nur g_RS^2: Dimension 1
+
+======================================================================================================================
+K2  Regeln R1 bis R6 am Pruefstein (S erfuellt / T erfuellt (urspruenglicher Rahmen) / C erfuellt); Rest in Klammern
+======================================================================================================================
+R1  S8: reell-lineare, hermitesche Kopplung; Fortsetzung L(w) = w A' + conj(w) A'^+ mit einem i, w = u1 + i u2, A' = (L(e1) - i L(e2))/2; Klasse-1-Operator A = L(e1) + i L(e2)
+   S: hermitesch Rest 0.0e+00; C-lineare Fortsetzung Rest 0.0e+00; A in einer Klasse (Rest ausserhalb a,b,c-Positionen) 2.0e-16
+   T: hermitesch Rest 0.0e+00; C-lineare Fortsetzung Rest 2.7e-16; A in einer Klasse (Rest ausserhalb a,b,c-Positionen) 2.5e-16
+   C: hermitesch Rest 0.0e+00; C-lineare Fortsetzung Rest 3.8e-16; A in einer Klasse (Rest ausserhalb a,b,c-Positionen) 1.9e-16
+R2  S11/Ein-Feld/Spalte (1,0,1)/sqrt2: Neutrino-Seite im urspruenglichen Rahmen
+   N^ reell symmetrisch: Rest 0.0e+00 (Imaginaerteil 0 per Konstruktion); Spalte (1,0,1)/sqrt2 in UN: Abweichung je Spalte ['5.6e-16', '9.8e-01', '1.4e+00']; N^ haengt von Z nicht ab: Neutrino-Seite fuer S, T, C identisch (Rest 0)
+R3  Aequivarianz unter Z01 (H258/H500): L_Z(q u) = act(g_q, K_q, L_Z(u)), q in den sechs Elementen der Kopien-S3
+   S: groesster Rest ueber die sechs Elemente 7.2e-16
+   T: groesster Rest ueber die sechs Elemente 5.6e-16
+   C: groesster Rest ueber die sechs Elemente 5.7e-16
+R4  Abschluss (A): i[L(e1),L(e2)] = f U und i[U, L(e_j)] = sum_k J_kj L(e_k)
+   S: f = -2.000000, Rest 0.0e+00; Rest der Drehung 7.0e-18
+   T: f = -2.000000, Rest 3.1e-16; Rest der Drehung 3.3e-16
+   C: f = +4.000000, Rest 0.0e+00; Rest der Drehung 9.4e-16
+R5  Pruefgleichung (B-i): P_k = L(e_k) + m U, i[P_e, P_f] = lambda' P_g (zyklisch); numerisch, Loesungen (m, lambda') mit Rest < 1e-12
+   S: Loesungen (m, lambda') = (-0.816497, +1.414214), (+0.816497, -1.414214); Rest 4.4e-16
+   T: Loesungen (m, lambda') = (-0.816497, +1.414214), (+0.816497, -1.414214); Rest 2.2e-16
+   C: Loesungen (m, lambda') = (-0.816497, -2.828427), (+0.816497, +2.828427); Rest 4.4e-16
+
+R6  Traeger auf der Kante: P_k = L_Z(e_k) (Sigma = 0 projiziert) liegt in E_k + Zirkulanten, E_k = span{j_ab, s_ab, Pi_a - Pi_b} der Kante (a,b) = gegenueber k, Zirkulanten span{1, T+T^2, i(T-T^2)}
+   (Hauptfall, Vorab-Fassung E_k = {j, s, Pi_a - Pi_b} + Zirkulanten, Kante gegenueber k)  relativer Rest ||P_k - Proj|| / ||P_k||:
+    S: k = 0, 1, 2: 4.426e-16, 2.960e-16, 3.859e-16
+    T: k = 0, 1, 2: 8.165e-01, 8.165e-01, 8.165e-01
+    C: k = 0, 1, 2: 5.774e-01, 5.774e-01, 5.774e-01
+   Exakt (sympy), Hauptfall: relativer Rest
+    S: 0 (0.000000), 0 (0.000000), 0 (0.000000)
+    T: sqrt(6)/3 (0.816497), sqrt(6)/3 (0.816497), sqrt(6)/3 (0.816497)
+    C: sqrt(3)/3 (0.577350), sqrt(3)/3 (0.577350), sqrt(3)/3 (0.577350)
+   (a) ohne Projektion von e_k auf Sigma = 0 (roher Basisvektor): Fortsetzung L((1,1,1)) = 0 ist identisch mit dem Hauptfall; Fortsetzung mit freiem Zirkulanten-Bild L((1,1,1)) = z, z in span{1, T+T^2, i(T-T^2)} (hier z = 0.7 (T+T^2) - 0.3 i(T-T^2) + 0.2*1, Zirkulanten sind im Spann): absoluter Rest / ||L_Z(u_k)||:
+    S: 3.785e-16, 4.708e-16, 4.997e-16   (gleich dem Hauptfall)
+    T: 8.165e-01, 8.165e-01, 8.165e-01   (gleich dem Hauptfall)
+    C: 5.774e-01, 5.774e-01, 5.774e-01   (gleich dem Hauptfall)
+   (b) Kontrolle: Kante a bzw. b statt gegenueber k (die beiden anderen Kanten, relativer Rest, k = 0, 1, 2):
+    S naechste Kante (Kante [(0, 2), (0, 1), (1, 2)]): 8.660e-01, 8.660e-01, 8.660e-01
+    S uebernaechste Kante (Kante [(0, 1), (1, 2), (0, 2)]): 8.660e-01, 8.660e-01, 8.660e-01
+    T naechste Kante (Kante [(0, 2), (0, 1), (1, 2)]): 6.455e-01, 6.455e-01, 6.455e-01
+    T uebernaechste Kante (Kante [(0, 1), (1, 2), (0, 2)]): 6.455e-01, 6.455e-01, 6.455e-01
+    C naechste Kante (Kante [(0, 2), (0, 1), (1, 2)]): 7.638e-01, 7.638e-01, 7.638e-01
+    C uebernaechste Kante (Kante [(0, 1), (1, 2), (0, 2)]): 7.638e-01, 7.638e-01, 7.638e-01
+   (c) kleinerer Traeger (mit Zirkulanten): nur j_ab; j_ab und s_ab; nur s_ab; nur Pi_a - Pi_b; relativer Rest je Kopie k = 0, 1, 2:
+    S span{j}             : 4.177e-16, 4.177e-16, 5.799e-16
+    S span{j,s}           : 2.667e-16, 2.667e-16, 3.473e-16
+    S span{s}             : 1.000e+00, 1.000e+00, 1.000e+00
+    S span{Pi_a-Pi_b}     : 1.000e+00, 1.000e+00, 1.000e+00
+    S span{j,Pi_a-Pi_b}   : 4.267e-16, 3.391e-16, 6.141e-16
+    S span{s,Pi_a-Pi_b}   : 1.000e+00, 1.000e+00, 1.000e+00
+    T span{j}             : 1.000e+00, 1.000e+00, 1.000e+00
+    T span{j,s}           : 8.165e-01, 8.165e-01, 8.165e-01
+    T span{s}             : 8.165e-01, 8.165e-01, 8.165e-01
+    T span{Pi_a-Pi_b}     : 1.000e+00, 1.000e+00, 1.000e+00
+    T span{j,Pi_a-Pi_b}   : 1.000e+00, 1.000e+00, 1.000e+00
+    T span{s,Pi_a-Pi_b}   : 8.165e-01, 8.165e-01, 8.165e-01
+    C span{j}             : 1.000e+00, 1.000e+00, 1.000e+00
+    C span{j,s}           : 5.774e-01, 5.774e-01, 5.774e-01
+    C span{s}             : 5.774e-01, 5.774e-01, 5.774e-01
+    C span{Pi_a-Pi_b}     : 1.000e+00, 1.000e+00, 1.000e+00
+    C span{j,Pi_a-Pi_b}   : 1.000e+00, 1.000e+00, 1.000e+00
+    C span{s,Pi_a-Pi_b}   : 5.774e-01, 5.774e-01, 5.774e-01
+   (d) ohne Zirkulanten-Abzug (E_k allein, kein Umlauf-Anhang): relativer Rest je k = 0, 1, 2:
+    S: 5.774e-01, 5.774e-01, 5.774e-01
+    T: 8.819e-01, 8.819e-01, 8.819e-01
+    C: 7.454e-01, 7.454e-01, 7.454e-01
+   (e) Variante 'ganzer 2x2-Block' (Vorab-Fassung erweitert um Pi_a und Pi_b einzeln: Eintraege auf Kante (a,b) einschliesslich beider Diagonalen), mit Zirkulanten {1, T+T^2, i(T-T^2)}:
+    S: 2.466e-16, 3.271e-16, 4.574e-16
+       exakt: 0 (0.000000), 0 (0.000000), 0 (0.000000)
+    T: 7.737e-16, 8.877e-16, 6.323e-16
+       exakt: 0 (0.000000), 0 (0.000000), 0 (0.000000)
+    C: 3.950e-16, 7.863e-16, 1.322e-15
+       exakt: 0 (0.000000), 0 (0.000000), 0 (0.000000)
+   (f) Zerlegung von P_k (mod Zirkulanten) auf der Kante gegenueber k: Koeffizienten (j, s, Pi_a - Pi_b | circ_s, circ_a) der besten Anpassung und Betrag des Restes (Hauptfall):
+    S k=0, Kante (1,2): c = [1.414214, 0.0, 0.0, 0.0, -0.471405], ||P_k|| = 1.632993, Rest abs 6.753e-16
+    S k=1, Kante (0,2): c = [1.414214, 0.0, -0.0, 0.0, -0.471405], ||P_k|| = 1.632993, Rest abs 7.072e-16
+    S k=2, Kante (0,1): c = [1.414214, 0.0, -0.0, -0.0, -0.471405], ||P_k|| = 1.632993, Rest abs 9.814e-16
+    T k=0, Kante (1,2): c = [-0.0, -0.816497, 0.0, -0.272166, 0.0], ||P_k|| = 1.632993, Rest abs 1.333e+00
+    T k=1, Kante (0,2): c = [0.0, 0.816497, -0.0, -0.272166, 0.0], ||P_k|| = 1.632993, Rest abs 1.333e+00
+    T k=2, Kante (0,1): c = [0.0, -0.816497, -0.0, -0.272166, 0.0], ||P_k|| = 1.632993, Rest abs 1.333e+00
+    C k=0, Kante (1,2): c = [0.0, 1.154701, -0.0, 0.3849, 0.0], ||P_k|| = 1.632993, Rest abs 9.428e-01
+    C k=1, Kante (0,2): c = [0.0, -1.154701, -0.0, 0.3849, 0.0], ||P_k|| = 1.632993, Rest abs 9.428e-01
+    C k=2, Kante (0,1): c = [0.0, 1.154701, -0.0, 0.3849, 0.0], ||P_k|| = 1.632993, Rest abs 9.428e-01
+
+  Raum der Z01-aequivarianten Kopplungen mit Traeger auf der Kante gegenueber k (exakt): L(e_k) = x_k j_opp + y_k s_opp + z_k (Pi_a - Pi_b) (+ Zirkulant frei, abgezogen), k = 0,1,2; Dublett-Einschraenkung; Aequivarianz modulo Zirkulanten
+   Vorab-Fassung {j, s, Pi_a-Pi_b}: Parameter 9, Rang des Bildes (ohne Aequivarianz) 9, aequivariante Parameter 2, Dimension des aequivarianten Bildes 2; enthaelt S, T, C als Gerade: {'S': True, 'T': False, 'C': False}
+      Basisvektor in (S,T,C): ['sqrt(2)/2', '0', '0'] (Rest ausserhalb span{S,T,C}: 0)
+      Basisvektor in (S,T,C): ['0', '-sqrt(6)/6', 'sqrt(3)/3'] (Rest ausserhalb span{S,T,C}: 0)
+   nur {j}: Parameter 3, Rang des Bildes (ohne Aequivarianz) 3, aequivariante Parameter 1, Dimension des aequivarianten Bildes 1; enthaelt S, T, C als Gerade: {'S': True, 'T': False, 'C': False}
+      Basisvektor in (S,T,C): ['sqrt(2)/2', '0', '0'] (Rest ausserhalb span{S,T,C}: 0)
+   nur {s}: Parameter 3, Rang des Bildes (ohne Aequivarianz) 3, aequivariante Parameter 1, Dimension des aequivarianten Bildes 1; enthaelt S, T, C als Gerade: {'S': False, 'T': False, 'C': False}
+      Basisvektor in (S,T,C): ['0', '-sqrt(6)/6', 'sqrt(3)/3'] (Rest ausserhalb span{S,T,C}: 0)
+   nur {Pi_a - Pi_b}: Parameter 3, Rang des Bildes (ohne Aequivarianz) 3, aequivariante Parameter 0, Dimension des aequivarianten Bildes 0; enthaelt S, T, C als Gerade: {'S': False, 'T': False, 'C': False}
+   {j, s}: Parameter 6, Rang des Bildes (ohne Aequivarianz) 6, aequivariante Parameter 2, Dimension des aequivarianten Bildes 2; enthaelt S, T, C als Gerade: {'S': True, 'T': False, 'C': False}
+      Basisvektor in (S,T,C): ['sqrt(2)/2', '0', '0'] (Rest ausserhalb span{S,T,C}: 0)
+      Basisvektor in (S,T,C): ['0', '-sqrt(6)/6', 'sqrt(3)/3'] (Rest ausserhalb span{S,T,C}: 0)
+   Block {j, s, Pi_a, Pi_b} (ganzer 2x2-Block): Parameter 12, Rang des Bildes (ohne Aequivarianz) 10, aequivariante Parameter 5, Dimension des aequivarianten Bildes 3; enthaelt S, T, C als Gerade: {'S': True, 'T': True, 'C': True}
+      Basisvektor in (S,T,C): ['0', 'sqrt(6)/12', 'sqrt(3)/12'] (Rest ausserhalb span{S,T,C}: 0)
+      Basisvektor in (S,T,C): ['sqrt(2)/2', '0', '0'] (Rest ausserhalb span{S,T,C}: 0)
+      Basisvektor in (S,T,C): ['0', '-sqrt(6)/6', 'sqrt(3)/3'] (Rest ausserhalb span{S,T,C}: 0)
+      Basisvektor in (S,T,C): ['0', '0', '0'] (Rest ausserhalb span{S,T,C}: 0)
+      Basisvektor in (S,T,C): ['0', 'sqrt(6)/12', 'sqrt(3)/12'] (Rest ausserhalb span{S,T,C}: 0)
+  Abschluss (A) im Traegerraum (Vorab-Fassung): (A) erfuellen in span{S,T,C} genau die drei Achsen; im Traegerraum liegen von ihnen: {'S': True, 'T': False, 'C': False}  (Zusatz: Bilder der Achsen in Block-Fassung: {'S': True, 'T': True, 'C': True})
+  Stichprobe (A) fuer Mischungen im Traegerraum jsd (Zufallskoeffizienten, Koordinaten (alpha,beta,gamma)):
+     (alpha:beta:gamma) = [-0.9546, 0.1721, -0.2433]: Rest (A): (2.0676576556660966, 1.6052353052827923)
+     (alpha:beta:gamma) = [-0.7708, 0.3678, -0.5202]: Rest (A): (2.2385944835446647, 2.392940916843354)
+     (alpha:beta:gamma) = [0.7957, 0.3497, -0.4945]: Rest (A): (2.4231486620975193, 2.431367602981139)
+  Stichprobe (A) fuer Mischungen im Traegerraum jsD (Zufallskoeffizienten, Koordinaten (alpha,beta,gamma)):
+     (alpha:beta:gamma) = [0.8344, 0.3391, -0.4345]: Rest (A): (1.5573208327383725, 1.7600048040985636)
+     (alpha:beta:gamma) = [-0.9178, -0.3537, -0.1803]: Rest (A): (2.8337366959144674, 1.0041472045211515)
+     (alpha:beta:gamma) = [0.1374, 0.9653, -0.2219]: Rest (A): (0.4902706433036374, 0.7973480104702901)
+
+======================================================================================================================
+K3  Zerlegung des symmetrischen Teils: (i) Kantenbetrag-Kopplung u -> sum u_k s_opp(k) (ohne Zirkulant), (ii) Orts-Kopplung u -> sum u_k Pi_k (spurfrei)
+======================================================================================================================
+  (i) Kantenbetrag-Kopplung s_ab = |a><b| + |b><a| (Original-Basis, a < b), Vorzeichen eps_k pro Kante; Aequivarianz (Rest) und K-Paritaet fuer alle 8 Vorzeichenwahlen:
+     eps = (1, 1, 1): ||L(u)|| (u Einheit) = sqrt(10)/3, Aequivarianz-Rest 1.6e+00
+     eps = (1, 1, -1): ||L(u)|| (u Einheit) = sqrt(10)/3, Aequivarianz-Rest 1.6e+00
+     eps = (1, -1, 1): ||L(u)|| (u Einheit) = sqrt(2), Aequivarianz-Rest 0.0e+00
+     eps = (1, -1, -1): ||L(u)|| (u Einheit) = sqrt(10)/3, Aequivarianz-Rest 1.6e+00
+     eps = (-1, 1, 1): ||L(u)|| (u Einheit) = sqrt(10)/3, Aequivarianz-Rest 1.6e+00
+     eps = (-1, 1, -1): ||L(u)|| (u Einheit) = sqrt(2), Aequivarianz-Rest 0.0e+00
+     eps = (-1, -1, 1): ||L(u)|| (u Einheit) = sqrt(10)/3, Aequivarianz-Rest 1.6e+00
+     eps = (-1, -1, -1): ||L(u)|| (u Einheit) = sqrt(10)/3, Aequivarianz-Rest 1.6e+00
+  -> aequivariante Vorzeichenwahlen: [(1, -1, 1), (-1, 1, -1)]; Vorzeichenwahl der Vorab-Notiz (+,+,+): NICHT aequivariant
+  (ii) Orts-Kopplung sum u_k Pi_k (spurfrei, Zirkulant abgezogen: nichts abzuziehen, Diagonale): Aequivarianz-Rest 0.0e+00, ||L(u)|| vor Normierung = 1
+  Gram (normiert, ||L(u)|| = 2) von (i) [(1, -1, 1)] und (ii): <i,i> = 4, <ii,ii> = 4, <i,ii> = 0
+  K-Paritaet: s und Pi reell symmetrisch -> beide K-gerade (conj L = +L): Rest 0.0
+  T = -sqrt(3)/3 * L_(i) + -sqrt(6)/3 * L_(ii)  (exakt; Rest [0, 0]); Koeffizienten numerisch (-0.577350, -0.816497); Anteile |c|^2/4: (0.083333, 0.166667), Summe 0.250000
+      Winkel in der Ebene (L_(i), L_(ii)) (bei <i,ii> = 0 orthonormal bis auf Faktor 2): arctan2(c_ii, c_i) = -125.264390 Grad (exakt -pi + atan(sqrt(2))); rein (i): False, rein (ii): False
+  C = sqrt(6)/3 * L_(i) + -sqrt(3)/3 * L_(ii)  (exakt; Rest [0, 0]); Koeffizienten numerisch (0.816497, -0.577350); Anteile |c|^2/4: (0.166667, 0.083333), Summe 0.250000
+      Winkel in der Ebene (L_(i), L_(ii)) (bei <i,ii> = 0 orthonormal bis auf Faktor 2): arctan2(c_ii, c_i) = -35.264390 Grad (exakt -atan(sqrt(2)/2)); rein (i): False, rein (ii): False
+  Rang von {(i), (ii)} als Abbildungen: 2; Rang von {T, C}: 2; Rang von {(i),(ii),T,C}: 2  -> (i), (ii) spannen G_sym-Raum (T, C) auf: True
+  (i) = -sqrt(3)/3 * T + sqrt(6)/3 * C  (Gram von T, C: <T,C> = 0, <T,T> = 4, <C,C> = 4)
+  (ii) = -sqrt(6)/3 * T + -sqrt(3)/3 * C  (Gram von T, C: <T,C> = 0, <T,T> = 4, <C,C> = 4)
+  Abschluss (A) fuer die reine Kopplung (i): Rest (i[L1,L2] - f U, Drehung) = (0.0, 2.8284271247461903)
+  Abschluss (A) fuer die reine Kopplung (ii): Rest (i[L1,L2] - f U, Drehung) = (0.0, 2.8284271247461903)
+  Folge fuer R6: Traeger der Kopplung (i): s_opp(k) liegt auf der Kante (a,b) gegenueber k; (ii): Pi_k liegt auf dem Ort k, also AUSSERHALB der Kante gegenueber k, aber Pi_k = 1 - Pi_a - Pi_b liegt mod Einheit auf der Kante (Variante (e) oben, ganzer 2x2-Block).
+
+ENDE

@@ -1,0 +1,31 @@
+k735b_out.txt: Ausgabe des Wolfram-Evaluators (mcp Wolfram), VON HAND UEBERTRAGEN (Print-Texte unveraendert, Warnungen Symbol::undefined2 / General::messages und N::meprec
+(Kontrollausgaben des Evaluators, Ergebnisse unberuehrt) weggelassen). Drei Aufrufe: Teil A (K0, R6), Teil B (K3, K1 Reste), Teil C (Traegerraum, K1-Raum).
+Erste Fassungen (E als Symbol geschuetzt -> umbenannt Eij; NullSpace mit Tolerance lieferte Dimension 0 -> durch SVD ersetzt; zwei Aufrufe liefen in die 60-s-Grenze) sind Fehlläufe.
+
+--- Teil A ---
+K0 (a,b,c,Rest): {{2.0000000, 2.0000000, 0, 0}, {2.0000000, -2.0000000, 0, 0}, {0, 0, 2.8284271 I, 0}}
+K0 Norm je L(e_j): {{2.000000000, 2.000000000}, {2.000000000, 2.000000000}, {2.000000000, 2.000000000}}
+K0 max|L_S(e_k) - Sqrt2 qproj(j_opp(k))|: {0.*10^-39, 0.*10^-39, 0.*10^-39}
+R6 Rest Hauptfall (S,T,C x k=1..3): {{0, 0, 0}, {0.81649658, 0.81649658, 0.81649658}, {0.57735027, 0.57735027, 0.57735027}}
+R6 andere Kanten k=1 (opp(2), opp(3)) S,T,C: {{0.86602540, 0.86602540}, {0.64549722, 0.64549722}, {0.76376262, 0.76376262}}
+R6 span{j} / span{j,s}, k=1, S,T,C: {{0, 0}, {1.0000000, 0.81649658}, {1.0000000, 0.57735027}}
+R6 ganzer Block, S,T,C x k: {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+
+--- Teil B ---
+K3 (i): eps -> Aequivarianz-Rest: {1,1,1}: 1.6330; {1,1,-1}: 1.6330; {1,-1,1}: 0.*10^-39; {1,-1,-1}: 1.6330; {-1,1,1}: 1.6330; {-1,1,-1}: 0.*10^-39; {-1,-1,1}: 1.6330; {-1,-1,-1}: 1.6330
+K3 Aequivarianz (i) eps=(1,-1,1): 0.*10^-39, (ii): 0.*10^-39
+K3 Gram (i),(ii): {4.0000000, 4.0000000, 0}
+K3 T = -0.57735027 L(i) + -0.81649658 L(ii)  (Rest 0.*10^-38); Winkel Grad -125.26439
+K3 C = 0.81649658 L(i) + -0.57735027 L(ii)  (Rest 0.*10^-38); Winkel Grad -35.264390
+K1 g_R Reste (e=+1 / e=-1) S,T,C: {{4.0000, 0.*10^-38}, {0.*10^-38, 4.0000}, {0.*10^-38, 4.0000}}
+K1 g_RS (gleich): {{4.0000, 0}, {0, 4.0000}, {0, 4.0000}};  K1 g_RS2 (gleich): {{4.0000, 0}, {0, 4.0000}, {0, 4.0000}}
+K1 Zirkulant g C0(d) g^T - C0(-d), max Rest: {0., 0., 0.}
+
+--- Teil C ---
+Traeger {j,s,Pi_a-Pi_b}: Parameter 9, Rang ohne Aequivarianz 9, aequivariante Parameter 2, aequivariantes Bild Dimension 2, enthaelt S,T,C: {True, False, False}
+Traeger {j}: Parameter 3, Rang ohne Aequivarianz 3, aequivariante Parameter 1, aequivariantes Bild Dimension 1, enthaelt S,T,C: {True, False, False}
+Traeger {s}: Parameter 3, Rang ohne Aequivarianz 3, aequivariante Parameter 1, aequivariantes Bild Dimension 1, enthaelt S,T,C: {False, False, False}
+Traeger {Pi_a-Pi_b}: Parameter 3, Rang ohne Aequivarianz 3, aequivariante Parameter 0, aequivariantes Bild Dimension 0, enthaelt S,T,C: {False, False, False}
+Traeger {j,s}: Parameter 6, Rang ohne Aequivarianz 6, aequivariante Parameter 2, aequivariantes Bild Dimension 2, enthaelt S,T,C: {True, False, False}
+Traeger Block {j,s,Pi_a,Pi_b}: Parameter 12, Rang ohne Aequivarianz 10, aequivariante Parameter 5, aequivariantes Bild Dimension 3, enthaelt S,T,C: {True, True, True}
+K1 Raum alphaS+betaT+gammaC mit g_c L(u) g_c^T = L(-R_c u), alle drei c: Rang 2 von 3, Dimension 1, Basis {{1.00000, 0, 0}}
