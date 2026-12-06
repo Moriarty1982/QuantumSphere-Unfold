@@ -241,3 +241,12 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Unter dem angenommenen Postulat Frame-Gleichberechtigung (Tausch J) sind die zwei Klassen dann gleichwertig: das Bit ist eine Symmetrie, keine Wahl.
     - Einordnung: mit den Regeln aus Punkt 27 und 35 (HC auf Licht, Halbebene längs E, T tauscht die Hälften) ist die Zuordnung bis auf GL(3,2) und den Frame-Tausch
       eindeutig. Dass der Sonden-Tausch auf den Lichtlinien J_B ist, ist Lesart (nicht gerechnet). Register, Seed-Liste unverändert.
+37. Marc 20:54 (Karte „Sonden-Tausch = J_B prüfen“): ist der Sonden-Tausch σ_L auf den Lichtlinien aus Punkt 36 der Frame-Tausch J_B? (`k_kummer_jb_out.txt`)
+    - Nein. J_B als Operator im Bestand (J_B = L(e₈)·C, H386/H389) bildet jedes e_a auf ±e_{a⊕8} ab, also im Bild die Drehung um 180° (Bahnpaar-Tausch,
+      8 Transpositionen). J_B als Frame-Tausch auf (E, B) (σ_x) ist der Spiegel an der Lichtlinie L1 (8 Transpositionen). σ_L hat nur 4 Transpositionen.
+      Nur bei k = 1 stimmen σ_L und der Spiegel an L1 überein (M ↔ T); an E, B und L2 nicht.
+    - σ_L vertauscht mit beiden und lässt die Beträge von G und J_B fest, ist als Index-Abbildung aber nicht F2-linear (336 von 336) und damit keine Symmetrie
+      der Sedenion-Multiplikation. Spiegel an L1 und Drehung 180° verlassen die Auswahl (HC-Regel + Schnitt längs E).
+    - Nebenbei: J_B G J_B⁻¹ = −G (J_B kehrt den G-Fluss um).
+    - Berichtigung zu Punkt 36: die Lesart „letztes Bit = Frame-Tausch J_B“ trägt nicht. Das Bit bleibt eine echte Wahl (Fano-Lage = Sonden-Reihenfolge auf
+      den Lichtlinien), die Frame-Gleichberechtigung deckt es nicht. Register, Seed-Liste unverändert.
