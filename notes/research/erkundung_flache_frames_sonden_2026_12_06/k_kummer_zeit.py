@@ -99,7 +99,7 @@ for h,n in hc.most_common(): p(f"   {h}: {n} Zuordnungen")
 allpos=[c for c,cn in perc.items() if cn.get((1,1,1,1),0)==168]
 somepos=[c for c,cn in perc.items() if cn.get((1,1,1,1),0)>0]
 p(f"   Klassen mit allen Umläufen +1 (positive Zeit nach Rahmenwechsel): ganz {len(allpos)}, teilweise {len(somepos)} von {len(orbits)}")
-p("   Hinweis: die Klassen aus Punkt 27 sind nur bis auf Index-Permutation definiert; Vorzeichen der Basis (Teil der Oktonion-Automorphismen) können h ändern.")
+p("   Hinweis: Vorzeichenwechsel einzelner Basisvektoren heben sich im Umlauf heraus (jede Sonde kommt zweimal vor); h ist damit auch unter Oktonion-Automorphismen fest.")
 open(os.path.join(OUT,'k_kummer_zeit_out.txt'),'w').write("\n".join(lines)+"\n")
 
 # Ist das eine Eigenschaft der Sedenion-Tafel allein? Umlauf p → q → q⊕8 → p⊕8 → p für alle Paare
