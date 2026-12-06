@@ -133,3 +133,16 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
       Nur Drehung 90°: 4 oder 8.
     - Die 2 verbleibenden Strukturen unterscheiden auch die Oktant-Paare (Punkt 9) nicht (0 von 21 504 Fällen).
     - Ergebnis: das Bild engt 28 auf bestenfalls 2 ein; eine Zweier-Wahl bleibt. Register, Seed-Liste unverändert.
+26. Marc 19:12 (Karte „Was trennt die 2? prüfen“) und 19:13 („prüfe, ob die zwei Strukturen das sind, was herauskommt, wenn man den HC auf Licht anwendet“).
+    Gerechnet (`k_kummer_trennen_out.txt`), über alle 21 504 Zuordnungen mit genau zwei D4-Strukturen:
+    - Keine geometrische Abbildung außerhalb D4 wirkt auf den Knoten (Drehung 45°, Spiegel unter 22,5°, Tausch der zwei Sonden je Halbachse,
+      Händigkeit ohne Tausch: nie affin); der Bahnpartner (180°) erhält beide.
+    - Was sie trennt: das Radikal der Form auf dem Oktonion-Teil {e₀..e₇} (je eine andere Einheit), dazu 12 der 21 Nullteiler-Ebenen
+      (in genau einer Struktur isotrop); 8^⊥ (Kern-Paar) ist gleich. Tauschen können sie 8 lineare Abbildungen, die mit D4 vertauschen;
+      als Sonden-Permutation z. B. Tausch der zwei Sonden in den Oktanten 1, 2, 5, 6, also keine Bewegung des Bildes.
+    - HC auf Licht (H311 Projektor ½(1 ± j), H312 Lichtanteil s = 0, Teilung ½ : ½): in einem Viertel der Zuordnungen sitzen die zwei Radikale genau auf
+      der E- und der B-Halbachse, also auf den zwei Hälften, in die der HC das Licht (1 : 1) teilt; in einem weiteren Viertel auf den zwei Lichtlinien L1, L2.
+      Die 45°-Drehung (Dualitätsrahmen, H297) bildet diese zwei Klassen exakt aufeinander ab (5376 ↔ 5376). In der Hälfte der Zuordnungen gehören die
+      Radikale zu keiner Halbachse.
+    - Einordnung: „die zwei Strukturen = die zwei Hälften des HC auf Licht“ ist eine mögliche Lesart, gilt aber nur für die passende Wahl der Zuordnung;
+      sie folgt nicht aus dem Bild allein. Register, Seed-Liste unverändert.
