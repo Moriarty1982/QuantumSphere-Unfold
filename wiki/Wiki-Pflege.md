@@ -372,6 +372,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **06.12.2026, H490 (Ruhend und getragen als Gewicht-2-Paar, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**06.12.2026, H508 (Strom der Feldgleichung zeigt in Stromrichtung, Winkel nur mit Regel „Symbol = Strom“, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **06.12.2026, H507 (Zwei-Kopien-Term koppelt in (N) äquivariant nur über Ströme, steht nur als Struktur im Bestand, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **06.12.2026, H506 (Feldgleichung erster Ordnung koppelt die Generationsfelder in (N) nicht, C1 nicht hergeleitet, kein Operator erzeugt T oder C, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.

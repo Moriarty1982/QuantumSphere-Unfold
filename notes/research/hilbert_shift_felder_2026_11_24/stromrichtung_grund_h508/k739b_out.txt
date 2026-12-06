@@ -1,0 +1,17 @@
+k739b: von Hand aus mcp__Wolfram__WolframLanguageEvaluator uebertragen (Lauf mit dem Code von k739b_gegenprobe.wl; Auswertung ueber die Eingabe des Werkzeugs, nicht ueber wolframscript).
+Lage (N), delta = Pi/12, exakt (Simplify). Ausgaben (Print), alle 6 geordneten Paare; "th" = theta:
+K0 (0,1): n_a x n_b = e3 (Index 3), theta_ab = 3 Pi/2; |U_aU_b - u(theta_ab, n_a x n_b)| = 0; Kompression-Differenz = {0}
+K0 (0,2): n_a x n_b = e5, theta_ab = 5 Pi/6; Differenz 0; Kompression-Differenz {0}
+K0 (1,0): n_a x n_b = -e3, theta_ab = 3 Pi/2; 0; {0}
+K0 (1,2): n_a x n_b = e6, theta_ab = Pi/6; 0; {0}
+K0 (2,0): n_a x n_b = -e5, theta_ab = 5 Pi/6; 0; {0}
+K0 (2,1): n_a x n_b = -e6, theta_ab = Pi/6; 0; {0}
+K1 (0,1): J(theta) = {0,0,Sin[th],0,0,0,0} (mu=1..7); senkrecht zu n_a x n_b: {0}; J_8 = 0; |J|^2 = Sin[th]^2; theta_ab = 3Pi/2; J_par + Cos[th - thab] = 0; d|J|^2/dtheta bei theta_ab = 0; Extrema von |J|^2 in [0,Pi): th = 0 (Minimum), th = Pi/2 (Maximum, = theta_ab mod Pi)
+K1 (0,2): J = {0,0,0,0,(Sqrt[3] Cos[th] - Sin[th])/2,0,0}; senkrecht {0}; J_8 = 0; |J|^2 = (Sqrt[3]Cos[th]-Sin[th])^2/4 = Cos[th - 5Pi/6]^2... (J_par + Cos[th - thab] = 0); theta_ab = 5Pi/6; d|J|^2/dtheta bei theta_ab = 0; Extrema: th = Pi/3 (Minimum), 5Pi/6 (Maximum)
+K1 (1,0): J = {0,0,-Sin[th],0,0,0,0}; senkrecht {0}; J_8 = 0; |J|^2 = Sin[th]^2; theta_ab = 3Pi/2; Maximum bei Pi/2
+K1 (1,2): J = {0,0,0,0,0,(-Sqrt[3]Cos[th]-Sin[th])/2,0}; senkrecht {0}; J_8 = 0; |J|^2 = (Sqrt[3]Cos[th]+Sin[th])^2/4; theta_ab = Pi/6; d|J|^2/dtheta bei theta_ab = 0; Extrema: Pi/6 (Maximum), 2Pi/3 (Minimum)
+K1 (2,0): J = {0,0,0,0,(-Sqrt[3]Cos[th]+Sin[th])/2,0,0}; senkrecht {0}; J_8 = 0; theta_ab = 5Pi/6; Maximum bei 5Pi/6
+K1 (2,1): J = {0,0,0,0,0,(Sqrt[3]Cos[th]+Sin[th])/2,0}; senkrecht {0}; J_8 = 0; theta_ab = Pi/6; Maximum bei Pi/6
+Ergebnis (exakt, alle 6 Paare): J_ab(theta) = -Cos[theta - theta_ab] (n_a x n_b) (J_par + Cos[th - thab] = 0 in allen Zeilen); senkrechter Anteil exakt 0, J_8 = 0, |J|^2 = Cos[theta - theta_ab]^2, Maximum bei theta_ab mod Pi, Abweichung exakt 0.
+Warnungen (getrennt): Symbol::undefined2 (globale Symbole Lm, U, Um ... in Funktionskoerpern, Hinweis der Umgebung, kein Rechenfehler); General::messages.
+Abgleich mit Python (k739_out.txt, (N), delta pi/12): perp 0, J_8 0, A = 1, theta* - theta_ab = 0: uebereinstimmend. Nur (N), delta = pi/12; (G+), (G-), delta pi/12-phi und R-Variante nur in Python.
