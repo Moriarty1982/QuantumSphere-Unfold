@@ -4,7 +4,7 @@
 
 - **Runde v5-r33** eingebaut (Auftrag des Autors per Karte 06.12.2026): Schicht `sec:v5-r33-core-third-mode-clock` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r33.1–3 Erkundungen Punkte 39–41, v5-r33.4–6 H512–H514, v5-r33.7 Erkundung Punkt 45), Ordner `notes/research/v5_r33_kern_dritte_mode_takt/` (README, `rounds/v5_r33_round.tex`), Eintrag `layer-v5-r33-core-third-mode-clock` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r34), Wiki.
 - Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
-- Nummern: nächste Runde v5-r34; nächste freie Nummern H515, k746 (gegen main und offene PRs prüfen).
+- Nummern: nächste Runde v5-r34; H515 (k746, widerlegt, Ordner `erkundung_flache_frames_sonden_2026_12_06/kern_kopplung_h515/`) vergeben, in keiner Runde; nächste freie Nummern H516, k747 (gegen main und offene PRs prüfen).
 - Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r33 nachgezogen (Absatz bei der Sondenkoframe, Anhang „Nächste Fassung“; Marc Karte 06.12.2026). Keine neue Version.
 
 ## 06.12.2026 · Runde v5-r32 (H503–H511) · Claude-Thread „Companion-Runde v5-r32“
