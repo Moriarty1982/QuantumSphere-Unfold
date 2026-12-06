@@ -88,3 +88,6 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Kontrolle: zwei Moden ohne Nullmode ⇒ u unitär, J = tr C = 0, also X⁰ = 0 (Zwei-Sonden-Ausschluss bestätigt).
     - Einordnung: der Lauf trägt im Aufbau unverändert, ist aber eine Einbettung, keine Herleitung. M, C, κ, ρ_vac und Anfangsdaten bleiben gesetzt; keine Zahl,
       keine Einbettung in P_{C_7}; Register und Seed-Liste unverändert, OP5 offen.
+21. Marc 18:46: Liste möglicher Kopplungen, danach Werte einsetzen und Matrix reduzieren (ausdrücklich Fitting). Katalog in `Kopplungen_Liste.md`
+    (`k_kopplungen_out.txt`): geometrisch 136 / 36 (Z4) / 22 (D4) / 13 (D8) / 5 (gekreuzte Grenzen) freie Stärken, algebraisch B1–B5
+    (15 Vierteldrehungen, 210 Doppeldrehungen, 84 Nullteiler mit je 4 Nullmoden, 7D-Kreuzprodukt mit 7 Parametern, 32 Produkte 8 ⊗ 2). Noch nichts angepasst.
