@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H505 (k736) · Claude-Thread „Kanten-Wörterbuch herleiten (H504, H505)“
+
+- **H505 trägt teilweise** (Klausel „neu benannte Eingabe“; Anlass: Wahl des Autors nach H504, 11:02 MEZ; Vorab ff6d3c7; K0, K1 (a) bei δ = 0 nicht blind, sonst blind): Produkte orthonormaler Generationsfelder sind exakt Ströme in der dritten Kopie, Selbstprodukt −1 für alle; Bildraum span{1, J} enthält S, T und C senkrecht (Rest 1) in jeder Fassung aus PR 790. Eingabe „Kopplung aus Produkten der Felder“ neu benannt (Bestand: Lesart C1). Ordner `notes/research/hilbert_shift_felder_2026_11_24/woerterbuch_herleiten_h505/`.
+- Arbeitsteilung: Hypothese, Kriterium, Vorwissen, Urteil Opus; Rechnung, Gegenprobe, Fundstellen Sonnet-Subagent.
+- Nummern: nächste freie H506, k737 (gegen main und offene PRs prüfen; PR 790 nutzt k735c–e). Register und Seed-Liste unverändert (6/1/8), OP4 offen. H503–H505 in keiner Runde (nächste v5-r32). Artikel unverändert (v5-r29). Mögliche nächste Frage: Gibt die Feldgleichung die Kopplung als Produkt zweier Generationsfelder her (Lesart C1 herleiten)?
+
 ## 06.12.2026 · H504 (k735) · Claude-Thread „Gemeinsamen Rahmen der Sektoren prüfen (H504)“
 
 - **H504 trägt teilweise** (nach der Vorab-Regel; Anlass: Wahl des Autors nach H503, 06.12.2026 10:30 MEZ; Vorab ef07ef2 auf dem Thread-Zweig; K0, K1 (F1, F3), K3 (a) nicht blind, K1 (F2), K2, K3 (b) blind): Kein gemeinsamer Rahmen trennt S von T (Kopie = Generation und S8 geben ψ = 0 für alle drei Modelle; H273 ist kein gemeinsamer Erzeuger, X_ν reiner Strom, X 28/72). Das Kanten-Wörterbuch H263 als Trägerbedingung lässt nur S zu; C kann θ₁₂, θ₁₃ nicht verschieben (exakt). Ordner `notes/research/hilbert_shift_felder_2026_11_24/gemeinsamer_rahmen_h504/`.
