@@ -1,0 +1,20 @@
+k732b_gegenprobe.wl: AUSGABE VON HAND UEBERTRAGEN aus einem einzigen Aufruf des Wolfram-Evaluators (Code identisch bis auf: Print-Aufrufe in Do-Schleifen mit t statt a,b,cidx; Zeilen am Dateiende (K2 (A)) als Karten-Solve statt Reduce).
+Warnung des Evaluators: Symbol::undefined2 (Namen T, Sc, Rr, ... nur in einer Warnung gelistet, Ergebnisse unberuehrt), General::messages. Lange Wurzelausdruecke der Karte c1 -> 1 wurden nicht abgeschrieben.
+Die Basis c1,c2,c3 ist die Nullraumbasis von Mathematica (nicht L_S, L_T, L_C aus Python); verglichen werden Zahl und Art der Loesungen.
+
+K0/K3: Dimension = 3
+Eigenwerte U~ = {-Sqrt[3], Sqrt[3], 0}
+K1 Karte {c1 -> 1}: zwei isolierte reelle Loesungen (c2 = 0, c3 = algebraische Zahlen, f und JJ je algebraisch; JJ[1,1] = JJ[2,2] = 0)
+K1 Karte {c1 -> 0, c2 -> 1}: {{c3 -> 0, f -> -2, JJ[1,1] -> 0, JJ[1,2] -> 3, JJ[2,1] -> -1, JJ[2,2] -> 0}}
+K1 Karte {c1 -> 0, c2 -> 0, c3 -> 1}: {}
+   => genau drei isolierte projektive Loesungen (a: c1=1 zweimal, b: (0:1:0)); gleiche Zahl wie Python (S, T, C; Karte-Zaehlung 1 + 1 + 1). Keine Mischungen.
+K3 Paarungen conj(L(u)) = eps L(q u): Dimension
+  q=1  eps=+1: 2     q=1  eps=-1: 1
+  q=S, S2, R, RS, RS2 (je eps=+1 und -1): 0
+K2 (B-i) i[P_e,P_f] = l P_g, P_k = L(w_k) + m U~:
+  Karte {c1 -> 1}: Loesungen mit l != 0 (zwei Linien c3 = Wurzeln, je (m,l) und (-m,-l)); weitere Loesungen nur mit l = 0, m = 0
+  Karte {c1 -> 0, c2 -> 1}: {c3 -> 0, m -> -1/3, l -> 1}, {c3 -> 0, m -> 1/3, l -> -1}
+  Karte {c1 -> 0, c2 -> 0, c3 -> 1}: {}
+  => drei Linien mit l != 0 (je Paar (m,l)/(-m,-l)), alle Mischungen nur l = 0; gleich wie Python.
+K2 (B-ad): nur l = 0, m = 0 (Karte c1 -> 1), sonst keine Loesung  => keine Linie mit l != 0, wie Python.
+K2 (A) m = 0: nur l = 0 (Karte c1 -> 1), sonst keine Loesung  => keine Loesung mit l != 0, wie Python.

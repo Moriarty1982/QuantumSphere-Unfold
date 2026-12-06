@@ -1,0 +1,165 @@
+======================================================================================================================
+H501 (k732)  Schliesst eine Bedingung des Bestands G_sym aus?  K0-K4 (Rechenteil, ohne Urteil)
+======================================================================================================================
+
+======================================================================================================================
+K0  Kontrolle: Raum aus H500 (Z01), P0 = (2/3) L_anti(Delta o); Eigenbasis von n.L (Basis D, CS-Phasen)
+======================================================================================================================
+  Zuordnung Z01: Ortsgruppe 12 Elemente, 12 Zuordnungen; Z01: Kt (Ordnung-3-Element) antilinear = False, Ks (Spiegel) antilinear = True
+  exakter aequivarianter Raum Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2 (sympy); Dimension gesamt 3  (H500: 3 = 1 + 2)
+  P0: ||(2/3) L_anti(Delta o) - P0|| = 2.20e-16   (P0 = km-Formel; Delta o in ON-Koordinaten u = Dd^T Delta o = [-0.000959  0.048459])
+  Isotropie ||L(e_k)|| = 2: S [2.0, 2.0], T [2.0, 2.0], C [2.0, 2.0]; Gram der Abbildungen (S,T,C): [[np.float64(4.0), np.float64(0.0), np.float64(0.0)], [np.float64(0.0), np.float64(4.0), np.float64(0.0)], [np.float64(0.0), np.float64(0.0), np.float64(4.0)]]
+  U = n.L in der Original-Basis (D n.L D) minus circ_a/sqrt3 = i(T - T^2)/sqrt3: 0.0e+00; Eigenwerte [-1. -0.  1.]
+  Eigenbasis: |0> = n = (1,1,1)/sqrt3, |+1> = L+|0>/sqrt2, |-1> = L-|0>/sqrt2 (L+- = e1.L +- i e2.L, e1 = (1,-1,0)/sqrt2, e2 = n x e1; Basis D); Orthonormalitaet 2.2e-16; |-1> = -conj|+1>: 0.0e+00
+  Komplexe Kombination A(u+) = L(e1) + i L(e2) (u+ = u1 + i u2 in den ON-Koordinaten u = Dd^T o; e1 ~ (1,-1,0), e2 ~ (1,1,-2)); Klasse-1-Operator A = a|+><0| + b|0><-| + c|-><+|
+  (a = <+|A|0>, b = <0|A|->, c = <-|A|+>; Rest = groesster Eintrag ausserhalb dieser drei Positionen). L(e1) - i L(e2) = A^dagger (L hermitesch).
+                                a                      b                      c      Rest   Lesart
+  L_anti      +2.000000+0.000000i    +2.000000+0.000000i    +0.000000-0.000000i   2.0e-16   a = b, c = 0: L+ (Strom, Vektor-Dublett L_x', L_y')
+  L_1:=L_T    +2.000000-0.000000i    -2.000000-0.000000i    -0.000000+0.000000i   2.5e-16   a = -b, c = 0: {n.L, L+} (Tensor-Dublett)
+  L_2:=L_C    +0.000000+0.000000i    +0.000000-0.000000i    +0.000000+2.828427i   1.9e-16   a = b = 0: |-><+| (L-^2-artig, Tensor-Dublett vom Gewicht 2)
+  Die symmetrischen Kopplungen H500 (L1, L2 mit Drehung eta) liegen im Spann von L_T und L_C: die hier gewaehlten Linien sind die zwei Linien mit c = 0 (L_T) und a = b = 0 (L_C); beide HS-orthogonal (Gram oben).
+  Vorzeichen: L_anti so, dass P0 = (2/3) L_anti(Delta o); L_T so, dass Re a > 0; L_C so, dass Im c > 0 (Konventionen, ohne Bedeutung).
+
+======================================================================================================================
+K1  Bedingung (A): i[L(u),L(v)] = f (u x v) U  und  i[U,L(u)] in Bild(L)   (sympy exakt, Basis S,T,C kanonisch-exakt)
+======================================================================================================================
+  Gleichungen: i[L(w1),L(w2)] = f U~ (U~ = i(T-T^2) = sqrt3 n.L) und i[U~, L(w_j)] = sum_k J_kj L(w_k): 28 reelle Polynomgleichungen in (alpha,beta,gamma,f,J00..J11) (L = alpha L_S + beta L_T + gamma L_C, w-Koordinaten, Skala der Linien beliebig)
+  Karte alpha = 1: reelle Loesungen [{J00: 0, J01: 3, J10: -1, J11: 0, beta: 0, f: -8, gamma: 0}]
+      Groebner-Basis (lex, 7 Polynome), nulldimensional: True; Loesungszahl 1
+  Karte alpha = 0, beta = 1: reelle Loesungen [{J00: 0, J01: 3, J10: -1, J11: 0, f: -6, gamma: 0}]
+      Groebner-Basis (lex, 6 Polynome), nulldimensional: True; Loesungszahl 1
+  Karte alpha = beta = 0, gamma = 1: reelle Loesungen [{J00: 0, J01: -6, J10: 2, J11: 0, f: 6}]
+      Groebner-Basis (lex, 5 Polynome), nulldimensional: True; Loesungszahl 1
+  Projektive Geraden (alpha:beta:gamma), die (A) erfuellen: siehe Karten: (1:0:0), (0:1:0), (0:0:1) und keine weiteren (Karte alpha=1: nur beta=gamma=0; Karte alpha=0,beta=1: gamma=0 ist die Loesung (0:1:0); gamma != 0 dort ohne Loesung; Karte (0:0:1): Loesung)
+  Komplexe (alpha,beta,gamma) sind keine Kopplungen (L muss hermitesch bleiben, reelle Koeffizienten); die Rechnung ist ueber den Reellen gefuehrt.
+  Zahlen je Linie (ON-Koordinaten u, ||L(e_k)|| = 2, U = n.L (Eigenwerte 0,+-1)):
+    L_anti : i[L(e1),L(e2)] = f U mit f = -2.000000 (Rest 0.0e+00); i[U,L(e_j)] = sum_k Jq_kj L(e_k), Jq = [[0.0, 1.0], [-1.0, 0.0]] (Drehrate q = 1.0000); Vorzeichen f: -
+    L_T    : i[L(e1),L(e2)] = f U mit f = -2.000000 (Rest 3.1e-16); i[U,L(e_j)] = sum_k Jq_kj L(e_k), Jq = [[0.0, 1.0], [-1.0, -0.0]] (Drehrate q = 1.0000); Vorzeichen f: -
+    L_C    : i[L(e1),L(e2)] = f U mit f = +4.000000 (Rest 0.0e+00); i[U,L(e_j)] = sum_k Jq_kj L(e_k), Jq = [[0.0, -2.0], [2.0, 0.0]] (Drehrate q = 2.0000); Vorzeichen f: +
+  Numerische Gegenprobe (60 Zufallsstarts, Minimierung des Gesamtrests ueber die Einheitskugel; Rest < 1e-6 nur an den Achsen): [(np.float64(0.0), (np.float64(0.0), np.float64(0.0), np.float64(1.0))), (np.float64(0.0), (np.float64(0.0), np.float64(1.0), np.float64(0.0))), (np.float64(0.0), (np.float64(1.0), np.float64(0.0), np.float64(0.0))), (np.float64(3e-08), (np.float64(0.0), np.float64(1.0), np.float64(0.0))), (np.float64(9e-08), (np.float64(1.0), np.float64(0.0), np.float64(0.0))), (np.float64(2.7e-07), (np.float64(1.0), np.float64(0.0), np.float64(0.0)))]; kleinster Rest ausserhalb der Achsen (bei Start-Mischung): 1.92034832
+
+  Ueberlapp mit dem H499-Tensorteil {n.L, b.L} (b = B x n aus P = L_anti(u); Vektorteil b.L). b steht senkrecht auf B = Richtung von P, also ist die Abbildung u -> b(u).L eine Drehung von L_anti um 90 Grad im Dublett.
+  Je Abbildung u -> X(u) (X = Vektor- bzw. Tensorteil) wird X(e_j) in die Bilder L_Z(e_k) projiziert (Koeffizientenmatrix M_kj) und der Rest gemessen:
+    Vektorteil b.L         gegen L_anti : M = [[0.0, 1.0], [-1.0, 0.0]], Rest ausserhalb des Bildes 7.01e-18, ||X(e1)|| = 2.000000
+    Vektorteil b.L         gegen L_T    : M = [[0.0, 0.0], [0.0, 0.0]], Rest ausserhalb des Bildes 2.00e+00, ||X(e1)|| = 2.000000
+    Vektorteil b.L         gegen L_C    : M = [[0.0, 0.0], [0.0, 0.0]], Rest ausserhalb des Bildes 2.00e+00, ||X(e1)|| = 2.000000
+    Tensorteil {n.L, b.L}  gegen L_anti : M = [[0.0, 0.0], [0.0, 0.0]], Rest ausserhalb des Bildes 2.00e+00, ||X(e1)|| = 2.000000
+    Tensorteil {n.L, b.L}  gegen L_T    : M = [[0.0, 1.0], [-1.0, 0.0]], Rest ausserhalb des Bildes 3.33e-16, ||X(e1)|| = 2.000000
+    Tensorteil {n.L, b.L}  gegen L_C    : M = [[0.0, 0.0], [0.0, 0.0]], Rest ausserhalb des Bildes 2.00e+00, ||X(e1)|| = 2.000000
+    Lesart: Rest 0 mit M = Vielfaches einer Drehung (M^T M = c 1) heisst: die Abbildung u -> X(u) liegt im Raum der Linie (Dublett in der Linie). Die Linie, die den Tensorteil erzeugt, ist daran zu erkennen.
+    Erwartung der Vorab-Notiz (c = 0, |a| = |b| -> zwei Linien L+ und {n.L, L+}): eingetroffen fuer die Linien S und T, aber nicht vollstaendig: (A) laesst auch die Linie C (a = b = 0, c != 0) zu, die die Erwartung (c = 0) ausschloss.
+
+======================================================================================================================
+K2  Prueffgleichung in Matrixform (H293/H295; Kantenbilder P_k = L(e_k), zyklisch, gemeinsames lambda)
+======================================================================================================================
+  Quelle (lage_generationen_h293/Ergebnis, Vorab; H269): Algebra-Seite [sigma X_e, sigma X_f] = lambda c sigma (2G) X_g, c = Strukturkonstanten der Flavor-Algebra j_ab = i(E_ab - E_ba),
+  (2G) := 'i' (eine Drehung), lambda > 0 gemeinsam fuer alle drei Relationen; Kantenstroeme Y_ab (a<b) tragen die Phase der gegenueberliegenden Kopie c; j_ab <-> sigma Y_ab.
+  Matrixseite: die j_ab sind die Hermiteschen J_ab = i(E_ab - E_ba) (JA), es gilt i[J_e, J_f] = c_efg J_g (Strukturkonstanten c = -1 fuer die zyklische Ordnung (J01,J12,J02) -> hier unten ausgerechnet).
+  Matrix-Analogie der Pruefgleichung: i[P_e, P_f] = lambda' P_g  (lambda' = +-lambda; das Vorzeichen s = +-1 haengt an der zyklischen Zuordnung Kopie <-> Kante, 'lambda > 0' heisst: s frei, lambda = |lambda'|).
+  Kantenbilder: P_k := L(e_k) (e_k = k-te Kopie, projiziert auf Sigma = 0, w-Koordinaten pinvD e_k; Kante gegenueber der Kopie k).
+  Strukturkonstanten: i[J01,J12] = [np.float64(0.0), np.float64(0.0), np.float64(-1.0)] (in J01,J12,J02); i[J12,J02] = [np.float64(-1.0), np.float64(0.0), np.float64(0.0)] (in J01,J12,J02); i[J02,J01] = [np.float64(0.0), np.float64(-1.0), np.float64(0.0)] (in J01,J12,J02)
+  w_k (exakt, Dsp-Koordinaten) = [[1/2, 1/6], [-1/2, 1/6], [0, -1/3]]; Summe = [0, 0] (Sigma-Null: P_0+P_1+P_2 = 0)
+  (A) Ohne Singlet-Anhang: P_k = L_Z(e_k) mit Sigma P_k = 0:
+    L_anti : |sum P_k| = 1.1e-16; i[P0,P1] - i[P1,P2] = 2.2e-16; bestes lambda' und Rest je Relation: +0.0000 / 1.633e+00; +0.0000 / 1.633e+00; +0.0000 / 1.633e+00   (Rest relativ zu ||i[P0,P1]||: 1.000)
+    L_T    : |sum P_k| = 1.9e-16; i[P0,P1] - i[P1,P2] = 2.2e-16; bestes lambda' und Rest je Relation: +0.0000 / 1.633e+00; +0.0000 / 1.633e+00; +0.0000 / 1.633e+00   (Rest relativ zu ||i[P0,P1]||: 1.000)
+    L_C    : |sum P_k| = 0.0e+00; i[P0,P1] - i[P1,P2] = 4.4e-16; bestes lambda' und Rest je Relation: +0.0000 / 3.266e+00; +0.0000 / 3.266e+00; +0.0000 / 3.266e+00   (Rest relativ zu ||i[P0,P1]||: 1.000)
+  -> Fuer jede lineare Kopplung auf dem Dublett gilt P_0 + P_1 + P_2 = 0, also i[P_0,P_1] = i[P_1,P_2] = i[P_2,P_0] =: Q.  Die drei Relationen i[P_e,P_f] = lambda' P_g verlangen dann Q = lambda' P_0 = lambda' P_1 = lambda' P_2, also P_0 = P_1 = P_2 = 0.
+     Die Pruefgleichung hat auf dem Dublett allein keine nichttriviale Loesung; auch L_anti erfuellt sie in dieser Form NICHT. Uebersetzung (A) zaehlt nicht (Vorab: 'erfuellt L_anti sie nicht, wird das berichtet und K2 zaehlt nicht').
+  (B) Mit Singlet-Anhang (Wahl): die Kopien-Amplitude e_k (nicht projiziert) hat den Singlet-Anteil (1/3)(1,1,1); der invariante Umlauf U~ = i(T-T^2) = sqrt3 n.L ist die einzige Zirkulante in G (H500: Hom(Singlet -> Herm0) enthaelt sie).
+      Ansatz P_k = L(e_k) + m U~, m reell frei (eine zusaetzliche Setzung: Singlet -> U~ mit Staerke m). (2G) <-> i (Matrix-i) ist die Hauptuebersetzung; (C) unten mit (2G) <-> ad(U).
+  (B-i) i[P_e,P_f] = lambda' P_g, zyklisch, P_k = L(e_k) + m U~:  (alpha, beta, gamma, m) projektiv, lambda' frei  (exakt, sympy, reelle Loesungen)
+      Karte alpha = 1: [{beta: 0, gamma: 0, lambda_: -2, m: 2/3}, {beta: 0, gamma: 0, lambda_: 2, m: -2/3}, {beta: 0, gamma: -2*sqrt(3)/3, lambda_: 0, m: 0}, {beta: 0, gamma: 2*sqrt(3)/3, lambda_: 0, m: 0}]
+      Karte alpha = 0, beta = 1: [{gamma: -1, lambda_: 0, m: 0}, {gamma: 0, lambda_: -sqrt(3), m: sqrt(3)/3}, {gamma: 0, lambda_: sqrt(3), m: -sqrt(3)/3}, {gamma: 1, lambda_: 0, m: 0}]
+      Karte alpha = 0, beta = 0, gamma = 1: [{lambda_: -sqrt(6), m: -sqrt(6)/6}, {lambda_: sqrt(6), m: sqrt(6)/6}]
+      Karte alpha = 0, beta = 0, gamma = 0, m = 1: [{lambda_: 0}]
+  (B-ad) [P_e,P_f] = lambda' [U~, P_g] (Uebersetzung (2G) <-> ad U~), P_k = L(e_k) + m U~:
+      Karte alpha = 1: [{beta: 0, gamma: -2*sqrt(3)/3, lambda_: 0, m: 0}, {beta: 0, gamma: 2*sqrt(3)/3, lambda_: 0, m: 0}]
+      Karte alpha = 0, beta = 1: [{gamma: -1, lambda_: 0, m: 0}, {gamma: 1, lambda_: 0, m: 0}]
+      Karte alpha = 0, beta = 0, gamma = 1: keine Loesung
+      Karte alpha = 0, beta = 0, gamma = 0, m = 1: keine Loesung
+  Numerische Kontrolle (B-i) je Linie (Python, ohne sympy; P_k = L_Z(u_k) + m_n U mit U = n.L, u_k = ON-Koordinaten der Kopie k):
+    L_anti : Loesungen (m_n, lambda') mit Rest < 1e-12: (-0.816497, +1.414214), (+0.816497, -1.414214)
+    L_T    : Loesungen (m_n, lambda') mit Rest < 1e-12: (-0.816497, +1.414214), (+0.816497, -1.414214)
+    L_C    : Loesungen (m_n, lambda') mit Rest < 1e-12: (-0.816497, -2.828427), (+0.816497, +2.828427)
+    L_anti-Zweig lambda' < 0: ||(L_anti(u_k) + m_n U) - sqrt2 J_(gegenueberliegende Kante)|| = 3.24e-16  (m_n = +0.816497); also P_k = sqrt2 j_(Kante k), i[P_e,P_f] = -sqrt2 P_g (c = -1 der Strukturkonstanten, lambda = sqrt2 > 0, eigentliche Prueffgleichung mit Matrix-i).
+  Zusammenfassung K2: (A) (nur Dublett) hat fuer keine Kopplung (auch nicht fuer L_anti) eine Loesung (Sigma P_k = 0). (B-i) (Singlet-Anhang m U~, (2G) <-> Matrix-i) wird von genau den drei Linien S, T, C
+  erfuellt (je mit eindeutigem m bis auf das Paar (m, lambda') <-> (-m, -lambda')); alle Mischungen (alpha,beta,gamma) mit zwei oder drei Komponenten haben dort nur lambda' = 0 (vertauschende P_k, lambda > 0 verletzt)
+  oder keine Loesung. (B-ad) ((2G) <-> ad U~) wird von keiner Linie mit lambda' != 0 erfuellt, auch nicht von L_anti: zaehlt nicht.
+
+======================================================================================================================
+K3  Zeitumkehr: komplexe Konjugation K von M (H497 D4), Aequivarianz, C (theta -> -theta, H455) auf den Kopien
+======================================================================================================================
+  (i) K: M -> conj(M).  Die Basis k525 (Original) hat T reell und die J_ab imaginaer antisymmetrisch; die Basis D = diag(1,-1,1) ist reell (D conj(M) D = conj(D M D)): K ist in beiden Basen dieselbe Abbildung (komplexe Konjugation der Matrixeintraege).
+      In der Eigenbasis von n.L (CS-Phasen, |-1> = -conj|+1>, |0> reell) vertauscht conj die Zustaende m <-> -m (conj(U) = -U); die Klasse-1-Operatoren A (Z3-Ladung 1) gehen in conj(A) mit Ladung -1 ueber.
+      conj(L_anti(u)) = -1 * L(u)  (Rest 0.0e+00); in Basis D: conj(D L D) = -1 D L D (Rest 0.0e+00); fuer A(u+) = L(e1) + iL(e2) folgt conj(A) = -1 * A^dagger (Klasse -1)
+      conj(L_T(u)) = +1 * L(u)  (Rest 0.0e+00); in Basis D: conj(D L D) = +1 D L D (Rest 0.0e+00); fuer A(u+) = L(e1) + iL(e2) folgt conj(A) = +1 * A^dagger (Klasse -1)
+      conj(L_C(u)) = +1 * L(u)  (Rest 0.0e+00); in Basis D: conj(D L D) = +1 D L D (Rest 0.0e+00); fuer A(u+) = L(e1) + iL(e2) folgt conj(A) = +1 * A^dagger (Klasse -1)
+      Also: unter K allein (Kopien-Amplituden o_k reell, K wirkt nicht auf sie) ist L_anti ungerade (P -> -P, wie H497 D4), L_T und L_C gerade (P -> +P).  D4 laesst offen, wie K auf den Kopien wirkt.
+
+  (ii) Antilineare Elemente: die Ortsgruppe hat 12 Elemente, davon 6 mit K. Die Zuordnung Z01 (S3 -> Ortsgruppe, Bild 6 Elemente) enthaelt:
+      Ortsgruppe: mit K 6, ohne K 6; reine Konjugation (g = 1, K) in der Ortsgruppe: True
+      Aequivarianz L_Z(q u) = act(g_q, K_q, L_Z(u)) fuer die sechs Elemente q der Kopien-S3 (Zuordnung Z01), Rest je Kopplung (S, T, C):
+        q = 1    : Herm-Wirkung g = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], K = False: Reste S/T/C = 0.0e+00/0.0e+00/0.0e+00
+        q = S    : Herm-Wirkung g = [[0, 0, -1], [1, 0, 0], [0, 1, 0]], K = False: Reste S/T/C = 4.4e-16/4.1e-16/4.4e-16
+        q = S^2  : Herm-Wirkung g = [[0, -1, 0], [0, 0, -1], [1, 0, 0]], K = False: Reste S/T/C = 7.2e-16/5.6e-16/4.8e-16
+        q = R    : Herm-Wirkung g = [[1, 0, 0], [0, 0, -1], [0, -1, 0]], K = True: Reste S/T/C = 4.4e-16/4.1e-16/4.4e-16
+        q = R S  : Herm-Wirkung g = [[0, 0, -1], [0, -1, 0], [-1, 0, 0]], K = True: Reste S/T/C = 7.2e-16/5.6e-16/4.8e-16
+        q = R S^2: Herm-Wirkung g = [[0, -1, 0], [-1, 0, 0], [0, 0, 1]], K = True: Reste S/T/C = 4.8e-16/4.3e-16/5.7e-16
+      (Die drei Spiegelungen R, RS, RS^2 haben die antilineare Wirkung K; die Drehungen 1, S, S^2 sind linear. Aequivarianz fuer alle drei Kopplungen ist dadurch schon erfuellt; das ist die Annahme von H500.)
+
+  (iii) C (H455: u(theta,q) -> u(-theta,q)) auf die Kopien: o_k(d) = cos(d + 2 pi k/3); C: d -> -d, o_k(-d) = cos(-d + 2 pi k/3) = o_{-k}(d)
+      Probe: o(-d) - R o(d) = 6.7e-16 (R: k -> -k, Rr = Spiegelung der Kopien-S3, die in Z01 mit Herm-Wirkung (g_s, K) gepaart ist).  Delta o(x) = o(pi/6 - x) - o(pi/6): C Delta o(x) = o(-pi/6 + x) - o(-pi/6) = R Delta o(x)  (Probe 2.3e-16).
+      Also wirkt C auf die Kopien-Amplituden als die Spiegelung R der S3 (x -> -x mit Umnummerierung k -> -k): C ist auf den Kopien KEIN neues Element, sondern ein Element der Kopien-S3, das in der Zuordnung Z01 schon eine Herm-Wirkung (g_s, K) hat.
+      Neu waere nur, auf der Herm-Seite C mit einer ZUSAETZLICHEN Zeitumkehr (reines K, Kopien-Wirkung q) zu paaren. Die Bestandsstellen dazu: H497 D4 (J_B = K auf M, ohne Aussage zu den Kopien), H455 (C auf u(theta,q); keine Aussage zu M).
+
+      Paarungen (q, eps): conj(L(u)) = eps * L(q u) fuer alle u, q in der Kopien-S3 (Dublett-Wirkung, ON-Koordinaten), eps = +-1. Dimension des Teilraums von (alpha,beta,gamma) (L = alpha L_S + beta L_T + gamma L_C):
+      q       eps | dim | Basis des Teilraums (alpha,beta,gamma)
+      1        +1 |   2 | (+0.0000, +0.0000, +1.0000); (+0.0000, +1.0000, +0.0000)
+      1        -1 |   1 | (-1.0000, +0.0000, +0.0000)
+      S        +1 |   0 | -
+      S        -1 |   0 | -
+      S^2      +1 |   0 | -
+      S^2      -1 |   0 | -
+      R        +1 |   0 | -
+      R        -1 |   0 | -
+      R S      +1 |   0 | -
+      R S      -1 |   0 | -
+      R S^2    +1 |   0 | -
+      R S^2    -1 |   0 | -
+      Zeilen q = 1: reine Zeitumkehr ohne Wirkung auf die Kopien (eps = -1: L_anti allein, dim 1; eps = +1: L_T, L_C, dim 2).
+      Zeilen q = R (Spiegelung, die C auf den Kopien wirkt): conj(L(u)) = +- L(R u): siehe Tabelle; q = RS, RS^2 sind konjugiert (gleiche Dimension).
+      Kleinster von Null verschiedener Singularwert in den Tabellenzeilen (Trennung vom Nullraum, Schwelle 1e-9): 2.8284
+
+======================================================================================================================
+K4  Mischung des vollen Modells mit P = (2/3) L(Delta o) fuer die Linien von K1 (Massenfit wie full_model/solve_charged); Abstand zur Messung in sigma
+======================================================================================================================
+  Messwerte: sin2 th12 0.3036 +- 0.0064, sin2 th13 0.02248 +- 0.00056, sin2 th23 0.47 +- 0.017; dCP 212.0 (+26.0 / -41.0) Grad. Register: 0.30405, 0.02180, 0.49449, 101.5 Grad.
+  Eingaben: P = (2/3) * L_Z(Delta o), Delta o = o(pi/6 - phi) - o(pi/6), phi = 0.0395773407, ||L(e_k)|| = 2 (wie H500); L_Z ueber die Linien S, T, C der Basis K0.
+  Register (full_model)             : s12 0.304046 s13 0.021797 s23 0.494488 dCP  101.511 | in sigma (Messung): s12   +0.07 s13   -1.22 s23  +1.44 dCP  -2.69 | ||P|| 0.064625 rho 0.999300 de 132.6377
+  L_anti, +                         : s12 0.304046 s13 0.021797 s23 0.494488 dCP  101.511 | in sigma (Messung): s12   +0.07 s13   -1.22 s23  +1.44 dCP  -2.69 | ||P|| 0.064625 rho 0.999300 de 132.6377
+  L_anti, -                         : s12 0.344344 s13 0.010121 s23 0.503989 dCP   71.962 | in sigma (Messung): s12   +6.37 s13  -22.07 s23  +2.00 dCP  -3.42 | ||P|| 0.064625 rho 0.999300 de 132.6377
+  L_T, +                            : s12 0.356307 s13 0.006865 s23 0.502018 dCP   76.027 | in sigma (Messung): s12   +8.24 s13  -27.88 s23  +1.88 dCP  -3.32 | ||P|| 0.064625 rho 0.999300 de 132.6377
+  L_T, -                            : s12 0.291915 s13 0.025515 s23 0.496083 dCP   96.354 | in sigma (Messung): s12   -1.83 s13   +5.42 s23  +1.53 dCP  -2.82 | ||P|| 0.064625 rho 0.999300 de 132.6377
+  L_C, +                            : s12 0.323687 s13 0.014263 s23 0.494917 dCP   87.147 | in sigma (Messung): s12   +3.14 s13  -14.67 s23  +1.47 dCP  -3.05 | ||P|| 0.064625 rho 0.999300 de 132.7694
+  L_C, -                            : s12 0.323687 s13 0.014263 s23 0.505083 dCP   92.853 | in sigma (Messung): s12   +3.14 s13  -14.67 s23  +2.06 dCP  -2.91 | ||P|| 0.064625 rho 0.999300 de 132.7694
+
+  Zum Vergleich die Basis L1, L2 aus k731/H500 (Hom(D->G_sym), unnormierte exakte Basis HG[0], HG[1], dann normiert ||L(e_k)|| = 2; Mischungen aus T und C):
+  EX1 (T +0.577, C -0.816), +       : s12 0.342856 s13 0.009398 s23 0.505626 dCP   85.631 | in sigma (Messung): s12   +6.13 s13  -23.36 s23  +2.10 dCP  -3.08 | ||P|| 0.064625 rho 0.999300 de 132.7244
+  EX1 (T +0.577, C -0.816), -       : s12 0.305696 s13 0.020118 s23 0.493936 dCP   91.928 | in sigma (Messung): s12   +0.33 s13   -4.22 s23  +1.41 dCP  -2.93 | ||P|| 0.064625 rho 0.999300 de 132.7267
+  EX2 (T -0.816, C -0.577), +       : s12 0.297247 s13 0.023348 s23 0.499765 dCP   97.138 | in sigma (Messung): s12   -0.99 s13   +1.55 s23  +1.75 dCP  -2.80 | ||P|| 0.064625 rho 0.999300 de 132.6801
+  EX2 (T -0.816, C -0.577), -       : s12 0.349793 s13 0.008038 s23 0.498777 dCP   77.967 | in sigma (Messung): s12   +7.22 s13  -25.79 s23  +1.69 dCP  -3.27 | ||P|| 0.064625 rho 0.999300 de 132.6833
+
+  Drehung eta in der Ebene (L_T, L_C): L_eta = cos(eta) L_T + sin(eta) L_C, P = (2/3) L_eta(Delta o); Abstaende in sigma (zur Einordnung, keine Linien von K1 ausser eta = 0, 90, 180, 270):
+  eta =   0                         : s12 0.356307 s13 0.006865 s23 0.502018 dCP   76.027 | in sigma (Messung): s12   +8.24 s13  -27.88 s23  +1.88 dCP  -3.32 | ||P|| 0.064625 rho 0.999300 de 132.6377
+  eta =  30                         : s12 0.351462 s13 0.007727 s23 0.499246 dCP   77.296 | in sigma (Messung): s12   +7.48 s13  -26.35 s23  +1.72 dCP  -3.29 | ||P|| 0.064625 rho 0.999300 de 132.6723
+  eta =  60                         : s12 0.339463 s13 0.010191 s23 0.496764 dCP   82.000 | in sigma (Messung): s12   +5.60 s13  -21.94 s23  +1.57 dCP  -3.17 | ||P|| 0.064625 rho 0.999300 de 132.7375
+  eta =  90                         : s12 0.323687 s13 0.014263 s23 0.494917 dCP   87.147 | in sigma (Messung): s12   +3.14 s13  -14.67 s23  +1.47 dCP  -3.05 | ||P|| 0.064625 rho 0.999300 de 132.7694
+  eta = 120                         : s12 0.308115 s13 0.019253 s23 0.493982 dCP   91.317 | in sigma (Messung): s12   +0.71 s13   -5.76 s23  +1.41 dCP  -2.94 | ||P|| 0.064625 rho 0.999300 de 132.7375
+  eta = 150                         : s12 0.296536 s13 0.023613 s23 0.494289 dCP   94.354 | in sigma (Messung): s12   -1.10 s13   +2.02 s23  +1.43 dCP  -2.87 | ||P|| 0.064625 rho 0.999300 de 132.6723
+  eta = 180                         : s12 0.291915 s13 0.025515 s23 0.496083 dCP   96.354 | in sigma (Messung): s12   -1.83 s13   +5.42 s23  +1.53 dCP  -2.82 | ||P|| 0.064625 rho 0.999300 de 132.6377
+  eta = 210                         : s12 0.295723 s13 0.023957 s23 0.499154 dCP   97.156 | in sigma (Messung): s12   -1.23 s13   +2.64 s23  +1.71 dCP  -2.80 | ||P|| 0.064625 rho 0.999300 de 132.6691
+  eta = 240                         : s12 0.307299 s13 0.019566 s23 0.502586 dCP   96.224 | in sigma (Messung): s12   +0.58 s13   -5.20 s23  +1.92 dCP  -2.82 | ||P|| 0.064625 rho 0.999300 de 132.7356
+  eta = 270                         : s12 0.323687 s13 0.014263 s23 0.505083 dCP   92.853 | in sigma (Messung): s12   +3.14 s13  -14.67 s23  +2.06 dCP  -2.91 | ||P|| 0.064625 rho 0.999300 de 132.7694
+  eta = 300                         : s12 0.340293 s13 0.009965 s23 0.505722 dCP   86.865 | in sigma (Messung): s12   +5.73 s13  -22.35 s23  +2.10 dCP  -3.05 | ||P|| 0.064625 rho 0.999300 de 132.7356
+  eta = 330                         : s12 0.352298 s13 0.007532 s23 0.504466 dCP   79.982 | in sigma (Messung): s12   +7.61 s13  -26.69 s23  +2.03 dCP  -3.22 | ||P|| 0.064625 rho 0.999300 de 132.6691
+  Hinweis: Der Massenfit nimmt (rho, delta_e) frei (wie solve_charged); die Zahlen sind Verwendbarkeit des Ansatzes P = (2/3) L(Delta o) mit gesetzter Staerke, keine Anpassung an die Mischung. Rueckwaerts bestimmt, kein Eintrag in ein Urteil.
