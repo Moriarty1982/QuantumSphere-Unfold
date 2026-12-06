@@ -221,3 +221,14 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Das fünfte Bit: jedes Muster gehört zu genau 2 Klassen; die zwei unterscheiden sich in der Lage der Fano-Geraden auf den Halbachsen-Paaren (4 Lagen, je 8 Klassen).
     - Einordnung: die Bits sind fast ganz „Seiten“: welche Hälfte der Ebene die Sedenion-Hälfte trägt. Die geometrisch einfachste Wahl (Halbebene, Schnitt längs E oder B)
       ist möglich, folgt aber aus nichts bisher Gerechnetem. Register, Seed-Liste unverändert.
+35. Marc 20:19 (Karte „Halbebene als Regel prüfen“): Regel „Sedenion-Hälfte = Halbebene“ (`k_kummer_halbebene_out.txt`). Im flachen Bild ist die Zeitumkehr
+    T: (E, B) ↦ (E, −B) der Spiegel an der E-Achse, die Parität P: (E, B) ↦ (−E, B) der Spiegel an der B-Achse.
+    - Jedes der 16 Seiten-Muster wird entweder von T oder von P in sein Gegenstück getauscht (je 8) und vom anderen festgelassen.
+    - Halbebene mit Schnitt längs E (Seite = Vorzeichen von B): T tauscht die Hälften. Halbebene mit Schnitt längs B (Seite = Vorzeichen von E): P tauscht sie.
+      T bringt die Kern-Sonde (0, +) genau dann auf eine Sonde mit +8, wenn der Schnitt längs E liegt.
+    - Lesart: e₈ trägt die Zeit (Punkt 18); passt die Sedenion-Hälfte zur Zeitumkehr (B ist T-ungerade, E T-gerade), ist es der Schnitt längs E.
+      „T tauscht die Hälften“ allein lässt 8 von 16 Mustern, zusammen mit „Halbebene“ genau eins.
+    - G koppelt nur e_a mit e_{a⊕8} (Bahnpaare) und behandelt alle Muster gleich; G wählt die Seite nicht. Ein OP5-Lauf je Muster ist nicht gemacht.
+    - Mit Schnitt längs E bleiben 2 Klassen (je 168 Zuordnungen), getrennt nur durch die Fano-Lage; keine Fano-Gerade liegt ganz auf E/B-Halbachsen.
+    - Einordnung: von den 5 Bits aus Punkt 27 bleibt mit den zwei gesetzten Regeln (Halbebene, T tauscht) noch 1 Bit (Fano-Lage). Beide Regeln sind gesetzt,
+      nicht hergeleitet. Register, Seed-Liste unverändert.
