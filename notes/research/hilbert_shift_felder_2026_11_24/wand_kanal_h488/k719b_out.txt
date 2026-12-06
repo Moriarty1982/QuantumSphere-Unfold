@@ -1,0 +1,38 @@
+k719b_gegenprobe.wl, ausgefuehrt ueber den Wolfram-Language-Evaluator (Wolfram MCP). Die Ausgabe ist die vom Evaluator
+zurueckgegebene; Bruchdarstellung (2D-Formatierung der Print-Zeilen) nur in Zeilenform umgeschrieben, Werte unveraendert.
+Evaluator-Meldungen: "Symbol::undefined2" (Warnung zu globalen Symbolen im Skript, ohne Wirkung), "Solve::svars" (zwei
+Mal bei den Einbahn-Familien: freie Parameter bleiben stehen, erwartet).
+
+n+ = {0, 0, 1/2, -1/2}, n- = {0, 0, 1/2, 1/2}
+
+=== eine Wand ===
+K1: L(S)|Kern == sigma: True; R(S)|Kern == sigma: True; JR|Kern == 1: True; Spektrum JR: {{-1, 2}, {1, 2}}; JR^2==1: True
+K2 u={0,0,1/2,-1/2}: Rang L_u|Kern=1; Rest(+sigma)=0: False; Rest(-sigma)=0: True
+K3 u={0,0,1/2,-1/2}: alle Involutionen: {{{-s, -1 - s}, {-1 + s, s}}, {{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}, {{0, -1}, {-1, 0}}}
+K2 u={0,0,1/2,1/2}: Rang L_u|Kern=1; Rest(+sigma)=0: True; Rest(-sigma)=0: False
+K3 u={0,0,1/2,1/2}: alle Involutionen: {{{-s, 1 + s}, {1 - s, s}}, {{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}, {{0, 1}, {1, 0}}}
+K2 u = a/2+b/2 ... = a n+ + b n-: Rang L_u|Kern=2; Rest(+sigma) = {{0,0},{0,0},{-a,-a},{a,a}} (ungleich 0 fuer a != 0); Rest(-sigma) = {{0,0},{0,0},{-b,b},{-b,b}} (ungleich 0 fuer b != 0)
+K3 u = a n+ + b n-: alle Involutionen: {{{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}}
+
+Muster {1, 1, 1}: dim E(-1/2)=3, dim E(+1/2)=3
+=== drei Waende {1, 1, 1} ===
+K1: L(S)|Kern == sigma: True; R(S)|Kern == sigma: True; JR|Kern == 1: True; Spektrum JR: {{-1, 6}, {1, 2}}; JR^2==1: True
+K2 u in E(-1/2) = {0, c3, c2, c1, 0, c3, c2, c1} (symbolisch): Rang L_u|Kern=1; Rest(+sigma)=0: False; Rest(-sigma)=0: True
+K3 dto.: alle Involutionen: {{{-s, -1 - s}, {-1 + s, s}}, {{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}, {{0, -1}, {-1, 0}}}
+K2 u in E(+1/2) = {0, -c3, -c2, -c1, 0, c3, c2, c1} (symbolisch): Rang L_u|Kern=1; Rest(+sigma)=0: True; Rest(-sigma)=0: False
+K3 dto.: alle Involutionen: {{{-s, 1 + s}, {1 - s, s}}, {{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}, {{0, 1}, {1, 0}}}
+K2 u = a_el + b_el (numerisch {0,-2,3,-2,0,0,1,4}): Rang L_u|Kern=2; Rest(+sigma)=0: False; Rest(-sigma)=0: False
+K3 dto.: alle Involutionen: {{{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}}
+
+Muster {-1, -1, 1}: dim E(-1/2)=3, dim E(+1/2)=3
+=== drei Waende {-1, -1, 1} ===
+K1: L(S)|Kern == sigma: True; R(S)|Kern == sigma: True; JR|Kern == 1: True; Spektrum JR: {{-1, 6}, {1, 2}}; JR^2==1: True
+K2 u in E(-1/2) (symbolisch): Rang 1; Rest(+sigma)=0: False; Rest(-sigma)=0: True
+K3: {{{-s, -1 - s}, {-1 + s, s}}, {{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}, {{0, -1}, {-1, 0}}}
+K2 u in E(+1/2) (symbolisch): Rang 1; Rest(+sigma)=0: True; Rest(-sigma)=0: False
+K3: {{{-s, 1 + s}, {1 - s, s}}, {{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}, {{0, 1}, {1, 0}}}
+K2 u gemischt numerisch {0,-2,3,-2,0,0,1,4}: Rang 2; Rest(+sigma)=0: False; Rest(-sigma)=0: False
+K3: alle Involutionen: {{{-1, 0}, {0, -1}}}; orthogonale: {{{-1, 0}, {0, -1}}}
+
+K5 n=8: dim Richtungsraum 6; Rang x(1+e): 6, x(1-e): 6, x(1+ie): 3, x(1-ie): 3
+K5 n=16: dim Richtungsraum 14; Rang x(1+e): 14, x(1-e): 14, x(1+ie): 7, x(1-ie): 7
