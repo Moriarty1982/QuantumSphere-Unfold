@@ -1,0 +1,183 @@
+======================================================================================================================
+H500 (k731)  Warum koppelt P additiv?  K0-K3 (Rechenteil, ohne Urteil)
+======================================================================================================================
+
+======================================================================================================================
+K0  Kontrolle: Registerwerte, X, M_D, M_A (Reste gegen k729_out / k730_out)
+======================================================================================================================
+  full_model: s12=0.304046 s13=0.021797 s23=0.494488 dcp=101.5106  (Register 0.30405 / 0.0218 / 0.49449 / 101.5; k729: 0.304046 0.021797 0.494488 101.5106)
+      s12: Abweichung gegen k729_out (6 Stellen gedruckt): -4.07e-07
+      s13: Abweichung gegen k729_out (6 Stellen gedruckt): -3.27e-07
+      s23: Abweichung gegen k729_out (6 Stellen gedruckt): -4.01e-07
+      dcp: Abweichung gegen k729_out (6 Stellen gedruckt): +3.72e-05
+  kappa = 0.064625308748 (k729: 0.064625308748), a = -31.133807 Grad (k729: -31.133807), delta0 = 132.732385 Grad, Eigenwerte C0 [0.04035  0.580212 2.379438]
+  X: hermitesch 7.8e-18; ||i[X,C0]-P|| = 4.37e-17; ||X|| = 0.08687099 (k729: 0.08687099)
+  Bruchteile X: anti 0.280873 (0.280873), sym 0.719127 (0.719127); Rest 1.3e-31
+  M_D: hermitesch 1.2e-16; Spektrum-Abw. zu C0 4.44e-16; Probe ||M_D-C0-P|| = 3.525543e-03 (k729: 3.525543e-03)
+  M_A (Seed-Fit am Spektrum von C0): rho = 0.999303685818, delta_e = 132.637564003 Grad (k729/H496: 0.9993036858 / 132.637564); Spektrum-Abw. zu C0 6.66e-16
+  Mischung M_A: s12=0.304045 s13=0.021797 s23=0.494488 dcp=101.5107   (k729: 0.304045 0.021797 0.494488 101.5107)
+  Mischung M_D: s12=0.304111 s13=0.021770 s23=0.494409 dcp=101.4245
+
+======================================================================================================================
+K1  Kennzeichnung der additiven Form (mpmath, 40 Stellen; phi = phi_seed aus m_e/m_mu und K = 2/3, damit M_A exakt isospektral zu C0)
+======================================================================================================================
+  theta_seed = 0.2222220470978679644688723, phi_seed = 0.03957734070128147206968128 (P0 phi = 0.0395773407; Differenz 1.28e-12); Seed-Eigenwerte ['0.0403500901355574', '0.58021168364679', '2.37943822621765']
+  kappa = 0.064625308750261208242, rho = sqrt(1-kappa^2/3) = 0.9993036858181022794058605, delta_e = 132.63756400299928727 Grad (Klasse der Messung)
+  K1(i): max |Eigenwert(M_A) - Eigenwert(C0)| = 9.1835e-41;  gegen Seed-Formel 1+sqrt2 cos(theta+2 pi k/3): 1.3775e-40
+        Eigenwerte M_A = ['0.040350090135557382276', '0.58021168364678981012', '2.3794382262176528076']; Spur = 3.0, Spur(M_A^2) = 6.0
+  K1(ii): geladener Teil von M_A (M_A minus HS-Projektion auf span{1,T,T^2}) minus P: max-Rest 2.2959e-41
+          ungeladener Teil minus C(rho, delta_e): max-Rest 2.2959e-41;  <T,M_A>/3 = rho e^{i delta}/sqrt2: Betrag*sqrt2 = 0.99930368581810227941 , arg = 132.63756400299928727 Grad
+          ungeladener Teil von M_A hat die Parameter (rho, delta_e) = (0.999303685818, 132.637564003 Grad); C0 hat (1, 132.732385413 Grad): Differenz rho -0.000696314, delta -0.09482141 Grad
+  K1(iii): Punkte M = Z + P (Z in span{1,T,T^2} hermitesch) mit Spektrum(M) = Spektrum(C0): Spur M = 3 -> Z = 1 + (rho/sqrt2)(e^{id}T + e^{-id}T^2); Spur M^2 = 6 -> rho^2 = 1-kappa^2/3; det M = det C0 -> Kubik in delta.
+   Loesungen delta in [0, 2pi) bei rho = 0.9993036858: 6; delta (Grad) = [12.7446, 107.3378, 132.637564, 227.362436, 252.6622, 347.2554]
+      delta =  12.744600: Spektrum-Abw. 4.4e-16, alle Eigenwerte > 0: True
+      delta = 107.337800: Spektrum-Abw. 5.6e-16, alle Eigenwerte > 0: True
+      delta = 132.637564: Spektrum-Abw. 6.7e-16, alle Eigenwerte > 0: True
+      delta = 227.362436: Spektrum-Abw. 4.4e-16, alle Eigenwerte > 0: True
+      delta = 252.662200: Spektrum-Abw. 8.9e-16, alle Eigenwerte > 0: True
+      delta = 347.255400: Spektrum-Abw. 6.0e-16, alle Eigenwerte > 0: True
+   Fortsetzung P_t = tP, rho_t = sqrt(1 - t^2 kappa^2/3), delta_t verfolgt (t = 1 -> 0):
+   Endpunkte delta(0) (Grad) = [12.73239, 107.26761, 132.73239, 227.26761, 252.73239, 347.26761]; erwartet theta+{0,120,240} und gespiegelt = [12.73239, 107.26761, 132.73239, 227.26761, 252.73239, 347.26761]
+   Zahl der Punkte der Bahn von C0 mit geladenem Teil genau P: 6 (alle 6 haengen bei t=0 an rho = 1); je Z3-Klasse und Spiegelung einer. Die 24 Loesungen aus H496 enthalten die 6 mit Spektrum = Spektrum(C0).
+      Vorzeichenmuster (Seed-Eigenwerte sortiert) (1, 1, 1): c = 1.000000, rho = 0.9993036858181468, Loesungen 6, Spektrum [0.04035  0.580212 2.379438]
+      Vorzeichenmuster (Seed-Eigenwerte sortiert) (1, 1, -1): c = -1.705634, rho = 2.1947629851625674, Loesungen 6, Spektrum [-0.989629 -0.068822  4.058451]
+      Vorzeichenmuster (Seed-Eigenwerte sortiert) (1, -1, 1): c = 1.630810, rho = 2.077905310841177, Loesungen 6, Spektrum [-0.946215  0.065803  3.880412]
+      Vorzeichenmuster (Seed-Eigenwerte sortiert) (1, -1, -1): c = -1.027644, rho = 1.053902703676958, Loesungen 6, Spektrum [-0.041466  0.596251  2.445215]
+   Summe ueber 4 Muster (Muster und globales Vorzeichen -> 8 gaebe doppelt): 24 Loesungen (k727: 24 mit rho = 0.99930, 1.05390, 2.07791, 2.19476)
+
+======================================================================================================================
+K2  zweite Ordnung: W_A (M_A = W_A C0 W_A^dagger, X_A = -i log W_A senkrecht zu span{1,T,T^2}), geladener Teil von M_D, ungeladene Teile
+======================================================================================================================
+  Verfahren: M_A und C0 hermitesch mit Eigenwerten aufsteigend; V_A, V_0 Eigenvektoren (Spalten). W(phi) = V_A diag(e^{i phi_j}) V_0^dagger (loest W C0 W^dagger = M_A fuer jede Phasenwahl phi).
+  Eichfreiheit: Rechtsmultiplikation mit zirkulantem Unitaeren (= V_0 diag V_0^dagger) bzw. Linksmultiplikation mit Unitaeren, die mit M_A vertauschen; beides sind die 3 Phasen phi_j.
+  Fixierung: 3 reelle Gleichungen Re/Im<T,X_A> = 0 (komplex, 2 reell) und Im-Teil der Spur: <1,X_A> = 0; X_A = Hauptzweig -i log W (Eigenphasen in (-pi,pi]); Start phi = 0 nach Phasenausrichtung <v0_j, vA_j> > 0 reell.
+
+       t    kappa_t |        rho_t  delta_t/Grad | Gauge-Rest |   ||X_A-X||  /kappa^2  /kappa^3 |    ||X_A|| anti sym  | Rest ausserhalb H499-Form: abs, /kappa^2, (davon anti/sym/G-Teil)
+   1.000   0.064625 | 0.9993036858  132.63756400 | 1.6e-16/8.5e-16 |  9.5689e-04   0.22912    3.5453 |  0.0870643 0.28121 0.71879 | 9.3749e-04 0.22447  (anti 0.00000, sym 0.22447, zirk 3.1e-14; Rest 3.3e-19)
+         X (erste Ordnung) in H499-Form: Rest 5.33e-17;  Bruchteil des Rests ||rest||^2/||X_A||^2 = 1.1595e-04
+   0.500   0.032313 | 0.9998259669  132.70874961 | 1.8e-16/6.0e-16 |  2.3521e-04   0.22528    6.9718 |  0.0434595 0.28096 0.71904 | 2.3400e-04 0.22412  (anti 0.00000, sym 0.22412, zirk 1.8e-13; Rest 7.6e-20)
+         X (erste Ordnung) in H499-Form: Rest 2.66e-17;  Bruchteil des Rests ||rest||^2/||X_A||^2 = 2.8991e-05
+   0.250   0.016156 | 0.9999564946  132.72648078 | 1.6e-16/2.2e-15 |  5.8553e-05   0.22432   13.8842 |  0.0217208 0.28089 0.71911 | 5.8477e-05 0.22403  (anti 0.00000, sym 0.22403, zirk 3.6e-13; Rest 2.0e-20)
+         X (erste Ordnung) in H499-Form: Rest 1.33e-17;  Bruchteil des Rests ||rest||^2/||X_A||^2 = 7.2481e-06
+  (Phasen des Gauge-Fits: gres = max Residuum der drei Eichgleichungen, chk = max(|W C0 W^+ - M_A|, |exp(iX_A) - W|))
+
+  geladener Teil von M_D = e^{iX} C0 e^{-iX} (X = ad(C0)^-1 P):  ||charged(M_D) - P||/kappa^2 und Zerlegung G_anti / G_sym:
+   t=1.000: ||ch(M_D)-P|| = 1.68774e-03 (0.404111 kappa^2; /kappa^3 = 6.2531); anti 0.030703, sym 0.402943, Rest 5.2e-16 (in kappa^2); <P,ch(M_D)-P>/(kappa^3) = -0.03070
+           ungeladene Teile: ||circ(M_D) - circ(M_A)|| = 1.36761e-05  (0.003275 kappa^2, 0.0507 kappa^3);  ||circ(M_D) - C0|| = 3.09532e-03 (0.74114 kappa^2); ||circ(M_A) - C0|| = 3.10892e-03 (0.74440 kappa^2)
+   t=0.500: ||ch(M_D)-P|| = 4.21084e-04 (0.403296 kappa^2; /kappa^3 = 12.4811); anti 0.015360, sym 0.403003, Rest 5.6e-16 (in kappa^2); <P,ch(M_D)-P>/(kappa^3) = -0.01536
+           ungeladene Teile: ||circ(M_D) - circ(M_A)|| = 8.51698e-07  (0.000816 kappa^2, 0.0252 kappa^3);  ||circ(M_D) - C0|| = 7.74587e-04 (0.74187 kappa^2); ||circ(M_A) - C0|| = 7.75434e-04 (0.74268 kappa^2)
+   t=0.250: ||ch(M_D)-P|| = 1.05218e-04 (0.403091 kappa^2; /kappa^3 = 24.9494); anti 0.007681, sym 0.403018, Rest 4.6e-16 (in kappa^2); <P,ch(M_D)-P>/(kappa^3) = -0.00768
+           ungeladene Teile: ||circ(M_D) - circ(M_A)|| = 5.31837e-08  (0.000204 kappa^2, 0.0126 kappa^3);  ||circ(M_D) - C0|| = 1.93694e-04 (0.74205 kappa^2); ||circ(M_A) - C0|| = 1.93747e-04 (0.74225 kappa^2)
+
+  Mischung: M_A s12=0.304045 s13=0.021797 s23=0.494488 dcp=101.5107
+            M_D s12=0.304111 s13=0.021770 s23=0.494409 dcp=101.4245
+            Differenz M_A - M_D: s12: -6.540e-05, s13: +2.717e-05, s23: +7.865e-05, dcp: +8.617e-02;  in sigma: s12 -1.0e-02, s13 +4.9e-02, s23 +4.6e-03
+
+======================================================================================================================
+K3  Schur: aequivariante lineare Abbildungen Kopien-Dublett -> spurfreies Herm(3) (reell 8-dimensional), Zuordnungen Z00-Z11 (k475)
+======================================================================================================================
+  Ortsgruppe: 12 Elemente; zulaessige Zuordnungen: 12 (k475: 12 / 12)
+  ON-Basis des spurfreien Herm(3): zirkulant 2 + G_anti 2 + G_sym 4; Orthonormalitaet 4.4e-16
+  Unterraeume invariant unter der Ortsgruppe (Rest der Darstellungsmatrix ausserhalb der Unterraeume: Assertion in vrep) -> Hom = Summe der Hom je Unterraum.
+
+  Dimensionen (numerisch, SVD, Schwelle 1e-10) je Zuordnung: Hom(Dublett -> Zielraum); Spalte 'Ströme k475' = Ziel span{j01,j12,j02} (k475: je 1)
+   Z00: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 1
+   Z01: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 2
+   Z02: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 1
+   Z03: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 2
+   Z04: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 1
+   Z05: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 2
+   Z06: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 1
+   Z07: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 2
+   Z08: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 1
+   Z09: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 2
+   Z10: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 1
+   Z11: Hom(D -> zirkulant) = 0, Hom(D -> G_anti) = 1, Hom(D -> G_sym) = 2; gesamt Herm0(3) = 3; Ströme-Ziel (k475) = 1; Invarianten (Singlett -> Herm0(3)) = 2
+  Ergebnis: Dimension des Raums aller aequivarianten Abbildungen Dublett -> spurfreies Herm(3) = {3} fuer alle 12 Zuordnungen (G_anti: {1}, G_sym: {2}, zirkulant: {0}).
+
+  Exakte Kontrolle (sympy, rationale/Gauss-rationale Basis, Nullraum exakt):
+   exakt je Zuordnung (zirkulant, G_anti, G_sym): [(0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2), (0, 1, 2)]
+   exakt = numerisch fuer alle 12: True
+
+  Reproduktion k475 (Z01, Ziel Kantenstroeme, ||L u|| = 2): Lage a = -31.133807 Grad (k475: -31.134; -30 - x/2 = -31.133807), kappa = 0.096938 (k475: 0.096938), Umlauf-Anteil 1.4e-17
+  Hom(D -> G_anti) (Dimension 1, Ziel E1,E2): Lage -31.133807 Grad, kappa 0.096938; ||L^T L - 4|| = 2.6e-15; Differenz zu (L aus Kantenstroemen) 8.4e-17
+  P0 (k525, lam = 2/3) minus (2/3) L_anti(Delta o): 2.01e-16  (kappa = 0.06462531 gegen 2/3*0.096938 = 0.06462531)
+     Hom(D->G_sym)-Element: ||L^T L - c 1|| = 2.4e-17  (c = 0.5000)
+     Hom(D->G_sym)-Element: ||L^T L - c 1|| = 3.3e-16  (c = 0.5000)
+  orthonormale Basis L_1, L_2 (||L u|| = 2): Gram = [[4.000, -7.9e-17], [., 4.000]]; ||L_j Delta o|| = [0.096938, 0.096938] (L_anti: 0.096938)
+  Zerlegung der Bilder L_j(Delta o) in der Sym-Basis (Q): [[-0.00951, -0.00019, 0.00191, -0.09645], [0.09645, 0.00191, 0.00019, -0.00951]]
+  Kreuzterme <L_anti(Do), L_j(Do)>_HS = 0 (verschiedene Unterraeume): [np.float64(1.1858461261560205e-20), np.float64(1.7618285302889447e-19)]
+  Zum Vergleich: Richtung von X_sym (H499) in G_sym: Anteil in span{L_1(Do), L_2(Do)} = 0.0000 (die zwei Bilder liegen nicht notwendig orthogonal)
+
+  P' = (2/3)[L_anti(Do) + eps L_eta(Do)], L_eta = cos(eta) L_1 + sin(eta) L_2 (||L_eta u|| = 2); Massenfit an GEMESSENE Massen (wie full_model/solve_charged: (rho, delta_e) frei, Start (1, START_D), Fortsetzung in eps).
+  Fenster: s12, s13, s23 je <= 2 sigma von der Messung (sigma {'s12': 0.0064, 's13': 0.00056, 's23': 0.017}; Messung {'s12': 0.3036, 's13': 0.02248, 's23': 0.47}), delta_CP <= 5 Grad von 101,5.
+  Tabelle der Mischung (eta = 0 und 90 Grad = L_1 bzw. L_2):
+   eta =   0.0:   eps | s12 s13 s23 dCP | rho delta_e/Grad | Auslastung Fenster (<=1 drin)
+         -1.00: 0.279960 0.032611 0.493432  104.8543 | 0.998604  132.4736 |  9.046  raus
+         -0.50: 0.292076 0.026867 0.494143  103.3542 | 0.999126  132.5664 |  3.917  raus
+         -0.25: 0.298079 0.024250 0.494359  102.4799 | 0.999257  132.6046 |  1.580  raus
+         -0.10: 0.301663 0.022759 0.494447  101.9104 | 0.999293  132.6251 |  0.719  drin
+         -0.05: 0.302855 0.022274 0.494469  101.7126 | 0.999299  132.6315 |  0.720  drin
+         -0.02: 0.303570 0.021987 0.494480  101.5919 | 0.999300  132.6353 |  0.720  drin
+         +0.00: 0.304046 0.021797 0.494488  101.5106 | 0.999300  132.6377 |  0.720  drin
+         +0.02: 0.304521 0.021607 0.494494  101.4287 | 0.999300  132.6402 |  0.779  drin
+         +0.05: 0.305235 0.021325 0.494503  101.3044 | 0.999299  132.6437 |  1.031  raus
+         +0.10: 0.306422 0.020860 0.494515  101.0938 | 0.999293  132.6496 |  1.446  raus
+         +0.25: 0.309977 0.019503 0.494531  100.4348 | 0.999257  132.6659 |  2.658  raus
+         +0.50: 0.315874 0.017366 0.494492   99.2380 | 0.999126  132.6893 |  4.566  raus
+         +1.00: 0.327568 0.013543 0.494180   96.4071 | 0.998604  132.7227 |  7.979  raus
+   eta =  90.0:   eps | s12 s13 s23 dCP | rho delta_e/Grad | Auslastung Fenster (<=1 drin)
+         -1.00: 0.284086 0.030745 0.487052  101.1450 | 0.998604  132.5067 |  7.380  raus
+         -0.50: 0.293912 0.026114 0.490848  101.4546 | 0.999126  132.5770 |  3.245  raus
+         -0.25: 0.298940 0.023915 0.492688  101.5180 | 0.999257  132.6086 |  1.281  raus
+         -0.10: 0.301994 0.022634 0.493773  101.5227 | 0.999293  132.6264 |  0.699  drin
+         -0.05: 0.303018 0.022214 0.494131  101.5182 | 0.999299  132.6321 |  0.710  drin
+         -0.02: 0.303634 0.021963 0.494345  101.5140 | 0.999300  132.6355 |  0.716  drin
+         +0.00: 0.304046 0.021797 0.494488  101.5106 | 0.999300  132.6377 |  0.720  drin
+         +0.02: 0.304457 0.021631 0.494630  101.5067 | 0.999300  132.6399 |  0.758  drin
+         +0.05: 0.305076 0.021383 0.494843  101.4999 | 0.999299  132.6432 |  0.979  drin
+         +0.10: 0.306110 0.020973 0.495196  101.4858 | 0.999293  132.6487 |  1.346  raus
+         +0.25: 0.309229 0.019762 0.496246  101.4229 | 0.999257  132.6643 |  2.427  raus
+         +0.50: 0.314492 0.017814 0.497962  101.2429 | 0.999126  132.6883 |  4.166  raus
+         +1.00: 0.325259 0.014189 0.501264  100.5437 | 0.998604  132.7278 |  7.402  raus
+
+  Groesstes zusammenhaengendes Fenster in eps um 0 (je eta):
+   eta/Grad |   eps_min                (Grund) |   eps_max                (Grund)
+        0.0 |  -0.18536     begrenzt durch s13 |  +0.04630     begrenzt durch s13
+       15.0 |  -0.15567     begrenzt durch s13 |  +0.03881     begrenzt durch s13
+       30.0 |  -0.14255     begrenzt durch s13 |  +0.03549     begrenzt durch s13
+       45.0 |  -0.14029     begrenzt durch s13 |  +0.03488     begrenzt durch s13
+       60.0 |  -0.14803     begrenzt durch s13 |  +0.03676     begrenzt durch s13
+       75.0 |  -0.16886     begrenzt durch s13 |  +0.04186     begrenzt durch s13
+       90.0 |  -0.21345     begrenzt durch s13 |  +0.05279     begrenzt durch s13
+      105.0 |  -0.31966     begrenzt durch s13 |  +0.07869     begrenzt durch s13
+      120.0 |  -0.73692     begrenzt durch s13 |  +0.17833     begrenzt durch s13
+      135.0 |  -0.53051     begrenzt durch s13 |  +1.81430     begrenzt durch dCP
+      150.0 |  -0.10829     begrenzt durch s13 |  +0.42957     begrenzt durch s13
+      165.0 |  -0.06266     begrenzt durch s13 |  +0.25013     begrenzt durch s13
+   kleinstes Randintervall ueber alle eta: |eps| <= 0.03488 (alle Richtungen im Fenster); groesstes: 1.81430
+
+  Mischung an den Intervallraendern (eta = 0 und 90):
+   eta=  0 eps=-0.18536: s12=0.299625 s13=0.023600 s23=0.494401 dcp=102.2388  (rho 0.999276, delta_e 132.6137); |P'|/|P| = 1.01703
+   eta=  0 eps=+0.04630: s12=0.305147 s13=0.021360 s23=0.494502 dcp=101.3198  (rho 0.999299, delta_e 132.6433); |P'|/|P| = 1.00107
+   eta= 90 eps=-0.21345: s12=0.299682 s13=0.023600 s23=0.492954 dcp=101.5216  (rho 0.999269, delta_e 132.6130); |P'|/|P| = 1.02253
+   eta= 90 eps=+0.05279: s12=0.305134 s13=0.021360 s23=0.494862 dcp=101.4992  (rho 0.999298, delta_e 132.6436); |P'|/|P| = 1.00139
+
+  K der Eigenwerte von C(1, delta0) + P' bei rho = 1, und Seed-Fit (rho, delta) mit Spektrum(M) = Spektrum(C0) (2 Gleichungen: Spur M^2 = 6, det M = det C0):
+     eta       eps | ||P'||^2/kappa^2     K(rho=1)      K-2/3       |P'|^2/9 | Seed-Fit:        rho  delta_e/Grad Rest   rho^2-(1-|P'|^2/3)  Mischung (Seed-Fit)  Fenster
+       0  +0.00000 |         1.000000   0.66713071 +4.640e-04     +4.640e-04 |  0.9993037    132.637564 1.8e-15 -1.1e-16  s12=0.304045 s13=0.021797 s23=0.494488 dcp=101.5107  drin  Eigenwerte(rho=1) [0.03798, 0.58214, 2.37988]
+       0  -0.18536 |         1.034359   0.66714666 +4.800e-04     +4.800e-04 |  0.9992798    132.613517 2.3e-16 +0.0e+00  s12=0.299625 s13=0.023600 s23=0.494401 dcp=102.2389  raus  Eigenwerte(rho=1) [0.03753, 0.58268, 2.37979]
+       0  +0.04630 |         1.002144   0.66713171 +4.650e-04     +4.650e-04 |  0.9993022    132.643145 2.1e-16 +1.1e-16  s12=0.305147 s13=0.021360 s23=0.494502 dcp=101.3199  drin  Eigenwerte(rho=1) [0.03808, 0.58201, 2.37992]
+       0  -1.00000 |         2.000000   0.66759476 +9.281e-04     +9.281e-04 |  0.9986069    132.473490 1.1e-16 +0.0e+00  s12=0.279959 s13=0.032611 s23=0.493431 dcp=104.8544  raus  Eigenwerte(rho=1) [0.03444, 0.58559, 2.37997]
+       0  +1.00000 |         2.000000   0.66759476 +9.281e-04     +9.281e-04 |  0.9986069    132.722562 8.9e-16 +0.0e+00  s12=0.327567 s13=0.013543 s23=0.494180 dcp=96.4071  raus  Eigenwerte(rho=1) [0.03884, 0.57986, 2.3813]
+       0  +3.00000 |        10.000000   0.67130715 +4.640e-03     +4.640e-03 |  0.9930149    132.698445 1.8e-15 +3.3e-16  s12=0.373065 s13=0.003807 s23=0.490113 dcp=73.4068  raus  Eigenwerte(rho=1) [0.03309, 0.57808, 2.38883]
+      90  +0.00000 |         1.000000   0.66713071 +4.640e-04     +4.640e-04 |  0.9993037    132.637564 1.8e-15 -1.1e-16  s12=0.304045 s13=0.021797 s23=0.494488 dcp=101.5107  drin  Eigenwerte(rho=1) [0.03798, 0.58214, 2.37988]
+      90  -0.21345 |         1.045560   0.66715186 +4.852e-04     +4.852e-04 |  0.9992720    132.612841 1.1e-16 +1.1e-16  s12=0.299682 s13=0.023600 s23=0.492954 dcp=101.5216  raus  Eigenwerte(rho=1) [0.03751, 0.5827, 2.3798]
+      90  +0.05279 |         1.002787   0.66713201 +4.653e-04     +4.653e-04 |  0.9993017    132.643394 1.0e-16 +2.2e-16  s12=0.305133 s13=0.021360 s23=0.494862 dcp=101.4992  drin  Eigenwerte(rho=1) [0.03808, 0.582, 2.37992]
+      90  -1.00000 |         2.000000   0.66759476 +9.281e-04     +9.281e-04 |  0.9986069    132.506532 6.9e-18 +0.0e+00  s12=0.284086 s13=0.030745 s23=0.487052 dcp=101.1451  raus  Eigenwerte(rho=1) [0.03502, 0.58484, 2.38015]
+      90  +1.00000 |         2.000000   0.66759476 +9.281e-04     +9.281e-04 |  0.9986069    132.727667 8.9e-16 +0.0e+00  s12=0.325258 s13=0.014189 s23=0.501264 dcp=100.5437  raus  Eigenwerte(rho=1) [0.03893, 0.57974, 2.38133]
+      90  +3.00000 |        10.000000   0.67130715 +4.640e-03     +4.640e-03 |  0.9930149    132.756745 1.1e-16 +1.1e-16  s12=0.371763 s13=0.003785 s23=0.512522 dcp=87.5127  raus  Eigenwerte(rho=1) [0.03413, 0.57674, 2.38914]
+
+  (Spalte 'K-2/3' = K(rho=1) - 2/3; '|P'|^2/9' = erwarteter Wert: Spur(CP')=0 wegen P' in G, K = 2/3 + ||P'||^2/9.)
+
+Fertig.
