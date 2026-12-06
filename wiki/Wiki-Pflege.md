@@ -372,6 +372,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **06.12.2026, H490 (Ruhend und getragen als Gewicht-2-Paar, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**06.12.2026, H510 (Kern K_c als festes Feld gibt reine Strom-Kopplung, im Bestand kein eigenes Feld, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **06.12.2026, H509 (Strom-Strom-Wirkung gibt „Symbol = Strom“ nur als ersten Teil, zweiter Teil bringt T und C, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **06.12.2026, H508 (Strom der Feldgleichung zeigt in Stromrichtung, Winkel nur mit Regel „Symbol = Strom“, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
