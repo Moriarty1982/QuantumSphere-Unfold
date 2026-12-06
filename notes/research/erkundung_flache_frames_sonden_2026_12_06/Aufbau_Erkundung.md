@@ -184,3 +184,12 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Zweimal umlaufen: +1 in jedem Fall, in V und in vollen 16 Dimensionen (Spinor-Raum 256, Stichprobe). Der doppelte Umlauf löscht jedes Vorzeichen.
     - Einordnung: im Spinor-Bild tauschen Kern-Kreis und übrige Kreise die Rollen. Der Kern-Kreis trägt das echte 360°-Vorzeichen, die übrigen trennen nur nach
       Händigkeit. Lesart (ungeprüft): positive Zeit auf allen Kreisen für eine Händigkeit, Anschluss an G linkshändig (H267) offen. Register, Seed-Liste unverändert.
+31. Marc 20:03 (Karte „Händigkeit mit G verbinden“): volle 16 Dimensionen, Spinor-Raum 256, Chiralität ω = Produkt aller 16 γ (`k_kummer_hand_out.txt`):
+    - Linke Kanten (Vierteldrehungen L_a): alle 224 Umläufe, Kern-Kreis und übrige, heben sich zum selben Element −ω. Positive Zeit also auf allen vier Kreisen
+      zugleich für die Spinor-Hälfte ω = −1, negative für ω = +1. Rechte Kanten: alle +ω (die andere Hälfte). Gemischte Kanten (Tafel aus Punkt 28): keine Hälfte.
+    - G = −L(e₈)(½ + J) = −½L(e₈) − R(e₈) (H288): Eigenwerte i·(±½ ×7, ±3/2 ×1), also exp(2πG) = −1 im Vektorbild. Die Hebung exp(2πĜ) ist −ω,
+      exakt dasselbe Element wie jeder Umlauf mit linken Kanten (224 von 224). Auf ω = −1 hat iĜ ganzzahlige Eigenwerte (volle G-Drehung = +1), auf ω = +1 halbzahlige.
+    - Beide sind Hebungen von −1, also von vornherein ±ω; die Aussage ist das gleiche Vorzeichen: ein Umlauf mit linken Kanten ist im Spin-Bild dieselbe
+      Drehung wie eine volle Umdrehung des Flusses von G. Die Hälfte, auf der beide +1 sind, ist dieselbe (unabhängig von der γ-Konvention).
+    - Einordnung: mit linken Kanten gibt es eine gemeinsame positive Zeit auf allen Kreisen, für genau die Händigkeit, die G auszeichnet. Gesetzt bleibt, dass die
+      Kanten links wirken (die Vorzeichentafel aus Punkt 28 ist die gemischte Lesart und hat keine solche Hälfte). Register, Seed-Liste unverändert.
