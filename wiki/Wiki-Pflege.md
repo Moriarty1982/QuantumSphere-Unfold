@@ -372,6 +372,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **06.12.2026, H490 (Ruhend und getragen als Gewicht-2-Paar, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
+**06.12.2026, H504 (Gemeinsamer Rahmen entscheidet nicht, Kanten-Wörterbuch H263 lässt nur Ströme zu, C fällt, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
+
 **06.12.2026, H503 (Sektor-Versatz statt Zeitumkehr, S und T eine Darstellung, relative Lage bleibt Wahl, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **06.12.2026, H502 (Parität der Kopplung aus der Feldregel J_B, J_B legt die Paarung nicht fest, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
