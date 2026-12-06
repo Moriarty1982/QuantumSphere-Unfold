@@ -1,0 +1,29 @@
+Ausgabe der Gegenprobe k726b_gegenprobe.wl (Wolfram-Dienst mcp__Wolfram__WolframLanguageEvaluator), von Hand aus der Dienstausgabe uebertragen (Exponentenformat 10^-n statt der zweizeiligen Textdarstellung).
+Es gab zwei Laeufe: Lauf 1 = die ganze Datei; Lauf 2 = nur der C1/C2-Block, weil in Lauf 1 die Do-Iteratorsyntax {{lab, mm}, {...}} fehlerhaft war und der Block KEINE Ausgabe lieferte (Panne, siehe Ergebnis). Das abgelegte .wl enthaelt die korrigierte Scan-Fassung (mit Kommentar zur fehlerhaften Lauf-1-Fassung); die Zeilen unten stammen fuer C1/C2 aus Lauf 2, alles andere aus Lauf 1.
+Warnungen: Symbol::undefined2 (nur die in Module ohne Lokalisierung benutzten Namen M, L), $MaxPrecision::prec in Lauf 1 (Cos/Sin von Pi/6-Termen bei WorkingPrecision 45, Ergebnisse trotzdem auf die gedruckten Stellen stabil), FindRoot::precw in Lauf 2 (Argumentfunktion mit 39,7 Stellen, Ergebnis delta* - 2/9 auf die gedruckten 5 Stellen unberuehrt).
+
+=== k726b Gegenprobe (Wolfram) ===
+--- K0 ---
+delta* = 0.2222220470731 +- 4.0*10^-10; delta* - 2/9 = -1.751*10^-7 (-442.0 sigma)
+m_mu/m_e(1, 2/9) = 206.770315973; Abstand 442.02 sigma; relativ 9.834*10^-6
+Delta_soll = 9.83358*10^-6
+m_tau(1, 2/9; Skala m_mu) = 1776.967497; (m_tau - 1776.93)/0.09 = 0.4166
+freier Fit (ohne P), m_tau = 1776.93: rho - 1 = -3.30488*10^-6, delta - 2/9 = 2.53968*10^-6
+  m_tau -0.09: {-0.0000109266, 8.80063*10^-6} ; m_tau +0.09: {4.31635*10^-6, -3.72076*10^-6}
+--- C1 / C2 (Lauf 2) ---
+C1 (alpha_MS, m = M(1 - alpha/pi)): m(m) = {0.509811991693, 105.410907919, 1772.73117337}
+   rel. Aenderung m_mu/m_e = -0.0000193738; Verh. zu Delta_soll = -1.9702; m_tau/m_mu: -0.0000208674; delta* - 2/9 = -5.2020*10^-7
+C2 (alpha_MS, zwei Schleifen, n = 1,2,3): m(m) = {0.509814287720, 105.412287139, 1772.77012750}
+   rel. Aenderung m_mu/m_e = -0.0000107935; Verh. zu Delta_soll = -1.0976; m_tau/m_mu: -0.0000119779; delta* - 2/9 = -3.6737*10^-7
+--- C3: RG-Lauf der Massen (NIntegrate des laufenden alpha), Start Polmassen ---
+mu = m_e, m_mu, m_tau, M_Z (alle vier gleich): rel. Aenderung m_mu/m_e = 0.0188287; m_tau/m_mu: 0.0100096; 3-Massen-Fit rho-1 = 0.00173776 (K - 2/3 = 0.0011595), delta - 2/9 = -0.00109582
+--- C4 (a), (d): explizite Matrix C(rho, delta) + P(s = +-1) ---
+P(s=+1) = {{0, -0.0373041342198 I, 0.0192914498441 I}, {0.0373041342198 I, 0, 0.0180126843758 I}, {-0.0192914498441 I, -0.0180126843758 I, 0}}
+s = 1, (a) rho = 1, delta = 2/9 + 0*120 Grad: |Eigenwerte| = {0.0399032507418, 0.579632421131, 2.38046432813}; m_mu/m_e = 211.0030749; m_tau = 1782.05846
+s = 1, (a) rho = 1, delta = 2/9 + 1*120 Grad: |Eigenwerte| = {0.0379784182717, 0.582137010803, 2.37988457093}; m_mu/m_e = 234.9506639; m_tau = 1765.89669
+s = 1, (a) rho = 1, delta = 2/9 + 2*120 Grad: |Eigenwerte| = {0.0384211785870, 0.581560383749, 2.38001843766}; m_mu/m_e = 229.1122251; m_tau = 1769.59932
+s = -1, (a) ... (dieselben drei Zeilen, identische Zahlen)
+(d) Fit mit P, Klasse 2/9 + 0*120 Grad: rho - 1 = -0.00069962137, delta = 12.74475589 Grad, delta - (2/9+off*2Pi/3) = 0.000215730 rad; Rest 0.*10^-15
+(d) Fit mit P, Klasse 2/9 + 1*120 Grad: rho - 1 = -0.00069962137, delta = 132.6377201 Grad, delta - (2/9+off*2Pi/3) = -0.00165240 rad; Rest 0.*10^-12
+(d) Fit mit P, Klasse 2/9 + 2*120 Grad: rho - 1 = -0.00069962137, delta = 252.6623565 Grad, delta - (2/9+off*2Pi/3) = -0.00122241 rad; Rest 0.*10^-13
+--- Ende k726b ---
