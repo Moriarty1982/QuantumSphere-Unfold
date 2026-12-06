@@ -1,0 +1,290 @@
+======================================================================================================================
+H503 (k734)  Sektor-Versatz D_chi statt Zeitumkehr?  K0-K4 (Rechenteil, ohne Urteil)
+======================================================================================================================
+
+======================================================================================================================
+K0  Kontrolle: S, T, C aus H501 (a, b, c in der Eigenbasis m = 0, +, -); Registerwerte der Mischung fuer S
+======================================================================================================================
+  S: (a, b, c) = (2.000000+0.000000j, 2.000000+0.000000j, 0.000000-0.000000j), Rest ausserhalb 2.0e-16;  exakt (2, 2, 0): max Abweichung 6.51e-17
+  T: (a, b, c) = (2.000000-0.000000j, -2.000000-0.000000j, -0.000000+0.000000j), Rest ausserhalb 2.5e-16;  exakt (2, -2, 0): max Abweichung 6.09e-17
+  C: (a, b, c) = (0.000000+0.000000j, 0.000000-0.000000j, 0.000000+2.828427j), Rest ausserhalb 1.9e-16;  exakt (0, 0, 2.8284271247461903j): max Abweichung 4.44e-16
+  U = n.L (Original-Basis) hat Eigenwerte [-1. -0.  1.]; WE^+ U WE - diag(0,1,-1): 5.4e-17
+  Eigenvektor m=0 in der Original-Basis: WE[:,0] = [ 0.57735 -0.57735  0.57735] (= (1,-1,1)/sqrt3, weil T in der Original-Basis ein vorzeichenbehafteter Zyklus ist; D T D ist der reine Zyklus)
+  Registerwerte (full_model, k525): s12 0.304046 s13 0.021797 s23 0.494488 dCP 101.5106
+  S-Modell mit Massenfit aus diesem Skript:             s12 0.304046 s13 0.021797 s23 0.494488 dCP 101.5106 | rho 0.999300379 de 132.637720 | Rest zu full_model: 2.42e-13
+  Registerwerte der Notiz (gedruckt): 0.304046, 0.021797, 0.494488, 101.511  ->  Abweichung (gedruckte Stellen): 3.6e-06
+  P0 = (2/3) L_S(Delta o) gegen km-Formel P1: 2.20e-16
+  Isotropie ||L_Z(e_k)|| = 2: S: [2.0, 2.0], T: [2.0, 2.0], C: [2.0, 2.0]
+
+======================================================================================================================
+K1  Verschiebung S <-> T: D_chi = exp(i chi (1 - U^2)) (U = n.L, Eigenwerte 0, +-1)
+======================================================================================================================
+  --- numerische Eigenschaften von D_chi (Original-Basis) ---
+  chi =   17.19 Grad: ||D - expm(i chi (1-U^2))|| = 3.1e-16; unitaer ||D^+ D - 1|| = 5.5e-16; max ||[D, X]|| fuer X in (T, T^2, C(rho,delta), U) = 2.9e-16
+  chi =   90.00 Grad: ||D - expm(i chi (1-U^2))|| = 8.0e-16; unitaer ||D^+ D - 1|| = 6.9e-16; max ||[D, X]|| fuer X in (T, T^2, C(rho,delta), U) = 2.4e-16
+  chi =  114.59 Grad: ||D - expm(i chi (1-U^2))|| = 9.5e-16; unitaer ||D^+ D - 1|| = 7.8e-16; max ||[D, X]|| fuer X in (T, T^2, C(rho,delta), U) = 2.8e-16
+  chi =  180.00 Grad: ||D - expm(i chi (1-U^2))|| = 1.3e-15; unitaer ||D^+ D - 1|| = 6.9e-16; max ||[D, X]|| fuer X in (T, T^2, C(rho,delta), U) = 2.8e-16
+  D_chi = 1 + (e^{i chi} - 1)|0><0| (rein auf m = 0): |<0|0>|-Zeile ||D - (1 + (e^{i chi}-1) w0 w0^T)|| (chi = 0.3): 3.1e-16
+  --- Kontrolle: exakte Matrizen = numerische LBAS in der Eigenbasis ---
+    S: max Abweichung exakt/numerisch 2.2e-16
+    T: max Abweichung exakt/numerisch 2.2e-16
+    C: max Abweichung exakt/numerisch 2.2e-16
+
+  --- (1) exakt: D_chi L_S(u) D_chi^+ = L_Z(J u) fuer alle u?  Unbekannte (chi, J), Gleichungen: Real/Imaginaer aller Matrixeintraege fuer u = e1, e2 und x^2 + y^2 = 1 ---
+  Ziel L_T: 2 reelle Loesung(en) (chi, J):
+      cos chi = 0, sin chi = 1 -> chi = pi/2 = 90.0 Grad; J = [[0, -1], [1, 0]]
+      cos chi = 0, sin chi = -1 -> chi = -pi/2 = -90.0 Grad; J = [[0, 1], [-1, 0]]
+  Ziel L_S: 2 reelle Loesung(en) (chi, J):
+      cos chi = -1, sin chi = 0 -> chi = pi = 180.0 Grad; J = [[-1, 0], [0, -1]]
+      cos chi = 1, sin chi = 0 -> chi = 0 = 0.0 Grad; J = [[1, 0], [0, 1]]
+  Ziel L_C: 0 reelle Loesung(en) (chi, J):
+      keine
+  Lesart: Ziel T: chi = +90 Grad mit J = Drehung um +90 Grad bzw. chi = -90 Grad (270) mit J = Drehung um -90 Grad (in den ON-Koordinaten u); Ziel S: chi = 0 (J = 1) und chi = 180 (J = -1); Ziel C: keine.
+  Allgemein (Rechnung mit komplexer Koordinate u = u1 + i u2, L(u) = (ubar A + u A^+)/2, A = a|+><0| + b|0><-| + c|-><+|): D A D^+ = (a e^{-i chi}, b e^{+i chi}, c); L_T(Ju) mit J u = p u + q ubar verlangt q = 0 und (a, b)_S e^{-+i chi} = pbar (a, b)_T, also e^{-i chi} = pbar, e^{i chi} = -pbar -> e^{2 i chi} = -1.
+  Zerlegung D L_S(e_j) D^+ - [cos chi L_S(e_j) + sin chi L_T(R e_j)] mit R = R(+90): Rest = [[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]]
+  Zerlegung D L_S(e_j) D^+ - [cos chi L_S(e_j) + sin chi L_T(R e_j)] mit R = R(-90): Rest = [[0, 2*I*sin(chi), 2*I*sin(chi), -2*I*sin(chi), 0, 0, -2*I*sin(chi), 0, 0], [0, -2*sin(chi), 2*sin(chi), -2*sin(chi), 0, 0, 2*sin(chi), 0, 0]]
+  -> D_chi L_S(u) D_chi^+ = cos(chi) L_S(u) + sin(chi) L_T(R u) fuer alle chi (R = Drehung um +90 Grad, mit der Konvention L(e1) + i L(e2) = A); kein C-Anteil.
+     Also liegt das Bild fuer JEDES chi in span{S o J1, T o J2, C o J3} (J1 = cos chi 1, J2 = sin chi R, J3 = 0; Zerlegung eindeutig, da S, T, C als Abbildungen paarweise orthogonal (Gram aus K0 von k732)).
+     Im aequivarianten Raum der Zuordnung Z01 (alpha S + beta T + gamma C ohne J): numerischer Rest als Funktion von chi (Frobenius-Abstand des Bildes zum Teilraum span{S,T,C}, Summe ueber u = e1, e2):
+      chi =   0: Rest 0.000000   (erwartet 2 sqrt2 |sin chi| = 0.000000); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi =  30: Rest 1.414214   (erwartet 2 sqrt2 |sin chi| = 1.414214); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi =  60: Rest 2.449490   (erwartet 2 sqrt2 |sin chi| = 2.449490); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi =  90: Rest 2.828427   (erwartet 2 sqrt2 |sin chi| = 2.828427); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 120: Rest 2.449490   (erwartet 2 sqrt2 |sin chi| = 2.449490); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 150: Rest 1.414214   (erwartet 2 sqrt2 |sin chi| = 1.414214); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 180: Rest 0.000000   (erwartet 2 sqrt2 |sin chi| = 0.000000); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 210: Rest 1.414214   (erwartet 2 sqrt2 |sin chi| = 1.414214); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 240: Rest 2.449490   (erwartet 2 sqrt2 |sin chi| = 2.449490); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 270: Rest 2.828427   (erwartet 2 sqrt2 |sin chi| = 2.828427); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 300: Rest 2.449490   (erwartet 2 sqrt2 |sin chi| = 2.449490); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+      chi = 330: Rest 1.414214   (erwartet 2 sqrt2 |sin chi| = 1.414214); bei chi = 180: Bild = -L_S (Rest 4.8e-16)
+  Aequivariante Menge (ohne J): chi in {0, 180 Grad} (chi = 180: P -> -P, eine Ortsspiegelung, vgl. H502).
+
+  --- (2) allgemeines diagonales D = diag(e^{i a0}, e^{i a+}, e^{i a-}) (voller unitaerer Kommutant von C0 in der Umlauf-Eigenbasis; globale Phase unerheblich, a0 = 0) ---
+  D A D^+ = (a e^{i a+}, b e^{-i a-}, c e^{i(a- - a+)}) fuer A = (a, b, c); L(u) = (ubar A + u A^+)/2.
+  Ziel T: (2 e^{i a+}, 2 e^{-i a-}, 0) = pbar (2, -2, 0) -> e^{i a+} = pbar, e^{-i a-} = -pbar -> e^{i(a+ + a-)} = -1; J = Drehung um -a+ (u -> e^{-i a+} u).
+  Ziel S (Stabilisator mit J): e^{i a+} = e^{-i a-} -> e^{i(a+ + a-)} = +1; J = Drehung um -a+; mit J = 1 (strikt): a+ = a0 und a- = a0, also D = 1 (mod globaler Phase), sonst a+ = a- = pi: D = diag(1, -1, -1), J = -1.
+  Ziel C: A' hat (a', b') != 0, aber C hat nur c: nie erreichbar (Klasse-1-Positionen sind getrennt).
+  Gitter (a+, a-) in 5 Grad-Schritten, Ziel L_T: 72 Loesungen (Rest < 1e-9); vorhergesagte Linie a+ + a- = 180 (mod 360): 72 Gitterpunkte; alle Loesungen auf der Linie: True; Beispiel a+ = 0, a- = 180, J = [[1.0, 0.0], [-0.0, 1.0]]
+  Gitter (a+, a-) in 5 Grad-Schritten, Ziel L_S: 72 Loesungen (Rest < 1e-9); vorhergesagte Linie a+ + a- = 0 (mod 360): 72 Gitterpunkte; alle Loesungen auf der Linie: True; Beispiel a+ = 0, a- = 0, J = [[1.0, 0.0], [0.0, 1.0]]
+  Gitter (a+, a-) in 5 Grad-Schritten, Ziel L_C: 0 Loesungen (Rest < 1e-9); vorhergesagte Linie a+ + a- = 0 (mod 360): 0 Gitterpunkte; alle Loesungen auf der Linie: True
+  Sonderfall D_chi: a+ = a- = 0, a0 = chi -> (a0 = 0, Normierung) a+ = a- = -chi: Summe -2 chi = 180 -> chi = +-90: D_chi liegt auf der Linie bei chi = 90 und 270 (Kontrolle zu (1)).
+
+  --- (3) Darstellungen: Casimir der von {L_Z(e1), L_Z(e2), U} erzeugten Lie-Algebra (exakt, sympy) ---
+  S: i[L1,L2] = f U mit f = -2 (Rest 0); i[U,L1] = s1 L2 mit s1 = -1 (Rest 0); i[U,L2] = 1 L1 (Rest 0); Normierung Jx = L1/sqrt(k2), k2 = f s1 = 2
+     su(2)-Relationen [Jx,Jy] = i Jz usw.: Reste [0, 0, 0]; Dimension der erzeugten reellen Lie-Algebra: 3
+     Casimir Jx^2 + Jy^2 + Jz^2 = [[2, 0, 0], [0, 2, 0], [0, 0, 2]]; Eigenwerte (mit Vielfachheit): {2: 3}; Eigenwerte von Jz = -f U / k2: [-1, 0, 1]
+     L_Z(e1) hat Eigenwerte [-sqrt(2), 0, sqrt(2)]
+  T: i[L1,L2] = f U mit f = -2 (Rest 0); i[U,L1] = s1 L2 mit s1 = -1 (Rest 0); i[U,L2] = 1 L1 (Rest 0); Normierung Jx = L1/sqrt(k2), k2 = f s1 = 2
+     su(2)-Relationen [Jx,Jy] = i Jz usw.: Reste [0, 0, 0]; Dimension der erzeugten reellen Lie-Algebra: 3
+     Casimir Jx^2 + Jy^2 + Jz^2 = [[2, 0, 0], [0, 2, 0], [0, 0, 2]]; Eigenwerte (mit Vielfachheit): {2: 3}; Eigenwerte von Jz = -f U / k2: [-1, 0, 1]
+     L_Z(e1) hat Eigenwerte [-sqrt(2), 0, sqrt(2)]
+  C: i[L1,L2] = f U mit f = 4 (Rest 0); i[U,L1] = s1 L2 mit s1 = 2 (Rest 0); i[U,L2] = -2 L1 (Rest 0); Normierung Jx = L1/sqrt(k2), k2 = f s1 = 8
+     su(2)-Relationen [Jx,Jy] = i Jz usw.: Reste [0, 0, 0]; Dimension der erzeugten reellen Lie-Algebra: 3
+     Casimir Jx^2 + Jy^2 + Jz^2 = [[0, 0, 0], [0, 3/4, 0], [0, 0, 3/4]]; Eigenwerte (mit Vielfachheit): {0: 1, 3/4: 2}; Eigenwerte von Jz = -f U / k2: [-1/2, 0, 1/2]
+     L_Z(e1) hat Eigenwerte [-sqrt(2), 0, sqrt(2)]
+  Lesart: Casimir j(j+1): S, T: 2 (j = 1, irreduzibel, 3-dim Darstellung); C: 3/4 (zweifach, Spin 1/2) und 0 (einfach): Spin 1/2 plus ein unbeteiligter Zustand m = 0.
+  Spur-Invarianten fuer eine u-unabhaengige unitaere Abbildung W mit W L_S(u) W^+ = L_C(J u) (J reell 2x2, beliebig): tr L(Ju)^2 = 4|Ju|^2 verlangt J orthogonal (|det J| = 1); ||[L1,L2]||_F^2:
+      S: ||[L(e1),L(e2)]||_F^2 = 8
+      T: ||[L(e1),L(e2)]||_F^2 = 8
+      C: ||[L(e1),L(e2)]||_F^2 = 32
+     Unter W L_S W^+ = L_C(J .) wuerde ||[L_S(e1),L_S(e2)]||^2 = 8 gleich det(J)^2 * 32 = 32 sein: Widerspruch. Also fuer KEIN J (auch nicht singulaer: tr L(Ju)^2 muss |u|^2 sein) existiert ein W.
+  numerische Gegenprobe (80 Zufallsstarts, W unitaer in U(3), J reell 2x2 frei): kleinster Rest ||W L_S W^+ - L_T(J .)||_F = 6.705e-16   (Kontrolle: Ziel T, erwartet 0)
+  numerische Gegenprobe (80 Zufallsstarts, W unitaer in U(3), J reell 2x2 frei): kleinster Rest ||W L_S W^+ - L_C(J .)||_F = 2.000e+00   (Ziel C, erwartet > 0)
+
+======================================================================================================================
+K2  Neutrino-Seite: Mischung (T-Modell) = Mischung (S-Modell mit D_chi^+ U_nu); die gefuehrten Setzungen an der verschobenen Neutrino-Seite
+======================================================================================================================
+  Aufbau Neutrino-Seite (k525): N^ = Nhat(delta_nu = pi/6 - phi, sb = +1, K = 2/3) = [[1, b, c], [b, 1, -b], [c, -b, 1]] (reell symmetrisch, gleiche Diagonale, Spektrum = Brannen-Wurzeln l_k = 1 + w cos(delta_nu + 2 pi k/3)),
+  U_nu = Eigenvektoren von N^, sortiert nach |Eigenwert|. Es gibt auf der Neutrino-Seite KEINEN Zirkulanten; die Massenmatrix der geladenen Seite ist C(rho, delta_e) + P.
+  Zahlen: b = 0.187141594, c = -1.195807697; Eigenwerte [-0.195808  0.944044  2.251764]; U_nu - eig_sorted = 0.0e+00
+  Setzungen im Wortlaut (notes/research/Seed_Liste.md, Zeile S11): 'N^ reell aus den Brannen-Wurzeln gebaut' | H173: 'legt mit S3 den Zweig pi/6 - phi fest (H245)'; H413: 'zwei Rollen, Zweig (<=> sigma_Re = sigma_Im) und reelle Form (<=> CP-Bedingung G = 1, wirkt auf theta13, theta23, delta_CP)';
+     H173a (Ergebnis_H173): 'Verlangt man fuer das neutrale Feld die Ein-Feld-Form (gleiche Diagonale), ...': N = {{a, b, c}, {b, a, -b}, {c, -b, a}}; H245: 'Re-Sektor: neutrale Form N^ reell (Setzung aus H173)'; S3 (Seed_Liste): 'Baeume pi/6 und pi/12 mit gemeinsamem Versatz'.
+
+  --- (a) Identitaet der Mischung: V(P_chi, U_nu) = V(P_S, D_chi^+ U_nu) mit P_chi = D_chi P_S D_chi^+ (Massenfit frei in rho, delta_e) ---
+    chi =   0: P_chi-Modell mit U_nu: s12 0.304045593 s13 0.021796673 s23 0.494487599 dCP 101.510637 | P_S-Modell mit D^+U_nu: s12 0.304045593 s13 0.021796673 s23 0.494487599 dCP 101.510637 | max Abw. 5.7e-14
+    chi =  30: P_chi-Modell mit U_nu: s12 0.325441508 s13 0.025057567 s23 0.493816828 dCP 94.338480 | P_S-Modell mit D^+U_nu: s12 0.325441508 s13 0.025057567 s23 0.493816828 dCP 94.338480 | max Abw. 5.0e-16
+    chi =  60: P_chi-Modell mit U_nu: s12 0.346621984 s13 0.025880513 s23 0.494618351 dCP 87.025934 | P_S-Modell mit D^+U_nu: s12 0.346621984 s13 0.025880513 s23 0.494618351 dCP 87.025934 | max Abw. 3.4e-13
+    chi =  90: P_chi-Modell mit U_nu: s12 0.361753609 s13 0.024045003 s23 0.496674828 dCP 80.182796 | P_S-Modell mit D^+U_nu: s12 0.361753609 s13 0.024045003 s23 0.496674828 dCP 80.182796 | max Abw. 4.3e-13
+    chi = 135: P_chi-Modell mit U_nu: s12 0.364882914 s13 0.017548832 s23 0.500810606 dCP 72.394460 | P_S-Modell mit D^+U_nu: s12 0.364882914 s13 0.017548832 s23 0.500810606 dCP 72.394460 | max Abw. 3.4e-13
+    chi = 180: P_chi-Modell mit U_nu: s12 0.344343749 s13 0.010121371 s23 0.503989025 dCP 71.961596 | P_S-Modell mit D^+U_nu: s12 0.344343749 s13 0.010121371 s23 0.503989025 dCP 71.961596 | max Abw. 3.7e-13
+    chi = 270: P_chi-Modell mit U_nu: s12 0.287485067 s13 0.007873040 s23 0.501815916 dCP 107.159763 | P_S-Modell mit D^+U_nu: s12 0.287485067 s13 0.007873040 s23 0.501815916 dCP 107.159763 | max Abw. 1.7e-13
+    groesste Abweichung der Identitaet: 4.3e-13
+
+    T-Modell: Kopplung L_T mit u' = J u (J = R(+90 Grad), chi = 90 Grad): P_T(J Delta u) = D_{90} P_S D_{90}^+ (Rest siehe unten), also Mischung(T mit J Delta u, U_nu) = Mischung(S, D_{90}^+ U_nu).
+    numerisch: J (chi = 90) = [[0.0, -1.0], [1.0, 0.0]] (Rest 4.1e-16); Delta u = [-0.000959  0.048459]; J Delta u = [-0.048459 -0.000959]
+    ||P_T(J Delta u) - D P_S D^+|| = 1.1e-17
+    T-Modell (u' = J Delta u), U_nu: s12 0.361753609 s13 0.024045003 s23 0.496674828 dCP 80.182796; S-Modell, D^+ U_nu: s12 0.361753609 s13 0.024045003 s23 0.496674828 dCP 80.182796; max Abw. 4.3e-13
+    Zum Vergleich: T mit u' = Delta u (k732 K4, OHNE Drehung J): s12 0.356307 s13 0.006865 s23 0.502018 dCP 76.027 (anders als oben: die 90-Grad-Drehung des Dubletts Delta u ist Teil der Verschiebung).
+    Drehwinkel des Dubletts Delta u: Richtung 91.1338 Grad; J Delta u: -178.8662 Grad
+
+  --- (b) Setzungen an M_nu' = D_chi^+ N^ D_chi (exakte Reste als Funktion von chi; sympy) ---
+  w0 = (1,-1,1)/sqrt3 (m = 0 in der Original-Basis).  N^' = D^+ N^ D:
+     -2*b*cos(chi)/3 + 2*b/3 + 2*c*cos(chi)/9 - 2*c/9 + 1 | I*b*sin(chi)/3 + b*cos(chi)/3 + 2*b/3 - I*c*sin(chi)/3 + c*cos(chi)/9 - c/9 | -2*I*b*sin(chi)/3 + 2*c*cos(chi)/9 + 7*c/9
+     -I*b*sin(chi)/3 + b*cos(chi)/3 + 2*b/3 + I*c*sin(chi)/3 + c*cos(chi)/9 - c/9 | -4*c*cos(chi)/9 + 4*c/9 + 1 | I*b*sin(chi)/3 - b*cos(chi)/3 - 2*b/3 + I*c*sin(chi)/3 + c*cos(chi)/9 - c/9
+     2*I*b*sin(chi)/3 + 2*c*cos(chi)/9 + 7*c/9 | -I*b*sin(chi)/3 - b*cos(chi)/3 - 2*b/3 - I*c*sin(chi)/3 + c*cos(chi)/9 - c/9 | 2*b*cos(chi)/3 - 2*b/3 + 2*c*cos(chi)/9 - 2*c/9 + 1
+  Imaginaerteil: Im N^'_01 = (b - c)*sin(chi)/3, Im N^'_02 = -2*b*sin(chi)/3, Im N^'_12 = (b + c)*sin(chi)/3  (= sin chi (N^ P0 - P0 N^)_ij)
+  (i) N^ reell: ||Im N^'||_F = |sin chi| * sqrt(2 (|N^ w0|^2 - (w0.N^ w0)^2)) = |sin chi| * sqrt(4*(3*b**2 + c**2)/9)
+      N^ w0 = Matrix([[-b + c + 1, -1, b + c + 1]])/sqrt3; w0 ist Eigenvektor von N^ nur wenn b = c = 0.
+      Zahl am Registerpunkt (b, c) = (0.187142, -1.195808): ||N^ P0 - P0 N^||_F = 0.825973; Rest(chi) = 0.825973 |sin chi|
+  (ii) TM1-Form: erste Spalte nu1 von U_nu = [-0.707107 -0.       -0.707107] (exakt (1,0,1)/sqrt2 fuer alle b, c: N^ (1,0,1) = (1+c)(1,0,1), Eigenwert 1+c = -0.195808, kleinster |Eigenwert|)
+      Gewichte |<m|nu1>|^2 in der Umlauf-Eigenbasis (m = 0, +, -) = [0.666667 0.166667 0.166667] (= (2/3, 1/6, 1/6), TM1-Betragsform)
+      chi =   0: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des Winkels) = 0.000000 (exakt (2 sqrt2/3)|sin(chi/2)| = 0.000000); max |Im| von D^+ nu1 (global Phase auf Re(nu1.v)>0 gedreht) = 0.000000
+      chi =  30: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des Winkels) = 0.244017 (exakt (2 sqrt2/3)|sin(chi/2)| = 0.244017); max |Im| von D^+ nu1 (global Phase auf Re(nu1.v)>0 gedreht) = 0.243049
+      chi =  60: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des Winkels) = 0.471405 (exakt (2 sqrt2/3)|sin(chi/2)| = 0.471405); max |Im| von D^+ nu1 (global Phase auf Re(nu1.v)>0 gedreht) = 0.462910
+      chi =  90: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des Winkels) = 0.666667 (exakt (2 sqrt2/3)|sin(chi/2)| = 0.666667); max |Im| von D^+ nu1 (global Phase auf Re(nu1.v)>0 gedreht) = 0.632456
+      chi = 120: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des Winkels) = 0.816497 (exakt (2 sqrt2/3)|sin(chi/2)| = 0.816497); max |Im| von D^+ nu1 (global Phase auf Re(nu1.v)>0 gedreht) = 0.707107
+      chi = 150: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des Winkels) = 0.910684 (exakt (2 sqrt2/3)|sin(chi/2)| = 0.910684); max |Im| von D^+ nu1 (global Phase auf Re(nu1.v)>0 gedreht) = 0.570563
+      chi = 180: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des Winkels) = 0.942809 (exakt (2 sqrt2/3)|sin(chi/2)| = 0.942809); max |Im| von D^+ nu1 (global Phase auf Re(nu1.v)>0 gedreht) = 0.000000
+      -> Betragsform (2/3, 1/6, 1/6): fuer jedes chi erfuellt (D diagonal in der Umlauf-Eigenbasis). Spalte fest (D^+ nu1 parallel nu1) und reell: nur chi = 0 (mod 360).
+  (iii) delta_nu = pi/6 - phi: das Spektrum von N^' = D^+ N^ D ist das von N^ (unitaere Aehnlichkeit):
+      chi =  30: max |Eigenwert(N^') - Eigenwert(N^)| = 1.8e-15; Hermitizitaet ||N^' - N^'^+|| = 3.7e-16
+      chi =  90: max |Eigenwert(N^') - Eigenwert(N^)| = 1.8e-15; Hermitizitaet ||N^' - N^'^+|| = 1.8e-16
+      chi = 180: max |Eigenwert(N^') - Eigenwert(N^)| = 2.2e-15; Hermitizitaet ||N^' - N^'^+|| = 1.8e-16
+      Brannen-Wurzeln l_k = 1 + w cos(delta_nu + 2 pi k/3): w = sqrt(6K-2) = 1.414214; Eigenwerte N^ = [-0.195808  0.944044  2.251764], Brannen [-0.195808  0.944044  2.251764]
+      Ein Zirkulant C(1, delta) = 1 + (e^{i delta} T + h.c.)/sqrt2 vertauscht mit D_chi: max ||[D, C(rho,delta)]|| (chi = 1.0, 20 Zufallswerte) = 8.2e-16; der Neutrino-Seite fehlt ein Zirkulant im Bestand von k525, delta_nu steckt im Spektrum und aendert sich nicht.
+  (iv) Ein-Feld-Form (H173a: gleiche Diagonale, N_01 = -N_12 (b, -b), N_02 = c, reell symmetrisch) fuer N^' = D^+ N^ D, Rest je Teil als Funktion von chi (numerisch am Registerpunkt):
+      chi =   0: ||Im||=0.0000  Hermitesch 0.0e+00  gleiche Diagonale (max Differenz) 0.0000  |N_01 + N_12| 0.0000  |N_02 - N_20| 0.0e+00   (Diagonale: [1. 1. 1.])
+      chi =  30: ||Im||=0.4130  Hermitesch 3.7e-16  gleiche Diagonale (max Differenz) 0.1235  |N_01 + N_12| 0.0718  |N_02 - N_20| 1.2e-01   (Diagonale: [1.05232 0.9288  1.01889])
+      chi =  60: ||Im||=0.7153  Hermitesch 2.2e-16  gleiche Diagonale (max Differenz) 0.4610  |N_01 + N_12| 0.1713  |N_02 - N_20| 2.2e-01   (Diagonale: [1.19525 0.73426 1.07049])
+      chi =  90: ||Im||=0.8260  Hermitesch 1.8e-16  gleiche Diagonale (max Differenz) 0.9220  |N_01 + N_12| 0.2936  |N_02 - N_20| 2.5e-01   (Diagonale: [1.3905  0.46853 1.14097])
+      chi = 120: ||Im||=0.7153  Hermitesch 2.7e-16  gleiche Diagonale (max Differenz) 1.3829  |N_01 + N_12| 0.4130  |N_02 - N_20| 2.2e-01   (Diagonale: [1.58574 0.20279 1.21146])
+      chi = 150: ||Im||=0.4130  Hermitesch 1.8e-16  gleiche Diagonale (max Differenz) 1.7204  |N_01 + N_12| 0.4998  |N_02 - N_20| 1.2e-01   (Diagonale: [1.72868 0.00826 1.26306])
+      chi = 180: ||Im||=0.0000  Hermitesch 1.8e-16  gleiche Diagonale (max Differenz) 1.8439  |N_01 + N_12| 0.5315  |N_02 - N_20| 1.1e-16   (Diagonale: [ 1.78099 -0.06294  1.28195])
+      chi = 210: ||Im||=0.4130  Hermitesch 2.2e-16  gleiche Diagonale (max Differenz) 1.7204  |N_01 + N_12| 0.4998  |N_02 - N_20| 1.2e-01   (Diagonale: [1.72868 0.00826 1.26306])
+      chi = 270: ||Im||=0.8260  Hermitesch 2.3e-16  gleiche Diagonale (max Differenz) 0.9220  |N_01 + N_12| 0.2936  |N_02 - N_20| 2.5e-01   (Diagonale: [1.3905  0.46853 1.14097])
+      chi = 330: ||Im||=0.4130  Hermitesch 2.0e-16  gleiche Diagonale (max Differenz) 0.1235  |N_01 + N_12| 0.0718  |N_02 - N_20| 1.2e-01   (Diagonale: [1.05232 0.9288  1.01889])
+      chi = 180: N^' = D_pi N^ D_pi mit D_pi = 1 - 2 w0 w0^T (reell, orthogonal): Matrix:
+[[ 1.780992  0.328116 -0.664338]
+ [ 0.328116 -0.06294   0.203355]
+ [-0.664338  0.203355  1.281948]]
+
+  --- (c) Menge der chi, fuer die alle Setzungen erfuellt sind ---
+  Gitter 1 Grad: (i) reell: chi in [0, 180]; (iv-a) gleiche Diagonale: chi in [0]; (iv-b) N_01 = -N_12: chi in [0]
+  alle zugleich: chi in [0]
+  Spektrum (iii) und TM1-Betragsform (ii, 1. Teil): fuer alle chi.  Spalte fest (ii, 2. Teil): chi = 0 allein.
+
+  --- (d) Kontrolle: D_chi auf BEIDE Sektoren zugleich aendert die Mischung nicht ---
+    chi =  30: max |Delta Winkel| = 5.7e-14
+    chi =  90: max |Delta Winkel| = 4.0e-13
+    chi = 180: max |Delta Winkel| = 1.1e-13
+
+  --- (e) Symmetrien: chi != 0 mit derselben Mischung wie chi = 0 (S-Modell, Neutrino-Seite D_chi^+ U_nu), Gitter 1 Grad; Abstand in Einheiten der Messfehler ---
+    kleinste Abweichungen (max ueber s12, s13, s23 in 1e-3 und dCP in Grad):
+      chi =   0: 1.11e-13
+      chi = 359: 0.6458
+      chi =   1: 0.6522
+      chi = 358: 1.285
+      chi =   2: 1.311
+      chi = 357: 1.917
+    lokale Minima der Abweichung im Gitter: chi = [223, 264]; Wert der Abweichung dort: [np.float64(15.6217), np.float64(14.4895)]
+    Minimum ausserhalb (-10, +10) Grad bei 0.5-Grad-Gitter: chi = 350.5 Grad, Abweichung 5.849 (gleiche Einheiten); also keine zweite Stelle mit derselben Mischung.
+
+======================================================================================================================
+K3  Die dritte Gerade C: Blockform, Casimir (K1), Pruefgleichung (b1), Algebra-Seite (b2)
+======================================================================================================================
+  (a) Blockform unter C: L_C(u) = (ubar A + u A^+)/2 mit A = c |-><+|: wirkt nur auf {|+>, |->}, |0> wird vernichtet (exakt: Spalte/Zeile m = 0 der Matrix A, A^+ ist 0, siehe a, b = 0 in K0).
+      ||P_C w0|| = 6.0e-18  (w0 = Eigenvektor m = 0; Original-Basis)
+      S-Modell (Massenfit): rho 0.999300, delta_e 132.6377; Gewicht |<w0|Zustand>|^2 der geladenen Massenzustaende (e, mu, tau) = [9.962152e-01 3.593528e-03 1.912820e-04]; Eigenwert von C(rho,delta_e) auf w0: 0.042738; ||M w0 - lam0 w0|| = 4.6e-02; Eigenwerte (nach |.|) [0.04035  0.580217 2.379433]
+      T-Modell (Massenfit): rho 0.999300, delta_e 132.6377; Gewicht |<w0|Zustand>|^2 der geladenen Massenzustaende (e, mu, tau) = [9.962152e-01 3.593528e-03 1.912820e-04]; Eigenwert von C(rho,delta_e) auf w0: 0.042738; ||M w0 - lam0 w0|| = 4.6e-02; Eigenwerte (nach |.|) [0.04035  0.580217 2.379433]
+      C-Modell (Massenfit): rho 0.999300, delta_e 132.7694; Gewicht |<w0|Zustand>|^2 der geladenen Massenzustaende (e, mu, tau) = [1. 0. 0.]; Eigenwert von C(rho,delta_e) auf w0: 0.040350; ||M w0 - lam0 w0|| = 1.0e-16; Eigenwerte (nach |.|) [0.04035  0.580217 2.379433]
+      Folge fuer C: w0 ist exakt Eigenvektor von M = C(rho,delta_e) + P_C; die Massen-Eigenzustand-Nummer (sortiert nach |Eigenwert|: 0 = e, 1 = mu, 2 = tau) ist 0 = e.
+      Zeile dieses Zustands in V = U_e^+ U_nu: |V|^2 = [0.666667 0.31907  0.014263]; (2/3, 0.319.., 0.0143..) = Gewichte von w0 in nu1, nu2, nu3: [0.666667 0.31907  0.014263] -> sin^2 theta13 = |V_e3|^2 = 0.014263 (nur wenn der Zustand = e).
+      Fuer S und T bleibt kein Eigenvektor exakt unveraendert (m = 0 koppelt: a, b != 0).
+
+  (b1) Pruefgleichung (H293/H295): Algebra-Seite [sigma Y_e, sigma Y_f] = lambda c sigma (2G) Y_g, Y_ab = 1/2 [U_a, U_b], U_k = u(2 pi k/3 - delta, n_k) (Sedenionen, Euklid-Norm auf R^16);
+       Matrixseite (H501 K2 (B-i)): i[P_e, P_f] = lambda' P_g, P_k = L_Z(u_k) + m U (u_k = ON-Koordinaten der k-ten Kopie auf Sigma = 0, ||L(e_k)|| = 2, U = n.L).
+      Matrixseite, Loesungen (m, lambda') und Normen (beide Vorzeichen-Zweige (m, lambda') <-> (-m, -lambda') haben gleiche Normen; Zweig lambda' < 0 gezeigt):
+        S: Loesungen [(np.float64(-0.816497), np.float64(1.414214)), (np.float64(0.816497), np.float64(-1.414214))]; Zweig lambda' = -1.414214, m = +0.816497; ||P_k||_HS = [2. 2. 2.], ||P_k||_op = [1.414214 1.414214 1.414214]; Eigenwerte von P_0: [-1.414214  0.        1.414214]; ||[P_0,P_1]||_HS = 2.828427, ||[P_0,P_1]||_op = 2.000000
+        T: Loesungen [(np.float64(-0.816497), np.float64(1.414214)), (np.float64(0.816497), np.float64(-1.414214))]; Zweig lambda' = -1.414214, m = +0.816497; ||P_k||_HS = [2. 2. 2.], ||P_k||_op = [1.414214 1.414214 1.414214]; Eigenwerte von P_0: [-1.414214 -0.        1.414214]; ||[P_0,P_1]||_HS = 2.828427, ||[P_0,P_1]||_op = 2.000000
+        C: Loesungen [(np.float64(-0.816497), np.float64(-2.828427)), (np.float64(0.816497), np.float64(2.828427))]; Zweig lambda' = -2.828427, m = -0.816497; ||P_k||_HS = [2. 2. 2.], ||P_k||_op = [1.414214 1.414214 1.414214]; Eigenwerte von P_0: [-1.414214 -0.        1.414214]; ||[P_0,P_1]||_HS = 5.656854, ||[P_0,P_1]||_op = 4.000000
+      (exakt: S und T: lambda' = -+sqrt2, m = +-sqrt(2/3); C: lambda' = -+2 sqrt2, m = +-sqrt(2/3); ||P_k||_HS = 2 in allen drei Faellen; alles aus K2 von k732, sympy)
+      Algebra-Seite, Lage (N), delta = pi/12, sigma = +1: lambda = +2.000000 (Rest 1.4e-15); ||Y_ab||_Euklid = [1. 1. 1.]; ||2G Y_ab||/||Y_ab|| = [1. 1. 1.]; ||[Y_e,Y_f]||/(||Y_e|| ||Y_f||) = [2. 2. 2.]; ||L(Y_ab)||_op = [1. 1. 1.], ||ad(Y_ab)||_op = [2. 2. 2.]
+      Algebra-Seite, Lage (G), delta = pi/12, sigma = -1: lambda = +2.000000 (Rest 1.4e-15); ||Y_ab||_Euklid = [1. 1. 1.]; ||2G Y_ab||/||Y_ab|| = [1. 1. 1.]; ||[Y_e,Y_f]||/(||Y_e|| ||Y_f||) = [2. 2. 2.]; ||L(Y_ab)||_op = [1. 1. 1.], ||ad(Y_ab)||_op = [2. 2. 2.]
+      Lage (N), delta = pi/12 - phi: lambda = +1.943875 (Rest 2.352e-01; H293 T7: Rest sin 6 phi = 0.2352, lambda = 2 cos 6phi = 1.9439); ||Y|| = [1. 1. 1.]
+
+      Normierungsunabhaengige Groesse r = |lambda|/||Y|| (Algebra) bzw. |lambda'|/||P|| (Matrix), da [aY, aY] = a^2 [Y, Y] und ||aY|| = a ||Y||:
+        Algebra (Euklid-Norm, 16-dim): r_alg = 2.000000 (= lambda/||Y||; ||[Y,Y]||/(||Y|| ||Y||) = 2.000000; mit (2G): ||(2G) Y|| = ||Y||)
+        Matrix HS:   r_S = 0.707107, r_T = 0.707107, r_C = 1.414214   (Konvention: ||P_k||_HS, lambda' aus dem Zweig lambda' < 0)
+        Matrix op:   r_S = 1.000000, r_T = 1.000000, r_C = 2.000000   (Konvention: ||P_k||_op)
+        Matrix gemischt: ||[P_0,P_1]||_HS / (||P_0||_HS ||P_1||_HS): S 0.707107, T 0.707107, C 1.414214;  ||[P_0,P_1]||_op/(||P_0||_op ||P_1||_op): S 1.000000, T 1.000000, C 2.000000
+        Algebra-Seite der Matrix-HS-Konvention: die Euklid-Norm von Y entspricht der HS-Norm von P (Faktor 1 gesetzt) -> r_alg/r_Z = Verhaeltnis; Faktor nu mit nu * r_Z = r_alg:
+        hs: nu_S = 2.828427, nu_T = 2.828427, nu_C = 1.414214   (nu = 1 hiesse: gleiche Zahl ohne Umrechnung)
+        op: nu_S = 2.000000, nu_T = 2.000000, nu_C = 1.000000   (nu = 1 hiesse: gleiche Zahl ohne Umrechnung)
+        Gewaehlte Konventionen (alle): Zweig lambda' < 0 (Betrag), Matrixnorm HS bzw. op, gleiche Norm der drei Kanten (alle Kantenbilder haben dieselbe Norm), Algebra: Euklid-Norm der 16 Koordinaten, Strukturkonstanten c = -1 der J_ab (Betrag 1), (2G) als Drehung mit ||2G Y|| = ||Y||. Eine feste Umrechnung nu zwischen den Normen Y <-> P gibt es im Bestand nicht (j_ab <-> sigma Y_ab fixiert nur die Strukturkonstanten, nicht die Norm).
+
+  (b2) Algebra-Seite: Wirkung von sigma ad(Y_ab), sigma L(Y_ab), sigma R(Y_ab) auf die drei Generationsfelder U_c (Sedenionen, k729 K4(b))
+     Lage (N), delta = pi/12: ad: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          L: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          R: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          Casimir-Operator sum_e (sigma ad(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-12.0, -12.0, -12.0, -12.0, -12.0, -12.0]; auf 3-dim Spann der U_c [-12.0, -12.0, -12.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma L(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma R(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+     Lage (N), delta = pi/12 - phi: ad: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          L: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          R: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          Casimir-Operator sum_e (sigma ad(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-12.0, -12.0, -12.0, -12.0, -12.0, -12.0]; auf 3-dim Spann der U_c [-12.0, -12.0, -12.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma L(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma R(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+     Lage (G), delta = pi/12: ad: Leck(Spann der 3 Felder U_c) [0.447, 0.447, 0.447], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.447, 0.447, 0.447], Leck des Casimir-Operators sum o^2: 3-dim 0.196, 6-dim 0.000
+          L: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          R: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          Casimir-Operator sum_e (sigma ad(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-12.0, -12.0, -12.0, -8.0, -8.0, -8.0]; auf 3-dim Spann der U_c [-10.0, -10.0, -10.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma L(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma R(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+     Lage (G), delta = pi/12 - phi: ad: Leck(Spann der 3 Felder U_c) [0.401, 0.401, 0.401], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.447, 0.447, 0.447], Leck des Casimir-Operators sum o^2: 3-dim 0.200, 6-dim 0.000
+          L: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          R: Leck(Spann der 3 Felder U_c) [0.577, 0.577, 0.577], Leck(6-dim Spann ((n_k,0),(0,n_k))) [0.577, 0.577, 0.577], Leck des Casimir-Operators sum o^2: 3-dim 0.000, 6-dim 0.000
+          Casimir-Operator sum_e (sigma ad(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-12.0, -12.0, -12.0, -8.0, -8.0, -8.0]; auf 3-dim Spann der U_c [-9.529523, -9.529523, -9.529523]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma L(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+          Casimir-Operator sum_e (sigma R(Y_e))^2 (rohe Normierung, ohne su(2)-Umnormierung): Eigenwerte auf 6-dim Spann [-3.0, -3.0, -3.0, -3.0, -3.0, -3.0]; auf 3-dim Spann der U_c [-3.0, -3.0, -3.0]; (Spann nicht invariant unter den einzelnen Y_e, Casimir-Leck siehe oben)
+      Lesart: Leck 0 hiesse invarianter Spann; Leck > 0: ein Teil des Bildes liegt ausserhalb. Casimir-Vergleich Spin 1 (2) gegen Spin 1/2 + 0 (3/4, 3/4, 0) nur sinnvoll bei Leck 0: siehe Zahlen oben.
+
+======================================================================================================================
+K4  Mischung der Schar L_chi(u) = D_chi L_S(u) D_chi^+ mit fester Neutrino-Seite; Kontrolle (festes S, D_chi^+ U_nu); Herkunft der Viertelphase (exp(beta L8))
+======================================================================================================================
+  Messwerte: sin2 th12 0.3036 +- 0.0064, sin2 th13 0.02248 +- 0.00056, sin2 th23 0.47 +- 0.017; dCP 212.0 (+26.0 / -41.0) Grad. Register: 0.30405, 0.02180, 0.49449, 101.5 Grad.
+  P_chi = (2/3) D_chi L_S(Delta u) D_chi^+ (mit Massenfit, rho, delta_e frei), Neutrino-Seite U_nu fest:
+  chi =  0 (Schar)                  : s12 0.304046 s13 0.021797 s23 0.494488 dCP  101.511 | sigma: s12   +0.07 s13   -1.22 s23  +1.44 dCP  -2.69 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 5.7e-14
+  chi = 10 (Schar)                  : s12 0.310822 s13 0.023112 s23 0.494104 dCP   99.183 | sigma: s12   +1.13 s13   +1.13 s23  +1.42 dCP  -2.75 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 2.8e-13
+  chi = 20 (Schar)                  : s12 0.318028 s13 0.024210 s23 0.493878 dCP   96.781 | sigma: s12   +2.25 s13   +3.09 s23  +1.40 dCP  -2.81 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 5.7e-13
+  chi = 30 (Schar)                  : s12 0.325442 s13 0.025058 s23 0.493817 dCP   94.338 | sigma: s12   +3.41 s13   +4.60 s23  +1.40 dCP  -2.87 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 5.0e-16
+  chi = 40 (Schar)                  : s12 0.332831 s13 0.025628 s23 0.493923 dCP   91.883 | sigma: s12   +4.57 s13   +5.62 s23  +1.41 dCP  -2.93 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 1.1e-13
+  chi = 50 (Schar)                  : s12 0.339966 s13 0.025906 s23 0.494193 dCP   89.439 | sigma: s12   +5.68 s13   +6.12 s23  +1.42 dCP  -2.99 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 2.3e-13
+  chi = 60 (Schar)                  : s12 0.346622 s13 0.025881 s23 0.494618 dCP   87.026 | sigma: s12   +6.72 s13   +6.07 s23  +1.45 dCP  -3.05 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 3.4e-13
+  chi = 70 (Schar)                  : s12 0.352591 s13 0.025554 s23 0.495187 dCP   84.664 | sigma: s12   +7.65 s13   +5.49 s23  +1.48 dCP  -3.11 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 1.4e-13
+  chi = 80 (Schar)                  : s12 0.357688 s13 0.024936 s23 0.495879 dCP   82.375 | sigma: s12   +8.45 s13   +4.39 s23  +1.52 dCP  -3.16 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 4.5e-13
+  chi = 90 (Schar)                  : s12 0.361754 s13 0.024045 s23 0.496675 dCP   80.183 | sigma: s12   +9.09 s13   +2.79 s23  +1.57 dCP  -3.22 | rho 0.999300 de 132.6377
+       Kontrolle (S fest, D^+ U_nu): max Abweichung 4.3e-13
+  Bestwert im 10-Grad-Raster (kleinstes Maximum der |sigma|-Abstaende der vier Groessen): chi = 0
+  Feineres Raster 1 Grad (0-90): Betrag des groessten Abstandes in sigma; Minimum und zugehoeriges chi:
+    chi = 0: max |sigma| = 2.695; Wert bei chi = 0: 2.695; chi = 90: 9.087
+  Weitere Kontrolle: chi = 90 (S mit Drehung): P_chi = P_T(J Delta u)  ->  T-Zeile oben (K2 a)  vs  k732 K4 'L_T, +' (ohne Drehung J, anderer Punkt)
+
+  --- Bild von exp(beta L8) (k728, Sedenionen) auf Kern und Richtungen ---
+  L8^2 + 1 = 0 auf den 16 Koordinaten: max |L8^2 + 1| = 0.0e+00
+    beta =  10.0: exp(beta L8) u(theta, n) - u(theta - beta, n) (Richtungen, n = e3, theta = 0.7): 0.0e+00; Kern: exp(beta L8) e0 = (cos beta, sin beta) auf (e0, e8): (+0.984808, +0.173648) = (cos 10, sin 10) = (+0.984808, +0.173648) -> Drehung +beta; Richtungen -beta; Unterschied 2 beta = 20.0 Grad
+    beta =  22.5: exp(beta L8) u(theta, n) - u(theta - beta, n) (Richtungen, n = e3, theta = 0.7): 1.2e-16; Kern: exp(beta L8) e0 = (cos beta, sin beta) auf (e0, e8): (+0.923880, +0.382683) = (cos 22.5, sin 22.5) = (+0.923880, +0.382683) -> Drehung +beta; Richtungen -beta; Unterschied 2 beta = 45.0 Grad
+    beta =  45.0: exp(beta L8) u(theta, n) - u(theta - beta, n) (Richtungen, n = e3, theta = 0.7): 1.1e-16; Kern: exp(beta L8) e0 = (cos beta, sin beta) auf (e0, e8): (+0.707107, +0.707107) = (cos 45, sin 45) = (+0.707107, +0.707107) -> Drehung +beta; Richtungen -beta; Unterschied 2 beta = 90.0 Grad
+    beta =  90.0: exp(beta L8) u(theta, n) - u(theta - beta, n) (Richtungen, n = e3, theta = 0.7): 1.1e-16; Kern: exp(beta L8) e0 = (cos beta, sin beta) auf (e0, e8): (+0.000000, +1.000000) = (cos 90, sin 90) = (+0.000000, +1.000000) -> Drehung +beta; Richtungen -beta; Unterschied 2 beta = 180.0 Grad
+  Lesart (keine Herleitung): Ordnet man Kern <-> m = 0 und Richtungen <-> m = +-1 zu, so waere chi = 2 beta (D_chi = Phase +beta auf m = 0 relativ zu -beta auf den Richtungen, bis auf eine globale Phase). beta = 45 Grad (Kern bei 45 Grad, H379/H380) gaebe chi = 90 Grad, die Stelle, an der S und T ineinander uebergehen (K1). Der Bestand hat kein Woerterbuch fuer M auf der Algebra-Seite (H497): die Zuordnung ist eine Lesart und geht nicht in ein Urteil ein.
+  beta =   0.0 (chi =   0.0)        : s12 0.304046 s13 0.021797 s23 0.494488 dCP  101.511 | sigma: s12   +0.07 s13   -1.22 s23  +1.44 dCP  -2.69
+  beta =   5.0 (chi =  10.0)        : s12 0.310822 s13 0.023112 s23 0.494104 dCP   99.183 | sigma: s12   +1.13 s13   +1.13 s23  +1.42 dCP  -2.75
+  beta =  10.0 (chi =  20.0)        : s12 0.318028 s13 0.024210 s23 0.493878 dCP   96.781 | sigma: s12   +2.25 s13   +3.09 s23  +1.40 dCP  -2.81
+  beta =  15.0 (chi =  30.0)        : s12 0.325442 s13 0.025058 s23 0.493817 dCP   94.338 | sigma: s12   +3.41 s13   +4.60 s23  +1.40 dCP  -2.87
+  beta =  20.0 (chi =  40.0)        : s12 0.332831 s13 0.025628 s23 0.493923 dCP   91.883 | sigma: s12   +4.57 s13   +5.62 s23  +1.41 dCP  -2.93
+  beta =  22.5 (chi =  45.0)        : s12 0.336445 s13 0.025805 s23 0.494038 dCP   90.659 | sigma: s12   +5.13 s13   +5.94 s23  +1.41 dCP  -2.96
+  beta =  30.0 (chi =  60.0)        : s12 0.346622 s13 0.025881 s23 0.494618 dCP   87.026 | sigma: s12   +6.72 s13   +6.07 s23  +1.45 dCP  -3.05
+  beta =  40.0 (chi =  80.0)        : s12 0.357688 s13 0.024936 s23 0.495879 dCP   82.375 | sigma: s12   +8.45 s13   +4.39 s23  +1.52 dCP  -3.16
+  beta =  45.0 (chi =  90.0)        : s12 0.361754 s13 0.024045 s23 0.496675 dCP   80.183 | sigma: s12   +9.09 s13   +2.79 s23  +1.57 dCP  -3.22
+
+FERTIG.
