@@ -1,0 +1,870 @@
+====================================================================================================
+H488 (k719)  Waehlt die Wand den Kanal J_B?  (sympy exakt)
+====================================================================================================
+
+====================================================================================================
+K1: J_R^W = L(S)^-1 R(S), Kern-Ebene (1, S), Tausch sigma
+====================================================================================================
+
+--- eine Wand (GS=[+1,-1], Spiegel j) (n=4) ---
+  S*S = [[1, 0, 0, 0]] (Soll +1 an Index 0); L(S)^2 = 1: True
+  Kern-Ebene invariant unter L(S): True; unter R(S): True
+  L(S)|Kern = [[0, 1], [1, 0]], R(S)|Kern = [[0, 1], [1, 0]], J_R^W|Kern = [[1, 0], [0, 1]]
+  sigma = L(S)|Kern = R(S)|Kern = [[0,1],[1,0]]: True
+  J_R^W^2 = 1: True
+  J_R^W Restblock (2x2) = -1: True; Kopplung Kern<->Rest = 0: True
+  Spektrum J_R^W: {1: 2, -1: 2}   (Kern-Ebene: {1: 2}; Rest: {-1: 2})
+  Spektrum g = 1/2 + J_R^W: {3/2: 2, -1/2: 2}
+  G_S = -1/2 L(S) - R(S): Spektrum {-3/2: 1, 3/2: 1, -1/2: 1, 1/2: 1}; G e+ = [[0, 0, 0, 0]] (Rest zu -3/2 e+), G e- Rest zu +3/2 e-: [[0, 0, 0, 0]]
+  Hinweis: Tausch sigma der Kern-Ebene = L(S)|Kern = R(S)|Kern (exakt oben); Eigenvektoren e+ (Eigenwert +1), e- (Eigenwert -1)
+
+--- drei Waende, Muster (1, 1, 1), Spiegel X = e4 (n=8) ---
+  S*S = [[1, 0, 0, 0, 0, 0, 0, 0]] (Soll +1 an Index 0); L(S)^2 = 1: True
+  Kern-Ebene invariant unter L(S): True; unter R(S): True
+  L(S)|Kern = [[0, 1], [1, 0]], R(S)|Kern = [[0, 1], [1, 0]], J_R^W|Kern = [[1, 0], [0, 1]]
+  sigma = L(S)|Kern = R(S)|Kern = [[0,1],[1,0]]: True
+  J_R^W^2 = 1: True
+  J_R^W Restblock (6x6) = -1: True; Kopplung Kern<->Rest = 0: True
+  Spektrum J_R^W: {1: 2, -1: 6}   (Kern-Ebene: {1: 2}; Rest: {-1: 6})
+  Spektrum g = 1/2 + J_R^W: {3/2: 2, -1/2: 6}
+  G_S = -1/2 L(S) - R(S): Spektrum {-3/2: 1, 3/2: 1, -1/2: 3, 1/2: 3}; G e+ = [[0, 0, 0, 0, 0, 0, 0, 0]] (Rest zu -3/2 e+), G e- Rest zu +3/2 e-: [[0, 0, 0, 0, 0, 0, 0, 0]]
+  Hinweis: Tausch sigma der Kern-Ebene = L(S)|Kern = R(S)|Kern (exakt oben); Eigenvektoren e+ (Eigenwert +1), e- (Eigenwert -1)
+
+--- drei Waende, Muster (1, -1, 1), Spiegel X = e4 (n=8) ---
+  S*S = [[1, 0, 0, 0, 0, 0, 0, 0]] (Soll +1 an Index 0); L(S)^2 = 1: True
+  Kern-Ebene invariant unter L(S): True; unter R(S): True
+  L(S)|Kern = [[0, 1], [1, 0]], R(S)|Kern = [[0, 1], [1, 0]], J_R^W|Kern = [[1, 0], [0, 1]]
+  sigma = L(S)|Kern = R(S)|Kern = [[0,1],[1,0]]: True
+  J_R^W^2 = 1: True
+  J_R^W Restblock (6x6) = -1: True; Kopplung Kern<->Rest = 0: True
+  Spektrum J_R^W: {1: 2, -1: 6}   (Kern-Ebene: {1: 2}; Rest: {-1: 6})
+  Spektrum g = 1/2 + J_R^W: {3/2: 2, -1/2: 6}
+  G_S = -1/2 L(S) - R(S): Spektrum {-3/2: 1, 3/2: 1, -1/2: 3, 1/2: 3}; G e+ = [[0, 0, 0, 0, 0, 0, 0, 0]] (Rest zu -3/2 e+), G e- Rest zu +3/2 e-: [[0, 0, 0, 0, 0, 0, 0, 0]]
+  Hinweis: Tausch sigma der Kern-Ebene = L(S)|Kern = R(S)|Kern (exakt oben); Eigenvektoren e+ (Eigenwert +1), e- (Eigenwert -1)
+
+--- drei Waende, Muster (-1, 1, 1), Spiegel X = e4 (n=8) ---
+  S*S = [[1, 0, 0, 0, 0, 0, 0, 0]] (Soll +1 an Index 0); L(S)^2 = 1: True
+  Kern-Ebene invariant unter L(S): True; unter R(S): True
+  L(S)|Kern = [[0, 1], [1, 0]], R(S)|Kern = [[0, 1], [1, 0]], J_R^W|Kern = [[1, 0], [0, 1]]
+  sigma = L(S)|Kern = R(S)|Kern = [[0,1],[1,0]]: True
+  J_R^W^2 = 1: True
+  J_R^W Restblock (6x6) = -1: True; Kopplung Kern<->Rest = 0: True
+  Spektrum J_R^W: {1: 2, -1: 6}   (Kern-Ebene: {1: 2}; Rest: {-1: 6})
+  Spektrum g = 1/2 + J_R^W: {3/2: 2, -1/2: 6}
+  G_S = -1/2 L(S) - R(S): Spektrum {-3/2: 1, 3/2: 1, -1/2: 3, 1/2: 3}; G e+ = [[0, 0, 0, 0, 0, 0, 0, 0]] (Rest zu -3/2 e+), G e- Rest zu +3/2 e-: [[0, 0, 0, 0, 0, 0, 0, 0]]
+  Hinweis: Tausch sigma der Kern-Ebene = L(S)|Kern = R(S)|Kern (exakt oben); Eigenvektoren e+ (Eigenwert +1), e- (Eigenwert -1)
+
+--- drei Waende, Muster (-1, -1, 1), Spiegel X = e4 (n=8) ---
+  S*S = [[1, 0, 0, 0, 0, 0, 0, 0]] (Soll +1 an Index 0); L(S)^2 = 1: True
+  Kern-Ebene invariant unter L(S): True; unter R(S): True
+  L(S)|Kern = [[0, 1], [1, 0]], R(S)|Kern = [[0, 1], [1, 0]], J_R^W|Kern = [[1, 0], [0, 1]]
+  sigma = L(S)|Kern = R(S)|Kern = [[0,1],[1,0]]: True
+  J_R^W^2 = 1: True
+  J_R^W Restblock (6x6) = -1: True; Kopplung Kern<->Rest = 0: True
+  Spektrum J_R^W: {1: 2, -1: 6}   (Kern-Ebene: {1: 2}; Rest: {-1: 6})
+  Spektrum g = 1/2 + J_R^W: {3/2: 2, -1/2: 6}
+  G_S = -1/2 L(S) - R(S): Spektrum {-3/2: 1, 3/2: 1, -1/2: 3, 1/2: 3}; G e+ = [[0, 0, 0, 0, 0, 0, 0, 0]] (Rest zu -3/2 e+), G e- Rest zu +3/2 e-: [[0, 0, 0, 0, 0, 0, 0, 0]]
+  Hinweis: Tausch sigma der Kern-Ebene = L(S)|Kern = R(S)|Kern (exakt oben); Eigenvektoren e+ (Eigenwert +1), e- (Eigenwert -1)
+
+====================================================================================================
+K2: (1/2 + J_R^W) Phi_u = Phi_u (1/2 +- sigma) auf der Kern-Ebene
+====================================================================================================
+
+--- eine Wand ---
+  n+ = e- i e+ = [[0, 0, 1/2, -1/2]], n- = e+ i e- = [[0, 0, 1/2, 1/2]]  (Komponenten 1, j, i, k)
+
+  [i) Einbahn u = n+ (annulliert e-)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-1, 1], [-1, -1], [1, 1]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn u = n- (annulliert e+)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [1, 1], [-1, 1], [-1, 1]]
+
+  [ii) u = A n+ + B n- (A,B reell, symbolisch, AB != 0)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-A*B] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [0, 0], [-A, -A], [A, A]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [0, 0], [-B, B], [-B, B]]
+    Bedingung Rest(s=+1) = 0 fuer alle Eintraege: Loesungen (A,B) = [{A: 0}]
+    Bedingung Rest(s=-1) = 0 fuer alle Eintraege: Loesungen (A,B) = [{B: 0}]
+
+  [ii) u = 1 n+ + 1 n- (numerisch)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-1] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [0, 0], [-1, -1], [1, 1]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [0, 0], [-1, 1], [-1, 1]]
+
+  [ii) u = 1 n+ + -1 n- (numerisch)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [1] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [0, 0], [-1, -1], [1, 1]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [0, 0], [1, -1], [1, -1]]
+
+  [ii) u = 2 n+ + 3 n- (numerisch)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-6] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [0, 0], [-2, -2], [2, 2]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [0, 0], [-3, 3], [-3, 3]]
+
+--- drei Waende, Muster (1, 1, 1), Spiegel X = e4 ---
+  Eigenraum G_X = -1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [sqrt(2), sqrt(2), sqrt(2)], |L_v e-| = [0, 0, 0]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = -1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3], [-1, 1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-6, -6], [6, 6], [0, 0], [-1, 1], [-6, -6], [6, 6], [0, 0]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [6, 6], [4, 4], [-6, -6], [-1, 1], [6, 6], [4, 4], [-6, -6]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+  Eigenraum G_X = +1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [0, 0, 0], |L_v e-| = [sqrt(2), sqrt(2), sqrt(2)]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = +1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [2*c1, -2*c1], [2*c2, -2*c2], [2*c3, -2*c3], [1, 1], [-2*c1, 2*c1], [-2*c2, 2*c2], [-2*c3, 2*c3]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [6, -6], [-6, 6], [0, 0], [1, 1], [-6, 6], [6, -6], [0, 0]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [-6, 6], [-4, 4], [6, -6], [1, 1], [6, -6], [4, -4], [-6, 6]]
+
+  [ii) u = A a + B b (a in E(-1/2), b in E(+1/2) fest, A,B symbolisch)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-8*A*B] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A], [0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [6*B, -6*B], [-2*B, 2*B], [2*B, -2*B], [0, 0], [-6*B, 6*B], [2*B, -2*B], [-2*B, 2*B]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [3, 1, 1, 3, 1, 2, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [17] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-3, 3], [-4, -4], [-3, -3], [-3, -3], [3, -3], [-4, -4], [-3, -3], [-3, -3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[3, 3], [-2, 2], [1, -1], [1, -1], [3, 3], [2, -2], [-1, 1], [-1, 1]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [-2, -3, -1, -2, 3, 3, -3]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [7] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[2, -2], [-1, -1], [0, 0], [4, 4], [-2, 2], [-1, -1], [0, 0], [4, 4]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[-2, -2], [5, -5], [6, -6], [-2, 2], [-2, -2], [-5, 5], [-6, 6], [2, -2]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [0, 2, -3, 2, -3, 0, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-6] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-2, 2], [3, 3], [-2, -2], [1, 1], [2, -2], [3, 3], [-2, -2], [1, 1]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[2, 2], [-3, 3], [-2, 2], [5, -5], [2, 2], [3, -3], [2, -2], [-5, 5]]
+
+--- drei Waende, Muster (1, -1, 1), Spiegel X = e4 ---
+  Eigenraum G_X = -1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [sqrt(2), sqrt(2), sqrt(2)], |L_v e-| = [0, 0, 0]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = -1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3], [-1, 1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-6, -6], [6, 6], [0, 0], [-1, 1], [-6, -6], [6, 6], [0, 0]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [6, 6], [4, 4], [-6, -6], [-1, 1], [6, 6], [4, 4], [-6, -6]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+  Eigenraum G_X = +1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [0, 0, 0], |L_v e-| = [sqrt(2), sqrt(2), sqrt(2)]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = +1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [2*c1, -2*c1], [2*c2, -2*c2], [2*c3, -2*c3], [1, 1], [-2*c1, 2*c1], [-2*c2, 2*c2], [-2*c3, 2*c3]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [6, -6], [-6, 6], [0, 0], [1, 1], [-6, 6], [6, -6], [0, 0]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [-6, 6], [-4, 4], [6, -6], [1, 1], [6, -6], [4, -4], [-6, 6]]
+
+  [ii) u = A a + B b (a in E(-1/2), b in E(+1/2) fest, A,B symbolisch)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-16*A*B] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A], [0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [6*B, -6*B], [-2*B, 2*B], [2*B, -2*B], [0, 0], [-6*B, 6*B], [2*B, -2*B], [-2*B, 2*B]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [3, 1, 1, 3, 1, 2, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [17] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-3, 3], [-4, -4], [-3, -3], [-3, -3], [3, -3], [-4, -4], [-3, -3], [-3, -3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[3, 3], [-2, 2], [1, -1], [1, -1], [3, 3], [2, -2], [-1, 1], [-1, 1]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [-2, -3, -1, -2, 3, 3, -3]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-9] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[2, -2], [-1, -1], [0, 0], [4, 4], [-2, 2], [-1, -1], [0, 0], [4, 4]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[-2, -2], [5, -5], [6, -6], [-2, 2], [-2, -2], [-5, 5], [-6, 6], [2, -2]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [0, 2, -3, 2, -3, 0, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-4] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-2, 2], [3, 3], [-2, -2], [1, 1], [2, -2], [3, 3], [-2, -2], [1, 1]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[2, 2], [-3, 3], [-2, 2], [5, -5], [2, 2], [3, -3], [2, -2], [-5, 5]]
+
+--- drei Waende, Muster (-1, 1, 1), Spiegel X = e4 ---
+  Eigenraum G_X = -1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [sqrt(2), sqrt(2), sqrt(2)], |L_v e-| = [0, 0, 0]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = -1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3], [-1, 1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-6, -6], [6, 6], [0, 0], [-1, 1], [-6, -6], [6, 6], [0, 0]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [6, 6], [4, 4], [-6, -6], [-1, 1], [6, 6], [4, 4], [-6, -6]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+  Eigenraum G_X = +1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [0, 0, 0], |L_v e-| = [sqrt(2), sqrt(2), sqrt(2)]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = +1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [2*c1, -2*c1], [2*c2, -2*c2], [2*c3, -2*c3], [1, 1], [-2*c1, 2*c1], [-2*c2, 2*c2], [-2*c3, 2*c3]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [6, -6], [-6, 6], [0, 0], [1, 1], [-6, 6], [6, -6], [0, 0]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [-6, 6], [-4, 4], [6, -6], [1, 1], [6, -6], [4, -4], [-6, 6]]
+
+  [ii) u = A a + B b (a in E(-1/2), b in E(+1/2) fest, A,B symbolisch)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [24*A*B] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A], [0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [6*B, -6*B], [-2*B, 2*B], [2*B, -2*B], [0, 0], [-6*B, 6*B], [2*B, -2*B], [-2*B, 2*B]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [3, 1, 1, 3, 1, 2, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [-5] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-3, 3], [-4, -4], [-3, -3], [-3, -3], [3, -3], [-4, -4], [-3, -3], [-3, -3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[3, 3], [-2, 2], [1, -1], [1, -1], [3, 3], [2, -2], [-1, 1], [-1, 1]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [-2, -3, -1, -2, 3, 3, -3]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [1] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[2, -2], [-1, -1], [0, 0], [4, 4], [-2, 2], [-1, -1], [0, 0], [4, 4]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[-2, -2], [5, -5], [6, -6], [-2, 2], [-2, -2], [-5, 5], [-6, 6], [2, -2]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [0, 2, -3, 2, -3, 0, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [22] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-2, 2], [3, 3], [-2, -2], [1, 1], [2, -2], [3, 3], [-2, -2], [1, 1]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[2, 2], [-3, 3], [-2, 2], [5, -5], [2, 2], [3, -3], [2, -2], [-5, 5]]
+
+--- drei Waende, Muster (-1, -1, 1), Spiegel X = e4 ---
+  Eigenraum G_X = -1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [sqrt(2), sqrt(2), sqrt(2)], |L_v e-| = [0, 0, 0]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = -1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3], [-1, 1], [-2*c1, -2*c1], [-2*c2, -2*c2], [-2*c3, -2*c3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [-6, -6], [6, 6], [0, 0], [-1, 1], [-6, -6], [6, 6], [0, 0]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+
+  [i) Einbahn: Eigenraum -1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, -1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[1, -1], [6, 6], [4, 4], [-6, -6], [-1, 1], [6, 6], [4, 4], [-6, -6]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = 0 (exakt)
+  Eigenraum G_X = +1/2: Dimension 3; 1-Anteile (Index 0) = [0, 0, 0]; |L_v e+| = [0, 0, 0], |L_v e-| = [sqrt(2), sqrt(2), sqrt(2)]
+
+  [i) Einbahn: allgemeines Element des Eigenraums G_X = +1/2 (c1,c2,c3 symbolisch)] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [2*c1, -2*c1], [2*c2, -2*c2], [2*c3, -2*c3], [1, 1], [-2*c1, 2*c1], [-2*c2, 2*c2], [-2*c3, 2*c3]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [3, -3, 0]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [6, -6], [-6, 6], [0, 0], [1, 1], [-6, 6], [6, -6], [0, 0]]
+
+  [i) Einbahn: Eigenraum +1/2, c = [-3, -2, 3]] 
+    Rang L_u|Kern-Ebene = 1, Kern: ['(x0,xS) ~ (1, 1)']; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = 0 (exakt)
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[1, 1], [-6, 6], [-4, 4], [6, -6], [1, 1], [6, -6], [4, -4], [-6, 6]]
+
+  [ii) u = A a + B b (a in E(-1/2), b in E(+1/2) fest, A,B symbolisch)] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [0] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A], [0, 0], [-2*A, -2*A], [-4*A, -4*A], [2*A, 2*A]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[0, 0], [6*B, -6*B], [-2*B, 2*B], [2*B, -2*B], [0, 0], [-6*B, 6*B], [2*B, -2*B], [-2*B, 2*B]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [3, 1, 1, 3, 1, 2, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [7] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-3, 3], [-4, -4], [-3, -3], [-3, -3], [3, -3], [-4, -4], [-3, -3], [-3, -3]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[3, 3], [-2, 2], [1, -1], [1, -1], [3, 3], [2, -2], [-1, 1], [-1, 1]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [-2, -3, -1, -2, 3, 3, -3]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [17] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[2, -2], [-1, -1], [0, 0], [4, 4], [-2, 2], [-1, -1], [0, 0], [4, 4]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[-2, -2], [5, -5], [6, -6], [-2, 2], [-2, -2], [-5, 5], [-6, 6], [2, -2]]
+
+  [ii) Zufalls-u ohne 1-Anteil (ganzzahlig) [0, 2, -3, 2, -3, 0, 2]] 
+    Rang L_u|Kern-Ebene = 2, Kern: trivial; u*u = [4] (Index 0), 1-Anteil u0 = 0
+    (1/2 + J_R^W) Phi - Phi (1/2 + sigma) = [[-2, 2], [3, 3], [-2, -2], [1, 1], [2, -2], [3, 3], [-2, -2], [1, 1]]
+    (1/2 + J_R^W) Phi - Phi (1/2 - sigma) = [[2, 2], [-3, 3], [-2, 2], [5, -5], [2, 2], [3, -3], [2, -2], [-5, 5]]
+
+====================================================================================================
+K3: Menge der Involutionen J (2x2) mit J_R^W L_u = L_u J auf der Kern-Ebene; orthogonale Loesungen
+====================================================================================================
+
+--- eine Wand ---
+
+  [a) Einbahn u = n+] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn u = n-] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = A n+ + B n- (symbolisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = n+ + n-] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+--- drei Waende, Muster (1, 1, 1), Spiegel X = e4 ---
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = -1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum -1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = +1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum +1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = A a + B b (symbolisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = a + b (numerisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) Zufalls-u [-3, -3, 2, 0, 1, 1, 1]] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+--- drei Waende, Muster (1, -1, 1), Spiegel X = e4 ---
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = -1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum -1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = +1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum +1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = A a + B b (symbolisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = a + b (numerisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) Zufalls-u [-3, -3, 2, 0, 1, 1, 1]] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+--- drei Waende, Muster (-1, 1, 1), Spiegel X = e4 ---
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = -1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum -1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = +1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum +1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = A a + B b (symbolisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = a + b (numerisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) Zufalls-u [-3, -3, 2, 0, 1, 1, 1]] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+--- drei Waende, Muster (-1, -1, 1), Spiegel X = e4 ---
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = -1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum -1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[-r - 1, -s - 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (freie Param. [r])
+         orthogonal (J^T J = 1): J = [[0, -1], [-1, 0]] = -sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, allgemeines Element Eigenraum G_X = +1/2 (symbolisch)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [a) Einbahn, Eigenraum +1/2, c = (1,2,-1)] Rang(L_u iota D) = 1; Loesungsmenge von J_R M = M J (affin): J = [[r - 1, s + 1], [r, s]]  (freie Parameter [r, s])
+    Involutionen (J^2 = 1) aus der Familie: 2 Loesungsast/aeste
+      J = [[-s, s + 1], [1 - s, s]]  (freie Param. [s])
+         orthogonal (J^T J = 1): J = [[0, 1], [1, 0]] = +sigma  (Param. [])
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = A a + B b (symbolisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) u = a + b (numerisch)] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+  [b) Zufalls-u [-3, -3, 2, 0, 1, 1, 1]] Rang(L_u iota D) = 2; Loesungsmenge von J_R M = M J (affin): J = [[-1, 0], [0, -1]]  (freie Parameter [])
+    Involutionen (J^2 = 1) aus der Familie: 1 Loesungsast/aeste
+      J = [[-1, 0], [0, -1]]  (freie Param. [])
+         orthogonal (J^T J = 1): J = [[-1, 0], [0, -1]] = -1  (Param. [])
+
+====================================================================================================
+K4: Sym^k, Eigenwerte von g = 1/2 + J_R^W auf Phi(e+)^k, Phi(e-)^k; G-Werte
+====================================================================================================
+
+  [eine Wand, u = n+ (annulliert e-)]
+    Phi(e+): |.|^2 = 1/2; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = -1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Phi(e-): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = 3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -1/3; Betrag 1/3
+    k=1: g^(x k) auf Phi(e+)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); auf Phi(e-)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); |Verhaeltnis| = 0.33333333 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); auf Phi(e-)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); |Verhaeltnis| = 0.11111111 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); auf Phi(e-)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); |Verhaeltnis| = 0.03703704 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); auf Phi(e-)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); |Verhaeltnis| = 0.01234568 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); auf Phi(e-)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); |Verhaeltnis| = 0.00411523 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [eine Wand, u = n- (annulliert e+)]
+    Phi(e+): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = -3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Phi(e-): |.|^2 = 1/2; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = 1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -3; Betrag 3
+    k=1: g^(x k) auf Phi(e+)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); auf Phi(e-)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); |Verhaeltnis| = 3.00000000 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); auf Phi(e-)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); |Verhaeltnis| = 9.00000000 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); auf Phi(e-)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); |Verhaeltnis| = 27.00000000 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); auf Phi(e-)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); |Verhaeltnis| = 81.00000000 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); auf Phi(e-)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); |Verhaeltnis| = 243.00000000 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (1, 1, 1), Spiegel X = e4, E(G_X=-1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = -1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Phi(e-): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = 3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -1/3; Betrag 1/3
+    k=1: g^(x k) auf Phi(e+)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); auf Phi(e-)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); |Verhaeltnis| = 0.33333333 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); auf Phi(e-)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); |Verhaeltnis| = 0.11111111 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); auf Phi(e-)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); |Verhaeltnis| = 0.03703704 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); auf Phi(e-)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); |Verhaeltnis| = 0.01234568 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); auf Phi(e-)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); |Verhaeltnis| = 0.00411523 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (1, 1, 1), Spiegel X = e4, E(G_X=+1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = -3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Phi(e-): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = 1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -3; Betrag 3
+    k=1: g^(x k) auf Phi(e+)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); auf Phi(e-)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); |Verhaeltnis| = 3.00000000 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); auf Phi(e-)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); |Verhaeltnis| = 9.00000000 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); auf Phi(e-)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); |Verhaeltnis| = 27.00000000 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); auf Phi(e-)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); |Verhaeltnis| = 81.00000000 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); auf Phi(e-)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); |Verhaeltnis| = 243.00000000 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (1, -1, 1), Spiegel X = e4, E(G_X=-1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = -1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Phi(e-): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = 3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -1/3; Betrag 1/3
+    k=1: g^(x k) auf Phi(e+)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); auf Phi(e-)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); |Verhaeltnis| = 0.33333333 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); auf Phi(e-)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); |Verhaeltnis| = 0.11111111 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); auf Phi(e-)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); |Verhaeltnis| = 0.03703704 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); auf Phi(e-)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); |Verhaeltnis| = 0.01234568 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); auf Phi(e-)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); |Verhaeltnis| = 0.00411523 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (1, -1, 1), Spiegel X = e4, E(G_X=+1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = -3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Phi(e-): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = 1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -3; Betrag 3
+    k=1: g^(x k) auf Phi(e+)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); auf Phi(e-)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); |Verhaeltnis| = 3.00000000 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); auf Phi(e-)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); |Verhaeltnis| = 9.00000000 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); auf Phi(e-)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); |Verhaeltnis| = 27.00000000 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); auf Phi(e-)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); |Verhaeltnis| = 81.00000000 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); auf Phi(e-)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); |Verhaeltnis| = 243.00000000 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (-1, 1, 1), Spiegel X = e4, E(G_X=-1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = -1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Phi(e-): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = 3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -1/3; Betrag 1/3
+    k=1: g^(x k) auf Phi(e+)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); auf Phi(e-)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); |Verhaeltnis| = 0.33333333 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); auf Phi(e-)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); |Verhaeltnis| = 0.11111111 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); auf Phi(e-)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); |Verhaeltnis| = 0.03703704 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); auf Phi(e-)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); |Verhaeltnis| = 0.01234568 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); auf Phi(e-)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); |Verhaeltnis| = 0.00411523 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (-1, 1, 1), Spiegel X = e4, E(G_X=+1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = -3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Phi(e-): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = 1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -3; Betrag 3
+    k=1: g^(x k) auf Phi(e+)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); auf Phi(e-)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); |Verhaeltnis| = 3.00000000 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); auf Phi(e-)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); |Verhaeltnis| = 9.00000000 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); auf Phi(e-)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); |Verhaeltnis| = 27.00000000 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); auf Phi(e-)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); |Verhaeltnis| = 81.00000000 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); auf Phi(e-)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); |Verhaeltnis| = 243.00000000 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (-1, -1, 1), Spiegel X = e4, E(G_X=-1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = -1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Phi(e-): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = 3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -1/3; Betrag 1/3
+    k=1: g^(x k) auf Phi(e+)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); auf Phi(e-)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); |Verhaeltnis| = 0.33333333 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); auf Phi(e-)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); |Verhaeltnis| = 0.11111111 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); auf Phi(e-)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); |Verhaeltnis| = 0.03703704 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); auf Phi(e-)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); |Verhaeltnis| = 0.01234568 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); auf Phi(e-)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); |Verhaeltnis| = 0.00411523 (3^-k = 0.00411523, 3^k = 243.0)
+
+  [drei Waende, Muster (-1, -1, 1), Spiegel X = e4, E(G_X=+1/2), c = (1,2,-1)]
+    Phi(e+): |.|^2 = 1/2; (1/2+J_R^W) Phi = 3/2 Phi (Rest 0); G Phi = -3/2 Phi (Rest 0); Phi(e) in Kern-Ebene: True
+    Phi(e-): |.|^2 = 12; (1/2+J_R^W) Phi = -1/2 Phi (Rest 0); G Phi = 1/2 Phi (Rest 0); Phi(e) in Kern-Ebene: False
+    Verhaeltnis lambda(Phi e+)/lambda(Phi e-) = -3; Betrag 3
+    k=1: g^(x k) auf Phi(e+)^k = +1.500000 (Soll +1.500000, Rest 0.0e+00); auf Phi(e-)^k = -0.500000 (Soll -0.500000, Rest 0.0e+00); |Verhaeltnis| = 3.00000000 (3^-k = 0.33333333, 3^k = 3.0)
+    k=2: g^(x k) auf Phi(e+)^k = +2.250000 (Soll +2.250000, Rest 0.0e+00); auf Phi(e-)^k = +0.250000 (Soll +0.250000, Rest 0.0e+00); |Verhaeltnis| = 9.00000000 (3^-k = 0.11111111, 3^k = 9.0)
+    k=3: g^(x k) auf Phi(e+)^k = +3.375000 (Soll +3.375000, Rest 0.0e+00); auf Phi(e-)^k = -0.125000 (Soll -0.125000, Rest 0.0e+00); |Verhaeltnis| = 27.00000000 (3^-k = 0.03703704, 3^k = 27.0)
+    k=4: g^(x k) auf Phi(e+)^k = +5.062500 (Soll +5.062500, Rest 0.0e+00); auf Phi(e-)^k = +0.062500 (Soll +0.062500, Rest 0.0e+00); |Verhaeltnis| = 81.00000000 (3^-k = 0.01234568, 3^k = 81.0)
+    k=5: g^(x k) auf Phi(e+)^k = +7.593750 (Soll +7.593750, Rest 0.0e+00); auf Phi(e-)^k = -0.031250 (Soll -0.031250, Rest 0.0e+00); |Verhaeltnis| = 243.00000000 (3^-k = 0.00411523, 3^k = 243.0)
+  Hinweis: Die Sym^k-Pruefung ist tautologisch (g^(x k) v^(x k) = (g v)^(x k)); sie bestaetigt nur (Eigenwert)^k.
+
+====================================================================================================
+K5: Sedenionen (n=16), Oktonionen (n=8): x(1 +- e) = 0 / x(1 +- i e) = 0 im Richtungsraum
+====================================================================================================
+
+--- n = 8 (e = e_4, e*e = -1); J_R = L(e)^-1 R(e): Kernblock Matrix([[1, 0], [0, 1]]), J_R^2 = 1: True; J_B = L(e) C: Kernblock [[0, 1], [1, 0]]
+  x*(1 + e) = 0, x in Richtungsraum (dim 6): Rang 6, Nullraum-Dimension 0  (reell)
+  x*(1 - e) = 0, x in Richtungsraum (dim 6): Rang 6, Nullraum-Dimension 0  (reell)
+  x*(1 + i e) = 0, x in Richtungsraum (dim 6): Rang 3, Nullraum-Dimension 3  (komplex (Koeffizienten in C))
+  x*(1 - i e) = 0, x in Richtungsraum (dim 6): Rang 3, Nullraum-Dimension 3  (komplex (Koeffizienten in C))
+  Kontrolle: x in ganz R^8 / C^8: x*(1 + e) = 0, Nullraum-Dimension 0
+  Kontrolle: x in ganz R^8 / C^8: x*(1 + i e) = 0, Nullraum-Dimension 4
+
+  K2 dort fuer x*(1 + i e) = 0 (Nullraum dim 3):
+    Basiselement 1: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 2: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 3: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    allgemeines komplexes Element: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.91847740553689); -J_B|Kern: Rest != 0 (max |.| = 1.91847740553689); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.71313676601662); x*x = 0
+    K3 dort (allgemeines Element): Loesungsfamilie J_R L_x = L_x J: J = [[-I*r - 1, I*(-s - 1)], [r, s]]
+      Involution: J = [[-I*r - 1, r - 2*I], [r, I*r + 1]]
+        unitaer (J^H J = 1) in dieser Familie: [[[0, -I], [I, 0]]]; = +-i L(e)|Kern: [True]
+      Involution: J = [[-1, 0], [0, -1]]
+        unitaer: True
+
+  K2 dort fuer x*(1 - i e) = 0 (Nullraum dim 3):
+    Basiselement 1: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 2: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 3: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    allgemeines komplexes Element: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.91847740553689); -J_B|Kern: Rest != 0 (max |.| = 1.91847740553689); +i*L(e)|Kern: Rest != 0 (max |.| = 2.71313676601662); -i*L(e)|Kern: 0; x*x = 0
+    K3 dort (allgemeines Element): Loesungsfamilie J_R L_x = L_x J: J = [[I*r - 1, I*(s + 1)], [r, s]]
+      Involution: J = [[I*r - 1, r + 2*I], [r, -I*r + 1]]
+        unitaer (J^H J = 1) in dieser Familie: [[[0, I], [-I, 0]]]; = +-i L(e)|Kern: [True]
+      Involution: J = [[-1, 0], [0, -1]]
+        unitaer: True
+
+--- n = 16 (e = e_8, e*e = -1); J_R = L(e)^-1 R(e): Kernblock Matrix([[1, 0], [0, 1]]), J_R^2 = 1: True; J_B = L(e) C: Kernblock [[0, 1], [1, 0]]
+  x*(1 + e) = 0, x in Richtungsraum (dim 14): Rang 14, Nullraum-Dimension 0  (reell)
+  x*(1 - e) = 0, x in Richtungsraum (dim 14): Rang 14, Nullraum-Dimension 0  (reell)
+  x*(1 + i e) = 0, x in Richtungsraum (dim 14): Rang 7, Nullraum-Dimension 7  (komplex (Koeffizienten in C))
+  x*(1 - i e) = 0, x in Richtungsraum (dim 14): Rang 7, Nullraum-Dimension 7  (komplex (Koeffizienten in C))
+  Kontrolle: x in ganz R^16 / C^16: x*(1 + e) = 0, Nullraum-Dimension 0
+  Kontrolle: x in ganz R^16 / C^16: x*(1 + i e) = 0, Nullraum-Dimension 8
+
+  K2 dort fuer x*(1 + i e) = 0 (Nullraum dim 7):
+    Basiselement 1: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 2: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 3: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 4: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 5: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 6: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    Basiselement 7: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); x*x = 0
+    allgemeines komplexes Element: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 3.77537709669143); -J_B|Kern: Rest != 0 (max |.| = 3.77537709669143); +i*L(e)|Kern: 0; -i*L(e)|Kern: Rest != 0 (max |.| = 5.33918949321378); x*x = 0
+    K3 dort (allgemeines Element): Loesungsfamilie J_R L_x = L_x J: J = [[-I*r - 1, I*(-s - 1)], [r, s]]
+      Involution: J = [[-I*r - 1, r - 2*I], [r, I*r + 1]]
+        unitaer (J^H J = 1) in dieser Familie: [[[0, -I], [I, 0]]]; = +-i L(e)|Kern: [True]
+      Involution: J = [[-1, 0], [0, -1]]
+        unitaer: True
+
+  K2 dort fuer x*(1 - i e) = 0 (Nullraum dim 7):
+    Basiselement 1: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 2: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 3: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 4: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 5: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 6: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    Basiselement 7: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); -J_B|Kern: Rest != 0 (max |.| = 1.41421356237310); +i*L(e)|Kern: Rest != 0 (max |.| = 2.00000000000000); -i*L(e)|Kern: 0; x*x = 0
+    allgemeines komplexes Element: Rang L_x|Kern = 1, Kern(L_x|Kern) = [[1, -I]]; (1/2+J_R)Phi = Phi(1/2 + T), T = +-J_B|Kern bzw. +-i L(e)|Kern: +J_B|Kern: Rest != 0 (max |.| = 3.77537709669143); -J_B|Kern: Rest != 0 (max |.| = 3.77537709669143); +i*L(e)|Kern: Rest != 0 (max |.| = 5.33918949321378); -i*L(e)|Kern: 0; x*x = 0
+    K3 dort (allgemeines Element): Loesungsfamilie J_R L_x = L_x J: J = [[I*r - 1, I*(s + 1)], [r, s]]
+      Involution: J = [[I*r - 1, r + 2*I], [r, -I*r + 1]]
+        unitaer (J^H J = 1) in dieser Familie: [[[0, I], [-I, 0]]]; = +-i L(e)|Kern: [True]
+      Involution: J = [[-1, 0], [0, -1]]
+        unitaer: True
+
+====================================================================================================
+K6: Woerterbuch DW (1 -> 1, e8 -> i_c j), Bild reeller Kern-Strahlen; J mit J_R^W L_u D = L_u D J
+====================================================================================================
+  D = diag(1, i_c) in der Kern-Ebene (1, j) der einen Wand; J reell/komplex 2x2 auf der reellen Ebene (x0, x8).
+
+  === Woerterbuch DW ===
+
+  [DW, u = n+ (Einbahn); J reell] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, I)']
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW, u = n- (Einbahn); J reell] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, -I)']
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW, u = n+ + n- (AB != 0); J reell] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW, u = A n+ + B n- (symbolisch); J reell] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW, komplexer Null-Erzeuger (s,t) = (1,2); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW, komplexer Null-Erzeuger (s,t) = (1,I); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW, komplexer Null-Erzeuger (s,t) = (1,0); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW, komplexer Null-Erzeuger (s,t) = (0,1); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW, u = n+ (Einbahn); J komplex] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, I)']
+    Loesungsfamilie J = [[-I*r - 1, I*(-s - 1)], [r, s]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-I*r - 1, r - 2*I], [r, I*r + 1]]  (frei [r]); orthogonal: n/a
+
+  [DW, u = n- (Einbahn); J komplex] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, -I)']
+    Loesungsfamilie J = [[I*r - 1, I*(s + 1)], [r, s]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[I*r - 1, r + 2*I], [r, -I*r + 1]]  (frei [r]); orthogonal: n/a
+  Kern von L_n+ D im reellen Strahl-Raum (x0,x8) in R^2: dim 0 (komplexer Kern: 1)
+  Kern von L_n- D im reellen Strahl-Raum (x0,x8) in R^2: dim 0 (komplexer Kern: 1)
+  reeller Kern von x -> L_n+ D x (x in R^2): dim 0
+  reeller Kern von x -> L_n- D x (x in R^2): dim 0
+
+  === Woerterbuch DW' ===
+
+  [DW', u = n+ (Einbahn); J reell] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, -I)']
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW', u = n- (Einbahn); J reell] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, I)']
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW', u = n+ + n- (AB != 0); J reell] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW', u = A n+ + B n- (symbolisch); J reell] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [DW', komplexer Null-Erzeuger (s,t) = (1,2); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW', komplexer Null-Erzeuger (s,t) = (1,I); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW', komplexer Null-Erzeuger (s,t) = (1,0); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW', komplexer Null-Erzeuger (s,t) = (0,1); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [DW', u = n+ (Einbahn); J komplex] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, -I)']
+    Loesungsfamilie J = [[I*r - 1, I*(s + 1)], [r, s]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[I*r - 1, r + 2*I], [r, -I*r + 1]]  (frei [r]); orthogonal: n/a
+
+  [DW', u = n- (Einbahn); J komplex] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, I)']
+    Loesungsfamilie J = [[-I*r - 1, I*(-s - 1)], [r, s]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-I*r - 1, r - 2*I], [r, I*r + 1]]  (frei [r]); orthogonal: n/a
+  Kern von L_n+ D im reellen Strahl-Raum (x0,x8) in R^2: dim 0 (komplexer Kern: 1)
+  Kern von L_n- D im reellen Strahl-Raum (x0,x8) in R^2: dim 0 (komplexer Kern: 1)
+  reeller Kern von x -> L_n+ D x (x in R^2): dim 0
+  reeller Kern von x -> L_n- D x (x in R^2): dim 0
+
+  === Woerterbuch D1 (zur Kontrolle: e8 -> j reell) ===
+
+  [D1 (zur Kontrolle: e8 -> j reell), u = n+ (Einbahn); J reell] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, -1)']
+    Loesungsfamilie J = [[-r - 1, -s - 1], [r, s]]
+    Involutionen J^2 = 1: 2 Aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (frei [r]); orthogonal: [[[0, -1], [-1, 0]]]
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [D1 (zur Kontrolle: e8 -> j reell), u = n- (Einbahn); J reell] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, 1)']
+    Loesungsfamilie J = [[r - 1, s + 1], [r, s]]
+    Involutionen J^2 = 1: 2 Aeste
+      J = [[-s, s + 1], [1 - s, s]]  (frei [s]); orthogonal: [[[0, 1], [1, 0]]]
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [D1 (zur Kontrolle: e8 -> j reell), u = n+ + n- (AB != 0); J reell] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [D1 (zur Kontrolle: e8 -> j reell), u = A n+ + B n- (symbolisch); J reell] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    Loesungsfamilie J = [[-1, 0], [0, -1]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-1, 0], [0, -1]]  (frei []); orthogonal: [[[-1, 0], [0, -1]]]
+
+  [D1 (zur Kontrolle: e8 -> j reell), komplexer Null-Erzeuger (s,t) = (1,2); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [D1 (zur Kontrolle: e8 -> j reell), komplexer Null-Erzeuger (s,t) = (1,I); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [D1 (zur Kontrolle: e8 -> j reell), komplexer Null-Erzeuger (s,t) = (1,0); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [D1 (zur Kontrolle: e8 -> j reell), komplexer Null-Erzeuger (s,t) = (0,1); J komplex] Rang(L_u iota D) = 2, Kern(L_u iota D) = trivial
+    keine Loesung J
+
+  [D1 (zur Kontrolle: e8 -> j reell), u = n+ (Einbahn); J komplex] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, -1)']
+    Loesungsfamilie J = [[-r - 1, -s - 1], [r, s]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-r - 1, -r - 2], [r, r + 1]]  (frei [r]); orthogonal: n/a
+
+  [D1 (zur Kontrolle: e8 -> j reell), u = n- (Einbahn); J komplex] Rang(L_u iota D) = 1, Kern(L_u iota D) = ['(x0,xS) ~ (1, 1)']
+    Loesungsfamilie J = [[r - 1, s + 1], [r, s]]
+    Involutionen J^2 = 1: 1 Aeste
+      J = [[-s, s + 1], [1 - s, s]]  (frei [s]); orthogonal: n/a
+  Kern von L_n+ D im reellen Strahl-Raum (x0,x8) in R^2: dim 1 (komplexer Kern: 1)
+  Kern von L_n- D im reellen Strahl-Raum (x0,x8) in R^2: dim 1 (komplexer Kern: 1)
+  reeller Kern von x -> L_n+ D x (x in R^2): dim 1
+  reeller Kern von x -> L_n- D x (x in R^2): dim 1
+
+====================================================================================================
+Kontrolle
+====================================================================================================
+  Sum_(k>=1) 2*3^-k = 1
+  (1/2) ln 3 = 0.549306144334055; im Fenster [0.549074, 0.549784]: True
+  Register-Zaehlregel (N=2, Casimir-Flaeche^2 = k(k+2)/3, Summe = 1): x = 0.274580339678432, beta = 0.549405640975; |beta - 0.5494056| = 4.10e-08; im Fenster: True
+
+Laufzeit 11.6 s
+Ende k719.
