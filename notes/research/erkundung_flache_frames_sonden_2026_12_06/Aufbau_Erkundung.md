@@ -174,3 +174,13 @@ Danach: OP5-Sonden-Experiment (Vorlage `analysis/OP5_Triadic_Sonde_Field_Equatio
     - Beidseitig x ↦ e_a x e_a ist diagonal (e_p ↦ ±e_p), bewegt also nichts; der Umlauf ist dann trivial +1, das ist wieder nur ein Vorzeichen.
     - Einordnung: Drehung statt Vorzeichen hilft nicht, die drei Kreise positiv zu machen. Sie zeigt aber, woher das Muster kommt: einseitig sind alle
       Kreise gleich (−1), der Kern-Kreis wird erst durch das Mischen von links und rechts besonders. Register, Seed-Liste unverändert.
+30. Marc 20:00 (Karte „Doppelumlauf als Spinor deuten“): Umläufe aus Punkt 29 in die Spin-Gruppe gehoben (Kante exp(θX_a), θ: 0 → π/2, Hebung über γ-Matrizen;
+    `k_kummer_spinor_out.txt`). Jeder Kreis lebt im 4-dim Raum V = span{e_p, e_q, e_q⊕8, e_p⊕8} (X₈, X_d lassen V fest).
+    - Gemischte Kanten (Tafel aus Punkt 28): der Kern-Kreis ist im Vektorbild +1, gehoben aber −1, also eine echte volle Drehung (360°) mit Spinor-Vorzeichen.
+      Seine zwei Kanten-Drehungen vertauschen (sie liegen in verschiedenen SU(2)-Faktoren von Spin(4)).
+    - Die drei übrigen Kreise (Vektorbild −1): die Kanten antivertauschen (derselbe SU(2)-Faktor), gehoben ergibt der Umlauf ±ω, die Chiralität:
+      +1 auf der einen Spinor-Hälfte, −1 auf der anderen. Für Spinoren einer Händigkeit ist die Zeit dort also schon nach einem Umlauf positiv.
+    - Einseitige Kanten (nur links oder nur rechts): alle vier Kreise, auch der Kern-Kreis, geben ±ω.
+    - Zweimal umlaufen: +1 in jedem Fall, in V und in vollen 16 Dimensionen (Spinor-Raum 256, Stichprobe). Der doppelte Umlauf löscht jedes Vorzeichen.
+    - Einordnung: im Spinor-Bild tauschen Kern-Kreis und übrige Kreise die Rollen. Der Kern-Kreis trägt das echte 360°-Vorzeichen, die übrigen trennen nur nach
+      Händigkeit. Lesart (ungeprüft): positive Zeit auf allen Kreisen für eine Händigkeit, Anschluss an G linkshändig (H267) offen. Register, Seed-Liste unverändert.
