@@ -1,0 +1,367 @@
+======================================================================================================================
+H495 (k726)  Abstand der Lepton-Phase zu 2/9, K0-K3 gemaess Vorab_H495.md (ohne Urteil)
+======================================================================================================================
+
+K0  Kontrolle (mpmath, 40 Stellen)
+  m_mu/m_e aus den Polmassen ME, MMU = 206.768282988;  CODATA-Verhaeltnis RATIO = 206.7682827 +- 4.6e-6 (Differenz 2.88e-7, 0.0625 sigma)
+  (i)  rho = 1: delta* = 0.2222220470731 +- 4.0e-10; delta* - 2/9 = -1.751e-7 (-442.0 sigma);  Soll 0.2222220471
+  (iii) rho = 1, delta = 2/9: m_mu/m_e = 206.770315973 (Soll 206.770316); Abstand 442.02 sigma (Soll 442); relativ 9.834e-6
+  Delta_soll = relative Aenderung von m_mu/m_e, die rho = 1 und delta = 2/9 zugleich liefert: 9.83358e-6
+  m_tau/m_mu bei (rho, delta) = (1, 2/9): 16.8180467334; gemessen MTAU/MMU = 16.817691845 +- 0.000852;  Abweichung relativ 2.11e-5; m_tau = 1776.967497 MeV (0.4166 sigma)
+  m_tau bei festem m_e, m_mu (Messung), drei Lesarten:
+    K = 2/3 (delta* aus MMU/ME = 0.222222047098):                   m_tau = 1776.969027 MeV, 0.4336 sigma
+    delta = 2/9 (rho = 0.9999997868106, K - 2/3 = -1.421e-7):  m_tau = 1776.96651 MeV, 0.4057 sigma
+    beide (1, 2/9), Skala aus m_mu:                              m_tau = 1776.967497 MeV, 0.4166 sigma  (aber m_mu/m_e dann 206.770316)
+  Freier Fit der Brannen-Form (ohne P) an drei Massen, m_tau = 1776.93 +- 0.09:
+    m_tau-0.09 : rho = 0.999989073424 (rho-1 = -1.093e-5), K - 2/3 = -7.284e-6, delta = 0.222231022856 (delta - 2/9 = 8.801e-6)
+    m_tau      : rho = 0.999996695116 (rho-1 = -3.305e-6), K - 2/3 = -2.203e-6, delta = 0.222224761904 (delta - 2/9 = 2.54e-6)
+    m_tau+0.09 : rho = 1.00000431635 (rho-1 = 4.316e-6), K - 2/3 = 2.878e-6, delta = 0.222218501457 (delta - 2/9 = -3.721e-6)
+  => rho0 = 0.9999966951 +- 7.62e-6,  delta0 = 0.2222247619 +- 6.26e-6 (aus m_tau-Unsicherheit)
+
+======================================================================================================================
+K1  C1 (m(m) eine Schleife), C2 (zwei Schleifen), C3 (gemeinsame Skala)
+======================================================================================================================
+C2-Vorpruefung der Formel (Quelle arXiv:hep-ph/9803493 laut WebFetch-Zusammenfassung, NICHT im Original gegengelesen): QCD-Gegenprobe gegen die bekannte Zahl
+  M/m(m) = 1 + (4/3) a_s/pi + (a_s/pi)^2 (13.4434 - 1.0414 n_l) [Gray-Broadhurst-Grafe-Schilcher; Zahlen aus dem Gedaechtnis des Rechners, nicht aus einer abgerufenen Quelle]
+  (Erster Lauf: Zerlegung mit n_l = Zahl LEICHTER Flavours ergab K um genau 1.0414 zu gross, also c2 mit n = n_leicht + 1 (n = alle Flavours inkl. des schweren): hier beide Lesarten)
+   n_leicht = 0: Zerlegung mit n = n_leicht: K = 14.484763;  mit n = n_leicht + 1: K = 13.443396;  13.4434 - 1.0414 n_leicht = 13.4434
+   n_leicht = 3: Zerlegung mit n = n_leicht: K = 11.360662;  mit n = n_leicht + 1: K = 10.319296;  13.4434 - 1.0414 n_leicht = 10.3192
+   n_leicht = 5: Zerlegung mit n = n_leicht: K = 9.2779286;  mit n = n_leicht + 1: K = 8.2365617;  13.4434 - 1.0414 n_leicht = 8.2364
+  QED-Grenzwert: c1 = 4 + 3L, c2(L=0, n=0) = 51.647415 (WebFetch-Zusammenfassung: 51.647), n-Koeffizient bei L = 0: -(71/6 + 8 zeta2) = -24.992806
+
+Polmassen als Referenz (Delta = 0):
+  Polmassen                            | rel. Aend. m_mu/m_e =          0.0 | Verh. zu Delta_soll =       0.0 | m_tau/m_mu:          0.0 | delta*-2/9 =   -1.7512e-7 | K(delta=2/9)-2/3 =   -1.4213e-7 | Rest (1,2/9)-Vorh. gg. neues Verh. =    9.8322e-6 | Referenz
+      3-Massen-Fit: rho-1 = -3.3049e-6, K-2/3 = -2.2033e-6, delta-2/9 = 2.5397e-6;  m_tau(1,2/9; Skala m_mu) = 1776.9675 MeV gegen m_tau' = 1776.93 (0.417 sigma mit sigma' = 0.09)
+
+C1  m_i(m_i) = M_i (1 - alpha(m_i)/pi);  Kopplung MS-bar-Lauf mit Leptonschleifen (e ab m_e, mu ab m_mu, tau ab m_tau; Schwellen = Polmassen), Hadronen weggelassen
+     C1a  alpha(e) = 1/137.0359992, m_e(m_e) = 0.509811991693 MeV
+     C1a  alpha(mu) = 1/135.9050964, m_mu(m_mu) = 105.410907919 MeV
+     C1a  alpha(tau) = 1/134.7077257, m_tau(m_tau) = 1772.73117337 MeV
+  C1a  alpha_MS, nur Leptonen          | rel. Aend. m_mu/m_e =   -1.9374e-5 | Verh. zu Delta_soll =     -1.97 | m_tau/m_mu:   -2.0867e-5 | delta*-2/9 =    -5.202e-7 | K(delta=2/9)-2/3 =   -4.2218e-7 | Rest (1,2/9)-Vorh. gg. neues Verh. =    2.9207e-5 | C1: Leptonschleifen; Hadronen fehlen (Grenze)
+      3-Massen-Fit: rho-1 = -6.7003e-6, K-2/3 = -4.4668e-6, delta-2/9 = 4.9838e-6;  m_tau(1,2/9; Skala m_mu) = 1772.80558 MeV gegen m_tau' = 1772.73117 (0.829 sigma mit sigma' = 0.0898)
+     C1b  alpha(e) = 1/137.0168446, m_e(m_e) = 0.509811825759 MeV
+     C1b  alpha(mu) = 1/136.0626915, m_mu(m_mu) = 105.411194549 MeV
+     C1b  alpha(tau) = 1/135.0400356, m_tau(m_tau) = 1772.74150595 MeV
+  C1b  alpha_eff(Q=m), nur Leptonen    | rel. Aend. m_mu/m_e =   -1.6329e-5 | Verh. zu Delta_soll =    -1.661 | m_tau/m_mu:   -1.7758e-5 | delta*-2/9 =   -4.6597e-7 | K(delta=2/9)-2/3 =   -3.7817e-7 | Rest (1,2/9)-Vorh. gg. neues Verh. =    2.6162e-5 | C1: Leptonschleifen; Hadronen fehlen (Grenze)
+      3-Massen-Fit: rho-1 = -6.1923e-6, K-2/3 = -4.1282e-6, delta-2/9 = 4.6207e-6;  m_tau(1,2/9; Skala m_mu) = 1772.8104 MeV gegen m_tau' = 1772.74151 (0.767 sigma mit sigma' = 0.0898)
+     C1h  alpha(e) = 1/137.0359989, m_e(m_e) = 0.50981199169 MeV
+     C1h  alpha(mu) = 1/135.8923965, m_mu(m_mu) = 105.410884792 MeV
+     C1h  alpha(tau) = 1/133.9497548, m_tau(m_tau) = 1772.7074138 MeV
+  C1h  alpha_MS + grobes Delta alpha_had | rel. Aend. m_mu/m_e =   -1.9593e-5 | Verh. zu Delta_soll =    -1.992 | m_tau/m_mu:   -3.4051e-5 | delta*-2/9 =   -5.2411e-7 | K(delta=2/9)-2/3 =   -4.2536e-7 | Rest (1,2/9)-Vorh. gg. neues Verh. =    2.9426e-5 | C1: Leptonschleifen + grobe Hadronen (Gitter, vorlaeufig; bei m_mu lineare Extrapolation = Untergrenze, bei m_e vernachlaessigt)
+      3-Massen-Fit: rho-1 = -8.687e-6, K-2/3 = -5.7913e-6, delta-2/9 = 6.6119e-6;  m_tau(1,2/9; Skala m_mu) = 1772.80519 MeV gegen m_tau' = 1772.70741 (1.09 sigma mit sigma' = 0.0898)
+  alpha_had-Eingaben (C1h): Delta alpha_had(m_mu) ~ 9.388665235484458e-05 (linear extrapoliert, eigene Naeherung), Delta alpha_had(m_tau) ~ 0.0056340629486267 (Interpolation Q^2 = 3 und 4 GeV^2 aus Tab. 3)
+
+C2  Zwei-Schleifen-Term (QED, n = Zahl aller Leptonen bis einschliesslich des betrachteten: e 1, mu 2, tau 3 (siehe QCD-Gegenprobe); schwerere Leptonen und Hadronen entkoppelt/vernachlaessigt; Massenkorrekturen der leichten Linie O(m_l/M) ~ 1% des n_l-Terms vernachlaessigt).
+     C2a  e: m(m) = 0.50981428772; 1-Schleifen-Anteil alpha/pi = 0.00232282, 2-Schleifen-Koeff. c2/16 (L = -0.004642, n = 1) = 1.66451 in (alpha/pi)^2
+     C2a  mu: m(m) = 105.412287139; 1-Schleifen-Anteil alpha/pi = 0.00234215, 2-Schleifen-Koeff. c2/16 (L = -0.004664, n = 2) = 0.104981 in (alpha/pi)^2
+     C2a  tau: m(m) = 1772.7701275; 1-Schleifen-Anteil alpha/pi = 0.00236297, 2-Schleifen-Koeff. c2/16 (L = -0.004688, n = 3) = -1.45453 in (alpha/pi)^2
+  C2a  alpha_MS, 2 Schleifen           | rel. Aend. m_mu/m_e =   -1.0793e-5 | Verh. zu Delta_soll =    -1.098 | m_tau/m_mu:   -1.1978e-5 | delta*-2/9 =   -3.6737e-7 | K(delta=2/9)-2/3 =   -2.9815e-7 | Rest (1,2/9)-Vorh. gg. neues Verh. =    2.0626e-5 | C2: Formel aus Quelle (WebFetch-Auszug) + QCD-Gegenpruefung, siehe oben
+      3-Massen-Fit: rho-1 = -5.2495e-6, K-2/3 = -3.4997e-6, delta-2/9 = 3.9449e-6;  m_tau(1,2/9; Skala m_mu) = 1772.82877 MeV gegen m_tau' = 1772.77013 (0.653 sigma mit sigma' = 0.0898)
+  Zerlegung bei O(alpha^2), m_mu/m_e: Lauf-Anteil -(alpha(m_mu)-alpha0)/pi = -1.9337e-5; n_l-Anteil der Zwei-Schleifen-Beziehung ~ +(alpha/pi)^2 (71/6+8 zeta2)/16 = 8.428e-6
+
+C3  gemeinsame Skala: m_i(mu) = m_i(m_i) exp(-(3/(2 pi)) int_{ln m_i}^{ln mu} alpha dln mu'), gamma_m = 3 alpha/(2 pi), alpha mit Lepton-Lauf (analytisch, Schwellen bei Polmassen), Hadronen weggelassen
+  C3 Polmassen (m( RG    mu = m_e      | rel. Aend. m_mu/m_e =     0.018829 | Verh. zu Delta_soll =    1915.0 | m_tau/m_mu:      0.01001 | delta*-2/9 =   0.00033083 | K(delta=2/9)-2/3 =   0.00026822 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018471 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017378, K-2/3 = 0.0011595, delta-2/9 = -0.0010958;  m_tau(1,2/9; Skala m_mu) = 1810.42546 MeV gegen m_tau' = 1828.50849 (-195.0 sigma mit sigma' = 0.0926)
+  C3 Polmassen (m( RG    mu = m_mu     | rel. Aend. m_mu/m_e =     0.018829 | Verh. zu Delta_soll =    1915.0 | m_tau/m_mu:      0.01001 | delta*-2/9 =   0.00033083 | K(delta=2/9)-2/3 =   0.00026822 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018471 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017378, K-2/3 = 0.0011595, delta-2/9 = -0.0010958;  m_tau(1,2/9; Skala m_mu) = 1776.9675 MeV gegen m_tau' = 1794.71634 (-195.0 sigma mit sigma' = 0.0909)
+  C3 Polmassen (m( RG    mu = m_tau    | rel. Aend. m_mu/m_e =     0.018829 | Verh. zu Delta_soll =    1915.0 | m_tau/m_mu:      0.01001 | delta*-2/9 =   0.00033083 | K(delta=2/9)-2/3 =   0.00026822 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018471 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017378, K-2/3 = 0.0011595, delta-2/9 = -0.0010958;  m_tau(1,2/9; Skala m_mu) = 1759.35706 MeV gegen m_tau' = 1776.93 (-195.0 sigma mit sigma' = 0.09)
+  C3 Polmassen (m( RG    mu = M_Z      | rel. Aend. m_mu/m_e =     0.018829 | Verh. zu Delta_soll =    1915.0 | m_tau/m_mu:      0.01001 | delta*-2/9 =   0.00033083 | K(delta=2/9)-2/3 =   0.00026822 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018471 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017378, K-2/3 = 0.0011595, delta-2/9 = -0.0010958;  m_tau(1,2/9; Skala m_mu) = 1734.74189 MeV gegen m_tau' = 1752.06897 (-195.0 sigma mit sigma' = 0.0887)
+  C3 Polmassen (m( fix0  mu = m_e      | rel. Aend. m_mu/m_e =     0.018577 | Verh. zu Delta_soll =    1889.0 | m_tau/m_mu:    0.0096546 | delta*-2/9 =   0.00032645 | K(delta=2/9)-2/3 =   0.00026468 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018228 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0016818, K-2/3 = 0.0011221, delta-2/9 = -0.0010543;  m_tau(1,2/9; Skala m_mu) = 1809.97736 MeV gegen m_tau' = 1827.41349 (-188.0 sigma mit sigma' = 0.0926)
+  C3 Polmassen (m( fix0  mu = m_mu     | rel. Aend. m_mu/m_e =     0.018928 | Verh. zu Delta_soll =    1925.0 | m_tau/m_mu:     0.009834 | delta*-2/9 =   0.00033255 | K(delta=2/9)-2/3 =   0.00026962 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018567 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017129, K-2/3 = 0.0011429, delta-2/9 = -0.0010738;  m_tau(1,2/9; Skala m_mu) = 1776.9675 MeV gegen m_tau' = 1794.40433 (-192.0 sigma mit sigma' = 0.0909)
+  C3 Polmassen (m( fix0  mu = m_tau    | rel. Aend. m_mu/m_e =      0.01912 | Verh. zu Delta_soll =    1944.0 | m_tau/m_mu:    0.0099317 | delta*-2/9 =   0.00033588 | K(delta=2/9)-2/3 =   0.00027231 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018751 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017299, K-2/3 = 0.0011543, delta-2/9 = -0.0010844;  m_tau(1,2/9; Skala m_mu) = 1759.4928 MeV gegen m_tau' = 1776.93 (-194.0 sigma mit sigma' = 0.09)
+  C3 Polmassen (m( fix0  mu = M_Z      | rel. Aend. m_mu/m_e =     0.019394 | Verh. zu Delta_soll =    1972.0 | m_tau/m_mu:     0.010071 | delta*-2/9 =   0.00034063 | K(delta=2/9)-2/3 =   0.00027616 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.019015 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017541, K-2/3 = 0.0011704, delta-2/9 = -0.0010995;  m_tau(1,2/9; Skala m_mu) = 1735.11099 MeV gegen m_tau' = 1752.54871 (-196.0 sigma mit sigma' = 0.0888)
+  C3 Polmassen (m( fixmu mu = m_e      | rel. Aend. m_mu/m_e =     0.018577 | Verh. zu Delta_soll =    1889.0 | m_tau/m_mu:    0.0096546 | delta*-2/9 =   0.00032645 | K(delta=2/9)-2/3 =   0.00026468 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018228 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0016818, K-2/3 = 0.0011221, delta-2/9 = -0.0010543;  m_tau(1,2/9; Skala m_mu) = 1809.97736 MeV gegen m_tau' = 1827.41349 (-188.0 sigma mit sigma' = 0.0926)
+  C3 Polmassen (m( fixmu mu = m_mu     | rel. Aend. m_mu/m_e =     0.019089 | Verh. zu Delta_soll =    1941.0 | m_tau/m_mu:    0.0099159 | delta*-2/9 =   0.00033534 | K(delta=2/9)-2/3 =   0.00027188 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018722 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0017272, K-2/3 = 0.0011524, delta-2/9 = -0.0010827;  m_tau(1,2/9; Skala m_mu) = 1776.9675 MeV gegen m_tau' = 1794.5498 (-193.0 sigma mit sigma' = 0.0909)
+  C3 Polmassen (m( fixmu mu = m_tau    | rel. Aend. m_mu/m_e =      0.01946 | Verh. zu Delta_soll =    1979.0 | m_tau/m_mu:     0.010105 | delta*-2/9 =   0.00034178 | K(delta=2/9)-2/3 =   0.00027709 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.019079 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.00176, K-2/3 = 0.0011744, delta-2/9 = -0.0011032;  m_tau(1,2/9; Skala m_mu) = 1759.19064 MeV gegen m_tau' = 1776.93 (-197.0 sigma mit sigma' = 0.09)
+  C3 Polmassen (m( fixmu mu = M_Z      | rel. Aend. m_mu/m_e =     0.020135 | Verh. zu Delta_soll =    2048.0 | m_tau/m_mu:     0.010449 | delta*-2/9 =   0.00035348 | K(delta=2/9)-2/3 =   0.00028657 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.019728 | C3, Start: Polmassen (m(M) = M)
+      3-Massen-Fit: rho-1 = 0.0018197, K-2/3 = 0.0012142, delta-2/9 = -0.0011404;  m_tau(1,2/9; Skala m_mu) = 1733.57974 MeV gegen m_tau' = 1751.65676 (-204.0 sigma mit sigma' = 0.0887)
+  C3 C1 m_i(m_i)   RG    mu = m_e      | rel. Aend. m_mu/m_e =     0.018809 | Verh. zu Delta_soll =    1913.0 | m_tau/m_mu:    0.0099885 | delta*-2/9 =   0.00033049 | K(delta=2/9)-2/3 =   0.00026795 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018452 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017344, K-2/3 = 0.0011573, delta-2/9 = -0.0010934;  m_tau(1,2/9; Skala m_mu) = 1806.18518 MeV gegen m_tau' = 1824.18779 (-195.0 sigma mit sigma' = 0.0924)
+  C3 C1 m_i(m_i)   RG    mu = m_mu     | rel. Aend. m_mu/m_e =     0.018809 | Verh. zu Delta_soll =    1913.0 | m_tau/m_mu:    0.0099885 | delta*-2/9 =   0.00033049 | K(delta=2/9)-2/3 =   0.00026795 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018452 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017344, K-2/3 = 0.0011573, delta-2/9 = -0.0010934;  m_tau(1,2/9; Skala m_mu) = 1772.80558 MeV gegen m_tau' = 1790.47548 (-195.0 sigma mit sigma' = 0.0907)
+  C3 C1 m_i(m_i)   RG    mu = m_tau    | rel. Aend. m_mu/m_e =     0.018809 | Verh. zu Delta_soll =    1913.0 | m_tau/m_mu:    0.0099885 | delta*-2/9 =   0.00033049 | K(delta=2/9)-2/3 =   0.00026795 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018452 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017344, K-2/3 = 0.0011573, delta-2/9 = -0.0010934;  m_tau(1,2/9; Skala m_mu) = 1755.23638 MeV gegen m_tau' = 1772.73117 (-195.0 sigma mit sigma' = 0.0898)
+  C3 C1 m_i(m_i)   RG    mu = M_Z      | rel. Aend. m_mu/m_e =     0.018809 | Verh. zu Delta_soll =    1913.0 | m_tau/m_mu:    0.0099885 | delta*-2/9 =   0.00033049 | K(delta=2/9)-2/3 =   0.00026795 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018452 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017344, K-2/3 = 0.0011573, delta-2/9 = -0.0010934;  m_tau(1,2/9; Skala m_mu) = 1730.67886 MeV gegen m_tau' = 1747.92888 (-195.0 sigma mit sigma' = 0.0885)
+  C3 C1 m_i(m_i)   fix0  mu = m_e      | rel. Aend. m_mu/m_e =     0.018557 | Verh. zu Delta_soll =    1887.0 | m_tau/m_mu:    0.0096336 | delta*-2/9 =   0.00032611 | K(delta=2/9)-2/3 =    0.0002644 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018209 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0016784, K-2/3 = 0.0011199, delta-2/9 = -0.0010519;  m_tau(1,2/9; Skala m_mu) = 1805.73812 MeV gegen m_tau' = 1823.09537 (-188.0 sigma mit sigma' = 0.0923)
+  C3 C1 m_i(m_i)   fix0  mu = m_mu     | rel. Aend. m_mu/m_e =     0.018908 | Verh. zu Delta_soll =    1923.0 | m_tau/m_mu:    0.0098129 | delta*-2/9 =   0.00033221 | K(delta=2/9)-2/3 =   0.00026934 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018548 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017096, K-2/3 = 0.0011407, delta-2/9 = -0.0010713;  m_tau(1,2/9; Skala m_mu) = 1772.80558 MeV gegen m_tau' = 1790.16421 (-191.0 sigma mit sigma' = 0.0907)
+  C3 C1 m_i(m_i)   fix0  mu = m_tau    | rel. Aend. m_mu/m_e =       0.0191 | Verh. zu Delta_soll =    1942.0 | m_tau/m_mu:    0.0099106 | delta*-2/9 =   0.00033553 | K(delta=2/9)-2/3 =   0.00027204 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018732 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017265, K-2/3 = 0.001152, delta-2/9 = -0.0010819;  m_tau(1,2/9; Skala m_mu) = 1755.37181 MeV gegen m_tau' = 1772.73117 (-193.0 sigma mit sigma' = 0.0898)
+  C3 C1 m_i(m_i)   fix0  mu = M_Z      | rel. Aend. m_mu/m_e =     0.019374 | Verh. zu Delta_soll =    1970.0 | m_tau/m_mu:      0.01005 | delta*-2/9 =   0.00034028 | K(delta=2/9)-2/3 =   0.00027588 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018996 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017507, K-2/3 = 0.0011682, delta-2/9 = -0.0010971;  m_tau(1,2/9; Skala m_mu) = 1731.04711 MeV gegen m_tau' = 1748.40749 (-196.0 sigma mit sigma' = 0.0886)
+  C3 C1 m_i(m_i)   fixmu mu = m_e      | rel. Aend. m_mu/m_e =     0.018557 | Verh. zu Delta_soll =    1887.0 | m_tau/m_mu:    0.0096336 | delta*-2/9 =   0.00032611 | K(delta=2/9)-2/3 =    0.0002644 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018209 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0016784, K-2/3 = 0.0011199, delta-2/9 = -0.0010519;  m_tau(1,2/9; Skala m_mu) = 1805.73812 MeV gegen m_tau' = 1823.09537 (-188.0 sigma mit sigma' = 0.0923)
+  C3 C1 m_i(m_i)   fixmu mu = m_mu     | rel. Aend. m_mu/m_e =     0.019069 | Verh. zu Delta_soll =    1939.0 | m_tau/m_mu:    0.0098948 | delta*-2/9 =     0.000335 | K(delta=2/9)-2/3 =    0.0002716 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018703 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017238, K-2/3 = 0.0011502, delta-2/9 = -0.0010802;  m_tau(1,2/9; Skala m_mu) = 1772.80558 MeV gegen m_tau' = 1790.30934 (-193.0 sigma mit sigma' = 0.0907)
+  C3 C1 m_i(m_i)   fixmu mu = m_tau    | rel. Aend. m_mu/m_e =      0.01944 | Verh. zu Delta_soll =    1977.0 | m_tau/m_mu:     0.010084 | delta*-2/9 =   0.00034144 | K(delta=2/9)-2/3 =   0.00027682 | Rest (1,2/9)-Vorh. gg. neues Verh. =     -0.01906 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017566, K-2/3 = 0.0011721, delta-2/9 = -0.0011007;  m_tau(1,2/9; Skala m_mu) = 1755.07035 MeV gegen m_tau' = 1772.73117 (-197.0 sigma mit sigma' = 0.0898)
+  C3 C1 m_i(m_i)   fixmu mu = M_Z      | rel. Aend. m_mu/m_e =     0.020116 | Verh. zu Delta_soll =    2046.0 | m_tau/m_mu:     0.010428 | delta*-2/9 =   0.00035314 | K(delta=2/9)-2/3 =   0.00028629 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.019709 | C3, Start: C1 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0018163, K-2/3 = 0.001212, delta-2/9 = -0.001138;  m_tau(1,2/9; Skala m_mu) = 1729.51944 MeV gegen m_tau' = 1747.51765 (-203.0 sigma mit sigma' = 0.0885)
+  C3 C2 m_i(m_i)   RG    mu = m_e      | rel. Aend. m_mu/m_e =     0.018818 | Verh. zu Delta_soll =    1914.0 | m_tau/m_mu:    0.0099975 | delta*-2/9 =   0.00033064 | K(delta=2/9)-2/3 =   0.00026807 | Rest (1,2/9)-Vorh. gg. neues Verh. =     -0.01846 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017358, K-2/3 = 0.0011582, delta-2/9 = -0.0010944;  m_tau(1,2/9; Skala m_mu) = 1806.20881 MeV gegen m_tau' = 1824.22787 (-195.0 sigma mit sigma' = 0.0924)
+  C3 C2 m_i(m_i)   RG    mu = m_mu     | rel. Aend. m_mu/m_e =     0.018818 | Verh. zu Delta_soll =    1914.0 | m_tau/m_mu:    0.0099975 | delta*-2/9 =   0.00033064 | K(delta=2/9)-2/3 =   0.00026807 | Rest (1,2/9)-Vorh. gg. neues Verh. =     -0.01846 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017358, K-2/3 = 0.0011582, delta-2/9 = -0.0010944;  m_tau(1,2/9; Skala m_mu) = 1772.82877 MeV gegen m_tau' = 1790.51483 (-195.0 sigma mit sigma' = 0.0907)
+  C3 C2 m_i(m_i)   RG    mu = m_tau    | rel. Aend. m_mu/m_e =     0.018818 | Verh. zu Delta_soll =    1914.0 | m_tau/m_mu:    0.0099975 | delta*-2/9 =   0.00033064 | K(delta=2/9)-2/3 =   0.00026807 | Rest (1,2/9)-Vorh. gg. neues Verh. =     -0.01846 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017358, K-2/3 = 0.0011582, delta-2/9 = -0.0010944;  m_tau(1,2/9; Skala m_mu) = 1755.25935 MeV gegen m_tau' = 1772.77013 (-195.0 sigma mit sigma' = 0.0898)
+  C3 C2 m_i(m_i)   RG    mu = M_Z      | rel. Aend. m_mu/m_e =     0.018818 | Verh. zu Delta_soll =    1914.0 | m_tau/m_mu:    0.0099975 | delta*-2/9 =   0.00033064 | K(delta=2/9)-2/3 =   0.00026807 | Rest (1,2/9)-Vorh. gg. neues Verh. =     -0.01846 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017358, K-2/3 = 0.0011582, delta-2/9 = -0.0010944;  m_tau(1,2/9; Skala m_mu) = 1730.70151 MeV gegen m_tau' = 1747.96729 (-195.0 sigma mit sigma' = 0.0885)
+  C3 C2 m_i(m_i)   fix0  mu = m_e      | rel. Aend. m_mu/m_e =     0.018566 | Verh. zu Delta_soll =    1888.0 | m_tau/m_mu:    0.0096426 | delta*-2/9 =   0.00032626 | K(delta=2/9)-2/3 =   0.00026452 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018217 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0016798, K-2/3 = 0.0011208, delta-2/9 = -0.0010529;  m_tau(1,2/9; Skala m_mu) = 1805.76175 MeV gegen m_tau' = 1823.13543 (-188.0 sigma mit sigma' = 0.0923)
+  C3 C2 m_i(m_i)   fix0  mu = m_mu     | rel. Aend. m_mu/m_e =     0.018917 | Verh. zu Delta_soll =    1924.0 | m_tau/m_mu:    0.0098219 | delta*-2/9 =   0.00033236 | K(delta=2/9)-2/3 =   0.00026947 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018556 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.001711, K-2/3 = 0.0011416, delta-2/9 = -0.0010724;  m_tau(1,2/9; Skala m_mu) = 1772.82877 MeV gegen m_tau' = 1790.20355 (-192.0 sigma mit sigma' = 0.0907)
+  C3 C2 m_i(m_i)   fix0  mu = m_tau    | rel. Aend. m_mu/m_e =     0.019109 | Verh. zu Delta_soll =    1943.0 | m_tau/m_mu:    0.0099196 | delta*-2/9 =   0.00033569 | K(delta=2/9)-2/3 =   0.00027216 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018741 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.001728, K-2/3 = 0.001153, delta-2/9 = -0.001083;  m_tau(1,2/9; Skala m_mu) = 1755.39478 MeV gegen m_tau' = 1772.77013 (-194.0 sigma mit sigma' = 0.0898)
+  C3 C2 m_i(m_i)   fix0  mu = M_Z      | rel. Aend. m_mu/m_e =     0.019383 | Verh. zu Delta_soll =    1971.0 | m_tau/m_mu:     0.010059 | delta*-2/9 =   0.00034044 | K(delta=2/9)-2/3 =   0.00027601 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.019004 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017522, K-2/3 = 0.0011692, delta-2/9 = -0.0010981;  m_tau(1,2/9; Skala m_mu) = 1731.06976 MeV gegen m_tau' = 1748.44591 (-196.0 sigma mit sigma' = 0.0886)
+  C3 C2 m_i(m_i)   fixmu mu = m_e      | rel. Aend. m_mu/m_e =     0.018566 | Verh. zu Delta_soll =    1888.0 | m_tau/m_mu:    0.0096426 | delta*-2/9 =   0.00032626 | K(delta=2/9)-2/3 =   0.00026452 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018217 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0016798, K-2/3 = 0.0011208, delta-2/9 = -0.0010529;  m_tau(1,2/9; Skala m_mu) = 1805.76175 MeV gegen m_tau' = 1823.13543 (-188.0 sigma mit sigma' = 0.0923)
+  C3 C2 m_i(m_i)   fixmu mu = m_mu     | rel. Aend. m_mu/m_e =     0.019078 | Verh. zu Delta_soll =    1940.0 | m_tau/m_mu:    0.0099038 | delta*-2/9 =   0.00033515 | K(delta=2/9)-2/3 =   0.00027172 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.018711 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017252, K-2/3 = 0.0011511, delta-2/9 = -0.0010813;  m_tau(1,2/9; Skala m_mu) = 1772.82877 MeV gegen m_tau' = 1790.34868 (-193.0 sigma mit sigma' = 0.0907)
+  C3 C2 m_i(m_i)   fixmu mu = m_tau    | rel. Aend. m_mu/m_e =     0.019449 | Verh. zu Delta_soll =    1978.0 | m_tau/m_mu:     0.010093 | delta*-2/9 =   0.00034159 | K(delta=2/9)-2/3 =   0.00027694 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.019068 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0017581, K-2/3 = 0.0011731, delta-2/9 = -0.0011018;  m_tau(1,2/9; Skala m_mu) = 1755.09332 MeV gegen m_tau' = 1772.77013 (-197.0 sigma mit sigma' = 0.0898)
+  C3 C2 m_i(m_i)   fixmu mu = M_Z      | rel. Aend. m_mu/m_e =     0.020124 | Verh. zu Delta_soll =    2047.0 | m_tau/m_mu:     0.010437 | delta*-2/9 =   0.00035329 | K(delta=2/9)-2/3 =   0.00028642 | Rest (1,2/9)-Vorh. gg. neues Verh. =    -0.019718 | C3, Start: C2 m_i(m_i)
+      3-Massen-Fit: rho-1 = 0.0018178, K-2/3 = 0.0012129, delta-2/9 = -0.001139;  m_tau(1,2/9; Skala m_mu) = 1729.54207 MeV gegen m_tau' = 1747.55605 (-204.0 sigma mit sigma' = 0.0885)
+  Anmerkung: bei Lauf mit demselben gamma_m(alpha) fuer alle Leptonen ist jedes Massenverhaeltnis von mu unabhaengig (RG-Modus; die Zeilen zu verschiedenen mu sind gleich bis auf Rundung). Nur die 'fix'-Modi haengen von mu ab.
+
+C3-Literatur: Xing, Zhang, Zhou, arXiv:0712.1419 (Tab. III/IV laut WebFetch-Auszug, im Original nicht gegengelesen), laufende Massen bei M_Z (Lauf: SM, QED + QCD + EW, eine Schleife in Gl. 19 fuer Leptonen):
+  M_Z      : m_mu/m_e = 211.1065251 (rel. Aend. 0.020981), delta* - 2/9 = 0.00036812, K = 0.6679287284 (K - 2/3 = 0.0012621); Fit: rho-1 = 0.0018913, delta-2/9 = -0.0011846
+  1 TeV    : m_mu/m_e = 211.1065266 (rel. Aend. 0.020981), delta* - 2/9 = 0.00036812, K = 0.6679293258 (K - 2/3 = 0.0012627); Fit: rho-1 = 0.0018922, delta-2/9 = -0.0011853
+  m_t(m_t) : m_mu/m_e = 211.1468257 (rel. Aend. 0.021176), delta* - 2/9 = 0.00037149, K = 0.6679403972 (K - 2/3 = 0.0012737); Fit: rho-1 = 0.0019088, delta-2/9 = -0.0011955
+  H154 (Vorab): Laufen an gemeinsame Skala aendert K um 1,2e-3.
+
+======================================================================================================================
+K2/K3  Volles Modell C(rho, delta_e) + P (Definitionen wie k659: k658-Kopf, k525_modell.py)
+======================================================================================================================
+  P: kap = lam * 6 sqrt(2/3) sin(phi/2), lam = 0.666667, phi = x = 0.0395773407, Lage a = -a0 + (-1) x/2 mit a0 = 30.0; s = +-1 (Bit SA); START_D = 132.732385 Grad
+  MASSES = (0.51099895, 105.6583755, 1776.93)
+
+K2 / C4  vier Varianten (a)-(d); mit P (s = +1 und s = -1) und ohne P. Klassen delta = 2/9 + {0, 120, 240} Grad; zur Kontrolle auch delta -> -delta.
+
+  ---- mit P, s = +1 (|P|_max = 0.037304) ----
+  [delta_t = +(2/9) =   12.7324 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 211.0030749 (+920607.0 sigma, rel. +2.048e-02); m_tau = 1782.05846 MeV (+56.98 sigma, rel. +2.886e-03); m_tau/m_mu = 16.866230 (gem. 16.817692, rel. +2.886e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 12.711830 Grad, delta - delta_t = -3.5893e-04 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99956287 (rho - 1 = -4.3713e-04); m_tau = 1780.03072 MeV (+34.45 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 12.744756 Grad, delta - delta_t = +2.1573e-04 rad  (= +0.01236 Grad)
+  [delta_t = -(2/9) =  347.2676 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 211.0030749 (+920607.0 sigma, rel. +2.048e-02); m_tau = 1782.05846 MeV (+56.98 sigma, rel. +2.886e-03); m_tau/m_mu = 16.866230 (gem. 16.817692, rel. +2.886e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 347.288170 Grad, delta - delta_t = +3.5893e-04 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99956287 (rho - 1 = -4.3713e-04); m_tau = 1780.03072 MeV (+34.45 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 347.255244 Grad, delta - delta_t = -2.1573e-04 rad  (= -0.01236 Grad)
+  [delta_t = +(2/9+120) =  132.7324 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 234.9506639 (+6126604.6 sigma, rel. +1.363e-01); m_tau = 1765.89669 MeV (-122.59 sigma, rel. -6.209e-03); m_tau/m_mu = 16.713267 (gem. 16.817692, rel. -6.209e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 132.604727 Grad, delta - delta_t = -2.2282e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99729993 (rho - 1 = -2.7001e-03); m_tau = 1753.50926 MeV (-260.23 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 132.637720 Grad, delta - delta_t = -1.6524e-03 rad  (= -0.09468 Grad)
+  [delta_t = -(2/9+120) =  227.2676 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 234.9506639 (+6126604.6 sigma, rel. +1.363e-01); m_tau = 1765.89669 MeV (-122.59 sigma, rel. -6.209e-03); m_tau/m_mu = 16.713267 (gem. 16.817692, rel. -6.209e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 227.395273 Grad, delta - delta_t = +2.2282e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99729993 (rho - 1 = -2.7001e-03); m_tau = 1753.50926 MeV (-260.23 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 227.362280 Grad, delta - delta_t = +1.6524e-03 rad  (= +0.09468 Grad)
+  [delta_t = +(2/9+240) =  252.7324 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 229.1122251 (+4857378.8 sigma, rel. +1.081e-01); m_tau = 1769.59932 MeV (-81.45 sigma, rel. -4.125e-03); m_tau/m_mu = 16.748311 (gem. 16.817692, rel. -4.125e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 252.629321 Grad, delta - delta_t = -1.7990e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99782140 (rho - 1 = -2.1786e-03); m_tau = 1759.57885 MeV (-192.79 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 252.662356 Grad, delta - delta_t = -1.2224e-03 rad  (= -0.07004 Grad)
+  [delta_t = -(2/9+240) =  107.2676 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 229.1122251 (+4857378.8 sigma, rel. +1.081e-01); m_tau = 1769.59932 MeV (-81.45 sigma, rel. -4.125e-03); m_tau/m_mu = 16.748311 (gem. 16.817692, rel. -4.125e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 107.370679 Grad, delta - delta_t = +1.7990e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99782140 (rho - 1 = -2.1786e-03); m_tau = 1759.57885 MeV (-192.79 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 107.337644 Grad, delta - delta_t = +1.2224e-03 rad  (= +0.07004 Grad)
+
+  ---- mit P, s = -1 (|P|_max = 0.037304) ----
+  [delta_t = +(2/9) =   12.7324 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 211.0030749 (+920607.0 sigma, rel. +2.048e-02); m_tau = 1782.05846 MeV (+56.98 sigma, rel. +2.886e-03); m_tau/m_mu = 16.866230 (gem. 16.817692, rel. +2.886e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 12.711830 Grad, delta - delta_t = -3.5893e-04 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99956287 (rho - 1 = -4.3713e-04); m_tau = 1780.03072 MeV (+34.45 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 12.744756 Grad, delta - delta_t = +2.1573e-04 rad  (= +0.01236 Grad)
+  [delta_t = -(2/9) =  347.2676 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 211.0030749 (+920607.0 sigma, rel. +2.048e-02); m_tau = 1782.05846 MeV (+56.98 sigma, rel. +2.886e-03); m_tau/m_mu = 16.866230 (gem. 16.817692, rel. +2.886e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 347.288170 Grad, delta - delta_t = +3.5893e-04 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99956287 (rho - 1 = -4.3713e-04); m_tau = 1780.03072 MeV (+34.45 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 347.255244 Grad, delta - delta_t = -2.1573e-04 rad  (= -0.01236 Grad)
+  [delta_t = +(2/9+120) =  132.7324 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 234.9506639 (+6126604.6 sigma, rel. +1.363e-01); m_tau = 1765.89669 MeV (-122.59 sigma, rel. -6.209e-03); m_tau/m_mu = 16.713267 (gem. 16.817692, rel. -6.209e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 132.604727 Grad, delta - delta_t = -2.2282e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99729993 (rho - 1 = -2.7001e-03); m_tau = 1753.50926 MeV (-260.23 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 132.637720 Grad, delta - delta_t = -1.6524e-03 rad  (= -0.09468 Grad)
+  [delta_t = -(2/9+120) =  227.2676 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 234.9506639 (+6126604.6 sigma, rel. +1.363e-01); m_tau = 1765.89669 MeV (-122.59 sigma, rel. -6.209e-03); m_tau/m_mu = 16.713267 (gem. 16.817692, rel. -6.209e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 227.395273 Grad, delta - delta_t = +2.2282e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99729993 (rho - 1 = -2.7001e-03); m_tau = 1753.50926 MeV (-260.23 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 227.362280 Grad, delta - delta_t = +1.6524e-03 rad  (= +0.09468 Grad)
+  [delta_t = +(2/9+240) =  252.7324 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 229.1122251 (+4857378.8 sigma, rel. +1.081e-01); m_tau = 1769.59932 MeV (-81.45 sigma, rel. -4.125e-03); m_tau/m_mu = 16.748311 (gem. 16.817692, rel. -4.125e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 252.629321 Grad, delta - delta_t = -1.7990e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99782140 (rho - 1 = -2.1786e-03); m_tau = 1759.57885 MeV (-192.79 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 252.662356 Grad, delta - delta_t = -1.2224e-03 rad  (= -0.07004 Grad)
+  [delta_t = -(2/9+240) =  107.2676 Grad]
+    (a) rho = 1, delta_t fest: m_mu/m_e = 229.1122251 (+4857378.8 sigma, rel. +1.081e-01); m_tau = 1769.59932 MeV (-81.45 sigma, rel. -4.125e-03); m_tau/m_mu = 16.748311 (gem. 16.817692, rel. -4.125e-03)
+    (b) rho = 1, delta frei (an m_mu/m_e): delta = 107.370679 Grad, delta - delta_t = +1.7990e-03 rad; m_tau = 1785.20882 MeV (+91.99 sigma)
+    (c) delta_t fest, rho frei (an m_mu/m_e): rho = 0.99782140 (rho - 1 = -2.1786e-03); m_tau = 1759.57885 MeV (-192.79 sigma)
+    (d) beide frei (Fit an drei Massen): rho = 0.99930038 (rho - 1 = -6.9962e-04), delta = 107.337644 Grad, delta - delta_t = +1.2224e-03 rad  (= +0.07004 Grad)
+
+  ---- ohne P (C allein; Spektrum in delta periodisch 2 pi/3, also nur eine Klasse; delta -> -delta gleich) ----
+  (a) rho = 1, delta = 2/9: m_mu/m_e = 206.7703160 (+442.0 sigma, rel. +9.834e-06); m_tau = 1776.96750 MeV (+0.42 sigma, rel. +2.110e-05); m_tau/m_mu = 16.818047 (gem. 16.817692, rel. +2.110e-05)
+  (b) rho = 1, delta frei: delta = 0.222222047098 (delta - 2/9 = -1.7512e-07); m_tau = 1776.96903 MeV (+0.43 sigma)
+  (c) delta = 2/9, rho frei: rho = 0.999999786811 (rho - 1 = -2.1319e-07, K - 2/3 = -1.4213e-07); m_tau = 1776.96651 MeV (+0.41 sigma)
+  (d) beide frei: rho = 0.999996695116 (rho - 1 = -3.3049e-06), delta = 0.222224761904 (delta - 2/9 = +2.5397e-06 rad)   [mpmath-Kontrolle K0: rho0 = 0.999996695116, delta0 = 0.222224761904]
+
+======================================================================================================================
+K3 / C5  Stoerung t P: Fit (rho(t), delta(t)) an gemessene Verhaeltnisse, Kurve je Klasse (Fortsetzung von t = 0)
+======================================================================================================================
+
+  s = +1, Klasse delta = 2/9 (Start t = 0: rho0 = 0.999996695116, delta0 - delta_t = +2.5397e-06 rad)
+     t          rho(t) - 1       delta(t) - delta_t [rad]     [Grad]
+     0         -3.304884e-06   +2.539682e-06   +0.000146
+     1e-06     -3.304884e-06   +2.539682e-06   +0.000146
+     1e-05     -3.304884e-06   +2.539682e-06   +0.000146
+     0.0001    -3.304891e-06   +2.539684e-06   +0.000146
+     0.0003    -3.304946e-06   +2.539701e-06   +0.000146
+     0.001     -3.305580e-06   +2.539895e-06   +0.000146
+     0.002     -3.307668e-06   +2.540535e-06   +0.000146
+     0.003     -3.311148e-06   +2.541602e-06   +0.000146
+     0.005     -3.322286e-06   +2.545015e-06   +0.000146
+     0.01      -3.374491e-06   +2.561016e-06   +0.000147
+     0.03      -3.931351e-06   +2.731689e-06   +0.000157
+     0.1       -1.026565e-05   +4.673082e-06   +0.000268
+     0.25      -4.681046e-05   +1.587294e-05   +0.000909
+     0.5       -1.773385e-04   +5.586565e-05   +0.003201
+     0.75      -3.949232e-04   +1.224966e-04   +0.007019
+     1         -6.996214e-04   +2.157304e-04   +0.012360
+     t* (delta(t*) = delta_t): kein Vorzeichenwechsel auf [0,1]   (g(0) = delta0 - delta_t = +2.5397e-06)
+     t** (rho(t**) = 1): kein Vorzeichenwechsel auf [0,1]   (rho0 - 1 = -3.3049e-06)
+     m_tau = 1776.84: delta: kein Wechsel, Wert bei t = 0: +8.801e-06; rho: kein Wechsel, Wert bei t = 0: -1.093e-05
+     m_tau = 1777.02: delta: t = 1.3207e-01, Wert bei t = 0: -3.721e-06; rho: t = 7.8747e-02, Wert bei t = 0: +4.316e-06
+
+  s = +1, Klasse delta = 2/9+120 (Start t = 0: rho0 = 0.999996695116, delta0 - delta_t = +2.5397e-06 rad)
+     t          rho(t) - 1       delta(t) - delta_t [rad]     [Grad]
+     0         -3.304884e-06   +2.539682e-06   +0.000146
+     1e-06     -3.304884e-06   +2.539682e-06   +0.000146
+     1e-05     -3.304884e-06   +2.539682e-06   +0.000146
+     0.0001    -3.304891e-06   +2.539665e-06   +0.000146
+     0.0003    -3.304946e-06   +2.539533e-06   +0.000146
+     0.001     -3.305580e-06   +2.538033e-06   +0.000145
+     0.002     -3.307668e-06   +2.533088e-06   +0.000145
+     0.003     -3.311148e-06   +2.524846e-06   +0.000145
+     0.005     -3.322286e-06   +2.498470e-06   +0.000143
+     0.01      -3.374491e-06   +2.374834e-06   +0.000136
+     0.03      -3.931351e-06   +1.056051e-06   +0.000061
+     0.1       -1.026565e-05   -1.394569e-05   -0.000799
+     0.25      -4.681046e-05   -1.005150e-04   -0.005759
+     0.5       -1.773385e-04   -4.099804e-04   -0.023490
+     0.75      -3.949232e-04   -9.267653e-04   -0.053100
+     1         -6.996214e-04   -1.652396e-03   -0.094675
+     t* (delta(t*) = delta_t): ['3.925071e-02']   (g(0) = delta0 - delta_t = +2.5397e-06)
+        bei t* = 3.925071e-02: rho - 1 = -4.3773e-06,  delta - delta_t = +0.00e+00
+     t** (rho(t**) = 1): kein Vorzeichenwechsel auf [0,1]   (rho0 - 1 = -3.3049e-06)
+     m_tau = 1776.84: delta: t = 7.3066e-02, Wert bei t = 0: +8.801e-06; rho: kein Wechsel, Wert bei t = 0: -1.093e-05
+     m_tau = 1777.02: delta: kein Wechsel, Wert bei t = 0: -3.721e-06; rho: t = 7.8747e-02, Wert bei t = 0: +4.316e-06
+
+  s = +1, Klasse delta = 2/9+240 (Start t = 0: rho0 = 0.999996695116, delta0 - delta_t = +2.5397e-06 rad)
+     t          rho(t) - 1       delta(t) - delta_t [rad]     [Grad]
+     0         -3.304884e-06   +2.539682e-06   +0.000146
+     1e-06     -3.304884e-06   +2.539682e-06   +0.000146
+     1e-05     -3.304884e-06   +2.539682e-06   +0.000146
+     0.0001    -3.304891e-06   +2.539670e-06   +0.000146
+     0.0003    -3.304946e-06   +2.539572e-06   +0.000146
+     0.001     -3.305580e-06   +2.538463e-06   +0.000145
+     0.002     -3.307668e-06   +2.534807e-06   +0.000145
+     0.003     -3.311148e-06   +2.528713e-06   +0.000145
+     0.005     -3.322286e-06   +2.509213e-06   +0.000144
+     0.01      -3.374491e-06   +2.417806e-06   +0.000139
+     0.03      -3.931351e-06   +1.442792e-06   +0.000083
+     0.1       -1.026565e-05   -9.648544e-06   -0.000553
+     0.25      -4.681046e-05   -7.365691e-05   -0.004220
+     0.5       -1.773385e-04   -3.025354e-04   -0.017334
+     0.75      -3.949232e-04   -6.849658e-04   -0.039246
+     1         -6.996214e-04   -1.222411e-03   -0.070039
+     t* (delta(t*) = delta_t): ['4.564866e-02']   (g(0) = delta0 - delta_t = +2.5397e-06)
+        bei t* = 4.564866e-02: rho - 1 = -4.7554e-06,  delta - delta_t = +0.00e+00
+     t** (rho(t**) = 1): kein Vorzeichenwechsel auf [0,1]   (rho0 - 1 = -3.3049e-06)
+     m_tau = 1776.84: delta: t = 8.4976e-02, Wert bei t = 0: +8.801e-06; rho: kein Wechsel, Wert bei t = 0: -1.093e-05
+     m_tau = 1777.02: delta: kein Wechsel, Wert bei t = 0: -3.721e-06; rho: t = 7.8747e-02, Wert bei t = 0: +4.316e-06
+
+  s = -1, Klasse delta = 2/9 (Start t = 0: rho0 = 0.999996695116, delta0 - delta_t = +2.5397e-06 rad)
+     t          rho(t) - 1       delta(t) - delta_t [rad]     [Grad]
+     0         -3.304884e-06   +2.539682e-06   +0.000146
+     1e-06     -3.304884e-06   +2.539682e-06   +0.000146
+     1e-05     -3.304884e-06   +2.539682e-06   +0.000146
+     0.0001    -3.304891e-06   +2.539684e-06   +0.000146
+     0.0003    -3.304946e-06   +2.539701e-06   +0.000146
+     0.001     -3.305580e-06   +2.539895e-06   +0.000146
+     0.002     -3.307668e-06   +2.540535e-06   +0.000146
+     0.003     -3.311148e-06   +2.541602e-06   +0.000146
+     0.005     -3.322286e-06   +2.545015e-06   +0.000146
+     0.01      -3.374491e-06   +2.561016e-06   +0.000147
+     0.03      -3.931351e-06   +2.731689e-06   +0.000157
+     0.1       -1.026565e-05   +4.673082e-06   +0.000268
+     0.25      -4.681046e-05   +1.587294e-05   +0.000909
+     0.5       -1.773385e-04   +5.586565e-05   +0.003201
+     0.75      -3.949232e-04   +1.224966e-04   +0.007019
+     1         -6.996214e-04   +2.157304e-04   +0.012360
+     t* (delta(t*) = delta_t): kein Vorzeichenwechsel auf [0,1]   (g(0) = delta0 - delta_t = +2.5397e-06)
+     t** (rho(t**) = 1): kein Vorzeichenwechsel auf [0,1]   (rho0 - 1 = -3.3049e-06)
+     m_tau = 1776.84: delta: kein Wechsel, Wert bei t = 0: +8.801e-06; rho: kein Wechsel, Wert bei t = 0: -1.093e-05
+     m_tau = 1777.02: delta: t = 1.3207e-01, Wert bei t = 0: -3.721e-06; rho: t = 7.8747e-02, Wert bei t = 0: +4.316e-06
+
+  s = -1, Klasse delta = 2/9+120 (Start t = 0: rho0 = 0.999996695116, delta0 - delta_t = +2.5397e-06 rad)
+     t          rho(t) - 1       delta(t) - delta_t [rad]     [Grad]
+     0         -3.304884e-06   +2.539682e-06   +0.000146
+     1e-06     -3.304884e-06   +2.539682e-06   +0.000146
+     1e-05     -3.304884e-06   +2.539682e-06   +0.000146
+     0.0001    -3.304891e-06   +2.539665e-06   +0.000146
+     0.0003    -3.304946e-06   +2.539533e-06   +0.000146
+     0.001     -3.305580e-06   +2.538033e-06   +0.000145
+     0.002     -3.307668e-06   +2.533088e-06   +0.000145
+     0.003     -3.311148e-06   +2.524846e-06   +0.000145
+     0.005     -3.322286e-06   +2.498470e-06   +0.000143
+     0.01      -3.374491e-06   +2.374834e-06   +0.000136
+     0.03      -3.931351e-06   +1.056051e-06   +0.000061
+     0.1       -1.026565e-05   -1.394569e-05   -0.000799
+     0.25      -4.681046e-05   -1.005150e-04   -0.005759
+     0.5       -1.773385e-04   -4.099804e-04   -0.023490
+     0.75      -3.949232e-04   -9.267653e-04   -0.053100
+     1         -6.996214e-04   -1.652396e-03   -0.094675
+     t* (delta(t*) = delta_t): ['3.925071e-02']   (g(0) = delta0 - delta_t = +2.5397e-06)
+        bei t* = 3.925071e-02: rho - 1 = -4.3773e-06,  delta - delta_t = +0.00e+00
+     t** (rho(t**) = 1): kein Vorzeichenwechsel auf [0,1]   (rho0 - 1 = -3.3049e-06)
+     m_tau = 1776.84: delta: t = 7.3066e-02, Wert bei t = 0: +8.801e-06; rho: kein Wechsel, Wert bei t = 0: -1.093e-05
+     m_tau = 1777.02: delta: kein Wechsel, Wert bei t = 0: -3.721e-06; rho: t = 7.8747e-02, Wert bei t = 0: +4.316e-06
+
+  s = -1, Klasse delta = 2/9+240 (Start t = 0: rho0 = 0.999996695116, delta0 - delta_t = +2.5397e-06 rad)
+     t          rho(t) - 1       delta(t) - delta_t [rad]     [Grad]
+     0         -3.304884e-06   +2.539682e-06   +0.000146
+     1e-06     -3.304884e-06   +2.539682e-06   +0.000146
+     1e-05     -3.304884e-06   +2.539682e-06   +0.000146
+     0.0001    -3.304891e-06   +2.539670e-06   +0.000146
+     0.0003    -3.304946e-06   +2.539572e-06   +0.000146
+     0.001     -3.305580e-06   +2.538463e-06   +0.000145
+     0.002     -3.307668e-06   +2.534807e-06   +0.000145
+     0.003     -3.311148e-06   +2.528713e-06   +0.000145
+     0.005     -3.322286e-06   +2.509213e-06   +0.000144
+     0.01      -3.374491e-06   +2.417806e-06   +0.000139
+     0.03      -3.931351e-06   +1.442792e-06   +0.000083
+     0.1       -1.026565e-05   -9.648544e-06   -0.000553
+     0.25      -4.681046e-05   -7.365691e-05   -0.004220
+     0.5       -1.773385e-04   -3.025354e-04   -0.017334
+     0.75      -3.949232e-04   -6.849658e-04   -0.039246
+     1         -6.996214e-04   -1.222411e-03   -0.070039
+     t* (delta(t*) = delta_t): ['4.564866e-02']   (g(0) = delta0 - delta_t = +2.5397e-06)
+        bei t* = 4.564866e-02: rho - 1 = -4.7554e-06,  delta - delta_t = +0.00e+00
+     t** (rho(t**) = 1): kein Vorzeichenwechsel auf [0,1]   (rho0 - 1 = -3.3049e-06)
+     m_tau = 1776.84: delta: t = 8.4976e-02, Wert bei t = 0: +8.801e-06; rho: kein Wechsel, Wert bei t = 0: -1.093e-05
+     m_tau = 1777.02: delta: kein Wechsel, Wert bei t = 0: -3.721e-06; rho: t = 7.8747e-02, Wert bei t = 0: +4.316e-06
+
+Ende k726.
