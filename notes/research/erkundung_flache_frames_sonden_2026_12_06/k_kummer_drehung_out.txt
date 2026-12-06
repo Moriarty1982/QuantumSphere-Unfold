@@ -1,0 +1,15 @@
+Vorab: L_a² = R_a² = −1 für a ≠ 0 (Vierteldrehung in 8 Ebenen): True
+L8 antivertauscht mit allen L_d (d ≠ 0, 8): True ; R8 mit allen R_d: True ; L8 vertauscht mit allen R_d: False
+
+Umlauf-Operator H = X8·Xd·X8·Xd, Drehwinkel der 16 Eigenwerte (0° = Zeit positiv, 180° = Umkehr), alle 14 Bewegungen d:
+   alle Kanten links (L8, Ld): {'180°×16': 14}
+   alle Kanten rechts (R8, Rd): {'180°×16': 14}
+   Bahnpaar rechts, Oktant links (R8, Ld): {'0°×4, 180°×12': 14}
+   Bahnpaar links, Oktant rechts (L8, Rd): {'0°×4, 180°×12': 14}
+   gemischt: +1 genau auf {e0, e8, e_d, e_d⊕8} (= der Kern-Kreis durch d), −1 auf den 12 übrigen, für alle d: True
+   gemischte Lesart trifft das Tafel-Vorzeichen aus Punkt 28 auf e_p: 224 von 224
+
+Rahmenwechsel je Sonde (beliebige Drehung g_p): H ↦ g_p H g_p⁻¹. Ist H = −1, bleibt es −1 (zentral) — keine Wahl der Rahmen hebt den Umlauf auf.
+Zweimal umlaufen: H² = +1 in jeder Variante: True
+
+Beidseitig L_a R_a (x ↦ e_a x e_a): diagonal, also e_p ↦ ±e_p ohne Bewegung: True ; Winkel: 0°×14, 180°×2 ⇒ Umlauf trivial +1, aber die Kante bewegt die Sonde nicht (wieder nur ein Vorzeichen).
