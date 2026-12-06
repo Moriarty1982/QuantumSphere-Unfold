@@ -1,0 +1,132 @@
+======================================================================================================================
+H504 Nachtrag (k735e)  Gemeinsamer Anteil B0 und Kanten-Woerterbuch  (nachtraeglich, nicht blind)
+======================================================================================================================
+  Aufbau: exakte Fassung L_S (sympy) gegen numerisches LBAS: max Abweichung 2.2e-16
+  Aufbau: exakte Fassung L_T (sympy) gegen numerisches LBAS: max Abweichung 2.2e-16
+  Aufbau: exakte Fassung L_C (sympy) gegen numerisches LBAS: max Abweichung 1.1e-16
+  Dd (numerisch, k732) gegen ddx (exakt): 1.1e-16
+  Kontrolle: Ts.T = T^2: True; U~ numerisch gleich i(Tn - T2n): 0.0e+00
+
+======================================================================================================================
+A  Kontrolle gegen main (k735, K3 (b)): F0 (B0 = 0) und F1 (B0 = m U~), Rest je Kopie k, m je k frei und m gemeinsam fuer alle k (exakt, sympy)
+======================================================================================================================
+   (main: Rest(m=0) S 0.942809, T 1.217161, C 1.088662; bestes m: S +0.4714045 (= sqrt2/3), T 0, C 0; Rest S 0, T 1.217, C 1.089)
+   S: F0 Rest je k: 0.942809, 0.942809, 0.942809 | F1 Rest je k (m je k frei): 0.000000 (m = sqrt(2)/3 = +0.471405), 0.000000 (m = sqrt(2)/3 = +0.471405), 0.000000 (m = sqrt(2)/3 = +0.471405) | F1 gemeinsames m: Rest gesamt 0.000000 (m = sqrt(2)/3 = +0.471405)
+   T: F0 Rest je k: 1.217161, 1.217161, 1.217161 | F1 Rest je k (m je k frei): 1.217161 (m = 0 = +0.000000), 1.217161 (m = 0 = +0.000000), 1.217161 (m = 0 = +0.000000) | F1 gemeinsames m: Rest gesamt 2.108185 (m = 0 = +0.000000)
+   C: F0 Rest je k: 1.088662, 1.088662, 1.088662 | F1 Rest je k (m je k frei): 1.088662 (m = 0 = +0.000000), 1.088662 (m = 0 = +0.000000), 1.088662 (m = 0 = +0.000000) | F1 gemeinsames m: Rest gesamt 1.885618 (m = 0 = +0.000000)
+   Normierung: wie main (edge_vec, (k,k) einmal gezaehlt, ||L(e_j)|| = 2); es ist kein Normierungsfaktor zu main noetig (die Zahlen stimmen auf alle angegebenen Stellen). Mit sqrt(2) pro off-diag Eintrag ist dies dieselbe Euklidnorm der 5 Eintraege wie in main.
+   Kontrolle (numpy, genau main edge_vec, bestes reelles m je k): S: 0.000000, 0.000000, 0.000000; T: 1.217161, 1.217161, 1.217161; C: 1.088662, 1.088662, 1.088662
+
+======================================================================================================================
+B  Rest von Zeile k und Spalte k von B_k = L_Z(u_k) + B0, minimiert ueber den gemeinsamen Anteil B0 (ein B0 fuer alle drei k; exakt, sympy)
+======================================================================================================================
+
+  F0: B0 = 0
+     S: gemeinsamer Rest (alle k, ein B0) = 2*sqrt(6)/3 = 1.632993e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 9.428e-01, 9.428e-01, 9.428e-01
+     T: gemeinsamer Rest (alle k, ein B0) = 2*sqrt(10)/3 = 2.108185e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 1.217e+00, 1.217e+00, 1.217e+00
+     C: gemeinsamer Rest (alle k, ein B0) = 4*sqrt(2)/3 = 1.885618e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 1.089e+00, 1.089e+00, 1.089e+00
+
+  F1: B0 = m U~ (wie main)
+     S: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00;  Koeffizienten B0 (Reihenfolge der Basis): [sqrt(2)/3]
+     T: gemeinsamer Rest (alle k, ein B0) = 2*sqrt(10)/3 = 2.108185e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 1.217e+00, 1.217e+00, 1.217e+00;  Koeffizienten B0 (Reihenfolge der Basis): [0]
+     C: gemeinsamer Rest (alle k, ein B0) = 4*sqrt(2)/3 = 1.885618e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 1.089e+00, 1.089e+00, 1.089e+00;  Koeffizienten B0 (Reihenfolge der Basis): [0]
+
+  F2: B0 in span{U~, 1}
+     S: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00;  Koeffizienten B0 (Reihenfolge der Basis): [sqrt(2)/3, 0]
+     T: gemeinsamer Rest (alle k, ein B0) = 2*sqrt(2)/3 = 9.428090e-01;  Rest je k mit eigenem B0 (k = 0, 1, 2): 5.443e-01, 5.443e-01, 5.443e-01;  Koeffizienten B0 (Reihenfolge der Basis): [0, 4*sqrt(6)/9]
+     C: gemeinsamer Rest (alle k, ein B0) = 4/3 = 1.333333e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 7.698e-01, 7.698e-01, 7.698e-01;  Koeffizienten B0 (Reihenfolge der Basis): [0, 4*sqrt(3)/9]
+
+  F3: B0 in span{1, T+T^2, U~} (alle Zirkulanten)
+     S: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00;  Koeffizienten B0 (Reihenfolge der Basis): [0, 0, sqrt(2)/3]
+     T: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00;  Koeffizienten B0 (Reihenfolge der Basis): [4*sqrt(6)/9, sqrt(6)/9, 0]
+     C: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00;  Koeffizienten B0 (Reihenfolge der Basis): [4*sqrt(3)/9, -2*sqrt(3)/9, 0]
+
+  F3s: B0 in span{T+T^2, U~} (Zirkulanten ohne Einheit, Spur B0 = 0)
+     S: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00;  Koeffizienten B0 (Reihenfolge der Basis): [0, sqrt(2)/3]
+     T: gemeinsamer Rest (alle k, ein B0) = 4*sqrt(2)/3 = 1.885618e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 1.089e+00, 1.089e+00, 1.089e+00;  Koeffizienten B0 (Reihenfolge der Basis): [sqrt(6)/9, 0]
+     C: gemeinsamer Rest (alle k, ein B0) = 4/3 = 1.333333e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 7.698e-01, 7.698e-01, 7.698e-01;  Koeffizienten B0 (Reihenfolge der Basis): [-2*sqrt(3)/9, 0]
+
+  F4: B0 beliebig hermitesch (9 reelle Parameter)
+     S: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00
+     T: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00
+     C: gemeinsamer Rest (alle k, ein B0) = 0 = 0.000000e+00;  Rest je k mit eigenem B0 (k = 0, 1, 2): 0.000e+00, 0.000e+00, 0.000e+00
+
+  Zusammenfassung (gemeinsamer Rest, Zahl; 0 = Zeile k und Spalte k verschwinden fuer alle drei k mit demselben B0):
+                      S             T             C
+     F0    1.632993e+00  2.108185e+00  1.885618e+00
+     F1    0.000000e+00  2.108185e+00  1.885618e+00
+     F2    0.000000e+00  9.428090e-01  1.333333e+00
+     F3    0.000000e+00  0.000000e+00  0.000000e+00
+     F3s   0.000000e+00  1.885618e+00  1.333333e+00
+     F4    0.000000e+00  0.000000e+00  0.000000e+00
+
+======================================================================================================================
+C  Numerische Gegenkontrolle (numpy) fuer F2, F3, F3s, F4
+======================================================================================================================
+     (Rest je Z; die Zahlen unterscheiden sich von der obigen Tabelle um das Rundungsniveau)
+     F2       8.032e-16     9.428e-01     1.333e+00
+     F3       7.364e-16     4.300e-16     2.220e-16
+     F3s      7.364e-16     1.886e+00     1.333e+00
+     F4       3.140e-16     0.000e+00     1.570e-16
+
+======================================================================================================================
+D  Auf dem Dublett (Summe_k o_k = 0): ein gemeinsamer Anteil B0 aendert die Kopplung nicht; Summe o_k Pi_k = - Summe o_k (Pi_a + Pi_b)  (exakt, sympy)
+======================================================================================================================
+   Dublett: o = (o0, o1, o2) mit o2 = -o0 - o1, Summe o_k = 0
+   (1) Summe_k o_k B0 - 0 (B0 beliebige 3x3-Matrix mit Symbolen): Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])
+   (2) S: L_Z(o) - Summe o_k L_Z(u_k) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];  L_Z(o) - Summe o_k (L_Z(u_k) + B0) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+   (2) T: L_Z(o) - Summe o_k L_Z(u_k) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];  L_Z(o) - Summe o_k (L_Z(u_k) + B0) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+   (2) C: L_Z(o) - Summe o_k L_Z(u_k) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];  L_Z(o) - Summe o_k (L_Z(u_k) + B0) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+   (3) Summe o_k Pi_k = [[o0, 0, 0], [0, o1, 0], [0, 0, -o0 - o1]];  Summe o_k (Pi_a + Pi_b) = [[-o0, 0, 0], [0, -o1, 0], [0, 0, o0 + o1]];  Summe o_k Pi_k + Summe o_k (Pi_a + Pi_b) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+       (Beweis: Pi_k + Pi_a + Pi_b = 1, also Summe o_k Pi_k = Summe o_k (1 - Pi_a - Pi_b) = (Summe o_k) 1 - Summe o_k (Pi_a + Pi_b) = - Summe o_k (Pi_a + Pi_b).)
+
+======================================================================================================================
+E  Bloecke von B_k in den Fassungen mit Rest 0 fuer T bzw. C: Anteile j_ab, s_ab, Pi_a, Pi_b auf der Kante (a, b) gegenueber k; Spur des Blocks
+======================================================================================================================
+   F2 S: gemeinsamer Rest 0; B0 = [sqrt(2)/3, 0] (Spur B0 = 0)
+       k = 0, Kante (1, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   F2 T: gemeinsamer Rest 0.9428 ungleich 0, keine Bloecke (Zeile k und Spalte k verschwinden nicht)
+   F2 C: gemeinsamer Rest 1.3333 ungleich 0, keine Bloecke (Zeile k und Spalte k verschwinden nicht)
+   F3 S: gemeinsamer Rest 0; B0 = [0, 0, sqrt(2)/3] (Spur B0 = 0)
+       k = 0, Kante (1, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   F3 T: gemeinsamer Rest 0; B0 = [4*sqrt(6)/9, sqrt(6)/9, 0] (Spur B0 = 4*sqrt(6)/3)
+       k = 0, Kante (1, 2): j = 0, s = -sqrt(6)/3, Pi_a = 2*sqrt(6)/3, Pi_b = 2*sqrt(6)/3, Spur des Blocks = 4*sqrt(6)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = 0, s = sqrt(6)/3, Pi_a = 2*sqrt(6)/3, Pi_b = 2*sqrt(6)/3, Spur des Blocks = 4*sqrt(6)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = 0, s = -sqrt(6)/3, Pi_a = 2*sqrt(6)/3, Pi_b = 2*sqrt(6)/3, Spur des Blocks = 4*sqrt(6)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   F3 C: gemeinsamer Rest 0; B0 = [4*sqrt(3)/9, -2*sqrt(3)/9, 0] (Spur B0 = 4*sqrt(3)/3)
+       k = 0, Kante (1, 2): j = 0, s = 2*sqrt(3)/3, Pi_a = 2*sqrt(3)/3, Pi_b = 2*sqrt(3)/3, Spur des Blocks = 4*sqrt(3)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = 0, s = -2*sqrt(3)/3, Pi_a = 2*sqrt(3)/3, Pi_b = 2*sqrt(3)/3, Spur des Blocks = 4*sqrt(3)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = 0, s = 2*sqrt(3)/3, Pi_a = 2*sqrt(3)/3, Pi_b = 2*sqrt(3)/3, Spur des Blocks = 4*sqrt(3)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   F3s S: gemeinsamer Rest 0; B0 = [0, sqrt(2)/3] (Spur B0 = 0)
+       k = 0, Kante (1, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   F3s T: gemeinsamer Rest 1.8856 ungleich 0, keine Bloecke (Zeile k und Spalte k verschwinden nicht)
+   F3s C: gemeinsamer Rest 1.3333 ungleich 0, keine Bloecke (Zeile k und Spalte k verschwinden nicht)
+   F4 S: gemeinsamer Rest 0; B0 = [[0, sqrt(2)*I/3, sqrt(2)*I/3], [-sqrt(2)*I/3, 0, sqrt(2)*I/3], [-sqrt(2)*I/3, -sqrt(2)*I/3, 0]] (Spur B0 = 0)
+       k = 0, Kante (1, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = sqrt(2), s = 0, Pi_a = 0, Pi_b = 0, Spur des Blocks = 0, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   F4 T: gemeinsamer Rest 0; B0 = [[4*sqrt(6)/9, -sqrt(6)/9, sqrt(6)/9], [-sqrt(6)/9, 4*sqrt(6)/9, -sqrt(6)/9], [sqrt(6)/9, -sqrt(6)/9, 4*sqrt(6)/9]] (Spur B0 = 4*sqrt(6)/3)
+       k = 0, Kante (1, 2): j = 0, s = -sqrt(6)/3, Pi_a = 2*sqrt(6)/3, Pi_b = 2*sqrt(6)/3, Spur des Blocks = 4*sqrt(6)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = 0, s = sqrt(6)/3, Pi_a = 2*sqrt(6)/3, Pi_b = 2*sqrt(6)/3, Spur des Blocks = 4*sqrt(6)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = 0, s = -sqrt(6)/3, Pi_a = 2*sqrt(6)/3, Pi_b = 2*sqrt(6)/3, Spur des Blocks = 4*sqrt(6)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   F4 C: gemeinsamer Rest 0; B0 = [[4*sqrt(3)/9, 2*sqrt(3)/9, -2*sqrt(3)/9], [2*sqrt(3)/9, 4*sqrt(3)/9, 2*sqrt(3)/9], [-2*sqrt(3)/9, 2*sqrt(3)/9, 4*sqrt(3)/9]] (Spur B0 = 4*sqrt(3)/3)
+       k = 0, Kante (1, 2): j = 0, s = 2*sqrt(3)/3, Pi_a = 2*sqrt(3)/3, Pi_b = 2*sqrt(3)/3, Spur des Blocks = 4*sqrt(3)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 1, Kante (0, 2): j = 0, s = -2*sqrt(3)/3, Pi_a = 2*sqrt(3)/3, Pi_b = 2*sqrt(3)/3, Spur des Blocks = 4*sqrt(3)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+       k = 2, Kante (0, 1): j = 0, s = 2*sqrt(3)/3, Pi_a = 2*sqrt(3)/3, Pi_b = 2*sqrt(3)/3, Spur des Blocks = 4*sqrt(3)/3, Pi_a - Pi_b = 0;  Zeile k: [0, 0, 0]
+   (F4 ist nicht eindeutig, wenn die Eintraege von B0 ausserhalb der Eintraege mit Index k nicht festgelegt sind; hier minimale Norm (pinv). Gezeigt wird nur, dass ein Block mit Spur ungleich 0 vorkommt oder nicht.)
+
+======================================================================================================================
+F  Kreuzprobe zu k735c R6 (Hauptfall): P_k = L_Z(u_k) hat bis auf Zirkulanten {1, T+T^2, U~} Anteil nur in span{j_ab, s_ab, Pi_a - Pi_b} der Kante gegenueber k (spurfreier Block), relativer Rest exakt
+======================================================================================================================
+   S: relativer Rest, spurfreier Block (j, s, Pi_a - Pi_b) + Zirkulanten {1, T+T^2, U~}: [0, 0, 0];  Zirkulanten ohne Einheit: [0, 0, 0]
+   T: relativer Rest, spurfreier Block (j, s, Pi_a - Pi_b) + Zirkulanten {1, T+T^2, U~}: [sqrt(6)/3, sqrt(6)/3, sqrt(6)/3];  Zirkulanten ohne Einheit: [sqrt(6)/3, sqrt(6)/3, sqrt(6)/3]
+   C: relativer Rest, spurfreier Block (j, s, Pi_a - Pi_b) + Zirkulanten {1, T+T^2, U~}: [sqrt(3)/3, sqrt(3)/3, sqrt(3)/3];  Zirkulanten ohne Einheit: [sqrt(3)/3, sqrt(3)/3, sqrt(3)/3]
+   (k735c R6 Hauptfall: S 0, T sqrt(6)/3, C sqrt(3)/3 relativ zu ||P_k||)
+
+Ende.
