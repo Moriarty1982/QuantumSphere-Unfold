@@ -1,0 +1,178 @@
+
+======================================================================================================================
+K0  Kontrolle: K_c loest E1; Hubbard-Stratonovich (freies X) gibt k740-Hesse
+======================================================================================================================
+  G2-Ableitungen der Oktonionen: 14 (erwartet 14); Ableitungseigenschaft blockdiag(D,D) auf S: max Rest 3.7e-14
+    (N) e1,e2,e4, delta pi/12, l = +1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 2.22e-15;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (N) e1,e2,e4, delta pi/12, l = -1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 3.46e+00;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (N) e1,e2,e4, delta pi/12-phi, l = +1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 2.24e-15;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (N) e1,e2,e4, delta pi/12-phi, l = -1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 3.46e+00;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G+) n2=+n0n1, delta pi/12, l = +1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 3.46e+00;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G+) n2=+n0n1, delta pi/12, l = -1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 2.22e-15;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G+) n2=+n0n1, delta pi/12-phi, l = +1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 3.46e+00;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G+) n2=+n0n1, delta pi/12-phi, l = -1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 2.24e-15;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G-) n2=-n0n1, delta pi/12, l = +1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 3.46e+00;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G-) n2=-n0n1, delta pi/12, l = -1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 2.22e-15;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G-) n2=-n0n1, delta pi/12-phi, l = +1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 3.46e+00;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+    (G-) n2=-n0n1, delta pi/12-phi, l = -1: |Rest E1| fuer X = K_c (k512-Reihenfolge) = 2.24e-15;  |K_c| = ['1.000000000', '1.000000000', '1.000000000']
+  (a) E1 fuer K_c mit dem zur Lage gehoerigen l (N: +1, G: -1): max Rest 2.2e-15 (Schwelle 1e-12)
+  (b) HS: stationaeres X = g X(c): max |W_stat - g|X|^2|, |X - gX(c)| 2.8e-14; Hesse (Wirtinger, c-bar/c unabhaengig) der eliminierten Wirkung gegen k740-Hesse Teil1 + Teil2: max rel. Abweichung 7.3e-16  (Schwelle 1e-12)
+
+======================================================================================================================
+K1  E1: X_aX_b = l exp(6 delta 2G) X_c (zyklisch), |X_c| = 1; Ansatz (a) u(theta_c, q_c), (b) allgemein; lokale Dimension, Klassifikation
+======================================================================================================================
+  NSTART = 2000 je (Ansatz, l, delta); Konvergenz |Rest| < 1e-10
+
+--- delta pi/12, l = +1, Ansatz (a): 2000 von 2000 konvergiert (Zeit 13 s) ---
+    Tangentialdim 21: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(13): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [2]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 2.45e+00 / 9.98e-16
+    nicht im u-Ansatz (Kopien-Feld-Form): 0; im u-Ansatz: 2000
+    Aequivalenz zu K_c der Lage (N) (12 Symm. x G2): 2000 Loesungen mit orthonormalem q-Dreier; min/max Abstand 2.91e-02 / 2.44e+00; Abstand < 1e-9: 0; alpha = |<q_2, q_0 q_1>| der Loesungen {1.0: 2000}; ohne orthonormalen q-Dreier: 0
+      theta_c (mod 180, Grad) (142.883, 137.324, 169.793): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (148.661, 37.962, 83.377): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (67.84, 130.151, 72.009): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (63.066, 10.05, 16.884): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (78.58, 141.753, 49.668): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (104.341, 77.313, 88.345): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+    Referenz K_c: Tangentialdim 21, Rang 8, lokale Dim 13, G2-Bahndim 11; alpha_K = <q_a q_b, q_c> [-1.0, -1.0, -1.0], Gram-Offdiag 0.0e+00
+    Summe theta_0 + theta_1 + theta_2 (Grad, mod 180) ueber die u-Loesungen: [89.999, 90.0, 90.001]  (Referenz K_c: 90.000)
+    Referenz K_c (K_c der Lage (N)): theta_c (mod 180) = [30.0, 150.0, 90.0]
+    verschiedene theta-Tripel (u-Ansatz): 2000; verschiedene theta-Werte insgesamt: [0.003, 0.201, 0.277, 0.295, 0.302, 0.356, 0.363, 0.394, 0.411, 0.412, 0.422, 0.429]
+
+--- delta pi/12, l = +1, Ansatz (b): 1995 von 2000 konvergiert (Zeit 25 s) ---
+    Tangentialdim 45: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(16): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [5]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 1.00e+00 / 9.07e-16
+    nicht im u-Ansatz (Kopien-Feld-Form): 1995; im u-Ansatz: 0
+    Aequivalenz zu K_c der Lage (N): keine Loesung mit orthonormalem q-Dreier (1995 ohne)
+    Referenz K_c (K_c der Lage (N)): theta_c (mod 180) = [30.0, 150.0, 90.0]
+    verschiedene theta-Tripel (u-Ansatz): 0; verschiedene theta-Werte insgesamt: []
+    (b) Struktur ueber 200 Loesungen: |obere Haelfte| min/max 0.115/0.990; |Realteil X_c[0]| max 0.000; |X_c[8]| max 0.000
+
+--- delta pi/12, l = -1, Ansatz (a): 2000 von 2000 konvergiert (Zeit 39 s) ---
+    Tangentialdim 21: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(13): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [2]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 2.45e+00 / 1.11e-15
+    nicht im u-Ansatz (Kopien-Feld-Form): 0; im u-Ansatz: 2000
+    Aequivalenz zu K_c der Lage (G+) (12 Symm. x G2): 2000 Loesungen mit orthonormalem q-Dreier; min/max Abstand 1.98e-02 / 2.43e+00; Abstand < 1e-9: 0; alpha = |<q_2, q_0 q_1>| der Loesungen {1.0: 2000}; ohne orthonormalen q-Dreier: 0
+      theta_c (mod 180, Grad) (51.051, 28.868, 10.081): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (103.915, 97.357, 68.728): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (46.591, 156.44, 66.969): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (173.012, 126.134, 150.854): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (120.926, 101.651, 47.423): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (6.791, 139.431, 123.778): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+    Referenz K_c: Tangentialdim 21, Rang 8, lokale Dim 13, G2-Bahndim 11; alpha_K = <q_a q_b, q_c> [1.0, 1.0, 1.0], Gram-Offdiag 0.0e+00
+    Summe theta_0 + theta_1 + theta_2 (Grad, mod 180) ueber die u-Loesungen: [89.999, 90.0, 90.001]  (Referenz K_c: 90.000)
+    Referenz K_c (K_c der Lage (G+)): theta_c (mod 180) = [30.0, 150.0, 90.0]
+    verschiedene theta-Tripel (u-Ansatz): 2000; verschiedene theta-Werte insgesamt: [0.001, 0.005, 0.101, 0.107, 0.152, 0.168, 0.188, 0.208, 0.229, 0.235, 0.28, 0.348]
+
+--- delta pi/12, l = -1, Ansatz (b): 1988 von 2000 konvergiert (Zeit 51 s) ---
+    Tangentialdim 45: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(16): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [5]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 1.00e+00 / 8.99e-16
+    nicht im u-Ansatz (Kopien-Feld-Form): 1988; im u-Ansatz: 0
+    Aequivalenz zu K_c der Lage (G+): keine Loesung mit orthonormalem q-Dreier (1988 ohne)
+    Referenz K_c (K_c der Lage (G+)): theta_c (mod 180) = [30.0, 150.0, 90.0]
+    verschiedene theta-Tripel (u-Ansatz): 0; verschiedene theta-Werte insgesamt: []
+    (b) Struktur ueber 200 Loesungen: |obere Haelfte| min/max 0.056/0.999; |Realteil X_c[0]| max 0.000; |X_c[8]| max 0.000
+
+--- delta pi/12-phi, l = +1, Ansatz (a): 2000 von 2000 konvergiert (Zeit 64 s) ---
+    Tangentialdim 21: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(13): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [2]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 2.45e+00 / 1.02e-15
+    nicht im u-Ansatz (Kopien-Feld-Form): 0; im u-Ansatz: 2000
+    Aequivalenz zu K_c der Lage (N) (12 Symm. x G2): 2000 Loesungen mit orthonormalem q-Dreier; min/max Abstand 2.20e-02 / 2.44e+00; Abstand < 1e-9: 0; alpha = |<q_2, q_0 q_1>| der Loesungen {1.0: 2000}; ohne orthonormalen q-Dreier: 0
+      theta_c (mod 180, Grad) (6.578, 153.717, 96.099): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (172.237, 129.21, 134.948): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (36.848, 157.914, 61.632): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (169.073, 82.288, 5.034): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (61.723, 106.93, 87.741): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (70.303, 50.18, 135.911): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+    Referenz K_c: Tangentialdim 21, Rang 8, lokale Dim 13, G2-Bahndim 11; alpha_K = <q_a q_b, q_c> [-1.0, -1.0, -1.0], Gram-Offdiag 0.0e+00
+    Summe theta_0 + theta_1 + theta_2 (Grad, mod 180) ueber die u-Loesungen: [76.393, 76.394, 76.395]  (Referenz K_c: 76.395)
+    Referenz K_c (K_c der Lage (N)): theta_c (mod 180) = [25.465, 145.465, 85.465]
+    verschiedene theta-Tripel (u-Ansatz): 2000; verschiedene theta-Werte insgesamt: [0.011, 0.022, 0.026, 0.048, 0.101, 0.103, 0.129, 0.136, 0.158, 0.254, 0.261, 0.276]
+
+--- delta pi/12-phi, l = +1, Ansatz (b): 1990 von 2000 konvergiert (Zeit 76 s) ---
+    Tangentialdim 45: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(16): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [5]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 1.00e+00 / 8.74e-16
+    nicht im u-Ansatz (Kopien-Feld-Form): 1990; im u-Ansatz: 0
+    Aequivalenz zu K_c der Lage (N): keine Loesung mit orthonormalem q-Dreier (1990 ohne)
+    Referenz K_c (K_c der Lage (N)): theta_c (mod 180) = [25.465, 145.465, 85.465]
+    verschiedene theta-Tripel (u-Ansatz): 0; verschiedene theta-Werte insgesamt: []
+    (b) Struktur ueber 200 Loesungen: |obere Haelfte| min/max 0.120/0.999; |Realteil X_c[0]| max 0.000; |X_c[8]| max 0.000
+
+--- delta pi/12-phi, l = -1, Ansatz (a): 2000 von 2000 konvergiert (Zeit 89 s) ---
+    Tangentialdim 21: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(13): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [2]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 2.45e+00 / 1.02e-15
+    nicht im u-Ansatz (Kopien-Feld-Form): 0; im u-Ansatz: 2000
+    Aequivalenz zu K_c der Lage (G+) (12 Symm. x G2): 2000 Loesungen mit orthonormalem q-Dreier; min/max Abstand 8.47e-03 / 2.44e+00; Abstand < 1e-9: 0; alpha = |<q_2, q_0 q_1>| der Loesungen {1.0: 2000}; ohne orthonormalen q-Dreier: 0
+      theta_c (mod 180, Grad) (132.792, 163.193, 140.41): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (132.707, 27.937, 95.75): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (127.037, 36.946, 92.412): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (91.27, 44.732, 120.393): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (175.013, 153.224, 108.157): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [-1.0, -1.0, -1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+      theta_c (mod 180, Grad) (105.526, 138.664, 12.205): 1 Loesungen; Gram-Offdiag max 0.000; <q_a q_b, q_c>: [1.0, 1.0, 1.0]; Assoziator |(q0q1)q2 - q0(q1q2)| 0.000000
+    Referenz K_c: Tangentialdim 21, Rang 8, lokale Dim 13, G2-Bahndim 11; alpha_K = <q_a q_b, q_c> [1.0, 1.0, 1.0], Gram-Offdiag 0.0e+00
+    Summe theta_0 + theta_1 + theta_2 (Grad, mod 180) ueber die u-Loesungen: [76.393, 76.394, 76.395]  (Referenz K_c: 76.395)
+    Referenz K_c (K_c der Lage (G+)): theta_c (mod 180) = [25.465, 145.465, 85.465]
+    verschiedene theta-Tripel (u-Ansatz): 2000; verschiedene theta-Werte insgesamt: [0.066, 0.084, 0.103, 0.124, 0.162, 0.253, 0.326, 0.344, 0.354, 0.383, 0.407, 0.411]
+
+--- delta pi/12-phi, l = -1, Ansatz (b): 1988 von 2000 konvergiert (Zeit 102 s) ---
+    Tangentialdim 45: lokale Loesungsdimension (Tangente) je Loesung (30 Stichproben): Haeufigkeit {np.int64(16): np.int64(30)}; G2-Bahndim {np.int64(11): np.int64(30)}; Rest nach Symmetrie [5]; kleinster 'nichtnull' Singulaerwert/groesster 'null': 1.00e+00 / 9.20e-16
+    nicht im u-Ansatz (Kopien-Feld-Form): 1988; im u-Ansatz: 0
+    Aequivalenz zu K_c der Lage (G+): keine Loesung mit orthonormalem q-Dreier (1988 ohne)
+    Referenz K_c (K_c der Lage (G+)): theta_c (mod 180) = [25.465, 145.465, 85.465]
+    verschiedene theta-Tripel (u-Ansatz): 0; verschiedene theta-Werte insgesamt: []
+    (b) Struktur ueber 200 Loesungen: |obere Haelfte| min/max 0.045/0.999; |Realteil X_c[0]| max 0.000; |X_c[8]| max 0.000
+
+  Zeit K1: 102 s
+
+======================================================================================================================
+K2  E2: Generationsfelder U_k = u(2 pi k/3 - delta, n_k), n_k orthonormal, mit U_aU_b = s_c X_c (i) bzw. 1/2[U_a,U_b] = s_c X_c (ii)
+======================================================================================================================
+  12 repraesentative X; NSTART2 = 40 je Variante
+  K_c (N), delta pi/12, l=+1, Variante (i): 37 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [0.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  K_c (N), delta pi/12, l=+1, Variante (ii): 39 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [0.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  K_c (G+), delta pi/12, l=-1, Variante (i): 2 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [1.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  K_c (G+), delta pi/12, l=-1, Variante (ii): 2 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [1.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  K_c (N), delta pi/12-phi, l=+1, Variante (i): 37 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [0.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  K_c (N), delta pi/12-phi, l=+1, Variante (ii): 39 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [0.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  K_c (G+), delta pi/12-phi, l=-1, Variante (i): 2 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [1.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  K_c (G+), delta pi/12-phi, l=-1, Variante (ii): 2 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen [1.0]  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12, l=+1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12, l=+1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12, l=+1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12, l=+1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12, l=-1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12, l=-1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12, l=-1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12, l=-1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12-phi, l=+1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12-phi, l=+1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12-phi, l=+1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12-phi, l=+1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12-phi, l=-1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (a), delta pi/12-phi, l=-1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12-phi, l=-1, Nr. 0, Variante (i): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  E1-Loesung (b), delta pi/12-phi, l=-1, Nr. 0, Variante (ii): 0 verschiedene U-Tripel (aus 40 Starts); |alpha| = |<n2, n0 n1>| der Loesungen []  [alpha = 0: Lage (N)-Typ, |alpha| = 1: (G)-Typ]
+  Zeit K2: 86 s
+
+======================================================================================================================
+K3  E3: X aus E1 festgehalten; Hesse nach c des Kopplungsterms 2 g <Xfix, X(c)> (= Teil 1) und was Teil 2 betrifft
+======================================================================================================================
+  E1 enthaelt keine Amplituden c (Gleichungen nur in X_c, R): die E1-Loesung haengt per Konstruktion nicht von c ab.
+  K_c (N), Klasse (b+): |J^X| 1.7321, |Xfix| 0.7071; Kopplungs-Hesse (X fest = X(c0)): n2 1.055e-01: S 0.7037, T 1.09e-34, C 4.40e-34, U~ 0.2963; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 8.789e-02: S 0.2111, T 8.64e-03, C 1.28e-01, U~ 0.0889
+  K_c (N), Klasse (c+): |J^X| 1.7321, |Xfix| 0.2165; Kopplungs-Hesse (X fest = X(c0)): n2 3.296e-03: S 0.6667, T 4.89e-33, C 6.18e-34, U~ 0.3333; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 1.356e-01: S 0.0040, T 3.06e-01, C 1.89e-01, U~ 0.0020
+    K_c (N): zufaelliger fester 8er-Vektor Xfix (nicht aus c): Kopplungs-Hesse n2 6.684e-02: S 0.2063, T 1.52e-33, C 1.72e-35, U~ 0.7937
+    K_c (N): Stationaritaetsabstand |Xfix(c0) - g X(c0)| = 0 per Konstruktion bei c0; Abhaengigkeit von c: Xvec(J^X, c) variiert mit c (Beispiel c_b vs c_c Klasse): |X(b+)| 0.7071, |X(c+)| 0.2165
+  E1-Loesung (a) Nr. 0, Klasse (b+): |J^X| 1.3077, |Xfix| 0.5339; Kopplungs-Hesse (X fest = X(c0)): n2 3.232e-02: S 0.9960, T 1.42e-34, C 2.71e-35, U~ 0.0040; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 2.758e-02: S 0.2918, T 9.30e-02, C 6.15e-02, U~ 0.0012
+  E1-Loesung (a) Nr. 0, Klasse (c+): |J^X| 1.3077, |Xfix| 0.2935; Kopplungs-Hesse (X fest = X(c0)): n2 1.113e-02: S 0.6667, T 4.89e-33, C 6.18e-34, U~ 0.3333; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 3.010e-02: S 0.0617, T 3.60e-01, C 1.27e-01, U~ 0.0308
+    E1-Loesung (a) Nr. 0: zufaelliger fester 8er-Vektor Xfix (nicht aus c): Kopplungs-Hesse n2 9.159e-01: S 0.8162, T 2.93e-33, C 3.89e-34, U~ 0.1838
+    E1-Loesung (a) Nr. 0: Stationaritaetsabstand |Xfix(c0) - g X(c0)| = 0 per Konstruktion bei c0; Abhaengigkeit von c: Xvec(J^X, c) variiert mit c (Beispiel c_b vs c_c Klasse): |X(b+)| 0.5339, |X(c+)| 0.2935
+  E1-Loesung (a) Nr. 1, Klasse (b+): |J^X| 1.8086, |Xfix| 0.7384; Kopplungs-Hesse (X fest = X(c0)): n2 1.116e-01: S 0.7837, T 2.80e-34, C 5.08e-34, U~ 0.2163; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 9.758e-02: S 0.2240, T 1.14e-02, C 1.11e-01, U~ 0.0618
+  E1-Loesung (a) Nr. 1, Klasse (c+): |J^X| 1.8086, |Xfix| 0.2664; Kopplungs-Hesse (X fest = X(c0)): n2 7.551e-03: S 0.6667, T 4.89e-33, C 6.18e-34, U~ 0.3333; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 1.441e-01: S 0.0087, T 2.49e-01, C 1.72e-01, U~ 0.0044
+    E1-Loesung (a) Nr. 1: zufaelliger fester 8er-Vektor Xfix (nicht aus c): Kopplungs-Hesse n2 8.509e-01: S 0.6098, T 7.79e-34, C 7.68e-36, U~ 0.3902
+    E1-Loesung (a) Nr. 1: Stationaritaetsabstand |Xfix(c0) - g X(c0)| = 0 per Konstruktion bei c0; Abhaengigkeit von c: Xvec(J^X, c) variiert mit c (Beispiel c_b vs c_c Klasse): |X(b+)| 0.7384, |X(c+)| 0.2664
+  E1-Loesung (b) Nr. 0, Klasse (b+): |J^X| 1.4034, |Xfix| 0.8638; Kopplungs-Hesse (X fest = X(c0)): n2 1.582e-01: S 0.9093, T 2.04e-34, C 2.76e-34, U~ 0.0907; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 8.112e-02: S 0.4434, T 1.77e-02, C 5.11e-02, U~ 0.0442
+  E1-Loesung (b) Nr. 0, Klasse (c+): |J^X| 1.4034, |Xfix| 0.2826; Kopplungs-Hesse (X fest = X(c0)): n2 1.298e-02: S 0.9932, T 1.92e-33, C 5.38e-34, U~ 0.0068; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 6.160e-02: S 0.0523, T 2.92e-01, C 1.03e-03, U~ 0.0004
+    E1-Loesung (b) Nr. 0: zufaelliger fester 8er-Vektor Xfix (nicht aus c): Kopplungs-Hesse n2 3.699e-01: S 0.9972, T 1.13e-33, C 4.41e-34, U~ 0.0028
+    E1-Loesung (b) Nr. 0: Stationaritaetsabstand |Xfix(c0) - g X(c0)| = 0 per Konstruktion bei c0; Abhaengigkeit von c: Xvec(J^X, c) variiert mit c (Beispiel c_b vs c_c Klasse): |X(b+)| 0.8638, |X(c+)| 0.2826
+  E1-Loesung (b) Nr. 1, Klasse (b+): |J^X| 1.4947, |Xfix| 0.3994; Kopplungs-Hesse (X fest = X(c0)): n2 1.102e-02: S 0.9968, T 3.03e-35, C 2.77e-36, U~ 0.0032; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 3.775e-02: S 0.0728, T 1.74e-01, C 2.22e-01, U~ 0.0002
+  E1-Loesung (b) Nr. 1, Klasse (c+): |J^X| 1.4947, |Xfix| 0.3347; Kopplungs-Hesse (X fest = X(c0)): n2 2.350e-02: S 0.3403, T 8.58e-33, C 1.00e-33, U~ 0.6597; Teil 2 (nur falls |X(c)|^2 mitvariiert): n2 5.389e-02: S 0.0371, T 3.44e-01, C 1.72e-01, U~ 0.0719
+    E1-Loesung (b) Nr. 1: zufaelliger fester 8er-Vektor Xfix (nicht aus c): Kopplungs-Hesse n2 5.622e-02: S 0.8099, T 3.15e-33, C 4.27e-34, U~ 0.1901
+    E1-Loesung (b) Nr. 1: Stationaritaetsabstand |Xfix(c0) - g X(c0)| = 0 per Konstruktion bei c0; Abhaengigkeit von c: Xvec(J^X, c) variiert mit c (Beispiel c_b vs c_c Klasse): |X(b+)| 0.3994, |X(c+)| 0.3347
+
+======================================================================================================================
+Eigene Wahlen und Grenzen
+======================================================================================================================
+  W1-W6 siehe Kopf. Lokale Dimension nur aus der Tangente (Rang) an gefundenen Loesungen; Zufallsstarts decken nur die Komponenten ab, die LM erreicht. Fertig.

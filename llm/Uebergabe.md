@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H511 (k742) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H511)“
+
+- H511 widerlegt: E1 (X_aX_b = ℓ·exp(6δ·2G)X_c) legt im Kopien-Feld-Ansatz nur die Winkelsumme fest (lokale Dim 13 = G₂ 11 + 2 Winkel), allgemein Lösungen außerhalb der Stromrichtung (Dim 16); U zu K_c nicht eindeutig; festes X gibt immer nur Teil 1; Biquaternion kernel nur Definition. Vorab bfe9d4a. Ordner `notes/research/hilbert_shift_felder_2026_11_24/kern_gleichung_h511/`.
+- Kette H504–H511 am Endpunkt: reine Strom-Kopplung ⇔ Symbol am Produkt-Kern K_c = U_aU_b als Hintergrund (gesetzt).
+- Seed gleich (6/1/8), Register unverändert. H503–H511 in keiner Runde (nächste v5-r32). Artikel auf v5-r29.
+- Nächste freie Nummern: H512, k743.
+
 ## 06.12.2026 · H510 (k741) · Claude-Thread „Kanten-Wörterbuch herleiten (H504–H510)“
 
 - H510 trägt teilweise: K_c = ½[U_a,U_b] = U_aU_b = u(θ_ab, n_a×n_b) exakt; L(K_c) = Teil 1 aus H509 (S 2/3, Ũ 1/3, äquivariant); als fester Hintergrund kein Teil 2; Bestand (H242) ohne eigene Kern-Gleichung. M2 (dritte Generation) nein; Summe über N Zustände ∝ 1/N. Vorab 6882442. Ordner `notes/research/hilbert_shift_felder_2026_11_24/strom_hintergrund_h510/`.
