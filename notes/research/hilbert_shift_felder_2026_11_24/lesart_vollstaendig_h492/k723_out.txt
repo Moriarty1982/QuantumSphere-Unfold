@@ -1,0 +1,111 @@
+=== k723 H492, mpmath dps=40, Summen bis k = 1500 ===
+
+--- K0 Kontrolle (Registerstand R) ---
+gamma_L   = 1.8646997646093725635  soll 1.8646997646
+gamma_T   = 0.12738402314094803287
+gamma_M   = 0.23753295796592066436  soll 0.2375330
+beta_R    = 0.54940564097452899867  soll 0.5494056410
+beta_A    = 0.5493061443340548457   Fenster 0.549074 0.549784
+B1 Casimir Rest (R) = -3.4438e-41
+B2 Casimir Rest (R) = 0.0
+2*Sum 3^-k - 1 (bis KMAX) = -5.7397e-41 (exakt 0: Summe = 1/2)
+m_tau(R) = 1777.13415546 +- 4.09e-5  MeV; rho^2 = 0.5000139825
+K0 bestanden: True
+
+--- K1/K2: Beziehungen je Ergaenzung ---
+[E1] Spektrum der Ergaenzung: lin; per Definition: []
+  B1 Rest eigenes Spektrum = -5.7397185e-41
+  B1 Rest Casimir          = -0.57020421
+  B1 Rest linear           = -5.7397185e-41
+  B2 Rest eigenes Spektrum = 0.0 ; Casimir -0.39795251 ; linear 0.0
+  B3 Rest gamma_M/gamma_T - gamma_L = 0.0
+  B4: beta(gamma_L) = 0.475704094507202  Rest gegen beta_A = -0.07360205  im Fenster: False
+  B4 umgekehrt: gamma_L(beta_A) = 1.86425127495251  gamma_L der Ergaenzung = 1.58496250072116  Differenz -0.279289
+  ZEILE E1: verletzt (eigenes Spektrum) = ['B4'] (n=1); mit Casimir fuer B1/B2 = ['B1', 'B2', 'B4'] (n=3)
+
+[E2] Spektrum der Ergaenzung: keine Flaeche; per Definition: ['B3 (gamma_L als Ratenverhaeltnis eta/eta_T per Definition)']
+  B1 Raten-Summe 2*Sum 3^-k - 1 = -5.7397e-41  (gamma_M absolut nicht definiert; keine Fluecheneinheit)
+  B2 Rate eta_T=1/2 ln2: 2 exp(-2 eta_T) - 1 = 0.0
+  B3: gamma_L = eta/eta_T = log2 3 per Definition (gamma_M/gamma_T nicht definiert)
+  B4: beta(gamma_L) = 0.475704094507202  Rest gegen beta_A = -0.07360205  im Fenster: False
+  B4 umgekehrt: gamma_L(beta_A) = 1.86425127495251  gamma_L der Ergaenzung = 1.58496250072116  Differenz -0.279289
+  ZEILE E2: verletzt (eigenes Spektrum) = ['B4'] (n=1); mit Casimir fuer B1/B2 = ['B4'] (n=1)
+  Hinweis per Definition: ['B3 (gamma_L als Ratenverhaeltnis eta/eta_T per Definition)'] -> unabhaengig zu pruefen bleiben die uebrigen
+
+[E3] Spektrum der Ergaenzung: Casimir; per Definition: ['B3 (gamma_L = gamma_M/gamma_T)']
+  B1 Rest eigenes Spektrum = 0.3593564
+  B1 Rest Casimir          = 0.3593564
+  B1 Rest linear           = 1.2581731
+  B2 Rest eigenes Spektrum = 0.0 ; Casimir 0.0 ; linear 0.34038712
+  B3 Rest gamma_M/gamma_T - gamma_L = 0.0
+  B4: beta(gamma_L) = 0.475704094507202  Rest gegen beta_A = -0.07360205  im Fenster: False
+  B4 umgekehrt: gamma_L(beta_A) = 1.86425127495251  gamma_L der Ergaenzung = 1.58496250072116  Differenz -0.279289
+  ZEILE E3: verletzt (eigenes Spektrum) = ['B1', 'B4'] (n=2); mit Casimir fuer B1/B2 = ['B1', 'B4'] (n=2)
+  Hinweis per Definition: ['B3 (gamma_L = gamma_M/gamma_T)'] -> unabhaengig zu pruefen bleiben die uebrigen
+
+[E4] Spektrum der Ergaenzung: Casimir; per Definition: ['B3 und B4 definieren gamma_M']
+  B1 Rest eigenes Spektrum = 0.00047247814
+  B1 Rest Casimir          = 0.00047247814
+  B1 Rest linear           = 0.80398081
+  B2 Rest eigenes Spektrum = 0.0 ; Casimir 0.0 ; linear 0.34038712
+  B3 Rest gamma_M/gamma_T - gamma_L = 0.0
+  B4: beta(gamma_L) = 0.549306144334055  Rest gegen beta_A = 0.0  im Fenster: True
+  B4 umgekehrt: gamma_L(beta_A) = 1.86425127495251  gamma_L der Ergaenzung = 1.86425127495251  Differenz 0.0
+  ZEILE E4: verletzt (eigenes Spektrum) = ['B1'] (n=1); mit Casimir fuer B1/B2 = ['B1'] (n=1)
+  Hinweis per Definition: ['B3 und B4 definieren gamma_M'] -> unabhaengig zu pruefen bleiben die uebrigen
+
+[E5] Spektrum der Ergaenzung: Casimir; per Definition: ['B3 und B4 (beta=1/2) definieren gamma_M']
+  B1 Rest eigenes Spektrum = 0.23932747
+  B1 Rest Casimir          = 0.23932747
+  B1 Rest linear           = 1.1089333
+  B2 Rest eigenes Spektrum = 0.0 ; Casimir 0.0 ; linear 0.34038712
+  B3 Rest gamma_M/gamma_T - gamma_L = 0.0
+  B4: beta(gamma_L) = 0.5  Rest gegen beta_A = -0.049306144  im Fenster: False
+  B4 umgekehrt: gamma_L(beta_A) = 1.86425127495251  gamma_L der Ergaenzung = 1.66666666666667  Differenz -0.197585
+  ZEILE E5: verletzt (eigenes Spektrum) = ['B1', 'B4'] (n=2); mit Casimir fuer B1/B2 = ['B1', 'B4'] (n=2)
+  Hinweis per Definition: ['B3 und B4 (beta=1/2) definieren gamma_M'] -> unabhaengig zu pruefen bleiben die uebrigen
+
+--- B5: m_tau je Ergaenzung (z gegen 1776.93 +- 0.09; Unsicherheit wie k224: sp aus m_e, m_mu) ---
+[E1] gamma_M = 0.34969915256606, theta = 0.2035161957, rho^2 = 0.5237599997, m_tau = 2082.28767326 +- 4.8e-5 MeV, z = 3392.9 (nur sigma_obs: 3392.9)
+[E2] gamma_M nicht definiert: B5 nicht auswertbar
+[E3] gamma_M = 0.201898899869399, theta = 0.2281495712, rho^2 = 0.4928786597, m_tau = 1694.90296142 +- 3.9e-5 MeV, z = -911.41 (nur sigma_obs: -911.41)
+[E4] gamma_M = 0.237475827549093, theta = 0.2222200832, rho^2 = 0.5000023908, m_tau = 1776.99726012 +- 4.09e-5 MeV, z = 0.74733 (nur sigma_obs: 0.74733)
+[E5] gamma_M = 0.212306705234913, theta = 0.2264149369, rho^2 = 0.4949432284, m_tau = 1718.28299469 +- 3.95e-5 MeV, z = -651.63 (nur sigma_obs: -651.63)
+
+--- K3: eine Zahl fuer zwei Rollen ---
+log2 3                       = 1.5849625007211561815
+cosh(2 artanh beta_A)        = 1.8642512749525117758  Abstand zu log2 3: 0.27928877
+5/3 (tanh eta = 1/2)         = 1.6666666666666666667  Abstand zu log2 3: 0.081704166
+beta = eta = beta_A          = 0.549306144334055 ; beta(B4, gamma_L=log2 3) = 0.475704094507202 ; Abstand -0.07360205
+beta = tanh eta = 1/2        = 0.5 ; beta(B4, gamma_L=5/3) = 0.5
+gamma_L(R)                   = 1.86469976460937 ; gamma_L(R) - log2 3 = 0.27973726 ; gamma_L(R) - 5/3 = 0.1980331
+
+--- K4 (rueckwaerts, keine Herleitung): gamma_M fuer m_tau-Ziele ---
+m_tau=1776.93 (Mitte): gamma_M = 0.237447755370743   (Register gamma_M = 0.237532958, Differenz -8.52026e-5)
+m_tau=1776.75 (-2 sigma): gamma_M = 0.237372620912739   (Register gamma_M = 0.237532958, Differenz -0.000160337)
+m_tau=1777.11 (+2 sigma): gamma_M = 0.237522877697069   (Register gamma_M = 0.237532958, Differenz -1.00803e-5)
+gamma_M-Intervall 2 sigma (nur sigma_obs = 0.09): [0.237372620913; 0.237522877697]
+Ergaenzungen im Intervall (fuenf verglichen, ein Treffer unter fuenf ist kein Beleg):
+  E1: gamma_M = 0.349699152566 -> ausserhalb
+  E2: gamma_M undefiniert
+  E3: gamma_M = 0.201898899869 -> ausserhalb
+  E4: gamma_M = 0.237475827549 -> IM Intervall
+  E5: gamma_M = 0.212306705235 -> ausserhalb
+Kontrolle H491: E4 gamma_M = 0.2374758275 soll 0.237476; m_tau E4 = 1776.99726 soll 1776.997
+
+--- K5: Flaechenstufen ---
+[E1] Delta A_T = 8 pi gamma_T a(1/2) = 2.77258872223978 (4 ln2 = 2.77258872223978, Diff 0.0); kleinstes M-Quant = 4.39444915467244 (4 ln3 = 4.39444915467244, Diff 0.0; Verhaeltnis zu 4 ln2: 1.58496250072)
+[E2] keine Flaeche: Delta A_T und M-Quant nicht definiert (Raten: eta_T = 1/2 ln2, eta = 1/2 ln3; in Einheiten 8 eta_T = 4 ln2, 8 eta = 4 ln3 nur bei Setzung Rate<->Flaeche = 8 pro Rate, zusaetzliche Setzung)
+[E3] Delta A_T = 8 pi gamma_T a(1/2) = 2.77258872223978 (4 ln2 = 2.77258872223978, Diff 0.0); kleinstes M-Quant = 4.39444915467244 (4 ln3 = 4.39444915467244, Diff 0.0; Verhaeltnis zu 4 ln2: 1.58496250072)
+[E4] Delta A_T = 8 pi gamma_T a(1/2) = 2.77258872223978 (4 ln2 = 2.77258872223978, Diff 0.0); kleinstes M-Quant = 5.16880206035447 (4 ln3 = 4.39444915467244, Diff 0.77435; Verhaeltnis zu 4 ln2: 1.86425127495)
+[E5] Delta A_T = 8 pi gamma_T a(1/2) = 2.77258872223978 (4 ln2 = 2.77258872223978, Diff 0.0); kleinstes M-Quant = 4.62098120373297 (4 ln3 = 4.39444915467244, Diff 0.22653; Verhaeltnis zu 4 ln2: 1.66666666667)
+[R] Delta A_T = 2.77258872223978 ; M-Quant = 5.17004553771912 (Register: nicht 4 ln3)
+
+=== Schlusstabelle E1-E5 (R als Referenz) ===
+Zeile | gamma_T | gamma_M | gamma_L | beta(B4) | Verl.(eig.) | Verl.(Cas.) | m_tau/MeV | z | dA_T | M-Quant
+R  | 0.1273840231 | 0.237532958 | 1.864699765 | 0.549405641 | 0 | 0 | 1777.134155 | 2.268 | 2.772588722 | 5.170045538
+E1 | 0.2206356002 | 0.3496991526 | 1.584962501 | 0.4757040945 | 1 ['B4'] | 3 ['B1', 'B2', 'B4'] | 2082.287673 | 3393.0 | 2.772588722 | 4.394449155
+E2 | n/a | n/a | 1.584962501 | 0.4757040945 | 1 ['B4'] | 1 ['B4'] | n/a | n/a | n/a | n/a
+E3 | 0.1273840231 | 0.2018988999 | 1.584962501 | 0.4757040945 | 2 ['B1', 'B4'] | 2 ['B1', 'B4'] | 1694.902961 | -911.4 | 2.772588722 | 4.394449155
+E4 | 0.1273840231 | 0.2374758275 | 1.864251275 | 0.5493061443 | 1 ['B1'] | 1 ['B1'] | 1776.99726 | 0.7473 | 2.772588722 | 5.16880206
+E5 | 0.1273840231 | 0.2123067052 | 1.666666667 | 0.5 | 2 ['B1', 'B4'] | 2 ['B1', 'B4'] | 1718.282995 | -651.6 | 2.772588722 | 4.620981204

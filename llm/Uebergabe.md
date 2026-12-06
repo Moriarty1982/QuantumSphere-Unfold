@@ -1,10 +1,16 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 06.12.2026 · H492 (k723) · Claude-Thread „OP1 als Innen- und Außenseite des Horizonts“
+
+- **H492 trägt teilweise** (nach dem Wortlaut der Vorab-Regel; Fall „mehrere Ergänzungen mit je einer Verletzung, verschiedene Beziehungen“ war nicht vorgesehen): Die Lesart ½ ln 3 (Kette H485–H490) lässt sich nicht ohne neue Setzung zu einem vollständigen Modellstand ergänzen. Das Verhältnis der Zählungen ist log₂ 3 = 1,585, B4 verlangt 1,864 (für β_A) beziehungsweise 5/3 (für die Geschwindigkeit ½); „β = Tiefe“ ersetzt B4. Weg E1 (lineare Fläche): γ_M = ln 3/π, M-Quant 4 ln 3, aber m_τ = 2082 MeV (H102 fällt) und Casimir ersetzt. Weg E4 (B4 und γ_T): γ_M = 0,237476, m_τ = 1776,997 MeV (z = +0,75), aber Zählung in M um 4,7·10⁻⁴ verletzt. Ein Treffer unter fünf, kein Beleg. Ordner `notes/research/hilbert_shift_felder_2026_11_24/lesart_vollstaendig_h492/` (Vorab cc430d3, Ergebnis, k723, k723b). Noch in keiner Runde (H491 und H492 gehören in v5-r30).
+- Arbeitsteilung: Hypothese, Kriterium, Vorwissen, Urteil Fable; Rechnung, Gegenprobe, Notizen Sonnet-Subagent.
+- Nummern: nächste freie H493, k724 (gegen main und offene PRs prüfen). Register und Seed-Liste unverändert (6 Zahlen, 1 Bit, 8 Setzungen). Mögliche nächste Frage: Trägt H102 eine Lesart, in der γ_M nicht aus der Zählung kommt, oder ist die lineare Fläche von E1 die einseitige Rate aus H486?
+
 ## 06.12.2026 · H491 (k722) · Claude-Thread „OP1 als Innen- und Außenseite des Horizonts“
 
-- **H491 trägt teilweise:** Zwischen Zählpostulat (β_sym = 0,5494056, m_W = 80,3615 GeV) und Alternativlesart ½ ln 3 (80,3572 GeV) trennt absehbar nur m_W (Abstand 4,3 MeV, heute 0,55σ; e⁺e⁻-Beschleuniger 9 bis 11σ). Ω_m und sin²θ₁₂ unterscheiden sich um 1,1·10⁻⁴. Die Kette H485–H490 legt außer β nichts fest. Ordner `notes/research/hilbert_shift_felder_2026_11_24/trennung_zwei_zahlen_h491/`. Noch in keiner Runde (nächste v5-r30).
+- **H491 trägt teilweise:** Zwischen Zählpostulat (β_sym = 0,5494056, m_W = 80,3615 GeV) und Alternativlesart ½ ln 3 (80,3572 GeV) trennt absehbar nur m_W (Abstand 4,3 MeV, heute 0,55σ; e⁺e⁻-Beschleuniger 9 bis 11σ). Ω_m und sin²θ₁₂ unterscheiden sich um 1,1·10⁻⁴. Die Kette H485–H490 legt außer β nichts fest. Ordner `notes/research/hilbert_shift_felder_2026_11_24/trennung_zwei_zahlen_h491/`. PR #773 gemergt (4b024d6). Noch in keiner Runde (nächste v5-r30).
 - Beobachtung: Registerzeile H9 druckt 0,30862 (älteres β); mit β_R ergibt die Formel 0,308684 (innerhalb ± 0,00018). Register eingefroren, nicht geändert.
-- Nummern: nächste freie H492, k723 (gegen main und offene PRs prüfen). Register und Seed-Liste unverändert (6 Zahlen, 1 Bit, 8 Setzungen).
+- Nummern: H492 und k723 inzwischen vergeben (siehe oben). Register und Seed-Liste unverändert (6 Zahlen, 1 Bit, 8 Setzungen).
 
 ## 06.12.2026 · Runde v5-r29 (H478–H490) · Claude-Thread „Companion-Runde v5-r29“
 
