@@ -1,0 +1,64 @@
+k735b_out.txt  Ausgaben der Wolfram-Gegenprobe k735b_gegenprobe.wl (Wolfram Language ueber den Wolfram-Evaluator, MCP-Werkzeug WolframLanguageEvaluator).
+KENNZEICHNUNG: VON HAND UEBERTRAGEN (der Evaluator liefert keine Datei). Die Print-Ausgaben sind aus drei Evaluator-Laeufen in Teile A/C/D, B (neu 2) und E zusammengesetzt,
+weil der erste Gesamtlauf Fehler hatte (siehe "Warnungen und Fehllauf"). Zahlen wortgetreu, Layout (MatrixForm, Bruchdarstellung) in einzeilige Form gebracht.
+
+--- ERGEBNISSE (Print-Ausgaben) ---
+=== Teil A: Aufbau (Basis D, Umlauf-Eigenbasis) ===
+WE (exakt, Zeilen): (Sqrt[3]/3, -1/2 - I Sqrt[3]/6, 1/2 - I Sqrt[3]/6), (-Sqrt[3]/3, -1/2 + I Sqrt[3]/6, 1/2 + I Sqrt[3]/6), (Sqrt[3]/3, I Sqrt[3]/3, I Sqrt[3]/3)  (in Wolfram als MatrixForm; hier umgeschrieben)
+WE^+ WE - 1 = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+conj(WE) - WE Sigma = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}      (Sigma = {{1,0,0},{0,0,-1},{0,-1,0}})
+
+=== Teil B (neu 2): F1 monomial, exakt, z0 = 1 gesetzt ===
+Permutation {1, 2, 3}: z1 = 1, z2 = 1; |z1|, |z2| = 1, 1; e^(i psi) = z1 z2/z0^2 = 1
+Permutation {1, 3, 2}: keine Loesung
+Permutation {2, 1, 3}: keine Loesung
+Permutation {2, 3, 1}: z1 = (-1 + I Sqrt[3])/2, z2 = (-1 - I Sqrt[3])/2; |z1|, |z2| = 1, 1; e^(i psi) = z1 z2/z0^2 = 1
+Permutation {3, 1, 2}: z1 = (-1 - I Sqrt[3])/2, z2 = (-1 + I Sqrt[3])/2; |z1|, |z2| = 1, 1; e^(i psi) = z1 z2/z0^2 = 1
+Permutation {3, 2, 1}: keine Loesung
+
+=== Teil C: (F2) conj(D) = e^(i th) D ===
+conj(D) = WE diag(conj z0, conj z-, conj z+) WE^+ : Rest = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+Bedingung mit x = e^(i a0), p = e^(i ap), m = e^(i am), t = e^(i th): 1/x = t x, 1/m = t p, 1/p = t m. Loesung nach {t, m}:
+{{t -> x^(-2), m -> x^2/p}}
+e^(i psi) = p m / x^2 auf der Loesung: {1}
+Numerischer Rest min_th ||conj(D) - e^(i th) D|| fuer psi = 0, 90, 180 Grad (a0 = 0.37, ap = (psi+0.74)/2 + 0.2, am = (psi+0.74)/2 - 0.2):
+  psi = 0: Rest = 0
+  psi = 90: Rest = 1.23607
+  psi = 180: Rest = 2.
+
+=== Teil D: K3 (a) exakt ===
+M w0 - (1 + Sqrt2 rho cos dl) w0 = {0, 0, 0}
+L_C(u) w0 = {0, 0, 0}
+
+=== Teil E: K2: X_nu und Klassenanteile (Praezision 40) ===
+Ordnung nach |l|: {2, 3, 1}
+N^ = {{1.000000000, 0.1871415944, -1.195807697}, {0.1871415944, 1.000000000, -0.1871415944}, {-1.195807697, -0.1871415944, 1.000000000}}
+dN^/d delta (analytisch) = {{0, -2.412210452, -0.7550125513}, {-2.412210452, 0, 2.412210452}, {-0.7550125513, 2.412210452, 0}}
+max |i[X_nu, N^] - Offd(orig)| = 0. x 10^-37
+X_nu = {{0. x 10^-38 I, -1.769357177 I, 0. x 10^-38 I}, {1.769357177 I, 0. x 10^-38 I, -1.769357177 I}, {0. x 10^-38 I, 1.769357177 I, 0. x 10^-38 I}}
+||X_nu|| = 3.538714354
+Klasse q = 0: Anteil 0.6666666667
+Klasse q = 1: Anteil 0.1666666667
+Klasse q = -1: Anteil 0.1666666667
+Klasse q = 2: Anteil 0. x 10^-77
+Klasse q = -2: Anteil 0. x 10^-77
+Z3-Klasse +1, Anteil S: 1.0000000000 + 0. x 10^-10 I
+Z3-Klasse +1, Anteil T: 0. x 10^-76 + 0. x 10^-114 I
+Z3-Klasse +1, Anteil C: 0. x 10^-76 + 0. x 10^-114 I
+Z3-Klasse +1: Anteil an ||X_nu||^2 = 0.1666666667 + 0. x 10^-10 I
+max|Re X_nu| = 0; max|Im X_nu + Im X_nu^T| = 0. x 10^-38
+
+--- ABGLEICH MIT PYTHON (k735_out.txt) ---
+F1: Permutationen (1,2,3), (2,3,1), (3,1,2) mit e^(i psi) = 1, uebrige keine Loesung (Python: Nullraum-Dimension 0): gleich.
+F2: e^(i psi) = 1 auf der exakten Loesungsmenge; Rest 0 / 1.23607 / 2 bei psi = 0 / 90 / 180: gleich (Python 1.236e+00 bei 90, 2.000 bei 180).
+K3 (a): beide Reste symbolisch 0: gleich.
+K2: N^, dN^/d delta (10 Stellen), ||X_nu|| = 3.538714354, X_nu = +-1.769357177 i auf den Nebendiagonalen, Klassenanteile (0, 1/6, 1/6, 0, 0; S/T/C = 1/0/0), Anteil Z3-Klasse +1 = 1/6: gleich.
+Wolfram deckt NICHT ab: K0-Kontrollen der Mischung, K1-Tabelle der Modelle, X (geladen), HS-Winkel, K3 (a) numerische Mischung, K3 (b). Nur Python.
+
+--- WARNUNGEN UND FEHLLAUF (getrennt von den Ergebnissen) ---
+Warnung (alle Laeufe): Symbol::undefined2: Global symbols "Lk, Ldot, ..." are undefined  (Evaluator-Hinweis wegen der Zuweisungen ohne Vorab-Definition, ohne Folgen fuer die Ergebnisse).
+General::messages: Messages were generated which may indicate errors (nach den Laeufen 2 und 3, jeweils nur diese Sammelwarnung).
+Fehllauf 1 (Gesamtlauf): (a) Solve::naqs / ReplaceAll::reps in Teil B, weil die Gleichungen als Ausdruecke ohne "== 0" uebergeben wurden; (b) in Teil E war das Symbol "Off" (eingebaute Funktion Off) als Matrixname benutzt,
+  dadurch kamen Ausgaben mit "Off[[1,3]]" statt Zahlen; die Teil-C/D-Ausgaben dieses Laufs sind in Ordnung und oben uebernommen. Beides im Skript korrigiert ("== 0"; Offd), Teile B und E neu gelaufen (Lauf 2: B mit einem Fehler,
+  weil z0 == 1 mit im Solve stand -> "keine Loesung" fuer alle Permutationen, falsch; Lauf 3: z0 -> 1 vor dem Solve eingesetzt, richtiges Ergebnis oben).
+Das gespeicherte k735b_gegenprobe.wl ist die korrigierte Fassung; sie wurde als Ganzes nicht noch einmal in einem einzigen Lauf ausgefuehrt (die Teile liefen in den drei Laeufen).
