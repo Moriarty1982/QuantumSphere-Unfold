@@ -818,3 +818,11 @@ Marc (Karte „Kegel m > 0 gezielt treffen“ nach Punkt 76). Test H535, Ordner 
 
 Einordnung: Die fünf Takte aus H534 folgen aus der Regel „größtes J“, nicht aus dem Lauf; wer auf m zielt, braucht meist einen Takt. Regel und Erzeuger bleiben gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
 
+
+## 80. Gezielt auf m unter helfenden Drehungen: hält auf frischen Daten in ein bis zwei Takten (Test H536)
+
+Marc (Karte „Regel R_m′ blind prüfen“ nach H535). Test H536, Ordner `rm_strich_blind_h536/` (k768). Die Regel stammt nachträglich aus H535; blind ist nur die Saat.
+- Saat 536 (105 Treffer): R_m′ (größtes m unter den W_k mit J > 0 danach) hält J bis t = 32 in 100 %, Median 2 Takte, genau ein Takt 48,6 % (K1, K2 erfüllt, trägt).
+- Zufällige helfende Drehung ebenfalls 100 %, aber Median 4 (höchstens 27); R* aus H534 Median 5. Saat 537: 100 %, Median 1, ein Takt 61 %.
+
+Einordnung: Das Ziel m verkürzt den Weg in den Kegel; dass jede helfende Drehung hält, bleibt (H534). Regel gesetzt, Seed-Liste gleich (6/1/8), OP5 offen.
