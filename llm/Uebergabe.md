@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H524 (Seitenwechsel am Start) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H524 (k756), widerlegt.** Karte des Autors nach Runde v5-r36. Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/seitenwechsel_start_h524/` (Vorab 1b7fc24), Punkt 54 in `Aufbau_Erkundung.md`.
+- Befund: Der Umlauf mit Seitenwechsel am Start ist exakt L_k R_k (−1 auf e₀, e_k); die Kanten des Kreises (Gruppe der Ordnung 64) enthalten keine Vierteldrehung in der Ebene (e₀, e_k) und keine Quadratwurzel des Umlaufs.
+- Register unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H524 steht in keiner Runde; v5-r37 baut der Thread „Zweite Zählung als Tachyon-Restentropie prüfen“, eine Runde von hier wäre v5-r38. Nächste freie Nummern ab H526, k757 (gegen main und offene Zweige prüfen).
+- Artikel-Stand: kein neuer Befund für Preprint/OOTF nötig (Test ohne Runde; Stand v5-r36 bleibt).
+
 ## 07.12.2026 · H523 (μ = ¾ aus dem Bestand?) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - **H523 (k755), widerlegt.** Auftrag des Autors (Karte nach dem Zufallscheck k754). Ordner `notes/research/hilbert_shift_felder_2026_11_24/mu_dreiviertel_h523/` (Vorab vor der Rechnung, Python k755, Wolfram k755b).

@@ -17,8 +17,9 @@ holo[c_,sd_]:=Module[{H=IdentityMatrix[16]},Do[H=If[sd[[i]]=="L",Lm,Rm][BitXor[c
 W[k_]:=Module[{M=IdentityMatrix[16]},M[[All,1]]=0;M[[All,k+1]]=0;M[[k+1,1]]=1;M[[1,k+1]]=-1;M];
 clo[gens_]:=Module[{seen=<|IdentityMatrix[16]->True|>,fr={IdentityMatrix[16]},nf},While[fr!={},nf={};Do[With[{N1=g.M},If[!KeyExistsQ[seen,N1],seen[N1]=True;AppendTo[nf,N1]]],{M,fr},{g,gens}];fr=nf];Keys[seen]];
 res=Table[Module[{k=ks[c][[1]],kp=ks[c][[2]],HS,Y,G},HS=Lm[kp].Lm[k].Lm[kp].Rm[k];Y=Lm[kp].Rm[k];G=clo[{Lm[k],Lm[kp],Rm[k],Rm[kp]}];
- {HS==DiagonalMatrix[ReplacePart[ConstantArray[1,16],{1->-1,k+1->-1}]],Length[G],MemberQ[G,W[k]],Y.Y==HS}],{c,two}];
+ {HS==DiagonalMatrix[ReplacePart[ConstantArray[1,16],{1->-1,k+1->-1}]],Length[G],MemberQ[G,W[k]],Y.Y==HS,Count[G,g_/;g.g==HS]}],{c,two}];
 Print["Kontrolle H_S = diag(-1 auf e0, e_k): ",Count[res[[All,1]],True]," von 42"];
 Print["Ordnungen von G_c: ",Tally[res[[All,2]]]];
 Print["K1 (W_k in G_c): ",Count[res[[All,3]],True]," von 42"];
 Print["K2 (Y^2 = H_S): ",Count[res[[All,4]],True]," von 42"];
+Print["Nachtrag: Wurzeln g^2 = H_S in G_c: ",Tally[res[[All,5]]]];

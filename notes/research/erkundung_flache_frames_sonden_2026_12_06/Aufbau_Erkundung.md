@@ -438,3 +438,12 @@ Gegenstand: die 42 Nullteiler-Kreise aus H517/Punkt 52 mit Kanten (k, k′, k, k
 - **Vergleich Punkt 29:** dort (Kanten 8 und d) gab der gemischte Umlauf +1 nur auf dem Kern-Kreis {0, 8, d, d⊕8} und −1 auf den 12 übrigen. Hier ist es umgekehrt: fast alles kehrt zurück, nur ein Paar aus der Untergruppe des Kreises nicht. Den Unterschied macht die 8: liegt der Bahnpaar-Schritt im Kreis, bleibt nur der Kern-Kreis positiv; bei Nullteiler-Kanten (ohne 8) wird nur ein Paar negativ.
 
 Lesart (nicht geprüft): ein Nullteiler-Umlauf mit einem Seitenwechsel ist „fast“ die Drehung mit Austritt = Eintritt aus Marcs Bild (Punkt 13); er kehrt genau ein Richtungspaar um, und wenn der Wechsel am Start liegt, ist eines davon die Zeit e₀. Seed-Liste gleich (6/1/8).
+
+## 54. Seitenwechsel am Start (Test H524)
+
+Marc 02:20 (Karte „Seitenwechsel am Start testen“): Test H524, Ordner `seitenwechsel_start_h524/` (Vorab 1b7fc24, k756, Gegenprobe Wolfram). Ergebnis **widerlegt**.
+Der Umlauf mit der ersten Kante rechts ist exakt H_S = L_k R_k = diag(−1 auf e₀, e_k) (nicht blind). In der Gruppe der vier Kanten-Operatoren des Kreises
+(⟨L_k, L_k′, R_k, R_k′⟩, Ordnung 64) liegt keine Vierteldrehung in der Ebene (e₀, e_k) (K1: 0/42), und der Halbumlauf L_k′ R_k quadriert nicht zu H_S (K2: 0/42);
+gleich in allen 200 Basis-Vorzeichen-Mustern. Nachträglich: in dieser Gruppe hat H_S überhaupt keine Quadratwurzel. Die Zeitumkehr des Umlaufs ist eine Spiegelung
+des Paares (e₀, e_k) von beiden Seiten, keine aus den Kanten gebaute Drehung durch die Zeit. Offen: die Gruppe aller 30 Vierteldrehungen (zu groß für den Abschluss).
+Seed-Liste gleich (6/1/8).
