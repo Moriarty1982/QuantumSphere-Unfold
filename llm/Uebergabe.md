@@ -3,7 +3,8 @@
 ## 07.12.2026 · H520 · Claude-Thread „Immirzi-Verhältnis als Lorentz-Faktor allgemein zeigen“
 
 - H520 (k751, widerlegt; Vorab 1cc2bdec; Teil a/b nicht blind, Teil c blind): „Verhältnis zweier Barbero–Immirzi-Werte = Lorentz-Faktor“ ist für jede Zählregel nicht zeigbar. Satz: Matrix der Verhältnisse hat Signatur (1, n − 1), auf der Frame-Linie nur ein Paar. Doppler/Ruhesystem außerhalb des Fensters, Boost der Punktierung kein cosh. Ordner `notes/research/hilbert_shift_felder_2026_11_24/immirzi_lorentz_allgemein_h520/`. In keiner Runde.
-- Register unverändert, Seed-Liste gleich (6/1/8). H519/k750 gehören dem parallelen Thread (Restentropie, Zweig `claude/project-thread-p00gmk`). Nächste freie Nummern H521, k752; nächste Runde v5-r35.
+- H521 (k752, widerlegt; Vorab 8fbfbbff; Träger-Teil nicht blind): kein Träger für Zählregeln als Frames mit senkrechten Boosts; die Feldkugel aus r70 kennt nur den Lorentz-Faktor quer zum Feld (u/u_R = 2Γ⊥² − 1), senkrecht bewegte Frames sind ein Punkt; keine Kette im Katalog von elf Regeln. Ordner `notes/research/hilbert_shift_felder_2026_11_24/senkrechte_boosts_h521/`. In keiner Runde.
+- Register unverändert, Seed-Liste gleich (6/1/8). H519/k750 gehören dem parallelen Thread (Restentropie, Zweig `claude/project-thread-p00gmk`). Nächste freie Nummern H522, k753; nächste Runde v5-r35.
 - Artikel: kein neuer Befund für Preprint/OOTF nötig (Negativbefund zu OP1, Stand der Artikel bleibt v5-r34).
 
 ## 07.12.2026 · Literatur zum Casimir-Gewicht (PR #831) und H518 · Claude-Thread „Gründe gegen Casimir-Betrag als Gewicht suchen“

@@ -1,0 +1,12 @@
+k752b Gegenprobe (Wolfram Language, Kernel ueber den Wolfram-Dienst, 07.12.2026). Ausgabe der Print-Zeilen:
+
+Schub a entlang x: {b_S, b_C, b_3^2, u} = {0, Sech[2*a], Tanh[2*a]^2, Cosh[2*a]}; u - cosh 2a = 0
+Schub a (x), dann b (y): b_S = 0; u - (2 cosh^2 a cosh^2 b - 1) = 0; b_C u - 1 = 0
+Schub c entlang z: {0, 1, 0, 1}
+allgemeiner Boost: b_S = 0; u - (1 + 2 (p^2+q^2)/(1-p^2-q^2-r^2)) = 0
+KrS, KrE, GzS, GzE = {0.189138418, 0.174849576, 0.137726865, 0.133568438}; ln3/(2 Pi) = 0.174849576
+E2/S1 = 1.36543951; sqrt(gamma_L) = 1.36554010
+
+Symbolische Nullreste: alle mit "= 0" ausgewiesenen Differenzen (exakt 0 nach FullSimplify).
+Warnung: Symbol::undefined2 (lokale Symbole L, F in Module beim ersten Einlesen als undefiniert gemeldet); ohne Einfluss auf die Auswertung.
+Die Reihen sind bei j = 80 abgeschnitten (Rest unter 1e-40).
