@@ -14,11 +14,11 @@ OP1 offen.
 | Teil | Messwert | Kriterium | Entscheidung |
 |---|---|---|---|
 | K1 Antrieb | D1 (Chern–Simons-Abschnitt j ≤ A, Leiter H321): monoton von R = 1 (eine Punktierung) zu R → γ_L. D2 (endliche Fläche): R(A) → γ_L mit Potenzgesetz, bei A ≲ 40 nicht monoton (Sägezahn der eingefrorenen Zählung, z. B. R = 1,465 bei A = 1,5, 1,232 bei A = 2). D3 (Temperatur): Abkühlen friert ein (R von γ_L nach 1), Gegenrichtung | D1 oder D2 monoton, ohne neue Zahl | **erfüllt** (über D1; D2 im Mittel) |
-| K2 H323 | Rest \|1 − R/γ_L\| bei t = 1 s: D1 0, D2 ≤ 4,6·10⁻⁸⁸; heute D2 ≤ 8,7·10⁻¹²³, Laufrate ~10⁻¹²² (Grenze 6,7·10⁻⁸) | < 7·10⁻⁸ | **erfüllt** |
+| K2 H323 | Rest \|1 − R/γ_L\| bei t = 1 s: D1 0, D2 ≤ 4,6·10⁻⁸⁸; heute D2 ≤ 8,7·10⁻¹²³, Laufrate ≈10⁻¹²² (Grenze 6,7·10⁻⁸) | < 7·10⁻⁸ | **erfüllt** |
 | K3 Spuren | Am Ende einer Inflation (H_inf = 6·10¹³ GeV) Rest ≤ 1,5·10⁻¹¹; danach kleiner. Keine Epoche nach 10⁻³² s mit Rest > 10⁻⁸ | Spur benennen | **keine Spur** |
-| K4 Abgrenzung | Horizontentropie A/4: 12,6 bei t_P, 4,3·10⁸⁷ bei 1 s, 2,3·10¹²² heute (Faktor ~10¹²¹) gegen γ_L = 1,8647 je Fläche | festhalten | Zuwachs je Fläche ≠ Gesamtzuwachs |
+| K4 Abgrenzung | Horizontentropie A/4: 12,6 bei t_P, 4,3·10⁸⁷ bei 1 s, 2,3·10¹²² heute (Faktor ≈10¹²¹) gegen γ_L = 1,8647 je Fläche | festhalten | Zuwachs je Fläche ≠ Gesamtzuwachs |
 
-**Zeitskala.** Mit dem Hubble-Horizont des Strahlungszeitalters (A = 16π(ct)², Flächeneinheit 8πγ_M ℓ_P²) gilt j_max = A~ = 2(t/t_P)²/γ_M.
+**Zeitskala.** Mit dem Hubble-Horizont des Strahlungszeitalters (A = 16π(ct)², Flächeneinheit 8πγ_M ℓ_P²) gilt j_max = Ã = 2(t/t_P)²/γ_M.
 - D1: eingefroren bei t = 0,24 t_P; Rest < 10⁻² ab j_max = 3 (0,60 t_P), < 7·10⁻⁸ ab j_max = 10,5 (1,12 t_P), < 10⁻¹⁶ ab 1,7 t_P.
 - D2: Hülle c/A mit c = 1,318 (aus ln C/s = −0,4522 und dem Sägezahn a_½); Rest < 10⁻² ab 4 t_P, < 7·10⁻⁸ ab 1,5·10³ t_P (8·10⁻⁴¹ s),
   < 10⁻¹⁶ ab 4·10⁷ t_P (2·10⁻³⁶ s).
@@ -36,7 +36,7 @@ OP1 offen.
 ## Was hergeleitet, gesetzt, umbenannt, nachträglich ist
 - **Hergeleitet (zwei unabhängige Rechnungen):** Unter S2 mit endlicher Horizontfläche taut die Leiter von selbst auf, weil ein
   kleiner Horizont nur die kleinste Stufe aufnehmen kann (das ist H519 KB2, jetzt mit Zeitachse); die Konvergenz ist exponentiell im
-  Abschnitt (D1) bzw. ~1/A in der Fläche (D2); C = 1/(s Σ 2a_j e^{−s a_j}) = 0,50920; Abkühlen wirkt umgekehrt (D3).
+  Abschnitt (D1) bzw. ≈1/A in der Fläche (D2); C = 1/(s Σ 2a_j e^{−s a_j}) = 0,50920; Abkühlen wirkt umgekehrt (D3).
 - **Gesetzt:** S2 gilt am Hubble-Horizont schon in der Planck-Zeit; Chern–Simons-Niveau k ∝ A (Literatur, nicht Bestand); Flächeneinheit
   mit γ_M; Zeitbild Strahlungszeitalter. Unterhalb weniger Planck-Zeiten ist das semiklassische Bild nicht gesichert, die Zeitpunkte sind
   Größenordnungen.
@@ -50,7 +50,7 @@ Marcs Idee hat einen natürlichen Antrieb im Bestand, aber nicht die Abkühlung,
 eine Punktierung fasst, kennt nur j = ½; sobald er ein paar Planck-Flächen groß ist, sind die höheren Spins zugänglich. γ_L ist dann der
 Zuwachs an Information je Fläche zwischen diesem kleinsten Horizont und jedem späteren. Das Auftauen ist aber nach etwa einer Planck-Zeit
 (D1) bzw. spätestens nach 10⁻³⁶ s (D2, 16 Stellen) abgeschlossen, also lange vor Inflationsende und Nukleosynthese. Es ist mit H323
-verträglich, hinterlässt aber keine beobachtbare Spur und sagt nichts Neues über heute. Auch der Gesamtzuwachs (Faktor ~10¹²¹) ist eine
+verträglich, hinterlässt aber keine beobachtbare Spur und sagt nichts Neues über heute. Auch der Gesamtzuwachs (Faktor ≈10¹²¹) ist eine
 andere Größe als γ_L.
 Offen und nicht geprüft: ob die Lesart „Auftauen = Schub R → M“ sich mit der Zeitrichtung aus S6 oder dem ersten Stoß (H317, H324)
 verbinden lässt.
