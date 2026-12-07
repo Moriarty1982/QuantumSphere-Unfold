@@ -1,0 +1,119 @@
+% ============================================================================
+\clearpage
+\section*{v5-r40 Source-Only: The Zero-Divisor Word for the Rotation through Time, Structure and the Core Plane}
+\addcontentsline{toc}{section}{v5-r40 Source-Only: The Zero-Divisor Word for the Rotation through Time, Structure and the Core Plane}
+\label{sec:v5-r40-zero-divisor-word-core}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r39 (Section~\ref{sec:v5-r39-zero-divisor-time-rotation}) found that for every \(k=9,\dots,15\) the quarter rotation \(W_k\) in the plane \((e_0,e_k)\) with \(W_k^2=H_S=L_kR_k\) is a word of six quarter turns of the sedenion zero divisors (H527).  On 7 December 2026 four further explorations without advance note followed in the same exploration ``frames in the flat four-sector picture'': point 60 clarifies the structure of that word, point 61 asks why no such word reaches the core unit \(e_8\), point 62 searches all general zero-divisor words up to length \(8\) for \(W_8\), and point 63 finds \(W_8\) after all, as a conjugate of length \(18\).  Point 63 corrects the readings of points 61 and 62; the findings of those points stand.
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r39, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r40 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) and of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) are not touched: no row moves, no value moves.
+
+The notation of layers v5-r38 and v5-r39 is used: \(L_a=L(e_a)\), \(R_a=R(e_a)\); \(W_k\) the quarter rotation in the plane \((e_0,e_k)\) (\(e_0\mapsto e_k\), \(e_k\mapsto-e_0\), the other fourteen units fixed), \(H_S=L_kR_k=W_k^2\); \(\hat z=(e_i\pm e_j)/\sqrt2\) the \(84\) zero-divisor diagonals (\(42\) assessor pairs \((i,j)\) with \(1\le i\le7\), \(9\le j\le15\), two signs each); \(Q_L(\hat z)=\exp(\tfrac\pi2L(\hat z))\), \(Q_R(\hat z)=\exp(\tfrac\pi2R(\hat z))\); there are \(168\) generators per side (\(84\) \(\hat z\), \(Q\) and \(Q^{-1}\)), \(336\) with both sides.  A mirrored word of length six is \(Q_L(a)Q_L(b)Q_L(c)\,Q_R(c)Q_R(b)Q_R(a)\).  The index of a zero divisor \(\hat z\) of the pair \((i,j)\) is \(i\oplus j\in\{9,\dots,15\}\); \(V=\{0,x\oplus y,x,y\}\) is a subgroup of the box-kite pairs of point 53.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r40 strand A: structure of the word (point 60)}
+\label{subsec:v5-r40-structure}
+
+\paragraph{Exploration v5-r40.1 (point 60, \texttt{k\_\allowbreak wort\_\allowbreak struktur.py}, \texttt{k\_\allowbreak wort\_\allowbreak mitte.py}, \texttt{k\_\allowbreak wort\_\allowbreak struktur\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration (exact, completely counted).}
+All mirrored words over the \(168\) generators (\(168^3\) triples) are classified, the mechanism of the middle is derived, Wolfram cross-checks.
+\emph{Finding:}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{The middle is already a time reversal.}  \(L(\hat c)+R(\hat c)\) has rank \(2\) (frequency \(2\) on the plane \((e_0,\hat c)\), otherwise \(0\)).  Hence \(Q_L(\hat c)Q_R(\hat c)=\exp(\tfrac\pi2(L+R)(\hat c))\) is exactly \(-1\) on the plane \((e_0,\hat c)\) and \(+1\) elsewhere: a half rotation through time in the direction of the zero divisor, fourteen directions fixed (all \(84\), Wolfram equal).  The four outer factors turn this half rotation into the quarter rotation \(W_k\); the \(\sqrt2\) parts cancel in doing so.
+\item[(b)] \emph{\(W_k\) for all units except \(e_8\).}  Mirrored words give \(W_k\) (or \(W_k^{-1}\)) for every \(k\in\{1,\dots,7,9,\dots,15\}\): \(768\) words for each \(k\le7\), \(3072\) for each \(k\ge9\), both directions equally often.  Into the time unit \(e_8\) there is no quarter rotation, only the half rotation \(-1\) on \((e_0,e_8)\) (\(2688\) words).
+\item[(c)] \emph{Rule of the indices.}  In every hit the three indices take exactly two values \(x,y\), and \(W_k\) arises exactly for \(k\in\{x\oplus y,x,y\}\), the three non-zero elements of the subgroup \(V=\{0,x\oplus y,x,y\}\) of point 53.  Because \(x\oplus y\le7\) and the indices are \(\ge9\), \(8\) is never among them: hence no \(W_8\) in a mirrored word.
+\item[(d)] Every word uses three different assessors from exactly two box-kites; the choice \(Q\) or \(Q^{-1}\) is free at every position (all eight patterns equally often).  Other integer results: \(-1\) on \((e_0,e_m)\) for every \(m\) (\(384\) each, \(2688\) for \(m=8\)) and \(211\,008\) signed swaps of three directions, always with \(e_0\).
+\end{enumerate}
+\emph{Reading:} the word is ``half rotation through time in the direction \(\hat c\), turned onto a unit by two zero-divisor pairs''; the time can be turned into every unit except its core partner \(e_8\) in this form; the two index values of a word fix one of the \(21\) subgroups \(V\) of point 53.  Seed list: unchanged.
+
+\subsection*{v5-r40 strand B: the core plane (points 61 to 63)}
+\label{subsec:v5-r40-core}
+
+\paragraph{Exploration v5-r40.2 (point 61, \texttt{k\_\allowbreak kein\_\allowbreak w8.py}, \texttt{k\_\allowbreak kein\_\allowbreak w8\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration (exact; search complete to length \(5\)).}
+\emph{Finding:} for all \(168\) generators \(e_0\) and \(e_8\) lie in the eigenspace of frequency \(1\): \(Q\) sends \(e_0\to\hat z\) and \(e_8\to\hat ze_8\) (or \(e_8\hat z\)) without transcendental \(\sqrt2\) parts (Wolfram equal).  No word up to length \(5\) of the \(336\) quarter turns brings the plane \((e_0,e_8)\) onto a plane \((e_0,e_k)\), \(k\ne8\) (complete search, meeting in the middle over Pl\"ucker coordinates); \(e_0\to\pm e_8\) alone is easy (\(5\,462\,016\) words of length \(4\)) but the other directions move along.  With the \(14\) struts \((e_i\pm e_{i+8})/\sqrt2\) as additional generators \(W_8\) arises in mirrored words of length six exactly with one or three struts (\(1344\) words each for \(W_8\) and \(W_8^{-1}\), none with \(0\) or \(2\) struts); without a strut only \(W_8^2=-1\) on \((e_0,e_8)\) (\(336\) words).  The struts are no zero divisors (\(\det L=1\), only frequency \(1\); the Cayley--Dickson pairs of point 18).  Example (Wolfram, exact): \(Q_L(e_1+e_9)Q_L(e_2-e_{11})Q_L(e_2+e_{11})\,Q_R(e_2+e_{11})Q_R(e_2-e_{11})Q_R(e_1+e_9)=W_8\).  \emph{Reading in point 61 (``a quarter rotation between \(e_0\) and \(e_8\) only with the invertible struts''): withdrawn by point 63, see below; the findings stand.}  Seed list: unchanged.
+
+\paragraph{Exploration v5-r40.3 (point 62, \texttt{k\_\allowbreak w8\_\allowbreak lang.py}; no advance note; dated 7 December 2026).  Exploration (complete search to length \(8\), no proof for all lengths).}
+\emph{Finding:} no word of the \(336\) zero-divisor quarter turns \(Q_L(\hat z)^{\pm1}\), \(Q_R(\hat z)^{\pm1}\) of length \(\le8\) gives \(W_8\) or \(W_8^{-1}\), also not in unmirrored form (meeting in the middle: hash of the \(37.9\) million words of length \(3\), every candidate checked as a full matrix; over \(600\) million candidates at length \(8\); shorter lengths are contained through insertions \(g\,g^{-1}\)).  Controls: the same search finds \(W_9\) and \(W_1\) at length \(6\) (point 60), the symmetry-reduced version \(W_9,W_{10},W_{11}\).  Symmetry (afterwards, exact): the \(2688\) automorphisms of the sedenions that act as signed permutations (\(GL(3,2)\) on the lower three index bits, bit \(3\) fixed, \(16\) sign patterns) keep \(e_0\), send \(e_8\) to \(\pm e_8\), distribute the \(336\) generators over only \(2\) orbits (all left, all right) and the \(112\,896\) initial pairs over \(120\) orbits; this makes lengths \(7\) and \(8\) computable (length \(9\) would cost about \(336\) times more; Wolfram: \(16\) pure sign automorphisms as in Python, \(8\) of them with \(e_8\to-e_8\)).  \emph{Reading in point 62 (``everything speaks against the zero divisors alone generating a quarter rotation between \(e_0\) and \(e_8\)''): withdrawn by point 63; the finding stands.}  Seed list: unchanged.
+
+\paragraph{Exploration v5-r40.4 (point 63, \texttt{k\_\allowbreak w8\_\allowbreak baustein.py}, \texttt{k\_\allowbreak w8\_\allowbreak baustein\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration (exact; correction of the readings of points 61 and 62).}
+Two ways that do not carry: the orbit of \(e_0\) is infinite (the \(\sqrt2\) parts are transcendental, \(e^{i\pi/\sqrt2}\) by Gelfond--Schneider) and contains \(\pm e_8\) already at length \(4\), so it separates nothing; because of the transcendence every word equation holds for every angle of the \(\sqrt2\) part, but the specialisations to the angles \(0\) and \(\pi\) give infinite groups (eigenvalues no roots of unity), hence no invariant lattice that could exclude \(W_8\).
+\emph{What carries} (exact partial moves instead of blind search, building blocks as in an opening library): the mirrored words of length six of point 60 give \(240\) different integer elements (signed permutations); \(28\) of them move \(e_8\) onto \(\pm e_m\) (two for every \(m\ne0,8\)).  One of them,
+\[
+c=Q_L(e_1-e_{10})Q_L(e_1-e_{11})Q_L(e_2-e_9)\,Q_R(e_2-e_9)Q_R(e_1-e_{11})Q_R(e_1-e_{10}),
+\]
+acts as \(e_0\mapsto-e_0\), \(e_8\mapsto-e_9\), \(e_9\mapsto-e_8\) and leaves all other directions fixed; it carries the plane \((e_0,e_9)\) onto the core plane \((e_0,e_8)\).  Hence, exactly (Python deviation \(\le1.6\cdot10^{-14}\), Wolfram symbolic),
+\[
+W_8=c\,W_9\,c^{-1},
+\]
+with the word for \(W_9\) from H527, length \(6+6+6=18\); likewise for every \(k=9,\dots,15\) a word of length \(18\) with \(W_8=c_kW_kc_k^{-1}\).  The shortest length for \(W_8\) lies between \(9\) and \(18\) (none up to \(8\), point 62).
+
+\noindent\textbf{Correction.}  The findings of points 61 and 62 stand: no mirrored word of length six gives \(W_8\), without struts only \(W_8^2\), no word up to length \(5\) brings the core plane onto a plane \((e_0,e_k)\), no word up to length \(8\) gives \(W_8\).  Wrong were the readings: ``a quarter rotation between \(e_0\) and \(e_8\) only with the invertible struts'' (point 61) and ``everything speaks for the zero divisors alone not generating a quarter rotation between \(e_0\) and \(e_8\)'' (point 62).  The zero divisors generate \(W_8\), only not in a single mirrored word but as a conjugate: the building block \(c\) exchanges \(e_8\) and \(e_9\) (with signs).  The absence at short lengths comes from the length, not from a prohibition.  (Error of the interpretation, corrected here; no earlier layer is rewritten.)
+
+\emph{Meaning:} the time unit \(e_0\) can be turned with zero divisors into each of the \(15\) units, \(e_8\) included.  The author's rule that a time reversal is allowed when a rotation removes it (point 7, H527) therefore holds for all \(15\) units, with the carrier in the zero divisors.  \emph{Limits:} the choice of the generators \(\exp(\tfrac\pi2L(\hat z))\) as ``quarter turn of a zero divisor'' stays a setting; the rotations are discrete and no time evolution; the consequence for the OP5 run is not tested; the exact shortest length of \(W_8\) is open (between \(9\) and \(18\)); no value for \(\Lambda\).  Seed list: unchanged.
+
+\subsection*{v5-r40 frames}
+\label{subsec:v5-r40-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+words of zero-divisor quarter turns, middle \(-1\) on \((e_0,\hat c)\), index rule (point 60) & algebra side \(\mathbb S\), orthogonal maps of the sixteen units (no physical frame) & compared only with \(W_k\) of H527 and the subgroups \(V\) of point 53\\
+core plane \((e_0,e_8)\), struts, search to length \(8\), conjugate \(W_8=cW_9c^{-1}\) (points 61 to 63) & algebra side \(\mathbb S\), same maps & compared only with \(W_k\), \(H_S\) and the groups of points 55 and 62\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r40 register entries}
+\label{subsec:v5-r40-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r40\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18) and v5.11.0 (v5-r28) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+middle of the word & \(Q_L(\hat c)Q_R(\hat c)=-1\) on \((e_0,\hat c)\); \(W_k\) for all \(k\ne8\) in mirrored words (index rule \(k\in V\))\\
+\(W_8\) & not in mirrored words, not up to length \(8\); exact as \(cW_9c^{-1}\), length \(18\); shortest length between \(9\) and \(18\)\\
+readings of points 61 and 62 & corrected by point 63 (findings stand)\\
+rule of point 7 (time reversal allowed if a rotation removes it) & exact carrier in the zero divisors for all \(15\) units\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r40 notes}
+\label{subsec:v5-r40-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/}: \texttt{wort\_\allowbreak struktur/} (point 60), \texttt{kein\_\allowbreak w8/} (point 61), \texttt{w8\_\allowbreak lang/} (point 62), \texttt{w8\_\allowbreak baustein/} (point 63), each with README, scripts and outputs and a Wolfram cross-check; points 60 to 63 in \texttt{Aufbau\_\allowbreak Erkundung.md}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy; meeting-in-the-middle word search on hashed orthogonal matrices, symmetry reduction by the \(2688\) sedenion automorphisms) and Wolfram Language as the independent cross-check (symbolic words, independent Cayley--Dickson product); Qiskit not used.  Limits: search complete only to length \(8\) (point 62), no proof for all lengths; Wolfram outputs transferred by hand.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r40\_\allowbreak nullteiler\_\allowbreak wort\_\allowbreak kern/}.
+\par}
+
+\subsection*{v5-r40 ledger and guard update}
+\label{subsec:v5-r40-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r40}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r40,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r40}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
