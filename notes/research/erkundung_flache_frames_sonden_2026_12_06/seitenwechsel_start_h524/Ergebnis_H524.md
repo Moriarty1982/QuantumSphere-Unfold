@@ -34,3 +34,7 @@ Beispiel (1, 10, 4, 15), k = 11, k′ = 14: Y² ist −1 auf zwölf Richtungen u
 
 ## Seed-Liste
 Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen). Register v5.11.0 unverändert, OP1–OP5 offen.
+
+## Nachtrag (Punkt 55 der Erkundung, 07.12.2026)
+Die offene Frage ist geklärt: die Gruppe aller 30 Vierteldrehungen hat Ordnung 2¹⁹, besteht nur aus vorzeichenbehafteten Verschiebungen e_j → ±e_{j⊕t} und enthält
+weder W_k noch eine Quadratwurzel von H_S (`../k_grossgruppe.py`, Wolfram `../k_grossgruppe_b.wl`).
