@@ -561,3 +561,20 @@ Marc 09:59 (Karte „Warum kein W_8?“). Ordner `kein_w8/`: Skript `k_kein_w8.p
 Einordnung: Die Zeit-Einheit e₀ lässt sich mit Nullteilern in jede Einheit drehen außer in ihren Cayley-Dickson-Partner e₈. Die Kern-Ebene span{e₀, e₈} wird von den
 Nullteilern nur als Ganzes umgekehrt (W₈²). Eine Viertel-Drehung in ihr braucht eine ungerade Zahl von Streben, also genau die Paare (e_i, e_{i+8}), die nicht
 Null teilen. Lesart: Zeitumkehr im Kern ist mit Nullteilern aufhebbar, eine Viertel-Drehung zwischen e₀ und e₈ nur mit den invertierbaren Streben. Seed-Liste gleich (6/1/8).
+
+## 62. W₈ in allgemeinen Nullteiler-Wörtern bis Länge 8 (Erkundung, ohne Vorab-Notiz, nach Punkt 61)
+
+Marc 13:03 (Karte „Allgemeine Wörter ab Länge 6“). Ordner `w8_lang/`, Skript `k_w8_lang.py` mit Ausgaben je Länge.
+
+**Befund (vollständige Suche, kein Beweis für alle Längen).**
+- Kein Wort aus den 336 Nullteiler-Vierteldrehungen Q_L(ẑ)^{±1}, Q_R(ẑ)^{±1} mit Länge ≤ 8 ergibt W₈ oder W₈⁻¹, auch nicht in nicht gespiegelter Form. Gesucht
+  per Mitte-Treffen (Hash der 37,9 Mio. Wörter der Länge 3, jeder Kandidat als volle Matrix geprüft; zusammen über 600 Mio. Kandidaten bei Länge 8). Kürzere
+  Längen sind über Einschübe g·g⁻¹ enthalten.
+- Kontrollen: dieselbe Suche findet bei Länge 6 W₉ und W₁ (H527, Punkt 60), die symmetrie-reduzierte Fassung findet W₉, W₁₀, W₁₁.
+- Symmetrie (nachträglich, exakt): 2688 Automorphismen der Sedenionen wirken als vorzeichenbehaftete Permutationen (GL(3,2) auf den unteren drei Index-Bits,
+  Bit 3 fest, 16 Vorzeichenmuster). Sie erhalten e₀, schicken e₈ auf ±e₈, verteilen die 336 Erzeuger auf nur 2 Bahnen (alle linken, alle rechten) und die
+  112 896 Anfangspaare auf 120 Bahnen. Das macht die Längen 7 und 8 rechenbar; Länge 9 wäre noch einmal etwa 336-mal teurer.
+
+Einordnung: Zusammen mit Punkt 61 (W₈ mit einer oder drei Streben (e_i ± e_{i+8})/√2 exakt, ohne Strebe nur W₈²) spricht alles dafür, dass die Nullteiler allein
+keine Viertel-Drehung zwischen e₀ und e₈ erzeugen. Bewiesen ist das nur bis Länge 8; eine Invariante, die es für alle Längen ausschließt, ist nicht gefunden
+(lineare Invarianten scheiden aus, weil die Erzeuger so(16) aufspannen; der Ausschluss müsste arithmetisch sein). Seed-Liste gleich (6/1/8).
