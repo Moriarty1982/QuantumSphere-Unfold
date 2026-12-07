@@ -1,0 +1,127 @@
+% ============================================================================
+\clearpage
+\section*{v5-r41 Source-Only: The Zero-Divisor Word as a Clock in the OP5 Run, and the Symmetry of the Time Matrix}
+\addcontentsline{toc}{section}{v5-r41 Source-Only: The Zero-Divisor Word as a Clock in the OP5 Run, and the Symmetry of the Time Matrix}
+\label{sec:v5-r41-zero-divisor-clock-symmetry}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r40 (Section~\ref{sec:v5-r40-zero-divisor-word-core}) showed that the quarter rotation \(W_k\) in the plane \((e_0,e_k)\) is a word of zero-divisor quarter turns for all fifteen units and left open whether \(W_k\) does anything in the OP5 probe run.  On 7 December 2026 the exploration ``frames in the flat four-sector picture'' continued with one test with an advance note and two explorations without one: H529 (point 64) inserts \(W_k\) as a discrete clock into the run, point 65 asks why \(k=13\) runs longer, and point 66 derives the rule found there from the symmetry of the time matrix.
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r40, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r41 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) and of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) are not touched: no row moves, no value moves.
+
+The notation of layers v5-r38 to v5-r40 is used: \(W_k\) the quarter rotation in the plane \((e_0,e_k)\) (\(e_0\mapsto e_k\), \(e_k\mapsto-e_0\), the other fourteen units fixed), \(H_S=W_k^2=L_kR_k\); \(S\) the time matrix from left edges of the zero-divisor graph on the sixteen probes, \(\tau=(0,1,\dots,1,0,-1,\dots,-1)\) the sign vector of the core pair \((e_0,e_8)\), the seven upper probes \(e_1,\dots,e_7\) and the seven lower probes \(e_9,\dots,e_{15}\); the OP5 probe run of H514 and H526 (class B, \(e_8\) as the core probe that takes over a share, \(122\) hits, median \(t_0=2.40\) without a clock, window to \(t=8\)); \(J\) the quantity whose positivity the run follows, \(t_0\) its first zero; \(A\) and \(B\) the two start probes of a hit, \(e_{k-8}\) the Cayley--Dickson partner of \(e_k\).  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r41 strand A: the word as a clock (H529, points 64 and 65)}
+\label{subsec:v5-r41-clock}
+
+\paragraph{Test v5-r41.1 (H529, point 64, \texttt{k761\_\allowbreak takt\_\allowbreak wk\_\allowbreak op5\_\allowbreak h529.py}, \texttt{k761b\_\allowbreak gegenprobe.wl}, \texttt{k761c\_\allowbreak nachtrag.py}; advance note \texttt{Vorab\_\allowbreak H529.md}, commit 547c201; dated 7 December 2026).  Holds in part.}
+Setting (fixed in the advance note): between the clocks the run is continuous with \(S/\sqrt{15}\) as in H514; at \(t=\tfrac12+n\Delta\) the state jumps, \(u\mapsto W_ku\), with \(\Delta=\pi/2\) (reason: \((S/\sqrt{15})^2=-1\), so the continuous flow makes exactly one quarter turn in that time; the OP5 time has no scale, so \(\Delta\) is a setting).  A clock changes \(J\) by \((|u_k|^2-|u_0|^2)/4\); unlike \(L(e_8)\) of point 41, which reverses \(J\), \(W_k\) does not reverse it (\(W_k^2=H_S\) leaves \(J\) fixed).  Criteria fixed before the computation: K1, median \(t_0\ge3.0\) for at least five of the seven values \(k=9,\dots,15\); K2, \(J\) positive up to the window edge \(t=8\) in at least \(25\,\%\) of the hits for at least five of the seven.
+\emph{Controls:} without a clock H514 is reproduced (\(122\) hits, median \(t_0=2.404\), no run positive to \(8\)); the clock routine without a jump agrees with the plain run to \(1.3\cdot10^{-8}\); \(W_k\) is orthogonal with \(W_ke_0=e_k\) and \(W_k^2=H_S\) for \(k=9,\dots,15\) (Python); Wolfram, exact for \(k=11\), also \(W_{11}^4=1\); Wolfram on draw \(30\), \(k=11\), \(\Delta=\pi/2\): \(t_0=2.8933707\) (Python \(2.893371\)).
+\emph{Result:}
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\(k\) & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\midrule
+median \(t_0\) & 4.15 & 4.10 & 4.07 & 4.26 & 6.76 & 4.08 & 4.21\\
+\(J>0\) to \(8\) & 0\,\% & 0\,\% & 0\,\% & 0\,\% & 0\,\% & 0\,\% & 0\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+K1 is met (\(7\) of \(7\), \(4.07\) to \(6.76\) against \(2.40\); at least \(5\) needed), K2 is not met (\(0\) of \(7\)); verdict: holds in part.  The clock \(W_k\) lengthens the run markedly but keeps \(J\) positive in no hit up to \(t=8\).  In contrast to the continuous rotation (H526, shortens) and to the clock \(L(e_8)\) (point 41, reverses \(J\)) the word acts in the right direction as a clock.
+\emph{Comparisons (not part of the verdict):} the double clock \(H_S=W_k^2\) (leaves \(J\) fixed) gives median \(3.55\), likewise \(W_k^{-1}\); \(L(e_8)\) gives \(2.07\) (\(J\) flips at the first clock); with spacing \(\Delta=\pi/4\) the median is about \(3.3\), with \(\Delta=\pi\) and \(3\pi/2\) exactly \(2.40\) (the first clock at \(3.64\) or \(5.21\) comes after all zeros and has no effect); with \(e_0\) as the core probe (\(66\) hits, median \(1.91\)) the clock changes nothing (all zeros lie before the first clock at \(2.07\)).
+\emph{Afterwards (not part of the verdict, addendum \texttt{k761c}):} the lengthening comes from the jump before the first zero: a single clock at \(\tfrac12+\pi/2\) already gives median \(3.85\), and then \(J\) stays positive to \(8\) in \(14\,\%\) of the hits (a single clock at \(1.80\): \(14\,\%\), at \(2.30\): \(11\,\%\)); the further clocks of the sequence push this share to \(0\,\%\) (in \(22\,\%\) \(J\) flips directly at a jump).  The double clock \(H_S\) also lengthens, to about \(3.55\), but never to \(8\), so part of the effect is merely the disturbance of the phases before the zero; only \(W_k\) itself (weight from \(e_k\) to \(e_0\)) brings single runs to the edge.
+\emph{Reading and limits:} the rule that a time reversal is allowed when a rotation removes it (point 7) thus has, besides an algebraic carrier in the zero divisors (H527, point 63), an effect as a clock in the right direction: the arrow of time lasts longer.  A lasting arrow to the window edge arises only with one early clock and only in about one seventh of the cases; the regular sequence undoes it.  Whether a clock by a rule (for example only when \(J\to0\) threatens) holds the arrow is not tested.  \(\Delta=\pi/2\) is a setting, and no ground for it in the stock is known.  Seed list: unchanged (\(6\) numbers, \(1\) bit, \(8\) settings); \(\Delta\) is not entered because nothing supported was found.  OP5 stays open (\(J\) bounded, \(\Lambda\) an input).
+
+\paragraph{Exploration v5-r41.2 (point 65, \texttt{k761d\_\allowbreak k13\_\allowbreak regel.py}, \texttt{k761e\_\allowbreak gegenprobe.wl}; no advance note; dated 7 December 2026).  Exploration (numerical; the rule found afterwards).}
+Why does \(k=13\) run longer (median \(6.76\) against \(4.07\) to \(4.26\))?
+\emph{Finding:} (a) The \(t_0\) with a clock fall into two steps, about \(2\) to \(4.5\) and about \(6.5\) to \(7.2\), with nothing in between (the step near \(3.7\) of point 58 is skipped).  The median jumps as soon as more than half of the hits lie in the upper step: \(k=13\) has \(55\,\%\) there, the other \(k\) \(38\) to \(45\,\%\).  The median \(6.76\) is a threshold effect, not a dynamic of its own of \(e_{13}\).
+(b) The same rule holds for all \(k\), with \(S_B=S[e_k,e_B]\) and \(S_A=S[e_k,e_A]\) (entries of the time matrix between the clock target \(e_k\) and the start probes):
+\begin{itemize}[leftmargin=2em]
+\item \(S_B=-1\) and \(A\ne e_{k-8}\): \(315\) of \(317\) runs in the upper step (median \(t_0=6.81\));
+\item \(S_B=+1\), \(S_A=-1\): \(64\) of \(155\); \(S_B=+1\), \(S_A=+1\): \(0\) of \(154\);
+\item \(B=e_k\) (the clock hits the probe itself) or \(A=e_{k-8}\) (the Cayley--Dickson partner of \(e_k\), where \(S=-1\) for every \(k\)): \(0\) of \(228\).
+\end{itemize}
+(c) \(k=13\) leads because among the \(122\) hits only \(14\) have \(B=e_{13}\) and only \(9\) have \(A=e_5\) (for the other \(k\) \(15\) to \(21\) and \(16\) to \(22\)); so \(55\) hits satisfy the rule (other \(k\): \(39\) to \(47\)).  That is a property of the sample (seed \(514\)), not of \(e_{13}\).  Wolfram: draw \(716\) (\(A=e_2\), \(B=e_{10}\), \(S[e_{13},e_{10}]=-1\)), clock \(W_{13}\): \(t_0=6.8119028\) as in Python, without clock \(2.3759\).
+\emph{Reading:} whether the clock \(W_k\) lifts a run into the upper step is decided by the sign of \(S\) between \(e_k\) and the probe \(B\) that gives up the core share; the rule was found afterwards from the numbers (exploration, numerical).  Not settled in this point: why the Cayley--Dickson partner \(A=e_{k-8}\) blocks the effect despite \(S=-1\), and whether the rule follows from the algebra (point 66).  Seed list: unchanged.
+
+\subsection*{v5-r41 strand B: the symmetry of the time matrix (point 66)}
+\label{subsec:v5-r41-symmetry}
+
+\paragraph{Exploration v5-r41.3 (point 66, \texttt{k\_\allowbreak takt\_\allowbreak regel.py}, \texttt{k\_\allowbreak takt\_\allowbreak regel\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration (the symmetry exact, the selection numerical).}
+\emph{Finding:}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{Symmetry (exact).}  The time matrix \(S\) has exactly \(21\) automorphisms as signed permutations that keep \(\tau\) and the core pair \(e_0,e_8\) fixed (\(gSg^T=S\), \(gCg^T=C\), \(ge_0=e_0\), \(ge_8=\pm e_8\)).  Python searches all \(\tau\)-faithful signed permutations, Wolfram only the \(168\) elements of \(GL(3,2)\) with signs; both find \(21\).  All \(21\) are \(\mathbb F_2\)-linear on the indices, they form the group \(7{:}3\) (the Frobenius group in \(GL(3,2)\): \(6\) elements of order \(7\), \(14\) of order \(3\)), and it is transitive on \(e_9,\dots,e_{15}\).
+\item[(b)] \emph{Stabiliser.}  The stabiliser of \(e_k\) is \(\mathbb Z_3\); it commutes with \(S\), \(C\) and \(W_k\).  Its orbits on the probes are exactly the sign classes of point 65: three upper and three lower probes each with \(S[e_k,\cdot]=+1\) and \(-1\) respectively; alone lie only the Cayley--Dickson partner \(e_{k-8}\) and \(e_k\) itself (checked for every \(k=9,\dots,15\), and in the probe space for \(k=9\)).
+\item[(c)] \emph{Consequence (exact to \(3\cdot10^{-15}\)).}  The clock effect of a single start column is one of six fixed curves (upper \(+\), upper \(-\), partner, lower \(+\), lower \(-\), \(e_k\)), the same for every \(k\); likewise the core column \(e_8\) and the cross term depend only on the class.  Hence \(J(t)=(1-c^2)f+D_A+c^2D_B+s^2g_8+2cs\,\mathrm{Re}(e^{i\varphi}x_B)\) with \(c=\cos\theta\), \(s=\sin\theta\); nine cases \((A,B)\) remain, \(k\) drops out.  From these curves alone the \(379\) runs in the upper step of H529 are recovered exactly (\(379=315+64\)).
+\item[(d)] \emph{Selection (numerical, from the curves).}  Without a core share (\(\theta=0\), \(J\equiv0\) without a clock) \(S_A=-1\) lifts the run into the upper step (\(6.78\)); \(A=+\) with \(B=-\) reaches only \(4.10\), everything else falls at \(2.08\).  With the core share of the hits (\(\theta\approx0.13\)) the roles reverse: \(B=-\) stays up (\(154/154\) with \(A=-\), \(161/163\) with \(A=+\)), \(A=-\), \(B=+\) holds in only \(64\) of \(155\); partner and \(e_k\) stay always down; the partner curve is the most negative (mean \(-0.062\) against \(-0.04\)).
+\end{enumerate}
+\emph{Reading:} derived is why only \(S[e_k,e_A]\), \(S[e_k,e_B]\) and the Cayley--Dickson partner count: it is the \(\mathbb Z_3\) symmetry of \(S\) around \(e_k\), and it also explains why \(k\) itself plays no role.  Which class ends up in the upper step follows from the interplay of the column curves with the core share; a closed formula for it does not exist.  \emph{Limits:} the symmetry is exact, the selection numerical; the clock \(\Delta=\pi/2\) stays a setting; no value for \(\Lambda\).  Seed list: unchanged.
+
+\subsection*{v5-r41 frames}
+\label{subsec:v5-r41-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+clock \(W_k\) in the OP5 probe run, steps of \(t_0\), rule in \(S_B\), \(S_A\) (H529, points 64, 65) & probe space of the OP5 comparison model (three-mode run with the time matrix \(S\)), no physical frame; \(t\) the OP5 time without scale & compared only with the runs of H514, H526 and points 41, 58\\
+symmetry group \(7{:}3\) of \(S\), classes of the probes (point 66) & algebra side \(\mathbb S\), signed permutations of the sixteen units & compared only with \(S\), \(C\), \(W_k\) and the groups of points 53 and 62\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r41 register entries}
+\label{subsec:v5-r41-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r41\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18) and v5.11.0 (v5-r28) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+H529 (clock \(W_k\), \(\Delta=\pi/2\) set) & holds in part: K1 met (median \(t_0\) \(2.40\to4.07\)--\(4.26\), \(k=13\) \(6.76\)), K2 not met (no run positive to \(8\)); a single early clock keeps \(J\) positive to \(8\) in \(11\)--\(14\,\%\) (afterwards)\\
+step structure and rule (point 65) & two steps of \(t_0\); rule \(S[e_k,e_B]=-1\) and \(A\ne e_{k-8}\): \(315\) of \(317\); \(k=13\) a sampling effect (numerical, found afterwards)\\
+symmetry of \(S\) (point 66) & \(21\) automorphisms (\(7{:}3\)), stabiliser \(\mathbb Z_3\), orbits \(=\) sign classes, \(k\) drops out, \(379\) upper runs recovered (exact); selection numerical\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r41 notes}
+\label{subsec:v5-r41-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/}: \texttt{takt\_\allowbreak wk\_\allowbreak op5\_\allowbreak h529/} (H529 and point 65: advance note, result note, scripts \texttt{k761} to \texttt{k761e}, outputs, Wolfram cross-checks), \texttt{takt\_\allowbreak regel/} (point 66); points 64 to 66 in \texttt{Aufbau\_\allowbreak Erkundung.md}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy; the OP5 probe run with clocks, symmetry search over signed permutations) and Wolfram Language as the independent cross-check (exact \(W_k\), single draws, the \(GL(3,2)\) automorphisms of \(S\)); Qiskit not used (no circuit).  Limits: the rule of point 65 and the selection of point 66 are numerical, \(\Delta=\pi/2\) is set, the sample is one seed (\(514\)); Wolfram outputs transferred by hand.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r41\_\allowbreak nullteiler\_\allowbreak takt\_\allowbreak symmetrie/}.
+\par}
+
+\subsection*{v5-r41 ledger and guard update}
+\label{subsec:v5-r41-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r41}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r41,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r41}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

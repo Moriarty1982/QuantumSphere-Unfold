@@ -1488,3 +1488,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **07.12.2026, Companion-Runde v5-r39 (Punkte 57 und 58, H527):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme, Pruefbare-Vorhersagen und Forschungsstand ergänzt (inklusive Artikelstand); Register und Seed-Liste unverändert.
 
 **07.12.2026, Companion-Runde v5-r40 (Punkte 60 bis 63):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme, Pruefbare-Vorhersagen und Forschungsstand ergänzt (inklusive Artikelstand); Register und Seed-Liste unverändert.
+
+**07.12.2026, Companion-Runde v5-r41 (H529, Punkte 64 bis 66):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen ergänzt; in Offene-Probleme und Forschungsstand die bestehenden H529-Absätze als Runde v5-r41 gekennzeichnet (Forschungsstand zusätzlich Artikelstand); Register und Seed-Liste unverändert.
