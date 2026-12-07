@@ -8385,3 +8385,120 @@ R_{\rm glob}^{(v5\text{-}r36,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r37 Source-Only: The Schwarzschild--de Sitter Reading of \texorpdfstring{\(\gamma_L\)}{gamma\_L} and \texorpdfstring{\(\mu\approx\tfrac34\)}{mu about 3/4} (k754, H523, H525)}
+\addcontentsline{toc}{section}{v5-r37 Source-Only: The Schwarzschild--de Sitter Reading of gamma\_L and mu about 3/4 (k754, H523, H525)}
+\label{sec:v5-r37-mu-three-quarters-desitter-mass}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r35 (Section~\ref{sec:v5-r35-second-count-readings}) recorded in H519 (part B) that in Schwarzschild--de Sitter space the ratio of the two horizon temperatures \(T_b/T_c\) equals the Lorentz factor \(\gamma_L\) at \(\mu=M/M_{\rm Nariai}=0.75009\), close to \(\tfrac34\), and that this hit was seen afterwards without a null model.  On 7 December 2026 three items followed: a chance check of this hit (k754, exploration, not blind, purely diagnostic, no verdict, \#839), a test of whether the stock supplies a mass or a reason for \(\mu=\tfrac34\) (H523, advance note \texttt{b7b3334e}, \#840) and a test of whether the OP5 three-mode run defines a mass at its de Sitter moment (H525, advance note \texttt{390d2b71}, \#841).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r37 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) and of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) are not touched: no row moves, no value moves.  The seed list stays at \(6\) numbers, \(1\) bit and \(8\) settings; \(Z_1\) and \(S_2\) are untouched.
+
+The notation of layer v5-r35 is used: Schwarzschild--de Sitter space in units \(G=1\), \(\Lambda=3\), \(f=1-2M/r-r^2\), \(\mu=3\sqrt3\,M\) (\(M/M_{\rm Nariai}\)), black-hole horizon \(r_b\) and cosmological horizon \(r_c\), \(\gamma_L(b)=(1+b)/(1-b)\) with \(b=\beta^2\); the register value is \(\beta=0.5494056\), and \(1\sigma\) in \(m_W\) corresponds to \(\Delta\beta=1.81\cdot10^{-4}\) (H491).  For H525 the OP5 comparison model of layer v5-r34: \(i u'=[M+C/t^3]u\) with \(M=\sigma_y\oplus0\), \(C=\mathrm{diag}(1,-1,0)/4\), \(a^3=J/t\), original \(u_1=(2,-1+i,0)/\sqrt6\), \(u_2=e_3\), \(t_0=\tfrac12\), \(H=\tfrac23\), \(\dot H=0\).  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r37 strand A: chance check and the two reasons sought for \texorpdfstring{\(\mu\approx\tfrac34\)}{mu about 3/4}}
+\label{subsec:v5-r37-mu}
+
+\paragraph{Exploration v5-r37.1 (k754, \texttt{k754\_\allowbreak zufall\_\allowbreak mu.py}, \texttt{k754b\_\allowbreak gegenprobe.wl}; method note \texttt{Methode\_\allowbreak k754.md} written before the computation, in \#839, squashed as \texttt{eb5a5e13}; dated 7 December 2026).  Exploration, not blind, purely diagnostic, no verdict, no H number.}
+The hit was already seen (H519, ``seen afterwards'').  The count of the search was fixed beforehand in the method note: narrow (G2) the two printed roots \(\mu_A\) (areas) and \(\mu_T\) (temperatures); wide (G8) per root four equally near quantities (\(\mu\), \(\mu^2\), \(r_b/r_c\), the other ratio at the root); targets simple fractions \(p/q\) with \(q\le Q\), \(Q=4,6,10\); window the observed relative distance \(d=1.21\cdot10^{-4}\); null model \(\gamma_L\to g\) uniform in \([1.5,2.5]\), \(200\,000\) draws, seed \(754\); look-elsewhere over the \(178\) distinct decimal numbers printed in k750 (upper bound); yardstick (k235, not adjusted): expected hits \(\gtrsim0.3\) is compatible with chance.
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] No identity (exact, both computations): at \(\mu=\tfrac34\) \(T_b/T_c=1.8649754\), \(\gamma_L=1.8646998\), relative difference \(1.48\cdot10^{-4}\).  So \(\mu=\tfrac34\) is no identity of the model but at most a third approximate reading.
+\item[(B)] Chance: expected hits for G2 \(0.0013\), \(0.0030\), \(0.0064\) (\(q\le4,6,10\)); for G8 \(0.015\), \(0.027\), \(0.072\); upper bound over the \(178\) printed numbers \(0.11\), \(0.27\), \(0.57\).  Cross-check (measure of the windows exact instead of draws) for G2, \(q\le4\): \(0.00112\) against \(0.00127\pm0.00008\) from the draws.  Of the eight quantities at the true \(\gamma_L\) only \(\mu_T\) hits; the next best lies \(1.8\cdot10^{-3}\) from a fraction (\(A(\mu_T)\) at \(37/6\)).
+\item[(C)] As a reading, \(\mu=\tfrac34\) would give \(\beta=0.5494668\) instead of the register \(0.5494056\) and \(\tfrac12\ln3=0.5493061\); in \(m_W\): \(+2.65\) MeV against the register (\(\tfrac12\ln3\): \(-4.32\) MeV, H491); all three lie in today's \(m_W\) window, \(\mu=\tfrac34\) on the other side of the register than \(\tfrac12\ln3\).
+\end{enumerate}
+\emph{Finding:} rare under chance in the narrow count, compatible with chance in the wide one; the check does not decide.  The comparisons of the neighbouring tests H518, H520--H522 are not counted; they raise the number further.  The stock lacks what the reading would need: a mass at the de Sitter moment, a reason for \(\tfrac34\) of the Nariai mass and a reason why the ratio of two horizon temperatures should be the Lorentz factor between R and M.  \(\mu\) stays \emph{determined backwards}.  \emph{Correction:} the result note of H519 gives for \(\mu=\tfrac34\) a distance of ``about \(1.8\cdot10^{-4}\)'' between \(T_b/T_c\) and \(\gamma_L\); correct is \(1.48\cdot10^{-4}\) (relative), \(2.76\cdot10^{-4}\) (absolute); the statement there (``no finding without a null model'') stands.  \emph{Derived (two computations):} the inequality at \(\mu=\tfrac34\), the chance rates under the count fixed beforehand.  \emph{Set:} null model (range of \(g\)), fraction sets, list G8.  \emph{Afterwards:} the hit itself and the reading \(\beta=0.5494668\).  Seed list: unchanged (no entry can fall).
+
+\paragraph{Theoremlet v5-r37.2 (H523, k755 in Python with mpmath, k755b in Wolfram Language; advance note \texttt{b7b3334e}, \#840; scripts \texttt{k755\_\allowbreak mu\_\allowbreak selbstkonsistenz.py}, \texttt{k755b\_\allowbreak gegenprobe.wl}; dated 7 December 2026).  Refuted.}
+Does the stock give \(\mu=\tfrac34\)?  Hypothesis H523: with a mass already in the stock, ``ratio of the two horizons \(=\gamma_L\)'' becomes a self-consistency equation for \(\beta\) whose solution lies in the \(m_W\) window; then \(\beta_{\rm sym}\) would be fixed without the counting rule.  Fixed beforehand: catalogue of masses M1 (de Sitter moment, \(\Lambda=3H^2\): \(\mu=\tfrac{3\sqrt3}{2}\,b\)), M2 (today, H96: \(\mu=\tfrac{3\sqrt3}{2}\,b\sqrt{1-b}\)), M3 (matter inside \(r_c\) of the solution itself, \(M=b\,r_c^3/(2(1-b))\)), M4 (port weight of the magnetic share, H296: \(\mu=\tfrac{3\sqrt3}{2}\,b/(1+b)\)); readings L\(_T\): \(T_b/T_c=\gamma_L\), L\(_u\): \((T_b/T_c)^4=\gamma_L\), L\(_A\): \(A_c/A_b=\gamma_L\).
+\begin{enumerate}[leftmargin=2em]
+\item[(K1)] Self-consistency, twelve equations (hit: \(|\beta^*-0.5494056|\le3.6\cdot10^{-4}\), \(2\sigma\) in \(m_W\); chance expectation about \(0.01\)): \(0\) of \(12\).  At the register value the masses give \(\mu=0.784\) (M1), \(0.655\) (M2\(=\)M3), \(0.602\) (M4) instead of \(0.750\).  Fixed points \(\beta^*\) for (L\(_T\), L\(_u\), L\(_A\)): M1 \(0.54147\) (\(-44\sigma\)), \(0.61059\), \(0.60387\); M2 \(0.57735\) (\(+154\sigma\)), \(0.72007\) and \(0.96846\), \(0.69562\); M3 as M2; M4 \(0.59476\), \(0.74316\), \(0.72002\).  The nearest (M1 with L\(_T\)) lies \(7.9\cdot10^{-3}\) off, \(44\sigma\) in \(m_W\).
+\item[(K2)] Nothing singles out \(\mu=\tfrac34\) (exact, Wolfram): the horizons are roots of \(2x^3-6x+3\) (\(x=\sqrt3\,r\)), irreducible; \(r_b/r_c=0.40298\), \(A_b/A_c=0.16239\), \((S_b+S_c)/S_{dS}=r_b^2+r_c^2=0.74257\), \(T_b/T_c=1.86498\), none rational; no extremum (\(T_b/T_c\) and \(A_b/A_c\) are monotone in \(\mu\); the black-hole temperature in Bousso--Hawking normalisation falls to the edge, that of the cosmological horizon rises throughout: \(0.325\), \(0.437\), \(0.523\) at \(\mu=0.01,0.75,0.99\)).
+\item[(K3)] No assignment horizons \(\leftrightarrow\) frames: the register temperatures (H519) are \(\Theta=0\) for R and \(\pm1.1978\) for M and T, so a ratio M\,:\,R is not finite and M\,:\,T is \(-1\); \(\gamma_L=u_M/u_R\) (H296) is a ratio of energy densities of one field for two observers, the reading L\(_u\) transcribes it and gives no fixed point in the window with any mass; in Schwarzschild--de Sitter space \(T_b/T_c\) is no Lorentz factor (for resting observers Tolman redshift holds and the ratio does not depend on the observer; isolated horizons both count with the same \(\gamma\), H519, KB1).
+\end{enumerate}
+Verdict: \textbf{refuted}.  \emph{Seen afterwards (does not count):} M3\(\equiv\)M2 exactly (with \(M=\Omega_m H_0^2 r_c^3/2\) and \(\Lambda=3H_0^2(1-\Omega_m)\) the cosmological horizon is exactly the Hubble radius \(r_c=1/H_0\)), so nine pairs are independent, not twelve; \(T_b/T_c=2\) exactly at \(\mu=1/\sqrt2\) (Wolfram, FullSimplify), where the fixed point M2 with L\(_T\) lies (\(\Omega_m=\tfrac13\), \(\beta=1/\sqrt3\), \(\gamma_L=2\)): a property of the solution, no finding for the model (\(154\sigma\) off in \(m_W\)).  \emph{Derived (two computations, agreeing in all shown digits):} fixed points, statements of K2, the identities.  \emph{Set (advance note):} catalogue, three readings, window.  \emph{Not blind:} the target \(\mu\approx\tfrac34\) was known; M1 with L\(_T\) and M2 were estimated beforehand (disclosed in the advance note); the fixed-point form (\(\beta\) solved, not inserted) is the protection.  \emph{Limits:} only the fixed catalogue; a mass that the stock later defines at the de Sitter moment would be a new test.  \(\mu\approx\tfrac34\) stays a hit found afterwards, determined backwards.  Seed list: unchanged; \(Z_1\) and \(S_2\) untouched.
+
+\subsection*{v5-r37 strand B: a mass at the de Sitter moment of the OP5 run (H525)}
+\label{subsec:v5-r37-desitter-mass}
+
+\paragraph{Theoremlet v5-r37.3 (H525, k757 in Python with sympy exact and scipy numerical, k757b in Wolfram Language exact and NDSolve; advance note \texttt{390d2b71}, \#841; scripts \texttt{k757\_\allowbreak masse\_\allowbreak desitter.py}, \texttt{k757b\_\allowbreak gegenprobe.wl}; dated 7 December 2026).  Refuted.  Concerns only the OP5 comparison run, not the QSC model; OP5 stays open.}
+Does the OP5 run define a mass or a matter share at its de Sitter moment?  Hypothesis H525: a quantity defined by the run at the de Sitter moment, read as matter share \(f\) in the Hubble sphere (\(\mu=\tfrac{3\sqrt3}{2}f\), the coupling \(\kappa\) drops out), gives \(\mu\) in the window \([0.7498,0.7504]\) (needed \(f=0.28871\pm0.0001\)).
+\begin{enumerate}[leftmargin=2em]
+\item[(K1)] Matter share null (exact, not blind): at the original at \(t=\tfrac12\): \(J,J',J''=\tfrac1{12},\tfrac13,1\); \(H=\tfrac23\); \(\dot H=0\); \(\Omega_m=-2\dot H/(3H^2)=0\).  At the de Sitter moment the run is pure \(\Lambda\).
+\item[(K2)] Quantities at the original (not blind): occupation of the second mode in \(u_1\) \(\tfrac13\) (\(\mu=0.866\)), the same over both columns \(\tfrac16\) (\(0.433\)), \(J=\tfrac1{12}\) (\(0.217\)), energy share of the term \(M\) \(\tfrac12\) (\(1.299\)), \(\Omega_m\) (K1) \(0\) (\(0\)); needed \(f\) between \(0.28860\) and \(0.28883\): no hit.
+\item[(K3)] Time in the original (blind, \(0\) hits): distinguished times \(w_{\rm eff}=-\tfrac13\) at \(t=0.506924\), \(w_{\rm eff}=0\) at \(t=0.510801\), end of the expansion (\(H=0\), maximum of \(a\)) at \(t=0.886815\).  \(\mu_1=0.75009\) at \(t^*=0.502870\) (\(\Omega_m=0.2887\), \(w_{\rm eff}=-0.711\)); \(\mu_2=0.75009\) at \(t^*=0.503621\) (\(\Omega_m=0.3612\)) and \(t^*=0.509563\) (\(\Omega_m=0.8962\)); none coincides with a distinguished time (nearest relative distance \(2.4\cdot10^{-3}\) between \(0.509563\) and \(0.510801\), threshold \(10^{-3}\)).  The de Sitter moment is very short: \(\Omega_m\) rises from \(0\) at \(t=0.50\) to \(0.93\) at \(t=0.51\) and \(1.70\) at \(t=0.52\); every value between \(0\) and \(1\) is passed within \(0.011\) time units, so that \(0.2887\) occurs says nothing.
+\item[(K4)] Curve \(\dot H=0\) of the family (blind, \(0\) hits): along \(\tan2\chi=2\sin\varphi/\cos^2\varphi\) neither \(H\) nor \(E\) has an extremum; \(H=0\) lies at \(\varphi=0.8524\pi\), the original at \(\varphi=\tfrac34\pi\); \(f=0.28871\) is taken by the occupation at \(\varphi=0.2199\pi\) and \(0.7801\pi\), by the energy share at \(0.1806\pi\) and \(0.8194\pi\); \(J\) and the occupation over both columns do not reach the value (at most \(\tfrac14\)).  No point is distinguished.
+\end{enumerate}
+Verdict: \textbf{refuted}: the run defines no mass at the de Sitter moment (matter share exactly null, K1); no quantity of the run gives the needed share (K2); where it is taken in the course or on the curve \(\dot H=0\), the point is distinguished by nothing (K3, K4: \(0\) hits).  \emph{Seen afterwards (does not count):} at the original \(E=u_1^\dagger(M+C/t^3)u_1=\tfrac43=3H^2\), each term carrying \(\tfrac23\); along the curve \(\dot H=0\) this does not hold generally (\(E=1.42\) and \(1.55\) at the points above); it follows from the rational values of the chosen datum (point 48 of the exploration), not from the run.  \emph{Derived (two computations, agreeing in all shown digits):} \(\Omega_m=0\); values of K2; times of K3; points of K4.  \emph{Set (advance note):} the reading ``share in the Hubble sphere'', the list of quantities, the distinguished points, the threshold.  \emph{Set in the run itself (point 48):} the initial datum; the de Sitter moment is a choice of the OP5 note, not a structure.  \emph{Not blind:} K1 and K2 were fixed (and K2 computed mentally) before the computation; K3 and K4 are blind; the target \(\mu\approx\tfrac34\) was known; chance expectation of K3/K4 about \(0.04\) (about \(8+12\) comparisons, window \(2\cdot10^{-3}\)).  \emph{Limits:} the coupling \(\kappa\) is not fixed in the stock, so the run gives a mass in absolute units in no case; only the three-mode family was tested.  Seed list: unchanged; \(Z_1\) and \(S_2\) untouched.
+
+\paragraph{Balance of the strand \(\mu\approx\tfrac34\) (H519 part B, k754, H523, H525).}
+The equality at \(\mu=\tfrac34\) is exactly refuted (k754), the chance check does not decide (k754), the stock supplies the mass neither through \(\Omega_m\) (H523) nor from the run (H525), and an assignment horizons \(\leftrightarrow\) frames is missing (H523).  No further candidate is open.  \(\mu\) stays determined backwards; the pair DL/ABCK stays a setting (\(S_2\), \(Z_1\)).
+
+\subsection*{v5-r37 frames}
+\label{subsec:v5-r37-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+chance check and fixed points for \(\mu\approx\tfrac34\) (k754, H523) & Schwarzschild--de Sitter space as an outside model (two horizons); the register frames R, M, T only through the register temperatures (H519) & compared with \(\gamma_L\), the register value of \(\beta\) and the \(m_W\) window (H491); no assignment horizons \(\leftrightarrow\) frames in the stock\\
+mass at the de Sitter moment (H525) & OP5 comparison model in the three-mode family (probe space, algebra side \(\mathbb S\)) & compared only with the target \(f=0.28871\); no value for \(\Lambda\), no mass in absolute units\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r37 register entries}
+\label{subsec:v5-r37-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r37\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18) and v5.11.0 (v5-r28) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged; \(Z_1\), \(S_2\) untouched\\
+k754 & exploration, not blind, no verdict; no identity at \(\mu=\tfrac34\) (\(1.48\cdot10^{-4}\)), chance check does not decide\\
+H523 & refuted\\
+H525 & refuted (OP5 comparison run only)\\
+\(\mu\approx\tfrac34\) & determined backwards; no open candidate\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r37 notes}
+\label{subsec:v5-r37-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 24/}: \texttt{zufallscheck\_\allowbreak mu\_\allowbreak h519/} (k754 with the method note committed before the computation, the Python script with output and the Wolfram cross-check with output), \texttt{mu\_\allowbreak dreiviertel\_\allowbreak h523/} (H523, k755: advance note \texttt{b7b3334e}, result note, Python script with output, Wolfram cross-check with output) and \texttt{masse\_\allowbreak desitter\_\allowbreak augenblick\_\allowbreak h525/} (H525, k757: advance note \texttt{390d2b71}, result note, Python script with output, Wolfram cross-check with output).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (mpmath, sympy exact, numpy, scipy) and Wolfram Language as the independent cross-check (exact roots and identities for k754, H523 K2 and H525 K1/K2, NDSolve for H525 K3); Qiskit not used.  Limits: null model of k754 with random draws (seed \(754\)) and fixed fraction sets; fixed catalogue of masses in H523; only the three-mode family in H525; Wolfram outputs transferred by hand.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r37\_\allowbreak mu\_\allowbreak dreiviertel\_\allowbreak desitter\_\allowbreak masse/}.
+\par}
+
+\subsection*{v5-r37 ledger and guard update}
+\label{subsec:v5-r37-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r37}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r37,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r37}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
