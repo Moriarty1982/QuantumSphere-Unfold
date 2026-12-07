@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H529 (W_k als Takt im OP5-Lauf) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H529** (k761, Vorab 547c201, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_wk_op5_h529/`, Punkt 64): trägt teilweise. W_k als Takt (Δ = π/2) verlängert den OP5-Sonden-Lauf (Median t₀ 2,40 → 4,1, k = 13 6,8), kein Lauf bis t = 8 positiv; nachträglich hält ein einzelner früher Takt J in 11–14 % bis 8.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H529 in keiner Runde (nächste Runde v5-r41). Nächste freie Nummern ab H530, k762 (gegen main und offene Zweige prüfen).
+- Artikel-Stand unverändert (v5-r40); H529 kommt mit der nächsten Runde in die Artikel.
+
 ## 07.12.2026 · Runde v5-r40 (Punkte 60–63) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Runde v5-r40** eingebaut: Schicht `sec:v5-r40-zero-divisor-word-core` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r40.1 Punkt 60, v5-r40.2 Punkt 61, v5-r40.3 Punkt 62, v5-r40.4 Punkt 63, alles Erkundungen ohne Vorab-Notiz, keine H-Nummer), Ordner `notes/research/v5_r40_nullteiler_wort_kern/`, Eintrag `layer-v5-r40-zero-divisor-word-core` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r41), Wiki.
