@@ -605,3 +605,14 @@ W₈, nur nicht in einem einzelnen gespiegelten Wort, sondern als Konjugat: Der 
 Nullteilern in **jede** Einheit drehbar, auch in e₈. Der Grund für das Fehlen bei kurzen Wörtern ist die Länge, nicht ein Verbot.
 
 Einordnung: Marcs Regel „Zeitumkehr erlaubt, wenn per Drehung aufhebbar“ (Punkt 7, H527) gilt damit für alle 15 Einheiten. Seed-Liste gleich (6/1/8).
+
+## 64. Das Wort W_k als Takt im OP5-Lauf (Test H529)
+
+Marc 16:10 (Karte „W_k als Takt im OP5-Lauf (H-Test)“): Test H529, Ordner `takt_wk_op5_h529/` (Vorab 547c201, k761, Gegenprobe Wolfram). Ergebnis **trägt teilweise**.
+- Aufbau wie H514/H526 (Klasse B, e₈ übernimmt den Anteil, 122 Treffer, Median t₀ 2,40). Zwischen den Takten der stetige Lauf mit S/√15, an t = ½ + nπ/2 der Sprung
+  u ↦ W_k u. Ein Takt ändert J um (|u_k|² − |u₀|²)/4: W_k kehrt J nicht um (anders als L(e₈) in Punkt 41).
+- K1 erfüllt: Median t₀ 4,07–4,26 für k = 9–12, 14, 15 und 6,76 für k = 13. K2 nicht erfüllt: kein Lauf bis t = 8 positiv.
+- Vergleiche: Doppeltakt H_S 3,55, L(e₈) 2,07 (kippt am ersten Takt), Δ = π oder 3π/2 ohne Wirkung (erster Takt nach allen Nullstellen); mit e₀ als Kern-Sonde keine Wirkung.
+- Nachträglich: ein einzelner Takt vor der ersten Nullstelle hält J in 11–14 % der Treffer bis 8; die regelmäßige Folge drückt das auf 0 %. Δ ist gesetzt (OP5-Zeit ohne Skala).
+
+Einordnung: Das Wort aus Nullteilern wirkt als Takt in die richtige Richtung (länger positiver Zeitpfeil), anders als die stetige Drehung (H526) und L(e₈). Seed-Liste gleich (6/1/8), OP5 offen.
