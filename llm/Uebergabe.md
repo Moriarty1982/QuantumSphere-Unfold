@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Literatur zum Casimir-Gewicht (PR #831) und H518 · Claude-Thread „Gründe gegen Casimir-Betrag als Gewicht suchen“
+
+- Literatur-Erkundung (gemergt, PR #831): S2 = DL/Meissner-Zählung der LQG; γ_L = Verhältnis zu ABCK, das dort als Unterzählung gilt.
+- H518 (k749, widerlegt): zwei zulässige Zählungen über einen dritten Frame geben β_sym nicht; Ordner `notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/`. In keiner Runde.
+- Register unverändert, Seed-Liste gleich (6/1/8). Nächste freie Nummern H519, k750; nächste Runde v5-r35.
+
 ## 06.12.2026 · Runde v5-r34 (H515, H516, Punkte 46–48) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Runde v5-r34** eingebaut (Auftrag des Autors per Karte 06.12.2026): Schicht `sec:v5-r34-core-coupling-i3-desitter` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r34.1 H515 widerlegt, v5-r34.2 H516 widerlegt, v5-r34.3 Erkundung Punkt 48 de-Sitter-Augenblick), Ordner `notes/research/v5_r34_kern_kopplung_i3/` (README, `rounds/v5_r34_round.tex`), Eintrag `layer-v5-r34-core-coupling-i3-desitter` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r35), Wiki.
