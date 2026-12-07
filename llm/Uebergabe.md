@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Runde v5-r41 (H529, Punkte 64–66) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Runde v5-r41** eingebaut: Schicht `sec:v5-r41-zero-divisor-clock-symmetry` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r41.1 H529 / Punkt 64, v5-r41.2 Punkt 65, v5-r41.3 Punkt 66), Ordner `notes/research/v5_r41_nullteiler_takt_symmetrie/`, Eintrag `layer-v5-r41-zero-divisor-clock-symmetry` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r42), Wiki.
+- Befund in einem Satz: Das Nullteiler-Wort W_k als diskreter Takt (Δ = π/2 gesetzt) verlängert den OP5-Sonden-Lauf (Median t₀ 2,40 → 4,07–4,26, k = 13 6,76), hält J aber in keinem Lauf bis t = 8 positiv (H529, trägt teilweise; nachträglich hält ein einzelner früher Takt J in 11–14 %). Die zwei Stufen der t₀ folgen der Regel S[e_k, e_B] = −1 und A ≠ e_(k−8) (315 von 317; k = 13 Stichprobeneffekt; Punkt 65, Erkundung). Die Zeitmatrix S hat 21 Automorphismen (7:3 in GL(3,2)), Stabilisator ℤ₃, Bahnen = Vorzeichen-Klassen, k fällt heraus (Punkt 66, exakt; Auswahl der Klasse nur numerisch).
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r42; nächste freie Nummern ab H530, k762 (gegen main und offene Zweige prüfen). Offen: ob ein Takt nach einer Regel (etwa nur bei drohendem J → 0) den Pfeil hält; geschlossene Formel für die Klassen-Auswahl.
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r41 nachgezogen. Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · H529 (W_k als Takt im OP5-Lauf) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **H529** (k761, Vorab 547c201, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_wk_op5_h529/`, Punkt 64): trägt teilweise. W_k als Takt (Δ = π/2) verlängert den OP5-Sonden-Lauf (Median t₀ 2,40 → 4,1, k = 13 6,8), kein Lauf bis t = 8 positiv; nachträglich hält ein einzelner früher Takt J in 11–14 % bis 8.
