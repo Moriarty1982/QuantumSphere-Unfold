@@ -1,0 +1,129 @@
+% ============================================================================
+\clearpage
+\section*{v5-r36 Source-Only: The Coupling Window of the Core Probe and Zero-Divisor Cycles}
+\addcontentsline{toc}{section}{v5-r36 Source-Only: The Coupling Window of the Core Probe and Zero-Divisor Cycles}
+\label{sec:v5-r36-lambda-window-zero-divisor-cycles}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r34 (Section~\ref{sec:v5-r34-core-coupling-i3-desitter}) recorded that with the coupling strength \(\lambda=\tfrac32\) of the core--core entry \(S[e_0,e_8]=-\lambda\) the core probe \(e_8\) mostly kept \(J\) positive up to the window edge \(t=8\) (H515).  On 6 and 7 December 2026 the exploration ``frames in the flat four-sector picture'' continued with two explorations on this window (points 49 and 50, \#826, \#827), one test with an advance note on rotations through zero divisors (H517, advance note \texttt{6464edb}; \#828; point 51 of the exploration file) and two explorations on the cycles of H517 (points 52 and 53, \#829, \#830).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r36 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) and of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) are not touched: no row moves, no value moves.
+
+The notation of layers v5-r33 and v5-r34 is used: probe space with sixteen sedenion units \(e_0,\dots,e_{15}\) and the core \(e_0,e_8\); \(\tau\), \(C=\mathrm{diag}(\tau)/4\), \(S(\lambda)\) the time matrix from left edges with \(S[e_0,e_8]=-\lambda\) (\(\lambda=1\) the original, \(S(1)/\sqrt{15}\) a quarter turn); OP5 run \(i u'=[M+C/t^3]u\) with \(M=iS/\sqrt{15}\), \(J=\mathrm{tr}(u^\dagger Cu)\), class B start data, seed \(514\), \(t_0\) the first zero of \(J\).  For the cycles: an assessor is a pair \(\{p,q\}\) of units with a zero-divisor diagonal; the assessor graph has the \(14\) units \(e_1,\dots,e_7,e_9,\dots,e_{15}\) as nodes and the \(42\) assessors as edges; an edge \(p\to q\) acts as the quarter turn \(L(e_{p\oplus q})\) (left) or \(R(e_{p\oplus q})\) (right); the holonomy \(H\) of a cycle is the product along it, a diagonal sign matrix on the sixteen units.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r36 strand A: the coupling window (points 49, 50)}
+\label{subsec:v5-r36-window}
+
+\paragraph{Exploration v5-r36.1 (point 49, \texttt{k\_\allowbreak lambda.py}, \texttt{k\_\allowbreak lambda\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration, not blind.}
+Is \(\lambda=\tfrac32\) a special value?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Spectrum (Wolfram exact): the characteristic polynomial of \(S(\lambda)/\sqrt{15}\) is \((1+x^2)^6\,\bigl(225x^4+(435+15\lambda^2)x^2+(\lambda+14)^2\bigr)^2/225\).  Twelve frequencies stay at \(1\); four (each twice) move to \(\omega_\pm^2=\bigl(29+\lambda^2\pm\sqrt{(\lambda-1)^2(\lambda^2+2\lambda+57)}\bigr)/30\), \(\omega_+\omega_-=(\lambda+14)/15\).  Only at \(\lambda=1\) is \(S(\lambda)/\sqrt{15}\) a quarter turn (otherwise \(S^2+15\) has rank \(4\)).  At \(\lambda=\tfrac32\): \(\omega_+=1.0831\), \(\omega_-=0.9540\), no rational ratio, no degeneracy.
+\item[(B)] Fine scan (\(e_8\) as core probe, window up to \(t=60\)): median \(t_0=2.44,2.63,2.78\) for \(\lambda=1,1.3,1.4\); \(10.25,9.98,9.88\) for \(\lambda=1.5,1.6,1.7\); \(6.9\)--\(6.75\) for \(1.8\)--\(2.0\); \(6.7\)--\(6.6\) for \(2.1\)--\(2.4\); \(3.85\)--\(3.73\) for \(2.5\)--\(2.6\).  No run keeps \(J>0\) up to \(t=20\) (\(0\) of about \(100\) hits per \(\lambda\)).  With \(e_0\) as core probe the median stays at \(1.89\)--\(1.94\).
+\end{enumerate}
+\emph{Finding:} \(\tfrac32\) is the lower edge of a window \(1.5\lesssim\lambda\lesssim1.7\) in which the median of \(t_0\) jumps to about \(10\); the value \(8.000\) of H515 was the window edge.  \(J\) turns back here too; expansion up to \(t\to\infty\) stays excluded.  A \(\lambda\) in the window would be a fitted value without a reason in the corpus and gives up the quarter turn needed in H512.  \emph{Not blind:} the window was known from H515.
+
+\paragraph{Exploration v5-r36.2 (point 50, \texttt{k\_\allowbreak schwebung.py}, \texttt{k\_\allowbreak schwebung\_\allowbreak c.py}, \texttt{k\_\allowbreak schwebung\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration.}
+Do the zeros of \(J\) come from the beat of \(\omega_\pm\) against \(1\), as point 49 suspected?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Exact: \(\omega_+-\omega_-=|\lambda-1|/\sqrt{15}\), \(\omega_++\omega_-=\sqrt{(\lambda^2+2\lambda+57)/15}\).  \(J\) has a slow band (differences \(\omega_+-1\), \(1-\omega_-\), \(\omega_+-\omega_-\); periods \(76,137,49\) at \(\lambda=\tfrac32\)) and a fast band around \(2\) of width \(2|\lambda-1|/\sqrt{15}\) (in-band beat \(\pi\sqrt{15}/|\lambda-1|\), \(24.3\) at \(\tfrac32\)).
+\item[(B)] Decomposition: from \(t_1=3\) the free evolution under \(M\) alone reproduces the first zero of the full run to \(0.1\) in \(100\,\%\) of the hits (all \(\lambda\) from \(1\) to \(2.6\)).  The zeros lie on minima of the fast oscillation (period \(\approx\pi\), \(t_0\bmod\pi\) in two of six classes); the steps of the medians are whole periods (\(0\), \(1\), \(2\) skipped minima).  In the window \(1.5\)--\(1.6\) the slow part at \(t_0\) is unchanged (\(L(t_0)/L(t_1)=1.000\)).
+\item[(C)] The ratio of the fast amplitude to the mean decides: \(1.87\) at \(\lambda=1\) (\(J\) falls at once), \(0.97\) at \(\lambda=1.5\) (\(J\) stays barely positive until the in-band beat lifts the amplitude above the mean).
+\end{enumerate}
+\emph{Finding:} the suspicion of point 49 carries only half: the zeros sit at fixed positions of the fast oscillation; the slow beat is not the cause.  The window is the range where the fast band is narrow and the start amplitude just below the mean.  No new number: the band width \(2|\lambda-1|/\sqrt{15}\) does not single out \(\tfrac32\).
+
+\subsection*{v5-r36 strand B: rotations through zero divisors (H517, points 52, 53)}
+\label{subsec:v5-r36-zero-divisor}
+
+\paragraph{Theoremlet v5-r36.3 (H517, k748 in Python, k748b in Wolfram Language, k748c after the computation; advance note \texttt{6464edb}; scripts \texttt{k748\_\allowbreak nullteiler\_\allowbreak drehung\_\allowbreak h517.py}, \texttt{k748b\_\allowbreak gegenprobe.wl}, \texttt{k748c\_\allowbreak muster.py}; dated 6 December 2026).  Refuted.}
+Do zero divisors carry the author's picture of a rotation over at least three probes in which exit equals entry (point 13 of the exploration)?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Controls: \(L(e_k)^2=R(e_k)^2=-1\) for \(k=1,\dots,15\); every assessor edge maps \(e_p\) to \(\pm e_q\); \(84\) zero-divisor diagonals, \(42\) assessors, \(14\) units; \(H\) diagonal for every cycle (Python and Wolfram with an independent Cayley--Dickson product).
+\item[(B)] The assessor graph is bipartite (lower units \(1\)--\(7\) against upper \(9\)--\(15\), degree \(6\)): no cycle over three probes; \(210\) four-cycles.
+\item[(C)] K1 (they exist): with left edges \(84\) of \(210\) four-cycles bring the start probe back in its entry direction; met.  K2 (zero divisors select; share distance \(\ge0.10\) to the complete graph on \(14\) units): length \(4\): \(0.400\) against \(0.462\), distance \(0.062\); length \(3\): no assessor cycles, so no share; not met by the wording (the script counts the empty share as \(0\) and prints ``partly'', its line is left unchanged).  K3 (the whole path returns): \(0\) of \(210\); not met.
+\item[(D)] After the computation: \(42\) cycles with only two edge indices \((k,k',k,k')\) have \(H=-1\) on all sixteen directions (as the one-sided circuits of point 29); \(168\) with four indices have \(H=+1\) on eight directions and the pattern \((+,-,+,-)\) on the cycle.  All right edges give the same; alternating left/right brings the whole path back on \(18\) cycles.
+\end{enumerate}
+Verdict: refuted (K1 alone).  \emph{Meaning:} zero divisors carry rotations with exit equal to entry only as four-cycles between the lower and the upper half; with left edges only one side returns in its entry direction, the other reversed.  \emph{Limits:} only cycles of length \(3\) and \(4\); the left-edge rule of point 31.  Seed list: unchanged.
+
+\paragraph{Exploration v5-r36.4 (point 52, \texttt{k\_\allowbreak gemischt.py}, \texttt{k\_\allowbreak gemischt\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration.}
+What do mixed edges (some left, some right) do on the \(210\) cycles of H517 (start at the smallest node)?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] All sixteen side patterns: LLLL, RRRR, LLRR, RRLL: \(84\) start returns, whole path \(0\); one edge different (eight patterns): \(126\), whole path \(+1\) on \(42\); LRLR, RLRL, LRRL, RLLR: \(84\), whole path \(+1\) on \(18\), \(H\) constant on the cycle on \(84\).
+\item[(B)] Basis signs \(e_k\mapsto s_ke_k\) (again a sedenion table) give \(H\mapsto(\prod s_k)\,H\) over the edges: cancels on two-index cycles, not on four-index ones.  Over \(200\) random sign patterns (seed \(52\)) ``\(H\) constant'' stays at \(42\) and \(84\), ``whole path \(+1\)'' for LRLR moves between \(18\) and \(26\); with all left edges it stays \(0\) in every convention.
+\item[(C)] With mixed edges \(H\) depends on the start node (Wolfram with arbitrary start: \(13\) and \(66\) instead of \(18\) and \(84\)); with all left edges not.
+\end{enumerate}
+\emph{Finding:} the \(18\) cycles of H517 are a convention of the basis signs, not a structure; basis-independent is: a single side switch brings the whole path back on all \(42\) two-index cycles.  H517 stands in every convention.
+
+\paragraph{Exploration v5-r36.5 (point 53, \texttt{k\_\allowbreak zweiindex.py}, \texttt{k\_\allowbreak zweiindex\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration (exact, all cases).}
+What are the \(42\) two-index cycles?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Each cycle is a coset \(p\oplus V\) of the subgroup \(V=\{0,k,k',m\}\), \(m=k\oplus k'\), with exactly one lower element \(m\) and two upper ones (\(8\notin V\)).  There are exactly \(21\) such subgroups, each with two cycles.
+\item[(B)] Each cycle runs over edges from exactly two of the seven box-kites; \(V\mapsto\) box-kite pair is a bijection onto the \(21\) pairs.
+\item[(C)] All left edges: \(H=-1\) on all sixteen directions (\(L_k\) and \(L_{k'}\) anticommute).  Exactly one edge on the other side: \(H=-1\) on exactly two directions \(\{x,x\oplus k\}\subseteq V\) (\(k\) the index of the switched edge; \(x=0\) if it is at the start, otherwise \(x=m\)), \(+1\) on the fourteen others; for all eight patterns and independent of the basis signs.
+\end{enumerate}
+\emph{Finding:} compared with point 29 (edges \(8\) and \(d\): mixed circuit \(+1\) only on the core circle) it is the other way round: almost everything returns, only one pair from the cycle's own subgroup does not; the edge index \(8\) makes the difference.  \emph{Reading (not tested):} a zero-divisor circuit with one side switch is ``almost'' the rotation with exit equal to entry; it reverses exactly one pair of directions, and with the switch at the start one of them is the time unit \(e_0\).
+
+\subsection*{v5-r36 frames}
+\label{subsec:v5-r36-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+coupling window, spectrum and zeros of \(J\) (points 49, 50) & OP5 comparison model in the probe space (flat picture, algebra side \(\mathbb S\)) & compared only with H515 and the original \(\lambda=1\); no value for \(\Lambda\)\\
+zero-divisor cycles and holonomies (H517, points 52, 53) & algebra side \(\mathbb S\), quarter turns on the sixteen units (no physical frame) & compared only with the complete graph on fourteen units and with point 29\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r36 register entries}
+\label{subsec:v5-r36-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r36\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18) and v5.11.0 (v5-r28) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+H517 & refuted\\
+coupling \(\lambda\) & window \(1.5\)--\(1.7\), no special value; only \(\lambda=1\) a quarter turn\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r36 notes}
+\label{subsec:v5-r36-notes}
+
+{\raggedright
+Folder \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/}: points 49, 50, 52, 53 as \texttt{k\_\allowbreak lambda}, \texttt{k\_\allowbreak schwebung} (with \texttt{k\_\allowbreak schwebung\_\allowbreak c}), \texttt{k\_\allowbreak gemischt}, \texttt{k\_\allowbreak zweiindex} (Python with outputs, Wolfram with outputs); H517 in \texttt{nullteiler\_\allowbreak drehung\_\allowbreak h517/} (k748) with the advance note (committed before the computation), the result note, the scripts with their outputs and the Wolfram cross-check with its output; points 49 to 53 in \texttt{Aufbau\_\allowbreak Erkundung.md}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy DOP853) and Wolfram Language as the independent cross-check (exact for the spectrum of points 49 and 50 and for all cycles of H517, points 52 and 53, with an independent Cayley--Dickson product and a precomputed multiplication table); Qiskit not used.  Limits: random draws (seeds \(514\) and \(52\)), windows up to \(t=60\); Wolfram outputs transferred by hand; the first Wolfram count for mixed edges differed by the choice of start node (stated in point 52); points 49, 50, 52, 53 have no advance note.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r36\_\allowbreak lambda\_\allowbreak fenster\_\allowbreak nullteiler/}.
+\par}
+
+\subsection*{v5-r36 ledger and guard update}
+\label{subsec:v5-r36-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r36}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r36,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r36}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
