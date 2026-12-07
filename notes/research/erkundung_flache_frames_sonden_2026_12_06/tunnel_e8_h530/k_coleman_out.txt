@@ -1,0 +1,11 @@
+A) Spektrum von H₀ = iS/√15: [np.float64(-1.0), np.float64(1.0)] Vielfachheiten [8, 8]
+B) euklidischer Fluss e^(-H(t)τ), t ∈ {½,1,2,4,8}, je 200 Zustände: größter Anstieg von ⟨H⟩ je Schritt 0.0e+00 (≤ 0 ⇒ monoton fallend); kein Lauf kehrt zu ⟨H⟩(0) zurück (kleinster Abstand max|ΔE| 2.45e-01)
+C) Kompression von H₀ auf (e₀, e₈): [[0j, -1j], [1j, 0j]] /√15; C auf dem Kern = 0: True
+   t = 0.5, E = -1.5: H_eff hermitesch True, Eigenwerte [-0.32871, 1.86999], min V (Gitter) -0.32870 = λ_min -0.32871; max V 1.86999 = λ_max 1.86999
+   t = 0.5, E = -0.5: H_eff hermitesch True, Eigenwerte [-0.46293, 0.70747], min V (Gitter) -0.46292 = λ_min -0.46293; max V 0.70746 = λ_max 0.70747
+   t = 2.0, E = -1.5: H_eff hermitesch True, Eigenwerte [-0.78989, -0.49313], min V (Gitter) -0.78989 = λ_min -0.78989; max V -0.49313 = λ_max -0.49313
+   t = 2.0, E = -0.5: H_eff hermitesch True, Eigenwerte [-3.63436, -1.48382], min V (Gitter) -3.63432 = λ_min -3.63436; max V -1.48385 = λ_max -1.48382
+   t = 8.0, E = -1.5: H_eff hermitesch True, Eigenwerte [-0.78905, -0.4934], min V (Gitter) -0.78905 = λ_min -0.78905; max V -0.49340 = λ_max -0.49340
+   t = 8.0, E = -0.5: H_eff hermitesch True, Eigenwerte [-3.60173, -1.48919], min V (Gitter) -3.60173 = λ_min -3.60173; max V -1.48919 = λ_max -1.48919
+D) Kern-Paar allein, euklidisch: Anteil e₈ nach τ = [1, 2, 4, 8, 16] : [0.24492, 0.42899, 0.61259, 0.69566, 0.70692] (strebt gegen 1/√2: Eigenvektor zu −1/√15, kein Tunnelfaktor e^(−B))
+E) dimensionslos Λ_eff·t² = 3·(H·t)² am de-Sitter-Augenblick (t = ½, H = 2/3): 0.333333 = 1/3 (Datenwahl, Punkt 48)
