@@ -578,3 +578,30 @@ Marc 13:03 (Karte „Allgemeine Wörter ab Länge 6“). Ordner `w8_lang/`, Skri
 Einordnung: Zusammen mit Punkt 61 (W₈ mit einer oder drei Streben (e_i ± e_{i+8})/√2 exakt, ohne Strebe nur W₈²) spricht alles dafür, dass die Nullteiler allein
 keine Viertel-Drehung zwischen e₀ und e₈ erzeugen. Bewiesen ist das nur bis Länge 8; eine Invariante, die es für alle Längen ausschließt, ist nicht gefunden
 (lineare Invarianten scheiden aus, weil die Erzeuger so(16) aufspannen; der Ausschluss müsste arithmetisch sein). Seed-Liste gleich (6/1/8).
+
+## 63. W₈ entsteht doch: Wort der Länge 18 aus Nullteiler-Bausteinen (Erkundung, ohne Vorab-Notiz, nach Punkt 62)
+
+Marc 15:29 („mach das, evtl. könntest du versuchen das wie eine Go-Engine zu lösen“). Ordner `w8_baustein/`: `k_w8_baustein.py` (`_out.txt`,
+Wörter in `k_w8_baustein_woerter.json`), Wolfram-Gegenprobe `k_w8_baustein_b.wl` (`_b_out.txt`).
+
+**Wege, die nicht tragen.**
+- Bahn von e₀: Die Bahn ist unendlich (die √2-Anteile der Vierteldrehungen sind transzendent, e^{iπ/√2} nach Gelfond–Schneider) und enthält ±e₈ schon
+  bei Länge 4 (Punkt 61: 5 462 016 Wörter). Sie trennt nichts.
+- Arithmetisch: Wegen der Transzendenz gilt jede Wort-Gleichung für jeden Drehwinkel des √2-Teils. Die Spezialisierungen auf Winkel 0 und π ergeben aber
+  unendliche Gruppen (Eigenwerte keine Einheitswurzeln), also kein invariantes Gitter, das W₈ ausschließen könnte.
+
+**Was trägt (Go-artig: exakte Teilzüge statt blinder Suche).** Statt Wörter Buchstabe für Buchstabe zu suchen, werden exakte Bausteine kombiniert (wie Joseki):
+- Die gespiegelten Sechser-Wörter aus Punkt 60 geben 240 verschiedene ganzzahlige Elemente (vorzeichenbehaftete Permutationen). 28 davon bewegen e₈ auf
+  ±e_m (je 2 für jedes m ≠ 0, 8).
+- Einer davon, c = Q_L(e₁−e₁₀)Q_L(e₁−e₁₁)Q_L(e₂−e₉)·Q_R(e₂−e₉)Q_R(e₁−e₁₁)Q_R(e₁−e₁₀), wirkt als e₀ → −e₀, e₈ → −e₉, e₉ → −e₈ und lässt alle übrigen
+  Richtungen fest. Er bringt die Ebene (e₀, e₉) auf die Kern-Ebene (e₀, e₈). Daher ist **W₈ = c · W₉ · c⁻¹** mit dem Wort für W₉ aus H527, Länge 6 + 6 + 6 = 18,
+  exakt (Python bis 1,6·10⁻¹⁴, Wolfram symbolisch). Ebenso für jedes k = 9 … 15 ein Wort der Länge 18 mit W₈ = c_k W_k c_k⁻¹.
+- Die kürzeste Länge für W₈ liegt zwischen 9 und 18 (bis 8 keins, Punkt 62).
+
+**Berichtigung zu den Punkten 61 und 62.** Die Befunde dort bleiben richtig: kein gespiegeltes Sechser-Wort gibt W₈, ohne Streben nur W₈², kein Wort bis Länge 5
+bringt die Kern-Ebene auf eine Ebene (e₀, e_k), kein Wort bis Länge 8 gibt W₈. Falsch sind die Einordnungen: „Eine Viertel-Drehung zwischen e₀ und e₈ nur mit den
+invertierbaren Streben“ (61) und „alles spricht dafür, dass die Nullteiler allein keine Viertel-Drehung zwischen e₀ und e₈ erzeugen“ (62). Die Nullteiler erzeugen
+W₈, nur nicht in einem einzelnen gespiegelten Wort, sondern als Konjugat: Der Baustein c vertauscht e₈ mit e₉, und damit ist die Zeit-Einheit e₀ mit
+Nullteilern in **jede** Einheit drehbar, auch in e₈. Der Grund für das Fehlen bei kurzen Wörtern ist die Länge, nicht ein Verbot.
+
+Einordnung: Marcs Regel „Zeitumkehr erlaubt, wenn per Drehung aufhebbar“ (Punkt 7, H527) gilt damit für alle 15 Einheiten. Seed-Liste gleich (6/1/8).
