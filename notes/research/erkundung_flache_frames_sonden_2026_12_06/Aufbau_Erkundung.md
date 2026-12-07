@@ -539,3 +539,25 @@ Marc 05:57 (Karte „Struktur des Wortes klären“). Ordner `wort_struktur/`: a
 
 Einordnung: Das Wort ist „Halbdrehung durch die Zeit in Richtung ĉ, von zwei Nullteilerpaaren auf eine Einheit gedreht“. Die Zeit lässt sich in jede Einheit
 drehen außer in ihren Kern-Partner e₈. Die zwei Index-Werte jedes Wortes legen eine der 21 Untergruppen V aus Punkt 53 fest. Seed-Liste gleich (6/1/8).
+
+## 61. Warum keine Viertel-Drehung in e₈ (Erkundung, ohne Vorab-Notiz, nach Punkt 60)
+
+Marc 09:59 (Karte „Warum kein W_8?“). Ordner `kein_w8/`: Skript `k_kein_w8.py` (Ausgabe `k_kein_w8_out.txt`), Wolfram-Gegenprobe `k_kein_w8_b.wl` (`_b_out.txt`).
+
+**Befund.**
+- **e₀ und e₈ werden exakt gedreht.** Für alle 168 Erzeuger (84 Nullteiler, links und rechts) liegen e₀ und e₈ im Eigenraum der Frequenz 1: Q schickt e₀ → ẑ und
+  e₈ → ẑ·e₈ bzw. e₈·ẑ, ohne transzendente √2-Anteile (Wolfram gleich).
+- **Die Kern-Ebene bleibt für sich.** Kein Wort bis Länge 5 aus den 336 Nullteiler-Vierteldrehungen (mit Inversen) bringt die Ebene (e₀, e₈) auf eine Ebene (e₀, e_k)
+  mit k ≠ 8 (vollständige Suche, Mitte-Treffen über Plücker-Koordinaten). Ein vorhandenes W_k lässt sich so nicht in W₈ umkonjugieren. e₀ → ±e₈ allein ist leicht
+  (5 462 016 Wörter der Länge 4), aber dabei bewegen sich die übrigen Richtungen mit.
+- **Der Grund: W₈ braucht die Streben.** Die Regel aus Punkt 60 (k ∈ {x ⊕ y, x, y}) bräuchte einen Index i ⊕ j = 8, also ein Paar (e_i, e_{i+8}). Genau diese 14
+  Diagonalen (e_i ± e_{i+8})/√2 sind keine Nullteiler (det L = 1, nur Frequenz 1, die „Streben“ der Box-Kites, vgl. Punkt 18: die 14 Cayley-Dickson-Paare).
+  Nimmt man sie als Erzeuger dazu, entsteht W₈ in gespiegelten Sechser-Wörtern exakt, und zwar genau mit einer oder drei Streben (je 1344 Wörter für W₈ und
+  W₈⁻¹, mit 0 oder 2 Streben keins). Ohne Strebe gibt es nur W₈² = −1 auf (e₀, e₈) (336 Wörter). Beispiel (Wolfram exakt):
+  Q_L(e₁+e₉)Q_L(e₂−e₁₁)Q_L(e₂+e₁₁)·Q_R(e₂+e₁₁)Q_R(e₂−e₁₁)Q_R(e₁+e₉) = W₈.
+- Offen: ob W₈ aus längeren Nullteiler-Wörtern (ab Länge 6 ohne Spiegelform) doch entsteht. Bis Länge 5 nicht, und das Bild der Kern-Ebene trifft keine
+  Koordinaten-Ebene; ein Beweis für alle Längen fehlt.
+
+Einordnung: Die Zeit-Einheit e₀ lässt sich mit Nullteilern in jede Einheit drehen außer in ihren Cayley-Dickson-Partner e₈. Die Kern-Ebene span{e₀, e₈} wird von den
+Nullteilern nur als Ganzes umgekehrt (W₈²). Eine Viertel-Drehung in ihr braucht eine ungerade Zahl von Streben, also genau die Paare (e_i, e_{i+8}), die nicht
+Null teilen. Lesart: Zeitumkehr im Kern ist mit Nullteilern aufhebbar, eine Viertel-Drehung zwischen e₀ und e₈ nur mit den invertierbaren Streben. Seed-Liste gleich (6/1/8).

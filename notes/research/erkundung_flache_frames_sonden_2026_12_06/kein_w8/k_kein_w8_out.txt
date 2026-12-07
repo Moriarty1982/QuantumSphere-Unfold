@@ -1,0 +1,18 @@
+A: (Seite, L(ẑ)²e0 = −e0, L(ẑ)²e8 = −e8) → {('L', True, True): 84, ('R', True, True): 84}
+   ⇒ jede Vierteldrehung dreht e0 und e8 exakt um 90° (e0 → ẑ, e8 → ẑ·e8 bzw. e8·ẑ), ohne transzendente Anteile.
+B: Wörter g = A·B (A Länge ≤ 2, B Länge ≤ 3; 336 Erzeuger inkl. Inverse) mit g·(e0,e8)-Ebene = (e0,e_k), k ≠ 8: je Länge von B {'0': 0, '1': 0, '2': 0, '3': 0} (313 s)
+   ⇒ bis Länge 5 kein Wort, das W_k (k ≠ 8) in W_8 konjugiert.
+   Kontrolle: Wörter der Länge 4 mit g e0 = ±e8: 5462016 (e0 → e8 allein ist leicht; schwer ist, alles andere festzuhalten)
+C: Strebe (e1+e9)/√2: Frequenzen von L: [np.float64(1.0)] | det L = 1.0 (invertierbar, kein Nullteiler) | Frequenzen von L+R: [np.float64(0.0), np.float64(2.0)]
+   Gespiegelte Wörter Q_L(a)Q_L(b)Q_L(c)Q_R(c)Q_R(b)Q_R(a) aus 84 Nullteilern + 14 Streben, die nur (e0,e8) bewegen:
+   (a Strebe?, b Strebe?, c Strebe?, Wirkung) → Anzahl, Beispiel
+   (False, False, True, 'W_8 (e0→e8)') 168 ((1, 10, -1), (1, 10, 1), (3, 11, 1))
+   (False, True, False, 'W_8 (e0→e8)') 840 ((1, 10, -1), (3, 11, 1), (1, 10, 1))
+   (True, False, False, 'W_8 (e0→e8)') 168 ((1, 9, 1), (2, 11, -1), (2, 11, 1))
+   (True, True, True, 'W_8 (e0→e8)') 168 ((1, 9, 1), (2, 10, 1), (3, 11, 1))
+   (False, False, True, 'W_8⁻¹') 168 ((1, 10, -1), (1, 10, 1), (3, 11, -1))
+   (False, True, False, 'W_8⁻¹') 840 ((1, 10, -1), (3, 11, 1), (2, 9, -1))
+   (True, False, False, 'W_8⁻¹') 168 ((1, 9, 1), (2, 11, -1), (3, 10, -1))
+   (True, True, True, 'W_8⁻¹') 168 ((1, 9, 1), (2, 10, 1), (3, 11, -1))
+   (False, False, False, '−1 auf (e0,e8)') 336 ((1, 10, -1), (4, 15, 1), (2, 9, 1))
+   ⇒ ohne Strebe nur −1 auf (e0,e8) = W_8²; W_8 selbst genau mit einer oder drei Streben.
