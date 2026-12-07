@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H533 (lokale Regel ohne Vorausschau) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **H533** (k765, Vorab f1950b38, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/regel_lokal_h533/`, Punkt 73): widerlegt. Saat 533: R1 „schwerste untere Sonde in den Kern“ 0 % bis 8 (π/2 und π/4); Wahlregel 56/98 %, Zufall 2 %; größter Sprung 37/0 %, größte Steigung 17/0 %.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H530, Punkt 69, H531, H533 in keiner Runde (nächste Runde v5-r44). H532/k764 vergab der parallele Thread (Punkt 72). Nächste freie Nummern ab H534, k766 (gegen main und offene Zweige prüfen).
+
 ## 07.12.2026 · H531 (Wahlregel als Zeitpfeil) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **H531** (k763, Vorab 7f2d8c9, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahlregel_pfeil_h531/`, Punkt 71): trägt. Saat 531: Wahlregel 57,3 % bis 8 (Zufall 2,4 %), Δ = π/4 97,7 %, bis 16 gleicher Anteil; nur W₉…W₁₅ 100 %; T-Lesart 45 % gegen 0,6 %.
