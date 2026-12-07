@@ -633,3 +633,24 @@ Marc 17:15 (Karte „Warum k = 13 länger (Erkundung)“). Skript `takt_wk_op5_h
 Einordnung (Erkundung, numerisch, Regel nachträglich gefunden): Ob der Takt W_k einen Lauf in die obere Stufe hebt, entscheidet das Vorzeichen von S zwischen e_k und der
 Sonde B, die den Kern-Anteil abgibt. Nicht geklärt: warum der CD-Partner A = e_(k−8) die Wirkung trotz S = −1 sperrt, und ob die Regel aus der Algebra (linke Kanten) folgt.
 Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 66. Die Takt-Regel aus der Algebra (Erkundung, ohne Vorab-Notiz)
+
+Marc 17:29 (Karte „Regel aus der Algebra herleiten“). Ordner `takt_regel/` (`k_takt_regel.py`, Gegenprobe Wolfram `k_takt_regel_b.wl`).
+- **Symmetrie (exakt):** Die Zeitmatrix S aus linken Kanten hat genau 21 Automorphismen als signierte Permutationen, die τ und das Kern-Paar e₀, e₈ festlassen.
+  Python durchsucht alle τ-treuen signierten Permutationen, Wolfram nur die 168 Elemente von GL(3,2) mit Vorzeichen, beide finden 21.
+  - Alle 21 sind F₂-linear auf den Indizes. Sie bilden die Gruppe 7:3 (Frobenius-Gruppe in GL(3,2): 6 Elemente der Ordnung 7, 14 der Ordnung 3).
+  - Die Gruppe ist transitiv auf e₉ … e₁₅.
+  - Der Stabilisator von e_k ist ℤ₃. Er vertauscht mit S, C und W_k.
+  - Seine Bahnen sind genau die Vorzeichen-Klassen aus Punkt 65: je drei obere und drei untere Sonden mit S[e_k, ·] = +1 bzw. −1. Allein liegen nur der CD-Partner e_(k−8) und e_k selbst.
+- **Folge (exakt bis 3·10⁻¹⁵):**
+  - Die Takt-Wirkung einer einzelnen Startspalte ist eine von 6 festen Kurven: oben +, oben −, Partner, unten +, unten −, e_k. Für alle k ist es dieselbe Kurve.
+  - Ebenso hängen die Kern-Spalte e₈ und der Kreuzterm nur von der Klasse ab.
+  - Damit gilt J(t) = (1 − c²) f + D_A + c² D_B + s² g₈ + 2cs Re(e^{iφ} x_B). Es bleiben 9 Fälle (A, B), k fällt heraus.
+  - Aus diesen Kurven allein ergeben sich die 379 Läufe in der oberen Stufe aus H529 exakt wieder.
+- **Auswahl (numerisch, aus den Kurven):**
+  - Ohne Kern-Anteil (θ = 0) hebt S_A = −1 den Lauf in die obere Stufe (6,78). A = + mit B = − kommt nur bis 4,10, alles andere fällt bei 2,08.
+  - Mit dem Kern-Anteil der Treffer (θ ≈ 0,13) kehrt sich die Rolle um. B = − bleibt oben (154/154 mit A = −, 161/163 mit A = +). A = −, B = + hält nur in 64 von 155 Fällen.
+  - Partner und e_k bleiben immer unten. Die Partner-Kurve ist die am stärksten negative (Mittel −0,062 gegen −0,04).
+
+Einordnung: Hergeleitet ist, warum nur S[e_k, e_A], S[e_k, e_B] und der CD-Partner zählen: Das ist die ℤ₃-Symmetrie von S um e_k, und sie erklärt auch, warum k selbst keine Rolle spielt. Welche Klasse oben landet, folgt aus dem Zusammenspiel der Spalten-Kurven mit dem Kern-Anteil; eine geschlossene Formel dafür gibt es nicht. Seed-Liste gleich (6/1/8), OP5 offen.
