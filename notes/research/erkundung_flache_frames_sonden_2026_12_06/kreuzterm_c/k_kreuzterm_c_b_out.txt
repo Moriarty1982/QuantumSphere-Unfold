@@ -1,0 +1,7 @@
+(Wolfram-Kernel über MCP)
+Ic = [a⁻² + 4 cos 2a (Ci 2a − Ci 2(a+s)) + (−cos 2s + 2(a+s) sin 2s)/(a+s)² + 4 sin 2a (Si 2a − Si 2(a+s))]/2   (InputForm: (a^(-2) + 4*Cos[2*a]*(CosIntegral[2*a] - CosIntegral[2*(a + s)]) + (-Cos[2*s] + 2*(a + s)*Sin[2*s])/(a + s)^2 + 4*Sin[2*a]*(SinIntegral[2*a] - SinIntegral[2*(a + s)]))/2)
+Is = 1/a + 2 (−Ci 2a + Ci 2(a+s)) sin 2a − ((a+s) cos 2s + cos s sin s)/(a+s)² + 2 cos 2a (Si 2a − Si 2(a+s))   (InputForm: a^(-1) + 2*(-CosIntegral[2*a] + CosIntegral[2*(a + s)])*Sin[2*a] - ((a + s)*Cos[2*s] + Cos[s]*Sin[s])/(a + s)^2 + 2*Cos[2*a]*(SinIntegral[2*a] - SinIntegral[2*(a + s)]))
+Kontrolle a = 1/2 + Pi/2, s = Pi/2: Ic = 0.0261614873288, Is = 0.0469200207954
+Kontrolle a = 1/2, s = Pi/2: Ic = 1.33613171293, Is = 0.795284388410
+Python-Quadratur: a = 2,0708: 0.026161487328781, 0.046920020795399; a = 0,5: 1.33613171292914, 0.79528438840972 (gleich auf 12 Stellen)
+
