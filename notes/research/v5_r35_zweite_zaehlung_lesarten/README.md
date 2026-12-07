@@ -1,0 +1,20 @@
+# v5-r35: Lesarten der zweiten Zählung hinter γ_L (H518–H522)
+
+Runde ohne eigene Rechnung. Festgehalten werden fünf Tests vom 07.12.2026 zu OP1 (Z1/S2), jeder mit Vorab-Notiz vor der Rechnung (H518 38e422a, Ergänzung K3 0f2a48b; H519 be1592f4, Ergänzung 21d27f6a; H520 1cc2bdec; H521 8fbfbbff; H522 9ebdf41a). Register v5.9.0, v5.10.0 und v5.11.0 (v5-r28) unverändert (eingefroren). Seed-Liste: **6 Zahlen, 1 Bit, 8 strukturelle Setzungen** (gleich). Rundentext: `rounds/v5_r35_round.tex` (Label `sec:v5-r35-second-count-readings`, Teile v5-r35.1 bis v5-r35.5).
+
+Ordner der Tests: Unterordner von `notes/research/hilbert_shift_felder_2026_11_24/` (je Vorab-, Ergebnis-Notiz, Skript mit Ausgabe, Wolfram-Gegenprobe mit Ausgabe). Hintergrund (Literatur, Erkundung, keine Rechnung): `notes/research/literatur_casimir_gewicht_2026_12_07/`.
+
+| Teil | Test (Skript, Ordner) | Inhalt | Urteil |
+|---|---|---|---|
+| r35.1 | H518 (k749, `zwei_zaehlungen_dritter_frame_h518/`) | Zwei zulässige Zählungen über einen dritten Frame (V1 Spiegel über R, V2 Schub ab R, V3 über P): die 15 Paare geben Verhältnisse 1,055 bis 1,789, nötig 1,8647 (V1) bzw. 1,1968 (V2); K2 für V1 aus S1 analytisch ausgeschlossen; über P kein reelles Verhältnis; Zählweise als Messbasis (K3): alle Frames in derselben Achse b_S, S1/S3-Verhältnis 1,696 außerhalb. Rückwärts: V1 braucht genau die ABCK-Zahl | widerlegt |
+| r35.2 | H519 (k750, `restentropie_tachyon_h519/`) | Teil A: ABCK-Zahl = Restentropie je Fläche der S2-Leiter, γ_L = σ(Zählpunkt)/σ(eingefroren) (K1 exakt); aber der eingefrorene Frame ist R, T ist die Besetzungsumkehr von M, T zählt im Bündel-Modell wie M (K2 nicht erfüllt, K3 kein Treffer). Teil B: zwei Horizonte: Zählung unterscheidet Horizonte nicht (KB1), ABCK nur beim kleinsten Horizont j_max = ½ (KB2), μ nur rückwärts (KB3), 0 von 48 (KB4) | widerlegt, nur Umbenennung (Teil A), Teil B widerlegt |
+| r35.3 | H520 (k751, `immirzi_lorentz_allgemein_h520/`) | Allgemein ist „Verhältnis zweier γ = Lorentz-Faktor“ leer (jede Zahl ≥ 1 ist ein cosh); Satz det M = (−1)^{n−1} Π(a_k² − 1), Signatur (1, n − 1), n Regeln brauchen n − 1 Raumrichtungen, auf einer Linie nur ein Paar; Doppler- und Ruhesystem-Form außerhalb des Fensters; geboostete Punktierung weicht von cosh η bis 22 % ab | widerlegt (K1 erfüllt, K2/K3 nicht) |
+| r35.4 | H521 (k752, `senkrechte_boosts_h521/`) | Frame-Kugel kennt von jedem Boost nur Γ⊥ quer zum Feld (u/u_R = 2Γ⊥² − 1); senkrechte Schübe landen im selben Punkt (A4), kein Träger für mehrere Regeln; γ_L steht zwischen R und M; keine Kette im Katalog (Einzeltreffer E2/S1 ≈ √γ_L ohne Gewicht) | widerlegt |
+| r35.5 | H522 (k753, `negative_temperatur_t_h522/`) | J_B = Umkehr der Register-Temperatur (exakt); gegen k182 passt nur das Vorzeichen von ρ + p, Betrag (−⅓ statt −1) und feste Lücke nicht; im OP5-Drei-Moden-Lauf ist die Besetzungsumkehr eine exakte Symmetrie (Phantom-Anteil 92,47 % in M- und T-Lesart), Trend zum Lichtpunkt umgekehrt | widerlegt, nur Umbenennung von k182 |
+
+Kern:
+- Die zweite Zählung hinter γ_L (ABCK-Zahl) lässt sich weder durch einen dritten Frame (H518) noch als Restentropie von T (H519, nur als Umbenennung) noch durch eine Lorentz-Regel (H520, H521) noch durch eine negative Temperatur von T (H522) ersetzen; sie bleibt ein gesetztes Paar DL/ABCK mit der Zuordnung DL → M, ABCK → T (S2, Z1).
+- Hergeleitet und bleibend: γ_T ist die Restentropie je Fläche der S2-Leiter (H519, exakt); Satz über n Regeln und n − 1 Raumrichtungen (H520); Frames derselben Höhe auf der Feldkugel sind ein Punkt (H521); J_B ist die Umkehr der Register-Temperatur (H522).
+- Offen vermerkt: nachträglich gesehene Zahlen (μ ≈ ¾ in H519, E2/S1 ≈ √γ_L in H521, ln 3/(2π) in H521) zählen nicht; Berichtigungen der Vorab-Notizen von H518 (Rechenfehler) und H519 (Fenster) stehen im Rundentext; die Lesart mit mehreren Raumrichtungen hat im Bestand keinen Träger.
+
+Guards unverändert; OP1–OP5, C5, C6/T2 offen (OP1 nicht geschlossen). Register v5.11.0 unverändert, Seed-Liste gleich. Keine Veröffentlichung, kein Zenodo-Schritt. Nächste Runde: v5-r36.

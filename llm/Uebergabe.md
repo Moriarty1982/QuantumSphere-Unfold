@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Runde v5-r35 (H518–H522) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
+
+- **Runde v5-r35** eingebaut (Auftrag des Autors, 07.12.2026): Schicht `sec:v5-r35-second-count-readings` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r35.1 H518, v5-r35.2 H519, v5-r35.3 H520, v5-r35.4 H521, v5-r35.5 H522, alle widerlegt; H519 und H522 nur Umbenennungen), Ordner `notes/research/v5_r35_zweite_zaehlung_lesarten/` (README, `rounds/v5_r35_round.tex`), Eintrag `layer-v5-r35-second-count-readings` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r36), Wiki (Content-overview, Forschungslinie, Forschungsstand, Inhalt, Offene-Probleme, Pruefbare-Vorhersagen, Vorhersagen-und-Tests, Wiki-Pflege).
+- Befund in einem Satz: Das Paar DL/ABCK hinter γ_L bleibt eine Setzung (S2, Z1); weder dritter Frame (H518), Restentropie von T (H519, ABCK = Restentropie der S2-Leiter exakt, aber der eingefrorene Frame ist R), Lorentz-Regel (H520, H521) noch negative Register-Temperatur (H522) ersetzen sie.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP1 und OP5 offen.
+- Nummern: nächste Runde v5-r36; nächste freie Nummern H523, k754 (gegen main und offene PRs prüfen). H517 (Nullteiler-Drehung, k748) steht in keiner Runde (nicht Teil von v5-r35).
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r35 nachgezogen (kurzer Absatz bei der Zählregel bzw. den zwei Lesarten für β, Anhang „Nächste Fassung“). Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · H522 (negative Register-Temperatur von T) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - H519 gemergt (PR #834). H522 (k753, widerlegt, nur Umbenennung von k182): J_B = Umkehr der Register-Temperatur; gegen k182 passt nur das Vorzeichen von ρ + p; im OP5-Drei-Moden-Lauf ist die Besetzungsumkehr eine exakte Symmetrie, Phantom-Anteil 92,47 % in M- und T-Lesart. Ordner `notes/research/hilbert_shift_felder_2026_11_24/negative_temperatur_t_h522/`. In keiner Runde.
