@@ -39,3 +39,5 @@ nachträglich gefunden sind im Haupttext getrennt. Der Haupttext hatte die Runde
 1. Pins: `layerv5r29` bis `layerv5r43` auf Commits gepinnt; die Links, die vorher auf `main` zeigten, auf den Merge-Commit 368133ef von PR #862 (enthält alle Runden bis v5-r43); Labels der Runden v5-r42/r43 stehen in der Literatur.
 2. Reservierung der vier DOIs erledigt (7.12.2026), DOIs in Metadaten und Artikel eingetragen, endgültig gebaut.
 3. Upload, Prüfung des Entwurfs und der Vorschau, Veröffentlichung, Vorschau erneut prüfen: siehe Vermerk nach der Veröffentlichung.
+
+**Veröffentlicht am 7.12.2026** (Freigabe des Autors, Vorschau des veröffentlichten Records geprüft): Version-DOI 10.5281/zenodo.24949073.

@@ -57,3 +57,5 @@ Keine neue Zahl; kein offenes Problem ist geschlossen, kein Guard verbraucht (OP
 3. `build --final`, Payload committen, `check --final`.
 4. **Upload**, Vorschau prüfen; **Veröffentlichen** zusammen mit oder nach Companion v5.12.0.
 5. Release-Notiz, Tag `physics-paper-v1.8.0`, Wiki „Versionen und Quellen“, `AGENTS.md`, Übergabe, Register #17.
+
+**Veröffentlicht am 7.12.2026** (Freigabe des Autors, Vorschau des veröffentlichten Records geprüft): Version-DOI 10.5281/zenodo.24949078.
