@@ -1,0 +1,111 @@
+% ============================================================================
+\clearpage
+\section*{v5-r39 Source-Only: The Rotation through Time from Zero-Divisor Quarter Turns}
+\addcontentsline{toc}{section}{v5-r39 Source-Only: The Rotation through Time from Zero-Divisor Quarter Turns}
+\label{sec:v5-r39-zero-divisor-time-rotation}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r38 (Section~\ref{sec:v5-r38-side-switch-time-rotation}) found that the reversal \(H_S=L_kR_k\) of the side-switch circuit is no half of a rotation through time made of quarter turns of the units (H524, point 55) and that the continuous rotation \(\omega X_k\) shortens the OP5 probe run (H526).  On 7 December 2026 two explorations and one test with an advance note followed: point 57 scans the strength and the direction \(\omega\) of the continuous rotation in the probe run; point 58 derives the frequencies of the run exactly; H527 (advance note \texttt{7e783bf}; point 59) asks whether the quarter rotation \(W_k\) in the plane \((e_0,e_k)\) is a word in quarter turns of the sedenion zero divisors instead of the units.  Points 57 and 58 are in \#846 and \#848, H527 in \#850 (merged \texttt{334260c}).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r39 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) and of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) are not touched: no row moves, no value moves.
+
+The notation of layer v5-r38 is used: \(L_a=L(e_a)\), \(R_a=R(e_a)\); \(W_k\) the quarter rotation in the plane \((e_0,e_k)\) (\(e_0\mapsto e_k\), \(e_k\mapsto-e_0\), the other fourteen units fixed), \(X_k\) its generator (\(\exp(\tfrac\pi2X_k)=W_k\)); \(H_S=L_kR_k\) the reversal of the circuit with a side switch at the start (H524), \(W_k^2=H_S\) being the question; \(s=S/\sqrt{15}\) the quarter turn of the OP5 probe run (\(s^2=-1\)), \(A=s+\omega X_k\).  The \(84\) zero-divisor diagonals are \(\hat z=(e_i\pm e_j)/\sqrt2\) with \(i\ne j\in\{1,\dots,15\}\) (the zero-divisor pairs of the sedenions); \(Q_L(\hat z)=\exp(\tfrac\pi2L(\hat z))\), \(Q_R(\hat z)=\exp(\tfrac\pi2R(\hat z))\).  OP5 run as in H514 and H526: \(iu'=[M+C/t^3]u\), class B, seed \(514\), \(e_8\) as taking core probe, \(19\,600\) draws.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r39 strand A: the strength of the rotation in the OP5 run (points 57 and 58)}
+\label{subsec:v5-r39-omega}
+
+\paragraph{Exploration v5-r39.1 (point 57, \texttt{k\_\allowbreak omega\_\allowbreak fenster.py}, \texttt{k\_\allowbreak omega\_\allowbreak verteilung.py}, \texttt{k\_\allowbreak omega\_\allowbreak ueberlapp.py}; no advance note; dated 7 December 2026).  Exploration (numerical).}
+The term \(\omega X_k\) of H526 is scanned from \(\omega=-1\) to \(+1\) in steps of \(0.05\), \(k=9,\dots,15\) (\(287\) runs).  Controls: \(\omega=0\) gives H514 (\(122\) hits, median \(t_0=2.40\)); \(\omega=\tfrac12\) and \(1\) give the numbers of H526.  \emph{Finding:} the direction matters.  \(S\) already contains the coupling \(e_0\to e_k\) with \(+1/\sqrt{15}\) and \(X_k\) has the same sign: \(\omega>0\) strengthens it and shortens the run (median \(2.40\to1.72\) at \(\omega=1\)); \(\omega<0\) weakens it and lengthens the run (median \(3.6\) at \(\omega=-0.5\), \(3.9\)--\(4.4\) at \(\omega=-1\), for \(k=12,14\) at \(\omega=-0.65\dots-0.7\) up to \(7.0\)--\(7.2\)).  No run stays positive up to \(t=20\) for any \(\omega\); the zeros of \(J\) jump by \(\approx\pi\) (the \(t_0\) cluster near \(2\), \(3.9\)--\(4.5\) and \(7.0\)).  All \(k\) behave alike.  Seed list: unchanged.
+
+\paragraph{Exploration v5-r39.2 (point 58, \texttt{k\_\allowbreak frequenzformel.py}, \texttt{k\_\allowbreak frequenzformel\_\allowbreak b.wl}, \texttt{k\_\allowbreak stufen.py}; no advance note; dated 7 December 2026).  Exploration (exact).}
+The space \(V=\mathrm{span}\{e_0,e_k,se_0,se_k\}\) is invariant under \(s\) and \(X_k\); on \(V^\perp\) \(X_k=0\) and \(s\) keeps frequency \(1\) (twelve directions).  With \(a=\langle e_k,se_0\rangle=1/\sqrt{15}\) for all \(k=9,\dots,15\), \(A\) acts on \(V\) by \(Ae_0=se_0+\omega e_k\), \(Ae_k=se_k-\omega e_0\), \(Ase_0=-(1+a\omega)e_0\), \(Ase_k=-(1+a\omega)e_k\), hence
+\[
+\det(A-x)=(x^2+1)^6\Bigl[\bigl(x^2+1+\tfrac{\omega}{\sqrt{15}}\bigr)^2+\omega^2x^2\Bigr],\qquad
+\nu_\pm=\pm\tfrac\omega2+\sqrt{1+\tfrac{\omega}{\sqrt{15}}+\tfrac{\omega^2}{4}} .
+\]
+Python agrees to \(<10^{-14}\) for \(\omega\in[-2,2]\); Wolfram confirms the full \(16\times16\) polynomial symbolically for all seven \(k\).  \(\nu_+-\nu_-=|\omega|\), \(\nu_+\nu_-=1+\omega/\sqrt{15}\); the asymmetry in \(\omega\) comes only from \(a=1/\sqrt{15}\), that is from \(S\) containing the coupling \(e_0\to e_k\).  The steps of \(t_0\) (clusters at \(\approx1.7\)--\(2.1\), \(3.7\), \(6.8\)--\(7.1\), \(10.0\), spacing \(\approx\pi\)) come from the unchanged beat of the twelve other directions (frequency \(1\), \(J\) quadratic), not from \(\nu_\pm\) (numerical).  Open: at \(\omega=-1\) two extra clusters at \(\approx4.55\) and \(\approx5.95\) that no simple combination of \(1,\nu_+,\nu_-\) explains.  Seed list: unchanged.
+
+\subsection*{v5-r39 strand B: the rotation through time from zero-divisor quarter turns (H527)}
+\label{subsec:v5-r39-zero-divisor}
+
+\paragraph{Theoremlet v5-r39.3 (H527, k759 in Python, k759b in Wolfram Language, k759c word search, k759d after the computation; advance note \texttt{7e783bf}; scripts \texttt{k759\_\allowbreak nullteiler\_\allowbreak drehung\_\allowbreak zeit\_\allowbreak h527.py}, \texttt{k759b\_\allowbreak gegenprobe.wl}, \texttt{k759c\_\allowbreak wort.py}, \texttt{k759d\_\allowbreak struktur.py}; dated 7 December 2026).  Holds.}
+Is \(W_k\) a word in the quarter turns \(Q_L(\hat z)\), \(Q_R(\hat z)\) of the \(84\) zero divisors, so that \(W_k^2=H_S\) has a square root there?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Controls: for each \(\hat z\) the kernel of \(L(\hat z)\) is four-dimensional and \(e_0\) is never in it, so \(Q\) leaves a four-dimensional kernel fixed (Python and Wolfram).  The expectation of the advance note \(L(\hat z)^3=-L(\hat z)\) was wrong: \(L(\hat z)\) and \(R(\hat z)\) have three frequencies, \(0\) (four directions), \(1\) (eight) and \(\sqrt2\) (four); \(Q\) is a quarter turn on eight directions and a rotation by \(\pi/\sqrt2\) on four, and has infinite order (\(Q^n\ne1\) for \(n\le500\)).  The Lie algebra of the \(L(\hat z),R(\hat z)\) is \(\mathfrak{so}(16)\) (span \(28\), generated \(120\)), so the continuous group contains \(W_k\) trivially and decides nothing; two specialisations of \(e^{i\pi/\sqrt2}\) to \(1\) and \(i\) give groups of more than \(200\,000\) elements without an invariant; hence the word search of the advance rule.
+\item[(B)] Word search (\(336\) generators \(Q^{\pm1}\), meeting in the middle, ball to length \(3\) with \(37\,407\,637\) elements; length \(6\) instead of the planned \(8\) was enough): no word up to length \(5\); at length \(6\) there are \(12\,288\) hash hits per \(k\).  For every \(k=9,\dots,15\), exactly (Python deviation \(<5\cdot10^{-15}\), Wolfram symbolic),
+\[
+W_k=Q_L(\hat z_1)\,Q_L(\hat z_2)\,Q_L(\hat z_3)\,Q_R(\hat z_3)\,Q_R(\hat z_2)\,Q_R(\hat z_1),
+\]
+three zero-divisor quarter turns from the left, the same three reversed from the right.  Example \(k=9\): \(\hat z=(e_1-e_{10})/\sqrt2\), \((e_1+e_{10})/\sqrt2\), \((e_2+e_{11})/\sqrt2\); the lists for the other \(k\) are in \texttt{k759c\_\allowbreak out.txt}.  Shorter than six steps does not work.
+\item[(C)] K1 (\(W_k\) in the group for \(k=9,\dots,15\)): \(7\) of \(7\), word length \(6\); K2 (a square root of \(H_S\) in the group): \(7\) of \(7\) through \(W_k\); both met.  \(W_k\) fixes fourteen directions (exit equal to entry), turns \(e_0\) into \(e_k\), and \(W_k^2=H_S=L_kR_k\).
+\item[(D)] Basis signs: a sign change of the basis is a renaming of the same algebra; it maps the \(84\) zero divisors to themselves up to sign (\(Q_{-\hat z}=Q_{\hat z}^{-1}\)) and \(W_k\) to \(W_k\) or \(W_k^{-1}=W_k^3\), so the verdict does not depend on the convention (structural, instead of three new runs).
+\item[(E)] After the computation: \(L(\hat z)\) and \(R(\hat z)\) commute for all \(84\) \(\hat z\); the left part \(Q_LQ_LQ_L\) alone moves all sixteen directions (irrational eigenangles, for \(k=9\) about \(\pm0.2331\pi\)); only the mirrored right part cancels the \(\sqrt2\) rotations; \(P_L\) and \(P_R\) commute for \(k=10,12,14,15\) and not for \(k=9,11,13\).
+\end{enumerate}
+Verdict: holds.  \emph{Meaning:} the rotation through time whose square is the reversal of the side-switch circuit is built from quarter turns of the zero divisors, although the quarter turns of the units cannot build it (point 55): the zero-divisor quarter turns leave the kernel fixed, the unit quarter turns are translations.  \emph{Reading (not tested):} the author's rule that a time reversal is allowed when a rotation removes it (point 7) has an exact carrier in the zero divisors; the word needs both sides, as the mixed table of point 29 and the side switch of points 52 and 53.  \emph{Limits:} the choice of the generators \(\exp(\tfrac\pi2L(\hat z))\) as ``quarter turn of a zero divisor'' is a setting; \(W_k\) is a discrete rotation and no time evolution; what it means for the OP5 run is not tested (the continuous form shortened the run, H526, point 57); no value for \(\Lambda\).  Seed list: unchanged; the rule of point 7 is not on the list.
+
+\subsection*{v5-r39 frames}
+\label{subsec:v5-r39-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+continuous rotation \(\omega X_k\) in the OP5 run, frequency formula (points 57, 58) & OP5 comparison model in the probe space (flat picture, algebra side \(\mathbb S\)) & compared only with H514 and H526; no value for \(\Lambda\)\\
+zero-divisor quarter turns and the word \(W_k\) (H527) & algebra side \(\mathbb S\), orthogonal maps of the sixteen units (no physical frame) & compared only with \(H_S\) of H524 and the groups of point 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r39 register entries}
+\label{subsec:v5-r39-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r39\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18) and v5.11.0 (v5-r28) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+H527 & holds (inner mathematics, exact)\\
+rotation through time with \(W_k^2=H_S\) & a word of six zero-divisor quarter turns; not in the quarter turns of the units\\
+strength \(\omega\) of the continuous rotation in the OP5 run & no \(\omega\) keeps \(J>0\) to \(t=20\); frequency formula exact\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r39 notes}
+\label{subsec:v5-r39-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/}: \texttt{omega\_\allowbreak fenster/} (point 57), \texttt{frequenzformel/} (point 58), \texttt{nullteiler\_\allowbreak drehung\_\allowbreak zeit\_\allowbreak h527/} (k759; advance note committed before the computation, result note, scripts with outputs, Wolfram cross-check with output); points 57 to 59 in \texttt{Aufbau\_\allowbreak Erkundung.md}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy DOP853 for the scan, meeting-in-the-middle word search on hashed orthogonal matrices) and Wolfram Language as the independent cross-check (symbolic characteristic polynomial, independent Cayley--Dickson product, symbolic word product); Qiskit not used.  Limits: random draws (seed \(514\)), window up to \(t=8\) (distribution to \(20\)); Wolfram outputs transferred by hand.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r39\_\allowbreak nullteiler\_\allowbreak zeitdrehung/}.
+\par}
+
+\subsection*{v5-r39 ledger and guard update}
+\label{subsec:v5-r39-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r39}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r39,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r39}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
