@@ -488,3 +488,24 @@ Kontrollen: ω = 0 gibt H514 (122 Treffer, Median 2,40), ω = ½ und 1 geben die
 
 Einordnung: Die Drehung durch die Zeit hebt die Umkehr von J in keiner Stärke und keiner Richtung auf. Die Gegenrichtung (Kopplung e₀–e_k abschwächen) verschiebt
 die Nullstelle nur auf spätere Minima der schnellen Schwingung. Das passt zu H514/Punkt 45 (die Kopplung e₀–e₈ bzw. e₀–e_k steuert die Dauer). Seed-Liste gleich (6/1/8).
+
+## 58. Frequenzformel der Drehung durch die Zeit exakt (Erkundung, ohne Vorab-Notiz, nach Punkt 57)
+
+Marc 03:15 (Karte „Frequenzformel exakt herleiten“). Ordner `frequenzformel/`: `k_frequenzformel.py` (Herleitung + Kontrollen, Ausgabe `k_frequenzformel_out.txt`),
+`k_frequenzformel_b.wl` (Wolfram, volles 16×16-Polynom, Ausgabe `k_frequenzformel_b_out.txt`), `k_stufen.py` (Häufungen der t₀, Ausgabe `k_stufen_out.txt`), `matrizen.json`.
+
+**Herleitung (exakt).** s = S/√15 ist eine Vierteldrehung (s² = −1), X_k die Drehung e₀ → e_k. Der Raum V = span{e₀, e_k, s e₀, s e_k} ist unter s und X_k invariant;
+auf V⊥ ist X_k = 0, dort bleibt s mit Frequenz 1 (12 Richtungen). Mit a = ⟨e_k, s e₀⟩ = 1/√15 (für alle k = 9–15) wirkt A = s + ω X_k auf V als
+A e₀ = s e₀ + ω e_k, A e_k = s e_k − ω e₀, A s e₀ = −(1 + aω) e₀, A s e_k = −(1 + aω) e_k. Daraus
+
+  det(A − x) = (x² + 1)⁶ · [(x² + 1 + ω/√15)² + ω² x²],  ν± = ±ω/2 + √(1 + ω/√15 + ω²/4).
+
+Kontrollen: Python für alle k Abweichung < 10⁻¹⁴ (ω ∈ [−2, 2]); Wolfram bestätigt das volle Polynom symbolisch für alle sieben k.
+Folgerungen: ν₊ − ν₋ = |ω|, ν₊ ν₋ = 1 + ω/√15, ν₊ + ν₋ = 2√(1 + ω/√15 + ω²/4) (kleinster Wert 2√(14/15) bei ω = −2/√15). Die Asymmetrie in ω kommt allein
+aus a = 1/√15, also daraus, dass S die Kopplung e₀ → e_k schon enthält (Punkt 57). Gleiche Gestalt wie das Spektrum von S(λ) in Punkt 49 (ein Paar verschoben, Rest 1).
+
+**Stufen der t₀ (numerisch).** Die Häufungen liegen für fast alle ω bei ≈ 1,7–2,1, ≈ 3,7, ≈ 6,8–7,1 und ≈ 10,0; Abstände ≈ π (3,0–3,4). Das ist der Takt π der
+zwölf unveränderten Richtungen (Frequenz 1, J quadratisch ⇒ Takt 2), nicht ν±; die Drehung verschiebt nur, welche Stufe getroffen wird. Ausnahme ω = −1:
+zusätzliche Häufungen bei ≈ 4,55 und ≈ 5,95 (Abstand ≈ 1,4), aus keiner einfachen Kombination von 1, ν₊, ν₋ erklärt (offen). Bei ω = +0,25 bleiben einzelne Läufe bis ≈ 16,5.
+
+Einordnung: Die Frequenzformel ist exakt und erklärt die Asymmetrie in ω; die Stufen von t₀ kommen vom unveränderten Takt π. Seed-Liste gleich (6/1/8).
