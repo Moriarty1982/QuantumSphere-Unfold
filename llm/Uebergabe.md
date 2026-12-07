@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H522 (negative Register-Temperatur von T) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
+
+- H519 gemergt (PR #834). H522 (k753, widerlegt, nur Umbenennung von k182): J_B = Umkehr der Register-Temperatur; gegen k182 passt nur das Vorzeichen von ρ + p; im OP5-Drei-Moden-Lauf ist die Besetzungsumkehr eine exakte Symmetrie, Phantom-Anteil 92,47 % in M- und T-Lesart. Ordner `notes/research/hilbert_shift_felder_2026_11_24/negative_temperatur_t_h522/`. In keiner Runde.
+- Register unverändert, Seed-Liste gleich (6/1/8). Artikel: kein neuer Befund für Preprint/OOTF (Stand v5-r34 bleibt). H521/k752 hat der parallele Thread (Zweig `claude/project-thread-f4ooha`) vergeben; nächste freie Nummern H523, k754 (vorher prüfen); nächste Runde v5-r35.
+
 ## 07.12.2026 · H519 (Restentropie im Tachyon-Sektor, zwei Horizonte) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - H519 (k750, widerlegt, nur Umbenennung): γ_T = Restentropie je Fläche der S2-Leiter (exakt), γ_L = σ(Zählpunkt)/σ(eingefroren); Zuordnung zu T folgt nicht (R ist der eingefrorene Frame, T = Besetzungsumkehr von M). Teil B (Schwarzloch- gegen de-Sitter-Horizont) widerlegt. Ordner `notes/research/hilbert_shift_felder_2026_11_24/restentropie_tachyon_h519/`. In keiner Runde.
