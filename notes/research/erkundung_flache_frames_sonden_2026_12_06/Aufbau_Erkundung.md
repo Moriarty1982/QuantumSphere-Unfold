@@ -686,3 +686,19 @@ Workflow `wortsuche.yml`), Ordner `wortsuche_w8/`: `k_wortsuche_w8.py` (`_out.tx
   wäre mit der Engine etwa 336-mal Länge 8 (ca. 60 h auf einem Kern, über `--von/--bis` auf Actions-Jobs verteilbar).
 
 Einordnung: Werkzeug und Kürzung, kein neuer Strukturbefund über Punkt 63 hinaus. Seed-Liste gleich (6/1/8).
+
+## 68. Der Weg zu e₈ als Tunnelweg (Test H530)
+
+Marc 19:08 UTC („könnte es sein, dass die Natur diese Punkte nur wählt, wenn alle anderen Verbindungen zu sind?“; 19:09 „nach der Veröffentlichung“): Test H530,
+Ordner `tunnel_e8_h530/` (Vorab d4cd17e, k762, Gegenprobe Wolfram). Ergebnis **trägt** (nach Vorab-Regel, mit Einschränkungen).
+- Aufbau wie H529 (Klasse B, e₈ Kern-Sonde, 122 Treffer, Δ = π/2). An jedem Takt wählt eine gesetzte Regel unter „kein Takt“, den 14 gewöhnlichen Drehungen W_k
+  (k ≠ 8, Wortlänge 6) und W₈ (Wortlänge 16) die Option mit dem größten J am nächsten Takt; keine Kosten nach Wortlänge.
+- Alle offen: W₈ in 0 % der Läufe gewählt. 7, 11, 13, 14 gesperrt: 11 %, 34 %, 72 %, 100 %; alle gesperrt hält W₈ J im Median 0,98 länger (2,40 → 3,39).
+  Gleich mit Nebenregel, Δ = π/4 und mit cosh η bzw. γ_L skalierter Schwelle. T-Lesart: bei Δ = π/2 leer (Lauf endet vor dem ersten Takt), bei Δ = π/4 dasselbe Muster.
+- Einschränkungen: W₈ liegt am ersten Takt auf Rang 5–11 von 16 (nie unter den besten vier, immer vor „kein Takt“), ist also ein mittlerer Weg, kein letzter Ausweg.
+  Als stetige Kopplung läuft e₈ immer mit (Durchsatz gleich in allen Stufen; bei gesperrten Kanten oben–unten wird e₈ zum Abfluss). WKB-Form nicht vorhanden
+  (jede Teildrehung wird gewählt, keine mit S_E fallende Häufigkeit).
+- Nachträglich: Die Wahlregel hält mit allen Wegen offen J in 59 % bis t = 8 (fester Takt H529: 0 %). Die Teildrehung R₈(α) allein hält J bei α ≈ π/4 (5π/32–9π/32) in
+  61–71 % bis 8, bei α = π/2 nie.
+
+Einordnung: Die Tunnel-Lesart trägt in der Takt-Form als Reihenfolge der Wege, nicht als WKB-Gesetz. Wahlregel und Δ gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
