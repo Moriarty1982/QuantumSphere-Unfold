@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H530 (Weg zu e₈ als Tunnelweg) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **H530** (k762, Vorab d4cd17e, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/tunnel_e8_h530/`, Punkt 68): trägt nach Vorab-Regel, mit Einschränkungen. Mit gesetzter Wahlregel (größtes J am nächsten Takt, Δ = π/2) wird W₈ bei allen offenen Wegen nie gewählt, mit 7/11/13/14 gesperrten in 11/34/72/100 %; W₈ ist Rang 5–11 von 16 (mittlerer Weg); kein WKB-Gesetz; stetig läuft e₈ immer mit. Nachträglich: Wahlregel hält J in 59 % bis 8; Teildrehung R₈(α ≈ π/4) allein bis 71 %. Fehler im Hauptskript (Nebenregel nicht übergeben) in k762d berichtigt.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H530 in keiner Runde (nächste Runde v5-r44). Nächste freie Nummern ab H531, k763 (gegen main und offene Zweige prüfen).
+- Artikel-Stand unverändert; H530 kommt mit der nächsten Runde in die Artikel.
+
 ## 07.12.2026 · Runde v5-r41 (H529, Punkte 64–66) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Runde v5-r41** eingebaut: Schicht `sec:v5-r41-zero-divisor-clock-symmetry` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r41.1 H529 / Punkt 64, v5-r41.2 Punkt 65, v5-r41.3 Punkt 66), Ordner `notes/research/v5_r41_nullteiler_takt_symmetrie/`, Eintrag `layer-v5-r41-zero-divisor-clock-symmetry` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r42), Wiki.
