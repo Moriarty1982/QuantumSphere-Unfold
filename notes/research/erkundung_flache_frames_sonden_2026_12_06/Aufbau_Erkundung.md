@@ -790,3 +790,13 @@ Marc 22:51 UTC (Karte „Warum J nach 5 Takten hält“). Ordner `j_haelt/`.
 
 Einordnung: Der Pfeil hält von selbst, sobald ein Takt den Zustand in den Kegel m > 0 setzt. Die Regel aus H534 sucht diesen Kegel durch Wiederholen; daraus kommen die etwa 5 Takte. Seed-Liste gleich, OP5 offen.
 
+## 76. C/t³ im Kreuzterm: die Stufe bei 6,78 folgt aus der führenden Ordnung (Erkundung, ohne Vorab-Notiz, nach Punkt 75)
+
+Marc 23:23 UTC (Karte „C/t³ im Kreuzterm“). Ordner `kreuzterm_c/`.
+- **Erste Ordnung exakt:** Je Intervall gilt u = R(s)(1 + δ) u_a mit δ = −i[C̄ I₀ + B̃ I_c + D̃ I_s]. Dabei ist C̄ der Mittel-Operator aus Punkt 75. I_c und I_s sind geschlossen in Ci/Si (Wolfram).
+- **Ab dem ersten Takt:** C/t³ ist an den Takten nur noch 0,03 bis 0,001. Lässt man C weg, verschiebt sich t₀ im Median um 0,003. Mit erster Ordnung sind es 10⁻⁴. Die Zuordnung zur oberen Stufe stimmt zu 99,9 %.
+  - Die obere Stufe liegt exakt bei 6,73–6,95, im Median 0,02 nach dem vierten Takt.
+- **Vor dem ersten Takt** (C/t³ bis 2) liegt fast die ganze Wirkung von C. Das reine Modell aus Punkt 70 trifft die Zuordnung zu 92 %, mit erster Ordnung zu 98 %.
+
+Einordnung: Die Stufe ist ein Effekt der führenden Ordnung (Gleichrichter aus Punkt 70). C/t³ wählt nur den Zustand, mit dem der Lauf in den ersten Takt geht. Seed-Liste gleich, OP5 offen.
+
