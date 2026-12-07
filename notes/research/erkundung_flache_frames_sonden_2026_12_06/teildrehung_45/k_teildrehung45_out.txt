@@ -1,0 +1,15 @@
+1. Zeilen von S: e0 zu oben {np.int64(-1)} unten {np.int64(-1)} ; e8 zu oben {np.int64(1)} unten {np.int64(-1)} ; S[e0,e8] = -1
+   d₊ = (e8 − e0)/√2 koppelt an oben 1.414214 unten [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   d₋ = (e8 + e0)/√2 koppelt an oben [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] unten [-1.414, -1.414, -1.414, -1.414, -1.414, -1.414, -1.414]
+   R8(π/4): e8 ↦ [-0.7071, 0.7071]  e0 ↦ [0.7071, 0.7071] (Komponenten e0, e8)
+2. Am ersten Takt (t = 2.071): Gewicht e0 Median 0.1203, e8 Median 0.1316, Kern gesamt 0.2518
+   t₀ mit Takt R8(α) an jedem Takt, Median über Läufe je α: [(np.float64(-0.5), 2.34, 0.0), (np.float64(-0.472), 2.32, 0.0), (np.float64(-0.444), 2.31, 0.0), (np.float64(-0.417), 2.3, 0.0), (np.float64(-0.389), 2.3, 0.0), (np.float64(-0.361), 2.29, 0.0), (np.float64(-0.333), 2.29, 0.0), (np.float64(-0.306), 2.29, 0.0), (np.float64(-0.278), 2.29, 0.0), (np.float64(-0.25), 2.29, 0.0), (np.float64(-0.222), 2.29, 0.0), (np.float64(-0.194), 2.3, 0.0), (np.float64(-0.167), 2.3, 0.0), (np.float64(-0.139), 2.31, 0.0), (np.float64(-0.111), 2.32, 0.0), (np.float64(-0.083), 2.34, 0.0), (np.float64(-0.056), 2.35, 0.0), (np.float64(-0.028), 2.38, 0.0), (np.float64(0.0), 2.4, 0.0), (np.float64(0.028), 2.44, 0.0), (np.float64(0.056), 2.49, 0.0), (np.float64(0.083), 2.56, 0.0), (np.float64(0.111), 2.66, 0.0), (np.float64(0.139), 2.89, 0.07), (np.float64(0.167), 6.68, 0.0), (np.float64(0.194), 6.62, 0.0), (np.float64(0.222), 3.96, 0.0), (np.float64(0.25), 3.79, 0.0), (np.float64(0.278), 3.71, 0.0), (np.float64(0.306), 3.66, 0.0), (np.float64(0.333), 3.55, 0.0), (np.float64(0.361), 3.47, 0.0), (np.float64(0.389), 3.42, 0.0), (np.float64(0.417), 3.4, 0.0), (np.float64(0.444), 3.39, 0.0), (np.float64(0.472), 3.38, 0.0), (np.float64(0.5), 3.39, 0.0)]
+   α mit größtem Gewicht auf d₊ nach dem Takt: Median 0.106π, Spanne 10–90 % 0.100π – 0.117π
+   Anteil des Kerns auf d₊ vor dem Takt (α = 0): Median 0.529 relativ zum Kern
+3. Start mit Kern-Anteil auf e8: 122 Treffer, Median t₀ 2.404, J > 0 bis 8: 0.000
+3. Start mit Kern-Anteil auf d₊ = (e8 − e0)/√2: 0 Treffer
+3. Start mit Kern-Anteil auf d₋ = (e8 + e0)/√2: 74 Treffer, Median t₀ 1.955, J > 0 bis 8: 0.000
+3. Start mit Kern-Anteil auf e0: 66 Treffer, Median t₀ 1.907, J > 0 bis 8: 0.000
+4. T-Lesart (Δ = π/4, Takt R8(π/4) an jedem Takt): Median t₀ 1.916, bis 8: 0.000
+4. T-Lesart (Δ = π/4, Takt R8(−π/4) an jedem Takt): Median t₀ 4.040, bis 8: 0.000
+4. T-Lesart (Δ = π/4, Takt R8(π/2) an jedem Takt): Median t₀ 2.403, bis 8: 0.000

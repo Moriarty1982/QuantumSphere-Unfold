@@ -702,3 +702,22 @@ Ordner `tunnel_e8_h530/` (Vorab d4cd17e, k762, Gegenprobe Wolfram). Ergebnis **t
   61–71 % bis 8, bei α = π/2 nie.
 
 Einordnung: Die Tunnel-Lesart trägt in der Takt-Form als Reihenfolge der Wege, nicht als WKB-Gesetz. Wahlregel und Δ gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 69. Teildrehung um 45° im Kern-Paar (Erkundung, ohne Vorab-Notiz, nach H530)
+
+Marc 21:38 UTC (Karte „45°-Teildrehung erkunden“). Ordner `teildrehung_45/` (`k_teildrehung45.py`, `k_teildrehung45_c.py`, Gegenprobe Wolfram `k_teildrehung45_b.wl`).
+- **Exakt (Python und Wolfram):** Das Kern-Paar zerfällt unter 45° in zwei Kanäle. d₊ = (e₈ − e₀)/√2 koppelt in S nur an die obere Hälfte (je √2, unten 0),
+  d₋ = (e₈ + e₀)/√2 nur an die untere (je −√2, oben 0). Grund: Zeile e₀ ist gleichförmig −1, Zeile e₈ hat das τ-Muster (H514). Die Teildrehung R₈(π/4) bildet
+  e₈ auf d₊ und e₀ auf d₋ ab, dreht das Kern-Paar also genau in diese Kanäle.
+- **Ein einzelner Takt** R₈(α) bei t = ½ + π/2, danach nichts: J bleibt bis t = 8 positiv im Fenster α = 0,14π … 0,33π (Anteil ≥ halbes Maximum), am meisten bei
+  α = 0,20π (72 %). Der beste Winkel je Lauf liegt im Median bei 0,24π (≈ 43°). Bei α ≤ 0,10π und α ≥ 0,40π hält kein Lauf bis 8 (α = π/2 = W₈: Median 3,39).
+- **Die Kanal-Lage am Takt erklärt das Fenster nicht allein:** Der Winkel, der den Kern ganz in den oberen Kanal dreht, liegt im Median bei 0,10π (Korrelation mit dem besten
+  Winkel 0,52), und der Anteil im unteren Kanal ist bei Erfolg kaum kleiner (0,46 gegen 0,50). Die Wirkung hängt also an Phasen mit den Sonden, nicht nur am Gewicht.
+- **Takt an jedem Takt** (R₈(α) wiederholt, Δ = π/2): kein Lauf bis 8 für irgendein α; Fenster verschoben (Median 6,7 bei α ≈ 0,17–0,19π). Wiederholen hebt den Effekt auf
+  (wie die Takt-Folge in H529).
+- **Start schon im Kanal** (Kern-Anteil auf d₊, d₋, e₀, e₈ statt nur e₈, ohne Takt): d₊ gibt keinen einzigen Treffer der Start-Kriterien, d₋ 74 (Median 1,96),
+  e₀ 66 (1,91), e₈ 122 (2,40). Der obere Kanal hilft also nur als späte Drehung, nicht als Startlage.
+- **T-Lesart** (Δ = π/4, fester Takt): R₈(−π/4) verlängert (Median 4,04), R₈(π/4) nicht (1,92); der Kanal wechselt mit der Besetzungsumkehr die Seite, wie erwartet.
+
+Einordnung (Erkundung): Exakt ist nur die Kanal-Zerlegung des Kern-Paars unter 45° (d₊ oben, d₋ unten), sie ist die 45°-Lage des Kerns aus H290/H380 in der Sprache der
+Zeitmatrix S. Dass gerade ein einzelner Takt um ≈ 40° den Pfeil hält, ist numerisch und nicht hergeleitet; Takt-Zeitpunkt, Δ und Anzahl der Takte sind gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
