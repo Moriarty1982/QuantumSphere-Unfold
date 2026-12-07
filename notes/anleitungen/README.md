@@ -16,6 +16,7 @@ Jedes Modell kann die passende `SKILL.md` direkt lesen.
 | Neue Sitzung, „weitermachen“, „wo waren wir“ | `weitermachen.md` |
 | Ende eines Arbeitsblocks, „übergeben“, vor einer Kontextverdichtung | `sitzung-uebergeben.md` |
 | Ein Test HNN mit Entscheidungskriterium (Vorab-Notiz, Rechnung, Ergebnis) | `hypothese-testen.md` |
+| Welches Werkzeug in welchem Frame, welcher Versatz (Pflicht in jeder Vorab-Notiz) | [frame-werkzeug-matrix.md](frame-werkzeug-matrix.md), Modul `tools/framematrix/` |
 | Rechnung am OP5-Vergleichsmodell | `op5-vergleichsmodell-rechnen.md` (zusätzlich zu `hypothese-testen.md`) |
 | Neue Runde v4.9.0-rNN schreiben und einbauen | `qsc-runde-einbauen.md` |
 | Wiki im selben PR nachziehen | `wiki-nachziehen.md` |

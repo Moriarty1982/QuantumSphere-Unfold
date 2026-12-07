@@ -26,6 +26,8 @@ Aufbau (wie H86):
 <Fundstellen mit Kurzbefund>
 ## Aufbau
 <Gleichungen, Parameter, Einstellungen, Skriptname kNNN>
+## Frame und Versatz
+<Werkzeug und Zeile der Frame-Werkzeug-Matrix; Rechen-Frame; invariante und übersetzte Teile mit Faktor; offene Wahl; Vergleich erst in M>
 ## Hypothesen und Kriterien
 - **HNNa (...):** <messbares Kriterium mit Schranke>
 - **Kontrolle:** <Kontrollgröße und Schranke>
@@ -35,6 +37,11 @@ Aufbau (wie H86):
 Regeln:
 - Steht das Ergebnis analytisch schon fest oder stammen die Hypothesen aus bereits gesehenen Daten: **„nicht blind“**
   offen sagen und an neuen Einstellungen prüfen.
+- **Frame und Versatz (Pflicht, seit 07.12.2026):** Für jedes benutzte Werkzeug (Formel, Lehrbuchgesetz, Ablesung) die Zeile der
+  [Frame-Werkzeug-Matrix](frame-werkzeug-matrix.md) nennen: in welchem Frame die Lehrbuchform gilt, was invariant bleibt, was mit
+  welchem Faktor oder welcher Abbildung nach M übersetzt wird (cosh η, γ_L nur unter Z1, Maske exp(εW), J_B für M ↔ T) und welche offene
+  Wahl gilt. Baustein: `cd tools/framematrix && python -m framematrix werkzeug <id> --nach M`. Fehlt das Werkzeug, eine Zeile ergänzen
+  (Status „offen“). In der Ergebnis-Notiz unter „Kontrollen“ ein Satz, ob die Übersetzung das Urteil ändert.
 - Kontrollschranken nicht unter den numerischen Boden legen (~1e-11), nie nachträglich lockern.
 - Commit **vor** der Rechnung: `git add llm/Vorab_Notiz_HNN_* && git commit -m "HNN vorab festgelegt (...)"`.
   Commit-Hash notieren. Kann das Modell nicht committen, hält der Autor den Commit vor der Rechnung fest; ohne Commit
