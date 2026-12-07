@@ -519,3 +519,23 @@ dieselben rückwärts von rechts, Länge 6 (kürzer nicht). W_k lässt 14 Richtu
 Zeitumkehr des Umlaufs mit Seitenwechsel aus H524. Nachträglich: L(ẑ), R(ẑ) vertauschen, der Links-Teil allein bewegt alle 16 Richtungen, erst der gespiegelte
 Rechts-Teil hebt die √2-Drehungen auf. Marcs Regel aus Punkt 7 hat damit einen exakten Träger in den Nullteilern (nicht in den Vierteldrehungen der Einheiten,
 Punkt 55). Seed-Liste gleich (6/1/8).
+
+## 60. Struktur des Wortes für die Drehung durch die Zeit (Erkundung, ohne Vorab-Notiz, nach H527)
+
+Marc 05:57 (Karte „Struktur des Wortes klären“). Ordner `wort_struktur/`: alle gespiegelten Wörter Q_L(a)Q_L(b)Q_L(c)·Q_R(c)Q_R(b)Q_R(a) über 168 Erzeuger
+(84 Nullteiler, Q und Q⁻¹; 168³ Tripel), Einordnung der Treffer, Mechanismus der Mitte, Wolfram-Gegenprobe.
+
+**Befund (exakt bzw. vollständig gezählt).**
+- **Die Mitte ist schon eine Zeitumkehr.** L(ĉ) + R(ĉ) hat Rang 2 (Frequenz 2 auf der Ebene (e₀, ĉ), sonst 0). Daher ist Q_L(ĉ)Q_R(ĉ) = exp((π/2)(L + R)(ĉ)) genau
+  −1 auf der Ebene (e₀, ĉ) und +1 sonst: eine Halbdrehung durch die Zeit in Richtung des Nullteilers, 14 Richtungen fest (alle 84, Wolfram gleich). Die äußeren
+  vier Faktoren drehen diese Halbdrehung in die Viertel-Drehung W_k; die √2-Teile heben sich dabei auf.
+- **W_k für alle Einheiten außer e₈.** Gespiegelte Wörter geben W_k (oder W_k⁻¹) für jedes k ∈ {1, …, 7, 9, …, 15}: je 768 Wörter für k ≤ 7, je 3072 für k ≥ 9,
+  beide Richtungen gleich oft. In die Zeit-Einheit e₈ gibt es keine Viertel-Drehung, nur die Halbdrehung −1 auf (e₀, e₈) (2688 Wörter).
+- **Regel der Indizes.** Jeder Nullteiler hat einen Index i ⊕ j ∈ {9, …, 15}. In jedem Treffer nehmen die drei Indizes genau zwei Werte x, y an, und W_k entsteht
+  genau für k ∈ {x ⊕ y, x, y}, also für die drei Elemente ≠ 0 der Untergruppe V = {0, x ⊕ y, x, y} aus Punkt 53 (Box-Kite-Paare). Weil x ⊕ y ≤ 7 und die Indizes
+  ≥ 9 sind, ist 8 nie dabei: daher kein W₈.
+- Jedes Wort nutzt drei verschiedene Assessoren aus genau zwei Box-Kites; die Wahl Q oder Q⁻¹ ist in jeder Stelle frei (alle 8 Muster gleich oft).
+- Übrige ganzzahlige Ergebnisse: −1 auf (e₀, e_m) für jedes m (384 je m, 2688 für m = 8) und 211 008 vorzeichenbehaftete Vertauschungen dreier Richtungen, immer mit e₀.
+
+Einordnung: Das Wort ist „Halbdrehung durch die Zeit in Richtung ĉ, von zwei Nullteilerpaaren auf eine Einheit gedreht“. Die Zeit lässt sich in jede Einheit
+drehen außer in ihren Kern-Partner e₈. Die zwei Index-Werte jedes Wortes legen eine der 21 Untergruppen V aus Punkt 53 fest. Seed-Liste gleich (6/1/8).
