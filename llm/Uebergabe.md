@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H533 (lokale Regel ohne Vorausschau) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **H533** (k765, Vorab f1950b38, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/regel_lokal_h533/`, Punkt 73): widerlegt. Saat 533: R1 „schwerste untere Sonde in den Kern“ 0 % bis 8 (π/2 und π/4); Wahlregel 56/98 %, Zufall 2 %; größter Sprung 37/0 %, größte Steigung 17/0 %.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H530, Punkt 69, H531, H533 in keiner Runde (nächste Runde v5-r44). H532/k764 vergab der parallele Thread (Punkt 72). H534/k766 vergab ebenfalls der parallele Thread. Nächste freie Nummern ab H535, k767 (gegen main und offene Zweige prüfen).
+
 ## 07.12.2026 · H532 (Takt nur bei J = 0) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **H532** (k764, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_nach_regel_h532/`, Punkt 72): widerlegt. Bei Saat 532 hält W_k mit festem k, nur an Nullstellen von J angewandt, 20–28 % der Läufe bis 8 positiv. Nachträglich hält die Wahl des besten k an der Nullstelle 100 % (bis 32), nur mit beiden Hälften.
