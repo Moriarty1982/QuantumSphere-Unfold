@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Runde v5-r44 (H530–H534, Punkte 69–74) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Runde v5-r44** eingebaut: Schicht `sec:v5-r44-choice-rule-time-arrow` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r44.1 H530 / Punkt 68, v5-r44.2 Punkt 69, v5-r44.3 Punkt 70, v5-r44.4 H531, v5-r44.5 H532, v5-r44.6 H533, v5-r44.7 H534), Ordner `notes/research/v5_r44_wahlregel_zeitpfeil/`, Eintrag `layer-v5-r44-choice-rule-time-arrow` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r45), Wiki.
+- Befund in einem Satz: Ein Takt hält den Zeitpfeil im OP5-Sonden-Lauf nur, wenn er gewählt wird (H531, 57,3 % bis 8, trägt) oder an die Nullstellen von J gebunden ist und beide Hälften wählbar sind (H534, 126 von 126 bis 32, trägt); fester Takt mit festem k nur bei J = 0 (H532, 20–28 %) und lokale Regel bei festem Takt (H533, 0 %) halten ihn nicht (beide widerlegt); der Weg zu e₈ wird bei gesetzter Wahlregel erst gewählt, wenn die besseren gewöhnlichen Wege gesperrt sind, W₈ ist ein mittlerer Weg, kein WKB-Gesetz (H530, trägt nach Vorab-Regel mit Einschränkungen); Punkt 69 (Kanäle d₊/d₋ exakt, Einzeltakt-Fenster numerisch) und Punkt 70 (Gleichrichter bei S_B = −1, führende Ordnung exakt) sind Erkundungen. Wahlregel, Δ, Erzeuger gesetzt, „die Natur wählt so“ Lesart.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r45; nächste freie Nummern ab H535, k767 (gegen main und offene Zweige prüfen). Hinweis: In `kern_kipp/` fehlt `k_kern_kipp_out.txt` (nur die Wolfram-Ausgabe liegt vor); H532 nennt in der Kurzfassung 21–28 %, die Ergebnis-Notiz 24–28 % bis 8 (21–23 % bis 32) für die Wahl aus nur einer Hälfte, in der Runde gilt die Ergebnis-Notiz.
+- Artikel-Stand: Preprint (0.11.0, Entwurf danach) und OOTF (1.8.0, Entwurf danach) auf v5-r44 nachgezogen (Absatz beim OP5-Lauf, Anhang „Nächste Fassung“, Stand-Zeilen). Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · H534 (Wahl bei J = 0) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **H534** (k766, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_bei_null_h534/`, Punkt 74): trägt. Mit Saat 534 bleiben 126/126 Läufe bis 32 positiv, wenn an jeder Nullstelle die beste (oder irgendeine helfende) Drehung e₀ → e_k gewählt wird. Mit einer Hälfte sind es 27 %.
