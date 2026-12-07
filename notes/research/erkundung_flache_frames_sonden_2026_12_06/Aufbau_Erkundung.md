@@ -741,3 +741,12 @@ Marc 21:48 (Karte „Warum kippt der Kern-Anteil?“). Ordner `kern_kipp/` (`k_k
 - **Takt-Folge (ohne C):** Bei S_B = −1 bleibt das Vorzeichen des Kreuzterms nach Takt 1, 2 und 3 fest und wechselt erst im vierten Intervall, ab t = ½ + 4·π/2 = 6,78. Das ist genau die obere Stufe der t₀ (6,78–6,95). Bei S_B = +1 wechselt es schon im ersten Intervall.
 
 Einordnung: Der Takt mit S_B = −1 wirkt auf die Interferenz zwischen Kern und Sonde wie ein Gleichrichter. Aus einer schwingenden Kopplung wird für drei Takte eine mit festem Vorzeichen. Das erklärt, warum mit Kern-Anteil S_B entscheidet und wo die obere Stufe endet. In führender Ordnung ist das exakt, der volle Lauf mit C bestätigt es nur numerisch. Warum der CD-Partner trotz positivem J₁ sperrt, liegt an J₀; die Partner-Kurve allein fällt früh. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 71. Die Wahlregel hält den Zeitpfeil (Test H531)
+
+Marc 21:47 UTC (Karte „Wahlregel als Pfeil testen“). Test H531, Ordner `wahlregel_pfeil_h531/` (Vorab 7f2d8c9, k763, Gegenprobe Wolfram). Ergebnis **trägt**.
+- Neue Saat 531 (131 Treffer), an jedem Takt wählt die Regel aus H530 unter „kein Takt“ und W₁ … W₁₅ die Option mit dem größten J am nächsten Takt.
+- Δ = π/2: 57,3 % der Läufe bleiben bis t = 8 positiv (Zufallswahl 2,4 %, fester Takt H529 0 %); Δ = π/4: 97,7 % (Zufall 1,5 %). Bis t = 16 bleibt derselbe Anteil positiv.
+- Nur W₉ … W₁₅ als Optionen: 100 %. T-Lesart (Δ = π/4): 45 % gegen 0,6 %.
+
+Einordnung: Eine kurzsichtige Wahl unter den Drehungen durch die Zeit hält den Pfeil; Regel und Δ sind gesetzt, „die Natur wählt so“ ist Lesart. Seed-Liste gleich (6/1/8), OP5 offen.
