@@ -605,3 +605,36 @@ W₈, nur nicht in einem einzelnen gespiegelten Wort, sondern als Konjugat: Der 
 Nullteilern in **jede** Einheit drehbar, auch in e₈. Der Grund für das Fehlen bei kurzen Wörtern ist die Länge, nicht ein Verbot.
 
 Einordnung: Marcs Regel „Zeitumkehr erlaubt, wenn per Drehung aufhebbar“ (Punkt 7, H527) gilt damit für alle 15 Einheiten. Seed-Liste gleich (6/1/8).
+
+## 64. Wortsuche gebaut, W₈ mit Länge 16 (Erkundung, ohne Vorab-Notiz, nach Punkt 63)
+
+Marc 16:00 („bau sie mal richtig, vielleicht können wir die dann später aufbohren“). Werkzeug `tools/wortsuche/` (Python-Paket, nur numpy, Tests und
+Workflow `wortsuche.yml`), Ordner `wortsuche_w8/`: `k_wortsuche_w8.py` (`_out.txt`, Wörter in `_woerter.json`), `k_suche_bis8_out.txt`, Wolfram-Gegenprobe
+`k_wortsuche_w8_b.wl` (`_b_out.txt`).
+
+**Die Engine.**
+- Exakt ohne Rundung: Mit N = X(e_i) ± X(e_j) hat A = N/√2 die Eigenwerte von A² gleich 0, −1, −2, daher Q = M₀ + c·M_c + s·M_s mit Einträgen in Z[√2]/16,
+  c = cos θ, s = sin θ, θ = π/√2. Ein Wort der Länge n ist ein trigonometrisches Polynom vom Grad ≤ n in θ. Weil e^{iθ} transzendent ist (Gelfond–Schneider),
+  gilt eine Wort-Gleichung genau dann, wenn sie für jedes θ gilt; geprüft wird an 2n + 1 rationalen Kreispunkten in Python-Ganzzahlen.
+- Dieselbe Rechnung modulo p (zwei Primzahlen < 2²⁴ mit √2 ∈ F_p, float64 exakt) für die Suche: Sie verliert keine Treffer, jeder Treffer wird exakt bestätigt.
+- 2688 Automorphismen (vorzeichenbehaftete Permutationen), Bahnvertreter der Anfänge, Mitte-Treffen mit Tabelle der Länge 3, Ebenen-Suche h(e_x ∧ e_y) = ±e_X ∧ e_Y,
+  Kürzen (frei, Vertauschungen, Guckloch), Bibliothek ganzzahliger Bausteine, Züge (Produkt, Konjugation, Drehungs-Konjugation), Strahlsuche mit
+  austauschbarer Bewertung (zum Ausbau), Wolfram-Export, Befehlszeile.
+- Kontrollen (Tests): W₉ bei Länge 6 (H527), kein W₈ bis Länge 8 (Punkt 62; jetzt 637 s statt etwa 8 h), 240 Sechser-Bausteine und W₈ = c W₉ c⁻¹ (Punkt 63).
+
+**Befund (exakt).**
+- Relationen der Länge 2: außer g g⁻¹ nur Q_L(ẑ)^{±1} Q_R(ẑ)^{±1} = Q_R(ẑ)^{±1} Q_L(ẑ)^{±1} (L(x), R(x) vertauschen, die Sedenionen sind flexibel) und
+  Q_L(ẑ)² = Q_R(ẑ)⁻² (die Halbdrehung Q_L Q_R aus Punkt 60 quadriert zu 1).
+- Ganzzahlige Bausteine: Wörter der Länge 2 geben 85 verschiedene Vorzeichen-Permutationen (die 84 Halbdrehungen und 1), Länge 3 keine neuen,
+  Länge 4 insgesamt 11 510 (vollständig); die gespiegelten Sechser bringen 140 weitere (zusammen 11 650).
+- **W₈ hat ein Wort der Länge 16.** Im Wort c·W₉·c⁻¹ aus Punkt 63 endet W₉ mit Q_R(e₁ − e₁₀) und c⁻¹ beginnt mit dessen Inversem; das Paar fällt weg.
+  Wolfram symbolisch exakt.
+- In der Familie h·u·h⁻¹ (u ein zyklisch gedrehtes Wort der Länge 6 für W_k^{±1}, k ≠ 8, also die Viertel-Drehung in der Ebene r⁻¹(e₀ ∧ e_k); alle 560
+  Bahnvertreter, 76 verschiedene Ebenen) braucht der Konjugator mindestens Länge 5 (vollständig bis 5 gesucht): 30 Ebenen haben einen der Länge 5, 46 keinen
+  bis Länge 5. Alle 864 880 Kandidaten haben nach dem Kürzen Länge 16. In dieser Familie ist 16 also das Kürzeste; ein zweites, anders gebautes Wort der Länge 16
+  ist Wolfram-bestätigt.
+- Die kürzeste Länge für W₈ liegt damit zwischen 9 und 16. Kürzer ginge nur mit einem Wort, das nicht von der Form „Konjugator · Drehwort der Länge 6 ·
+  Konjugator⁻¹“ ist (z. B. eine Viertel-Drehung in einer schiefen Ebene mit einem Wort kürzer als 6, oder ein ganz anderer Aufbau). Länge 9 vollständig
+  wäre mit der Engine etwa 336-mal Länge 8 (ca. 60 h auf einem Kern, über `--von/--bis` auf Actions-Jobs verteilbar).
+
+Einordnung: Werkzeug und Kürzung, kein neuer Strukturbefund über Punkt 63 hinaus. Seed-Liste gleich (6/1/8).

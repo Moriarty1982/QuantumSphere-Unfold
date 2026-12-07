@@ -169,7 +169,7 @@ def konjugations_suche(K: int, konjugatoren: dict, woerter: dict, guckloch=None,
 
 
 def drehungs_konjugation(K: int, drehwoerter, max_a: int = 3, max_b: int = 2, specs=None, saat: int = 3,
-                         bericht=None, max_kandidaten: int = 200_000):
+                         bericht=None, je_ebene: int = 2000, pruef_je_laenge: int = 30):
     """W_K^{±1} = h · u · h⁻¹ mit u = zyklische Drehung eines Drehwortes und |h| ≤ max_a + max_b.
 
     drehwoerter: Liste (w, x, y): w ist die Viertel-Drehung e_x -> e_y (übrige Richtungen fest), z. B. (Wort für W_k, 0, k).
@@ -208,14 +208,9 @@ def drehungs_konjugation(K: int, drehwoerter, max_a: int = 3, max_b: int = 2, sp
             ks.append(np.concatenate(out))
         teile.append(ks[0].astype(np.int64) * p2 + ks[1].astype(np.int64))
         laengen.append(la)
-    versatz = np.cumsum([0] + [len(t) for t in teile])
-    tab = Tabelle.aus(np.concatenate(teile))
+    tabs = [Tabelle.aus(t, bitbreite=30 if len(t) > 1 << 20 else 24) for t in teile]
     if bericht:
-        bericht(f"  Drehungs-Konjugation: Tabelle {len(tab.schluessel)} Ebenen ({time.time() - t0:.0f} s)")
-
-    def a_wort(idx):
-        la = int(np.searchsorted(versatz, idx, "right") - 1)
-        return ziffern(int(idx - versatz[la]), laengen[la])
+        bericht(f"  Drehungs-Konjugation: Tabellen {[len(t) for t in teile]} ({time.time() - t0:.0f} s)")
 
     # Ebenen sammeln: gleiche Ebene -> eine Anfrage, alle zugehörigen Drehwörter u
     ebenen = {}
@@ -233,31 +228,51 @@ def drehungs_konjugation(K: int, drehwoerter, max_a: int = 3, max_b: int = 2, sp
             ebenen[ekey][1].append(u)
     if bericht:
         bericht(f"  Drehungs-Konjugation: {len(ebenen)} verschiedene Ebenen aus {len(drehwoerter)} Drehwörtern")
+    # je Ebene: kleinste Konjugator-Länge |h| = la + lb zuerst, davon höchstens je_ebene Stichproben
     gefunden = {}
-    for vs, us in ebenen.values():
-        for lb in range(max_b + 1):
-            ks = []
-            for s, O, (v1, v2) in zip(specs, Om, vs):
-                ks.append(biv(s, O, vektoren_links(s, v1, lb), vektoren_links(s, v2, lb)))
-            for sig in (1, -1):
-                q = [np.fmod(sig * k + s.p, s.p) for k, s in zip(ks, specs)]
-                qq = q[0].astype(np.int64) * p2 + q[1].astype(np.int64)
-                for ib, pos in tab.treffer(qq):
-                    for ia in pos:
-                        h = a_wort(int(ia)) + ziffern(ib, lb)
-                        for u in us:
-                            if len(gefunden) >= max_kandidaten:
-                                break
-                            wort = normalform(h + u + _inv(h))
-                            gefunden.setdefault((sig, wort), (h, u))
-    liste = sorted(gefunden, key=lambda sw: (len(sw[1]), sw[1]))
-    ergebnis = []
-    for sig, wort in liste:
-        if ergebnis and len(wort) > ergebnis[0][0] + 2:
-            break
-        if gleich_ziel(wort, W(K, inverse=(sig < 0))):
-            ergebnis.append((len(wort), wort, sig))
+    kuerzeste_h = {}
+    for nr, (ekey, (vs, us)) in enumerate(ebenen.items()):
+        bvek = {}
+        for L in range(max_a + max_b + 1):
+            treffer_h = []
+            for lb in range(min(L, max_b) + 1):
+                la = L - lb
+                if la > max_a:
+                    continue
+                if lb not in bvek:
+                    bvek[lb] = [biv(s, O, vektoren_links(s, v1, lb), vektoren_links(s, v2, lb))
+                                for s, O, (v1, v2) in zip(specs, Om, vs)]
+                for sig in (1, -1):
+                    q = [np.fmod(sig * k + s.p, s.p) for k, s in zip(bvek[lb], specs)]
+                    qq = q[0].astype(np.int64) * p2 + q[1].astype(np.int64)
+                    for ib, pos in tabs[la].treffer(qq):
+                        for ia in pos[:je_ebene]:
+                            treffer_h.append((sig, ziffern(int(ia), la) + ziffern(ib, lb)))
+                        if len(treffer_h) >= je_ebene:
+                            break
+            if treffer_h:
+                kuerzeste_h[ekey] = L
+                for sig, h in treffer_h[:je_ebene]:
+                    for u in us:
+                        wort = normalform(h + u + _inv(h))
+                        gefunden.setdefault((sig, wort), (h, u))
+                break
     if bericht:
+        from collections import Counter
+        bericht(f"  kürzester Konjugator je Ebene (Länge: Anzahl Ebenen): {dict(sorted(Counter(kuerzeste_h.values()).items()))}, "
+                f"ohne Konjugator bis {max_a + max_b}: {len(ebenen) - len(kuerzeste_h)}")
+    liste = sorted(gefunden, key=lambda sw: (len(sw[1]), sw[1]))
+    from collections import Counter
+    verteilung = dict(sorted(Counter(len(w) for _, w in liste).items()))
+    # exakt prüfen: je Länge höchstens pruef_je_laenge Wörter, nur die zwei kürzesten Längen
+    ergebnis = []
+    laengen_ = sorted(verteilung)[:2]
+    for L in laengen_:
+        for sig, wort in [sw for sw in liste if len(sw[1]) == L][:pruef_je_laenge]:
+            if gleich_ziel(wort, W(K, inverse=(sig < 0))):
+                ergebnis.append((len(wort), wort, sig))
+    if bericht:
+        bericht(f"  Längenverteilung der gekürzten Kandidaten: {verteilung}")
         bericht(f"  Drehungs-Konjugation W{K}: {len(ebenen)} Ebenen, {len(gefunden)} Kandidaten, kürzeste exakt "
                 f"{ergebnis[0][0] if ergebnis else None} ({time.time() - t0:.0f} s)")
     return ergebnis
