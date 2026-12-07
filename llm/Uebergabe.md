@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Runde v5-r39 (Punkte 57, 58, H527) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Runde v5-r39** eingebaut: Schicht `sec:v5-r39-zero-divisor-time-rotation` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r39.1 Punkt 57 Erkundung, v5-r39.2 Punkt 58 Erkundung exakt, v5-r39.3 H527 trägt), Ordner `notes/research/v5_r39_nullteiler_zeitdrehung/`, Eintrag `layer-v5-r39-zero-divisor-time-rotation` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r40), Wiki.
+- Befund in einem Satz: Die Drehung durch die Zeit mit Quadrat gleich der Zeitumkehr des Umlaufs mit Seitenwechsel ist ein Wort aus sechs Nullteiler-Vierteldrehungen (Länge 6, kürzer nicht); Marcs Regel (Punkt 7) hat damit einen exakten Träger in den Nullteilern, nicht in den Vierteldrehungen der Einheiten.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r40; nächste freie Nummern ab H529, k761 (gegen main und offene Zweige prüfen; H528 gehört einem anderen Thread).
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r39 nachgezogen, die v5-r38-Absätze im Haupttext angepasst (H527 als positiver Befund). Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · H527 Drehung durch die Zeit aus Nullteilerpaaren · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **H527 (k759, trägt):** W_k = Q_L(ẑ₁)Q_L(ẑ₂)Q_L(ẑ₃)·Q_R(ẑ₃)Q_R(ẑ₂)Q_R(ẑ₁) mit Q = exp((π/2)·) der Nullteiler, für alle k = 9–15, Länge 6 (kürzer nicht); W_k² = H_S = L_k R_k (H524). Vorab 7e783bf, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/nullteiler_drehung_zeit_h527/`. Vorab-Erwartung „L(ẑ)³ = −L(ẑ)“ war falsch (Frequenzen 0, 1, √2), Wortsuche bis 6 statt 8.

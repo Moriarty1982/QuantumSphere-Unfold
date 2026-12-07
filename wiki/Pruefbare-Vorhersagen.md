@@ -47,6 +47,8 @@ Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔,
 
 **Schicht v5-r38 (07.12.2026):** keine Änderung am Register (weder v5.9.0, v5.10.0 noch v5.11.0). H524 und H526 sind widerlegt, Punkt 55 ist eine Erkundung (Zeitumkehr des Nullteiler-Umlaufs, Drehungen durch die Zeit); keine neue Vorhersage, Seed-Liste gleich.
 
+**Schicht v5-r39 (07.12.2026):** keine Änderung am Register (weder v5.9.0, v5.10.0 noch v5.11.0). H527 trägt (Drehung durch die Zeit aus sechs Nullteiler-Vierteldrehungen, innere Mathematik), Punkte 57 und 58 sind Erkundungen (ω-Fenster und Frequenzformel im OP5-Lauf); keine neue Vorhersage, Seed-Liste gleich.
+
 **Schicht v5-r26 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H468 und H469 betreffen das Vorzeichen von sin δ_CP ohne S9 und die Ein-Feld-Zeile H176; Berichtigung: der Quadrant „≈ 282°“ der Registerzeile ist im Modell 257,71° (Register eingefroren, Zeile „full model“ nicht betroffen). Keine neue Vorhersage. Die Seed-Liste steht nach Streichung von S9 bei 6 Zahlen, 1 Bit, 8 Setzungen; OP4 bleibt offen.
 
 **Schicht v5-r23 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H452–H454 betreffen die Lesart C1, die Re-Klasse j und die Zuordnung Generation → Kopie; Z5 (a₀ = 30°) wird als Bit B4 geführt (diskrete Wahl t ∈ ℤ₃, kein Test), es entsteht keine neue Vorhersage. Die Seed-Liste steht bei 6 Zahlen, 1 Bit, 9 Setzungen; OP4 bleibt offen.
