@@ -1,0 +1,22 @@
+k753b_gegenprobe.wl, ausgefuehrt am 07.12.2026 im Wolfram-Kernel (Wolfram-MCP-Evaluator).
+Lauf 0: erste Fassung mit symbolischer Ersetzung auf dem ganzen Gitter lief in die Zeitgrenze (60 s), keine Ausgabe verwendet.
+Lauf 1 (Gitter mit Compile; alle Zeilen ausser "phi->phi+Pi"):
+M  J,J',J'' = {Cos[2 x]/4, -(Cos[f] Cos[x] Sin[x]), -Cos[x]^2 + 4 Cos[x] Sin[f] Sin[x] + Sin[x]^2}
+T1 J,J',J'' = {-Cos[2 x]/4, Cos[f] Cos[x] Sin[x], Cos[x]^2 - 4 Cos[x] Sin[f] Sin[x] - Sin[x]^2}
+T2 J,J',J'' = {-Cos[2 x]/4, Cos[f] Cos[x] Sin[x], Cos[x]^2 + 4 Cos[x] Sin[f] Sin[x] - Sin[x]^2}
+T1 - M unter chi->Pi/2-chi, phi->Pi-phi: {0, -16 Sin[f] Tan[2 x]/3}
+T1 - M unter chi->Pi/2-chi, phi->-phi:   {4 Cos[f] Tan[2 x]/3, 0}
+T2 - M unter chi->Pi/2-chi, phi->Pi-phi: {0, 0}
+T2 - M unter chi->Pi/2-chi, phi->-phi:   {4 Cos[f] Tan[2 x]/3, -16 Sin[f] Tan[2 x]/3}
+Gitter M : {0.0259528, 0.924679}
+Gitter T1: {0.0259528, 0.924679}
+Gitter T2: {0.0259528, 0.924679}
+K2c Delta/m bei eta = 0.1, 0.5, 1, 2: {83.0614, 2.94291, 0.536945, 0.0281245}
+Rueckgabewert: Null, keine Warnungen
+Lauf 2 (Zeile "phi->phi+Pi", mit den Ausdruecken aus Lauf 1):
+T1 - M unter chi->Pi/2-chi, phi->phi+Pi: {0, 0}
+Rueckgabewert: Null, keine Warnungen
+
+Symbolische Nullreste: {0, 0} fuer T2 (phi -> Pi - phi) und fuer T1 (phi -> phi + Pi): (H, dH/dt) der T-Lesarten sind exakt die der
+M-Lesart nach Spiegelung chi -> Pi/2 - chi und einer Phasenabbildung. Numerisch: Gitteranteile und Delta/m.
+Uebereinstimmung mit k753_out.txt: 0,0260 / 0,9247 in allen drei Lesarten; Delta 83,0614 / 2,9429 / 0,5369 / 0,0281.
