@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H519 (Restentropie im Tachyon-Sektor, zwei Horizonte) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
+
+- H519 (k750, widerlegt, nur Umbenennung): γ_T = Restentropie je Fläche der S2-Leiter (exakt), γ_L = σ(Zählpunkt)/σ(eingefroren); Zuordnung zu T folgt nicht (R ist der eingefrorene Frame, T = Besetzungsumkehr von M). Teil B (Schwarzloch- gegen de-Sitter-Horizont) widerlegt. Ordner `notes/research/hilbert_shift_felder_2026_11_24/restentropie_tachyon_h519/`. In keiner Runde.
+- Offen als Idee (ungeprüft): negative Register-Temperatur von T und Phantom-Anfang aus H516; nachträglich gesehen μ ≈ ¾ in Schwarzschild–de Sitter (kein Befund ohne Nullmodell).
+- Register unverändert, Seed-Liste gleich (6/1/8). Artikel: kein neuer Befund für Preprint/OOTF (Stand v5-r34 bleibt). Nächste freie Nummern H520, k751; nächste Runde v5-r35.
+
 ## 07.12.2026 · Literatur zum Casimir-Gewicht (PR #831) und H518 · Claude-Thread „Gründe gegen Casimir-Betrag als Gewicht suchen“
 
 - Literatur-Erkundung (gemergt, PR #831): S2 = DL/Meissner-Zählung der LQG; γ_L = Verhältnis zu ABCK, das dort als Unterzählung gilt.

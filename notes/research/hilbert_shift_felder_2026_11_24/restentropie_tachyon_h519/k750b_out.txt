@@ -1,0 +1,25 @@
+k750b_gegenprobe.wl, ausgefuehrt am 07.12.2026 im Wolfram-Kernel (Wolfram-MCP-Evaluator), zwei Laeufe.
+
+Lauf 1 (Fassung mit FindRoot[rat[mu][[1]] == ...]):
+x_M = 1.49246359146237903209897579498  gamma_L = 1.86469976460937256352785741676  beta = 0.54940564097452899866793250897
+Warnung: Power::infy (zweimal, 1/0), waehrend Limit; Ergebnis des Grenzwerts davon unberuehrt (exakter Ausdruck unten)
+K1 Limit sigma(x), x->Infinity = Log[4]/Sqrt[3]   ln2/a(1/2) = Log[4]/Sqrt[3]
+s = 1.96385499609293262825774222780  s - H_Stufen - ln2 = 0.*10^-28   sigma(x_M)/x_T = 1.8646997646093725635278574168
+K3b ln2/s = 0.35295232180530324780770772781  H/s = 0.64704767819469675219229227219  p_1/2 = 0.549160679356864430411077774374  Flaechenanteil = 0.36143016228900377063787307212
+K3a gamma_exc = 0.173252450088168541053364235290  gamma_M - gamma_T = 0.110148934824972631490772980453
+K2b Beteiligung Grenzwert (1+b^2)/(1-b^2) = 1.86469976460937256352785741676
+KB2 gamma(j_max): {{1/2, 0.127384023}, {1, 0.201784288}, {2, 0.231429821}, {3, 0.236270924}, {5, 0.237471667}, {10, 0.237532923}}
+K3c min |Z-1| (eps = 0.003) = {0.314247, 7.805}
+Warnung: Part::partw: Part 2 of rat[mu] does not exist.
+KB3 mu(A) = 1.8647  mu(T) = 0.750091      <- mu(A) FEHLERHAFT (rat[mu][[1]] wurde symbolisch ausgewertet); in Lauf 2 berichtigt
+General::messages: Messages were generated which may indicate errors.
+Rueckgabewert: Null
+
+Lauf 2 (berichtigte KB3-Zeilen mit ratA/ratT, so wie jetzt in der .wl-Datei):
+KB3 mu(A) = 0.964582  mu(T) = 0.750091
+Kontrolle mu = 0.5: {19.461103980334995981350663375, 2.8793852415718167681082185546}
+Rueckgabewert: Null, keine Warnungen
+
+Unterscheidung: symbolischer Befund ist nur der Grenzwert K1 (exakt Log[4]/Sqrt[3] = ln 2/a(1/2)); alles andere sind numerische Werte.
+Uebereinstimmung mit k750_out.txt: alle verglichenen Werte auf die ausgegebenen Stellen gleich
+(K3c: Python 0,314242 bei y = 7,80653, Wolfram 0,314247 bei y = 7,805; anderes Raster).

@@ -1,0 +1,104 @@
+== Grundzahlen
+x_M = 1.49246359146237903209897579498  gamma_M = 0.23753295796592066435837714696
+x_T = 0.800377422568629118096735634693  gamma_T = 0.127384023140948032867604166507
+gamma_L = 1.86469976460937256352785741676  beta_sym = 0.549405640974528998667932508967
+
+== K1 Identitaet: sigma(x) = s/<a> fuer x -> unendlich
+x =   1.4925  Z = 1.000000e+00  s = 1.9638549961  <a> = 1.3158478420  sigma = 1.492463591462  sigma/x_T = 1.864699764609
+x =   3.0000  Z = 1.852162e-01  s = 1.3170120018  <a> = 1.0010812477  sigma = 1.315589523676  sigma/x_T = 1.643711437353
+x =   6.0000  Z = 1.150749e-02  s = 0.8602018107  <a> = 0.8874931661  sigma = 0.969248940284  sigma/x_T = 1.210989856727
+x =  12.0000  Z = 6.142057e-05  s = 0.7037058942  <a> = 0.8667893013  sigma = 0.811853460976  sigma/x_T = 1.014338283519
+x =  24.0000  Z = 1.881003e-09  s = 0.6931745431  <a> = 0.8660264634  sigma = 0.800408038812  sigma/x_T = 1.000038252258
+x =  48.0000  Z = 1.769080e-18  s = 0.6931471807  <a> = 0.8660254038  sigma = 0.800377422685  sigma/x_T = 1.000000000145
+am Zaehlpunkt: sigma(x_M)/x_M - 1 = -9.86076131526264756764660706603e-32
+gamma_L = sigma(x_M)/sigma(inf) = 1.86469976460937256352785741676
+  s = 1.9638549960929326282577422278   H_Stufen + ln 2 = 1.9638549960929326282577422278   Differenz = 1.97215226305252951352932141321e-31
+
+== K2a Register-Temperatur (Gewichte der Achse b_S, H297)
+R: Gewichte 1 : 0, Delta/Theta = +unendlich (Theta = 0+)
+M: Gewichte 0.768140 : 0.231860, Delta/Theta = ln(p+/p-) = +1.197836
+P: Gewichte 0.500000 : 0.500000, Delta/Theta = ln(p+/p-) = +0.000000
+T: Gewichte 0.231860 : 0.768140, Delta/Theta = ln(p+/p-) = -1.197836
+  Theta = 0 (eingefroren) liegt bei R; T hat Delta/Theta = -(M), also negative Temperatur (Besetzungsumkehr).
+
+== K2b Buendel-Modell (op1_entropy_count) fuer M und T
+M j =  0.5: exp(H) = 1.718608  Beteiligung = 1.553283  groesstes Gewicht bei m = +j
+M j =  1.0: exp(H) = 2.112119  Beteiligung = 1.764880  groesstes Gewicht bei m = +j
+M j =  2.0: exp(H) = 2.362327  Beteiligung = 1.855378  groesstes Gewicht bei m = +j
+M j =  5.0: exp(H) = 2.404096  Beteiligung = 1.864693  groesstes Gewicht bei m = +j
+M j = 10.0: exp(H) = 2.404161  Beteiligung = 1.864700  groesstes Gewicht bei m = +j
+T j =  0.5: exp(H) = 1.718608  Beteiligung = 1.553283  groesstes Gewicht bei m = -j
+T j =  1.0: exp(H) = 2.112119  Beteiligung = 1.764880  groesstes Gewicht bei m = -j
+T j =  2.0: exp(H) = 2.362327  Beteiligung = 1.855378  groesstes Gewicht bei m = -j
+T j =  5.0: exp(H) = 2.404096  Beteiligung = 1.864693  groesstes Gewicht bei m = -j
+T j = 10.0: exp(H) = 2.404161  Beteiligung = 1.864700  groesstes Gewicht bei m = -j
+  Grenzwert Beteiligung (1+x)/(1-x), x = beta^2: 1.86469976460937256352785741676  = gamma_L
+
+== K2d Temperatur-Umkehr auf der Leiter mit Abschnitt j <= 3
+x = -0.001: Z_(j<=3) = 12.026210
+x = -1.000: Z_(j<=3) = 152.430873
+x = -5.000: Z_(j<=3) = 72314879.641805
+  Z_(j<=3)(0) = 12 > 1 und Z waechst fuer x < 0: keine Zaehlung mit Z = 1; fuer x -> -unendlich bleibt j = 3, nicht j = 1/2.
+  nur oberste Stufe j = 3 mit Gewicht 2: gamma = 0.0318460057852370082169010416267  gamma_M/gamma = 7.45879905843749025411142966703
+
+== K3a Leiter ohne Grundstufe
+gamma_exc = 0.17325245008816854105336423529  gamma_M - gamma_T = 0.110148934824972631490772980453  Verhaeltnis = 1.57289265087735803059676009443  Treffer: False
+gamma_exc/gamma_T = 1.36007990496946350881978614612  Treffer gegen gamma_T: False  gamma_M/gamma_exc = 1.37102221553022560929629602058
+
+== K3b Anteile am Zaehlpunkt gegen Zielliste
+  Ziel 1/gamma_L = 0.5362794
+  Ziel 1-1/gamma_L = 0.4637206
+  Ziel beta = 0.5494056
+  Ziel beta^2 = 0.3018466
+  Ziel 1/(1+beta^2) = 0.7681397
+  Ziel beta^2/(1+beta^2) = 0.2318603
+ln2/s = 0.3529523  naechstes Ziel beta^2 (rel. Abstand +1.69e-01)  Treffer: []
+H_Stufen/s = 0.6470477  naechstes Ziel 1/(1+beta^2) (rel. Abstand -1.58e-01)  Treffer: []
+p_1/2 = 0.5491607  naechstes Ziel beta (rel. Abstand -4.46e-04)  Treffer: ['beta']
+Flaechenanteil Grundstufe = 0.3614302  naechstes Ziel beta^2 (rel. Abstand +1.97e-01)  Treffer: []
+  <a> = 1.31584784200240646050248839919  s = 1.9638549960929326282577422278
+
+== K3c Tachyon-Abbildung der Flaeche a -> i a: Z(eps + i y)
+eps = 1e-02: kleinster |Z - 1| = 0.308040 bei y = 7.80653, Z = 1.28314+0.12134j; y/x_M = 5.23063, y/x_T = 9.75356
+eps = 3e-03: kleinster |Z - 1| = 0.314242 bei y = 7.80653, Z = 1.28884+0.12376j; y/x_M = 5.23063, y/x_T = 9.75356
+eps = 1e-03: kleinster |Z - 1| = 0.316019 bei y = 7.80653, Z = 1.29048+0.12446j; y/x_M = 5.23063, y/x_T = 9.75356
+  Ziele: gamma_L, 1/gamma_L, 1 = 1.8646997646093726 0.5362793619537382 1.0
+
+== KB2 Zaehlung mit Spin-Abschnitt j <= j_max
+j_max =  0.5: gamma = 0.127384023  gamma_M/gamma = 1.8646998  gamma/gamma_T = 1.0000000  Treffer (gamma_M/gamma im Fenster von gamma_L): True
+j_max =  1.0: gamma = 0.201784288  gamma_M/gamma = 1.1771628  gamma/gamma_T = 1.5840628  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  1.5: gamma = 0.223370790  gamma_M/gamma = 1.0634021  gamma/gamma_T = 1.7535228  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  2.0: gamma = 0.231429821  gamma_M/gamma = 1.0263714  gamma/gamma_T = 1.8167884  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  2.5: gamma = 0.234789063  gamma_M/gamma = 1.0116866  gamma/gamma_T = 1.8431594  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  3.0: gamma = 0.236270924  gamma_M/gamma = 1.0053415  gamma/gamma_T = 1.8547924  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  3.5: gamma = 0.236945140  gamma_M/gamma = 1.0024808  gamma/gamma_T = 1.8600852  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  4.0: gamma = 0.237257232  gamma_M/gamma = 1.0011621  gamma/gamma_T = 1.8625352  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  4.5: gamma = 0.237403108  gamma_M/gamma = 1.0005470  gamma/gamma_T = 1.8636804  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  5.0: gamma = 0.237471667  gamma_M/gamma = 1.0002581  gamma/gamma_T = 1.8642186  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  5.5: gamma = 0.237503989  gamma_M/gamma = 1.0001220  gamma/gamma_T = 1.8644724  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  6.0: gamma = 0.237519255  gamma_M/gamma = 1.0000577  gamma/gamma_T = 1.8645922  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  6.5: gamma = 0.237526473  gamma_M/gamma = 1.0000273  gamma/gamma_T = 1.8646489  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  7.0: gamma = 0.237529888  gamma_M/gamma = 1.0000129  gamma/gamma_T = 1.8646757  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  7.5: gamma = 0.237531504  gamma_M/gamma = 1.0000061  gamma/gamma_T = 1.8646884  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  8.0: gamma = 0.237532269  gamma_M/gamma = 1.0000029  gamma/gamma_T = 1.8646944  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  8.5: gamma = 0.237532632  gamma_M/gamma = 1.0000014  gamma/gamma_T = 1.8646972  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  9.0: gamma = 0.237532803  gamma_M/gamma = 1.0000007  gamma/gamma_T = 1.8646986  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max =  9.5: gamma = 0.237532885  gamma_M/gamma = 1.0000003  gamma/gamma_T = 1.8646992  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+j_max = 10.0: gamma = 0.237532923  gamma_M/gamma = 1.0000001  gamma/gamma_T = 1.8646995  Treffer (gamma_M/gamma im Fenster von gamma_L): False
+  Hinweis: gamma/gamma_T -> gamma_L fuer j_max -> unendlich ist die Konvergenz gegen DL selbst, kein Kriterium.
+
+== KB3 Schwarzschild-de Sitter (Lambda = 3, f = 1 - 2M/r - r^2)
+mu = 0.10: A_c/A_b = 646.567835  T_b/T_c = 13.449386
+mu = 0.50: A_c/A_b = 19.461104  T_b/T_c = 2.879385
+mu = 0.90: A_c/A_b = 2.928973  T_b/T_c = 1.436138
+mu = 0.99: A_c/A_b = 1.387976  T_b/T_c = 1.115598
+A_c/A_b = gamma_L bei mu = 0.96458203372985135017494425944   (dort T_b/T_c = 1.23175587719237797408677103887 )
+T_b/T_c = gamma_L bei mu = 0.750090651479549016200008066534   (dort A_c/A_b = 6.15532876003115906408090277094 )
+  rueckwaerts bestimmt; der Bestand nennt keine Masse am de-Sitter-Augenblick.
+
+== KB4 de-Sitter-Augenblick H = 2/3 gegen Zaehlgroessen
+H = 0.666667: naechstes 1/x_M = 0.670033 (rel. -5.02e-03)  Treffer: []
+1/H = 1.500000: naechstes x_M = 1.492464 (rel. +5.05e-03)  Treffer: []
+H^2 = 0.444444: naechstes 1/gamma_L = 0.536279 (rel. -1.71e-01)  Treffer: []
+pi/H^2 = 7.068583: naechstes 1/gamma_T = 7.850278 (rel. -9.96e-02)  Treffer: []
+Treffer gesamt: 0 von 48
