@@ -1,0 +1,24 @@
+(* H524, Gegenprobe: Umlauf mit Seitenwechsel am Start, K1 (W_k in G_c) und K2 (Y^2 = H_S) *)
+conj[x_]:=If[Length[x]==1,x,Join[{x[[1]]},-Rest[x]]];
+cd[x_,y_]:=Module[{h=Length[x]/2,a,b,c,d},If[Length[x]==1,x*y,a=x[[;;h]];b=x[[h+1;;]];c=y[[;;h]];d=y[[h+1;;]];Join[cd[a,c]-cd[conj[d],b],cd[d,a]+cd[b,conj[c]]]]];
+e[k_]:=UnitVector[16,k+1];
+tab=Table[cd[e[i],e[j]],{i,0,15},{j,0,15}];
+Lm[k_]:=Transpose[tab[[k+1]]]; Rm[k_]:=Transpose[tab[[All,k+1]]];
+diags=Flatten[Table[{i,j,s},{i,1,15},{j,i+1,15},{s,{1,-1}}],2];
+prod[{i_,j_,s_},{k_,l_,t_}]:=tab[[i+1,k+1]]+t tab[[i+1,l+1]]+s tab[[j+1,k+1]]+s t tab[[j+1,l+1]];
+zd=Select[diags,Function[x,AnyTrue[diags,prod[x,#]==ConstantArray[0,16]&]]];
+ass=DeleteDuplicates[zd[[All,1;;2]]];
+norm[c_]:=Module[{r=RotateLeft[c,First[FirstPosition[c,Min[c]]]-1]},If[r[[2]]>r[[4]],Join[{r[[1]]},Reverse[Rest[r]]],r]];
+cyc=norm/@(FindCycle[Graph[UndirectedEdge@@@ass],{4},All][[All,All,1]]);
+ks[c_]:=Table[BitXor[c[[i]],c[[Mod[i,4]+1]]],{i,4}];
+two=Select[cyc,Length[Union[ks[#]]]==2&];
+Print["Zwei-Index-Kreise: ",Length[two],", Untergruppen: ",Length[Union[Table[Union[{0,ks[c][[1]],ks[c][[2]],BitXor@@ks[c][[1;;2]]}],{c,two}]]]];
+holo[c_,sd_]:=Module[{H=IdentityMatrix[16]},Do[H=If[sd[[i]]=="L",Lm,Rm][BitXor[c[[i]],c[[Mod[i,4]+1]]]].H,{i,4}];H];
+W[k_]:=Module[{M=IdentityMatrix[16]},M[[All,1]]=0;M[[All,k+1]]=0;M[[k+1,1]]=1;M[[1,k+1]]=-1;M];
+clo[gens_]:=Module[{seen=<|IdentityMatrix[16]->True|>,fr={IdentityMatrix[16]},nf},While[fr!={},nf={};Do[With[{N1=g.M},If[!KeyExistsQ[seen,N1],seen[N1]=True;AppendTo[nf,N1]]],{M,fr},{g,gens}];fr=nf];Keys[seen]];
+res=Table[Module[{k=ks[c][[1]],kp=ks[c][[2]],HS,Y,G},HS=Lm[kp].Lm[k].Lm[kp].Rm[k];Y=Lm[kp].Rm[k];G=clo[{Lm[k],Lm[kp],Rm[k],Rm[kp]}];
+ {HS==DiagonalMatrix[ReplacePart[ConstantArray[1,16],{1->-1,k+1->-1}]],Length[G],MemberQ[G,W[k]],Y.Y==HS}],{c,two}];
+Print["Kontrolle H_S = diag(-1 auf e0, e_k): ",Count[res[[All,1]],True]," von 42"];
+Print["Ordnungen von G_c: ",Tally[res[[All,2]]]];
+Print["K1 (W_k in G_c): ",Count[res[[All,3]],True]," von 42"];
+Print["K2 (Y^2 = H_S): ",Count[res[[All,4]],True]," von 42"];
