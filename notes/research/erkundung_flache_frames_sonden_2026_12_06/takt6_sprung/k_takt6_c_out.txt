@@ -1,0 +1,26 @@
+Abbruch-Rate (m > 0 nach dem Takt) nach Takt-Nummer j und Phase φ = (t − ½) mod π; Einträge Treffer/Takte
+  j  | φ∈[0.00,0.79) | φ∈[0.79,1.18) | φ∈[1.18,1.57) | φ∈[1.57,1.96) | φ∈[1.96,2.36) | φ∈[2.36,3.14)
+  1  |           –    |           –    |           –    |         0/ 633 |         0/ 141 |           –   
+  2  |         0/ 774 |           –    |           –    |           –    |           –    |           –   
+  3  |           –    |        52/ 646 |       110/ 128 |           –    |           –    |           –   
+  4  |           –    |        21/ 329 |       105/ 279 |         2/   2 |           –    |           –   
+  5  |           –    |        36/  41 |        75/ 295 |        53/ 115 |        12/  29 |           –   
+  6  |           –    |           –    |        36/  50 |       153/ 176 |        53/  76 |         0/   1
+  7  |         0/   1 |           –    |           –    |        17/  30 |         8/  14 |         1/  15
+  8  |        13/  31 |           –    |           –    |           –    |           –    |         3/   3
+
+Phase und Abstand je Takt-Nummer (Median)
+  Takt 1: t 2.410, φ 1.910 (φ/π 0.608), Abstand zum vorigen 1.910, Rate 0.00
+  Takt 2: t 3.995, φ 0.353 (φ/π 0.112), Abstand zum vorigen 1.589, Rate 0.00
+  Takt 3: t 4.701, φ 1.060 (φ/π 0.337), Abstand zum vorigen 0.666, Rate 0.21
+  Takt 4: t 4.800, φ 1.158 (φ/π 0.369), Abstand zum vorigen 0.144, Rate 0.21
+  Takt 5: t 4.976, φ 1.335 (φ/π 0.425), Abstand zum vorigen 0.206, Rate 0.37
+  Takt 6: t 5.380, φ 1.738 (φ/π 0.553), Abstand zum vorigen 0.328, Rate 0.80
+  Takt 7: t 5.682, φ 1.924 (φ/π 0.613), Abstand zum vorigen 0.272, Rate 0.43
+  Takt 8: t 7.248, φ 0.455 (φ/π 0.145), Abstand zum vorigen 0.872, Rate 0.47
+
+Innerhalb j = 3..6: Rate für φ < π/2 gegen φ ≥ π/2
+  j = 3: φ < π/2 0.21 (774), φ ≥ π/2 nan (0), Anteil φ ≥ π/2 0.00
+  j = 4: φ < π/2 0.21 (608), φ ≥ π/2 1.00 (2), Anteil φ ≥ π/2 0.00
+  j = 5: φ < π/2 0.33 (336), φ ≥ π/2 0.45 (144), Anteil φ ≥ π/2 0.30
+  j = 6: φ < π/2 0.72 (50), φ ≥ π/2 0.81 (253), Anteil φ ≥ π/2 0.83

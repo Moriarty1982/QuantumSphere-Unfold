@@ -62,6 +62,12 @@ Der deutsche Preprint (0.11.0, Entwurf danach) und „One Object, Three Frames�
 ### Erkundung Punkt 70 (07.12.2026): Warum der Kern-Anteil kippt
 Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+### Erkundung Punkt 78 (07.12.2026): Warum der Anteil im Kegel nach Takt 6 springt
+Nach Punkt 77 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt6_sprung/`).
+- **Echt:** In sechs Saaten (774 Läufe) liegt der Zustand nach Takt 6 in 80 % im Kegel m > 0, nach Takt 3–5 in 21–37 %.
+- **Ursache:** Die Wahlregel aus H534 erzeugt wenige feste Takt-Muster. Takt 1 und 2 sind fast immer dasselbe W_k und vertiefen die Schwingung. Takt 3–6 kommen dicht hintereinander in einer Senke von J und bauen m auf. Die zwei häufigsten Muster, die bis Takt 6 laufen, enden mit Takt 6 im Kegel.
+- Die Phase des Takts allein erklärt es nicht. Warum genau diese Muster entstehen, ist nicht hergeleitet (numerisch, Einzelzustand in Wolfram geprüft). Seed-Liste gleich, OP5 offen.
+
 ### Erkundung Punkt 77 (07.12.2026): C/t³ im Kreuzterm
 Nach Punkt 75 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`).
 - **Aufbau:** Der Takt-Lauf aus H529 wird in erster Ordnung in C/t³ gerechnet. Die Integrale sind geschlossen in Ci/Si (Wolfram).

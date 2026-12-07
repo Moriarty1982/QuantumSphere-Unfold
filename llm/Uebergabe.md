@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Punkt 78 (Sprung nach Takt 6) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 78** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt6_sprung/`): Der Sprung des Anteils im Kegel m > 0 auf ≈ 80 % nach Takt 6 ist echt (sechs Saaten, 774 Läufe). Er ist das Ende der zwei häufigsten Takt-Muster der Wahlregel aus H534 (KKOKOU, KKKOOK). Takt 3–6 kommen als Schwall in einer Senke von J und bauen m auf; die Phase allein erklärt es nicht. Numerisch, Einzelzustand in Wolfram geprüft.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkt 78 in keiner Runde (nächste Runde v5-r45). Punkte 79/80 und H535/H536 gehören dem Tunnel-Thread (PR #878).
+
 ## 07.12.2026 · Punkt 77 (C/t³ im Kreuzterm) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Punkt 77** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`): Die erste Ordnung in C/t³ ist geschlossen (Ci/Si, Wolfram). Ab dem ersten Takt ändert C die t₀ nur um 0,003, mit erster Ordnung bleibt 1e-4. Die Stufe 6,78 folgt aus der führenden Ordnung (99,9 %). C wirkt vor dem ersten Takt: Das reine Modell trifft 92 %, mit erster Ordnung 98 %.

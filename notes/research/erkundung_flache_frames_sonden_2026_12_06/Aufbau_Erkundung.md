@@ -809,6 +809,18 @@ Marc 23:23 UTC (Karte „C/t³ im Kreuzterm“). Ordner `kreuzterm_c/`.
 
 Einordnung: Die Stufe ist ein Effekt der führenden Ordnung (Gleichrichter aus Punkt 70). C/t³ wählt nur den Zustand, mit dem der Lauf in den ersten Takt geht. Seed-Liste gleich, OP5 offen.
 
+## 78. Warum der Anteil im Kegel nach Takt 6 auf ≈ 80 % springt (Saat 534: 82 %) (Erkundung, ohne Vorab-Notiz, nach Punkt 77)
+
+Marc (Karte „Warum 82 % nach Takt 6“). Ordner `takt6_sprung/`. Frage aus Punkt 75.
+- **Echt, kein Stichproben-Effekt:** In sechs Saaten (774 Läufe, Regel aus H534) liegt der Zustand nach Takt 6 in 74–84 % im Kegel m > 0, zusammen 0,80. Takt 3–5: 21 / 21 / 37 %.
+- **Schwall in einer Senke von J:** Takt 1 und 2 liegen bei t ≈ 2,41 und 4,00. Takt 3–6 folgen dicht bei t ≈ 4,70 / 4,80 / 4,98 / 5,38 (Abstände 0,14–0,33).
+- **m wird aufgebaut:** Takt 1 und 2 senken m immer (r wird tiefer). Takt 3 hebt m in 100 %, Takt 4 in 76 %, Takt 5 in 42 %, Takt 6 in 97 %.
+- **Feste Muster:** K = dasselbe k wie Takt 1, O = obere Hälfte, U = andere untere. Häufig sind KKU (164), KKOKOU (128), KKOUO (110), KKUO (90), KKKOOK (71). Die Läufe bis Takt 6 gehören meist zu KKOKOU und KKKOOK, die mit Takt 6 enden.
+- **Phase allein reicht nicht:** Bei gleicher Phase (t − ½) mod π ∈ [1,18; 1,57) ist die Rate für Takt 3 86 %, für Takt 4 38 %, für Takt 5 25 %.
+- **Gegenprobe:** Wolfram prüft an einem Zustand vor Takt 6 die Wahl des k, J(t) = a + b cos 2t + c sin 2t und m (gleich bis 10⁻¹⁵).
+
+Einordnung: Der Sprung ist das Ende der zwei häufigsten Takt-Muster der Wahlregel, nicht eine Eigenschaft der Zahl 6. Warum die Regel genau diese Muster erzeugt, ist nicht hergeleitet (numerisch). Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
 ## 79. Eine gezielte Drehung trifft den Kegel m > 0 meist in einem Takt (Test H535)
 
 Marc (Karte „Kegel m > 0 gezielt treffen“ nach Punkt 76). Test H535, Ordner `kegel_gezielt_h535/` (Vorab 42ed3a91, k767, Gegenprobe Wolfram). Ergebnis **trägt teilweise**.
