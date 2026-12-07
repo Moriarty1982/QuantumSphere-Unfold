@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H534 (Wahl bei J = 0) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H534** (k766, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_bei_null_h534/`, Punkt 74): trägt. Mit Saat 534 bleiben 126/126 Läufe bis 32 positiv, wenn an jeder Nullstelle die beste (oder irgendeine helfende) Drehung e₀ → e_k gewählt wird. Mit einer Hälfte sind es 27 %.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H530 bis H534 und die Punkte 69 bis 74 stehen in keiner Runde (nächste Runde v5-r44). Nächste freie Nummern ab H535, k767.
+
 ## 07.12.2026 · H533 (lokale Regel ohne Vorausschau) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **H533** (k765, Vorab f1950b38, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/regel_lokal_h533/`, Punkt 73): widerlegt. Saat 533: R1 „schwerste untere Sonde in den Kern“ 0 % bis 8 (π/2 und π/4); Wahlregel 56/98 %, Zufall 2 %; größter Sprung 37/0 %, größte Steigung 17/0 %.
