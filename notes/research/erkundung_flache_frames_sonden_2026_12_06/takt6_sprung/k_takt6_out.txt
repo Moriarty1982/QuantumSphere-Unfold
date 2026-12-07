@@ -1,0 +1,100 @@
+Anteil m > 0 direkt nach Takt j (unter Läufen mit ≥ j Takten) = Abbruch-Rate des Takts j
+  Saat 534 (126 Treffer):  0/126  0/126 28/126 25/ 97 23/ 72 40/ 49  3/  9  1/  6  3/  5  0/  2
+  Saat 535 (146 Treffer):  0/146  0/146 36/146 23/110 31/ 86 46/ 55  4/  9  2/  5  3/  3    –   
+  Saat 536 (105 Treffer):  0/105  0/105 24/105 16/ 81 30/ 65 26/ 35  2/  8  2/  6  4/  4    –   
+  Saat 537 (127 Treffer):  0/127  0/127 29/127 20/ 98 29/ 77 38/ 47  2/  9  3/  7  3/  4  1/  1
+  Saat 538 (148 Treffer):  0/148  0/148 23/148 21/124 33/103 55/ 70 10/ 15  4/  5  1/  1    –   
+  Saat 539 (122 Treffer):  0/122  0/122 22/122 23/100 30/ 77 37/ 47  5/ 10  4/  5  1/  1    –   
+  alle Saaten:            0.00 0.00 0.21 0.21 0.37 0.80 0.43 0.47 0.83 0.33
+  (Läufe je Takt):         774  774  774  610  480  303   60   34   18    3
+
+Abbruch-Rate nach Taktzeit t (alle Saaten, alle Takte)
+  t in [ 2.0, 3.0):    0/ 774 = 0.00 | Takt-Nr. Median 1
+  t in [ 3.0, 4.0):    0/ 400 = 0.00 | Takt-Nr. Median 2
+  t in [ 4.0, 4.5):    0/ 374 = 0.00 | Takt-Nr. Median 2
+  t in [ 4.5, 5.0):  364/1551 = 0.23 | Takt-Nr. Median 4
+  t in [ 5.0, 5.5):  225/ 450 = 0.50 | Takt-Nr. Median 5
+  t in [ 5.5, 6.0):  109/ 173 = 0.63 | Takt-Nr. Median 6
+  t in [ 6.0, 6.5):    4/  15 = 0.27 | Takt-Nr. Median 7
+  t in [ 6.5, 7.0):    0/  10 = 0.00 | Takt-Nr. Median 8
+  t in [ 7.0, 8.0):   15/  23 = 0.65 | Takt-Nr. Median 8
+  t in [ 8.0,10.0):   43/  47 = 0.91 | Takt-Nr. Median 4
+  t in [10.0,32.0):    8/  18 = 0.44 | Takt-Nr. Median 8
+
+Taktzeit-Phase φ = (t − ½) mod π (Nullstellen von J unter S allein haben Abstand ≈ π/2)
+  φ in [0.00,0.39), t > 3:    0/ 511 = 0.00
+  φ in [0.39,0.79), t > 3:   18/ 303 = 0.06
+  φ in [0.79,1.18), t > 3:  109/1019 = 0.11
+  φ in [1.18,1.57), t > 3:  337/ 764 = 0.44
+  φ in [1.57,1.96), t > 3:  227/ 326 = 0.70
+  φ in [1.96,2.36), t > 3:   73/ 119 = 0.61
+  φ in [2.36,2.75), t > 3:    4/  18 = 0.22
+  φ in [2.75,3.14), t > 3:    0/   1 = 0.00
+
+Saat 534, Läufe mit ≥ 6 Takten: Klasse (A, B, S_B des 1. k), k-Folge, Taktzeiten, m nach Takt 6
+  k-Folgen der ersten 6 Takte (m>0 nach Takt 6?, Folge): Anzahl
+    True  (11, 11, 7, 11, 3, 12): 4
+    True  (10, 10, 10, 1, 2, 10): 3
+    True  (13, 13, 6, 13, 5, 11): 3
+    True  (10, 10, 7, 10, 2, 13): 2
+    False (9, 9, 6, 9, 1, 15): 1
+    True  (10, 10, 1, 12, 7, 2): 1
+    True  (14, 14, 7, 14, 6, 9): 1
+    True  (15, 15, 1, 15, 7, 14): 1
+    False (15, 15, 15, 1, 2, 14): 1
+    True  (9, 9, 9, 3, 1, 9): 1
+    True  (9, 9, 3, 9, 1, 10): 1
+    True  (12, 12, 3, 14, 1, 4): 1
+    False (12, 12, 3, 14, 1, 4): 1
+    True  (11, 11, 11, 2, 3, 11): 1
+    True  (11, 11, 2, 11, 3, 9): 1
+  Takt 6: t Median 5.419, Spanne 5.101–11.661
+  m vor Takt 6 Median -0.0436; nach 0.0096
+
+Saat 534: Zahl der Takte nach Startklasse (A, B)
+  A=e2, B=e1: n = 1, Takte [9]
+  A=e2, B=e10: n = 1, Takte [6]
+  A=e2, B=e11: n = 4, Takte [3, 4, 4, 5]
+  A=e2, B=e12: n = 3, Takte [4, 5, 5]
+  A=e2, B=e13: n = 2, Takte [4, 6]
+  A=e2, B=e14: n = 2, Takte [4, 5]
+  A=e2, B=e15: n = 2, Takte [6, 7]
+  A=e3, B=e1: n = 3, Takte [4, 6, 6]
+  A=e3, B=e10: n = 5, Takte [5, 5, 6, 6, 6]
+  A=e3, B=e11: n = 2, Takte [6, 14]
+  A=e3, B=e12: n = 2, Takte [6, 6]
+  A=e3, B=e13: n = 4, Takte [3, 3, 5, 5]
+  A=e3, B=e14: n = 4, Takte [3, 4, 4, 5]
+  A=e3, B=e15: n = 2, Takte [3, 4]
+  A=e4, B=e1: n = 1, Takte [3]
+  A=e4, B=e10: n = 3, Takte [6, 6, 6]
+  A=e4, B=e11: n = 4, Takte [3, 4, 5, 5]
+  A=e4, B=e12: n = 2, Takte [4, 5]
+  A=e4, B=e13: n = 1, Takte [3]
+  A=e4, B=e14: n = 1, Takte [5]
+  A=e4, B=e15: n = 2, Takte [4, 6]
+  A=e5, B=e1: n = 3, Takte [3, 3, 4]
+  A=e5, B=e10: n = 6, Takte [3, 3, 3, 3, 3, 5]
+  A=e5, B=e11: n = 3, Takte [5, 6, 6]
+  A=e5, B=e12: n = 6, Takte [4, 6, 6, 6, 6, 6]
+  A=e5, B=e13: n = 1, Takte [6]
+  A=e5, B=e15: n = 1, Takte [5]
+  A=e6, B=e1: n = 4, Takte [3, 3, 4, 6]
+  A=e6, B=e10: n = 2, Takte [6, 6]
+  A=e6, B=e11: n = 3, Takte [5, 6, 11]
+  A=e6, B=e12: n = 2, Takte [3, 4]
+  A=e6, B=e13: n = 1, Takte [6]
+  A=e6, B=e14: n = 2, Takte [7, 8]
+  A=e6, B=e15: n = 4, Takte [3, 3, 3, 4]
+  A=e7, B=e1: n = 3, Takte [4, 5, 6]
+  A=e7, B=e10: n = 4, Takte [3, 3, 3, 5]
+  A=e7, B=e11: n = 4, Takte [5, 5, 6, 6]
+  A=e7, B=e13: n = 3, Takte [3, 4, 5]
+  A=e7, B=e14: n = 2, Takte [6, 7]
+  A=e7, B=e15: n = 1, Takte [6]
+  A=e9, B=e1: n = 3, Takte [6, 6, 9]
+  A=e9, B=e10: n = 4, Takte [3, 3, 3, 4]
+  A=e9, B=e12: n = 1, Takte [6]
+  A=e9, B=e13: n = 4, Takte [4, 4, 5, 9]
+  A=e9, B=e14: n = 4, Takte [6, 6, 6, 6]
+  A=e9, B=e15: n = 4, Takte [3, 4, 4, 4]
