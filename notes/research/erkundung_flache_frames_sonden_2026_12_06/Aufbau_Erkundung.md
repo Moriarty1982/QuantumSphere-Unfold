@@ -616,3 +616,20 @@ Marc 16:10 (Karte „W_k als Takt im OP5-Lauf (H-Test)“): Test H529, Ordner `t
 - Nachträglich: ein einzelner Takt vor der ersten Nullstelle hält J in 11–14 % der Treffer bis 8; die regelmäßige Folge drückt das auf 0 %. Δ ist gesetzt (OP5-Zeit ohne Skala).
 
 Einordnung: Das Wort aus Nullteilern wirkt als Takt in die richtige Richtung (länger positiver Zeitpfeil), anders als die stetige Drehung (H526) und L(e₈). Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 65. Warum k = 13 länger läuft (Erkundung, ohne Vorab-Notiz, nach H529)
+
+Marc 17:15 (Karte „Warum k = 13 länger (Erkundung)“). Skript `takt_wk_op5_h529/k761d_k13_regel.py` → `k761d_out.txt`, Gegenprobe Wolfram `k761e_gegenprobe.wl` → `k761e_out.txt`.
+- Die t₀ mit Takt W_k fallen in zwei Stufen: ≈ 2–4,5 und ≈ 6,5–7,2, dazwischen nichts (die Stufe ≈ 3,7 aus Punkt 58 wird übersprungen). Der Median springt, sobald mehr als
+  die Hälfte oben liegt. k = 13 hat 55 % oben, die anderen k 38–45 %. Der Median 6,76 bei k = 13 ist also ein Schwellen-Effekt, keine eigene Dynamik von e₁₃.
+- Für alle k gilt dieselbe Regel, mit S_B = S[e_k, e_B] und S_A = S[e_k, e_A] (Einträge der Zeitmatrix aus linken Kanten zwischen dem Takt-Ziel e_k und den Start-Sonden):
+  - S_B = −1 und A ≠ e_(k−8): 315 von 317 Läufen oben (t₀ Median 6,81).
+  - S_B = +1, S_A = −1: 64 von 155 oben. S_B = +1, S_A = +1: 0 von 154.
+  - B = e_k (der Takt trifft die Sonde selbst) oder A = e_(k−8) (Cayley–Dickson-Partner von e_k, dort S = −1): 0 von 228.
+- k = 13 liegt vorn, weil in den 122 Treffern nur 14-mal B = e₁₃ und nur 9-mal A = e₅ vorkommt (bei den anderen 15–21 bzw. 16–22). So erfüllen 55 Treffer die Regel
+  (andere k 39–47). Das ist eine Eigenschaft der Stichprobe (Saat 514), nicht von e₁₃.
+- Wolfram: Ziehung 716 (A = e₂, B = e₁₀, S[e₁₃, e₁₀] = −1), Takt W₁₃: t₀ = 6,8119028 wie Python, ohne Takt 2,3759.
+
+Einordnung (Erkundung, numerisch, Regel nachträglich gefunden): Ob der Takt W_k einen Lauf in die obere Stufe hebt, entscheidet das Vorzeichen von S zwischen e_k und der
+Sonde B, die den Kern-Anteil abgibt. Nicht geklärt: warum der CD-Partner A = e_(k−8) die Wirkung trotz S = −1 sperrt, und ob die Regel aus der Algebra (linke Kanten) folgt.
+Seed-Liste gleich (6/1/8), OP5 offen.
