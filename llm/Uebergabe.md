@@ -4,7 +4,12 @@
 
 - H519 (k750, widerlegt, nur Umbenennung): γ_T = Restentropie je Fläche der S2-Leiter (exakt), γ_L = σ(Zählpunkt)/σ(eingefroren); Zuordnung zu T folgt nicht (R ist der eingefrorene Frame, T = Besetzungsumkehr von M). Teil B (Schwarzloch- gegen de-Sitter-Horizont) widerlegt. Ordner `notes/research/hilbert_shift_felder_2026_11_24/restentropie_tachyon_h519/`. In keiner Runde.
 - Offen als Idee (ungeprüft): negative Register-Temperatur von T und Phantom-Anfang aus H516; nachträglich gesehen μ ≈ ¾ in Schwarzschild–de Sitter (kein Befund ohne Nullmodell).
-- Register unverändert, Seed-Liste gleich (6/1/8). Artikel: kein neuer Befund für Preprint/OOTF (Stand v5-r34 bleibt). Nächste freie Nummern H520, k751; nächste Runde v5-r35.
+- Register unverändert, Seed-Liste gleich (6/1/8). Artikel: kein neuer Befund für Preprint/OOTF (Stand v5-r34 bleibt). Nächste freie Nummern H521, k752 (H520, k751 hat der parallele Thread vergeben); nächste Runde v5-r35.
+## 07.12.2026 · H520 · Claude-Thread „Immirzi-Verhältnis als Lorentz-Faktor allgemein zeigen“
+
+- H520 (k751, widerlegt; Vorab 1cc2bdec; Teil a/b nicht blind, Teil c blind): „Verhältnis zweier Barbero–Immirzi-Werte = Lorentz-Faktor“ ist für jede Zählregel nicht zeigbar. Satz: Matrix der Verhältnisse hat Signatur (1, n − 1), auf der Frame-Linie nur ein Paar. Doppler/Ruhesystem außerhalb des Fensters, Boost der Punktierung kein cosh. Ordner `notes/research/hilbert_shift_felder_2026_11_24/immirzi_lorentz_allgemein_h520/`. In keiner Runde.
+- Register unverändert, Seed-Liste gleich (6/1/8). H519/k750 gehören dem parallelen Thread (Restentropie, Zweig `claude/project-thread-p00gmk`). Nächste freie Nummern H521, k752; nächste Runde v5-r35.
+- Artikel: kein neuer Befund für Preprint/OOTF nötig (Negativbefund zu OP1, Stand der Artikel bleibt v5-r34).
 
 ## 07.12.2026 · Literatur zum Casimir-Gewicht (PR #831) und H518 · Claude-Thread „Gründe gegen Casimir-Betrag als Gewicht suchen“
 

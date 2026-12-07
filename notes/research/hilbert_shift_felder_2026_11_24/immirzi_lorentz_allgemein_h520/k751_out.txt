@@ -1,0 +1,101 @@
+== Kontrolle
+gamma_ABCK = 0.127384023141  ln2/(pi sqrt3) = 0.127384023141
+gamma_DL   = 0.237532957966  gamma_L = 1.86469976461  cosh(2 eta_sym) = 1.864699580
+
+== Teil a: Signatur von M_ij = exp|x_i - x_j| = max(g_i/g_j, g_j/g_i)
+Reihenfolge: ABCK 0.127384, E1 0.153174, S1 0.161586, E2 0.220636, S2=DL 0.237533, E3 0.257700, S3 0.274067
+n=2: Signatur (+1, -1), det = -4.459155e-01, Formel = -4.459155e-01, kleinster |EW| = 2.025e-01
+n=3: Signatur (+1, -2), det = +5.031789e-02, Formel = +5.031789e-02, kleinster |EW| = 4.948e-02
+n=4: Signatur (+1, -3), det = -4.349604e-02, Formel = -4.349604e-02, kleinster |EW| = 4.720e-02
+n=5: Signatur (+1, -4), det = +6.917396e-03, Formel = +6.917396e-03, kleinster |EW| = 4.706e-02
+n=6: Signatur (+1, -5), det = -1.224435e-03, Formel = -1.224435e-03, kleinster |EW| = 4.684e-02
+n=7: Signatur (+1, -6), det = +1.604751e-04, Formel = +1.604751e-04, kleinster |EW| = 4.255e-02
+drei Frames auf einer Linie: cosh(a+b) - cosh a cosh b = sinh a sinh b; Beispiel a=b=eta_sym: 0.432350 (> 0)
+drei Frames, mittlerer sieht die anderen unter Winkel w: g13 = g12 g23 (1 - v12 v23 cos w); = g12 g23 nur bei w = 90 Grad
+
+== Teil b: paarvertraegliche Gesetze auf einer Linie, Paar DL/ABCK, Fenster |beta - 0,5494056| <= 3,5e-4
+b1 Doppler kappa=1, Abstand eta (R-M)            beta = 0.5532828  Abstand +3.88e-03  ausserhalb
+b1 Doppler kappa=1, Abstand 2 eta (M-Mbar)       beta = 0.3018466  Abstand -2.48e-01  ausserhalb
+b1 Doppler kappa=2, Abstand eta                  beta = 0.3018466  Abstand -2.48e-01  ausserhalb
+b1 Doppler kappa=2, Abstand 2 eta                beta = 0.1545271  Abstand -3.95e-01  ausserhalb
+b2 Ruhesystem, T bei eta + i pi/2 (coth eta)     beta = 0.5362794  Abstand -1.31e-02  ausserhalb
+(V2 aus H518) cosh eta                           beta = 0.8440405  Abstand +2.95e-01  ausserhalb
+(V1, Setzung) cosh 2 eta                         beta = 0.5494056  Abstand +4.10e-08  IM FENSTER
+
+== Teil c: Boost der Punktierung |k, +k> in der Hauptreihe (k, rho)
+
+-- rho = gamma(k+1)
+ k    eta     gamma_k(eta)  q1=g(0)/g(eta)   q2=<a>/a_k   cosh eta   cosh 2eta   e^eta    sumP-1    Abschn.
+0.5  0.0000  0.127384023   1.0000000      1.0000000   1.000000  1.000000  1.000000  +0.0e+00  0.0e+00
+0.5  0.2000  0.125257914   1.0169739      1.0251876   1.020067  1.081072  1.221403  +0.0e+00  1.9e-16
+0.5  0.4000  0.119152151   1.0690871      1.1015408   1.081072  1.337435  1.491825  -4.4e-16  3.1e-16
+0.5  0.6175  0.108889999   1.1698414      1.2455657   1.196808  1.864700  1.854341  +1.6e-15  6.1e-16
+0.5  1.0000  0.085938774   1.4822648      1.6713832   1.543081  3.762196  2.718282  -2.2e-16  6.9e-17
+0.5  1.2351  0.071492730   1.7817759      2.0619767   1.864700  5.954209  3.438582  +2.7e-15  1.1e-16
+0.5  1.5000  0.056748435   2.2447143      2.6484653   2.352410  10.067662  4.481689  -1.7e-15  1.2e-16
+1.0  0.0000  0.078006465   1.0000000      1.0000000   1.000000  1.000000  1.000000  +0.0e+00  0.0e+00
+1.0  0.2000  0.076935063   1.0139260      1.0177433   1.020067  1.081072  1.221403  +6.7e-16  1.1e-16
+1.0  0.4000  0.073837233   1.0564652      1.0717823   1.081072  1.337435  1.491825  +1.1e-15  1.8e-16
+1.0  0.6175  0.068550272   1.1379454      1.1746648   1.196808  1.864700  1.854341  -1.9e-15  4.0e-16
+1.0  1.0000  0.056249867   1.3867849      1.4847214   1.543081  3.762196  2.718282  +2.2e-16  2.9e-16
+1.0  1.2351  0.048060359   1.6230937      1.7748668   1.864700  5.954209  3.438582  -3.4e-15  8.3e-17
+1.0  1.5000  0.039239040   1.9879810      2.2174244   2.352410  10.067662  4.481689  -5.6e-16  9.0e-17
+1.5  0.0000  0.056967867   1.0000000      1.0000000   1.000000  1.000000  1.000000  +0.0e+00  0.0e+00
+1.5  0.2000  0.056299371   1.0118739      1.0141802   1.020067  1.081072  1.221403  -2.2e-16  6.9e-17
+1.5  0.4000  0.054351342   1.0481409      1.0575270   1.081072  1.337435  1.491825  -2.2e-16  3.5e-17
+1.5  0.6175  0.050973032   1.1176080      1.1406528   1.196808  1.864700  1.854341  +0.0e+00  2.1e-17
+1.5  1.0000  0.042833057   1.3299977      1.3948776   1.543081  3.762196  2.718282  -2.1e-15  2.1e-16
+1.5  1.2351  0.037178730   1.5322704      1.6363619   1.864700  5.954209  3.438582  +8.9e-16  3.9e-16
+1.5  1.5000  0.030862105   1.8458840      2.0089742   2.352410  10.067662  4.481689  -5.0e-15  1.4e-17
+
+-- rho = gamma k
+ k    eta     gamma_k(eta)  q1=g(0)/g(eta)   q2=<a>/a_k   cosh eta   cosh 2eta   e^eta    sumP-1    Abschn.
+0.5  0.0000  0.127384023   1.0000000      1.0000000   1.000000  1.000000  1.000000  +0.0e+00  0.0e+00
+0.5  0.2000  0.125286768   1.0167396      1.0248315   1.020067  1.081072  1.221403  -1.1e-16  1.7e-16
+0.5  0.4000  0.119249807   1.0682116      1.1001212   1.081072  1.337435  1.491825  -2.2e-16  1.5e-16
+0.5  0.6175  0.109061279   1.1680041      1.2422000   1.196808  1.864700  1.854341  -1.4e-15  5.4e-16
+0.5  1.0000  0.086133747   1.4789096      1.6626282   1.543081  3.762196  2.718282  -3.8e-15  5.6e-17
+0.5  1.2351  0.071644881   1.7779920      2.0486237   1.864700  5.954209  3.438582  -2.9e-15  8.6e-16
+0.5  1.5000  0.056843632   2.2409551      2.6286075   2.352410  10.067662  4.481689  -8.9e-16  7.1e-16
+1.0  0.0000  0.078006465   1.0000000      1.0000000   1.000000  1.000000  1.000000  +0.0e+00  0.0e+00
+1.0  0.2000  0.076939729   1.0138646      1.0176632   1.020067  1.081072  1.221403  +2.2e-16  1.4e-17
+1.0  0.4000  0.073853313   1.0562351      1.0714620   1.081072  1.337435  1.491825  +4.4e-16  2.2e-16
+1.0  0.6175  0.068579501   1.1374604      1.1739023   1.196808  1.864700  1.854341  -1.0e-15  1.4e-17
+1.0  1.0000  0.056286857   1.3858735      1.4827175   1.543081  3.762196  2.718282  +4.4e-16  1.4e-17
+1.0  1.2351  0.048091787   1.6220330      1.7717883   1.864700  5.954209  3.438582  -1.4e-15  2.1e-17
+1.0  1.5000  0.039260759   1.9868812      2.2128093   2.352410  10.067662  4.481689  +1.3e-15  4.5e-16
+1.5  0.0000  0.056967867   1.0000000      1.0000000   1.000000  1.000000  1.000000  +0.0e+00  0.0e+00
+1.5  0.2000  0.056300705   1.0118500      1.0141510   1.020067  1.081072  1.221403  +2.2e-16  9.7e-17
+1.5  0.4000  0.054356021   1.0480507      1.0574099   1.081072  1.337435  1.491825  +2.2e-16  1.2e-16
+1.5  0.6175  0.050981805   1.1174157      1.1403730   1.196808  1.864700  1.854341  -2.2e-15  6.9e-18
+1.5  1.0000  0.042845060   1.3296251      1.3941351   1.543081  3.762196  2.718282  -1.0e-15  5.6e-17
+1.5  1.2351  0.037189513   1.5318261      1.6352142   1.864700  5.954209  3.438582  -4.3e-15  6.8e-16
+1.5  1.5000  0.030870033   1.8454100      2.0072420   2.352410  10.067662  4.481689  +4.4e-16  4.3e-16
+
+-- K3: groesste relative Abweichung ueber das eta-Gitter (Schranke 1e-3)
+rho = gamma k      q1  gegen cosh 2eta k=0.5: 0.7774  nicht erfuellt
+rho = gamma k      q1  gegen cosh 2eta k=1.0: 0.8026  nicht erfuellt
+rho = gamma k      q1  gegen cosh 2eta k=1.5: 0.8167  nicht erfuellt
+rho = gamma k      q1  gegen cosh eta  k=0.5: 0.0474  nicht erfuellt
+rho = gamma k      q1  gegen cosh eta  k=1.0: 0.1554  nicht erfuellt
+rho = gamma k      q1  gegen cosh eta  k=1.5: 0.2155  nicht erfuellt
+rho = gamma k      q2  gegen cosh 2eta k=0.5: 0.7389  nicht erfuellt
+rho = gamma k      q2  gegen cosh 2eta k=1.0: 0.7802  nicht erfuellt
+rho = gamma k      q2  gegen cosh 2eta k=1.5: 0.8006  nicht erfuellt
+rho = gamma k      q2  gegen cosh eta  k=0.5: 0.1174  nicht erfuellt
+rho = gamma k      q2  gegen cosh eta  k=1.0: 0.0593  nicht erfuellt
+rho = gamma k      q2  gegen cosh eta  k=1.5: 0.1467  nicht erfuellt
+rho = gamma(k+1)   q1  gegen cosh 2eta k=0.5: 0.7770  nicht erfuellt
+rho = gamma(k+1)   q1  gegen cosh 2eta k=1.0: 0.8025  nicht erfuellt
+rho = gamma(k+1)   q1  gegen cosh 2eta k=1.5: 0.8167  nicht erfuellt
+rho = gamma(k+1)   q1  gegen cosh eta  k=0.5: 0.0458  nicht erfuellt
+rho = gamma(k+1)   q1  gegen cosh eta  k=1.0: 0.1549  nicht erfuellt
+rho = gamma(k+1)   q1  gegen cosh eta  k=1.5: 0.2153  nicht erfuellt
+rho = gamma(k+1)   q2  gegen cosh 2eta k=0.5: 0.7369  nicht erfuellt
+rho = gamma(k+1)   q2  gegen cosh 2eta k=1.0: 0.7797  nicht erfuellt
+rho = gamma(k+1)   q2  gegen cosh 2eta k=1.5: 0.8005  nicht erfuellt
+rho = gamma(k+1)   q2  gegen cosh eta  k=0.5: 0.1259  nicht erfuellt
+rho = gamma(k+1)   q2  gegen cosh eta  k=1.0: 0.0574  nicht erfuellt
+rho = gamma(k+1)   q2  gegen cosh eta  k=1.5: 0.1460  nicht erfuellt
+Kehrwerte 1/q1, 1/q2: kleinste groesste Abweichung = 0.7696
+K3: NICHT ERFUELLT
