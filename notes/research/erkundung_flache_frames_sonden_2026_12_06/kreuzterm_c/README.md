@@ -1,4 +1,4 @@
-# C/t³ im Kreuzterm (Erkundung, Punkt 76, 07.12.2026)
+# C/t³ im Kreuzterm (Erkundung, Punkt 77, 07.12.2026)
 
 Marc, Karte „C/t³ im Kreuzterm“ nach Punkt 75. Frage aus Punkt 70: Folgt die obere Stufe der t₀ (≈ 6,78) auch mit C/t³, oder nur in führender Ordnung?
 

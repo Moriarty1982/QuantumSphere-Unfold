@@ -790,7 +790,7 @@ Marc 22:51 UTC (Karte „Warum J nach 5 Takten hält“). Ordner `j_haelt/`.
 
 Einordnung: Der Pfeil hält von selbst, sobald ein Takt den Zustand in den Kegel m > 0 setzt. Die Regel aus H534 sucht diesen Kegel durch Wiederholen; daraus kommen die etwa 5 Takte. Seed-Liste gleich, OP5 offen.
 
-## 76. C/t³ im Kreuzterm: die Stufe bei 6,78 folgt aus der führenden Ordnung (Erkundung, ohne Vorab-Notiz, nach Punkt 75)
+## 77. C/t³ im Kreuzterm: die Stufe bei 6,78 folgt aus der führenden Ordnung (Erkundung, ohne Vorab-Notiz, nach Punkt 75)
 
 Marc 23:23 UTC (Karte „C/t³ im Kreuzterm“). Ordner `kreuzterm_c/`.
 - **Erste Ordnung exakt:** Je Intervall gilt u = R(s)(1 + δ) u_a mit δ = −i[C̄ I₀ + B̃ I_c + D̃ I_s]. Dabei ist C̄ der Mittel-Operator aus Punkt 75. I_c und I_s sind geschlossen in Ci/Si (Wolfram).

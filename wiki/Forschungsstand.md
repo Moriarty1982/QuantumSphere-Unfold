@@ -53,7 +53,7 @@ Der deutsche Preprint (0.11.0, Entwurf danach) und „One Object, Three Frames�
 ### Erkundung Punkt 70 (07.12.2026): Warum der Kern-Anteil kippt
 Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
-### Erkundung Punkt 76 (07.12.2026): C/t³ im Kreuzterm
+### Erkundung Punkt 77 (07.12.2026): C/t³ im Kreuzterm
 Nach Punkt 75 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`).
 - **Aufbau:** Der Takt-Lauf aus H529 wird in erster Ordnung in C/t³ gerechnet. Die Integrale sind geschlossen in Ci/Si (Wolfram).
 - **Ab dem ersten Takt** verschiebt C/t³ die Nullstellen von J nur um Tausendstel. Die obere Stufe bei ≈ 6,78 folgt schon aus der führenden Ordnung, als Gleichrichter wie in Punkt 70 (Zuordnung 99,9 %).

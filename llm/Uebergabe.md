@@ -1,9 +1,9 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 07.12.2026 · Punkt 76 (C/t³ im Kreuzterm) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+## 07.12.2026 · Punkt 77 (C/t³ im Kreuzterm) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
-- **Punkt 76** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`): Die erste Ordnung in C/t³ ist geschlossen (Ci/Si, Wolfram). Ab dem ersten Takt ändert C die t₀ nur um 0,003, mit erster Ordnung bleibt 1e-4. Die Stufe 6,78 folgt aus der führenden Ordnung (99,9 %). C wirkt vor dem ersten Takt: Das reine Modell trifft 92 %, mit erster Ordnung 98 %.
-- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H535, k767). Punkt 76 steht in keiner Runde (nächste Runde v5-r45).
+- **Punkt 77** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`): Die erste Ordnung in C/t³ ist geschlossen (Ci/Si, Wolfram). Ab dem ersten Takt ändert C die t₀ nur um 0,003, mit erster Ordnung bleibt 1e-4. Die Stufe 6,78 folgt aus der führenden Ordnung (99,9 %). C wirkt vor dem ersten Takt: Das reine Modell trifft 92 %, mit erster Ordnung 98 %.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H535, k767). Punkt 77 steht in keiner Runde (nächste Runde v5-r45).
 
 ## 07.12.2026 · Runde v5-r44 (H530–H534, Punkte 69–75) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
