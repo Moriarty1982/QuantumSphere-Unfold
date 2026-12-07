@@ -166,3 +166,98 @@ def konjugations_suche(K: int, konjugatoren: dict, woerter: dict, guckloch=None,
         bericht(f"  Konjugations-Suche W{K}: {len(kandidaten)} Kombinationen, kürzeste exakt bestätigt "
                 f"{ergebnis[0][0] if ergebnis else None}, {time.time() - t0:.0f} s")
     return ergebnis
+
+
+def drehungs_konjugation(K: int, drehwoerter, max_a: int = 3, max_b: int = 2, specs=None, saat: int = 3,
+                         bericht=None, max_kandidaten: int = 200_000):
+    """W_K^{±1} = h · u · h⁻¹ mit u = zyklische Drehung eines Drehwortes und |h| ≤ max_a + max_b.
+
+    drehwoerter: Liste (w, x, y): w ist die Viertel-Drehung e_x -> e_y (übrige Richtungen fest), z. B. (Wort für W_k, 0, k).
+    Für u = w[j:] + w[:j] = r⁻¹ w r (r = w[:j]) ist u die Viertel-Drehung in der Ebene r⁻¹(e_x ∧ e_y). Gesucht wird
+    h = A·B mit B r⁻¹(e_x ∧ e_y) = σ Aᵀ(e₀ ∧ e_K) (Mitte-Treffen über Ebenen-Schlüssel wie in ``suche.ebenen_suche``),
+    vollständig für |A| ≤ max_a, |B| ≤ max_b. Treffer: h u h⁻¹ = W_K^σ, gekürzt und exakt bestätigt.
+    Rückgabe: Liste (Länge, Wort, σ) aufsteigend.
+    """
+    from .algebra import DIM as _D, inverses_wort as _inv
+    from .modp import standard_paar
+    from .suche import NG, Tabelle, antisymmetrisch, vektoren_links, vektoren_transponiert, ziffern
+
+    t0 = time.time()
+    specs = specs or standard_paar()
+    rng = np.random.default_rng(saat)
+    Om = [antisymmetrisch(s, rng) for s in specs]
+    I = np.eye(_D)
+    p2 = specs[1].p
+
+    def biv(s, O, X, Y):
+        return np.fmod(np.einsum("ri,ri->r", np.fmod(X @ O, s.p), Y), s.p)
+
+    # Tabelle: Aᵀ(e0 ∧ eK) für alle A der Längen 0..max_a (Index: (Länge, Nummer))
+    teile, laengen = [], []
+    for la in range(max_a + 1):
+        ks = []
+        for s, O in zip(specs, Om):
+            if la == 0:
+                ks.append(biv(s, O, I[0][None], I[K][None]))
+                continue
+            out = []
+            for g in range(NG):
+                AX = vektoren_transponiert(s, s.G[g].T @ I[0], la - 1)
+                AY = vektoren_transponiert(s, s.G[g].T @ I[K], la - 1)
+                out.append(biv(s, O, AX, AY))
+            ks.append(np.concatenate(out))
+        teile.append(ks[0].astype(np.int64) * p2 + ks[1].astype(np.int64))
+        laengen.append(la)
+    versatz = np.cumsum([0] + [len(t) for t in teile])
+    tab = Tabelle.aus(np.concatenate(teile))
+    if bericht:
+        bericht(f"  Drehungs-Konjugation: Tabelle {len(tab.schluessel)} Ebenen ({time.time() - t0:.0f} s)")
+
+    def a_wort(idx):
+        la = int(np.searchsorted(versatz, idx, "right") - 1)
+        return ziffern(int(idx - versatz[la]), laengen[la])
+
+    # Ebenen sammeln: gleiche Ebene -> eine Anfrage, alle zugehörigen Drehwörter u
+    ebenen = {}
+    for w, x, y in drehwoerter:
+        for j in range(len(w)):
+            r = tuple(w[:j])
+            u = tuple(w[j:]) + r
+            vs = []
+            for s in specs:
+                Rm = s.wort(r)
+                vs.append((np.fmod(Rm.T @ I[x], s.p), np.fmod(Rm.T @ I[y], s.p)))
+            ekey = tuple(int(k) for k in (biv(s, O, v1[None], v2[None])[0] for s, O, (v1, v2) in zip(specs, Om, vs)))
+            if ekey not in ebenen:
+                ebenen[ekey] = (vs, [])
+            ebenen[ekey][1].append(u)
+    if bericht:
+        bericht(f"  Drehungs-Konjugation: {len(ebenen)} verschiedene Ebenen aus {len(drehwoerter)} Drehwörtern")
+    gefunden = {}
+    for vs, us in ebenen.values():
+        for lb in range(max_b + 1):
+            ks = []
+            for s, O, (v1, v2) in zip(specs, Om, vs):
+                ks.append(biv(s, O, vektoren_links(s, v1, lb), vektoren_links(s, v2, lb)))
+            for sig in (1, -1):
+                q = [np.fmod(sig * k + s.p, s.p) for k, s in zip(ks, specs)]
+                qq = q[0].astype(np.int64) * p2 + q[1].astype(np.int64)
+                for ib, pos in tab.treffer(qq):
+                    for ia in pos:
+                        h = a_wort(int(ia)) + ziffern(ib, lb)
+                        for u in us:
+                            if len(gefunden) >= max_kandidaten:
+                                break
+                            wort = normalform(h + u + _inv(h))
+                            gefunden.setdefault((sig, wort), (h, u))
+    liste = sorted(gefunden, key=lambda sw: (len(sw[1]), sw[1]))
+    ergebnis = []
+    for sig, wort in liste:
+        if ergebnis and len(wort) > ergebnis[0][0] + 2:
+            break
+        if gleich_ziel(wort, W(K, inverse=(sig < 0))):
+            ergebnis.append((len(wort), wort, sig))
+    if bericht:
+        bericht(f"  Drehungs-Konjugation W{K}: {len(ebenen)} Ebenen, {len(gefunden)} Kandidaten, kürzeste exakt "
+                f"{ergebnis[0][0] if ergebnis else None} ({time.time() - t0:.0f} s)")
+    return ergebnis

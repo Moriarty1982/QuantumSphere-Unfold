@@ -204,7 +204,8 @@ def antisymmetrisch(spec: Spezialisierung, rng) -> np.ndarray:
 
 
 def ebenen_suche(x: int, y: int, X: int, Y: int, n: int, specs=None, saat: int = 2, bericht=None,
-                 vorzeichen: tuple = (1, -1)):
+                 vorzeichen: tuple = (1, -1), exakt: bool = True, max_treffer: int | None = None,
+                 normalisieren: bool = True):
     """Alle Wörter h der Länge n ≤ 6 mit h(e_x ∧ e_y) = σ e_X ∧ e_Y, σ ∈ vorzeichen. Treffer exakt bestätigt (σ, Wort).
 
     Zerlegung h = A·B mit |B| = min(3, n), |A| = n − |B|: B(e_x ∧ e_y) = σ Aᵀ(e_X ∧ e_Y). Schlüssel (B e_x)ᵀ Ω (B e_y) gegen
@@ -249,36 +250,53 @@ def ebenen_suche(x: int, y: int, X: int, Y: int, n: int, specs=None, saat: int =
     tab = Tabelle.aus(tk[0].astype(np.int64) * p2 + tk[1].astype(np.int64))
     qk = [keys_transp(s, O, a) for s, O in zip(specs, Om)]
     treffer = []
+    kand = 0
+    if bericht:
+        bericht(f"  Ebenen-Suche: Tabelle und Anfragen fertig, {time.time() - t0:.0f} s")
+    gesehen = set()
     for sig in vorzeichen:
         q = [np.fmod(sig * k + s.p, s.p) for k, s in zip(qk, specs)]
         qq = q[0].astype(np.int64) * p2 + q[1].astype(np.int64)
-        for i, pos in tab.treffer(qq):
-            for bi in pos:
-                wort = ziffern(i, a) + ziffern(int(bi), b)
-                if _ebene_exakt(wort, x, y, X, Y, sig):
-                    treffer.append((sig, wort))
+        # Treffer blockweise auswerten (es können sehr viele sein)
+        for start in range(0, len(qq), 1 << 20):
+            for i, pos in tab.treffer(qq[start:start + (1 << 20)]):
+                for bi in pos:
+                    kand += 1
+                    if max_treffer and len(treffer) >= max_treffer:
+                        continue
+                    wort = ziffern(start + i, a) + ziffern(int(bi), b)
+                    if normalisieren:
+                        from .woerter import normalform
+                        nf = normalform(wort)
+                        if (sig, nf) in gesehen:
+                            continue
+                        gesehen.add((sig, nf))
+                    if not exakt or _ebene_exakt(wort, x, y, X, Y, sig):
+                        treffer.append((sig, wort))
     if bericht:
-        bericht(f"  Ebenen-Suche e{x}∧e{y} -> e{X}∧e{Y}, Länge {n}: {len(treffer)} Treffer, {time.time() - t0:.0f} s")
+        bericht(f"  Ebenen-Suche e{x}∧e{y} -> e{X}∧e{Y}, Länge {n}: {len(treffer)} Treffer "
+                f"({'exakt' if exakt else 'modulo p'}), Kandidaten {kand}, {time.time() - t0:.0f} s")
     return treffer
 
 
 def _ebene_exakt(wort, x, y, X, Y, sig) -> bool:
-    """Exakt: h e_x ∧ h e_y = sig · e_X ∧ e_Y. Grad der Plücker-Koordinaten ≤ 2n, Prüfung an 4n + 1 Punkten."""
-    from .exakt import wort_am_punkt
+    """Exakt: h(e_x ∧ e_y) = sig · e_X ∧ e_Y ⇔ h D_xy h⁻¹ = sig · D_XY (D = Viertel-Drehung e_x -> e_y in der Ebene).
+    h D hᵀ hat Grad ≤ 2n in θ; Prüfung an 4n + 1 Kreispunkten in Z[√2]."""
+    from .exakt import _z2_mul, wort_am_punkt
     n = len(wort)
+
+    def D(p, q):
+        m = np.zeros((DIM, DIM), dtype=np.int64)
+        m[q, p], m[p, q] = 1, -1
+        return m
+
+    Dq = np.array(D(x, y), dtype=object)
+    Ds = np.array(sig * D(X, Y), dtype=object)
+    null = np.zeros((DIM, DIM), dtype=object)
     for t in range(4 * n + 1):
-        a, b = wort_am_punkt(wort, t)      # (a + b√2) = K^n h
-        # Spalten x, y; Plücker p_ij = h_ix h_jy − h_jx h_iy (skaliert mit K^{2n})
+        a, b = wort_am_punkt(wort, t)                       # K^n h
+        links = _z2_mul(_z2_mul((a, b), (Dq, null)), (a.T, b.T))   # K^{2n} h D hᵀ
         K2 = (16 * (1 + t * t)) ** (2 * n)
-        for i in range(DIM):
-            for j in range(i + 1, DIM):
-                pa = a[i, x] * a[j, y] + 2 * b[i, x] * b[j, y] - a[j, x] * a[i, y] - 2 * b[j, x] * b[i, y]
-                pb = a[i, x] * b[j, y] + b[i, x] * a[j, y] - a[j, x] * b[i, y] - b[j, x] * a[i, y]
-                soll = 0
-                if (i, j) == (X, Y):
-                    soll = sig
-                elif (i, j) == (Y, X) or (j, i) == (X, Y):
-                    soll = -sig
-                if pb != 0 or pa != soll * K2:
-                    return False
+        if any(v != 0 for v in links[1].flat) or not np.array_equal(links[0], K2 * Ds):
+            return False
     return True
