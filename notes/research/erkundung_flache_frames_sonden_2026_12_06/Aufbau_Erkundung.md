@@ -467,3 +467,24 @@ Marc 02:38 (Karte „Stetige Drehung im OP5-Lauf“): Test H526, Ordner `zeitdre
 Zusatzterm ω X_k (Drehung e₀ → e_k, exp(π X_k) = Zeitumkehr des Umlaufs aus H524) im Lauf mit e₈ als Kern-Sonde (wie H514): bei ω = 1 fällt der Median von t₀ von
 2,40 auf 1,72 (alle k = 9–15 gleich), kein Lauf bleibt bis 8 positiv; die Treffer verdoppeln sich etwa. Nachträglich: bei ω = ½ bleiben 3–6 % bis 8 positiv.
 Die Drehung durch die Zeit wirkt als zusätzliche Kopplung des Kerns und beschleunigt das Abfließen; sie hebt die Umkehr von J nicht auf. Seed-Liste gleich (6/1/8).
+
+## 57. ω-Fenster der stetigen Drehung (Erkundung, ohne Vorab-Notiz, nach H526)
+
+Marc 03:07 (Karte „ω-Fenster abtasten“): Gibt es eine Stärke ω, bei der die stetige Drehung ω X_k aus H526 den OP5-Sonden-Lauf (Klasse B, e₈ als Kern-Sonde,
+Saat 514, 19 600 Ziehungen) über t = 8 trägt? Ordner `omega_fenster/`: `k_omega_fenster.py` (ω = −1 … +1 in Schritten 0,05, k = 9–15, 287 Läufe,
+Ausgabe `k_omega_fenster_out.txt`), `k_omega_verteilung.py` (Histogramm der t₀, Fenster bis t = 20), `k_omega_ueberlapp.py` (Überlapp mit S, Frequenzen).
+Kontrollen: ω = 0 gibt H514 (122 Treffer, Median 2,40), ω = ½ und 1 geben die Zahlen aus H526.
+
+**Befund (numerisch, Erkundung).**
+- **Die Drehrichtung zählt.** S enthält die Kopplung e₀ → e_k selbst schon mit +1/√15; X_k hat dasselbe Vorzeichen. ω > 0 verstärkt sie und verkürzt den Lauf
+  (Median 2,40 → 1,72 bei ω = 1, wie H526). ω < 0 schwächt sie und verlängert: Median 2,3–3,1 bei ω = −0,2 … −0,3, 3,6 bei ω = −0,5, 3,9–4,4 bei ω = −1,
+  bei ω = −0,65 … −0,7 für k = 12, 14 sogar 7,0–7,2. Alle k verhalten sich gleich (nur k = 12, 14 springen früher auf die nächste Nullstelle).
+- **Kein Lauf bleibt bis t = 20 positiv**, bei keinem ω. Höchster Anteil J > 0 bis 8: 10–20 % bei ω ≈ −0,1 und 10–15 % bei ω ≈ −0,5; bei ω ≤ −0,65 und ω ≥ 0,95 null.
+- **Nullstellen springen um π.** Die t₀ häufen sich bei ≈ 2, ≈ 3,9 bis 4,5 und ≈ 7,0 (Abstand ≈ π). Negatives ω schiebt den ersten Nulldurchgang von J um ein oder
+  zwei Minima der schnellen Schwingung weiter (wie Punkt 50), es hebt ihn nicht auf.
+- **Frequenzen.** A(ω) = S/√15 + ω X_k behält 12 Frequenzen 1; das übrige Paar liegt bei ±ω/2 + √(1 + ω/√15 + ω²/4) (an 7 Werten ω auf 4 Stellen,
+  numerisch angepasst, nicht symbolisch geprüft). Für ω ≠ 0 ist A keine Vierteldrehung mehr; die Asymmetrie in ω kommt aus dem linearen Glied ω/√15.
+- Sprünge der Trefferzahl bei ω ≈ +0,12 (≈ 105 → ≈ 240) und ω ≈ −0,62 (≈ 180 → ≈ 240) markieren, wo das Startkriterium (H > 0, beschleunigt bei t = ½) kippt.
+
+Einordnung: Die Drehung durch die Zeit hebt die Umkehr von J in keiner Stärke und keiner Richtung auf. Die Gegenrichtung (Kopplung e₀–e_k abschwächen) verschiebt
+die Nullstelle nur auf spätere Minima der schnellen Schwingung. Das passt zu H514/Punkt 45 (die Kopplung e₀–e₈ bzw. e₀–e_k steuert die Dauer). Seed-Liste gleich (6/1/8).
