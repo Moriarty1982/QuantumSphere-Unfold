@@ -1482,3 +1482,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **07.12.2026, Companion-Runde v5-r36 (Punkte 49–53 der Erkundung „Frames im flachen Vier-Sektoren-Bild“, H517):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme, Pruefbare-Vorhersagen und Forschungsstand ergänzt (inklusive Artikelstand); Register und Seed-Liste unverändert.
 
 **07.12.2026, Companion-Runde v5-r37 (k754, H523, H525, Strang μ ≈ ¾ aus H519 Teil B):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme, Pruefbare-Vorhersagen und Forschungsstand ergänzt (inklusive Artikelstand); Register und Seed-Liste unverändert.
+
+**07.12.2026, Companion-Runde v5-r38 (H524, Punkt 55, H526):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme, Pruefbare-Vorhersagen und Forschungsstand ergänzt (inklusive Artikelstand); Register und Seed-Liste unverändert.
