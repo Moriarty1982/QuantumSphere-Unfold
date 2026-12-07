@@ -74,3 +74,46 @@ Entropie (Leiter ohne Grundstufe oder Anteil der Anregungen).
 ## Seed-Liste
 Senken könnte der Test die gesetzte T-Regel hinter Z1 (β_sym hängt an S2 und an „T zählt nur j = ½“; die T-Regel hat keinen eigenen
 Eintrag, sie steckt in Z1). Bei „trägt“ folgte β_sym aus S2 allein, Z1 fiele weg. Stand vorher: 6 Zahlen, 1 Bit, 8 Setzungen.
+
+## Ergänzung vor der Rechnung (07.12.2026, 01:16 UTC): Abgrenzung zu H480 und Teil B (zwei Horizonte)
+
+### Abgrenzung zum Vorwissen (Hinweis des Koordinators)
+- H480 (PR #759): „eine Zählung liest die Außenseite, die andere die Innenseite des Horizonts“. Herleitung widerlegt (Inversion gibt
+  Casimir ↔ glatt nur bei s = ±1), Darstellung trägt (Seitentausch κ, „Gewicht 2“ = Mode + Bild auf der anderen Seite). Teil E: Die
+  Tachyon-Querung ist η ↦ η + iπ/2 = Tachyon-Abbildung = Viertelphase aus H472, T liest dabei **dieselbe Fläche**; dagegen stehen H412, H76,
+  H436, H442. H481: „fest unter Seitentausch und Frame-Tausch“ wählt 2j + 1 Moden (β = 0,6045). H482: an der lichtartigen Wand ruhen genau
+  zwei Enden je Spin. H47/r64: zwei Zählungen am selben Horizont (Definition von γ_L).
+- **Was an H519 neu ist:** H480–H482 und H518 haben nach einer zweiten **Menge von Zuständen** (Seite, Frame, Basis) oder einem zweiten
+  **Spektrum** gesucht. H519 lässt Zustände und Spektrum gleich (eine Leiter, S2) und fragt nach einem zweiten **thermischen Zustand**
+  derselben Leiter: eingefroren (x → ∞) gegen den Zählpunkt (Z = 1). Neu sind die Register-Temperatur je Frame (K2 a), die Zerlegung
+  s = ln 2 + H(p_j) und die Zahlen in K3. Nicht neu ist die Lesart „T am Boden“ (P2/G1, r09/r10); K2 (c) übernimmt deren Befund.
+  Fällt K2, ist H519 ausdrücklich eine Umbenennung der T-Regel und wird so geführt.
+
+### Teil B (Auftrag Marc 07.12.2026, 01:14 UTC, „ja“): Stehen die zwei Zählungen für zwei verschiedene Horizonte?
+Frage: Kann das Verhältnis γ_L für zwei verschiedene Horizonte stehen, etwa Schwarzloch-Horizont (DL) gegen kosmischen
+(de-Sitter-)Horizont (ABCK)? Bezug im Bestand: der de-Sitter-Augenblick des OP5-Originals (t = ½, H = 2/3, Ḣ = 0; Punkt 48 der Erkundung,
+Runde v5-r34), der nur aus der Wahl der Anfangsdaten folgt.
+
+**Vorwissen geprüft (Teil B):** Im Repo keine Zählung an einem kosmologischen Horizont (`lambda_drehrate_2026_11_24/`, r59 und
+`op3_string_relaxation_backward` nennen den de-Sitter-Horizont nur als Skala). r10: Die Zählgleichung ist eine Unruh-Statistik, der Abstand
+fällt heraus. Literatur (aus dem Gedächtnis, in der Ergebnis-Notiz zu belegen): Der Rahmen der isolierten Horizonte von Ashtekar, Baez,
+Corichi, Krasnov gilt auch für kosmologische Horizonte, mit **demselben** γ; mit Λ > 0 hat die Chern–Simons-Theorie endliches Niveau k und
+die Spins sind auf j ≤ k/2 beschränkt.
+
+**Kriterien Teil B:**
+- **KB1 (Struktur):** Der Bestand oder der Rahmen der isolierten Horizonte gibt für einen kosmologischen Horizont eine andere Zählregel als
+  für einen Schwarzloch-Horizont, und zwar „nur j = ½“.
+- **KB2 (Abschnitt, blind):** Zählung mit Spin-Abschnitt 1 = Σ_{j ≤ j_max} 2e^{−2πγ a(j)} für j_max = ½, 1, …, 10. j_max = ½ ist ABCK
+  selbst (Identität, nicht blind). Treffer: γ_M/γ(j_max) im Fenster von γ_L (relativ 8,5·10⁻⁴) für ein j_max > ½, insbesondere für den
+  Abschnitt des Turms j_max = 3 (H361). Dazu: Welches Niveau k bräuchte ein Horizont, damit nur j = ½ bleibt (k = 1), und welche Fläche
+  hat er?
+- **KB3 (Schwarzschild–de Sitter):** Für die Familie mit zwei Horizonten (Parameter μ = M/M_Nariai ∈ (0, 1)) werden die Werte μ bestimmt,
+  bei denen A_c/A_b = γ_L bzw. T_b/T_c = γ_L gilt. Das zählt nur, wenn der Bestand μ festlegt; sonst heißt der Wert „rückwärts bestimmt“.
+- **KB4 (de-Sitter-Augenblick, Zahlen):** Größen {H, 1/H, H², π/H² (Entropie A/4 in den Einheiten des Laufs)} mit H = 2/3 gegen
+  {γ_L, x_M, x_T, γ_M, γ_T, β_sym} und deren Kehrwerte; 4 × 12 = 48 Vergleiche, Fenster relativ 8,5·10⁻⁴, Zufallserwartung rund 0,03.
+  Vorab im Kopf gesehen: 1/H = 1,5 liegt 0,5 % neben x_M = 1,4925 (außerhalb des Fensters). Die Einheiten des OP5-Laufs und die der
+  Zählgleichung sind nicht aufeinander abgebildet; ein Treffer wäre deshalb nur ein Hinweis.
+- **Urteil Teil B:** trägt, wenn KB1 erfüllt ist; trägt teilweise, wenn KB2 für j_max = 3 trifft oder KB3 mit einem vom Bestand
+  festgelegten μ; widerlegt sonst. Erwartung: widerlegt (derselbe Rahmen, dasselbe γ; Abschnitt j_max = 3 ändert γ nur um rund 0,5 %).
+
+**Seed-Liste (Teil B):** wie Teil A; betroffen wäre die T-Regel hinter Z1.
