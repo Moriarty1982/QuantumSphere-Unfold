@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H528 Auftauen der S2-Leiter seit dem Urknall · Claude-Thread „Auftauen der Spin-Leiter seit dem Urknall prüfen“
+
+- **H528 (k760, trägt teilweise):** γ_L als Zuwachs an Information je Fläche seit dem Urknall. Antrieb ist das Wachsen des Horizonts (Chern–Simons-Abschnitt bzw. endliche Fläche), nicht die Abkühlung (friert ein). Auftauen nach rund 1 t_P (D1) bzw. spätestens 10⁻³⁶ s (D2) fertig, verträglich mit H323, keine Spur. Nenner von Z1 = „Anfangszustand beim kleinsten Horizont“ (Umbenennung). Ordner `notes/research/hilbert_shift_felder_2026_11_24/auftauen_leiter_h528/`.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP1 offen. H528 steht in keiner Runde (nächste Runde v5-r39). H527 bleibt für den Erkundungs-Thread frei; nächste freie Nummern danach H529, k761 (gegen main und offene Zweige prüfen).
+- Artikel-Stand: Preprint und OOTF weiter auf v5-r38; H528 kommt mit der nächsten Runde in die Artikel.
+
 ## 07.12.2026 · Runde v5-r38 (H524, Punkt 55, H526) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Runde v5-r38** eingebaut (Karte des Autors 07.12.2026): Schicht `sec:v5-r38-side-switch-time-rotation` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r38.1 H524 widerlegt, v5-r38.2 Punkt 55 Erkundung, v5-r38.3 H526 widerlegt), Ordner `notes/research/v5_r38_seitenwechsel_zeitdrehung/`, Eintrag `layer-v5-r38-side-switch-time-rotation` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r39), Wiki.
