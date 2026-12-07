@@ -3,7 +3,7 @@
 # Danach führende Ordnung ohne C/t³: Takt = Spiegelung einer Komponente, Kreuzterm geschlossen.
 import os, numpy as np
 from collections import defaultdict
-_me=os.path.abspath(__file__); HERE=os.path.dirname(_me)
+_me=os.path.abspath(__file__); HERE=os.path.dirname(_me); KIPP_DIR=HERE
 src=open(os.path.join(HERE,'..','takt_regel','k_takt_regel.py')).read().split("# (3) Klassen-Tabelle")[0]
 __file__=os.path.join(HERE,'..','takt_regel','k_takt_regel.py')
 exec(src.replace("HERE=os.path.dirname(_me)","HERE=os.path.join(os.path.dirname(_me),'..','takt_regel')"))
@@ -63,4 +63,4 @@ for k,b in ((9,10),(9,11)):
     p(f"    k = {k}, B = e{b} (S_B = {int(Si[k,b]):+d}): {out}")
 p("  ⇒ Bei S_B = −1 bleibt das Vorzeichen in den Intervallen nach Takt 1, 2, 3 fest und wechselt erst im vierten (ab t = ½ + 4·π/2 = 6,78):")
 p("    das ist genau die obere Stufe der t₀ (6,78–6,95). Bei S_B = +1 wechselt es schon im ersten Intervall.")
-open(os.path.join(HERE,'k_kern_kipp_out.txt'),'w').write("\n".join(lines)+"\n")
+open(os.path.join(KIPP_DIR,'k_kern_kipp_out.txt'),'w').write("\n".join(lines)+"\n")
