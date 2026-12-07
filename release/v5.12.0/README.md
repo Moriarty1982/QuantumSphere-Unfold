@@ -20,6 +20,7 @@ Research layers v5-r29 to v5-r43 (in `sources/research/parts/v5-research-layers.
 - v5-r32 (H503-H511): frames, dictionary, field equation and product kernel for "currents only".
 - v5-r33 to v5-r41 (exploration "frames in the flat four-sector picture", points 39-66; H512-H517, H524-H527, H529): kernel probe as third OP5 mode, clock of the flow, idea I3, coupling window, zero-divisor circles and words, rotation through time, the word W_k as a clock; second count behind gamma_L (H518-H522, all refuted); Schwarzschild-de Sitter and mu = 3/4 (k754, H523, H525).
 - v5-r42 (H528, holds in part): thawing of the S2 ladder with a growing horizon; wording of Z1 (gamma_L = gamma_M/gamma_T, frozen state of the same ladder; renaming only).
+  Also in v5-r42: exploration point 67 (search engine for zero-divisor words, `tools/wortsuche/`; W_8 has a word of length 16).
 - v5-r43: dated register of the model state and its predictions for v5.12.0 (Stand 7 December 2026), successor of v5-r28.
 
 Seed list after these layers: **6 numbers, 1 bit (B4), 8 structural settings** (unchanged from v5.11.0; `notes/research/Seed_Liste.md`).
