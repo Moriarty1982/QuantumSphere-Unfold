@@ -1,9 +1,10 @@
-# Kernkarte Quantum Sphaera — Stand v5.11.0 (5. Dezember 2026)
+# Kernkarte Quantum Sphaera — Stand v5.12.0 (7. Dezember 2026, in Vorbereitung)
 
-Grundlage: Companion-Quellen auf `main` (Paketquellstand b8a4127, Merge von PR #754) mit den Runden bis v5-r27, Tests bis H477
-und dem Register v5-r28 der Version v5.11.0, veröffentlicht am 5.12.2026 (Version-DOI 10.5281/zenodo.24867351, Concept-DOI
-10.5281/zenodo.19210728; Vorgänger v5.10.0, 10.5281/zenodo.24830837). Begleitend: Preprint 0.10.0 (10.5281/zenodo.24867366),
-„One Object, Three Frames“ 1.7.0 (10.5281/zenodo.24867378), QAM-Paper 1.4.0 (10.5281/zenodo.24867382). Seed-Liste: 6 Zahlen,
+Grundlage: Companion-Quellen auf `main` mit den Runden bis v5-r42, Tests bis H529 und dem Register v5-r43 der Version v5.12.0
+(**in Vorbereitung, nicht veröffentlicht, keine DOI reserviert**). Öffentliche Baseline bleibt bis zur Veröffentlichung v5.11.0
+(5.12.2026, Version-DOI 10.5281/zenodo.24867351, Concept-DOI 10.5281/zenodo.19210728; Paketquellstand b8a4127; Vorgänger v5.10.0,
+10.5281/zenodo.24830837). Begleitend zu v5.11.0: Preprint 0.10.0 (10.5281/zenodo.24867366), „One Object, Three Frames“ 1.7.0
+(10.5281/zenodo.24867378), QAM-Paper 1.4.0 (10.5281/zenodo.24867382); vorbereitet sind 0.11.0, 1.8.0 und 1.5.0. Seed-Liste: 6 Zahlen,
 1 Bit (B4), 8 strukturelle Setzungen (`notes/research/Seed_Liste.md`). Maßgeblich ist immer der Companion
 (`sources/research/parts/`); diese Karte gibt ihn verkürzt wieder. Abschnitte 0–6 sind die Kurzfassung (RTX 2060, num_ctx 8192),
 ab Abschnitt 7 folgen Einzelheiten.
@@ -96,7 +97,14 @@ des Autors 5.12.2026); S1 aus H125 bleibt als Brückenaussage zur Quarkseite. Di
 Modells, sondern ein abgelöster Fit-Kandidat (k373, Quadrant 257,71°; ihr Vorzeichen ohne S9 offen, H469). Copy- und Dixon-Wörterbuch
 haben in 𝕊 nicht zugleich Platz (H342).
 
-## 5. Register v5.11.0 (Runde v5-r28, Stand 5.12.2026)
+## 5. Register v5.12.0 (Runde v5-r43, Stand 7.12.2026, in Vorbereitung)
+
+**v5.12.0 (v5-r43): alle 27 Zeilen und alle Abhängigkeitszeilen von v5.11.0 unverändert; keine neu, keine entfallen, keine Berichtigung;**
+nur Beschreibungen der Eingaben nachgezogen (Z1 = γ_M/γ_T mit eingefrorenem Zustand derselben Leiter, H519, H528; ½ ln 3 bleibt
+Alternativlesart; „nur Ströme“ bleibt Wahl; OP5-Erkundung ohne Wert). Seed-Liste unverändert 6 / 1 / 8. Für Messungen vor der
+Veröffentlichung von v5.12.0 gilt das Register v5.11.0, dessen Beschreibung unten steht (Tabelle der Zeilen unverändert).
+
+### Register v5.11.0 (Runde v5-r28, Stand 5.12.2026)
 
 26 von 27 Zeilen von v5.10.0 unverändert, ebenso alle Abhängigkeitszeilen; keine neu, keine entfallen. **Eine Zeile im Wortlaut
 berichtigt** (Grund: Fehler, v5-r26.2, H469): Quadrant von δ_CP aus H176 mit H125 „≈ 282°“ → „≈ 258°“ (282° war der Arkussinus-Quadrant
@@ -156,7 +164,7 @@ Ebenfalls nicht registriert: m_W 80,3572 GeV (½ ln 3), sin δ < 0 nach H325, |U
   Tiefe (v5-r07), Strang Z2 (3.12., v5-r10), Strang W (3.12., v5-r11), Strang S11 (H414, v5-r15), Selbststabilisierung (4.12., H416).
   Ruhend: φ, Wandbild für β_sym (v5-r08), Graviton über Licht (4.12., H412).
 - **Keine Herleitung** von β, einer Masse, eines Mischungswinkels oder Λ in den Runden v4.10.0-r60 bis v5-r05. In v5-r06 bis v5-r27
-  ist keiner der Zahleneinträge der Seed-Liste hergeleitet worden; v5.10.0 und v5.11.0 bringen keine neue Vorhersage. Hergeleitet
+  ist keiner der Zahleneinträge der Seed-Liste hergeleitet worden; v5.10.0, v5.11.0 und v5.12.0 bringen keine neue Vorhersage. Hergeleitet
   wurden Struktur und Vorzeichen (Massenordnung H357; Vorzeichen von δ_CP als Folgerung von Setzungen, nicht blind, H468). Keine
   Messung hat bisher eine Registerzeile entschieden.
 
@@ -184,7 +192,7 @@ H472 tt · H473 w · H474 tt · H475, H476 w · H477 tt.
 
 ### K1 — Versionen und Runden
 - Releases: v5.6.0 (28.11., erstes datiertes Register r75), v5.7.0 (29.11., r76–r81, Register r80 + r81.8), v5.8.0 (30.11., r82–r86,
-  Register r85 + r86.14), v5.9.0 (2.12., v5-r01–v5-r05), v5.10.0 (4.12., v5-r06–v5-r18), v5.11.0 (5.12., v5-r19–v5-r28). Begleitend Preprint (de), „One Object, Three Frames“ (en),
+  Register r85 + r86.14), v5.9.0 (2.12., v5-r01–v5-r05), v5.10.0 (4.12., v5-r06–v5-r18), v5.11.0 (5.12., v5-r19–v5-r28), v5.12.0 (in Vorbereitung, v5-r29–v5-r43). Begleitend Preprint (de), „One Object, Three Frames“ (en),
   QAM-Paper; je Version gegenseitig verlinkt, mit Register und Anhang „Änderungen je Version“.
 - Rundenzählung: v4.9.0-r01–r86, v4.10.0-r01–r86 (`v4100-post-release-layers.tex`), ab 30.11.2026 v5-rNN in
   `v5-research-layers.tex` (Label `sec:v5-rNN-…`, Ordner `notes/research/v5_rNN_<thema>/`).
@@ -219,6 +227,10 @@ H472 tt · H473 w · H474 tt · H475, H476 w · H477 tt.
 - v5-r27 (H470–H477): S11-Zweig ≠ B4; S2 als konformes Gewicht w, Zahl 2 hergeleitet (H474), „nur der Kern“ gesetzt; Zeit sperrt nur
   den Abstieg in HS(0) (H473); zwei Stufen mit gemeinsamer Zeit, drei Kopien ab ℍ (H477).
 - v5-r28: Register v5.11.0 (26 von 27 Zeilen unverändert, Quadrant berichtigt).
+- v5-r29–v5-r32 (H478–H511): Wand zu M und Einbahn, zwei Lesarten von β (½ ln 3), volle Massenmatrix, „nur Ströme“ (Wahl, nicht hergeleitet).
+- v5-r33–v5-r41 (H512–H517, H524–H527, H529, Punkte 39–66): Erkundung „Frames im flachen Vier-Sektoren-Bild“, OP5-Sonden-Lauf, Nullteiler-Wörter, Takt W_k; zweite Zählung hinter γ_L (H518–H522 widerlegt), μ ≈ ¾ (H523, H525 widerlegt); OP5 bleibt offen.
+- v5-r42 (H528, trägt teilweise): Auftauen der S2-Leiter; Wortlaut Z1, nur umbenannt.
+- v5-r43: Register v5.12.0 (alle 27 Zeilen unverändert, keine Berichtigung).
 
 ### K2 — Wand, u² = 0 und ½ ln 3 (H271–H289, H296, H311–H316)
 - Wandgleichung φ′ = (1 − φ²)/w ist die Schubgleichung dβ/dη = 1 − β²: Tiefe = Rapidität (H275, exakt). Feldregel ψ′ = u w ψ:
@@ -328,6 +340,7 @@ m_τ = 1776,93 ± 0,09 MeV; DESI DR2 Ω_m = 0,2975 ± 0,0086. Keine dieser Messu
 ---
 
 ## 8. Änderungsprotokoll dieser Karte
+- 7.12.2026: Nachgezogen auf Stand v5.12.0 (in Vorbereitung): Register v5-r43 (unverändert), Runden bis v5-r42, Tests bis H529, Seed-Liste 6 / 1 / 8. Der Frage-Antwort-Datensatz steht noch auf v5.9.0.
 - 5.12.2026: Nachgezogen auf Stand v5.11.0 (bei v5.10.0 versäumt): Register v5-r28, Runden bis v5-r27, Tests bis H477, Seed-Liste
   6 Zahlen, 1 Bit, 8 Setzungen; Abschnitte 2–7 ergänzt, Abschnitt 5 umgestellt. Der Frage-Antwort-Datensatz steht noch auf v5.9.0.
 - 2.12.2026: Neufassung auf Stand v5.9.0 (Register v5-r05, Runden bis v5-r04, Tests bis H354). Die frühere Fassung (Kopfzeile „v5.8“,

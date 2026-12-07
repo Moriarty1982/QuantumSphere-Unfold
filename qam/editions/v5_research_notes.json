@@ -1322,5 +1322,27 @@
     ],
     "guard": "Status of the zero-divisor word W_k as a discrete clock in the OP5 probe run, of the rule behind the step structure of t0, and of the symmetry of the time matrix S after layer v5-r41",
     "obligation": "H529 (point 64, holds in part; advance note commit 547c201): in the OP5 probe run (class B, e8 as the core probe taking a share, 122 hits, median t0 = 2.40 without a clock) the state jumps u -> W_k u at t = 1/2 + n Delta with Delta = pi/2 (set; the OP5 time has no scale); K1 (median t0 >= 3.0 for at least 5 of 7 values k = 9 to 15) met: median t0 4.15, 4.10, 4.07, 4.26, 6.76 (k = 13), 4.08, 4.21; K2 (J positive to t = 8 in at least 25 % of the hits for at least 5 of 7) not met: 0 of 7. Controls: H514 reproduced; Wolfram exact for k = 11, draw 30 t0 = 2.8933707 (Python 2.893371). Comparisons: double clock H_S = W_k^2 median 3.55, W_k^-1 3.55, L(e8) 2.07, Delta = pi and 3 pi/2 no effect (2.40), Delta = pi/4 about 3.3, e0 as the core probe unchanged 1.91. Afterwards (not part of the verdict): a single early clock keeps J positive to t = 8 in 11 to 14 % of the hits, the regular sequence pushes this to 0 %; part of the effect is the disturbance of the phases before the zero. Point 65 (exploration, numerical, rule found afterwards): the t0 with a clock fall in two steps (about 2 to 4.5 and 6.5 to 7.2); rule with S_B = S[e_k, e_B], S_A = S[e_k, e_A]: S_B = -1 and A != e_(k-8): 315 of 317 in the upper step; S_B = +1, S_A = -1: 64 of 155; S_B = +1, S_A = +1: 0 of 154; B = e_k or A = e_(k-8): 0 of 228; k = 13 leads by the composition of the sample (55 instead of 39 to 47 hits with the rule), not by e13; Wolfram draw 716 t0 = 6.8119028. Point 66 (exploration, symmetry exact, selection numerical): the time matrix S has exactly 21 automorphisms as signed permutations keeping tau and the core pair fixed (Python and Wolfram), the Frobenius group 7:3 in GL(3,2), transitive on e9 to e15; the stabiliser of e_k is Z3 with orbits equal to the sign classes of S[e_k, .]; the clock effect of a start column is one of 6 fixed curves, J depends on 9 class cases and not on k (exact to 3e-15), the 379 upper runs of H529 are recovered exactly; which class ends up in the upper step is numerical (no closed formula). Seed list 6 numbers, 1 bit, 8 settings, unchanged (Delta is a setting and not entered); registers of v5.9.0, v5.10.0 and v5.11.0 unchanged; OP1 to OP5 open (J bounded, Lambda an input)."
+  },
+  {
+    "id": "layer-v5-r42-thaw-ladder-z1",
+    "path": "notes/research/v5_r42_auftauen_leiter_z1/README.md",
+    "title": "Layer v5-r42: thawing of the S2 ladder (H528) and the wording of Z1",
+    "excerpt": "Runde ohne eigene Rechnung.",
+    "assumptions": [
+      "One test with advance note (H528, holds in part, 7 December 2026; Python main computation, Wolfram cross-check) and the new wording of Z1 after H519 (decision of the author); layer without a computation of its own; register v5.11.0 unchanged."
+    ],
+    "guard": "Status of the thawing of the S2 ladder and of the wording of Z1 after layer v5-r42",
+    "obligation": "H528: under S2 with a finite horizon the ladder thaws by itself (a horizon of one puncture knows only j = 1/2); D1 monotone from R = 1 to gamma_L, D2 on average; remainder below 7e-8 from about 1.1 Planck times (D1) or 1.5e3 (D2); no observable trace after 1e-32 s; entropy of the horizon (factor about 1e121) is a different quantity from gamma_L; renaming of the denominator of Z1 only; seed list 6 numbers, 1 bit, 8 settings unchanged; OP1 open."
+  },
+  {
+    "id": "dated-prediction-register-v5120-v5-r43",
+    "path": "notes/research/v5_r43_vorhersage_register_v5_12_0/README.md",
+    "title": "Dated register of the model state and its predictions for version v5.12.0 (Stand 7 December 2026), successor of the register of v5.11.0 (v5-r28)",
+    "excerpt": "Keine Messung nach dem 05.12.2026 benutzt, kein Wert verschoben.",
+    "assumptions": [
+      "Standing rule of the author of 28 November 2026; register only, no computation; all 27 rows and all dependency rows copied unchanged from v5-r28; layers v5-r29 to v5-r42 (H478-H529) change no value; the register of v5.11.0 stays visible and is the test for measurements before v5.12.0; machine form qam/recipes/data/register_v5_12_0.json."
+    ],
+    "guard": "Open pre-registered predictions of v5.12.0 against future data",
+    "obligation": "No prediction row added, withdrawn or corrected; no dependency row moves; descriptive changes with reasons (model progress): wording of Z1 and counting rule S2 (H518-H523, H528), 1/2 ln 3 alternative reading (H491-H496), currents only (H497-H511), OP5 explorations (H512-H517, H524-H527, H529); seed list 6 numbers, 1 bit, 8 settings unchanged; OP1-OP5, C5, C6/T2 open."
   }
 ]
