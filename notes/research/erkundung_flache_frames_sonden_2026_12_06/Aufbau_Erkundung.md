@@ -721,3 +721,23 @@ Marc 21:38 UTC (Karte „45°-Teildrehung erkunden“). Ordner `teildrehung_45/`
 
 Einordnung (Erkundung): Exakt ist nur die Kanal-Zerlegung des Kern-Paars unter 45° (d₊ oben, d₋ unten), sie ist die 45°-Lage des Kerns aus H290/H380 in der Sprache der
 Zeitmatrix S. Dass gerade ein einzelner Takt um ≈ 40° den Pfeil hält, ist numerisch und nicht hergeleitet; Takt-Zeitpunkt, Δ und Anzahl der Takte sind gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 70. Warum der Kern-Anteil die Rolle von S_A und S_B tauscht (Erkundung, ohne Vorab-Notiz, nach Runde v5-r41)
+
+Marc 21:48 (Karte „Warum kippt der Kern-Anteil?“). Ordner `kern_kipp/` (`k_kern_kipp.py`, Gegenprobe Wolfram `k_kern_kipp_b.wl`).
+- **Zerlegung (numerisch):** J lässt sich nach dem Kern-Anteil θ ordnen: J = J₀ + J₁ + J₂. J₀ = D_A + D_B ist frei von θ. J₁ = 2cs Re(e^{iφ} x_B) ist linear in θ, der Kreuzterm zwischen B-Spalte und e₈-Spalte. J₂ ist quadratisch in θ.
+  - Vor dem Takt trägt J₁: die Treffer-Auswahl (J, H, ä > 0 bei t = ½) legt φ so, dass J₁ > 0.
+  - Nach dem Takt bleibt J₁ genau bei S_B = −1 positiv (+0,010 bis +0,012). Bei S_B = +1 wird J₁ klein oder negativ.
+  - J₀ ist in den Klassen (−1, +1) und (+1, −1) etwa gleich groß (+0,013 bzw. +0,014) und entscheidet daher nicht. J₂ ist klein.
+  - Ohne Kern-Anteil (θ = 0) bleibt nur J₀, dann entscheidet S_A (Punkt 66). Mit θ ≈ 0,13 ist J₁ ≈ 0,01 so groß wie J₀, und sein festes Vorzeichen setzt sich durch.
+- **Führende Ordnung ohne C/t³ (exakt, Wolfram):**
+  - Bis zum ersten Takt dreht der Fluss jede Spalte um ein Viertel (A = S/√15, A² = −1).
+  - Darauf wirkt W_k als Spiegelung: Bei S[e_k, e_X] = −1 kippt das Vorzeichen von e₀, bei +1 das von e_k. Für e₈ ist S[e_k, e₈] = +1 für alle k.
+  - Der Kreuzterm nach dem Takt (s = Zeit seit dem Takt):
+    - ohne Takt (−1 − cos 2s + √15 sin 2s)/120: wechselt das Vorzeichen;
+    - S_B = +1: (19 − 49 cos 2s + 17√15 sin 2s)/1800: wechselt das Vorzeichen (Amplitude ≈ 82,1 > 19);
+    - S_B = −1: (−79 − 11 cos 2s − 9√15 sin 2s)/1800: nie null (Amplitude √1336 ≈ 36,6 < 79).
+  - Geprüft für alle k und B (Abweichung 7·10⁻¹⁷).
+- **Takt-Folge (ohne C):** Bei S_B = −1 bleibt das Vorzeichen des Kreuzterms nach Takt 1, 2 und 3 fest und wechselt erst im vierten Intervall, ab t = ½ + 4·π/2 = 6,78. Das ist genau die obere Stufe der t₀ (6,78–6,95). Bei S_B = +1 wechselt es schon im ersten Intervall.
+
+Einordnung: Der Takt mit S_B = −1 wirkt auf die Interferenz zwischen Kern und Sonde wie ein Gleichrichter. Aus einer schwingenden Kopplung wird für drei Takte eine mit festem Vorzeichen. Das erklärt, warum mit Kern-Anteil S_B entscheidet und wo die obere Stufe endet. In führender Ordnung ist das exakt, der volle Lauf mit C bestätigt es nur numerisch. Warum der CD-Partner trotz positivem J₁ sperrt, liegt an J₀; die Partner-Kurve allein fällt früh. Seed-Liste gleich (6/1/8), OP5 offen.
