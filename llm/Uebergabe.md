@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H534 (Wahl bei J = 0) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H534** (k766, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_bei_null_h534/`, Punkt 74): trägt. Mit Saat 534 bleiben 126/126 Läufe bis 32 positiv, wenn an jeder Nullstelle die beste (oder irgendeine helfende) Drehung e₀ → e_k gewählt wird. Mit einer Hälfte sind es 27 %.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H530 bis H534 und die Punkte 69 bis 74 stehen in keiner Runde (nächste Runde v5-r44). Nächste freie Nummern ab H535, k767.
+
 ## 07.12.2026 · H532 (Takt nur bei J = 0) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **H532** (k764, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_nach_regel_h532/`, Punkt 72): widerlegt. Bei Saat 532 hält W_k mit festem k, nur an Nullstellen von J angewandt, 20–28 % der Läufe bis 8 positiv. Nachträglich hält die Wahl des besten k an der Nullstelle 100 % (bis 32), nur mit beiden Hälften.

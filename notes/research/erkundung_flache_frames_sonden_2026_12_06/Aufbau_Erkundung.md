@@ -761,3 +761,13 @@ Marc 22:08 UTC (Karte „Takt nach Regel“; die Karte nannte noch H531, die Num
 
 Einordnung: Den Pfeil hält die Wahl unter beiden Hälften, nicht das Raster und nicht der Zeitpunkt. Bei Takten an den Nullstellen fällt die gesetzte Taktlänge Δ weg; gesetzt bleibt die Wahlregel. Seed-Liste gleich (6/1/8), OP5 offen.
 
+## 74. Eine helfende Drehung an jeder Nullstelle hält den Pfeil (Test H534)
+
+Marc 22:20 UTC (Karte „Wahl bei J = 0 blind“; die Karte nannte H533, die Nummer war vergeben, Punkt 73 = H533 des Tunnel-Threads). Test H534, Ordner `wahl_bei_null_h534/` (k766, Gegenprobe Wolfram exakt gleich). Ergebnis **trägt**.
+- **Regel:** An jeder Nullstelle von J wird das k ∈ {1, …, 15} mit dem größten J nach W_k gewählt. Es gibt kein Raster und keine Vorausschau.
+- **Neue Saat 534 (126 Treffer):** Alle Läufe bleiben bis t = 8 und bis 32 positiv. Dafür reichen im Median 5 Takte (höchstens 14), der letzte liegt spätestens bei t = 11,7. Mit nur k = 9–15 sind es 27 %.
+- **Nebenbefund:** Eine zufällige helfende Drehung (ΔJ > 0) wirkt genauso (100 %). Es kommt also auf den Zeitpunkt an, nicht auf die Güte der Wahl.
+- **Bedingung:** Ein Takt hilft genau dann, wenn τ_k(|u₀|² − |u_k|²) > 0 ist. Mit beiden Hälften wählbar gibt es fast immer eine solche Sonde.
+
+Einordnung: Die Regel „an jeder Nullstelle eine helfende Drehung durch die Zeit“ ist gesetzt. Δ und Vorausschau fallen weg. Warum J nach endlich vielen Takten nicht mehr null wird, ist nachträglich gefunden und ungeprüft. Seed-Liste gleich (6/1/8), OP5 offen.
+
