@@ -1,0 +1,33 @@
+Zwei-Index-Kreise: 42
+Untergruppen V = {0, k, k′, k⊕k′}: 21 verschiedene, je [2] Kreis(e)
+  Lage: jedes V hat ein unteres Element m = k⊕k′ (1–7) und zwei obere k, k′: True
+  unteres Element m je V: {1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3}
+  Kreis = Nebenklasse p ⊕ V (vier Knoten): True
+  alle Untergruppen der Ordnung 4 mit genau einem unteren Element und ohne 8: 21; davon tragen Assessor-Kreise: 21
+
+Gemischter Umlauf (eine Kante rechts, Muster LLLR): auf welchen der 16 Richtungen ist H = +1?
+  Anzahl +1-Richtungen: {14: 42}
+  (Kreis ⊆ +1, V ⊆ +1, +1 = Kreis ∪ V, +1 = Kreis ∪ V ∪ Bahnpartner): {(True, False, False, False): 42}
+  Beispiel (1, 10, 4, 15), V = (0, 5, 11, 14): +1 auf [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15]
+
+Vergleich Punkt 29 (Kummer-Kreise mit Kanten 8 und d, Kern-Kreis {0, 8, d, d⊕8}): gemischt +1 genau auf dem Kern-Kreis.
+Hier: Kreis-Untergruppe V enthält 0, aber nicht 8. Ist +1-Menge eine Untergruppe-Vereinigung?
+  (1, 10, 4, 15): +1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15], unter ⊕ abgeschlossen: False
+  (1, 10, 5, 14): +1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], unter ⊕ abgeschlossen: False
+  (1, 10, 6, 13): +1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15], unter ⊕ abgeschlossen: False
+  abgeschlossen (Untergruppe der Ordnung 8): {False: 42}
+
+Box-Kites: jeder Zwei-Index-Kreis nutzt zwei Box-Kites; Paare von Box-Kites:
+   {(0, 5): 2, (0, 4): 2, (0, 3): 2, (0, 2): 2, (1, 4): 2, (1, 5): 2, (1, 2): 2, (1, 3): 2, (2, 5): 2, (2, 4): 2, (3, 4): 2, (3, 5): 2, (4, 6): 2, (5, 6): 2, (2, 6): 2, (3, 6): 2, (4, 5): 2, (2, 3): 2, (0, 6): 2, (1, 6): 2, (0, 1): 2}
+  Anzahl verschiedener Box-Kite-Paare: 21 von 21
+
+All-L: H = −1 auf allen 16 ⇔ L_k und L_k′ antivertauschen: True
+Kontrolle Basis-Vorzeichen: bei Kanten (k,k′,k,k′) kürzt sich Π s_k = s_k² s_k′² = 1 ⇒ Ergebnis basisunabhängig (Punkt 52).
+
+Die zwei −1-Richtungen beim Umlauf mit genau einer abweichenden Kante (alle 8 Muster, alle 42 Kreise):
+  (Muster, −1 genau auf {e₀, e_k} mit k = Index der abweichenden Kante): {('LLLR', True): 42, ('LLRL', False): 42, ('LRLL', False): 42, ('RLLL', True): 42, ('RRRL', True): 42, ('RRLR', False): 42, ('RLRR', False): 42, ('LRRR', True): 42}
+  Abweichende Kante in der Mitte (Kante 2 oder 3): −1-Menge allgemein:
+  (Muster, −1 genau auf {e_x, e_{x⊕k}} mit x = 0 bei Randkante bzw. x = m = k⊕k′ bei Mittelkante, −1-Menge ⊆ V): {('LLLR', True, True): 42, ('LLRL', True, True): 42, ('LRLL', True, True): 42, ('RLLL', True, True): 42, ('RRRL', True, True): 42, ('RRLR', True, True): 42, ('RLRR', True, True): 42, ('LRRR', True, True): 42}
+  Lesart: der gemischte Umlauf dreht genau zwei Richtungen um, beide in der Untergruppe V des Kreises: {e₀, e_k} (k = Index der Kante, die die Seite wechselt), wenn diese Kante am Start liegt, sonst {e_m, e_{m⊕k}}; die 14 übrigen kehren zurück.
+
+Zuordnung Untergruppe V → Box-Kite-Paar eindeutig und bijektiv (21 ↔ 21): True
