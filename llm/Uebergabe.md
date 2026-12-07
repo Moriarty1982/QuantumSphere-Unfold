@@ -2,7 +2,7 @@
 
 ## 07.12.2026 · H531 (Wahlregel als Zeitpfeil) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
-- **H531** (k763, Vorab 7f2d8c9, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahlregel_pfeil_h531/`, Punkt 70): trägt. Saat 531: Wahlregel 57,3 % bis 8 (Zufall 2,4 %), Δ = π/4 97,7 %, bis 16 gleicher Anteil; nur W₉…W₁₅ 100 %; T-Lesart 45 % gegen 0,6 %.
+- **H531** (k763, Vorab 7f2d8c9, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahlregel_pfeil_h531/`, Punkt 71): trägt. Saat 531: Wahlregel 57,3 % bis 8 (Zufall 2,4 %), Δ = π/4 97,7 %, bis 16 gleicher Anteil; nur W₉…W₁₅ 100 %; T-Lesart 45 % gegen 0,6 %.
 - Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H530, Punkt 69, H531 in keiner Runde (nächste Runde v5-r44). Nächste freie Nummern ab H532, k764.
 
 ## 07.12.2026 · Punkt 69 (Teildrehung um 45°) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
