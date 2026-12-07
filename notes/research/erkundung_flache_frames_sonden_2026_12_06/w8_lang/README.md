@@ -11,6 +11,8 @@ Teil der Erkundung „Frames im flachen Vier-Sektoren-Bild“, Text in `../Aufba
 - `python3 k_w8_lang.py l7 0 120` → `k_w8_lang_l7_out.txt`: Länge 7.
 - `python3 k_w8_lang.py l8 <von> <bis>` (Bahnen 0–120 in vier Teilen) → `k_w8_lang_l8_out.txt` (die vier Teilausgaben zusammengefasst, je ca. 2 h): Länge 8.
 
+Wolfram-Gegenprobe `k_w8_lang_b.wl` → `k_w8_lang_b_out.txt`: 16 reine Vorzeichen-Automorphismen (wie Python), 8 davon mit e₈ → −e₈.
+
 Symmetrie: die 2688 Automorphismen der Sedenionen, die als vorzeichenbehaftete Permutationen wirken (GL(3,2) auf den unteren drei Index-Bits, Bit 3 fest,
 16 Vorzeichenmuster), erhalten e₀, schicken e₈ auf ±e₈ und permutieren die 336 Erzeuger (2 Bahnen: alle linken, alle rechten). Ein Wort ergibt W₈^{±1} genau dann,
 wenn sein Konjugat es tut; daher genügen die 120 Bahnen der Anfangspaare (g₁, g₂).
