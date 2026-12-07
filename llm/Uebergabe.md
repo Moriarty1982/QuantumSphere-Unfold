@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H523 (μ = ¾ aus dem Bestand?) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
+
+- **H523 (k755), widerlegt.** Auftrag des Autors (Karte nach dem Zufallscheck k754). Ordner `notes/research/hilbert_shift_felder_2026_11_24/mu_dreiviertel_h523/` (Vorab vor der Rechnung, Python k755, Wolfram k755b).
+- Befund: Mit vier Massen aus dem Bestand und drei Lesarten (T, T⁴, Fläche) gibt die Selbstkonsistenz-Gleichung für β keinen Fixpunkt im m_W-Fenster (0 von 12; nächster 0,54147, 44σ). μ = ¾ ist in Schwarzschild–de Sitter nicht ausgezeichnet (Horizonte Wurzeln von 2x³ − 6x + 3, keine Extrema). Keine Abbildung Horizonte ↔ Frames im Bestand. Nachträglich: M3 ≡ M2 (r_c = 1/H₀ exakt), T_b/T_c = 2 exakt bei μ = 1/√2.
+- Register unverändert, Seed-Liste gleich (6/1/8), OP1 offen. H523 steht in keiner Runde. Nächste freie Nummern H524, k756 (vorher prüfen); Runde v5-r36 baut der Erkundungs-Thread (PR 838).
+- Artikel-Stand: kein neuer Befund für Preprint/OOTF (Stand v5-r35 bleibt).
+
 ## 07.12.2026 · Zufallscheck μ ≈ ¾ (k754, Erkundung) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - Auftrag des Autors (Karte). Ordner `notes/research/hilbert_shift_felder_2026_11_24/zufallscheck_mu_h519/` (Methoden-Notiz vor der Rechnung, k754, Wolfram-Gegenprobe k754b). Rein diagnostisch, keine H-Nummer, kein Urteil.
