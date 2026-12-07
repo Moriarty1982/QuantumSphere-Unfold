@@ -460,3 +460,10 @@ H_S = L_k R_k in der Gruppe aller 30 Vierteldrehungen {L_a, R_a}? Skript `k_gros
 - **H_S hat in der ganzen Gruppe keine Quadratwurzel.** Eine Wurzel müsste eine Verschiebung um k mit gleichen Vorzeichen auf den Paaren (j, j⊕k) und entgegengesetzten auf (e₀, e_k) sein (2⁸ = 256 Kandidaten je k); für k = 9 bis 15 liegt keiner davon in der Gruppe. H_S selbst liegt darin.
 
 Einordnung: Die offene Frage aus H524 ist geschlossen, und zwar negativ. Mit Vierteldrehungen allein lässt sich die Zeitumkehr des Umlaufs nicht als Hälfte einer Drehung durch die Zeit schreiben. Marcs Regel „Zeitumkehr erlaubt, wenn per Drehung aufhebbar“ braucht also eine Drehung außerhalb der Kanten-Algebra, etwa eine stetige Drehung in der Ebene (e₀, e_k) (Lesart, nicht geprüft). Seed-Liste gleich (6/1/8).
+
+## 56. Stetige Drehung durch die Zeit im OP5-Lauf (Test H526)
+
+Marc 02:38 (Karte „Stetige Drehung im OP5-Lauf“): Test H526, Ordner `zeitdrehung_op5_h526/` (Vorab d793a89, k758, Gegenprobe Wolfram). Ergebnis **widerlegt**.
+Zusatzterm ω X_k (Drehung e₀ → e_k, exp(π X_k) = Zeitumkehr des Umlaufs aus H524) im Lauf mit e₈ als Kern-Sonde (wie H514): bei ω = 1 fällt der Median von t₀ von
+2,40 auf 1,72 (alle k = 9–15 gleich), kein Lauf bleibt bis 8 positiv; die Treffer verdoppeln sich etwa. Nachträglich: bei ω = ½ bleiben 3–6 % bis 8 positiv.
+Die Drehung durch die Zeit wirkt als zusätzliche Kopplung des Kerns und beschleunigt das Abfließen; sie hebt die Umkehr von J nicht auf. Seed-Liste gleich (6/1/8).
