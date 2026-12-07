@@ -65,3 +65,16 @@ Das sind 6 Regeln, 15 ungeordnete Paare. Kontrolle, nicht zulässig: ABCK (nur j
 ## Seed-Liste
 Senken könnte der Test Z1 (β_sym): Bei „trägt“ folgte β_sym aus S2 zusammen mit einer zulässigen zweiten Zählung und einer Bestandsabbildung, statt
 aus der gesetzten T-Regel (ABCK). S2 selbst bleibt gesetzt. Stand vorher: 6 Zahlen, 1 Bit, 8 Setzungen.
+
+## Ergänzung vor der Rechnung (07.12.2026, 00:57 UTC): Zählweise als Messbasis
+Marc: „Wenn die Forscher anfangen, jeweils aktiv zu zählen, zwingen die dann die Quantensysteme nicht genau in den Zustand, der dann deren Ergebnis
+gibt?“ Die Zählweise wirkt wie eine Messbasis: U(1) mit Gewicht 2 braucht eine Achse (Horizont-Normale), SU(2) mit 2j + 1 keine.
+
+- **K3 (Erkundung, analytisch, kein Teil des Urteils):** Hat im Bestand jeder Frame „seine“ Zählbasis, also eine eigene Achse? Prüfung an H297
+  (Konvention „Frames elektrisch bzw. magnetisch dominant“, Achse b_S): Liegen die Registerzustände der vier Frames auf verschiedenen Achsen oder
+  auf derselben? Und welche der Katalog-Regeln (1), (2), (3) ist dann die Zählung „in der Basis des Frames“ (Messung im Eigenbasis-Sinn: gezählt
+  wird, was der Frame mit Wahrscheinlichkeit > 0 findet; bzw. eine Achse festlegen = U(1)-Reduktion)?
+- Erwartung (nicht blind, aus H297 Teil A): Alle vier Frames sind in **derselben** Achse b_S diagonal (Gewichte 1 : x auf den Ports von ½(1 + T)),
+  der andere Projektor zeigt für alle ½ : ½. Die Frames unterscheiden sich dann nicht in der Achse, sondern in der Reinheit. Fällt das so aus,
+  ist „jeder Frame hat seine Zählbasis“ im Bestand nicht gegeben; die Basis wäre eine gemeinsame Konvention (H297), und Unterschiede der Zählung
+  kämen nur aus dem Gewicht (wie in `op1_entropy_count_2026_11_17/`).
