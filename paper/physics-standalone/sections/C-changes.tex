@@ -10,10 +10,10 @@ A correction has one of two reasons, an \emph{error} or \emph{progress of the mo
 after a new measurement. Earlier versions stay visible under their DOIs, and for a measurement the version fixed before it counts as the
 test (\rnd{r75}.1). The authoritative record of every change is the Companion~\cite{QSC}, whose rounds are never rewritten.
 
-\subsection{Next version (in preparation): layers v5-r29 to v5-r41 against 1.7.0}
-\label{sec:changes-next}
+\subsection{Version 1.8.0 against 1.7.0}
+\label{sec:changes-180}
 
-Not a release and without a DOI of its own. Version 1.7.0 states the model of Companion v5.11.0, that is the layers up to \rnd{v5-r28}; the main text of this source state also works in layers \rnd{v5-r29} to \rnd{v5-r41} (H478--H529, exploration points 49--66; 5 to 7~December 2026), Companion source states; version, DOIs and register are those of 1.7.0 and are not changed here.
+Version 1.8.0 (as of 7~December 2026; Version DOI to be reserved) states the model of Companion v5.12.0 (Version DOI to be reserved), that is v5.11.0 (\href{https://doi.org/10.5281/zenodo.24867351}{doi:10.5281/zenodo.24867351}) with the layers \rnd{v5-r29} to \rnd{v5-r41} (H478--H529, exploration points 21--66; 5 to 7~December 2026), \rnd{v5-r42} (H528 and the wording of Z1) and \rnd{v5-r43} (the register of v5.12.0), all 7~December 2026. The main text is worked in to this state; the register of v5.12.0 carries all rows of v5.11.0 over unchanged.
 
 \paragraph{(a) New results.}
 \begin{itemize}
@@ -33,11 +33,15 @@ Not a release and without a DOI of its own. Version 1.7.0 states the model of Co
 \item Points 57 and 58 of an exploration and H527 (\rnd{v5-r39}; H527 holds): for every $k=9,\dots,15$ the quarter rotation $W_k$ in the plane $(e_0,e_k)$ with $W_k^2=L_kR_k$, the reversal of the side-switch circuit, is exactly a word of six quarter turns of the sedenion zero divisors, $W_k=Q_L(\hat z_1)Q_L(\hat z_2)Q_L(\hat z_3)Q_R(\hat z_3)Q_R(\hat z_2)Q_R(\hat z_1)$, no shorter word; the rule that a time reversal is allowed when a rotation removes it has an exact carrier in the zero divisors (the choice of generators is a setting, the consequence for the OP5 run not tested); $\det(A-x)=(x^2+1)^6[(x^2+1+\omega/\sqrt{15})^2+\omega^2x^2]$ exactly for $A=S/\sqrt{15}+\omega X_k$, and no strength $\omega$ keeps $J>0$ up to $t=20$ (Section~\ref{sec:lop5}).
 \item Points 60 to 63 of an exploration (\rnd{v5-r40}; explorations without advance note): the middle of the zero-divisor word is $-1$ on the plane $(e_0,\hat c)$; mirrored words of six quarter turns give $W_k$ for every $k\ne8$ with the index rule $k\in\{x\oplus y,x,y\}$; $W_8$ occurs neither in them nor in any word up to length $8$ but exactly as $W_8=c\,W_9\,c^{-1}$ of length $18$, so the rule that a time reversal is allowed when a rotation removes it holds for all $15$ units (Section~\ref{sec:lop5}).
 \item H529 and points 65 and 66 of an exploration (\rnd{v5-r41}; H529 holds in part, points 65 and 66 explorations without advance note): the zero-divisor word $W_k$ used as a discrete clock ($\Delta=\pi/2$ set) lengthens the OP5 probe run (median $t_0$ from $2.40$ to $4.07$--$4.26$, $6.76$ for $k=13$) but keeps $J$ positive to $t=8$ in no hit (afterwards: one early clock does so in $11$--$14\,\%$); the two steps of $t_0$ follow the rule $S[e_k,e_B]=-1$ with $A\ne e_{k-8}$ ($315$ of $317$, numerical, found afterwards; $k=13$ a sampling effect); the time matrix $S$ has $21$ automorphisms ($7{:}3$ in $GL(3,2)$) with stabiliser $\mathbb Z_3$ whose orbits are the sign classes, so $J$ depends on nine class cases and not on $k$ (exact), the selection of the class is numerical (Section~\ref{sec:lop5}).
+\item H528 (\rnd{v5-r42}; holds partly): the thawing of the S2 ladder as a gain in entropy per area is driven in the stock by the growth of the horizon, not by cooling; with the Hubble horizon it is complete after about one Planck time, no observable trace; the denominator of Z1 is worded ``initial state at the smallest horizon'' (a renaming), no seed-list entry falls (Section~\ref{sec:beta}).
+\item \rnd{v5-r43}: dated register of v5.12.0 (Section~\ref{sec:open-predictions}); all $27$ rows and all dependency rows of v5.11.0 unchanged, nothing added, withdrawn or corrected; seed list unchanged (six numbers, one bit (B4), eight settings); no measurement after 5~December 2026 is used.
 \end{itemize}
 
-\paragraph{(b) Corrected.} H483 sharpens H481 (the verdict of H481 stands); H486 corrects the reading of H485 (the boost of the observer is the flow along $J_B$ in the stock). In v5-r31 the expectation of the advance note of H501 (exactly two lines) was wrong, the third line $C$ closes as well (error of the paper computation, stated), and H499 had no test value for the class R$\Omega$; in v5-r32 the advance rule of H504 did not foresee that the same condition excludes $C$ and $T$, and the sentence ``the antisymmetry follows from the support'' is sharpened by the addendum (it follows from support together with the closure). Reason: progress of the model, and errors of the advance computations where stated. In v5-r40 the readings of points 61 (``a quarter rotation between $e_0$ and $e_8$ only with the struts'') and 62 (``everything speaks against'') were wrong and are corrected by point 63 ($W_8=c\,W_9\,c^{-1}$); their findings stand. No statement of an earlier layer is withdrawn.
+\paragraph{(b) Corrected and re-described.} H483 sharpens H481 (the verdict of H481 stands); H486 corrects the reading of H485 (the boost of the observer is the flow along $J_B$ in the stock). In v5-r31 the expectation of the advance note of H501 (exactly two lines) was wrong, the third line $C$ closes as well (error of the paper computation, stated), and H499 had no test value for the class R$\Omega$; in v5-r32 the advance rule of H504 did not foresee that the same condition excludes $C$ and $T$, and the sentence ``the antisymmetry follows from the support'' is sharpened by the addendum (it follows from support together with the closure). Reason: progress of the model, and errors of the advance computations where stated. In v5-r40 the readings of points 61 (``a quarter rotation between $e_0$ and $e_8$ only with the struts'') and 62 (``everything speaks against'') were wrong and are corrected by point 63 ($W_8=c\,W_9\,c^{-1}$); their findings stand. No statement of an earlier layer is withdrawn.
 
-\paragraph{(c) Not changed.} All values of all $27$ prediction rows and the dependency rows; the register of 1.7.0 (layer \rnd{v5-r28}); $\bsym=0.5494056$ stays with the counting postulate; OP1--OP5, C5 and C6/T2 stay open, and no guard is closed.
+\paragraph{(c) Not changed.} All values of all $27$ prediction rows and the dependency rows; the register of 1.7.0 (layer \rnd{v5-r28}) as to every row, value and printed text; $\bsym=0.5494056$ stays with the counting postulate; the pair DL/ABCK stays a setting (S2, Z1); the counting rule and the equal standing of the frames stay postulates; S$\hat A$ $\Leftrightarrow$ position (N) and B4 stay settings; $\varphi_\ell$ stays measured; the sign of $\delta_{\rm CP}$ is a consequence of settings and not blind; OP1--OP5 (OP5 without a value for $\Lambda$), C5 and C6/T2 stay open, and no guard is closed. No prediction is decided by data.
+
+\paragraph{(d) Presentation.} The prediction table of version 1.7.0 is reproduced as printed in Appendix~\ref{sec:changes-register170}; the dated section of Section~\ref{sec:open-predictions} names the changed descriptions (the wording of Z1, the counting rule S2, the OP5 exploration, each progress of the model). The title page shows the draft line of this version until the Version DOI is entered.
 
 \subsection{Version 1.7.0 against 1.6.0}
 \label{sec:changes-170}
@@ -67,7 +71,7 @@ v5.10.0 (\href{https://doi.org/10.5281/zenodo.24830837}{doi:10.5281/zenodo.24830
 
 \paragraph{(c) Not changed.} All values of all $27$ prediction rows; the dependency rows; H125 is not adjusted; the setting S$\hat A$ stays a setting; $\varphi_\ell$ stays measured; $\bsym$ stays with the counting postulate; OP1--OP5 (OP4 included), C5 and C6/T2 stay open, and no guard is closed. $\sin\delta_{\rm CP}=-0.980$ in the full model is a consequence of settings that are already in the register (S6, S8, B4), not blind and no new prediction. Withdrawn: nothing except the status of B2 and B1 as set bits, of Z5 as a number and of S9 as a setting of the lepton part (see (a$'$)).
 
-\paragraph{(d) Presentation.} The prediction table of version 1.6.0 is reproduced as printed in Appendix~\ref{sec:changes-register160}; the dated section of Section~\ref{sec:open-predictions} names the changed descriptions. The title page shows the draft line of this version until the Version DOI is entered.
+\paragraph{(d) Presentation.} The prediction table of version 1.6.0 is reproduced as printed in Appendix~\ref{sec:changes-register160}; the dated section of Section~\ref{sec:open-predictions} names the changed descriptions.
 
 \subsection{Version 1.6.0 against 1.5.0}
 \label{sec:changes-160}
@@ -381,13 +385,52 @@ the sampled OP5 field and the table of the scripts behind Section~\ref{sec:act} 
 Results that earlier versions placed as additions, and corrections stated in the running text, are worked into the sections where they
 belong.
 
+\subsection{The prediction register of version 1.7.0}
+\label{sec:changes-register170}
+
+Reproduced as printed in version 1.7.0 (5~December 2026,
+\href{https://doi.org/10.5281/zenodo.24867378}{10.5281/zenodo.24867378}), which stated the model of Companion v5.11.0 (Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351}; register \rnd{v5-r28}); only the table label and the
+cross-references are adapted. Every row and value stands in version 1.8.0 (register \rnd{v5-r43}); only the descriptions listed in Appendix~\ref{sec:changes-180}(b) changed. The
+common remarks of 1.7.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the changed descriptions.
+
+\begin{table}[htp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+quantity & prediction & source & rests on\\
+\midrule
+mass ordering & normal & H227; \rnd{r73}; H357 & derived; follows from $K=\tfrac23$, the size of $\varphi_\ell$ (measured), the trees with common offset and $\hat N$ real, not a separate choice (H357); form set; holds on both sides of the offset and after a swap of the sectors; no fourth generation (H339, refuted) and no sterile singlet without a new setting (H340) in the copy model\\
+$\sum m_\nu$ & $59.30\pm0.24$\,meV & H227; \rnd{r73} & derived; $\varphi_\ell$ measured, $\mu_\nu$ fitted to $\Delta m^2_{31}$; $K=\tfrac23$ postulate\\
+$m_1$, $m_2$, $m_3$ & $0.379$, $8.81$, $50.11$\,meV & H227 & as for $\sum m_\nu$\\
+$m_\beta$; $m_{\beta\beta}$ & $8.87$\,meV; $1.3$ to $4.0$\,meV (Majorana phases free) & H227 & as for $\sum m_\nu$; mixing data measured\\
+$R=\Delta m^2_{21}/\Delta m^2_{31}$ & A $0.030839$ (not blind); B $0.030087$; C $0.030375$ & H99, H100 & A derived from $\varphi_\ell$ with H99 and form set; B, C other readings\\
+$\sin^2\theta_{12}$ & copy model $0.30405$; minimal $0.3195$ ($K_2$ alone; $0.3198$ with strength $\tan\varphi_\ell$); $0.3086$ (H9); $0.3019$ (H176) & H261, H263; H246; H9; H176 & copy model: Z01 and dictionary, ``copy $=$ generation'', share $\tfrac23$ set, sign bit set (S$\hat A$ $\Leftrightarrow$ position (N), labelled by the fourth complement direction; unchanged setting S4, the assignment generation $\to$ copy is the bit B4 (H452--H467); no reason found, no damping selects it; read off the data), not blind; minimal: tree and $K_2$ set; H9: $\bsym^2$ (postulate), post hoc; H176 fitted direction\\
+$\sin^2\theta_{13}$ & copy model $0.02180$ (a prediction); $0.0223$ (H176); $0.0216$ (H207) & H261; H176; H207 & as above; $\theta_{13}$ an output of the share $\tfrac23$, not an input; H207 partly not blind\\
+$\sin^2\theta_{23}$ & copy model $0.49449$; $0.4954$ (H176); $0.4945$ (H207); $\le0.54$ (H42); $[0.49,0.50]$ (H46) & H261; H176, H207; H42, H46 & set readouts; $\bsym$ from the postulate (H46)\\
+$\delta_{\rm CP}$ & copy model $|\delta|=101.5^\circ$, sign not fixed by the register (with H125 about $258.5^\circ$); H176 $|\sin\delta|\approx0.977$, with H125 about $258^\circ$ ($257.71^\circ$ for the one-field form; the $282^\circ$ printed before was an error); $\sin\delta<0$ (H125) & H261, H268; H176; H125 & in the full model the sign follows from S6, S8 and B4 ($\sin\delta_{\rm CP}=-0.97989$, $258.49^\circ$; H468), backward checked, not blind; B2 struck; the one-field row H176 is a detached fit candidate (k373), not a position of the full model (H469); both branches give the same modulus rows (H324); relative to the time direction of its own branch $\sin\delta<0$ ($258.5^\circ$) under three settings (H325; prior odds $\tfrac12$); H125 rests on S1 (a bridge statement to the quark side), the same-side setting and the Dixon dictionary, which excludes the copy dictionary (H342)\\
+$\Omega_m$ (flat $\Lambda$CDM) & $\bsym^2=0.30185$ & H96 & $\bsym$ from the postulate; $\Omega_M=\bsym^2$ set, today only (way-out (a)); a running $\bsym$ not adopted (H323)\\
+$m_W$ & $80.3615\pm0.0018$\,GeV & H15 & $\gamma_L$ (mutual Lorentz factor of M and $\bar{\mathrm M}$) from the postulate; $\cot\theta_W=\gamma_L$ set, post hoc; $m_Z$ measured\\
+$m_\tau$ & $1776.969$\,MeV (Koide; not blind); alternative $1777.134$\,MeV & H227; H102 & $K=\tfrac23$ postulate, fixed as a reading under the swap $X$ (H317, H322), exact from the equal standing of the frames and one set sign, not adjusted (H386), lightlike in the plane $(1,J)$ (rewriting, H471, H472); $m_e$, $m_\mu$ measured; the alternative post hoc\\
+\bottomrule
+\end{tabularx}
+\caption{Predictions of version 1.7.0, as of 5 December 2026 (Companion v5.11.0, register \rnd{v5-r28}; rows and values those of \rnd{r80} with
+\rnd{r81}.8, unchanged in \rnd{r85} with \rnd{r86}.14, in \rnd{v5-r05} and in \rnd{v5-r18}, except the printed quadrant of the row $\delta_{\rm CP}$; H112 and H105 as in the text). The rows are not independent: H15, H46 and H96 share the counting core; H9, H96 and H112 share
+$\bsym^2$; the readings of each angle exclude one another (the minimal and the copy-model value of $\theta_{12}$ are two points of one family,
+$a=0$ and $a=-31.13^\circ$); the copy-model values come from one computation (variant V1 of H261), are not blind and count only against data
+published after version 1.3.0 (Companion v5.7.0). As printed in version 1.7.0.}
+\label{tab:changes-pred170}
+\end{table}
+
 \subsection{The prediction register of version 1.6.0}
 \label{sec:changes-register160}
 
 Reproduced as printed in version 1.6.0 (4~December 2026,
 \href{https://doi.org/10.5281/zenodo.24830839}{10.5281/zenodo.24830839}), which stated the model of Companion v5.10.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24830837}{10.5281/zenodo.24830837}; register \rnd{v5-r18}); only the table label and the
-cross-references are adapted. Every value stands in version 1.7.0; the descriptions listed in Appendix~\ref{sec:changes-170}(b) changed, and the
+cross-references are adapted. Every value stands in versions 1.7.0 and 1.8.0; the descriptions listed in Appendix~\ref{sec:changes-170}(b) changed, and the
 $\delta_{\rm CP}$ row printed ``about $282^\circ$'' for the H176 part, which is an error corrected in version 1.7.0 to $257.71^\circ$ (Appendix~\ref{sec:changes-170}(a$'$)); it is left as printed here. The
 common remarks of 1.6.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the changed descriptions.
 
@@ -427,7 +470,7 @@ published after version 1.3.0 (Companion v5.7.0). As printed in version 1.6.0, i
 Reproduced as printed in version 1.5.0 (2~December 2026,
 \href{https://doi.org/10.5281/zenodo.24749857}{10.5281/zenodo.24749857}), which stated the model of Companion v5.9.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833}; register \rnd{v5-r05}); only the table label and the
-cross-references are adapted. Every row and value stands in versions 1.6.0 and 1.7.0; only the descriptions listed in Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
+cross-references are adapted. Every row and value stands in versions 1.6.0 to 1.8.0; only the descriptions listed in Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
 common remarks of 1.5.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the changed descriptions.
 
 \begin{table}[htp]
@@ -466,7 +509,7 @@ published after version 1.3.0 (Companion v5.7.0).}
 Reproduced as printed in version 1.4.0 (30~November 2026,
 \href{https://doi.org/10.5281/zenodo.24685199}{10.5281/zenodo.24685199}), which stated the model of Companion v5.8.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.24685167}; register \rnd{r85} with addendum \rnd{r86}.14); only the table label is
-adapted. Every row and value stands in versions 1.5.0, 1.6.0 and 1.7.0; only the descriptions listed in Appendix~\ref{sec:changes-150}(b)(vii), Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
+adapted. Every row and value stands in versions 1.5.0 to 1.8.0; only the descriptions listed in Appendix~\ref{sec:changes-150}(b)(vii), Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
 common remarks of 1.4.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the five changed
 descriptions.
 
@@ -506,7 +549,7 @@ published after version 1.3.0 (Companion v5.7.0).}
 Reproduced as printed in version 1.3.0 (29~November 2026,
 \href{https://doi.org/10.5281/zenodo.24648450}{10.5281/zenodo.24648450}), which stated the model of Companion v5.7.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448}; register \rnd{r80} with \rnd{r81}.8); only the table label and the
-cross-references are adapted. Every row and value stands in versions 1.4.0 to 1.7.0; only the descriptions listed in
+cross-references are adapted. Every row and value stands in versions 1.4.0 to 1.8.0; only the descriptions listed in
 Appendix~\ref{sec:changes-140}(b)(v), Appendix~\ref{sec:changes-150}(b)(vii), Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)).
 
 \begin{quote}\small
@@ -604,6 +647,10 @@ uncertainty of about $0.05$\,MeV. The register adds no derivation, no guard is s
 
 \subsection{Earlier versions}
 \label{sec:changes-earlier}
+
+\paragraph{1.7.0} (5~December 2026, \href{https://doi.org/10.5281/zenodo.24867378}{10.5281/zenodo.24867378}; Companion v5.11.0, layers
+\rnd{v5-r19}--\rnd{v5-r28}). Brought the strikes of B2, B1 and S9 and Z5 as the bit B4 (seed list six numbers, one bit, eight settings), the counting rule as a conformal weight, the sign of $\delta_{\rm CP}$ in the full model, the energy leak between M and T and the register of v5.11.0 (with the corrected quadrant of H125) into the main text; changes against 1.6.0 in
+Appendix~\ref{sec:changes-170}, its register in Appendix~\ref{sec:changes-register170}.
 
 \paragraph{1.6.0} (4~December 2026, \href{https://doi.org/10.5281/zenodo.24830839}{10.5281/zenodo.24830839}; Companion v5.10.0, layers
 \rnd{v5-r06}--\rnd{v5-r18}). Brought the seed list as yardstick, the parts of the counting postulate, depth and wall to M, the quarter phase $W$, the charge axis, the graviton, the seed landscape and the register of v5.10.0 into the main text; changes against 1.5.0 in
