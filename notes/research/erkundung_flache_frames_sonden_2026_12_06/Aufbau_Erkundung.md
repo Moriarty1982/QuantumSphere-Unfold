@@ -809,7 +809,7 @@ Marc 23:23 UTC (Karte „C/t³ im Kreuzterm“). Ordner `kreuzterm_c/`.
 
 Einordnung: Die Stufe ist ein Effekt der führenden Ordnung (Gleichrichter aus Punkt 70). C/t³ wählt nur den Zustand, mit dem der Lauf in den ersten Takt geht. Seed-Liste gleich, OP5 offen.
 
-## 78. Eine gezielte Drehung trifft den Kegel m > 0 meist in einem Takt (Test H535)
+## 79. Eine gezielte Drehung trifft den Kegel m > 0 meist in einem Takt (Test H535)
 
 Marc (Karte „Kegel m > 0 gezielt treffen“ nach Punkt 76). Test H535, Ordner `kegel_gezielt_h535/` (Vorab 42ed3a91, k767, Gegenprobe Wolfram). Ergebnis **trägt teilweise**.
 - Saat 535 (146 Treffer). An der ersten Nullstelle von J trifft in 58,9 % mindestens ein W_k den Kegel m > 0 (K1 erfüllt); mit freiem Winkel R_k(α) in 90 %.

@@ -7,8 +7,8 @@
 
 ## 07.12.2026 · H535 (Kegel m > 0 gezielt) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
-- **H535** (k767, Vorab 42ed3a91, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_gezielt_h535/`, Punkt 78): trägt teilweise. Saat 535: an der ersten Nullstelle trifft ein W_k den Kegel m > 0 in 58,9 % (freier Winkel 90 %); R_m hält 65 % bis 32, Median 1 Takt (R* 100 %, 5 Takte); nachträglich R_m′ (nur helfende Drehungen) 100 %, Median 1 Takt.
-- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Punkte 76–78 und H535 in keiner Runde (nächste Runde v5-r45). Nächste freie Nummern ab H536, k768 (gegen main und offene Zweige prüfen).
+- **H535** (k767, Vorab 42ed3a91, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_gezielt_h535/`, Punkt 79): trägt teilweise. Saat 535: an der ersten Nullstelle trifft ein W_k den Kegel m > 0 in 58,9 % (freier Winkel 90 %); R_m hält 65 % bis 32, Median 1 Takt (R* 100 %, 5 Takte); nachträglich R_m′ (nur helfende Drehungen) 100 %, Median 1 Takt.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Punkte 76, 77 und 79 und H535 in keiner Runde (nächste Runde v5-r45). Nächste freie Nummern ab H536, k768 (gegen main und offene Zweige prüfen).
 
 ## 07.12.2026 · Punkt 76 (Coleman-Bounce) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
