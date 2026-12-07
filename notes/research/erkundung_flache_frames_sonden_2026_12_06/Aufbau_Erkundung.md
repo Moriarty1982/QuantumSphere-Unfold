@@ -509,3 +509,13 @@ zwölf unveränderten Richtungen (Frequenz 1, J quadratisch ⇒ Takt 2), nicht �
 zusätzliche Häufungen bei ≈ 4,55 und ≈ 5,95 (Abstand ≈ 1,4), aus keiner einfachen Kombination von 1, ν₊, ν₋ erklärt (offen). Bei ω = +0,25 bleiben einzelne Läufe bis ≈ 16,5.
 
 Einordnung: Die Frequenzformel ist exakt und erklärt die Asymmetrie in ω; die Stufen von t₀ kommen vom unveränderten Takt π. Seed-Liste gleich (6/1/8).
+
+## 59. Drehung durch die Zeit aus Nullteilerpaaren (Test H527)
+
+Marc 04:11 (Karte „Drehung aus Nullteilerpaaren (H527)“): Test H527, Ordner `nullteiler_drehung_zeit_h527/` (Vorab 7e783bf, k759, Gegenprobe Wolfram). Ergebnis **trägt**.
+Die Vierteldrehung eines Nullteilers Q = exp((π/2) L(ẑ)) lässt den 4-dimensionalen Kern stehen; L(ẑ) hat drei Frequenzen 0, 1, √2 (Vorab-Erwartung „nur 0 und 1“ war falsch),
+Q hat unendliche Ordnung. Trotzdem gilt für jedes k = 9 … 15 exakt W_k = Q_L(ẑ₁)Q_L(ẑ₂)Q_L(ẑ₃)·Q_R(ẑ₃)Q_R(ẑ₂)Q_R(ẑ₁): drei Nullteiler-Vierteldrehungen von links,
+dieselben rückwärts von rechts, Länge 6 (kürzer nicht). W_k lässt 14 Richtungen stehen (Austritt = Eintritt) und dreht e₀ in e_k; W_k² = H_S = L_k R_k ist die
+Zeitumkehr des Umlaufs mit Seitenwechsel aus H524. Nachträglich: L(ẑ), R(ẑ) vertauschen, der Links-Teil allein bewegt alle 16 Richtungen, erst der gespiegelte
+Rechts-Teil hebt die √2-Drehungen auf. Marcs Regel aus Punkt 7 hat damit einen exakten Träger in den Nullteilern (nicht in den Vierteldrehungen der Einheiten,
+Punkt 55). Seed-Liste gleich (6/1/8).

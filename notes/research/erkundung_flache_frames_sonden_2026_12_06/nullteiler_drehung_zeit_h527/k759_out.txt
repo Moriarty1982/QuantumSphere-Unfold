@@ -1,0 +1,24 @@
+Nullteiler-Diagonalen 84, Assessoren 42
+Frequenzen von L(ẑ), R(ẑ) (Wurzeln der Eigenwerte von −M²), Häufigkeit: {(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.414214), np.float64(1.414214), np.float64(1.414214), np.float64(1.414214)): 168}
+Erwartung der Vorab-Notiz L(ẑ)³ = −L(ẑ): False (nicht erfüllt: es gibt drei Frequenzen 0, 1, √2)
+Kern 4-dimensional: True | e0 im Kern: False
+Q = exp((π/2) M) = P₀ + M P₁ + cos(π/√2) P₂ + sin(π/√2) M P₂/√2: True
+Q orthogonal, det 1: True | Q lässt den Kern fest (Austritt = Eintritt dort): True
+Q hat unendliche Ordnung (Eigenwerte e^{±iπ/√2} auf dem √2-Teil, π/√2 kein rationales Vielfaches von π) ⇒ G_Z unendlich, Abschluss entscheidet nicht.
+Lie-Algebra: Spann der L(ẑ), R(ẑ) Dimension 28, erzeugte Algebra Dimension 120 (so(16) = 120) ⇒ Zariski-Abschluss voll, keine Polynom-Invariante trennt W_k.
+Spezialisierung u = e^(iθ) → 1 (Homomorphismus, da e^(iπ/√2) transzendent): Bildgruppe > 200000 Elemente, nicht endlich erkannt
+Spezialisierung u = e^(iθ) → i (Homomorphismus, da e^(iπ/√2) transzendent): Bildgruppe > 200000 Elemente, nicht endlich erkannt
+Invariante: keine gefunden (Lie-Algebra voll, Spezialisierungen nicht klein). Nach Vorab-Regel Wortsuche.
+Kontrolle W_k² = H_S = L_k R_k: True
+Kugeln: |B≤1| = 337, |B≤2| = 112309 (mit Einheit)
+|B≤3| (Hash) = 37407637  (217 s)
+K1-Suche (Länge ≤ 6, 37848133 Elemente A): Hash-Treffer je k: {9: 12288, 10: 12288, 11: 12288, 12: 12288, 13: 12288, 14: 12288, 15: 12288}  (622 s)
+Kontrolle timesW = A⁻¹ W_k: True
+K1 exakt bestätigt je k (bis Länge 6): {9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True}
+K2-Suche: U ∈ B≤3 mit U² = H_S, Anzahl je k: {9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0}
+K1 (alle k = 9..15, bis Länge 6): True; K2 (bis Länge 3 bzw. über K1): True
+Urteil nach Vorab-Regel: trägt (Wortsuche, nicht entschieden über Länge 6 hinaus)
+
+Nachtrag zum Wortlaut (nach dem Lauf, Skript-Text angepasst, Zahlen unverändert):
+- Zeile „Lie-Algebra … ⇒ Zariski-Abschluss voll, keine Polynom-Invariante trennt W_k“: der zweite Teil folgt aus der Lie-Algebra nicht (Q hat auf dem Frequenz-1-Teil Ordnung 4). Gemeint und belegt ist nur: die stetige Gruppe enthält W_k trivial; über die diskrete Gruppe sagt das nichts.
+- „K1 exakt bestätigt“ beruht hier auf Hash-Werten (auch die Zerlegung X = C·D). Exakt geprüft sind die Wörter in k759c_out.txt (Abweichung < 5·10⁻¹⁵) und in Wolfram symbolisch (k759b_out.txt).
