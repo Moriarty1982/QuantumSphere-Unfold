@@ -809,3 +809,20 @@ Marc 23:23 UTC (Karte „C/t³ im Kreuzterm“). Ordner `kreuzterm_c/`.
 
 Einordnung: Die Stufe ist ein Effekt der führenden Ordnung (Gleichrichter aus Punkt 70). C/t³ wählt nur den Zustand, mit dem der Lauf in den ersten Takt geht. Seed-Liste gleich, OP5 offen.
 
+## 79. Eine gezielte Drehung trifft den Kegel m > 0 meist in einem Takt (Test H535)
+
+Marc (Karte „Kegel m > 0 gezielt treffen“ nach Punkt 76). Test H535, Ordner `kegel_gezielt_h535/` (Vorab 42ed3a91, k767, Gegenprobe Wolfram). Ergebnis **trägt teilweise**.
+- Saat 535 (146 Treffer). An der ersten Nullstelle von J trifft in 58,9 % mindestens ein W_k den Kegel m > 0 (K1 erfüllt); mit freiem Winkel R_k(α) in 90 %.
+- Regel R_m (größtes m nach W_k): 65 % bis t = 32, dann im Median nach 1 Takt (R* aus H534: 100 %, 5 Takte). K2 (≥ 90 %) nicht erfüllt: Findet R_m kein W_k mit m > 0, wählt sie W₈, das J = 0 lässt, und der Lauf endet.
+- Nachträglich: Mit der Bedingung J > 0 (größtes m unter helfenden Drehungen) 100 % auf Saat 535 und 534, im Median 1 Takt.
+
+Einordnung: Die fünf Takte aus H534 folgen aus der Regel „größtes J“, nicht aus dem Lauf; wer auf m zielt, braucht meist einen Takt. Regel und Erzeuger bleiben gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
+
+
+## 80. Gezielt auf m unter helfenden Drehungen: hält auf frischen Daten in ein bis zwei Takten (Test H536)
+
+Marc (Karte „Regel R_m′ blind prüfen“ nach H535). Test H536, Ordner `rm_strich_blind_h536/` (k768). Die Regel stammt nachträglich aus H535; blind ist nur die Saat.
+- Saat 536 (105 Treffer): R_m′ (größtes m unter den W_k mit J > 0 danach) hält J bis t = 32 in 100 %, Median 2 Takte, genau ein Takt 48,6 % (K1, K2 erfüllt, trägt).
+- Zufällige helfende Drehung ebenfalls 100 %, aber Median 4 (höchstens 27); R* aus H534 Median 5. Saat 537: 100 %, Median 1, ein Takt 61 %.
+
+Einordnung: Das Ziel m verkürzt den Weg in den Kegel; dass jede helfende Drehung hält, bleibt (H534). Regel gesetzt, Seed-Liste gleich (6/1/8), OP5 offen.

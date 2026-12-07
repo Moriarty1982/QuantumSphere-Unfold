@@ -5,6 +5,16 @@
 - **Punkt 77** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`): Die erste Ordnung in C/t³ ist geschlossen (Ci/Si, Wolfram). Ab dem ersten Takt ändert C die t₀ nur um 0,003, mit erster Ordnung bleibt 1e-4. Die Stufe 6,78 folgt aus der führenden Ordnung (99,9 %). C wirkt vor dem ersten Takt: Das reine Modell trifft 92 %, mit erster Ordnung 98 %.
 - Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H535, k767). Punkt 77 steht in keiner Runde (nächste Runde v5-r45).
 
+## 07.12.2026 · H536 (R_m′ blind) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **H536** (k768, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rm_strich_blind_h536/`, Punkt 80): trägt. Saat 536 (105): R_m′ 100 % bis 32, Median 2 Takte, ein Takt 48,6 %; zufällige helfende Drehung Median 4, R* 5; Saat 537 Median 1.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Punkte 76, 77, 79, 80 sowie H535, H536 in keiner Runde (nächste Runde v5-r45; Punkt 78 Frame-Thread). Nächste freie Nummern ab H537, k769 (gegen main und offene Zweige prüfen).
+
+## 07.12.2026 · H535 (Kegel m > 0 gezielt) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **H535** (k767, Vorab 42ed3a91, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_gezielt_h535/`, Punkt 79): trägt teilweise. Saat 535: an der ersten Nullstelle trifft ein W_k den Kegel m > 0 in 58,9 % (freier Winkel 90 %); R_m hält 65 % bis 32, Median 1 Takt (R* 100 %, 5 Takte); nachträglich R_m′ (nur helfende Drehungen) 100 %, Median 1 Takt.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Punkte 76, 77 und 79 und H535 in keiner Runde (nächste Runde v5-r45). Nächste freie Nummern ab H536, k768 (gegen main und offene Zweige prüfen).
+
 ## 07.12.2026 · Punkt 76 (Coleman-Bounce) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **Punkt 76** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/coleman_bounce/`, Marc Karte „Coleman-Bounce rechnen“): kein Bounce im Kern-Paar (linear, hermitesch, d⟨H⟩/dτ = −2 Var H), kein falsches Vakuum, euklidischer e₈-Anteil sinh/√cosh ohne e^(−B), keine Zahl für Λ (nur Λ_eff·t² = 1/3, Datenwahl). Keine H-Nummer vergeben (nicht blind).
