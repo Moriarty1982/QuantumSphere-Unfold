@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Runde v5-r38 (H524, Punkt 55, H526) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Runde v5-r38** eingebaut (Karte des Autors 07.12.2026): Schicht `sec:v5-r38-side-switch-time-rotation` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r38.1 H524 widerlegt, v5-r38.2 Punkt 55 Erkundung, v5-r38.3 H526 widerlegt), Ordner `notes/research/v5_r38_seitenwechsel_zeitdrehung/`, Eintrag `layer-v5-r38-side-switch-time-rotation` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r39), Wiki.
+- Befund in einem Satz: Die Zeitumkehr des Nullteiler-Umlaufs mit Seitenwechsel ist L_k R_k und keine Hälfte einer Drehung aus Vierteldrehungen; die stetige Drehung verkürzt den OP5-Lauf.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r39; nächste freie Nummern ab H527, k759 (gegen main und offene Zweige prüfen).
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r38 nachgezogen. Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · Seed-Liste: Wortlaut von Z1 nach H519 · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - Entscheidung des Autors (Karte „T-Regel in Seed-Liste umschreiben“): In `notes/research/Seed_Liste.md` nennt Z1 die Zahl im Nenner von γ_L als eingefrorenen Zustand der S2-Leiter (Restentropie je Fläche, nur Grundstufe j = ½) statt als zweite Zählung (ABCK). Nur Umbenennung, Zahl gleich (6/1/8), keine Zahl ändert sich, Register v5.11.0 unverändert, OP1 offen. Kein neuer Test, keine Runde.

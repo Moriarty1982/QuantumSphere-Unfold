@@ -8502,3 +8502,110 @@ R_{\rm glob}^{(v5\text{-}r37,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r38 Source-Only: The Side-Switch Circuit and Rotations through Time}
+\addcontentsline{toc}{section}{v5-r38 Source-Only: The Side-Switch Circuit and Rotations through Time}
+\label{sec:v5-r38-side-switch-time-rotation}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r36 (Section~\ref{sec:v5-r36-lambda-window-zero-divisor-cycles}) recorded that on the \(42\) two-index cycles of the sedenion zero divisors a circuit with exactly one edge on the other side reverses exactly one pair of directions; with the switched edge at the start the pair is \(\{e_0,e_k\}\), and the reading (not tested) was that this is ``almost'' the author's rotation with exit equal to entry, the remaining reversal being a time reversal that the exploration allows when a rotation removes it (point 7).  On 7 December 2026 two tests with advance notes and one exploration followed: H524 (advance note \texttt{1b7fc24}; point 54) asks whether the edges of the cycle carry this reversal as half of a rotation through time; the exploration point 55 asks the same for the group of all thirty quarter turns; H526 (\texttt{d793a89}; point 56) puts the continuous rotation in the plane \((e_0,e_k)\) into the OP5 probe run.  All three are in \#842 (merged \texttt{ff8b9df}).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r38 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}) and of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) are not touched: no row moves, no value moves.
+
+The notation of layer v5-r36 is used: \(L_a=L(e_a)\), \(R_a=R(e_a)\) the quarter turns (\(L_a^2=R_a^2=-1\)); a two-index cycle \(p\to p\oplus k\to p\oplus m\to p\oplus k'\to p\) with \(m=k\oplus k'\), start \(p\) the smallest node; \(H_S=L_{k'}L_kL_{k'}R_k\) the circuit with the first edge on the right; \(W_k\) the quarter rotation in the plane \((e_0,e_k)\) (\(e_0\mapsto e_k\), \(e_k\mapsto-e_0\), all other units fixed); \(X_k\) its generator (\(\exp(\tfrac\pi2X_k)=W_k\)); \(G_c=\langle L_k,L_{k'},R_k,R_{k'}\rangle\).  OP5 run as in H514: \(iu'=[M+C/t^3]u\), class B, seed \(514\), \(e_8\) as taking core probe, window up to \(t=8\).  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r38 strand A: the circuit and the quarter turns (H524, point 55)}
+\label{subsec:v5-r38-circuit}
+
+\paragraph{Theoremlet v5-r38.1 (H524, k756 in Python, k756b in Wolfram Language, k756c after the computation; advance note \texttt{1b7fc24}; scripts \texttt{k756\_\allowbreak seitenwechsel\_\allowbreak start\_\allowbreak h524.py}, \texttt{k756b\_\allowbreak gegenprobe.wl}, \texttt{k756c\_\allowbreak wurzeln.py}; dated 7 December 2026).  Refuted.}
+Do the edges of the cycle carry the reversal \(H_S\) as half of a rotation through time?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Controls (not blind): \(H_S=\mathrm{diag}(-1\text{ on }e_0,e_k)=L_kR_k\) on all \(42\) cycles, since \(e_k(e_je_k)=-e_k(e_ke_j)=e_j\) for \(j\notin\{0,k\}\); with the switch at edge \(j\) the circuit is \(B_j^{-1}(L_aR_a)B_j\), \(B_j\) the edges before the switch (the pairs of v5-r36.5).
+\item[(B)] K1 (\(W_k\in G_c\)): \(0\) of \(42\); \(G_c\) has order \(64\) on every cycle; not met.
+\item[(C)] K2 (the half circuit \(Y=L_{k'}R_k\) satisfies \(Y^2=H_S\)): \(0\) of \(42\); not met.  Both unchanged over \(200\) random basis sign conventions (seed \(524\)).
+\item[(D)] After the computation: \(G_c\) contains no \(g\) with \(g^2=H_S\); the centralizer of \(H_S\) in \(G_c\) has \(32\) elements.
+\end{enumerate}
+Verdict: refuted.  \emph{Meaning:} the reversal of the side-switch circuit is \(L_kR_k\), a reflection of the pair \((e_0,e_k)\) from both sides, and not a rotation through time built from the edges of the cycle in two equal steps.  Seed list: unchanged.
+
+\paragraph{Exploration v5-r38.2 (point 55, \texttt{k\_\allowbreak grossgruppe.py}, \texttt{k\_\allowbreak grossgruppe\_\allowbreak b.wl}; no advance note; dated 7 December 2026).  Exploration (exact).}
+Every quarter turn is a signed translation \(e_j\mapsto\pm e_{j\oplus a}\); the group generated by all thirty quarter turns \(\{L_a,R_a\}\) has order \(2^{19}=524\,288\) (sixteen translations, \(2^{15}\) sign patterns each; Python and Wolfram as a permutation group on \(32\) points).  \(W_k\) exchanges only \(e_0\) and \(e_k\), so it is no translation and lies in no group of quarter turns; every element that maps \(e_0\) to \(\pm e_k\) moves all sixteen units.  A square root of \(H_S\) would have to be a translation by \(k\) with equal signs on the pairs \((j,j\oplus k)\) and opposite signs on \((e_0,e_k)\) (\(2^8=256\) candidates for each \(k\)); for \(k=9,\dots,15\) none lies in the group, while \(H_S\) does.  \emph{Finding:} the question left open in H524 is closed negatively; with quarter turns alone the reversal of the circuit is not half of a rotation through time.
+
+\subsection*{v5-r38 strand B: the continuous rotation in the OP5 run (H526)}
+\label{subsec:v5-r38-op5}
+
+\paragraph{Theoremlet v5-r38.3 (H526, k758 in Python, k758b in Wolfram Language; advance note \texttt{d793a89}; scripts \texttt{k758\_\allowbreak zeitdrehung\_\allowbreak op5\_\allowbreak h526.py}, \texttt{k758b\_\allowbreak gegenprobe.wl}; dated 7 December 2026).  Refuted.}
+Does the continuous rotation \(\exp(\theta X_k)\), whose half turn \(\exp(\pi X_k)=H_S\) is the reversal of the circuit, keep \(J\) positive in the OP5 probe run when added as \(M_\omega=i(S/\sqrt{15}+\omega X_k)\)?
+\begin{enumerate}[leftmargin=2em]
+\item[(A)] Controls: \(\omega=0\) reproduces H514 (\(122\) hits, median \(t_0=2.404\), none positive up to \(8\)); \(X_k\) antisymmetric and \(\exp(\pi X_k)=H_S\) for \(k=9,\dots,15\); \((S/\sqrt{15}+X_k)^2\ne-1\) (the term costs the quarter turn); Wolfram recomputes one hit (\(k=11\), \(\omega=1\)): \(t_0=1.92965\) as in Python.
+\item[(B)] K1 (\(\omega=1\), median \(t_0\ge3.0\) for at least five of the seven \(k\)): \(0\) of \(7\) (median \(1.715\)--\(1.725\), \(233\)--\(252\) hits); not met.
+\item[(C)] K2 (\(\omega=1\), \(J>0\) up to \(t=8\) in at least \(25\,\%\) of the hits for at least five \(k\)): \(0\) of \(7\) (\(0\,\%\)); not met.
+\item[(D)] After the computation: at \(\omega=\tfrac12\) the median is \(1.85\)--\(1.88\) and \(3\)--\(6\,\%\) of the hits stay positive up to \(8\); whether there is a window in \(\omega\) is not tested.
+\end{enumerate}
+Verdict: refuted.  \emph{Meaning:} the continuous rotation through time acts as an additional coupling of the core \(e_0\) to one probe; it roughly doubles the hits at \(t=\tfrac12\) but lets \(J\) drain faster.  The rule ``time reversal allowed when a rotation removes it'' finds no dynamic carrier here.  \emph{Limits:} random draws (seed \(514\)), window censored at \(t=8\), two values of \(\omega\).  Seed list: unchanged; a strength \(\omega\) would be a new set number.
+
+\subsection*{v5-r38 frames}
+\label{subsec:v5-r38-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+side-switch circuit, quarter-turn groups (H524, point 55) & algebra side \(\mathbb S\), signed permutations of the sixteen units (no physical frame) & compared only with the edge groups of the cycle and of all quarter turns\\
+continuous rotation in the plane \((e_0,e_k)\) in the OP5 run (H526) & OP5 comparison model in the probe space (flat picture, algebra side \(\mathbb S\)) & compared only with H514; no value for \(\Lambda\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r38 register entries}
+\label{subsec:v5-r38-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r38\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18) and v5.11.0 (v5-r28) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+H524, H526 & both refuted\\
+time reversal of the side-switch circuit & \(L_kR_k\); no rotation through time from quarter turns, none in the OP5 run\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r38 notes}
+\label{subsec:v5-r38-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/}: \texttt{seitenwechsel\_\allowbreak start\_\allowbreak h524/} (k756), \texttt{zeitdrehung\_\allowbreak op5\_\allowbreak h526/} (k758), each with the advance note (committed before the computation), the result note, the scripts with their outputs and the Wolfram cross-check with its output; point 55 as \texttt{k\_\allowbreak grossgruppe.py} and \texttt{k\_\allowbreak grossgruppe\_\allowbreak b.wl} with outputs; points 54 to 56 in \texttt{Aufbau\_\allowbreak Erkundung.md}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy DOP853, group closure on signed translations) and Wolfram Language as the independent cross-check (independent Cayley--Dickson product, permutation groups on \(32\) points, one OP5 hit with NDSolve); Qiskit not used.  Limits: random draws (seeds \(514\) and \(524\)), window up to \(t=8\); Wolfram outputs transferred by hand; the first Wolfram run of point 55 built a wrong candidate list and is discarded (stated in the output).  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r38\_\allowbreak seitenwechsel\_\allowbreak zeitdrehung/}.
+\par}
+
+\subsection*{v5-r38 ledger and guard update}
+\label{subsec:v5-r38-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r38}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r38,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r38}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
