@@ -254,6 +254,10 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 - Dafür braucht es weder eine Taktlänge noch Vorausschau, aber beide Hälften der Sonden.
 - Gesetzt bleibt die Regel. OP5 bleibt offen, J beschränkt.
 
+**H535 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Eine gezielte Drehung trifft den Kegel m > 0 meist in einem Takt (trägt teilweise; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_gezielt_h535/`).
+An der ersten Nullstelle von J führt in 58,9 % ein W_k direkt in den Kegel (freier Winkel 90 %); die Regel „größtes m“ hält J in 65 % bis 32 nach im Median einem Takt, nachträglich mit J > 0 als Bedingung 100 %.
+Die fünf Takte aus H534 folgen aus der Regel „größtes J“. Regel gesetzt, OP5 bleibt offen.
+
 **Erkundung Punkt 76 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Kein Coleman-Bounce im Kern-Paar (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/coleman_bounce/`).
 Der Sonden-Lauf ist linear und bei festem t hermitesch; ⟨H⟩ fällt unter dem euklidischen Fluss monoton, daher gibt es keinen Bounce und kein falsches Vakuum im Kern.
 Ohne Skala der Laufzeit folgt keine Zahl für Λ (nur Λ_eff·t² = 1/3 am de-Sitter-Augenblick, Datenwahl). Λ bleibt Eingabe, OP5 offen.
