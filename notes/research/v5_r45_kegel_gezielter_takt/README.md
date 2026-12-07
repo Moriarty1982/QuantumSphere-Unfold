@@ -15,6 +15,6 @@ Ordner (unter `notes/research/erkundung_flache_frames_sonden_2026_12_06/`): `col
 Kern:
 - **Hergeleitet (exakt):** die Struktur ohne Bounce (Punkt 76), die erste Ordnung im Kreuzterm (Punkt 77), das Kriterium m > 0 (Punkt 75, Voraussetzung von H535 und H536). **Numerisch:** alle Anteile, Mediane und die Takt-Muster (Punkte 77 bis 80). **Nachträglich gefunden:** die Regel R_m′ (aus H535 abgelesen, in H536 nur mit frischer Saat geprüft), Saat 537. **Gesetzt:** die Wahlregeln, Δ = π/2, die Erzeuger W_k, der Takt bei J = 0, Klasse B.
 - Wer gezielt auf m zielt und nur helfende Drehungen zulässt, ist meist nach einem bis zwei Takten dauerhaft im Kegel; die fünf Takte aus H534 sind Eigenschaft der Regel „größtes J“, nicht des Laufs. „Die Natur wählt so“ bleibt Lesart; J bleibt beschränkt, die Expansion bis t → ∞ ausgeschlossen.
-- Punkt 78 kommt vom Frame-Thread (Branch `claude/project-thread-yngx8t`, Commit 1180448c); die Überschrift dort nennt „82 %“, über sechs Saaten sind es 0,80.
+- Punkt 78 kommt vom Frame-Thread (PR #879, Squash 1becdca, Ordner `takt6_sprung/`); Überschrift „auf ≈ 80 % springt (Saat 534: 82 %)“.
 
 Guards unverändert; OP1–OP5, C5, C6/T2 offen (OP5 nicht geschlossen, kein Wert für Λ). Register v5.12.0 unverändert, Seed-Liste gleich. Keine Veröffentlichung, kein Zenodo-Schritt. Nächste Runde: v5-r46; nächste freie Nummern ab H537, k769 (gegen main und offene Zweige prüfen).

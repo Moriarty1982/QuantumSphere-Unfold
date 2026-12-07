@@ -4,9 +4,14 @@
 
 - **Runde v5-r45** eingebaut: Schicht `sec:v5-r45-cone-targeted-kick` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r45.1 Punkt 76, v5-r45.2 Punkt 77, v5-r45.3 Punkt 78, v5-r45.4 H535 / Punkt 79, v5-r45.5 H536 / Punkt 80), Ordner `notes/research/v5_r45_kegel_gezielter_takt/`, Eintrag `layer-v5-r45-cone-targeted-kick` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r46), Wiki, Preprint und OOTF.
 - Befund in einem Satz: Kein Coleman-Bounce im Kern-Paar (Punkt 76, exakt, Λ Eingabe); die Stufe bei 6,78 folgt auch mit C/t³ aus der führenden Ordnung (Punkt 77); der Sprung auf etwa 80 % im Kegel m > 0 nach Takt 6 ist das Ende der zwei häufigsten Takt-Muster der Regel aus H534, nicht hergeleitet (Punkt 78, numerisch); eine auf m gezielte Drehung trifft den Kegel an der ersten Nullstelle von J in 58,9 %, die Regel „größtes m“ hält 65 % (W₈-Abbrüche), nachträglich „größtes m unter helfenden Drehungen“ 100 % im Median 1 Takt (H535, trägt teilweise); diese Regel auf frischer Saat 105 von 105, Median 2 Takte (H536, trägt). Regel, Δ und Erzeuger gesetzt.
-- **Punkt 78** stammt aus dem Zweig `claude/project-thread-yngx8t` (Commit 1180448c), war beim Einbau noch nicht auf `main`; der Rundentext gibt ihn nach `Aufbau_Erkundung.md` und `takt6_sprung/README.md` dieses Zweigs wieder, die Dateien wurden nicht kopiert (Verweis auf `takt6_sprung/` gilt erst nach dessen Merge). Die Überschrift dort nennt „82 %“, über sechs Saaten sind es 0,80.
+- **Punkt 78** (Frame-Thread, PR #879 gemergt, 1becdca): Ordner `takt6_sprung/`; Überschrift jetzt „auf ≈ 80 % springt (Saat 534: 82 %)“, wie im Rundentext.
 - Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r46; nächste freie Nummern ab H537, k769 (gegen main und offene Zweige prüfen).
 - Artikel-Stand: Preprint (0.11.0, Entwurf danach) und OOTF (1.8.0, Entwurf danach) auf v5-r45 nachgezogen. Keine neue Version, keine DOI geändert.
+
+## 07.12.2026 · Punkt 78 (Sprung nach Takt 6) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 78** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt6_sprung/`): Der Sprung des Anteils im Kegel m > 0 auf ≈ 80 % nach Takt 6 ist echt (sechs Saaten, 774 Läufe). Er ist das Ende der zwei häufigsten Takt-Muster der Wahlregel aus H534 (KKOKOU, KKKOOK). Takt 3–6 kommen als Schwall in einer Senke von J und bauen m auf; die Phase allein erklärt es nicht. Numerisch, Einzelzustand in Wolfram geprüft.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkt 78 in keiner Runde (nächste Runde v5-r45). Punkte 79/80 und H535/H536 gehören dem Tunnel-Thread (PR #878).
 
 ## 07.12.2026 · Punkt 77 (C/t³ im Kreuzterm) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
