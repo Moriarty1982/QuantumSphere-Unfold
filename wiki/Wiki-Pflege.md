@@ -1490,3 +1490,7 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **07.12.2026, Companion-Runde v5-r40 (Punkte 60 bis 63):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme, Pruefbare-Vorhersagen und Forschungsstand ergänzt (inklusive Artikelstand); Register und Seed-Liste unverändert.
 
 **07.12.2026, Companion-Runde v5-r41 (H529, Punkte 64 bis 66):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen ergänzt; in Offene-Probleme und Forschungsstand die bestehenden H529-Absätze als Runde v5-r41 gekennzeichnet (Forschungsstand zusätzlich Artikelstand); Register und Seed-Liste unverändert.
+
+**07.12.2026, Vorbereitung v5.12.0 (Runden v5-r42 und v5-r43, Register v5.12.0):** Forschungsstand, Versionen-und-Quellen, Pruefbare-Vorhersagen und Hinweise-fuer-LLMs ergänzt: Register v5.12.0 übernimmt alle 27 Zeilen unverändert (keine Berichtigung); Companion v5.12.0, Preprint 0.11.0, OOTF 1.8.0 und QAM-Paper 1.5.0 vorbereitet, nicht veröffentlicht.
+
+**07.12.2026, Veröffentlichung v5.12.0:** Forschungsstand, Versionen-und-Quellen, Pruefbare-Vorhersagen und Hinweise-fuer-LLMs auf „veröffentlicht“ gesetzt, DOIs der vier Werke eingetragen (Companion 24949080, Preprint 0.11.0 24949073, OOTF 1.8.0 24949078, QAM-Paper 1.5.0 24949079).

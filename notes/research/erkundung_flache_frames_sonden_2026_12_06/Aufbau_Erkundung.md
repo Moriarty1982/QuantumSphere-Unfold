@@ -654,3 +654,70 @@ Marc 17:29 (Karte „Regel aus der Algebra herleiten“). Ordner `takt_regel/` (
   - Partner und e_k bleiben immer unten. Die Partner-Kurve ist die am stärksten negative (Mittel −0,062 gegen −0,04).
 
 Einordnung: Hergeleitet ist, warum nur S[e_k, e_A], S[e_k, e_B] und der CD-Partner zählen: Das ist die ℤ₃-Symmetrie von S um e_k, und sie erklärt auch, warum k selbst keine Rolle spielt. Welche Klasse oben landet, folgt aus dem Zusammenspiel der Spalten-Kurven mit dem Kern-Anteil; eine geschlossene Formel dafür gibt es nicht. Seed-Liste gleich (6/1/8), OP5 offen.
+## 67. Wortsuche gebaut, W₈ mit Länge 16 (Erkundung, ohne Vorab-Notiz, nach Punkt 63)
+
+Marc 16:00 („bau sie mal richtig, vielleicht können wir die dann später aufbohren“). Werkzeug `tools/wortsuche/` (Python-Paket, nur numpy, Tests und
+Workflow `wortsuche.yml`), Ordner `wortsuche_w8/`: `k_wortsuche_w8.py` (`_out.txt`, Wörter in `_woerter.json`), `k_suche_bis8_out.txt`, Wolfram-Gegenprobe
+`k_wortsuche_w8_b.wl` (`_b_out.txt`).
+
+**Die Engine.**
+- Exakt ohne Rundung: Mit N = X(e_i) ± X(e_j) hat A = N/√2 die Eigenwerte von A² gleich 0, −1, −2, daher Q = M₀ + c·M_c + s·M_s mit Einträgen in Z[√2]/16,
+  c = cos θ, s = sin θ, θ = π/√2. Ein Wort der Länge n ist ein trigonometrisches Polynom vom Grad ≤ n in θ. Weil e^{iθ} transzendent ist (Gelfond–Schneider),
+  gilt eine Wort-Gleichung genau dann, wenn sie für jedes θ gilt; geprüft wird an 2n + 1 rationalen Kreispunkten in Python-Ganzzahlen.
+- Dieselbe Rechnung modulo p (zwei Primzahlen < 2²⁴ mit √2 ∈ F_p, float64 exakt) für die Suche: Sie verliert keine Treffer, jeder Treffer wird exakt bestätigt.
+- 2688 Automorphismen (vorzeichenbehaftete Permutationen), Bahnvertreter der Anfänge, Mitte-Treffen mit Tabelle der Länge 3, Ebenen-Suche h(e_x ∧ e_y) = ±e_X ∧ e_Y,
+  Kürzen (frei, Vertauschungen, Guckloch), Bibliothek ganzzahliger Bausteine, Züge (Produkt, Konjugation, Drehungs-Konjugation), Strahlsuche mit
+  austauschbarer Bewertung (zum Ausbau), Wolfram-Export, Befehlszeile.
+- Kontrollen (Tests): W₉ bei Länge 6 (H527), kein W₈ bis Länge 8 (Punkt 62; jetzt 637 s statt etwa 8 h), 240 Sechser-Bausteine und W₈ = c W₉ c⁻¹ (Punkt 63).
+
+**Befund (exakt).**
+- Relationen der Länge 2: außer g g⁻¹ nur Q_L(ẑ)^{±1} Q_R(ẑ)^{±1} = Q_R(ẑ)^{±1} Q_L(ẑ)^{±1} (L(x), R(x) vertauschen, die Sedenionen sind flexibel) und
+  Q_L(ẑ)² = Q_R(ẑ)⁻² (die Halbdrehung Q_L Q_R aus Punkt 60 quadriert zu 1).
+- Ganzzahlige Bausteine: Wörter der Länge 2 geben 85 verschiedene Vorzeichen-Permutationen (die 84 Halbdrehungen und 1), Länge 3 keine neuen,
+  Länge 4 insgesamt 11 510 (vollständig); die gespiegelten Sechser bringen 140 weitere (zusammen 11 650).
+- **W₈ hat ein Wort der Länge 16.** Im Wort c·W₉·c⁻¹ aus Punkt 63 endet W₉ mit Q_R(e₁ − e₁₀) und c⁻¹ beginnt mit dessen Inversem; das Paar fällt weg.
+  Wolfram symbolisch exakt.
+- In der Familie h·u·h⁻¹ (u ein zyklisch gedrehtes Wort der Länge 6 für W_k^{±1}, k ≠ 8, also die Viertel-Drehung in der Ebene r⁻¹(e₀ ∧ e_k); alle 560
+  Bahnvertreter, 76 verschiedene Ebenen) braucht der Konjugator mindestens Länge 5 (vollständig bis 5 gesucht): 30 Ebenen haben einen der Länge 5, 46 keinen
+  bis Länge 5. Alle 864 880 Kandidaten haben nach dem Kürzen Länge 16. In dieser Familie ist 16 also das Kürzeste; ein zweites, anders gebautes Wort der Länge 16
+  ist Wolfram-bestätigt.
+- Die kürzeste Länge für W₈ liegt damit zwischen 9 und 16. Kürzer ginge nur mit einem Wort, das nicht von der Form „Konjugator · Drehwort der Länge 6 ·
+  Konjugator⁻¹“ ist (z. B. eine Viertel-Drehung in einer schiefen Ebene mit einem Wort kürzer als 6, oder ein ganz anderer Aufbau). Länge 9 vollständig
+  wäre mit der Engine etwa 336-mal Länge 8 (ca. 60 h auf einem Kern, über `--von/--bis` auf Actions-Jobs verteilbar).
+
+Einordnung: Werkzeug und Kürzung, kein neuer Strukturbefund über Punkt 63 hinaus. Seed-Liste gleich (6/1/8).
+
+## 68. Der Weg zu e₈ als Tunnelweg (Test H530)
+
+Marc 19:08 UTC („könnte es sein, dass die Natur diese Punkte nur wählt, wenn alle anderen Verbindungen zu sind?“; 19:09 „nach der Veröffentlichung“): Test H530,
+Ordner `tunnel_e8_h530/` (Vorab d4cd17e, k762, Gegenprobe Wolfram). Ergebnis **trägt** (nach Vorab-Regel, mit Einschränkungen).
+- Aufbau wie H529 (Klasse B, e₈ Kern-Sonde, 122 Treffer, Δ = π/2). An jedem Takt wählt eine gesetzte Regel unter „kein Takt“, den 14 gewöhnlichen Drehungen W_k
+  (k ≠ 8, Wortlänge 6) und W₈ (Wortlänge 16) die Option mit dem größten J am nächsten Takt; keine Kosten nach Wortlänge.
+- Alle offen: W₈ in 0 % der Läufe gewählt. 7, 11, 13, 14 gesperrt: 11 %, 34 %, 72 %, 100 %; alle gesperrt hält W₈ J im Median 0,98 länger (2,40 → 3,39).
+  Gleich mit Nebenregel, Δ = π/4 und mit cosh η bzw. γ_L skalierter Schwelle. T-Lesart: bei Δ = π/2 leer (Lauf endet vor dem ersten Takt), bei Δ = π/4 dasselbe Muster.
+- Einschränkungen: W₈ liegt am ersten Takt auf Rang 5–11 von 16 (nie unter den besten vier, immer vor „kein Takt“), ist also ein mittlerer Weg, kein letzter Ausweg.
+  Als stetige Kopplung läuft e₈ immer mit (Durchsatz gleich in allen Stufen; bei gesperrten Kanten oben–unten wird e₈ zum Abfluss). WKB-Form nicht vorhanden
+  (jede Teildrehung wird gewählt, keine mit S_E fallende Häufigkeit).
+- Nachträglich: Die Wahlregel hält mit allen Wegen offen J in 59 % bis t = 8 (fester Takt H529: 0 %). Die Teildrehung R₈(α) allein hält J bei α ≈ π/4 (5π/32–9π/32) in
+  61–71 % bis 8, bei α = π/2 nie.
+
+Einordnung: Die Tunnel-Lesart trägt in der Takt-Form als Reihenfolge der Wege, nicht als WKB-Gesetz. Wahlregel und Δ gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 69. Teildrehung um 45° im Kern-Paar (Erkundung, ohne Vorab-Notiz, nach H530)
+
+Marc 21:38 UTC (Karte „45°-Teildrehung erkunden“). Ordner `teildrehung_45/` (`k_teildrehung45.py`, `k_teildrehung45_c.py`, Gegenprobe Wolfram `k_teildrehung45_b.wl`).
+- **Exakt (Python und Wolfram):** Das Kern-Paar zerfällt unter 45° in zwei Kanäle. d₊ = (e₈ − e₀)/√2 koppelt in S nur an die obere Hälfte (je √2, unten 0),
+  d₋ = (e₈ + e₀)/√2 nur an die untere (je −√2, oben 0). Grund: Zeile e₀ ist gleichförmig −1, Zeile e₈ hat das τ-Muster (H514). Die Teildrehung R₈(π/4) bildet
+  e₈ auf d₊ und e₀ auf d₋ ab, dreht das Kern-Paar also genau in diese Kanäle.
+- **Ein einzelner Takt** R₈(α) bei t = ½ + π/2, danach nichts: J bleibt bis t = 8 positiv im Fenster α = 0,14π … 0,33π (Anteil ≥ halbes Maximum), am meisten bei
+  α = 0,20π (72 %). Der beste Winkel je Lauf liegt im Median bei 0,24π (≈ 43°). Bei α ≤ 0,10π und α ≥ 0,40π hält kein Lauf bis 8 (α = π/2 = W₈: Median 3,39).
+- **Die Kanal-Lage am Takt erklärt das Fenster nicht allein:** Der Winkel, der den Kern ganz in den oberen Kanal dreht, liegt im Median bei 0,10π (Korrelation mit dem besten
+  Winkel 0,52), und der Anteil im unteren Kanal ist bei Erfolg kaum kleiner (0,46 gegen 0,50). Die Wirkung hängt also an Phasen mit den Sonden, nicht nur am Gewicht.
+- **Takt an jedem Takt** (R₈(α) wiederholt, Δ = π/2): kein Lauf bis 8 für irgendein α; Fenster verschoben (Median 6,7 bei α ≈ 0,17–0,19π). Wiederholen hebt den Effekt auf
+  (wie die Takt-Folge in H529).
+- **Start schon im Kanal** (Kern-Anteil auf d₊, d₋, e₀, e₈ statt nur e₈, ohne Takt): d₊ gibt keinen einzigen Treffer der Start-Kriterien, d₋ 74 (Median 1,96),
+  e₀ 66 (1,91), e₈ 122 (2,40). Der obere Kanal hilft also nur als späte Drehung, nicht als Startlage.
+- **T-Lesart** (Δ = π/4, fester Takt): R₈(−π/4) verlängert (Median 4,04), R₈(π/4) nicht (1,92); der Kanal wechselt mit der Besetzungsumkehr die Seite, wie erwartet.
+
+Einordnung (Erkundung): Exakt ist nur die Kanal-Zerlegung des Kern-Paars unter 45° (d₊ oben, d₋ unten), sie ist die 45°-Lage des Kerns aus H290/H380 in der Sprache der
+Zeitmatrix S. Dass gerade ein einzelner Takt um ≈ 40° den Pfeil hält, ist numerisch und nicht hergeleitet; Takt-Zeitpunkt, Δ und Anzahl der Takte sind gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.

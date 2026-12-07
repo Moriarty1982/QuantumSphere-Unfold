@@ -1,0 +1,40 @@
+
+% ============================================================================
+\clearpage
+\section*{v5-r42 Source-Only: Thawing of the S2 Ladder (H528) and the Wording of Z1}
+\addcontentsline{toc}{section}{v5-r42 Source-Only: Thawing of the S2 Ladder (H528) and the Wording of Z1}
+\label{sec:v5-r42-thaw-ladder-z1}
+% ============================================================================
+
+\paragraph{Purpose.}
+On 7 December 2026 the question was tested whether \(\gamma_L\) can be read as the gain of information per area since the big bang (test H528, advance note committed before the computation, commit c5451769).  This layer also records the new wording of the seed-list entry Z1 after H519 (decision of the author, 7 December 2026).  The layer contains no computation of its own; the notes are \texttt{notes/\allowbreak research/\allowbreak hilbert\_\allowbreak shift\_\allowbreak felder\_\allowbreak 2026\_11\_24/\allowbreak auftauen\_\allowbreak leiter\_\allowbreak h528/} (script \texttt{k760\_\allowbreak auftauen.py}, cross-check \texttt{k760b\_\allowbreak gegenprobe.wl}).  No row of the register moves; OP1 to OP5 stay open.  Earlier layers are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r42 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.11.0 Version DOI \href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351} and the Concept DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers up to v5.11.0 (Section~\ref{sec:v5-r28-register}) are not touched.
+
+\paragraph{Test v5-r42.1 (H528).  Holds in part.}
+Under the counting rule S2 with a finite horizon area, the ladder of spins thaws by itself: a horizon made of one puncture holds only the lowest step \(j=\tfrac12\).  (D1) With the Chern--Simons section \(j\le A\) the ratio \(R\) runs monotonically from \(1\) to \(\gamma_L\); (D2) with a finite area \(R(A)\to\gamma_L\) in a power law, not monotonic below \(A\lesssim40\) (sawtooth of the frozen count); (D3) cooling freezes the ladder, the opposite direction.  With the Hubble horizon of the radiation era the remainder \(|1-R/\gamma_L|\) is below \(7\cdot10^{-8}\) (the bound of H323) from about \(1.1\,t_P\) (D1) and from about \(1.5\cdot10^{3}\,t_P\) (D2); no trace after \(10^{-32}\,\mathrm{s}\) (end of inflation: remainder \(\le1.5\cdot10^{-11}\)).  The entropy of the horizon grows by a factor of about \(10^{121}\); that is a different quantity from \(\gamma_L\), which is a gain per area.  Intermediate stages of D1 lie on the height line between R and M (\(\beta=0\), \(0.475\), \(0.539\), \(0.549\) for \(j_{\max}=\tfrac12,1,2,5\)); they are not observable.
+\emph{Derived} (two independent computations): convergence and time scales under the settings below.  \emph{Set:} S2 holds at the Hubble horizon already at the Planck time; Chern--Simons level \(\propto A\) (literature, not the stock); area unit with \(\gamma_M\); radiation era.  \emph{Renamed:} the denominator of Z1 (frozen state) reads ``initial state at the smallest horizon''; this does not fix \(\beta_{\rm sym}\), the number still comes from S2, and that the ratio acts as a Lorentz factor between frames stays set.  \emph{Post hoc:} the stages as a boost from R to M.  \emph{Open, not checked:} a link to the direction of time from S6 or to the first impulse (H317, H324).
+
+\paragraph{Record v5-r42.2 (wording of Z1).}
+Z1 reads: \(\gamma_L=\gamma_M/\gamma_T\) with \(\gamma_M\) the counting point of the S2 ladder (sum \(=1\)) and \(\gamma_T\) the frozen state of the same ladder (only the lowest step \(j=\tfrac12\) with two states, residual entropy per area \(2\ln2/\sqrt3\), \(\gamma_T=\ln2/(\pi\sqrt3)\)); formerly ``second count only \(j=\tfrac12\)'' (ABCK).  A second counting rule is no longer needed; set remains that the denominator reads the frozen state; in the register R is the frozen frame and T counts like M (H519).  Renaming only; no entry falls.
+
+\paragraph{Exploration v5-r42.3 (point 67, no advance note).}
+A search engine for exact words of the \(336\) zero-divisor quarter turns of the sedenions was added (\texttt{tools/\allowbreak wortsuche/}, workflow \texttt{wortsuche.yml}; exact kernel with integer arithmetic, meet-in-the-middle; length \(8\) in about ten minutes instead of eight hours).  First use on \(W_8\): a word of length \(16\) exists (the word of length \(18\) of point 63 loses a seam \(Q_R(\hat z)Q_R(\hat z)^{-1}\)), exact and confirmed by Wolfram; the family \(h\,u\,h^{-1}\) (\(u\) a cyclically turned word of length \(6\), conjugator complete to length \(5\)) has minimum \(16\); control of point 62: no \(W_8\) up to length \(8\) in \(637\) s.  The shortest length of \(W_8\) therefore lies between \(9\) and \(16\).  Exploration, exact computation, no value, OP5 open; notes \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/\allowbreak wortsuche\_\allowbreak w8/}.
+
+\paragraph{Seed list.}
+Unchanged: \(6\) numbers, \(1\) bit (B4), \(8\) structural settings.  OP1 (origin of \(\beta_{\rm sym}\)) stays open.
+
+\subsection*{v5-r42 register entries}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r42\\
+\midrule
+thawing of the ladder (H528) & holds in part; time reading compatible with H323, no trace, no new value\\
+wording of Z1 & renaming only; seed list \(6\), \(1\), \(8\)\\
+register v5.11.0 & unchanged\\
+OP1--OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}

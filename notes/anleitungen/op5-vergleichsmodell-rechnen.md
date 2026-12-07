@@ -9,6 +9,9 @@ Werkzeugunabhängig. Das Modell ist das feste Vergleichsmodell der Sondenfelder 
 - Jeder Test mit Entscheidungskriterium wird vorher als `llm/Vorab_Notiz_HNN_*.md` festgeschrieben und committet; der
   Zeitstempel zählt. Die freie Nummer nach `hypothese-testen.md` gegen `origin/main` und offene Zweige prüfen; ab H69 betreffen die Tests die Wirkung W1 und den Urknall, nicht das Vergleichsmodell (siehe Runde r81 und `notes/research/v4_10_0_w1/`).
 - Erkundungen ohne Vorab-Notiz werden offen als „Erkundung“ geführt.
+- **Frame und Versatz:** Vor jedem Lauf festhalten, in welchem Frame die benutzte Formel gilt und wie Größen des Laufs (Laufzeit t,
+  Raten, w, Λ, Temperaturen) nach M übersetzt werden: [Frame-Werkzeug-Matrix](frame-werkzeug-matrix.md), Modul `tools/framematrix/`.
+  Die Laufzeit t des Vergleichsmodells ist kein Frame-Zeitmaß; die Zuordnung CMB-Ruhesystem ↔ R oder M ist offen.
 - **Vorwissen-Pflicht:** Vor jeder neuen Hypothese und vor jedem Vorschlag an den Autor:
   - den Abschnitt „Bereits beantwortet“ unten lesen;
   - das Repo nach den Schlüsselbegriffen durchsuchen: `llm/Ergebnis_*`, `Erkundung_*`, `Vorab_Notiz_*`, die Docstrings der

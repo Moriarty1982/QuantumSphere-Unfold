@@ -1,0 +1,45 @@
+name: Wortsuche (Nullteiler-Wörter)
+
+on:
+  pull_request:
+    paths: ["tools/wortsuche/**", ".github/workflows/wortsuche.yml"]
+  push:
+    branches: [main]
+    paths: ["tools/wortsuche/**", ".github/workflows/wortsuche.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schnell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy
+      - name: Tests (schnell)
+        working-directory: tools/wortsuche
+        run: python -m unittest discover -s tests -v
+      - name: Befehlszeile
+        working-directory: tools/wortsuche
+        run: |
+          python -m wortsuche info
+          python -m wortsuche pruefe "Q[L(e1-e10)] Q[L(e1+e10)] Q[L(e2+e11)] Q[R(e2+e11)] Q[R(e1+e10)] Q[R(e1-e10)]" --ziel W9
+  lang:
+    # kein W8 bis Länge 8 (Punkt 62) und 240 Sechser-Bausteine (Punkt 63), ca. 15–25 min
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy
+      - name: Tests (lang)
+        working-directory: tools/wortsuche
+        env:
+          WORTSUCHE_LANG: "1"
+        run: python -m unittest tests.test_wortsuche.BekannteErgebnisse.test_kein_w8_bis_laenge_8 tests.test_wortsuche.Bibliothek_.test_spiegel6_240 -v

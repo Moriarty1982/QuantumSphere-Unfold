@@ -3,6 +3,40 @@
 The main text always shows the current state. Statements that were changed or withdrawn are not kept in the main text; they are listed
 here with the reason, and an earlier published version remains available under its own DOI.
 
+\subsection*{Version 1.5.0 (7 December 2026; Version DOI 10.5281/zenodo.24949079)}
+
+Changes relative to version 1.4.0 (5 December 2026, doi:10.5281/zenodo.24867382), which stays available unchanged under its DOI. This
+version is published together with the Companion v5.12.0, the German article \emph{Quantum Sphaera: Auf dem Weg zu einem gemeinsamen
+Rahmen f\"ur Materie, Eichstruktur und Raumzeitgeometrie} 0.11.0 and \emph{One Object, Three Frames} 1.8.0. It is a small version: it
+concerns the seventh register version and the references; the core of Part~I, its rules and its proofs, and the circuits of Fascicle~2 are
+unchanged.
+
+\paragraph{New.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:f1-register}: the seventh register version, 5.12.0 (7 December 2026, Companion round v5-r43), with all 27 entries and
+all dependency rows unchanged, nothing added, withdrawn or corrected; it brings no new prediction and uses no measurement published after
+5 December 2026. Only descriptions of inputs are restated (a ratio and its counting rule, the state of the comparison runs of the Companion),
+each as model progress; the list of settings (six numbers, one bit, eight structural settings) is unchanged. Version 5.11.0 remains the test
+for a measurement published before 5.12.0. The check command \texttt{python -m qam.recipes.prediction\_register verify} is named in the text
+and in Appendix~\ref{app:repro}.
+Section~\ref{sec:llm}: the comparison of 5.11.0 with 5.12.0 by the research tools, with one exercise with a check
+(Exercise~\ref{ex:f3-compare512}), inserted before the typed-call exercise, which therefore moves by one.
+\end{itemize}
+
+\paragraph{Changed, with reason.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:f1-register}: ``six versions exist'' became ``seven versions exist''; versions 5.9.0 to 5.12.0 are described as frozen
+at their dated state. Section~\ref{sec:f1-boot}: registers adding no setting, 5.8.0 to 5.12.0, need no new kernel. Reason: register
+version 5.12.0 was added.
+\item Section~\ref{sec:llm} and Table~\ref{tab:bindings}: the latest register, and with it the default of the entry listing, is 5.12.0 and
+the default of the comparison is 5.11.0 against 5.12.0; the table is dated 7 December 2026. Exercise~\ref{ex:f3-compare511} no longer asks
+for the default, which moved to Exercise~\ref{ex:f3-compare512}. Reason: the latest register changed.
+\item The bibliography: the Companion v5.12.0, the German article 0.11.0 and \emph{One Object, Three Frames} 1.8.0, each with its previous
+version and the DOI of all versions; their Version DOIs are \href{https://doi.org/10.5281/zenodo.24949080}{doi:10.5281/zenodo.24949080}, \href{https://doi.org/10.5281/zenodo.24949073}{doi:10.5281/zenodo.24949073} and \href{https://doi.org/10.5281/zenodo.24949078}{doi:10.5281/zenodo.24949078}. Reason: the article is published together with them.
+\end{itemize}
+
+\paragraph{Withdrawn.} Nothing.
+
 \subsection*{Version 1.4.0 (5 December 2026; Version DOI 10.5281/zenodo.24867382)}
 
 Changes relative to version 1.3.0 (4 December 2026, doi:10.5281/zenodo.24830842), which stays available unchanged under its DOI. This
