@@ -1,12 +1,12 @@
 # Quantum Sphaera Companion v5.12.0
 
-Status (7 December 2026): **prepared, not published.** No DOI is reserved, nothing is uploaded; every Zenodo step needs the author's explicit approval. This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
+Status (7 December 2026): **DOIs reserved (7 December 2026), upload and publication in progress, with the author's approval of 7 December 2026 ("Reservieren und veröffentlichen").** Reserved: Companion 10.5281/zenodo.24949080, German preprint 0.11.0 10.5281/zenodo.24949073, "One Object, Three Frames" 1.8.0 10.5281/zenodo.24949078, QAM paper 1.5.0 10.5281/zenodo.24949079 (deposition ids equal the DOI numbers; from here only `deposition_id`). This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
 
 - Target version: v5.12.0 (full Companion only, as from v5.7.0).
-- Version DOI: to be reserved (new version of 24867351).
+- Version DOI: 10.5281/zenodo.24949080 (reserved 7 December 2026 as new version of 24867351).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.11.0, DOI 10.5281/zenodo.24867351, record https://zenodo.org/records/24867351 (published 5 December 2026; package source commit b8a4127599d11ddf142acd8b50b80b905213e3a3).
-- Metadata draft: `release/zenodo/metadata_v5_12_0.json` (publication date provisional, 2026-12-07). `isSupplementedBy` the German preprint 0.11.0, "One Object, Three Frames" 1.8.0 and the QAM paper 1.5.0 are added at the reservation, when their DOIs exist (standing rule of 28 November 2026).
+- Metadata draft: `release/zenodo/metadata_v5_12_0.json` (publication date provisional, 2026-12-07). `isSupplementedBy` the German preprint 0.11.0 (24949073), "One Object, Three Frames" 1.8.0 (24949078) and the QAM paper 1.5.0 (24949079) (standing rule of 28 November 2026).
 - Prepared together with the German preprint 0.11.0 (`release/preprint-de-v0.11.0/README.md`), "One Object, Three Frames" 1.8.0 (`release/papers/physics-standalone-1.8.0-prep.md`) and the QAM paper 1.5.0 (`release/papers/qam-standalone-1.5.0-prep.md`; tool side only).
 - LLM files never go to Zenodo (file list to be checked before the publication).
 
