@@ -240,6 +240,10 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 
 **Erkundung Punkt 70 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+**Erkundung Punkt 77 vom 07.12.2026 (OP5, Seed-Liste unverändert).** C/t³ im Kreuzterm (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`).
+- In erster Ordnung (geschlossen in Ci/Si) verschiebt C/t³ ab dem ersten Takt die Nullstellen von J nur um Tausendstel. Die obere Stufe bei ≈ 6,78 folgt aus der führenden Ordnung.
+- C wirkt fast nur vor dem ersten Takt. Das reine Modell trifft die Stufen-Zuordnung zu 92 %, mit erster Ordnung zu 98 %.
+
 **Erkundung Punkt 75 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Warum J nach endlich vielen Takten hält (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/j_haelt/`).
 - Unter der Zeitmatrix allein ist J(t) = a + b cos 2t + c sin 2t exakt. J bleibt genau dann für immer positiv, wenn a > √(b² + c²) ist.
 - Die Takte aus H534 suchen diesen Kegel. Der erste Takt, der hineintrifft, ist der letzte (125/125).
