@@ -243,6 +243,10 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 - Dafür braucht es weder eine Taktlänge noch Vorausschau, aber beide Hälften der Sonden.
 - Gesetzt bleibt die Regel. OP5 bleibt offen, J beschränkt.
 
+**H533 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Eine lokale Regel mit festem Takt hält den Zeitpfeil nicht (widerlegt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/regel_lokal_h533/`).
+„Schwerste untere Sonde in den Kern drehen“ an jedem Takt: 0 % bis t = 8 bei Δ = π/2 und π/4 (Saat 533, 134 Treffer), Wahlregel mit Vorausschau 56 % bzw. 98 %.
+Größter Sprung und größte Steigung von J reichen ebenfalls nicht. Mit festem Takt braucht die Wahl die Vorausschau; lokal trägt der Auslöser „J = 0“ (H532). OP5 bleibt offen.
+
 **H532 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Takt nur bei J = 0 (widerlegt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_nach_regel_h532/`).
 - Wird W_k nur an den Nullstellen von J angewandt, mit festem k, bleiben 20–28 % der Läufe bis t = 8 positiv; nötig waren 30 %.
 - Wählt die Regel an der Nullstelle das k mit dem größten Sprung, bleiben 100 % positiv (nachträglich bis 32). Das gilt nur mit beiden Hälften als Optionen.

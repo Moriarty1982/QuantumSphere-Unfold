@@ -761,6 +761,15 @@ Marc 22:08 UTC (Karte „Takt nach Regel“; die Karte nannte noch H531, die Num
 
 Einordnung: Den Pfeil hält die Wahl unter beiden Hälften, nicht das Raster und nicht der Zeitpunkt. Bei Takten an den Nullstellen fällt die gesetzte Taktlänge Δ weg; gesetzt bleibt die Wahlregel. Seed-Liste gleich (6/1/8), OP5 offen.
 
+## 73. Eine lokale Regel mit festem Takt hält den Pfeil nicht (Test H533)
+
+Marc (Karte „Regel ohne Vorausschau suchen“ nach H531). Test H533, Ordner `regel_lokal_h533/` (Vorab f1950b38, k765, Gegenprobe Wolfram). Ergebnis **widerlegt**. (Punkt 72 = H532 im parallelen Thread.)
+- Neue Saat 533 (134 Treffer). Hauptregel R1: an jedem Takt die schwerste untere Sonde in den Kern drehen. Δ = π/2 und π/4: 0 % bis t = 8 (Wahlregel mit Vorausschau 56 % bzw. 98 %, Zufall 2 %).
+- Exakt: ein Takt W_k ändert J sofort um ±(w_k − w₀)/4. Nebenregeln: größter Sprung von J 37 % (π/2) und 0 % (π/4), größte Steigung 17 % und 0 %.
+- Nachträglich: die Vorausschau nimmt oft einen Verlust im Augenblick in Kauf (π/4: 44 % der gewählten Takte senken J sofort).
+
+Einordnung: Gewichte, Sprung und Steigung im Augenblick des Takts sehen die Phase der schnellen Schwingung nicht (Punkt 50). Mit festem Takt braucht die Wahl die Vorausschau; der Auslöser „J = 0“ aus H532 (Punkt 72) ist der lokale Weg. Seed-Liste gleich (6/1/8), OP5 offen.
+
 ## 74. Eine helfende Drehung an jeder Nullstelle hält den Pfeil (Test H534)
 
 Marc 22:20 UTC (Karte „Wahl bei J = 0 blind“; die Karte nannte H533, die Nummer war vergeben, Punkt 73 = H533 des Tunnel-Threads). Test H534, Ordner `wahl_bei_null_h534/` (k766, Gegenprobe Wolfram exakt gleich). Ergebnis **trägt**.
