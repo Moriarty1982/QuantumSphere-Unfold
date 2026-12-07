@@ -790,3 +790,12 @@ Marc 22:51 UTC (Karte „Warum J nach 5 Takten hält“). Ordner `j_haelt/`.
 
 Einordnung: Der Pfeil hält von selbst, sobald ein Takt den Zustand in den Kegel m > 0 setzt. Die Regel aus H534 sucht diesen Kegel durch Wiederholen; daraus kommen die etwa 5 Takte. Seed-Liste gleich, OP5 offen.
 
+## 76. Kein Coleman-Bounce im Kern-Paar (Erkundung, ohne Vorab-Notiz, nach Runde v5-r44)
+
+Marc (Karte „Coleman-Bounce rechnen“). Ordner `coleman_bounce/`. Als Erkundung geführt: Die Antwort steht aus der Struktur vor der Rechnung fest.
+- **Exakt:** Bei eingefrorenem t gilt unter e^(−Hτ) d⟨H⟩/dτ = −2 Var H ≤ 0; ⟨H⟩ fällt monoton, eine Rückkehr (Bounce) gibt es nur für stationäre Eigenzustände. Der Lauf ist linear und hat kein falsches Vakuum.
+- **Kern:** C ist auf dem Kern null; die Kern-Wirkung bleibt auch mit ausintegrierten Sonden eine hermitesche 2×2-Matrix, V auf der Kern-Kugel hat genau ein Minimum. Euklidisch wächst der Anteil von e₈ wie sinh(τ/√15)/√cosh(2τ/√15) gegen 1/√2, kein e^(−B).
+- **Λ:** Die Laufzeit hat keine Skala; ablesbar ist nur Λ_eff·t² = 3(Ht)², am de-Sitter-Augenblick 1/3, und der ist Datenwahl (Punkt 48).
+
+Einordnung: Ein Bounce bräuchte eine nichtlineare Rückwirkung (etwa a³ = J/t als Feld mit eigener Gleichung), die nicht im Bestand steht. Λ bleibt Eingabe, Seed-Liste gleich (6/1/8), OP5 offen.
+
