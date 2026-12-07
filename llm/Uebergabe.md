@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Seed-Liste: Wortlaut von Z1 nach H519 · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
+
+- Entscheidung des Autors (Karte „T-Regel in Seed-Liste umschreiben“): In `notes/research/Seed_Liste.md` nennt Z1 die Zahl im Nenner von γ_L als eingefrorenen Zustand der S2-Leiter (Restentropie je Fläche, nur Grundstufe j = ½) statt als zweite Zählung (ABCK). Nur Umbenennung, Zahl gleich (6/1/8), keine Zahl ändert sich, Register v5.11.0 unverändert, OP1 offen. Kein neuer Test, keine Runde.
+- Nummern (berichtigt): H524, H526, k756, k758 und Runde v5-r38 gehören dem Erkundungs-Thread. Nächste freie Nummern H527, k759, nächste freie Runde v5-r39 (vorher gegen main und offene PRs prüfen).
+
 ## 07.12.2026 · Runde v5-r37 (k754, H523, H525) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - **Runde v5-r37** eingebaut (Auftrag des Autors, 07.12.2026): Schicht `sec:v5-r37-mu-three-quarters-desitter-mass` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r37.1 k754 Zufallscheck, Erkundung, nicht blind, kein Urteil; v5-r37.2 H523 widerlegt; v5-r37.3 H525 widerlegt, nur OP5-Vergleichslauf), Ordner `notes/research/v5_r37_mu_dreiviertel_desitter_masse/` (README, `rounds/v5_r37_round.tex`), Eintrag `layer-v5-r37-mu-three-quarters-desitter-mass` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r38), Wiki (Content-overview, Forschungslinie, Forschungsstand, Inhalt, Offene-Probleme, Pruefbare-Vorhersagen, Vorhersagen-und-Tests, Wiki-Pflege).
