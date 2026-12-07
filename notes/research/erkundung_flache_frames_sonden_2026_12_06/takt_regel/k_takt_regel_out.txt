@@ -1,0 +1,37 @@
+Punkt 66 (Erkundung). S im Index-Raum (Zeile i, Spalte j = S[e_i, e_j]); τ = [0, 1, 1, 1, 1, 1, 1, 1, 0, -1, -1, -1, -1, -1, -1, -1]
+(1) Signierte Permutationen g mit g S gᵀ = S, g C gᵀ = C, g e0 = e0, g e8 = ±e8: 21
+    alle F₂-linear auf den Indizes (g(i⊕j) = g(i)⊕g(j)): True; Indizes 1–7 und 9–15 je unter sich: True
+    Ordnungen der Elemente: {1: 1, 3: 14, 7: 6} ⇒ Gruppe der Ordnung 21 = 7:3 (Frobenius-Gruppe in GL(3,2)), transitiv auf {9,…,15}: True
+    Stabilisator von e_k (g e_k = e_k mit demselben Vorzeichen wie e0, so dass g W_k gᵀ = W_k), Bahnen und S[e_k, ·]:
+    k = 9: |Stab| = 3, Dreier-Bahnen [(2, 4, 7), (3, 5, 6), (10, 12, 15), (11, 13, 14)], S[e_k,·] darauf [[1], [-1], [1], [-1]]; einzeln: CD-Partner 1 (S = -1), e_k selbst
+    k = 10: |Stab| = 3, Dreier-Bahnen [(1, 6, 7), (3, 4, 5), (9, 14, 15), (11, 12, 13)], S[e_k,·] darauf [[-1], [1], [-1], [1]]; einzeln: CD-Partner 2 (S = -1), e_k selbst
+    k = 11: |Stab| = 3, Dreier-Bahnen [(1, 4, 6), (2, 5, 7), (9, 12, 14), (10, 13, 15)], S[e_k,·] darauf [[1], [-1], [1], [-1]]; einzeln: CD-Partner 3 (S = -1), e_k selbst
+    k = 12: |Stab| = 3, Dreier-Bahnen [(1, 2, 3), (5, 6, 7), (9, 10, 11), (13, 14, 15)], S[e_k,·] darauf [[-1], [1], [-1], [1]]; einzeln: CD-Partner 4 (S = -1), e_k selbst
+    k = 13: |Stab| = 3, Dreier-Bahnen [(1, 3, 7), (2, 4, 6), (9, 11, 15), (10, 12, 14)], S[e_k,·] darauf [[1], [-1], [1], [-1]]; einzeln: CD-Partner 5 (S = -1), e_k selbst
+    k = 14: |Stab| = 3, Dreier-Bahnen [(1, 2, 5), (3, 4, 7), (9, 10, 13), (11, 12, 15)], S[e_k,·] darauf [[1], [-1], [1], [-1]]; einzeln: CD-Partner 6 (S = -1), e_k selbst
+    k = 15: |Stab| = 3, Dreier-Bahnen [(1, 4, 5), (2, 3, 6), (9, 12, 13), (10, 11, 14)], S[e_k,·] darauf [[-1], [1], [-1], [1]]; einzeln: CD-Partner 7 (S = -1), e_k selbst
+    ⇒ für jedes k: Stabilisator ℤ₃, die Dreier-Bahnen sind genau die Vorzeichen-Klassen von S[e_k, ·] (oben +, oben −, unten +, unten −); CD-Partner und e_k liegen allein: True
+    Kontrolle Sonden-Raum (k = 9): g S gᵀ = S, g C gᵀ = C, g W_9 gᵀ = W_9 für alle 3: True
+
+(2) Takt-Wirkung einer Einzelspalte D_j(t) = J(mit Takt W_k) − τ_j f(t): 6 Klassen über alle k = 9–15 und j, größte Abweichung in einer Klasse 3.2e-15
+    (Symmetrie (1) gibt Gleichheit je k; Transitivität auf k gibt Gleichheit über k.) Klassen: [('A', 'P'), ('A', -1), ('A', 1), ('B', 'k'), ('B', -1), ('B', 1)]
+    Kern-Spalte e8 und Kreuzterm ⟨B|C|e8⟩: ebenfalls nur von der Klasse abhängig (größte Abweichung 2.6e-14)
+    ⇒ J(t) = (1 − c²) f + D_A + c² D_B + s² g8 + 2cs Re(e^{iφ} x_B),  c = cos θ, s = sin θ; Klasse A ∈ {+, −, Partner}, B ∈ {+, −, e_k}: 9 Fälle, k fällt heraus.
+
+(3) Reine Takt-Wirkung (θ = 0, J ≡ 0 ohne Takt): erste Nullstelle von D_A + D_B nach dem ersten Takt:
+    A  P: B  k: 2.08  B  1: 2.08  B -1: 4.10
+    A  1: B  k: 2.08  B  1: 2.08  B -1: 4.10
+    A -1: B  k: 2.08  B  1: 6.78  B -1: 6.79
+    Mittel nach dem ersten Takt: D_AP -0.0623, D_A-1 -0.0369, D_A1 -0.0418, D_Bk +0.0717, D_B-1 +0.0519, D_B1 +0.0539
+    Kern-Teil: Mittel s²-Term g8 − g8(ohne Takt) nach dem Takt -0.0249 ; Kreuz |x_B| Mittel: B k: 0.0627, B 1: 0.0356, B -1: 0.0386
+    Zusammensetzung aus den Klassen-Kurven (ohne neuen Lauf) für die 7 × 122 H529-Läufe, Anteil obere Stufe je Klasse (A, B):
+      ('P', 'k')     0/ 16
+      ('P', -1)      0/ 49
+      ('P', 1)       0/ 57
+      (-1, 'k')      0/ 57
+      (-1, -1)     154/154
+      (-1, 1)       64/155
+      (1, 'k')       0/ 49
+      (1, -1)      161/163
+      (1, 1)         0/154
+    gesamt oben 379 (H529-Lauf direkt: 379 = 315 + 64)

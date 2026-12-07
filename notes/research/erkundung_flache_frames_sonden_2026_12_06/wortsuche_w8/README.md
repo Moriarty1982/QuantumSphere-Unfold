@@ -1,6 +1,6 @@
-# Punkt 64: erster Einsatz der Wortsuche für W₈ (Erkundung)
+# Punkt 67: erster Einsatz der Wortsuche für W₈ (Erkundung)
 
-Teil der Erkundung „Frames im flachen Vier-Sektoren-Bild“, Text in `../Aufbau_Erkundung.md`, Punkt 64. Werkzeug: `tools/wortsuche/` (README dort).
+Teil der Erkundung „Frames im flachen Vier-Sektoren-Bild“, Text in `../Aufbau_Erkundung.md`, Punkt 67. Werkzeug: `tools/wortsuche/` (README dort).
 
 - `k_wortsuche_w8.py` → `k_wortsuche_w8_out.txt`, Wörter in `k_wortsuche_w8_woerter.json`: Kürzung des Wortes aus Punkt 63 (18 → 16) und
   Drehungs-Konjugation h·u·h⁻¹ (u zyklisch gedrehtes Wort der Länge 6 für W₁^{±1} oder W₉^{±1}, Konjugator h vollständig bis Länge 5).

@@ -2,7 +2,7 @@
 
 Such-Engine für Fragen der Art „Welches kürzeste Wort aus den 336 Nullteiler-Vierteldrehungen Q_L(ẑ)^{±1}, Q_R(ẑ)^{±1} der Sedenionen
 ergibt die Matrix T?“. Entstanden aus der Erkundung „Frames im flachen Vier-Sektoren-Bild“
-(`notes/research/erkundung_flache_frames_sonden_2026_12_06/`, Punkte 60–64). Nur `numpy` nötig.
+(`notes/research/erkundung_flache_frames_sonden_2026_12_06/`, Punkte 60–63 und 67). Nur `numpy` nötig.
 
 ## Aufbau
 

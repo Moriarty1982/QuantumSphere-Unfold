@@ -606,7 +606,55 @@ Nullteilern in **jede** Einheit drehbar, auch in e₈. Der Grund für das Fehlen
 
 Einordnung: Marcs Regel „Zeitumkehr erlaubt, wenn per Drehung aufhebbar“ (Punkt 7, H527) gilt damit für alle 15 Einheiten. Seed-Liste gleich (6/1/8).
 
-## 64. Wortsuche gebaut, W₈ mit Länge 16 (Erkundung, ohne Vorab-Notiz, nach Punkt 63)
+## 64. Das Wort W_k als Takt im OP5-Lauf (Test H529)
+
+Marc 16:10 (Karte „W_k als Takt im OP5-Lauf (H-Test)“): Test H529, Ordner `takt_wk_op5_h529/` (Vorab 547c201, k761, Gegenprobe Wolfram). Ergebnis **trägt teilweise**.
+- Aufbau wie H514/H526 (Klasse B, e₈ übernimmt den Anteil, 122 Treffer, Median t₀ 2,40). Zwischen den Takten der stetige Lauf mit S/√15, an t = ½ + nπ/2 der Sprung
+  u ↦ W_k u. Ein Takt ändert J um (|u_k|² − |u₀|²)/4: W_k kehrt J nicht um (anders als L(e₈) in Punkt 41).
+- K1 erfüllt: Median t₀ 4,07–4,26 für k = 9–12, 14, 15 und 6,76 für k = 13. K2 nicht erfüllt: kein Lauf bis t = 8 positiv.
+- Vergleiche: Doppeltakt H_S 3,55, L(e₈) 2,07 (kippt am ersten Takt), Δ = π oder 3π/2 ohne Wirkung (erster Takt nach allen Nullstellen); mit e₀ als Kern-Sonde keine Wirkung.
+- Nachträglich: ein einzelner Takt vor der ersten Nullstelle hält J in 11–14 % der Treffer bis 8; die regelmäßige Folge drückt das auf 0 %. Δ ist gesetzt (OP5-Zeit ohne Skala).
+
+Einordnung: Das Wort aus Nullteilern wirkt als Takt in die richtige Richtung (länger positiver Zeitpfeil), anders als die stetige Drehung (H526) und L(e₈). Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 65. Warum k = 13 länger läuft (Erkundung, ohne Vorab-Notiz, nach H529)
+
+Marc 17:15 (Karte „Warum k = 13 länger (Erkundung)“). Skript `takt_wk_op5_h529/k761d_k13_regel.py` → `k761d_out.txt`, Gegenprobe Wolfram `k761e_gegenprobe.wl` → `k761e_out.txt`.
+- Die t₀ mit Takt W_k fallen in zwei Stufen: ≈ 2–4,5 und ≈ 6,5–7,2, dazwischen nichts (die Stufe ≈ 3,7 aus Punkt 58 wird übersprungen). Der Median springt, sobald mehr als
+  die Hälfte oben liegt. k = 13 hat 55 % oben, die anderen k 38–45 %. Der Median 6,76 bei k = 13 ist also ein Schwellen-Effekt, keine eigene Dynamik von e₁₃.
+- Für alle k gilt dieselbe Regel, mit S_B = S[e_k, e_B] und S_A = S[e_k, e_A] (Einträge der Zeitmatrix aus linken Kanten zwischen dem Takt-Ziel e_k und den Start-Sonden):
+  - S_B = −1 und A ≠ e_(k−8): 315 von 317 Läufen oben (t₀ Median 6,81).
+  - S_B = +1, S_A = −1: 64 von 155 oben. S_B = +1, S_A = +1: 0 von 154.
+  - B = e_k (der Takt trifft die Sonde selbst) oder A = e_(k−8) (Cayley–Dickson-Partner von e_k, dort S = −1): 0 von 228.
+- k = 13 liegt vorn, weil in den 122 Treffern nur 14-mal B = e₁₃ und nur 9-mal A = e₅ vorkommt (bei den anderen 15–21 bzw. 16–22). So erfüllen 55 Treffer die Regel
+  (andere k 39–47). Das ist eine Eigenschaft der Stichprobe (Saat 514), nicht von e₁₃.
+- Wolfram: Ziehung 716 (A = e₂, B = e₁₀, S[e₁₃, e₁₀] = −1), Takt W₁₃: t₀ = 6,8119028 wie Python, ohne Takt 2,3759.
+
+Einordnung (Erkundung, numerisch, Regel nachträglich gefunden): Ob der Takt W_k einen Lauf in die obere Stufe hebt, entscheidet das Vorzeichen von S zwischen e_k und der
+Sonde B, die den Kern-Anteil abgibt. Nicht geklärt: warum der CD-Partner A = e_(k−8) die Wirkung trotz S = −1 sperrt, und ob die Regel aus der Algebra (linke Kanten) folgt.
+Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 66. Die Takt-Regel aus der Algebra (Erkundung, ohne Vorab-Notiz)
+
+Marc 17:29 (Karte „Regel aus der Algebra herleiten“). Ordner `takt_regel/` (`k_takt_regel.py`, Gegenprobe Wolfram `k_takt_regel_b.wl`).
+- **Symmetrie (exakt):** Die Zeitmatrix S aus linken Kanten hat genau 21 Automorphismen als signierte Permutationen, die τ und das Kern-Paar e₀, e₈ festlassen.
+  Python durchsucht alle τ-treuen signierten Permutationen, Wolfram nur die 168 Elemente von GL(3,2) mit Vorzeichen, beide finden 21.
+  - Alle 21 sind F₂-linear auf den Indizes. Sie bilden die Gruppe 7:3 (Frobenius-Gruppe in GL(3,2): 6 Elemente der Ordnung 7, 14 der Ordnung 3).
+  - Die Gruppe ist transitiv auf e₉ … e₁₅.
+  - Der Stabilisator von e_k ist ℤ₃. Er vertauscht mit S, C und W_k.
+  - Seine Bahnen sind genau die Vorzeichen-Klassen aus Punkt 65: je drei obere und drei untere Sonden mit S[e_k, ·] = +1 bzw. −1. Allein liegen nur der CD-Partner e_(k−8) und e_k selbst.
+- **Folge (exakt bis 3·10⁻¹⁵):**
+  - Die Takt-Wirkung einer einzelnen Startspalte ist eine von 6 festen Kurven: oben +, oben −, Partner, unten +, unten −, e_k. Für alle k ist es dieselbe Kurve.
+  - Ebenso hängen die Kern-Spalte e₈ und der Kreuzterm nur von der Klasse ab.
+  - Damit gilt J(t) = (1 − c²) f + D_A + c² D_B + s² g₈ + 2cs Re(e^{iφ} x_B). Es bleiben 9 Fälle (A, B), k fällt heraus.
+  - Aus diesen Kurven allein ergeben sich die 379 Läufe in der oberen Stufe aus H529 exakt wieder.
+- **Auswahl (numerisch, aus den Kurven):**
+  - Ohne Kern-Anteil (θ = 0) hebt S_A = −1 den Lauf in die obere Stufe (6,78). A = + mit B = − kommt nur bis 4,10, alles andere fällt bei 2,08.
+  - Mit dem Kern-Anteil der Treffer (θ ≈ 0,13) kehrt sich die Rolle um. B = − bleibt oben (154/154 mit A = −, 161/163 mit A = +). A = −, B = + hält nur in 64 von 155 Fällen.
+  - Partner und e_k bleiben immer unten. Die Partner-Kurve ist die am stärksten negative (Mittel −0,062 gegen −0,04).
+
+Einordnung: Hergeleitet ist, warum nur S[e_k, e_A], S[e_k, e_B] und der CD-Partner zählen: Das ist die ℤ₃-Symmetrie von S um e_k, und sie erklärt auch, warum k selbst keine Rolle spielt. Welche Klasse oben landet, folgt aus dem Zusammenspiel der Spalten-Kurven mit dem Kern-Anteil; eine geschlossene Formel dafür gibt es nicht. Seed-Liste gleich (6/1/8), OP5 offen.
+## 67. Wortsuche gebaut, W₈ mit Länge 16 (Erkundung, ohne Vorab-Notiz, nach Punkt 63)
 
 Marc 16:00 („bau sie mal richtig, vielleicht können wir die dann später aufbohren“). Werkzeug `tools/wortsuche/` (Python-Paket, nur numpy, Tests und
 Workflow `wortsuche.yml`), Ordner `wortsuche_w8/`: `k_wortsuche_w8.py` (`_out.txt`, Wörter in `_woerter.json`), `k_suche_bis8_out.txt`, Wolfram-Gegenprobe

@@ -1,5 +1,18 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H529 (W_k als Takt im OP5-Lauf) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H529** (k761, Vorab 547c201, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_wk_op5_h529/`, Punkt 64): trägt teilweise. W_k als Takt (Δ = π/2) verlängert den OP5-Sonden-Lauf (Median t₀ 2,40 → 4,1, k = 13 6,8), kein Lauf bis t = 8 positiv; nachträglich hält ein einzelner früher Takt J in 11–14 % bis 8.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. H529 in keiner Runde (nächste Runde v5-r41). Nächste freie Nummern ab H530, k762 (gegen main und offene Zweige prüfen).
+- Artikel-Stand unverändert (v5-r40); H529 kommt mit der nächsten Runde in die Artikel.
+
+## 07.12.2026 · Runde v5-r40 (Punkte 60–63) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Runde v5-r40** eingebaut: Schicht `sec:v5-r40-zero-divisor-word-core` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r40.1 Punkt 60, v5-r40.2 Punkt 61, v5-r40.3 Punkt 62, v5-r40.4 Punkt 63, alles Erkundungen ohne Vorab-Notiz, keine H-Nummer), Ordner `notes/research/v5_r40_nullteiler_wort_kern/`, Eintrag `layer-v5-r40-zero-divisor-word-core` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r41), Wiki.
+- Befund in einem Satz: Die Mitte des Nullteiler-Wortes ist schon eine Halbdrehung durch die Zeit (−1 auf (e₀, ĉ)), gespiegelte Sechser-Wörter geben W_k für alle k ≠ 8 (Indexregel k ∈ V); W₈ entsteht nicht in gespiegelten Wörtern und nicht bis Länge 8, aber exakt als W₈ = c·W₉·c⁻¹ (Länge 18). **Berichtigung** der Einordnungen in Punkt 61 und 62 (Befunde bleiben): Marcs Regel gilt für alle 15 Einheiten.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r41; nächste freie Nummern ab H529, k761 (gegen main und offene Zweige prüfen; H528 gehört einem anderen Thread). Offen: kürzeste Länge von W₈ (zwischen 9 und 18).
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r40 nachgezogen. Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · Runde v5-r39 (Punkte 57, 58, H527) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Runde v5-r39** eingebaut: Schicht `sec:v5-r39-zero-divisor-time-rotation` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r39.1 Punkt 57 Erkundung, v5-r39.2 Punkt 58 Erkundung exakt, v5-r39.3 H527 trägt), Ordner `notes/research/v5_r39_nullteiler_zeitdrehung/`, Eintrag `layer-v5-r39-zero-divisor-time-rotation` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r40), Wiki.

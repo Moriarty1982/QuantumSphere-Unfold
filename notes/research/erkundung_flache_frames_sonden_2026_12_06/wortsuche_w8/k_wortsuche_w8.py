@@ -1,4 +1,4 @@
-# Erkundung Punkt 64: erster Einsatz der Wortsuche (tools/wortsuche) für das kürzeste Wort für W8
+# Erkundung Punkt 67: erster Einsatz der Wortsuche (tools/wortsuche) für das kürzeste Wort für W8
 # Aufruf aus dem Repo-Wurzelordner: python3 notes/research/erkundung_flache_frames_sonden_2026_12_06/wortsuche_w8/k_wortsuche_w8.py
 import json
 import os
