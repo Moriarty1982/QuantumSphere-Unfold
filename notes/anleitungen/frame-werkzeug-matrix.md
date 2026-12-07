@@ -28,13 +28,14 @@ Frames auf der Höhenlinie t (r70, H285; Konvention F, Namen r69):
 |---|---|---|---|
 | η = ε = artanh β_sym | 0,6175295 | Rapidität R → M; Stärke der Maske D = exp(εW) (H45) | belegt (H45, H134) |
 | cosh η = 1/√(1 − β_sym²) | 1,1968082 | **kinematischer** Lorentz-Faktor M gegen R: Zeitdehnung, Längenkürzung, Γ⊥ quer zum Feld (H521) | belegt als Kinematik (H319, H521) |
-| γ_L = cosh 2η | 1,8646996 | Energiedichte u_M/u_R desselben Feldes (H296, H521: u/u_R = 2Γ⊥² − 1); Lorentz-Faktor **M gegen T** (Relativgeschwindigkeit 2β/(1 + β²) = 0,8440, H319) | belegt; dass γ_L als Lorentz-Faktor zwischen Frames wirkt, bleibt Setzung hinter **Z1** (Seed-Liste, H528) |
+| γ_L = cosh 2η | 1,8646996 | Energiedichte u_M/u_R desselben Feldes (H296, H521: u/u_R = 2Γ⊥² − 1). In der ±β-Lesart von H319 auch Lorentz-Faktor M gegen „T“ (0,8440); dort liegt T aber bei t = −β, nicht bei 1/β (siehe Abschnitt 4) | belegt als u_M/u_R; als Lorentz-Faktor zwischen Frames Setzung hinter **Z1** (Seed-Liste, H528) |
 | e^{2ε} | 3,4386 | Achsenverhältnis der Ellipse, Gewichte M 76,8 : 23,2 (r70.3/4) | belegt |
 | Δ/Θ = −2 ln t | M +1,1978, P 0, T −1,1978 | Register-Temperatur; J_B kehrt sie um (H522) | belegt, nur Etikett (H522) |
 
 **Faktor-Falle.** Für eine Rate oder Zeit aus R nach M ist der kinematische Faktor **cosh η = 1,1968**, nicht γ_L. γ_L tritt erst auf,
-wenn die Größe mit der Energiedichte skaliert oder wenn zwischen M und T übersetzt wird. Der alte Satz `thm:frame-offset` liest γ_L als
-Lorentz-Faktor „zwischen Materie- und Photon-Frame“ (β ≈ 0,844); auf der Höhenlinie ist 0,844 aber die Geschwindigkeit M gegen T. Der
+wenn die Größe mit der Energiedichte skaliert oder unter der Lesart Z1. Zwischen M und T gibt es auf der Höhenlinie **keinen** kinematischen
+Faktor: T (t = 1/β) liegt nicht auf der Schub-Bahn von R und M, es ist nur über J_B oder eine Dualitätsdrehung erreichbar (H296). Der alte Satz `thm:frame-offset` liest γ_L als
+Lorentz-Faktor „zwischen Materie- und Photon-Frame“ (β ≈ 0,844); 0,844 ist die Relativgeschwindigkeit M gegen den Spiegelpunkt t = −β (±β-Lesart, H319), nicht gegen P und nicht gegen T bei 1/β. Der
 Bestand selbst nennt die Herkunft dieser Lesart unbelegt (v4.8.0-Nachtrag in `parts/v480-post-release-layers.tex`). Wer γ_L als Zeitfaktor
 benutzt, schreibt das als Lesart unter Z1 in die Vorab-Notiz.
 
@@ -91,9 +92,11 @@ Spalten: Lehrbuch-Frame · invariant · übersetzen (wie) · Status/Beleg.
 
 ## 3. Pflichtschritt in jeder Vorab-Notiz
 
-Abschnitt **„Frame und Versatz“** (nach „Aufbau“), drei bis fünf Zeilen:
+Abschnitt **„Frame und Versatz“** (nach „Aufbau“), drei bis sechs Zeilen (Baustein: `python -m framematrix werkzeug <id> --nach M [--pfad "R,M M,T"]`):
 1. **Werkzeug(e)** und die Zeile dieser Matrix.
-2. **Rechen-Frame**: wo die Lehrbuchform gilt (meist R oder das Ruhesystem der Anordnung).
+2. **Rechen-Frame** (wo die Lehrbuchform gilt, meist R oder das Ruhesystem der Anordnung) und der **Transport** als Liste von
+   Matrixkoordinaten. Gibt es zwischen denselben Endpunkten mehrere Pfade (z. B. M → T über J_B oder D_MT), den gewählten nennen
+   oder beide rechnen (Holonomie).
 3. **Invariante Teile** (werden nicht übersetzt) und **übersetzte Teile** mit Faktor (cosh η, γ_L unter Z1, Maske exp(εW), J_B für M ↔ T, Doppler).
 4. **Offene Wahl** aus der Matrix (z. B. Temperatur-Konvention, cosh η vs. γ_L, Pfad durch den Kern): welche gewählt ist, oder dass beide gerechnet werden.
 5. **Vergleich mit Daten erst nach der Übersetzung nach M.** Vor „von Daten disfavorisiert“ die Materie-Frame-Übertragung prüfen (Regel des Autors 25.11.2026, Maske H45).
@@ -101,18 +104,38 @@ Abschnitt **„Frame und Versatz“** (nach „Aufbau“), drei bis fünf Zeilen
 Ist keine Zeile passend: das Werkzeug als neue Zeile hier eintragen (Status „offen“, wenn nicht belegt) und im selben PR die JSON-Datei nachziehen.
 In der Ergebnis-Notiz unter „Kontrollen“ ein Satz, ob die Übersetzung das Urteil ändert (z. B. „mit cosh η und mit γ_L gerechnet, Urteil gleich“).
 
-## 4. Umrechnungsmatrix als Modul
+## 4. Umrechnungsmatrix als Modul: Gruppoid, Transport, Holonomie
 
 Idee des Autors (07.12.2026): eine Matrix von jedem Frame zu jedem anderen, Diagonale = Identität; die Werkzeuge registrieren ihren
-Heimat-Frame und holen sich den Eintrag selbst. Umgesetzt in [`tools/framematrix/`](../../tools/framematrix/README.md):
+Heimat-Frame und holen sich den Eintrag selbst; der Transport einer Werkzeugkette ist eine **Liste von Matrixkoordinaten**, z. B.
+[(R, M), (M, T)]. Umgesetzt in [`tools/framematrix/`](../../tools/framematrix/README.md):
 
-- Ein Eintrag (a → b) hängt von der **Größenart** ab: `skalar` 1, `zeit` cosh Δy, `rate` 1/cosh Δy, `doppler` exp(−Δy), `feldenergie`
-  cosh 2Δy (belegt nur R–M), `zeit_z1` cosh 2Δy (Lesart Z1), `maske_mischung` exp(εW) (belegt R → M), `temperatur` (Konvention wählen),
-  `dualitaet_jb` (nur M ↔ T, P fest).
-- Rapiditäten R 0, M +η, T −η (±β-Lesart aus H319; R–T daher nur Lesart, H296), P singulär. Komposition und Inverse laufen über die
-  Rapidität. Zeitfaktoren sind auf einer Linie nicht multiplikativ (H520); die Tests prüfen das.
-- Zeitmatrix (`python -m framematrix matrix --art zeit`): R–M 1,1968; M–T 1,8647 = γ_L; R–T 1,1968 (Lesart); alles mit P singulär.
-- Jedes Werkzeug aus Abschnitt 2 ist registriert und erzeugt den Baustein „Frame und Versatz“ für die Vorab-Notiz.
+- **Nur Erzeuger gespeichert** (Möbius-Abbildungen auf der Höhenlinie t, H285 A1): Schub S (R → M, Rapidität η; *gesetzt*, weil β_sym über
+  das Zählpostulat Z1 kommt), Frame-Tausch J_B (t ↦ 1/t, M ↔ T, P fest; *hergeleitet* unter Konvention V1, H297), Dualitätsdrehungen
+  D_MT (M → T) und D_RT (R → T) (*Lesart*, r70.2, H296). Jeder Eintrag der Matrix entsteht durch Komposition längs eines Pfads;
+  benachbarte Paare Erzeuger·Inverses kürzen sich. Die Lage jedes Erzeugers wird geprüft (Bild von t_a = t_b).
+- **Größenarten als Darstellungen:** `skalar` 1; `zeit` cosh y, `rate` 1/cosh y, `doppler` exp(−y), `zeit_z1` cosh 2y, `maske_mischung`
+  exp(εW), `temperatur` (Konvention) nur auf reinen Schub-Pfaden (y = Summe der Rapiditäten), sonst *offen*; `feldenergie` als Kozyklus:
+  Schub × b_C(t)/b_C(t′) (E·B invariant), Drehung × 1 (E² + B² invariant), J_B *offen*.
+- **Status und Prämissen:** jeder Schritt bringt Status und Prämissen mit, das Ergebnis erbt den schwächsten (hergeleitet > gesetzt > Lesart
+  > offen). Ein Pfad, der Schub und Drehung mischt, bekommt zusätzlich die Setzung „Frame = Höhe, neuer reiner Vertreter je Schritt“ (H285 B2).
+- **Typen:** Ein `Wert` trägt (Frame, Größenart, Zahl, Status, Prämissen). Ein Werkzeug nimmt nur Werte in seinem Heimat-Frame und mit der
+  registrierten Art (sonst Typfehler); `gib(ziel, pfad=…)` transportiert seine Ausgaben.
+- **Standardmatrix** (`python -m framematrix matrix --art zeit`): R–M 1,1968 (gesetzt); M–T und R–T offen (kein kinematischer Faktor über
+  J_B oder Drehung); alles mit P singulär außer Skalaren.
+
+**Holonomie (Befunde, nicht geglättet; `python -m framematrix holonomie`; exakt nachgerechnet in
+[`gegenprobe/`](../../tools/framematrix/gegenprobe/holonomie_gegenprobe_out.txt), nachträglich gefunden, Erkundung):**
+1. **M → T über J_B oder über D_MT** sind verschiedene Transporte. Die Schleife D_MT⁻¹ ∘ J_B hält M fest und ist eine Spiegelung mit den
+   Einträgen ±1/γ_L und 2β/(1 + β²) = 0,8440 (Multiplikator −1 an M; J_B kehrt die Orientierung um, die Drehung nicht). Sie ist genau der
+   Unterschied „nur im Energiefluss E × B“ aus H297. Für die Feldenergie gibt D_MT den Faktor 1, über J_B ist er offen.
+2. **R → T direkt (D_RT) gegen über M** (Schub, dann D_MT oder J_B): Die Schleife hält R fest und dehnt dort mit dem Multiplikator **+γ_L**
+   (über D_MT) bzw. **−γ_L** (über J_B), exakt (Wolfram). Die Feldenergie am Ziel ist 1 (direkt) gegen γ_L (über M). Lesart: Der Frame als
+   Höhe legt die Energiedichte nicht fest (passt zu H521); dieselbe Zahl γ_L erscheint als Holonomie am Ruheframe. Ob das mehr ist als die
+   Umschreibung von u_M/u_R = γ_L, ist offen; ein Test bräuchte eine Vorab-Notiz.
+3. **Die ±β-Lesart aus H319** (M und T gegeneinander mit 0,8440, Lorentz-Faktor γ_L) setzt T bei t = −β auf die Schub-Bahn. Auf der Höhenlinie
+   von r70 liegt T bei 1/β; ein Schub bringt M nie dorthin. Diese Lesart ist daher kein Transport des Gruppoids; γ_L zwischen M und T bleibt
+   Lesart unter Z1.
 - Ergänzt das QAM-Werkzeug `apply_frame_maps` (MCP), das typisierte Abbildungen auf der Feldkoordinate z ausführt (Viertelwendung nur
   M → T, Tausch J auf M/T, Zeitumkehr auf M oder T; R und P ohne typisierte Abbildung). Die Matrix hier rechnet physikalische
   Größenarten, nicht die Feldkoordinate.

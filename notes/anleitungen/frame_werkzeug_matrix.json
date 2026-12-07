@@ -1,49 +1,400 @@
 {
   "stand": "2026-12-07",
   "quelle": "notes/anleitungen/frame-werkzeug-matrix.md",
-  "status_woerter": ["belegt", "Standard", "Lesart", "offen"],
+  "status_woerter": [
+    "belegt",
+    "Standard",
+    "Lesart",
+    "offen"
+  ],
   "frames": {
-    "R": {"t": 0, "name": "Ruheframe"},
-    "M": {"t": "beta_sym", "name": "Materie-Frame"},
-    "P": {"t": 1, "name": "Lichtpunkt"},
-    "T": {"t": "1/beta_sym", "name": "Dual-Frame"}
+    "R": {
+      "t": 0,
+      "name": "Ruheframe"
+    },
+    "M": {
+      "t": "beta_sym",
+      "name": "Materie-Frame"
+    },
+    "P": {
+      "t": 1,
+      "name": "Lichtpunkt"
+    },
+    "T": {
+      "t": "1/beta_sym",
+      "name": "Dual-Frame"
+    }
   },
   "uebersetzung": {
     "beta_sym": 0.5494056,
-    "eta": {"wert": 0.6175295, "def": "artanh(beta_sym)", "rolle": "Rapiditaet R->M, Maske exp(eps W)", "status": "belegt", "belege": ["H45", "H134"]},
-    "cosh_eta": {"wert": 1.1968082, "rolle": "kinematischer Lorentz-Faktor M gegen R (Zeit, Laenge, Gamma_perp)", "status": "belegt", "belege": ["H319", "H521"]},
-    "gamma_L": {"wert": 1.8646996, "def": "cosh(2 eta)", "rolle": "u_M/u_R; Lorentz-Faktor M gegen T (v = 0.8440)", "status": "belegt; als Frame-Lorentz-Faktor Setzung hinter Z1", "belege": ["H296", "H319", "H521", "H528"]},
-    "register_temperatur": {"def": "Delta/Theta = -2 ln t", "M": 1.1978, "P": 0, "T": -1.1978, "status": "belegt, nur Etikett", "belege": ["H522"]}
+    "eta": {
+      "wert": 0.6175295,
+      "def": "artanh(beta_sym)",
+      "rolle": "Rapiditaet R->M, Maske exp(eps W)",
+      "status": "belegt",
+      "belege": [
+        "H45",
+        "H134"
+      ]
+    },
+    "cosh_eta": {
+      "wert": 1.1968082,
+      "rolle": "kinematischer Lorentz-Faktor M gegen R (Zeit, Laenge, Gamma_perp)",
+      "status": "belegt",
+      "belege": [
+        "H319",
+        "H521"
+      ]
+    },
+    "gamma_L": {
+      "wert": 1.8646996,
+      "def": "cosh(2 eta)",
+      "rolle": "u_M/u_R; in der ±β-Lesart (H319, T bei t = −β) Lorentz-Faktor M gegen T",
+      "status": "belegt als u_M/u_R; als Frame-Lorentz-Faktor Setzung hinter Z1",
+      "belege": [
+        "H296",
+        "H319",
+        "H521",
+        "H528"
+      ]
+    },
+    "register_temperatur": {
+      "def": "Delta/Theta = -2 ln t",
+      "M": 1.1978,
+      "P": 0,
+      "T": -1.1978,
+      "status": "belegt, nur Etikett",
+      "belege": [
+        "H522"
+      ]
+    }
   },
   "warnungen": [
     "Raten/Zeiten R->M: cosh(eta), nicht gamma_L (gamma_L nur unter Z1-Lesart oder fuer M<->T).",
+    "M<->T und R<->T: auf der Hoehenlinie kein kinematischer Faktor (nur J_B oder Dualitaetsdrehung); Pfadwahl ist Holonomie.",
     "Tachyon-Abbildung z->iz nicht mit Zeitumkehr z->conj(z) verwechseln (r51, r81).",
     "Drehung E+iB -> i(E+iB) ist keine Wick-Rotation (r07).",
     "Senkrechte Schuebe sind auf der Frame-Kugel derselbe Punkt (H521).",
     "Vor 'von Daten disfavorisiert' Materie-Frame-Uebertragung (Maske H45) pruefen (Regel 25.11.2026)."
   ],
   "werkzeuge": [
-    {"id": "wkb_gamow", "bereich": "Tunneln", "lehrbuch_frame": "Ruhesystem der Barriere", "invariant": ["S_E als kovariante Wirkung"], "uebersetzen": {"rate": "1/cosh_eta (R->M), gamma_L nur unter Z1", "vorfaktor": "wie Rate"}, "status": "Standard; Faktor offen"},
-    {"id": "coleman_bounce", "bereich": "Tunneln", "lehrbuch_frame": "euklidisch O(4), kein bevorzugter Frame", "invariant": ["B", "Gamma/V je 4-Volumen"], "uebersetzen": {"rate_lokalisiert": "wie wkb_gamow", "lambda_ablesung": "siehe lambda"}, "status": "Standard; OP5-Anschluss offen"},
-    {"id": "landau_zener", "bereich": "Tunneln", "lehrbuch_frame": "Ruhesystem des Zwei-Niveau-Systems (Eigenzeit)", "invariant": ["P bei alpha in Eigenzeit"], "uebersetzen": {"energien": "Doppler", "zeiten": "cosh_eta", "op5_laufzeit": "kein Frame-Zeitmass, Abbildung angeben"}, "status": "Standard; Zeitmass OP5 offen"},
-    {"id": "hartle_hawking_vilenkin", "bereich": "Tunneln/Kosmologie", "lehrbuch_frame": "euklidisches de Sitter; statischer Beobachter fuer T = H/2pi", "invariant": ["S_E der Geometrie"], "uebersetzen": {"vorzeichen": "Wahl HH(+)/Vilenkin(-)", "thermik": "siehe zustandssumme"}, "status": "Standard; Anschluss H528 offen"},
-    {"id": "kern_pfad_e8", "bereich": "Tunneln", "lehrbuch_frame": null, "invariant": [], "uebersetzen": {"hinweis": "J_B tauscht im Kern M<->T; aus R, M, T getrennt rechnen"}, "status": "offen", "belege": ["Erkundung flache Frames Punkte 60-66", "H497"]},
-    {"id": "zustandssumme", "bereich": "Thermik", "lehrbuch_frame": "Ruhesystem des Waermebads", "invariant": ["Entropie", "Zustandszahl"], "uebersetzen": {"temperatur": "Konvention waehlen: Planck-Einstein T/gamma, Ott T*gamma, Landsberg invariant"}, "status": "Standard; Konvention offen"},
-    {"id": "tolman", "bereich": "Thermik", "lehrbuch_frame": "statische Beobachter", "invariant": ["T sqrt(g00)"], "uebersetzen": {"hinweis": "Rotverschiebung, kein Frame-Lorentz-Faktor"}, "status": "belegt", "belege": ["H523"]},
-    {"id": "register_temperatur", "bereich": "Thermik", "lehrbuch_frame": "Hoehenlinie", "invariant": ["Reihenfolge der Gewichte"], "uebersetzen": {"M_T": "J_B kehrt Vorzeichen"}, "status": "belegt, nur Etikett", "belege": ["H522"]},
-    {"id": "zaehlregeln", "bereich": "Thermik", "lehrbuch_frame": "keiner (Zaehlung)", "invariant": ["Zustandszahlen"], "uebersetzen": {"hinweis": "Verhaeltnis = Lorentz-Faktor nur fuer ein Paar auf der Frame-Linie"}, "status": "belegt; Z1 Setzung", "belege": ["H519", "H520"]},
-    {"id": "ruhemassen", "bereich": "Teilchen", "lehrbuch_frame": "Ruhesystem", "invariant": ["m"], "uebersetzen": {"hinweis": "Ablesung im Modell in M (Zaehlpostulat)"}, "status": "belegt"},
-    {"id": "energien_frequenzen", "bereich": "Teilchen", "lehrbuch_frame": "Ruhesystem der Quelle", "invariant": ["p^2"], "uebersetzen": {"laengs": "exp(+-eta)", "quer": "cosh_eta"}, "status": "Standard"},
-    {"id": "raten_lebensdauern", "bereich": "Teilchen", "lehrbuch_frame": "Ruhesystem des Zerfalls", "invariant": ["Breite im Ruhesystem"], "uebersetzen": {"lebensdauer": "* cosh_eta (R->M); gamma_L nur unter Z1"}, "status": "Standard"},
-    {"id": "wirkungsquerschnitt", "bereich": "Teilchen", "lehrbuch_frame": "beliebig mit Flussfaktor", "invariant": ["sigma (longitudinal)"], "uebersetzen": {"flussfaktor": "im gewaehlten Frame"}, "status": "Standard"},
-    {"id": "mischungswinkel", "bereich": "Teilchen", "lehrbuch_frame": "beide Eigenbasen im selben Frame", "invariant": ["Ueberlapp im selben Frame"], "uebersetzen": {"maske": "D = exp(eps W_l), eps = artanh(beta_sym)", "nicht_verschiebend": ["iz", "conj(z)", "HC-Schatten mu"]}, "status": "belegt", "belege": ["H45", "H134", "Regel 25.11.2026"]},
-    {"id": "kopplungen", "bereich": "Teilchen", "lehrbuch_frame": "Messung in M", "invariant": [], "uebersetzen": {"thm_frame_offset": "gamma_beob = gamma_0 * gamma_L"}, "status": "Lesart (Z1), OP1 offen"},
-    {"id": "feldenergie_eb", "bereich": "Teilchen", "lehrbuch_frame": "R (reines E-Feld)", "invariant": ["E^2-B^2", "E.B"], "uebersetzen": {"energiedichte": "u_M/u_R = gamma_L", "anteile_M": "76.8:23.2"}, "status": "belegt", "belege": ["H296", "H297"]},
-    {"id": "frw", "bereich": "Kosmologie", "lehrbuch_frame": "mitbewegt (CMB)", "invariant": ["Kruemmungsskalare"], "uebersetzen": {"hinweis": "Zuordnung CMB-Ruhesystem zu R oder M nicht festgelegt"}, "status": "offen"},
-    {"id": "lambda", "bereich": "Kosmologie", "lehrbuch_frame": "invariant", "invariant": ["Lambda"], "uebersetzen": {"hinweis": "Lambda = 0 bei beta_sym = 0 gehoert zu R; Fixpunkt des Tauschs P; in OP5 Eingabe (r56)"}, "status": "belegt", "belege": ["H159", "r56"]},
-    {"id": "zustandsgleichung_w", "bereich": "Kosmologie", "lehrbuch_frame": "Ruhesystem der Fluessigkeit", "invariant": [], "uebersetzen": {"hinweis": "Ablesung a^3 = J/t; Besetzungsumkehr exakte Symmetrie"}, "status": "belegt", "belege": ["H522"]},
-    {"id": "omega_m_beta2", "bereich": "Kosmologie", "lehrbuch_frame": null, "invariant": [], "uebersetzen": {"hinweis": "bricht H102 bei z > 1.36"}, "status": "Lesart", "belege": ["H323"]},
-    {"id": "hubble_rate", "bereich": "Kosmologie", "lehrbuch_frame": "mitbewegt", "invariant": [], "uebersetzen": {"rate": "wie raten_lebensdauern, falls Frame-Wechsel behauptet"}, "status": "offen"}
+    {
+      "id": "wkb_gamow",
+      "bereich": "Tunneln",
+      "lehrbuch_frame": "Ruhesystem der Barriere",
+      "invariant": [
+        "S_E als kovariante Wirkung"
+      ],
+      "uebersetzen": {
+        "rate": "1/cosh_eta (R->M), gamma_L nur unter Z1",
+        "vorfaktor": "wie Rate"
+      },
+      "status": "Standard; Faktor offen"
+    },
+    {
+      "id": "coleman_bounce",
+      "bereich": "Tunneln",
+      "lehrbuch_frame": "euklidisch O(4), kein bevorzugter Frame",
+      "invariant": [
+        "B",
+        "Gamma/V je 4-Volumen"
+      ],
+      "uebersetzen": {
+        "rate_lokalisiert": "wie wkb_gamow",
+        "lambda_ablesung": "siehe lambda"
+      },
+      "status": "Standard; OP5-Anschluss offen"
+    },
+    {
+      "id": "landau_zener",
+      "bereich": "Tunneln",
+      "lehrbuch_frame": "Ruhesystem des Zwei-Niveau-Systems (Eigenzeit)",
+      "invariant": [
+        "P bei alpha in Eigenzeit"
+      ],
+      "uebersetzen": {
+        "energien": "Doppler",
+        "zeiten": "cosh_eta",
+        "op5_laufzeit": "kein Frame-Zeitmass, Abbildung angeben"
+      },
+      "status": "Standard; Zeitmass OP5 offen"
+    },
+    {
+      "id": "hartle_hawking_vilenkin",
+      "bereich": "Tunneln/Kosmologie",
+      "lehrbuch_frame": "euklidisches de Sitter; statischer Beobachter fuer T = H/2pi",
+      "invariant": [
+        "S_E der Geometrie"
+      ],
+      "uebersetzen": {
+        "vorzeichen": "Wahl HH(+)/Vilenkin(-)",
+        "thermik": "siehe zustandssumme"
+      },
+      "status": "Standard; Anschluss H528 offen"
+    },
+    {
+      "id": "kern_pfad_e8",
+      "bereich": "Tunneln",
+      "lehrbuch_frame": null,
+      "invariant": [],
+      "uebersetzen": {
+        "hinweis": "J_B tauscht im Kern M<->T; aus R, M, T getrennt rechnen"
+      },
+      "status": "offen",
+      "belege": [
+        "Erkundung flache Frames Punkte 60-66",
+        "H497"
+      ]
+    },
+    {
+      "id": "zustandssumme",
+      "bereich": "Thermik",
+      "lehrbuch_frame": "Ruhesystem des Waermebads",
+      "invariant": [
+        "Entropie",
+        "Zustandszahl"
+      ],
+      "uebersetzen": {
+        "temperatur": "Konvention waehlen: Planck-Einstein T/gamma, Ott T*gamma, Landsberg invariant"
+      },
+      "status": "Standard; Konvention offen"
+    },
+    {
+      "id": "tolman",
+      "bereich": "Thermik",
+      "lehrbuch_frame": "statische Beobachter",
+      "invariant": [
+        "T sqrt(g00)"
+      ],
+      "uebersetzen": {
+        "hinweis": "Rotverschiebung, kein Frame-Lorentz-Faktor"
+      },
+      "status": "belegt",
+      "belege": [
+        "H523"
+      ]
+    },
+    {
+      "id": "register_temperatur",
+      "bereich": "Thermik",
+      "lehrbuch_frame": "Hoehenlinie",
+      "invariant": [
+        "Reihenfolge der Gewichte"
+      ],
+      "uebersetzen": {
+        "M_T": "J_B kehrt Vorzeichen"
+      },
+      "status": "belegt, nur Etikett",
+      "belege": [
+        "H522"
+      ]
+    },
+    {
+      "id": "zaehlregeln",
+      "bereich": "Thermik",
+      "lehrbuch_frame": "keiner (Zaehlung)",
+      "invariant": [
+        "Zustandszahlen"
+      ],
+      "uebersetzen": {
+        "hinweis": "Verhaeltnis = Lorentz-Faktor nur fuer ein Paar auf der Frame-Linie"
+      },
+      "status": "belegt; Z1 Setzung",
+      "belege": [
+        "H519",
+        "H520"
+      ]
+    },
+    {
+      "id": "ruhemassen",
+      "bereich": "Teilchen",
+      "lehrbuch_frame": "Ruhesystem",
+      "invariant": [
+        "m"
+      ],
+      "uebersetzen": {
+        "hinweis": "Ablesung im Modell in M (Zaehlpostulat)"
+      },
+      "status": "belegt"
+    },
+    {
+      "id": "energien_frequenzen",
+      "bereich": "Teilchen",
+      "lehrbuch_frame": "Ruhesystem der Quelle",
+      "invariant": [
+        "p^2"
+      ],
+      "uebersetzen": {
+        "laengs": "exp(+-eta)",
+        "quer": "cosh_eta"
+      },
+      "status": "Standard"
+    },
+    {
+      "id": "raten_lebensdauern",
+      "bereich": "Teilchen",
+      "lehrbuch_frame": "Ruhesystem des Zerfalls",
+      "invariant": [
+        "Breite im Ruhesystem"
+      ],
+      "uebersetzen": {
+        "lebensdauer": "* cosh_eta (R->M); gamma_L nur unter Z1"
+      },
+      "status": "Standard"
+    },
+    {
+      "id": "wirkungsquerschnitt",
+      "bereich": "Teilchen",
+      "lehrbuch_frame": "beliebig mit Flussfaktor",
+      "invariant": [
+        "sigma (longitudinal)"
+      ],
+      "uebersetzen": {
+        "flussfaktor": "im gewaehlten Frame"
+      },
+      "status": "Standard"
+    },
+    {
+      "id": "mischungswinkel",
+      "bereich": "Teilchen",
+      "lehrbuch_frame": "beide Eigenbasen im selben Frame",
+      "invariant": [
+        "Ueberlapp im selben Frame"
+      ],
+      "uebersetzen": {
+        "maske": "D = exp(eps W_l), eps = artanh(beta_sym)",
+        "nicht_verschiebend": [
+          "iz",
+          "conj(z)",
+          "HC-Schatten mu"
+        ]
+      },
+      "status": "belegt",
+      "belege": [
+        "H45",
+        "H134",
+        "Regel 25.11.2026"
+      ]
+    },
+    {
+      "id": "kopplungen",
+      "bereich": "Teilchen",
+      "lehrbuch_frame": "Messung in M",
+      "invariant": [],
+      "uebersetzen": {
+        "thm_frame_offset": "gamma_beob = gamma_0 * gamma_L"
+      },
+      "status": "Lesart (Z1), OP1 offen"
+    },
+    {
+      "id": "feldenergie_eb",
+      "bereich": "Teilchen",
+      "lehrbuch_frame": "R (reines E-Feld)",
+      "invariant": [
+        "E^2-B^2",
+        "E.B"
+      ],
+      "uebersetzen": {
+        "energiedichte": "u_M/u_R = gamma_L",
+        "anteile_M": "76.8:23.2"
+      },
+      "status": "belegt",
+      "belege": [
+        "H296",
+        "H297"
+      ]
+    },
+    {
+      "id": "frw",
+      "bereich": "Kosmologie",
+      "lehrbuch_frame": "mitbewegt (CMB)",
+      "invariant": [
+        "Kruemmungsskalare"
+      ],
+      "uebersetzen": {
+        "hinweis": "Zuordnung CMB-Ruhesystem zu R oder M nicht festgelegt"
+      },
+      "status": "offen"
+    },
+    {
+      "id": "lambda",
+      "bereich": "Kosmologie",
+      "lehrbuch_frame": "invariant",
+      "invariant": [
+        "Lambda"
+      ],
+      "uebersetzen": {
+        "hinweis": "Lambda = 0 bei beta_sym = 0 gehoert zu R; Fixpunkt des Tauschs P; in OP5 Eingabe (r56)"
+      },
+      "status": "belegt",
+      "belege": [
+        "H159",
+        "r56"
+      ]
+    },
+    {
+      "id": "zustandsgleichung_w",
+      "bereich": "Kosmologie",
+      "lehrbuch_frame": "Ruhesystem der Fluessigkeit",
+      "invariant": [],
+      "uebersetzen": {
+        "hinweis": "Ablesung a^3 = J/t; Besetzungsumkehr exakte Symmetrie"
+      },
+      "status": "belegt",
+      "belege": [
+        "H522"
+      ]
+    },
+    {
+      "id": "omega_m_beta2",
+      "bereich": "Kosmologie",
+      "lehrbuch_frame": null,
+      "invariant": [],
+      "uebersetzen": {
+        "hinweis": "bricht H102 bei z > 1.36"
+      },
+      "status": "Lesart",
+      "belege": [
+        "H323"
+      ]
+    },
+    {
+      "id": "hubble_rate",
+      "bereich": "Kosmologie",
+      "lehrbuch_frame": "mitbewegt",
+      "invariant": [],
+      "uebersetzen": {
+        "rate": "wie raten_lebensdauern, falls Frame-Wechsel behauptet"
+      },
+      "status": "offen"
+    }
   ],
-  "vorab_pflichtschritt": ["Werkzeug und Matrixzeile", "Rechen-Frame", "invariante und uebersetzte Teile mit Faktor", "offene Wahl festlegen oder beide rechnen", "Datenvergleich erst nach Uebersetzung nach M"]
+  "vorab_pflichtschritt": [
+    "Werkzeug und Matrixzeile",
+    "Rechen-Frame",
+    "invariante und uebersetzte Teile mit Faktor",
+    "offene Wahl festlegen oder beide rechnen",
+    "Datenvergleich erst nach Uebersetzung nach M"
+  ],
+  "modul": {
+    "pfad": "tools/framematrix",
+    "erzeuger": [
+      "S (R->M, gesetzt)",
+      "J_B (M<->T, P fest, hergeleitet)",
+      "D_MT (Lesart)",
+      "D_RT (Lesart)"
+    ],
+    "transport": "Liste von Matrixkoordinaten (a, b) oder (a, b, Erzeuger)",
+    "status_ordnung": [
+      "hergeleitet",
+      "gesetzt",
+      "Lesart",
+      "offen"
+    ],
+    "holonomie_befunde": [
+      "M->T: J_B gegen D_MT, Schleife an M Spiegelung mit 1/gamma_L und 0.8440",
+      "R->T: D_RT gegen S.D_MT Multiplikator +gamma_L an R, gegen S.J_B -gamma_L (exakt, Wolfram); Feldenergie 1 gegen gamma_L",
+      "H319 +-beta-Lesart: T bei t=-beta, kein Transport des Gruppoids"
+    ]
+  }
 }

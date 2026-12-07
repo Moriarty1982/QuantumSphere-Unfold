@@ -9,7 +9,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
-from .matrix import ARTEN, FRAMES, Singulaer, Umrechnung, umrechnung
+from .gruppoid import pfad_text
+from .matrix import ARTEN, FRAMES, STANDARD_PFAD, Singulaer, Typfehler, Umrechnung, umrechnung
+from .typen import Wert, pruefe_typ, transportiere
 
 
 @dataclass(frozen=True)
@@ -30,35 +32,60 @@ class Werkzeug:
             if art not in ARTEN:
                 raise KeyError(f"{self.id}: {g} hat unbekannte Art {art}")
 
-    def uebersetze(self, ziel: str = "M", konvention: Optional[str] = None) -> dict:
-        """{Größe: Umrechnung | Singulaer} vom Heimat-Frame in den Ziel-Frame."""
+    def uebersetze(self, ziel: str = "M", konvention: Optional[str] = None, pfad=None) -> dict:
+        """{Größe: Umrechnung | Singulaer} vom Heimat-Frame in den Ziel-Frame (pfad: Liste von Matrixkoordinaten)."""
+        if pfad is not None and pfad and pfad[0][0] != self.heimat:
+            raise Typfehler(f"{self.id}: Pfad beginnt in {pfad[0][0]}, Heimat-Frame ist {self.heimat}")
         aus = {}
         for g, art in self.groessen.items():
             try:
-                aus[g] = umrechnung(self.heimat, ziel, art, konvention)
+                aus[g] = umrechnung(self.heimat, ziel, art, konvention, pfad)
             except Singulaer as e:
                 aus[g] = e
         return aus
 
-    def vorab_abschnitt(self, ziel: str = "M", konvention: Optional[str] = None) -> str:
+    def nimm(self, **werte: Wert) -> dict:
+        """Typprüfung der Eingaben: jede Größe muss im Heimat-Frame liegen und die registrierte Art haben."""
+        for g, w in werte.items():
+            if g not in self.groessen:
+                raise Typfehler(f"{self.id} kennt keine Größe {g!r}")
+            pruefe_typ(w, self.heimat, self.groessen[g], g)
+        return werte
+
+    def gib(self, ziel: str = "M", pfad=None, konvention: Optional[str] = None, **werte: Wert) -> dict:
+        """Ausgaben (im Heimat-Frame) typgeprüft nach ziel transportieren; jeder Wert erbt Status und Prämissen."""
+        self.nimm(**werte)
+        if pfad is None:
+            pfad = [] if ziel == self.heimat else STANDARD_PFAD.get((self.heimat, ziel))
+            if pfad is None:
+                raise Singulaer(f"kein Standard-Pfad {self.heimat} → {ziel}")
+        return {g: transportiere(w, pfad, konvention) for g, w in werte.items()}
+
+    def vorab_abschnitt(self, ziel: str = "M", konvention: Optional[str] = None, pfad=None) -> str:
         """Textbaustein für den Abschnitt „Frame und Versatz“ der Vorab-Notiz."""
+        if pfad is None and ziel != self.heimat:
+            pfad = STANDARD_PFAD.get((self.heimat, ziel))
         z = [f"## Frame und Versatz",
              f"- Werkzeug: {self.name} (Matrixzeile `{self.id}`, Status {self.status})",
-             f"- Rechen-Frame: {self.heimat}; Vergleich in: {ziel}"]
+             f"- Rechen-Frame: {self.heimat}; Vergleich in: {ziel}; Transport: {pfad_text(pfad) if pfad else 'keiner'}"]
         inv, ueb, sing = [], [], []
-        for g, u in self.uebersetze(ziel, konvention).items():
+        for g, u in self.uebersetze(ziel, konvention, pfad).items():
             if isinstance(u, Singulaer):
                 sing.append(f"{g} ({u})")
-            elif u.abbildung == "Identität":
+            elif u.faktor == 1.0 and u.art == "skalar":
                 inv.append(g)
             else:
-                f = f"{u.faktor:.7f}" if u.faktor is not None else ""
-                ueb.append(f"{g}: {u.abbildung} {f} [{u.status}; {u.beleg}]".replace("  ", " "))
+                f = f"×{u.faktor:.7f}" if u.faktor is not None else "kein Faktor"
+                ueb.append(f"{g} ({u.art}): {f} [{u.status}; {u.hinweis}]")
         z.append(f"- invariant: {', '.join(inv) or '—'}")
         z.append(f"- übersetzt: {'; '.join(ueb) or '—'}")
         if sing:
             z.append(f"- nicht definiert: {'; '.join(sing)}")
         z.append(f"- offene Wahl: {', '.join(self.offen) or '—'}")
+        if pfad:
+            st = self.uebersetze(ziel, konvention, pfad)
+            pr = sorted({p for u in st.values() if not isinstance(u, Singulaer) for p in u.praemissen})
+            z.append(f"- Prämissen des Transports: {'; '.join(pr) or '—'}")
         z.append("- Datenvergleich erst nach Übersetzung nach M (Regel 25.11.2026, Maske H45).")
         return "\n".join(z)
 
@@ -91,9 +118,9 @@ registriere(Werkzeug("hartle_hawking_vilenkin", "Hartle-Hawking / Vilenkin", "R"
                      {"S_E": "skalar", "T_dS": "temperatur"},
                      "Standard", offen=("Vorzeichen HH/Vilenkin", "Temperatur-Konvention", "Anschluss H528")))
 registriere(Werkzeug("kern_pfad_e8", "Pfad durch den Kern (e₈)", "M",
-                     {"Kernpfad": "dualitaet_jb"},
+                     {"Rate des e₈-Wegs": "rate", "Wirkung des Wegs": "skalar"},
                      "offen", belege=("Erkundung flache Frames 60–66", "H497"),
-                     offen=("Pfad aus R, M, T getrennt rechnen",)))
+                     offen=("Pfad aus R, M, T getrennt rechnen; Transport M → T über J_B oder D_MT (Holonomie)",)))
 # --- Thermik ----------------------------------------------------------------
 registriere(Werkzeug("zustandssumme", "Zustandssumme Z = Tr e^{−H/kT}", "R",
                      {"Entropie": "skalar", "Temperatur": "temperatur"},
@@ -101,7 +128,8 @@ registriere(Werkzeug("zustandssumme", "Zustandssumme Z = Tr e^{−H/kT}", "R",
 registriere(Werkzeug("tolman", "Tolman T√g₀₀", "R", {"T√g₀₀": "skalar"}, "belegt", belege=("H523",),
                      hinweis="Rotverschiebung, kein Frame-Faktor"))
 registriere(Werkzeug("register_temperatur", "Register-Temperatur Δ/Θ = −2 ln t", "M",
-                     {"Vorzeichen Θ": "dualitaet_jb"}, "belegt, nur Etikett", belege=("H522",)))
+                     {"Δ/Θ": "temperatur"}, "belegt, nur Etikett", belege=("H522",),
+                     hinweis="J_B kehrt das Vorzeichen um (M +1,1978, T −1,1978); keine Zustandsgleichung"))
 registriere(Werkzeug("zaehlregeln", "Zählregeln (DL, ABCK, Casimir/glatt)", "R",
                      {"Zustandszahl": "skalar"}, "belegt; Z1 Setzung", belege=("H519", "H520")))
 # --- Teilchenphysik ---------------------------------------------------------
