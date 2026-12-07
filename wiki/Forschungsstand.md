@@ -50,6 +50,13 @@ Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/resea
 ### H533 (07.12.2026): Eine lokale Regel mit festem Takt hält den Pfeil nicht
 Test H533 (widerlegt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/regel_lokal_h533/`, Punkt 73). Nach H531 die Frage: Geht es ohne Blick in die Zukunft? Die Regel „an jedem Takt die schwerste untere Sonde in den Kern drehen“ hält J in keinem der 134 Treffer (Saat 533) bis t = 8 positiv, weder bei Δ = π/2 noch π/4; die Wahlregel mit Vorausschau schafft auf denselben Treffern 56 % bzw. 98 %, Zufall 2 %. Ein Takt W_k ändert J sofort um ±(w_k − w₀)/4 (exakt). Auch „größter Sprung von J“ (37 % / 0 %) und „größte Steigung“ (17 % / 0 %) reichen nicht. Nachträglich: Die Vorausschau nimmt oft einen Verlust im Augenblick in Kauf. Lesart: Größen im Augenblick sehen die Phase der schnellen Schwingung nicht, die die Nullstellen von J setzt. Lokal trägt der Auslöser „J = 0“ aus H532 (Punkt 72). Register unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
 
+### H532 (07.12.2026): Takt nur bei J = 0
+Test H532 (widerlegt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_nach_regel_h532/`, Punkt 72).
+- **Aufbau:** Der OP5-Sonden-Lauf läuft stetig. Nur wenn J auf null fällt, wird die Drehung W_k durch die Zeit angewandt (festes k, kein Raster, keine Vorausschau).
+- **Ergebnis:** Bis t = 8 bleiben nur 20–28 % der Läufe positiv (Saat 532, Median t₀ 2,8–3,7). Der erste Takt hilft genau bei S[e_k, e_B] = −1 sicher, bei +1 selten.
+- **Nebenbefund:** Wird bei J = 0 das k mit dem größten Sprung gewählt, ohne Vorausschau, bleiben 100 % bis 8 positiv (nachträglich bis 32, nach im Median 5 Takten). Das geht nur, wenn obere und untere Hälfte beide wählbar sind.
+- **Einordnung:** Den Pfeil hält die Wahl, nicht der Takt allein. Seed-Liste gleich, OP5 offen.
+
 ### H531 (07.12.2026): Die Wahlregel hält den Zeitpfeil
 Test H531 (trägt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahlregel_pfeil_h531/`, Punkt 71). Blind mit neuer Saat: Wählt der OP5-Sonden-Lauf an jedem Takt unter den Drehungen durch die Zeit e₀ → e_k (und „kein Takt“) die Option, die J bis zum nächsten Takt am höchsten hält, bleibt J in 57 % der Läufe bis t = 8 positiv, und dieselben Läufe auch bis 16 (Takt Δ = π/2; bei Δ = π/4 98 %). Eine Zufallswahl schafft 2 %, ein fester Takt (H529) 0 %. Mit nur den sieben Drehungen in die untere Hälfte (W₉ … W₁₅) halten alle Läufe. T-Lesart: gleiche Richtung (45 % gegen 0,6 %). Gesetzt sind Regel, Takt und Optionen; „die Natur wählt so“ ist Lesart. J bleibt beschränkt, OP5 offen, Seed-Liste gleich (6/1/8).
 

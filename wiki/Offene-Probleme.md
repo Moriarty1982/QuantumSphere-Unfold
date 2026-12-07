@@ -242,6 +242,11 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 „Schwerste untere Sonde in den Kern drehen“ an jedem Takt: 0 % bis t = 8 bei Δ = π/2 und π/4 (Saat 533, 134 Treffer), Wahlregel mit Vorausschau 56 % bzw. 98 %.
 Größter Sprung und größte Steigung von J reichen ebenfalls nicht. Mit festem Takt braucht die Wahl die Vorausschau; lokal trägt der Auslöser „J = 0“ (H532). OP5 bleibt offen.
 
+**H532 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Takt nur bei J = 0 (widerlegt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_nach_regel_h532/`).
+- Wird W_k nur an den Nullstellen von J angewandt, mit festem k, bleiben 20–28 % der Läufe bis t = 8 positiv; nötig waren 30 %.
+- Wählt die Regel an der Nullstelle das k mit dem größten Sprung, bleiben 100 % positiv (nachträglich bis 32). Das gilt nur mit beiden Hälften als Optionen.
+- Gesetzt bleibt die Wahlregel. OP5 bleibt offen.
+
 **H531 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Die Wahlregel hält den Zeitpfeil (trägt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahlregel_pfeil_h531/`). Eine kurzsichtige Wahl unter den Drehungen e₀ → e_k als Takt hält J im OP5-Sonden-Lauf in 57 % der Läufe bis t = 8 und bis 16 positiv (Zufallswahl 2 %). OP5 bleibt offen: J beschränkt, Regel und Takt gesetzt, kein Wert für Λ.
 
 **H530 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Der Weg zu e₈ als Tunnelweg (trägt nach Vorab-Regel, mit Einschränkungen; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/tunnel_e8_h530/`). Mit einer gesetzten Wahlregel unter den Drehungen e₀ → e_k als Takt im OP5-Sonden-Lauf wird W₈ nie gewählt, solange die gewöhnlichen Wege offen sind, und mit jedem gesperrten Weg häufiger (0 → 100 %). W₈ ist ein mittlerer Weg, kein letzter Ausweg; kein WKB-Gesetz; als stetige Kopplung läuft e₈ immer mit. Nachträglich hält die Wahlregel J in 59 % der Läufe bis t = 8. OP5 bleibt offen: J beschränkt, Wahlregel und Takt gesetzt, kein Wert für Λ.
