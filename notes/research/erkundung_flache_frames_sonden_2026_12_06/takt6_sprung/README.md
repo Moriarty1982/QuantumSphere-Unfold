@@ -1,4 +1,4 @@
-# Warum der Anteil im Kegel nach Takt 6 auf 82 % springt (Erkundung, Punkt 78, 07.12.2026)
+# Warum der Anteil im Kegel nach Takt 6 auf ≈ 80 % springt (Saat 534: 82 %) (Erkundung, Punkt 78, 07.12.2026)
 
 Marc, Karte „Warum 82 % nach Takt 6“ nach Punkt 77. Offene Frage aus Punkt 75: Unter der Regel aus H534 (an jeder Nullstelle von J das W_k mit dem größten J danach) liegt der Zustand nach Takt 6 in 82 % der Läufe im Kegel m = a − √(b² + c²) > 0, nach Takt 3–5 nur in 22–32 %.
 

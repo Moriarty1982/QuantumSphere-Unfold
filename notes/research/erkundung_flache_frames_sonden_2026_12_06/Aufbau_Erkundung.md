@@ -809,7 +809,7 @@ Marc 23:23 UTC (Karte „C/t³ im Kreuzterm“). Ordner `kreuzterm_c/`.
 
 Einordnung: Die Stufe ist ein Effekt der führenden Ordnung (Gleichrichter aus Punkt 70). C/t³ wählt nur den Zustand, mit dem der Lauf in den ersten Takt geht. Seed-Liste gleich, OP5 offen.
 
-## 78. Warum der Anteil im Kegel nach Takt 6 auf 82 % springt (Erkundung, ohne Vorab-Notiz, nach Punkt 77)
+## 78. Warum der Anteil im Kegel nach Takt 6 auf ≈ 80 % springt (Saat 534: 82 %) (Erkundung, ohne Vorab-Notiz, nach Punkt 77)
 
 Marc (Karte „Warum 82 % nach Takt 6“). Ordner `takt6_sprung/`. Frage aus Punkt 75.
 - **Echt, kein Stichproben-Effekt:** In sechs Saaten (774 Läufe, Regel aus H534) liegt der Zustand nach Takt 6 in 74–84 % im Kegel m > 0, zusammen 0,80. Takt 3–5: 21 / 21 / 37 %.
