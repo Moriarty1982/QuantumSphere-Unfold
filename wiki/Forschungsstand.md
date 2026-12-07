@@ -47,6 +47,13 @@ Runde **v5-r42** (Label `sec:v5-r42-thaw-ladder-z1`, Ordner `notes/research/v5_r
 ### Erkundung Punkt 70 (07.12.2026): Warum der Kern-Anteil kippt
 Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+### H532 (07.12.2026): Takt nur bei J = 0
+Test H532 (widerlegt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt_nach_regel_h532/`, Punkt 72).
+- **Aufbau:** Der OP5-Sonden-Lauf läuft stetig. Nur wenn J auf null fällt, wird die Drehung W_k durch die Zeit angewandt (festes k, kein Raster, keine Vorausschau).
+- **Ergebnis:** Bis t = 8 bleiben nur 20–28 % der Läufe positiv (Saat 532, Median t₀ 2,8–3,7). Der erste Takt hilft genau bei S[e_k, e_B] = −1 sicher, bei +1 selten.
+- **Nebenbefund:** Wird bei J = 0 das k mit dem größten Sprung gewählt, ohne Vorausschau, bleiben 100 % bis 8 positiv (nachträglich bis 32, nach im Median 5 Takten). Das geht nur, wenn obere und untere Hälfte beide wählbar sind.
+- **Einordnung:** Den Pfeil hält die Wahl, nicht der Takt allein. Seed-Liste gleich, OP5 offen.
+
 ### H531 (07.12.2026): Die Wahlregel hält den Zeitpfeil
 Test H531 (trägt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahlregel_pfeil_h531/`, Punkt 71). Blind mit neuer Saat: Wählt der OP5-Sonden-Lauf an jedem Takt unter den Drehungen durch die Zeit e₀ → e_k (und „kein Takt“) die Option, die J bis zum nächsten Takt am höchsten hält, bleibt J in 57 % der Läufe bis t = 8 positiv, und dieselben Läufe auch bis 16 (Takt Δ = π/2; bei Δ = π/4 98 %). Eine Zufallswahl schafft 2 %, ein fester Takt (H529) 0 %. Mit nur den sieben Drehungen in die untere Hälfte (W₉ … W₁₅) halten alle Läufe. T-Lesart: gleiche Richtung (45 % gegen 0,6 %). Gesetzt sind Regel, Takt und Optionen; „die Natur wählt so“ ist Lesart. J bleibt beschränkt, OP5 offen, Seed-Liste gleich (6/1/8).
 

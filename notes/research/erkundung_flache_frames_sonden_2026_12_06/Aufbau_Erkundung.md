@@ -750,3 +750,14 @@ Marc 21:47 UTC (Karte „Wahlregel als Pfeil testen“). Test H531, Ordner `wahl
 - Nur W₉ … W₁₅ als Optionen: 100 %. T-Lesart (Δ = π/4): 45 % gegen 0,6 %.
 
 Einordnung: Eine kurzsichtige Wahl unter den Drehungen durch die Zeit hält den Pfeil; Regel und Δ sind gesetzt, „die Natur wählt so“ ist Lesart. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 72. Takt nur bei J = 0 (Test H532)
+
+Marc 22:08 UTC (Karte „Takt nach Regel“; die Karte nannte noch H531, die Nummer war vergeben). Test H532, Ordner `takt_nach_regel_h532/` (k764, Gegenprobe Wolfram). Ergebnis **widerlegt**.
+- **Regel:** kein Raster, keine Vorausschau. Der Lauf läuft stetig, und nur wenn J auf null fällt, wird W_k angewandt (festes k je Lauf).
+- **Saat 532 (129 Treffer):** bis t = 8 bleiben je k nur 20–28 % positiv, Median t₀ 2,8–3,7. Weder K1 (≥ 30 %) noch K2 (Median ≥ 6) ist erfüllt.
+- **Erster Takt:** Er hebt J bei S[e_k, e_B] = −1 immer (387/387), bei +1 nur in 10 % der Fälle (Muster aus Punkt 65/70).
+- **Wahl bei J = 0:** Wird das k mit dem größten Sprung gewählt, ohne Vorausschau, bleiben 100 % bis 8, nachträglich auch bis 32. Dafür reichen im Median 5 Takte, danach wird J nicht mehr null. Mit nur einer Hälfte wählbar (k = 9–15 oder 1–7) sind es nur 21–28 %.
+
+Einordnung: Den Pfeil hält die Wahl unter beiden Hälften, nicht das Raster und nicht der Zeitpunkt. Bei Takten an den Nullstellen fällt die gesetzte Taktlänge Δ weg; gesetzt bleibt die Wahlregel. Seed-Liste gleich (6/1/8), OP5 offen.
+
