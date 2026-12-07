@@ -424,3 +424,17 @@ Knoten, also eine untere Einheit 1–7).
 - Kern e₀, e₈: auf keinem der 18 Kreise ist H auch dort +1.
 
 Einordnung: Erkundung, nicht blind (Anlass H517). Die gemischte Lesart (Punkt 31 verlassen) gibt eine ganze Rückkehr nur auf den 42 Zwei-Index-Kreisen fest, und zwar genau dann, wenn eine Kante die Seite wechselt; die 18 aus H517 sind keine feste Struktur. Seed-Liste gleich (6/1/8).
+
+## 53. Die 42 Zwei-Index-Kreise (Erkundung, ohne Vorab-Notiz)
+
+Marc 01:41 (Karte „Zwei-Index-Kreise deuten“). Skript `k_zweiindex.py` (Ausgabe `k_zweiindex_out.txt`), Wolfram `k_zweiindex_b.wl` (Ausgabe `k_zweiindex_b_out.txt`).
+Gegenstand: die 42 Nullteiler-Kreise aus H517/Punkt 52 mit Kanten (k, k′, k, k′), auf denen ein einzelner Seitenwechsel die ganze Bahn zurückbringt.
+
+**Befund (exakt, alle Fälle, Wolfram gleich).**
+- **Jeder Kreis ist eine Nebenklasse.** Die vier Sonden bilden p ⊕ V mit der Untergruppe V = {0, k, k′, m}, m = k ⊕ k′. Jedes V hat genau ein unteres Element m (1–7) und zwei obere (9–15), 8 liegt nicht darin. Es gibt genau 21 solche Untergruppen (jedes m dreimal), alle tragen Kreise, je zwei (die zwei Nebenklassen mit zwei unteren und zwei oberen Sonden).
+- **21 Untergruppen ↔ 21 Paare von Box-Kites.** Jeder Kreis läuft über Kanten aus genau zwei der 7 Box-Kites; die Zuordnung V → Box-Kite-Paar ist eindeutig und trifft alle 21 Paare.
+- **Lauter linke Kanten:** H = −1 auf allen 16 Richtungen; L_k und L_k′ antivertauschen (wie die Kummer-Kreise in Punkt 29).
+- **Genau eine Kante auf der anderen Seite:** H = −1 auf genau zwei Richtungen, beide in V; +1 auf den 14 übrigen. Die zwei sind {e₀, e_k} (k = Index der gewechselten Kante), wenn diese Kante am Start liegt, sonst {e_m, e_{m⊕k}}; allgemein eine Nebenklasse {x, x ⊕ k} von {0, k} in V. Das gilt für alle 8 Muster mit einer abweichenden Kante und hängt nicht an den Basis-Vorzeichen (Punkt 52).
+- **Vergleich Punkt 29:** dort (Kanten 8 und d) gab der gemischte Umlauf +1 nur auf dem Kern-Kreis {0, 8, d, d⊕8} und −1 auf den 12 übrigen. Hier ist es umgekehrt: fast alles kehrt zurück, nur ein Paar aus der Untergruppe des Kreises nicht. Den Unterschied macht die 8: liegt der Bahnpaar-Schritt im Kreis, bleibt nur der Kern-Kreis positiv; bei Nullteiler-Kanten (ohne 8) wird nur ein Paar negativ.
+
+Lesart (nicht geprüft): ein Nullteiler-Umlauf mit einem Seitenwechsel ist „fast“ die Drehung mit Austritt = Eintritt aus Marcs Bild (Punkt 13); er kehrt genau ein Richtungspaar um, und wenn der Wechsel am Start liegt, ist eines davon die Zeit e₀. Seed-Liste gleich (6/1/8).
