@@ -1,7 +1,6 @@
 # QAM-Paper „What a Conclusion Rests On“, Fassung 1.5.0
 
-**Status (07.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI (Platzhalter
-„Version DOI to be reserved“). Reservierung, Upload und Veröffentlichung nur mit ausdrücklicher Freigabe des Autors. Vorfassung: 1.4.0,
+**Status (07.12.2026): reserviert (Version-DOI 10.5281/zenodo.24949079), Upload/Veröffentlichung laufen mit Freigabe des Autors.** (Platzhalter ersetzt.) Reservierung, Upload und Veröffentlichung nur mit ausdrücklicher Freigabe des Autors. Vorfassung: 1.4.0,
 Record 24867382, Version-DOI 10.5281/zenodo.24867382 (veröffentlicht 05.12.2026), Concept-DOI 10.5281/zenodo.24655029 (in den Metadaten
 `isVersionOf`). Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“; Reservierung mit `new_version_of=24867382`,
 danach nur `deposition_id`.

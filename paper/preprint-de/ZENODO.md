@@ -1,6 +1,6 @@
 # Zenodo-Angaben zur Fassung 0.11.0
 
-**Status:** vorbereitet am 7.12.2026 (Entwurf); nicht reserviert, nicht hochgeladen, nicht veröffentlicht. Es gibt keinen Zenodo-Entwurf und keine Version-DOI für 0.11.0; die Titelseite zeigt bis zur Reservierung „wird bei der Reservierung auf Zenodo vergeben“,
+**Status:** 7.12.2026 reserviert (Version-DOI 10.5281/zenodo.24949073); Upload und Veröffentlichung laufen mit Freigabe des Autors. Die Titelseite zeigt die DOI,
 Zusammenfassung und Literatur zeigen bei Companion v5.12.0, „One Object, Three Frames“ 1.8.0 und dem QAM-Paper 1.5.0 „Version-DOI wird reserviert“ (Makros `\companionvdoi`, `\oneobjectvdoi`, `\qampapervdoi` in `article.tex`).
 Eine neue Zenodo-Version entsteht nur mit ausdrücklicher Freigabe des Autors (`AGENTS.md`), und jeder einzelne Zenodo-Schritt braucht sie ebenfalls. Die Fassung wird zusammen mit dem Companion v5.12.0, „One Object, Three Frames“ 1.8.0 und dem QAM-Paper 1.5.0 vorbereitet.
 Concept-DOI 10.5281/zenodo.24405552; vorige Fassung 0.10.0 (5.12.2026, 136 Seiten), [Record 24867366](https://zenodo.org/records/24867366), DOI 10.5281/zenodo.24867366; davor 0.9.0, DOI 10.5281/zenodo.24830838, 0.8.0, DOI 10.5281/zenodo.24749856, 0.7.0, DOI 10.5281/zenodo.24685192, 0.6.0, DOI 10.5281/zenodo.24648449, 0.5.0, DOI

@@ -1,6 +1,6 @@
 # Physik-Artikel „One Object, Three Frames“, Fassung 1.8.0
 
-**Status (07.12.2026): vorbereitet, nicht reserviert, nicht veröffentlicht.** Kein Zenodo-Schritt ist erfolgt, keine DOI. Ob und wann
+**Status (07.12.2026): reserviert (Version-DOI 10.5281/zenodo.24949078), Upload/Veröffentlichung laufen mit Freigabe des Autors.** Ob und wann
 die Fassung erscheint, entscheidet der Autor; jeder Zenodo-Schritt nur mit seiner ausdrücklichen Freigabe. Vorfassung: 1.7.0, Record
 24867378, Version-DOI 10.5281/zenodo.24867378 (veröffentlicht 05.12.2026); Concept-DOI des Records 10.5281/zenodo.24539643.
 Ablauf: `notes/anleitungen/paper-release.md`, Abschnitt „Spätere Fassungen“.

@@ -1,12 +1,12 @@
-# Deutscher Preprint, Fassung 0.11.0: Release-Paket (Entwurf)
+# Deutscher Preprint, Fassung 0.11.0: Release-Paket
 
-**Status (7.12.2026): vorbereitet; nicht reserviert, nicht hochgeladen, nicht veröffentlicht.** Es gibt keinen Zenodo-Entwurf und keine Version-DOI für 0.11.0, ebenso nicht für Companion v5.12.0,
-„One Object, Three Frames“ 1.8.0 und QAM-Paper 1.5.0. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.10.0 vom 5.12.2026,
-[Record 24867366](https://zenodo.org/records/24867366), DOI 10.5281/zenodo.24867366 (136 Seiten). Ältere Fassungen bleiben sichtbar. Jeder Zenodo-Schritt nur mit Freigabe des Autors; später nur `deposition_id`.
+**Status (7.12.2026): reserviert (Version-DOI 10.5281/zenodo.24949073, deposition 24949073); Upload und Veröffentlichung laufen mit Freigabe des Autors.** Reserviert ebenso: Companion v5.12.0 10.5281/zenodo.24949080,
+„One Object, Three Frames“ 1.8.0 10.5281/zenodo.24949078 und QAM-Paper 1.5.0 10.5281/zenodo.24949079. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.10.0 vom 5.12.2026,
+[Record 24867366](https://zenodo.org/records/24867366), DOI 10.5281/zenodo.24867366 (136 Seiten). Ältere Fassungen bleiben sichtbar. Später nur `deposition_id`.
 
-- Quelle: `paper/preprint-de/` (Fassung 0.11.0; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` leer bis zur Reservierung, die Titelseite zeigt „Fassung 0.11.0 (Entwurf) · 7. Dezember 2026“).
+- Quelle: `paper/preprint-de/` (Fassung 0.11.0; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` gesetzt, Titelseite „Fassung 0.11.0 · 7. Dezember 2026“).
   Prüfbau mit pdfLaTeX am 7.12.2026 (drei Läufe, Kopie nach /tmp; Entwurfs-PDF in `/mnt/project-files/release-v5-12-0-entwuerfe/preprint-de_0.11.0_entwurf.pdf`, nicht im Repository): **151 Seiten**,
-  0 Overfull, keine undefinierten Verweise, keine doppelten Labels. Endgültigen Bau mit DOIs und Datum nach der Reservierung wiederholen; Seitenzahl dann hier, in `paper/preprint-de/ZENODO.md` und in der Beschreibung bestätigen.
+  0 Overfull, keine undefinierten Verweise, keine doppelten Labels. Endgültiger Bau mit DOIs am 7.12.2026: 151 Seiten, 0 Overfull, PDF `Quantum_Sphaera_Preprint_0.11.0.pdf` in diesem Ordner (SHA-256 in `SHA256SUMS.txt`).
 - Grundlage: Companion v5.12.0 (Runden v5-r29 bis v5-r42 und Register v5-r43, Stand 7.12.2026; Version-DOI noch nicht reserviert; Vorgänger v5.11.0, 10.5281/zenodo.24867351). Auf demselben Stand:
   „One Object, Three Frames“ 1.8.0 (Vorgänger 1.7.0, 10.5281/zenodo.24867378) und das QAM-Paper 1.5.0 (Vorgänger 1.4.0, 10.5281/zenodo.24867382; Concept-DOI 10.5281/zenodo.24655029).
 - Metadaten: `release/zenodo/metadata_preprint_de_0_11_0.json` (isVersionOf 24405552, isNewVersionOf 0.10.0 24867366, isSupplementTo Companion v5.12.0 [Platzhalter
@@ -34,8 +34,8 @@ nachträglich gefunden sind im Haupttext getrennt. Der Haupttext hatte die Runde
 - Titelseite, Zusammenfassung (Fassung 0.11.0 nimmt v5-r29 bis v5-r42 und das Register v5-r43 auf), Literatur: `oneobject` auf 1.8.0 (Vorgänger 1.7.0), `qampaper` auf 1.5.0 (Vorgänger 1.4.0); `layerv5r19` bis `layerv5r28` „erschienen mit Companion v5.11.0“ (DOI fest);
   `layerv5r29` bis `layerv5r41` und neu `layerv5r42`, `layerv5r43` „erscheint mit Companion v5.12.0“. Nebenbei `\emergencystretch` gesetzt (0 Overfull).
 
-## Nächste Schritte mit Freigabe des Autors
+## Stand der Schritte
 
-1. Pins: Links von `layerv5r42` und `layerv5r43` (und der SOURCES-Zeilen) von `main` auf den Merge-Commit des Release-PR setzen; Labels der Runden v5-r42/r43 in `article.tex` prüfen (derzeit nicht zitiert).
-2. Reservierung der vier DOIs (nur `deposition_id`), Platzhalter in den Metadaten und `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi`, `\qampapervdoi` setzen, „(Entwurf)“ entfernen, Datum setzen, endgültig bauen.
-3. Upload, Prüfung des Entwurfs und der Vorschau, Veröffentlichung mit Freigabe des Autors, Vorschau erneut prüfen.
+1. Pins: `layerv5r29` bis `layerv5r43` auf Commits gepinnt; die Links, die vorher auf `main` zeigten, auf den Merge-Commit 368133ef von PR #862 (enthält alle Runden bis v5-r43); Labels der Runden v5-r42/r43 stehen in der Literatur.
+2. Reservierung der vier DOIs erledigt (7.12.2026), DOIs in Metadaten und Artikel eingetragen, endgültig gebaut.
+3. Upload, Prüfung des Entwurfs und der Vorschau, Veröffentlichung, Vorschau erneut prüfen: siehe Vermerk nach der Veröffentlichung.

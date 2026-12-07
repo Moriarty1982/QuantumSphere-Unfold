@@ -63,14 +63,14 @@ CORRECTIONS = "register_corrections.json"
 # of 30 Nov 2026 (r85) with the reserved DOI and companion records entered on 30 Nov 2026 (package commit to be set).  v5.9.0 is frozen at its Stand
 # of 2 Dec 2026 (v5-r05) with the reserved DOI and companion records entered on 2 Dec 2026 (package commit to be set).  v5.10.0 is frozen at its Stand
 # of 4 Dec 2026 (v5-r18) with the reserved DOI and companion records entered on 4 Dec 2026 (package commit to be set).  v5.11.0 is frozen at its Stand
-# of 5 Dec 2026 (v5-r28); v5.12.0 at its Stand of 7 Dec 2026 (v5-r43) with "to be reserved" as DOI (stamping the reserved DOIs changes the hash once).
+# of 5 Dec 2026 (v5-r28); v5.12.0 at its Stand of 7 Dec 2026 (v5-r43) with the reserved DOIs entered on 7 Dec 2026 (package commit to be set).
 FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d",
           "v5.7.0": "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e",
           "v5.8.0": "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca",
           "v5.9.0": "807dc206cf24237f6d9f42b432667fbf1d11fb0bbbcd21d99c4f9e7fb027d8d1",
           "v5.10.0": "79bcd464dfd44a1caa3c7da5282615111b4c1cc3416648d9ec1f3e85ef5f2eb5",
           "v5.11.0": "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3",
-          "v5.12.0": "289aa88ee33756e187ef29e6a218575a898a4612667d1ce34cafeee8e8aa38e4"}
+          "v5.12.0": "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")
