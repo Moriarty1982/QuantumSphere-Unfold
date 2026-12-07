@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Runde v5-r37 (k754, H523, H525) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
+
+- **Runde v5-r37** eingebaut (Auftrag des Autors, 07.12.2026): Schicht `sec:v5-r37-mu-three-quarters-desitter-mass` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r37.1 k754 Zufallscheck, Erkundung, nicht blind, kein Urteil; v5-r37.2 H523 widerlegt; v5-r37.3 H525 widerlegt, nur OP5-Vergleichslauf), Ordner `notes/research/v5_r37_mu_dreiviertel_desitter_masse/` (README, `rounds/v5_r37_round.tex`), Eintrag `layer-v5-r37-mu-three-quarters-desitter-mass` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r38), Wiki (Content-overview, Forschungslinie, Forschungsstand, Inhalt, Offene-Probleme, Pruefbare-Vorhersagen, Vorhersagen-und-Tests, Wiki-Pflege).
+- Befund in einem Satz: Der Strang μ ≈ ¾ (H519 Teil B) hat keinen offenen Kandidaten; bei μ = ¾ keine Identität (1,48·10⁻⁴), Zufallscheck entscheidet nicht, weder der Bestand (H523) noch der OP5-Lauf (H525) liefert die Masse; μ bleibt rückwärts bestimmt, das Paar DL/ABCK bleibt Setzung (S2, Z1).
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP1 und OP5 offen. Keine Veröffentlichung, kein DOI.
+- Nummern: nächste Runde v5-r38; nächste freie Nummern H526, k758 (H524/k756 hat der Erkundungs-Thread; vorher gegen main prüfen; Stand dieser Runde: weder H524 noch k756 auf main vergeben).
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r37 nachgezogen (kurzer Absatz bei den Lesarten für β bzw. beim Tests-Kapitel, Anhang „Nächste Fassung“). Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · H525 (Masse am de-Sitter-Augenblick) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - **H525 (k757), widerlegt.** Auftrag des Autors (Karte nach H523). Ordner `notes/research/hilbert_shift_felder_2026_11_24/masse_desitter_augenblick_h525/` (Vorab vor der Rechnung, Python k757, Wolfram k757b).
