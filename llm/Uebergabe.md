@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · H527 Drehung durch die Zeit aus Nullteilerpaaren · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H527 (k759, trägt):** W_k = Q_L(ẑ₁)Q_L(ẑ₂)Q_L(ẑ₃)·Q_R(ẑ₃)Q_R(ẑ₂)Q_R(ẑ₁) mit Q = exp((π/2)·) der Nullteiler, für alle k = 9–15, Länge 6 (kürzer nicht); W_k² = H_S = L_k R_k (H524). Vorab 7e783bf, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/nullteiler_drehung_zeit_h527/`. Vorab-Erwartung „L(ẑ)³ = −L(ẑ)“ war falsch (Frequenzen 0, 1, √2), Wortsuche bis 6 statt 8.
+- Erkundung Punkte 57 (ω-Fenster der stetigen Drehung, PR #846) und 58 (Frequenzformel exakt, PR #848) gemergt; Punkt 59 = H527.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Punkte 57–59 und H527 stehen in keiner Runde (nächste Runde v5-r39; H528 vom anderen Thread wartet ebenfalls). Nächste freie Nummern H529, k761 (gegen main und offene Zweige prüfen).
+- Artikel-Stand: Preprint und OOTF auf v5-r38.
+
 ## 07.12.2026 · H528 Auftauen der S2-Leiter seit dem Urknall · Claude-Thread „Auftauen der Spin-Leiter seit dem Urknall prüfen“
 
 - **H528 (k760, trägt teilweise):** γ_L als Zuwachs an Information je Fläche seit dem Urknall. Antrieb ist das Wachsen des Horizonts (Chern–Simons-Abschnitt bzw. endliche Fläche), nicht die Abkühlung (friert ein). Auftauen nach rund 1 t_P (D1) bzw. spätestens 10⁻³⁶ s (D2) fertig, verträglich mit H323, keine Spur. Nenner von Z1 = „Anfangszustand beim kleinsten Horizont“ (Umbenennung). Ordner `notes/research/hilbert_shift_felder_2026_11_24/auftauen_leiter_h528/`.
