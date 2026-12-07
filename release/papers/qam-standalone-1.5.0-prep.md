@@ -53,3 +53,5 @@ Kleine Fassung nur auf der Werkzeugseite (Muster 1.3.0/1.4.0); Kern (Teil I), Sc
 - `python tools/paper_release.py check --paper qam-standalone` nicht ausgeführt (vor der Reservierung ausführen).
 - Version-DOIs von Companion v5.12.0, Preprint 0.11.0 und OOTF 1.8.0 fehlen bis zur Reservierung (Metadaten, `references.tex`).
 - Zahl „400“ in `s8_graph.tex` nicht neu gemessen.
+
+**Veröffentlicht am 7.12.2026** (Freigabe des Autors, Vorschau des veröffentlichten Records geprüft): Version-DOI 10.5281/zenodo.24949079.
