@@ -721,3 +721,12 @@ Marc 21:38 UTC (Karte „45°-Teildrehung erkunden“). Ordner `teildrehung_45/`
 
 Einordnung (Erkundung): Exakt ist nur die Kanal-Zerlegung des Kern-Paars unter 45° (d₊ oben, d₋ unten), sie ist die 45°-Lage des Kerns aus H290/H380 in der Sprache der
 Zeitmatrix S. Dass gerade ein einzelner Takt um ≈ 40° den Pfeil hält, ist numerisch und nicht hergeleitet; Takt-Zeitpunkt, Δ und Anzahl der Takte sind gesetzt. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 70. Die Wahlregel hält den Zeitpfeil (Test H531)
+
+Marc 21:47 UTC (Karte „Wahlregel als Pfeil testen“). Test H531, Ordner `wahlregel_pfeil_h531/` (Vorab 7f2d8c9, k763, Gegenprobe Wolfram). Ergebnis **trägt**.
+- Neue Saat 531 (131 Treffer), an jedem Takt wählt die Regel aus H530 unter „kein Takt“ und W₁ … W₁₅ die Option mit dem größten J am nächsten Takt.
+- Δ = π/2: 57,3 % der Läufe bleiben bis t = 8 positiv (Zufallswahl 2,4 %, fester Takt H529 0 %); Δ = π/4: 97,7 % (Zufall 1,5 %). Bis t = 16 bleibt derselbe Anteil positiv.
+- Nur W₉ … W₁₅ als Optionen: 100 %. T-Lesart (Δ = π/4): 45 % gegen 0,6 %.
+
+Einordnung: Eine kurzsichtige Wahl unter den Drehungen durch die Zeit hält den Pfeil; Regel und Δ sind gesetzt, „die Natur wählt so“ ist Lesart. Seed-Liste gleich (6/1/8), OP5 offen.
