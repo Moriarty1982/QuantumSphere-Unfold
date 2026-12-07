@@ -5,6 +5,11 @@
 - **Punkt 77** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_c/`): Die erste Ordnung in C/t³ ist geschlossen (Ci/Si, Wolfram). Ab dem ersten Takt ändert C die t₀ nur um 0,003, mit erster Ordnung bleibt 1e-4. Die Stufe 6,78 folgt aus der führenden Ordnung (99,9 %). C wirkt vor dem ersten Takt: Das reine Modell trifft 92 %, mit erster Ordnung 98 %.
 - Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H535, k767). Punkt 77 steht in keiner Runde (nächste Runde v5-r45).
 
+## 07.12.2026 · Punkt 76 (Coleman-Bounce) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **Punkt 76** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/coleman_bounce/`, Marc Karte „Coleman-Bounce rechnen“): kein Bounce im Kern-Paar (linear, hermitesch, d⟨H⟩/dτ = −2 Var H), kein falsches Vakuum, euklidischer e₈-Anteil sinh/√cosh ohne e^(−B), keine Zahl für Λ (nur Λ_eff·t² = 1/3, Datenwahl). Keine H-Nummer vergeben (nicht blind).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Punkt 76 in keiner Runde (nächste Runde v5-r45). Nächste freie Nummern ab H535, k767.
+
 ## 07.12.2026 · Runde v5-r44 (H530–H534, Punkte 69–75) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **Runde v5-r44** eingebaut: Schicht `sec:v5-r44-choice-rule-time-arrow` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r44.1 H530 / Punkt 68, v5-r44.2 Punkt 69, v5-r44.3 Punkt 70, v5-r44.4 H531, v5-r44.5 H532, v5-r44.6 H533, v5-r44.7 H534, v5-r44.8 Punkt 75), Ordner `notes/research/v5_r44_wahlregel_zeitpfeil/`, Eintrag `layer-v5-r44-choice-rule-time-arrow` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r45), Wiki.

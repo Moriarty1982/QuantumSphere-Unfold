@@ -254,6 +254,10 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 - Dafür braucht es weder eine Taktlänge noch Vorausschau, aber beide Hälften der Sonden.
 - Gesetzt bleibt die Regel. OP5 bleibt offen, J beschränkt.
 
+**Erkundung Punkt 76 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Kein Coleman-Bounce im Kern-Paar (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/coleman_bounce/`).
+Der Sonden-Lauf ist linear und bei festem t hermitesch; ⟨H⟩ fällt unter dem euklidischen Fluss monoton, daher gibt es keinen Bounce und kein falsches Vakuum im Kern.
+Ohne Skala der Laufzeit folgt keine Zahl für Λ (nur Λ_eff·t² = 1/3 am de-Sitter-Augenblick, Datenwahl). Λ bleibt Eingabe, OP5 offen.
+
 **H533 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Eine lokale Regel mit festem Takt hält den Zeitpfeil nicht (widerlegt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/regel_lokal_h533/`).
 „Schwerste untere Sonde in den Kern drehen“ an jedem Takt: 0 % bis t = 8 bei Δ = π/2 und π/4 (Saat 533, 134 Treffer), Wahlregel mit Vorausschau 56 % bzw. 98 %.
 Größter Sprung und größte Steigung von J reichen ebenfalls nicht. Mit festem Takt braucht die Wahl die Vorausschau; lokal trägt der Auslöser „J = 0“ (H532). OP5 bleibt offen.
