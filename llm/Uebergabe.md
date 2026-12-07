@@ -1,6 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 07.12.2026 · H524 (Seitenwechsel am Start) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+## 07.12.2026 · H525 (Masse am de-Sitter-Augenblick) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
+
+- **H525 (k757), widerlegt.** Auftrag des Autors (Karte nach H523). Ordner `notes/research/hilbert_shift_felder_2026_11_24/masse_desitter_augenblick_h525/` (Vorab vor der Rechnung, Python k757, Wolfram k757b).
+- Befund: Im OP5-Drei-Moden-Lauf ist der Materieanteil am de-Sitter-Augenblick exakt null; keine Größe des Laufs gibt den für μ ≈ ¾ nötigen Anteil 0,2887 (Besetzung 1/3, 1/6, J = 1/12, Energieanteil ½); die Zeiten und Kurvenpunkte, an denen er angenommen wird, sind nicht ausgezeichnet (0 Treffer). Nachträglich: am Original E = 4/3 = 3H² (Folge des gewählten Datums). Bilanz des Strangs μ ≈ ¾ in der Ergebnis-Notiz.
+- Register unverändert, Seed-Liste gleich (6/1/8), OP1 und OP5 offen. H523 und H525 stehen in keiner Runde. Nächste freie Nummern H526, k758 (H524/k756 hat der Erkundungs-Thread; vorher prüfen).
+- Artikel-Stand: kein neuer Befund für Preprint/OOTF (Stand v5-r35 bleibt).
+
+## 07.12.2026 · H524, Punkt 55, H526 (Zeitdrehung) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **H524 (k756), widerlegt.** Karte des Autors nach Runde v5-r36. Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/seitenwechsel_start_h524/` (Vorab 1b7fc24), Punkt 54 in `Aufbau_Erkundung.md`.
 - Befund: Der Umlauf mit Seitenwechsel am Start ist exakt L_k R_k (−1 auf e₀, e_k); die Kanten des Kreises (Gruppe der Ordnung 64) enthalten keine Vierteldrehung in der Ebene (e₀, e_k) und keine Quadratwurzel des Umlaufs.
