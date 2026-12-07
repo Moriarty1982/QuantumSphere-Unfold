@@ -1,0 +1,38 @@
+gamma_L = 1.86469976461
+mu_A = 0.96458203373  mu_T = 0.75009065148  rel. Abstand zu 3/4: d = 0.000120869
+
+== Exakt: T_b/T_c bei mu = 3/4
+T_b/T_c(3/4) = 1.86497544180911   gamma_L = 1.86469976460937   rel. Differenz = 0.00014784
+beta: Register 0.549405641  mu=3/4: 0.5494667751  (1/2)ln3: 0.5493061443
+m_W-Verschiebung gegen Register: mu=3/4 2.653 MeV;  (1/2)ln3 -4.318 MeV
+
+== Nullmodell: gamma_L -> g gleichverteilt in [1.5, 2.5], 200000 Zuege, Seed 754
+Kontrolle Interpolation gegen Wurzeln: (np.float64(4.440892098500626e-16), np.float64(-3.086420008457935e-14))
+G2, q <=  4: erwartete Treffer = 0.00127   P(>=1) = 0.00127
+G2, q <=  6: erwartete Treffer = 0.00298   P(>=1) = 0.00298
+G2, q <= 10: erwartete Treffer = 0.00635   P(>=1) = 0.00635
+G8, q <=  4: erwartete Treffer = 0.01482   P(>=1) = 0.01456
+G8, q <=  6: erwartete Treffer = 0.02738   P(>=1) = 0.02694
+G8, q <= 10: erwartete Treffer = 0.07150   P(>=1) = 0.06956
+Beobachtet am echten gamma_L:
+  mu_A      = 0.9645820  naechster Bruch q<= 4: 1  rel. Abstand 3.54e-02
+  mu_A      = 0.9645820  naechster Bruch q<=10: 1  rel. Abstand 3.54e-02
+  mu_T      = 0.7500907  naechster Bruch q<= 4: 3/4  rel. Abstand 1.21e-04
+  mu_T      = 0.7500907  naechster Bruch q<=10: 3/4  rel. Abstand 1.21e-04
+  mu_A^2    = 0.9304185  naechster Bruch q<= 4: 1  rel. Abstand 6.96e-02
+  mu_A^2    = 0.9304185  naechster Bruch q<=10: 9/10  rel. Abstand 3.38e-02
+  mu_T^2    = 0.5626360  naechster Bruch q<= 4: 1/2  rel. Abstand 1.25e-01
+  mu_T^2    = 0.5626360  naechster Bruch q<=10: 5/9  rel. Abstand 1.27e-02
+  rb/rc(A)  = 0.7323110  naechster Bruch q<= 4: 3/4  rel. Abstand 2.36e-02
+  rb/rc(A)  = 0.7323110  naechster Bruch q<=10: 3/4  rel. Abstand 2.36e-02
+  rb/rc(T)  = 0.4030643  naechster Bruch q<= 4: 1/3  rel. Abstand 2.09e-01
+  rb/rc(T)  = 0.4030643  naechster Bruch q<=10: 2/5  rel. Abstand 7.66e-03
+  T(mu_A)   = 1.2317559  naechster Bruch q<= 4: 5/4  rel. Abstand 1.46e-02
+  T(mu_A)   = 1.2317559  naechster Bruch q<=10: 11/9  rel. Abstand 7.80e-03
+  A(mu_T)   = 6.1553288  naechster Bruch q<= 4: 25/4  rel. Abstand 1.51e-02
+  A(mu_T)   = 6.1553288  naechster Bruch q<=10: 37/6  rel. Abstand 1.84e-03
+
+== Look-elsewhere ueber H519 (178 gedruckte Zahlen), p je Groesse aus G2
+q <=  4: p_single = 0.000633   erwartet bei 178 = 0.1126   Sidak = 0.1065
+q <=  6: p_single = 0.001492   erwartet bei 178 = 0.2657   Sidak = 0.2335
+q <= 10: p_single = 0.003175   erwartet bei 178 = 0.5651   Sidak = 0.4322
