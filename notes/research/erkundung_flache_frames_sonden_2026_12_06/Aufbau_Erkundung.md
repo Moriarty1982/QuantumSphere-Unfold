@@ -447,3 +447,16 @@ Der Umlauf mit der ersten Kante rechts ist exakt H_S = L_k R_k = diag(−1 auf e
 gleich in allen 200 Basis-Vorzeichen-Mustern. Nachträglich: in dieser Gruppe hat H_S überhaupt keine Quadratwurzel. Die Zeitumkehr des Umlaufs ist eine Spiegelung
 des Paares (e₀, e_k) von beiden Seiten, keine aus den Kanten gebaute Drehung durch die Zeit. Offen: die Gruppe aller 30 Vierteldrehungen (zu groß für den Abschluss).
 Seed-Liste gleich (6/1/8).
+
+## 55. Die Gruppe aller Vierteldrehungen (Erkundung, ohne Vorab-Notiz, nach H524)
+
+Marc 02:35 (Karte „Große Gruppe gezielt prüfen“): Liegt die Drehung durch die Zeit W_k (e₀ → e_k, e_k → −e₀, sonst fest) oder eine Quadratwurzel des Umlaufs
+H_S = L_k R_k in der Gruppe aller 30 Vierteldrehungen {L_a, R_a}? Skript `k_grossgruppe.py` (Ausgabe `k_grossgruppe_out.txt`), Wolfram `k_grossgruppe_b.wl`
+(Ausgabe `k_grossgruppe_b_out.txt`).
+
+**Befund (exakt, Wolfram gleich).**
+- Jede Vierteldrehung ist eine vorzeichenbehaftete Verschiebung e_j → ±e_{j⊕a}; die erzeugte Gruppe hat Ordnung 2¹⁹ = 524 288 (16 Verschiebungen × 2¹⁵ Vorzeichenmuster).
+- **W_k liegt in keiner Gruppe aus Vierteldrehungen**, denn W_k tauscht nur e₀ und e_k, ist also keine Verschiebung. Jedes Element, das e₀ auf ±e_k bringt, bewegt alle 16 Richtungen (j → j ⊕ k).
+- **H_S hat in der ganzen Gruppe keine Quadratwurzel.** Eine Wurzel müsste eine Verschiebung um k mit gleichen Vorzeichen auf den Paaren (j, j⊕k) und entgegengesetzten auf (e₀, e_k) sein (2⁸ = 256 Kandidaten je k); für k = 9 bis 15 liegt keiner davon in der Gruppe. H_S selbst liegt darin.
+
+Einordnung: Die offene Frage aus H524 ist geschlossen, und zwar negativ. Mit Vierteldrehungen allein lässt sich die Zeitumkehr des Umlaufs nicht als Hälfte einer Drehung durch die Zeit schreiben. Marcs Regel „Zeitumkehr erlaubt, wenn per Drehung aufhebbar“ braucht also eine Drehung außerhalb der Kanten-Algebra, etwa eine stetige Drehung in der Ebene (e₀, e_k) (Lesart, nicht geprüft). Seed-Liste gleich (6/1/8).
