@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Punkt 69 (Teildrehung um 45°) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **Punkt 69** (Erkundung ohne Vorab-Notiz, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/teildrehung_45/`): exakt d₊ = (e₈ − e₀)/√2 koppelt in S nur oben, d₋ = (e₈ + e₀)/√2 nur unten, R₈(π/4) dreht e₈, e₀ in diese Kanäle (Wolfram). Numerisch: Einzeltakt R₈(α) hält J bis 8 für α ≈ 0,14π–0,33π (bis 72 %), wiederholt nicht; Kanal-Lage allein erklärt das Fenster nicht.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine neue H-/k-Nummer vergeben (nächste frei H531, k763). H530 und Punkt 69 in keiner Runde (nächste Runde v5-r44).
+
 ## 07.12.2026 · H530 (Weg zu e₈ als Tunnelweg) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **H530** (k762, Vorab d4cd17e, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/tunnel_e8_h530/`, Punkt 68): trägt nach Vorab-Regel, mit Einschränkungen. Mit gesetzter Wahlregel (größtes J am nächsten Takt, Δ = π/2) wird W₈ bei allen offenen Wegen nie gewählt, mit 7/11/13/14 gesperrten in 11/34/72/100 %; W₈ ist Rang 5–11 von 16 (mittlerer Weg); kein WKB-Gesetz; stetig läuft e₈ immer mit. Nachträglich: Wahlregel hält J in 59 % bis 8; Teildrehung R₈(α ≈ π/4) allein bis 71 %. Fehler im Hauptskript (Nebenregel nicht übergeben) in k762d berichtigt.
