@@ -23,6 +23,7 @@ python -m framematrix pfad "R,M M,T,D_MT"           # Transport längs Matrixkoo
 python -m framematrix holonomie                     # bekannte Pfadpaare vergleichen
 python -m framematrix holonomie "R,T" "R,M M,T"     # zwei eigene Pfade vergleichen
 python -m framematrix werkzeug wkb_gamow --nach M   # Baustein „Frame und Versatz“ für die Vorab-Notiz
+python -m framematrix werkzeug feldenergie_eb --nach T --pfad "R,M M,T,D_MT"   # Werkzeugkette mit eigenem Pfad
 python -m unittest discover -s tests -v
 ```
 

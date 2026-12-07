@@ -10,6 +10,7 @@ Jede Methode liegt als lesbare Datei `SKILL.md` vor. Wähle die Methode passend 
 | Produkte, Assoziatoren und Unterräume in Cayley–Dickson-Algebren prüfen | [Oktonionen und Sedenionen](octonion-sedenion-check/SKILL.md) |
 | Weyl-Relation, CCR, Stone–von Neumann oder einen endlichen Zyklus prüfen | [Weyl-Darstellungen](finite-weyl-representations/SKILL.md) |
 | Zeitentwicklung analytisch fortsetzen | [Wick-Rotation](wick-rotation-check/SKILL.md) |
+| Rechen-Frame, invariante und übersetzte Teile eines Werkzeugs bestimmen (Pflicht in jeder Vorab-Notiz) | [Frame-Werkzeug-Matrix](../notes/anleitungen/frame-werkzeug-matrix.md), Modul [`tools/framematrix/`](../tools/framematrix/README.md) |
 | Planck-Skalen, Vakuumenergie, gravitative Kopplung und Frames vergleichen | [Gravitative Skalen](gravitational-scale-check/SKILL.md) |
 | Auswahlregeln, Feinabstimmung und Schleifenkorrekturen prüfen | [Symmetrieschutz](symmetry-protection-check/SKILL.md) |
 | Höhere Ableitungen eliminieren und die Kompatibilität einer Quelle prüfen | [Finite-Jet-Kompatibilität](finite-jet-compatibility/SKILL.md) |
