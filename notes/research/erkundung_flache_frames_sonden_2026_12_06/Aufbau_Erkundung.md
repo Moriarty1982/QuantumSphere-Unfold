@@ -502,7 +502,7 @@ A e₀ = s e₀ + ω e_k, A e_k = s e_k − ω e₀, A s e₀ = −(1 + aω) e�
 
 Kontrollen: Python für alle k Abweichung < 10⁻¹⁴ (ω ∈ [−2, 2]); Wolfram bestätigt das volle Polynom symbolisch für alle sieben k.
 Folgerungen: ν₊ − ν₋ = |ω|, ν₊ ν₋ = 1 + ω/√15, ν₊ + ν₋ = 2√(1 + ω/√15 + ω²/4) (kleinster Wert 2√(14/15) bei ω = −2/√15). Die Asymmetrie in ω kommt allein
-aus a = 1/√15, also daraus, dass S die Kopplung e₀ → e_k schon enthält (Punkt 57). Gleiche Gestalt wie das Spektrum von S(λ) in Punkt 49 (ein Paar verschoben, Rest 1).
+aus a = 1/√15, also daraus, dass S die Kopplung e₀ → e_k schon enthält (Punkt 57).
 
 **Stufen der t₀ (numerisch).** Die Häufungen liegen für fast alle ω bei ≈ 1,7–2,1, ≈ 3,7, ≈ 6,8–7,1 und ≈ 10,0; Abstände ≈ π (3,0–3,4). Das ist der Takt π der
 zwölf unveränderten Richtungen (Frequenz 1, J quadratisch ⇒ Takt 2), nicht ν±; die Drehung verschiebt nur, welche Stufe getroffen wird. Ausnahme ω = −1:
