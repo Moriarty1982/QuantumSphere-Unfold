@@ -552,7 +552,7 @@ Marc 09:59 (Karte „Warum kein W_8?“). Ordner `kein_w8/`: Skript `k_kein_w8.p
   (5 462 016 Wörter der Länge 4), aber dabei bewegen sich die übrigen Richtungen mit.
 - **Der Grund: W₈ braucht die Streben.** Die Regel aus Punkt 60 (k ∈ {x ⊕ y, x, y}) bräuchte einen Index i ⊕ j = 8, also ein Paar (e_i, e_{i+8}). Genau diese 14
   Diagonalen (e_i ± e_{i+8})/√2 sind keine Nullteiler (det L = 1, nur Frequenz 1, die „Streben“ der Box-Kites, vgl. Punkt 18: die 14 Cayley-Dickson-Paare).
-  Nimmt man sie als Erzeuger dazu, entsteht W₈ in gespiegelten Sechser-Wörtern exakt, und zwar genau mit einer oder drei Streben (1176 + 1176 Wörter für W₈ und
+  Nimmt man sie als Erzeuger dazu, entsteht W₈ in gespiegelten Sechser-Wörtern exakt, und zwar genau mit einer oder drei Streben (je 1344 Wörter für W₈ und
   W₈⁻¹, mit 0 oder 2 Streben keins). Ohne Strebe gibt es nur W₈² = −1 auf (e₀, e₈) (336 Wörter). Beispiel (Wolfram exakt):
   Q_L(e₁+e₉)Q_L(e₂−e₁₁)Q_L(e₂+e₁₁)·Q_R(e₂+e₁₁)Q_R(e₂−e₁₁)Q_R(e₁+e₉) = W₈.
 - Offen: ob W₈ aus längeren Nullteiler-Wörtern (ab Länge 6 ohne Spiegelform) doch entsteht. Bis Länge 5 nicht, und das Bild der Kern-Ebene trifft keine
