@@ -20,6 +20,14 @@
 - Befund: bei μ = ¾ ist T_b/T_c nicht gleich γ_L (relativ 1,48·10⁻⁴ daneben; berichtigt „1,8·10⁻⁴“ in Ergebnis_H519). Zufallsquote 0,13–0,6 % (nur die zwei Wurzeln gezählt), 1,5–7 % (acht Größen), erwartete Treffer 0,11–0,57 über alle 178 Zahlen von k750: der Check entscheidet nicht. Als Lesart gäbe μ = ¾ β = 0,5494668 (m_W +2,65 MeV gegen Register); im Bestand kein Grund, μ bleibt rückwärts bestimmt.
 - Register unverändert, Seed-Liste gleich (6/1/8), OP1 offen. Nächste freie Nummern H523, k755 (vorher prüfen); Runde v5-r36 baut der Erkundungs-Thread (H517, Punkte 49–53).
 
+## 07.12.2026 · Runde v5-r36 (Punkte 49–53, H517) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Runde v5-r36** eingebaut (Karte des Autors 07.12.2026): Schicht `sec:v5-r36-lambda-window-zero-divisor-cycles` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r36.1 Punkt 49, v5-r36.2 Punkt 50, v5-r36.3 H517 widerlegt, v5-r36.4 Punkt 52, v5-r36.5 Punkt 53), Ordner `notes/research/v5_r36_lambda_fenster_nullteiler/` (README, `rounds/v5_r36_round.tex`), Eintrag `layer-v5-r36-lambda-window-zero-divisor-cycles` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r37), Wiki (Content-overview, Forschungslinie, Forschungsstand, Inhalt, Offene-Probleme, Pruefbare-Vorhersagen, Vorhersagen-und-Tests, Wiki-Pflege). Aufgebaut auf dem Zweig von v5-r35 (PR #837).
+- Befund in einem Satz: λ = 3/2 ist kein Sonderwert (Fenster 1,5–1,7 aus der schnellen Schwingung von J, nur λ = 1 Vierteldrehung); Nullteiler tragen Drehungen mit Austritt = Eintritt nur als Vierer-Kreise, mit linken Kanten nie die ganze Bahn (H517); ein Seitenwechsel kehrt auf den 42 Zwei-Index-Kreisen genau ein Richtungspaar der Untergruppe um.
+- Register v5.11.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
+- Nummern: nächste Runde v5-r37; H523/k755 hält der Thread „Zweite Zählung als Tachyon-Restentropie prüfen“ frei; dieser Thread nimmt H524/k756 (gegen main und offene PRs prüfen).
+- Artikel-Stand: Preprint (Entwurf nach 0.10.0) und OOTF (Entwurf nach 1.7.0) auf v5-r36 nachgezogen (kurzer Absatz beim OP5-Lauf im Sonden-Raum, Anhang „Nächste Fassung“). Keine neue Version, keine DOI geändert.
+
 ## 07.12.2026 · Runde v5-r35 (H518–H522) · Claude-Thread „Zweite Zählung als Tachyon-Restentropie prüfen“
 
 - **Runde v5-r35** eingebaut (Auftrag des Autors, 07.12.2026): Schicht `sec:v5-r35-second-count-readings` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r35.1 H518, v5-r35.2 H519, v5-r35.3 H520, v5-r35.4 H521, v5-r35.5 H522, alle widerlegt; H519 und H522 nur Umbenennungen), Ordner `notes/research/v5_r35_zweite_zaehlung_lesarten/` (README, `rounds/v5_r35_round.tex`), Eintrag `layer-v5-r35-second-count-readings` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r36), Wiki (Content-overview, Forschungslinie, Forschungsstand, Inhalt, Offene-Probleme, Pruefbare-Vorhersagen, Vorhersagen-und-Tests, Wiki-Pflege).
