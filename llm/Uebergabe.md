@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 07.12.2026 · Punkt 75 (Warum J hält) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 75** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/j_haelt/`): Exakt gilt unter S allein J(t) = a + b cos 2t + c sin 2t; J hält genau dann, wenn m = a − √(b² + c²) > 0 ist. C̄ = (C − ACA)/2 hat die Eigenwerte ±√105/60 und ±√(105/2)/60. Numerisch ist der Takt, der m > 0 setzt, immer der letzte (125/125).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H535, k767). Punkt 75 steht noch in keiner Runde (v5-r44 baut der Tunnel-Thread).
+
 ## 07.12.2026 · H534 (Wahl bei J = 0) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **H534** (k766, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_bei_null_h534/`, Punkt 74): trägt. Mit Saat 534 bleiben 126/126 Läufe bis 32 positiv, wenn an jeder Nullstelle die beste (oder irgendeine helfende) Drehung e₀ → e_k gewählt wird. Mit einer Hälfte sind es 27 %.

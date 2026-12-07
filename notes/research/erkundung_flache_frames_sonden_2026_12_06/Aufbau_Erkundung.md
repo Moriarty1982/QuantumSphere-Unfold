@@ -780,3 +780,13 @@ Marc 22:20 UTC (Karte „Wahl bei J = 0 blind“; die Karte nannte H533, die Num
 
 Einordnung: Die Regel „an jeder Nullstelle eine helfende Drehung durch die Zeit“ ist gesetzt. Δ und Vorausschau fallen weg. Warum J nach endlich vielen Takten nicht mehr null wird, ist nachträglich gefunden und ungeprüft. Seed-Liste gleich (6/1/8), OP5 offen.
 
+## 75. Warum J nach endlich vielen Takten hält (Erkundung, ohne Vorab-Notiz, nach H534)
+
+Marc 22:51 UTC (Karte „Warum J nach 5 Takten hält“). Ordner `j_haelt/`.
+- **Exakt:** Unter S allein gilt J(t) = a + b cos 2t + c sin 2t. J bleibt für immer positiv genau dann, wenn der Rand m = a − √(b² + c²) > 0 ist.
+- **Mittelwert:** a = u† C̄ u mit C̄ = (C − A C A)/2. C̄ vertauscht mit A und hat Spur 0. Die Eigenwerte sind ±√105/60 (je 6-fach) und ±√(105/2)/60 (je 2-fach), Wolfram exakt. Haar-Zufallszustände liegen zu 13 % im Kegel m > 0.
+- **Numerisch (Saat 534, Regel aus H534):** Am Start ist m < 0 für alle Läufe, bei t = 32 ist m > 0 für alle. Auf jeden Takt mit m > 0 danach folgt kein weiterer (125/125).
+- **Was der Takt tut:** Er hebt m nur in 49 % der Fälle; er macht J positiv und würfelt den Rand neu. C/t³ verschiebt m zwischen den Takten kaum.
+
+Einordnung: Der Pfeil hält von selbst, sobald ein Takt den Zustand in den Kegel m > 0 setzt. Die Regel aus H534 sucht diesen Kegel durch Wiederholen; daraus kommen die etwa 5 Takte. Seed-Liste gleich, OP5 offen.
+
