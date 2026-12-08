@@ -853,3 +853,21 @@ Marc (Karte „Muster der Wahlregel herleiten“). Ordner `wahl_muster/`.
 - **Kern-Anteil θ:** Innerhalb einer Familie ordnet θ die Muster, z. B. KKU → KKUO → KKOUO bei steigendem θ. Die Läufe bis Takt 6 (Punkt 78) sind vor allem S[A, B] = −1 bei mittlerem θ.
 
 Einordnung: Exakt ist die Wahl als Gewichtsvergleich. Familien und θ-Ordnung sind numerisch gezeigt (774 Läufe, sechs Saaten), ihre Grenzen nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 83. Warum S[A, B] die Familie wählt: Symmetrie, drei Bahnen der Startpaare (Erkundung, ohne Vorab-Notiz, nach Punkt 81)
+
+Marc (Karte „Warum S[A,B] die Familie wählt“). Ordner `familie_sab/`. Punkt 82 gehört dem Tunnel-Thread.
+- **Exakt (Wolfram):** Die 21 Symmetrien von S und C (Gruppe 7:3, Punkt 66) bilden jedes W_k auf ein W_k′ ab. Der ganze Lauf ist damit äquivariant; numerisch gilt das in 40 von 42 Läufen, die 2 übrigen sind exakte Gleichstände der Wahl.
+- **Drei Bahnen** der 49 Startpaare (A, B):
+  - 21 Paare mit S[A, B] = −1;
+  - 7 CD-Paare (A ⊕ B = 8) mit S[A, B] = +1;
+  - 21 übrige Paare mit S[A, B] = +1.
+  Von der Start-Klasse bleibt also nur S[A, B] und „CD-Partner oder nicht“ übrig. Grund: Der Stabilisator von B ist ℤ₃, seine Bahnen sind die Vorzeichen-Klassen von S[B, ·] (Punkt 66).
+- **Muster je Bahn (774 Läufe):**
+  - S = −1: K kehrt in 91 % zurück (KKOKOU, KKKOOK, KKKOK).
+  - CD-Paare: 15 % (KKOUO, KKOUOO).
+  - S = +1 übrig: 1 % (KKU, KKUO, KKOUO).
+- **Gegenversuch Richtung:** Nur Takt 1 oder nur Takt 2 als W_B⁻¹ heben sich auf statt H_S zu geben; jeder Lauf endet dann nach 2–3 Takten, in beiden Familien gleich. Beide als W_B⁻¹ (= H_S wie vorher) erhalten die Familie −1 (98 %). Ein Umlauf-Vorzeichen allein erklärt die Familien nicht.
+- **Ohne C ab t = ½** wird die Trennung schwächer (63 % gegen 24 %).
+
+Einordnung: Exakt ist, dass von der Start-Klasse nur die Bahn zählt und S[A, B] sie (mit „CD-Partner“) benennt. Welche Bahn welches Muster gibt, ist numerisch. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.

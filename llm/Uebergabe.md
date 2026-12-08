@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 83 (Familie nach S[A,B]) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 83** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/familie_sab/`): 21 Symmetrien von S, C (7:3) machen den Lauf äquivariant (exakt, Wolfram; 40/42 numerisch, Rest Gleichstände). Startpaare in 3 Bahnen: S[A,B] = −1 (21), CD-Paare (7), S[A,B] = +1 (21). K kehrt zurück 91 / 15 / 1 %. Gegenversuch: nur ein Takt als W_B⁻¹ ⇒ Takte heben sich auf, Lauf endet nach 2–3 Takten. Punkt 82 = Tunnel-Thread.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83 in keiner Runde (nächste Runde v5-r46).
+
 ## 08.12.2026 · Punkt 81 (Muster der Wahlregel) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Punkt 81** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_muster/`): ΔJ = τ_k (w₀ − w_k)/4 am Takt exakt (Wolfram), Wahlregel aus H534 = Gewichtsvergleich (1839/1845, Rest Gleichstände). Reines S-Modell ab Takt 1 gibt dieselben Muster (96 %). Takt 1 und 2 drehen die Start-Sonde B (125/126). Familien nach S[A, B]: −1 KKOKOU/KKKOOK (K kehrt zurück), +1 KKU/KKOUO; θ ordnet innerhalb (numerisch).
