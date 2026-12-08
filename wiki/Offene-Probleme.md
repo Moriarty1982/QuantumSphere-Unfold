@@ -244,6 +244,11 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 
 **Erkundung Punkt 70 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+**Erkundung Punkt 92 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Lage der Nullstellen t₁ und s (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/lage_t1_s/`).
+- Exakt: t₁ = ½ + arccos(−¼) im reinen S-Modell (θ → 0), aus (ACA)[B, 8] = 1/60.
+- Numerisch: C verschiebt t₁ mit φ (2,24–2,58); s folgt aus t₁ und der Bahn.
+- Offen: geschlossene Form für g(t) = ⟨U e_B, C U e₈⟩ mit C/t³ (erste Ordnung in C).
+
 **Erkundung Punkt 91 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Übertragung des Startvorzeichens über zwei Takte (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/uebertragung/`).
 - Exakt: lineare Zerlegung von X₂ bei festen Takt-Zeiten; die Startauswahl legt φ in den dritten Quadranten (J′, J″ am Start, Wolfram).
 - Numerisch: an den Trefferzeiten X_aa < 0 und arg κ ≈ −0,18π, unabhängig von B; jeder zulässige Start gibt X₂ < 0.
