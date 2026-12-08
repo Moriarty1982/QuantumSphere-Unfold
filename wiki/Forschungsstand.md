@@ -71,6 +71,52 @@ Der deutsche Preprint (0.11.0, Entwurf danach) und „One Object, Three Frames�
 ### Erkundung Punkt 70 (07.12.2026): Warum der Kern-Anteil kippt
 Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+### H537 (08.12.2026, Punkt 89): Richtung des zweiten Takts aus Startphase und Bahn — trägt teilweise
+Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_richtung_h537/`, Vorab-Notiz vor der Rechnung, blind auf frischer Saat.
+- **Getestet:** Eine gesetzte Regel kehrt den zweiten Takt um, wenn der Start auf der expandierenden Seite liegt (Kern gegenphasig zur unteren Sonde) und das Startpaar kein CD-Paar ist.
+- **Ergebnis:** Die Richtung stimmt (100 % bei den Treffern, 77 % bei gespiegelter Phase), J hält immer. Im Kegel nach zwei Takten liegen 74,2 %, knapp unter der Schwelle 75 %; auf einer zweiten Saat 85,7 %.
+- Seed-Liste gleich, OP5 offen.
+
+### Erkundung Punkt 88 (08.12.2026): Warum der Rest X negativ hält
+Nach Punkt 87 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rest_x/`).
+- **Numerisch:** X hat zwei Quellen. Die Spalte mit dem Kern-Anteil trägt die Startphase. Die Spalte der oberen Start-Sonde trägt die Bahn der Startpaare und die Takt-Zeiten. Bei gespiegelter Phase hebt sich die erste fast auf, und die zweite hält X negativ.
+- **Exakt:** Über gleichverteilte Drehwinkel ist der zweite Beitrag leicht negativ (−227/13500 bzw. −193/13500). Das tatsächliche Vorzeichen hängt an den Takt-Zeiten (numerisch).
+- Seed-Liste gleich, OP5 offen.
+
+### Erkundung Punkt 87 (08.12.2026): Gegenprobe mit gespiegelter Startphase
+Nach Punkt 86 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/gegenprobe_phase/`).
+- **Numerisch:** Mit gespiegelter Kern-Phase kehrt der Hauptterm von X um, wird aber klein. Ein Rest hält X in den Bahnen S[A, B] = ±1 negativ. Die Startphase legt also den Hauptterm fest, nicht allein X.
+- **Numerisch:** Ohne die Startauswahl wählt die Regel aus H534 am zweiten Takt meist ein anderes k und liegt dann in 76 % nach zwei Takten im Kegel. Die Rückdrehung aus Punkt 85 gehört zu den Treffern mit H > 0.
+- Seed-Liste gleich, OP5 offen.
+
+### Erkundung Punkt 86 (08.12.2026): Warum der Kreuzterm X fast immer negativ ist
+Nach Punkt 85 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_x/`).
+- **Exakt:** X hängt vor allem an der Kopplung zwischen e₀ und dem Kern e₈ im Mittelwert-Operator C̄ (−7/60, 14-mal stärker als jede andere in dieser Zeile).
+- **Exakt:** Die Startauswahl „expandiert am Start“ zwingt den Kern-Anteil gegenphasig zur unteren Sonde (cos φ < 0).
+- **Numerisch:** Dieses Vorzeichen läuft über die ersten zwei Takte bis in X durch (99–100 %). X < 0 ist damit kein Gesetz der Dynamik, sondern Folge der Startauswahl.
+- Seed-Liste gleich, OP5 offen.
+
+### Erkundung Punkt 85 (08.12.2026): Hin- und Rückdrehung
+Nach Punkt 83 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/hin_rueck/`).
+- **Numerisch:** Wird der zweite Takt als Rückdrehung W_B⁻¹ statt W_B ausgeführt, bei gleichem J, liegt der Zustand in 87 % der Läufe schon nach zwei Takten im Kegel m > 0. Die Regel aus H534 braucht im Median 5 Takte. Das gilt für die Bahnen S[A, B] = ±1, nicht für die CD-Paare.
+- **Exakt:** Die Richtung des Takts dreht nur den Anteil in der Takt-Ebene um. m ändert sich nur über einen Kreuzterm X zwischen Takt-Ebene und Rest.
+- **Numerisch:** X ist fast immer negativ, darum hilft die Rückdrehung. Warum, ist offen.
+- Seed-Liste gleich, OP5 offen.
+
+### Erkundung Punkt 83 (08.12.2026): Warum S[A, B] die Familie wählt
+Nach Punkt 81 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/familie_sab/`).
+- **Exakt:** Die 21 Symmetrien der Zeitmatrix S und von C bilden jede Takt-Drehung auf eine Takt-Drehung ab. Der ganze Lauf geht mit (bis auf exakte Gleichstände der Wahl).
+- Die 49 Startpaare (A, B) zerfallen in drei Bahnen: 21 mit S[A, B] = −1, 7 CD-Paare und 21 übrige mit +1. Von der Start-Klasse zählt also nur diese Bahn.
+- **Numerisch:** In der Bahn S = −1 kehrt die erste Drehung in 91 % zurück, bei den CD-Paaren in 15 %, in der übrigen Bahn in 1 %.
+- Ein reines Umlauf-Vorzeichen erklärt das nicht. Werden nur Takt 1 oder nur Takt 2 umgekehrt, heben sich die beiden Takte auf, und der Lauf endet nach 2–3 Takten.
+- Seed-Liste gleich, OP5 offen.
+
+### Erkundung Punkt 81 (08.12.2026): Muster der Wahlregel
+Nach Punkt 78 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_muster/`).
+- **Exakt:** Ein Takt W_k ändert J um τ_k (w₀ − w_k)/4 (w = Zeilengewicht, Wolfram symbolisch). Die Wahlregel aus H534 ist damit ein Gewichtsvergleich: e₀ in die leichteste obere Sonde oder die schwerste untere nach e₀.
+- **Numerisch:** Ab dem ersten Takt erzeugt schon das reine S-Modell dieselben Muster (96 %). Takt 1 und 2 drehen die untere Start-Sonde B. Das Vorzeichen S[A, B] teilt die Muster in zwei Familien: Bei −1 kehrt die Drehung von B zurück (KKOKOU, KKKOOK), bei +1 nicht (KKU, KKOUO). Innerhalb einer Familie ordnet der Kern-Anteil θ die Muster.
+- Grenzen in θ nicht hergeleitet. Seed-Liste gleich, OP5 offen.
+
 ### Erkundung Punkt 78 (07.12.2026): Warum der Anteil im Kegel nach Takt 6 springt
 Nach Punkt 77 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt6_sprung/`).
 - **Echt:** In sechs Saaten (774 Läufe) liegt der Zustand nach Takt 6 in 80 % im Kegel m > 0, nach Takt 3–5 in 21–37 %.

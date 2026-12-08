@@ -5,6 +5,41 @@
 - **Punkt 82** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/warum_m/`): m = min_t J(t) unter S exakt, R_m′ = Maximin; Wahl nach m deckt sich zu 62 % (erster Takt 82 %) mit „kleinste Amplitude“, die gleich gut hält; „größtes a“ 24 %, „größtes J“ 3,5 %. Kein Prinzip des Laufs wählt m.
 - Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H537, k769). Punkte 81 (Frame-Thread) und 82 in keiner Runde (nächste Runde v5-r46).
 
+## 08.12.2026 · H537 / Punkt 89 (Richtung des zweiten Takts) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H537** (k769, Vorab ba25c93, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_richtung_h537/`, Punkt 89): **trägt teilweise** (2/3). R_dir (zweiter Takt als W⁻¹ bei Startphase Re(u_B*u₈) < 0, kein CD-Paar, gleiches k) auf Saat 541: Kegel nach Takt 2 74,2 % (K1 < 75 %), J hält 100 % (K2), Richtung 100 % / 77 % (K3). Nebenbefund Saat 542 alle erfüllt (85,7 %). Wolfram-Gegenprobe stimmt. PR #887 (Punkt 88) gemergt (8c698c1).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Vergeben: H537, k769, Punkt 89 (Tunnel-Thread informiert). Nächste frei H538, k770. Punkte 81, 83, 85–89 in keiner Runde (nächste Runde v5-r46).
+
+## 08.12.2026 · Punkt 88 (Rest von X) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 88** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rest_x/`): bei gespiegelter Phase hebt sich Spalte 2 fast auf (+0,003), Spalte 1 (e_A) entscheidet (−0,016/−0,017 für S = ±1, CD +0,007); Spalten laufen getrennt, Kopplung nur über Takt-Zeiten; Vorzeichen hängt an t₁, s (numerisch); Mittel über Drehwinkel −227/13500 bzw. −193/13500 (Wolfram exakt). PR #886 (Punkt 87) gemergt (f6db621).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83, 85–88 in keiner Runde (nächste Runde v5-r46).
+
+## 08.12.2026 · Punkt 87 (Gegenprobe Startphase) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 87** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/gegenprobe_phase/`): cos φ → −cos φ (und φ → φ + π) ⇒ H > 0 nie, erster Takt t ≈ 1,0; Hauptterm von X kehrt um (+0,035), Rest überwiegt, X < 0 in S = ±1 bleibt (100 %), CD 79 % positiv; Regel wechselt am 2. Takt meist k und trifft den Kegel nach 2 Takten in 76 % (W⁻¹ 8–19 %). PR #885 (Punkt 86) gemergt (1dda731).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83, 85–87 in keiner Runde (nächste Runde v5-r46).
+
+## 08.12.2026 · Punkt 86 (Vorzeichen von X) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 86** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_x/`): X = 4Re⟨P, C̄Q⟩, Hauptterm −(7/15)Re(P₀*Q₈) über C̄[0,8] = −7/60 (Wolfram exakt); Startauswahl H > 0 ⇔ J′ = −Re(u_B*u₈)/(2√15) > 0 ⇒ cos φ < 0 (exakt, alle 49 Paare); Vorzeichen läuft über zwei Takte bis X durch (99–100 %, numerisch). Punkt 84 = Tunnel-Thread.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83, 85, 86 in keiner Runde (nächste Runde v5-r46).
+
+## 08.12.2026 · Punkt 85 (Hin- und Rückdrehung) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 85** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/hin_rueck/`): Takt 2 als W_B⁻¹ statt W_B ⇒ 87 % nach 2 Takten im Kegel (Bahnen S = ±1 fast alle, CD-Paare nie); exakt W_B⁻¹ = W_B·H_S, m ändert sich nur über Kreuzterm X (Wolfram); X < 0 in 99–100 % (numerisch). Punkte 82, 84 = Tunnel-Thread.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83, 85 in keiner Runde (nächste Runde v5-r46).
+
+## 08.12.2026 · Punkt 83 (Familie nach S[A,B]) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 83** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/familie_sab/`): 21 Symmetrien von S, C (7:3) machen den Lauf äquivariant (exakt, Wolfram; 40/42 numerisch, Rest Gleichstände). Startpaare in 3 Bahnen: S[A,B] = −1 (21), CD-Paare (7), S[A,B] = +1 (21). K kehrt zurück 91 / 15 / 1 %. Gegenversuch: nur ein Takt als W_B⁻¹ ⇒ Takte heben sich auf, Lauf endet nach 2–3 Takten. Punkt 82 = Tunnel-Thread.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83 in keiner Runde (nächste Runde v5-r46).
+
+## 08.12.2026 · Punkt 81 (Muster der Wahlregel) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 81** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_muster/`): ΔJ = τ_k (w₀ − w_k)/4 am Takt exakt (Wolfram), Wahlregel aus H534 = Gewichtsvergleich (1839/1845, Rest Gleichstände). Reines S-Modell ab Takt 1 gibt dieselben Muster (96 %). Takt 1 und 2 drehen die Start-Sonde B (125/126). Familien nach S[A, B]: −1 KKOKOU/KKKOOK (K kehrt zurück), +1 KKU/KKOUO; θ ordnet innerhalb (numerisch).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H537, k769). Punkt 81 in keiner Runde (nächste Runde v5-r46).
+
 ## 07.12.2026 · Runde v5-r45 (Punkte 76–80, H535, H536) · Claude-Thread „Runde v5-r45 einbauen“
 
 - **Runde v5-r45** eingebaut: Schicht `sec:v5-r45-cone-targeted-kick` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r45.1 Punkt 76, v5-r45.2 Punkt 77, v5-r45.3 Punkt 78, v5-r45.4 H535 / Punkt 79, v5-r45.5 H536 / Punkt 80), Ordner `notes/research/v5_r45_kegel_gezielter_takt/`, Eintrag `layer-v5-r45-cone-targeted-kick` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r46), Wiki, Preprint und OOTF.

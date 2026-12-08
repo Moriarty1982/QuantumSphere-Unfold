@@ -839,6 +839,94 @@ Marc (Karte „Regel R_m′ blind prüfen“ nach H535). Test H536, Ordner `rm_s
 
 Einordnung: Das Ziel m verkürzt den Weg in den Kegel; dass jede helfende Drehung hält, bleibt (H534). Regel gesetzt, Seed-Liste gleich (6/1/8), OP5 offen.
 
+## 81. Muster der Wahlregel: Gewichtsvergleich, Start-Sonde B und Vorzeichen S[A, B] (Erkundung, ohne Vorab-Notiz, nach Punkt 78)
+
+Marc (Karte „Muster der Wahlregel herleiten“). Ordner `wahl_muster/`.
+- **Exakt (Wolfram symbolisch):** Am Takt W_k gilt ΔJ = τ_k (w₀ − w_k)/4, w_i = Zeilengewicht.
+  - Die Regel aus H534 ist ein Gewichtsvergleich. Ist w₀ > (min w_oben + max w_unten)/2, dreht sie e₀ in die leichteste obere Sonde, sonst holt sie die schwerste untere nach e₀.
+  - Das trifft 1839 von 1845 Takten; der Rest sind Gleichstände.
+- **Reines S-Modell genügt:** Ab Takt 1 genügen die Drehung exp(A s) und die Gewichtsregel. Sie geben dasselbe Muster in 362 von 377 Läufen (96 %).
+- **Takt 1 und 2 = W_B:** Gedreht wird die untere Start-Sonde B (125 von 126). Zweimal W_B ist der Umlauf H_S (−1 auf (e₀, e_B)).
+- **Zwei Familien:**
+  - S[A, B] = −1: KKOKOU, KKKOOK, KKKOK; K kehrt zurück.
+  - S[A, B] = +1: KKU, KKOUO, KKUO; kein K mehr.
+- **Kern-Anteil θ:** Innerhalb einer Familie ordnet θ die Muster, z. B. KKU → KKUO → KKOUO bei steigendem θ. Die Läufe bis Takt 6 (Punkt 78) sind vor allem S[A, B] = −1 bei mittlerem θ.
+
+Einordnung: Exakt ist die Wahl als Gewichtsvergleich. Familien und θ-Ordnung sind numerisch gezeigt (774 Läufe, sechs Saaten), ihre Grenzen nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 83. Warum S[A, B] die Familie wählt: Symmetrie, drei Bahnen der Startpaare (Erkundung, ohne Vorab-Notiz, nach Punkt 81)
+
+Marc (Karte „Warum S[A,B] die Familie wählt“). Ordner `familie_sab/`. Punkt 82 gehört dem Tunnel-Thread.
+- **Exakt (Wolfram):** Die 21 Symmetrien von S und C (Gruppe 7:3, Punkt 66) bilden jedes W_k auf ein W_k′ ab. Der ganze Lauf ist damit äquivariant; numerisch gilt das in 40 von 42 Läufen, die 2 übrigen sind exakte Gleichstände der Wahl.
+- **Drei Bahnen** der 49 Startpaare (A, B):
+  - 21 Paare mit S[A, B] = −1;
+  - 7 CD-Paare (A ⊕ B = 8) mit S[A, B] = +1;
+  - 21 übrige Paare mit S[A, B] = +1.
+  Von der Start-Klasse bleibt also nur S[A, B] und „CD-Partner oder nicht“ übrig. Grund: Der Stabilisator von B ist ℤ₃, seine Bahnen sind die Vorzeichen-Klassen von S[B, ·] (Punkt 66).
+- **Muster je Bahn (774 Läufe):**
+  - S = −1: K kehrt in 91 % zurück (KKOKOU, KKKOOK, KKKOK).
+  - CD-Paare: 15 % (KKOUO, KKOUOO).
+  - S = +1 übrig: 1 % (KKU, KKUO, KKOUO).
+- **Gegenversuch Richtung:** Nur Takt 1 oder nur Takt 2 als W_B⁻¹ heben sich auf statt H_S zu geben; jeder Lauf endet dann nach 2–3 Takten, in beiden Familien gleich. Beide als W_B⁻¹ (= H_S wie vorher) erhalten die Familie −1 (98 %). Ein Umlauf-Vorzeichen allein erklärt die Familien nicht.
+- **Ohne C ab t = ½** wird die Trennung schwächer (63 % gegen 24 %).
+
+Einordnung: Exakt ist, dass von der Start-Klasse nur die Bahn zählt und S[A, B] sie (mit „CD-Partner“) benennt. Welche Bahn welches Muster gibt, ist numerisch. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 85. Hin- und Rückdrehung: W_B, dann W_B⁻¹ bringt zwei Bahnen mit dem zweiten Takt in den Kegel (Erkundung, ohne Vorab-Notiz, nach Punkt 83)
+
+Marc (Karte „Hin- und Rückdrehung untersuchen“). Ordner `hin_rueck/`. Die Punkte 82 und 84 gehören dem Tunnel-Thread.
+- **Numerisch:** Takt 2 als W_B⁻¹ statt W_B (gleiches k, gleiches ΔJ) setzt den Zustand in 87 % der 377 Läufe schon mit Takt 2 in den Kegel m > 0 (t ≈ 4,03). Die Regel aus H534 braucht dafür im Median 5 Takte.
+  - Je Bahn: S[A, B] = −1 154/155, S[A, B] = +1 171/173, CD-Paare 0/49.
+  - Das reine S-Modell ab Takt 1 gibt dasselbe.
+  - Der Zustand ist nicht der ungestörte (Überlapp 0,48).
+- **Exakt (Wolfram):** W_B⁻¹ = W_B·H_S, also W_B x = P + Q und W_B⁻¹ x = Q − P mit P in der Ebene (e₀, e_B).
+  - J danach ist gleich.
+  - m_ε = a₀ + εX/2 − √((b₀ − εX/2)² + (c₀ + εY)²) mit den Kreuztermen X = 2 Re⟨AP, C AQ⟩ und Y.
+- **Warum:** X < 0 in 99–100 % (numerisch, nicht hergeleitet). Mit W_B⁻¹ steigt a um |X|/2.
+  - Bahnen S = ±1: |X|/2 ≈ 0,03–0,04 reicht, m > 0 in 100 % (mit W_B 1 %).
+  - CD-Paare: Der Ausschlag ist zu groß (0,14 gegen a₀ 0,04).
+
+Einordnung: Bei gleichem ΔJ ist die Richtung des Takts frei und wirkt nur über das Vorzeichen des Kreuzterms X. Das passt zu H536 (Median 2 Takte). Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 86. Warum X fast immer negativ ist: die Startphase des Kerns (Erkundung, ohne Vorab-Notiz, nach Punkt 85)
+
+Marc (Karte „Warum X fast immer negativ ist“). Ordner `kreuzterm_x/`. Die Punkte 82 und 84 gehören dem Tunnel-Thread.
+- **Exakt (Wolfram):** X = 4 Re⟨P, C̄ Q⟩ mit C̄ = (C − ACA)/2. C̄ vertauscht mit A. Zeile e₀ von 60·C̄: −7 bei e₈, sonst ±½.
+- **Numerisch:** Der Hauptbeitrag ist −(7/15)·Re(P₀* Q₈) in der Spalte mit e_B und e₈. Er ist negativ in 99–100 % (Median −0,10).
+- **Exakt:** Am Start gilt J′(T₀) = −S[B, 8]·Re(u_B* u₈)/(2√15) mit S[B, 8] = +1 für alle unteren B. Die Startauswahl H > 0 verlangt damit cos φ < 0: Der Kern läuft gegenphasig zur unteren Sonde.
+- **Numerisch:** Das Vorzeichen läuft über die ersten zwei Takte durch (Start −, vor Takt 1 +, nach Takt 1 −, vor Takt 2 −, nach Takt 2 +). Start- und X-Vorzeichen stimmen in 99–100 % überein.
+
+Einordnung: X < 0 ist kein Gesetz der Dynamik, sondern die von der Startauswahl gesetzte Phase des Kern-Anteils, übertragen über die Kopplung e₀–e₈. Die Übertragung über zwei Takte ist numerisch, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 87. Gegenprobe mit gespiegelter Startphase: Hauptterm kehrt um, X nicht (Erkundung, ohne Vorab-Notiz, nach Punkt 86)
+
+Marc (Karte „Gegenprobe mit cos φ > 0“). Ordner `gegenprobe_phase/`. Gleiche 377 Starts, Kern-Anteil gespiegelt (cos φ → −cos φ; zusätzlich φ → φ + π).
+- **Start:** Keiner erfüllt H > 0. J fällt vom Start weg, der erste Takt kommt bei t ≈ 1,0 statt 2,42.
+- **Numerisch:** Der Hauptterm −(7/15)·Re(P₀* Q₈) wird positiv (72–81 %), aber klein (+0,035 statt −0,10). Der Rest dreht mit und überwiegt. X bleibt in den Bahnen S = ±1 negativ (100 %), nur bei den CD-Paaren positiv (79 %).
+- **Mit der Regel aus H534:** Am zweiten Takt wählt sie meist ein anderes k (84 %). Nach zwei Takten liegt der Zustand in 76 % im Kegel (W⁻¹ desselben k 8–19 %). J hält immer bis 32.
+
+Einordnung: Die Startphase legt den Hauptterm fest, nicht allein X. Die Rückdrehung aus Punkt 85 gehört zu den Treffern mit H > 0; ohne diese Auswahl nimmt die Regel einen anderen Weg und trifft den Kegel schon mit dem gewählten Takt. Numerisch, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 88. Warum der Rest X negativ hält: Spalte 1 und die Takt-Zeiten (Erkundung, ohne Vorab-Notiz, nach Punkt 87)
+
+Marc (Karte „Warum der Rest X negativ hält“). Ordner `rest_x/`.
+- **Numerisch:** Bei gespiegelter Phase heben sich in Spalte 2 (Start e_B, e₈) Hauptterm (+0,035) und die übrigen Einträge (−0,03) fast auf. Es entscheidet Spalte 1 (Start e_A): −0,016 / −0,017 für S = ±1 (100 % negativ), +0,007 für CD.
+- **Struktur:** Die Spalten laufen getrennt, gekoppelt nur über die Takt-Zeiten. Spalte 1 hängt nur von (A, B), t₁ und s ab, nicht von der Startphase.
+- **Numerisch:** Ihr Vorzeichen hängt an den Zeiten. Bei t₁ ≈ 1,0, s ≈ 0,75 (gespiegelt) und t₁ ≈ 2,42, s ≈ 1,59 (Original) ist sie negativ für S = ±1, bei t₁ = 1,0 und s ≥ 1,2 wäre sie positiv.
+- **Exakt (Wolfram):** Über gleichverteilte Drehwinkel gemittelt: −227/13500 (S = −1), −193/13500 (CD, S = +1).
+
+Einordnung: X hat zwei Quellen, die Startphase in Spalte 2 und Bahn plus Takt-Zeiten in Spalte 1 (im Mittel leicht negativ). Das negative Vorzeichen bei gespiegelter Phase ist numerisch an die Zeiten gebunden, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 89. H537: Richtung des zweiten Takts aus Startphase und Bahn (trägt teilweise)
+
+Marc (Karte „Kegel-Regel mit beiden Quellen“). Ordner `kegel_richtung_h537/`, k769, Vorab ba25c93, blind auf Saat 541.
+- **Regel R_dir (gesetzt):** Regel aus H534, nur am zweiten Takt W_k⁻¹ statt W_k, wenn der Start Re(u_B* u₈) < 0 hat, kein CD-Paar ist und k gleich bleibt.
+- **Urteil trägt teilweise (2 von 3):** K1 knapp verfehlt (74,2 % im Kegel nach Takt 2, Schwelle 75 %), K2 erfüllt (J hält immer bis 32), K3 erfüllt (Richtung bei Treffern S = ±1 105/105, bei gespiegelter Phase 77 %).
+- Treffer S = ±1: 96–100 % nach Takt 2 im Kegel (H534-Regel 0 %); CD-Treffer nie; gespiegelte Phase 63–71 % (dort greift R_dir nicht ein).
+- Nebenbefund Saat 542: alle drei Kriterien erfüllt (85,7 %). Wolfram-Gegenprobe eines Laufs stimmt.
+
+Einordnung: Die Richtung des zweiten Takts ist aus Startphase und Bahn vorhersagbar. Den Kegel nach zwei Takten verfehlt die Regel nur, wo sie nicht eingreift (CD, gespiegelte Phase). Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
 ## 82. Warum „größtes m“: Maximin von J, nahe „kleinste Schwingung“ (Erkundung, ohne Vorab-Notiz, nach Runde v5-r45)
 
 Marc (Karte „Warum m: Regel herleiten“). Ordner `warum_m/`.
