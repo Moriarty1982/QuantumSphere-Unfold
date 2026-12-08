@@ -59,6 +59,8 @@ Eingabe, die Vorhersagen hängen an den Setzungen der jeweiligen Notiz (K = ⅔,
 
 **Schicht v5-r45 (07.12.2026):** keine Änderung am Register (weder v5.9.0, v5.10.0, v5.11.0 noch v5.12.0). H535 (trägt teilweise) und H536 (trägt) sind Tests mit Vorab-Notiz an der inneren Rechnung des OP5-Vergleichslaufs (gezielte Drehung in den Kegel m > 0), keine Vorhersagen über Messdaten; die Punkte 76, 77 und 78 sind Erkundungen ohne Vorab-Notiz; Wahlregel, Δ und Erzeuger sind gesetzt; keine neue Vorhersage, Seed-Liste gleich.
 
+**Schicht v5-r46 (08.12.2026):** keine Änderung am Register (weder v5.9.0, v5.10.0, v5.11.0 noch v5.12.0). H537 (trägt teilweise) ist ein Test mit Vorab-Notiz an der inneren Rechnung des OP5-Vergleichslaufs (Richtung des zweiten Takts), keine Vorhersage über Messdaten; die Punkte 81 bis 88 sind Erkundungen ohne Vorab-Notiz; Wahlregel, Δ, Erzeuger, Richtung und der Ansatz a³ = λJ/t sind gesetzt; keine neue Vorhersage, Seed-Liste gleich.
+
 **Schicht v5-r26 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H468 und H469 betreffen das Vorzeichen von sin δ_CP ohne S9 und die Ein-Feld-Zeile H176; Berichtigung: der Quadrant „≈ 282°“ der Registerzeile ist im Modell 257,71° (Register eingefroren, Zeile „full model“ nicht betroffen). Keine neue Vorhersage. Die Seed-Liste steht nach Streichung von S9 bei 6 Zahlen, 1 Bit, 8 Setzungen; OP4 bleibt offen.
 
 **Schicht v5-r23 (05.12.2026):** keine Änderung am Register (weder v5.9.0 noch v5.10.0). Die Tests H452–H454 betreffen die Lesart C1, die Re-Klasse j und die Zuordnung Generation → Kopie; Z5 (a₀ = 30°) wird als Bit B4 geführt (diskrete Wahl t ∈ ℤ₃, kein Test), es entsteht keine neue Vorhersage. Die Seed-Liste steht bei 6 Zahlen, 1 Bit, 9 Setzungen; OP4 bleibt offen.

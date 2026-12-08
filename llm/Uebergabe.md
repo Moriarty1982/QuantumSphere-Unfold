@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Runde v5-r46 (Punkte 81–89, H537) · Claude-Thread „Runde v5-r46 einbauen“
+
+- **Runde v5-r46** eingebaut: Schicht `sec:v5-r46-kick-direction-cross-term` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r46.1 Punkt 81, .2 Punkt 82, .3 Punkt 83, .4 Punkt 84, .5 Punkt 85, .6 Punkt 86, .7 Punkt 87, .8 Punkt 88, .9 H537 / Punkt 89), Ordner `notes/research/v5_r46_takt_richtung_kreuzterm/`, Eintrag `layer-v5-r46-kick-direction-cross-term` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r47), Wiki, Preprint und OOTF.
+- Befund in einem Satz: Die Wahlregel aus H534 ist ein Gewichtsvergleich (ΔJ = τ_k (w₀ − w_k)/4, Punkt 81); „größtes m“ ist die Maximin-Regel (Punkt 82); die Familien der Muster hängen an drei Bahnen der Startpaare (Punkt 83); die Rückwirkung a³ = J/t hält J ohne Takt (Punkt 84, Ansatz gesetzt); Takt 2 als W_B⁻¹ bringt den Kegel nach zwei Takten in 87 % und wirkt nur über das Vorzeichen des Kreuzterms X (Punkt 85), X < 0 kommt aus der Startphase und aus Bahn und Takt-Zeiten (Punkte 86–88); die Richtung ist aus Startphase und Bahn vorhersagbar (H537, trägt teilweise, K1 74,2 % gegen 75 %). Regel, Δ, Erzeuger, Richtung gesetzt.
+- Punkte 82 und 84 vom Tunnel-Thread (PR #882), Punkte 81 und 83 vom Frame-Thread.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r47; nächste freie Nummern ab H538, k770 (gegen main und offene Zweige prüfen).
+- Artikel-Stand: Preprint (0.11.0, Entwurf danach) und OOTF (1.8.0, Entwurf danach) auf v5-r46 nachgezogen. Keine neue Version, keine DOI geändert.
+
 ## 08.12.2026 · Punkt 84 (Rückwirkung a³ = J/t) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **Punkt 84** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_a3/`): C/t³ → C t/(λ J), λ = t₀⁴/J(t₀); Saat 536: J erreicht 0 in 0 von 105 Läufen bis t = 32 (ohne Rückwirkung 105 von 105), Wolfram-Treffer bis t = 6 bestätigt. λ = 1 zu steif, offen. Zeno-artige Lesart, nicht bewiesen.
