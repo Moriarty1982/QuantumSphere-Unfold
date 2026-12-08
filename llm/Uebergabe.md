@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 88 (Rest von X) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 88** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rest_x/`): bei gespiegelter Phase hebt sich Spalte 2 fast auf (+0,003), Spalte 1 (e_A) entscheidet (−0,016/−0,017 für S = ±1, CD +0,007); Spalten laufen getrennt, Kopplung nur über Takt-Zeiten; Vorzeichen hängt an t₁, s (numerisch); Mittel über Drehwinkel −227/13500 bzw. −193/13500 (Wolfram exakt). PR #886 (Punkt 87) gemergt (f6db621).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83, 85–88 in keiner Runde (nächste Runde v5-r46).
+
 ## 08.12.2026 · Punkt 87 (Gegenprobe Startphase) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Punkt 87** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/gegenprobe_phase/`): cos φ → −cos φ (und φ → φ + π) ⇒ H > 0 nie, erster Takt t ≈ 1,0; Hauptterm von X kehrt um (+0,035), Rest überwiegt, X < 0 in S = ±1 bleibt (100 %), CD 79 % positiv; Regel wechselt am 2. Takt meist k und trifft den Kegel nach 2 Takten in 76 % (W⁻¹ 8–19 %). PR #885 (Punkt 86) gemergt (1dda731).

@@ -906,3 +906,13 @@ Marc (Karte „Gegenprobe mit cos φ > 0“). Ordner `gegenprobe_phase/`. Gleich
 - **Mit der Regel aus H534:** Am zweiten Takt wählt sie meist ein anderes k (84 %). Nach zwei Takten liegt der Zustand in 76 % im Kegel (W⁻¹ desselben k 8–19 %). J hält immer bis 32.
 
 Einordnung: Die Startphase legt den Hauptterm fest, nicht allein X. Die Rückdrehung aus Punkt 85 gehört zu den Treffern mit H > 0; ohne diese Auswahl nimmt die Regel einen anderen Weg und trifft den Kegel schon mit dem gewählten Takt. Numerisch, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 88. Warum der Rest X negativ hält: Spalte 1 und die Takt-Zeiten (Erkundung, ohne Vorab-Notiz, nach Punkt 87)
+
+Marc (Karte „Warum der Rest X negativ hält“). Ordner `rest_x/`.
+- **Numerisch:** Bei gespiegelter Phase heben sich in Spalte 2 (Start e_B, e₈) Hauptterm (+0,035) und die übrigen Einträge (−0,03) fast auf. Es entscheidet Spalte 1 (Start e_A): −0,016 / −0,017 für S = ±1 (100 % negativ), +0,007 für CD.
+- **Struktur:** Die Spalten laufen getrennt, gekoppelt nur über die Takt-Zeiten. Spalte 1 hängt nur von (A, B), t₁ und s ab, nicht von der Startphase.
+- **Numerisch:** Ihr Vorzeichen hängt an den Zeiten. Bei t₁ ≈ 1,0, s ≈ 0,75 (gespiegelt) und t₁ ≈ 2,42, s ≈ 1,59 (Original) ist sie negativ für S = ±1, bei t₁ = 1,0 und s ≥ 1,2 wäre sie positiv.
+- **Exakt (Wolfram):** Über gleichverteilte Drehwinkel gemittelt: −227/13500 (S = −1), −193/13500 (CD, S = +1).
+
+Einordnung: X hat zwei Quellen, die Startphase in Spalte 2 und Bahn plus Takt-Zeiten in Spalte 1 (im Mittel leicht negativ). Das negative Vorzeichen bei gespiegelter Phase ist numerisch an die Zeiten gebunden, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
