@@ -972,3 +972,13 @@ Marc (Karte „Lage von t₁ und s herleiten“). Ordner `lage_t1_s/`.
 - **s:** schon das reine S-Modell nach Takt 1 (Punkt 81). Bei θ = 0 im reinen S-Modell vor dem Takt: Bahn S = −1 J ≡ 0, sonst s₀ = 1,318 (exakt). Mit C bis t₁: s₀ hängt nur an t₁ und der Bahn (bei 2,42: 1,67 / 1,59 / 1,49 für S = −1 / CD / S = +1), gegen den Lauf im Median 0,006–0,038.
 
 Einordnung: Startauswahl ⇒ φ ⇒ t₁ ⇒ (mit der Bahn) s. Exakt ist der Kern t₁ = ½ + arccos(−¼); die Verschiebung durch C und der Wert von s sind numerisch, eine geschlossene Form für g(t) fehlt. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 94. g(t) in erster Ordnung in C (Erkundung, ohne Vorab-Notiz, nach Punkt 92)
+
+Marc (Karte „g(t) in erster Ordnung in C“). Ordner `g_erste_ordnung/`.
+- Wechselwirkungsbild: u = R(x)w, w′ = −i m(x)w/t³, m = C̄ + D cos2x + ½E sin2x; Dyson w ≈ 1 − iF − G₂, F = C̄I₀ + DI_c + ½EI_s.
+- **Exakt (Wolfram):** g₁ = m_B8 + i[F, m]_B8; Re g₁ = (cos(2t−1) − 1 − √15 sin(2t−1))/120 (reines S), Im g₁ aus drei Kommutator-Einträgen (−1/480, −1/(480√15), 1/(30√15), für alle unteren B gleich) mal I₀, I_c, I_s mit Ci/Si. t₁(φ) aus tan φ = Re g/Im g.
+- **Güte:** erste Ordnung t₁ auf 0,015 (Median), bei φ = π nur reines S (2,3235 statt 2,280); mit zweiter Ordnung im Re-Teil 0,0035. t₁ von 2,236 (0,92π) bis 2,583 (1,5π).
+- **s:** Die Reihe trägt im Median (zweite Ordnung 0,004–0,048), in den Ausläufern nicht (90 % bis 0,27). In der Bahn S = −1 kommt s ganz aus der zweiten Ordnung.
+
+Einordnung: g ist in erster Ordnung eine geschlossene Formel; φ wirkt nur über Im g. Genau wird t₁ erst mit der zweiten Ordnung (numerisch). Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.

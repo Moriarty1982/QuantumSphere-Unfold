@@ -1,0 +1,13 @@
+(* Ausgabe Wolfram (WolframLanguageEvaluator, 08.12.2026). Symbol::undefined2 = Kernel-Hinweis auf globale Symbole, keine Rechenwarnung. *)
+Symmetrisch C̄, D, E: {True, True, True}
+B = e1:  [C̄,D]_B8 = -1/480, [C̄,E/2]_B8 = -1/(480 Sqrt[15]), [D,E/2]_B8 = 1/(30 Sqrt[15]); m_B8: C̄ -1/120, D 1/120, E/2 -1/(8 Sqrt[15])
+B = e10: (gleich)
+B = e15: (gleich)
+I_c(t) = -2*Cos[1]*CosIntegral[2*t] - (Cos[1 - 2*t] + 2*t*Sin[1 - 2*t])/(2*t^2) + 2*(1 + Cos[1]*CosIntegral[1] + Sin[1]*SinIntegral[1]) - 2*Sin[1]*SinIntegral[2*t]
+I_s(t) = 2 - 2*CosIntegral[1]*Sin[1] + 2*CosIntegral[2*t]*Sin[1] + (-2*t*Cos[1 - 2*t] + Sin[1 - 2*t])/(2*t^2) + 2*Cos[1]*SinIntegral[1] - 2*Cos[1]*SinIntegral[2*t]
+Im g1(t) = -1/7200*(-16*Sqrt[15] - 30*t - 2*Sqrt[15]*t + Sqrt[15]*Cos[1 - 2*t] + 30*t*Cos[1 - 2*t] + 32*Sqrt[15]*t*Cos[1 - 2*t] - 30*t*Cos[1]*CosIntegral[1] + 2*Sqrt[15]*t*CosIntegral[1]*Sin[1] + 15*Sin[1 - 2*t] + 30*Sqrt[15]*t*Sin[1 - 2*t] + 2*t*CosIntegral[2*t]*(15*Cos[1] - Sqrt[15]*Sin[1] + 32*Sqrt[15]*Cos[t]*Sin[t]) - 32*Sqrt[15]*t*CosIntegral[1]*Sin[2*t] - 2*Sqrt[15]*t*Cos[1]*SinIntegral[1] + 32*Sqrt[15]*t*Cos[2*t]*SinIntegral[1] - 30*t*Sin[1]*SinIntegral[1] + 2*t*(Sqrt[15]*Cos[1] - 16*Sqrt[15]*Cos[2*t] + 15*Sin[1])*SinIntegral[2*t])/t
+Re g1 = m_B8 = (-1 + Cos[1 - 2 t] + Sqrt[15] Sin[1 - 2 t])/120
+t = 1: Im g1 = 0.0084665904
+t = 2: Im g1 = 0.015357409
+t = 2.42: Im g1 = 0.00480761
+(Python k_g1.py: 0.00846659, 0.01535741, 0.00480761)
