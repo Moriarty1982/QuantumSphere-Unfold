@@ -871,3 +871,19 @@ Marc (Karte „Warum S[A,B] die Familie wählt“). Ordner `familie_sab/`. Punkt
 - **Ohne C ab t = ½** wird die Trennung schwächer (63 % gegen 24 %).
 
 Einordnung: Exakt ist, dass von der Start-Klasse nur die Bahn zählt und S[A, B] sie (mit „CD-Partner“) benennt. Welche Bahn welches Muster gibt, ist numerisch. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 85. Hin- und Rückdrehung: W_B, dann W_B⁻¹ bringt zwei Bahnen mit dem zweiten Takt in den Kegel (Erkundung, ohne Vorab-Notiz, nach Punkt 83)
+
+Marc (Karte „Hin- und Rückdrehung untersuchen“). Ordner `hin_rueck/`. Die Punkte 82 und 84 gehören dem Tunnel-Thread.
+- **Numerisch:** Takt 2 als W_B⁻¹ statt W_B (gleiches k, gleiches ΔJ) setzt den Zustand in 87 % der 377 Läufe schon mit Takt 2 in den Kegel m > 0 (t ≈ 4,03). Die Regel aus H534 braucht dafür im Median 5 Takte.
+  - Je Bahn: S[A, B] = −1 154/155, S[A, B] = +1 171/173, CD-Paare 0/49.
+  - Das reine S-Modell ab Takt 1 gibt dasselbe.
+  - Der Zustand ist nicht der ungestörte (Überlapp 0,48).
+- **Exakt (Wolfram):** W_B⁻¹ = W_B·H_S, also W_B x = P + Q und W_B⁻¹ x = Q − P mit P in der Ebene (e₀, e_B).
+  - J danach ist gleich.
+  - m_ε = a₀ + εX/2 − √((b₀ − εX/2)² + (c₀ + εY)²) mit den Kreuztermen X = 2 Re⟨AP, C AQ⟩ und Y.
+- **Warum:** X < 0 in 99–100 % (numerisch, nicht hergeleitet). Mit W_B⁻¹ steigt a um |X|/2.
+  - Bahnen S = ±1: |X|/2 ≈ 0,03–0,04 reicht, m > 0 in 100 % (mit W_B 1 %).
+  - CD-Paare: Der Ausschlag ist zu groß (0,14 gegen a₀ 0,04).
+
+Einordnung: Bei gleichem ΔJ ist die Richtung des Takts frei und wirkt nur über das Vorzeichen des Kreuzterms X. Das passt zu H536 (Median 2 Takte). Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
