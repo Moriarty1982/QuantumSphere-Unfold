@@ -887,3 +887,13 @@ Marc (Karte „Hin- und Rückdrehung untersuchen“). Ordner `hin_rueck/`. Die P
   - CD-Paare: Der Ausschlag ist zu groß (0,14 gegen a₀ 0,04).
 
 Einordnung: Bei gleichem ΔJ ist die Richtung des Takts frei und wirkt nur über das Vorzeichen des Kreuzterms X. Das passt zu H536 (Median 2 Takte). Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 86. Warum X fast immer negativ ist: die Startphase des Kerns (Erkundung, ohne Vorab-Notiz, nach Punkt 85)
+
+Marc (Karte „Warum X fast immer negativ ist“). Ordner `kreuzterm_x/`. Die Punkte 82 und 84 gehören dem Tunnel-Thread.
+- **Exakt (Wolfram):** X = 4 Re⟨P, C̄ Q⟩ mit C̄ = (C − ACA)/2. C̄ vertauscht mit A. Zeile e₀ von 60·C̄: −7 bei e₈, sonst ±½.
+- **Numerisch:** Der Hauptbeitrag ist −(7/15)·Re(P₀* Q₈) in der Spalte mit e_B und e₈. Er ist negativ in 99–100 % (Median −0,10).
+- **Exakt:** Am Start gilt J′(T₀) = −S[B, 8]·Re(u_B* u₈)/(2√15) mit S[B, 8] = +1 für alle unteren B. Die Startauswahl H > 0 verlangt damit cos φ < 0: Der Kern läuft gegenphasig zur unteren Sonde.
+- **Numerisch:** Das Vorzeichen läuft über die ersten zwei Takte durch (Start −, vor Takt 1 +, nach Takt 1 −, vor Takt 2 −, nach Takt 2 +). Start- und X-Vorzeichen stimmen in 99–100 % überein.
+
+Einordnung: X < 0 ist kein Gesetz der Dynamik, sondern die von der Startauswahl gesetzte Phase des Kern-Anteils, übertragen über die Kopplung e₀–e₈. Die Übertragung über zwei Takte ist numerisch, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
