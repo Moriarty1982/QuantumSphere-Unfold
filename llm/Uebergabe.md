@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 85 (Hin- und Rückdrehung) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 85** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/hin_rueck/`): Takt 2 als W_B⁻¹ statt W_B ⇒ 87 % nach 2 Takten im Kegel (Bahnen S = ±1 fast alle, CD-Paare nie); exakt W_B⁻¹ = W_B·H_S, m ändert sich nur über Kreuzterm X (Wolfram); X < 0 in 99–100 % (numerisch). Punkte 82, 84 = Tunnel-Thread.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83, 85 in keiner Runde (nächste Runde v5-r46).
+
 ## 08.12.2026 · Punkt 83 (Familie nach S[A,B]) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Punkt 83** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/familie_sab/`): 21 Symmetrien von S, C (7:3) machen den Lauf äquivariant (exakt, Wolfram; 40/42 numerisch, Rest Gleichstände). Startpaare in 3 Bahnen: S[A,B] = −1 (21), CD-Paare (7), S[A,B] = +1 (21). K kehrt zurück 91 / 15 / 1 %. Gegenversuch: nur ein Takt als W_B⁻¹ ⇒ Takte heben sich auf, Lauf endet nach 2–3 Takten. Punkt 82 = Tunnel-Thread.
