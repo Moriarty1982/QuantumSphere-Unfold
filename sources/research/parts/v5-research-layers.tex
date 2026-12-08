@@ -9261,3 +9261,127 @@ R_{\rm glob}^{(v5\text{-}r44,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r45 Source-Only: The Cone \texorpdfstring{\(m>0\)}{m>0}: Targeted Kicks, No Bounce, Cross Term (H535, H536, Points 76--80)}
+\addcontentsline{toc}{section}{v5-r45 Source-Only: The Cone m>0: Targeted Kicks, No Bounce, Cross Term (H535, H536, Points 76--80)}
+\label{sec:v5-r45-cone-targeted-kick}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r44 (Section~\ref{sec:v5-r44-choice-rule-time-arrow}) showed that the arrow of time (\(J>0\)) in the OP5 probe run holds by itself exactly when the state lies in the cone \(m=a-\sqrt{b^2+c^2}>0\) (point 75) and that the rule of H534 searches this cone by repeated clocks (median of five clocks).  On 7 December 2026 the exploration ``frames in the flat four-sector picture'' continued with three explorations without an advance note (points 76, 77, 78) and two tests with an advance note (H535, H536; points 79 and 80): is there a Coleman bounce in the core pair (point 76), does the step of the upper clock level at \(t=6.78\) follow from the leading order when \(C/t^3\) is kept (point 77), why does the share of runs in the cone jump to about \(80\,\%\) after the sixth clock (point 78), can a rotation aimed at \(m\) instead of \(J\) hit the cone in one or two clocks (H535, holds in part), and does the corrected rule hold on fresh data (H536, holds).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r44, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r45 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of layers v5-r41 to v5-r44 is used: \(W_k\) the quarter rotation in the plane \((e_0,e_k)\), \(W_8\) the rotation in the core plane, \(S\) the time matrix of the zero-divisor graph with \(A=S/\sqrt{15}\), \(A^2=-1\), \(C\) the coupling term (\(C/t^3\) in the probe run), \(J\) the quantity whose positivity the run follows, \(m=a-\sqrt{b^2+c^2}\) the margin of \(J(t)=a+b\cos2t+c\sin2t\) under \(S\) alone (point 75), \(R^*\) the rule of H534 (at every zero of \(J\) the \(W_k\) with the largest \(J\) afterwards), the clock spacing \(\Delta=\pi/2\) (set), the window to \(t=8\) and, where stated, \(t=32\); the OP5 probe run of H514 and H529 (class B, \(e_8\) as the core probe).  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r45 strand A: the cone and the clock levels (points 76 to 78)}
+\label{subsec:v5-r45-cone}
+
+\paragraph{Exploration v5-r45.1 (point 76, \texttt{k\_\allowbreak coleman.py}, \texttt{k\_\allowbreak coleman\_\allowbreak b.wl}; folder \texttt{coleman\_\allowbreak bounce/}; no advance note; dated 7 December 2026).  Exploration (exact).}
+Question: has the OP5 probe run a Euclidean bounce solution in the core pair \((e_0,e_8)\), and does it give a number for \(\Lambda\)?  Led as an exploration because the answer stands from the structure of the run before any computation (linear, hermitian, without a scale), so it is not a blind test.
+\emph{Exact (Python and Wolfram).}  (a) At frozen \(t\), \(H(t)=iS/\sqrt{15}+C/t^3\) is hermitian; under \(u(\tau)=e^{-H\tau}u\) one has \(\mathrm d\langle H\rangle/\mathrm d\tau=-2\operatorname{Var}H\le0\) (Wolfram in general for \(2\times2\), Python for \(16\times16\) at \(1000\) states), so \(\langle H\rangle\) falls monotonically and a return to the start (a bounce) exists only for stationary eigenstates; the run is linear and has no false vacuum.  (b) \(C\) vanishes on the core; the compression of \(H_0\) to \((e_0,e_8)\) is \(\sigma_y/\sqrt{15}\), and with the probes integrated out (Schur complement at \(t=\tfrac12,2,8\) and \(E=-1.5,-0.5\)) the core action stays a hermitian \(2\times2\) matrix; \(V\) on the core sphere is a sine form with exactly one minimum and one maximum (grid: \(\min V=\lambda_{\min}\), \(\max V=\lambda_{\max}\) to four or five digits), no two wells and no barrier.  (c) In the core pair alone the Euclidean weight of \(e_8\) grows as \(\sinh(\tau/\sqrt{15})/\sqrt{\cosh(2\tau/\sqrt{15})}\to1/\sqrt2\) (Wolfram, exact), a hyperbolic law and no \(e^{-B}\), in line with H530 (no WKB law).  (d) The OP5 time has no scale; only \(\Lambda_{\rm eff}t^2=3(Ht)^2\) is readable, \(1/3\) at the de Sitter moment \(t=\tfrac12\), \(H=\tfrac23\), and this moment is a choice of data (point 48, H525).
+\emph{Reading and limits:} in the OP5 probe run there is no Coleman bounce because run and core action are linear and hermitian; a bounce would need a nonlinear back-reaction (for example \(a^3=J/t\) as a field with its own equation), which is not in the stock (H516: reading only).  \(\Lambda\) stays an input (r56), OP5 open.  Frame (row \(\texttt{coleman\_bounce}\) of the frame-tool matrix): \(B\) and \(\Gamma/V\) per four-volume would be invariant, there is no \(B\) here; computing frame M, no transport; core way \(e_8\) (row \(\texttt{kern\_pfad\_e8}\)) stays open.  Seed list: unchanged (\(6\), \(1\), \(8\)).
+
+\paragraph{Exploration v5-r45.2 (point 77, \texttt{k\_\allowbreak kreuzterm\_\allowbreak c.py}, \texttt{k\_\allowbreak kreuzterm\_\allowbreak c2.py}, \texttt{k\_\allowbreak kreuzterm\_\allowbreak c\_\allowbreak b.wl}; folder \texttt{kreuzterm\_\allowbreak c/}; no advance note; frame thread, PR 877; dated 7 December 2026).  Exploration (first order exact, shares numerical).}
+Question from point 70: does the upper step of \(t_0\) (\(\approx6.78\)) follow also with \(C/t^3\), or only in the leading order?
+\emph{Exact:} after a clock \(a\) one has in first order \(u(t)=R(s)(1+\delta(s))u_a\) with \(R(s)=\exp(As)\) and \(\delta(s)=-i[\bar CI_0+\tilde BI_c+\tilde DI_s]\), where \(\bar C=\tfrac12(C-ACA)\) (the mean operator of point 75), \(\tilde B=\tfrac12(C+ACA)\), \(\tilde D=\tfrac12(CA-AC)\) (check \(R(-\sigma)CR(\sigma)=\bar C+\cos2\sigma\,\tilde B+\sin2\sigma\,\tilde D\)); the integrals \(I_0,I_c,I_s\) are closed in \(\mathrm{Ci}\) and \(\mathrm{Si}\) (Wolfram, against quadrature to \(12\) digits).
+\emph{Numerical (the seven H529 runs of \(122\) hits, clock \(W_k\) every \(\pi/2\)):} at the clocks \(2.07/3.64/5.21/6.78\) the strength of \(C/t^3\) is \(0.028/0.005/0.002/0.0008\) (before the first clock, at \(t=\tfrac12\), up to \(2\)).  From the first clock (exact state at \(t_1=2.07\)) dropping \(C\) moves \(t_0\) by a median \(0.003\) (\(90\,\%\): \(0.014\)); with first order \(10^{-4}\); the assignment to the upper step (\(t_0>6\)) agrees in \(99.9\,\%\); the upper step lies exactly at \(t_0=6.73\)--\(6.95\), a median \(0.02\) after the fourth clock.  Approximated also before the first clock: the pure model of point 70 agrees in \(91.6\,\%\) (\(81\,\%\) upper at \(S_B=-1\) against \(86\,\%\), \(33\,\%\) against \(18\,\%\) at \(S_B=+1\)), with first order everywhere in \(97.9\,\%\) (\(87\,\%/22\,\%\)).
+\emph{Reading and limits:} the step at \(6.78\) is an effect of the leading order (the rectifier of point 70); \(C/t^3\) is no mechanism of its own after the first clock.  \(C\) acts almost only before the first clock (\(t=\tfrac12\) to \(2.07\)), where it fixes the state with which the run enters the first clock; this accounts for the \(8\,\%\) of deviation of the pure model, three quarters of which the first order recovers.  OP5 stays open, \(J\) bounded, no value for \(\Lambda\).  Frame: computing frame M (probe run), no transport; no comparison with data.  Seed list: unchanged.
+
+\paragraph{Exploration v5-r45.3 (point 78, \texttt{k\_\allowbreak takt6.py}, \texttt{k\_\allowbreak takt6\_\allowbreak c.py}, \texttt{k\_\allowbreak takt6\_\allowbreak d.py}, \texttt{k\_\allowbreak takt6\_\allowbreak b.wl}; folder \texttt{takt6\_\allowbreak sprung/}; no advance note; frame thread, branch \texttt{claude/\allowbreak project-\allowbreak thread-\allowbreak yngx8t}; dated 7 December 2026).  Exploration (numerical, one state checked in Wolfram).}
+Question left open in point 75: under \(R^*\) the share of runs in the cone \(m>0\) is \(0,0,22,26,32,82\,\%\) after clocks \(1\) to \(6\); why the jump after the sixth?
+\emph{Numerical (rule \(R^*\) of H534, six seeds \(534\)--\(539\), \(774\) runs to \(t=32\)):}
+\begin{enumerate}[leftmargin=2em]
+\item[(a)] \emph{The jump is real, not a sampling effect.}  After clock \(6\) the state lies in the cone in \(74\)--\(84\,\%\) in every seed (together \(237\) of \(303=0.80\)); clocks \(1\) and \(2\): \(0\,\%\), clocks \(3\) to \(5\): \(21/21/37\,\%\), clock \(7\): \(43\,\%\).
+\item[(b)] \emph{Clocks \(3\) to \(6\) come as a burst in a trough of \(J\).}  Clocks \(1\) and \(2\) lie at \(t\approx2.41\) and \(4.00\) (spacing \(1.6\)--\(1.9\)); clocks \(3\) to \(6\) follow at \(t\approx4.70/4.80/4.98/5.38\) (spacings \(0.14\)--\(0.33\)), where \(J\) falls to zero again quickly after each clock.
+\item[(c)] \emph{The margin is built up in the burst.}  Median of \(m\) after clocks \(1\) to \(6\): \(-0.041/-0.080/-0.020/-0.019/-0.032/+0.008\); clocks \(1\) and \(2\) always lower \(m\) (the oscillation \(r\) deepens, \(0.048\to0.121\)); clock \(3\) raises \(m\) in \(100\,\%\), clock \(4\) in \(76\,\%\), clock \(5\) in \(42\,\%\), clock \(6\) in \(97\,\%\).
+\item[(d)] \emph{A small grammar of clock patterns.}  With K the same \(k\) as at clock \(1\) (always a lower probe), O an upper probe, U another lower probe, the common sequences are KKU (\(164\)), KKOKOU (\(128\)), KKOUO (\(110\)), KKUO (\(90\)), KKKOOK (\(71\)), KKKOK (\(65\)); clocks \(1\) and \(2\) are almost always the same \(W_k\) (\(767\) of \(774\); twice \(W_k\) is the half turn \(H_S\) on \((e_0,e_k)\)).  Most runs reaching clock \(6\) belong to KKOKOU and KKKOOK, which end with clock \(6\), and there it raises \(m\) in \(95\)--\(100\,\%\).
+\item[(e)] \emph{Phase alone does not explain it:} at the same phase \(\varphi=(t-\tfrac12)\bmod\pi\in[1.18,1.57)\) the share is \(86\,\%\) for clock \(3\), \(38\,\%\) for clock \(4\) and \(25\,\%\) for clock \(5\); the state left by the earlier clocks counts.
+\item[(f)] \emph{Cross-check (Wolfram, one state before clock 6, seed \(534\), pattern KKOKOU):} \(J\) after all fifteen \(W_k\), the choice \(k=15\) (Python \(15\), \(J=0.03545\)), \(A\cdot A+1=0\), \(J(t)=a+b\cos2t+c\sin2t\) to \(8\cdot10^{-16}\) and \(m=-0.0040234\) as in Python.
+\end{enumerate}
+\emph{Reading and limits:} the jump after clock \(6\) is the end of the two most common clock patterns of the rule, not a property of the number six.  Why the rule produces exactly these patterns is not derived (numerical, descriptive).  Frame: computing frame M (probe run), no transport; no comparison with data.  Register v5.12.0 unchanged, seed list unchanged, OP5 open.
+
+\subsection*{v5-r45 strand B: kicks aimed at the cone (H535, H536, points 79 and 80)}
+\label{subsec:v5-r45-aim}
+
+\paragraph{Test v5-r45.4 (H535, point 79, \texttt{k767\_\allowbreak kegel\_\allowbreak gezielt\_\allowbreak h535.py}, \texttt{k767b\_\allowbreak gegenprobe.wl}, \texttt{k767c\_\allowbreak nachtrag.py}; folder \texttt{kegel\_\allowbreak gezielt\_\allowbreak h535/}; advance note \texttt{Vorab\_\allowbreak H535.md}, commit 42ed3a91; dated 7 December 2026).  Holds in part (by the advance rule).}
+Question: can a rotation that maximises \(m\) instead of \(J\) hit the cone \(m>0\) in one or two clocks?  Setting (fixed in the advance note): the setup of H534 (class B, \(e_8\) takes the share, \(i u'=[iS/\sqrt{15}+C/t^3]u\), a clock only at zeros of \(J\)), \emph{new draws, seed 535} (\(49\) pairs \(\times\,400\), \(146\) hits); \(m\) from the state at the moment by the formula of point 75 (under \(S\) alone, \(C/t^3\) does not enter).  Set rule \(R_m\): at every zero of \(J\) the \(k\in\{1,\dots,15\}\) with the largest \(m\) after \(W_k\) (tie: larger \(J\) afterwards, then smaller \(k\)); if \(J\le0\) afterwards the run ends.  Criteria (blind for seed 535): K1, at the first zero of \(J\) in at least \(50\,\%\) of the hits at least one \(W_k\) gives \(m>0\) with \(J>0\); K2, \(R_m\) holds \(J\) to \(t=32\) in at least \(90\,\%\) with a median of at most \(2\) clocks (H534: \(5\)).  Verdict rule: both holds, exactly one holds in part, none refuted.
+\emph{Controls:} formula \(J(t)\) under \(S\) alone against the matrix exponential \(1.2\cdot10^{-14}\); without a clock median \(t_0=2.408\) (share to \(8\): \(0\)); \(R^*\) of H534 reproduced on seed 534 (\(126/126\)); Wolfram (NDSolve, hit \(0\)): first zero \(2.4609646\) (Python \(2.460965\)), all fifteen values of \(m\), no helping \(W_k\) with \(m>0\), largest \(m\) at \(W_8\) (\(-0.00124\)) as in Python.
+\emph{Result:} K1 met: at the first zero at least one \(W_k\) reaches the cone in \(58.9\,\%\) of \(146\) hits (mostly exactly one, median \(1\); best \(m\) median \(0.0018\), narrow).  K2 not met: \(R_m\) holds \(J\) to \(32\) in only \(65.1\,\%\) (threshold \(90\,\%\)), but then after a median of \(1\) clock (at most \(4\)); \(R^*\) holds \(100\,\%\) on the same hits after a median of \(5\) clocks.  Seed 534: \(R_m\) \(65.9\,\%\), median \(1\).  Verdict: holds in part.  What tips K2: in \(40\) runs \(R_m\) finds no \(W_k\) with \(m>0\) and then chooses \(W_8\), which leaves \(J\) and \(m\) unchanged in the core (\(\tau=0\) on both), \(J\) stays \(0\) and the run ends by the advance rule; the rule ``largest \(m\)'' without the condition \(J>0\) was drawn too narrowly.  Side findings (named in advance, not in the verdict): \(m>0\) directly after the first clock of \(R_m\) in \(58.9\,\%\) (\(R^*\) of H534: \(0\,\%\), point 75); clock counts of \(R_m\): \(1\) clock in \(85\), \(2\) in \(4\), \(3\) in \(5\), \(4\) in \(1\) runs (the rest ends), \(R^*\): \(3\) to \(9\); chosen \(k\): \(W_8\) \(40\) times (the aborts), otherwise mostly lower probes (\(W_9\ldots W_{15}\) \(114\) times, upper \(14\)); \(m>0\) at \(t=32\) in all runs that hold (median \(0.0035\)); partial rotations \(R_k(\alpha)=\exp(\alpha X_k)\), \(\alpha\in(0,\pi]\) on a grid, at the first zero (\(60\) hits): best \(m>0\) in \(90\,\%\) (median \(0.0067\)), so with a free angle the cone is almost always reachable in one step; T reading (\(C\to-C\)): with seed 535 no start fulfils \(J,H,\ddot a>0\) at \(t=\tfrac12\), no statement.
+\emph{Afterwards (not part of the verdict, found after the result):} \(R_m'\), the largest \(m\) only among the helping rotations (\(J>0\) afterwards), holds \(100\,\%\) to \(32\) on both seeds with a median of \(1\) clock (seed 535 at most \(5\), distribution \(85/19/38/3/1\); seed 534 at most \(4\)); \(W_8\) never chosen.  This was not tested blind (see H536).
+\emph{Reading and limits:} exact (point 75) is \(m>0\iff J\) stays positive under \(S\) alone; new is that at the first zero of \(J\) in about \(60\,\%\) of the runs a quarter turn \(e_0\to e_k\) leads straight into this cone, with an arbitrary angle in \(90\,\%\).  The five clocks of H534 are not a necessity of the run but a consequence of the rule ``largest \(J\)'': whoever aims at \(m\) needs mostly one clock.  Set stay the rule (it knows the form \(m\) from \(S\)) and the choice of the generators \(W_k\); \(J\) bounded, expansion to \(t\to\infty\) excluded, OP5 open, no value for \(\Lambda\).  Frame: computing frame M (probe run), no transport; shares and clock counts invariant in the same run, the OP5 time has no scale; \(W_8\) changes neither \(J\) nor \(m\) in the core, row \(\texttt{kern\_pfad\_e8}\) stays open; no comparison with data.  Seed list: unchanged (\(6\), \(1\), \(8\)); no entry could fall.
+
+\paragraph{Test v5-r45.5 (H536, point 80, \texttt{k768\_\allowbreak rm\_\allowbreak strich\_\allowbreak blind\_\allowbreak h536.py}, \texttt{k768b\_\allowbreak gegenprobe.wl}; folder \texttt{rm\_\allowbreak strich\_\allowbreak blind\_\allowbreak h536/}; advance note \texttt{Vorab\_\allowbreak H536.md}, commit aad72785; dated 7 December 2026).  Holds (by the advance rule).}
+Question: does the rule \(R_m'\) hold on fresh data?  The rule itself was read off seeds 535 and 534 afterwards (H535), so only the seed is blind (said so in the advance note).  Setting: as H535, \emph{seed 536} (\(105\) hits).  Criteria: K1, \(R_m'\) holds \(J\) to \(t=32\) in at least \(95\,\%\) of the hits; K2, among the runs that hold a median of at most \(2\) clocks and exactly one clock in at least \(40\,\%\).
+\emph{Result:} K1 met (\(105\) of \(105\), \(100\,\%\), to \(t=32\)); K2 met (median \(2\) clocks, exactly one clock in \(48.6\,\%\), distribution \(1/2/3/4/5\) clocks \(51/17/35/1/1\), \(W_8\) never chosen); holds.  Control Z (random helping rotation): \(100\,\%\) as well, but a median of \(4\) clocks (at most \(27\)); \(R^*\) of H534 a median of \(5\) (at most \(9\)); \(R_m'\) to \(t=64\) unchanged (no further clock).  Side findings (named in advance): seed 535 reproduced (\(146/146\), median \(1\) clock as in the addendum of H535), without a clock median \(t_0=2.426\); every helping rotation holds the arrow (as in H534), but the aim at \(m\) shortens the way (median \(2\) against \(4\) or \(5\), at most \(5\) against \(27\)); \(m>0\) after the first clock in \(48.6\,\%\) (equal to the share with one clock), \(m>0\) at \(t=32\) in all runs (median \(0.0048\)); second fresh seed 537 (\(127\) hits, found after the result): \(100\,\%\), median \(1\) clock, exactly one clock \(61.4\,\%\); T reading (\(C\to-C\)): no start fulfils \(J,H,\ddot a>0\) at \(t=\tfrac12\), no statement.  Wolfram (hit \(0\)): first zero \(2.485262986\) (Python \(2.4852630\)), helping \(k=4,7,9\)--\(13,15\), none with \(m>0\); \(R_m'\) chooses \(k=15\) (\(J=0.000870\), \(m=-0.004693\)), as in Python; this run needs more than one clock.
+\emph{Reading and limits:} the cone \(m>0\) of point 75 is the right target for the clock at a zero of \(J\): whoever enlarges \(m\) and admits only helping rotations is, on fresh data, after one clock permanently in the cone in about half the runs, otherwise after at most five; the five clocks of H534 are a property of the rule ``largest \(J\)'', not of the run.  \emph{Derived (point 75, exact):} \(m>0\iff\) the arrow holds under \(S\) alone; numerical: \(C/t^3\) does not move \(m\) out of the cone after the last clock.  \emph{Set:} the rule \(R_m'\) (it knows the form \(m\) from \(S\) and checks \(J\) after the clock), the generators \(W_k\), the clock at \(J=0\), class B; ``nature chooses so'' stays a reading.  \emph{Afterwards:} seed 537.  Not implied: \(J\) stays bounded, expansion to \(t\to\infty\) excluded, OP5 open, no value for \(\Lambda\).  Frame: computing frame M, no transport; no comparison with data.  Seed list: unchanged; the rule is a setting of the probe run, no seed entry.
+
+\subsection*{v5-r45 frames}
+\label{subsec:v5-r45-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+no Coleman bounce in the core pair (point 76) & probe space of the OP5 comparison model, computing frame M; Euclidean flow at frozen \(t\) & compared only with the structure of the run (linear, hermitian); \(B\), \(\Gamma/V\) not defined here; no transport R \(\to\) M\\
+\(C/t^3\) in the cross term (point 77) and the jump after clock 6 (point 78) & probe space, computing frame M; \(t\) the OP5 time without scale & compared only with the runs of H529 and H534 and with points 70 and 75; no comparison with data\\
+targeted kicks at the cone (H535, H536, points 79, 80) & probe space of the OP5 comparison model, computing frame M; T reading (\(C\to-C\)) without hits & compared only with each other, with \(R^*\) of H534 and with random helping rotations; \(W_8\) changes neither \(J\) nor \(m\) in the core\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r45 register entries}
+\label{subsec:v5-r45-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r45\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (rules and \(\Delta\) not entered)\\
+no Coleman bounce in the core pair (point 76) & exploration, exact: \(\mathrm d\langle H\rangle/\mathrm d\tau=-2\operatorname{Var}H\le0\), single-minimum core action, hyperbolic Euclidean law; \(\Lambda\) an input\\
+\(C/t^3\) in the cross term (point 77) & exploration: first order exact (Ci, Si), shares numerical; the step at \(6.78\) follows from the leading order, \(C\) acts almost only before the first clock\\
+jump to about \(80\,\%\) after clock 6 (point 78) & exploration, numerical (six seeds, \(774\) runs; one state in Wolfram): the end of the two most common clock patterns of \(R^*\) (KKOKOU, KKKOOK), a burst of clocks 3 to 6 in a trough of \(J\); phase alone does not explain it; why the rule gives these patterns not derived\\
+H535 (point 79, rule \(R_m\)) & holds in part: K1 met (\(58.9\,\%\) reach the cone at the first zero), K2 not met (\(65.1\,\%\) to \(32\), median \(1\) clock, \(W_8\) aborts \(40\) runs); afterwards \(R_m'\) \(100\,\%\), median \(1\) clock\\
+H536 (point 80, rule \(R_m'\) on fresh data) & holds: \(105\) of \(105\) to \(t=32\), median \(2\) clocks, one clock \(48.6\,\%\) (random helping rotation median \(4\), \(R^*\) \(5\)); rule, generators and \(\Delta\) set\\
+OP1 to OP5, C5, C6/T2 & open; OP5 not closed, \(J\) bounded, \(\Lambda\) an input\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r45 notes}
+\label{subsec:v5-r45-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak erkundung\_\allowbreak flache\_\allowbreak frames\_\allowbreak sonden\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 06/}: \texttt{coleman\_\allowbreak bounce/} (point 76), \texttt{kreuzterm\_\allowbreak c/} (point 77), \texttt{takt6\_\allowbreak sprung/} (point 78; on the branch \texttt{claude/\allowbreak project-\allowbreak thread-\allowbreak yngx8t} of the frame thread, not yet in \texttt{main} when this layer was written), \texttt{kegel\_\allowbreak gezielt\_\allowbreak h535/} (H535, point 79: advance note, result note, \texttt{k767} to \texttt{k767c}), \texttt{rm\_\allowbreak strich\_\allowbreak blind\_\allowbreak h536/} (H536, point 80: advance note, result note, \texttt{k768}, \texttt{k768b}); points 76 to 80 in \texttt{Aufbau\_\allowbreak Erkundung.md}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: Python as the main computation (numpy, scipy; the OP5 probe run with clocks, the cone formula \(m\) of point 75, rules \(R_m\), \(R_m'\)) and Wolfram Language as the independent cross-check (NDSolve on single hits, exact Euclidean law, closed integrals in Ci/Si, one state before clock 6); Qiskit not used (no circuit).  Limits: the rules, \(\Delta\) and the generators are set, the samples are single seeds (\(534\) to \(539\)), the T reading is empty, points 76 to 78 are explorations; the rule \(R_m'\) was read off afterwards (H535) and tested blind only in the seed (H536); Wolfram outputs transferred by hand.  The layer itself contains no computation of its own.  The HDL/MMA comparison is not applicable.  No stored MMA receipts were retrieved.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r45\_\allowbreak kegel\_\allowbreak gezielter\_\allowbreak takt/}.
+\par}
+
+\subsection*{v5-r45 ledger and guard update}
+\label{subsec:v5-r45-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r45}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r45,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r45}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
