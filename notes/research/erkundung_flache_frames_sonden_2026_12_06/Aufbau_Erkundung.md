@@ -972,3 +972,13 @@ Marc (Karte „Lage von t₁ und s herleiten“). Ordner `lage_t1_s/`.
 - **s:** schon das reine S-Modell nach Takt 1 (Punkt 81). Bei θ = 0 im reinen S-Modell vor dem Takt: Bahn S = −1 J ≡ 0, sonst s₀ = 1,318 (exakt). Mit C bis t₁: s₀ hängt nur an t₁ und der Bahn (bei 2,42: 1,67 / 1,59 / 1,49 für S = −1 / CD / S = +1), gegen den Lauf im Median 0,006–0,038.
 
 Einordnung: Startauswahl ⇒ φ ⇒ t₁ ⇒ (mit der Bahn) s. Exakt ist der Kern t₁ = ½ + arccos(−¼); die Verschiebung durch C und der Wert von s sind numerisch, eine geschlossene Form für g(t) fehlt. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 93. λ aus dem Lauf bestimmen (Erkundung, ohne Vorab-Notiz, nach H538)
+
+Marc (Karte „λ aus dem Lauf bestimmen“). Ordner `lambda_aus_lauf/`, keine H-/k-Nummer. Rückwirkung i u′ = [i S/√15 + C t/(λ J)] u, λ = c · t₀⁴/J(t₀), Saat 538.
+- Exakt (Wolfram): H = (J′/J − 1/t)/3 und w_eff hängen nicht von λ ab; λ ist nur der Maßstab der Kopplung (λ → sλ ⇔ C → C/s). Kopplung stetig bei t₀ ⇔ c = 1 (L1). H stetig bei t₀ ⇔ J′(t₀) = 4J(t₀)/t₀, eine Bedingung an die Daten (J′ hängt nicht von λ ab), erfüllt nur in 2 % der Läufe.
+- Numerisch: gehalten für c = ¼ bis 64 (17 von 17 bzw. 16 von 17 bis t = 16); obere Schwelle c* im Median 129 (99–196, 16 Läufe), kaum abhängig von J(½) (Korrelation 0,13); bei c = 512 fallen alle. Unter c = ¼ zu steif zum Rechnen (offen), kein beobachtetes Fallen.
+- H538-Nebenbefund neu gelesen: die 81 % mit gemeinsamem λ sind 27 Abbrüche an der Rechenzeit (bis t ≈ 29 ohne J = 0) und zwei Läufe, die mit J(½) ≈ 1,4·10⁻⁶ an der Ereignisschwelle starten. Kein echtes Fallen. λ = 1 (L2) liegt bei c ≈ 0,06 im steifen Bereich.
+
+Einordnung: Der Lauf legt λ nicht fest; L1 ist nur der stetige Anschluss der Kopplung und liegt zwei Zehnerpotenzen unter der oberen Schwelle. Die Schwelle hängt an c, daher muss λ mit 1/J(t₀) gehen. Rückwirkung und c gesetzt, kein Wert für Λ. Seed-Liste gleich (6/1/8), OP5 offen.
+

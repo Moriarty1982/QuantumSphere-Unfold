@@ -300,6 +300,11 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 - Dafür braucht es weder eine Taktlänge noch Vorausschau, aber beide Hälften der Sonden.
 - Gesetzt bleibt die Regel. OP5 bleibt offen, J beschränkt.
 
+**Erkundung Punkt 93 vom 08.12.2026 (OP5, Seed-Liste unverändert).** λ aus dem Lauf bestimmen (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/lambda_aus_lauf/`).
+- Exakt: H und w der Ablesung a³ = λJ/t sind frei von λ; λ skaliert nur die Kopplung. Stetige Kopplung bei t₀ ⇔ L1 (c = 1); stetiges H ist eine Bedingung an die Daten.
+- Numerisch: gehalten für c = ¼ bis 64, obere Schwelle c* ≈ 129 (99–196), kaum abhängig von J(½). Die 81 % des gemeinsamen λ (H538) sind Rechenzeit und Starts an der Schwelle.
+- OP5 bleibt offen: λ (bzw. c) und die Rückwirkung bleiben gesetzt, kein Wert für Λ.
+
 **H538 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Rückwirkung a³ = J/t hält den Pfeil auf frischen Daten (trägt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_blind_h538/`, Punkt 90).
 Saat 538: J erreicht in 0 von 148 Läufen die Null, bis t = 64 und auch mit halber und doppelter Normierung λ; mit einem gemeinsamen λ für alle Läufe nur 81 %.
 Rückwirkung und λ bleiben gesetzt, die Sperre ist nicht bewiesen. OP5 bleibt offen.

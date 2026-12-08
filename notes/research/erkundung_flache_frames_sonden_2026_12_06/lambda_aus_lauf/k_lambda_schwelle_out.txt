@@ -1,0 +1,58 @@
+Saat 538: 148 Läufe, t₀ = 0.5; c_eff = J(t₀)/Median J(t₀): Quantile 0/10/25/50/75/90/100 % = 0.000384, 0.0873, 0.432, 1, 2.07, 2.79, 3.92
+   c_eff < ½: 45, c_eff > 2: 40, größtes 3.92
+A: c-Leiter, 17 Läufe, bis t = 16, Grenze 150 s je Lauf
+   c = 0.00390625: hält 0, fällt 1, offen 16; min J Median 1.41e-06; t(J=0) Median 0.50; Rechenzeit Median 150 s
+   c = 0.03125: hält 6, fällt 1, offen 10; min J Median 8.46e-03; t(J=0) Median 0.51; Rechenzeit Median 150 s
+   c = 0.25: hält 17, fällt 0, offen 0; min J Median 3.61e-03; t(J=0) Median nan; Rechenzeit Median 34 s
+   c = 1: hält 17, fällt 0, offen 0; min J Median 3.61e-03; t(J=0) Median nan; Rechenzeit Median 4 s
+   c = 8: hält 17, fällt 0, offen 0; min J Median 2.12e-03; t(J=0) Median nan; Rechenzeit Median 1 s
+   c = 64: hält 16, fällt 1, offen 0; min J Median 4.65e-05; t(J=0) Median 3.05; Rechenzeit Median 3 s
+   c = 512: hält 0, fällt 17, offen 0; min J Median 4.88e-05; t(J=0) Median 2.33; Rechenzeit Median 0 s
+   je Lauf (c_eff, hält bis c, fällt ab c):
+     Lauf   5: c_eff 0.000384, J(½) 1.41e-06; hält [0.25, 1, 8], fällt [0.00390625, 0.03125, 64, 512], offen []
+     Lauf  42: c_eff 0.0586, J(½) 2.16e-04; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  21: c_eff 0.115, J(½) 4.22e-04; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  17: c_eff 0.21, J(½) 7.72e-04; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  33: c_eff 0.43, J(½) 1.58e-03; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf 145: c_eff 0.514, J(½) 1.89e-03; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  32: c_eff 0.647, J(½) 2.38e-03; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  22: c_eff 0.869, J(½) 3.19e-03; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  51: c_eff 0.983, J(½) 3.61e-03; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  86: c_eff 1.2, J(½) 4.42e-03; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  49: c_eff 1.49, J(½) 5.47e-03; hält [0.25, 1, 8, 64], fällt [512], offen [0.00390625, 0.03125]
+     Lauf  45: c_eff 1.81, J(½) 6.67e-03; hält [0.03125, 0.25, 1, 8, 64], fällt [512], offen [0.00390625]
+     Lauf  38: c_eff 2.03, J(½) 7.47e-03; hält [0.03125, 0.25, 1, 8, 64], fällt [512], offen [0.00390625]
+     Lauf  98: c_eff 2.32, J(½) 8.52e-03; hält [0.03125, 0.25, 1, 8, 64], fällt [512], offen [0.00390625]
+     Lauf 127: c_eff 2.54, J(½) 9.33e-03; hält [0.03125, 0.25, 1, 8, 64], fällt [512], offen [0.00390625]
+     Lauf 108: c_eff 3.08, J(½) 1.13e-02; hält [0.03125, 0.25, 1, 8, 64], fällt [512], offen [0.00390625]
+     Lauf  56: c_eff 3.48, J(½) 1.28e-02; hält [0.03125, 0.25, 1, 8, 64], fällt [512], offen [0.00390625]
+B: gemeinsames λ = 17 für 45 Läufe mit c_eff < ½, bis 32: hält 16, fällt 2, offen 27
+     Lauf   5: c_eff 0.000384 → fällt (t 0.50)
+     Lauf   4: c_eff 0.000389 → fällt (t 0.50)
+     Lauf 118: c_eff 0.00199 → offen (t 0.50)
+     Lauf  88: c_eff 0.0166 → offen (t 0.62)
+     Lauf  64: c_eff 0.0186 → offen (t 0.65)
+     Lauf  34: c_eff 0.0286 → offen (t 0.92)
+     Lauf  44: c_eff 0.0327 → offen (t 1.13)
+     Lauf 100: c_eff 0.0407 → offen (t 1.82)
+     Lauf   6: c_eff 0.0441 → offen (t 2.22)
+     Lauf  42: c_eff 0.0586 → offen (t 4.20)
+     Lauf  30: c_eff 0.0601 → offen (t 4.31)
+     Lauf 111: c_eff 0.0667 → offen (t 5.53)
+     Lauf  62: c_eff 0.0668 → offen (t 5.24)
+     Lauf 141: c_eff 0.0709 → offen (t 6.03)
+     Lauf  37: c_eff 0.0834 → offen (t 8.04)
+     Lauf  70: c_eff 0.089 → offen (t 8.86)
+     Lauf 106: c_eff 0.107 → offen (t 10.75)
+     Lauf  63: c_eff 0.114 → offen (t 11.81)
+     Lauf  21: c_eff 0.115 → offen (t 11.94)
+     Lauf  54: c_eff 0.115 → offen (t 12.18)
+     Lauf  29: c_eff 0.137 → offen (t 14.31)
+     Lauf  10: c_eff 0.137 → offen (t 14.44)
+     Lauf 146: c_eff 0.149 → offen (t 15.46)
+     Lauf   3: c_eff 0.172 → offen (t 19.01)
+     Lauf  25: c_eff 0.184 → offen (t 21.10)
+     Lauf  27: c_eff 0.188 → offen (t 21.73)
+     Lauf  91: c_eff 0.197 → offen (t 22.35)
+     Lauf  17: c_eff 0.21 → offen (t 24.63)
+     Lauf  90: c_eff 0.247 → offen (t 29.25)
