@@ -926,3 +926,20 @@ Marc (Karte „Kegel-Regel mit beiden Quellen“). Ordner `kegel_richtung_h537/`
 - Nebenbefund Saat 542: alle drei Kriterien erfüllt (85,7 %). Wolfram-Gegenprobe eines Laufs stimmt.
 
 Einordnung: Die Richtung des zweiten Takts ist aus Startphase und Bahn vorhersagbar. Den Kegel nach zwei Takten verfehlt die Regel nur, wo sie nicht eingreift (CD, gespiegelte Phase). Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 82. Warum „größtes m“: Maximin von J, nahe „kleinste Schwingung“ (Erkundung, ohne Vorab-Notiz, nach Runde v5-r45)
+
+Marc (Karte „Warum m: Regel herleiten“). Ordner `warum_m/`.
+- Exakt: Unter S allein ist m = a − √(b² + c²) = min_t J(t); „größtes m“ ist die Maximin-Regel (das schlechteste künftige J am größten). Umdeutung, keine Herleitung.
+- Numerisch (Saat 536, 199 Takte): Wahl nach m = Wahl nach kleinster Amplitude in 62 % (erster Takt 82 %), nach größtem Zeitmittel a 24 %, nach größtem J 3,5 %. Die Regel „kleinste Amplitude“ hält gleich gut (100 %, Median 2, ein Takt 48,6 %), „größtes a“ hält auch, trifft aber seltener in einem Takt (22,9 %).
+
+Einordnung: Kein Prinzip des Laufs selbst wählt m; zwei gleichwertige Lesarten bleiben gesetzt (Maximin, kleinste Schwingung). Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 84. Rückwirkung a³ = J/t: J erreicht 0 nicht mehr, ohne Takt (Erkundung, ohne Vorab-Notiz, nach Punkt 82)
+
+Marc (Karte „Rückwirkung a³ = J/t rechnen“). Ordner `rueckwirkung_a3/`.
+- Ansatz (gesetzt): C/t³ → C t/(λ J), also die Ablesung a³ = λ J/t aus H516 als Gleichung; λ = t₀⁴/J(t₀) (a = t am Start). Nichtlinear, hermitesch.
+- Saat 536 (105 Treffer): ohne Rückwirkung J = 0 in allen Läufen (Median 2,43); mit Rückwirkung in keinem bis t = 32, J(32) > J(½) in allen. Wolfram bestätigt einen Treffer bis t = 6.
+- λ = 1 (wörtlich) zu steif, nicht ausgewertet. Lesart: die Kopplung ∝ 1/J dreht die Phasen τ = ±1 so schnell, dass J nicht auf 0 fällt (Zeno-artig, nicht bewiesen).
+
+Einordnung: Der Pfeil hält ohne Wahlregel, aber mit einer neuen Setzung (Rückwirkung und λ). Kein Bounce, kein Wert für Λ. Seed-Liste gleich (6/1/8), OP5 offen.
