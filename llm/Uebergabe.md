@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 87 (Gegenprobe Startphase) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **Punkt 87** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/gegenprobe_phase/`): cos φ → −cos φ (und φ → φ + π) ⇒ H > 0 nie, erster Takt t ≈ 1,0; Hauptterm von X kehrt um (+0,035), Rest überwiegt, X < 0 in S = ±1 bleibt (100 %), CD 79 % positiv; Regel wechselt am 2. Takt meist k und trifft den Kegel nach 2 Takten in 76 % (W⁻¹ 8–19 %). PR #885 (Punkt 86) gemergt (1dda731).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben. Punkte 81, 83, 85–87 in keiner Runde (nächste Runde v5-r46).
+
 ## 08.12.2026 · Punkt 86 (Vorzeichen von X) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Punkt 86** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kreuzterm_x/`): X = 4Re⟨P, C̄Q⟩, Hauptterm −(7/15)Re(P₀*Q₈) über C̄[0,8] = −7/60 (Wolfram exakt); Startauswahl H > 0 ⇔ J′ = −Re(u_B*u₈)/(2√15) > 0 ⇒ cos φ < 0 (exakt, alle 49 Paare); Vorzeichen läuft über zwei Takte bis X durch (99–100 %, numerisch). Punkt 84 = Tunnel-Thread.

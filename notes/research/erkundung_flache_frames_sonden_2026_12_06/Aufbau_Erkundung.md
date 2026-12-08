@@ -897,3 +897,12 @@ Marc (Karte „Warum X fast immer negativ ist“). Ordner `kreuzterm_x/`. Die Pu
 - **Numerisch:** Das Vorzeichen läuft über die ersten zwei Takte durch (Start −, vor Takt 1 +, nach Takt 1 −, vor Takt 2 −, nach Takt 2 +). Start- und X-Vorzeichen stimmen in 99–100 % überein.
 
 Einordnung: X < 0 ist kein Gesetz der Dynamik, sondern die von der Startauswahl gesetzte Phase des Kern-Anteils, übertragen über die Kopplung e₀–e₈. Die Übertragung über zwei Takte ist numerisch, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 87. Gegenprobe mit gespiegelter Startphase: Hauptterm kehrt um, X nicht (Erkundung, ohne Vorab-Notiz, nach Punkt 86)
+
+Marc (Karte „Gegenprobe mit cos φ > 0“). Ordner `gegenprobe_phase/`. Gleiche 377 Starts, Kern-Anteil gespiegelt (cos φ → −cos φ; zusätzlich φ → φ + π).
+- **Start:** Keiner erfüllt H > 0. J fällt vom Start weg, der erste Takt kommt bei t ≈ 1,0 statt 2,42.
+- **Numerisch:** Der Hauptterm −(7/15)·Re(P₀* Q₈) wird positiv (72–81 %), aber klein (+0,035 statt −0,10). Der Rest dreht mit und überwiegt. X bleibt in den Bahnen S = ±1 negativ (100 %), nur bei den CD-Paaren positiv (79 %).
+- **Mit der Regel aus H534:** Am zweiten Takt wählt sie meist ein anderes k (84 %). Nach zwei Takten liegt der Zustand in 76 % im Kegel (W⁻¹ desselben k 8–19 %). J hält immer bis 32.
+
+Einordnung: Die Startphase legt den Hauptterm fest, nicht allein X. Die Rückdrehung aus Punkt 85 gehört zu den Treffern mit H > 0; ohne diese Auswahl nimmt die Regel einen anderen Weg und trifft den Kegel schon mit dem gewählten Takt. Numerisch, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
