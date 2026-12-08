@@ -943,3 +943,14 @@ Marc (Karte „Rückwirkung a³ = J/t rechnen“). Ordner `rueckwirkung_a3/`.
 - λ = 1 (wörtlich) zu steif, nicht ausgewertet. Lesart: die Kopplung ∝ 1/J dreht die Phasen τ = ±1 so schnell, dass J nicht auf 0 fällt (Zeno-artig, nicht bewiesen).
 
 Einordnung: Der Pfeil hält ohne Wahlregel, aber mit einer neuen Setzung (Rückwirkung und λ). Kein Bounce, kein Wert für Λ. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 91. Übertragung des Startvorzeichens über zwei Takte (Erkundung, ohne Vorab-Notiz, nach Runde v5-r46)
+
+Marc (Karte „Übertragung über 2 Takte herleiten“). Ordner `uebertragung/`. Punkt 90 und H538/k770 gehören dem Tunnel-Thread.
+- **Zerlegung (exakt):** Bei festen Takt-Zeiten ist der Weg linear: X₂ = cos²θ·X_aa + sin²θ·X_bb + 2 sinθ cosθ·Re(e^{iφ}κ) mit a = M e_B, b = M e₈, M = W_B R(s) W_B U(t₁). Gegen direkte Rechnung 1,4·10⁻¹¹ (374 Treffer).
+- **Start (exakt, Wolfram):** J′(½) = −cosθ sinθ cosφ/(2√15), J″(½) = −sinθ[cosθ(cosφ + √15 sinφ) + 8 sinθ]/15. Die Startauswahl (J′ > 0, J″ > 0) legt φ in (0,92π, 1,5π), den dritten Quadranten (224/224 auf dem Gitter).
+- **Takt-Strecke (numerisch):** An den Trefferzeiten (t₁ ≈ 2,42, s ≈ 1,59) ist X_aa ≈ −0,031 und arg κ ≈ −0,18π, in allen Bahnen gleich und für alle sieben unteren B identisch (Symmetrie). Kreuzterm < 0 für φ ∈ (0,68π, 1,68π); das Fenster enthält den ganzen Auswahlbereich, solange −0,42π ≤ arg κ ≤ 0. Kreuzterm < 0 und X₂ < 0 in 100 %.
+- Karte über (t₁, s): bei frühem t₁ ≈ 1 und kurzem s kippen X_aa und arg κ (+0,9π); das ist der gespiegelte Fall aus Punkt 87.
+- Wolfram-Gegenprobe (NDSolve, 30 Stellen): X_aa = −0,0310888587, κ = 0,1229133 − 0,0781497i, stimmt.
+
+Einordnung: Die Übertragung hat zwei Teile. Die Startauswahl legt φ exakt in den dritten Quadranten; die Trefferzeiten legen die Takt-Strecke numerisch so, dass jeder zulässige Start X₂ < 0 gibt. Offen: warum t₁ und s so fallen. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.

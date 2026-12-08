@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 91 (Übertragung über zwei Takte) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- Erkundung Punkt 91, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/uebertragung/` (k_uebertrag.py, _c.py, _b.wl mit Ausgaben, README). Keine H-/k-Nummer.
+- Befund: X₂ zerfällt bei festen Takt-Zeiten exakt in X_aa-, X_bb- und Kreuzterm; Startauswahl legt φ exakt in den dritten Quadranten; an den Trefferzeiten X_aa ≈ −0,031, arg κ ≈ −0,18π (numerisch, B-unabhängig) ⇒ X₂ < 0 für jeden zulässigen Start. Offen: Lage der Nullstellen t₁, s.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern ab H539, k771, Punkt 92 (H538/k770/Punkt 90 Tunnel-Thread; gegen main prüfen). Nächste Runde v5-r47.
+
 ## 08.12.2026 · Runde v5-r46 (Punkte 81–89, H537) · Claude-Thread „Runde v5-r46 einbauen“
 
 - **Runde v5-r46** eingebaut: Schicht `sec:v5-r46-kick-direction-cross-term` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r46.1 Punkt 81, .2 Punkt 82, .3 Punkt 83, .4 Punkt 84, .5 Punkt 85, .6 Punkt 86, .7 Punkt 87, .8 Punkt 88, .9 H537 / Punkt 89), Ordner `notes/research/v5_r46_takt_richtung_kreuzterm/`, Eintrag `layer-v5-r46-kick-direction-cross-term` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r47), Wiki, Preprint und OOTF.
