@@ -943,3 +943,12 @@ Marc (Karte „Rückwirkung a³ = J/t rechnen“). Ordner `rueckwirkung_a3/`.
 - λ = 1 (wörtlich) zu steif, nicht ausgewertet. Lesart: die Kopplung ∝ 1/J dreht die Phasen τ = ±1 so schnell, dass J nicht auf 0 fällt (Zeno-artig, nicht bewiesen).
 
 Einordnung: Der Pfeil hält ohne Wahlregel, aber mit einer neuen Setzung (Rückwirkung und λ). Kein Bounce, kein Wert für Λ. Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 90. Rückwirkung a³ = J/t hält auf frischen Daten und bei anderer Normierung (Test H538)
+
+Marc (Karte „Blind testen (H538)“ nach Punkt 84). Test H538, Ordner `rueckwirkung_blind_h538/` (k770, Vorab 93b79e26). Blind: Saat, Zeit bis 64, Normierungen c = ½ und 2.
+- Saat 538 (148 Treffer), i u′ = [i S/√15 + C t/(λ J)] u mit λ = c · t₀⁴/J(t₀): J erreicht 10⁻⁶ in keinem Lauf, weder mit c = 1 bis t = 64 noch mit c = ½ oder c = 2 bis t = 32 (K1, K2 erfüllt, trägt). Kein Löser-Abbruch.
+- Ohne Rückwirkung J = 0 in allen 148 Läufen (Median t₀ 2,40). Kleinstes J liegt im Median am Start; J am Ende überall darüber. Wolfram bestätigt einen Lauf bis t = 6 auf 6–7 Stellen.
+- Nebenbefund: mit einem gemeinsamen λ für alle Läufe nur 81 % gehalten (2 erreichen 0, 26 zu steif); Saat 539 mit c = 1: 100 %.
+
+Einordnung: Mit der Rückwirkung hält der Pfeil ohne Takt und ohne Wahlregel, robust gegen den Faktor 4 in λ, solange λ zum Startwert von J passt. Gesetzt bleiben die Rückwirkung selbst und die Normierung; die Sperre bei J → 0 ist nicht bewiesen. Seed-Liste gleich (6/1/8), OP5 offen.

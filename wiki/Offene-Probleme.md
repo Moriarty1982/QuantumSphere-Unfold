@@ -288,6 +288,10 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 - Dafür braucht es weder eine Taktlänge noch Vorausschau, aber beide Hälften der Sonden.
 - Gesetzt bleibt die Regel. OP5 bleibt offen, J beschränkt.
 
+**H538 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Rückwirkung a³ = J/t hält den Pfeil auf frischen Daten (trägt; Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_blind_h538/`, Punkt 90).
+Saat 538: J erreicht in 0 von 148 Läufen die Null, bis t = 64 und auch mit halber und doppelter Normierung λ; mit einem gemeinsamen λ für alle Läufe nur 81 %.
+Rückwirkung und λ bleiben gesetzt, die Sperre ist nicht bewiesen. OP5 bleibt offen.
+
 **Erkundung Punkt 84 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Rückwirkung a³ = J/t (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_a3/`).
 Mit C t/(λ J) statt C/t³ erreicht J in keinem von 105 Läufen bis t = 32 die Null, ganz ohne Takt und Wahlregel.
 Gesetzt bleiben die Rückwirkung selbst und die Normierung λ; kein Wert für Λ, OP5 bleibt offen.

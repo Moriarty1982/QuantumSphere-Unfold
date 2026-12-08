@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · H538 (Rückwirkung blind) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **H538** (k770, Vorab 93b79e26, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_blind_h538/`, Punkt 90): trägt. Saat 538 (148): J = 0 in 0 Läufen mit c = 1 bis 64, c = ½ und 2 bis 32 (ohne Rückwirkung 148 von 148, Median 2,40). Rechenzeit-Grenze 300 s je Lauf, kein Abbruch.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern H539, k771, Punkt 91 (Frame-Thread informiert). H538/Punkt 90 in keiner Runde (nächste Runde v5-r47).
+
 ## 08.12.2026 · Punkt 84 (Rückwirkung a³ = J/t) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **Punkt 84** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_a3/`): C/t³ → C t/(λ J), λ = t₀⁴/J(t₀); Saat 536: J erreicht 0 in 0 von 105 Läufen bis t = 32 (ohne Rückwirkung 105 von 105), Wolfram-Treffer bis t = 6 bestätigt. λ = 1 zu steif, offen. Zeno-artige Lesart, nicht bewiesen.
