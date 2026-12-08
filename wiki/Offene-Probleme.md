@@ -242,6 +242,10 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 
 **Erkundung Punkt 70 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+**H537 vom 08.12.2026 (OP5, trägt teilweise, Seed-Liste unverändert).** Richtung des zweiten Takts aus Startphase und Bahn (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_richtung_h537/`).
+- Richtung vorhergesagt (K3), J hält (K2); Kegel nach zwei Takten 74,2 % statt ≥ 75 % (K1 knapp verfehlt, Saat 542: 85,7 %).
+- Offen: CD-Paare und Starts ohne Auswahl brauchen eine eigene Regel für den Kegel nach zwei Takten.
+
 **Erkundung Punkt 88 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Warum der Rest X negativ hält (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rest_x/`).
 - X = Beitrag der Kern-Spalte (Startphase) + Beitrag der Spalte e_A (Bahn und Takt-Zeiten, im Mittel exakt leicht negativ).
 - Offen: warum die Takt-Zeiten bei gespiegelter Phase gerade in das negative Fenster fallen.

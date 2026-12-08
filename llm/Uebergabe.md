@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · H537 / Punkt 89 (Richtung des zweiten Takts) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- **H537** (k769, Vorab ba25c93, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_richtung_h537/`, Punkt 89): **trägt teilweise** (2/3). R_dir (zweiter Takt als W⁻¹ bei Startphase Re(u_B*u₈) < 0, kein CD-Paar, gleiches k) auf Saat 541: Kegel nach Takt 2 74,2 % (K1 < 75 %), J hält 100 % (K2), Richtung 100 % / 77 % (K3). Nebenbefund Saat 542 alle erfüllt (85,7 %). Wolfram-Gegenprobe stimmt. PR #887 (Punkt 88) gemergt (8c698c1).
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Vergeben: H537, k769, Punkt 89 (Tunnel-Thread informiert). Nächste frei H538, k770. Punkte 81, 83, 85–89 in keiner Runde (nächste Runde v5-r46).
+
 ## 08.12.2026 · Punkt 88 (Rest von X) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - **Punkt 88** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rest_x/`): bei gespiegelter Phase hebt sich Spalte 2 fast auf (+0,003), Spalte 1 (e_A) entscheidet (−0,016/−0,017 für S = ±1, CD +0,007); Spalten laufen getrennt, Kopplung nur über Takt-Zeiten; Vorzeichen hängt an t₁, s (numerisch); Mittel über Drehwinkel −227/13500 bzw. −193/13500 (Wolfram exakt). PR #886 (Punkt 87) gemergt (f6db621).
