@@ -5,6 +5,26 @@
 - **H538** (k770, Vorab 93b79e26, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_blind_h538/`, Punkt 90): trägt. Saat 538 (148): J = 0 in 0 Läufen mit c = 1 bis 64, c = ½ und 2 bis 32 (ohne Rückwirkung 148 von 148, Median 2,40). Rechenzeit-Grenze 300 s je Lauf, kein Abbruch.
 - Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern H539, k771, Punkt 91 (Frame-Thread informiert). H538/Punkt 90 in keiner Runde (nächste Runde v5-r47).
 
+## 08.12.2026 · Punkt 92 (Lage von t₁ und s) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- Erkundung Punkt 92, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/lage_t1_s/`. Keine H-/k-Nummer.
+- Befund: t₁ = ½ + arccos(−¼) exakt im reinen S-Modell; C verschiebt mit φ (2,24–2,58, numerisch); s folgt aus t₁ und Bahn. Offen: g(t) geschlossen.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern ab H539, k771, Punkt 93 (gegen main prüfen). Nächste Runde v5-r47.
+
+## 08.12.2026 · Punkt 91 (Übertragung über zwei Takte) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- Erkundung Punkt 91, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/uebertragung/` (k_uebertrag.py, _c.py, _b.wl mit Ausgaben, README). Keine H-/k-Nummer.
+- Befund: X₂ zerfällt bei festen Takt-Zeiten exakt in X_aa-, X_bb- und Kreuzterm; Startauswahl legt φ exakt in den dritten Quadranten; an den Trefferzeiten X_aa ≈ −0,031, arg κ ≈ −0,18π (numerisch, B-unabhängig) ⇒ X₂ < 0 für jeden zulässigen Start. Offen: Lage der Nullstellen t₁, s.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern ab H539, k771, Punkt 92 (H538/k770/Punkt 90 Tunnel-Thread; gegen main prüfen). Nächste Runde v5-r47.
+
+## 08.12.2026 · Runde v5-r46 (Punkte 81–89, H537) · Claude-Thread „Runde v5-r46 einbauen“
+
+- **Runde v5-r46** eingebaut: Schicht `sec:v5-r46-kick-direction-cross-term` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r46.1 Punkt 81, .2 Punkt 82, .3 Punkt 83, .4 Punkt 84, .5 Punkt 85, .6 Punkt 86, .7 Punkt 87, .8 Punkt 88, .9 H537 / Punkt 89), Ordner `notes/research/v5_r46_takt_richtung_kreuzterm/`, Eintrag `layer-v5-r46-kick-direction-cross-term` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r47), Wiki, Preprint und OOTF.
+- Befund in einem Satz: Die Wahlregel aus H534 ist ein Gewichtsvergleich (ΔJ = τ_k (w₀ − w_k)/4, Punkt 81); „größtes m“ ist die Maximin-Regel (Punkt 82); die Familien der Muster hängen an drei Bahnen der Startpaare (Punkt 83); die Rückwirkung a³ = J/t hält J ohne Takt (Punkt 84, Ansatz gesetzt); Takt 2 als W_B⁻¹ bringt den Kegel nach zwei Takten in 87 % und wirkt nur über das Vorzeichen des Kreuzterms X (Punkt 85), X < 0 kommt aus der Startphase und aus Bahn und Takt-Zeiten (Punkte 86–88); die Richtung ist aus Startphase und Bahn vorhersagbar (H537, trägt teilweise, K1 74,2 % gegen 75 %). Regel, Δ, Erzeuger, Richtung gesetzt.
+- Punkte 82 und 84 vom Tunnel-Thread (PR #882), Punkte 81 und 83 vom Frame-Thread.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r47; nächste freie Nummern ab H538, k770 (gegen main und offene Zweige prüfen).
+- Artikel-Stand: Preprint (0.11.0, Entwurf danach) und OOTF (1.8.0, Entwurf danach) auf v5-r46 nachgezogen. Keine neue Version, keine DOI geändert.
+
 ## 08.12.2026 · Punkt 84 (Rückwirkung a³ = J/t) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **Punkt 84** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_a3/`): C/t³ → C t/(λ J), λ = t₀⁴/J(t₀); Saat 536: J erreicht 0 in 0 von 105 Läufen bis t = 32 (ohne Rückwirkung 105 von 105), Wolfram-Treffer bis t = 6 bestätigt. λ = 1 zu steif, offen. Zeno-artige Lesart, nicht bewiesen.

@@ -240,7 +240,19 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 
 **Runde v5-r45 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Die Punkte 76–78 (Erkundungen) und H535, H536 (Punkte 79, 80) stehen als Runde v5-r45 im Companion (Label `sec:v5-r45-cone-targeted-kick`, Ordner `notes/research/v5_r45_kegel_gezielter_takt/`). Kein Coleman-Bounce im Kern-Paar (Lauf linear und hermitesch, Λ Eingabe); der Sprung auf etwa 80 % im Kegel m > 0 nach Takt 6 ist das Ende der häufigsten Takt-Muster der Regel aus H534 (numerisch, nicht hergeleitet); eine auf m gezielte Wahl unter den helfenden Drehungen hält J auf frischer Saat in 105 von 105 Läufen, im Median nach 2 Takten (H535 trägt teilweise, H536 trägt). Regel, Δ und Erzeuger gesetzt. OP5 bleibt offen, J beschränkt, kein Wert für Λ.
 
+**Runde v5-r46 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Die Punkte 81–88 (Erkundungen) und H537 (Punkt 89) stehen als Runde v5-r46 im Companion (Label `sec:v5-r46-kick-direction-cross-term`, Ordner `notes/research/v5_r46_takt_richtung_kreuzterm/`). Die Wahlregel aus H534 ist ein Gewichtsvergleich (exakt); „größtes m“ ist die Maximin-Regel für J (exakt, Umdeutung); die Rückwirkung a³ = λJ/t hält J ohne Takt in 105 von 105 Läufen bis t = 32 (Ansatz gesetzt, numerisch, kein Bounce); die Richtung des zweiten Takts (W_B⁻¹) wirkt nur über das Vorzeichen des Kreuzterms X und ist aus Startphase und Bahn vorhersagbar (H537 trägt teilweise, K1 74,2 % gegen 75 %). Regel, Δ, Erzeuger, Richtung gesetzt. OP5 bleibt offen, J beschränkt, kein Wert für Λ.
+
 **Erkundung Punkt 70 vom 07.12.2026 (OP5, Seed-Liste unverändert).** Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
+
+**Erkundung Punkt 92 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Lage der Nullstellen t₁ und s (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/lage_t1_s/`).
+- Exakt: t₁ = ½ + arccos(−¼) im reinen S-Modell (θ → 0), aus (ACA)[B, 8] = 1/60.
+- Numerisch: C verschiebt t₁ mit φ (2,24–2,58); s folgt aus t₁ und der Bahn.
+- Offen: geschlossene Form für g(t) = ⟨U e_B, C U e₈⟩ mit C/t³ (erste Ordnung in C).
+
+**Erkundung Punkt 91 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Übertragung des Startvorzeichens über zwei Takte (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/uebertragung/`).
+- Exakt: lineare Zerlegung von X₂ bei festen Takt-Zeiten; die Startauswahl legt φ in den dritten Quadranten (J′, J″ am Start, Wolfram).
+- Numerisch: an den Trefferzeiten X_aa < 0 und arg κ ≈ −0,18π, unabhängig von B; jeder zulässige Start gibt X₂ < 0.
+- Offen: warum die Nullstellen von J bei t₁ ≈ 2,42 und s ≈ 1,59 fallen.
 
 **H537 vom 08.12.2026 (OP5, trägt teilweise, Seed-Liste unverändert).** Richtung des zweiten Takts aus Startphase und Bahn (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_richtung_h537/`).
 - Richtung vorhergesagt (K3), J hält (K2); Kegel nach zwei Takten 74,2 % statt ≥ 75 % (K1 knapp verfehlt, Saat 542: 85,7 %).
