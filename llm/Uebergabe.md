@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 93 (λ aus dem Lauf) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- Erkundung Punkt 93 (Marc Karte „λ aus dem Lauf bestimmen“), Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/lambda_aus_lauf/`. Keine H-/k-Nummer.
+- Exakt: H, w frei von λ; L1 = stetige Kopplung bei t₀; H-Anschluss nur Datenbedingung (2 %). Numerisch: hält für c = ¼–64, obere Schwelle c* Median 129 (99–196), unabhängig von J(½); unter ¼ zu steif. H538-81 % = Rechenzeit + zwei Starts an der Schwelle.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste frei H539, k771, Punkt 95 (94 = Frame-Thread, PR #893). H538 und Punkte 90–94 in keiner Runde (nächste v5-r47).
+
 ## 08.12.2026 · Punkt 94 (g(t) in erster Ordnung in C) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - Erkundung Punkt 94, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/g_erste_ordnung/`. Keine H-/k-Nummer.
