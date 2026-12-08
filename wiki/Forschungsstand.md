@@ -68,6 +68,12 @@ Der deutsche Preprint (0.11.0, Entwurf danach) und „One Object, Three Frames�
 ### Erkundung Punkt 70 (07.12.2026): Warum der Kern-Anteil kippt
 Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+### Erkundung Punkt 81 (08.12.2026): Muster der Wahlregel
+Nach Punkt 78 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/wahl_muster/`).
+- **Exakt:** Ein Takt W_k ändert J um τ_k (w₀ − w_k)/4 (w = Zeilengewicht, Wolfram symbolisch). Die Wahlregel aus H534 ist damit ein Gewichtsvergleich: e₀ in die leichteste obere Sonde oder die schwerste untere nach e₀.
+- **Numerisch:** Ab dem ersten Takt erzeugt schon das reine S-Modell dieselben Muster (96 %). Takt 1 und 2 drehen die untere Start-Sonde B. Das Vorzeichen S[A, B] teilt die Muster in zwei Familien: Bei −1 kehrt die Drehung von B zurück (KKOKOU, KKKOOK), bei +1 nicht (KKU, KKOUO). Innerhalb einer Familie ordnet der Kern-Anteil θ die Muster.
+- Grenzen in θ nicht hergeleitet. Seed-Liste gleich, OP5 offen.
+
 ### Erkundung Punkt 78 (07.12.2026): Warum der Anteil im Kegel nach Takt 6 springt
 Nach Punkt 77 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/takt6_sprung/`).
 - **Echt:** In sechs Saaten (774 Läufe) liegt der Zustand nach Takt 6 in 80 % im Kegel m > 0, nach Takt 3–5 in 21–37 %.
