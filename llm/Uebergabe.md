@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 92 (Lage von t₁ und s) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- Erkundung Punkt 92, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/lage_t1_s/`. Keine H-/k-Nummer.
+- Befund: t₁ = ½ + arccos(−¼) exakt im reinen S-Modell; C verschiebt mit φ (2,24–2,58, numerisch); s folgt aus t₁ und Bahn. Offen: g(t) geschlossen.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern ab H539, k771, Punkt 93 (gegen main prüfen). Nächste Runde v5-r47.
+
 ## 08.12.2026 · Punkt 91 (Übertragung über zwei Takte) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - Erkundung Punkt 91, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/uebertragung/` (k_uebertrag.py, _c.py, _b.wl mit Ausgaben, README). Keine H-/k-Nummer.

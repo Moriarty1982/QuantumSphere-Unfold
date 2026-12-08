@@ -954,3 +954,12 @@ Marc (Karte „Übertragung über 2 Takte herleiten“). Ordner `uebertragung/`.
 - Wolfram-Gegenprobe (NDSolve, 30 Stellen): X_aa = −0,0310888587, κ = 0,1229133 − 0,0781497i, stimmt.
 
 Einordnung: Die Übertragung hat zwei Teile. Die Startauswahl legt φ exakt in den dritten Quadranten; die Trefferzeiten legen die Takt-Strecke numerisch so, dass jeder zulässige Start X₂ < 0 gibt. Offen: warum t₁ und s so fallen. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 92. Lage der Nullstellen t₁ und s (Erkundung, ohne Vorab-Notiz, nach Punkt 91)
+
+Marc (Karte „Lage von t₁ und s herleiten“). Ordner `lage_t1_s/`.
+- **t₁ exakt im reinen S-Modell:** Bei θ → 0 trägt nur der Kreuzterm e_B–e₈; (ACA)[B, 8] = 1/60 für alle unteren B ⇒ f(x) = −sin x(√15 cos x + sin x)/30 ⇒ t₁ = ½ + arccos(−¼) = 2,3235 (Wolfram).
+- **Mit C:** erste Ordnung in θ J ≈ 2 sinθ cosθ Re(e^{iφ} g(t)), g(t) = ⟨U e_B, C U e₈⟩ gleich für alle B; t₁ hängt dadurch von φ ab (2,24 bei 0,92π bis 2,58 bei 1,5π), trifft den vollen Lauf auf 0,009 im Median.
+- **s:** schon das reine S-Modell nach Takt 1 (Punkt 81). Bei θ = 0 im reinen S-Modell vor dem Takt: Bahn S = −1 J ≡ 0, sonst s₀ = 1,318 (exakt). Mit C bis t₁: s₀ hängt nur an t₁ und der Bahn (bei 2,42: 1,67 / 1,59 / 1,49 für S = −1 / CD / S = +1), gegen den Lauf im Median 0,006–0,038.
+
+Einordnung: Startauswahl ⇒ φ ⇒ t₁ ⇒ (mit der Bahn) s. Exakt ist der Kern t₁ = ½ + arccos(−¼); die Verschiebung durch C und der Wert von s sind numerisch, eine geschlossene Form für g(t) fehlt. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
