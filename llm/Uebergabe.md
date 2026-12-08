@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · H538 (Rückwirkung blind) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **H538** (k770, Vorab 93b79e26, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_blind_h538/`, Punkt 90): trägt. Saat 538 (148): J = 0 in 0 Läufen mit c = 1 bis 64, c = ½ und 2 bis 32 (ohne Rückwirkung 148 von 148, Median 2,40). Rechenzeit-Grenze 300 s je Lauf, kein Abbruch.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern H539, k771, Punkt 91 (Frame-Thread informiert). H538/Punkt 90 in keiner Runde (nächste Runde v5-r47).
+
 ## 08.12.2026 · Punkt 92 (Lage von t₁ und s) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
 - Erkundung Punkt 92, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/lage_t1_s/`. Keine H-/k-Nummer.
