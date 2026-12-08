@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 84 (Rückwirkung a³ = J/t) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **Punkt 84** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_a3/`): C/t³ → C t/(λ J), λ = t₀⁴/J(t₀); Saat 536: J erreicht 0 in 0 von 105 Läufen bis t = 32 (ohne Rückwirkung 105 von 105), Wolfram-Treffer bis t = 6 bestätigt. λ = 1 zu steif, offen. Zeno-artige Lesart, nicht bewiesen.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H538, k770). Punkte 81–89 in keiner Runde (nächste Runde v5-r46).
+
 ## 08.12.2026 · Punkt 82 (warum „größtes m“) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **Punkt 82** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/warum_m/`): m = min_t J(t) unter S exakt, R_m′ = Maximin; Wahl nach m deckt sich zu 62 % (erster Takt 82 %) mit „kleinste Amplitude“, die gleich gut hält; „größtes a“ 24 %, „größtes J“ 3,5 %. Kein Prinzip des Laufs wählt m.

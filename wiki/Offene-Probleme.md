@@ -288,6 +288,10 @@ Die Masse koppelt die Chiralitäten mit Amplitude m, der Sprung J_B aber Zustand
 - Dafür braucht es weder eine Taktlänge noch Vorausschau, aber beide Hälften der Sonden.
 - Gesetzt bleibt die Regel. OP5 bleibt offen, J beschränkt.
 
+**Erkundung Punkt 84 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Rückwirkung a³ = J/t (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_a3/`).
+Mit C t/(λ J) statt C/t³ erreicht J in keinem von 105 Läufen bis t = 32 die Null, ganz ohne Takt und Wahlregel.
+Gesetzt bleiben die Rückwirkung selbst und die Normierung λ; kein Wert für Λ, OP5 bleibt offen.
+
 **Erkundung Punkt 82 vom 08.12.2026 (OP5, Seed-Liste unverändert).** Warum „größtes m“ (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/warum_m/`).
 Exakt ist m das Minimum von J unter S; die Regel ist damit Maximin. Numerisch wählt sie meist wie „kleinste Schwingung von J“, die gleich gut hält.
 Kein Prinzip des Laufs selbst legt die Wahl fest; OP5 bleibt offen.
