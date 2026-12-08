@@ -1,0 +1,30 @@
+Umlauf-Vorzeichen h = S[0,A]·S[A,B]·σ, σ = +1 für W_B (e0 → +e_B), −1 für W_B⁻¹.
+  Basis-Vorzeichenwechsel e_A → −e_A: S[0,A], S[A,B] wechseln beide ⇒ h fest; e_B → −e_B: S[A,B] und σ wechseln ⇒ h fest; e0 → −e0: S[0,A] und σ wechseln ⇒ h fest.
+  Index-Basis: S[0,j] = [np.int64(-1)] für alle j ≥ 1 ⇒ h = −S[A,B] (mit W_B).
+
+voll (Regel):
+  S[A,B] = -1 (n = 155): KKOKOU 54, KKKOOK 36, KKKOK 33, KKOKOUOUU 7, KKOK 6, KKOU 6
+  S[A,B] = +1 (n = 222): KKU 88, KKOUO 50, KKUO 45, KKOUOO 15, KKOUOU 7, KKOUOUO 6
+
+Takt 1 als W_B⁻¹:
+  S[A,B] = -1 (n = 155): KKO 154, KUUO 1
+  S[A,B] = +1 (n = 222): KKO 202, KKOO 13, KUUO 2, KK 2, KKOOUOOUO 1, KKOOUOUO 1
+
+Takt 2 als W_B⁻¹:
+  S[A,B] = -1 (n = 155): KK 154, KU 1
+  S[A,B] = +1 (n = 222): KK 171, KKOU 17, KKOO 17, KKOUO 11, KKO 3, KU 2
+
+Takt 1 und 2 als W_B⁻¹:
+  S[A,B] = -1 (n = 155): KKOKO 151, KKOU 3, KUOKO 1
+  S[A,B] = +1 (n = 222): KKOO 127, KKK 37, KKOKOUOU 32, KKOK 9, KK 8, KKOKO 7
+
+ganz ohne C ab t = ½:
+  S[A,B] = -1 (n = 155): KKK 24, K 22, KKOK 15, KKKO 11, KKKOOK 9, KKOKOU 9
+  S[A,B] = +1 (n = 222): K 50, KKUO 29, KKK 25, KKU 24, KUOUO 17, KUU 14
+
+Anteil „K kehrt nach Takt 2 zurück“ je Familie:
+  voll (Regel)            : S[A,B] = -1: 0.93 | S[A,B] = +1: 0.04
+  Takt 1 als W_B⁻¹        : S[A,B] = -1: 0.00 | S[A,B] = +1: 0.00
+  Takt 2 als W_B⁻¹        : S[A,B] = -1: 0.00 | S[A,B] = +1: 0.00
+  Takt 1 und 2 als W_B⁻¹  : S[A,B] = -1: 0.98 | S[A,B] = +1: 0.38
+  ganz ohne C ab t = ½    : S[A,B] = -1: 0.63 | S[A,B] = +1: 0.24
