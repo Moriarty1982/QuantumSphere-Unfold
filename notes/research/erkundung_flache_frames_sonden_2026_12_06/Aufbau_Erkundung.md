@@ -838,3 +838,11 @@ Marc (Karte „Regel R_m′ blind prüfen“ nach H535). Test H536, Ordner `rm_s
 - Zufällige helfende Drehung ebenfalls 100 %, aber Median 4 (höchstens 27); R* aus H534 Median 5. Saat 537: 100 %, Median 1, ein Takt 61 %.
 
 Einordnung: Das Ziel m verkürzt den Weg in den Kegel; dass jede helfende Drehung hält, bleibt (H534). Regel gesetzt, Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 82. Warum „größtes m“: Maximin von J, nahe „kleinste Schwingung“ (Erkundung, ohne Vorab-Notiz, nach Runde v5-r45)
+
+Marc (Karte „Warum m: Regel herleiten“). Ordner `warum_m/`.
+- Exakt: Unter S allein ist m = a − √(b² + c²) = min_t J(t); „größtes m“ ist die Maximin-Regel (das schlechteste künftige J am größten). Umdeutung, keine Herleitung.
+- Numerisch (Saat 536, 199 Takte): Wahl nach m = Wahl nach kleinster Amplitude in 62 % (erster Takt 82 %), nach größtem Zeitmittel a 24 %, nach größtem J 3,5 %. Die Regel „kleinste Amplitude“ hält gleich gut (100 %, Median 2, ein Takt 48,6 %), „größtes a“ hält auch, trifft aber seltener in einem Takt (22,9 %).
+
+Einordnung: Kein Prinzip des Laufs selbst wählt m; zwei gleichwertige Lesarten bleiben gesetzt (Maximin, kleinste Schwingung). Seed-Liste gleich (6/1/8), OP5 offen.

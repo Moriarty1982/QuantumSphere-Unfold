@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 08.12.2026 · Punkt 82 (warum „größtes m“) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
+
+- **Punkt 82** (Erkundung, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/warum_m/`): m = min_t J(t) unter S exakt, R_m′ = Maximin; Wahl nach m deckt sich zu 62 % (erster Takt 82 %) mit „kleinste Amplitude“, die gleich gut hält; „größtes a“ 24 %, „größtes J“ 3,5 %. Kein Prinzip des Laufs wählt m.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Keine H-/k-Nummer vergeben (nächste frei H537, k769). Punkte 81 (Frame-Thread) und 82 in keiner Runde (nächste Runde v5-r46).
+
 ## 07.12.2026 · Runde v5-r45 (Punkte 76–80, H535, H536) · Claude-Thread „Runde v5-r45 einbauen“
 
 - **Runde v5-r45** eingebaut: Schicht `sec:v5-r45-cone-targeted-kick` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r45.1 Punkt 76, v5-r45.2 Punkt 77, v5-r45.3 Punkt 78, v5-r45.4 H535 / Punkt 79, v5-r45.5 H536 / Punkt 80), Ordner `notes/research/v5_r45_kegel_gezielter_takt/`, Eintrag `layer-v5-r45-cone-targeted-kick` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r46), Wiki, Preprint und OOTF.
