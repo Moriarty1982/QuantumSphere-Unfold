@@ -1,0 +1,12 @@
+gt=Log[2]/(Pi Sqrt[3]); gf=1864119526555581/10^15;
+ks=Range[400]; jj=ks/2; a=Sqrt[ks(ks+2)]/2;
+base=N[2 Exp[-2 Pi gt gf a],32];
+alpha=(1-Total[Take[base,9]])/base[[10]];
+hard=Join[Take[base,9],{alpha base[[10]]},ConstantArray[0,390]];
+weights[c_,s_]:=1/(1+Exp[(jj-c)/s]);
+soft[s_]:=Module[{c0,p},c0=c/.FindRoot[Total[base weights[c,s]]==1,{c,5},WorkingPrecision->24];p=base weights[c0,s];{s,c0,Total[jj p],Total[a p],Total[Drop[p,10]],Total[Drop[p,6]]}];
+mom[p_]:=Module[{mn=Total[a p],v},v=Total[(a-mn)^2 p];{mn,v,Sqrt[v]/mn}];
+out=Table[With[{mid=c/.FindRoot[Total[base weights[c,s]]==1,{c,5},WorkingPrecision->24]},mom[base weights[mid,s]]],{s,{1/10,1/4,1/2,1}}];
+Print[N[Prepend[out,mom[hard]],16]];
+Print[N[Table[100 (val/mom[hard]-1),{val,out}],12]];
+Print[FullSimplify[D[Log[Exp[-x a1]+Exp[-x a2]],{x,2}]-((a1^2 Exp[-x a1]+a2^2 Exp[-x a2])/(Exp[-x a1]+Exp[-x a2])-((a1 Exp[-x a1]+a2 Exp[-x a2])/(Exp[-x a1]+Exp[-x a2]))^2)]];

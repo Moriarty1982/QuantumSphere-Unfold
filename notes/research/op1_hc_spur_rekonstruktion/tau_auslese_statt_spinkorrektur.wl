@@ -1,0 +1,13 @@
+me=51099895/10^8; mm=1056583755/10^7;
+th[g_]:=(Pi/4-g Log[2]/(2 Pi Sqrt[3]))/3;
+vals[r_?NumericQ,g_?NumericQ]:=Sort[N[Table[(1+2 Sqrt[r] Cos[th[g]+2 Pi k/3])^2,{k,0,2}],32],Less];
+err[r_?NumericQ,g_?NumericQ]:=With[{v=vals[r,g]},First[v]/v[[2]]-me/mm];
+tau[g_?NumericQ]:=Module[{lo=45/100,hi=55/100,mid,s=Sign[err[45/100,g]],v},Do[mid=(lo+hi)/2;If[Sign[err[mid,g]]==s,lo=mid,hi=mid],92];v=vals[(lo+hi)/2,g];mm Last[v]/v[[2]]];
+om[g_]:=(g-1)/(g+1);
+mz=91188/1000; mw=803625/10000; st=9/100; tauobs=177693/100; gt=Log[2]/(Pi Sqrt[3]);
+greg=18646997646093726/10^16; gfit=1864119526555581/10^15;
+wm[g_]:=mz g/Sqrt[1+g^2]; sw=Sqrt[(77/10000)^2+(2/1000 mw/mz)^2];
+gE=(1+(Log[3]/2)^2)/(1-(Log[3]/2)^2);
+row[gw_,gta_]:=With[{w=wm[gw],m=tau[gta]},N[{w,m,(w-mw)/sw,(m-tauobs)/st,((w-mw)/sw)^2+((m-tauobs)/st)^2},15]];
+Print[InputForm[Map[row@@#&,{{greg,greg},{gfit,gfit},{greg,gE},{greg,(Pi/2-4/3)/gt},{greg,1864158772446206386/10^18}}]]];
+Print[N[gt greg-(Pi/2-4/3),16]];

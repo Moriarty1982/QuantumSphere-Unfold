@@ -1,0 +1,11 @@
+ks=Range[400]; spins={ks,ks[[1;; ;;2]],ks[[2;; ;;2]],{1},{2}}; names={"A","H","I","S1/2","S1"};
+solve[ss_,i_]:=Module[{a=N[Sqrt[ss (ss+2)]/2,30],w=If[i==1,ConstantArray[2,Length[ss]],ss+1]},x/.FindRoot[w.Exp[-2 Pi x a]==1,{x,1/5},WorkingPrecision->24]];
+rules=DeleteDuplicates[Flatten[Table[{names[[j]]<>If[i==1," g2"," g2j+1"],solve[spins[[j]],i]},{j,5},{i,2}],1],Abs[#1[[2]]-#2[[2]]]<10^-12&];
+wm[g_]:=91188/1000 g/Sqrt[1+g^2];
+sw=Sqrt[(77/10000)^2+(2/1000 (803625/10000)/(91188/1000))^2];
+gm0=0.237447755370742792; sm=0.000037564;
+pairs=Flatten[Table[If[m[[2]]>t[[2]],With[{g=m[[2]]/t[[2]], zt=(m[[2]]-gm0)/sm},With[{zw=(wm[g]-803625/10000)/sw},{{m[[1]],t[[1]],g,zw,zt,zw^2+zt^2}}]],{}],{m,rules},{t,rules}],2];
+Print[Length[pairs]];
+Print[InputForm[N[Take[SortBy[pairs,Last],6],10]]];
+Print[Count[pairs,p_/;Abs[p[[4]]]<=2 && Abs[p[[5]]]<=2]];
+Print[Count[pairs,p_/;Abs[p[[4]]]<=3 && Abs[p[[5]]]<=3]];

@@ -1,0 +1,7 @@
+# Tau-Phase aus dem Oktanten und einer flussfreien Kappe
+
+Der vorliegende r14.6-Ansatz verwendet das Generationendreieck als Oktant mit Raumwinkel π/2 und die Kappe mit Raumwinkel Ω im Inneren. Wenn der verdrängte Fluss vollständig außerhalb des Dreiecks landet, ist die Phase Φ=(π/2−Ω)/2. Für gleichmäßige Verteilung über die Kugel außerhalb der Kappe trifft der Anteil f=(π/2−Ω)/(4π−Ω) wieder in das Dreieck. Wird nur der Bruch r des verdrängten Flusses so verteilt und der Rest außerhalb platziert, folgt Φ=(π/2−Ω + r f Ω)/2. Diese Mischung ist eine Probe innerhalb des in der vorhandenen Notiz behandelten Abflussmodells.
+
+Mit Ω=γ_M des unveränderten Registers und dem aus den Leptonmassen rückgerechneten effektiven Defizit Ω_eff=0,23744775537 ergibt sich r=(Ω−Ω_eff)/(Ω f)=0,00331692104 ± 0,00146235947. r bezeichnet den gleichmäßig umverteilten Bruchteil des verdrängten Flusses, nicht den direkt in den Oktanten zurückkehrenden Anteil. Der letztere beträgt r f=0,000358698. Alternativ kann man vollständige Platzierung außerhalb beibehalten und Ω auf Ω_eff reduzieren. Im Hopf-Kappen-Wörterbuch von r14.6(e), Ω=2π(1−cos 2ε), sinkt ε dann von 7,902370976° auf 7,900944512°.
+
+Beide Varianten sind Rückrechnungen aus derselben Tau-Masse. Der Oktant und die Möglichkeit der Umverteilung stehen im Bestand. Die Kappengröße und der genaue Flusstransport sind dadurch nicht unabhängig festgelegt. Wolfram Language liefert Zahlen und lineare Fehlerfortpflanzung aus dem dominierenden Tau-Fehler. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

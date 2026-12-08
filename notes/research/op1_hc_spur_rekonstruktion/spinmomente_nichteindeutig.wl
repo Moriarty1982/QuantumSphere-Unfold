@@ -1,0 +1,18 @@
+gt=Log[2]/(Pi Sqrt[3]); gf=1864119526555581/10^15;
+ks=Range[400]; jj=ks/2; a=Sqrt[ks(ks+2)]/2;
+base=N[2 Exp[-2 Pi gt gf a],32];
+alpha=(1-Total[Take[base,9]])/base[[10]];
+hard=Join[Take[base,9],{alpha base[[10]]},ConstantArray[0,390]];
+weights[c_,s_]:=1/(1+Exp[(jj-c)/s]);
+soft[s_]:=Module[{c0,p},c0=c/.FindRoot[Total[base weights[c,s]]==1,{c,5},WorkingPrecision->24];p=base weights[c0,s];{s,c0,Total[jj p],Total[a p],Total[Drop[p,10]],Total[Drop[p,6]]}];
+mid=c/.FindRoot[Total[base weights[c,1]]==1,{c,8},WorkingPrecision->24];
+w0=weights[mid,1];
+idx={6,8,10,12}; nodes=a[[idx]];
+pdir=Table[1/Product[If[j==i,1,nodes[[i]]-nodes[[j]]],{j,4}],{i,4}];
+Print[FullSimplify[Table[Sum[pdir[[i]] nodes[[i]]^k,{i,4}],{k,0,3}]]];
+dir=ConstantArray[0,Length[ks]];dir[[idx]]=pdir/base[[idx]];
+eps=1/10^6;
+ws={w0+eps dir,w0-eps dir};
+Print[N[dir[[idx]],12]];
+Print[Table[{Min[w],Max[w],Max[Differences[w]],N[Total[Drop[base w,10]],15],N[Total[(base w) a^3],15]},{w,ws}]];
+Print[N[Table[Total[(base (ws[[1]]-ws[[2]])) a^k],{k,0,2}],7]];

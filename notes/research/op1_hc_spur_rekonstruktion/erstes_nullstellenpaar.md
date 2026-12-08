@@ -1,0 +1,9 @@
+# Isolierter Beitrag des ersten Nullstellenpaars
+
+Sei y₁ die erste positive Riemann-Ordinate und F(t) = log |ξ(1/2+it)/ξ(1/2)|. Aus dem Paar ±y₁ wird der explizite Faktor 1−t²/y₁² ausgeklammert. Diese endliche Faktorisierung verlangt keine Annahme über alle übrigen Nullstellen. Nach Abzug seiner quadratischen Ordnung liefert der Faktor g((t/y₁)²) mit g(x) = log(1−x)+x. Bei t = y₁/μ wird daraus log(1−μ⁻²)+μ⁻² = −1/(2μ⁴)−1/(3μ⁶)−….
+
+Am historischen μ ≈ 1,86366225 liefert dieses Paar −0,0515186045510. Der direkt aus ξ berechnete gesamte quadratikbereinigte Rest beträgt −0,0728219007023 und sein Rest nach Abzug des ersten Paars beträgt −0,0213032961513. Der Anteil des ersten Paars am gesamten Rest beträgt rund 70,75 Prozent. Die separat summierten Beiträge der ersten 5, 20 und 50 positiven kritischen Nullstellen nähern sich dem Gesamtwert an. Damit wird weder Vollständigkeit der Summation noch die Riemann-Hypothese vorausgesetzt.
+
+Der Vergleichswert des historischen Exponenten ist −0,0498972499763. Die Näherung mit nur dem ersten Nullstellenpaar liegt damit nahe am historischen Ausdruck. Ihre direkte Gleichsetzung mit log[3(μ−1)/(μ+1)]/2 ergibt nahe dem historischen Wert die numerische Wurzel μ ≈ 1,857905508. Eine Stichprobe zeigt außerdem einen Vorzeichenwechsel zwischen 1,01 und 1,10. Aus der Rechnung wird keine Eindeutigkeit abgeleitet.
+
+Die Näherung übernimmt die Gleichsetzung des logarithmischen Spurrests mit dem Hopf-Exponenten und verwirft alle anderen Nullstellenbeiträge. Sie ist eine nachträgliche strukturelle Vergleichsrechnung, keine Bestätigung der historischen linearen Formel und keine Ableitung einer HC-Auswahl des ersten Paars. Die erste Wolfram-Eingabe lieferte die Werte des ersten Vergleichs, brach danach wegen eines Syntaxfehlers in der Teilsumme ab. Die abgelegte Fassung ist der vollständig neu gerechnete Lauf. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

@@ -1,0 +1,12 @@
+ms={51099895/10^8,1056583755/10^7,177693/100};
+gm[m_List]:=Module[{x,z},x=Sqrt[m[[{3,1,2}]]];x=x/Mean[x];z=Total[Table[(x[[k+1]]-1) Exp[-2 Pi I k/3],{k,0,2}]]/3;Pi/2-6 Arg[z]];
+gl[w_,z_]:=w/Sqrt[z^2-w^2];
+mw=803625/10000; mz=91188/1000; sw=77/10000; sz=2/1000;
+gt=gm[ms]/gl[mw,mz]; ab=Log[2]/(Pi Sqrt[3]);
+dm=(gm[ReplacePart[ms,3->ms[[3]]+1/1000]]-gm[ReplacePart[ms,3->ms[[3]]-1/1000]])/(2/1000);
+dg=dm 9/100;
+dgL=Sqrt[(sw mz^2/(mz^2-mw^2)^(3/2))^2+(sz mw mz/(mz^2-mw^2)^(3/2))^2];
+da=dg/gl[mw,mz]; db=gt dgL/gl[mw,mz]; st=Sqrt[da^2+db^2];
+Print[N[{gm[ms],gl[mw,mz],gt,ab,gt-ab,100(gt/ab-1),st,(gt-ab)/st,da,db},18]];
+Print[N[2 Pi Sqrt[3/4] gt,18]];
+Print[N[2 Pi Sqrt[3/4] st,18]];

@@ -1,0 +1,11 @@
+f[t_] := Log[Abs[(1+4t^2) Gamma[1/4+I t/2] Zeta[1/2+I t]/(Gamma[1/4] Zeta[1/2])]];
+k[t_] := f[t]-4 f[t/2];
+Print[Expand[(a t^2+b t^4)-4(a (t/2)^2+b (t/2)^4)]];
+Print[Table[{n,N[k[10^-n]/10^(-4n),24]},{n,{2,4,6}}]];
+Print[N[Im[ZetaZero[1]]/(4Pi),24]];
+Print[FullSimplify[1-r^2,0<r<1]];
+f[t_] := Log[Abs[(1+4t^2) Gamma[1/4+I t/2] Zeta[1/2+I t]/(Gamma[1/4] Zeta[1/2])]];
+k[t_,r_] := (f[t]-f[r t]/r^2)/(1-r^2);
+y=Im[ZetaZero[1]]; mu=186466224988906129/10^17;
+Print[N[Table[{r,k[y/mu,r]},{r,{1/3,1/2,2/3}}],22]];
+Print[N[-y/(4Pi mu^5),22]];

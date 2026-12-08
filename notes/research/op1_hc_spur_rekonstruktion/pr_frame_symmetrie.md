@@ -1,0 +1,9 @@
+# Frame-Symmetrie und Vorzeichen der P/R-Auslese
+
+Im Registerbild der H297-Konvention liegt die Besetzungsachse bei σ_z, der Frame-Tausch ist durch J_B=σ_x repräsentiert und der kompensierte Port ist C_HC=(I+σ_x)/2. Die P/R-Differenz ist Δρ=σ_z/2 und unter der Konjugation durch J_B ungerade. Für jede unter dem Tausch gerade Auslese Q und jeden damit kommutierenden unitären Fluss U gilt Tr(Δρ U†QU)=0. Beweis: Konjugation des Spurprodukts durch J_B erhält die Spur und wechselt das Vorzeichen von Δρ allein.
+
+Die frühere Versuchsdrehung U_y = exp(−i y t σ_y/2) erfüllt in dieser Registerdarstellung J_B U_y(t) J_B = U_y(−t). Sie hat eine Kovarianz mit gleichzeitiger Zeitumkehr, aber keine Kommutation bei allgemeinem festem t. Sie kann daher nicht gleichzeitig als vertauschungserhaltende Entwicklung mit unveränderter Zeit und gerader HC-Auslese interpretiert werden.
+
+Ein vertauschungserhaltender Fluss U_x=exp(−i y t σ_x/2) ist möglich. Für die drei Auslesen Q=σ_x,σ_y,σ_z liefert er nach Wolfram Language die Differenz {0,−sin(yt),cos(yt)}. Die zuvor geprüfte Sinusgewichtung lässt sich bis zu einem gemeinsamen Vorzeichen hier also mit vertauschungserhaltender Dynamik erzeugen, wenn die Auslese ungerade ist. Das gemeinsame Vorzeichen kürzt sich beim Normieren auf das erste Paar. Damit bleibt der bereits berechnete Fixpunkt der Sinusauslese unverändert; eine neue Kalibrierung entsteht nicht.
+
+Die Symmetrieprüfung betrifft die lineare 2×2-Registerrepräsentation in der H297-Konvention. Sie identifiziert diese nicht mit dem historischen antiunitären Feldoperator oder seinem Lift auf die Nullstellenleiter. Ein natives ungerades Observable auf dieser Leiter oder eine eigenständige Begründung der zeitumkehrgekoppelten Auslese bleibt offen. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

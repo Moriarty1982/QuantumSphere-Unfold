@@ -1,0 +1,18 @@
+me=51099895/10^8; mm=1056583755/10^7;
+th[g_]:=(Pi/4-g Log[2]/(2 Pi Sqrt[3]))/3;
+vals[r_?NumericQ,g_?NumericQ]:=Sort[N[Table[(1+2 Sqrt[r] Cos[th[g]+2 Pi k/3])^2,{k,0,2}],32],Less];
+err[r_?NumericQ,g_?NumericQ]:=With[{v=vals[r,g]},First[v]/v[[2]]-me/mm];
+tau[g_?NumericQ]:=Module[{lo=45/100,hi=55/100,mid,s=Sign[err[45/100,g]],v},Do[mid=(lo+hi)/2;If[Sign[err[mid,g]]==s,lo=mid,hi=mid],92];v=vals[(lo+hi)/2,g];mm Last[v]/v[[2]]];
+om[g_]:=(g-1)/(g+1);
+mz=91188/1000; mw=803625/10000; sw=Sqrt[(77/10000)^2+(2/1000 mw/mz)^2]; gt=Log[2]/(Pi Sqrt[3]);
+area[k_]:=Sqrt[k(k+2)]/2;
+cut[jj_]:=Module[{n=Floor[2 jj],a,z},a=area[Range[n]];z=2 jj-n;x/.FindRoot[Total[2 Exp[-2 Pi x a]]+2 z Exp[-2 Pi x area[n+1]]==1,{x,237/1000},WorkingPrecision->24]];
+wm[g_]:=mz g/Sqrt[1+g^2];
+row[jj_]:=Module[{g=cut[jj]/gt,zw,zt},zw=(wm[g]-mw)/sw;zt=(tau[g]-177693/100)/(9/100);N[{jj,g,zw,zt,zw^2+zt^2},12]];
+Print[InputForm[Table[row[jj],{jj,46/10,54/10,1/10}]]];
+gfit=1864119526555581/10^15; xfit=gfit gt;
+alpha=(1-Total[2 Exp[-2 Pi xfit area[Range[9]]]])/(2 Exp[-2 Pi xfit area[10]]);
+Print[N[{alpha,(9+alpha)/2,wm[gfit],tau[gfit]},18]];
+gt=Log[2]/(Pi Sqrt[3]); area[k_]:=Sqrt[k(k+2)]/2;
+j[g_,n_]:=(n+(1-Total[2 Exp[-2 Pi g gt area[Range[n]]]])/(2 Exp[-2 Pi g gt area[n+1]]))/2;
+Print[N[{j[1863984859738491497/10^18,9],j[1864325778024707232/10^18,10]},16]];
