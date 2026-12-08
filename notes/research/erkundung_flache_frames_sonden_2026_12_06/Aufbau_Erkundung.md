@@ -982,3 +982,12 @@ Marc (Karte „λ aus dem Lauf bestimmen“). Ordner `lambda_aus_lauf/`, keine H
 
 Einordnung: Der Lauf legt λ nicht fest; L1 ist nur der stetige Anschluss der Kopplung und liegt zwei Zehnerpotenzen unter der oberen Schwelle. Die Schwelle hängt an c, daher muss λ mit 1/J(t₀) gehen. Rückwirkung und c gesetzt, kein Wert für Λ. Seed-Liste gleich (6/1/8), OP5 offen.
 
+## 94. g(t) in erster Ordnung in C (Erkundung, ohne Vorab-Notiz, nach Punkt 92)
+
+Marc (Karte „g(t) in erster Ordnung in C“). Ordner `g_erste_ordnung/`.
+- Wechselwirkungsbild: u = R(x)w, w′ = −i m(x)w/t³, m = C̄ + D cos2x + ½E sin2x; Dyson w ≈ 1 − iF − G₂, F = C̄I₀ + DI_c + ½EI_s.
+- **Exakt (Wolfram):** g₁ = m_B8 + i[F, m]_B8; Re g₁ = (cos(2t−1) − 1 − √15 sin(2t−1))/120 (reines S), Im g₁ aus drei Kommutator-Einträgen (−1/480, −1/(480√15), 1/(30√15), für alle unteren B gleich) mal I₀, I_c, I_s mit Ci/Si. t₁(φ) aus tan φ = Re g/Im g.
+- **Güte:** erste Ordnung t₁ auf 0,015 (Median), bei φ = π nur reines S (2,3235 statt 2,280); mit zweiter Ordnung im Re-Teil 0,0035. t₁ von 2,236 (0,92π) bis 2,583 (1,5π).
+- **s:** Die Reihe trägt im Median (zweite Ordnung 0,004–0,048), in den Ausläufern nicht (90 % bis 0,27). In der Bahn S = −1 kommt s ganz aus der zweiten Ordnung.
+
+Einordnung: g ist in erster Ordnung eine geschlossene Formel; φ wirkt nur über Im g. Genau wird t₁ erst mit der zweiten Ordnung (numerisch). Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.

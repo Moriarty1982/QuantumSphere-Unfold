@@ -6,6 +6,12 @@
 - Exakt: H, w frei von λ; L1 = stetige Kopplung bei t₀; H-Anschluss nur Datenbedingung (2 %). Numerisch: hält für c = ¼–64, obere Schwelle c* Median 129 (99–196), unabhängig von J(½); unter ¼ zu steif. H538-81 % = Rechenzeit + zwei Starts an der Schwelle.
 - Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste frei H539, k771, Punkt 95 (94 = Frame-Thread, PR #893). H538 und Punkte 90–94 in keiner Runde (nächste v5-r47).
 
+## 08.12.2026 · Punkt 94 (g(t) in erster Ordnung in C) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+
+- Erkundung Punkt 94, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/g_erste_ordnung/`. Keine H-/k-Nummer.
+- Befund: g₁ geschlossen (Ci/Si, Wolfram), Re g = reines S, φ wirkt nur über Im g; t₁ auf 0,015 (erste) bzw. 0,0035 (zweite Ordnung); s nur im Median.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern ab H539, k771, Punkt 95 (H538/Punkt 90 und Punkt 93 Tunnel-Thread; gegen main prüfen). Nächste Runde v5-r47.
+
 ## 08.12.2026 · H538 (Rückwirkung blind) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 
 - **H538** (k770, Vorab 93b79e26, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rueckwirkung_blind_h538/`, Punkt 90): trägt. Saat 538 (148): J = 0 in 0 Läufen mit c = 1 bis 64, c = ½ und 2 bis 32 (ohne Rückwirkung 148 von 148, Median 2,40). Rechenzeit-Grenze 300 s je Lauf, kein Abbruch.
