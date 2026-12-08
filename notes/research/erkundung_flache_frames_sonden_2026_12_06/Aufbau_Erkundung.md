@@ -973,7 +973,7 @@ Marc (Karte „Lage von t₁ und s herleiten“). Ordner `lage_t1_s/`.
 
 Einordnung: Startauswahl ⇒ φ ⇒ t₁ ⇒ (mit der Bahn) s. Exakt ist der Kern t₁ = ½ + arccos(−¼); die Verschiebung durch C und der Wert von s sind numerisch, eine geschlossene Form für g(t) fehlt. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen.
 
-## 93. g(t) in erster Ordnung in C (Erkundung, ohne Vorab-Notiz, nach Punkt 92)
+## 94. g(t) in erster Ordnung in C (Erkundung, ohne Vorab-Notiz, nach Punkt 92)
 
 Marc (Karte „g(t) in erster Ordnung in C“). Ordner `g_erste_ordnung/`.
 - Wechselwirkungsbild: u = R(x)w, w′ = −i m(x)w/t³, m = C̄ + D cos2x + ½E sin2x; Dyson w ≈ 1 − iF − G₂, F = C̄I₀ + DI_c + ½EI_s.

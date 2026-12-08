@@ -1,4 +1,4 @@
-# Erkundung Punkt 93: g(t) = ⟨U e_B, C U e₈⟩ in erster Ordnung in C (Wechselwirkungsbild).
+# Erkundung Punkt 94: g(t) = ⟨U e_B, C U e₈⟩ in erster Ordnung in C (Wechselwirkungsbild).
 # u = R(x) w, x = t − ½, R(x) = cos x + sin x·A;  w′ = −i m(x) w / t³,  m(x) = R(−x) C R(x) = C̄ + D cos2x + ½E sin2x.
 # Dyson: w ≈ 1 − iF − G₂,  F(t) = ∫ m/t′³ dt′ = C̄ I₀ + D I_c + ½E I_s,  G₂(t) = ∫ m(t′)F(t′)/t′³ dt′.
 # g = [ (1+iF)ᵀ m(x) (1−iF) ]_{B8} ⇒ erste Ordnung: g₁ = m_B8(x) + i[F, m(x)]_B8  (F, m reell).

@@ -1,10 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 08.12.2026 · Punkt 93 (g(t) in erster Ordnung in C) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
+## 08.12.2026 · Punkt 94 (g(t) in erster Ordnung in C) · Claude-Thread „Erkundung: Frames im flachen Vier-Sektoren-Bild“
 
-- Erkundung Punkt 93, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/g_erste_ordnung/`. Keine H-/k-Nummer.
+- Erkundung Punkt 94, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/g_erste_ordnung/`. Keine H-/k-Nummer.
 - Befund: g₁ geschlossen (Ci/Si, Wolfram), Re g = reines S, φ wirkt nur über Im g; t₁ auf 0,015 (erste) bzw. 0,0035 (zweite Ordnung); s nur im Median.
-- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern ab H539, k771, Punkt 94 (H538/Punkt 90 Tunnel-Thread PR #892; gegen main prüfen). Nächste Runde v5-r47.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste freie Nummern ab H539, k771, Punkt 95 (H538/Punkt 90 und Punkt 93 Tunnel-Thread; gegen main prüfen). Nächste Runde v5-r47.
 
 ## 08.12.2026 · H538 (Rückwirkung blind) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 

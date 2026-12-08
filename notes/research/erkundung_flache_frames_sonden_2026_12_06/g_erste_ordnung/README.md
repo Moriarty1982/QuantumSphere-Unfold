@@ -1,6 +1,6 @@
-# Punkt 93: g(t) in erster Ordnung in C (Erkundung, ohne Vorab-Notiz)
+# Punkt 94: g(t) in erster Ordnung in C (Erkundung, ohne Vorab-Notiz)
 
-Marc, Karte „g(t) in erster Ordnung in C“ (nach Punkt 92). Ziel: die Kurve g(t) = ⟨U(t)e_B, C U(t)e₈⟩ aus Punkt 92 als Formel, daraus t₁(φ), und prüfen, wie weit die Reihe s trägt.
+Marc, Karte „g(t) in erster Ordnung in C“ (nach Punkt 92; Punkt 93 = Tunnel-Thread). Ziel: die Kurve g(t) = ⟨U(t)e_B, C U(t)e₈⟩ aus Punkt 92 als Formel, daraus t₁(φ), und prüfen, wie weit die Reihe s trägt.
 
 ## Ansatz (Wechselwirkungsbild)
 u = R(x) w mit x = t − ½ und R(x) = cos x + sin x·A. Daraus w′ = −i m(x) w / t³ mit m(x) = R(−x) C R(x) = C̄ + D cos 2x + ½E sin 2x. C̄, D und E = CA − AC sind reell und symmetrisch.
