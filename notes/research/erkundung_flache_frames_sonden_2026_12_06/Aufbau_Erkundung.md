@@ -838,3 +838,18 @@ Marc (Karte „Regel R_m′ blind prüfen“ nach H535). Test H536, Ordner `rm_s
 - Zufällige helfende Drehung ebenfalls 100 %, aber Median 4 (höchstens 27); R* aus H534 Median 5. Saat 537: 100 %, Median 1, ein Takt 61 %.
 
 Einordnung: Das Ziel m verkürzt den Weg in den Kegel; dass jede helfende Drehung hält, bleibt (H534). Regel gesetzt, Seed-Liste gleich (6/1/8), OP5 offen.
+
+## 81. Muster der Wahlregel: Gewichtsvergleich, Start-Sonde B und Vorzeichen S[A, B] (Erkundung, ohne Vorab-Notiz, nach Punkt 78)
+
+Marc (Karte „Muster der Wahlregel herleiten“). Ordner `wahl_muster/`.
+- **Exakt (Wolfram symbolisch):** Am Takt W_k gilt ΔJ = τ_k (w₀ − w_k)/4, w_i = Zeilengewicht.
+  - Die Regel aus H534 ist ein Gewichtsvergleich. Ist w₀ > (min w_oben + max w_unten)/2, dreht sie e₀ in die leichteste obere Sonde, sonst holt sie die schwerste untere nach e₀.
+  - Das trifft 1839 von 1845 Takten; der Rest sind Gleichstände.
+- **Reines S-Modell genügt:** Ab Takt 1 genügen die Drehung exp(A s) und die Gewichtsregel. Sie geben dasselbe Muster in 362 von 377 Läufen (96 %).
+- **Takt 1 und 2 = W_B:** Gedreht wird die untere Start-Sonde B (125 von 126). Zweimal W_B ist der Umlauf H_S (−1 auf (e₀, e_B)).
+- **Zwei Familien:**
+  - S[A, B] = −1: KKOKOU, KKKOOK, KKKOK; K kehrt zurück.
+  - S[A, B] = +1: KKU, KKOUO, KKUO; kein K mehr.
+- **Kern-Anteil θ:** Innerhalb einer Familie ordnet θ die Muster, z. B. KKU → KKUO → KKOUO bei steigendem θ. Die Läufe bis Takt 6 (Punkt 78) sind vor allem S[A, B] = −1 bei mittlerem θ.
+
+Einordnung: Exakt ist die Wahl als Gewichtsvergleich. Familien und θ-Ordnung sind numerisch gezeigt (774 Läufe, sechs Saaten), ihre Grenzen nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
