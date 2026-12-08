@@ -1,0 +1,7 @@
+# Alle drei geladenen Leptonengenerationen
+
+Die drei gemessenen Massen werden in derselben Brannen-Parametrisierung wie H102/k525 auf dem positiven Wurzelzweig ausgewertet. Für die Ordnung τ,e,μ sind die normierten Wurzeln x_k=√m_k/mean(√m), und z=(1/3) Σ_k (x_k−1) exp(−2πik/3). Es folgen r²=|z|², θ=arg z und K=(1+2r²)/3. Anders als in der vorherigen Koide-Gleichsetzung ist K hier kein Eingabewert.
+
+Mit 0,51099895, 105,6583755 und 1776,93 MeV ergeben sich K=0,666664463414500, θ=0,222224761904026, γ_M=π/2−6θ=0,237447755370743 und γ_L=1,864030900547169 mit der bestehenden Norm γ_T=ln 2/(π√3). H15 liefert unter unverändertem m_Z-Eingang m_W=80,3550444133 GeV, also −7,45559 MeV beziehungsweise −0,944 Standardabweichungen gegen den PDG-W-Wert in der bisherigen Fehlerkonvention. Die W-Masse geht in keine Anpassung ein. Die Tau-Masse ist dagegen jetzt Eingang.
+
+Eine Variation der Tau-Masse um ±0,09 MeV ergibt γ_L zwischen 1,863735999260 und 1,864325778025 und W-Massen zwischen 80,352202823 und 80,357884727 GeV. Die Negativwurzel des Elektrons wurde als abweichender Zweig ausgegeben. Sie liegt außerhalb des H102-Vergleichsastes und liefert γ_L<1, also keinen reellen symmetrischen Versatz in dieser Lesart. Die Bestimmung von γ_M aus der Tau-Masse bei fixierten Elektron- und Myonmassen ist bereits in H494 dokumentiert. Hier wird sie über alle drei Wurzeln explizit invertiert, K zugleich ausgegeben und auf die W-Masse übertragen. Wolfram Language liefert die Werte; Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

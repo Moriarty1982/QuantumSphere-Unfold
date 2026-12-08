@@ -1,0 +1,12 @@
+y=Im[ZetaZero[1]]; u=186466224988906129/10^17;
+a=4-PolyGamma[1,1/4]/8-(Zeta''[1/2]/Zeta[1/2]-(Zeta'[1/2]/Zeta[1/2])^2)/2;
+t=y/u;
+f[x_]:=Log[Abs[(1+4x^2) Gamma[1/4+I x/2] Zeta[1/2+I x]/(Gamma[1/4] Zeta[1/2])]];
+g[x_]:=Log[1-x]+x;
+first=g[1/u^2]; full=f[t]-a t^2;
+Print[N[{first,full,first/full,full-first,-y/(4Pi u^5)},24]];
+Print[N[Table[Total[Table[g[(t/Im[ZetaZero[n]])^2],{n,1,m}]],{m,{1,5,20,50}}],19]];
+Print[Series[g[x],{x,0,3}]];
+res[v_]:=g[1/v^2]-Log[3(v-1)/(v+1)]/2;
+Print[v/.FindRoot[res[v]==0,{v,19/10},WorkingPrecision->35]];
+Print[N[Table[res[v],{v,{101/100,11/10,6/5,3/2,19/10,2}}],12]];

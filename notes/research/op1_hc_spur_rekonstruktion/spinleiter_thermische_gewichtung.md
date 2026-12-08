@@ -1,0 +1,7 @@
+# Thermische Gewichtung aus H528 im W–Tau-Vergleich
+
+H528 D3 schlägt w_j=exp[−b(a_j−a_½)] mit b=1/τ vor. Für die Zählsumme ergibt sich exakt Z_b(x)=exp(b a_½) Z_0(x+b). Im normierten Flächenspektrum ist der Faktor exp(b a_½) vollständig wegkürzbar. Es bleibt dieselbe Gibbs-Verteilung wie auf der unbegrenzten Leiter bei x+b. Die Zusatzgewichtung erzeugt daher keine eigenständige Form der Unterdrückung, sobald der Gibbs-Parameter frei ist. Für das Zählkriterium Z_b(x)=1 ist die Grundstufennormierung hingegen relevant.
+
+Mit x=2πγ_T γ_L am gemeinsamen W–Tau-Fit und γ_T=ln 2/(π√3) wird b=0,00135891192328 benötigt. Das entspricht τ=735,882865454 in den dimensionslosen Flächeneinheiten von H528, keiner Temperatur in Kelvin. Der glatte Boltzmannfaktor ist damit eine schwache Verschiebung des Exponenten um 0,09108 Prozent. Die Verteilung hat mittlere Fläche 1,31545236, Varianz 0,44185000 und Wahrscheinlichkeit 0,0005033385 oberhalb von Spin 5. Alle diese Werte sind Modellgrößen bei kalibriertem b.
+
+Die Form des Faktors kommt aus H528, der Wert der Temperatur wurde an den gemeinsamen Massenfit angepasst. Eine unabhängige Bestimmung dieser Temperatur oder ein Nachweis, dass sie zur heutigen Auslese gehört, fehlt. Die erste Wolfram-Ausgabe des symbolischen Faktors benutzte versehentlich das bereits numerisch belegte Symbol b. Die Kontrollrechnung mit freiem Symbol bb ergab den angegebenen exakten Faktor. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

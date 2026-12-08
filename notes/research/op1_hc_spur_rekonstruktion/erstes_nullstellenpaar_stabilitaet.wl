@@ -1,0 +1,13 @@
+g[u_]:=Log[1-1/u^2]+1/u^2;
+h[u_]:=Log[3(u-1)/(u+1)]/2;
+b[u_]:=Exp[2 g[u]]/3;
+map[u_]:=(1+b[u])/(1-b[u]);
+Print[FullSimplify[D[g[u]-h[u],u]-(2/u^3-1)/(u^2-1),u>1]];
+Print[FullSimplify[(4 b (2/(u^3 (u^2-1)))/(1-b)^2/.b->(u-1)/(u+1))-2/u^3,u>1]];
+Print[N[(g[u]-h[u])/.u->2^(1/3),25]];
+roots=Table[u/.FindRoot[g[u]==h[u],{u,pair[[1]],pair[[2]]},WorkingPrecision->30],{pair,{{102/100,11/10},{18/10,19/10}}}];
+Print[N[roots,23]];
+Print[N[2/roots^3,23]];
+Print[Table[Last[NestList[map,x,60]],{x,{1.01,1.1,1.5,2.,4.}}]];
+dmap[d_]:=Module[{x=d(d+2)/(1+d)^2,b},b=x^2 Exp[2/(1+d)^2]/3;2b/(1-b)];
+Print[Table[ScientificForm[Nest[dmap,N[x,55],12],5],{x,{1/100,1/10,1/2,1,3}}]];

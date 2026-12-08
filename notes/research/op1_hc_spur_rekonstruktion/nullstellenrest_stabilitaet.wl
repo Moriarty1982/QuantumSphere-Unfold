@@ -1,0 +1,13 @@
+y=Im[ZetaZero[1]];
+a=4-PolyGamma[1,1/4]/8-(Zeta''[1/2]/Zeta[1/2]-(Zeta'[1/2]/Zeta[1/2])^2)/2;
+f[t_]:=Log[Abs[(1+4t^2) Gamma[1/4+I t/2] Zeta[1/2+I t]/(Gamma[1/4] Zeta[1/2])]];
+fd[t_]:=8t/(1+4t^2)+Re[I PolyGamma[0,1/4+I t/2]/2+I Zeta'[1/2+I t]/Zeta[1/2+I t]];
+first[u_]:=Log[1-1/u^2]+1/u^2;
+all[u_]:=f[y/u]-a (y/u)^2;
+mix[u_,w_]:=(1-w) first[u]+w all[u];
+der[u_,w_]:=(1-w) 2/(u^3(u^2-1))-w y/u^2 (fd[y/u]-2 a y/u);
+h[u_]:=Log[3(u-1)/(u+1)]/2;
+res[u_?NumericQ,w_]:=mix[u,w]-h[u];
+Print[Table[With[{v=u/.FindRoot[res[u,w]==0,{u,17/10,19/10},WorkingPrecision->25]},N[{w,v,(v^2-1) der[v,w]},15]],{w,{0,1/4,1/2,3/4,1}}]];
+u0=186466224988906129/10^17;
+Print[N[(h[u0]-first[u0])/(all[u0]-first[u0]),20]];

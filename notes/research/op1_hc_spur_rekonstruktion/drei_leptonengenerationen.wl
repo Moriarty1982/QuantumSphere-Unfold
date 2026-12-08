@@ -1,0 +1,10 @@
+ms={51099895/10^8,1056583755/10^7,177693/100};
+calc[m_List,sgn_]:=Module[{roots,norm,z,r2,th,gm,gl,mw,k},roots={Sqrt[m[[3]]],sgn Sqrt[m[[1]]],Sqrt[m[[2]]]};
+norm=roots/Mean[roots]; z=Total[Table[(norm[[k+1]]-1) Exp[-2 Pi I k/3],{k,0,2}]]/3;
+r2=Abs[z]^2; th=Arg[z]; gm=Pi/2-6 th; gl=gm/(Log[2]/(Pi Sqrt[3])); mw=91188/1000 gl/Sqrt[1+gl^2]; k=(1+2r2)/3;
+{k,th,gm,gl,mw,r2}];
+Print[N[calc[ms,1],22]];
+Print[N[calc[ms,-1],22]];
+c=calc[ms,1]; Print[N[{1000 (c[[5]]-803625/10000),(c[[5]]-803625/10000)/Sqrt[(77/10000)^2+(2/1000 c[[4]]/Sqrt[1+c[[4]]^2])^2]},15]];
+Print[N[Table[calc[ReplacePart[ms,3->ms[[3]]+d],1][[{4,5}]],{d,{-9/100,9/100}}],16]];
+Print[N[Total[ms]/Total[Sqrt[ms]]^2,22]];

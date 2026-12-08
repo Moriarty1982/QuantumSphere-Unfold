@@ -1,0 +1,7 @@
+# Tau-Phase und Frame-Transport
+
+Ein gemeinsamer positiver Faktor der drei geladenen Leptonmassen kürzt sich aus den normierten Wurzeln x_i=√m_i/mean(√m) exakt heraus. Daher bleibt auch ihre diskrete Fourierphase θ_e gleich. Eine universelle Reskalierung der Masseneinheit liefert keine Verschiebung der H102-Phase. Ein gewöhnlicher Lorentzwechsel erhält die Polmassen selbst.
+
+Die Erkundung op3_flux_two_thirds_2026_11_13.md nennt als separates Modell eine Spin-½-Holonomie der γ_M-gewichteten Verbindung, mit Phasenbetrag ΔΦ=γ_M κ/2. κ ist die integrierte, dimensionslos normierte Krümmung der vorgeschlagenen Schleife. H102 setzt damit κ=1 voraus. Bei unveränderter DL-Zählung ergibt der gemessene Leptonenwinkel rückwärts κ=0,999641302007488 ± 0,000158142265064. Es wird hier nur die dominierende experimentelle Tau-Unsicherheit propagiert. Der Abstand zu eins entspricht der bekannten H102-Tau-Spannung; die Rückrechnung liefert keine unabhängige Evidenz.
+
+Weder die Register-Rapidität η=0,617529584913 noch die doppelte Rapidität 2η=1,235059169826 reproduziert dieses κ bei direkter Gleichsetzung. Die integrierte Krümmung einer Schleife kann ohnehin nicht ohne eine explizite Verbindung mit der Rapidität eines Framewechsels identifiziert werden. Die Gegenprobe betrifft diese einfachen Identifikationen und schließt keinen nichttrivialen Holonomietransport aus. Wolfram Language liefert die Werte. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

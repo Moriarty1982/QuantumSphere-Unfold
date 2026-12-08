@@ -1,0 +1,7 @@
+# Frequenzproportionale Registerdrehung
+
+Auf der n-ten Spektralstufe wird als bedingtes Modell H_n = y_n σ_y/2 gewählt. Die dokumentierte Registerdifferenz ist Δρ = σ_z/2, die Kreuzauslese σ_x. Die Heisenberg-Auswertung liefert Tr[Δρ exp(i t H_n) σ_x exp(−i t H_n)] = sin(t y_n). Die erste positive Null des zweiten Paars legt t = π/y₂ fest. Nach Division durch die Antwort des ersten Paars ergeben sich die Gewichte sin(π y_n/y₂)/sin(π y₁/y₂). Es geht kein Lorentzwert in die Wahl dieser Zeit ein.
+
+Mit 15, 25, 40, 60 und 100 berücksichtigten Paaren ergeben sich jeweils obere Fixpunkte von 1,8803452405; 1,8813304819; 1,8812109131; 1,8811614074 und 1,8811329441. Das Residuum am historischen Wert 1,86366225 beträgt mit 100 Paaren +0,00480603549. Die Auslese verschiebt den Fixpunkt damit um etwa 0,94 Prozent nach oben. Der Vergleich der Abschneidestufen ist numerisch und keine rigorose Restabschätzung.
+
+Die Kopplung H_n ist eine explizite Realisierung der in der vorigen Notiz fehlenden Abhängigkeit von der Spektralstufe. Aus T6 allein folgt H_n nicht: Dort wirkt der Generator der Spektralphase, aber kein mit ihm tensorierter σ_y-Registerwechsel. Die Rechnung prüft daher eine natürliche einfache Ergänzung, ohne sie als historischen oder nativen HC-Schritt zu identifizieren. Wolfram Language bestätigt die exakte Sinusauslese und berechnet die Fixpunkte. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

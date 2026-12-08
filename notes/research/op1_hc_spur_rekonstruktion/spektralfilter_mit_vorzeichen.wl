@@ -1,0 +1,13 @@
+ys=N[Im[ZetaZero[#]]& /@ Range[25],35];
+rr=ys/First[ys]; d=rr[[2]]-1;
+g[x_]:=Log[1-x]+x;
+w[x_,q_]:=(Exp[-q x]-Exp[q-2q x])/(1-Exp[q]);
+ex[u_?NumericQ,q_]:=Total[Map[w[(#-1)/d,q] g[1/(u #)^2]&,rr]];
+h[u_]:=Log[3(u-1)/(u+1)]/2;
+Print[FullSimplify[{w[0,q],w[1,q]},q>0]];
+Print[Table[With[{v=u/.FindRoot[ex[u,q]==h[u],{u,18/10,19/10},WorkingPrecision->24]},N[{q,v,ex[v,q]-g[1/v^2]},15]],{q,{1/2,1,2}}]];
+u0=186466224988906129/10^17;
+Print[N[Table[ex[u0,q]-h[u0],{q,{1/2,1,2}}],16]];
+Print[Table[N[w[(rr[[n]]-1)/d,1],14],{n,1,6}]];
+Print[q/.FindRoot[ex[u0,q]==h[u0],{q,1/2,1},WorkingPrecision->24]];
+Print[N[Table[Total[Map[w[(#-1)/d,1/2] g[1/(u0 #)^2]&,Take[rr,n]]]-h[u0],{n,{5,10,20,25}}],15]];

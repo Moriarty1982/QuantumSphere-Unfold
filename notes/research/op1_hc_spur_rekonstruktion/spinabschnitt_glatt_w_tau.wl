@@ -1,0 +1,10 @@
+gt=Log[2]/(Pi Sqrt[3]); gf=1864119526555581/10^15;
+ks=Range[400]; jj=ks/2; a=Sqrt[ks(ks+2)]/2;
+base=N[2 Exp[-2 Pi gt gf a],32];
+alpha=(1-Total[Take[base,9]])/base[[10]];
+hard=Join[Take[base,9],{alpha base[[10]]},ConstantArray[0,390]];
+weights[c_,s_]:=1/(1+Exp[(jj-c)/s]);
+soft[s_]:=Module[{c0,p},c0=c/.FindRoot[Total[base weights[c,s]]==1,{c,5},WorkingPrecision->24];p=base weights[c0,s];{s,c0,Total[jj p],Total[a p],Total[Drop[p,10]],Total[Drop[p,6]]}];
+Print[N[{alpha,Total[jj hard],Total[a hard],Total[Drop[hard,10]],Total[Drop[hard,6]]},14]];
+Print[InputForm[N[Table[soft[s],{s,{1/10,1/4,1/2,1}}],14]]];
+Print[N[Total[base]-1,15]];

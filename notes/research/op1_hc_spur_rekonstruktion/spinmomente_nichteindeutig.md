@@ -1,0 +1,7 @@
+# Gleiche Flächenvarianz bei verschiedenen Spingewichten
+
+Am gemeinsamen W–Tau-Zählpunkt sei p_j=2 w_j exp(−x a_j). Die Normierung, der Flächenmittelwert und die Varianz sind durch die drei Summen Σ p_j a_j^k für k=0,1,2 festgelegt. Für vier verschiedene Flächen a_i setze d_i=1/Π_{l≠i}(a_i−a_l). Die Lagrange-Interpolation ergibt Σ d_i a_i^k=0 für k=0,1,2 und 1 für k=3. Addiert oder subtrahiert man ε d_i in den vier Wahrscheinlichkeiten, ändern sich daher die ersten drei Summen überhaupt nicht. Das dritte rohe Flächenmoment ändert sich um ±ε.
+
+Mit der bereits kalibrierten breiten Logistikregel und den Spins 3, 4, 5 und 6 wurde ε=10⁻⁶ gewählt. Die umgerechneten Gewichte beider Varianten bleiben laut Prüfung positiv, kleiner als eins und monoton fallend. Oberhalb der vier geänderten Stufen gilt dieselbe fallende Logistikregel. Die Wahrscheinlichkeiten für j>5 sind 0,000470385329 und 0,000470056411. Die dritten rohen Flächenmomente lauten 4,62534369656 und 4,62534169656 in den entsprechenden Casimir-Einheiten. Die Normierung und die ersten beiden Flächenmomente stimmen exakt durch die algebraische Konstruktion überein. Die Wolfram-Nachrechnung ergibt dafür numerische Nullreste.
+
+Damit würden selbst exakte Messungen des Mittelwerts und der Varianz die Form der Unterdrückung im betrachteten Raum monotoner Gewichte nicht festlegen. Das Beispiel ist eine gezielte Konstruktion und beansprucht keine physikalische Herkunft der Gewichtsstörung. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.
