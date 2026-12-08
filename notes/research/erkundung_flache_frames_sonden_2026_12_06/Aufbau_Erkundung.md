@@ -916,3 +916,13 @@ Marc (Karte „Warum der Rest X negativ hält“). Ordner `rest_x/`.
 - **Exakt (Wolfram):** Über gleichverteilte Drehwinkel gemittelt: −227/13500 (S = −1), −193/13500 (CD, S = +1).
 
 Einordnung: X hat zwei Quellen, die Startphase in Spalte 2 und Bahn plus Takt-Zeiten in Spalte 1 (im Mittel leicht negativ). Das negative Vorzeichen bei gespiegelter Phase ist numerisch an die Zeiten gebunden, nicht hergeleitet. Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.
+
+## 89. H537: Richtung des zweiten Takts aus Startphase und Bahn (trägt teilweise)
+
+Marc (Karte „Kegel-Regel mit beiden Quellen“). Ordner `kegel_richtung_h537/`, k769, Vorab ba25c93, blind auf Saat 541.
+- **Regel R_dir (gesetzt):** Regel aus H534, nur am zweiten Takt W_k⁻¹ statt W_k, wenn der Start Re(u_B* u₈) < 0 hat, kein CD-Paar ist und k gleich bleibt.
+- **Urteil trägt teilweise (2 von 3):** K1 knapp verfehlt (74,2 % im Kegel nach Takt 2, Schwelle 75 %), K2 erfüllt (J hält immer bis 32), K3 erfüllt (Richtung bei Treffern S = ±1 105/105, bei gespiegelter Phase 77 %).
+- Treffer S = ±1: 96–100 % nach Takt 2 im Kegel (H534-Regel 0 %); CD-Treffer nie; gespiegelte Phase 63–71 % (dort greift R_dir nicht ein).
+- Nebenbefund Saat 542: alle drei Kriterien erfüllt (85,7 %). Wolfram-Gegenprobe eines Laufs stimmt.
+
+Einordnung: Die Richtung des zweiten Takts ist aus Startphase und Bahn vorhersagbar. Den Kegel nach zwei Takten verfehlt die Regel nur, wo sie nicht eingreift (CD, gespiegelte Phase). Register v5.12.0 unverändert, Seed-Liste gleich, OP5 offen.

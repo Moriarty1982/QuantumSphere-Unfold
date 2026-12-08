@@ -68,6 +68,12 @@ Der deutsche Preprint (0.11.0, Entwurf danach) und „One Object, Three Frames�
 ### Erkundung Punkt 70 (07.12.2026): Warum der Kern-Anteil kippt
 Nach Runde v5-r41 (Karte „Warum kippt der Kern-Anteil?“, Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kern_kipp/`). Nach dem Kern-Anteil θ geordnet ist J = J₀ + J₁ + J₂. Nach dem Takt entscheidet der lineare Kreuzterm J₁ zwischen B-Spalte und e₈-Spalte: Er bleibt genau bei S_B = −1 positiv. In führender Ordnung ohne C/t³ (exakt, Wolfram) wirkt der Takt als Spiegelung einer Komponente. Der Kreuzterm ist dann bei S_B = −1 gleich (−79 − 11 cos 2s − 9√15 sin 2s)/1800 und wird nie null. Bei S_B = +1 ist er (19 − 49 cos 2s + 17√15 sin 2s)/1800 und schwingt durch null. Über eine Takt-Folge hält das Vorzeichen drei Intervalle lang und wechselt ab t = 6,78; das ist genau die obere Stufe der t₀. Der Takt wirkt also als Gleichrichter für die Interferenz zwischen Kern und Sonde. Seed-Liste gleich (6/1/8), OP5 offen.
 
+### H537 (08.12.2026, Punkt 89): Richtung des zweiten Takts aus Startphase und Bahn — trägt teilweise
+Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/kegel_richtung_h537/`, Vorab-Notiz vor der Rechnung, blind auf frischer Saat.
+- **Getestet:** Eine gesetzte Regel kehrt den zweiten Takt um, wenn der Start auf der expandierenden Seite liegt (Kern gegenphasig zur unteren Sonde) und das Startpaar kein CD-Paar ist.
+- **Ergebnis:** Die Richtung stimmt (100 % bei den Treffern, 77 % bei gespiegelter Phase), J hält immer. Im Kegel nach zwei Takten liegen 74,2 %, knapp unter der Schwelle 75 %; auf einer zweiten Saat 85,7 %.
+- Seed-Liste gleich, OP5 offen.
+
 ### Erkundung Punkt 88 (08.12.2026): Warum der Rest X negativ hält
 Nach Punkt 87 (Ordner `notes/research/erkundung_flache_frames_sonden_2026_12_06/rest_x/`).
 - **Numerisch:** X hat zwei Quellen. Die Spalte mit dem Kern-Anteil trägt die Startphase. Die Spalte der oberen Start-Sonde trägt die Bahn der Startpaare und die Takt-Zeiten. Bei gespiegelter Phase hebt sich die erste fast auf, und die zweite hält X negativ.
