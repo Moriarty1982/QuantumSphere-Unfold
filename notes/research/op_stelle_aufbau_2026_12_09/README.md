@@ -88,3 +88,32 @@ Skript `k773_freie_energie.py`, Ausgabe `run/k773_stdout.txt`. Dieselben Matrize
 2. **3b rechnen:** feste Besetzung der V-Moden statt thermischer Wolke, dieselben Matrizen (direkt als k774 möglich).
 3. Parallel weiter verfolgen: **I1 auf eine dritte Übersetzung prüfen** (offener Schritt aus dem Vermittler-Profil, steht unter dem Vorbehalt des Autors
    für zurückgestellte Ideen).
+
+## Nachtrag (09.12.2026): Rechnung 4 (k774) — die Umkehrfrage beantwortet, keine Bestands-Familie genügt
+Skript `k774_laufende_kopplung.py`, Ausgabe `run/k774_stdout.txt`. Nicht blind (η_target bekannt). Vorab festgelegte c-Liste im Skriptkopf
+(15 Werte, ½…π/2).
+
+**Stufe 1 — Anforderungsprofil (Nullkline).** Damit dE_int/dη = 0 gilt, muss die Kopplung mit η **wachsen**; die nötige Steigung am Zielwert beträgt
+
+| (η, ε) | ε′_req, Variante a | ε′_req, Variante b |
+|---|---|---|
+| (0,6175; ½) | 0,70 | 0,82 |
+| (0,6175; 1) | 1,43 | 1,68 |
+
+(bei ε = 2 beide Varianten nicht definiert — dort ist die gekoppelte Matrix indefinit; das trifft exakt die H74-Grenze ε < ½ sinh² 2η ≈ 1,247 ω_T² am
+Zielwert, eine ungesuchte Konsistenzprobe der Rechnung gegen den Bestand.)
+
+**Stufe 2/3 — Familien-Scan.** Drei vorab festgelegte Familien aus den Skalen des Bestands: F1 ε = c·2 sinh 2η (k185), F2 ε = c·cosh 2η (M-Skala),
+F3 ε = c·cosh² 2η. Ergebnis:
+
+- Variante a (direkte Kopplung): **keine inneren Minima** in irgendeiner Familie über die ganze c-Liste.
+- Variante b (Vermittler): nur **F2 hat überhaupt Minima**, und nur in einem schmalen c-Fenster (c ≈ 0,5–0,75); sie sitzen bei η ≈ 0,97–1,94. Das
+  nächstliegende erreichbare Minimum liegt bei η = 0,968 (c = 0,7472 — auffällig nahe an der vorab festgelegten ¾, aber am falschen Ort, Abstand 0,35 zu
+  η_target). F1 und F3: keine Minima.
+- Kein c in der Liste legt ein Minimum auf η_target.
+
+**Verdict und verschärftes Profil.** A1 bleibt offen, aber die Anforderung an die Stelle ist jetzt quantitativ: Die zweite η-abhängige Größe darf **keine
+skalierte Kopie der Bestands-Skalen sein** (sinh 2η, cosh 2η, cosh² 2η scheiden als ε(η)-Form aus bzw. setzen das Minimum strukturell an den falschen Ort).
+Sie braucht eine eigene η-Abhängigkeit — die naheliegenden Kandidaten sind die Besetzung der V-Moden (n_V hängt über ω_V mit eigener Kurve von η ab) oder
+eine Bedingung an der Wand u² = 0 statt einer Kopplungsstärke. Für den Kandidaten I4 heißt das: nicht „irgendeine Kopplung aus dem Kondensat“, sondern eine,
+deren η-Verlauf durch die Steigungstabelle oben messbar festgelegt ist.
