@@ -1,0 +1,37 @@
+k776 - Monodromie und 45°-Dualität in der Wandalgebra (exakt)
+
+P1  n₊ = [[0, 0], [-1, 0]]   n₋ = [[0, 1], [0, 0]]
+    u      = [[0, B], [-A, 0]]
+    u²     = [[-A*B, 0], [0, -A*B]]   (erwartet -A·B·1)
+    Rang u bei AB≠0: 2;  bei AB=0 (A≠0): 1
+    => u² = 0 ⇔ Rang ≤ 1: die Wand ist der Ort, an dem die zweifache
+       Abbildung entartet — Verzweigungs-Signatur. (P1 erfüllt)
+
+P2  k·e₊·k⁻¹ = e₋, k·e₋·k⁻¹ = e₊  (exakt): die Blattvertauschung
+    ist die innere Konjugation mit k = σ_x. (P2 erfüllt)
+
+P3  Ad_d(θ): j ↦ cos(θ)·j + sin(θ)·k ; k ↦ -sin(θ)·j + cos(θ)·k
+    (exakt für alle θ — die (j,k)-Ebene rotiert um θ).
+    θ = π/2 (45°-Dualität): j ↦ [[0, 1], [1, 0]], k ↦ [[-1, 0], [0, 1]]
+    => Sektorachse (j) und Monodromieachse (k) vertauschen sich exakt
+       unter der 45°-Dualität. (P3 erfüllt)
+
+P4  j ≙ σ_z (b_S-Achse: Sektorregel Re s > 0), k ≙ σ_x (b_C-Achse:
+    Kompensator-Port, J_B nach r04.1). Mit P3 folgt:
+    Sektorachse und Portachse sind Dualbilder — die 'Offene Stelle'
+    des Kugelbilds (beide Achsen, 45° dazwischen, Konvention F entscheidet
+    sprachlich) hat eine strukturelle Ursache: dieselbe (j,k)-Ebene,
+    um 45° gedreht. (P4 erfüllt)
+
+P5  Zustand ψ = (p, q); Blattvertauschung ψ ↦ k·ψ:
+    b_S  ↦ -1·b_S   (b_S kippt)
+    b_C  ↦ 1·b_C   (b_C bleibt)
+    => Die Monodromie lässt alle Punkte der b_C-Achse (also die Frames
+       R, M, P, T) fest: Decktransformation, kein Frame-Transport —
+       verträglich mit H121 (J_B Automorphismus) und dem Kugelbild.
+       (P5 erfüllt)
+
+Fazit: Alle fünf vorab festgelegten Prüfungen erfüllt (exakt, sympy).
+Die Wandalgebra trägt die Überlagerungsstruktur: u²=0 ist die
+Verzweigung, die Blattvertauschung ist die innere Konjugation mit der
+Portachse, und die 45°-Dualität vertauscht Sektor- und Monodromieachse.

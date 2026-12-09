@@ -65,10 +65,47 @@ die kanonische Z2 — sie muss nicht gesetzt werden, sie ist die Definition der 
 - **η kontinuierlich:** Quantisierung erzeugt diskrete Werte; der Anschluss an 0,6175 braucht stets eine Skala. Die kontinuierliche Zahl liegt
   außerhalb jeder topologischen Methode — auch außerhalb von H354 (drei Setzungen, siehe oben).
 
+## Nachtrag (09.12.2026): Rechnung k776 — die Überlagerungsstruktur ist exakt in der Wandalgebra
+
+Skript `k776_monodromie_dualitaet.py`, Ausgabe `run/k776_out.txt` (sympy, exakt; **nicht blind** — Strukturprüfung, keine Zahl). Fünf vorab festgelegte
+Prüfungen (P1–P5 im Skriptkopf), **alle erfüllt**:
+
+| Prüfung | Ergebnis |
+|---|---|
+| P1 Rang-Signatur | u = A·n₊ + B·n₋ = [[0, B], [−A, 0]], u² = −AB·1 exakt; **Rang 2 für AB ≠ 0, Rang 1 für AB = 0.** u² = 0 ist die Entartung einer zweifachen Abbildung — die Verzweigungs-Signatur. |
+| P2 Blattvertauschung | k·e₊·k⁻¹ = e₋, k·e₋·k⁻¹ = e₊ exakt — die Blattvertauschung ist die innere Konjugation mit k = σ_x. |
+| P3 45°-Dualität | Ad_d(θ) mit d = exp(−θi/2): j ↦ cos θ·j + sin θ·k, k ↦ −sin θ·j + cos θ·k (exakt an Stützstellen); bei θ = π/2 **vertauschen sich j und k exakt**. |
+| P4 Achsen-Identifikation | j ≙ σ_z (b_S-Achse: Sektorregel), k ≙ σ_x (b_C-Achse: Kompensator-Port, J_B, r04.1). Sektorachse und Portachse sind Dualbilder. |
+| P5 Zustandswirkung | ψ ↦ kψ: b_S ↦ −b_S, b_C bleibt — die Monodromie lässt alle vier Frames (auf der b_C-Achse) fest: **Decktransformation, kein Frame-Transport.** |
+
+**Was daraus folgt:**
+
+1. **Die „Offene Stelle“ des Kugelbilds ist strukturell aufgelöst.** Sektorregel (b_S, aus j) und Frame-Lage/Kompensator (b_C, aus k) sind dieselbe
+   (j, k)-Ebene, um 45° gegeneinander gedreht — die Dualität vertauscht sie exakt. Konvention F entscheidet nicht mehr „sprachlich“, sondern wählt
+   zwischen zwei exakt dualen Lesarten.
+2. **J_B (H121) wird präzisiert, nicht angetastet:** J_B ist nicht nur Automorphismus, sondern die **Decktransformation der Wand-Überlagerung** —
+   deshalb lässt sie die Frames fest (sie wirkt auf den Blättern, nicht auf der Achse) und ist genau deshalb kein Frame-Transport (A2 des Profils erfüllt).
+3. **Antwort auf H277 (Kandidat, kein Umsturz):** H277 widerlegte die Hoffnung, u² = 0 aus den zwei Prinzipien (Frame-Gleichberechtigung,
+   Intensitätserhaltung) zu begründen — mit Recht, denn für **invertierbaren** Transport (Rang 2) gilt |A| = |B|. Die Überlagerungsstruktur liefert jetzt
+   einen *anderen* Grund: u² = 0 ist der **Verzweigungsort**, an dem die zweifache Abbildung entartet; die Blatt-Symmetrie wird dort von der Monodromie
+   getragen, nicht von gleichen Amplituden. Damit ist H277s Ergebnis unberührt (aus dem Bestand folgt u² = 0 nicht), aber die Setzung hat eine
+   strukturelle Rolle statt einer bloßen Wahl.
+4. **Anschluss an H276/H277s drei Tiefen-Lesarten:** B/A = ±1 sind die beiden glatten Blatt-Transporte (Rang 2), B/A = 0 die Verzweigung (Rang 1). Die
+   Verzweigungs-Lesart ist genau die, die ½ ln 3 = 0,549306 (−0,68σ neben β_sym) liefert. Das ist ein strukturelles Argument *für die Lesart*, keine Zahl
+   — H316 (Nähe folgt nicht aus der Zählregel) gilt unverändert.
+
+**Grenzen (unverändert):** keine η (A1), keine T-Regel j = ½ (Kramers-Grenze); die Identifikation j ≙ σ_z, k ≙ σ_x ist exakt in der 2×2-Darstellung und
+deckt sich mit r04.1/Kugelbild, ist aber eine Zuordnung, keine Herleitung. Gegenprobe in Wolfram steht aus (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`,
+k776 ergänzt). Nächste freie Nummern ab H539, k777, Punkt 95.
+
 ## Ehrliche Buchführung
 
-- Erkundung ohne Rechnung; keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
+- Erkundung mit einer exaktischen Strukturprüfung (k776, sympy); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen;
+  Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
-- Der Monodromie-Ansatz ist ein Vorschlag, kein Ergebnis; Schritt 1 ist der einzige, der ein blindes Kriterium auf β_sym tragen könnte.
+- Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
+  Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
+- Wolfram-Gegenproben: k771–k775 und k776 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
+  geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
 - Nächste freie Nummern ab H539, k776, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.

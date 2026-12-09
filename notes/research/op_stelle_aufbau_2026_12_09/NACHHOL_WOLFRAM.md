@@ -16,6 +16,7 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 | k774 | `k774_laufende_kopplung.py`, `run/k774_stdout.txt` | Nullkline-Werte ε′_req am Zielwert; Familien-Scan (nur F2/Variante b hat Minima, bei η ≈ 0,97–1,94); c* = 0,7472 | ε′_req(η_target) = 0,7006 / 0,8203 (ε = ½), 1,4276 / 1,6844 (ε = 1) |
 | k775 | `k775_besetzte_stelle.py`, `run/k775_stdout.txt` | Kein (ε, N_V)-Paar mit irgendeinem inneren Minimum (N_V ∈ {1,2,3,4,5,6,8,10}) | 0 Minima |
 | k775b | `k775b_gegenprobe_monotonie.py`, `run/k775b_out.txt` | Die beiden Monotonien unabhängig bestätigen: (A) min dE_int/dη > 0 im ganzen stabilen Bereich je ε; (B) getrackter V-Zweig überall wachsend | min Steigung +6,8·10⁻⁶ (ε = ½) |
+| k776 | `../op1_topologie_pruefung_2026_12_09/k776_monodromie_dualitaet.py`, `run/k776_out.txt` | Fünf Strukturprüfungen in der Wandalgebra exakt nachführen: u² = −AB, Rang 2/1 (P1), Blattvertauschung durch k = σ_x (P2), Ad-Rotation und j↔k-Vertauschung bei θ = π/2 (P3), Achsen-Identifikation σ_z/σ_x (P4), b_S ↦ −b_S, b_C fest (P5) | alle exakt; die (j,k)-Rotation ist der einzige numerisch geprüfte Teil (Stützstellen) |
 
 ## Wolfram-Fallstricke (aus AGENTS.md und bisherigen Threads)
 
@@ -36,6 +37,7 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 ## Stand
 
 - [ ] k775b in Wolfram nachgerechnet
+- [ ] k776 in Wolfram nachgerechnet
 - [ ] k772 in Wolfram nachgerechnet
 - [ ] k771 in Wolfram nachgerechnet
 - [ ] k773 in Wolfram nachgerechnet
