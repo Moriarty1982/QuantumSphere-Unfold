@@ -117,3 +117,34 @@ skalierte Kopie der Bestands-Skalen sein** (sinh 2η, cosh 2η, cosh² 2η schei
 Sie braucht eine eigene η-Abhängigkeit — die naheliegenden Kandidaten sind die Besetzung der V-Moden (n_V hängt über ω_V mit eigener Kurve von η ab) oder
 eine Bedingung an der Wand u² = 0 statt einer Kopplungsstärke. Für den Kandidaten I4 heißt das: nicht „irgendeine Kopplung aus dem Kondensat“, sondern eine,
 deren η-Verlauf durch die Steigungstabelle oben messbar festgelegt ist.
+
+## Nachtrag (09.12.2026): Rechnung 5 (k775/k775b) — Besetzung analytisch ausgeschlossen, Klasse geschlossen
+Skripte `k775_besetzte_stelle.py` und `k775b_gegenprobe_monotonie.py`, Ausgaben `run/`. Nicht blind (η_target bekannt). Vorab festgelegt: N_V-Liste
+{1, 2, 3, 4, 5, 6, 8, 10} (kleine ganze Zahlen — Besetzungszahlen sind natürlich ganz), ε aus der k771-Liste, zwei Lesungen von ω_V_eff (nackter
+Vermittler √(2 sinh 2η); vermessener V-Eigenwert mit Moden-Tracking).
+
+**Befund:** Kein (ε, N_V)-Paar erzeugt irgendein inneres Minimum — nicht nur keins am Zielwert, sondern überhaupt keins. Der Grund ist strukturell und
+hebt die Erwartung aus dem Skriptkopf („der Besetzungsterm kippt die Monotonie“) als falsch:
+
+1. E_int(η) wächst im gesamten stabilen Bereich streng monoton (k771),
+2. N_V·ω_V(η) wächst ebenfalls (ω_V² = 2 sinh 2η ist analytisch monoton; auch der getrackte V-Zweig wächst),
+3. eine Summe zweier monoton wachsender Terme hat kein inneres Minimum — punktum.
+
+**Gegenprobe (k775b):** Unabhängige Zweitimplementierung mit sympy (exakte Charakterpolynom-Wurzeln) und mpmath (30 Stellen) statt numpy bestätigt beide
+Monotonien: kleinste gemessene Steigung von E_int je ε positiv (Minimum 6,8·10⁻⁶ bei ε = ½, erwartungsgemäß gegen 0 bei großem η), getrackter V-Zweig
+überall wachsend. **Abweichung von der AGENTS.md-Vorgabe vermerkt:** Die Gegenprobe lief hier in sympy/mpmath statt Wolfram Language, weil auf dieser
+Maschine kein aktivierter Wolfram-Kernel verfügbar ist; nachzuholen, sobald die Engine aktiviert ist.
+
+## Abschlussurteil über die Oszillator-Klasse
+Mit k775/k775b ist die Klasse **„Moden-Tripel mit Bestands-Kinematik (ω_M = cosh 2η, ω_T = 1, ω_V² = 2 sinh 2η) und beliebiger Kopplung, thermischer
+Wolke oder Besetzung“ vollständig verworfen**: kein Verfahren dieser Klasse kann η als Gleichgewicht festlegen, weil jeder Energieteter in η monoton
+wächst. Fünf Rechnungen (k771, k772, k773, k774, k775/k775b), ein einheitliches Urteil: **widerlegt** als Aufbau der Stelle.
+
+Daraus folgt die scharfe Alternative für den weiteren Aufbau:
+- **(α) Die Kinematik selbst ist die Setzung.** Solange jede η-Abhängigkeit als wachsende Frequenz angesetzt wird, gibt es strukturell kein Gleichgewicht.
+  Die Stelle braucht eine Größe, die mit η *fällt*. Nichts in den Bestands-Skalen tut das; die ω(η)-Beziehungen sind damit die eigentlichen Setzungen,
+  die eine Schließung von OP1 angreifen müsste — nicht die Kopplung.
+- **(β) Die Wand u² = 0 als Bedingung statt Moden-Tripel.** Ein Aufbau, der keine Energie in η ist, kann das Monotonie-Argument nicht treffen; das ist der
+  verbleibende Aufbauweg innerhalb des Bestands.
+
+Keine H-Nummer; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert. Nächste freie Nummern ab H539, k776, Punkt 95.
