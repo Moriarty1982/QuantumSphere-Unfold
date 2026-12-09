@@ -227,6 +227,27 @@ relativ (interferometrisch, Paarkanal), der andere absolut (Schließbedingung).
 sieht den Blattwechsel nicht, nur die Kohärenz beider Blätter. Und sie schärft die Restsetzungs-Bilanz von H354: (iii-a) Drehsinn (k777, unter der
 nun präzisierten Annahme), (ii) K = 2-Ansatz (jetzt explizit vom Monodromie-π getrennt), (i-b) Wandeinheit (metrisch, unverändert offen).
 
+## Nachtrag (09.12.2026): Rechnung k782 — die Blatt-Schließung: Eindeutigkeit von k777 P7 überlebt
+
+Skript `k782_blatt_schliessung_eindeutigkeit.py`, Ausgabe `run/k782_out.txt` (sympy/mpmath, 30 Stellen; **nicht blind** — Vorab-Kriterien im Skriptkopf).
+k781 P3 machte die Blatt-Bedingung zur physikalischen (der geliftete Kreis läuft zweimal): `8πw/β ≡ 2τ₀ (mod 2π) ⇔ 4πw/β ≡ τ₀ (mod π)` — ein doppelt so
+dichtes Gitter (Halbzahl-Gitter in k), das die Basis-Eindeutigkeit von k777 P7 hätte brechen können. Resultat:
+
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| P1 Äquivalenz | Blatt-Gitter β = 4w/(n + τ₀/π) exakt; Basis-(w, k) = Blatt-(w, n = 2k); β(w=1, n=8) = 0,5494175090809… symbolisch verifiziert (8π/β − 2τ₀ − 16π = 0 exakt) | erfüllt, exakt |
+| P2 Re-Scan | w ∈ 1…10, n ∈ 2…120: **genau ein Treffer** im Fenster [0,54907; 0,54978] — (w = 1, n = 8), der k581/k777-Wert | erfüllt (Eindeutigkeit überlebt) |
+| P3 Near-Miss | (w = 8, n = 59): β = 0,549069313976…, **6,86·10⁻⁷ unter der Fenster-Unterkante** — außerhalb, mit vollem Abstand dokumentiert | dokumentiert, kein Treffer |
+| P4 Urteil | Kein neuer Treffer durch ungerade n; die Blatt-Bedingung fügt im Fenster nichts hinzu | Eindeutigkeit robust |
+
+**Zwei Folgen:**
+1. **Robustheit:** Die k581/k777-Schließung (β = 0,5494175) hängt nicht an der Basis-vs-Blatt-Wahl — sie gilt unter beiden Bedingungen. Die
+   Universalitäts-Behauptung von k777 P7 wird durch die k781-Korrektur nicht geschwächt, sondern getragen.
+2. **Diskriminator:** Der Near-Miss (w = 8, n = 59) existiert **nur** unter der Blatt-Bedingung (ungerades n = Blattwechsel-Schließung) und liegt
+   6,86·10⁻⁷ neben der Fensterkante. Er ist zahlmäßig der Trenner zwischen Basis- und Blatt-Bedingung: fällt die Fenster-Unterkante unter
+   0,5490693 (etwa durch eine verschobene m_W-Kante), erscheint ein zweiter Kandidat — dann wäre die Blatt-Schließung von der Basis-Schließung
+   unterscheidbar. Solange die Kante steht, ist der Treffer eindeutig.
+
 ## Ehrliche Buchführung
 
 - Erkundung mit fünf exaktischen Strukturprüfungen (k776–k778, k780, k781, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
@@ -238,4 +259,4 @@ nun präzisierten Annahme), (ii) K = 2-Ansatz (jetzt explizit vom Monodromie-π 
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
 - Wolfram-Gegenproben: k771–k775 und k776–k778 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
   geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
-- Nächste freie Nummern ab H539, k782, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H540, k783, Punkt 101; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
