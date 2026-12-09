@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 09.12.2026 · Runde v5-r48 (Punkte 95–100, H539) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **Runde abgeschlossen**: Die Topologie-Spur (k776–k781) ist als Runde v5-r48 gebündelt — Runden-README `notes/research/v5_r48_pi_sprung_topologie/README.md` (Tabelle r48.1–r48.6, Kern, Guards), Rundentext in AGENTS.md („Nächste Runde: v5-r49"), Punkte 95–100, H539 offen. Register v5.12.0 unverändert (eingefroren), Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen). Nächste Runde v5-r49; nächste freie Nummern ab H540, k782, Punkt 101.
+- **H539 (offen, vorab 9d7139e0)**: Der transversale π-Sprung in einem realen interferometrischen Paarkanal — ein Wand-Durchgang kehrt die B−-Amplitude das Vorzeichen (destruktiv in B−, konstruktiv in B+); nur bei kohärenter Rekombination und B±-Auslese sichtbar; der nichtselektive HC-Port und Wahrscheinlichkeitsmessungen sehen ihn nicht (Punkte 97/98). Vorab-Commit = k778 (Vorhersage vor jedem physikalischen Test); die k779-Simulation bestätigt die Vorab-Prognosen V1–V6 exakt, ersetzt den physikalischen Test aber nicht.
+
 ## 09.12.2026 · Topologie-Prüfung für OP1 · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen“
 
 - Erkundung „kommt Topologie weiter?“ (Auftrag Autor), Ordner `notes/research/op1_topologie_pruefung_2026_12_09/`. Keine Rechnung, keine H-Nummer.
