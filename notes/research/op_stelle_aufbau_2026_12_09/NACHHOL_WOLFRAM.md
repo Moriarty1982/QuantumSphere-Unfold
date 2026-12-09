@@ -117,6 +117,14 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
   Die eigentliche Wolfram-Gegenprobe (P1 symbolisch, P3-Intervall) bleibt darunter offen.
 - [ ] k788 in Wolfram nachgerechnet (09.12.2026, Punkt 106) — Registrierung des Bits (H540): Pfadmodell U_s(f) = e^{i·s·π·f/2}·[cos(s·π·f/2)·I − i·sin(s·π·f/2)·X] exakt; P1 U_s(1) = X für beide s (`FullSimplify`); P2 U_s(½)·B− = e^{i·s·π/2}·B− (Phase ±i) und Nicht-Global-Äquivalenz der Teildurchgangs-Operatoren; P3 V8-Herleitung P(wandfrei) = (1+s)/2 (Teildurchgang f = ½, Eingang B−, π/2-Shunt) bzw. ½ ohne Shunt.
 - [ ] k789 in Wolfram nachgerechnet (09.12.2026, Punkt 107) — Rückholung der k581-Drehbilanz: P1 exakte Identität 8π/β − 2τ₀ − 16π = 0 ⟺ 4π/β = 8π − 2·arctan(3/√2) (`FullSimplify`, beta = −2π/(a − 4π) in beiden Formen); P2 β⁺ = 2/(4 − a/π) auf 9 Stellen (0.549417509, k581-Zeile) und β⁻ auf 7 Stellen (0.4587386, k581-Variante n=4,+2ψ); P3 rel(β⁺, β_sym = 0.5494056) = +2.17e−05.
+- [x] k790 — **Zweitimplementierung geliefert (10.12.2026, k790b)**: mpmath dps 100 (+ dps 200) + Fraction + handgeschriebene Intervall-Logik, kein sympy;
+  alle 13 Kontrollen C0–C12 bestanden (`../op1_topologie_pruefung_2026_12_09/k790b_gegenprobe.py`, `run/k790b_out.txt`): C0 Konstanten 25-stellig
+  stringgleich; C5 alle sechs K_perp-Intervalle 9-stellig k790-konsistent; C6 Minimalitäts-Filter mit Margins (engste surviving Margin +0.0199 bei (k=3,z=4));
+  C7 ganzzahlige Membership {1, 2} mit **bewiesener rationaler Einschließung von c** (Breite exakt 2e−150, Endpunkte monoton in c, alle Margins > 1e−6);
+  C8 Scans unabängig codiert: q ≤ 12 genau {1/1, 2/1}, q ≤ 40 genau 16 Überlebende (14 Extra, erste sechs stringgleich k790: 51/37, 40/29, 102/37, 91/33,
+  80/29, 153/37); C9 Anker 8π/β − 2τ₀ − 16π = 0 bis 1e−90 (Kette 8π/β = 4π(4+c) = 16π + 2τ₀); C10 β⁺ 30 Stellen …4768 stringgleich;
+  C12 k=3-Insel-Stichproben 40/29 → r = 29/40, β = 0.549197 und 51/37 → r = 37/51, β = 0.549568 (beide im Fenster, bestandsfremd).
+  Die eigentliche Wolfram-Gegenprobe bleibt darunter offen.
 - [ ] k790 in Wolfram nachgerechnet (10.12.2026, Punkt 108) — Zerlegung von „Schlauch = Wandregion": P1 Θ = K_perp·2πr + π ≡ π (mod 2π) nach r lösen (erwartet r = z/K_perp); P2 Familien-Identität R(θ) = I + sin θ·J + (1 − cos θ)·J² mit J² = −I, R(θ)R(φ) = R(θ+φ), R(π)·j = −j (Matrizen); P4d Schranke k < (1 − c + √2·w₂·c)/(1 − √2·w₂) = 4,85429 (erwartet 4 < Wert < 5); K_perp-Intervalle I(k,z) = [2z/(w₂(k+c)), 2z/(w₁(k+c))] für (k,z) ∈ {(4,1),(4,2),(3,1),(3,2),(3,3),(3,4)} mit Minimalitäts-Filter (z−1)·r_hi < z·d; ganzzahlige Punkte genau {1, 2}; P5 β(r=1,k=4) auf 30 Stellen (…4768, mpmath-korrekt; sympy N(,30)-Artefakt beachten, k784b C11) und Anker exakt.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

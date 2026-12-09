@@ -487,10 +487,13 @@ die k779-Probe-Familie) würde die Kette endgültig schließen; Wolfram-Gegenpro
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k787 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787 zusätzlich als mpmath-Zweitimplementierung**
+- Wolfram-Gegenproben: k771–k775 und k776–k790 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787/k790 zusätzlich als mpmath-Zweitimplementierung**
   (k784b, 12 Kontrollen; k787b, 11 Kontrollen C0–C10: Operator-Identität numerisch über 206 Winkel mit Abweichung < 10⁻⁴⁵ auf handgeschriebener
   2×2-Matrixarithmetik, Anker/Blatt-Zeile exakt auf beiden Seiten, positive Familie genau k = 4, konjugierte Familie kein k in −1000…1000 mit
-  exaktem Fraction-Strukturargument, β⁻ deckt sich zu 4 Stellen mit dem k777-Gegensinn-Wert 0,4587 — kein sympy-Aufruf) geliefert — nicht als die
+  exaktem Fraction-Strukturargument, β⁻ deckt sich zu 4 Stellen mit dem k777-Gegensinn-Wert 0,4587 — kein sympy-Aufruf; k790b, 13 Kontrollen C0–C12:
+  alle sechs K_perp-Intervalle 9-stellig k790-konsistent, ganzzahlige Membership {1, 2} mit bewiesener rationaler Einschließung von c — Breite exakt
+  2e−150, Endpunkte monoton in c, Margins > 1e−6 —, Scans q ≤ 12 genau {1/1, 2/1} und q ≤ 40 genau 16 Überlebende (erste sechs Extra stringgleich k790),
+  k ≤ 4 direkt ohne Schrankenformel, Anker bis 1e−90, β⁺ 30 Stellen …4768 stringgleich — kein sympy) geliefert — nicht als die
   AGENTS.md-vorgesehene Wolfram-Gegenprobe; die Engine-Aktivierung steht aus
   (Container + Lizenz-Volume bereit, IPv6-Problem behoben). Nebenbefund k784b C11: sympy `N(,30)` rundete die 30. Stelle von β um 1 zu hoch (…769 statt
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. k787b fand außerdem im k787-Dateikopf ein
