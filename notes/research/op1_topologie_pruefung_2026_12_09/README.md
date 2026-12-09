@@ -248,6 +248,21 @@ dichtes Gitter (Halbzahl-Gitter in k), das die Basis-Eindeutigkeit von k777 P7 h
    0,5490693 (etwa durch eine verschobene m_W-Kante), erscheint ein zweiter Kandidat — dann wäre die Blatt-Schließung von der Basis-Schließung
    unterscheidbar. Solange die Kante steht, ist der Treffer eindeutig.
 
+## Nachtrag (09.12.2026): Rechnung k783 — das Kopien-System im Lift: keine Kopienpaarung, doppelte Verschlingung
+
+Skript `k783_kopien_lift.py`, Ausgabe `run/k783_out.txt` (sympy, exakt; **nicht blind** — Vorab-Kriterien im Skriptkopf). Vier Prüfungen, **alle erfüllt**:
+
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| P1 Kopien-Lift | Alle sechs (1,1)-Kopien (k579) haben lk = 1 zum Ring-Kern — ungerade, also liftet **jede Kopie als EIN Kreis** doppelter Länge (Grad 2, Halbverschiebung). Die Monodromie paart **keine** Kopien (zusammenhängendes Urbild); die Paarbildung von k778 (B±) lebt auf Zustandsebene, nicht auf Kopienebene | erfüllt, exakt |
+| P2 Scheiben-Lift | Eine Seifert-Scheibe, die K einmal schneidet, liftet als **eine verzweigte Scheibe** (Grad 2, Verzweigung im Schnittpunkt) — exakt über die Randklassen in π₁ des Komplements (Index-2-Untergruppe 2ℤ) | erfüllt, exakt |
+| P3 Multiplikativität | lk(Γᵢ, Γⱼ) = 2·lk(γᵢ, γⱼ) = 2 für **alle 15 Paare**; ebenso lk(Γᵢ, K) = 2. Begründung: der eine Basis-Schnittpunkt hat zwei Urbilder; Γᵢ durchläuft beide (Grad 2), Σⱼ enthält beide (surjektiv), keine weiteren | erfüllt, exakt |
+| P4 Kriterium-Ebene | Das k579-Hopf-Kriterium (\|lk\| − 1 ≤ 0,180) ist auf dem Basisbild erfüllt (15/15), auf dem Blatt nicht anwendbar (lk = 2) — die Stabilisierung wohnt auf dem Basisbild, liftet nicht als 15/15 | erfüllt, exakt |
+
+**Rollenverteilung (sauber getrennt):** **Basisbild** = Kopien- und Stabilisierungsstruktur (6 Kopien, 15 Paare, Hopf-stabil); **Blatt** = Zustands- und
+Phasenstruktur (π-Sprung, B±); **Monodromie** = Halbverschiebung auf beidem, aber ohne Kopienpaarung. Damit ist auch geklärt, warum die k778-Paarbildung
+(B± = CC ± AA) nichts mit den k579-Kopien zu tun hat: jene leben auf dem Zustandsraum (Paarraum), diese auf dem Basiskreis-System.
+
 ## Ehrliche Buchführung
 
 - Erkundung mit fünf exaktischen Strukturprüfungen (k776–k778, k780, k781, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
@@ -259,4 +274,4 @@ dichtes Gitter (Halbzahl-Gitter in k), das die Basis-Eindeutigkeit von k777 P7 h
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
 - Wolfram-Gegenproben: k771–k775 und k776–k778 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
   geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
-- Nächste freie Nummern ab H540, k783, Punkt 101; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H540, k784, Punkt 101; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
