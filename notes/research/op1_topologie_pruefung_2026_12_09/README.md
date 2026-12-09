@@ -52,9 +52,9 @@ die kanonische Z2 — sie muss nicht gesetzt werden, sie ist die Definition der 
    Zahl formulieren. Das wäre der erste blinde topologische Test auf β_sym.
 2. **45°-Dualität der Offenen Stelle:** Ist die Monodromie auf der Kugel (b_S ↔ b_C-Achsen) genau die Dualitätsdrehung um 45°? Dann hätte die
    Sektorregel-vs-Frame-Lage-Mehrdeutigkeit eine strukturelle Ursache und einen Topologie-Grund.
-3. **Hopf-Fall prüfen (Literatur):** Verzweigt man nicht längs des Unknotens, sondern längs des Hopf-Bandes, ist die doppelte verzweigte
-   Überlagerung eine Linsenraum-Kandidatin (möglicherweise RP³ = SO(3) — der Frame-Raum über der Kugel). Trifft das, bekäme die Sektorgeometrie eine
-   geschlossene Beschreibung; trifft es nicht, wäre der Unknoten-Fall der richtige. Nachrechnen, nicht setzen.
+3. **Hopf-Fall prüfen (Literatur):** ✅ **k780 nachgerechnet** — Kern + Lichtlinie sind exakt ein Hopf-Link (P1); verzweigt die Überlagerung an
+   beiden, ist Σ = L(2,1) = RP³ = SO(3), der Frame-Raum (P2–P4 mit Unknoten-, Kleeblatt- und Unlink-Kontrolle). Offen bleibt die Projekt-Entscheidung:
+   trägt die Lichtlinie Monodromie? (k779-Messvorschrift ist die Probe.)
 4. **Kramers-Verträglichkeit:** Keine j-Auswahl behaupten — die Doppelüberlagerung liefert halbzahlige j (Kramers, 15.11.), nicht ½ allein; die
    T-Regel bleibt außerhalb des Ansatzes (18.11., Kandidat 1 entfällt auch topologisch).
 
@@ -182,10 +182,35 @@ bleibt physikalisch offen: sie wird erst durch einen realen interferometrischen 
 sie damit vollständig spezifiziert: Eingang B+/B−/CC, Rekombination, B±-Portauslese, Nullmodell Identität — Signal nur bei kohärenter Rekombination (V5),
 nur in der B±-Basis (V6).
 
+## Nachtrag (09.12.2026): Rechnung k780 — der Hopf-Band-Fall ist nachgerechnet: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3)
+
+Skript `k780_hopf_band_r_p3.py`, Ausgabe `run/k780_out.txt` (sympy, exakt über ℤ; **nicht blind** — Literatur-Fakten werden aus eigenen Daten
+nachgerechnet, Vorab-Kriterien im Skriptkopf). Vier Prüfungen, **alle erfüllt**:
+
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| P1 Verschlingungszahl | Die (1,1)-Kurve auf dem Kern-Randtorus (H352/k579) verschlingt den Kern exakt einmal (Schnittform auf H₁(∂T) = ℤℓ ⊕ ℤm: ⟨m, Seifert-Scheibe⟩ = 1, angewandt auf (1,1)) — Kern + Lichtlinie bilden einen Hopf-Link | erfüllt, exakt |
+| P2 Maschinenkontrolle | det(V + Vᵀ) = Ordnung von H₁(Σ): Unknoten → 0 (Σ = S³, deckt k776), Kleeblatt → 3 (Σ = L(3,1), Literaturwert) | erfüllt, exakt |
+| P3 Hopf-Link | Hülsenannulus V = [±1] (die Abstoßung verschlingt genau einmal — genau P1) → V + Vᵀ = [±2] → H₁(Σ) = ℤ/2 → **L(2,1) = RP³ = SO(3)** | erfüllt, exakt |
+| P4 Kontrolle Unlink | V = [0] → freier Erzeuger, H₁ = ℤ (Σ = S² × S¹) — endlich vs. unendlich sauber getrennt; die Verschlingung 1 aus P1 ist es, die die Torsion ℤ/2 erzeugt | erfüllt, exakt |
+
+**Ergebnis in einem Satz:** Verzweigt die Überlagerung nicht nur am Ring, sondern auch an der Lichtlinie (Hopf-Link), ist die doppelte verzweigte
+Überlagerung **RP³ = SO(3) — der Frame-Raum über der Kugel**. Prüfschritt 3 ist damit von „Kandidat" zu „nachgerechnet" geworden.
+
+**Grenze (vorab festgehalten):** Die Rechnung entscheidet nicht, OB die Lichtlinie verzweigt. Im jetzigen Ansatz (k776) verzweigt nur der Ring,
+Σ = S³ — der kanonische Fakt. Der RP³-Fall ist die Variante „auch die Lichtlinie trägt Monodromie"; ihre Entscheidung braucht einen Projekt-Input
+(trägt die Lichtlinie Monodromie? k779 hat die Messvorschrift für den π-Sprung geliefert — ein an der Lichtlinie gemessener Phasensprung wäre genau
+das gesuchte Zeichen), keinen Literatur-Satz. Die Kramers-Grenze (keine j-Auswahl) gilt unverändert.
+
+**Anschluss an k779:** Der π-Sprung-Test und die RP³-Variante sind zwei Seiten derselben Frage — misst der interferometrische Paarkanal an der
+Lichtlinie einen Phasensprung, trägt sie Monodromie, und der Überlagerungsraum schließt sich zu SO(3). Die Messvorschrift von k779 ist damit auch
+die Entscheidungsprobe zwischen S³- und RP³-Variante.
+
 ## Ehrliche Buchführung
 
-- Erkundung mit drei exaktischen Strukturprüfungen (k776–k778, sympy) und dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
-  exakt bestätigt, Nullmodell unterscheidbar); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
+- Erkundung mit vier exaktischen Strukturprüfungen (k776–k778, k780, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+  exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
+  keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
