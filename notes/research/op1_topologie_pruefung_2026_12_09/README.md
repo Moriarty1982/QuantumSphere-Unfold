@@ -98,9 +98,36 @@ Prüfungen (P1–P5 im Skriptkopf), **alle erfüllt**:
 deckt sich mit r04.1/Kugelbild, ist aber eine Zuordnung, keine Herleitung. Gegenprobe in Wolfram steht aus (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`,
 k776 ergänzt). Nächste freie Nummern ab H539, k777, Punkt 95.
 
+## Nachtrag (09.12.2026): Rechnung k777 — Drehsinn aus der Monodromie, Achsen-Frage aufgelöst, Universalität
+
+Skript `k777_drehsinn_monodromie.py`, Ausgabe `run/k777_out.txt` (sympy/numpy; **nicht blind** — Vorab-Kriterien im Skriptkopf).
+
+**P6 (exakt): Nach einem Umlauf um den Verzweigungskreis ist die Spiegelrichtung −j, und −j = k·j·k ist ihr Deck-Bild.** Die π-gedrehte Spiegel ist
+dieselbe physikalische Spiegel auf dem anderen Blatt. Damit löst sich der scheinbare Widerspruch zwischen der 2π-Rückkehr des orientierten Erzeugers
+(H280, Basissicht) und der π-Rückkehr auf dem Blatt: beide sind dieselbe Aussage in zwei Sichtweisen. Die Blattvertauschung der Monodromie ist genau
+der Unterschied zwischen j und −j.
+
+**(iii-a) Drehsinn: aus der Struktur abgeleitet — unter einer vorab erklärten Annahme.** Im lokalen Modell w² = u läuft die Blatt-Phase w = √r·e^{iφ/2}
+**im selben Sinn** wie der Umlauf (φ ↦ φ/2, positive Chiralität) — die Chiralität der Monodromie ist kanonisch, nicht wählbar. Liest man die Kräuselung
+(Spiegeldrehung K = 2 längs des Rings, Vorab-Annahme: „Spiegelrichtung = Faserphase“) als Fasertransport, ist sie gleichsinnig zur Lichtlinie; der
+Gegensinn (der β = 0,4587 geliefert hätte) ist kein Zustand der Überlagerung, sondern deren falsche Orientierung. Von den drei Restsetzungen von H354
+ist damit (iii-a) strukturell getragen und (ii) durch die Verzweigungslesart (k776 + H280); **übrig bleibt nur (i-b) Wandeinheit** — metrisch, von der
+Topologie prinzipiell nicht lieferbar (verträglich mit H283: die Wand hat keine eigene Länge, nur 1/m).
+
+**P7 (Universalität): Die Schließbedingung trifft im m_W-Fenster genau einmal.** β = 2w/(k + τ₀/2π) mit τ₀ = −2 arctan(3/√2): Über w ∈ {1,…,5} und
+k ∈ {2,…,30} gibt es **genau eine** ganzzahlige Schließung im Fenster [0,54907; 0,54978] — **w = 1, k = 4, β = 0,5494175**, exakt der k581-Wert. Die
+(1,1)-Kurve ist die einzige Hopf-kopierfähige Kurve, für die die Überlagerungs-Schließung überhaupt einen Wert im Fenster liefert. Das ist keine
+Blindvorhersage (die Zahl war bekannt, die Regel in k581 nachträglich formuliert) — aber die Regel steht jetzt auf drei Beinen statt auf Setzungen:
+Verzweigungslesart (k776), Monodromie-Chiralität (k777) und die Schichten-Äquivalenz (Companion).
+
+**Verbleibende offene Stelle für den blinden Test (Bilanz-Forderung: „zweite, nicht benutzte Größe“):** Die Monodromie sagt zusätzlich einen
+**transversalen Phasensprung π** voraus (ein einzelner Durchgang durch die Verzweigung dreht die Faser um eine halbe Drehung). Kandidaten für den
+Abgleich mit einer vom β-Weg unabhängigen Größe: die Port-Phasen (Kugelbild, Kontrolle 5: p₊ = cos²α = 0,7681) und die Phasenproben der
+τ-Diffusion/Oktant-Auslese. Erst wenn eine dieser Größen den π-Sprung trägt, ohne am β-Weg mitgefittet zu sein, zählt die Schließregel als Test.
+
 ## Ehrliche Buchführung
 
-- Erkundung mit einer exaktischen Strukturprüfung (k776, sympy); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen;
+- Erkundung mit zwei exaktischen Strukturprüfungen (k776, k777, sympy); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen;
   Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
