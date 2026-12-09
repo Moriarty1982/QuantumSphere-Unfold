@@ -102,5 +102,8 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
 - [ ] k785 in Wolfram nachgerechnet (09.12.2026, Punkt 103) — Lesart A abgeleitet: Q2 Monodromie d(±π)·j·d(±π)⁻¹ = −j = k·j·k exakt (Matrizen);
   Q3 Gleichung Θ = K·2πr + π ≡ π (mod 2π) nach r lösen (erwartet r = z/2); Q4 Deck-Wirkung {1, k} auf (Blatt, j) aufzählen (kein Träger für B);
   Q5 b_C/p₊-Invarianz unter σ_x; Q6 β(r=1,k=4) auf 30 Stellen (…4768, mpmath-korrekt; sympy N(,30)-Artefakt beachten, k784b C11) und n = 8.
+- [ ] k786 in Wolfram nachgerechnet (09.12.2026, Punkt 104) — Naht-Klasse abgeleitet: P1 2·cos(2·arctan(3/√2)) = −14/11 exakt (`FullSimplify`);
+  P2 Niven-Anwendung (−14/11 ∉ {−2,−1,0,1,2} → a/π irrational) als logische Kette; P3 lineares System J((1,1)) = 1, J((0,1)) = 0 (erwartet α = 1, β = 0);
+  P4 Verschub-Gitter r = z/2 − β·τ₀/(4π), r = 1 darauf ⟺ τ₀/π ∈ ℚ — Widerspruch; P6 Anker-Identität 8π/β − 2τ₀ − 16π = 0 exakt, n = 8.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

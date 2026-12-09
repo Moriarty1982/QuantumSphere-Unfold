@@ -330,17 +330,48 @@ nach k784; die freie Lesart ist aus dem Ableitungsweg heraus. Kein Beweis der Se
 Verbleibende harte Kerne nach k785: die Entscheidung Lichtlinie-Monodromie (k779-Probe,
 interferometrisch, H539) und die Wolfram-Gegenproben (Engine-Aktivierung steht aus).
 
+## Nachtrag (09.12.2026, spät): Rechnung k786 — Naht-Klasse abgeleitet, A2 entfällt (Punkt 104, Runde v5-r50)
+
+Skript `k786_naht_klasse_abgeleitet.py`, Ausgabe `run/k786_out.txt` (sympy exakt + Niven;
+**nicht blind** — Vorab-Kriterien P1–P6 im Skriptkopf). Nach k785 war A2 („der Querschnittsloop
+ist klebungsfrei; die τ₀-Klebung sitzt an der Ringnaht A–B") die letzte unersetzte Annahme der
+Wandkette. Neu ist die Ableitung aus dem Bestand selbst:
+
+| Prüfung | Ergebnis |
+|---|---|
+| P1 Exakter Wert | 2·cos(2a) = −14/11 exakt, a = arctan(3/√2) (sympy) |
+| P2 Irrationalität | Niven (Literatureingabe): rationale 2·cos-Werte bei rationalem θ/π nur aus {−2,−1,0,1,2}; −14/11 nicht darin → **a/π irrational**, also τ₀/π = −2a/π irrational, τ₀/(2π) irrational |
+| P3 Sprung-Homomorphismus | J((x,y)) = αx + βy (netto τ₀-Sprünge je Umlauf); Bestand: J((1,1)) = 1 (EIN τ₀, k777 P7) und J(μ) = 0 (τ₀-freies meridionales Glied, k784/k785) → **α = 1, β = 0 exakt**: der Sprung ist die longitudinale Windung, die Naht orthogonal zum Meridian — Klasse (0,±1) |
+| P4 Alternativen exakt ausgeschlossen | (i) β ≠ 0: verschobenes Gitter r = z/2 − β·τ₀/(4π); r = 1 darauf ⟺ τ₀/π rational — **Widerspruch zu P2**: für alle β ≠ 0 fällt r = 1 aus dem Gitter, der Anker 8π/β − 2τ₀ − 16π = 0 scheitert. (ii) J ≡ 0 („keine wirksame Klebung"): τ₀ müsste in 2πℤ absorbierbar sein — τ₀/(2π) irrational (P2) — **Widerspruch zum Bestand** |
+| P5 Konsistenz | Naht = Meridian: ⟨(1,1), Naht⟩ = 1 (EIN τ₀ ✓) und ⟨μ, Naht⟩ = 0 (τ₀-frei ✓) — beide Bestands-Schließungen zugleich getragen. Buchführung: für (w,1) mit w > 1 wären es w Sprünge; die w > 1-Zeilen von k777 P7 sind Diagnostik (Hopf-Kriterium \|lk\| = 1 beschränkt auf w = 1) |
+| P6 Anker | β(r=1,k=4) = 0,549417509080936, Anker-Identität exakt 0, Blatt-Zeile n = 8 exakt, 30 Stellen …4768 (mpmath, gegen k784b gesichert) |
+
+**Urteil zu A2: abgeleitet.** Die Ringnaht A–B ist ein **Meridian der Wand** — die einzige
+Naht-Klasse, mit der beide Bestands-Schließungen (einmal τ₀ longitudinal; τ₀-frei meridional)
+zugleich bestehen. Jede Alternative scheitert nicht am Fenster, sondern **exakt
+zahlentheoretisch** (Niven über den exakten Wert −14/11). A2 („Querschnitt ohne Klebung") ist
+damit von der Annahmenliste der Wandkette **gestrichen**: die k785-Ableitung des A-Gitters steht
+jetzt ohne eigenen A2-Eingang. Rest-Annahmen der Wandkette nur noch die dokumentierten
+Bestandspositionen: „Spiegelrichtung = Faserphase" (k777), „Schlauch = Wandregion"
+(H352/H348), I1/I2 (k778; I2 durch k776 P2 getragen, I1 als Benennung).
+
+Die Wandkette (i-b) ruht damit komplett auf abgeleiteten Stücken plus Bestandspositionen:
+Ganghöhe π (H283) → Gitter r ∈ ½ℤ (k785, aus Deck-Algebra) → Naht-Klasse Meridian (k786, aus
+Schnittform + Niven) → Tiefe ½ ln 3 (H288) stößt r = ½ aus → r = 1 → β = 0,549417509080936,
+Blatt-Zeile n = 8. Verbleibende harte Kerne unverändert: Lichtlinie-Monodromie-Entscheidung
+(k779-Probe, interferometrisch) und die Wolfram-Gegenproben.
+
 ## Ehrliche Buchführung
 
-- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k785, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k786, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
   exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
   keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k785 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
+- Wolfram-Gegenproben: k771–k775 und k776–k786 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
   (k784b, 12 Kontrollen bestanden, kein sympy-Aufruf) geliefert — nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe; die Engine-Aktivierung steht aus
   (Container + Lizenz-Volume bereit, IPv6-Problem behoben). Nebenbefund k784b C11: sympy `N(,30)` rundete die 30. Stelle von β um 1 zu hoch (…769 statt
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt.
-- Nächste freie Nummern ab H540, k786, Punkt 104; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H540, k787, Punkt 105; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
