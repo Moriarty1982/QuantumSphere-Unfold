@@ -1,0 +1,10 @@
+r={{p,z},{zc,1-p}};
+k=DiagonalMatrix[{1,h^2}];
+sf={{1-q,w},{wc,q}};
+ch[mat_,q0_,w0_,wc0_]:=k.mat.k+(1-h^4)mat[[2,2]] (sf/.{q->q0,w->w0,wc->wc0});
+one=ch[r,q,w,wc];
+cyc=ch[one,j,y,yc];
+Print[FullSimplify[cyc[[2,2]]-(1-p)(h^4+(1-h^4)q)(h^4+(1-h^4)j)]];
+Print[FullSimplify[ch[IdentityMatrix[2],q,w,wc]-IdentityMatrix[2]]];
+Print[FullSimplify[ch[ch[r,1,0,0],1,0,0]]];
+Print[FullSimplify[cyc/.{q->0,w->0,wc->0,j->0,y->0,yc->0}]];

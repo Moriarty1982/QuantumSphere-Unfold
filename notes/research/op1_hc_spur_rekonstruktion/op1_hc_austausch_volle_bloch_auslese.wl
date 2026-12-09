@@ -1,0 +1,16 @@
+pa=PauliMatrix /@ {1,2,3}; id=IdentityMatrix[2];
+rho[x_]:=(id+x.pa)/2;
+vel={x,y,z}; rmat={{1/2,0,Sqrt[3]/2},{0,1,0},{-Sqrt[3]/2,0,1/2}};
+ri=rho[rmat.vel]; bath=rho[{-1,0,0}];
+out=(1-p)ri+p bath+I k (ri.bath-bath.ri);
+outv=FullSimplify[Tr[out.#]& /@ pa];
+sol=FullSimplify[First[Solve[Thread[vel==outv],vel]]];
+Print[ToString[outv,InputForm]];
+Print[ToString[Factor[vel/.sol],InputForm]];
+val[q_]:=N[vel/.sol/.{p->q,k->Sqrt[q(1-q)]},26];
+Print[Table[N[{p0,val[p0],Norm[val[p0][[{1,3}]]],Norm[val[p0]],(1-p0)/(1+p0)},15],{p0,{1/3,3018465583346331/10^16}}]];
+f[q_?NumericQ]:=Norm[val[q]]-(1-q)/(1+q);
+Print[p/.FindRoot[f[p]==0,{p,3/10},WorkingPrecision->22]];
+Print[FullSimplify[Tr[(rho[{x,0,0}].bath-bath.rho[{x,0,0}]).pa[[2]]]]];
+Print[Factor[p(p+3)-(1-p)^2]];
+Print[N[{1/( (1-1/5)/(1+1/5)),Sqrt[1/5]},16]];

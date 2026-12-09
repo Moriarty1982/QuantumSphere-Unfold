@@ -1,0 +1,12 @@
+y=Im[N[ZetaZero[1],42]];
+bb[g_]:=Sqrt[(g-1)/(g+1)];
+h[b_]:=(1/3-b^2)^2 b^4;
+cl[g_]:=Exp[-y/(4 Pi g^5)]/Sqrt[3];
+f[g_,l_]:=Log[bb[g]/cl[g]]-l h[bb[g]];
+gr=18646997646093725635278574167571967/10^34;
+Print[Table[N[{l,g/.FindRoot[f[g,l]==0,{g,233/125},WorkingPrecision->32]},17],{l,{0,1,2,3,4}}]];
+Print[N[{f[185/100,0],f[19/10,4],Log[bb[gr]/cl[gr]]/h[bb[gr]],Log[bb[233/125]/cl[233/125]]/h[bb[233/125]]},17]];
+Print[N[4(4 (56/100)^3 (42/1000)(30/100)) (6/10),12]];
+j=DiagonalMatrix[{1,-1}]; u[t_]:={{Cos[t],-Sin[t]},{Sin[t],Cos[t]}};
+Print[FullSimplify[{j.u[x].j-u[-x],Transpose[u[x]].u[x]-IdentityMatrix[2]}]];
+Print[Series[-Log[Cos[c b^2 d]],{d,0,4}]];

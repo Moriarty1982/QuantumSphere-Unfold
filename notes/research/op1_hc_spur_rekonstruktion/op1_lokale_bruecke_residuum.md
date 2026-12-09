@@ -1,0 +1,11 @@
+# OP1: Die genaue historische Brücke und ihr Residuum
+
+Basis 94211556. Die Arbeitsfassung v470/09_preclosure_memory.tex, Zeilen 937–999, setzt in der lokalen Brücke den Materiepunkt voraus und fordert für exakten Abschluss δ_br(b_MF)=0. Die frühere Definition ist im historischen Snapshot 03_op_closure_phase_and_formal_supplement.tex:225 und im Versionsnachweis 05_appendices_and_computational_completeness.tex:4219–4224 rekonstruierbar.
+
+Setze b(μ)=sqrt[(μ−1)/(μ+1)], H(b)=(1/3−b²)² b⁴, b_CL(μ)=exp[−y₁/(4πμ⁵)]/sqrt 3. Die Brücke T_μ(b)=b_CL(μ) exp[H(b)] hat genau dann T_μ(b(μ))=b(μ), wenn Φ(μ)=ln[b(μ)/b_CL(μ)]−H(b(μ)) null ist. Dies ist die historische parametrisierte Gleichung, keine neue physikalische Dynamik.
+
+Auf [1,85;1,90] ist Φ streng steigend: der logarithmische Grundrest hat Ableitung 1/(μ²−1)−5(y₁/4π)/μ⁶ >0,242 mit y₁/4π<1,13. Ferner ist H(b(μ)) streng fallend, da b² zwischen 1/6 und 1/3 liegt. Die numerische Gegenprobe findet μ_br=1,8639999679964316340 und die historische Steigung im b-Argument −0,00311178699. Damit ist der historische exakte Punkt für seine eigenen Annahmen reproduziert.
+
+**Der gerundete Wert ist kein Fixpunkt.** Bei 233/125=1,864 liefert Wolfram Φ=8,6824963·10⁻⁹. Eine separate rationale Intervallrechnung mit 14,13472514<y₁<14,13472515, rationalen Schranken für π und der geometrisch begrenzten Logarithmusreihe ergibt 8,67636·10⁻⁹≤Φ≤8,71173·10⁻⁹. Diese Einschließung ist bedingt auf das angegebene Ordinatenintervall; ZetaZero liefert daneben eine unabhängige numerische Gegenprobe, keine Zertifizierung der Nullstellenisolation. Der Defekt für die am exakten Wurzelwert festgehaltene Karte beträgt |T_(μ_br)(b(1,864))−b(1,864)|≈7,12576·10⁻⁹. Auch ohne Auswertung der Karte folgt ein positiver Rest, sobald der feste Punkt verschieden ist und der Lipschitzfaktor L<1 gilt: δ≥(1−L)|b−b_br|.
+
+Am aktuellen S2-Registerwert 1,8646997646 ist der Rest Φ≈1,89808·10⁻⁴. Die historische Brücke schließt somit exakt bei ihrer eigenen Wurzel, für deren Exponenten und Korrekturform die Modellannahmen weiter bestehen. Sie schließt weder den gerundeten Readout noch den aktuellen Registerwert exakt. Der kontraktive Eintritt ist von exaktem Verschwinden zu unterscheiden.

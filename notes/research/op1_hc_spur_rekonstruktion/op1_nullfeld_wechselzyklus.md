@@ -1,0 +1,9 @@
+# OP1: Stabiler Zweitakt aus beiden Nullfeldgeneratoren
+
+Basis 94211556. H296 A5 und H285 geben für x=|B|/|E| den Fluss x'=(a+b)+(a−b)x² und seine Möbius-Darstellung. Die beiden Nullgeneratoren a=±b mit b>0 ergeben auf der nichtnegativen Halbachse die Einzeloperationen U_c(x)=x+c und V_d(x)=x/(1+dx) bei positiv integrierten Stärken c,d. Geprüft wird als zusätzliche Kaskadenregel der regelmäßig wiederholte Zweitakt U_c gefolgt von V_d.
+
+Der Zyklus F(x)=(x+c)/(1+d(x+c)) hat für c,d>0 genau einen positiven Fixpunkt x_L. Seine Gleichung ist d x_L(x_L+c)=c. Da F′≤(1+cd)^−2<1 auf der nichtnegativen Halbachse und F diese in sich abbildet, konvergiert die Iteration aus R=0 zu x_L. In der Zwischenphase liest man x_H=x_L+c. Die beiden Ablesungen erfüllen exakt x_L x_H=c/d. Damit ist die dokumentierte Spiegelbedingung x_M x_T=1 auf dieser Lesart genau äquivalent zu gleichen integrierten Stärken c=d=s.
+
+Unter dieser Symmetrie liegt x_L=(sqrt(s²+4)−s)/2 in (0,1), x_H=1/x_L und der Lorentz-Faktor ist sqrt(s²+4)/s. Somit entsteht ein stabiler asymmetrischer Phasenzustand aus zwei einzeln parabolischen Schritten. Der Registerwert benötigt s=1,2707431260. Als direkter Vergleich liefert s=1 den Faktor sqrt(5), und s=ln 3 (entsprechend zwei Einzelschritten der Tiefe 1/2 ln 3 bei b=1) liefert 2,0770512268. Beide Stärken sind Vergleichswahlen. Die Spiegelung legt Gleichheit, aber keinen gemeinsamen Betrag fest.
+
+Wolfram prüft den Fixpunkt, die zyklische Spiegelrelation und die Zahlen. Der Beweis betrifft stroboskopische Ablesungen der ausdrücklich gewählten Folge und keine Gleichgewichtsauslese einer einzelnen Nullwand. Ein tatsächlicher Kaskadenbeleg müsste beide Schritte, den Ablesezeitpunkt und eine eigenständige Normierung von s festlegen. Diese Route liefert die M/T-Reziprozität bedingt, aber keine unabhängige Bestimmung von β_sym.
