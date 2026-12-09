@@ -395,8 +395,13 @@ die Wolfram-Gegenproben.
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k787 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
-  (k784b, 12 Kontrollen bestanden, kein sympy-Aufruf) geliefert — nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe; die Engine-Aktivierung steht aus
+- Wolfram-Gegenproben: k771–k775 und k776–k787 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787 zusätzlich als mpmath-Zweitimplementierung**
+  (k784b, 12 Kontrollen; k787b, 11 Kontrollen C0–C10: Operator-Identität numerisch über 206 Winkel mit Abweichung < 10⁻⁴⁵ auf handgeschriebener
+  2×2-Matrixarithmetik, Anker/Blatt-Zeile exakt auf beiden Seiten, positive Familie genau k = 4, konjugierte Familie kein k in −1000…1000 mit
+  exaktem Fraction-Strukturargument, β⁻ deckt sich zu 4 Stellen mit dem k777-Gegensinn-Wert 0,4587 — kein sympy-Aufruf) geliefert — nicht als die
+  AGENTS.md-vorgesehene Wolfram-Gegenprobe; die Engine-Aktivierung steht aus
   (Container + Lizenz-Volume bereit, IPv6-Problem behoben). Nebenbefund k784b C11: sympy `N(,30)` rundete die 30. Stelle von β um 1 zu hoch (…769 statt
-  …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt.
+  …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. k787b fand außerdem im k787-Dateikopf ein
+  veraltetes Reststück des korrigierten Signfehlers („cos·j − sin·k" in den Vorab-Kriterien; der Code assertioniert die richtige +sin-Version) — als
+  KORREKTUR im k787-Kopf vermerkt, keine Rechenabweichung.
 - Nächste freie Nummern ab H540, k788, Punkt 106; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.

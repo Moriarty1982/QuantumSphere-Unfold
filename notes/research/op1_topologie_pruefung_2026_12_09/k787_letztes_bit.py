@@ -33,7 +33,11 @@ Eingaben (nur Bestand bzw. exakt Gestandenes):
       I2 durch k776 P2 getragen.
 
 Vorab-Kriterien (vor der Rechnung festgelegt):
-    P1  Operator-Identitaet (exakt): Ad_d(theta)*j = cos(theta)*j - sin(theta)*k
+    P1  Operator-Identitaet (exakt): Ad_d(theta)*j = cos(theta)*j + sin(theta)*k
+        [KORREKTUR 09.12.2026, k787b: dieses Kopfstueck nannte urspruenglich
+        "cos*j - sin*k" - ein Rest des im ersten Versuch korrigierten
+        Signfehlers; der Code unten assertioniert die richtige +sin-Version,
+        von k787b numerisch auf 206 Winkeln bestaetigt (Abweichung < 1e-45)]
         und Ad_d(theta)*k = sin(theta)*j + cos(theta)*k fuer ALLGEMEINES theta
         (symbolisch). Kraeuselung (Ad_d(K*ℓ)) und Monodromie (Ad_d(pi)) sind
         DENSSELBEN Operator-Familie - der Identifikations-Kern von

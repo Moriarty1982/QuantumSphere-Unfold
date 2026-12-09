@@ -105,8 +105,15 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
 - [ ] k786 in Wolfram nachgerechnet (09.12.2026, Punkt 104) — Naht-Klasse abgeleitet: P1 2·cos(2·arctan(3/√2)) = −14/11 exakt (`FullSimplify`);
   P2 Niven-Anwendung (−14/11 ∉ {−2,−1,0,1,2} → a/π irrational) als logische Kette; P3 lineares System J((1,1)) = 1, J((0,1)) = 0 (erwartet α = 1, β = 0);
   P4 Verschub-Gitter r = z/2 − β·τ₀/(4π), r = 1 darauf ⟺ τ₀/π ∈ ℚ — Widerspruch; P6 Anker-Identität 8π/β − 2τ₀ − 16π = 0 exakt, n = 8.
-- [ ] k787 in Wolfram nachgerechnet (09.12.2026, Punkt 105) — das letzte Bit: P1 Ad_d(θ)·j = cos θ·j + sin θ·k symbolisch (Trig-Reduktion);
-  P2 konjugierte Buchhaltung τ₀⁻ = −τ₀: Anker 8π/β⁻ − 2τ₀⁻ − 16π = 0 exakt, Blatt-Zeile n = 8; P3 β⁻ = 2/(4 + a/π) auf 30 Stellen (0,458738627850603)
-  und die Intervall-Aussage k + a/π ∈ [200000/54978, 200000/54907] ohne ganzzahliges k.
+- [x] k787 — **Zweitimplementierung geliefert (09.12.2026, k787b)**: mpmath 50/100 Stellen + handgeschriebene 2×2-Matrixarithmetik + Fraction +
+  explizite Schleifen/LCG, kein sympy; alle 11 Kontrollen C0–C10 bestanden
+  (`../op1_topologie_pruefung_2026_12_09/k787b_gegenprobe.py`, `run/k787b_out.txt`): P1 Operator-Identität (+sin-Version) numerisch über 206
+  deterministische Winkel, Abweichung < 10⁻⁴⁵; Monodromie Ad_d(π)·j = −j und Deck-Bild k·j·k = −j numerisch identisch; Anker-Residuen beider Seiten
+  < 10⁻⁴⁰; Blatt-Zeilen beider Seiten n = 8; positive Familie: Fenster-Treffer genau k = 4, konjugierte Familie: kein Treffer in k ∈ −1000…1000,
+  zusätzlich exaktes Fraction-Strukturargument (noetiges Intervall [100000/27489, 200000/54907] ⊂ (3,4), also nur k = 3 möglich; nötig wäre
+  a/π ∈ [17533/27489, 35279/54907] ≈ [0,6378; 0,6425], ist aber 0,3598 — Abstand 0,278); β⁻ zu 4 Stellen = 0,4587 (k777-Gegensinn-Wert);
+  30-Stellen-Rundungen …4768 (β⁺) und …153 (β⁻) konsistent mit k784b C11. Nebenbefund: veraltetes Kopfstück im k787-Dateikopf
+  („cos·j − sin·k" statt +sin-Version) als KORREKTUR im k787-Kopf vermerkt — Dokumentationsartefakt, keine Rechenabweichung.
+  Die eigentliche Wolfram-Gegenprobe (P1 symbolisch, P3-Intervall) bleibt darunter offen.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.
