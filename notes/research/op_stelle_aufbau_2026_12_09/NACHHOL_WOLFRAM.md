@@ -115,5 +115,6 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
   30-Stellen-Rundungen …4768 (β⁺) und …153 (β⁻) konsistent mit k784b C11. Nebenbefund: veraltetes Kopfstück im k787-Dateikopf
   („cos·j − sin·k" statt +sin-Version) als KORREKTUR im k787-Kopf vermerkt — Dokumentationsartefakt, keine Rechenabweichung.
   Die eigentliche Wolfram-Gegenprobe (P1 symbolisch, P3-Intervall) bleibt darunter offen.
+- [ ] k788 in Wolfram nachgerechnet (09.12.2026, Punkt 106) — Registrierung des Bits (H540): Pfadmodell U_s(f) = e^{i·s·π·f/2}·[cos(s·π·f/2)·I − i·sin(s·π·f/2)·X] exakt; P1 U_s(1) = X für beide s (`FullSimplify`); P2 U_s(½)·B− = e^{i·s·π/2}·B− (Phase ±i) und Nicht-Global-Äquivalenz der Teildurchgangs-Operatoren; P3 V8-Herleitung P(wandfrei) = (1+s)/2 (Teildurchgang f = ½, Eingang B−, π/2-Shunt) bzw. ½ ohne Shunt.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

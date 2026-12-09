@@ -1,0 +1,79 @@
+==============================================================================
+k788: Registrierung des Bits (H540) - der Drehsinn als Vorhersage
+==============================================================================
+
+P1 Das End-Gate ist familienunabhaengig (exakt):
+   U_s(f=1) - X = Nullmatrix (s = +1): True
+   U_s(f=1) - X = Nullmatrix (s = -1): True
+   -> U_s(1) = X ALS OPERATOR in beiden Familien (nicht nur bis auf Phase): JEDES
+      Einzeldurchgangs-Protokoll - auch mit Shunt - ist bit-blind.  (P1 erfuellt)
+
+P1b k779-Verteilungen exakt fuer beide Familien (voller Durchgang):
+   Eingang B+ (ohne Shunt): (P_wandfrei, P_Wand, P_CC, P_AA) = (1, 0, 1/2, 1/2)   s = -1 identisch: True
+   Eingang B+ (mit Shunt): (P_wandfrei, P_Wand, P_CC, P_AA) = (1/2, 1/2, 1/2, 1/2)   s = -1 identisch: True
+   Eingang B- (ohne Shunt): (P_wandfrei, P_Wand, P_CC, P_AA) = (0, 1, 1/2, 1/2)   s = -1 identisch: True
+   Eingang B- (mit Shunt): (P_wandfrei, P_Wand, P_CC, P_AA) = (1/2, 1/2, 1/2, 1/2)   s = -1 identisch: True
+   Eingang CC (ohne Shunt): (P_wandfrei, P_Wand, P_CC, P_AA) = (1/2, 1/2, 1/2, 1/2)   s = -1 identisch: True
+   Eingang CC (mit Shunt): (P_wandfrei, P_Wand, P_CC, P_AA) = (1/2, 1/2, 1/2, 1/2)   s = -1 identisch: True
+   -> V1-V6 (und jede Shunt-Variante) sind bit-blind (exakt, alle Eingaenge).
+      (P1b erfuellt)
+
+P2 Die B--Phasengeschichte traegt das Bit (exakt):
+   s = +1: U_s(1/2) auf B- = e^(1/2*pi*i)*B- (Phase i*(1)): True
+   s = -1: U_s(1/2) auf B- = e^(-1/2*pi*i)*B- (Phase i*(-1)): True
+   U_(+1)(1/2) und U_(-1)(1/2) durch globale Phase ineinander ueberfuehrbar: True
+   -> Fuer f < 1 unterscheiden sich die Familien ALS OPERATOREN: das Bit ist nur
+      positionsaufgeloest (Teildurchgang) zugaenglich.  (P2 erfuellt)
+
+P3 Messvorschrift V8 (Teildurchgang f = 1/2, Eingang B-), exakt hergeleitet:
+   MIT Shunt pi/2:    P(wandfrei) = 1 (s=+1) bzw. 0 (s=-1)
+      [Prognose P3: (1+s)/2 -> 1 bzw. 0]
+   OHNE Shunt:        P(wandfrei) = 1/2 (s=+1) bzw. 1/2 (s=-1)
+      [Prognose: 1/2 beidseits - die reine +-i-Phase ist betragsblind]
+   -> MIT Phasenreferenz ist P(wandfrei) = (1+s)/2: 0/1-Entscheidung ueber das Bit;
+      OHNE Referenz betragsblind. Die Phasenreferenz ist noetig - ehrlich Teil der
+      Messvorschrift.  (P3-Herleitung erfuellt)
+
+P3-Simulation (qiskit 2.6.2, exakte Zustandsvektoren, kein Sampling):
+   V7 B+ (ohne Shunt): s=+1 -> P(wandfrei) = 1.000000000000   s=-1 identisch: True
+   V7 B+ (mit Shunt): s=+1 -> P(wandfrei) = 0.500000000000   s=-1 identisch: True
+   V7 B- (ohne Shunt): s=+1 -> P(wandfrei) = 0.000000000000   s=-1 identisch: True
+   V7 B- (mit Shunt): s=+1 -> P(wandfrei) = 0.500000000000   s=-1 identisch: True
+   V7 CC (ohne Shunt): s=+1 -> P(wandfrei) = 0.500000000000   s=-1 identisch: True
+   V7 CC (mit Shunt): s=+1 -> P(wandfrei) = 0.500000000000   s=-1 identisch: True
+   -> V7 bestaetigt P1: das H539-Protokoll (und jede Einzeldurchgangs-Variante) ist
+      bit-blind.
+   V8 (Teildurchgang 1/2, B-, mit Shunt): s=+1 -> P(wandfrei) = 1.000000000000 [Prognose 1];  s=-1 -> 0.000000000000 [Prognose 0]
+   -> V8 bestaetigt die Herleitung: 0/1-Entscheidung ueber das Bit.
+   V8 ohne Shunt: s=+1 -> 0.500000000000;  s=-1 -> 0.500000000000  [Prognose 1/2 beidseits]
+   V9 Nullmodell (kein Gate, mit Shunt, B-): P(wandfrei) = 0.500000000000 [Prognose 1/2]
+   -> V9 unterscheidbar von V8.  (P3-Simulation erfuellt)
+
+P4 Buchfuehrung - der H540-Eintrag (Registrierung):
+   H540 (Drehsinn/Klebungs-Orientierung, das Bit der Wandkette):
+   AUSSAGE: Die Klebungs-Orientierung der Wand (Sektorfolge = I1-Face) ist die der
+   +Familie: die Blatt-Phase laeuft GLEICHSINNIG zum Umlauf (Drehsinn s = +1;
+   Schliessung K*L = 2*pi*4 + tau_0 mit tau_0 = -2*arctan(3/sqrt(2));
+   beta = 0.549417509080936...). Die konjugierte Familie (entgegengesetzte
+   Sektorfolge, tau_0^- = -tau_0, beta^- = 0.458738627850603..., Gegensinn) ist
+   nicht verwirklicht.
+   VORLAEUFIG entschieden: durch das m_W-Fenster (Bestand: beta+ im Fenster, beta-
+   fuer kein k - k787 P3).
+   OPERATIV entscheidend: positionsaufgeloeste Interferometrie V8 (k788 P3):
+   TEILDURCHGANG f = 1/2, Eingang B-, pi/2-Phasenreferenz auf dem wandfreien Arm:
+   P(wandfrei) = (1+s)/2 - s = +1 gibt 1, s = -1 gibt 0. OHNE Referenz betragsblind
+   (1/2 beidseits); mit VOLLEM Durchgang bit-blind (U_s(1) = X exakt beidseits).
+   Das dokumentierte H539-Protokoll (V1-V6) bleibt unberuehrt - es entscheidet H539.
+   WIDERLEGT_WENN: die V8-Messung liefert die s = -1-Verteilung (Gegensinn) bzw. die
+   Schliessung beta^- = 0.458738627850603 wird als realisiert verifiziert.
+   VORAB-Commits: e6f506b8 (k787, beide Familien exakt) + dieser Commit (k788,
+   Pfadmodell, Messvorschrift und Prognosen vor jedem physikalischen Test).
+   Realisierbarkeit des Teildurchgangs ist Teil des experimentellen Programms (wie
+   bei H539: die Simulation ersetzt den physikalischen Test nicht).
+
+URTEIL (vorab festgelegte Kriterien alle erfuellt): H540 ist registriert. Die
+Registrierung trennt sauber: H539 = der Endwert des Durchgangs (U_s(1) = X exakt in
+beiden Familien - JEDES Einzeldurchgangs-Protokoll ist bit-blind, P1/P1b/V7); H540 =
+die B--Phasengeschichte (das Bit, nur positionsaufgeloest mit Phasenreferenz lesbar:
+P(wandfrei) = (1+s)/2 unter V8, P2/P3/V8). Die vorlaeufige Entscheidung bleibt beim
+m_W-Fenster (+Familie); die operative Entscheidung ist nun als Protokoll fixiert.

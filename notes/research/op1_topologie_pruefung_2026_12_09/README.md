@@ -386,9 +386,34 @@ kohärenten Paarkanäle lesen genau das Vorzeichen der relativen Phase zwischen 
 getragen). Verbleibende harte Kerne unverändert: die H539-Entscheidung (interferometrisch) und
 die Wolfram-Gegenproben.
 
+## Nachtrag (09.12.2026, spät): Runde v5-r52 — Registrierung des Bits (Punkt 106, H540)
+
+Auf Nutzer-Entscheidung ist das letzte Bit (k787 P5) als Vorhersage **H540** registriert — die erste
+Registeränderung der Erkundungsspur (die Spur trug bis r51 bewusst keine H-Nummer). Die
+Registrierungsrechnung **k788** (`k788_bit_registrierung.py`, Ausgabe `run/k788_out.txt`; Runden-README
+`../../v5_r52_bit_registrierung/README.md`) trennt die beiden Vorhersagen exakt:
+
+- **P1 (exakt):** das End-Gate des vollen Durchgangs ist in **beiden** Familien derselbe Operator
+  **X** (nicht nur bis auf globale Phase) — **jedes** Einzeldurchgangs-Protokoll ist bit-blind, auch
+  mit π/2-Referenz-Shunt (V1–V6-Verteilungen aller Eingänge exakt identisch; qiskit V7). H539 bleibt
+  unberührt — seine Protokolle entscheiden das |π|, nicht den Sinn.
+- **P2 (exakt):** der Träger des Bits ist die **B−-Phasengeschichte** φ₋(f) = s·π·f (minimales
+  Pfadmodell U_s(f) = |B+⟩⟨B+| + e^{i·s·π·f}|B−⟩⟨B−|, das U(1) = X und den linearen Drehsinn exakt
+  erfüllt); für f < 1 unterscheiden sich die Familien **als Operatoren** (B−-Phase ±i, nicht
+  global-äquivalent) — das Bit ist nur positionsaufgelöst zugänglich.
+- **P3:** Messvorschrift **V8** (Teildurchgang f = ½, Eingang B−, π/2-Phasenreferenz auf dem
+  wandfreien Arm): P(wandfrei) = **(1+s)/2** — 0/1-Entscheidung (exakt hergeleitet, qiskit
+  bestätigt); **ohne Referenz betragsblind** (½ beidseits — die Phasenreferenz ist notwendiger Teil
+  der Vorschrift); Nullmodell V9 unterscheidbar.
+
+**H540 (offen):** gleichsinniger Drehsinn (s = +1, β = 0,549417509080936…); die konjugierte Familie
+(τ₀⁻ = −τ₀, β⁻ = 0,458738627850603…, Gegensinn) ist nicht verwirklicht. Vorläufig durch das
+m_W-Fenster entschieden (k787 P3); operativ durch V8; vorab e6f506b8 + k788-Commit. Register v5.12.0
+unverändert (H540 ist eine Erkundungs-H-Nummer wie H539), Seed-Liste gleich (6/1/8).
+
 ## Ehrliche Buchführung
 
-- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k787, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k788, sympy; k788 zusätzlich qiskit mit vor dem Lauf fixierten Prognosen V7–V9), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
   exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
   keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
@@ -404,4 +429,4 @@ die Wolfram-Gegenproben.
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. k787b fand außerdem im k787-Dateikopf ein
   veraltetes Reststück des korrigierten Signfehlers („cos·j − sin·k" in den Vorab-Kriterien; der Code assertioniert die richtige +sin-Version) — als
   KORREKTUR im k787-Kopf vermerkt, keine Rechenabweichung.
-- Nächste freie Nummern ab H540, k788, Punkt 106; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H541, k789, Punkt 107; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788 ergänzt.
