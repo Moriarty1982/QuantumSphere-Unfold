@@ -1,0 +1,14 @@
+tu=Tuples[Range[0,2],3]; pp=Permutations[Range[0,2]];
+ix[p_]:=First[FirstPosition[tu,p]];
+good=Total[UnitVector[27,ix[#]]& /@ pp]/Sqrt[6];
+emb=Transpose[Join[{good},Table[UnitVector[27,ix[{j,j,j}]],{j,0,2}]]];
+u=RotateRight[IdentityMatrix[3]]; id=IdentityMatrix[3];
+us={KroneckerProduct[u,id,id],KroneckerProduct[id,u,id],KroneckerProduct[id,id,u]};
+h=Total[Flatten[Table[us[[i]].Transpose[us[[j]]]+us[[j]].Transpose[us[[i]]],{i,1,2},{j,i+1,3}],1]];
+m=FullSimplify[Transpose[emb].h.emb];
+es={-3,0,6}; id4=IdentityMatrix[4];
+pro[e_]:=Dot@@Table[(m-k id4)/(e-k),{k,DeleteCases[es,e]}];
+Print[FullSimplify[Table[{e,Tr[pro[e]],pro[e][[1,1]]},{e,es}]]];
+Print[FullSimplify[Sum[pro[e],{e,es}]-id4]];
+Print[m];
+Print[FullSimplify[DeleteDuplicates[h.emb-emb.m]]];

@@ -1,0 +1,12 @@
+y=1413472514173469379045725198356247/10^32;
+g0=18636622498890612923572383628970029/10^34;
+f[t_]:=t/(2 Pi) (Log[t/(2 Pi)]-1);
+Print[FullSimplify[Series[(f[t (1+e)]+f[t (1-e)])/2-f[t],{e,0,6}],t>0]];
+w[e_]:=((1+e) Log[1+e]+(1-e) Log[1-e])/2;
+fresh[g_]:=y/(2 Pi g) w[g^-2];
+carry[g_]:=g fresh[g];
+ar[g_]:=y/(4 Pi g^5);
+boost[g_]:=Log[3(g-1)/(g+1)]/2;
+Print[N[{ar[g0],fresh[g0],carry[g0],fresh[g0]/ar[g0]-1},16]];
+Print[Table[g/.FindRoot[-k[g]==boost[g],{g,19/10},WorkingPrecision->24],{k,{fresh,carry}}]];
+Print[N[Table[(-Im[PolyGamma[1,1/4+I t/2]]/(4 Pi))/(1/(2 Pi t)),{t,{y,y/g0}}],16]];

@@ -1,0 +1,12 @@
+w=-1/2+I Sqrt[3]/2;
+u={{0,0,1},{1,0,0},{0,1,0}}; z=DiagonalMatrix[{1,w,w^2}];
+basis=Tuples[Range[3],3]; id=IdentityMatrix[3];
+perm[p_]:=Table[Boole[a==b[[p]]],{a,basis},{b,basis}];
+ops[m_]:=Table[KroneckerProduct@@ReplacePart[{id,id,id},j->m],{j,3}];
+pair[m_]:=With[{o=ops[m]},Total[Flatten[Table[o[[i]].ConjugateTranspose[o[[j]]]+o[[j]].ConjugateTranspose[o[[i]]],{i,1,2},{j,i+1,3}],1]]];
+x=pair[u]; y=pair[z]; s=perm[{2,1,3}]; t=perm[{1,3,2}];
+zero[m_]:=Union[Flatten[FullSimplify[m]]];
+Print[{zero[s.x.s-x],zero[s.y.s-y],zero[t.x.t-x],zero[t.y.t-y]}];
+alt=Total[Table[Signature[p] perm[p],{p,Permutations[Range[3]]}]]/6;
+eq=DiagonalMatrix[Boole[SameQ@@#]& /@ basis];
+Print[{Tr[alt],zero[x.alt+3 alt],zero[y.alt+3 alt],zero[eq.alt]}];

@@ -1,0 +1,5 @@
+# Historische Ports und unabhängige Registerkopien
+
+Historische HC-Ports: r04.1 in sources/research/parts/v490-post-release-layers.tex, C_HC=(I+σ_x)/2 und A=(I−σ_x)/2, beide Rang eins. Die H297-Frame-Auslese verwendet (I+σ_z)/2. Die HC-Ports zeigen für beide Frames 1/2:1/2 (H297, Tabelle V1). Die gekoppelte Singulett–Triplett-Auslese hat Ränge 1 und 3. Ein invertibler Transport der Ports auf demselben Raum erhält die Ränge.
+
+Für zwei unabhängige Register mit Bloch-Koordinaten z und q entlang der H297-Achse gilt Tr[(ρ_z⊗ρ_q) Swap]=(1+zq)/2. Somit ist der Singulettanteil (1−zq)/4 und die Exchange-Auslese D=I−2 Swap ergibt −zq. Auf identischen Kopien ist die Auslese −z². Wolfram liefert für P und R entsprechend 0 und −1. Für +1 in P braucht man Singulettgewicht 1/2 statt 1/4. Das ist bei unveränderten Einzelregistern möglich, wenn man eine Korrelation ergänzt, etwa die gleiche Mischung aus dem Singulett und dem normierten Triplettprojektor. Diese Ergänzung ist in der historischen Portdefinition nicht enthalten.

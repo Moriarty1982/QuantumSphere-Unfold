@@ -1,0 +1,5 @@
+# Gegenport-Auswahl nach Bündelprojektion
+
+Die statistische OP1-Rekonstruktion r17.5 liest bosonische Bündel über den symmetrischen Tensorraum und zählt ausgerichtete Zustände als Extremdublett. Der Gegenport-Projektor Q auf span(CA,AC) entfernt gerade dieses Extremdublett span(CC,AA). Im Raum der beiden Gegenport-Reihenfolgen enthält Q genau einen symmetrischen und einen antisymmetrischen Zustand.
+
+Für P=I/4 und R=|00><00| auf der H297-Besetzungsachse bestätigt Wolfram: Q nach Symmetrisierung hat bezogen auf den ursprünglichen Paarzustand Annahme 1/4 in P und 1/2 in R. Der bedingte Austauschwert ist in beiden −1. Lässt man im Paarfilter Q(Sym+t Alt) die antisymmetrische Amplitude mit relativem Faktor t zwischen 0 und 1 durch, wird die bedingte P-Auslese (3t²−1)/(1+t²), während R bei −1 bleibt. P erreicht +1 genau bei gleicher Transmission beider Austauschsektoren. Die Lesart mit Extremdublett und die Lesart mit Gegenport-Auswahl definieren somit verschiedene Zählungen. Eine historische Verwendung des zweiten Filters ist in den geprüften Passagen nicht belegt.

@@ -1,0 +1,12 @@
+id=IdentityMatrix[4];
+bp={1,0,0,1}/Sqrt[2]; bm={1,0,0,-1}/Sqrt[2];
+q=DiagonalMatrix[{0,1,1,0}]; e=DiagonalMatrix[{1,0,0,0}]; f=DiagonalMatrix[{0,0,0,1}];
+px[v_]:=Outer[Times,v,v]; elem[m_]:=FullSimplify[{{bp.m.bp,bp.m.bm},{bm.m.bp,bm.m.bm}}];
+Print[{elem[e.px[bm].e+f.px[bm].f],elem[e.px[bp].e+f.px[bp].f]}];
+odd=Outer[Times,bp,bm]; tw=Reverse[id];
+Print[{tw.odd.tw+odd,Transpose[odd].odd==px[bm]}];
+channel[r_,p_]:=q.r.q+p odd.r.Transpose[odd];
+Print[FullSimplify[Table[{Tr[channel[r,p]],bp.channel[r,p].bp},{r,{id/4,ConstantArray[1/4,{4,4}]}}]]];
+gh=18636622498890612923572383628970029/10^34;
+cc=1/(4 gh^2);
+Print[N[Table[2/(1+cc+v p),{v,{3/(4 gh^2),(1-1/gh^2)/4}},{p,{0,1/2,1}}],16]];

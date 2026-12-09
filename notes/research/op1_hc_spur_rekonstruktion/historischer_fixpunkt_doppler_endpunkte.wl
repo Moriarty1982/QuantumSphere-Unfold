@@ -1,0 +1,11 @@
+gh=18636622498890612923572383628970029/10^34;
+y=Im[N[ZetaZero[1],40]];
+w[e_]:=((1+e)Log[1+e]+(1-e)Log[1-e])/2;
+eta[g_]:=ArcCosh[g]/2;
+win[g_,n_]:=Tanh[n eta[g]]/g^2;
+rest[g_,n_]:=y/(2 Pi g) w[win[g,n]];
+boost[g_]:=Log[3(g-1)/(g+1)]/2;
+Print[FullSimplify[Exp[{a,-a}]/Cosh[a],Element[a,Reals]]];
+Print[Table[N[{Tanh[n eta[gh]], y/gh(1+{-1,1} Tanh[n eta[gh]]),win[gh,n],rest[gh,n]},16],{n,{1,2}}]];
+Print[Table[g/.FindRoot[-rest[g,n]==boost[g],{g,19/10},WorkingPrecision->24],{n,{1,2}}]];
+Print[N[2 Pi gh/y (y/(4 Pi gh^5)),16]];

@@ -1,0 +1,7 @@
+# Getrennte Skalierung von Ordinate und Restpotenz
+
+Die archivierte Form wird als Betrag y₁/(4π d₁ d₄⁴) getestet, mit d₁ für die Umrechnung der Ordinate und d₄ für den Skalierungsfaktor der Restpotenz. Für jede Stelle kommen die dokumentierten Formen μ, cosh η und exp η in Frage, mit cosh(2η)=μ. Nur μ an beiden Stellen ist die archivierte Gleichung. Die übrigen Einträge sind Gegenproben unter der Annahme, dass beide Faktoren überhaupt als Frame-Umrechnungen interpretiert werden können.
+
+Wolfram löst jeweils gegen den unveränderten Archiv-Boost. Zeilen und Spalten folgen derselben Faktorfolge. Die Diagonale ist 1,86366224988906, 1,09391514556977 und 1,85947466057101. Beide gemischten Fälle aus μ und exp η liegen nahe am Archivwert (1,86020397731713, 1,86270654777904). Die Lorentz-Nachbarlesart ergibt auch bei gezielter Mischung deutlich kleinere Werte (bis höchstens 1,7675999612 in allen Fällen mit cosh η). Das maximale numerische Residuum der neun gefundenen Lösungen beträgt rund 1,65·10⁻¹⁹; globale Eindeutigkeit aller neun Gleichungen wurde nicht geprüft.
+
+Wird der historische Zielwert fest vorgegeben und cosh η an beiden Stellen benutzt, müsste die Restpotenz etwa 16,34326 betragen. Mit exp η an beiden Stellen wären es 4,04329. Diese Inversion erklärt die zahlenmäßige Nähe der Doppler-Varianten, liefert aber keine historische Rechtfertigung für einen Wechsel der Skalierungsregel innerhalb der Formel.
