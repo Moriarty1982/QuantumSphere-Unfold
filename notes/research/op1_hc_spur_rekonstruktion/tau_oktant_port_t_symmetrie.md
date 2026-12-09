@@ -1,0 +1,7 @@
+# Porttausch und Anfangsfilter
+
+In der Basis B±=(CC±AA)/√2, S±=(CA±AC)/√2 ist der gemeinsame Porttausch T⊗T diagonal mit Vorzeichen (+,−,+,−). Ein gegensinniger Schritt mit anschließender Gegenportauswahl überträgt aus dem Gleichportraum ausschließlich B+ in S−. Der Anfangsfilter sei die Identität auf S± und habe auf B± die Matrix {{e,h},{j,f}}. Für reelle Amplituden bestätigt Wolfram P=(1+c+v(e²+h²))/4 und R=(1+v e²)/2. c und v sind die Durchlassfaktoren aus der vorherigen Rechnung. Für komplexe Einträge treten die entsprechenden Betragsquadrate auf, da die ursprünglichen P- und R-Zweige in der Auslese orthogonal sind.
+
+Ein einzelner Filteroperator, der mit T⊗T kommutiert, hat h=j=0. Er landet deshalb wieder bei der monotonen Untergrenze der gleichmäßigen Anfangsdämpfung. Eine Beimischung B−→B+ (h≠0) kann den Quotienten dagegen durch zusätzliche Annahme in P senken. Für e=0 erfordert der historische Zielwert |h|²=0,00545002 bei HC zuerst oder 0,00661080 bei Boost zuerst. Diese Werte wurden aus dem Ziel zurückgerechnet.
+
+Die Einschränkung betrifft einen einzelnen kommutierenden Filteroperator, der Gegenportzustände unverändert lässt. Eine als Ganzes symmetrische Quantenoperation kann zusätzliche Zweige enthalten, insbesondere einen unter T⊗T ungeraden Krausoperator. Symmetrie einer solchen Gesamtoperation schließt den Übergang nicht aus. Eine historische Realisierung dieses zusätzlichen Zweigs ist nicht belegt.

@@ -1,0 +1,5 @@
+# Singulett–Triplett-Auslese für das Frame-Register
+
+H518 dokumentiert R = (1,0) und P = (1/2,1/2) auf der gemeinsamen H297-Achse. Das sind Registerbesetzungen. Der Zwei-Spin-Operator D = −Σ σ_i ⊗ σ_i hat exakt Eigenwert −1 im symmetrischen Triplett und +3 im antisymmetrischen Singulett. Die Gewichte stammen aus der Spinaddition J = 1 bzw. 0. Wolfram bestätigt Spektrum und Projektorränge.
+
+Bedingte Realisierung: Ersetze den ersten Registerzustand durch P_Trip/3 und den zweiten durch P_Sing. Für Singulettbesetzung h ergibt die lineare Auslese −1+4h. Sie liefert −1 bei R und +1 bei P. Eine gleichmäßige Mischung über alle vier Spinzustände hätte dagegen h=1/4 und Auslese null. Die konkrete Zuordnung zu den Frame-Kanälen, das Vorzeichen von D relativ zum Uhrterm und die Kopplung D ⊗ X bleiben Eingaben. Sie folgen weder aus dem historischen Einzelfeld-Port C/A noch aus der Spinaddition. Der Austauschtest auf dem Drei-Spin-3/2-Träger bleibt damit gültig: Dort ist isotroper Austausch skalar. Die hier geprüfte Realisierung verwendet einen zusätzlichen Spinpaarraum.

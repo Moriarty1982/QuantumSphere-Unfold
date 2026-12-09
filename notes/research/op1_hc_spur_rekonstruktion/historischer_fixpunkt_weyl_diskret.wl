@@ -1,0 +1,10 @@
+gh=18636622498890612923572383628970029/10^34;
+gr=18646997646093725635278574167571967/10^34;
+y=Im[N[ZetaZero[1],40]]; z=Im[N[ZetaZero[2],40]];
+win[t_,e_]:=t {1-e,1,1+e};
+Print[N[{y,z},16]];
+Print[Table[N[{g^-2,win[y/g,g^-2],win[y,g^-2],(z-y)/y,g-1},16],{g,{gh,gr}}]];
+w[t_]:=t/(2 Pi) (Log[t/(2 Pi)]-1);
+theta[t_]:=Im[LogGamma[1/4+I t/2]]/Pi-t Log[Pi]/(2 Pi);
+central[f_,t_,e_]:=(f[t(1+e)]+f[t(1-e)])/2-f[t];
+Print[N[{central[w,y/gh,gh^-2],central[theta,y/gh,gh^-2],central[w,y,gh^-2],central[theta,y,gh^-2]},16]];

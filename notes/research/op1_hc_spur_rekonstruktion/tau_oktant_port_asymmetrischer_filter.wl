@@ -1,0 +1,17 @@
+u[a_]:={{Cos[a],-Sin[a]},{Sin[a],Cos[a]}};
+kk[a_]:=KroneckerProduct[u[a],u[-a]];
+q=DiagonalMatrix[{0,1,1,0}];
+d=IdentityMatrix[4]-2 IdentityMatrix[4][[{1,3,2,4}]];
+p=IdentityMatrix[4]/4;
+r=ConstantArray[1/4,{4,4}];
+k=q.kk[b].q.kk[a];
+stats[h_,rho_]:=With[{o=h.rho.Transpose[h]},FullSimplify[TrigReduce[{Tr[o],Tr[d.o]}]]];
+l=DiagonalMatrix[{e,1,1,f}];
+cc=Cos[2 a]^2 Cos[2 b]^2; vv=Sin[2 a]^2 Cos[2 b]^2;
+p0=(1+cc+vv (e^2+f^2)/2)/4; r0=(1+vv (e+f)^2/4)/2;
+Print[FullSimplify[TrigReduce[{stats[k.l,p][[1]]-p0,stats[k.l,r][[1]]-r0}]]];
+g[z_,c_,v_]:=2(1+z v/4)/(1+c+z v/2);
+gh=18636622498890612923572383628970029/10^34;
+gr=18646997646093725635278574167571967/10^34;
+Print[Table[N[With[{c=1/(4 h^2),vs={3/(4 h^2),(1-1/h^2)/4}},Table[{g[1,c,v],z/.First[Solve[g[z,c,v]==h,z]]},{v,vs}]],16],{h,{gh,gr}}]];
+Print[FullSimplify[D[g[z,c,v],z]]];

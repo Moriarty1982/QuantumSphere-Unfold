@@ -1,0 +1,11 @@
+gh=18636622498890612923572383628970029/10^34;
+y=Im[N[ZetaZero[1],40]]; a=y/(4 Pi);
+fac[g_]:={g,Cosh[ArcCosh[g]/2],Exp[ArcCosh[g]/2]};
+boost[g_]:=Log[3(g-1)/(g+1)]/2;
+k[g_,i_,j_]:=a/(fac[g][[i]] fac[g][[j]]^4);
+Print[Table[g/.FindRoot[-k[g,i,j]==boost[g],{g,8/5,2},WorkingPrecision->24],{i,3},{j,3}]];
+Print[N[Table[Log[a/(-boost[gh] fac[gh][[i]])]/Log[fac[gh][[j]]],{i,3},{j,3}],16]];
+Print[N[Table[k[gh,j,j],{j,3}],16]];
+Print[FullSimplify[(2/(1+g))^2,(g>1)]];
+roots=Table[g/.FindRoot[-k[g,i,j]==boost[g],{g,8/5,2},WorkingPrecision->24],{i,3},{j,3}];
+Print[Max[Abs[Flatten[Table[-k[roots[[i,j]],i,j]-boost[roots[[i,j]]],{i,3},{j,3}]]]]];

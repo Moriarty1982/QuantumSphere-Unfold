@@ -1,0 +1,10 @@
+wp=(1+b^2)/2; wm=(1-b^2)/2;
+f[t_]:=t (Log[t/(2 Pi)]-1)/(2 Pi);
+w[e_]:=((1+e) Log[1+e]+(1-e) Log[1-e])/2;
+Print[FullSimplify[{wp t (1+l)+wm t (1-l),wm t (1+l)+wp t (1-l)}]];
+sgn={-1,1};
+mc0[pol_]:=(1+pol b^2)/2 f[t(1+l)]+(1-pol b^2)/2 f[t(1-l)];
+Print[FullSimplify[Mean[mc0 /@ sgn]-f[t]==t w[l]/(2 Pi),t>0&&0<l<1]];
+g=18636622498890612923572383628970029/10^34;
+y=Im[N[ZetaZero[1],40]]; t0=y/g;
+Print[N[{0,2t0,t0 Log[2]/(2 Pi),t0 w[g^-2]/(2 Pi),g^2-1},16]];

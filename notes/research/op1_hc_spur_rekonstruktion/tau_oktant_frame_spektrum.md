@@ -1,0 +1,5 @@
+# Frame-Wechsel und Paarvorzeichen
+
+Im vollen 27-dimensionalen Labelraum haben X und Y das Spektrum (−3:6, 0:18, 6:3). Wolfram bestätigt zusätzlich verschiedene Nullmultiplizitäten für X+Y und Y−X (12 und 13). Ähnlichkeit, auch mit anschließender komplexer Konjugation, kann daher weder einen einzelnen Paarterm negieren noch den einen Hamiltonoperator 3I+Y±X in den anderen überführen. Eine Projektion oder andere Änderung des Operators fällt außerhalb dieses Tests.
+
+H297 und H518 verwenden ρ_P=I/2 und ρ_R=diag(1,0). Diese Register haben verschiedene Ränge. In einer linearen effektiven Hamiltonauslese H_eff(ρ)=3I+Y+Tr(ρD)X wären die gewünschten Koeffizienten +1 in P und −1 in R genau dann möglich, wenn D in dieser Basis die Diagonale (−1,3) hat. Im diagonalen Ansatz ist D=I−2σ_z damit eindeutig. Das ist eine nachträglich bestimmte Anforderung an eine Registerkopplung, keine historische oder native Herleitung. Eine thermische Auslese nach Mittelung über Hamiltonoperatoren und eine Mischung schon thermalisierter Registerzweige sind im Allgemeinen verschieden.

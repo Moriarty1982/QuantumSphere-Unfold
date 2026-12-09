@@ -1,0 +1,10 @@
+id=IdentityMatrix[2]; x=PauliMatrix[1]; b=Tuples[{0,1},2];
+s=Table[Boole[a==Reverse[c]],{a,b},{c,b}]; i4=IdentityMatrix[4];
+d=i4-2 s; q=(i4-KroneckerProduct[x,x])/2;
+sym=(i4+s)/2; alt=(i4-s)/2;
+p=i4/4; r=DiagonalMatrix[{1,0,0,0}];
+g=Table[Tr[a.b],{a,{sym,alt}},{b,{q, i4-q}}]; Print[g];
+stats[k_,rho_]:=With[{a=k.rho.k},{Tr[a],FullSimplify[Tr[d.a]/Tr[a]]}];
+Print[Table[stats[q.sym,rho],{rho,{p,r}}]];
+k=q.(sym+t alt);
+Print[Table[FullSimplify[stats[k,rho]],{rho,{p,r}}]];

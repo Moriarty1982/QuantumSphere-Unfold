@@ -1,0 +1,5 @@
+# Historische HC-Stufen als Vergleich für die Portdurchlässigkeit
+
+r10.1 und r11.1 dokumentieren den Einzelport-Überlebensfaktor cos²(π/6)=3/4. Probeweise als relative Durchlässigkeit p=(3/4)^n im Gegenportpaar gelesen, gibt er g=2/(1+p). Nahe am rekonstruierten historischen Ziel g*=1,86366224988906 liegt n=9 mit g=1,86031856422557 (−0,1794 %). Die exakte reelle Stufenzahl ist 9,090463984691624. Für den Registerwert ist sie 9,118952174161887. Die im historischen Stufenvergleich aufgeführte Stufenzahl 20 führt hier zu 1,99367762571096.
+
+Ein direkter Übergang p=sin² α mit den dokumentierten Winkeln π/6 und π/4 ergibt g=1,6 und 4/3. Der nötige Winkel wäre etwa 15,6924° für den historischen Fixpunkt bzw. 15,6266° für den Registerwert. Wolfram rechnet beide Vergleiche. Weder die Übertragung des Einzelportfaktors auf die relative Austauschtransmission noch die Wahl von neun Stufen ist historisch belegt. Ein gemeinsamer Einteilchenschritt kann den nötigen relativen Verlust nicht aus einer unitären Drehung erzeugen, da er mit dem Tausch kommutiert.
