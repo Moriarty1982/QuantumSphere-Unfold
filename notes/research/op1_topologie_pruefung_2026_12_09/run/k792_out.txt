@@ -1,0 +1,100 @@
+==========================================================================
+P0  Kontrollen
+==========================================================================
+tau0 = -2.26057132758039627934135781161
+c    = -0.359781100996228258933497725294   (= tau0/2pi)
+d    = 0.549306144334054845697622618461   (= 0.5*ln 3)
+Fenster [w1, w2] = [0.54907, 0.54978]  rational: 54907/100000, 27489/50000
+beta_plus = 2/(4+c) = 0.549417509080936107578387704768
+P0.a  beta_plus = 0.549417509080936…4768  (Regression k784/k791: OK)
+dist(pi, tau0 mod 2pi) = 0.881021326  (Anker k781 P4: pi ≠ tau0)
+beta = 2pi/L mit L = pi(k+c), k=4:  2pi/L = 0.549417509080936107578387704768 = beta_plus  OK
+
+==========================================================================
+P1  S³: Ring = Faser → Holonomie automatisch trivial; Meridian zweite Route
+==========================================================================
+P1.a  ∮_Faser α = 2*pi  ≡ 0 (mod 2π)  — exakt
+      n·α:  ∮ n·α = 2πn ≡ 0 (mod 2π) für ALLE n ∈ ℤ  — der Ring
+      ist automatisch trivial, KEIN Fenster-Input nötig.
+
+P1.b  ∮_Meridian α = 2π cos²χ = 2*pi*cos(chi)**2
+      2π cos²χ + 2π sin²χ = 2*pi  exakt → Phase ≡ ∓2π sin²χ (mod 2π)
+      = k791-P1-Wert (Kappenfluss-Route): deckungsgleich mod 2π. Zweite
+      unabhängige Ableitung → stärkt die Wolfram-Gegenprobe.
+
+P1.c  ∮_C α − ∮_Faser α = 2π cos²χ − 2π = -2*pi*sin(chi)**2
+      ∫_Annulus dα = -2*pi*sin(chi)**2   → Differenz exakt 0
+      (Stokes auf dem Schlauch-Annulus konsistent; die k791-Kappenroute
+       und die direkte Route sind dieselbe Geometrie.)
+
+==========================================================================
+P2  L(2,1)-Variante (k780 P3): Quotientenfaser halbe Länge, Meridian doppelt
+==========================================================================
+β = sin χ (h354 (i-a)) → sin²χ = β² = 0.301859599285
+      (Kontrolle: β² = 0.301859599285)
+P2.a  L(2,1) = S³/{±1} = Chern-2-Bündel (k780 P3): die Quotientenfaser
+      hat HALBE Länge (ψ ~ ψ+π) → Ring-Phase = π (nichttrivial!)
+P2.b  Meridian liftet doppelt (k781 P1, Bestand: Halbverschiebung) →
+      Meridian-Phase = 2·(∓2π sin²χ) = ∓4π sin²χ ≈ ∓3.79327959811 rad
+      (nichttrivial: weder ≡ 0 noch ≡ π)
+      Grenze: L(2,1) ist die offene k780-Variante; dokumentiert ist S³.
+
+==========================================================================
+P3  Ring-Kopplung: additive Schließung K·L + φ_ring ≡ τ₀ (mod 2π)
+==========================================================================
+P3   φ_ring = π   (L(2,1)-Skalar UND S³-Spinor)
+     → k ∈ [4.497599865, 4.502303912]
+     ganzzahlige k im Intervall: KEINE   (Margins 0.4976 / 0.497696)
+P3   φ_ring = π/2 (L(2,1)-Spinor)
+     → k ∈ [4.247599865, 4.252303912]
+     ganzzahlige k im Intervall: KEINE   (Margins 0.2476 / 0.747696)
+P3   → beide Ring-Kopplungen LEER (kein ganzzahliges k, Margins ≥ 0.24)
+     → auch die halbzhahlige Ring-Phase stirbt am Fenster.
+
+==========================================================================
+P4  Meridian-Kopplungs-Scans: K_perp·r ± f·sin²χ = z, f ∈ {½, 1, 2}
+==========================================================================
+Symbolische Zweige (sympy solve):
+   β = (-A - sqrt(A**2 + 4*f*sigma*z))/(2*f*sigma)
+   β = (-A + sqrt(A**2 + 4*f*sigma*z))/(2*f*sigma)
+   σ=+1:  β = [−A+√(A²+4fz)]/(2f)   (kleiner Ast, stetig gegen f→0)
+   σ=−1:  β = [A−√(A²−4fz)]/(2f)    (kleiner Ast; großer Ast β≈A/f ≫ Fenster)
+
+P4   f=1/2 (S³-Spinor-Meridian):  roh 2, gefiltert 0
+      Roh-Treffer (K=1, k=18, z=5) β=0.5497534471 r=4.8488856 → tot: z-Minimalität
+      Roh-Treffer (K=2, k=11, z=6) β=0.5496988048 r=2.9244578 → tot: z-Minimalität
+P4   f=1/2 (σ=−1):  roh 0, gefiltert 0
+P4   f=1   (k791-Referenz):  roh 1, gefiltert 0
+      Regression k791 P4b: Rohmitglied (2, 18, 10) β=0.5497534471 OK
+      nach Filtern LEER (k791-Stand reproduziert)
+P4   f=1   (σ=−1):  roh 0, gefiltert 0
+P4   f=2   (L(2,1)-Skalar-Meridian):  roh 2, gefiltert 0
+      Roh-Treffer (K=1, k=20, z=6) β=0.5494957861 r=5.3961088 → tot: z-Minimalität
+      Roh-Treffer (K=2, k=12, z=7) β=0.5494854905 r=3.1980657 → tot: z-Minimalität
+P4   f=2   (σ=−1):  roh 0, gefiltert 0
+
+==========================================================================
+P5  Bilanz: das 8er-Audit (Struktur × Kopplung × Loop) ist komplett tot
+==========================================================================
+  Struktur        Kopplung   Ring (L-Loop)              Meridian
+  S³ (k776, dok.) Skalar     2π ≡ 0 — trivial (P1)      ∓2π sin²χ — k791 tot (P1.b)
+  S³              Spinor ½   π → k-Intervall leer (P3)  Shift ½·sin²χ — Scan leer (P4)
+  L(2,1) (k780 P3) Skalar    π → k-Intervall leer (P3)  Shift 2·sin²χ — Scan leer (P4)
+  L(2,1)          Spinor ½   π/2 → k-Intervall leer (P3) Shift 1·sin²χ — Scan leer (P4=f=1 Ref.)
+
+Urteil: Die Wandkette ist in beiden Überlagerungsstrukturen (S³
+dokumentiert, L(2,1) = RP³ als k780-Variante) und beiden Kopplungs-
+stufen (Skalar, Spinor) HINTERGRUNDFREI. Die Schließungen (Θ ≡ π am
+Meridian, K·L ≡ τ₀ längs des Rings) sind rein wand-intern; die Abkopplung
+der Hintergrundphase (k791, Meridian) gilt jetzt in allen 8 Kombinationen.
+Korollar: die (1,1)-Kurve (Lichtlinie, h352) kombiniert beide Grund-
+phasen — ihre Hintergrundanteile sind durch dieselben Ausschlüsse gedeckt.
+
+Rest-Struktur (unverändert k791-Stand): Monodromie-Struktur + minimale
+Varianz (K_perp ≠ 0) + Rate {1,2} (ausgangsinvariant) + Abkopplung (jetzt
+vollständig) + Träger-Lesart (SA, getragen) + Bit H540 (offen).
+
+Grenzen: L(2,1) ist die offene k780-Variante; Spinor-Halbphasen unter der
+natürlichen ½-Kopplung; Wolfram-Gegenprobe k771–k792 steht aus.
+
+k792 fertig — alle Vorab-Kriterien erfüllt (P0–P5).
