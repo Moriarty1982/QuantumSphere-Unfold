@@ -125,14 +125,47 @@ Verzweigungslesart (k776), Monodromie-Chiralität (k777) und die Schichten-Äqui
 Abgleich mit einer vom β-Weg unabhängigen Größe: die Port-Phasen (Kugelbild, Kontrolle 5: p₊ = cos²α = 0,7681) und die Phasenproben der
 τ-Diffusion/Oktant-Auslese. Erst wenn eine dieser Größen den π-Sprung trägt, ohne am β-Weg mitgefittet zu sein, zählt die Schließregel als Test.
 
+## Nachtrag (09.12.2026): Rechnung k778 — der transversale π-Sprung ist exakt, aber nur interferometrisch testbar
+
+Skript `k778_pi_sprung_b_basis.py`, Ausgabe `run/k778_out.txt` (sympy, exakt; **nicht blind** — Vorab-Kriterien und Annahmen I1/I2 im Skriptkopf).
+Vier vorab festgelegte Prüfungen (P8–P11), **alle erfüllt**:
+
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| P8 Monodromie auf B± | Im Paarraum (Basis \|CC⟩, \|AA⟩) wirkt die Monodromie als Blattvertauschung CC ↔ AA; B± = (CC ± AA)/√2 sind ihre Eigenvektoren mit Eigenwerten +1/−1 — genau diag(+1, −1) in der B±-Basis | erfüllt, exakt |
+| P9 Achsenlage (Strangraum) | Φ± = (C ± A)/√2 liegen mit ⟨σ_z⟩ = ±1, ⟨σ_x⟩ = 0 exakt auf der b_S-Achse | erfüllt, exakt |
+| P10 Port-Weight invariant | b_C(σ_x ψ) = ψ†σ_x³ψ = ψ†σ_xψ allgemein; p₊ = (1 + b_C)/2 unverändert | erfüllt, exakt |
+| P11 Vorzeichenlokalisation | ψ = α·B+ + β·B− ↦ α·B+ − β·B−; Kohärenz ⟨B+\|ρ\|B−⟩ = αβ ↦ −αβ; Besetzungen in der B±-Basis unverändert, in der (CC,AA)-Basis als Paar vertauscht | erfüllt, exakt |
+
+**Raumtrennung (Korrektur des ersten Entwurfs, dokumentiert):** B± der Dephasierungs-Notiz sind **Paarzustände** (CC ± AA)/√2, nicht
+Strang-Superpositionen. Der erste k778-Entwurf baute B± aus den Strangpolen C, A — dort sind C und A aber Eigenvektoren von σ_x (keine
+Vertauschung), und P8 wäre falsch gewesen. Die korrekte Struktur: Strangraum (Pole C, A auf ±b_C; Superpositionen Φ± auf b_S) und Paarraum
+(Basis CC, AA; B± als Monodromie-Eigenvektoren). Die Dephasierungs-Notiz bestätigt die Zuordnung unabhängig: ihr Kraus-Operator √p\|B+⟩⟨B−\|
+wechselt genau unter der Austausch-Operation das Vorzeichen, unter der hier die Monodromie definiert ist.
+
+**Vorab-Annahmen (vor der Auswertung, im Skriptkopf):** I1 — Blatt e₊ = CC-Konfiguration, Blatt e₋ = AA-Konfiguration (k776 P2 liefert nur die
+Vertauschung, die Zuordnung ist Identifikation). I2 — die Monodromie ist Blattvertauschung, nicht Phasendrehung eines Einzelblatts; die Alternative
+M′ = diag(+1, −1) auf (CC, AA) würde B+ ↔ B− tauschen statt π zu geben und ist durch k776 P2 (Decktransformation, kein Phasentransport) ausgeschlossen.
+
+**Konsequenz 1 — der π-Sprung ist die erste echte Prüfvorhersage der Topologie-Spur.** Er lebt ausschließlich in der B−-Amplitude; keine Einzelmessung
+von Wahrscheinlichkeiten sieht ihn.
+
+**Konsequenz 2 — der in k777 vorgeschlagene Abgleich gegen Port-Phasen (p₊ = 0,7681) entfällt als Testgröße.** P10 zeigt: p₊ ist unter der Monodromie
+invariant, der nichtselektive HC-Port ist π-blind — verträglich mit der dokumentierten Nichtselektivität und H121, aber als Testkanal unbrauchbar.
+Auch die Paaroperator-Notiz misst nur Wahrscheinlichkeiten/Dämpfungsfaktoren (π-blind).
+
+**Konsequenz 3 — blinder Test für v5-r48:** interferometrischer Paarkanal. Überlagerung aus Wand-Arm und wandfreiem Arm, Rekombination, Projektion
+auf B±; Vorhersage: destruktive Interferenz im B−-Kanal, konstruktive im B+-Kanal. Als Schaltung umsetzbar (Qiskit 2.6.2 installiert): zwei Blätter +
+Wand-Durchgangs-Gate (Z auf dem B−-Anteil), Vorhersage vor dem Lauf festhalten. Erst dieser Lauf trägt als „zweite, nicht benutzte Größe".
+
 ## Ehrliche Buchführung
 
-- Erkundung mit zwei exaktischen Strukturprüfungen (k776, k777, sympy); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen;
+- Erkundung mit drei exaktischen Strukturprüfungen (k776–k778, sympy); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen;
   Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
+- Wolfram-Gegenproben: k771–k775 und k776–k778 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
   geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
-- Nächste freie Nummern ab H539, k776, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H539, k779, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.

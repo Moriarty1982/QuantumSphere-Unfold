@@ -18,6 +18,7 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 | k775b | `k775b_gegenprobe_monotonie.py`, `run/k775b_out.txt` | Die beiden Monotonien unabhängig bestätigen: (A) min dE_int/dη > 0 im ganzen stabilen Bereich je ε; (B) getrackter V-Zweig überall wachsend | min Steigung +6,8·10⁻⁶ (ε = ½) |
 | k776 | `../op1_topologie_pruefung_2026_12_09/k776_monodromie_dualitaet.py`, `run/k776_out.txt` | Fünf Strukturprüfungen in der Wandalgebra exakt nachführen: u² = −AB, Rang 2/1 (P1), Blattvertauschung durch k = σ_x (P2), Ad-Rotation und j↔k-Vertauschung bei θ = π/2 (P3), Achsen-Identifikation σ_z/σ_x (P4), b_S ↦ −b_S, b_C fest (P5) | alle exakt; die (j,k)-Rotation ist der einzige numerisch geprüfte Teil (Stützstellen) |
 | k777 | `../op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py`, `run/k777_out.txt` | P6 exakt (−j = k·j·k, π-Rückkehr = Deck-Bild); P7: β = 2w/(k + τ₀/2π), τ₀ = −2 arctan(3/√2) — Fenster-Scan w ∈ 1…5, k ∈ 2…30 | genau ein Treffer: w = 1, k = 4, β = 0,5494175 |
+| k778 | `../op1_topologie_pruefung_2026_12_09/k778_pi_sprung_b_basis.py`, `run/k778_out.txt` | P8–P11 exakt: Monodromie = Austausch CC↔AA ⇒ diag(+1,−1) auf B± (π auf B−); Φ± auf b_S; b_C/p₊ allgemein invariant (σ_x³ = σ_x); ψ = αB+ + βB− ↦ αB+ − βB−, Kohärenz αβ ↦ −αβ, Besetzungen invariant/paarweise vertauscht | alle exakt; Vorab-Annahmen I1 (Blatt = Sektor-Konfiguration) und I2 (Monodromie = Austausch, nicht Einzelblatt-Phase) im Skriptkopf |
 
 ## Wolfram-Fallstricke (aus AGENTS.md und bisherigen Threads)
 
@@ -39,6 +40,7 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 
 - [ ] k775b in Wolfram nachgerechnet
 - [ ] k776 in Wolfram nachgerechnet
+- [ ] k778 in Wolfram nachgerechnet
 - [ ] k772 in Wolfram nachgerechnet
 - [ ] k771 in Wolfram nachgerechnet
 - [ ] k773 in Wolfram nachgerechnet
