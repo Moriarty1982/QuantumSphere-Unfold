@@ -444,6 +444,40 @@ Kette ist kein Scan: k = 4 kommt aus der Auswahlregel, r = 1 aus Tiefe + Minimal
 Ganghöhe π (H283), Tiefe ½ ln 3 (H288), Minimalität, Blatt-Zeile, Operator-Kern und EINEM Bit
 (H540).
 
+## Nachtrag (10.12.2026, spät): Rechnung k790 — „Schlauch = Wandregion" zerlegt: Träger getragen, Einheit abgeleitet, Meridianrate ausgewaschen (Punkt 108, Runde v5-r54)
+
+Skript `k790_schlauch_wandregion.py`, Ausgabe `run/k790_out.txt` (sympy exakt + mpmath
+dps 60 + Fraction; **nicht blind** — Vorab-Kriterien P1–P5 im Skriptkopf; Diagnostik der
+Abhängigkeitsstruktur, keine Zahljagd). Nach k787 war „Schlauch = Wandregion" (H352/H348)
+die letzte Struktur-Annahme der Wandkette: k784s Tiefe-Schranke r ≥ d setzt, dass die Tiefe
+d (H288) auf DEMSELBEN Schlauch sitzt und in denselben Einheiten misst; k785s Θ-Formel
+setzt K_perp = K (die Kräusel variiert um den Schlauch mit derselben Rate wie längs der
+Wand). k790 zerlegt die Annahme in drei unabhängige Teile und arbeitet sie einzeln ab:
+
+| Prüfung | Ergebnis |
+|---|---|
+| P1 Zerlegung (exakt) | Meridian-Schließung Θ = K_perp·2πr + π ≡ π (mod 2π) ⇔ **K_perp·r ∈ ℤ** (symbolisch gelöst); Zuordnung: k784-Tiefe-Schranke ← (SA)+(SB), k785-Θ-Formel ← (SC); die Schließbedingung selbst ist **kein** Teil der Annahme — erzwungene Monodromie-Struktur (Blattwechsel je Meridian-Loop, k785 Q1; gedrehte Spiegel auf dem Flip-Blatt, k785 Q2) |
+| P2 (SA) Träger — getragen | Familien-Identität formalisiert (k787 P1): Kräuselung exp(K·ℓ·J) und Monodromie exp(π·J) sind Elemente EINER Einparameter-Gruppe (J = [[0,−1],[1,0]], R(θ)R(φ) = R(θ+φ), R(π)·j = −j exakt); Rang-Signatur (k776 P1: Rang 1 ⇔ AB = 0 — die Wand-Lesart B/A = 0 sitzt auf der Verzweigung); Monodromie-Domäne (Meridian ↦ 1, nicht im Index-2-Kern → trägt Monodromie, Halbverschiebung); Trennung π ≢ τ₀ (dist 0,881) — der einzige Ort mit Monodromie-Anteil der Familie ist die Tubenumgebung des Verzweigungskreises. Die k776-Kandidaten-Lesart „Wand = Verzweigungsumgebung" erhält Operator-Unterstützung; kein Beweis der Identifikation selbst |
+| P3 (SB) Einheit — abgeleitet unter (SA) | Dimensionsbuchhaltung aller Kettengrößen (exakt): nur die Dimensionen 1, ℓ, 1/ℓ mit EINER Längeneinheit (1/m); beide Schließgleichungen dimensionslos. Eine Einheits-Abweichung bräuchte eine ZWEITE Länge im Wandsektor — H283 („die Wand hat keine eigene Länge, nur 1/m") + H348 (G/ℓ_P erzeugt keine Wandlänge) schließen sie aus. Mit (SA) ist der Meridian ein Wandpfad → 2πr in 1/m → r in Wandeinheiten |
+| P4 (SC) Rate — ausgewaschen (exakt) | (a) K_perp = 0: Bedingung leer → r frei ≥ d → β fit-bar — **die Quantisierung hängt an K_perp ≠ 0**. (b) k ≥ 5 unerreichbar (exakte Schranke k < 4,8543). (c) k = 1, 2 tot (r-Intervall ganz unter d). (d) k = 3, 4: exakte K_perp-Intervalle I(k,z) = [2z/(w₂(k+c)), 2z/(w₁(k+c))] mit Minimalitäts-Filter — **genau sechs schmale Intervalle** (Gesamtbreite 0,0217): k=4 um 1 und 2, k=3 um 1,378 / 2,756 / 4,134 / 5,511; ganzzahlige Punkte genau {1 (I(4,1)), 2 (I(4,2))}; Rationalen-Scan q ≤ 12: genau {1/1, 2/1}; q ≤ 40: 14 weitere (z. B. 51/37 → r = 37/51 = 0,7255, k = 3, β = 0,549568 im Fenster) — bestandsfremd (der Bestand kennt nur die Rate K = 2, H280), Fit-Status |
+| P5 Anker + Bilanz | BEIDE ganzzahligen Raten liefern exakt denselben Ausgang: r = 1, k = 4, β = 0,549417509080936… (30 Stellen …4768, gegen k784b gesichert), Blatt-Zeile n = 8, Anker 8π/β − 2τ₀ − 16π = 0 exakt; konjugierte Familie kein Fenstermitglied für K_perp ∈ {1,2}, k = 1…30 (k787 P3 konsistent); rel. zu β_sym +2,168·10⁻⁵ |
+
+**Urteil: „Schlauch = Wandregion" ist als geschlossene Annahme abgelöst.** Die Wandkette
+hängt nicht mehr an einer geometrischen Identitäts-Annahme, sondern an: erzwungener
+Monodromie-Struktur (Meridian-Schließung), einer **minimalen Varianz-Bedingung** (K_perp ≠ 0 —
+ohne sie keine Quantisierung, P4a), der ausgewaschenen Rate (ganzzahlig → {1, 2},
+**ausgangsinvariant**; nicht-ganzzahlig bestandsfremd), der Träger-Lesart (getragen, P2)
+und dem Bit (H540). Die k785-Isotropie K_perp = K = 2 war gesetzt — k790 misst sie: ihr
+Wert berührt den Ausgang unter ganzzahligen Raten nicht. Präziseste Form des Rests: „das
+Wandmuster variiert um den Meridian überhaupt" (K_perp ≠ 0) mit bestandsartiger Rate
+∈ {1, 2}.
+
+Grenzen: (SA) bleibt Lesart (getragen, nicht bewiesen); die nicht-ganzzahligen Raten der
+sechs Intervalle sind nicht ausgeschlossen, sondern nur als bestandsfremd markiert — eine
+unabhängige Bestimmung der Meridianrate (oder von r direkt, z. B. interferometrisch über
+die k779-Probe-Familie) würde die Kette endgültig schließen; Wolfram-Gegenprobe steht aus
+(NACHHOL_WOLFRAM, k790 ergänzt).
+
 ## Ehrliche Buchführung
 
 - Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k788, sympy; k788 zusätzlich qiskit mit vor dem Lauf fixierten Prognosen V7–V9), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
@@ -462,4 +496,4 @@ Ganghöhe π (H283), Tiefe ½ ln 3 (H288), Minimalität, Blatt-Zeile, Operator-K
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. k787b fand außerdem im k787-Dateikopf ein
   veraltetes Reststück des korrigierten Signfehlers („cos·j − sin·k" in den Vorab-Kriterien; der Code assertioniert die richtige +sin-Version) — als
   KORREKTUR im k787-Kopf vermerkt, keine Rechenabweichung.
-- Nächste freie Nummern ab H542, k790, Punkt 108; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788 ergänzt.
+- Nächste freie Nummern ab H542, k791, Punkt 109; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53); k790 = Punkt 108 (Zerlegung von „Schlauch = Wandregion": Träger getragen, Einheit abgeleitet, Meridianrate auf {1, 2} + sechs dünne Intervalle ausgewaschen, Ausgang invariant — Runde v5-r54). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788, k789 und k790 ergänzt.
