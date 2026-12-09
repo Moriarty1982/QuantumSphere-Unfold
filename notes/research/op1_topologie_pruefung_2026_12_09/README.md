@@ -158,14 +158,38 @@ Auch die Paaroperator-Notiz misst nur Wahrscheinlichkeiten/Dämpfungsfaktoren (�
 auf B±; Vorhersage: destruktive Interferenz im B−-Kanal, konstruktive im B+-Kanal. Als Schaltung umsetzbar (Qiskit 2.6.2 installiert): zwei Blätter +
 Wand-Durchgangs-Gate (Z auf dem B−-Anteil), Vorhersage vor dem Lauf festhalten. Erst dieser Lauf trägt als „zweite, nicht benutzte Größe".
 
+## Nachtrag (09.12.2026): Rechnung k779 — der blinde Test als Interferometer-Schaltung (qiskit, exakt)
+
+Skript `k779_pi_sprung_interferometrie.py`, Ausgabe `run/k779_out.txt` (qiskit 2.6.2, exakte Zustandsvektor-Wahrscheinlichkeiten, kein Sampling;
+**blind im Sinne der Vorab-Prognosen**: alle sechs Prognosen V1–V6 stehen im Skriptkopf, der Lauf passt nichts an; Nullmodell läuft als Kontrolle mit).
+
+**Schaltung:** q0 = Paar-Register (|0⟩ = CC, |1⟩ = AA), q1 = Weg-Qubit (wandfrei/Wand); Wand-Gate = CX(q1 → q0) — die kontrollierte Monodromie,
+im Paarraum exakt die Austausch-Operation X (k778 P8); H-Rekombination; Port-Auslese in der B±-Basis (H auf q0).
+
+| Prognose | Inhalt | Ergebnis |
+|---|---|---|
+| V1 | ψ0 = B+ → alles am wandfreien Port, Port trägt B+ | exakt bestätigt |
+| V2 | ψ0 = B− → alles am Wand-Port, Port trägt B− (destruktive Interferenz am wandfreien Ausgang) | exakt bestätigt |
+| V3 | ψ0 = CC → Wege je ½, perfekte Korrelation wandfrei↔B+, Wand↔B−, Kreuzterme 0: das Interferometer trennt die Paar-Superpositionen auf die Wege — nur wegen des π auf B− | exakt bestätigt |
+| V4 | Nullmodell (Wand = Identität): alle Eingänge → wandfreier Port | exakt bestätigt — das Modell ist unterscheidbar, der Test kann fallen |
+| V5 | Ohne Rekombination: P(wandfrei) = P(Wand) = ½ für alle Eingänge — Weg-Wahrscheinlichkeiten allein sehen die Wand nicht (k778 P11 in der Simulation) | exakt bestätigt |
+| V6 | Roh-Basis CC/AA: jeder besetzte Port bedingt gleichmischig — Port-Inhalt dort von einer dephasierten Mischung ununterscheidbar; die dokumentierte nichtselektive HC-Messung sieht nichts, die Information lebt allein in der B±-Kohärenz | exakt bestätigt |
+
+**Ehrliche Einordnung:** k779 ist eine **unabhängige Zweitimplementierung** der k778-Algebra (qiskit-Zustandsvektor statt sympy-Matrizenalgebra) plus
+die **konkrete Messvorschrift** (welche Ports, welche Auslese-Basis, welches Nullmodell) — **kein physikalisches Experiment**. Die Schaltung setzt
+dieselbe Hilbert-Raum-Struktur um; sie prüft die innere Konsistenz und die Unterscheidbarkeit vom Nullmodell, nicht die Physik der Wand. Die Vorhersage
+bleibt physikalisch offen: sie wird erst durch einen realen interferometrischen Paarkanal getragen (Wand-Durchgang in einem Arm). Als Messvorschrift ist
+sie damit vollständig spezifiziert: Eingang B+/B−/CC, Rekombination, B±-Portauslese, Nullmodell Identität — Signal nur bei kohärenter Rekombination (V5),
+nur in der B±-Basis (V6).
+
 ## Ehrliche Buchführung
 
-- Erkundung mit drei exaktischen Strukturprüfungen (k776–k778, sympy); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen;
-  Register v5.12.0 unverändert.
+- Erkundung mit drei exaktischen Strukturprüfungen (k776–k778, sympy) und dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+  exakt bestätigt, Nullmodell unterscheidbar); keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
 - Wolfram-Gegenproben: k771–k775 und k776–k778 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
   geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
-- Nächste freie Nummern ab H539, k779, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H539, k780, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
