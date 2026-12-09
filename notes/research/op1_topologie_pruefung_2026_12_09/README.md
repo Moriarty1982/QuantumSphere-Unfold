@@ -556,6 +556,41 @@ Spinor-Halbphasen sind unter der natürlichen ½-Kopplung gerechnet (die einzige
 natürliche Stufe neben der ganzzahligen); Wolfram-Gegenprobe steht aus (NACHHOL_WOLFRAM,
 k792 ergänzt).
 
+## Nachtrag (10.12.2026, spät): Runde v5-r57 — Rechnung k793 — Der K-Scan: die Ringrate K = 2 als minimale tragfähige Rate — H280/H283 von der Setzung zur Folgerung (Punkt 111)
+
+Skript `k793_rate_k_scan.py`, Ausgabe `run/k793_out.txt` (sympy exakt + mpmath dps 80;
+**nicht blind** — Vorab-Kriterien P0–P5 im Skriptkopf). Anschluss an k790: dort wurde die
+Meridianrate K_perp freigegeben (die k785-Isotropie war gesetzt, Ergebnis {1, 2}
+ausgangsinvariant), aber die **Ringrate K = 2 blieb fest** — sie steckt in den k790-Intervallen
+als Faktor 2 im Zähler (I(k,z) = [2z/(w₂(k+c)), 2z/(w₁(k+c))]). Frage: Was passiert, wenn
+die Ringrate K selbst ganzzahlig frei wird — ist K = 2 eine Setzung oder die **minimale
+tragfähige** Rate?
+
+| Prüfung | Ergebnis |
+|---|---|
+| P0 Kontrollen + Irrationalitäts-Lemma | β⁺ = 2/(4+c) 30 Stellen …4768; die k790-Ausgänge (1,4,1)/(2,4,2) ausgangsinvariant; **NEU exakt: c = τ₀/2π ∉ ℚ** — cos(τ₀) = cos(2·arctan(3/√2)) = −7/11 (sympy-exakt); wäre τ₀/π ∈ ℚ, dann wäre 2cos(τ₀) = −14/11 als 2cos(2πq) = ζ + ζ⁻¹ algebraisch ganz, als rationale Zahl also eine ganze Zahl — Widerspruch |
+| P1 K-verallgemeinerte Kette (exakt) | die Gittertiefe r = 1 ist K_perp-seitig verankert (für jede ganze Rate K_perp ist die minimale tragfähige Tiefe r = 1 — K-unabhängig); Schicht-Anker h354 (i-a): r = βR, r = 1 → L = 2π/β; Ring-Schließung k581: K·L = 2πk + τ₀ → **β = K/(k+c)** — die k784-Beziehung β = 2r/(k+c) ist der Spezialfall K = 2, r = 1; die Blatt-Zeile gilt K-verallgemeinert exakt n = 2k (Identität) |
+| P2 DER K-Scan (exakt) | für k = 1…2000 das Intervall [w₁(k+c), w₂(k+c)] ∩ ℤ: **k = 1, 2, 3 leer** (Intervalle [0.3515, 0.3520], [0.9006, 0.9018], [1.4497, 1.4515]); **k = 4: genau {2}** (Intervall [1.998735, 2.001320], Margins 1.27·10⁻³ / 1.32·10⁻³ — exakt, da die Endpunkte irrational sind (P0) und die Margins ≫ dps-80-Fehler); kein weiterer Treffer für k ≤ 20; erster Re-Treffer (K, k) = (41, 75), β = 0.549302 — 1418 Treffer bis k = 2000, dicht erst ab Fensterbreite ~1 (k ≳ 1408); **das minimale Fenster-k mit ganzzahliger Rate ist k = 4, und K = 2 ist dabei eindeutig** — das dokumentierte Ausgang; Parallel ohne K-Ganzzahligkeit: kontinuierliches Intervall [1.9987, 2.0013] ∋ 2 (Fit-Status wie k790) |
+| P3 K_perp beim hergeleiteten k = 4 | z-Minimalität bei r = 1: 1 − 1/K_perp < d ⟺ K_perp ≤ 2.219 → **{1, 2}** (k790 reproduziert, jetzt ohne freies k); die Richtungsfrage (eine Rate vs. zwei — H280 spricht von einer) bleibt offene Lesart |
+
+**Urteil: K = 2 ist die minimale tragfähige ganzzahlige Ringrate.** K = 1 ist strukturell tot
+(kein ganzzahliges k im Fenster); k = 4 ist das minimale Fenster-k mit ganzzahliger Rate,
+und K = 2 ist dabei eindeutig. Mit K = 2 folgt **H283 (Ganghöhe π = 2π/K) mit** — die beiden
+Setzungen waren dieselbe Zahl doppelt gezählt. Die H280/H283-Setzungen werden zur
+**Folgerung** — modulo (i) der Ganzzahligkeits-Lesart der Rate, (ii) des Minimalitäts-
+prinzips, das die Kette bereits trägt (z-Minimalität, k-Minimalität, minimale Varianz).
+Das Minimalitätsprinzip ist damit die tragende Auswahlachse der ganzen Wandkette. Rest-
+Struktur (verkürzt gegen k792): Monodromie-Struktur (erzwungen) + minimale Varianz
+(erzwungen) + **Rate K = 2 als minimale tragfähige Rate (hergeleitet, k793 — neu)** +
+Meridianrate K_perp ∈ {1, 2} (die Richtungsfrage offen) + Abkopplung (erzwungen, k791 +
+k792 in allen 8 Kombinationen) + Träger-Lesart (getragen) + Bit H540 (offen).
+
+Grenzen: K ∈ ℤ ist Lesart, nicht hergeleitet (ohne sie dünne kontinuierliche K-Intervalle
+je k); die Minimalitäts-Fortsetzung auf K ist ein Prinzip-Schritt; exotische Lösungen
+(ab (K, k) = (41, 75)) sind formal lebendig und nur durch Minimalität ausgeschlossen; die
+K_perp-Richtungsfrage bleibt offen; Wolfram-Gegenprobe steht aus (NACHHOL_WOLFRAM, k793
+ergänzt).
+
 ## Ehrliche Buchführung
 
 - Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k788, sympy; k788 zusätzlich qiskit mit vor dem Lauf fixierten Prognosen V7–V9), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
@@ -565,7 +600,7 @@ k792 ergänzt).
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k792 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787/k790 zusätzlich als mpmath-Zweitimplementierung**
+- Wolfram-Gegenproben: k771–k775 und k776–k793 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787/k790 zusätzlich als mpmath-Zweitimplementierung**
   (k784b, 12 Kontrollen; k787b, 11 Kontrollen C0–C10: Operator-Identität numerisch über 206 Winkel mit Abweichung < 10⁻⁴⁵ auf handgeschriebener
   2×2-Matrixarithmetik, Anker/Blatt-Zeile exakt auf beiden Seiten, positive Familie genau k = 4, konjugierte Familie kein k in −1000…1000 mit
   exaktem Fraction-Strukturargument, β⁻ deckt sich zu 4 Stellen mit dem k777-Gegensinn-Wert 0,4587 — kein sympy-Aufruf; k790b, 13 Kontrollen C0–C12:
@@ -577,4 +612,4 @@ k792 ergänzt).
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. Forensik k784c (`k784c_bankers_forensik.py` + `run/k784c_out.txt`, Anlass: Nutzerfrage „rettet bankers rounding?"): **kein Tie-Fall** — der gespeicherte 103-Bit-Float trägt exakt …4768**50203**… (wahr …4768**4908**…): die Binärquantisierung (+1,1·10⁻³²) schob den wahren Rest (0,9·10⁻³² unter dem Tie) knapp über die Grenze; deshalb drucken alle Nearest-Regeln …4769 (half-up, half-even/bankers, sogar half-down), nur Abschneiden täte es — **die Rundungsregel ist nicht der Hebel, Schutzstellen sind es** (N(,31…33) liefern die korrekt gerundeten Ziffern; n = 31 endet …47685, korrekt, weil die wahre Ziffer 32 = 9 aufrundet). Sweep 4 Konstanten × n = 18…35: genau 2 Abweichungen, bankers rettet **0 von 2** (β n = 30; a/π n = 21 — zweiter Fund derselben Klasse: …258934 statt …258933; nur die jeweils letzte Stelle, kein Bestandswert berührt). numpy aussortiert: `np.round` ist bereits half-even, float64 trägt 16 Stellen, longdouble zeigt ab Stelle 17 Rauschen (…5090809361**172717**). k787b fand außerdem im k787-Dateikopf ein
   veraltetes Reststück des korrigierten Signfehlers („cos·j − sin·k" in den Vorab-Kriterien; der Code assertioniert die richtige +sin-Version) — als
   KORREKTUR im k787-Kopf vermerkt, keine Rechenabweichung.
-- Nächste freie Nummern ab H542, k793, Punkt 111; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53); k790 = Punkt 108 (Zerlegung von „Schlauch = Wandregion": Träger getragen, Einheit abgeleitet, Meridianrate auf {1, 2} + sechs dünne Intervalle ausgewaschen, Ausgang invariant — Runde v5-r54); k791 = Punkt 109 (Faserphasen-Alternative für die Meridianrate widerlegt: Θ_H = 2π·sin²χ hergeleitet, Ausgang verletzt die Kopplung um 0,3019, Fenster unter Hintergrund-Schließung exakt leer, gekoppelte Kette leer, Abkopplung erzwungen — Runde v5-r55); k792 = Punkt 110 (Hintergrundphasen-Audit Teil 2: Ring automatisch trivial (Faser!), L(2,1)- und Spinor-Varianten am Fenster tot, Wand hintergrundfrei in allen 8 Kombinationen — Runde v5-r56). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788, k789, k790, k791 und k792 ergänzt.
+- Nächste freie Nummern ab H542, k794, Punkt 112; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53); k790 = Punkt 108 (Zerlegung von „Schlauch = Wandregion": Träger getragen, Einheit abgeleitet, Meridianrate auf {1, 2} + sechs dünne Intervalle ausgewaschen, Ausgang invariant — Runde v5-r54); k791 = Punkt 109 (Faserphasen-Alternative für die Meridianrate widerlegt: Θ_H = 2π·sin²χ hergeleitet, Ausgang verletzt die Kopplung um 0,3019, Fenster unter Hintergrund-Schließung exakt leer, gekoppelte Kette leer, Abkopplung erzwungen — Runde v5-r55); k792 = Punkt 110 (Hintergrundphasen-Audit Teil 2: Ring automatisch trivial (Faser!), L(2,1)- und Spinor-Varianten am Fenster tot, Wand hintergrundfrei in allen 8 Kombinationen — Runde v5-r56); k793 = Punkt 111 (Der K-Scan: Ringrate K ganzzahlig frei — β = K/(k+c) neu, k = 1, 2, 3 ohne ganzzahliges K, k = 4 erzwingt K = 2 eindeutig (Margins ~1,3·10⁻³, exakt dank c ∉ ℚ — Irrationalitäts-Lemma neu), K = 1 strukturell tot, erster Re-Treffer erst (41, 75); K = 2 = die minimale tragfähige Rate, H280/H283 von der Setzung zur Folgerung modulo Ganzzahligkeits-Lesart + Minimalitätsprinzip — Runde v5-r57). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788, k789, k790, k791, k792 und k793 ergänzt.

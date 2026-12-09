@@ -1,0 +1,105 @@
+==========================================================================
+P0  Kontrollen
+==========================================================================
+tau0 = -2.26057132758039627934135781161
+c    = -0.359781100996228258933497725294
+d    = 0.549306144334054845697622618461
+Fenster [w1, w2] = [0.54907, 0.54978]  rational: 54907/100000, 27489/50000
+beta_plus = 2/(4+c) = 0.549417509080936107578387704768
+P0.a  beta_plus …4768 (Regression k784/k791/k792: OK)
+P0.b  k790-Ausgang (K_perp=1, k=4, z=1): r = 1.0, beta = 0.549417509080936107578387704768
+P0.b  k790-Ausgang (K_perp=2, k=4, z=2): r = 1.0, beta = 0.549417509080936107578387704768
+      beide Raten geben denselben Ausgang (ausgangsinvariant, k790 P4d)
+P0.c  tan(α) = 3/√2 mit τ₀ = −2α:  cos(τ₀) = cos(2α) = (1−tan²α)/(1+tan²α) = -7/11
+      (sympy-exakt). Wäre τ₀/π ∈ ℚ, so wäre 2cos(τ₀) = −14/11 als
+      2cos(2πq) = ζ + ζ⁻¹ (ζ Einheitswurzel, q ∈ ℚ) eine ALGEBRAISCHE GANZZAHL —
+      als rationale Zahl also eine ganze Zahl. −14/11 ∉ ℤ → Widerspruch.
+      ==>  c = τ₀/(2π) ∉ ℚ  (exakt; hergeleitet, nicht Bestand)
+
+==========================================================================
+P1  K-verallgemeinerte Kette
+==========================================================================
+P1.a  Gitter: r = z/K_perp, minimal tragfähig z = K_perp → r = 1 — für JEDE
+      ganze K_perp (K-unabhängig; die z-Minimalität selektiert K_perp ≤ 2, P3).
+P1.b  Schicht r = βR, r = 1 → L = 2π/β; Ring-Schließung K·L = 2πk + τ₀:
+      K/β = k + τ₀/(2π) = k + c   ==>   **β = K/(k+c)**  (NEU — die k784-
+      Beziehung β = 2r/(k+c) ist der Spezialfall K = 2, r = 1).
+P1.c  Blatt-Zeile: n = (K·L − τ₀)/π mit L = 2π/β, β = K/(k+c):  n = 2*k
+      = 2k exakt — die k784-P7-Blatt-Zeile gilt K-verallgemeinert (n ganzzahlig
+      ⟺ k ganzzahlig; keine neue Bedingung).
+
+==========================================================================
+P2  DER K-SCAN: ganzzahliges K mit β = K/(k+c) im Fenster
+==========================================================================
+P2.a  Treffer mit k ≤ 20: [(2, 4)]
+      genau (K, k) = (2, 4) — K = 1, 2, 3 als k-Werte ohne ganzzahliges K.
+      k = 1: K-Intervall [0.351524990876, 0.351979546294] — ganzzahlig LEER
+      k = 2: K-Intervall [0.900594990876, 0.901759546294] — ganzzahlig LEER
+      k = 3: K-Intervall [1.44966499088, 1.45153954629] — ganzzahlig LEER
+P2.b  k = 4: K-Intervall [1.998734990876, 2.00131954629429]
+      ∩ ℤ = {2}  (Margins 0.0012650091 / 0.0013195463 — exakt,
+       da die Endpunkte irrational sind (P0.c) und die Margins ≫ dps-80-Fehler)
+P2.c  Weitere Treffer (k > 20): 1418 Stück bis k = 2000
+      (K, k) = (41, 75):  β = 0.549301711661,  Margin 0.00023171166
+      (K, k) = (52, 95):  β = 0.549449278594,  Margin 0.00033072141
+      (K, k) = (63, 115):  β = 0.549545356813,  Margin 0.00023464319
+      (K, k) = (69, 126):  β = 0.549187199805,  Margin 0.0001171998
+      (K, k) = (74, 135):  β = 0.549612891342,  Margin 0.00016710866
+      … erster Re-Treffer bei k = 75 (K = 41); die Schar wird
+      erst bei Fensterbreite ~1 (k ~ 1/(w2−w1) ≈ 1408) dicht — alle nicht-minimal.
+P2.d  MINIMALES Fenster-k mit ganzzahliger Rate: k = 4, K ∈ [2]
+      ==> (K, k) = (2, 4) eindeutig als minimum — das dokumentierte Ausgang.
+
+P2.e  Parallel ohne K-Ganzzahligkeit (wie k790 bei K_perp): für k = 4 bleibt
+      das kontinuierliche Intervall K ∈ [1.99873499088, 2.00131954629] ∋ 2 —
+      die Ganzzahligkeits-Lesart pickt den Punkt; ohne sie dünne Intervalle (Fit-Status).
+
+==========================================================================
+P3  K_perp-Seite beim hergeleiteten k = 4
+==========================================================================
+P3.a  z-Minimalität bei r = 1:  1 − 1/K_perp < d = 0.549306
+      ⟺ K_perp ≤ 2.218801  →  K_perp ∈ [1, 2]  (k790 reproduziert,
+      jetzt ohne freies k — k = 4 ist hergeleitet (P2), nicht gescannt)
+P3.b  Die Richtungsfrage bleibt offen: H280 spricht von EINER Rate (Lesart
+      „isotrop“ → K_perp = K = 2); eine richtungsabhängige Kräuselung
+      (K_perp = 1) ist strukturell nicht ausgeschlossen — Ausgang invariant.
+
+==========================================================================
+P4  Bilanz: die Rate von der Setzung zur Folgerung
+==========================================================================
+  K = 2 ist die MINIMALE TRAGFÄHIGE ganzzahlige Ringrate:
+    - K = 1 ist strukturell tot (kein ganzzahliges k im Fenster — P2.a),
+    - k = 4 ist das minimale Fenster-k mit ganzzahliger Rate, und K = 2 ist
+      dabei eindeutig (P2.b) — das dokumentierte Ausgang (K, k) = (2, 4).
+  Mit K = 2 folgt H283 (Ganghöhe π = 2π/K) mit — die beiden Setzungen waren
+  dieselbe Zahl doppelt gezählt.
+
+  Rest-Struktur der Wandkette (verkürzt gegen k792):
+    - Monodromie-Struktur ......................... erzwungen (k785/k786)
+    - minimale Varianz (K_perp ≠ 0) ............... erzwungen (k790 P4)
+    - Rate: K = 2 als minimale tragfähige Rate .... HERGELEITET modulo
+      (i) Ganzzahligkeits-Lesart, (ii) Minimalitätsprinzip — NEU (k793)
+    - Meridianrate K_perp ∈ {1, 2} ................ die Richtungsfrage offen
+    - Abkopplung der Hintergrundphase ............. erzwungen (k791 + k792, alle 8)
+    - Träger-Lesart (SA) .......................... getragen (k790 P2)
+    - Bit H540 .................................... offen (interferometrisch)
+    - Wolfram-Gegenproben ......................... stehen aus (NACHHOL_WOLFRAM)
+
+  Das Minimalitätsprinzip trägt jetzt auch die Ringrate — es ist damit kein
+  Nebenaspekt mehr, sondern die tragende Auswahlachse der Kette (z-Minimalität,
+  k-Minimalität, minimale Varianz, minimale tragfähige Rate).
+
+==========================================================================
+P5  Grenzen
+==========================================================================
+  - K ∈ ℤ ist Lesart (die ganzzahlige Rate-Lesart von H280), nicht hergeleitet;
+    ohne sie dünne kontinuierliche K-Intervalle je k (P2.e, Fit-Status wie k790).
+  - Die Fortsetzung des Minimalitätsprinzips auf K ist der natürliche Schritt,
+    aber ein Prinzip-Schritt (wie z-/k-Minimalität und minimale Varianz).
+  - Exotische Lösungen existieren (erster Re-Treffer: K = 41, k = 75) —
+    formal lebendig, nur durch Minimalität ausgeschlossen; ab Fensterbreite ~1
+    (k ≳ 1408) wird die Lösungsmenge dicht.
+  - Die K_perp-Richtungsfrage (eine vs. zwei Raten) bleibt offen (P3.b).
+  - Wolfram-Gegenprobe k771–k793 steht aus (NACHHOL_WOLFRAM).
+
+k793 fertig — alle Vorab-Kriterien erfüllt (P0–P5).
