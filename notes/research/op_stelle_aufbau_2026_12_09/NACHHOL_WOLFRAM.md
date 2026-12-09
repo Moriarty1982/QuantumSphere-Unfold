@@ -116,5 +116,6 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
   („cos·j − sin·k" statt +sin-Version) als KORREKTUR im k787-Kopf vermerkt — Dokumentationsartefakt, keine Rechenabweichung.
   Die eigentliche Wolfram-Gegenprobe (P1 symbolisch, P3-Intervall) bleibt darunter offen.
 - [ ] k788 in Wolfram nachgerechnet (09.12.2026, Punkt 106) — Registrierung des Bits (H540): Pfadmodell U_s(f) = e^{i·s·π·f/2}·[cos(s·π·f/2)·I − i·sin(s·π·f/2)·X] exakt; P1 U_s(1) = X für beide s (`FullSimplify`); P2 U_s(½)·B− = e^{i·s·π/2}·B− (Phase ±i) und Nicht-Global-Äquivalenz der Teildurchgangs-Operatoren; P3 V8-Herleitung P(wandfrei) = (1+s)/2 (Teildurchgang f = ½, Eingang B−, π/2-Shunt) bzw. ½ ohne Shunt.
+- [ ] k789 in Wolfram nachgerechnet (09.12.2026, Punkt 107) — Rückholung der k581-Drehbilanz: P1 exakte Identität 8π/β − 2τ₀ − 16π = 0 ⟺ 4π/β = 8π − 2·arctan(3/√2) (`FullSimplify`, beta = −2π/(a − 4π) in beiden Formen); P2 β⁺ = 2/(4 − a/π) auf 9 Stellen (0.549417509, k581-Zeile) und β⁻ auf 7 Stellen (0.4587386, k581-Variante n=4,+2ψ); P3 rel(β⁺, β_sym = 0.5494056) = +2.17e−05.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

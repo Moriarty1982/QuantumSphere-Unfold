@@ -1,0 +1,61 @@
+==============================================================================
+k789: Rueckholung der k581-Drehbilanz durch die Wandkette (Punkt 107)
+==============================================================================
+
+P1 Die beiden Gleichungen (exakt, symbolisch in a):
+   Wandkette (Anker geloest):  beta = -2*pi/(a - 4*pi)
+   Wandkette (Schliessung):    beta = -2*pi/(a - 4*pi)
+   k581 (Gesamtdrehung):       beta = -2*pi/(a - 4*pi)
+   identisch: True
+   8*pi/beta_k581 - 2*tau_0 - 16*pi = 0   (Anker-Identitaet, exakt 0)
+   -> Die k581-Gesamtdrehung 4*pi/beta = 8*pi - 2a und die Wandkette-Anker-
+      Identitaet 8*pi/beta - 2*tau_0 - 16*pi = 0 sind EINE Gleichung.  (P1 erfuellt)
+
+P2 Die k581-Ausgabe aus der Wandkette (exakt):
+   beta+  = 0.549417509080936107578387704769   (sympy-Anzeige; letztes Stellen-Artefakkt von N(,30), k784b C11)
+   mpmath: 0.549417509080936107578387704768
+   9 Stellen: 0.549417509   (k581: 0.549417509)
+   beta-  = 0.458738627850602778077746207153
+   7 Stellen: 0.4587386   (k581-Variante n=4,+2psi: 0.4587386)
+   relativ zu beta_sym = 0.5494056: 2.17e-5  (dokumentiert: +2.17e-05)
+   -> Beide k581-Tabellenwerte (im Fenster und die Konjugierte) sind die beiden
+      Familienwerte der Wandkette.  (P2 erfuellt)
+
+P3 Zuordnung der drei fehlenden k581-Stuecke (alle mit Fundstelle):
+   (i)   'Einheit: Schlauchradius = Wandeinheit'  <- k784 (Punkt 102): r = 1 aus
+         Ganghoehe pi (H283) + Tiefe 1/2 ln 3 (H288) + Minimalitaet; Gitter r in
+         1/2*Z abgeleitet in k785 (Punkt 103). GELIEFERT - bedingt durch
+         'Schlauch = Wandregion' (H352/H348, H-Bestand).
+   (ii)  'Kraeuselung laeuft laengs des Rings'     <- k787 P1 (Punkt 105): die
+         Kraeuselung Ad_d(K*ℓ) (H276/H280) und die Monodromie Ad_d(pi) (k777 P6)
+         sind dieselbe Operator-Familie; der Operator-Kern ist getragen.
+         GELIEFERT.
+   (iii) 'die Zahl 4 der vollen Umlaeufe'          <- die Blatt-Zeile n = 2k = 8:
+         k782 (Eindeutigkeit der Schliessung), k784 (Gitter-Schliessung k = 4),
+         k785 (blattblinde Identifikation). GELIEFERT.
+         'das Vorzeichen von 2*arctan(3/sqrt(2))' <- das Bit (k787, H540 in k788
+         registriert; vorlaeufig durch das m_W-Fenster entschieden, operativ V8).
+         GELIEFERT ALS EIN BIT.
+
+P4 Status-Korrektheit (was NICHT passiert):
+   - Kein blinder Upgrade: das m_W-Fenster ist das 2-sigma-DATENfenster (k358-
+     Mapping der gemessenen W-Masse); die k581-Formel wurde nach Sicht der Zahl
+     formuliert; die Wandkette nutzt dasselbe Fenster zur Bit-Auswahl (k787 P3).
+   - H354 bleibt WIDERLEGT fuer die Linienbahn (0.676 ausserhalb); der Treffer
+     haengt an der Seele - jetzt abgeleitet: die Wandkette schliesst laengs der
+     Wand (Kern/Seele), nicht entlang der Lichtlinie.
+   - Guards H271/H316 gelten weiter: die Naehe von 1/2 ln 3 (= 0.5493061, andere
+     Seite des Fensters) folgt nicht aus der Zaehlregel.
+   - 'Schlauch = Wandregion' (H352/H348) bleibt H-Bestand; (i) ist unter ihr
+     geliefert, nicht aus ihr heraus.
+
+P5 Urteil (vorab festgelegte Kriterien alle erfuellt): Die k581-Drehbilanz ist die
+exakte Schliessgleichung der Wandkette - P1 weist die Identitaet symbolisch nach,
+P2 beide Zahlenwerte. Der von k581 geforderte Grund ist als abgeleitete Kette da:
+beta haengt nicht mehr an drei freien Stuecken (Einheit, Kraeuselungs-Weg, Zahl+
+Vorzeichen), sondern an Ganghoehe pi (H283), Tiefe 1/2 ln 3 (H288), Minimalitaet,
+der Blatt-Zeile (k782/k784/k785), dem Operator-Kern (k787 P1) und EINEM Bit (H540).
+Die k581-Zufallskontrolle (0,95 % Treffer der Formelfamilie bei zufaelligem
+Einlaufwinkel) gilt als Rauschgrenze weiter - die Kette ist kein Scan, sie leitet
+k = 4 aus der Auswahlregel und r = 1 aus Tiefe + Minimalitaet her; das Fenster
+waehlt nur das Bit und bestaetigt den Wert.

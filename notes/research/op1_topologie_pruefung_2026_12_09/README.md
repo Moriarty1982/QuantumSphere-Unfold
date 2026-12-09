@@ -411,6 +411,39 @@ Registrierungsrechnung **k788** (`k788_bit_registrierung.py`, Ausgabe `run/k788_
 m_W-Fenster entschieden (k787 P3); operativ durch V8; vorab e6f506b8 + k788-Commit. Register v5.12.0
 unverändert (H540 ist eine Erkundungs-H-Nummer wie H539), Seed-Liste gleich (6/1/8).
 
+## Nachtrag (09.12.2026, spät): Runde v5-r53 — Rückholung der k581-Drehbilanz (Punkt 107)
+
+Skript `k789_k581_rueckholung.py`, Ausgabe `run/k789_out.txt`. Die k581-Drehbilanz
+(`../gedankenexperiment_proben_2026_11_26/hopf_schicht_h353/`, 2.12.2026, „nachträglich, nicht als
+Befund" — die Formel wurde nach Sicht der Zahl aufgestellt) verlangte drei fehlende Stücke für einen
+Test: (i) Einheit „Schlauchradius = Wandeinheit", (ii) dass die Kräuselung längs des Rings läuft,
+(iii) die Zahl 4 der vollen Umläufe samt Vorzeichen von 2·arctan(3/√2). **Alle drei sind inzwischen
+aus der Wandkette abgeleitet:**
+
+| k581-Stück | Geliefert durch | Status |
+|---|---|---|
+| (i) Einheit: Schlauchradius = Wandeinheit | k784 (r = 1 aus Ganghöhe π + Tiefe ½ ln 3 + Minimalität; Gitter k785) | geliefert — bedingt durch „Schlauch = Wandregion" (H352/H348, H-Bestand) |
+| (ii) Kräuselung längs des Rings | k787 P1 (Kräuselung Ad_d(K·ℓ) und Monodromie Ad_d(π) dieselbe Operator-Familie) | geliefert (Operator-Kern getragen) |
+| (iii) Zahl 4 + Vorzeichen | Blatt-Zeile n = 2k = 8 (k782/k784/k785); Vorzeichen = das Bit (k787, H540 registriert in k788) | geliefert (das Bit als EIN Bit) |
+
+**P1 (exakt):** die k581-Gesamtdrehung 4π/β = 8π − 2a und die Wandkette-Anker-Identität
+8π/β − 2τ₀ − 16π = 0 (τ₀ = −2a) sind **eine** Gleichung (symbolisch: β = −2π/(a − 4π) in beiden
+Formen). **P2:** beide k581-Tabellenwerte sind die beiden Familienwerte — 0.549417509 (9 Stellen,
+im m_W-Fenster; relativ zu β_sym +2.17e−05) und 0.4587386 (7 Stellen, die k581-Variante „n = 4,
++2ψ" — die später als Klebungs-Konjugation identifizierte β⁻, k787).
+
+**Status-Korrektheit (P4):** kein blinder Upgrade — das m_W-Fenster ist das 2σ-DATENfenster
+(k358-Mapping), die Formel wurde nach Sicht der Zahl formuliert, das Fenster wählt das Bit. H354
+bleibt widerlegt für die Linienbahn (0.676; der Treffer „hängt an der Seele" — jetzt abgeleitet: die
+Wandkette schließt längs der Wand, nicht entlang der Lichtlinie). Guards H271/H316 gelten weiter;
+die k581-Zufallskontrolle (0,95 % Treffer bei zufälligem Einlaufwinkel) bleibt Rauschgrenze — die
+Kette ist kein Scan: k = 4 kommt aus der Auswahlregel, r = 1 aus Tiefe + Minimalität.
+
+**Urteil (P5): die k581-Drehbilanz ist die exakte Schließgleichung der Wandkette.** Der geforderte
+„Grund" ist als abgeleitete Kette da: β hängt nicht mehr an drei freien Stücken, sondern an
+Ganghöhe π (H283), Tiefe ½ ln 3 (H288), Minimalität, Blatt-Zeile, Operator-Kern und EINEM Bit
+(H540).
+
 ## Ehrliche Buchführung
 
 - Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k788, sympy; k788 zusätzlich qiskit mit vor dem Lauf fixierten Prognosen V7–V9), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
@@ -429,4 +462,4 @@ unverändert (H540 ist eine Erkundungs-H-Nummer wie H539), Seed-Liste gleich (6/
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. k787b fand außerdem im k787-Dateikopf ein
   veraltetes Reststück des korrigierten Signfehlers („cos·j − sin·k" in den Vorab-Kriterien; der Code assertioniert die richtige +sin-Version) — als
   KORREKTUR im k787-Kopf vermerkt, keine Rechenabweichung.
-- Nächste freie Nummern ab H541, k789, Punkt 107; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788 ergänzt.
+- Nächste freie Nummern ab H542, k790, Punkt 108; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788 ergänzt.
