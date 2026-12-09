@@ -206,9 +206,30 @@ das gesuchte Zeichen), keinen Literatur-Satz. Die Kramers-Grenze (keine j-Auswah
 Lichtlinie einen Phasensprung, trägt sie Monodromie, und der Überlagerungsraum schließt sich zu SO(3). Die Messvorschrift von k779 ist damit auch
 die Entscheidungsprobe zwischen S³- und RP³-Variante.
 
+## Nachtrag (09.12.2026): Rechnung k781 — der Lift der Lichtlinie: Monodromie als Halbverschiebung, Vorab-Annahme präzisiert
+
+Skript `k781_lift_halbverschiebung.py`, Ausgabe `run/k781_out.txt` (sympy, exakt; **nicht blind** — Vorab-Kriterien im Skriptkopf). Vier Prüfungen,
+**alle erfüllt**:
+
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| P1 Lift-Kriterium (ℤ₂) | Eine Kurve mit ungeradem lk zum Verzweigungskring liftet als **ein** Kreis doppelter Länge (Monodromie = Halbverschiebung), mit geradem lk als zwei Kreise (Austausch). Die Lichtlinie hat lk = 1 (k780 P1) → Halbverschiebung, nicht Kopienaustausch | erfüllt, exakt |
+| P2 Phasenbilanz | Nach 1 Basisrunde π (e^{iπ} = −1 — exakt die k778-B−-Eigenphase), nach 2 Runden 2π ≡ 0 (Monodromie² = 1, k776) | erfüllt, exakt |
+| P3 Schließung | Auf dem Blatt: 2·K·L ≡ 2·τ₀ (mod 2π) ⇔ K·L ≡ τ₀ (mod π); der Monodromie-π addiert sich in keiner Form — die k581-Schließung zählt die absolute Kräuselung, nicht den Blattwechsel | erfüllt, exakt |
+| P4 Trennbarkeit | π ≢ τ₀ (mod 2π) (τ₀ = −2·arctan(3/√2) = −2,2605713): Halbverschiebung und Kräuselung sind zahlmäßig verschieden — die Trennung ist eine echte Behauptung, keine Tautologie | erfüllt, exakt |
+
+**Ergebnis in einem Satz:** Die Vorab-Annahme „Spiegelrichtung = Faserphase" (k777) ist präzisiert — **sie betrifft nur den absoluten Kräuselanteil
+(Restsetzung ii, K-Ansatz); der Monodromie-π lebt relativ als Blattwechsel-Halbverschiebung auf der einfach gelifteten Lichtlinie und berührt die
+k581-Schließung (β = 0,5494175) nicht.** Der π-Sprung (k778/k779) und die Kräuselung (K = 2) sind damit zwei unabhängige Prüfaufträge: der eine
+relativ (interferometrisch, Paarkanal), der andere absolut (Schließbedingung).
+
+**Anschluss:** Die Halbverschiebung erklärt auch, warum der π-Sprung für den nichtselektiven Port unsichtbar ist (k778 P10/P11) — ein Einzelblatt
+sieht den Blattwechsel nicht, nur die Kohärenz beider Blätter. Und sie schärft die Restsetzungs-Bilanz von H354: (iii-a) Drehsinn (k777, unter der
+nun präzisierten Annahme), (ii) K = 2-Ansatz (jetzt explizit vom Monodromie-π getrennt), (i-b) Wandeinheit (metrisch, unverändert offen).
+
 ## Ehrliche Buchführung
 
-- Erkundung mit vier exaktischen Strukturprüfungen (k776–k778, k780, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+- Erkundung mit fünf exaktischen Strukturprüfungen (k776–k778, k780, k781, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
   exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
   keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
@@ -217,4 +238,4 @@ die Entscheidungsprobe zwischen S³- und RP³-Variante.
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
 - Wolfram-Gegenproben: k771–k775 und k776–k778 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
   geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
-- Nächste freie Nummern ab H539, k780, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H539, k782, Punkt 95; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
