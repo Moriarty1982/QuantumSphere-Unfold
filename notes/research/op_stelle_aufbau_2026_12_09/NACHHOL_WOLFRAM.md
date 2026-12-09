@@ -1,5 +1,16 @@
 # Nachhol-Liste: Wolfram-Gegenproben zu k771–k775 (offen seit 09.12.2026)
 
+**Stand 09.12.2026 (abends):** Für alle Python-Posten dieses Ordners liegen inzwischen unabhängige
+Gegenproben auf anderer Code-Basis vor — k775b (sympy/mpmath), k772b (mpmath, `1f63c937`-Folge) und
+k771b/k773b/k774b in EINEM reinen-Python-Skript mit handgeschriebenem analytischen Eigenwert-Solver
+(2×2 geschlossen, 3×3 trigonometrische Kubik; `k771b_k773b_k774b_gegenprobe.py`, Ausgabe
+`run/k771_k773_k774b_out.txt`; alle Kontrollen bestanden, Nullkline-Tabelle exakt, F2-Minima
+bestätigt, keine inneren Extremstellen). Was OFFEN bleibt, ist ausschließlich die nach AGENTS.md
+vorgesehene Wolfram-Gegenprobe selbst: Die Engine konnte am 09.12.2026 nicht aktiviert werden
+(Autor-Maschine/Container: IPv6-Problem, Aktivierungsversuche scheiterten; Container gestoppt,
+Volume `wolfram-license` bleibt erhalten, Neustart per `docker start wolfram-engine`). Die
+Wolfram-Skripte liegen fertig im Repo (siehe unten).
+
 Die Rechnungen des Ordners wurden in Python (numpy/scipy) gerechnet; die vorgesehene unabhängige Gegenprobe in Wolfram Language (AGENTS.md,
 „Rechnung und Gegenprobe") konnte am 09.12.2026 nicht laufen, weil auf der Rechnermaschine kein aktivierter Wolfram-Kernel verfügbar war. Als
 Ersatz lief k775b in sympy/mpmath — eine unabhängige Zweitimplementierung, aber **nicht** die nach AGENTS.md vorgesehene. Diese Liste hält fest,
@@ -37,9 +48,13 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 ## Priorität
 
 1. **k775b (A)+(B)** — trägt das Abschlussurteil über die Oszillator-Klasse; wenn die Monotonien in Wolfram fallen, fällt das Urteil.
+   *(Zweitimplementierung sympy/mpmath liegt vor: bestanden.)*
 2. **k772** — exakt nachrechenbar (Resonanz mit M bei m = ω_T ⇒ γ_L = √2); schnellste vollständige Prüfung.
+   *(Zweitimplementierung mpmath liegt vor: bestanden, k772b.)*
 3. k771/k773/k775 (Extremstellen-Scans) — reine Numerik, Priorität nach k775b und k772.
+   *(k771/k773 liegen als dritte Code-Basis vor: bestanden, k771b/k773b inkl. feingitter-Monotonie. k775-Scans: nur Wolfram offen.)*
 4. k774 — nur die Nullkline-Tabelle am Zielwert ist essentiell; der Familien-Scan ist Diagnose.
+   *(Dritte Code-Basis liegt vor: bestanden, k774b — Nullkline-Tabelle exakt, F2-Minima bestätigt, kein c legt ein Minimum auf eta_target.)*
 
 ## Wolfram-Läufe nach Aktivierung (Skripte liegen fertig im Repo)
 

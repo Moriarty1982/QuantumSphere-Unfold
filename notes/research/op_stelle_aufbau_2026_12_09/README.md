@@ -148,3 +148,25 @@ Daraus folgt die scharfe Alternative für den weiteren Aufbau:
   verbleibende Aufbauweg innerhalb des Bestands.
 
 Keine H-Nummer; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert. Nächste freie Nummern ab H539, k776, Punkt 95.
+
+## Nachtrag (09.12.2026, spät): Gegenproben k771b/k773b/k774b — dritte Code-Basis, alle bestanden
+Skript `k771b_k773b_k774b_gegenprobe.py`, Ausgabe `run/k771_k773_k774b_out.txt`. Eine Datei für drei
+Posten (Konventionsabweichung im Skriptkopf dokumentiert). Basis: **reines Python + math** mit
+handgeschriebenem analytischen Eigenwert-Solver — 2×2 geschlossen und ausgleichsfrei
+(λ₋ = det/λ₊), 3×3 symmetrisch über die trigonometrische Kubikloesung (Smith) — also weder numpy
+(wie die Originale) noch sympy/mpmath (wie k775b). Verbesserte Numerik: ln(2 sinh x) für großes x
+stabil, dort wo die Originale überliefen — der Scan ist damit strenger als der Original-Scan.
+
+Bestätigt: (k771) keine innere Extremstelle in beiden Varianten über die Vorab-ε-Liste; Monotonie
+bei ε = 1e-3 mit 0 Vorzeichenwechseln — nach Original-Prozedur (Grobraster ::250) UND strenger auf
+dem vollen 5001-Punkte-Gitter (erst der ausgleichsfreie Solver macht das Feingitter sauber; die
+naive Formel (tr − disc)/2 kanzelliert bei großem η und streute über das Signal pro Schritt).
+(k773) keine inneren Extremstellen in der ganzen τ–ε-Wolke. (k774) Nullkline-Tabelle: alle 24
+Werte (12 Punkte × 2 Varianten) mit den Original-4-Stellen-Werten übereinstimmend, inklusive der
+NaN-Zeilen (Instabilität); F2-Minima bei c ∈ {½, ⅔, ¾, ln 2} an η ≈ 1,9384/1,2040/1,8773/1,7325
+bestätigt; grober c-Scan: kein c legt ein Minimum nahe η_target (bester Abstand 0,43 bei
+Rasterweite 0,03; Original-Bisektion: 0,3505 bei c* = 0,7472).
+
+Damit ruhen k771, k773, k774 auf drei unabhängigen Code-Basen (numpy / sympy-mpmath /
+analytischer Hand-Solver) mit gleichem Ergebnis. Offen bleibt nur die AGENTS.md-Wolfram-Gegenprobe
+(`NACHHOL_WOLFRAM.md`, Skripte liegen fertig). Urteile unverändert: **widerlegt**.
