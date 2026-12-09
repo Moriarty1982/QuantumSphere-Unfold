@@ -51,5 +51,8 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 - [ ] k773 in Wolfram nachgerechnet
 - [ ] k774 (Nullkline) in Wolfram nachgerechnet
 - [ ] k775 in Wolfram nachgerechnet
+- [ ] k784 in Wolfram nachgerechnet — Gitter-Abzählung exakt: p = 2π/K = π; Ungleichungskette ½ < ½ ln 3 ⟺ ln 3 > 1 ⟺ 3 > e symbolisch;
+  ceiling(2d)/2 = 1 bzw. ceiling(4d)/4 = ¾; Schließungen β = 2r/(k + τ₀/2π) mit k = kleinste ganze Zahl ≤ 1/√2; Anker-Identität 8π/β − 2τ₀ − 16π = 0;
+  Fenster-Scans beider Gitter bis r = 5 (erwartet: nur (r = 1, k = 4) in A und B, C leer); Sensitivität β(½) = 0,60967 außerhalb.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

@@ -263,15 +263,51 @@ Skript `k783_kopien_lift.py`, Ausgabe `run/k783_out.txt` (sympy, exakt; **nicht 
 Phasenstruktur (π-Sprung, B±); **Monodromie** = Halbverschiebung auf beidem, aber ohne Kopienpaarung. Damit ist auch geklärt, warum die k778-Paarbildung
 (B± = CC ± AA) nichts mit den k579-Kopien zu tun hat: jene leben auf dem Zustandsraum (Paarraum), diese auf dem Basiskreis-System.
 
+## Nachtrag (09.12.2026): Rechnung k784 — (i-b) Wandeinheit: Gitter aus der Ganghöhe, Tiefe als Schranke
+
+Skript `k784_wandeinheit_gitter.py`, Ausgabe `run/k784_out.txt` (sympy, exakt; **nicht blind** —
+Vorab-Kriterien G1–G5 im Skriptkopf; β und Fenster sind Bestand, neu ist nur der Gitter-Ansatz).
+Angriff auf die letzte offene H354-Setzung von der Wandseite selbst (Kondensat-Seite, topologie-frei):
+die Kräuselung hat Ganghöhe p = 2π/K = π (H283 Teil A, aus K = 2); der Schlauchquerschnitt ist ein
+geschlossener Loop **ohne Klebung** (die τ₀-Klebung sitzt an der Ringnaht A–B), das Wandmuster muss
+dort in sich übergehen — das legt ein Gitter für r fest; die Tiefe d = ½ ln 3 (H288) ist nicht
+verhandelbar und schränkt das Gitter ein.
+
+| Prüfung | Ergebnis |
+|---|---|
+| P1 Gitter (exakt) | A volle Perioden (Blattwechsel nur auf der Zustandsebene, k783-Rollenverteilung): r = z/2; B halbe Perioden (Spiegelrichtung als Linie): r = z/4; C Monodromie-π additiv am Meridian: r = z/2 − ¼ (ungerade Viertel) |
+| P2 Ausschluss (exakt) | ½ < ½ ln 3 ⟺ ln 3 > 1 ⟺ 3 > e: die Tiefe d = 0,5493061443 liegt in der Lücke (½, 1) — **r = ½ ist durch die Tiefe ausgeschlossen** |
+| P3 Variante A | kleinster Gitterwert ≥ d: **r = 1**; Schließung k = 4, β = 0,549417509080936 — im Fenster; k782-Anker 8π/β − 2τ₀ − 16π = 0 exakt |
+| P4 Varianten B/C | kleinster Wert ¾ → β = 0,5681347 — 0,0184 über der Fensterkante, kein Treffer; Variante C hat bis r = 5 **gar keinen** Fenster-Treffer |
+| P5 Scan | Gitter A und B: einziger Treffer (r = 1, k = 4); Gitter C: leer |
+| P6 Sensitivität (exakt) | wäre d ≤ ½, fiele der kleinste verträgliche Wert auf r = ½ zurück → β = 0,60967, kein Fenster: **der Treffer hängt exakt an ln 3 > 1**; r = 1 ist der einzige Gitterwert in [d, 1] |
+| P7 Blatt-Konsistenz | 4π/β = τ₀ + nπ → n = 8, exakt die k782-Blatt-Zeile — die Wandeinheit ist basis- und blattseitig dieselbe |
+
+**Urteil zu (i-b): trägt teilweise.** Unter Lesart A (das Wandmuster schließt am klebungsfreien
+Querschnitt in vollen Ganghöhen; der Blattwechsel ist Zustandsstruktur, kein Musterdefekt — genau die
+k783-Rollenverteilung) folgt **w = 1 aus zwei Bestandsdaten**: die Ganghöhe π (K = 2, H283) legt das
+Halbzahlen-Gitter fest, die Tiefe ½ ln 3 (H288) stößt r = ½ in die Lücke, und die Minimalitäts-Auswahl
+(im Stil von (iii-b): kleinste Lösung im Grundbereich) wählt r = 1. Die Schließbedingung liefert damit
+β = 0,5494175 **ohne freies w**. Nicht blind (β und Fenster waren bekannt); die Lesart A selbst bleibt
+Annahme (Querschnitt ohne Klebung, Muster ohne Blattwechsel), und die Tiefe-Schranke r ≥ d nutzt die
+Lesart „Schlauch = Wandregion" (H352/H348). Die Setzung ist damit von „gesetzt" zu „getragen unter
+Lesart A" aufgewertet — ein Wanddaten-Grund-Kandidat für die größte offene Setzung von H354, aber
+kein Beweis.
+
+**Anschluss:** Mit (i-b) getragen (teilweise), (ii) durch die Verzweigungslesart (k776/H280) und (iii-a)
+durch die Monodromie-Chiralität (k777) hängt die k581-Schließung nicht mehr an drei freien Setzungen,
+sondern an drei getragenen Lesarten plus der Auswahl-Minimalität. Verbleibende harte Kerne: die Lesart
+A selbst, die Entscheidung Lichtlinie-Monodromie (k779-Probe, H539) und die Wolfram-Gegenproben.
+
 ## Ehrliche Buchführung
 
-- Erkundung mit fünf exaktischen Strukturprüfungen (k776–k778, k780, k781, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k784, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
   exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
   keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k778 stehen in der Nachhol-Liste; k775b und k776 sind als unabhängige Zweitimplementierung (sympy/mpmath)
-  geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
-- Nächste freie Nummern ab H540, k784, Punkt 101; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Wolfram-Gegenproben: k771–k775 und k776–k784 stehen in der Nachhol-Liste; k775b/k776/k778/k780 und die k784-Gitter-Abzählung sind als unabhängige
+  Zweitimplementierung (sympy/mpmath) geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
+- Nächste freie Nummern ab H540, k785, Punkt 102; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
