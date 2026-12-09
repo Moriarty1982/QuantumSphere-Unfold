@@ -1,0 +1,45 @@
+# Nachhol-Liste: Wolfram-Gegenproben zu k771–k775 (offen seit 09.12.2026)
+
+Die Rechnungen des Ordners wurden in Python (numpy/scipy) gerechnet; die vorgesehene unabhängige Gegenprobe in Wolfram Language (AGENTS.md,
+„Rechnung und Gegenprobe") konnte am 09.12.2026 nicht laufen, weil auf der Rechnermaschine kein aktivierter Wolfram-Kernel verfügbar war. Als
+Ersatz lief k775b in sympy/mpmath — eine unabhängige Zweitimplementierung, aber **nicht** die nach AGENTS.md vorgesehene. Diese Liste hält fest,
+was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `wolframresearch/wolframengine` ist gezogen; Aktivierung mit
+`docker run -it --rm wolframresearch/wolframengine:latest wolframscript -activate`).
+
+## Zu verifizierende Rechnungen
+
+| Nr. | Skript / Ausgabe | Was die Wolfram-Gegenprobe prüfen soll | Wichtigste Zahl |
+|---|---|---|---|
+| k771 | `k771_gleichgewicht_eta.py`, `run/k771_stdout.txt` | Keine innere Extremstelle von E_int(η) in beiden Varianten (a: direkte Kopplung, b: Vermittler k185) auf dem η-Gitter; Bestätigung, dass E_int streng monoton wächst | 0 Extremstellen in 60 ε × 5001 η |
+| k772 | `k772_resonanzstellen.py`, `run/k772_stdout.txt` | Die vier Resonanzwerte (analytisch nachrechenbar, exakt prüfbar) | η = 0,2406 (γ_L = 1,1180), η = 0,4407 (**γ_L = √2 exakt**), m_M = 1,050997 ω_T, m_T = 0,563656 ω_T |
+| k773 | `k773_freie_energie.py`, `run/k773_stdout.txt` | Keine inneren Extremstellen der freien Energie in der τ–ε-Wolke (τ ∈ {0,1; 0,3; 1; 3}, ε-Liste) | 0 Extremstellen |
+| k774 | `k774_laufende_kopplung.py`, `run/k774_stdout.txt` | Nullkline-Werte ε′_req am Zielwert; Familien-Scan (nur F2/Variante b hat Minima, bei η ≈ 0,97–1,94); c* = 0,7472 | ε′_req(η_target) = 0,7006 / 0,8203 (ε = ½), 1,4276 / 1,6844 (ε = 1) |
+| k775 | `k775_besetzte_stelle.py`, `run/k775_stdout.txt` | Kein (ε, N_V)-Paar mit irgendeinem inneren Minimum (N_V ∈ {1,2,3,4,5,6,8,10}) | 0 Minima |
+| k775b | `k775b_gegenprobe_monotonie.py`, `run/k775b_out.txt` | Die beiden Monotonien unabhängig bestätigen: (A) min dE_int/dη > 0 im ganzen stabilen Bereich je ε; (B) getrackter V-Zweig überall wachsend | min Steigung +6,8·10⁻⁶ (ε = ½) |
+
+## Wolfram-Fallstricke (aus AGENTS.md und bisherigen Threads)
+
+- `N` vor `Sort` anwenden, sonst sortieren die Wolfram-Wurzeln falsch.
+- Eigenwerte der 3×3-Matrizen über `Eigenvalues[N[K]]`; Stabilitätsprüfung wie im Python-Code: kleinster Eigenwert < 0 ⇒ instabil (NaN in der
+  Energie, nicht 0 setzen).
+- Moden-Tracking (k775, Lesung ii): V-Anteil = Quadrat der dritten Eigenvektorkomponente; Zweig über maximalen V-Anteil zuordnen, dann
+  Monotonie des Zweigs prüfen.
+- Die Vorab-Listen (ε, τ, m, N_V, c) stehen in den Skriptköpfen und in `README.md` — in Wolfram identisch übernehmen, nicht erweitern.
+
+## Priorität
+
+1. **k775b (A)+(B)** — trägt das Abschlussurteil über die Oszillator-Klasse; wenn die Monotonien in Wolfram fallen, fällt das Urteil.
+2. **k772** — exakt nachrechenbar (Resonanz mit M bei m = ω_T ⇒ γ_L = √2); schnellste vollständige Prüfung.
+3. k771/k773/k775 (Extremstellen-Scans) — reine Numerik, Priorität nach k775b und k772.
+4. k774 — nur die Nullkline-Tabelle am Zielwert ist essentiell; der Familien-Scan ist Diagnose.
+
+## Stand
+
+- [ ] k775b in Wolfram nachgerechnet
+- [ ] k772 in Wolfram nachgerechnet
+- [ ] k771 in Wolfram nachgerechnet
+- [ ] k773 in Wolfram nachgerechnet
+- [ ] k774 (Nullkline) in Wolfram nachgerechnet
+- [ ] k775 in Wolfram nachgerechnet
+- Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
+  durch „in Wolfram gegengeprüft am <Datum>" ersetzen.
