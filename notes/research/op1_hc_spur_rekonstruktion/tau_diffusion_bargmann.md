@@ -1,0 +1,9 @@
+# Bargmann-Auslese im Vergleich zum Produkt mit einer gemeinsamen Probe
+
+Im Generationendreieck ist die dokumentierte Phase die Phase des zyklischen Produkts ⟨a|b⟩⟨b|c⟩⟨c|a⟩. Eine gemeinsame unitäre Rotation aller drei Zustände erhält jedes Skalarprodukt. Auch eine Mittelung des bei jeder Realisierung berechneten zyklischen Produkts über gemeinsame Zufallsrotationen lässt es unverändert. Dieses Observable gibt deshalb keine Zeit für eine starre, gemeinsam diffundierende Triade vor. Das zuvor geprüfte Produkt der drei Überlappungswahrscheinlichkeiten mit einer gemeinsamen Probe ist ein anderes Observable.
+
+Als getrennte Vergleichslesart werden zuerst die drei Zustände gemittelt und danach ihre Dichteoperatoren multipliziert. Für die drei Oktantachsen mit Registerlängen r1,r2,r3 gilt Tr(ρ1ρ2ρ3)=(1+i r1 r2 r3)/4. Bei gleich stark gedämpften Dipolen r=exp(−2s) fällt der Imaginärteil wie exp(−6s). Wird seine normierte Abschwächung mit dem dokumentierten Registerwert 1/γ_L gleichgesetzt, folgt s=ln(γ_L)/6=0,1038500093. Das ist genau die frühere reine Grad-2-Zeit, deren Kappendiffusion den Tau-Wert 1777,13297095 MeV ergibt.
+
+Falls stattdessen jede einzelne Registerlänge mit 1/γ_L identifiziert wird, liefert die gemittelte Dreierphase arctan(γ_L⁻³)=0,153025802 rad, gegenüber dem aus den Leptonmassen errichteten Phasenwert 0,666674286 rad. Diese Rechnung ist ein separater Test der direkten Phasenlesart und kein gleichzeitiger Einbau der Kappenphase. Die Multiplikation gemittelter Zustände ist eine neue Modellannahme. Insbesondere entspricht sie nicht dem Mittel des Produkts bei gemeinsamer Zufallsrotation.
+
+Damit liefert das dokumentierte zyklische Produkt in den beiden geprüften Lesarten keine Begründung der erfolgreichen Mehrkopien-Auslese. Wolfram Language liefert die Pauli-Spur und die Zahlen. Eine Quantenschaltung ist für diese algebraische Prüfung nicht erforderlich.

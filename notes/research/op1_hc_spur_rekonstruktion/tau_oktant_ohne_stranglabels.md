@@ -1,0 +1,7 @@
+# Oktantauslese ohne feste Strangbezeichnungen
+
+Seien P_x,P_y,P_z die positiven Oktantports. Auf dem symmetrischen Dreistrangraum ist die Kompression jeder Permutation von P_x⊗P_y⊗P_z dieselbe. Denn jede Permutation wirkt auf diesem Unterraum als Identität. Die symmetrische Mischung über alle sechs Zuordnungen hat daher exakt den gewünschten Rang-eins-Effekt mit Eigenwert 1/2. Feste Strangnamen oder eine bestimmte Reihenfolge der drei Schritte sind für die Erfolgswahrscheinlichkeit nicht nötig.
+
+Entscheidend ist die Regel, jede Achse einmal zu verwenden. Wählt jeder Strang dagegen unabhängig einen der drei Ports, erhält man das Tensorprodukt des gemittelten Ports. Seine Kompression hat Rang vier. Für eine gemeinsame kohärente Proberichtung ist die Funktion [(1+x/√3)/2]^3 mit x als Kosinus zur Zyklusachse. Nach Abzug der isotropen Komponente ergeben sich die Kugelmodengewichte (0,71300710; 0,25728427; 0,02970863). Mit der bisherigen Register- und Kappendiffusion liefert diese unabhängige Portwahl Dt=0,21544411 und m_τ=1776,6477424 MeV, rund 3,14 Standardabweichungen unter dem Messwert.
+
+Eine gemeinsame Ausleseregel ohne Wiederholung würde die Zuordnungslücke auf die Auswahl des Satzes {x,y,z} verkleinern. Der dokumentierte Zyklus erlaubt diese Auswahl, aber die Prüfung weist noch keinen nativen Ausschluss wiederholter Achsen nach. Die vorgestellten Portwahrscheinlichkeiten sind bedingte Vergleichsmodelle. Wolfram Language liefert Kompressionsidentität, Spektren und Fixpunkt der Auslesezeit. Eine Gatterimplementierung wurde nicht eingeführt.

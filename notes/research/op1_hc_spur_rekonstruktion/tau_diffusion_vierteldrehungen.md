@@ -1,0 +1,9 @@
+# Diskrete gemeinsame Vierteldrehungen
+
+Vergleichsmodell: Alle drei Kopien erfahren dieselben Poisson-verteilten Sprünge. Jeder Sprung ist gleichverteilt unter den sechs Vierteldrehungen um die drei Oktantachsen. Es wird nicht angenommen, dass diese zufällige Auswahl bereits aus dem HC folgt. Sei λ die gesamte Sprungrate.
+
+Der gemittelte Einzelschritt hat auf x+y+z, xy+yz+zx und xyz die Eigenwerte 1/3, −1/3 und −1. Die Poisson-Abklingraten sind daher 2λ/3, 4λ/3 und 2λ. In s=λt/3 sind die Faktoren e^(−2s), e^(−4s), e^(−6s). Die gemischten Zweierprodukte fallen genauso schnell wie das Produkt der Einzelmittel. Bei zentrierter Anfangsrichtung ergibt die getrennte Zweikanal-Auslese somit trotz gemeinsamer Sprünge exakt keine Kovarianz. Der zuvor nötige negative Kontrast folgt nicht allein aus gemeinsamem Rauschen.
+
+Für den Rückfluss wird derselbe Sprungprozess benutzt, statt ihn mit der vorherigen kontinuierlichen Kappendiffusion zu mischen. Die zentrierte antipodale Kappe liegt zunächst vollständig im negativen Oktanten. Für jede aktuelle Vorzeichenklasse führen die sechs Drehungen jeweils zweimal zu einer der drei Klassen mit genau einem umgekehrten Vorzeichen. Der Prozess auf den Klassen entspricht drei unabhängigen Vorzeichenwechseln mit Rate λ/3. Die Wahrscheinlichkeit des positiven Oktanten ist daher [(1−e^(−2s))/2]^3. Normierung an der Registerauslese liefert s=0,2231947029 beziehungsweise λt=0,6695841088. Die Rückkehrwahrscheinlichkeit ist 0,0058351825, rund 16,27-mal die aus Tau bestimmte Quote. Die H102-Auslese liefert 1773,8176577 MeV.
+
+Wolfram Language bestätigt die Eigenwerte und die arithmetischen Folgerungen. Die Zufallsregel für die Vierteldrehungen ist eine eigene Vergleichsannahme. Andere Verteilungen der Drehachsen oder zeitliche Korrelationen sind dadurch nicht ausgeschlossen. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.
