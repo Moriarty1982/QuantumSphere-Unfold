@@ -478,6 +478,45 @@ unabhängige Bestimmung der Meridianrate (oder von r direkt, z. B. interferometr
 die k779-Probe-Familie) würde die Kette endgültig schließen; Wolfram-Gegenprobe steht aus
 (NACHHOL_WOLFRAM, k790 ergänzt).
 
+## Nachtrag (10.12.2026, spät): Runde v5-r55 — Rechnung k791 — Die Faserphasen-Alternative für die Meridianrate: die Hintergrund-Hopfphase kann K_perp nicht tragen (Punkt 109)
+
+Skript `k791_faserphase_meridianrate.py`, Ausgabe `run/k791_out.txt` (sympy exakt +
+mpmath dps 80 + Fraction; **nicht blind** — Vorab-Kriterien P0–P5 im Skriptkopf).
+Anschluss an k790 P2/k787 P1: k790 hat die Meridianrate als wand-intern behandelt (SC)
+und den Träger als Schlauch getragen (SA) — offen blieb die Alternative, ob die Phase in
+der Meridian-Schließung aus der **Hintergrund-Faserphase** stammen könnte (Hopf-Verbindung
+der Faserung S³ → S²), sodass K_perp Bündelgeometrie wäre statt Wandgröße und die
+k790-Rest-Annahme „K_perp ≠ 0 (minimal)“ einen zweiten, nicht-wand-internen Kandidaten
+bekäme. Modellanker aus dem Bestand: Ringkern = Faser über ∞ (k780 P1: Kern + Lichtlinie
+= Hopf-Link), Schicht |z₂| = sin χ mit **sin χ = β** (h354 (i-a) hergeleitet; h353-Bilanz
+„Weg der offenen Wahl: β_sym → Hopf-Schicht χ (sin χ = β)“), Monodromie π wand-eigen
+(k777 P6, k785 Q1) — eine Hintergrundphase käme additiv zur Schließung hinzu.
+
+| Prüfung | Ergebnis |
+|---|---|
+| P1 Holonomie hergeleitet (exakt) | Basisbild des Meridians = Breitenkreis mit Öffnungswinkel 2χ (\|h\| = cot χ, tan(θ₀/2) = tan χ); Meridian-Scheibe → Kugelkappe um ∞ vom Grad 1, Ω = 2π(1−cos 2χ) = 4π sin²χ; Holonomie-Phase = Kappenfluss (Stokes, dA = h*F global): **Θ_H = 2π·sin²χ** (Euler-1-Normierung ∫_{S²}F = 2π; Normierung ×2: 4π·sin²χ) — **die Formel ist neu** (nicht Bestand); beide Normierungen werden getragen |
+| P2 Dokumentierter Ausgang | sin χ = β⁺ → Θ_H = 2π·β² = **1,896640 rad** — weder kongruent 0 noch π (mod 2π; Abstände 1,897 / 1,245; Norm. 2: 2,490 / 0,652), auch nicht τ₀ (Abstand 2,126); die gekoppelte Schließung K_perp·r + β² ∈ ℤ verletzt der Ausgang für **beide** Bestandsraten um 0,3019 |
+| P3 Reine Hintergrund-Schließung (exakt, Fraction) | Θ_H ≡ 0 ⇔ β ∈ {0, 1}; Θ_H ≡ π ⇔ sin²χ = ½ ⇔ β = 1/√2 (**die Auswahlgrenze**, h354 (iii-b) — der einzige Degenerationspunkt mit dem Blattwechsel, 0,157 über dem Fenster); Norm. 2 zusätzlich β ∈ {½, √3/2}; exakt [w₁², w₂²] = [0,30148; 0,30226] enthält keinen Kandidaten → **das Fenster ist unter Hintergrund-Schließung leer** |
+| P4 Selbstkonsistente gekoppelte Kette | K_perp·r + β² = z mit β = 2r/(k+c) → β² + (K_perp(k+c)/2)·β − z = 0, β = (−A+√(A²+4z))/2 (symbolisch gelöst); Scan k = 2…60, z = 1…80, K_perp ∈ {1,2}, k790-Filter (Fenster, Tiefe r ≥ d, z-Minimalität r − 1/K_perp < d, k-Minimalität, Grundbereich): **(a) unkoppelte Kontrolle reproduziert exakt (K_perp, k, z, r) = (1,4,1) und (2,4,2), β = 0,549417509080936… (30 Stellen …4768)**; (b) gekoppelt **LEER** — genau ein Roh-Fenstermitglied (K_perp = 2, k = 18, z = 10, β = 0,549753447, Fenster-Margin 2,7·10⁻⁵) scheitert an z-Minimalität UND k-Minimalität (nicht-minimaler Gitterpunkt); (c) Auswahl-Logik (z-minimal je (K_perp, k)): alle tot, engster Fehlschlag K_perp = 1, k = 3, z = 1: β = 0,538141, **0,0109 unterhalb des Fensters** |
+
+**Urteil: Die Faserphasen-Alternative ist widerlegt** (unter Bestand + Fenster). Die
+Hintergrund-Hopfphase kann die Meridianrate nicht tragen: am dokumentierten Ausgang
+verletzt sie die Schließung eindeutig, und die selbstkonsistente Kopplung lässt keinen
+Fenster-Ausgang übrig. Damit wird die bisher implizite Bedingung der Wandkette **explizit
+und erzwungen**: „die Hintergrund-Faserphase koppelt nicht an den Meridian“ (sie war
+stillschweigend in k785 Q1). Die Meridianrate ist wand-intern — k790 P2 wird verschärft:
+nicht nur wird die Struktur auf dem Schlauch getragen, der Hintergrund KANN sie nicht
+tragen. Rest-Struktur der Wandkette nach k791: erzwungene Monodromie-Struktur + minimale
+Varianz (K_perp ≠ 0) + ausgangsinvariante Rate {1, 2} + **Abkopplung der Hintergrundphase
+(jetzt explizit + erzwungen)** + Träger-Lesart + Bit H540.
+
+Grenzen: Die Holonomie-Formel ist mit der Euler-1-Normierung des Hopf-Bündels hergeleitet;
+das Urteil ist normalisierungsunabhängig (beide Normierungen geprüft, P2/P3). Die
+Abkopplung ist strukturfreundlich paradoxfrei: die Hintergrundphase könnte global
+weiterhin existieren — nur ihre Kopplung AN DEN MERIDIAN schließt das Fenster aus (am
+Auswahlgrenzen-Punkt β = 1/√2 degeneriert sie mit dem Blattwechsel). Wolfram-Gegenprobe
+steht aus (NACHHOL_WOLFRAM, k791 ergänzt).
+
 ## Ehrliche Buchführung
 
 - Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k788, sympy; k788 zusätzlich qiskit mit vor dem Lauf fixierten Prognosen V7–V9), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
@@ -487,7 +526,7 @@ die k779-Probe-Familie) würde die Kette endgültig schließen; Wolfram-Gegenpro
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k790 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787/k790 zusätzlich als mpmath-Zweitimplementierung**
+- Wolfram-Gegenproben: k771–k775 und k776–k791 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787/k790 zusätzlich als mpmath-Zweitimplementierung**
   (k784b, 12 Kontrollen; k787b, 11 Kontrollen C0–C10: Operator-Identität numerisch über 206 Winkel mit Abweichung < 10⁻⁴⁵ auf handgeschriebener
   2×2-Matrixarithmetik, Anker/Blatt-Zeile exakt auf beiden Seiten, positive Familie genau k = 4, konjugierte Familie kein k in −1000…1000 mit
   exaktem Fraction-Strukturargument, β⁻ deckt sich zu 4 Stellen mit dem k777-Gegensinn-Wert 0,4587 — kein sympy-Aufruf; k790b, 13 Kontrollen C0–C12:
@@ -499,4 +538,4 @@ die k779-Probe-Familie) würde die Kette endgültig schließen; Wolfram-Gegenpro
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. Forensik k784c (`k784c_bankers_forensik.py` + `run/k784c_out.txt`, Anlass: Nutzerfrage „rettet bankers rounding?"): **kein Tie-Fall** — der gespeicherte 103-Bit-Float trägt exakt …4768**50203**… (wahr …4768**4908**…): die Binärquantisierung (+1,1·10⁻³²) schob den wahren Rest (0,9·10⁻³² unter dem Tie) knapp über die Grenze; deshalb drucken alle Nearest-Regeln …4769 (half-up, half-even/bankers, sogar half-down), nur Abschneiden täte es — **die Rundungsregel ist nicht der Hebel, Schutzstellen sind es** (N(,31…33) liefern die korrekt gerundeten Ziffern; n = 31 endet …47685, korrekt, weil die wahre Ziffer 32 = 9 aufrundet). Sweep 4 Konstanten × n = 18…35: genau 2 Abweichungen, bankers rettet **0 von 2** (β n = 30; a/π n = 21 — zweiter Fund derselben Klasse: …258934 statt …258933; nur die jeweils letzte Stelle, kein Bestandswert berührt). numpy aussortiert: `np.round` ist bereits half-even, float64 trägt 16 Stellen, longdouble zeigt ab Stelle 17 Rauschen (…5090809361**172717**). k787b fand außerdem im k787-Dateikopf ein
   veraltetes Reststück des korrigierten Signfehlers („cos·j − sin·k" in den Vorab-Kriterien; der Code assertioniert die richtige +sin-Version) — als
   KORREKTUR im k787-Kopf vermerkt, keine Rechenabweichung.
-- Nächste freie Nummern ab H542, k791, Punkt 109; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53); k790 = Punkt 108 (Zerlegung von „Schlauch = Wandregion": Träger getragen, Einheit abgeleitet, Meridianrate auf {1, 2} + sechs dünne Intervalle ausgewaschen, Ausgang invariant — Runde v5-r54). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788, k789 und k790 ergänzt.
+- Nächste freie Nummern ab H542, k792, Punkt 110; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53); k790 = Punkt 108 (Zerlegung von „Schlauch = Wandregion": Träger getragen, Einheit abgeleitet, Meridianrate auf {1, 2} + sechs dünne Intervalle ausgewaschen, Ausgang invariant — Runde v5-r54); k791 = Punkt 109 (Faserphasen-Alternative für die Meridianrate widerlegt: Θ_H = 2π·sin²χ hergeleitet, Ausgang verletzt die Kopplung um 0,3019, Fenster unter Hintergrund-Schließung exakt leer, gekoppelte Kette leer, Abkopplung erzwungen — Runde v5-r55). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788, k789, k790 und k791 ergänzt.

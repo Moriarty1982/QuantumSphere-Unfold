@@ -1,0 +1,103 @@
+==============================================================================
+k791: Faserphasen-Alternative fuer die Meridianrate K_perp (Runde v5-r55, Punkt 109)
+==============================================================================
+
+Bestand: tau_0 = -2*atan(3/sqrt(2)) = -2.260571327580396279341358
+         c = tau_0/(2*pi) = -0.3597811009962282589334977
+         d = 1/2*ln 3 = 0.5493061443340548456976226   Fenster = [0.54907; 0.54978]
+         sin(chi) = beta (h354 (i-a), hergeleitet; h353-Bilanz)
+         Monodromie pi wand-eigen (k777 P6, k785 Q1); Hintergrund kaeme additiv
+
+------------------------------------------------------------------------------
+P0  Kontrollen (BestandsRegression)
+------------------------------------------------------------------------------
+   beta(r=1,k=4) = 0.549417509080936107578387704768
+   die sechs k790-K_perp-Intervalle I(k,z) = [2z/(w2(k+c)), 2z/(w1(k+c))]: 9-stellig reproduziert
+   -> P0 ERFUELLT
+
+------------------------------------------------------------------------------
+P1  Hopf-Holonomie um den Meridian (exakt, sympy)
+------------------------------------------------------------------------------
+   (i)  |h| = cot(chi), tan(theta0/2) = tan(chi) -> Oeffnungswinkel theta0 = 2*chi  [exakt]
+   (ii) Kappe: Omega = 2*pi*(1-cos(2*chi)) = 4*pi*sin^2(chi)  [exakt]
+   (iii) Euler-1-Normierung (∫_{S^2} F = 2*pi, exakt nachintegriert):
+        Theta_H = ∫_Kappe F = pi*(1-cos(2*chi)) = 2*pi*sin^2(chi)  [exakt]
+        Normierung x2 (∫_{S^2} F = 4*pi): Theta_H = 4*pi*sin^2(chi)  [exakt]
+   -> P1 ERFUELLT (Herleitung komplett symbolisch; die Formel ist NEU, nicht Bestand)
+
+------------------------------------------------------------------------------
+P2  Dokumentierter Ausgang (r=1, k=4) unter der Hintergrundphase
+------------------------------------------------------------------------------
+   sin(chi) = beta = 0.5494175090809361075783877
+   sin^2(chi) = beta^2 = 0.3018595992847005102342982
+   Theta_H (Normierung 1) = 2*pi*beta^2 = 1.89663979905675 rad
+   Theta_H (Normierung 2) = 4*pi*beta^2 = 3.7932795981135 rad
+   Abstand zu 0   (mod 2*pi): 1.896640   (Norm. 2: 2.489906)
+   Abstand zu pi  (mod 2*pi): 1.244953   (Norm. 2: 0.651687)
+   Abstand zu tau_0 (mod 2*pi): 2.125974   (tau_0 mod 2*pi = 4.0226139796)
+   gekoppelte Schliessung K_perp*r + sin^2(chi) bei (K_perp=1, r=1): 1.30185959928470051 -> Abstand zur Ganzzahl 0.301860
+   gekoppelte Schliessung K_perp*r + sin^2(chi) bei (K_perp=2, r=1): 2.30185959928470051 -> Abstand zur Ganzzahl 0.301860
+   -> P2 ERFUELLT: der dokumentierte Ausgang verletzt die gekoppelte Schliessung
+      EINDEUTIG (in beiden Normierungen); der Hintergrund traegt die Phase nicht
+
+------------------------------------------------------------------------------
+P3  Reine Hintergrund-Schliessung: kein Fenstermitglied (exakt, Fraction)
+------------------------------------------------------------------------------
+   Fensterquadrate: [w1^2, w2^2] = [3014778649/10000000000, 755645121/2500000000]
+   Kandidat sin^2(chi) = 0        (beta=0,   Norm1/2: Theta_H=0): unterhalb des Fensters
+   Kandidat sin^2(chi) = 1/4      (beta=1/2, Norm2: Theta_H=pi): unterhalb des Fensters
+   Kandidat sin^2(chi) = 1/2      (beta=1/sqrt(2), Norm1: Theta_H=pi): oberhalb des Fensters
+   Kandidat sin^2(chi) = 3/4      (beta=sqrt(3)/2, Norm2: Theta_H=pi): oberhalb des Fensters
+   Kandidat sin^2(chi) = 1        (beta=1,   Norm1/2: Theta_H=0): oberhalb des Fensters
+   Bemerkung: bei beta = 1/sqrt(2) (= Auswahlgrenze, h354 (iii-b)) ist Theta_H kongruent pi
+   (Norm. 1) - degeneriert mit dem Blattwechsel; Abstand zum Fenster: 0.157327
+   -> P3 ERFUELLT: unter reiner Hintergrund-Schliessung ist das Fenster LEER
+
+------------------------------------------------------------------------------
+P4  Gekoppelte Kette: beta^2 + (K_perp*(k+c)/2)*beta - z = 0 (Scan)
+------------------------------------------------------------------------------
+   geschlossene Form (symbolisch geloest): beta = (-A + sqrt(A^2 + 4z))/2, A = K_perp*(k+c)/2
+
+   (a) UNKOPPELTE Kontrolle (Regression der k790-Logik auf Fixraten):
+      Treffer: K_perp=1, k=4, z=1, r=1.0, beta=0.549417509080936107578387704768
+      Treffer: K_perp=2, k=4, z=2, r=1.0, beta=0.549417509080936107578387704768
+      -> genau die beiden dokumentierten Ausgaenge (r=1, k=4, beta ...4768) - Regression ok
+
+   (b) GEKOPPELT (beta^2-Term aktiv):
+      Roh-Fenstermitglieder (nur Fensterfilter): 1
+      K_perp=2, k=18, z=10: beta=0.549753447104 (Margin Fenster 2.66e-05), r=4.8488855737
+          Filter: z_min=-3.79957943, k_min=-1.03432024, tiefe=4.29957943, grund=0.157353334 -> tot wegen z_min,k_min
+      engster Fenster-Margin unter den Roh-Treffern: 2.655e-05
+      -> KEIN gekoppelter Treffer unter den k790-Filtern (Erwartung erfuellt)
+
+   (c) Auswahl-Logik (z-minimal je (K_perp, k), dann Fensterpruefung):
+      engster Fehlschlag: Abstand 0.010929 vom Fenster bei K_perp=1, k=3 (z_min=1, beta=0.538140684882)
+   -> P4 ERFUELLT: die gekoppelte Kette ist LEER; die Bestandsraten {1,2} tragen
+      die Meridian-Schliessung nur OHNE Hintergrundphase
+
+------------------------------------------------------------------------------
+P5  Bilanz: Urteil ueber die Faserphasen-Alternative
+------------------------------------------------------------------------------
+   1. Die Hopf-Holonomie um den Meridian ist exakt Theta_H = 2*pi*sin^2(chi)
+      (Euler-1; x2 unter Doppelnormalisierung) - hergeleitet, nicht Bestand.
+   2. Am dokumentierten Ausgang: Theta_H = 2*pi*beta^2 = 1.89663979906 rad - weder
+      kongruent 0 noch pi (mod 2*pi), auch nicht tau_0; die gekoppelte Schliessung
+      K_perp*r + beta^2 ∈ Z verletzt um 0.3019 (beide Bestandsraten).
+   3. Reine Hintergrund-Schliessung: Beta-Kandidaten {0, 1/2, 1/sqrt(2), sqrt(3)/2, 1}
+      - keiner im Fenster (exakt); die Auswahlgrenze 1/sqrt(2) ist der einzige
+      Degenerationspunkt (Theta_H kongruent pi) und liegt 0.157 ueber dem Fenster.
+   4. Selbstkonsistente gekoppelte Kette (k790-Filter, beide Bestandsraten): LEER.
+      Roh-Fenstermitglieder (z. B. K_perp=2, k=18, z=10) scheitern an der
+      z-Minimalitaet - sie liegen an nicht-minimalen Gitterpunkten.
+   5. Urteil: die Faserphasen-Alternative ist WIDERLEGT (unter Bestand + Fenster).
+      Die Abkopplung der Hintergrund-Faserphase vom Meridian ist nicht eine freie
+      Wahl, sondern vom Fenster + dokumentiertem Ausgang ERZWUNGEN; sie war bisher
+      implizit in k785 Q1 (Schliessbedingung ohne Hintergrundterm) und ist damit
+      EXPLIZIT. Die Meridianrate ist wand-intern (k790 P2 verschärft: nicht nur
+      getragen auf dem Schlauch, der Hintergrund KANN sie nicht tragen).
+      Rest-Struktur der Wandkette (nach k791): erzwungene Monodromie-Struktur +
+      minimale Varianz (K_perp != 0) + ausgangsinvariante Rate {1,2} + Abkopplung
+      der Hintergrundphase (jetzt explizit + erzwungen) + Traeger-Lesart + Bit H540.
+
+ALLE KONTROLLEN BESTANDEN (P0-P5) - die Faserphasen-Alternative fuer K_perp ist
+ausgewaschen; die Wandkette haelt den neuen Angriff.
