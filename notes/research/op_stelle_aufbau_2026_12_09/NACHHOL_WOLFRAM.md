@@ -43,6 +43,14 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 
 ## Stand
 
+- [x] k772 — **Zweitimplementierung geliefert (09.12.2026, k772b)**: mpmath 50 Stellen, ohne numpy; alle 6 Kontrollen bestanden
+      (`../op_stelle_aufbau_2026_12_09/k772b_gegenprobe.py`, `run/k772b_out.txt`). γ_L = √2 an der M-Resonanz exakt, doppelte Wurzel s = 1 per
+      polyroots, m_M = 1,050997, ln 3 nächster Kandidat. **Wolfram-Prüfung bleibt offen** (Engine-Aktivierung steht aus; IPv6-Problem im Container
+      behoben, Aktivierung durch den Autor ausstehend).
+- [x] k784 — **Zweitimplementierung geliefert (09.12.2026, k784b)**: mpmath 50/100 Stellen + Fraction + explizite Schleifen, kein sympy; alle 12
+      Kontrollen bestanden (`../op1_topologie_pruefung_2026_12_09/k784b_gegenprobe.py`, `run/k784b_out.txt`). Nebenbefund dokumentiert: sympy `N(,30)`
+      rundete die 30. Stelle von β um 1 zu hoch (…769 statt korrekt …768; mpmath dps=100 und sympy N(,60) stimmen überein) — reines Anzeigeartefakt,
+      dokumentierte 13 Stellen und der symbolische Anker unberührt. **Wolfram-Prüfung bleibt offen.**
 - [ ] k775b in Wolfram nachgerechnet
 - [ ] k776 in Wolfram nachgerechnet
 - [ ] k778 in Wolfram nachgerechnet

@@ -308,6 +308,8 @@ A selbst, die Entscheidung Lichtlinie-Monodromie (k779-Probe, H539) und die Wolf
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k784 stehen in der Nachhol-Liste; k775b/k776/k778/k780 und die k784-Gitter-Abzählung sind als unabhängige
-  Zweitimplementierung (sympy/mpmath) geliefert, nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe.
+- Wolfram-Gegenproben: k771–k775 und k776–k784 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
+  (k784b, 12 Kontrollen bestanden, kein sympy-Aufruf) geliefert — nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe; die Engine-Aktivierung steht aus
+  (Container + Lizenz-Volume bereit, IPv6-Problem behoben). Nebenbefund k784b C11: sympy `N(,30)` rundete die 30. Stelle von β um 1 zu hoch (…769 statt
+  …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt.
 - Nächste freie Nummern ab H540, k785, Punkt 102; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.

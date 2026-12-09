@@ -1,0 +1,21 @@
+==============================================================================
+k772b: Gegenprobe zu k772 (mpmath 50 Stellen - kein numpy)
+k185-Kinematik: omega_V^2 = 2 m^2 sinh(2 eta); Einheiten omega_T = 1
+==============================================================================
+K1 Resonanz mit T: eta = 0.240605912529801723748879456712   (6-Stellen: 0.240606; Erwartung 0.240606)
+   gamma_L = cosh(2 eta) = 1.11803398874989484820458683437
+   geschlossene Form sqrt(5)/2 = 1.11803398874989484820458683437  identisch (30 Stellen + 1e-45): True
+K2 M-Resonanz als quadratische Gleichung: Wurzeln = [mpf('1.0'), mpf('1.0')]  (doppelte Wurzel s = 1: True)
+   eta_M = 0.44068679350977151261630466249   (6-Stellen: 0.440687; Erwartung 0.440687)
+   gamma_L = cosh(asinh 1) = 1.41421356237309504880168872421   sqrt(2) = 1.41421356237309504880168872421  identisch (30 Stellen + 1e-45): True
+K3 direkt: 2 sinh(2 eta_M) = 2.0  vs  cosh^2(2 eta_M) = 2.0  gleich (1e-40): True
+K4 m_T (Resonanz mit T) = 0.563655970656026896137529413747   (6-Stellen: 0.563656; Erwartung 0.563656)
+   m_M (Resonanz mit M) = 1.0509966664269235932803685295   (6-Stellen: 1.050997; Erwartung 1.050997)
+K5 naechster Kandidat: 1.098612289  Abstand = 0.04761562224  (Erwartung: ln 3, 0.0476)
+   zweiter: 1.0  Abstand = 0.05099666643  (Erwartung: 1.0, 0.0510)
+K6 omega_V^2 bei (m=1, eta_M) = 2.0  (= omega_M^2 = cosh^2 = 2.0)
+
+ALLE 6 KONTROLLEN BESTANDEN (K1-K6) - k772 ist auf mpmath-Basis reproduziert:
+gamma_L = sqrt(2) an der M-Resonanz (m = omega_T) exakt bestaetigt; die doppelte
+Wurzel s = 1 ist per polyroots bestaetigt; m_M = 1,050997 mit ln 3 als naechstem
+Kandidaten der Vorab-Liste. Werkzeug: mpmath 50 Stellen; kein numpy/sympy-Aufruf.
