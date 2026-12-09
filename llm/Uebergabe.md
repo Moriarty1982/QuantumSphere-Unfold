@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 09.12.2026 · Aufbau der Stelle (k771–k773) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen“
+
+- **Stelle zwischen den Sektoren aufgebaut und verworfen** (Minimalkonstruktion: M-/T-Modus mit Bestands-Kinematik ω_M = cosh 2η, ω_T = 1, Vermittler k185 mit ω_V² = 2m² sinh 2η, Kopplung ε), Ordner `notes/research/op_stelle_aufbau_2026_12_09/`. Keine H-Nummer.
+- Dreifaches Negativergebnis: k771 — kein Extremum der Kopplungsenergie in η (strukturell: dK/dη positiv semidefinit, E streng monoton); k772 — Resonanzstellen des Vermittlers treffen η_target nur bei m = 1,0510 ω_T (nächster vorab festgelegter Wert ln 3, Abstand 4,6 %; Nebenbefund: Resonanz mit M bei m = ω_T liefert exakt γ_L = √2); k773 — freie Energie bei endlicher Besetzung ebenfalls ohne innere Extremstelle in der ganzen τ–ε-Wolke.
+- Befund: Die Klasse „Moden-Tripel mit konstanter Kopplung“ erzeugt kein Gleichgewicht in η; die Stelle braucht eine zweite, gegenläufig η-abhängige Größe. Kandidaten: laufende Kopplung ε(η) aus dem Kondensat (I4), feste Besetzung statt thermischer Wolke, Wand u² = 0 als Ort statt Moden-Tripel. I1 unberührt.
+- Alle Rechnungen nicht blind (η_target = 0,6175 bekannt), vorab festgelegte ε-/τ-/m-Listen in den Skriptköpfen. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r48; nächste freie Nummern ab H539, k774, Punkt 95 (k771–k773 = Stelle-Aufbau, gegen main prüfen).
+
 ## 09.12.2026 · Runde v5-r47 (Punkte 90–94, H538) · Claude-Thread „Runde v5-r47 einbauen“
 
 - **Runde v5-r47** eingebaut: Schicht `sec:v5-r47-taktzeiten-rueckwirkung` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r47.1 H538 / Punkt 90, .2 Punkt 93, .3 Punkt 91, .4 Punkt 92, .5 Punkt 94), Ordner `notes/research/v5_r47_taktzeiten_rueckwirkung/`, Eintrag `layer-v5-r47-taktzeiten-rueckwirkung` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r48), Wiki, Preprint und OOTF.
