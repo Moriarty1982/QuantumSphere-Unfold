@@ -1,0 +1,70 @@
+==============================================================================
+k787: Das letzte Bit - die Klebungs-Orientierung (exakt)
+==============================================================================
+
+P1 Operator-Identitaet (symbolisch fuer allgemeines theta):
+   Ad_d(theta)*j - (cos*j - sin*k) = Nullmatrix: True
+   Ad_d(theta)*k - (sin*j + cos*k) = Nullmatrix: True
+   -> Ad_d ist DER Dreh-Operator der (j,k)-Ebene. Kraeuselung (Ad_d(K*ℓ),
+      H276/H280) und Monodromie (Ad_d(pi), k777 P6) sind dieselbe Familie:
+      der Kern der Identifikation 'Spiegelrichtung = Faserphase' ist
+      Wandalgebra-Eigenschaft, keine selbststaendige Annahme.  (P1 erfuellt)
+
+P2 Konjugierte Buchhaltung (tau_0^- = -tau_0, exakt):
+   beta+(k=4) = 2/(4 + tau_0/(2*pi))   = 0.549417509080936
+   beta-(k=4) = 2/(4 + tau_0^-/(2*pi)) = 0.458738627850603
+   Anker+:    8*pi/beta+ - 2*tau_0    - 16*pi = 0   (exakt 0)
+   Anker-:    8*pi/beta- - 2*tau_0^-  - 16*pi = 0   (exakt 0)
+   Blatt-Zeile+: n = 8   (exakt)   Blatt-Zeile-: n = 8   (exakt)
+   -> ALLE diskreten Identitaeten (Schliessung, Blatt-Zeile n = 2k, Anker)
+      bleiben unter der Konjugation exakt erhalten: das Bit (Sektorfolge =
+      Klebungs-Orientierung) ist UNSICHTBAR fuer die diskrete Maschine.
+   -> P2 erfuellt
+
+P3 Fenster-Entscheidung (Bestand m_W-Fenster [0.54907; 0.54978]):
+   beta+ = 0.549417509080936107578387704769
+   30 Stellen (mpmath, korrekt gerundet): 0.549417509080936107578387704768
+   beta- = 0.458738627850602778077746207153
+   30 Stellen: 0.458738627850602778077746207153
+   beta+ im Fenster: True   (k784/k785-Anker)
+   Konjugierte Familie: k + a/pi in [100000/27489, 200000/54907] noetig (Breite 0.00470404742992).
+   a/pi auf 30 Stellen: 0.359781100996228258933497725294
+   k mit k + a/pi im Intervall (k in -10..10 geprueft): []
+   -> Die KONJUGIERTE Familie trifft das Fenster fuer KEIN k; die-positive
+      Familie genau fuer k = 4 (k + ... exakt im Intervall, naechste Ganze
+      außerhalb). Das m_W-Fenster (Bestand) entscheidet das Bit; keine
+      diskrete Identitaet unterscheidet die Seiten (P2).  (P3 erfuellt)
+
+P4 Konjugations-Invarianz der abgeleiteten Kette (exakt):
+   Gitter r in 1/2*Z (k785 Q3): orientierungsunabhaengig (Gl. ohne Vorzeichenwahl).
+   Naht-Klasse (0,+-1) (k786 P3/P5): die Konjugation kippt nur das Vorzeichen
+   von J, die Klasse bleibt Meridian.
+   B-Ausschluss (Deckgruppe {1,k}): Deck-Bild k*j*k = -j unverändert: True
+   C-Ausschluss (b_C invariant unter sigma_x): True
+   -> Gitter, Naht-Klasse und B/C-Ausschluesse sind invariant: das Bit ist
+      die LETZTE freie Wahl der Wandkette.  (P4 erfuellt)
+
+P5 Buchfuehrung der Wandkette nach k787:
+   Getragen (exakt): Ganghoehe pi (H283) -> Gitter r in 1/2*Z (k785) ->
+   Naht-Klasse Meridian (k786) -> Operator-Identitaet Spiegelrichtung/Phase (P1).
+   Bestand: Tiefe 1/2*ln 3 (H288); m_W-Fenster; tau_0.
+   EIN Bit: Sektorfolge = Klebungs-Orientierung = Sinn der Phase (die I1-Face).
+     - vorlaeufig entschieden: durch das Fenster (beta+ im Fenster, beta- nie),
+     - operativ messbar: k779-Probe (H539) - die koharenten Paarkanaele lesen
+       genau das Vorzeichen der relativen Phase zwischen den Blaettern (k778 P11).
+   I2 getragen (k776 P2); 'Schlauch = Wandregion' H-Bestand (H352/H348).
+   'Spiegelrichtung = Faserphase' entfaellt als selbststaendige Annahme:
+   zerlegt in getragene Operator-Identitaet (P1) + das eine Bit (P2-P4).
+
+URTEIL (vorab festgelegte Kriterien alle erfuellt): Die Wandkette hat nach
+k787 KEINE freie kontinuierliche Groesse und GENAU EIN freies Bit - die
+Klebungs-Orientierung (Sektorfolge). Das Bit ist fuer die gesamte diskrete
+Maschine unsichtbar (Gitter, Naht-Klasse, Blatt-Zeile, Anker bleiben exakt -
+P2/P4); beide Seiten sind exakt gerechnet: beta+ = 0,549417509080936... (im
+m_W-Fenster) und beta- = 0,458738627850603... (der dokumentierte k777-
+Gegensinn-Wert 0,4587 als exakte Klebungs-Konjugation identifiziert, 4 Stellen;
+die konjugierte Familie trifft das Fenster fuer kein k). Das Fenster (Bestand)
+entscheidet vorlaeufig, die k779-Probe (H539) operativ. 'Spiegelrichtung =
+Faserphase' ist damit keine selbststaendige Annahme mehr: der Operator-Kern ist
+getragen, der Sinn IST das Bit. Kein Beweis der Setzung, aber: die Wandkette
+ist bis auf ein Bit geschlossen.

@@ -105,5 +105,8 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
 - [ ] k786 in Wolfram nachgerechnet (09.12.2026, Punkt 104) — Naht-Klasse abgeleitet: P1 2·cos(2·arctan(3/√2)) = −14/11 exakt (`FullSimplify`);
   P2 Niven-Anwendung (−14/11 ∉ {−2,−1,0,1,2} → a/π irrational) als logische Kette; P3 lineares System J((1,1)) = 1, J((0,1)) = 0 (erwartet α = 1, β = 0);
   P4 Verschub-Gitter r = z/2 − β·τ₀/(4π), r = 1 darauf ⟺ τ₀/π ∈ ℚ — Widerspruch; P6 Anker-Identität 8π/β − 2τ₀ − 16π = 0 exakt, n = 8.
+- [ ] k787 in Wolfram nachgerechnet (09.12.2026, Punkt 105) — das letzte Bit: P1 Ad_d(θ)·j = cos θ·j + sin θ·k symbolisch (Trig-Reduktion);
+  P2 konjugierte Buchhaltung τ₀⁻ = −τ₀: Anker 8π/β⁻ − 2τ₀⁻ − 16π = 0 exakt, Blatt-Zeile n = 8; P3 β⁻ = 2/(4 + a/π) auf 30 Stellen (0,458738627850603)
+  und die Intervall-Aussage k + a/π ∈ [200000/54978, 200000/54907] ohne ganzzahliges k.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

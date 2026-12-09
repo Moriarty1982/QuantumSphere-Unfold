@@ -361,17 +361,42 @@ Schnittform + Niven) → Tiefe ½ ln 3 (H288) stößt r = ½ aus → r = 1 → �
 Blatt-Zeile n = 8. Verbleibende harte Kerne unverändert: Lichtlinie-Monodromie-Entscheidung
 (k779-Probe, interferometrisch) und die Wolfram-Gegenproben.
 
+## Nachtrag (09.12.2026, spät): Rechnung k787 — das letzte Bit (Punkt 105, Runde v5-r51)
+
+Skript `k787_letztes_bit.py`, Ausgabe `run/k787_out.txt` (sympy exakt + mpmath; **nicht blind** —
+Vorab-Kriterien P1–P5 im Skriptkopf). Nach k785/k786 standen als Rest-Annahmen der Wandkette
+„Spiegelrichtung = Faserphase" (k777), „Schlauch = Wandregion" (H352/H348) und I1/I2 (k778) aus.
+k787 zerlegt die erste und vermisst den echten Rest:
+
+| Prüfung | Ergebnis |
+|---|---|
+| P1 Operator-Identität | Ad_d(θ) ist DER Dreh-Operator der (j,k)-Ebene: Ad_d(θ)·j = cos θ·j + sin θ·k, Ad_d(θ)·k = −sin θ·j + cos θ·k (symbolisch für allgemeines θ; die Phase dreht j Richtung k). Kräuselung (Ad_d(K·ℓ), H276/H280) und Monodromie (Ad_d(π), k777 P6) sind **dieselbe Operator-Familie** — der Identifikations-Kern von „Spiegelrichtung = Faserphase" ist Wandalgebra-Eigenschaft, keine selbstständige Annahme |
+| P2 Konjugierte Buchhaltung | Die Spiegel-Konstruktion (entgegengesetzte Sektorfolge, τ₀⁻ = −τ₀) erfüllt **alle diskreten Identitäten exakt**: Schließung, Blatt-Zeile n = 2k = 8, Anker 8π/β⁻ − 2τ₀⁻ − 16π = 0 — das Bit (Sektorfolge = Klebungs-Orientierung) ist **unsichtbar für die diskrete Maschine** |
+| P3 Fenster-Entscheidung | β⁺(k=4) = 0,549417509080936… (im m_W-Fenster, 30 Stellen …4768); β⁻(k=4) = 0,458738627850603… — **der dokumentierte k777-Gegensinn-Wert „0,4587" ist exakt die Klebungs-Konjugation** (4 Stellen). Die konjugierte Familie trifft das Fenster für **kein** k: nötig wäre k + a/π ∈ [3,6378; 3,6425] (Breite 0,0047), a/π = 0,3597811… — kein ganzzahliges k. Das Fenster (Bestand) entscheidet das Bit; keine diskrete Identität tut es (P2) |
+| P4 Konjugations-Invarianz | Gitter r ∈ ½ℤ, Naht-Klasse (0,±1) (nur das Vorzeichen von J kippt), B/C-Ausschlüsse (Deckgruppe, b_C-Invarianz) — alles invariant: das Bit ist die **letzte freie Wahl** der Wandkette |
+| P5 Buchführung | „Spiegelrichtung = Faserphase" **entfällt als selbstständige Annahme**: zerlegt in (a) den getragenen Operator-Kern (P1) und (b) den Sinn — der IST das eine Bit, identisch mit der I1-Face (Blatt/Sektor-Zuordnung) |
+
+**Urteil: die Wandkette ist bis auf ein Bit geschlossen.** Nach k787 hat sie keine freie
+kontinuierliche Größe und genau **ein** freies Bit — die Klebungs-Orientierung (Sektorfolge).
+Beide Seiten sind exakt gerechnet (β⁺ = 0,549417509080936… im Fenster; β⁻ = 0,458738627850603…,
+für kein k im Fenster); alle diskreten Identitäten halten auf beiden Seiten. Das Fenster (Bestand)
+entscheidet vorläufig; operativ entscheidbar ist das Bit durch die k779-Probe (H539) — die
+kohärenten Paarkanäle lesen genau das Vorzeichen der relativen Phase zwischen den Blättern
+(k778 P11). Rest-Bestandspositionen: „Schlauch = Wandregion" (H352/H348), I2 (durch k776 P2
+getragen). Verbleibende harte Kerne unverändert: die H539-Entscheidung (interferometrisch) und
+die Wolfram-Gegenproben.
+
 ## Ehrliche Buchführung
 
-- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k786, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k787, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
   exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
   keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k786 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
+- Wolfram-Gegenproben: k771–k775 und k776–k787 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
   (k784b, 12 Kontrollen bestanden, kein sympy-Aufruf) geliefert — nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe; die Engine-Aktivierung steht aus
   (Container + Lizenz-Volume bereit, IPv6-Problem behoben). Nebenbefund k784b C11: sympy `N(,30)` rundete die 30. Stelle von β um 1 zu hoch (…769 statt
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt.
-- Nächste freie Nummern ab H540, k787, Punkt 105; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H540, k788, Punkt 106; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
