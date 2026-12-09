@@ -591,6 +591,41 @@ je k); die Minimalitäts-Fortsetzung auf K ist ein Prinzip-Schritt; exotische L�
 K_perp-Richtungsfrage bleibt offen; Wolfram-Gegenprobe steht aus (NACHHOL_WOLFRAM, k793
 ergänzt).
 
+## Nachtrag (10.12.2026, spät): Runde v5-r58 — Rechnung k794 — Die Meridian-Windung als verstecktes ℤ-Bit: Voll-Loop-Blindheit, B±-Pfadmodell des Halb-Meridians, Messvorschrift V10, H542-Vorschlag (Punkt 112)
+
+Skript `k794_meridian_windung.py`, Ausgabe `run/k794_out.txt` (sympy exakt + qiskit 2.6.2,
+exakte Zustandsvektoren; **nicht blind** — Vorab-Kriterien P0–P5 im Skriptkopf). Anschluss
+an k790/k793: Die Richtungsfrage K_perp ∈ {1, 2} ist offen — k794 fragt, ob K_perp
+überhaupt eine **beobachtbare** Größe ist. Alle dokumentierten Wandrelationen leben in
+Voll-Loops; dort ist die Crimp-Windung z = K_perp zahlenmäßig leer.
+
+| Prüfung | Ergebnis |
+|---|---|
+| P1 Voll-Loop-Blindheit (exakt) | alle 6 dokumentierten Relationen (k785 Θ = K_perp·2πr + π; k581/K·L; k784/k793 β; k782 Blatt-Gitter; k781 Lichtlinien-Bilanz; k778/k788 B±-Monodromie) enthalten K_perp nur als K_perp·2πr ≡ 0 (mod 2π); Kernidentität e^{2πiz} = 1 (z ∈ ℤ, sympy-exakt); Konsistenz: U_z(1) = diag(1, −1) für ALLE z (die Monodromie, k778 P8); Nebencheck: U_z(1) in der CC/AA-Basis = X (Blattwechsel) — die Windung ist der Kern der Mod-2π-Reduktion |
+| P2 Halb-Meridian-Pfadmodell (exakt, k788-P2-Muster) | minimaler Ansatz U_z(f) = \|B+⟩⟨B+\| + e^{i(π + 2πz)f}\|B−⟩⟨B−\|; f = 1 → diag(1, −1) für alle z (P1 ✓); **f = ½ → U_1(½) = diag(1, −i) vs. U_2(½) = diag(1, +i) — ALS OPERATOREN verschieden** (Globalphasen-Test: λ = 1 aus der ersten Komponente, aber −i ≠ +i); die Windung lebt in den Teildurchgängen |
+| P3 Messvorschrift V10 (exakt + qiskit) | die Meridian-V8: Teildurchgang f = ½, Eingang B−, π/2-Phasenreferenz auf dem wandfreien Arm: **P(konstruktiver Port) = (1 + (−1)^z)/2 — K_perp = 1: P = 0; K_perp = 2: P = 1 (0/1-Entscheidung)**; ohne Referenz betragsblind (½ beidseits, exakt); Kreuzcheck V8 (Ring, k788): P = (1+s)/2 reproduziert; qiskit-Simulation (2 Qubits: Pfad ⊗ B±, kontrollierter Wand-Operator, exakte Zustandsvektoren) bestätigt beide Ergebnisse — Simulations-Fallstricke dokumentiert: qiskit verwirft die globale Phase beim control() eines skalaren Gates (Referenz deshalb als Pfad-p-Gate), Bitstrings little-endian (q1q0) |
+| P4 Bit-Struktur | H540 (s, Ring-Drehsinn) und z (Meridian-Windung) sind **Geschwister**: beide zahlenmäßig leer in Voll-Loops (sπ ≡ π; 2πz ≡ 0), beide Träger = B−-Phasengeschichten der Teildurchgänge (f = ½: ±i beidseits), beide brauchen positionsaufgelöste Interferometrie mit Phasenreferenz (V8/V10 — dieselbe Messklasse); **H542-Registrierungsvorschlag vorbereitet — Registrierung NUR auf Nutzer-Entscheidung (Präzedenz v5-r52)** |
+| P5 Grenzen | Realisierbarkeit des Halb-Meridian-Teildurchgangs = Experimentprogramm (die Simulation prüft die Messvorschrift, nicht die Wand-Physik); Pfadmodell = minimaler Ansatz (wie k788 P2, beide Dokumentationsforderungen erfüllt: Monodromie-Konsistenz + kontinuierliche Crimp-Akkumulation); Wolfram-Gegenprobe steht aus |
+
+**Urteil: K_perp ist eine beobachtbare Größe — aber nur im Halb-Meridian-Teildurchgang.**
+In allen Voll-Loop-Observablen ist die Meridian-Windung unsichtbar (exakt); im Teildurchgang
+f = ½ unterscheiden sich die Operatoren diag(1, −i) und diag(1, +i) nicht durch eine globale
+Phase, und V10 liest sie als 0/1-Entscheidung. Die Richtungsfrage K_perp ∈ {1, 2} ist damit
+**entscheidbar formuliert** (Messvorschrift V10), nicht entschieden. Die Wandkette hat mit
+H540 und H542(Vorschlag) ein Geschwister-Paar versteckter ℤ-Bits: Der Schlauch trägt zwei
+zahlenmäßig leere Windungsgrößen (Ring-Drehsinn s, Meridian-Windung z), die beide nur der
+positionsaufgelösten Interferometrie zugänglich sind. Rest-Struktur (gegen k793): Monodromie-
+Struktur (erzwungen) + minimale Varianz (erzwungen) + Rate K = 2 (hergeleitet, k793) +
+Meridianrate K_perp ∈ {1, 2} (**Beobachtbarkeit geklärt, Richtung offen — V10**) + Abkopplung
+(erzwungen, k791 + k792) + Träger-Lesart (getragen) + Bit H540 (offen) + **H542-Vorschlag
+(offen, Nutzer-Entscheidung)**.
+
+Grenzen: der Teildurchgang f = ½ eines Meridians ist eine fordernde experimentelle
+Prozedur (halber Umlauf um die Meridian-Achse bei offenem Pfad); das Pfadmodell ist
+minimal — eine realistische Wanddynamik könnte Zusatzkopplungen haben, die die 0/1-
+Schärfe mindern; die Registrierung von H542 ist nicht erfolgt (Nutzer-Entscheidung);
+Wolfram-Gegenprobe steht aus (NACHHOL_WOLFRAM, k794 ergänzt).
+
 ## Ehrliche Buchführung
 
 - Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k788, sympy; k788 zusätzlich qiskit mit vor dem Lauf fixierten Prognosen V7–V9), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
@@ -600,7 +635,7 @@ ergänzt).
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k793 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787/k790 zusätzlich als mpmath-Zweitimplementierung**
+- Wolfram-Gegenproben: k771–k775 und k776–k794 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784/k787/k790 zusätzlich als mpmath-Zweitimplementierung**
   (k784b, 12 Kontrollen; k787b, 11 Kontrollen C0–C10: Operator-Identität numerisch über 206 Winkel mit Abweichung < 10⁻⁴⁵ auf handgeschriebener
   2×2-Matrixarithmetik, Anker/Blatt-Zeile exakt auf beiden Seiten, positive Familie genau k = 4, konjugierte Familie kein k in −1000…1000 mit
   exaktem Fraction-Strukturargument, β⁻ deckt sich zu 4 Stellen mit dem k777-Gegensinn-Wert 0,4587 — kein sympy-Aufruf; k790b, 13 Kontrollen C0–C12:
@@ -612,4 +647,4 @@ ergänzt).
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt. Forensik k784c (`k784c_bankers_forensik.py` + `run/k784c_out.txt`, Anlass: Nutzerfrage „rettet bankers rounding?"): **kein Tie-Fall** — der gespeicherte 103-Bit-Float trägt exakt …4768**50203**… (wahr …4768**4908**…): die Binärquantisierung (+1,1·10⁻³²) schob den wahren Rest (0,9·10⁻³² unter dem Tie) knapp über die Grenze; deshalb drucken alle Nearest-Regeln …4769 (half-up, half-even/bankers, sogar half-down), nur Abschneiden täte es — **die Rundungsregel ist nicht der Hebel, Schutzstellen sind es** (N(,31…33) liefern die korrekt gerundeten Ziffern; n = 31 endet …47685, korrekt, weil die wahre Ziffer 32 = 9 aufrundet). Sweep 4 Konstanten × n = 18…35: genau 2 Abweichungen, bankers rettet **0 von 2** (β n = 30; a/π n = 21 — zweiter Fund derselben Klasse: …258934 statt …258933; nur die jeweils letzte Stelle, kein Bestandswert berührt). numpy aussortiert: `np.round` ist bereits half-even, float64 trägt 16 Stellen, longdouble zeigt ab Stelle 17 Rauschen (…5090809361**172717**). k787b fand außerdem im k787-Dateikopf ein
   veraltetes Reststück des korrigierten Signfehlers („cos·j − sin·k" in den Vorab-Kriterien; der Code assertioniert die richtige +sin-Version) — als
   KORREKTUR im k787-Kopf vermerkt, keine Rechenabweichung.
-- Nächste freie Nummern ab H542, k794, Punkt 112; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53); k790 = Punkt 108 (Zerlegung von „Schlauch = Wandregion": Träger getragen, Einheit abgeleitet, Meridianrate auf {1, 2} + sechs dünne Intervalle ausgewaschen, Ausgang invariant — Runde v5-r54); k791 = Punkt 109 (Faserphasen-Alternative für die Meridianrate widerlegt: Θ_H = 2π·sin²χ hergeleitet, Ausgang verletzt die Kopplung um 0,3019, Fenster unter Hintergrund-Schließung exakt leer, gekoppelte Kette leer, Abkopplung erzwungen — Runde v5-r55); k792 = Punkt 110 (Hintergrundphasen-Audit Teil 2: Ring automatisch trivial (Faser!), L(2,1)- und Spinor-Varianten am Fenster tot, Wand hintergrundfrei in allen 8 Kombinationen — Runde v5-r56); k793 = Punkt 111 (Der K-Scan: Ringrate K ganzzahlig frei — β = K/(k+c) neu, k = 1, 2, 3 ohne ganzzahliges K, k = 4 erzwingt K = 2 eindeutig (Margins ~1,3·10⁻³, exakt dank c ∉ ℚ — Irrationalitäts-Lemma neu), K = 1 strukturell tot, erster Re-Treffer erst (41, 75); K = 2 = die minimale tragfähige Rate, H280/H283 von der Setzung zur Folgerung modulo Ganzzahligkeits-Lesart + Minimalitätsprinzip — Runde v5-r57). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788, k789, k790, k791, k792 und k793 ergänzt.
+- Nächste freie Nummern ab H542 (von k794 als VORSCHLAG vorbereitet — Registrierung nur auf Nutzer-Entscheidung, Praezedenz v5-r52), k795, Punkt 113; **H540 registriert** (Runde v5-r52, Punkt 106, `../../v5_r52_bit_registrierung/README.md`); k789 = Punkt 107 (Rückholung der k581-Drehbilanz, Runde v5-r53); k790 = Punkt 108 (Zerlegung von „Schlauch = Wandregion": Träger getragen, Einheit abgeleitet, Meridianrate auf {1, 2} + sechs dünne Intervalle ausgewaschen, Ausgang invariant — Runde v5-r54); k791 = Punkt 109 (Faserphasen-Alternative für die Meridianrate widerlegt: Θ_H = 2π·sin²χ hergeleitet, Ausgang verletzt die Kopplung um 0,3019, Fenster unter Hintergrund-Schließung exakt leer, gekoppelte Kette leer, Abkopplung erzwungen — Runde v5-r55); k792 = Punkt 110 (Hintergrundphasen-Audit Teil 2: Ring automatisch trivial (Faser!), L(2,1)- und Spinor-Varianten am Fenster tot, Wand hintergrundfrei in allen 8 Kombinationen — Runde v5-r56); k793 = Punkt 111 (Der K-Scan: Ringrate K ganzzahlig frei — β = K/(k+c) neu, k = 1, 2, 3 ohne ganzzahliges K, k = 4 erzwingt K = 2 eindeutig (Margins ~1,3·10⁻³, exakt dank c ∉ ℚ — Irrationalitäts-Lemma neu), K = 1 strukturell tot, erster Re-Treffer erst (41, 75); K = 2 = die minimale tragfähige Rate, H280/H283 von der Setzung zur Folgerung modulo Ganzzahligkeits-Lesart + Minimalitätsprinzip — Runde v5-r57); k794 = Punkt 112 (Die Meridian-Windung als verstecktes ℤ-Bit: Voll-Loop-Blindheit exakt — alle 6 dokumentierten Relationen z-blind (K_perp nur als 2πz ≡ 0 (mod 2π), e^{2πiz} = 1), Monodromie-Konsistenz U_z(1) = diag(1, −1) für beide z, CC/AA-Form = X; Halb-Meridian-Pfadmodell U_z(f) = diag(1, e^{i(π+2πz)f}) auf B± — f = ½: diag(1, −i) vs. diag(1, +i), nicht globalphasen-äquivalent (λ = 1, −i ≠ +i); Messvorschrift V10 (die Meridian-V8): Teildurchgang f = ½, Eingang B−, π/2-Referenz auf dem wandfreien Arm — P = (1 + (−1)^z)/2, z = 1: 0, z = 2: 1 (0/1-Entscheidung), ohne Referenz ½ beidseits, V8-Kreuzcheck P = (1+s)/2; qiskit 2.6.2, exakte Zustandsvektoren, bestätigt (Fallstricke dokumentiert: globale Phase beim control() skalare Gates verworfen → Pfad-p-Gate; Bitstrings little-endian q1q0); P4: H540 (s) und z als Geschwister-Bits — beide zahlenmäßig leer in Voll-Loops, beide B−-Teildurchgangs-Phasengeschichten, beide V8/V10-Messklasse — H542-Registrierungsvorschlag vorbereitet, Registrierung auf Nutzer-Entscheidung offen — Runde v5-r58). Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) offen, um k788, k789, k790, k791, k792, k793 und k794 ergänzt.
