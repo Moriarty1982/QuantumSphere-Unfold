@@ -1,0 +1,40 @@
+F1  N(beta,30) = 0.549417509080936107578387704769
+    endet ...4769 (Artefakt reproduziert): True
+
+F2  mpmath dps300, 40 Stellen: 0.5494175090809361075783877047684908359207
+    sympy N(,80) deckungsgleich (erste 36 Zeichen): True
+
+F3  gespeicherter Float hinter N(,30):
+    _prec (bits) = 103   _mpf_ = (0, 1392938870324694669205518534369, -101, 101)
+    exakter Dezimalwert, 45 Ziffern: 0.549417509080936107578387704768502031353180442
+    Ziffern 26-34: 04768502   (wahr: 047684908, Ziffer 31 = 4)
+    Abweichung von der Wahrheit, in Einheiten von 1e-31: 0.11195432470053535
+    Abstand zum exakten Tie (frac - 1/2), in Einheiten von 1e-31: 2.0313531804422893e+28
+    exakter Tie (frac == 1/2)? False
+
+F4  30 signifikante Stellen des GESPEICHERTEN Werts unter verschiedenen Regeln:
+    down       -> ...704768
+    half_down  -> ...704769
+    half_even  -> ...704769
+    half_up    -> ...704769
+    sympy druckte:           ...704769
+
+F4b  N(beta,n) fuer n = 31, 32, 33 (Schutzstellen heilen das Artefakt):
+    n=31: 0.5494175090809361075783877047685   korrekt gerundet: 0.5494175090809361075783877047685   gleich: True
+    n=32: 0.54941750908093610757838770476849   korrekt gerundet: 0.54941750908093610757838770476849   gleich: True
+    n=33: 0.549417509080936107578387704768491   korrekt gerundet: 0.549417509080936107578387704768491   gleich: True
+
+F5  Sweep: weicht N(,n) ab, und haette half-even (bankers) es gerettet?
+    beta  n=30: N druckt 0.549417509080936107578387704769  wahr 0.549417509080936107578387704768  bankers rettet: False
+    a/pi  n=21: N druckt 0.359781100996228258934  wahr 0.359781100996228258933  bankers rettet: False
+    Summe: 2 Abweichungen von der Wahrheit; bankers haette 0 gerettet
+
+F6  numpy: np.round ist standardmaessig half-even (bankers):
+    kuerzeste exakte Darstellung von float64(beta): 0.5494175090809361
+    np.round(b64, 30) == b64: True
+    longdouble auf 22 Dezimalstellen erzwungen: 0.5494175090809361172717
+
+ALLE KONTROLLEN BESTANDEN - C11-Artefakt erklaert: kein Tie-Fall, sondern
+Binaerquantisierung des 103-Bit-Speicherwerts knapp UEBER dem Tie (+0,002
+Stellenwerte); bankers (half-even) rettet 0 von 2 Faellen. Hebel: Schutzstellen
+(N(,60), mpmath hohe dps, Fraction), nicht die Rundungsregel.
