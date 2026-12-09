@@ -1,0 +1,17 @@
+omega=23753295796592066435/10^20; ge=237447755370742792/10^18;
+edge=1-omega/(2Pi);
+mom=Table[(-1/Sqrt[3])^k Sum[k! Gamma[(i+1)/2] Gamma[(j+1)/2] Gamma[(k-i-j+1)/2]/(4 i! j! (k-i-j)! Gamma[(k+3)/2]),{i,0,k},{j,0,k-i}],{k,0,16}];
+cs=Table[N[(LegendreP[l-1,edge]-LegendreP[l+1,edge])/(4 Pi (1-edge)) (CoefficientList[LegendreP[l,u],u].Take[mom,l+1]),28],{l,1,16}];
+pr[s_]:=1/8+Sum[cs[[l]] Exp[-l(l+1)s],{l,1,16}];
+me=51099895/10^8; mm=1056583755/10^7;
+th[g_]:=(Pi/4-g Log[2]/(2 Pi Sqrt[3]))/3;
+vals[r_?NumericQ,g_?NumericQ]:=Sort[N[Table[(1+2 Sqrt[r] Cos[th[g]+2 Pi k/3])^2,{k,0,2}],32],Less];
+err[r_?NumericQ,g_?NumericQ]:=With[{v=vals[r,g]},First[v]/v[[2]]-me/mm];
+tau[g_?NumericQ]:=Module[{lo=45/100,hi=55/100,mid,s=Sign[err[45/100,g]],v},Do[mid=(lo+hi)/2;If[Sign[err[mid,g]]==s,lo=mid,hi=mid],92];v=vals[(lo+hi)/2,g];mm Last[v]/v[[2]]];
+om[g_]:=(g-1)/(g+1);
+greg=omega/(Log[2]/(Pi Sqrt[3])); b=1/greg;
+tFrame=-Log[b]/2;
+tTau=187599484839520/10^15;
+pFrame=pr[tFrame];
+Print[N[{greg,b,tFrame,Exp[-2tTau],pFrame,pFrame/(1-ge/omega),omega(1-pFrame),tau[greg(1-pFrame)]},16]];
+Print[N[2 Pi (1-Cos[2 ArcCos[1-omega/(2Pi)]/2]) - omega,10]];

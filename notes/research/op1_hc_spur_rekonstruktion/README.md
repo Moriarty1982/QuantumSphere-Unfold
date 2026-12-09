@@ -7,6 +7,8 @@
 - [Getrennte Messreferenzen](gamma_getrennte_referenzwerte.md), [Massenfit](w_tau_gemeinsamer_fit.md) und [Normierung aus den Massen](gamma_t_aus_massen.md) dokumentieren die empirischen Vergleiche.
 - [Zählkatalog](zaehlkatalog_w_tau.md), [Spinabschnitt](spinabschnitt_fein_w_tau.md) und [thermische Gewichtung](spinleiter_thermische_gewichtung.md) prüfen alternative Zählungen.
 - [Tau-Auslese](tau_auslese_statt_spinkorrektur.md) und [Kappenrückfluss](tau_kappe_rueckfluss.md) behandeln die alternative Herkunft der kleinen Abweichung.
+- [Kappendiffusion](tau_kappe_diffusion.md), [Oktantmessung](tau_diffusion_oktantkopien.md) und [Transportmischungen](tau_diffusion_wolfram_familie.md) prüfen, wie ein Rückfluss entsteht und an welchen Kanalausgängen sich die Varianten unterscheiden.
+- [Spinträger im Bestand](tau_diffusion_spintraeger_bestand.md), [Dreierladung](tau_oktant_dreierladung.md) und [thermische Vorauswahl](tau_oktant_thermische_vorauswahl.md) prüfen, ob der Companion die erforderliche Achsenauswahl begründet.
 
 Die Notizen sind Erkundungen und enthalten nachträgliche Modellvergleiche. Sie führen keine neue Hypothesennummer und keine Änderung des Vorhersageregisters ein.
 

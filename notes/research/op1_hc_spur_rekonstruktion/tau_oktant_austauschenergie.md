@@ -1,0 +1,9 @@
+# Kann isotroper Austausch die Oktantachsen auswählen?
+
+Der Vergleich benutzt H=Σ_(i<j) S_i·S_j für drei Spin-½-Stränge und positive Kopplungsstärke in Einheiten des Austauschkoeffizienten. Für unprojizierte Produktausrichtungen sind die Energieerwartungen 3/4 bei drei gleichen Achsen und 0 bei den drei gegenseitig senkrechten Achsen. Dieser Unterschied scheint eine Präferenz für das Oktanttripel zu liefern.
+
+Der für die Auslese konstruierte Träger ist jedoch Sym³(C²). Aus H=[S_tot²−9/4]/2 folgt auf dem irreduziblen Spin-3/2-Raum H=(3/4)I. Die Oktantkonfiguration hat vor der Projektion genau Gewicht 1/2 auf diesem Träger; nach Normierung liegt ihre Energie ebenfalls bei 3/4. Der niedrige Energieerwartungswert vor der Projektion stammt aus der Beimischung der Spin-1/2-Sektoren mit Energie −3/4. Allgemeiner ist jeder rotationsinvariante Hamiltonoperator auf einer einzigen irreduziblen Spin-3/2-Kopie skalar. Dieser Schluss setzt voraus, dass der Hamiltonoperator auf den Spinträger eingeschränkt wird und keine zusätzlichen Multiplikitätsräume oder externen Kopplungen verwendet.
+
+Der isotrope Austausch im betrachteten Träger liefert daher keine relative Boltzmann-Dämpfung gleichachsiger Auslesungen. Eine Präferenz müsste aus einer richtungsabhängigen Kopplung, aus zusätzlichen Label-Freiheitsgraden oder aus einem Prozess vor der Projektion mit spezifizierter Zustandsselektion stammen. Der Unterschied unprojizierter Erwartungswerte allein liefert keine thermische Besetzung der drei Produktpräparationen.
+
+Wolfram Language bestätigt die Projektion, die Energieerwartungen und das volle Spektrum. In einem ersten Versuch musste die Vektorform der Kroneckerprodukte korrigiert werden; die abgelegte Neuberechnung verwendet explizit flache Zustandsvektoren. Es wurde keine Gatterimplementierung als nativer Schritt angesetzt.

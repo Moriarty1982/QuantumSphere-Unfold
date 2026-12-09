@@ -1,0 +1,9 @@
+# Gemeinsamer Spinträger der drei Oktantmessungen
+
+Für drei gleich präparierte Spin-½-Kopien liegt der kohärente Zustand |u>^⊗3 in Sym³(C²), also im vierdimensionalen Spin-3/2-Raum. Die drei lokalen Projektionen entlang x, y und z kommutieren auf dem Tensorproduktraum. Komprimiert man ihre acht positiven Produkte mit der isometrischen Einbettung des symmetrischen Raums, erhält man acht positive Effekte, die sich zur Identität auf diesem Raum summieren. Auf dem kohärenten Zustand ergibt der +++-Effekt genau [(1+u_x)(1+u_y)(1+u_z)]/8.
+
+Wolfram Language bestätigt die Vollständigkeit des POVM mit einem Matrixnullrest. Der +++-Effekt hat Spektrum {1/2,0,0,0}; der über das dritte Ergebnis summierte ++-Effekt hat Spektrum {(3+√2)/6,(3−√2)/6,0,0}. Es handelt sich auf dem symmetrischen Raum also um positive Effekte, nicht um drei scharfe Ein-Qubit-Projektoren auf demselben Qubit. Gemeinsame Präparation nach einer bekannten oder gemeinsam fluktuierenden Richtung wird angenommen, keine Vervielfältigung eines unbekannten Einzelzustands.
+
+Im Companion ist die Zuordnung Kopie–Generation in H265 unter N̂ und der Knotenkopie begründet. Das vorhandene kohärente Generationsdreieck im OP3-Audit verwendet zwei Kopien mit Spin 1. Diese Befunde spezifizieren keine Einbettung in Sym³(C²) und keine Messung der acht hier konstruierten Effekte. Eine solche Identifikation wäre der nächste strukturelle Schritt. Auf kohärenten zwei Kopien besitzt die Erwartung eines festen Ausleseoperators höchstens Grad zwei in der Proberichtung, weil die Dichtematrix pro Kopie affin in u ist. Das Produkt mit nichtverschwindendem kubischem Term u_x u_y u_z braucht in dieser Konstruktion mindestens drei Kopien oder eine andere nichtlineare Auslese.
+
+Die Prüfung verwendet eine explizite Hilbertraumkompression und keine Gatterimplementierung. Wolfram Language liefert Positivitätsdaten und Nullrest.

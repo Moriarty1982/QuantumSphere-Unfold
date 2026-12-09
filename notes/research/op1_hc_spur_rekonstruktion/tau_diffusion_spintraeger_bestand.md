@@ -1,0 +1,7 @@
+# Spin-3/2-Träger im Bestand und Oktanteffekt
+
+Die Rückwärtssuche zur OP1-Statistik vom 16.11.2026 enthält bereits strangweise HC-Projektion auf ausgerichtete symmetrische Bündel. Für drei Stränge liegen diese in Sym³(C²). Auch die HS(0)-Hilfskernrechnung zur Viertelphase verwendet ausdrücklich den Gesamtspin 3/2. Das sind dokumentierte Träger im Bündel- bzw. Hilfskernmodell. H361 liefert dagegen für den dort untersuchten nativen Ableitungs- und Clifford-Turm keine entsprechende Spin-3/2-Identifikation. Diese Träger werden nicht gleichgesetzt.
+
+Der natürliche strangweise HC-Ausgang ist kohärent: Ein und derselbe Port auf drei Strängen gibt |a>^⊗3 mit |⟨J⟩|=3/2. Der +++-Effekt der Oktantmessung auf Sym³ hat Rang eins und Eigenwert 1/2. Seine normierte Effektlinie hat nach exakter Wolfram-Rechnung ⟨J⟩=(5/6,5/6,5/6) und |⟨J⟩|²=25/12 statt 9/4. Daher kann dieser Effekt selbst nach Skalierung nicht durch eine gemeinsame Spinrotation aus einer kohärenten Portauslese gewonnen werden.
+
+Die Oktanteffektlinie lässt sich als symmetrische Projektion dreier verschieden ausgerichteter lokaler Ports konstruieren. Dafür müsste der Companion jedoch das getrennte Anlegen der drei Oktantachsen und ihre anschließende gemeinsame Auslese physikalisch definieren. Der vorhandene Träger ist ein Teil der gesuchten Brücke; die gewöhnliche gleichgerichtete Portauslese liefert den nötigen Effekt nicht. Wolfram Language liefert Reinheit und Drehinvariante. Eine Gatterimplementierung wurde nicht eingeführt.

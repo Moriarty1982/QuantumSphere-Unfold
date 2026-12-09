@@ -1,0 +1,13 @@
+sx={{0,1},{1,0}};sy={{0,-I},{I,0}};sz=DiagonalMatrix[{1,-1}]; id=IdentityMatrix[2];
+p[a_,s_]:=(id+s a)/2;
+emb=Transpose[{UnitVector[8,1],(UnitVector[8,2]+UnitVector[8,3]+UnitVector[8,5])/Sqrt[3],(UnitVector[8,4]+UnitVector[8,6]+UnitVector[8,7])/Sqrt[3],UnitVector[8,8]}];
+el[a_,b_,c_]:=ConjugateTranspose[emb].KroneckerProduct[p[sx,a],p[sy,b],p[sz,c]].emb;
+d=(id+x sx+y sy+z sz)/2;
+op[ax_]:=KroneckerProduct[ax,ax,id]+KroneckerProduct[ax,id,ax]+KroneckerProduct[id,ax,ax];
+hh=(op[sx]+op[sy]+op[sz])/4;
+cx={1,1}/Sqrt[2]; cy={1,I}/Sqrt[2]; cz={1,0};
+a=Flatten[KroneckerProduct[cx,cx,cx]]; d=Flatten[KroneckerProduct[cx,cy,cz]];
+proj=emb.ConjugateTranspose[emb]; v=proj.d;
+Print[FullSimplify[{Conjugate[a].hh.a,Conjugate[d].hh.d,Conjugate[v].v,Conjugate[v].hh.v/(Conjugate[v].v)}]];
+Print[FullSimplify[ConjugateTranspose[emb].hh.emb]];
+Print[Eigenvalues[hh]];
