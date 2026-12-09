@@ -41,6 +41,28 @@ was nachgeholt werden muss, sobald die Wolfram Engine aktiviert ist (Container `
 3. k771/k773/k775 (Extremstellen-Scans) — reine Numerik, Priorität nach k775b und k772.
 4. k774 — nur die Nullkline-Tabelle am Zielwert ist essentiell; der Familien-Scan ist Diagnose.
 
+## Wolfram-Läufe nach Aktivierung (Skripte liegen fertig im Repo)
+
+Die Aktivierung läuft einmalig (Autor, PowerShell): `docker exec -u wolframengine -it wolfram-engine wolframscript -activate`.
+Container `wolfram-engine` ist persistent (Lizenz-Volume `wolfram-license`, Restart-Politik gesetzt; IPv6-Problem der Aktivierung
+behoben: `gai.conf` bevorzugt IPv4, da der Container kein IPv6 hat und die DNS AAAA zuerst lieferte).
+
+Danach je Gegenprobe (aus dem Repo-Wurzelverzeichnis, Git Bash; `MSYS_NO_PATHCONV=1` verhindert Pfadverbiegung):
+
+```
+MSYS_NO_PATHCONV=1 docker cp "notes/research/op1_topologie_pruefung_2026_12_09/k784_wolfram_gegenprobe.wl" wolfram-engine:/tmp/k784.wl
+docker exec wolfram-engine wolframscript -file /tmp/k784.wl > "notes/research/op1_topologie_pruefung_2026_12_09/run/k784_wolfram_out.txt"
+
+MSYS_NO_PATHCONV=1 docker cp "notes/research/op_stelle_aufbau_2026_12_09/k772_wolfram_gegenprobe.wl" wolfram-engine:/tmp/k772.wl
+docker exec wolfram-engine wolframscript -file /tmp/k772.wl > "notes/research/op_stelle_aufbau_2026_12_09/run/k772_wolfram_out.txt"
+
+MSYS_NO_PATHCONV=1 docker cp "notes/research/op_stelle_aufbau_2026_12_09/k775b_wolfram_gegenprobe.wl" wolfram-engine:/tmp/k775b.wl
+docker exec wolfram-engine wolframscript -file /tmp/k775b.wl > "notes/research/op_stelle_aufbau_2026_12_09/run/k775b_wolfram_out.txt"
+```
+
+Die drei Skripte übernehmen die Vorab-Listen identisch aus den Python-Läufen (nicht erweitert) und drucken die
+Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit committen.
+
 ## Stand
 
 - [x] k772 — **Zweitimplementierung geliefert (09.12.2026, k772b)**: mpmath 50 Stellen, ohne numpy; alle 6 Kontrollen bestanden
