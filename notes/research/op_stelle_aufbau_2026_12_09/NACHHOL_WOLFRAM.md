@@ -99,5 +99,8 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
 - [ ] k784 in Wolfram nachgerechnet — Gitter-Abzählung exakt: p = 2π/K = π; Ungleichungskette ½ < ½ ln 3 ⟺ ln 3 > 1 ⟺ 3 > e symbolisch;
   ceiling(2d)/2 = 1 bzw. ceiling(4d)/4 = ¾; Schließungen β = 2r/(k + τ₀/2π) mit k = kleinste ganze Zahl ≤ 1/√2; Anker-Identität 8π/β − 2τ₀ − 16π = 0;
   Fenster-Scans beider Gitter bis r = 5 (erwartet: nur (r = 1, k = 4) in A und B, C leer); Sensitivität β(½) = 0,60967 außerhalb.
+- [ ] k785 in Wolfram nachgerechnet (09.12.2026, Punkt 103) — Lesart A abgeleitet: Q2 Monodromie d(±π)·j·d(±π)⁻¹ = −j = k·j·k exakt (Matrizen);
+  Q3 Gleichung Θ = K·2πr + π ≡ π (mod 2π) nach r lösen (erwartet r = z/2); Q4 Deck-Wirkung {1, k} auf (Blatt, j) aufzählen (kein Träger für B);
+  Q5 b_C/p₊-Invarianz unter σ_x; Q6 β(r=1,k=4) auf 30 Stellen (…4768, mpmath-korrekt; sympy N(,30)-Artefakt beachten, k784b C11) und n = 8.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

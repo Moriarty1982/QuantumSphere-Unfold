@@ -299,17 +299,48 @@ durch die Monodromie-Chiralität (k777) hängt die k581-Schließung nicht mehr a
 sondern an drei getragenen Lesarten plus der Auswahl-Minimalität. Verbleibende harte Kerne: die Lesart
 A selbst, die Entscheidung Lichtlinie-Monodromie (k779-Probe, H539) und die Wolfram-Gegenproben.
 
+## Nachtrag (09.12.2026, spät): Rechnung k785 — Lesart A abgeleitet (Punkt 103, Runde v5-r49)
+
+Skript `k785_lesart_a_abgeleitet.py`, Ausgabe `run/k785_out.txt` (sympy exakt, mpmath für die
+30-Stellen-Anzeige; **nicht blind** — Vorab-Kriterien Q1–Q6 im Skriptkopf, vor der Auswertung
+fixiert). Angriff auf den letzten harten Kern von k784: die Lesart A selbst („Querschnitt ohne
+Klebung, Muster ohne Blattwechsel") war Annahme geblieben, und B/C waren nur am β-Fenster
+verworfen. Neu ist die Ableitung:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Q1 Meridian-Klasse | Der Querschnittsloop ist Meridian des Verdickungs-Torus um den Ringkern: Scheibe schneidet den Kern genau einmal → Klasse 1, **Blattwechsel je Querschnittsloop** (k781-Kriterium: ungerade → Halbverschiebung) |
+| Q2 Monodromie auf der Spiegel | d(±π)·j·d(±π)⁻¹ = −j und k·j·k⁻¹ = −j exakt (k777 P6 Replikation); **chiralitätsunabhängig** (+π und −π geben dasselbe) — die Ableitung hängt nicht an der Vorzeichenwahl der Faserdrehung |
+| Q3 Gitter ABGELEITET | Nach einem Loop: Θ = K·2πr + π, Blatt geflippt; dieselbe physikalische Spiegel auf dem geflippten Blatt ist die um π gedrehte (Q2) → Bedingung Θ ≡ π (mod 2π) ⟺ K·2πr ≡ 0 (mod 2π) ⟺ **r ∈ ½ℤ — exakt das A-Gitter, aus dem Bestand gefolgt**. Konsistenz: die reine Crimp-Bilanz ohne Monodromie-Term gibt dasselbe Gitter — A schließt unter beiden Buchhaltungen identisch (das ist die Blattblindheit des Musters selbst) |
+| Q4 B ohne Träger | B (r ∈ ¼ℤ, „unorientierte Linie") braucht j ~ −j **bei erhaltenem Blatt**; die Deckgruppe {1, k} enthält kein solches Element (k wirkt per Konjugation UND ist die Blattvertauschung). Auf dem Blatt ist die Orientierung physikalisch (k777: die beiden Sinne sind verschiedene Konfigurationen) — **B strukturell ausgeschlossen, fensterfrei** |
+| Q5 C ohne Träger | C verlangt Rückkehr auf dieselbe Blattkonfiguration (Monodromie-π als zu absorbierender geometrischer Winkel) — die Bedingung eines **blatttragenden** Musters. Aber die Mustergrößen sind blattblind (k778 exakt: b_C und p₊ invariant; k783 Rollenverteilung) → **C strukturell ausgeschlossen, fensterfrei** |
+| Q6 Anker | r = 1: β = 0,549417509080936 (13 Stellen; 30 Stellen mpmath korrekt gerundet …4768, gegen k784b gesichert), Blatt-Zeile n = 8 exakt — k784 P3/P7 unter dem abgeleiteten Gitter bestätigt |
+
+**Urteil zu Lesart A: abgeleitet.** Das Gitter r ∈ ½ℤ folgt exakt aus Meridian-Klasse 1 (Q1), der
+Deck-Identität −j = k·j·k (Q2) und der Blattblindheit des Wandmusters (Q3/Q5); B und C sind nicht
+mehr nur fenstermäßig, sondern strukturell ausgeschlossen. Damit ist (i-b) von „getragen unter
+Lesart A" zu **„getragen"** aufgewertet: w = 1 folgt aus zwei Bestandsdaten (Ganghöhe π, H283;
+Tiefe ½ ln 3, H288) plus der Minimalitäts-Auswahl. Rest-Annahmen nur noch die dokumentierten
+Bestandspositionen: „Spiegelrichtung = Faserphase" (k777, in der Wandalgebra seit k776 P4),
+„Schlauch = Wandregion" (H352/H348), I1/I2 (k778) — **keine neue Annahme** gegenüber dem Stand
+nach k784; die freie Lesart ist aus dem Ableitungsweg heraus. Kein Beweis der Setzung selbst
+(die H354-Setzung ruht nun auf getragenen Lesarten plus Minimalität), aber der harte Kern
+„Lesart A" ist abgearbeitet.
+
+Verbleibende harte Kerne nach k785: die Entscheidung Lichtlinie-Monodromie (k779-Probe,
+interferometrisch, H539) und die Wolfram-Gegenproben (Engine-Aktivierung steht aus).
+
 ## Ehrliche Buchführung
 
-- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k784, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
+- Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k785, sympy), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
   exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
   keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.
 - Der H354/k581-Treffer (β = 0,5494175) ist hier als **Strukturbeleg** zitiert, nicht als Befund — die Auswahlregel wurde nach Sicht der Zahl
   formuliert; H271/H316 (Nähe von ½ ln 3 folgt nicht aus der Zählregel) gelten weiter.
 - Punkt 3 des Nachtrags ist ein **Kandidat** für einen Grund der u² = 0-Setzung: Die Verzweigungs-Rolle erklärt die Setzung strukturell, aber der
   Schritt „diese Wand ist die Verzweigung einer Überlagerung“ ist selbst noch eine Lesart des Wandaufbaus, nicht aus dem Bestand gefolgt.
-- Wolfram-Gegenproben: k771–k775 und k776–k784 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
+- Wolfram-Gegenproben: k771–k775 und k776–k785 stehen in der Nachhol-Liste; k775b/k776/k778/k780 als sympy- und **k784 zusätzlich als mpmath-Zweitimplementierung**
   (k784b, 12 Kontrollen bestanden, kein sympy-Aufruf) geliefert — nicht als die AGENTS.md-vorgesehene Wolfram-Gegenprobe; die Engine-Aktivierung steht aus
   (Container + Lizenz-Volume bereit, IPv6-Problem behoben). Nebenbefund k784b C11: sympy `N(,30)` rundete die 30. Stelle von β um 1 zu hoch (…769 statt
   …768; korrekt nach mpmath dps=100 und sympy N(,60)) — Anzeigeartefakt, dokumentierte 13 Stellen unberührt.
-- Nächste freie Nummern ab H540, k785, Punkt 102; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
+- Nächste freie Nummern ab H540, k786, Punkt 104; Wolfram-Nachhol-Liste (`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`) unverändert offen.
