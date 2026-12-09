@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 09.12.2026 · Topologie-Prüfung für OP1 · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen“
+
+- Erkundung „kommt Topologie weiter?“ (Auftrag Autor), Ordner `notes/research/op1_topologie_pruefung_2026_12_09/`. Keine Rechnung, keine H-Nummer.
+- Befund: Topologie überlebt das Monotonie-Argument der geschlossenen Oszillator-Klasse, weil sie quantisiert statt extremiert; der stärkste Hebel liegt schon im Bestand (H354/k581: Umlauf-Quantisierung K·L ≡ τ₀ mod 2π, Grundbereich χ ≤ 45°, k = 4 ⇒ β = 0,5494175, Abstand 1,2·10⁻⁵ — Strukturbeleg, kein Befund, Auswahlregel nachträglich). Neuer Vorschlag: Wand u² = 0 als Verzweigungskreis einer zweifachen Überlagerung (M/T = Blätter, Monodromie = kanonische Z2) — erfüllt A2 (kein Frame-Transport, Rovelli–Speziale trifft nicht, J_B/H121 unberührt), könnte H277 (Grund für u² = 0) und die Z2 von H478 herleiten; **nicht** η (A1) und nicht die T-Regel (Kramers-Grenze 15./18.11.).
+- Nächste Schritte: (1) H354-Restsetzungen (Wandeinheit, Drehsinn) aus der Überlagerungsstruktur ableiten — wäre der erste blinde topologische Test auf β_sym; (2) 45°-Dualität der Offenen Stelle (Kugelbild 26.11.) als Monodromie prüfen; (3) Hopf-Band-Fall in der Literatur klären (Linsenraum/RP³?); (4) keine j-Auswahl behaupten.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r48; nächste freie Nummern ab H539, k776, Punkt 95.
+
 ## 09.12.2026 · Aufbau der Stelle (k771–k773) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen“
 
 - **Stelle zwischen den Sektoren aufgebaut und verworfen** (Minimalkonstruktion: M-/T-Modus mit Bestands-Kinematik ω_M = cosh 2η, ω_T = 1, Vermittler k185 mit ω_V² = 2m² sinh 2η, Kopplung ε), Ordner `notes/research/op_stelle_aufbau_2026_12_09/`. Keine H-Nummer.
