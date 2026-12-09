@@ -196,6 +196,8 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   `notes/research/`); parallele Sitzungen vergeben ebenfalls Nummern. Stand 27.11.2026: nächste freie H212, k425.
 - **Rechnung und Gegenprobe:** Hauptrechnung in Python (Skript `kNNN_*.py`, Ausgabe `kNNN_out.txt`), unabhängige Gegenprobe in
   Wolfram Language (`kNNNb_gegenprobe.wl`, Ausgabe `kNNNb_out.txt`); Nachträge als `kNNNc_*`. Wolfram-Fallstrick: `N` vor `Sort`.
+- **Container:** Grundsätzlich kleine Basis-Images (z. B. Alpine) wählen; schwergewichtige Images nur, wenn es keine kleine
+  Variante gibt. (Vorgabe des Autors, 09.12.2026.)
 - **Hergeleitet vs. angepasst:** In jeder Ergebnis-Notiz offen trennen, was hergeleitet, was gesetzt/angepasst und was nachträglich
   gefunden ist. Urteile: trägt / trägt teilweise / widerlegt.
 - **Wenn eine Vermutung nicht trägt:** zuerst die Eingaben einzeln mit Stichproben durchgehen, dann variieren (stochastische Suche);
