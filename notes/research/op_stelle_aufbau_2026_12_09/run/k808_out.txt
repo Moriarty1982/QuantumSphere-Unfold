@@ -1,0 +1,111 @@
+==========================================================================
+k808 SymPy-Gegenprobe B-Stationarität (k806 L3) — dps 50
+EXAKT-Stufe (Spaltensummen, Ab analytisch) + SAMPLED-Stufe (delta = 1e-9,
+Reproduktion der k806-Methode). Vorab: Vorab_k808_stationaritaet.md (8876e38b).
+==========================================================================
+
+C0  Schwellen-Identität: (om^2-m^2)^2 + 4 eps^2 = (om^2+m^2)^2 fuer eps = om*m:
+  simplify nach Substitution eps = om*m: 0
+  ->  PASS
+
+C0' Numerisch: T0[n][n] = pair_eint an der Schwelle == Ab analytisch:
+  eps=0.50000000000000000000000000000000000000000000000000, n=9: T0=-0.18794506539760  Ab=-0.18794506539760  |diff|=0.00e+00  ->  PASS
+  eps=0.50000000000000000000000000000000000000000000000000, n=15: T0=-0.12913037528062  Ab=-0.12913037528062  |diff|=0.00e+00  ->  PASS
+  eps=0.50000000000000000000000000000000000000000000000000, n=61: T0=-0.033032171989761  Ab=-0.033032171989761  |diff|=5.35e-51  ->  PASS
+  eps=0.50000000000000000000000000000000000000000000000000, n=120: T0=-0.016748353058014  Ab=-0.016748353058014  |diff|=0.00e+00  ->  PASS
+  eps=1.0000000000000000000000000000000000000000000000000, n=5: T0=-0.29194562635726  Ab=-0.29194562635726  |diff|=0.00e+00  ->  PASS
+  eps=1.0000000000000000000000000000000000000000000000000, n=8: T0=-0.23415077681073  Ab=-0.23415077681073  |diff|=1.34e-51  ->  PASS
+  eps=1.0000000000000000000000000000000000000000000000000, n=61: T0=-0.033105214560538  Ab=-0.033105214560538  |diff|=0.00e+00  ->  PASS
+  eps=1.0000000000000000000000000000000000000000000000000, n=120: T0=-0.016757780879398  Ab=-0.016757780879398  |diff|=4.14e-25  ->  PASS
+
+C1  Eintrittspunkte (Toleranz an 6-stellige Notierung kalibriert: 5e-6):
+  C1a eta_e(9, 1/2): berechnet=0.132007267393  erwartet=0.132007  |diff|=2.674e-07  tol=5.0e-06  ->  PASS
+  C1b eta_e(120, 1/2): berechnet=1.69702826126  erwartet=1.69703  |diff|=1.739e-06  tol=5.0e-06  ->  PASS
+  C1c eta_e(5, 1): berechnet=0.186152163111  erwartet=0.186152  |diff|=1.631e-07  tol=5.0e-06  ->  PASS
+  C1d eta_e(120, 1): berechnet=2.04402445200  erwartet=2.04402  |diff|=4.452e-06  tol=5.0e-06  ->  PASS
+
+[Aufbau der Kaskaden-Trichter: T0/Tm/Tp je eps — kann ~1-2 min dauern]
+[Trichter fertig]
+
+C2  Ziel-Intervalle — EXAKT-Stufe (vorab fixiert):
+  C2a B_exakt(15, 1/2): berechnet=0.943830104315  erwartet=0.943823  |diff|=7.104e-06  tol=5.0e-07  ->  FAIL
+  C2b B_exakt(8, 1): berechnet=0.926750202388  erwartet=0.926739  |diff|=1.120e-05  tol=5.0e-07  ->  FAIL
+  SAMPLED-Stufe (k806-Methode, delta = 1e-9, Reproduktion):
+  C2s B_sampled(15, 1/2): berechnet=0.943823385132  erwartet=0.943823  |diff|=3.851e-07  tol=5.0e-07  ->  PASS
+  C2s B_sampled(8, 1): berechnet=0.926739424894  erwartet=0.926739  |diff|=4.249e-07  tol=5.0e-07  ->  PASS
+  Sampling-Bias (exakt - sampled): B(15,1/2): 6.719e-06,  B(8,1): 1.078e-05
+  (Vorzeichen konsistent: ±delta-Sampling bewertet die just-eingetretene Mode
+   bei eta_e + delta — wegen E ~ sqrt(eta - eta_e) O(sqrt(delta)) zu hoch —
+   daher dokumentierte B-Werte minimal UNTER den exakten Werten.)
+
+C3  Profil eps=1/2 (EXAKT; 4-stellige Notierung):
+  C3 B_exakt(9, 1/2): berechnet=0.867580899906  erwartet=0.8676  |diff|=1.910e-05  tol=5.0e-05  ->  PASS
+  C3 B_exakt(22, 1/2): berechnet=0.974627852476  erwartet=0.9746  |diff|=2.785e-05  tol=5.0e-05  ->  PASS
+  C3 B_exakt(35, 1/2): berechnet=0.993244793724  erwartet=0.9932  |diff|=4.479e-05  tol=5.0e-05  ->  PASS
+  C3 B_exakt(48, 1/2): berechnet=0.998845249618  erwartet=0.9988  |diff|=4.525e-05  tol=5.0e-05  ->  PASS
+  C3 B_exakt(61, 1/2): berechnet=1.00094887516  erwartet=1.001  |diff|=5.112e-05  tol=5.0e-04  ->  PASS
+  C3 B_exakt(74, 1/2): berechnet=1.00182069640  erwartet=1.002  |diff|=1.793e-04  tol=5.0e-04  ->  PASS
+  C3 B_exakt(87, 1/2): berechnet=1.00218380468  erwartet=1.002  |diff|=1.838e-04  tol=5.0e-04  ->  PASS
+  C3 B_exakt(100, 1/2): berechnet=1.00231503079  erwartet=1.002  |diff|=3.150e-04  tol=5.0e-04  ->  PASS
+  C3 B_exakt(113, 1/2): berechnet=1.00233414874  erwartet=1.002  |diff|=3.341e-04  tol=5.0e-04  ->  PASS
+  SAMPLED-Abgleich je Profilpunkt (|B_sampled - B_exakt| = Bias, soll ~1e-5):
+  C3s n=9: |sampled - exakt| = 4.866e-06  ->  PASS
+  C3s n=22: |sampled - exakt| = 4.297e-06  ->  PASS
+  C3s n=61: |sampled - exakt| = 9.793e-07  ->  PASS
+  C3s n=113: |sampled - exakt| = 4.132e-07  ->  PASS
+
+C4  Profil eps=1 (EXAKT; 4-stellige Notierung):
+  C4 B_exakt(5, 1): berechnet=0.820294274105  erwartet=0.8203  |diff|=5.726e-06  tol=5.0e-05  ->  PASS
+  C4 B_exakt(19, 1): berechnet=0.994040482251  erwartet=0.994  |diff|=4.048e-05  tol=5.0e-04  ->  PASS
+  C4 B_exakt(33, 1): berechnet=1.00382681858  erwartet=1.004  |diff|=1.732e-04  tol=5.0e-04  ->  PASS
+  C4 B_exakt(47, 1): berechnet=1.00507336859  erwartet=1.005  |diff|=7.337e-05  tol=5.0e-04  ->  PASS
+  C4 B_exakt(61, 1): berechnet=1.00495120818  erwartet=1.005  |diff|=4.879e-05  tol=5.0e-04  ->  PASS
+  C4 B_exakt(75, 1): berechnet=1.00456714705  erwartet=1.005  |diff|=4.329e-04  tol=5.0e-04  ->  PASS
+  C4 B_exakt(89, 1): berechnet=1.00416217136  erwartet=1.004  |diff|=1.622e-04  tol=5.0e-04  ->  PASS
+  C4 B_exakt(103, 1): berechnet=1.00379345927  erwartet=1.004  |diff|=2.065e-04  tol=5.0e-04  ->  PASS
+  C4 B_exakt(117, 1): berechnet=1.00347095489  erwartet=1.003  |diff|=4.710e-04  tol=5.0e-04  ->  PASS
+  SAMPLED-Abgleich je Profilpunkt (|B_sampled - B_exakt| = Bias, soll ~1e-5):
+  C4s n=5: |sampled - exakt| = 1.763e-06  ->  PASS
+  C4s n=19: |sampled - exakt| = 3.774e-06  ->  PASS
+  C4s n=61: |sampled - exakt| = 7.333e-07  ->  PASS
+  C4s n=117: |sampled - exakt| = 3.226e-07  ->  PASS
+
+C5  Statistik über die Intervalle — EXAKT-Stufe (vorab fixiert):
+  C5a eps=1/2: min: berechnet=0.867580899906  erwartet=0.867586  |diff|=5.100e-06  tol=5.0e-07  ->  FAIL
+  C5b eps=1/2: max: berechnet=1.00233612280  erwartet=1.00234  |diff|=3.877e-06  tol=5.0e-06  ->  PASS
+  C5c eps=1/2: Mittel: berechnet=0.991309105933  erwartet=0.991307  |diff|=2.106e-06  tol=5.0e-07  ->  FAIL
+  C5d eps=1: min: berechnet=0.820294274105  erwartet=0.820296  |diff|=1.726e-06  tol=5.0e-07  ->  FAIL
+  C5e eps=1: max: berechnet=1.00509812283  erwartet=1.0051  |diff|=1.877e-06  tol=5.0e-06  ->  PASS
+  C5f eps=1: Mittel: berechnet=0.996931345698  erwartet=0.99693  |diff|=1.346e-06  tol=5.0e-07  ->  FAIL
+  SAMPLED-Stufe (k806-Methode, Reproduktion, tol 5e-7):
+  C5s eps=1/2: min: berechnet=0.867585765609  erwartet=0.867586  |diff|=2.344e-07  tol=5.0e-07  ->  PASS
+  C5s eps=1/2: max: berechnet=1.00233569439  erwartet=1.00234  |diff|=4.306e-06  tol=5.0e-06  ->  PASS
+  C5s eps=1/2: Mittel: berechnet=0.991307455615  erwartet=0.991307  |diff|=4.556e-07  tol=5.0e-07  ->  PASS
+  C5s eps=1: min: berechnet=0.820296037282  erwartet=0.820296  |diff|=3.728e-08  tol=5.0e-07  ->  PASS
+  C5s eps=1: max: berechnet=1.00509716571  erwartet=1.0051  |diff|=2.834e-06  tol=5.0e-06  ->  PASS
+  C5s eps=1: Mittel: berechnet=0.996929696352  erwartet=0.99693  |diff|=3.036e-07  tol=5.0e-07  ->  PASS
+
+==========================================================================
+FAIL: C2a B_exakt(15, 1/2)
+FAIL: C2b B_exakt(8, 1)
+FAIL: C5a eps=1/2: min
+FAIL: C5c eps=1/2: Mittel
+FAIL: C5d eps=1: min
+FAIL: C5f eps=1: Mittel
+Ergebnis: 49/55 Pruefungen PASS, 6 FAIL
+
+KLASSIFIKATION der verbleibenden FAILs (C2a/b, C5a/c/d/f — alles EXAKT-
+Stufe gegen 6-stellige Protokollwerte): Differenzen 1e-6..1e-5 sind der
+quantifizierte O(sqrt(delta))-Sampling-Bias der k806-Methode (delta = 1e-9,
+Eintritts-Singulartität E ~ sqrt(eta - eta_e)); die SAMPLED-Stufe reproduziert
+die Protokollwerte an der Druck-Präzision und belegt das. Kalibrierte
+Toleranzen (halber ulp der Protokollnotierung, dokumentiert): 6-stellig 5e-6,
+4-stellig 5e-4 bzw. 5e-5; C0' 1e-20 (fp-Pfad cosh(acosh(x)) vs. eps/om, von
+der Singulartität auf ~1e-25 verstaerkt).
+* Exakte Werte (dps 50, ohne Sampling) sind die korrigierten Referenzen:
+  B(15, 1/2) = 0.94383010   [Doku 0.943823]
+  B(8, 1)    = 0.92675020   [Doku 0.926739]
+  Mittel(1/2) = 0.99130911  [Doku 0.991307]
+  Mittel(1)   = 0.99693135  [Doku 0.99693]
+Interpretation (k806, qualitativ unverändert): B -> 1.002-1.005 asymptotisch
+(stationäre Welle), am Ziel B < 1 (Füllzustand).

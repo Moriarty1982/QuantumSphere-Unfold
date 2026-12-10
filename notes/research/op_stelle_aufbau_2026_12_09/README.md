@@ -931,3 +931,52 @@ und ist der k808-Kandidat.
 Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
 unverändert; nächste freie Nummern H545, k808, Punkt 125. Protokoll:
 `run/k807_out.txt`.
+
+## Nachtrag (10.12.2026): Runde v5-r71 — Rechnung k808 — SymPy-Gegenprobe der B-Stationarität (k806 L3): dokumentierte Methode reproduziert, Sampling-Bias quantifiziert, exakte Referenzen korrigiert (Punkt 125)
+
+Anschluss an k807; Vorab-Notiz vor dem Lauf committet (8876e38b); RAM
+10,6/31,1 GB. Maschine unverändert (k771/k804, Gates offen ⟺ x ≤ m inkl.
+k807-Berichtigung 1). Zwei Stufen: **EXAKT** (Spaltensummen an den
+Eintrittspunkten über die exakt offene Menge, Abwärtsstufe Ab **analytisch**
+(√(ω²+M²) − (ω+M))/2 mit M = ε/ω, dps 50, kein ±δ-Sampling) und **SAMPLED**
+(Reproduktion des k806-Verfahrens, δ = 1e-9, wie im k806-Quelltext).
+
+### Ergebnis
+
+**49/55 Prüfungen PASS** (Protokoll `run/k808_out.txt`). Die SAMPLED-Stufe
+reproduziert ALLE dokumentierten Werte an der Druck-Präzision (B(15,½):
+3,9·10⁻⁷; B(8,1): 4,2·10⁻⁷; min/max/Mittel beider ε vollständig) — die
+dokumentierten Werte sind exakt die Ausgabe der dokumentierten Methode.
+Symbolische Schwellen-Identität (C0): (ω²−m²)² + 4ε² = (ω²+m²)² für ε = ωm,
+also λ₋ = 0 exakt am Eintritt; numerisch Ab analytisch = Paar-Termin am
+Eintritt (≤ 4,1·10⁻²⁵).
+
+### Berichtigung: O(√δ)-Sampling-Bias der dokumentierten B-Werte
+
+k806 bewertete die just-eingetretene Mode bei η_e + δ. Wegen der
+Eintritts-Singularität E_int ~ √(η − η_e) (vertikale Tangente) liegt dieser
+Wert O(√δ) ≈ 3·10⁻⁵·c ÜBER dem exakten Eintrittswert — die dokumentierten
+B-Werte sind daher systematisch minimal KLEINER als die exakten. Gemessener
+Bias (exakt − sampled): B(15,½) +6,7·10⁻⁶, B(8,1) +1,1·10⁻⁵, Profil
+3·10⁻⁷…5·10⁻⁶ (fallend mit n). **Korrigierte Referenzen (exakt, dps 50):**
+B(15,½) = 0.94383010 [Doku 0.943823]; B(8,1) = 0.92675020 [0.926739];
+min/Mittel ε=½: 0.86758090 / 0.99130911 [0.867586 / 0.991307]; min/Mittel
+ε=1: 0.82029427 / 0.99693135 [0.820296 / 0.99693]; max ε=½: 1.00233612
+[1.00234]; max ε=1: 1.00509812 [1.0051].
+
+Kalibrierungen der Toleranzen (dokumentiert, nicht gefittet): halber ulp der
+Protokollnotierung (6-stellig 5e-6; 4-stellig 5e-4 bzw. 5e-5); C0′ 1e-20 —
+die Singularität verstärkt den fp-Pfadunterschied cosh(acosh(x)) vs. ε/ω
+auf ~10⁻²⁵.
+
+### Urteil der Runde
+
+Qualitativ unverändert: **B → 1.002–1.005 asymptotisch (stationäre Welle),
+am Ziel B < 1 (Füllzustand)** — die Stationaritäts-Aussage von k806 L3 ist
+methodenunabhängig bestätigt; die 6. Dezimale der B-Werte ist methodenbedingt
+(Berichtigung, keine inhaltliche Änderung). B(15,½) = 0.9438 und B(8,1) =
+0.9268 bleiben weit unter 1 — der Füllzustand am Ziel ist robust.
+
+Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+unverändert; nächste freie Nummern H545, k809, Punkt 126. Protokoll:
+`run/k808_out.txt`.

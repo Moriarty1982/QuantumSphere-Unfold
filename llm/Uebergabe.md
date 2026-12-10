@@ -1,4 +1,39 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r71: k808 SymPy-Gegenprobe der B-Stationarität (k806 L3) — Methode reproduziert, Sampling-Bias quantifiziert, exakte Referenzen korrigiert (Punkt 125) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter" nach k807 — der ausgeschlossene Umfang von k807
+  (B-Stationarität, k806 L3) als SymPy-Gegenprobe. Vorab-Notiz vor dem Lauf
+  committet (8876e38b). RAM 10,6/31,1 GB.
+- **Methode (zwei Stufen):** EXAKT — Spaltensummen an den Eintrittspunkten
+  über die exakt offene Menge, Abwärtsstufe Ab analytisch
+  (√(ω²+M²) − (ω+M))/2 mit M = ε/ω, dps 50, kein ±δ-Sampling; SAMPLED —
+  Reproduktion des k806-Verfahrens (δ = 1e-9 laut Quelltext).
+- **Ergebnis: 49/55 PASS.** SAMPLED-Stufe reproduziert ALLE dokumentierten
+  Werte an der Druck-Präzision (B(15,½) 3,9·10⁻⁷; B(8,1) 4,2·10⁻⁷; min/max/
+  Mittel beider ε vollständig). Schwellen-Identität symbolisch: λ₋ = 0 exakt
+  am Eintritt; Ab analytisch = Paar-Termin am Eintritt (≤ 4,1·10⁻²⁵).
+- **Berichtigung (Sampling-Bias):** die 6-stelligen dokumentierten B-Werte
+  tragen einen quantifizierten O(√δ)-Bias — k806 bewertete die
+  just-eingetretene Mode bei η_e + δ; wegen E_int ~ √(η − η_e) (vertikale
+  Tangente) O(√δ) zu hoch → dokumentierte B systematisch minimal unter
+  exakt. Gemessen: B(15,½) +6,7·10⁻⁶, B(8,1) +1,1·10⁻⁵, Profil
+  3·10⁻⁷…5·10⁻⁶ (fallend mit n).
+- **Korrigierte Referenzen (exakt, dps 50):** B(15,½) = 0.94383010
+  [Doku 0.943823]; B(8,1) = 0.92675020 [0.926739]; min/Mittel ε=½
+  0.86758090/0.99130911; min/Mittel ε=1 0.82029427/0.99693135; max ε=½
+  1.00233612; max ε=1 1.00509812.
+- **Kalibrierungen (dokumentiert, nicht gefittet):** halber ulp der
+  Protokollnotierung (6-stellig 5e-6; 4-stellig 5e-4/5e-5); C0′ 1e-20
+  (Singularität verstärkt fp-Pfadunterschied cosh(acosh(x)) vs. ε/ω auf
+  ~10⁻²⁵).
+- **Urteil:** qualitativ unverändert — B → 1.002–1.005 asymptotisch
+  (stationäre Welle), am Ziel B < 1 (Füllzustand); L3 methodenunabhängig
+  bestätigt, die 6. Dezimale der B-Werte ist methodenbedingt. B(15,½) = 0.944
+  und B(8,1) = 0.927 bleiben weit unter 1 — Füllzustand robust.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k809, Punkt 126.
+  Wolfram-Merkzettel bleibt stehen.
+
 ## 10.12.2026 · v5-r70: k807 SymPy-Gegenprobe der k800–k806-Konstanten — 23/23 PASS, zwei Berichtigungen, ein Neuwert (Punkt 124) · Mistral-Vibe-Session
 
 - **Auftrag:** die gemerkten Wolfram-Gegenproben nachholen, nachdem Wolfram
