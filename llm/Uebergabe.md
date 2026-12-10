@@ -14,6 +14,12 @@
 - **k796_fall_audit.py nachkorrigiert**: Koppelmatrix auf k771-Form gepatcht (M–T und M–V
   gekoppelt, T–V = 0), NACHTRAG im Kopf dokumentiert; `run/k796_out.txt` bleibt als
   historische Vor-Korrektur-Ausgabe erhalten.
+- **Blinde Gegenprobe zu k774 bestanden**: ChatGPT-Wolfram bestimmte die F2-Minima stetig
+  (Ableitung nullsetzen statt Grid-Parabel, ohne Erwartungswerte): Variante b — η = 1,73413
+  (c=½), 1,59734 (c=⅔), 1,43476 (c=¾), 1,55912 (c=ln 2) — deckungsgleich mit den korrigierten
+  Werten aus PR #899; Variante a: keine inneren Minima (konsistent). Daraufhin
+  **k774_laufende_kopplung.py nachkorrigiert**: Parabelschritt um den Faktor Δη ergänzt,
+  NACHTRAG im Kopf; historische run/-Ausgaben bleiben erhalten.
 - Netzwerk-Diagnose zur lokalen Engine (Nebenprodukt, für spätere Aktivierung): activate./
   licensing./download.wolfram.com sind öffentlich stillgelegt; user.wolfram.com/oauth/
   access_token ist global gestört (check-host.net, 3 Kontinente: Timeout). Lokal war

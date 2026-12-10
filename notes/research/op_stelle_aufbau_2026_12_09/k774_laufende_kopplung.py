@@ -1,6 +1,16 @@
 # k774 — Umkehrfrage: welche laufende Kopplung eps(eta) bricht die Monotonie?
 # Erkundung, NICHT BLIND (Zielwert eta = 0.6175 bekannt).
 #
+# NACHTRAG 10.12.2026 (Korrektur + blinde Gegenprobe):
+#   Der Parabelschritt in extrema_familie() ist um den Faktor dEta korrigiert
+#   (fehlte im Original; Korrektur nach PR #899; historische Ausgaben im
+#   run/-Ordner). Die korrigierten F2-Minima (Variante b) wurden am 10.12.2026
+#   durch eine blinde, unabhaengige Wolfram-Probe (ChatGPT-Connector
+#   wolfram.WolframLanguageEvaluator, stetige Minimierung ohne Grid-Scan, ohne
+#   Nennung von Erwartungswerten) bestaetigt: eta = 1,73413 (c=1/2), 1,59734
+#   (c=2/3), 1,43476 (c=3/4), 1,55912 (c=ln 2); Variante a: keine inneren
+#   Minima.
+#
 # Nach k771/k773 steht fest: Bei konstantem eps gibt es kein Extremum von
 # E_int(eta). Die Stelle braucht eine zweite, gegenlaeufig eta-abhaengige
 # Groesse. k774 beantwortet die Umkehrfrage dreistufig:
@@ -95,7 +105,10 @@ def extrema_familie(variant, fam, c):
         d1, d2 = f[i] - f[i-1], f[i+1] - f[i]
         if d1 * d2 < 0:
             a, b, cc = f[i-1], f[i], f[i+1]
-            eta_star = ETA_GRID[i] + 0.5 * (a - cc) / (a - 2*b + cc)
+            # Korrektur (PR #899): Parabelvertex mit Gitterabstand dEta —
+            # im Original fehlte dieser Faktor.
+            dEta = ETA_GRID[1] - ETA_GRID[0]
+            eta_star = ETA_GRID[i] + dEta * 0.5 * (a - cc) / (a - 2*b + cc)
             typ = 'min' if b < a and b < cc else 'max'
             if 1e-3 < eta_star < 2.5:
                 out.append((eta_star, typ))
