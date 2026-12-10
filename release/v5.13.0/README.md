@@ -1,6 +1,6 @@
 # Quantum Sphaera Companion v5.13.0
 
-Status (10 December 2026): **DRAFT — prepared, not yet published.** The release
+Status (10 December 2026): **DOIs reserved (10 December 2026), upload and publication pending; the Zenodo steps need the author's draft check before publication.** Reserved: Companion 10.5281/zenodo.25072237, Preprint 10.5281/zenodo.25072236, "One Object, Three Frames" 10.5281/zenodo.25072238, QAM paper 10.5281/zenodo.25072241. The release
 procedure of v5.12.0 (`release/v5.12.0/README.md`) is the template; the steps
 needing the author's approval are listed at the end. This note lives in the
 repository only; the Zenodo package will carry its own `README.md` written by
