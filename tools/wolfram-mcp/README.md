@@ -113,12 +113,28 @@ Wolfram|Alpha-API (`api.wolframalpha.com`) ist eine andere Tür als
   reproduziert (diff 4,3e-9 / 2,4e-9 gegen die 8-stellige Dokumentnotierung,
   tol 5e-8). Damit ist der Kern des Wolfram-Merkzettels (k808/k809/k810)
   nachgeholt.
+- **Dritte Runde — S1-Profilanker + Ruhekarte-Kreuzungen: 12/12 PASS**
+  (`wolfram_check3_s1_ruhekarte.py`, Protokoll
+  `run/wolfram_check3_s1_ruhekarte_out.txt`): alle vier S1-Anker PASS,
+  wobei Wolfram die vollen 12 Stellen der k810-Werte liefert (z. B.
+  B(33, 1) = 1.00382681858 — stellengleich); beide dokumentierten
+  Ruhekarte-Kreuzungen unabhängig bestätigt: ε = ½: B(53) =
+  0.999885226207 < 1 ≤ 1.00005234957 = B(54); ε = 8/5: B(13) =
+  0.998988790720 < 1 ≤ 1.00122035085 = B(14); alle vier η_e-Intervall-
+  grenzen auf 12 Stellen (1.28221098785, 1.29179522805, 1.13716921605,
+  1.17708462890). Damit ist die k810-Ruhekarte an zwei Gitterpunkten
+  unabhängig reproduziert — **der Wolfram-Merkzettel der k808–k810-Runden
+  ist vollständig nachgeholt** (dritte Implementierung neben
+  Python-Floats und SymPy).
 - **Parser-Grenze (betriebswichtig):** W|A-Freiform zerlegt große
   geschachtelte Ausdrücke (Eigendarstellung mit drei Wurzeln →
   `success=false`, didyoumean-Zerfall in „Sqrt 7640219“). Workaround:
   algebraisch kompakte Form senden — (√λ₊+√λ₋)/2 = √(s+2√det)/2 mit
   det = ω²m²−ε² (eine Schachtelung statt dreien); damit gehen Einzeltern
   und Summen k=1..15 durch. Identität lokal auf 15 Stellen verifiziert.
+  Zusätzlich gemessen: **unreduzierte Compound-Brüche** (z. B.
+  `((1)*(53 - 359781/500000))/(4*2)`) zerbrechen ebenfalls in großen
+  Summen — Brüche immer exakt vorreduzieren (`26140219/4000000`).
 
 ### Präzisionsfalle (gemessen)
 
