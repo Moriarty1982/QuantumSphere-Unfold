@@ -132,8 +132,7 @@ hebt die Erwartung aus dem Skriptkopf („der Besetzungsterm kippt die Monotonie
 
 **Gegenprobe (k775b):** Unabhängige Zweitimplementierung mit sympy (exakte Charakterpolynom-Wurzeln) und mpmath (30 Stellen) statt numpy bestätigt beide
 Monotonien: kleinste gemessene Steigung von E_int je ε positiv (Minimum 6,8·10⁻⁶ bei ε = ½, erwartungsgemäß gegen 0 bei großem η), getrackter V-Zweig
-überall wachsend. **Abweichung von der AGENTS.md-Vorgabe vermerkt:** Die Gegenprobe lief hier in sympy/mpmath statt Wolfram Language, weil auf dieser
-Maschine kein aktivierter Wolfram-Kernel verfügbar ist; nachzuholen, sobald die Engine aktiviert ist.
+überall wachsend. **Am 10.12.2026 in Wolfram gegengeprüft.** Die [Wolfram-Ausgabe](run/k775b_wolfram_out.txt) bestätigt beide Monotonien auf den geprüften Gittern.
 
 ## Abschlussurteil über die Oszillator-Klasse
 Mit k775/k775b ist die Klasse **„Moden-Tripel mit Bestands-Kinematik (ω_M = cosh 2η, ω_T = 1, ω_V² = 2 sinh 2η) und beliebiger Kopplung, thermischer
@@ -168,8 +167,11 @@ bestätigt; grober c-Scan: kein c legt ein Minimum nahe η_target (bester Abstan
 Rasterweite 0,03; Original-Bisektion: 0,3505 bei c* = 0,7472).
 
 Damit ruhen k771, k773, k774 auf drei unabhängigen Code-Basen (numpy / sympy-mpmath /
-analytischer Hand-Solver) mit gleichem Ergebnis. Offen bleibt nur die AGENTS.md-Wolfram-Gegenprobe
-(`NACHHOL_WOLFRAM.md`, Skripte liegen fertig). Urteile unverändert: **widerlegt**.
+analytischer Hand-Solver) mit gleichem Ergebnis. Die [Wolfram-Gegenproben](NACHHOL_WOLFRAM.md) bestätigen die Nullkline und
+die Gitterbefunde. Eine Korrektur des Parabelschritts ändert die in den
+historischen Ausgaben angegebenen k774-Minimumslagen: Die vier vorab
+gesuchten F2-Minima liegen bei η ≈ 1,73413 / 1,59734 / 1,43476 / 1,55912.
+Auch auf dem erweiterten Gitter liegt kein Minimum am Zielwert.
 
 ## Nachtrag (10.12.2026): Runde v5-r60 — Rechnungen k796 + k797 — Der Fall-Audit und das Wand-Bedingungsprofil: die fallende Größe existiert, die Wand kann η nicht festlegen (Punkt 114)
 
@@ -227,7 +229,7 @@ nur benannt). (i) und (ii) quantifiziert:
 | W2 (exakt, beweisartig) | **ω_T = 1 ist exakt nicht-resonant**: 4w/(n + τ₀/π) = 1 ⟺ τ₀/π = 4w − n ∈ ℤ — Widerspruch zur Irrationalität von τ₀/π = 2c (Irrationalitäts-Lemma, k793). Kein (w, n) |
 | W3 Blatt-Scan γ_L | 1190 Versuche (w ≤ 10, n ≤ 120); bester Nah-Treffer (w, n) = (9, 20): ω = 1,867178, Abstand 0,00248; danach (2, 5): 1,868968, Abstand 0,00427. **Lokales Nullmodell** (70 Gitterpunkte in [γ_L ± 0,5], ρ = 70/Einheit — das Gitter ist nicht uniform, die Zeilen sind Skalierungen voneinander): erwarteter Nachbarabstand 0,00714, **Poisson-p = 0,293 — mit Rauschen verträglich, kein Signal**. (Das naive Uniform-Fenster über die ganze Bandbreite hätte 0,0131 erwartet und falsch alarmiert.) |
 | W4 Quantisierungs-Profil | keine der vorab festgelegten Umlauf-Lesarten (4π/β = 8π + τ₀; 2π/β; 8π; π; \|τ₀\|; 1/β; β; d) trifft γ_L·T_U ≡ τ₀ (mod 2π): bester Abstand 0,1927 rad bei T_U = \|τ₀\|; das Anforderungsprofil T_U,req(m) = (τ₀ + 2πm)/γ_L liegt für m = 1 bei 2,1572 (Abstand 0,1033 zur vorab-Liste) — **der Wörterbuch-Posten T_U fehlt im Bestand** |
-| W5 k796-Koeffizient | C_req (beide Varianten, ε = ½ und 1) trifft keine der 12 dokumentierten Wand-Konstanten {c, c/2, 2c, d, d/2, β, β/2, β², 1/(2β), τ₀/π, ½, ¼} — nächster Kandidat jeweils ¼ (rel 5,6 bzw. 0,38); Look-elsewhere: 24 Vergleiche |
+| W5 k796-Koeffizient | C_req (direkte Variante a, ε = ½ und 1) trifft keine der 12 dokumentierten Wand-Konstanten {c, c/2, 2c, d, d/2, β, β/2, β², 1/(2β), τ₀/π, ½, ¼} — nächster Kandidat jeweils ¼ (rel 5,6 bzw. 0,38); Look-elsewhere: 24 Vergleiche (2 Koeffizienten × 12 Konstanten) |
 
 **Urteil der Runde (k796 + k797 gemeinsam):** Die Wand kann η im Bestandsstand **nicht**
 festlegen — weder per Quantisierung (der Wörterbuch-Posten T_U fehlt; die Bedingung würde
@@ -247,8 +249,11 @@ Grenzen: das Inventar (k796) ist vollständig nur für die dokumentierten η-Nen
 nicht gefunden. Kanal (iii) (Wand-Energie-Extrem) ist benannt, ohne Wand-Dynamik aber nicht
 rechenbar. Die T_U-Liste ist die vorab festgelegte Menge dokumentierter Wand-Phasen/-Längen;
 ein Posten außerhalb der Liste wäre neu. W2 ist beweisartig (Irrationalität); W3/W4/W5 sind
-Verträglichkeitsaussagen mit angegebener Versuchszahl und lokalem Nullmodell. Wolfram-
-Gegenprobe steht aus (NACHHOL_WOLFRAM, k796/k797 ergänzt).
+Verträglichkeitsaussagen mit angegebener Versuchszahl und lokalem Nullmodell. Die [Wolfram-Gegenprobe](run/k796_k797_wolfram_out.txt) reproduziert k796
+und k797. Variante b in k796 verwendet die Kette M–T–V. Mit der in
+k771 verwendeten Kopplung M–T und M–V erhält man stattdessen
+C_req ≈ 0,06504 und 0,33483 für ε = ½ und ε = 1. Der k797-Vergleich
+mit Wandkonstanten verwendet ausschließlich die direkte Variante a.
 
 Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
 Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H543,
