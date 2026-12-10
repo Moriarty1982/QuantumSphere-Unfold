@@ -1,0 +1,5 @@
+# Koeffizient der quartischen Restpotenz
+
+Für das isolierte Paar ±y₁ bei t=y₁/μ bleibt nach quadratischer Subtraktion im Betrag der Term (1/2) μ⁻⁴. Ein zusätzlicher bloßer Faktor μ⁻¹ ergibt (1/2) μ⁻⁵. Der archivierte Ausdruck hat bei derselben Potenz dagegen den Koeffizienten y₁/(4π)=1,1248056878. Er ist um den Faktor 2,2496113756 größer. Bei μ=1,86366224988906 ergibt der quartische Term mit Framefaktor 0,0222399580 und der Archivexponent 0,0500312625. Der vollständige isolierte Paarrest mit demselben Faktor beträgt 0,0277106750.
+
+Die Gleichung −1/(2 μ^n)=log[3(μ−1)/(μ+1)]/2 ergibt μ=1,8913210704 für n=4 und μ=1,9484259969 für n=5. Für beide n ist der Rest streng fallend, denn das Maximum von (n/2)(μ²−1)/μ^(n+1) liegt bei μ²=(n+1)/(n−1) und ist kleiner als eins. Die Randwerte des Rests sind +∞ und −log(3)/2. Die Wurzeln sind damit jeweils eindeutig. Der Test behandelt den zusätzlichen Faktor als wörtliche Multiplikation mit μ⁻¹. Eine mögliche alternative physikalische Normierung ist dadurch nicht ausgeschlossen, wird aber im Paarfaktor nicht bestimmt.

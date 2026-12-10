@@ -1,0 +1,10 @@
+ms={51099895/10^8,1056583755/10^7,177693/100};
+gt=Log[2]/(Pi Sqrt[3]); mz=91188/1000; mw=803625/10000;
+gm[m_List]:=Module[{x,z},x=Sqrt[m[[{3,1,2}]]];x=x/Mean[x];z=Total[Table[(x[[k+1]]-1) Exp[-2 Pi I k/3],{k,0,2}]]/3;Pi/2-6 Arg[z]];
+pred[t_?NumericQ]:=With[{gf=gm[ReplacePart[ms,3->t]]/gt},mz gf/Sqrt[1+gf^2]];
+d=N[1000 (pred[ms[[3]]+1/10000]-pred[ms[[3]]-1/10000])/(2/10000),20];
+z=N[pred[ms[[3]]]/mz,20]; shift=N[1000 (mw-pred[ms[[3]]]),20];
+tauReq=t/.FindRoot[pred[t]==mw,{t,1777},WorkingPrecision->24];
+Print[N[{pred[ms[[3]]],d,z,shift,tauReq,tauReq-ms[[3]]},15]];
+Print[Table[With[{e=Sqrt[First[v]^2+(d v[[2]])^2+(z Last[v])^2]},N[{v,e,shift/e},12]],{v,{{77/10,9/100,2},{1,9/100,2},{0,9/100,2},{1,3/100,1},{1/2,2/100,1}}}]];
+Print[N[shift/3,12]];

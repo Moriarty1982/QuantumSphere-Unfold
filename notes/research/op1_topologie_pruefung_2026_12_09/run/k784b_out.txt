@@ -1,0 +1,26 @@
+==============================================================================
+k784b: Gegenprobe (mpmath 50 Stellen, Fraction, Schleifen - kein sympy)
+==============================================================================
+C0 tau0        = -2.26057132758039627934135781161
+C0 d = ln3/2   = 0.549306144334054845697622618461   (Erwartung:  0.549306144334054845697622618461)
+C1 1/2 < d < 1: True   (Luecke enthaelt die Tiefe)
+C2 beta(r=1,k=4) = 0.549417509080936107578387704768
+C2 Residuum 8*pi/beta - 2*tau0 - 16*pi = 0.0  (Betrag < 1e-40: True)
+C3 Stimmt mit k784 ueberein (25 Stellen): True  (0.5494175090809361075783877)
+C4 beta im Fenster [0.54907; 0.54978]: True
+C5 Gitter A (z/2, bis 5): Treffer = [('1', 4)]
+C6 Gitter B (z/4, bis 5): Treffer = [('1', 4)]
+C7 Gitter C (ungerade Viertel): Treffer = []
+C8 w=3/4: k = 3, beta = 0.568134710559791786029812920363  (Erwartung E2: k=3, 0.5681347105597917860298129...)
+C8 im Fenster: False; Abstand zur Kante: 0.01835471056
+C9 w=1/2: k = 2, beta = 0.609674721226157792745163933505  (Erwartung E3: k=2, 0.6096747212261577927451639...)
+C9 im Fenster: False
+C10 n = (4*pi/beta - tau0)/pi = 8.0  (ganzzahlig 8: True)
+C11 wahre 30-Stellen-Rundung: 0.549417509080936107578387704768  (endet ...768)
+    k784-Ausgabe druckte ...4769 -> letzter Stellen- Artefakt von sympy N(,30), hiermit dokumentiert
+C12 tau0 (11 Stellen) = -2.2605713276  (dokumentiert: -2.2605713276)
+
+ALLE 12 KONTROLLEN BESTANDEN (C1-C12) - k784 ist auf mpmath-Basis reproduziert;
+das Rundungsartefakt der 30. Stelle in der sympy-Ausgabe ist als solches erkannt
+und dokumentiert (C11); keine Schlussfolgerung von k784 ist beruehrt.
+Werkzeug: mpmath 50/100 Stellen + Fraction + explizite Schleifen; kein sympy-Aufruf.

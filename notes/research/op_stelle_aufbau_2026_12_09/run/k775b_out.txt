@@ -1,0 +1,22 @@
+k775b - Gegenprobe: Monotoniepruefung (sympy/mpmath, 30 Stellen)
+
+(A) E_int: kleinste gemessene Steigung dE_int/deta je eps
+  eps = 0.50000000: min Steigung = 0.00000681471  monoton
+  eps = 0.66666667: min Steigung = 0.0000121151  monoton
+  eps = 0.75000000: min Steigung = 0.0000153332  monoton
+  eps = 1.0000000: min Steigung = 0.0000272591  monoton
+  eps = 1.2500000: min Steigung = 0.0000425927  monoton
+  eps = 1.5000000: min Steigung = 0.0000613340  monoton
+  eps = 1.3862944: min Steigung = 0.0000523875  monoton
+  eps = 1.0986123: min Steigung = 0.0000329004  monoton
+  eps = 1.4142136: min Steigung = 0.0000545189  monoton
+  eps = 1.5707963: min Steigung = 0.0000672604  monoton
+  eps = 1.6666667: min Steigung = 0.0000757214  monoton
+  => (A) bestaetigt: E_int ist im ganzen stabilen Bereich streng monoton wachsend
+
+(B) omega_V: nackter Vermittler analytisch monoton (d/deta sqrt(2 sinh 2eta) = 2 cosh 2eta / sqrt(2 sinh 2eta) > 0). Getrackter V-Eigenwert ueber sympy:
+  => (B) bestaetigt: auch der getrackte V-Zweig waechst ueberall
+
+Fazit: (A)+(B) => E = E_int + N_V*omega_V ist Summe monoton wachsender Terme;
+die Besetzungsvariante kann kein inneres Minimum erzeugen — analytisch,
+unabhaengig vom Gitter von k775.

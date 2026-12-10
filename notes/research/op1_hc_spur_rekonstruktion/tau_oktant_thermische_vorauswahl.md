@@ -1,0 +1,7 @@
+# Thermische Vorauswahl vor Spin-3/2-Projektion
+
+Im Vergleich werden die neun Z₃-neutralen Produktpräparationen gleich angeboten. Eine Präparation ψ erhält Gewicht ⟨ψ|P exp(−bH) P|ψ⟩ nach Filterung mit isotropem Austausch H und Auswahl des Spin-3/2-Projektors P. Das ist eine konkret definierte Quantenfilterung, keine Behauptung über eine native Wärmebad-Kopplung. H und P kommutieren und H=3I/4 auf dem Projektorträger in Einheiten des Austauschkoeffizienten.
+
+Vor der Projektion haben gleiche beziehungsweise orthogonale Achsen Gibbs-Matrixelemente exp(−3b/4) und cosh(3b/4). Nach der Projektion lauten sie exp(−3b/4) und exp(−3b/4)/2. Die niedrigeren Spinsektoren, die den unprojizierten thermischen Vorteil erzeugen, werden entfernt. Mit drei gleichachsigen und sechs orthogonalen Anordnungen ergibt sich nach erfolgreicher Projektion f=1/2 für gleichachsige Auslesungen, unabhängig von b. Die Projektion verstärkt deren Anteil gegenüber dem ungefilterten uniformen Katalog.
+
+In der zuvor eingeführten Tau-Auslese ergibt dieser Anteil s=0,2394407275, m_τ=1776,2539583 MeV und −7,51σ. Keine Temperatur des definierten Filters kann den benötigten Anteil erzeugen. Das schließt keinen nichtkommutierenden Auswahlprozess und keine tatsächliche Dynamik mit Gedächtnis in einem zusätzlichen Labelraum aus. Wolfram Language liefert die Gibbs-Matrixelemente, die exakte bedingte Häufigkeit und den Transfer zur Tau-Masse. Eine Quantenschaltung wurde nicht vorgegeben.

@@ -1,0 +1,34 @@
+==============================================================================
+k771b/k773b/k774b: Gegenproben (reines Python, analytischer Eigen-Solver)
+==============================================================================
+
+K771 (a) Variante a, eps-Vorab-Liste:
+  -> KEINE inneren Extremstellen (wie k771)
+K771 (b) Variante b, eps-Vorab-Liste:
+  -> KEINE inneren Extremstellen (wie k771)
+K771 (c) Monotonie a, eps = 1e-3, Grobraster ::250 wie Original: Vorzeichenwechsel = 0   (Erwartung 0)
+K771 (d) zusaetzlich, feines Gitter (5001 Pkt, lambda_- = det/lambda_+): Vorzeichenwechsel = 0   (Erwartung 0)
+
+K773 freie Energie: Extremstellen in der tau-eps-Wolke (verbesserte Numerik):
+  keine inneren Extremstellen in der gesamten tau-eps-Wolke (wie k773)
+
+K774a Nullkline eps'_req (zentrale Differenzen, d = 1e-5, eps-Schritt wie Original):
+  -> alle 24 Werte mit den k774-4-Stellen-Werten uebereinstimmend (Toleranz 1e-3): True
+
+K774b F2-Minima (Variante b):
+  c = 0.5000: Minimum bei eta = 1.9384   (Erwartung 1.9383) ok
+  c = 0.6667: Minimum bei eta = 1.2039   (Erwartung 1.204) ok
+  c = 0.7500: Minimum bei eta = 1.8773   (Erwartung 1.8773) ok
+  c = 0.6931: Minimum bei eta = 1.7325   (Erwartung 1.7325) ok
+
+K774c c-Scan F2 (Variante b): kleinster Abstand des Minimums zu eta_target:
+  bester Abstand = 0.4309 bei c = 0.7763 (eta = 1.0484)
+  -> kein Minimum nahe eta_target (Abstand > 0.02: True); grob konsistent mit Stufe 3 (dokumentiert: 0.3505 bei c = 0.7472)
+
+ALLE KONTROLLEN BESTANDEN (K771 a-d, K773, K774 a-c) - k771/k773/k774 sind auf
+analytischer Eigen-Solver-Basis reproduziert: keine inneren Extremstellen
+(Nullpunkts- UND freie Energie), Nullkline-Tabelle exakt, F2-Minima bestätigt,
+kein c legt ein Minimum auf eta_target. Werkzeug: reines Python + math,
+analytischer 2x2-/3x3-Eigen-Solver, keine Bibliotheks-Routine.
+Verbesserung ggü. Original: stabile ln(2 sinh)-Numerik - der Scanbereich war im
+Original durch Overflow teilweise unbestimmbar; hier gescannt und leer.

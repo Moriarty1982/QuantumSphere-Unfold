@@ -1,0 +1,12 @@
+Print[$Version];
+grid=N[Subdivide[1/10000,5/2,5000]];
+epsList=N[{1/2,2/3,3/4,1,5/4,3/2,2,Log[2],2 Log[2],Log[3],Log[4],Sqrt[2],Sqrt[3],Pi/2,5/3}];
+bare[x_,v_]:=If[v==1,{Cosh[2x],1.},{Cosh[2x],1.,Sqrt[2 Sinh[2x]]}];
+mat[b_,e_]:=If[Length[b]==2,{{b[[1]]^2,e},{e,1.}},{{b[[1]]^2,e,e},{e,1.,0.},{e,0.,b[[3]]^2}}];
+modes[b_,e_]:=Module[{z=Eigenvalues[mat[b,e]]},If[Min[z]< -10^-10,Indeterminate,Sqrt[Clip[z,{0,Infinity}]]]];
+eng[b_,e_]:=(Total[modes[b,e]]-Total[b])/2;
+ext[f_]:=Select[Range[2,Length[f]-1], TrueQ[(f[[#]]-f[[#-1]]) (f[[#+1]]-f[[#]])<0]&];
+mins[f_]:=Select[ext[f],f[[#]]<f[[#-1]]&];
+grid5=N[Subdivide[1/1000,3,6000]];
+bs=bare[#,2]& /@ grid5;
+Print[Total[Table[Module[{rows},rows=Table[With[{sys=Eigensystem[mat[b,e]]},With[{vals=sys[[1]],vecs=sys[[2]]},If[Min[vals]< -10^-10,{Indeterminate,Indeterminate},With[{w=Sqrt[Clip[vals,{0,Infinity}]]},{(Total[w]-Total[b])/2,w[[First[Ordering[Abs[vecs[[All,3]]],-1]]]]}]]]],{b,bs}];Table[Total[Table[Length[mins[rows[[All,1]]+n w]],{n,{1,2,3,4,5,6,8,10}}]],{w,{bs[[All,3]],rows[[All,2]]}}]],{e,epsList}]]];

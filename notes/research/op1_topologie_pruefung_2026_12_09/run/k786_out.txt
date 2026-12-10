@@ -1,0 +1,65 @@
+==============================================================================
+k786: Naht-Klasse abgeleitet - A2 aus dem Bestand (exakt)
+==============================================================================
+
+P1 Exakter Wert (sympy):
+   2*cos(2a) - (-14/11) = 0   mit a = arctan(3/sqrt(2)), tan a = 3/sqrt(2)
+   -> 2*cos(2a) = -14/11 exakt. (P1 erfuellt)
+
+P2 Irrationalitaet (Niven; Literatureingabe, exakte Anwendung):
+   Niven: theta/pi rational und 2*cos(theta) rational  =>  2*cos(theta) in {-2,-1,0,1,2}.
+   2*cos(2a) = -14/11 in der Menge? False
+   -> 2a/pi kann nicht rational sein; also a/pi irrational, und damit
+      tau_0/pi = -2*a/pi IRRATIONAL sowie tau_0/(2*pi) irrational.
+      (Wäre a/pi = m/n rational, wäre 2*cos(2a) = 2*cos(2*pi*m/n) in der
+       Menge - widersprochen durch den exakten Wert -14/11.)  (P2 erfuellt)
+
+P3 Sprung-Homomorphismus (exakt):
+   J(gamma) = netto tau_0-Spruenge je Umlauf; J((x,y)) = alpha*x + beta_J*y.
+   Bestand: J((1,1)) = 1 (k777 P7, ein tau_0);  J(mu) = J((0,1)) = 0 (k784/k785).
+   Loesung: {alpha: 1, beta_J: 0}
+   -> J((x,y)) = x: der Sprung ist die LONGITUDINALE Windung; die Naht wird
+      nullmal meridional gekreuzt -> Naht-Klasse orthogonal zu mu: Meridian.
+   -> P3 erfuellt (die Klasse ist durch den Bestand festgelegt).
+
+P4 Ausschluss aller Alternativen (exakt, fensterfrei):
+   (i) beta_J != 0: das meridionale Glied gewinnt beta_J*tau_0; verschobenes
+       Gitter r = z/2 - beta_J*tau_0/(4*pi). r = 1 liegt darauf genau dann, wenn
+       Eq(-2*atan(3*sqrt(2)/2)/pi, (2*z - 4)/beta_J) fuer ein z - d.h. tau_0/pi RATIONAL.
+       Widerspruch zu P2 (tau_0/pi irrational) -> fuer ALLE beta_J != 0 faellt
+       r = 1 aus dem Gitter; der Anker 8*pi/beta - 2*tau_0 - 16*pi = 0 scheitert.
+   (ii) J identisch 0 ('keine wirksame Klebung'): die Schliessung muesste
+        K*L = 2*pi*k lauten - tau_0 muesste 0 oder in 2*pi*Z absorbierbar sein.
+        tau_0/(2*pi) = -0.359781100996... irrational (P2) und tau_0 != 0
+        -> nicht absorbierbar; Widerspruch zum Bestand (tau_0 steht in
+        K*L = 2*pi*k + tau_0 wirklich drin).
+   -> P4 erfuellt: beide Zweige exakt ausgeschlossen (fensterfrei).
+
+P5 Konsistenz der verbleibenden Klasse (exakt, Schnittform <(a,b),(c,d)> = ad - bc):
+   Naht = (0,1) (Meridian):  <(1,1), Naht> = 1   (EIN tau_0 in der
+   Schliessung der Lichtlinie - k777 P7 ok);  <mu, Naht> = 0   (tau_0-freies
+   meridionales Glied - k784/k785 ok).
+   Buchfuehrung: fuer (w,1)-Kurven mit w > 1 waeren es w Spruenge; die
+   w > 1-Zeilen von k777 P7 sind Diagnostik (Hopf-Kriterium |lk| = 1, k579,
+   beschraenkt die Kandidaten auf w = 1); die Eindeutigkeit von k777 P7
+   bleibt unberuehrt.
+   -> P5 erfuellt: die Meridian-Klasse traegt beide Bestands-Schliessungen zugleich.
+
+P6 Anker-Kontrolle (mit der abgeleiteten Naht-Klasse, exakt):
+   beta(r=1, k=4) = 2/(4 + tau_0/(2*pi)) = 0.549417509080936
+   Anker-Identitaet 8*pi/beta - 2*tau_0 - 16*pi = 0  (exakt 0)
+   Blatt-Zeile: n = 8 exakt;  30 Stellen (mpmath): 0.549417509080936107578387704768
+   -> P6 erfuellt: die k785-Kette steht unveraendert auf dem ABGELEITETEN A2.
+
+URTEIL (vorab festgelegte Kriterien alle erfuellt): Die Naht-Klasse ist
+ABGELEITET - die beiden Bestands-Schliessungen (EIN tau_0 longitudinal, k777
+P7; tau_0-frei meridional mit exaktem Anker, k784/k785) legen den Sprung-
+Homomorphismus J((x,y)) = x eindeutig fest: die Ringnaht A-B ist ein MERIDIAN
+der Wand (Klasse (0,+-1)). Jede Alternative scheitert exakt: mit meridionaler
+Nahtkomponente faellt r = 1 aus dem Gitter (tau_0/pi muesste rational sein -
+Niven widerspricht ueber den exakten Wert 2*cos(2a) = -14/11); ohne wirksame
+Klebung waere tau_0 unabsorbierbar (tau_0/(2*pi) irrational). A2 (Querschnitt
+ohne Klebung) ist damit nicht mehr Annahme, sondern Ergebnis - fensterfrei,
+rein zahlentheoretisch-strukturell. Die Rest-Annahmen der Wandkette schrumpfen
+auf die dokumentierten Bestandspositionen: Spiegelrichtung = Faserphase
+(k777), Schlauch = Wandregion (H352/H348), I1/I2 (k778).

@@ -1,0 +1,7 @@
+# Differenz zweier Spektralfilter
+
+Seien d_n = (y_n−y₁)/(y₂−y₁) und q die Filterzeit in Einheiten des inversen ersten Spektralabstands. Verglichen werden die beiden exponentiellen Filter bei q und 2q. Setzt man w_q(d) = [exp(−qd)−exp(q−2qd)]/[1−exp(q)], sind w_q(0)=1 und w_q(1)=0. Die relativen Koeffizienten sind für jedes feste q durch diese Bedingungen bestimmt. Für d>1 ist w_q(d)<0. Damit liefern die höheren Paare im quadratikbereinigten Logarithmus positive Korrekturen zur ersten Paarformel.
+
+Mit 25 positiven kritischen Nullstellenpaaren und derselben Fixpunktgleichung ergeben sich für q=1/2,1,2 die oberen numerischen Lösungen 1,86522209; 1,85932366; 1,85799322. Die Wahl q=1/2 bedeutet, dass die beiden Filterzeiten eine halbe und eine ganze inverse Lücke betragen. Sie führt nahe am historischen Wert vorbei, wird aber vom Modell nicht ausgewählt. Rückwärts ergibt sich q≈0,5218914, wenn der historische Wert getroffen werden soll. Das ist eine Anpassung und keine Vorhersage.
+
+Bei q=1/2 hat das Residuum am historischen Wert für 5, 10, 20 und 25 Paare die Werte −0,00029873, +0,00010450, +0,00015717 und +0,00015878. Die ersten fünf Paare alleine würden sogar das Vorzeichen ändern. Eine rigorose Restabschätzung über alle weiteren Nullstellen wurde nicht erstellt. Das Ergebnis gilt als numerischer Vergleich auf der angegebenen Leiter. Ein solcher Filter ist eine Differenz zweier Auslesen und kein positiver Zustandsfilter. Eine native HC-Auslese bei genau diesen Zeiten fehlt. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.

@@ -1,0 +1,11 @@
+# OP1: Vollständige Dynamik des normierten Nullfeld-Zweitakts
+
+Basis 94211556. Die akzeptierten Halbschritte aus op1_nullfeld_zyklusenergie.md haben in den mitbewegten Singulärbasen jeweils K=diag(1,h²), 0<h<1. Die erste Basisrichtung ist der jeweilige M- bzw. T-Zielzustand. Die vorangehende Auslese konditioniert auf den angenommenen Zweig. Hier klassifizieren wir die spurtreuen positiven Ergänzungen über die verworfenen Ausgänge.
+
+Der Effekt aller verworfenen Ereignisse ist I−K†K=(1−h⁴)|1><1|. In einer vollständig positiven Ergänzung annihiliert deshalb jeder verworfene Krausoperator |0>, denn die Summe seiner Normquadrate auf |0> ist null. Jeder solche Operator ist von Form |v_j><1|. Ohne Kenntnis des Ereignisses ist ihr Gesamtbeitrag (1−h⁴)ρ_11 σ für einen beliebigen normierten positiven Zustand σ. Umgekehrt ist jeder solche σ mit einer Krauszerlegung realisierbar. Der akzeptierte Operator allein legt σ nicht fest.
+
+**Unitaler Fall.** Die Bedingung, die Einheitsmatrix zu erhalten, erzwingt σ=|1><1|. Beide Halbschritte erhalten dann die beiden Populationen. Ein kompletter Zyklus multipliziert nur die Kohärenzen mit h⁴. Jede Diagonalmischung in der M-Basis ist stationär, der aus R erhaltene Zustand ist im Grenzwert die Mischung mit M-Gewicht 1/(1+h²). Die konditionierte Iteration liefert dagegen einen reinen M-Zustand.
+
+**Nichtunitaler Fall.** Wenn die beiden Fehlzustände σ_± den Populationseintrag q_± auf |1> haben, hat ein kompletter Zyklus für die unerwünschte Population den Faktor [h⁴+(1−h⁴)q_+][h⁴+(1−h⁴)q_−]. Sobald mindestens einer der q-Werte kleiner als 1 ist, fällt die Population geometrisch gegen null. Positivität erzwingt dann auch verschwindende Kohärenz, also Konvergenz zu reinem M. Für σ_±=|0><0| fällt die Population mit h⁸ je Zyklus. Das Beispiel lässt sich für jedes h realisieren. Wolfram prüft den Faktor, die Unitalitätsbedingung und beide Vergleichsfälle exakt.
+
+Eine native Herleitung des stabilen Materiezustands benötigt also entweder die tatsächliche selektive Auslese oder eine Angabe der zurückgeführten Fehlzustände. Die dokumentierte nichtselektive HC-Projektion ist unital; ihr Unitalität zuzuordnen genügt in diesem Kandidaten nicht für einen eindeutigen Attraktor. Die Rechnung setzt die Identifikation des linearen Portpaars als Dichtematrixregister voraus und liefert keine Auswahl des h-Wertes.

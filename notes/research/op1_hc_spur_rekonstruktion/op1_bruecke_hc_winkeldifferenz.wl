@@ -1,0 +1,13 @@
+y=Im[N[ZetaZero[1],46]];
+bb[g_]:=Sqrt[(g-1)/(g+1)];
+a[g_]:=ArcTan[bb[g]];
+d[g_]:=1/3-bb[g]^2;
+loss[g_]:=-Log[Cos[a[g]-Pi/6]];
+h[g_]:=d[g]^2 bb[g]^4;
+r0[g_]:=Log[bb[g] Sqrt[3]]+y/(4 Pi g^5);
+gr=18646997646093725635278574167571967/10^34;
+gh=233/125;
+Print[FullSimplify[Limit[(1/2)(D[ArcTan[Sqrt[1/3-dd]],dd])^2/(1/3-dd)^2,dd->0]]];
+Print[Table[N[{g,a[g]/Degree,loss[g],loss[g]/h[g],r0[g]/h[g]},16],{g,{gh,gr}}]];
+Print[Table[g/.FindRoot[r0[g]-m loss[g]==0,{g,233/125},WorkingPrecision->36],{m,{1,2}}]];
+Print[N[Table[{m,r0[gr]-m loss[gr]},{m,{1,2}}],16]];

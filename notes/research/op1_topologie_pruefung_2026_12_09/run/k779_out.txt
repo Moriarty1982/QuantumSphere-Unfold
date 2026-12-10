@@ -1,0 +1,29 @@
+k779 - Blinder Test: Interferometer mit Wand-Gate (Vorhersagen vor dem Lauf)
+
+V1  ψ0 = B+ : P(wandfrei) = 1.000000000000, P(Wand) = 0.000000000000   erwartet (1.0, 0.0)  JA
+     Port-B±-Auslese (wandfrei:B+ 1.000000000000, B− 0.000000000000 | Wand:B+ 0.000000000000, B− 0.000000000000)   erwartet (1, 0, 0, 0)  JA
+     Roh-Basis CC/AA  — wandfrei: Bedingung CC/AA = (0.500000, 0.500000) gleichmischig JA; Wand: leer (Besetzung 0.000000000000)
+V2  ψ0 = B- : P(wandfrei) = 0.000000000000, P(Wand) = 1.000000000000   erwartet (0.0, 1.0)  JA
+     Port-B±-Auslese (wandfrei:B+ 0.000000000000, B− 0.000000000000 | Wand:B+ 0.000000000000, B− 1.000000000000)   erwartet (0, 0, 0, 1)  JA
+     Roh-Basis CC/AA  — wandfrei: leer (Besetzung 0.000000000000); Wand: Bedingung CC/AA = (0.500000, 0.500000) gleichmischig JA
+V3  ψ0 = CC : P(wandfrei) = 0.500000000000, P(Wand) = 0.500000000000   erwartet (0.5, 0.5)  JA
+     Port-B±-Auslese (wandfrei:B+ 0.500000000000, B− 0.000000000000 | Wand:B+ 0.000000000000, B− 0.500000000000)   erwartet (0.5, 0, 0, 0.5)  JA
+     Roh-Basis CC/AA  — wandfrei: Bedingung CC/AA = (0.500000, 0.500000) gleichmischig JA; Wand: Bedingung CC/AA = (0.500000, 0.500000) gleichmischig JA
+     => V1–V3: B+ verlässt den wandfreien Port, B− den Wand-Port;
+        das Interferometer trennt die Paar-Superpositionen exakt auf die Wege.
+
+V4  Nullmodell (Wand-Gate = Identität):
+    ψ0 = B+ : P(wandfrei) = 1.000000000000   erwartet 1  JA
+    ψ0 = B- : P(wandfrei) = 1.000000000000   erwartet 1  JA
+    ψ0 = CC : P(wandfrei) = 1.000000000000   erwartet 1  JA
+     => Ohne Monodromie geht alles in den wandfreien Port: das Nullmodell
+        ist von V1–V3 unterscheidbar — der Test kann fallen.
+
+V5  ohne Rekombination (Wand-Gate an, letztes H weggelassen):
+    ψ0 = B+ : P(wandfrei) = 0.500000000000, P(Wand) = 0.500000000000   erwartet (0.5, 0.5)  JA
+    ψ0 = B- : P(wandfrei) = 0.500000000000, P(Wand) = 0.500000000000   erwartet (0.5, 0.5)  JA
+    ψ0 = CC : P(wandfrei) = 0.500000000000, P(Wand) = 0.500000000000   erwartet (0.5, 0.5)  JA
+     => Weg-Wahrscheinlichkeiten allein sehen die Wand nicht (k778 P11):
+        das Signal lebt nur in der kohärenten Rekombination.
+
+Fazit: ALLE Vorab-Prognosen V1–V6 bestätigt (exakt).

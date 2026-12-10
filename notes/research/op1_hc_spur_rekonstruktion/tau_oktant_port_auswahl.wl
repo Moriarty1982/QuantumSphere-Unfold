@@ -1,0 +1,11 @@
+id=IdentityMatrix[2]; x=PauliMatrix[1]; z=PauliMatrix[3];
+b=Tuples[{0,1},2]; s=Table[Boole[a==Reverse[c]],{a,b},{c,b}];
+d=IdentityMatrix[4]-2 s; p=IdentityMatrix[4]/4; r=DiagonalMatrix[{1,0,0,0}];
+f[m_]:=(IdentityMatrix[4]-KroneckerProduct[m,m])/2;
+stats[k_,rho_]:=With[{a=k.rho.k},{Tr[a],Tr[d.a]}];
+Print[Table[stats[f[m],rho],{m,{x,z}},{rho,{p,r}}]];
+k=f[z]+a (IdentityMatrix[4]-f[z]);
+Print[FullSimplify[stats[k,p]]]; Print[stats[k,r]];
+pm[m_,v_]:=(id+v m)/2;
+local[m_,rho_]:=Total[Table[With[{e=KroneckerProduct[pm[m,v],pm[m,-v]]},e.rho.e],{v,{-1,1}}]];
+Print[Table[With[{a=local[m,rho]},{Tr[a],Tr[d.a]}],{m,{x,z}},{rho,{p,r}}]];

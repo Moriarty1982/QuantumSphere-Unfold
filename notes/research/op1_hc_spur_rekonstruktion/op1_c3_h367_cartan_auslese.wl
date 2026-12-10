@@ -1,0 +1,14 @@
+cj[x_List]:=If[Length[x]==1,x,Join[cj[Take[x,Length[x]/2]],-Drop[x,Length[x]/2]]];
+mul[x_List,y_List]:=If[Length[x]==1,x y,Module[{h=Length[x]/2,a,b,c,d},a=Take[x,h];b=Drop[x,h];c=Take[y,h];d=Drop[y,h];Join[mul[a,c]-mul[cj[d],b],mul[d,a]+mul[b,cj[c]]]]];
+left[x_List]:=Transpose[Table[mul[x,UnitVector[Length[x],i]],{i,Length[x]}]];
+n=16;
+g=left /@ Table[UnitVector[n,j],{j,2,4}];
+co=IdentityMatrix[n][[All,{1,9}]];
+ranges=(#.co)& /@ g;
+gram=Table[Transpose[ranges[[j]]].ranges[[k]],{j,3},{k,3}];
+Print[Table[gram[[j,k]]==KroneckerDelta[j,k] IdentityMatrix[2],{j,3},{k,3}]];
+proj=ranges[[3]].Transpose[ranges[[3]]];
+Print[MatrixRank /@ (proj.#& /@ ranges)];
+Print[MatrixRank[Join[ranges[[1]]+I ranges[[2]],ranges[[1]]-I ranges[[2]],2]]];
+Print[MatrixRank[(g[[1]].g[[2]]).co-co.Transpose[co].(g[[1]].g[[2]]).co]];
+Print[Table[{k,If[k==1,k^2,0],Switch[k,1,3,3,6,_,0]},{k,{1,3,5,7}}]];

@@ -1,0 +1,11 @@
+me=51099895/10^8; mm=1056583755/10^7;
+th[g_]:=(Pi/4-g Log[2]/(2 Pi Sqrt[3]))/3;
+vals[r_?NumericQ,g_?NumericQ]:=Sort[N[Table[(1+2 Sqrt[r] Cos[th[g]+2 Pi k/3])^2,{k,0,2}],32],Less];
+err[r_?NumericQ,g_?NumericQ]:=With[{v=vals[r,g]},First[v]/v[[2]]-me/mm];
+tau[g_?NumericQ]:=Module[{lo=45/100,hi=55/100,mid,s=Sign[err[45/100,g]],v},Do[mid=(lo+hi)/2;If[Sign[err[mid,g]]==s,lo=mid,hi=mid],92];v=vals[(lo+hi)/2,g];mm Last[v]/v[[2]]];
+om[g_]:=(g-1)/(g+1);
+g1=1864805152537005/10^15; greg=18646997646093726/10^16; gh=18636622498890613/10^16;
+sigG=0.000820721986861401;
+Print[Table[N[{g,tau[g],(tau[g]-177693/100)/(9/100),om[g],(om[g]-2975/10000)/(86/10000),(om[g]-315/1000)/(7/1000)},15],{g,{g1,greg,gh}}]];
+dt=(tau[g1+1/10^6]-tau[g1-1/10^6])*10^6/2;
+Print[N[{dt,dt sigG, 2 sigG/(g1+1)^2,(tau[g1]-177693/100)/Sqrt[(9/100)^2+(dt sigG)^2]},12]];

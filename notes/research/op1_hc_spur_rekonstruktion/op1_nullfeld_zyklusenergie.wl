@@ -1,0 +1,14 @@
+uu={{1,1/h-h},{0,1}};
+vv=Transpose[uu];
+m={h,1}; t={1,h};
+Print[FullSimplify[{uu.m-t/h,vv.t-m/h,vv.uu.m-m/h^2},0<h<1]];
+Print[Factor[CharacteristicPolynomial[h^2 Transpose[uu].uu,z]]];
+Print[Factor[CharacteristicPolynomial[vv.uu,z]]];
+Print[FullSimplify[{(uu.m).(uu.m)/(m.m),(vv.uu.m).(vv.uu.m)/(m.m),((h uu).{0,1}).((h uu).{0,1})},0<h<1]];
+g=18646997646093725635278574167571967/10^34;
+Print[N[{h^-2,h^-4,1-h^2+h^4}/.h->Sqrt[(g-1)/(g+1)],16]];
+ph=Outer[Times,m,m]/(1+h^2);
+lift=h^2 vv.uu;
+Print[FullSimplify[lift-ph-h^4(IdentityMatrix[2]-ph),0<h<1]];
+g0=Sqrt[(g-1)/(g+1)];
+Print[N[{1/(1+g0^2),(1+g0^10)/(1+g0^2)},16]];

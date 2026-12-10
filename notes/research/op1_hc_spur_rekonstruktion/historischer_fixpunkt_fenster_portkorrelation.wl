@@ -1,0 +1,12 @@
+z=PauliMatrix[3]; id=IdentityMatrix[2];
+rho[b_]:=(id+b z)/2;
+w[b_]:={(1+b)/2,(1-b)/2};
+sgn={1,-1};
+p=Outer[Times,w[b],w[b]]; corr=Outer[Times,sgn,sgn];
+j=FullSimplify[Total[Flatten[p corr]]];
+Print[{j,FullSimplify[Total[Flatten[p corr^2]]-j^2]}];
+Print[FullSimplify[({p[[1,1]]+p[[2,2]],p[[1,2]]+p[[2,1]]})]];
+q[s_]:=(id+s z)/2;
+repeat=Table[Tr[q[t].q[s].rho[b].q[s].q[t]],{s,sgn},{t,sgn}];
+Print[FullSimplify[{repeat,Total[Flatten[repeat corr]]}]];
+Print[N[With[{b=1/(18636622498890612923572383628970029/10^34)},{b^2,Sqrt[1-b^4],(1+b^2)/2,(1-b^2)/2}],16]];

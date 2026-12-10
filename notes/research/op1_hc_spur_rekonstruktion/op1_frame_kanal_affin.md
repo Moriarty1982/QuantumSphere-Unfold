@@ -1,0 +1,15 @@
+# OP1: Eine feste HC-Operation kann die Frame-Linie nicht durchlaufen
+
+Basis 94211556. H297 gibt auf seiner Besetzungsachse die vier Register R,M,P,T mit z=1,b,0,−b, b=1/γ_L≈0,53628. H296 behandelt R→M als Beobachterwechsel und M→T als Dualitätsoperation. Geprüft wird die zusätzliche Hypothese, dass die vier Register durch Wiederholung derselben deterministischen HC-Operation in genau dieser Reihenfolge verbunden sind.
+
+Für jede positive spurtreue lineare Registeroperation ist die ausgegebene z-Komponente auf den Eingängen ρ_z=(I+zσ_z)/2 affin, f(z)=a z+v. Das gilt auch bei Auftreten weiterer ausgegebener Bloch-Komponenten. Positivität verlangt |f(±1)|≤1. Schon f(b)=0 und f(0)=−b geben a=1,v=−b und damit f(−1)=−1−b; für b>0 ist dies unmöglich.
+
+Die Schranke ist robust. Ist e der größte Fehler in z für die drei Sollübergänge 1→b→0→−b, dann folgen v≤−b+e und f(1)≥b−e. Positivität am Gegenpol liefert −1≤f(−1)=2v−f(1)≤−3b+3e, also e≥b−1/3. Auf dem Bereich 1/2≤b≤3/5 erreicht f(z)=2z/3−1/3 diese Schranke. Ein vollständig positiver realisierender Kanal misst in der z-Basis und präpariert für Eingang + den Zustand mit z=1/3, für Eingang − den Zustand mit z=−1. Bei b≈0,53628 beträgt die minimale maximale Abweichung im Blochwert etwa 0,20295 und in Spurabstand etwa 0,10147. Beschränkt man sich auf unitalen Transport, gibt allein P→T den Fehler b, weil P fest bleibt.
+
+Wolfram bestätigt das Optimum für den rational gerundeten Registerwert und die Choi-Eigenwerte des erreichenden Mess-Präparationskanals. Der analytische Beweis gilt im gesamten genannten Bereich. Der Test betrifft denselben Eingabe-Ausgabe-Kanal ohne zusätzliche Historie und ohne selektive Normierung. Er schließt wechselnde Operationen, einen mitgeführten Speicher oder Postselektion nicht aus. Insbesondere bleibt die dokumentierte, unterschiedliche Wirkung von Boost und Dualitätsdrehung konsistent. Die Auswertung des historischen OP1-Vorfaktors erhält aus einer festen deterministischen Wiederholung der Frame-Linie damit keine Rechtfertigung.
+
+## Zusatztest mit Postselektion
+
+Eine feste positive spurverringernde Operation mit Erfolgsnormierung liefert f(z)=(a z+c)/(1+d z), weil der Erfolg bei P positiv sein muss und Zähler und Nenner affin sind. Die drei Sollübergänge erzwingen a=1, c=−b und d=1/b−2. Im relevanten Bereich 1/2≤b≤3/5 bleibt der Nenner am Gegenpol strikt positiv. Dort ergibt f(−1)+1=−(b−1)²/(3b−1)<0. Beim Registerwert wäre der Blochwert rund −1,35319. Auch eine feste postselektierte Operation auf demselben Register kann die drei Schritte nicht realisieren.
+
+Der Teilweg M→P→T ist durch f(z)=(z−b)/(1−bz) exakt realisierbar. Der Krausoperator K=diag(sqrt[(1−b)/(1+b)],1) ist eine Kontraktion und ergibt genau diesen Quotienten nach Erfolgsnormierung. Er lässt R fest. Ein erster separater dokumentierter, nichtselektiver Kick kann R auf M bringen, danach führen zwei Anwendungen des selektiven Filters zu P und T. Dies konstruiert eine gestufte Realisierung für jedes b im physikalischen Intervall und setzt b bei der Wahl beider Operationen voraus. Die Realisierbarkeit selbst bestimmt den OP1-Parameter folglich nicht.

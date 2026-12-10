@@ -1,0 +1,71 @@
+==============================================================================
+k785: Lesart A abgeleitet - das A-Gitter aus der Deck-Algebra (exakt)
+==============================================================================
+
+Q1 Meridian-Klasse: lk(Meridian, K) = 1 (Meridianscheibe schneidet den
+   Kern genau einmal transversal; pi_1(Komplement) = Z, Erzeuger = Klasse 1).
+   k781-Kriterium (ungerade/gerade): EIN Kreis doppelter Laenge - Halbverschiebung, BLATTWECHSEL je Loop
+   -> Q1 erfuellt: je Querschnittsloop wechselt der Zustand das Blatt.
+
+Q2 Monodromie auf der Spiegelrichtung (exakt):
+   d(+pi)*j*d(+pi)^-1 = [[-1, 0], [0, 1]]   (-1)*j erwartet
+   d(-pi)*j*d(-pi)^-1 = [[-1, 0], [0, 1]]   (-1)*j erwartet
+   Deck-Bild  k*j*k^-1 = [[-1, 0], [0, 1]]   (-1)*j erwartet
+   -> Q2 erfuellt: die Monodromie dreht die Spiegel um EXAKT pi und das ist
+      zugleich ihr Deck-Bild (k777 P6); unabhaengig vom Drehungsvorzeichen
+      (+pi und -pi geben dasselbe) - die Ableitung haengt nicht an der
+      Chiralitaetswahl der Faserdrehung.
+
+Q3 Ableitung des Gitters (exakt):
+   Gesamt-Winkel nach einem Querschnittsloop: Theta = K*2*pi*r + pi
+   Blatt geflippt (Q1); dieselbe physikalische Spiegel auf dem geflippten
+   Blatt = um pi gedrehte (Q2) -> Bedingung Theta = pi + z*2*pi:
+   Eq(4*pi*r + pi, 2*pi*z + pi)
+   Loesung: r = [z/2]
+   -> r in 1/2*Z - EXAKT das A-Gitter von k784, abgeleitet statt angenommen.
+   Konsistenz: reine Crimp-Bilanz ohne Monodromie-Term (K*2*pi*r = z*2*pi)
+   gibt r = z/2 - DASSELBE Gitter: A ist das einzige Gitter, das
+   unter beiden Buchhaltungen (mit/ohne Blatt-Verfolgung) identisch schliesst -
+   genau die Blattblindheit, die k783/k778 fuer das Musterstehen.
+   -> Q3 erfuellt (Ableitung exakt, doppelt abgesichert).
+
+Q4 Lesart B (unorientierte Linie, 2*pi*r = z*pi/2) - Traegerpruefung (exakt):
+   B braucht eine Identifikation j ~ -j BEI ERHALTENEM Blatt.
+   1 (Identitaet)          : Blatt erhalten  , Spiegelrichtung -> [[1, 0], [0, -1]]   
+   k (Blattvertauschung)   : Blatt gewechselt, Spiegelrichtung -> [[-1, 0], [0, 1]]   
+   -> KEIN Deck-Element bildet j auf -j ab, ohne das Blatt zu wechseln.
+      Auf dem Blatt ist die Orientierung physikalisch (k777: die beiden
+      Sinne sind verschiedene Konfigurationen; -j = j waere ihr Kollaps).
+   -> Q4 erfuellt: Lesart B hat keinen Traeger im Bestand (fensterfrei).
+
+Q5 Lesart C (K*2*pi*r + pi = z*2*pi; Rueckkehr auf dieselbe Blattkonfiguration):
+   b_C unter der Monodromie:  0 -> 0  (invariant: True)
+   p+ unter der Monodromie:   1/2 -> 1/2  (invariant: True)
+   Die Muster-Groessen sind blattblind (k778 exakt, k783 Rollenverteilung);
+   fuer ein blattblindes Muster ist die mod-Deck-Bedingung (Q3) die richtige.
+   C verlangt Rueckkehr auf DIESELBE Blattkonfiguration - die Bedingung eines
+   blatttragenden Musters; dafuer gibt es keinen Traeger (k776 P2: k ist
+   Decktransformation/Zustandstausch, kein Phasentransport; k778 I2).
+   -> Q5 erfuellt: Lesart C ist strukturell ausgeschlossen (fensterfrei).
+
+Q6 Anker mit r = 1 (k784-Wahl, kleinster Gitterwert >= d = 1/2*ln 3):
+   Gittermitglied: 2*pi*1 = 2*pi = z*pi mit z = 2  (abgeleitetes Gitter, exakt)
+   beta(r=1, k=4) = 2/(4 + tau_0/(2*pi)) = 0.549417509080936
+   30 Stellen (mpmath, korrekt gerundet): 0.549417509080936107578387704768
+   -> Anker 0,5494175090809 (13 Stellen) reproduziert (k581/k777/k782).
+   Blatt-Zeile: 4*pi/beta = tau_0 + n*pi  ->  n = 8
+   -> n = 8 exakt die k784-Blatt-Zeile; Wandeinheit basis- und blattseitig
+      dieselbe (k784 P7 unter dem ABGELEITETEN Gitter bestätigt).
+
+URTEIL (vorab festgelegte Kriterien alle erfuellt): Lesart A ist ABGELEITET -
+das Gitter r in 1/2*Z folgt exakt aus Meridian-Klasse 1 (Q1), der Deck-
+Identitaet -j = k*j*k (Q2) und der Blattblindheit des Wandmusters (Q3/Q5).
+Lesart B hat keinen Traeger (keine Deck-Abbildung j -> -j bei erhaltenem
+Blatt, Q4); Lesart C ist die Bedingung eines blatttragenden Musters und hat
+keinen Traeger (Q5). Beide sind damit STRUCTURELL ausgeschlossen - die
+k784-Fenster-Checks werden zur redundanten Bestätigung. (i-b) ist von
+"getragen unter Lesart A" zu "getragen" aufgewertet: w = 1 folgt aus zwei
+Bestandsdaten (Ganghoehe pi, Tiefe 1/2*ln 3) plus der Minimalitaets-Auswahl;
+Rest-Annahmen nur noch die dokumentierten Bestandspositionen (Spiegelrichtung
+= Faserphase k777; Schlauch = Wandregion H352/H348; I1/I2 k778). Kein Beweis
+einer Setzung, aber: keine freie Lesart mehr im Ableitungsweg.

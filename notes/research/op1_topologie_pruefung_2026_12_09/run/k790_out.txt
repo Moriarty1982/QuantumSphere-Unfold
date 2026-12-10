@@ -1,0 +1,177 @@
+==============================================================================
+k790: 'Schlauch = Wandregion' zerlegt - Traeger (SA), Einheit (SB), Meridianrate (SC)
+==============================================================================
+
+Bestand: tau_0 = -2*atan(3/sqrt(2)), c = tau_0/(2*pi) = -0.3597811009962282589334977
+         d = 1/2*ln 3 = 0.5493061443340548456976226   Fenster = [54907/100000; 27489/50000]
+
+------------------------------------------------------------------------------
+P1  Zerlegung: was benutzt welchen Teil von 'Schlauch = Wandregion'
+------------------------------------------------------------------------------
+   Meridian-Schliessung (exakt): Theta = K_perp*2*pi*r + pi ≡ pi (mod 2*pi)
+     <=>  K_perp*r = z ∈ Z      [symbolisch geloest: r = z/K_perp]
+
+   Zuordnung (Buchhaltung):
+     k784 Tiefe-Schranke  r >= d          <- (SA) Traeger + (SB) Einheit
+     k784/k777 Schliessung beta = 2r/(k+c) <- (SB) Einheit (r in Wandeinheiten)
+     k785 Theta-Formel  Theta = K*2*pi*r + pi <- (SC) Meridianrate (K_perp = K gesetzt)
+     k785 Q1/Q2 Schliessbedingung selbst     <- NICHT Annahme: Monodromie-Struktur
+   (SA), (SB), (SC) sind unabhaengig: Traeger-/Einheitsfrage beruehrt die Rate nicht,
+   die Rate beruehrt Traeger und Einheit nicht.
+   -> P1 erfuellt (Bedingungsform exakt, Zuordnung dokumentiert)
+
+------------------------------------------------------------------------------
+P2  (SA) Traeger: die Wandstruktur lebt auf der Tubenumgebung des Verzweigungskreises
+------------------------------------------------------------------------------
+   P2.1 Familien-Identitaet (k787 P1, formalisiert, exakt):
+     R(theta) = I + sin(theta)*J + (1-cos(theta))*J^2, J = [[0,-1],[1,0]], J^2 = -I
+     R(th)*R(ph) = R(th+ph)  ->  EINE Einparameter-Gruppe <J>
+     Kraeuselung = exp(K*l*J), Monodromie = exp(pi*J)  - derselbe Generator
+     R(pi)*j = -j exakt (k777 P6: die Monodromie dreht die Spiegelrichtung um pi)
+   P2.2 Rang-Signatur (k776 P1, exakt): u = [[0,B],[-A,0]], u^2 = -AB*1
+     Rang 2 <=> AB != 0 (glatte Blatt-Transporte B/A = +/-1)
+     Rang 1 <=> AB = 0  (Verzweigung - genau die Wand-Lesart B/A = 0, Tiefe 1/2*ln 3)
+     [geprueft fuer (A,B) = (1,1)->2, (0,1)->1, (1,0)->1, (0,0)->0]
+   P2.3 Monodromie-Domaene (k780 P1 + k781 P1, algebraisches Modell):
+     H_1(S^3 \ Kern) = Z (Unknot, k780 P2); Meridian -> 1 (Generator)
+     Deckgruppe Z2 = Z/2Z; Index-2-Untergruppe 2Z; Meridian mod 2 = 1 != 0
+     -> der Meridian liegt NICHT im Kern der Ueberlagerung: er traegt Monodromie
+       (liftet als EIN Kreis doppelter Laenge - Halbverschiebung, k781 P1)
+   P2.4 Trennung (k781 P4): dist(pi, tau_0 mod 2*pi) = 0.881021 > 1/2
+       -> Halbverschiebung (pi) und Kräusel-Schliessung (tau_0) zahlmaessig verschieden
+
+   Schluss P2: Die Monodromie ist definitionsgemaess auf der gepunkteten Tuben-
+   umgebung des Verzweigungskreises definiert; ausserhalb (Rang 2) traegt die
+   Familie keinen Monodromie-Anteil, und die Tiefen-Lesarten sitzen auf der
+   Verzweigung (P2.2). Der Traeger der Wandstruktur (Operator-Familie + Tiefe)
+   ist damit der Schlauch um den Ringkern.
+   -> (SA) GETRAGEN: die k776-Kandidaten-Lesart 'Wand = Verzweigungsumgebung'
+      erhaelt Operator-Unterstuetzung (Familien-Identitaet + Domaene). Kein Beweis
+      der Identifikation selbst - die Lesart bleibt Lesart, aber sie ist nicht mehr
+      die einzige Stuetze der Tiefe-Schranke.
+
+------------------------------------------------------------------------------
+P3  (SB) Einheit: der Schlauchradius misst in Wandeinheiten (1/m)
+------------------------------------------------------------------------------
+   Dimensionsbuchhaltung aller Kettengroessen:
+     K = 2            [1/l]  Kraeuselrate je Wandeinheit (H280)
+     p = 2*pi/K = pi  [l]    Ganghoehe; H283: p*m = pi - EINHEIT 1/m
+     d = 1/2*ln 3     [1]    Rapiditaet (H288) - dimensionslos, misst in 1/m
+     tau_0            [1]    Phase (glatte Torus-Klebung)
+     beta, Fenster    [1]    Verhaeltnisse
+     r, L = 2*pi*r/beta, Meridian 2*pi*r  [l]   Schlauchgeometrie
+   Beide Schliessgleichungen sind dimensionslos (exakt nach Einheiten):
+     [K_perp*2*pi*r] = [1/l]*[l] = 1;   [K*L] = [1/l]*[l] = 1
+   Eine Abweichung der Einheiten braeuchte eine ZWEITE Laenge im Wandsektor:
+     - H283: 'die Wand hat keine eigene Laenge, nur 1/m' - die Kraeuselrate ist
+       per 1/m definiert, es gibt keine zweite Wand-Einheit
+     - H348: die einzige externe Dimension (G/ell_P, EC-Linie) erzeugt nur die
+       Planck-Skala und KEINE Wandlaenge (Urteil H348: 'Eine Wand mit eigener
+       Laenge entsteht nicht')
+   Mit (SA) ist der Meridian ein Wandpfad; Wandpfade messen in der einzigen
+   Wand-Einheit (1/m); der Meridian hat die Laenge 2*pi*r
+     -> r misst in Wandeinheiten.  (SB) folgt.
+   -> (SB) ABGELEITET unter (SA) + H283 + H348. (Erbt den Status von (SA).)
+
+------------------------------------------------------------------------------
+P4  (SC) Meridianrate K_perp: was bleibt nach Schliessung + Tiefe + Minimalitaet + Fenster
+------------------------------------------------------------------------------
+   Bedingung (P1): K_perp*r ∈ Z;  Schliessung beta = 2r/(k+c);  Tiefe r >= d;
+   Minimalitaet: kleinster Gitterpunkt r >= d;  Auswahlregel: k minimal mit beta <= 1/sqrt(2);
+   Fenster: beta ∈ [0.54907; 0.54978].
+
+   (a) K_perp = 0: Bedingung leer -> r frei >= d -> beta fit-bar (keine Auswahlregel).
+       Fuer k = 4 laege r in [0.999367495; 1.000659773] - alle >= d: Kontinuum von Fitwerten.
+       Die Quantisierung der Wandkette haengt an K_perp != 0.
+
+   (b) k >= 5 unerreichbar (exakte Schranke):
+       k < (1 - c + sqrt(2)*w2*c)/(1 - sqrt(2)*w2) = 4.854291037  ->  k <= 4
+       [Abstaende: 0.854291 nach unten, 0.145709 nach oben - keine Grenznaehe]
+
+   (c) k = 1, 2: r-Intervall ganz unter der Tiefe -> tot:
+       k = 1: r ∈ [0.175762495; 0.175989773], Obergrenze < d = 0.549306144
+       k = 2: r ∈ [0.450297495; 0.450879773], Obergrenze < d = 0.549306144
+
+   (d) k = 3, 4: exakte K_perp-Intervalle mit Minimalitaets-Filter:
+       (k=3, z=1): K_perp ∈ [1.377847407; 1.379629095]  (Breite 0.001782)
+       (k=3, z=2): K_perp ∈ [2.755694814; 2.759258191]  (Breite 0.003563)
+       (k=3, z=3): K_perp ∈ [4.133542221; 4.138887286]  (Breite 0.005345)
+       (k=3, z=4): K_perp ∈ [5.511389628; 5.518516382]  (Breite 0.007127)
+       (k=3, z=5): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 2.903079 >= z*d = 2.746531)
+       (k=3, z=6): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 3.628849 >= z*d = 3.295837)
+       (k=3, z=7): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 4.354619 >= z*d = 3.845143)
+       (k=3, z=8): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 5.080388 >= z*d = 4.394449)
+       (k=4, z=1): K_perp ∈ [0.999340662; 1.000632905]  (Breite 0.001292)
+       (k=4, z=2): K_perp ∈ [1.998681324; 2.001265810]  (Breite 0.002584)
+       (k=4, z=3): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 2.001320 >= z*d = 1.647918)
+       (k=4, z=4): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 3.001979 >= z*d = 2.197225)
+       (k=4, z=5): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 4.002639 >= z*d = 2.746531)
+       (k=4, z=6): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 5.003299 >= z*d = 3.295837)
+       (k=4, z=7): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 6.003959 >= z*d = 3.845143)
+       (k=4, z=8): verworfen - Minimalitaet verletzt ((z-1)*r_hi = 7.004618 >= z*d = 4.394449)
+     -> genau SECHS Intervalle; Gesamtbreite 0.021694
+
+     Ganzzahlige Punkte (m = 0..12) mit Abstandsmargin:
+       I(k=3, z=1): ganzzahlig innen: keine
+       I(k=3, z=2): ganzzahlig innen: keine
+       I(k=3, z=3): ganzzahlig innen: keine
+       I(k=3, z=4): ganzzahlig innen: keine
+       I(k=4, z=1): ganzzahlig innen: [1]
+       I(k=4, z=2): ganzzahlig innen: [2]
+     -> ganzzahlige Raten: genau K_perp = 1 (in I(4,1)) und K_perp = 2 (in I(4,2)).
+
+     Rationalen-Scan (reduzierte p/q, q <= 12, p <= 200):
+       K_perp = 1/1: r = 1.000000000000, k = 4, beta = 0.549417509080936
+       K_perp = 2/1: r = 1.000000000000, k = 4, beta = 0.549417509080936
+     -> ueberlebende rationale Raten (q <= 12): genau {1/1, 2/1}.
+     Erweiterter Scan (q <= 40, p <= 240): 14 weitere, z. B. 51/37, 40/29, 102/37, 91/33, 80/29, 153/37
+       Beispiel 51/37: r = 0.725490196078 = 37/51, k = 3, beta = 0.549568216750648 - im Fenster, aber
+       bestandsfremd (keine Bestandsgroesse liefert eine solche Rate) - Fit-Status.
+
+     Ausgang fuer die ganzzahligen Raten (exakt):
+       K_perp = 1: Gitterpunkt r = 1/1 = 1 (z = 1 ist der erste positive Gitterpunkt)
+       K_perp = 2: Gitterpunkt r = 2/2 = 1 (kein kleinerer >= d: 1/2 = 0.500000 < d = 0.549306)
+       beide: r = 1, k = 4 (beta(3) = 0.757513 > 1/sqrt(2)), beta = 2/(4+c)
+       beta = 0.54941750908093610758
+       Blatt-Zeile n = 2k = 8;  Anker 8*pi/beta - 2*tau_0 - 16*pi = 0 exakt (sympy)
+
+     Konjugierte Familie (tau_0^- = -tau_0), K_perp ∈ {1,2}, r = 1, k = 1..30:
+       kein Fenstermitglied (k787 P3 konsistent); beta^-(4) = 0.458738628
+
+   -> (SC) AUSGEWASCHEN: die Rate ist nicht durch Bestand + Fenster+Eindeutigkeit
+      fixiert - sie ist der letzte echte Freiheitsgrad der Wandkette neben dem Bit.
+      Ganzzahlige Raten (die einzige bestandsartige Wahl; der Bestand kennt nur
+      K = 2, H280): genau {1, 2}, BEIDE liefern exakt denselben Ausgang
+      (r, k, beta, n) = (1, 4, 0.549417509080936..., 8). K_perp >= 3 und 0 sind
+      exakt ausgeschlossen (Minimalitaet + Fenster bzw. keine Quantisierung);
+      nicht-ganzzahlige Raten laegen in den sechs duennen Intervallen und
+      verschoeben beta innerhalb des Fensters - bestandsfremd, Fit-Status.
+
+------------------------------------------------------------------------------
+P5  Bilanz: was von 'Schlauch = Wandregion' uebrig bleibt
+------------------------------------------------------------------------------
+   beta(r=1, k=4) 30 Stellen (mpmath dps 60): 0.549417509080936107578387704768
+   erste 16 Stellen gegen k784b-gesichert: identisch (0.549417509080936)
+   relativ zu beta_sym = 0.5494056: +2.168e-05 (Bestand: +2.17e-05)
+
+   Neue Rest-Struktur der Wandkette:
+     - Monodromie-Struktur (Meridian-Schliessung) ....... erzwungen (k785 Q1/Q2, P1)
+     - Meridianvarianz K_perp != 0 ..................... offen, MINIMAL (P4a: ohne sie
+       keine Quantisierung)
+     - Wert der Meridianrate ........................... ausgewaschen: ganzzahlig
+       -> {1, 2}, ausgangsinvariant (P4d); nicht-ganzzahlig bestandsfremd (Fit-Status)
+     - Traeger (SA) .................................... getragen (P2)
+     - Einheit (SB) .................................... abgeleitet unter (SA) (P3)
+     - das Bit (Klebungs-Orientierung) ................. H540, offen (k787/k788)
+     - Wolfram-Gegenproben ............................. stehen aus (NACHHOL_WOLFRAM)
+
+   Urteil: 'Schlauch = Wandregion' (H352/H348) ist als geschlossene Annahme ABGELOEST.
+   Die Wandkette haengt nicht mehr an einer geometrischen Identitaets-Annahme, sondern
+   an: erzwungener Monodromie-Struktur + einer minimalen Varianz-Bedingung (K_perp != 0,
+   ganzzahlige Rate beliebig unter {1,2} - Ausgang invariant) + Traeger-Lesart (getragen)
+   + dem Bit (H540). Die k785-Isotropie K_perp = K = 2 war gesetzt und ist jetzt
+   gemessen: ihr Wert beruehrt den Ausgang unter ganzzahligen Raten nicht.
+
+==============================================================================
+k790 Ende - alle Assertionen bestanden
+==============================================================================

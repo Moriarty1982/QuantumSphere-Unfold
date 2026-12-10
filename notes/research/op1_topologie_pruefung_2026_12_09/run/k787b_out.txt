@@ -1,0 +1,41 @@
+==============================================================================
+k787b: Gegenprobe zu k787 (mpmath 50 Stellen, handgeschriebene 2x2-Matrizen,
+       Fraction - kein sympy)
+==============================================================================
+C0 tau0   = -2.26057132758039627934135781161
+C0 a/pi   = 0.359781100996228258933497725294   (Erwartung E3: 0.3597811009962282589334977...)
+C0 tau0 (11 Stellen) = -2.2605713276  (dokumentiert: -2.2605713276)
+C1 P1 numerisch (206 Winkel): max Abweichung = 2.67e-51
+   -> Ad_d(theta)*j = cos(theta)*j + sin(theta)*k, Ad_d(θ)*k = -sin(θ)*j +
+      cos(θ)*k (die +sin-Version; zum Kopfstueck 'cos*j - sin*k' in k787:
+      veraltetes Reststueck des korrigierten Signfehlers, nur Dokumentation).
+C2 Ad_d(pi)*j = -j: max Abw. 1.01e-51;  k*j*k = -j: max Abw. 0.0;
+   Monodromie-Bild == Deck-Bild: max Abw. 1.01e-51
+C3 beta+(k=4) = 0.549417509080936107578387704768
+C3 beta+ im Fenster [0.54907; 0.54978]: True
+C4 beta-(k=4) = 0.458738627850602778077746207153
+C4 4 Stellen: 0.4587  (dokumentierter k777-Gegensinn-Wert: 0.4587)
+C4 beta- unterhalb der Unterkante: Abstand = 0.09033137215 (Erw. ~0.0903)
+C5 Anker+ Residuum = 0.0   Anker- Residuum = 0.0
+C6 Blatt-Zeile+: 8.0   Blatt-Zeile-: 8.0
+C7 positive Familie beta+(k) = 2/(k - a/pi): Fenster-Treffer k in -1000..1000: [4]
+C7 konjugierte Familie beta-(k) = 2/(k + a/pi): Fenster-Treffer: []
+C8 noetiges Intervall k + a/pi in [3.637819, 3.642523], Breite 0.0047040474 < 0.005
+C8 Intervall ganz in (3,4) (exakt, Fraction): True
+C8 k=3 noetig: a/pi in [0.6378187639, 0.6425228113]; a/pi = 0.359781101
+C8 Abstand von a/pi zum noetigen Intervall: 0.278038 (Riesenzwischenraum)
+C9 <b_C, sigma_z b_C> vorher = 0.0, nachher = 0.0
+C10 wahre 30-Stellen-Rundung beta+: 0.549417509080936107578387704768  (endet ...768, k784b C11: ...768)
+C10 wahre 30-Stellen-Rundung beta-: 0.458738627850602778077746207153  (endet ...153)
+
+ALLE KONTROLLEN BESTANDEN (C0-C10) - k787 ist auf einer ZWEITEN Code-Basis
+(mpmath + handgeschriebene 2x2-Matrizen + Fraction, kein sympy) reproduziert:
+Operator-Identitaet (200+ Winkel, Abweichung < 1e-45), konjugierte Buchhaltung
+(Anker, Blatt-Zeile exakt auf beiden Seiten), Fenster-Entscheidung (positive
+Familie genau k=4, konjugierte Familie kein k in -1000..1000, Struktur-Argument
+exakt mit Fractions), beta- = 0.4587386278506... deckt sich zu 4 Stellen mit dem
+dokumentierten k777-Gegensinn-Wert. Keine Schlussfolgerung von k787 ist beruehrt.
+Dokumentations-Artefakt: der k787-Dateikopf nennt in P1 noch 'cos*j - sin*k'
+(veraltetes Reststueck des korrigierten Signfehlers); der k787-Code und diese
+Gegenprobe assertionieren die korrekte +sin-Version.
+Werkzeug: mpmath 50/100 Stellen + Fraction + explizite Schleifen/LCG; kein sympy.

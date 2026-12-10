@@ -1,0 +1,7 @@
+# Weyl-Krümmung und der archivierte Vorfaktor
+
+Für den glatten Hauptterm W(t)=t(log(t/(2π))−1)/(2π) der Riemann–von-Mangoldt-Formel ergibt die zentrale Differenz [W(t(1+e))+W(t(1−e))]/2−W(t) führend t e²/(4π). Quelle: https://mathworld.wolfram.com/Riemann-vonMangoldtFormula.html. Bewertet man W in unveränderter Form am Photonargument t=y₁/μ und wählt e=μ⁻², entsteht exakt der archivierte führende Betrag y₁/(4πμ⁵). Beide Entscheidungen sind Eingaben; insbesondere liefert die zentrale Differenz keine Begründung für e=μ⁻².
+
+Für dieselben transportierten Nullstellen gilt dagegen W_ph(t)=W(μt). Die zentrale Differenz am Photonargument ist dann exakt die Differenz am Materieargument y₁. Die führende Potenz ist μ⁻⁴ mit demselben Vorfaktor y₁/(4π). Die unveränderte Auswertung W(y₁/μ) und der Transport der Zählfunktion sind daher unterschiedliche Operationen.
+
+Der vollständige zentrale Rest ohne Transport liefert bei μ*=1,86366224988906 den Betrag 0,0507464839983, 1,43 % über dem Archivexponenten 0,0500312625267. Transportiert ergibt er 0,0945743065423. Die numerisch verfolgten Wurzeln gegen den Archiv-Boost sind 1,86098154674 und 1,63969214728. Die letzte Wolfram-Zeile vergleicht die Krümmung des glatten Riemann–Siegel-Theta-Terms mit dem Hauptterm an y₁ bzw. y₁/μ; sie prüft nicht die Treppenfunktion des diskreten Zählens. Keine historische zentrale Differenz oder physikalische Fensterwahl ist damit nachgewiesen.

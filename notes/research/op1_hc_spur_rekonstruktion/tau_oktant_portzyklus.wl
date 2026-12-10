@@ -1,0 +1,13 @@
+sx={{0,1},{1,0}};sy={{0,-I},{I,0}};sz=DiagonalMatrix[{1,-1}]; id=IdentityMatrix[2];
+p[a_,s_]:=(id+s a)/2;
+emb=Transpose[{UnitVector[8,1],(UnitVector[8,2]+UnitVector[8,3]+UnitVector[8,5])/Sqrt[3],(UnitVector[8,4]+UnitVector[8,6]+UnitVector[8,7])/Sqrt[3],UnitVector[8,8]}];
+el[a_,b_,c_]:=ConjugateTranspose[emb].KroneckerProduct[p[sx,a],p[sy,b],p[sz,c]].emb;
+d=(id+x sx+y sy+z sz)/2;
+u=(id-I (sx+sy+sz))/2;
+t3=KroneckerProduct[u,u,u]; small=ConjugateTranspose[emb].t3.emb;
+px=p[sx,1]; py=p[sy,1]; pz=p[sz,1];
+avg=ConjugateTranspose[emb].((KroneckerProduct[px,px,px]+KroneckerProduct[py,py,py]+KroneckerProduct[pz,pz,pz])/3).emb;
+Print[FullSimplify[Table[u.axis.ConjugateTranspose[u],{axis,{sx,sy,sz}}]]];
+Print[FullSimplify[MatrixPower[u,3]]];
+Print[FullSimplify[small.el[1,1,1].ConjugateTranspose[small]-el[1,1,1]]];
+Print[FullSimplify[Eigenvalues[avg]]];

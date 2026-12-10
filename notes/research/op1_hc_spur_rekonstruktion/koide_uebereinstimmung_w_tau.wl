@@ -1,0 +1,10 @@
+me=51099895/10^8; mm=1056583755/10^7;
+vs[t_?NumericQ]:=Sort[N[Table[(1+Sqrt[2] Cos[t+2 Pi k/3])^2,{k,0,2}],32],Less];
+err[t_?NumericQ]:=With[{v=vs[t]},First[v]/v[[2]]-me/mm];
+lo=15/100; hi=26/100; sl=Sign[err[lo]];
+Do[mid=(lo+hi)/2;If[Sign[err[mid]]==sl,lo=mid,hi=mid],95];
+th=(lo+hi)/2; v=vs[th]; gm=Pi/2-6 th; gl=gm/(Log[2]/(Pi Sqrt[3])); be=Sqrt[(gl-1)/(gl+1)];
+mw=91188/1000 gl/Sqrt[1+gl^2]; tt=mm Last[v]/v[[2]];
+Print[N[{th,gm,gl,be,mw,tt},22]];
+Print[N[{1000(mw-803625/10000),(mw-803625/10000)/Sqrt[(77/10000)^2+(2/1000 gl/Sqrt[1+gl^2])^2],(tt-177693/100)/(9/100)},17]];
+Print[FullSimplify[(Pi/4-(Pi/2-6 t)/2)/3-t]];

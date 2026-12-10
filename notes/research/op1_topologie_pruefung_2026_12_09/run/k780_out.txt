@@ -1,0 +1,31 @@
+k780 - Hopf-Band-Fall: doppelt verzweigte Überlagerung nachgerechnet (exakt)
+
+P1  Verschlingungszahl der (1,1)-Kurve mit dem Kern: 1
+    => Kern + Lichtlinie bilden exakt einen Hopf-Link (Verschlingung 1).
+       (P1 erfüllt, exakt)
+
+P2  Unknoten:  V + Vᵀ = [[0]],  det = 0   (Literatur: 0, Σ = S³)
+    Kleeblatt: V + Vᵀ = [[-2, 1], [1, -2]],  det = 3   (Literatur: ±3, Σ = L(3,1))
+    => Die Maschine liefert die Literaturwerte für beide Kontrollknoten.
+       (P2 erfüllt, exakt)
+
+P3  Hopf-Link: V = [[1]],  V + Vᵀ = [[2]],  det = 2
+    Smith-Normalform: [[2]]  →  H1(Σ) = Z/2, Ordnung 2
+    => Σ(Hopf-Link) hat H1 = Z/2 → Linsenraum L(2,1) = RP³ = SO(3)
+       (Identifikation L(2,1) ≅ RP³: Standardklassifikation, Literatur).
+       (P3 erfüllt, exakt)
+
+P4  Unlink: V = [[0]],  V + Vᵀ = [[0]],  Smith-Normalform: [[0]]
+    → Präsentationsmatrix [0]: ein freier Erzeuger ohne Relation,
+      also H1(Σ) = Z (unendlich). Literatur: Σ(Unlink₂) = S² × S¹, H1 = Z.
+      Der unverschlungene Fall (unendlich) ist vom Hopf-Fall (Z/2, endlich)
+      sauber unterschieden — die Verschlingung 1 aus P1 ist es, die die
+      Torsion Z/2 erzeugt.
+    (P4 erfüllt, exakt)
+
+Fazit: README Prüfschritt 3 nachgerechnet — verzweigt die Überlagerung
+nicht nur am Ring, sondern auch an der Lichtlinie (Hopf-Link), ist die
+doppelte verzweigte Überlagerung L(2,1) = RP³ = SO(3), der Frame-Raum.
+Im jetzigen Ansatz (k776: nur der Ring verzweigt) bleibt es S³; die
+Entscheidung zwischen den Varianten braucht einen Projekt-Input (trägt
+die Lichtlinie Monodromie?), keinen Literatur-Satz.

@@ -1,0 +1,11 @@
+mat={{3 J,3 Sqrt[2] J},{3 Sqrt[2] J,delta}};
+gap=delta-3 J;
+ff=1/2(1-gap/Sqrt[gap^2+72 J^2]);
+sig=FullSimplify[Eigenvalues[mat],J>0&&delta>0];
+Print[sig];
+Print[FullSimplify[D[ff,delta],J!=0]];
+target={809109488205221/10^16,188960367288273/10^15};
+rat[f_]:=3+3 Sqrt[2](1-2f)/Sqrt[f(1-f)];
+Print[N[rat /@ target,15]];
+Print[N[Table[{k,ff/.{J->1,delta->k}},{k,{3,6,9,12,15,18}}],14]];
+Print[FullSimplify[(ff/.{J->1,delta->rat[r]})-r,0<r<1/2]];

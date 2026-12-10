@@ -1,0 +1,11 @@
+gh=18636622498890612923572383628970029/10^34;
+gr=18646997646093725635278574167571967/10^34;
+y=Im[N[ZetaZero[1],40]];
+w[e_]:=((1+e)Log[1+e]+(1-e)Log[1-e])/2;
+eta[g_]:=ArcCosh[g]/2;
+rest[g_,n_]:=y/(2 Pi g) w[Tanh[n eta[g]]/g^2];
+boost[g_]:=Log[3(g-1)/(g+1)]/2;
+root[g_]:=l/.FindRoot[w[l/g^2]==-2 Pi g boost[g]/y,{l,99/100},WorkingPrecision->24];
+Print[Table[With[{l0=root[g]},N[{g,l0,ArcTanh[l0],ArcTanh[l0]/eta[g],y/g (1+{-1,1} l0)},16]],{g,{gh,gr}}]];
+Print[Table[With[{gnum=g/.FindRoot[-rest[g,n]==boost[g],{g,19/10},WorkingPrecision->24]},N[{n,rest[gh,n],gnum,100 (gnum/gh-1)},16]],{n,3,7}]];
+Print[N[{2/(gh^2),eta[gh]},16]];

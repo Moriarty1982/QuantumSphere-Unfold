@@ -1,0 +1,447 @@
+# Aufbau der Stelle: der Zustand zwischen den Sektoren als Objekt (Erkundung, nicht blind, 09.12.2026)
+
+**Ergebnis in einem Satz:** In der minimalen Konstruktion der Stelle (M- und T-Modus mit der Bestands-Kinematik, Vermittler nach k185, Kopplung ε) legt
+nichts η fest — dreifach geprüft: Die Kopplungsenergie hat kein Extremum in η (k771, in beiden Varianten streng monoton, strukturell, weil dK/dη positiv
+semidefinit ist), die freie Energie bei endlicher Besetzung ebenfalls nicht (k773, keine innere Extremstelle in der ganzen τ–ε-Wolke), und die
+Resonanzstellen des Vermittlers treffen den Zielwert nur, wenn man seine Masse auf m = 1,0510 ω_T setzt, woran kein vorab festgelegter Wert herankommt
+(k772, nächster Kandidat ln 3 mit 4,6 % Abstand). Die Stelle braucht einen Term, der die Monotonie bricht; die Konstruktion allein aus Verstimmung und
+Kopplung erzeugt kein Gleichgewicht.
+
+Auftrag des Autors: „vielleicht müssen wir die Stelle erst noch aufbauen, evtl. gleichzeitig mit Vorschlag b" (09.12.2026, nach der Rekonstruktion der
+Verhältnis-Idee: Skalenquotient → Frame-Symmetrie → Spektralquotient, keine der Lesarten erzeugt die anderen). Vorschlag b = der Zustand zwischen den
+Sektoren als eigenständiges Objekt; die Stelle ist derselbe Gegenstand, jetzt gegen das Profil A1–A5 aus `../op_mediator_profile_2026_11_18/` gebaut.
+Keine H-Nummer, keine Vorhersage berührt.
+
+## Vorwissen geprüft
+- `../op_mediator_profile_2026_11_18/`: Profil A1 (η als Ergebnis) bis A5 (Skala); I1 zwei von fünf Übersetzungen, I4 Skala ohne Zahlen, k185 η als Eingabe; offener Schritt „A1 direkt: Extremum der Kopplungsenergie bei verstimmten Spektren".
+- `../op_root_map_2026_11_18/`: fünf Übersetzungen einzeln gesetzt; die Schicht muss eigenen Zustand zwischen den Sektoren haben, kein Frame-Wechsel (Rovelli–Speziale).
+- `../op1_readout_frequency_2026_11_17/`: ω_T = ln 2·T_H, ω_M = γ_L·ω_T, ω_M/ω_T = γ_L = 1,8647, η = 0,6175.
+- H74/H75 (`predictions/`): direkte Kopplung stabil nur bei Verstimmung |Δω²| > 2ε.
+- k185 (`../v4_10_0_w1/Erkundung_Konnektor_Kinematik.md`): Vermittler zwischen M- und T-Bild, q² = 0 bzw. ±2m² sinh 2η.
+
+## Definition der Stelle (Minimalkonstruktion)
+Einheiten ω_T = 1 (die T-Auslesefrequenz ln 2·T_H skaliert heraus). Moden nach dem Bestand:
+- M-Modus: ω_M(η) = cosh 2η (Auslesefrequenz-Notiz),
+- T-Modus: ω_T = 1,
+- Vermittler V: ω_V²(η) = 2m² sinh 2η (k185-Kinematik), m = ω_T bzw. frei.
+
+Zwei Varianten: (a) direkte Kopplung M–T mit ε (H74-Situation), (b) Kopplung M–V–T mit ε an beide (eigener Zustand zwischen den Sektoren). Kopplungsenergie
+E_int = E_Nullpunkt(gekoppelt) − ½Σω_i; freie Energie F(ω) = τ·Σ ln(2 sinh(ω/2τ)) der Normalmoden gegen die unkoppelten Moden.
+
+**Vorab festgelegte Listen** (in den Skriptköpfen, vor der Auswertung fixiert): ε/ω_T² ∈ {½, ⅔, ¾, 1, 5/4, 3/2, 2, ln 2, 2 ln 2, ln 3, ln 4, √2, √3, π/2, 5/3};
+τ/ω_T ∈ {0,1; 0,3; 1; 3}; m/ω_T ∈ {½, 1/√2, ⅔, ¾, 1, 5/4, 3/2, ln 2, ln 3, √2, √3, π/2, 5/4, 4/3}.
+
+## Rechnung 1 (k771): A1 direkt — kein Extremum der Kopplungsenergie
+Skript `k771_gleichgewicht_eta.py`, Ausgabe `run/k771_stdout.txt`. Gitter 5001 η-Punkte auf [0; 2,5], ε-Wolke logspace 10⁻³…20.
+
+- Beide Varianten: **keine innere Extremstelle** für jedes ε der vorab festgelegten Liste und die Gitterränder.
+- Struktureller Grund (nicht Gitterartefakt): In beiden Varianten hängt K(η) nur über wachsende Diagonaleinträge von η ab (cosh² 2η bzw. 2 sinh 2η), dK/dη
+  ist positiv semidefinit, also steigt die Nullpunktsenergie streng monoton; E_int bleibt negativ und nähert sich 0 (Kopplungswirkung verschwindet bei
+  großer Verstimmung). Ein Gleichgewicht kann in dieser Konstruktion nicht entstehen.
+- Verdict: A1 entfällt für die Minimalkonstruktion. Die Verstimmung allein — die nach A3 sogar *notwendig* ist — erzeugt keinen Vorzugspunkt.
+
+## Rechnung 2 (k772): Resonanzstellen des Vermittlers — an freies m gebunden
+Skript `k772_resonanzstellen.py`, Ausgabe `run/k772_stdout.txt`. Resonanzbedingungen bei ω_V² = 2m² sinh 2η:
+
+| Fall | Bedingung | Ergebnis | γ_L dort |
+|---|---|---|---|
+| m = ω_T, Resonanz mit T | 2 sinh 2η = 1 | η = 0,2406 | 1,1180 |
+| m = ω_T, Resonanz mit M | 2 sinh 2η = cosh² 2η (s = 1, Doppelpol) | η = 0,4407 | **√2 = 1,4142** |
+| m frei, Resonanz mit M auf η_target | — | verlangt m = 1,0510 ω_T | 1,8647 |
+| m frei, Resonanz mit T auf η_target | — | verlangt m = 0,5637 ω_T | 1,8647 |
+
+Kein vorab festgelegter m-Wert trifft: nächster Kandidat ln 3 = 1,0986 (Abstand 4,6 %), dann 1 (4,9 %). Bemerkenswert, aber kein Befund: Die Resonanz mit M
+bei m = ω_T liefert exakt γ_L = √2 — ein sauberer Wert an der falschen Stelle (Ziel 1,8647, Abstand 24 %).
+- Verdict: Die Resonanz legt η nur fest, wenn m festgelegt ist; m ist frei (A5). Keine Ableitung, sondern eine *Bedingung an die fehlende Skala*.
+
+## Rechnung 3 (k773): Freie Energie bei endlicher Besetzung — bricht die Monotonie nicht
+Skript `k773_freie_energie.py`, Ausgabe `run/k773_stdout.txt`. Dieselben Matrizen, F statt E, τ-Wolke {0,1; 0,3; 1; 3} × ε-Liste.
+- Beide Varianten: **keine inneren Extremstellen** in der gesamten τ–ε-Wolke. Der Entropieterm verschiebt E_int, kippt seine Monotonie aber nicht.
+- Verdict: auch der thermische Monotonie-Brecher entfällt für diese Konstruktion.
+
+## Befund
+1. **Die Minimalkonstruktion erfüllt A1 nicht — dreifach gestützt** (Kopplungsenergie, Resonanz, freie Energie). Das ist ein sauberes Negativergebnis über
+   die gesamte Klasse „Moden-Tripel mit Bestands-Kinematik und konstanter Kopplung".
+2. **Die Monotonie ist strukturell.** Solange die einzige η-Abhängigkeit in wachsenden Frequenzquadrat-Einträgen besteht und ε konstant ist, gibt es kein
+   Gleichgewicht. Das Profil muss verschärft werden: Die Stelle braucht **mindestens eine zweite η-abhängige Größe**, die gegenläufig wirkt.
+3. **Kandidaten für den Monotonie-Brecher (nicht gerechnet):**
+   a. **Laufende Kopplung ε(η) aus dem Kondensat (I4):** Der Vermittler trägt dann zwei Zustandsgrößen (m und ε); A5 und A1 könnten zusammenkommen. Die
+      ε-η-Beziehung steht nicht im Bestand — erst Profil, dann Rechnung.
+   b. **Besetzte Stelle statt Vakuumstelle:** feste Besetzung der V-Moden (Kondensat ~ I4) statt thermischer Wolke; die Besetzungskopplung ε·n_V wirkt
+      gegenläufig, weil n_V von ω_V abhängt.
+   c. **Die Wand u² = 0 als Ort statt Moden-Tripel:** Dort sitzt nach r24.4 die Auslese; die Stelle wäre dann eine Bedingung, kein Oszillator — jenseits
+      der hier gescheiterten Klasse.
+4. **Was unberührt bleibt:** I1 bleibt der einzige Kandidat mit zwei Übersetzungen (Profil, Befund 2). Die Moden-Stelle und die String-Brücke sind
+   konkurrierende Aufbauten; das Negativergebnis trifft I1 nicht.
+5. **Nebenbefund für die Verhältnis-Frage:** Die Resonanz mit M bei m = ω_T gibt γ_L = √2 exakt. Die Stelle kann also sehr wohl *saubere* Werte liefern —
+   nur nicht den gemessenen. Das stützt die Lesart, dass η nicht aus der Kopplungsstatistik kommt, sondern aus einer Struktur, die im Bestand noch fehlt.
+
+## Ehrliche Buchführung
+- **Nicht blind:** η_target = 0,6175 war vor allen drei Rechnungen bekannt; alle drei sind Verwerfungsprüfungen, keine Blindvorhersagen. Der Befund
+  „kein Extremum" ist davon unabhängig; die m-Bedingung aus k772 hängt am Zielwert.
+- Vorab festgelegte Listen im Skriptkopf, vor der Auswertung fixiert; die τ-Liste wurde für k773 nach k771 fixiert (vor dessen Einsicht in k773-Werte).
+- OP1 bis OP5, C5, C6/T2 offen; keine H-Nummer; keine Vorhersage berührt; Register v5.12.0 unverändert.
+
+## Nächste Schritte (Vorschlag)
+1. **ε(η) aus dem Kondensat (3a) profilieren:** Was müsste die Kopplung tun, damit E_int(η) bei 0,6175 ein Minimum hat? (Umkehrfrage: gesuchte ε(η) aus
+   dE/dη = 0 explizit ausrechnen — das liefert das Anforderungsprofil an den Kandidaten I4, bevor eine Dynamik erfunden wird.)
+2. **3b rechnen:** feste Besetzung der V-Moden statt thermischer Wolke, dieselben Matrizen (direkt als k774 möglich).
+3. Parallel weiter verfolgen: **I1 auf eine dritte Übersetzung prüfen** (offener Schritt aus dem Vermittler-Profil, steht unter dem Vorbehalt des Autors
+   für zurückgestellte Ideen).
+
+## Nachtrag (09.12.2026): Rechnung 4 (k774) — die Umkehrfrage beantwortet, keine Bestands-Familie genügt
+Skript `k774_laufende_kopplung.py`, Ausgabe `run/k774_stdout.txt`. Nicht blind (η_target bekannt). Vorab festgelegte c-Liste im Skriptkopf
+(15 Werte, ½…π/2).
+
+**Stufe 1 — Anforderungsprofil (Nullkline).** Damit dE_int/dη = 0 gilt, muss die Kopplung mit η **wachsen**; die nötige Steigung am Zielwert beträgt
+
+| (η, ε) | ε′_req, Variante a | ε′_req, Variante b |
+|---|---|---|
+| (0,6175; ½) | 0,70 | 0,82 |
+| (0,6175; 1) | 1,43 | 1,68 |
+
+(bei ε = 2 beide Varianten nicht definiert — dort ist die gekoppelte Matrix indefinit; das trifft exakt die H74-Grenze ε < ½ sinh² 2η ≈ 1,247 ω_T² am
+Zielwert, eine ungesuchte Konsistenzprobe der Rechnung gegen den Bestand.)
+
+**Stufe 2/3 — Familien-Scan.** Drei vorab festgelegte Familien aus den Skalen des Bestands: F1 ε = c·2 sinh 2η (k185), F2 ε = c·cosh 2η (M-Skala),
+F3 ε = c·cosh² 2η. Ergebnis:
+
+- Variante a (direkte Kopplung): **keine inneren Minima** in irgendeiner Familie über die ganze c-Liste.
+- Variante b (Vermittler): nur **F2 hat überhaupt Minima**, und nur in einem schmalen c-Fenster (c ≈ 0,5–0,75); sie sitzen bei η ≈ 0,97–1,94. Das
+  nächstliegende erreichbare Minimum liegt bei η = 0,968 (c = 0,7472 — auffällig nahe an der vorab festgelegten ¾, aber am falschen Ort, Abstand 0,35 zu
+  η_target). F1 und F3: keine Minima.
+- Kein c in der Liste legt ein Minimum auf η_target.
+
+**Verdict und verschärftes Profil.** A1 bleibt offen, aber die Anforderung an die Stelle ist jetzt quantitativ: Die zweite η-abhängige Größe darf **keine
+skalierte Kopie der Bestands-Skalen sein** (sinh 2η, cosh 2η, cosh² 2η scheiden als ε(η)-Form aus bzw. setzen das Minimum strukturell an den falschen Ort).
+Sie braucht eine eigene η-Abhängigkeit — die naheliegenden Kandidaten sind die Besetzung der V-Moden (n_V hängt über ω_V mit eigener Kurve von η ab) oder
+eine Bedingung an der Wand u² = 0 statt einer Kopplungsstärke. Für den Kandidaten I4 heißt das: nicht „irgendeine Kopplung aus dem Kondensat“, sondern eine,
+deren η-Verlauf durch die Steigungstabelle oben messbar festgelegt ist.
+
+## Nachtrag (09.12.2026): Rechnung 5 (k775/k775b) — Besetzung analytisch ausgeschlossen, Klasse geschlossen
+Skripte `k775_besetzte_stelle.py` und `k775b_gegenprobe_monotonie.py`, Ausgaben `run/`. Nicht blind (η_target bekannt). Vorab festgelegt: N_V-Liste
+{1, 2, 3, 4, 5, 6, 8, 10} (kleine ganze Zahlen — Besetzungszahlen sind natürlich ganz), ε aus der k771-Liste, zwei Lesungen von ω_V_eff (nackter
+Vermittler √(2 sinh 2η); vermessener V-Eigenwert mit Moden-Tracking).
+
+**Befund:** Kein (ε, N_V)-Paar erzeugt irgendein inneres Minimum — nicht nur keins am Zielwert, sondern überhaupt keins. Der Grund ist strukturell und
+hebt die Erwartung aus dem Skriptkopf („der Besetzungsterm kippt die Monotonie“) als falsch:
+
+1. E_int(η) wächst im gesamten stabilen Bereich streng monoton (k771),
+2. N_V·ω_V(η) wächst ebenfalls (ω_V² = 2 sinh 2η ist analytisch monoton; auch der getrackte V-Zweig wächst),
+3. eine Summe zweier monoton wachsender Terme hat kein inneres Minimum — punktum.
+
+**Gegenprobe (k775b):** Unabhängige Zweitimplementierung mit sympy (exakte Charakterpolynom-Wurzeln) und mpmath (30 Stellen) statt numpy bestätigt beide
+Monotonien: kleinste gemessene Steigung von E_int je ε positiv (Minimum 6,8·10⁻⁶ bei ε = ½, erwartungsgemäß gegen 0 bei großem η), getrackter V-Zweig
+überall wachsend. **Am 10.12.2026 in Wolfram gegengeprüft.** Die [Wolfram-Ausgabe](run/k775b_wolfram_out.txt) bestätigt beide Monotonien auf den geprüften Gittern.
+
+## Abschlussurteil über die Oszillator-Klasse
+Mit k775/k775b ist die Klasse **„Moden-Tripel mit Bestands-Kinematik (ω_M = cosh 2η, ω_T = 1, ω_V² = 2 sinh 2η) und beliebiger Kopplung, thermischer
+Wolke oder Besetzung“ vollständig verworfen**: kein Verfahren dieser Klasse kann η als Gleichgewicht festlegen, weil jeder Energieteter in η monoton
+wächst. Fünf Rechnungen (k771, k772, k773, k774, k775/k775b), ein einheitliches Urteil: **widerlegt** als Aufbau der Stelle.
+
+Daraus folgt die scharfe Alternative für den weiteren Aufbau:
+- **(α) Die Kinematik selbst ist die Setzung.** Solange jede η-Abhängigkeit als wachsende Frequenz angesetzt wird, gibt es strukturell kein Gleichgewicht.
+  Die Stelle braucht eine Größe, die mit η *fällt*. Nichts in den Bestands-Skalen tut das; die ω(η)-Beziehungen sind damit die eigentlichen Setzungen,
+  die eine Schließung von OP1 angreifen müsste — nicht die Kopplung.
+- **(β) Die Wand u² = 0 als Bedingung statt Moden-Tripel.** Ein Aufbau, der keine Energie in η ist, kann das Monotonie-Argument nicht treffen; das ist der
+  verbleibende Aufbauweg innerhalb des Bestands.
+
+Keine H-Nummer; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert. Nächste freie Nummern ab H539, k776, Punkt 95.
+
+## Nachtrag (09.12.2026, spät): Gegenproben k771b/k773b/k774b — dritte Code-Basis, alle bestanden
+Skript `k771b_k773b_k774b_gegenprobe.py`, Ausgabe `run/k771_k773_k774b_out.txt`. Eine Datei für drei
+Posten (Konventionsabweichung im Skriptkopf dokumentiert). Basis: **reines Python + math** mit
+handgeschriebenem analytischen Eigenwert-Solver — 2×2 geschlossen und ausgleichsfrei
+(λ₋ = det/λ₊), 3×3 symmetrisch über die trigonometrische Kubikloesung (Smith) — also weder numpy
+(wie die Originale) noch sympy/mpmath (wie k775b). Verbesserte Numerik: ln(2 sinh x) für großes x
+stabil, dort wo die Originale überliefen — der Scan ist damit strenger als der Original-Scan.
+
+Bestätigt: (k771) keine innere Extremstelle in beiden Varianten über die Vorab-ε-Liste; Monotonie
+bei ε = 1e-3 mit 0 Vorzeichenwechseln — nach Original-Prozedur (Grobraster ::250) UND strenger auf
+dem vollen 5001-Punkte-Gitter (erst der ausgleichsfreie Solver macht das Feingitter sauber; die
+naive Formel (tr − disc)/2 kanzelliert bei großem η und streute über das Signal pro Schritt).
+(k773) keine inneren Extremstellen in der ganzen τ–ε-Wolke. (k774) Nullkline-Tabelle: alle 24
+Werte (12 Punkte × 2 Varianten) mit den Original-4-Stellen-Werten übereinstimmend, inklusive der
+NaN-Zeilen (Instabilität); F2-Minima bei c ∈ {½, ⅔, ¾, ln 2} an η ≈ 1,9384/1,2040/1,8773/1,7325
+bestätigt; grober c-Scan: kein c legt ein Minimum nahe η_target (bester Abstand 0,43 bei
+Rasterweite 0,03; Original-Bisektion: 0,3505 bei c* = 0,7472).
+
+Damit ruhen k771, k773, k774 auf drei unabhängigen Code-Basen (numpy / sympy-mpmath /
+analytischer Hand-Solver) mit gleichem Ergebnis. Die [Wolfram-Gegenproben](NACHHOL_WOLFRAM.md) bestätigen die Nullkline und
+die Gitterbefunde. Eine Korrektur des Parabelschritts ändert die in den
+historischen Ausgaben angegebenen k774-Minimumslagen: Die vier vorab
+gesuchten F2-Minima liegen bei η ≈ 1,73413 / 1,59734 / 1,43476 / 1,55912.
+Auch auf dem erweiterten Gitter liegt kein Minimum am Zielwert.
+
+## Nachtrag (10.12.2026): Runde v5-r60 — Rechnungen k796 + k797 — Der Fall-Audit und das Wand-Bedingungsprofil: die fallende Größe existiert, die Wand kann η nicht festlegen (Punkt 114)
+
+Anschluss an k771–k775: Die Oszillator-Klasse ist fünffach widerlegt; es stehen zwei scharfe
+Alternativen — (α) „es fehlt eine Größe, die mit η fällt" und (β) „die Wand u² = 0 als
+Bedingung statt Moden-Tripel". Diese Runde bearbeitet beide: k796 inventarisiert alle
+dokumentierten η-Abhängigkeiten des Bestands und klassifiziert ihre Monotonie (sympy-exakt);
+k797 quantifiziert, was eine Wand-Bedingung verlangen müsste, um η festzulegen (Anforderungs-
+profil nach dem k774-Muster, mit Look-elsewhere-Buchführung). Beide Skripte nicht blind
+(η_target = 0,617530 und alle Wand-Konstanten vor dem Lauf bekannt; Klassifikations- und
+Verträglichkeitsprüfungen, keine Blindvorhersagen).
+
+### Vorwissen geprüft (Suche vor dem Lauf)
+
+Stichworte `2η`, `sech`, `csch`, `coth` in `notes/research/predictions/`, `sources/research/parts/`,
+`wiki/Gesamtbild.md`; Quelltext-Scan von `k771_gleichgewicht_eta.py` und `k774_laufende_kopplung.py`
+(nur `cosh`/`sinh` — keine fallende Funktion in der Bilanz). Fundstellen: γ_L = γ_M/γ_T = D_M =
+cosh 2η = 1/b_M (H112-Vorab, `../op1_one_number_2026_11_17/`); |b| = sech 2η (r24.3, zitiert in
+der H164-Vorab-Notiz); **φ = sech 2η als Registerbreite/Beobachtergröße (r29, Gesamtbild)**;
+Ω_M = tanh η, cot θ_W = cosh 2η bzw. e^{2η}, κ = cosh 2η, Maske ε = 2η, η_A = artanh β_sym²,
+2η_A = ln γ_L (H181, beide Lesarten); ω_V² = 2m² sinh 2η (k185); H74-Grenze sinh² 2η;
+β_sym = sin(θ_H/2) und die Wand-Größen (k776–k795) sind η-blind (dokumentierte Grenze der
+Topologie-Spur).
+
+### Rechnung 5 (k796): Der Fall-Audit — genau EINE fallende Funktion, in zwei Rollen, ungenutzt
+
+Skript `k796_fall_audit.py`, Ausgabe `run/k796_out.txt` (sympy exakt + mpmath dps 30;
+Vorab-Kriterien V1–V5, **5/5 PASS**; Fix während des Laufs dokumentiert: in der
+Vermittler-Variante war versehentlich Σλ statt Σ√λ gerechnet — die Spur ist ε-unabhängig,
+der Bug machte sich als ε-identische Werte bemerkbar und wurde vor der Auswertung behoben).
+
+| Prüfung | Ergebnis |
+|---|---|
+| V1 Regression | γ_L(η_target) = cosh 1,23506 = 1,8647011 (Abstand 1,1·10⁻⁶ zum dokumentierten Wert); sech 2η_target = 1/γ_L = 0,53627899 |
+| V2 Inventar (17 Zeilen) | **exakt eine fallende Funktion im Bestand: sech 2η — in zwei dokumentierten Rollen** (|b| = Frame-Versatz, r24.3; φ = Registerbreite/Beobachtergröße, r29); alle übrigen η-Größen steigen (cosh 2η als ω_M/D_M/cot θ_W/κ, sinh 2η als ω_V², sinh² 2η, tanh η, e^{2η}, 2η, cosh 2η_A, ln γ_L), β_sym und die Wand-Größen sind η-blind |
+| V3 Stellen-Bilanz | beide FALLEND-Zeilen: **NEIN** — k771–k775 nutzen nur cosh/sinh (Quelltext-Scan); die fallende Größe wurde nie in die Bilanz eingesetzt |
+| V4 Existenz-Probe | d/dη [C·sech 2η] = −2C·sinh 2η/cosh² 2η < 0 auf η > 0 (sympy-exakt) — ein φ-Term kann die positive Steigung von E_int prinzipiell kompensieren |
+| V5 Anforderung | C_req(η_target) = E_int′/(2·sech 2η·tanh 2η) ist positiv und endlich, beide Varianten: **Variante a (direkt): 0,0379 (ε = ½), 0,1814 (ε = 1); Variante b (Vermittler): 0,0708 (ε = ½), 0,4699 (ε = 1)** — in Einheiten ω_T² |
+
+**Befund k796:** Alternative (α) ist nicht tot — die fehlende gegenläufige Größe **existiert
+im Bestand** (sech 2η als |b| und φ), sie wurde nur nie in die Stellen-Bilanz eingesetzt. Der
+Preis ist quantifiziert: ein Term C·sech 2η mit C = C_req würde E_int′ genau am Zielwert
+kompensieren. OB ein Bestands-Grund für genau dieses C existiert, beantwortet k797.
+
+### Rechnung 6 (k797): Das Wand-Bedingungsprofil — die Wand legt η im Bestandsstand nicht fest
+
+Skript `k797_wand_bedingungsprofil.py`, Ausgabe `run/k797_out.txt` (mpmath dps 30;
+Vorab-Kriterien W1–W5, **5/5 PASS**). Die Wand kann η nur über drei formale Kanäle festlegen:
+(i) Quantisierung (der k581-Mechanismus auf der Auslese-Phase), (ii) Resonanz (Wand-Mod gegen
+Auslese-Frequenz), (iii) ein Extrem einer Wand-Energie (ohne Wand-Dynamik nicht formulierbar —
+nur benannt). (i) und (ii) quantifiziert:
+
+| Prüfung | Ergebnis |
+|---|---|
+| W2 (exakt, beweisartig) | **ω_T = 1 ist exakt nicht-resonant**: 4w/(n + τ₀/π) = 1 ⟺ τ₀/π = 4w − n ∈ ℤ — Widerspruch zur Irrationalität von τ₀/π = 2c (Irrationalitäts-Lemma, k793). Kein (w, n) |
+| W3 Blatt-Scan γ_L | 1190 Versuche (w ≤ 10, n ≤ 120); bester Nah-Treffer (w, n) = (9, 20): ω = 1,867178, Abstand 0,00248; danach (2, 5): 1,868968, Abstand 0,00427. **Lokales Nullmodell** (70 Gitterpunkte in [γ_L ± 0,5], ρ = 70/Einheit — das Gitter ist nicht uniform, die Zeilen sind Skalierungen voneinander): erwarteter Nachbarabstand 0,00714, **Poisson-p = 0,293 — mit Rauschen verträglich, kein Signal**. (Das naive Uniform-Fenster über die ganze Bandbreite hätte 0,0131 erwartet und falsch alarmiert.) |
+| W4 Quantisierungs-Profil | keine der vorab festgelegten Umlauf-Lesarten (4π/β = 8π + τ₀; 2π/β; 8π; π; \|τ₀\|; 1/β; β; d) trifft γ_L·T_U ≡ τ₀ (mod 2π): bester Abstand 0,1927 rad bei T_U = \|τ₀\|; das Anforderungsprofil T_U,req(m) = (τ₀ + 2πm)/γ_L liegt für m = 1 bei 2,1572 (Abstand 0,1033 zur vorab-Liste) — **der Wörterbuch-Posten T_U fehlt im Bestand** |
+| W5 k796-Koeffizient | C_req (direkte Variante a, ε = ½ und 1) trifft keine der 12 dokumentierten Wand-Konstanten {c, c/2, 2c, d, d/2, β, β/2, β², 1/(2β), τ₀/π, ½, ¼} — nächster Kandidat jeweils ¼ (rel 5,6 bzw. 0,38); Look-elsewhere: 24 Vergleiche (2 Koeffizienten × 12 Konstanten) |
+
+**Urteil der Runde (k796 + k797 gemeinsam):** Die Wand kann η im Bestandsstand **nicht**
+festlegen — weder per Quantisierung (der Wörterbuch-Posten T_U fehlt; die Bedingung würde
+T_U prüfen, nicht η herleiten) noch per Resonanz (exakt leer für ω_T, rauschkompatibel für
+γ_L) noch per Koeffizient (C_req trifft keine Wand-Konstante). Das ist **keine Widerlegung
+von Alternative (β), sondern ihre Schärfung**: Eine Wand-Bedingung für η wäre ein **neuer
+Bestands-Posten** (T_U oder ein Wand-Mod bei γ_L), nicht eine Folgerung. Zusammen mit k796:
+Die fallende Größe sech 2η ist der einzige Anker für (α); ihr Koeffizient C_req = 0,04–0,47
+ω_T² ist klein und wandseitig nicht begründet. **Die Stelle braucht entweder einen
+Bestands-Grund für C (Kondensat/Registerbreite — der I4-Kanal, jetzt mit Zahl) oder einen
+neuen Wörterbuch-Posten T_U an der Wand.** Beides ist quantifiziert; der I4-Kanal ist der
+engere (C_req liegt bei 0,04–0,47 ω_T² — eine Kopplungsstärke-Größenordnung, keine
+Strukturkonstante).
+
+Grenzen: das Inventar (k796) ist vollständig nur für die dokumentierten η-Nennungen
+(Vorwissen-Suche oben); eine undokumentierte η-Abhängigkeit im Companion-Textkörper wäre
+nicht gefunden. Kanal (iii) (Wand-Energie-Extrem) ist benannt, ohne Wand-Dynamik aber nicht
+rechenbar. Die T_U-Liste ist die vorab festgelegte Menge dokumentierter Wand-Phasen/-Längen;
+ein Posten außerhalb der Liste wäre neu. W2 ist beweisartig (Irrationalität); W3/W4/W5 sind
+Verträglichkeitsaussagen mit angegebener Versuchszahl und lokalem Nullmodell. Die [Wolfram-Gegenprobe](run/k796_k797_wolfram_out.txt) reproduziert k796
+und k797. Variante b in k796 verwendet die Kette M–T–V. Mit der in
+k771 verwendeten Kopplung M–T und M–V erhält man stattdessen
+C_req ≈ 0,06504 und 0,33483 für ε = ½ und ε = 1. Der k797-Vergleich
+mit Wandkonstanten verwendet ausschließlich die direkte Variante a.
+
+Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H543,
+k798, Punkt 115.
+
+## H543-Registrierungsvorschlag (10.12.2026, v5-r61, Punkt 115): Der fehlende Bestands-Posten der Stelle
+
+**Formulierung (Vorschlag):** Die Stelle von k771–k797 schließt η_target genau dann, wenn
+im Bestand einer der beiden Posten existiert:
+
+- **(C) Geerdeter Koeffizient:** Ein Bestands-Grund für den Koeffizienten des einzigen
+  fallenden Terms C·sech(2η) in der Stellen-Bilanz, der **C_req(η_target) =
+  E_int′(η_target)/(2·sech(2η)·tanh(2η))** trifft. Anforderungswerte (k771-konforme
+  Kopplung M–T + M–V, Variante b): **C_req = 0,06504 ω_T² (ε = ½) und 0,33483 ω_T²
+  (ε = 1)**; direkte Variante a: 0,0379/0,1814 ω_T². (Blinde Wolfram-Gegenproben vom
+  10.12.2026 bestätigen die Variante-b-Werte.)
+- **(T_U) Wörterbuch-Posten:** Ein dokumentierter Umlauf-/Perioden-Posten T_U an der Wand,
+  der **γ_L·T_U ≡ τ₀ (mod 2π)** erfüllt; Anforderungswert **T_U,req(m = 1) = 2,1572 ω_T⁻¹**
+  (bester dokumentierter Nah-Treffer: T_U = |τ₀|, Abstand 0,1927 rad — kein Treffer).
+
+**Charakter:** Existenz-Forderung an den Bestand, **nicht blind** — die Anforderungswerte
+sind das Ergebnis von k796/k797 (Punkt 114), keine Vorhersage ins Blaue. Die Prüfgleichungen
+sind **k797 W4/W5**; jeder künftige Kandidat-Posten wird gegen genau diese zwei Zahlen
+getestet, und jede solche Prüfung zählt ihre Vergleiche (Look-elsewhere wie in W5: dort 24).
+
+**Tragen:** Ein dokumentierter oder neu registrierter Bestands-Posten trifft (C) oder (T_U)
+→ die Stelle legt η fest; OP1 kann geschlossen werden.
+**Kandidat widerlegt:** Ein als Stellen-Grund vorgeschlagener Posten, der beide Werte
+verfehlt, ist als solcher widerlegt (die Lücke selbst bleibt — sie ist durch k796/k797
+bereits nachgewiesen, nicht durch H543).
+
+**Registrierung NUR auf Nutzer-Entscheidung (Präzedenz v5-r52; H542).** Bei Registrierung:
+Verzeichnis `v5_r61_h543_registrierung/README.md` + AGENTS-Kette (v5-r61 = Punkt 115) +
+Übergabe-Eintrag.
+
+Registrierung (10.12.2026, am Rundenende): H543 wurde **auf Nutzer-Entscheidung
+registriert** (`../../v5_r61_h543_registrierung/README.md`) — der Abschnitt oben
+beschreibt den Vorschlagsstand vor der Registrierung.
+
+## Nachtrag (10.12.2026): Runde v5-r62 — Rechnung k798 — H543-Kandidaten-Inventur: kein Bestands-Posten trifft (Punkt 116)
+
+Anschluss an H543 (v5-r61): die registrierte Anforderung an den Bestand wird inventiert — alle
+dokumentierten Posten der zwei Klassen werden gegen die zwei Anforderungswerte getestet.
+
+Skript `k798_h543_inventur.py`, Ausgabe `run/k798_out.txt`. Vorab-Protokoll V1–V7 im
+Skriptkopf, vor der Auswertung fixiert (Korpus, Klassen-Keywords, Extraktion, Tore,
+Look-elsewhere-Zählung, Grenzen). Nicht blind (η_target und Zielwerte bekannt;
+Verträglichkeitsprüfung). RAM-Check vor dem Lauf (11,6/31,1 GB frei).
+
+**Korpus (V1):** 6854 Dateien, 652 114 Zeilen (`notes/research`, `wiki`, `project_state`,
+`sources/research`, `qam`). Ausgeschlossen: der Stellen-Ordner selbst und `v5_r61` (dort
+stehen die Anforderungswerte — Zirkularität), `llm/` (heutige H543-Einträge; der frühere
+Inhalt ist in notes/research dupliziert), alle `run/`-Ordner. **Einbezogen** dagegen die
+Skript-Ausgaben (`*_out.txt`) und Arbeitsnotizen — das Negativergebnis gilt also erst
+recht über den reinen Posten-Bestand hinaus.
+
+**Kandidaten (V2/V3):** Klasse C (Koeffizient/Stärke, ω_T²): 13 745 Keyword-Zeilen →
+**3589 distinkte Werte**, plus Vorab-Listen (k771-ε-Liste 15, k797-W5-Wandkonstanten 12,
+Register v5.12.0 mit Einheiten-Gate — meV usw. ausgeschlossen). Klasse T_U (Umlauf/Periode,
+1/ω_T): 6437 Zeilen → **2504 distinkte Werte**, plus W4-Liste (8); Frequenz-Posten zählen
+nicht (T_U ist eine Länge; ihr Kehrwert wäre ein neuer, abgeleiteter Posten).
+
+**Tore (V4):** dokumentierte Unsicherheit σ der Zeile (d ≤ 3σ) bzw. lokales Nullmodell nach
+k797-W3-Muster (Dichte ρ im Fenster Ziel ± 0,5, E[d] = 1/(2ρ), HIT bei p ≤ 0,05).
+
+**Ergebnis (C):** Fensterdichten ρ = 1112–1397 je Ziel. Die nächstgelegenen Kandidaten:
+
+| Ziel | nächster Kandidat | rel. Abstand | p | Quelle/Lesart |
+|---|---|---|---|---|
+| 0,06504 (b, ε=½) | 0,06463 | 0,63 % | 0,615 | κ(φ)-Ergebnis H469 — abgeleitetes Erkundungsergebnis, kein Posten |
+| 0,33483 (b, ε=1) | 0,3347 | 0,04 % | 0,305 | k742-Ausgabe „\|Xfix\|“ — Rechenlauf, kein Posten |
+| 0,0379 (a, ε=½) | 0,038 | 0,26 % | 0,199 | k515 „Zufallsgewichte min“ — Rechenlauf, kein Posten |
+| 0,1814 (a, ε=1) | 0,181447 | 0,026 % | 0,117 | QAM-Zweiring-Kalibrierung, Treueverlustkoeffizient — QAM-Diagnostik, kein Modell-Posten |
+
+Drei der vier Abstände sind typisch (p = 0,20–0,62, dicht am erwarteten Nachbarabstand
+E[d] ≈ 4·10⁻⁴ bei ρ ≈ 10³/Einheit); der QAM-Koeffizient 0,181447 ist achtmal näher als
+erwartet, bleibt mit p = 0,117 aber über der Tor-Schwelle — und ist ohnehin kein Posten der
+Modellskala, sondern eine Qiskit-Kalibrierdiagnostik. Vierstellige Dezimalübereinstimmungen
+sind genau das, was ein 652 000-Zeilen-Korpus an Koinzidenzen produziert.
+
+**Ergebnis (T_U):** kleinster Phasenabstand δ = 0,0066 rad bei „T = 29,11“ — eine
+**Datumsangabe** („seit 29.11. geführt“), kein Posten. Der kleinste δ-Wert eines echten
+Längen-/Perioden-Kandidaten: 2,16396 (reduzierte Compton-Wellenlänge, fm — fremde
+Dimension), δ = 0,0125, p = 0,998. **Der beste dokumentierte Perioden-Posten bleibt |τ₀|**
+(δ = 0,1927 rad — W4-Stand, unverändert).
+
+**Tor-Bilanz:** p-Tor: **0 Treffer**. σ-Tor: 24 Voröffnungen, sämtlich Artefakte —
+Fremd-Unsicherheiten in der Zeile (Higgs ± 0,11 GeV, Σm_ν ± 0,24 meV, Yb⁺ ± 3,0·10⁻⁹),
+das Datum 29.11, der QAM-Kalibrierwert. Lektion fürs Protokoll: eine per Zeile extrahierte
+„±“-Zahl lässt sich der Kandidatenzahl nicht zuverlässig zuordnen — das σ-Tor ist in dieser
+Form unbrauchbar und wird als solches vermerkt; die Urteile ruhen allein auf dem
+Nullmodell-Tor.
+
+**Look-elsewhere (V5):** Prüfung C: 3589 × 4 Ziele = 14 356 Vergleiche (davon 2 registrierte
+Var-b-Ziele). Prüfung T_U: 2504 × 1 Bedingung = 2504 (konservativ ×4 für m = 1..4: 10 016).
+
+**Urteil:** **Kein dokumentierter Bestands-Posten trifft (C) oder (T_U).** H543 bleibt
+offen; die k796/k797-Lücke ist nach der erweiterten Inventur unbesetzt. Die Stelle braucht
+weiter den I4-Kanal (einen Modell-Grund für C aus Kondensat/Registerbreite) oder einen
+**neuen** Wörterbuch-Posten T_U an der Wand — nichts davon ist im Bestand.
+
+**Grenzen (V7):** zeilenbasierte Extraktion (eine Zahl in der Folgerzeile wird nicht
+zugeordnet); abgeleitete Ausdrücke sind keine Posten — Beispiel: c²/2 = 0,0647 läge 0,5 %
+an Ziel 1, ist aber nicht als Posten dokumentiert und zählt nicht; das Keyword-Netz ist im
+Skriptkopf dokumentiert und vor der Wertebetrachtung fixiert; die Klassengrenze
+„Frequenz ≠ Periode“ ist gesetzt. Buchführung: keine H-Nummer, keine Vorhersage berührt,
+Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen);
+nächste freie Nummern H544, k799, Punkt 117.
+
+## Nachtrag (10.12.2026): Runde v5-r63 — Rechnungen k799 + k800 — Aufbau der schließenden Struktur: das gesetzte C erzeugt ein MAXIMUM, die Kondensat-Zweig-Bilanzen die ersten stabilen Minima — aber an den falschen Stellen (Punkt 117)
+
+Anschluss an k798 ("vielleicht doch weiter aufbauen", 10.12.2026): zwei Baustellen — das
+Stabilitäts-Audit der H543-Schlusslogik (nie geprüft) und der strukturelle Aufbau fallender
+Terme ohne freien Parameter.
+
+### Rechnung 7 (k799): Stabilitäts-Audit + Zweig-Bilanzen
+
+Skript `k799_aufbau_schliessstruktur.py`, Ausgabe `run/k799_out.txt` (mpmath dps 30;
+Vorab-Protokoll A1–A8 im Skriptkopf; V0-Selbsttest: eigsy gegen 2×2 geschlossen exakt,
+C_req-Regression 4/4 PASS mit rel. Abständen ≤ 3,4·10⁻⁴; nicht blind; RAM-Check 11,7/31,1 GB).
+
+**Teil 1 — das gesetzte C erzeugt ein MAXIMUM.** Mit C = C_req (grid-exakt aus derselben
+Implementierung) hat E_ges = E_int + C·sech(2η) in allen 4 Fällen (Var. a/b × ε = ½/1)
+genau die Ziel-Extremstelle — aber als **MAXIMUM** (E″ = −0,036 / −0,300 / −0,124 / −1,049):
+der Term kompensiert die Steigung, nicht die Krümmung. Grund: E_int steigt konkav gegen
+seine 0-Asymptote (E_int″ < 0), der sech-Term trägt am Ziel nur +C·4·sech(2η)·(2tanh²2η−1)
+= +0,913·C. Die Schließungsbedingung als Minimum lautet damit (sech-Fall, C_req eingesetzt):
+
+  **|E_int″(η_t)| < E_int′(η_t) · 2(2tanh²2η_t − 1)/tanh 2η_t ≈ 1,008 · E_int′(η_t)**
+
+gemessen werden aber Verhältnisse |E_int″|/E_int′ = 2,06 / 2,83 / 3,10 / 4,47 — um Faktor
+2–4,5 verletzt. **Folge für H543:** die Schlussregel „(C)-Treffer ⇒ OP1 schließbar" ist ohne
+Stabilitäts-Zusatz UNGÜLTIG — ein Treffer legt η als instabile Extremstelle fest; für eine
+stabile Schließung braucht der fallende Term am Ziel genügend positive Krümmung (z. B. eine
+sech²-Form mit anderer C_req — neues Kriterium, nur benannt, nicht H543-registriert). T1c:
+Var a hat keine weiteren inneren Extremstellen; Var b je eine weitere Struktur weit weg vom
+Ziel (zur ε = 1-Stelle 0,3637 siehe Korrektur unten). T1d: das Ziel-Extremum ist nie das
+globale Minimum.
+
+**Teil 2 — Zweig-Bilanzen: die ersten stabilen Minima des Programms.** Die exakte 2×2/3×3-
+Struktur zerfällt in Zweig-Anteile; der M-Zweig-Anteil E₊ = ½(√λ₊ − ω_M) FÄLLT mit η
+(der zweite-Ordnungs-Shift ~ ε²/sinh²2η → 0) — k771 zählte stets nur die Gesamtsumme.
+Vorab-fixierte Bilanzen (kein freier Parameter, ε ∈ {½, 1}): E₊/E₋ allein sind monoton;
+aber die Kondensat-Bilanzen **B3 = E_int + E₊** (Var a) und **B5 = E_int + E_M-Zweig**
+(Var b, M-Zweig per Überlapp-Tracking) erzeugen **stabile innere Minima** — die ersten des
+gesamten Stellen-Programms aus ungetunter Struktur. Die k775-Monotonie-Barriere gilt nur
+für Summen reiner Aufwärtsterme; die Doppelzählung des Kondensat-Zweigs (Setzungs-Preis,
+dokumentiert) bricht sie. Lagen: B3 0,8493 (ε=½) / 0,8073 (ε=1); B5 1,1189 (ε=½) / 1,1064
+(ε=1, NACHTRAG Korrektur: der ursprüngliche Kandidat 0,3637 lag in der instabilen Region,
+kleinster Eigenwert −0,0004 — Artefakt der k799-Clipping-Konvention, durch das
+Instabilitäts-Gate von k800 aufgedeckt und korrigiert). Abstände zum Ziel 0,19–0,50.
+
+### Rechnung 8 (k800): ε-Scan der Kondensat-Bilanzen — kein Zweig kreuzt den Zielwert
+
+Skript `k800_eps_scan_kondensat.py`, Ausgabe `run/k800_out.txt` (mpmath dps 25 — für
+Lagen auf 1e-6 ausreichend, Abweichung von k799 dokumentiert; Vorab-Protokoll K1–K7; V0:
+Reproduktion der k799-Minimumslagen 4/4 PASS ≤ 2,7·10⁻⁶, M-Zweig = höchster Eigenwert
+konsistent mit dem Überlapp-Tracking; Lauf 116 s). Die Minima wandern mit ε:
+
+| Bilanz | ε = ½ | ε = ⅔ | ¾ | 1 | 5/4 | 3/2 | größere ε |
+|---|---|---|---|---|---|---|---|
+| B3 (Var a) | 0,8493 | 0,8403 | 0,8344 | 0,8073 | **0,7423** | keine | keine (Instabilität) |
+| B5 (Var b) | 1,1189 | 1,1158 | 1,1139 | 1,1064 | 1,0955 | 1,0792 | bis √3: 1,0549; dann keine |
+
+Der kontinuierliche Sweep (ε ∈ [10⁻³; 10], 100 Punkte, Zweig-Verfolgung + Bisektion) findet
+**keinen Zweig, der η_target kreuzt**: B3 nähert sich dem Ziel (bis Abstand 0,1247 bei
+ε = 5/4 — der nächsten ungetunten Struktur des gesamten Programms), stirbt aber im
+Instabilitätsbereich (ε → ω_M), bevor es ihn erreicht; B5 bleibt oberhalb 1,05.
+Look-elsewhere: 2 Bilanzen × (15 VORAB + 100 Sweep) = 230 Vergleiche.
+
+### Urteil der Runde
+
+1. **H543-Qualifikation (Befund, berührt die registrierte Schlussregel):** ein (C)-Treffer
+   legt η als Extremstelle fest, aber als **instabiles Maximum** — die Stelle schließt so
+   nicht als Gleichgewicht. Die Schließungsbedingung braucht zusätzlich die Krümmungs-
+   Ungleichung oben (im sech-Fall um Faktor 2–4,5 verletzt) oder einen fallenden Term mit
+   stärkerer Ziel-Krümmung. **Berichtigung von H543s Schlussregel ist angezeigt — Entscheidung
+   beim Autor** (H-Nummern nur auf Nutzer-Entscheidung; die Lücke selbst bleibt durch
+   k796/k797/k798 nachgewiesen, daran ändert die Qualifikation nichts).
+2. **Der I4-Kondensat-Kanal ist jetzt vollständig bearbeitet und bleibt negativ:** als
+   Modell-Grund für C (Registerbreite, PR #899), als feste/thermische Besetzung (k773/k775)
+   und nun als Zweig-Bilanz (k799/k800): Struktur ja — die ersten stabilen Minima des
+   Programms —, Lage nein (kein ε bringt sie auf den Zielwert; Instabilitätsgrenze vorher).
+3. **Verbleibende Aufbauwege:** (β) die Wand u² = 0 mit eigener Dynamik (Kanal iii — braucht
+   neue Kinematik, wäre neuer Posten); ein neuer Wörterbuch-Posten T_U (Nutzer-Entscheidung);
+   fallende Terme mit anderer Gestalt (sech² u. a. — neues, noch nicht registriertes
+   Kriterium mit anderer C_req).
+
+Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H544,
+k801, Punkt 118.

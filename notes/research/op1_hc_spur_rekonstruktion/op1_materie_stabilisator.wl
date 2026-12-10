@@ -1,0 +1,11 @@
+g=DiagonalMatrix[{1,-1,-1,-1}];
+ff={{0,0,0,-1},{0,0,0,0},{0,0,0,0},{1,0,0,0}};
+bz[a_]:={{Cosh[a],0,0,Sinh[a]},{0,1,0,0},{0,0,1,0},{Sinh[a],0,0,Cosh[a]}};
+rz[t_]:={{1,0,0,0},{0,Cos[t],-Sin[t],0},{0,Sin[t],Cos[t],0},{0,0,0,1}};
+u={1,0,0,0}; m={Cosh[a],Sinh[a]Cos[t],Sinh[a]Sin[t],0};
+Print[FullSimplify[{Transpose[bz[a]].ff.bz[a]-ff,Transpose[rz[t]].ff.rz[t]-ff,m.g.m}]];
+gen=D[bz[a],a]/.a->0; rot=D[rz[t],t]/.t->0;
+Print[{NullSpace[rot],NullSpace[Join[gen,rot]]}];
+stress=DiagonalMatrix[{1,1,1,-1}];
+Print[FullSimplify[{(bz[a].u).stress.(bz[a].u),m.stress.m}]];
+Print[FullSimplify[Integrate[m,{t,0,2 Pi}]/(2 Pi)]];

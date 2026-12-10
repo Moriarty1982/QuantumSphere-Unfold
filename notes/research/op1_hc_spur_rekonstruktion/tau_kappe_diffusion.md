@@ -1,0 +1,9 @@
+# Isotrope Diffusion von der antipodalen Kappe
+
+Im zentrierten Kappenmodell wird der verdrängte Fluss als gleichmäßige Anfangsdichte auf der antipodalen Kappe abgesetzt. Anschließend entwickelt sich die Dichte mit dem Wärmeoperator der Einheitskugel. In Grad l ergibt sich der Faktor exp[−l(l+1)Dt]. Die anfänglichen zonalen Koeffizienten entstehen aus dem Mittel der Legendre-Polynome über die Kappe. Die Rückkehrwahrscheinlichkeit ist das Integral der Dichte über den positiven Oktanten. Der stationäre Grenzwert ist 1/8.
+
+Für den Tau-Zentralwert wird die Rückkehrfraktion 0,000358697993 benötigt. Daraus folgt numerisch Dt=0,187599484840. Die beiden Endpunkte des propagierten Tau-1σ-Bereichs ergeben 0,172488388063 und 0,198432904649. Zum Vergleich liefert Dt=0,10 den Anteil 0,00000136015 und Dt=0,30 den Anteil 0,00459045. Der kleine Rückfluss entsteht daher als zeitweiliger Fernanteil einer Diffusion, mit ausgeprägter Abhängigkeit von der Auslesezeit.
+
+Unabhängige Kontrolle: Python verwendet Gauss-Legendre-Quadratur in Polar- und Azimutwinkel. Wolfram Language integriert die Legendre-Moden über den Oktanten mit exakten algebraischen Momenten. Für nichtnegative ganze i,j,k lautet das dort benutzte Kugelflächenintegral von u_x^i u_y^j u_z^k im positiven Oktanten Γ((i+1)/2)Γ((j+1)/2)Γ((k+1)/2)/(4Γ((i+j+k+3)/2)). Wolfram ergibt Dt=0,187599484839520. Eine erste Gegenprobe mit direkter NIntegrate-Quadratur lief in das Werkzeuglimit; die abgelegte algebraische Variante rechnet vollständig. Qiskit wurde mangels definierter Schaltung nicht eingesetzt.
+
+Dt wurde auf den Tau-Wert zurückgerechnet, nicht aus einer HC-Wirkung bestimmt. Das Modell liefert eine konkrete, falsifizierbare Transportform bei unabhängig gegebener Zeit und Diffusionskonstante. Es legt weder diese Größen noch den physikalischen Auslesezeitpunkt fest.

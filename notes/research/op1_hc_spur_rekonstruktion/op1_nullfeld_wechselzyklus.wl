@@ -1,0 +1,11 @@
+uu[c_]:={{1,c},{0,1}};
+vv[d_]:={{1,0},{d,1}};
+frac[m_,x_]:=(m[[1,1]] x+m[[1,2]])/(m[[2,1]] x+m[[2,2]]);
+f=frac[vv[d].uu[c],x];
+Print[Factor[Numerator[Together[x-f]]]];
+xl[s_]:=(Sqrt[s^2+4]-s)/2;
+xh[s_]:=xl[s]+s;
+Print[FullSimplify[{xl[s] xh[s],frac[vv[s],xh[s]]-xl[s],(1+xl[s]^2)/(1-xl[s]^2)},s>0]];
+Print[FullSimplify[D[f,x]]];
+g=18646997646093725635278574167571967/10^34;
+Print[N[{2/Sqrt[g^2-1],xl[Log[3]],Sqrt[1+4/(Log[3]^2)],xl[1],Sqrt[5]},16]];

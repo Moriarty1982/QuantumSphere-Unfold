@@ -1,0 +1,49 @@
+[PASS] P1 Voll-Loop-Blindheit (e^{2 pi i z}=1; U_z(1)=diag(1,-1) fuer z=1,2)  --  alle 6 dokumentierten Relationen z-blind
+[PASS] P2a U_1(1/2) = diag(1,-i), U_2(1/2) = diag(1,+i)  --  U_1(1/2) = [[1, 0], [0, -I]], U_2(1/2) = [[1, 0], [0, I]]
+[PASS] P2b nicht durch globale Phase ineinander ueberfuehrbar (lambda=1, aber -i != +i)  --  lambda = 1 aus [0,0]; Differenz [1,1] = 2*I
+[PASS] P3a V10 mit pi/2-Referenz: P(K_perp=1)=0, P(K_perp=2)=1 (0/1-Entscheidung)  --  P(z=1) = 0, P(z=2) = 1
+[PASS] P3b geschlossene Form P = (1 + (-1)^z)/2
+[PASS] P3c ohne Referenz betragsblind: P = 1/2 beidseits
+[PASS] P3d Kreuzcheck V8 (k788, Ring): P(wandfrei) = (1+s)/2
+[PASS] P1e qiskit/numpy: U_z(1) in CC/AA-Basis = X (Monodromie) fuer z=1,2
+[PASS] P3e qiskit V10 (mit Referenz): P(z=1)=0, P(z=2)=1  --  0/1-Entscheidung bestaetigt
+[PASS] P3f qiskit V10 ohne Referenz: P = 1/2 beidseits (betragsblind)  --  betragsblind bestaetigt
+
+--- P4 Geschwister-Struktur der versteckten Z-Bits ---
+Eigenschaft                          | H540 (s, Ring-Drehsinn)      | Meridian-Windung (z = K_perp)
+voll im Voll-Loop                    | s*pi == pi (mod 2*pi): leer  | 2*pi*z == 0 (mod 2*pi): leer
+Traeger                              | B--Phasengeschichte, Ring-Teildurchgang | B--Phasengeschichte, Meridian-Teildurchgang
+Operator f=1/2 (B+-Basis)            | diag(1, +-i)                 | diag(1, -+i)  (= i*(-1)^z)
+Messvorschrift                       | V8: P = (1+s)/2              | V10: P = (1+(-1)^z)/2
+Referenz noetig                      | ja (pi/2; sonst 1/2 beidseits)| ja (pi/2; sonst 1/2 beidseits)
+Messklasse                           | interferometrisch, positionsaufgeloest | dieselbe Klasse
+
+--- H542-Registrierungsvorschlag (Registrierung NUR auf Nutzer-Entscheidung, Praezedenz v5-r52) ---
+H542: Die Meridian-Windung (Crimp-Windungszahl, z = K_perp in {1,2}).
+  Definition: ganzzahlige Windung des Crimp um die Meridian-Achse
+  (Rate K = 2 fest nach k793, Gittertiefe r = 1 nach k785/k790 -> z = K_perp).
+  Status: in allen dokumentierten Voll-Loop-Observablen unsichtbar
+  (k794 P1); als Operatordifferenz im Halb-Meridian-Teildurchgang sichtbar
+  (k794 P2: diag(1,-i) vs. diag(1,+i), nicht globalphasen-aequivalent).
+  Operative Probe: V10 (k794 P3, die Meridian-V8): Teildurchgang f = 1/2,
+  Eingang B-, pi/2-Referenz auf dem wandfreien Arm;
+  P(konstruktiver Port) = (1+(-1)^z)/2: K_perp=1 -> P=0, K_perp=2 -> P=1.
+  Messklasse: interferometrisch, positionsaufgeloest (wie V8/H540).
+  Verwandt: H540 (s) - Geschwister-Bit (k794 P4).
+  Status: offen (Realisierbarkeit des Teildurchgangs = Experimentprogramm;
+  Wolfram-Gegenprobe steht aus).
+
+--- P5 Grenzen ---
+1. Realisierbarkeit des Halb-Meridian-Teildurchgangs ist Teil des
+   Experimentprogramms; die Simulation (qiskit, exakte Zustandsvektoren)
+   prueft nur die Messvorschrift, nicht die Wand-Physik.
+2. Das Pfadmodell U_z(f) ist der minimale Ansatz (wie k788 P2); beide
+   Dokumentationsforderungen erfuellt: Konsistenz mit der Monodromie
+   (f=1 -> diag(1,-1) fuer alle z) und kontinuierliche Crimp-Akkumulation.
+3. Wolfram-Gegenprobe steht aus (NACHHOL_WOLFRAM.md, k776-k794).
+4. H542 wird NUR auf Nutzer-Entscheidung registriert (Praezedenz v5-r52).
+
+qiskit-Simulation bestaetigt P3e/P3f (exakte Zustandsvektoren)
+
+=== k794 Summary: 10/10 Kriterien PASS ===
+Alle Vorab-Kriterien bestaetigt. H542-Vorschlag vorbereitet (Nutzer-Entscheidung offen).

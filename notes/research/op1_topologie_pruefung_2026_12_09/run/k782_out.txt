@@ -1,0 +1,24 @@
+k782 - Blatt-Schließung (mod π): überlebt die Eindeutigkeit von k777 P7?
+
+P1  Blatt-Bedingung: 8πw/β ≡ 2τ₀ (mod 2π)  ⇔  4πw/β ≡ τ₀ (mod π)
+    τ₀ = -2.26057132758039627934135781161,  τ₀/π = -0.71956220199245651787
+    Blatt-Gitter: β = 4w/(n + τ₀/π);  Basis-(w=1, k=4) → Blatt-(w=1, n=8)
+    Kontrolle: β(w=1, n=8) = 0.549417509080936107578387704769  (= k581-Treffer 0,5494175)
+    (P1 erfüllt, exakt: die Basis-Treffer sind die geraden n)
+
+P2  Re-Scan w ∈ 1…10, n ∈ 2…120 (β = 4w/(n + τ₀/π), 30 Stellen):
+    Treffer: w = 1, n = 8, β = 0.549417509080936107578387704769   [Basis (n gerade ↔ k = n/2)]
+    Near-Miss: w = 8, n = 59, β = 0.549069313976464273118297783667   Abstand zur Unterkante: 6.860235357E-7
+
+P4  Urteil:
+    - Der k777-Treffer überlebt: (w = 1, n = 8) = Basis-(1, 4), β = 0,5494175,
+      im Fenster weiterhin EINDEUTIG unter den Basis-Punkten.
+    - KEIN neuer Treffer durch ungerade n im Fenster: die Blatt-Bedingung
+      fügt im Fenster nichts hinzu.
+    - Near-Miss dokumentiert: (w = 8, n = 59) liegt 6.8602E-7 neben
+      der Fensterkante — außerhalb, kein Treffer.
+
+Fazit: Die k581/k777-Eindeutigkeit (β = 0,5494175) ist ROBUST gegen die
+k781-Blattkorrektur. Near-Misses am Fensterrand (falls vorhanden) sind die
+zahlmäßigen Diskriminatoren zwischen Basis- und Blatt-Bedingung — sie
+werden hier mit vollem Abstand dokumentiert, nicht weggeglättet.

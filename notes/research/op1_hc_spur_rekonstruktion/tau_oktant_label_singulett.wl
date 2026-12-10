@@ -1,0 +1,11 @@
+tu=Tuples[Range[3],3]; pp=Permutations[Range[3]];
+ix[p_]:=First[FirstPosition[tu,p]];
+a=Total[(Signature[#] UnitVector[27,ix[#]])& /@ pp]/Sqrt[6];
+s=Total[UnitVector[27,ix[#]]& /@ pp]/Sqrt[6];
+id=IdentityMatrix[3];
+act[m_]:=KroneckerProduct[m,id,id]+KroneckerProduct[id,m,id]+KroneckerProduct[id,id,m];
+ms=Join[Flatten[Table[If[i==j,Nothing,Outer[Times,UnitVector[3,i],UnitVector[3,j]]],{i,3},{j,3}],1],{DiagonalMatrix[{1,-1,0}],DiagonalMatrix[{0,1,-1}]}];
+Print[FullSimplify[Norm[act[#].a]& /@ ms]];
+Print[FullSimplify[Norm[act[#].s]& /@ ms]];
+Print[FullSimplify[{Norm[a]^2,Norm[s]^2,a.s}]];
+Print[FullSimplify[Total[Abs[a]^2 Map[If[Length[Union[#]]==3,1,0]&,tu]]]];

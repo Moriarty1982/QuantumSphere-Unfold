@@ -1,0 +1,60 @@
+==============================================================================
+k784: Wandeinheit (i-b) - Gitter aus der Ganghoehe, Tiefe als Schranke
+==============================================================================
+
+P1 Ganghoehe (exakt): p = 2*pi/K = 2*pi/2 = pi  [Wandeinheiten]   (H283 Teil A)
+   Gitter A: 2*pi*r = z*pi        -> r = z/2        (r in 1/2*Z)
+   Gitter B: 2*pi*r = z*pi/2      -> r = z/4        (r in 1/4*Z)
+   Gitter C: 2*pi*r*K + pi = z*2*pi -> r = z/2 - 1/4 (ungerade Viertel)
+   Loesungen symbolisch: A: r = z/2,  B: r = z/4,  C: r = z/2 - 1/4
+   -> P1 erfuellt (Gitterformen exakt)
+
+P2 Tiefe vs. Gitter (exakt): 1/2 < 1/2*ln 3: True;  ln 3 > 1: True;  3 > e: True
+   d = 1/2*ln 3 = 0.549306144334054845697622618461
+   d - 1/2 = (ln 3 - 1)/2 = 0.0493061443340548456976226184613  > 0
+   -> r = 1/2 ist durch die Tiefe ausgeschlossen; d liegt in der Luecke (1/2, 1).
+   -> P2 erfuellt (exakte Ungleichung)
+
+P3 Variante A (volle Perioden, r in 1/2*Z):
+   kleinster Wert >= d: r = 1   (exakt: ceiling(2*d)/2; 2*d = 1.0986122886681096914 -> ceiling = 2)
+   Schliessung: k = 4, beta = 2*1/(4 + tau_0/(2*pi)) = 0.549417509080936107578387704769
+   im m_W-Fenster [0,54907; 0,54978]: True
+   Abstand zum Anker 0,5494175090809: 3.610757839E-14
+   k782-Anker symbolisch: 8*pi/beta - 2*tau_0 - 16*pi = 0  (exakt 0)
+   -> P3 erfuellt
+
+P4 Variante B (halbe Perioden, r in 1/4*Z):
+   kleinster Wert >= d: r = 3/4   (4*d = 2.1972245773362193828 -> ceiling = 3)
+   Schliessung: k = 3, beta = 0.568134710559791786029812920363
+   im Fenster: False   Abstand zur oberen Kante 0,54978: 0.01835471056
+   Variante C (Monodromie-pi additiv, ungerade Viertel):
+   kleinster Wert >= d: r = 3/4
+   Schliessung: k = 3, beta = 0.568134710559791786029812920363
+   im Fenster: False
+
+P5 Fenster-Scan (G4): alle Gitterwerte r <= 5 mit r >= d, beta im Fenster?
+   Variante A: Treffer = [('1', 4, 0.5494175090809361)]
+   Variante B: Treffer = [('1', 4, 0.5494175090809361)]
+   Variante C: Treffer = []
+
+P6 Sensitivitaet (exakt): waere d <= 1/2, so waere der kleinste vertraegliche Wert r = 1/2:
+   beta(1/2) = 2*(1/2)/(2 + tau_0/(2*pi)) = 0.609674721226157792745163933505
+   im Fenster: False  -> kein Treffer; die Schliessung traefe nicht.
+   Der Treffer beta = 0,5494175 lebt also exakt daran, dass 1/2*ln 3 > 1/2 (ln 3 > 1, d.h. 3 > e).
+   Und an d <= 1: True (1/2*ln 3 = 0.5493061443 < 1) - r = 1 ist der EINZIGE Gitterwert in [d, 1].
+   -> P6 erfuellt
+
+P7 Blatt-Gitter (k782-Form) fuer w = 1: 4*pi/beta = tau_0 + n*pi  ->  n = 8
+   (= 8, exakt die k782-Blatt-Zeile; die Wandeinheit ist basis- und blattseitig dieselbe)
+
+==============================================================================
+Bilanz
+==============================================================================
+Variante A (volle Perioden): r = 1 aus Ganghoehe pi (K=2) + Tiefe 1/2*ln 3 + Minimalitaet;
+  beta(r=1) = 0,5494175090809 = k581/k777-Wert, im Fenster, k782-Anker exakt.
+Variante B/C: kleinster Wert 3/4 -> beta = 0,5681 bzw. 0,5681 - auerhalb des Fensters;
+  r = 1 bleibt dort einziger Fenster-Treffer, aber die Minimalitaet waere gebrochen.
+(i-b) unter Lesart A getragen: w = 1 = kleinster ganghoehenvertraeglicher Wert oberhalb
+der Tiefe; der Treffer haengt exakt an ln 3 > 1. Nicht blind (Fenster bekannt); Lesart A
+(Querschnitt ohne Klebung, Muster ohne Blattwechsel) bleibt Annahme.
+Wolfram-Gegenprobe: NACHHOL_WOLFRAM.md (k784 nachgetragen).

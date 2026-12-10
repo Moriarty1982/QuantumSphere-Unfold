@@ -1,0 +1,13 @@
+id=IdentityMatrix[2]; sw=IdentityMatrix[4][[{1,3,2,4}]];
+xx=PauliMatrix[1]; pea[s_]:=KroneckerProduct[(id+s xx)/2,id];
+u=KroneckerProduct[{{Sqrt[3]/2,-1/2},{1/2,Sqrt[3]/2}},id];
+v=Sqrt[2/3] IdentityMatrix[4]+I sw/Sqrt[3];
+ks=Table[v.pea[s].u,{s,{1,-1}}];
+chan=FullSimplify[Total[KroneckerProduct[#,Conjugate[#]]& /@ ks]];
+cp=FullSimplify[CharacteristicPolynomial[chan,l]];
+Print[Factor[cp]];
+f=-2-3 l+24 l^2-36 l^3+18 l^4;
+trans=Expand[Sum[Coefficient[f,l,k](1+I t)^k(1-I t)^(4-k),{k,0,4}]];
+parts=ComplexExpand[{Re[trans],Im[trans]}];
+Print[{parts,Resultant[parts[[1]],parts[[2]],t],f/.l->-1}];
+Print[Max[Abs[l/.NSolve[N[f,28]==0,l,WorkingPrecision->24]]]];

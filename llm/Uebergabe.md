@@ -1,4 +1,267 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r63: k799+k800 Aufbau der schließenden Struktur — gesetztes C erzeugt Maximum, Kondensat-Minima am falschen Ort (Punkt 117) · Mistral-Vibe-Session
+
+- **Anschluss:** „hhm, vielleicht doch weiter aufbauen?“ nach der k798-Inventur — zwei
+  Baustellen: das nie geprüfte Stabilitäts-Audit der H543-Schlusslogik und der strukturelle
+  Aufbau fallender Terme ohne freien Parameter.
+- **k799 Teil 1 (Stabilität, dps 30, V0 4/4 PASS):** das gesetzte C = C_req·sech(2η) erzeugt
+  in allen 4 Fällen (Var a/b × ε = ½/1) die Ziel-Extremstelle als **MAXIMUM** (E″ =
+  −0,036/−0,300/−0,124/−1,049) — der Term kompensiert die Steigung, nicht die Krümmung.
+  Schließung als Minimum braucht im sech-Fall |E_int″(η_t)| < 1,008·E_int′(η_t); gemessen
+  2,06/2,83/3,10/4,47. **Die H543-Schlussregel „(C)-Treffer ⇒ OP1 schließbar“ ist ohne
+  Stabilitäts-Zusatz ungültig — Berichtigung angezeigt, Entscheidung beim Autor** (die
+  k796/k797/k798-Lücke bleibt unberührt).
+- **k799 Teil 2 (Zweig-Bilanzen):** die M-Zweig-Anteile fallen mit η; die Kondensat-Bilanzen
+  **B3 = E_int + E₊ (Var a)** und **B5 = E_int + E_M-Zweig (Var b)** erzeugen die **ersten
+  stabilen inneren Minima des Stellen-Programms** aus ungetunter Struktur (Doppelzählung des
+  Kondensat-Zweigs = dokumentierter Setzungs-Preis; die k775-Monotonie-Barriere gilt nur für
+  Summen reiner Aufwärtsterme). **Korrektur:** der B5-ε=1-Kandidat 0,3637 lag in der
+  instabilen Region (min-EW −0,0004; k799 clippte negative Eigenwerte), korrigiert 1,1064 —
+  durch das Instabilitäts-Gate von k800 aufgedeckt.
+- **k800 (ε-Scan, dps 25, V0 4/4 PASS, 230 Vergleiche):** Minima wandern mit ε Richtung
+  Ziel, aber **kein Zweig kreuzt η_target** in ε ∈ [10⁻³; 10]; bester dokumentierter Fall
+  B3 mit ε = 5/4: η = 0,7423, Abstand 0,1247 — die nächste ungetunte Struktur des Programms,
+  aber kein Befund. **Der I4-Kondensat-Kanal ist damit vollständig bearbeitet und negativ**
+  (Registerbreite PR #899; Besetzung k773/k775; Zweig-Bilanz k799/k800: Struktur ja, Lage nein).
+- **Verbleibende Aufbauwege:** (β) Wand-Dynamik u² = 0 mit eigener Kinematik (neuer Posten);
+  neuer Wörterbuch-Posten T_U (Nutzer-Entscheidung); fallende Terme mit stärkerer
+  Ziel-Krümmung (sech² — neues, noch nicht registriertes Kriterium mit anderer C_req).
+- **Dateien:** `notes/research/op_stelle_aufbau_2026_12_09/{k799_aufbau_schliessstruktur.py,
+  k800_eps_scan_kondensat.py, run/k799_out.txt, run/k800_out.txt, README.md (Nachtrag v5-r63)}`.
+- **Buchführung:** keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+  Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H544,
+  k801, Punkt 118. AGENTS-Kette vorggerückt auf v5-r64.
+
+
+## 10.12.2026 · v5-r62: k798 H543-Kandidaten-Inventur — kein Bestands-Posten trifft (Punkt 116) · Mistral-Vibe-Session
+
+- **Auftrag (H543, v5-r61):** systematische Suche im Bestand nach Posten, die die zwei
+  Anforderungswerte der Stelle treffen: (C) C_req = 0,06504/0,33483 ω_T² (Var. b,
+  k771-konform) bzw. 0,0379/0,1814 ω_T² (Var. a); (T_U) γ_L·T_U ≡ τ₀ (mod 2π),
+  T_U,req(1) = 2,1572 ω_T⁻¹. Prüfgleichungen k797 W4/W5.
+- **Skript:** `notes/research/op_stelle_aufbau_2026_12_09/k798_h543_inventur.py`,
+  Ausgabe `run/k798_out.txt`. Vorab-Protokoll V1–V7 im Skriptkopf VOR der Auswertung
+  fixiert (Korpus, Klassen-Keywords, Extraktion, Tore, Look-elsewhere, Grenzen); nicht
+  blind; RAM-Check vor dem Lauf (11,6/31,1 GB frei).
+- **Korpus:** 6854 Dateien, 652 114 Zeilen (notes/research, wiki, project_state,
+  sources/research, qam). Ausgeschlossen aus Zirkularität: der Stellen-Ordner, v5_r61,
+  llm/, run/-Ordner. Einbezogen: `*_out.txt` und Arbeitsnotizen (Negativ gilt erst recht).
+- **Kandidaten:** Klasse C 3589 distinkte Werte (13 745 Keyword-Zeilen + k771-ε-Liste +
+  k797-W5-Liste + Register v5.12.0 mit Einheiten-Gate); Klasse T_U 2504 (6437 Zeilen +
+  W4-Liste; Frequenz-Posten zählen nicht — T_U ist eine Länge).
+- **Ergebnis:** Nullmodell-Tor (k797-W3-Muster, p ≤ 0,05): **0 Treffer**. σ-Tor: 24
+  Voröffnungen, sämtlich Artefakte (Fremd-σ in der Zeile: Higgs ±0,11 GeV, Σm_ν ±0,24 meV,
+  Yb⁺ ±3,0·10⁻⁹; Datum „29.11"; QAM-Zweiring-Kalibrierkoeffizient 0,181447). Nächstgelegene
+  C-Kandidaten je Ziel alle rauschkompatibel: 0,06463 (κ(φ)-Ergebnis H469, p = 0,615),
+  0,3347 (k742-Ausgabe, p = 0,305), 0,038 (k515, p = 0,199), 0,181447 (QAM, rel 0,026 %,
+  p = 0,117 — kein Modell-Posten). T_U: kleinster δ = 0,0066 rad ist ein Datum; bester
+  dokumentierter Perioden-Posten bleibt |τ₀| (δ = 0,1927, W4-Stand unverändert).
+- **Look-elsewhere:** C 3589 × 4 = 14 356 Vergleiche; T_U 2504 × 1 (konservativ 10 016).
+- **Urteil:** kein dokumentierter Bestands-Posten trifft (C) oder (T_U) — **H543 bleibt
+  offen**; die k796/k797-Lücke ist nach der erweiterten Inventur unbesetzt. Die Stelle
+  braucht den I4-Kanal (Modell-Grund für C) oder einen neuen Wörterbuch-Posten T_U.
+- **Grenzen:** zeilenbasierte Extraktion; abgeleitete Ausdrücke (c²/2 = 0,0647, 0,5 % an
+  Ziel 1) sind keine Posten; σ-Tor als per-Zeile-Heuristik unbrauchbar (dokumentiert).
+  Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+  Seed-Liste 6/1/8; freie Nummern H544, k799, Punkt 117; AGENTS-Kette auf v5-r63
+  vorangestellt.
+
+## 10.12.2026 · Tooling: API-Fehler „reasoning_effort 'none'" behoben (Vibe-Config) · Mistral-Vibe-Session
+
+- **Ursache (Log-Verifikation, `~/.vibe/logs/vibe.log`):** alle 5 Vorkommen des Fehlers
+  `Status 400 — reasoning_effort 'none' is not supported` (GLM 5.3 Flash, Mistral Hosted,
+  akzeptiert nur low/high/max) traten mit `purpose=compaction` auf — die Hintergrund-
+  Komprimierung sandte das No-Reasoning-Level, das dieses Modell nicht annimmt. Normaler
+  Chat-Verkehr war nicht betroffen; der Fehler wurde im UI sichtbar, weil eine turn-interne
+  Komprimierung den ganzen Turn scheitern lässt. Letzter Fehler: 23:31 UTC.
+- **Fix:** `~/.vibe/config.toml` (Backup `config.toml.bak` angelegt) um Model-Override
+  ergänzt: `[[models]]` mit `alias = "zai-glm-5-3-flash-vibe-free"`,
+  `thinking = "max"`, `thinking_levels = ["low", "high", "max"]` (kein „off" in der Liste
+  → Vibe sendet nie wieder 'none' für dieses Modell). Gilt global (Desktop + CLI teilen
+  `~/.vibe`); neue Sitzungen erben es automatisch.
+- **Verifikation:** nach dem Fix (00:48 UTC) keine 'none'-Fehler mehr im Log; die
+  Komprimierung, die den Folge-Sitzungskontext erzeugte, lief erfolgreich (nur flüchtige
+  DNS/ReadTimeout-Aussetzer mit Retry, Netzwerk-seitig, nicht modellbezogen).
+
+## 10.12.2026 · v5-r61: H543 registriert — der fehlende Bestands-Posten der Stelle · Mistral-Vibe-Session
+
+- **H543 auf Nutzer-Entscheidung registriert** (dritte Registrierung der Erkundungsspur nach
+  H540/v5-r52 und H542/v5-r58): Registrierungs-README
+  `notes/research/v5_r61_h543_registrierung/README.md`, Vorschlag zuvor in der
+  Stellen-README (`op_stelle_aufbau_2026_12_09/README.md`, Abschnitt
+  „H543-Registrierungsvorschlag"). Inhalt: die Stelle schließt η_target genau dann, wenn im
+  Bestand **(C)** ein geerdeter Koeffizient **C_req = 0,06504/0,33483 ω_T²** (k771-konform,
+  Variante b, ε = ½/1) bzw. 0,0379/0,1814 ω_T² (direkt) existiert, oder **(T_U)** ein
+  Posten mit **γ_L·T_U ≡ τ₀ (mod 2π)**, **T_U,req(1) = 2,1572 ω_T⁻¹**. Prüfgleichungen:
+  k797 W4/W5; jeder Kandidat wird gegen diese zwei Zahlen getestet (Look-elsewhere-Zählung
+  je Prüfung); ein verfehlender Kandidat ist als Stellen-Grund widerlegt. Trifft ein
+  Posten, legt die Stelle η fest und OP1 kann geschlossen werden.
+- **Blinde ChatGPT-Wolfram-Gegenproben (10.12.2026)** bestätigen beide PR-#899-Korrekturen:
+  k796 C_req = 0,06504/0,33483 und k774-F2-Minima 1,73413/1,59734/1,43476/1,55912
+  (Variante b; Variante a: keine inneren Minima). Die Skripte k796_fall_audit.py und
+  k774_laufende_kopplung.py wurden nachkorrigiert (NACHTRÄGE im Kopf; Commits 47362b00
+  und 6536246b); historische run/-Ausgaben bleiben erhalten.
+- Buchführung: Register v5.12.0 unverändert (eingefroren; H543 ist eine Erkundungs-H-Nummer),
+  Seed-Liste gleich (6/1/8); nächste freie Nummern **k798, Punkt 116** (H544 nur bei
+  Bedarf); OP1 bleibt offen — geschlossen erst, wenn ein Bestands-Posten die Werte trifft.
+
+## 10.12.2026 · k796-Skript nachkorrigiert + blinde Wolfram-Gegenprobe über den ChatGPT-Connector · Mistral-Vibe-Session
+
+- **Kanal etabliert**: ChatGPTs eigene Wolfram-Instanz (Apps-SDK-Connector
+  `wolfram.WolframLanguageEvaluator` — dieselbe Instanz, die PR #899 nutzte) ist über die
+  Codex-CLI ansteuerbar: `codex exec -s read-only --skip-git-repo-check "<Auftrag>"` aus dem
+  Repo. Mikrotest: N[Pi,30] = 3.14159265358979323846264338328 (exakt). Die Wolfram-Gegenprobe
+  ist damit unabhängig von der (weiterhin unaktivierten) lokalen Engine 15.0 möglich.
+- **Blinde Gegenprobe zu k796-Variante b bestanden**: ChatGPT-Wolfram berechnete ohne Nennung
+  von Erwartungswerten C_req(ε=½) = 0,06504 und C_req(ε=1) = 0,33483 — deckungsgleich mit den
+  korrigierten Werten aus PR #899 (0,0650/0,3348). Dabei meldete der Read korrekt, dass das
+  Skript noch die alte Kopplung (M–T und T–V) enthielt.
+- **k796_fall_audit.py nachkorrigiert**: Koppelmatrix auf k771-Form gepatcht (M–T und M–V
+  gekoppelt, T–V = 0), NACHTRAG im Kopf dokumentiert; `run/k796_out.txt` bleibt als
+  historische Vor-Korrektur-Ausgabe erhalten.
+- **Blinde Gegenprobe zu k774 bestanden**: ChatGPT-Wolfram bestimmte die F2-Minima stetig
+  (Ableitung nullsetzen statt Grid-Parabel, ohne Erwartungswerte): Variante b — η = 1,73413
+  (c=½), 1,59734 (c=⅔), 1,43476 (c=¾), 1,55912 (c=ln 2) — deckungsgleich mit den korrigierten
+  Werten aus PR #899; Variante a: keine inneren Minima (konsistent). Daraufhin
+  **k774_laufende_kopplung.py nachkorrigiert**: Parabelschritt um den Faktor Δη ergänzt,
+  NACHTRAG im Kopf; historische run/-Ausgaben bleiben erhalten.
+- Netzwerk-Diagnose zur lokalen Engine (Nebenprodukt, für spätere Aktivierung): activate./
+  licensing./download.wolfram.com sind öffentlich stillgelegt; user.wolfram.com/oauth/
+  access_token ist global gestört (check-host.net, 3 Kontinente: Timeout). Lokal war
+  zusätzlich die Fritz!Box-DNS-Filterung von user.wolfram.com aktiv (seitens des Nutzers
+  behoben). Die Aktivierung der lokalen Engine steht weiterhin aus; Rechnungen laufen
+  solange über den ChatGPT-Connector.
+
+## 10.12.2026 · Wolfram-Nachhol abgeschlossen + I4-Erkundung (PR #899 des Autors) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **Die Wolfram-Nachhol-Liste ist ABGESCHLOSSEN** (10.12.2026, PR #899): Alle Gegenproben
+  k771–k797 und k775b liefen mit Wolfram Language 15.0.1 (MCP-Kernel, Linux x86-64; der lokale
+  Docker-Container ist dafür nicht nötig). Skripte und Rohdaten liegen in den jeweiligen
+  `run/`-Ordnern, Verzeichnis in `notes/research/op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`.
+- **Zwei Korrekturen bei der Gegenprobe dokumentiert** (beide vom Wolfram-Lauf bestätigt und
+  gegen den Quellcode verifiziert): (1) **k774-Parabelschritt** — im ursprünglichen Schritt
+  fehlte der Faktor Δη; die Nullkline und das Minimum-Auffinden sind unberührt, aber die vier
+  vorab gesuchten F2-Minima liegen korrekt bei η ≈ 1,73413 / 1,59734 / 1,43476 / 1,55912
+  (c = ½, ⅔, ¾, ln 2) — kein Treffer am Zielwert. (2) **k796-Variante b** — das Skript koppelte
+  die Kette M–T–V; die k771-Minimalkonstruktion koppelt M–T und M–V. Wolfram reproduziert
+  beide: C_req ≈ 0,0708/0,4699 (Kette, wie kodiert) bzw. **0,0650/0,3348 (k771-konform)**. Die
+  k796-Schlussfolgerung (C_req klein, positiv, kein Wand-Grund) ist von der Korrektur nicht
+  berührt; der k797-W5-Vergleich nutzt die direkte Variante a.
+- **k796/k797 von Wolfram vollständig reproduziert**: alle 13 k796-Ableitungen mit den
+  klassifizierten Vorzeichen (genau zwei fallende Zeilen), γ_L, C_req, der k797-Blatt-Scan
+  (1190 Versuche, bester Nah-Treffer (9, 20) mit 0,00248, ρ = 70, Poisson-p = 0,293) und die
+  T_U-Residuen — identisch mit den sympy/mpmath-Werten.
+- **I4-Erkundung zur Registerbreite** (`i4_registerbreite.md` + Wolfram-Ausgabe): Auf der
+  betrachteten transversalen Boost-Bahn gilt **x·u(η) = u_R exakt** (x = Registerbreite =
+  sech 2η, r29.5) — eine Registerbreite-gewichtete Energiedichte ist konstant und liefert
+  KEINE Gegensteigung. Der I4-Kanal bestimmt den benötigten Koeffizienten damit **nicht**; ein
+  quartisches Modell V = (m² + g·x)h²/2 + λh⁴/4 kann C_req(η) = −g(m² + g·x)/(2λ) nur mit
+  gestimmten Parametern treffen — „ein Modellgrund für genau diesen Zusammenhang fehlt".
+- **Stand der Stelle:** Alternative (α) hat eine fallende Größe (sech 2η), aber keinen
+  Bestands-Grund für ihren Koeffizienten; Alternative (β) hat keine Wand-Bedingung, die η
+  festlegt. Die Stelle braucht einen **neuen Bestands-Posten** (geerdetes C oder
+  Wörterbuch-Posten T_U). OP1 bleibt offen (Guards stehen). Die Weiche für die nächste Runde
+  (Neuer Posten formalisieren? H-Kandidat?) liegt beim Autor.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), keine H-Nummer, keine Vorhersage
+  berührt; nächste freie Nummern H543, k798, Punkt 115.
+
+## 10.12.2026 · Runde v5-r60 (Punkt 114, k796 + k797) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **k796 (sympy/mpmath dps 30, nicht blind, Vorab-Kriterien V1–V5, 5/5 PASS)**: Der
+  Fall-Audit — Inventar aller 17 dokumentierten η-Abhängigkeiten des Bestands (mit Quellen),
+  Monotonie-Klassifikation sympy-exakt. **Genau eine fallende Funktion im Bestand: sech 2η —
+  in zwei dokumentierten Rollen** (|b| = Frame-Versatz, r24.3; φ = Registerbreite/
+  Beobachtergröße, r29), beide **NICHT** in der Stellen-Bilanz (k771–k775 nutzen nur
+  cosh/sinh — Quelltext-Scan). Existenz-Probe: d/dη [C·sech 2η] < 0 auf η > 0 (sympy) — ein
+  φ-Term kann die positive Steigung von E_int prinzipiell kompensieren. Anforderung
+  C_req(η_target) = E_int′/(2·sech 2η·tanh 2η): Variante a 0,0379 (ε = ½) bzw. 0,1814
+  (ε = 1), Variante b 0,0708 bzw. 0,4699 ω_T². Skript-Fix dokumentiert: versehentlich Σλ
+  statt Σ√λ in der Vermittler-Variante (die Spur ist ε-unabhängig — fiel als ε-identische
+  Werte auf), vor der Auswertung behoben.
+- **k797 (mpmath dps 30, nicht blind, Vorab-Kriterien W1–W5, 5/5 PASS)**: Das Wand-
+  Bedingungsprofil — was müsste eine Bedingung an u² = 0 tun, um η festzulegen? W2 exakt:
+  **ω_T = 1 ist exakt nicht-resonant** mit dem Blatt-Gitter (4w/(n + τ₀/π) = 1 ⟺ τ₀/π ∈ ℤ,
+  Widerspruch zur Irrationalität von τ₀/π = 2c, k793). W3 Blatt-Scan γ_L (1190 Versuche):
+  bester Nah-Treffer (w, n) = (9, 20), Abstand 0,00248, **Poisson-p = 0,293 mit dem lokalen
+  Nullmodell (ρ = 70/Einheit) — rauschkompatibel, kein Signal** (das naive Uniform-Fenster
+  hätte falsch alarmiert; das Gitter ist nicht uniform — die Zeilen sind Skalierungen
+  voneinander). W4: keine vorab festgelegte Umlauf-Lesart T_U trifft γ_L·T_U ≡ τ₀ (mod 2π)
+  (bester Abstand 0,1927 rad bei |τ₀|); Anforderungsprofil T_U,req(m) = (τ₀ + 2πm)/γ_L —
+  **der Wörterbuch-Posten T_U fehlt im Bestand**. W5: C_req trifft keine der 12 dokumentierten
+  Wand-Konstanten (Look-elsewhere: 24 Vergleiche).
+- **Urteil der Runde:** Die Wand kann η im Bestandsstand **nicht** festlegen — keine
+  Widerlegung von Alternative (β), sondern ihre Schärfung: eine Wand-Bedingung für η wäre
+  ein **neuer Bestands-Posten** (T_U oder ein Wand-Mod bei γ_L), nicht eine Folgerung. Die
+  Stelle braucht entweder einen **Bestands-Grund für C** (Kondensat/Registerbreite — der
+  I4-Kanal, jetzt mit der Zahl C_req = 0,04–0,47 ω_T²) oder einen **neuen Wörterbuch-Posten
+  T_U** an der Wand. Der I4-Kanal ist der engere. Details: `notes/research/op_stelle_aufbau_2026_12_09/README.md`
+  (Nachtrag v5-r60), Ausgaben `run/k796_out.txt`, `run/k797_out.txt`.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), keine H-Nummer, keine Vorhersage
+  berührt; OP1 bleibt offen (Guards stehen); Wolfram-Gegenproben k771–k797 ausstehend
+  (NACHHOL_WOLFRAM, k796/k797 ergänzt); nächste freie Nummern H543, k798, Punkt 115.
+
+## 10.12.2026 · Abschluss der Topologie-Teilfrage (Autor-Entscheidung, keine Rechnung) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **Entscheidung des Autors (10.12.2026):** Die Topologie-Teilfrage von OP1 (Auftrag vom
+  09.12.2026: „prüfe bitte ob wir evtl. mit topologie weiter kommen könnten“, Rechnungen
+  k776–k795) wird **geschlossen** — Urteil: **ja, Topologie hilft; getragen, mit der Grenze
+  „Topologie liefert die Wandraten, nicht aber η“**. Die drei gesetzten Eingaben der
+  k581-Schließung sind alle bearbeitet: (i-b) Wandeinheit getragen unter Lesart A (k784,
+  β = 2/(4+c) exakt); (ii) K = 2 von der Setzung zur Folgerung modulo Ganzzahligkeits-Lesart
+  + k-Minimalität auf dem Blatt-Gitter (k793/k795: Identität w = K·r/2, Invariante K·r = 2w,
+  (41, 75) blatt-tot ohne Minimalität, erstes Blatt-Mitglied (26, 95)); (iii-a) Drehsinn als
+  registriertes, messbares Bit H540 (V8: P = (1+s)/2). Neu seit der Bestandsaufnahme:
+  Abkopplung erzwungen (k791/k792), Meridian-Windung als zweites verstecktes ℤ-Bit mit H542
+  registriert (k794, V10). **OP1 selbst bleibt offen** — Guards: die Stelle ist nicht gebaut
+  (k771–k775 haben die Oszillator-Klasse fünffach widerlegt, Alternativen (α) ω(η)-Kinematik
+  als Setzung / (β) u² = 0 als Bedingung benannt), die Wolfram-Gegenproben k771–k795 stehen
+  aus (`notes/research/op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`), K_perp-Richtung
+  {1, 2} ist entscheidbar (V10), aber offen, H540 offen, K ∈ ℤ-Lesart, Minimalität nicht aus
+  dem Bestand gefolgt. Urteilstext: `notes/research/op1_topologie_pruefung_2026_12_09/README.md`
+  (Abschnitt „Abschluss der Topologie-Teilfrage“).
+- **Nächste Runde v5-r60:** Aufbau der Stelle (η = 0,6175); State in
+  `notes/research/op_stelle_aufbau_2026_12_09/`. Register v5.12.0 unverändert, Seed-Liste
+  gleich (6/1/8), keine H-Nummer, keine Vorhersage berührt; nächste freie Nummern H543,
+  k796, Punkt 114.
+
+## 09.12.2026 · Runde v5-r48 (Punkte 95–102, H539) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **k782 (sympy/mpmath, 30 Stellen, nicht blind)**: Robustheits-Check der k777-Eindeutigkeit gegen die k781-Blattkorrektur. Die Blatt-Bedingung (4πw/β ≡ τ₀ mod π, gelifteter Kreis läuft zweimal) ist ein doppelt so dichtes Gitter β = 4w/(n + τ₀/π) und hätte die Eindeutigkeit brechen können. Re-Scan w ∈ 1…10, n ∈ 2…120: **genau ein Treffer** — (w = 1, n = 8) = Basis-(1, 4) = β = 0,5494175090809 (symbolisch verifiziert: 8π/β − 2τ₀ − 16π = 0 exakt). Kein neuer Treffer durch ungerade n. **Near-Miss dokumentiert:** (w = 8, n = 59) liegt mit β = 0,549069313976 genau 6,86·10⁻⁷ unter der Fenster-Unterkante — außerhalb, kein Treffer, aber der zahlmäßige Diskriminator zwischen Basis- und Blatt-Bedingung: nur die Blatt-Bedingung lässt ihn zu; fällt die m_W-Kante unter 0,5490693, erscheint ein zweiter Kandidat und die beiden Bedingungen wären unterscheidbar. Fazit: die k581/k777-Eindeutigkeit ist ROBUST gegen die Blattkorrektur.
+- **k783 (sympy, exakt, nicht blind)**: Das k579-Kopien-System unter dem Lift. Alle sechs (1,1)-Kopien haben lk = 1 zum Ring-Kern (ungerade) und liften nach dem k781-Kriterium **einzeln** als EIN Kreis doppelter Länge — **die Monodromie paart keine Kopien** (zusammenhängendes Urbild, Halbverschiebung je Kopie); die k778-Paarbildung (B±) lebt auf Zustandsebene, nicht auf Kopienebene. Die Seifert-Scheibe mit einem K-Schnitt liftet als eine verzweigte Scheibe (Grad 2, π₁-Klassen/2ℤ-Kriterium exakt). **Multiplikativität:** lk(Γᵢ, Γⱼ) = 2·lk(γᵢ, γⱼ) = 2 für alle 15 Paare (der eine Basis-Schnittpunkt hat zwei Urbilder; Γᵢ durchläuft beide, Σⱼ enthält beide), ebenso lk(Γᵢ, K) = 2. **Folge:** Die k579-Hopf-Stabilisierung (15/15, Kriterium |lk| − 1 ≤ 0,180) ist eine Basis-Aussage und liftet nicht als 15/15 — das Blatt trägt das verdoppelte Muster. Rollenverteilung: Basisbild = Kopien-/Stabilisierungsstruktur, Blatt = Zustands-/Phasenstruktur, Monodromie = Halbverschiebung auf beidem.
+- **k784 (sympy, exakt, nicht blind — Vorab-Kriterien G1–G5 im Skriptkopf)**: Angriff auf die letzte offene H354-Restsetzung **(i-b) Wandeinheit** von der Wandseite selbst (Kondensat-Seite, topologie-frei, wie in der Bilanz von r48 gefordert). Mechanismus: die Ganghöhe p = 2π/K = π (H283 Teil A, aus K = 2) legt ein Gitter für den Schlauchradius fest, denn der Querschnittsloop ist **klebungsfrei** (die τ₀-Klebung sitzt an der Ringnaht A–B) und das Wandmuster muss in sich übergehen; die Tiefe d = ½ ln 3 (H288) ist nicht verhandelbar. Drei Gitter-Lesarten gerechnet: A volle Perioden (r = z/2), B halbe Perioden (r = z/4), C Monodromie-π additiv (ungerade Viertel). **Ergebnis:** In A ist ½ < ½ ln 3 ⟺ ln 3 > 1 ⟺ 3 > e exakt — die Tiefe liegt in der Lücke (½, 1) und stößt r = ½ aus; der kleinste verträgliche Wert ist **r = 1** → Schließung k = 4, β = 0,549417509080936 (k782-Anker 8π/β − 2τ₀ − 16π = 0 exakt; Blatt-Zeile n = 8 konsistent). B/C: kleinster Wert ¾ → β = 0,5681347 außerhalb des Fensters (C hat bis r = 5 gar keinen Treffer). **Sensitivität exakt:** wäre d ≤ ½, fiele die Wahl auf r = ½ → β = 0,60967, kein Treffer — der k581-Treffer hängt exakt an ln 3 > 1, und r = 1 ist der einzige Gitterwert in [d, 1]. **Urteil: (i-b) von „gesetzt" zu „getragen unter Lesart A"** (Muster schließt in vollen Perioden ohne Blattwechsel — genau die k783-Rollenverteilung; Lesart A selbst bleibt Annahme, Querschnitt ohne Klebung; Tiefe-Schranke nutzt „Schlauch = Wandregion", H352/H348). Damit hängt die k581-Schließung nicht mehr an drei freien Setzungen, sondern an drei getragenen Lesarten plus Auswahl-Minimalität. Nicht blind (β/Fenster Bestand); Wolfram-Gegenprobe in der Nachhol-Liste.
+- **Runde abgeschlossen**: Die Topologie-Spur (k776–k781) ist als Runde v5-r48 gebündelt — Runden-README `notes/research/v5_r48_pi_sprung_topologie/README.md` (Tabelle r48.1–r48.8, Kern, Guards), Rundentext in AGENTS.md („Nächste Runde: v5-r49"), Punkte 95–102 (101 = k782+k783, 102 = k784), H539 offen. Register v5.12.0 unverändert (eingefroren), Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen). Nächste Runde v5-r49; nächste freie Nummern ab H540, k785, Punkt 103.
+- **H539 (offen, vorab 9d7139e0)**: Der transversale π-Sprung in einem realen interferometrischen Paarkanal — ein Wand-Durchgang kehrt die B−-Amplitude das Vorzeichen (destruktiv in B−, konstruktiv in B+); nur bei kohärenter Rekombination und B±-Auslese sichtbar; der nichtselektive HC-Port und Wahrscheinlichkeitsmessungen sehen ihn nicht (Punkte 97/98). Vorab-Commit = k778 (Vorhersage vor jedem physikalischen Test); die k779-Simulation bestätigt die Vorab-Prognosen V1–V6 exakt, ersetzt den physikalischen Test aber nicht.
+
+## 09.12.2026 · Topologie-Prüfung für OP1 · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen“
+
+- Erkundung „kommt Topologie weiter?“ (Auftrag Autor), Ordner `notes/research/op1_topologie_pruefung_2026_12_09/`. Keine Rechnung, keine H-Nummer.
+- Befund: Topologie überlebt das Monotonie-Argument der geschlossenen Oszillator-Klasse, weil sie quantisiert statt extremiert; der stärkste Hebel liegt schon im Bestand (H354/k581: Umlauf-Quantisierung K·L ≡ τ₀ mod 2π, Grundbereich χ ≤ 45°, k = 4 ⇒ β = 0,5494175, Abstand 1,2·10⁻⁵ — Strukturbeleg, kein Befund, Auswahlregel nachträglich). Neuer Vorschlag: Wand u² = 0 als Verzweigungskreis einer zweifachen Überlagerung (M/T = Blätter, Monodromie = kanonische Z2) — erfüllt A2 (kein Frame-Transport, Rovelli–Speziale trifft nicht, J_B/H121 unberührt), könnte H277 (Grund für u² = 0) und die Z2 von H478 herleiten; **nicht** η (A1) und nicht die T-Regel (Kramers-Grenze 15./18.11.).
+- **k776 (sympy, exakt, nicht blind)**: Fünf vorab festgelegte Strukturprüfungen alle erfüllt — u² = 0 ist die Rang-1-Entartung der Wand-Abbildung (Verzweigungs-Signatur, P1); Blattvertauschung = innere Konjugation mit k = σ_x (P2); 45°-Dualität vertauscht j ↔ k exakt (P3); Sektorachse (σ_z/b_S) und Portachse (σ_x/b_C) sind Dualbilder — die „Offene Stelle“ des Kugelbilds ist strukturell aufgelöst (P4); Monodromie lässt alle Frames fest, Decktransformation statt Frame-Transport (P5, H121-kompatibel). Folge: H277 bleibt (aus dem Bestand folgt u² = 0 nicht), aber die Setzung hat eine strukturelle Rolle (Verzweigung); die Verzweigungs-Lesart B/A = 0 ist genau die mit ½ ln 3 (H316 gilt weiter). Grenzen: keine η, keine T-Regel. k776 in der Wolfram-Nachhol-Liste ergänzt.
+- **k777 (nicht blind, Vorab-Kriterien im Skriptkopf)**: P6 exakt — nach einem Umlauf um den Verzweigungskreis ist die Spiegelrichtung −j, und −j = k·j·k ist ihr Deck-Bild: die π-Rückkehr (Blattsicht) und die 2π-Rückkehr (H280, Basissicht) sind dieselbe Aussage, der Achsen-Widerspruch löst sich auf. **(iii-a) Drehsinn aus der Monodromie-Chiralität abgeleitet** (lokales Modell w² = u: Faserphase läuft im selben Sinn wie der Umlauf; Gegensinn β = 0,4587 ist falsche Orientierung, kein Zustand) — unter der Vorab-Annahme „Spiegelrichtung = Faserphase“. **P7 Universalität**: β = 2w/(k + τ₀/2π) trifft im m_W-Fenster über w ∈ 1…5, k ∈ 2…30 genau einmal (w = 1, k = 4, β = 0,5494175 = k581 exakt). Von den drei H354-Restsetzungen bleiben nur noch (i-b) Wandeinheit (metrisch, topologie-frei) und die genannte Identifikation offen. Blinder Test gemäß Bilanz: die Monodromie sagt einen transversalen Phasensprung π voraus; Abgleich gegen Port-Phasen (p₊ = 0,7681) bzw. τ-Diffusion/Oktant-Phasen als erste „zweite, nicht benutzte Größe“ vorgesehen.
+- **k778 (sympy, exakt, nicht blind)**: Der transversale π-Sprung ist jetzt eine exakte, räumlich sauber formulierte Vorhersage — **die erste echte Prüfvorhersage der Topologie-Spur**. Raumtrennung (Korrektur des ersten Entwurfs, dokumentiert): B± der Dephasierungs-Notiz sind Paarzustände (CC ± AA)/√2; die Monodromie wirkt im Paarraum als Austausch CC ↔ AA und hat B± als Eigenvektoren mit Eigenwerten +1/−1 = diag(+1, −1), relative Phase π (P8, exakt). Im Strangraum liegen Φ± = (C ± A)/√2 exakt auf b_S (P9); der Port-Weight p₊ = (1 + b_C)/2 ist allgemein invariant, da b_C(σ_x ψ) = ψ†σ_x³ψ = ψ†σ_xψ (P10) — **der in k777 vorgeschlagene Abgleich gegen Port-Phasen (p₊ = 0,7681) entfällt damit als Testgröße**; auch die Paaroperator-Notiz (nur Wahrscheinlichkeiten/Dämpfungsfaktoren) ist π-blind. Der Vorzeichenwechsel lebt ausschließlich in der B−-Amplitude (Kohärenz αβ ↦ −αβ, Besetzungen invariant bzw. paarweise vertauscht, P11) — testbar nur interferometrisch: Wand-Arm gegen wandfreien Arm, Rekombination, Projektion auf B± (destruktiv in B−, konstruktiv in B+). Blinder Test für v5-r48 als Qiskit-Schaltung (zwei Blätter + Wand-Gate, Vorhersage vor dem Lauf), qiskit 2.6.2 installiert. Vorab-Annahmen I1 (Blatt = Sektor-Konfiguration) und I2 (Monodromie = Austausch, nicht Einzelblatt-Phase; Alternative durch k776 P2 ausgeschlossen) im Skriptkopf. k778 in der Wolfram-Nachhol-Liste ergänzt.
+- **k779 (qiskit 2.6.2, exakt, blind im Sinne der Vorab-Prognosen)**: Blinder Test als Interferometer-Schaltung — Paar-Register (CC/AA) + Weg-Qubit (wandfrei/Wand), Wand-Gate = kontrollierte Monodromie (= X auf dem Paar-Qubit, k778 P8), H-Rekombination, Port-Auslese in der B±-Basis. Alle sechs Vorab-Prognosen exakt bestätigt: V1 B+ → wandfreier Port trägt B+; V2 B− → Wand-Port trägt B− (destruktive Interferenz am wandfreien Ausgang); V3 CC-Eingang → Wege je ½ mit perfekter Korrelation wandfrei↔B+, Wand↔B− — das Interferometer trennt die Paar-Superpositionen nur wegen des π auf B−; V4 Nullmodell (Wand = Identität) → alles am wandfreien Port, unterscheidbar (der Test kann fallen); V5 ohne Rekombination sind Weg-Wahrscheinlichkeiten π-blind (k778 P11 in der Simulation); V6 in der rohen CC/AA-Basis ist jeder besetzte Port bedingt gleichmischig — die dephasierende HC-Messung sieht nichts, die Information lebt allein in der B±-Kohärenz. **Ehrliche Einordnung: Zweitimplementierung + konkrete Messvorschrift (Ports, Auslese-Basis, Nullmodell), kein physikalisches Experiment** — die Vorhersage bleibt physikalisch offen bis zu einem realen interferometrischen Paarkanal mit Wand-Durchgang in einem Arm.
+- **k780 (sympy, exakt über ℤ, nicht blind)**: Hopf-Band-Fall nachgerechnet — README Prüfschritt 3 von „Kandidat" zu „nachgerechnet". P1: Die (1,1)-Kurve auf dem Kern-Randtorus (H352/k579) verschlingt den Kern exakt einmal (Schnittform auf H₁(∂T)) — Kern + Lichtlinie bilden exakt einen Hopf-Link. P2: Maschinenkontrolle det(V + Vᵀ) = Ordnung von H₁(Σ) an Unknoten (→ 0, Σ = S³) und Kleeblatt (→ 3, Σ = L(3,1)). P3: Hopf-Link (Hülsenannulus V = [±1]) → H₁(Σ) = ℤ/2 → **L(2,1) = RP³ = SO(3), der Frame-Raum über der Kugel**. P4: Unlink-Kontrolle → H₁ = ℤ (S² × S¹) — endlich vs. unendlich getrennt, die Verschlingung 1 erzeugt die Torsion. **Grenze:** Die Rechnung entscheidet nicht, OB die Lichtlinie verzweigt — im jetzigen Ansatz (k776, nur der Ring verzweigt) bleibt Σ = S³; die Variante „Lichtlinie trägt Monodromie" wird vom k779-π-Sprung-Test entschieden (Phasensprung an der Lichtlinie gemessen ⇒ RP³-Variante). Kramers-Grenze unverändert.
+- **k781 (sympy, exakt, nicht blind)**: Lift der Lichtlinie auf die doppelte Überlagerung — die Vorab-Annahme „Spiegelrichtung = Faserphase" (k777) präzisiert. P1: Da die Lichtlinie den Verzweigungskring ungerade oft schneidet (lk = 1, k780 P1), liftet sie nach dem ℤ₂-Kriterium als **ein** Kreis doppelter Länge, und die Monodromie wirkt als **Halbverschiebung** (Blattwechsel nach der halben Länge), nicht als Austausch zweier Kopien (Kontrolle: lk = 0 → zwei Kreise). P2: Phasenbilanz exakt — π nach einer Basisrunde (e^{iπ} = −1, genau die k778-B−-Eigenphase), 2π ≡ 0 nach zwei (Monodromie² = 1). P3: Auf dem Blatt verdoppelt sich die Schließbedingung (2·K·L ≡ 2·τ₀ mod 2π ⇔ K·L ≡ τ₀ mod π) — der Monodromie-π addiert sich in keiner Form, die k581-Schließung (β = 0,5494175) bleibt unberührt. P4: π ≢ τ₀ (mod 2π) (τ₀ = −2,2605713) — die Trennung ist zahlmäßig echt. **Folge:** Die Annahme betrifft nur den absoluten Kräuselanteil (Restsetzung ii, K-Ansatz); der Monodromie-π lebt relativ (Blattwechsel) — erklärt zugleich, warum der Einzelblatt-Port den π-Sprung nicht sieht (k778 P10/P11); π-Sprung-Test (k779, relativ) und Kräuselung (K = 2, absolut) sind unabhängige Prüfaufträge.
+- Nächste Schritte: (1) Rest von Schritt 1: die (nun präzisierte) Identifikation „Spiegelrichtung = Faserphase" im absoluten Anteil (= Restsetzung ii, K-Ansatz); (i-b) Wandeinheit ist seit k784 teilweise getragen (Lesart A = Muster schließt in vollen Perioden ohne Blattwechsel; Lesart A selbst und ihre Wolfram-Gegenprobe bleiben offen) — der blinde topologische Test auf β_sym ist als Messvorschrift spezifiziert (k779) und wartet auf einen realen interferometrischen Paarkanal; Port-Phasen und Wahrscheinlichkeitsmessungen sind ausgeschlossen; die k779-Probe entscheidet zugleich zwischen S³- und RP³-Variante (k780); (4) keine j-Auswahl behaupten.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r48; nächste freie Nummern ab H539, k782, Punkt 95.
+
+## 09.12.2026 · Aufbau der Stelle (k771–k773) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen“
+
+- **Stelle zwischen den Sektoren aufgebaut und verworfen** (Minimalkonstruktion: M-/T-Modus mit Bestands-Kinematik ω_M = cosh 2η, ω_T = 1, Vermittler k185 mit ω_V² = 2m² sinh 2η, Kopplung ε), Ordner `notes/research/op_stelle_aufbau_2026_12_09/`. Keine H-Nummer.
+- Dreifaches Negativergebnis: k771 — kein Extremum der Kopplungsenergie in η (strukturell: dK/dη positiv semidefinit, E streng monoton); k772 — Resonanzstellen des Vermittlers treffen η_target nur bei m = 1,0510 ω_T (nächster vorab festgelegter Wert ln 3, Abstand 4,6 %; Nebenbefund: Resonanz mit M bei m = ω_T liefert exakt γ_L = √2); k773 — freie Energie bei endlicher Besetzung ebenfalls ohne innere Extremstelle in der ganzen τ–ε-Wolke.
+- Befund: Die Klasse „Moden-Tripel mit konstanter Kopplung“ erzeugt kein Gleichgewicht in η; die Stelle braucht eine zweite, gegenläufig η-abhängige Größe. Kandidaten: laufende Kopplung ε(η) aus dem Kondensat (I4), feste Besetzung statt thermischer Wolke, Wand u² = 0 als Ort statt Moden-Tripel. I1 unberührt.
+- **k774 (Umkehrfrage)**: Anforderungsprofil quantitativ — ε muss mit η wachsen (nötige Steigung am Zielwert 0,70–1,68; ε = 2 liegt exakt jenseits der H74-Grenze, ungesuchte Konsistenzprobe). Keine der vorab festgelegten Familien ε = c·sinh 2η / c·cosh 2η / c·cosh² 2η legt ein Minimum auf η_target; nur F2 mit Vermittler hat überhaupt Minima (c ≈ 0,5–0,75, Minimum bei η ≈ 0,97–1,94, nächstliegend 0,968 bei c = 0,7472 ≈ ¾). Verschärftes Profil: die zweite η-abhängige Größe darf keine skalierte Kopie der Bestands-Skalen sein; Kandidaten: Besetzung der V-Moden, Wandbedingung statt Kopplungsstärke.
+- **k775/k775b (Besetzung) — Klasse geschlossen**: N_V feste Quanta im Vermittler erzeugen kein inneres Minimum — analytisch, denn E_int (k771, monoton wachsend) plus N_V·ω_V (monoton wachsend) ist eine Summe monoton wachsender Terme; Gegenprobe k775b in sympy/mpmath (30 Stellen) bestätigt beide Monotonien unabhängig (Abweichung von der Wolfram-Vorgabe vermerkt: Engine auf dieser Maschine nicht aktiviert, nachzuholen). **Abschlussurteil**: Die Oszillator-Klasse „Moden-Tripel mit Bestands-Kinematik + beliebiger Kopplung/Wolke/Besetzung" ist mit k771–k775 fünffach widerlegt — kein Verfahren dieser Klasse kann η festlegen. Scharfe Alternative: (α) die ω(η)-Kinematik selbst ist die Setzung (es fehlt eine Größe, die mit η fällt); (β) die Wand u² = 0 als Bedingung statt Moden-Tripel.
+- **Wolfram-Nachholpflicht** (Wunsch des Autors, 09.12.2026): Alle Rechnungen k771–k775 warten auf die vorgesehene Wolfram-Gegenprobe (AGENTS.md); Ersatzweise lief k775b in sympy/mpmath. Nachhol-Liste mit Prüfumfang, Wolfram-Fallstricken und Priorität: `notes/research/op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`. Container ist gezogen, Aktivierung durch den Autor ausstehend. Erst nach vollständiger Gegenprobe das Urteil über die Oszillator-Klasse als endgültig behandeln.
+- Alle Rechnungen nicht blind (η_target = 0,6175 bekannt), vorab festgelegte ε-/τ-/m-Listen in den Skriptköpfen. Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r48; nächste freie Nummern ab H539, k776, Punkt 95 (k771–k775 = Stelle-Aufbau, gegen main prüfen).
+
+## 09.12.2026 · Runde v5-r47 (Punkte 90–94, H538) · Claude-Thread „Runde v5-r47 einbauen“
+
+- **Runde v5-r47** eingebaut: Schicht `sec:v5-r47-taktzeiten-rueckwirkung` am Ende von `sources/research/parts/v5-research-layers.tex` (v5-r47.1 H538 / Punkt 90, .2 Punkt 93, .3 Punkt 91, .4 Punkt 92, .5 Punkt 94), Ordner `notes/research/v5_r47_taktzeiten_rueckwirkung/`, Eintrag `layer-v5-r47-taktzeiten-rueckwirkung` in `qam/editions/v5_research_notes.json`, AGENTS.md (nächste Runde v5-r48), Wiki, Preprint und OOTF.
+- Befund in einem Satz: Die Rückwirkung a³ = λJ/t hält J auf frischer Saat 538 in 0 von 148 Läufen bis t = 64 (H538, trägt, blind in Saat, Zeit und Normierungen); der Lauf legt λ nicht fest, H und w_eff hängen exakt nicht von λ ab, gehalten wird in c ∈ [¼, c*] mit c* Median 129, L1 nur als stetiger Anschluss, die 81 % des gemeinsamen λ sind Steifheit und Schwellenstarts (Punkt 93); die Übertragung des Startvorzeichens über zwei Takte zerfällt exakt in X_aa, X_bb und Kreuzterm, die Startauswahl legt φ exakt in den dritten Quadranten, die Takt-Strecke macht X₂ < 0 für jeden zulässigen Start (Punkt 91); t₁ = ½ + arccos(−¼) und s₀ = 1,3181 sind im reinen S-Modell exakt, mit C läuft t₁ über φ von 2,24 bis 2,58 und s₀ je Bahn 1,49–1,67 (Punkt 92); g(t) ist in erster Ordnung geschlossen (Ci/Si, drei Kommutatoren), die Phase wirkt nur über Im g, t₁(φ) mit zweiter Ordnung auf 0,0035 genau, s im Median getragen (Punkt 94).
+- H538 und Punkt 93 vom Tunnel-Thread (Vorab 93b79e26), Punkte 91, 92 und 94 vom Frame-Thread; Nummern gegen main geprüft (H539, k771, Punkt 95 frei). Nebenbefund Punkt 93: die Phasenprobe zeigt einen Phaseneffekt bei gleichem J(t₀); die Nachproben (Codex-PR #897) kehren ihre Schwellenintervalle unter regulärer Neu-Parametrisierung um (numerisch nicht belastbar, Diskrepanz im Löser ungeklärt), unter der ursprünglichen Startauswahl bleibt der Phaseneffekt über zusammenhängende zulässige Abschnitte (±10°) erhalten.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), OP5 offen. Nächste Runde v5-r48; nächste freie Nummern ab H539, k771, Punkt 95 (gegen main und offene Zweige prüfen).
+- Artikel-Stand: Preprint (0.11.0, Entwurf danach) und OOTF (1.8.0, Entwurf danach) auf v5-r47 nachgezogen (Absatz beim OP5-Lauf, Anhang „Nächste Fassung“, Stand-Zeilen, Bibitem layerv5r47). Keine neue Version, keine DOI geändert.
 
 ## 08.12.2026 · Punkt 93 (λ aus dem Lauf) · Claude-Thread „e8-Weg als Tunnelweg prüfen“
 

@@ -1,0 +1,5 @@
+# Gespiegelte HC-Drehung auf einem Paar
+
+Der lineare J_B aus der H297-Registerdarstellung ist in der gemeinsamen C/A-Portbasis diag(1,−1). Wolfram ergibt J_B U(a) J_B=U(−a). Eine Konjugation auf genau einem Strang realisiert daher die gegensinnige Drehung. Spiegelung beider Stränge kehrt beide Winkel um und ändert keinen Paardurchlass. J_B lässt P fest und vertauscht die beiden äußeren Besetzungszustände; er ist keine Zustandsabbildung P nach R. Die Wahl der einseitigen Konjugation und des gemeinsamen Filters bleibt eine zusätzliche Struktur.
+
+Zwei gegensinnige Schritte mit kohärenter Auswahl nach jedem Schritt geben g_out=2/(1+cos^4(2a)). Bei a=π/6 ergibt sich 1,882352941176471. Bei a=arctan β_sym aus dem Lorentz-Registerwert ergibt sich 1,847214654274671. Der nachträglich bestimmte Winkel für den historischen Fixpunkt beträgt 29,33150934267288°. Für die selbstkonsistente Lesart cos(2a)=1/g_out folgt (g_out−1)(g_out³−g_out²−g_out−1)=0. Die nichttriviale positive Lösung ist 1,839286755214161. Diese algebraische Rückkopplung ist ein bedingter Vergleich und ist nicht im historischen Fixpunkt belegt.

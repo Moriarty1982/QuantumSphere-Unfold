@@ -38,3 +38,7 @@ Zahl 4 der vollen Umläufe (8π = zweimal die Spinor-Doppeldeckung? vier Umläuf
 festgelegt sind, kann ein Test mit einer zweiten, nicht benutzten Größe gegen den Kandidaten laufen. Register unverändert (Zählpostulat).
 
 Dateien: `k581_erkundung_drehung_ring.py`, `k581_out.txt`.
+
+## Nachtrag (09.12.2026): die drei fehlenden Stuecke sind geliefert (k789)
+
+Die Wandkette (k782-k787, Runden v5-r48 bis v5-r51) hat die drei oben genannten fehlenden Stuecke abgeleitet: (i) r = 1 aus Ganghoehe + Tiefe + Minimalitaet (k784, Gitter k785; bedingt durch "Schlauch = Wandregion"), (ii) Kraeuselung und Monodromie als dieselbe Operator-Familie (k787 P1), (iii) die Zahl 4 als Blatt-Zeile n = 2k = 8 (k782/k784/k785) und das Vorzeichen als das Bit (k787, H540 registriert in k788). k789 weist exakt, dass die k581-Gesamtdrehung 4*pi/beta = 8*pi - 2*a und die Anker-Identitaet 8*pi/beta - 2*tau_0 - 16*pi = 0 EINE Gleichung sind (beta = -2*pi/(a - 4*pi) in beiden Formen), und dass beide k581-Tabellenwerte (0.549417509; 0.4587386) die beiden Familienwerte der Wandkette sind. Kein blinder Upgrade (Fenster = 2-sigma-m_W-Datenfenster, k358; Formel nach Sicht der Zahl); H354 (Linienbahn) bleibt widerlegt; H271/H316-Guards weiter. Skript: `../../op1_topologie_pruefung_2026_12_09/k789_k581_rueckholung.py`, Ausgabe `run/k789_out.txt`; Rundenkontext Punkt 107 (v5-r53), README-Nachtrag in `../../op1_topologie_pruefung_2026_12_09/README.md`.

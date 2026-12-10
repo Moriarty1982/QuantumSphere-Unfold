@@ -1,0 +1,11 @@
+# OP1: Hopf-Faserauslese und eingefrorenes Dublett
+
+Basis 94211556. H362 behandelt S³ als Träger der harmonischen Spinleiter und beschreibt bereits ihre Faser-U(1)-Ladungen. H363/H474 und op1_hoechstgewicht_filter.md geben die bedingte C1-Auswahl K_k=span(z₀^k,bar z₀^k) im Kern. Hier wird getestet, ob die natürliche Hopf-Operation oder ein charakterverdrehter Hopf-Übergang C3 (nur k=1) realisiert.
+
+Schreibe S³ in zwei komplexen Koordinaten bezüglich der Faser-Kreisaktion. Auf dem Kern span(1,e) stimmen Links- und Rechtsmultiplikation durch e überein und geben z₀↦exp(it) z₀ bis auf Orientierungswahl. Daher haben die beiden C1-Linien Ladungen ±k. Auf dem vollständigen harmonischen Grad k liegen die möglichen Ladungen bei −k,−k+2,…,k. Jede trägt k+1 Zustände: Der Bigrad-(a,b)-Raum der homogenen Polynome hat (a+1)(b+1) Dimensionen und der nicht harmonische Spuranteil abzüglich Grad zwei hat ab Dimensionen, wobei a+b=k und a−b=q. Wolfram prüft dies bis Grad sieben über die Monomgrade, die Formel gilt allgemein.
+
+Gewöhnliche Fasermittelung P_0 lässt nur Ladung null stehen. Sie tötet den ganzen C1-Kern auf positiven Graden, einschließlich k=1. Auf dem unbeschränkten Träger bleiben stattdessen die geraden Grade. Dies schließt die bloße skalare Hopf-Reduktion als Auswahl der eingefrorenen Grundstufe aus.
+
+Der charakterverdrehte Mittelwert P_q=(1/(2π))∫ exp(−iqt)U(t)dt liest die Faserladung q aus. Wählt man genau |q|=1, bleiben auf dem vollen Träger alle ungeraden Grade mit Gewicht 2(k+1), also weiterhin kein Ein-Stufen-Schnitt. Nach der bereits bedingten C1-Auswahl greift aber eine exakte Schnittregel: (P_1+P_−1)K_k ist genau K_1 bei k=1 und null bei allen k>1. Damit sind offene und eingefrorene Kernzählung mit derselben Faseroperation mathematisch unterscheidbar. Die Zusatzannahme ist ein tatsächlich verwendeter Hopf-Übergang mit Einheitscharakter und seinem Gegencharakter (eine gekoppelte Faserauslese), nicht bloß ein spinorielles Label der Zustände. H362 zählt auch Monopolmoden auf S², was allein den nötigen Schnitt nicht belegt.
+
+Die Rechnung stellt einen hinreichenden Mechanismus für C3 unter den genannten Trägerannahmen bereit. Die native Auswahl der beiden entsprechenden Fasercharaktere, die gemeinsame Einbettung des C1-Trägers und die Identifikation des Zählquotienten mit der Lorentz-Auslese bleiben offen.

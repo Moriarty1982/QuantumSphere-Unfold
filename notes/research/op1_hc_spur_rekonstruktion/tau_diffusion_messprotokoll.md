@@ -1,0 +1,9 @@
+# Messprotokoll der dreifachen Oktantauslese
+
+Seien P_x,P_y,P_z die positiven Projektoren der senkrechten Oktantachsen und ρ=(I+xσ_x+yσ_y+zσ_z)/2. Für eine einzige Probe mit serieller projektiver Messung ist die Wahrscheinlichkeit für drei positive Ergebnisse Tr(P_zP_yP_x ρ P_xP_yP_z)=(1+x)/8. Nach der ersten Messung betragen die nächsten beiden bedingten Wahrscheinlichkeiten jeweils 1/2. Das Mittel der drei getrennten Einzelwahrscheinlichkeiten ist ebenfalls nur linear in der Proberichtung: (3+x+y+z)/6.
+
+Für drei bedingt unabhängige Messungen an Kopien derselben Proberichtung erhält man dagegen (1+x)(1+y)(1+z)/8. Damit entsteht die vorherige harmonische Mischung nur, wenn die drei Kopien dieselbe jeweils diffundierte Richtung tragen und die bedingten Wahrscheinlichkeiten vor der Diffusionsmittelung multipliziert werden.
+
+Bei unabhängig diffundierenden Proberichtungen multipliziert man stattdessen die drei gemittelten Einzelwahrscheinlichkeiten. Nach Abzug des isotropen Anteils hat die zyklusachsige Auslese dieselben algebraischen Anfangsgewichte wie zuvor, aber die Zeitfaktoren lauten exp(−2s), exp(−4s) und exp(−6s). Die Anpassung an den unveränderten Registerwert gibt s=0,2231947029 und m_τ=1776,537133 MeV, also −4,3652 Standardabweichungen. Die korrelierte Wiederholung aus der vorherigen Probe ergab 1776,977657 MeV. Die serielle Messung hat ausschließlich Dipolantwort und fällt unter den bereits gerechneten Dipol-Vergleich.
+
+Der Treffer verlangt in diesem Modell somit eine gemeinsame Fluktuation der Proberichtung auf mehreren getrennt ausgelesenen Kopien. Die drei getesteten Messvorschriften sind Vergleichsmodelle; eine native HC-Auslese wäre eigens damit zu identifizieren. Die Projektormessung wurde algebraisch mit Wolfram geprüft; es wurde keine Gatterimplementierung eingeführt.

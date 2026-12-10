@@ -1,0 +1,36 @@
+Print[$Version];
+c=-ArcTan[3/Sqrt[2]]/Pi; tau=2Pi c; lo=54907/100000; hi=27489/50000; depth=Log[3]/2; beta=2/(4+c);
+cn=N[c,100]; dn=N[depth,100];
+ii[k_,f_]:=Range[Ceiling[lo(k+cn)/f],Floor[hi(k+cn)/f]];
+ring=Flatten[Table[({k,#}& /@ ii[k,1]),{k,2000}],1];
+families={{4,1},{4,2},{3,1},{3,2},{3,3},{3,4}};
+ivals=({2#[[2]]/(hi (#[[1]]+cn)),2#[[2]]/(lo (#[[1]]+cn))}& /@ families);
+Print["k790 ",{Solve[pp 2Pi rr+Pi==Pi+2Pi zz,rr],N[(1-cn+Sqrt[2] hi cn)/(1-Sqrt[2] hi),18],N[ivals,12],Union[Flatten[Range[Ceiling[#[[1]]],Floor[#[[2]]]]& /@ ivals]],N[beta,30],FullSimplify[8Pi/beta-2tau-16Pi]}];
+rot[t_]:={{Cos[t],-Sin[t]},{Sin[t],Cos[t]}};
+Print["k790 rotation ",{Simplify[rot[x].rot[y]==rot[x+y]],rot[Pi]}];
+root[p_,k_,z_,f_,sgn_]:=With[{aa=p(k+cn)/2},If[sgn==0,z/aa,If[aa^2+sgn 4 f z<0,0,2z/(aa+Sqrt[aa^2+sgn 4 f z])]]];
+rows[f_,sgn_]:=Flatten[Table[With[{b=root[p,k,z,f,sgn]}, {p,k,z,b,b(k+cn)/2}],{p,2},{k,2,60},{z,80}],2];
+raw[rr_]:=Select[rr,lo<=#[[4]]<=hi&];
+valid[rr_]:=Select[rr,dn<=#[[5]]<dn+1/#[[1]] && #[[5]]>(#[[2]]-1+cn)/(2 Sqrt[2]) && 0<#[[4]]<=1/Sqrt[2]&];
+r1=rows[1,1];
+Print["k791 ",{FullSimplify[Integrate[Sin[t]/2,{t,0,2x},{u,0,2Pi}]],Integrate[Sin[t]/2,{t,0,Pi},{u,0,2Pi}],N[2Pi beta^2,15],N[beta^2,15],Select[{0,1/4,1/2,3/4,1},lo^2<=#<=hi^2&],raw[r1][[All,1;;3]],Length[valid[raw[r1]]],valid[raw[rows[1,0]]][[All,1;;3]]}];
+best=First[SortBy[valid[r1],Abs[#[[4]]-(lo+hi)/2]&]];
+Print["k791 near candidate ",N[best,15]];
+Print["k792 ",Table[With[{rs=raw[rows[f,sign]]},{f,sign,rs[[All,1;;3]],Length[valid[rs]]}],{f,{1/2,1,2}},{sign,{1,-1}}]];
+Print["k792 phase ",{Integrate[1,{t,0,2Pi}],Integrate[Cos[x]^2,{t,0,2Pi}],FullSimplify[2Pi(Cos[x]^2-1)],Table[N[{2/hi-cn+f,2/lo-cn+f},12],{f,{1/2,1/4}}]}];
+Print["k793 ",{FullSimplify[2Cos[tau]],Take[ring,2],Length[ring],N[Table[{lo,hi}(k+cn),{k,4}],12],N[1/(1-depth),12],Pi==2Pi/2}];
+hh={{1,1},{1,-1}}/Sqrt[2];
+Print["k794 ",Table[With[{arg=Exp[I (Pi+2Pi z)/2]},{Exp[I (Pi+2Pi z)],hh.DiagonalMatrix[{1,Exp[I(Pi+2Pi z)]}].hh,arg,Abs[(I+arg)/2]^2,(1+Abs[arg]^2)/4}],{z,{1,2}}]];
+reps[w_]:=Cases[Table[With[{z=Ceiling[dn q]}, {2w q/z,q,z,z/q}],{q,100}],{_Integer,_,_,_}];
+joint=Select[Flatten[Table[({k,#,reps[#]}& /@ ii[k,2]),{k,2000}],1],Last[#]=!={}&];
+Print["k795 ",{Solve[kk rr/(k+c)==4 w/(2k+2c),w],Table[Ceiling[dn q]/q,{q,6}],Take[joint,2],Count[ring,{_,_?OddQ}],Count[ring,{_,_?EvenQ}],N[1/(24/41-depth),18],N[lo-32/(59+2c),18],Select[Tuples[{Range[10],Range[2,120]}],lo<=4#[[1]]/(#[[2]]+2cn)<=hi&]}];
+
+Print["k790 minimality ",Table[With[{k=families[[i,1]],z=families[[i,2]],rr={lo,hi}(families[[i,1]]+cn)/2},{k,z,(z-1)rr[[2]]<z dn,rr[[2]]>(k-1+cn)/(2 Sqrt[2])}],{i,Length[families]}]];
+Print["k791 raw full ",N[raw[r1],25]];
+Print["k791 phase distances ",N[{2Pi beta^2,Pi-2Pi beta^2,Abs[Arg[Exp[I(2Pi beta^2-tau)]]] },20]];
+Print["k793 further count ",Length[Rest[ring]]];
+Print["k795 axes ",With[{rs=joint[[1,3]]},{First[MinimalBy[rs,First]],First[MinimalBy[rs,#[[2]]&]],First[MinimalBy[rs,#[[3]]&]],MaximalBy[rs,Last]}]];
+Print["k795 no k75 ",FreeQ[joint,{75,_,_}]," first k95 K52 ",MemberQ[joint[[2,3,All,1]],52]];
+Print["k795 ceil uniqueness on scan ",AllTrue[Range[100],Function[q,With[{z=Ceiling[dn q]},z-1<dn q<=z]]]];
+Print["k793 ring algebra ",Solve[kk 2 Pi/b==2Pi(k+c),b]];
+

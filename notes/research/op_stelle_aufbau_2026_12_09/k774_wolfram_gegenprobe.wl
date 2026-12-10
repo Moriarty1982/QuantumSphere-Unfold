@@ -1,0 +1,18 @@
+Print[$Version];
+grid=N[Subdivide[1/10000,5/2,5000]];
+epsList=N[{1/2,2/3,3/4,1,5/4,3/2,2,Log[2],2 Log[2],Log[3],Log[4],Sqrt[2],Sqrt[3],Pi/2,5/3}];
+bare[x_,v_]:=If[v==1,{Cosh[2x],1.},{Cosh[2x],1.,Sqrt[2 Sinh[2x]]}];
+mat[b_,e_]:=If[Length[b]==2,{{b[[1]]^2,e},{e,1.}},{{b[[1]]^2,e,e},{e,1.,0.},{e,0.,b[[3]]^2}}];
+modes[b_,e_]:=Module[{z=Eigenvalues[mat[b,e]]},If[Min[z]< -10^-10,Indeterminate,Sqrt[Clip[z,{0,Infinity}]]]];
+eng[b_,e_]:=With[{w=modes[b,e]},If[ListQ[w],(Total[w]-Total[b])/2,Indeterminate]];
+ext[f_]:=Select[Range[2,Length[f]-1], TrueQ[(f[[#]]-f[[#-1]]) (f[[#+1]]-f[[#]])<0]&];
+mins[f_]:=Select[ext[f],f[[#]]<f[[#-1]]&];
+fam[x_,j_]:={2 Sinh[2x],Cosh[2x],Cosh[2x]^2}[[j]];
+delta=10^-5;
+Print["nullcline ",Table[With[{b=bare[x,v]},-e (eng[bare[x+delta,v],e]-eng[bare[x-delta,v],e])/(eng[b,e(1+delta)]-eng[b,e(1-delta)])],{x,{.3,.6175,1.,1.5}},{e,{.5,1.,2.}},{v,2}]];
+scan[v_,j_,cs_,step_]:=Module[{bs=bare[#,v]& /@ grid, fs=fam[#,j]& /@ grid}, Cases[Table[Module[{f=MapThread[eng[#1,c #2]&,{bs,fs}],ids}, ids=Select[mins[f],grid[[#]]> .001&];{c,Select[Table[grid[[i]]+step (f[[i-1]]-f[[i+1]])/(2(f[[i-1]]-2f[[i]]+f[[i+1]])),{i,ids}], .001<#<2.5&]}],{c,cs}],{_,{__}}]];
+cs=N[{1/2,2/3,3/4,1,5/4,3/2,5/3,4/3,2,Log[2],2 Log[2],Log[3],Sqrt[2],Sqrt[3],Pi/2}];
+Print["original families ",Table[scan[v,j,cs,1],{v,2},{j,3}]];
+Print["corrected families ",Table[scan[v,j,cs,grid[[2]]-grid[[1]]],{v,2},{j,3}]];
+Print["original F2 sweep closest ",First[SortBy[scan[2,2,10.^Subdivide[-2.,2.,79],1],Abs[First[#[[2]]]-.6175]&]]];
+Print["corrected F2 sweep closest ",First[SortBy[scan[2,2,10.^Subdivide[-2.,2.,79],grid[[2]]-grid[[1]]],Abs[First[#[[2]]]-.6175]&]]];

@@ -1,0 +1,38 @@
+k774 - Umkehrfrage: laufende Kopplung eps(eta) gegen die Monotonie
+eta_target = 0.6175
+
+=== Stufe 1: Nullkline eps'_req(eta, eps) (Variante a | b) ===
+    eta      eps |   eps'_req (a) |   eps'_req (b)
+ 0.3000    0.500 |         0.4218 |         0.7523
+ 0.3000    1.000 |         0.9156 |            nan
+ 0.3000    2.000 |            nan |            nan
+ 0.6175    0.500 |         0.7006 |         0.8203
+ 0.6175    1.000 |         1.4276 |         1.6844
+ 0.6175    2.000 |            nan |            nan
+ 1.0000    0.500 |         0.8635 |         0.9213
+ 1.0000    1.000 |         1.7316 |         1.8482
+ 1.0000    2.000 |         3.5030 |         3.7474
+ 1.5000    0.500 |         0.9502 |         0.9822
+ 1.5000    1.000 |         1.9006 |         1.9647
+ 1.5000    2.000 |         3.8037 |         3.9318
+
+=== Stufe 2: Familien-Scan (innere Minima je c) ===
+--- Variante a ---
+  F1: eps = c*2 sinh(2 eta): keine inneren Minima in der gesamten c-Liste
+  F2: eps = c*cosh(2 eta): keine inneren Minima in der gesamten c-Liste
+  F3: eps = c*cosh^2(2 eta): keine inneren Minima in der gesamten c-Liste
+--- Variante b ---
+  F1: eps = c*2 sinh(2 eta): keine inneren Minima in der gesamten c-Liste
+  F2: eps = c*cosh(2 eta), c = 0.5000: Minimum bei eta=1.9383
+  F2: eps = c*cosh(2 eta), c = 0.6667: Minimum bei eta=1.2040
+  F2: eps = c*cosh(2 eta), c = 0.7500: Minimum bei eta=1.8773
+  F2: eps = c*cosh(2 eta), c = 0.6931: Minimum bei eta=1.7325
+  F3: eps = c*cosh^2(2 eta): keine inneren Minima in der gesamten c-Liste
+
+=== Stufe 3: c* mit Minimum auf eta_target (Bisektion ueber c) ===
+  Variante a, F1: eps = c*2 sinh(2 eta): kein Minimum erreichbar
+  Variante a, F2: eps = c*cosh(2 eta): kein Minimum erreichbar
+  Variante a, F3: eps = c*cosh^2(2 eta): kein Minimum erreichbar
+  Variante b, F1: eps = c*2 sinh(2 eta): naechstes Minimum eta = 1.4170 bei c = 0.3304 (Abstand 0.7995 zu eta_target)
+  Variante b, F2: eps = c*cosh(2 eta): naechstes Minimum eta = 0.9680 bei c = 0.7472 (Abstand 0.3505 zu eta_target)
+  Variante b, F3: eps = c*cosh^2(2 eta): kein Minimum erreichbar
