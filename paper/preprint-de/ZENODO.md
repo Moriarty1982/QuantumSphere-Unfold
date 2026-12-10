@@ -7,7 +7,7 @@ Concept-DOI 10.5281/zenodo.24405552; vorige Fassung 0.11.0 (7.12.2026, 151 Seite
 10.5281/zenodo.24632440, 0.4.0, DOI 10.5281/zenodo.24563916, 0.3.0, DOI 10.5281/zenodo.24497991, 0.2.0, DOI 10.5281/zenodo.24481107, und 0.1.0, DOI 10.5281/zenodo.24405553. Alle älteren Fassungen bleiben sichtbar. Die Zenodo-Angaben zur Fassung 0.11.0 stehen in der Versionsgeschichte
 dieser Datei und in `release/zenodo/metadata_preprint_de_0_11_0.json`.
 
-**Umsetzung:** Metadaten maschinenlesbar in `release/zenodo/metadata_preprint_de_0_12_0.json`, Paket, Änderungsliste und Schrittfolge in `release/preprint-de-v0.12.0/README.md`. Endgültiger Bau am 10.12.2026: 171 Seiten, 0 Overfull, keine undefinierten Verweise oder Zitate. In die Zenodo-Dateiliste gehören nur das PDF und `SHA256SUMS.txt`, keine LLM-Dateien.
+**Umsetzung:** Metadaten maschinenlesbar in `release/zenodo/metadata_preprint_de_0_12_0.json`, Paket, Änderungsliste und Schrittfolge in `release/preprint-de-v0.12.0/README.md`. Endgültiger Bau am 11.12.2026 (nach PR #905, Quellstand 4bfe72d): 172 Seiten, 0 Overfull, keine undefinierten Verweise oder Zitate. In die Zenodo-Dateiliste gehören nur das PDF und `SHA256SUMS.txt`, keine LLM-Dateien.
 undefinierten Verweise (Seitenzahl nach dem endgültigen Bau mit DOIs bestätigen). In die Zenodo-Dateiliste gehören nur das PDF und `SHA256SUMS.txt`, keine LLM-Dateien.
 
 ## Vorgeschlagene Metadaten

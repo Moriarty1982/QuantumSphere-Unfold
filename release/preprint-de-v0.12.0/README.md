@@ -5,7 +5,7 @@
 [Record 24949073](https://zenodo.org/records/24949073), DOI 10.5281/zenodo.24949073 (151 Seiten). Ältere Fassungen bleiben sichtbar. Nach der Reservierung nur `deposition_id`.
 
 - Quelle: `paper/preprint-de/` (Fassung 0.12.0; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` gesetzt, Titelseite „Fassung 0.12.0 · 10. Dezember 2026“; Literatur-Links
-  `layerv5r44` bis `layerv5r78` auf den Merge-Commit 87e05ac0b604dbe74fe25afb7593d62435cf2793 von PR #900 gepinnt). Endgültiger Bau mit pdfLaTeX am 10.12.2026 (drei Läufe): **171 Seiten**,
+  `layerv5r44` bis `layerv5r78` auf den Merge-Commit 87e05ac0b604dbe74fe25afb7593d62435cf2793 von PR #900 gepinnt). Endgültiger Bau mit pdfLaTeX am 11.12.2026 nach den Berichtigungen aus PR #905 (drei Läufe, Quellstand 4bfe72d): **172 Seiten**,
   0 Overfull, keine undefinierten Verweise, keine undefinierten Zitate, keine doppelten Labels. PDF `Quantum_Sphaera_Preprint_0.12.0.pdf` in diesem Ordner (SHA-256 in `SHA256SUMS.txt`).
 - Grundlage: Companion v5.13.0 (Runden v5-r44 bis v5-r78, Register v5-r78; Stand 10.12.2026; DOI 10.5281/zenodo.25072237; Vorgänger v5.12.0, 10.5281/zenodo.24949080). Auf demselben Stand:
   „One Object, Three Frames“ 1.9.0 (10.5281/zenodo.25072238; Vorgänger 1.8.0, 10.5281/zenodo.24949078) und das QAM-Paper 1.6.0 (10.5281/zenodo.25072241; Vorgänger 1.5.0, 10.5281/zenodo.24949079; Concept-DOI 10.5281/zenodo.24655029).
