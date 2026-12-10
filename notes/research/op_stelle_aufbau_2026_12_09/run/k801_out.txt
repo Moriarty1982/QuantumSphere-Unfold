@@ -1,0 +1,132 @@
+==============================================================================
+V0-PRÜFUNGEN (Vorab-Protokoll G5)
+==============================================================================
+η_t = 0.61753  sech 2η_t = 0.53627899  tanh 2η_t = 0.84404079
+
+V0a/V0b — r- und C_req-Regression (p = 1):
+  [PASS] Var a ε=0.5: r = 2.062 — k799: 2.06
+  [PASS] Var a ε=0.5: C_req = 0.0379127 — k799: 0.0379
+  [PASS] Var a ε=0.5: p=1 erzeugt Maximum (E_ges″ = -0.036223 < 0)
+  [PASS] Var a ε=1.0: r = 2.8312 — k799: 2.83
+  [PASS] Var a ε=1.0: C_req = 0.181428 — k799: 0.1814
+  [PASS] Var a ε=1.0: p=1 erzeugt Maximum (E_ges″ = -0.29968 < 0)
+  [PASS] Var b ε=0.5: r = 3.1063 — k799: 3.1
+  [PASS] Var b ε=0.5: C_req = 0.0650392 — k799: 0.06504
+  [PASS] Var b ε=0.5: p=1 erzeugt Maximum (E_ges″ = -0.12363 < 0)
+  [PASS] Var b ε=1.0: r = 4.468 — k799: 4.47
+  [PASS] Var b ε=1.0: C_req = 0.334829 — k799: 0.33483
+  [PASS] Var b ε=1.0: p=1 erzeugt Maximum (E_ges″ = -1.0492 < 0)
+
+V0c — f′, f″ analytisch vs. zentrale Differenz (p = 1..6):
+  [PASS] max. rel. Abweichung ≤ 1e-6 — 3.88e-9
+
+==============================================================================
+HAUPTRECHNUNG — Zwei-Bedingungs-Kriterium (C) Größe / (S) Stabilität
+==============================================================================
+Kriterium (S): f″/f′(η_t) < −r ;  für sech^p: p_min = (sech² + r·tanh/2)/tanh²
+  Var a ε=0.5: r = 2.06199  →  p_min = 1.6252
+  Var a ε=1.0: r = 2.8312  →  p_min = 2.08087
+  Var b ε=0.5: r = 3.1063  →  p_min = 2.24383
+  Var b ε=1.0: r = 4.46801  →  p_min = 3.05049
+
+  [PASS] V0d Var a ε=0.5 p=1: analytisch -0.0362226 vs direkt -0.0362226
+  [PASS] V0d Var a ε=0.5 p=2: analytisch 0.0217153 vs direkt 0.0217153
+  [PASS] V0d Var a ε=0.5 p=3: analytisch 0.0796532 vs direkt 0.0796532
+  [PASS] V0d Var a ε=0.5 p=4: analytisch 0.137591 vs direkt 0.137591
+  [PASS] V0d Var a ε=0.5 p=5: analytisch 0.195529 vs direkt 0.195529
+  [PASS] V0d Var a ε=0.5 p=6: analytisch 0.253467 vs direkt 0.253467
+  [PASS] V0d Var a ε=1.0 p=1: analytisch -0.299678 vs direkt -0.299678
+  [PASS] V0d Var a ε=1.0 p=2: analytisch -0.0224208 vs direkt -0.0224208
+  [PASS] V0d Var a ε=1.0 p=3: analytisch 0.254837 vs direkt 0.254837
+  [PASS] V0d Var a ε=1.0 p=4: analytisch 0.532094 vs direkt 0.532094
+  [PASS] V0d Var a ε=1.0 p=5: analytisch 0.809351 vs direkt 0.809351
+  [PASS] V0d Var a ε=1.0 p=6: analytisch 1.08661 vs direkt 1.08661
+  [PASS] V0d Var b ε=0.5 p=1: analytisch -0.123627 vs direkt -0.123627
+  [PASS] V0d Var b ε=0.5 p=2: analytisch -0.024235 vs direkt -0.024235
+  [PASS] V0d Var b ε=0.5 p=3: analytisch 0.0751574 vs direkt 0.0751574
+  [PASS] V0d Var b ε=0.5 p=4: analytisch 0.17455 vs direkt 0.17455
+  [PASS] V0d Var b ε=0.5 p=5: analytisch 0.273942 vs direkt 0.273942
+  [PASS] V0d Var b ε=0.5 p=6: analytisch 0.373335 vs direkt 0.373335
+  [PASS] V0d Var b ε=1.0 p=1: analytisch -1.0492 vs direkt -1.0492
+  [PASS] V0d Var b ε=1.0 p=2: analytisch -0.53752 vs direkt -0.53752
+  [PASS] V0d Var b ε=1.0 p=3: analytisch -0.0258372 vs direkt -0.0258372
+  [PASS] V0d Var b ε=1.0 p=4: analytisch 0.485845 vs direkt 0.485845
+  [PASS] V0d Var b ε=1.0 p=5: analytisch 0.997528 vs direkt 0.997528
+  [PASS] V0d Var b ε=1.0 p=6: analytisch 1.50921 vs direkt 1.50921
+
+Fall       p    C_req(p)  C/C(p=1)    f″/f′  (S) Minimum?  nächster Posten   Abstand
+------------------------------------------------------------------------------------
+Var a ε=0.5  1   0.0379127       1.0  -1.0066  Maximum ✗            0.038     0.23%
+Var a ε=0.5  2    0.035348  0.932351  -2.6947  MINIMUM ✓            0.038     6.98%
+Var a ε=0.5  3   0.0439422   1.15904  -4.3828  MINIMUM ✓            0.038     15.6%
+Var a ε=0.5  4   0.0614544   1.62094  -6.0709  MINIMUM ✓          0.06463     4.91%
+Var a ε=0.5  5   0.0916752   2.41806  -7.7589  MINIMUM ✓          0.06463     41.8%
+Var a ε=0.5  6    0.142456   3.75746   -9.447  MINIMUM ✓         0.181447     21.5%
+Var a ε=1.0  1    0.181428       1.0  -1.0066  Maximum ✗         0.181447   0.0102%
+Var a ε=1.0  2    0.169155  0.932351  -2.6947  Maximum ✗         0.181447     6.77%
+Var a ε=1.0  3    0.210282   1.15904  -4.3828  MINIMUM ✓         0.181447     15.9%
+Var a ε=1.0  4    0.294085   1.62094  -6.0709  MINIMUM ✓           0.3347     12.1%
+Var a ε=1.0  5    0.438705   2.41806  -7.7589  MINIMUM ✓           0.3347     31.1%
+Var a ε=1.0  6    0.681711   3.75746   -9.447  MINIMUM ✓           0.3347    104.0%
+Var b ε=0.5  1   0.0650392       1.0  -1.0066  Maximum ✗          0.06463    0.633%
+Var b ε=0.5  2   0.0606394  0.932351  -2.6947  Maximum ✗          0.06463     6.17%
+Var b ε=0.5  3   0.0753829   1.15904  -4.3828  MINIMUM ✓          0.06463     16.6%
+Var b ε=0.5  4    0.105425   1.62094  -6.0709  MINIMUM ✓          0.06463     63.1%
+Var b ε=0.5  5    0.157269   2.41806  -7.7589  MINIMUM ✓         0.181447     13.3%
+Var b ε=0.5  6    0.244383   3.75746   -9.447  MINIMUM ✓         0.181447     34.7%
+Var b ε=1.0  1    0.334829       1.0  -1.0066  Maximum ✗           0.3347   0.0385%
+Var b ε=1.0  2    0.312178  0.932351  -2.6947  Maximum ✗           0.3347     6.73%
+Var b ε=1.0  3    0.388079   1.15904  -4.3828  Maximum ✗           0.3347     15.9%
+Var b ε=1.0  4    0.542739   1.62094  -6.0709  MINIMUM ✓           0.3347     62.2%
+Var b ε=1.0  5    0.809636   2.41806  -7.7589  MINIMUM ✓           0.3347    142.0%
+Var b ε=1.0  6     1.25811   3.75746   -9.447  MINIMUM ✓           0.3347    276.0%
+
+Near-Invarianz der GRÖSSE:  C_req(p)/C_req(1) = sech^{1−p}(2η_t)/p  (analytisch exakt)
+  p=1: Faktor 1.0
+  p=2: Faktor 0.932351
+  p=3: Faktor 1.15904
+  p=4: Faktor 1.62094
+  p=5: Faktor 2.41806
+  p=6: Faktor 3.75746
+
+==============================================================================
+URTEIL (Schablone G8)
+==============================================================================
+Bestehende Kombinationen (S erfüllt, Stabilität als Minimum): 16 von 24
+  Var a ε=0.5, p=2: C_req = 0.035348, nächster Posten k515 (0.038), Abstand 6.98 %
+  Var a ε=0.5, p=3: C_req = 0.0439422, nächster Posten k515 (0.038), Abstand 15.6 %
+  Var a ε=0.5, p=4: C_req = 0.0614544, nächster Posten H469 κ(φ)-Ergebnis (0.06463), Abstand 4.91 %
+  Var a ε=0.5, p=5: C_req = 0.0916752, nächster Posten H469 κ(φ)-Ergebnis (0.06463), Abstand 41.8 %
+  Var a ε=0.5, p=6: C_req = 0.142456, nächster Posten QAM-Zweiring-Kalibrierkoeffizient (0.181447), Abstand 21.5 %
+  Var a ε=1.0, p=3: C_req = 0.210282, nächster Posten QAM-Zweiring-Kalibrierkoeffizient (0.181447), Abstand 15.9 %
+  Var a ε=1.0, p=4: C_req = 0.294085, nächster Posten k742-Ausgabe (0.3347), Abstand 12.1 %
+  Var a ε=1.0, p=5: C_req = 0.438705, nächster Posten k742-Ausgabe (0.3347), Abstand 31.1 %
+  Var a ε=1.0, p=6: C_req = 0.681711, nächster Posten k742-Ausgabe (0.3347), Abstand 104.0 %
+  Var b ε=0.5, p=3: C_req = 0.0753829, nächster Posten H469 κ(φ)-Ergebnis (0.06463), Abstand 16.6 %
+  Var b ε=0.5, p=4: C_req = 0.105425, nächster Posten H469 κ(φ)-Ergebnis (0.06463), Abstand 63.1 %
+  Var b ε=0.5, p=5: C_req = 0.157269, nächster Posten QAM-Zweiring-Kalibrierkoeffizient (0.181447), Abstand 13.3 %
+  Var b ε=0.5, p=6: C_req = 0.244383, nächster Posten QAM-Zweiring-Kalibrierkoeffizient (0.181447), Abstand 34.7 %
+  Var b ε=1.0, p=4: C_req = 0.542739, nächster Posten k742-Ausgabe (0.3347), Abstand 62.2 %
+  Var b ε=1.0, p=5: C_req = 0.809636, nächster Posten k742-Ausgabe (0.3347), Abstand 142.0 %
+  Var b ε=1.0, p=6: C_req = 1.25811, nächster Posten k742-Ausgabe (0.3347), Abstand 276.0 %
+
+Lesart (gegen die obige Tabelle geprüft):
+  1. Die GESTALT, nicht die GRÖSSE, ist das Problem: C_req(p)/C_req(1) = sech^{1−p}/p
+     ist analytisch exakt und bleibt für p = 2..4 im Faktor 0,93–1,62 — die Größe
+     bleibt bei den Posten-Werten; aber erst p ≥ p_min (1,63/2,08/2,24/3,05) liefert
+     ein MINIMUM. k798 antwortete auf die Größe, k801 auf die Gestalt — zusammen ist
+     es die vollständige Schließungsbedingung.
+  2. 16 von 24 (Fall, p)-Paaren erfüllen (S). Kleinste Größen-Abstände zu den vier
+     k798-Anker-Posten unter den (S)-Paaren: 4,91 % (Var a ε=½, p=4, gegen H469
+     0,06463) und 6,98 % (Var a ε=½, p=2, gegen k515 0,038) — Voröffnungen, KEINE
+     Treffer (Nullmodell-Behandlung nach k798 steht aus; hier nur 4 Anker statt des
+     vollen Pools 3589; Look-elsewhere: 24 (C,S)-Paare).
+  3. Die p=1-Zeile bestätigt die k798-Systematik als GESTALT-Spannung: die vier
+     Anker-Posten liegen mit 0,010–0,63 % praktisch AUF den sech-C_req-Werten —
+     genau der Gestalt, deren Schlussregel k799 als Maximum entlarvt hat. Jede
+     stabile ganzzahlige Gestalt (p ≥ p_min) verschiebt C_req um ≥ 4,9 % und gibt
+     die Prozent-Präzision der p=1-Übereinstimmung auf.
+  4. Grenzfälle: Var a ε=1 mit p=2 verletzt (S) um 4,8 %, Var b ε=1 mit p=3 um
+     1,9 % — p_min liegt knapp über den Ganzzahlen.
+
+k801 fertig (dps 30, V0 6+24 Prüfungen, Look-elsewhere 24 (C,S)-Paare).

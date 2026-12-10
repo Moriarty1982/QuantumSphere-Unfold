@@ -1,4 +1,34 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r64: k801 Gestalt-Kriterium — die Schließungsbedingung wird zweidimensional (Größe + Gestalt), zwei Voröffnungen (Punkt 118) · Mistral-Vibe-Session
+
+- **Anschluss:** „weiter“ nach v5-r63 — k799 hatte die H543-Schlussregel als instabil
+  entlarvt (gesetztes C erzeugt Maximum); k801 quantifiziert, welche fallenden Terme
+  die Stelle überhaupt ALS MINIMUM schließen können.
+- **Kriterium (Vorab-Protokoll G1–G8, dps 30, V0 37 Prüfungen 0 FAIL):**
+  (C) C_req(f) = E_int′(η_t)/|f′(η_t)| — Schließung; (S) f″/f′(η_t) < E_int″/E_int′ = −r
+  — Stabilität. Für sech^p(2η), p = 1..6 ganzzahlig: p_min = (sech² + r·tanh/2)/tanh² =
+  **1,6252 / 2,0809 / 2,2438 / 3,0505**. sech selbst (p=1, f″/f′ = −1,007) kann die
+  Stelle prinzipiell nie stabil schließen.
+- **Near-Invarianz der Größe:** C_req(p)/C_req(1) = sech^{1−p}(2η_t)/p analytisch exakt
+  (0,93/1,16/1,62 für p = 2/3/4) — die GESTALT, nicht die GRÖSSE, war das Problem.
+  k798 antwortete auf die Größe, k801 auf die Gestalt: zusammen die vollständige
+  Schließungsbedingung.
+- **Voröffnungen (keine Treffer):** 16 von 24 (Fall, p)-Paaren erfüllen (S); kleinste
+  Abstände zu den 4 k798-Anker-Posten: **4,91 %** (Var a ε=½, p=4, gegen H469 0,06463)
+  und **6,98 %** (Var a ε=½, p=2, gegen k515 0,038). Nullmodell-Behandlung nach k798
+  über den vollen Pool (3589) steht aus — **Rundeneinsatz nach Nutzer-Entscheid**.
+  Look-elsewhere: 24 (C,S)-Paare; Grenzfälle Var a ε=1 p=2 ((S) um 4,8 % verletzt),
+  Var b ε=1 p=3 (1,9 %).
+- **Gestalt-Spannung:** die Anker-Posten liegen mit 0,010–0,63 % praktisch AUF den
+  sech-C_req-Werten (p=1, Maximum ✗) — jede stabile Gestalt verschiebt C_req um ≥ 4,9 %
+  und gibt die Prozent-Präzision auf.
+- **H543:** Lücke bleibt; k801 liefert die exakte Form des Stabilitäts-Zusatzes für eine
+  künftige Schlussregel-Berichtigung (Nutzer-Entscheid steht weiterhin aus).
+- **Dateien:** `notes/research/op_stelle_aufbau_2026_12_09/{k801_gestalt_kriterium.py,
+  run/k801_out.txt, README.md (Nachtrag v5-r64)}`.
+- **Buchführung:** keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert;
+  nächste freie Nummern H544, k802, Punkt 119. AGENTS-Kette vorggerückt auf v5-r65.
+
 ## 10.12.2026 · v5-r63: k799+k800 Aufbau der schließenden Struktur — gesetztes C erzeugt Maximum, Kondensat-Minima am falschen Ort (Punkt 117) · Mistral-Vibe-Session
 
 - **Anschluss:** „hhm, vielleicht doch weiter aufbauen?“ nach der k798-Inventur — zwei
