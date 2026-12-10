@@ -1,0 +1,51 @@
+# Modell-Einsatz: welches Modell hat welchen Teil gearbeitet
+
+**Zweck:** Eine zentrale Tabelle, die je Forschungsteil vermerkt, welches
+Modell (mit Anbieter), in welcher Agent-/Oberflächen-Version und mit welcher
+Denktiefe (Reasoning Effort) daran gearbeitet hat. Sie wird **einmal hier
+gepflegt** und aus den Release-Notizen (`release/vX.Y.Z/README.md`) sowie den
+Runden-Einträgen in `Uebergabe.md` **referenziert**, nicht kopiert.
+
+**Pflegeregel (AGENTS.md, seit 10.12.2026):** Jeder Runden-Eintrag in
+`Uebergabe.md` nennt Modell, Version/Host und Denktiefe — im Kopf der Session
+oder als Verweis auf die Zeile hier. Neue Zeilen stehen unter dem Zeitraum,
+den sie betreffen; wird ein Modell-Level geändert, bekommt der betreffende
+Zeitraum eine eigene Zeile. Nicht dokumentierte Werte stehen ausdrücklich als
+„nicht dokumentiert" und werden nachgetragen, sobald sie bekannt sind — sie
+werden nicht geschätzt.
+
+**Denktiefe:** die Reasoning-Effort-Stufe des Modells (z. B. low/high/max),
+soweit sie steuerbar und gesetzt war. „Sitzungsstandard" heißt: der vom
+Agenten/Oberflächen-Default verwendete Wert, der im Sitzungsprotokoll nicht
+explizit notiert ist.
+
+## Seit v5.12.0 (veröffentlicht 7.12.2026) — Stand 10.12.2026
+
+| Zeitraum | Teil | Modell (Anbieter) | Agent / Oberfläche | Denktiefe | Beleg |
+|---|---|---|---|---|---|
+| 07.12.–08.12.2026 | Runden v5-r44 bis v5-r47 eingebaut (H530–H538, Punkte 69–94) | Claude (Modell im Übergabe-Kopf nicht dokumentiert) | Claude-Thread („Runde einbauen", „e8-Weg als Tunnelweg prüfen", „Erkundung: Frames im flachen Vier-Sektoren-Bild") | nicht dokumentiert | `Uebergabe.md`, Einträge 07.12.–08.12. |
+| 08.12.–09.12.2026 | Runde v5-r48 (Punkte 95–102, H539); Topologie-Prüfung für OP1; Aufbau der Stelle (k771–k773); Abschluss der Topologie-Teilfrage (Autor-Entscheidung) | Claude (Modell im Übergabe-Kopf nicht dokumentiert) | Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen" | nicht dokumentiert | `Uebergabe.md`, Einträge 08.12.–09.12. |
+| 09.12.2026 | e8-Tunnelweg, flache Frames, Rückwirkung, λ aus dem Lauf (Punkte 81–94, H537, H538) | Claude (Modell im Übergabe-Kopf nicht dokumentiert) | Claude-Threads | nicht dokumentiert | `Uebergabe.md`, Einträge 08.12. |
+| 10.12.2026 (früh) | Runde v5-r60 (k796 + k797, Punkte 114–115); Wolfram-Nachhol k771–k797 + I4-Erkundung | Claude (Modell im Übergabe-Kopf nicht dokumentiert) | Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen" | nicht dokumentiert | `Uebergabe.md`, Einträge 10.12. |
+| 10.12.2026 | Blinde Wolfram-Gegenproben zu k796/k774 (bestätigen PR-#899-Korrekturen); laufende Wolfram-Rechnungen des Autors parallel | ChatGPT (Modell nicht dokumentiert) | ChatGPT-App (Wolfram des Anbieters) | nicht dokumentiert | `Uebergabe.md`, r61-Eintrag |
+| 10.12.2026, Tag | Runden v5-r61 bis v5-r76 (H543-Registrierung, k798–k813: Inventur, Schließstruktur, Bombe-Menü/Waage, SymPy-Gegenproben, Ruhen am Ziel, Ruhekarte, ε*, Extremum am Ziel, Asymptotik) | GLM 5.3 Flash (Mistral Hosted, Alias `zai-glm-5-3-flash-vibe-free`) | Mistral Vibe (Vibe Desktop), Session e2bac19e | Sitzungsstandard bis zum Fix (10.12., ~00:48 UTC), danach **max** (Model-Override `~/.vibe/config.toml`); Normalverkehr lief nie mit „off/none" (Log-Verifikation im Tooling-Eintrag) | `Uebergabe.md`, r61–r76 |
+| 10.12.2026 | Wolfram-Schiene: W\|A-API-Anbindung mit `WOLFRAM_APP_ID`, MCP-Server v0.3.0 (5 Werkzeuge, Vibe + Codex registriert), check1–check4, Diagnoseketten `diag_*.py`, Parser-Lektionen | GLM 5.3 Flash (Mistral Hosted) | Mistral Vibe (Vibe Desktop), Session e2bac19e | wie Zeile oben | `Uebergabe.md`, r74-Nachtrag; `tools/wolfram-mcp/README.md` |
+| 10.12.2026, spät | Tooling: API-Fehler „reasoning_effort 'none'" behoben (Komprimierung sandte ungültiges Level; Fix: Model-Override mit `thinking = "max"`) | GLM 5.3 Flash (Mistral Hosted) | Mistral Vibe (Vibe Desktop) | max (seit dem Fix für neue Sitzungen) | `Uebergabe.md`, Tooling-Eintrag |
+| 10.12.2026, spät | **check5**: k812/k813-Anker in Wolfram nachgerechnet (10/10 PASS); Parser-Diagnose diag_check5a–e (Query-Längengrenze ~200 Zeichen); Release-Vorbereitung v5.13.0 | GLM 5.3 Flash (Mistral Hosted) | Mistral Vibe (Vibe Desktop), Session e2bac19e | max | `tools/wolfram-mcp/README.md` (fünfte Runde), Commit eafa6d6e |
+| laufend seit 07.12.2026 | Autor: eigene Runden, Korrekturen (PR #899, PR #831), Entscheidungen (H543-Registrierung, Topologie-Teilfrage), Freigaben | — (menschlicher Autor) | GitHub, ChatGPT-App, lokale Läufe | — | PRs, `Uebergabe.md` |
+
+## Vor v5.12.0 (historisch, nachgetragen aus `Uebergabe.md`)
+
+| Zeitraum | Teil | Modell (Anbieter) | Agent / Oberfläche | Denktiefe | Beleg |
+|---|---|---|---|---|---|
+| 21.11.–23.11.2026 | Sessions „Stand vom 22./23.11." | Claude Opus 5.5 (Anthropic) | Claude | nicht dokumentiert | `Uebergabe.md`, Stände vom 22./23.11. |
+| 21.11.2026 | Sessions vom 21.11. | Codex (Modell nicht dokumentiert) | Codex CLI | nicht dokumentiert | `Uebergabe.md`, Einträge 21.11. |
+| 25.10.–27.10.2026 | OP5-Serie (r69) | „ein weiteres Sprachmodell" (im r69-README nicht benannt) | — | nicht dokumentiert | Wiki `Forschungsstand.md`, r69 |
+
+## Offene Nachträge
+
+- Modellnamen der Claude-Threads und der ChatGPT-Nutzung im Zeitraum
+  07.12.–10.12.2026 nachtragen, sobald sie aus den Sitzungsprotokollen
+  greifbar sind.
+- Die Denktiefen der Nicht-Vibe-Sitzungen sind in deren Protokollen
+  ebenfalls nachzutragen (AGENTS-Regel gilt für alle künftigen Einträge).

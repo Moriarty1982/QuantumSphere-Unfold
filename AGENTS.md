@@ -111,6 +111,9 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
 - **Modellunabhängig arbeiten:** Ohne Shell oder GitHub-Zugang nennt das Modell die Befehle, und der Autor führt sie aus.
 - **Vorab-Notizen:** Jeder Test mit Entscheidungskriterium wird vor der Rechnung festgeschrieben und committet.
   Erkundungen ohne Vorab-Notiz heißen „Erkundung“.
+- **Modell-Attribution:** Jeder Runden-Eintrag in `Uebergabe.md` nennt das Modell, seine Version/den Host und die Denktiefe.
+  Zentrale Tabelle ist `llm/Modell-Einsatz.md` (einmalig pflegen, in Runden nur darauf verweisen). Undokumentierte Werte
+  werden als „nicht dokumentiert“ markiert, nicht geschätzt.
 - **Append-only:** Bestehende Runden werden nie umgeschrieben. Korrekturen kommen in eine neue Runde.
 - **Merges** auf `main`: PRs ohne Rückfrage mergen, sobald die CI grün ist, und danach kurz melden (Dauerauftrag des Autors vom
   26./27.11.2026). Ist keine CI gelaufen oder ist sie rot, nur mit ausdrücklicher Freigabe.
