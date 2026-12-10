@@ -104,6 +104,21 @@ Wolfram|Alpha-API (`api.wolframalpha.com`) ist eine andere Tür als
   sech 2η_t = 0.5362789862 (diff 1,7e-11), ε*_b = 1.6244387544037189413
   (diff 0,0 — alle 19 Dokumentstellen exakt), η_min(½) und η_min(1) PASS.
   Protokoll: `run/wolfram_check1_out.txt`.
+- **Zweite Runde — B-Anker der Bombe: 2/2 PASS** (`wolfram_check2_b_anker.py`,
+  Protokoll `run/wolfram_check2_b_anker_out.txt`): die beiden schärften
+  k809/k810-Anker wurden von Wolfram komplett nachgerechnet — zwei exakte
+  Spaltensummen, analytischer Ab, Kombination, alles in Wolfram (exakte
+  Brüche, N 30): **B(15, ½) = 0.943830104315** und **B(8, 1) = 0.926750202388**
+  — beide 12-stelligen Werte der EXAKT-Methode auf die letzte Stelle
+  reproduziert (diff 4,3e-9 / 2,4e-9 gegen die 8-stellige Dokumentnotierung,
+  tol 5e-8). Damit ist der Kern des Wolfram-Merkzettels (k808/k809/k810)
+  nachgeholt.
+- **Parser-Grenze (betriebswichtig):** W|A-Freiform zerlegt große
+  geschachtelte Ausdrücke (Eigendarstellung mit drei Wurzeln →
+  `success=false`, didyoumean-Zerfall in „Sqrt 7640219“). Workaround:
+  algebraisch kompakte Form senden — (√λ₊+√λ₋)/2 = √(s+2√det)/2 mit
+  det = ω²m²−ε² (eine Schachtelung statt dreien); damit gehen Einzeltern
+  und Summen k=1..15 durch. Identität lokal auf 15 Stellen verifiziert.
 
 ### Präzisionsfalle (gemessen)
 
