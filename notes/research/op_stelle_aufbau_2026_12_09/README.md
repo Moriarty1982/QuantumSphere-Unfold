@@ -875,3 +875,59 @@ exakte Grenze (H74 1.2386, Var-b 1.6244, Var-a 1.8647).
 Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
 unverändert; nächste freie Nummern H544, k807, Punkt 124. Protokoll:
 `run/k806_out.txt`.
+
+## Nachtrag (10.12.2026): Runde v5-r70 — Rechnung k807 — SymPy-Gegenprobe der k800–k806-Konstanten: 23/23 PASS, zwei Lektüre-Berichtigungen, ein Neuwert (Punkt 124)
+
+Wolfram bleibt blockiert (alle Quellen nur 15.0/1.14.0; Legacy-Auth abgeschaltet,
+Diagnose in `tools/wolfram-mcp/README.md`) — die Werkzeugwahl fiel auf **SymPy**
+als unabhängige zweite Implementierung: dps 50 statt 30, symbolische
+Differentiation (sympy.diff) statt rein numerisch, 3×3-Eigenwerte über
+charakteristisches Polynom + nroots statt eigsy. Keine Imports aus den
+k804/k806-Skripten. Vorab-Notiz vor dem Lauf committet (8568fe3e).
+
+### Ergebnis
+
+**23/23 Prüfungen PASS** (Protokoll `run/k807_out.txt`):
+
+- P1 Konstanten: γ_L = 1.86470107121, sinh 2η_t = 1.57388375840,
+  x_t = 0.536278986183, H74 = 1.23855504248.
+- P2 ε*_b = 1.6244387544037189413 — symbolisch aus det = 0 hergeleitet
+  (sympy.solve → m·√v/√(v+1)); Identität mit der geschlossenen Form exakt.
+- P3 η_min(½) = 0.44068679, η_min(1) = 0.57310792.
+- P4 bare-Slope-Differenz 1.1045058492434585019 — symbolisch differenziert,
+  |diff| = 2.2e-20.
+- P6 Leiter: E_W′ = 2.31302058468 (ε=½), 3.01121679318 (ε=1); Eintrittspunkte
+  η_e(8) = 0.603119862, η_e(9) = 0.678260741 (k806 V0-2).
+- P7 Var-b: E_int′ und E_tot′ in beiden Konventionen auf ≤ 4.7e-8 reproduziert
+  (charpoly/nroots statt eigsy — die 3×3-Maschine ist damit
+  implementierungsunabhängig bestätigt).
+- P8 Hierarchie H74 < ε*_b < γ_L exakt.
+
+### Zwei Berichtigungen der Runde
+
+(1) **Gate-Lektüre (k806-Kommentar irreführend):** `eta_entry` gibt für
+x = ε(n+τ)/4 < 1 den Wert −1 zurück — das Gate ist damit ab η = 0 offen (das
+k800-Gate ω·m > ε ist dann immer erfüllt); der Kommentar „Gate nie offen" im
+Code irreführt. Die erste Auswertung ohne diese Gates lieferte 8 FAILs (E_W′
+2.017/2.820 statt 2.313/3.011); mit korrekter Arithmetik PASS. Die
+dokumentierten Werte k806/k804 sind unverändert richtig.
+
+(2) **P5 fehlzuschrieben (Vorab-Notiz):** 0.30311485 ist E_int′ der
+3×3-Maschine (k771-Konvention, ε=1 — dort P7b, PASS mit 3.9e-9), NICHT die
+2×2-Paar-Ableitung. Die wahre Paar-Ableitung (ω=1, ε=1) ist ein **Neuwert**:
+E_int′(η_t) = 0.1642440641 (symbolisch und zentrale Differenz stimmen auf
+1.8e-11 überein; Konvergenz d = 1e-3 → 1e-5 bestätigt). Die Doku-k771-Lücke
+0.303185 vs. 0.30311485 beträgt 7.0e-5 (Altnotiz-Präzision).
+
+### Urteil der Runde
+
+Die k800–k806-Konstanten sind **implementierungsunabhängig bestätigt** — die
+SymPy-Kette (dps 50, charpoly/nroots) reproduziert den mpmath-Harness
+(dps 30, eigsy) überall innerhalb der Toleranzen. Kein Befund gegen die
+Maschinen-Definitionen; die zwei Berichtigungen betreffen einen Kommentar und
+eine Zuordnung, keine Zahlen. B-Stationarität (k806 L3) bleibt ausgeschlossen
+und ist der k808-Kandidat.
+
+Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+unverändert; nächste freie Nummern H545, k808, Punkt 125. Protokoll:
+`run/k807_out.txt`.

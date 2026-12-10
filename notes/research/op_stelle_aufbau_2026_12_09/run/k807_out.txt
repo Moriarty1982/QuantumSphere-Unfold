@@ -1,0 +1,57 @@
+==========================================================================
+k807 SymPy-Gegenprobe — dps 50, 3x3-Eigenwerte ueber charpoly/nroots
+Vorab-Protokoll: Vorab_k807_sympy_gegenprobe.md (Commit 8568fe3e, vor dem Lauf)
+==========================================================================
+
+P1  Konstanten (SymPy evalf, dps 50):
+  P1a cosh 2eta_t = gamma_L: berechnet=1.86470107121  erwartet=1.8647011  |diff|=2.879e-08  tol=5.0e-07  ->  PASS
+  P1b sinh 2eta_t: berechnet=1.57388375840  erwartet=1.5738837584  |diff|=1.480e-14  tol=1.0e-09  ->  PASS
+  P1c sech 2eta_t = x_t: berechnet=0.536278986183  erwartet=0.5362789862  |diff|=1.726e-11  tol=1.0e-09  ->  PASS
+  P1d H74 = 1/2 sinh^2 2eta_t: berechnet=1.23855504248  erwartet=1.2385550  |diff|=4.248e-08  tol=5.0e-07  ->  PASS
+
+P2  eps*_b: symbolische Herleitung aus det(K) = 0:
+  solve(det=0, eps) -> [m*sqrt(v)/sqrt(v + 1)]
+  P2  eps*_b: berechnet=1.62443875440  erwartet=1.6244387544037189413  |diff|=4.506e-20  tol=1.0e-09  ->  PASS
+  P2' Identitaet beider Formen: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-40  ->  PASS
+
+P3  eta_min(eps) = 1/2 asinh(sqrt(2 eps)):
+  P3a eta_min(eps=1/2): berechnet=0.440686793510  erwartet=0.44069  |diff|=3.206e-06  tol=5.0e-06  ->  PASS
+  P3b eta_min(eps=1): berechnet=0.573107917390  erwartet=0.57311  |diff|=2.083e-06  tol=5.0e-06  ->  PASS
+
+P4  bare-Slopes, sympy.diff (symbolisch):
+  d(bare804)/deta = 2*cosh(2*eta)
+  d(bare771)/deta = sinh(2*eta) + sqrt(2)*cosh(2*eta)/(2*sqrt(sinh(2*eta)))
+  P4 bare-Slope-Differenz am Ziel: berechnet=1.10450584924  erwartet=1.1045058492434585019  |diff|=2.170e-20  tol=1.0e-09  ->  PASS
+
+P5  Paar-Maschine (omega=1, eps=1):
+  Paar E_int'(eta_t) zentrale Differenz: 0.164244064138
+  Paar E_int'(eta_t) symbolisch:         0.164244064120
+  Paar E_int(eta_t)  (Energie):          -0.05169148991526077  (Neuwert, kein Vorgängerwert)
+  BERICHTIGUNG zur Vorab-Notiz P5: 0.3031149/0.303185 gehoert zur 3x3-k771-
+  Ableitung (P7b, PASS, |diff|=3.9e-9); die 2x2-Paar-Ableitung ist undokumentiert.
+  P5a Paar: symbolisch vs. zentrale Differenz: berechnet=1.80371905066E-11  erwartet=0  |diff|=1.804e-11  tol=1.0e-09  ->  PASS
+  Abstand Doku k771 (0.303185) zur exakten 3x3-k771-Ableitung (0.30311485, P7b): 7.015e-05  (Altnotiz-Praezision)
+
+P6  Leiter E_W'(eta_t) (Gates offen <=> x <= m, x<1 ab Anfang offen):
+  P6a E_W'(eta_t, eps=1/2): berechnet=2.31302058468  erwartet=2.3130206  |diff|=1.532e-08  tol=5.0e-07  ->  PASS
+  P6b E_W'(eta_t, eps=1): berechnet=3.01121679318  erwartet=3.0112168  |diff|=6.816e-09  tol=5.0e-07  ->  PASS
+  P6c eta_entry(8, eps=1)  [k804: 0.603120]: berechnet=0.603119862337  erwartet=0.60311986  |diff|=2.337e-09  tol=5.0e-08  ->  PASS
+  P6d eta_entry(9, eps=1)  [k804: 0.678261]: berechnet=0.678260741167  erwartet=0.67826074  |diff|=1.167e-09  tol=5.0e-08  ->  PASS
+
+P7  Var-b 3x3 (charpoly + nroots, dps 50):
+  E_tot'(conv) = E_int'(conv) + E_W';  E_int'(conv) = E_diag' - bare'(conv)
+  P7a eps=1/2: E_int'(k804): berechnet=-1.04562696105  erwartet=-1.045627  |diff|=3.895e-08  tol=5.0e-07  ->  PASS
+  P7b eps=1/2: E_int'(k771): berechnet=0.0588788881917  erwartet=0.058878888  |diff|=1.917e-10  tol=5.0e-07  ->  PASS
+  P7c eps=1/2: E_tot'(k804): berechnet=1.26739362362  erwartet=1.2673936  |diff|=2.362e-08  tol=5.0e-07  ->  PASS
+  P7d eps=1/2: E_tot'(k771): berechnet=2.37189947287  erwartet=2.3718995  |diff|=2.713e-08  tol=5.0e-07  ->  PASS
+  P7a eps=1: E_int'(k804): berechnet=-0.801390995298  erwartet=-0.801391  |diff|=4.702e-09  tol=5.0e-07  ->  PASS
+  P7b eps=1: E_int'(k771): berechnet=0.303114853945  erwartet=0.30311485  |diff|=3.945e-09  tol=5.0e-07  ->  PASS
+  P7c eps=1: E_tot'(k804): berechnet=2.20982579789  erwartet=2.2098258  |diff|=2.114e-09  tol=5.0e-07  ->  PASS
+  P7d eps=1: E_tot'(k771): berechnet=3.31433164713  erwartet=3.3143316  |diff|=4.713e-08  tol=5.0e-07  ->  PASS
+
+P8  Deckel-Hierarchie am Ziel:
+  H74=1.2385550424776314866466178524176028577431008286391  <  eps*_b=1.6244387544037189413450640280016020819435409909432  <  gamma_L=1.8647010712055868214415182699502989128776715631494  ->  PASS
+
+==========================================================================
+Ergebnis: 23/23 Pruefungen PASS
+Ausgeschlossener Umfang: B-Stationaritaet (k806 L3) -> k808-Kandidat.

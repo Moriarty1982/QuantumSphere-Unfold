@@ -1,4 +1,38 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r70: k807 SymPy-Gegenprobe der k800–k806-Konstanten — 23/23 PASS, zwei Berichtigungen, ein Neuwert (Punkt 124) · Mistral-Vibe-Session
+
+- **Auftrag:** die gemerkten Wolfram-Gegenproben nachholen, nachdem Wolfram
+  blockiert bleibt (nur 15.0/1.14.0 überall, Legacy-Auth abgeschaltet);
+  Werkzeugwahl per Nutzer-Entscheid: **SymPy** als unabhängige zweite
+  Implementierung. Vorab-Notiz vor dem Lauf committet (8568fe3e).
+  RAM 11,3/31,1 GB.
+- **Unabhängigkeit:** dps 50 statt 30, sympy.diff symbolisch statt rein
+  numerisch, 3×3-Eigenwerte über charakteristisches Polynom + nroots statt
+  eigsy; keine Imports aus k804/k806-Skripten.
+- **Ergebnis: 23/23 PASS** (run/k807_out.txt): P1 Konstanten exakt; P2
+  ε*_b = 1.6244387544037189413 symbolisch aus det = 0; P3 η_min; P4
+  bare-Slope-Differenz 1.1045058492434585019 symbolisch (2,2·10⁻²⁰); P6
+  E_W′ = +2.31302058468/+3.01121679318, η_e(8)/η_e(9) gegen k806 V0-2; P7
+  Var-b E_int′/E_tot′ beide Konventionen ≤ 4,7·10⁻⁸; P8 Hierarchie exakt.
+- **Berichtigung 1 (Gate-Lektüre):** k806-Kommentar „Gate nie offen“
+  irreführt — eta_entry gibt für x < 1 −1 zurück, das Gate ist ab η = 0 offen
+  (k800-Gate ω·m > ε dann immer erfüllt). Erste Auswertung ohne diese Gates:
+  8 FAILs (E_W′ 2.017/2.820); mit korrekter Arithmetik PASS. Dokumentierte
+  Werte k806/k804 unverändert richtig.
+- **Berichtigung 2 (P5-Zuordnung):** 0.30311485 ist E_int′ der 3×3 (k771,
+  ε=1; P7b PASS 3,9·10⁻⁹), nicht die 2×2-Paar-Ableitung. Paar-Neuwert:
+  E_int′(ω=1, ε=1) = 0.1642440641 (symbolisch vs. zentral 1,8·10⁻¹¹;
+  Konvergenz d = 1e-3 → 1e-5). Doku-k771-Lücke 0.303185 vs. 0.30311485 =
+  7,0·10⁻⁵ (Altnotiz-Präzision).
+- **Urteil:** die k800–k806-Konstanten sind implementierungsunabhängig
+  bestätigt (SymPy dps 50/charpoly vs. mpmath dps 30/eigsy); kein Befund
+  gegen die Maschinen-Definitionen. B-Stationarität (k806 L3) ausgeschlossen
+  → k808-Kandidat.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k808, Punkt 125.
+  Wolfram-Merkzettel bleibt stehen (Nachholung, sobald Wolfram einen
+  funktionierenden Client liefert).
+
 ## 10.12.2026 · v5-r69: k806 Bombe als Waage (Stufe 2) — Balance real, aber sie pinnt nichts; zwei Berichtigungen (Punkt 123) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter“ nach k805 = Stufe 2 der Bombe: hydrostatische Balance
