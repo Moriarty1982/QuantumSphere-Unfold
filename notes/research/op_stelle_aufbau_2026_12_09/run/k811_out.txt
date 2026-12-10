@@ -1,0 +1,185 @@
+==========================================================================
+k811 Registerbreiten-Konditionierung: B(119, eps) = 1 — Route
+'Leiterende' (dritte Stufe-3-Route), dps 50, EXAKT-Methode.
+Vorab-Protokoll: Vorab_k811_registerbreite.md (Commit 46e45982, vor dem Lauf)
+==========================================================================
+
+Domain: eps_lo = 4*gamma_L/(120+tau) = 0.062531664,  eps*_b = 1.624438754
+
+V1  k808/k809/k810-Referenzen (tol 5e-8):
+  V1a B(15, 1/2): berechnet=0.943830104315  erwartet=0.94383010  |diff|=4.315e-09  tol=5.0e-08  ->  PASS
+  V1b B(8, 1): berechnet=0.926750202388  erwartet=0.92675020  |diff|=2.388e-09  tol=5.0e-08  ->  PASS
+
+V2  k810-Link (tol 5e-8):
+  V2  B(119, 0.2): berechnet=0.999107511088  erwartet=0.99910751  |diff|=1.088e-09  tol=5.0e-08  ->  PASS
+
+V3  Ab analytisch == pair_eint am Eintritt (tol 1e-20):
+  V3 eps=0.5 n=49: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  V3 eps=1 n=20: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  V3 eps=0.3 n=30: berechnet=3.65565637751E-26  erwartet=0  |diff|=3.656e-26  tol=1.0e-20  ->  PASS
+
+Q1  Scan von g(eps) = B(119, eps) - 1 ueber 25 lineare Punkte in [eps_lo, eps*_b]:
+  eps=0.062531664  g = -0.0117223090
+  eps=0.12761113  g = -0.00381449679
+  eps=0.19269059  g = -0.00109116947
+  eps=0.25777005  g = 0.000291795384
+  eps=0.32284951  g = 0.00112946376
+  eps=0.38792897  g = 0.00169155197
+  eps=0.45300844  g = 0.00209497633
+  eps=0.51808790  g = 0.00239867384
+  eps=0.58316736  g = 0.00263559113
+  eps=0.64824682  g = 0.00282559374
+  eps=0.71332628  g = 0.00298137430
+  eps=0.77840575  g = 0.00311142308
+  eps=0.84348521  g = 0.00322163484
+  eps=0.90856467  g = 0.00331623057
+  eps=0.97364413  g = 0.00339831241
+  eps=1.0387236  g = 0.00347021143
+  eps=1.1038031  g = 0.00353371329
+  eps=1.1688825  g = 0.00359020899
+  eps=1.2339620  g = 0.00364079821
+  eps=1.2990414  g = 0.00368636184
+  eps=1.3641209  g = 0.00372761381
+  eps=1.4292004  g = 0.00376513887
+  eps=1.4942798  g = 0.00379942057
+  eps=1.5593593  g = 0.00383086223
+  eps=1.6244388  g = 0.00385980293
+
+  Vorzeichenwechsel: 1
+  Wurzel 1: eps* = 0.240736559995722  (g = 1.81307E-15, B(119) = 1.00000000000)
+
+Q2  eta_Ruhe(eps*) = [eta_e(119, eps*), eta_e(120, eps*))  + Skalenvergleich:
+  Wurzel 1: eps* = 0.240736559995722
+    eta_Ruhe in [1.325444403, 1.329695676),  Mitte = 1.327570040
+    naechste eta-Skala: pi*x_t/2, |diff| = 0.485185
+
+Q2' eps* vs. dokumentierte eps-Skalen {1/2, 1, H74, eps*_b, gamma_L}:
+  Wurzel 1: eps* = 0.240736559995722  naechste eps-Skala: 1/2 = 0.5000000000, |diff| = 0.259263
+  Look-elsewhere: 1 Wurzel x (5 eta- + 5 eps-Skalen); Zufallstreffer
+  sind a-priori plausibel, nur strukturell begruendete Treffer zaehlen.
+
+Q3  Schwellenfamilie eps_n = 4*gamma_L/(n+tau) in der Domain (Menü, kein Schließungsanspruch):
+  n=  6: eps_6 = 1.4125351  (naechste Skala H74, |diff| = 0.173980)
+  n=  7: eps_7 = 1.1876249  (naechste Skala H74, |diff| = 0.0509302)
+  n=  8: eps_8 = 1.0244994  (naechste Skala 1, |diff| = 0.0244994)
+  n=  9: eps_9 = 0.90077412  (naechste Skala 1, |diff| = 0.0992259)
+  n= 10: eps_10 = 0.80371253  (naechste Skala 1, |diff| = 0.196287)
+  n= 11: eps_11 = 0.72553371  (naechste Skala 1/2, |diff| = 0.225534)
+  n= 12: eps_12 = 0.66121584  (naechste Skala 1/2, |diff| = 0.161216)
+  n= 13: eps_13 = 0.60737282  (naechste Skala 1/2, |diff| = 0.107373)
+  n= 14: eps_14 = 0.56163843  (naechste Skala 1/2, |diff| = 0.0616384)
+  n= 15: eps_15 = 0.52230921  (naechste Skala 1/2, |diff| = 0.0223092)
+  n= 16: eps_16 = 0.48812765  (naechste Skala 1/2, |diff| = 0.0118724)
+  n= 17: eps_17 = 0.45814519  (naechste Skala 1/2, |diff| = 0.0418548)
+  n= 18: eps_18 = 0.43163283  (naechste Skala 1/2, |diff| = 0.0683672)
+  n= 19: eps_19 = 0.40802109  (naechste Skala 1/2, |diff| = 0.0919789)
+  n= 20: eps_20 = 0.38685865  (naechste Skala 1/2, |diff| = 0.113141)
+  n= 21: eps_21 = 0.36778319  (naechste Skala 1/2, |diff| = 0.132217)
+  n= 22: eps_22 = 0.35050051  (naechste Skala 1/2, |diff| = 0.149500)
+  n= 23: eps_23 = 0.33476919  (naechste Skala 1/2, |diff| = 0.165231)
+  n= 24: eps_24 = 0.32038935  (naechste Skala 1/2, |diff| = 0.179611)
+  n= 25: eps_25 = 0.30719398  (naechste Skala 1/2, |diff| = 0.192806)
+  n= 26: eps_26 = 0.29504253  (naechste Skala 1/2, |diff| = 0.204957)
+  n= 27: eps_27 = 0.28381583  (naechste Skala 1/2, |diff| = 0.216184)
+  n= 28: eps_28 = 0.27341219  (naechste Skala 1/2, |diff| = 0.226588)
+  n= 29: eps_29 = 0.26374430  (naechste Skala 1/2, |diff| = 0.236256)
+  n= 30: eps_30 = 0.25473677  (naechste Skala 1/2, |diff| = 0.245263)
+  n= 31: eps_31 = 0.24632419  (naechste Skala 1/2, |diff| = 0.253676)
+  n= 32: eps_32 = 0.23844948  (naechste Skala 1/2, |diff| = 0.261551)
+  n= 33: eps_33 = 0.23106267  (naechste Skala 1/2, |diff| = 0.268937)
+  n= 34: eps_34 = 0.22411978  (naechste Skala 1/2, |diff| = 0.275880)
+  n= 35: eps_35 = 0.21758194  (naechste Skala 1/2, |diff| = 0.282418)
+  n= 36: eps_36 = 0.21141473  (naechste Skala 1/2, |diff| = 0.288585)
+  n= 37: eps_37 = 0.20558749  (naechste Skala 1/2, |diff| = 0.294412)
+  n= 38: eps_38 = 0.20007287  (naechste Skala 1/2, |diff| = 0.299927)
+  n= 39: eps_39 = 0.19484637  (naechste Skala 1/2, |diff| = 0.305154)
+  n= 40: eps_40 = 0.18988598  (naechste Skala 1/2, |diff| = 0.310114)
+  n= 41: eps_41 = 0.18517188  (naechste Skala 1/2, |diff| = 0.314828)
+  n= 42: eps_42 = 0.18068617  (naechste Skala 1/2, |diff| = 0.319314)
+  n= 43: eps_43 = 0.17641265  (naechste Skala 1/2, |diff| = 0.323587)
+  n= 44: eps_44 = 0.17233662  (naechste Skala 1/2, |diff| = 0.327663)
+  n= 45: eps_45 = 0.16844468  (naechste Skala 1/2, |diff| = 0.331555)
+  n= 46: eps_46 = 0.16472465  (naechste Skala 1/2, |diff| = 0.335275)
+  n= 47: eps_47 = 0.16116538  (naechste Skala 1/2, |diff| = 0.338835)
+  n= 48: eps_48 = 0.15775667  (naechste Skala 1/2, |diff| = 0.342243)
+  n= 49: eps_49 = 0.15448916  (naechste Skala 1/2, |diff| = 0.345511)
+  n= 50: eps_50 = 0.15135426  (naechste Skala 1/2, |diff| = 0.348646)
+  n= 51: eps_51 = 0.14834406  (naechste Skala 1/2, |diff| = 0.351656)
+  n= 52: eps_52 = 0.14545126  (naechste Skala 1/2, |diff| = 0.354549)
+  n= 53: eps_53 = 0.14266912  (naechste Skala 1/2, |diff| = 0.357331)
+  n= 54: eps_54 = 0.13999142  (naechste Skala 1/2, |diff| = 0.360009)
+  n= 55: eps_55 = 0.13741238  (naechste Skala 1/2, |diff| = 0.362588)
+  n= 56: eps_56 = 0.13492665  (naechste Skala 1/2, |diff| = 0.365073)
+  n= 57: eps_57 = 0.13252925  (naechste Skala 1/2, |diff| = 0.367471)
+  n= 58: eps_58 = 0.13021556  (naechste Skala 1/2, |diff| = 0.369784)
+  n= 59: eps_59 = 0.12798127  (naechste Skala 1/2, |diff| = 0.372019)
+  n= 60: eps_60 = 0.12582235  (naechste Skala 1/2, |diff| = 0.374178)
+  n= 61: eps_61 = 0.12373507  (naechste Skala 1/2, |diff| = 0.376265)
+  n= 62: eps_62 = 0.12171591  (naechste Skala 1/2, |diff| = 0.378284)
+  n= 63: eps_63 = 0.11976159  (naechste Skala 1/2, |diff| = 0.380238)
+  n= 64: eps_64 = 0.11786904  (naechste Skala 1/2, |diff| = 0.382131)
+  n= 65: eps_65 = 0.11603537  (naechste Skala 1/2, |diff| = 0.383965)
+  n= 66: eps_66 = 0.11425788  (naechste Skala 1/2, |diff| = 0.385742)
+  n= 67: eps_67 = 0.11253402  (naechste Skala 1/2, |diff| = 0.387466)
+  n= 68: eps_68 = 0.11086141  (naechste Skala 1/2, |diff| = 0.389139)
+  n= 69: eps_69 = 0.10923779  (naechste Skala 1/2, |diff| = 0.390762)
+  n= 70: eps_70 = 0.10766104  (naechste Skala 1/2, |diff| = 0.392339)
+  n= 71: eps_71 = 0.10612917  (naechste Skala 1/2, |diff| = 0.393871)
+  n= 72: eps_72 = 0.10464027  (naechste Skala 1/2, |diff| = 0.395360)
+  n= 73: eps_73 = 0.10319257  (naechste Skala 1/2, |diff| = 0.396807)
+  n= 74: eps_74 = 0.10178438  (naechste Skala 1/2, |diff| = 0.398216)
+  n= 75: eps_75 = 0.10041411  (naechste Skala 1/2, |diff| = 0.399586)
+  n= 76: eps_76 = 0.099080246  (naechste Skala 1/2, |diff| = 0.400920)
+  n= 77: eps_77 = 0.097781351  (naechste Skala 1/2, |diff| = 0.402219)
+  n= 78: eps_78 = 0.096516072  (naechste Skala 1/2, |diff| = 0.403484)
+  n= 79: eps_79 = 0.095283119  (naechste Skala 1/2, |diff| = 0.404717)
+  n= 80: eps_80 = 0.094081270  (naechste Skala 1/2, |diff| = 0.405919)
+  n= 81: eps_81 = 0.092909362  (naechste Skala 1/2, |diff| = 0.407091)
+  n= 82: eps_82 = 0.091766290  (naechste Skala 1/2, |diff| = 0.408234)
+  n= 83: eps_83 = 0.090651004  (naechste Skala 1/2, |diff| = 0.409349)
+  n= 84: eps_84 = 0.089562501  (naechste Skala 1/2, |diff| = 0.410438)
+  n= 85: eps_85 = 0.088499828  (naechste Skala 1/2, |diff| = 0.411500)
+  n= 86: eps_86 = 0.087462078  (naechste Skala 1/2, |diff| = 0.412538)
+  n= 87: eps_87 = 0.086448382  (naechste Skala 1/2, |diff| = 0.413552)
+  n= 88: eps_88 = 0.085457915  (naechste Skala 1/2, |diff| = 0.414542)
+  n= 89: eps_89 = 0.084489888  (naechste Skala 1/2, |diff| = 0.415510)
+  n= 90: eps_90 = 0.083543545  (naechste Skala 1/2, |diff| = 0.416456)
+  n= 91: eps_91 = 0.082618167  (naechste Skala 1/2, |diff| = 0.417382)
+  n= 92: eps_92 = 0.081713064  (naechste Skala 1/2, |diff| = 0.418287)
+  n= 93: eps_93 = 0.080827578  (naechste Skala 1/2, |diff| = 0.419172)
+  n= 94: eps_94 = 0.079961077  (naechste Skala 1/2, |diff| = 0.420039)
+  n= 95: eps_95 = 0.079112957  (naechste Skala 1/2, |diff| = 0.420887)
+  n= 96: eps_96 = 0.078282641  (naechste Skala 1/2, |diff| = 0.421717)
+  n= 97: eps_97 = 0.077469572  (naechste Skala 1/2, |diff| = 0.422530)
+  n= 98: eps_98 = 0.076673219  (naechste Skala 1/2, |diff| = 0.423327)
+  n= 99: eps_99 = 0.075893071  (naechste Skala 1/2, |diff| = 0.424107)
+  n=100: eps_100 = 0.075128640  (naechste Skala 1/2, |diff| = 0.424871)
+  n=101: eps_101 = 0.074379455  (naechste Skala 1/2, |diff| = 0.425621)
+  n=102: eps_102 = 0.073645063  (naechste Skala 1/2, |diff| = 0.426355)
+  n=103: eps_103 = 0.072925033  (naechste Skala 1/2, |diff| = 0.427075)
+  n=104: eps_104 = 0.072218945  (naechste Skala 1/2, |diff| = 0.427781)
+  n=105: eps_105 = 0.071526400  (naechste Skala 1/2, |diff| = 0.428474)
+  n=106: eps_106 = 0.070847010  (naechste Skala 1/2, |diff| = 0.429153)
+  n=107: eps_107 = 0.070180406  (naechste Skala 1/2, |diff| = 0.429820)
+  n=108: eps_108 = 0.069526229  (naechste Skala 1/2, |diff| = 0.430474)
+  n=109: eps_109 = 0.068884135  (naechste Skala 1/2, |diff| = 0.431116)
+  n=110: eps_110 = 0.068253792  (naechste Skala 1/2, |diff| = 0.431746)
+  n=111: eps_111 = 0.067634881  (naechste Skala 1/2, |diff| = 0.432365)
+  n=112: eps_112 = 0.067027093  (naechste Skala 1/2, |diff| = 0.432973)
+  n=113: eps_113 = 0.066430132  (naechste Skala 1/2, |diff| = 0.433570)
+  n=114: eps_114 = 0.065843710  (naechste Skala 1/2, |diff| = 0.434156)
+  n=115: eps_115 = 0.065267551  (naechste Skala 1/2, |diff| = 0.434732)
+  n=116: eps_116 = 0.064701387  (naechste Skala 1/2, |diff| = 0.435299)
+  n=117: eps_117 = 0.064144962  (naechste Skala 1/2, |diff| = 0.435855)
+  n=118: eps_118 = 0.063598025  (naechste Skala 1/2, |diff| = 0.436402)
+  n=119: eps_119 = 0.063060337  (naechste Skala 1/2, |diff| = 0.436940)
+  n=120: eps_120 = 0.062531664  (naechste Skala 1/2, |diff| = 0.437468)
+  Bester: n=16, eps_16 = 0.4881276495, |diff| zu 1/2: 0.0118724  (deskriptiv, kein Befund-Kriterium)
+
+==========================================================================
+Ergebnis: 6/6 Pruefungen PASS
+Route 'Leiterende': 1 Wurzel(n) B(119, eps) = 1 — Vergleich mit dokumentierten Skalen siehe Q2/Q2'.
+Einordnung: konditionale Schliessungsbedingung (Stufe 3) — ein Treffer
+auf dokumentierter Skala waere der erste eps-Kandidat; OP1 sonst weiter
+offen.
+offen.

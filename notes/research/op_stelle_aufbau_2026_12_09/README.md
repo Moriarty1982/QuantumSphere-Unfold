@@ -1055,3 +1055,42 @@ diskret); ε-Gitter 10 Werte; N_MAX = 120; ε ≤ ε*_b.
 Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
 unverändert; nächste freie Nummern H545, k811, Punkt 128. Protokoll:
 `run/k810_out.txt`.
+
+## 10.12.2026 · v5-r74: k811 Registerbreiten-Konditionierung (Punkt 128)
+
+- **Auftrag:** „weiter“ nach k810 — dritte, strukturell andere Stufe-3-Route
+  (nach k809 „Ruhen am Ziel“ = geleert und Z1/N_gate = offen): Konditionalisierung
+  am **dokumentierten Leiterende N_MAX = 120** statt am Ziel. Vorab-Notiz vor
+  dem Lauf committet (46e45982). RAM 9/31,1 GB.
+- **Setup:** g(ε) = B(119, ε) − 1; EXAKT-Methode wie k808/k809/k810 (dps 50,
+  keine Imports aus k806–k810); Scan 25 lineare ε-Punkte in
+  [4γ_L/(120+τ), ε*_b] + Bisektion (tol ε 1e-12); Anker vorab fixiert.
+- **Anker 6/6 PASS:** V1a B(15, ½) = 0.943830104315, V1b B(8, 1) =
+  0.926750202388 (≤ 4,3e-9); V2 B(119, 0.2) = 0.999107511088 (k810-Link,
+  1,1e-9); V3 Ab-Identität ≤ 3,7e-26.
+- **Hauptergebnis:** genau EIN Vorzeichenwechsel, g(ε) monoton wachsend über
+  die ganze Domain: **ε* = 0.240736559995722** (B(119) = 1.00000000000,
+  g = 1,8e-15). η_Ruhe(ε*) ∈ [1.325444403, 1.329695676), Mitte 1.327570040 —
+  am oberen Rand des k810-Ruhefensters (glatte Fortsetzung des ε-Zugs).
+- **Skalenvergleich:** ε* trifft KEINE dokumentierte ε-Skala (nächste ½,
+  |diff| = 0.259); η_Ruhe-Mitte trifft keine η-Skala (nächste π·x_t/2,
+  |diff| = 0.485). Look-elsewhere: 1 Wurzel × (5 η- + 5 ε-Skalen).
+- **Q3 (Menü, deskriptiv):** Schwellenfamilie ε_n = 4γ_L/(n+τ), n = 4..120 —
+  bester n = 16: ε_16 = 0.4881276 (|diff| zu ½ = 0.0119); kein
+  strukturell identifizierter Treffer.
+- **Urteil:** Die Route „Leiterende“ ist — anders als k809s Ziel-Route —
+  **nicht leer**: sie liefert einen wohldefinierten ε-Kandidaten
+  ε* = 0.24073656, aber ohne strukturelle Identifikation. OP1 bleibt offen;
+  ε* geht als Menü-Kandidat in die Buchführung ein (H-Nummer erst bei
+  struktureller Begründung). Randnotiz: k809 zitiert die Domainuntergrenze
+  als 0.062538; der Formelwert 4γ_L/(120+τ) = 0.0625317 weicht um 6e-6 ab
+  (Rundungsartefakt im k809-Text, kein Anker betroffen).
+- **Grenzen:** n = 119 fix; B jenseits von N_MAX nicht untersucht;
+  Wolfram-Querverifizierung der B(119)-Summen über GET-URL grenzwertig
+  (~21 KB) — nachgelagert per Chunking möglich.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k812, Punkt 129.
+  Wolfram-Schiene der Session (separat, tools/wolfram-mcp): API-Durchbruch,
+  MCP v0.3.0, Nachrechnungen 6/6 + 2/2 + 12/12 PASS (Commits 1262ff23,
+  3946032a, c0e407a8, 5f0b53f0) — der Merkzettel k808–k810 ist vollständig
+  nachgeholt.

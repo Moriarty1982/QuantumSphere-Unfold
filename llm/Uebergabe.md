@@ -1,4 +1,37 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r74: k811 Registerbreiten-Konditionierung — ε* = 0.24073656, keine dokumentierte Skala (Punkt 128) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter“ nach k810 — dritte, strukturell andere Stufe-3-Route
+  (nach k809 „Ruhen am Ziel“ = geleert und Z1/N_gate = offen): Konditionalisierung
+  am dokumentierten Leiterende N_MAX = 120 statt am Ziel. Vorab-Notiz vor dem
+  Lauf committet (46e45982). RAM 9/31,1 GB.
+- **Setup:** g(ε) = B(119, ε) − 1; EXAKT-Methode wie k808/k809/k810 (dps 50,
+  keine Imports); Scan 25 lineare ε-Punkte in [4γ_L/(120+τ), ε*_b] + Bisektion
+  (tol ε 1e-12).
+- **Anker 6/6 PASS:** V1a B(15, ½) = 0.943830104315, V1b B(8, 1) =
+  0.926750202388 (≤ 4,3e-9); V2 B(119, 0.2) = 0.999107511088 (k810-Link);
+  V3 Ab-Identität ≤ 3,7e-26.
+- **Hauptergebnis:** genau EIN Vorzeichenwechsel, g(ε) monoton wachsend:
+  ε* = 0.240736559995722 (B(119) = 1.00000000000, g = 1,8e-15);
+  η_Ruhe(ε*) ∈ [1.325444403, 1.329695676), Mitte 1.327570040 — am oberen
+  Rand des k810-Ruhefensters.
+- **Urteil:** Die Route „Leiterende“ ist anders als k809s Ziel-Route NICHT
+  leer — wohldefinierter ε-Kandidat, aber ohne strukturelle Identifikation
+  (nächste ε-Skala ½, |diff| 0.259; nächste η-Skala π·x_t/2, |diff| 0.485;
+  Look-elsewhere 1 × 10 Skalen). OP1 bleibt offen; ε* als Menü-Kandidat
+  gebucht. Q3: Schwellenfamilie ε_n = 4γ_L/(n+τ), bester n=16: ε_16 =
+  0.4881276 (0.0119 zu ½). Randnotiz: k809 zitiert ε_lo als 0.062538,
+  Formelwert 0.0625317 (Rundungsartefakt, kein Anker).
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k812, Punkt 129.
+- **Wolfram-Schiene dieser Session (tools/wolfram-mcp, separate Commits
+  1262ff23, 3946032a, c0e407a8, 5f0b53f0):** W|A-API-Durchbruch mit
+  WOLFRAM_APP_ID (Benutzer-Env), MCP v0.3.0 fertig (5 Werkzeuge), Nachrechnungen
+  6/6 (k807-Konstanten) + 2/2 (B-Anker, 12-stellig exakt) + 12/12 (S1-Anker +
+  beide Ruhekarte-Kreuzungen) PASS — Merkzettel k808–k810 vollständig
+  nachgeholt; CAG (beliebiger WL-Code) weiterhin 401 (Produkt-Freischaltung
+  im Developer Portal nötig).
+
 ## 10.12.2026 · v5-r73: k810 Ruhekarte — η_Ruhe(ε) ≈ 1.14–1.32, ε-gleitend, keine dokumentierte η-Skala (Punkt 127) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter“ nach k809 — Abschluss der Hydrostatik-Bilanz: WO
