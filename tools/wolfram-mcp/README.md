@@ -52,7 +52,60 @@ Getestet 2026-12-10: initialize ✓, tools/list ✓ (2 Werkzeuge), tools/call �
 `wolfram_status` meldet `ready` (WolframScript 1.14.0, Engine 15.0 vorhanden),
 `wolfram_eval` meldet sauber `not_activated`.
 
-## AKTUELLER BLOCKER: Aktivierung (Stand 10.12.2026)
+## DURCHBRUCH: API-Schiene (10.12.2026) — erste funktionierende Wolfram-Verifikation
+
+Mit einem **Wolfram|Alpha-AppID** (Benutzer-Umgebungsvariable `WOLFRAM_APP_ID`,
+vom Nutzer angelegt) läuft Wolfram erstmals im Projekt — **komplett ohne
+lokale Aktivierung, Container oder Wolfram Cloud**. Der Schlüssel: Die
+Wolfram|Alpha-API (`api.wolframalpha.com`) ist eine andere Tür als
+`www.wolframcloud.com`/`user.wolfram.com`, an der die Engine-Versionen
+15.0/1.14.0 seit Wochen scheitern.
+
+### Status
+
+- **Full-Results-API (`GET api.wolframalpha.com/v2/query`): FUNKTIONIERT.**
+  Key gültig (Probe `2+2` → 200, 6 Pods), maschinenlesbare `plaintext`-Pods.
+- **Computation-API (`POST services.wolfram.com/api/cag/v1/WolframLanguageCompute`,
+  beliebiger WL-Code laut Doku): lehnt diesen AppID bislang ab** — 401
+  `not-authorized`, getestet: raw Header, Bearer, Query-Param. Vermutung:
+  die App im Developer Portal hat nur W|A-Produkte freigeschaltet; CAG muss
+  dort für die App aktiviert werden (ggf. tarifgebunden). Bis dahin deckt
+  Full Results Exaktwerte, geschlossene Formen, Summen und dgl. ab — für
+  mehrstufige Protokolle (Spaltensummen, eigene Definitionen) bleibt CAG
+  der Weg.
+- **Erste Verifikationsrunde: 6/6 PASS** (k807-Sollwerte = dritte
+  unabhängige Implementierung nach Python-Floats und SymPy): γ_L = cosh 2η_t
+  = 1.8647011 (diff 2,9e-8), sinh 2η_t = 1.5738837584 (diff 1,0e-14), x_t =
+  sech 2η_t = 0.5362789862 (diff 1,7e-11), ε*_b = 1.6244387544037189413
+  (diff 0,0 — alle 19 Dokumentstellen exakt), η_min(½) und η_min(1) PASS.
+  Protokoll: `run/wolfram_check1_out.txt`.
+
+### Präzisionsfalle (gemessen)
+
+W|A rundet `N[expr, k]` auf die **signifikanten Stellen der Eingabe**:
+`0.617530` (6 s.f.) ergibt nur `1.8647` statt 15 Stellen. Konstanten deshalb
+immer als **exakte Brüche** senden (`61753/100000`).
+
+### Key-Hygiene
+
+Der AppID liegt NUR in der Benutzer-Umgebungsvariable `WOLFRAM_APP_ID`
+(Registry `HKCU\Environment`); er wird nie ausgegeben, nie in Dateien oder
+das Repository geschrieben. Neue Prozesse erben Benutzer-Env-Variablen erst
+nach Neuanmeldung — der Lese-Weg im Skript greift daher per PowerShell auf
+den User-Scope zu (`[Environment]::GetEnvironmentVariable(...,'User')`).
+
+### Nutzung / Erweiterung
+
+```bash
+python tools/wolfram-mcp/wolfram_wa_check.py
+```
+
+Neue Merkzettel-Posten: Eintrag in `CHECKS` (Name, W|A-Input mit exakten
+Brüchen, dokumentierter Sollwert, Toleranz), Lauf, Output nach
+`run/wolfram_check<N>_out.txt`, commitieren. Rate-Limits des Free-Tiers
+sind für Dutzende Calls unkritisch.
+
+## AKTUELLER BLOCKER: Aktivierung (Stand 10.12.2026) — NUR NOCH LOKAL RELEVANT
 
 Die Wolfram Engine 15.0 ist **nicht aktiviert**; es existiert noch keine
 Lizenzdatei (weder `%ProgramData%\Mathematica\Licensing` noch
