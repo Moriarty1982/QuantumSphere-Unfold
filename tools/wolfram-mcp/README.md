@@ -116,6 +116,41 @@ user.wolfram.com → Cloudflare 172.67.204.150/104.21.93.49 (302). Alle
 offiziellen Endpunkte (Support 12409: wolfram.com, wolframcloud.com,
 wolframalpha.com, wolframcdn.com, wolfr.am, cloudlm-*) sind erreichbar.
 
+### Zerlegung der Installation (10.12.2026) — Server-Umstellung unmöglich
+
+Auf Nutzerwunsch wurde die Installation auf Umstellungsmöglichkeiten des
+Auth-Servers hin zerlegt. Befunde:
+
+- **WolframScript-Konfiguration** (`%APPDATA%\Wolfram\WolframScript\
+  WolframScript.conf`, lesbar/schreibbar via `wolframscript -configure`):
+  Keys `WOLFRAMSCRIPT_KERNELPATH`, `WOLFRAMSCRIPT_CLOUDBASE` (Standard
+  `https://www.wolframcloud.com`), `WOLFRAMSCRIPT_AUTHENTICATIONPATH`,
+  `WOLFRAMSCRIPT_CLOUDLICENSESERVER` (leer = Legacy-Default). Experiment:
+  `WOLFRAMSCRIPT_CLOUDLICENSESERVER=https://activate.wolframcloud.com`
+  gesetzt → `-authenticate`-Verhalten UNVERÄNDERT (weiterhin user.wolfram.com);
+  Konfiguration danach auf Original zurückgesetzt (Backup `.conf.bak`).
+- **Registry**: keine Wolfram-Keys unter HKLM/HKCU `\SOFTWARE\Wolfram Research`
+  — die URLs liegen nicht in der Registry.
+- **Binary** (`wolframscript.exe`, beide Installationen identisch): URLs im
+  Klartext, u. a. `https://user.wolfram.com/oauth/access_token` (der
+  `-authenticate`-Endpunkt) sowie test-/devel-Varianten und die
+  Activation-Keys-URL. Kein konfigurierbarer Platzhalter für den Host.
+- **`-activate <KEY>` wird in 1.14.0 NICHT als Argument unterstützt** —
+  getestet mit Fiktiv-Key: er fragt trotzdem Wolfram-ID + Passwort (der
+  Key-Flow existiert erst in neueren WolframScript-Versionen).
+- **Die Legacy-OAuth-API ist abgeschaltet, nicht umgezogen**: POST
+  `/oauth/access_token` → bei user.wolfram.com (Cloudflare) hängt die Anfrage
+  (Origin antwortet nicht, curl 000), am account-Server mit vHost
+  user.wolfram.com → 500, bei account.wolfram.com kommt nur die UI-Shell
+  (HTML der „Wolfram Account"-SPA, kein Token-Endpoint), bei
+  www/api.wolframcloud.com → 404. Es gibt keinen Host, der die alte API noch
+  bedient — damit scheitern Binary-Patch (kein gleichlanger, kompatibler
+  Ersatzhost) und hosts-Umleitung (kein Ziel für die alte API).
+
+**Konsequenz:** Eine Umstellung der installierten Version 1.14.0/15.0 ist
+nicht möglich — der einzige Weg ist das Update auf **Wolfram Engine 15.0.1**
+(neues WolframScript, neuer Auth-Flow), siehe oben.
+
 ### Forenlage (10.12.2026)
 
 Zu Engine-Aktivierungsproblemen existieren Foreneinträge; die NXDOMAIN-Wurzel
