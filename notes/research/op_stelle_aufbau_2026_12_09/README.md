@@ -170,3 +170,86 @@ Rasterweite 0,03; Original-Bisektion: 0,3505 bei c* = 0,7472).
 Damit ruhen k771, k773, k774 auf drei unabhängigen Code-Basen (numpy / sympy-mpmath /
 analytischer Hand-Solver) mit gleichem Ergebnis. Offen bleibt nur die AGENTS.md-Wolfram-Gegenprobe
 (`NACHHOL_WOLFRAM.md`, Skripte liegen fertig). Urteile unverändert: **widerlegt**.
+
+## Nachtrag (10.12.2026): Runde v5-r60 — Rechnungen k796 + k797 — Der Fall-Audit und das Wand-Bedingungsprofil: die fallende Größe existiert, die Wand kann η nicht festlegen (Punkt 114)
+
+Anschluss an k771–k775: Die Oszillator-Klasse ist fünffach widerlegt; es stehen zwei scharfe
+Alternativen — (α) „es fehlt eine Größe, die mit η fällt" und (β) „die Wand u² = 0 als
+Bedingung statt Moden-Tripel". Diese Runde bearbeitet beide: k796 inventarisiert alle
+dokumentierten η-Abhängigkeiten des Bestands und klassifiziert ihre Monotonie (sympy-exakt);
+k797 quantifiziert, was eine Wand-Bedingung verlangen müsste, um η festzulegen (Anforderungs-
+profil nach dem k774-Muster, mit Look-elsewhere-Buchführung). Beide Skripte nicht blind
+(η_target = 0,617530 und alle Wand-Konstanten vor dem Lauf bekannt; Klassifikations- und
+Verträglichkeitsprüfungen, keine Blindvorhersagen).
+
+### Vorwissen geprüft (Suche vor dem Lauf)
+
+Stichworte `2η`, `sech`, `csch`, `coth` in `notes/research/predictions/`, `sources/research/parts/`,
+`wiki/Gesamtbild.md`; Quelltext-Scan von `k771_gleichgewicht_eta.py` und `k774_laufende_kopplung.py`
+(nur `cosh`/`sinh` — keine fallende Funktion in der Bilanz). Fundstellen: γ_L = γ_M/γ_T = D_M =
+cosh 2η = 1/b_M (H112-Vorab, `../op1_one_number_2026_11_17/`); |b| = sech 2η (r24.3, zitiert in
+der H164-Vorab-Notiz); **φ = sech 2η als Registerbreite/Beobachtergröße (r29, Gesamtbild)**;
+Ω_M = tanh η, cot θ_W = cosh 2η bzw. e^{2η}, κ = cosh 2η, Maske ε = 2η, η_A = artanh β_sym²,
+2η_A = ln γ_L (H181, beide Lesarten); ω_V² = 2m² sinh 2η (k185); H74-Grenze sinh² 2η;
+β_sym = sin(θ_H/2) und die Wand-Größen (k776–k795) sind η-blind (dokumentierte Grenze der
+Topologie-Spur).
+
+### Rechnung 5 (k796): Der Fall-Audit — genau EINE fallende Funktion, in zwei Rollen, ungenutzt
+
+Skript `k796_fall_audit.py`, Ausgabe `run/k796_out.txt` (sympy exakt + mpmath dps 30;
+Vorab-Kriterien V1–V5, **5/5 PASS**; Fix während des Laufs dokumentiert: in der
+Vermittler-Variante war versehentlich Σλ statt Σ√λ gerechnet — die Spur ist ε-unabhängig,
+der Bug machte sich als ε-identische Werte bemerkbar und wurde vor der Auswertung behoben).
+
+| Prüfung | Ergebnis |
+|---|---|
+| V1 Regression | γ_L(η_target) = cosh 1,23506 = 1,8647011 (Abstand 1,1·10⁻⁶ zum dokumentierten Wert); sech 2η_target = 1/γ_L = 0,53627899 |
+| V2 Inventar (17 Zeilen) | **exakt eine fallende Funktion im Bestand: sech 2η — in zwei dokumentierten Rollen** (|b| = Frame-Versatz, r24.3; φ = Registerbreite/Beobachtergröße, r29); alle übrigen η-Größen steigen (cosh 2η als ω_M/D_M/cot θ_W/κ, sinh 2η als ω_V², sinh² 2η, tanh η, e^{2η}, 2η, cosh 2η_A, ln γ_L), β_sym und die Wand-Größen sind η-blind |
+| V3 Stellen-Bilanz | beide FALLEND-Zeilen: **NEIN** — k771–k775 nutzen nur cosh/sinh (Quelltext-Scan); die fallende Größe wurde nie in die Bilanz eingesetzt |
+| V4 Existenz-Probe | d/dη [C·sech 2η] = −2C·sinh 2η/cosh² 2η < 0 auf η > 0 (sympy-exakt) — ein φ-Term kann die positive Steigung von E_int prinzipiell kompensieren |
+| V5 Anforderung | C_req(η_target) = E_int′/(2·sech 2η·tanh 2η) ist positiv und endlich, beide Varianten: **Variante a (direkt): 0,0379 (ε = ½), 0,1814 (ε = 1); Variante b (Vermittler): 0,0708 (ε = ½), 0,4699 (ε = 1)** — in Einheiten ω_T² |
+
+**Befund k796:** Alternative (α) ist nicht tot — die fehlende gegenläufige Größe **existiert
+im Bestand** (sech 2η als |b| und φ), sie wurde nur nie in die Stellen-Bilanz eingesetzt. Der
+Preis ist quantifiziert: ein Term C·sech 2η mit C = C_req würde E_int′ genau am Zielwert
+kompensieren. OB ein Bestands-Grund für genau dieses C existiert, beantwortet k797.
+
+### Rechnung 6 (k797): Das Wand-Bedingungsprofil — die Wand legt η im Bestandsstand nicht fest
+
+Skript `k797_wand_bedingungsprofil.py`, Ausgabe `run/k797_out.txt` (mpmath dps 30;
+Vorab-Kriterien W1–W5, **5/5 PASS**). Die Wand kann η nur über drei formale Kanäle festlegen:
+(i) Quantisierung (der k581-Mechanismus auf der Auslese-Phase), (ii) Resonanz (Wand-Mod gegen
+Auslese-Frequenz), (iii) ein Extrem einer Wand-Energie (ohne Wand-Dynamik nicht formulierbar —
+nur benannt). (i) und (ii) quantifiziert:
+
+| Prüfung | Ergebnis |
+|---|---|
+| W2 (exakt, beweisartig) | **ω_T = 1 ist exakt nicht-resonant**: 4w/(n + τ₀/π) = 1 ⟺ τ₀/π = 4w − n ∈ ℤ — Widerspruch zur Irrationalität von τ₀/π = 2c (Irrationalitäts-Lemma, k793). Kein (w, n) |
+| W3 Blatt-Scan γ_L | 1190 Versuche (w ≤ 10, n ≤ 120); bester Nah-Treffer (w, n) = (9, 20): ω = 1,867178, Abstand 0,00248; danach (2, 5): 1,868968, Abstand 0,00427. **Lokales Nullmodell** (70 Gitterpunkte in [γ_L ± 0,5], ρ = 70/Einheit — das Gitter ist nicht uniform, die Zeilen sind Skalierungen voneinander): erwarteter Nachbarabstand 0,00714, **Poisson-p = 0,293 — mit Rauschen verträglich, kein Signal**. (Das naive Uniform-Fenster über die ganze Bandbreite hätte 0,0131 erwartet und falsch alarmiert.) |
+| W4 Quantisierungs-Profil | keine der vorab festgelegten Umlauf-Lesarten (4π/β = 8π + τ₀; 2π/β; 8π; π; \|τ₀\|; 1/β; β; d) trifft γ_L·T_U ≡ τ₀ (mod 2π): bester Abstand 0,1927 rad bei T_U = \|τ₀\|; das Anforderungsprofil T_U,req(m) = (τ₀ + 2πm)/γ_L liegt für m = 1 bei 2,1572 (Abstand 0,1033 zur vorab-Liste) — **der Wörterbuch-Posten T_U fehlt im Bestand** |
+| W5 k796-Koeffizient | C_req (beide Varianten, ε = ½ und 1) trifft keine der 12 dokumentierten Wand-Konstanten {c, c/2, 2c, d, d/2, β, β/2, β², 1/(2β), τ₀/π, ½, ¼} — nächster Kandidat jeweils ¼ (rel 5,6 bzw. 0,38); Look-elsewhere: 24 Vergleiche |
+
+**Urteil der Runde (k796 + k797 gemeinsam):** Die Wand kann η im Bestandsstand **nicht**
+festlegen — weder per Quantisierung (der Wörterbuch-Posten T_U fehlt; die Bedingung würde
+T_U prüfen, nicht η herleiten) noch per Resonanz (exakt leer für ω_T, rauschkompatibel für
+γ_L) noch per Koeffizient (C_req trifft keine Wand-Konstante). Das ist **keine Widerlegung
+von Alternative (β), sondern ihre Schärfung**: Eine Wand-Bedingung für η wäre ein **neuer
+Bestands-Posten** (T_U oder ein Wand-Mod bei γ_L), nicht eine Folgerung. Zusammen mit k796:
+Die fallende Größe sech 2η ist der einzige Anker für (α); ihr Koeffizient C_req = 0,04–0,47
+ω_T² ist klein und wandseitig nicht begründet. **Die Stelle braucht entweder einen
+Bestands-Grund für C (Kondensat/Registerbreite — der I4-Kanal, jetzt mit Zahl) oder einen
+neuen Wörterbuch-Posten T_U an der Wand.** Beides ist quantifiziert; der I4-Kanal ist der
+engere (C_req liegt bei 0,04–0,47 ω_T² — eine Kopplungsstärke-Größenordnung, keine
+Strukturkonstante).
+
+Grenzen: das Inventar (k796) ist vollständig nur für die dokumentierten η-Nennungen
+(Vorwissen-Suche oben); eine undokumentierte η-Abhängigkeit im Companion-Textkörper wäre
+nicht gefunden. Kanal (iii) (Wand-Energie-Extrem) ist benannt, ohne Wand-Dynamik aber nicht
+rechenbar. Die T_U-Liste ist die vorab festgelegte Menge dokumentierter Wand-Phasen/-Längen;
+ein Posten außerhalb der Liste wäre neu. W2 ist beweisartig (Irrationalität); W3/W4/W5 sind
+Verträglichkeitsaussagen mit angegebener Versuchszahl und lokalem Nullmodell. Wolfram-
+Gegenprobe steht aus (NACHHOL_WOLFRAM, k796/k797 ergänzt).
+
+Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H543,
+k798, Punkt 115.

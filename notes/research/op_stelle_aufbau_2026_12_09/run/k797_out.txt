@@ -1,0 +1,102 @@
+==============================================================================
+P0  Kontrollen
+==============================================================================
+eta_target = 0.61753   gamma_L = 1.864701071   phi = sech(2eta) = 0.5362789862
+tau0       = -2.26057132758
+c          = -0.359781100996   tau0/pi = 2c = -0.719562201992
+d          = 1/2 ln 3 = 0.549306144334
+beta       = 2/(4+c)  = 0.5494175090809361
+[PASS] W1  Regression beta/gamma_L/tau0 (Abstand beta: 1.08e-16, gamma_L: 1.07e-6)
+
+==============================================================================
+P1  Die drei formalen Kanaele einer Wand-Bedingung
+==============================================================================
+(i)  Quantisierung: eine Umlauf-Bedingung auf der Auslese-Phase (k581-Mechanismus:
+     K*L ≡ tau0 mod 2pi quantisierte k; auf der Auslese wuerde gamma_L*T_U ≡ tau0
+     (mod 2pi) eta quantisieren — der Woerterbuch-Posten T_U (Umlauf-Dauer in
+     omega_T-Einheiten) ist die fehlende Uebersetzung, A5).
+(ii) Resonanz: ein Wand-Mod (Blatt-Gitter omega = 4w/(n + tau0/pi)) trifft eine
+     Auslese-Frequenz (omega_T = 1 oder omega_M = gamma_L).
+(iii) Extrem einer Wand-Energie: von k771 nicht abgedeckt (dort Minimalkonstruktion),
+     ohne Bestands-Dynamik an der Wand nicht formulierbar — nur benannt.
+Die Kanaele (i) und (ii) werden jetzt quantifiziert.
+
+==============================================================================
+P2  Quantisierungs-Profil (i): gamma_L * T_U ≡ tau0 (mod 2pi)?
+==============================================================================
+T_U-Lesart                                    gamma_L*T_U mod 2pi   Abstand zu 0 (rad)  
+4pi/beta  (Blatt-Gesamtphase, = 8pi + tau0)   0.928033892771        0.928033892771
+2pi/beta                                      4.73589526377         1.54729004341
+8pi       (Gesamtdrehung, k581)               5.14332366885         1.13986163833
+pi        (Ganghoehe, H283)                   1.83551720684         1.83551720684
+|tau0|    (Klebung)                           0.192675796477        0.192675796477
+1/beta                                        5.65453136778         0.628653939402
+beta                                          3.2850707453          2.99811456188
+d       (= 1/2 ln 3)                          3.28486308334         2.99832222384
+[PASS] W4  keine Lesart trifft exakt (bester Abstand 0.192676 rad bei |tau0|    (Klebung))
+Anforderungsprofil: T_U,req(m) = (tau0 + 2*pi*m)/gamma_L — die Umlauf-Dauer, die den
+Zielwert exakt auf die Bedingung setzen wuerde:
+  m = 0:  T_U,req = -1.2122969   (Abstand zur vorab-Liste: 1.7616)
+  m = 1:  T_U,req = 2.157243347   (Abstand zur vorab-Liste: 0.103328)
+  m = 2:  T_U,req = 5.526783593   (Abstand zur vorab-Liste: 2.38519)
+  m = 3:  T_U,req = 8.89632384   (Abstand zur vorab-Liste: 2.53976)
+  m = 4:  T_U,req = 12.26586409   (Abstand zur vorab-Liste: 0.829779)
+  m = 5:  T_U,req = 15.63540433   (Abstand zur vorab-Liste: 4.19932)
+  m = 6:  T_U,req = 19.00494458   (Abstand zur vorab-Liste: 3.86723)
+  m = 7:  T_U,req = 22.37448483   (Abstand zur vorab-Liste: 0.497685)
+  m = 8:  T_U,req = 25.74402507   (Abstand zur vorab-Liste: 0.611284)
+
+==============================================================================
+P3  Resonanz-Profil (ii): Blatt-Gitter gegen die Auslese-Frequenzen
+==============================================================================
+[PASS] W2  omega_T = 1 ist EXAKT nicht-resonant: 4w/(n + tau0/pi) = 1 <=> tau0/pi = 4w - n in Z,
+       Widerspruch zu tau0/pi = 2c NOT in Q (Irrationalitäts-Lemma, k793). Kein (w, n).
+Scan: gamma_L = 1.864701071 gegen 4w/(n + 2c), w = 1..10, n = 2..120  -> 1190 Versuche
+  (w, n) = (9, 20):  omega = 1.867177518,  |omega - gamma_L| = 0.00247645
+  (w, n) = (2, 5):  omega = 1.868967703,  |omega - gamma_L| = 0.00426663
+  (w, n) = (8, 18):  omega = 1.851804935,  |omega - gamma_L| = 0.0128961
+  (w, n) = (10, 22):  omega = 1.879660577,  |omega - gamma_L| = 0.0149595
+  (w, n) = (7, 16):  omega = 1.832408231,  |omega - gamma_L| = 0.0322928
+Nullmodell lokal: 70 Punkte in [gamma_L-0.5, gamma_L+0.5] -> rho = 70.0/Einheit,
+  E[nächster Nachbar] ~ 0.00714286   (naiv-uniform über die ganze Bandbreite: 0.0131007)
+  Poisson-p für den besten Abstand 0.00247645: p = 0.293
+[PASS] W3  bester Nah-Treffer 0.00247645 bei (w, n) = (9, 20) — mit Rauschen verträglich (kein Signal)
+
+==============================================================================
+P4  Der k796-Koeffizient gegen die Wand-Konstanten (W5)
+==============================================================================
+C_req         Wert            nächste Wand-Konstante    Abstand     
+a, eps=1/2    0.03791273392   1/4 = 0.25                0.21208727  (rel 5.594)
+a, eps=1      0.181428485     1/4 = 0.25                0.068571515  (rel 0.378)
+[PASS] W5  C_req trifft keine dokumentierte Wand-Konstante (Look-elsewhere: 12 Kandidaten × 2 C_req)
+
+==============================================================================
+P5  Anforderungsprofil und Urteil
+==============================================================================
+Das Anforderungsprofil an eine Wand-Bedingung, die eta festlegen soll:
+(1) Kanal (i) braucht einen Woerterbuch-Posten T_U (Umlauf-Dauer der Auslese in
+    omega_T-Einheiten), den der Bestand NICHT dokumentiert; die vorab festgelegten
+    Wand-Phasen (4pi/beta, 8pi, pi, |tau0|, ...) verfehlen den Zielwert um mindestens
+    0.1927 rad. Die Bedingung wuerde T_U festlegen — nicht eta direkt: sie ist
+    eine Pruefung der Uebersetzung A5, nicht eine Herleitung von eta.
+(2) Kanal (ii) ist exakt leer fuer omega_T = 1 (W2, Irrationalitaet) und fuer omega_M
+    = gamma_L mit Rauschen vertraeglich (W3) — der Blatt-Scan liefert keinen Grund.
+(3) Der k796-phi-Kanal (Term C*sech(2eta) in der Bilanz) bleibt bestehen, aber sein
+    C_req trifft keine Wand-Konstante (W5) — ein Wand-Grund fuer genau dieses C ist
+    nicht sichtbar.
+URTEIL: Die Wand kann eta im Bestandsstand NICHT festlegen — weder per Quantisierung
+(Kein Woerterbuch-Posten) noch per Resonanz (exakt leer bzw. rauschkompatibel). Das
+ist keine Widerlegung von Alternative (beta), sondern ihre Schaerfung: eine
+Wand-Bedingung fuer eta waere ein NEUER Bestands-Posten (T_U oder ein Wand-Mod bei
+gamma_L), nicht eine Folgerung. Zusammen mit k796: Die fallende Groesse sech(2eta)
+existiert (|b|, phi) und ist der einzige Anker fuer (alpha); ihr Koeffizient C_req ist
+klein (0.04-0.47 omega_T^2) und wandseitig nicht begruendet. Die Stelle braucht ENTWEDER
+einen Bestands-Grund fuer C (Kondensat/Registerbreite, I4-Kanal) ODER einen neuen
+Woerterbuch-Posten T_U an der Wand. Beides ist jetzt quantifiziert.
+
+Grenzen: das Profil deckt nur die Kanaele (i) und (ii) quantitativ ab; Kanal (iii)
+(Wand-Energie-Extrem) ist benannt, aber ohne Wand-Dynamik nicht rechenbar. Die T_U-
+Liste ist die vorab festgelegte Menge dokumentierter Wand-Phasen/-Laengen; ein neuer
+Posten ausserhalb der Liste waere ein neuer Bestands-Gegenstand. Look-elsewhere: alle
+Versuchszaehlungen sind angegeben; die W2-Aussage ist beweisartig (Irrationalitaet),
+W3/W4/W5 sind Verträglichkeitsaussagen mit Nullmodell.

@@ -1,0 +1,82 @@
+==============================================================================
+P0  Kontrollen
+==============================================================================
+eta_target = 0.61753
+gamma_L(eta_target) = cosh(2*eta) = 1.8647011
+[PASS] V1  Regression gamma_L = 1,8647 (Abstand 1.07e-6)
+sech(2*eta_target) = 1/gamma_L = 0.53627899   (die Beobachtergroesse am Zielwert)
+
+==============================================================================
+P1  Inventar der eta-abhaengigen Groessen des Bestands (sympy-exakt)
+==============================================================================
+Groesse                     Klasse    in Stellen-Bilanz?  Herkunft
+----------------------------------------------------------------------------------------------------
+omega_M = gamma_L = cosh(2eta)steigend  JA (k771 M-Modus)   Auslesefrequenz-Notiz 17.11.; H112 (D_M)
+                            d/deta = 2*sinh(2*eta)
+omega_V^2 = 2 m^2 sinh(2eta)steigend  JA (k771 V-Modus)   k185 (Konnektor-Kinematik)
+                            d/deta = 4*cosh(2*eta)
+sinh^2(2eta) (H74-Grenze)   steigend  JA (k771 Stabilitaet)H74/H75 (Stabilitaet)
+                            d/deta = 2*sinh(4*eta)
+eps-Familie F1: c*sinh(2eta)steigend  JA (k774 F1)        k774 (k185-Skala)
+                            d/deta = 2*cosh(2*eta)
+eps-Familie F2: c*cosh(2eta)steigend  JA (k774 F2)        k774 (M-Skala)
+                            d/deta = 2*sinh(2*eta)
+eps-Familie F3: c*cosh^2(2eta)steigend  JA (k774 F3)        k774 (M-Skala quadratisch)
+                            d/deta = 2*sinh(4*eta)
+|b| = sech(2eta)            FALLEND   NEIN                r24.3 (H164-Kontext: R-Zustand als Materie-Versatz)
+                            d/deta = -2*sinh(2*eta)/cosh(2*eta)**2
+phi = sech(2eta)            FALLEND   NEIN                r29 (Gesamtbild): Registerbreite als Beobachtergroesse
+                            d/deta = -2*sinh(2*eta)/cosh(2*eta)**2
+Omega_M = tanh(eta)         steigend  NEIN                H181 (Woerterbuch D', Amplituden-Lesart)
+                            d/deta = cosh(eta)**(-2)
+Achsenverhaeltnis e^{2eta}  steigend  NEIN                H181 (cot theta_W in Lesart A)
+                            d/deta = 2*exp(2*eta)
+Maske eps = 2eta            steigend  NEIN                H181 (Woerterbuch D')
+                            d/deta = 2
+kappa = cosh(2eta)          steigend  NEIN                H181 (Q5, Higgs-Formel)
+                            d/deta = 2*sinh(2*eta)
+cosh(2 eta_A), 2 eta_A = ln gamma_Lsteigend  NEIN                H181 (Lesart A: cosh 2 eta_A = (gamma_L+1/gamma_L)/2)
+                            d/deta = (cosh(4*eta) - 1)*sinh(2*eta)/(2*cosh(2*eta)**2)
+eta_A = artanh(beta_sym^2)  eta-blind NEIN                H181 (definierte Rapidität)
+                            d/deta = — (keine dokumentierte eta-Abhängigkeit)
+beta_sym = sin(theta_H/2)   eta-blind NEIN                18_op1_op2_mathematics (Hopf-Faserung)
+                            d/deta = — (keine dokumentierte eta-Abhängigkeit)
+tau_n^2 = t_n^2 - beta_sym^2eta-blind NEIN                T9 (Markov-Lesart)
+                            d/deta = — (keine dokumentierte eta-Abhängigkeit)
+Wand-Groessen (beta=2/(4+c), d=1/2 ln 3, tau_0, k, w, K*r)eta-blind NEIN                k776-k795 (Topologie-Spur)
+                            d/deta = — (keine dokumentierte eta-Abhängigkeit)
+
+[PASS] V2  Die fallende Klasse ist nicht leer: 2 Groesse(n)
+      FALLend: |b| = sech(2eta)
+      FALLend: phi = sech(2eta)
+      Vorab-Prognose war: genau sech(2eta) in zwei Rollen (|b| r24.3, phi r29).
+
+==============================================================================
+P3  Existenz-Probe: kann ein phi-Term die Monotonie brechen?
+==============================================================================
+[PASS] V4  d/deta [C*sech(2eta)] = C*(-2*sinh(2*eta)/cosh(2*eta)**2) < 0 auf eta > 0 (C > 0)
+      Werte bei eta = 0.1, 1, 2: ['-0.3869851049211332', '-0.5124813588833528', '-0.07318886621041726']
+C_req(eta_target) = E_int'(eta_target) / (2*sech(2eta)*tanh(2eta))  [Einheiten omega_T^2]
+eps       Variante a            Variante b            
+0.5       0.037912734           0.070798783           
+1.0       0.18142849            0.46990035            
+[PASS] V5  C_req(eta_target) positiv und endlich fuer beide Varianten
+
+==============================================================================
+P4  Urteil
+==============================================================================
+Die fallende Klasse im Bestand ist nicht leer: sech(2eta) traegt zwei dokumentierte
+Rollen (|b| = Frame-Versatz, r24.3; phi = Registerbreite/Beobachtergroesse, r29) — und
+KEINE von ihnen steht in der Stellen-Bilanz (k771-k775 nutzen nur cosh/sinh). Damit ist
+Alternative (alpha) nicht tot: die fehlende gegenlaeufige Groesse existiert im Bestand,
+sie wurde nur nie in die Bilanz eingesetzt. Die Existenz-Probe quantifiziert den Preis:
+ein Term C*sech(2eta) mit C = C_req(eta_target) (Tabelle oben) wuerde E_int' genau am
+Zielwert kompensieren. OB ein Bestands-Grund fuer genau dieses C existiert (Kondensat,
+Registerbreite-Kosten, Wand), ist die Folgerechnung (k797: Wand-Bedingungsprofil).
+
+Grenzen: das Inventar erhebt Anspruch auf Vollstaendigkeit nur fuer die dokumentierten
+eta-Nennungen (Vorwissen-Suche im README, Stichworte 2eta/sech/csch/coth in predictions/,
+sources/, notes/); eine undokumentierte eta-Abhaengigkeit im Companion-Textkoerper waere
+nicht gefunden. Die Klassifikation prueft Vorzeichen an Stuetzstellen plus Struktur,
+keine globalen Beweise fuer jede Zeile — die Zeilen mit geschlossener Form sind sympy-
+differentiert, die eta-blind-Zeilen beruhen auf der dokumentierten Unabhaengigkeit.

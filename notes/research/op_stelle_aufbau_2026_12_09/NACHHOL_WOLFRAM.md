@@ -1,5 +1,14 @@
 # Nachhol-Liste: Wolfram-Gegenproben zu k771–k775 (offen seit 09.12.2026)
 
+**Nachtrag 10.12.2026.** Der Wolfram-MCP-Kernel 15.0.1 unter Linux x86-64 hat die
+vorhandenen Skripte für k772, k775b und k784 ausgeführt und ihre Erwartungen
+bestätigt. Der unten dokumentierte lokale Aktivierungsfehler ist davon unabhängig.
+Für k793–k795 liegen [Teilproben](../op1_topologie_pruefung_2026_12_09/k793_k795_wolfram_teilprobe.wl)
+mit [Rohdaten](../op1_topologie_pruefung_2026_12_09/run/k793_k795_wolfram_teilprobe_out.txt)
+vor. Erfasst sind der Ring-Scan (1.419 einschließlich k=4), der Voll- und Halbloop
+mit Referenz in k794, sowie der gekoppelte Scan, der Formelausdruck für w, die
+K=41-Schranke und der enge Fehlschlag aus k782. Die übrigen Prüfziele bleiben offen.
+
 **Stand 09.12.2026 (abends):** Für alle Python-Posten dieses Ordners liegen inzwischen unabhängige
 Gegenproben auf anderer Code-Basis vor — k775b (sympy/mpmath), k772b (mpmath, `1f63c937`-Folge) und
 k771b/k773b/k774b in EINEM reinen-Python-Skript mit handgeschriebenem analytischen Eigenwert-Solver
@@ -88,15 +97,15 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
       Kontrollen bestanden (`../op1_topologie_pruefung_2026_12_09/k784b_gegenprobe.py`, `run/k784b_out.txt`). Nebenbefund dokumentiert: sympy `N(,30)`
       rundete die 30. Stelle von β um 1 zu hoch (…769 statt korrekt …768; mpmath dps=100 und sympy N(,60) stimmen überein) — reines Anzeigeartefakt,
       dokumentierte 13 Stellen und der symbolische Anker unberührt. **Wolfram-Prüfung bleibt offen.**
-- [ ] k775b in Wolfram nachgerechnet
+- [x] k775b am 10.12.2026 mit Wolfram Language 15.0.1 nachgerechnet ([Ausgabe](run/k775b_wolfram_out.txt)).
 - [ ] k776 in Wolfram nachgerechnet
 - [ ] k778 in Wolfram nachgerechnet
-- [ ] k772 in Wolfram nachgerechnet
+- [x] k772 am 10.12.2026 mit Wolfram Language 15.0.1 nachgerechnet ([Ausgabe](run/k772_wolfram_out.txt)).
 - [ ] k771 in Wolfram nachgerechnet
 - [ ] k773 in Wolfram nachgerechnet
 - [ ] k774 (Nullkline) in Wolfram nachgerechnet
 - [ ] k775 in Wolfram nachgerechnet
-- [ ] k784 in Wolfram nachgerechnet — Gitter-Abzählung exakt: p = 2π/K = π; Ungleichungskette ½ < ½ ln 3 ⟺ ln 3 > 1 ⟺ 3 > e symbolisch;
+- [x] k784 am 10.12.2026 mit Wolfram Language 15.0.1 nachgerechnet ([Ausgabe](../op1_topologie_pruefung_2026_12_09/run/k784_wolfram_out.txt)) — Gitter-Abzählung exakt: p = 2π/K = π; Ungleichungskette ½ < ½ ln 3 ⟺ ln 3 > 1 ⟺ 3 > e symbolisch;
   ceiling(2d)/2 = 1 bzw. ceiling(4d)/4 = ¾; Schließungen β = 2r/(k + τ₀/2π) mit k = kleinste ganze Zahl ≤ 1/√2; Anker-Identität 8π/β − 2τ₀ − 16π = 0;
   Fenster-Scans beider Gitter bis r = 5 (erwartet: nur (r = 1, k = 4) in A und B, C leer); Sensitivität β(½) = 0,60967 außerhalb.
 - [ ] k785 in Wolfram nachgerechnet (09.12.2026, Punkt 103) — Lesart A abgeleitet: Q2 Monodromie d(±π)·j·d(±π)⁻¹ = −j = k·j·k exakt (Matrizen);
@@ -131,5 +140,7 @@ Erwartungsvergleiche mit. Ergebnisse danach hier abhaken und die Out-Dateien mit
 - [ ] k793 in Wolfram nachgerechnet (10.12.2026, Punkt 111) — Der K-Scan (Ringrate ganzzahlig frei): P0 Irrationalitäts-Lemma c = τ₀/2π ∉ ℚ (cos(2·arctan(3/√2)) = −7/11 exakt; 2cos(τ₀) = −14/11 als 2cos(2πq) algebraisch ganz, als rationale Zahl ganz — Widerspruch); P1 β = K/(k+c) (Ring-Schließung K·L = 2πk + τ₀ mit L = 2π/β aus der Schicht r = βR = 1; Blatt-Zeile n = 2k K-verallgemeinert exakt); P2 K-Scan: für k = 1…2000 das Intervall [w₁(k+c), w₂(k+c)] ∩ ℤ — k = 1, 2, 3 leer ([0.351525, 0.351980], [0.900595, 0.901760], [1.449665, 1.451540]), k = 4 genau {2} ([1.998735, 2.001320], Margins 1.27·10⁻³/1.32·10⁻³), erster Re-Treffer (K, k) = (41, 75) mit β = 0.549302, 1418 Treffer bis k = 2000; P3 z-Minimalität bei r = 1: K_perp ≤ 2.219 → {1, 2}; P4 K = 2 = die minimale tragfähige ganzzahlige Rate (K = 1 tot), H283 Ganghöhe π = 2π/K folgt mit.
 - [ ] k794 in Wolfram nachgerechnet (10.12.2026, Punkt 112) — Die Meridian-Windung als verstecktes ℤ-Bit (K_perp ∈ {1,2}): P1 Voll-Loop-Blindheit exakt (alle 6 dokumentierten Relationen enthalten K_perp nur als 2πz ≡ 0 (mod 2π); Kernidentität e^{2πiz} = 1; Monodromie-Konsistenz U_z(1) = diag(1, −1) für beide z; CC/AA-Form = X); P2 Halb-Meridian-Pfadmodell U_z(f) = |B+⟩⟨B+| + e^{i(π+2πz)f}|B−⟩⟨B−| — f = ½: U_1(½) = diag(1, −i) vs. U_2(½) = diag(1, +i), nicht globalphasen-äquivalent (λ = 1 aus der ersten Komponente, −i ≠ +i); P3 Messvorschrift V10 (die Meridian-V8): Teildurchgang f = ½, Eingang B−, π/2-Referenz auf dem wandfreien Arm — P = (1 + (−1)^z)/2 (z = 1: 0, z = 2: 1, 0/1-Entscheidung), ohne Referenz ½ beidseits (betragsblind), V8-Kreuzcheck P = (1+s)/2; qiskit 2.6.2 (exakte Zustandsvektoren) bestätigt; P4 H540 (s) und z als Geschwister-Bits; H542 am Rundenende auf Nutzer-Entscheidung registriert (`../v5_r58_h542_registrierung/README.md`).
 - [ ] k795 in Wolfram nachgerechnet (10.12.2026, Punkt 113) — Das Exoten-Audit: Ring- × Blatt-Schließung gekoppelt: P0 Kontrollen (β⁺ …4768, τ₀/π = 2c, k793-Reproduktion, k782-Reproduktion (1, 8), Near-Miss (8, 59) mit 6,86·10⁻⁷ unter der Kante); P1 Identität w = K·r/2 exakt — Ring β = K·r/(k+c) und Blatt β = 4w/(2k + τ₀/π) mit τ₀/π = 2c aufgelöst nach w, Korollar Blatt-Ganzzahligkeit ⟺ K·r ∈ 2ℤ (Invariante K·r = 2w = 2·w_min, H280s „Rate 2“); P2 ceil-Familie z = ⌈d·K_perp⌉ (Intervall der Länge 1: genau ein Kandidat je K_perp; r(1) = r(2) = 1, r(3) = r(6) = 2/3, r(4) = 3/4); P3 Joint-Scan k ≤ 2000, K_perp ≤ 100: k = 1, 2, 3 und 5…9 leer, k = 4 GENAU {(2,1,1,1), (2,2,2,1), (3,3,2,2/3), (3,6,4,2/3)} alle w = 1, β = 2/(4+c) exakt identisch, erstes Blatt-Mitglied danach (w, k) = (26, 95); P3.g (41, 75) blatt-tot ohne Minimalität (41 prim → 41 | K_perp nötig, tragfähig-Schranke K_perp < 27,7 — Widerspruch); P4 Achsen-Karte (K/z/K_perp-minimal je (2,1,1,1), r-maximal das k790-Paar, Rivalen teilen (β, k, n, w) exakt); P5 von 1419 k793-Treffern 711 (50,1 %) blatt-tot (ungerades K), 708 (49,9 %) filter-lebendig aber k-minimalitäts-tot, erster genuin neuer Blatt-überlebender (52, 95); zu prüfen: die Identität w = K·r/2 symbolisch, die ceil-Familie als Intervallaussage, die (41, 75)-Schranke 1/(2w/41 − d) < 41, die Blatt-Mitgliedschaft von k = 4 und k = 95.
+- [ ] k796 in Wolfram nachgerechnet (10.12.2026, Punkt 114) — Der Fall-Audit: Inventar aller dokumentierten η-Abhängigkeiten des Bestands (17 Zeilen mit Quellen), Monotonie-Klassifikation sympy-exakt: genau eine fallende Funktion — sech 2η in zwei Rollen (|b| = Frame-Versatz r24.3; φ = Registerbreite/Beobachtergröße r29), beide NICHT in der Stellen-Bilanz (k771–k775 nur cosh/sinh); Existenz-Probe: d/dη [C·sech 2η] = −2C·sinh 2η/cosh² 2η < 0; Anforderung C_req(η_target) = E_int′/(2·sech 2η·tanh 2η): Variante a 0,0379 (ε = ½) bzw. 0,1814 (ε = 1), Variante b 0,0708 bzw. 0,4699; zu prüfen: die Ableitungen der 13 geschlossenen Zeilen, die C_req-Tabelle (Eigenwerte 2×2 geschlossen, 3×3 numerisch).
+- [ ] k797 in Wolfram nachgerechnet (10.12.2026, Punkt 114) — Das Wand-Bedingungsprofil: W2 exakt — ω_T = 1 exakt nicht-resonant mit dem Blatt-Gitter (4w/(n + τ₀/π) = 1 ⟺ τ₀/π ∈ ℤ, Widerspruch zur Irrationalität von τ₀/π = 2c, k793); W3 Blatt-Scan γ_L (w ≤ 10, n ≤ 120, 1190 Versuche): bester Nah-Treffer (9, 20) mit Abstand 0,00248, lokales Nullmodell (ρ = 70/Einheit) E[Nachbar] = 0,00714, Poisson-p = 0,293 — rauschkompatibel; W4 Quantisierungs-Profil: keine vorab festgelegte T_U-Lesart trifft γ_L·T_U ≡ τ₀ (mod 2π) (bester Abstand 0,1927 rad bei \|τ₀\|), Anforderungsprofil T_U,req(m) = (τ₀ + 2πm)/γ_L (m = 1: 2,1572, Abstand 0,1033); W5: C_req trifft keine der 12 dokumentierten Wand-Konstanten; zu prüfen: die W2-Identität symbolisch, der Blatt-Scan und die T_U-Residuen.
 - Erst wenn alle Häkchen gesetzt sind: die Formulierung „Abweichung von der AGENTS.md-Vorgabe vermerkt" in `README.md` (Nachtrag k775/k775b)
   durch „in Wolfram gegengeprüft am <Datum>" ersetzen.

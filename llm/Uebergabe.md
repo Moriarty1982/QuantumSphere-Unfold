@@ -1,5 +1,40 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 10.12.2026 · Runde v5-r60 (Punkt 114, k796 + k797) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **k796 (sympy/mpmath dps 30, nicht blind, Vorab-Kriterien V1–V5, 5/5 PASS)**: Der
+  Fall-Audit — Inventar aller 17 dokumentierten η-Abhängigkeiten des Bestands (mit Quellen),
+  Monotonie-Klassifikation sympy-exakt. **Genau eine fallende Funktion im Bestand: sech 2η —
+  in zwei dokumentierten Rollen** (|b| = Frame-Versatz, r24.3; φ = Registerbreite/
+  Beobachtergröße, r29), beide **NICHT** in der Stellen-Bilanz (k771–k775 nutzen nur
+  cosh/sinh — Quelltext-Scan). Existenz-Probe: d/dη [C·sech 2η] < 0 auf η > 0 (sympy) — ein
+  φ-Term kann die positive Steigung von E_int prinzipiell kompensieren. Anforderung
+  C_req(η_target) = E_int′/(2·sech 2η·tanh 2η): Variante a 0,0379 (ε = ½) bzw. 0,1814
+  (ε = 1), Variante b 0,0708 bzw. 0,4699 ω_T². Skript-Fix dokumentiert: versehentlich Σλ
+  statt Σ√λ in der Vermittler-Variante (die Spur ist ε-unabhängig — fiel als ε-identische
+  Werte auf), vor der Auswertung behoben.
+- **k797 (mpmath dps 30, nicht blind, Vorab-Kriterien W1–W5, 5/5 PASS)**: Das Wand-
+  Bedingungsprofil — was müsste eine Bedingung an u² = 0 tun, um η festzulegen? W2 exakt:
+  **ω_T = 1 ist exakt nicht-resonant** mit dem Blatt-Gitter (4w/(n + τ₀/π) = 1 ⟺ τ₀/π ∈ ℤ,
+  Widerspruch zur Irrationalität von τ₀/π = 2c, k793). W3 Blatt-Scan γ_L (1190 Versuche):
+  bester Nah-Treffer (w, n) = (9, 20), Abstand 0,00248, **Poisson-p = 0,293 mit dem lokalen
+  Nullmodell (ρ = 70/Einheit) — rauschkompatibel, kein Signal** (das naive Uniform-Fenster
+  hätte falsch alarmiert; das Gitter ist nicht uniform — die Zeilen sind Skalierungen
+  voneinander). W4: keine vorab festgelegte Umlauf-Lesart T_U trifft γ_L·T_U ≡ τ₀ (mod 2π)
+  (bester Abstand 0,1927 rad bei |τ₀|); Anforderungsprofil T_U,req(m) = (τ₀ + 2πm)/γ_L —
+  **der Wörterbuch-Posten T_U fehlt im Bestand**. W5: C_req trifft keine der 12 dokumentierten
+  Wand-Konstanten (Look-elsewhere: 24 Vergleiche).
+- **Urteil der Runde:** Die Wand kann η im Bestandsstand **nicht** festlegen — keine
+  Widerlegung von Alternative (β), sondern ihre Schärfung: eine Wand-Bedingung für η wäre
+  ein **neuer Bestands-Posten** (T_U oder ein Wand-Mod bei γ_L), nicht eine Folgerung. Die
+  Stelle braucht entweder einen **Bestands-Grund für C** (Kondensat/Registerbreite — der
+  I4-Kanal, jetzt mit der Zahl C_req = 0,04–0,47 ω_T²) oder einen **neuen Wörterbuch-Posten
+  T_U** an der Wand. Der I4-Kanal ist der engere. Details: `notes/research/op_stelle_aufbau_2026_12_09/README.md`
+  (Nachtrag v5-r60), Ausgaben `run/k796_out.txt`, `run/k797_out.txt`.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), keine H-Nummer, keine Vorhersage
+  berührt; OP1 bleibt offen (Guards stehen); Wolfram-Gegenproben k771–k797 ausstehend
+  (NACHHOL_WOLFRAM, k796/k797 ergänzt); nächste freie Nummern H543, k798, Punkt 115.
+
 ## 10.12.2026 · Abschluss der Topologie-Teilfrage (Autor-Entscheidung, keine Rechnung) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
 
 - **Entscheidung des Autors (10.12.2026):** Die Topologie-Teilfrage von OP1 (Auftrag vom
