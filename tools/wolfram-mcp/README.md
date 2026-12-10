@@ -1,16 +1,29 @@
 # wolfram-mcp
 
 Minimaler Wolfram-MCP-Server (stdio, Newline-delimited JSON-RPC 2.0, nur
-Standardbibliothek). Stellt Wolfram-Language-Auswertung als MCP-Werkzeug bereit,
-damit MCP-Clients (Vibe, Codex) Wolfram-Rechnungen direkt fahren können — ohne
-Zwischenweg über ChatGPT, Docker oder Wolfram Cloud.
+Standardbibliothek). **v0.3.0 (10.12.2026): FERTIG** — die drei
+Wolfram|Alpha-API-Werkzeuge (`wolfram_wa_query`, `wolfram_wa_short`,
+`wolfram_wa_llm`) laufen mit einem AppID aus der Benutzer-Umgebungsvariable
+`WOLFRAM_APP_ID` und brauchen KEINE lokale Aktivierung, keinen Container und
+keine Wolfram Cloud. Damit können MCP-Clients (Vibe, Codex) Wolfram-Rechnungen
+direkt fahren — ohne Zwischenweg über ChatGPT oder Docker. Die lokalen
+Werkzeuge (`wolfram_eval`, Engine-Teil von `wolfram_status`) bleiben
+enthalten, sind aber bis zur Engine-Aktivierung blockiert (Diagnose unten).
 
 ## Werkzeuge
 
-| Werkzeug         | Zweck |
-|------------------|-------|
-| `wolfram_eval`   | Wolfram-Language-Code über lokales wolframscript auswerten; gibt stdout zurück. |
-| `wolfram_status` | Billiger Check: existiert wolframscript, ist die Engine aktiviert (läuft `wolframscript -version`). |
+| Werkzeug          | Zweck |
+|-------------------|-------|
+| `wolfram_wa_query` | Full Results API (`v2/query`): strukturierte Pods mit plaintext; Parameter `podstate` (z. B. `2@DecimalApproximation__More+digits`), `units`, `reinterpret`, `ignorecase`, `scan_timeout`, `pod_timeout`, `assumption[]`, `max_pods`. |
+| `wolfram_wa_short` | Short Answers API (`v1/result`): EINE Zeile Antworttext, ideal für schnelle Zahlen-Checks. |
+| `wolfram_wa_llm`   | LLM API (`www.wolframalpha.com/api/v1/llm-api`): für LLM-Ingestion aufbereiteter Text (Input interpretation, Result, Website-Link). |
+| `wolfram_status`   | Billig, ohne Netz: lokaler Engine-Status + API-Key-Präsenz (nur Länge/Fundort, nie der Key selbst). |
+| `wolfram_eval`     | Wolfram-Language-Code über lokales wolframscript; blockiert mit `not_activated` bis zur Aktivierung. |
+
+Key-Handling: `WOLFRAM_APP_ID` aus der Prozess-Umgebung; fehlt sie (neue
+Prozesse erben Benutzer-Env erst nach Neuanmeldung), liest der Server per
+PowerShell aus dem Benutzer-Scope. Der Key wird nie ausgegeben und aus
+zurückgegebenen URLs (recalculate) redigiert.
 
 Der Pfad zu wolframscript kann per Umgebungsvariable
 `WOLFRAM_MCP_WOLFRAMSCRIPT` überschrieben werden.
@@ -45,12 +58,17 @@ printf '%s\n' \
   '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
   '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"wolfram_status","arguments":{}}}' \
+  '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"wolfram_wa_query","arguments":{"input":"N[Cosh[2*61753/100000],15]"}}}' \
+  '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"wolfram_wa_short","arguments":{"input":"N[Sqrt[2],10]"}}}' \
+  '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"wolfram_wa_llm","arguments":{"input":"integrate x^2 dx"}}}' \
   | python wolfram_mcp_server.py
 ```
 
-Getestet 2026-12-10: initialize ✓, tools/list ✓ (2 Werkzeuge), tools/call ✓ —
-`wolfram_status` meldet `ready` (WolframScript 1.14.0, Engine 15.0 vorhanden),
-`wolfram_eval` meldet sauber `not_activated`.
+Getestet 10.12.2026 (v0.3.0): initialize ✓, tools/list ✓ (5 Werkzeuge),
+`wolfram_status` → local=ready, api=ready (Key aus Benutzer-Registry, nur
+key_len), `wolfram_wa_query` → Result 1.86470107120559 (γ_L), `wolfram_wa_short`
+→ `1.414213562`, `wolfram_wa_llm` → „integral x^2 dx = x^3/3 + constant".
+Key-Ausgabe geprüft: KEY_SAFE (grep des Gesamtdialogs gegen den Key).
 
 ## DURCHBRUCH: API-Schiene (10.12.2026) — erste funktionierende Wolfram-Verifikation
 
@@ -65,14 +83,21 @@ Wolfram|Alpha-API (`api.wolframalpha.com`) ist eine andere Tür als
 
 - **Full-Results-API (`GET api.wolframalpha.com/v2/query`): FUNKTIONIERT.**
   Key gültig (Probe `2+2` → 200, 6 Pods), maschinenlesbare `plaintext`-Pods.
+- **Short-Answers-API (`GET api.wolframalpha.com/v1/result`): FUNKTIONIERT.**
+  Probe `N[Sqrt[2],10]` → 200, `1.414213562`.
+- **LLM-API (`GET www.wolframalpha.com/api/v1/llm-api`): FUNKTIONIERT.**
+  Probe `integrate x^2 dx` → 200, strukturierter Text mit Result und
+  Website-Link. (Doku: products.wolframalpha.com/llm-api/documentation.)
 - **Computation-API (`POST services.wolfram.com/api/cag/v1/WolframLanguageCompute`,
   beliebiger WL-Code laut Doku): lehnt diesen AppID bislang ab** — 401
   `not-authorized`, getestet: raw Header, Bearer, Query-Param. Vermutung:
   die App im Developer Portal hat nur W|A-Produkte freigeschaltet; CAG muss
-  dort für die App aktiviert werden (ggf. tarifgebunden). Bis dahin deckt
-  Full Results Exaktwerte, geschlossene Formen, Summen und dgl. ab — für
-  mehrstufige Protokolle (Spaltensummen, eigene Definitionen) bleibt CAG
-  der Weg.
+  dort für die App aktiviert werden (ggf. tarifgebunden). Bis dahin decken
+  die drei funktionierenden APIs Exaktwerte, geschlossene Formen und Summen
+  ab — für mehrstufige Protokolle (Spaltensummen, eigene Definitionen) bleibt
+  CAG der Weg.
+- **MCP-Server v0.3.0: FERTIG** — siehe Werkzeuge-Tabelle oben; die drei
+  `wolfram_wa_*`-Werkzeuge kapseln die funktionierenden Endpunkte.
 - **Erste Verifikationsrunde: 6/6 PASS** (k807-Sollwerte = dritte
   unabhängige Implementierung nach Python-Floats und SymPy): γ_L = cosh 2η_t
   = 1.8647011 (diff 2,9e-8), sinh 2η_t = 1.5738837584 (diff 1,0e-14), x_t =
