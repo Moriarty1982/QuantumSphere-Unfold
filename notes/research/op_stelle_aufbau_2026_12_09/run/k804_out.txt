@@ -1,0 +1,112 @@
+k804 (v5-r67) — Kanal iii Stufe 2: Wand-Kopplungsenergie E_W(eta)
+========================================================================
+Ziel eta_t = 0.61753; Leiter omega_n = 4/(n + -0.719562); n <= 120; eta_max = 3.0
+Kinematik: 2x2 je Mode (omega_n, cosh 2eta) mit dokumentiertem eps;
+Gate omega_n*cosh 2eta > eps (k800); Paarweise Zerlegung als Setzung
+(simultane Mischung kraft k803 instabil). Renormierung shift-invariant.
+
+--- V0-Pruefungen (V0a/c: abs diff < 1e-6; V0b: Tol 1e-3; V0d: Trend -> 0) ---
+PASS: V0a Paar(M,T=1) reproduziert k771 Var a E_int(eta_t,eps=1)
+      -0.0516914899153  vs  -0.0516914899153   |diff| = 0.0
+PASS: V0b eta_entry(n=8,eps=1) vs k803 0.6031 [Tol 1e-3]
+      0.603119862337  vs  0.6031   |diff| = 1.99e-5
+PASS: V0b eta_entry(n=9,eps=1) vs k803 0.6784 [Tol 1e-3]
+      0.678260741167  vs  0.6784   |diff| = 0.000139
+PASS: V0c E_W(eta_t,eps=1) n<=120 vs n<=200
+      -0.502229763672  vs  -0.502229763672   |diff| = 0.0
+PASS: V0d E_W(2.5,eps=1) vs E_W(3,eps=1) [Asymptote -> 0, langsam]
+      -0.0830947718147  vs  -0.0110459045373   |diff| = 0.072
+
+--- Eintritts-Kaskade (eps = 0.5) ---
+   n   omega_n        eta_entry      E_int,n [Wert beim Beitritt]
+   (fuer immer-stabile Modes mit omega_n > eps ist eta_entry = 0;
+    dort wird der Wert bei eta = 0 angegeben, nicht bei M = eps/omega_n < 1)
+    1  14.26340225  0.0   -0.00028717537
+    2  3.12393103  0.0   -0.004888671056
+    3  1.754049003  0.0   -0.01327605873
+    4  1.219349367  0.0   -0.0244264788
+    5  0.9344838075  0.0   -0.03823755497
+    6  0.7575129184  0.0   -0.05535805354
+    7  0.6368982545  0.0   -0.0777294525
+    8  0.5494174938  0.0   -0.1118902263
+    9  0.4830662339  0.1320072674   -0.1879450654
+   10  0.4310141396  0.2792476698   -0.176765463
+   11  0.3890884805  0.3690906398   -0.1657379508
+   12  0.3545961602  0.4386012422   -0.1553466324
+   14  0.3011948853  0.5468189532   -0.1370461118  <-- nahe Ziel
+   15  0.2801034534  0.5914322466   -0.1291303753  <-- nahe Ziel
+   16  0.261772601  0.6316984544   -0.1219590549  <-- nahe Ziel
+   17  0.2456936355  0.6684821676   -0.1154579525  <-- nahe Ziel
+   18  0.2314756142  0.7023976037   -0.1095541664  <-- nahe Ziel
+
+--- Eintritts-Kaskade (eps = 1.0) ---
+   n   omega_n        eta_entry      E_int,n [Wert beim Beitritt]
+   (fuer immer-stabile Modes mit omega_n > eps ist eta_entry = 0;
+    dort wird der Wert bei eta = 0 angegeben, nicht bei M = eps/omega_n < 1)
+    1  14.26340225  0.0   -0.001149828077
+    2  3.12393103  0.0   -0.02002721526
+    3  1.754049003  0.0   -0.05804464139
+    4  1.219349367  0.0   -0.1245030714
+    5  0.9344838075  0.1861521631   -0.2919456264
+    6  0.7575129184  0.3900988562   -0.2778061314
+    7  0.6368982545  0.5113301417   -0.2563198317
+    8  0.5494174938  0.6031198623   -0.2341507768  <-- nahe Ziel
+    9  0.4830662339  0.6782607412   -0.2137254196  <-- nahe Ziel
+   10  0.4310141396  0.7423509048   -0.1956591458
+   11  0.3890884805  0.7984493488   -0.1799016517
+   12  0.3545961602  0.8484465725   -0.1661952008
+
+--- Q1: E_W am Ziel ---
+eps = 0.5:  E_W(eta_t) = -0.491376524973
+            E_W'(eta_t) = 2.31302056844 (h=1e-6) / 2.3131846 (h=1e-3)   (POSITIV: steigt am Ziel)
+            E_W''(eta_t) = -24.4123762188
+            letzter Eintritt unterhalb des Ziels: eta_e = 0.59143225 -> Abstand 0.0260978
+            (E_W hat an Eintritten einen +unendlich-Kink; E_W'(eta_t) ist
+             deshalb h-sensitiv, aber im VORZEICHEN robust)
+            [k771 Var b E_int'(eta_t) = +0.303185 fuer eps=1 zum Vergleich]
+eps = 1.0:  E_W(eta_t) = -0.502229763672
+            E_W'(eta_t) = 3.01121667223 (h=1e-6) / 3.012441 (h=1e-3)   (POSITIV: steigt am Ziel)
+            E_W''(eta_t) = -76.335294836
+            letzter Eintritt unterhalb des Ziels: eta_e = 0.60311986 -> Abstand 0.0144101
+            (E_W hat an Eintritten einen +unendlich-Kink; E_W'(eta_t) ist
+             deshalb h-sensitiv, aber im VORZEICHEN robust)
+            [k771 Var b E_int'(eta_t) = +0.303185 fuer eps=1 zum Vergleich]
+
+--- Q3: Wo faellt E_W? Sweep E_W' (eps = 1), Schritt 0.02, kink-bereinigt ---
+   KEIN glatter Bereich mit E_W' < 0 in (0,3) gefunden:
+   E_W steigt segmentweise ueberall; der Abstieg passiert als Sprung
+   an den Eintritts-Kanten (stufenweiser Abstieg, keine fallende Phase).
+   E_W(eta)-Werte (eps=1) an Knoten:
+      E_W(        0) = -0.2037247561
+      E_W(      0.2) = -0.419668751
+      E_W(      0.4) = -0.4637329787
+      E_W( 0.617530) = -0.5022297637
+      E_W(      0.8) = -0.5930097075
+      E_W(      1.0) = -0.5237522798
+      E_W(      1.5) = -0.5821577679
+      E_W(      2.0) = -0.6045172433
+      E_W(      3.0) = -0.01104590454
+
+--- Q2: E_tot'(eta) = 0? Sweep + Bisektion je eps; Kanten getrennt ---
+eps = 0.5:  Gueltigkeit ab eta_pos = 0.09 (k800-Gate der k771-Var-b-Matrix: det = 2 sinh 2eta (cosh^2 2eta - eps^2) - eps^2 > 0)
+   E_tot'(eta_t) = 1.26755671544
+   gefundene Vorzeichenwechsel: 15; davon an Eintritts-Kanten (Artefakte des harten Gates): 15
+   KEIN echtes (kink-freies) Extremum von E_tot im gueltigen Bereich:
+   E_tot steigt segmentweise; die Abwaertsschritte sind Gate-Kanten.
+eps = 1.0:  Gueltigkeit ab eta_pos = 0.37 (k800-Gate der k771-Var-b-Matrix: det = 2 sinh 2eta (cosh^2 2eta - eps^2) - eps^2 > 0)
+   E_tot'(eta_t) = 2.21105037681
+   gefundene Vorzeichenwechsel: 15; davon an Eintritts-Kanten (Artefakte des harten Gates): 15
+   KEIN echtes (kink-freies) Extremum von E_tot im gueltigen Bereich:
+   E_tot steigt segmentweise; die Abwaertsschritte sind Gate-Kanten.
+
+--- Urteil (Vorab-Regel aus Protokoll) ---
+Kanal iii (Wand-Dynamik, minimale Kinematik) schliesst die Stelle genau
+dann, wenn E_tot ein Minimum nahe eta_t = 0.617530 hat und (S) erfuellt ist.
+Befund: E_W'(eta_t) > 0 fuer beide eps (eps=1/2: +2.31/+3.01; das frisch
+eingetretene Leitermitglied relaxiert nach oben) -> E_tot'(eta_t) > 0
+(+1.27/+2.21); kein echtes (kink-freies) Extremum im gueltigen Bereich.
+E_W faellt von -0.204 (eta=0) stufenweise an den Eintritts-Kanten bis
+ca. -0.60 (eta ~ 1.5-2.5) und relaxiert dann gegen 0 — der Abstieg liegt
+strukturell VOR und ueber dem Ziel, nie AM Ziel.
+=> Kanal iii ist im minimalen Schema NEGATIV; die Stelle bleibt offen.
+

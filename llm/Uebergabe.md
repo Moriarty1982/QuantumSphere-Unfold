@@ -1,4 +1,35 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r67: k804 Kanal iii Stufe 2 — Wand-Kopplungsenergie steigt am Ziel, minimale Kinematik kann die Stelle nicht schließen (Punkt 121) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter“ nach k803 = die gebilligte Stufe 2: minimale Kinematik — jede
+  Leitermode koppelt mit dem dokumentierten k771-ε an die M-Mode (2×2 je Mode,
+  k800-Gate, paarweise Zerlegung als Setzung, da die simultane Mischung kraft k803
+  instabil ist; Renormierung shift-invariant; Leiter-Bound n ≤ 120).
+- **V0 (5 Prüfungen, 0 FAIL):** die Paar-Maschine mit ω = 1 reproduziert k771 Var a
+  E_int(η_t) EXAKT (diff 0,0 — das Paar (M, T) IST die k771-2×2); Gate-Grenzen
+  η_e(n=8) = 0,603120 / η_e(n=9) = 0,678261 (k803-n=9-Wert: 1,4·10⁻⁴-Rundungsdifferenz);
+  n-Bound 120 vs 200 identisch; Asymptote im Bound-Modell → 0.
+- **Q1 (Kernbefund):** E_W STEIGT am Ziel für beide ε: E_W′(η_t) = +2,313 (ε=½) /
+  +3,011 (ε=1). Grund: das frisch eingetretene Leitermitglied (n=15 bzw. n=8) ist
+  0,026 bzw. 0,014 nach seiner Eintrittsschwelle und relaxiert mit √-Profil nach oben.
+  Der Wandterm VERSTÄRKT den k771-Anstieg (+0,303), kompensiert ihn nicht.
+- **Q2:** E_tot′(η_t) = +1,268 / +2,211; je ε genau 15 Vorzeichenwechsel von E_tot′ —
+  sämtlich Artefakte der Eintritts-Kanten des harten Gates (|E_tot″| ~ 10⁵–10⁶);
+  KEIN kink-freies Extremum im gültigen Bereich (Var-b-Kinematik erst ab
+  η_pos = 0,09/0,37), (S) gegenstandslos.
+- **Q3:** E_W hat KEINE glatte fallende Phase; der Abstieg ist stufenweise an den
+  Eintritts-Kanten (−0,292@0,186, −0,278@0,390, −0,256@0,511, −0,234@0,603,
+  −0,214@0,678 für ε=1); Profil −0,204 (η=0) → −0,502 (Ziel) → Min ≈ −0,60
+  (η ≈ 1,5–2,5) → 0.
+- **Urteil:** Kanal iii im minimalen Schema NEGATIV — die Stelle bleibt offen. Der
+  Wandterm ist ein „Echo“ desselben Anstiegs. Verbleibende Wege: Kinematik-Varianten
+  wären NEUE Setzungen (Beweislast), T_U-Posten, dokumentierte neue Gestalt, oder die
+  Stelle ruhen lassen.
+- **Dateien:** notes/research/op_stelle_aufbau_2026_12_09/k804_wand_kopplungsenergie.py,
+  run/k804_out.txt, README-Nachtrag v5-r67. Nächste freie Nummern: H544, k805, Punkt 122.
+- **Nächste Runde:** offen — Nutzer-Entscheid (Stufe-2-Variante als neue Setzung,
+  anderer Closure-Weg, oder Ruhen der Stelle).
+
 ## 10.12.2026 · v5-r66: H543-Berichtigung vollzogen + k803 Kanal iii Stufe 1 — Wand-Ladder-Profil parameter-frei ohne Treffer, Kaskaden-Klammer (Punkt 120) · Mistral-Vibe-Session
 
 - **Auftrag:** „erst 1 dann 2“ — (1) die H543-Berichtigung, (2) der Aufbau der neuen

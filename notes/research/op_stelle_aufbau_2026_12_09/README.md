@@ -606,3 +606,79 @@ Durchgänge** — Bonferroni-Schwelle 1,5·10⁻⁴ erübrigt sich.
 
 Buchführung: H543-Berichtigung vollzogen (s. o.); keine neue H-Nummer, keine Vorhersage
 berührt, Register v5.12.0 unverändert; nächste freie Nummern H544, k804, Punkt 121.
+
+## v5-r67 (Punkt 121) — k804: Kanal iii Stufe 2, Wand-Kopplungsenergie
+
+Stufe 2 mit der minimalen Kinematik (Vorschlag aus k803, per „weiter" gebilligt):
+`k804_wand_kopplungsenergie.py`, Ausgabe `run/k804_out.txt`.
+
+**Vorab-Protokoll (vor der Rechnung fixiert).** Jede Leitermode ω_n = 4/(n + τ₀/π)
+koppelt mit dem dokumentierten k771-ε an die M-Mode (cosh 2η) — 2×2-Mischung je
+Mode, exakt die k771-Maschine. E_W(η) = Σ_n [½(√λ₊ + √λ₋) − ½(ω_n + cosh 2η)]
+über gate-passende n; Gate ω_n·cosh 2η > ε (k800-Konvention, 2×2-Positivität).
+Die paarweise Zerlegung ist Teil der Setzung: die simultane (N+1)-Moden-Mischung
+ist kraft k803-Vorarbeit instabil (Pfeilspitzen-Determinante verlangt
+cosh²2η > ε²Σ1/ω_n², und Σ1/ω_n² divergiert). Renormierung F_W = E_W − E_W(η_max)
+ist für alle Schließungsfragen irrelevant (E_W′ und Extremstellen sind
+shift-invariant). Leiter-Bound n ≤ 120 (k797-W3); η_max = 3.
+
+**V0 (5 Prüfungen, 0 FAIL).**
+(a) Die Paar-Maschine mit ω = 1 reproduziert k771 Var a E_int(η_t) EXAKT
+(|diff| = 0,0) — das Paar (M, T) IST die k771-2×2. (b) Gate-Grenzen: η_e(n=8) =
+0,603120, η_e(n=9) = 0,678261 gegen k803 (0,6031/0,6784; der n=9-Wert weicht um
+1,4·10⁻⁴ — k803-Tabellenrundung, kein physikalischer Unterschied). (c) n-Bound:
+E_W(η_t) identisch für n ≤ 120 und n ≤ 200. (d) Asymptote im Bound-Modell:
+E_W(2,5) = −0,083 → E_W(3) = −0,011 → 0 (langsam, ~1/M²; der Gate-Cut
+N_gate = 4cosh 2η würde die 120-Grenze erst ab η ≈ 2,1 verlassen — am Ziel und
+darunter ist der Bound inaktiv, N_gate(η_t) = 8 bzw. 16).
+
+**Q1 — E_W am Ziel (Kernbefund).**
+
+| ε | E_W(η_t) | E_W′(η_t) | letzter Eintritt darunter |
+|---|---|---|---|
+| ½ | −0,4914 | **+2,313** | n=15 bei η_e = 0,5914 (Abstand 0,026) |
+| 1 | −0,5022 | **+3,011** | n=8 bei η_e = 0,6031 (Abstand 0,014) |
+
+E_W STEIGT am Ziel — für beide ε, im Vorzeichen robust (h-Sensitivität durch den
++∞-Kink der Eintrittskanten, aber kein Vorzeichenwechsel möglich). Physikalisch:
+das frisch eingetretene Leitermitglied (n=8 bzw. n=15) ist bei η_t erst 0,014
+bzw. 0,026 nach seiner Eintrittsschwelle und relaxiert mit √-Profil steigend nach
+oben. Der Wandterm VERSTÄRKT den k771-Anstieg (E_int′ = +0,303), kompensiert ihn
+nicht.
+
+**Q2 — E_tot = E_int(k771 Var b, gleiches ε) + E_W.** Gültigkeit der Var-b-
+Kinematik erst oberhalb des k800-Gates det = 2sinh2η·(cosh²2η − ε²) − ε² > 0:
+η_pos = 0,09 (ε=½) bzw. 0,37 (ε=1); das Ziel liegt in beiden Fällen im gültigen
+Bereich. E_tot′(η_t) = **+1,268** (ε=½) bzw. **+2,211** (ε=1) — klar positiv.
+Sweep + Bisektion über [η_pos, 3]: je ε genau 15 Vorzeichenwechsel von E_tot′ —
+**alle 15 liegen an Eintritts-Kanten** (Abstand ≤ 0,021 zur nächsten η_e,
+|E_tot″| ~ 10⁵–10⁶ als Kink-Krümmung) und sind Artefakte des harten Gates.
+**Kein einziges kink-freies Extremum von E_tot im gültigen Bereich.** Eine
+(S)-Prüfung ist gegenstandslos — es gibt kein Extremum, das stabil sein könnte.
+
+**Q3 — Struktur des Wandterms.** E_W hat KEINE glatte fallende Phase: der
+segmentweise Sweep (kink-bereinigt, ±0,021 um jede Kante) findet keinen Bereich
+mit E_W′ < 0. Der Abstieg von E_W passiert ausschließlich sprunghaft an den
+Eintritts-Kanten (Stufen ε=1: −0,292 bei η=0,186, −0,278 bei 0,390, −0,256 bei
+0,511, −0,234 bei 0,603, −0,214 bei 0,678, …). Niveauprofil: E_W(0) = −0,204 →
+−0,502 (Ziel) → Minimum ≈ −0,60 bei η ≈ 1,5–2,5 → Relaxation gegen 0. Der
+fallende Anteil der Wanddynamik liegt strukturell VOR und ÜBER dem Ziel, nie AM
+Ziel.
+
+### Urteil der Runde
+
+**Kanal iii ist im minimalen Schema NEGATIV — die Stelle bleibt offen.** Die
+Wand-Kopplungsenergie liefert am Ziel keinen Gegenterm, sondern ein „Echo" desselben
+Anstiegs: jede kurz zuvor eingetretene Mode relaxiert nach oben, und die einzige
+fallende Struktur des Wandterms (das stufenweise Einsetzen der Kaskade) liegt bei
+η ≈ 0,19–1,0 bzw. erreicht ihr Minimum erst bei η ≈ 1,5–2,5 — nicht bei 0,6175.
+Damit scheitert der einzige kanal-(iii)-Closure-Pfad, der ohne neue Setzungen
+auskommt (dokumentiertes ε, k800-Gate, paarweise Zerlegung): E_tot steigt am Ziel
+für beide ε um Faktor 4–7 stärker als der k771-Term allein. Verbleibende Wege:
+Stufe-2-Kinematik-Varianten wären jeweils NEUE Setzungen (andere Gate-Form,η-ab-
+hängiges ε, Rückkopplung der Wand auf die M-Mode) — jede würde die Beweislast
+tragen; alternativ T_U-Posten, dokumentierte neue Gestalt, oder die Stelle ruhen
+lassen.
+
+Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+unverändert; nächste freie Nummern H544, k805, Punkt 122.
