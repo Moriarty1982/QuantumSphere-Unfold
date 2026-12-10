@@ -292,3 +292,73 @@ Verzeichnis `v5_r61_h543_registrierung/README.md` + AGENTS-Kette (v5-r61 = Punkt
 Registrierung (10.12.2026, am Rundenende): H543 wurde **auf Nutzer-Entscheidung
 registriert** (`../../v5_r61_h543_registrierung/README.md`) — der Abschnitt oben
 beschreibt den Vorschlagsstand vor der Registrierung.
+
+## Nachtrag (10.12.2026): Runde v5-r62 — Rechnung k798 — H543-Kandidaten-Inventur: kein Bestands-Posten trifft (Punkt 116)
+
+Anschluss an H543 (v5-r61): die registrierte Anforderung an den Bestand wird inventiert — alle
+dokumentierten Posten der zwei Klassen werden gegen die zwei Anforderungswerte getestet.
+
+Skript `k798_h543_inventur.py`, Ausgabe `run/k798_out.txt`. Vorab-Protokoll V1–V7 im
+Skriptkopf, vor der Auswertung fixiert (Korpus, Klassen-Keywords, Extraktion, Tore,
+Look-elsewhere-Zählung, Grenzen). Nicht blind (η_target und Zielwerte bekannt;
+Verträglichkeitsprüfung). RAM-Check vor dem Lauf (11,6/31,1 GB frei).
+
+**Korpus (V1):** 6854 Dateien, 652 114 Zeilen (`notes/research`, `wiki`, `project_state`,
+`sources/research`, `qam`). Ausgeschlossen: der Stellen-Ordner selbst und `v5_r61` (dort
+stehen die Anforderungswerte — Zirkularität), `llm/` (heutige H543-Einträge; der frühere
+Inhalt ist in notes/research dupliziert), alle `run/`-Ordner. **Einbezogen** dagegen die
+Skript-Ausgaben (`*_out.txt`) und Arbeitsnotizen — das Negativergebnis gilt also erst
+recht über den reinen Posten-Bestand hinaus.
+
+**Kandidaten (V2/V3):** Klasse C (Koeffizient/Stärke, ω_T²): 13 745 Keyword-Zeilen →
+**3589 distinkte Werte**, plus Vorab-Listen (k771-ε-Liste 15, k797-W5-Wandkonstanten 12,
+Register v5.12.0 mit Einheiten-Gate — meV usw. ausgeschlossen). Klasse T_U (Umlauf/Periode,
+1/ω_T): 6437 Zeilen → **2504 distinkte Werte**, plus W4-Liste (8); Frequenz-Posten zählen
+nicht (T_U ist eine Länge; ihr Kehrwert wäre ein neuer, abgeleiteter Posten).
+
+**Tore (V4):** dokumentierte Unsicherheit σ der Zeile (d ≤ 3σ) bzw. lokales Nullmodell nach
+k797-W3-Muster (Dichte ρ im Fenster Ziel ± 0,5, E[d] = 1/(2ρ), HIT bei p ≤ 0,05).
+
+**Ergebnis (C):** Fensterdichten ρ = 1112–1397 je Ziel. Die nächstgelegenen Kandidaten:
+
+| Ziel | nächster Kandidat | rel. Abstand | p | Quelle/Lesart |
+|---|---|---|---|---|
+| 0,06504 (b, ε=½) | 0,06463 | 0,63 % | 0,615 | κ(φ)-Ergebnis H469 — abgeleitetes Erkundungsergebnis, kein Posten |
+| 0,33483 (b, ε=1) | 0,3347 | 0,04 % | 0,305 | k742-Ausgabe „\|Xfix\|“ — Rechenlauf, kein Posten |
+| 0,0379 (a, ε=½) | 0,038 | 0,26 % | 0,199 | k515 „Zufallsgewichte min“ — Rechenlauf, kein Posten |
+| 0,1814 (a, ε=1) | 0,181447 | 0,026 % | 0,117 | QAM-Zweiring-Kalibrierung, Treueverlustkoeffizient — QAM-Diagnostik, kein Modell-Posten |
+
+Drei der vier Abstände sind typisch (p = 0,20–0,62, dicht am erwarteten Nachbarabstand
+E[d] ≈ 4·10⁻⁴ bei ρ ≈ 10³/Einheit); der QAM-Koeffizient 0,181447 ist achtmal näher als
+erwartet, bleibt mit p = 0,117 aber über der Tor-Schwelle — und ist ohnehin kein Posten der
+Modellskala, sondern eine Qiskit-Kalibrierdiagnostik. Vierstellige Dezimalübereinstimmungen
+sind genau das, was ein 652 000-Zeilen-Korpus an Koinzidenzen produziert.
+
+**Ergebnis (T_U):** kleinster Phasenabstand δ = 0,0066 rad bei „T = 29,11“ — eine
+**Datumsangabe** („seit 29.11. geführt“), kein Posten. Der kleinste δ-Wert eines echten
+Längen-/Perioden-Kandidaten: 2,16396 (reduzierte Compton-Wellenlänge, fm — fremde
+Dimension), δ = 0,0125, p = 0,998. **Der beste dokumentierte Perioden-Posten bleibt |τ₀|**
+(δ = 0,1927 rad — W4-Stand, unverändert).
+
+**Tor-Bilanz:** p-Tor: **0 Treffer**. σ-Tor: 24 Voröffnungen, sämtlich Artefakte —
+Fremd-Unsicherheiten in der Zeile (Higgs ± 0,11 GeV, Σm_ν ± 0,24 meV, Yb⁺ ± 3,0·10⁻⁹),
+das Datum 29.11, der QAM-Kalibrierwert. Lektion fürs Protokoll: eine per Zeile extrahierte
+„±“-Zahl lässt sich der Kandidatenzahl nicht zuverlässig zuordnen — das σ-Tor ist in dieser
+Form unbrauchbar und wird als solches vermerkt; die Urteile ruhen allein auf dem
+Nullmodell-Tor.
+
+**Look-elsewhere (V5):** Prüfung C: 3589 × 4 Ziele = 14 356 Vergleiche (davon 2 registrierte
+Var-b-Ziele). Prüfung T_U: 2504 × 1 Bedingung = 2504 (konservativ ×4 für m = 1..4: 10 016).
+
+**Urteil:** **Kein dokumentierter Bestands-Posten trifft (C) oder (T_U).** H543 bleibt
+offen; die k796/k797-Lücke ist nach der erweiterten Inventur unbesetzt. Die Stelle braucht
+weiter den I4-Kanal (einen Modell-Grund für C aus Kondensat/Registerbreite) oder einen
+**neuen** Wörterbuch-Posten T_U an der Wand — nichts davon ist im Bestand.
+
+**Grenzen (V7):** zeilenbasierte Extraktion (eine Zahl in der Folgerzeile wird nicht
+zugeordnet); abgeleitete Ausdrücke sind keine Posten — Beispiel: c²/2 = 0,0647 läge 0,5 %
+an Ziel 1, ist aber nicht als Posten dokumentiert und zählt nicht; das Keyword-Netz ist im
+Skriptkopf dokumentiert und vor der Wertebetrachtung fixiert; die Klassengrenze
+„Frequenz ≠ Periode“ ist gesetzt. Buchführung: keine H-Nummer, keine Vorhersage berührt,
+Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen);
+nächste freie Nummern H544, k799, Punkt 117.

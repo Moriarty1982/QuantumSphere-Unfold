@@ -1,5 +1,38 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 10.12.2026 · v5-r62: k798 H543-Kandidaten-Inventur — kein Bestands-Posten trifft (Punkt 116) · Mistral-Vibe-Session
+
+- **Auftrag (H543, v5-r61):** systematische Suche im Bestand nach Posten, die die zwei
+  Anforderungswerte der Stelle treffen: (C) C_req = 0,06504/0,33483 ω_T² (Var. b,
+  k771-konform) bzw. 0,0379/0,1814 ω_T² (Var. a); (T_U) γ_L·T_U ≡ τ₀ (mod 2π),
+  T_U,req(1) = 2,1572 ω_T⁻¹. Prüfgleichungen k797 W4/W5.
+- **Skript:** `notes/research/op_stelle_aufbau_2026_12_09/k798_h543_inventur.py`,
+  Ausgabe `run/k798_out.txt`. Vorab-Protokoll V1–V7 im Skriptkopf VOR der Auswertung
+  fixiert (Korpus, Klassen-Keywords, Extraktion, Tore, Look-elsewhere, Grenzen); nicht
+  blind; RAM-Check vor dem Lauf (11,6/31,1 GB frei).
+- **Korpus:** 6854 Dateien, 652 114 Zeilen (notes/research, wiki, project_state,
+  sources/research, qam). Ausgeschlossen aus Zirkularität: der Stellen-Ordner, v5_r61,
+  llm/, run/-Ordner. Einbezogen: `*_out.txt` und Arbeitsnotizen (Negativ gilt erst recht).
+- **Kandidaten:** Klasse C 3589 distinkte Werte (13 745 Keyword-Zeilen + k771-ε-Liste +
+  k797-W5-Liste + Register v5.12.0 mit Einheiten-Gate); Klasse T_U 2504 (6437 Zeilen +
+  W4-Liste; Frequenz-Posten zählen nicht — T_U ist eine Länge).
+- **Ergebnis:** Nullmodell-Tor (k797-W3-Muster, p ≤ 0,05): **0 Treffer**. σ-Tor: 24
+  Voröffnungen, sämtlich Artefakte (Fremd-σ in der Zeile: Higgs ±0,11 GeV, Σm_ν ±0,24 meV,
+  Yb⁺ ±3,0·10⁻⁹; Datum „29.11"; QAM-Zweiring-Kalibrierkoeffizient 0,181447). Nächstgelegene
+  C-Kandidaten je Ziel alle rauschkompatibel: 0,06463 (κ(φ)-Ergebnis H469, p = 0,615),
+  0,3347 (k742-Ausgabe, p = 0,305), 0,038 (k515, p = 0,199), 0,181447 (QAM, rel 0,026 %,
+  p = 0,117 — kein Modell-Posten). T_U: kleinster δ = 0,0066 rad ist ein Datum; bester
+  dokumentierter Perioden-Posten bleibt |τ₀| (δ = 0,1927, W4-Stand unverändert).
+- **Look-elsewhere:** C 3589 × 4 = 14 356 Vergleiche; T_U 2504 × 1 (konservativ 10 016).
+- **Urteil:** kein dokumentierter Bestands-Posten trifft (C) oder (T_U) — **H543 bleibt
+  offen**; die k796/k797-Lücke ist nach der erweiterten Inventur unbesetzt. Die Stelle
+  braucht den I4-Kanal (Modell-Grund für C) oder einen neuen Wörterbuch-Posten T_U.
+- **Grenzen:** zeilenbasierte Extraktion; abgeleitete Ausdrücke (c²/2 = 0,0647, 0,5 % an
+  Ziel 1) sind keine Posten; σ-Tor als per-Zeile-Heuristik unbrauchbar (dokumentiert).
+  Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+  Seed-Liste 6/1/8; freie Nummern H544, k799, Punkt 117; AGENTS-Kette auf v5-r63
+  vorangestellt.
+
 ## 10.12.2026 · Tooling: API-Fehler „reasoning_effort 'none'" behoben (Vibe-Config) · Mistral-Vibe-Session
 
 - **Ursache (Log-Verifikation, `~/.vibe/logs/vibe.log`):** alle 5 Vorkommen des Fehlers
