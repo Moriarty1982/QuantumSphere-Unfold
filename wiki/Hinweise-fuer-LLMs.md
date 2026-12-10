@@ -16,6 +16,8 @@ Zuerst das [Gesamtbild](https://github.com/Moriarty1982/QuantumSphere-Unfold/wik
 
 **Veröffentlicht am 7.12.2026:** Companion **v5.12.0** (10.5281/zenodo.24949080) (Runden bis v5-r42, Register v5-r43: alle 27 Zeilen unverändert; Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen) mit Preprint 0.11.0 (24949073), „One Object, Three Frames“ 1.8.0 (24949078) und QAM-Paper 1.5.0 (24949079), siehe `release/v5.12.0/README.md`.
 
+**In Vorbereitung (10.12.2026, nicht veröffentlicht):** Companion **v5.13.0** (Runden bis v5-r77, Register v5-r78: alle 27 Zeilen unverändert; Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen) mit Preprint 0.12.0, „One Object, Three Frames“ 1.9.0 und QAM-Paper 1.6.0, siehe `release/v5.13.0/README.md`.
+
 **Aktueller Stand, 5.12.2026:** Öffentliche Baseline ist **v5.11.0** (Version-DOI **10.5281/zenodo.24867351**, Concept-DOI 10.5281/zenodo.19210728; Runden bis v5-r27, Register v5-r28; Vorgänger v5.10.0, 10.5281/zenodo.24830837). Seed-Liste: 6 Zahlen, 1 Bit (B4), 8 strukturelle Setzungen. Begleitend erschienen der deutsche Preprint 0.10.0 (10.5281/zenodo.24867366), „One Object, Three Frames“ 1.7.0 (10.5281/zenodo.24867378) und das QAM-Paper 1.4.0 (10.5281/zenodo.24867382). Der folgende Absatz ist historische Provenienz.
 
 Früher, am geprüften Stand **5.11.2026 / main a5bf106** ist **v4.9.0** die öffentliche Baseline (Version DOI **10.5281/zenodo.23534954**). Die Forschungsquellen bilden **4.10.0-draft** mit dokumentierten Layern bis **v4.9.0-r85**. Vor einer aktuellen Aussage den neuesten Stand erneut prüfen. [Quellenkarte](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Versionen-und-Quellen).

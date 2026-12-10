@@ -1,0 +1,1485 @@
+{
+ "format": "qsc-prediction-register/1",
+ "version": "v5.13.0",
+ "doi": "to be reserved",
+ "concept_doi": "10.5281/zenodo.19210728",
+ "round": "v5-r78",
+ "published": "2026-12-10",
+ "package_source_commit": "to be set at release (tag v5.13.0)",
+ "companion_records": {
+  "physics_article_1.9.0": "to be reserved",
+  "german_preprint_0.12.0": "to be reserved",
+  "qam_paper_1.6.0": "to be reserved"
+ },
+ "source": "sources/research/parts/v5-research-layers.tex, section v5-r78 (v5-r78.2-v5-r78.4); every prediction row and every dependency row copied unchanged from the register v5.12.0 (v5-r43, data/register_v5_12_0.json); compact table notes/research/v5_r78_vorhersage_register_v5_13_0/register_v5_13_0.md; no input restated after the layers v5-r44 to v5-r77 (H530-H543 with explorations, k771-k813, independent verifications SymPy and Wolfram)",
+ "rule": "v5-r78.1 (= v5-r43.1 = v5-r28.1 = v5-r18.1 = v5-r05.1 = r85.1 = r80.1 = r75.1): corrections only in a new version with a stated reason (model progress or error), never a readjustment after a new measurement; the version fixed before the measurement counts as the test",
+ "predecessor": {
+  "version": "v5.12.0",
+  "round": "v5-r43",
+  "doi": "10.5281/zenodo.24949080",
+  "status": "stays visible and fixed; the test for measurements published between 7 Dec 2026 and the publication of v5.13.0 (r75.1(d))"
+ },
+ "model_state": [
+  {
+   "input": "counting rule (weight 2 per spin, Casimir area, one bit for T)",
+   "class": "set",
+   "kind": "postulate",
+   "source": "r67; unchanged; v5-r18.2: unchanged as postulate; Casimir area = modulus of 1/2 + (j+1/2)J (H360); ladder of all spins and area = Laplace modes on S^3 (H362-H364, H367); the tower carries spins only up to 3 (H361); with current conservation S10 is compatible only at m = 0 (H415); v5-r28.2: H471 (derivation refuted, representation holds): Casimir and smooth area are one conformal weight w of the kern modes, area^2 = (j+1/2)^2 - ((1-w)/2)^2, C2 reads 'weight w = 0 of the kern modes'; H472: w -> 2-w is the quarter phase; H474: the number 2 of C1 derived (harmonic modes z^k, zbar^k of the 2-dimensional kernel; S6 picks one, J_B of S1 the other), 'M counts only the kernel' stays set; H475, H476 (refuted): no stock symmetry and no ground-state rule selects the kernel modes, the side (1+J)/2 of the light-like edge stays set; H473 (refuted): time does not force d = 4; v5-r43.2: the ladder thaws with a growing horizon (D1 monotone, D2 on average), finished after about a Planck time (D1) or 1e-36 s (D2), no observable trace (H528); the entropy of the horizon (factor about 1e121) is a different quantity from gamma_L; postulate unchanged"
+  },
+  {
+   "input": "beta_sym=0.5494056410, gamma_L=1.8646997646, gamma_M=gamma_BI=0.2375330",
+   "class": "set",
+   "kind": "computed from the postulate",
+   "source": "r67, r68; unchanged; v5-r05.2: gamma_L is the mutual Lorentz factor of M and M-bar (opposite boosts against R, gamma_L = cosh(2 eta_M)), not of M and T (v5-r01, error of naming); the closeness of beta_sym and (1/2) ln 3 is after the fact and does not follow from the counting rule (H316); v5-r43.2: wording of Z1: gamma_L = gamma_M/gamma_T, gamma_M the counting point of the S2 ladder (sum 1), gamma_T the frozen state of the same ladder (only j = 1/2, residual entropy per area 2 ln2/sqrt3) (H519); two admissible counts over a third frame give no ratio 1.8647 (H518); renaming only, no seed entry falls"
+  },
+  {
+   "input": "equal standing of the frames J, hence K=2/3",
+   "class": "set",
+   "kind": "postulate",
+   "source": "r63.7; unchanged; v5-r05.2: K=2/3 of the leptons is fixed under the swap X as a reading (H317, H322); the two in K=2 of the wall follows from the HC projector (H311), u^2=0 itself not; v5-r18.2: as before; K = lambda <=> theta = 45 deg (H379); K = 2/3 follows exactly from S1 and one sign (beta > 0 of the C-square in the kernel potential, set), the value is no longer fitted (H386); the compensator fork is not decided by the stock (H388-H392), strand halted 3 Dec 2026; v5-r28.2: H471, H472: K = 2/3 - N/(3 a^2) with N the Minkowski norm of the sqrt-m vector in the plane (1, J) of S2, K = 2/3 iff light-like iff kernel projector (rewriting, no derivation); a kernel fraction with two different weights stays below 2/3; the kernel is self-dual under the quarter phase iff 45 deg"
+  },
+  {
+   "input": "Brannen form in both lepton sectors, H99 sector assignment",
+   "class": "set",
+   "kind": "setting",
+   "source": "as in r75; the weight sqrt2 read as a normalization (H247), still set"
+  },
+  {
+   "input": "common rotation angle phi=0.0395773",
+   "class": "measured",
+   "kind": "measured input",
+   "source": "the one measured number of the lepton picture; its sign phi>0 follows (r76.9); in addition (r85.2): not a symmetric spread of the kernel phase (H292) nor a mixture of the direction phase (H294, r82.11, r82.12); no closed phase sum of the kernel fixes it (H290, H291, r82.9, r82.10)"
+  },
+  {
+   "input": "N-hat real in the Re sector",
+   "class": "set",
+   "kind": "setting",
+   "source": "H173; named separately because it now carries the branch sign; v5-r18.2: setting with two roles: branch (<=> sigma_Re = sigma_Im) and real form (<=> CP condition G = 1) (H413); equivalent to the choice of the carrier s; no antilinear symmetry of the stock gives G = +-1 under S6 (H414); not the same as S4 (H378); v5-r28.2: H470 (refuted): the branch role of S11 (sigma_Re = sigma_Im, H378) is not the relative orientation sigma_rel of B4 (H461): sigma_X = l s sign(sin 6 delta_X) does not depend on the sense of rotation, both Re branches stay compatible under B4, S6, S8; S11 keeps both roles"
+  },
+  {
+   "input": "sign of the branch-choice term",
+   "class": "derived",
+   "kind": "consequence",
+   "source": "of sqrt m >= 0 (Im sector) and N-hat real (Re sector), r76.9; author decision 28 Nov 2026, 22:37; the coefficient q of H167 has magnitude 0 (H236) and no sign of its own"
+  },
+  {
+   "input": "scales mu_e, mu_nu",
+   "class": "measured",
+   "kind": "fitted (measured)",
+   "source": "as in r75 (H227)"
+  },
+  {
+   "input": "pole masses; Delta m^2_21, Delta m^2_31; m_Z; mixing data for m_beta, m_betabeta",
+   "class": "measured",
+   "kind": "measured inputs",
+   "source": "as cited in the source notes"
+  },
+  {
+   "input": "one-field form of the mixing; circulant sector, tree level",
+   "class": "set",
+   "kind": "setting",
+   "source": "H173, H176, H206; H214"
+  },
+  {
+   "input": "theta_12 correction only from the plane G_anti (purely Z_3-charged, antisymmetric)",
+   "class": "set",
+   "kind": "setting",
+   "source": "H246"
+  },
+  {
+   "input": "dictionary copy k <-> edge opposite site k",
+   "class": "set",
+   "kind": "setting",
+   "source": "H263; the relative signs follow from the product rule (H264); it selects the position Z01, a=-30deg-x/2"
+  },
+  {
+   "input": "copy = generation",
+   "class": "set",
+   "kind": "setting",
+   "source": "H264; in H265 it follows from the placement of N-hat (H173) together with the node-copy rule (H255), both set"
+  },
+  {
+   "input": "share 2/3: masses see the overlap o_k, currents the share c_k=(2/3)o_k",
+   "class": "set",
+   "kind": "setting",
+   "source": "H261; replaces the strength rules (iii) (post hoc, k466c) and (iv) (H252); the asymmetry mass/current is not derived"
+  },
+  {
+   "input": "sign bit: orientation of the copy currents relative to the Brannen phase of the Im sector; setting S-A-hat: A-hat = sign<kappa,(F0 F1)F2> = +1 (copy product along the kernel)",
+   "class": "set",
+   "kind": "setting (S-A-hat), read off after the fact",
+   "source": "H272 (r81.1, r81.2): the bit is one invariant, the sign of the ordered copy product against the kernel; spectrum blind, no mirror of the field equation reverses it; author decision 29 Nov 2026; value read off today's data (other branch misses theta_13 by about 22 sigma); measurable form |U_e1|^2 = 0.68078 (0.64902 for A-hat=-1), no separate test; contradicts the H242 orientation (open); placeholder until the field equation fixes the sign; r85.2: equivalent to position (N) of the generations (no three generation directions on one line of the Fano plane) under the premises of r82.15 (H293, H295); three tests found no reason for the position (H298-H300, r84); the strand is stopped by the author; S-A-hat and position (N) are one setting under two names, not derived; v5-r18.2: unchanged setting; the fourth complement direction exists exactly in position (N), a label for S4 (H418); no damping with stock sign selects it (H416); v5-r28.2: S-A-hat <=> position (N) unchanged (S4); the assignment generation -> copy t in Z3 (formerly Z5, a_0 = 30 deg) is the bit B4 of the seed list (decision of the author 5 Dec 2026 after H454), set, only t = 0 in the backward-determined data window (compatibility, no test); the relative orientation of the Re against the Im sector and the class j belong to B4, no stock rule selects them (H455-H467); B1 (plane) and B2 (branch, sign of delta_CP) struck as double counts (decisions of the author 5 Dec 2026 after H450/H451 and H449)"
+  },
+  {
+   "input": "three generation directions orthonormal",
+   "class": "derived",
+   "kind": "consequence (numerical)",
+   "source": "set in r82.13; follows from the test equation of H293 in 600 of 600 search runs (r84.1, H298); no proof"
+  },
+  {
+   "input": "generations as three fields on three directions",
+   "class": "derived",
+   "kind": "equivalent reading",
+   "source": "the orbit of one field under Theta = psi o g (r84.6); no new assumption; the mass readout may be read as the spectrum of C(d) built from Theta, with one sign still set (r84.7)"
+  },
+  {
+   "input": "axis of Convention F (left open in r70.2)",
+   "class": "set",
+   "kind": "convention of the author",
+   "source": "r83.3: axis b_S, frames electrically and magnetically dominated; port (1/2)(1+T) under V1; no number changes"
+  },
+  {
+   "input": "sign of sin delta_CP in the full mixing model",
+   "class": "derived (under S6, S8, B4)",
+   "kind": "consequence, backward checked, not blind",
+   "source": "v5-r28.2: since the strike of B2 (decision of the author 5 Dec 2026 after H449) the sign follows in the full model from S6, S8 and B4 with the check equation in the Re sector (sin delta_CP = -0.97989, 258.49 deg, H468); the partner (sin delta_CP about +0.98) needs -G or another assignment copy <-> edge (H434, H449, H459); not blind against the data; setting S1 of H125 is a bridge statement to the quark side (J_CKM > 0, measured > 0, not blind), no longer a seed-list entry (S9 struck, decision of the author 5 Dec 2026 after H468/H469); the row with the one-field form (H176) is a detached fit candidate (k373), not a position of the full model, its sign stays open without S9 (H469); history: H265, H268 (carried by N-hat sign and conjugation at equal angles); setting S1 of H125 stays the only sign statement; v5-r05.2: H324 supports printing |delta_CP|; H325 gives sin delta_CP < 0 (258.49 deg) relative to the time direction of the own branch under three settings (chance 1/2), not a derivation; H125 rests on the Dixon dictionary, which excludes the copy dictionary of the full model (v5-r03.3); S1 not replaced (H326); v5-r18.2: not fixed; bit B2 of the seed list, independent of S4 (only the joint change (delta, s) -> (-delta, -s), the complex conjugation, is equivalent; H419); no damping selects it (H416)"
+  },
+  {
+   "input": "placeholders CT-001, CT-002 (H102), CT-004 (H15, H46, H96); setting S1 (H125); setting V1 (H105)",
+   "class": "set",
+   "kind": "settings / placeholders",
+   "source": "unchanged; v5-r05.2: identification Omega_M=beta^2 holds for today only (way-out (a)); a running beta (way-out (b)) is not adopted (H319, H323); a fourth generation is refuted (H339) and a sterile singlet has no place without a new setting (H340), H227 unchanged; v5-r18.2: placeholder CT-003 not used by a row; axis e_8 derived from charge conservation under S6 (H409, H410); CT-003 reduced to the bit 'charged lepton in the kernel' (H411), still used by no row"
+  },
+  {
+   "input": "seed list (6 numbers, 1 bit, 8 structural settings)",
+   "class": "set",
+   "kind": "bookkeeping, not a register input",
+   "source": "H347; notes/research/Seed_Liste.md; B3 removed (H357), S7 follows from S6 (H404), S5 dropped (H405, H406); v5-r28.2: B2 struck (5 Dec 2026, after H449), B1 struck (after H450/H451), Z5 moved to the bits as B4 (after H454), S9 struck (after H468/H469): 6 numbers, 1 bit (B4), 8 structural settings; backward-determined values do not count as derivations; decisions of the author"
+  }
+ ],
+ "dependencies": {
+  "H227": {
+   "frame": "M",
+   "derived": [
+    "spectrum at pi/6-phi",
+    "offset as common rotation",
+    "branch sign as consequence of sqrt m >= 0 and N-hat real (r76.9)",
+    "m_beta, m_betabeta range"
+   ],
+   "set": [
+    "K=2/3 (postulate J)",
+    "Brannen form, H99",
+    "N-hat real (H173)",
+    "scale mu_nu fitted",
+    "sign reading for 3.49 meV"
+   ],
+   "measured": [
+    "phi",
+    "Delta m^2_31",
+    "mixing data"
+   ],
+   "measured_keys": [
+    "phi",
+    "dm2_31",
+    "mixing_data"
+   ],
+   "post_hoc": [
+    "masses not blind (H213, H168)",
+    "m_beta, m_betabeta new",
+    "DESI DR2 tendency noted post hoc"
+   ]
+  },
+  "H99/H100": {
+   "frame": "M",
+   "derived": [
+    "R from theta_nu=theta_e+pi/12 (A) without free number"
+   ],
+   "set": [
+    "H99 (A)",
+    "one scale (B)",
+    "Sumino c=1 (C)"
+   ],
+   "measured": [
+    "pole masses",
+    "NuFIT 6.1 for B, C"
+   ],
+   "measured_keys": [
+    "pole_masses",
+    "nufit_6_1"
+   ],
+   "post_hoc": [
+    "A not blind against NuFIT 6.0/6.1 (+1.31 sigma, +1.80 sigma)",
+    "B, C chosen after NuFIT 6.1"
+   ]
+  },
+  "H9": {
+   "frame": "M",
+   "derived": [],
+   "set": [
+    "reading |U_e2|^2=beta_sym^2",
+    "beta_sym from the counting postulate"
+   ],
+   "measured": [
+    "theta_13"
+   ],
+   "measured_keys": [
+    "theta13"
+   ],
+   "post_hoc": [
+    "relation found post hoc",
+    "printed value contains the reference-value result 0.30868 (r68.2)"
+   ]
+  },
+  "H176": {
+   "frame": "M",
+   "derived": [
+    "mixing matrix from the fixed candidate"
+   ],
+   "set": [
+    "one-field form, K=2/3",
+    "direction (K_1+K_2)/sqrt2 and x=0.04478 fitted"
+   ],
+   "measured": [
+    "pole masses",
+    "Delta m^2_21"
+   ],
+   "measured_keys": [
+    "pole_masses",
+    "dm2_21"
+   ],
+   "post_hoc": [
+    "selected post hoc from eight variants and fitted to today's data (chi^2=2.86)",
+    "counts only against future data"
+   ]
+  },
+  "K2-minimal": {
+   "frame": "M",
+   "derived": [
+    "fixed column v_0, |U_e1|^2=2/3 at tree (exact)",
+    "direction K_2, the unique mass-preserving one (H206)",
+    "strength tan(phi) (H207)"
+   ],
+   "set": [
+    "one-field form",
+    "N-hat real",
+    "K_2 alone (no G_anti part)"
+   ],
+   "measured": [
+    "phi",
+    "theta_13 when kappa is pinned"
+   ],
+   "measured_keys": [
+    "phi",
+    "theta13"
+   ],
+   "post_hoc": [
+    "not blind (value known from H206)",
+    "kept as the remnant of H208"
+   ]
+  },
+  "full-model": {
+   "frame": "M",
+   "derived": [
+    "tight frame of the copies, u=(2/3) sum o_k w_k",
+    "equal factor in offset and force readings",
+    "kappa=2 sqrt(2/3) x + O(x^3) (H261)",
+    "only uniform signs circulation-free, hence Z01 (H263)",
+    "relative signs from the product rule (H264)",
+    "orthonormality of the three generation directions, numerically from the test equation of H293 (r84.1, no proof)"
+   ],
+   "set": [
+    "one-field form",
+    "plane G_anti (H246)",
+    "dictionary copy <-> opposite edge (H263)",
+    "copy = generation (H264, H265)",
+    "share 2/3 (H261)",
+    "N-hat placement s_b=+1 (H173)",
+    "node-copy rule (H255)",
+    "delta_e > 0 (H245)",
+    "setting S-A-hat, A-hat=+1 (H272, r81.2), equivalent to position (N) of the generations (r82.15, r84)"
+   ],
+   "measured": [
+    "phi",
+    "pole masses",
+    "Delta m^2_21",
+    "Delta m^2_31"
+   ],
+   "measured_keys": [
+    "phi",
+    "pole_masses",
+    "dm2_21",
+    "dm2_31"
+   ],
+   "post_hoc": [
+    "not blind: Z01 is the window position known since H254",
+    "factor 2/3 known since H254",
+    "V1 not blind (V2-V4 blind, all in the window)",
+    "S-A-hat chosen by today's theta_13 (measurable form |U_e1|^2=0.68078, no separate test)",
+    "sign of delta open",
+    "counts only against future data"
+   ]
+  },
+  "H207": {
+   "frame": "M",
+   "derived": [
+    "values with strength tan(phi) in direction K_2"
+   ],
+   "set": [
+    "one-field form",
+    "extra term S+d allowed, not derived"
+   ],
+   "measured": [
+    "phi"
+   ],
+   "measured_keys": [
+    "phi"
+   ],
+   "post_hoc": [
+    "partly not blind",
+    "result note, not a separate advance note for future data"
+   ]
+  },
+  "H42/H46": {
+   "frame": "M",
+   "derived": [
+    "bound and window from r55 with mask r57"
+   ],
+   "set": [
+    "TM2 reading r55",
+    "mask W_l",
+    "forms S/K",
+    "H46: epsilon=artanh(beta_sym) (counting postulate)",
+    "CT-004 (H46)"
+   ],
+   "measured": [
+    "data of r57 windows"
+   ],
+   "measured_keys": [
+    "r57_window_data"
+   ],
+   "post_hoc": [
+    "H42 bound noticed after evaluation",
+    "reading epsilon=eta not chosen blind"
+   ]
+  },
+  "H125": {
+   "frame": "M",
+   "derived": [
+    "relative sign of leptons and quarks (stage A, exact)"
+   ],
+   "set": [
+    "setting S1 (CP from the family structure in both sectors)"
+   ],
+   "measured": [
+    "sign of J_CKM"
+   ],
+   "measured_keys": [
+    "sign_J_CKM"
+   ],
+   "post_hoc": [
+    "stage A not blind",
+    "a single sign has prior 1/2"
+   ]
+  },
+  "H96": {
+   "frame": "M",
+   "derived": [
+    "beta_sym^2 from the postulate"
+   ],
+   "set": [
+    "identification Omega_M=beta^2",
+    "epoch today",
+    "CT-004"
+   ],
+   "measured": [],
+   "measured_keys": [],
+   "post_hoc": [
+    "no free parameter",
+    "known DESI/Planck values do not count"
+   ]
+  },
+  "H112": {
+   "frame": "M",
+   "derived": [],
+   "set": [
+    "the two identifications of H9 and H96"
+   ],
+   "measured": [],
+   "measured_keys": [],
+   "post_hoc": [
+    "independent of the value of the counting rule"
+   ]
+  },
+  "H15": {
+   "frame": "M",
+   "derived": [
+    "m_W=m_Z gamma_L/sqrt(1+gamma_L^2) given the relation"
+   ],
+   "set": [
+    "relation cot(theta_W)=gamma_L",
+    "gamma_BI from the counting equation (postulate)",
+    "CT-004"
+   ],
+   "measured": [
+    "m_Z"
+   ],
+   "measured_keys": [
+    "m_Z"
+   ],
+   "post_hoc": [
+    "relation found post hoc (0.8 sigma at the known value)"
+   ]
+  },
+  "H102": {
+   "frame": "M",
+   "derived": [
+    "m_tau from Phi_e=pi/4-gamma_M/2"
+   ],
+   "set": [
+    "relation",
+    "gamma_M from the counting rule",
+    "CT-001, CT-002"
+   ],
+   "measured": [
+    "m_e",
+    "m_mu"
+   ],
+   "measured_keys": [
+    "m_e",
+    "m_mu"
+   ],
+   "post_hoc": [
+    "found post hoc in a scan (154 trials)",
+    "today +2.3 sigma"
+   ]
+  },
+  "Koide-H227": {
+   "frame": "M",
+   "derived": [
+    "m_tau from m_e, m_mu at K=2/3"
+   ],
+   "set": [
+    "postulate J"
+   ],
+   "measured": [
+    "m_e",
+    "m_mu"
+   ],
+   "measured_keys": [
+    "m_e",
+    "m_mu"
+   ],
+   "post_hoc": [
+    "not blind (+0.43 sigma)"
+   ]
+  },
+  "H105": {
+   "frame": "Horizon",
+   "derived": [
+    "lines and steps under the crossing reading"
+   ],
+   "set": [
+    "setting V1 (each horizon crossing a T quantum), chosen to give a measurable consequence"
+   ],
+   "measured": [],
+   "measured_keys": [],
+   "post_hoc": [
+    "alpha=4 ln2 not specific to the project"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "H227-ordering",
+   "quantity": "neutrino mass ordering",
+   "quantity_key": "mass_ordering",
+   "unit": null,
+   "prediction": {
+    "kind": "category",
+    "value": "normal",
+    "text": "normal (inverted branch -16 sigma from x, H213)"
+   },
+   "sources": [
+    "H227",
+    "H176"
+   ],
+   "fixed": "2026-11-26",
+   "fixed_text": "28 and 26 Nov 2026",
+   "deciding_data": "JUNO, DUNE, Hyper-K, cosmology",
+   "valid_until": null,
+   "refuted_if": "inverted ordering established at 3 sigma (refutes H227 and H176)",
+   "rules": [
+    {
+     "kind": "category",
+     "refuting_value": "inverted",
+     "min_sigma": "3"
+    }
+   ],
+   "depends_on": "H227",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H227-sum-mnu",
+   "quantity": "sum of neutrino masses",
+   "quantity_key": "sum_mnu",
+   "unit": "meV",
+   "prediction": {
+    "kind": "value",
+    "value": "59.30",
+    "sigma": "0.24"
+   },
+   "sources": [
+    "H227"
+   ],
+   "fixed": "2026-11-28",
+   "fixed_text": "28 Nov 2026 (massen_bilanz_h227)",
+   "deciding_data": "DESI DR3, Euclid, CMB-S4 (sigma about 15-20 meV)",
+   "valid_until": null,
+   "refuted_if": "measured sum m_nu < 58 meV, or inverted ordering",
+   "rules": [
+    {
+     "kind": "limit_below",
+     "threshold": "58"
+    }
+   ],
+   "depends_on": "H227",
+   "known_data": [
+    {
+     "source": "DESI",
+     "label": "sum_mnu",
+     "version": "DR2"
+    }
+   ],
+   "change": "unchanged"
+  },
+  {
+   "id": "H227-masses",
+   "quantity": "neutrino masses m_1, m_2, m_3",
+   "quantity_key": "m_nu_i",
+   "unit": "meV",
+   "prediction": {
+    "kind": "listed",
+    "values": {
+     "m_1": "0.379 +- 0.002",
+     "m_2": "8.808 +- 0.036",
+     "m_3": "50.11 +- 0.20"
+    }
+   },
+   "sources": [
+    "H227"
+   ],
+   "fixed": "2026-11-28",
+   "fixed_text": "28 Nov 2026",
+   "deciding_data": "indirect, through sum m_nu",
+   "valid_until": null,
+   "refuted_if": "as sum m_nu",
+   "rules": [
+    {
+     "kind": "manual",
+     "text": "decided through H227-sum-mnu and H227-ordering"
+    }
+   ],
+   "depends_on": "H227",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H227-m-beta",
+   "quantity": "effective electron-neutrino mass m_beta",
+   "quantity_key": "m_beta",
+   "unit": "meV",
+   "prediction": {
+    "kind": "value",
+    "value": "8.87",
+    "sigma": "0.04"
+   },
+   "sources": [
+    "H227"
+   ],
+   "fixed": "2026-11-28",
+   "fixed_text": "28 Nov 2026",
+   "deciding_data": "KATRIN (about 300 meV), Project 8 (goal about 40 meV)",
+   "valid_until": null,
+   "refuted_if": "any detection at these sensitivities (null result predicted)",
+   "rules": [
+    {
+     "kind": "detection_above",
+     "threshold": "0"
+    }
+   ],
+   "depends_on": "H227",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H227-m-betabeta",
+   "quantity": "effective Majorana mass m_betabeta",
+   "quantity_key": "m_betabeta",
+   "unit": "meV",
+   "prediction": {
+    "kind": "interval",
+    "low": "1.29",
+    "high": "4.00",
+    "text": "1.29 to 4.00 meV (Majorana phases free); 3.49 meV in the Brannen sign reading"
+   },
+   "sources": [
+    "H227"
+   ],
+   "fixed": "2026-11-28",
+   "fixed_text": "28 Nov 2026",
+   "deciding_data": "LEGEND-1000, nEXO (about 9-20 meV)",
+   "valid_until": null,
+   "refuted_if": "a signal above about 10 meV (null result predicted)",
+   "rules": [
+    {
+     "kind": "detection_above",
+     "threshold": "10"
+    }
+   ],
+   "depends_on": "H227",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H100-R",
+   "quantity": "R = Delta m^2_21 / Delta m^2_31",
+   "quantity_key": "R_dm2",
+   "unit": null,
+   "prediction": {
+    "kind": "candidates",
+    "values": {
+     "A": "0.030839",
+     "B": "0.030087",
+     "C": "0.030375"
+    },
+    "text": "A (H99) 0.030839; B 0.030087; C 0.030375"
+   },
+   "sources": [
+    "H100"
+   ],
+   "fixed": "2026-11-13",
+   "fixed_text": "H100, 13 Nov 2026 (H227 repeats A, not blind)",
+   "deciding_data": "first NuFIT version after 6.1, NO, with SK; void without one by end of 2027",
+   "valid_until": "2027-12-31",
+   "refuted_if": "per candidate |z|>2; H100 confirmed if A refuted and B or C compatible",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "2",
+     "strict": true,
+     "required_source": "NuFIT"
+    }
+   ],
+   "depends_on": "H99/H100",
+   "known_data": [
+    {
+     "source": "NuFIT",
+     "label": "R_dm2",
+     "version": "6.0"
+    },
+    {
+     "source": "NuFIT",
+     "label": "R_dm2",
+     "version": "6.1"
+    }
+   ],
+   "change": "unchanged"
+  },
+  {
+   "id": "H9-s12",
+   "quantity": "sin^2 theta_12, reading H9",
+   "quantity_key": "sin2_theta12",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.30862",
+    "sigma": "0.00018",
+    "text": "beta_sym^2/cos^2 theta_13 = 0.30862 +- 0.00018"
+   },
+   "sources": [
+    "H9"
+   ],
+   "fixed": "2026-10-20",
+   "fixed_text": "H9, 20 Oct 2026",
+   "deciding_data": "next JUNO result with sigma <= 0.004",
+   "valid_until": null,
+   "refuted_if": "|z| >= 3",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": false,
+     "max_sigma": "0.004",
+     "required_source": "JUNO"
+    }
+   ],
+   "depends_on": "H9",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H176-s12",
+   "quantity": "sin^2 theta_12, reading H176",
+   "quantity_key": "sin2_theta12",
+   "unit": null,
+   "prediction": {
+    "kind": "band",
+    "value": "0.3019",
+    "low": "0.3012",
+    "high": "0.3025"
+   },
+   "sources": [
+    "H176"
+   ],
+   "fixed": "2026-11-26",
+   "fixed_text": "H176, 26 Nov 2026",
+   "deciding_data": "JUNO, NuFIT",
+   "valid_until": null,
+   "refuted_if": "deviation > 3 sigma (measurement and band)",
+   "rules": [
+    {
+     "kind": "band_z",
+     "threshold": "3",
+     "strict": true
+    }
+   ],
+   "depends_on": "H176",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "K2-min-s12",
+   "quantity": "sin^2 theta_12, minimal structural prediction (K_2 alone)",
+   "quantity_key": "sin2_theta12",
+   "unit": null,
+   "prediction": {
+    "kind": "candidates",
+    "values": {
+     "kappa_pinned_theta13": "0.3195",
+     "strength_tan_phi": "0.3198"
+    },
+    "text": "0.3195 (kappa pinned at theta_13, k463_out.txt 0.31951); 0.3198 with strength tan(phi) (k417_out.txt 0.31983)"
+   },
+   "sources": [
+    "H206",
+    "H207",
+    "H246"
+   ],
+   "fixed": "2026-11-29",
+   "fixed_text": "values H206, H207 (27 Nov 2026), H246 (28 Nov 2026); criterion fixed in r80.3 on 29 Nov 2026",
+   "deciding_data": "JUNO",
+   "valid_until": null,
+   "refuted_if": "deviation > 3 sigma (criterion fixed in r80.3)",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": true,
+     "required_source": "JUNO"
+    }
+   ],
+   "depends_on": "K2-minimal",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "Full-s12",
+   "quantity": "sin^2 theta_12, full mixing model",
+   "quantity_key": "sin2_theta12",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.30405",
+    "sigma": "0",
+    "text": "0.30405 (+0.07 sigma today, not a test)"
+   },
+   "sources": [
+    "H261",
+    "H263"
+   ],
+   "fixed": "2026-11-29",
+   "fixed_text": "H261 V1, H263, 29 Nov 2026 (k478_out.txt, k480_out.txt); criterion fixed in r80.3 on 29 Nov 2026",
+   "deciding_data": "JUNO",
+   "valid_until": null,
+   "refuted_if": "deviation > 3 sigma (criterion fixed in r80.3)",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": true,
+     "required_source": "JUNO"
+    }
+   ],
+   "depends_on": "full-model",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H42-s23",
+   "quantity": "sin^2 theta_23, bound H42",
+   "quantity_key": "sin2_theta23",
+   "unit": null,
+   "prediction": {
+    "kind": "bound",
+    "high": "0.54",
+    "text": "<= 0.54"
+   },
+   "sources": [
+    "H42"
+   ],
+   "fixed": "2026-10-24",
+   "fixed_text": "H42, 24 Oct 2026",
+   "deciding_data": "first global fit or DUNE/Hyper-K result with a 2 sigma interval",
+   "valid_until": null,
+   "refuted_if": "2 sigma interval above 0.54",
+   "rules": [
+    {
+     "kind": "interval_above",
+     "threshold": "0.54",
+     "sigma_level": "2"
+    }
+   ],
+   "depends_on": "H42/H46",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H46-s23",
+   "quantity": "sin^2 theta_23, window H46",
+   "quantity_key": "sin2_theta23",
+   "unit": null,
+   "prediction": {
+    "kind": "interval",
+    "low": "0.49",
+    "high": "0.50"
+   },
+   "sources": [
+    "H46"
+   ],
+   "fixed": "2026-10-24",
+   "fixed_text": "H46, 24 Oct 2026",
+   "deciding_data": "first global fit or DUNE/Hyper-K result with a 2 sigma interval",
+   "valid_until": null,
+   "refuted_if": "2 sigma interval misses [0.49, 0.50]",
+   "rules": [
+    {
+     "kind": "interval_disjoint",
+     "low": "0.49",
+     "high": "0.50",
+     "sigma_level": "2"
+    }
+   ],
+   "depends_on": "H42/H46",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H176-s23",
+   "quantity": "sin^2 theta_23, H176",
+   "quantity_key": "sin2_theta23",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.4954",
+    "sigma": "0"
+   },
+   "sources": [
+    "H176"
+   ],
+   "fixed": "2026-11-26",
+   "fixed_text": "H176, 26 Nov 2026",
+   "deciding_data": "first global fit or DUNE/Hyper-K result with a 2 sigma interval",
+   "valid_until": null,
+   "refuted_if": "> 3 sigma",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": true
+    }
+   ],
+   "depends_on": "H176",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H207-s23",
+   "quantity": "sin^2 theta_23, H207",
+   "quantity_key": "sin2_theta23",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.49445",
+    "sigma": "0"
+   },
+   "sources": [
+    "H207"
+   ],
+   "fixed": "2026-11-27",
+   "fixed_text": "H207 result note, 27 Nov 2026",
+   "deciding_data": "first global fit or DUNE/Hyper-K result with a 2 sigma interval",
+   "valid_until": null,
+   "refuted_if": "no criterion fixed in r75.3",
+   "rules": [
+    {
+     "kind": "none"
+    }
+   ],
+   "depends_on": "H207",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "Full-s23",
+   "quantity": "sin^2 theta_23, full mixing model",
+   "quantity_key": "sin2_theta23",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.49449",
+    "sigma": "0",
+    "text": "0.49449 (+1.44 sigma today, not a test)"
+   },
+   "sources": [
+    "H261",
+    "H263"
+   ],
+   "fixed": "2026-11-29",
+   "fixed_text": "H261 V1, H263, 29 Nov 2026 (k478_out.txt, k480_out.txt); criterion fixed in r80.3 on 29 Nov 2026",
+   "deciding_data": "DUNE, Hyper-K, global fits",
+   "valid_until": null,
+   "refuted_if": "deviation > 3 sigma (criterion fixed in r80.3)",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": true
+    }
+   ],
+   "depends_on": "full-model",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H176-s13",
+   "quantity": "sin^2 theta_13, H176",
+   "quantity_key": "sin2_theta13",
+   "unit": null,
+   "prediction": {
+    "kind": "band",
+    "value": "0.0223",
+    "low": "0.0218",
+    "high": "0.0228"
+   },
+   "sources": [
+    "H176"
+   ],
+   "fixed": "2026-11-26",
+   "fixed_text": "H176, 26 Nov 2026",
+   "deciding_data": "reactors, global fits",
+   "valid_until": null,
+   "refuted_if": "> 3 sigma",
+   "rules": [
+    {
+     "kind": "band_z",
+     "threshold": "3",
+     "strict": true
+    }
+   ],
+   "depends_on": "H176",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H207-s13",
+   "quantity": "sin^2 theta_13 without parameter, H207",
+   "quantity_key": "sin2_theta13",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.02164",
+    "sigma": "0"
+   },
+   "sources": [
+    "H207"
+   ],
+   "fixed": "2026-11-27",
+   "fixed_text": "H207 result note, 27 Nov 2026",
+   "deciding_data": "reactors, global fits",
+   "valid_until": null,
+   "refuted_if": "no criterion fixed in r75.3",
+   "rules": [
+    {
+     "kind": "none"
+    }
+   ],
+   "depends_on": "H207",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "Full-s13",
+   "quantity": "sin^2 theta_13, full mixing model",
+   "quantity_key": "sin2_theta13",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.02180",
+    "sigma": "0",
+    "text": "0.02180 (-1.22 sigma today, not a test); a prediction, no longer an input of the strand"
+   },
+   "sources": [
+    "H261",
+    "H263"
+   ],
+   "fixed": "2026-11-29",
+   "fixed_text": "H261 V1, H263, 29 Nov 2026 (k478_out.txt, k480_out.txt); criterion fixed in r80.3 on 29 Nov 2026",
+   "deciding_data": "reactors, global fits",
+   "valid_until": null,
+   "refuted_if": "deviation > 3 sigma (criterion fixed in r80.3)",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": true
+    }
+   ],
+   "depends_on": "full-model",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H176-delta",
+   "quantity": "delta_CP, H176",
+   "quantity_key": "abs_sin_delta",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.977",
+    "sigma": "0",
+    "text": "+-77.7 deg, |sin delta|=0.977"
+   },
+   "sources": [
+    "H176"
+   ],
+   "fixed": "2026-11-26",
+   "fixed_text": "H176, 26 Nov 2026",
+   "deciding_data": "DUNE, Hyper-K, global fits",
+   "valid_until": null,
+   "refuted_if": "|sin delta| < 0.8 at 3 sigma",
+   "rules": [
+    {
+     "kind": "interval_below",
+     "threshold": "0.8",
+     "sigma_level": "3"
+    }
+   ],
+   "depends_on": "H176",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H125-sign-delta",
+   "quantity": "sign of sin delta_CP, H125",
+   "quantity_key": "sin_delta",
+   "unit": null,
+   "prediction": {
+    "kind": "bound",
+    "high": "0",
+    "strict": true,
+    "text": "sin delta < 0; together with H176 about 258 deg (257.71 deg for the one-field form of H176, k373, a detached fit candidate; the 282 deg printed in v5.10.0 was the arcsine quadrant with cos delta > 0, error corrected in v5-r26)"
+   },
+   "sources": [
+    "H125"
+   ],
+   "fixed": "2026-11-24",
+   "fixed_text": "H125, 24 Nov 2026",
+   "deciding_data": "DUNE, Hyper-K, global fits; H125 until 31 Dec 2035",
+   "valid_until": "2035-12-31",
+   "refuted_if": "sin delta <= 0 excluded at >= 3 sigma",
+   "rules": [
+    {
+     "kind": "interval_above",
+     "threshold": "0",
+     "sigma_level": "3"
+    }
+   ],
+   "depends_on": "H125",
+   "known_data": [],
+   "change": "unchanged",
+   "change_note": "text only: printed quadrant 282 deg (v5.10.0) corrected to 257.71 deg (v5-r26.2, H469); sin delta < 0, refutation criterion and fixing date unchanged"
+  },
+  {
+   "id": "Full-delta",
+   "quantity": "delta_CP, full mixing model (degrees in [0, 360))",
+   "quantity_key": "delta_CP_deg",
+   "unit": "deg",
+   "prediction": {
+    "kind": "candidates",
+    "values": {
+     "plus": "101.5",
+     "with_H125": "258.5"
+    },
+    "text": "|delta_CP|=101.5 deg, sign not fixed by the model; with H125 (setting S1) about 258.5 deg; k478/k480 +101.51 deg, mirror setting -101.51 deg (k485_out.txt)"
+   },
+   "sources": [
+    "H261",
+    "H263",
+    "H265",
+    "H268"
+   ],
+   "fixed": "2026-11-29",
+   "fixed_text": "H261, H263, H265, H268, 29 Nov 2026; criterion fixed in r80.3 on 29 Nov 2026",
+   "deciding_data": "DUNE, Hyper-K, global fits",
+   "valid_until": null,
+   "refuted_if": "both 101.5 deg and 258.5 deg excluded at >= 3 sigma (criterion fixed in r80.3); the machine form compares a value measurement in degrees on [0, 360) with each candidate; partly refuted = one sign excluded",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": false
+    }
+   ],
+   "depends_on": "full-model",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H96-Omega-m",
+   "quantity": "Omega_m (flat LambdaCDM)",
+   "quantity_key": "Omega_m",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0.30185",
+    "sigma": "0",
+    "text": "beta_sym^2 = 0.30185"
+   },
+   "sources": [
+    "H96"
+   ],
+   "fixed": "2026-11-06",
+   "fixed_text": "H96, 6 Nov 2026",
+   "deciding_data": "first DESI DR3 (BAO alone) or Euclid value after 6 Nov 2026",
+   "valid_until": null,
+   "refuted_if": "deviation > 2 sigma",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "2",
+     "strict": true
+    }
+   ],
+   "depends_on": "H96",
+   "known_data": [
+    {
+     "source": "DESI",
+     "label": "Omega_m",
+     "version": "DR2"
+    },
+    {
+     "source": "Planck",
+     "label": "Omega_m",
+     "version": "2018"
+    }
+   ],
+   "change": "unchanged"
+  },
+  {
+   "id": "H112-equality",
+   "quantity": "sin^2 theta_12 cos^2 theta_13 - Omega_m",
+   "quantity_key": "s12c13_minus_Omega_m",
+   "unit": null,
+   "prediction": {
+    "kind": "value",
+    "value": "0",
+    "sigma": "0",
+    "text": "equality of the two places, whatever the value"
+   },
+   "sources": [
+    "H112"
+   ],
+   "fixed": "2026-11-17",
+   "fixed_text": "H112, 17 Nov 2026",
+   "deciding_data": "the test data of H9 and H96, both; void without both by 31 Dec 2029",
+   "valid_until": "2029-12-31",
+   "refuted_if": "|z| >= 3 with the combined error (weak test)",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": false
+    }
+   ],
+   "depends_on": "H112",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H15-mW",
+   "quantity": "W boson mass",
+   "quantity_key": "m_W",
+   "unit": "GeV",
+   "prediction": {
+    "kind": "value",
+    "value": "80.3615",
+    "sigma": "0.0018"
+   },
+   "sources": [
+    "H15"
+   ],
+   "fixed": "2026-10-21",
+   "fixed_text": "H15, 21 Oct 2026",
+   "deciding_data": "first world average or official combination after 21 Oct 2026",
+   "valid_until": null,
+   "refuted_if": "|z| >= 3 (tension for 2 <= |z| < 3)",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "3",
+     "strict": false,
+     "tension": "2"
+    }
+   ],
+   "depends_on": "H15",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H102-mtau",
+   "quantity": "tau mass, H102",
+   "quantity_key": "m_tau",
+   "unit": "MeV",
+   "prediction": {
+    "kind": "value",
+    "value": "1777.134",
+    "sigma": "0"
+   },
+   "sources": [
+    "H102"
+   ],
+   "fixed": "2026-11-13",
+   "fixed_text": "H102, 13 Nov 2026",
+   "deciding_data": "first PDG edition after 13 Nov 2026 (until end of 2028); Belle II, BESIII",
+   "valid_until": "2028-12-31",
+   "refuted_if": "|z| > 2; separates from Koide only at sigma <~ 0.05 MeV",
+   "rules": [
+    {
+     "kind": "z",
+     "threshold": "2",
+     "strict": true
+    }
+   ],
+   "depends_on": "H102",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H227-mtau-koide",
+   "quantity": "tau mass, exact Koide (H227)",
+   "quantity_key": "m_tau",
+   "unit": "MeV",
+   "prediction": {
+    "kind": "value",
+    "value": "1776.969",
+    "sigma": "0"
+   },
+   "sources": [
+    "H227"
+   ],
+   "fixed": "2026-11-28",
+   "fixed_text": "H227, 28 Nov 2026 (not blind)",
+   "deciding_data": "first PDG edition after 13 Nov 2026; Belle II, BESIII",
+   "valid_until": null,
+   "refuted_if": "no criterion fixed in r75.3 (listed against H102, not blind)",
+   "rules": [
+    {
+     "kind": "none"
+    }
+   ],
+   "depends_on": "Koide-H227",
+   "known_data": [],
+   "change": "unchanged"
+  },
+  {
+   "id": "H105-area-steps",
+   "quantity": "area steps and echoes (under V1)",
+   "quantity_key": "horizon_lines",
+   "unit": null,
+   "prediction": {
+    "kind": "listed",
+    "values": {
+     "Delta_A": "4 ln2 l_P^2",
+     "omega_n": "n ln2/(2 pi) kappa + m Omega_H"
+    }
+   },
+   "sources": [
+    "H105"
+   ],
+   "fixed": "2026-11-16",
+   "fixed_text": "H105, 16 Nov 2026",
+   "deciding_data": "LVK, later LISA analyses after 16 Nov 2026; until 31 Dec 2028",
+   "valid_until": "2028-12-31",
+   "refuted_if": "excluded for one event (Bayes factor <= 1/10 or 95%)",
+   "rules": [
+    {
+     "kind": "exclusion",
+     "max_bayes_factor": "1/10",
+     "min_cl": "0.95"
+    }
+   ],
+   "depends_on": "H105",
+   "known_data": [],
+   "change": "unchanged"
+  }
+ ],
+ "withdrawn": [],
+ "not_registered": [
+  {
+   "what": "alternative m_W reading, rapidity beta = (1/2) ln 3",
+   "value": "80.3572 GeV",
+   "status": "recorded, not registered; used by no row (r81.7, r81.8, r85.2, v5-r05.3)",
+   "rests_on": "u^2 = 0 at the wall to M (five restatements, no reason: H284-H287, r83.2(c)); the wall to M carries the rapidity of G, input 1/2 identified with the weight of the spin lift in G = -L(e_8)(1/2+J) (H288, r82.7); v5-r04: needs s=0 at the wall to M (set, H312) and the restricted swap postulate (T1), (T2) (H322); the closeness to the counting postulate does not follow from the counting rule (H316)"
+  },
+  {
+   "what": "read-out of r82.2 from P",
+   "value": "beta = 0.548959, m_W = 80.3421 GeV",
+   "status": "recorded so that it is fixed before the next world average, not registered (r85.3); outside the corridor of r81.5(a) with the measured phi, H282 refuted",
+   "rests_on": "k499_out.txt"
+  },
+  {
+   "what": "read-out of r82.2 from one side of the wall",
+   "value": "beta = 0.537511",
+   "status": "recorded, not registered (r85.3); outside the corridor of r81.5(a), H282 refuted",
+   "rests_on": "k499_out.txt"
+  },
+  {
+   "what": "one-sided bound of r82.3",
+   "value": "m_W >= 80.3572 GeV under the settings of that strand",
+   "status": "no test (r85.3)",
+   "rests_on": "settings of the rapidity strand"
+  },
+  {
+   "what": "measurable form of S-A-hat",
+   "value": "|U_e1|^2 = 0.68078 (0.64902 for A-hat = -1)",
+   "status": "remark of r81.8, not a separate test (r85.3)",
+   "rests_on": "full-model row"
+  },
+  {
+   "what": "Koide values of the quarks, conjecture of H333",
+   "value": "K_Down = 3/4, K_Up = 8/9 at mu = M_Z",
+   "status": "not registered (author rule); tension p = 0.017; decided anew when an uncertainty is halved, at the latest on 31 Dec 2030; no mechanism (H334, v5-r02, v5-r04)",
+   "rests_on": "running quark masses at M_Z (k376); no derivation"
+  },
+  {
+   "what": "sign of delta_CP relative to the time direction of the own branch (H325)",
+   "value": "sin delta_CP < 0, delta_CP = 258.49 deg",
+   "status": "recorded, not registered; three settings, chance 1/2; the register prints |delta_CP| = 101.5 deg (v5-r05.3)",
+   "rests_on": "H324, H325 (v5-r04)"
+  },
+  {
+   "what": "backward-determined values of H347",
+   "value": "all settings within 1 sigma of the data",
+   "status": "recorded, not registered; backward determined, not derived (v5-r18.3)",
+   "rests_on": "H347 (v5-r06)"
+  },
+  {
+   "what": "backward-tuned parameters of H358",
+   "value": "parameters tuned backward from data",
+   "status": "recorded, not registered; backward tuned, no prediction (v5-r18.3)",
+   "rests_on": "H358 (v5-r06)"
+  },
+  {
+   "what": "seed landscape of H417",
+   "value": "85 worlds from 8 discrete choices, 72 able to carry matter",
+   "status": "recorded, not registered; no measure over the landscape, hence no prediction (v5-r18.3)",
+   "rests_on": "H417 (v5-r16)"
+  },
+  {
+   "what": "massless graviton under all frame maps (H412)",
+   "value": "graviton fixed under all frame maps; a superluminal graviton is excluded by GW170817",
+   "status": "recorded, not registered; no new prediction beyond general relativity (v5-r18.3)",
+   "rests_on": "H412 (v5-r14)"
+  },
+  {
+   "what": "sign of delta_CP in the full model from S6, S8, B4 without S9",
+   "value": "sin delta_CP = -0.97989, 258.49 deg",
+   "status": "recorded, not registered; consequence of settings already in the register, backward checked, not blind (v5-r28.3)",
+   "rests_on": "H468 (v5-r26)"
+  },
+  {
+   "what": "one-field row H176 as detached fit candidate",
+   "value": "quadrant 257.71 deg (not 282 deg)",
+   "status": "recorded, not registered; fit candidate k373, not a position of the full model (v5-r28.3)",
+   "rests_on": "H469 (v5-r26)"
+  },
+  {
+   "what": "energy leak M<->T and its spinor-level form",
+   "value": "no scale, no value",
+   "status": "recorded, not registered; explorations without prediction (v5-r28.3)",
+   "rests_on": "H436-H445 (v5-r19, v5-r20)"
+  },
+  {
+   "what": "thawing of the S2 ladder (gamma_L as gain of information per area since the big bang)",
+   "value": "no observable trace, no new value",
+   "status": "recorded, not registered; test holds in part, renaming of the denominator of Z1 (v5-r43.3)",
+   "rests_on": "H528 (v5-r42)"
+  },
+  {
+   "what": "OP5 probe explorations (kernel probe, clock, zero-divisor words W_k)",
+   "value": "no value for Lambda, OP5 open",
+   "status": "recorded, not registered; explorations (v5-r43.3)",
+   "rests_on": "H512-H517, H524-H527, H529 (v5-r33 to v5-r41)"
+  },
+  {
+   "what": "dreibeiniges eps* at the target (register-width conditioning)",
+   "value": "0.240736559995722",
+   "status": "recorded, not registered; exploration value, no documented scale attaches to it (v5-r74)",
+   "rests_on": "k811 (v5-r74); anchors g_119, g_630, g_1250, g_5 verified in Wolfram (check5, v5-r77)"
+  },
+  {
+   "what": "the place built from the minimal construction; bomb menu and balance; asymptotics of the target fill",
+   "value": "no equilibrium from the minimal construction (k771-k775); no pinning (k805, k806); 1 - g_n ~ 1.010408 n^-0.9332 empirical, the rate c ill-defined under the alpha bias (k813)",
+   "status": "recorded, not registered; explorations, OP1 open (v5-r78.3)",
+   "rests_on": "k771-k813 (v5-r60 to v5-r76); independent verification SymPy 23/23 PASS (k807, k808) and Wolfram 10/10 PASS (check5, v5-r77)"
+  }
+ ],
+ "changes": [
+  {
+   "row": "v5-r44 to v5-r61: tunnel way, time arrow, topological closure, bit and registration rounds",
+   "in_v5_12_0": "not encoded",
+   "in_v5_13_0": "explorations (e8 as tunnel way H530-H534, Wahlregel and time arrow H535-H538, pi-sprung topologie k776-k784, the bit H540, H542, H543 corrected in v5-r66); no value, no row",
+   "reason": "model progress",
+   "reason_text": "explorations only; the seed list and every row are unchanged",
+   "values_change": false,
+   "source": "H530-H543 (v5-r44 to v5-r61); v5-r78.4; no value moves"
+  },
+  {
+   "row": "v5-r60 to v5-r77: the place, bomb menu and balance, target fill",
+   "in_v5_12_0": "not encoded",
+   "in_v5_13_0": "explorations k771-k813 (no equilibrium from the minimal construction k771-k775, bomb menu k805 and balance k806 with no pinning, eps* = 0.240736559995722 with no documented scale k811, asymptotic rate 1 - g_n ~ 1.010408 n^-0.9332 with the rate ill-defined under the alpha bias k813); no value, OP1 open",
+   "reason": "model progress",
+   "reason_text": "explorations only; no row moves",
+   "values_change": false,
+   "source": "k771-k813 (v5-r60 to v5-r76); v5-r78.4"
+  },
+  {
+   "row": "independent verification of the machine constants (SymPy, Wolfram)",
+   "in_v5_12_0": "not encoded",
+   "in_v5_13_0": "SymPy 23/23 PASS (k807, k808) and Wolfram 10/10 PASS (check1-check5) confirm the documented constants; two corrections of internal documentation (gate reading, P5 assignment) touch no register row",
+   "reason": "model progress",
+   "reason_text": "verification, no model change; the register rows are untouched, the corrections concern script documentation",
+   "values_change": false,
+   "source": "v5-r70, v5-r71, v5-r77; tools/wolfram-mcp/README.md; NACHHOL_WOLFRAM.md closed"
+  },
+  {
+   "row": "seed list",
+   "in_v5_12_0": "6 numbers, 1 bit (B4), 8 structural settings",
+   "in_v5_13_0": "unchanged",
+   "reason": "model progress",
+   "reason_text": "no change",
+   "values_change": false,
+   "source": "v5-r78.4"
+  },
+  {
+   "row": "all prediction rows, all dependency rows",
+   "in_v5_12_0": "as printed",
+   "in_v5_13_0": "unchanged",
+   "reason": "model progress",
+   "reason_text": "no change",
+   "values_change": false,
+   "source": "v5-r78.4"
+  }
+ ]
+}
