@@ -1094,3 +1094,53 @@ unverändert; nächste freie Nummern H545, k811, Punkt 128. Protokoll:
   MCP v0.3.0, Nachrechnungen 6/6 + 2/2 + 12/12 PASS (Commits 1262ff23,
   3946032a, c0e407a8, 5f0b53f0) — der Merkzettel k808–k810 ist vollständig
   nachgeholt.
+
+## 10.12.2026 · v5-r75: k812 Extremalkondition am Ziel (Punkt 129)
+
+- **Auftrag:** „weiter" nach dem k811-Abschluss (ε* dreibeinig, Wolfram-Commit
+  c9a42b8b) — vierte, strukturell andere Stufe-3-Route: **Supremum statt
+  Gleichheit**. Vorab-Notiz vor dem Lauf committet (4604273f). RAM 9,1/31,1 GB.
+- **Setup:** f(ε) = B(n_z(ε), ε) mit n_z(ε) = floor(4γ_L/ε + 0.719562)
+  (k809-Ziel-Intervall); Zweigzerlegung — auf jedem Zweig wächst B(n, ·) in ε
+  (k811-Monotonie, hier pro Zweig bestätigt: **0 Verletzungen** über 115
+  Zweige × 4 Stützpunkte); jeder Zweig (4γ_L/(n+1+τ), 4γ_L/(n+τ)] enthält
+  seinen rechten Rand, dort liegt η_t exakt am Eintritt von Intervall n
+  (x_n = γ_L) → Zweig-Supremum = Randwert g_n = B(n, 4γ_L/(n+τ)); Zweig 5
+  trunkiert bei ε*_b; Einzelpunkt ε_lo (n_z = 120). EXAKT-Methode wie
+  k808–k811, dps 50, keine Imports.
+- **Anker 10/10 PASS:** V1a/V1b/V2 (k808–k810-Referenzen ≤ 5e-8), V3
+  Ab-Identität ≤ 1e-20, V4 Zweiggrenzen (n_z(½) = 15, n_z(1) = 8,
+  n_z(ε*_b) = 5), V5 k811-Monotonie (9 Stütz-ε, 0 Verletzungen). Randnotiz:
+  ε_lo liegt EXAKT auf der Zweiggrenze 119/120 — floor(4γ_L/ε_lo + 0.719562)
+  = 120 mathematisch, die Float-Evaluation landet bei 119.999… → 119
+  (Kantenartefakt, als Randnotiz dokumentiert, kein Anker; Zuordnung des
+  Einzelpunkts über x_120 = γ_L).
+- **HAUPTERGEBNIS:** g_n wächst streng monoton in n: 0.904131 (n = 5) →
+  **0.988402570 (n = 119)**; globales Supremum inklusive Einzelpunkt:
+  f(ε_lo) = B(120, ε_lo) = **0.988487155135**. Beide < 1, Abstand ≥ 0.0115.
+- **URTEIL (Alternative 1 der Vorab-Notiz):** k809s Route „Ruhen am Ziel" ist
+  nicht nur gitterweise leer, sondern **strukturell leer** — der Füllstand am
+  Ziel erreicht 1 nirgends in der Domain; die Bedingung „Ziel-Intervall voll"
+  ist mit der Maschine unverträglich. Die Ziel-Routen-Familie (k809 Gleichheit
+  + k812 Supremum) ist damit geschlossen; OP1 bleibt offen.
+- **Q3:** ε** = 4γ_L/(n*+τ) liegt trivial auf der k811-Q3-Schwellenfamilie
+  (n* = 119, inkl. Einzelpunkt n* = 120 = N_MAX — beides Domainrand, kein
+  strukturell ausgezeichneter innerer Treffer); nächste dokumentierte
+  ε-Skala ½, |diff| = 0.437. Look-elsewhere: 1 argmax × 5 Skalen + Familie.
+- **Q4 (Kreuzprobe, deskriptiv):** am k811-Kandidaten ε* ist das Ziel-
+  Intervall (n_z = 31) zu 96.5 % voll: B(31, ε*) = 0.965125264008 — die
+  beiden Kandidaten sind verträglich, aber unabhängig (ε* füllt das
+  Leiterende exakt, lässt das Ziel bei 0.965).
+- **Q3' (k811-Nachtrag, deskriptiv):** Kettenbruch von
+  ε* = 0.240736559995722: [0; 4, 6, 2, 81, …] — **6/25 und 13/54 sind exakt
+  die benachbarten Konvergenten**; die k811/Wolfram-Klammer war also kanonisch
+  (nicht handgewählt). Nächste Konvergenten 1059/4399 (2,9e-8) und
+  1072/4453 (2,2e-8) — keine kleine Struktur, die 13/54 schlägt.
+- **Grenzen:** n ≤ 120; Monotonie sample-basiert (4 Punkte/Zweig); das
+  Supremum liegt am kleinen Domainrand (Kandidat ε** = ε_lo ist ein
+  Einzelpunkt bzw. Zweigrand — Menü-Wert ohne Schließungsanspruch); Trend
+  g_n ↑ lässt asymptotisch g_n → 1 vermuten (n → ∞, jenseits von N_MAX —
+  nicht untersucht).
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k813, Punkt 130.
+  Protokoll: `run/k812_extremum_am_ziel_out.txt`.

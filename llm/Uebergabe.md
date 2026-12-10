@@ -1,4 +1,36 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r75: k812 Extremalkondition am Ziel — k809s Route strukturell leer, ε*-Klammer kanonisch (Punkt 129) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter" nach dem k811-Abschluss (ε* dreibeinig, Wolfram-Commit
+  c9a42b8b) — vierte, strukturell andere Stufe-3-Route: Supremum statt
+  Gleichheit. Vorab-Notiz vor dem Lauf committet (4604273f). RAM 9,1/31,1 GB.
+- **Setup:** f(ε) = B(n_z(ε), ε), n_z(ε) = floor(4γ_L/ε + 0.719562)
+  (k809-Ziel-Intervall); Zweigzerlegung — k811-Monotonie pro Zweig bestätigt
+  (0 Verletzungen über 115 Zweige × 4 Stützpunkte); jeder Zweig enthält
+  seinen rechten Rand (η_t exakt am Eintritt, x_n = γ_L) → Zweig-Supremum =
+  g_n = B(n, 4γ_L/(n+τ)); Zweig 5 trunkiert bei ε*_b; Einzelpunkt ε_lo.
+  EXAKT-Methode wie k808–k811, dps 50, keine Imports.
+- **Anker 10/10 PASS:** V1a/V1b/V2 (k808–k810), V3 Ab-Identität, V4
+  Zweiggrenzen (n_z(½) = 15, n_z(1) = 8, n_z(ε*_b) = 5), V5 k811-Monotonie.
+  Randnotiz: ε_lo liegt exakt auf der Zweiggrenze 119/120 — floor-Float
+  liefert 119.999… → 119 (Kantenartefakt dokumentiert; Zuordnung des
+  Einzelpunkts über x_120 = γ_L).
+- **Hauptergebnis:** g_n streng monoton in n: 0.904131 (n = 5) →
+  0.988402570 (n = 119); Supremum inkl. Einzelpunkt: f(ε_lo) =
+  B(120, ε_lo) = 0.988487155135. Beide < 1, Abstand ≥ 0.0115.
+- **Urteil:** k809s Route „Ruhen am Ziel" ist **strukturell leer** — der
+  Füllstand am Ziel erreicht 1 nirgends in der Domain; die Ziel-Routen-Familie
+  (k809 Gleichheit + k812 Supremum) ist geschlossen. OP1 bleibt offen.
+- **Q4 (Kreuzprobe):** am k811-Kandidaten ε* ist das Ziel-Intervall
+  (n_z = 31) zu 96,5 % voll: B(31, ε*) = 0.965125264008 — verträglich, aber
+  unabhängig.
+- **Q3' (k811-Nachtrag):** Kettenbruch von ε* = [0; 4, 6, 2, 81, …] — 6/25
+  und 13/54 sind exakt die benachbarten Konvergenten; die k811/Wolfram-Klammer
+  war kanonisch. Nächste Konvergenten 1059/4399 (2,9e-8), 1072/4453 (2,2e-8).
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k813, Punkt 130.
+  Protokoll: `notes/research/op_stelle_aufbau_2026_12_09/run/k812_extremum_am_ziel_out.txt`.
+
 ## 10.12.2026 · v5-r74: k811 Registerbreiten-Konditionierung — ε* = 0.24073656, keine dokumentierte Skala (Punkt 128) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter“ nach k810 — dritte, strukturell andere Stufe-3-Route

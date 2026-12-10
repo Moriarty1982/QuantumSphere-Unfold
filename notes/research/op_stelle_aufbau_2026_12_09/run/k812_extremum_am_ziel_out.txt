@@ -1,0 +1,206 @@
+==========================================================================
+k812 Extremalkondition am Ziel: argmax B(n_z(eps), eps) — Route
+'Ziel-Fuellstand' (vierte Stufe-3-Route), dps 50, EXAKT-Methode.
+Vorab-Protokoll: Vorab_k812_extremum_am_ziel.md (Commit 4604273f,
+vor dem Lauf).
+==========================================================================
+
+Domain: eps_lo = 4*gamma_L/(120+tau) = 0.062531664,  eps*_b = 1.624438754,  eps* (k811) = 0.240736559995722
+
+V1  k808/k809/k810-Referenzen (tol 5e-8):
+  V1a B(15, 1/2): berechnet=0.943830104315  erwartet=0.94383010  |diff|=4.315e-09  tol=5.0e-08  ->  PASS
+  V1b B(8, 1): berechnet=0.926750202388  erwartet=0.92675020  |diff|=2.388e-09  tol=5.0e-08  ->  PASS
+
+V2  k810-Link (tol 5e-8):
+  V2  B(119, 0.2): berechnet=0.999107511088  erwartet=0.99910751  |diff|=1.088e-09  tol=5.0e-08  ->  PASS
+
+V3  Ab analytisch == pair_eint am Eintritt (tol 1e-20):
+  V3 eps=0.5 n=49: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  V3 eps=1 n=20: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  V3 eps=0.3 n=30: berechnet=3.65565637751E-26  erwartet=0  |diff|=3.656e-26  tol=1.0e-20  ->  PASS
+
+V4  k809-Zweiggrenzen exakt (n_z = floor(4*gamma_L/eps + 0.719562)):
+  V4 n_z(1/2): berechnet=15  erwartet=15  ->  PASS
+  V4 n_z(1): berechnet=8  erwartet=8  ->  PASS
+  V4 n_z(eps*_b): berechnet=5  erwartet=5  ->  PASS
+  Randnotiz eps_lo (KEIN Check): eps_lo liegt EXAKT auf der Zweig-
+  grenze 119/120: 4*gamma_L/eps_lo + 0.719562 = 120 genau; die
+  Float-Evaluation landet bei 119.999... -> floor 119 (Rundungs-
+  artefakt an der Kante, cf. k811-Randnotiz zu k809s 0.062538).
+  Mathematisch gilt x_120(eps_lo) = gamma_L, d.h. eta_e(120, eps_lo)
+  = eta_t: der Einzelpunkt eps_lo gehoert zur Zweig-120-Kante und
+  wird in Q1 als nicht-entarteter Einzelpunkt gefuehrt.
+
+V5  k811-Monotonie Stuetzen: B(119, eps) wachsend in eps (9 Stuetz-eps):
+  Verletzungen: 0  (Werte 0.988278 .. 1.00386)  ->  PASS
+
+Q1  Zweigzerlegung: f(eps) = B(n_z(eps), eps), Zweige n = 5..119
+    Zweig-Supremum g_n = B(n, 4*gamma_L/(n+tau)) am Zweigrand (eta_t am Eintritt); Zweig 5 trunkiert bei eps*_b.
+  n=  5: Zweig eps in (1.4125351, 1.6244388],  g_n = B(n, Rand) = 0.904131071
+  n=  6: Zweig eps in (1.1876249, 1.4125351],  g_n = B(n, Rand) = 0.921193079
+  n=  7: Zweig eps in (1.0244994, 1.1876249],  g_n = B(n, Rand) = 0.925631435
+  n=  8: Zweig eps in (0.90077412, 1.0244994],  g_n = B(n, Rand) = 0.929311206
+  n=  9: Zweig eps in (0.80371253, 0.90077412],  g_n = B(n, Rand) = 0.932540420
+  n= 10: Zweig eps in (0.72553371, 0.80371253],  g_n = B(n, Rand) = 0.935452278
+  n= 11: Zweig eps in (0.66121584, 0.72553371],  g_n = B(n, Rand) = 0.938113580
+  n= 12: Zweig eps in (0.60737282, 0.66121584],  g_n = B(n, Rand) = 0.940563705
+  n= 13: Zweig eps in (0.56163843, 0.60737282],  g_n = B(n, Rand) = 0.942829576
+  n= 14: Zweig eps in (0.52230921, 0.56163843],  g_n = B(n, Rand) = 0.944931752
+  n= 15: Zweig eps in (0.48812765, 0.52230921],  g_n = B(n, Rand) = 0.946887067
+  n= 16: Zweig eps in (0.45814519, 0.48812765],  g_n = B(n, Rand) = 0.948709868
+  n= 17: Zweig eps in (0.43163283, 0.45814519],  g_n = B(n, Rand) = 0.950412648
+  n= 18: Zweig eps in (0.40802109, 0.43163283],  g_n = B(n, Rand) = 0.952006411
+  n= 19: Zweig eps in (0.38685865, 0.40802109],  g_n = B(n, Rand) = 0.953500915
+  n= 20: Zweig eps in (0.36778319, 0.38685865],  g_n = B(n, Rand) = 0.954904847
+  n= 21: Zweig eps in (0.35050051, 0.36778319],  g_n = B(n, Rand) = 0.956225960
+  n= 22: Zweig eps in (0.33476919, 0.35050051],  g_n = B(n, Rand) = 0.957471194
+  n= 23: Zweig eps in (0.32038935, 0.33476919],  g_n = B(n, Rand) = 0.958646766
+  n= 24: Zweig eps in (0.30719398, 0.32038935],  g_n = B(n, Rand) = 0.959758262
+  n= 25: Zweig eps in (0.29504253, 0.30719398],  g_n = B(n, Rand) = 0.960810707
+  n= 26: Zweig eps in (0.28381583, 0.29504253],  g_n = B(n, Rand) = 0.961808632
+  n= 27: Zweig eps in (0.27341219, 0.28381583],  g_n = B(n, Rand) = 0.962756129
+  n= 28: Zweig eps in (0.26374430, 0.27341219],  g_n = B(n, Rand) = 0.963656899
+  n= 29: Zweig eps in (0.25473677, 0.26374430],  g_n = B(n, Rand) = 0.964514299
+  n= 30: Zweig eps in (0.24632419, 0.25473677],  g_n = B(n, Rand) = 0.965331379
+  n= 31: Zweig eps in (0.23844948, 0.24632419],  g_n = B(n, Rand) = 0.966110911
+  n= 32: Zweig eps in (0.23106267, 0.23844948],  g_n = B(n, Rand) = 0.966855426
+  n= 33: Zweig eps in (0.22411978, 0.23106267],  g_n = B(n, Rand) = 0.967567232
+  n= 34: Zweig eps in (0.21758194, 0.22411978],  g_n = B(n, Rand) = 0.968248444
+  n= 35: Zweig eps in (0.21141473, 0.21758194],  g_n = B(n, Rand) = 0.968900998
+  n= 36: Zweig eps in (0.20558749, 0.21141473],  g_n = B(n, Rand) = 0.969526670
+  n= 37: Zweig eps in (0.20007287, 0.20558749],  g_n = B(n, Rand) = 0.970127097
+  n= 38: Zweig eps in (0.19484637, 0.20007287],  g_n = B(n, Rand) = 0.970703784
+  n= 39: Zweig eps in (0.18988598, 0.19484637],  g_n = B(n, Rand) = 0.971258119
+  n= 40: Zweig eps in (0.18517188, 0.18988598],  g_n = B(n, Rand) = 0.971791385
+  n= 41: Zweig eps in (0.18068617, 0.18517188],  g_n = B(n, Rand) = 0.972304768
+  n= 42: Zweig eps in (0.17641265, 0.18068617],  g_n = B(n, Rand) = 0.972799369
+  n= 43: Zweig eps in (0.17233662, 0.17641265],  g_n = B(n, Rand) = 0.973276207
+  n= 44: Zweig eps in (0.16844468, 0.17233662],  g_n = B(n, Rand) = 0.973736229
+  n= 45: Zweig eps in (0.16472465, 0.16844468],  g_n = B(n, Rand) = 0.974180316
+  n= 46: Zweig eps in (0.16116538, 0.16472465],  g_n = B(n, Rand) = 0.974609290
+  n= 47: Zweig eps in (0.15775667, 0.16116538],  g_n = B(n, Rand) = 0.975023915
+  n= 48: Zweig eps in (0.15448916, 0.15775667],  g_n = B(n, Rand) = 0.975424906
+  n= 49: Zweig eps in (0.15135426, 0.15448916],  g_n = B(n, Rand) = 0.975812931
+  n= 50: Zweig eps in (0.14834406, 0.15135426],  g_n = B(n, Rand) = 0.976188614
+  n= 51: Zweig eps in (0.14545126, 0.14834406],  g_n = B(n, Rand) = 0.976552540
+  n= 52: Zweig eps in (0.14266912, 0.14545126],  g_n = B(n, Rand) = 0.976905257
+  n= 53: Zweig eps in (0.13999142, 0.14266912],  g_n = B(n, Rand) = 0.977247282
+  n= 54: Zweig eps in (0.13741238, 0.13999142],  g_n = B(n, Rand) = 0.977579096
+  n= 55: Zweig eps in (0.13492665, 0.13741238],  g_n = B(n, Rand) = 0.977901156
+  n= 56: Zweig eps in (0.13252925, 0.13492665],  g_n = B(n, Rand) = 0.978213889
+  n= 57: Zweig eps in (0.13021556, 0.13252925],  g_n = B(n, Rand) = 0.978517698
+  n= 58: Zweig eps in (0.12798127, 0.13021556],  g_n = B(n, Rand) = 0.978812965
+  n= 59: Zweig eps in (0.12582235, 0.12798127],  g_n = B(n, Rand) = 0.979100048
+  n= 60: Zweig eps in (0.12373507, 0.12582235],  g_n = B(n, Rand) = 0.979379285
+  n= 61: Zweig eps in (0.12171591, 0.12373507],  g_n = B(n, Rand) = 0.979650998
+  n= 62: Zweig eps in (0.11976159, 0.12171591],  g_n = B(n, Rand) = 0.979915489
+  n= 63: Zweig eps in (0.11786904, 0.11976159],  g_n = B(n, Rand) = 0.980173046
+  n= 64: Zweig eps in (0.11603537, 0.11786904],  g_n = B(n, Rand) = 0.980423941
+  n= 65: Zweig eps in (0.11425788, 0.11603537],  g_n = B(n, Rand) = 0.980668430
+  n= 66: Zweig eps in (0.11253402, 0.11425788],  g_n = B(n, Rand) = 0.980906760
+  n= 67: Zweig eps in (0.11086141, 0.11253402],  g_n = B(n, Rand) = 0.981139162
+  n= 68: Zweig eps in (0.10923779, 0.11086141],  g_n = B(n, Rand) = 0.981365857
+  n= 69: Zweig eps in (0.10766104, 0.10923779],  g_n = B(n, Rand) = 0.981587055
+  n= 70: Zweig eps in (0.10612917, 0.10766104],  g_n = B(n, Rand) = 0.981802955
+  n= 71: Zweig eps in (0.10464027, 0.10612917],  g_n = B(n, Rand) = 0.982013747
+  n= 72: Zweig eps in (0.10319257, 0.10464027],  g_n = B(n, Rand) = 0.982219613
+  n= 73: Zweig eps in (0.10178438, 0.10319257],  g_n = B(n, Rand) = 0.982420724
+  n= 74: Zweig eps in (0.10041411, 0.10178438],  g_n = B(n, Rand) = 0.982617246
+  n= 75: Zweig eps in (0.099080246, 0.10041411],  g_n = B(n, Rand) = 0.982809335
+  n= 76: Zweig eps in (0.097781351, 0.099080246],  g_n = B(n, Rand) = 0.982997140
+  n= 77: Zweig eps in (0.096516072, 0.097781351],  g_n = B(n, Rand) = 0.983180806
+  n= 78: Zweig eps in (0.095283119, 0.096516072],  g_n = B(n, Rand) = 0.983360469
+  n= 79: Zweig eps in (0.094081270, 0.095283119],  g_n = B(n, Rand) = 0.983536259
+  n= 80: Zweig eps in (0.092909362, 0.094081270],  g_n = B(n, Rand) = 0.983708302
+  n= 81: Zweig eps in (0.091766290, 0.092909362],  g_n = B(n, Rand) = 0.983876718
+  n= 82: Zweig eps in (0.090651004, 0.091766290],  g_n = B(n, Rand) = 0.984041621
+  n= 83: Zweig eps in (0.089562501, 0.090651004],  g_n = B(n, Rand) = 0.984203120
+  n= 84: Zweig eps in (0.088499828, 0.089562501],  g_n = B(n, Rand) = 0.984361322
+  n= 85: Zweig eps in (0.087462078, 0.088499828],  g_n = B(n, Rand) = 0.984516328
+  n= 86: Zweig eps in (0.086448382, 0.087462078],  g_n = B(n, Rand) = 0.984668233
+  n= 87: Zweig eps in (0.085457915, 0.086448382],  g_n = B(n, Rand) = 0.984817131
+  n= 88: Zweig eps in (0.084489888, 0.085457915],  g_n = B(n, Rand) = 0.984963112
+  n= 89: Zweig eps in (0.083543545, 0.084489888],  g_n = B(n, Rand) = 0.985106261
+  n= 90: Zweig eps in (0.082618167, 0.083543545],  g_n = B(n, Rand) = 0.985246661
+  n= 91: Zweig eps in (0.081713064, 0.082618167],  g_n = B(n, Rand) = 0.985384390
+  n= 92: Zweig eps in (0.080827578, 0.081713064],  g_n = B(n, Rand) = 0.985519526
+  n= 93: Zweig eps in (0.079961077, 0.080827578],  g_n = B(n, Rand) = 0.985652140
+  n= 94: Zweig eps in (0.079112957, 0.079961077],  g_n = B(n, Rand) = 0.985782305
+  n= 95: Zweig eps in (0.078282641, 0.079112957],  g_n = B(n, Rand) = 0.985910087
+  n= 96: Zweig eps in (0.077469572, 0.078282641],  g_n = B(n, Rand) = 0.986035552
+  n= 97: Zweig eps in (0.076673219, 0.077469572],  g_n = B(n, Rand) = 0.986158764
+  n= 98: Zweig eps in (0.075893071, 0.076673219],  g_n = B(n, Rand) = 0.986279782
+  n= 99: Zweig eps in (0.075128640, 0.075893071],  g_n = B(n, Rand) = 0.986398666
+  n=100: Zweig eps in (0.074379455, 0.075128640],  g_n = B(n, Rand) = 0.986515472
+  n=101: Zweig eps in (0.073645063, 0.074379455],  g_n = B(n, Rand) = 0.986630255
+  n=102: Zweig eps in (0.072925033, 0.073645063],  g_n = B(n, Rand) = 0.986743066
+  n=103: Zweig eps in (0.072218945, 0.072925033],  g_n = B(n, Rand) = 0.986853958
+  n=104: Zweig eps in (0.071526400, 0.072218945],  g_n = B(n, Rand) = 0.986962979
+  n=105: Zweig eps in (0.070847010, 0.071526400],  g_n = B(n, Rand) = 0.987070176
+  n=106: Zweig eps in (0.070180406, 0.070847010],  g_n = B(n, Rand) = 0.987175595
+  n=107: Zweig eps in (0.069526229, 0.070180406],  g_n = B(n, Rand) = 0.987279281
+  n=108: Zweig eps in (0.068884135, 0.069526229],  g_n = B(n, Rand) = 0.987381276
+  n=109: Zweig eps in (0.068253792, 0.068884135],  g_n = B(n, Rand) = 0.987481621
+  n=110: Zweig eps in (0.067634881, 0.068253792],  g_n = B(n, Rand) = 0.987580357
+  n=111: Zweig eps in (0.067027093, 0.067634881],  g_n = B(n, Rand) = 0.987677523
+  n=112: Zweig eps in (0.066430132, 0.067027093],  g_n = B(n, Rand) = 0.987773156
+  n=113: Zweig eps in (0.065843710, 0.066430132],  g_n = B(n, Rand) = 0.987867291
+  n=114: Zweig eps in (0.065267551, 0.065843710],  g_n = B(n, Rand) = 0.987959966
+  n=115: Zweig eps in (0.064701387, 0.065267551],  g_n = B(n, Rand) = 0.988051213
+  n=116: Zweig eps in (0.064144962, 0.064701387],  g_n = B(n, Rand) = 0.988141065
+  n=117: Zweig eps in (0.063598025, 0.064144962],  g_n = B(n, Rand) = 0.988229555
+  n=118: Zweig eps in (0.063060337, 0.063598025],  g_n = B(n, Rand) = 0.988316713
+  n=119: Zweig eps in (0.062531664, 0.063060337],  g_n = B(n, Rand) = 0.988402570
+  n=120: Zweig eps in (0.062531664, 0.062531664],  g_n = B(n, Rand) = 0.988487155
+
+  Monotonie-Verletzungen gesamt: 0
+  f(eps_lo) = B(120, eps_lo) = 0.988487155  (Einzel Punkt n_z = 120)
+
+Q2  Globales Maximum (Auswertungs-Alternativen vorab fixiert):
+  argmax: n* = 120,  eps** = 4*gamma_L/(n*+tau) = 0.0625316641176514
+  f(eps**) = B(120, eps**) = 0.988487155135260
+  Abstand zu 1: 1 - f(eps**) = 0.0115128449
+  Monotonie auf allen Zweigen bestätigt -> Maximum = Zweigrandwert (well-defined).
+  URTEIL (Alternative 1): f(eps**) < 1 — k809s Route ist nicht nur
+  gitterweise leer: der Fuellstand AM ZIEL erreicht 1 nirgends in
+  der Domain. eps** wird als konditionaler Kandidat gebucht (Menü).
+  Über die nicht-entarteten Zweige (n = 5..119): n* = 119,
+  eps** = 0.0630603370341117,  f(eps**) = 0.988402570270
+  Der Einzelpunkt eps_lo (n_z = 120) liegt 0.00008458 darüber:
+  f(eps_lo) = B(120, eps_lo) = 0.988487155135. Beide < 1 —
+  das Urteil (Alternative 1) ist von diesem Tie-Break unabhängig.
+
+Q3  eps** vs. dokumentierte eps-Skalen {1/2, 1, H74, eps*_b, gamma_L} (Anmerkung: eps** = 4*gamma_L/(n*+tau) liegt automatisch auf der
+    k811-Q3-Schwellenfamilie eps_n; die Frage ist, ob n* ausgezeichnet ist):
+  eps** = 0.0625316641176514  naechste eps-Skala: 1/2 = 0.5000000000,  |diff| = 0.437468
+  n* = 120 vs. N_MAX = 120, 119, 54 (k810-Kreuzung bei 1/2), 16 (k811-Q3-Bester)
+  Look-elsewhere: 1 argmax x (5 eps-Skalen + Schwellenfamilie);
+  Zufallstreffer a-priori plausibel, nur strukturell begruendete
+  Treffer zaehlen.
+
+Q4  Kreuzprobe (deskriptiv): f(eps*) = B(n_z(eps*), eps*) fuer
+    eps* = 0.240736559995722 (k811-Leiterenden-Kandidat):
+    n_z(eps*) = 31,  f(eps*) = B(31, eps*) = 0.965125264008
+    Abstand zu 1: 0.0348747360  (Vergleich: f(eps**) = 0.988487155)
+
+Q3' Kettenbruchzerlegung von eps* = 0.240736559995722 (k811-Nachtrag,
+    deskriptiv; exakt auf der 15-stelligen Dezimaldarstellung):
+    CF (exakt, abbr. bei Nenner 1): [0, 4, 6, 2, 81, 1, 1, 3, 2, 1, 1, 1]
+    Konvergent 0: 0/1 = 0  |diff zu eps*| = 0.240737
+    Konvergent 1: 1/4 = 0.250000000000000  |diff zu eps*| = 0.00926344
+    Konvergent 2: 6/25 = 0.240000000000000  |diff zu eps*| = 0.000736560
+    Konvergent 3: 13/54 = 0.240740740740741  |diff zu eps*| = 0.00000418075
+    Konvergent 4: 1059/4399 = 0.240736531029779  |diff zu eps*| = 2.89659E-8
+    Konvergent 5: 1072/4453 = 0.240736582079497  |diff zu eps*| = 2.20838E-8
+    Erwartung (Wolfram-Runde): 6/25 und 13/54 sind die benachbarten
+    Konvergenten — die k811/Wolfram-Klammer ist kanonisch.
+
+==========================================================================
+Ergebnis: 10/10 Pruefungen PASS
+Route 'Ziel-Fuellstand': argmax (nicht-entartet) bei n* = 119,
+eps** = 0.0630603370341117, f(eps**) = 0.988402570270; inklusive
+des Einzelpunkts eps_lo: f = 0.988487155135. Beide < 1 — k809s
+Route 'Ruhen am Ziel' ist strukturell leer (Supremum 0.9885 < 1).
+Einordnung: konditionale Schliessungsbedingung (Stufe 3) — ein Treffer
+auf dokumentierter Skala waere der erste eps-Kandidat; OP1 sonst weiter
+offen.
