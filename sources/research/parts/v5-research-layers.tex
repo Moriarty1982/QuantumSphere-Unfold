@@ -9583,8 +9583,10 @@ Question: does the run itself fix \(\lambda\) (that is \(c\)), and how sensitive
 Question: how does the sign set by the start selection reach the cross term \(X_2\) of the second clock (points 85--88)?
 \emph{Exact:} at fixed clock times \(t_1\) and \(s\) the path is linear; column 2 starts as \(\cos\theta\,e_B+\sin\theta\,e^{i\varphi}e_8\), and with \(M=W_BR(s)W_BU(t_1)\), \(a=Me_B\), \(b=Me_8\),
 \[
-X_2=\cos^2\theta\,X_{aa}+\sin^2\theta\,X_{bb}+2\sin\theta\cos\theta\,\operatorname{Re}(e^{i\varphi}\kappa),
-\qquad X_{aa}=a^\dagger Ka,\quad X_{bb}=b^\dagger Kb,\quad \kappa=a^\dagger Kb,
+\begin{gathered}
+X_2=\cos^2\theta\,X_{aa}+\sin^2\theta\,X_{bb}+2\sin\theta\cos\theta\,\operatorname{Re}(e^{i\varphi}\kappa),\\
+X_{aa}=a^\dagger Ka,\quad X_{bb}=b^\dagger Kb,\quad \kappa=a^\dagger Kb,
+\end{gathered}
 \]
 agrees with the direct computation to \(1.4\cdot10^{-11}\) (\(374\) hits of seeds 534--536 with the second clock in the same plane).  The start is exact (Wolfram): \(J'(1/2)=-\cos\theta\sin\theta\cos\varphi/(2\sqrt{15})\), \(J''(1/2)=-\sin\theta[\cos\theta(\cos\varphi+\sqrt{15}\sin\varphi)+8\sin\theta]/15\), equal for all \(A,B\); \(H>0\) means \(\cos\varphi<0\) (point 86), \(J''>0\) means \(\sin(\varphi+\alpha)<-2\tan\theta\) with \(\sin\alpha=1/4\); together \(\varphi\in(\pi-\alpha+\arcsin(2\tan\theta),3\pi/2)\subset(0.92\pi,1.5\pi)\), the third quadrant (all \(224\) selected starts lie there; the hits have \(\varphi\in(1.11\pi,1.49\pi)\)).
 \emph{Numerical:} at the hit times (\(t_1\approx2.42\), \(s\approx1.59\)) \(X_{aa}\approx-0.031\) (negative already without the core share) and \(\arg\kappa\approx-0.18\pi\) (quartiles \(\pm0.003\pi\)) in all three orbits; \(X_{aa}\) and \(\kappa\) do not depend on \(B\) (equal for all seven lower \(B\) at fixed times; consistent with the \(21\) symmetries, points 66/83).  The cross term is negative exactly for \(\varphi\in(0.68\pi,1.68\pi)\), a window that contains the whole selection interval as long as \(-0.42\pi\le\arg\kappa\le0\); so \(X_2<0\) for every admissible start (\(100\,\%\)).  Map over \((t_1,s)\): \(X_{aa}<0\) needs \(s\gtrsim1.3\) at \(t_1\approx2.4\); at \(t_1=1.0\) and short \(s\), \(X_{aa}>0\) and \(\arg\kappa\approx+0.9\pi\) (the mirrored case of point 87).
