@@ -1,4 +1,37 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r69: k806 Bombe als Waage (Stufe 2) — Balance real, aber sie pinnt nichts; zwei Berichtigungen (Punkt 123) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter“ nach k805 = Stufe 2 der Bombe: hydrostatische Balance
+  („P_Objekt − P_Deckel = W_Halo“) und Stationarität („Zufluss = Abfluss“) auf der
+  dokumentierten k771/k804-Maschine — Lagrange am Deckel statt Innen-Extremum.
+  Vorab-Protokoll committed VOR dem Lauf (f248f145). RAM 11,2/31,1 GB.
+- **V0 (5 Prüfungen, 0 FAIL):** Paar(ω=1) = k771 Var a exakt; η_e(8)/η_e(9) gegen
+  k804; E_W′(η_t) = +2.3130/+3.0112 gegen k804; ε*_b analytisch = Bisektion;
+  bare-Slope-Differenz analytisch = numerisch (1,1·10⁻¹⁰).
+- **L1 (Kernbefund + Berichtigung):** exakte Deckel-Hierarchie: H74 1.2385550 <
+  Var-b 1.6244388 (Doku 1.62444 ✓, Diff 1,2·10⁻⁶) < Var-a γ_L 1.8647011. Die
+  k774-Prosa „≈ 1,247“ trifft KEINE der exakten Grenzen — berichtigt.
+- **L2 (Berichtigung):** k804s Var-b-E_int nutzt bare ½(1+1+2sinh2η), k771/k774
+  bare ½(m+1+√(2sinh2η)) — Slope-Differenz exakt 1.1045058. E_tot′(η_t): (i) k804
+  +1.2674/+2.2098 (Doku ✓), (ii) k771-getreu +2.3719/+3.3143 — Vorzeichen-Urteil in
+  BEIDEN robust; (ii) bestätigt k771 E_int′(ε=1) = +0.3031. Druckrichtung: auf
+  kleinere η, d. h. auf die H74-Freigabegrenze η_min = 0.44069/0.57311 (Abstände
+  0.17684/0.04442) — die Konfiguration liegt AN (Kontakt).
+- **L3 (Stationarität):** Zufluss = Aufwind-Integral je Kaskaden-Intervall, Abfluss
+  = Abwärtsstufe; B = Auf/|Ab|. Die Kaskade IST asymptotisch eine stationäre Welle
+  (B → 1.002–1.005 nach ~15–20 Intervallen), ABER am Ziel: B = 0.9438 (ε=½) bzw.
+  0.9267 (ε=1) — Zufluss deckt die Abflüsse nur zu 92,7–94,4 %; der Halo am Ziel
+  ist noch im FÜLLZUSTAND (konsistent mit k804: E_W fällt noch bis η ≈ 1,5–2,5).
+- **L4:** Deckel-Folger ε_eff = ½sinh²2η = k774-F3 (c=½): dokumentiert minimumfrei —
+  der Kontakt pinnt η nicht; Composite entlang des Folgers kaskaden-zackig, verlässt
+  bei η ≈ 0.71–0.75 den gültigen Bereich (keine Minimum-Aussage).
+- **Urteil:** die Balance ist REAL (Druckrichtung, Kontakt, exakte Hierarchie,
+  asymptotische Stationarität), aber sie pinnt weder η noch h noch ε; ε bleibt das
+  offene Datum (OP1-nah). Stufe 3 wäre die ε-Bestimmung selbst (N_gate-Bilanz gegen
+  die I4-Leiter x·u = u_R) oder Ruhen.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+  unverändert; nächste freie Nummern H544, k807, Punkt 124. Protokoll: run/k806_out.txt.
+
 ## 10.12.2026 · v5-r68: k805 Bombe-Menü am Halo-Sandwich Stufe 1 — die Parität selektiert die Zwei-Flip-Konvention, exakter ℤ₄-Viertelpunkt-Kanal, Binnen-Stop π·x_t/2; kein Pinning (Punkt 122) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter“ nach dem Menü-Beschluss = die Turing-Bombe zum ersten Mal

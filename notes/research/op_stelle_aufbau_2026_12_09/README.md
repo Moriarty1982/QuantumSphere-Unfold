@@ -772,3 +772,106 @@ unverändert; nächste freie Nummern H544, k806, Punkt 123. Protokoll:
 `run/k805_out.txt` (204 Zeilen). Sonde λ=2/π exakt: dort liegt f(0) = f(π) = 0
 exakt im Float — die geborenen Randsituationen sind der Maß-null-Punkt des
 Profilstands, dokumentiert in Q3.
+
+## Nachtrag (10.12.2026): Runde v5-r69 — Rechnung k806 — Die Bombe als Waage: Hydrostatik + Stationarität (Stufe 2) — die Balance ist real, aber sie pinnt nichts (Punkt 123)
+
+**Stufe 2 der Bombe:** Nach k805 (Flip-Konvention selektiert, ℤ₄-Kanal, kein
+Pinning) wird die hydrostatische Balance („P_Objekt − P_Deckel = W_Halo") und
+die Stationarität („Zufluss = Abfluss") auf der dokumentierten k771/k804-
+Maschine gerechnet — Lagrange am Deckel statt Innen-Extremum; die k771–k804-
+Monotonie wird als Druckrichtung gelesen, nicht bekämpft.
+
+**Vorab-Protokoll:** `Vorab_k806_bombe_waage.md`, Commit `f248f145`, VOR dem
+ersten Lauf. RAM-Check 11,2/31,1 GB. Maschine unverändert (Leiter
+ω_n = 4/(n + τ₀/π), τ₀/π = −0.719562; k800-Gate; k771-Paar-Maschine 2×2
+geschlossen; n ≤ 120; η_max = 3; dps 30).
+
+**V0 (5 Prüfungen, 0 FAIL):** Paar(ω=1) = k771 Var a exakt (diff 0,0);
+η_e(8) = 0.60311986 / η_e(9) = 0.67826074 (k804: 0.603120/0.678261);
+E_W′(η_t) = +2.3130206 / +3.0112168 (k804: +2.313/+3.011); ε*_b analytisch =
+Bisektion (diff 0,0); bare-Slope-Differenz analytisch = numerisch (1,1·10⁻¹⁰).
+
+### L1 — Deckel-Hierarchie exakt (Berichtigung der k774-Prosa)
+
+Die Definitheitsgrenzen der Maschine am Ziel: **Var a:** det = cosh²2η − ε² = 0
+⟹ ε*_a = cosh 2η_t = **1.8647010712** (= γ_L). **Var b:** det =
+2sinh2η·(cosh²2η − ε²) − ε² = 0 ⟹ ε*_b = √(2sinh2η·cosh²2η/(2sinh2η + 1)) =
+**1.6244387544** (dokumentierter Var-b-Deckel 1.62444 bestätigt, Differenz
+1,2·10⁻⁶). **H74:** ½ sinh² 2η_t = **1.2385550425**. Hierarchie:
+H74 < Var-b < Var-a — H74 bindet zuerst. Die k774-Prosa „trifft exakt die
+H74-Grenze ε < ½ sinh² 2η ≈ 1,247" wird berichtigt: 1,247 trifft KEINE der
+exakten Grenzen (nächstliegende H74, Abstand 0,0084); die Var-b-Indefinitheit
+liegt bei 1.6245, nicht bei 1.247 — die H74-Grenze stammt aus H74 (Vorhersage-
+register), nicht aus der Matrix-Indefinitheit.
+
+### L2 — Druckvektor und Berichtigung der k804-E_tot′-Konvention
+
+E_tot′(η_t) in ZWEI Var-b-Konventionen (E_W′ identisch):
+
+| ε | E_int′ (i) k804-as-coded | E_tot′ (i) | E_int′ (ii) k771-getreu | E_tot′ (ii) |
+|---|---|---|---|---|
+| ½ | −1.045627 | **+1.2673936** | +0.0588789 | **+2.3718995** |
+| 1 | −0.801391 | **+2.2098258** | +0.3031149 | **+3.3143316** |
+
+(i) reproduziert die k804-Dokumentwerte (+1.268/+2.211 ✓). Aber: k804s Var-b-
+E_int subtrahiert bare ½(1 + 1 + 2sinh 2η), während k771/k774 bare
+½(cosh 2η + 1 + √(2sinh 2η)) verwenden — die Slope-Differenz ist exakt
+**1.1045058492** (analytisch = numerisch). Konvention (ii) liefert
+E_int′(η_t, ε=1) = +0.3031149 — den k771-Dokumentwert 0.303185 bestätigend
+(Restdifferenz 7·10⁻⁵ = Zitat-Rundung). **Die k804-E_tot′-Zahlen sind also
+konventionsbehaftet; das Vorzeichen-Urteil ist in BEIDEN Konventionen robust
+(korrigiert sogar größer: +2.37/+3.31).** Richtung: E_tot′ > 0 zeigt auf
+kleineres η — auf die H74-Freigabegrenze η_min(ε) = ½ asinh(√(2ε)):
+0.44068679 (ε=½, Abstand 0.17684321) bzw. 0.57310792 (ε=1, Abstand
+0.044422083). **Die Konfiguration liegt AN (Kontakt).**
+
+### L3 — Sägezahn-Stationarität: Zufluss = Abfluss gilt asymptotisch, nicht am Ziel
+
+Die computable Form von „Zuflussrate = Abflussrate": je Kaskaden-Intervall
+[η_e(n), η_e(n+1)] ist Zufluss = Aufwind-Integral ∫E_W′ dη (Relaxation der
+eingetretenen Moden) und Abfluss = die Abwärtsstufe beim nächsten Eintritt;
+B = Auf/|Ab|, Stationarität ⟺ B ≈ 1.
+
+- **ε=½:** B: min 0.8676 (n=9), max 1.0023, Mittel 0.9913; **Intervall um η_t
+  (n=15): B = 0.9438**; Profil: 0.8676 (n=9) → 0.9746 (n=22) → 0.9932 (n=35)
+  → 1.002 (n≥61).
+- **ε=1:** B: min 0.8203 (n=5), max 1.0051, Mittel 0.99693; **Intervall um η_t
+  (n=8): B = 0.9267**; Profil: 0.8203 (n=5) → 0.994 (n=19) → 1.004 (n=33)
+  → 1.005 (n≈47–61) → 1.003 (n=117).
+
+**Befund:** Die Kaskade IST eine stationäre Welle — aber erst asymptotisch
+(B → 1.002–1.005 nach ~15–20 Intervallen). **Am Ziel ist die Bilanz noch nicht
+geschlossen: Zufluss deckt die Abflüsse nur zu 92,7 % (ε=1) bzw. 94,4 % (ε=½)**
+— konsistent mit dem k804-Niveauprofil (E_W fällt noch, Minimum erst bei
+η ≈ 1,5–2,5). Im Hydrostatik-Bild: der Halo am Ziel ist noch im FÜLLZUSTAND,
+nicht im stationären Gleichgewicht; der Füll-Grad ist (1 − B) ≈ 6–7 %.
+
+### L4 — Deckel-Folger
+
+ε_eff = ε_max(η) = ½ sinh² 2η ist k774-F3 mit c = ½ — dokumentiert: keine
+Minima (E_int). Der Kontakt pinnt η also nicht. Das Composite E_tot entlang
+des Folgers ist kaskaden-zackig (Stichprobe im Protokoll) und verlässt bei
+η ≈ 0.71–0.75 den positiv definiten Bereich; eine Minimum-Aussage über das
+Composite wird nicht getroffen.
+
+### Urteil der Runde
+
+**Die Balance ist real — und sie pinnt nichts.** Real: der Druckvektor zeigt in
+BEIDEN Konventionen auf die H74-Grenze (Kontakt, Abstände 0.044/0.177); die
+Deckel-Hierarchie ist exakt (H74 < Var-b 1.6244 < Var-a γ_L); die Kaskade wird
+asymptotisch stationär (B → 1.003–1.005). Nicht pinning: der Deckel-Folger ist
+dokumentiert minimumfrei (k774-F3), und am Ziel ist die Sägezahn-Bilanz noch
+OFFEN (B = 0.93/0.94 — Füllzustand, kein Gleichgewicht). ε bleibt das offene
+Datum (OP1-nah). Die Bombe klassifiziert die Dynamik vollständig (Druckrichtung,
+Kontakt, Füllzustand, asymptotische Stationarität), aber weder η noch h noch ε
+sind damit festgelegt. **Stufe 3 wäre die ε-Bestimmung selbst** — z. B. über die
+Bilanzbuchhaltung (N_gate-Zählung gegen die I4-Leiter x·u = u_R) oder Ruhen.
+
+**Zwei Berichtigungen der Runde:** (1) k804-E_tot′ ist konventionsbehaftet
+(bare-Subtraktion ½(1+1+2sinh2η) statt k771-getreu; Differenz exakt 1.1045058);
+das Vorzeichen-Urteil bleibt robust. (2) k774-Prosa „≈ 1,247" trifft keine
+exakte Grenze (H74 1.2386, Var-b 1.6244, Var-a 1.8647).
+
+Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+unverändert; nächste freie Nummern H544, k807, Punkt 124. Protokoll:
+`run/k806_out.txt`.

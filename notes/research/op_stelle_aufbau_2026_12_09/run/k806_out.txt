@@ -1,0 +1,89 @@
+=== k806 Bombe als Waage: Hydrostatik + Stationarität, Stufe 2 (v5-r69, Punkt 123) ===
+Vorab-Protokoll: Vorab_k806_bombe_waage.md (Commit f248f145, vor dem Lauf)
+RAM-Check vor dem Lauf: 11,2 / 31,1 GB frei
+
+--- Konstanten ---
+eta_t = 0.61753   gamma_L = 1.86470107121   x_t = 0.536278986183
+sinh 2eta_t = 1.5738837584   H74-Deckel = 1.23855504248
+
+--- V0-Kontrollen ---
+V0-1  Paar(ω=1) vs k771 Var a bei (η_t, ε=1): |diff| = 0.0  -> OK
+V0-2  eta_e(8) = 0.60311986 (k804: 0.603120)   eta_e(9) = 0.67826074 (k804: 0.678261)
+V0-3  E_W′(η_t, ε=0.5) = 2.3130206  (k804: +2.313)
+V0-3  E_W′(η_t, ε=1.0) = 3.0112168  (k804: +3.011)
+V0-4  ε*_b analytisch = 1.6244387544037189413
+      ε*_b Bisektion  = 1.6244387544037189413  |diff| = 0.0
+V0-5  bare-Slope-Differenz analytisch = 1.1045058492434585019
+      numerisch = 1.1045058493484283621  |diff| = 1.05e-10
+
+--- L1: Deckel-Hierarchie am Ziel (dps 30) ---
+Var a: det = cosh²2η − ε² = 0  ->  ε*_a = cosh 2η_t = 1.8647010712055868214
+Var b: det = 2sinh2η·(cosh²2η − ε²) − ε² = 0  ->  ε*_b = 1.6244387544037189413
+H74-Deckel (bindend als erstes): ½ sinh² 2η_t = 1.2385550424776314866
+k774-Prosa „≈ 1,247“: trifft KEINE der exakten Grenzen
+  Abstände: zu H74 0.00844496 | zu ε*_b 0.377439 | zu ε*_a 0.617701
+Dok-Wert 1.62444 vs ε*_b: Differenz 1.2456e-6
+Hierarchie: H74 (1.23856) < Var-b (1.62444) < Var-a (1.8647)
+
+--- L2: Druckvektor E_tot′(η_t) in ZWEI Konventionen ---
+Konvention (i) = k804-as-coded (bare ½(1+1+2sinh2η)), (ii) = k771-getreu (bare ½(m+1+√(2sinh2η))).
+  ε=0.5:  |  (i) k804 E_int′=-1.045627 E_tot′=1.2673936  |  (ii) k771 E_int′=0.058878888 E_tot′=2.3718995
+  ε=1.0:  |  (i) k804 E_int′=-0.801391 E_tot′=2.2098258  |  (ii) k771 E_int′=0.30311485 E_tot′=3.3143316
+  bare-Slope-Differenz (i)−(ii) bei η_t: 1.10450584924 (erklärt die E_tot′-Differenz)
+
+H74-Freigabegrenze η_min(ε) = ½ asinh(√(2ε)):  ε=½: 0.44068679  (Abstand zum Ziel 0.17684321)
+                                                ε=1:  0.57310792  (Abstand zum Ziel 0.044422083)
+E_tot′ > 0 (beide Konventionen, beide ε) zeigt auf KLEINERES η -> auf die H74-Grenze (Kontakt).
+
+--- L3: Sägezahn-Stationarität (Zufluss = Abfluss je Kaskaden-Intervall) ---
+Auf = E_W(η_e(n+1)⁻) − E_W(η_e(n)⁺)   [Relaxation der eingetretenen Moden]
+Ab = E_W(η_e(n+1)⁺) − E_W(η_e(n+1)⁻)  [Abwärtsstufe beim Eintritt n+1]
+B = Auf/|Ab|  — Stationarität ⟺ B ≈ 1.
+  ε=0.5: Intervalle n=9..119  (η_e(9)=0.132007 .. η_e(120)=1.69703)
+    B: min = 0.867586  max = 1.00234  Mittel = 0.991307
+    Intervall um η_t: n=15  B = 0.943823
+    B-Profil (Auswahl): n=9:0.8676, n=22:0.9746, n=35:0.9932, n=48:0.9988, n=61:1.001, n=74:1.002, n=87:1.002, n=100:1.002, n=113:1.002
+  ε=1.0: Intervalle n=5..119  (η_e(5)=0.186152 .. η_e(120)=2.04402)
+    B: min = 0.820296  max = 1.0051  Mittel = 0.99693
+    Intervall um η_t: n=8  B = 0.926739
+    B-Profil (Auswahl): n=5:0.8203, n=19:0.994, n=33:1.004, n=47:1.005, n=61:1.005, n=75:1.005, n=89:1.004, n=103:1.004, n=117:1.003
+
+--- L4: Deckel-Folger ε_eff = ½ sinh² 2η (k774-F3, c = ½) — Stichprobe ---
+k774 (dokumentiert): F3 hat KEINE Minima (Var a); der Folger pinnt η nicht.
+Composite E_tot = E_int Var b (k771-getreu) + E_W entlang des Folgers:
+  η=0.45: ε_L = 0.52686829  E_tot = -0.46812254  det = 3.3689
+  η=0.55: ε_L = 0.89197708  E_tot = -0.55850328  det = 4.5158
+  η=0.61753: ε_L = 1.238555  E_tot = -0.48382197  det = 4.58238
+  η=0.7: ε_L = 1.8131821  E_tot = -0.67162466  det = 1.81108
+  η=0.75: ε_L = 2.2669155  det = -3.45709  -> Maschine indefinit (Folger verlässt den gültigen Bereich)
+
+--- Urteil (Stufe 2) ---
+1. L1: Die Deckel-Hierarchie ist exakt: H74 (½ sinh² 2η_t = 1.23856)
+   < Var-b-Maschinengrenze (1.62444) < Var-a-Grenze (cosh 2η_t = γ_L = 1.8647).
+   Die k774-Prosa „≈ 1,247" trifft keine der exakten Grenzen — Berichtigung:
+   die Indefinitheit der Var-b-Maschine liegt bei 1.6245, nicht bei 1.247; die
+   H74-Grenze 1.2386 ist die bindendste und stammt aus H74, nicht aus der Matrix.
+2. L2: Der Druckvektor E_tot′(η_t) ist in BEIDEN Konventionen positiv — das
+   Vorzeichen-Urteil von k804 ist robust; die k804-Zahlen sind aber konventions-
+   behaftet (bare ½(1+1+2sinh2η) statt k771-getreu ½(m+1+√(2sinh2η))); die Differenz
+   der E_int′ ist exakt die bare-Slope-Differenz 1.10451.
+   Der Druck zeigt auf kleinere η, d.h. auf die H74-Freigabegrenze η_min(ε) —
+   die Konfiguration liegt AN (Kontakt), Abstand 0.0444221 (ε=1) bzw. 0.176843 (ε=½).
+3. L3: Sägezahn-Stationarität — B-Profil oben. Wenn B ≈ 1 über die Intervalle:
+   Zufluss (Relaxation) = Abfluss (Eintrittsstufen) — die Kaskade ist eine
+   stationäre Welle; andernorts driftet die Bilanz (Profil berichtet).
+4. L4: Der Deckel-Folger (ε_eff = ε_max, k774-F3 c=½): für E_int ALONE ist
+   „keine Minima" dokumentiert (k774) — der Kontakt pinnt η nicht. Das Composite
+   E_tot entlang des Folgers ist kaskaden-zackig (Stichprobe oben) und verlässt
+   bei η ≈ 0.71–0.75 den gültigen (positiv definiten) Bereich der Var-b-Maschine;
+   eine Minimum-Aussage über das Composite wird NICHT getroffen.
+5. GESAMT: Die hydrostatische Balance ist REAL (Druckrichtung, Kontakt, exakte
+   Deckel-Hierarchie, stationäre Kaskade soweit B ≈ 1), aber sie pinnt weder η
+   noch h: ε bleibt das offene Datum (OP1-nah). Die Bombe klassifiziert die
+   Dynamik; die Lage bleibt offen. Stufe 3 wäre die ε-Bestimmung selbst.
+
+--- Look-elsewhere ---
+L3 wird über ALLE Intervalle bis η_max berichtet (nicht nur am Ziel);
+L1/L2 sind Grenz-/Ableitungsidentitäten der dokumentierten Maschine ohne Freiparameter.
+
+=== Ende k806 Stufe 2 ===
