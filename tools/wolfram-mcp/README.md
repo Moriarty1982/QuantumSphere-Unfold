@@ -66,11 +66,39 @@ derselben Ursache.
   sondern auch über Google-DNS (8.8.8.8) und Cloudflare (1.1.1.1): der Host
   existiert global nicht (mehr). Die installierte Engine 15.0 / WolframScript
   1.14.0 verweist damit auf einen toten Aktivierungsendpunkt.
+- **Gegenprobe (10.12.2026):** `activate.wolframcloud.com` löst auf
+  (140.177.50.65, Wolfram-IP-Block 140.177.x; HTTPS am Root → 403, Dienst
+  vorhanden), `www.wolfram.com` → 140.177.52.200. Plausible Lesart:
+  Domänenmigration; alte Installationen hängen am Migrationsrest.
+  WolframScript 1.14.0 `-help` sagt selbst: „Activate the Wolfram Engine
+  through the cloud or with a key" — zusätzlich existiert
+  `-entitlement ID` (on-demand licensing).
 - `https://www.wolframcloud.com` → 200 (erreichbar), `api.wolframalpha.com`
   → erreichbar. Es ist also KEIN allgemeines Netz-, Proxy- oder Firewall-
   problem; die Aktivierungsdomäne ist der einzige Ausfall.
 - Kein hosts-Eintrag, keine Proxy-Variablen, keine laufenden
   WolframKernel-Prozesse.
+
+### Forenlage (10.12.2026)
+
+Zu Engine-Aktivierungsproblemen existieren Foreneinträge; die NXDOMAIN-Wurzel
+von `activate.wolfram.com` ist dort NICHT dokumentiert (Suchmaschinenlage:
+„no widespread confirmation that activate.wolfram.com itself is permanently
+down") — der DNS-Befund oben ist damit eigener Messwert, kein Zitat.
+
+- Mathematica StackExchange: „The Wolfram Kernel must be activated for
+  WolframScript to use it" (198822), „WolframScript fails to activate"
+  (236043), „Activation asks for activation key instead of login" (258750),
+  „Wolfram Engine deactivated itself?" (312623).
+- Wolfram Community: „Issue activating Wolfram Engine on Windows" (1803365).
+- Wolfram Support: „How do I activate if my product cannot connect to the
+  activation server?" (75569).
+
+Foren-Lösungen, die direkt auf uns passen: Aktivierungsschlüssel aus
+https://www.wolframcloud.com/users/user-current/activationkeys ; Engine-App
+direkt starten (nicht nur wolframscript); dieselbe Wolfram-ID wie beim
+Download und AGB unter wolfram.com/engine/free-license akzeptiert;
+2-Aktivierungen-Limit der Free Engine beachten.
 
 ### Aktivierungsweg (einmalig, interaktiv — vom Nutzer)
 
