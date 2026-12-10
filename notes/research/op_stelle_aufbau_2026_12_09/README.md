@@ -980,3 +980,39 @@ methodenunabhängig bestätigt; die 6. Dezimale der B-Werte ist methodenbedingt
 Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
 unverändert; nächste freie Nummern H545, k809, Punkt 126. Protokoll:
 `run/k808_out.txt`.
+
+## Nachtrag (10.12.2026): Runde v5-r72 — Rechnung k809 — Ruhen am Ziel: die Stationsbedingung B = 1 selektiert KEIN ε — die „Ruhen"-Route der Stufe 3 leert sich (Punkt 126)
+
+Anschluss an k808; Vorab-Notiz vor dem Lauf committet (b9802ec7); RAM
+9,4/31,1 GB. **Frage (konditional, kein Fit):** für welches ε gilt
+B(n_z(ε), ε) = 1 im Ziel-Intervall, n_z(ε) = floor(4γ_L/ε − τ)? Zweige
+n = 5..119, ε ∈ (0.062538, ε*_b], EXAKT-Methode wie k808 (Spaltensummen an
+den Eintrittspunkten, Ab analytisch, dps 50), SymPy, keine Imports.
+
+### Ergebnis
+
+**9/9 Anker PASS, HAUPTERGEBNIS NEGATIV:** kein Vorzeichenwechsel von B − 1
+über 115 Zweige × 7 Stützstellen (805 Punkte; Bisektionen daher leer).
+B(n_z(ε), ε) ∈ **[0.8812, 0.9884]** — die Kaskade ruht für KEIN ε im
+dokumentierten Bereich am Ziel; der Füllzustand am Ziel ist ε-unabhängig.
+V1 reproduziert die k808-korrigierten Referenzen (0.94383010 / 0.92675020,
+≤ 4,3·10⁻⁹); V2 Zweiggrenzen n_z(½) = 15, n_z(1) = 8, n_z(ε*_b) = 5; V3
+Ab analytisch = Paar-Termin am Eintritt (≤ 4,1·10⁻²⁵).
+
+### Urteil der Runde
+
+Die „Ruhen"-Route der Stufe 3 (k806-Urteil) **selektiert ε nicht** — die
+Bombe ruht erst bei η ≈ 1.2–1.4 (k808), niemals am Ziel. Damit bleibt OP1
+über BEIDE dokumentierten Stufe-3-Routen offen: die N_gate-Zählung gegen die
+I4-Leiter x·u = u_R (Z1 offen, `i4_registerbreite.md`) und das Ruhen (hier
+geleert). Die ε-Bestimmung braucht eine andere Bedingung — die Bombe
+klassifiziert die Dynamik vollständig, aber ε bleibt das offene Datum.
+
+Grenzen der Aussage: Doppeltreffer unterhalb der Zellauflösung (Zellbreite
+~2·10⁻⁶ bis 3,5·10⁻² in ε) nicht ausgeschlossen, aber ohne strukturellen
+Grund; Zweige n = 3, 4 (ε > ε*_b) liegen außerhalb des dokumentierten
+Var-b-Kontexts; N_MAX = 120.
+
+Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+unverändert; nächste freie Nummern H545, k810, Punkt 127. Protokoll:
+`run/k809_out.txt`.

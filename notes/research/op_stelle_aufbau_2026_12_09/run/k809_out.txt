@@ -1,0 +1,36 @@
+==========================================================================
+k809 Ruhen am Ziel: B(n_z(eps), eps) = 1 — Zweige n=5..119, eps in
+(0.062538, eps*_b], EXAKT-Methode (dps 50), konditional, kein Fit.
+Vorab: Vorab_k809_ruhen_am_ziel.md (Commit b9802ec7, vor dem Lauf)
+==========================================================================
+
+V1  k808-Referenzen (tol 5e-8):
+  V1a B_exakt(15, 1/2): berechnet=0.943830104315  erwartet=0.94383010  |diff|=4.315e-09  tol=5.0e-08  ->  PASS
+  V1b B_exakt(8, 1): berechnet=0.926750202388  erwartet=0.92675020  |diff|=2.388e-09  tol=5.0e-08  ->  PASS
+
+V2  Zweiggrenzen n_z(eps) = floor(4*gamma_L/eps - tau):
+  V2a n_z(1/2): berechnet=15.0000000000  erwartet=15  |diff|=0.000e+00  tol=0.0e+00  ->  PASS
+  V2b n_z(1): berechnet=8.00000000000  erwartet=8  |diff|=0.000e+00  tol=0.0e+00  ->  PASS
+  V2c n_z(eps*_b): berechnet=5.00000000000  erwartet=5  |diff|=0.000e+00  tol=0.0e+00  ->  PASS
+
+V3  Ab analytisch == pair_eint am Eintritt (tol 1e-20):
+  V3 n=16, eps=0.50000000000000000000000000000000000000000000000000: berechnet=-1.33638235505E-51  erwartet=0  |diff|=1.336e-51  tol=1.0e-20  ->  PASS
+  V3 n=61, eps=0.50000000000000000000000000000000000000000000000000: berechnet=-5.34552942018E-51  erwartet=0  |diff|=5.346e-51  tol=1.0e-20  ->  PASS
+  V3 n=9, eps=1.0000000000000000000000000000000000000000000000000: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  V3 n=120, eps=1.0000000000000000000000000000000000000000000000000: berechnet=4.13590306277E-25  erwartet=0  |diff|=4.136e-25  tol=1.0e-20  ->  PASS
+
+Q1  Scan ueber Zweige n = 5..119 (Randwerte, dann Bisektion):
+  Zweige mit Vorzeichenwechsel: 0
+  B-Bereich ueber alle Stuetzstellen: min = 0.88118458  max = 0.98840257  (B = f + 1)
+
+Q1' Wurzeln vs. dokumentierte eps-Skalen {1/2, 1, H74, eps*_b, gamma_L}:
+  KEINE Wurzel gefunden — Ruhen am Ziel selektiert kein eps.
+  Look-elsewhere: 115 Zweige getestet; Zufallstreffer a-priori wahrscheinlich,
+  nur strukturell begruendete Treffer zaehlen als Befund.
+
+==========================================================================
+Ergebnis: 9/9 Pruefungen PASS
+Ruhen-Wurzeln gesamt: 0 (Zweige mit Wechsel: 0)
+Einordnung: konditionale Schliessung — WENN Ruhen am Ziel gefordert wird,
+DANN eps = eps*; ob das reale eps ein eps* ist, bleibt das offene Datum (OP1).
+Ausgeschlossen: N_gate-Zahlroute (Z1 offen, i4_registerbreite.md).

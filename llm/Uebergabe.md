@@ -1,4 +1,32 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r72: k809 Ruhen am Ziel — B = 1 selektiert KEIN ε, die „Ruhen“-Route leert sich (Punkt 126) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter" nach k808 — Stufe 3 des k806-Urteils, Route „Ruhen“:
+  die ε-Bestimmung über die konditionale Schließungsbedingung B(n_z(ε), ε) = 1
+  im Ziel-Intervall (KEIN Fit — η_t geht nur als Ort der Bedingung ein).
+  Vorab-Notiz vor dem Lauf committet (b9802ec7). RAM 9,4/31,1 GB.
+- **Setup:** Zweige n = 5..119, ε ∈ (0.062538, ε*_b], n_z(ε) = floor(4γ_L/ε − τ);
+  EXAKT-Methode wie k808 (Spaltensummen an den Eintrittspunkten, Ab
+  analytisch, dps 50), SymPy, keine Imports aus k806–k808.
+- **Anker 9/9 PASS:** k808-Referenzen B(15,½) = 0.94383010 / B(8,1) =
+  0.92675020 (≤ 4,3·10⁻⁹); Zweiggrenzen n_z(½) = 15, n_z(1) = 8,
+  n_z(ε*_b) = 5; Ab analytisch = Paar-Termin am Eintritt (≤ 4,1·10⁻²⁵).
+- **Hauptergebnis NEGATIV:** kein Vorzeichenwechsel von B − 1 über 115 Zweige
+  × 7 Stützstellen (805 Punkte; Bisektionen leer). B(n_z(ε), ε) ∈
+  [0.8812, 0.9884] — die Kaskade ruht für KEIN ε im dokumentierten Bereich am
+  Ziel; der Füllzustand am Ziel ist ε-unabhängig.
+- **Urteil:** die „Ruhen“-Route der Stufe 3 selektiert ε nicht — die Bombe
+  ruht erst bei η ≈ 1.2–1.4 (k808), niemals am Ziel. OP1 bleibt über BEIDE
+  dokumentierten Stufe-3-Routen offen: N_gate-Zählung gegen die I4-Leiter
+  x·u = u_R (Z1 offen, i4_registerbreite.md) und Ruhen (hier geleert). Die
+  ε-Bestimmung braucht eine andere Bedingung.
+- **Grenzen:** Doppeltreffer unterhalb der Zellauflösung (2·10⁻⁶ bis 3,5·10⁻²
+  in ε) nicht ausgeschlossen, aber ohne strukturellen Grund; Zweige n = 3, 4
+  (ε > ε*_b) außerhalb des dokumentierten Var-b-Kontexts; N_MAX = 120.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k810, Punkt 127.
+  Wolfram-Merkzettel bleibt stehen.
+
 ## 10.12.2026 · v5-r71: k808 SymPy-Gegenprobe der B-Stationarität (k806 L3) — Methode reproduziert, Sampling-Bias quantifiziert, exakte Referenzen korrigiert (Punkt 125) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter" nach k807 — der ausgeschlossene Umfang von k807
