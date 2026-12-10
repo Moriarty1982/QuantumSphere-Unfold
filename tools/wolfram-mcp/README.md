@@ -135,6 +135,39 @@ Wolfram|Alpha-API (`api.wolframalpha.com`) ist eine andere Tür als
   Zusätzlich gemessen: **unreduzierte Compound-Brüche** (z. B.
   `((1)*(53 - 359781/500000))/(4*2)`) zerbrechen ebenfalls in großen
   Summen — Brüche immer exakt vorreduzieren (`26140219/4000000`).
+- **Vierte Runde — k811-Querverifikation ε*: 6/6 PASS**
+  (`wolfram_check4_registerbreite.py`, Protokoll
+  `run/wolfram_check4_registerbreite_out.txt`): der k811-Kandidat
+  ε* = 0.240736559995722 (Route „Leiterende", B(119, ε) = 1) ist
+  **dreibeinig**: C1 Klammer in Wolfram — B(119, 6/25) = 0.999986475322320
+  < 1 < 1.00016348195976 = B(119, 1/4) (exakte Brüche, 30 Stellen);
+  C2/C3 Wolfram = SymPy bei 1/4 (diff 2,0e-15) und 6/25 (diff 0,0);
+  C4a **B(119, 13/54) = 1.00000007538143 > 1** — mit C1 folgt
+  ε* ∈ (6/25, 13/54) = (0.24, 0.2407407) ⊇ 0.240736559995722, der
+  Vorhersagewert 1 + 7,4e-8 wurde exakt getroffen; C4b Wolfram = SymPy
+  bei 13/54 (diff 1,16e-9 ≤ 5e-9 — genau der gemessene
+  Signifikanz-Boden); C5 SymPy |B(119, ε*) − 1| = 1,8e-15. Damit hängt
+  der k811-Befund an drei Implementierungen (Python-Floats, SymPy dps 30,
+  Wolfram-API).
+- **Parser-Lektionen der vierten Runde (alle gemessen, Diagnoseketten in
+  `diag_*.py`):** (a) Zahlenliterale brechen im Summen-Kontext ab **19
+  Zeichen** — 768822847/108000000 (19 Z.) failt schon bei n=5, während
+  177420657/25000000 (18 Z., 9-stelliger Zähler!) bis n=119 mit 30
+  Stellen läuft; Dezimale ab 18 Ziffern failen, 17 laufen; unreduzierte
+  20-Zeichen-Brüche (5964021900/800000000) failen ebenfalls. (b)
+  Rechenausdrücke in m-Position brechen über Triviallänge („7+1/8" OK,
+  26+ Zeichen failen — τ-Formelgestalt, Produktform, exakte Identität
+  m119 = m120 − ε/4); llm-api-Endpunkt: cannot_interpret. (c)
+  Signifikanzarithmetik: Output-Präzision folgt der Eingabe — Bruch → 30
+  Stellen, 17-stelliges Dezimal → bei n=119 nur ~10; **Dezimal-
+  Zwischenwerte in der Kombinations-Query kollabieren (B = „1.")** —
+  niederpraezise Werte (≤ 17 s.f.) kommen deshalb als exakte Brüche in
+  die Combo, 30-stellige als Dezimale (~65-stellige Brüche failen in
+  Combos reproduzierbar). (d) Konsequenz: `m_wl()` wählt Bruch (≤ 18 Z.)
+  oder 17-stelliges exaktes Dezimal; ε* selbst ist nicht direkt
+  übergebbar (15-stellige Literale) — Wurzel-Lokalisierung über den
+  kurzen Kettenbruch 13/54 (4,2e-6 über ε*); Kombinations-Queries
+  laufen mit Retry (3 Versuche), da sie gelegentlich flackieren.
 
 ### Präzisionsfalle (gemessen)
 
