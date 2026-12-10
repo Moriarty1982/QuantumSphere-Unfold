@@ -24,6 +24,14 @@ Vorab-Kriterien (vor dem Lauf fixiert):
   V5 Die Anforderung C_req(η_target) = E_int'(η_target) / (2·sech(2η)·tanh(2η))
      ist positiv und endlich für beide Varianten (a: direkt, b: Vermittler)
      bei ε ∈ {½, 1} — sonst ist der φ-Kanal tot.
+
+NACHTRAG 10.12.2026 (Korrektur + blinde Gegenprobe):
+  Variante b ist hier auf die k771-konforme Koppelmatrix umgestellt (Kette M-T
+  und M-V gekoppelt, T-V = 0) — Korrektur nach PR #899. Das Original rechnete
+  M-T und T-V (historische Ausgabe: run/k796_out.txt). Die korrigierten Werte
+  wurden am 10.12.2026 durch eine blinde, unabhängige Wolfram-Probe
+  (ChatGPT-Connector wolfram.WolframLanguageEvaluator, ohne Nennung von
+  Erwartungswerten) bestätigt: C_req(ε=½) = 0,06504, C_req(ε=1) = 0,33483.
 """
 import sys, os, math
 import sympy as sp
@@ -143,7 +151,9 @@ def E_int_b(e, eps):
     wV = mp.sqrt(2 * mp.sinh(2 * e))
     A = mp.matrix(3, 3)
     A[0, 0] = wM**2; A[1, 1] = mp.mpf(1); A[2, 2] = 2 * mp.sinh(2 * e)
-    A[0, 1] = A[1, 0] = eps; A[1, 2] = A[2, 1] = eps
+    # k771-konform (PR #899): M-T und M-V gekoppelt, T-V ungekoppelt.
+    # Historisch (vor der Korrektur): A[1, 2] = A[2, 1] = eps (Kette M-T-V).
+    A[0, 1] = A[1, 0] = eps; A[0, 2] = A[2, 0] = eps
     ev = [mp.re(x) for x in mp.eig(A)[0]]
     # Nullpunkt-Energie = 1/2 * Summe der NORMALMODEN-FREQUENZEN = 1/2 * Summe sqrt(lambda_i)
     return mp.mpf('0.5') * sum(mp.sqrt(x) for x in ev) - mp.mpf('0.5') * (wM + 1 + wV)

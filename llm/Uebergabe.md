@@ -1,5 +1,26 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 10.12.2026 · k796-Skript nachkorrigiert + blinde Wolfram-Gegenprobe über den ChatGPT-Connector · Mistral-Vibe-Session
+
+- **Kanal etabliert**: ChatGPTs eigene Wolfram-Instanz (Apps-SDK-Connector
+  `wolfram.WolframLanguageEvaluator` — dieselbe Instanz, die PR #899 nutzte) ist über die
+  Codex-CLI ansteuerbar: `codex exec -s read-only --skip-git-repo-check "<Auftrag>"` aus dem
+  Repo. Mikrotest: N[Pi,30] = 3.14159265358979323846264338328 (exakt). Die Wolfram-Gegenprobe
+  ist damit unabhängig von der (weiterhin unaktivierten) lokalen Engine 15.0 möglich.
+- **Blinde Gegenprobe zu k796-Variante b bestanden**: ChatGPT-Wolfram berechnete ohne Nennung
+  von Erwartungswerten C_req(ε=½) = 0,06504 und C_req(ε=1) = 0,33483 — deckungsgleich mit den
+  korrigierten Werten aus PR #899 (0,0650/0,3348). Dabei meldete der Read korrekt, dass das
+  Skript noch die alte Kopplung (M–T und T–V) enthielt.
+- **k796_fall_audit.py nachkorrigiert**: Koppelmatrix auf k771-Form gepatcht (M–T und M–V
+  gekoppelt, T–V = 0), NACHTRAG im Kopf dokumentiert; `run/k796_out.txt` bleibt als
+  historische Vor-Korrektur-Ausgabe erhalten.
+- Netzwerk-Diagnose zur lokalen Engine (Nebenprodukt, für spätere Aktivierung): activate./
+  licensing./download.wolfram.com sind öffentlich stillgelegt; user.wolfram.com/oauth/
+  access_token ist global gestört (check-host.net, 3 Kontinente: Timeout). Lokal war
+  zusätzlich die Fritz!Box-DNS-Filterung von user.wolfram.com aktiv (seitens des Nutzers
+  behoben). Die Aktivierung der lokalen Engine steht weiterhin aus; Rechnungen laufen
+  solange über den ChatGPT-Connector.
+
 ## 10.12.2026 · Wolfram-Nachhol abgeschlossen + I4-Erkundung (PR #899 des Autors) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
 
 - **Die Wolfram-Nachhol-Liste ist ABGESCHLOSSEN** (10.12.2026, PR #899): Alle Gegenproben
