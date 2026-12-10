@@ -362,3 +362,86 @@ Skriptkopf dokumentiert und vor der Wertebetrachtung fixiert; die Klassengrenze
 „Frequenz ≠ Periode“ ist gesetzt. Buchführung: keine H-Nummer, keine Vorhersage berührt,
 Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen);
 nächste freie Nummern H544, k799, Punkt 117.
+
+## Nachtrag (10.12.2026): Runde v5-r63 — Rechnungen k799 + k800 — Aufbau der schließenden Struktur: das gesetzte C erzeugt ein MAXIMUM, die Kondensat-Zweig-Bilanzen die ersten stabilen Minima — aber an den falschen Stellen (Punkt 117)
+
+Anschluss an k798 ("vielleicht doch weiter aufbauen", 10.12.2026): zwei Baustellen — das
+Stabilitäts-Audit der H543-Schlusslogik (nie geprüft) und der strukturelle Aufbau fallender
+Terme ohne freien Parameter.
+
+### Rechnung 7 (k799): Stabilitäts-Audit + Zweig-Bilanzen
+
+Skript `k799_aufbau_schliessstruktur.py`, Ausgabe `run/k799_out.txt` (mpmath dps 30;
+Vorab-Protokoll A1–A8 im Skriptkopf; V0-Selbsttest: eigsy gegen 2×2 geschlossen exakt,
+C_req-Regression 4/4 PASS mit rel. Abständen ≤ 3,4·10⁻⁴; nicht blind; RAM-Check 11,7/31,1 GB).
+
+**Teil 1 — das gesetzte C erzeugt ein MAXIMUM.** Mit C = C_req (grid-exakt aus derselben
+Implementierung) hat E_ges = E_int + C·sech(2η) in allen 4 Fällen (Var. a/b × ε = ½/1)
+genau die Ziel-Extremstelle — aber als **MAXIMUM** (E″ = −0,036 / −0,300 / −0,124 / −1,049):
+der Term kompensiert die Steigung, nicht die Krümmung. Grund: E_int steigt konkav gegen
+seine 0-Asymptote (E_int″ < 0), der sech-Term trägt am Ziel nur +C·4·sech(2η)·(2tanh²2η−1)
+= +0,913·C. Die Schließungsbedingung als Minimum lautet damit (sech-Fall, C_req eingesetzt):
+
+  **|E_int″(η_t)| < E_int′(η_t) · 2(2tanh²2η_t − 1)/tanh 2η_t ≈ 1,008 · E_int′(η_t)**
+
+gemessen werden aber Verhältnisse |E_int″|/E_int′ = 2,06 / 2,83 / 3,10 / 4,47 — um Faktor
+2–4,5 verletzt. **Folge für H543:** die Schlussregel „(C)-Treffer ⇒ OP1 schließbar" ist ohne
+Stabilitäts-Zusatz UNGÜLTIG — ein Treffer legt η als instabile Extremstelle fest; für eine
+stabile Schließung braucht der fallende Term am Ziel genügend positive Krümmung (z. B. eine
+sech²-Form mit anderer C_req — neues Kriterium, nur benannt, nicht H543-registriert). T1c:
+Var a hat keine weiteren inneren Extremstellen; Var b je eine weitere Struktur weit weg vom
+Ziel (zur ε = 1-Stelle 0,3637 siehe Korrektur unten). T1d: das Ziel-Extremum ist nie das
+globale Minimum.
+
+**Teil 2 — Zweig-Bilanzen: die ersten stabilen Minima des Programms.** Die exakte 2×2/3×3-
+Struktur zerfällt in Zweig-Anteile; der M-Zweig-Anteil E₊ = ½(√λ₊ − ω_M) FÄLLT mit η
+(der zweite-Ordnungs-Shift ~ ε²/sinh²2η → 0) — k771 zählte stets nur die Gesamtsumme.
+Vorab-fixierte Bilanzen (kein freier Parameter, ε ∈ {½, 1}): E₊/E₋ allein sind monoton;
+aber die Kondensat-Bilanzen **B3 = E_int + E₊** (Var a) und **B5 = E_int + E_M-Zweig**
+(Var b, M-Zweig per Überlapp-Tracking) erzeugen **stabile innere Minima** — die ersten des
+gesamten Stellen-Programms aus ungetunter Struktur. Die k775-Monotonie-Barriere gilt nur
+für Summen reiner Aufwärtsterme; die Doppelzählung des Kondensat-Zweigs (Setzungs-Preis,
+dokumentiert) bricht sie. Lagen: B3 0,8493 (ε=½) / 0,8073 (ε=1); B5 1,1189 (ε=½) / 1,1064
+(ε=1, NACHTRAG Korrektur: der ursprüngliche Kandidat 0,3637 lag in der instabilen Region,
+kleinster Eigenwert −0,0004 — Artefakt der k799-Clipping-Konvention, durch das
+Instabilitäts-Gate von k800 aufgedeckt und korrigiert). Abstände zum Ziel 0,19–0,50.
+
+### Rechnung 8 (k800): ε-Scan der Kondensat-Bilanzen — kein Zweig kreuzt den Zielwert
+
+Skript `k800_eps_scan_kondensat.py`, Ausgabe `run/k800_out.txt` (mpmath dps 25 — für
+Lagen auf 1e-6 ausreichend, Abweichung von k799 dokumentiert; Vorab-Protokoll K1–K7; V0:
+Reproduktion der k799-Minimumslagen 4/4 PASS ≤ 2,7·10⁻⁶, M-Zweig = höchster Eigenwert
+konsistent mit dem Überlapp-Tracking; Lauf 116 s). Die Minima wandern mit ε:
+
+| Bilanz | ε = ½ | ε = ⅔ | ¾ | 1 | 5/4 | 3/2 | größere ε |
+|---|---|---|---|---|---|---|---|
+| B3 (Var a) | 0,8493 | 0,8403 | 0,8344 | 0,8073 | **0,7423** | keine | keine (Instabilität) |
+| B5 (Var b) | 1,1189 | 1,1158 | 1,1139 | 1,1064 | 1,0955 | 1,0792 | bis √3: 1,0549; dann keine |
+
+Der kontinuierliche Sweep (ε ∈ [10⁻³; 10], 100 Punkte, Zweig-Verfolgung + Bisektion) findet
+**keinen Zweig, der η_target kreuzt**: B3 nähert sich dem Ziel (bis Abstand 0,1247 bei
+ε = 5/4 — der nächsten ungetunten Struktur des gesamten Programms), stirbt aber im
+Instabilitätsbereich (ε → ω_M), bevor es ihn erreicht; B5 bleibt oberhalb 1,05.
+Look-elsewhere: 2 Bilanzen × (15 VORAB + 100 Sweep) = 230 Vergleiche.
+
+### Urteil der Runde
+
+1. **H543-Qualifikation (Befund, berührt die registrierte Schlussregel):** ein (C)-Treffer
+   legt η als Extremstelle fest, aber als **instabiles Maximum** — die Stelle schließt so
+   nicht als Gleichgewicht. Die Schließungsbedingung braucht zusätzlich die Krümmungs-
+   Ungleichung oben (im sech-Fall um Faktor 2–4,5 verletzt) oder einen fallenden Term mit
+   stärkerer Ziel-Krümmung. **Berichtigung von H543s Schlussregel ist angezeigt — Entscheidung
+   beim Autor** (H-Nummern nur auf Nutzer-Entscheidung; die Lücke selbst bleibt durch
+   k796/k797/k798 nachgewiesen, daran ändert die Qualifikation nichts).
+2. **Der I4-Kondensat-Kanal ist jetzt vollständig bearbeitet und bleibt negativ:** als
+   Modell-Grund für C (Registerbreite, PR #899), als feste/thermische Besetzung (k773/k775)
+   und nun als Zweig-Bilanz (k799/k800): Struktur ja — die ersten stabilen Minima des
+   Programms —, Lage nein (kein ε bringt sie auf den Zielwert; Instabilitätsgrenze vorher).
+3. **Verbleibende Aufbauwege:** (β) die Wand u² = 0 mit eigener Dynamik (Kanal iii — braucht
+   neue Kinematik, wäre neuer Posten); ein neuer Wörterbuch-Posten T_U (Nutzer-Entscheidung);
+   fallende Terme mit anderer Gestalt (sech² u. a. — neues, noch nicht registriertes
+   Kriterium mit anderer C_req).
+
+Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H544,
+k801, Punkt 118.

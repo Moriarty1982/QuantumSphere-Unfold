@@ -1,0 +1,71 @@
+==============================================================================
+k800 — ε-Scan der Kondensat-Bilanzen B3/B5 (Punkt 117)
+==============================================================================
+
+------------------------------------------------------------------------------
+V0 SELBSTTEST (Reproduktion der k799-Minimumslagen; Toleranz 1e-3)
+------------------------------------------------------------------------------
+  B3 ε=0.5: Minimum bei 0.849272 (k799: 0.849269, Abstand 2.7e-6) PASS
+  B3 ε=1.0: Minimum bei 0.807296 (k799: 0.807295, Abstand 1.43e-6) PASS
+  B5 ε=0.5: Minimum bei 1.11886 (k799: 1.11886, Abstand 2.1e-7) PASS
+  B5 ε=1.0: Minimum bei 1.10643 (k799: 1.10643, Abstand 6.13e-7) PASS
+  M-Zweig-Identifikation (höchster Eigenwert vs. max. Überlapp mit e_M):
+    η=0.3 ε=0.5: max-EW-Spalte 2, max-Überlapp-Spalte 2 -> konsistent
+    η=1.0 ε=1.0: max-EW-Spalte 2, max-Überlapp-Spalte 2 -> konsistent
+    η=0.6175 ε=0.5: max-EW-Spalte 2, max-Überlapp-Spalte 2 -> konsistent
+  V0 gesamt: PASS
+
+------------------------------------------------------------------------------
+VORAB-SCAN (15 ε der k771-Liste, feines Gitter)
+------------------------------------------------------------------------------
+
+B3 (Var a): E_int + E₊
+  ε          Minimum(e)     Abstand      stabil    
+  0.5        0.84927        0.2317       JA        
+  0.66667    0.84031        0.2228       JA        
+  0.75       0.83435        0.2168       JA        
+  1.0        0.8073         0.1898       JA        
+  1.25       0.74226        0.1247       JA        
+  1.5        keine          —            —         
+  2.0        keine          —            —         
+  0.69315    0.83853        0.221        JA        
+  1.3863     keine          —            —         
+  1.0986     0.79005        0.1725       JA        
+  1.3863     keine          —            —         
+  1.4142     keine          —            —         
+  1.7321     keine          —            —         
+  1.5708     keine          —            —         
+  1.6667     keine          —            —         
+
+B5 (Var b): E_int + E_M-Zweig (höchster Eigenwert)
+  ε          Minimum(e)                 Abstand      stabil    
+  0.5        1.1189                     0.5013       JA        
+  0.66667    1.1158                     0.4983       JA        
+  0.75       1.1139                     0.4964       JA        
+  1.0        1.1064                     0.4889       JA        
+  1.25       1.0955                     0.478        JA        
+  1.5        1.0792                     0.4617       JA        
+  2.0        keine                      —            —         
+  0.69315    1.1153                     0.4977       JA        
+  1.3863     1.0875                     0.4699       JA        
+  1.0986     1.1026                     0.4851       JA        
+  1.3863     1.0875                     0.4699       JA        
+  1.4142     1.0856                     0.4681       JA        
+  1.7321     1.0549                     0.4374       JA        
+  1.5708     1.0731                     0.4556       JA        
+  1.6667     1.0632                     0.4457       JA        
+
+------------------------------------------------------------------------------
+KONTINUIERLICHER SCAN: Zweige der Minimumlagen über ε (Sweep 100 Punkte)
+------------------------------------------------------------------------------
+
+  B3 (Var a):
+    kein Zweig kreuzt η_target im Sweep-Bereich ε ∈ [1e-3; 10].
+
+  B5 (Var b):
+    kein Zweig kreuzt η_target im Sweep-Bereich ε ∈ [1e-3; 10].
+
+Look-elsewhere (K6): 2 Bilanzen × (15 VORAB + 100 Sweep) = 230 ε-Vergleiche
+(+ Bisektionen). Vorab-Protokoll: Skriptkopf K1–K7. Nicht blind.
+Grenzen: Bilanzwahl B3/B5 ist Setzungs-Kandidat (Doppelzählung = Preis, k799);
+V–T-Kreuzung bei η ≈ 0,2406 berührt die Zweig-Verfolgung nicht (M-Zweig = max EW).

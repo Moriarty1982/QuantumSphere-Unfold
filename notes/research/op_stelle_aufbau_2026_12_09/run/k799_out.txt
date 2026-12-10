@@ -1,0 +1,78 @@
+==============================================================================
+k799 — Aufbau der schließenden Struktur (Punkt 117)
+==============================================================================
+
+------------------------------------------------------------------------------
+V0 SELBSTTEST
+------------------------------------------------------------------------------
+  eigsy vs. 2x2 geschlossen: max. Abstand = 0.0 -> PASS
+  C_req-Regression (Toleranz 1e-3):
+    Var a ε=½: C_req = 0.0379127 (dokumentiert 0.0379, rel. Abstand 0.00034) PASS
+    Var a ε=1: C_req = 0.181428 (dokumentiert 0.1814, rel. Abstand 0.00016) PASS
+    Var b ε=½: C_req = 0.0650392 (dokumentiert 0.06504, rel. Abstand 1.2e-5) PASS
+    Var b ε=1: C_req = 0.334829 (dokumentiert 0.33483, rel. Abstand 3.1e-6) PASS
+  V0 gesamt: PASS
+
+------------------------------------------------------------------------------
+TEIL 1: Gesetztes C = C_req — Stabilität und Eindeutigkeit (T1a–T1d)
+------------------------------------------------------------------------------
+
+  Var a ε=½, C = 0.0379127:
+    innere Extremstellen: 1 -> max@0.61753
+    T1a Extremstelle am Ziel: JA (max)
+    T1b Typ: max (E″ = -0.03622) -> H543-schließbar: NEIN (Maximum!)
+    T1d globales Minimum auf [0,01; 2,5]: NEIN (f am Ziel = 0.00836342, min = 0.000499687)
+    T1c weitere innere Extremstellen: 0
+
+  Var a ε=1, C = 0.181428:
+    innere Extremstellen: 1 -> max@0.61753
+    T1a Extremstelle am Ziel: JA (max)
+    T1b Typ: max (E″ = -0.2997) -> H543-schließbar: NEIN (Maximum!)
+    T1d globales Minimum auf [0,01; 2,5]: NEIN (f am Ziel = 0.0456048, min = -0.104494)
+    T1c weitere innere Extremstellen: 0
+
+  Var b ε=½, C = 0.0650392:
+    innere Extremstellen: 1 -> max@0.61753
+    T1a Extremstelle am Ziel: JA (max)
+    T1b Typ: max (E″ = -0.1236) -> H543-schließbar: NEIN (Maximum!)
+    T1d globales Minimum auf [0,01; 2,5]: NEIN (f am Ziel = 0.0174749, min = -0.113191)
+    T1c weitere innere Extremstellen: 0
+
+  Var b ε=1, C = 0.334829:
+    innere Extremstellen: 1 -> max@0.61753
+    T1a Extremstelle am Ziel: JA (max)
+    T1b Typ: max (E″ = -1.049) -> H543-schließbar: NEIN (Maximum!)
+    T1d globales Minimum auf [0,01; 2,5]: NEIN (f am Ziel = 0.102163, min = -0.0577078)
+    T1c weitere innere Extremstellen: 0
+
+------------------------------------------------------------------------------
+TEIL 2: Zweig-Bilanzen (vorab-Liste A5, kein Tuning)
+------------------------------------------------------------------------------
+  B1 Var a ε=½ — E₊ = ½(√λ₊ − ω_M) allein
+    innere Extremstellen: 0 (monoton auf dem Gitter)
+  B1 Var a ε=1 — E₊ = ½(√λ₊ − ω_M) allein
+    innere Extremstellen: 0 (monoton auf dem Gitter)
+  B2 Var a ε=½ — E₋ = ½(√λ₋ − ω_T) allein
+    innere Extremstellen: 0 (monoton auf dem Gitter)
+  B2 Var a ε=1 — E₋ = ½(√λ₋ − ω_T) allein
+    innere Extremstellen: 0 (monoton auf dem Gitter)
+  B3 Var a ε=½ — E_int + E₊ (Kondensat-Zweig zählt zusätzlich)
+    innere Extremstellen: 1: min@0.84927
+    AUFBAU-KANDIDAT: Minimum bei η = 0.849269 (Abstand zum Ziel 0.2317)
+  B3 Var a ε=1 — E_int + E₊ (Kondensat-Zweig zählt zusätzlich)
+    innere Extremstellen: 2: max@0.32838, min@0.8073
+    AUFBAU-KANDIDAT: Minimum bei η = 0.807295 (Abstand zum Ziel 0.1898)
+  B1b Var b ε=½ — E_M-Zweig allein (tracked)
+    innere Extremstellen: 0 (monoton auf dem Gitter)
+  B1b Var b ε=1 — E_M-Zweig allein (tracked)
+    innere Extremstellen: 0 (monoton auf dem Gitter)
+  B5 Var b ε=½ — E_int + E_M-Zweig (Kondensat-Zweig zählt zusätzlich)
+    innere Extremstellen: 2: max@0.37874, min@1.1189
+    AUFBAU-KANDIDAT: Minimum bei η = 1.11886 (Abstand zum Ziel 0.5013)
+  B5 Var b ε=1 — E_int + E_M-Zweig (Kondensat-Zweig zählt zusätzlich)
+    innere Extremstellen: 2: max@0.56098, min@1.1064
+    AUFBAU-KANDIDAT: Minimum bei η = 1.10643 (Abstand zum Ziel 0.4889)
+
+Look-elsewhere (A7): Teil 1: 4 Fälle; Teil 2: 10 Bilanz-Fälle; jede gezählt.
+Vorab-Protokoll: Skriptkopf A1–A8. Nicht blind. Grenzen: Bilanzwahl B3/B5 ist
+Setzungs-Kandidat (Doppelzählung = Preis); Resonanz-Caveat beim Tracking (B4).

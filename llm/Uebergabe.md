@@ -1,4 +1,37 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r63: k799+k800 Aufbau der schließenden Struktur — gesetztes C erzeugt Maximum, Kondensat-Minima am falschen Ort (Punkt 117) · Mistral-Vibe-Session
+
+- **Anschluss:** „hhm, vielleicht doch weiter aufbauen?“ nach der k798-Inventur — zwei
+  Baustellen: das nie geprüfte Stabilitäts-Audit der H543-Schlusslogik und der strukturelle
+  Aufbau fallender Terme ohne freien Parameter.
+- **k799 Teil 1 (Stabilität, dps 30, V0 4/4 PASS):** das gesetzte C = C_req·sech(2η) erzeugt
+  in allen 4 Fällen (Var a/b × ε = ½/1) die Ziel-Extremstelle als **MAXIMUM** (E″ =
+  −0,036/−0,300/−0,124/−1,049) — der Term kompensiert die Steigung, nicht die Krümmung.
+  Schließung als Minimum braucht im sech-Fall |E_int″(η_t)| < 1,008·E_int′(η_t); gemessen
+  2,06/2,83/3,10/4,47. **Die H543-Schlussregel „(C)-Treffer ⇒ OP1 schließbar“ ist ohne
+  Stabilitäts-Zusatz ungültig — Berichtigung angezeigt, Entscheidung beim Autor** (die
+  k796/k797/k798-Lücke bleibt unberührt).
+- **k799 Teil 2 (Zweig-Bilanzen):** die M-Zweig-Anteile fallen mit η; die Kondensat-Bilanzen
+  **B3 = E_int + E₊ (Var a)** und **B5 = E_int + E_M-Zweig (Var b)** erzeugen die **ersten
+  stabilen inneren Minima des Stellen-Programms** aus ungetunter Struktur (Doppelzählung des
+  Kondensat-Zweigs = dokumentierter Setzungs-Preis; die k775-Monotonie-Barriere gilt nur für
+  Summen reiner Aufwärtsterme). **Korrektur:** der B5-ε=1-Kandidat 0,3637 lag in der
+  instabilen Region (min-EW −0,0004; k799 clippte negative Eigenwerte), korrigiert 1,1064 —
+  durch das Instabilitäts-Gate von k800 aufgedeckt.
+- **k800 (ε-Scan, dps 25, V0 4/4 PASS, 230 Vergleiche):** Minima wandern mit ε Richtung
+  Ziel, aber **kein Zweig kreuzt η_target** in ε ∈ [10⁻³; 10]; bester dokumentierter Fall
+  B3 mit ε = 5/4: η = 0,7423, Abstand 0,1247 — die nächste ungetunte Struktur des Programms,
+  aber kein Befund. **Der I4-Kondensat-Kanal ist damit vollständig bearbeitet und negativ**
+  (Registerbreite PR #899; Besetzung k773/k775; Zweig-Bilanz k799/k800: Struktur ja, Lage nein).
+- **Verbleibende Aufbauwege:** (β) Wand-Dynamik u² = 0 mit eigener Kinematik (neuer Posten);
+  neuer Wörterbuch-Posten T_U (Nutzer-Entscheidung); fallende Terme mit stärkerer
+  Ziel-Krümmung (sech² — neues, noch nicht registriertes Kriterium mit anderer C_req).
+- **Dateien:** `notes/research/op_stelle_aufbau_2026_12_09/{k799_aufbau_schliessstruktur.py,
+  k800_eps_scan_kondensat.py, run/k799_out.txt, run/k800_out.txt, README.md (Nachtrag v5-r63)}`.
+- **Buchführung:** keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
+  Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H544,
+  k801, Punkt 118. AGENTS-Kette vorggerückt auf v5-r64.
+
 
 ## 10.12.2026 · v5-r62: k798 H543-Kandidaten-Inventur — kein Bestands-Posten trifft (Punkt 116) · Mistral-Vibe-Session
 
