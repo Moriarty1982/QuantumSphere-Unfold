@@ -18,10 +18,10 @@ from qsc_mcp_server import FastMCP
 from scripts.qsc_audit.framework_interface import FrameworkInterface
 from scripts.qsc_audit.tensor_grammar_check import load_json
 
-Release = Literal["v5.6.0", "v5.7.0", "v5.8.0", "v5.9.0", "v5.10.0", "v5.11.0", "v5.12.0"]
+Release = Literal["v5.6.0", "v5.7.0", "v5.8.0", "v5.9.0", "v5.10.0", "v5.11.0", "v5.12.0", "v5.13.0"]
 Identifier = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,80}$")]
-DEFAULT_RELEASE: Release = "v5.12.0"
-RELEASE_KERNELS = {"v5.6.0": "kernel-v1", "v5.7.0": "kernel-v5", "v5.8.0": "kernel-v5", "v5.9.0": "kernel-v5", "v5.10.0": "kernel-v5", "v5.11.0": "kernel-v5", "v5.12.0": "kernel-v5"}
+DEFAULT_RELEASE: Release = "v5.13.0"
+RELEASE_KERNELS = {"v5.6.0": "kernel-v1", "v5.7.0": "kernel-v5", "v5.8.0": "kernel-v5", "v5.9.0": "kernel-v5", "v5.10.0": "kernel-v5", "v5.11.0": "kernel-v5", "v5.12.0": "kernel-v5", "v5.13.0": "kernel-v5"}
 EXAMPLE_CONTEXT = ROOT / "scripts/qsc_audit/examples/framework_context.json"
 
 

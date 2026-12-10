@@ -7,7 +7,7 @@ dependencies of ``qam/store/requirements.txt``):
     python mcp/check_research_stdio.py
 
 1. The read-only server ``qam_research_server.py`` must publish its eleven tools; calls must show the frozen registers
-   verified (v5.6.0, v5.7.0, v5.8.0, v5.9.0, v5.10.0, v5.11.0, v5.12.0), the comparison v5.6.0 -> v5.7.0 consistent (22 unchanged, 5 new, 1 withdrawn), the
+   verified (v5.6.0, v5.7.0, v5.8.0, v5.9.0, v5.10.0, v5.11.0, v5.12.0, v5.13.0), the comparison v5.6.0 -> v5.7.0 consistent (22 unchanged, 5 new, 1 withdrawn), the
    default comparison v5.11.0 -> v5.12.0 consistent (27 unchanged, no dependency row moved), kernel v5 booting, kernel v4
    rejecting exactly the four full-model rows of register v5.7.0, the frame-map receipt passed and a quarter turn applied
    twice refused.
@@ -62,13 +62,13 @@ async def check_read_only():
             diff = await call(session, "compare_prediction_registers", {"previous": "v5.6.0", "current": "v5.7.0"})
             assert diff["consistent"] and diff["counts"] == {"unchanged": 22, "new": 5, "withdrawn": 1}, diff["counts"]
             versions = [r["version"] for r in registers["registers"]]
-            assert versions == ["v5.6.0", "v5.7.0", "v5.8.0", "v5.9.0", "v5.10.0", "v5.11.0", "v5.12.0"], versions
-            latest = await call(session, "compare_prediction_registers")  # defaults: v5.11.0 -> v5.12.0
-            assert (latest["previous"]["version"], latest["current"]["version"]) == ("v5.11.0", "v5.12.0"), latest
+            assert versions == ["v5.6.0", "v5.7.0", "v5.8.0", "v5.9.0", "v5.10.0", "v5.11.0", "v5.12.0", "v5.13.0"], versions
+            latest = await call(session, "compare_prediction_registers")  # defaults: v5.12.0 -> v5.13.0
+            assert (latest["previous"]["version"], latest["current"]["version"]) == ("v5.12.0", "v5.13.0"), latest
             assert latest["consistent"] and latest["counts"] == {"unchanged": 27}, latest["counts"]
             assert latest["dependency_rows_changed"] == [], latest["dependency_rows_changed"]
             entries = await call(session, "list_prediction_register_entries", {"limit": 5})
-            assert entries["version"] == "v5.12.0" and entries["frozen_ok"], entries
+            assert entries["version"] == "v5.13.0" and entries["frozen_ok"], entries
             dry = await call(session, "compare_register_measurement",
                              {"version": "v5.6.0", "entry": "H15-mW", "measurement_json": json.dumps(MEASUREMENT)})
             assert dry["mma_status_expected"] == "continue" and dry["receipt"] is None, dry
@@ -82,7 +82,7 @@ async def check_read_only():
                                {"maps": ["frame-map-tachyon-quarter-turn"] * 2, "frame": "M"})
             assert twice["ok"] is False and twice["frame"] == "T", twice
             print(f"read-only research server: {len(names)} tools; registers verified; v5.6.0 -> v5.7.0 {diff['counts']}; "
-                  f"v5.11.0 -> v5.12.0 {latest['counts']}; "
+                  f"v5.12.0 -> v5.13.0 {latest['counts']}; "
                   f"kernel-v5 passed, kernel-v4 {len(v4['rejections'])} rejections; frame receipt "
                   f"{frames['receipt_hash'][:16]} passed; quarter turn twice refused")
 

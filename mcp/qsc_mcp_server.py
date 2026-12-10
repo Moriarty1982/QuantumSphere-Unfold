@@ -453,7 +453,7 @@ def list_prediction_registers() -> dict[str, Any]:
 
 
 @mcp.tool()
-def list_prediction_register_entries(version: str = "v5.12.0", query: str | None = None, limit: int = 50) -> dict[str, Any]:
+def list_prediction_register_entries(version: str = "v5.13.0", query: str | None = None, limit: int = 50) -> dict[str, Any]:
     """List the entries of one frozen register (id, quantity, prediction, fixing date, change label, entry hash),
     optionally filtered by a text query. Read only."""
     return _research("register-entries", version=version, query=query, limit=limit)
@@ -467,7 +467,7 @@ def read_prediction_register_entry(version: str, entry: str) -> dict[str, Any]:
 
 
 @mcp.tool()
-def compare_prediction_registers(previous: str = "v5.11.0", current: str = "v5.12.0") -> dict[str, Any]:
+def compare_prediction_registers(previous: str = "v5.12.0", current: str = "v5.13.0") -> dict[str, Any]:
     """Compare two register versions entry by entry: unchanged / changed / new / withdrawn, changed dependency rows,
     the table of changes with reasons, and any mismatch with the labels the newer register gives itself. Read only."""
     return _research("compare-registers", previous=previous, current=current)
