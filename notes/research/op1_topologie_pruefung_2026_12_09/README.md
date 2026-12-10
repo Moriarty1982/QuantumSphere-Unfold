@@ -669,8 +669,62 @@ nichts vor k = 95 ab); die K ∈ ℤ-Lesart des Rings ist Lesart geblieben (k793
 Minimalitätsprinzip ist als k-Minimalität auf dem Blatt-Gitter präzisiert, aber nicht
 aus dem Bestand gefolgt; Wolfram-Gegenprobe steht aus (NACHHOL_WOLFRAM, k795 ergänzt).
 
+## Abschluss der Topologie-Teilfrage (10.12.2026, Autor-Entscheidung): Ja — Topologie hilft; die Spur schließt, OP1 bleibt offen
+
+Der Auftrag dieser Spur (09.12.2026, nach dem Abschluss der Oszillator-Klasse k771–k775)
+lautete: „prüfe bitte ob wir evtl. mit topologie weiter kommen könnten“ — eine Ja/Nein-Frage
+an ein Werkzeug. Mit dem Stand nach k776–k795 (20 Rechnungen) ist sie abschließend
+beantwortbar. **Auf Entscheidung des Autors (10.12.2026) wird die Teilfrage geschlossen —
+ausdrücklich NICHT OP1** (Präzedenz H542: solche Akte bleiben Nutzer-Entscheidung).
+
+**Urteil: Ja, Topologie hilft — getragen, mit präziser Grenze.** Die drei gesetzten Eingaben
+der k581-Schließung (Bestandsaufnahme: „sie scheitert bislang an drei gesetzten Eingaben“)
+sind alle bearbeitet:
+
+- **(i-b) Wandeinheit** — von „gesetzt“ zu **„getragen unter Lesart A“** (k784): die
+  Ganghöhe p = 2π/K = π legt das Gitter, die Tiefe d = ½ ln 3 stößt r = ½ aus (exakt:
+  ½ < ½ ln 3 ⟺ 3 > e); kleinster verträglicher Wert r = 1 → Schließung k = 4,
+  β = 2/(4+c) exakt. Lesart A (volle Perioden ohne Blattwechsel) bleibt Annahme.
+- **(ii) K = 2-Ansatz** — von der Setzung zur **Folgerung modulo Ganzzahligkeits-Lesart +
+  k-Minimalität auf dem Blatt-Gitter** (k793 + k795): Identität w = K·r/2, Invariante
+  K·r = 2w, die Exoten blatt-tot bzw. k-minimalitäts-tot, erstes Blatt-Mitglied (26, 95),
+  (41, 75) tot ohne jedes Minimalitätsprinzip.
+- **(iii-a) Drehsinn** — vom gesetzten Vorzeichen zum **registrierten, messbaren Bit H540**
+  (V8: P = (1+s)/2; Richtung offen, aber die Messvorschrift existiert — „offen“ ist hier
+  ein experimenteller, kein struktureller Zustand).
+
+Dazu neu seit der Bestandsaufnahme: die Abkopplung der Wand vom Hintergrund ist
+**erzwungen** (k791 + k792: Faserphasen-Alternative um 0,3019 verletzt, Fenster unter
+Hintergrund-Schließung exakt leer, Wand in allen 8 Kombinationen hintergrundfrei); die
+Meridian-Windung ist als zweites verstecktes ℤ-Bit identifiziert und **H542 ist auf
+Nutzer-Entscheidung registriert** (k794, V10); die Wandkette trägt eine Rest-Struktur, in
+der keine Größe mehr frei steht, die nicht entweder hergeleitet (K·r = 2w), erzwungen
+(Monodromie, Abkopplung, K_perp ≠ 0) oder als messbares Bit geführt (H540, H542) ist.
+
+**Die Grenze steht unverändert und gehört ins Urteil: Topologie liefert die Wandraten,
+nicht aber η.** Der Schluss des ersten Satzes der Bestandsaufnahme — „nicht aber η“ — ist
+nach 20 Rechnungen genau so wahr: η = 0,6175 wird von keiner topologischen Bedingung
+berührt. Die Stelle (die konstruktive Herkunft des Verhältnisses) ist genau der Teil von
+OP1, den Topologie nicht abdeckt.
+
+**Warum OP1 offen bleibt (Guards):** (1) **die Stelle ist nicht gebaut** — k771–k775 haben
+die Oszillator-Klasse fünffach widerlegt und zwei scharfe Alternativen benannt ((α) die
+ω(η)-Kinematik selbst als Setzung, (β) die Wand u² = 0 als Bedingung statt Moden-Tripel);
+der konstruktive Nachfolger fehlt; (2) **die Wolfram-Gegenproben k771–k795 stehen aus** —
+bis dahin ist kein Urteil dieser Spur endgültig (Wunsch des Autors,
+`../op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`); (3) in der Wandkette: K_perp-Richtung
+{1, 2} ist entscheidbar (V10), aber nicht entschieden; H540 ist offen; die K ∈ ℤ-Lesart
+steht; das Minimalitätsprinzip ist präzisiert, aber nicht aus dem Bestand gefolgt.
+
+**Nächste Runde v5-r60:** Aufbau der Stelle (η = 0,6175); State in
+`../op_stelle_aufbau_2026_12_09/`.
+
 ## Ehrliche Buchführung
 
+- **Topologie-Teilfrage geschlossen** (10.12.2026, Autor-Entscheidung, Urteil im Abschnitt
+  oben): „Kann Topologie weiterhelfen?“ = **ja, getragen, mit der Grenze „kein η“** — die
+  Spur k776–k795 schließt; **OP1 bleibt offen** (Stelle nicht gebaut, Wolfram k771–k795
+  ausstehend, K_perp-Richtung und H540 offen).
 - Erkundung mit exaktischen Strukturprüfungen (k776–k778, k780–k788, sympy; k788 zusätzlich qiskit mit vor dem Lauf fixierten Prognosen V7–V9), dem blinden Simulationstest k779 (qiskit, Vorab-Prognosen V1–V6 alle
   exakt bestätigt, Nullmodell unterscheidbar) und dem nachgerechneten Hopf-Band-Fall (k780: Hopf-Link-Verzweigung ⇒ L(2,1) = RP³ = SO(3));
   keine H-Nummer; keine Vorhersage berührt; OP1 bis OP5, C5, C6/T2 offen; Register v5.12.0 unverändert.

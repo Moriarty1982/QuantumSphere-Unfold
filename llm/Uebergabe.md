@@ -1,5 +1,29 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 10.12.2026 · Abschluss der Topologie-Teilfrage (Autor-Entscheidung, keine Rechnung) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **Entscheidung des Autors (10.12.2026):** Die Topologie-Teilfrage von OP1 (Auftrag vom
+  09.12.2026: „prüfe bitte ob wir evtl. mit topologie weiter kommen könnten“, Rechnungen
+  k776–k795) wird **geschlossen** — Urteil: **ja, Topologie hilft; getragen, mit der Grenze
+  „Topologie liefert die Wandraten, nicht aber η“**. Die drei gesetzten Eingaben der
+  k581-Schließung sind alle bearbeitet: (i-b) Wandeinheit getragen unter Lesart A (k784,
+  β = 2/(4+c) exakt); (ii) K = 2 von der Setzung zur Folgerung modulo Ganzzahligkeits-Lesart
+  + k-Minimalität auf dem Blatt-Gitter (k793/k795: Identität w = K·r/2, Invariante K·r = 2w,
+  (41, 75) blatt-tot ohne Minimalität, erstes Blatt-Mitglied (26, 95)); (iii-a) Drehsinn als
+  registriertes, messbares Bit H540 (V8: P = (1+s)/2). Neu seit der Bestandsaufnahme:
+  Abkopplung erzwungen (k791/k792), Meridian-Windung als zweites verstecktes ℤ-Bit mit H542
+  registriert (k794, V10). **OP1 selbst bleibt offen** — Guards: die Stelle ist nicht gebaut
+  (k771–k775 haben die Oszillator-Klasse fünffach widerlegt, Alternativen (α) ω(η)-Kinematik
+  als Setzung / (β) u² = 0 als Bedingung benannt), die Wolfram-Gegenproben k771–k795 stehen
+  aus (`notes/research/op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`), K_perp-Richtung
+  {1, 2} ist entscheidbar (V10), aber offen, H540 offen, K ∈ ℤ-Lesart, Minimalität nicht aus
+  dem Bestand gefolgt. Urteilstext: `notes/research/op1_topologie_pruefung_2026_12_09/README.md`
+  (Abschnitt „Abschluss der Topologie-Teilfrage“).
+- **Nächste Runde v5-r60:** Aufbau der Stelle (η = 0,6175); State in
+  `notes/research/op_stelle_aufbau_2026_12_09/`. Register v5.12.0 unverändert, Seed-Liste
+  gleich (6/1/8), keine H-Nummer, keine Vorhersage berührt; nächste freie Nummern H543,
+  k796, Punkt 114.
+
 ## 09.12.2026 · Runde v5-r48 (Punkte 95–102, H539) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
 
 - **k782 (sympy/mpmath, 30 Stellen, nicht blind)**: Robustheits-Check der k777-Eindeutigkeit gegen die k781-Blattkorrektur. Die Blatt-Bedingung (4πw/β ≡ τ₀ mod π, gelifteter Kreis läuft zweimal) ist ein doppelt so dichtes Gitter β = 4w/(n + τ₀/π) und hätte die Eindeutigkeit brechen können. Re-Scan w ∈ 1…10, n ∈ 2…120: **genau ein Treffer** — (w = 1, n = 8) = Basis-(1, 4) = β = 0,5494175090809 (symbolisch verifiziert: 8π/β − 2τ₀ − 16π = 0 exakt). Kein neuer Treffer durch ungerade n. **Near-Miss dokumentiert:** (w = 8, n = 59) liegt mit β = 0,549069313976 genau 6,86·10⁻⁷ unter der Fenster-Unterkante — außerhalb, kein Treffer, aber der zahlmäßige Diskriminator zwischen Basis- und Blatt-Bedingung: nur die Blatt-Bedingung lässt ihn zu; fällt die m_W-Kante unter 0,5490693, erscheint ein zweiter Kandidat und die beiden Bedingungen wären unterscheidbar. Fazit: die k581/k777-Eindeutigkeit ist ROBUST gegen die Blattkorrektur.
