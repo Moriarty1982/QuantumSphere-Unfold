@@ -7,8 +7,8 @@ repository only; the Zenodo package will carry its own `README.md` written by
 the packer.
 
 - Target version: v5.13.0 (full Companion only, as from v5.7.0).
-- Version DOI: to be reserved as a new version of 10.5281/zenodo.24867351 (the
-  v5.12.0 record 10.5281/zenodo.24949080; standing rule of 28 November 2026).
+- Version DOI: to be reserved as a new version of 10.5281/zenodo.24949080 (the
+  v5.12.0 record; standing rule of 28 November 2026).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.12.0, DOI 10.5281/zenodo.24949080, published 7 December 2026
   (package source commit cfcb50135d9476f8d9852317205ad075d85d8604, PR #863).
@@ -19,52 +19,61 @@ the packer.
 
 ## What is new
 
-Research layers v5-r44 to v5-r76 (33 rounds, 7–10 December 2026), in
+Research layers v5-r44 to v5-r78 (35 rounds, 7–10 December 2026), in
 `sources/research/parts/v5-research-layers.tex`:
 
-- v5-r44 to v5-r48 (H530–H539, points 69–102): the e₈ way as a tunnel way and
-  the Wahlregel as an arrow of time (H530–H534, H535–H537), thawing of the S2
-  ladder (H528, held in part), μ = ¾ at the de Sitter instant (k754, H523,
-  H525), the topology test for OP1 and the building of the Stelle (k771–k773,
-  bundled as r48 with the k776–k781 topology spur).
-- v5-r49 to v5-r59: the Stelle built against the profile A1–A5 — the
-  oscillator class is refuted as a whole (k771–k775: coupling energy, free
-  energy, resonance, running coupling, occupation — five computations, one
-  verdict, with the Wolfram cross-probes of the Nachhol series), the inverse
-  question answered (k774: the required ε(η)-slope profile), and the
-  exploration registrations H540 (r52) and H542 (r58).
+- v5-r44 to v5-r47 (H530–H538, points 69–94): the way to e₈ chosen under a
+  voting rule when the better ordinary ways are blocked, the core pair splitting
+  under 45° into two channels, and the time arrow held by a helpful rotation at
+  every zero of J (126 of 126 runs; H530–H534); the cone m > 0 with a targeted
+  kick and no Coleman bounce (H535, H536); the kick direction predictable from
+  start phase and path over the sign of the cross term X (H537); clock times,
+  the transfer of the start sign and the back-reaction λ with its window
+  c ∈ [¼, c*] (H538).
+- v5-r48 to v5-r59 (points 95–113, k776–k795): the topology spur bundled as
+  r48 — π-sprung topology of the wall with monodromy duality, Hopf band and
+  blade closure, the wall unit from the gang height (k776–k784); reading A
+  derived, the seam class derived, the last bit (k785–k787); the bit registered
+  as a prediction (H540, r52); the turn balance brought back, the hose/wall
+  region decomposed, the fiber-phase/meridian-rate reading refuted, the
+  background-phase audit and the k-scan of the ring rate (k789–k795); H542
+  registered on the author's decision (r58).
 - v5-r60 to v5-r62 (k796–k798, H543 registered): the fall audit and the wall
   condition profile, the H543 candidate inventory — no existing register entry
-  hits (C) and (T_U) — and H543 as the registered "missing existing entry" of
-  the Stelle.
-- v5-r63 to v5-r70 (k799–k808): the closing structure (set C creates a maximum,
-  condensate minima at the wrong place), the Gestalt criterion
+  hits (C) or (T_U) — and H543 as the registered "missing existing entry" of
+  the Stelle, corrected in v5-r66.
+- v5-r63 to v5-r70 (k799–k807): the closing structure (a set C creates a
+  maximum, the condensate minima sit at the wrong place), the Gestalt criterion
   (two-dimensional: size + shape), the null-model treatment (the shape
-  pre-openings dissolve), the wall-ladder profile (parameter-free, no hit),
-  the wall coupling energy (channel iii, step 2), the bomb menu at the halo
-  sandwich (ℤ₄ quarter-point channel, parity selects the two-flip convention),
-  the bomb as a balance (real, but pinning nothing), and the SymPy
-  cross-probes of the k800–k806 constants (23/23 PASS) and B-stationarity.
-- v5-r71 to v5-r76 (k809–k813): the Stufe-3 routes of the readout cascade —
-  "resting at the target" is empty on the grid (k809), the resting map
-  η_Ruhe(ε) ≈ 1.14–1.32 matches no documented η-scale (k810), the
+  pre-openings dissolve), the wall-ladder profile (parameter-free, no hit), the
+  wall coupling energy (channel iii), the bomb menu at the halo sandwich (ℤ₄
+  quarter-point channel, parity selects the two-flip convention) and the bomb
+  as a balance (real, but pinning nothing), and the SymPy cross-probe of the
+  k800–k806 constants (23/23 PASS; two corrections of script documentation, one
+  new pair value E_int′(ω=1, ε=1) = 0.1642440641).
+- v5-r71 to v5-r76 (k808–k813): B-stationarity excluded in SymPy (k808);
+  "resting at the target" empty on the grid (k809); the resting map
+  η_Ruhe(ε) ≈ 1.14–1.32 matches no documented η-scale (k810); the
   register-breadth conditioning finds exactly one root ε* = 0.240736559995722
-  with no structural identification (k811), the extremal condition at the
-  target shows the equality route is structurally empty
-  (supremum g_119 = 0.988402570270 < 1, k812), and the asymptotics g_n → 1
-  with 1 − g_n ≈ 1.010408 · n^(−0.9332) (R² = 0.999851) grounds k812's
-  emptiness asymptotically — resting at the target stays unreachable for every
-  finite documented ladder; the 0.9885 bound is a finiteness effect of
-  N_MAX = 120 (k813).
-- Tooling (repo-side, validation infrastructure): the Wolfram|Alpha API track
-  with the author's AppID (first working Wolfram verification of the project),
-  the Wolfram MCP server v0.3.0 (registered in Vibe and Codex), and the
-  independent cross-computation chain check1–check5 (below).
+  with no documented scale (k811); the extremal condition at the target shows
+  the equality route structurally empty (supremum g_119 = 0.988402570270 < 1,
+  k812); the asymptotics g_n → 1 with 1 − g_n ≈ 1.010408 · n^(−0.9332)
+  (R² = 0.999851) grounds k812's emptiness asymptotically — resting at the
+  target stays unreachable for every finite documented ladder; the 0.9885 bound
+  is a finiteness effect of N_MAX = 120 (k813).
+- v5-r77 (point 131): the Wolfram cross-verification check5 of the k812/k813
+  anchors (below) and this release preparation.
+- v5-r78: the dated register of v5.13.0 — all 27 prediction rows and all
+  dependency rows of v5.12.0 carried over unchanged, no row added, withdrawn or
+  corrected, no input description restated; recorded, not registered: the
+  three-legged ε* (k811) and the place/bomb/target-fill explorations
+  (k771–k813). Machine form `qam/recipes/data/register_v5_13_0.json`.
 
 Seed list after these layers: **6 numbers, 1 bit, 8 structural settings**
-(`notes/research/Seed_Liste.md`); the register of v5.12.0 stays unchanged
-except for the exploration-registrations H540, H542, H543 noted above, which
-enter the dated register of this version (v5.13.0, successor of v5-r43/v5.12.0).
+(`notes/research/Seed_Liste.md`); the prediction register of v5.12.0 is touched
+by no round (each layer booked "Register v5.12.0 unverändert"); the dated
+register of this version (v5.13.0, v5-r78, successor of v5-r43/v5.12.0) carries
+every row over unchanged.
 
 ## Model attribution (new in this release)
 
@@ -72,15 +81,16 @@ Since v5.12.0 the work on the project has been actively shared between the
 author, Claude threads, ChatGPT and, for the first time, a coding agent
 session: **Mistral Vibe (model GLM 5.3 Flash, Mistral Hosted) has been working
 on the matter continuously since the last version** — it carried the rounds
-v5-r61 to v5-r76 (H543, k798–k813), the Wolfram verification infrastructure
-(AppID track, MCP server v0.3.0, check1–check5 with the diagnostic chains) and
-the tooling fix of the reasoning-effort configuration. Which model, in which
-version, with which reasoning depth worked on which part is recorded **once**
-in the central table [`llm/Modell-Einsatz.md`](../../llm/Modell-Einsatz.md)
-and referenced from here and from the round entries in `llm/Uebergabe.md`;
-future round entries extend that table instead of restating it. Per the
-standing rule, the table is an LLM file and stays out of the Zenodo package;
-the release carries the reference, not the file.
+v5-r61 to v5-r77 (H543, k798–k813, check5), the Wolfram verification
+infrastructure (AppID track, MCP server v0.3.0, check1–check5 with the
+diagnostic chains) and the tooling fix of the reasoning-effort configuration.
+Which model, in which version, with which reasoning depth worked on which part
+is recorded **once** in the central table
+[`llm/Modell-Einsatz.md`](../../llm/Modell-Einsatz.md) and referenced from here
+and from the round entries in `llm/Uebergabe.md`; future round entries extend
+that table instead of restating it. Per the standing rule, the table is an LLM
+file and stays out of the Zenodo package; the release carries the reference,
+not the file.
 
 ## Validation done in the preparation
 
@@ -100,6 +110,11 @@ the release carries the reference, not the file.
   (`wolfram_check5_zielfuellung.py`, diagnostics `diag_check5*.py`). With this,
   the whole target-route chain (k811 ε*, k812 supremum, k813 asymptotics) rests
   on three implementations (documented values, SymPy dps 50, Wolfram API).
+- **Register (10 December, this preparation):**
+  `python -m qam.recipes.prediction_register verify` green; the register test
+  suite runs 52/52 OK (new class `RegisterV5130`); the frozen hash of the
+  prep-state register is `87f6998b5020fc6303564a3bd3c039693f53755099a576ff0f01f
+  7fbc63a8987` and changes once when the reserved DOIs are stamped in.
 - The parser findings of check4/check5 (query total length ≈ 200 characters in
   the Sum context as the single rule behind the earlier literal-length
   lessons; `Cosh[...]` in the m-slot works and yields 30 digits) are

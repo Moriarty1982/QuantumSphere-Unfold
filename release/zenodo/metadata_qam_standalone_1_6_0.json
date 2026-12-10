@@ -1,0 +1,107 @@
+{
+  "title": "What a Conclusion Rests On: Checked Bookkeeping of Status, Inputs and Frames in Long Research Records",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Brendecke, Marc",
+      "orcid": "0009-0009-4034-598X"
+    }
+  ],
+  "description": "<p>When a research project is carried out over months with the help of language models, its written record grows faster than anyone can check the dependencies inside it. The costly mistakes are then rarely wrong calculations. They are silent transitions: a result that holds only under a condition is later cited as proved, a value that was put in by hand is later presented as derived, or two quantities from different frames of reference are compared as if they were the same kind of thing. This article presents QAM, a small typed bookkeeping language for such records, together with the tools that check it.</p><p>The article is organised after Knuth's <em>The Art of Computer Programming</em>. Part I is the core: every statement in a QAM record carries a frame, a status on a five-step scale from open to proved, the inputs it rests on and the exact versions of its premises. Four rules guarantee, as the article proves, that no conclusion is stronger than what it rests on and that no input disappears along a chain of reasoning; that frames change only through declared maps is enforced on every line and proved for a tree model of derivations. Calculations are submitted as requests to an executor that answers with one of three outcomes (continue, guard or reject) and stores a hashed receipt; a premise graph answers what a result rests on and what depends on a given premise. A worked example from elementary electrodynamics, a field configuration observed before and after a Lorentz boost, runs through Part I.</p><p>Part II consists of four fascicles that can be read on their own: (1) frozen prediction registers, research recipes and a secure boot of all set premises; (2) circuits used as independent executors, from a hardware tape core to an exact two-qubit Clifford+T coprocessor and a bounded tape of its gate instructions; (3) the bindings of QAM to LaTeX, Python, Lean, Qiskit, Wolfram Language and the Model Context Protocol; (4) figures stored and checked like statements. Every section ends with graded exercises; the answers name the commands and receipts that check them. An appendix lists the changes by version. The article's own QAM record is checked while it is typeset and is included as a separate file; the source archive contains the LaTeX sources and the two style files.</p><p><strong>New in version 1.6.0.</strong> A small version; the core, its rules and its proofs, and the circuits of Fascicle 2 are unchanged. Fascicle 1 describes the register version 5.13.0 (10 December 2026), which carries all 27 entries and all dependency rows over unchanged, adds, withdraws and corrects nothing, restates no input description and brings no new prediction; the recorded-but-not-registered list grows by the three-legged eps* at the target (k811) and the place, bomb and target-fill explorations (k771-k813). Fascicle 3 describes the comparison with version 5.12.0 by the research tools. The appendix \"Changes by version\" lists every change with its reason. Version 1.5.0 (10.5281/zenodo.24949079) stays available unchanged.</p><p>This record accompanies version 5.13.0 of the Quantum Sphaera Companion (previous version 5.12.0, 10.5281/zenodo.24949080; concept DOI 10.5281/zenodo.19210728), the German article \"Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen für Materie, Eichstruktur und Raumzeitgeometrie\" 0.12.0 (previous version 0.11.0, 10.5281/zenodo.24949073) and the article \"One Object, Three Frames\" 1.9.0 (previous version 1.8.0, 10.5281/zenodo.24949078), which are published together with it; their Version DOIs are added after their reservation.</p><p><strong>Scope.</strong> QAM secures the form of a record. It does not make its content true, and it replaces neither a proof assistant nor an experiment. The spinor tape is stated as a conditional hypothesis with open obligations, the outlook on a quantum computer in the carrier is marked as speculation, and the coprocessor and its quantum tape are described as they exist, with two qubits, a measurement whose branch is chosen in the request, and no timing on a device. The research and typed tools are bookkeeping: a passed boot or register check is not a derivation, and the diagnostic tool for symbol streams releases nothing. The article makes no physical claim; the open problems of the Quantum Sphaera Companion (OP1–OP5, C5, C6/T2) are not addressed and remain open.</p>",
+  "version": "1.6.0",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "QAM",
+    "research records",
+    "provenance",
+    "formal bookkeeping",
+    "Lean",
+    "LaTeX",
+    "premise graph",
+    "language models",
+    "secure boot",
+    "prediction register",
+    "hardware description",
+    "Qiskit",
+    "Model Context Protocol",
+    "SystemVerilog",
+    "Quantum Sphaera"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24949079",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24655029",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.19210728",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.19210728",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/Moriarty1982/QuantumSphere-Unfold",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24949080",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24949073",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24949078",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24949080",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24949080",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24949073",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24949078",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Version DOI to be reserved. Version 1.6.0, new version of record 24949079 (version 1.5.0, doi:10.5281/zenodo.24949079); concept DOI 10.5281/zenodo.24655029 (isVersionOf). Published together with Companion v5.13.0 (isSupplementTo), the German preprint 0.12.0 and One Object, Three Frames 1.9.0 (references); their DOIs are entered after reservation.",
+  "publication_date": "2026-12-10"
+}

@@ -1,0 +1,805 @@
+% ============================================================================
+% Companion layers v5-r48 to v5-r57 -- release preparation v5.13.0.
+% Prep file, assembled in round order.  The coordinating session of the
+% v5.13.0 release preparation integrates these layers into
+% sources/research/parts/v5-research-layers.tex (appended after the v5-r47
+% layer, which is the last layer there).  Style and structure follow the
+% layers v5-r44 to v5-r47 of that file.  Round notes: the folders
+% notes/research/v5_rNN_<slug>/ (r48 and r52 existed before this file;
+% r49, r50, r51, r53 to r57 were written together with this file).
+% English layer text, same terminology as layers v5-r44 to v5-r47;
+% bookkeeping quotes the source documents (Uebergabe.md, AGENTS.md line 14,
+% notes/research/op1_topologie_pruefung_2026_12_09/, git log --all).
+% ============================================================================
+\clearpage
+\section*{v5-r48 Source-Only: The \texorpdfstring{\(\pi\)}{pi}-Jump and the Topology of the Wall (Points 95--102, H539)}
+\addcontentsline{toc}{section}{v5-r48 Source-Only: The pi-Jump and the Topology of the Wall (Points 95--102, H539)}
+\label{sec:v5-r48-pi-sprung-topologie}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r47 (Section~\ref{sec:v5-r47-taktzeiten-rueckwirkung}) closed the clock-times round of the exploration ``frames in the flat four-sector picture''.  On 9 December 2026, after the oscillator class $k771$--$k775$ had been refuted on five counts, the author asked the OP1 thread ``the origin of the ratio and building the place'' whether topology could help (``can we perhaps get further with topology?'').  The answer opened a topology track: the wall $u^2=0$ read as the branch circle of a double covering, whose monodromy carries the sheet exchange instead of setting it.  Round v5-r48 bundles the core of the track, eight exact computations $k776$ to $k784$ (points 95 to 102), and registers the first genuine test prediction of the track, H539 (the transversal $\pi$-jump), with the advance commit 9d7139e0.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r47, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r48 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.  H539 is an exploration H-number like H538, not a register row.
+
+The notation of the topology track is used: $u$ the wall map with $u^2=-AB\cdot 1$ (rank $2$ for $AB\neq 0$, rank $1$ exactly at $AB=0$), the wall $u^2=0$ the branch circle of a double branched covering of $S^3$, the two sheets the configurations CC and AA, the sheet exchange (monodromy) the inner conjugation with $k=\sigma_x$; $j\cong\sigma_z$ the sector axis $b_S$, $k\cong\sigma_x$ the port axis $b_C$ (dual axes, point 95); $B_\pm=(\mathrm{CC}\pm\mathrm{AA})/\sqrt2$ the pair states, $\Phi_\pm=(C\pm A)/\sqrt2$ the strand superpositions; the crimping (the mirror rotation $K=2$ along the ring, H276/H280) with pitch $p=2\pi/K=\pi$ (H283), the closure $\beta=2w/(k+\tau_0/2\pi)$ with $\tau_0=-2\arctan(3/\sqrt2)$, the depth $d=\tfrac12\ln 3$ (H288), the $m_W$ window $[0.54907,0.54978]$ (the $2\sigma$ data window, k358 mapping); the sheet condition $4\pi w/\beta\equiv\tau_0\pmod\pi$ with the sheet row $n=2k$; reading A the wall pattern closes over the glue-free cross section in full periods without sheet change.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r48 strand A: the covering structure of the wall (points 95 to 97)}
+\label{subsec:v5-r48-structure}
+
+\paragraph{Exploration v5-r48.1 (point 95, \texttt{k776\_\allowbreak monodromie\_\allowbreak dualitaet.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy; a structure check, no number).}
+Question: is the wall structure of a double covering carried by the wall algebra itself?
+\emph{Pre-registered criteria:} P1 to P5 in the script head.
+\emph{Result:} all five met.  P1, the wall map $u=A\cdot n_++B\cdot n_-=\left(\begin{smallmatrix}0&B\\-A&0\end{smallmatrix}\right)$ gives $u^2=-AB\cdot 1$ exactly: rank $2$ for $AB\neq 0$, rank $1$ for $AB=0$ --- $u^2=0$ is the degeneracy of a two-fold map, the branching signature.  P2, the sheet exchange is $k\cdot e_+\cdot k^{-1}=e_-$ and $k\cdot e_-\cdot k^{-1}=e_+$ exactly, the inner conjugation with $k=\sigma_x$.  P3, the $45^\circ$ duality: $\operatorname{Ad}_d(\theta)$ with $d=\exp(-\theta i/2)$ swaps $j$ and $k$ exactly at $\theta=\pi/2$.  P4, the axes: $j\cong\sigma_z$ (sector rule, $b_S$), $k\cong\sigma_x$ (compensator port, $J_B$, r04.1) --- sector axis and port axis are dual images; the identification is exact in the $2\times 2$ representation, an assignment, not a derivation.  P5, the state action $\psi\mapsto k\psi$ flips $b_S$ and keeps $b_C$: the monodromy fixes all four frames (on the $b_C$ axis) --- a deck transformation, no frame transport (compatible with H121: $J_B$ is the deck transformation of the wall covering).  The ``open place'' of the sphere picture (sector rule against frame position) is structurally resolved; convention F chooses between two exactly dual readings.  H277 stays (from the stock $u^2=0$ does not follow), but gains a structural role: $u^2=0$ is the branching point, not a bare ray.  The branching reading is exactly the reading that gives $\tfrac12\ln 3=0.549306$ ($-0.68\sigma$ next to $\beta_{\rm sym}$); H316 stays.
+\emph{Reading and limits:} no $\eta$ (A1), no $T$-rule $j=\tfrac12$ (Kramers bound).  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k776 = point 95).
+
+\paragraph{Exploration v5-r48.2 (point 96, \texttt{k777\_\allowbreak drehsinn\_\allowbreak monodromie.py}; no advance note; dated 9 December 2026).  Exploration (exact P6; the closure scan not blind --- the number was known).}
+Question: is the winding direction of the crimping (rest setting iii-a of H354) carried by the monodromy chirality, and does the closure pick the observed value uniquely?
+\emph{Pre-registered criteria:} P6 and P7 in the script head; the advance assumption ``mirror direction = fibre phase'' declared before the evaluation.
+\emph{Result:} P6 (exact), after one turn around the branch circle the mirror direction is $-j$, and $-j=k\cdot j\cdot k$ is its deck image --- the $2\pi$ return of the oriented generator (H280) and the $\pi$ return on the sheet are the same statement in two views.  In the local model $w^2=u$ the sheet phase runs in the same sense as the turn; the opposite sense (which would have given $\beta=0.4587$) is the wrong orientation of the covering, not a state of it --- (iii-a) carried under the advance assumption.  P7, the closure $\beta=2w/(k+\tau_0/2\pi)$ over $w\in\{1,\dots,5\}$, $k\in\{2,\dots,30\}$ hits the $m_W$ window $[0.54907,0.54978]$ exactly once: $w=1$, $k=4$, $\beta=0.5494175$, the k581 value --- not blind (the number was known, the rule was written after seeing it in k581), but the rule now stands on the branching reading (k776), the monodromy chirality (k777) and the layer equivalence (companion).
+\emph{Reading and limits:} (ii) carried by the branching reading; (iii-a) carried under the advance assumption, which k781 later sharpens to the absolute crimp share only.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k777 = point 96).
+
+\paragraph{Exploration v5-r48.3 (point 97, \texttt{k778\_\allowbreak pi\_\allowbreak sprung\_\allowbreak b\_\allowbreak basis.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy; assumptions I1 and I2 declared in the script head).}
+Question: where does the transversal $\pi$-jump live, and can any documented probe see it?
+\emph{Pre-registered criteria:} P8 to P11 in the script head; assumptions I1 (sheet $e_+=$ CC-configuration, sheet $e_-=$ AA-configuration) and I2 (the monodromy is the exchange, not a single-sheet phase; the alternative $M'=\operatorname{diag}(+1,-1)$ on (CC, AA) is excluded by k776 P2).
+\emph{Result:} all four met.  P8, in the pair space the monodromy acts as the exchange $\mathrm{CC}\leftrightarrow\mathrm{AA}$; $B_\pm=(\mathrm{CC}\pm\mathrm{AA})/\sqrt2$ are its eigenvectors with eigenvalues $+1/-1$, exactly $\operatorname{diag}(+1,-1)$ in the $B_\pm$ basis.  P9, $\Phi_\pm=(C\pm A)/\sqrt2$ lie exactly on the $b_S$ axis ($\langle\sigma_z\rangle=\pm1$, $\langle\sigma_x\rangle=0$).  P10, the port weight is generally invariant: $b_C(\sigma_x\psi)=\psi^\dagger\sigma_x^3\psi=\psi^\dagger\sigma_x\psi$, so $p_+=(1+b_C)/2$ is unchanged --- the comparison against port phases ($p_+=0.7681$) proposed in k777 drops out as a test quantity, and the pair-operator note (probabilities and damping factors only) is $\pi$-blind as well.  P11, the sign change lives exclusively in the $B_-$ amplitude: $\psi=\alpha B_++\beta B_-\mapsto\alpha B_+-\beta B_-$; the coherence $\alpha\beta\mapsto-\alpha\beta$; occupations invariant (pairwise exchanged in the (CC, AA) basis).  Space separation (correction of the first draft, documented): the $B_\pm$ of the dephasing note are pair states, not strand superpositions; the strand space carries the poles $C$, $A$ on $\pm b_C$ and the superpositions $\Phi_\pm$ on $b_S$.
+\emph{Reading and limits:} the $\pi$-jump is the first genuine test prediction of the track, numerically empty (only $\pm 1$ phases, no fit), testable only interferometrically (wall arm against wall-free arm, recombination, projection onto $B_\pm$).  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k778 = point 97; the prediction is registered as H539 below).
+
+\subsection*{v5-r48 strand B: the blind test as a circuit, the Hopf band case and the lift (points 98 to 100)}
+\label{subsec:v5-r48-test-band}
+
+\paragraph{Exploration v5-r48.4 (point 98, \texttt{k779\_\allowbreak pi\_\allowbreak sprung\_\allowbreak interferometrie.py}; no advance note; dated 9 December 2026).  Exploration (qiskit 2.6.2, exact state-vector probabilities, no sampling; blind in the sense of the six pre-registered predictions V1 to V6, nothing fitted; the null model runs as a control).}
+Question: is the measuring prescription of the $\pi$-jump exactly implementable, and is the signal separated from a null model?
+\emph{Setting:} qubit $q_0$ the pair register ($|0\rangle=$ CC, $|1\rangle=$ AA), $q_1$ the path qubit (wall-free/wall); the wall gate is $\mathrm{CX}(q_1\to q_0)$, the controlled monodromy, in the pair space exactly the exchange $X$ (k778 P8); H-recombination; port readout in the $B_\pm$ basis.
+\emph{Result:} all six predictions confirmed exactly.  V1, $\psi_0=B_+$: everything at the wall-free port carrying $B_+$.  V2, $\psi_0=B_-$: everything at the wall port, destructive interference at the wall-free output.  V3, $\psi_0=\mathrm{CC}$: paths $\tfrac12$ each with perfect correlation wall-free$\leftrightarrow B_+$, wall$\leftrightarrow B_-$ --- the interferometer separates the pair superpositions onto the paths only because of the $\pi$.  V4, the null model (wall = identity): all inputs to the wall-free port --- the model is distinguishable, the test can fail.  V5, without recombination $P=1/2$ for all inputs: path probabilities alone do not see the wall (k778 P11 in the simulation).  V6, in the raw CC/AA basis every occupied port is conditionally equimixed --- the documented non-selective HC measurement sees nothing; the information lives only in the $B_\pm$ coherence.
+\emph{Reading and limits:} an independent second implementation of the k778 algebra plus the concrete measuring prescription --- no physical experiment; the prediction stays physically open until a wall passage in one arm of a real interferometric pair channel.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k779 = point 98).
+
+\paragraph{Exploration v5-r48.5 (point 99, \texttt{k780\_\allowbreak hopf\_\allowbreak band\_\allowbreak r\_\allowbreak p3.py}; no advance note; dated 9 December 2026).  Exploration (exact over $\mathbb Z$, sympy; literature facts recomputed from own data).}
+Question: if the covering branches not only at the ring but also at the light line, what is the covering space?
+\emph{Pre-registered criteria:} P1 to P4 in the script head.
+\emph{Result:} all four met.  P1, the $(1,1)$ light line on the core boundary torus (H352/k579) links the core exactly once (intersection form on $H_1(\partial T)$, $\langle m,\text{Seifert disk}\rangle=1$ applied to $(1,1)$) --- core and light line form a Hopf link.  P2, machine control $\det(V+V^{\rm T})=$ order of $H_1(\Sigma)$: unknot $\to 0$ ($\Sigma=S^3$, recovers k776), trefoil $\to 3$ ($\Sigma=L(3,1)$, literature value).  P3, Hopf link: the annulus $V=[\pm1]$ gives $V+V^{\rm T}=[\pm2]$, $H_1(\Sigma)=\mathbb Z/2$, hence $L(2,1)=\mathbb{RP}^3=SO(3)$, the frame space over the sphere.  P4, unlink control: $V=[0]$ gives a free generator, $H_1=\mathbb Z$ ($S^2\times S^1$) --- finite against infinite cleanly separated; the linking number $1$ of P1 is what creates the torsion $\mathbb Z/2$.
+\emph{Reading and limits:} the computation does not decide whether the light line branches; in the present approach only the ring branches, $\Sigma=S^3$, the canonical fact; the $\mathbb{RP}^3$ case is the variant ``the light line also carries monodromy'' and needs a project input, no literature theorem.  The $\pi$-jump test and the $\mathbb{RP}^3$ variant are two sides of the same question --- the k779 prescription is the decision probe between $S^3$ and $\mathbb{RP}^3$.  Kramers bound unchanged.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k780 = point 99).
+
+\paragraph{Exploration v5-r48.6 (point 100, \texttt{k781\_\allowbreak lift\_\allowbreak halbverschiebung.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy).}
+Question: how does the light line lift, and does the monodromy $\pi$ add to the k581 closure?
+\emph{Pre-registered criteria:} P1 to P4 in the script head.
+\emph{Result:} all four met.  P1, a curve with odd linking number to the branch circle lifts as one circle of double length (monodromy = half-shift), with even linking number as two circles (exchange); the light line has $lk=1$ (k780 P1), so it lifts as the half-shift.  P2, the phase balance: after one base turn $\pi$ (exactly the k778 $B_-$ eigenphase), after two turns $2\pi\equiv 0$ (monodromy squared $=1$).  P3, the closure on the sheet: $2\,K L\equiv 2\tau_0\pmod{2\pi}$, equivalently $K L\equiv\tau_0\pmod\pi$ --- the monodromy $\pi$ adds in no form; the k581 closure counts the absolute crimping, not the sheet change.  P4, $\pi\not\equiv\tau_0\pmod{2\pi}$ ($\tau_0=-2\arctan(3/\sqrt2)=-2.2605713$): half-shift and crimping are numerically distinct --- a real claim, not a tautology.
+\emph{Reading and limits:} the advance assumption ``mirror direction = fibre phase'' is sharpened --- it concerns only the absolute crimp share (rest setting ii); the $\pi$-jump (relative) and the crimping $K=2$ (absolute) are two independent test orders.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k781 = point 100).
+
+\subsection*{v5-r48 strand C: robustness, copies and the wall unit (points 101 and 102)}
+\label{subsec:v5-r48-robust-unit}
+
+\paragraph{Exploration v5-r48.7 (point 101, \texttt{k782\_\allowbreak blatt\_\allowbreak schliessung\_\allowbreak eindeutigkeit.py} and \texttt{k783\_\allowbreak kopien\_\allowbreak lift.py}; no advance note; dated 9 December 2026).  Exploration (k782 exact in sympy/mpmath, 30 digits; k783 exact, sympy).}
+Question: does the sheet condition (a twice as dense lattice) break the uniqueness of the k777 closure, and how do the copies lift?
+\emph{Pre-registered criteria:} k782 P1 to P4, k783 P1 to P4 in the script heads.
+\emph{Result k782:} P1, the sheet lattice $\beta=4w/(n+\tau_0/\pi)$ exactly; base $(w,k)$ = sheet $(w,n=2k)$; $\beta(w=1,n=8)=0.5494175090809\ldots$ verified symbolically ($8\pi/\beta-2\tau_0-16\pi=0$ exact).  P2, re-scan $w\in1\ldots10$, $n\in2\ldots120$: exactly one hit in the window, $(w,n)=(1,8)$, the k581/k777 value --- the uniqueness survives.  P3, the near miss $(w,n)=(8,59)$: $\beta=0.549069313976\ldots$, $6.86\cdot10^{-7}$ below the window lower edge --- outside, documented with the full distance; it exists only under the sheet condition and is the numerical discriminator between base and sheet condition: if the window edge falls below $0.5490693$, a second candidate appears and the two conditions become distinguishable.  P4, no new hit through odd $n$; the sheet condition adds nothing in the window.
+\emph{Result k783:} P1, all six $(1,1)$ copies (k579) have $lk=1$ to the ring core (odd) and lift each as one circle of double length --- the monodromy pairs no copies (the pairing of k778, $B_\pm$, lives on the state level, not on the copy level).  P2, a Seifert disk cutting $K$ once lifts as one branched disk (degree 2, branching at the intersection).  P3, multiplicativity: $lk(\Gamma_i,\Gamma_j)=2\cdot lk(\gamma_i,\gamma_j)=2$ for all 15 pairs, likewise $lk(\Gamma_i,K)=2$.  P4, the k579 Hopf criterion ($|lk|-1\le0.180$) holds on the base image (15/15) and is not applicable on the sheet ($lk=2$).  Role distribution: the base image carries the copy and stabilization structure, the sheet the state and phase structure, the monodromy the half-shift on both.
+\emph{Reading and limits:} the k581/k777 closure is robust against the base-versus-sheet choice; the near miss is a discriminator, not a prediction.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k782/k783 = point 101).
+
+\paragraph{Exploration v5-r48.8 (point 102, \texttt{k784\_\allowbreak wandeinheit\_\allowbreak gitter.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy; not blind --- $\beta$ and the window are stock; new is only the lattice approach; pre-registered criteria G1 to G5 in the script head).}
+Question: is the last open setting of H354, the wall unit (i-b), carried from the wall side itself (condensate side, topology-free)?
+\emph{Setting:} the pitch $p=2\pi/K=\pi$ (H283 part A, from $K=2$) fixes a lattice for the tube radius, because the cross-section loop is glue-free (the $\tau_0$ gluing sits at the ring seam A--B) and the wall pattern must close with itself; the depth $d=\tfrac12\ln 3$ (H288) is not negotiable and restricts the lattice.
+\emph{Result:} P1, three lattice readings: A full periods (sheet change only on the state level, k783 role distribution) $r=z/2$; B half periods (mirror direction as a line) $r=z/4$; C monodromy $\pi$ additive at the meridian, odd quarters $r=z/2-\tfrac14$.  P2, exact: $\tfrac12<\tfrac12\ln 3$ iff $\ln 3>1$ iff $3>e$ --- the depth lies in the gap $(\tfrac12,1)$ and rules out $r=\tfrac12$.  P3, reading A: the smallest admissible value is $r=1$; closure $k=4$, $\beta=0.549417509080936$ in the window; k782 anchor $8\pi/\beta-2\tau_0-16\pi=0$ exact; sheet row $n=8$ consistent.  P4, readings B/C: smallest value $\tfrac34$, $\beta=0.5681347$, $0.0184$ above the window edge, no hit; reading C has no window hit at all up to $r=5$.  P5, scans of A and B: single hit $(r,k)=(1,4)$; C empty.  P6, sensitivity exact: with $d\le\tfrac12$ the choice would fall back to $r=\tfrac12$, $\beta=0.60967$, no window --- the hit hangs exactly on $\ln 3>1$; $r=1$ is the only lattice value in $[d,1]$.  P7, sheet consistency: $4\pi/\beta=\tau_0+n\pi$ gives $n=8$, exactly the k782 sheet row --- the wall unit is the same base-side and sheet-side.
+\emph{Reading and limits:} the wall unit (i-b) is upgraded from ``set'' to ``carried under reading A'' (the pattern closes in full periods without sheet change, exactly the k783 role distribution; reading A itself stays an assumption; the depth bound uses ``tube = wall region'', H352/H348).  The k581 closure now hangs not on three free settings but on three carried readings plus the minimalities.  Not blind ($\beta$ and window are stock); the Wolfram cross-checks of $k771$--$k784$ stood out at round end (second implementations k775b/k776/k778/k780/k784 delivered).  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k784 = point 102).
+
+\subsection*{v5-r48 prediction H539}
+\label{subsec:v5-r48-h539}
+
+\paragraph{Prediction H539 (advance commit 9d7139e0, before any physical test; dated 9 December 2026).  Open.}
+The transversal $\pi$-jump in a real interferometric pair channel: a passage through the wall flips the sign of the $B_-$ amplitude --- destructive interference in $B_-$, constructive in $B_+$; visible only with coherent recombination and $B_\pm$ readout; the non-selective HC port and plain probability measurements do not see it (points 97 and 98).  The advance commit is k778 (prediction fixed before any physical test); the k779 circuit confirms the six pre-registered predictions exactly and replaces the physical test by a second implementation plus the measuring prescription (which ports, which readout basis, which null model).  Realisability of a wall passage in one arm is part of the experimental programme.
+
+\subsection*{v5-r48 status}
+\label{subsec:v5-r48-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r48\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; H539 is an exploration H-number, no register row\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 95 (k776), the covering structure & exact: $u^2=0$ the rank-$1$ degeneracy of a two-fold map; sheet exchange $=$ conjugation with $\sigma_x$; $45^\circ$ duality swaps $j\leftrightarrow k$; the monodromy fixes all frames (deck transformation)\\
+point 96 (k777), winding direction and closure & P6 exact ($-j=kjk$); the sense carried under the advance assumption ``mirror direction = fibre phase''; P7: $\beta=2w/(k+\tau_0/2\pi)$ hits the window exactly once ($w=1$, $k=4$, $\beta=0.5494175$, not blind)\\
+point 97 (k778), the $\pi$-jump & exact $\operatorname{diag}(+1,-1)$ on $B_\pm$; port weight $p_+$ generally invariant ($\pi$-blind); the sign lives only in the $B_-$ amplitude; testable only interferometrically\\
+point 98 (k779), the circuit & six pre-registered predictions V1--V6 confirmed exactly; null model distinguishable; second implementation and measuring prescription, no physical experiment\\
+point 99 (k780), the Hopf band case & core and light line a Hopf link (exact); double branched covering $L(2,1)=\mathbb{RP}^3=SO(3)$; the branching decision is a project input\\
+point 100 (k781), the lift & one circle of double length, monodromy $=$ half-shift; the closure doubles on the sheet without additive $\pi$; $\pi\not\equiv\tau_0$; the advance assumption concerns only the absolute crimp share\\
+point 101 (k782+k783), robustness and copies & exactly one hit $(w,n)=(1,8)$; near miss $(8,59)$ $6.86\cdot10^{-7}$ below the edge (discriminator); no copy pairing, $lk=2$ on all 15 pairs; base $=$ copies/stabilization, sheet $=$ state/phase\\
+point 102 (k784), the wall unit (i-b) & carried under reading A: $r=1$ from pitch $\pi$ + depth $\tfrac12\ln 3$ + minimalities, $\beta=0.5494175090809$ ($k=4$, sheet row $n=8$); the hit hangs exactly on $\ln 3>1$; readings B/C fail ($\beta=0.5681347$, C empty)\\
+H539 (the $\pi$-jump) & open (advance commit 9d7139e0; prescription point 98; physical test outstanding)\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r48 notes}
+\label{subsec:v5-r48-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k776\_\allowbreak monodromie\_\allowbreak dualitaet.py\allowbreak} to \texttt{k784\_\allowbreak wandeinheit\_\allowbreak gitter.py\allowbreak} with the \texttt{run/\allowbreak} outputs; the round note \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r48\_\allowbreak pi\_\allowbreak sprung\_\allowbreak topologie/\allowbreak README.md\allowbreak} (table r48.1 to r48.8).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact for the structure computations (k776 to k784), qiskit 2.6.2 for the circuit (k779, exact state-vector probabilities), sympy/mpmath at 30 digits for the sheet lattice (k782).  Limits: all computations are exact structure checks, not blind number hunts (the closure scan of k777 and the lattice of k784 use the known $\beta$ and window); the assumptions I1/I2 (k778), the advance assumption ``mirror direction = fibre phase'' (k777, sharpened in k781) and reading A (k784) are declared; the decision whether the light line branches ($S^3$ against $\mathbb{RP}^3$) is a project input; the Wolfram counter-probes to $k771$--$k784$ stood out at round end (completed on 10 December 2026, PR \#899, Wolfram Language 15.0.1; second implementations k775b/k776/k778/k780/k784 as sympy plus k784 as mpmath).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r48\_\allowbreak pi\_\allowbreak sprung\_\allowbreak topologie/\allowbreak}.
+\par}
+
+\subsection*{v5-r48 ledger and guard update}
+\label{subsec:v5-r48-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r48}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r48,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r48}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r49 Source-Only: Reading A Derived --- the Wall Lattice from the Deck Algebra (Point 103)}
+\addcontentsline{toc}{section}{v5-r49 Source-Only: Reading A Derived - the Wall Lattice from the Deck Algebra (Point 103)}
+\label{sec:v5-r49-lesart-a-abgeleitet}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r48 (Section~\ref{sec:v5-r48-pi-sprung-topologie}) left the wall unit (i-b) carried under reading A, with reading A itself (``cross section without gluing, pattern without sheet change'') the last hard core of the wall chain and the variants B/C rejected only at the $\beta$ window.  On 9 December 2026 the topology track attacked this core: the computation k785 (point 103) derives the A-lattice from the stock, and three cross-checks (k771b, k773b, k774b) put the oscillator-class refutations of $k771$, $k773$ and $k774$ onto a third code basis.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r48, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r49 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layer v5-r48, Section~\ref{sec:v5-r48-pi-sprung-topologie}) is used: the wall $u^2=0$ the branch circle, the sheets the configurations CC and AA, the sheet exchange the conjugation with $k=\sigma_x$, $j\cong\sigma_z$ the sector axis; the crimping with rate $K=2$ and pitch $p=2\pi/K=\pi$ (H283), the depth $d=\tfrac12\ln 3$ (H288), the $m_W$ window $[0.54907,0.54978]$, the lattice $r\in\tfrac12\mathbb Z$ of reading A, the anchor $8\pi/\beta-2\tau_0-16\pi=0$ with $\beta=0.549417509080936$ (sheet row $n=8$); the oscillator class $k771$--$k775$ with the two named alternatives (a falling quantity against the wall condition), $\eta_{\rm target}=0.6175$.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r49 the derivation of reading A and the third code basis (point 103)}
+\label{subsec:v5-r49-derivation}
+
+\paragraph{Exploration v5-r49.1 (point 103, \texttt{k785\_\allowbreak lesart\_\allowbreak a\_\allowbreak abgeleitet.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy with mpmath for the 30-digit display; not blind --- pre-registered criteria Q1 to Q6 in the script head, fixed before the evaluation; all inputs are stock or exactly standing results of $k776$--$k784$).}
+Question: can the A-lattice $r\in\tfrac12\mathbb Z$ be derived from the stock, and are the variants B and C excluded structurally (window-free)?
+\emph{Pre-registered criteria:} Q1 to Q6 in the script head.
+\emph{Result:} all six met.  Q1, the cross-section loop is a meridian of the thickening torus around the ring core (the disk cuts the core exactly once), class 1, hence a sheet change per loop (the k781 criterion: odd linking number, half-shift).  Q2, the monodromy maps the mirror direction exactly onto its deck image: $d(\pm\pi)\,j\,d(\pm\pi)^{-1}=-j$ and $k\,j\,k^{-1}=-j$ exactly (replication of k777 P6), and the statement is chirality-independent ($+\pi$ and $-\pi$ give the same).  Q3, after one loop the winding is $\Theta=K\,2\pi r+\pi$ with the sheet flipped; the same physical mirror on the flipped sheet is the one rotated by $\pi$ (Q2), so the condition is $\Theta\equiv\pi\pmod{2\pi}$, equivalently $K\,2\pi r\equiv 0\pmod{2\pi}$, equivalently $r\in\tfrac12\mathbb Z$ --- exactly the A-lattice, followed instead of assumed; consistency: the pure crimp balance without the monodromy term gives the same lattice (reading A closes under both bookkeepings identically, the sheet-blindness of the pattern itself).  Q4, reading B ($r\in\tfrac14\mathbb Z$, the unoriented line) needs $j\sim-j$ with the sheet preserved; the deck group $\{1,k\}$ contains no such element ($k$ acts by conjugation and is the sheet exchange); on the sheet the orientation is physical (k777) --- B structurally excluded, window-free.  Q5, reading C demands return to the same sheet configuration (the monodromy $\pi$ as a geometric angle to be absorbed) --- the condition of a sheet-carrying pattern; but the pattern quantities are sheet-blind (k778 exact: $b_C$ and $p_+$ invariant; k783 role distribution) --- C structurally excluded, window-free.  Q6, anchor $r=1$: $\beta=0.549417509080936$ (13 digits; the 30-digit mpmath display rounds correctly to $\ldots4768$, secured against k784b), sheet row $n=8$ exact --- the k784 P3/P7 anchor confirmed under the derived lattice.
+\emph{Reading and limits:} reading A is derived; the wall unit (i-b) is upgraded from ``carried under reading A'' to \emph{carried}: $w=1$ follows from two stock data (pitch $\pi$, H283; depth $\tfrac12\ln 3$, H288) plus the minimality choice.  No proof of the setting itself (the H354 setting rests on carried readings plus minimality), but the hard core ``reading A'' is worked off.  The remaining stock positions: ``mirror direction = fibre phase'' (k777, in the wall algebra since k776 P4), ``tube = wall region'' (H352/H348), I1/I2 (k778) --- no new assumption against the state after k784.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k785 = point 103).
+
+\paragraph{Cross-check v5-r49.2 (k771b, k773b, k774b; no advance note; dated 9 December 2026).  Cross-check (third code basis: pure Python + \texttt{math}, hand-written analytic eigen-solver: $2\times2$ closed with $\lambda_-=\det/\lambda_+$, $3\times3$ trigonometric cubic).}
+Question: do the oscillator-class refutations of $k771$, $k773$ and $k774$ stand on a third, independent implementation?
+\emph{Result:} k771 --- no inner extremal points of either variant, monotonicity at $\varepsilon=10^{-3}$ with zero sign changes after the original procedure (coarse grid ::250) and on the full fine grid.  k773 --- no extremal points in the whole $\tau$--$\varepsilon$ cloud (a stable $\ln(2\sinh)$ numerics closes the overflow gaps).  k774 --- the null-line table exact (24/24 including the NaN rows), the F2 minima confirmed, no $c$ places a minimum near $\eta_{\rm target}$.
+\emph{Reading and limits:} $k771$, $k773$ and $k774$ rest on three independent code bases with the same result; the verdicts stand unchanged: refuted.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open.
+
+\subsection*{v5-r49 status}
+\label{subsec:v5-r49-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r49\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 103 (k785), reading A & derived: the lattice $r\in\tfrac12\mathbb Z$ from meridian class 1 (Q1), the deck identity $-j=kjk$ (Q2, chirality-independent) and the sheet-blindness of the pattern (Q3/Q5); B and C structurally excluded, window-free; anchor $\beta=0.549417509080936$, sheet row $n=8$ exact\\
+wall unit (i-b) & upgraded from ``carried under reading A'' to \emph{carried} ($w=1$ from pitch $\pi$ + depth $\tfrac12\ln 3$ + minimality); no proof of the setting itself\\
+cross-checks k771b/k773b/k774b & third code basis, same results; the oscillator-class refutations ($k771$, $k773$, $k774$) stand unchanged\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r49 notes}
+\label{subsec:v5-r49-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k785\_\allowbreak lesart\_\allowbreak a\_\allowbreak abgeleitet.py\allowbreak} with the \texttt{run/\allowbreak} output; the cross-check scripts \texttt{k771b\_\allowbreak gegenprobe.py\allowbreak}, \texttt{k773b\_\allowbreak gegenprobe.py\allowbreak}, \texttt{k774b\_\allowbreak gegenprobe.py\allowbreak} under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact (k785), mpmath for the 30-digit display; pure Python + \texttt{math} for the third code basis.  Limits: the derivation is not blind in the sense that $\beta$ and the window are stock; the H354 setting itself is not proved (the chain rests on carried readings plus minimality); the Wolfram counter-probe of k785 stood out at round end (completed on 10 December 2026, PR \#899, Wolfram Language 15.0.1).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r49\_\allowbreak lesart\_\allowbreak a\_\allowbreak abgeleitet/\allowbreak}.
+\par}
+
+\subsection*{v5-r49 ledger and guard update}
+\label{subsec:v5-r49-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r49}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r49,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r49}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r50 Source-Only: The Seam Class Derived --- A2 Falls Away (Point 104)}
+\addcontentsline{toc}{section}{v5-r50 Source-Only: The Seam Class Derived - A2 Falls Away (Point 104)}
+\label{sec:v5-r50-naht-klasse-abgeleitet}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r49 (Section~\ref{sec:v5-r49-lesart-a-abgeleitet}) derived reading A and left A2 (``the cross-section loop is glue-free; the $\tau_0$ gluing sits at the ring seam A--B'') the last unreplaced assumption of the wall chain.  On 9 December 2026 the computation k786 (point 104) derived the seam class from the stock itself: the ring seam is a meridian of the wall, and every alternative fails exactly number-theoretically (Niven over the exact value $-14/11$), not at the window.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r49, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r50 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layers v5-r48 and v5-r49) is used: $\tau_0=-2\arctan(3/\sqrt2)$ the smooth torus gluing, the closure $\beta=2w/(k+\tau_0/2\pi)$ with the single window hit $(w,k)=(1,4)$, the anchor $8\pi/\beta-2\tau_0-16\pi=0$, the lattice $r\in\tfrac12\mathbb Z$ (k785), the depth $\tfrac12\ln 3$ (H288), the $m_W$ window; $J((x,y))=\alpha x+\beta y$ the jump homomorphism counting the net $\tau_0$ jumps per turn (a new $\beta$ symbol on the seam, not the wall value $\beta$; the layer writes it $\beta_{\rm seam}$ where ambiguity threatens); $\mu$ the meridian of the wall torus.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r50 the seam class from the stock (point 104)}
+\label{subsec:v5-r50-seam}
+
+\paragraph{Exploration v5-r50.1 (point 104, \texttt{k786\_\allowbreak naht\_\allowbreak klasse\_\allowbreak abgeleitet.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy + Niven; not blind --- pre-registered criteria P1 to P6 in the script head).}
+Question: which class does the ring seam A--B carry, once the two stock closures are imposed?
+\emph{Pre-registered criteria:} P1 to P6 in the script head.
+\emph{Result:} all six met.  P1, the exact value $2\cos(2a)=-14/11$ with $a=\arctan(3/\sqrt2)$ (sympy).  P2, Niven (literature input): rational $2\cos$ values at rational $\theta/\pi$ come only from $\{-2,-1,0,1,2\}$; $-14/11$ is not among them, so $a/\pi$ is irrational, hence $\tau_0/\pi=-2a/\pi$ and $\tau_0/(2\pi)$ are irrational.  P3, the jump homomorphism $J((x,y))=\alpha x+\beta_{\rm seam}y$ (net $\tau_0$ jumps per turn) is fixed by the stock closures: $J((1,1))=1$ (one $\tau_0$, k777 P7) and $J(\mu)=0$ (the $\tau_0$-free meridional term, k784/k785), hence $\alpha=1$, $\beta_{\rm seam}=0$ exactly --- the ring seam A--B is a meridian of the wall, class $(0,\pm1)$.  P4, the alternatives are excluded exactly: (i) $\beta_{\rm seam}\neq 0$ shifts the lattice to $r=z/2-\beta_{\rm seam}\tau_0/(4\pi)$, and $r=1$ on that lattice iff $\tau_0/\pi$ is rational --- contradiction with P2; for every $\beta_{\rm seam}\neq 0$ the anchor $8\pi/\beta-2\tau_0-16\pi=0$ fails.  (ii) $J\equiv 0$ (``no effective gluing'') would require $\tau_0$ to be absorbable in $2\pi\mathbb Z$ --- contradicts the irrationality of $\tau_0/(2\pi)$ and the stock.  P5, consistency: $\langle(1,1),\text{seam}\rangle=1$ (one $\tau_0$) and $\langle\mu,\text{seam}\rangle=0$ ($\tau_0$-free) --- both stock closures carried at once.  Bookkeeping: for $(w,1)$ with $w>1$ there would be $w$ $\tau_0$ jumps; the $w>1$ rows of k777 P7 are diagnostics (the Hopf criterion $|lk|=1$ restricts to $w=1$).  P6, the anchor $\beta(r{=}1,k{=}4)=0.549417509080936$, the anchor identity exact zero, sheet row $n=8$ exact, 30 digits $\ldots4768$ (mpmath, secured against k784b).
+\emph{Reading and limits:} A2 is derived and struck from the assumption list of the wall chain --- the k785 derivation of the A-lattice now stands without its own A2 input.  The chain: pitch $\pi$ (H283) $\Rightarrow$ lattice $r\in\tfrac12\mathbb Z$ (k785, from the deck algebra) $\Rightarrow$ seam class meridian (k786, from the intersection form + Niven) $\Rightarrow$ depth $\tfrac12\ln 3$ (H288) rules out $r=\tfrac12$ $\Rightarrow$ $r=1$ $\Rightarrow$ $\beta=0.549417509080936$, sheet row $n=8$, everything exact.  Remaining assumptions only the documented stock positions (``mirror direction = fibre phase'' k777, ``tube = wall region'' H352/H348, I1/I2 k778).  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k786 = point 104).
+
+\subsection*{v5-r50 status}
+\label{subsec:v5-r50-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r50\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 104 (k786), the seam class & derived: $\alpha=1$, $\beta_{\rm seam}=0$ exactly from the two stock closures --- the ring seam is a meridian, class $(0,\pm1)$; every alternative fails exactly number-theoretically ($2\cos(2a)=-14/11$, Niven)\\
+A2 (``cross section without gluing'') & struck from the assumption list of the wall chain\\
+the wall chain & pitch $\pi$ (H283) $\Rightarrow$ lattice (k785) $\Rightarrow$ seam class (k786) $\Rightarrow$ depth $\tfrac12\ln 3$ (H288) $\Rightarrow$ $r=1$ $\Rightarrow$ $\beta$, sheet row $n=8$, all exact\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r50 notes}
+\label{subsec:v5-r50-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k786\_\allowbreak naht\_\allowbreak klasse\_\allowbreak abgeleitet.py\allowbreak} with the \texttt{run/\allowbreak} output; the Wolfram catch-up list \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak NACHHOL\_\allowbreak WOLFRAM.md\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact plus the Niven theorem (literature input, named in the script head).  Limits: the Niven step is a literature theorem applied to the exact value $-14/11$, recomputed symbolically; the Wolfram counter-probe of k786 stood out at round end (completed on 10 December 2026, PR \#899, Wolfram Language 15.0.1).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r50\_\allowbreak naht\_\allowbreak klasse\_\allowbreak abgeleitet/\allowbreak}.
+\par}
+
+\subsection*{v5-r50 ledger and guard update}
+\label{subsec:v5-r50-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r50}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r50,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r50}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r51 Source-Only: The Last Bit --- the Wall Chain Closed up to One Bit (Point 105)}
+\addcontentsline{toc}{section}{v5-r51 Source-Only: The Last Bit - the Wall Chain Closed up to One Bit (Point 105)}
+\label{sec:v5-r51-letztes-bit}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r50 (Section~\ref{sec:v5-r50-naht-klasse-abgeleitet}) struck A2 and left as remaining assumptions of the wall chain ``mirror direction = fibre phase'' (k777), ``tube = wall region'' (H352/H348) and I1/I2 (k778).  On 9 December 2026 the computation k787 (point 105) decomposed the first of these: the identification core is carried by the wall algebra, and the sense is the one free bit (the gluing orientation), invisible to the discrete machine and decided (for now) by the $m_W$ window.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r50, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r51 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layers v5-r48 to v5-r50) is used: the crimping operator $\operatorname{Ad}_d(\theta)$ with $d=\exp(-\theta i/2)$, $\operatorname{Ad}_d(\theta)\,j=\cos\theta\,j+\sin\theta\,k$ exactly; the two families of the bit: the plus family (sector sequence with $\tau_0$, $\beta^+(k{=}4)=0.549417509080936\ldots$) and the conjugate family (opposite sector sequence, $\tau_0^-=-\tau_0$, $\beta^-(k{=}4)=0.458738627850603\ldots$, the documented k777 opposite-sense value); the $m_W$ window $[0.54907,0.54978]$; the anchor $8\pi/\beta-2\tau_0-16\pi=0$ and the sheet row $n=2k=8$; the k779 probe (H539) as the operational decision test.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r51 the decomposition of ``mirror direction = fibre phase'' (point 105)}
+\label{subsec:v5-r51-bit}
+
+\paragraph{Exploration v5-r51.1 (point 105, \texttt{k787\_\allowbreak letztes\_\allowbreak bit.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy + mpmath; not blind --- pre-registered criteria P1 to P5 in the script head).}
+Question: which part of ``mirror direction = fibre phase'' is carried, and which part remains a choice?
+\emph{Pre-registered criteria:} P1 to P5 in the script head.
+\emph{Result:} all five met.  P1, $\operatorname{Ad}_d(\theta)$ is \emph{the} rotation operator of the $(j,k)$ plane: $\operatorname{Ad}_d(\theta)\,j=\cos\theta\,j+\sin\theta\,k$ and $\operatorname{Ad}_d(\theta)\,k=-\sin\theta\,j+\cos\theta\,k$ symbolically for general $\theta$; the crimping ($\operatorname{Ad}_d(K\ell)$, H276/H280) and the monodromy ($\operatorname{Ad}_d(\pi)$, k777 P6) are the same operator family --- the identification core of ``mirror direction = fibre phase'' is a wall-algebra property, not a self-standing assumption.  P2, the conjugate bookkeeping (opposite sector sequence, $\tau_0^-=-\tau_0$) fulfils all discrete identities exactly: the closure, the sheet row $n=2k=8$, the anchor $8\pi/\beta^- - 2\tau_0^- - 16\pi=0$ --- the bit (sector sequence = gluing orientation) is invisible to the discrete machine.  P3, the window decision: $\beta^+(k{=}4)=0.549417509080936\ldots$ in the $m_W$ window (30 digits $\ldots4768$); $\beta^-(k{=}4)=0.458738627850603\ldots$ --- the documented k777 opposite-sense value ``0.4587'' is exactly the gluing conjugation (4 digits).  The conjugate family hits the window for no $k$: it would need $k+a/\pi\in[3.6378,3.6425]$ (width $0.0047$) with $a/\pi=0.3597811\ldots$ --- no integer $k$.  The window (stock) decides the bit; no discrete identity does (P2).  P4, conjugation invariance: the lattice $r\in\tfrac12\mathbb Z$, the seam class $(0,\pm1)$ (only the sign of $J$ flips), the B/C exclusions (deck group, $b_C$ invariance) --- all invariant; the bit is the last free choice of the wall chain.  P5, bookkeeping: ``mirror direction = fibre phase'' drops as a self-standing assumption --- decomposed into (a) the carried operator core (P1) and (b) the sense, which \emph{is} the one bit, identical with the I1 face (sheet/sector assignment).
+\emph{Reading and limits:} the wall chain is closed up to one bit --- no free continuous quantity, exactly one free bit (the gluing orientation).  Both sides are computed exactly; all discrete identities hold on both sides.  The window decides for now (stock, k787 P3); operationally the bit is decidable by the k779 probe (H539) --- the coherent pair channels read exactly the sign of the relative phase between the sheets (k778 P11).  Remaining stock positions: ``tube = wall region'' (H352/H348), I2 (carried by k776 P2).  The Wolfram counter-probes of $k771$--$k787$ stood out at round end (second implementations k775b/k776/k778/k780/k784b/k787b delivered).  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k787 = point 105; the bit is registered as H540 in v5-r52).
+
+\subsection*{v5-r51 status}
+\label{subsec:v5-r51-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r51\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 105 (k787), the operator core & carried: crimping and monodromy are one operator family ($\operatorname{Ad}_d$), exact\\
+point 105 (k787), the bit & both families exact ($\beta^+=0.549417509080936\ldots$ in the window, $\beta^-=0.458738627850603\ldots$ for no $k$); all discrete identities conjugation-invariant; the bit is the last free choice\\
+``mirror direction = fibre phase'' & dropped as a self-standing assumption (carried operator core + the bit, identical with the I1 face)\\
+decision of the bit & for now by the $m_W$ window (stock); operationally by the k779 probe (H539)\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r51 notes}
+\label{subsec:v5-r51-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k787\_\allowbreak letztes\_\allowbreak bit.py\allowbreak} with the \texttt{run/\allowbreak} output and the second implementation \texttt{k787b\_\allowbreak gegenprobe.py\allowbreak} (11 controls C0--C10, delivered with the round documentation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact plus mpmath; the second implementation k787b uses hand-written $2\times2$ matrix arithmetic without sympy.  Limits: the window decision of the bit is preliminary (stock window, not a prediction); the Wolfram counter-probe stood out at round end (completed on 10 December 2026, PR \#899, Wolfram Language 15.0.1; the k787b second implementation is not the Wolfram probe).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r51\_\allowbreak letztes\_\allowbreak bit/\allowbreak}.
+\par}
+
+\subsection*{v5-r51 ledger and guard update}
+\label{subsec:v5-r51-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r51}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r51,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r51}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r52 Source-Only: Registering the Bit (Point 106, H540)}
+\addcontentsline{toc}{section}{v5-r52 Source-Only: Registering the Bit (Point 106, H540)}
+\label{sec:v5-r52-bit-registrierung}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r51 (Section~\ref{sec:v5-r51-letztes-bit}) left the wall chain closed up to one bit, the gluing orientation, decided for now by the $m_W$ window.  On 9 December 2026, on the user's decision, that bit was registered as the prediction H540 --- the first register change of the exploration track (the topology track carried no H-number up to r51 by intention).  The registration computation k788 (point 106) separates the two families exactly and fixes the reading prescription V8.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r51, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r52 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.  H540 is an exploration H-number like H539, not a row of the frozen Zenodo register.
+
+The notation of the topology track (layers v5-r48 to v5-r51) is used: $B_\pm$ the pair states, $U_s(f)=|B_+\rangle\langle B_+|+e^{i\,s\pi f}|B_-\rangle\langle B_-|$ the minimal path model of a partial passage (fraction $f$) with the sense $s=\pm1$, the end gate $U_s(1)=X$ in both families; $\beta^+=0.549417509080936\ldots$ (plus family, in the window) and $\beta^-=0.458738627850603\ldots$ (conjugate family); the reading prescription V8 (partial passage $f=\tfrac12$, input $B_-$, $\pi/2$ phase reference on the wall-free arm) with $P(\text{wall-free})=(1+s)/2$; the null model V9.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r52 the registration computation (point 106)}
+\label{subsec:v5-r52-registration}
+
+\paragraph{Registration v5-r52.1 (point 106, \texttt{k788\_\allowbreak bit\_\allowbreak registrierung.py}; advance commits e6f506b8 (k787, both exact families) and the k788 commit (path model, prescription and predictions before any physical test); dated 9 December 2026).  Registration (exact in sympy + simulated in qiskit 2.6.2; not blind --- pre-registered criteria P1 to P4 in the script head, all predictions fixed before the run).}
+Question: how can the bit (the sense $s$ of the gluing orientation) be read at all, given that every single-passage protocol is blind to it?
+\emph{Pre-registered criteria:} P1 to P4 in the script head; predictions V7, V8, V9 fixed before the qiskit run.
+\emph{Result:} P1 (exact), the end gate of the full passage is the same operator $X$ in both families (not only up to a global phase) --- \emph{every} single-passage protocol is bit-blind, also with a $\pi/2$ reference shunt (the V1--V6 distributions of all inputs exactly identical, with and without the shunt; qiskit V7).  H539 is untouched: its protocols decide $|\pi|$, not the sense.  P2 (exact), the carrier of the bit is the $B_-$ phase history $\phi_-(f)=s\,\pi f$ (minimal path model $U_s(f)=|B_+\rangle\langle B_+|+e^{i\,s\pi f}|B_-\rangle\langle B_-|$, which fulfils both documentations exactly: $U(1)=X$, k778 P8; linear sense of the winding, k777); for $f<1$ the families differ \emph{as operators} ($B_-$ phases $\pm i$, not globally equivalent) --- the bit is accessible only with position resolution.  P3, the reading prescription V8 (partial passage $f=\tfrac12$, input $B_-$, $\pi/2$ phase reference on the wall-free arm): $P(\text{wall-free})=(1+s)/2$ --- a $0/1$ decision (derived exactly; qiskit confirms); without the reference it is magnitude-blind ($\tfrac12$ on both sides, exact --- the phase reference is a necessary and honestly declared part of the prescription); the null model V9 is distinguishable.  qiskit confirms V7, V8, V9 exactly.
+\emph{Reading and limits:} H540 (open): the like-sensed winding ($s=+1$, $\beta^+=0.549417509080936\ldots$); the conjugate family ($\tau_0^-=-\tau_0$, $\beta^-=0.458738627850603\ldots$, opposite sense) is not realised.  Decided for now by the $m_W$ window (k787 P3), operationally by V8.  The realisability of the partial passage is part of the experimental programme --- the simulation replaces the physical test by the prescription and its exact check.  Register v5.12.0 unchanged (frozen), seed list equal ($6$, $1$, $8$); OP1 open; H540 registered (point 106).
+
+\subsection*{v5-r52 status}
+\label{subsec:v5-r52-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r52\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged (frozen); H540 is an exploration H-number, no register row\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (the registered bit is the gluing orientation of the wall chain, k787 P5, no new seed bit)\\
+point 106 (k788), bit-blindness & exact: the end gate is $X$ in both families; every single-passage protocol is bit-blind, also with a $\pi/2$ shunt (V1--V6, qiskit V7); H539 untouched\\
+point 106 (k788), the carrier & the $B_-$ phase history $\phi_-(f)=s\pi f$; the families differ as operators for $f<1$ ($\pm i$, not global phase)\\
+point 106 (k788), the prescription V8 & $P(\text{wall-free})=(1+s)/2$, a $0/1$ decision; without the reference magnitude-blind ($\tfrac12$ both sides); null model V9 distinguishable; qiskit exact\\
+H540 (the sense of the gluing orientation) & open (for now by the $m_W$ window; operationally by V8; advance commits e6f506b8 + k788 before any physical test)\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r52 notes}
+\label{subsec:v5-r52-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k788\_\allowbreak bit\_\allowbreak registrierung.py\allowbreak} with the \texttt{run/\allowbreak} output; the round note \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r52\_\allowbreak bit\_\allowbreak registrierung/\allowbreak README.md\allowbreak}; the Wolfram catch-up list \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak NACHHOL\_\allowbreak WOLFRAM.md\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact plus qiskit 2.6.2 (exact state-vector probabilities, no sampling; predictions V7--V9 fixed before the run).  Limits: the window decision of the bit is preliminary; the realisability of the $f=\tfrac12$ partial passage is an experimental programme; the Wolfram counter-probe of k788 stood out at round end (completed on 10 December 2026, PR \#899, Wolfram Language 15.0.1).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r52\_\allowbreak bit\_\allowbreak registrierung/\allowbreak}.
+\par}
+
+\subsection*{v5-r52 ledger and guard update}
+\label{subsec:v5-r52-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r52}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r52,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r52}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r53 Source-Only: The k581 Rotation Balance Recovered by the Wall Chain (Point 107)}
+\addcontentsline{toc}{section}{v5-r53 Source-Only: The k581 Rotation Balance Recovered by the Wall Chain (Point 107)}
+\label{sec:v5-r53-k581-drehbilanz-rueckgeholt}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r52 (Section~\ref{sec:v5-r52-bit-registrierung}) registered the bit as H540.  On 9 December 2026 the computation k789 (point 107) returned to the k581 rotation balance $4\pi/\beta=8\pi-2\arctan(3/\sqrt2$) (2 December 2026, ``afterwards, not as a finding'' --- the formula was written after seeing the number), which had required three missing pieces for a test: (i) the unit ``tube radius = wall unit'', (ii) the crimping along the ring, (iii) the number 4 with the sign of $2\arctan(3/\sqrt2)$.  All three are by now derived from the wall chain.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r52, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r53 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layers v5-r48 to v5-r52) is used: $a=\arctan(3/\sqrt2)$, $\tau_0=-2a$; the k581 total rotation $4\pi/\beta=8\pi-2a$ and the wall-chain anchor $8\pi/\beta-2\tau_0-16\pi=0$; the two k581 table values $0.549417509$ (9 digits, in the $m_W$ window; $+2.17\cdot10^{-5}$ against $\beta_{\rm sym}$) and $0.4587386$ (7 digits, the k581 variant ``$n=4$, $+2\psi$'', the later gluing conjugation $\beta^-$, k787); the guards H271/H316 (the closeness of $\tfrac12\ln 3$ does not follow from the counting rule) and the k581 random control ($0.95\%$ hits at a random entry angle) as the noise bound; the light-line branch of H354 refuted with $0.676$.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r53 the three missing pieces, supplied (point 107)}
+\label{subsec:v5-r53-recovery}
+
+\paragraph{Exploration v5-r53.1 (point 107, \texttt{k789\_\allowbreak k581\_\allowbreak rueckholung.py}; no advance note; dated 9 December 2026).  Exploration (exact, sympy + mpmath; not blind --- pre-registered criteria P1 to P5 in the script head).}
+Question: are the three pieces that the k581 balance needed for a test now supplied by the wall chain, and is the recovery free of a blind upgrade?
+\emph{Pre-registered criteria:} P1 to P5 in the script head.
+\emph{Result:} all met.  The three pieces: (i) the unit ``tube radius = wall unit'' supplied by k784 ($r=1$ from pitch $\pi$ + depth $\tfrac12\ln 3$ + minimality; lattice k785), conditioned by ``tube = wall region'' (H352/H348, H-stock); (ii) the crimping along the ring supplied by k787 P1 (crimping $\operatorname{Ad}_d(K\ell)$ and monodromy $\operatorname{Ad}_d(\pi)$ one operator family --- the operator core carried); (iii) the number 4 and the sign supplied by the sheet row $n=2k=8$ (k782/k784/k785) and the bit (k787, registered as H540 in k788).  P1 (exact): the k581 total rotation $4\pi/\beta=8\pi-2a$ and the anchor identity $8\pi/\beta-2\tau_0-16\pi=0$ are one equation (symbolically $\beta=-2\pi/(a-4\pi)$ in both forms).  P2: both k581 table values are the family values --- $0.549417509$ (9 digits, in the $m_W$ window; $+2.17\cdot10^{-5}$ against $\beta_{\rm sym}$) and $0.4587386$ (7 digits, the variant ``$n=4$, $+2\psi$'', later identified as the gluing conjugation $\beta^-$, k787).  P4 (status correctness): no blind upgrade --- the $m_W$ window is the $2\sigma$ data window (k358 mapping), the formula was written after seeing the number, the window chooses the bit; H354 stays refuted for the light-line branch ($0.676$; the hit ``hangs at the soul'' --- now derived: the wall chain closes along the wall, not along the light line); the guards H271/H316 hold; the k581 random control ($0.95\%$) stays the noise bound --- the chain is no scan: $k=4$ comes from the selection rule, $r=1$ from depth + minimality.  P5 (verdict): the k581 rotation balance is the exact closure equation of the wall chain --- $\beta$ no longer hangs on three free pieces but on the pitch $\pi$ (H283), the depth $\tfrac12\ln 3$ (H288), minimality, the sheet row, the operator core and one bit (H540).
+\emph{Reading and limits:} the demanded ``ground'' is present as a derived chain, not as a blind prediction; the k581 formula itself stays a restatement, its hit not a finding.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k789 = point 107).
+
+\subsection*{v5-r53 status}
+\label{subsec:v5-r53-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r53\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 107 (k789), the three pieces & supplied: the unit (k784/k785, conditioned by ``tube = wall region''), the crimping direction (k787 P1, carried operator core), the number 4 and the sign (sheet row $n=8$ + the bit H540)\\
+point 107 (k789), the identity & k581 balance and wall-chain anchor are one equation (exact); both k581 table values are the family values ($0.549417509$ in the window, $+2.17\cdot10^{-5}$; $0.4587386=\beta^-$)\\
+status correctness & no blind upgrade: the window chooses the bit; H354 stays refuted for the light line ($0.676$); H271/H316 hold; the $0.95\%$ random control stays the noise bound\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r53 notes}
+\label{subsec:v5-r53-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k789\_\allowbreak k581\_\allowbreak rueckholung.py\allowbreak} with the \texttt{run/\allowbreak} output; the k581 original site under \texttt{notes/\allowbreak research/\allowbreak gedankenexperiment\_\allowbreak proben\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 26/\allowbreak hopf\_\allowbreak schicht\_\allowbreak h353/\allowbreak}; the Wolfram catch-up list \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak NACHHOL\_\allowbreak WOLFRAM.md\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact plus mpmath.  Limits: the k581 formula was written after seeing the number (documented at its site); the recovery turns it into the closure equation of a derived chain, not into a prediction; the Wolfram counter-probe of k789 stood out at round end (completed on 10 December 2026, PR \#899, Wolfram Language 15.0.1).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r53\_\allowbreak k581\_\allowbreak drehbilanz\_\allowbreak rueckgeholt/\allowbreak}.
+\par}
+
+\subsection*{v5-r53 ledger and guard update}
+\label{subsec:v5-r53-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r53}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r53,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r53}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r54 Source-Only: ``Tube = Wall Region'' Decomposed (Point 108)}
+\addcontentsline{toc}{section}{v5-r54 Source-Only: Tube = Wall Region Decomposed (Point 108)}
+\label{sec:v5-r54-schlauch-wandregion-zerlegt}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r53 (Section~\ref{sec:v5-r53-k581-drehbilanz-rueckgeholt}) recovered the k581 balance.  The last structural assumption of the wall chain was ``tube = wall region'' (H352/H348): the depth bound of k784 assumes that the depth $d$ sits on the same tube and measures in the same units, and the $\Theta$ formula of k785 assumes $K_{\rm perp}=K$.  On 9 December 2026 (late evening; the section headings of the OP1 notes carry 10 December 2026) the computation k790 (point 108) decomposed the assumption into three independent parts and worked each off: the carrier (carried), the unit (derived under the carrier) and the meridian rate (washed out to the integer points $\{1,2\}$, both giving exactly the same outcome).  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r53, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r54 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layers v5-r48 to v5-r53) is used: the meridian closure $\Theta=K_{\rm perp}\,2\pi r+\pi\equiv\pi\pmod{2\pi}$, equivalently $K_{\rm perp}r\in\mathbb Z$; the depth $d=\tfrac12\ln 3$ (H288), the $m_W$ window; the admissible intervals $I(k,z)=\bigl[2z/(w_2(k+c)),\,2z/(w_1(k+c))\bigr]$ with $c=\tau_0/(2\pi)$ and the bound $w_{1,2}(k)$ from the closure; the viable-side condition $r-1/K_{\rm perp}<d$ (the pattern must not leave the wall region on the inner side); the stock rate $K=2$ (H280).  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r54 the decomposition into carrier, unit and rate (point 108)}
+\label{subsec:v5-r54-decomposition}
+
+\paragraph{Exploration v5-r54.1 (point 108, \texttt{k790\_\allowbreak schlauch\_\allowbreak wandregion.py}; no advance note; dated 9 December 2026, late evening --- the OP1 notes carry the section heading 10 December 2026).  Exploration (exact, sympy + mpmath dps 60 + Fraction; not blind --- pre-registered criteria P1 to P5 in the script head; a diagnosis of the dependence structure, no number hunt).}
+Question: into which independent parts does ``tube = wall region'' decompose, and what does each part carry?
+\emph{Pre-registered criteria:} P1 to P5 in the script head.
+\emph{Result:} P1 (exact), the meridian closure $\Theta=K_{\rm perp}\,2\pi r+\pi\equiv\pi\pmod{2\pi}$ is equivalent to $K_{\rm perp}r\in\mathbb Z$ (solved symbolically); the assignment: the k784 depth bound uses (SA)+(SB), the k785 $\Theta$ formula uses (SC); the closure condition itself is \emph{not} part of the assumption --- forced covering structure (sheet change per meridian loop, k785 Q1; the rotated mirror on the flipped sheet, k785 Q2).  P2, (SA) the carrier --- carried: the family identity of k787 P1 formalised (crimping $\exp(K\ell J)$ and monodromy $\exp(\pi J)$ elements of one one-parameter group with $R(\pi)\,j=-j$ exact), the rank signature of k776 P1 (rank 1 iff $AB=0$ --- the wall reading $B/A=0$ sits on the branching), the monodromy domain (the meridian maps to 1, not into the index-2 kernel --- it carries the monodromy, the half-shift), the separation $\pi\not\equiv\tau_0$ (distance $0.881$) --- the only place with a monodromy share of the family is the tube neighbourhood of the branch circle; the k776 candidate reading ``wall = branching neighbourhood'' gains operator support, no proof of the identification itself.  P3, (SB) the unit --- derived under (SA): the dimension bookkeeping of all chain quantities (exact) knows only the dimensions $1$, $\ell$, $1/\ell$ with one length unit ($1/m$); both closure equations are dimensionless; a unit deviation would need a second length in the wall sector --- H283 (``the wall has no length of its own, only $1/m$'') and H348 ($G/\ell_P$ creates no wall length) exclude it; with (SA) the meridian is a wall path, so $r$ is measured in wall units.  P4, (SC) the rate --- washed out (exact): (a) $K_{\rm perp}=0$ leaves the condition empty, $r$ free $\ge d$, $\beta$ fittable --- the quantisation hangs on $K_{\rm perp}\neq 0$ (a minimal-variance condition); (b) $k\ge 5$ unreachable (exact bound $k<4.8543$); (c) $k=1,2$ dead (the $r$-interval entirely below $d$); (d) $k=3,4$: the exact $K_{\rm perp}$ intervals $I(k,z)$ with the minimality filter --- exactly six narrow intervals (total width $0.0217$): $k=4$ around $1$ and $2$, $k=3$ around $1.378$, $2.756$, $4.134$, $5.511$; integer points exactly $\{1\ (I(4,1)),\,2\ (I(4,2))\}$; the rational scan $q\le 12$: exactly $\{1/1,2/1\}$; $q\le 40$: 14 more (e.g.\ $51/37$, giving $r=37/51=0.7255$, $k=3$, $\beta=0.549568$ in the window) --- foreign to the stock (the stock knows only the rate $K=2$, H280), fit status.  P5, the anchor and the balance: \emph{both} integer rates give exactly the same outcome $r=1$, $k=4$, $\beta=0.549417509080936\ldots$ (30 digits $\ldots4768$, secured against k784b), sheet row $n=8$, anchor $8\pi/\beta-2\tau_0-16\pi=0$ exact; the conjugate family is no window member for $K_{\rm perp}\in\{1,2\}$, $k=1\ldots30$ (k787 P3 consistent); $+2.168\cdot10^{-5}$ against $\beta_{\rm sym}$.
+\emph{Reading and limits:} ``tube = wall region'' is dissolved as a closed assumption.  The wall chain now hangs on: forced monodromy structure, a minimal-variance condition ($K_{\rm perp}\neq 0$ --- without it no quantisation), the outcome-invariant integer rate in $\{1,2\}$ (non-integer rates are marked stock-foreign, not excluded), the carrier reading (carried, not proved) and the bit (H540).  The k785 isotropy $K_{\rm perp}=K=2$ was set --- k790 measures it: its value does not touch the outcome under integer rates.  Sharpest form of the rest: ``the wall pattern varies around the meridian at all'' ($K_{\rm perp}\neq 0$) with a stock-like rate in $\{1,2\}$.  The Wolfram counter-probe stood out at round end (the second implementation k790b, 13 controls C0--C12, was delivered with the round documentation).  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k790 = point 108).
+
+\subsection*{v5-r54 status}
+\label{subsec:v5-r54-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r54\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 108 (k790), the decomposition & (SA) carrier carried (family identity, rank signature, monodromy domain, $\pi\not\equiv\tau_0$); (SB) unit derived under (SA) (one length, $1/m$, H283 + H348); (SC) rate washed out (exact): $k<4.8543$, $k=1,2$ dead, six intervals (total width $0.0217$), integer points exactly $\{1,2\}$\\
+minimal variance & $K_{\rm perp}=0$ gives no quantisation ($\beta$ fittable) --- the prediction power hangs on $K_{\rm perp}\neq 0$\\
+outcome invariance & both integer rates give exactly $r=1$, $k=4$, $\beta=0.549417509080936$, sheet row $n=8$, anchor exact\\
+``tube = wall region'' & dissolved as a closed assumption; the carrier reading stays a reading (carried, not proved)\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r54 notes}
+\label{subsec:v5-r54-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k790\_\allowbreak schlauch\_\allowbreak wandregion.py\allowbreak} with the \texttt{run/\allowbreak} output and the second implementation \texttt{k790b\_\allowbreak gegenprobe.py\allowbreak} (13 controls C0--C12); the Wolfram catch-up list \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak NACHHOL\_\allowbreak WOLFRAM.md\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact + mpmath dps 60 + Fraction.  Limits: (SA) stays a reading (carried, not proved); the non-integer rates of the six intervals are marked stock-foreign, not excluded --- an independent determination of the meridian rate (or of $r$ directly, e.g.\ interferometrically via the k779 probe family) would close the chain; the date discrepancy (commit 9 December 2026, section heading 10 December 2026 in the OP1 notes) is documented as it stands; the Wolfram counter-probe completed on 10 December 2026 (PR \#899, Wolfram Language 15.0.1).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r54\_\allowbreak schlauch\_\allowbreak wandregion\_\allowbreak zerlegt/\allowbreak}.
+\par}
+
+\subsection*{v5-r54 ledger and guard update}
+\label{subsec:v5-r54-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r54}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r54,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r54}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r55 Source-Only: The Fibre-Phase Alternative for the Meridian Rate Refuted (Point 109)}
+\addcontentsline{toc}{section}{v5-r55 Source-Only: The Fibre-Phase Alternative for the Meridian Rate Refuted (Point 109)}
+\label{sec:v5-r55-faserphase-meridianrate-widerlegt}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r54 (Section~\ref{sec:v5-r54-schlauch-wandregion-zerlegt}) treated the meridian rate as wall-internal (SC) and the carrier as the tube (SA); open remained the alternative that the phase in the meridian closure could come from the background fibre phase (the Hopf connection of the fibration $S^3\to S^2$), which would make $K_{\rm perp}$ bundle geometry instead of a wall quantity.  On 9 December 2026 (night; the section headings of the OP1 notes carry 10 December 2026) the computation k791 (point 109) refuted this alternative under stock and window: at the documented outcome the background phase violates the coupled closure by $0.3019$, the window under pure background closure is exactly empty, and the self-consistent coupled chain is empty.  The decoupling of the background fibre phase from the meridian is forced.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r54, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r55 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layers v5-r48 to v5-r54) is used: the Hopf connection with the holonomy phase $\Theta_H=2\pi\sin^2\chi$ (new formula, Euler-1 normalisation; normalisation $\times2$: $4\pi\sin^2\chi$), the layer anchor $\sin\chi=\beta$ (h354 (i-a) derived; h353 balance), the meridian closure with background coupling $K_{\rm perp}r+\beta^2=z$, the quadratic $\beta^2+\bigl(K_{\rm perp}(k+c)/2\bigr)\beta-z=0$ with $\beta=(-A+\sqrt{A^2+4z})/2$, the selection filter of k790 (window, depth $r\ge d$, $z$- and $k$-minimality, ground region), the selection bound $\beta=1/\sqrt2$ (h354 (iii-b), the only degeneration point with the sheet change).  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r55 the background phase cannot carry the meridian rate (point 109)}
+\label{subsec:v5-r55-fibre-phase}
+
+\paragraph{Exploration v5-r55.1 (point 109, \texttt{k791\_\allowbreak faserphase\_\allowbreak meridianrate.py}; no advance note; dated 9 December 2026, night --- the OP1 notes carry the section heading 10 December 2026).  Exploration (exact, sympy + mpmath dps 80 + Fraction; not blind --- pre-registered criteria P0 to P5 in the script head).}
+Question: can the background Hopf phase replace the wall-internal meridian rate?
+\emph{Pre-registered criteria:} P0 to P5 in the script head.
+\emph{Result:} P1, the holonomy derived (exact): the base image of the meridian is a latitude circle with opening angle $2\chi$ ($|h|=\cot\chi$, $\tan(\theta_0/2)=\tan\chi$); the meridian disk maps to the spherical cap around $\infty$ of degree 1 with $\Omega=2\pi(1-\cos 2\chi)=4\pi\sin^2\chi$; the holonomy phase is the cap flux (Stokes with $dA=h^*F$ global): $\Theta_H=2\pi\sin^2\chi$ (Euler-1 normalisation $\int_{S^2}F=2\pi$; normalisation $\times2$: $4\pi\sin^2\chi$) --- the formula is new (not stock); both normalisations are carried, the verdict is normalisation-independent.  P2, the documented outcome: $\sin\chi=\beta^+$ gives $\Theta_H=2\pi\beta^2=1.896640$ rad --- congruent neither to $0$ nor to $\pi$ (mod $2\pi$; distances $1.897$/$1.245$; normalisation 2: $2.490$/$0.652$), nor to $\tau_0$ (distance $2.126$); the coupled closure $K_{\rm perp}r+\beta^2\in\mathbb Z$ is violated by the outcome for \emph{both} stock rates by $0.3019$.  P3, the pure background closure (exact, Fraction): $\Theta_H\equiv 0$ iff $\beta\in\{0,1\}$; $\Theta_H\equiv\pi$ iff $\sin^2\chi=\tfrac12$ iff $\beta=1/\sqrt2$ (the selection bound, h354 (iii-b) --- the only degeneration point with the sheet change, $0.157$ above the window); normalisation 2 adds $\beta\in\{\tfrac12,\sqrt3/2\}$; exactly $[w_1^2,w_2^2]=[0.30148,0.30226]$ contains no candidate --- the window under background closure is empty.  P4, the self-consistent coupled chain: $\beta^2+\bigl(K_{\rm perp}(k+c)/2\bigr)\beta-z=0$, $\beta=(-A+\sqrt{A^2+4z})/2$ (solved symbolically); scan $k=2\ldots60$, $z=1\ldots80$, $K_{\rm perp}\in\{1,2\}$, k790 filter: (a) the uncoupled control reproduces exactly $(K_{\rm perp},k,z,r)=(1,4,1)$ and $(2,4,2)$ with $\beta=0.549417509080936\ldots$ (30 digits $\ldots4768$); (b) coupled empty --- exactly one raw window member ($K_{\rm perp}=2$, $k=18$, $z=10$, $\beta=0.549753447$, window margin $2.7\cdot10^{-5}$) fails on $z$- and $k$-minimality (a non-minimal lattice point); (c) the selection logic ($z$-minimal per $(K_{\rm perp},k)$): all dead, the nearest failure $K_{\rm perp}=1$, $k=3$, $z=1$: $\beta=0.538141$, $0.0109$ below the window.
+\emph{Reading and limits:} the fibre-phase alternative is refuted (under stock + window); the previously implicit condition of the wall chain becomes explicit and forced: the background fibre phase does not couple to the meridian (it was tacit in k785 Q1).  The meridian rate is wall-internal --- k790 P2 is sharpened: not only is the structure carried on the tube, the background \emph{cannot} carry it.  The decoupling is paradox-free in a structure-friendly sense: the background phase could still exist globally --- only its coupling to the meridian is excluded by the window (at the selection bound $\beta=1/\sqrt2$ it degenerates with the sheet change).  Rest structure: forced monodromy structure + minimal variance ($K_{\rm perp}\neq 0$) + outcome-invariant rate $\{1,2\}$ + decoupling of the background phase (now explicit + forced) + carrier reading + bit H540.  The Wolfram counter-probe stood out at round end.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k791 = point 109).
+
+\subsection*{v5-r55 status}
+\label{subsec:v5-r55-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r55\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 109 (k791), the holonomy formula & $\Theta_H=2\pi\sin^2\chi$ derived exactly (cap flux, Stokes, Euler-1; $\times2$ carried); new, not stock; normalisation-independent verdict\\
+point 109 (k791), the outcome check & $\Theta_H=2\pi\beta^2=1.896640$ rad at the documented outcome; neither $0$ nor $\pi$ nor $\tau_0$ (mod $2\pi$); the coupled closure violated by $0.3019$ for both stock rates\\
+point 109 (k791), the scans & pure background closure: window exactly empty ($\beta\in\{0,\tfrac12,1/\sqrt2,\sqrt3/2,1\}$, none in the window); coupled chain empty; one raw member $(2,18,10)$ dead at $z$-/$k$-minimality; nearest selection failure $0.0109$ below the window\\
+decoupling of the background phase & explicit and forced (previously implicit in k785 Q1); the meridian rate is wall-internal\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r55 notes}
+\label{subsec:v5-r55-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k791\_\allowbreak faserphase\_\allowbreak meridianrate.py\allowbreak} with the \texttt{run/\allowbreak} output; the Wolfram catch-up list \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak NACHHOL\_\allowbreak WOLFRAM.md\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact + mpmath dps 80 + Fraction.  Limits: the holonomy formula is derived with the Euler-1 normalisation of the Hopf bundle (both normalisations checked, P2/P3); the refutation holds under stock + window; the date discrepancy (commit 9 December 2026, section heading 10 December 2026 in the OP1 notes) is documented as it stands; the Wolfram counter-probe completed on 10 December 2026 (PR \#899, Wolfram Language 15.0.1).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r55\_\allowbreak faserphase\_\allowbreak meridianrate\_\allowbreak widerlegt/\allowbreak}.
+\par}
+
+\subsection*{v5-r55 ledger and guard update}
+\label{subsec:v5-r55-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r55}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r55,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r55}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r56 Source-Only: Background-Phase Audit of the Wall, Part 2 --- Ring and Spinor (Point 110)}
+\addcontentsline{toc}{section}{v5-r56 Source-Only: Background-Phase Audit of the Wall, Part 2 - Ring and Spinor (Point 110)}
+\label{sec:v5-r56-hintergrundphasen-audit-ring-spinor}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r55 (Section~\ref{sec:v5-r55-faserphase-meridianrate-widerlegt}) killed the meridian direction of the background-phase attack; open remained the longitudinal direction (the ring itself, the other basic direction of the wall) and the half-integer coupling (the wall carries spin $\tfrac12$: H280, $e^{-\theta i/2}je^{\theta i/2}$; k781 P1 half-shift).  On 9 December 2026 (night; the section headings of the OP1 notes carry 10 December 2026) the computation k792 (point 110) closed both: the ring is automatically trivial for all Chern normalisations (it is the fibre over $\infty$), and the $L(2,1)$ variants and all half-integer couplings die at the window.  The $8$-fold audit (structure $\times$ coupling $\times$ loop) is completely dead --- the wall is background-free in both covering structures and both coupling levels.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r55, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r56 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layers v5-r48 to v5-r55) is used: the global Hopf connection $\alpha=\operatorname{Im}(\bar z_1dz_1+\bar z_2dz_2)$, smooth on all of $S^3$ ($F=\tfrac12\sin\theta\,d\theta\wedge d\phi$, $\int_{S^2}F=2\pi$, Euler $+1$); the ring core as the fibre over $\infty$ (k780 P1); the $L(2,1)$ variant (k780 P3: $S^3/\{\pm1\}=$ the Chern-2 bundle, the quotient fibre of half length, ring phase $\pi$); the doubled meridian lift (k781 P1, half-shift); the layer anchor $\sin^2\chi=\beta^2=0.301860$ (h354 (i-a)); the coupled scans $K_{\rm perp}r\pm f\sin^2\chi=z$ with $f\in\{\tfrac12,1,2\}$, both square branches ($\sigma=\pm1$), $K_{\rm perp}\in\{1,2\}$, $k=2\ldots60$, $z=1\ldots80$, the k790 filter.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r56 the ring and the spinor half-phases (point 110)}
+\label{subsec:v5-r56-audit2}
+
+\paragraph{Exploration v5-r56.1 (point 110, \texttt{k792\_\allowbreak faserphase\_\allowbreak laengsrichtung.py}; no advance note; dated 9 December 2026, night --- the OP1 notes carry the section heading 10 December 2026).  Exploration (exact, sympy + mpmath dps 80; not blind --- pre-registered criteria P0 to P5 in the script head).}
+Question: can the background phase couple to the wall along the ring, or with half-integer weight at the meridian?
+\emph{Pre-registered criteria:} P0 to P5 in the script head.
+\emph{Result:} P1 (exact), the fibre holonomy along the ring is $\oint\alpha=2\pi\equiv 0\pmod{2\pi}$, and $n\,\alpha$ likewise ($2\pi n\equiv 0$ for all $n\in\mathbb Z$) --- the ring is automatically trivial for all Chern normalisations, no window input needed; a second independent route for the k791 meridian phase: $\oint_C\alpha=2\pi\cos^2\chi\equiv\mp 2\pi\sin^2\chi\pmod{2\pi}$ (the identity $\cos^2\chi+\sin^2\chi=1$ exact), coinciding with the cap-flux route; the annulus Stokes $\oint_C\alpha-\oint_{\rm fibre}\alpha=-2\pi\sin^2\chi$ exact.  P2 (exact), the $L(2,1)$ phases: the quotient fibre has half length ($\psi\sim\psi+\pi$), so the ring phase is $\pi$ (non-trivial); the meridian lifts doubly (k781 P1, stock) with meridian phase $\mp 4\pi\sin^2\chi\approx 3.7933$ rad (neither $\equiv 0$ nor $\equiv\pi$); $\sin^2\chi=\beta^2=0.301860$.  P3 (exact), the ring couplings: the additive closure $K L+\phi_{\rm ring}\equiv\tau_0\pmod{2\pi}$ gives $\beta=2/(k+c-\phi/2\pi)$, hence the $k$-intervals $[4.49760,4.50230]$ for $\phi=\pi$ ($L(2,1)$ scalar \emph{and} $S^3$ spinor) and $[4.24760,4.25230]$ for $\phi=\pi/2$ ($L(2,1)$ spinor) --- no integer $k$ (margins $0.4976$/$0.2476$): both ring couplings empty.  P4 (exact), the meridian coupling scans: $K_{\rm perp}r\pm f\sin^2\chi=z$ with $f\in\{\tfrac12,1,2\}$, both square branches (verified symbolically in sympy), $K_{\rm perp}\in\{1,2\}$, $k=2\ldots60$, $z=1\ldots80$, the filter unchanged from k790: all 6 variants empty; $f=1$, $\sigma=+1$ reproduces the k791 P4b picture exactly (one raw window member $(K{=}2,k{=}18,z{=}10)$, dead at $z$-minimality --- the regression passes); $f=\tfrac12$: raw hits $(1,18,5)$ and $(2,11,6)$, dead at $z$-minimality; $f=2$: $(1,20,6)$ and $(2,12,7)$, dead at $z$-minimality; $\sigma=-1$: everywhere raw-empty.
+\emph{Reading and limits:} the 8-fold audit (structure $\times$ coupling $\times$ loop) is completely dead --- the wall chain is background-free in both covering structures ($S^3$ documented after k776; $L(2,1)=\mathbb{RP}^3$ as the open k780-P3 variant) and both coupling levels (scalar, spinor $\tfrac12$): the ring phase is structure-trivial (fibre) or dies at the window, the meridian phase dies at the window (k791) or in all half-integer and doubled variants.  The closures ($\Theta\equiv\pi$ at the meridian, $K L\equiv\tau_0$ along the ring) are purely wall-internal --- the k791 decoupling holds in all 8 combinations.  Corollary: the $(1,1)$ curve (light line, h352) combines both basic phases --- its background shares are covered by the same exclusions.  Rest structure unchanged (k791 state).  Limits: $L(2,1)$ is the open variant, not the documented structure; the spinor half-phases are computed under the natural $\tfrac12$ coupling (the only further natural step besides the integer one); the Wolfram counter-probe stood out at round end.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k792 = point 110).
+
+\subsection*{v5-r56 status}
+\label{subsec:v5-r56-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r56\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 110 (k792), the ring & automatically trivial for all Chern normalisations (the fibre over $\infty$); second independent route for the k791 meridian phase ($\oint_C\alpha=2\pi\cos^2\chi$)\\
+point 110 (k792), the $L(2,1)$ and spinor variants & ring phase $\pi$ and doubled meridian phase die at the window (no integer $k$, margins $0.4976$/$0.2476$); all half-integer/doubled meridian couplings empty (6/6); regression on k791 passed\\
+the 8-fold audit & completely dead: the wall is background-free in both structures and both coupling levels; the closures are purely wall-internal\\
+corollary & the $(1,1)$ light line is covered by the same exclusions\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r56 notes}
+\label{subsec:v5-r56-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k792\_\allowbreak faserphase\_\allowbreak laengsrichtung.py\allowbreak} with the \texttt{run/\allowbreak} output; the Wolfram catch-up list \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak NACHHOL\_\allowbreak WOLFRAM.md\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact + mpmath dps 80.  Limits: $L(2,1)$ is the open k780 variant, not the documented structure; the spinor half-phases are computed under the natural $\tfrac12$ coupling; the date discrepancy (commit 9 December 2026, section heading 10 December 2026 in the OP1 notes) is documented as it stands; the Wolfram counter-probe completed on 10 December 2026 (PR \#899, Wolfram Language 15.0.1).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r56\_\allowbreak hintergrundphasen\_\allowbreak audit\_\allowbreak ring\_\allowbreak spinor/\allowbreak}.
+\par}
+
+\subsection*{v5-r56 ledger and guard update}
+\label{subsec:v5-r56-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r56}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r56,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r56}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r57 Source-Only: The K-Scan --- the Ring Rate \texorpdfstring{\(K=2\)}{K=2} as the Minimal Viable Rate (Point 111)}
+\addcontentsline{toc}{section}{v5-r57 Source-Only: The K-Scan - the Ring Rate K = 2 as the Minimal Viable Rate (Point 111)}
+\label{sec:v5-r57-k-scan-ringrate}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r56 (Section~\ref{sec:v5-r56-hintergrundphasen-audit-ring-spinor}) closed the background audit.  In k790 the meridian rate $K_{\rm perp}$ had been freed (the k785 isotropy was set, outcome $\{1,2\}$ outcome-invariant), but the ring rate $K=2$ stayed fixed --- it sits in the k790 intervals as the factor 2 in the numerator.  On 10 December 2026 (00:16, commit k793) the computation k793 (point 111) freed the ring rate over the integers: $k=1,2,3$ carry no integer $K$, $k=4$ forces $K=2$ uniquely (exact margins thanks to a new irrationality lemma $c=\tau_0/2\pi\notin\mathbb Q$), the first re-hit comes only at $(K,k)=(41,75)$ --- $K=2$ is the minimal viable integer ring rate, and the settings H280/H283 become a consequence modulo the integrality reading and the minimality principle.  All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r56, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r57 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of the topology track (layers v5-r48 to v5-r56) is used: $c=\tau_0/(2\pi)$; the rate-generalised chain $\beta=K/(k+c)$ (the k784 relation $\beta=2r/(k+c)$ the special case $K=2$, $r=1$; the lattice depth $r=1$ anchored on the $K_{\rm perp}$ side, $K$-independent; the sheet row $n=2k$ exact under generalisation); the scan intervals $[w_1(k+c),\,w_2(k+c)]\cap\mathbb Z$ for $k=1\ldots2000$; the irrationality lemma $c\notin\mathbb Q$ via $\cos(\tau_0)=-7/11$ (sympy exact) and the integrality of $2\cos(2\pi q)$ for rational $q$; the depth $d=\tfrac12\ln 3$, the $m_W$ window, the viability condition $1-1/K_{\rm perp}<d$.  The Wolfram outputs are transferred by hand from the evaluator.
+
+\subsection*{v5-r57 the scan over the ring rate (point 111)}
+\label{subsec:v5-r57-k-scan}
+
+\paragraph{Exploration v5-r57.1 (point 111, \texttt{k793\_\allowbreak rate\_\allowbreak k\_\allowbreak scan.py}; no advance note; dated 10 December 2026, 00:16).  Exploration (exact, sympy + mpmath dps 80; not blind --- pre-registered criteria P0 to P5 in the script head).}
+Question: is $K=2$ a setting, or the minimal viable integer ring rate?
+\emph{Pre-registered criteria:} P0 to P5 in the script head.
+\emph{Result:} P0, controls plus the irrationality lemma (new, exact): $\cos(\tau_0)=\cos\bigl(2\arctan(3/\sqrt2)\bigr)=-7/11$ (sympy exact); if $\tau_0/\pi$ were rational, then $2\cos(\tau_0)=-14/11$, as $2\cos(2\pi q)=\zeta+\zeta^{-1}$ for rational $q$, would be an algebraic integer and rational, hence an integer --- contradiction; so $c=\tau_0/2\pi\notin\mathbb Q$.  $\beta^+=2/(4+c)$ to 30 digits $\ldots4768$; the k790 outcomes $(1,4,1)$ and $(2,4,2)$ outcome-invariant.  P1 (exact), the rate-generalised chain: $\beta=K/(k+c)$; the lattice depth $r=1$ is anchored on the $K_{\rm perp}$ side and $K$-independent (for every integer $K_{\rm perp}$ the minimal viable depth is $r=1$); the layer anchor h354 (i-a): $r=\beta R$, $r=1$ gives $L=2\pi/\beta$; the ring closure k581 $K L=2\pi k+\tau_0$ gives $\beta=K/(k+c)$; the sheet row holds generalised exactly as $n=2k$.  P2, the K-scan (exact): for $k=1\ldots2000$ the interval $[w_1(k+c),w_2(k+c)]\cap\mathbb Z$ --- $k=1,2,3$ empty (intervals $[0.3515,0.3520]$, $[0.9006,0.9018]$, $[1.4497,1.4515]$); $k=4$: exactly $\{2\}$ (interval $[1.998735,2.001320]$, margins $1.27\cdot10^{-3}$/$1.32\cdot10^{-3}$ --- exact, since the endpoints are irrational (P0) and the margins exceed the dps-80 error by far); no further hit for $k\le 20$; the first re-hit $(K,k)=(41,75)$ with $\beta=0.549302$; 1418 hits up to $k=2000$, dense only from window width $\sim1$ ($k\gtrsim1408$); in parallel without $K$-integrality: the continuous interval $[1.9987,2.0013]\ni 2$ (fit status as in k790).  P3, $K_{\rm perp}$ at the derived $k=4$: $z$-minimality at $r=1$ gives $1-1/K_{\rm perp}<d$, equivalently $K_{\rm perp}\le 2.219$, hence $\{1,2\}$ (k790 reproduced, now without a free $k$); the direction question (one rate against two --- H280 speaks of one) stays an open reading.
+\emph{Reading and limits:} $K=2$ is the minimal viable integer ring rate; $K=1$ is structurally dead (no integer $k$ in the window); $k=4$ is the minimal window-$k$ with an integer rate, and $K=2$ is unique there.  With $K=2$ the pitch H283 ($p=2\pi/K=\pi$) follows with it --- the two settings counted the same number twice.  The settings H280/H283 become a \emph{consequence} modulo (i) the integrality reading of the rate and (ii) the minimality principle that the chain already carries ($z$-minimality, $k$-minimality, minimal variance) --- the minimality principle is thereby the load-bearing selection axis of the wall chain.  Shortened rest structure against k792: monodromy structure (forced) + minimal variance (forced) + rate $K=2$ derived (new) + meridian rate $K_{\rm perp}\in\{1,2\}$ (direction question open) + decoupling (forced, k791 + k792) + carrier reading (carried) + bit H540 (open).  Limits: $K\in\mathbb Z$ is a reading, not derived (without it thin continuous $K$-intervals per $k$); the minimality continuation to $K$ is a principle step; the exotic solutions (from $(41,75)$) are formally alive and excluded only by minimality; the direction question stays open; the Wolfram counter-probe stood out at round end.  Register v5.12.0 unchanged, seed list unchanged ($6$, $1$, $8$); OP1 open; no H number (k793 = point 111).
+
+\subsection*{v5-r57 status}
+\label{subsec:v5-r57-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r57\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged\\
+point 111 (k793), the irrationality lemma & $c=\tau_0/2\pi\notin\mathbb Q$ exact (via $\cos(\tau_0)=-7/11$); the $k=4$ margins therefore exact statements\\
+point 111 (k793), the rate-generalised chain & $\beta=K/(k+c)$ exact; the depth $r=1$ $K_{\rm perp}$-anchored, $K$-independent; sheet row $n=2k$ generalised exact\\
+point 111 (k793), the K-scan & $k=1,2,3$ empty; $k=4$ forces $K=2$ uniquely (margins $1.27\cdot10^{-3}$/$1.32\cdot10^{-3}$); no further hit to $k=20$; first re-hit $(41,75)$; 1418 hits to $k=2000$, dense only from $k\gtrsim1408$\\
+H280/H283 & from setting to consequence modulo the integrality reading + the minimality principle (the load-bearing selection axis)\\
+direction question $K_{\rm perp}\in\{1,2\}$ & $\{1,2\}$ reproduced (k790, now without free $k$); one rate against two open (H280 speaks of one)\\
+OP1 to OP5, C5, C6/T2 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r57 notes}
+\label{subsec:v5-r57-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak op1\_\allowbreak topologie\_\allowbreak pruefung\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak}: \texttt{k793\_\allowbreak rate\_\allowbreak k\_\allowbreak scan.py\allowbreak} with the \texttt{run/\allowbreak} output; the Wolfram catch-up list \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/\allowbreak NACHHOL\_\allowbreak WOLFRAM.md\allowbreak}.  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}.
+Tools: sympy exact + mpmath dps 80; the integrality of the scan results is secured by the irrationality lemma against the dps error.  Limits: $K\in\mathbb Z$ is a reading; the minimality continuation to $K$ is a principle step; the exotics from $(41,75)$ on are excluded only by minimality; the Wolfram counter-probe stood out at round end (completed on 10 December 2026, PR \#899, Wolfram Language 15.0.1; the partial probe \texttt{k793\_\allowbreak k795\_\allowbreak wolfram\_\allowbreak teilprobe.wl\allowbreak} covers $k793$ to $k795$).  The layer itself contains no computation of its own.
+Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r57\_\allowbreak k\_\allowbreak scan\_\allowbreak ringrate/\allowbreak}.
+\par}
+
+\subsection*{v5-r57 ledger and guard update}
+\label{subsec:v5-r57-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r57}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r57,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r57}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

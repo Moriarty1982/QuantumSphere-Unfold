@@ -1,7 +1,7 @@
 \section{Answers to the exercises}\label{app:answers}
 
 Answers marked \emph{Check} name a command or request and the outcome we obtained on 29 November 2026 (for the checks added in
-version~1.1.0, and for those repeated then, on 30 November 2026; for the checks added in version~1.2.0 on 2 December 2026; for those added in version~1.3.0 on 4 December 2026; for those added in version~1.4.0 on 5 December 2026; for those added in version~1.5.0 on 7 December 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
+version~1.1.0, and for those repeated then, on 30 November 2026; for the checks added in version~1.2.0 on 2 December 2026; for those added in version~1.3.0 on 4 December 2026; for those added in version~1.4.0 on 5 December 2026; for those added in version~1.5.0 on 7 December 2026; for those added in version~1.6.0 on 10 December 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
 \texttt{--db}. A receipt hash depends on the context and the implementation; the outcome and the result do not.
 
 \newcommand{\anslist}[1]{\par\medskip\noindent\textbf{Section~\ref{#1}.}\begin{enumerate}[label=\textbf{\ref{#1}.\arabic*.},leftmargin=3.2em,itemsep=2pt]}
@@ -229,7 +229,19 @@ python -m qam.recipes.prediction_register verify
 The comparison is expected to report all 27 entries unchanged, none changed, new or withdrawn, an empty list of changed dependency rows
 and \texttt{consistent: true}, with both registers \texttt{frozen\_ok}; the table of changes records only restated descriptions with the
 reason \emph{model progress} and \texttt{values\_change: false}. The second command checks the register files, their frozen hashes and their QAM
-records. The latest register, and with it the default of the entry listing, is v5.12.0; the default of the comparison is v5.11.0 against v5.12.0.
+records.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.research_mcp compare-registers \
+    '{"previous": "v5.12.0", "current": "v5.13.0"}'
+python -m qam.recipes.prediction_register verify
+\end{lstlisting}
+The comparison is expected to report all 27 entries unchanged, none changed, new or withdrawn, an empty list of changed dependency rows
+and \texttt{consistent: true}, with both registers \texttt{frozen\_ok}; the table of changes has five rows, each with the reason \emph{model
+progress} and \texttt{values\_change: false}: three record the explorations and the independent verification of the machine constants, and
+two restate that the seed list and every row are unchanged. The second command checks the
+register files, their frozen hashes and their QAM records. The latest register, and with it the default of the entry listing, is v5.13.0;
+the default of the comparison is v5.12.0 against v5.13.0.
 \item The protocol layer refuses the call with an error that names the missing field (\texttt{request.mask\_union.right}); no MML
 request is built and nothing is run. \emph{Check:} \texttt{python -B mcp/check\_typed\_stdio.py} requires this refusal, together with
 refusals for an unknown operation, a wrong type and an unknown field, and ends with ``typed QAM stdio: release verification, MMA receipts,
