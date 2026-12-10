@@ -510,3 +510,45 @@ verschiebt C_req um ≥ 4,9 % und gibt die Prozent-Präzision der p=1-Übereinst
 
 Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert;
 nächste freie Nummern H544, k802, Punkt 119.
+
+## Nachtrag (10.12.2026): Runde v5-r65 — Rechnung k802 — Nullmodell-Behandlung der Gestalt-Voröffnungen: sie lösen sich auf, kein Bestands-Posten trifft (C) UND (S) (Punkt 119)
+
+Anschluss an k801 Ergebnis 3 ("weiter"): die 16 stabilen C_req(p)-Werte werden gegen den
+VOLLEN k798-Kandidatenpool mit derselben Maschine bewertet — k798 wird als Modul importiert
+(dieselben Objekte, keine Kopie).
+
+### Rechnung 10 (k802): volle-Pool-Prüfung der zweidimensionalen Bedingung
+
+Skript `k802_nullmodell_gestalt.py`, Ausgabe `run/k802_out.txt` (Vorab-Protokoll N1–N8 im
+Skriptkopf; RAM-Check 9,0/31,1 GB; Tore wie k798: d=0, σ-Tor, p-Tor p ≤ 0,05; NEU:
+Bonferroni-Familienkorrektur über die 16 Ziele, α′ = 0,05/16 ≈ 0,0031). V0 (11 Prüfungen,
+0 FAIL): Pool-Reproduktion **exakt 3589** Klassen-C-Kandidaten (6854 Dateien, 652114 Zeilen —
+Korpus seit k798 unverändert), k798-Anker-Regression 4/4 mit exakten p-Werten (0,615/0,305/
+0,199/0,117), k801-C_req-Regression 16/16, (S)-Flags 16/16.
+
+**Ergebnis 1 — die k801-Voröffnungen lösen sich auf.** Im vollen Pool liegen NÄHERE
+Kandidaten als die vier Anker: Var a ε=½ p=4 → 0,0617 (d = 2,5·10⁻⁴, **p = 0,436**); p=2 →
+0,035 (d = 3,5·10⁻⁴, **p = 0,537**) — lokaldichte-kompatibel, rauschkompatibel. Die
+4-Anker-Abstände 4,91 %/6,98 % waren ein Artefakt des kleinen Anker-Sets.
+
+**Ergebnis 2 — genau ein roher p-Tor-Treffer, erwartungskonform.** Var a ε=1, p=4
+(C_req = 0,294085): die Dezimalzahl 0,2941 aus einer Eigenwert-Tabelle (k658_out.txt,
+H428-Zweig, Maschinen-Ausgabe — kein Wörterbuch-Posten, Grenze k798-V7). Kein
+Bonferroni-Bestehen. Rausch-Erwartung: 0,0513 rohe Treffer pro Ziel × 16 ≈ **0,82**;
+beobachtet 1. Look-elsewhere: 16 × 3589 = 57 424 Vergleiche. Dazu 59 σ-Voröffnungen
+(k798-Präzedenz: sämtlich Artefakte).
+
+### Urteil der Runde
+
+1. **Kein Bestands-Posten trifft (C) UND (S).** Die zweidimensionale Schließungsbedingung
+   ist im Bestand unerfüllt — die H543-Lücke ist jetzt in BEIDEN Dimensionen geprüft und
+   unbesetzt. Damit ist der Kondensat-Kanal (k796–k800) UND die Gestalt-Erweiterung
+   (k801–k802) vollständig negativ abgeschlossen.
+2. **Eine schließende Struktur muss Neues sein:** neuer Wörterbuch-Posten T_U,
+   Wand-Dynamik (β, Kanal iii) oder eine dokumentierte neue Gestalt — jeweils
+   **Nutzer-Entscheidung** (neue Posten/Registrierungen).
+3. Die H543-Berichtigung (Stabilitäts-Zusatz aus k801) steht weiterhin aus — dieselbe
+   Nutzer-Entscheidung wie in v5-r63/r64 angezeigt.
+
+Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert;
+nächste freie Nummern H544, k803, Punkt 120.

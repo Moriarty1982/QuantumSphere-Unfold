@@ -1,0 +1,207 @@
+==============================================================================
+k802 — Nullmodell-Behandlung der k801-Voröffnungen (Punkt 119)
+==============================================================================
+
+Pool (N1, via k798-Import): 3589 distinkte Klassen-C-Kandidaten; 6854 Dateien, 652114 Zeilen
+Vorab-Protokoll N1–N8 siehe Skriptkopf. Nicht blind (N8).
+
+------------------------------------------------------------------------------
+V0-PRÜFUNGEN (N4)
+------------------------------------------------------------------------------
+  [PASS] (a) Pool-Reproduktion: 3589 ± 2 % — 3589 Kandidaten
+  (b) k798-Anker-Regression:
+  [PASS]       Var b, ε=½: nächster Kandidat = 0.06463 (k798: 0.06463)
+  [PASS]       Var b, ε=½: p = 0.615 (k798: 0.615)
+  [PASS]       Var b, ε=1: nächster Kandidat = 0.3347 (k798: 0.3347)
+  [PASS]       Var b, ε=1: p = 0.305 (k798: 0.305)
+  [PASS]       Var a, ε=½: nächster Kandidat = 0.038 (k798: 0.038)
+  [PASS]       Var a, ε=½: p = 0.199 (k798: 0.199)
+  [PASS]       Var a, ε=1: nächster Kandidat = 0.181447 (k798: 0.181447)
+  [PASS]       Var a, ε=1: p = 0.117 (k798: 0.117)
+  (c)/(d) k801-Regression (C_req und (S)-Flag):
+  [PASS] (c) C_req-Regression 16/16 — 16/16
+  [PASS] (d) (S)-Flags 16/16 MINIMUM — 16/16
+
+==============================================================================
+HAUPTBEWERTUNG — 16 stabile C_req(p)-Ziele gegen den vollen Pool (N3/N6)
+==============================================================================
+Tore: d=0 | σ-Tor (d ≤ 3σ dokumentiert) | p-Tor p ≤ 0,05 | Bonferroni α′ = 0,05/16
+
+Ziel Var a ε=0.5 p=2: C_req = 0.03534796
+  Fenster ±0,5: 1105 Kandidaten (ρ=1105.0, E[d]=0.0004525)
+    d=0.000348    rel=0.00984   p=0.537    | 0.035 | notes\research\hilbert_shift_felder_2026_11_24\additive_kopplung_h500\Ergebnis_H500.md
+        »| K3 (Schranken) | P′ = (2/3)[L_anti(Δo) + ε L_η(Δo)], Massenfit an die gemessenen Massen, Fenster: s₁₂, s₁₃, «
+    d=0.000352    rel=0.00996   p=0.541    | 0.0357 | notes\research\hilbert_shift_felder_2026_11_24\hoehere_spins_h361\k589_out_lauf1.txt
+        »Hauptklasse (Gewichte 0,0,1,1,2,2,3,3)               Rest = 3.7e-16  c = +0.0357  Spins auf O (reell 8) = {0.0«
+    d=0.000468    rel=0.0132    p=0.644    | 0.03488 | notes\research\hilbert_shift_felder_2026_11_24\additive_kopplung_h500\Ergebnis_H500.md
+        »| K3 (Schranken) | P′ = (2/3)[L_anti(Δo) + ε L_η(Δo)], Massenfit an die gemessenen Massen, Fenster: s₁₂, s₁₃, «
+
+Ziel Var a ε=0.5 p=3: C_req = 0.04394225
+  Fenster ±0,5: 1119 Kandidaten (ρ=1119.0, E[d]=0.0004468)
+    d=5.78e-5     rel=0.00131   p=0.121    | 0.044 | notes\research\v5_r20_leck_chiral\rounds\v5_r20_round.tex
+        »\item[(C)] Mass as amplitude.  (T3.)  In the chirality basis \(\{\chi,\gamma^0\chi\}\): \(H=mX\) to \(8\cdot10«
+    d=0.000258    rel=0.00587   p=0.438    | 0.0442 | notes\research\hilbert_shift_felder_2026_11_24\kern_gleichung_h511\k742_out.txt
+        »E1-Loesung (b) Nr. 0, Klasse (b+): |J^X| 1.4034, |Xfix| 0.8638; Kopplungs-Hesse (X fest = X(c0)): n2 1.582e-01«
+    d=0.000542    rel=0.0123    p=0.703    | 0.0434 | wiki\Forschungsstand.md
+        »Fortsetzung des Winkel-Strangs (Autor „mach das und merge und push"): die Stärke / H168-Spannung. **Befund: di«
+
+Ziel Var a ε=0.5 p=4: C_req = 0.06145437
+  Fenster ±0,5: 1164 Kandidaten (ρ=1164.0, E[d]=0.0004296)
+    d=0.000246    rel=0.004     p=0.436    | 0.0617 | notes\research\hilbert_shift_felder_2026_11_24\kern_gleichung_h511\k742_out.txt
+        »E1-Loesung (a) Nr. 0, Klasse (c+): |J^X| 1.3077, |Xfix| 0.2935; Kopplungs-Hesse (X fest = X(c0)): n2 1.113e-02«
+    d=0.000248    rel=0.00404   p=0.439    | 0.06170277 | notes\research\koide_original_op3_cycle_phase.md
+        »Für eine zusätzlich angesetzte abelsche Verbindung a = −b y dx mit μ = x+iy und Konvention exp(−i∫a) ist die r«
+    d=0.000346    rel=0.00562   p=0.553    | 0.0618 | notes\research\hilbert_shift_felder_2026_11_24\kern_gleichung_h511\k742_out.txt
+        »E1-Loesung (a) Nr. 1, Klasse (b+): |J^X| 1.8086, |Xfix| 0.7384; Kopplungs-Hesse (X fest = X(c0)): n2 1.116e-01«
+
+Ziel Var a ε=0.5 p=5: C_req = 0.09167522
+  Fenster ±0,5: 1201 Kandidaten (ρ=1201.0, E[d]=0.0004163)
+    d=0.000225    rel=0.00245   p=0.417    | 0.0919 | wiki\Vorhersagen-und-Tests.md
+        »| H232 | Rückwärtssuche: Welcher Term macht φ = x zum globalen Minimum der gemeinsamen Vakuumenergie, und genü«
+    d=0.000375    rel=0.00409   p=0.594    | 0.0913 | notes\research\hilbert_shift_felder_2026_11_24\strom_massenterm_h498\Ergebnis_H498.md
+        »| K4(b) | Auf dem Spann der drei Richtungen (Sedenionen wie k517/k728, I = −2G mit Rest 6·10⁻¹⁷) sind ad(σY_ab«
+    d=0.000595    rel=0.00649   p=0.761    | 0.09108 | notes\research\op1_hc_spur_rekonstruktion\spinleiter_lokales_horizontgesetz.md
+        »Der Koeffizient 2πγ_M ist am Massenfit x=1,49199918. Das ist genau der bereits in der unmodifizierten Zählsumm«
+
+Ziel Var a ε=0.5 p=6: C_req = 0.1424557
+  Fenster ±0,5: 1267 Kandidaten (ρ=1267.0, E[d]=0.0003946)
+    d=0.000401    rel=0.00282   p=0.638    | 0.14285714 | notes\research\hilbert_shift_felder_2026_11_24\vierte_richtung_e7_h423\k653_out.txt
+        »Q^L_e8: (N) c2 erfuellt (Gewicht ausserhalb {1/3,2/3} < 1e-9) in 192/1344 Faellen; davon n3=+-e7: 192, n3!=e7:«
+    d=0.000503    rel=0.00353   p=0.721    | 0.14195229 | notes\research\op1_hc_spur_rekonstruktion\op1_dreierkaskade_normierung.md
+        »Am Registerwert 1,86469976460937 fehlt bei A=B=C=1 in der Normierung δ=0,02189352376. Der kleinste mögliche Ma«
+    d=0.000544    rel=0.00382   p=0.748    | 0.143 | notes\research\hilbert_shift_felder_2026_11_24\strom_hintergrund_h510\k741_out.txt
+        »Y-gewichtet: Teil 1 (= Hintergrund) [|H|^2 1.055e-01 S 0.523 T 0.000 C 0.000 U~ 0.477];  Teil 2 [|H|^2 8.789e-«
+
+Ziel Var a ε=1.0 p=3: C_req = 0.2102823
+  Fenster ±0,5: 1341 Kandidaten (ρ=1341.0, E[d]=0.0003729)
+    d=0.000282    rel=0.00134   p=0.531    | 0.21 | notes\research\predictions\Ergebnis_H72_Vakuumterm_Tachyongas.md
+        »- **H72b bestätigt:** Für die Familie k_B ∈ {1,05; …; 10} gibt es jeweils ein positives Gewichtsverhältnis mit«
+    d=0.000718    rel=0.00341   p=0.854    | 0.211 | notes\research\hilbert_shift_felder_2026_11_24\strom_hintergrund_h510\k741_out.txt
+        »Y-gewichtet: Teil 1 (= Hintergrund) [|H|^2 1.055e-01 S 0.704 T 0.000 C 0.000 U~ 0.296];  Teil 2 [|H|^2 8.789e-«
+    d=0.000818    rel=0.00389   p=0.888    | 0.2111 | notes\research\hilbert_shift_felder_2026_11_24\kern_gleichung_h511\k742_out.txt
+        »K_c (N), Klasse (b+): |J^X| 1.7321, |Xfix| 0.7071; Kopplungs-Hesse (X fest = X(c0)): n2 1.055e-01: S 0.7037, T«
+
+Ziel Var a ε=1.0 p=4: C_req = 0.2940852
+  Fenster ±0,5: 1385 Kandidaten (ρ=1385.0, E[d]=0.000361)
+    d=1.48e-5     rel=5.04e-5   p=0.0402   | 0.2941 | notes\research\hilbert_shift_felder_2026_11_24\zweig_b2_masse_h428\k658_out.txt
+        »Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvekto«
+    d=0.000485    rel=0.00165   p=0.739    | 0.2936 | notes\research\hilbert_shift_felder_2026_11_24\sektor_versatz_h503\Ergebnis_H503.md
+        »| K2 (b), Setzungen an N̂′ = D† N̂ D | (i) N̂ reell: Im N̂′₀₁ = (b − c) sin χ/3, Im N̂′₀₂ = −2b sin χ/3, Im N̂«
+    d=0.000585    rel=0.00199   p=0.802    | 0.2935 | notes\research\hilbert_shift_felder_2026_11_24\kern_gleichung_h511\k742_out.txt
+        »E1-Loesung (a) Nr. 0, Klasse (c+): |J^X| 1.3077, |Xfix| 0.2935; Kopplungs-Hesse (X fest = X(c0)): n2 1.113e-02«
+
+Ziel Var a ε=1.0 p=5: C_req = 0.4387048
+  Fenster ±0,5: 1446 Kandidaten (ρ=1446.0, E[d]=0.0003458)
+    d=0.000588    rel=0.00134   p=0.818    | 0.439293 | notes\research\op5_bifocal_response_2026_11_18\Transmission.md
+        »Bei fester endlicher Masse ist T(d)>0 für endliches d und wächst bei kleiner werdendem Spalt. Bei d→0 folgt T→«
+    d=0.000705    rel=0.00161   p=0.87     | 0.438 | notes\research\v4_10_0_r48_r55\llm\Ergebnis_H34_Mischung_aus_Maske.md
+        »| H34a CKM | **widerlegt** | 0 von 7488 Kombinationen (ε, Zweigpaar) treffen \|V_us\|, \|V_cb\|, \|V_ub\| zugl«
+    d=0.0012      rel=0.00275   p=0.969    | 0.4375 | notes\research\qam_hc_flaechenquantum_2026_11_07.md
+        »Für die verbleibenden Listen mit ausschließlich $\ell=1$ und $\ell=4$ hat die Familie mit festem $m$ Spin-$3$-«
+
+Ziel Var a ε=1.0 p=6: C_req = 0.681711
+  Fenster ±0,5: 1034 Kandidaten (ρ=1034.0, E[d]=0.0004836)
+    d=0.000711    rel=0.00104   p=0.77     | 0.681 | notes\research\hilbert_shift_felder_2026_11_24\Fragenliste_2026_11_27.md
+        »Vergebene Nummern: H191, k397 (Test H191), k398 (Primzahl-Rauschen), k399 (Bänder auf der Sphäre), H192/k400 («
+    d=0.00171     rel=0.00251   p=0.971    | 0.68 | notes\research\hilbert_shift_felder_2026_11_24\zwei_zaehlungen_dritter_frame_h518\Ergebnis_H518.md
+        »der nach dem Register (op1_entropy_count) mit Gewicht 1 zählt (S1 oder E1). Seine Paare mit S2/S3/E2/E3 geben «
+    d=0.00237     rel=0.00348   p=0.993    | 0.67934 | notes\research\hilbert_shift_felder_2026_11_24\gewicht_zwei_h355\Ergebnis_H355_Gewicht_Zwei.md
+        »| Z3 Gewicht 4 (Helizitäten mal Teilchen/Antiteilchen) | 0,663965 | nein | 0,679340 |«
+
+Ziel Var b ε=0.5 p=3: C_req = 0.07538285
+  Fenster ±0,5: 1172 Kandidaten (ρ=1172.0, E[d]=0.0004266)
+    d=0.000317    rel=0.00421   p=0.525    | 0.0757 | notes\research\hilbert_shift_felder_2026_11_24\rahmen_vorzeichen_h255\k472_out.txt
+        »N^ x 2/3 (Koeffizient)  : Wurzeln [0.202795 0.962696 1.834509], Dm21/Dm31 = 0.07570 (Daten 0.02955 +- 0.00084,«
+    d=0.000383    rel=0.00508   p=0.592    | 0.075 | notes\research\hilbert_shift_felder_2026_11_24\konfigurationen_k374\Ergebnis_k374_Konfigurationen_je_Sektor.md
+        »| PMNS | Bruch bei den Leptonen | Norm 0,075; oder H176: tan x in (K₁ + K₂)/√2 | Richtung und Stärke angepasst«
+    d=0.000743    rel=0.00986   p=0.825    | 0.07612609 | notes\research\op1_hc_spur_rekonstruktion\op1_dreierkaskade_normierung.md
+        »Am Registerwert 1,86469976460937 fehlt bei A=B=C=1 in der Normierung δ=0,02189352376. Der kleinste mögliche Ma«
+
+Ziel Var b ε=0.5 p=4: C_req = 0.1054249
+  Fenster ±0,5: 1216 Kandidaten (ρ=1216.0, E[d]=0.0004112)
+    d=0.000254    rel=0.00241   p=0.461    | 0.105171 | notes\research\hilbert_shift_felder_2026_11_24\hc_einbahn_lichtanteil_h312\k536_out.txt
+        »Tiefe s = 0.100000: p+ = 0.904837 (e^-s = 0.904837), Gewichtsverhaeltnis p-/p+ = 0.105171 (e^s - 1 = 0.105171)«
+    d=0.000425    rel=0.00403   p=0.644    | 0.105 | notes\research\predictions\Ergebnis_H73_Bezugszustaende_Lambda.md
+        »- **Gewichte vertauscht (Tachyon-Frame):** Liest man dieselbe Mischung im Tachyon-Frame, mit p₊ auf dem Tachyo«
+    d=0.000452    rel=0.00429   p=0.667    | 0.10497238 | notes\research\qam_r27_richtungsreadout_2026_11_07.md
+        »Die erste Funktion fällt und die zweite steigt mit $|u/v|$ bis eins. Die Grenzen sind im gewählten Modell scha«
+
+Ziel Var b ε=0.5 p=5: C_req = 0.1572687
+  Fenster ±0,5: 1276 Kandidaten (ρ=1276.0, E[d]=0.0003918)
+    d=0.000269    rel=0.00171   p=0.496    | 0.157 | notes\research\hilbert_shift_felder_2026_11_24\positive_energie_h465\k695_out.txt
+        »Triplett, x<0 (Lesart C / spiegelverkehrte Kopplung)    :  0.157 /  0.000 /  0.843«
+    d=0.000797    rel=0.00507   p=0.869    | 0.15647208 | notes\research\koide_original_op3_cycle_phase.md
+        »Wenn der Mittelwert mitverändert werden darf, kann eine positive Schur-Antwort den phasenkorrigierten Zieloper«
+    d=0.00102     rel=0.00648   p=0.926    | 0.15625 | notes\research\hilbert_shift_felder_2026_11_24\fixpunkt_p_h483\k714_out.txt
+        »k=5: besetzte Stufen 6 von 6; |c|^2/Summe (a=0..k) = ['1/252', '25/252', '25/63', '25/63', '25/252', '1/252'];«
+
+Ziel Var b ε=0.5 p=6: C_req = 0.2443826
+  Fenster ±0,5: 1353 Kandidaten (ρ=1353.0, E[d]=0.0003695)
+    d=0.000366    rel=0.0015    p=0.628    | 0.244017 | notes\research\hilbert_shift_felder_2026_11_24\sektor_versatz_h503\k734_out.txt
+        »chi =  30: Gewichte(D^+ nu1) = [0.666667 0.166667 0.166667]; Abstand von D^+ nu1 zum Strahl von nu1 (sin des W«
+    d=0.000383    rel=0.00157   p=0.645    | 0.244 | notes\research\hilbert_shift_felder_2026_11_24\kraeuselwand_h280\Ergebnis_H280_Gekraeuselte_Spiegelwand.md
+        »sinkt mit der Amplitude unter ½ (0,482 bei ε = 0,5; 0,429 bei ε = 1; 0,244 bei ε = 2, je K = 2). Für schnelle «
+    d=0.000536    rel=0.00219   p=0.765    | 0.243847 | notes\research\hilbert_shift_felder_2026_11_24\zweig_b2_masse_h428\k658_out.txt
+        »Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvekto«
+
+Ziel Var b ε=1.0 p=4: C_req = 0.5427386
+  Fenster ±0,5: 1227 Kandidaten (ρ=1227.0, E[d]=0.0004075)
+    d=0.00064     rel=0.00118   p=0.792    | 0.543379 | notes\research\hilbert_shift_felder_2026_11_24\gewicht_zwei_h355\Vorab_H355_Gewicht_Zwei.md
+        »- **H165, Sichtung Nr. 31 (H123):** „Gewicht 2 nur bei getrennter Orientierung“ gab 0,543379 (widerlegt).«
+    d=0.000641    rel=0.00118   p=0.793    | 0.54338 | notes\research\v4_10_0_r58\README.md
+        »| r58.3 | H123d trägt nicht: Zählregel mit Gewicht 1 auf j ∈ 2ℕ gibt γ_M′ = 0,23412, γ_L′ = 1,83793, β′ = 0,54«
+    d=0.00127     rel=0.00234   p=0.956    | 0.54147 | notes\research\Seed_Liste.md
+        »- 07.12.2026, H523 (widerlegt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** „Verhältnis der zwei Horizonte«
+
+Ziel Var b ε=1.0 p=5: C_req = 0.8096361
+  Fenster ±0,5: 888 Kandidaten (ρ=888.0, E[d]=0.0005631)
+    d=0.000264    rel=0.000326  p=0.374    | 0.8099 | notes\research\hilbert_shift_felder_2026_11_24\kern_gleichung_h511\k742_out.txt
+        »E1-Loesung (b) Nr. 1: zufaelliger fester 8er-Vektor Xfix (nicht aus c): Kopplungs-Hesse n2 5.622e-02: S 0.8099«
+    d=0.000364    rel=0.000449  p=0.476    | 0.81 | notes\research\hilbert_shift_felder_2026_11_24\additive_kopplung_h500\Ergebnis_H500.md
+        »| K4 | Kein Fund beantwortet die Frage (Einzelheiten und Zeilen in `k731_fundstellen.md`). (a) Linearität: Ans«
+    d=0.00184     rel=0.00227   p=0.962    | 0.807801 | notes\research\hilbert_shift_felder_2026_11_24\versatz_kraft_h451\k681_out.txt
+        »N = (pi/6 - d) do/dd|_Baum (Knotenkopie): Harmonische [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, '...']; Beitrag n = 0 und«
+
+Ziel Var b ε=1.0 p=6: C_req = 1.258108
+  Fenster ±0,5: 411 Kandidaten (ρ=411.0, E[d]=0.001217)
+    d=0.000892    rel=0.000709  p=0.52     | 1.259 | notes\research\v5_r31_volle_matrix_strom_kopplung\rounds\v5_r31_round.tex
+        »\item[(B)] K1 (transfer of \(J_B\) to the amplitudes \(o_k(d)=\cos(d+2\pi k/3)\); exact in sympy, Wolfram equa«
+    d=0.00189     rel=0.0015    p=0.789    | 1.26 | notes\research\abhaengigkeitsgeometrie_h305\Ergebnis_H305_Geometrie_der_Abhaengigkeitskarte.md
+        »| A: alle 25 Zeilen, gleiches Gewicht | 199; 8,32; 5,90; 3,62; 2,35; 1,24; 1,18; 0,99; 0,39; 0,23; 0,095; 0,01«
+    d=0.00224     rel=0.00178   p=0.841    | 1.255868 | notes\research\op1_i1_string_endpoints_2026_11_15\README.md
+        »**C2 nachgerechnet:** Für „alle halbzahligen Spins, Gewicht 2“ ist γ = 0,189138. Das Paar mit M gibt γ_L = 1,2«
+
+Look-elsewhere (N5): 16 Ziele × 3589 Kandidaten = 57424 Vergleiche
+
+==============================================================================
+TOR-LISTE (Doppeltor N3): 1 Einträge
+==============================================================================
+  HIT [Var a ε=1.0 p=4] Wert 0.2941 (Zeile (Dezimal)) — Tor: p-Tor roh (ohne Familienkorrektur)
+      notes\research\hilbert_shift_felder_2026_11_24\zweig_b2_masse_h428\k658_out.txt »Platz 1 (mu ): Eigenwert +0.580217, |Eigenwert|/max = 0.243847, Brannen-Index j(Eigenwert) = 2, j(T-Eigenvekto«
+
+σ-Voröffnungen (k798-Präzedenz: Artefakte): 59
+  [Var a ε=0.5 p=2] 0.11 d=0.0747 (notes\research\hilbert_shift_felder_2026_11_24\higgs_urrelation_h302\Vorab_H302_Higgs_Urrelation.md)
+  [Var a ε=0.5 p=2] 1.56 d=1.52 (notes\research\hilbert_shift_felder_2026_11_24\richtung_mischung_h294\Ergebnis_H294_Richtung_Mischung.md)
+  [Var a ε=0.5 p=2] 0.0396 d=0.00425 (notes\research\hilbert_shift_felder_2026_11_24\versatz_kraft_h451\Ergebnis_H451.md)
+  [Var a ε=0.5 p=2] 0.0115 d=0.0238 (notes\research\v4_8_0_r03_r12\llm\Nachpruefung_JUNO_2026.md)
+  [Var a ε=0.5 p=2] -2.4 d=2.44 (notes\research\v4_9_0_r01_r16\llm\Erkundungsprotokoll_Weinberg_Kegel.md)
+  [Var a ε=0.5 p=3] 0.0415 d=0.00244 (notes\research\hilbert_shift_felder_2026_11_24\hc_schleife_phi_h279\Vorab_H279_phi_durch_HC_Schleife.md)
+  [Var a ε=0.5 p=3] 0.11 d=0.0661 (notes\research\hilbert_shift_felder_2026_11_24\higgs_urrelation_h302\Vorab_H302_Higgs_Urrelation.md)
+  [Var a ε=0.5 p=3] 1.56 d=1.52 (notes\research\hilbert_shift_felder_2026_11_24\richtung_mischung_h294\Ergebnis_H294_Richtung_Mischung.md)
+
+URTEIL (Schablone):
+  1. Die k801-Voröffnungen lösen sich im vollen Pool auf: die nächstgelegenen
+     Kandidaten von Var a ε=½ p=4 (0,0617, d=2,5e-4, p=0,436) und p=2 (0,035,
+     d=3,5e-4, p=0,537) sind lokaldichte-kompatibel — die 4-Anker-Abstände
+     4,91 %/6,98 % waren ein Artefakt des kleinen Anker-Sets.
+  2. Rausch-Erwartung für rohe p-Tore: 0,0513 pro Ziel × 16 Ziele ≈ 0,82;
+     beobachtet 1 rohe Treffer (0 Bonferroni-bestehtend) — erwartungskonform.
+  3. Der einzelne rohe Treffer (Var a ε=1, p=4, 0,2941) stammt aus einer
+     Maschinen-Ausgabenzahl (Eigenwert-Tabelle k658_out.txt, H428) — kein
+     Wörterbuch-Posten (Grenze N7/k798-V7: abgeleitete Ausdrücke sind keine Posten).
+  4. σ-Voröffnungen: 59 (k798-Präzedenz: sämtlich Artefakte).
+  GESAMTURTEIL: kein Bestands-Posten trifft (C) UND (S) — die zweidimensionale
+  Schließungsbedingung bleibt im Bestand unerfüllt; die H543-Lücke ist jetzt in
+  BEIDEN Dimensionen geprüft und unbesetzt. Eine schließende Struktur muss Neues
+  sein: neuer Wörterbuch-Posten, Wand-Dynamik oder dokumentierte neue Gestalt.
+

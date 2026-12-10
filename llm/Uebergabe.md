@@ -1,4 +1,32 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r65: k802 Nullmodell-Behandlung — die Gestalt-Voröffnungen lösen sich auf, kein Bestands-Posten trifft (C) UND (S) (Punkt 119) · Mistral-Vibe-Session
+
+- **Anschluss:** „weiter“ nach v5-r64 — die 16 k801-stabilen C_req(p)-Werte wurden gegen
+  den VOLLEN k798-Pool bewertet; k798 dafür als Modul importiert (dieselbe Maschine,
+  keine Kopie — Pool-Identität per V0 geprüft).
+- **V0 (11 Prüfungen, 0 FAIL):** Pool exakt 3589 Klassen-C-Kandidaten (6854 Dateien,
+  652114 Zeilen — Korpus seit k798 unverändert); k798-Anker-Regression 4/4 mit exakten
+  p-Werten (0,615/0,305/0,199/0,117); k801-C_req-Regression 16/16; (S)-Flags 16/16.
+- **Ergebnis 1 — k801-Voröffnungen aufgelöst:** volle-Pool-nächste Kandidaten sind
+  näher als die 4 Anker und rauschkompatibel: Var a ε=½ p=4 → 0,0617 (p = 0,436),
+  p=2 → 0,035 (p = 0,537). Die Anker-Abstände 4,91 %/6,98 % waren Anker-Set-Artefakt.
+- **Ergebnis 2 — 1 roher p-Tor, erwartungskonform:** Var a ε=1 p=4 (C_req 0,294085):
+  0,2941 aus einer Eigenwert-Tabelle (k658_out.txt, H428 — Maschinen-Ausgabe, kein
+  Wörterbuch-Posten nach k798-V7); kein Bonferroni-Bestehen (α′ = 0,0031);
+  Rausch-Erwartung 0,82 rohe Treffer (0,0513 pro Ziel × 16), beobachtet 1.
+  Look-elsewhere: 57 424 Vergleiche; 59 σ-Voröffnungen (Artefakt-Präzedenz).
+- **GESAMTURTEIL:** kein Bestands-Posten trifft (C) UND (S) — die zweidimensionale
+  Schließungsbedingung ist im Bestand unerfüllt; die H543-Lücke ist in BEIDEN
+  Dimensionen geprüft und unbesetzt. Kondensat-Kanal (k796–k800) und Gestalt-Erweiterung
+  (k801–k802) sind vollständig negativ abgeschlossen.
+- **Offene Nutzer-Entscheidungen:** (a) H543-Berichtigung (Stabilitäts-Zusatz aus k801
+  liegt fertig vor); (b) neue schließende Struktur: T_U-Posten, Wand-Dynamik (β) oder
+  dokumentierte neue Gestalt — alles Registrierungs-Territorium.
+- **Dateien:** `notes/research/op_stelle_aufbau_2026_12_09/{k802_nullmodell_gestalt.py,
+  run/k802_out.txt, README.md (Nachtrag v5-r65)}`.
+- **Buchführung:** keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert;
+  nächste freie Nummern H544, k803, Punkt 120. AGENTS-Kette vorggerückt auf v5-r66.
+
 ## 10.12.2026 · v5-r64: k801 Gestalt-Kriterium — die Schließungsbedingung wird zweidimensional (Größe + Gestalt), zwei Voröffnungen (Punkt 118) · Mistral-Vibe-Session
 
 - **Anschluss:** „weiter“ nach v5-r63 — k799 hatte die H543-Schlussregel als instabil
