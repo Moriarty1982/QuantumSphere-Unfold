@@ -10,10 +10,10 @@ A correction has one of two reasons, an \emph{error} or \emph{progress of the mo
 after a new measurement. Earlier versions stay visible under their DOIs, and for a measurement the version fixed before it counts as the
 test (\rnd{r75}.1). The authoritative record of every change is the Companion~\cite{QSC}, whose rounds are never rewritten.
 
-\subsection{Next version (in preparation): layers v5-r44 to v5-r47 against 1.8.0}
-\label{sec:changes-next}
+\subsection{Version 1.9.0 against 1.8.0}
+\label{sec:changes-190}
 
-Not a release and without a DOI of its own. Version 1.8.0 states the model of Companion v5.12.0, that is the layers up to \rnd{v5-r43}; the main text of this source state also works in layers \rnd{v5-r44} (H530--H534, exploration points 69--75), \rnd{v5-r45} (H535, H536, exploration points 76--80; 7~December 2026) and \rnd{v5-r46} (H537, exploration points 81--88; 8~December 2026) and \rnd{v5-r47} (H538, exploration points 91--94; 8~December 2026), a Companion source state; version, DOIs and register are those of 1.8.0 and are not changed here.
+Version 1.9.0 (as of 10~December 2026; Version DOI to be reserved) states the model of Companion v5.13.0 (Version DOI to be reserved), that is v5.12.0 (\href{https://doi.org/10.5281/zenodo.24949080}{doi:10.5281/zenodo.24949080}) with the layers \rnd{v5-r44} to \rnd{v5-r47} (H530--H538, exploration points 69--94; 7 and 8~December 2026), \rnd{v5-r48} to \rnd{v5-r59} (the wall topology, exploration points 95--113; 9 and 10~December 2026), \rnd{v5-r60} to \rnd{v5-r67} (the gap and its closing attempts, points 114--121; 9 and 10~December 2026), \rnd{v5-r68} and \rnd{v5-r69} (bomb menu and balance, points 122 and 123; 10~December 2026), \rnd{v5-r70} and \rnd{v5-r71} (the SymPy counter-checks, points 124 and 125; 10~December 2026), \rnd{v5-r72} to \rnd{v5-r76} (the stage-3 target routes, points 126--130; 10~December 2026), \rnd{v5-r77} (the Wolfram chain check1--check5, point 131; 10~December 2026) and \rnd{v5-r78} (the register of v5.13.0; 10~December 2026). The main text is worked in to this state; the register of v5.13.0 carries all rows of v5.12.0 over unchanged.
 
 \paragraph{(a) New results.}
 \begin{itemize}
@@ -21,11 +21,20 @@ Not a release and without a DOI of its own. Version 1.8.0 states the model of Co
 \item H535, H536 and points 76--78 of an exploration (\rnd{v5-r45}; H535 holds in part, H536 holds, points 76--78 explorations without advance note): the probe run has no Coleman bounce (linear, hermitian, exact; $\Lambda$ an input); the step of $t_0$ at $6.78$ follows from the leading order also with $C/t^3$; the jump to about $80\,\%$ in the cone $m>0$ after clock $6$ is the end of the two most common clock patterns of the rule of H534 (numerical); a rotation aimed at $m$ hits the cone at the first zero of $J$ in $58.9\,\%$, the rule ``largest $m$'' holds $65\,\%$ to $t=32$, afterwards ``largest $m$ among the helping rotations'' $100\,\%$ with a median of one clock, on a fresh seed $105$ of $105$ with a median of two clocks (Section~\ref{sec:lop5}).
 \item H537 and points 81--88 of an exploration (\rnd{v5-r46}; H537 holds in part, points 81--88 explorations without advance note): the choice rule of H534 is a comparison of row weights and ``largest $m$'' the maximin rule for $J$ (exact); the $49$ start pairs form three orbits under the $21$ symmetries; the back-reaction $a^3=\lambda J/t$ (ansatz set) keeps $J>0$ to $t=32$ in $105$ of $105$ runs without a clock (numerical); clock $2$ as $W_B^{-1}$ brings the cone after two clocks in $87\,\%$, the direction acting only through the sign of the cross term $X$, which comes from the start phase of the core share and from orbit and clock times; the direction is predicted from start phase and orbit (H537: two of three criteria, $74.2\,\%$ against $75\,\%$ missed narrowly) (Section~\ref{sec:lop5}).
 \item H538 and points 91--94 of an exploration (\rnd{v5-r47}; H538 holds, points 91--94 explorations without advance note): the back-reaction $a^3=\lambda J/t$ keeps $J>0$ on a fresh seed in $0$ of $148$ runs to $t=64$ ($c=1$) and to $t=32$ ($c=1/2$ and $2$), blind in seed, horizon and normalisations; the run does not fix $\lambda$ ($H$ and $w_{\rm eff}$ independent of $\lambda$, exact), holding extends over $c\in[1/4,c^*]$ with $c^*$ median $129$ and L1 singled out only as the continuous attachment; the transfer of the start sign splits into the start quadrant (exact) and the clock stretch (numerical), $X_2<0$ for every admissible start; $t_1=1/2+\arccos(-1/4)$ and $s_0=1.318$ exact in the pure $S$ model; $g(t)$ closed in first order (Ci/Si), $t_1(\varphi)$ to $0.0035$ with the second order (Section~\ref{sec:lop5}).
+\item The wall topology (\rnd{v5-r48} to \rnd{v5-r59}, exploration points 95--113, scripts k776--k795): the $\pi$-jump of the wall is derived from the covering structure of the branch circle, its blind test runs as a circuit and confirms the six pre-registered predictions exactly, and the jump is registered as H539 under the advance rule (k776--k784); reading A of the wall lattice is derived from the deck algebra (k785); the seam class is derived and A2 falls away (Niven's $-14/11$; k786); the wall chain closes up to one bit, the gluing orientation, decided for now by the $m_W$ window (k787); the bit is registered as H540, the like-sensed winding with $\beta^+=0.549417509080936\ldots$, the conjugate family not realised (k788; an exploration H-number, no register row); the rotation balance of k581 is recovered by the wall chain, $4\pi/\beta=8\pi-2\arctan(3/\sqrt2)$ (k789); ``tube $=$ wall region'' is decomposed with the meridian rate $K_\perp$ freed and its outcome restricted to $\{1,2\}$ outcome-invariantly (k790); the fibre-phase alternative for the meridian rate is refuted (k791); the background-phase audit of wall part 2, ring and spinor closes (k792); the K-scan makes $K=2$ the minimal viable integer ring rate, $k=4$ forcing it uniquely through the irrationality lemma $c=\tau_0/2\pi\notin\mathbb Q$ (k793); the second bit is registered as H542 with $z=K_\perp\in\{1,2\}$ under the reading prescription V10, number-wise empty in full loops and operator-distinct in the half meridian (k794; again an exploration H-number); and the exotic audit derives the rate $K\,r=2w$ and excludes the first re-hit $(41,75)$ leaf-dead (the viability bound $K_\perp<27.7<41$; dead in every representation, without any minimality principle) (k795), so H280 and H283 become a consequence modulo the integrality reading and the $k$-minimality on the leaf grid.
+\item The gap and its closing attempts (\rnd{v5-r60} to \rnd{v5-r67}, points 114--121, scripts k796--k804): the fall audit finds $\operatorname{sech}2\eta$ the only falling function of the stock, never in the gap balance, with $C_{\rm req}=0.0379/0.1814\,\omega_T^2$ (variant a) and $0.06504/0.33483\,\omega_T^2$ (variant b, k771-conform), and the wall condition profile makes $\omega_T=1$ exactly non-resonant with no $T_U$ reading meeting the quantisation, $T_{U,{\rm req}}(1)=2.1572\,\omega_T^{-1}$, best distance $0.1927$ rad (k796, k797); the missing stock entry of the gap is registered as H543 with the branches (\textbf{C}) and (\textbf{T$_U$}) (\rnd{v5-r61}; see (b)); the candidate inventory over $3589$ distinct class-C values from $6854$ files and $652\,114$ lines finds no hit, zero p-gate hits (k798); the built set $C$ makes a maximum ($E_{\rm ges}''<0$) and the condensate balances give the first stable inner minima of the program from untuned structure, $B_3$ at $0.8493/0.8073$ and $B_5$ at $1.1189/1.1064$, distances $0.19$--$0.50$, no branch crossing the gap (k799, k800); the shape criterion makes the closing condition two-dimensional, (\textbf{C})$+$(\textbf{S}), with $p_{\min}=1.6252/2.0809/2.2438/3.0505$ and the smallest size distances $4.91\,\%$ and $6.98\,\%$ (k801); the null model over the full pool dissolves the near-openings ($0.0617$, $p=0.436$; $0.035$, $p=0.537$) and leaves exactly one raw p-gate hit in $57\,424$ comparisons, expectation-conform (k802); the parameter-free wall-ladder profile checks $340$ resonance conditions with zero p-gate passes and brackets the gap between the entry thresholds ($\varepsilon=1$: $n=8$ at $0.6031$, $n=9$ at $0.6784$) (k803); and the wall coupling energy rises at the target, $E_W'(\eta_{\rm t})=+2.313/+3.011$, $E_{\rm tot}'=+1.268/+2.211$, so channel iii is negative in the minimal scheme (k804).
+\item The bomb menu at the halo sandwich and its balance (\rnd{v5-r68} and \rnd{v5-r69}, points 122 and 123, k805, k806): the parity selects the two-flip convention ($\Delta\varphi=\pi$ excluded over the whole window), the exact $\mathbb Z_4$ quarter-point channel is certified and the inner stop is $\pi x_t/2=0.84239$ (k805); the cap hierarchy of the constants is exact, $H74\,1.2385550<\varepsilon_b^*\,1.6244388<\varepsilon_a^*\,\gamma_L\,1.8647011$, the pressure vector is positive in both bare conventions ($E_{\rm tot}'=+1.267/+2.210$ and $+2.372/+3.314$), $B$ at the target stays below $1$ ($0.9438/0.9267$), the filling state, and the corrections of k804 and k774 follow (k806; see (b)).
+\item The SymPy counter-checks (\rnd{v5-r70} and \rnd{v5-r71}, points 124 and 125, k807, k808): the independent reimplementation confirms the k800--k806 constants in $23$ of $23$ cases (PASS) with the constants exact ($\gamma_L=1.86470107121$, $\sinh2\eta_{\rm t}=1.57388375840$, $x_t=0.536278986183$, $H74=1.23855504248$), documents the two corrections of (b) and the new value $E_{\rm int}'(\omega=1,\varepsilon=1)=0.1642440641$ (k807); the stationarity counter-check confirms the $B$-stationarity of k806 L3 method-independently, $49$ of $55$ cases PASS in the sampled stage, and quantifies the $O(\sqrt{\delta})$ sampling bias of the documented $B$ values (k808; see (b)).
+\item The stage-3 target routes (\rnd{v5-r72} to \rnd{v5-r76}, points 126--130, k809--k813): the scan of the closing condition finds no sign change of $B-1$ over $805$ points, $B(n_z(\varepsilon),\varepsilon)\in[0.8812,0.9884]$, so the equality route is structurally empty (k809); the rest map of the settled configurations gives rates $\eta_{\rm rest}\approx1.14$--$1.32$ with no documented scale (k810); the register-width conditioning gives exactly one sign change, $\varepsilon^*=0.240736559995722$ ($B(119,\varepsilon^*)=1$), with the bracket $(6/25,13/54)$, a menu candidate without a documented scale (k811); the supremum route is structurally empty, $g_{119}=0.988402570$ at most and $0.988487155135$ including the single point, both $<1$ (k812); and the fill level approaches $1$ only asymptotically, $1-g_n\approx1.010408\,n^{-0.9332}$ with $R^2=0.999851$ ($42$ points), the boundary $N_{\rm MAX}=120$ a finiteness effect (k813); the routes of the readout-cascade target are closed as routes, $\varepsilon$ stays undetermined, OP1 remains open.
+\item The Wolfram chain check1--check5 (\rnd{v5-r74} and \rnd{v5-r77}, point 131): the Wolfram line opens with the API breakthrough and catches up the memo of k808--k810 (check1 the k807 constants $6/6$, check2 the $B$ anchors $2/2$ twelve-digit exact, check3 the S1-profile and rest-map cross-checks $12/12$) and confirms $\varepsilon^*$ three-legged (check4, $6/6$ PASS, bracket $(6/25,13/54)$); check5 cross-verifies the target fill-level anchors ($g_{119}$, $g_{630}$, $g_{1250}$, $g_5$) in $10$ of $10$ cases (PASS) with $\gamma_L$ in Wolfram to $30$ places, $1.86470107120558682144151826995$; the diffs of the checks are documented, the checklist \nolinkurl{notes/research/op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md} completed.
+\item \rnd{v5-r78}: dated register of v5.13.0 (Section~\ref{sec:open-predictions}); all $27$ rows and all dependency rows of v5.12.0 carried over unchanged, nothing added, withdrawn or corrected; recorded, not registered: the three-legged $\varepsilon^*$ (k811) and the place/bomb/target-fill explorations (k771--k813); seed list unchanged (six numbers, one bit (B4), eight settings); no measurement after 7~December 2026 is used.
 \end{itemize}
 
-\paragraph{(b) Corrected and re-described.} Nothing is corrected in the published statements; in the notes of H530 an error in the main script (the side rule was not passed on) is corrected in the addendum of the same test.
+\paragraph{(b) Corrected and re-described.} Nothing is corrected in the published statements; in the notes of H530 an error in the main script (the side rule was not passed on) is corrected in the addendum of the same test. The closing rule of the H543 registration (\rnd{v5-r61}) is qualified in \rnd{v5-r66} on the user's decision: a (\textbf{C}) hit fixes $\eta$ as an extremum, and closable as a stable equilibrium it is only additionally under the shape condition (\textbf{S}) $f''/f'(\eta_{\rm t})<E_{\rm int}''/E_{\rm int}'=-r$ with $r=2.062/2.831/3.106/4.468$; a candidate meeting (\textbf{C}) without (\textbf{S}) is refuted as a closure (a gap-locating entry) and does not close OP1, the (\textbf{T$_U$}) condition is unchanged, and the original registration stands (reason: progress of the model; evidence: the k799 finding, the k801 criterion, the k802 stock check). The counter-checks of \rnd{v5-r69} to \rnd{v5-r71} move no register value: k806 marks the k804 $E_{\rm tot}'$ as convention-bound (slope difference between the two bare conventions exactly $1.1045058$) and corrects the k774 prose $\approx1.247$, which hits no exact bound (nearest H74, distance $0.0084$); k807 corrects a gate reading in a k806 comment (the gate is open from $\eta=0$ on for $x<1$; the documented values of k806/k804 remain correct) and the P5 assignment ($0.30311485$ is $E_{\rm int}'$ of the $3\times3$ machine, not the $2\times2$ pair derivative; the pair derivative is the new value $E_{\rm int}'(\omega=1,\varepsilon=1)=0.1642440641$); k808 quantifies the $O(\sqrt{\delta})$ sampling bias of the documented $B$ values of k806 (measured $+6.7\cdot10^{-6}$ at $B(15,\tfrac12)$, $+1.1\cdot10^{-5}$ at $B(8,1)$) and corrects the exact references to $B(15,\tfrac12)=0.94383010$ and $B(8,1)=0.92675020$ (the sixth decimal method-bound, no change of content). No statement of an earlier layer is withdrawn.
 
 \paragraph{(c) Not changed.} All values of all $27$ prediction rows and the dependency rows; the register of 1.8.0 (layer \rnd{v5-r43}) as to every row, value and printed text; the seed list (six numbers, one bit (B4), eight settings); OP1--OP5 (OP5 without a value for $\Lambda$), C5 and C6/T2 stay open, and no guard is closed. No prediction is decided by data.
+
+\paragraph{(d) Presentation.} The prediction table of version 1.8.0 is reproduced as printed in Appendix~\ref{sec:changes-register180}; the dated section of Section~\ref{sec:open-predictions} names the changed descriptions of the inputs, each progress of the model. The title page shows the draft line of this version until the Version DOI is entered.
 
 \subsection{Version 1.8.0 against 1.7.0}
 \label{sec:changes-180}
@@ -59,7 +68,7 @@ Version 1.8.0 (as of 7~December 2026; Version DOI \href{https://doi.org/10.5281/
 
 \paragraph{(c) Not changed.} All values of all $27$ prediction rows and the dependency rows; the register of 1.7.0 (layer \rnd{v5-r28}) as to every row, value and printed text; $\bsym=0.5494056$ stays with the counting postulate; the pair DL/ABCK stays a setting (S2, Z1); the counting rule and the equal standing of the frames stay postulates; S$\hat A$ $\Leftrightarrow$ position (N) and B4 stay settings; $\varphi_\ell$ stays measured; the sign of $\delta_{\rm CP}$ is a consequence of settings and not blind; OP1--OP5 (OP5 without a value for $\Lambda$), C5 and C6/T2 stay open, and no guard is closed. No prediction is decided by data.
 
-\paragraph{(d) Presentation.} The prediction table of version 1.7.0 is reproduced as printed in Appendix~\ref{sec:changes-register170}; the dated section of Section~\ref{sec:open-predictions} names the changed descriptions (the wording of Z1, the counting rule S2, the OP5 exploration, each progress of the model). The title page shows the draft line of this version until the Version DOI is entered.
+\paragraph{(d) Presentation.} The prediction table of version 1.7.0 is reproduced as printed in Appendix~\ref{sec:changes-register170}; the dated section of Section~\ref{sec:open-predictions} names the changed descriptions (the wording of Z1, the counting rule S2, the OP5 exploration, each progress of the model).
 
 \subsection{Version 1.7.0 against 1.6.0}
 \label{sec:changes-170}
@@ -403,13 +412,52 @@ the sampled OP5 field and the table of the scripts behind Section~\ref{sec:act} 
 Results that earlier versions placed as additions, and corrections stated in the running text, are worked into the sections where they
 belong.
 
+\subsection{The prediction register of version 1.8.0}
+\label{sec:changes-register180}
+
+Reproduced as printed in version 1.8.0 (7~December 2026,
+\href{https://doi.org/10.5281/zenodo.24949078}{10.5281/zenodo.24949078}), which stated the model of Companion v5.12.0 (Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080}; register \rnd{v5-r43}); only the table label and the
+cross-references are adapted. Every row and value stands in version 1.9.0 (register \rnd{v5-r78}). The
+common remarks of 1.8.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the changed descriptions.
+
+\begin{table}[htp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+quantity & prediction & source & rests on\\
+\midrule
+mass ordering & normal & H227; \rnd{r73}; H357 & derived; follows from $K=\tfrac23$, the size of $\varphi_\ell$ (measured), the trees with common offset and $\hat N$ real, not a separate choice (H357); form set; holds on both sides of the offset and after a swap of the sectors; no fourth generation (H339, refuted) and no sterile singlet without a new setting (H340) in the copy model\\
+$\sum m_\nu$ & $59.30\pm0.24$\,meV & H227; \rnd{r73} & derived; $\varphi_\ell$ measured, $\mu_\nu$ fitted to $\Delta m^2_{31}$; $K=\tfrac23$ postulate\\
+$m_1$, $m_2$, $m_3$ & $0.379$, $8.81$, $50.11$\,meV & H227 & as for $\sum m_\nu$\\
+$m_\beta$; $m_{\beta\beta}$ & $8.87$\,meV; $1.3$ to $4.0$\,meV (Majorana phases free) & H227 & as for $\sum m_\nu$; mixing data measured\\
+$R=\Delta m^2_{21}/\Delta m^2_{31}$ & A $0.030839$ (not blind); B $0.030087$; C $0.030375$ & H99, H100 & A derived from $\varphi_\ell$ with H99 and form set; B, C other readings\\
+$\sin^2\theta_{12}$ & copy model $0.30405$; minimal $0.3195$ ($K_2$ alone; $0.3198$ with strength $\tan\varphi_\ell$); $0.3086$ (H9); $0.3019$ (H176) & H261, H263; H246; H9; H176 & copy model: Z01 and dictionary, ``copy $=$ generation'', share $\tfrac23$ set, sign bit set (S$\hat A$ $\Leftrightarrow$ position (N), labelled by the fourth complement direction; unchanged setting S4, the assignment generation $\to$ copy is the bit B4 (H452--H467); no reason found, no damping selects it; read off the data), not blind; minimal: tree and $K_2$ set; H9: $\bsym^2$ (postulate), post hoc; H176 fitted direction\\
+$\sin^2\theta_{13}$ & copy model $0.02180$ (a prediction); $0.0223$ (H176); $0.0216$ (H207) & H261; H176; H207 & as above; $\theta_{13}$ an output of the share $\tfrac23$, not an input; H207 partly not blind\\
+$\sin^2\theta_{23}$ & copy model $0.49449$; $0.4954$ (H176); $0.4945$ (H207); $\le0.54$ (H42); $[0.49,0.50]$ (H46) & H261; H176, H207; H42, H46 & set readouts; $\bsym$ from the postulate (H46)\\
+$\delta_{\rm CP}$ & copy model $|\delta|=101.5^\circ$, sign not fixed by the register (with H125 about $258.5^\circ$); H176 $|\sin\delta|\approx0.977$, with H125 about $258^\circ$ ($257.71^\circ$ for the one-field form; the $282^\circ$ printed before was an error); $\sin\delta<0$ (H125) & H261, H268; H176; H125 & in the full model the sign follows from S6, S8 and B4 ($\sin\delta_{\rm CP}=-0.97989$, $258.49^\circ$; H468), backward checked, not blind; B2 struck; the one-field row H176 is a detached fit candidate (k373), not a position of the full model (H469); both branches give the same modulus rows (H324); relative to the time direction of its own branch $\sin\delta<0$ ($258.5^\circ$) under three settings (H325; prior odds $\tfrac12$); H125 rests on S1 (a bridge statement to the quark side), the same-side setting and the Dixon dictionary, which excludes the copy dictionary (H342)\\
+$\Omega_m$ (flat $\Lambda$CDM) & $\bsym^2=0.30185$ & H96 & $\bsym$ from the postulate; $\Omega_M=\bsym^2$ set, today only (way-out (a)); a running $\bsym$ not adopted (H323)\\
+$m_W$ & $80.3615\pm0.0018$\,GeV & H15 & $\gamma_L$ (mutual Lorentz factor of M and $\bar{\mathrm M}$) from the postulate; $\cot\theta_W=\gamma_L$ set, post hoc; $m_Z$ measured\\
+$m_\tau$ & $1776.969$\,MeV (Koide; not blind); alternative $1777.134$\,MeV & H227; H102 & $K=\tfrac23$ postulate, fixed as a reading under the swap $X$ (H317, H322), exact from the equal standing of the frames and one set sign, not adjusted (H386), lightlike in the plane $(1,J)$ (rewriting, H471, H472); $m_e$, $m_\mu$ measured; the alternative post hoc\\
+\bottomrule
+\end{tabularx}
+\caption{Predictions of version 1.8.0, as of 7 December 2026 (Companion v5.12.0, register \rnd{v5-r43}; rows and values those of \rnd{r80} with
+\rnd{r81}.8, unchanged in \rnd{r85} with \rnd{r86}.14, in \rnd{v5-r05}, in \rnd{v5-r18} and in \rnd{v5-r28}, the latter with the corrected quadrant of the row $\delta_{\rm CP}$; H112 and H105 as in the text). The rows are not independent: H15, H46 and H96 share the counting core; H9, H96 and H112 share
+$\bsym^2$; the readings of each angle exclude one another (the minimal and the copy-model value of $\theta_{12}$ are two points of one family,
+$a=0$ and $a=-31.13^\circ$); the copy-model values come from one computation (variant V1 of H261), are not blind and count only against data
+published after version 1.3.0 (Companion v5.7.0).}
+\label{tab:changes-pred180}
+\end{table}
+
 \subsection{The prediction register of version 1.7.0}
 \label{sec:changes-register170}
 
 Reproduced as printed in version 1.7.0 (5~December 2026,
 \href{https://doi.org/10.5281/zenodo.24867378}{10.5281/zenodo.24867378}), which stated the model of Companion v5.11.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24867351}{10.5281/zenodo.24867351}; register \rnd{v5-r28}); only the table label and the
-cross-references are adapted. Every row and value stands in version 1.8.0 (register \rnd{v5-r43}); only the descriptions listed in Appendix~\ref{sec:changes-180}(b) changed. The
+cross-references are adapted. Every row and value stands in versions 1.8.0 and 1.9.0 (registers \rnd{v5-r43} and \rnd{v5-r78}); only the descriptions listed in Appendix~\ref{sec:changes-180}(b) changed. The
 common remarks of 1.7.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the changed descriptions.
 
 \begin{table}[htp]
@@ -448,7 +496,7 @@ published after version 1.3.0 (Companion v5.7.0). As printed in version 1.7.0.}
 Reproduced as printed in version 1.6.0 (4~December 2026,
 \href{https://doi.org/10.5281/zenodo.24830839}{10.5281/zenodo.24830839}), which stated the model of Companion v5.10.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24830837}{10.5281/zenodo.24830837}; register \rnd{v5-r18}); only the table label and the
-cross-references are adapted. Every value stands in versions 1.7.0 and 1.8.0; the descriptions listed in Appendix~\ref{sec:changes-170}(b) changed, and the
+cross-references are adapted. Every value stands in versions 1.7.0 to 1.9.0; the descriptions listed in Appendix~\ref{sec:changes-170}(b) changed, and the
 $\delta_{\rm CP}$ row printed ``about $282^\circ$'' for the H176 part, which is an error corrected in version 1.7.0 to $257.71^\circ$ (Appendix~\ref{sec:changes-170}(a$'$)); it is left as printed here. The
 common remarks of 1.6.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the changed descriptions.
 
@@ -488,7 +536,7 @@ published after version 1.3.0 (Companion v5.7.0). As printed in version 1.6.0, i
 Reproduced as printed in version 1.5.0 (2~December 2026,
 \href{https://doi.org/10.5281/zenodo.24749857}{10.5281/zenodo.24749857}), which stated the model of Companion v5.9.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24749833}{10.5281/zenodo.24749833}; register \rnd{v5-r05}); only the table label and the
-cross-references are adapted. Every row and value stands in versions 1.6.0 to 1.8.0; only the descriptions listed in Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
+cross-references are adapted. Every row and value stands in versions 1.6.0 to 1.9.0; only the descriptions listed in Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
 common remarks of 1.5.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the changed descriptions.
 
 \begin{table}[htp]
@@ -527,7 +575,7 @@ published after version 1.3.0 (Companion v5.7.0).}
 Reproduced as printed in version 1.4.0 (30~November 2026,
 \href{https://doi.org/10.5281/zenodo.24685199}{10.5281/zenodo.24685199}), which stated the model of Companion v5.8.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.24685167}; register \rnd{r85} with addendum \rnd{r86}.14); only the table label is
-adapted. Every row and value stands in versions 1.5.0 to 1.8.0; only the descriptions listed in Appendix~\ref{sec:changes-150}(b)(vii), Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
+adapted. Every row and value stands in versions 1.5.0 to 1.9.0; only the descriptions listed in Appendix~\ref{sec:changes-150}(b)(vii), Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)). The
 common remarks of 1.4.0 on the lepton rows and the rows with $\bsym$ are those of Section~\ref{sec:open-predictions} without the five changed
 descriptions.
 
@@ -567,7 +615,7 @@ published after version 1.3.0 (Companion v5.7.0).}
 Reproduced as printed in version 1.3.0 (29~November 2026,
 \href{https://doi.org/10.5281/zenodo.24648450}{10.5281/zenodo.24648450}), which stated the model of Companion v5.7.0 (Version DOI
 \href{https://doi.org/10.5281/zenodo.24648448}{10.5281/zenodo.24648448}; register \rnd{r80} with \rnd{r81}.8); only the table label and the
-cross-references are adapted. Every row and value stands in versions 1.4.0 to 1.8.0; only the descriptions listed in
+cross-references are adapted. Every row and value stands in versions 1.4.0 to 1.9.0; only the descriptions listed in
 Appendix~\ref{sec:changes-140}(b)(v), Appendix~\ref{sec:changes-150}(b)(vii), Appendix~\ref{sec:changes-160}(b)(vii) and Appendix~\ref{sec:changes-170}(b) changed, and the printed quadrant ``about $282^\circ$ is corrected in 1.7.0 (Appendix~\ref{sec:changes-170}(a$'$)).
 
 \begin{quote}\small
@@ -665,6 +713,10 @@ uncertainty of about $0.05$\,MeV. The register adds no derivation, no guard is s
 
 \subsection{Earlier versions}
 \label{sec:changes-earlier}
+
+\paragraph{1.8.0} (7~December 2026, \href{https://doi.org/10.5281/zenodo.24949078}{10.5281/zenodo.24949078}; Companion v5.12.0, layers
+\rnd{v5-r29}--\rnd{v5-r43}). Brought the mirror reading of the wall, the count with two decaying states per spin ($\tfrac12\ln3$ as an alternative reading), the current reading of the lepton couplings, the zero-divisor words as clocks of the OP5 run, the thawing of the S2 ladder and the register of v5.12.0 into the main text; changes against 1.7.0 in
+Appendix~\ref{sec:changes-180}, its register in Appendix~\ref{sec:changes-register180}.
 
 \paragraph{1.7.0} (5~December 2026, \href{https://doi.org/10.5281/zenodo.24867378}{10.5281/zenodo.24867378}; Companion v5.11.0, layers
 \rnd{v5-r19}--\rnd{v5-r28}). Brought the strikes of B2, B1 and S9 and Z5 as the bit B4 (seed list six numbers, one bit, eight settings), the counting rule as a conformal weight, the sign of $\delta_{\rm CP}$ in the full model, the energy leak between M and T and the register of v5.11.0 (with the corrected quadrant of H125) into the main text; changes against 1.6.0 in

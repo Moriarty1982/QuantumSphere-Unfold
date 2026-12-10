@@ -10,7 +10,7 @@ may \emph{read} a record or \emph{add} a receipt, but no binding raises a status
 Table~\ref{tab:bindings} gives the overview.
 
 \begin{table}[ht]\centering\small
-\caption{Bindings of QAM (7 December 2026). ``Receipt'' says whether the binding produces stored MMA receipts.}\label{tab:bindings}
+\caption{Bindings of QAM (10 December 2026). ``Receipt'' says whether the binding produces stored MMA receipts.}\label{tab:bindings}
 \begin{tabular}{@{}p{0.13\textwidth}p{0.38\textwidth}p{0.3\textwidth}p{0.09\textwidth}@{}}
 \toprule
 Binding & What crosses & Checked by & Receipt\\
@@ -128,7 +128,7 @@ frozen hashes and the check of their records, list and read entries with their d
 versions entry by entry: for v5.6.0 and v5.7.0 they find 22 entries unchanged, 5 new and 1 withdrawn, one dependency row moved while
 no value moved, and no disagreement with the labels the newer register gives itself; for v5.7.0 and v5.8.0 they find all 27 entries
 unchanged, again with one dependency row moved and no disagreement; for v5.8.0 and v5.9.0 they find all 27 entries unchanged, no
-dependency row moved, five restated descriptions in the table of changes, none of which moves a value, and no disagreement; the same holds for v5.9.0 and v5.10.0; for v5.10.0 and v5.11.0 they find 26 entries unchanged and one changed (the wording of one prediction row, with the reason \emph{error}), no dependency row moved and no disagreement; for v5.11.0 and v5.12.0, the latest version, they find all 27 entries unchanged, none changed, new or withdrawn, and no dependency row moved, and v5.12.0 is also the default of the entry listing, while the default of the comparison is v5.11.0 against v5.12.0. A measurement is compared with a frozen entry by
+dependency row moved, five restated descriptions in the table of changes, none of which moves a value, and no disagreement; the same holds for v5.9.0 and v5.10.0; for v5.10.0 and v5.11.0 they find 26 entries unchanged and one changed (the wording of one prediction row, with the reason \emph{error}), no dependency row moved and no disagreement; for v5.11.0 and v5.12.0 they find all 27 entries unchanged, none changed, new or withdrawn, and no dependency row moved; for v5.12.0 and v5.13.0, the latest version, they find all 27 entries unchanged, none changed, new or withdrawn, and no dependency row moved, and v5.13.0 is also the default of the entry listing, while the default of the comparison is v5.12.0 against v5.13.0. A measurement is compared with a frozen entry by
 the register recipe; the tool fills in the frozen entry hash, runs as a dry run without a receipt, or, on the full server, as a request
 whose receipt is stored. For the secure boot they list the sealed kernels with their seal check, read kernel entries, and boot any
 sealed kernel, returning every rejection, the kernel entries each statement rests on and whether the stored report is in sync. Kernel~v5
@@ -192,7 +192,9 @@ are unchanged, how many dependency rows move, and what does the table of changes
 value that moved, and how many dependency rows move?
 \item \rate{P15}\label{ex:f3-compare511} Compare the prediction registers 5.10.0 and 5.11.0 with the research tools. How many entries are
 unchanged and how many are changed, and what reason does the table of changes give for the changed one?
-\item \rate{P15}\label{ex:f3-compare512} Compare the prediction registers 5.11.0 and 5.12.0 with the research tools. Which version is the default for the
+\item \rate{P15}\label{ex:f3-compare512} Compare the prediction registers 5.11.0 and 5.12.0 with the research tools. How many entries are
+unchanged, changed, new or withdrawn, and does any dependency row move?
+\item \rate{P15}\label{ex:f3-compare513} Compare the prediction registers 5.12.0 and 5.13.0 with the research tools. Which version is the default for the
 latest register, how many entries are unchanged, changed, new or withdrawn, and does any dependency row move?
 \item \rate{P15}\label{ex:f3-typed} Call the typed tool for a framework operation with a mask union that lacks its right operand.
 What comes back, and at which point is the call stopped?
