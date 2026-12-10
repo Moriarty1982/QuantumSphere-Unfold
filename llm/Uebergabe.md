@@ -1,4 +1,37 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r77: check5 10/10 PASS + v5.13.0-Veröffentlichungsvorbereitung (Punkt 131) · Mistral-Vibe-Session
+
+- **Modell:** Mistral Vibe (GLM 5.3 Flash, Mistral Hosted), Denktiefe max.
+- **Auftrag:** „dann aktualisiere noch wolfram" + „schreibe bitte dazu das du
+  seit der letzten version auch aktiv an der sache arbeitest" + Modell-Attribution
+  („welches modell in welcher version mit welcher denktiefe benutzt wurde für
+  einzelne teile … einmal in eine tabelle schreiben und dann wieder referenzieren").
+- **Ergebnis:**
+  - **check5 10/10 PASS** (63a6ab84 Vorab-Skript, eafa6d6e Protokoll): Vier Anker
+    vorab fixiert (A1 g_119 = 0.988402570270, A2 g_630 = 0.997520970229,
+    A3 g_1250 = 0.998724376276, A4 g_5 trunkiert = 0.904131070780); diffs
+    7.6e-11 / 6.7e-10 / 1.2e-6 / 9.9e-8; γ_L auf 30 Stellen bestätigt (diff 3e-15);
+    V-Block und V5 PASS. NACHHOL_WOLFRAM.md damit vollständig abgeschlossen —
+    keine offene Wolfram-Gegenprobe mehr gegen die k80x/k81x-Kette.
+  - **Parser-Lehre der fünften Runde:** Query-Gesamtlänge ≈ 200 Zeichen im
+    Sum-Kontext ist die eigentliche Grenze (19-Zeichen-Literale und 26+-Zeichen-
+    m-Slots waren Schatten dieser Regel). Split-Architektur (S1/S2/AB je eigene
+    Query + Combo mit to_wl_number) trägt alle Ziele. Dokumentiert in
+    `tools/wolfram-mcp/README.md`, Diagnoseketten diag_check5{,b,c,d,e}.py.
+  - **Modell-Attribution:** neue zentrale Tabelle `llm/Modell-Einsatz.md`
+    (Modell/Version/Denktiefe je Teil, Zeilen r44–r76; Claude-Thread-Werte als
+    „nicht dokumentiert" markiert, nicht geschätzt). Release-Notiz
+    `release/v5.13.0/README.md` (DRAFT) mit Aktiv-Vermerk: Mistral Vibe /
+    GLM 5.3 Flash arbeitet seit v5.12.0 kontinuierlich an der Sache; Referenz
+    auf die Tabelle. AGENTS.md-Regel „Modell-Attribution" neben Vorab-Notizen.
+  - **Stand:** 60c9f730 gepusht. Offen für den Autor: DOI-Reservierung,
+    DOI-Stamping, Candidate-Build, Publication (Zenodo v5.13.0 als neue Version
+    von 10.5281/zenodo.24949080; Concept DOI 10.5281/zenodo.19210728);
+    Begleit-Releases: Preprint 0.12.0, OOTF 1.9.0, QAM-Paper 1.6.0.
+- **Nächste Runde:** v5-r78; freie Nummern H545, k814, Punkt 132.
+  Mögliche Fortsetzung: k814 (α-Drift 1 − g_n = c/n · (1 + d/n^β) präziser
+  messen) oder H545/offene Stränge.
+
 ## 10.12.2026 · v5-r76: k813 Asymptotik des Ziel-Füllstands — g_n → 1 nur asymptotisch, k812 asymptotisch begründet (Punkt 130) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter" nach k812 (2cd17e29) — Öffnen der dort notierten
