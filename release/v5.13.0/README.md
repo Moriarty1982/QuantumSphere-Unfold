@@ -7,8 +7,9 @@ repository only; the Zenodo package will carry its own `README.md` written by
 the packer.
 
 - Target version: v5.13.0 (full Companion only, as from v5.7.0).
-- Version DOI: to be reserved as a new version of 10.5281/zenodo.24949080 (the
-  v5.12.0 record; standing rule of 28 November 2026).
+- Version DOI: 10.5281/zenodo.25072237, reserved on 10 December 2026 as a new
+  version of 10.5281/zenodo.24949080 (the v5.12.0 record; standing rule of
+  28 November 2026).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.12.0, DOI 10.5281/zenodo.24949080, published 7 December 2026
   (package source commit cfcb50135d9476f8d9852317205ad075d85d8604, PR #863).
@@ -51,7 +52,8 @@ Research layers v5-r44 to v5-r78 (35 rounds, 7–10 December 2026), in
   as a balance (real, but pinning nothing), and the SymPy cross-probe of the
   k800–k806 constants (23/23 PASS; two corrections of script documentation, one
   new pair value E_int′(ω=1, ε=1) = 0.1642440641).
-- v5-r71 to v5-r76 (k808–k813): B-stationarity excluded in SymPy (k808);
+- v5-r71 to v5-r76 (k808–k813): B-stationarity reproduced in SymPy with the sampling bias quantified (k808, 49/55 PASS;
+  the six others are the exact values against the documented sampled values);
   "resting at the target" empty on the grid (k809); the resting map
   η_Ruhe(ε) ≈ 1.14–1.32 matches no documented η-scale (k810); the
   register-breadth conditioning finds exactly one root ε* = 0.240736559995722
