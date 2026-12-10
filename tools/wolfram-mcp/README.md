@@ -116,6 +116,44 @@ user.wolfram.com → Cloudflare 172.67.204.150/104.21.93.49 (302). Alle
 offiziellen Endpunkte (Support 12409: wolfram.com, wolframcloud.com,
 wolframalpha.com, wolframcdn.com, wolfr.am, cloudlm-*) sind erreichbar.
 
+### Zerlegung im Docker-Image (10.12.2026) — Verdrahtung kartiert, Patch-Weg geprüft
+
+Container-Struktur (identisch zum Host): Kernel **15.0.0**, WolframScript
+**1.14.0**, gleiche Config-Keys, leere Config. Alle Stellen mit
+`user.wolfram.com` im Image:
+
+- `/usr/bin/wolframscript` (ELF; URLs darin NICHT als Klartext — Logik liegt
+  woanders)
+- `WolframEngine/15.0/SystemFiles/Kernel/Binaries/Linux-x86-64/wolframscript`
+  (zweites Binary, mit URL)
+- `SystemFiles/Activation/Linux-x86-64/reqpwd.exe` (Aktivierungshelfer)
+- `SystemFiles/Links/CloudObject/Kernel/CloudConnectAuthentication.m`
+  (**WL-Quellcode, editierbar!**) — enthalt die URL-Logik:
+  `makeAuthURL[Alternatives@@prdServers] := "https://user.wolfram.com/oauth/access_token"`
+  und den Fallback `automaticAuthURL[base_String] := base <> "/oauth/access_token"`
+- `libWolframEngine.so`, `ProductSelector.mx`, FrontEnd-Dialoge (.nb)
+
+Experimente im (ephemeralen, root-)Container:
+
+1. `.m`-Patch (`user.wolfram.com` → `user.wolframcloud.com`, 2 Stellen):
+   Verhalten von `-authenticate` UNVERÄNDERT — wolframscript nutzt für
+   `-authenticate` seine Binary-Pfade, nicht die `.m` (die dient dem
+   Kernel-seitigen CloudConnect).
+2. Ziel-Endpunkt **`user.wolframcloud.com`** LEBT (140.177.50.65, Wolfram-
+   Rechenzentrum — NICHT Cloudflare) und ist der mutmaßliche Nachfolger im
+   `automaticAuthURL`-Muster (`base + "/oauth/access_token"`), antwortet aber
+   **403 auf GET und POST** (auch mit `WolframScript/1.14.0`-UA) — Endpunkt
+   vorhanden, aber für externe Clients gesperrt bzw. erwartet etwas anderes.
+3. Binary-Patch unmöglich: Stringlänge fix („user.wolfram.com" = 16 Zeichen),
+   kein gleichlanger lebender Ersatz (`auth.wolfram.com` existiert nicht mehr).
+4. Version-Update im Image: Hub hält bei 15.0/1.14.0; neueres Standalone-
+   WolframScript nur hinter account.wolfram.com-Login (Nutzer-Download).
+
+**Konsequenz:** Der Host-Weg bleibt — entweder WolframScript-Standalone-
+Installer von https://account.wolfram.com/products/downloads/wolframscript
+(klein, nutzt die bestehende Engine 15.0, bringt den neuen Auth-Flow) oder
+das Engine-Update 15.0.1, oder Wolfram-Support mit der Trace-Diagnose.
+
 ### Zerlegung der Installation (10.12.2026) — Server-Umstellung unmöglich
 
 Auf Nutzerwunsch wurde die Installation auf Umstellungsmöglichkeiten des
