@@ -1,5 +1,27 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 10.12.2026 · v5-r61: H543 registriert — der fehlende Bestands-Posten der Stelle · Mistral-Vibe-Session
+
+- **H543 auf Nutzer-Entscheidung registriert** (dritte Registrierung der Erkundungsspur nach
+  H540/v5-r52 und H542/v5-r58): Registrierungs-README
+  `notes/research/v5_r61_h543_registrierung/README.md`, Vorschlag zuvor in der
+  Stellen-README (`op_stelle_aufbau_2026_12_09/README.md`, Abschnitt
+  „H543-Registrierungsvorschlag"). Inhalt: die Stelle schließt η_target genau dann, wenn im
+  Bestand **(C)** ein geerdeter Koeffizient **C_req = 0,06504/0,33483 ω_T²** (k771-konform,
+  Variante b, ε = ½/1) bzw. 0,0379/0,1814 ω_T² (direkt) existiert, oder **(T_U)** ein
+  Posten mit **γ_L·T_U ≡ τ₀ (mod 2π)**, **T_U,req(1) = 2,1572 ω_T⁻¹**. Prüfgleichungen:
+  k797 W4/W5; jeder Kandidat wird gegen diese zwei Zahlen getestet (Look-elsewhere-Zählung
+  je Prüfung); ein verfehlender Kandidat ist als Stellen-Grund widerlegt. Trifft ein
+  Posten, legt die Stelle η fest und OP1 kann geschlossen werden.
+- **Blinde ChatGPT-Wolfram-Gegenproben (10.12.2026)** bestätigen beide PR-#899-Korrekturen:
+  k796 C_req = 0,06504/0,33483 und k774-F2-Minima 1,73413/1,59734/1,43476/1,55912
+  (Variante b; Variante a: keine inneren Minima). Die Skripte k796_fall_audit.py und
+  k774_laufende_kopplung.py wurden nachkorrigiert (NACHTRÄGE im Kopf; Commits 47362b00
+  und 6536246b); historische run/-Ausgaben bleiben erhalten.
+- Buchführung: Register v5.12.0 unverändert (eingefroren; H543 ist eine Erkundungs-H-Nummer),
+  Seed-Liste gleich (6/1/8); nächste freie Nummern **k798, Punkt 116** (H544 nur bei
+  Bedarf); OP1 bleibt offen — geschlossen erst, wenn ein Bestands-Posten die Werte trifft.
+
 ## 10.12.2026 · k796-Skript nachkorrigiert + blinde Wolfram-Gegenprobe über den ChatGPT-Connector · Mistral-Vibe-Session
 
 - **Kanal etabliert**: ChatGPTs eigene Wolfram-Instanz (Apps-SDK-Connector

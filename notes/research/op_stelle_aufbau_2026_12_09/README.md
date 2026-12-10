@@ -258,3 +258,37 @@ mit Wandkonstanten verwendet ausschließlich die direkte Variante a.
 Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert,
 Seed-Liste gleich (6/1/8); OP1 bleibt offen (Guards stehen); nächste freie Nummern H543,
 k798, Punkt 115.
+
+## H543-Registrierungsvorschlag (10.12.2026, v5-r61, Punkt 115): Der fehlende Bestands-Posten der Stelle
+
+**Formulierung (Vorschlag):** Die Stelle von k771–k797 schließt η_target genau dann, wenn
+im Bestand einer der beiden Posten existiert:
+
+- **(C) Geerdeter Koeffizient:** Ein Bestands-Grund für den Koeffizienten des einzigen
+  fallenden Terms C·sech(2η) in der Stellen-Bilanz, der **C_req(η_target) =
+  E_int′(η_target)/(2·sech(2η)·tanh(2η))** trifft. Anforderungswerte (k771-konforme
+  Kopplung M–T + M–V, Variante b): **C_req = 0,06504 ω_T² (ε = ½) und 0,33483 ω_T²
+  (ε = 1)**; direkte Variante a: 0,0379/0,1814 ω_T². (Blinde Wolfram-Gegenproben vom
+  10.12.2026 bestätigen die Variante-b-Werte.)
+- **(T_U) Wörterbuch-Posten:** Ein dokumentierter Umlauf-/Perioden-Posten T_U an der Wand,
+  der **γ_L·T_U ≡ τ₀ (mod 2π)** erfüllt; Anforderungswert **T_U,req(m = 1) = 2,1572 ω_T⁻¹**
+  (bester dokumentierter Nah-Treffer: T_U = |τ₀|, Abstand 0,1927 rad — kein Treffer).
+
+**Charakter:** Existenz-Forderung an den Bestand, **nicht blind** — die Anforderungswerte
+sind das Ergebnis von k796/k797 (Punkt 114), keine Vorhersage ins Blaue. Die Prüfgleichungen
+sind **k797 W4/W5**; jeder künftige Kandidat-Posten wird gegen genau diese zwei Zahlen
+getestet, und jede solche Prüfung zählt ihre Vergleiche (Look-elsewhere wie in W5: dort 24).
+
+**Tragen:** Ein dokumentierter oder neu registrierter Bestands-Posten trifft (C) oder (T_U)
+→ die Stelle legt η fest; OP1 kann geschlossen werden.
+**Kandidat widerlegt:** Ein als Stellen-Grund vorgeschlagener Posten, der beide Werte
+verfehlt, ist als solcher widerlegt (die Lücke selbst bleibt — sie ist durch k796/k797
+bereits nachgewiesen, nicht durch H543).
+
+**Registrierung NUR auf Nutzer-Entscheidung (Präzedenz v5-r52; H542).** Bei Registrierung:
+Verzeichnis `v5_r61_h543_registrierung/README.md` + AGENTS-Kette (v5-r61 = Punkt 115) +
+Übergabe-Eintrag.
+
+Registrierung (10.12.2026, am Rundenende): H543 wurde **auf Nutzer-Entscheidung
+registriert** (`../../v5_r61_h543_registrierung/README.md`) — der Abschnitt oben
+beschreibt den Vorschlagsstand vor der Registrierung.
