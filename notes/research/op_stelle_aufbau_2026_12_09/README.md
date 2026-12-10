@@ -1144,3 +1144,43 @@ unverändert; nächste freie Nummern H545, k811, Punkt 128. Protokoll:
 - **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
   v5.12.0 unverändert; nächste freie Nummern H545, k813, Punkt 130.
   Protokoll: `run/k812_extremum_am_ziel_out.txt`.
+
+## 10.12.2026 · v5-r76: k813 Asymptotik des Ziel-Füllstands (Punkt 130)
+
+- **Auftrag:** „weiter" nach k812 (2cd17e29) — k812s Grenzen notierten den
+  Trend g_n ↑ als „nicht untersucht" (n > N_MAX). k813 öffnet die Grenze:
+  g_n = B(n, 4γ_L/(n+τ)) für n = 119..1250 (maschinenintern, keine
+  physikalische Behauptung über Rungs > 120). Vorab-Notiz vor dem Lauf
+  committet (38ca7e50). RAM 9,2/31,1 GB.
+- **Setup:** an ε_n = 4γ_L/(n+τ) gilt exakt x_n = γ_L, d. h. η_e(n) = η_t
+  und m_n = γ_L — die Zielfüllung genau am k812-Zweigrand, kein freier
+  Parameter. EXAKT-Methode wie k808–k812, dps 50, keine Imports; Brücke
+  n = 119..150 (alle n) + geometrische Stichprobe {160 … 1250}.
+- **Anker 11/11 PASS:** V1a g_119 = 0.988402570270 (k812, ≤ 5e-9), V1b
+  g_5 = 0.904131071, V2 B(119, 0.2) (k811-Link), V3 Ab-Identität ≤ 1e-20,
+  V4 Eintrittsfähigkeit x_n = γ_L an Stützstellen bis n = 1250.
+- **HAUPTERGEBNIS (Q2):** **1 − g_n ≈ 1.010408 · n^(−0.9332)**,
+  R² = 0.999851 über 42 Punkte; g_n wächst monoton weiter (0.990549 bei
+  n = 150, 0.997521 bei n = 630, 0.998414 bei n = 1000, 0.998724 bei
+  n = 1250 — Abstand zu 1 dort noch 1.28e-3). Lokale Steigungen driften
+  von 0.878 (n ≈ 124) nach 0.975 (n ≈ 1250) — effektives α nähert sich 1
+  von unten (Unterkorrektur, kein reines 1/n).
+- **Q3:** c = 1.010408 liegt nächst bei der Skala 1 (|diff| = 0.0104) —
+  aber der α-Bias (globales α 0.933 vs. lokale 0.97) macht c ill-defined;
+  n(1 − g_n) wächst weiter an (1.38 bei n = 119 → 1.59 bei n = 1250).
+  **Keine Skalen-Identifikation** — alle anderen dokumentierten Skalen
+  sind ≥ 0.146 entfernt. Look-elsewhere: 1 Konstante × 7 Skalen.
+- **URTEIL (Alternative (i) der Vorab-Notiz):** **g_n → 1** — k812s
+  strukturelle Leere wird asymptotisch begründet: für jede ENDLICHE
+  dokumentierte Leiter bleibt „Ruhen am Ziel" unerreichbar; der Füllstand
+  1 am Ziel wird nur im Grenzwert unendlicher Leiter angenähert, und zwar
+  polynom langsam (~n^−0.93, effektive Rate → 1). Die Schranke 0.9885 von
+  k812 ist ein Endlichkeits-Effekt der dokumentierten Leiterbreite
+  N_MAX = 120.
+- **Grenzen:** N_EXT = 1250; Rate-Fit empirisch (Stichprobe, kein Beweis);
+  n > 120 jenseits der dokumentierten Leiter; α-Trend (→ 1?) jenseits von
+  1250 nicht gemessen.
+- **Buchführung:** keine neue H-Nummer (c/α nicht strukturell identifiziert),
+  keine Vorhersage berührt, Register v5.12.0 unverändert; nächste freie
+  Nummern H545, k814, Punkt 131. Protokoll:
+  `run/k813_zielfuellung_asymptotik_out.txt`.

@@ -1,4 +1,31 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r76: k813 Asymptotik des Ziel-Füllstands — g_n → 1 nur asymptotisch, k812 asymptotisch begründet (Punkt 130) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter" nach k812 (2cd17e29) — Öffnen der dort notierten
+  Grenze n > N_MAX: g_n = B(n, 4γ_L/(n+τ)) für n = 119..1250
+  (maschinenintern, keine physikalische Behauptung über Rungs > 120).
+  Vorab-Notiz vor dem Lauf committet (38ca7e50). RAM 9,2/31,1 GB.
+- **Setup:** an ε_n = 4γ_L/(n+τ) gilt exakt x_n = γ_L (η_e(n) = η_t,
+  m_n = γ_L) — die Zielfüllung genau am k812-Zweigrand, kein freier
+  Parameter. EXAKT-Methode wie k808–k812, dps 50, keine Imports; Brücke
+  n = 119..150 + geometrische Stichprobe {160 … 1250}.
+- **Anker 11/11 PASS:** V1a g_119 = 0.988402570270 (k812, ≤ 5e-9), V1b
+  g_5 = 0.904131071, V2 B(119, 0.2) (k811-Link), V3 Ab-Identität ≤ 1e-20,
+  V4 Eintrittsfähigkeit bis n = 1250.
+- **Hauptergebnis:** **1 − g_n ≈ 1.010408 · n^(−0.9332)**, R² = 0.999851
+  (42 Punkte); g_n monoton weiter: 0.990549 (n = 150), 0.997521 (n = 630),
+  0.998724 (n = 1250, Abstand zu 1 noch 1.28e-3). Lokale Steigungen 0.878
+  → 0.975 — effektives α nähert sich 1 von unten, kein reines 1/n.
+- **Q3:** c = 1.010408 nächst bei Skala 1 (|diff| 0.0104), aber α-Bias macht
+  c ill-defined (n(1 − g_n) wächst 1.38 → 1.59) — **keine Skalen-Identifikation**.
+- **Urteil (Alternative (i)):** **g_n → 1** — k812s strukturelle Leere wird
+  asymptotisch begründet: für jede ENDLICHE dokumentierte Leiter bleibt
+  „Ruhen am Ziel" unerreichbar; die Schranke 0.9885 ist ein
+  Endlichkeits-Effekt von N_MAX = 120. OP1 bleibt offen.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k814, Punkt 131.
+  Protokoll: `notes/research/op_stelle_aufbau_2026_12_09/run/k813_zielfuellung_asymptotik_out.txt`.
+
 ## 10.12.2026 · v5-r75: k812 Extremalkondition am Ziel — k809s Route strukturell leer, ε*-Klammer kanonisch (Punkt 129) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter" nach dem k811-Abschluss (ε* dreibeinig, Wolfram-Commit

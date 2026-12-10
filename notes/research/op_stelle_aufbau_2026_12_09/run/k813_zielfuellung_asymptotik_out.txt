@@ -1,0 +1,112 @@
+==========================================================================
+k813 Asymptotik des Ziel-Fuellstands: g_n = B(n, 4*gamma_L/(n+tau)),
+n -> unendlich (Stichprobe bis 1250) — v5-r76, dps 50, EXAKT-Methode.
+Vorab-Protokoll: Vorab_k813_zielfuellung_asymptotik.md (Commit
+38ca7e50, vor dem Lauf).
+==========================================================================
+
+V1  k812-Anker (tol 5e-9):
+  V1a g_119 = B(119, eps_119): berechnet=0.988402570270  erwartet=0.988402570270  |diff|=4.275e-13  tol=5.0e-09  ->  PASS
+  V1b g_5 trunkiert = B(5, eps*_b): berechnet=0.904131070780  erwartet=0.904131071  |diff|=2.204e-10  tol=5.0e-09  ->  PASS
+
+V2  k811-Link (tol 5e-8):
+  V2  B(119, 0.2): berechnet=0.999107511088  erwartet=0.99910751  |diff|=1.088e-09  tol=5.0e-08  ->  PASS
+
+V3  Ab analytisch == pair_eint am Eintritt (tol 1e-20):
+  V3 eps=0.5 n=49: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  V3 eps=1 n=20: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  V3 eps=0.0630603 n=119: berechnet=2.58493941423E-26  erwartet=0  |diff|=2.585e-26  tol=1.0e-20  ->  PASS
+
+V4  Eintrittsfaehigkeit: x_n = eps_n*(n+tau)/4 = gamma_L >= 1 an allen Stuetzstellen:
+  n= 119: x_n = 1.86470107121  (gamma_L = 1.86470107121)  ->  PASS
+  n= 150: x_n = 1.86470107121  (gamma_L = 1.86470107121)  ->  PASS
+  n= 315: x_n = 1.86470107121  (gamma_L = 1.86470107121)  ->  PASS
+  n= 800: x_n = 1.86470107121  (gamma_L = 1.86470107121)  ->  PASS
+  n=1250: x_n = 1.86470107121  (gamma_L = 1.86470107121)  ->  PASS
+
+Q1  g_n = B(n, eps_n), eps_n = 4*gamma_L/(n+tau):
+    Bruecke n = 119..150 (alle n), dann geometrische Stichprobe:
+  n=  119:  g_n = 0.988402570270   1 - g_n = 0.0115974297
+  n=  120:  g_n = 0.988487155135   1 - g_n = 0.0115128449
+  n=  121:  g_n = 0.988570496124   1 - g_n = 0.0114295039
+  n=  122:  g_n = 0.988652620708   1 - g_n = 0.0113473793
+  n=  123:  g_n = 0.988733555550   1 - g_n = 0.0112664444
+  n=  124:  g_n = 0.988813326536   1 - g_n = 0.0111866735
+  n=  125:  g_n = 0.988891958803   1 - g_n = 0.0111080412
+  n=  126:  g_n = 0.988969476765   1 - g_n = 0.0110305232
+  n=  127:  g_n = 0.989045904138   1 - g_n = 0.0109540959
+  n=  128:  g_n = 0.989121263968   1 - g_n = 0.0108787360
+  n=  129:  g_n = 0.989195578652   1 - g_n = 0.0108044213
+  n=  130:  g_n = 0.989268869962   1 - g_n = 0.0107311300
+  n=  131:  g_n = 0.989341159064   1 - g_n = 0.0106588409
+  n=  132:  g_n = 0.989412466545   1 - g_n = 0.0105875335
+  n=  133:  g_n = 0.989482812426   1 - g_n = 0.0105171876
+  n=  134:  g_n = 0.989552216186   1 - g_n = 0.0104477838
+  n=  135:  g_n = 0.989620696778   1 - g_n = 0.0103793032
+  n=  136:  g_n = 0.989688272648   1 - g_n = 0.0103117274
+  n=  137:  g_n = 0.989754961750   1 - g_n = 0.0102450383
+  n=  138:  g_n = 0.989820781565   1 - g_n = 0.0101792184
+  n=  139:  g_n = 0.989885749114   1 - g_n = 0.0101142509
+  n=  140:  g_n = 0.989949880976   1 - g_n = 0.0100501190
+  n=  141:  g_n = 0.990013193299   1 - g_n = 0.00998680670
+  n=  142:  g_n = 0.990075701815   1 - g_n = 0.00992429819
+  n=  143:  g_n = 0.990137421855   1 - g_n = 0.00986257814
+  n=  144:  g_n = 0.990198368362   1 - g_n = 0.00980163164
+  n=  145:  g_n = 0.990258555899   1 - g_n = 0.00974144410
+  n=  146:  g_n = 0.990317998665   1 - g_n = 0.00968200134
+  n=  147:  g_n = 0.990376710505   1 - g_n = 0.00962328949
+  n=  148:  g_n = 0.990434704923   1 - g_n = 0.00956529508
+  n=  149:  g_n = 0.990491995089   1 - g_n = 0.00950800491
+  n=  150:  g_n = 0.990548593850   1 - g_n = 0.00945140615
+  n=  160:  g_n = 0.991079169273   1 - g_n = 0.00892083073
+  n=  200:  g_n = 0.992710537692   1 - g_n = 0.00728946231
+  n=  250:  g_n = 0.994061786091   1 - g_n = 0.00593821391
+  n=  315:  g_n = 0.995211183010   1 - g_n = 0.00478881699
+  n=  400:  g_n = 0.996175736824   1 - g_n = 0.00382426318
+  n=  500:  g_n = 0.996906593215   1 - g_n = 0.00309340678
+  n=  630:  g_n = 0.997520970229   1 - g_n = 0.00247902977
+  n=  800:  g_n = 0.998031200159   1 - g_n = 0.00196879984
+  n= 1000:  g_n = 0.998414441499   1 - g_n = 0.00158555850
+  n= 1250:  g_n = 0.998724376276   1 - g_n = 0.00127562372
+
+  Monotonie-Verletzungen in der Stichprobe: 0
+
+Q2  Rate-Fit 1 - g_n ≈ c * n^(-alpha) (log-log-Regression über die Stichprobe n >= 119):
+  alpha = 0.9332   c = 1.010408   R^2 = 0.999851   (N = 42 Punkte)
+
+  Lokale Steigungen (Differenzen benachbarter Stuetzpunkte):
+  n 123->124: alpha_lokal = 0.8775
+  n 128->129: alpha_lokal = 0.8808
+  n 133->134: alpha_lokal = 0.8839
+  n 138->139: alpha_lokal = 0.8868
+  n 143->144: alpha_lokal = 0.8895
+  n 148->149: alpha_lokal = 0.8921
+  n 250->315: alpha_lokal = 0.9308
+  n 800->1000: alpha_lokal = 0.9702
+  n 1000->1250: alpha_lokal = 0.9747
+
+Q3  c vs. dokumentierte Skalen (deskriptiv, nur strukturell
+    begruendete Treffer zaehlen; Look-elsewhere: 1 Konstante x 7 Skalen):
+  gamma_L - 1              = 0.8647010712   |diff| = 0.145707
+  x_t = sech(2 eta_t)      = 0.5362789862   |diff| = 0.474129
+  H74 = sinh^2(2 eta_t)/2  = 1.238555042   |diff| = 0.228147
+  eps*_b - 1               = 0.6244387544   |diff| = 0.385969
+  pi*x_t/2                 = 0.8423850616   |diff| = 0.168023
+  eta_t                    = 0.6175300000   |diff| = 0.392878
+  1                        = 1.000000000   |diff| = 0.0104081
+
+Q4  Urteil (Alternativen vorab fixiert):
+  groesster Stuetzpunkt: n = 1250, g_n = 0.998724376276,  1 - g_n = 0.00127562372
+  (i) Sauberes Potenzgesetz: 1 - g_n ≈ c * n^(-alpha) mit alpha =
+      0.9332, c = 1.010408 (R^2 = 0.999851). g_n -> 1:
+      k812s Leere wird asymptotisch begruendet — fuer jede
+      ENDLICHE dokumentierte Leiter bleibt 'Ruhen am Ziel' uner-
+      reichbar; der Grenzwert 1 wird nur fuer n -> unendlich
+      angenaehert.
+
+==========================================================================
+Ergebnis: 11/11 Pruefungen PASS
+Asymptotik: 1 - g_n ≈ 1.010408 * n^(-0.9332) (R^2 = 0.999851); g_n -> 1 nur asymptotisch.
+Einordnung: maschineninterne Mathematik jenseits von N_MAX — keine
+physikalische Behauptung ueber Rungs > 120; k812s strukturelle Leere
+der Ziel-Routen bleibt fuer endliche Leiter bestehen.
