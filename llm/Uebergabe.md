@@ -1,5 +1,38 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 10.12.2026 · Wolfram-Nachhol abgeschlossen + I4-Erkundung (PR #899 des Autors) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
+
+- **Die Wolfram-Nachhol-Liste ist ABGESCHLOSSEN** (10.12.2026, PR #899): Alle Gegenproben
+  k771–k797 und k775b liefen mit Wolfram Language 15.0.1 (MCP-Kernel, Linux x86-64; der lokale
+  Docker-Container ist dafür nicht nötig). Skripte und Rohdaten liegen in den jeweiligen
+  `run/`-Ordnern, Verzeichnis in `notes/research/op_stelle_aufbau_2026_12_09/NACHHOL_WOLFRAM.md`.
+- **Zwei Korrekturen bei der Gegenprobe dokumentiert** (beide vom Wolfram-Lauf bestätigt und
+  gegen den Quellcode verifiziert): (1) **k774-Parabelschritt** — im ursprünglichen Schritt
+  fehlte der Faktor Δη; die Nullkline und das Minimum-Auffinden sind unberührt, aber die vier
+  vorab gesuchten F2-Minima liegen korrekt bei η ≈ 1,73413 / 1,59734 / 1,43476 / 1,55912
+  (c = ½, ⅔, ¾, ln 2) — kein Treffer am Zielwert. (2) **k796-Variante b** — das Skript koppelte
+  die Kette M–T–V; die k771-Minimalkonstruktion koppelt M–T und M–V. Wolfram reproduziert
+  beide: C_req ≈ 0,0708/0,4699 (Kette, wie kodiert) bzw. **0,0650/0,3348 (k771-konform)**. Die
+  k796-Schlussfolgerung (C_req klein, positiv, kein Wand-Grund) ist von der Korrektur nicht
+  berührt; der k797-W5-Vergleich nutzt die direkte Variante a.
+- **k796/k797 von Wolfram vollständig reproduziert**: alle 13 k796-Ableitungen mit den
+  klassifizierten Vorzeichen (genau zwei fallende Zeilen), γ_L, C_req, der k797-Blatt-Scan
+  (1190 Versuche, bester Nah-Treffer (9, 20) mit 0,00248, ρ = 70, Poisson-p = 0,293) und die
+  T_U-Residuen — identisch mit den sympy/mpmath-Werten.
+- **I4-Erkundung zur Registerbreite** (`i4_registerbreite.md` + Wolfram-Ausgabe): Auf der
+  betrachteten transversalen Boost-Bahn gilt **x·u(η) = u_R exakt** (x = Registerbreite =
+  sech 2η, r29.5) — eine Registerbreite-gewichtete Energiedichte ist konstant und liefert
+  KEINE Gegensteigung. Der I4-Kanal bestimmt den benötigten Koeffizienten damit **nicht**; ein
+  quartisches Modell V = (m² + g·x)h²/2 + λh⁴/4 kann C_req(η) = −g(m² + g·x)/(2λ) nur mit
+  gestimmten Parametern treffen — „ein Modellgrund für genau diesen Zusammenhang fehlt".
+- **Stand der Stelle:** Alternative (α) hat eine fallende Größe (sech 2η), aber keinen
+  Bestands-Grund für ihren Koeffizienten; Alternative (β) hat keine Wand-Bedingung, die η
+  festlegt. Die Stelle braucht einen **neuen Bestands-Posten** (geerdetes C oder
+  Wörterbuch-Posten T_U). OP1 bleibt offen (Guards stehen). Die Weiche für die nächste Runde
+  (Neuer Posten formalisieren? H-Kandidat?) liegt beim Autor.
+- Register v5.12.0 unverändert, Seed-Liste gleich (6/1/8), keine H-Nummer, keine Vorhersage
+  berührt; nächste freie Nummern H543, k798, Punkt 115.
+
 ## 10.12.2026 · Runde v5-r60 (Punkt 114, k796 + k797) · Claude-Thread „OP1: Verhältnis-Herkunft und Stelle aufbauen"
 
 - **k796 (sympy/mpmath dps 30, nicht blind, Vorab-Kriterien V1–V5, 5/5 PASS)**: Der
