@@ -1,10 +1,6 @@
 # Quantum Sphaera Companion v5.13.0
 
-Status (10 December 2026): **DOIs reserved (10 December 2026), upload and publication pending; the Zenodo steps need the author's draft check before publication.** Reserved: Companion 10.5281/zenodo.25072237, Preprint 10.5281/zenodo.25072236, "One Object, Three Frames" 10.5281/zenodo.25072238, QAM paper 10.5281/zenodo.25072241. The release
-procedure of v5.12.0 (`release/v5.12.0/README.md`) is the template; the steps
-needing the author's approval are listed at the end. This note lives in the
-repository only; the Zenodo package will carry its own `README.md` written by
-the packer.
+Status (11 December 2026): **Published on 11 December 2026** with the author's approval (draft check after the corrections of PR #905; all four works published together and linked to each other, previews of the published records checked). Reserved on 10 December 2026: Companion 10.5281/zenodo.25072237, Preprint 10.5281/zenodo.25072236, "One Object, Three Frames" 10.5281/zenodo.25072238, QAM paper 10.5281/zenodo.25072241 (deposition ids equal the DOI numbers; from here only `deposition_id`). Package source state 4bfe72db7eb1813dbd4e644328e7332bda044675 (merge of PR #905, corrections after the check, after stamp PR #902); paired build run 48673146752; publish runs: Companion 48675008740, Preprint 48675012579, "One Object, Three Frames" 48675015728, QAM paper 48675019075. Records: https://zenodo.org/records/25072237, https://zenodo.org/records/25072236, https://zenodo.org/records/25072238, https://zenodo.org/records/25072241. Tags v5.13.0, preprint-de-v0.12.0, physics-paper-v1.9.0 and qam-paper-v1.6.0 are being set on the author's machine (on 4bfe72d). The release procedure of v5.12.0 (`release/v5.12.0/README.md`) was the template. This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
 
 - Target version: v5.13.0 (full Companion only, as from v5.7.0).
 - Version DOI: 10.5281/zenodo.25072237, reserved on 10 December 2026 as a new

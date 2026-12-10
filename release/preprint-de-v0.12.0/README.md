@@ -1,8 +1,6 @@
 # Deutscher Preprint, Fassung 0.12.0: Release-Paket
 
-**Status (10.12.2026): reserviert (Version-DOI 10.5281/zenodo.25072236, Deposition 25072236); Upload und Veröffentlichung laufen mit Freigabe des Autors, Veröffentlichung erst nach der Entwurfsprüfung.** Reserviert ebenso: Companion v5.13.0 10.5281/zenodo.25072237,
-„One Object, Three Frames“ 1.9.0 10.5281/zenodo.25072238 und QAM-Paper 1.6.0 10.5281/zenodo.25072241. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.11.0 vom 7.12.2026,
-[Record 24949073](https://zenodo.org/records/24949073), DOI 10.5281/zenodo.24949073 (151 Seiten). Ältere Fassungen bleiben sichtbar. Nach der Reservierung nur `deposition_id`.
+**Status (11.12.2026): veröffentlicht am 11.12.2026 mit Freigabe des Autors** ([Record 25072236](https://zenodo.org/records/25072236), Version-DOI 10.5281/zenodo.25072236, 172 Seiten; Publish-Run 48675012579, Quellstand 4bfe72db7eb1813dbd4e644328e7332bda044675). Gemeinsam und gegenseitig verlinkt veröffentlicht: Companion v5.13.0 10.5281/zenodo.25072237, „One Object, Three Frames“ 1.9.0 10.5281/zenodo.25072238 und QAM-Paper 1.6.0 10.5281/zenodo.25072241. Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.11.0 vom 7.12.2026, [Record 24949073](https://zenodo.org/records/24949073), DOI 10.5281/zenodo.24949073 (151 Seiten). Ältere Fassungen bleiben sichtbar. Weiter nur `deposition_id`.
 
 - Quelle: `paper/preprint-de/` (Fassung 0.12.0; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` gesetzt, Titelseite „Fassung 0.12.0 · 10. Dezember 2026“; Literatur-Links
   `layerv5r44` bis `layerv5r78` auf den Merge-Commit 87e05ac0b604dbe74fe25afb7593d62435cf2793 von PR #900 gepinnt). Endgültiger Bau mit pdfLaTeX am 11.12.2026 nach den Berichtigungen aus PR #905 (drei Läufe, Quellstand 4bfe72d): **172 Seiten**,
