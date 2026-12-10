@@ -17,7 +17,7 @@ FROZEN_V590 = "807dc206cf24237f6d9f42b432667fbf1d11fb0bbbcd21d99c4f9e7fb027d8d1"
 FROZEN_V5100 = "79bcd464dfd44a1caa3c7da5282615111b4c1cc3416648d9ec1f3e85ef5f2eb5"
 FROZEN_V5110 = "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3"
 FROZEN_V5120 = "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205"
-FROZEN_V5130 = "e8d9b37b6f4fdd7f6489f4a82b27626ed2ea4d226131dc99d13881d869b43178"
+FROZEN_V5130 = "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -462,7 +462,7 @@ class RegisterV5130(unittest.TestCase):
         self.assertEqual(pr.check_frozen(self.old), FROZEN_V5120)
         self.assertEqual(pr.LATEST, "v5.13.0")
         self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
-        self.assertEqual((self.new["round"], self.new["published"]), ("v5-r78", "2026-12-10"))
+        self.assertEqual((self.new["round"], self.new["published"]), ("v5-r78", "2026-12-11"))
         self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
                          ("v5.12.0", self.old["doi"]))
 

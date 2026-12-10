@@ -11,7 +11,7 @@
   „One Object, Three Frames“ 1.9.0 (10.5281/zenodo.25072238; Vorgänger 1.8.0, 10.5281/zenodo.24949078) und das QAM-Paper 1.6.0 (10.5281/zenodo.25072241; Vorgänger 1.5.0, 10.5281/zenodo.24949079; Concept-DOI 10.5281/zenodo.24655029).
 - Metadaten: `release/zenodo/metadata_preprint_de_0_12_0.json` (isVersionOf 24405552, isNewVersionOf 0.11.0 24949073, references Companion v5.12.0 24949080 als Vorgänger der Basis,
   isSupplementTo Companion v5.13.0 25072237, references „One Object, Three Frames“ 1.9.0 25072238 und QAM-Paper 1.6.0 25072241, Repository).
-  `publication_date` 2026-12-10.
+  `publication_date` 2026-12-11.
 - Payload (nach dem endgültigen Bau): `Quantum_Sphaera_Preprint_0.12.0.pdf` und `SHA256SUMS.txt`; keine LLM-Dateien und kein Begleitarchiv in der Zenodo-Dateiliste.
 - Beschreibung, Kurzfassung und Prüfliste: `paper/preprint-de/ZENODO.md`.
 
