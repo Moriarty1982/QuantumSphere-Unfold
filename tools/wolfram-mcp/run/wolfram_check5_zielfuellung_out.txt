@@ -1,0 +1,57 @@
+key_len=10 (nur Laenge)
+==========================================================================
+check5 — Wolfram-Querverifikation der k812/k813-Anker (v2, Split-
+Architektur nach Parser-Diagnose diag_check5*.py; Anker/Toleranzen
+vorab fixiert im Dateikopf).
+==========================================================================
+
+--- V-Block: SymPy (dps 50, Maschine wie k813) vs. Sollwerte
+  V-A1 g_119: berechnet=0.988402570270427  erwartet=0.988402570270  |diff|=4.270e-13  tol=5.0e-09  ->  PASS
+  V-A2 g_630: berechnet=0.997520970229300  erwartet=0.997520970229  |diff|=3.000e-13  tol=5.0e-09  ->  PASS
+  V-A3 g_1250: berechnet=0.998724376275744  erwartet=0.998724376276  |diff|=2.560e-13  tol=5.0e-09  ->  PASS
+  V-A4 g_5 (trunkiert): berechnet=0.904131070779556  erwartet=0.904131070780  |diff|=4.440e-13  tol=5.0e-09  ->  PASS
+
+--- V5: Eintritts-Identitaet m_(n+1) = eps/om_(n+1) und B_flat == B_of
+  A1: |m_(n+1)-eps/om_(n+1)|=2.673e-51  |B_flat-B_of|=8.018e-50  ->  PASS
+  A2: |m_(n+1)-eps/om_(n+1)|=2.673e-51  |B_flat-B_of|=0.000e+00  ->  PASS
+  A3: |m_(n+1)-eps/om_(n+1)|=2.673e-51  |B_flat-B_of|=0.000e+00  ->  PASS
+  A4: |m_(n+1)-eps/om_(n+1)|=0.000e+00  |B_flat-B_of|=0.000e+00  ->  PASS
+
+--- P0: gamma_L in Wolfram (30 Stellen)
+  P0 = 1.86470107120558682144151826995
+  P0 gamma_L: berechnet=1.86470107120559  erwartet=1.86470107120559  |diff|=3.000e-15  tol=5.0e-13  ->  PASS
+
+--- W-Block: Anker in Wolfram (Split-Architektur, Literale m 15 s.f. / e2 12 s.f.)
+  [A1] n=119  m1=1.88046615546411  m2=1.86470107120559  e2=0.00397660610686
+  [A1] S1 = -0.58919814789
+  [A1] S2 = -0.60562314060 + 2.×10^-8 i   (Im=2.00e-08, Realteil verwendet; near-zero-det bei k=n, siehe Kopf)
+  [A1] AB = -0.01661771549903
+  [A1] B = 0.988402570194366
+  W-A1: |diff|=7.606e-11  tol=5.0e-09  ->  PASS
+  [A2] n=630  m1=1.86766429866127  m2=1.86470107120559  e2=0.000140491471266
+  [A2] S1 = -0.60882261893
+  [A2] S2 = -0.61198256524 + 0.×10^-8 i
+  [A2] AB = -0.00316779937685
+  [A2] B = 0.997520970896266
+  W-A2: |diff|=6.670e-10  tol=5.0e-06  ->  PASS
+  [A3] n=1250  m1=1.86619369128871  m2=1.86470107120559  e2=0.0000356466354004
+  [A3] S1 = -0.61122318575
+  [A3] S2 = -0.612819415
+  [A3] AB = -0.00159826996004
+  [A3] B = 0.998723175626758
+  W-A3: |diff|=1.201e-06  tol=1.0e-05  ->  PASS
+  [A4] n=5 (eps = eps*_b, trunkiert)  m1=2.14443703185652  m2=1.73832734325559  e2=2.63880126681
+  [A4] S1 = -0.295929612413
+  [A4] S2 = -0.579669
+  [A4] AB = -0.31382546813374
+  [A4] B = 0.904131169705072
+  W-A4: |diff|=9.893e-08  tol=1.0e-06  ->  PASS
+
+==========================================================================
+Ergebnis: 10/10 Pruefungen PASS
+Bewertung: die k812/k813-Anker sind in Wolfram nachgerechnet — die
+Ziel-Fuellstands-Kette (k811 eps*, k812 Supremum, k813 Asymptotik)
+ist dreibeinig (Sollwert + SymPy + Wolfram).
+Einordnung: maschineninterne Querverifikation; keine physikalische
+Behauptung, keine Vorhersage beruehrt.
+==========================================================================

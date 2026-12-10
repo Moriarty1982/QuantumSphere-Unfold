@@ -169,6 +169,36 @@ Wolfram|Alpha-API (`api.wolframalpha.com`) ist eine andere Tür als
   kurzen Kettenbruch 13/54 (4,2e-6 über ε*); Kombinations-Queries
   laufen mit Retry (3 Versuche), da sie gelegentlich flackieren.
 
+- **Fünfte Runde — k812/k813-Querverifikation der Ziel-Füllstands-Anker:
+  10/10 PASS** (`wolfram_check5_zielfuellung.py`, Protokoll
+  `run/wolfram_check5_zielfuellung_out.txt`): alle vier Anker
+  g_n = B(n, 4γ_L/(n+τ)) von Wolfram nachgerechnet (Split-Architektur:
+  S1/S2/AB je eigene Query, Combo mit Bruch-Regel) — **g_119 =
+  0.988402570194366** (diff 7,6e-11, k812 V1a), **g_630 = 0.997520970896266**
+  (diff 6,7e-10), **g_1250 = 0.998723175626758** (diff 1,2e-6 — größter
+  Stützpunkt des k813-Rate-Fits), **g_5 (trunkiert, ε = ε*_b) =
+  0.904131169705072** (diff 9,9e-8, k813 V1b); dazu γ_L in Wolfram auf 30
+  Stellen (1.86470107120558682144151826995, diff 3e-15) und die
+  Eintritts-Identität m_(n+1) = ε/ω_(n+1) je Anker (≤ 2,7e-51). Damit hängt
+  die Ziel-Routen-Kette (k811 ε*, k812 Supremum, k813 Asymptotik) an drei
+  Implementierungen (dokumentierter Sollwert, SymPy dps 50, Wolfram-API).
+  Near-zero-det bei k = n (analytisch det = 0 am Zweigrand): der S2-Output
+  trägt |Im| ≤ 2e-8 — der Realteil ist davon unberührt (Abweichung geht
+  zweiter Ordnung ein), geparst und dokumentiert.
+- **Parser-Lehre der fünften Runde (Längenhypothese, gemessen in
+  `diag_check5*.py`):** die check4-Lektionen (a) und (b) sind Schatten
+  EINER Grenze — die **Query-Gesamtlänge im Sum-Kontext liegt bei ~200
+  Zeichen** (Proben: 194/196/200 Zeichen OK, 205 FAIL; parsetiming ~0,002
+  bei sofortiger Verwerfung). Zwei Sums in einer Query (ab ~369 Zeichen)
+  failen, in-query-ε²-Ausdrücke (226) failen, voll substituierte exakte
+  Summanden (292–544) failen — alles Länge. Der **Cosh-Ausdruck im
+  m-Slot läuft** und liefert 30 Stellen (F4: `Cosh[2*61753/100000]`,
+  20 Zeichen) — aber die exakten Pfad-Summanden überschreiten das Budget;
+  der exakte Pfad (1e-12) bleibt Folgearbeit (kürzere exakte Formulierung
+  oder CAG-Freischaltung). Bewährte Architektur: SPLIT-Queries (je ≤ ~200
+  Zeichen) + Combo mit Bruch-Regel; Literale m 15 s.f. / ε² 12 s.f. mit
+  lokal gemessener Rundungssystematik (|δg| ≤ 3,7e-13, vernachlässigbar).
+
 ### Präzisionsfalle (gemessen)
 
 W|A rundet `N[expr, k]` auf die **signifikanten Stellen der Eingabe**:

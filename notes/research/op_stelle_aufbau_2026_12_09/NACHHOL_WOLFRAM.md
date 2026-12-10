@@ -1,5 +1,15 @@
 # Nachhol-Liste: Wolfram-Gegenproben zu k771–k797
 
+**Status 10.12.2026 (spät): vollständig.** Die Wolfram-Querverifikation der
+k80x/k81x-Kette ist mit check5 abgeschlossen: k807-Konstanten (check1 6/6),
+B-Anker k809/k810 (check2 2/2), S1-Profil + Ruhekarte (check3 12/12), k811
+ε* dreibeinig (check4 6/6, `tools/wolfram-mcp/`) und jetzt k812/k813 —
+g_119 = 0.988402570, g_630 = 0.997521, g_1250 = 0.998723, g_5 trunkiert =
+0.904131 (check5 10/10, diff ≤ 1.2e-6, meist ≤ 1e-9). Damit ruht gegen die
+gesamte Ziel-Routen-Kette keine offene Wolfram-Gegenprobe mehr; die
+Parser-Lektionen (~200-Zeichen-Query-Grenze im Sum-Kontext) stehen im
+[wolfram-mcp-README](../../../tools/wolfram-mcp/README.md).
+
 **Abgeschlossen am 10.12.2026.** Die nachgeholten Rechnungen liefen mit Wolfram
 Language 15.0.1 (MCP-Kernel, Linux x86-64). Der lokale Container ist dafür nicht nötig.
 Erfasst sind k771–k797 sowie k775b. Die Gegenproben betreffen die dokumentierten
