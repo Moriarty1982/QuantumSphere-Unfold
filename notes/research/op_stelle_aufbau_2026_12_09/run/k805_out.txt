@@ -1,0 +1,204 @@
+=== k805 Bombe-Menü: Halo-Sandwich, Stufe 1 (v5-r68, Punkt 122) ===
+Vorab-Protokoll: Vorab_k805_bombe_menu.md (Commit b344b942, vor dem Lauf)
+RAM-Check vor dem Lauf: 11,0 / 31,1 GB frei
+
+--- Konstanten (dokumentiert vs. nachgerechnet, dps 30) ---
+eta_t        = 0.61753   (dokumentiert)
+gamma_L      = 1.86470107121   vs dokumentiert 1.8647011   -> Differenz 2.88e-8
+x_t = sech   = 0.536278986183   (Vorab D8: 0.5362790)
+sinh 2eta_t  = 1.5738837584   (dokumentiert 1.5738838)
+eps_max H74  = 1.23855504248   (Vorab D7: 1.23856)
+omega_V      = 1.77419489256   (dokumentiert 1.774194893)
+lambda_B     = (gamma_L - 1)/omega_V = 0.487376598157   (Vorab: 0.48741)
+Fenster (H74):  h in (0.53627899, 1.238555)  <->  lambda in (0.43298761, 1]
+Fenster (Var-b): h in (0.53627899, 1.62444)  <->  lambda in (0.33013161, 1]
+
+--- V0-Kontrollen ---
+V0-1  f(pi/2)=0 exakt (Δφ=0, n=0), 400 λ-Werte: max |f| = 8.48e-32  -> OK
+V0-1b Antipoden-Symmetrie f(pi−a)=-f(a) (Δφ=0, n=0): max |f(pi−a)+f(a)| = 8.88e-16  -> OK
+V0-2  Tripel-Merger λ=1 (n=0, Δφ=0): Wurzelzahl und äußere Wurzelabstände zu π/2
+      λ=0.8    Wurzeln n=0: 3  Positionen: [0.4397, 1.5708, 2.7019]  min Abstand äußerer zu π/2: 1.131103
+      λ=0.95   Wurzeln n=0: 3  Positionen: [1.0189, 1.5708, 2.1227]  min Abstand äußerer zu π/2: 0.551911
+      λ=0.99   Wurzeln n=0: 3  Positionen: [1.3255, 1.5708, 1.8161]  min Abstand äußerer zu π/2: 0.245318
+      λ=0.999  Wurzeln n=0: 3  Positionen: [1.4933, 1.5708, 1.6483]  min Abstand äußerer zu π/2: 0.077471
+      λ=1.0    Wurzeln n=0: 1  Positionen: [1.5708]  min Abstand äußerer zu π/2: 0.000007
+      Prognose (Vorab): 3 Wurzeln für 2/π<λ<1, Abstände ~ √(1−λ) -> 0; bei λ=1 genau 1.
+V0-3  Grenzen/Tangenzen (dps 30): λ_b = Selbstverlinkungs-Geburt (f(0)=0), λ_crit = Tangenz
+      Δφ=0 (zwei Flips):
+      n=0:  λ_b = 0.63661977236758134308   λ_crit = keine (<1)
+      n=1:  λ_b = 0.21220659078919378103   λ_crit = 0.21723362821122165741
+      n=2:  λ_b = 0.12732395447351626862   λ_crit = 0.12837455352589913669
+      n=3:  λ_b = 0.090945681766797334725   λ_crit = 0.091325202823057672145
+      n=4:  λ_b = 0.070735530263064593675   λ_crit = 0.07091345945046215261
+      n=5:  λ_b = 0.057874524760689213007   λ_crit = 0.057971802346153885608
+      Δφ=π (ein Flip):
+      n=0:  λ_b = 0.31830988618379067154   λ_crit = 0.33650841691839529162
+      n=1:  λ_b = 0.15915494309189533577   λ_crit = 0.1612280343250639793
+      n=2:  λ_b = 0.10610329539459689051   λ_crit = 0.10670794771523662735
+      n=3:  λ_b = 0.079577471545947667884   λ_crit = 0.079831180780003211242
+      n=4:  λ_b = 0.063661977236758134308   λ_crit = 0.063791553039593626153
+      n=5:  λ_b = 0.053051647697298445256   λ_crit = 0.053126532561388058978
+V0-4  Flip-Arithmetik: 1 Flip = −1 (Spinor 2π = −ψ); 2 Flips = +1 ≡ Identität;
+      2 Rundläufe = 4 Flips = +1 = 4π = ℤ₄-Identität — konsistent mit H309 (Δ Ordnung 4, zitiert).
+V0-5  H310-Strukturanker (Form, kein Zahlenvergleich): ungerade Kanalzahlen +
+      diskrete Schwellen; eigene exakte Struktur hier: π/2-Kanal (λ-frei) + λ=1-Merger.
+
+--- Kanalzahl-Profil N_free(λ) (Selbstverlinkungen ausgeschlossen, n ≤ 60) ---
+λ        N(Δφ=0)  Parität   N(Δφ=π)  Parität
+0.01000  32       gerade    31       ungerade
+0.01107  29       ungerade  28       gerade
+0.01225  26       gerade    25       ungerade
+0.01356  23       ungerade  23       ungerade
+0.01501  21       ungerade  21       ungerade
+0.01662  19       ungerade  19       ungerade
+0.01839  17       ungerade  17       ungerade
+0.02036  16       gerade    15       ungerade
+0.02253  14       gerade    14       gerade
+0.02494  13       ungerade  12       gerade
+0.02761  12       gerade    11       ungerade
+0.03056  10       gerade    10       gerade
+0.03383  9        ungerade  9        ungerade
+0.03744  9        ungerade  8        gerade
+0.04144  8        gerade    7        ungerade
+0.04587  7        ungerade  6        gerade
+0.05077  6        gerade    6        gerade
+0.05620  6        gerade    5        ungerade
+0.06221  5        ungerade  5        ungerade
+0.06886  5        ungerade  4        gerade
+0.07622  4        gerade    4        gerade
+0.08436  4        gerade    3        ungerade
+0.09338  3        ungerade  3        ungerade
+0.10336  3        ungerade  3        ungerade
+0.11441  3        ungerade  2        gerade
+0.12664  3        ungerade  2        gerade
+0.14017  2        gerade    2        gerade
+0.15516  2        gerade    2        gerade
+0.17174  2        gerade    1        ungerade
+0.19010  2        gerade    1        ungerade
+0.21042  2        gerade    1        ungerade
+0.23291  1        ungerade  1        ungerade
+0.25780  1        ungerade  1        ungerade
+0.28536  1        ungerade  1        ungerade
+0.31586  1        ungerade  1        ungerade
+0.34962  1        ungerade  0        gerade
+0.38699  1        ungerade  0        gerade
+0.42835  1        ungerade  0        gerade
+0.43299  1        ungerade  0        gerade
+0.44000  1        ungerade  0        gerade
+0.47414  1        ungerade  0        gerade
+0.48738  1        ungerade  0        gerade
+0.50000  1        ungerade  0        gerade
+0.52481  1        ungerade  0        gerade
+0.58091  1        ungerade  0        gerade
+0.60000  1        ungerade  0        gerade
+0.63662  2        gerade    0        gerade
+0.64300  3        ungerade  0        gerade
+0.70000  3        ungerade  0        gerade
+0.71173  3        ungerade  0        gerade
+0.78780  3        ungerade  0        gerade
+0.87201  3        ungerade  0        gerade
+0.90000  3        ungerade  0        gerade
+0.96521  3        ungerade  0        gerade
+1.00000  1        ungerade  0        gerade
+1.06838  1        ungerade  0        gerade
+1.18257  1        ungerade  0        gerade
+1.20000  1        ungerade  0        gerade
+1.30897  1        ungerade  0        gerade
+1.44888  1        ungerade  0        gerade
+1.60375  1        ungerade  0        gerade
+1.77516  1        ungerade  0        gerade
+1.96490  1        ungerade  0        gerade
+2.00000  1        ungerade  0        gerade
+2.17492  1        ungerade  0        gerade
+2.40739  1        ungerade  0        gerade
+2.66471  1        ungerade  0        gerade
+2.94952  1        ungerade  0        gerade
+3.00000  1        ungerade  0        gerade
+3.26478  1        ungerade  0        gerade
+3.61374  1        ungerade  0        gerade
+4.00000  1        ungerade  0        gerade
+
+Paritätsband-Wechsel (Δφ=0): [(0.01, 'gerade', 32), (0.01107, 'ungerade', 29), (0.01225, 'gerade', 26), (0.01356, 'ungerade', 23), (0.02036, 'gerade', 16), (0.02494, 'ungerade', 13), (0.02761, 'gerade', 12), (0.03383, 'ungerade', 9), (0.04144, 'gerade', 8), (0.04587, 'ungerade', 7), (0.05077, 'gerade', 6), (0.06221, 'ungerade', 5), (0.07622, 'gerade', 4), (0.09338, 'ungerade', 3), (0.14017, 'gerade', 2), (0.23291, 'ungerade', 1), (0.63662, 'gerade', 2), (0.643, 'ungerade', 3)]
+
+--- Stop-Liste (nur D3-D5; Fenstervergleich DANACH, D9) ---
+Struktur: λ_b(n) = Geburt an den Rändern (Wurzel bei a=0 UND Zwilling bei a=π,
+          wegen exakter Antipoden-Symmetrie), λ_crit(n) = Tangenz (Paar-Merger),
+          λ=1 = Tripel-Merger am Viertelpunkt (nur Δφ=0, n=0).
+  Δφ=0 (zwei Flips):
+  Δφ=π (ein Flip):
+
+--- ERST JETZT (D9): Transcription Lesung A (λ = x_t/h -> h = x_t/λ) und Fenster ---
+Fenster H74: h in (0.53628, 1.23856)   Fenster Var-b: h in (0.53628, 1.62444)
+
+λ_stop      Δφ    n   Art                                             h=x_t/λ     H74-Fen.  Var-b-Fen.
+0.053052    3.14  5   Geburt a=0 (+Antipode a=pi)                     10.108621   nein      nein
+0.053127    3.14  5   Tangenz (Paar-Merger)                           10.094372   nein      nein
+0.057875    0.00  5   Geburt a=0 (+Antipode a=pi)                     9.2662357   nein      nein
+0.057972    0.00  5   Tangenz (Paar-Merger)                           9.2506868   nein      nein
+0.063662    3.14  4   Geburt a=0 (+Antipode a=pi)                     8.4238506   nein      nein
+0.063792    3.14  4   Tangenz (Paar-Merger)                           8.4067398   nein      nein
+0.070736    0.00  4   Geburt a=0 (+Antipode a=pi)                     7.5814656   nein      nein
+0.070913    0.00  4   Tangenz (Paar-Merger)                           7.5624429   nein      nein
+0.079577    3.14  3   Geburt a=0 (+Antipode a=pi)                     6.7390805   nein      nein
+0.079831    3.14  3   Tangenz (Paar-Merger)                           6.7176632   nein      nein
+0.090946    0.00  3   Geburt a=0 (+Antipode a=pi)                     5.8966954   nein      nein
+0.091325    0.00  3   Tangenz (Paar-Merger)                           5.8721905   nein      nein
+0.106103    3.14  2   Geburt a=0 (+Antipode a=pi)                     5.0543104   nein      nein
+0.106708    3.14  2   Tangenz (Paar-Merger)                           5.0256705   nein      nein
+0.127324    0.00  2   Geburt a=0 (+Antipode a=pi)                     4.2119253   nein      nein
+0.128375    0.00  2   Tangenz (Paar-Merger)                           4.1774555   nein      nein
+0.159155    3.14  1   Geburt a=0 (+Antipode a=pi)                     3.3695402   nein      nein
+0.161228    3.14  1   Tangenz (Paar-Merger)                           3.3262143   nein      nein
+0.212207    0.00  1   Geburt a=0 (+Antipode a=pi)                     2.5271552   nein      nein
+0.217234    0.00  1   Tangenz (Paar-Merger)                           2.4686739   nein      nein
+0.318310    3.14  0   Geburt a=0 (+Antipode a=pi)                     1.6847701   nein      nein
+0.336508    3.14  0   Tangenz (Paar-Merger)                           1.593657    nein      JA
+0.636620    0.00  0   Geburt a=0 (+Antipode a=pi)                     0.84238506  JA <<<    JA
+1.000000    0.00  0   Tripel-Merger am Viertelpunkt a=pi/2 (exakt)    0.53627899  nein      nein
+
+Struktur-Stop (Vorab-Prognose): λ_b(0) = 2/π = 0.6366197724  ->  h = π·x_t/2 = 0.8423850616
+  im H74-Fenster? JA   (Fenster: 0.536279 .. 1.23856)
+
+--- Lesung B: λ_B = (γ_L − 1)/ω_V(η_t) = 0.4873765982 ---
+  Δφ=0 (zwei Flips): N_free = 1 (ungerade)  n=0: a=1.570796 [STRUKTUR pi/2] (KopfKopf-Dist 0.5236)
+  Δφ=π (ein Flip): N_free = 0 (gerade)  keine Kanaele -> Widerspruch
+
+--- Fenster-Detail (Δφ=0, Lesung A): Kanäle über das H74-Fenster ---
+  λ=0.432988     h=1.238555   N=1  n=0:a=1.5708*
+  λ=0.450000     h=1.191731   N=1  n=0:a=1.5708*
+  λ=0.500000     h=1.072558   N=1  n=0:a=1.5708*
+  λ=0.636620     h=0.8423851  N=2  n=0:a=1.5708*, n=0:a=3.1416
+  λ=0.700000     h=0.7661128  N=3  n=0:a=0.1606, n=0:a=1.5708*, n=0:a=2.9810
+  λ=0.800000     h=0.6703487  N=3  n=0:a=0.4397, n=0:a=1.5708*, n=0:a=2.7019
+  λ=0.900000     h=0.5958655  N=3  n=0:a=0.7841, n=0:a=1.5708*, n=0:a=2.3575
+  λ=0.999000     h=0.5368158  N=3  n=0:a=1.4933, n=0:a=1.5708*, n=0:a=1.6483
+  λ=1.000000     h=0.536279   N=1  n=0:a=1.5708
+  (* = strukturelle π/2-Wurzel; beim Geburts-λ 2/π selbst sitzt die neue Wurzel AUF a=0
+   (Selbstverlinkung, verboten) und ihr Antipoden-Zwilling auf a=π)
+
+--- Urteil (Stufe 1) ---
+1. PARITÄT SELEKTIERT DIE FLIP-KONVENTION: Δφ=0 (zwei Flips je Umlauf — Deckel UND
+   Objekt reflektieren) hat im GESAMTEN H74-Fenster ungerade Kanalzahl (H161, c=1 ✓);
+   Δφ=π (ein Flip) hat im ganzen Fenster NULL Kanäle — Widerspruch — AUSGESCHLOSSEN.
+   Die Umkehrwalze wirkt zweimal je Rundlauf; das Objekt ist Reflektor wie der Deckel.
+2. STRUKTURELLER KANAL AM VIERTELPUNKT: für (Δφ=0, n=0) ist a = π/2 exakte Wurzel ∀λ
+   (V0-1) — der konsistente Treffpunkt liegt exakt auf der ℤ₄-Position; λ-frei, also
+   unabhängig von jeder Halo-Größe. Dazu Antipoden-Symmetrie f(π−a)=−f(a) (V0-1b):
+   das geborene Wurzelpaar ist ein Antipoden-Paar {a, π−a} — die Umkehrwalze im Kanalbild.
+3. INTERNER STOP IM FENSTER: Geburt λ=2/π -> h = π·x_t/2 = 0.842385 im H74-Fenster
+   (strukturell: Vierteldrehung × Objekt-Ausdehnung — KEIN η_t-Fit). Beim Geburts-λ selbst
+   sitzt die Wurzel AUF der Selbstverlinkung (a=0) — die kritische Einstellung ist verboten
+   (Bombe: Kurzschluss), knapp darüber erlaubt (Zwilling wandert von a=0 ein).
+4. MERGER AN DER OBJEKTGRENZE: λ=1 (h = x_t) Tripel-Merger am Viertelpunkt — degenerierter
+   Stop exakt an der Objektgrenze; Strukturanker zu H310 „eigene Spur bei 1 (exakt)".
+5. KEIN PINNING VON h IN STUFE 1: das Menü zertifiziert das Fenster (eine ruhige, ungerade
+   Kanalstruktur am Viertelpunkt) und selektiert die Flip-Konvention; die Halo-Größe selbst
+   bleibt offen. Stufe 2 = hydrostatische Balance (P_Objekt − P_Deckel = W_Halo, k774 C_req
+   als Druckmesser) + Stationarität (Zuflussrate = Abflussrate, N_gate-Kaskade).
+
+--- Look-elsewhere (D9) ---
+Fenster-Stops: h = π·x_t/2 (λ=2/π, strukturell) und h = x_t (λ=1, strukturell).
+Beide sind exakte Kompositionen aus x_t mit 2/π bzw. 1 — keine Freiparameter, kein Fit.
+η_t-Treffer durch Stops: 0. Look-elsewhere-Restrisiko: die Strukturwahl (D3-D5) selbst.
+
+=== Ende k805 Stufe 1 ===

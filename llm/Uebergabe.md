@@ -1,4 +1,41 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r68: k805 Bombe-Menü am Halo-Sandwich Stufe 1 — die Parität selektiert die Zwei-Flip-Konvention, exakter ℤ₄-Viertelpunkt-Kanal, Binnen-Stop π·x_t/2; kein Pinning (Punkt 122) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter“ nach dem Menü-Beschluss = die Turing-Bombe zum ersten Mal
+  laufen lassen: das Halo-Sandwich am Ziel η_t als Schleifen-Konsistenztest (Ausschluss
+  durch Widerspruch statt Extremum — die k771-Monotonie wird legal umgangen, weil
+  nichts minimiert wird). Vorab-Protokoll D1–D10 committed VOR dem Lauf (b344b942).
+- **V0 (5 Prüfungen, 0 FAIL):** f(π/2) = 0 exakt für (Δφ=0, n=0) über 400 λ-Werte
+  (max 8,5·10⁻³²); Antipoden-Symmetrie f(π−a) = −f(a) (8,9·10⁻¹⁶); Tripel-Merger λ=1
+  (Wurzelzahl 3→1, Abstände ~√(1−λ): 0,0775 bei λ=0,999); Tangenzen λ_crit(n) dps 30;
+  Flip-Arithmetik 2 Flips ≡ Identität, 2 Rundläufe = 4π = ℤ₄ — konsistent H309 (Δ Ordnung 4).
+- **Q1 (Kernbefund):** die Parität (H161, c=1, ungerade) SELEKTIERT die Zwei-Flip-
+  Konvention: Δφ=0 hat im ganzen H74-Fenster (λ ∈ (0.4330, 1]) ungerade Kanalzahl
+  (1 unter, 3 über λ = 2/π); Δφ=π hat im ganzen Fenster NULL Kanäle (Tangenz 0.33651
+  < 0.4330) — AUSGESCHLOSSEN. Die Umkehrwalze wirkt zweimal je Rundlauf: der Deckel
+  UND das Objekt reflektieren. Lesung B (λ_B = 0.4873766) bestätigt dasselbe Bild.
+- **Q2:** der konsistente Treffpunkt liegt exakt am Viertelpunkt a = π/2 (ℤ₄-Position),
+  λ-frei, also unabhängig von jeder Halo-Größe; das geborene Wurzelpaar ist ein
+  Antipoden-Paar {a, π−a} — die Umkehrwalze im Kanalbild.
+- **Q3:** interner Stop im Fenster: Selbstverlinkungs-Geburt λ = 2/π → h = π·x_t/2 =
+  0.84239 (strukturell: Vierteldrehung × Objekt-Ausdehnung, kein η_t-Fit); beim
+  Geburts-λ selbst sitzt die Wurzel AUF der Selbstverlinkung (a=0, verboten; Zwilling
+  a=π) — Maß-null-Punkt (N=2 dort), die Einstellung als Ganzes verboten.
+- **Q4:** Merger an der Objektgrenze λ=1 (h = x_t) — Tripel-Merger am Viertelpunkt,
+  Strukturanker zu H310 „eigene Spur bei 1 (exakt)“.
+- **Q5:** alle weiteren Schwellen außerhalb (λ_b(n≥1) ≤ 0.2122 ⟹ h ≥ 2.49, jenseits
+  beider Deckel); die Δφ=π-Tangenz h = 1.6009 läge nur unter der Var-b-Klammer im
+  Fenster — gegenstandslos (Ein-Flip bereits parity-bedingt ausgeschlossen).
+- **Urteil:** die Bombe entscheidet zum ersten Mal etwas — Flip-Konvention selektiert,
+  ℤ₄-Viertelpunkt-Kanal über das ganze Fenster zertifiziert, Binnen-Stop 0.84239. Aber
+  KEIN Pinning von h in Stufe 1 (der π/2-Kanal ist λ-frei). Stufe 2 = hydrostatische
+  Balance (P_Objekt − P_Deckel = W_Halo, k774 C_req als Druckmesser) + Stationarität
+  (Zuflussrate = Abflussrate, N_gate-Kaskade).
+- **Look-elsewhere (D9):** beide Fenster-Stops sind exakte Kompositionen aus x_t mit
+  2/π bzw. 1 — η_t-Treffer durch Stops: 0; Restrisiko in der Strukturwahl (D3–D5) selbst.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+  unverändert; nächste freie Nummern H544, k806, Punkt 123. Protokoll: run/k805_out.txt.
+
 ## 10.12.2026 · v5-r67: k804 Kanal iii Stufe 2 — Wand-Kopplungsenergie steigt am Ziel, minimale Kinematik kann die Stelle nicht schließen (Punkt 121) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter“ nach k803 = die gebilligte Stufe 2: minimale Kinematik — jede

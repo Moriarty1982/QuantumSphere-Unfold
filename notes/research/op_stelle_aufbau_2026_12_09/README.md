@@ -682,3 +682,93 @@ lassen.
 
 Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
 unverändert; nächste freie Nummern H544, k805, Punkt 122.
+
+## Nachtrag (10.12.2026): Runde v5-r68 — Rechnung k805 — Die Bombe am Halo-Sandwich: Menü-Test Stufe 1 — die Parität selektiert die Zwei-Flip-Konvention, exakter ℤ₄-Viertelpunkt-Kanal, Selbstverlinkungs-Stop π·x_t/2 im Fenster (Punkt 122)
+
+**Modus-Wechsel vollzogen:** Nach dem beschlossenen Umbau des Verfahrens
+(Lesen/Speichern → Testen/Konsistenz, Turing-Bombe mit Umkehrwalze) wird das
+Halo-Sandwich am Ziel η_t erstmals als Schleifen-Konsistenztest gerechnet —
+kein Extremum, kein Minimum, sondern Ausschluss durch Widerspruch. Damit ist
+die k771-Monotonie legal umgangen: nichts wird minimiert.
+
+**Vorab-Protokoll:** `Vorab_k805_bombe_menu.md`, Commit `b344b942`, VOR dem
+ersten Lauf (Hausstil). Fixiert: Stopgleichung = H310-Übergabegleichung
+transponiert, 2cos a = λ(π − 2a + Δφ + 2πn); ZWEI Flip-Konventionen (Δφ = π
+ein Flip, Δφ = 0 zwei Flips); Lesung A λ = x_t/h (Abfluss-Quotient), Lesung B
+λ_B = (γ_L − 1)/ω_V(η_t) = 0.4873766 (Phasen-Schlupf, Halo-Frequenz =
+dokumentierter Vermittler m = ω_T); Selbstverlinkungs-Ausschluss a ≡ 0
+(mod 2π) fixpunktfrei (Umkehrwalze); die H309-π/6-Laten als sekundäre
+Kopf-Kopf-Schicht ohne Ausschlusskraft; Paritätstest ungerade Kanalzahl
+(H161, c = 1); Deckel H74 ε_max = 1.23856 und Var-b 1.62444; Blindheit D9
+(Stop-Listen nur aus D3–D5, Fenstervergleich danach). RAM-Check 11,0/31,1 GB.
+
+**V0 (5 Prüfungen, 0 FAIL):**
+1. f(π/2) = 0 exakt für (Δφ=0, n=0) über 400 λ-Werte: max |f| = 8,5·10⁻³².
+2. Antipoden-Symmetrie f(π−a) = −f(a) für (Δφ=0, n=0): max |f(π−a)+f(a)| =
+   8,9·10⁻¹⁶ — der n=0-Kanal ist exakt antipodensymmetrisch.
+3. Tripel-Merger bei λ = 1: Wurzelzahl n=0 springt 3 → 1, die äußeren Wurzeln
+   wandern mit Abstand ~√(1−λ) (0,0775 bei λ=0,999) auf π/2 und verschmelzen
+   dort exakt (f′(π/2) = 0 bei λ=1).
+4. Tangenzen λ_crit(n) auf dps 30 (Bisektion); λ_b(n) = 1/(π(n+½) + Δφ/2).
+5. Flip-Arithmetik: 2 Flips ≡ Identität, 2 Rundläufe = 4π = ℤ₄-Identität —
+   konsistent mit H309 (Δ Ordnung 4, zitiert, nicht neu gerechnet).
+
+**Q1 — KERNBEFUND: die Parität selektiert die Flip-Konvention.** Im gesamten
+H74-Fenster (λ ∈ (0.4330, 1] ⟺ h ∈ (0.53628, 1.23856)) hat Δφ = 0 (zwei
+Flips je Umlauf) durchweg UNGERADE Kanalzahl (1 für λ < 2/π, 3 für 2/π < λ < 1)
+— H161, c = 1 hält. Δφ = π (ein Flip) hat im ganzen Fenster NULL Kanäle
+(Tangenz λ_crit(0) = 0.33651 < 0.4330) — Widerspruch — AUSGESCHLOSSEN. Die
+Umkehrwalze wirkt also zweimal je Rundlauf: der Deckel UND das Objekt
+reflektieren; das Objekt ist Reflektor wie der Deckel. Lesung B (λ_B =
+0.4873766, im Fenster) bestätigt dasselbe Bild: 1 Kanal (ungerade ✓) gegen 0.
+
+**Q2 — der konsistente Treffpunkt liegt exakt am Viertelpunkt.** Für
+(Δφ=0, n=0) ist a = π/2 für ALLE λ exakte Wurzel (λ-frei, also unabhängig von
+jeder Halo-Größe) — die ℤ₄-Position aus dem Umlauf-Gedankenexperiment taucht
+als struktureller Kanal auf. Das bei λ > 2/π geborene Wurzelpaar ist ein
+Antipoden-Paar {a, π−a} — die Umkehrwalze im Kanalbild. Bemerkung am Rande:
+π/2 = 3π/6 liegt auch auf dem H309-Sechserlager (Kopf-Kopf-Schicht, nicht
+ausschließend) — ℤ₄-Frame und ℤ₆-Kopfsyklus teilen die Viertelpunkt-Lage.
+
+**Q3 — interner Stop im Fenster.** Die Selbstverlinkungs-Geburt λ = 2/π
+transkribiert zu h = π·x_t/2 = 0.84239 — LIEGT im H74-Fenster (strukturell:
+Vierteldrehung × Objekt-Ausdehnung, keine Freiparameter). Beim Geburts-λ
+selbst sitzt die Wurzel EXAKT auf der Selbstverlinkung (a=0, verboten —
+Bombe: Kurzschluss) und ihr Zwilling auf der Antipode (a=π); das ist ein
+Maß-null-Punkt (das Profil zeigt dort N=2 statt 1/3), und die Einstellung ist
+als Ganzes verboten; knapp darüber wandert der Zwilling von a=0 ein und der
+Kanal ist erlaubt. Für λ < 2/π (h > 0.8424) ist der Binnen-Kanalbestand
+genau 1 (der π/2-Kanal).
+
+**Q4 — Merger an der Objektgrenze.** λ = 1 (⟺ h = x_t, die Halo-Größe fällt
+auf die Objekt-Ausdehnung) ist der Tripel-Merger am Viertelpunkt — ein
+degenerierter Stop exakt an der Objektgrenze, unabhängig von der Lesung A
+(er liegt in der Schleifengleichung selbst). Strukturanker zu H310 „eigene
+Spur bei 1 (exakt)“: die Transposition gibt die λ=1-Auszeichnung wieder, wenn
+auch als Merger statt als Schwellen-Neugeburt.
+
+**Q5 — Menü-Geographie außerhalb.** Alle weiteren Schwellen liegen außerhalb:
+λ_b(n≥1) ≤ 0.2122 (⟹ h ≥ 2.49, jenseits beider Deckel); unter der Var-b-
+Klammer (λ > 0.3301) läge die Δφ=π-Tangenz h = 1.6009 knapp IM weiteren
+Fenster — gegenstandslos, da die Ein-Flip-Lesung bereits parity-bedingt
+ausgeschlossen ist. Bei λ → 0 degenerieren alle Kanäle gegen π/2.
+
+### Urteil der Runde
+
+**Die Bombe läuft und entscheidet zum ersten Mal etwas:** Das Menü selektiert
+die ZWEI-FLIP-Konvention (Ein-Flip ist im ganzen Fenster kanalfrei — verboten),
+zertifiziert den exakten ℤ₄-Viertelpunkt-Kanal über das gesamte Fenster und
+liefert mit h = π·x_t/2 = 0.84239 einen strukturellen Binnen-Stop. Aber: KEIN
+Pinning von h in Stufe 1 — der π/2-Kanal ist λ-frei, das Fenster bleibt eine
+ruhige, ungerade Kanalzone. Das Menü klassifiziert; die Größenbestimmung
+braucht Stufe 2: hydrostatische Balance (P_Objekt − P_Deckel = W_Halo, k774
+C_req als Druckmesser) plus Stationarität (Zuflussrate = Abflussrate,
+N_gate-Kaskade). Look-elsewhere (D9): beide Fenster-Stops sind exakte
+Kompositionen aus x_t mit 2/π bzw. 1 — η_t-Treffer durch Stops: 0; das
+Restrisiko liegt in der Strukturwahl (D3–D5) selbst, nicht in Stichproben.
+
+Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+unverändert; nächste freie Nummern H544, k806, Punkt 123. Protokoll:
+`run/k805_out.txt` (204 Zeilen). Sonde λ=2/π exakt: dort liegt f(0) = f(π) = 0
+exakt im Float — die geborenen Randsituationen sind der Maß-null-Punkt des
+Profilstands, dokumentiert in Q3.
