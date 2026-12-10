@@ -1,4 +1,64 @@
 # Übergabe: Stand der letzten Sitzung
+
+## 10.12.2026 · v5.13.0-Veröffentlichung: Stempel und Overfull-Fix gemergt, drei Zenodo-Entwürfe hochgeladen, Companion validiert · Mistral-Vibe-Session
+
+- **Modell:** Mistral Vibe (GLM 5.3 Flash, Mistral Hosted), Denktiefe max.
+- **Auftrag:** Veröffentlichung v5.13.0 über die Pipeline (Reservierung →
+  Stamping → Uploads → Entwurfsprüfung des Autors → Publish); aktueller
+  Zwischenstand auf ausdrücklichen Wunsch in die Übergabe geschrieben.
+- **Ergebnis:**
+  - **DOI-Stempel gemergt (#902, Squash 49165911):** Vier Version-DOIs als
+    unveröffentlichte Produktions-Entwürfe reserviert: Companion v5.13.0 =
+    10.5281/zenodo.25072237 (Deposition 25072237), Preprint-de 0.12.0 =
+    25072236, OOTF 1.9.0 = 25072238, QAM-Paper 1.6.0 = 25072241. Register
+    v5.13.0 neu gefroren: FROZEN 3657a4a07931…a98aad0. Gestempelt: Register
+    JSON/.qam, .zenodo.json, CITATION.cff, working-preamble.tex,
+    release-info beider Papers, Preprint-Titelseite, AGENTS-„In
+    Veröffentlichung“-Zeile.
+  - **CI-Zwischenfall paper-Check (behoben):** Die build.sh-Änderung 7f5b0c8a
+    setzte TEXINPUTS per `: "${TEXINPUTS:=…}"` — Zuweisung ohne export;
+    pdflatex und kpsewhich erbten ein leeres TEXINPUTS und fanden qam.sty
+    nicht. Der LaTeX-Fehler erschien nur auf stdout, den build.sh nach
+    /dev/null wirft, daher stiller Abbruch in 0,4 s ohne Logzeile.
+    Diagnose-Commit 932547b7 (pdflatex-Ausgabe + main.log-Tail bei Fehler),
+    Fix da15db50 (`export TEXINPUTS="${TEXINPUTS:-../../qam/tex:}"`); danach
+    alle 9 Checks von #902 grün. Lokal war der Fehler unsichtbar, weil
+    paper_release.py TEXINPUTS selbst exportiert.
+  - **Overfull-Sperre des Verpackers (behoben):** Der erste Companion-
+    Candidate (48662759426) brach an `package_v5_documents.py:70` ab
+    („Document has unresolved technical findings: full“): der paired-Bau auf
+    49165911 meldete genau eine 9,20677 pt zu breite Display-Formel in den
+    v5-Layern (r74, X2-Transferformel, Zeile 9588; Overfull-Boxen zählen als
+    Findings, jede Zahl > 0 blockiert). Fix #903 (3032eee8): die
+    Definitionskette X_{aa}/X_{bb}/κ steht in einer `gathered`-Zweitzeile;
+    Formelinhalt, Zahlen und Prosa unverändert. Manifest-Check des
+    PR-Baus (48664232966): alle Findings 0, build_complete true.
+    Neues main: **8ed66fb9**.
+  - **Zenodo-Entwürfe hochgeladen (Produktion, NICHT publiziert):**
+    Preprint 0.12.0 → 25072236: PDF 3,76 MB + SHA256SUMS + README, Preview
+    gesetzt (Run 48661393429). QAM 1.6.0 → 25072241: PDF, Source-Tarball,
+    record.qam, SHA256SUMS (Trockenlauf 48661405872, Upload 48662764389).
+    OOTF 1.9.0 → 25072238 (Trockenlauf 48661411367, Upload 48662769519).
+  - **Companion v5.13.0 validiert, echter Upload offen:** paired-Bau auf
+    8ed66fb9 = Run 48666033025 (success); Candidate-Trockenlauf
+    48667767933 PASS (source_run_id 48666033025, expected_commit
+    8ed66fb99bb4d77bedc3b76f2eee747644cac431, Deposition 25072237).
+- **Offen (Reihenfolge):** (1) Companion-Upload: Candidate-Workflow mit
+  dry_run=false (gleiche Parameter, neuer paired-Run nicht nötig). (2)
+  **Entwurfsprüfung durch den Autor** über die Vorschau-Links der vier
+  Depositionen — Publish erst nach ausdrücklicher Freigabe. (3) Publish je
+  Werk: Companion über den Candidate-Workflow (publish=true +
+  confirm_publish=true), Preprint über „Zenodo Release“ (publish-Zweig),
+  Papers über „Paper release“ stage=publish execute=true confirm_publish=true.
+  (4) Tags v5.13.0, preprint-de-v0.12.0, physics-paper-v1.9.0,
+  qam-paper-v1.6.0 + GitHub-Releases. (5) Vermerke-PR (Release-Notizen
+  „veröffentlicht“, AGENTS-Baseline v5.13.0, Wiki) sowie
+  `llm/Modell-Einsatz.md` um die Veröffentlichungsläufe ergänzen.
+- **Buchführung:** Keine neue H-, k- oder Runden-Nummer; r79 bleibt frei,
+  weitere freie Nummern H545, k814, Punkt 132. Keine Vorhersage berührt; der
+  Layout-Fix #903 ändert keine Zahl und keinen Formelinhalt (nur einen
+  Zeilenumbruch in einer Display-Formel).
+
 ## 10.12.2026 · v5-r77: check5 10/10 PASS + v5.13.0-Veröffentlichungsvorbereitung (Punkt 131) · Mistral-Vibe-Session
 
 - **Modell:** Mistral Vibe (GLM 5.3 Flash, Mistral Hosted), Denktiefe max.
