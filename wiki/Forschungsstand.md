@@ -377,8 +377,8 @@ Die Tests H446 bis H449 und die Streichung des Bits B2 stehen als Runde v5-r21 i
 ### Artikelstand v5-r40 (07.12.2026)
 Der deutsche Preprint (Entwurf nach 0.10.0) und „One Object, Three Frames“ (Entwurf nach 1.7.0) geben zusätzlich den Stand der Companion-Runde v5-r40 wieder (Punkte 60 bis 63; Quellstand), je als kurzer Absatz beim OP5-Lauf im Sonden-Raum und als Eintrag im Anhang „Nächste Fassung“. Fassungsnummern, DOIs und Register unverändert.
 
-### Artikelstand v5-r78 (10.12.2026, Vorbereitung v5.13.0)
-Der deutsche Preprint 0.12.0, „One Object, Three Frames“ 1.9.0 und das QAM-Paper 1.6.0 werden als Entwürfe auf den Stand der Runden v5-r44 bis v5-r78 gebracht (H530–H543, Register v5.13.0; Haupttext = aktueller Stand, Anhang „Änderungen je Version“ erweitert). Nicht reserviert, nicht veröffentlicht.
+### Artikelstand v5-r78 (10.12.2026, veröffentlicht 11.12.2026 mit v5.13.0)
+Der deutsche Preprint 0.12.0, „One Object, Three Frames“ 1.9.0 und das QAM-Paper 1.6.0 sind auf den Stand der Runden v5-r44 bis v5-r78 gebracht und am 11.12.2026 zusammen mit dem Companion veröffentlicht (Preprint 0.12.0 10.5281/zenodo.25072236, 172 Seiten; OOTF 1.9.0 10.5281/zenodo.25072238, 116 Seiten; QAM-Paper 1.6.0 10.5281/zenodo.25072241, 63 Seiten) (H530–H543, Register v5.13.0; Haupttext = aktueller Stand, Anhang „Änderungen je Version“ erweitert). Companion v5.13.0: 10.5281/zenodo.25072237.
 
 ### Artikelstand v5-r43 (07.12.2026, veröffentlicht mit v5.12.0)
 Der deutsche Preprint 0.11.0, „One Object, Three Frames“ 1.8.0 und das QAM-Paper 1.5.0 sind auf den Stand der Runden v5-r42 und v5-r43 gebracht (H528, Register v5.12.0; Haupttext = aktueller Stand, Anhang „Änderungen je Version“ neu) und am 7.12.2026 veröffentlicht: Companion v5.12.0 [10.5281/zenodo.24949080](https://doi.org/10.5281/zenodo.24949080), deutscher Preprint 0.11.0 [10.5281/zenodo.24949073](https://doi.org/10.5281/zenodo.24949073), „One Object, Three Frames“ 1.8.0 [10.5281/zenodo.24949078](https://doi.org/10.5281/zenodo.24949078), QAM-Paper 1.5.0 [10.5281/zenodo.24949079](https://doi.org/10.5281/zenodo.24949079).

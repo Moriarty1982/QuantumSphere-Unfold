@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · v5.13.0 veröffentlicht (alle vier Werke) · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Vermerke von Claude Sonnet (Subagent). Die Prüfung und Berichtigung (PR #905) lief in einem anderen Thread mit Claude Fable (Denktiefe nicht dokumentiert).
+- **Ergebnis:** Am 11.12.2026 (Nacht 10./11.12., ca. 23:43 UTC) mit Freigabe des Autors veröffentlicht, gemeinsam und gegenseitig verlinkt: Companion v5.13.0 10.5281/zenodo.25072237 (Concept 10.5281/zenodo.19210728; Runden v5-r44 bis v5-r78; Paketquellstand 4bfe72db7eb1813dbd4e644328e7332bda044675, Merge von PR #905; paired-Bau Run 48673146752, Publish-Run 48675008740), deutscher Preprint 0.12.0 10.5281/zenodo.25072236 (172 Seiten, Run 48675012579, PDF `release/preprint-de-v0.12.0/`, PR #906), „One Object, Three Frames“ 1.9.0 10.5281/zenodo.25072238 (116 Seiten, Run 48675015728, Vorschau geprüft), QAM-Paper 1.6.0 10.5281/zenodo.25072241 (63 Seiten, Run 48675019075, Vorschau geprüft). Register v5.13.0 unverändert gegenüber v5.12.0 (27 Zeilen), Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen.
+- **Nachgezogen (dieser Stand):** AGENTS.md (Baseline v5.13.0), `release/v5.13.0/README.md`, `release/preprint-de-v0.12.0/README.md`, `paper/preprint-de/README.md`, `paper/qam-standalone/README.md`, Wiki (Forschungsstand, Versionen-und-Quellen, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs, Home, Wiki-Pflege), `llm/Modell-Einsatz.md`.
+- **Offen:** nichts mehr zur Veröffentlichung. Tags v5.13.0, preprint-de-v0.12.0, physics-paper-v1.9.0, qam-paper-v1.6.0 samt GitHub-Releases am 11.12. auf 4bfe72d gesetzt (Remote Control auf dem Rechner des Autors); Vorschau aller vier veröffentlichten Records geprüft (zenodo-fix-preview Runs 48675538096/48675541671, Papers im Publish-Lauf); OP-Register #17 mit Release-Kommentar nachgezogen, alle OP bleiben offen.
+- **Nächster Schritt:** nächste Runde v5-r79 bzw. Forschung (OP1 offen). Freie Nummern: v5-r79, H545, k814, Punkt 132.
+
 ## 11.12.2026 · v5.13.0: Neubau nach den Berichtigungen (PR #905), Uploads warten auf Freigabe · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert.
