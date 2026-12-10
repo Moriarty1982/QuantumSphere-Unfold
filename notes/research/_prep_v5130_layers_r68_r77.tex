@@ -1,0 +1,874 @@
+% ============================================================================
+% Companion layers v5-r68 to v5-r77 -- prepared for version v5.13.0.
+% Prepared in the release preparation v5.13.0 (branch release/v5.13.0-prep).
+% Style and structure follow the layers v5-r44 to v5-r47 in
+% sources/research/parts/v5-research-layers.tex.  Append-only: this file is
+% a preparation bundle; the integration into
+% sources/research/parts/v5-research-layers.tex is a later step of the
+% release preparation.  Sources: llm/Uebergabe.md (entries v5-r68 to
+% v5-r77), the advance notes and protocols under
+% notes/research/op_stelle_aufbau_2026_12_09/ (k805 to k813) and
+% tools/wolfram-mcp/ (check5).  No number is used that the sources do not
+% carry.
+% ============================================================================
+\clearpage
+\section*{v5-r68 Source-Only: The Bomb Menu at the Halo Sandwich, Stage 1: the Parity Selects the Two-Flip Convention, the Exact \texorpdfstring{\(\mathbb Z_4\)}{Z4} Quarter-Point Channel, the Inner Stop \texorpdfstring{\(\pi x_t/2\)}{pi xt/2} (Point 122)}
+\addcontentsline{toc}{section}{v5-r68 Source-Only: The Bomb Menu at the Halo Sandwich, Stage 1: the Parity Selects the Two-Flip Convention, the Exact Z4 Quarter-Point Channel, the Inner Stop pi xt/2 (Point 122)}
+\label{sec:v5-r68-bomb-menu-halo-sandwich}
+% ============================================================================
+
+\paragraph{Purpose.}
+The rounds of the position (v5-r63 to v5-r67, scripts \texttt{k799} to \texttt{k804}) had left the position open: the coupling energy of the minimal construction rises monotonically, and the wall coupling energy of the minimal kinematics rises at the target as well (point 121), so that no extremum closes it.  On 10 December 2026, after the menu decision (reading and storing replaced by testing and consistency, a Turing bomb with a reflector), the bomb ran for the first time: the halo sandwich at the target \(\eta_t\) was treated as a loop-consistency test, that is exclusion by contradiction instead of an extremum; the k771 monotonicity is bypassed legally because nothing is minimised.  The menu was built from documented parts and fixed in an advance note (protocol D1 to D10, committed before the first run, commit b344b942).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r68 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The machine of the position rounds is used, unchanged (scripts \texttt{k771} to \texttt{k804} under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}): \(\eta_t=0.617530\) the target, \(\gamma_L=\cosh 2\eta_t=1.8647011\), the ladder of the mediator modes \(\omega_n=4/(n+\tau_0/\pi)\) with \(\tau_0/\pi=-0.719562\) and rungs \(n\le120\) (the register width \(N_{\rm MAX}=120\)), the gate of k800 with the entry points \(\eta_e(n)\), the pair machine of k771 (variant a, \(2\times2\), coupling matrix with entries \(\omega^2,\varepsilon;\varepsilon,m^2\), \(m(\eta)=\cosh 2\eta\)) and its variant b (\(3\times3\) with the mediator entry \(v=2\sinh 2\eta\)), the caps \(\varepsilon_a^*=\cosh 2\eta_t=\gamma_L\) (variant a), \(\varepsilon_b^*=1.6244388\) (variant b) and \(H74=\tfrac12\sinh^2 2\eta_t=1.2385550\), and the object size \(x_t=\operatorname{sech}2\eta_t=0.5362790\).  Bomb terms of this round: \(a\in(0,\pi)\) the meeting angle, \(n\in\mathbb N_0\) the channel count, \(\lambda\) the figure (reading A, the outflow quotient, \(\lambda=x_t/h\) with \(h\) the halo size; reading B, the phase slip, \(\lambda_B=0.4873766\)), \(\Delta\varphi\) the flip offset (\(\Delta\varphi=\pi\): one flip per round, the reflector at the cap only; \(\Delta\varphi=0\): two flips per round, at the cap and at the object), the stop equation the transposed H310 hand-over equation \(2\cos a=\lambda(\pi-2a+\Delta\varphi+2\pi n)\), and the window the H74 window \(\lambda\in(0.4330,1]\) (\(h\in(0.53628,1.23856)\)).
+
+\subsection*{v5-r68 strand A: the menu and the loop-consistency test (k805)}
+\label{subsec:v5-r68-menu}
+
+\paragraph{Test v5-r68.1 (k805, \texttt{k805\_\allowbreak bombe\_\allowbreak menu.py}, protocol \texttt{run/\allowbreak k805\_\allowbreak out.txt}, 204 lines; advance note \texttt{Vorab\_\allowbreak k805\_\allowbreak bombe\_\allowbreak menu.md}, commit b344b942, fixed before the first run; dated 10 December 2026).  The bomb decides for the first time; no pinning in stage 1.}
+Setting (fixed in the advance note, D1 to D10): the menu from documented parts, crib the object with the extension \(x_t=0.5362790\) (k799/H74 convention), the roller edges the parity \(YY=XX\oplus ZZ\oplus 1\), odd (H161, \(4096\) of \(4096\) documented), the main loop the H309 six-cycle \((01)(12)(02)\times2\), class 1 contents only (quoted, not recomputed), the diagonal board the H161 K-e (antipodal Möbius boost), the reflector the fixed-point-free involution \(z\mapsto-z\), the settings \((h,\varepsilon)\) over the transposed H310 hand-over equation.  Two flip conventions fixed in advance (\(\Delta\varphi=\pi\), \(\Delta\varphi=0\)); no third convention tested.  Self-link exclusion \(a\equiv0\pmod{2\pi}\); the H309 \(\pi/6\) rows (head on head) as a secondary layer without exclusion force.  Caps \(H74=1.23856\) and the variant-b cap \(1.62444\).  Blindness D9: the stop lists are computed only from D3 to D5, the window comparison (\(x_t<h<\varepsilon_{\max}\)) and the \(\eta_t\) comparison only afterwards.
+\emph{Controls (V0, five checks, no FAIL):} \(f(\pi/2)=0\) exact for \((\Delta\varphi=0,n=0)\) over \(400\) values of \(\lambda\) (max \(8.5\cdot10^{-32}\)); the antipodal symmetry \(f(\pi-a)=-f(a)\) for \((\Delta\varphi=0,n=0)\) (\(8.9\cdot10^{-16}\)); the triple merger at \(\lambda=1\) (root count of channel \(n=0\) jumps \(3\to1\), outer roots move with spacing \(\sim\sqrt{1-\lambda}\), \(0.0775\) at \(\lambda=0.999\), and merge exactly, \(f'(\pi/2)=0\) at \(\lambda=1\)); the tangencies \(\lambda_{\rm crit}(n)\) at dps 30 (bisection), \(\lambda_b(n)=1/(\pi(n+\tfrac12)+\Delta\varphi/2)\); the flip arithmetic, two flips \(\equiv\) identity and two rounds \(=4\pi\), the \(\mathbb Z_4\) identity (consistent with H309, \(\Delta\) of order 4, quoted, not recomputed).
+\emph{Result.}  (Q1, core finding) the parity selects the flip convention: over the whole H74 window \(\Delta\varphi=0\) (two flips per round) has an odd channel count throughout (one for \(\lambda<2/\pi\), three for \(2/\pi<\lambda<1\)), H161 with \(c=1\) holds; \(\Delta\varphi=\pi\) (one flip) has zero channels in the whole window (tangency \(\lambda_{\rm crit}(0)=0.33651<0.4330\)), contradiction, excluded.  The reflector acts twice per round: the cap and the object both reflect; the object is a reflector like the cap.  Reading B (\(\lambda_B=0.4873766\), in the window) confirms the same picture: one channel (odd) against zero.  (Q2) the consistent meeting point lies exactly at the quarter point \(a=\pi/2\) for every \(\lambda\), an exact root free of \(\lambda\), hence independent of every halo size, the \(\mathbb Z_4\) position as a structural channel; the root pair born at \(\lambda>2/\pi\) is an antipodal pair \(\{a,\pi-a\}\), the reflector in the channel picture.  (Q3) an inner stop in the window: the self-link birth \(\lambda=2/\pi\) transcribes to \(h=\pi x_t/2=0.84239\), which lies in the H74 window (structural: quarter turn times object extension, no free parameter, no \(\eta_t\) fit); at the birth value itself the root sits exactly on the self-link (\(a=0\), forbidden, the bomb: short circuit) and its twin on the antipode (\(a=\pi\)), a measure-zero point (the profile shows \(N=2\) there instead of \(1/3\)), and the setting is forbidden as a whole; for \(\lambda<2/\pi\) (\(h>0.8424\)) the inner channel count is exactly one (the \(\pi/2\) channel).  (Q4) a merger at the object boundary \(\lambda=1\) (\(h=x_t\), the halo size falls to the object extension), the triple merger at the quarter point, independent of reading A (it lies in the loop equation itself), a structural anchor to H310 ``own track at 1 (exact)''.  (Q5) all further thresholds lie outside: \(\lambda_b(n\ge1)\le0.2122\) (\(h\ge2.49\), beyond both caps); the \(\Delta\varphi=\pi\) tangency \(h=1.6009\) would lie in the wider window only under the variant-b cap, moot, since the one-flip reading is already excluded by parity.
+\emph{Reading and limits:} the bomb decides for the first time: the flip convention is selected, the exact \(\mathbb Z_4\) quarter-point channel is certified over the whole window, and the inner stop \(h=0.84239\) is structural; but no pinning of \(h\) in stage 1, the \(\pi/2\) channel is free of \(\lambda\) and the window stays a quiet, odd channel zone.  Look-elsewhere (D9): both window stops are exact compositions of \(x_t\) with \(2/\pi\) and \(1\), hits of \(\eta_t\) by stops: \(0\); the residual risk lies in the choice of the structure (D3 to D5) itself, not in samples.  Stage 2 is the hydrostatic balance (\(P_{\rm object}-P_{\rm cap}=W_{\rm halo}\), the \(C_{\rm req}\) of k774 as pressure gauge) and the stationarity (inflow rate = outflow rate, the \(N_{\rm gate}\) cascade).  Register v5.12.0 unchanged, seed list unchanged (\(6\) numbers, \(1\) bit, \(8\) settings), OP1 open.
+
+\subsection*{v5-r68 frames}
+\label{subsec:v5-r68-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+bomb menu at the halo sandwich, stage 1 (k805) & machine-internal model of the position rounds, units \(\omega_T=1\); a loop-consistency test (exclusion by contradiction), no extremum, no minimisation & compared only with the documented constants \(x_t\), \(H74\), \(\varepsilon_b^*\) and with H161, H309, H310; \(\eta_t\) enters only through these constants; no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r68 register entries}
+\label{subsec:v5-r68-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r68\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round, no entry could fall)\\
+bomb menu, stage 1 (k805, point 122) & the parity selects the two-flip convention (\(\Delta\varphi=\pi\) excluded over the whole window), the exact \(\mathbb Z_4\) quarter-point channel, the inner stop \(\pi x_t/2=0.84239\); no pinning of \(h\); look-elsewhere: hits of \(\eta_t\) by stops \(0\)\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open (the bomb classifies, stage 1 pins nothing)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r68 notes}
+\label{subsec:v5-r68-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r68\_\allowbreak bombe\_\allowbreak menu\_\allowbreak halo\_\allowbreak sandwich/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k805\_\allowbreak bombe\_\allowbreak menu.py}, \texttt{run/\allowbreak k805\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k805\_\allowbreak bombe\_\allowbreak menu.md} (commit b344b942, before the first run); the round stands in the addendum of \texttt{README.md} there (v5-r68) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: Python with mpmath (dps 30 in the machine of the position rounds, tangencies at dps 30); the constants entering the checks were cross-checked later in SymPy (k807, 23/23 PASS) and in Wolfram (check1 to check3).  Limits: the menu structure (D3 to D5) is set, the two flip conventions and the two readings are fixed in the advance note, the test is not blind in the documented constants (blindness D9 concerns the stop lists only).  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r68 ledger and guard update}
+\label{subsec:v5-r68-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r68}=(1,1,0)
+\]
+for (status recorded; the machine constants of the menu later cross-checked in SymPy (k807) and Wolfram (check1 to check3); no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r68,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r68}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r69 Source-Only: The Bomb as a Balance, Stage 2: Hydrostatics and Stationarity, the Balance Is Real but Pins Nothing (Point 123)}
+\addcontentsline{toc}{section}{v5-r69 Source-Only: The Bomb as a Balance, Stage 2: Hydrostatics and Stationarity, the Balance Is Real but Pins Nothing (Point 123)}
+\label{sec:v5-r69-bomb-balance}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r68 (Section~\ref{sec:v5-r68-bomb-menu-halo-sandwich}) ran the bomb for the first time: the parity selected the two-flip convention, the \(\mathbb Z_4\) quarter-point channel is certified, and the inner stop \(\pi x_t/2\) lies in the window, without pinning \(h\).  On 10 December 2026 stage 2 followed on the documented k771/k804 machine: the hydrostatic balance (``\(P_{\rm object}-P_{\rm cap}=W_{\rm halo}\)'') and the stationarity (``inflow = outflow''), Lagrange at the cap instead of an inner extremum; the k771 to k804 monotonicity is not fought but read as the direction of pressure.  The advance note (protocol D1 to D9) was committed before the run (commit f248f145).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r68, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r69 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r68 is used (the machine of the position rounds, the caps \(\varepsilon_a^*=\gamma_L\), \(\varepsilon_b^*=1.6244388\), \(H74=1.2385550\), the target \(\eta_t=0.617530\), the ladder \(\omega_n=4/(n+\tau_0/\pi)\), the register width \(N_{\rm MAX}=120\)).  New here: \(E_W\) the ladder coupling energy (sum over the gate-passing rungs of the pair machine, k771 form), \(E_{\rm int}\) and \(E_{\rm tot}\) the coupling energy and the total energy in the two bare conventions (i) k804-as-coded, bare \(\tfrac12(1+1+2\sinh 2\eta)\), and (ii) k771-faithful, bare \(\tfrac12(\cosh 2\eta+1+\sqrt{2\sinh 2\eta})\), the difference of whose slopes is exactly \(1.1045058\); \(\eta_e(n)\) the entry points (\(\eta_e(8)=0.60311986\), \(\eta_e(9)=0.67826074\)); the cascade the sequence of ladder intervals \([\eta_e(n),\eta_e(n+1)]\); \(B\) the balance ratio, inflow (the rising integral \(\int E_W'\,d\eta\)) over \(|\)outflow\(|\) (the descending step at the next entry), stationarity \(\Leftrightarrow B\approx1\); \(\eta_{\min}(\varepsilon)=\tfrac12\operatorname{asinh}\sqrt{2\varepsilon}\) the H74 release bound (\(0.44068679\) at \(\varepsilon=\tfrac12\), \(0.57310792\) at \(\varepsilon=1\)).
+
+\subsection*{v5-r69 strand A: the balance on the documented machine (k806)}
+\label{subsec:v5-r69-balance}
+
+\paragraph{Test v5-r69.1 (k806, \texttt{k806\_\allowbreak bombe\_\allowbreak waage.py}, protocol \texttt{run/\allowbreak k806\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k806\_\allowbreak bombe\_\allowbreak waage.md}, commit f248f145, fixed before the run; dated 10 December 2026).  The balance is real, and it pins nothing; two corrections.}
+Setting (fixed in the advance note, D1 to D9): the machine unchanged (ladder \(\omega_n=4/(n+\tau_0/\pi)\), \(\tau_0/\pi=-0.719562\); k800 gate; k771 pair machine \(2\times2\) closed; variant b \(3\times3\); \(n\le120\); \(\eta_{\max}=3\); mpmath dps 30).  L1 the cap hierarchy exactly, L2 the pressure vector in the two bare conventions with the judgment over the sign in both, L3 the sawtooth stationarity per cascade interval with \(B=\) inflow\(/|\)outflow\(|\) for \(\varepsilon\in\{\tfrac12,1\}\) over all intervals to \(\eta_{\max}=3\), L4 the cap follower \(\varepsilon_{\rm eff}=\tfrac12\sinh^2 2\eta\) quoted (k774-F3 with \(c=\tfrac12\)) with one numerical spot check.
+\emph{Controls (V0, five checks, no FAIL):} the pair \((\omega=1)\) reproduces the k771 variant a exactly (difference \(0.0\)); \(\eta_e(8)=0.60311986\), \(\eta_e(9)=0.67826074\) (k804: \(0.603120/0.678261\)); \(E_W'(\eta_t)=+2.3130206/+3.0112168\) (k804: \(+2.313/+3.011\)); \(\varepsilon_b^*\) analytic \(=\) bisection (difference \(0.0\)); the bare-slope difference analytic \(=\) numerical (\(1.1\cdot10^{-10}\)).
+\emph{Result.}  (L1, cap hierarchy exact) \(\varepsilon_a^*=\cosh 2\eta_t=1.8647010712\) (\(=\gamma_L\)); \(\varepsilon_b^*=\sqrt{2\sinh 2\eta_t\,\cosh^2 2\eta_t/(2\sinh 2\eta_t+1)}=1.6244387544\) (the documented variant-b cap \(1.62444\) confirmed, difference \(1.2\cdot10^{-6}\)); \(H74=\tfrac12\sinh^2 2\eta_t=1.2385550425\); hierarchy \(H74<\varepsilon_b^*<\varepsilon_a^*\), H74 binds first.  Correction of the k774 prose: ``\(\approx1.247\)'' hits none of the exact bounds (nearest \(H74\), distance \(0.0084\)); the H74 bound comes from the prediction register, not from the matrix indefiniteness.  (L2, pressure vector, correction of the k804 convention) \(E_{\rm tot}'(\eta_t)\): (i) k804-as-coded \(E_{\rm int}'\) \(-1.045627/-0.801391\), \(E_{\rm tot}'\) \(+1.2673936/+2.2098258\) (documented values reproduced); (ii) k771-faithful \(E_{\rm int}'\) \(+0.0588789/+0.3031149\), \(E_{\rm tot}'\) \(+2.3718995/+3.3143316\); the sign judgment is robust in both conventions (corrected even larger).  Direction: \(E_{\rm tot}'>0\) points to smaller \(\eta\), to the H74 release bound \(\eta_{\min}(\varepsilon)\) (distances \(0.17684321\) and \(0.044422083\)); the configuration lies against it (contact).  (L3, sawtooth stationarity) \(\varepsilon=\tfrac12\): \(B\) from \(0.8676\) (\(n=9\)) over the interval at the target (\(n=15\): \(B=0.9438\)) to \(1.0023\) (\(n\ge61\)), mean \(0.9913\); \(\varepsilon=1\): \(B\) from \(0.8203\) (\(n=5\)) over the interval at the target (\(n=8\): \(B=0.9267\)) to \(1.0051\) (\(n\approx47\)--\(61\)), mean \(0.99693\).  The cascade is an asymptotically stationary wave (\(B\to1.002\)--\(1.005\) after about 15 to 20 intervals), but at the target the inflow covers the outflows only to \(92.7\,\%\) (\(\varepsilon=1\)) and \(94.4\,\%\) (\(\varepsilon=\tfrac12\)); the halo at the target is still in the filling state (consistent with k804, \(E_W\) still falls to \(\eta\approx1.5\)--\(2.5\); degree of filling \((1-B)\approx6\)--\(7\,\%\)).  (L4, cap follower) documented minimum-free; the contact does not pin \(\eta\); the composite along the follower is cascade-jagged and leaves the positive definite region at \(\eta\approx0.71\)--\(0.75\), no minimum statement.
+\emph{Reading and limits:} the balance is real (direction of pressure, contact, exact hierarchy, asymptotic stationarity) and it pins nothing: neither \(\eta\), nor \(h\), nor \(\varepsilon\) is fixed; \(\varepsilon\) stays the open datum (near OP1).  Stage 3 would be the determination of \(\varepsilon\) itself (the \(N_{\rm gate}\) count against the I4 ladder \(x\,u=u_R\)) or resting.  Two corrections of the round: (1) the k804 \(E_{\rm tot}'\) is convention-bound (bare subtraction \(\tfrac12(1+1+2\sinh 2\eta)\) instead of k771-faithful; the difference exactly \(1.1045058\)), the sign judgment robust; (2) the k774 prose \(1.247\) hits no exact bound.  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open.
+
+\subsection*{v5-r69 frames}
+\label{subsec:v5-r69-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+hydrostatic balance and sawtooth stationarity at the target (k806, L1 to L4) & machine-internal model of the position rounds, units \(\omega_T=1\); Lagrange at the cap instead of an inner extremum; \(B\) a ratio of energies per cascade interval & compared only with the documented values of k771, k774 and k804 (V0) and with the cap constants \(H74\), \(\varepsilon_b^*\), \(\varepsilon_a^*\); no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r69 register entries}
+\label{subsec:v5-r69-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r69\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+cap hierarchy (k806 L1) & exact: \(H74\,1.2385550<\varepsilon_b^*\,1.6244388<\varepsilon_a^*\,\gamma_L\,1.8647011\); the k774 prose \(1.247\) corrected (hits no exact bound)\\
+pressure vector (k806 L2) & \(E_{\rm tot}'(\eta_t)>0\) in both bare conventions (\(+1.267/+2.210\) and \(+2.372/+3.314\)); k804 convention-bound, slope difference exactly \(1.1045058\); direction to \(\eta_{\min}(\varepsilon)=0.44069/0.57311\), contact\\
+stationarity (k806 L3) & \(B\to1.002\)--\(1.005\) asymptotically, at the target \(B=0.9438\) (\(\varepsilon=\tfrac12\)) and \(0.9267\) (\(\varepsilon=1\)); the halo at the target in the filling state; nothing pinned\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open (\(\varepsilon\) stays the open datum)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r69 notes}
+\label{subsec:v5-r69-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r69\_\allowbreak bombe\_\allowbreak waage\_\allowbreak stufe2/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k806\_\allowbreak bombe\_\allowbreak waage.py}, \texttt{run/\allowbreak k806\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k806\_\allowbreak bombe\_\allowbreak waage.md} (commit f248f145, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r69) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: Python with mpmath (dps 30, machine of the position rounds); the constants later cross-checked in SymPy (k807, 23/23 PASS) and in Wolfram (check1 to check3).  Limits: the machine and the two bare conventions are documented settings, the stationarity is a sawtooth reading per interval (no continuum balance), L4 quotes the documented minimum-freedom of the follower with one spot check.  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r69 ledger and guard update}
+\label{subsec:v5-r69-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r69}=(1,1,0)
+\]
+for (status recorded; the machine constants later cross-checked in SymPy (k807) and Wolfram (check1 to check3); no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r69,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r69}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r70 Source-Only: SymPy Cross-Check of the k800--k806 Constants: 23/23 PASS, Two Corrections, One New Value (Point 124)}
+\addcontentsline{toc}{section}{v5-r70 Source-Only: SymPy Cross-Check of the k800--k806 Constants: 23/23 PASS, Two Corrections, One New Value (Point 124)}
+\label{sec:v5-r70-sympy-constants}
+% ============================================================================
+
+\paragraph{Purpose.}
+The Wolfram cross-checks noted for the rounds of the position stayed blocked: every reachable Wolfram source delivered only version 15.0/1.14.0, whose legacy authentication hangs at the switched-off API (diagnosis in \texttt{tools/\allowbreak wolfram-mcp/\allowbreak README.md}).  On 10 December 2026 the choice of tool was therefore made by decision of the author: SymPy as an independent second implementation.  The constants of k800 to k806 were recomputed in SymPy (23/23 checks PASS, protocol \texttt{run/\allowbreak k807\_\allowbreak out.txt}); two corrections of reading came out (the gate reading in a k806 comment, the P5 assignment in the advance note) and one new value, the pair derivative \(E_{\rm int}'(\omega=1,\varepsilon=1)=0.1642440641\).  The advance note was committed before the run (commit 8568fe3e).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r69, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r70 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r68 and v5-r69 is used (the machine of the position rounds: \(\eta_t=0.617530\), \(\gamma_L=1.8647011\), \(\sinh 2\eta_t=1.5738837584\), \(x_t=0.5362789862\), \(H74=1.2385550\), the ladder \(\omega_n=4/(n+\tau_0/\pi)\) with \(\tau_0/\pi=-0.719562\), the gate with \(\eta_e(n)=\tfrac12\operatorname{acosh}(\varepsilon(n+\tau)/4)\) for \(\varepsilon(n+\tau)/4\ge1\), the pair machine of k771, variant a \(2\times2\) and variant b \(3\times3\) with \(v=2\sinh 2\eta\), the caps \(\varepsilon_a^*\), \(\varepsilon_b^*\), \(H74\), and \(\eta_{\min}(\varepsilon)=\tfrac12\operatorname{asinh}\sqrt{2\varepsilon}\)).  The independence of the cross-check: dps 50 instead of 30, \texttt{sympy.diff} symbolic instead of purely numerical, the eigenvalues of the \(3\times3\) over the characteristic polynomial and \texttt{nroots} instead of \texttt{eigsy}; no imports from the k804/k806 scripts.
+
+\subsection*{v5-r70 strand A: the cross-check of the constants (k807)}
+\label{subsec:v5-r70-sympy}
+
+\paragraph{Test v5-r70.1 (k807, \texttt{k807\_\allowbreak sympy\_\allowbreak gegenprobe.py}, protocol \texttt{run/\allowbreak k807\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k807\_\allowbreak sympy\_\allowbreak gegenprobe.md}, commit 8568fe3e, fixed before the run; dated 10 December 2026).  23/23 PASS; two corrections of reading, one new value.}
+Setting (fixed in the advance note, non-blind principle): all values to be checked fixed in advance; tolerance absolute \(<5\cdot10^{-7}\) against 7-digit documented values, \(<10^{-9}\) where the documentation gives more digits.  Checks P1 the constants, P2 the variant-b bound \(\varepsilon_b^*\) symbolic from \(\det=0\), P3 the release bound \(\eta_{\min}\), P4 the bare-slope difference symbolically differentiated, P5 the pair machine at \((\omega,\varepsilon)=(1,1)\), P6 the ladder \(E_W'\) and the entry points, P7 the variant-b \(E_{\rm int}'\) and \(E_{\rm tot}'\) in both bare conventions, P8 the hierarchy at the target.  Excluded from the scope: the B-stationarity of the cascade (k806 L3), a simulation cascade without closed form, later k808.
+\emph{Result: 23/23 PASS.}  P1 the constants exact (\(\gamma_L=1.86470107121\), \(\sinh 2\eta_t=1.57388375840\), \(x_t=0.536278986183\), \(H74=1.23855504248\)).  P2 \(\varepsilon_b^*=1.6244387544037189413\), derived symbolically from \(\det=0\) (\texttt{sympy.solve}, \(m\sqrt{v}/\sqrt{v+1}\)); identity with the closed form exact.  P3 \(\eta_{\min}(\tfrac12)=0.44068679\), \(\eta_{\min}(1)=0.57310792\).  P4 the bare-slope difference \(1.1045058492434585019\), symbolically differentiated, \(|\mathrm{diff}|=2.2\cdot10^{-20}\).  P6 the ladder \(E_W'=2.31302058468\) (\(\varepsilon=\tfrac12\)) and \(3.01121679318\) (\(\varepsilon=1\)); entry points \(\eta_e(8)=0.603119862\), \(\eta_e(9)=0.678260741\) (against k806 V0-2).  P7 the variant-b \(E_{\rm int}'\) and \(E_{\rm tot}'\) in both conventions reproduced to \(\le4.7\cdot10^{-8}\) (characteristic polynomial and \texttt{nroots} instead of \texttt{eigsy}; the \(3\times3\) machine is thereby confirmed implementation-independently).  P8 the hierarchy \(H74<\varepsilon_b^*<\gamma_L\) exact.
+\emph{Correction 1 (gate reading):} the k806 comment ``gate never open'' misleads: \texttt{eta\_entry} returns \(-1\) for \(x=\varepsilon(n+\tau)/4<1\), so the gate is open from \(\eta=0\) on (the k800 gate \(\omega\,m>\varepsilon\) is then always fulfilled).  The first evaluation without these gates gave 8 FAILs (\(E_W'\) \(2.017/2.820\)); with the correct arithmetic PASS.  The documented values of k806/k804 remain unchanged correct.
+\emph{Correction 2 (P5 assignment) and new value:} \(0.30311485\) is \(E_{\rm int}'\) of the \(3\times3\) machine (k771 convention, \(\varepsilon=1\); there P7b, PASS with \(3.9\cdot10^{-9}\)), not the \(2\times2\) pair derivative.  The true pair derivative is a new value: \(E_{\rm int}'(\omega=1,\varepsilon=1)=0.1642440641\) (symbolic and central difference agree to \(1.8\cdot10^{-11}\); convergence \(d=10^{-3}\to10^{-5}\) confirmed).  The documentation gap of k771, \(0.303185\) against \(0.30311485\), is \(7.0\cdot10^{-5}\) (precision of the old note).
+\emph{Reading and limits:} the k800 to k806 constants are confirmed implementation-independently (SymPy dps 50 with characteristic polynomials against the mpmath harness dps 30 with \texttt{eigsy}); no finding against the machine definitions; the two corrections concern a comment and an assignment, no number.  The B-stationarity (k806 L3) stays excluded from this round and is the candidate of k808.  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open; the Wolfram memo (``Merkmittel'') stands until a working Wolfram client exists.
+
+\subsection*{v5-r70 frames}
+\label{subsec:v5-r70-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+SymPy cross-check of the k800--k806 constants (k807) & machine-internal model of the position rounds, units \(\omega_T=1\); second implementation (SymPy, dps 50, symbolic differentiation, characteristic polynomials) against the documented mpmath harness (dps 30, \texttt{eigsy}) & compared only with the documented values of k771, k804, k806 and the advance-note expectations; no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r70 register entries}
+\label{subsec:v5-r70-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r70\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+k800--k806 constants & implementation-independent confirmed (23/23 PASS, SymPy dps 50/charpoly against mpmath dps 30/\texttt{eigsy}); no finding against the machine definitions\\
+corrections & (1) gate reading: the gate is open from \(\eta=0\) for \(x<1\) (k806 comment misleading; documented values remain correct); (2) \(0.30311485\) is the \(3\times3\) \(E_{\rm int}'\) (\(\varepsilon=1\)), not the pair derivative\\
+new value & \(E_{\rm int}'(\omega=1,\varepsilon=1)=0.1642440641\) (pair derivative, symbolic and central difference to \(1.8\cdot10^{-11}\)); not a register value\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open (no finding against the machine definitions)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r70 notes}
+\label{subsec:v5-r70-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r70\_\allowbreak sympy\_\allowbreak gegenprobe\_\allowbreak konstanten/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k807\_\allowbreak sympy\_\allowbreak gegenprobe.py}, \texttt{run/\allowbreak k807\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k807\_\allowbreak sympy\_\allowbreak gegenprobe.md} (commit 8568fe3e, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r70) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: SymPy (symbolic differentiation, \texttt{solve} for \(\det=0\), characteristic polynomials with \texttt{nroots}) with its own mpmath at dps 50; Wolfram blocked at the time of the round (only 15.0/1.14.0 reachable, legacy authentication switched off), the constants were re-verified later in Wolfram (check1, 6/6 PASS, \texttt{tools/\allowbreak wolfram-mcp/}).  Limits: the tolerance calibration stands in the advance note, the check is not blind (all target values fixed in advance), the B-stationarity was excluded from the scope by the advance note.  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r70 ledger and guard update}
+\label{subsec:v5-r70-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r70}=(1,1,0)
+\]
+for (status recorded; second implementation SymPy, later re-verified in Wolfram, check1 6/6 PASS; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r70,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r70}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r71 Source-Only: SymPy Cross-Check of the B-Stationarity (k806 L3): the Documented Method Reproduced, the Sampling Bias Quantified, the Exact References Corrected (Point 125)}
+\addcontentsline{toc}{section}{v5-r71 Source-Only: SymPy Cross-Check of the B-Stationarity (k806 L3): the Documented Method Reproduced, the Sampling Bias Quantified, the Exact References Corrected (Point 125)}
+\label{sec:v5-r71-sympy-b-stationarity}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r70 (Section~\ref{sec:v5-r70-sympy-constants}) confirmed the k800--k806 constants implementation-independently and left the B-stationarity of the cascade (k806 L3) excluded from its scope.  On 10 December 2026 this excluded part was carried as a SymPy cross-check (k808): the documented method was reproduced (the SAMPLED stage reproduces all documented values at print precision, 49/55 checks PASS), the documented \(B\) values carry a quantified \(O(\sqrt{\delta})\) sampling bias (they lie systematically minimally below the exact values), and the exact references were corrected.  Qualitatively everything stays: \(B\to1.002\)--\(1.005\) asymptotically (a stationary wave), at the target \(B<1\) (filling state robust).  The advance note was committed before the run (commit 8876e38b).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r70, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r71 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r69 is used: \(B\) the balance ratio per cascade interval (inflow over \(|\)outflow\(|\)), \(\eta_e(n)\) the entry points, the machine of the position rounds with the gates open \(\Leftrightarrow x\le m\) including correction 1 of k807.  Two evaluation modes: EXACT, column sums at the entry points over the exactly open set, the descending step \(A_b=(\sqrt{\omega^2+M^2}-(\omega+M))/2\) with \(M=\varepsilon/\omega\) analytic, dps 50, no \(\pm\delta\) sampling; SAMPLED, the reproduction of the k806 procedure with \(\delta=10^{-9}\) as in the k806 source.
+
+\subsection*{v5-r71 strand A: the B-stationarity cross-check (k808)}
+\label{subsec:v5-r71-stationarity}
+
+\paragraph{Test v5-r71.1 (k808, \texttt{k808\_\allowbreak stationaritaet\_\allowbreak gegenprobe.py}, protocol \texttt{run/\allowbreak k808\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k808\_\allowbreak stationaritaet.md}, commit 8876e38b, fixed before the run; dated 10 December 2026).  49/55 PASS; the \(O(\sqrt{\delta})\) sampling bias quantified; exact references corrected.}
+Setting: two stages as above (EXACT without sampling, SAMPLED as the reproduction of k806); the documented values and the tolerances fixed in the advance note (half an ulp of the protocol notation: 6-digit \(5\cdot10^{-6}\), 4-digit \(5\cdot10^{-4}\) and \(5\cdot10^{-5}\); \(C0'\) \(10^{-20}\), since the singularity amplifies the floating-point path difference \(\cosh(\operatorname{acosh}x)\) against \(\varepsilon/\omega\) to about \(10^{-25}\); documented, not fitted).
+\emph{Result: 49/55 PASS.}  The SAMPLED stage reproduces all documented values at print precision (\(B(15,\tfrac12)\) to \(3.9\cdot10^{-7}\), \(B(8,1)\) to \(4.2\cdot10^{-7}\); min, max and mean of both \(\varepsilon\) completely); the documented values are exactly the output of the documented method.  Symbolic threshold identity (C0): \((\omega^2-m^2)^2+4\varepsilon^2=(\omega^2+m^2)^2\) for \(\varepsilon=\omega m\), so \(\lambda_-=0\) exactly at the entry; numerically \(A_b\) analytic \(=\) pair term at the entry (\(\le4.1\cdot10^{-25}\)).
+\emph{Correction (sampling bias):} k806 evaluated the just-entered mode at \(\eta_e+\delta\); because of the entry singularity \(E_{\rm int}\sim\sqrt{\eta-\eta_e}\) (vertical tangent) this value lies \(O(\sqrt{\delta})\approx3\cdot10^{-5}\,c\) above the exact entry value, so the documented \(B\) values lie systematically minimally below the exact ones.  Measured bias (exact \(-\) sampled): \(B(15,\tfrac12)\) \(+6.7\cdot10^{-6}\), \(B(8,1)\) \(+1.1\cdot10^{-5}\), profile \(3\cdot10^{-7}\) to \(5\cdot10^{-6}\) (falling with \(n\)).
+\emph{Corrected references (exact, dps 50):} \(B(15,\tfrac12)=0.94383010\) [documented \(0.943823\)]; \(B(8,1)=0.92675020\) [\(0.926739\)]; min and mean at \(\varepsilon=\tfrac12\): \(0.86758090/0.99130911\) [\(0.867586/0.991307\)]; min and mean at \(\varepsilon=1\): \(0.82029427/0.99693135\) [\(0.820296/0.99693\)]; max at \(\varepsilon=\tfrac12\): \(1.00233612\) [\(1.00234\)]; max at \(\varepsilon=1\): \(1.00509812\) [\(1.0051\)].
+\emph{Reading and limits:} qualitatively unchanged, \(B\to1.002\)--\(1.005\) asymptotically (a stationary wave) and at the target \(B<1\) (filling state): the stationarity statement of k806 L3 is confirmed method-independently; the sixth decimal of the \(B\) values is method-bound (a correction, no change of content).  \(B(15,\tfrac12)=0.944\) and \(B(8,1)=0.927\) stay far below 1, the filling state at the target is robust.  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open; the Wolfram memo stands (later settled: check2, 2/2 PASS, the B anchors 12-digit exact, \texttt{tools/\allowbreak wolfram-mcp/}).
+
+\subsection*{v5-r71 frames}
+\label{subsec:v5-r71-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+B-stationarity of the cascade, exact against sampled (k808) & machine-internal model of the position rounds, units \(\omega_T=1\); two evaluation modes of the same machine (EXACT without sampling at dps 50, SAMPLED as the documented k806 procedure with \(\delta=10^{-9}\)) & compared only with the documented k806 values and the advance-note tolerances; no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r71 register entries}
+\label{subsec:v5-r71-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r71\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+k806 L3 (B-stationarity) & method-independent confirmed: \(B\to1.002\)--\(1.005\) asymptotically, at the target \(B<1\) (filling state); the sixth decimal method-bound\\
+correction (sampling bias) & the documented \(B\) values carry a quantified \(O(\sqrt{\delta})\) bias (measured \(+6.7\cdot10^{-6}\) at \(B(15,\tfrac12)\), \(+1.1\cdot10^{-5}\) at \(B(8,1)\)); corrected exact references \(B(15,\tfrac12)=0.94383010\), \(B(8,1)=0.92675020\)\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open (the filling state at the target is robust)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r71 notes}
+\label{subsec:v5-r71-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r71\_\allowbreak sympy\_\allowbreak b\_\allowbreak stationaritaet/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k808\_\allowbreak stationaritaet\_\allowbreak gegenprobe.py}, \texttt{run/\allowbreak k808\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k808\_\allowbreak stationaritaet.md} (commit 8876e38b, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r71) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: SymPy/mpmath dps 50 (EXACT stage) and the reproduction of the documented sampling (SAMPLED stage); the B anchors were re-verified later in Wolfram (check2, 2/2 PASS, 12-digit exact, \texttt{tools/\allowbreak wolfram-mcp/}).  Limits: the tolerance calibration is documented in the advance note (half ulp, \(C0'\)), the check is not blind (all target values fixed in advance), the SAMPLED stage reproduces the documented method including its \(\delta\).  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r71 ledger and guard update}
+\label{subsec:v5-r71-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r71}=(1,1,0)
+\]
+for (status recorded; second implementation SymPy, later re-verified in Wolfram, check2 2/2 PASS; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r71,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r71}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r72 Source-Only: Resting at the Target: the Condition \texorpdfstring{\(B=1\)}{B=1} Selects No \texorpdfstring{\(\varepsilon\)}{epsilon}, the Rest Route of Stage 3 Empties (Point 126)}
+\addcontentsline{toc}{section}{v5-r72 Source-Only: Resting at the Target: the Condition B=1 Selects No epsilon, the Rest Route of Stage 3 Empties (Point 126)}
+\label{sec:v5-r72-rest-at-target}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r71 (Section~\ref{sec:v5-r71-sympy-b-stationarity}) confirmed the B-stationarity of k806 L3 method-independently.  On 10 December 2026 stage 3 of the k806 verdict followed, the route ``resting'': the determination of \(\varepsilon\) over the conditional closing condition \(B(n_z(\varepsilon),\varepsilon)=1\) in the target interval (no fit, \(\eta_t\) enters only as the place of the condition).  The advance note was committed before the run (commit b9802ec7).  The main result is negative: over 115 branches and 7 support points (805 points) \(B-1\) changes sign nowhere, so the resting route selects no \(\varepsilon\).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r71, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r72 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r69 and v5-r71 is used: \(B\) the balance ratio per cascade interval, \(\eta_t=0.617530\), \(\gamma_L=1.8647011\), the caps \(\varepsilon_b^*=1.6244388\), the target interval with \(n_z(\varepsilon)=\lfloor 4\gamma_L/\varepsilon-\tau\rfloor\) (with \(\tau=\tau_0/\pi=-0.719562\)), the branches \(n=5\) to \(119\), and the \(\varepsilon\) range \((0.062538,\varepsilon_b^*]\).  EXACT method as in k808 (column sums at the entry points, the descending step analytic, dps 50), SymPy, no imports from k806 to k808.
+
+\subsection*{v5-r72 strand A: the scan of the closing condition (k809)}
+\label{subsec:v5-r72-rest}
+
+\paragraph{Test v5-r72.1 (k809, \texttt{k809\_\allowbreak ruhen\_\allowbreak am\_\allowbreak ziel.py}, protocol \texttt{run/\allowbreak k809\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k809\_\allowbreak ruhen\_\allowbreak am\_\allowbreak ziel.md}, commit b9802ec7, fixed before the run; dated 10 December 2026).  Main result negative; the resting route of stage 3 empties.}
+Setting: the conditional question (no fit), for which \(\varepsilon\) the condition \(B(n_z(\varepsilon),\varepsilon)=1\) holds in the target interval; branches \(n=5\) to \(119\), \(\varepsilon\in(0.062538,\varepsilon_b^*]\), 7 support points per branch, bisection where a sign change appears.
+\emph{Controls (anchors, 9/9 PASS):} the k808-corrected references \(B(15,\tfrac12)=0.94383010\) and \(B(8,1)=0.92675020\) reproduced (\(\le4.3\cdot10^{-9}\)); the branch edges \(n_z(\tfrac12)=15\), \(n_z(1)=8\), \(n_z(\varepsilon_b^*)=5\); \(A_b\) analytic \(=\) pair term at the entry (\(\le4.1\cdot10^{-25}\)).
+\emph{Result (negative):} no sign change of \(B-1\) over 115 branches times 7 support points (805 points; the bisections stay empty).  \(B(n_z(\varepsilon),\varepsilon)\in[0.8812,0.9884]\): the cascade rests for no \(\varepsilon\) of the documented range at the target; the filling state at the target is independent of \(\varepsilon\).
+\emph{Reading and limits:} the resting route of stage 3 selects no \(\varepsilon\); the bomb rests first at \(\eta\approx1.2\)--\(1.4\) (k808), never at the target.  OP1 stays open over both documented stage-3 routes: the \(N_{\rm gate}\) count against the I4 ladder \(x\,u=u_R\) (Z1 open, \texttt{i4\_\allowbreak registerbreite.md}) and the resting (emptied here).  The determination of \(\varepsilon\) needs another condition.  Limits: double hits below the cell resolution (cell widths about \(2\cdot10^{-6}\) to \(3.5\cdot10^{-2}\) in \(\varepsilon\)) are not excluded, but without a structural reason; the branches \(n=3,4\) (\(\varepsilon>\varepsilon_b^*\)) lie outside the documented variant-b context; \(N_{\rm MAX}=120\).  Side note (documented in k811): the lower domain bound is quoted in k809 as \(0.062538\), the formula value \(4\gamma_L/(120+\tau)=0.0625317\) differs by \(6\cdot10^{-6}\) (rounding artifact in the k809 text, no anchor affected).  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open.
+
+\subsection*{v5-r72 frames}
+\label{subsec:v5-r72-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+closing condition \(B(n_z(\varepsilon),\varepsilon)=1\) in the target interval (k809) & machine-internal model of the position rounds, units \(\omega_T=1\); conditional scan (no fit, \(\eta_t\) only as the place of the condition) & compared only with the exact references of k808 and the branch edges; no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r72 register entries}
+\label{subsec:v5-r72-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r72\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+resting at the target (k809, point 126) & no sign change of \(B-1\) over 805 points, \(B(n_z(\varepsilon),\varepsilon)\in[0.8812,0.9884]\); the resting route of stage 3 selects no \(\varepsilon\); the filling state at the target independent of \(\varepsilon\)\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open over both documented stage-3 routes (\(N_{\rm gate}\)/Z1 open, resting emptied)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r72 notes}
+\label{subsec:v5-r72-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r72\_\allowbreak ruhen\_\allowbreak am\_\allowbreak ziel/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k809\_\allowbreak ruhen\_\allowbreak am\_\allowbreak ziel.py}, \texttt{run/\allowbreak k809\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k809\_\allowbreak ruhen\_\allowbreak am\_\allowbreak ziel.md} (commit b9802ec7, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r72) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: SymPy/mpmath dps 50, no imports from k806 to k808; the profile anchors were re-verified later in Wolfram (check3, part of the 12/12 PASS, \texttt{tools/\allowbreak wolfram-mcp/}).  Limits: 7 support points per branch, the bisection only where a sign change appears (none), the branches \(n=3,4\) outside the documented variant-b context, \(N_{\rm MAX}=120\).  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r72 ledger and guard update}
+\label{subsec:v5-r72-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r72}=(1,1,0)
+\]
+for (status recorded; exact method SymPy dps 50, later re-verified in Wolfram (check3); no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r72,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r72}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r73 Source-Only: The Rest Map: \texorpdfstring{\(\eta_{\rm rest}(\varepsilon)\approx1.14\text{--}1.32\)}{eta rest(eps) approx 1.14--1.32}, Sliding with \texorpdfstring{\(\varepsilon\)}{epsilon}, No Documented Scale (Point 127)}
+\addcontentsline{toc}{section}{v5-r73 Source-Only: The Rest Map: eta rest(eps) approx 1.14--1.32, Sliding with epsilon, No Documented Scale (Point 127)}
+\label{sec:v5-r73-rest-map}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r72 (Section~\ref{sec:v5-r72-rest-at-target}) emptied the resting route at the target.  On 10 December 2026 the hydrostatics balance was closed with a descriptive map: where does the cascade rest as a function of \(\varepsilon\)?  For a grid of ten \(\varepsilon\) values the first crossing \(B(n,\varepsilon)=1\) along the ladder was sought (no fit, no closing claim).  The map shows a rest window at \(\eta\approx1.14\)--\(1.32\), sharply separated from the target \(\eta_t=0.6175\) and at no documented scale; \(\eta_{\rm rest}(\varepsilon)\) slides smoothly with \(\varepsilon\), and for \(\varepsilon\le0.2\) the cascade rests nowhere inside the documented ladder.  The advance note was committed before the run (commit 57fba849).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r72, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r73 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r69 and v5-r72 is used: \(B\) the balance ratio per cascade interval, \(\eta_t=0.617530\), the cap \(\varepsilon_b^*=1.6244388\), \(\eta_{\rm rest}(\varepsilon)\) the place of the first crossing \(B(n,\varepsilon)=1\) along the ladder (reported as an interval pair, since \(B\) is discrete in the interval index), and the inner stop of k805, \(\pi x_t/2=0.8424\), as the nearest documented \(\eta\) scale.  EXACT method as in k808/k809 (column sums at the entry points, the descending step analytic, dps 50), no imports from k806 to k809.
+
+\subsection*{v5-r73 strand A: the map of the first crossing (k810)}
+\label{subsec:v5-r73-map}
+
+\paragraph{Test v5-r73.1 (k810, \texttt{k810\_\allowbreak ruhekarte.py}, protocol \texttt{run/\allowbreak k810\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k810\_\allowbreak ruhekarte.md}, commit 57fba849, fixed before the run; dated 10 December 2026).  Descriptive map; a rest window at \(\eta\approx1.14\)--\(1.32\), sliding with \(\varepsilon\), no documented scale.}
+Setting: the first crossing \(B(n,\varepsilon)=1\) along the ladder for the \(\varepsilon\) grid \(0.1,0.15,0.2,0.3,0.4,0.5,0.7,1,1.3,1.6\); descriptive, no fit, no closing claim.
+\emph{Controls (anchors, 9/9 PASS):} the k808 profile anchors \(B(48,\tfrac12)=0.9988\), \(B(61,\tfrac12)=1.001\), \(B(19,1)=0.994\), \(B(33,1)=1.004\) (half an ulp); the k809 references \(0.94383010/0.92675020\) (\(\le4.3\cdot10^{-9}\)); \(A_b\) analytic \(\le4.1\cdot10^{-25}\).
+\emph{Result.}  For \(\varepsilon\le0.2\) no resting inside the documented ladder (\(B(119)=0.9940/0.9974/0.9991\); the filling level does not reach 1 up to \(n=119\)).  For \(\varepsilon=0.3\) to \(1.6\) the crossing slides smoothly from interval 93/94 (\(\eta_{\rm rest}\in[1.3112,1.3167)\)) down to interval 13/14 (\(\eta_{\rm rest}\in[1.1372,1.1771)\)); middle \(1.3139\to1.1571\), spread \(0.157\).
+\emph{Reading and limits:} the machine has a rest window at \(\eta\approx1.14\)--\(1.32\), sharply separated from the target \(\eta_t=0.6175\) (distance at least \(0.52\)) and at no documented \(\eta\) scale (the nearest is \(\pi x_t/2=0.8424\), k805, still \(0.31\) away; look-elsewhere up to \(10\) values of \(\varepsilon\) times \(5\) scales).  \(\eta_{\rm rest}(\varepsilon)\) is not independent of \(\varepsilon\) but slides down with it: the rest scale is a smooth train, not a pinned value.  With this the picture of the hydrostatics rounds closes: the bomb classifies the dynamics completely (direction of pressure, contact, filling state, rest window), but neither \(\eta\) nor \(\varepsilon\) is fixed by it, OP1 stays open (k809: both documented stage-3 routes emptied or open).  Limits: the crossing is reported as an interval pair (\(B\) is discrete in the interval index); the \(\varepsilon\) grid has ten values; \(N_{\rm MAX}=120\); \(\varepsilon\le\varepsilon_b^*\).  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open.
+
+\subsection*{v5-r73 frames}
+\label{subsec:v5-r73-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+rest map \(\eta_{\rm rest}(\varepsilon)\), first crossing \(B=1\) (k810) & machine-internal model of the position rounds, units \(\omega_T=1\); descriptive map over an \(\varepsilon\) grid of ten values (no fit, no closing claim) & compared only with the profile anchors of k808, the references of k809 and the scale \(\pi x_t/2\) of k805; no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r73 register entries}
+\label{subsec:v5-r73-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r73\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+rest map (k810, point 127) & rest window \(\eta\approx1.14\)--\(1.32\), separated from \(\eta_t\) by at least \(0.52\); \(\eta_{\rm rest}(\varepsilon)\) slides with \(\varepsilon\); for \(\varepsilon\le0.2\) no resting in the documented ladder; no documented \(\eta\) scale\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open (neither \(\eta\) nor \(\varepsilon\) fixed)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r73 notes}
+\label{subsec:v5-r73-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r73\_\allowbreak ruhekarte/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k810\_\allowbreak ruhekarte.py}, \texttt{run/\allowbreak k810\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k810\_\allowbreak ruhekarte.md} (commit 57fba849, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r73) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: SymPy/mpmath dps 50, no imports from k806 to k809; both rest-map crossings were re-verified later in Wolfram (check3, part of the 12/12 PASS, \texttt{tools/\allowbreak wolfram-mcp/}).  Limits: ten grid values, the crossing reported as an interval pair, \(N_{\rm MAX}=120\), \(\varepsilon\le\varepsilon_b^*\); the map is descriptive, no closing claim.  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r73 ledger and guard update}
+\label{subsec:v5-r73-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r73}=(1,1,0)
+\]
+for (status recorded; exact method SymPy dps 50, later re-verified in Wolfram (check3, 12/12 PASS with k809 anchors); no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r73,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r73}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r74 Source-Only: The Register-Width Conditioning at the Ladder End: Exactly One Sign Change, \texorpdfstring{\(\varepsilon^*=0.240736559995722\)}{eps* = 0.240736559995722}, No Documented Scale (Point 128)}
+\addcontentsline{toc}{section}{v5-r74 Source-Only: The Register-Width Conditioning at the Ladder End: Exactly One Sign Change, eps* = 0.240736559995722, No Documented Scale (Point 128)}
+\label{sec:v5-r74-register-width}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r72 (Section~\ref{sec:v5-r72-rest-at-target}) emptied the resting route at the target, and the \(N_{\rm gate}\) route (Z1) stood open.  On 10 December 2026 the third, structurally different stage-3 route followed: the conditioning at the documented ladder end \(N_{\rm MAX}=120\) instead of at the target.  The advance note was committed before the run (commit 46e45982).  The main result: exactly one sign change of \(g(\varepsilon)=B(119,\varepsilon)-1\), hence the well-defined candidate \(\varepsilon^*=0.240736559995722\), without structural identification and without a documented scale.
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r73, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r74 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r72 and v5-r73 is used: \(B\) the balance ratio per cascade interval, \(\gamma_L=1.8647011\), \(\tau=\tau_0/\pi=-0.719562\), the cap \(\varepsilon_b^*=1.6244388\), \(N_{\rm MAX}=120\), and the rest map \(\eta_{\rm rest}(\varepsilon)\) of k810.  New here: \(g(\varepsilon)=B(119,\varepsilon)-1\) the register-width function at the ladder end, and \(\varepsilon^*\) its zero.  EXACT method as in k808/k809/k810 (column sums at the entry points, the descending step analytic, dps 50, no imports); scan of 25 linear \(\varepsilon\) points in \([4\gamma_L/(120+\tau),\varepsilon_b^*]\) plus bisection (tolerance \(\varepsilon\) \(10^{-12}\)).
+
+\subsection*{v5-r74 strand A: the ladder-end conditioning (k811)}
+\label{subsec:v5-r74-conditioning}
+
+\paragraph{Test v5-r74.1 (k811, \texttt{k811\_\allowbreak registerbreite.py}, protocol \texttt{run/\allowbreak k811\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k811\_\allowbreak registerbreite.md}, commit 46e45982, fixed before the run; dated 10 December 2026).  Exactly one sign change; \(\varepsilon^*\) without documented scale; the Wolfram line of this session catches up the memo.}
+Setting: the conditioning at the documented ladder end \(N_{\rm MAX}=120\) instead of at the target: \(g(\varepsilon)=B(119,\varepsilon)-1\), scan of 25 linear \(\varepsilon\) points in \([4\gamma_L/(120+\tau),\varepsilon_b^*]\) plus bisection (tolerance \(\varepsilon\) \(10^{-12}\)).
+\emph{Anchors (6/6 PASS):} \(B(15,\tfrac12)=0.943830104315\), \(B(8,1)=0.926750202388\) (\(\le4.3\cdot10^{-9}\)); \(B(119,0.2)=0.999107511088\) (the k810 link); the \(A_b\) identity \(\le3.7\cdot10^{-26}\).
+\emph{Main result:} exactly one sign change, \(g(\varepsilon)\) monotonically increasing: \(\varepsilon^*=0.240736559995722\) (\(B(119)=1.00000000000\), \(g=1.8\cdot10^{-15}\)); \(\eta_{\rm rest}(\varepsilon^*)\in[1.325444403,1.329695676)\), middle \(1.327570040\) --- at the upper edge of the k810 rest window.
+\emph{Verdict:} the ladder-end route, unlike k809's target route, is NOT empty --- a well-defined \(\varepsilon\) candidate, but without structural identification (next \(\varepsilon\) scale \(\tfrac12\), \(|\)diff\(|\) \(0.259\); next \(\eta\) scale \(\pi x_t/2\), \(|\)diff\(|\) \(0.485\); look-elsewhere \(1\times10\) scales).  OP1 remains open; \(\varepsilon^*\) is booked as a menu candidate.  Q3: the threshold family \(\varepsilon_n=4\gamma_L/(n+\tau)\), best \(n=16\): \(\varepsilon_{16}=0.4881276\) (\(0.0119\) to \(\tfrac12\)).  Side note: k809 quotes the lower domain bound as \(0.062538\), the formula value \(0.0625317\) differs by \(6\cdot10^{-6}\) (rounding artifact, no anchor affected).
+\emph{The Wolfram line of this session} (separate commits 1262ff23, 3946032a, c0e407a8, 5f0b53f0): the W\(|\)A API breakthrough with \texttt{WOLFRAM\_\allowbreak APP\_\allowbreak ID} (user environment), MCP v0.3.0 finished (five tools), the recomputations 6/6 (k807 constants) \(+\) 2/2 (B anchors, 12-digit exact) \(+\) 12/12 (S1 anchors \(+\) both rest-map crossings) PASS --- the Wolfram memo of k808--k810 fully caught up; CAG (arbitrary WL code) still 401 (the product unlock in the developer portal pending).  In addition the \(\varepsilon^*\) cross-verification as check4, 6/6 PASS (the three-legged bracket \(B(119,6/25)<1<B(119,1/4)\); C4a \(B(119,13/54)=1.00000007538143>1\), hence \(\varepsilon^*\in(6/25,13/54)\); \texttt{tools/\allowbreak wolfram-mcp/\allowbreak README.md}, fourth round).
+\emph{Reading and limits:} \(\varepsilon^*\) is a well-defined candidate from the register width alone, but scale-free: no documented \(\eta\) or \(\varepsilon\) scale lies on it, the look-elsewhere covers \(1\times10\) scales, OP1 stays open.  Limits: the conditioning binds at the ladder end \(N_{\rm MAX}=120\) (a documented setting); the scan has 25 support points plus bisection (tolerance \(10^{-12}\)); double hits below the cell resolution not excluded, but without a structural reason.  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open.
+
+\subsection*{v5-r74 frames}
+\label{subsec:v5-r74-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+register-width conditioning \(g(\varepsilon)=B(119,\varepsilon)-1\) at the ladder end (k811) & machine-internal model of the position rounds, units \(\omega_T=1\); conditional conditioning at the documented ladder end \(N_{\rm MAX}=120\) (no fit) & compared only with the k808/k810 anchors and the scale distances (\(\tfrac12\), \(\pi x_t/2\)); \(\varepsilon^*\) additionally in Wolfram (check4, three-legged); no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r74 register entries}
+\label{subsec:v5-r74-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r74\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+register-width conditioning (k811, point 128) & exactly one sign change: \(\varepsilon^*=0.240736559995722\) (\(B(119,\varepsilon^*)=1\), \(g=1.8\cdot10^{-15}\)); \(\eta_{\rm rest}(\varepsilon^*)\) middle \(1.327570040\), at the upper edge of the k810 rest window; no documented scale (distances \(0.259\) to \(\tfrac12\), \(0.485\) to \(\pi x_t/2\)); \(\varepsilon^*\) booked as a menu candidate, OP1 open\\
+Wolfram line (this session) & the memo of k808--k810 caught up (6/6, 2/2, 12/12 PASS) and \(\varepsilon^*\) three-legged (check4, 6/6 PASS, bracket \((6/25,13/54)\)); CAG still 401\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open (the ladder-end route is not empty, but identifies nothing structurally)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r74 notes}
+\label{subsec:v5-r74-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r74\_\allowbreak registerbreiten\_\allowbreak konditionierung/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k811\_\allowbreak registerbreite.py}, \texttt{run/\allowbreak k811\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k811\_\allowbreak registerbreite.md} (commit 46e45982, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r74) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: SymPy/mpmath dps 50, no imports from k806 to k810; the \(\varepsilon^*\) candidate is cross-verified in Wolfram (check4, 6/6 PASS, \texttt{tools/\allowbreak wolfram-mcp/}).  Limits: the conditioning binds at the documented ladder end, the scan has 25 support points plus bisection, \(\varepsilon^*\) is scale-free (look-elsewhere \(1\times10\) scales).  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r74 ledger and guard update}
+\label{subsec:v5-r74-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r74}=(1,1,0)
+\]
+for (status recorded; exact method SymPy dps 50, \(\varepsilon^*\) three-legged in Wolfram (check4); no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r74,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r74}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r75 Source-Only: The Extremum Condition at the Target: k809's Route Structurally Empty, the \texorpdfstring{\(\varepsilon^*\)}{eps*} Bracket Canonical (Point 129)}
+\addcontentsline{toc}{section}{v5-r75 Source-Only: The Extremum Condition at the Target: k809's Route Structurally Empty, the eps* Bracket Canonical (Point 129)}
+\label{sec:v5-r75-extremum-at-target}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r74 (Section~\ref{sec:v5-r74-register-width}) delivered the well-defined candidate \(\varepsilon^*\), three-legged in Wolfram (commit c9a42b8b).  On 10 December 2026 the fourth, structurally different stage-3 route followed: the supremum instead of the equality, over the k809 target interval.  The advance note was committed before the run (commit 4604273f).  The main result: \(g_n\) is strictly monotonically increasing in \(n\), the supremum including the single point lies at \(0.988487155135<1\) --- k809's route ``resting at the target'' is structurally empty, the target-route family (k809 equality \(+\) k812 supremum) is closed, and the \(\varepsilon^*\) bracket of k811 proves canonical.
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r74, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r75 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r72 and v5-r74 is used: \(f(\varepsilon)=B(n_z(\varepsilon),\varepsilon)\) over the k809 target interval with \(n_z(\varepsilon)=\lfloor 4\gamma_L/\varepsilon+0.719562\rfloor\), the branch decomposition, and \(g_n=B(n,4\gamma_L/(n+\tau))\) the branch supremum.  EXACT method as in k808 to k811 (column sums at the entry points, the descending step analytic, dps 50, no imports).
+
+\subsection*{v5-r75 strand A: the supremum over the target interval (k812)}
+\label{subsec:v5-r75-supremum}
+
+\paragraph{Test v5-r75.1 (k812, \texttt{k812\_\allowbreak extremum\_\allowbreak am\_\allowbreak ziel.py}, protocol \texttt{run/\allowbreak k812\_\allowbreak extremum\_\allowbreak am\_\allowbreak ziel\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k812\_\allowbreak extremum\_\allowbreak am\_\allowbreak ziel.md}, commit 4604273f, fixed before the run; dated 10 December 2026).  k809's route structurally empty; the \(\varepsilon^*\) bracket canonical.}
+Setting: \(f(\varepsilon)=B(n_z(\varepsilon),\varepsilon)\), \(n_z(\varepsilon)=\lfloor 4\gamma_L/\varepsilon+0.719562\rfloor\) (the k809 target interval); branch decomposition --- the k811 monotonicity per branch confirmed (0 violations over 115 branches \(\times\) 4 support points); every branch contains its right edge (\(\eta_t\) exactly at the entry, \(x_n=\gamma_L\)), hence branch supremum \(=g_n=B(n,4\gamma_L/(n+\tau))\); branch 5 truncated at \(\varepsilon_b^*\); the single point \(\varepsilon_{\rm lo}\).
+\emph{Anchors (10/10 PASS):} V1a/V1b/V2 (k808--k810), V3 the \(A_b\) identity, V4 the branch edges (\(n_z(\tfrac12)=15\), \(n_z(1)=8\), \(n_z(\varepsilon_b^*)=5\)), V5 the k811 monotonicity.  Side note: \(\varepsilon_{\rm lo}\) lies exactly on the branch boundary \(119/120\) --- the floor of the float gives \(119.999\ldots\to119\) (edge artifact documented; the assignment of the single point runs over \(x_{120}=\gamma_L\)).
+\emph{Main result:} \(g_n\) strictly monotonically increasing in \(n\): \(0.904131\) (\(n=5\)) \(\to\) \(0.988402570\) (\(n=119\)); supremum including the single point: \(f(\varepsilon_{\rm lo})=B(120,\varepsilon_{\rm lo})=0.988487155135\).  Both \(<1\), distance \(\ge0.0115\).
+\emph{Verdict:} k809's route ``resting at the target'' is structurally empty --- the fill level at the target reaches 1 nowhere in the domain; the target-route family (k809 equality \(+\) k812 supremum) is closed.  OP1 remains open.
+\emph{Q4 (cross-check):} at the k811 candidate \(\varepsilon^*\) the target interval (\(n_z=31\)) is \(96.5\,\%\) full: \(B(31,\varepsilon^*)=0.965125264008\) --- compatible, but independent.
+\emph{Q3' (k811 addendum):} the continued fraction of \(\varepsilon^*=[0;4,6,2,81,\ldots]\) --- \(6/25\) and \(13/54\) are exactly the adjacent convergents; the k811/Wolfram bracket was canonical.  Next convergents \(1059/4399\) (\(2.9\cdot10^{-8}\)), \(1072/4453\) (\(2.2\cdot10^{-8}\)).
+\emph{Reading and limits:} the supremum reading closes the target-route family without a new candidate: no \(\varepsilon\) of the domain brings the fill level at the target to 1; the open boundary \(n>N_{\rm MAX}\) is noted and opened in k813 (v5-r76).  Limits: the branch decomposition rests on the documented k811 monotonicity (V5, 0 violations), the single point \(\varepsilon_{\rm lo}\) is assigned over \(x_{120}=\gamma_L\) (the edge artifact documented), the branches \(n=3,4\) (\(\varepsilon>\varepsilon_b^*\)) stay outside the documented variant-b context.  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open.
+
+\subsection*{v5-r75 frames}
+\label{subsec:v5-r75-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+supremum of \(f(\varepsilon)=B(n_z(\varepsilon),\varepsilon)\) over the target interval (k812) & machine-internal model of the position rounds, units \(\omega_T=1\); branch decomposition over the documented k811 monotonicity, supremum instead of equality & compared only with the k808--k811 anchors and the branch edges; no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r75 register entries}
+\label{subsec:v5-r75-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r75\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+extremum condition at the target (k812, point 129) & \(g_n\) strictly monotone: \(0.904131\) (\(n=5\)) \(\to\) \(0.988402570\) (\(n=119\)); supremum incl.\ single point \(B(120,\varepsilon_{\rm lo})=0.988487155135\); both \(<1\), distance \(\ge0.0115\); k809's route structurally empty, the target-route family closed; OP1 open\\
+cross-checks & Q4: \(B(31,\varepsilon^*)=0.965125264008\) (\(96.5\,\%\) full, compatible, independent); Q3': \(\varepsilon^*=[0;4,6,2,81,\ldots]\), convergents \(6/25\), \(13/54\) (the k811/Wolfram bracket canonical)\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open (\(\varepsilon^*\) stays a menu candidate; the boundary \(n>N_{\rm MAX}\) noted)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r75 notes}
+\label{subsec:v5-r75-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r75\_\allowbreak extremalkondition\_\allowbreak am\_\allowbreak ziel/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k812\_\allowbreak extremum\_\allowbreak am\_\allowbreak ziel.py}, \texttt{run/\allowbreak k812\_\allowbreak extremum\_\allowbreak am\_\allowbreak ziel\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k812\_\allowbreak extremum\_\allowbreak am\_\allowbreak ziel.md} (commit 4604273f, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r75) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: SymPy/mpmath dps 50, no imports from k806 to k811; the anchors were re-verified later in Wolfram (check5, \texttt{tools/\allowbreak wolfram-mcp/}).  Limits: the branch decomposition rests on the k811 monotonicity, the single point \(\varepsilon_{\rm lo}\) on \(x_{120}=\gamma_L\) (edge artifact documented), the branches \(n=3,4\) outside the documented variant-b context.  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r75 ledger and guard update}
+\label{subsec:v5-r75-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r75}=(1,1,0)
+\]
+for (status recorded; exact method SymPy dps 50, later re-verified in Wolfram (check5); no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r75,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r75}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r76 Source-Only: The Asymptotics of the Target Fill Level: \texorpdfstring{\(1-g_n\approx1.010408\cdot n^{-0.9332}\)}{1-gn approx 1.010408 n\^{}-0.9332}, \texorpdfstring{\(g_n\to1\)}{gn -> 1} only Asymptotically, k812 Justified Asymptotically (Point 130)}
+\addcontentsline{toc}{section}{v5-r76 Source-Only: The Asymptotics of the Target Fill Level: 1-gn approx 1.010408 n\^{}-0.9332, gn -> 1 only Asymptotically, k812 Justified Asymptotically (Point 130)}
+\label{sec:v5-r76-target-filling-asymptotics}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r75 (Section~\ref{sec:v5-r75-extremum-at-target}) closed the target-route family and left the boundary \(n>N_{\rm MAX}\) open.  On 10 December 2026 this boundary was opened: \(g_n=B(n,4\gamma_L/(n+\tau))\) for \(n=119\ldots1250\) (machine-internal, no physical claim about rungs \(>120\)).  The advance note was committed before the run (commit 38ca7e50).  The main result: \(1-g_n\approx1.010408\cdot n^{-0.9332}\) (\(R^2=0.999851\)), \(g_n\to1\) only asymptotically --- k812's structural emptiness is justified asymptotically: for every finite documented ladder ``resting at the target'' stays unreachable, the bound \(0.9885\) is a finiteness effect of \(N_{\rm MAX}=120\).
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r75, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r76 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r75 is used: \(g_n=B(n,4\gamma_L/(n+\tau))\), \(\tau=\tau_0/\pi=-0.719562\), \(\gamma_L=1.8647011\).  At \(\varepsilon_n=4\gamma_L/(n+\tau)\) exactly \(x_n=\gamma_L\) holds (\(\eta_e(n)=\eta_t\), \(m_n=\gamma_L\)) --- the target filling exactly at the k812 branch edge, no free parameter.  EXACT method as in k808 to k812 (column sums at the entry points, the descending step analytic, dps 50, no imports); the bridge \(n=119\ldots150\) plus the geometric sample \(\{160\ldots1250\}\).
+
+\subsection*{v5-r76 strand A: the rate fit over the bridge and the sample (k813)}
+\label{subsec:v5-r76-asymptotics}
+
+\paragraph{Test v5-r76.1 (k813, \texttt{k813\_\allowbreak zielfuellung\_\allowbreak asymptotik.py}, protocol \texttt{run/\allowbreak k813\_\allowbreak zielfuellung\_\allowbreak asymptotik\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k813\_\allowbreak zielfuellung\_\allowbreak asymptotik.md}, commit 38ca7e50, fixed before the run; dated 10 December 2026).  \(g_n\to1\) only asymptotically; alternative (i).}
+Setting: \(g_n=B(n,4\gamma_L/(n+\tau))\) for \(n=119\ldots1250\) (machine-internal, no physical claim about rungs \(>120\)); the bridge \(n=119\ldots150\) plus the geometric sample \(\{160\ldots1250\}\); rate fit of \(1-g_n\) over 42 points.
+\emph{Anchors (11/11 PASS):} V1a \(g_{119}=0.988402570270\) (k812, \(\le5\cdot10^{-9}\)), V1b \(g_5=0.904131071\), V2 \(B(119,0.2)\) (the k811 link), V3 the \(A_b\) identity \(\le10^{-20}\), V4 the entry capability up to \(n=1250\).
+\emph{Main result:} \(1-g_n\approx1.010408\cdot n^{-0.9332}\), \(R^2=0.999851\) (42 points); \(g_n\) monotonically further: \(0.990549\) (\(n=150\)), \(0.997521\) (\(n=630\)), \(0.998724\) (\(n=1250\), distance to 1 still \(1.28\cdot10^{-3}\)).  Local slopes \(0.878\to0.975\) --- the effective \(\alpha\) approaches 1 from below, no pure \(1/n\).
+\emph{Q3:} \(c=1.010408\) nearest at scale 1 (\(|\)diff\(|\) \(0.0104\)), but the \(\alpha\)-bias makes \(c\) ill-defined (\(n(1-g_n)\) grows \(1.38\to1.59\)) --- no scale identification.
+\emph{Verdict (alternative (i)):} \(g_n\to1\) --- k812's structural emptiness is justified asymptotically: for every FINITE documented ladder ``resting at the target'' stays unreachable; the bound \(0.9885\) is a finiteness effect of \(N_{\rm MAX}=120\).  OP1 remains open.
+\emph{Reading and limits:} the fill-level question of the hydrostatics rounds closes: the cascade fills itself monotonically and asymptotically, the rest window (k810) and the \(\varepsilon^*\) candidate (k811) stay the documented reference points.  Limits: machine-internal, no physical claim about rungs \(>120\); the rate fit is laid over the 42 documented points (\(R^2=0.999851\)), \(\alpha=0.9332\) is a fit value, no closed form; Q3: no scale identification (\(c\) ill-defined).  Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open.
+
+\subsection*{v5-r76 frames}
+\label{subsec:v5-r76-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+asymptotics of the target fill level \(g_n=B(n,4\gamma_L/(n+\tau))\), \(n=119\ldots1250\) (k813) & machine-internal model of the position rounds, units \(\omega_T=1\); opening of the k812 boundary \(n>N_{\rm MAX}\) (no physical claim about rungs \(>120\)); rate fit over 42 points & compared only with the k812/k811 anchors and the fit residuals (\(R^2=0.999851\)); the anchors later re-verified in Wolfram (check5); no comparison with data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r76 register entries}
+\label{subsec:v5-r76-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r76\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+target fill level (k813, point 130) & \(1-g_n\approx1.010408\cdot n^{-0.9332}\) (\(R^2=0.999851\), 42 points); \(g_n\to1\) only asymptotically (\(0.990549\) at \(n=150\), \(0.997521\) at \(n=630\), \(0.998724\) at \(n=1250\)); alternative (i); the bound \(0.9885\) a finiteness effect of \(N_{\rm MAX}=120\); no scale identification (\(c\) ill-defined)\\
+OP1 to OP5, C5, C6/T2 & open; OP1 open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r76 notes}
+\label{subsec:v5-r76-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r76\_\allowbreak zielfuellung\_\allowbreak asymptotik/} (this note).  Scripts and protocol under \texttt{notes/\allowbreak research/\allowbreak op\_\allowbreak stelle\_\allowbreak aufbau\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 09/}: \texttt{k813\_\allowbreak zielfuellung\_\allowbreak asymptotik.py}, \texttt{run/\allowbreak k813\_\allowbreak zielfuellung\_\allowbreak asymptotik\_\allowbreak out.txt}; advance note \texttt{Vorab\_\allowbreak k813\_\allowbreak zielfuellung\_\allowbreak asymptotik.md} (commit 38ca7e50, before the run); the round stands in the addendum of \texttt{README.md} there (v5-r76) and in \texttt{llm/\allowbreak Uebergabe.md}.  Tools: SymPy/mpmath dps 50, no imports from k806 to k812; the four anchors \(g_{119}\), \(g_{630}\), \(g_{1250}\), \(g_5\) were re-verified in Wolfram (check5, 10/10 PASS, \texttt{tools/\allowbreak wolfram-mcp/}).  Limits: machine-internal, no physical claim about rungs \(>120\); the rate fit over 42 points, \(\alpha=0.9332\) a fit value, no closed form; Q3 no scale identification.  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r76 ledger and guard update}
+\label{subsec:v5-r76-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r76}=(1,1,0)
+\]
+for (status recorded; exact method SymPy dps 50, anchors re-verified in Wolfram (check5); no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r76,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r76}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+\clearpage
+\section*{v5-r77 Source-Only: check5, the Wolfram Cross-Verification 10/10 PASS, and the v5.13.0 Publication Preparation (Point 131)}
+\addcontentsline{toc}{section}{v5-r77 Source-Only: check5, the Wolfram Cross-Verification 10/10 PASS, and the v5.13.0 Publication Preparation (Point 131)}
+\label{sec:v5-r77-check5-wolfram}
+% ============================================================================
+
+\paragraph{Purpose.}
+The Wolfram line, opened in v5-r74 with the API breakthrough and grown through check1 to check4, closes with check5: the cross-verification of the k812/k813 target fill-level anchors, 10/10 PASS (\texttt{tools/\allowbreak wolfram-mcp/\allowbreak wolfram\_\allowbreak check5\_\allowbreak zielfuellung.py}, protocol \texttt{run/\allowbreak wolfram\_\allowbreak check5\_\allowbreak zielfuellung\_\allowbreak out.txt}; advance-script commit 63a6ab84, protocol commit eafa6d6e).  With it \texttt{NACHHOL\_\allowbreak WOLFRAM.md} is fully completed --- no open Wolfram counter-check is left against the k80x/k81x chain.  The same round documents the v5.13.0 publication preparation: the model attribution (\texttt{llm/\allowbreak Modell-Einsatz.md}), the draft release note, and the author steps that stay open.
+All results are recorded as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; OP1 to OP5 stay open.  Earlier layers, including v5-r76, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r77 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.12.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}) and of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) are not touched: no row moves, no value moves.
+
+The notation of v5-r74 to v5-r76 is used: \(g_n=B(n,4\gamma_L/(n+\tau))\), the four anchors \(g_{119}\), \(g_{630}\), \(g_{1250}\), \(g_5\) (truncated, \(\varepsilon=\varepsilon_b^*\)).  New here: the split architecture of the Wolfram queries (S1/S2/AB each its own query, combo with the fraction rule), the literals \(m\) at 15 significant figures and \(\varepsilon^2\) at 12, and the parser lesson of the fifth round (the total query length in the Sum context \(\approx200\) characters is the actual limit; the 19-character literals and the 26+-character \(m\)-slots were shadows of this rule; documented in \texttt{tools/\allowbreak wolfram-mcp/\allowbreak README.md}, diagnostic chains \texttt{diag\_\allowbreak check5\{\allowbreak ,b,c,d,e\}.py}).
+
+\subsection*{v5-r77 strand A: the cross-verification of the fill-level chain (check5)}
+\label{subsec:v5-r77-check5}
+
+\paragraph{Test v5-r77.1 (check5, \texttt{wolfram\_\allowbreak check5\_\allowbreak zielfuellung.py}, protocol \texttt{run/\allowbreak wolfram\_\allowbreak check5\_\allowbreak zielfuellung\_\allowbreak out.txt}; advance-script commit 63a6ab84, protocol commit eafa6d6e; anchors and tolerances fixed in advance in the file head).  10/10 PASS; the fill-level chain three-legged.}
+Setting: the four anchors fixed in advance (A1 \(g_{119}=0.988402570270\), A2 \(g_{630}=0.997520970229\), A3 \(g_{1250}=0.998724376276\), A4 \(g_5\) truncated \(=0.904131070780\)); Wolfram recomputation in the split architecture (S1/S2/AB each its own query, combo with the fraction rule), literals \(m\) 15 significant figures, \(\varepsilon^2\) 12, with the locally measured rounding systematics (\(|\delta g|\le3.7\cdot10^{-13}\), negligible).
+\emph{Result: 10/10 PASS.}  The Wolfram values \(g_{119}=0.988402570194366\) (diff \(7.6\cdot10^{-11}\), k812 V1a), \(g_{630}=0.997520970896266\) (diff \(6.7\cdot10^{-10}\)), \(g_{1250}=0.998723175626758\) (diff \(1.2\cdot10^{-6}\), the largest support point of the k813 rate fit), \(g_5=0.904131169705072\) (diff \(9.9\cdot10^{-8}\), k813 V1b); in addition \(\gamma_L\) in Wolfram to 30 places (\(1.86470107120558682144151826995\), diff \(3\cdot10^{-15}\)) and the entry identity \(m_{(n+1)}=\varepsilon/\omega_{(n+1)}\) per anchor (\(\le2.7\cdot10^{-51}\)); the V-block (SymPy against the target values) and V5 PASS.
+\emph{Near-zero-det:} at \(k=n\) (analytically \(\det=0\) at the branch edge) the S2 output carries \(|\mathrm{Im}|\le2\cdot10^{-8}\) --- the real part is unaffected by it (the deviation enters at second order), parsed and documented.
+\emph{Reading:} the target-route chain (k811 \(\varepsilon^*\), k812 supremum, k813 asymptotics) hangs on three implementations (documented target value, SymPy dps 50, Wolfram API).  \texttt{NACHHOL\_\allowbreak WOLFRAM.md} is fully completed --- no open Wolfram counter-check is left against the k80x/k81x chain.
+\emph{Limits:} machine-internal cross-verification; no physical claim, no prediction touched (protocol verdict); the exact path (\(10^{-12}\)) stays follow-up work (a shorter exact formulation or the CAG unlock).
+
+\subsection*{v5-r77 strand B: the v5.13.0 publication preparation}
+\label{subsec:v5-r77-preparation}
+
+\paragraph{Documentation (no execution).  The model attribution and the open author steps.}
+\emph{Model attribution:} the new central table \texttt{llm/\allowbreak Modell-Einsatz.md} (model/version/thinking depth per part, rows r44--r76; the Claude-thread values marked ``not documented'', not estimated).  The release note \texttt{release/\allowbreak v5.13.0/\allowbreak README.md} (DRAFT) with the activity note: Mistral Vibe / GLM 5.3 Flash has been working continuously on the matter since v5.12.0; reference to the table.  The \texttt{AGENTS.md} rule ``model attribution'' next to the advance notes.
+\emph{Stand:} 60c9f730 pushed.  \emph{Open for the author:} the DOI reservation, the DOI stamping, the candidate build, the publication (Zenodo v5.13.0 as a new version of 10.5281/zenodo.24949080; Concept DOI 10.5281/zenodo.19210728); the companion releases: Preprint 0.12.0, OOTF 1.9.0, QAM-Paper 1.6.0.
+\emph{Next round:} v5-r78; free numbers H545, k814, Point 132.  Possible continuation: k814 (the \(\alpha\)-drift \(1-g_n=c/n\cdot(1+d/n^{\beta})\) measured more precisely) or H545/open strands.
+\emph{Register v5.12.0 unchanged, seed list unchanged (\(6\), \(1\), \(8\)), OP1 open.}
+
+\subsection*{v5-r77 frames}
+\label{subsec:v5-r77-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+check5, the cross-verification of the k812/k813 anchors & machine-internal cross-verification, third implementation (Wolfram API, split architecture) against the documented target values and SymPy dps 50 & compared only with the four anchors fixed in advance and the tolerances in the file head; no comparison with data\\
+\midrule
+v5.13.0 publication preparation & documentation layer (model attribution, draft release note, open author steps); no execution, no release & refers only to documented files (\texttt{llm/\allowbreak Modell-Einsatz.md}, \texttt{release/\allowbreak v5.13.0/\allowbreak README.md} DRAFT); no new numbers\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r77 register entries}
+\label{subsec:v5-r77-register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r77\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28) and v5.12.0 (v5-r43) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (machine-internal round)\\
+target-route chain (k811 \(\varepsilon^*\), k812 supremum, k813 asymptotics) & three-legged (documented target value, SymPy dps 50, Wolfram API); check5 10/10 PASS (diffs \(7.6\cdot10^{-11}\), \(6.7\cdot10^{-10}\), \(1.2\cdot10^{-6}\), \(9.9\cdot10^{-8}\)); \texttt{NACHHOL\_\allowbreak WOLFRAM.md} fully completed\\
+v5.13.0 preparation & model attribution \texttt{llm/\allowbreak Modell-Einsatz.md} (rows r44--r76), release note DRAFT; open for the author: DOI reservation, DOI stamping, candidate build, publication (Zenodo v5.13.0 as a new version of 10.5281/zenodo.24949080, Concept DOI 10.5281/zenodo.19210728); companion releases Preprint 0.12.0, OOTF 1.9.0, QAM-Paper 1.6.0\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r78, free numbers H545, k814, Point 132\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r77 notes}
+\label{subsec:v5-r77-notes}
+
+{\raggedright
+Folder: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r77\_\allowbreak check5\_\allowbreak wolfram\_\allowbreak v5130/} (this note).  Scripts and protocols: \texttt{tools/\allowbreak wolfram-mcp/\allowbreak wolfram\_\allowbreak check5\_\allowbreak zielfuellung.py}, \texttt{run/\allowbreak wolfram\_\allowbreak check5\_\allowbreak zielfuellung\_\allowbreak out.txt} (commits 63a6ab84, eafa6d6e); the round stands in \texttt{tools/\allowbreak wolfram-mcp/\allowbreak README.md} (fifth round), in \texttt{llm/\allowbreak Uebergabe.md} (v5-r77) and in \texttt{NACHHOL\_\allowbreak WOLFRAM.md} (completed).  Tools: Wolfram API (W\(|\)A, \texttt{WOLFRAM\_\allowbreak APP\_\allowbreak ID}), split architecture after the parser diagnostics \texttt{diag\_\allowbreak check5\{\allowbreak ,b,c,d,e\}.py}; SymPy dps 50 on the V-block side.  Limits: the anchors and tolerances were fixed in advance in the file head (not blind in the target values), the near-zero-det of S2 at \(k=n\) is documented with its real-part argument, the exact path \(10^{-12}\) stays follow-up work; the publication preparation is documentation only, no execution.  The layer itself contains no computation of its own.  No comparison with data.
+\par}
+
+\subsection*{v5-r77 ledger and guard update}
+\label{subsec:v5-r77-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r77}=(1,1,0)
+\]
+for (status recorded; third implementation Wolfram API, machine-internal cross-verification, protocol verdict ``no physical claim, no prediction touched''; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r77,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r77}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+% ============================================================================
+% End of the preparation bundle v5-r68 to v5-r77.
+% ============================================================================
