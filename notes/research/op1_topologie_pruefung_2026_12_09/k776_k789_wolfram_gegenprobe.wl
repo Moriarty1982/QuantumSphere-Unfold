@@ -1,0 +1,33 @@
+Print[$Version];
+id=IdentityMatrix[2]; j=PauliMatrix[3]; kx=PauliMatrix[1]; jj=I PauliMatrix[2];
+rot[t_]:=Cos[t/2] id-Sin[t/2] jj;
+ad[t_,x_]:=rot[t].x.rot[-t];
+ep=(id+j)/2; em=(id-j)/2;
+wall=a em.jj.ep+b ep.jj.em;
+c=-ArcTan[3/Sqrt[2]]/Pi; tau=2Pi c; lo=54907/100000; hi=27489/50000; beta=2/(4+c);
+in[x_]:=TrueQ[lo<=N[x,60]<=hi];
+Print["k776 ",{Expand[wall.wall]==-a b id,Det[wall]==a b,MatrixRank[wall/.b->0],kx.ep.kx==em,kx.em.kx==ep,Simplify[ad[t,j]==Cos[t]j+Sin[t]kx],Simplify[ad[t,kx]==-Sin[t]j+Cos[t]kx],ad[Pi/2,j]==kx,ad[Pi/2,kx]==-j,kx.j.kx==-j,kx.kx.kx==kx}];
+Print["k777 ",{ad[Pi,j]==kx.j.kx,Select[Tuples[{Range[5],Range[2,30]}],in[2#[[1]]/(#[[2]]+c)]&]}];
+hb={{1,1},{1,-1}}/Sqrt[2];
+Print["k778 ",{hb.kx.hb==j,kx.kx.kx==kx,kx.j.kx==-j,hb.kx.hb.{aa,bb}=={aa,-bb}}];
+inter[u_,psi_]:={(psi+u.psi)/2,(psi-u.psi)/2};
+sq[v_]:=Total[Abs[v]^2];
+Print["k779 ",{sq /@ inter[kx,hb[[All,1]]],sq /@ inter[kx,hb[[All,2]]],sq /@ inter[id,hb[[All,2]]],Abs[hb[[All,2]]]^2}];
+Print["k780 ",Table[SmithDecomposition[m+Transpose[m]][[2]],{m,{{{1}},{{1,0},{-1,1}},{{0}}}}]];
+Print["k781 ",{Mod[1,2],Exp[I Pi],Exp[2I Pi],FullSimplify[Cos[tau]],Expand[2(tau+2Pi n)]}];
+Print["k782 ",{Select[Tuples[{Range[10],Range[2,120]}],in[4#[[1]]/(#[[2]]+2c)]&],N[lo-32/(59+2c),30]}];
+Print["k783 ",{Mod[ConstantArray[1,6],2],Length[Subsets[Range[6],{2}]],ConstantArray[Total[{1,1}],15]}];
+Print["k785 ",{ad[Pi,j]==-j,ad[-Pi,j]==-j,kx.j.kx==-j,Solve[4 Pi rr+Pi==Pi+2 Pi z,rr],{id.j.id,kx.j.kx},kx.kx.kx==kx,N[beta,30],8}];
+Print["k786 ",{FullSimplify[2Cos[tau]],Solve[{aa+bb==1,bb==0},{aa,bb}],Solve[1==z/2-bb tauaux/(4Pi),tauaux] ,FullSimplify[8Pi/beta-2tau-16Pi]}];
+Print["k787 ",{Simplify[ad[t,j]==Cos[t]j+Sin[t]kx],N[{2/(4+c),2/(4-c)},30],Select[Range[1,1000],in[2/(#+c)]&],N[{2/hi+c,2/lo+c},30]}];
+path[s_,f_]:=DiagonalMatrix[{1,Exp[I Pi s f]}];
+Print["k788 ",Table[{hb.path[s,1].hb,path[s,1/2],Abs[(I+path[s,1/2][[2,2]])/2]^2,Abs[(1+path[s,1/2][[2,2]])/2]^2},{s,{-1,1}}]];
+Print["k789 ",{FullSimplify[4Pi/beta-(8Pi-2ArcTan[3/Sqrt[2]])],N[{beta,2/(4-c),(beta-5494056/10^7)/(5494056/10^7)},30]}];
+
+cc={1,0}; bplus=hb[[All,1]]; bminus=hb[[All,2]];
+state[psi_,gate_,mix_]:=KroneckerProduct[If[mix,hb,id],id].Join[psi,gate.psi]/Sqrt[2];
+port[psi_,gate_,mix_,basis_]:=Partition[Abs[KroneckerProduct[id,basis].state[psi,gate,mix]]^2,2];
+Print["k779 V1-V6 ",{port[bplus,kx,True,hb],port[bminus,kx,True,hb],port[cc,kx,True,hb],Table[port[psi,id,True,id],{psi,{bplus,bminus,cc}}],Table[Total/@port[psi,kx,False,hb],{psi,{bplus,bminus,cc}}],Table[port[psi,kx,True,id],{psi,{bplus,bminus,cc}}]}];
+Print["k780 input matrices ",Table[SmithDecomposition[m+Transpose[m]][[2]],{m,{{{1}},{{-1,1},{0,-1}},{{0}}}}]," unknot genus zero: no generators"];
+Print["k783 lift ",{Table[PermutationCycles[{2,1}],{6}],Table[Total[{1,1}],{6}],2-1}];
+
