@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · v5.13.0: Neubau nach den Berichtigungen (PR #905), Uploads warten auf Freigabe · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert.
+- **Anlass:** Fable-Prüfung fand Fehler (Prüfzahlen, γ_L-Werte, Datum); Marc wählte „Vor dem Upload korrigieren“ und das Veröffentlichungsdatum **11.12.2026**. PR #905 (Prüf-Thread) gemergt, main 4bfe72d. Der alte Companion-Bau auf 8ed66fb9 wird NICHT hochgeladen.
+- **Neu gebaut auf 4bfe72d:** Companion paired-Bau Run 48673146752 (success), Candidate-Trockenlauf 48673782673 PASS (Deposition 25072237, expected_commit 4bfe72db7eb1813dbd4e644328e7332bda044675). OOTF 1.9.0 (Run 48673356281/48673352897, 116 S., 0 Overfull) und QAM 1.6.0 (63 S., 0 Overfull) per paper-release stage=build. Preprint 0.12.0 lokal mit pdfLaTeX: 172 S. (vorher 171), Datum 11. Dezember 2026, neues PDF + SHA256SUMS in `release/preprint-de-v0.12.0/` (PR #906, Squash 1fe1ce46; dort auch AGENTS-Zeile „Veröffentlichungsdatum 11.12.2026“).
+- **Offen (Reihenfolge, jeder Schritt nur mit Freigabe des Autors):** (1) Zenodo-Entwürfe ersetzen: Companion Candidate-Workflow dry_run=false (source_run_id 48673146752); Preprint „Zenodo Release“ production, deposition 25072236, metadata `release/zenodo/metadata_preprint_de_0_12_0.json`, files `release/preprint-de-v0.12.0/*`, replace_files=true, default_preview `Quantum_Sphaera_Preprint_0.12.0.pdf`, dry_run=false; OOTF/QAM „Paper release“ stage=upload execute=true (production). Danach Vorschau prüfen. (2) Entwurfsprüfung durch Marc. (3) Publish, Tags, Releases, Vermerke-PR wie im Eintrag darunter.
+- **Buchführung:** keine neue Nummer; frei bleiben v5-r79, H545, k814, Punkt 132.
+
 ## 10.12.2026 · v5.13.0-Veröffentlichung: Stempel und Overfull-Fix gemergt, drei Zenodo-Entwürfe hochgeladen, Companion validiert · Mistral-Vibe-Session
 
 - **Modell:** Mistral Vibe (GLM 5.3 Flash, Mistral Hosted), Denktiefe max.
