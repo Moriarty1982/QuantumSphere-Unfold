@@ -151,6 +151,19 @@ Auth-Servers hin zerlegt. Befunde:
 nicht möglich — der einzige Weg ist das Update auf **Wolfram Engine 15.0.1**
 (neues WolframScript, neuer Auth-Flow), siehe oben.
 
+### Docker-Image (10.12.2026 geprüft)
+
+Container `wolfram-engine` (Image `wolframresearch/wolframengine:latest`,
+12.7 GB, gebaut 2026-06-12, Ubuntu 24.04, Build 13627825): enthält
+**WolframScript 1.14.0 for Linux** — exakt dieselbe Version wie der Host,
+daher dasselbe Legacy-Auth-Problem. Docker Hub: `latest`/`15.0` zuletzt
+gepusht 2026-06-22; **kein 15.0.1-Image**. Die offizielle Revision-History
+listet 15.0.1, die Free-Engine-Seite sagt aber „version 15.0" — ob der
+Free-Engine-Download inzwischen 15.0.1 ausliefert, zeigt erst der Installer
+selbst. Falls weiterhin 15.0: trifft das Problem ALLE Free-Engine-Nutzer,
+Weg ist dann Wolfram-Support (mit der Trace-Diagnose oben) oder Warten.
+Ein Docker-Pull bringt nichts, solange Hub 15.0/1.14.0 ausliefert.
+
 ### Forenlage (10.12.2026)
 
 Zu Engine-Aktivierungsproblemen existieren Foreneinträge; die NXDOMAIN-Wurzel
