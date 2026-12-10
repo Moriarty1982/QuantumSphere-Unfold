@@ -1,0 +1,50 @@
+==========================================================================
+k810 Ruhekarte: erste Kreuzung B(n, eps) = 1 entlang der Leiter,
+eta_Ruhe(eps) in [eta_e(n*), eta_e(n*+1)) — dps 50, EXAKT-Methode.
+Vorab: Vorab_k810_ruhekarte.md (Commit 57fba849, vor dem Lauf)
+==========================================================================
+
+S1  k808-Profilanker:
+  S1a B(48, 1/2): berechnet=0.998845249618  erwartet=0.9988  |diff|=4.525e-05  tol=5.0e-05  ->  PASS
+  S1b B(61, 1/2): berechnet=1.00094887516  erwartet=1.001  |diff|=5.112e-05  tol=5.0e-04  ->  PASS
+  S1c B(19, 1): berechnet=0.994040482251  erwartet=0.994  |diff|=4.048e-05  tol=5.0e-04  ->  PASS
+  S1d B(33, 1): berechnet=1.00382681858  erwartet=1.004  |diff|=1.732e-04  tol=5.0e-04  ->  PASS
+
+S2  k809-Referenzen (tol 5e-8):
+  S2a B(15, 1/2): berechnet=0.943830104315  erwartet=0.94383010  |diff|=4.315e-09  tol=5.0e-08  ->  PASS
+  S2b B(8, 1): berechnet=0.926750202388  erwartet=0.92675020  |diff|=2.388e-09  tol=5.0e-08  ->  PASS
+
+S3  Ab analytisch == pair_eint am Eintritt (tol 1e-20):
+  S3 n=49: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  S3 n=20: berechnet=0  erwartet=0  |diff|=0.000e+00  tol=1.0e-20  ->  PASS
+  S3 n=30: berechnet=3.65565637751E-26  erwartet=0  |diff|=3.656e-26  tol=1.0e-20  ->  PASS
+
+Q1  Ruhekarte (eps-Gitter laut Vorab: 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.3, 1.6):
+  eps=0.1: KEIN Ruhen bis n=119  (B(119) = 0.99402130)
+  eps=0.15: KEIN Ruhen bis n=119  (B(119) = 0.99737811)
+  eps=0.2: KEIN Ruhen bis n=119  (B(119) = 0.99910751)
+  eps=0.3: Kreuzung zwischen Intervall 93 und 94  ->  eta_Ruhe in [1.3112259, 1.3166715)
+  eps=0.4: Kreuzung zwischen Intervall 68 und 69  ->  eta_Ruhe in [1.2969312, 1.3043897)
+  eps=0.5: Kreuzung zwischen Intervall 53 und 54  ->  eta_Ruhe in [1.2822110, 1.2917952)
+  eps=0.7: Kreuzung zwischen Intervall 36 und 37  ->  eta_Ruhe in [1.2534413, 1.2675981)
+  eps=1: Kreuzung zwischen Intervall 24 und 25  ->  eta_Ruhe in [1.2235014, 1.2448344)
+  eps=1.3: Kreuzung zwischen Intervall 17 und 18  ->  eta_Ruhe in [1.1750648, 1.2053850)
+  eps=1.6: Kreuzung zwischen Intervall 13 und 14  ->  eta_Ruhe in [1.1371692, 1.1770846)
+
+Q1' eta_Ruhe-Mitten vs. dokumentierte eta-Skalen:
+  eps=0.300000: eta_Ruhe-Mitte = 1.3139487  naechste Skala pi*x_t/2, |diff| = 0.47156
+  eps=0.400000: eta_Ruhe-Mitte = 1.3006605  naechste Skala pi*x_t/2, |diff| = 0.45828
+  eps=0.500000: eta_Ruhe-Mitte = 1.2870031  naechste Skala pi*x_t/2, |diff| = 0.44462
+  eps=0.700000: eta_Ruhe-Mitte = 1.2605197  naechste Skala pi*x_t/2, |diff| = 0.41813
+  eps=1.00000: eta_Ruhe-Mitte = 1.2341679  naechste Skala pi*x_t/2, |diff| = 0.39178
+  eps=1.30000: eta_Ruhe-Mitte = 1.1902249  naechste Skala pi*x_t/2, |diff| = 0.34784
+  eps=1.60000: eta_Ruhe-Mitte = 1.1571269  naechste Skala pi*x_t/2, |diff| = 0.31474
+  Bester: eps=1.60000, eta_Ruhe-Mitte=1.1571269, |diff| zu pi*x_t/2: 0.31474
+  Look-elsewhere: bis zu 10 eps x 5 Skalen; Zufallstreffer wahrscheinlich,
+  nur strukturell begruendete Treffer zaehlen als Befund.
+  Streuung der eta_Ruhe-Mitten ueber 7 eps-Werte: 0.1568  (klein => naherungsweise eps-unabhaengige Ruheskala)
+
+==========================================================================
+Ergebnis: 9/9 Pruefungen PASS
+Einordnung: descriptive Karte — kein Schliessungsanspruch; OP1 bleibt
+offen (k809: beide dokumentierten Stufe-3-Routen geleert/offen).

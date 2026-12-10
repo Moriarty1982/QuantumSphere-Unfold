@@ -1016,3 +1016,42 @@ Var-b-Kontexts; N_MAX = 120.
 Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
 unverändert; nächste freie Nummern H545, k810, Punkt 127. Protokoll:
 `run/k809_out.txt`.
+
+## Nachtrag (10.12.2026): Runde v5-r73 — Rechnung k810 — Ruhekarte: η_Ruhe(ε) ≈ 1.14–1.32, ε-gleitend; keine dokumentierte η-Skala, für ε ≤ 0.2 kein Ruhen in der Leiter (Punkt 127)
+
+Anschluss an k809; Vorab-Notiz vor dem Lauf committet (57fba849); RAM
+9,5/31,1 GB. **Descriptive Karte, kein Fit, keine Schließungsbehauptung:**
+für festes ε wird die erste Kreuzung B(n, ε) = 1 entlang der Leiter gesucht
+(EXAKT-Methode wie k808/k809, dps 50); ε-Gitter 0.1, 0.15, 0.2, 0.3, 0.4,
+0.5, 0.7, 1, 1.3, 1.6.
+
+### Ergebnis
+
+**9/9 Anker PASS** (k808-Profilanker B(48,½)/B(61,½)/B(19,1)/B(33,1) in der
+halben ulp; k809-Referenzen 0.94383010/0.92675020 auf ≤ 4,3·10⁻⁹; Ab
+analytisch ≤ 4,1·10⁻²⁵). **Die Karte:**
+
+- ε ≤ 0.2: **kein Ruhen innerhalb der dokumentierten Leiter** (B(119) =
+  0.9940 / 0.9974 / 0.9991 — der Füllstand erreicht 1 bis n = 119 nicht).
+- ε = 0.3 → 1.6: Kreuzung glatt gleitend von Intervall 93/94 (η_Ruhe ∈
+  [1.3112, 1.3167)) herunter zu 13/14 (η_Ruhe ∈ [1.1372, 1.1771)); Mitte
+  1.3139 → 1.1571, Streuung 0.157.
+
+### Urteil der Runde
+
+Die Maschine hat ein **Ruhefenster bei η ≈ 1.14–1.32** — scharf getrennt vom
+Ziel η_t = 0.6175 (Abstand ≥ 0.52) und **keine dokumentierte η-Skala**: die
+nächstliegende ist π·x_t/2 = 0.8424 (k805), noch 0.31 entfernt (Look-
+elsewhere: bis zu 10 ε × 5 Skalen geprüft). η_Ruhe(ε) ist nicht ε-unabhängig,
+sondern gleitet mit ε abwärts — die Ruheskala ist ein glatter Zug, kein
+Pinned-Wert. Damit bleibt das Bild der Hydrostatik-Runden geschlossen: die
+Bombe klassifiziert die Dynamik (Druckrichtung, Kontakt, Füllzustand,
+Ruhefenster), aber weder η noch ε sind damit festgelegt — OP1 bleibt offen
+(k809: beide dokumentierten Stufe-3-Routen geleert/offen).
+
+Grenzen: Kreuzung als Intervallpaar berichtet (B ist im Intervall-Index
+diskret); ε-Gitter 10 Werte; N_MAX = 120; ε ≤ ε*_b.
+
+Buchführung: keine neue H-Nummer, keine Vorhersage berührt, Register v5.12.0
+unverändert; nächste freie Nummern H545, k811, Punkt 128. Protokoll:
+`run/k810_out.txt`.

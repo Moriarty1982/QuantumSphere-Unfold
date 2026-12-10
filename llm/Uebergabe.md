@@ -1,4 +1,34 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r73: k810 Ruhekarte — η_Ruhe(ε) ≈ 1.14–1.32, ε-gleitend, keine dokumentierte η-Skala (Punkt 127) · Mistral-Vibe-Session
+
+- **Auftrag:** „weiter“ nach k809 — Abschluss der Hydrostatik-Bilanz: WO
+  ruht die Kaskade als Funktion von ε? Descriptive Karte, kein Fit, keine
+  Schließungsbehauptung. Vorab-Notiz vor dem Lauf committet (57fba849).
+  RAM 9,5/31,1 GB.
+- **Setup:** erste Kreuzung B(n, ε) = 1 entlang der Leiter für ε-Gitter
+  0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.3, 1.6; EXAKT-Methode wie
+  k808/k809 (Spaltensummen an den Eintrittspunkten, Ab analytisch, dps 50),
+  keine Imports aus k806–k809.
+- **Anker 9/9 PASS:** k808-Profilanker (B(48,½) = 0.9988, B(61,½) = 1.001,
+  B(19,1) = 0.994, B(33,1) = 1.004, halbe ulp); k809-Referenzen
+  0.94383010/0.92675020 (≤ 4,3·10⁻⁹); Ab analytisch ≤ 4,1·10⁻²⁵.
+- **Karte:** ε ≤ 0.2: KEIN Ruhen innerhalb der dokumentierten Leiter
+  (B(119) = 0.9940/0.9974/0.9991). ε = 0.3 → 1.6: Kreuzung glatt gleitend
+  von Intervall 93/94 (η_Ruhe ∈ [1.3112, 1.3167)) zu 13/14 (η_Ruhe ∈
+  [1.1372, 1.1771)); Mitte 1.3139 → 1.1571, Streuung 0.157.
+- **Urteil:** Ruhefenster der Maschine bei η ≈ 1.14–1.32 — scharf getrennt
+  vom Ziel η_t = 0.6175 (Abstand ≥ 0.52) und keine dokumentierte η-Skala
+  (nächstliegende π·x_t/2 = 0.8424, k805, noch 0.31 entfernt; Look-elsewhere
+  bis zu 10 ε × 5 Skalen). η_Ruhe(ε) gleitet mit ε — glatter Zug, kein
+  Pinned-Wert. Die Bombe klassifiziert die Dynamik vollständig (Druckrichtung,
+  Kontakt, Füllzustand, Ruhefenster), aber weder η noch ε sind festgelegt —
+  OP1 bleibt offen (k809: beide dokumentierten Stufe-3-Routen geleert/offen).
+- **Grenzen:** Kreuzung als Intervallpaar (B im Intervall-Index diskret);
+  ε-Gitter 10 Werte; N_MAX = 120; ε ≤ ε*_b.
+- **Buchführung:** keine neue H-Nummer, keine Vorhersage berührt, Register
+  v5.12.0 unverändert; nächste freie Nummern H545, k811, Punkt 128.
+  Wolfram-Merkzettel bleibt stehen.
+
 ## 10.12.2026 · v5-r72: k809 Ruhen am Ziel — B = 1 selektiert KEIN ε, die „Ruhen“-Route leert sich (Punkt 126) · Mistral-Vibe-Session
 
 - **Auftrag:** „weiter" nach k808 — Stufe 3 des k806-Urteils, Route „Ruhen“:
