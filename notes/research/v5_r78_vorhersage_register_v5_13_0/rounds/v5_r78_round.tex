@@ -31,9 +31,9 @@ input & class & source and remark\\
 \bottomrule
 \endfoot
 seed list & bookkeeping & unchanged: \(6\) numbers, \(1\) bit (B4), \(8\) structural settings\\
-tunnel way, time arrow, topological closure, bit and registration rounds (v5-r44 to v5-r61) & exploration & e8 as tunnel way (H530--H534), voting rule and time arrow (H535--H538), clock times and back-reaction (H538), pi-sprung topologie (k776--k784, points 95--111), the bit H540 (v5-r52), H542 (v5-r58), H543 (v5-r61, corrected in v5-r66); no value, no row\\
+tunnel way, time arrow, topological closure, bit and registration rounds (v5-r44 to v5-r61) & exploration & e8 as tunnel way, choice rules and time arrow (H530--H534), the cone and the kick direction (H535--H537), clock times and back-reaction (H538), the \(\pi\)-jump and the topology of the wall (k776--k795, points 95--113, with H539), the bit H540 (v5-r52), H542 (v5-r58), H543 (v5-r61, corrected in v5-r66); no value, no row\\
 the place, bomb menu and balance, target fill (v5-r60 to v5-r77) & exploration & no equilibrium from the minimal construction (k771--k775), bomb menu k805 and balance k806 with no pinning, three-legged \(\varepsilon^* = 0.240736559995722\) with no documented scale (k811), asymptotic rate \(1 - g_n \approx 1.010408\, n^{-0.9332}\) with the rate ill-defined under the \(\alpha\) bias (k813); no value, OP1 open\\
-independent verification (SymPy, Wolfram) & verification & SymPy \(23/23\) PASS (k807, k808) and Wolfram \(10/10\) PASS (check1--check5) confirm the documented constants; two corrections of script documentation touch no register row\\
+independent verification (SymPy, Wolfram) & verification & SymPy \(23/23\) PASS (k807) and \(49/55\) (k808; the six others are the exact values against the documented sampled values, v5-r71) and Wolfram \(36/36\) PASS (check1--check5) confirm the documented constants; two corrections of script documentation touch no register row\\
 \end{longtable}
 }
 
@@ -43,7 +43,7 @@ All \(27\) rows of v5-r43.3 are the rows of v5.13.0, with their values, sources,
 
 \subsection*{v5-r78 changes}
 \paragraph{Register v5-r78.4 (every change against the register of v5.12.0, with its reason).}
-No value changes and no row is corrected.  The changes are records of explorations (reason: model progress) and the independent verification of the machine constants (SymPy \(23/23\) PASS, k807 and k808; Wolfram \(10/10\) PASS, check1--check5); the two documentation corrections of v5-r70 (gate reading, P5 assignment) touch no register row.  None is a readjustment after a measurement.  All other rows: unchanged.
+No value changes and no row is corrected.  The changes are records of explorations (reason: model progress) and the independent verification of the machine constants (SymPy \(23/23\) PASS, k807, and \(49/55\), k808; Wolfram \(36/36\) PASS, check1--check5); the two documentation corrections of v5-r70 (gate reading, P5 assignment) touch no register row.  None is a readjustment after a measurement.  All other rows: unchanged.
 
 \emph{Honest limits.}  v5.13.0 brings no new prediction and no correction.  The full-model rows remain not blind and count only against data published after v5.7.0.  The counting postulate and the equal standing of the frames remain postulates; S\(\hat A\) \(\Leftrightarrow\) position (N) and B4 remain settings; \(\varphi\) remains a measured input.  The sign of \(\delta_{\rm CP}\) is a consequence of settings, checked backwards, not a blind prediction.  OP1, OP2, OP3, OP4, OP5, C5 and C6/T2 stay open.
 

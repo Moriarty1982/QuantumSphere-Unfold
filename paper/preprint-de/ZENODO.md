@@ -12,7 +12,7 @@ undefinierten Verweise (Seitenzahl nach dem endgültigen Bau mit DOIs bestätige
 
 ## Vorgeschlagene Metadaten
 - **Titel:** Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen für Materie, Eichstruktur und Raumzeitgeometrie
-- **Version:** 0.12.0 (Vorschlag); **Datum:** 2026-12-10, vorläufig (auf den Tag der Veröffentlichung setzen)
+- **Version:** 0.12.0 (Vorschlag); **Datum:** 2026-12-11 (Entscheidung des Autors)
 - **Sprache:** Deutsch; **Typ:** Preprint; **Lizenz:** CC BY 4.0 (wie 0.1.0 bis 0.11.0)
 - **Schlagwörter:** Quantum Sphaera; mathematische Physik; Heisenberg-Kompensator; Koide-Relation; OP5; QAM; Barbero-Immirzi-Parameter; Horizontzählung; Cayley-Dickson-Turm; CP-Verletzung; Brannen-Phase; Neutrinomassen; Vorhersageregister; Neutrinomischung; Sedenionen; Fano-Ebene; Generationen; Lichtablenkung; Quark-Koide-Werte
 - **Verwandte Werke** (Dauerauftrag des Autors vom 28.11.2026): isVersionOf Concept-DOI 10.5281/zenodo.24405552; isNewVersionOf
