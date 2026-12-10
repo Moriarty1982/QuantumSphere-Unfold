@@ -60,24 +60,61 @@ Lizenzdatei (weder `%ProgramData%\Mathematica\Licensing` noch
 (wolfram-engine), Desktop-Varianten, `wolframscript -activate` — alle aus
 derselben Ursache.
 
-### Diagnose (10.12.2026, gemessen)
+### Diagnose (10.12.2026, endgültig — mit pktmon-Paketnachweis)
 
-- `https://activate.wolfram.com` → **NXDOMAIN** — nicht nur lokal (Fritz!Box),
-  sondern auch über Google-DNS (8.8.8.8) und Cloudflare (1.1.1.1): der Host
-  existiert global nicht (mehr). Die installierte Engine 15.0 / WolframScript
-  1.14.0 verweist damit auf einen toten Aktivierungsendpunkt.
-- **Gegenprobe (10.12.2026):** `activate.wolframcloud.com` löst auf
-  (140.177.50.65, Wolfram-IP-Block 140.177.x; HTTPS am Root → 403, Dienst
-  vorhanden), `www.wolfram.com` → 140.177.52.200. Plausible Lesart:
-  Domänenmigration; alte Installationen hängen am Migrationsrest.
-  WolframScript 1.14.0 `-help` sagt selbst: „Activate the Wolfram Engine
-  through the cloud or with a key" — zusätzlich existiert
-  `-entitlement ID` (on-demand licensing).
-- `https://www.wolframcloud.com` → 200 (erreichbar), `api.wolframalpha.com`
-  → erreichbar. Es ist also KEIN allgemeines Netz-, Proxy- oder Firewall-
-  problem; die Aktivierungsdomäne ist der einzige Ausfall.
-- Kein hosts-Eintrag, keine Proxy-Variablen, keine laufenden
-  WolframKernel-Prozesse.
+Die Fehlermeldung „Could not connect to https://www.wolframcloud.com/" ist
+IRREFÜHREND. Der Paketschniffer (pktmon, UDP 53 + TCP 443) zeigt den wahren
+Ablauf von `wolframscript -authenticate` (mit fingierten Zugangsdaten getestet,
+keine echten Credentials im Spiel):
+
+1. WolframScript fragt DNS nach **`user.wolfram.com`** (16× A?-Query, TXID 2767)
+   — NIEMALS www.wolframcloud.com.
+2. Die Fritz!Box antwortet korrekt: `CNAME user.wolfram.com.cdn.cloudflare.net.,
+   A 172.67.204.150, A 104.21.93.49`.
+3. TCP zu 172.67.204.150:443 läuft komplett: 8× SYN, 4× SYN-ACK, 44 Datenpakete,
+   12× FIN — Handshake und TLS-Dialog finden statt.
+4. TLS-Verifikation mit Wolframs eigenem Bundle
+   (`Wolfram Engine\15.0\SystemFiles\Components\CURLLinkResources\cacert.pem`):
+   `Verify return code: 0 (ok)`. Zertifikat: CN=user.wolfram.com, Issuer
+   Let's Encrypt YE2 (notBefore 8.11.2026).
+5. TROTZDEM bricht WolframScript sofort ab mit „Could not connect".
+
+Widerlegte Hypothesen (jeweils gemessen): Proxy (keiner gesetzt, WinHTTP direct),
+Firewall-Regeln gegen Wolfram (keine), AV blockiert (nur Defender, blockt
+ausgehend nicht), IPv6/Teredo (KURZ frappierend: keine echte IPv6-Anbindung, nur
+Teredo-Tunnel; ABER: kein IPv6-Paket im Wolfram-Trace, und die
+Prefixpolicy-Änderung ::ffff:0:0/96 46 4 änderte nichts), TLS-Root fehlt
+(Verify ok), DNS falsch (Antwort korrekt).
+
+Diagnose: WolframScript 1.14.0 (Stand Anfang 2025) hängt an der LEGACY-
+Authentifizierungsinfrastruktur — `user.wolfram.com` antwortet heute 302
+(Weiterleitung, curl beweist: Service lebt hinter Cloudflare), der alte Host
+`activate.wolfram.com` ist global NXDOMAIN (auch via 8.8.8.8/1.1.1.1). Die
+Auth-Logik von 1.14.0 kommt mit der Migration nicht klar und wirft einen
+generischen Verbindungsfehler mit falscher URL.
+
+### Aktivierungsweg (Stand 10.12.2026)
+
+**Wolfram Engine auf 15.0.1 bringen** (aktuelles Patch-Release; über der
+installierten 15.0): Download über https://www.wolfram.com/engine/ mit der
+Wolfram-ID, Installer überschreibt 15.0 und bringt neues WolframScript mit
+aktuellem Auth-Flow. Die Aktivierung (Wolfram-ID-Passwort bzw.
+Aktivierungsschlüssel aus
+https://www.wolframcloud.com/users/user-current/activationkeys) ist
+Nutzerinteraktion — Zugangsdaten werden nie durch Agenten eingetippt.
+Hinweise: 2 freie Aktivierungen pro Wolfram-ID; laufende Kernel beenden.
+
+Kontrolle danach: `wolframscript -code "1+1"` → `2`; im MCP-Server zeigt
+`wolfram_status`/`wolfram_eval` den Erfolg sofort. Der Server selbst braucht
+keine Änderung.
+
+Zusatzmessungen 10.12.2026 (Domainlage): activate.wolfram.com NXDOMAIN (global),
+activate.wolframcloud.com → 140.177.50.65 (403 am Root, Dienst vorhanden),
+account.wolfram.com → 140.177.52.200, cloudlm-api/cloudlm.wolfram.com →
+140.177.8.234 (404 am Root, Dienst vorhanden), wolframcdn.com → 301,
+user.wolfram.com → Cloudflare 172.67.204.150/104.21.93.49 (302). Alle
+offiziellen Endpunkte (Support 12409: wolfram.com, wolframcloud.com,
+wolframalpha.com, wolframcdn.com, wolfr.am, cloudlm-*) sind erreichbar.
 
 ### Forenlage (10.12.2026)
 
@@ -100,22 +137,15 @@ direkt starten (nicht nur wolframscript); dieselbe Wolfram-ID wie beim
 Download und AGB unter wolfram.com/engine/free-license akzeptiert;
 2-Aktivierungen-Limit der Free Engine beachten.
 
-### Aktivierungsweg (einmalig, interaktiv — vom Nutzer)
+### Historischer Aktivierungsversuch (vor der 15.0.1-Diagnose, verworfen)
 
-Wolfram-ID-Passwort und Aktivierungsschlüssel sind Nutzergeheimnisse und
-werden nicht durch Agenten eingetippt:
-
-1. In einem normalen Terminal (gleicher Benutzer):
-   `wolframscript -activate`
-   — oder mit Schlüssel aus https://user.wolfram.com:
-   `wolframscript -activate <AKTIVIERUNGSSCHLUESSEL>`.
-2. Hinweise: Die kostenlose Engine erlaubt nur **2 Aktivierungen pro
-   Wolfram-ID** (ggf. alte Maschine deaktivieren); laufende Kernel beenden;
-   bei Bedarf Engine-Update von https://www.wolfram.com/engine/ laden (neuere
-   Builds nutzen vermutlich einen gültigen Aktivierungsendpunkt).
-3. Danach Kontrolle: `wolframscript -code "1+1"` → `2`. Der MCP-Server
-   braucht keine Änderung; `wolfram_status`/`wolfram_eval` zeigen den
-   Erfolg sofort an.
+`wolframscript -activate` auf Version 15.0/1.14.0 scheiterte mehrfach (Container,
+Desktop, Host-Terminal) — Ursache siehe Diagnose oben: der Legacy-Auth-Flow von
+1.14.0 kommt mit der migrierten Infrastruktur nicht klar; die Meldung nennt eine
+falsche URL. Nach dem 15.0.1-Update gilt wieder der normale Weg:
+`wolframscript -activate` (interaktiv, gleicher Benutzer) bzw.
+`wolframscript -activate <AKTIVIERUNGSSCHLUESSEL>`; 2 freie Aktivierungen pro
+Wolfram-ID beachten.
 
 ## Historie
 
