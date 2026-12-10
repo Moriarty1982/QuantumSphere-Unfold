@@ -37,3 +37,39 @@ folgen der k797-Methodik (lokales Nullmodell bzw. dokumentierte Messunschärfe d
 Kandidaten); eine scharfe Toleranzzahl wird je Kandidat VOR dessen Prüfung fixiert — die
 Look-elsewhere-Zählung gehört dazu. Kanal (iii) (Wand-Energie-Extrem) bleibt benannt,
 ohne Wand-Dynamik aber nicht rechenbar (k797-Grenze, unverändert).
+
+## Berichtigung (10.12.2026, Nutzer-Entscheidung „erst 1 dann 2"): die Schlussregel wird um das Stabilitäts-Kriterium qualifiziert
+
+Anlass: k799 (v5-r63) hat gezeigt, dass ein (C)-Treffer die Ziel-Extremstelle als
+**instabiles MAXIMUM** erzeugt — die Schlussregel „trifft ein Posten, legt die Stelle η fest
+und OP1 kann geschlossen werden" ist ohne Stabilitäts-Zusatz ungültig. Die Berichtigung
+steht seit v5-r63/r64/r65 als Befund fest und wird hier auf Nutzer-Entscheidung in die
+Registrierung übernommen. Die ursprüngliche Registrierung (oben) bleibt unverändert
+stehen; die (T_U)-Bedingung ist von der Berichtigung nicht berührt (k798: kein Treffer).
+
+**Qualifizierte Schlussregel (ersetzt die oben stehende):** trifft ein Posten die
+Größenbedingung **(C)**, legt er die Stelle η als Extremstelle fest; **schließbar als
+stabiles Gleichgewicht ist sie nur zusätzlich unter der Gestaltbedingung**
+
+  **(S)**  f″/f′(η_target) < E_int″(η_target)/E_int′(η_target) = −r,
+
+mit r = 2,062 / 2,831 / 3,106 / 4,468 (Var. a ε=½/1, Var. b ε=½/1; k799/k801). Belege:
+- k799: das gesetzte C·sech(2η) mit C = C_req erzeugt die Ziel-Extremstelle in allen
+  4 Fällen als Maximum (E″ = −0,036/−0,300/−0,124/−1,049) — der sech-Term kompensiert
+  die Steigung, nicht die Krümmung; Schließung als Minimum braucht |E_int″| < 1,008·E_int′
+  (sech-Fall), gemessen 2,06–4,47 (Faktor 2–4,5 verletzt).
+- k801: für die Familie sech^p(2η) gilt f″/f′ = 2(sech²2η − p·tanh²2η)/tanh 2η, also
+  **p_min = (sech²2η_t + r·tanh 2η_t/2)/tanh²2η_t = 1,6252 / 2,0809 / 2,2438 / 3,0505**.
+  Die registrierte sech-Gestalt (p = 1, f″/f′ = −1,007) kann die Stelle **prinzipiell nie**
+  stabil schließen; Near-Invarianz der Größe C_req(p)/C_req(1) = sech^{1−p}(2η_t)/p
+  (exakt) zeigt: die GESTALT, nicht die GRÖSSE, war das Hindernis.
+- k802: kein Bestands-Posten trifft (C) UND (S) — volle-Pool-Prüfung (3589 Kandidaten,
+  57 424 Vergleiche; 1 roher p-Tor = Rausch-Erwartung 0,82, kein Bonferroni-Bestehen).
+
+**Folge für künftige Schließungskandidaten:** ein Kandidat muss BEIDE Bedingungen
+ausweisen — (C) Größe C_req(f) = E_int′(η_t)/|f′(η_t)| gegen einen geerdeten Posten UND
+(S) Gestalt am Ziel — und jede Prüfung zählt ihre Vergleiche (Look-elsewhere wie oben).
+Ein Kandidat, der (C) ohne (S) trifft, legt η als instabile Extremstelle fest und ist als
+Schließung **widerlegt** (k799-Befund); er bleibt als „Stelle-Ortungs-Posten" vermerkt,
+schließt OP1 aber nicht. H543 bleibt offen; Kanal (iii) (Wand-Dynamik) unverändert der
+benannte verbleibende strukturelle Weg.
