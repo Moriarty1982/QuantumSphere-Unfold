@@ -1,5 +1,22 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 10.12.2026 · Tooling: API-Fehler „reasoning_effort 'none'" behoben (Vibe-Config) · Mistral-Vibe-Session
+
+- **Ursache (Log-Verifikation, `~/.vibe/logs/vibe.log`):** alle 5 Vorkommen des Fehlers
+  `Status 400 — reasoning_effort 'none' is not supported` (GLM 5.3 Flash, Mistral Hosted,
+  akzeptiert nur low/high/max) traten mit `purpose=compaction` auf — die Hintergrund-
+  Komprimierung sandte das No-Reasoning-Level, das dieses Modell nicht annimmt. Normaler
+  Chat-Verkehr war nicht betroffen; der Fehler wurde im UI sichtbar, weil eine turn-interne
+  Komprimierung den ganzen Turn scheitern lässt. Letzter Fehler: 23:31 UTC.
+- **Fix:** `~/.vibe/config.toml` (Backup `config.toml.bak` angelegt) um Model-Override
+  ergänzt: `[[models]]` mit `alias = "zai-glm-5-3-flash-vibe-free"`,
+  `thinking = "max"`, `thinking_levels = ["low", "high", "max"]` (kein „off" in der Liste
+  → Vibe sendet nie wieder 'none' für dieses Modell). Gilt global (Desktop + CLI teilen
+  `~/.vibe`); neue Sitzungen erben es automatisch.
+- **Verifikation:** nach dem Fix (00:48 UTC) keine 'none'-Fehler mehr im Log; die
+  Komprimierung, die den Folge-Sitzungskontext erzeugte, lief erfolgreich (nur flüchtige
+  DNS/ReadTimeout-Aussetzer mit Retry, Netzwerk-seitig, nicht modellbezogen).
+
 ## 10.12.2026 · v5-r61: H543 registriert — der fehlende Bestands-Posten der Stelle · Mistral-Vibe-Session
 
 - **H543 auf Nutzer-Entscheidung registriert** (dritte Registrierung der Erkundungsspur nach
