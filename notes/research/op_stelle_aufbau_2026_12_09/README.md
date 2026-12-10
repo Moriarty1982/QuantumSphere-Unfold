@@ -552,3 +552,57 @@ beobachtet 1. Look-elsewhere: 16 × 3589 = 57 424 Vergleiche. Dazu 59 σ-Voröff
 
 Buchführung: keine H-Nummer, keine Vorhersage berührt, Register v5.12.0 unverändert;
 nächste freie Nummern H544, k803, Punkt 120.
+
+## Nachtrag (10.12.2026): Runde v5-r66 — H543-Berichtigung vollzogen + k803: Kanal iii, Stufe 1 — das parameter-freie Wand-Ladder-Profil: kein Treffer, die Kaskaden-Klammer strukturiert Stufe 2 (Punkt 120)
+
+Auf Nutzer-Entscheidung „erst 1 dann 2": zuerst die H543-Berichtigung, dann der Aufbau
+der neuen schließenden Struktur (Weg β, Wand-Dynamik).
+
+### Teil 1 — H543-Berichtigung (Commit a0da76a5)
+
+Die Schlussregel der H543-Registrierung (v5_r61) ist auf Nutzer-Entscheidung qualifiziert:
+ein (C)-Treffer legt η als Extremstelle fest, schließbar als stabiles Gleichgewicht nur
+zusätzlich unter der Gestaltbedingung **(S)** f″/f′(η_t) < E_int″/E_int′ = −r (r =
+2,062/2,831/3,106/4,468; k799-Befund, k801-Kriterium, k802-Bestandsprüfung). Ein Kandidat,
+der (C) ohne (S) trifft, ist als Schließung widerlegt („Stelle-Ortungs-Posten"). Die
+(T_U)-Bedingung ist unverändert. Siehe
+`notes/research/v5_r61_h543_registrierung/README.md` (Berichtigungs-Abschnitt).
+
+### Teil 2 — Rechnung 11 (k803): Kanal iii, Stufe 1 — das Wand-Ladder-Anforderungsprofil
+
+Skript `k803_wand_ladder_profil.py`, Ausgabe `run/k803_out.txt` (mpmath dps 30; Vorab-
+Protokoll L1–L8 im Skriptkopf; RAM-Check 9,0/31,1 GB; **parameter-frei — keine neue
+Setzung**). Methodik wie k797: Anforderungsprofil vor Dynamik. Die Topologie-Spur
+dokumentiert die Wand-Modenleiter (Blatt-Gitter) ω_n = 4/(n + τ₀/π) mit dokumentiertem
+Mitglied n = 8 → β = 0,549417509080936 (V0-reproduziert). Geprüft wurden drei Resonanz-
+familien gegen die Stelle plus die Kopplungs-Kaskade:
+
+| Familie | Bedingung | nächste Struktur | η* | Abstand | p (W3-Fenster) |
+|---|---|---|---|---|---|
+| (M) | ω_n = cosh 2η | n=3 | 0,5808 | 0,0367 | 0,198 |
+| (V) | ω_n = √(2 sinh 2η) — k796-NACHTRAG-Mode, von k797-W2 noch nicht geprüft | n=3 | 0,6079 | 0,0096 | 0,074 |
+| Kaskade ε=1 | ω_n·cosh 2η = ε | n=8 | 0,6031 | 0,0144 | 0,351 |
+| Kaskade ε=½ | ω_n·cosh 2η = ε | n=16 | 0,6317 | 0,0142 | 0,573 |
+
+V0 (7 Prüfungen, 0 FAIL): β-Reproduktion exakt; k797-W2-Verifikation (ω_T = 1 exakt
+nicht-resonant, Irrationalitäts-Lemma k793); γ_L/φ-Regressions; Umkehrungen exakt.
+**340 getestete Resonanzbedingungen (η ∈ [0, 2], n ≤ 120 nach k797-W3), 0 p-Tor-
+Durchgänge** — Bonferroni-Schwelle 1,5·10⁻⁴ erübrigt sich.
+
+### Urteil der Runde
+
+1. **Keine parameter-freie Struktur der dokumentierten Wand-Modenleiter trifft die
+   Stelle.** Auch die nachgeholt geprüfte (V)-Lesart (k796-NACHTRAG-Mode) bleibt mit
+   p = 0,074 rauschkompatibel — die nächste Struktur des Profils, aber kein Befund.
+2. **Die Kaskaden-Klammer strukturiert Stufe 2:** für ε = 1 tritt die Mode n=8 knapp
+   UNTER dem Ziel in die Kopplung ein (η_e = 0,6031), n=9 knapp darüber (0,6784); für
+   ε = ½ entsprechend n=15 (0,5914)/n=16 (0,6317). Das Kanal-(iii)-Extrem der Wand-
+   Energie liegt strukturell ZWISCHEN zwei Eintritts-Schwellen — der η-Verlauf der
+   Wand-Energie ist ein sequenzielles Einsetzen von Moden, kein glatter Term.
+3. **Stufe 2 braucht die Kopplungs-Kinematik als neuen Posten** (welche Mode koppelt
+   mit welcher Stärke an welche Lesart-Mode) — Registrierung nur auf Nutzer-Entscheidung.
+   Damit ist der nächste Konstruktionsschritt klar benannt; k803 hat ihn vorbereitet,
+   ohne etwas zu setzen.
+
+Buchführung: H543-Berichtigung vollzogen (s. o.); keine neue H-Nummer, keine Vorhersage
+berührt, Register v5.12.0 unverändert; nächste freie Nummern H544, k804, Punkt 121.

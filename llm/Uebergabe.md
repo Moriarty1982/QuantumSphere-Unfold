@@ -1,4 +1,32 @@
 # Übergabe: Stand der letzten Sitzung
+## 10.12.2026 · v5-r66: H543-Berichtigung vollzogen + k803 Kanal iii Stufe 1 — Wand-Ladder-Profil parameter-frei ohne Treffer, Kaskaden-Klammer (Punkt 120) · Mistral-Vibe-Session
+
+- **Auftrag:** „erst 1 dann 2“ — (1) die H543-Berichtigung, (2) der Aufbau der neuen
+  schließenden Struktur (Weg β, Wand-Dynamik).
+- **(1) H543-Berichtigung (Commit a0da76a5):** die Schlussregel der H543-Registrierung
+  (v5_r61) ist qualifiziert: ein (C)-Treffer legt η als Extremstelle fest, schließbar als
+  stabiles Gleichgewicht nur zusätzlich unter der Gestaltbedingung (S) f″/f′(η_t) <
+  E_int″/E_int′ = −r (r = 2,062/2,831/3,106/4,468; Belege k799/k801/k802). (C)-ohne-(S)-
+  Kandidaten sind als Schließung widerlegt („Stelle-Ortungs-Posten“). (T_U) unverändert.
+- **(2) k803 Kanal iii, Stufe 1 (parameter-frei, keine Setzung; V0 7/7 PASS):** die
+  dokumentierte Wand-Modenleiter (Blatt-Gitter) ω_n = 4/(n + τ₀/π) gegen die Stelle:
+  Familie (M) ω_n = cosh 2η: n=3 bei η* = 0,5808 (p = 0,198); Familie (V) ω_n =
+  √(2 sinh 2η) — die k796-NACHTRAG-Mode, von k797-W2 noch nie gegen die Leiter geprüft —
+  n=3 bei η* = 0,6079, Abstand 0,0096, **p = 0,074 (rauschkompatibel, nächstgelegene
+  Struktur des Profils)**; Eintritts-Kaskade: ε=1 klammert das Ziel (n=8 bei 0,6031 /
+  n=9 bei 0,6784), ε=½ ebenso (n=15/n=16). **340 getestete Bedingungen, 0 p-Tor-
+  Durchgänge.**
+- **Struktur-Befund für Stufe 2:** das Kanal-(iii)-Extrem liegt ZWISCHEN zwei Eintritts-
+  Schwellen — die Wand-Energie setzt Moden sequenziell ein (kein glatter Term). Stufe 2
+  braucht die Kopplungs-Kinematik als neuen Posten: **welche Mode koppelt mit welcher
+  Stärke an welche Lesart-Mode — Registrierung nur auf Nutzer-Entscheidung.**
+- **Dateien:** `notes/research/v5_r61_h543_registrierung/README.md (Berichtigung)`,
+  `notes/research/op_stelle_aufbau_2026_12_09/{k803_wand_ladder_profil.py,
+  run/k803_out.txt, README.md (Nachtrag v5-r66)}`.
+- **Buchführung:** keine neue H-Nummer (H543 berichtigt, H544 frei), keine Vorhersage
+  berührt, Register v5.12.0 unverändert; nächste freie Nummern H544, k804, Punkt 121.
+  AGENTS-Kette vorggerückt auf v5-r67.
+
 ## 10.12.2026 · v5-r65: k802 Nullmodell-Behandlung — die Gestalt-Voröffnungen lösen sich auf, kein Bestands-Posten trifft (C) UND (S) (Punkt 119) · Mistral-Vibe-Session
 
 - **Anschluss:** „weiter“ nach v5-r64 — die 16 k801-stabilen C_req(p)-Werte wurden gegen
