@@ -40,7 +40,7 @@ Die Erwartung der Vorab-Notiz („keine gemeinsame Zahl“, B im Fenster ohne L�
 ## Bilanz
 - **Seed-Liste:** gleich (6 Zahlen, 1 Bit, 8 Setzungen), kein Eintrag gesenkt; `Seed_Liste.md` nicht geändert. Register v5.13.0 unverändert. Restannahmen der Wandkette unverändert. OP1 bis OP5 offen.
 - **Mögliche Folgetests (genannt, nicht gerechnet):** (i) die Viertelzelle als gemeinsamen Grund für den Versatz ½ und den Kern bei 45° im Bestand prüfen (führt D₋ aus H270 auf dem Band mit |r₁| = ¼ auf K = ⅔?); (ii) Kette und Viertelzelle verbinden (zwei Zellenlängen, 3,6402 gegen 3,75); (iii) das Band mit einfügender Naht und mehreren Köpfen.
-- Nächste freie Nummern: H566, k835, Runde v5-r82 (H561 bis H563 und H565 in keiner Runde; H564 hat ein paralleler Thread vergeben, PR #924).
+- Nächste freie Nummern: H567, k836 (H566 und k835 hat ein paralleler Thread reserviert), Runde v5-r82 (H561 bis H563 und H565 in keiner Runde; H564 hat ein paralleler Thread vergeben, PR #924).
 
 ## Kontrollen und Grenzen
 Rechen-Frame sind Zellen und Winkel am Band; nichts wird zwischen M, T und P übersetzt, β = 2/x ist die gesetzte Ablesung aus k581 und das m_W-Fenster geht nur in A ein. Der Suchbereich [1, 10] und die Toleranzen sind gesetzt; ein anderer Bereich oder andere Toleranzen verschieben die Maße. Ein HDL-Vergleich entfällt, `RUN_TAPE` wurde nicht geändert.
