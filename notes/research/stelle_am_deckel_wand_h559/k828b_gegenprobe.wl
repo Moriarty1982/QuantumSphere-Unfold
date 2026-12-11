@@ -1,0 +1,25 @@
+(* k828b — Wolfram-Gegenprobe zu H559 (exakte Teile a, b, c); gelaufen ueber den Wolfram-MCP-Auswerter am 11.12.2026 *)
+ch = Cosh[2 eta]; S = ch^2 + 1; Dl = ch^2 - 1;
+Dm = {{ch^2, eps}, {-eps, 1}};
+jj = {{1, 0}, {0, -1}}; ii = {{0, 1}, {-1, 0}};
+u = Dm - S/2 IdentityMatrix[2];
+Print["a2 ", Simplify[u - (Dl/2 jj + eps ii)] == {{0, 0}, {0, 0}}];
+Print["a3 u^2 = ", Simplify[u . u]];
+ul = u /. eps -> Dl/2;
+Print["a4 ", Simplify[ul . ul], " Rang ", MatrixRank[ul /. eta -> 3/5]];
+A = ArrayFlatten[{{0 IdentityMatrix[2], IdentityMatrix[2]}, {-Dm, 0 IdentityMatrix[2]}}] /. eps -> Dl/2 /. eta -> 3/5;
+ww = Sqrt[S/2] /. eta -> 3/5;
+B = A - I ww IdentityMatrix[4];
+Print["a7 Rang(A - i w), Rang((A - i w)^2): ", {MatrixRank[N[B, 50], Tolerance -> 10^-30], MatrixRank[N[B . B, 50], Tolerance -> 10^-30]}];
+wp2 = S/2 + Sqrt[Dl^2/4 - eps^2]; wm2 = S/2 - Sqrt[Dl^2/4 - eps^2];
+Print["b1 ", FullSimplify[wp2 wm2 - (ch^2 + eps^2)]];
+Print["b3 ", FullSimplify[(ch^2 + (Dl/2)^2) - (S/2)^2]];
+Print["b2 ", FullSimplify[D[S - 2 Sqrt[ch^2 + eps^2], eta] - D[ch^2, eta] (1 - 1/Sqrt[ch^2 + eps^2])]];
+tau0 = -2 ArcTan[3/Sqrt[2]]; c = tau0/(2 Pi);
+lid[b_] := (2 b/(1 - b^2))^2/2;
+Print["c1 beta = ", N[Sqrt[(Sqrt[3] - 1)/(Sqrt[3] + 1)], 12]];
+x0 = x /. Last[Solve[(x - 1)^2 == 8 (x + 1), x]];
+Print["c2 cosh^2 = ", x0, " beta = ", N[Sqrt[(Sqrt[x0] - 1)/(Sqrt[x0] + 1)], 12]];
+Print["c3 Intervalle: ", N[{lid[2/(5 + c)], lid[2/(4 - c)], lid[2/(4 + c)]}, 10]];
+Print["Fenster als eps: ", N[{lid[54907/100000], lid[54978/100000]}, 8]];
+Print["eta_min(5/4) -> beta = ", N[Tanh[ArcSinh[Sqrt[5/2]]/2], 10], "  beta_4 = ", N[2/(4 + c), 15]];
