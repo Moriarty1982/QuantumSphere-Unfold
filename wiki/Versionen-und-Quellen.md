@@ -16,6 +16,8 @@
 
 **Quellstand nach der Veröffentlichung (11.12.2026, sechster Nachtrag):** Auch die Companion-Runde v5-r86 (H572, H573, das Band mit mehreren Köpfen und der mitwachsende Automat; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
+**Quellstand nach der Veröffentlichung (11.12.2026, achter Nachtrag):** Auch die Companion-Runde v5-r88 (H575, H577, Wörterbuch der Kern-Achse und Kern-Typen auf Kern und Richtungen; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
+
 **Quellstand nach der Veröffentlichung (11.12.2026, siebter Nachtrag):** Auch die Companion-Runde v5-r87 (H576, die Marken der Kernwörter gegen die Kopien-ℤ₃; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
 **Veröffentlicht am 7.12.2026 (Freigabe des Autors; Paketquellstand cfcb50135d9476f8d9852317205ad075d85d8604, Merge von PR #863):** Companion v5.12.0 [10.5281/zenodo.24949080](https://doi.org/10.5281/zenodo.24949080), deutscher Preprint 0.11.0 [10.5281/zenodo.24949073](https://doi.org/10.5281/zenodo.24949073), „One Object, Three Frames“ 1.8.0 [10.5281/zenodo.24949078](https://doi.org/10.5281/zenodo.24949078), QAM-Paper 1.5.0 [10.5281/zenodo.24949079](https://doi.org/10.5281/zenodo.24949079). Inhalt: Schichten v5-r29 bis v5-r43 mit dem Vorhersage-Register v5-r43 (alle 27 Zeilen unverändert; Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen). [Release-Notiz](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/release/v5.12.0/README.md). 
