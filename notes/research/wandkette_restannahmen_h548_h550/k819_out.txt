@@ -1,0 +1,291 @@
+============================================================================================================================================
+H550 (k819)  Drehsinn der Wand (H540) und Hand von G  (Rechnung ohne Urteil)
+============================================================================================================================================
+RAM-Check vor dem Lauf (free -g):
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+-> freier Arbeitsspeicher (available): 15 GB (Schwelle 2 GB)
+
+============================================================================================================================================
+V0  Kontrollen
+============================================================================================================================================
+  c = tau0/(2pi) = -0.35978110099622825893;  beta+ = 2/(4+c) = 0.54941750908093610758;  beta- = 2/(4-c) = 0.45873862785060277808
+  [PASS] beta+ = 0.549417509080936 (Diff 1.08e-16)
+  [PASS] beta- = 0.458738627850603 (Diff 2.22e-16)
+  [PASS] L8^2 = -1, R8^2 = -1, [L8,R8] = 0, C^2 = 1, J_B^2 = 1 
+  [PASS] Kern invariant (L8, R8, C, J_B, G); G|Kern = -(3/2) L8|Kern; L8|Kern = R8|Kern 
+  [PASS] d(theta) = S(theta/3) auf dem Kern (Rest <= 1e-12) (max Rest 0.00e+00)
+  [PASS] C d(theta) C = d(-theta)  (Kern / ganz S^16) (Kern 0.0e+00, voll 0.0e+00)
+  [PASS] J_B d(theta) J_B^-1 = d(-theta)  (Kern / voll) (Kern 1.1e-16, voll 1.1e-16)
+
+============================================================================================================================================
+Teil a  Schliessgleichung mit expliziten Vorzeichen (sympy)
+============================================================================================================================================
+Gleichung (Vorzeichen explizit):   sigma_K*K*L  =  2*pi*n + sigma_tau*tau0     (L = 2*pi*w/beta, K = 2, w = 1; n ganz)
+  sigma_K  = Drehsinn der Kraeuselphase entlang der Linie in positiver l-Richtung (+1 = Konvention des Bestands, K*l mit K > 0)
+  sigma_tau = Vorzeichen des Naht-Sprungs je Durchgang in positiver l-Richtung (+1 = Sprung tau0 = psi_A - psi_B = -2 arctan(3/sqrt 2) des Bestands; -1 = -tau0)
+  eingesetzt: Eq(4*pi*sigma_K/beta, 2*pi*n + sigma_tau*tau0)
+  mit n = 4*sigma_K (positive Wicklung in Kraeuselrichtung):   beta = 4*pi*sigma_K/(8*pi*sigma_K + sigma_tau*tau0)
+  fuer sigma_K^2 = sigma_tau^2 = 1 vereinfacht:  beta = 4*pi/(8*pi + sigma_K*sigma_tau*tau0)  [Zeile oben ist dasselbe, symbolisch geprueft unten]
+  (sigma_K, sigma_tau) = (+1,+1):  s = +1;  beta = 0.549417509080936108   [Formel allgemein = 4pi/(8pi+s tau0): True]
+  (sigma_K, sigma_tau) = (+1,-1):  s = -1;  beta = 0.458738627850602778   [Formel allgemein = 4pi/(8pi+s tau0): True]
+  (sigma_K, sigma_tau) = (-1,+1):  s = -1;  beta = 0.458738627850602778   [Formel allgemein = 4pi/(8pi+s tau0): True]
+  (sigma_K, sigma_tau) = (-1,-1):  s = +1;  beta = 0.549417509080936108   [Formel allgemein = 4pi/(8pi+s tau0): True]
+  [PASS] beta haengt nur von s = sigma_K*sigma_tau  (4 Kombinationen: gleiches s -> gleiches beta, exakt) 
+  l -> -l:  (sigma_K, sigma_tau) -> (-sigma_K, -sigma_tau).  (n -> -n mitgefuehrt)  Gleichungs-Differenz F = sigma_K K L - 2 pi n - sigma_tau tau0 geht in -F ueber: True   =>  F = 0 und F in 2*pi*Z (mit n -> -n) bleiben dieselbe Bedingung (Familie erhalten)
+  beta(-sigma_K,-sigma_tau) - beta(sigma_K,sigma_tau) = 0  (exakt 0)
+  Schliesslaenge L = 2 pi/beta:  L(sigma_K,sigma_tau) = 4*pi + sigma_tau*tau0/(2*sigma_K) ;  nach l -> -l: 4*pi + sigma_tau*tau0/(2*sigma_K)   (L bleibt gleich: True )
+  [PASS] l -> -l erhaelt Gleichung, beta und Schliesslaenge (symbolisch exakt) 
+  Ergebnis Teil a: beta = 4*pi/(8*pi + s*tau0) mit s = sigma_K*sigma_tau; s = +1 -> beta+ = 0.549417509080936, s = -1 -> beta- = 0.458738627850603
+  [PASS] s=+1 -> beta+ (Vorgabe V0), s=-1 -> beta- (Vorgabe V0) 
+
+============================================================================================================================================
+Teil b  Bausteine (numerisch / exakt)
+============================================================================================================================================
+  Referenz: Ad_d(theta) C = +1.000 cos(theta) C -1.000 sin(theta) J_B  (d = exp(-theta L8/2), Kern)
+  Ladungen von G relativ zu I = R8 (S6, sign(c)=+): q_Kern=-1.500, q_Richtung=-0.500   [G = alpha*I, alpha<0 <=> 'G = -I*P, P>0' (positive Frequenz, Setzung S6)]
+  Ladungen von G relativ zu I = L8: q_Kern=-1.500, q_Richtung=+0.500   (gemischte Vorzeichen: S6-Spektralbedingung verletzt, vgl. H466 Zeile 65)
+  Operator-Beziehungen (voll, 16x16; G' = -1/2 R8 - L8):
+    C                      X L8 X^-1 = -L8, X R8 X^-1 = -R8,  X G X^-1 = -G   [Kern: X L8 X^-1|Kern = -L8]
+    J_B                    X L8 X^-1 = -L8, X R8 X^-1 = -R8,  X G X^-1 = -G   [Kern: X L8 X^-1|Kern = -L8]
+    K (Konjugation xbar)   X L8 X^-1 = -R8, X R8 X^-1 = -L8,  X G X^-1 = -G'   [Kern: X L8 X^-1|Kern = -L8]
+    K L8 K + R8: 0.0e+00;  K R8 K + L8: 0.0e+00;  K G K + G': 0.0e+00  (also K G K = -G'); det(C) = +1, det(J_B) = +1, det(K) = -1
+
+  Algebra-Teil je Operation (G' und Ladungen bei festem I = R8 bzw. folgendem I' = sign(c')R8):
+  Operation                 sigma_K (Kern-Generator)  Ad_d: s_meas  G' gegen G    Ladungen von G' rel. I'                     S6 (alle q<0 rel. I')   
+  1 l -> -l                 -1  (Koordinate/Fluss gedreht)+1            G' = +G       q_Kern=-1.500, q_Richtung=-0.500            erfuellt
+      -> (gehoert zur NAECHSTEN Zeile: 2 Konjugation mit C) mit mitgefuehrtem I' = X R8 X^-1 (-R8): q_Kern=-1.500, q_Richtung=-0.500, S6 erfuellt
+  2 Konjugation mit C       -1                        +1            G' = -G       q_Kern=+1.500, q_Richtung=+0.500            verletzt
+      -> (gehoert zur NAECHSTEN Zeile: 3 Konjugation mit J_B) mit mitgefuehrtem I' = X R8 X^-1 (-R8): q_Kern=-1.500, q_Richtung=-0.500, S6 erfuellt
+  3 Konjugation mit J_B     -1                        +1            G' = -G       q_Kern=+1.500, q_Richtung=+0.500            verletzt
+      -> (gehoert zur NAECHSTEN Zeile: 4 Tausch L(e8)<->R(e8)) mit mitgefuehrtem I' = X R8 X^-1 (+L8): q_Kern=-1.500, q_Richtung=-0.500, S6 erfuellt
+  4 Tausch L(e8)<->R(e8)    +1                        -1            G' != +-G     q_Kern=-1.500, q_Richtung=+0.500            verletzt
+  5 Spiegelung Ring-S^3     n.d. im Bestand           n.d.          G' = +G       q_Kern=-1.500, q_Richtung=-0.500            erfuellt
+  6 G -> -G                 -1                        +1            G' = -G       q_Kern=+1.500, q_Richtung=+0.500            verletzt
+  7 (c,delta)->(-c,-delta)  -1  (Koordinate/Fluss gedreht)+1            G' = -G       q_Kern=-1.500, q_Richtung=-0.500            erfuellt
+  (Operation 1: Algebra-Objekte unveraendert, nur die Linienkoordinate l;  Operation 5: nicht auf die Algebra wirkend;  Operation 7: G fest, I = sign(c)*R8 folgt (S6-Definition).)
+  Zusatz: Wenn l proportional zur Flusszeit t von c*G (H546c-Lesart t = K*l/3) gesetzt wird, ist l -> -l = Zeitumkehr S(t) -> S(-t); dann ist S6 (positive Frequenz bei festem G, I) nicht erhalten.
+
+============================================================================================================================================
+Teil b  Ring-Geometrie (Konstruktion aus ring_klebungen_3d_bild.py: a, e1, e2, Lichtlinie lat = 45 deg t^3, lon = 90 deg t)
+============================================================================================================================================
+  a = [0.       0.707107 0.707107]  e1 = [1. 0. 0.]  e2 = a x e1 = [ 0.        0.707107 -0.707107]
+  psi_A = -64.7605981793211 deg, psi_B = 64.7605981793211 deg;  exakt -arctan(3/sqrt2) = -64.7605981793211 deg
+  tau0 = psi_A - psi_B = -129.521196358642 deg = -2.2605713275803962766 rad;  -2 arctan(3/sqrt2) = -2.2605713275803962793
+  [PASS] psi_A, psi_B, tau0 aus der Bestands-Geometrie (Limes t -> -+1) = -+arctan(3/sqrt2), -2 arctan(3/sqrt2) (Diff 2.79e-18)
+  Gespiegelte Konstruktion (ambiente Spiegelung e2 -> -e2, Ebene (a, e1) fest; Lichtlinie (1,1) -> (1,-1)):
+    psi_A' = 64.7605981793211 deg, psi_B' = -64.7605981793211 deg;  tau0' = psi_A' - psi_B' = 129.521196358642 deg = 2.2605713275803962766 rad
+  [PASS] tau0' = -tau0 (Vorzeichenwechsel der Naht-Klebung unter Spiegelung) 
+    l -> -l (A und B vertauscht, Durchgang in umgekehrter Richtung): Sprung in positiver Richtung psi_B - psi_A = 129.521196359 deg = -tau0
+  [PASS] l -> -l: Sprung in positiver Richtung = -tau0 (sigma_tau -> -sigma_tau) 
+  Kontrolle Gauss-Integral Standardtorus: lk((1,1),(1,1)') = -1.0000, lk((1,-1),(1,-1)') = +1.0000
+  (Hinweis: k579_out.txt Zeilen 10-11 zeigt dieselben Vorzeichen -1/+1, obwohl dort 'erwartet p*q = 1/-1' steht: Orientierungskonvention des Gauss-Integrals; hier gilt lk((1,1)) = -lk((1,-1)), |lk| = 1.)
+  [PASS] Gauss-Kontrolle reproduziert k579_out.txt Z.10-11: lk(1,1) = -1, lk(1,-1) = +1 (|lk| = 1, entgegengesetzt) 
+  Ring mit Klebung (k579-Aufbau), glatt geschlossene Faelle; Spiegelbild (psi -> -psi, tau -> -tau) gegen ambiente Spiegelung der Punkte:
+    tau =  +230.479 deg: Windung w = +1, Knick 0.000 deg, lk(Original) = +1.0000;  gespiegelt: w' = +1, lk = -1.0000;  max|Spiegel(Punkte) - gespiegelte Konstruktion| = 5.0e-16
+    tau =  -489.521 deg: Windung w = -1, Knick 0.000 deg, lk(Original) = -1.0000;  gespiegelt: w' = -1, lk = +1.0000;  max|Spiegel(Punkte) - gespiegelte Konstruktion| = 5.0e-16
+  [PASS] Ring: Spiegelung kehrt das Vorzeichen der Verschlingung um (|lk| = 1, lk' = -lk) 
+
+============================================================================================================================================
+Teil b  Hand der Hopf-Faserung auf S^3 in H: Bahnen von exp(t L(i)), exp(t R(i)), exp(t G) (e = i), Gauss-Verschlingung nach stereographischer Projektion
+============================================================================================================================================
+  L: max x3 der Bahnen 0.698 (< 1: Pol nicht getroffen); lk(zwei Bahnen, orientiert in Flussrichtung t) = +1.0000
+  R: max x3 der Bahnen 0.698 (< 1: Pol nicht getroffen); lk(zwei Bahnen, orientiert in Flussrichtung t) = -1.0000
+  G: max x3 der Bahnen 0.698 (< 1: Pol nicht getroffen); lk(zwei Bahnen, orientiert in Flussrichtung t) = -3.0001
+  Kontrolle: beide Bahnen umgekehrt: lk(L) = +1.0000;  nur eine umgekehrt: -1.0000
+  [PASS] Hopf-Haende: lk(L(i)-Bahnen) = -lk(R(i)-Bahnen), |lk| = 1; lk(G-Bahnen) = Betrag 3 (H466 Zeile 65: +3,0003) 
+  (Absolutvorzeichen haengt an der Orientierungskonvention von R^4 -> R^3; der Zusammenhang L gegen R gegenlaeufig ist konventionsfrei. lk(G) zeigt, mit welchem Vorzeichen G im Verhaeltnis zu L bzw. R steht.)
+  Vorzeichen lk(G) gleich lk(R): True;  gleich lk(L): False
+  G -> -G (Bahnen in Gegenrichtung): lk = -3.0001 (unveraendert; die Hand der Faserung steckt im Verhaeltnis L/R-Gewicht, nicht im Vorzeichen des Flusses)
+
+============================================================================================================================================
+Teil b  TABELLE der sieben Operationen
+============================================================================================================================================
+
+  [1 l -> -l]
+      sigma_K             : -1 (Phase K*l kehrt um)
+      sigma_tau           : -1 (Sprung in pos. Richtung = -tau0, gerechnet)
+      Hand von G          : G' = +G; q gleich
+      Hand Hopf-Faserung  : lk gleich (Bahnen beidseitig umgekehrt: +1.00)
+      s wechselt?         : nein (beide kehren um: s = sK*sT fest)
+      G fest / S6         : G fest: ja; S6 ja (falls l nur Linienkoordinate; nein, falls l ~ Flusszeit)
+      Bestand             : Umbenennung/Koordinate; Hopf-Hand unveraendert
+
+  [2 Konj. mit C]
+      sigma_K             : -1 (C d(th) C = d(-th))
+      sigma_tau           : nicht definiert im Bestand
+      Hand von G          : G' = -G; q_Kern=+1.500, q_Richtung=+0.500 rel. I=R8
+      Hand Hopf-Faserung  : lk der Bahnen von +-L8 unveraendert (Familie auf sich, Richtung umgekehrt)
+      s wechselt?         : sigma_tau fest: JA; gekoppelt: nein
+      G fest / S6         : G fest: G' = -G; S6 bei festem I=R8: nein; bei mitgefuehrtem I' = C R8 C: ja
+      Bestand             : Symmetrie der Feldregel (Zeitumkehr, wiki/Forschungsstand.md:1386 'C*G*C = -G'), als Operation auf die Ring-Geometrie nicht definiert
+
+  [3 Konj. mit J_B]
+      sigma_K             : -1 (J_B d(th) J_B^-1 = d(-th))
+      sigma_tau           : nicht definiert im Bestand
+      Hand von G          : G' = -G; q_Kern=+1.500, q_Richtung=+0.500 rel. I=R8
+      Hand Hopf-Faserung  : wie 2
+      s wechselt?         : sigma_tau fest: JA; gekoppelt: nein
+      G fest / S6         : G fest: G' = -G; S6 bei festem I=R8: nein; bei mitgefuehrtem I' = J_B R8 J_B^-1: ja
+      Bestand             : Symmetrie der Feldregel mit Zeitumkehr (wiki/Forschungsstand.md:731 'J_B G J_B^-1 = -G auf ganz S')
+
+  [4 Tausch L(e8)<->R(e8)]
+      sigma_K             : +1 auf dem Kern (L8|Kern = R8|Kern)
+      sigma_tau           : nicht definiert im Bestand
+      Hand von G          : G' != +-G; q_Kern=-1.500, q_Richtung=+0.500 rel. I=R8
+      Hand Hopf-Faserung  : lk wechselt (lk(L) = +1.00, lk(R) = -1.00)
+      s wechselt?         : nein auf dem Kern (sK fest); Hopf-Hand wechselt
+      G fest / S6         : G fest: G' != +-G; S6 bei festem I=R8: nein (gemischte Ladungen); bei mitgefuehrtem I' = L8: ja
+      Bestand             : Tausch ist im Bestand nur ueber K (xbar: K L8 K = -R8) belegt, nicht als Umbenennung L<->R; naiver Tausch = andere Hand von G (H363, H466)
+
+  [5 Spiegelung Ring-S^3 (1,1)->(1,-1)]
+      sigma_K             : nicht definiert im Bestand (an Geometrie nicht gebunden; Bestand koppelt gleichsinnig unter k777-Annahme)
+      sigma_tau           : -1 (tau0' = -tau0, gerechnet)
+      Hand von G          : nicht definiert im Bestand
+      Hand Hopf-Faserung  : lk wechselt (Ring: +1.00 -> -1.00)
+      s wechselt?         : sigma_K fest: JA; sigma_K mitlaufend (k777): nein
+      G fest / S6         : G nicht beruehrt; S6 nicht beruehrt
+      Bestand             : nicht als Symmetrie des Bestands belegt (H352: 'Vorzeichen haengt an der Orientierung der Einbettung')
+
+  [6 G -> -G]
+      sigma_K             : -1
+      sigma_tau           : nicht beruehrt (nicht definiert im Bestand als Abbildung auf die Geometrie)
+      Hand von G          : G' = -G; q_Kern=+1.500, q_Richtung=+0.500 rel. I=R8
+      Hand Hopf-Faserung  : lk der Bahnen unveraendert (Familie L/R-Gewicht fest)
+      s wechselt?         : sigma_tau fest: JA; gekoppelt: nein
+      G fest / S6         : G fest: nein (G' = -G); S6 nein (bei festem I=R8: q > 0)
+      Bestand             : H546c: gleichwertig zu l -> -l fuer d(th); als Symmetrie nur zusammen mit I -> -I (Operation 7)
+
+  [7 (c,delta)->(-c,-delta)]
+      sigma_K             : -1 (Fluss von c*G kehrt um)
+      sigma_tau           : nicht definiert im Bestand
+      Hand von G          : G selbst fest; Flussgenerator -G rel. I' = -R8: q_Kern=-1.500, q_Richtung=-0.500
+      Hand Hopf-Faserung  : lk unveraendert
+      s wechselt?         : sigma_tau fest: JA; gekoppelt: nein
+      G fest / S6         : G fest: ja (nur Flussgenerator c*G -> -c*G); S6 ja (i = sign(c)R(e8) folgt)
+      Bestand             : exakte Symmetrie laut Bestand (Seed_Liste.md:40, H419, H426)
+
+  Kompakt (Spalte 'wechselt s?' in den zwei Lesarten der Zuordnung):
+  Operation                               sK            st   s (st fest)    s (st gekoppelt)
+  1 l -> -l                               -1            -1          nein                nein
+  2 Konj. mit C                           -1          n.d.            ja                nein
+  3 Konj. mit J_B                         -1          n.d.            ja                nein
+  4 Tausch L<->R                          +1          n.d.          nein                nein
+  6 G -> -G                               -1          n.d.            ja                nein
+  7 (c,delta)->(-c,-delta)                -1          n.d.            ja                nein
+  5 Spiegelung Ring-S^3                 n.d.            -1  ja (sK fest)     nein (sK folgt)
+  Lesart: s = sigma_K*sigma_tau wechselt genau dann, wenn nur EIN Faktor kehrt. Welche Operation welchen Faktor trifft, haengt an der Zuordnung Algebra <-> Ring-Geometrie (Teil c).
+  Einzige Operationen der Liste, die G selbst fest lassen (G' = +G): 1 (nur Koordinate l), 5 (beruehrt die Algebra nicht) und 7 (G fest, Flussgenerator c*G und I = sign(c)R8 folgen); 1 laesst s fest, 5 laesst s nur bei mitlaufendem sigma_K fest, 7 kehrt sigma_K allein.
+
+============================================================================================================================================
+Teil c  Suche im Bestand: Hopf-Fasern der Ring-Konstruktion = Bahnen von exp(t L(e8)) bzw. Faserphase = Fluss von G ?  (Zitate wortgetreu aus den Dateien)
+============================================================================================================================================
+
+  (A) Fundstellen, die in Richtung 'Fasern/Hopf <-> L(e), R(e), G' weisen:
+  notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Vorab_H363_Gewicht_Zwei_G.md:10:  gesetzt („ein Faser-Sektor, m = ±j“). Der Erzeuger der Feldgleichung G = −½L(e) − R(e) (e die Verdopplungseinheit; H247,
+  notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Vorab_H363_Gewicht_Zwei_G.md:11:  H267, H288) wirkt als lineares Vektorfeld auf der Einheitssphäre der Wandalgebra (S³ in Dimension 4, S⁷ in 8, S¹⁵ in 16) und
+  notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Vorab_H363_Gewicht_Zwei_G.md:12:  damit auf deren Feldmoden. Wählt G je Stufe genau zwei Moden aus, und hängt das an seiner Hand?
+  notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Vorab_H363_Gewicht_Zwei_G.md:13:  
+  notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Ergebnis_H363_Gewicht_Zwei_G.md:43:  Zahl 2. Der Fluss von G ist selbst keine Hopf-Faserung (Ladungen 3/2 und ½); L(e) und R(e) einzeln sind es.
+  notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md:15:  - **Was müsste das Modell haben?** Einen Raum, auf dem die Drehgruppe wirkt und auf dem Felder leben, nicht nur die Algebra
+  notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md:16:  des Turms. Den hat es: die Hopf-Sphäre S³ = SU(2) der Stufe HS(2). Funktionen auf ihr zerfallen in Stufen k = 2j = 1, 2,
+  notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md:17:  3, … ohne Ende. Der Turm selbst (H361) trägt nur Spins bis 3.
+  notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md:65:  vom Grad k in (z₁, z₂), also genau ein Faser-Sektor der Stufe k auf S³ (k+1 von (k+1)² Moden). Stufe k auf S³ trägt
+  notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md:66:  Spin (k/2, k/2) unter den zwei SU(2), die Faser-U(1) liegt in der zweiten. Beide Wege haben dieselbe Darstellung und
+  notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/Ergebnis_H466.md:65:  - **Hopf-Wert / Verschlingungszahl** der G-Bahnen in der gewichteten Hopf-Faserung (Kern + Richtung, Ladungen ±3/2 : ±1/2): lk = +3,0003 (Gauss-Summe, N = 700; Wolfram N = 240: 3,0022) für G, −G, C G C mit I = ±R(e₈); lk = −3 für K G K mit I = ±R(e₈) und für G mit I = ±L(e₈) (dort gemischte Ladungsvorzeichen, S6-Spektralbedingung verletzt); globale Spiegelung (K G K, K R8 K = −L8): +3. Der Hopf-Wert unterscheidet die relative Hand (G gegen I), nicht D3 und nicht die absolute Hand D6.
+
+  (B) Fundstellen zur Vorab-Annahme 'Spiegelrichtung = Faserphase' (k777) und ihrer Zerlegung (k787):
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:8:  #   (iii-a) Der relative Drehsinn von Kräuselung und Lichtlinie war offen
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:9:  #         (Gegensinn gäbe β = 0,4587). Behauptung zur Prüfung: Die Monodromie
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:10:  #         legt den Sinn fest — im lokalen Modell w² = u läuft die Faserphase
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:11:  #         IM SELBEN SINN wie der Umlauf (φ ↦ φ/2, positive Chiralität).
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:73:  # --- Chiralität der Monodromie (analytisch, zur Dokumentation) ---
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:74:  print("Chiralität (analytisch): Im lokalen Modell w² = u mit u = r·e^{iφ}")
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:75:  print("läuft die Blatt-Phase w = √r·e^{iφ/2} mit φ/2 — die Faserphase sammelt")
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:76:  print("+π je Umlauf IM SELBEN SINN wie der Umlauf. Die Kräuselung (Spiegel-")
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:77:  print("drehung K = 2 längs des Rings) ist als Fasertransport gelesen daher")
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:78:  print("gleichsinnig zur Lichtlinie; der Gegensinn (β = 0,4587) ist kein")
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:79:  print("Zustand der Überlagerung, sondern ihre falsche Orientierung.")
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:80:  print("(iii-a) damit aus der Struktur abgeleitet — unter der Vorab-Annahme")
+  notes/research/op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:81:  print("'Spiegelrichtung = Faserphase' (README-Nachtrag, vor der Auswertung).")
+  notes/research/gedankenexperiment_proben_2026_11_26/drehung_ring_h354/Vorab_H354_Drehung_um_den_Ring.md:13:  | (iii-a) Vorzeichen −2 arctan(3/√2) | Die glatte Torus-Klebung des Bestands ist τ₀ = ψ_A − ψ_B = −2 arctan(3/√2) (`ring_klebungen_3d_bild.py`, Fall c). Das Vorzeichen folgt aus der Geometrie, wenn Kräuselung und Lichtlinie denselben Drehsinn haben; der relative Drehsinn ist nicht festgelegt (Gegensinn gäbe β = 0,4587). | **teilweise** (Vorzeichen aus Geometrie, Drehsinn gesetzt) |
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:40:  von k787b numerisch auf 206 Winkeln bestaetigt (Abweichung < 1e-45)]
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:41:  und Ad_d(theta)*k = sin(theta)*j + cos(theta)*k fuer ALLGEMEINES theta
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:42:  (symbolisch). Kraeuselung (Ad_d(K*ℓ)) und Monodromie (Ad_d(pi)) sind
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:43:  DENSSELBEN Operator-Familie - der Identifikations-Kern von
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:44:  "Spiegelrichtung = Faserphase" ist damit Wandalgebra-Eigenschaft
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:45:  (H276/H280 + k776 P3 + k777 P6), keine selbststaendige Annahme.
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:63:  freie Wahl der Wandkette.
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:64:  P5  Buchfuehrung: "Spiegelrichtung = Faserphase" ENTFAELLT als
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:65:  selbststaendige Annahme - zerlegt in (a) Operator-Identitaet, getragen
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:66:  (P1), und (b) den Sinn, identisch mit dem EINEN Bit (Sektorfolge =
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:67:  Klebungs-Orientierung = die I1-Face). I2 getragen (k776 P2);
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:209:  P("   EIN Bit: Sektorfolge = Klebungs-Orientierung = Sinn der Phase (die I1-Face).")
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:210:  P("     - vorlaeufig entschieden: durch das Fenster (beta+ im Fenster, beta- nie),")
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:211:  P("     - operativ messbar: k779-Probe (H539) - die koharenten Paarkanaele lesen")
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:212:  P("       genau das Vorzeichen der relativen Phase zwischen den Blaettern (k778 P11).")
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:213:  P("   I2 getragen (k776 P2); 'Schlauch = Wandregion' H-Bestand (H352/H348).")
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:214:  P("   'Spiegelrichtung = Faserphase' entfaellt als selbststaendige Annahme:")
+  notes/research/op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:215:  
+  notes/research/op1_topologie_pruefung_2026_12_09/README.md:373:  | P1 Operator-Identität | Ad_d(θ) ist DER Dreh-Operator der (j,k)-Ebene: Ad_d(θ)·j = cos θ·j + sin θ·k, Ad_d(θ)·k = −sin θ·j + cos θ·k (symbolisch für allgemeines θ; die Phase dreht j Richtung k). Kräuselung (Ad_d(K·ℓ), H276/H280) und Monodromie (Ad_d(π), k777 P6) sind **dieselbe Operator-Familie** — der Identifikations-Kern von „Spiegelrichtung = Faserphase" ist Wandalgebra-Eigenschaft, keine selbstständige Annahme |
+  notes/research/op1_topologie_pruefung_2026_12_09/README.md:377:  | P5 Buchführung | „Spiegelrichtung = Faserphase" **entfällt als selbstständige Annahme**: zerlegt in (a) den getragenen Operator-Kern (P1) und (b) den Sinn — der IST das eine Bit, identisch mit der I1-Face (Blatt/Sektor-Zuordnung) |
+
+  (C) Fundstellen, die GEGEN eine Gleichsetzung bzw. fuer 'Lesart / nicht belegt' sprechen:
+  notes/research/hilbert_shift_felder_2026_11_24/gewicht_zwei_g_h363/Ergebnis_H363_Gewicht_Zwei_G.md:43:  Zahl 2. Der Fluss von G ist selbst keine Hopf-Faserung (Ladungen 3/2 und ½); L(e) und R(e) einzeln sind es.
+  notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md:75:  - Gesetzt bleibt (S2, enger gefasst): (i) dass M Moden der Hopf-Sphäre zählt (neue Lesart, im Bestand steht dafür keine
+  notes/research/hilbert_shift_felder_2026_11_24/sphaere_spinleiter_h362/Ergebnis_H362_Sphaere_Spinleiter.md:76:  Feldgleichung auf S³); (ii) das Gewicht 2 (ein Faser-Sektor, m = ±j) gegen (k+1)², k+1 oder 4; (iii) der Operator ohne
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:6:  **Trägt teilweise** (nach dem Kriterium: (a) und (b) wie erwartet). Die x³-Lichtlinie lässt sich auf dem Ring-Torus zu einer Schicht der Hopf-Faserung
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:7:  „überreden“, topologisch, nicht metrisch, und nur mit einer gewählten Verdrehung. Die Klein'sche Flasche kann es nicht. Das Loch der Konstruktion (Spalt ε am
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:8:  Hals) ist nicht die Hopf-Lücke: keine aus der Konstruktion feste Zahl trifft sie, und im Bestand ist die Hopf-Lücke eine Zählgröße, kein Loch in den Fasern.
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:22:  
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:23:  Kontrolle an exakten (p,q)-Torusknoten: |Verschlingung| = |p·q| für (1,±1), (1,0), (1,2). Wolfram auf einem anderen Torus (R = 3, r = 1) gibt dieselben
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:24:  Beträge (0; 1; 1; 1), das Vorzeichen hängt an der Orientierung der Einbettung. Mit w = ±1 sind die gedrehten Kopien (1,±1)-Kurven, paarweise einmal
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:56:  (topologische Hindernisse im Sinn des Textes). Der Text ließ offen, woher eine solche Familie kommt (dort N = 10 eingesetzte Hopf-Fasern); hier entsteht sie
+  notes/research/gedankenexperiment_proben_2026_11_26/hopf_ring_h352/Ergebnis_H352_Hopf_Ring.md:57:  aus der x³-Lichtlinie des Zwei-Sonden-Bilds. Der „Hopf-linking guard“ gilt weiter: das stützt nur eine lokale topologische Ordnung, keine globale Faserung.
+  notes/research/op1_topologie_pruefung_2026_12_09/k791_faserphase_meridianrate.py:15:  K_perp Buendelgeometrie, keine Wandgroesse - die k790-Rest-Annahme
+  notes/research/op1_topologie_pruefung_2026_12_09/k791_faserphase_meridianrate.py:16:  "K_perp != 0 (minimal)" haette einen zweiten, nicht-wand-internen Kandidaten.
+  notes/research/op1_topologie_pruefung_2026_12_09/k791_faserphase_meridianrate.py:17:  
+  notes/research/op1_topologie_pruefung_2026_12_09/k791_faserphase_meridianrate.py:18:  Modell (Bestands-Anker):
+  notes/research/op1_topologie_pruefung_2026_12_09/k791_faserphase_meridianrate.py:19:  - S^3 = {(z1,z2): |z1|^2 + |z2|^2 = 1}, Hopf-Abbildung h = z1/z2 (k780 P1:
+  notes/research/op1_topologie_pruefung_2026_12_09/k791_faserphase_meridianrate.py:20:  Kern + Lichtlinie = Hopf-Link; der Ringkern ist eine Faser, hier die Faser
+  notes/research/op1_topologie_pruefung_2026_12_09/k791_faserphase_meridianrate.py:21:  ueber unendlich: z2 = 0).
+  notes/research/op1_topologie_pruefung_2026_12_09/k780_hopf_band_r_p3.py:12:  # die Wand (Ring A–B), die Blattvertauschung die kanonische Z2.
+  notes/research/op1_topologie_pruefung_2026_12_09/k780_hopf_band_r_p3.py:13:  #
+  notes/research/op1_topologie_pruefung_2026_12_09/k780_hopf_band_r_p3.py:14:  # Vorab festgelegte Prüfungen:
+
+  (D) Randbefunde zur Hand von G / Zeitrichtung (Symmetrie-Belege fuer Teil b):
+  wiki/Forschungsstand.md:731:  Trägt teilweise. J_B = L8·C ist eine Symmetrie der Feldregel, zusammen mit der Zeitumkehr (J_B G J_B⁻¹ = −G auf ganz 𝕊, also S(t) ↦ S(−t), θ ↔ −θ); das r63-J = L8·K hat das auf ganz 𝕊 nicht. Nimmt man J_B als Tausch, stehen auf dem Kern 1 gegen 1 Komponenten (Richtungen 7 gegen 7), der tauschungerade Massenterm verschwindet, und der Fluss landet in 190 von 190 Fällen exakt bei K = ⅔; die r63-Verschiebung (Median 0,672 bei 1 gegen 2, 0,697 bei 1 gegen 7) entfällt. Offen bleibt das Vorzeichen: π/4 ist Minimum genau dann, wenn β > 0 (2a − b = 4β für V = α|z|⁴ + β⟨z, Cz⟩²), und keine Bestandsform legt β fest (|z|⁴, Hopf, ⟨z, L8 z⟩² flach, ⟨z, Cz⟩² und R_KD Minimum, ⟨z, J_B z⟩² Maximum). Z2 wird ...
+  wiki/Forschungsstand.md:1386:  - Nichts im Bestand legt die Richtung fest. G ist unter der Zeitumkehr kovariant (C·G·C = −G mit x₈ ↦ −x₈) und bricht nur die Hand (volle Konjugation: Kern : Richtungen −3 : 1 ↦ +3 : 1). Hand und Zeitrichtung sind zwei getrennte Bits. HS(0) ist stabil (Energie minimal, kein Wachstum längs der Tiefe); im üblichen Sinn ist es keine spontane Symmetriebrechung, sondern eine Anfangsbedingung.
+  notes/research/Seed_Liste.md:40:  | S6 | c ≠ 0, und die Zeitentwicklung ist der Fluss von c·G; positive Frequenz bezüglich dieser Zeit (Spektralbedingung der Quantenmechanik) legt i = sign(c)·R(e₈) fest | H343, H404; H425: sign(c) wird unter der Kopien-Lesart der Masse sichtbar (trennt π/12 von ‚kein Baum‘); H426: sign(c) ist unter der Kette Konvention ((c,δ)↦(−c,−δ) exakte Symmetrie, H419) |
+  notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/Ergebnis_H466.md:59:  - **D1 (σ_rel):** M1 2 bleiben (keine Symmetrie bildet +1 auf −1 ab; relative Invariante); M2 im Sektor 2, mit Erweiterung 1 (+1); M3 2 (Windung, Holonomie, Hopf-Wert); M4 2; M5 1 im Grundzustand, 1 (−1) im Zweig ++; M6 2. Daten (σ_rel = +1): getroffen von M2-Erweiterung und M5-Grundzustand, verfehlt von M5-Zweig ++.
+
+  Grep-Ergebnis (Suchwoerter 'Hopf' zusammen mit 'L(e8)', 'L8', 'Linksmultiplikation', 'Faser' in notes/research und wiki):
+    notes/research/hilbert_shift_felder_2026_11_24/querimpuls_kugelgrad_h367/Vorab_H367.md:9:H270 (Symbol H_θ(p) = Σ p_μ iΓ_μ, Γ_μ = L(u_θ(e_μ)), Γ₈ = L(e₈); {Γ_μ, Γ_ν} = −2δ), H288 (
+    notes/research/hilbert_shift_felder_2026_11_24/auswahlregel_diskret_h466/Ergebnis_H466.md:65:- **Hopf-Wert / Verschlingungszahl** der G-Bahnen in der gewichteten Hopf-Faserung (Kern + Richtung, Ladung
+    notes/research/hilbert_shift_felder_2026_11_24/z2_frame_tausch_h386/Ergebnis_H386.md:27:  | \|z\|⁴, ⟨z, G²z⟩², ⟨z, Jz⟩² (Hopf), ⟨z, L8 z⟩² | 0 (flach) |
+    notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Vorab_H303_Hopf_Luecke_Massenterm.md:23:- **H288** (`eingabe_halb_h288/`): G = −L(e₈)(½ + J); −G² = 2C + ¼, |G| = j 
+    wiki/Forschungsstand.md:731:Trägt teilweise. J_B = L8·C ist eine Symmetrie der Feldregel, zusammen mit der Zeitumkehr (J_B G J_B⁻¹ = −G auf ganz 𝕊, also S(t) ↦ S(−t), θ ↔ −θ); das
+  -> Zeilen mit Hopf + L(e8)/L8 + Faser gleichzeitig: siehe oben (H367-Vorab nennt Gamma_8 = L(e8) und H362 'Laplace-Moden der Hopf-Sphaere' nur als Aufzaehlung; H466 Zeile 65 'G-Bahnen in der gewichteten Hopf-Faserung', I = +-R(e8)).
+  Befund zur Fragestellung: Eine Aussage 'Hopf-Fasern der Ring-Konstruktion = Bahnen von exp(t L(e8))' bzw. 'Faserphase der Ring-Konstruktion = Fluss von G' wurde NICHT gefunden. Gefunden wurden (i) eine Aussage zur Hopf-Faserung auf der Wandalgebra-Sphaere (H363: L(e), R(e) einzeln Hopf-Faserungen, Fluss von G nicht; H466: 'gewichtete Hopf-Faserung' fuer G-Bahnen), (ii) die Ring-Hopf-Zuordnung (H352: (1,1)-Kurven, Hopf-stabil 'bis auf Isotopie', 'nur lokale topologische Ordnung', k791: Ringkern = Faser ueber unendlich, h = z1/z2), (iii) die Vorab-Annahme k777 'Spiegelrichtung = Faserphase', die in k787 P1 zu einer Operator-Identitaet (Ad_d) und einem 'Sinn = Bit' zerlegt wird; die beiden S^3 (Wandalgebra bzw. Ring) werden in den gefundenen Stellen nicht gleichgesetzt.
+
+============================================================================================================================================
+Kontrollen (Zusammenfassung)
+============================================================================================================================================
+  [PASS] beta+ = 0.549417509080936
+  [PASS] beta- = 0.458738627850603
+  [PASS] L8^2 = -1, R8^2 = -1, [L8,R8] = 0, C^2 = 1, J_B^2 = 1
+  [PASS] Kern invariant (L8, R8, C, J_B, G); G|Kern = -(3/2) L8|Kern; L8|Kern = R8|Kern
+  [PASS] d(theta) = S(theta/3) auf dem Kern (Rest <= 1e-12)
+  [PASS] C d(theta) C = d(-theta)  (Kern / ganz S^16)
+  [PASS] J_B d(theta) J_B^-1 = d(-theta)  (Kern / voll)
+  [PASS] beta haengt nur von s = sigma_K*sigma_tau  (4 Kombinationen: gleiches s -> gleiches beta, exakt)
+  [PASS] l -> -l erhaelt Gleichung, beta und Schliesslaenge (symbolisch exakt)
+  [PASS] s=+1 -> beta+ (Vorgabe V0), s=-1 -> beta- (Vorgabe V0)
+  [PASS] psi_A, psi_B, tau0 aus der Bestands-Geometrie (Limes t -> -+1) = -+arctan(3/sqrt2), -2 arctan(3/sqrt2)
+  [PASS] tau0' = -tau0 (Vorzeichenwechsel der Naht-Klebung unter Spiegelung)
+  [PASS] l -> -l: Sprung in positiver Richtung = -tau0 (sigma_tau -> -sigma_tau)
+  [PASS] Gauss-Kontrolle reproduziert k579_out.txt Z.10-11: lk(1,1) = -1, lk(1,-1) = +1 (|lk| = 1, entgegengesetzt)
+  [PASS] Ring: Spiegelung kehrt das Vorzeichen der Verschlingung um (|lk| = 1, lk' = -lk)
+  [PASS] Hopf-Haende: lk(L(i)-Bahnen) = -lk(R(i)-Bahnen), |lk| = 1; lk(G-Bahnen) = Betrag 3 (H466 Zeile 65: +3,0003)
+  Gesamt: 16 von 16 PASS

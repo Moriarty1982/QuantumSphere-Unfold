@@ -1,0 +1,146 @@
+k817 - Test H548 (Ganzzahligkeit der Ringrate K)
+Ressourcen-Check (free -g), vor dem Lauf:
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+
+==========================================================================
+V0  Kontrollen
+==========================================================================
+tau0 = -2.260571327580396279341358,  c = -0.3597811009962282589334977,  d_T = 0.5493061443340548456976226
+beta(K=2,r=1,w=1,k=4) = 0.54941750908093610758
+[PASS] V0.a beta = 0,549417509080936 (15 Stellen)  --  diff = 1.0758e-16
+[PASS] V0.b allgemeine Formel K r w/(k+c) = 2/(4+c) bei (2,1,1,4)
+[PASS] V0.c i^2=-1, j^2=1, k=j*i = [[0,1],[1,0]]
+[PASS] V0.d u_eff(2)^2 = 0 exakt
+[PASS] V0.e Rest bei dps 30: |u_eff(2)^2| numerisch <= 1e-25
+
+==========================================================================
+Teil a  u_eff(K) = j + (K/2) i : Rang-Signatur, Kern, ODE
+==========================================================================
+u_eff(K) = [[1, K/2], [-K/2, -1]]
+u_eff^2  = [[1 - K**2/4, 0], [0, 1 - K**2/4]]   (= (1 - K^2/4) * 1)
+[PASS] a.1 u_eff^2 = (1-K^2/4)*1 symbolisch
+det u_eff = K**2/4 - 1
+[PASS] a.2 det = K^2/4 - 1
+tr u_eff = 0
+Rang < 2  <=>  det = 0  <=>  K in [-2, 2]
+[PASS] a.3 Rang 1 genau bei K = +-2 (reell)
+  K = 0: Rang = 2, u^2 = 1 * 1, Kern = []
+  K = 1: Rang = 2, u^2 = 3/4 * 1, Kern = []
+  K = 3/2: Rang = 2, u^2 = 7/16 * 1, Kern = []
+  K = 2: Rang = 1, u^2 = 0 * 1, Kern = [[-1, 1]]
+  K = -2: Rang = 1, u^2 = 0 * 1, Kern = [[1, 1]]
+  K = 3: Rang = 2, u^2 = -5/4 * 1, Kern = []
+[PASS] a.4 Rang(K=2) = Rang(K=-2) = 1, sonst 2 (Stichproben 0,1,3/2,3)
+Kern K=2: [[-1, 1]] ; Bild K=2: [[1, -1]]
+[PASS] a.5 K=2: Kern = Bild (nilpotent, u^2=0, Rang 1)
+
+Vergleich mit k776 P1 (Datei k776_monodromie_dualitaet.py):
+  k776 Z.31-33: i_g=[[0,1],[-1,0]], j_g=diag(1,-1), k_g=[[0,1],[1,0]] -> dieselben Matrizen wie hier.
+  k776 Z.45-49: n_p = e_m*i*e_p, n_m = e_p*i*e_m, u = A*n_p + B*n_m  (Z.49), u^2 = -A*B*1 (Z.53), Rang 2 fuer AB!=0, Rang<=1 fuer AB=0 (Z.54-58).
+  u_k776(A,B) = [[0, B], [-A, 0]] ; u^2 = [[-A*B, 0], [0, -A*B]]
+  k776 benutzt also die Off-Diagonalform u = [[0,B],[-A,0]] (n_p, n_m in der e_+-/e_--Basis); u_eff(K) = j + (K/2) i hat Diagonalanteil j.
+  Jordan-Form von u_eff(2): J = [[0, 1], [0, 0]], Basiswechsel P = [[1, 1], [-1, 0]]
+  k776 Rang-1-Fall (A=0,B=1): [[0, 1], [0, 0]]
+[PASS] a.6 u_eff(2) und k776-Rang-1-Fall (A=0,B=1) sind beide nilpotent vom Rang 1 -> aehnlich (Jordan-Form gleich)
+  Konjugation S*J776 = u_eff(2)*S loesbar (x1,x3 in x2,x4): [{x1: x2 + x4, x3: -x2 - x4}]
+  Beispiel S = [[2, 1], [-2, 1]], det S = 4
+[PASS] a.7 explizite Basiswechsel-Matrix S: S^-1 u_eff(2) S = [[0,1],[0,0]]-Form (k776 A=0,B=1), det S != 0
+  Hinweis: die Rangsignatur (P1) ist basisunabhaengig; Aehnlichkeit ist fuer K=2 gezeigt, nicht dieselbe Matrix.
+  u_eff(K) fuer K != 2 hat Spur 0, det = K^2/4-1 != 0, ist also vom Typ u^2 = (1-K^2/4)*1 -> k776-Form mit -A*B = 1-K^2/4 ('AB != 0').
+
+ODE psi' = u(s) psi, u(s) = d(Ks) j d(Ks)^-1, d(th) = exp(-th i/2), psi(s) = exp(-K s i/2) exp(s u_eff):
+[PASS] a.8 dmat(th) = exp(-th*i/2) (Matrixexponential, Kontrolle bei th=3/7)
+  psi' - u psi (symbolisch, K allgemein) = [[0, 0], [0, 0]]
+[PASS] a.9 psi' - u(s) psi = 0 (K allgemein)
+  K=2: psi = d(2s)(1 + s u_eff(2)); psi' - u psi = [[0, 0], [0, 0]]
+[PASS] a.10 K=2 exakt symbolisch: psi' - u psi = 0 mit exp(s u) = 1 + s u
+[PASS] a.11 psi(0) = 1
+  Hinweis: u(s) = Ad_d(Ks) j = cos(Ks) j + sin(Ks) k (k776 P3 / k787 P1).
+[PASS] a.12a d(th) d(-th) = 1 symbolisch
+[PASS] a.12 u(s) = d j d^-1 = cos(Ks) j + sin(Ks) k (symbolisch, nach expand_trig)
+
+==========================================================================
+Teil b  Blatt-Schliessung K-allgemein
+==========================================================================
+Fundstellen (wortlich):
+  k777_drehsinn_monodromie.py:18-23: 'P7 ... Die Schliessbedingung K*L = 2*pi*k + tau_0 mit K = 2, L = 2*pi*w/beta (w = toroidale Windung der (w,1)-Kurve) ...' (K = 2 eingesetzt, L = 2 pi w/beta, kein r).
+  k781_lift_halbverschiebung.py:6-8: 'k581 - Schliessbedingung K*L = tau_0 mod 2*pi (K = 2 rad je Einheit, H280 ...)'; :74-75: 'Blatt: 2*K*L = 2*tau_0 (mod 2*pi) <=> K*L = tau_0 (mod pi)' (K symbolisch, Zeile 70 K,L,tau0 = Symbole).
+  k782_blatt_schliessung_eindeutigkeit.py:5-8: 'seine Schliessbedingung ist 8*pi*w/beta = 2*tau_0 (mod 2*pi) <=> 4*pi*w/beta = tau_0 (mod pi). Der k777-P7-Scan lief hingegen auf der BASIS-Bedingung 4*pi*w/beta = 2*pi*k + tau_0 (mod 2*pi).' Die 4 pi = K*2*pi mit K = 2 und L = 2*pi*w/beta.
+      k782:12-13 (P1): 'das Blatt-Gitter ist beta = 4w/(n + tau_0/pi)'; Code k782:55 'beta = sp.N(4 * w / (n + tau0 / sp.pi), 30)' - die 4 ist hartkodiert, K kommt als Variable nicht vor.
+  k793_rate_k_scan.py:20-26: 'Schicht-Anker (h354 (i-a)): r = beta*R mit R = L/2*pi -> R = 1/beta, L = 2*pi/beta; Ring-Schliessung (k581): K*L = 2*pi*k + tau_0 -> beta = K/(k+c)' (r = 1, w nicht vorhanden); :26 'Die Blatt-Zeile (k784 P7) ist K-verallgemeinert EXAKT n = 2k'; Code :120-124 n_expr = (K*L - tau0)/pi mit L = 2 pi/beta -> n = 2k.
+  k795_exoten_audit.py:158-159: 'beta_ring = K_s*r_s/(k_s+c_s)  # k581 + h354 (k793 P1, r general)'; 'beta_blatt = 4*w_s/(2*k_s + 2*c_s)  # k782 mit tau0/pi = 2c (n = 2k)'; :160-163 'w_expr = solve(Eq(beta_ring, beta_blatt), w_s)... w = K*r/2'.
+  -> Die Ringformel in k795 traegt K und r (L = 2 pi r/beta), die Blattformel traegt w (L = 2 pi w/beta) und K = 2 hartkodiert (4 = 2K), ohne r.
+
+Variante 1 (K frei, L = 2 pi r w / beta):
+  Basis: K*L = 2 pi k + tau0     ->  beta = K*r*w/(c + k)
+  Blatt: K*L = n pi + tau0 (mod pi, n in Z; aequivalent K*L = tau0 mod pi)  ->  beta = 2*K*r*w/(2*c + n)
+  Gleichsetzen bei n = 2k: Differenz = 0
+[PASS] b.1 Variante 1: Blatt(n=2k) == Basis identisch, KEINE Bedingung an K, r, w
+  Eq(beta_basis, beta_blatt) vereinfacht zu: True
+  Blatt-Zeile: n = (K*L - tau0)/pi = 2*k
+[PASS] b.2 Variante 1: n = 2k aus der Basis-Schliessung (K,r,w allgemein)
+
+Variante 2 (k795 wie codiert): Ring beta = K r/(k+c)   [L = 2 pi r / beta, kein w]
+                                 Blatt beta = 4 w/(2k + 2c) [L = 2 pi w / beta, K = 2 fest, kein r]
+  Gleichsetzen -> w = K*r/2
+[PASS] b.3 Variante 2 reproduziert k795: w = K*r/2
+Variante 3 (beide Formeln mit L = 2 pi r/beta, w=1, K frei): Ring = K*r/(c + k), Blatt n=2k: K*r/(c + k)
+  Differenz = 0 -> keine Bedingung
+[PASS] b.4 Variante 3: identisch, keine Bedingung
+Variante 4 (gemischt: Ring K frei, Blatt mit eingesetztem K=2, beide mit L = 2 pi r w/beta): Gleichsetzen -> K = [2]
+[PASS] b.5 Variante 4: Gemischtes Gleichsetzen liefert K = 2 (nicht K*r = 2w)
+  Zusatz: Blatt mit eingesetztem K=2 UND L = 2 pi w/beta gegen Ring K r/(k+c) (= k795): w = K r/2 (Var. 2).
+  Wo K*r = 2w entsteht: genau dann, wenn die Blattformel K=2 und w (ohne r) enthaelt, die Ringformel K frei und r (ohne w).
+  Konsistenz: Variante 1 mit K=2: beta = 2 r w/(k+c); k795-Variante 2 mit r=1 gibt K = 2w -> w=1 <-> K=2: dieselbe Einsetzung.
+
+==========================================================================
+Teil c  Meridianrate K_perp
+==========================================================================
+Wortlaut-Fundstellen (Datei:Zeile):
+  k790_schlauch_wandregion.py:13 :: "die k785-Theta-Formel setzt K_perp = K (die Kraeusel variiert um den Schlauch mit derselben Rate wie laengs der Wand)"
+  k790_schlauch_wandregion.py:22-23 :: "(SC) Meridianrate: die Kraeusel variiert um den Schlauch mit Rate K_perp je Wandeinheit (k785 setzte K_perp = K = 2 - isotrop, ohne Bestands-Eingang)."
+  k790_schlauch_wandregion.py:28-31 :: "Die Meridian-Schliessbedingung Theta = pi (mod 2*pi) selbst ist KEIN Teil der Annahme (erzwungene Ueberlagerungsstruktur ...). Exakt geprueft: Theta = K_perp*2*pi*r + pi = pi (mod 2*pi) <=> K_perp*r in Z"
+  k790_schlauch_wandregion.py:61-62 :: "(a) K_perp = 0: Bedingung leer -> r frei >= d -> beta fit-bar, keine Auswahlregel (die Quantisierung haengt an K_perp != 0)."
+  k790_schlauch_wandregion.py:139 :: "k785 Theta-Formel  Theta = K*2*pi*r + pi <- (SC) Meridianrate (K_perp = K gesetzt)"
+  k790_schlauch_wandregion.py:405-406 :: "Die k785-Isotropie K_perp = K = 2 war gesetzt und ist jetzt gemessen: ihr Wert beruehrt den Ausgang unter ganzzahligen Raten nicht."
+  k785_lesart_a_abgeleitet.py:50-55 :: "Gesamt-Winkel Theta(r) = K*2*pi*r + pi ... Mit K = 2: 2*pi*r = z*pi, z ganz -> r in 1/2*Z. (hier steht K, nicht K_perp; die Gleichsetzung der Meridian- mit der Laengsrate ist dort stillschweigend)"
+  k785_lesart_a_abgeleitet.py:17-18 :: "H276/H280: die Kraeuselung dreht die Spiegelrichtung mit K = 2 je Laengeneinheit; Ganghoehe p = 2*pi/K = pi (H283 Teil A)."
+  k787_letztes_bit.py:36-45 (P1) :: "Kraeuselung (Ad_d(K*l)) und Monodromie (Ad_d(pi)) sind DENSSELBEN Operator-Familie - der Identifikations-Kern von 'Spiegelrichtung = Faserphase' ist damit Wandalgebra-Eigenschaft ... keine selbststaendige Annahme. (Keine Aussage ueber K_perp; Rang 1 wird nicht verlangt.)"
+  k794_meridian_windung.py:248-250 :: "H542: Die Meridian-Windung (Crimp-Windungszahl, z = K_perp in {1,2}). (Rate K = 2 fest nach k793, Gittertiefe r = 1 nach k785/k790 -> z = K_perp)."
+  k794_meridian_windung.py:14-16 :: "enthalten K_perp nur als K_perp*2*pi*r mit K_perp*r in Z; ... am Output r=1: 2*pi*z == 0 (mod 2*pi)"
+  README.md:454 :: "k785s Theta-Formel setzt K_perp = K (die Kraeusel variiert um den Schlauch mit derselben Rate wie laengs der Wand)."
+  README.md:470-474 :: "Die k785-Isotropie K_perp = K = 2 war gesetzt - k790 misst sie: ihr Wert beruehrt den Ausgang unter ganzzahligen Raten nicht. Praeziseste Form des Rests: 'das Wandmuster variiert um den Meridian ueberhaupt' (K_perp != 0) mit bestandsartiger Rate in {1, 2}."
+  README.md:574 :: "z-Minimalitaet bei r = 1: 1 - 1/K_perp < d <=> K_perp <= 2.219 -> {1, 2} ... die Richtungsfrage (eine Rate vs. zwei - H280 spricht von einer) bleibt offene Lesart."
+  (README.md-Zeilen aus 'sed -n' des Bestandes; Zeile 454/470 beziehen sich auf die k790-Runde.)
+
+Rechnung mit d_T = 1/2 ln 3 = 0.5493061443340548457 :
+  K_perp = 1: d_T*K_perp = 0.549306144334055, z = ceil = 1, r = z/K_perp = 1 ; u_eff(K_perp)^2 = 3/4 * 1, Rang u_eff = 2 ; beta(K=2, r, w=1, k=4) = 0.549417509080936108
+  K_perp = 2: d_T*K_perp = 1.09861228866811, z = ceil = 2, r = z/K_perp = 1 ; u_eff(K_perp)^2 = 0 * 1, Rang u_eff = 1 ; beta(K=2, r, w=1, k=4) = 0.549417509080936108
+[PASS] c.1 K_perp=2: z = 2, r = 1
+[PASS] c.2 K_perp=1: z = 1, r = 1
+[PASS] c.3 u_eff(2)^2 = 0, u_eff(1)^2 = 3/4 * 1
+[PASS] c.4 beta fuer K_perp=1 und 2 identisch (beide r=1, Formel K r w/(k+c) mit K=2)
+  K_perp = 2 gibt Rang 1 (u^2=0); K_perp = 1 gibt Rang 2 (u^2 = 3/4 * 1, hyperbolisch/'AB != 0' in k776-Sprache).
+  Beide Raten fuehren (k790/k793/k795-Filter) auf r = 1, beta = 0,5494...; die Meridianschliessung K_perp*r in Z fragt nicht nach Rang.
+  Fundstellen-Befund: in k785 (Theta-Formel), k787 P1, k790 (SC), k794 steht KEINE Stelle, die Rang 1 fuer die Meridianrate verlangt;
+  k790 nennt die Isotropie K_perp = K = 2 'gesetzt' (Z.23, 139, 405); k790 P4a: K_perp != 0 ('minimale Varianz') ist die verbleibende Bedingung.
+  (Ob 'Rang 1 nur laengs einer Richtung' irgendwo im Bestand steht, wurde in den gelesenen Dateien nicht gefunden; die Rang-Aussage k776 P1 betrifft die Wand-Abbildung u = A n+ + B n-, nicht die Meridiankraeusel.)
+
+==========================================================================
+Teil d  Verbleibende Groessen in beta = K*r*w/(k + c)
+==========================================================================
+Groesse | Bedeutung (laut Skripten)                                                                                                | Herkunft
+k       | Zahl der vollen 2pi-Drehungen der Spiegelrichtung (Crimp, Rate K) laengs der geschlossenen Lichtlinie (K*L = 2 pi k + tau0); Blatt: n = 2k (K-allgemein, k793 P1 Z.120-124) | k581/k777 P7 (Schliessung); k784 P7; k793 P1; fest gemacht durch Fenster+Minimalitaet (k790 P4b: k<=4; k793/k795: k=4)
+w       | toroidale Windung der (w,1)-Kurve, L = 2 pi w/beta; Blatt-Ganzzahligkeit w in Z (k782); k780/k781: lk=1 nur fuer w=1 (Hopf) | k777 Kopf Z.18-23; k782 Z.6; k795 P1 (w = K r/2 aus Gleichsetzung)
+z       | Zahl der Perioden (Crimp-Windungen) laengs des Meridians, K_perp*r = z in Z aus Theta = K_perp 2 pi r + pi = pi (mod 2 pi); z = ceil(d_T*K_perp) | k785 Q3; k790 P1; k795 P2 (ceil-Familie)
+K       | Ringrate: Kraeuselung der Spiegelrichtung je Laengeneinheit laengs der Linie, 'K = 2 rad je Einheit' (H280); K=2 <=> u_eff^2 = 0 (Rang 1); in der Schliessung als ganze Zahl scannbar (Lesart K in Z, k793) | H280/k497; k777 Kopf (ii); k793 P2; k795 P1
+K_perp  | Kraeuselrate um den Meridian (Schlauchquerschnitt); k785: K_perp = K = 2 gesetzt (isotrop); k790: freigegeben, ganzzahlig {1,2} ausgangsinvariant | k785 Q3 (Theta-Formel); k790 (SC) Z.22-23, 139, 405; k794 Z.249-250
+r       | Schlauchradius / Gittertiefe in Wandeinheiten 1/m, r = z/K_perp, r >= d_T = 1/2 ln 3 (H288), Schicht-Anker r = beta*R, L = 2 pi r/beta (h354 (i-a)) | k784 Tiefe-Schranke; k785 Gitter; k790 (SA)+(SB); k793 Z.20-26; k795 P2
+
+Weitere Eingaben: c = tau0/(2 pi) (tau0 = -2 arctan(3/sqrt 2), k581/k777, irrational k793 P0.c); Fenster [0,54907; 0,54978] (m_W, k358); d_T = 1/2 ln 3 (H288).
+Zahlenwerte am Ausgang: K=2, K_perp in {1,2}, z = K_perp, r = 1, w = 1, k = 4 -> beta = 0.549417509080936108 ; K*r = 2 = 2w.
+
+==========================================================================
+Kontrollen: 27 PASS, 0 FAIL
