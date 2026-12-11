@@ -347,12 +347,16 @@ $[u_a(p),u_b(q)]=2u_c(p\times q)-2(p\cdot q)\sin(\theta_b-\theta_a)\,e_8$ with $
  \label{eq:B-theta12-position}
 \end{equation}
 
-\paragraph{Strength.} The three copies form a tight frame, $\sum_kw_kw_k^{\mathsf T}=\tfrac32\mathbf 1$, so the share of copy $k$ in the field is
-$c_k=\tfrac23o_k$ of its overlap. If the masses see the overlap and the currents the share, the strength is $\kappa=2\sqrt{2/3}\,\varphi_\ell+O(\varphi_\ell^3)$
-for all three couplings tried (H261, carries; three blind variants within the criterion). The share $\tfrac23$ is a setting: the asymmetry
-between masses and currents is not derived. With the share, $\theta_{13}$ is an output of the model and not an input, so it is a prediction
-(Appendix~\ref{sec:changes-130}). The full model (variant V1, not blind) gives $\sin^2\theta_{13}=0.02180$ ($-1.22\sigma$), $\sin^2\theta_{12}=0.30405$ ($+0.07\sigma$),
-$\sin^2\theta_{23}=0.49449$ ($+1.44\sigma$) and $|\delta_{\mathrm{CP}}|=101.5^\circ$; the blind variants lie within $-1.50\sigma$ to $-0.98\sigma$
+\paragraph{Strength.} The strength $\lambda$ of the copy currents is a setting (Z4). In version 1.9.0 it was the share reading: the three copies form a tight frame,
+$\sum_kw_kw_k^{\mathsf T}=\tfrac32\mathbf 1$, so the share of copy $k$ in the field is $c_k=\tfrac23o_k$ of its overlap; if the masses see the overlap and the currents the share,
+the strength is $\kappa=2\sqrt{2/3}\,\varphi_\ell+O(\varphi_\ell^3)$ for all three couplings tried (H261, carries; three blind variants within the criterion), and the asymmetry
+between masses and currents is not derived. Test H569 (\rnd{v5-r83}, refuted) shows that $\tfrac23$ follows from no normalisation rule of the stock: the perturbation is exactly
+$P=\sqrt2\cdot\tfrac23\sum_k\Delta o_kL_k$, and without the share the rules of the stock give $\lambda=1$ (node copy, $\theta_{13}$ at $+7.8\sigma$), $1/\sqrt2$ (Lie-normalised currents with the overlap,
+$\theta_{13}$ at $-0.21\sigma$, all three angles within $2\sigma$) and $\sqrt2$ (check equation, $+21\sigma$). By decision of the author of 11 December 2026 the value $\lambda=1/\sqrt2$ applies from the next
+version on ($\kappa=2\sqrt3\sin(\varphi_\ell/2)=0.068545$). \emph{This is an exchange of a setting, not a derivation, and it is not blind:} the choice was made after H569 had set the value against the
+measurement; for $\theta_{13}$ the new value is therefore no prediction in the strict sense. The number of settings stays the same. The full model (not blind) now gives
+$\sin^2\theta_{13}=0.02236$ ($-0.21\sigma$), $\sin^2\theta_{12}=0.30288$ ($-0.11\sigma$), $\sin^2\theta_{23}=0.49410$ ($+1.42\sigma$) and $|\delta_{\mathrm{CP}}|=102.0^\circ$; with $\lambda=\tfrac23$ (version 1.9.0)
+the values were $0.02180$ ($-1.22\sigma$), $0.30405$ ($+0.07\sigma$), $0.49449$ ($+1.44\sigma$) and $101.5^\circ$. The blind variants (computed with $\lambda=\tfrac23$) lie within $-1.50\sigma$ to $-0.98\sigma$
 in $\theta_{13}$ and $+0.02\sigma$ to $+0.32\sigma$ in $\theta_{12}$ (\rnd{r78}).
 
 \paragraph{The sign bit: setting S$\hat A$.} One bit is not fixed by the settings above: the global sign of the dictionary, the orientation of the currents
@@ -361,15 +365,15 @@ are blind to it: the characteristic polynomial of the perturbed mass matrix is e
 it, and no reflection of a direction pair is a symmetry of the copy field equation (H272, exact in Python and Wolfram). Stability (H256),
 handedness (H266), the field equation (H267), a renewed search (H268) and a single rotation for Brannen phase and copy currents (H269) do not
 fix it either. The bit has a structural meaning. For copy elements $X_k$ at angles $2\pi k/3+\psi$ the ordered product is exactly a kernel phase,
-$(X_0X_1)X_2=\mp(\cos3\psi+\sin3\psi\,e_8)$, and the sign $\hat A$ of the product of the copy parts $\tfrac23o_kX_k$ against it equals the
+$(X_0X_1)X_2=\mp(\cos3\psi+\sin3\psi\,e_8)$, and the sign $\hat A$ of the product of the copy parts $\lambda\,o_kX_k$ (positive factor; $\tfrac23$ in version 1.9.0) against it equals the
 dictionary sign in all eight cases checked \Established{} (H272, verdict: partly holds). The bit is carried as the named \emph{setting} S$\hat A$,
 $\hat A=+1$: the product of the copies points the same way as the kernel (author decision of 29 November 2026; \rnd{r81}.2; reclassification:
 Appendix~\ref{sec:changes-130}). It is set and was read off the data, so it is no passed prediction;
 it contradicts the orientation of H242 ($\hat A=-1$), a tension taken up below, and it is a placeholder until a coupling of the copies to the
-kernel fixes the sign. Its measurable form, $|U_{e1}|^2=0.68078$ ($0.64902$ for $\hat A=-1$), follows from $\theta_{12}$ and $\theta_{13}$ and is no
+kernel fixes the sign. Its measurable form, $|U_{e1}|^2=0.68153$ ($0.68078$ with $\lambda=\tfrac23$ in version 1.9.0, there $0.64902$ for $\hat A=-1$, not recomputed for the new value), follows from $\theta_{12}$ and $\theta_{13}$ and is no
 new test. H269 adds, not blind, that the tree phase $\pi/6$ is exactly the phase at which the copy
 currents represent the flavour algebra. The sign of $\delta_{\mathrm{CP}}$ in this model is not fixed (complex conjugation maps the data point to
-$-101.5^\circ$ with the same angles, H268). The whole strand is \Conditional: on the dictionary, the share $\tfrac23$, ``copy $=$ generation'' and
+$-101.5^\circ$ with the same angles, H268). The whole strand is \Conditional: on the dictionary, the normalisation $\lambda=1/\sqrt2$ of the copy currents (exchanged from the share $\tfrac23$; H569), ``copy $=$ generation'' and
 setting S$\hat A$; OP4 remains open.
 
 \paragraph{The bit as a position of the generations.} Take the edge currents as commutators of the generation fields, $Y_{ab}=\tfrac12[U_a,U_b]$

@@ -1014,16 +1014,21 @@ eindeutig eine Zuordnung (Z01): Die Störung liegt bei \(a=-30^\circ-x/2=-31{,}1
 (H264, Erkundung), allerdings unter der Lesart \glqq Kopie = Generation\grqq{}; diese folgt aus zwei bestehenden Setzungen zusammen, der Lage
 von \(\hat N\) (H173) und der Knotenkopie-Regel (H255) (H265, trägt teilweise). Dass \(-30^\circ\) im Fenster der Daten liegt, war seit H254
 bekannt; die Lage ist insofern nachträglich.
-\item \emph{Stärke.} Die drei Kopien bilden einen straffen Rahmen; in Anteils-Koordinaten wird jede Verschiebung um genau \(\tfrac23\) kleiner.
-Liest man die Massen am Überlapp und die Ströme am Anteil der Kopien ab, so folgt in führender Ordnung \(\kappa=2\sqrt{2/3}\,x\), für alle drei
-geprüften Kopplungen gleich (H261, trägt; drei von drei blinden Varianten im Kriterium). Gesetzt ist dabei die Anteils-Lesart mit dem Faktor
-\(\tfrac23\); er war seit H254 als passender Faktor bekannt. Sie ersetzt die frühere Regel, die die Stärke an \(\theta_{13}\) band; \(\theta_{13}\)
-ist damit eine Vorhersage.
+\item \emph{Stärke.} Die Stärke \(\lambda\) der Kopien-Ströme ist gesetzt (Z4). In Fassung 0.12.0 war es die Anteils-Lesart: Die drei Kopien bilden einen
+straffen Rahmen, in Anteils-Koordinaten wird jede Verschiebung um genau \(\tfrac23\) kleiner; liest man die Massen am Überlapp und die Ströme am Anteil der
+Kopien ab, so folgt in führender Ordnung \(\kappa=2\sqrt{2/3}\,x\), für alle drei geprüften Kopplungen gleich (H261, trägt; drei von drei blinden
+Varianten im Kriterium); der Faktor \(\tfrac23\) war seit H254 als passender Faktor bekannt. H569 (Runde v5-r83 \cite{layerv5r83}, widerlegt) zeigt, dass \(\tfrac23\)
+aus keiner Normierungsregel des Bestands folgt: Die Störung ist exakt \(P=\sqrt2\cdot\tfrac23\sum_k\Delta o_kL_k\); ohne Anteil geben die Regeln des Bestands
+\(\lambda=1\) (Knotenkopie, \(\theta_{13}\) bei \(+7{,}8\sigma\)), \(1/\sqrt2\) (Lie-normierte Ströme mit dem Überlapp, \(\theta_{13}\) bei \(-0{,}21\sigma\), alle drei Winkel
+innerhalb \(2\sigma\)) und \(\sqrt2\) (Prüfgleichung, \(+21\sigma\)). Auf Entscheidung des Autors vom 11.~Dezember 2026 gilt ab der nächsten Fassung
+\(\lambda=1/\sqrt2\) (\(\kappa=2\sqrt3\sin(x/2)=0{,}068545\)). \emph{Das ist ein Tausch einer Setzung, keine Herleitung, und nicht blind:} Die Wahl fiel, nachdem H569
+den Wert gegen die Messung gestellt hatte; für \(\theta_{13}\) ist der neue Wert deshalb keine Vorhersage im strengen Sinn. Die Zahl der Setzungen bleibt gleich.
 \end{itemize}
-Das volle Modell mit dieser Lage und Stärke gibt \(\sin^2\theta_{13}=0{,}02180\) (\(-1{,}22\sigma\)), \(\sin^2\theta_{12}=0{,}30405\)
-(\(+0{,}07\sigma\)), \(\sin^2\theta_{23}=0{,}49449\) (\(+1{,}44\sigma\)) und \(|\delta_{\rm CP}|=101{,}5^\circ\). Diese Variante war nicht blind;
+Das volle Modell mit dieser Lage und Stärke (\(\lambda=1/\sqrt2\)) gibt \(\sin^2\theta_{13}=0{,}02236\) (\(-0{,}21\sigma\)), \(\sin^2\theta_{12}=0{,}30288\)
+(\(-0{,}11\sigma\)), \(\sin^2\theta_{23}=0{,}49410\) (\(+1{,}42\sigma\)) und \(|\delta_{\rm CP}|=102{,}0^\circ\); mit \(\lambda=\tfrac23\) (Fassung 0.12.0) waren es \(0{,}02180\)
+(\(-1{,}22\sigma\)), \(0{,}30405\) (\(+0{,}07\sigma\)), \(0{,}49449\) (\(+1{,}44\sigma\)) und \(101{,}5^\circ\). Diese Variante war nicht blind;
 die blinden Varianten mit anderer Zuordnung oder Kraftlesart liegen bei \(\theta_{13}\) zwischen \(-0{,}98\sigma\) und \(-1{,}50\sigma\) und bei
-\(\theta_{12}\) zwischen \(+0{,}02\sigma\) und \(+0{,}32\sigma\). Das Vorzeichen von \(\delta_{\rm CP}\) legt dieses Modell nicht fest: Bei gleichen
+\(\theta_{12}\) zwischen \(+0{,}02\sigma\) und \(+0{,}32\sigma\) (mit \(\lambda=\tfrac23\) gerechnet). Das Vorzeichen von \(\delta_{\rm CP}\) legt dieses Modell nicht fest: Bei gleichen
 Winkeln geben Vorzeichen und Zuordnung von \(\hat N\) beide Vorzeichen (H265, H268).
 
 \paragraph{Das Vorzeichenbit ist eine benannte Setzung (H266 bis H269, H272).}
@@ -1042,12 +1047,12 @@ Vorzeichen \(s\) der Störung, die geladenen Leptonen haben für \(s=\pm1\) dies
 \(\sqrt m\ge0\) eingeschlossen, legt \(s\) fest. Einen Spiegel gibt es nicht: Keine einzelne Spiegelung eines Richtungspaars ist für alle Winkel
 eine Symmetrie der Feldgleichung der Kopien; von den 128 Vorzeichenmustern sind genau 16 Symmetrien. Exakt und für jeden Drehwinkel gilt aber für
 die drei Kopien \((X_0X_1)X_2=-\tau\,\kappa(\psi)\) mit der Kernphase \(\kappa=\exp(\theta G)\cdot1\). Daraus folgt eine Invariante, das Vorzeichen
-\(\hat A\) des geordneten Produkts der Kopien-Anteile \(F_k=\tfrac23o_kX_k\) gegen die Kernrichtung \(\kappa\); es hängt nicht von den
+\(\hat A\) des geordneten Produkts der Kopien-Ströme \(F_k=\lambda\,o_kX_k\) (positiver Faktor, in Fassung 0.12.0 \(\tfrac23\)) gegen die Kernrichtung \(\kappa\); es hängt nicht von den
 Einzelvorzeichen ab, ist unter allen 16 Symmetrien invariant und stimmt in allen acht geprüften Fällen mit dem Vorzeichen des Wörterbuchs (H269)
 überein. Die \emph{Setzung S\(\hat A\)} lautet \(\hat A=+1\): Das Produkt der Kopien zeigt in dieselbe Richtung wie der Kern, und dann ist \(s=+1\).
 Sie ist gesetzt, nicht hergeleitet, und nachträglich von den Daten abgelesen (die andere Orientierung verfehlt \(\theta_{13}\) um \(22\sigma\)); sie
 zählt nicht als bestandene Vorhersage und widerspricht der Orientierung aus H242 (\(\hat A=-1\)), eine offene Spannung. Ihre messbare Form ist
-\(|U_{e1}|^2=0{,}68078\) (für \(\hat A=-1\): \(0{,}64902\); TM1: \(\tfrac23\)); das ist kein neuer Test, weil es aus \(\theta_{12}\) und \(\theta_{13}\)
+\(|U_{e1}|^2=0{,}68153\) (mit \(\lambda=\tfrac23\) in Fassung 0.12.0: \(0{,}68078\), dort für \(\hat A=-1\): \(0{,}64902\), für den neuen Wert nicht neu gerechnet; TM1: \(\tfrac23\)); das ist kein neuer Test, weil es aus \(\theta_{12}\) und \(\theta_{13}\)
 folgt. Die Regel des Autors, dass offene Vorzeichen aus der finalen Feldgleichung folgen sollen, gilt weiter: S\(\hat A\) steht, bis eine Kopplung
 der Kopien an den Kern das Vorzeichen festlegt. Urteil: trägt teilweise; OP4 bleibt offen. Der Autor hat die Setzung am 29.~November 2026
 angenommen (Änderung gegenüber dem Register r80: Anhang~\ref{app:changes-0-6}). Bilanzen der Setzungen nach H262 und nach H265 halten fest,
@@ -1130,10 +1135,10 @@ Stärke in führender Ordnung und, exakt mit zwei Werkzeugen, die Spektrumsblind
 Vorzeichen je Lage (H293, H295), der Paritätssatz, die Bahn unter \(\Theta\) und das Spektrum von \(C(d)\) (H298 bis H300); numerisch folgt die
 Orthonormalität der Generationsrichtungen (H298).
 Gesetzt bleiben \(\hat N\) reell (H173), die Störebene \(G_{\rm anti}\), die Knotenkopie-Regel, das Wörterbuch Kopie\(\leftrightarrow\)Kante und mit
-ihm \glqq Kopie = Generation\grqq{}, die Anteils-Lesart \(\tfrac23\) und S\(\hat A\), unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N der Generationen, für die kein Grund gefunden ist und die
+ihm \glqq Kopie = Generation\grqq{}, die Normierung der Kopien-Ströme (\(\lambda=1/\sqrt2\) ab der nächsten Fassung, getauscht gegen die Anteils-Lesart \(\tfrac23\); H569) und S\(\hat A\), unter den Voraussetzungen von r82.15 gleichwertig mit der Lage N der Generationen, für die kein Grund gefunden ist und die
 von \(\hat N\) reell verschieden ist (H378);
 nachträglich gefunden sind die Familie in \(G_{\rm anti}\), die
-Fensterlage \(-30^\circ\), der Faktor \(\tfrac23\), \(\hat A=+1\) und die Lesart der beiden Faktoren eines \(\mathbb Z_3\). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
+Fensterlage \(-30^\circ\), der Faktor \(\tfrac23\) (und, nach dem Blick auf \(\theta_{13}\) gewählt, \(1/\sqrt2\)), \(\hat A=+1\) und die Lesart der beiden Faktoren eines \(\mathbb Z_3\). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
 
 \subsection{Vorhersagen dieser Fassung (Stand 10.~Dezember 2026)}
 \label{sec:predictions-0-12}
@@ -1151,7 +1156,7 @@ Stelle aus der minimalen Konstruktion ohne Gleichgewicht (k771 bis k775), das Bo
 die Asymptotik der Zielfüllung (k813); außerhalb des Registers bleibt nach der Regel des Autors die Vermutung von H333. Die
 Maschinenkonstanten sind unabhängig bestätigt, SymPy 23/23 PASS (k807) und 49/55 (k808; die sechs übrigen sind die exakten Werte gegen die dokumentierten Sampling-Werte) und Wolfram 36/36 PASS (check1 bis check5); die
 zwei Berichtigungen der Skript-Dokumentation (Gate-Lektüre, P5-Zuordnung) treffen keine Registerzeile. Prüfgröße, Stichtag und
-Entscheidungskriterium jeder Vorhersage stehen unverändert in ihren Vorab-Notizen \cite{predictions}; im Repository gilt als
+Für die vier Zeilen des vollen Mischungsmodells (\(\sin^2\theta_{12}\), \(\sin^2\theta_{13}\), \(\sin^2\theta_{23}\), \(|\delta_{\rm CP}|\)) gelten ab der nächsten Fassung die Werte mit \(\lambda=1/\sqrt2\) (Haupttext, Abschnitt zur Stärke; Tausch der Setzung Z4, nicht hergeleitet und nicht blind, Anhang~\ref{app:changes-next-z4}); die Tabellen dieser Fassung geben den veröffentlichten Stand mit \(\lambda=\tfrac23\) wieder und bleiben so der Test für künftige Messungen. Entscheidungskriterium jeder Vorhersage stehen unverändert in ihren Vorab-Notizen \cite{predictions}; im Repository gilt als
 Datum der Festschreibung der Commit der Vorab-Notiz, und jede Notiz nennt die Daten, die damals schon bekannt waren und deshalb
 nicht zählen. Das Register der Fassung 0.11.0 (Runde v5-r43, Stand 7.~Dezember 2026, Companion v5.12.0) steht unverändert in
 Anhang~\ref{sec:predictions-0-11}, die Register der älteren Fassungen in den Anhängen~\ref{sec:predictions-0-10} bis

@@ -12680,3 +12680,120 @@ R_{\rm glob}^{(v5\text{-}r82,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+% ============================================================================
+\clearpage
+\section*{v5-r83 Source-Only: The Seed List Ordered by Kind, the Strength \(\lambda\) Without a Normalisation Rule and the Exchange of the Setting Z4 (H569, k838, k843)}
+\addcontentsline{toc}{section}{v5-r83 Source-Only: Seed List by Kind, Strength \(\lambda\) Without a Normalisation Rule and Exchange of the Setting Z4 (H569, k838, k843)}
+\label{sec:v5-r83-seed-order-z4}
+% ============================================================================
+
+\paragraph{Purpose.}
+On 11 December 2026, after the publication of v5.13.0, the author asked to bring the number of inputs and settings of the model to a minimum.  Three items follow from this and are recorded here: the stocktaking of the seed list against the inputs of the register v5.13.0 with the order by kind (an exploration, k838), the test H569 on the strength \(\lambda=\tfrac23\) of setting Z4 (k839, advance note commit 9089dfda before the calculation, refuted), and the exchange of setting Z4 for the next version (decision of the author, calculation k843).  The layer contains no calculation of its own beyond what is quoted from k838, k839 and k843.
+
+\noindent\textbf{Source-only status.}
+This v5-r83 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) and of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) are not touched: no row moves, no value moves, and the machine form \texttt{register\_\allowbreak v5\_\allowbreak 13\_\allowbreak 0.json} and the model file \texttt{k525\_\allowbreak modell.py} stay frozen.  The new values of Section~v5-r83.3 apply from the next register on; that register is built as a round of its own at the time of publication.  H569 is an exploration H-number like H538 and H539, not a register row.
+
+\subsection*{v5-r83 strand: seed list, strength \(\lambda\) and exchange of Z4}
+\label{subsec:v5-r83-strand}
+
+\paragraph{Stocktaking v5-r83.1 (k838, exploration without advance note, folder \texttt{seed\_\allowbreak minimum\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 11/}; dated 11 December 2026).}
+Question: which entries of the seed list does the register v5.13.0 really need, which inputs does it use that the list does not count, where does the list count the same thing twice, and which remainders were never tested?  No test and no verdict by a criterion; the seed list was not changed by the stocktaking itself.
+\emph{Result (order by kind, decision of the author after the stocktaking):} three \emph{measured numbers} are the only freely continuous quantities: \(\varphi=0.0395773\) (Z3) and \(m_\tau\) (Z6), together equivalent to \(m_e\) and \(m_\mu\) (\(\varphi\) is at fixed \(K\) a function of \(m_e/m_\mu\); in the mixing rows \(m_\tau\) acts only through ratios), and \(\Delta m^2_{31}\) (Z7, the scale of the neutrinos, all neutrino masses \(\propto\sqrt{\Delta m^2_{31}}\)); \(m_Z\) enters \(m_W\) (elasticity \(1\)) and is read as the unit of mass, not counted.  Three \emph{fixed values with a set reading} are no free numbers: Z1 (\(\beta_{\rm sym}=0.5494056\), computed from S2; set is the pair of counts, H519, H520), Z2 (\(K=\tfrac23\), follows from S1 on the core, H386; set is one sign) and Z4 (\(\lambda=\tfrac23\), the frame constant of the three copies, H261, H379; set is the share reading).  One bit (B4) and eight settings remain as before.  In addition the register uses \(13\) premises without a seed number (P1 to P13: for example \(\Omega_M=\beta^2\) (H96), \(\cot\theta_W=\gamma_L\) (H15), \(\Phi_e=\pi/4-\gamma_M/2\) (H102), \(|U_{e2}|^2=\beta^2\) (H9), the Brannen form of both sectors with the assignment H99, ``currents only'' (H500 to H511), the fitted \(x_{\rm H176}=0.04478\), measured angles as input in \(m_\beta\), \(m_{\beta\beta}\), H9 and K2-minimal, the placeholders CT-001, CT-002, CT-004, V1); S10 enters no row of the register, S6 and S8 enter no numerical row.  Two name collisions (``S1'' and ``C1'') are noted.
+H569 is not part of this stocktaking, but it follows it.  k838 further gives: \(m_\beta\) with the \(|U_{ei}|^2\) of the full model is \(8.8264\) meV instead of \(8.8677\) meV (the register uses measured angles; the register stays unchanged), \(m_{\beta\beta}\) with free Majorana phases \(1.269\) to \(3.970\) meV instead of \(1.285\) to \(4.004\) meV.
+\emph{Reading and limits:} an exploration; the short form \textbf{6 numbers, 1 bit, 8 settings} stays the yardstick of the tests, the new order is a rearrangement, not a derivation, no entry fell.  A further reduction below three measured numbers is possible only if \(\varphi\) or a scale is derived.
+
+\paragraph{Test H569 / v5-r83.2 (OP4, k839, \texttt{k839\_\allowbreak staerke\_\allowbreak normierung.py}, \texttt{k839b\_\allowbreak gegenprobe.wl}; folder \texttt{staerke\_\allowbreak normierung\_\allowbreak h569/}; advance note \texttt{Vorab\_\allowbreak H569\_\allowbreak Staerke\_\allowbreak Normierung.md} commit 9089dfda before the calculation; dated 11 December 2026).  Refuted by the advance rule.  Part T1 exact and not blind, parts T2 and T3 blind.}
+Question: does the share \(\lambda=\tfrac23\) of setting Z4 follow from a normalisation rule of the stock?
+\emph{Result:} T1 (exact, two tools): the perturbation of the register is exactly \(P=\sqrt2\cdot\tfrac23\cdot\sum_k\Delta o_k\,L_k\) with \(L_k=i(E_{ab}-E_{ba})\), \(a<b\), the edge opposite to site \(k\) (of \(48\) assignments exactly one fits, the assignment Z01 of the register in new notation); \(\lambda_R\) depends on no rule on \(x\).  The rules: R0 share reading (register) \(\tfrac23\); R1 node copy without share (H255, H258) \(1\); R2 Lie-normalised currents with the overlap (H264) \(1/\sqrt2\); R3 check-equation normalisation (H293) \(\sqrt2\); R4 same Frobenius norm as the shift of the Brannen matrix \(\rho/\sqrt2\), at \(K=\tfrac23\) equal to \(1/\sqrt2\) (no source in the stock); R5 Frobenius-normalised currents \(\tfrac12\); R2a, R3a, R5a with the share: \(\sqrt2/3\), \(2\sqrt2/3\), \(\tfrac13\).  R2 and R4 coincide: with Lie-normalised currents and the overlap the current perturbation has exactly the size by which the Brannen matrix \(C\) moves under the offset \(x\), \(\|P\|_F=\|C(\delta_{\rm tree}-x)-C(\delta_{\rm tree})\|_F=2\sqrt3\,\rho\sin(x/2)\).  The factor \(\sqrt2\) in R0 is \(\|L_k\|_F\), so \(\lambda=\tfrac23\) is the pure frame number; it is numerically equal to the Brannen factor \(\sqrt{6K-2}\), a common origin is not shown.
+T2 (blind; the mass fit repeated for each \(\lambda\), all fits succeed; measured values as in H261: \(\sin^2\theta_{12}=0.3036\pm0.0064\), \(\sin^2\theta_{13}=0.02248\pm0.00056\), \(\sin^2\theta_{23}=0.470\pm0.017\)): R1 and R3 are excluded (\(\theta_{13}\) \(+7.8\sigma\) and \(+21\sigma\)); \(\lambda=\tfrac23\) gives \(\sin^2\theta_{13}=0.021797\) (\(-1.22\sigma\)), \(\lambda=1/\sqrt2\) gives \(0.022364\) (\(-0.21\sigma\)) with all three angles within \(2\sigma\); backwards \(\theta_{13}\) meets the measured value at \(\lambda=0.7152\), the \(1\sigma\) band is \(\lambda\in[0.6755;\,0.7541]\), the \(2\sigma\) band \([0.6349;\,0.7922]\); \(\tfrac23\) lies just outside the \(1\sigma\) band.  The advance expectation for \(1/\sqrt2\) (\(\theta_{13}\) about \(+3.7\sigma\)) was wrong; the calculation gives \(-0.21\sigma\).
+T3 (blind): the rotation form \(X=\mathrm{ad}(C_0)^{-1}P\) is exactly linear in \(\lambda\), the eigenvalues of \(X/x\) are \(\{-m,0,+m\}\); hits in the set \(S\) occur for \(\lambda=\tfrac12,\,1/\sqrt2,\,1\) in the limit \(x\to0\), not for \(\tfrac23\); they follow from linearity and single out nothing, and for \(\tfrac23\) no variant has a hit.  \(24\) PASS, \(0\) FAIL; Wolfram exact, identical.
+\emph{Verdict by the advance rule: refuted} (no rule except R0 gives exactly \(\tfrac23\), T3 does not single out \(\tfrac23\)); addendum as foreseen: R2 without a share gives \(\lambda=1/\sqrt2\), lies within \(2\sigma\) in all three angles and is an open alternative.
+\emph{Reading and limits:} derived (exact, two tools): the notation of the perturbation, all \(\lambda_R\), R2 \(=\) R4 at \(K=\tfrac23\), linearity of \(X\).  Set (unchanged): the share reading (Z4), the assignment Z01 (B4), linearity and ``currents only'' (P2), tree undisturbed (S3).  Determined backwards: the \(\lambda\) band from \(\theta_{13}\); that \(1/\sqrt2\) lies in it is compatibility, not a test.  After the fact: the reading R4 (``the current perturbation is as large as the shift of the Brannen matrix'') for \(\lambda=1/\sqrt2\); it needs no frame factor and no asymmetry between mass and current, but it is again a set normalisation.  Limits: the list of rules is finite and chosen by the author of the test; the \(\sigma\) values as in H261 (\(\theta_{23}\) from k257); the sign assignment in T1 was found by a search over \(48\) cases.
+
+\paragraph{Exchange of the setting Z4 / v5-r83.3 (decision of the author of 11 December 2026; calculation k843, \texttt{k843\_\allowbreak register\_\allowbreak zeilen\_\allowbreak lambda.py}, output \texttt{k843\_\allowbreak out.txt}; folder \texttt{z4\_\allowbreak setzungstausch\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 11/}).}
+After the result of H569 the author decided to take over \(\lambda=1/\sqrt2\) instead of \(\tfrac23\) \emph{from the next version on} (``we take it over like this, it fits better, we adjust the whole system afterwards'').  \textbf{This is an exchange of a setting by the author, not a derivation, and it is not blind:} H569 had shown that neither \(\tfrac23\) nor \(1/\sqrt2\) follows from the stock; the new rule (Lie-normalised edge currents with the overlap, \(P=\sum_k\Delta o_k L_k\), \([L_a,L_b]=i\epsilon_{abc}L_c\), H264, H569 rule R2; equivalent: the current perturbation is as large as the shift of the Brannen matrix at \(K=\tfrac23\), R4) is again a normalisation, hence again a setting.  The choice fell \emph{after} the distances to the measured values were known: \(1/\sqrt2\) lies \(1.0\sigma\) closer to the measurement at \(\theta_{13}\) than \(\tfrac23\).  The new values are therefore \emph{no test against today's data} for \(\theta_{13}\) and \(\theta_{12}\), and for \(\theta_{13}\) no prediction in the strict sense (chosen afterwards); the other three quantities follow with it.  Only measurements after the version in which the new setting is published for the first time count as a test.  The reason of the change is the choice of the author (simplification of the setting: no asymmetry between mass and current, no frame factor), neither an error of the old row nor a progress of the model in the sense of a derivation.  The number of seed entries stays the same (\(6\) numbers, \(1\) bit, \(8\) settings); Z4 is restated (value \(1/\sqrt2\), setting ``Lie-normalised edge currents with the overlap'' instead of the share reading), its history \(\tfrac23\) stays in the entry.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+quantity (full model) & v5.13.0 (\(\lambda=\tfrac23\)) & next version (\(\lambda=1/\sqrt2\)) & distance to the measurement, old \(\to\) new\\
+\midrule
+\(\sin^2\theta_{12}\) & \(0.304046\) & \(0.302881\) & \(+0.07\sigma\to-0.11\sigma\)\\
+\(\sin^2\theta_{13}\) & \(0.021797\) & \(0.022364\) & \(-1.22\sigma\to-0.21\sigma\)\\
+\(\sin^2\theta_{23}\) & \(0.494488\) & \(0.494101\) & \(+1.44\sigma\to+1.42\sigma\)\\
+\(|\delta_{CP}|\) & \(101.51^\circ\) (mirror \(258.49^\circ\)) & \(102.04^\circ\) (mirror \(257.96^\circ\)) & ---\\
+\(|U_{e1}|^2\) (no register value, reading S\(\hat{\rm A}\)) & \(0.680785\) & \(0.681529\) & ---\\
+\(\kappa=2\sqrt3\sin(x/2)\) & \(0.064625\) & \(0.068545\) & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The \(\sigma\) values are those of H261.  The other \(23\) rows of the register do not depend on Z4 (neutrino masses, \(\sum m_\nu\), \(m_\beta\), \(m_{\beta\beta}\) (they use measured angles), \(m_W\), \(\Omega_m\), \(m_\tau\), H9, H176, H207, K2-minimal, H42/H46, H105); the position \(a=-30^\circ-x/2\) stays.
+\emph{Consequences and limits:} (i) The register v5.13.0 and all earlier registers stay unchanged and stay visible with the old values (\(0.30405\), \(0.02180\), \(0.49449\), \(101.5^\circ\)); if a future measurement falls in favour of \(\tfrac23\), that counts for the old version.  (ii) The removal of the bit B1 (H450, H451) depends on ``linear in \(o\)'' and S3, not on the factor \(\tfrac23\), and stays valid, since the new rule is also linear in \(o\).  (iii) H496: \(\rho^2=1-\kappa^2/3\) holds with the new \(\kappa\) (\(\rho=0.99922\) instead of \(0.99930\)).  (iv) Tests that used \(\lambda=\tfrac23\) as input (H261 ff., H446 to H451, H496 to H511) stay as calculations of the old setting (append-only); their structural statements (position, plane, ``currents only'', orbit) do not depend on the factor, numbers with \(\kappa=0.064625\) apply to v5.13.0.  (v) Calculations for the next version set \(\lambda=1/\sqrt2\) in the parameters.  (vi) What stays open: a derivation of the normalisation from an action (H258); the separation of the two values by data (\(\theta_{13}\): \(1.0\sigma\); \(\theta_{12}\) with JUNO: \(0.18\sigma\)).  The old value \(\tfrac23\) is not to be confused with the Koide value \(K=\tfrac23\) (Z2), which is unchanged.
+
+\subsection*{v5-r83 frames}
+\label{subsec:v5-r83-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+stocktaking (k838) & bookkeeping of inputs; \(m_\beta\) and \(m_{\beta\beta}\) in the register formulas, no frame translation & measured angles only as register inputs\\
+\midrule
+H569 (strength \(\lambda\)) & algebraic statements in the mass and current picture of the full model, no frame translation; angles are read in the matter frame M as in the register & measured mixing angles as comparison (T2), not as input of a rule\\
+\midrule
+exchange of Z4 (k843) & as H569; the full model with \(\lambda=1/\sqrt2\) in the same readout as the register & the \(\sigma\) values of H261; no new data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r83 status}
+\label{subsec:v5-r83-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r83\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; \texttt{register\_\allowbreak v5\_\allowbreak 13\_\allowbreak 0.json} and \texttt{k525\_\allowbreak modell.py} frozen; no new prediction in this layer\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged in number; ordered by kind (\(3\) measured numbers, \(3\) fixed values with a set reading, \(1\) bit, \(8\) settings, \(13\) premises of the register without a seed number); Z4 exchanged, not removed\\
+stocktaking (k838) & exploration, no verdict; \(m_\beta\) with the angles of the full model \(8.8264\) meV instead of \(8.8677\) meV, register unchanged\\
+H569 (strength \(\lambda\), OP4) & refuted: \(\lambda=\tfrac23\) follows from no normalisation rule of the stock; the rule without a share gives \(1/\sqrt2\) (\(\theta_{13}\) \(-0.21\sigma\), all angles within \(2\sigma\)); \(24\) PASS, \(0\) FAIL\\
+exchange of Z4 (decision of the author) & \(\lambda=1/\sqrt2\) from the next version on; an exchanged setting, not derived, not blind (choice after the look at \(\theta_{13}\)); for \(\theta_{13}\) no prediction in the strict sense; register v5.13.0 with \(\tfrac23\) stays the test against future measurements\\
+OP4 and OP1 to OP5, C5, C6/T2 & open; next round v5-r84\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r83 notes}
+\label{subsec:v5-r83-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{seed\_\allowbreak minimum\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 11/\allowbreak} (stocktaking, k838), \texttt{staerke\_\allowbreak normierung\_\allowbreak h569/\allowbreak} (H569, k839, k839b, advance note commit 9089dfda before the calculation), \texttt{z4\_\allowbreak setzungstausch\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 11/\allowbreak} (exchange of Z4, k843).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (section ``order by kind'' and the log).
+Tools: Python (the model k525 with the mass fit repeated per \(\lambda\); \(24\) PASS, \(0\) FAIL in k839) as the main computation, Wolfram Language as the independent cross-check of the norms, the \(\lambda_R\) and the closed form of \(X\) in H569; Qiskit not used (no circuit), the HDL/MMA comparison is not applicable, no stored MMA receipts were retrieved.  Model attribution: hypothesis, criteria, verdict and the exchange of Z4 by decision of the author with Claude Fable 5.2; calculations k838, k839 and k843 and the extracts of the stocktaking by Claude Sonnet (subagents resp.\ directly in the thread); text of this layer and bookkeeping Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits: the stocktaking is an exploration without advance note; the rule list of H569 is finite; the values of the exchange are a calculation of the full model, not a measurement comparison with new data.  The layer was not built with LaTeX in the cloud container.
+\par}
+
+\subsection*{v5-r83 ledger and guard update}
+\label{subsec:v5-r83-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r83}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r83,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r83}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

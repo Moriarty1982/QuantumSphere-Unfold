@@ -8,6 +8,50 @@ gegenüber der vorigen Fassung geändert hat, mit Begründung, und gibt die frü
 Alle Fassungen bleiben unter der Concept-DOI \href{https://doi.org/10.5281/zenodo.24405552}{doi:10.5281/zenodo.24405552} sichtbar. Maßgeblich bleibt
 der Companion; er ist append-only, Korrekturen stehen dort in neuen Runden.
 
+\subsection{Nächste Fassung (in Vorbereitung), gegenüber Fassung 0.12.0}
+\label{app:changes-next-z4}
+
+Dieser Abschnitt ist ein Entwurf und gehört zu keiner veröffentlichten Fassung. Er führt den Haupttext gegenüber Fassung 0.12.0
+(Companion v5.13.0, Version-DOI \href{https://doi.org/10.5281/zenodo.25072237}{doi:10.5281/zenodo.25072237}; Preprint 0.12.0
+\href{https://doi.org/10.5281/zenodo.25072236}{doi:10.5281/zenodo.25072236}) auf die Companion-Runde v5-r83 \cite{layerv5r83} nach. Die DOIs der veröffentlichten
+Fassungen ändern sich nicht.
+
+\paragraph{Neu.}
+\begin{itemize}
+\item \emph{Seed-Liste nach Art geordnet} (Bestandsaufnahme k838, Runde v5-r83; Erkundung ohne Vorab-Notiz, kein Urteil): Die Liste der Setzungen wurde gegen die
+Eingaben des Registers v5.13.0 abgeglichen und nach Art geordnet: drei Messzahlen (\(\varphi\), \(m_\tau\), \(\Delta m^2_{31}\); \(m_Z\) als Einheit), drei feste Werte mit
+gesetzter Lesart (\(\beta_{\rm sym}\), \(K=\tfrac23\), die Stärke \(\lambda\)), ein Bit (B4) und acht Setzungen, dazu 13 Prämissen des Registers, die die Liste bisher nicht zählte. Die Zahl
+der Einträge ist gleich geblieben, kein Eintrag ist gefallen. \(m_\beta\) wäre mit den Winkeln des vollen Modells \(8{,}826\)\,meV statt \(8{,}868\)\,meV (nur Erkundung, das Register bleibt).
+\item \emph{H569: Die Stärke \(\lambda=\tfrac23\) folgt aus keiner Normierungsregel des Bestands} (OP4, Runde v5-r83; Vorab-Notiz vor der Rechnung, widerlegt): Die Störung ist exakt
+\(P=\sqrt2\cdot\tfrac23\sum_k\Delta o_kL_k\); ohne Anteil geben die Regeln des Bestands \(\lambda=1\) (\(\theta_{13}\) bei \(+7{,}8\sigma\)), \(1/\sqrt2\) (Lie-normierte Ströme mit dem Überlapp,
+\(\theta_{13}\) bei \(-0{,}21\sigma\), alle Winkel innerhalb \(2\sigma\)) und \(\sqrt2\) (\(+21\sigma\)); rückwärts aus \(\theta_{13}\) folgt \(\lambda=0{,}7152\) mit dem \(1\sigma\)-Band \([0{,}6755;\,0{,}7541]\), in dem
+\(\tfrac23\) nicht liegt (\(-1{,}22\sigma\)). 24 Prüfungen bestanden, Wolfram-Gegenprobe stimmt überein.
+\end{itemize}
+
+\paragraph{Korrigiert/Geändert.}
+\begin{itemize}
+\item \emph{Setzung Z4 getauscht} (Entscheidung des Autors vom 11.~Dezember 2026, Rechnung k843; Begründung: \emph{Wahl des Autors}, weder Fehler noch Modellfortschritt im Sinn einer Herleitung): Ab dieser
+Fassung gilt \(\lambda=1/\sqrt2\) (Lie-normierte Kantenströme mit dem Überlapp) statt des Anteils \(\tfrac23\) (Anteils-Lesart, Fassung 0.12.0); gleichwertig ist die Aussage, dass die Strom-Störung so groß ist wie die
+Verschiebung der Brannen-Matrix bei \(K=\tfrac23\) (\(\kappa=2\sqrt3\sin(x/2)=0{,}068545\) statt \(0{,}064625\)). Werte des vollen Modells, alt (\(\tfrac23\)) \(\to\) neu (\(1/\sqrt2\)):
+\(\sin^2\theta_{12}\) \(0{,}304046\to0{,}302881\) (\(+0{,}07\sigma\to-0{,}11\sigma\)), \(\sin^2\theta_{13}\) \(0{,}021797\to0{,}022364\) (\(-1{,}22\sigma\to-0{,}21\sigma\)),
+\(\sin^2\theta_{23}\) \(0{,}494488\to0{,}494101\) (\(+1{,}44\sigma\to+1{,}42\sigma\)), \(|\delta_{\rm CP}|\) \(101{,}51^\circ\to102{,}04^\circ\) (Spiegelwert \(258{,}49^\circ\to257{,}96^\circ\)),
+\(|U_{e1}|^2\) \(0{,}680785\to0{,}681529\). Die übrigen 23 Registerzeilen hängen nicht an Z4.
+\emph{Ehrliche Kennzeichnung:} Das ist ein \emph{Tausch einer Setzung durch den Autor, keine Herleitung} (H569: weder \(\tfrac23\) noch \(1/\sqrt2\) folgt aus dem Bestand), und er ist
+\emph{nicht blind}: Die Wahl fiel, nachdem H569 den Wert gegen die Messung gestellt hatte (\(\theta_{13}\) liegt bei \(1{,}0\sigma\) näher an der Messung). Für \(\theta_{13}\) und \(\theta_{12}\) ist der neue Wert keine Vorhersage
+im strengen Sinn (nachträglich gewählt), und die übrigen zwei Größen folgen mit. Als Test zählen nur Messungen nach der Fassung, in der die neue Setzung erstmals veröffentlicht ist.
+Die Zahl der Setzungen bleibt gleich (sechs Zahlen, ein Bit, acht Setzungen). Die Fassung 0.12.0 (\href{https://doi.org/10.5281/zenodo.25072236}{doi:10.5281/zenodo.25072236}) mit den alten Werten
+(\(0{,}30405\), \(0{,}02180\), \(0{,}49449\), \(101{,}5^\circ\)) bleibt als festgeschriebene Vorhersage stehen und zählt als Test gegen künftige Messungen; fällt eine solche Messung zugunsten von \(\tfrac23\) aus,
+zählt das für die alte Fassung. Zurückgezogen: keine Aussage; die Werte des Registers v5.13.0 in Abschnitt~\ref{sec:predictions-0-12} bleiben unverändert.
+\end{itemize}
+
+\paragraph{Register.}
+Das Register v5.13.0 (Stand 10.~Dezember 2026) und alle früheren bleiben unverändert und stehen mit ihren Werten in den Abschnitten~\ref{sec:predictions-0-12} und \ref{sec:predictions-0-11} ff.
+Die neuen Werte gelten erst ab dem nächsten Register, das als eigene Companion-Runde gebaut wird.
+
+\paragraph{Seed-Liste.}
+Unverändert in der Zahl: sechs Zahlen, ein Bit (B4) und acht strukturelle Setzungen; Z4 ist neu gefasst (Wert \(1/\sqrt2\), Setzung \glqq Lie-normierte Kantenströme mit dem Überlapp\grqq{} statt der Anteils-Lesart),
+kein Eintrag fällt. OP1 bis OP5, C5 und C6/T2 bleiben offen, kein Guard ist aufgehoben.
+
 \subsection{Stand v5-r78 gegenüber Fassung 0.11.0}
 \label{app:changes-next}
 
