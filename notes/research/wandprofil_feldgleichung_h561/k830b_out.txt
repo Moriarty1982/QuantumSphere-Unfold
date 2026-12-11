@@ -1,0 +1,25 @@
+k830b: Wolfram-Gegenprobe zu H561 (Kurzfassung k830b_gegenprobe_kurz.wl), ausgefuehrt im Wolfram-Evaluator am 11.12.2026,
+Ausgabe von Hand uebertragen. Die lange Datei k830b_gegenprobe.wl (Sedenionen-Teil I) wurde nicht ausgefuehrt; Teil a im
+16-dimensionalen Raum ist damit nur numerisch (Python) geprueft, das 2x2-Bild exakt.
+
+Warnung des Evaluators (harmlos, lokale Definitionen): Symbol::undefined2: Global symbols "M, V, Tc, P1, ..." are undefined.
+
+P1, kappa^2 = 5, omega = 1:  T_bb(Delta = 2 ArcTan[mu]) = 0 (exakt);  T_aa dort = 4/Sqrt[5];  T_ba(Delta) = (-2 - I) Sin[Delta/2]
+P1, kappa^2 = 8, omega = 1:  T_bb(Delta = 2 ArcTan[mu]) = 0 (exakt);  T_aa dort = Sqrt[2];    T_ba(Delta) = (-1 - I) Sin[Delta/2]
+  -> Zweigwechsel (W1-B2) bei Delta = 2 ArcTan[mu/omega]; Reflexion (T_ba) verschwindet nur bei Delta = 0 mod 2 Pi. Wie Python.
+
+P2 (Rampe), kappa^2 = 5: Wurzel T_bb = 0 bei (d, K_rho) = (7.9296160, 0.21376545); Wurzel T_aa = 0 bei (7.9296160, -0.21376545)
+P2 (Rampe), kappa^2 = 8: Wurzel T_bb = 0 bei (d, K_rho) = (3.8424543, 0.81281769); Wurzel T_aa = 0 bei (3.8424543, -0.81281769)
+  -> wie Python (7.92962, 0.21377) und (3.84245, 0.81282).
+
+c1 (K_rho = 2, d = Log[3]/2): kappa^2 = 5: |T_ba/T_bb| = 5.39653000682, |T_ab/T_aa| = 0.602865038657
+                               kappa^2 = 8: |T_ba/T_bb| = 1.87105226513, |T_ab/T_aa| = 0.500455978572
+  -> wie Python (5,40; 0,60; 1,87; 0,50). Kein Treffer.
+
+c2 (K_rho = 2, d in [0.05, 4 Pi], NMinimize, DifferentialEvolution):
+  kappa^2 = 5: min |T_bb| = 0.0805, min |T_aa| = 1.0987, min |T_ba| = 0.1117
+  kappa^2 = 8: min |T_bb| = 0.2756, min |T_aa| = 1.0487, min |T_ba| = 0.0707
+  -> keine Nullstelle bei K_rho = 2 fuer irgendeine Tiefe. Wie Python (0 Nullstellen).
+
+Symbolisch: M^2 = diag(-k^2/4 + (w + I tp/2)^2, dasselbe) (zweiter Eintrag als -k^2/4 - (tp - 2 I w)^2/4 ausgegeben, identisch);
+Det M = (k - I tp - 2 w)(k + I tp + 2 w)/4 = -((2w + I tp)^2 - k^2)/4, passt zum Faktor aus H554.

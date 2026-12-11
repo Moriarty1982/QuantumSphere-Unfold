@@ -1,0 +1,377 @@
+====================================================================================================
+k830 (Test H561): Wandprofil in der Feldgleichung D_theta
+====================================================================================================
+               total        used        free      shared  buff/cache   available
+Mem:           16087         380       15700          15         230       15707
+Swap:              0           0           0
+
+PASS  J^2 = 1 (J=-L8R8): 0.000e+00
+PASS  A,C Projektoren, A+C=1, AC=0: 0.000e+00
+PASS  L8^2 = -1: 0.000e+00
+   rank A = 14, rank C = 2
+
+====================================================================================================
+--- Teil a: Reduktion, Sektor U, Theta'-Term ---
+PASS  tr P_U = 12 (alle Paare, Faelle): 1.421e-14
+PASS  P_U idempotent: 3.553e-15
+PASS  [P_U, Theta'-Term L8 L8 G] = 0 und [P_U, M(Theta')] = 0 (Theta' in {0, .7, -1.3, 1.9, 3.3}): 7.387e-15
+PASS  I_w^2 P_U = -P_U: 1.421e-14
+PASS  [G, P_U] = 0: 2.820e-16
+PASS  G P_U = +(1/2) L8 P_U (G P_U = -(1/2) L8 P_U: Rest 1.0, daher s = +1): 7.105e-15
+PASS  M P_U = [(w + i Theta'/2) J_m + (kappa/2) I_w] P_U   (Vorzeichen s = +1): 2.345e-14
+   Gegenform (w - i Theta'/2) J_m ...: Rest 3.300e+00  (muss > 0 sein, sonst Vorzeichen nicht bestimmt)
+PASS  Gegenform s = -1 ist falsch (Rest > 1e-3): 0.000e+00
+PASS  det M|_U = (((2w + i Theta')^2 - kappa^2)/4)^6 (H554-Faktor): 3.562e-15
+   TATSAECHLICHE FORM auf U:  M(rho) = (omega + i*s*Theta'/2) J_m + (kappa/2) I_w  mit s = +1   (J_m = i L8, I_w = L8 (K L(n_l)+K_perp L(n_m)) G /(kappa/2))
+   Theta'-Term: L8 (Theta' L8) G = -Theta' G;  auf U ist G = +(1/2) L8 = -(i/2) J_m, also -Theta' G|_U = +(i Theta'/2) J_m
+PASS  U unabhaengig von omega: 3.553e-15
+PASS  U unabhaengig von |kappa| (feste Richtung): 2.887e-15
+PASS  U hat den Raum Rang 12 und haengt vom Profil Theta(rho) nicht ab (Theta'-Term kommutiert mit P_U fuer jedes Theta'): 7.387e-15
+   U haengt von der Richtung (K,K_perp)/kappa ab: ja (|P_U(1,-.5)-P_U(1,.5)| = 8.000e-01; wie k825)
+
+   2x2-Reduktion (sechs Bloecke):
+PASS  J_m e2 = -e2 (e2 = -I_w e1): 0.000e+00
+PASS  I_w e2 = +e1: 1.665e-16
+   Konditionszahl der Basis B (16x12): 1.0000
+PASS  J_m B = B blk(sigma_z): 0.000e+00
+PASS  I_w B = B blk(eps), eps = [[0,1],[-1,0]]: 1.665e-16
+PASS  S(theta) B = B blk(diag(e^{-i theta/2}, e^{+i theta/2}))  (theta = 0.9, -2.3): 1.241e-16
+   S(Delta) auf U im 2x2-Bild:  S(Delta) = exp(-i s Delta sigma_z/2) = diag(e^{-i Delta/2}, e^{+i Delta/2})  (s = +1); S(2 pi) = -1 auf U (Spinor)
+PASS  S(2pi) B = -B: 1.740e-16
+PASS  P3 (Delta=1.3, w=0.7, Intervall [-3,3]): T16 B = B blk(T2) (Uebertragungsmatrix 16-dim auf U = 6 mal 2x2; Rest waechst e^(2.18*6), daher kurzes Intervall): 4.853e-11
+PASS  P3 (Delta=4.0, w=0.4, Intervall [-3,3]): T16 B = B blk(T2) (Uebertragungsmatrix 16-dim auf U = 6 mal 2x2; Rest waechst e^(2.18*6), daher kurzes Intervall): 1.437e-11
+PASS  P1-Sprung: exp(i s Delta sigma_z/2) = S(-Delta) im 2x2-Bild: 0.000e+00
+
+   Wirkung des Theta'-Terms (-Theta' G) auf Rest (4-dim) und Kern/Faktoren:
+   Eigenwerte G (gesamt, mit Vielfachheit): {(-0-1.5j): 1, (-0-0.5j): 7, (-0+0.5j): 7, (-0+1.5j): 1}
+   Eigenwerte G auf Rest (G P_Rest): [-0.-1.5j  0.-0.5j -0.+0.j   0.+0.5j  0.+1.5j]
+   Eigenwerte G auf A-Bild: [0.-0.5j 0.+0.j  0.+0.5j] ; auf C-Bild (Kern-Raum): [0.-1.5j 0.+0.j  0.+1.5j]
+   Kern von G (Theta'-Term): dim ker G = 0  (Theta'-Term ist invertierbar, hat keinen Kern)
+PASS  [G, P_Rest] = 0 (Rest invariant unter dem Theta'-Term): 0.000e+00
+   M|_Rest(Theta') = BR^H M BR, Eigenwerte (omega=1, K=2, K_perp=1, kappa^2=5):
+     Theta'=+0.00:  [-2.17945-0.j -2.17945+0.j  2.17945+0.j  2.17945+0.j]   |Invarianzrest| = 2.7e-15  |det M_Rest| = 22.5625
+     Theta'=+0.70:  [-2.15727-0.53776j -2.15727+0.86224j  2.15727+0.53776j  2.15727-0.86224j]   |Invarianzrest| = 2.7e-15  |det M_Rest| = 26.6788
+     Theta'=-1.30:  [-2.1031-1.60907j -2.1031+0.99093j  2.1031-0.99093j  2.1031+1.60907j]   |Invarianzrest| = 2.7e-15  |det M_Rest| = 37.9003
+     Theta'=+1.90:  [-2.01725-1.42906j -2.01725+2.37094j  2.01725-2.37094j  2.01725+1.42906j]   |Invarianzrest| = 2.7e-15  |det M_Rest| = 59.2243
+     Theta'=+3.30:  [-1.71764-2.33938j -1.71764+4.26062j  1.71764+2.33938j  1.71764-4.26062j]   |Invarianzrest| = 2.7e-15  |det M_Rest| = 177.7518
+   Spektrum M|_Rest bei Theta'=0: +-sqrt(omega^2+3 kappa^2/4) = +-2.179449 (je 2-fach); mit Theta' != 0 spalten die Eigenwerte (+-1/2, +-3/2 von G): Imaginaerteile um +-Theta'-Vielfache verschoben
+   min |det M_Rest| im Scan = 0.0518
+PASS  Rest bleibt invertierbar im Scan omega in (.2,3), kappa in (.5,6), Theta' in (-6,6) (min |det| > 1e-3): 0.000e+00
+   ==> Teil a: Vorzeichen s = +1; die Form (omega + i Theta'/2) J_m + (kappa/2) I_w aus dem Vorab gilt mit +.
+
+====================================================================================================
+--- Teil b: 2x2-System, Profile P1-P4, W1/W2 ---
+   --- Kontrollen P1 (geschlossen) gegen Vorab-Formel Delta = 2 arctan(mu/omega) ---
+   kappa^2=5: Vorab-Formel Delta = 0.9272952180; W1-B2 (links b, rechts a): Nullstelle 0.9272952180 (|F|=1.4e-17); W1-B (links a, rechts b): 5.3558900892 = 2pi - Vorab (5.3558900892), |F|=1.4e-17
+PASS  P1 kappa^2=5: Nullstelle von B2 = 2 arctan(mu/omega) (Vorab-Handformel): 1.110e-16
+PASS  P1 kappa^2=5: Nullstelle von B = 2 pi - 2 arctan(mu/omega): 0.000e+00
+        W1-A (reflexionsfrei) P1: min |F_A| im Scan (0,2pi) = 5.000e-03 (nur Delta = 0 mod 2 pi)
+PASS  P1 kappa^2=5: W1-A hat keine Nullstelle bei Delta in (0.01, 2 pi - 0.01): 0.000e+00
+   kappa^2=8: Vorab-Formel Delta = 1.5707963268; W1-B2 (links b, rechts a): Nullstelle 1.5707963268 (|F|=1.6e-16); W1-B (links a, rechts b): 4.7123889804 = 2pi - Vorab (4.7123889804), |F|=1.6e-17
+PASS  P1 kappa^2=8: Nullstelle von B2 = 2 arctan(mu/omega) (Vorab-Handformel): 2.220e-16
+PASS  P1 kappa^2=8: Nullstelle von B = 2 pi - 2 arctan(mu/omega): 0.000e+00
+        W1-A (reflexionsfrei) P1: min |F_A| im Scan (0,2pi) = 5.000e-03 (nur Delta = 0 mod 2 pi)
+PASS  P1 kappa^2=8: W1-A hat keine Nullstelle bei Delta in (0.01, 2 pi - 0.01): 0.000e+00
+PASS  P1 Delta=0: T_c = 1: 1.404e-16
+   --- Numerik-Kontrollen P3/P4 ---
+PASS  P3 Delta=0: T_c = 1: 5.301e-13
+PASS  P3: det T_c = 1 (tr M = 0): 5.889e-15
+PASS  P3: T_c konvergiert gegen die Intervalllaenge (L -> 1.5 L): 1.565e-12
+PASS  P3: T_c unabhaengig von rtol (1e-12 vs 1e-10): 3.199e-10
+PASS  P4 Delta=0: T_c = 1: 9.987e-14
+PASS  P4: det T_c = 1 (tr M = 0): 3.117e-15
+PASS  P4: T_c konvergiert gegen die Intervalllaenge (L -> 1.5 L): 2.188e-11
+PASS  P4: T_c unabhaengig von rtol (1e-12 vs 1e-10): 2.263e-09
+   P3: |T_c(w) - T_c(P1)| bei w=0.004: 5.281e-03, w=0.002: 2.640e-03
+PASS  P3 -> P1 fuer w -> 0 (Fehler halbiert sich mit w, Faktor 1.6..2.6): 0.000e+00
+   P4: |T_c(w) - T_c(P1)| bei w=0.004: 4.221e-03, w=0.002: 2.110e-03
+PASS  P4 -> P1 fuer w -> 0 (Fehler halbiert sich mit w, Faktor 1.6..2.6): 0.000e+00
+PASS  P2: expm(M_in d) = ODE-Integration: 1.055e-13
+PASS  f-Gleichung: S(th) M2(th'=0) S(th)^-1 = M2(th') + (-i s th'/2) sz fuer th'=0.5 (G|_U = -(i/2) sigma_z): 2.220e-16
+   Definition r: f links = e^{i mu rho} v_a + r e^{-i mu rho} v_b (a: Eigenwert +i mu), rechts f = S(Delta)[t e^{i mu rho} v_a]  (W1-A); W1-B: links reine a-Welle, rechts reine b-Welle.
+   Definition W2: T_f = S(Theta(rho2)) T_phi S(Theta(rho1))^-1 (f = S phi); D2: P2 von 0 bis d, P3/P4 roh [-L,L]; D1: aeussere freie Propagation zur Profilmitte zurueckgerechnet.
+
+   ===== P1 (scharfer Knick, geschlossen): Lösungsmengen in Delta (1D) =====
+   omega=1, kappa=2.2361 (kappa/2omega=1.118): Nullstellen Delta in (0,4pi), Delta !=0 mod 2pi: {'A': [], 'A2': [], 'B': [5.35589009, 11.6390754], 'B2': [0.92729522, 7.21048053]}
+   omega=1, kappa=2.8284 (kappa/2omega=1.414): Nullstellen Delta in (0,4pi), Delta !=0 mod 2pi: {'A': [], 'A2': [], 'B': [4.71238898, 10.99557429], 'B2': [1.57079633, 7.85398163]}
+   omega=0.6, kappa=2.0000 (kappa/2omega=1.667): Nullstellen Delta in (0,4pi), Delta !=0 mod 2pi: {'A': [], 'A2': [], 'B': [4.42859487, 10.71178018], 'B2': [1.85459044, 8.13777574]}
+   omega=1.7, kappa=4.5000 (kappa/2omega=1.324): Nullstellen Delta in (0,4pi), Delta !=0 mod 2pi: {'A': [], 'A2': [], 'B': [4.8545962, 11.13778151], 'B2': [1.42858911, 7.71177442]}
+   omega=1, kappa=1.5000 (kappa/2omega=0.750) [abklingend]: Nullstellen von W1-B (beidseitig abklingend) in (0,4pi): [], bestes |F| = 6.614e-01  (Vorab: keine, rechte Seite reell > 1)
+PASS  P1 omega>kappa/2 (omega=1, kappa=1.5000 (kappa/2omega=0.750)): keine beidseitig abklingende Loesung (min |F| > 1e-3): 0.000e+00
+   omega=2, kappa=2.5000 (kappa/2omega=0.625) [abklingend]: Nullstellen von W1-B (beidseitig abklingend) in (0,4pi): [], bestes |F| = 7.806e-01  (Vorab: keine, rechte Seite reell > 1)
+PASS  P1 omega>kappa/2 (omega=2, kappa=2.5000 (kappa/2omega=0.625)): keine beidseitig abklingende Loesung (min |F| > 1e-3): 0.000e+00
+
+   ===== P2 (Rampe, Theta' = K_rho auf [0,d], Delta = K_rho d): W1/W2 Lösungen in (d, K_rho) bei festem (omega, kappa) =====
+   P2 W1-A  omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 82); erste: []
+   P2 W1-A2 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 84); erste: []
+   P2 W1-B  omega=1, kappa=2.2361 (kappa/2omega=1.118): 1 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 2); erste: [(7.92962, -0.21377)]
+   P2 W1-B2 omega=1, kappa=2.2361 (kappa/2omega=1.118): 1 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 2); erste: [(7.92962, 0.21377)]
+   P2 W2-D2 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: []
+   P2 W2-D1 omega=1, kappa=2.2361 (kappa/2omega=1.118): 2 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: [(1.90135, -2.08822), (1.90135, 2.08822)]
+   P2 W1-A  omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 83); erste: []
+   P2 W1-A2 omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 80); erste: []
+   P2 W1-B  omega=1, kappa=2.8284 (kappa/2omega=1.414): 3 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 4); erste: [(3.84245, -0.81282), (7.17134, -0.51943), (10.4156, -0.39798)]
+   P2 W1-B2 omega=1, kappa=2.8284 (kappa/2omega=1.414): 3 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 4); erste: [(10.4156, 0.39798), (7.17134, 0.51943), (3.84245, 0.81282)]
+   P2 W2-D2 omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: []
+   P2 W2-D1 omega=1, kappa=2.8284 (kappa/2omega=1.414): 4 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: [(1.70503, -2.30418), (8.24814, -0.34609), (8.24814, 0.34609), (1.70503, 2.30418)]
+   P2 W1-A  omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 81); erste: []
+   P2 W1-A2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 78); erste: []
+   P2 W1-B  omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 2 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 3); erste: [(4.65132, -0.84425), (8.83524, -0.53248)]
+   P2 W1-B2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 2 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 3); erste: [(8.83524, 0.53248), (4.65132, 0.84425)]
+   P2 W2-D2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 2 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: [(6.87933, -0.44862), (6.87933, 0.44862)]
+   P2 W2-D1 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 6 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: [(1.99733, -5.84224), (2.64967, -1.46218), (4.60804, -0.57615), (4.60804, 0.57615), (2.64967, 1.46218)]
+   P2 W1-A  omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 77); erste: []
+   P2 W1-A2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 76); erste: []
+   P2 W1-B  omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 5 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 6); erste: [(2.63401, -1.05236), (4.88887, -0.67499), (7.0878, -0.5175), (9.2639, -0.42677), (11.42783, -0.36647)]
+   P2 W1-B2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 5 Nullstellen (d,K_rho) mit Delta !=0 mod 2pi, |K|>1e-3 (roh 6); erste: [(11.42783, 0.36647), (9.2639, 0.42677), (7.0878, 0.5175), (4.88887, 0.67499), (2.63401, 1.05236)]
+   P2 W2-D2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: []
+   P2 W2-D1 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 8 Nullstellen der rel. Diskriminante (T nicht prop. 1); erste: [(1.03372, -3.81504), (2.62875, -0.74518), (7.01038, -0.30375), (9.87354, -0.2476), (9.87354, 0.2476)]
+   P2 W1-B (beidseitig abklingend) omega=1, kappa=1.5000 (kappa/2omega=0.750): 0 Nullstellen; erste: []
+   P2 W2-D2 omega=1, kappa=1.5000 (kappa/2omega=0.750): 0 Nullstellen; erste: []
+   P2 W1-B (beidseitig abklingend) omega=2, kappa=2.5000 (kappa/2omega=0.625): 0 Nullstellen; erste: []
+   P2 W2-D2 omega=2, kappa=2.5000 (kappa/2omega=0.625): 0 Nullstellen; erste: []
+
+   --- Kodimension P2 (Jacobian [Re F; Im F] nach (d, K_rho, omega, kappa); zwei positive singulaere Werte = zwei unabhaengige reelle Bedingungen) ---
+   W1-B omega=1, kappa=2.2361 (kappa/2omega=1.118): singulaere Werte (erste Loesungen): [[3.4196, 1.7102]]
+   W1-B2 omega=1, kappa=2.2361 (kappa/2omega=1.118): singulaere Werte (erste Loesungen): [[3.4196, 1.7102]]
+   W2D1 omega=1, kappa=2.2361 (kappa/2omega=1.118): singulaere Werte (erste Loesungen): [[5.4343, 1.1361], [5.4343, 1.1361]]
+   W1-B omega=1, kappa=2.8284 (kappa/2omega=1.414): singulaere Werte (erste Loesungen): [[1.6713, 0.9343], [2.0799, 1.2155], [2.3758, 1.3914]]
+   W1-B2 omega=1, kappa=2.8284 (kappa/2omega=1.414): singulaere Werte (erste Loesungen): [[2.3758, 1.3914], [2.0799, 1.2155], [1.6713, 0.9343]]
+   W2D1 omega=1, kappa=2.8284 (kappa/2omega=1.414): singulaere Werte (erste Loesungen): [[4.9672, 0.8347], [13.5629, 4.0323], [13.5629, 4.0323]]
+   W1-B omega=0.6, kappa=2.0000 (kappa/2omega=1.667): singulaere Werte (erste Loesungen): [[2.0926, 1.1738], [2.5971, 1.5402]]
+   W1-B2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): singulaere Werte (erste Loesungen): [[2.5971, 1.5402], [2.0926, 1.1738]]
+   W2D2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): singulaere Werte (erste Loesungen): [[10.4987, 5.1546], [10.4987, 5.1546]]
+   W2D1 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): singulaere Werte (erste Loesungen): [[7.1828, 2.3811], [4.2893, 1.0924], [8.3201, 2.0627]]
+   W1-B omega=1.7, kappa=4.5000 (kappa/2omega=1.324): singulaere Werte (erste Loesungen): [[1.1401, 0.7717], [1.425, 0.8596], [1.6223, 0.9612]]
+   W1-B2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): singulaere Werte (erste Loesungen): [[1.8965, 1.1007], [1.7736, 1.0395], [1.6223, 0.9612]]
+   W2D1 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): singulaere Werte (erste Loesungen): [[7.5859, 0.5392], [7.6437, 2.1393], [16.3178, 2.9103]]
+
+   ===== P3 (tanh) / P4 (erf): W1/W2 Lösungen in (Delta, w) bei festem (omega, kappa) =====
+   P3 W1-A  omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-A2 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-B  omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P3 W1-B2 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W2-D1 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen der rel. Diskriminante; erste: []   [43 s]
+   P3 W1-A  omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-A2 omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-B  omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P3 W1-B2 omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P3 W2-D1 omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen der rel. Diskriminante; erste: []   [68 s]
+   P3 W1-A  omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-A2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-B  omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P3 W1-B2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 1 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 2); erste: [(7.16186, 0.93436)]
+   P3 W2-D1 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen der rel. Diskriminante; erste: []   [75 s]
+   P3 W1-A  omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-A2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P3 W1-B  omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P3 W1-B2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 1 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: [(4.92283, 0.79414)]
+   P3 W2-D1 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 1 Nullstellen der rel. Diskriminante; erste: [(10.7085, 0.25264)]   [122 s]
+   P3 W2-D2 (roh, L = L0) omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen der rel. Diskriminante; erste: []
+   P3 W2-D2 (roh, L = L0) omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen der rel. Diskriminante; erste: []
+   P3 W2-D2 (roh, L = L0) omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 2 Nullstellen der rel. Diskriminante; erste: [(3.55545, 0.23563), (8.01514, 0.30328)]
+   P3 W2-D2 (roh, L = L0) omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen der rel. Diskriminante; erste: []
+   P3 W1-B (beidseitig abklingend) omega=1, kappa=1.5000 (kappa/2omega=0.750): 0 Nullstellen; erste: []  min |F| Raster = 6.615e-01
+   P4 W1-A  omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-A2 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-B  omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P4 W1-B2 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W2-D1 omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen der rel. Diskriminante; erste: []   [15 s]
+   P4 W1-A  omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-A2 omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-B  omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P4 W1-B2 omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P4 W2-D1 omega=1, kappa=2.8284 (kappa/2omega=1.414): 1 Nullstellen der rel. Diskriminante; erste: [(2.73406, 1.27678)]   [19 s]
+   P4 W1-A  omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-A2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-B  omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P4 W1-B2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W2-D1 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 1 Nullstellen der rel. Diskriminante; erste: [(11.01445, 0.80323)]   [20 s]
+   P4 W1-A  omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-A2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 1); erste: []
+   P4 W1-B  omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 0); erste: []
+   P4 W1-B2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 2 Nullstellen (Delta,w) mit Delta !=0 mod 2pi (roh 2); erste: [(4.31191, 0.98593), (6.90277, 1.68949)]
+   P4 W2-D1 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen der rel. Diskriminante; erste: []   [45 s]
+   P4 W2-D2 (roh, L = L0) omega=1, kappa=2.2361 (kappa/2omega=1.118): 0 Nullstellen der rel. Diskriminante; erste: []
+   P4 W2-D2 (roh, L = L0) omega=1, kappa=2.8284 (kappa/2omega=1.414): 0 Nullstellen der rel. Diskriminante; erste: []
+   P4 W2-D2 (roh, L = L0) omega=0.6, kappa=2.0000 (kappa/2omega=1.667): 0 Nullstellen der rel. Diskriminante; erste: []
+   P4 W2-D2 (roh, L = L0) omega=1.7, kappa=4.5000 (kappa/2omega=1.324): 0 Nullstellen der rel. Diskriminante; erste: []
+   P4 W1-B (beidseitig abklingend) omega=1, kappa=1.5000 (kappa/2omega=0.750): 0 Nullstellen; erste: []  min |F| Raster = 6.615e-01
+
+   --- Kodimension P3/P4 (Jacobian nach (Delta, w, omega, kappa)) ---
+   P3 W1-B2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): singulaere Werte: [[4.52, 1.2856]]
+   P3 W1-B2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): singulaere Werte: [[6.6022, 3.8697]]
+   P3 W2D1 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): singulaere Werte: [[18.7664, 1.1528]]
+   P3 W2D2 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): singulaere Werte: [[1.218, 0.0191], [0.2781, 0.1327]]
+   P4 W2D1 omega=1, kappa=2.8284 (kappa/2omega=1.414): singulaere Werte: [[5.3629, 1.0519]]
+   P4 W2D1 omega=0.6, kappa=2.0000 (kappa/2omega=1.667): singulaere Werte: [[5.9363, 1.0743]]
+   P4 W1-B2 omega=1.7, kappa=4.5000 (kappa/2omega=1.324): singulaere Werte: [[7.6273, 3.9422], [4.4666, 1.4072]]
+
+   --- W2-D1 (zentriert) gegen W2-D2 (roh ueber [-L,L]): Abhaengigkeit von der Intervalllaenge L; 1D-Scan in Delta bei dem (vollpraezisen) w der gefundenen 2D-Nullstelle ---
+   P3 omega=1.7, kappa=4.5000 (kappa/2omega=1.324), w=0.252639 (2D-Nullstelle Delta=10.708499, D1): Nullstellen in Delta bei L/L0 = 1, 1.1, 1.3: {1.0: [10.708499], 1.1: [10.708499], 1.3: [10.708499]}
+PASS  P3: W2-D1 unabhaengig von der Intervalllaenge (Nullstelle bleibt bei Delta = 10.70850, L/L0 = 1, 1.1, 1.3): 0.000e+00
+   P4 omega=1, kappa=2.8284 (kappa/2omega=1.414), w=1.276775 (2D-Nullstelle Delta=2.734059, D1): Nullstellen in Delta bei L/L0 = 1, 1.1, 1.3: {1.0: [2.734059], 1.1: [2.734059], 1.3: [2.734059]}
+PASS  P4: W2-D1 unabhaengig von der Intervalllaenge (Nullstelle bleibt bei Delta = 2.73406, L/L0 = 1, 1.1, 1.3): 0.000e+00
+   P3 omega=0.6, kappa=2.0000 (kappa/2omega=1.667), w=0.235628 (2D-Nullstelle Delta=3.555451, D2): Nullstellen in Delta bei L/L0 = 1, 1.1, 1.3: {1.0: [3.555451], 1.1: [], 1.3: []}
+   P3: W2-D2 (roh): Nullstelle bleibt bei Delta = 3.55545 fuer L/L0 = 1.1 / 1.3?  [False, False] -> L-abhaengig
+
+   ===== Zusammenfassung Teil b (Lösungsmengen) =====
+   W1-A (reflexionsfrei)             : Zahl der Nullstellen (Delta !=0 mod 2pi, summiert ueber die abgesuchten (omega, kappa)): P2 0, P3 0, P4 0
+   W1-B (Zweigwechsel/abklingend)    : Zahl der Nullstellen (Delta !=0 mod 2pi, summiert ueber die abgesuchten (omega, kappa)): P2 22, P3 2, P4 2
+   W2-D1 (zentriert)                 : Zahl der Nullstellen (Delta !=0 mod 2pi, summiert ueber die abgesuchten (omega, kappa)): P2 20, P3 1, P4 2
+   W2-D2 (Vorab-Wortlaut)            : Zahl der Nullstellen (Delta !=0 mod 2pi, summiert ueber die abgesuchten (omega, kappa)): P2 2, P3 2, P4 0
+   alle Lesarten zusammen: {'P2': 44, 'P3': 5, 'P4': 4}
+   Rang der Jacobi-Matrizen [Re F; Im F] an allen untersuchten Nullstellen (Rang: Anzahl): {2: 40}  (Rang 2 = zwei unabhaengige reelle Bedingungen = Kodimension 2; Rang 1 = Kodimension 1)
+   --- Klassifikation der Lösungsmenge je Profil und Bedingung (abgesuchter Bereich; Rang an den gefundenen Nullstellen) ---
+   P2 W1-A (reflexionsfrei)             : LEER im abgesuchten Bereich
+   P2 W1-B (Zweigwechsel/abklingend)    : 22 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P2 W2-D1 (zentriert)                 : 20 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P2 W2-D2 (Vorab-Wortlaut)            : 2 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P3 W1-A (reflexionsfrei)             : LEER im abgesuchten Bereich
+   P3 W1-B (Zweigwechsel/abklingend)    : 2 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P3 W2-D1 (zentriert)                 : 1 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P3 W2-D2 (Vorab-Wortlaut)            : 2 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P4 W1-A (reflexionsfrei)             : LEER im abgesuchten Bereich
+   P4 W1-B (Zweigwechsel/abklingend)    : 2 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P4 W2-D1 (zentriert)                 : 2 Nullstellen, Rang(Jacobi) [2] -> Kodimension 2
+   P4 W2-D2 (Vorab-Wortlaut)            : LEER im abgesuchten Bereich
+   Deutung: W1-B/W2 sind je EINE komplexe Gleichung in den vier reellen Parametern (Profilparameter 1, 2, omega, kappa): Loesungsmenge = Flaeche (Kodimension 2) im 4-dim. Raum; bei festem (omega, kappa) isolierte Punkte (Delta, w) bzw. (d, K_rho).
+   Die Loesungsmenge faellt nicht mit kappa = 2 omega zusammen: gefundene Nullstellen bei kappa/(2 omega) in [np.float64(1.118), 1.324, np.float64(1.414), 1.667] (alle > 1; auf kappa=2 omega waere mu = 0)
+
+====================================================================================================
+--- Teil c: Zahlen der Kette (omega = 1, kappa^2 in {5, 8}) ---
+   |tau0| = 2.2605713276, 2pi - |tau0| = 4.0226139796, ln 3 = 1.0986122887, (1/2) ln 3 = 0.5493061443
+   --- c1: Rampe K_rho = 2, d = (1/2) ln 3 ---
+   kappa^2=5: |F| (normierte Det.) A 5.2853e-01, A2 4.7951e-01, B 7.9539e-01, B2 9.7940e-02;  |r|: A 5.3965e+00, A2 6.0287e-01, B 1.6587e+00, B2 1.8530e-01
+        W2-D2: tr = 1.961182+0.001454j, det = 1.000000-0.000000j, disc = -0.153768+0.005702j, rel. Diskriminante = 1.9611e-02
+        W2-D1: tr = 1.996070+0.003332j, det = 1.000000-0.000000j, disc = -0.015716+0.013300j, rel. Diskriminante = 2.5786e-03
+   kappa^2=8: |F| (normierte Det.) A 5.3577e-01, A2 4.4398e-01, B 8.8715e-01, B2 2.8635e-01;  |r|: A 1.8711e+00, A2 5.0046e-01, B 1.9982e+00, B2 5.3446e-01
+        W2-D2: tr = 1.762296+0.002288j, det = 1.000000+0.000000j, disc = -0.894319+0.008065j, rel. Diskriminante = 1.2586e-01
+        W2-D1: tr = 1.992872+0.005150j, det = 1.000000+0.000000j, disc = -0.028489+0.020528j, rel. Diskriminante = 4.4050e-03
+   c1 Treffer (|r| bzw. relative Diskriminante < 1e-6): nein
+   --- c2: Rampe K_rho = 2, d frei in (0, 4pi] ---
+   kappa^2=5 A    : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 4.998e-02; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.5280503083319462), 3.1416: np.float64(0.6677084223098961), 6.2832: np.float64(0.6644645430097178)}
+   kappa^2=5 A2   : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 4.997e-02; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.4791966518205891), 3.1416: np.float64(0.45273595874137923), 6.2832: np.float64(0.44940080813832917)}
+   kappa^2=5 B    : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 4.913e-01; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.7952637995281294), 3.1416: np.float64(0.6687054721684972), 6.2832: np.float64(0.6643936609317923)}
+   kappa^2=5 B2   : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 3.663e-02; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.09742044797502787), 3.1416: np.float64(0.4441510757636332), 6.2832: np.float64(0.4494915430989876)}
+   kappa^2=5 W2D2 : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 3.112e-04; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.019606932469410306), 3.1416: np.float64(0.9836659562949694), 6.2832: np.float64(0.9997880638816147)}
+   kappa^2=5 W2D1 : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 1.582e-09; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.0025635688382129314), 3.1416: np.float64(0.9971395852783489), 6.2832: np.float64(0.9997555089249873)}
+   kappa^2=8 A    : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 4.996e-02; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.5352441165731046), 3.1416: np.float64(0.7840108544195014), 6.2832: np.float64(0.7619130525141589)}
+   kappa^2=8 A2   : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 4.995e-02; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.44376057284666814), 3.1416: np.float64(0.36106842044010173), 6.2832: np.float64(0.35489135988833276)}
+   kappa^2=8 B    : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 7.195e-01; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.887073127522187), 3.1416: np.float64(0.7608267643472065), 6.2832: np.float64(0.7623471292865391)}
+   kappa^2=8 B2   : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 2.249e-01; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.2859955147034406), 3.1416: np.float64(0.3574475871120821), 6.2832: np.float64(0.35475294031433563)}
+   kappa^2=8 W2D2 : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 1.248e-03; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.1256658947843918), 3.1416: np.float64(0.9960760651401249), 6.2832: np.float64(0.9977990025733618)}
+   kappa^2=8 W2D1 : Nullstellen d: nichttrivial (Delta=2d !=0 mod 2pi) [], Delta=0 mod 2pi []; bestes |F| im Raster 2.777e-09; min |F| im +-1e-3-Fenster um d=(1/2)ln3, pi, 2pi: {np.float64(0.5493): np.float64(0.004379468991013596), 3.1416: np.float64(0.9958395654906934), 6.2832: np.float64(0.9978153675311265)}
+   c2: Zahl der Nullstellen im Bereich (nichttrivial / inkl. Delta=0): 0 / 0; Trefferbreite 0.01995, Bereich 12.56637; Zufallserwartung = 0.00000 (inkl. trivialer 0.00000)
+   c2 Treffer (Nullstelle bei d in {(1/2)ln3, pi, 2pi} relativ 1e-3): keine
+   --- c3: P3/P4, w in {1, (1/2) ln 3}, Delta frei in (0, 2pi) ---
+   P3 w=1.0000 kappa^2=5 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.365e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.3670131960964725, np.float64(2.2606): 0.6967043027921463, np.float64(4.0226): 0.9529325769069451, 3.1416: 0.8641945715874777}
+   P3 w=1.0000 kappa^2=5 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.365e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.3670131960964703, np.float64(2.2606): 0.6967043027921466, np.float64(4.0226): 0.9529325769069442, 3.1416: 0.8641945715874785}
+   P3 w=1.0000 kappa^2=5 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 4.484e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.7216899103344109, np.float64(2.2606): 0.8781197964880301, np.float64(4.0226): 0.9665606357350465, 3.1416: 0.9366444399723842}
+   P3 w=1.0000 kappa^2=5 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 2.306e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.24960729541534515, np.float64(2.2606): 0.6985789487550113, np.float64(4.0226): 0.9986874466810646, 3.1416: 0.9467850082660895}
+   P3 w=1.0000 kappa^2=5 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.008e-06; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.23701110676093254, np.float64(2.2606): 0.7301331738539761, np.float64(4.0226): 0.9426579710143522, 3.1416: 0.7214826722118368}
+   P3 w=1.0000 kappa^2=8 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 5.441e-04; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.1507862000914381, np.float64(2.2606): 0.3208876276566943, np.float64(4.0226): 0.6101567478413057, 3.1416: 0.46285325306914976}
+   P3 w=1.0000 kappa^2=8 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 5.441e-04; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.15078620009143492, np.float64(2.2606): 0.32088762765669476, np.float64(4.0226): 0.610156747841306, 3.1416: 0.46285325306914915}
+   P3 w=1.0000 kappa^2=8 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 7.075e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.8091361903191094, np.float64(2.2606): 0.8874962768505404, np.float64(4.0226): 0.9497103495114461, 3.1416: 0.9253904761013053}
+   P3 w=1.0000 kappa^2=8 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.404e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.6341072126642007, np.float64(2.2606): 0.7528998847949381, np.float64(4.0226): 0.9701335387290609, 3.1416: 0.9459280844086544}
+   P3 w=1.0000 kappa^2=8 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 2.120e-06; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.21899246238245343, np.float64(2.2606): 0.9753287475190893, np.float64(4.0226): 0.8325498996681975, 3.1416: 0.32969502853016514}
+   P3 w=0.5493 kappa^2=5 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.772e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.4613115492249878, np.float64(2.2606): 0.8031606135558216, np.float64(4.0226): 0.9285940246887663, 3.1416: 0.9181415049833835}
+   P3 w=0.5493 kappa^2=5 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.772e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.46131154922498624, np.float64(2.2606): 0.8031606135558221, np.float64(4.0226): 0.9285940246887662, 3.1416: 0.9181415049833829}
+   P3 w=0.5493 kappa^2=5 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 4.488e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.7997582072653775, np.float64(2.2606): 0.9725550037378654, np.float64(4.0226): 0.986488460831028, 3.1416: 0.9999940513216261}
+   P3 w=0.5493 kappa^2=5 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.285e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.15460864594932563, np.float64(2.2606): 0.6415048665848654, np.float64(4.0226): 0.9999976050660437, 3.1416: 0.9103909742568388}
+   P3 w=0.5493 kappa^2=5 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.302e-07; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.050817750412255114, np.float64(2.2606): 0.4348684368475552, np.float64(4.0226): 0.8136744992180331, 3.1416: 0.9608874933139709}
+   P3 w=0.5493 kappa^2=8 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.269e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.33450383939400474, np.float64(2.2606): 0.603113374700204, np.float64(4.0226): 0.7486556743300946, 3.1416: 0.7138314745513817}
+   P3 w=0.5493 kappa^2=8 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.269e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.3345038393940054, np.float64(2.2606): 0.603113374700202, np.float64(4.0226): 0.748655674330096, 3.1416: 0.7138314745513809}
+   P3 w=0.5493 kappa^2=8 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 7.080e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.8988561972609252, np.float64(2.2606): 0.9849290809678078, np.float64(4.0226): 0.997896817727506, 3.1416: 0.9996770518000717}
+   P3 w=0.5493 kappa^2=8 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 4.207e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.4580296068895134, np.float64(2.2606): 0.5410137131106428, np.float64(4.0226): 0.9874250758236469, 3.1416: 0.814251438837971}
+   P3 w=0.5493 kappa^2=8 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 5.340e-07; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.0717151198571445, np.float64(2.2606): 0.5437101348364926, np.float64(4.0226): 0.6172863537296253, 3.1416: 0.9994684366826495}
+   P4 w=1.0000 kappa^2=5 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.558e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.41002028541675223, np.float64(2.2606): 0.7382614743262572, np.float64(4.0226): 0.9478044081638054, 3.1416: 0.8808623588199852}
+   P4 w=1.0000 kappa^2=5 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.558e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.41002028541675173, np.float64(2.2606): 0.7382614743262564, np.float64(4.0226): 0.9478044081638053, 3.1416: 0.8808623588199856}
+   P4 w=1.0000 kappa^2=5 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 4.486e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.7547368171669926, np.float64(2.2606): 0.9170920602273885, np.float64(4.0226): 0.9884366237045966, 3.1416: 0.9681961167668097}
+   P4 w=1.0000 kappa^2=5 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.898e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.21310736188154614, np.float64(2.2606): 0.6785166992395134, np.float64(4.0226): 0.9999872013226417, 3.1416: 0.9291310032303189}
+   P4 w=1.0000 kappa^2=5 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 4.893e-07; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.13984681104967114, np.float64(2.2606): 0.977723270831004, np.float64(4.0226): 0.7669963379751804, 3.1416: 0.21358184464233015}
+   P4 w=1.0000 kappa^2=8 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 7.358e-04; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.20239719534609665, np.float64(2.2606): 0.4188539792097901, np.float64(4.0226): 0.7261619623289116, 3.1416: 0.5806679411597503}
+   P4 w=1.0000 kappa^2=8 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 7.358e-04; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.20239719534609707, np.float64(2.2606): 0.41885397920979117, np.float64(4.0226): 0.7261619623289108, 3.1416: 0.5806679411597503}
+   P4 w=1.0000 kappa^2=8 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 7.076e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.8332463565916358, np.float64(2.2606): 0.9147532944131179, np.float64(4.0226): 0.966343702217877, 3.1416: 0.9480842351588402}
+   P4 w=1.0000 kappa^2=8 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 5.251e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.5947617724439569, np.float64(2.2606): 0.7320188011052765, np.float64(4.0226): 0.9751366360377751, 3.1416: 0.9473133370079392}
+   P4 w=1.0000 kappa^2=8 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.598e-06; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.17716117660781178, np.float64(2.2606): 0.9938006084229924, np.float64(4.0226): 0.7270818305101155, 3.1416: 0.020289037477881768}
+   P4 w=0.5493 kappa^2=5 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.855e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.4818730522037677, np.float64(2.2606): 0.8322117314308247, np.float64(4.0226): 0.9259786420886696, 3.1416: 0.9386299340420439}
+   P4 w=0.5493 kappa^2=5 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.855e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.4818730522037667, np.float64(2.2606): 0.8322117314308244, np.float64(4.0226): 0.9259786420886696, 3.1416: 0.938629934042044}
+   P4 w=0.5493 kappa^2=5 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 4.489e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.8158552436629708, np.float64(2.2606): 0.986243030643907, np.float64(4.0226): 0.9562130400936313, 3.1416: 0.9942168913032327}
+   P4 w=0.5493 kappa^2=5 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.034e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.13560109911490886, np.float64(2.2606): 0.6354305959043123, np.float64(4.0226): 0.9998451816756916, 3.1416: 0.9047026124598523}
+   P4 w=0.5493 kappa^2=5 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 5.281e-08; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.027094835739658697, np.float64(2.2606): 0.23742990832632171, np.float64(4.0226): 0.9577710039674947, 3.1416: 0.6142369188794834}
+   P4 w=0.5493 kappa^2=8 A    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.479e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.3866523299463071, np.float64(2.2606): 0.6793211178373375, np.float64(4.0226): 0.7847622537283366, 3.1416: 0.7792788227079727}
+   P4 w=0.5493 kappa^2=8 A2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 1.479e-03; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.3866523299463071, np.float64(2.2606): 0.6793211178373372, np.float64(4.0226): 0.7847622537283362, 3.1416: 0.7792788227079726}
+   P4 w=0.5493 kappa^2=8 B    : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 7.082e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.9212398909769605, np.float64(2.2606): 0.9973970561247144, np.float64(4.0226): 0.9815506043327958, 3.1416: 0.9950388653481934}
+   P4 w=0.5493 kappa^2=8 B2   : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 3.533e-01; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.4031368694871036, np.float64(2.2606): 0.4992104583157255, np.float64(4.0226): 0.9809544509249881, 3.1416: 0.7968060597249738}
+   P4 w=0.5493 kappa^2=8 W2D1 : 0 Nullstellen Delta in (0,2pi): []; bestes |F| Raster 2.714e-07; min |F| in den Ziel-Fenstern (ln3, |tau0|, 2pi-|tau0|, pi): {np.float64(1.0986): 0.0438031391483644, np.float64(2.2606): 0.3517792205897657, np.float64(4.0226): 0.9592880091056761, 3.1416: 0.8393392420453737}
+   c3: Zahl der Nullstellen im Bereich: 0; Trefferbreite 0.02105, Bereich 6.28319; Zufallserwartung = 0.00000
+   c3 Treffer (Delta in {ln3, |tau0|, 2pi-|tau0|, pi} relativ 1e-3): keine
+   Summe der Zufallserwartung c2 + c3 = 0.00000  (Kriterium: <= 0.05)
+   Treffer in c1, c2 oder c3: nein
+
+====================================================================================================
+--- Teil d: Bericht (kein Kriterium) ---
+   d1: omega frei, Rampe K_rho = 2 (d, omega) 2D-Nullstellen, kappa^2 in {5, 8}, omega in (0.2, kappa/2):
+     kappa^2=5 A    : 0 Nullstellen (d, omega); erste: []
+     kappa^2=5 A2   : 0 Nullstellen (d, omega); erste: []
+     kappa^2=5 B    : 0 Nullstellen (d, omega); erste: []
+     kappa^2=5 B2   : 2 Nullstellen (d, omega); erste: [(5.17178, 0.2671), (3.02526, 0.42516)]
+     kappa^2=5 W2D2 : 0 Nullstellen (d, omega); erste: []
+     kappa^2=5 W2D1 : 3 Nullstellen (d, omega); erste: [(10.06292, 0.38046), (3.72061, 0.51964), (1.98002, 0.92644)]
+     kappa^2=8 A    : 0 Nullstellen (d, omega); erste: []
+     kappa^2=8 A2   : 0 Nullstellen (d, omega); erste: []
+     kappa^2=8 B    : 0 Nullstellen (d, omega); erste: []
+     kappa^2=8 B2   : 4 Nullstellen (d, omega); erste: [(8.15615, 0.2378), (6.33892, 0.30159), (4.51616, 0.40962), (2.66694, 0.62627)]
+     kappa^2=8 W2D2 : 1 Nullstellen (d, omega); erste: [(4.93331, 0.33782)]
+     kappa^2=8 W2D1 : 3 Nullstellen (d, omega); erste: [(7.03253, 0.25757), (1.9265, 0.81157), (3.5428, 0.89034)]
+   d2: elliptische Lesart (iomega -> reelle Rate a, omega -> -i a), a = 1, Rampe (d, K_rho):
+     kappa^2=5: Aussen nu0^2 = -2.2500-0.0000j (stets < 0: rein oszillierend, a^2 + kappa^2/4 = 2.2500); Jordan-Block nur bei kappa = 0 und K_rho = 2a
+     kappa^2=5 A    : 764 Nullstellen (d, K_rho) mit Delta !=0; erste: [(4.53876, -5.99938), (8.33137, -5.98872), (10.58994, -5.9998)]
+        Diagnose: 764 Nullstellen, max |chi d - n pi| = 7.11e-15, max |T_phi -+ 1| = 7.56e-15  (T_phi = +-1 auf den Kurven d = n pi/chi(K), chi^2 = (a-K/2)^2 + kappa^2/4)
+        Jacobi-singulaere Werte (d, K, a, kappa): [[3.4684, 0.0], [5.3518, 0.0], [6.5785, 0.0]]
+     kappa^2=5 A2   : 765 Nullstellen (d, K_rho) mit Delta !=0; erste: [(3.02611, -5.99862), (4.53844, -6.0), (8.33151, -5.98858)]
+        Diagnose: 765 Nullstellen, max |chi d - n pi| = 7.11e-15, max |T_phi -+ 1| = 9.26e-15  (T_phi = +-1 auf den Kurven d = n pi/chi(K), chi^2 = (a-K/2)^2 + kappa^2/4)
+        Jacobi-singulaere Werte (d, K, a, kappa): [[2.85, 0.0], [3.4685, 0.0], [5.3518, 0.0]]
+     kappa^2=5 B    : 7 Nullstellen (d, K_rho) mit Delta !=0; erste: [(6.55649, 4.5), (8.42978, 4.5), (10.30306, 4.5)]
+        Jacobi-singulaere Werte (d, K, a, kappa): [[6.121, 0.4707], [7.7513, 0.4699], [9.3995, 0.4695]]
+     kappa^2=5 B2   : 7 Nullstellen (d, K_rho) mit Delta !=0; erste: [(6.55649, 4.5), (8.42978, 4.5), (10.30306, 4.5)]
+        Jacobi-singulaere Werte (d, K, a, kappa): [[6.121, 0.4707], [7.7513, 0.4699], [9.3995, 0.4695]]
+     kappa^2=5 W2D2 : 0 Nullstellen (d, K_rho) mit Delta !=0; erste: []
+     kappa^2=8: Aussen nu0^2 = -3.0000-0.0000j (stets < 0: rein oszillierend, a^2 + kappa^2/4 = 3.0000); Jordan-Block nur bei kappa = 0 und K_rho = 2a
+     kappa^2=8 A    : 691 Nullstellen (d, K_rho) mit Delta !=0; erste: [(7.40618, -5.99833), (2.97539, -5.95925), (5.21257, -5.94956)]
+        Diagnose: 691 Nullstellen, max |chi d - n pi| = 7.11e-15, max |T_phi -+ 1| = 8.21e-15  (T_phi = +-1 auf den Kurven d = n pi/chi(K), chi^2 = (a-K/2)^2 + kappa^2/4)
+        Jacobi-singulaere Werte (d, K, a, kappa): [[5.1783, 0.0], [3.0432, 0.0], [4.0181, 0.0]]
+     kappa^2=8 A2   : 689 Nullstellen (d, K_rho) mit Delta !=0; erste: [(7.40565, -5.99897), (2.98245, -5.93801), (5.21257, -5.94955)]
+        Diagnose: 689 Nullstellen, max |chi d - n pi| = 1.33e-14, max |T_phi -+ 1| = 1.08e-14  (T_phi = +-1 auf den Kurven d = n pi/chi(K), chi^2 = (a-K/2)^2 + kappa^2/4)
+        Jacobi-singulaere Werte (d, K, a, kappa): [[5.1784, 0.0], [3.0374, 0.0], [4.0181, 0.0]]
+     kappa^2=8 B    : 4 Nullstellen (d, K_rho) mit Delta !=0; erste: [(8.33657, 6.0), (10.90167, 6.0), (7.05402, 6.0)]
+        Jacobi-singulaere Werte (d, K, a, kappa): [[8.3525, 0.3504], [10.7239, 0.3474], [7.1881, 0.353]]
+     kappa^2=8 B2   : 5 Nullstellen (d, K_rho) mit Delta !=0; erste: [(4.48892, 6.0), (0.64127, 6.0), (1.92382, 6.0)]
+        Jacobi-singulaere Werte (d, K, a, kappa): [[4.9517, 0.3642], [2.526, 0.4204], [3.0685, 0.3967]]
+     kappa^2=8 W2D2 : 0 Nullstellen (d, K_rho) mit Delta !=0; erste: []
+   d3: Verhalten am Null-Punkt kappa = 2 omega (omega = 1):
+     kappa/2omega = 0.9000: |r_A| = 0.56566, |r_A2| = 0.96559, |r_B| = 1.03563, |r_B2| = 1.76786; cond(V) = 4.89e+00
+     kappa/2omega = 0.9900: |r_A| = 0.88541, |r_A2| = 1.05300, |r_B| = 0.94967, |r_B2| = 1.12942; cond(V) = 1.43e+01
+     kappa/2omega = 0.9990: |r_A| = 0.96925, |r_A2| = 1.02439, |r_B| = 0.97619, |r_B2| = 1.03173; cond(V) = 4.48e+01
+     kappa/2omega = 0.9999: |r_A| = 0.99093, |r_A2| = 1.00844, |r_B| = 0.99163, |r_B2| = 1.00916; cond(V) = 1.41e+02
+     P1: omega=0.5: (kappa, Delta_B2 = 2 arctan(mu/omega)) fuer kappa -> 2 omega von oben: [(1.2, np.float64(1.171371)), (1.05, np.float64(0.619689)), (1.01, np.float64(0.281672)), (1.001, np.float64(0.089405))]  -> Delta -> 0 (Null-Punkt faellt auf die triviale Loesung Delta = 0)
+     P1: omega=1.0: (kappa, Delta_B2 = 2 arctan(mu/omega)) fuer kappa -> 2 omega von oben: [(2.4, np.float64(1.171371)), (2.1, np.float64(0.619689)), (2.02, np.float64(0.281672)), (2.002, np.float64(0.089405))]  -> Delta -> 0 (Null-Punkt faellt auf die triviale Loesung Delta = 0)
+     P1: omega=2.0: (kappa, Delta_B2 = 2 arctan(mu/omega)) fuer kappa -> 2 omega von oben: [(4.8, np.float64(1.171371)), (4.2, np.float64(0.619689)), (4.04, np.float64(0.281672)), (4.004, np.float64(0.089405))]  -> Delta -> 0 (Null-Punkt faellt auf die triviale Loesung Delta = 0)
+     kappa = 2 omega: M0 =  [[(1+0j), (1+0j)], [(-1+0j), (-1+0j)]] ; M0^2 = 0.0e+00, M0 != 0: Jordan-Block; Aussentransfer 1 + M0 x ist selbst parabolisch (tr = 2)
+     P2 (K_rho=2, d=(1/2)ln3) bei kappa=2 omega: W2-D2: rel. Diskriminante = 1.4473e-02, tr = 2.02913+0.00117j
+     P2 (K_rho=2, d=(1/2)ln3) bei kappa=2 omega: W2-D1: rel. Diskriminante = 2.0180e-03, tr = 1.99700+0.00270j
+   d4: Rest (4-dim): M|_Rest hat bei Theta'=0 Eigenwerte +-sqrt(omega^2 + 3 kappa^2/4) (nie 0), mit Theta' Imaginaerteile verschoben (Teil a, Tabelle); det M_Rest nie 0 im Scan; der Rest traegt weder Wand noch Jordan-Block.
+
+====================================================================================================
+--- Bilanz ---
+Zaehler: PASS = 49, FAIL = 0
+H561a: erfuellt (numerisch; Wolfram-Gegenprobe k830b offen): Reste M P_U - Form: 2.34e-14, [P_U, Theta'-Term]: 7.39e-15, tr P_U = 12 (1.4e-14), Vorzeichen s = +1, U profilunabhaengig.
+H561b [alle Lesarten (W1-A, W1-B, W2-D1, W2-D2)]: Profile aus P2-P4 mit nichtleerer Loesungsmenge (Delta !=0, Kodim. 2, kappa != 2 omega): 3 von 3 -> erfuellt
+H561b [nur W1-A (reflexionsfrei, Standard-r)]: Profile aus P2-P4 mit nichtleerer Loesungsmenge (Delta !=0, Kodim. 2, kappa != 2 omega): 0 von 3 -> nicht erfuellt
+H561b [nur W1-B (Zweigwechsel; Vorab-Handformel)]: Profile aus P2-P4 mit nichtleerer Loesungsmenge (Delta !=0, Kodim. 2, kappa != 2 omega): 3 von 3 -> erfuellt
+H561b [nur W2 (D1 oder D2)]: Profile aus P2-P4 mit nichtleerer Loesungsmenge (Delta !=0, Kodim. 2, kappa != 2 omega): 3 von 3 -> erfuellt
+H561b [nur W2-D2 (Vorab-Wortlaut roh)]: Profile aus P2-P4 mit nichtleerer Loesungsmenge (Delta !=0, Kodim. 2, kappa != 2 omega): 2 von 3 -> erfuellt
+H561b [W1-A oder W2-D2 (wortgetreu)]: Profile aus P2-P4 mit nichtleerer Loesungsmenge (Delta !=0, Kodim. 2, kappa != 2 omega): 2 von 3 -> erfuellt
+H561c: Treffer c1/c2/c3: nein; Zufallserwartung c2+c3 = 0.00000 (<= 0.05: ja) -> nicht erfuellt
+Laufzeit 730 s, ODE-Schritte 1304560
