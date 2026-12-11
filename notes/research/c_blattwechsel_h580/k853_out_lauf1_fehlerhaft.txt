@@ -1,0 +1,107 @@
+[PASS] L8^2 = R8^2 = -1, C anti zu L8, R8, J_B, G; J_B^2 = 1
+Raster reell: 48 x 48 x 8 = 18432 Zuordnungen
+
+Reelle Zuordnungen mit Rang 4 und Kern-Rang 2: 96  (H577: 96)
+   Typ Dreh       C -> Ad(j)     : 8
+   Typ Dreh       C -> Ad(k)     : 8
+   Typ Spiegel    C -> Ad(i)     : 32
+   Typ Spiegel    C -> Ad(j)     : 8
+   Typ Spiegel    C -> Ad(k)     : 8
+   Typ singulaer  C -> Ad(j)     : 16
+   Typ singulaer  C -> Ad(k)     : 16
+[PASS] 96 reelle Zuordnungen wie in H577 (Spiegel 48, Dreh 16, singulaer 32)
+
+=== Teil a/b: Spiegel-Typ, Art von C ===
+   C -> Ad(i)  | chi =   0.0 (mod 180) | Art M (i fest: Monodromie)   | Wirkung an den Ruhestellen (('s fest', 'dtheta=180.0'),) | 16 Zuordnungen
+   C -> Ad(i)  | chi =  90.0 (mod 180) | Art M (i fest: Monodromie)   | Wirkung an den Ruhestellen (('s fest', 'dtheta=180.0'),) | 16 Zuordnungen
+   C -> Ad(j)  | chi =  90.0 (mod 180) | Art U (i kehrt um)           | Wirkung an den Ruhestellen (('s kehrt um', 'dtheta=0.0'),) | 8 Zuordnungen
+   C -> Ad(k)  | chi =   0.0 (mod 180) | Art U (i kehrt um)           | Wirkung an den Ruhestellen (('s kehrt um', 'dtheta=0.0'),) | 8 Zuordnungen
+   Arten im reellen Spiegel-Typ: {'M (i fest: Monodromie)': 32, 'U (i kehrt um)': 16}
+[FAIL] H580a: Spiegeleinheit rein (kein i-Anteil), C kehrt sie um, Ruhestellen theta = chi + s*90 (45 Grad) bzw. chi - s*90 (135 Grad), C bildet Ruhestellen auf Ruhestellen ab und tauscht 45/135
+   H580b (genau eine Art): NICHT erfuellt
+
+=== Teil c1: Worte Y aus {L8,R8,C} (Laenge <= 4) mit D.Y = +-L(x).D oder +-R(x).D auf dem ganzen Loesungsraum ===
+   verschiedene Operatoren bis auf Vorzeichen: 8
+   Art M: 16 Treffer
+       ('L8.C', '+L(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '+L(k)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '+R(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '+R(k)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-L(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-L(k)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-R(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-R(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+L(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+L(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+R(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+R(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-L(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-L(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-R(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-R(k)', 'Y^2=+1', 'andere Einheit')
+   Art U: 16 Treffer
+       ('L8.C', '+L(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '+L(k)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '+R(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '+R(k)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-L(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-L(k)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-R(j)', 'Y^2=+1', 'andere Einheit')
+       ('L8.C', '-R(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+L(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+L(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+R(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '+R(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-L(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-L(k)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-R(j)', 'Y^2=+1', 'andere Einheit')
+       ('R8.C', '-R(k)', 'Y^2=+1', 'andere Einheit')
+
+=== Teil c2: Wand-Gegenstueck des Flusses e^{tG} ===
+    ('M', 'Ad(i)', 'Rest 1e-14', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 1e-14', '[-0.-1.5j  0.-0.5j  0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 1e-14', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 1e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 1e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 2e-14', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 2e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 2e-15', '[-0.-1.5j  0.-0.5j  0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 2e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 4 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 3e-14', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 3e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 3e-15', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 3e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 4e-15', '[-0.-1.5j  0.-0.5j  0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 4e-15', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 4e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 5e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 6e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 6e-15', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 7e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('M', 'Ad(i)', 'Rest 7e-15', '[-0.-1.5j  0.-0.5j  0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(j)', 'Rest 2e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(j)', 'Rest 2e-15', '[-0.-1.5j  0.-0.5j  0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 2 Zuordnungen
+    ('U', 'Ad(j)', 'Rest 2e-15', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(j)', 'Rest 2e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(j)', 'Rest 3e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(j)', 'Rest 5e-15', '[-0.-1.5j  0.-0.5j  0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(j)', 'Rest 6e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 2e-14', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 2e-14', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 2e-15', '[ 0.-1.5j -0.-0.5j -0.+0.5j  0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 2e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 3e-15', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 3e-15', '[0.-1.5j 0.-0.5j 0.+0.5j 0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 8e-15', '[-0.-1.5j  0.-0.5j  0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+    ('U', 'Ad(k)', 'Rest 9e-16', '[-0.-1.5j -0.-0.5j -0.+0.5j -0.+1.5j]', 'Familie direkt: False', 'Linkswirkung transportiert: False', 'W = Ad_d: False', '[]') : 1 Zuordnungen
+
+=== Exakt (sympy): Wand u(s,theta), Woerterbuch D(chi), C als Ad(i) bzw. Ad(k_chi) ===
+[PASS] s=+1: u(s, chi + s*pi/2).m(45) = 0 und u(s, chi - s*pi/2).m(135) = 0
+[PASS] s=-1: u(s, chi + s*pi/2).m(45) = 0 und u(s, chi - s*pi/2).m(135) = 0
+[PASS] Ad(i): u(s,theta) -> u(s, theta+pi), j_chi -> -j_chi  (Art M, Monodromie)
+[PASS] Ad(k_chi): u(s,theta) -> u(-s, 2chi + pi - theta), j_chi -> -j_chi  (Art U)
+[PASS] Art U an den Ruhestellen theta = chi +- pi/2: theta fest, s kehrt um
+[PASS] Ad(j_chi) laesst j_chi fest (kann C nicht sein): u(s,theta) -> u(-s, 2chi - theta)
+[PASS] Art U = Ad(j_theta) mit der oertlichen Spiegelrichtung an der Ruhestelle (k_chi = j_{chi+pi/2})
+
+Summe: 9 PASS, 1 FAIL
