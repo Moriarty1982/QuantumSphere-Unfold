@@ -1,0 +1,42 @@
+Tatsaechliche Ausgaben des Wolfram-Kerns (mcp__Wolfram__WolframLanguageEvaluator, in vier Stuecken, 11.12.2026); nur die Print-Ausgaben, "Symbol::undefined2"-Warnungen (Funktionsnamen M, Lm, ...) ohne Bedeutung.
+Stueck 1:
+Spec Gj: {-3/2, -1/2, 1/2, 3/2}
+EG dims lam=I,-I,1,-1: {4, 4, 0, 0}          (reelle Dim; komplex 2, 2, 0, 0)
+EC kappa lin/antilin: 8 8                    (reelle Dim; linear komplex 4)
+EJ dims (L(i),R(i),Ad(i),L(j),R(j),Ad(j),L(k),R(k),Ad(k),kappa,Transp): {0, 0, 8, 8, 8, 8, 8, 8, 8, 8, 8}
+Stueck 2 (Kombinationen mit Dim > 0; Reihenfolge lam, C_w, antilin?, J_w):
+I L(j) True Ad(i) dim 1
+I L(j) True Ad(k) dim 1
+I L(j) True kappa dim 1
+I R(j) True Ad(i) dim 1
+I R(j) True Ad(k) dim 1
+I R(j) True kappa dim 1
+-I L(j) True Ad(i) dim 1
+-I L(j) True Ad(k) dim 1
+-I L(j) True kappa dim 1
+-I R(j) True Ad(i) dim 1
+-I R(j) True Ad(k) dim 1
+-I R(j) True kappa dim 1
+Kombinationen 968 mit Dim>0: 12
+lam=I kappa False E_G+E_C dim 2 +J2 dims {0, 0, 0}
+lam=I kappa True E_G+E_C dim 0 +J2 dims {0, 0, 0}
+lam=-I kappa False E_G+E_C dim 2 +J2 dims {0, 0, 0}
+lam=-I kappa True E_G+E_C dim 0 +J2 dims {0, 0, 0}
+{{1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0},{0,0,0,0,0,-1,0,0,1,0,0,0,0,0,0,0}}
+Stueck 3:
+EG(i)+J1: {4, {{pp[1] -> 0, pp[2] -> 0, pp[3] -> 0, pp[4] -> 0}}}
+EG(-i)+J1: {4, {{pp[1] -> 0, pp[2] -> 0, pp[3] -> 0, pp[4] -> 0}}}
+EG(i)+EC(kappa lin)+J1: {2, {{pp[1] -> 0, pp[2] -> 0}}}
+EG(-i)+EC(kappa lin)+J1: {2, {{pp[1] -> 0, pp[2] -> 0}}}
+EG(i)+EC(L(j) anti)+J1: {2, {{pp[1] -> 0, pp[2] -> 0}}}
+D(e8)={0, 0, 1, 0} : 6-Param Oh Loesung: {}
+D(e8)={0, 0, 0, 1} : 6-Param Oh Loesung: {}
+D(e8)={0, 0, Sqrt[3]/2, 1/2} : 6-Param Oh Loesung: {}
+D(e8)={0, 1, 0, 0} : 6-Param Oh Loesung: {uu[2] -> -3/2 - uu[1], uu[3] -> 0, uu[4] -> 0, uu[5] -> 0, uu[6] -> 0}
+D(e8)={0, 0, I, 0} : 6-Param Oh Loesung: {uu[1] -> 0, uu[2] -> 0, uu[4] -> -3 I/2 - uu[3], uu[5] -> 0, uu[6] -> 0}
+D(chi) symbolisch: {}
+Stueck 4:
+det m (lam=+i) = al be (c^2 + s^2)/4
+Reelle Nullstellen c^2+s^2==0: c == 0 && s == 0
+D1: det(c+s j)=c^2 - s^2 ; DW: c^2 + s^2
+Vergleich mit Python k848_out.txt: alle Dimensionen, die 12 Kombinationen, die Bestands-Zellen, J1-Ergebnisse (nur D = 0), H575c(2) (keine Loesung fuer D1, D3, D(pi/6), D(chi); D2 und DW Geraden) stimmen ueberein.

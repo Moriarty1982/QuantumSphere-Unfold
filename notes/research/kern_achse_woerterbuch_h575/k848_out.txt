@@ -1,0 +1,348 @@
+k848 - Test H575 (Lage der Kern-Achse: G, C, J_B und das Woerterbuch D), sympy 1.14.0 exakt
+Freier Arbeitsspeicher (vor dem Lauf, /proc/meminfo, plus free -g im Begleitlauf 15 GB gesamt): MemAvailable:   16084420 kB
+
+== Teil 0: Kontrollen des Aufbaus ==
+   [PASS] 0.1 i^2=-1, j^2=k^2=+1, k = j*i = [[0,1],[1,0]]
+   [PASS] 0.2 Gj hat Spektrum {-3/2,+3/2,-1/2,+1/2}, je Eigenraum 1-dim
+   [PASS] 0.3 Gj e+ = -3/2 e+, Gj e- = +3/2 e-, Gj n+ = -1/2 n+, Gj n- = +1/2 n-
+   [PASS] 0.4 kappa: e+ <-> e-, n+ -> -n+, n- -> -n-
+   [PASS] 0.5 Kern: J_B = L8*C = sigma_x, C G_K C = -G_K, J_B G_K J_B = -G_K
+   [PASS] 0.6 G_K-Eigenvektoren (1,-i): -(3/2)i, (1,+i): +(3/2)i
+   [PASS] 0.7 alle Wand-Operatoren der Liste W sind 4x4 reell und invertierbar bzw. L/R wie erwartet (L(i)^2=-1, Ad(x)^2=1, kappa^2=1, Transp^2=1)
+   [PASS] 0.8 Transposition ist Umkehr der Reihenfolge: (xy)^T = y^T x^T auf der Basis
+   [PASS] 0.9 reelle Parametrisierung: 16 reelle Unbekannte A,B
+
+== Teil K: Kontrollen der Bestands-Woerterbuecher (H479) ==
+   Bedingungen je Woerterbuch (explizit geprueft):  E_G(lam)  E_C(C_w lin/antilin)  J1  W'
+   D1 (e8->j)       E_G: lam in [] | E_C linear: ['Ad(i)', 'Ad(k)', 'kappa'] | E_C antilinear: ['Ad(i)', 'Ad(k)', 'kappa'] | E_J(W): ['L(j)', 'R(j)'] | J1: True | W': ja bei (c:s)=[(-1, 1), (1, 1)], u=[(-1, 0, 1), (1, 0, 1)], u^2=0: [True, True]
+   D2 (e8->i)       E_G: lam in [] | E_C linear: ['Ad(j)', 'Ad(k)', 'kappa', 'Transp'] | E_C antilinear: ['Ad(j)', 'Ad(k)', 'kappa', 'Transp'] | E_J(W): [] | J1: False | W': nein
+   D3 (e8->k)       E_G: lam in [] | E_C linear: ['Ad(i)', 'Ad(j)', 'kappa'] | E_C antilinear: ['Ad(i)', 'Ad(j)', 'kappa'] | E_J(W): ['L(k)', 'R(k)'] | J1: True | W': ja bei (c:s)=[(-1, 1), (1, 1)], u=[(1, 1, 0), (-1, 1, 0)], u^2=0: [True, True]
+   DW (e8->i_c*j)   E_G: lam in ['I'] | E_C linear: ['Ad(i)', 'Ad(k)', 'kappa'] | E_C antilinear: ['Ad(j)', 'Transp'] | E_J(W): [] | J1: False | W': nein
+   D(pi/6)          E_G: lam in [] | E_C linear: ['Ad(i)', 'kappa'] | E_C antilinear: ['Ad(i)', 'kappa'] | E_J(W): [] | J1: True | W': ja bei (c:s)=[(-1, 1), (1, 1)], u=[(-2*sqrt(3)/3, -sqrt(3)/3, 1), (2*sqrt(3)/3, -sqrt(3)/3, 1)], u^2=0: [True, True]
+   D(pi/3)          E_G: lam in [] | E_C linear: ['Ad(i)', 'kappa'] | E_C antilinear: ['Ad(i)', 'kappa'] | E_J(W): [] | J1: True | W': ja bei (c:s)=[(-1, 1), (1, 1)], u=[(-2, -sqrt(3), 1), (2, -sqrt(3), 1)], u^2=0: [True, True]
+   [PASS] K.1 D1: W' ja bei 45 und 135 Grad (c:s = 1:-1 und 1:1), u^2 = 0
+   [PASS] K.2 D3: W' ja (c:s = +-1)
+   [PASS] K.3 DW: kein W'
+   [PASS] K.4 D2: kein W'
+   [PASS] K.5 D(pi/6), D(pi/3): W' ja bei c:s = +-1 (unabhaengig von chi)
+   [PASS] K.6 D(chi) symbolisch: det m = c^2 - s^2 (also c = +-s)
+   [PASS] K.7 DW: det m = c^2 + s^2 symbolisch (nie 0 fuer reelles (c,s) != 0)
+   [PASS] K.8 D2: det m = c^2 + s^2 symbolisch
+   [PASS] K.9 DW erfuellt E_G fuer lam = +i (e8 = i_c j; 1 - i e8 -> 2e+)
+
+== Teil H575a: Loesungsraeume einzeln ==
+-- E_G: D G_K = lam * G_j D (komplex-linear) --
+   lam = +i: reelle Dimension 4, komplexe Dimension 2
+   [PASS] a.EG.+i reelle Dim = 2 x komplexe Dim
+      Basis: D(1) = [0, 0, 1, 0] ; D(e8) = [I, 0, 0, 0]   [Koordinaten (1,i,j,k)]
+      Basis: D(1) = [-I, 0, 0, 0] ; D(e8) = [0, 0, 1, 0]   [Koordinaten (1,i,j,k)]
+   lam = -i: reelle Dimension 4, komplexe Dimension 2
+   [PASS] a.EG.-i reelle Dim = 2 x komplexe Dim
+      Basis: D(1) = [0, 0, 1, 0] ; D(e8) = [-I, 0, 0, 0]   [Koordinaten (1,i,j,k)]
+      Basis: D(1) = [I, 0, 0, 0] ; D(e8) = [0, 0, 1, 0]   [Koordinaten (1,i,j,k)]
+   lam = +1: reelle Dimension 0, komplexe Dimension 0
+   [PASS] a.EG.+1 reelle Dim = 2 x komplexe Dim
+   lam = -1: reelle Dimension 0, komplexe Dimension 0
+   [PASS] a.EG.-1 reelle Dim = 2 x komplexe Dim
+   lam = +i: Pruefe D(1 - i e8) in span(e+), D(1 + i e8) in span(e-)
+   [PASS] a.EG.+i: Erwartung 1 (D(1 -+ i e8) = alpha e+-, beta e-+) bestaetigt, Dim 2
+   lam = -i: Pruefe D(1 - i e8) in span(e-), D(1 + i e8) in span(e+)
+   [PASS] a.EG.-i: Erwartung 1 (D(1 -+ i e8) = alpha e+-, beta e-+) bestaetigt, Dim 2
+   [PASS] a.EG.1: lam = +-1 gibt nur D = 0 (G_j hat keine imaginaeren Eigenwerte)
+   [PASS] a.EG.+i: Allgemeine Loesung D_{alpha,beta} loest die Gleichung symbolisch
+   [PASS] a.EG.+i: DW ist alpha = beta = 2
+   det m(c,s) fuer D_{alpha,beta} (lam=+i) = alpha*beta*(c**2 + s**2)/4
+   [PASS] a.EG.+i: det m = (alpha beta / 4)(c^2 + s^2)
+   Enthaelt E_G(+i) D1, D2, D3, DW?  {'D1 (e8->j)': False, 'D2 (e8->i)': False, 'D3 (e8->k)': False, 'DW (e8->i_c*j)': True, 'D(pi/6)': False, 'D(pi/3)': False}
+   Enthaelt E_G(-i) D1, D2, D3, DW?  {'D1 (e8->j)': False, 'D2 (e8->i)': False, 'D3 (e8->k)': False, 'DW (e8->i_c*j)': False, 'D(pi/6)': False, 'D(pi/3)': False}
+
+-- E_C: D C = C_w D (linear) bzw. D C = C_w conj(D) (antilinear); Dimensionen (reell / komplex bei linear) --
+   C_w      linear (R | C)     antilinear (R)    
+   L(i)      0 | 0             0
+   R(i)      0 | 0             0
+   Ad(i)     8 | 4             8
+   L(j)      8 | 4             8
+   R(j)      8 | 4             8
+   Ad(j)     8 | 4             8
+   L(k)      8 | 4             8
+   R(k)      8 | 4             8
+   Ad(k)     8 | 4             8
+   kappa     8 | 4             8
+   Transp    8 | 4             8
+   E_C mit kappa linear: komplexe Basis (D C = kappa D):
+      D(1) = [1, 0, 0, 0] ; D(e8) = [0, 0, 0, 0]
+      D(1) = [0, 0, 0, 0] ; D(e8) = [0, 1, 0, 0]
+      D(1) = [0, 0, 0, 0] ; D(e8) = [0, 0, 1, 0]
+      D(1) = [0, 0, 0, 0] ; D(e8) = [0, 0, 0, 1]
+   [PASS] a.EC.kappa: Erwartung 2 bestaetigt: D(1) nur im 1-Anteil (dim 1), D(e8) ohne 1-Anteil (dim 3), komplexe Dim 4
+   [PASS] a.EC.kappa: D1, D2, D3, DW, D(chi) erfuellen E_C(kappa linear) alle -- trennt D1 und DW nicht
+   Welche Bestands-Woerterbuecher erfuellen E_C(kappa) antilinear? {'D1 (e8->j)': True, 'D2 (e8->i)': True, 'D3 (e8->k)': True, 'DW (e8->i_c*j)': False, 'D(pi/6)': True, 'D(pi/3)': True}
+
+-- E_J: D J_B = J_w D --
+   J_w = L(i)     reelle Dim  0, komplexe Dim  0
+   J_w = R(i)     reelle Dim  0, komplexe Dim  0
+   J_w = Ad(i)    reelle Dim  8, komplexe Dim  4
+   J_w = L(j)     reelle Dim  8, komplexe Dim  4
+   J_w = R(j)     reelle Dim  8, komplexe Dim  4
+   J_w = Ad(j)    reelle Dim  8, komplexe Dim  4
+   J_w = L(k)     reelle Dim  8, komplexe Dim  4
+   J_w = R(k)     reelle Dim  8, komplexe Dim  4
+   J_w = Ad(k)    reelle Dim  8, komplexe Dim  4
+   J_w = kappa    reelle Dim  8, komplexe Dim  4
+   J_w = Transp   reelle Dim  8, komplexe Dim  4
+   J_w = J1 = L(S), S = D(e8): nichtlinear (D(e8) = S D(1), D(1) = S^2, also S^3 = S, D(1) = S^2).
+   [PASS] a.EJ1.1 S^3 - S ist in Koordinaten ein Polynomsystem von 4 Gleichungen in 4 komplexen Unbekannten
+   S=0                        auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 4 (lokale Dimension 0)
+   S=1                        auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 4 (lokale Dimension 0)
+   S=-1                       auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 4 (lokale Dimension 0)
+   S=j (D1)                   auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 2 (lokale Dimension 2)
+   S=k (D3)                   auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 2 (lokale Dimension 2)
+   S=(3/4)i+(5/4)j            auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 2 (lokale Dimension 2)
+   S=(1+j)/2 (Idempotent)     auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 2 (lokale Dimension 2)
+   S=(-1+j)/2                 auf der Varietaet S^3=S: True  Rang der Jacobi-Matrix 2 (lokale Dimension 2)
+   [PASS] a.EJ1.2 S=0, 1, -1: isolierte Punkte (Rang 4); Familien (Eigenwerte {1,-1}, {0,1}, {0,-1}) je komplexe Dimension 2
+   [PASS] a.EJ1.3 (a i + b j + c k)^2 = (b^2 + c^2 - a^2) * 1 symbolisch
+   Mit Normierung D(1) = 1: J1 <=> S^2 = 1 <=> S = +-1 oder S = a i + b j + c k mit b^2 + c^2 - a^2 = 1 (komplexe Flaeche, Dim 2).
+   Ohne Normierung: D(1) = S^2, S^3 = S: Rang-2-D (Spalten S^2, S unabhaengig) nur auf der Familie S^2 = 1, S != +-1; die Familien (0,+-1) haben S^2 = S bzw. S^2=-S, D = [S^2,S] hat Rang 1; S = 0 gibt D = 0.
+   [PASS] a.EJ1.4 Rang von D = (S^2, S): Rang 2 auf S = j, k, (3/4)i + (5/4)j; Rang 1 auf Idempotenten; 0 bei S=0
+   J1 erfuellt (explizit): {'D1 (e8->j)': True, 'D2 (e8->i)': False, 'D3 (e8->k)': True, 'DW (e8->i_c*j)': False, 'D(pi/6)': True, 'D(pi/3)': True}
+   [PASS] a.EJ1.5 Erwartung 3 bestaetigt (mit D(1)=1): J1 verlangt S^2=1: D1, D3, D(chi) ja; D2 (S^2=-1) und DW (S^2=-1) nein
+   Zusatz zu Erwartung 3: ohne Normierung D(1)=1 gibt es zusaetzlich die rangniedrigen Loesungen (Idempotente, D=0); Rang 2 weiterhin nur bei S^2 = 1.
+   Bilanz Erwartungen H575a: (1) E_G(+-i): bestaetigt; (2) E_C(kappa lin): bestaetigt; (3) E_J(J1): bestaetigt (S^2=1 bei D(1)=1).
+
+== Teil H575b: gemeinsame Loesungen E_G, E_C, E_J ==
+-- Paarraeume (Zusatz, ohne die dritte Bedingung) --
+   E_G(lam) + E_C(C_w): Dimensionen > 0 (reelle Dim, max. Rang); ueber alle lam in {+-i, +-1}, C_w in W, linear/antilinear:
+      lam=+i C_w=Ad(i) linear: reelle Dim 2, max. Rang 2
+      lam=+i C_w=L(j) antilin: reelle Dim 2, max. Rang 2
+      lam=+i C_w=R(j) antilin: reelle Dim 2, max. Rang 2
+      lam=+i C_w=Ad(j) antilin: reelle Dim 2, max. Rang 2
+      lam=+i C_w=Ad(k) linear: reelle Dim 2, max. Rang 2
+      lam=+i C_w=kappa linear: reelle Dim 2, max. Rang 2
+      lam=+i C_w=Transp antilin: reelle Dim 2, max. Rang 2
+      lam=-i C_w=Ad(i) linear: reelle Dim 2, max. Rang 2
+      lam=-i C_w=L(j) antilin: reelle Dim 2, max. Rang 2
+      lam=-i C_w=R(j) antilin: reelle Dim 2, max. Rang 2
+      lam=-i C_w=Ad(j) antilin: reelle Dim 2, max. Rang 2
+      lam=-i C_w=Ad(k) linear: reelle Dim 2, max. Rang 2
+      lam=-i C_w=kappa linear: reelle Dim 2, max. Rang 2
+      lam=-i C_w=Transp antilin: reelle Dim 2, max. Rang 2
+   E_G(lam) + E_J(J_w) (J_w in W, linear): Dimensionen > 0:
+      lam=+i J_w=Ad(i): reelle Dim 2, max. Rang 2
+      lam=+i J_w=Ad(k): reelle Dim 2, max. Rang 2
+      lam=+i J_w=kappa: reelle Dim 2, max. Rang 2
+      lam=-i J_w=Ad(i): reelle Dim 2, max. Rang 2
+      lam=-i J_w=Ad(k): reelle Dim 2, max. Rang 2
+      lam=-i J_w=kappa: reelle Dim 2, max. Rang 2
+   (Anzahl E_G+E_J-Paare mit Dim > 0: 6)
+   E_G + J1: nur D = 0 (siehe unten). E_C(kappa linear) + E_J(J_w) (ohne G):
+      J_w=L(j): reelle Dim 2, max. Rang 2
+      J_w=R(j): reelle Dim 2, max. Rang 2
+      J_w=L(k): reelle Dim 2, max. Rang 2
+      J_w=R(k): reelle Dim 2, max. Rang 2
+   E_C(kappa linear) + J1 (D(1) = d0*1, D(e8) = S in span(i,j,k) komplex; ohne G): Loesungsmenge = [{d0: 1, sx: -sqrt(sy**2 + sz**2 - 1)}, {d0: 1, sx: sqrt(sy**2 + sz**2 - 1)}, {d0: 0, sx: 0, sy: 0, sz: 0}]
+   [PASS] b.Z.1 E_C(kappa lin)+J1 ohne G: d0 = 1 mit S^2 = 1 oder D = 0 (enthaelt D1); E_G+J1 = {0}; E_G+E_C(kappa lin) = Gerade durch DW
+   Linear parametrisierbare Kombinationen (J_w in W, 11 Stueck): 968 insgesamt, 956 mit Raum {0}, 12 mit Dimension > 0
+   lam=+i  C_w=L(j) antilin  J_w=Ad(i) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[1 + I, 0, 1 - I, 0], D(e8)=[1 + I, 0, -1 + I, 0]
+   lam=+i  C_w=L(j) antilin  J_w=Ad(k) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[1 + I, 0, 1 - I, 0], D(e8)=[1 + I, 0, -1 + I, 0]
+   lam=+i  C_w=L(j) antilin  J_w=kappa : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[1 + I, 0, 1 - I, 0], D(e8)=[1 + I, 0, -1 + I, 0]
+   lam=+i  C_w=R(j) antilin  J_w=Ad(i) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[1 + I, 0, 1 - I, 0], D(e8)=[1 + I, 0, -1 + I, 0]
+   lam=+i  C_w=R(j) antilin  J_w=Ad(k) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[1 + I, 0, 1 - I, 0], D(e8)=[1 + I, 0, -1 + I, 0]
+   lam=+i  C_w=R(j) antilin  J_w=kappa : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[1 + I, 0, 1 - I, 0], D(e8)=[1 + I, 0, -1 + I, 0]
+   lam=-i  C_w=L(j) antilin  J_w=Ad(i) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[-1 + I, 0, -1 - I, 0], D(e8)=[-1 + I, 0, 1 + I, 0]
+   lam=-i  C_w=L(j) antilin  J_w=Ad(k) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[-1 + I, 0, -1 - I, 0], D(e8)=[-1 + I, 0, 1 + I, 0]
+   lam=-i  C_w=L(j) antilin  J_w=kappa : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[-1 + I, 0, -1 - I, 0], D(e8)=[-1 + I, 0, 1 + I, 0]
+   lam=-i  C_w=R(j) antilin  J_w=Ad(i) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[-1 + I, 0, -1 - I, 0], D(e8)=[-1 + I, 0, 1 + I, 0]
+   lam=-i  C_w=R(j) antilin  J_w=Ad(k) : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[-1 + I, 0, -1 - I, 0], D(e8)=[-1 + I, 0, 1 + I, 0]
+   lam=-i  C_w=R(j) antilin  J_w=kappa : reelle Dim 1, max. Rang 2
+        Basis: D(1)=[-1 + I, 0, -1 - I, 0], D(e8)=[-1 + I, 0, 1 + I, 0]
+   W' fuer alle Rang-2-Loesungen mit E_G(+-i): allgemeine Form D_{alpha,beta}, det m = (alpha beta/4)(c^2+s^2); Rang 2 <=> alpha*beta != 0:
+      2x2-Minoren von D_{alpha,beta}: [I*alpha*beta/4]
+   [PASS] b.W'.1 alle nichtverschwindenden Minoren sind Vielfache von alpha*beta (also Rang 2 <=> alpha*beta != 0)
+   [PASS] b.W'.2 c^2+1 hat keine reelle Nullstelle (s=1) und s=0 gibt c^2 (also c^2+s^2 = 0 nur bei (0,0)); also hat det m = (alpha beta/4)(c^2+s^2) fuer alpha*beta != 0 kein reelles (c,s) != 0: W' gilt fuer KEIN Rang-2-D in E_G(+-i); E_G(+-1) = {0}
+      lam=+i C_w=L(j) antilin J_w=Ad(i): det m = 4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=+i C_w=L(j) antilin J_w=Ad(k): det m = 4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=+i C_w=L(j) antilin J_w=kappa: det m = 4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=+i C_w=R(j) antilin J_w=Ad(i): det m = 4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=+i C_w=R(j) antilin J_w=Ad(k): det m = 4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=+i C_w=R(j) antilin J_w=kappa: det m = 4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=-i C_w=L(j) antilin J_w=Ad(i): det m = -4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=-i C_w=L(j) antilin J_w=Ad(k): det m = -4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=-i C_w=L(j) antilin J_w=kappa: det m = -4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=-i C_w=R(j) antilin J_w=Ad(i): det m = -4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=-i C_w=R(j) antilin J_w=Ad(k): det m = -4*I*p0**2*(-I*c + s)*(I*c + s)
+      lam=-i C_w=R(j) antilin J_w=kappa: det m = -4*I*p0**2*(-I*c + s)*(I*c + s)
+
+-- Kombinationen mit J1 (nichtlinear, polynomiales System in den reellen Parametern der linearen Loesungsraeume E_G und E_C) --
+   lam=+i C_w=Ad(i) lin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=+i C_w=L(j) antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=+i C_w=R(j) antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=+i C_w=Ad(j) antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=+i C_w=Ad(k) lin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=+i C_w=kappa lin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=+i C_w=Transp antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=-i C_w=Ad(i) lin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=-i C_w=L(j) antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=-i C_w=R(j) antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=-i C_w=Ad(j) antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=-i C_w=Ad(k) lin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=-i C_w=kappa lin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   lam=-i C_w=Transp antilin: lineare reelle Dim 2; J1-Loesungen (reell): [({p0: 0, p1: 0}, 0)]; davon D != 0: []
+   (lam=+-i: E_G allein reelle Dim 4)
+   E_G(lam=+i) und J1 zusammen: Loesungen (reell): [({p0: 0, p1: 0, p2: 0, p3: 0}, 0)]
+   [PASS] b.J1.G.+i E_G(+i)+J1: nur D = 0 (alpha, beta in {0,-2} aus D(1)=S^2 und {0,2} aus S = S D(1))
+   E_G(lam=-i) und J1 zusammen: Loesungen (reell): [({p0: 0, p1: 0, p2: 0, p3: 0}, 0)]
+   [PASS] b.J1.G.-i E_G(-i)+J1: nur D = 0 (alpha, beta in {0,-2} aus D(1)=S^2 und {0,2} aus S = S D(1))
+   E_G(lam=+-1) = {0}: damit auch jede Kombination mit lam=+-1 nur D=0 (J1 eingeschlossen).
+
+-- Bestands-Kombinationen: lam = +-i, C_w = kappa, J1; J2 = Seitentausch (kappa, Ad(i), Ad(k)) --
+   lam=+i, C_w=kappa linear: E_G+E_C reelle Dim 2 (max Rang 2); +J1: Rang-2-Loesung False; +J2 (Dim, max Rang) {'kappa': (0, 0), 'Ad(i)': (0, 0), 'Ad(k)': (0, 0)}; J1+J2 gemeinsam Rang 2: {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}
+   lam=+i, C_w=kappa antilinear: E_G+E_C reelle Dim 0 (max Rang 0); +J1: Rang-2-Loesung False; +J2 (Dim, max Rang) {'kappa': (0, 0), 'Ad(i)': (0, 0), 'Ad(k)': (0, 0)}; J1+J2 gemeinsam Rang 2: {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}
+   lam=-i, C_w=kappa linear: E_G+E_C reelle Dim 2 (max Rang 2); +J1: Rang-2-Loesung False; +J2 (Dim, max Rang) {'kappa': (0, 0), 'Ad(i)': (0, 0), 'Ad(k)': (0, 0)}; J1+J2 gemeinsam Rang 2: {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}
+   lam=-i, C_w=kappa antilinear: E_G+E_C reelle Dim 0 (max Rang 0); +J1: Rang-2-Loesung False; +J2 (Dim, max Rang) {'kappa': (0, 0), 'Ad(i)': (0, 0), 'Ad(k)': (0, 0)}; J1+J2 gemeinsam Rang 2: {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}
+   E_G+E_C(kappa linear): komplexe Basis (lam=+i):
+        D(1) = [I, 0, 0, 0] ; D(e8) = [0, 0, -1, 0]
+        D(1) = [1, 0, 0, 0] ; D(e8) = [0, 0, I, 0]
+   [PASS] b.Best.1 E_G(+i)+E_C(kappa lin) = C-Gerade durch DW (alpha = beta), Rang 2: D = alpha*DW
+   [PASS] b.Best.2 DW erfuellt J1 nicht (S^2 = -1 != D(1) = 1) und J2 nicht (D(e8) = i_c j != kappa D(1) = 1 usw.)
+
+-- H575b nach Wortlaut --
+   (i) alle zugleich (lam=+-i, C_w=kappa, J1 UND J2) lassen ein D vom Rang 2 zu, bis auf Normierung eindeutig;
+   (ii) genau eines von J1, J2 ist mit E_G und E_C verträglich (Rang 2), das andere nicht;
+   nicht erfuellt, wenn J1 und J2 beide vertraeglich sind oder die Vertraeglichkeit nur von linear/antilinear bzw. dem Vorzeichen von lam abhaengt.
+   Zelle lam=+i, linear: J1 vertraeglich (Rang 2): False; J2 vertraeglich (Rang 2) je Realisierung {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}; (i): False; (ii): False
+   Zelle lam=+i, antilinear: J1 vertraeglich (Rang 2): False; J2 vertraeglich (Rang 2) je Realisierung {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}; (i): False; (ii): False
+   Zelle lam=-i, linear: J1 vertraeglich (Rang 2): False; J2 vertraeglich (Rang 2) je Realisierung {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}; (i): False; (ii): False
+   Zelle lam=-i, antilinear: J1 vertraeglich (Rang 2): False; J2 vertraeglich (Rang 2) je Realisierung {'kappa': False, 'Ad(i)': False, 'Ad(k)': False}; (i): False; (ii): False
+   Primaer (kappa linear, lam = +i und -i): (i) False, (ii) False; Ergebnis haengt nicht von lin/antilin oder Vorzeichen von lam ab: True
+   => H575b: nicht erfuellt (nach Wortlaut)
+   Auffaellig (Rang 2 bei Dimension > 0, siehe Liste oben): nur C_w in {L(j), R(j)} antilinear mit J_w in {Ad(i), Ad(k), kappa} (reelle Dim 1 je lam).
+
+-- Auffaellige Kombinationen mit Rang 2 (Dimension > 0) im Detail --
+   Anzahl Kombinationen mit Dimension > 0: 12, davon Rang 2: 12
+      lam=+i C_w=L(j) antilin J_w=Ad(i): D(1-i e8)=[2, 0, 2, 0], D(1+i e8)=[2*I, 0, -2*I, 0] ; J1: False ; W': False
+      lam=+i C_w=L(j) antilin J_w=Ad(k): D(1-i e8)=[2, 0, 2, 0], D(1+i e8)=[2*I, 0, -2*I, 0] ; J1: False ; W': False
+      lam=+i C_w=L(j) antilin J_w=kappa: D(1-i e8)=[2, 0, 2, 0], D(1+i e8)=[2*I, 0, -2*I, 0] ; J1: False ; W': False
+      lam=+i C_w=R(j) antilin J_w=Ad(i): D(1-i e8)=[2, 0, 2, 0], D(1+i e8)=[2*I, 0, -2*I, 0] ; J1: False ; W': False
+      lam=+i C_w=R(j) antilin J_w=Ad(k): D(1-i e8)=[2, 0, 2, 0], D(1+i e8)=[2*I, 0, -2*I, 0] ; J1: False ; W': False
+      lam=+i C_w=R(j) antilin J_w=kappa: D(1-i e8)=[2, 0, 2, 0], D(1+i e8)=[2*I, 0, -2*I, 0] ; J1: False ; W': False
+      lam=-i C_w=L(j) antilin J_w=Ad(i): D(1-i e8)=[2*I, 0, -2*I, 0], D(1+i e8)=[-2, 0, -2, 0] ; J1: False ; W': False
+      lam=-i C_w=L(j) antilin J_w=Ad(k): D(1-i e8)=[2*I, 0, -2*I, 0], D(1+i e8)=[-2, 0, -2, 0] ; J1: False ; W': False
+      lam=-i C_w=L(j) antilin J_w=kappa: D(1-i e8)=[2*I, 0, -2*I, 0], D(1+i e8)=[-2, 0, -2, 0] ; J1: False ; W': False
+      lam=-i C_w=R(j) antilin J_w=Ad(i): D(1-i e8)=[2*I, 0, -2*I, 0], D(1+i e8)=[-2, 0, -2, 0] ; J1: False ; W': False
+      lam=-i C_w=R(j) antilin J_w=Ad(k): D(1-i e8)=[2*I, 0, -2*I, 0], D(1+i e8)=[-2, 0, -2, 0] ; J1: False ; W': False
+      lam=-i C_w=R(j) antilin J_w=kappa: D(1-i e8)=[2*I, 0, -2*I, 0], D(1+i e8)=[-2, 0, -2, 0] ; J1: False ; W': False
+
+== Teil H575c ==
+-- (1) Rang-2-D mit E_G (lam = +-i, +-1) und W' --
+   Allgemeine Loesung E_G(+i): D_{alpha,beta}; E_G(-i): D'_{alpha,beta} (e+ <-> e-); E_G(+-1) = {0}.
+   [PASS] c1.1 E_G(-i): allgemeine Loesung D'_{alpha,beta} (D(1-ie8)=alpha e-, D(1+ie8)=beta e+) loest D G_K = -i G_j D
+   det m (lam=-i) = alpha*beta*(c**2 + s**2)/4
+   [PASS] c1.2 lam=-i: det m = (alpha beta/4)(c^2+s^2)
+   [PASS] c1.3 E_G(+-i): fuer Rang 2 (alpha*beta != 0) und reelles (c,s) != 0 ist det m = (alpha beta/4)(c^2+s^2) != 0, also W' nie (c^2+s^2=0 nur bei (0,0))
+   [PASS] c1.4 Kontrolle numerisch exakt: random alpha,beta Rang 2 -> wprime_explicit leer (lam=+i und -i)
+   Gegenprobe: Rang-1-Mitglieder (alpha*beta = 0) haben W' (rangniedrig, zaehlt nicht): {(0, 2): True, (2, 0): True}
+   => H575c Teil (1): Es gibt KEIN D vom Rang 2 mit E_G (lam in {+-i, +-1}) und W'. (Rang-1-Mitglieder alpha*beta = 0 haben W', gehoeren nicht zur Frage.)
+
+-- (2) Umgekehrt: D G_K = Oh D mit Oh = sum_x (alpha_x L(x) + beta_x R(x)), (alpha,beta komplex; O reell, mu komplex: Oh = mu*O) --
+   D1 (e8->j):
+      O = a L(i) + b R(i): keine Loesung
+      O = a L(j) + b R(j): keine Loesung
+      O = a L(k) + b R(k): keine Loesung
+      6-Parameter-Oh (alle L(x), R(x)): keine Loesung (Dimension -)
+   D3 (e8->k):
+      O = a L(i) + b R(i): keine Loesung
+      O = a L(j) + b R(j): keine Loesung
+      O = a L(k) + b R(k): keine Loesung
+      6-Parameter-Oh (alle L(x), R(x)): keine Loesung (Dimension -)
+   D(pi/6):
+      O = a L(i) + b R(i): keine Loesung
+      O = a L(j) + b R(j): keine Loesung
+      O = a L(k) + b R(k): keine Loesung
+      6-Parameter-Oh (alle L(x), R(x)): keine Loesung (Dimension -)
+   D(pi/3):
+      O = a L(i) + b R(i): keine Loesung
+      O = a L(j) + b R(j): keine Loesung
+      O = a L(k) + b R(k): keine Loesung
+      6-Parameter-Oh (alle L(x), R(x)): keine Loesung (Dimension -)
+   D2 (e8->i):
+      O = a L(i) + b R(i): Loesungsmenge (alpha, beta) = (-be_i - 3/2, be_i)
+      O = a L(j) + b R(j): keine Loesung
+      O = a L(k) + b R(k): keine Loesung
+      6-Parameter-Oh: affiner Loesungsraum der Dimension 1 (komplex): (-be_i - 3/2, be_i, 0, 0, 0, 0)
+   DW (e8->i_c*j):
+      O = a L(i) + b R(i): keine Loesung
+      O = a L(j) + b R(j): Loesungsmenge (alpha, beta) = (-be_j - 3*I/2, be_j)
+      O = a L(k) + b R(k): keine Loesung
+      6-Parameter-Oh: affiner Loesungsraum der Dimension 1 (komplex): (0, 0, -be_j - 3*I/2, be_j, 0, 0)
+   D(chi), chi symbolisch (t = tan(chi/2), cos = (1-t^2)/(1+t^2), sin = 2t/(1+t^2)):
+      O = a L(i) + b R(i): keine Loesung (fuer jedes t)
+      O = a L(j) + b R(j): keine Loesung (fuer jedes t)
+      O = a L(k) + b R(k): keine Loesung (fuer jedes t)
+      6-Parameter-Oh: keine Loesung (fuer jedes t)
+   [PASS] c2.1 D1: weder einzelnes x noch 6-Parameter-Oh loesen D G_K = Oh D (keine Loesung)
+   [PASS] c2.2 D3: ebenso keine Loesung
+   [PASS] c2.3 D(chi) symbolisch (t): keine Loesung fuer x=i,j,k und 6-Parameter-Oh
+   Allgemeiner Beweis fuer jedes D mit D(1) = 1, D(e8) = S (4 komplexe Komponenten) und jedes Oh aus span_C{L(x),R(x)}:
+   [PASS] c2.4 Spalte 1 der Gleichung ((D G_K - Oh D)(1) = -(3/2) S - Oh(1)) ist erfuellt genau fuer S = -(2/3) Oh(1) (traceless)
+   [PASS] c2.5 1-Komponente der Spalte 2: (3/2) - [Oh(S)]_1 = (3/2) + (3/2) S^2 mit S^2 = Skalar; also Spalte 2 verlangt S^2 = -1
+      => Aus der Gleichung folgt S^2 = -1 (S = D(e8) traceless). Dann ist det(c + s S) = c^2 + s^2 != 0: W' unmoeglich, fuer JEDES Oh.
+   [PASS] c2.6 Kontrolle: D2 (S=i, S^2=-1) erfuellt D G_K = Oh D mit Oh = a L(i) + b R(i), a+b = -3/2 (z.B. (a,b) = (-1/2,-1) = H288-Gewichte, 'G_i')
+      D2 (e8 -> i) loest D G_K = G_i D mit G_i = -L(i)/2 - R(i) (Gewichte -1/2 : -1 wie G_j), aber D2 hat kein W' (S^2 = -1).
+      D2, O = a L(i) + b R(i): Loesungsmenge (alpha,beta) = {(-be_i - 3/2, be_i)} (Gerade a + b = -3/2; Verhaeltnis a:b frei)
+      DW, 6-Parameter-Oh: {(0, 0, -be_j - 3*I/2, be_j, 0, 0)}
+   => H575c Teil (2): Fuer D mit D(1)=1 und W' (S^2=+1 bzw. S^2 != -1) gibt es KEINEN Operator Oh = mu*O, O = a L(x)+b R(x) (oder allgemeiner 6-Parameter) mit D G_K = mu O D.
+      Es gibt daher auch keine Gewichte (a,b), die mit (-1/2,-1) verglichen werden koennten.
+   => H575c: nicht erfuellt (nach Wortlaut)
+
+== Zusatz: antilineare Zeitumkehr (zaehlt nicht fuer das Urteil) ==
+   E_C antilinear mit C_w = kappa: D C = kappa conj(D): verlangt D(1) reell im 1-Anteil..., genauer:
+   reelle Dimension des Raums: 8 (D(1) in R*1 + i_c(R i + R j + R k), D(e8) in (R i + R j + R k) + i_c R*1)
+      Basis: D(1)=[1, 0, 0, 0], D(e8)=[0, 0, 0, 0]
+      Basis: D(1)=[0, 0, 0, 0], D(e8)=[0, 1, 0, 0]
+      Basis: D(1)=[0, 0, 0, 0], D(e8)=[0, 0, 1, 0]
+      Basis: D(1)=[0, 0, 0, 0], D(e8)=[0, 0, 0, 1]
+      Basis: D(1)=[0, 0, 0, 0], D(e8)=[I, 0, 0, 0]
+      Basis: D(1)=[0, I, 0, 0], D(e8)=[0, 0, 0, 0]
+      Basis: D(1)=[0, 0, I, 0], D(e8)=[0, 0, 0, 0]
+      Basis: D(1)=[0, 0, 0, I], D(e8)=[0, 0, 0, 0]
+   Bestands-Woerterbuecher mit E_C(kappa antilinear): {'D1 (e8->j)': True, 'D2 (e8->i)': True, 'D3 (e8->k)': True, 'DW (e8->i_c*j)': False, 'D(pi/6)': True, 'D(pi/3)': True}
+   [PASS] z.1 D1, D2, D3, D(chi) erfuellen E_C(kappa antilinear), DW nicht (D(e8) = i_c j nicht reell)
+   E_G(+-i) + E_C(kappa antilinear): reelle Dim 0 / 0 (Rang 2: [0, 0])
+   Antilinear (C_w = kappa) schliesst DW aus; zusammen mit E_G(+-i) bleibt nur D = 0 (E_G(+-i)+E_C(kappa antilinear) = {0}).
+   [PASS] z.2 E_G(+-i) + E_C(kappa antilinear) = {0}
+
+== Zusammenfassung ==
+   PASS 54, FAIL 0
+   H575a: Dimensionen: E_G(+-i) komplex 2 je (reell 4), E_G(+-1) = {0}; E_C(kappa lin) komplex 4; E_J(J_w in W) siehe oben; E_J(J1) nichtlinear, Rang 2 nur S^2 = 1. Erwartungen 1-3: bestaetigt. => H575a erfuellt.
+   H575b: nicht erfuellt (nach Wortlaut)
+   H575c: nicht erfuellt (nach Wortlaut)
+   Kein Gesamturteil (traegt / traegt teilweise / nur umbenannt / widerlegt) in diesem Lauf.
+
+== Liste gesetzter Details G1...G15 (vor dem ersten Lauf festgelegt) ==
+   G1: Basis (1,i,j,k); Wandalgebra als reelle 2x2-Matrizen; D ist 4x2 komplex, Spalten D(1), D(e8).
+   G2: Antilineare Bedingung D C = C_w conj(D) mit reellem C_w; gemischte Systeme sind reell-linear in (Re D, Im D) (16 reelle Unbekannte); angegeben wird dort die reelle Dimension, bei rein komplex-linearen Systemen auch die komplexe (= reell/2).
+   G3: J_w ist immer linear; J_B = sigma_x reell.
+   G4: 'Rang 2' = komplexer Rang der 4x2-Matrix D; maximaler Rang = generischer Rang auf dem (reellen) Loesungsraum (zufaellige ganzzahlige Kombinationen, 4 Versuche).
+   G5: W' wird als Existenz eines reellen (c,s) != 0 und eines reellen u = a i + b j + c k != 0 mit u*(c D(1) + s D(e8)) = 0 gerechnet (aequivalent: u^2 = 0, Rang-1-Bild von m ist eine reelle Gerade); m = 0 zaehlt nicht.
+   G6: J1 = L(S), S = D(e8): D J_B = L(S) D <=> D(1) = S^2 und S = S D(1) (folgt S^3 = S); mit und ohne Normierung D(1) = 1 ausgewiesen.
+   G7: J1-Kombinationen mit linearen Raeumen werden ueber reelle Parameter p der linearen Basis und sympy.solve (reelle Loesungen) behandelt.
+   G8: 'vertraeglich' (H575b) = der gemeinsame Loesungsraum enthaelt ein D vom Rang 2.
+   G9: J2 = Seitentausch wird durch kappa, Ad(i), Ad(k) realisiert; J2 gilt als vertraeglich, wenn mindestens eine der drei Realisierungen mit E_G und E_C Rang 2 hat (alle drei einzeln ausgewiesen).
+   G10: Primaere Bestands-Zellen fuer H575b: lam = +i, -i mit C_w = kappa LINEAR (H414); antilinear wird als eigene Zelle ausgewiesen und fuer die Abhaengigkeitsklausel mit herangezogen.
+   G11: Kriterium (i) wird als 'J1 und mindestens eine J2-Realisierung zugleich mit E_G und E_C, Rang 2' gelesen (und Eindeutigkeit bis Normierung durch komplexe Dim 1).
+   G12: Ad(x)(y) = x y x^-1; kappa(1)=1, kappa(i,j,k) = -(i,j,k); Transposition = Matrix-Transposition (i -> -i; j, k fest) als lineare Abbildung der Algebra.
+   G13: H575c(2): O = a L(x) + b R(x) mit reellen a,b und mu komplex; gerechnet wird mit Oh = mu*O komplex (alpha, beta) und anschliessend Verhaeltnis geprueft (hier gibt es keine Loesungen); zusaetzlich 6-Parameter-Oh.
+   G14: H575c(2) gilt fuer D(1) = 1 (wie im Wortlaut der Vorab-Notiz); D(1) != 1 nicht untersucht.
+   G15: D(chi) wird fuer chi = pi/6, pi/3 exakt und symbolisch ueber t = tan(chi/2) gerechnet; Kontrollen W' bei c:s = +-1.
