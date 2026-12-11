@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H569 (k839): λ = ⅔ folgt aus keiner Normierungsregel, 1/√2 ist offene Alternative · Claude-Thread
+
+- **Modell:** Hypothese vor der Rechnung, Vorab-Notiz und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k839 und Wolfram-Gegenprobe: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H569 (Vorab Commit 9089dfda vor der Rechnung; T1 nicht blind, T2 und T3 blind; widerlegt):** Die Störung ist exakt P = √2·⅔·ΣΔo_k L_k. Ohne Anteil geben die Regeln des Bestands λ = 1 (Knotenkopie, θ₁₃ +7,8σ), 1/√2 (Lie-normierte Ströme mit dem Überlapp, θ₁₃ −0,21σ, alle Winkel innerhalb 2σ) und √2 (Prüfgleichung, +21σ); keine gibt ⅔, die Drehungsform zeichnet ⅔ nicht aus. Rückwärts verlangt θ₁₃ λ ∈ [0,676; 0,754] (1σ), ⅔ liegt bei −1,22σ. Meine Überschlagserwartung (1/√2 bei +3,7σ) war falsch. Ordner `notes/research/staerke_normierung_h569/`.
+- **Stand:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Z4 bleibt gesetzt, in `Seed_Liste.md` vermerkt; Register v5.13.0 unverändert, OP4 offen. Offen beim Autor: ob λ = 1/√2 („Strom-Störung so groß wie die Verschiebung der Brannen-Matrix“) in einem künftigen Register die Anteils-Lesart ersetzen soll (Tausch der Setzung, nicht blind). Vergeben: H569, k839. Noch in keiner Runde. Artikel nicht nachgezogen.
+
 ## 11.12.2026 · Seed-Liste: Bestandsaufnahme gegen das Register und Ordnung nach Art (k838) · Claude-Thread
 
 - **Modell:** Auswertung und Umordnung: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Auszüge (Register-Eingaben, Seed-Digest): Claude Sonnet (Subagenten). Tabelle: `llm/Modell-Einsatz.md`.
