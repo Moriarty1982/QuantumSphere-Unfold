@@ -1,0 +1,21 @@
+(* k841b Gegenprobe (Wolfram, exakt): Kernblock von J_B,t, Periode, Beine *)
+cj[x_] := Join[{x[[1]]}, -Rest[x]];
+mr[x_, y_] := If[Length[x] == 1, x*y, Module[{h = Length[x]/2, a, b, c, d}, a = x[[;; h]]; b = x[[h + 1 ;;]]; c = y[[;; h]]; d = y[[h + 1 ;;]];
+   Join[mr[a, c] - mr[cj[d], b], mr[d, a] + mr[b, cj[c]]]]];
+e = IdentityMatrix[16];
+L8 = Transpose[Table[mr[e[[9]], e[[k]]], {k, 16}]]; R8 = Transpose[Table[mr[e[[k]], e[[9]]], {k, 16}]];
+C16 = DiagonalMatrix[Join[ConstantArray[1, 8], ConstantArray[-1, 8]]]; JB = L8 . C16; G = -L8/2 - R8;
+U[t_] := MatrixExp[t G]; J[t_] := FullSimplify[U[t] . JB . Transpose[U[t]]];
+Jt = J[t]; blk = FullSimplify[Jt[[{1, 9}, {1, 9}]]];
+Print["Kernblock J_B,t = ", blk];
+Print["Kernblock = {{Sin 3t, Cos 3t},{Cos 3t, -Sin 3t}}: ", FullSimplify[blk == {{Sin[3 t], Cos[3 t]}, {Cos[3 t], -Sin[3 t]}}]];
+Print["Kern entkoppelt von den Richtungen (Nebenbloecke 0): ", FullSimplify[Jt[[{1, 9}, Complement[Range[16], {1, 9}]]]] == ConstantArray[0, {2, 14}]];
+Print["J(t+120 Grad) = J(t) im Kernblock: ", FullSimplify[(J[t + 2 Pi/3] - Jt)[[{1, 9}, {1, 9}]]] == {{0, 0}, {0, 0}}];
+Print["J(t+120 Grad) = J(t) auf ganz S: ", FullSimplify[J[t + 2 Pi/3] - Jt] == ConstantArray[0, {16, 16}]];
+psi = {Cos[th], Sin[th]};
+dcom[s_] := FullSimplify[1 - (psi . (blk /. t -> s) . psi)^2]; dfix[s_] := FullSimplify[(blk /. t -> s) . psi - psi] . ((blk /. t -> s) . psi - psi) // FullSimplify;
+Print["beidseitiger Defekt = Cos[2 th + 3 t]^2: ", FullSimplify[dcom[t] == Cos[2 th + 3 t]^2]];
+Print["einseitiger Defekt = 4 Sin[th - Pi/4 + 3t/2]^2: ", FullSimplify[dfix[t] == 4 Sin[th - Pi/4 + 3 t/2]^2]];
+Print["B: Produkt dreier beidseitiger Defekte (20 Grad) = Cos[6 th + 9 t]^2/16: ", FullSimplify[dcom[t] dcom[t + Pi/9] dcom[t + 2 Pi/9] == Cos[6 th + 9 t]^2/16]];
+Print["C: Produkt dreier einseitiger Defekte (40 Grad) = 4 Sin[3 th - 3Pi/4 + 9t/2]^2: ", FullSimplify[dfix[t] dfix[t + 2 Pi/9] dfix[t + 4 Pi/9] == 4 Sin[3 th - 3 Pi/4 + 9 t/2]^2]];
+Print["C bei t = 30 Grad: Nullstellen in th = ", Solve[Sin[3 th - 3 Pi/4 + 9 (Pi/6)/2] == 0 && 0 <= th < Pi, th]];
