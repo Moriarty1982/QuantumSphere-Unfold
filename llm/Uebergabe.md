@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H578 (k851): Quasikristall aus Zeit und Licht, trägt · Vibe Code (lokal) · Branch rechnen/h578-quasikristall-lichtlinie
+
+- **Modell:** Vorab-Notiz, Skripte und Notizen lokal von Vibe Code (mistral-large-4-0); Wolfram-Gegenprobe `k578b_gegenprobe.wl` liegt bereit, lokal kein Wolfram (Cloud-Container). Tabelle: `llm/Modell-Einsatz.md`.
+- **H578 (Vorab Commit dac52812 vor der Rechnung; trägt):** gefragt war, ob die Naht-Kreuzungen der Lichtlinie auf der Spirale der Kette (Windung = Zeitschritt H573, Lichtlinie lichtartig H555a) eine quasiperiodische Ordnung tragen. (a) Erfüllt, nicht blind, exakt: c = arccos(−7/11)/2π irrational (Niven), Rotation nie periodisch, Lichtlinie schließt sich nie. (b) Erfüllt, nicht blind (Dreier-Satz): N = 10 000 Punkte {z·c} erzeugen genau 3 Lücken (1,517·10⁻⁵ ×9269, 1,175·10⁻³ ×686, 1,190·10⁻³ ×45); Naht-Rückkehr-Abstände = CF-Nenner [25, 114] bzw. [731]. (c) Erfüllt (blind): Selbstähnlichkeit (größte = Summe der kleineren, kleinste = |731c − 263|), niedrige Diskrepanz D_N = 0,001 ≪ 20 log N/N. Lesart: Quasikristall aus Zeit (Windung) und Licht (Lichtlinie) ist kinematisch vom irrationalen Nahtwinkel getragen; kein Kristall im engen Sinn (keine Periodizität, H555), keine Dynamik (W1–W8 offen). Hauptrechnung 10 PASS, 0 FAIL; Decimal-Gegenprobe identisch.
+- **Stand:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), `Seed_Liste.md` nicht geändert, Register v5.13.0 unverändert, Restannahmen der Wandkette unverändert, OP1 bis OP5 offen. H578 noch in keiner Runde (v5-r89 wäre die nächste). Nächste freie Nummern voraussichtlich H579, k852 (vor Vergabe gegen main und offene Zweige prüfen). Vorwissen Gazeau/Sliżewska (PR #947) für Folgetest H579 (Klammerregeln) vorgemerkt. Ergebnis: `notes/research/quasikristall_lichtlinie_h578/Ergebnis_H578_Quasikristall_Lichtlinie.md`.
+
 ## 11.12.2026 · H577 (k850): Das Wörterbuch auf Kern und Richtungen kennt drei Kern-Typen, jeder ist eine Wahl · Claude-Thread · PR #945
 
 - **Modell:** Hypothese, Kriterium, Vorwissen, Vorab und Urteil: Claude Fable 5.2 (Claude Code Cloud-Thread), Denktiefe nicht dokumentiert; Rechnung k850, Gegenprobe und Notizen: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
