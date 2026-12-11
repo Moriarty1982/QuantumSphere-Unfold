@@ -1,0 +1,45 @@
+== 0. Der Bieger K = (L8 + R8)/2 ==
+  K auf den 14 Richtungen: max |K| = 0.0 ; Kopplung Kern-Richtungen: 0.0
+  K im Kern (e0, e8): [[0.0, -1.0], [1.0, 0.0]] ; [K, G] = 0: 0.0 ; [K, L8] = 0: 0.0
+  G + K/1 ... Vergleich: L8 auf Richtungen = 2G: 0.0 ; -L8/2 im Kern: [[-0.0, 0.5], [-0.5, -0.0]] ; G im Kern: [[-0.0, 1.5], [-1.5, -0.0]]
+  fester Kernstrahl von leg(t, s): t=0,s=0: 45.000 ; t=0,s=10: 55.000 ; t=10,s=0: 30.000  (Biegung s dreht den Strahl um s, t um -3t/2)
+
+==== Baum delta = pi/12  (delta = 15.0000 Grad, 3 delta = 45.0000 Grad) ====
+  Feld 0: schliesst einseitig bei t = 300.0000 Grad (Defekt 9.3e-15); Biegung aendert den Feld-Defekt nicht: 9.3e-15 ; Kernstrahl dort 135.0000 Grad
+  Feld 1: schliesst einseitig bei t = 60.0000 Grad (Defekt 6.4e-16); Biegung aendert den Feld-Defekt nicht: 6.4e-16 ; Kernstrahl dort 135.0000 Grad
+  Feld 2: schliesst einseitig bei t = 180.0000 Grad (Defekt 3.7e-15); Biegung aendert den Feld-Defekt nicht: 3.7e-15 ; Kernstrahl dort 135.0000 Grad
+  Kernstrahl der drei ungebogenen Feld-Beine: [np.float64(135.0), np.float64(135.0), np.float64(135.0)]  -> 180 - 3 delta = 135.0000
+  noetige Biegung je Bein (Marke - Kernstrahl, kleinster Betrag mod 180):
+    Marken (0, 60, 120): Biegungen [np.float64(45.0), np.float64(-75.0), np.float64(-15.0)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 135.000
+    Marken (0, 120, 60): Biegungen [np.float64(45.0), np.float64(-15.0), np.float64(-75.0)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 135.000
+    Marken (60, 0, 120): Biegungen [np.float64(-75.0), np.float64(45.0), np.float64(-15.0)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 135.000
+    Marken (60, 120, 0): Biegungen [np.float64(-75.0), np.float64(-15.0), np.float64(45.0)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 135.000
+    Marken (120, 0, 60): Biegungen [np.float64(-15.0), np.float64(45.0), np.float64(-75.0)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 135.000
+    Marken (120, 60, 0): Biegungen [np.float64(-15.0), np.float64(-75.0), np.float64(45.0)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 135.000
+  Test: Beine als Kopien mit Erzeuger -L8/2 statt G (Kern geht je Schritt um 60 statt 180 Grad mit), plus gemeinsame Biegung c:
+    c = 45.0000, Schritt +1*240 Grad: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Kernwoerter 414/414, Felder 3/3
+    c = 45.0000, Schritt -1*240 Grad: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -15.0000, Schritt +1*240 Grad: Kernstrahlen [np.float64(120.0), np.float64(180.0), np.float64(60.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -15.0000, Schritt -1*240 Grad: Kernstrahlen [np.float64(120.0), np.float64(60.0), np.float64(180.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -75.0000, Schritt +1*240 Grad: Kernstrahlen [np.float64(60.0), np.float64(120.0), np.float64(180.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -75.0000, Schritt -1*240 Grad: Kernstrahlen [np.float64(60.0), np.float64(180.0), np.float64(120.0)] | Kernwoerter 414/414, Felder 3/3
+
+==== gemessen delta = pi/12 - phi  (delta = 12.7324 Grad, 3 delta = 38.1972 Grad) ====
+  Feld 0: schliesst einseitig bei t = 295.4648 Grad (Defekt 2.0e-16); Biegung aendert den Feld-Defekt nicht: 2.0e-16 ; Kernstrahl dort 141.8028 Grad
+  Feld 1: schliesst einseitig bei t = 55.4648 Grad (Defekt 7.2e-25); Biegung aendert den Feld-Defekt nicht: 7.2e-25 ; Kernstrahl dort 141.8028 Grad
+  Feld 2: schliesst einseitig bei t = 175.4648 Grad (Defekt 7.2e-25); Biegung aendert den Feld-Defekt nicht: 7.2e-25 ; Kernstrahl dort 141.8028 Grad
+  Kernstrahl der drei ungebogenen Feld-Beine: [np.float64(141.8028), np.float64(141.8028), np.float64(141.8028)]  -> 180 - 3 delta = 141.8028
+  noetige Biegung je Bein (Marke - Kernstrahl, kleinster Betrag mod 180):
+    Marken (0, 60, 120): Biegungen [np.float64(38.1972), np.float64(-81.8028), np.float64(-21.8028)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 141.803
+    Marken (0, 120, 60): Biegungen [np.float64(38.1972), np.float64(-21.8028), np.float64(-81.8028)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 141.803
+    Marken (60, 0, 120): Biegungen [np.float64(-81.8028), np.float64(38.1972), np.float64(-21.8028)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 141.803
+    Marken (60, 120, 0): Biegungen [np.float64(-81.8028), np.float64(-21.8028), np.float64(38.1972)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 141.803
+    Marken (120, 0, 60): Biegungen [np.float64(-21.8028), np.float64(38.1972), np.float64(-81.8028)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 141.803
+    Marken (120, 60, 0): Biegungen [np.float64(-21.8028), np.float64(-81.8028), np.float64(38.1972)] Grad | Kernwoerter 414/414, Felder 3/3 | Summe |s| = 141.803
+  Test: Beine als Kopien mit Erzeuger -L8/2 statt G (Kern geht je Schritt um 60 statt 180 Grad mit), plus gemeinsame Biegung c:
+    c = 38.1972, Schritt +1*240 Grad: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Kernwoerter 414/414, Felder 3/3
+    c = 38.1972, Schritt -1*240 Grad: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -21.8028, Schritt +1*240 Grad: Kernstrahlen [np.float64(120.0), np.float64(180.0), np.float64(60.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -21.8028, Schritt -1*240 Grad: Kernstrahlen [np.float64(120.0), np.float64(60.0), np.float64(180.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -81.8028, Schritt +1*240 Grad: Kernstrahlen [np.float64(60.0), np.float64(120.0), np.float64(180.0)] | Kernwoerter 414/414, Felder 3/3
+    c = -81.8028, Schritt -1*240 Grad: Kernstrahlen [np.float64(60.0), np.float64(180.0), np.float64(120.0)] | Kernwoerter 414/414, Felder 3/3
