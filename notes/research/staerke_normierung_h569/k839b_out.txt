@@ -1,0 +1,33 @@
+k839b Ausgabe (Wolfram Language, MCP-Werkzeug WolframLanguageEvaluator; Code identisch mit k839b_gegenprobe.wl, ohne Zeile Cm-hermitesch/Eigenwerte-symbolisch; Print-Ausgaben wortgetreu, Formatierung gekuerzt)
+Warnung des Kernels: Symbol::undefined2 (Global symbols E1m, E2m, ... undefined) = reine Namensraum-Warnung beim Einlesen, ohne Einfluss auf die Ergebnisse.
+E1, E2 hermitesch: True True; ||E1||^2 = 1, ||E2||^2 = 1, <E1,E2> = 0
+Gram(L_k) = {{2,0,0},{0,2,0},{0,0,2}}
+Delta o_k = {-(1/2) Sqrt[3] + Cos[Pi/6 - x], (Sqrt[3] - 2 Cos[Pi/6 + x])/2, -Sin[x]}
+||Delta o||^2 - 6 sin^2(x/2) == 0: True
+T1 Identitaet P_model(lam=2/3) = Sqrt2 (2/3)(Do0 L0 - Do1 L1 + Do2 L2): Rest = {{0,0,0},{0,0,0},{0,0,0}} ; Nullmatrix: True
+   rein zyklisch alle +: Rest bei x=1/10 (Norm) = 0.144649
+T1 lam_R0 = 2/3 = 0.66666666666666666667
+T1 lam_R1 = 1 = 1.0000000000000000000
+T1 lam_R2 = 1/Sqrt[2] = 0.70710678118654752440
+T1 lam_R3 = Sqrt[2] = 1.4142135623730950488
+T1 lam_R5 = 1/2 = 0.50000000000000000000
+T1 lam_R2a = Sqrt[2]/3 = 0.47140452079103168293
+T1 lam_R3a = 2 Sqrt[2]/3 = 0.94280904158206336587
+T1 lam_R5a = 1/3 = 0.33333333333333333333
+Eigenwerte numerisch d0=0.3: {-0.0374617672767226, 0.686411947725394, 2.35104981955133} (Imaginaerteile ~1e-15) gegen {2.35104981955133, 0.686411947725394, -0.0374617672767226}
+T1 lam_R4 = 1/Sqrt[2] = 0.70710678118654752440
+T1 lam_R4 (delta0 = 2Pi/3 + Pi/12) = 1/Sqrt[2]
+T3 B: X1 = {{-Sqrt[2] lam, 0, (-1+I) lam/Sqrt[2]}, {0, Sqrt[2] lam, (-1-I) lam/Sqrt[2]}, {(-1-I) lam/Sqrt[2], (-1+I) lam/Sqrt[2], 0}}
+   hermitesch: True; Probe: True
+   ||X1||_F^2 = 8 lam^2
+   Eigenwerte X1 = {-2 lam, 2 lam, 0}
+T3 A lam = 1/3: ||X1||_F = 1.0975555730861596794680970, Eigenwerte = {-0.77608898845831088165, ~1e-40, 0.77608898845831088165}
+T3 A lam = Sqrt[2]/3: ||X1||_F = 1.552177976916621763304502, Eigenwerte = {-1.0975555730861596795, ~1e-40, 1.0975555730861596795}
+T3 A lam = 1/2: ||X1||_F = 1.646333359629239519202145, Eigenwerte = {-1.1641334826874663225, ~1e-40, 1.1641334826874663225}
+T3 A lam = 2/3: ||X1||_F = 2.195111146172319358936194, Eigenwerte = {-1.5521779769166217633, ~1e-40, 1.5521779769166217633}
+T3 A lam = 1/Sqrt[2]: ||X1||_F = 2.328266965374932644956753, Eigenwerte = {-1.6463333596292395192, ~1e-39, 1.6463333596292395192}
+T3 A lam = 2 Sqrt[2]/3: ||X1||_F = 3.104355953833243526609004, Eigenwerte = {-2.1951111461723193589, ~1e-39, 2.1951111461723193589}
+T3 A lam = 1: ||X1||_F = 3.292666719258479038404291, Eigenwerte = {-2.3282669653749326450, ~1e-39, 2.3282669653749326450}
+T3 A lam = Sqrt[2]: ||X1||_F = 4.656533930749865289913506, Eigenwerte = {-3.2926667192584790384, ~1e-39, 3.2926667192584790384}
+T3 H498-Kontrolle ||X||_HS = 0.0868709917907729 (H498: 0.08687099)
+Ende k839b.
