@@ -1,0 +1,245 @@
+k839 / H569 Staerke-Normierung. Messwerte (Wert, sigma): s12 0,3036 / 0,0064 (JUNO 2026); s13 0,02248 / 0,00056 (NuFIT 6.1); s23 0,470 / 0,017 (k257/H126); dCP 212 +26 -41 Grad.
+Speicherpruefung (free -g) vor dem Lauf:
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+
+
+========================================================================================================================
+V0  Kontrolle: full_model(lam = 2/3) gegen Register v5.13.0
+========================================================================================================================
+  sin2 th12       : full_model 0.304046  Register 0.304046  Diff -4.07e-07
+  sin2 th13       : full_model 0.021797  Register 0.021797  Diff -3.27e-07
+  sin2 th23       : full_model 0.494488  Register 0.494488  Diff -4.01e-07
+  delta_CP [Grad] : full_model 101.510637  Register 101.51  Diff +6.37e-04
+  kappa = 0.0646253 (Register 0,0646253), lam = 0.6666666666666666, phi = 0.0395773407
+  [PASS] V0 s12 
+  [PASS] V0 s13 
+  [PASS] V0 s23 
+  [PASS] V0 dCP 
+  [PASS] V0 kappa (0.06462531)
+
+========================================================================================================================
+T1  Normierungsregeln: P_R = c_R * Sum_k Delta o_k L_k, lam_R = ||P_R||_F / (2 sqrt6 sin(x/2))
+========================================================================================================================
+  Konventionen: L_k = i(E_ab - E_ba), (a,b,k) zyklisch, ||L_k||_F = sqrt2, Spur(L_j L_k) = 2 delta_jk; Delta o_k = cos(pi/6 - x + 2 pi k/3) - cos(pi/6 + 2 pi k/3) (delta_Baum = pi/6).
+  E1, E2 (k525): ||E1||_F = ||E2||_F = 1, orthogonal: 1.000000000000 1.000000000000 0.0e+00
+  Gram-Matrix der L_k: [[2.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]]
+  Zuordnung Ort -> Kante/Vorzeichen: Suche ueber alle 3! Permutationen x 2^3 Vorzeichen; Kriterium: Sum_k s_k Delta o_k L_perm(k) = c * P_model(lam=2/3) mit gleichem c fuer x = [0.0395773407, 0.1, 0.4]
+  Treffer (cos = +-1 fuer alle drei x, gleiches Normverhaeltnis): 2
+    Ort k -> Kante L_(0, 1, 2), Vorzeichen s = (1, -1, 1); cos = [1.0, 1.0, 1.0]; ||P_model||/||Q|| = 0.942809041582
+    Ort k -> Kante L_(0, 1, 2), Vorzeichen s = (-1, 1, -1); cos = [-1.0, -1.0, -1.0]; ||P_model||/||Q|| = 0.942809041582
+  [PASS] T1 Zuordnung gefunden (Z01 aus k525 als Strom-Summe darstellbar) 
+  Gewaehlt: perm = (0, 1, 2), s = (1, -1, 1), globales Vorzeichen +1.  (natuerliche zyklische Zuordnung perm = (0,1,2), s = (1,1,1) siehe unten)
+  Modell-P = c * Sum Delta o L:  c(x) = ||P_model||/||Sum|| (Soll 2 sqrt2/3 * ... = sqrt2*(2/3) = 0.942809041582)
+    x = 0.0395773: cos = +1.00000000000000, c = 0.94280904158206, ||P_model - sqrt2 (2/3) Q|| = 3.20e-16, ||P_model||_F = 0.0646253087, ||Q||_F = 0.0685454911 (sqrt2 ||Delta o|| = 0.0685454911), Pm in span(E1,E2): 2.6e-17
+  [PASS] T1 Identitaet P_model = sqrt2 (2/3) Sum Delta o L, x = 0.0395773407 (Rest 3.2e-16)
+    x = 0.1000000: cos = +1.00000000000000, c = 0.94280904158206, ||P_model - sqrt2 (2/3) Q|| = 7.67e-16, ||P_model||_F = 0.1632312833, ||Q||_F = 0.1731329210 (sqrt2 ||Delta o|| = 0.1731329210), Pm in span(E1,E2): 6.7e-17
+  [PASS] T1 Identitaet P_model = sqrt2 (2/3) Sum Delta o L, x = 0.1 (Rest 7.7e-16)
+    x = 0.4000000: cos = +1.00000000000000, c = 0.94280904158206, ||P_model - sqrt2 (2/3) Q|| = 4.88e-16, ||P_model||_F = 0.6488513173, ||Q||_F = 0.6882107497 (sqrt2 ||Delta o|| = 0.6882107497), Pm in span(E1,E2): 2.2e-16
+  [PASS] T1 Identitaet P_model = sqrt2 (2/3) Sum Delta o L, x = 0.4 (Rest 4.9e-16)
+  Rein zyklische Zuordnung (L_k zyklisch orientiert, alle Vorzeichen +; verletzt die Ebene span(E1,E2)) bei x = phi: Anteil ausserhalb der Ebene span(E1,E2): 0.487469; cos(Q_nat, P_model) = +0.64356162; cos(proj) = +0.73706532
+  Die Treffer-Zuordnung: Ort 0 -> +j12, Ort 1 -> +j02, Ort 2 -> +j01 (j_ab = i(E_ab - E_ba) mit a < b, also Kante gegenueber Ort k mit Index-Orientierung a<b); in zyklischer Orientierung (a,b,k) zyklisch ist L_1 = i(E20 - E02) = -j02, d.h. Vorzeichen s_1 = -1 relativ zur zyklischen Konvention. Die Treffer sind genau dieses Paar (s, -s) = globales Vorzeichen.
+
+  lam_R-Tabelle (exakt: ||P_R||_F = c_R ||Sum Delta o_k L_k||_F = c_R sqrt2 ||Delta o||, ||Delta o|| = sqrt6 sin(x/2) => lam_R = c_R sqrt2 sqrt6 /(2 sqrt6) = c_R/sqrt2):
+    R0  : c_R = 0.94280904, lam_R(x) = ['0.666666666667', '0.666666666667', '0.666666666667'], exakt 2/3
+    R1  : c_R = 1.41421356, lam_R(x) = ['1.000000000000', '1.000000000000', '1.000000000000'], exakt 1
+    R2  : c_R = 1.00000000, lam_R(x) = ['0.707106781187', '0.707106781187', '0.707106781187'], exakt 1/sqrt2
+    R3  : c_R = 2.00000000, lam_R(x) = ['1.414213562373', '1.414213562373', '1.414213562373'], exakt sqrt2
+    R5  : c_R = 0.70710678, lam_R(x) = ['0.500000000000', '0.500000000000', '0.500000000000'], exakt 1/2
+    R2a : c_R = 0.66666667, lam_R(x) = ['0.471404520791', '0.471404520791', '0.471404520791'], exakt sqrt2/3
+    R3a : c_R = 1.33333333, lam_R(x) = ['0.942809041582', '0.942809041582', '0.942809041582'], exakt 2 sqrt2/3
+    R5a : c_R = 0.47140452, lam_R(x) = ['0.333333333333', '0.333333333333', '0.333333333333'], exakt 1/3
+
+  R4: ||C(delta_Baum - x) - C(delta_Baum)||_F, C = Brannen-Zirkulante 1 + rho/sqrt2 (e^{i d} T + e^{-i d} T^2):
+    K = 2/3 => w^2 = 6K-2 = 2, rho = 1 (C(1,d) = 1 + (1/sqrt2)(e^{id}T + h.c.), Eigenwerte 1 + sqrt2 cos(d + 2 pi k/3), Spur 3, ||C||_F^2 = 6):
+     [delta_Baum = pi/6 (Neutrino-Baum, Nhat)] lam_R4 = ['0.707106781187', '0.707106781187', '0.707106781187']  (1/sqrt2 = 0.707106781187)
+     [delta0 = 2pi/3 + pi/12 (geladen, H498)] lam_R4 = ['0.707106781187', '0.707106781187', '0.707106781187']  (1/sqrt2 = 0.707106781187)
+     [delta0 - phi] lam_R4 = ['0.707106781187', '0.707106781187', '0.707106781187']  (1/sqrt2 = 0.707106781187)
+     C-Normierung (Variante 1) rho = 0,9993036858 (Massenfit H496 additiv, Seed): lam_R4 = 0.706614412694
+     C-Normierung (Variante 2) auf Spur 3: C(1,d) hat Spur 3 bereits => gleich lam_R4 = 0.707106781187
+     C-Normierung (Variante 3) C(1,d)/||C||_F * sqrt3 (Frobenius sqrt3): lam_R4 = 0.500000000000 (= 1/2)
+     C-Normierung (Variante 4) Brannen-Eigenwerte quadriert (Massenmatrix C^2 mit Spur-3-Normierung 3 C^2/Tr C^2):
+        lam = ['0.8414017311', '0.8023957018', '0.5906172794'] (x-abhaengig, keine feste Zahl; kein Bestandskandidat)
+     Faktor sqrt2 in lam_R4: ||C(d-x) - C(d)||_F = 2 sqrt3 sin(x/2) rho (exakt), also lam_R4 = rho/sqrt2; die 1/sqrt2 ist der Koeffizient der Brannen-Form C = 1 + (rho/sqrt2)(...).
+
+  Ist der Faktor sqrt2 in R0 (= sqrt2 * 2/3) der Brannen-Faktor?
+    Eigenwerte C(1,0,3) [-0.03746177  0.68641195  2.35104982] gegen 1 + sqrt2 cos(.. + 2 pi k/3) [-0.03746177  0.68641195  2.35104982]: max Abw 8.9e-16
+    Brannen-Gewicht w = sqrt(6K - 2) = 1.414213562373 = sqrt2 bei K = 2/3: True; C-Koeffizient rho/sqrt2 = w/2 * ... : C = 1 + (w/2)(e^{id}T + h.c.)  (w/2 = 1/sqrt2)
+    ||L_k||_F = sqrt2 und w = sqrt2 haben denselben Zahlwert; als Zahlen identisch, in der Herleitung zwei getrennte Herkunft: (i) Spur(L_k^2) = 2 fuer L_k = i(E_ab - E_ba) (Frobenius-Norm), (ii) w = sqrt(6K-2) bei K = 2/3.
+    Test: P = sqrt2 c Sum Delta o L entspricht P = c Sum Delta o (sqrt2 L_k), d.h. sqrt2 = ||L_k||_F (Normierung auf Einheitsnorm der Kantenmatrix) => ||P||_F = 2 c ||Delta o|| = c * 2 * sqrt6 sin(x/2).
+    Bei c = 2/3 : ||P||_F = (2/3)*2*||Delta o||; kappa = 2 lam ||Delta o|| => lam = c.  (R0: lam = 2/3 = c; die 'sqrt2' ist die Einheitsnorm-Normierung von L_k, nicht ein zusaetzlicher Faktor)
+  Zusammenfassung lam_R (Vorab-Erwartung in Klammern):
+    R0   lam_R = 0.666666666667  exakt 2/3        (Erwartung 0.6667); Abstand zu 2/3: +1.55e-15
+    R1   lam_R = 1.000000000000  exakt 1          (Erwartung 1.0000); Abstand zu 2/3: +3.33e-01
+    R2   lam_R = 0.707106781187  exakt 1/sqrt2    (Erwartung 0.7071); Abstand zu 2/3: +4.04e-02
+    R3   lam_R = 1.414213562373  exakt sqrt2      (Erwartung 1.4142); Abstand zu 2/3: +7.48e-01
+    R4   lam_R = 0.707106781187  exakt 1/sqrt2    (Erwartung 0.7071); Abstand zu 2/3: +4.04e-02
+    R5   lam_R = 0.500000000000  exakt 1/2        (Erwartung 0.5000); Abstand zu 2/3: -1.67e-01
+    R2a  lam_R = 0.471404520791  exakt sqrt2/3    (Erwartung 0.4710); Abstand zu 2/3: -1.95e-01
+    R3a  lam_R = 0.942809041582  exakt 2 sqrt2/3  (Erwartung 0.9430); Abstand zu 2/3: +2.76e-01
+    R5a  lam_R = 0.333333333333  exakt 1/3        (Erwartung 0.3333); Abstand zu 2/3: -3.33e-01
+  [PASS] T1 lam_R0 = 2/3 
+  [PASS] T1 lam_R1 = 1 
+  [PASS] T1 lam_R2 = 1/sqrt2 
+  [PASS] T1 lam_R3 = sqrt2 
+  [PASS] T1 lam_R4 = 1/sqrt2 
+  [PASS] T1 lam_R5 = 1/2 
+  [PASS] T1 kein R (ausser R0) = 2/3 
+
+========================================================================================================================
+T2  Volles Modell (Massenfit je lam neu): Winkel und Pulls fuer lam in der Regelmenge
+========================================================================================================================
+  lam                 lam-Wert     kappa Lage a [Grad] |       s12       s13       s23      dCP |  P(s12)  P(s13)  P(s23)  P(dCP)
+  1/3 (R5a)           0.333333  0.032313     -31.13381 |  0.313757  0.017603  0.497441   96.468 |   +1.59   -8.71   +1.61   -2.82
+  sqrt2/3 (R2a)       0.471405  0.045697     -31.13381 |  0.309710  0.019236  0.496267   98.713 |   +0.95   -5.79   +1.55   -2.76
+  1/2 (R5)            0.500000  0.048469     -31.13381 |  0.308876  0.019592  0.496015   99.150 |   +0.82   -5.16   +1.53   -2.75
+  2/3 (R0)            0.666667  0.064625     -31.13381 |  0.304046  0.021797  0.494488  101.511 |   +0.07   -1.22   +1.44   -2.69
+  1/sqrt2 (R2,R4)     0.707107  0.068545     -31.13381 |  0.302881  0.022364  0.494101  102.039 |   -0.11   -0.21   +1.42   -2.68
+  2 sqrt2/3 (R3a)     0.942809  0.091394     -31.13381 |  0.296143  0.025929  0.491726  104.805 |   -1.17   +6.16   +1.28   -2.61
+  1 (R1)              1.000000  0.096938     -31.13381 |  0.294521  0.026860  0.491117  105.402 |   -1.42   +7.82   +1.24   -2.60
+  sqrt2 (R3)          1.414214  0.137091     -31.13381 |  0.282903  0.034405  0.486302  108.981 |   -3.23  +21.30   +0.96   -2.51
+  (Pull = (Modell - Messung)/sigma; dCP-Pull mit 41 bzw. 26 Grad je nach Seite; Lage a = -30 Grad - x/2 ist lam-unabhaengig (Z01); Massenfit je lam neu ueber solve_charged)
+  [PASS] T2 alle acht Massenfits erfolgreich 
+
+  Rueckwaerts: lam, das s13 trifft, und lam-Intervalle
+  Scan lam in [0,3; 1,5] Schritt 0,002: 601 Punkte, Massenfit gescheitert bei 0 Punkten
+  lam(s13 = Messwert 0,02248) = 0.715246630  (Modell dort: s12 0.302647 (-0.15s), s23 0.494023 (+1.41s), dCP 102.14); r/(2/3) = 1.072870; r - 2/3 = +0.048580
+  Wurzeln insgesamt im Scan: 1
+  |Pull s13| <= 1: [0.67553; 0.75411]   (2/3 = 0,66667 nicht darin)
+  |Pull s13| <= 2: [0.63491; 0.79217]   (2/3 = 0,66667 darin)
+  |Pull s12| <= 1: [0.46146; 0.90564]   (2/3 = 0,66667 darin)
+  |Pull s12| <= 2: [0.30000; 1.13182]   (2/3 = 0,66667 darin)
+  |Pull s13| <= 1 UND |Pull s12| <= 1: [0.67553; 0.75411]   (2/3 = 0,66667 nicht darin)
+  |Pull s13| <= 2 UND |Pull s12| <= 2: [0.63491; 0.79217]   (2/3 = 0,66667 darin)
+  |Pull s13|,|Pull s12|,|Pull s23| <= 2 (s23 zusaetzlich): [0.63491; 0.79217]   (2/3 = 0,66667 darin)
+  Pull von s23 (kaum von lam abhaengig): 0.30:+1.63, 0.50:+1.53, 0.67:+1.44, 1.00:+1.24, 1.50:+0.89
+
+  Bestandsregeln R1-R3 (Fundstelle H255/H258, H264, H293) in allen drei Winkeln innerhalb 2 sigma?
+    R1 (lam=1)    : Pulls s12 -1.42, s13 +7.82, s23 +1.24; alle <= 2 sigma: False
+    R2 (1/sqrt2)  : Pulls s12 -0.11, s13 -0.21, s23 +1.42; alle <= 2 sigma: True
+    R3 (sqrt2)    : Pulls s12 -3.23, s13 +21.30, s23 +0.96; alle <= 2 sigma: False
+
+========================================================================================================================
+T3  Drehungsform: X(lam) = ad(C0)^-1 P, X1 = X/x (H498/H499)
+========================================================================================================================
+  C0 = C(1, delta0), delta0 = 2pi/3 + pi/12 - phi = 132.732385 Grad (fest, wie H498); Eigenwerte [0.04035009 0.58021168 2.37943823]
+
+  --- Variante A: C0 fest bei delta0(phi) (wie H498), P bei x = phi ---
+   x = 0.0395773:
+   lam                  ||X1||_F                           eig X1 (aufsteigend)    max|eig|  alpha_eff=alpha|b|/x  beta_eff=beta|b|/x | naechstes S (||X1||) Abw | naechstes S (max|eig|) Abw
+   1/3                1.09748394                 [-0.77603834, 0.0, 0.77603834]  0.77603834           -0.41128026          0.65809122 | 1        +9.748e-02 | 1/sqrt2  +6.893e-02
+   sqrt2/3            1.55207668                [-1.09748394, -0.0, 1.09748394]  1.09748394           -0.58163812          0.93068153 | 3/2      +5.208e-02 | 1        +9.748e-02
+   1/2                1.64622591                 [-1.16405751, 0.0, 1.16405751]  1.16405751           -0.61692039          0.98713683 | sqrt3    -8.582e-02 | 1        +1.641e-01
+   2/3                2.19496788                 [-1.55207668, 0.0, 1.55207668]  1.55207668           -0.82256052          1.31618244 | 2        +1.950e-01 | 3/2      +5.208e-02
+   1/sqrt2            2.32811501                [-1.64622591, -0.0, 1.64622591]  1.64622591           -0.87245718          1.39602229 | 2        +3.281e-01 | sqrt3    -8.582e-02
+   2sqrt2/3           3.10415335                [-2.19496788, -0.0, 2.19496788]  2.19496788           -1.16327624          1.86136305 | 3        +1.042e-01 | 2        +1.950e-01
+   1                  3.29245183                 [-2.32811501, 0.0, 2.32811501]  2.32811501           -1.23384077          1.97427365 | 3        +2.925e-01 | 2        +3.281e-01
+   sqrt2              4.65623003                [-3.29245183, -0.0, 3.29245183]  3.29245183           -1.74491436          2.79204458 | 3        +1.656e+00 | 3        +2.925e-01
+
+  --- Variante A: C0 fest bei delta0(phi) (wie H498), P bei x = 1e-4 (erste Ordnung) ---
+   x = 0.0001:
+   lam                  ||X1||_F                           eig X1 (aufsteigend)    max|eig|  alpha_eff=alpha|b|/x  beta_eff=beta|b|/x | naechstes S (||X1||) Abw | naechstes S (max|eig|) Abw
+   1/3                1.09755557                [-0.77608899, -0.0, 0.77608899]  0.77608899           -0.41130710          0.65813417 | 1        +9.756e-02 | 1/sqrt2  +6.898e-02
+   sqrt2/3            1.55217798                [-1.09755557, -0.0, 1.09755557]  1.09755557           -0.58167608          0.93074227 | 3/2      +5.218e-02 | 1        +9.756e-02
+   1/2                1.64633336                 [-1.16413348, 0.0, 1.16413348]  1.16413348           -0.61696065          0.98720126 | sqrt3    -8.572e-02 | 1        +1.641e-01
+   2/3                2.19511115                [-1.55217798, -0.0, 1.55217798]  1.55217798           -0.82261420          1.31626834 | 2        +1.951e-01 | 3/2      +5.218e-02
+   1/sqrt2            2.32826696                 [-1.64633336, 0.0, 1.64633336]  1.64633336           -0.87251412          1.39611340 | 2        +3.283e-01 | sqrt3    -8.572e-02
+   2sqrt2/3           3.10435595                [-2.19511115, -0.0, 2.19511115]  2.19511115           -1.16335216          1.86148454 | 3        +1.044e-01 | 2        +1.951e-01
+   1                  3.29266672                 [-2.32826696, 0.0, 2.32826696]  2.32826696           -1.23392130          1.97440251 | 3        +2.927e-01 | 2        +3.283e-01
+   sqrt2              4.65653393                 [-3.29266672, 0.0, 3.29266672]  3.29266672           -1.74502824          2.79222681 | 3        +1.657e+00 | 3        +2.927e-01
+
+  --- Variante B: C0(x) mit delta0 = 2pi/3 + pi/12 - x (Limes x -> 0: delta0 = 3 pi/4 exakt) ---
+   x = 0.0001 (delta0 = 134.994270 Grad):
+   lam                  ||X1||_F  max|eig X1|    alpha_eff     beta_eff | naechstes S (||X1||) Abw | naechstes S (max|eig|) Abw
+   1/3                0.94313916   0.66690009  -0.33350006   0.57752354 | 1        -5.686e-02 | 1/sqrt2  -4.021e-02
+   sqrt2/3            1.33380018   0.94313916  -0.47164031   0.81674162 | sqrt2    -8.041e-02 | 1        -5.686e-02
+   1/2                1.41470873   1.00035014  -0.50025010   0.86628531 | sqrt2    +4.952e-04 | 1        +3.501e-04
+   2/3                1.88627831   1.33380018  -0.66700013   1.15504708 | 2        -1.137e-01 | sqrt2    -8.041e-02
+   1/sqrt2            2.00070028   1.41470873  -0.70746047   1.22511244 | 2        +7.003e-04 | sqrt2    +4.952e-04
+   2sqrt2/3           2.66760037   1.88627831  -0.94328063   1.63348325 | 3        -3.324e-01 | 2        -1.137e-01
+   1                  2.82941747   2.00070028  -1.00050019   1.73257062 | 3        -1.706e-01 | 2        +7.003e-04
+   sqrt2              4.00140055   2.82941747  -1.41492094   2.45022487 | 3        +1.001e+00 | 3        -1.706e-01
+   x = 1e-06 (delta0 = 134.999943 Grad):
+   lam                  ||X1||_F  max|eig X1|    alpha_eff     beta_eff | naechstes S (||X1||) Abw | naechstes S (max|eig|) Abw
+   1/3                0.94281234   0.66666900  -0.33333500   0.57735200 | 1        -5.719e-02 | 1/sqrt2  -4.044e-02
+   sqrt2/3            1.33333800   0.94281234  -0.47140688   0.81649903 | sqrt2    -8.088e-02 | 1        -5.719e-02
+   1/2                1.41421851   1.00000350  -0.50000250   0.86602800 | sqrt2    +4.950e-06 | 1        +3.500e-06
+   2/3                1.88562468   1.33333800  -0.66667000   1.15470400 | 2        -1.144e-01 | sqrt2    -8.088e-02
+   1/sqrt2            2.00000700   1.41421851  -0.70711032   1.22474855 | 2        +7.000e-06 | sqrt2    +4.950e-06
+   2sqrt2/3           2.66667600   1.88562468  -0.94281376   1.63299806 | 3        -3.333e-01 | 2        -1.144e-01
+   1                  2.82843702   2.00000700  -1.00000500   1.73205600 | 3        -1.716e-01 | 2        +7.000e-06
+   sqrt2              4.00001400   2.82843702  -1.41422063   2.44949709 | 3        +1.000e+00 | 3        -1.716e-01
+
+  Je Einheit lam (Variante A, x = 1e-4, X1 linear in lam) und lam*(s) = s / (Wert je lam):
+   ||X1|| / lam = 3.2926667179;  max|eig X1| / lam = 2.3282669644  (lam-Linearitaet: Abw. von lam=2/3 gegen (2/3)*Einheit: 4.4e-16)
+    S-Element s   lam*(||X1||)   lam*(max|eig|)  (Abstand zu den acht lam der Menge: ||X1||, max|eig|)
+            1/2     0.15185260       0.21475201  (1.81e-01, 1.19e-01)
+        1/sqrt2     0.21475201       0.30370520  (1.19e-01, 2.96e-02)
+              1     0.30370520       0.42950401  (2.96e-02, 4.19e-02)
+          sqrt2     0.42950401       0.60741040  (4.19e-02, 5.93e-02)
+            3/2     0.45555780       0.64425602  (1.58e-02, 2.24e-02)
+          sqrt3     0.52603283       0.74392277  (2.60e-02, 3.68e-02)
+              2     0.60741040       0.85900802  (5.93e-02, 8.38e-02)
+              3     0.91111560       1.28851203  (3.17e-02, 1.26e-01)
+   lam = 2/3 selbst liefert ||X1|| = 2.19511115, max|eig| = 1.55217798.
+
+  Exakter Limes x -> 0 (P1 = lim P/x, a = -30 Grad; keine Endlichkeitskorrektur):
+   lam        | Var A (C0 bei delta0(phi)): ||X1||   max|eig| | Var B (C0 bei 3pi/4): ||X1||   max|eig| | B: Abw max|eig| zu 2*lam  | naechstes S (A: ||X1||, max|eig|; B: ||X1||, max|eig|) mit Abw
+   1/3        |                     1.097555573086 0.77608899 |               0.942809041582 0.66666667 | -1.11e-16 | 1 +9.8e-02; 1/sqrt2 +6.9e-02; 1 -5.7e-02; 1/sqrt2 -4.0e-02
+   sqrt2/3    |                     1.552177976917 1.09755557 |               1.333333333333 0.94280904 | -5.55e-16 | 3/2 +5.2e-02; 1 +9.8e-02; sqrt2 -8.1e-02; 1 -5.7e-02
+   1/2        |                     1.646333359629 1.16413348 |               1.414213562373 1.00000000 | -5.55e-16 | sqrt3 -8.6e-02; 1 +1.6e-01; sqrt2 -8.9e-16; 1 -5.6e-16
+   2/3        |                     2.195111146172 1.55217798 |               1.885618083164 1.33333333 | -2.22e-16 | 2 +2.0e-01; 3/2 +5.2e-02; 2 -1.1e-01; sqrt2 -8.1e-02
+   1/sqrt2    |                     2.328266965375 1.64633336 |               2.000000000000 1.41421356 | -8.88e-16 | 2 +3.3e-01; sqrt3 -8.6e-02; 2 -1.8e-15; sqrt2 -1.1e-15
+   2sqrt2/3   |                     3.104355953833 2.19511115 |               2.666666666667 1.88561808 | -1.11e-15 | 3 +1.0e-01; 2 +2.0e-01; 3 -3.3e-01; 2 -1.1e-01
+   1          |                     3.292666719258 2.32826697 |               2.828427124746 2.00000000 | -1.11e-15 | 3 +2.9e-01; 2 +3.3e-01; 3 -1.7e-01; 2 -1.1e-15
+   sqrt2      |                     4.656533930750 3.29266672 |               4.000000000000 2.82842712 | -4.44e-16 | 3 +1.7e+00; 3 +2.9e-01; 3 +1.0e+00; 3 -1.7e-01
+   Variante B, Limes: ||X1||_F = 2 sqrt2 lam, max|eig X1| = 2 lam (numerisch bestaetigt oben; exakt in k839b); Variante A: lineare lam-Skalierung ohne Wert in S bei den acht lam (siehe Tabelle).
+  Treffer-Tabelle EXAKTER LIMES (|Abw| < 1e-6 gegen S):
+   TREFFER (Limes): lam = 1/2, B: ||X1|| = 1.414213562373 = sqrt2 (Abw -8.88e-16)
+   TREFFER (Limes): lam = 1/2, B: max|eig| = 1.000000000000 = 1 (Abw -5.55e-16)
+   TREFFER (Limes): lam = 1/sqrt2, B: ||X1|| = 2.000000000000 = 2 (Abw -1.78e-15)
+   TREFFER (Limes): lam = 1/sqrt2, B: max|eig| = 1.414213562373 = sqrt2 (Abw -1.11e-15)
+   TREFFER (Limes): lam = 1, B: max|eig| = 2.000000000000 = 2 (Abw -1.11e-15)
+   Anzahl Treffer im exakten Limes: 5
+  [PASS] T3 Limes Variante B: max|eig X1| = 2 lam fuer alle acht lam 
+  [PASS] T3 Limes Variante B: ||X1|| = 2 sqrt2 lam fuer alle acht lam 
+
+  Treffer-Tabelle (|Abw| < 1e-6 gegen S bei ENDLICHEM x, Variante A x = 1e-4, Variante B x = 1e-6 (O(x)-Reste verdecken Treffer; massgeblich ist der exakte Limes oben)):
+   Anzahl Treffer: 0
+  [PASS] T3 X hermitesch (alle) (max 2.5e-17)
+  [PASS] T3 Probe ||i[X,C0] - P|| (alle) (max 1.0e-16)
+  [PASS] T3 P senkrecht zum Kommutanten (Diagonale in Eigenbasis) (max 1.5e-17)
+  [PASS] T3 Zerlegung H499 X = alpha b.L + beta {n.L,b.L} reproduziert X (Variante A) (max 1.6e-16)
+  Kontrolle H498: ||X||_HS bei lam = 2/3, x = phi: 0.08687099 (H498: 0.08687099); ||X||^2 = 7.546569e-03 (H495: 7,5466e-3)
+  [PASS] T3 Kontrolle ||X|| = 0,08687099 (H498) 
+
+========================================================================================================================
+PASS/FAIL-Liste
+========================================================================================================================
+  [PASS] V0 s12 
+  [PASS] V0 s13 
+  [PASS] V0 s23 
+  [PASS] V0 dCP 
+  [PASS] V0 kappa (0.06462531)
+  [PASS] T1 Zuordnung gefunden (Z01 aus k525 als Strom-Summe darstellbar) 
+  [PASS] T1 Identitaet P_model = sqrt2 (2/3) Sum Delta o L, x = 0.0395773407 (Rest 3.2e-16)
+  [PASS] T1 Identitaet P_model = sqrt2 (2/3) Sum Delta o L, x = 0.1 (Rest 7.7e-16)
+  [PASS] T1 Identitaet P_model = sqrt2 (2/3) Sum Delta o L, x = 0.4 (Rest 4.9e-16)
+  [PASS] T1 lam_R0 = 2/3 
+  [PASS] T1 lam_R1 = 1 
+  [PASS] T1 lam_R2 = 1/sqrt2 
+  [PASS] T1 lam_R3 = sqrt2 
+  [PASS] T1 lam_R4 = 1/sqrt2 
+  [PASS] T1 lam_R5 = 1/2 
+  [PASS] T1 kein R (ausser R0) = 2/3 
+  [PASS] T2 alle acht Massenfits erfolgreich 
+  [PASS] T3 Limes Variante B: max|eig X1| = 2 lam fuer alle acht lam 
+  [PASS] T3 Limes Variante B: ||X1|| = 2 sqrt2 lam fuer alle acht lam 
+  [PASS] T3 X hermitesch (alle) (max 2.5e-17)
+  [PASS] T3 Probe ||i[X,C0] - P|| (alle) (max 1.0e-16)
+  [PASS] T3 P senkrecht zum Kommutanten (Diagonale in Eigenbasis) (max 1.5e-17)
+  [PASS] T3 Zerlegung H499 X = alpha b.L + beta {n.L,b.L} reproduziert X (Variante A) (max 1.6e-16)
+  [PASS] T3 Kontrolle ||X|| = 0,08687099 (H498) 
+
+Gesamt: 24 PASS, 0 FAIL.  Ende k839 (kein Urteil).
