@@ -1,0 +1,21 @@
+Ausgabe des Wolfram-Dienstes (ein Lauf, 11.12.2026; die Warnung "Global symbols ... undefined" betrifft nur lokale Variablen):
+
+r1 je Kandidat {det, Ad i == i, Ad j == -j, Ad k == k, Paarmatrix auf (CC, AA)}:
+ k    -> {-1, False, True, True,  {{1, 0}, {0, 1}}}
+ dPi  -> { 1, True,  True, False, {{0, 1}, {1, 0}}}
+ dmPi -> { 1, True,  True, False, {{0, 1}, {1, 0}}}
+ j    -> {-1, False, False, False, {{0, 1}, {1, 0}}}
+ i    -> { 1, True,  True, False, {{0, 1}, {1, 0}}}
+r2 Loesungen X mit Ad_X = Ad_d(Pi), det X = 1: {{a -> 0, b -> -1, cc -> 1, dd -> 0}, {a -> 0, b -> 1, cc -> -1, dd -> 0}}   (= +-i = +-d(Pi))
+r3 je {s, k}, n = 1, 2, 4: {T^n.p == p, T^n.p == -p, Paar kehrt exakt zurueck}:
+ {1, 3, {{False, False, False}, {False, True, True}, {True, False, True}}}
+ {1, 4, {{False, False, False}, {False, True, True}, {True, False, True}}}
+ {-1, 3, {{False, False, False}, {False, True, True}, {True, False, True}}}
+ {-1, 4, {{False, False, False}, {False, True, True}, {True, False, True}}}
+r4 Ad_d(Pi)(j + s i) == -j + s i fuer s = 1, -1: {True, True}
+r5 ode -> {{0, 0}, {0, 0}}, ueff2 -> {{1 - Kr^2/4, 0}, {0, 1 - Kr^2/4}}, rank1 -> {{Kr -> -2}, {Kr -> 2}}
+r6 Frl -> {{0, 0}, {0, 0}}, Frm -> {{0, 0}, {0, 0}}, Flm -> {{0, 0}, {0, 0}}, G2 -> (4 aa^2 - (bb K + cq Kp)^2)/4 mal Einheit
+r7 {K_perp, z, r}: {{1, 1, 1}, {2, 2, 1}, {3, 2, 2/3}}
+r8 beta = 0.549417509080936108
+
+Vergleich mit k820/k821: stimmt in allen Punkten ueberein.
