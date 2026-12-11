@@ -4,7 +4,7 @@
 DOI 10.5281/zenodo.25072237) bleibt unverändert und bleibt die Fassung, die als Test gegen künftige Messungen zählt.
 **Grundlage:** Test H569 (`../staerke_normierung_h569/`, Urteil widerlegt, Zusatz: offene Alternative 1/√2). Entscheidung des Autors nach der
 Ergebnismeldung: „übernehmen wir mal so, es passt schon mal besser, wir justieren das ganze system nach“.
-**Rechnung:** `k842_register_zeilen_lambda.py` → `k842_out.txt` (Modell `k525_modell.full_model`, Massenfit neu); dieselben Zahlen in k839 (T2) und dort
+**Rechnung:** `k843_register_zeilen_lambda.py` → `k843_out.txt` (Modell `k525_modell.full_model`, Massenfit neu); dieselben Zahlen in k839 (T2) und dort
 die Wolfram-Gegenprobe der Normierung (k839b). Modell: Claude Fable 5.2.
 
 ## Was sich ändert

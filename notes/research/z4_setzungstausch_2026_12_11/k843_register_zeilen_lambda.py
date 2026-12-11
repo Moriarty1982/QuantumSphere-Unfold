@@ -1,4 +1,4 @@
-"""k842: Registerzeilen des vollen Modells mit lambda = 1/sqrt(2) statt 2/3 (Setzungstausch Z4, Entscheidung des Autors 11.12.2026).
+"""k843: Registerzeilen des vollen Modells mit lambda = 1/sqrt(2) statt 2/3 (Setzungstausch Z4, Entscheidung des Autors 11.12.2026).
 Nur die vier Zeilen des vollen Modells haengen an Z4 (Anhang A der Bestandsaufnahme). Modell: k525_modell.full_model, Massenfit je lambda neu."""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
