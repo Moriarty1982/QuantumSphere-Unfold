@@ -1,0 +1,87 @@
+tau0 = -2.2605713275804  c = -0.359781100996228
+beta_4^+ = 0.549417509080936  eta_4^+ = 0.617546584353
+
+=== Teil a: Deckel der Zwei-Moden-Stelle = u^2 = 0 (exakt) ===
+[PASS] a1 Wandalgebra: i^2=-1, j^2=k^2=+1, antikommutierend 
+[PASS] a2 D = (S/2) 1 + (Delta/2) j + eps i 
+[PASS] a3 u^2 = (Delta^2/4 - eps^2) 1 
+[PASS] a4 am Deckel eps = Delta/2: u != 0, u^2 = 0 (Rang 1) 
+[PASS] a5 u = (Delta/2)(j + (K_St/2) i), K_St = 4 eps/Delta; Deckel <=> K_St = 2 
+[PASS] a6 Delta = sinh^2(2 eta): Deckel = H74-Grenze eps = sinh^2(2eta)/2 
+[PASS] a7 erste Ordnung am Deckel: Eigenwert i w_w mit Jordan-Block der Groesse 2 (Rang 3, 2)
+[PASS] a8 am Deckel waechst |exp(At)| linear (Verdopplung je Zeitverdopplung) [np.float64(1.882), np.float64(2.244), np.float64(1.926)]
+[PASS] a9 unter dem Deckel beschraenkt, darueber exponentiell (max 6.61, Rate 0.1772)
+
+=== Teil b: Druck zum Deckel ===
+[PASS] b1 w+^2 w-^2 = cosh^2 + eps^2 
+[PASS] b2 d/deta (w+ - w-)^2 = 4 sinh(4eta)/2 * (1 - 1/sqrt(cosh^2+eps^2)) (Form) 
+[PASS] b3 (w+ - w-)^2 = 0 genau am Deckel: cosh^2 + (Delta/2)^2 = (S/2)^2 
+[PASS] b4 E+ und E- steigen auf dem stabilen Bereich streng mit eta, alle 15 eps 
+-- Vermittler V positiv
+   eps=1/2    Rand eta=0.48918 beta=0.45357 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=2/3    Rand eta=0.54738 beta=0.49856 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, 1, -1)
+   eps=3/4    Rand eta=0.57258 beta=0.51725 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=1      Rand eta=0.63718 beta=0.56298 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=5/4    Rand eta=0.69018 beta=0.59810 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=3/2    Rand eta=0.73528 beta=0.62628 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=2      Rand eta=0.80917 beta=0.66913 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=ln2    Rand eta=0.55558 beta=0.50469 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=2ln2   Rand eta=0.71558 beta=0.61416 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=ln3    Rand eta=0.65928 beta=0.57788 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=ln4    Rand eta=0.71558 beta=0.61416 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=sqrt2  Rand eta=0.72058 beta=0.61727 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=sqrt3  Rand eta=0.77177 beta=0.64796 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=pi/2   Rand eta=0.74688 beta=0.63328 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, 1)
+   eps=5/3    Rand eta=0.76197 beta=0.64224 Jordan (komplexes Paar)    stabile Stuecke=2 E_plain steigt=True E_signiert steigt=True Krein=(1, 1, -1)
+   Zusammenfassung V positiv: Rand ueberall Jordan=True, E_plain steigt ueberall=True, E_signiert steigt ueberall=True
+-- Vermittler V negativ
+   eps=1/2    Rand eta=0.72948 beta=0.62274 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=2/3    Rand eta=0.76507 beta=0.64406 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=3/4    Rand eta=0.78057 beta=0.65304 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=1      Rand eta=0.82057 beta=0.67538 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=5/4    Rand eta=0.85377 beta=0.69303 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=3/2    Rand eta=0.88237 beta=0.70760 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=2      Rand eta=0.92987 beta=0.73053 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=ln2    Rand eta=0.77017 beta=0.64703 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=2ln2   Rand eta=0.86987 beta=0.70131 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=ln3    Rand eta=0.83437 beta=0.68282 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=ln4    Rand eta=0.86987 beta=0.70131 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=sqrt2  Rand eta=0.87297 beta=0.70288 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=sqrt3  Rand eta=0.90567 beta=0.71905 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=pi/2   Rand eta=0.88977 beta=0.71128 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   eps=5/3    Rand eta=0.89937 beta=0.71599 Jordan (komplexes Paar)    stabile Stuecke=1 E_plain steigt=True E_signiert steigt=True Krein=(1, -1, -1)
+   Zusammenfassung V negativ: Rand ueberall Jordan=True, E_plain steigt ueberall=True, E_signiert steigt ueberall=True
+[PASS] b5 mit Vermittler: in mindestens einer Vorzeichen-Lesart Rand = Jordan-Punkt und Druck dorthin (Kriterium H559b) (V+: (True, True, True), V-: (True, True, True))
+
+=== Teil c: zweite Beziehung ===
+c1: sinh^2(2eta) = 2 -> cosh 2eta = sqrt3, beta = 0.517638090205, eps = 1; im Fenster: False
+c2: cosh^2 = 5 + 4*sqrt(2) -> cosh 2eta = 3.264483765, beta = 0.728704368355; im Fenster: False
+c3: Raste je eps (kleinster Gitterpunkt eta_k^s >= eta_min(eps))
+   eps=1/2    eta_min=0.44069 beta_min=0.41421 | s=+1: k=5 beta=0.43101 | beide: k=5 s=+1 beta=0.43101 | naechster Gitterpunkt k=5 s=+1 Abstand 0.01680 
+   eps=2/3    eta_min=0.49332 beta_min=0.45685 | s=+1: k=4 beta=0.54942 | beide: k=4 s=-1 beta=0.45874 | naechster Gitterpunkt k=4 s=-1 Abstand 0.00189 
+   eps=3/4    eta_min=0.51586 beta_min=0.47450 | s=+1: k=4 beta=0.54942 | beide: k=4 s=+1 beta=0.54942 | naechster Gitterpunkt k=4 s=-1 Abstand 0.01576 
+   eps=1      eta_min=0.57311 beta_min=0.51764 | s=+1: k=4 beta=0.54942 | beide: k=4 s=+1 beta=0.54942 | naechster Gitterpunkt k=4 s=+1 Abstand 0.03178 
+   eps=5/4    eta_min=0.61947 beta_min=0.55076 | s=+1: k=3 beta=0.75751 | beide: k=3 s=-1 beta=0.59528 | naechster Gitterpunkt k=4 s=+1 Abstand 0.00134 
+   eps=3/2    eta_min=0.65848 beta_min=0.57735 | s=+1: k=3 beta=0.75751 | beide: k=3 s=-1 beta=0.59528 | naechster Gitterpunkt k=3 s=-1 Abstand 0.01793 
+   eps=2      eta_min=0.72182 beta_min=0.61803 | s=+1: k=3 beta=0.75751 | beide: k=3 s=+1 beta=0.75751 | naechster Gitterpunkt k=3 s=-1 Abstand 0.02276 
+   eps=ln2    eta_min=0.50072 beta_min=0.46268 | s=+1: k=4 beta=0.54942 | beide: k=4 s=+1 beta=0.54942 | naechster Gitterpunkt k=4 s=-1 Abstand 0.00394 
+   eps=2ln2   eta_min=0.64150 beta_min=0.56592 | s=+1: k=3 beta=0.75751 | beide: k=3 s=-1 beta=0.59528 | naechster Gitterpunkt k=4 s=+1 Abstand 0.01650 
+   eps=ln3    eta_min=0.59245 beta_min=0.53166 | s=+1: k=4 beta=0.54942 | beide: k=4 s=+1 beta=0.54942 | naechster Gitterpunkt k=4 s=+1 Abstand 0.01776 
+   eps=ln4    eta_min=0.64150 beta_min=0.56592 | s=+1: k=3 beta=0.75751 | beide: k=3 s=-1 beta=0.59528 | naechster Gitterpunkt k=4 s=+1 Abstand 0.01650 
+   eps=sqrt2  eta_min=0.64578 beta_min=0.56882 | s=+1: k=3 beta=0.75751 | beide: k=3 s=-1 beta=0.59528 | naechster Gitterpunkt k=4 s=+1 Abstand 0.01940 
+   eps=sqrt3  eta_min=0.68989 beta_min=0.59791 | s=+1: k=3 beta=0.75751 | beide: k=3 s=+1 beta=0.75751 | naechster Gitterpunkt k=3 s=-1 Abstand 0.00264 
+   eps=pi/2   eta_min=0.66849 beta_min=0.58399 | s=+1: k=3 beta=0.75751 | beide: k=3 s=-1 beta=0.59528 | naechster Gitterpunkt k=3 s=-1 Abstand 0.01129 
+   eps=5/3    eta_min=0.68144 beta_min=0.59245 | s=+1: k=3 beta=0.75751 | beide: k=3 s=-1 beta=0.59528 | naechster Gitterpunkt k=3 s=-1 Abstand 0.00282 
+   k=4,s=+1 gewaehlt: nur s=+1: 5/15, beide Familien: 4/15; Treffer eta_min auf Gitter/Fenster: 0 bei 1755 Vergleichen
+   eps-Intervall fuer k=4 (nur s=+1): (0.56043114; 1.23865239]
+   eps-Intervall fuer k=4,s=+1 (beide Familien): (0.67513649; 1.23865239]   (beta_4^- = 0.4587386279)
+   Fenster als eps-Intervall am Deckel: (1.2357342; 1.2417043)
+[FAIL] c  Kriterium H559c: eine der Beziehungen c1-c3 legt beta im Fenster fest (erwartet: nicht erfuellt)
+
+=== Teil d: schwache Kopplung (H74-Lesart) ===
+   eps=0.1: eta_min=0.21675, Raste s=+1: k=9, beta=0.23148
+   eps=0.01: eta_min=0.07048, Raste s=+1: k=28, beta=0.07236
+   eps=0.001: eta_min=0.02235, Raste s=+1: k=60, beta=0.03353
+   fuer eps -> 0: eta_min -> 0, die Raste laeuft zu grossen k (beta -> 0)
+
+SUMME: 14 PASS, 1 FAIL (der Check 'c' ist das Kriterium H559c, FAIL dort = nicht erfuellt)

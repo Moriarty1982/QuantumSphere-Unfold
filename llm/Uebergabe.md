@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H559 (k828): Die Stelle am H74-Deckel ist die Wand u² = 0 · Claude-Thread
+
+- **Modell:** Vorwissen, Hypothese, Kriterien, Wolfram-Gegenprobe und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k828: Claude Sonnet (Subagent); Buchführung: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`. Berichtigung: PR #917 (H558) ist gemergt (a382e0ef).
+- **H559 (Vorab Commit 9f5fb9e0 vor der Rechnung, überwiegend nicht blind; trägt teilweise):** Die Bewegungsmatrix des M–T-Paars der Stelle (T-Mode negativer Energie, Lage H74) ist ein Element der Wandalgebra, D = (S/2)·1 + u mit u = (Δ/2)·j + ε·i und u² = Δ²/4 − ε². Der H74-Deckel ε = ½ sinh² 2η ist exakt u² = 0 (Rang 1, Jordan-Block, lineares Wachstum); dort heben sich die Nullpunktsenergien der zwei gekoppelten Moden auf, und der Druck der Stelle zeigt zum Deckel (auch mit Vermittler ist der Rand ein Jordan-Punkt, seine Lage hängt am Vorzeichen von V). η bleibt offen: Der Deckel gibt eine Gleichung für η und ε, die zweite Beziehung fehlt (c1 β = 0,5176 und c2 β = 0,7287 außerhalb des Fensters, die Raste wählt k = 4 nur für ε ∈ (0,5604; 1,2387], 0 Treffer bei 1755 Vergleichen). Gesetzt bleiben das negative Energie-Vorzeichen der T-Mode, eine Dämpfung (nicht im Bestand) und ε (frei). 14 von 15 Prüfungen bestanden (die fünfzehnte ist das nicht erfüllte Kriterium H559c), Wolfram stimmt in den exakten Teilen überein.
+- **Stand:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert, OP1 offen, H543 offen. H558 und H559 noch in keiner Runde. Nächste freie Nummern: H560, k829, Runde v5-r81, Punkt 132. Artikel unverändert (Stand v5.13.0). Ergebnis: `notes/research/stelle_am_deckel_wand_h559/Ergebnis_H559_Stelle_am_Deckel_als_Wand.md`. PR folgt.
+
 ## 11.12.2026 · H558 (k827): Tiefe der Wandkette als dritte Querrichtung, ω frei · Claude-Thread
 
 - **Modell:** Vorwissen, Hypothese, Kriterien, Wolfram-Gegenprobe und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k827: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
