@@ -1534,5 +1534,6 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, H570 (Heisenberg-Kompensator neu entworfen):** Abschnitt in Forschungsstand vor „OP1: Selbststabilisierung des Seeds“ ergänzt; Urteil trägt teilweise, Z2 umgeschrieben auf „Abschluss-Sektor = Strahl des Zustands“, Register und Seed-Zahl unverändert. Noch in keiner Companion-Runde.
 
 **11.12.2026, Erkundung k841 (zusätzliches Bein am Kompensator):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; Erkundung ohne Urteil, Register und Seed-Zahl unverändert.
+**11.12.2026, H567 (Die Viertelzelle im Bestand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H566 ergänzt; Urteil nur umbenannt, OP1 bis OP3 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
 
 **11.12.2026, Companion-Runde v5-r81 (H558–H560):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H558 bis H560 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
