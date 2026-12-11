@@ -1,0 +1,7 @@
+k814 Lauf 1 (unbrauchbar, Ausgabedatei beim Neulauf ueberschrieben; hier nur der Befund).
+Lauf 1 verwendete fuer die V0-Kollokation eine Kollokation auf 65 Punkten mit Fourier-Ableitungsmatrix. Das Produkt Gamma~(l)*phi hat Frequenzen ueber der
+Nyquist-Grenze (Gamma~ hat Frequenzen bis 3k), die diskrete Matrix war nicht hermitesch (Abweichung 1.3 bis 2.3), es erschienen 142 statt 130 Nullmoden und
+die 120 kleinsten Nichtnull-Betraege wichen um 0.7 bis 1.1 von der Formel ab: V0-Kollokation "NICHT BESTAETIGT" - das war ein Aliasing-Fehler der Diskretisierung,
+kein Befund gegen die Formel. Die uebrigen Teile von Lauf 1 (V0 ohne Kollokation, H545a-c, Bericht) waren mit dem Endlauf identisch.
+Lauf 2 (k814_out.txt) nutzt Fourier-Galerkin (|m| <= 40, exakte Faltungsmatrizen aus FFT mit 512 Stuetzstellen); Hermitizitaet 1e-15; im ersten Galerkin-Probelauf
+fehlte beim Vergleich der p=0-Zweig (12 Nullen wurden nur in der Vorhersage gezaehlt): ebenfalls Vergleichsfehler, korrigiert vor dem Endlauf.

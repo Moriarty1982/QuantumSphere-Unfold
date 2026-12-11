@@ -1,0 +1,34 @@
+k814b: tatsaechliche Rueckgaben des Dienstes mcp__Wolfram__WolframLanguageEvaluator (Wolfram Language, 11.12.2026; zwei Bloecke, da der Kernel zustandslos ist; Quelltext k814b_gegenprobe.wl; beim Dienstlauf wurde der Eigenwertteil auf m = -8..8 gekuerzt (Datei: 8; Vorhersagewerte ueber m = -400..400); Konsolen-Warnung "Symbol::undefined2 ... Global symbols undefined" ist eine Stilwarnung des Dienstes, kein Rechenfehler).
+Ein erster Aufruf (nvec mit falscher Laenge 9/16) lief in $RecursionLimit und ist verworfen (Tippfehler im Hilfsvektor, nicht im Modell); die Ausgabe unten stammt vom korrigierten Lauf.
+
+=== Block 1 ===
+J^2=Id: True  Rang A,C: 14,2 G antisym: True
+Eigenwerte G: {-(1/2) I, 1/2 I, -3/2 I, 3/2 I}   [Dienstausgabe: {-(-) I, -, ----, ---} mit Ziffern 1/2, I/2, -3I/2, 3I/2]
+S(2 Pi) = -Id: True
+Richtung e1: H hermitesch: True
+  A{Gamma,G}A = 0: True
+  charakteristisches Polynom von D_-(p), faktorisiert: x^2 (-p + x)^6 (p + x)^6
+Richtung (1,2,2)/3: H hermitesch: True
+  A{Gamma,G}A = 0: True
+  charakteristisches Polynom von D_-(p), faktorisiert: (p - x)^6 x^2 (p + x)^6
+Richtung (0,2,0,3,0,0,6)/7: H hermitesch: True
+  A{Gamma,G}A = 0: True
+  charakteristisches Polynom von D_-(p), faktorisiert: (p - x)^6 x^2 (p + x)^6
+Periode e1: Rest bei Pi, 2Pi, 4Pi, Pi/2, 2Pi/3: 2.0000, 0.*10^-29, 0.*10^-29, 1.0000, 1.5000
+Periode (1,2,2)/3: Rest bei Pi, 2Pi, 4Pi, Pi/2, 2Pi/3: 1.3333, 0.*10^-29, 0.*10^-29, 0.66667, 1.0000
+
+=== Block 2 ===
+Naht k=3 max Rest Gamma(th+2 Pi k+tau0) - S(tau0)Gamma(th)S(tau0)^T: 1.97065*10^-15
+Naht k=4 max Rest ...: 2.13718*10^-15
+Naht k=5 max Rest ...: 2.30371*10^-15
+Naht k=6 max Rest ...: 8.32667*10^-16
+beta_4 = 0.54941750908093610758
+k=3 eps=1 sigma=-1: kleinster |ev| (alle) = 1.7595651*10^-58; kleinster |ev|>1e-9 = 0.37875647370652785735; min_m|(m+dl/2)beta| = 0.37875647370652785735; Vorhersage min_m|(m+dl/2) beta - 1| = 0.13626942111958357206
+k=3 eps=-1 sigma=1: kleinster |ev| (alle) = 0; kleinster |ev|>1e-9 = 0.75751294741305571471; min_m|(m+dl/2)beta| = 0; Vorhersage min_m|(m+dl/2) beta - 1| = 0.24248705258694428529
+k=4 eps=1 sigma=1: kleinster |ev| (alle) = 0; kleinster |ev|>1e-9 = 0.54941750908093610758; min_m|(m+dl/2)beta| = 0; Vorhersage min_m|(m+dl/2) beta - 1| = 0.098835018161872215157
+k=4 eps=-1 sigma=-1: kleinster |ev| (alle) = 2.1652771*10^-59; kleinster |ev|>1e-9 = 0.27470875454046805379; min_m|(m+dl/2)beta| = 0.27470875454046805379; Vorhersage min_m|(m+dl/2) beta - 1| = 0.17587373637859583863
+k=5 eps=1 sigma=-1: kleinster |ev| (alle) = 8.2266784*10^-59; kleinster |ev|>1e-9 = 0.21550707450777682872; min_m|(m+dl/2)beta| = 0.21550707450777682872; Vorhersage min_m|(m+dl/2) beta - 1| = 0.077535372538884143617
+k=5 eps=-1 sigma=1: kleinster |ev| (alle) = 0; kleinster |ev|>1e-9 = 0.43101414901555365745; min_m|(m+dl/2)beta| = 0; Vorhersage min_m|(m+dl/2) beta - 1| = 0.13797170196889268511
+k=6 eps=1 sigma=1: kleinster |ev| (alle) = 0; kleinster |ev|>1e-9 = 0.35459616653411425603; min_m|(m+dl/2)beta| = 0; Vorhersage min_m|(m+dl/2) beta - 1| = 0.063788499602342768085
+k=6 eps=-1 sigma=-1: kleinster |ev| (alle) = 1.8525180*10^-58; kleinster |ev|>1e-9 = 0.17729808326705712801; min_m|(m+dl/2)beta| = 0.17729808326705712801; Vorhersage min_m|(m+dl/2) beta - 1| = 0.11350958366471435993
+(Richtung der lambda-Rechnung: (1,2,2)/3; die ~1e-58-Werte sind numerische Nullen der exakt verschwindenden Nullmoden.)
