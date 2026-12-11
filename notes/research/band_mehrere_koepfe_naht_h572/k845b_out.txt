@@ -1,0 +1,39 @@
+# k845b: Ausgabe aus dem Wolfram-Evaluator (MCP WolframLanguageEvaluator) kopiert; Code = k845b_gegenprobe.wl
+# (Print-Ausgaben, "During evaluation of In[1]:=" entfernt; Bruchdarstellung 1/4, 1/2 erscheint im Evaluator als mehrzeiliger Text und ist hier als t=1/4, t=1/2 zu lesen: erste n=.. t=- Zeile = 1/4, zweite = 1/2).
+# Teil a und b nur; Teil c (Automat) nicht in Wolfram gerechnet. Zufallskontrolle in Wolfram mit eigener Zufallsfolge (SeedRandom[572]), nicht numpy.
+cos(tau0) exakt: -7/11
+c = -0.359781100996228258933497725294
+delta n=2 k=1 s=+1: 0.320109449502  s=-1: 0.679890550498
+delta n=2 k=2 s=+1: 0.820109449502  s=-1: 0.179890550498
+delta n=3 k=1 s=+1: 0.213406299668  s=-1: 0.453260366999
+delta n=3 k=2 s=+1: 0.546739633001  s=-1: 0.786593700332
+delta n=3 k=3 s=+1: 0.880072966335  s=-1: 0.119927033665
+delta n=4 k=1 s=+1: 0.160054724751  s=-1: 0.339945275249
+delta n=4 k=2 s=+1: 0.410054724751  s=-1: 0.589945275249
+delta n=4 k=3 s=+1: 0.660054724751  s=-1: 0.839945275249
+delta n=4 k=4 s=+1: 0.910054724751  s=-1: 0.0899452752491
+a2 Periode n in k: True
+a3 s-Abhaengigkeit: True
+a4 k mod n: True
+a5 Mindestabstand: 0.009980100091
+Tabelle D:
+n=2 t=0: {{{1,1},0.320109449502},{{1,-1},0.320109449502},{{2,1},0.179890550498},{{2,-1},0.179890550498}}
+   Min 0.179890550498 bei {{2,1},{2,-1}} eindeutig: False; Punkt (2,+1): D = 0.179890550498; eind. Min dort: False
+n=2 t=1/4: alle vier 0.0701094495019 (Min bei allen vier, eindeutig: False; Punkt (2,+1): D = 0.0701094495019; eind. Min dort: False)
+n=2 t=1/2: {1,+-}: 0.179890550498; {2,+-}: 0.320109449502; Min bei {{1,1},{1,-1}} eindeutig: False; Punkt (2,+1): D = 0.320109449502; eind. Min dort: False
+n=3 t=0: (1,+) 0.213406299668 (1,-) 0.453260366999 (2,+) 0.453260366999 (2,-) 0.213406299668 (3,+-) 0.119927033665
+   Min 0.119927033665 bei {{3,1},{3,-1}} eindeutig: False; Punkt (1,+1): D = 0.213406299668; eind. Min dort: False
+n=3 t=1/4: (1,+) 0.0365937003321 (1,-) 0.203260366999 (2,+) 0.203260366999 (2,-) 0.0365937003321 (3,+-) 0.130072966335
+   Min 0.0365937003321 bei {{1,1},{2,-1}} eindeutig: False; Punkt (1,+1): D = 0.0365937003321; eind. Min dort: False
+n=3 t=1/2: (1,+) 0.286593700332 (1,-) 0.0467396330013 (2,+) 0.0467396330013 (2,-) 0.286593700332 (3,+-) 0.380072966335
+   Min 0.0467396330013 bei {{1,-1},{2,1}} eindeutig: False; Punkt (1,+1): D = 0.286593700332; eind. Min dort: False
+n=4 t=0: (1,+) 0.160054724751 (1,-) 0.339945275249 (2,+-) 0.410054724751 (3,+) 0.339945275249 (3,-) 0.160054724751 (4,+-) 0.0899452752491
+   Min 0.0899452752491 bei {{4,1},{4,-1}} eindeutig: False; Punkt (4,+1): D = 0.0899452752491; eind. Min dort: False
+n=4 t=1/4: (1,+-) 0.0899452752491 (2,+-) 0.160054724751 (3,+-) 0.0899452752491 (4,+-) 0.160054724751
+   Min 0.0899452752491 bei {{1,1},{1,-1},{3,1},{3,-1}} eindeutig: False; Punkt (4,+1): D = 0.160054724751; eind. Min dort: False
+n=4 t=1/2: (1,+) 0.339945275249 (1,-) 0.160054724751 (2,+-) 0.0899452752491 (3,+) 0.160054724751 (3,-) 0.339945275249 (4,+-) 0.410054724751
+   Min 0.0899452752491 bei {{2,1},{2,-1}} eindeutig: False; Punkt (4,+1): D = 0.410054724751; eind. Min dort: False
+Handwerte: {0.179891, 0.213406, 0.0899453}
+n=3,t=1/4: 0.0365937; |c|/4 = 0.0899453; ||(4-c)/4|| = 0.0899453
+wahre Trefferzahl: 0; Zufallskontrolle 2000 c': {{0, 2000}}
+# (Zeilen mit "(k,+-)" sind hier zusammengefasst; die Zahlen stimmen mit der Evaluator-Ausgabe ueberein.)
