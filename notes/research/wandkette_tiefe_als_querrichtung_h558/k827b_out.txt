@@ -1,0 +1,27 @@
+k827b Gegenprobe (Wolfram Language, MCP-Kernel, 11.12.2026), von Hand aus dem Evaluator übertragen.
+Ausgeführt wurde eine gekürzte Fassung von k827b_gegenprobe.wl (gleiche Definitionen; statt CharacteristicPolynomial
+die Minimalpolynom-Identität und Det an festen Ratentripeln mit symbolischem w).
+
+Assoziator-Norm e1,e2,e3: 0; e1,e2,e4: 2
+Tripel {1,2,3}: (M^2-mu1)(M^2-mu2)==0 symbolisch: True
+  Spur M^2 - (12 mu1 + 4 mu2) = 0
+  Det M bei (2,2,1): ((-3 + 2 w)^6 (3 + 2 w)^6 (27 + 4 w^2)^2)/65536
+  Det M bei (2,2,2): (-3 + w^2)^6 (9 + w^2)^2
+  Det M bei (kr,k,kp)=(2,3,1): ((-7 + 2 w^2)^6 (21 + 2 w^2)^2)/256
+Tripel {1,2,4}: (M^2-mu1)(M^2-mu2)==0 symbolisch: True
+  Spur M^2 - (12 mu1 + 4 mu2) = 0
+  Det M bei (2,2,1): ((-3 + 2 w)^6 (3 + 2 w)^6 (27 + 4 w^2)^2)/65536
+  Det M bei (2,2,2): (-3 + w^2)^6 (9 + w^2)^2
+  Det M bei (kr,k,kp)=(2,3,1): ((-7 + 2 w^2)^6 (21 + 2 w^2)^2)/256
+Tripel {1,2,3}, {1,2,4}, {1,3,6}, jeweils gleich:
+  (w,Kr,K,Kp) = (3/2,2,2,1):     dim ker M^k (k=1,2,3) = {6,12,12}; Det = 0
+  (w,Kr,K,Kp) = (Sqrt[3],2,2,2): dim ker M^k = {6,12,12}; Det = 0
+  (w,Kr,K,Kp) = (1,2,0,0):       dim ker M^k = {6,12,12}; Det = 0
+  (w,Kr,K,Kp) = (1,2,2,1):       dim ker M^k = {0,0,0};   Det = 15015625/65536
+  (w,Kr,K,Kp) = (1,2,2,2):       dim ker M^k = {0,0,0};   Det = 6400
+Skalierung M(lam w, lam K) - lam M == 0: True
+Eigenwerte M bei (3/2;2,2,1), e1,e2,e4: {{-3,2},{3,2},{0,12}}
+Eigenwerte M bei (Sqrt3;2,2,2), e1,e2,e4: {{-2 Sqrt[3],2},{2 Sqrt[3],2},{0,12}}
+
+Warnung des Evaluators: Symbol::undefined2 (Hinweis auf globale Symbole beim Parsen, keine Auswirkung auf die Ergebnisse).
+mu1 = w^2 - (kr^2+k^2+kp^2)/4, mu2 = w^2 + 3 (kr^2+k^2+kp^2)/4.
