@@ -32,7 +32,7 @@ V = m² (Re e^{−iπ/4}Φ)².
 
 ## Hypothese und Kriterien
 - **H562a (exakt, nicht blind, von Hand vorab gerechnet):** Die Bewegungsmatrix ist D = k² + m²[(a² − b²)/2 + ((a² + b²)/2) j + ab·i],
-  u² = m⁴(a² − b²)²/4 ≥ 0. Für jedes k, m gilt: nie instabil; u² = 0 genau bei |a| = |b|, dann Rang 1, Jordan-Block, ω_w = k (die
+  u² = m⁴(a² − b²)²/4 ≥ 0, Frequenzquadrate k² und k² + m²(a² − b²). Kein Wachstum durch Resonanz (u² < 0 kommt nicht vor; instabil nur, wenn k² + m²(a² − b²) < 0); u² = 0 genau bei |a| = |b|, dann Rang 1, Jordan-Block, ω_w = k (die
   Masse fällt aus der Frequenz), ε = ±m². Getrennte Potentiale V(q_M) + V(q_T) (H77 wörtlich) geben ε = 0.
   Erfüllt, wenn zwei Werkzeuge das exakt bestätigen (16 Prüfungen: Matrix, u², Rang, Jordan, ω_w, Grenzfälle a = 0, b = 0).
 - **H562b (Urteil am Bestand, blind):** Der Deckel zerfällt in (i) gleiche Gewichte |a| = |b| und (ii) Rang 1 des Potentials
