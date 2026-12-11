@@ -1,0 +1,19 @@
+k846b: Wolfram-Gegenprobe zu k846 (Test H573), ausgefuehrt ueber WolframLanguageEvaluator (Kernel des MCP-Servers), Skript k846b_gegenprobe.wl.
+Tatsaechliche Ausgabe (Print), unveraendert:
+cos(tau0) exakt = -7/11
+c = -0.359781100996228258933497725294
+f+ = 0.640218899003771741066502274706   f- = 0.359781100996228258933497725294   Summe = 1.00000000000000000000000000000
+Periode n in k: True
+Symmetrie delta_n(k,s) = 1 - delta_n(n-k,-s): True
+l_(k+1) - l_k = 1: True   (Hinweis: Die Ausgabe lief mit der Fassung ohne Flatten; im Skript steht die korrigierte Fassung. Ergebnis True.)
+delta_n(k,+1), n=2..4, k=1..4: {{0.320109, 0.820109, 0.320109, 0.820109}, {0.213406, 0.546740, 0.880073, 0.213406}, {0.160055, 0.410055, 0.660055, 0.910055}}
+Einsen-Stuetzstellen je Windung t = 1..40:
+[400, 600, 600, 1000, 600, 1000, 1200, 1600, 1000, 1200, 1600, 1600, 1600, 2200, 2200, 2600, 1800, 2200, 2200, 2600, 2800, 3200, 2800, 2800, 2600, 2600, 3400, 4400, 4000, 3200, 3400, 4800, 3800, 2800, 3800, 5000, 3600, 4000, 5000, 4800]
+Windungslaenge in Stuetzstellen:
+[1728, 1928, 2128, 2328, 2528, 2728, 2928, 3128, 3328, 3528, 3728, 3928, 4128, 4328, 4528, 4728, 4928, 5128, 5328, 5528, 5728, 5928, 6128, 6328, 6528, 6728, 6928, 7128, 7328, 7528, 7728, 7928, 8128, 8328, 8528, 8728, 8928, 9128, 9328, 9528]
+Einsen-Anteil je Windung (6 Stellen):
+{0.231481, 0.311203, 0.281955, 0.429553, 0.237342, 0.366569, 0.409836, 0.511509, 0.300481, 0.340136, 0.429185, 0.407332, 0.387597, 0.508318, 0.485866, 0.549915, 0.365260, 0.429017, 0.412913, 0.470333, 0.488827, 0.539811, 0.456919, 0.442478, 0.398284, 0.386445, 0.490762, 0.617284, 0.545852, 0.425080, 0.439959, 0.605449, 0.467520, 0.336215, 0.445591, 0.572869, 0.403226, 0.438212, 0.536021, 0.503778}
+
+Vergleich mit Python (k846_out.txt, kleiner Lauf n = 1, s = +1, Schwelle 0,5, Start S1, k0 = 8, 40 Windungen):
+Einsen-Stuetzstellen je Windung identisch (40 von 40): True; Windungslaengen identisch (40 von 40): True.
+Warnungen des Kernels: N::meprec (Praezisionsgrenze in einer Periode-Pruefung, Ergebnis True mit Toleranz 1e-35) und Symbol::undefined2 (Hilfsnamen in Module; ohne Folge).
