@@ -1,0 +1,39 @@
+H566 (k835)  Kopien-Z3 als zahme Traegheit
+====================================================================================================
+
+V0 (Bau)
+  [PASS] J^2 = 1, Spur J = -12
+  [PASS] psi^3 = 1, psi != 1
+  [PASS] psi fixiert Kern e0, e8
+  Rang(psi - 1) = 14 (14 = kein Fixvektor in den Richtungen)
+
+Teil a: Frobenius-Kandidaten h (mit J vertauschend?) und Wirkung auf psi
+  h = 1   : [h,J]=0: True; h psi h^-1 = psi: True, = psi^-1: False  -> q = 1 mod 3
+  h = J_B : [h,J]=0: True; h psi h^-1 = psi: False, = psi^-1: True  -> q = 2 mod 3
+  h = C16 : [h,J]=0: True; h psi h^-1 = psi: False, = psi^-1: True  -> q = 2 mod 3
+  h = X   : [h,J]=0: True; h psi h^-1 = psi: False, = psi^-1: True  -> q = 2 mod 3
+  h = J_L : [h,J]=0: True; h psi h^-1 = psi: True, = psi^-1: False  -> q = 1 mod 3
+
+Teil b: Loesungsraum N mit J N J = -N, psi N psi^-1 = N, h N h^-1 = N (linear, exakt ueber Kronecker)
+  nur J-ungerade: Dimension 56 (erwartet 2*14*2 = 56)
+  J-ungerade und mit psi vertauschend: Dimension 0
+  + h = 1: Dimension 0
+  + h = J_B: Dimension 0
+  + h = C16: Dimension 0
+  + h = X: Dimension 0
+  + h = J_L: Dimension 0
+  [PASS] b: Dimension J-ungerade & psi-vertauschend = 0 (Erwartung der Vorab-Notiz)
+  Kriterium H566b: nicht erfuellt
+
+Bericht: lockerer gefasst (nicht Kriterium) - N mit psi N psi^-1 = N ohne J-Bedingung, und J-gerade Nilpotente
+  Kommutant von psi: Dimension 102; davon J-gerade: 102 (Kern-Block 4 + Richtungs-Kommutant)
+  J-gerade N werden von F = 1 + wJ nicht skaliert (q = 1): kein Weil-Deligne-Paar mit q > 1.
+
+Teil c: Gewichte (nur Bericht, da b entscheidet)
+  w = 1/2 (H288): q = 3, q mod 3 = 0
+  w = 2/3 (K, lambda): q = 5, q mod 3 = 2
+  q = 3: keine Traegheit der Ordnung 3 moeglich (psi^3 = 1, nicht psi). q = 5: Restklasse 2, verlangt h mit h psi h^-1 = psi^-1.
+  Kriterium H566c: entfaellt (b nicht erfuellt)
+
+====================================================================================================
+Pruefungen: 4 PASS, 0 FAIL;  Kriterium b nicht erfuellt
