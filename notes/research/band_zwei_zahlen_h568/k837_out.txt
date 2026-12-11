@@ -1,0 +1,83 @@
+k837 Rechnung zu H568 (Band rueckwaerts, zwei freie Zahlen); Vorab-Notiz: Vorab_H568_Band_zwei_Zahlen.md
+Saat 568, numpy 2.5.3 mpmath dps 40
+RAM vorher (free -g): Mem:              15           0          15           0           0          15
+
+== S: Selbstkontrollen ==
+  PASS  S1 Fenstergrenze unten 2/0,54978 2/0,54978=3.6378187639 gesetzt 3.6378188
+  PASS  S2 Fenstergrenze oben 2/0,54907 2/0,54907=3.6425228113 gesetzt 3.6425228
+  PASS  S3 Fensterbreite 0,0047040 0.0047040000
+  PASS  S4 cos(tau0) = -7/11 c=-0.359781100996
+  PASS  S5 Kettenpunkt 4+c im Fenster A x=3.64021889900377 beta=0.549417509081
+  PASS  S6 V1: kein x=(n+1/2)/m (m=1,2,4) im Fenster gefunden: []
+  Fensterbreite 0.0047040, phi=0.0395773
+
+== M1: F4 (alle vier Ablesungen; C' schaltet die zweite Zahl aus) ==
+  V1 je theta (N=20001 + Verfeinerung):
+    theta=pi/4   F=5.127520000e-02 x=3.6378188
+    theta=pi/6   F=5.127520000e-02 x=3.6378188
+    theta=pi/12  F=5.127520000e-02 x=3.6378188
+  V2 je (theta, alpha, sigma):
+    theta=pi/4   alpha=pi  sigma=+1 F=2.500000000e-01 x=3.6378188
+    theta=pi/4   alpha=pi  sigma=-1 F=1.074772000e-01 x=3.6425228
+    theta=pi/4   alpha=2pi sigma=+1 F=2.628188000e-01 x=3.6378188
+    theta=pi/4   alpha=2pi sigma=-1 F=1.061032312e-01 x=3.6378188
+    theta=pi/6   alpha=pi  sigma=+1 F=3.044854667e-01 x=3.6378188
+    theta=pi/6   alpha=pi  sigma=-1 F=7.117739576e-02 x=3.6378188
+    theta=pi/6   alpha=2pi sigma=+1 F=2.211521333e-01 x=3.6378188
+    theta=pi/6   alpha=2pi sigma=-1 F=6.443656455e-02 x=3.6378188
+    theta=pi/12  alpha=pi  sigma=+1 F=2.211521333e-01 x=3.6378188
+    theta=pi/12  alpha=pi  sigma=-1 F=5.448546667e-02 x=3.6378188
+    theta=pi/12  alpha=2pi sigma=+1 F=1.794854667e-01 x=3.6378188
+    theta=pi/12  alpha=2pi sigma=-1 F=9.615213333e-02 x=3.6378188
+  F4(V1) = 5.1275200000e-02  bei theta=pi/4, x=3.6378188000, beta=2/x=0.549779995, alpha=2.168522727
+     d_B=5.127520e-02 (m=4), d_D=3.179116e-02 (q=3, m'=3)
+  F4(V2) = 5.4485466667e-02  bei theta=pi/12, alpha=pi, sigma=-1, x=3.6378188000, beta=2/x=0.549779995, h=0.278847867
+     d_B=5.448547e-02 (m=2), d_D=4.553980e-02 (q=3, m'=1)
+  Gitter N=4001: F4(V1)=5.1275200000e-02  F4(V2)=5.4485466667e-02
+  Gitter N=200001: F4(V1)=5.1275200000e-02  F4(V2)=5.4485466667e-02
+  PASS  S7 F4 gitterunabhaengig (N=4001/20001/200001, V1, Abw. < 1e-9) 
+  PASS  S8 F4 gitterunabhaengig (V2, Abw. < 1e-9) 
+  Kriterium H568a: F4 < 1e-6 ?  V1: 5.128e-02  V2: 5.449e-02
+
+== M2: Loesungen mit OP1 (A) und zwei Gleichungen ==
+  V1: 1 Loesungen, je Paar {'CD': 1, 'BC': 0, 'BD': 0}
+    CD  theta=pi/6 q=3 m'=3                              x=3.6394107824 beta=2/x=0.549539505 alpha=1.452064427
+  V2: 1 Loesungen, je Paar {'CD': 1, 'BC': 0, 'BD': 0}
+    CD  alpha=2pi sig=+1 theta=pi/6 q=1 m'=4             x=3.6409885299 beta=2/x=0.549301373 h=0.442344803
+  PASS  S9 Einsetzen jeder gefundenen Loesung: Rest < 1e-12 und alpha zulaessig 2 Loesungen
+  PASS  S10 brentq-Gegenrechnung V1 (C',D) = exakte Zaehlung brentq 1 exakt 1
+  PASS  S11 brentq-Gegenrechnung V2 je Paar = exakte Zaehlung brentq {'CD': 1, 'BC': 0, 'BD': 0} exakt {'CD': 1, 'BC': 0, 'BD': 0}
+  Hand-Erwartung (V1: m'=3, q=3, theta=pi/6, x~3,6394, alpha~1,45):
+    gefunden: x=3.6394107824 alpha=1.452064427
+    Erwartung der Vorab-Notiz eingetroffen: ja
+  n3(V1) = 1  {'CD': 1, 'BC': 0, 'BD': 0};  n3(V2) = 1  {'CD': 1, 'BC': 0, 'BD': 0}
+
+== K: Kettenpunkt x = 4 + c (kein Kriterium) ==
+  x=3.640218899004  |r_1|=0.359781101  |r_2|=0.280437798  |r_3|=0.079343303  |r_4|=0.439124404
+  V1: B-Rest min_m ||r_m|-1/2| = 6.087560e-02
+   theta=pi/4: alpha=theta/|r_1|=2.182989, min |alpha|r_m'| - q phi| = 5.447365e-02
+   theta=pi/6: alpha=theta/|r_1|=1.455326, min |alpha|r_m'| - q phi| = 3.261532e-03
+   theta=pi/12: alpha=theta/|r_1|=0.727663, min |alpha|r_m'| - q phi| = 1.815788e-02
+  V2: Rest bei h=0 (Kette ohne Versatz): v_m = dist(m x):
+   alpha=pi: B 6.087560e-02, C' 3.448875e-01, D 1.305324e-01
+   alpha=2pi: B 6.087560e-02, C' 1.475173e+00, D 3.797968e-01
+
+== M3: Kontrolle mit zufaelligen Zielwerten (Saat 568, 2000 Saetze) ==
+  PASS  S12 Kontrollroutine (N=4001) auf echten Zielwerten: F4 und n3 gleich wie M1/M2 F4 5.127520e-02/5.448547e-02, n3 1/1
+  Laufzeit Kontrolle 31 s (Gitter 4001 Punkte je Kurve + Verfeinerung, 2000 Saetze)
+  PASS  S13 F4' (Zoom, N=4001) stimmt mit N=400001 an 40 Saetzen ueberein (max Abw. < 1e-8) max Abw. 0.00e+00
+  V1: F4 echt = 5.127520e-02   p4 = Anteil F4' <= F4 = 0.3290
+       F4': Median 8.1501e-02, 1%-Quantil 1.3120e-03, Minimum 1.343e-04, nicht endlich 213
+       n3 echt = 1   p3 = Anteil n3' >= n3 = 0.2910
+       n3': Mittel 1.1605, Median 0.0, Anteil 0 = 0.7090, Maximum 14, Mittel je Paar (CD,BC,BD) = [0.4115, 0.167, 0.582]
+  V2: F4 echt = 5.448547e-02   p4 = Anteil F4' <= F4 = 0.8505
+       F4': Median 2.0249e-02, 1%-Quantil 3.3780e-04, Minimum 1.546e-05, nicht endlich 0
+       n3 echt = 1   p3 = Anteil n3' >= n3 = 0.8275
+       n3': Mittel 2.9795, Median 2.0, Anteil 0 = 0.1725, Maximum 32, Mittel je Paar (CD,BC,BD) = [1.327, 0.453, 1.1995]
+
+== Ergebnis (Kriterien wörtlich nach Vorab-Notiz) ==
+H568a nicht erfüllt  (F4 V1 = 5.128e-02, V2 = 5.449e-02; Schwelle 1e-6)
+H568b nicht erfüllt  (p4 V1 = 0.3290, V2 = 0.8505; Schwelle 0,005)
+H568c nicht erfüllt  (n3 V1 = 1, V2 = 1; p3 V1 = 0.2910, V2 = 0.8275; Schwelle 0,005)
+PASS 13, FAIL 0
+Gesamtlaufzeit 60 s

@@ -1,0 +1,15 @@
+k837b_gegenprobe.wl, ausgeführt am 11.12.2026 im Wolfram-Evaluator (MCP), Code wie gespeichert (ohne Kommentarzeilen).
+Ein erster Versuch mit exaktem Gitter (20001 Punkte, 30 Stellen) lief in die Zeitgrenze von 60 s und gab keine Ausgabe;
+danach numerisches Gitter mit 4001 Punkten. Tatsächliche Ausgabe:
+
+V1 (C',D) Loesungen {theta, q, m', x, beta, alpha}: {{0.523598775598, 3.00000000000, 3.00000000000, 3.63941, 0.54954, 1.45206}}
+V1 x=(n+1/2)/m im Fenster: {}
+V1 F4 (Gitter 4001): 0.0512752  min d_B im Fenster: 0.0512752
+V2 (C',D) Loesungen {alpha, s, theta, q, m', x, beta, h}: {{6.28318530718, 1.00000000000, 0.523598775598, 1.00000000000, 4.00000000000, 3.64099, 0.549301, 0.442345}}
+V2 (B,C') Loesungen im Fenster: {}
+V2 (B,D) Loesungen im Fenster: {}
+Out[1]= Null
+
+Vergleich mit k837_out.txt: dieselbe eine Lösung je Variante (V1: theta = pi/6, q = 3, m' = 3, x = 3,63941, alpha = 1,45206;
+V2: alpha = 2 pi, sigma = +1, theta = pi/6, q = 1, m' = 4, x = 3,64099, h = 0,442345), keine Lösung mit B, F4(V1) = 0,0512752.
+F4(V2) und die Zufallskontrolle sind in Wolfram nicht nachgerechnet.
