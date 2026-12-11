@@ -1,0 +1,248 @@
+k836 - Test H567 (Viertelzelle im Bestand), sympy exakt + mpmath
+Freier Arbeitsspeicher (vor dem Lauf, /proc/meminfo): MemAvailable:   16083024 kB
+
+== Teil a0: Kontrollen ==
+   [PASS] a0.1 k = j*i = [[0,1],[1,0]]; i^2=-1, j^2=k^2=+1
+   [PASS] a0.2 d(theta)*d(-theta) = 1 und det d = 1
+   [PASS] a0.3 Ad_d(theta) j = cos(theta) j + sin(theta) k und Ad_d(theta) i = i (k820-Konvention)
+   Drehsinn: d(theta) = cos(theta/2) - sin(theta/2)*i = exp(-theta*i/2) (Matrixexponential); der Auftrag nennt exp(theta*i/2), das dreht in (j,k) andersherum (j -> cos j - sin k).
+   Wie in k820 (V0.3/V0.13b) wird d(theta) = exp(-theta*i/2) verwendet, so dass u(theta) = Ad_d(theta)(s*i + j) gilt. Gegenprobe: exp(+theta*i/2) j exp(-theta*i/2) = [[cos(theta), -sin(theta)], [-sin(theta), -cos(theta)]]
+   [PASS] a0.4 s=+1: u(theta)^2 = 0 symbolisch (theta beliebig)
+   [PASS] a0.5 s=+1: u(theta) = d(theta)(s*i + j)d(theta)^-1 symbolisch
+   [PASS] a0.4 s=-1: u(theta)^2 = 0 symbolisch (theta beliebig)
+   [PASS] a0.5 s=-1: u(theta) = d(theta)(s*i + j)d(theta)^-1 symbolisch
+   [PASS] a0.6 d(2*pi) = -1 exakt
+   [PASS] a0.7 d(pi)^2 = -1 exakt (d(pi) = -i)
+   [PASS] a0.8 d(4*pi) = +1 exakt
+
+== Teil a1: L_{u(theta)} v_kappa = 0 unter D(chi): Bild(e8) = cos(chi) j + sin(chi) k ==
+   s=+1: u*v = [[sin(chi)*sin(kappa) + sin(kappa)*cos(chi - theta) + cos(kappa)*cos(theta), sin(kappa)*sin(chi - theta) - sin(kappa)*cos(chi) + sin(theta)*cos(kappa) + cos(kappa)], [-sin(kappa)*sin(chi - theta) - sin(kappa)*cos(chi) + sin(theta)*cos(kappa) - cos(kappa), -sin(chi)*sin(kappa) + sin(kappa)*cos(chi - theta) - cos(kappa)*cos(theta)]]
+   s=+1: Summe der Eintragsquadrate F(theta,kappa,chi) = 2*cos(-chi + 2*kappa + theta) - 2*cos(chi + 2*kappa - theta) + 4
+   [PASS] a1.1 s=+1: det v_kappa = cos(2 kappa)
+   [PASS] a1.2 s=+1: u != 0 fuer jedes theta (Eintraege s+sin(theta) und -s+sin(theta) nie beide 0)
+      => fuer cos(2 kappa) != 0 ist v invertierbar, u v = 0 erzwingt u = 0: Widerspruch. Loesungen nur bei kappa = pi/4, 3pi/4 (mod pi).
+   [PASS] a1.3 s=+1, kappa=45 Grad: F = 4*(1 + s*sin(chi-theta)) exakt
+      kappa=45 Grad, s=+1: Nullstellen theta (sin(chi-theta) = -1): ImageSet(Lambda(_n, 2*_n*pi + chi - 3*pi/2), Integers)
+   [PASS] a1.4 s=+1, kappa=45 Grad: theta = chi + pi/2 loest u v = 0 (alle vier Eintraege, exakt)
+   [PASS] a1.5 s=+1, kappa=45 Grad: sin(chi-theta) = -1 hat genau eine Klasse mod 2pi (solveset), und zwar theta = chi + pi/2
+   [PASS] a1.3 s=+1, kappa=135 Grad: F = 4*(1 - s*sin(chi-theta)) exakt
+      kappa=135 Grad, s=+1: Nullstellen theta (sin(chi-theta) = 1): ImageSet(Lambda(_n, 2*_n*pi + chi - pi/2), Integers)
+   [PASS] a1.4 s=+1, kappa=135 Grad: theta = chi - pi/2 loest u v = 0 (alle vier Eintraege, exakt)
+   [PASS] a1.5 s=+1, kappa=135 Grad: sin(chi-theta) = 1 hat genau eine Klasse mod 2pi (solveset), und zwar theta = chi - pi/2
+   s=-1: u*v = [[-sin(chi)*sin(kappa) + sin(kappa)*cos(chi - theta) + cos(kappa)*cos(theta), sin(kappa)*sin(chi - theta) + sin(kappa)*cos(chi) + sin(theta)*cos(kappa) - cos(kappa)], [-sin(kappa)*sin(chi - theta) + sin(kappa)*cos(chi) + sin(theta)*cos(kappa) + cos(kappa), sin(chi)*sin(kappa) + sin(kappa)*cos(chi - theta) - cos(kappa)*cos(theta)]]
+   s=-1: Summe der Eintragsquadrate F(theta,kappa,chi) = -2*cos(-chi + 2*kappa + theta) + 2*cos(chi + 2*kappa - theta) + 4
+   [PASS] a1.1 s=-1: det v_kappa = cos(2 kappa)
+   [PASS] a1.2 s=-1: u != 0 fuer jedes theta (Eintraege s+sin(theta) und -s+sin(theta) nie beide 0)
+      => fuer cos(2 kappa) != 0 ist v invertierbar, u v = 0 erzwingt u = 0: Widerspruch. Loesungen nur bei kappa = pi/4, 3pi/4 (mod pi).
+   [PASS] a1.3 s=-1, kappa=45 Grad: F = 4*(1 + s*sin(chi-theta)) exakt
+      kappa=45 Grad, s=-1: Nullstellen theta (sin(chi-theta) = 1): ImageSet(Lambda(_n, 2*_n*pi + chi - pi/2), Integers)
+   [PASS] a1.4 s=-1, kappa=45 Grad: theta = chi - pi/2 loest u v = 0 (alle vier Eintraege, exakt)
+   [PASS] a1.5 s=-1, kappa=45 Grad: sin(chi-theta) = 1 hat genau eine Klasse mod 2pi (solveset), und zwar theta = chi - pi/2
+   [PASS] a1.3 s=-1, kappa=135 Grad: F = 4*(1 - s*sin(chi-theta)) exakt
+      kappa=135 Grad, s=-1: Nullstellen theta (sin(chi-theta) = -1): ImageSet(Lambda(_n, 2*_n*pi + chi - 3*pi/2), Integers)
+   [PASS] a1.4 s=-1, kappa=135 Grad: theta = chi + pi/2 loest u v = 0 (alle vier Eintraege, exakt)
+   [PASS] a1.5 s=-1, kappa=135 Grad: sin(chi-theta) = -1 hat genau eine Klasse mod 2pi (solveset), und zwar theta = chi + pi/2
+   Lösungsmenge a1 (symbolisch, kappa mod pi, theta mod 2pi, chi beliebig, 45 Grad = pi/4, 135 Grad = 3pi/4):
+     s=+1: (kappa=45,  theta = chi + pi/2) und (kappa=135, theta = chi - pi/2)
+     s=-1: (kappa=45,  theta = chi - pi/2) und (kappa=135, theta = chi + pi/2)
+     sonst keine (cos 2kappa != 0 ausgeschlossen durch Invertierbarkeit); beide Vorzeichen s liefern pro chi je eine Viertel- und eine Dreiviertelzellen-Stelle.
+   Gitterkontrolle: theta, chi, kappa in Vielfachen von pi/12 (je 24 Werte, 0..2pi), s=+-1: 27648 Tripel getestet (mpmath, 40 Stellen, Schwelle 1e-30)
+   Zahl der Loesungen auf dem Gitter: 192; vorhergesagte Zahl aus symbolischer Menge (24 chi x 2 s x 4 kappa): 192
+   [PASS] a1.6 Gittermenge = symbolische Menge (gleiche Elemente)
+   [PASS] a1.7 Gitterlosungen: kappa nur in {45,135,225,315} Grad
+
+== Teil a2: K = 1/(3 cos^2 kappa) an den Losungen ==
+   kappa = pi/4: K = 2/3
+   [PASS] a2 K(kappa=pi/4) = 2/3 exakt
+   kappa = 3*pi/4: K = 2/3
+   [PASS] a2 K(kappa=3*pi/4) = 2/3 exakt
+
+== Teil a3: DW (komplexe Einheit am e8-Anteil), kombiniert mit der Drehung chi: Bild(e8) = i_c*(cos chi j + sin chi k) ==
+   det(cos kappa + i_c sin kappa n(chi)) = 1
+   [PASS] a3.1 det v_DW = 1 fuer alle reellen kappa, chi (v invertierbar, daher u v = 0 nur fur u = 0)
+   Aus u v = 0 folgt Re: cos(kappa) u = 0, Im: sin(kappa) u n = 0 -> u = 0 (n invertierbar); mit u != 0 (a1.2) keine Loesung, fur beide s und jedes theta, chi.
+   [PASS] a3.2 DW' (komplex konjugiert, i_c -> -i_c): det = 1 ebenso
+   Gitter (24^3 x 2): reelle Winkel kappa mit u v_DW = 0: 0 Loesungen
+   [PASS] a3.3 Gitter: keine Loesung unter DW
+
+== Teil a4: D2 (e8 -> i) zur Kontrolle ==
+   v = cos kappa + sin kappa i: det = 1
+   [PASS] a4.1 det v_D2 = 1 (nie 0): u v = 0 nur fur u = 0, keine Loesung (symbolisch)
+   Gitter (24^2 x 2): Losungen unter D2: 0
+   [PASS] a4.2 Gitter: keine Loesung unter D2
+
+== Teil a5: Wirkung der Monodromie Ad_d(pi) auf die Ruhestellen ==
+   [PASS] a5.1 s=+1: Ad_d(pi) u(theta) = u(theta+pi) symbolisch
+   [PASS] a5.1 s=-1: Ad_d(pi) u(theta) = u(theta+pi) symbolisch
+   [PASS] a5.2 Ad_d(pi) v_kappa = v_{-kappa} (n(chi) -> -n(chi)), symbolisch
+   [PASS] a5.3 u(theta+pi) v_{-kappa} = Ad_d(pi)(u(theta) v_kappa) (die Ruhebedingung wird abgebildet)
+   Ad_d(pi) bildet 45 Grad <-> 135 Grad (kappa -> -kappa) ab.
+   Ruhender Strahl an den Stellen (aus a1, exakt bestaetigt in a1.4):
+     s=+1, theta = chi + pi/2: ruhender Strahl ['45'] Grad
+   [PASS] a5.4 s=+1, theta = chi + pi/2: genau ein ruhender Strahl (45 oder 135)
+     s=+1, theta = chi - pi/2: ruhender Strahl ['135'] Grad
+   [PASS] a5.4 s=+1, theta = chi - pi/2: genau ein ruhender Strahl (45 oder 135)
+     s=-1, theta = chi + pi/2: ruhender Strahl ['135'] Grad
+   [PASS] a5.4 s=-1, theta = chi + pi/2: genau ein ruhender Strahl (45 oder 135)
+     s=-1, theta = chi - pi/2: ruhender Strahl ['45'] Grad
+   [PASS] a5.4 s=-1, theta = chi - pi/2: genau ein ruhender Strahl (45 oder 135)
+   (Gitter bestaetigt dasselbe in a1.6.)
+
+== Teil b: Zustandswirkung d(theta), theta in {pi/2, pi, 2pi, 4pi} ==
+-- Strangraum (2x2, Basis C, A der k-Eigenvektoren):
+   d(pi/2 (Viertelzelle)) = [[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]]  -> weder +1 noch -1
+   d(pi (halbe Zelle)) = [[0, 1], [-1, 0]]  -> weder +1 noch -1
+   d(2pi (ganze Zelle)) = [[-1, 0], [0, -1]]  -> -1
+   d(4pi) = [[1, 0], [0, 1]]  -> +1
+-- Paarraum X(x)X auf span{CC, AA}:
+   d(pi/2 (Viertelzelle))(x)d(pi/2 (Viertelzelle)) : span{CC,AA} invariant: False; Matrix = [[1/2, 1/2], [1/2, 1/2]] -> nicht invariant
+   d(pi (halbe Zelle))(x)d(pi (halbe Zelle)) : span{CC,AA} invariant: True; Matrix = [[0, 1], [1, 0]] -> weder +1 noch -1
+   d(2pi (ganze Zelle))(x)d(2pi (ganze Zelle)) : span{CC,AA} invariant: True; Matrix = [[1, 0], [0, 1]] -> +1
+   d(4pi)(x)d(4pi) : span{CC,AA} invariant: True; Matrix = [[1, 0], [0, 1]] -> +1
+   [PASS] b1.1 d(pi/2)(x)d(pi/2) laesst span{CC,AA} NICHT invariant (Erwartung der Vorab-Notiz: nein)
+   [PASS] b1.2 d(pi)(x)d(pi) = sigma_x auf span{CC,AA} (invariant)
+-- Voller symmetrischer Dreier-Raum (CC, AA, (CA+AC)/sqrt2):
+   d(pi/2 (Viertelzelle))(x)d(pi/2 (Viertelzelle)) auf Sym^2: invariant True; Matrix = [[1/2, 1/2, sqrt(2)/2], [1/2, 1/2, -sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2, 0]] -> weder +1 noch -1
+   d(pi (halbe Zelle))(x)d(pi (halbe Zelle)) auf Sym^2: invariant True; Matrix = [[0, 1, 0], [1, 0, 0], [0, 0, -1]] -> weder +1 noch -1
+   d(2pi (ganze Zelle))(x)d(2pi (ganze Zelle)) auf Sym^2: invariant True; Matrix = [[1, 0, 0], [0, 1, 0], [0, 0, 1]] -> +1
+   d(4pi)(x)d(4pi) auf Sym^2: invariant True; Matrix = [[1, 0, 0], [0, 1, 0], [0, 0, 1]] -> +1
+   [PASS] b2.1 Sym^2 (3-dim) ist unter X(x)X invariant fuer alle vier theta
+   (Antisymmetrischer Anteil (CA-AC)/sqrt2 wird mit det d = 1 fest gelassen.)
+-- Kern-Ebene {x*1 + y*Bild(e8)}, chi = 0 (D1), L_d (Linksmultiplikation):
+   theta=pi/2 (Viertelzelle): Ebene NICHT invariant (Bild von 1 = [sqrt(2)/2, -sqrt(2)/2, 0, 0], Bild von Bild(e8) = [0, 0, sqrt(2)/2, sqrt(2)/2] in (1,i,j,k))
+   theta=pi (halbe Zelle): Ebene NICHT invariant (Bild von 1 = [0, -1, 0, 0], Bild von Bild(e8) = [0, 0, 0, 1] in (1,i,j,k))
+   theta=2pi (ganze Zelle): Ebene invariant; Matrix in (1, Bild(e8)) = [[-1, 0], [0, -1]] -> -1
+   theta=4pi: Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, 1]] -> +1
+   Zusatz: Wirkung auf der ganzen 4-dim Algebra (1,i,j,k): theta=pi/2 (Viertelzelle) -> weder +1 noch -1; theta=pi (halbe Zelle) -> weder +1 noch -1; theta=2pi (ganze Zelle) -> -1; theta=4pi -> +1
+   Zusatz: Ordnung von op(pi) auf der ganzen Algebra: 4
+-- Kern-Ebene {x*1 + y*Bild(e8)}, chi = 0 (D1), Ad_d (Konjugation):
+   theta=pi/2 (Viertelzelle): Ebene NICHT invariant (Bild von 1 = [1, 0, 0, 0], Bild von Bild(e8) = [0, 0, 0, 1] in (1,i,j,k))
+   theta=pi (halbe Zelle): Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, -1]] -> weder +1 noch -1
+   theta=2pi (ganze Zelle): Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, 1]] -> +1
+   theta=4pi: Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, 1]] -> +1
+   Zusatz: Wirkung auf der ganzen 4-dim Algebra (1,i,j,k): theta=pi/2 (Viertelzelle) -> weder +1 noch -1; theta=pi (halbe Zelle) -> weder +1 noch -1; theta=2pi (ganze Zelle) -> +1; theta=4pi -> +1
+   Zusatz: Ordnung von op(pi) auf der ganzen Algebra: 2
+-- Kern-Ebene {x*1 + y*Bild(e8)}, chi = pi/2 (D3), L_d (Linksmultiplikation):
+   theta=pi/2 (Viertelzelle): Ebene NICHT invariant (Bild von 1 = [sqrt(2)/2, -sqrt(2)/2, 0, 0], Bild von Bild(e8) = [0, 0, -sqrt(2)/2, sqrt(2)/2] in (1,i,j,k))
+   theta=pi (halbe Zelle): Ebene NICHT invariant (Bild von 1 = [0, -1, 0, 0], Bild von Bild(e8) = [0, 0, -1, 0] in (1,i,j,k))
+   theta=2pi (ganze Zelle): Ebene invariant; Matrix in (1, Bild(e8)) = [[-1, 0], [0, -1]] -> -1
+   theta=4pi: Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, 1]] -> +1
+   Zusatz: Wirkung auf der ganzen 4-dim Algebra (1,i,j,k): theta=pi/2 (Viertelzelle) -> weder +1 noch -1; theta=pi (halbe Zelle) -> weder +1 noch -1; theta=2pi (ganze Zelle) -> -1; theta=4pi -> +1
+   Zusatz: Ordnung von op(pi) auf der ganzen Algebra: 4
+-- Kern-Ebene {x*1 + y*Bild(e8)}, chi = pi/2 (D3), Ad_d (Konjugation):
+   theta=pi/2 (Viertelzelle): Ebene NICHT invariant (Bild von 1 = [1, 0, 0, 0], Bild von Bild(e8) = [0, 0, -1, 0] in (1,i,j,k))
+   theta=pi (halbe Zelle): Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, -1]] -> weder +1 noch -1
+   theta=2pi (ganze Zelle): Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, 1]] -> +1
+   theta=4pi: Ebene invariant; Matrix in (1, Bild(e8)) = [[1, 0], [0, 1]] -> +1
+   Zusatz: Wirkung auf der ganzen 4-dim Algebra (1,i,j,k): theta=pi/2 (Viertelzelle) -> weder +1 noch -1; theta=pi (halbe Zelle) -> weder +1 noch -1; theta=2pi (ganze Zelle) -> +1; theta=4pi -> +1
+   Zusatz: Ordnung von op(pi) auf der ganzen Algebra: 2
+-- Zusammenfassung Teil b (kleinstes theta aus {pi/2, pi, 2pi, 4pi}, bei dem die Wirkung exakt -Id bzw. +Id ist; Raum muss invariant sein):
+   Strang (2x2)                               -1 zuerst bei: 2pi (ganze Zelle)      +1 zuerst bei: 4pi                    Ordnung von d(pi): 4
+   Paar span{CC,AA}                           -1 zuerst bei: None                   +1 zuerst bei: 2pi (ganze Zelle)      Ordnung von d(pi): 2
+   Sym^2 (3-dim)                              -1 zuerst bei: None                   +1 zuerst bei: 2pi (ganze Zelle)      Ordnung von d(pi): 2
+   Kern-Ebene L_d chi=0                       -1 zuerst bei: 2pi (ganze Zelle)      +1 zuerst bei: 4pi                    Ordnung von d(pi): Ebene nicht invariant
+   Kern-Ebene Ad_d chi=0                      -1 zuerst bei: None                   +1 zuerst bei: 2pi (ganze Zelle)      Ordnung von d(pi): 2
+   Kern-Ebene L_d chi=pi/2                    -1 zuerst bei: 2pi (ganze Zelle)      +1 zuerst bei: 4pi                    Ordnung von d(pi): Ebene nicht invariant
+   Kern-Ebene Ad_d chi=pi/2                   -1 zuerst bei: None                   +1 zuerst bei: 2pi (ganze Zelle)      Ordnung von d(pi): 2
+   [PASS] b3.1 d(pi) auf dem Strang hat Ordnung 4, d(2pi) = -1, d(4pi) = +1
+   [PASS] b3.2 Paarraum: d(2pi)(x)d(2pi) = +1 (nicht -1), da (-1)(-1) = +1
+   Raeume, auf denen d(pi) exakt als -1 wirkt: keine
+H567b nicht erfuellt: d(pi) wirkt auf keinem der Raeume als -1. Tabelle: Strang -1 erst bei 2pi (d(pi) Ordnung 4); Paarraum und Sym^2: +1 bei 2pi (nie -1), d(pi) = sigma_x (Ordnung 2); Kern-Ebene L_d: Ebene bei pi nicht invariant, -1 bei 2pi; Ad_d: Ad_d(pi) = diag(1,-1) auf (1, Bild(e8)), Ad_d(2pi) = +1.
+
+== Teil c: tau0 = -2 atan(3/sqrt2) ==
+   cos tau0 = cos(2*atan(3*sqrt(2)/2)), sin tau0 = -6*sqrt(2)/11, tau0 = -2.26057132758039627934135781161
+   [PASS] c0.1 cos tau0 = -7/11 exakt
+   [PASS] c0.2 sin tau0 = -6 sqrt2/11 exakt
+   [PASS] c0.3 cos^2 + sin^2 = 1 exakt
+   chi=0 (D1), m=1: cos(m*tau0 - chi) = -7/11 = -0.63636363636363636364  -> ungleich 0
+   [PASS] c1 chi=0 (D1) m=1: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   chi=0 (D1), m=2: cos(m*tau0 - chi) = -23/121 = -0.19008264462809917355  -> ungleich 0
+   [PASS] c1 chi=0 (D1) m=2: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   chi=0 (D1), m=3: cos(m*tau0 - chi) = 1169/1331 = 0.87828700225394440270  -> ungleich 0
+   [PASS] c1 chi=0 (D1) m=3: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   chi=0 (D1), m=4: cos(m*tau0 - chi) = -13583/14641 = -0.92773717642237552080  -> ungleich 0
+   [PASS] c1 chi=0 (D1) m=4: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   chi=pi/2 (D3), m=1: cos(m*tau0 - chi) = -6*sqrt(2)/11 = -0.77138921583987002662  -> ungleich 0
+   [PASS] c1 chi=pi/2 (D3) m=1: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   chi=pi/2 (D3), m=2: cos(m*tau0 - chi) = 84*sqrt(2)/121 = 0.98176809288710730661  -> ungleich 0
+   [PASS] c1 chi=pi/2 (D3) m=2: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   chi=pi/2 (D3), m=3: cos(m*tau0 - chi) = -450*sqrt(2)/1331 = -0.47813381147099381815  -> ungleich 0
+   [PASS] c1 chi=pi/2 (D3) m=3: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   chi=pi/2 (D3), m=4: cos(m*tau0 - chi) = -3864*sqrt(2)/14641 = -0.37323415101493335623  -> ungleich 0
+   [PASS] c1 chi=pi/2 (D3) m=4: cos(m tau0 - chi) ist exakt entscheidbar (algebraische Zahl)
+   [PASS] c1.T m=1: Re z^m = T_m(-7/11) (Tschebyschow)
+   [PASS] c1.T m=2: Re z^m = T_m(-7/11) (Tschebyschow)
+   [PASS] c1.T m=3: Re z^m = T_m(-7/11) (Tschebyschow)
+   [PASS] c1.T m=4: Re z^m = T_m(-7/11) (Tschebyschow)
+   Abstaende (in Zellen, zyklisch mod 1) von m*tau0/(2pi) mod 1 zu den Ruhestellen {chi/(2pi) +- 1/4}:
+   chi=0: Ruhestellen bei 0.25 und 0.75 Zellen
+      m= 1: m*tau0/2pi mod 1 = 0.640218899003771741, kleinster Abstand = 0.109781100996228259
+      m= 2: m*tau0/2pi mod 1 = 0.280437798007543482, kleinster Abstand = 0.0304377980075434821
+      m= 3: m*tau0/2pi mod 1 = 0.920656697011315223, kleinster Abstand = 0.170656697011315223
+      m= 4: m*tau0/2pi mod 1 = 0.560875596015086964, kleinster Abstand = 0.189124403984913036
+      m= 5: m*tau0/2pi mod 1 = 0.201094495018858705, kleinster Abstand = 0.0489055049811412947
+      m= 6: m*tau0/2pi mod 1 = 0.841313394022630446, kleinster Abstand = 0.0913133940226304464
+      m= 7: m*tau0/2pi mod 1 = 0.481532293026402187, kleinster Abstand = 0.231532293026402187
+      m= 8: m*tau0/2pi mod 1 = 0.121751192030173929, kleinster Abstand = 0.128248807969826071
+      m= 9: m*tau0/2pi mod 1 = 0.76197009103394567, kleinster Abstand = 0.0119700910339456696
+      m=10: m*tau0/2pi mod 1 = 0.402188990037717411, kleinster Abstand = 0.152188990037717411
+      m=11: m*tau0/2pi mod 1 = 0.0424078890414891517, kleinster Abstand = 0.207592110958510848
+      m=12: m*tau0/2pi mod 1 = 0.682626788045260893, kleinster Abstand = 0.0673732119547391072
+      m=13: m*tau0/2pi mod 1 = 0.322845687049032634, kleinster Abstand = 0.0728456870490326339
+      m=14: m*tau0/2pi mod 1 = 0.963064586052804375, kleinster Abstand = 0.213064586052804375
+      m=15: m*tau0/2pi mod 1 = 0.603283485056576116, kleinster Abstand = 0.146716514943423884
+      m=16: m*tau0/2pi mod 1 = 0.243502384060347857, kleinster Abstand = 0.00649761593965214294
+      m=17: m*tau0/2pi mod 1 = 0.883721283064119598, kleinster Abstand = 0.133721283064119598
+      m=18: m*tau0/2pi mod 1 = 0.523940182067891339, kleinster Abstand = 0.226059817932108661
+      m=19: m*tau0/2pi mod 1 = 0.16415908107166308, kleinster Abstand = 0.0858409189283369197
+      m=20: m*tau0/2pi mod 1 = 0.804377980075434821, kleinster Abstand = 0.0543779800754348213
+      m=21: m*tau0/2pi mod 1 = 0.444596879079206562, kleinster Abstand = 0.194596879079206562
+      m=22: m*tau0/2pi mod 1 = 0.0848157780829783035, kleinster Abstand = 0.165184221917021697
+      m=23: m*tau0/2pi mod 1 = 0.725034677086750045, kleinster Abstand = 0.0249653229132499555
+      m=24: m*tau0/2pi mod 1 = 0.365253576090521786, kleinster Abstand = 0.115253576090521786
+      m=25: m*tau0/2pi mod 1 = 0.00547247509429352666, kleinster Abstand = 0.244527524905706473
+      m=26: m*tau0/2pi mod 1 = 0.645691374098065268, kleinster Abstand = 0.104308625901934732
+      m=27: m*tau0/2pi mod 1 = 0.285910273101837009, kleinster Abstand = 0.0359102731018370088
+      m=28: m*tau0/2pi mod 1 = 0.92612917210560875, kleinster Abstand = 0.17612917210560875
+   chi=0: kleinster Abstand ueber m=1..28: 0.00649761593965 bei m=16; ueber m=1..4: 0.0304377980075 bei m=2
+   chi=pi/2: Ruhestellen bei 0.5 und 0.0 Zellen
+      m= 1: m*tau0/2pi mod 1 = 0.640218899003771741, kleinster Abstand = 0.140218899003771741
+      m= 2: m*tau0/2pi mod 1 = 0.280437798007543482, kleinster Abstand = 0.219562201992456518
+      m= 3: m*tau0/2pi mod 1 = 0.920656697011315223, kleinster Abstand = 0.0793433029886847768
+      m= 4: m*tau0/2pi mod 1 = 0.560875596015086964, kleinster Abstand = 0.0608755960150869643
+      m= 5: m*tau0/2pi mod 1 = 0.201094495018858705, kleinster Abstand = 0.201094495018858705
+      m= 6: m*tau0/2pi mod 1 = 0.841313394022630446, kleinster Abstand = 0.158686605977369554
+      m= 7: m*tau0/2pi mod 1 = 0.481532293026402187, kleinster Abstand = 0.0184677069735978125
+      m= 8: m*tau0/2pi mod 1 = 0.121751192030173929, kleinster Abstand = 0.121751192030173929
+      m= 9: m*tau0/2pi mod 1 = 0.76197009103394567, kleinster Abstand = 0.23802990896605433
+      m=10: m*tau0/2pi mod 1 = 0.402188990037717411, kleinster Abstand = 0.0978110099622825893
+      m=11: m*tau0/2pi mod 1 = 0.0424078890414891517, kleinster Abstand = 0.0424078890414891517
+      m=12: m*tau0/2pi mod 1 = 0.682626788045260893, kleinster Abstand = 0.182626788045260893
+      m=13: m*tau0/2pi mod 1 = 0.322845687049032634, kleinster Abstand = 0.177154312950967366
+      m=14: m*tau0/2pi mod 1 = 0.963064586052804375, kleinster Abstand = 0.0369354139471956251
+      m=15: m*tau0/2pi mod 1 = 0.603283485056576116, kleinster Abstand = 0.103283485056576116
+      m=16: m*tau0/2pi mod 1 = 0.243502384060347857, kleinster Abstand = 0.243502384060347857
+      m=17: m*tau0/2pi mod 1 = 0.883721283064119598, kleinster Abstand = 0.116278716935880402
+      m=18: m*tau0/2pi mod 1 = 0.523940182067891339, kleinster Abstand = 0.0239401820678913392
+      m=19: m*tau0/2pi mod 1 = 0.16415908107166308, kleinster Abstand = 0.16415908107166308
+      m=20: m*tau0/2pi mod 1 = 0.804377980075434821, kleinster Abstand = 0.195622019924565179
+      m=21: m*tau0/2pi mod 1 = 0.444596879079206562, kleinster Abstand = 0.0554031209207934376
+      m=22: m*tau0/2pi mod 1 = 0.0848157780829783035, kleinster Abstand = 0.0848157780829783035
+      m=23: m*tau0/2pi mod 1 = 0.725034677086750045, kleinster Abstand = 0.225034677086750045
+      m=24: m*tau0/2pi mod 1 = 0.365253576090521786, kleinster Abstand = 0.134746423909478214
+      m=25: m*tau0/2pi mod 1 = 0.00547247509429352666, kleinster Abstand = 0.00547247509429352666
+      m=26: m*tau0/2pi mod 1 = 0.645691374098065268, kleinster Abstand = 0.145691374098065268
+      m=27: m*tau0/2pi mod 1 = 0.285910273101837009, kleinster Abstand = 0.214089726898162991
+      m=28: m*tau0/2pi mod 1 = 0.92612917210560875, kleinster Abstand = 0.0738708278943912501
+   chi=pi/2: kleinster Abstand ueber m=1..28: 0.00547247509429 bei m=25; ueber m=1..4: 0.0608755960151 bei m=4
+   [PASS] c2.1 Abstaende fuer m=1..28 beider chi sind > 0 (30 Stellen)
+   Treffer exakt m in 1..4 (D1 oder D3): keine
+   Zweite Alternative des Kriteriums H567c (Bestandsgleichung fuer die Lage chi): git-grep-Teil, siehe Bericht; im Skript nicht entscheidbar, hier als nicht gefunden gefuehrt = nicht erfuellt (Suche extern)
+
+== Kriterien ==
+H567a erfuellt: Loesungsmenge von L_u v_kappa = 0 unter D(chi) fuer s=+-1: genau (kappa=45/135 mod 180) mit theta = chi +- pi/2 (Zuordnung s. a1), K=2/3, DW und D2 ohne Loesung (symbolisch: det v = 1; Gitter 0 Treffer).
+H567b nicht erfuellt
+H567c nicht erfuellt (exakte Treffer m=1..4: keine)
+
+Freier Arbeitsspeicher (nach dem Lauf): MemAvailable:   16074664 kB
+PASS 64, FAIL 0
