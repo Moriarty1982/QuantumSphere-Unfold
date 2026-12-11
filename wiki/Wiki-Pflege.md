@@ -1538,6 +1538,7 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, Erkundung k842 (Beine verbiegen):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; Erkundung ohne Urteil, Register und Seed-Zahl unverändert.
 **11.12.2026, H571 (Kopienschritt, Kernladung):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; trägt teilweise, Register und Seed-Zahl unverändert.
 **11.12.2026, H574 (R8 allein als Trägheit):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; nur umbenannt, Register und Seed-Zahl unverändert.
+**11.12.2026, H576 (Marken der Kernwörter gegen die Kopien-ℤ₃):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; widerlegt, Präzisierung zu k842/H571, Register und Seed-Zahl unverändert.
 **11.12.2026, H567 (Die Viertelzelle im Bestand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H566 ergänzt; Urteil nur umbenannt, OP1 bis OP3 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
 
 **11.12.2026, H568 (Das Band mit zwei freien Zahlen):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H567 ergänzt; Urteil widerlegt, OP1 bis OP5 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
