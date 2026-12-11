@@ -1,0 +1,12 @@
+k841b Gegenprobe, Wolfram Language (MCP-Evaluator), 11.12.2026, exakt. Ausgabe der Print-Zeilen:
+Kernblock J_B,t = {{Sin[3 t], Cos[3 t]}, {Cos[3 t], -Sin[3 t]}}
+Kernblock = {{Sin 3t, Cos 3t},{Cos 3t, -Sin 3t}}: True
+Kern entkoppelt von den Richtungen (Nebenbloecke 0): True
+J(t+120 Grad) = J(t) im Kernblock: True
+J(t+120 Grad) = J(t) auf ganz S: nicht True (Differenz auf den 14 Richtungen: -Cos[Pi/6 + t] + Sin[t] bzw. Cos[t] + Sin[Pi/6 + t]; Kernzeilen 0)
+beidseitiger Defekt = Cos[2 th + 3 t]^2: True
+einseitiger Defekt = 4 Sin[th - Pi/4 + 3t/2]^2: True
+B: Produkt dreier beidseitiger Defekte (20 Grad) = Cos[6 th + 9 t]^2/16: True
+C: Produkt dreier einseitiger Defekte (40 Grad) = 4 Sin[3 th - 3Pi/4 + 9t/2]^2: True
+C bei t = 30 Grad: Nullstellen in th = {0, Pi/3, 2 Pi/3}
+Warnungen: nur Symbol::undefined2 des Evaluators (Definitionen im selben Aufruf), kein Rechenfehler.
