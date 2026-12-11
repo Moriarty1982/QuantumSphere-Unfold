@@ -1,0 +1,82 @@
+====================================================================================================
+H570 (k840) Teil A (nicht blind, exakt erwartet)
+====================================================================================================
+A1 Gruppe: ||X - J_B J_L|| = 0.0e+00; ||[J_B,J_L]|| = 0.0e+00; ||[J_B,X]|| = 0.0e+00; Quadrate-1: 0.0e+00 0.0e+00 0.0e+00; symmetrisch: [True, True, True]
+   e+1+1: idempotent 0.0e+00, Rang 1, Spur 1.000000, im Kern: True
+   e+1-1: idempotent 0.0e+00, Rang 7, Spur 7.000000, im Kern: False
+   e-1+1: idempotent 0.0e+00, Rang 1, Spur 1.000000, im Kern: True
+   e-1-1: idempotent 0.0e+00, Rang 7, Spur 7.000000, im Kern: False
+   Summe = 1: 0.0e+00; 1/2(1+J_B) = e++ + e+-: 0.0e+00; 1/2(1+X) = e++ + e--: 0.0e+00; 1/2(1+J_L) = e++ + e-+: 0.0e+00
+   e++ = |45°><45°|: 1.6e-16; e-+ = |-45°><-45°|: 1.6e-16; Mittelung 1/4 Sum g = e++: 0.0e+00
+A2 Defekt = Kommutatorquadrat (20 Zufallszustaende, max Abweichung): 2.2737367544323206e-13
+   Kern, Kanal J_B : max|D - cos^2 2th| = 5.6e-16; max|D - sin^2 2th| = 1.0e+00; max|D| = 1.0e+00
+   Kern, Kanal X   : max|D - cos^2 2th| = 5.6e-16; max|D - sin^2 2th| = 1.0e+00; max|D| = 1.0e+00
+   Kern, Kanal J_L : max|D - cos^2 2th| = 1.0e+00; max|D - sin^2 2th| = 1.0e+00; max|D| = 0.0e+00
+   Kern, Kanal C16 : max|D - cos^2 2th| = 1.0e+00; max|D - sin^2 2th| = 5.6e-16; max|D| = 1.0e+00
+   1000 zufaellige Gewichte a >= 0: Minimum nicht bei +-45° oder D < 0: 0; flach (a_B = a_X = 0): 44
+A3 Fluss: t = 0.3000: ||J_L,t - J_L|| = 4.5e-16, Kern-Fixstrahl von J_B,t bei 19.2169°, Richtung e1: Abschluss bei 36.40° (mod 90);  t = 2.0944: ||J_L,t - J_L|| = 1.1e-15, Kern-Fixstrahl von J_B,t bei 45.0000°, Richtung e1: Abschluss bei 75.00° (mod 90);  t = 4.1888: ||J_L,t - J_L|| = 1.7e-15, Kern-Fixstrahl von J_B,t bei 45.0000°, Richtung e1: Abschluss bei 15.00° (mod 90);  
+A4 Kontrollen: C16 allein: Abschluss auf dem Kern bei 0°/90° (s. Kanal C16 oben: D = sin^2 2th); P = ganzer Kern: ||[g,Pker]|| = [0.0, 0.0, 0.0]
+
+====================================================================================================
+Teil B (Felder aus k510; Erwartung notiert)
+====================================================================================================
+(N) e1,e2,e4: max|d_k - cos^2(2delta + 2pi k/3)| = 2.3e-15; ueber 60 delta-Werte mit loesbarem Vorzeichen: max|Rest^2 - 16 Prod d_k| = 5.1e-15, max|Rest^2 - cos^2 6delta| = 2.2e-15
+   Im-Baum pi/12          Defekte d_k gegen J_B: [0.75, 0.75, 0.0]; <U,J_B U>: [0.5, 0.5, -1.0]; Rest = 0.000000
+   Re-Baum pi/6           Defekte d_k gegen J_B: [0.25, 1.0, 0.25]; <U,J_B U>: [0.866025, -0.0, -0.866025]; Rest = 1.000000
+   gemessen pi/12 - phi   Defekte d_k gegen J_B: [0.815138, 0.67861, 0.006252]; <U,J_B U>: [0.429956, 0.566913, -0.996869]; Rest = 0.235238
+   pi/4                   Defekte d_k gegen J_B: [0.0, 0.75, 0.75]; <U,J_B U>: [1.0, -0.5, -0.5]; Rest = 0.000000
+(G) e1,e2,e1e2: max|d_k - cos^2(2delta + 2pi k/3)| = 2.3e-15; ueber 60 delta-Werte mit loesbarem Vorzeichen: max|Rest^2 - 16 Prod d_k| = 5.1e-15, max|Rest^2 - cos^2 6delta| = 2.4e-15
+   Im-Baum pi/12          Defekte d_k gegen J_B: [0.75, 0.75, 0.0]; <U,J_B U>: [0.5, 0.5, -1.0]; Rest = 0.000000
+   Re-Baum pi/6           Defekte d_k gegen J_B: [0.25, 1.0, 0.25]; <U,J_B U>: [0.866025, -0.0, -0.866025]; Rest = 1.000000
+   gemessen pi/12 - phi   Defekte d_k gegen J_B: [0.815138, 0.67861, 0.006252]; <U,J_B U>: [0.429956, 0.566913, -0.996869]; Rest = 0.235238
+   pi/4                   Defekte d_k gegen J_B: [0.0, 0.75, 0.75]; <U,J_B U>: [1.0, -0.5, -0.5]; Rest = 0.000000
+B2 Zwischenlagen n2 = cos(chi) e1e2 + sin(chi) e4:
+   chi =  0°: min_delta Rest = 0.000000 (|sin 2chi| = 0.000000); 16 Prod d_k bei pi/12 = 0.00e+00
+   chi =  1°: min_delta Rest = 0.034899 (|sin 2chi| = 0.034899); 16 Prod d_k bei pi/12 = 0.00e+00
+   chi = 15°: min_delta Rest = 0.500000 (|sin 2chi| = 0.500000); 16 Prod d_k bei pi/12 = 0.00e+00
+   chi = 45°: min_delta Rest = 1.000000 (|sin 2chi| = 1.000000); 16 Prod d_k bei pi/12 = 0.00e+00
+   chi = 75°: min_delta Rest = 0.500000 (|sin 2chi| = 0.500000); 16 Prod d_k bei pi/12 = 0.00e+00
+   chi = 89°: min_delta Rest = 0.034899 (|sin 2chi| = 0.034899); 16 Prod d_k bei pi/12 = 0.00e+00
+   chi = 90°: min_delta Rest = 0.000000 (|sin 2chi| = 0.000000); 16 Prod d_k bei pi/12 = 0.00e+00
+
+====================================================================================================
+Teil C (blind)
+====================================================================================================
+C1 Kernwoerter: je Grad alle Buchstabenfolgen ueber U_0,U_1,U_2 (Grad <= 4 alle Klammerungen, darueber links- und rechtsgenormt).
+   'rein' = Wort liegt ganz im Kern (Anteil > 1 - 1e-10); Winkel im Kern mod 180°, Defekt gegen J_B = cos^2 2theta.
+   (N) Baum pi/12 Grad 2:     9 Woerter,     3 mit Kernanteil; rein im Kern     3, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 3}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (N) Baum pi/12 Grad 3:    54 Woerter,     0 mit Kernanteil; rein im Kern     0, davon bei +-45°:     0; Winkel (rein): {}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (N) Baum pi/12 Grad 4:   405 Woerter,   105 mit Kernanteil; rein im Kern   105, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 105}
+   (N) Baum pi/12 Grad 5:   486 Woerter,     0 mit Kernanteil; rein im Kern     0, davon bei +-45°:     0; Winkel (rein): {}
+   (N) Baum pi/12 Grad 6:  1458 Woerter,   366 mit Kernanteil; rein im Kern   366, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 318, np.float64(60.0): 24, np.float64(120.0): 24}
+   (N) gemessen   Grad 2:     9 Woerter,     3 mit Kernanteil; rein im Kern     3, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 3}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (N) gemessen   Grad 3:    54 Woerter,     0 mit Kernanteil; rein im Kern     0, davon bei +-45°:     0; Winkel (rein): {}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (N) gemessen   Grad 4:   405 Woerter,   105 mit Kernanteil; rein im Kern   105, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 105}
+   (N) gemessen   Grad 5:   486 Woerter,     0 mit Kernanteil; rein im Kern     0, davon bei +-45°:     0; Winkel (rein): {}
+   (N) gemessen   Grad 6:  1458 Woerter,   366 mit Kernanteil; rein im Kern   366, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 318, np.float64(60.0): 24, np.float64(120.0): 24}
+   (G) Baum pi/12 Grad 2:     9 Woerter,     3 mit Kernanteil; rein im Kern     3, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 3}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (G) Baum pi/12 Grad 3:    54 Woerter,    12 mit Kernanteil; rein im Kern    12, davon bei +-45°:    12; Winkel (rein): {np.float64(45.0): 6, np.float64(135.0): 6}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (G) Baum pi/12 Grad 4:   405 Woerter,   105 mit Kernanteil; rein im Kern   105, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 105}
+   (G) Baum pi/12 Grad 5:   486 Woerter,   120 mit Kernanteil; rein im Kern   120, davon bei +-45°:   120; Winkel (rein): {np.float64(45.0): 60, np.float64(135.0): 60}
+   (G) Baum pi/12 Grad 6:  1458 Woerter,   366 mit Kernanteil; rein im Kern   366, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 366}
+   (G) gemessen   Grad 2:     9 Woerter,     3 mit Kernanteil; rein im Kern     3, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 3}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (G) gemessen   Grad 3:    54 Woerter,    12 mit Kernanteil; rein im Kern    12, davon bei +-45°:     0; Winkel (rein): {np.float64(38.197): 6, np.float64(141.803): 6}
+        gemischte Woerter (Kern + Richtungen), Kernwinkel: {}
+   (G) gemessen   Grad 4:   405 Woerter,   105 mit Kernanteil; rein im Kern   105, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 105}
+   (G) gemessen   Grad 5:   486 Woerter,   120 mit Kernanteil; rein im Kern   120, davon bei +-45°:     0; Winkel (rein): {np.float64(38.197): 60, np.float64(141.803): 60}
+   (G) gemessen   Grad 6:  1458 Woerter,   366 mit Kernanteil; rein im Kern   366, davon bei +-45°:     0; Winkel (rein): {np.float64(0.0): 366}
+C2 Gemeinsamer Abschluss der drei U_k:
+   (a) ein gemeinsames t: min ueber t und delta von Sum_k d_k = 1.500000 (bei delta = 40.00°); Maximum ueber delta des t-Minimums = 1.500000
+   (b) kopienweise t_k = t0 + 4 pi k/3: min ueber t0: Nullstellen in delta (Raster 0,5°): []; Spanne des Minimums ueber delta: [1.50e+00, 1.50e+00]
+   (b) kopienweise t_k = t0 - 4 pi k/3: min ueber t0: Nullstellen in delta (Raster 0,5°): [1.0, 3.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 17.0, 19.0, 21.0, 23.0]; Spanne des Minimums ueber delta: [-1.78e-15, 3.65e-03]
+       delta = pi/12, Vorzeichen +1: bestes t0 = 8.0983 (= 2.5778 pi), Summe der Defekte = 1.50e+00, Kern-Fixstrahl dort bei 69.000°
+       delta = pi/6, Vorzeichen +1: bestes t0 = 8.5434 (= 2.7194 pi), Summe der Defekte = 1.50e+00, Kern-Fixstrahl dort bei 30.750°
+       delta = pi/12, Vorzeichen -1: bestes t0 = 8.3776 (= 2.6667 pi), Summe der Defekte = 8.88e-16, Kern-Fixstrahl dort bei 45.000°
+       delta = pi/6, Vorzeichen -1: bestes t0 = 2.6180 (= 0.8333 pi), Summe der Defekte = -4.44e-16, Kern-Fixstrahl dort bei 0.000°
