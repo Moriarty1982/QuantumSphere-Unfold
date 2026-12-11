@@ -73,3 +73,15 @@ nicht spontan bricht (er ist Eigenzustand von J_B), und D2 ist genau diese Aussa
 - **Mögliche Folgetests (Entscheidung des Autors):** (1) D2 aus der Messungs-Lesart des HC (r70, H359) begründen: Ist „Sektor = Strahl“
   die Aussage, dass die nicht selektive Messung längs der HC-Achse den Zustand nicht ändert? (2) Die 60°/120°-Kernwörter der Lage (N) ab
   Grad 6 gegen die Kopien-ℤ₃ prüfen. (3) Entwurf als Runde in den Companion (mit Namensregelung), ohne weiteren Test.
+
+## Nachtrag k840c (Erkundung, Idee des Autors vom 11.12.2026: zwei Kreise gegeneinander verschieben)
+Idee: Die Kernwörter der Lage (N) (Marken bei 0°, 60°, 120°) und die Abschlussstrahlen des Kompensators (±45°) sind zwei Kreise, die man
+gegeneinander drehen kann, bis sie sich decken. Gedreht wird mit dem Fluss (Kompensator J_B,t₀; Kernstrahl bei 45° − 3t₀/2).
+`k840c_nachtrag.py` → `k840c_out.txt`, 414 Kernwörter (Grad 2, 4, 6), ohne Vorab-Notiz, nicht blind (aus dem Kernblock in k840b absehbar).
+- t₀ = 30° (mod 60°): 366 von 414 Kernwörtern geschlossen (alle bei 0°). t₀ = 10° bzw. 50° (mod 60°): je 24 (die Wörter bei 60° und 120°).
+  Mit einer Verschiebung decken sich die Kreise also zu 88 %, vollständig erst mit drei Stellungen im Abstand von 20° in t₀.
+- Am Baum sind bei t₀ = 30° die drei Generationsfelder kopienweise maximal offen (Summe der Defekte 3), bei t₀ = 120° geschlossen
+  (Summe 0), und dort ist kein Kernwort geschlossen. Felder und Kernwörter stehen genau um 30° in t₀, also um 45° im Kern, gegeneinander:
+  das ist die Viertelphase, die C und J_B vertauscht (H379, H416, H484).
+- Gesetzt wäre bei dieser Lesart die Verschiebung selbst (Viertelphase zwischen Feld-Kreis und Wort-Kreis, dazu die drei 20°-Stellungen).
+  Kein Urteil; möglicher Test mit Vorab-Notiz: Sind die drei Stellungen die Kopien-ℤ₃, und ist die Viertelphase im Bestand festgelegt?
