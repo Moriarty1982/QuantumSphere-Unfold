@@ -1,0 +1,189 @@
+====================================================================================================
+k827 (Test H558): Tiefe als dritte Querrichtung, omega frei
+====================================================================================================
+               total        used        free      shared  buff/cache   available
+Mem:           16087         379       15724          15         208       15707
+Swap:              0           0           0
+
+PASS  J^2 = 1: 0.000e+00
+PASS  A,C Projektoren: 0.000e+00
+PASS  Jm^2 = 1 (Jm = i L8): 0.000e+00
+PASS  Kontrolle k825: K_rho=0 (nr=e1 egal), Spektrum M^2 = 12x(w^2-k^2/4), 4x(w^2+3k^2/4): 8.882e-17
+
+--- Teil a: drei Querrichtungen, Spektrum von M^2, Wandalgebra auf U ---
+  Assoziativitaet der Basistripel (|(n1 n2) n3 - n1 (n2 n3)|, n3 = +-n1 n2?):
+    e1,e2,e3: Assoziator-Norm 0.000, n3 = +-n1*n2: True -> assoziativ
+    e1,e2,e4: Assoziator-Norm 2.000, n3 = +-n1*n2: False -> NICHT assoziativ
+    e1,e2,e5: Assoziator-Norm 2.000, n3 = +-n1*n2: False -> NICHT assoziativ
+    e1,e3,e6: Assoziator-Norm 2.000, n3 = +-n1*n2: False -> NICHT assoziativ
+  zufaellige Tripel: Assoziator-Norm min 0.619, max 1.835 (alle nicht assoziativ: True)
+  Spektrum M^2 [e1,e2,e3] bei (w,Kr,K,Kp)=(1,1.1,.4,1.9):  [((-0.245+0j), 12), ((4.735+0j), 4)]  erwartet: [-0.245, 4.735]
+  Spektrum M^2 [e1,e2,e4] bei (w,Kr,K,Kp)=(1,1.1,.4,1.9):  [((-0.245+0j), 12), ((4.735+0j), 4)]  erwartet: [-0.245, 4.735]
+  Spektrum M^2 [e1,e2,e5] bei (w,Kr,K,Kp)=(1,1.1,.4,1.9):  [((-0.245+0j), 12), ((4.735+0j), 4)]  erwartet: [-0.245, 4.735]
+  Spektrum M^2 [e1,e3,e6] bei (w,Kr,K,Kp)=(1,1.1,.4,1.9):  [((-0.245+0j), 12), ((4.735+0j), 4)]  erwartet: [-0.245, 4.735]
+  Spektrum-Abweichung je Tripel (max ueber Ratensaetze; 4 Basistripel): {'e1,e2,e3': '3.55e-15', 'e1,e2,e4': '7.11e-15', 'e1,e2,e5': '3.55e-15', 'e1,e3,e6': '7.11e-15'}
+  Spektrum-Abweichung zufaellige Tripel max: 1.07e-14
+PASS  (a1) Spektrum M^2: 12x(w^2-k3^2/4), 4x(w^2+3k3^2/4), alle Tripel/Raten: 1.066e-14
+PASS       Tripel e1,e2,e3 einzeln: 3.553e-15
+PASS       Tripel e1,e2,e4 einzeln: 7.105e-15
+PASS       Tripel e1,e2,e5 einzeln: 3.553e-15
+PASS       Tripel e1,e3,e6 einzeln: 7.105e-15
+PASS  (a2) P_U idempotent: 1.243e-14
+PASS  (a2) tr P_U = 12: 4.263e-14
+PASS  (a3) [P_U, Jm] = 0: 0.000e+00
+PASS  (a3) [P_U, Rm] = 0: 2.123e-14
+PASS  (a4) I_w^2 P_U = -P_U (I_w=Rm/(k3/2)): 4.974e-14
+PASS  (a4) {Jm, I_w} P_U = 0: 0.000e+00
+PASS  (a4) K_w^2 P_U = +P_U: 4.974e-14
+  Kern-/Richtungsanteil (tr P_U, tr P_U C, tr P_U A, max|P_U C|) fuer die 4 Basistripel:
+    e1,e2,e3 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 1.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e2,e3 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 2.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e2,e3 (w,Kr,K,Kp)=(1.0, 1.1, 0.4, 1.9): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=5.33e-15
+    e1,e2,e4 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 1.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e2,e4 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 2.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e2,e4 (w,Kr,K,Kp)=(1.0, 1.1, 0.4, 1.9): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=5.33e-15
+    e1,e2,e5 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 1.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e2,e5 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 2.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e2,e5 (w,Kr,K,Kp)=(1.0, 1.1, 0.4, 1.9): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=5.33e-15
+    e1,e3,e6 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 1.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e3,e6 (w,Kr,K,Kp)=(1.0, 2.0, 2.0, 2.0): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=0.00e+00
+    e1,e3,e6 (w,Kr,K,Kp)=(1.0, 1.1, 0.4, 1.9): tr P_U=12.000000, tr P_U C=0.000000, tr P_U A=12.000000, max|P_U C|=5.33e-15
+  max |P_U C| ueber alle Tripel/Raten: 1.243e-14
+PASS  (a5) U ganz in den Richtungen: P_U C = 0: 1.243e-14
+  Exakt (sympy, rationale Werte): (M^2-mu1)(M^2-mu2) = 0 und det M
+    e1,e2,e3, (w,K)=(1,2,2,1): Rundungsreste 0.0e+00; (M^2-mu1)(M^2-mu2)=0: True; det M = 15015625/65536; erwartet (mu1^6 mu2^2)^(1/2)-Form: det M^2 = mu1^12 mu2^4 = 225468994140625/4294967296; t=0.1s
+PASS      exakt e1,e2,e3 (w,Kr,K,Kp)=(1,2,2,1): (M^2-mu1)(M^2-mu2) = 0: 0.000e+00
+PASS      exakt det(M)^2 = mu1^12 mu2^4: 0.000e+00
+    e1,e2,e3, (w,K)=(3/2,2,2,1): Rundungsreste 0.0e+00; (M^2-mu1)(M^2-mu2)=0: True; det M = 0; erwartet (mu1^6 mu2^2)^(1/2)-Form: det M^2 = mu1^12 mu2^4 = 0; t=0.0s
+PASS      exakt e1,e2,e3 (w,Kr,K,Kp)=(3/2,2,2,1): (M^2-mu1)(M^2-mu2) = 0: 0.000e+00
+PASS      exakt det(M)^2 = mu1^12 mu2^4: 0.000e+00
+    e1,e2,e3, (w,K)=(1,2,2,2): Rundungsreste 0.0e+00; (M^2-mu1)(M^2-mu2)=0: True; det M = 6400; erwartet (mu1^6 mu2^2)^(1/2)-Form: det M^2 = mu1^12 mu2^4 = 40960000; t=0.0s
+PASS      exakt e1,e2,e3 (w,Kr,K,Kp)=(1,2,2,2): (M^2-mu1)(M^2-mu2) = 0: 0.000e+00
+PASS      exakt det(M)^2 = mu1^12 mu2^4: 0.000e+00
+    e1,e2,e4, (w,K)=(1,2,2,1): Rundungsreste 0.0e+00; (M^2-mu1)(M^2-mu2)=0: True; det M = 15015625/65536; erwartet (mu1^6 mu2^2)^(1/2)-Form: det M^2 = mu1^12 mu2^4 = 225468994140625/4294967296; t=0.1s
+PASS      exakt e1,e2,e4 (w,Kr,K,Kp)=(1,2,2,1): (M^2-mu1)(M^2-mu2) = 0: 0.000e+00
+PASS      exakt det(M)^2 = mu1^12 mu2^4: 0.000e+00
+    e1,e2,e4, (w,K)=(3/2,2,2,1): Rundungsreste 0.0e+00; (M^2-mu1)(M^2-mu2)=0: True; det M = 0; erwartet (mu1^6 mu2^2)^(1/2)-Form: det M^2 = mu1^12 mu2^4 = 0; t=0.0s
+PASS      exakt e1,e2,e4 (w,Kr,K,Kp)=(3/2,2,2,1): (M^2-mu1)(M^2-mu2) = 0: 0.000e+00
+PASS      exakt det(M)^2 = mu1^12 mu2^4: 0.000e+00
+    e1,e2,e4, (w,K)=(1,2,2,2): Rundungsreste 0.0e+00; (M^2-mu1)(M^2-mu2)=0: True; det M = 6400; erwartet (mu1^6 mu2^2)^(1/2)-Form: det M^2 = mu1^12 mu2^4 = 40960000; t=0.0s
+PASS      exakt e1,e2,e4 (w,Kr,K,Kp)=(1,2,2,2): (M^2-mu1)(M^2-mu2) = 0: 0.000e+00
+PASS      exakt det(M)^2 = mu1^12 mu2^4: 0.000e+00
+
+--- Teil b: Nullpunkt kappa3 = 2 omega ---
+    (2,2,1) w=3/2 e1,e2,e3: sigma_min = 3.804e-17, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,1) w=3/2 e1,e2,e3: kerM nichtleer (sigma_min < 1e-8): 3.804e-17
+PASS      (2,2,1) w=3/2 e1,e2,e3: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+    (2,2,1) w=3/2 e1,e2,e4: sigma_min = 3.998e-17, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,1) w=3/2 e1,e2,e4: kerM nichtleer (sigma_min < 1e-8): 3.998e-17
+PASS      (2,2,1) w=3/2 e1,e2,e4: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+    (2,2,1) w=3/2 e1,e2,e5: sigma_min = 6.731e-18, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,1) w=3/2 e1,e2,e5: kerM nichtleer (sigma_min < 1e-8): 6.731e-18
+PASS      (2,2,1) w=3/2 e1,e2,e5: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+    (2,2,1) w=3/2 e1,e3,e6: sigma_min = 2.219e-17, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,1) w=3/2 e1,e3,e6: kerM nichtleer (sigma_min < 1e-8): 2.219e-17
+PASS      (2,2,1) w=3/2 e1,e3,e6: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+    (2,2,2) w=sqrt3 e1,e2,e3: sigma_min = 6.536e-17, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,2) w=sqrt3 e1,e2,e3: kerM nichtleer (sigma_min < 1e-8): 6.536e-17
+PASS      (2,2,2) w=sqrt3 e1,e2,e3: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+    (2,2,2) w=sqrt3 e1,e2,e4: sigma_min = 1.617e-17, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,2) w=sqrt3 e1,e2,e4: kerM nichtleer (sigma_min < 1e-8): 1.617e-17
+PASS      (2,2,2) w=sqrt3 e1,e2,e4: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+    (2,2,2) w=sqrt3 e1,e2,e5: sigma_min = 5.411e-17, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,2) w=sqrt3 e1,e2,e5: kerM nichtleer (sigma_min < 1e-8): 5.411e-17
+PASS      (2,2,2) w=sqrt3 e1,e2,e5: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+    (2,2,2) w=sqrt3 e1,e3,e6: sigma_min = 1.327e-16, dim ker M^k (k=1..4) = [6, 12, 12, 12], dim ker M^2 = 12, Anzahl sigma<1e-6: 6
+PASS      (2,2,2) w=sqrt3 e1,e3,e6: kerM nichtleer (sigma_min < 1e-8): 1.327e-16
+PASS      (2,2,2) w=sqrt3 e1,e3,e6: Jordan: dim ker M^2 > dim ker M (nicht diagonalisierbar): 0.000e+00
+  Vergleich bei omega = 1 (Kein Kern erwartet ausser (2,0,0) mit kappa3=2=2w):
+    w=1 (2,2,1) e1,e2,e3: sigma_min = 5.000000e-01, |det M| = 2.291203e+02, dim ker M^k = [0, 0, 0, 0]
+    w=1 (2,2,1) e1,e2,e4: sigma_min = 5.000000e-01, |det M| = 2.291203e+02, dim ker M^k = [0, 0, 0, 0]
+    w=1 (2,2,1) e1,e2,e5: sigma_min = 5.000000e-01, |det M| = 2.291203e+02, dim ker M^k = [0, 0, 0, 0]
+    w=1 (2,2,1) e1,e3,e6: sigma_min = 5.000000e-01, |det M| = 2.291203e+02, dim ker M^k = [0, 0, 0, 0]
+PASS      w=1 (2,2,1): kein Kern (sigma_min > 1e-3): 0.000e+00
+    w=1 (2,2,2) e1,e2,e3: sigma_min = 7.320508e-01, |det M| = 6.400000e+03, dim ker M^k = [0, 0, 0, 0]
+    w=1 (2,2,2) e1,e2,e4: sigma_min = 7.320508e-01, |det M| = 6.400000e+03, dim ker M^k = [0, 0, 0, 0]
+    w=1 (2,2,2) e1,e2,e5: sigma_min = 7.320508e-01, |det M| = 6.400000e+03, dim ker M^k = [0, 0, 0, 0]
+    w=1 (2,2,2) e1,e3,e6: sigma_min = 7.320508e-01, |det M| = 6.400000e+03, dim ker M^k = [0, 0, 0, 0]
+PASS      w=1 (2,2,2): kein Kern (sigma_min > 1e-3): 0.000e+00
+    w=1 (2,0,0) e1,e2,e3: sigma_min = 2.590683e-17, |det M| = 0.000000e+00, dim ker M^k = [6, 12, 12, 12]
+    w=1 (2,0,0) e1,e2,e4: sigma_min = 2.590683e-17, |det M| = 0.000000e+00, dim ker M^k = [6, 12, 12, 12]
+    w=1 (2,0,0) e1,e2,e5: sigma_min = 2.590683e-17, |det M| = 0.000000e+00, dim ker M^k = [6, 12, 12, 12]
+    w=1 (2,0,0) e1,e3,e6: sigma_min = 2.590683e-17, |det M| = 0.000000e+00, dim ker M^k = [6, 12, 12, 12]
+PASS      w=1 (2,0,0): Kern vorhanden (H554-Punkt): 2.591e-17
+
+--- Teil c ---
+  (c1) Eigenwerte von M, getrennt nach U (Eigenraum mu1) und Rest, an den Nullpunkten und bei generischem Punkt
+    (2,2,1) w=3/2 e1,e2,e3: dim Rest = 4, Eigenwerte von M auf Rest [((-3+0j), 2), ((3+0j), 2)], Invarianzrest 2.2e-15, mu2 = 9.000000
+PASS      (2,2,1) w=3/2 e1,e2,e3: Rest hat keinen Eigenwert 0 (min|ev| > 0.1): 0.000e+00
+    (2,2,1) w=3/2 e1,e2,e4: dim Rest = 4, Eigenwerte von M auf Rest [((-3+0j), 2), ((3+0j), 2)], Invarianzrest 2.2e-15, mu2 = 9.000000
+PASS      (2,2,1) w=3/2 e1,e2,e4: Rest hat keinen Eigenwert 0 (min|ev| > 0.1): 0.000e+00
+    (2,2,2) w=sqrt3 e1,e2,e3: dim Rest = 4, Eigenwerte von M auf Rest [((-3.464102-0j), 2), ((3.464102-0j), 2)], Invarianzrest 1.3e-15, mu2 = 12.000000
+PASS      (2,2,2) w=sqrt3 e1,e2,e3: Rest hat keinen Eigenwert 0 (min|ev| > 0.1): 0.000e+00
+    (2,2,2) w=sqrt3 e1,e2,e4: dim Rest = 4, Eigenwerte von M auf Rest [((-3.464102-0j), 2), ((3.464102-0j), 2)], Invarianzrest 1.3e-15, mu2 = 12.000000
+PASS      (2,2,2) w=sqrt3 e1,e2,e4: Rest hat keinen Eigenwert 0 (min|ev| > 0.1): 0.000e+00
+    generisch w=1.1,(1.1,.4,1.9) e1,e2,e3: dim Rest = 4, Eigenwerte von M auf Rest [((-2.223736-0j), 2), ((2.223736-0j), 2)], Invarianzrest 8.9e-16, mu2 = 4.945000
+PASS      generisch w=1.1,(1.1,.4,1.9) e1,e2,e3: Rest hat keinen Eigenwert 0 (min|ev| > 0.1): 0.000e+00
+    generisch w=1.1,(1.1,.4,1.9) e1,e2,e4: dim Rest = 4, Eigenwerte von M auf Rest [((-2.223736+0j), 2), ((2.223736+0j), 2)], Invarianzrest 1.4e-15, mu2 = 4.945000
+PASS      generisch w=1.1,(1.1,.4,1.9) e1,e2,e4: Rest hat keinen Eigenwert 0 (min|ev| > 0.1): 0.000e+00
+   Rest-M^2-Eigenwert w^2+3k3^2/4 = 0 braeuchte w^2 = -3k3^2/4: fuer reelle w, Raten unmoeglich (nur w=k3=0).
+  (c2) feste Verhaeltnis k3/w = 2, Richtung d=(2,2,1)/3 bzw. (2,2,2)/sqrt12, w in {0.5,1,1.5,sqrt3,2,3}
+    (2,2,1)/3 e1,e2,e3: w=0.5000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=8.44e-18
+    (2,2,1)/3 e1,e2,e3: w=1.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=1.69e-17
+    (2,2,1)/3 e1,e2,e3: w=1.5000: |P_U - P_U(w=0.5)|=2.36e-17, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=3.80e-17
+    (2,2,1)/3 e1,e2,e3: w=1.7321: |P_U - P_U(w=0.5)|=6.20e-18, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=2.48e-17
+    (2,2,1)/3 e1,e2,e3: w=2.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=3.38e-17
+    (2,2,1)/3 e1,e2,e3: w=3.0000: |P_U - P_U(w=0.5)|=2.36e-17, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=7.61e-17
+PASS      (2,2,1)/3 e1,e2,e3: P_U unabhaengig von w bei festem k3/w: 2.364e-17
+PASS      (2,2,1)/3 e1,e2,e3: Jordan-Folge unabhaengig von w: 0.000e+00
+    (2,2,1)/3 e1,e2,e4: w=0.5000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=7.22e-18
+    (2,2,1)/3 e1,e2,e4: w=1.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=1.44e-17
+    (2,2,1)/3 e1,e2,e4: w=1.5000: |P_U - P_U(w=0.5)|=6.17e-18, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=4.00e-17
+    (2,2,1)/3 e1,e2,e4: w=1.7321: |P_U - P_U(w=0.5)|=1.62e-18, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=5.74e-17
+    (2,2,1)/3 e1,e2,e4: w=2.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=2.89e-17
+    (2,2,1)/3 e1,e2,e4: w=3.0000: |P_U - P_U(w=0.5)|=6.17e-18, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=8.00e-17
+PASS      (2,2,1)/3 e1,e2,e4: P_U unabhaengig von w bei festem k3/w: 6.168e-18
+PASS      (2,2,1)/3 e1,e2,e4: Jordan-Folge unabhaengig von w: 0.000e+00
+    (2,2,2)/sqrt12 e1,e2,e3: w=0.5000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=-0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=9.50e-18
+    (2,2,2)/sqrt12 e1,e2,e3: w=1.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=-0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=1.90e-17
+    (2,2,2)/sqrt12 e1,e2,e3: w=1.5000: |P_U - P_U(w=0.5)|=3.55e-15, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=4.30e-17
+    (2,2,2)/sqrt12 e1,e2,e3: w=1.7321: |P_U - P_U(w=0.5)|=3.55e-15, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=6.54e-17
+    (2,2,2)/sqrt12 e1,e2,e3: w=2.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=-0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=3.80e-17
+    (2,2,2)/sqrt12 e1,e2,e3: w=3.0000: |P_U - P_U(w=0.5)|=3.55e-15, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=8.61e-17
+PASS      (2,2,2)/sqrt12 e1,e2,e3: P_U unabhaengig von w bei festem k3/w: 3.553e-15
+PASS      (2,2,2)/sqrt12 e1,e2,e3: Jordan-Folge unabhaengig von w: 0.000e+00
+    (2,2,2)/sqrt12 e1,e2,e4: w=0.5000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=-0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=6.36e-18
+    (2,2,2)/sqrt12 e1,e2,e4: w=1.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=-0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=1.27e-17
+    (2,2,2)/sqrt12 e1,e2,e4: w=1.5000: |P_U - P_U(w=0.5)|=3.55e-15, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=9.34e-17
+    (2,2,2)/sqrt12 e1,e2,e4: w=1.7321: |P_U - P_U(w=0.5)|=3.55e-15, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=1.62e-17
+    (2,2,2)/sqrt12 e1,e2,e4: w=2.0000: |P_U - P_U(w=0.5)|=0.00e+00, tr P_U C=-0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=2.54e-17
+    (2,2,2)/sqrt12 e1,e2,e4: w=3.0000: |P_U - P_U(w=0.5)|=3.55e-15, tr P_U C=0.000000, tr P_U A=12.000000, dim ker M^k=[6, 12, 12, 12], sigma_min=1.87e-16
+PASS      (2,2,2)/sqrt12 e1,e2,e4: P_U unabhaengig von w bei festem k3/w: 3.553e-15
+PASS      (2,2,2)/sqrt12 e1,e2,e4: Jordan-Folge unabhaengig von w: 0.000e+00
+   zusaetzlich bei festen Raten (2,2,1) die Abhaengigkeit von w (generisch, k3/w variabel): P_U-Abstand zu w=3/2 -> zeigt nur die Abhaengigkeit vom Verhaeltnis:
+     w=1.0: |P_U - P_U(3/2)| = 0.000e+00, tr P_U C = 0.0000
+     w=1.2: |P_U - P_U(3/2)| = 0.000e+00, tr P_U C = 0.0000
+     w=1.5: |P_U - P_U(3/2)| = 0.000e+00, tr P_U C = 0.0000
+     w=2.0: |P_U - P_U(3/2)| = 0.000e+00, tr P_U C = 0.0000
+     w=3.0: |P_U - P_U(3/2)| = 0.000e+00, tr P_U C = 0.0000
+  (c3) Skalierung M(lam w, lam K) = lam M(w, K)
+PASS  (c3) M(lam w, lam K) = lam M(w,K): 3.553e-15
+
+--- Teil d (Bericht) ---
+  omega = 1, K_rho = 2: det M und sigma_min
+    (2,2,1) e1,e2,e3: det M = 2.291203e+02+0.000000e+00j, sigma_min = 5.000000e-01, mu1 = -1.2500, mu2 = 7.7500
+    (2,2,1) e1,e2,e4: det M = 2.291203e+02+0.000000e+00j, sigma_min = 5.000000e-01, mu1 = -1.2500, mu2 = 7.7500
+    (2,2,2) e1,e2,e3: det M = 6.400000e+03+0.000000e+00j, sigma_min = 7.320508e-01, mu1 = -2.0000, mu2 = 10.0000
+    (2,2,2) e1,e2,e4: det M = 6.400000e+03+0.000000e+00j, sigma_min = 7.320508e-01, mu1 = -2.0000, mu2 = 10.0000
+    (2,0,0) e1,e2,e3: det M = 0.000000e+00+0.000000e+00j, sigma_min = 2.590683e-17, mu1 = 0.0000, mu2 = 4.0000
+    (2,0,0) e1,e2,e4: det M = 0.000000e+00+0.000000e+00j, sigma_min = 2.590683e-17, mu1 = 0.0000, mu2 = 4.0000
+  omega = 3/2: 2x2-Wandalgebra u_eff = (3/2) j + (K_rho/2) i
+    K_rho=2.0: u_eff^2 = 1.250000 * 1 (Formel 9/4 - K_rho^2/4 = 1.250000); Nebendiag 0.0e+00
+    K_rho=1.0: u_eff^2 = 2.000000 * 1 (Formel 9/4 - K_rho^2/4 = 2.000000); Nebendiag 0.0e+00
+    K_rho=3.0: u_eff^2 = 0.000000 * 1 (Formel 9/4 - K_rho^2/4 = 0.000000); Nebendiag 0.0e+00
+PASS    u_eff^2 = 9/4 - K_rho^2/4 = 5/4 bei K_rho = 2 (ungleich 0): 0.000e+00
+  Bericht: bei omega=3/2 und (K_rho,K,K_perp)=(2,2,1) ist M nilpotent-artig auf U (Nullpunkt, Teil b), die 2x2-Wandalgebra mit Spiegel 3/2 ist aber NICHT entartet (u_eff^2=5/4):
+  die beiden Aussagen sind verschiedene Objekte (Feldgleichung quer zu x8 mit allen drei Raten vs. Wandalgebra mit nur K_rho); kein Treffer ohne weitere Setzung.
+
+Laufzeit 0.7s
+Zaehler: PASS = 64, FAIL = 0

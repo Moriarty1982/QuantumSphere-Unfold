@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H558 (k827): Tiefe der Wandkette als dritte Querrichtung, ω frei · Claude-Thread
+
+- **Modell:** Vorwissen, Hypothese, Kriterien, Wolfram-Gegenprobe und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k827: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H558 (Vorab vor der Rechnung committet, überwiegend nicht blind; nur umbenannt, zählt als widerlegt):** Mit drei Querrichtungen (Tiefe ρ, Ring, Meridian) gilt in D_θ exakt M² = ω² − κ₃²/4 (zwölffach) und ω² + 3κ₃²/4 (vierfach), κ₃² = K_ρ² + K² + K_perp², auch für nicht assoziative Tripel; Wandalgebra auf U wie in H556. Null-Bedingung κ₃ = 2ω: (2, 2, 1) bei ω = 3/2, (2, 2, 2) bei ω = √3. Der Aufbau legt ω nicht fest (Rest ohne Nullmode, P_U unabhängig von ω, M exakt homogen), also nur die Dispersionsbeziehung (Lichtkegel H318). ω = 3/2 = |G| auf dem Kern zählt nicht (vorab ausgeschlossen). 64 von 64 Prüfungen, Wolfram stimmt überein.
+- **Bilanz H545–H558** steht in `notes/research/wandkette_tiefe_als_querrichtung_h558/Ergebnis_H558_Tiefe_der_Kette_als_Querrichtung.md`: kein „trägt“, keine Restannahme gefallen; mit linearem Winkel ist die Wandkette kein Lösungstyp von D_θ. Offen im Rahmen der Feldgleichung nur noch ein Wandprofil (Winkel nicht linear); außerhalb η (H543) und V8/V10.
+- **Stand:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert, OP1 offen. H558 noch in keiner Runde. Nächste freie Nummern: H559, k828, Runde v5-r81, Punkt 132. Artikel unverändert (Stand v5.13.0; r79/r80 ändern dort keine Aussage).
+
 ## 11.12.2026 · H556, H557 (k825, k826) und Runde v5-r80 (H553–H557): Wandkette und Feldgleichung · Claude-Thread
 
 - **Modell:** Vorwissen, Hypothesen, Kriterien, Wolfram-Gegenprobe und Urteile (H556, H557): Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnungen k825, k826: Claude Sonnet (Subagenten, Wolfram-Gegenprobe k825b/k826b); Rundentext und Einbau v5-r80: Claude Sonnet (Subagent), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeilen vorhanden, geprüft).
