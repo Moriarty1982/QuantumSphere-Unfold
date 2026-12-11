@@ -1,0 +1,237 @@
+# RAM vor dem Lauf (free -g): gesamt 15 GB, frei 15 GB, verfuegbar 15 GB
+# Python 3.13.18, numpy 2.5.3, mpmath 1.3.0, sympy 1.14.0
+
+=== Gesetzte Details (nicht in der Vorab-Notiz; vor dem Lauf festgelegt, nicht nach Blick auf Ergebnisse geaendert) ===
+ G1  Windung k als Array der Laenge round(l_k*200) (l_k = k0 + t + s*c fuer Schritt t); Index m <-> Stelle x = m/200 (nicht mit N/l skaliert).
+ G2  Raster der neuen Windung: n Sektoren der Laenge L = l/n ab j*L; je Sektor floor(L + 1e-9) ganze Zellen, dann Teilzelle der Breite
+     delta = L - floor (weggelassen, falls < 1e-9); die Kanten tiling [0, l) lueckenlos, das letzte Ende ist exakt l.
+ G3  Zelle [a,b), w = b-a: gilt b <= 1 + 1e-9, so ist der Wert 0. Sonst y_a = max(a-1, 0) (unten bei 0 abgeschnitten), y_b = b-1;
+     Fenster links [y_a-w, y_a), Mitte [y_a, y_b), rechts [y_b, y_b+w) (alle drei mit der Breite w, ausser der Mitte bei einer die Grenze x = 1
+     ueberlappenden Zelle: dort Breite y_b - 0); umlaufend modulo l_k (Index modulo N_k).
+ G4  Indexrundung: i_a = rint(y_a*200), i_b = max(rint(y_b*200), i_a+1), W = max(rint(w*200), 1); Fenster [i_a-W, i_a), [i_a, i_b), [i_b, i_b+W);
+     rint = Runden zur geraden Zahl (numpy). Fensteranteil = Zahl der Einsen / Fensterlaenge (kumulative Summe), Bit = Anteil >= Schwelle - 1e-9.
+ G5  Neuer Wert der Zelle = Regel 110 (links, mitte, rechts), Index 4l+2c+r, 110 >> Index & 1; die Zelle wird auf ihre ganze Stuetzstellenstrecke
+     [rint(a*200), rint(b*200)) geschrieben (auch der Teil innerhalb [0,1) einer die Grenze x = 1 ueberlappenden Zelle). Eine Zelle, die ganz in
+     [0,1) liegt, bekommt 0, mehr wird in [0,1) nicht erzwungen ("soweit von keiner Zelle anders belegt").
+ G6  Start: Muster (S1 = 1; S2 = 1,1,0,1,0,0) auf ganzen Einheitszellen der Startwindung k0, beginnend bei x0 = floor((l_k0 - m)/2) (m = Musterlaenge),
+     also etwa gegenueber der Naht (Mitte der Windung). Rest 0.
+ G7  Windungsindex t = 1..600 sind die 600 berechneten Windungen (Startwindung zaehlt nicht mit). Letztes Viertel = t = 451..600; vorletztes Achtel
+     t = 451..525, letztes Achtel t = 526..600. Q = Mittel (Zahl der Einsen-Stuetzstellen / Windungsstuetzstellen) ueber das letzte Viertel.
+     Einsen-Zahl in Zelleneinheiten = Zahl der Einsen-Stuetzstellen / 200.
+ G8  Lauf zaehlt fuer H573b, wenn (Q >= 0,5*Q_Ref) UND (Mittel letztes Achtel > Mittel vorletztes Achtel) beide gelten; H573b erfuellt, wenn >= 32 der 48 Laeufe
+     zaehlen. Zusaetzlich (nur berichtet, nicht entscheidend) die Zahl der Laeufe mit der Q-Bedingung allein und mit dem Wachstum allein.
+     Ist Q_Ref = 0 (Referenz zu diesem Start und dieser Schwelle ausgestorben, Einsen = 0 am Ende), ist dieser Lauf nicht auswertbar und zaehlt nicht;
+     stirbt die Referenz in allen sechs Faellen aus, heisst Teil b 'nicht auswertbar'.
+ G9  Bevorzugung (c-s): Q(s=+1) - Q(s=-1) > 0,01: +1; < -0,01: -1; sonst gleich. Ein Vorzeichen ist 'einheitlich bevorzugt', wenn es in >= 22 von 24
+     Konfigurationen bevorzugt ist. Erfuellt, wenn die Kette einheitlich bevorzugt UND in der Kontrolle hoechstens 1 der 20 Zufallswerte (5 %)
+     dasselbe Vorzeichen in >= 22 von 24 bevorzugt. Gibt die Kette keine einheitliche Bevorzugung, ist H573c-s nicht erfuellt.
+ G10 Kontrolle: |c'| = default_rng(573).uniform(0, 0.5, 20), c' = -|c'| (Vorzeichen wie das wahre c); Laeufe mit l_k = k + s*c', s = +-1, gleiche Konfigurationen.
+     Die Kontrolle nutzt dieselbe Laufzeit T wie die Kette (siehe Abweichungen unten, falls es welche gibt).
+ G11 c-k: Klasse = k0 mod n; Klassenmittel = Mittel von Q ueber die k0 der Klasse (Start S1, s = +1). 'Klasse von 4 mod n' = 4 mod n (n=2: 0, n=3: 1, n=4: 0).
+     Erfuellt, wenn fuer alle 9 Paare (n, Schwelle) die Klasse 4 mod n das groesste Klassenmittel hat mit Abstand > 0,05 zum zweitgroessten, UND in der Kontrolle
+     das fuer hoechstens 1 der 20 Zufallswerte gilt (dann ebenfalls alle 9 Paare).
+ G12 Aussterben: Einsen-Zahl am Ende = 0. Q_Ref je (Start, Schwelle) aus Laeufen mit c = 0, n = 1, Windungslaenge k (ganzzahliger Ring), ebenfalls T = 600, k0 = 8.
+ G13 Kontrolle der Implementierung: c = 0, n = 1 gegen direkte Bit-Implementierung (Ring aus Zellbits, Regel 110 periodisch, dann leere Zelle vorn eingefuegt;
+     Startmuster bei x0 = floor((k0 - m)/2)), je Schritt Zellbits (Mittel der 200 Stuetzstellen >= 0,5) verglichen.
+ G14 Zufallssaat: default_rng(573) fuer die Kontrollwerte |c'|. Sonst ist der Automat deterministisch.
+
+tau0 = -2.260571327580396279341358, c = tau0/(2 pi) = -0.3597811009962282589334977
+
+=== Teil a (exakt): Teilzellen-Breiten delta_n(k,s) = frac((k + s c)/n) ===
+[PASS] a1 cos(tau0) = -7/11 exakt (sympy) cos = cos(2*atan(3*sqrt(2)/2))
+[PASS] a1b cos(tau0) = -7/11 numerisch (mpmath, 50 Stellen) 
+[PASS] a2 l_{k+1} - l_k = 1 exakt (mpmath, k = 1..60, s = +-1, Differenz < 1e-45) 
+[PASS] a3 Periode n in k: delta_n(k+n,s) = delta_n(k,s) (n=1..4, k=1..12, s=+-1) 
+   f+ = (c mod 1) = 0.640218899003772, f- = ((-c) mod 1) = 0.359781100996228
+[PASS] a4 f+ + f- = 1 und f+ = 0,640219..., f- = 0,359781... 
+[PASS] a4b n = 1: delta_1(k,s) = f_s fuer alle k = 1..12 
+[PASS] a5 Symmetrie delta_n(k,s) = 1 - delta_n(n-k,-s) (delta != 0; n=1..4, k=1..12) 
+   Tabelle delta_n(k,s) (k = 1..12; s=+1 | s=-1):
+     n=1: s=+1: 0.640219 0.640219 0.640219 0.640219 0.640219 0.640219 0.640219 0.640219 0.640219 0.640219 0.640219 0.640219
+          s=-1: 0.359781 0.359781 0.359781 0.359781 0.359781 0.359781 0.359781 0.359781 0.359781 0.359781 0.359781 0.359781
+     n=2: s=+1: 0.320109 0.820109 0.320109 0.820109 0.320109 0.820109 0.320109 0.820109 0.320109 0.820109 0.320109 0.820109
+          s=-1: 0.679891 0.179891 0.679891 0.179891 0.679891 0.179891 0.679891 0.179891 0.679891 0.179891 0.679891 0.179891
+     n=3: s=+1: 0.213406 0.54674 0.880073 0.213406 0.54674 0.880073 0.213406 0.54674 0.880073 0.213406 0.54674 0.880073
+          s=-1: 0.45326 0.786594 0.119927 0.45326 0.786594 0.119927 0.45326 0.786594 0.119927 0.45326 0.786594 0.119927
+     n=4: s=+1: 0.160055 0.410055 0.660055 0.910055 0.160055 0.410055 0.660055 0.910055 0.160055 0.410055 0.660055 0.910055
+          s=-1: 0.339945 0.589945 0.839945 0.0899453 0.339945 0.589945 0.839945 0.0899453 0.339945 0.589945 0.839945 0.0899453
+[PASS] a6 Raster des Automaten (edges) hat die Teilzellen-Breite delta_n(k,s) (n=1..4, k=5..19, s=+-1) 
+[KRITERIUM H573a] erfuellt (Breiten, Periode n, f+ + f- = 1, Symmetrie; zweites Werkzeug: k846b)
+
+=== Kontrolle der Implementierung: c = 0, n = 1 gegen direkte Bit-Implementierung (Ln) ===
+[PASS] I1 Referenz c=0,n=1 = direkte Ln-Implementierung: Start S1, Schwelle 0.4, 300 Schritte (Einsen am Ende 179, erste Abweichung None)
+[PASS] I1 Referenz c=0,n=1 = direkte Ln-Implementierung: Start S1, Schwelle 0.5, 300 Schritte (Einsen am Ende 179, erste Abweichung None)
+[PASS] I1 Referenz c=0,n=1 = direkte Ln-Implementierung: Start S1, Schwelle 0.6, 300 Schritte (Einsen am Ende 179, erste Abweichung None)
+[PASS] I1 Referenz c=0,n=1 = direkte Ln-Implementierung: Start S2, Schwelle 0.4, 300 Schritte (Einsen am Ende 173, erste Abweichung None)
+[PASS] I1 Referenz c=0,n=1 = direkte Ln-Implementierung: Start S2, Schwelle 0.5, 300 Schritte (Einsen am Ende 173, erste Abweichung None)
+[PASS] I1 Referenz c=0,n=1 = direkte Ln-Implementierung: Start S2, Schwelle 0.6, 300 Schritte (Einsen am Ende 173, erste Abweichung None)
+
+# Laufzeit eines Laufs (T = 600): 0.2 s; nproc-Pool = 4
+
+=== Teil b: Lebt die Rechnung? 48 Laeufe + Referenzen ===
+Referenz (c=0, n=1) Start S1, Schwelle 0.4: Q_Ref = 0.575401, Einsen (Zellen) vorl./letztes Achtel = 284.813/329.253, Einsen am Ende 350.00, ausgestorben: False
+Referenz (c=0, n=1) Start S1, Schwelle 0.5: Q_Ref = 0.575401, Einsen (Zellen) vorl./letztes Achtel = 284.813/329.253, Einsen am Ende 350.00, ausgestorben: False
+Referenz (c=0, n=1) Start S1, Schwelle 0.6: Q_Ref = 0.575401, Einsen (Zellen) vorl./letztes Achtel = 284.813/329.253, Einsen am Ende 350.00, ausgestorben: False
+Referenz (c=0, n=1) Start S2, Schwelle 0.4: Q_Ref = 0.578848, Einsen (Zellen) vorl./letztes Achtel = 286.640/331.067, Einsen am Ende 356.00, ausgestorben: False
+Referenz (c=0, n=1) Start S2, Schwelle 0.5: Q_Ref = 0.578848, Einsen (Zellen) vorl./letztes Achtel = 286.640/331.067, Einsen am Ende 356.00, ausgestorben: False
+Referenz (c=0, n=1) Start S2, Schwelle 0.6: Q_Ref = 0.578848, Einsen (Zellen) vorl./letztes Achtel = 286.640/331.067, Einsen am Ende 356.00, ausgestorben: False
+
+ s |n | thr | Start |  Q       | Q_Ref    | Q>=Q_Ref/2 | Einsen vorl.Achtel | letztes Achtel | waechst | Einsen am Ende | ausgest.
++1 |1 | 0.4 | S1    | 0.575792 | 0.575401 | ja        |            284.813 |        329.253 | ja      |         350.00 | nein
+-1 |1 | 0.4 | S1    | 0.575010 | 0.575401 | ja        |            284.813 |        329.253 | ja      |         350.00 | nein
++1 |2 | 0.4 | S1    | 0.467261 | 0.575401 | ja        |            231.979 |        266.256 | ja      |         286.64 | nein
+-1 |2 | 0.4 | S1    | 0.464007 | 0.575401 | ja        |            230.289 |        265.338 | ja      |         278.18 | nein
++1 |3 | 0.4 | S1    | 0.192399 | 0.575401 | nein       |             95.123 |        110.077 | ja      |         112.55 | nein
+-1 |3 | 0.4 | S1    | 0.182639 | 0.575401 | nein       |             90.715 |        104.326 | ja      |         111.00 | nein
++1 |4 | 0.4 | S1    | 0.232397 | 0.575401 | nein       |            115.722 |        131.997 | ja      |         150.82 | nein
+-1 |4 | 0.4 | S1    | 0.239305 | 0.575401 | nein       |            119.078 |        136.408 | ja      |         152.00 | nein
++1 |1 | 0.5 | S1    | 0.575792 | 0.575401 | ja        |            284.813 |        329.253 | ja      |         350.00 | nein
+-1 |1 | 0.5 | S1    | 0.575010 | 0.575401 | ja        |            284.813 |        329.253 | ja      |         350.00 | nein
++1 |2 | 0.5 | S1    | 0.467261 | 0.575401 | ja        |            231.979 |        266.256 | ja      |         286.64 | nein
+-1 |2 | 0.5 | S1    | 0.463689 | 0.575401 | ja        |            229.150 |        266.102 | ja      |         281.18 | nein
++1 |3 | 0.5 | S1    | 0.192399 | 0.575401 | nein       |             95.123 |        110.077 | ja      |         112.55 | nein
+-1 |3 | 0.5 | S1    | 0.192379 | 0.575401 | nein       |             95.273 |        110.182 | ja      |         112.79 | nein
++1 |4 | 0.5 | S1    | 0.229763 | 0.575401 | nein       |            112.940 |        132.078 | ja      |         134.00 | nein
+-1 |4 | 0.5 | S1    | 0.231566 | 0.575401 | nein       |            114.821 |        132.328 | ja      |         158.00 | nein
++1 |1 | 0.6 | S1    | 0.575792 | 0.575401 | ja        |            284.813 |        329.253 | ja      |         350.00 | nein
+-1 |1 | 0.6 | S1    | 0.575010 | 0.575401 | ja        |            284.813 |        329.253 | ja      |         350.00 | nein
++1 |2 | 0.6 | S1    | 0.288472 | 0.575401 | ja        |            142.704 |        164.937 | ja      |         181.00 | nein
+-1 |2 | 0.6 | S1    | 0.273814 | 0.575401 | nein       |            135.279 |        157.185 | ja      |         166.00 | nein
++1 |3 | 0.6 | S1    | 0.182661 | 0.575401 | nein       |             90.203 |        104.601 | ja      |         121.55 | nein
+-1 |3 | 0.6 | S1    | 0.192379 | 0.575401 | nein       |             95.273 |        110.182 | ja      |         112.79 | nein
++1 |4 | 0.6 | S1    | 0.135021 | 0.575401 | nein       |             66.892 |         77.060 | ja      |          83.00 | nein
+-1 |4 | 0.6 | S1    | 0.135057 | 0.575401 | nein       |             66.988 |         77.199 | ja      |          83.00 | nein
++1 |1 | 0.4 | S2    | 0.562034 | 0.578848 | ja        |            277.773 |        321.653 | ja      |         350.64 | nein
+-1 |1 | 0.4 | S2    | 0.578455 | 0.578848 | ja        |            286.640 |        331.067 | ja      |         356.00 | nein
++1 |2 | 0.4 | S2    | 0.472377 | 0.578848 | ja        |            233.494 |        270.217 | ja      |         289.82 | nein
+-1 |2 | 0.4 | S2    | 0.464147 | 0.578848 | ja        |            231.722 |        263.720 | ja      |         291.18 | nein
++1 |3 | 0.4 | S2    | 0.556693 | 0.578848 | ja        |            275.751 |        317.914 | ja      |         337.55 | nein
+-1 |3 | 0.4 | S2    | 0.378698 | 0.578848 | ja        |            187.746 |        216.623 | ja      |         230.78 | nein
++1 |4 | 0.4 | S2    | 0.508167 | 0.578848 | ja        |            252.779 |        288.850 | ja      |         301.64 | nein
+-1 |4 | 0.4 | S2    | 0.370726 | 0.578848 | ja        |            182.470 |        213.547 | ja      |         211.00 | nein
++1 |1 | 0.5 | S2    | 0.562034 | 0.578848 | ja        |            277.773 |        321.653 | ja      |         350.64 | nein
+-1 |1 | 0.5 | S2    | 0.578455 | 0.578848 | ja        |            286.640 |        331.067 | ja      |         356.00 | nein
++1 |2 | 0.5 | S2    | 0.472377 | 0.578848 | ja        |            233.494 |        270.217 | ja      |         289.82 | nein
+-1 |2 | 0.5 | S2    | 0.465789 | 0.578848 | ja        |            231.251 |        266.161 | ja      |         290.18 | nein
++1 |3 | 0.5 | S2    | 0.559531 | 0.578848 | ja        |            276.081 |        320.663 | ja      |         337.55 | nein
+-1 |3 | 0.5 | S2    | 0.368240 | 0.578848 | ja        |            182.134 |        211.108 | ja      |         230.78 | nein
++1 |4 | 0.5 | S2    | 0.514593 | 0.578848 | ja        |            254.555 |        294.210 | ja      |         309.64 | nein
+-1 |4 | 0.5 | S2    | 0.371420 | 0.578848 | ja        |            183.375 |        213.292 | ja      |         230.00 | nein
++1 |1 | 0.6 | S2    | 0.562034 | 0.578848 | ja        |            277.773 |        321.653 | ja      |         350.64 | nein
+-1 |1 | 0.6 | S2    | 0.578455 | 0.578848 | ja        |            286.640 |        331.067 | ja      |         356.00 | nein
++1 |2 | 0.6 | S2    | 0.278929 | 0.578848 | nein       |            138.302 |        159.101 | ja      |         168.82 | nein
+-1 |2 | 0.6 | S2    | 0.275339 | 0.578848 | nein       |            136.317 |        157.749 | ja      |         170.00 | nein
++1 |3 | 0.6 | S2    | 0.555492 | 0.578848 | ja        |            274.406 |        317.987 | ja      |         343.55 | nein
+-1 |3 | 0.6 | S2    | 0.368639 | 0.578848 | ja        |            181.733 |        212.009 | ja      |         233.57 | nein
++1 |4 | 0.6 | S2    | 0.420573 | 0.578848 | ja        |            208.061 |        240.395 | ja      |         247.73 | nein
+-1 |4 | 0.6 | S2    | 0.275941 | 0.578848 | nein       |            136.828 |        157.795 | ja      |         162.00 | nein
+
+Teil b Zusammenfassung: auswertbare Laeufe 48 von 48; Q-Bedingung erfuellt in 32; Wachstumsbedingung in 48; beide in 32; ausgestorbene Laeufe 0 von 48
+Q-Spanne s=+1: 0.135021 .. 0.575792; s=-1: 0.135057 .. 0.578455
+[KRITERIUM H573b] erfuellt (Laeufe mit Q-Bedingung und Wachstum: 32 von 48, Schwelle 32; nur Q-Bedingung 32, nur Wachstum 48)
+
+=== Teil c-s: Drehsinn-Bevorzugung je Konfiguration (n, Schwelle, Start) ===
+ n | thr | Start | Q(s=+1)  | Q(s=-1)  | Bevorzugung
+ 1 | 0.4 | S1    | 0.575792 | 0.575010 | gleich
+ 2 | 0.4 | S1    | 0.467261 | 0.464007 | gleich
+ 3 | 0.4 | S1    | 0.192399 | 0.182639 | gleich
+ 4 | 0.4 | S1    | 0.232397 | 0.239305 | gleich
+ 1 | 0.5 | S1    | 0.575792 | 0.575010 | gleich
+ 2 | 0.5 | S1    | 0.467261 | 0.463689 | gleich
+ 3 | 0.5 | S1    | 0.192399 | 0.192379 | gleich
+ 4 | 0.5 | S1    | 0.229763 | 0.231566 | gleich
+ 1 | 0.6 | S1    | 0.575792 | 0.575010 | gleich
+ 2 | 0.6 | S1    | 0.288472 | 0.273814 | +1
+ 3 | 0.6 | S1    | 0.182661 | 0.192379 | gleich
+ 4 | 0.6 | S1    | 0.135021 | 0.135057 | gleich
+ 1 | 0.4 | S2    | 0.562034 | 0.578455 | -1
+ 2 | 0.4 | S2    | 0.472377 | 0.464147 | gleich
+ 3 | 0.4 | S2    | 0.556693 | 0.378698 | +1
+ 4 | 0.4 | S2    | 0.508167 | 0.370726 | +1
+ 1 | 0.5 | S2    | 0.562034 | 0.578455 | -1
+ 2 | 0.5 | S2    | 0.472377 | 0.465789 | gleich
+ 3 | 0.5 | S2    | 0.559531 | 0.368240 | +1
+ 4 | 0.5 | S2    | 0.514593 | 0.371420 | +1
+ 1 | 0.6 | S2    | 0.562034 | 0.578455 | -1
+ 2 | 0.6 | S2    | 0.278929 | 0.275339 | gleich
+ 3 | 0.6 | S2    | 0.555492 | 0.368639 | +1
+ 4 | 0.6 | S2    | 0.420573 | 0.275941 | +1
+Kette: +1 bevorzugt in 7, -1 in 3, gleich in 14 von 24
+# Kontrolle c-s: 960 Laeufe in 69 s (T = 600)
+
+Kontrolle (|c'|, Zahl +1 bevorzugt, -1 bevorzugt, gleich):
+   |c'| = 0.0243 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.0449 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.0470 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.0634 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.0685 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.0720 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.0791 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.0809 | +1:  7 | -1:  3 | gleich: 14
+   |c'| = 0.2073 | +1:  6 | -1:  5 | gleich: 13
+   |c'| = 0.2101 | +1:  6 | -1:  4 | gleich: 14
+   |c'| = 0.2129 | +1:  6 | -1:  4 | gleich: 14
+   |c'| = 0.2203 | +1:  6 | -1:  4 | gleich: 14
+   |c'| = 0.2698 | +1:  6 | -1:  3 | gleich: 15
+   |c'| = 0.3204 | +1:  6 | -1:  3 | gleich: 15
+   |c'| = 0.3290 | +1:  6 | -1:  3 | gleich: 15
+   |c'| = 0.4078 | +1:  7 | -1:  2 | gleich: 15
+   |c'| = 0.4248 | +1:  7 | -1:  2 | gleich: 15
+   |c'| = 0.4414 | +1:  7 | -1:  2 | gleich: 15
+   |c'| = 0.4509 | +1:  7 | -1:  2 | gleich: 15
+   |c'| = 0.4790 | +1:  7 | -1:  2 | gleich: 15
+Kontrolle: Zahl der Werte mit +1 in >= 22 von 24 bevorzugt: 0 von 20; mit -1 in >= 22 von 24: 0 von 20
+[KRITERIUM H573c-s] nicht erfuellt (keine einheitliche Bevorzugung: +1 in 7, -1 in 3, gleich 14 von 24; Kontrolle: +1 0/20, -1 0/20)
+
+=== Teil c-k: Windung 4 (Start S1, s=+1, n=2,3,4, k0 = 3..8) ===
+ n | thr | Q fuer k0 = 3, 4, 5, 6, 7, 8                      | Klassenmittel (Klasse: Mittel)             | Klasse 4 mod n: Mittel, naechste, Abstand, groesste?
+ 2 | 0.4 | 0.4704 0.4663 0.4677 0.4795 0.4636 0.4673 | 0: 0.4710, 1: 0.4672 | Klasse 0: 0.4710, Abstand +0.0039, groesste ja, Bedingung nein
+ 2 | 0.5 | 0.4704 0.4663 0.4677 0.4795 0.4636 0.4673 | 0: 0.4710, 1: 0.4672 | Klasse 0: 0.4710, Abstand +0.0039, groesste ja, Bedingung nein
+ 2 | 0.6 | 0.2757 0.2907 0.2758 0.2896 0.2748 0.2885 | 0: 0.2896, 1: 0.2754 | Klasse 0: 0.2896, Abstand +0.0141, groesste ja, Bedingung nein
+ 3 | 0.4 | 0.3845 0.1820 0.3679 0.1824 0.1826 0.1924 | 0: 0.2835, 1: 0.1823, 2: 0.2802 | Klasse 1: 0.1823, Abstand -0.1012, groesste nein, Bedingung nein
+ 3 | 0.5 | 0.3710 0.1820 0.3703 0.1824 0.1925 0.1924 | 0: 0.2767, 1: 0.1872, 2: 0.2814 | Klasse 1: 0.1872, Abstand -0.0942, groesste nein, Bedingung nein
+ 3 | 0.6 | 0.3818 0.0000 0.3685 0.1821 0.0000 0.1827 | 0: 0.2819, 1: 0.0000, 2: 0.2756 | Klasse 1: 0.0000, Abstand -0.2819, groesste nein, Bedingung nein
+ 4 | 0.4 | 0.3777 0.2304 0.2343 0.2305 0.2397 0.2324 | 0: 0.2314, 1: 0.2343, 2: 0.2305, 3: 0.3087 | Klasse 0: 0.2314, Abstand -0.0773, groesste nein, Bedingung nein
+ 4 | 0.5 | 0.3723 0.2289 0.2292 0.2293 0.2319 0.2298 | 0: 0.2294, 1: 0.2292, 2: 0.2293, 3: 0.3021 | Klasse 0: 0.2294, Abstand -0.0727, groesste nein, Bedingung nein
+ 4 | 0.6 | 0.2808 0.1360 0.0000 0.1362 0.1363 0.1350 | 0: 0.1355, 1: 0.0000, 2: 0.1362, 3: 0.2086 | Klasse 0: 0.1355, Abstand -0.0730, groesste nein, Bedingung nein
+Kette: Bedingung fuer 0 von 9 Paaren (n, Schwelle) erfuellt
+# Kontrolle c-k: 1080 Laeufe in 75 s (T = 600)
+Kontrolle c-k: |c'| | Zahl erfuellter Paare (n, Schwelle) von 9 | alle 9?
+   0.0243 | 0 | nein
+   0.0449 | 0 | nein
+   0.0470 | 0 | nein
+   0.0634 | 0 | nein
+   0.0685 | 0 | nein
+   0.0720 | 0 | nein
+   0.0791 | 0 | nein
+   0.0809 | 0 | nein
+   0.2073 | 0 | nein
+   0.2101 | 0 | nein
+   0.2129 | 0 | nein
+   0.2203 | 0 | nein
+   0.2698 | 0 | nein
+   0.3204 | 0 | nein
+   0.3290 | 0 | nein
+   0.4078 | 0 | nein
+   0.4248 | 0 | nein
+   0.4414 | 0 | nein
+   0.4509 | 0 | nein
+   0.4790 | 0 | nein
+Kontrolle: alle 9 Paare erfuellt bei 0 von 20 Werten
+[KRITERIUM H573c-k] nicht erfuellt (Kette alle 9 Paare: False, 0 von 9; Kontrolle alle 9 bei 0 von 20 = 0%, erlaubt hoechstens 5 %)
+
+=== Kleiner Lauf fuer die Wolfram-Gegenprobe (n = 1, s = +1, Schwelle 0,5, Start S1, k0 = 8, 40 Windungen, nsub 200) ===
+Einsen-Stuetzstellen (ganze Zahl) je Windung t = 1..40:
+[400, 600, 600, 1000, 600, 1000, 1200, 1600, 1000, 1200, 1600, 1600, 1600, 2200, 2200, 2600, 1800, 2200, 2200, 2600, 2800, 3200, 2800, 2800, 2600, 2600, 3400, 4400, 4000, 3200, 3400, 4800, 3800, 2800, 3800, 5000, 3600, 4000, 5000, 4800]
+Windungslaenge in Stuetzstellen je Windung:
+[1728, 1928, 2128, 2328, 2528, 2728, 2928, 3128, 3328, 3528, 3728, 3928, 4128, 4328, 4528, 4728, 4928, 5128, 5328, 5528, 5728, 5928, 6128, 6328, 6528, 6728, 6928, 7128, 7328, 7528, 7728, 7928, 8128, 8328, 8528, 8728, 8928, 9128, 9328, 9528]
+Einsen-Anteil je Windung (Einsen / Stuetzstellen), t = 1..40:
+0.231481 0.311203 0.281955 0.429553 0.237342 0.366569 0.409836 0.511509 0.300481 0.340136 0.429185 0.407332 0.387597 0.508318 0.485866 0.549915 0.365260 0.429017 0.412913 0.470333 0.488827 0.539811 0.456919 0.442478 0.398284 0.386445 0.490762 0.617284 0.545852 0.425080 0.439959 0.605449 0.467520 0.336215 0.445591 0.572869 0.403226 0.438212 0.536021 0.503778
+
+=== Zusammenfassung ===
+Kontrollen der Implementierung und Teil a: 14 PASS, 0 FAIL
+  H573a: erfuellt
+  H573b: erfuellt
+  H573c-s: nicht erfuellt
+  H573c-k: nicht erfuellt
+Gesamtlaufzeit 153 s
