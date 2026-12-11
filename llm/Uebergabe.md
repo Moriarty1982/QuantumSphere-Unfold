@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H560 (k829): Wörterbuch Wandkette ↔ Stelle, keine zweite Gleichung für η · Claude-Thread
+
+- **Modell:** Vorwissen, Hypothese, Kriterien, Wolfram-Gegenprobe und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k829: Claude Sonnet (Subagent); Buchführung: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`. Berichtigung: PR #918 (H559) ist gemergt (7b5da353).
+- **H560 (Vorab Commit 3e5fdbee vor der Rechnung, Teil a nicht blind, Teile b und c blind; nur umbenannt):** In der allgemeinen Zwei-Moden-Stelle ist die Verstimmung j, die symmetrische Kopplung k (k771) und die antisymmetrische Kopplung i (H74, T-Mode negativ) der Wandalgebra, u² = Δ²/4 + ε_s² − ε_a²; der Blattwechsel Ad_d(π) entspricht dem Tausch von M- und T-Mode. Die Gleichsetzung der Spiegelstärken nennt ε nur um in „Wandeinheit in Einheiten von ω_T“. Mit den umgerechneten Längen der Kette (fünf Längen, zwei Umrechnungen, zwei Frequenzen) hat (T_U) aus H543 in keiner von 20 vorab festgelegten Gleichungen eine Lösung im m_W-Fenster (Zufallserwartung 0,21), und kein Gitterpunkt der Kette (k = 3, 4, 5, beide Drehsinne) wird ausgezeichnet. Es gibt keine zweite Gleichung für η; es fehlt weiter genau eine Zahl ε. Gesetzt bleiben die Gleichsetzung der Spiegelstärken, das negative Energie-Vorzeichen der T-Mode, ε und die Restannahmen der Wandkette. 7 von 8 Prüfungen bestanden (die achte ist das nicht erfüllte Kriterium H560b), Wolfram stimmt in den Teilen a und b überein.
+- **Stand:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert, OP1 offen, H543 offen. H558, H559 und H560 noch in keiner Runde. Nächste freie Nummern: H561, k830, Runde v5-r81, Punkt 132. Artikel unverändert (Stand v5.13.0). Ergebnis: `notes/research/kette_stelle_woerterbuch_h560/Ergebnis_H560_Woerterbuch_Kette_Stelle.md`. PR #919.
+
 ## 11.12.2026 · H559 (k828): Die Stelle am H74-Deckel ist die Wand u² = 0 · Claude-Thread
 
 - **Modell:** Vorwissen, Hypothese, Kriterien, Wolfram-Gegenprobe und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k828: Claude Sonnet (Subagent); Buchführung: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`. Berichtigung: PR #917 (H558) ist gemergt (a382e0ef).

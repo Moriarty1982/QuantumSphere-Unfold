@@ -1516,3 +1516,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, H558 (Tiefe der Wandkette als dritte Querrichtung):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H556 und H557 ergänzt, mit Bilanz H545 bis H558; Urteil nur umbenannt, Register und Seed-Liste unverändert.
 
 **11.12.2026, H559 (Stelle am H74-Deckel als Wand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H558 ergänzt; Urteil trägt teilweise, H543 und OP1 offen, Register und Seed-Liste unverändert.
+
+**11.12.2026, H560 (Wörterbuch Wandkette ↔ Stelle):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H559 ergänzt; Urteil nur umbenannt, H543 und OP1 offen, Register und Seed-Liste unverändert.
