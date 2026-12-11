@@ -1,0 +1,1318 @@
+k834 Rechnung zu H565 (Band rueckwaerts); Vorab-Notiz: Vorab_H565_Band_rueckwaerts.md
+Seed 565, mpmath dps 50, numpy 2.5.3
+
+== S: Selbstkontrollen ==
+  PASS  S1 cos(tau0) = -7/11 cos=-0.63636363636363636364 tau0=-2.2605713275804 c=-0.359781100996228
+  PASS  S2 x = 4 + c = 3,640219 x=3.64021889900377
+  PASS  S3 beta = 2/x = 0,549417509 (k581) beta=0.549417509080936
+  PASS  S4 Fenstergrenze 2/0,54978 = 3,63782 3.63781876387
+  FAIL  S5 Fenstergrenze 2/0,54907 = 3,64254 3.6425228113
+  PASS  S6 Kettenpunkt liegt im Fenster A 
+  Fensterbreite = 0.0047040474  (Vorab: 0,0047)
+  phi = 0.0395773
+
+== a: alle Loesungen x in [1,10] (exakte Zentren) und Einsetzprobe ==
+  A: Fenster x in [3.63781876387, 3.6425228113] (kontinuierlich, kein Punkt)
+  PASS  a-B: 63 Loesungen, jede durch Einsetzen geprueft 
+      x = 1.125  B:m=4
+      x = 1.25  B:m=2
+      x = 1.375  B:m=4
+      x = 1.5  B:m=1
+      x = 1.625  B:m=4
+      x = 1.75  B:m=2
+      x = 1.875  B:m=4
+      x = 2.125  B:m=4
+      x = 2.25  B:m=2
+      x = 2.375  B:m=4
+      x = 2.5  B:m=1
+      x = 2.625  B:m=4
+      x = 2.75  B:m=2
+      x = 2.875  B:m=4
+      x = 3.125  B:m=4
+      x = 3.25  B:m=2
+      x = 3.375  B:m=4
+      x = 3.5  B:m=1
+      x = 3.625  B:m=4
+      x = 3.75  B:m=2
+      x = 3.875  B:m=4
+      x = 4.125  B:m=4
+      x = 4.25  B:m=2
+      x = 4.375  B:m=4
+      x = 4.5  B:m=1
+      x = 4.625  B:m=4
+      x = 4.75  B:m=2
+      x = 4.875  B:m=4
+      x = 5.125  B:m=4
+      x = 5.25  B:m=2
+      x = 5.375  B:m=4
+      x = 5.5  B:m=1
+      x = 5.625  B:m=4
+      x = 5.75  B:m=2
+      x = 5.875  B:m=4
+      x = 6.125  B:m=4
+      x = 6.25  B:m=2
+      x = 6.375  B:m=4
+      x = 6.5  B:m=1
+      x = 6.625  B:m=4
+      x = 6.75  B:m=2
+      x = 6.875  B:m=4
+      x = 7.125  B:m=4
+      x = 7.25  B:m=2
+      x = 7.375  B:m=4
+      x = 7.5  B:m=1
+      x = 7.625  B:m=4
+      x = 7.75  B:m=2
+      x = 7.875  B:m=4
+      x = 8.125  B:m=4
+      x = 8.25  B:m=2
+      x = 8.375  B:m=4
+      x = 8.5  B:m=1
+      x = 8.625  B:m=4
+      x = 8.75  B:m=2
+      x = 8.875  B:m=4
+      x = 9.125  B:m=4
+      x = 9.25  B:m=2
+      x = 9.375  B:m=4
+      x = 9.5  B:m=1
+      x = 9.625  B:m=4
+      x = 9.75  B:m=2
+      x = 9.875  B:m=4
+  PASS  a-C: 7 Loesungen, jede durch Einsetzen geprueft 
+      x = 1.0  C:x=1
+      x = 2.0  C:x=2
+      x = 4.0  C:x=4
+      x = 5.0  C:x=5
+      x = 7.0  C:x=7
+      x = 8.0  C:x=8
+      x = 10.0  C:x=10
+  PASS  a-C': 108 Loesungen, jede durch Einsetzen geprueft 
+      x = 1.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 1.08333333333333  C':alpha=pi,ang=pi/12
+      x = 1.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 1.125  C':alpha=2pi,ang=pi/4
+      x = 1.16666666666667  C':alpha=pi,ang=pi/6
+      x = 1.25  C':alpha=pi,ang=pi/4
+      x = 1.75  C':alpha=pi,ang=pi/4
+      x = 1.83333333333333  C':alpha=pi,ang=pi/6
+      x = 1.875  C':alpha=2pi,ang=pi/4
+      x = 1.91666666666667  C':alpha=pi,ang=pi/12
+      x = 1.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 1.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 2.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 2.08333333333333  C':alpha=pi,ang=pi/12
+      x = 2.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 2.125  C':alpha=2pi,ang=pi/4
+      x = 2.16666666666667  C':alpha=pi,ang=pi/6
+      x = 2.25  C':alpha=pi,ang=pi/4
+      x = 2.75  C':alpha=pi,ang=pi/4
+      x = 2.83333333333333  C':alpha=pi,ang=pi/6
+      x = 2.875  C':alpha=2pi,ang=pi/4
+      x = 2.91666666666667  C':alpha=pi,ang=pi/12
+      x = 2.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 2.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 3.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 3.08333333333333  C':alpha=pi,ang=pi/12
+      x = 3.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 3.125  C':alpha=2pi,ang=pi/4
+      x = 3.16666666666667  C':alpha=pi,ang=pi/6
+      x = 3.25  C':alpha=pi,ang=pi/4
+      x = 3.75  C':alpha=pi,ang=pi/4
+      x = 3.83333333333333  C':alpha=pi,ang=pi/6
+      x = 3.875  C':alpha=2pi,ang=pi/4
+      x = 3.91666666666667  C':alpha=pi,ang=pi/12
+      x = 3.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 3.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 4.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 4.08333333333333  C':alpha=pi,ang=pi/12
+      x = 4.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 4.125  C':alpha=2pi,ang=pi/4
+      x = 4.16666666666667  C':alpha=pi,ang=pi/6
+      x = 4.25  C':alpha=pi,ang=pi/4
+      x = 4.75  C':alpha=pi,ang=pi/4
+      x = 4.83333333333333  C':alpha=pi,ang=pi/6
+      x = 4.875  C':alpha=2pi,ang=pi/4
+      x = 4.91666666666667  C':alpha=pi,ang=pi/12
+      x = 4.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 4.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 5.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 5.08333333333333  C':alpha=pi,ang=pi/12
+      x = 5.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 5.125  C':alpha=2pi,ang=pi/4
+      x = 5.16666666666667  C':alpha=pi,ang=pi/6
+      x = 5.25  C':alpha=pi,ang=pi/4
+      x = 5.75  C':alpha=pi,ang=pi/4
+      x = 5.83333333333333  C':alpha=pi,ang=pi/6
+      x = 5.875  C':alpha=2pi,ang=pi/4
+      x = 5.91666666666667  C':alpha=pi,ang=pi/12
+      x = 5.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 5.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 6.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 6.08333333333333  C':alpha=pi,ang=pi/12
+      x = 6.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 6.125  C':alpha=2pi,ang=pi/4
+      x = 6.16666666666667  C':alpha=pi,ang=pi/6
+      x = 6.25  C':alpha=pi,ang=pi/4
+      x = 6.75  C':alpha=pi,ang=pi/4
+      x = 6.83333333333333  C':alpha=pi,ang=pi/6
+      x = 6.875  C':alpha=2pi,ang=pi/4
+      x = 6.91666666666667  C':alpha=pi,ang=pi/12
+      x = 6.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 6.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 7.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 7.08333333333333  C':alpha=pi,ang=pi/12
+      x = 7.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 7.125  C':alpha=2pi,ang=pi/4
+      x = 7.16666666666667  C':alpha=pi,ang=pi/6
+      x = 7.25  C':alpha=pi,ang=pi/4
+      x = 7.75  C':alpha=pi,ang=pi/4
+      x = 7.83333333333333  C':alpha=pi,ang=pi/6
+      x = 7.875  C':alpha=2pi,ang=pi/4
+      x = 7.91666666666667  C':alpha=pi,ang=pi/12
+      x = 7.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 7.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 8.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 8.08333333333333  C':alpha=pi,ang=pi/12
+      x = 8.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 8.125  C':alpha=2pi,ang=pi/4
+      x = 8.16666666666667  C':alpha=pi,ang=pi/6
+      x = 8.25  C':alpha=pi,ang=pi/4
+      x = 8.75  C':alpha=pi,ang=pi/4
+      x = 8.83333333333333  C':alpha=pi,ang=pi/6
+      x = 8.875  C':alpha=2pi,ang=pi/4
+      x = 8.91666666666667  C':alpha=pi,ang=pi/12
+      x = 8.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 8.95833333333333  C':alpha=2pi,ang=pi/12
+      x = 9.04166666666667  C':alpha=2pi,ang=pi/12
+      x = 9.08333333333333  C':alpha=pi,ang=pi/12
+      x = 9.08333333333333  C':alpha=2pi,ang=pi/6
+      x = 9.125  C':alpha=2pi,ang=pi/4
+      x = 9.16666666666667  C':alpha=pi,ang=pi/6
+      x = 9.25  C':alpha=pi,ang=pi/4
+      x = 9.75  C':alpha=pi,ang=pi/4
+      x = 9.83333333333333  C':alpha=pi,ang=pi/6
+      x = 9.875  C':alpha=2pi,ang=pi/4
+      x = 9.91666666666667  C':alpha=pi,ang=pi/12
+      x = 9.91666666666667  C':alpha=2pi,ang=pi/6
+      x = 9.95833333333333  C':alpha=2pi,ang=pi/12
+  PASS  a-D: 720 Loesungen, jede durch Einsetzen geprueft 
+      x = 1.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 1.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 1.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 1.00314946146462  D:m=4,q=1,alpha=pi
+      x = 1.00419928195282  D:m=3,q=1,alpha=pi
+      x = 1.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 1.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 1.00629892292923  D:m=2,q=1,alpha=pi
+      x = 1.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 1.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 1.00944838439385  D:m=4,q=3,alpha=pi
+      x = 1.01259784585846  D:m=3,q=3,alpha=pi
+      x = 1.01259784585846  D:m=1,q=1,alpha=pi
+      x = 1.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 1.01889676878769  D:m=2,q=3,alpha=pi
+      x = 1.03779353757539  D:m=1,q=3,alpha=pi
+      x = 1.24055161560615  D:m=4,q=3,alpha=pi
+      x = 1.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 1.24685053853538  D:m=4,q=1,alpha=pi
+      x = 1.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 1.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 1.25314946146462  D:m=4,q=1,alpha=pi
+      x = 1.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 1.25944838439385  D:m=4,q=3,alpha=pi
+      x = 1.32073548747487  D:m=3,q=3,alpha=pi
+      x = 1.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 1.32913405138051  D:m=3,q=1,alpha=pi
+      x = 1.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 1.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 1.33753261528615  D:m=3,q=1,alpha=pi
+      x = 1.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 1.3459311791918  D:m=3,q=3,alpha=pi
+      x = 1.48110323121231  D:m=2,q=3,alpha=pi
+      x = 1.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 1.49055161560615  D:m=4,q=3,alpha=pi
+      x = 1.49370107707077  D:m=2,q=1,alpha=pi
+      x = 1.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 1.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 1.49685053853538  D:m=4,q=1,alpha=pi
+      x = 1.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 1.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 1.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 1.50314946146462  D:m=4,q=1,alpha=pi
+      x = 1.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 1.50629892292923  D:m=2,q=1,alpha=pi
+      x = 1.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 1.50944838439385  D:m=4,q=3,alpha=pi
+      x = 1.51889676878769  D:m=2,q=3,alpha=pi
+      x = 1.6540688208082  D:m=3,q=3,alpha=pi
+      x = 1.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 1.66246738471385  D:m=3,q=1,alpha=pi
+      x = 1.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 1.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 1.67086594861949  D:m=3,q=1,alpha=pi
+      x = 1.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 1.67926451252513  D:m=3,q=3,alpha=pi
+      x = 1.74055161560615  D:m=4,q=3,alpha=pi
+      x = 1.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 1.74685053853538  D:m=4,q=1,alpha=pi
+      x = 1.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 1.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 1.75314946146462  D:m=4,q=1,alpha=pi
+      x = 1.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 1.75944838439385  D:m=4,q=3,alpha=pi
+      x = 1.96220646242461  D:m=1,q=3,alpha=pi
+      x = 1.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 1.98110323121231  D:m=2,q=3,alpha=pi
+      x = 1.98740215414154  D:m=1,q=1,alpha=pi
+      x = 1.98740215414154  D:m=3,q=3,alpha=pi
+      x = 1.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 1.99055161560615  D:m=4,q=3,alpha=pi
+      x = 1.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 1.99370107707077  D:m=2,q=1,alpha=pi
+      x = 1.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 1.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 1.99580071804718  D:m=3,q=1,alpha=pi
+      x = 1.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 1.99685053853538  D:m=4,q=1,alpha=pi
+      x = 1.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 1.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 2.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 2.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 2.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 2.00314946146462  D:m=4,q=1,alpha=pi
+      x = 2.00419928195282  D:m=3,q=1,alpha=pi
+      x = 2.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 2.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 2.00629892292923  D:m=2,q=1,alpha=pi
+      x = 2.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 2.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 2.00944838439385  D:m=4,q=3,alpha=pi
+      x = 2.01259784585846  D:m=1,q=1,alpha=pi
+      x = 2.01259784585846  D:m=3,q=3,alpha=pi
+      x = 2.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 2.01889676878769  D:m=2,q=3,alpha=pi
+      x = 2.03779353757539  D:m=1,q=3,alpha=pi
+      x = 2.24055161560615  D:m=4,q=3,alpha=pi
+      x = 2.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 2.24685053853538  D:m=4,q=1,alpha=pi
+      x = 2.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 2.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 2.25314946146462  D:m=4,q=1,alpha=pi
+      x = 2.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 2.25944838439385  D:m=4,q=3,alpha=pi
+      x = 2.32073548747487  D:m=3,q=3,alpha=pi
+      x = 2.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 2.32913405138051  D:m=3,q=1,alpha=pi
+      x = 2.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 2.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 2.33753261528615  D:m=3,q=1,alpha=pi
+      x = 2.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 2.3459311791918  D:m=3,q=3,alpha=pi
+      x = 2.48110323121231  D:m=2,q=3,alpha=pi
+      x = 2.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 2.49055161560615  D:m=4,q=3,alpha=pi
+      x = 2.49370107707077  D:m=2,q=1,alpha=pi
+      x = 2.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 2.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 2.49685053853538  D:m=4,q=1,alpha=pi
+      x = 2.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 2.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 2.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 2.50314946146462  D:m=4,q=1,alpha=pi
+      x = 2.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 2.50629892292923  D:m=2,q=1,alpha=pi
+      x = 2.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 2.50944838439385  D:m=4,q=3,alpha=pi
+      x = 2.51889676878769  D:m=2,q=3,alpha=pi
+      x = 2.6540688208082  D:m=3,q=3,alpha=pi
+      x = 2.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 2.66246738471385  D:m=3,q=1,alpha=pi
+      x = 2.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 2.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 2.67086594861949  D:m=3,q=1,alpha=pi
+      x = 2.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 2.67926451252513  D:m=3,q=3,alpha=pi
+      x = 2.74055161560615  D:m=4,q=3,alpha=pi
+      x = 2.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 2.74685053853538  D:m=4,q=1,alpha=pi
+      x = 2.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 2.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 2.75314946146462  D:m=4,q=1,alpha=pi
+      x = 2.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 2.75944838439385  D:m=4,q=3,alpha=pi
+      x = 2.96220646242461  D:m=1,q=3,alpha=pi
+      x = 2.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 2.98110323121231  D:m=2,q=3,alpha=pi
+      x = 2.98740215414154  D:m=1,q=1,alpha=pi
+      x = 2.98740215414154  D:m=3,q=3,alpha=pi
+      x = 2.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 2.99055161560615  D:m=4,q=3,alpha=pi
+      x = 2.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 2.99370107707077  D:m=2,q=1,alpha=pi
+      x = 2.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 2.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 2.99580071804718  D:m=3,q=1,alpha=pi
+      x = 2.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 2.99685053853538  D:m=4,q=1,alpha=pi
+      x = 2.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 2.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 3.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 3.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 3.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 3.00314946146462  D:m=4,q=1,alpha=pi
+      x = 3.00419928195282  D:m=3,q=1,alpha=pi
+      x = 3.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 3.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 3.00629892292923  D:m=2,q=1,alpha=pi
+      x = 3.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 3.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 3.00944838439385  D:m=4,q=3,alpha=pi
+      x = 3.01259784585846  D:m=3,q=3,alpha=pi
+      x = 3.01259784585846  D:m=1,q=1,alpha=pi
+      x = 3.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 3.01889676878769  D:m=2,q=3,alpha=pi
+      x = 3.03779353757539  D:m=1,q=3,alpha=pi
+      x = 3.24055161560615  D:m=4,q=3,alpha=pi
+      x = 3.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 3.24685053853538  D:m=4,q=1,alpha=pi
+      x = 3.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 3.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 3.25314946146462  D:m=4,q=1,alpha=pi
+      x = 3.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 3.25944838439385  D:m=4,q=3,alpha=pi
+      x = 3.32073548747487  D:m=3,q=3,alpha=pi
+      x = 3.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 3.32913405138051  D:m=3,q=1,alpha=pi
+      x = 3.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 3.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 3.33753261528615  D:m=3,q=1,alpha=pi
+      x = 3.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 3.3459311791918  D:m=3,q=3,alpha=pi
+      x = 3.48110323121231  D:m=2,q=3,alpha=pi
+      x = 3.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 3.49055161560615  D:m=4,q=3,alpha=pi
+      x = 3.49370107707077  D:m=2,q=1,alpha=pi
+      x = 3.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 3.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 3.49685053853538  D:m=4,q=1,alpha=pi
+      x = 3.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 3.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 3.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 3.50314946146462  D:m=4,q=1,alpha=pi
+      x = 3.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 3.50629892292923  D:m=2,q=1,alpha=pi
+      x = 3.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 3.50944838439385  D:m=4,q=3,alpha=pi
+      x = 3.51889676878769  D:m=2,q=3,alpha=pi
+      x = 3.6540688208082  D:m=3,q=3,alpha=pi
+      x = 3.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 3.66246738471385  D:m=3,q=1,alpha=pi
+      x = 3.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 3.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 3.67086594861949  D:m=3,q=1,alpha=pi
+      x = 3.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 3.67926451252513  D:m=3,q=3,alpha=pi
+      x = 3.74055161560615  D:m=4,q=3,alpha=pi
+      x = 3.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 3.74685053853538  D:m=4,q=1,alpha=pi
+      x = 3.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 3.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 3.75314946146462  D:m=4,q=1,alpha=pi
+      x = 3.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 3.75944838439385  D:m=4,q=3,alpha=pi
+      x = 3.96220646242461  D:m=1,q=3,alpha=pi
+      x = 3.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 3.98110323121231  D:m=2,q=3,alpha=pi
+      x = 3.98740215414154  D:m=1,q=1,alpha=pi
+      x = 3.98740215414154  D:m=3,q=3,alpha=pi
+      x = 3.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 3.99055161560615  D:m=4,q=3,alpha=pi
+      x = 3.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 3.99370107707077  D:m=2,q=1,alpha=pi
+      x = 3.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 3.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 3.99580071804718  D:m=3,q=1,alpha=pi
+      x = 3.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 3.99685053853538  D:m=4,q=1,alpha=pi
+      x = 3.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 3.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 4.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 4.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 4.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 4.00314946146462  D:m=4,q=1,alpha=pi
+      x = 4.00419928195282  D:m=3,q=1,alpha=pi
+      x = 4.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 4.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 4.00629892292923  D:m=2,q=1,alpha=pi
+      x = 4.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 4.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 4.00944838439385  D:m=4,q=3,alpha=pi
+      x = 4.01259784585846  D:m=1,q=1,alpha=pi
+      x = 4.01259784585846  D:m=3,q=3,alpha=pi
+      x = 4.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 4.01889676878769  D:m=2,q=3,alpha=pi
+      x = 4.03779353757539  D:m=1,q=3,alpha=pi
+      x = 4.24055161560615  D:m=4,q=3,alpha=pi
+      x = 4.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 4.24685053853538  D:m=4,q=1,alpha=pi
+      x = 4.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 4.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 4.25314946146462  D:m=4,q=1,alpha=pi
+      x = 4.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 4.25944838439385  D:m=4,q=3,alpha=pi
+      x = 4.32073548747487  D:m=3,q=3,alpha=pi
+      x = 4.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 4.32913405138051  D:m=3,q=1,alpha=pi
+      x = 4.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 4.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 4.33753261528615  D:m=3,q=1,alpha=pi
+      x = 4.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 4.3459311791918  D:m=3,q=3,alpha=pi
+      x = 4.48110323121231  D:m=2,q=3,alpha=pi
+      x = 4.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 4.49055161560615  D:m=4,q=3,alpha=pi
+      x = 4.49370107707077  D:m=2,q=1,alpha=pi
+      x = 4.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 4.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 4.49685053853538  D:m=4,q=1,alpha=pi
+      x = 4.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 4.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 4.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 4.50314946146462  D:m=4,q=1,alpha=pi
+      x = 4.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 4.50629892292923  D:m=2,q=1,alpha=pi
+      x = 4.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 4.50944838439385  D:m=4,q=3,alpha=pi
+      x = 4.51889676878769  D:m=2,q=3,alpha=pi
+      x = 4.6540688208082  D:m=3,q=3,alpha=pi
+      x = 4.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 4.66246738471385  D:m=3,q=1,alpha=pi
+      x = 4.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 4.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 4.67086594861949  D:m=3,q=1,alpha=pi
+      x = 4.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 4.67926451252513  D:m=3,q=3,alpha=pi
+      x = 4.74055161560615  D:m=4,q=3,alpha=pi
+      x = 4.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 4.74685053853538  D:m=4,q=1,alpha=pi
+      x = 4.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 4.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 4.75314946146462  D:m=4,q=1,alpha=pi
+      x = 4.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 4.75944838439385  D:m=4,q=3,alpha=pi
+      x = 4.96220646242461  D:m=1,q=3,alpha=pi
+      x = 4.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 4.98110323121231  D:m=2,q=3,alpha=pi
+      x = 4.98740215414154  D:m=1,q=1,alpha=pi
+      x = 4.98740215414154  D:m=3,q=3,alpha=pi
+      x = 4.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 4.99055161560615  D:m=4,q=3,alpha=pi
+      x = 4.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 4.99370107707077  D:m=2,q=1,alpha=pi
+      x = 4.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 4.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 4.99580071804718  D:m=3,q=1,alpha=pi
+      x = 4.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 4.99685053853538  D:m=4,q=1,alpha=pi
+      x = 4.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 4.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 5.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 5.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 5.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 5.00314946146462  D:m=4,q=1,alpha=pi
+      x = 5.00419928195282  D:m=3,q=1,alpha=pi
+      x = 5.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 5.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 5.00629892292923  D:m=2,q=1,alpha=pi
+      x = 5.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 5.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 5.00944838439385  D:m=4,q=3,alpha=pi
+      x = 5.01259784585846  D:m=1,q=1,alpha=pi
+      x = 5.01259784585846  D:m=3,q=3,alpha=pi
+      x = 5.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 5.01889676878769  D:m=2,q=3,alpha=pi
+      x = 5.03779353757539  D:m=1,q=3,alpha=pi
+      x = 5.24055161560615  D:m=4,q=3,alpha=pi
+      x = 5.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 5.24685053853538  D:m=4,q=1,alpha=pi
+      x = 5.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 5.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 5.25314946146462  D:m=4,q=1,alpha=pi
+      x = 5.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 5.25944838439385  D:m=4,q=3,alpha=pi
+      x = 5.32073548747487  D:m=3,q=3,alpha=pi
+      x = 5.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 5.32913405138051  D:m=3,q=1,alpha=pi
+      x = 5.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 5.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 5.33753261528615  D:m=3,q=1,alpha=pi
+      x = 5.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 5.3459311791918  D:m=3,q=3,alpha=pi
+      x = 5.48110323121231  D:m=2,q=3,alpha=pi
+      x = 5.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 5.49055161560615  D:m=4,q=3,alpha=pi
+      x = 5.49370107707077  D:m=2,q=1,alpha=pi
+      x = 5.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 5.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 5.49685053853538  D:m=4,q=1,alpha=pi
+      x = 5.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 5.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 5.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 5.50314946146462  D:m=4,q=1,alpha=pi
+      x = 5.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 5.50629892292923  D:m=2,q=1,alpha=pi
+      x = 5.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 5.50944838439385  D:m=4,q=3,alpha=pi
+      x = 5.51889676878769  D:m=2,q=3,alpha=pi
+      x = 5.6540688208082  D:m=3,q=3,alpha=pi
+      x = 5.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 5.66246738471385  D:m=3,q=1,alpha=pi
+      x = 5.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 5.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 5.67086594861949  D:m=3,q=1,alpha=pi
+      x = 5.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 5.67926451252513  D:m=3,q=3,alpha=pi
+      x = 5.74055161560615  D:m=4,q=3,alpha=pi
+      x = 5.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 5.74685053853538  D:m=4,q=1,alpha=pi
+      x = 5.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 5.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 5.75314946146462  D:m=4,q=1,alpha=pi
+      x = 5.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 5.75944838439385  D:m=4,q=3,alpha=pi
+      x = 5.96220646242461  D:m=1,q=3,alpha=pi
+      x = 5.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 5.98110323121231  D:m=2,q=3,alpha=pi
+      x = 5.98740215414154  D:m=1,q=1,alpha=pi
+      x = 5.98740215414154  D:m=3,q=3,alpha=pi
+      x = 5.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 5.99055161560615  D:m=4,q=3,alpha=pi
+      x = 5.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 5.99370107707077  D:m=2,q=1,alpha=pi
+      x = 5.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 5.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 5.99580071804718  D:m=3,q=1,alpha=pi
+      x = 5.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 5.99685053853538  D:m=4,q=1,alpha=pi
+      x = 5.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 5.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 6.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 6.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 6.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 6.00314946146462  D:m=4,q=1,alpha=pi
+      x = 6.00419928195282  D:m=3,q=1,alpha=pi
+      x = 6.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 6.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 6.00629892292923  D:m=2,q=1,alpha=pi
+      x = 6.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 6.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 6.00944838439385  D:m=4,q=3,alpha=pi
+      x = 6.01259784585846  D:m=1,q=1,alpha=pi
+      x = 6.01259784585846  D:m=3,q=3,alpha=pi
+      x = 6.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 6.01889676878769  D:m=2,q=3,alpha=pi
+      x = 6.03779353757539  D:m=1,q=3,alpha=pi
+      x = 6.24055161560615  D:m=4,q=3,alpha=pi
+      x = 6.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 6.24685053853538  D:m=4,q=1,alpha=pi
+      x = 6.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 6.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 6.25314946146462  D:m=4,q=1,alpha=pi
+      x = 6.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 6.25944838439385  D:m=4,q=3,alpha=pi
+      x = 6.32073548747487  D:m=3,q=3,alpha=pi
+      x = 6.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 6.32913405138051  D:m=3,q=1,alpha=pi
+      x = 6.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 6.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 6.33753261528615  D:m=3,q=1,alpha=pi
+      x = 6.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 6.3459311791918  D:m=3,q=3,alpha=pi
+      x = 6.48110323121231  D:m=2,q=3,alpha=pi
+      x = 6.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 6.49055161560615  D:m=4,q=3,alpha=pi
+      x = 6.49370107707077  D:m=2,q=1,alpha=pi
+      x = 6.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 6.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 6.49685053853538  D:m=4,q=1,alpha=pi
+      x = 6.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 6.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 6.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 6.50314946146462  D:m=4,q=1,alpha=pi
+      x = 6.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 6.50629892292923  D:m=2,q=1,alpha=pi
+      x = 6.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 6.50944838439385  D:m=4,q=3,alpha=pi
+      x = 6.51889676878769  D:m=2,q=3,alpha=pi
+      x = 6.6540688208082  D:m=3,q=3,alpha=pi
+      x = 6.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 6.66246738471385  D:m=3,q=1,alpha=pi
+      x = 6.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 6.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 6.67086594861949  D:m=3,q=1,alpha=pi
+      x = 6.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 6.67926451252513  D:m=3,q=3,alpha=pi
+      x = 6.74055161560615  D:m=4,q=3,alpha=pi
+      x = 6.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 6.74685053853538  D:m=4,q=1,alpha=pi
+      x = 6.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 6.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 6.75314946146462  D:m=4,q=1,alpha=pi
+      x = 6.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 6.75944838439385  D:m=4,q=3,alpha=pi
+      x = 6.96220646242461  D:m=1,q=3,alpha=pi
+      x = 6.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 6.98110323121231  D:m=2,q=3,alpha=pi
+      x = 6.98740215414154  D:m=1,q=1,alpha=pi
+      x = 6.98740215414154  D:m=3,q=3,alpha=pi
+      x = 6.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 6.99055161560615  D:m=4,q=3,alpha=pi
+      x = 6.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 6.99370107707077  D:m=2,q=1,alpha=pi
+      x = 6.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 6.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 6.99580071804718  D:m=3,q=1,alpha=pi
+      x = 6.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 6.99685053853538  D:m=4,q=1,alpha=pi
+      x = 6.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 6.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 7.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 7.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 7.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 7.00314946146462  D:m=4,q=1,alpha=pi
+      x = 7.00419928195282  D:m=3,q=1,alpha=pi
+      x = 7.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 7.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 7.00629892292923  D:m=2,q=1,alpha=pi
+      x = 7.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 7.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 7.00944838439385  D:m=4,q=3,alpha=pi
+      x = 7.01259784585846  D:m=1,q=1,alpha=pi
+      x = 7.01259784585846  D:m=3,q=3,alpha=pi
+      x = 7.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 7.01889676878769  D:m=2,q=3,alpha=pi
+      x = 7.03779353757539  D:m=1,q=3,alpha=pi
+      x = 7.24055161560615  D:m=4,q=3,alpha=pi
+      x = 7.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 7.24685053853538  D:m=4,q=1,alpha=pi
+      x = 7.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 7.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 7.25314946146462  D:m=4,q=1,alpha=pi
+      x = 7.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 7.25944838439385  D:m=4,q=3,alpha=pi
+      x = 7.32073548747487  D:m=3,q=3,alpha=pi
+      x = 7.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 7.32913405138051  D:m=3,q=1,alpha=pi
+      x = 7.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 7.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 7.33753261528615  D:m=3,q=1,alpha=pi
+      x = 7.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 7.3459311791918  D:m=3,q=3,alpha=pi
+      x = 7.48110323121231  D:m=2,q=3,alpha=pi
+      x = 7.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 7.49055161560615  D:m=4,q=3,alpha=pi
+      x = 7.49370107707077  D:m=2,q=1,alpha=pi
+      x = 7.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 7.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 7.49685053853538  D:m=4,q=1,alpha=pi
+      x = 7.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 7.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 7.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 7.50314946146462  D:m=4,q=1,alpha=pi
+      x = 7.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 7.50629892292923  D:m=2,q=1,alpha=pi
+      x = 7.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 7.50944838439385  D:m=4,q=3,alpha=pi
+      x = 7.51889676878769  D:m=2,q=3,alpha=pi
+      x = 7.6540688208082  D:m=3,q=3,alpha=pi
+      x = 7.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 7.66246738471385  D:m=3,q=1,alpha=pi
+      x = 7.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 7.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 7.67086594861949  D:m=3,q=1,alpha=pi
+      x = 7.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 7.67926451252513  D:m=3,q=3,alpha=pi
+      x = 7.74055161560615  D:m=4,q=3,alpha=pi
+      x = 7.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 7.74685053853538  D:m=4,q=1,alpha=pi
+      x = 7.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 7.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 7.75314946146462  D:m=4,q=1,alpha=pi
+      x = 7.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 7.75944838439385  D:m=4,q=3,alpha=pi
+      x = 7.96220646242461  D:m=1,q=3,alpha=pi
+      x = 7.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 7.98110323121231  D:m=2,q=3,alpha=pi
+      x = 7.98740215414154  D:m=1,q=1,alpha=pi
+      x = 7.98740215414154  D:m=3,q=3,alpha=pi
+      x = 7.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 7.99055161560615  D:m=4,q=3,alpha=pi
+      x = 7.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 7.99370107707077  D:m=2,q=1,alpha=pi
+      x = 7.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 7.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 7.99580071804718  D:m=3,q=1,alpha=pi
+      x = 7.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 7.99685053853538  D:m=4,q=1,alpha=pi
+      x = 7.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 7.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 8.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 8.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 8.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 8.00314946146462  D:m=4,q=1,alpha=pi
+      x = 8.00419928195282  D:m=3,q=1,alpha=pi
+      x = 8.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 8.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 8.00629892292923  D:m=2,q=1,alpha=pi
+      x = 8.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 8.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 8.00944838439385  D:m=4,q=3,alpha=pi
+      x = 8.01259784585846  D:m=1,q=1,alpha=pi
+      x = 8.01259784585846  D:m=3,q=3,alpha=pi
+      x = 8.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 8.01889676878769  D:m=2,q=3,alpha=pi
+      x = 8.03779353757539  D:m=1,q=3,alpha=pi
+      x = 8.24055161560615  D:m=4,q=3,alpha=pi
+      x = 8.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 8.24685053853538  D:m=4,q=1,alpha=pi
+      x = 8.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 8.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 8.25314946146462  D:m=4,q=1,alpha=pi
+      x = 8.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 8.25944838439385  D:m=4,q=3,alpha=pi
+      x = 8.32073548747487  D:m=3,q=3,alpha=pi
+      x = 8.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 8.32913405138051  D:m=3,q=1,alpha=pi
+      x = 8.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 8.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 8.33753261528615  D:m=3,q=1,alpha=pi
+      x = 8.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 8.3459311791918  D:m=3,q=3,alpha=pi
+      x = 8.48110323121231  D:m=2,q=3,alpha=pi
+      x = 8.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 8.49055161560615  D:m=4,q=3,alpha=pi
+      x = 8.49370107707077  D:m=2,q=1,alpha=pi
+      x = 8.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 8.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 8.49685053853538  D:m=4,q=1,alpha=pi
+      x = 8.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 8.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 8.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 8.50314946146462  D:m=4,q=1,alpha=pi
+      x = 8.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 8.50629892292923  D:m=2,q=1,alpha=pi
+      x = 8.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 8.50944838439385  D:m=4,q=3,alpha=pi
+      x = 8.51889676878769  D:m=2,q=3,alpha=pi
+      x = 8.6540688208082  D:m=3,q=3,alpha=pi
+      x = 8.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 8.66246738471385  D:m=3,q=1,alpha=pi
+      x = 8.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 8.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 8.67086594861949  D:m=3,q=1,alpha=pi
+      x = 8.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 8.67926451252513  D:m=3,q=3,alpha=pi
+      x = 8.74055161560615  D:m=4,q=3,alpha=pi
+      x = 8.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 8.74685053853538  D:m=4,q=1,alpha=pi
+      x = 8.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 8.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 8.75314946146462  D:m=4,q=1,alpha=pi
+      x = 8.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 8.75944838439385  D:m=4,q=3,alpha=pi
+      x = 8.96220646242461  D:m=1,q=3,alpha=pi
+      x = 8.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 8.98110323121231  D:m=2,q=3,alpha=pi
+      x = 8.98740215414154  D:m=1,q=1,alpha=pi
+      x = 8.98740215414154  D:m=3,q=3,alpha=pi
+      x = 8.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 8.99055161560615  D:m=4,q=3,alpha=pi
+      x = 8.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 8.99370107707077  D:m=2,q=1,alpha=pi
+      x = 8.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 8.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 8.99580071804718  D:m=3,q=1,alpha=pi
+      x = 8.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 8.99685053853538  D:m=4,q=1,alpha=pi
+      x = 8.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 8.99842526926769  D:m=4,q=1,alpha=2pi
+      x = 9.00157473073231  D:m=4,q=1,alpha=2pi
+      x = 9.00209964097641  D:m=3,q=1,alpha=2pi
+      x = 9.00314946146462  D:m=2,q=1,alpha=2pi
+      x = 9.00314946146462  D:m=4,q=1,alpha=pi
+      x = 9.00419928195282  D:m=3,q=1,alpha=pi
+      x = 9.00472419219692  D:m=4,q=3,alpha=2pi
+      x = 9.00629892292923  D:m=1,q=1,alpha=2pi
+      x = 9.00629892292923  D:m=2,q=1,alpha=pi
+      x = 9.00629892292923  D:m=3,q=3,alpha=2pi
+      x = 9.00944838439385  D:m=2,q=3,alpha=2pi
+      x = 9.00944838439385  D:m=4,q=3,alpha=pi
+      x = 9.01259784585846  D:m=1,q=1,alpha=pi
+      x = 9.01259784585846  D:m=3,q=3,alpha=pi
+      x = 9.01889676878769  D:m=1,q=3,alpha=2pi
+      x = 9.01889676878769  D:m=2,q=3,alpha=pi
+      x = 9.03779353757539  D:m=1,q=3,alpha=pi
+      x = 9.24055161560615  D:m=4,q=3,alpha=pi
+      x = 9.24527580780308  D:m=4,q=3,alpha=2pi
+      x = 9.24685053853538  D:m=4,q=1,alpha=pi
+      x = 9.24842526926769  D:m=4,q=1,alpha=2pi
+      x = 9.25157473073231  D:m=4,q=1,alpha=2pi
+      x = 9.25314946146462  D:m=4,q=1,alpha=pi
+      x = 9.25472419219692  D:m=4,q=3,alpha=2pi
+      x = 9.25944838439385  D:m=4,q=3,alpha=pi
+      x = 9.32073548747487  D:m=3,q=3,alpha=pi
+      x = 9.3270344104041  D:m=3,q=3,alpha=2pi
+      x = 9.32913405138051  D:m=3,q=1,alpha=pi
+      x = 9.33123369235692  D:m=3,q=1,alpha=2pi
+      x = 9.33543297430974  D:m=3,q=1,alpha=2pi
+      x = 9.33753261528615  D:m=3,q=1,alpha=pi
+      x = 9.33963225626256  D:m=3,q=3,alpha=2pi
+      x = 9.3459311791918  D:m=3,q=3,alpha=pi
+      x = 9.48110323121231  D:m=2,q=3,alpha=pi
+      x = 9.49055161560615  D:m=2,q=3,alpha=2pi
+      x = 9.49055161560615  D:m=4,q=3,alpha=pi
+      x = 9.49370107707077  D:m=2,q=1,alpha=pi
+      x = 9.49527580780308  D:m=4,q=3,alpha=2pi
+      x = 9.49685053853538  D:m=2,q=1,alpha=2pi
+      x = 9.49685053853538  D:m=4,q=1,alpha=pi
+      x = 9.49842526926769  D:m=4,q=1,alpha=2pi
+      x = 9.50157473073231  D:m=4,q=1,alpha=2pi
+      x = 9.50314946146462  D:m=2,q=1,alpha=2pi
+      x = 9.50314946146462  D:m=4,q=1,alpha=pi
+      x = 9.50472419219692  D:m=4,q=3,alpha=2pi
+      x = 9.50629892292923  D:m=2,q=1,alpha=pi
+      x = 9.50944838439385  D:m=2,q=3,alpha=2pi
+      x = 9.50944838439385  D:m=4,q=3,alpha=pi
+      x = 9.51889676878769  D:m=2,q=3,alpha=pi
+      x = 9.6540688208082  D:m=3,q=3,alpha=pi
+      x = 9.66036774373744  D:m=3,q=3,alpha=2pi
+      x = 9.66246738471385  D:m=3,q=1,alpha=pi
+      x = 9.66456702569026  D:m=3,q=1,alpha=2pi
+      x = 9.66876630764308  D:m=3,q=1,alpha=2pi
+      x = 9.67086594861949  D:m=3,q=1,alpha=pi
+      x = 9.6729655895959  D:m=3,q=3,alpha=2pi
+      x = 9.67926451252513  D:m=3,q=3,alpha=pi
+      x = 9.74055161560615  D:m=4,q=3,alpha=pi
+      x = 9.74527580780308  D:m=4,q=3,alpha=2pi
+      x = 9.74685053853538  D:m=4,q=1,alpha=pi
+      x = 9.74842526926769  D:m=4,q=1,alpha=2pi
+      x = 9.75157473073231  D:m=4,q=1,alpha=2pi
+      x = 9.75314946146462  D:m=4,q=1,alpha=pi
+      x = 9.75472419219692  D:m=4,q=3,alpha=2pi
+      x = 9.75944838439385  D:m=4,q=3,alpha=pi
+      x = 9.96220646242461  D:m=1,q=3,alpha=pi
+      x = 9.98110323121231  D:m=1,q=3,alpha=2pi
+      x = 9.98110323121231  D:m=2,q=3,alpha=pi
+      x = 9.98740215414154  D:m=1,q=1,alpha=pi
+      x = 9.98740215414154  D:m=3,q=3,alpha=pi
+      x = 9.99055161560615  D:m=2,q=3,alpha=2pi
+      x = 9.99055161560615  D:m=4,q=3,alpha=pi
+      x = 9.99370107707077  D:m=1,q=1,alpha=2pi
+      x = 9.99370107707077  D:m=2,q=1,alpha=pi
+      x = 9.99370107707077  D:m=3,q=3,alpha=2pi
+      x = 9.99527580780308  D:m=4,q=3,alpha=2pi
+      x = 9.99580071804718  D:m=3,q=1,alpha=pi
+      x = 9.99685053853538  D:m=2,q=1,alpha=2pi
+      x = 9.99685053853538  D:m=4,q=1,alpha=pi
+      x = 9.99790035902359  D:m=3,q=1,alpha=2pi
+      x = 9.99842526926769  D:m=4,q=1,alpha=2pi
+  D: 720 Zentren in [1,10] -> Dichte 80.0 je Einheit (Vorab: 80)
+  PASS  a-D Dichte ~ 80 (+-3) 
+
+== b: Kontrollpunkt Wandkette x = 4 + c ==
+  x = 3.64021889900377   beta = 0.549417509080936   in A: True
+  Reste r_m(x) = m*x - round(m*x):
+    m=1: m*x = 3.640218899  r_m = -0.359781100996  |r_m| = 0.359781100996
+    m=2: m*x = 7.28043779801  r_m = 0.280437798008  |r_m| = 0.280437798008
+    m=3: m*x = 10.920656697  r_m = -0.0793433029887  |r_m| = 0.0793433029887
+    m=4: m*x = 14.560875596  r_m = -0.439124403985  |r_m| = 0.439124403985
+  B: |r_m| gegen 1/2 (Treffer wenn |r_m| >= 0,49):
+    m=1: |r_m| = 0.359781101  Abstand zu 1/2 = 0.140218899  Treffer: False
+    m=2: |r_m| = 0.280437798  Abstand zu 1/2 = 0.219562202  Treffer: False
+    m=4: |r_m| = 0.439124404  Abstand zu 1/2 = 0.06087559602  Treffer: False
+  C: x mod 3 = 0.640218899004; Abstand zu 1: 0.359781101, zu 2: 1.359781101; Treffer: False
+  C': |r_1| = 0.359781100996
+    alpha=pi  Ziel pi/4 : alpha*|r_1| = 1.130285664, Ziel 0.7853981634, Abstand in r_1 = 0.109781101  Treffer: False
+    alpha=pi  Ziel pi/6 : alpha*|r_1| = 1.130285664, Ziel 0.5235987756, Abstand in r_1 = 0.1931144343  Treffer: False
+    alpha=pi  Ziel pi/12: alpha*|r_1| = 1.130285664, Ziel 0.2617993878, Abstand in r_1 = 0.2764477677  Treffer: False
+    alpha=2pi Ziel pi/4 : alpha*|r_1| = 2.260571328, Ziel 0.7853981634, Abstand in r_1 = 0.234781101  Treffer: False
+    alpha=2pi Ziel pi/6 : alpha*|r_1| = 2.260571328, Ziel 0.5235987756, Abstand in r_1 = 0.2764477677  Treffer: False
+    alpha=2pi Ziel pi/12: alpha*|r_1| = 2.260571328, Ziel 0.2617993878, Abstand in r_1 = 0.3181144343  Treffer: False
+  D: alpha*|r_m| gegen q*phi (relative Abweichung, Treffer wenn <= 1 %):
+    m=1 alpha=pi  q=1: alpha*|r_m| = 1.130285664  q*phi = 0.0395773  rel = 27.5589
+    m=1 alpha=pi  q=3: alpha*|r_m| = 1.130285664  q*phi = 0.1187319  rel = 8.51965
+    m=1 alpha=2pi q=1: alpha*|r_m| = 2.260571328  q*phi = 0.0395773  rel = 56.1179
+    m=1 alpha=2pi q=3: alpha*|r_m| = 2.260571328  q*phi = 0.1187319  rel = 18.0393
+    m=2 alpha=pi  q=1: alpha*|r_m| = 0.881021326  q*phi = 0.0395773  rel = 21.2608
+    m=2 alpha=pi  q=3: alpha*|r_m| = 0.881021326  q*phi = 0.1187319  rel = 6.42026
+    m=2 alpha=2pi q=1: alpha*|r_m| = 1.762042652  q*phi = 0.0395773  rel = 43.5215
+    m=2 alpha=2pi q=3: alpha*|r_m| = 1.762042652  q*phi = 0.1187319  rel = 13.8405
+    m=3 alpha=pi  q=1: alpha*|r_m| = 0.2492643378  q*phi = 0.0395773  rel = 5.29816
+    m=3 alpha=pi  q=3: alpha*|r_m| = 0.2492643378  q*phi = 0.1187319  rel = 1.09939
+    m=3 alpha=2pi q=1: alpha*|r_m| = 0.4985286756  q*phi = 0.0395773  rel = 11.5963
+    m=3 alpha=2pi q=3: alpha*|r_m| = 0.4985286756  q*phi = 0.1187319  rel = 3.19878
+    m=4 alpha=pi  q=1: alpha*|r_m| = 1.379550002  q*phi = 0.0395773  rel = 33.8571
+    m=4 alpha=pi  q=3: alpha*|r_m| = 1.379550002  q*phi = 0.1187319  rel = 10.619
+    m=4 alpha=2pi q=1: alpha*|r_m| = 2.759100003  q*phi = 0.0395773  rel = 68.7142
+    m=4 alpha=2pi q=3: alpha*|r_m| = 2.759100003  q*phi = 0.1187319  rel = 22.2381
+  naechste D-Ablesung: m=3 alpha=pi q=3  rel = 1.09939
+  E: r_1(x) = -0.359781100996 != 0 -> True
+  PASS  b-E Kettenpunkt: Naht fuegt ein (r_1 != 0) 
+
+== c: Fenster A: Teilintervalle mit weiterer Ablesung ==
+  Fenster x in [3.63781876387, 3.6425228113], beta in [0.54907, 0.54978]
+  Schnitt jeder weiteren Ablesung (B, C, C', D) mit dem Fenster (Intervalle, exakt):
+    (keine weitere Ablesung schneidet das Fenster)
+  nahe Zentren (Abstand zum Fenster) je Ablesung, falls kein Schnitt:
+    B: naechstes Zentrum B:m=4 bei x = 3.625, Abstand zum Fenster 0.012818764
+    C: naechstes Zentrum C:x=4 bei x = 4.0, Abstand zum Fenster 0.35747719
+    C': naechstes Zentrum C':alpha=pi,ang=pi/4 bei x = 3.75, Abstand zum Fenster 0.10747719
+    D: naechstes Zentrum D:m=3,q=3,alpha=pi bei x = 3.65406882081, Abstand zum Fenster 0.01154601
+  Teilstuecke im Fenster mit mindestens zwei Problemen erfuellt (A + weitere): 0
+  hoechste Zahl erfuellter Probleme im Fenster: 1
+
+== d: das x in [1,10] mit den meisten der vier Zahlen-Probleme (OP1: A; OP2: B; OP3: C oder C'; OP4: D) ==
+  hoechste Trefferzahl (exakt, an allen Intervallgrenzen und in allen Teilsegmenten): 3
+  Anzahl Teilintervalle mit Trefferzahl 3: 108
+    x in [1.24522856588111, 1.24532304972505] Breite 9.4484e-5 beta=2/x in [1.606009, 1.6061308]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [1.24681904392074, 1.24688203315003] Breite 6.2989e-5 beta=2/x in [1.604001, 1.604082]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [1.24840952196037, 1.24844101657502] Breite 3.1495e-5 beta=2/x in [1.601998, 1.6020384]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [1.25155898342498, 1.25159047803963] Breite 3.1495e-5 beta=2/x in [1.5979668, 1.598007]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [1.25311796684997, 1.25318095607926] Breite 6.2989e-5 beta=2/x in [1.5959387, 1.5960189]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [1.25467695027495, 1.25477143411889] Breite 9.4484e-5 beta=2/x in [1.5939158, 1.5940358]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [1.74522856588111, 1.74532304972505] Breite 9.4484e-5 beta=2/x in [1.1459197, 1.1459817]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [1.74681904392074, 1.74688203315003] Breite 6.2989e-5 beta=2/x in [1.144897, 1.1449383]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [1.74840952196037, 1.74844101657502] Breite 3.1495e-5 beta=2/x in [1.1438762, 1.1438968]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [1.75155898342498, 1.75159047803963] Breite 3.1495e-5 beta=2/x in [1.1418194, 1.1418399]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [1.75311796684997, 1.75318095607926] Breite 6.2989e-5 beta=2/x in [1.1407836, 1.1408245]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [1.75467695027495, 1.75477143411889] Breite 9.4484e-5 beta=2/x in [1.1397496, 1.1398109]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [2.24522856588111, 2.24532304972505] Breite 9.4484e-5 beta=2/x in [0.89074042, 0.89077791]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [2.24681904392074, 2.24688203315003] Breite 6.2989e-5 beta=2/x in [0.89012239, 0.89014734]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [2.24840952196037, 2.24844101657502] Breite 3.1495e-5 beta=2/x in [0.88950521, 0.88951767]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [2.25155898342498, 2.25159047803963] Breite 3.1495e-5 beta=2/x in [0.888261, 0.88827342]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [2.25311796684997, 2.25318095607926] Breite 6.2989e-5 beta=2/x in [0.88763399, 0.8876588]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [2.25467695027495, 2.25477143411889] Breite 9.4484e-5 beta=2/x in [0.88700787, 0.88704504]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [2.74522856588111, 2.74532304972505] Breite 9.4484e-5 beta=2/x in [0.72851171, 0.72853679]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [2.74681904392074, 2.74688203315003] Breite 6.2989e-5 beta=2/x in [0.72809825, 0.72811495]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [2.74840952196037, 2.74844101657502] Breite 3.1495e-5 beta=2/x in [0.72768525, 0.72769359]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [2.75155898342498, 2.75159047803963] Breite 3.1495e-5 beta=2/x in [0.72685235, 0.72686067]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [2.75311796684997, 2.75318095607926] Breite 6.2989e-5 beta=2/x in [0.72643245, 0.72644907]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [2.75467695027495, 2.75477143411889] Breite 9.4484e-5 beta=2/x in [0.72601305, 0.72603795]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [3.24522856588111, 3.24532304972505] Breite 9.4484e-5 beta=2/x in [0.61627147, 0.61628941]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [3.24681904392074, 3.24688203315003] Breite 6.2989e-5 beta=2/x in [0.61597557, 0.61598752]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [3.24840952196037, 3.24844101657502] Breite 3.1495e-5 beta=2/x in [0.61567995, 0.61568592]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [3.25155898342498, 3.25159047803963] Breite 3.1495e-5 beta=2/x in [0.61508361, 0.61508956]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [3.25311796684997, 3.25318095607926] Breite 6.2989e-5 beta=2/x in [0.61478289, 0.6147948]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [3.25467695027495, 3.25477143411889] Breite 9.4484e-5 beta=2/x in [0.61448247, 0.61450031]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [3.74522856588111, 3.74532304972505] Breite 9.4484e-5 beta=2/x in [0.53399933, 0.5340128]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [3.74681904392074, 3.74688203315003] Breite 6.2989e-5 beta=2/x in [0.53377715, 0.53378612]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [3.74840952196037, 3.74844101657502] Breite 3.1495e-5 beta=2/x in [0.53355515, 0.53355963]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [3.75155898342498, 3.75159047803963] Breite 3.1495e-5 beta=2/x in [0.53310723, 0.5331117]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [3.75311796684997, 3.75318095607926] Breite 6.2989e-5 beta=2/x in [0.53288131, 0.53289026]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [3.75467695027495, 3.75477143411889] Breite 9.4484e-5 beta=2/x in [0.53265559, 0.532669]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [4.24522856588111, 4.24532304972505] Breite 9.4484e-5 beta=2/x in [0.47110667, 0.47111715]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [4.24681904392074, 4.24688203315003] Breite 6.2989e-5 beta=2/x in [0.47093373, 0.47094072]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [4.24840952196037, 4.24844101657502] Breite 3.1495e-5 beta=2/x in [0.47076092, 0.47076441]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [4.25155898342498, 4.25159047803963] Breite 3.1495e-5 beta=2/x in [0.47041219, 0.47041568]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [4.25311796684997, 4.25318095607926] Breite 6.2989e-5 beta=2/x in [0.47023628, 0.47024325]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [4.25467695027495, 4.25477143411889] Breite 9.4484e-5 beta=2/x in [0.4700605, 0.47007094]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [4.74522856588111, 4.74532304972505] Breite 9.4484e-5 beta=2/x in [0.42146762, 0.42147601]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [4.74681904392074, 4.74688203315003] Breite 6.2989e-5 beta=2/x in [0.4213292, 0.42133479]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [4.74840952196037, 4.74844101657502] Breite 3.1495e-5 beta=2/x in [0.42119087, 0.42119366]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [4.75155898342498, 4.75159047803963] Breite 3.1495e-5 beta=2/x in [0.42091169, 0.42091448]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [4.75311796684997, 4.75318095607926] Breite 6.2989e-5 beta=2/x in [0.42077085, 0.42077643]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [4.75467695027495, 4.75477143411889] Breite 9.4484e-5 beta=2/x in [0.4206301, 0.42063846]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [5.24522856588111, 5.24532304972505] Breite 9.4484e-5 beta=2/x in [0.38129205, 0.38129892]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [5.24681904392074, 5.24688203315003] Breite 6.2989e-5 beta=2/x in [0.38117876, 0.38118334]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [5.24840952196037, 5.24844101657502] Breite 3.1495e-5 beta=2/x in [0.38106554, 0.38106782]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [5.25155898342498, 5.25159047803963] Breite 3.1495e-5 beta=2/x in [0.38083701, 0.38083929]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [5.25311796684997, 5.25318095607926] Breite 6.2989e-5 beta=2/x in [0.3807217, 0.38072627]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [5.25467695027495, 5.25477143411889] Breite 9.4484e-5 beta=2/x in [0.38060647, 0.38061331]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [5.74522856588111, 5.74532304972505] Breite 9.4484e-5 beta=2/x in [0.34810923, 0.34811496]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [5.74681904392074, 5.74688203315003] Breite 6.2989e-5 beta=2/x in [0.3480148, 0.34801861]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [5.74840952196037, 5.74844101657502] Breite 3.1495e-5 beta=2/x in [0.34792042, 0.34792232]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [5.75155898342498, 5.75159047803963] Breite 3.1495e-5 beta=2/x in [0.3477299, 0.34773181]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [5.75311796684997, 5.75318095607926] Breite 6.2989e-5 beta=2/x in [0.34763377, 0.34763758]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [5.75467695027495, 5.75477143411889] Breite 9.4484e-5 beta=2/x in [0.3475377, 0.3475434]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [6.24522856588111, 6.24532304972505] Breite 9.4484e-5 beta=2/x in [0.32023964, 0.32024448]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [6.24681904392074, 6.24688203315003] Breite 6.2989e-5 beta=2/x in [0.32015972, 0.32016295]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [6.24840952196037, 6.24844101657502] Breite 3.1495e-5 beta=2/x in [0.32007984, 0.32008145]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [6.25155898342498, 6.25159047803963] Breite 3.1495e-5 beta=2/x in [0.31991859, 0.3199202]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [6.25311796684997, 6.25318095607926] Breite 6.2989e-5 beta=2/x in [0.31983722, 0.31984044]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [6.25467695027495, 6.25477143411889] Breite 9.4484e-5 beta=2/x in [0.31975589, 0.31976072]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [6.74522856588111, 6.74532304972505] Breite 9.4484e-5 beta=2/x in [0.29650174, 0.29650589]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [6.74681904392074, 6.74688203315003] Breite 6.2989e-5 beta=2/x in [0.29643323, 0.29643599]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [6.74840952196037, 6.74844101657502] Breite 3.1495e-5 beta=2/x in [0.29636474, 0.29636613]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [6.75155898342498, 6.75159047803963] Breite 3.1495e-5 beta=2/x in [0.2962265, 0.29622788]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [6.75311796684997, 6.75318095607926] Breite 6.2989e-5 beta=2/x in [0.29615673, 0.29615949]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [6.75467695027495, 6.75477143411889] Breite 9.4484e-5 beta=2/x in [0.296087, 0.29609114]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [7.24522856588111, 7.24532304972505] Breite 9.4484e-5 beta=2/x in [0.27604014, 0.27604374]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [7.24681904392074, 7.24688203315003] Breite 6.2989e-5 beta=2/x in [0.27598076, 0.27598316]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [7.24840952196037, 7.24844101657502] Breite 3.1495e-5 beta=2/x in [0.2759214, 0.2759226]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [7.25155898342498, 7.25159047803963] Breite 3.1495e-5 beta=2/x in [0.27580156, 0.27580276]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [7.25311796684997, 7.25318095607926] Breite 6.2989e-5 beta=2/x in [0.27574109, 0.27574348]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [7.25467695027495, 7.25477143411889] Breite 9.4484e-5 beta=2/x in [0.27568064, 0.27568423]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [7.74522856588111, 7.74532304972505] Breite 9.4484e-5 beta=2/x in [0.25822035, 0.2582235]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [7.74681904392074, 7.74688203315003] Breite 6.2989e-5 beta=2/x in [0.25816838, 0.25817048]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [7.74840952196037, 7.74844101657502] Breite 3.1495e-5 beta=2/x in [0.25811644, 0.25811749]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [7.75155898342498, 7.75159047803963] Breite 3.1495e-5 beta=2/x in [0.25801157, 0.25801261]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [7.75311796684997, 7.75318095607926] Breite 6.2989e-5 beta=2/x in [0.25795864, 0.25796073]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [7.75467695027495, 7.75477143411889] Breite 9.4484e-5 beta=2/x in [0.25790573, 0.25790887]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [8.24522856588111, 8.24532304972505] Breite 9.4484e-5 beta=2/x in [0.24256175, 0.24256453]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [8.24681904392074, 8.24688203315003] Breite 6.2989e-5 beta=2/x in [0.2425159, 0.24251775]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [8.24840952196037, 8.24844101657502] Breite 3.1495e-5 beta=2/x in [0.24247006, 0.24247099]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [8.25155898342498, 8.25159047803963] Breite 3.1495e-5 beta=2/x in [0.24237752, 0.24237844]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [8.25311796684997, 8.25318095607926] Breite 6.2989e-5 beta=2/x in [0.24233081, 0.24233266]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [8.25467695027495, 8.25477143411889] Breite 9.4484e-5 beta=2/x in [0.24228412, 0.24228689]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [8.74522856588111, 8.74532304972505] Breite 9.4484e-5 beta=2/x in [0.22869367, 0.22869614]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [8.74681904392074, 8.74688203315003] Breite 6.2989e-5 beta=2/x in [0.22865291, 0.22865455]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [8.74840952196037, 8.74844101657502] Breite 3.1495e-5 beta=2/x in [0.22861216, 0.22861298]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [8.75155898342498, 8.75159047803963] Breite 3.1495e-5 beta=2/x in [0.22852989, 0.22853071]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [8.75311796684997, 8.75318095607926] Breite 6.2989e-5 beta=2/x in [0.22848836, 0.22849001]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [8.75467695027495, 8.75477143411889] Breite 9.4484e-5 beta=2/x in [0.22844685, 0.22844932]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [9.24522856588111, 9.24532304972505] Breite 9.4484e-5 beta=2/x in [0.21632559, 0.2163278]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [9.24681904392074, 9.24688203315003] Breite 6.2989e-5 beta=2/x in [0.21628912, 0.2162906]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [9.24840952196037, 9.24844101657502] Breite 3.1495e-5 beta=2/x in [0.21625266, 0.2162534]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [9.25155898342498, 9.25159047803963] Breite 3.1495e-5 beta=2/x in [0.21617905, 0.21617978]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [9.25311796684997, 9.25318095607926] Breite 6.2989e-5 beta=2/x in [0.21614189, 0.21614336]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [9.25467695027495, 9.25477143411889] Breite 9.4484e-5 beta=2/x in [0.21610474, 0.21610695]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [9.74522856588111, 9.74532304972505] Breite 9.4484e-5 beta=2/x in [0.20522665, 0.20522864]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+    x in [9.74681904392074, 9.74688203315003] Breite 6.2989e-5 beta=2/x in [0.20519382, 0.20519515]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [9.74840952196037, 9.74844101657502] Breite 3.1495e-5 beta=2/x in [0.20516101, 0.20516167]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [9.75155898342498, 9.75159047803963] Breite 3.1495e-5 beta=2/x in [0.20509475, 0.20509541]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=2pi
+    x in [9.75311796684997, 9.75318095607926] Breite 6.2989e-5 beta=2/x in [0.2050613, 0.20506263]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=1,alpha=pi
+    x in [9.75467695027495, 9.75477143411889] Breite 9.4484e-5 beta=2/x in [0.20502787, 0.20502985]  Probleme ['OP2', 'OP3', 'OP4']  Ablesungen: B:m=2, C':alpha=pi,ang=pi/4, D:m=4,q=3,alpha=2pi
+  exaktes Mass je Trefferzahl in [1,10]:
+    Trefferzahl 0: Mass 6.765234803  Anteil 0.75169276
+    Trefferzahl 1: Mass 1.92772753  Anteil 0.21419195
+    Trefferzahl 2: Mass 0.3002348301  Anteil 0.033359426
+    Trefferzahl 3: Mass 0.006802836764  Anteil 0.00075587075
+  ZUSATZ (nicht in der Vorab-Notiz): hoechste Trefferzahl mit Toleranz 0 an den exakten D-/B-/C'-/C-Zentren (A nur im Fenster):
+    hoechste Trefferzahl exakt (Toleranz 0): 2
+      x = 1.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 1.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 1.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 1.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 1.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 1.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 1.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 1.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 2.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 2.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 2.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 2.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 2.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 2.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 2.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 2.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 3.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 3.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 3.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 3.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 3.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 3.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 3.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 3.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 4.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 4.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 4.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 4.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 4.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 4.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 4.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 4.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 5.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 5.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 5.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 5.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 5.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 5.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 5.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 5.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 6.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 6.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 6.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 6.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 6.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 6.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 6.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 6.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 7.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 7.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 7.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 7.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 7.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 7.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 7.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 7.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 8.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 8.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 8.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 8.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 8.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 8.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 8.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 8.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 9.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 9.125 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 9.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 9.25 B:m=2, C':alpha=pi,ang=pi/4
+      x = 9.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 9.75 B:m=2, C':alpha=pi,ang=pi/4
+      x = 9.875 B:m=4, C':alpha=2pi,ang=pi/4
+      x = 9.875 B:m=4, C':alpha=2pi,ang=pi/4
+  Raster: 9 000 001 Punkte (Schritt 1e-6) in [1,10], Trefferzahl je Problem nach Union-Intervallen (float64)
+    Raster-Maximum der Trefferzahl: 3; Punkte mit Maximum: 6840
+    Rasteranteil Trefferzahl 0: 0.75168658
+    Rasteranteil Trefferzahl 1: 0.21419087
+    Rasteranteil Trefferzahl 2: 0.03336255
+    Rasteranteil Trefferzahl 3: 0.00076000
+    Rasteranteil Trefferzahl 4: 0.00000000
+  PASS  d-Raster: Raster-Maximum = exaktes Maximum (3 vs 3)
+    Rasterpunkte mit Maximum: 6840 (erste 1.245229, letzte 9.754771)
+  ZUSATZ: E (r_1 != 0) auf den Maximalintervallen:
+    x in [1.245228566, 1.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.246819044, 1.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.248409522, 1.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.251558983, 1.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.253117967, 1.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.25467695, 1.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.745228566, 1.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.746819044, 1.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.748409522, 1.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.751558983, 1.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.753117967, 1.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [1.75467695, 1.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.245228566, 2.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.246819044, 2.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.248409522, 2.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.251558983, 2.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.253117967, 2.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.25467695, 2.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.745228566, 2.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.746819044, 2.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.748409522, 2.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.751558983, 2.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.753117967, 2.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [2.75467695, 2.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.245228566, 3.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.246819044, 3.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.248409522, 3.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.251558983, 3.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.253117967, 3.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.25467695, 3.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.745228566, 3.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.746819044, 3.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.748409522, 3.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.751558983, 3.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.753117967, 3.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [3.75467695, 3.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.245228566, 4.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.246819044, 4.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.248409522, 4.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.251558983, 4.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.253117967, 4.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.25467695, 4.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.745228566, 4.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.746819044, 4.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.748409522, 4.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.751558983, 4.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.753117967, 4.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [4.75467695, 4.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.245228566, 5.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.246819044, 5.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.248409522, 5.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.251558983, 5.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.253117967, 5.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.25467695, 5.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.745228566, 5.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.746819044, 5.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.748409522, 5.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.751558983, 5.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.753117967, 5.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [5.75467695, 5.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.245228566, 6.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.246819044, 6.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.248409522, 6.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.251558983, 6.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.253117967, 6.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.25467695, 6.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.745228566, 6.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.746819044, 6.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.748409522, 6.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.751558983, 6.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.753117967, 6.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [6.75467695, 6.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.245228566, 7.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.246819044, 7.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.248409522, 7.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.251558983, 7.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.253117967, 7.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.25467695, 7.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.745228566, 7.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.746819044, 7.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.748409522, 7.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.751558983, 7.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.753117967, 7.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [7.75467695, 7.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.245228566, 8.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.246819044, 8.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.248409522, 8.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.251558983, 8.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.253117967, 8.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.25467695, 8.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.745228566, 8.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.746819044, 8.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.748409522, 8.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.751558983, 8.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.753117967, 8.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [8.75467695, 8.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.245228566, 9.24532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.246819044, 9.246882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.248409522, 9.248441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.251558983, 9.251590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.253117967, 9.253180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.25467695, 9.254771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.745228566, 9.74532305]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.746819044, 9.746882033]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.748409522, 9.748441017]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.751558983, 9.751590478]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.753117967, 9.753180956]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+    x in [9.75467695, 9.754771434]: enthaelt ganze Zahlen [] -> E erfuellt ueberall
+
+== e: je Problem die zu 4 + c naechste Loesung ==
+  4 + c = 3.64021889900377
+  OP1 (A): 4+c liegt im Fenster, Abstand 0 (Fenstermitte 3.64017078758, Abstand 4.811142e-5)
+  OP2 (B): naechste exakte Loesung B:m=4 bei x = 3.625 (beta = 0.5517241379), Abstand 0.015218899
+  OP3 (C): naechste exakte Loesung C:x=4 bei x = 4.0 (beta = 0.5), Abstand 0.359781101
+  OP3 (C'): naechste exakte Loesung C':alpha=pi,ang=pi/4 bei x = 3.75 (beta = 0.5333333333), Abstand 0.109781101
+  OP3 insgesamt (C oder C'): C':alpha=pi,ang=pi/4 bei x = 3.75, Abstand 0.109781101
+  OP4 (D): naechste exakte Loesung D:m=3,q=3,alpha=pi bei x = 3.6540688208082 (beta = 0.5473350662), Abstand 0.0138499218
+  ZUSATZ: Abstand von 4+c zum naechsten Toleranzintervall OP2: 0.012718899
+  ZUSATZ: Abstand von 4+c zum naechsten Toleranzintervall OP3: 0.099781101
+  ZUSATZ: Abstand von 4+c zum naechsten Toleranzintervall OP4: 0.013723943
+  OP5 (E): r_1(4+c) != 0, erfuellt (Abstand 0 zu einer ganzen Zahl: 0.359781101)
+
+== f: Zufallserwartung (Seed 565, 10^6 gleichverteilte x je Bereich) ==
+  Fenster: Trefferzahl-Anteile (A immer erfuellt): 1: 1.000000, 2: 0.000000, 3: 0.000000, 4: 0.000000
+  Fenster: bester Fund (exakt) = 1; Anteil der Zufalls-x mit >= 1: 1.000000
+  Fenster: Anteil mit A und mindestens einer weiteren Ablesung (Trefferzahl >= 2): 0.000000
+    Fenster Anteil Trefferzahl >= 2: 0.000000
+    Fenster Anteil Trefferzahl >= 3: 0.000000
+    Fenster Anteil Trefferzahl >= 4: 0.000000
+  [1,10]: Trefferzahl-Anteile: 0: 0.752592, 1: 0.213593, 2: 0.033031, 3: 0.000784, 4: 0.000000
+  [1,10]: bester Fund (exakt) = 3; Anteil der Zufalls-x mit >= 3: 0.000784
+    [1,10] Anteil Trefferzahl >= 1: 0.247408
+    [1,10] Anteil Trefferzahl >= 2: 0.033815
+    [1,10] Anteil Trefferzahl >= 3: 0.000784
+    [1,10] Anteil Trefferzahl >= 4: 0.000000
+  exakt (Mass): Fenster Anteil >= 2: 0.0; >= 1: 1.0; [1,10] Anteil >= 3: 0.00075587075
+  PASS  f-Fenster Zufall >=2 = exakt (5 sigma) 
+  PASS  f-[1,10] Zufall >= best = exakt (5 sigma) 
+  erwartete Zahl exakter D-Loesungen im Fenster = Dichte x Breite = 80 x 0.00470405 = 0.376324 (mit gezaehlter Dichte 80.0: 0.376324); tatsaechlich gezaehlt: 0
+  ZUSATZ: erwartete Trefferzahl je Ablesung = Anteil der Toleranzintervalle auf [1,10] (Unabhaengigkeit angenommen):
+    OP1: Anteil 0.000523
+    OP2: Anteil 0.060000
+    OP3: Anteil 0.213333
+    OP4: Anteil 0.009322
+
+== Ergebnis Selbstkontrollen: PASS 14, FAIL 1 ==
