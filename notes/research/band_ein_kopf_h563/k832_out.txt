@@ -1,0 +1,170 @@
+# RAM vor dem Lauf (free -g): gesamt 15 GB, frei 15 GB, verfuegbar 15 GB
+
+=== Teil a: Zellen je Ring, Versatz, Rueckkehr ===
+   tau0 = -2.2605713275803962793, c = tau0/(2 pi) = -0.35978110099622825893, 4 + c = 3.6402188990037717411
+[PASS] a1 cos(tau0) = -7/11 exakt (sympy) cos = cos(2*atan(3*sqrt(2)/2))
+[PASS] a1b numerisch cos(tau0) = -7/11 (mpmath, 50 Stellen) 
+[PASS] a2 Zellen je Ring bei a = pi: k + s c; (4,+1) = 3,6402189... 4+c = 3.640218899
+[PASS] a3 Versatz nach m Umlaeufen = dist(m c, Z), unabhaengig von k und s (k=1..9, s=+-1, m=1..40) max Abweichung 6.2e-49
+   Kettenbruch 4 + c = [3, 1, 1, 1, 3, 1, 1, 6, 1, 2]
+   Naeherungsbrueche p/q (q = Zahl der Umlaeufe m, p = Schritte N):
+      3/1  Versatz |p - q(4+c)| = 0.640219 Zellen
+      4/1  Versatz |p - q(4+c)| = 0.359781 Zellen
+      7/2  Versatz |p - q(4+c)| = 0.280438 Zellen
+      11/3  Versatz |p - q(4+c)| = 0.0793433 Zellen
+      40/11  Versatz |p - q(4+c)| = 0.0424079 Zellen
+      51/14  Versatz |p - q(4+c)| = 0.0369354 Zellen
+      91/25  Versatz |p - q(4+c)| = 0.00547248 Zellen
+      597/164  Versatz |p - q(4+c)| = 0.00410056 Zellen
+      688/189  Versatz |p - q(4+c)| = 0.00137191 Zellen
+      1973/542  Versatz |p - q(4+c)| = 0.00135674 Zellen
+[PASS] a4a Naeherungsbruch p/q: |p/q - (4+c)| < 1/q^2 (letzter von 10) 
+   Rueckkehr Kette (4,+1): N <= 400, Versatz < 0.1 Zellen: 21 Faelle
+      N    m   m mod 4  m mod 2  Versatz (Zellen)
+       11    3   3        1      0.079343303
+       40   11   3        1      0.042407889
+       51   14   2        0      0.036935414
+       80   22   2        0      0.084815778
+       91   25   1        1      0.0054724751
+      102   28   0        0      0.073870828
+      131   36   0        0      0.047880364
+      142   39   3        1      0.031462939
+      171   47   3        1      0.090288253
+      182   50   2        0      0.01094495
+      193   53   1        1      0.068398353
+      222   61   1        1      0.053352839
+      233   64   0        0      0.025990464
+      262   72   0        0      0.095760728
+      273   75   3        1      0.016417425
+      284   78   2        0      0.062925878
+      313   86   2        0      0.058825314
+      324   89   1        1      0.020517989
+      335   92   0        0      0.099861292
+      364  100   0        0      0.0218899
+      375  103   3        1      0.057453403
+   erste Rueckkehr mit m = 0 mod 4: (102, 28, '0.0738708')
+   erste Rueckkehr mit m = 0 mod 2: (51, 14, '0.0369354')
+[PASS] a4b Naeherungsbrueche mit Versatz < 0,1 und N <= 400 stehen mit (N, m) = (p, q) in der Rueckkehr-Liste 
+   Lagen N*pi mod L fuer N=0..99: verschiedene Lueckenlaengen (Zellen): ['0.005472475094', '0.03693541395', '0.04240788904']
+[PASS] a5 Drei-Luecken-Struktur: <= 3 verschiedene Lueckenlaengen Zahl = 3
+[PASS] a5b Summe der Luecken = Ringlaenge 
+[PASS] a5c groesste Luecke = kleinste + mittlere (Drei-Luecken-Satz) 
+[KRITERIUM H563a] erfuellt (k-Unabhaengigkeit exakt, Rueckkehr-Tabelle, Drei-Luecken; zweites Werkzeug: k832b)
+
+=== Teil b: Zellenlaenge a, Gitter (k,s), Versatz v = |4L/a - N*| in Zellen ===
+   a = pi (3.1415927):  Minimum 0.439124 bei allen 18 (alle gleich);  (4,+1): N* = 15, v = 0.439124, Rang 1 von 18 (Rang 1 = kein Wert kleiner, bei Gleichstand alle Rang 1); alle 18 gleich: True
+      (1,+): N*=3 v=0.4391; (1,-): N*=5 v=0.4391; (2,+): N*=7 v=0.4391; (2,-): N*=9 v=0.4391; (3,+): N*=11 v=0.4391; (3,-): N*=13 v=0.4391; (4,+): N*=15 v=0.4391; (4,-): N*=17 v=0.4391; (5,+): N*=19 v=0.4391; (5,-): N*=21 v=0.4391; (6,+): N*=23 v=0.4391; (6,-): N*=25 v=0.4391; (7,+): N*=27 v=0.4391; (7,-): N*=29 v=0.4391; (8,+): N*=31 v=0.4391; (8,-): N*=33 v=0.4391; (9,+): N*=35 v=0.4391; (9,-): N*=37 v=0.4391
+[PASS] b1 a = pi: alle 18 Werte gleich (k und s fallen heraus) 
+      (4,+1) eindeutiges Minimum: False; unter 0,05: False
+   a = pi/2 (1.5707963):  Minimum 0.121751 bei allen 18 (alle gleich);  (4,+1): N* = 29, v = 0.121751, Rang 1 von 18 (Rang 1 = kein Wert kleiner, bei Gleichstand alle Rang 1); alle 18 gleich: True
+      (1,+): N*=5 v=0.1218; (1,-): N*=11 v=0.1218; (2,+): N*=13 v=0.1218; (2,-): N*=19 v=0.1218; (3,+): N*=21 v=0.1218; (3,-): N*=27 v=0.1218; (4,+): N*=29 v=0.1218; (4,-): N*=35 v=0.1218; (5,+): N*=37 v=0.1218; (5,-): N*=43 v=0.1218; (6,+): N*=45 v=0.1218; (6,-): N*=51 v=0.1218; (7,+): N*=53 v=0.1218; (7,-): N*=59 v=0.1218; (8,+): N*=61 v=0.1218; (8,-): N*=67 v=0.1218; (9,+): N*=69 v=0.1218; (9,-): N*=75 v=0.1218
+[PASS] b1 a = pi/2: alle 18 Werte gleich (k und s fallen heraus) 
+      (4,+1) eindeutiges Minimum: False; unter 0,05: False
+   a = 2pi (6.2831853):  Minimum 0.280438 bei allen 18 (alle gleich);  (4,+1): N* = 7, v = 0.280438, Rang 1 von 18 (Rang 1 = kein Wert kleiner, bei Gleichstand alle Rang 1); alle 18 gleich: True
+      (1,+): N*=1 v=0.2804; (1,-): N*=3 v=0.2804; (2,+): N*=3 v=0.2804; (2,-): N*=5 v=0.2804; (3,+): N*=5 v=0.2804; (3,-): N*=7 v=0.2804; (4,+): N*=7 v=0.2804; (4,-): N*=9 v=0.2804; (5,+): N*=9 v=0.2804; (5,-): N*=11 v=0.2804; (6,+): N*=11 v=0.2804; (6,-): N*=13 v=0.2804; (7,+): N*=13 v=0.2804; (7,-): N*=15 v=0.2804; (8,+): N*=15 v=0.2804; (8,-): N*=17 v=0.2804; (9,+): N*=17 v=0.2804; (9,-): N*=19 v=0.2804
+      (4,+1) eindeutiges Minimum: False; unter 0,05: False
+   a = 1 (1.0):  Minimum 0.00982226 bei [(8, 1)];  (4,+1): N* = 46, v = 0.25566, Rang 10 von 18 (Rang 1 = kein Wert kleiner, bei Gleichstand alle Rang 1); alle 18 gleich: False
+      (1,+): N*=8 v=0.04523; (1,-): N*=17 v=0.08751; (2,+): N*=21 v=0.3884; (2,-): N*=30 v=0.3461; (3,+): N*=33 v=0.178; (3,-): N*=42 v=0.2203; (4,+): N*=46 v=0.2557; (4,-): N*=55 v=0.2134; (5,+): N*=58 v=0.3107; (5,-): N*=67 v=0.353; (6,+): N*=71 v=0.1229; (6,-): N*=80 v=0.08063; (7,+): N*=83 v=0.4435; (7,-): N*=92 v=0.4857; (8,+): N*=96 v=0.009822; (8,-): N*=105 v=0.05211; (9,+): N*=109 v=0.4238; (9,-): N*=118 v=0.3815
+      (4,+1) eindeutiges Minimum: False; unter 0,05: False
+   a = 1/2 ln3 (0.54930614):  Minimum 0.0157433 bei [(2, -1)];  (4,+1): N* = 83, v = 0.276585, Rang 11 von 18 (Rang 1 = kein Wert kleiner, bei Gleichstand alle Rang 1); alle 18 gleich: False
+      (1,+): N*=15 v=0.3538; (1,-): N*=31 v=0.1074; (2,+): N*=38 v=0.477; (2,-): N*=54 v=0.01574; (3,+): N*=60 v=0.3998; (3,-): N*=77 v=0.1389; (4,+): N*=83 v=0.2766; (4,-): N*=100 v=0.2621; (5,+): N*=106 v=0.1534; (5,-): N*=123 v=0.3853; (6,+): N*=129 v=0.0302; (6,-): N*=145 v=0.4915; (7,+): N*=152 v=0.09299; (7,-): N*=168 v=0.3683; (8,+): N*=175 v=0.2162; (8,-): N*=191 v=0.2451; (9,+): N*=198 v=0.3394; (9,-): N*=214 v=0.1219
+      (4,+1) eindeutiges Minimum: False; unter 0,05: False
+   Zufallserwartung (5 Laengen, je 1/18 * P(v<0,05) = 0,1): 0.02778
+[KRITERIUM H563b] nicht erfuellt ((4,+1) eindeutiges Minimum UND v < 0,05 fuer mindestens ein a)
+
+=== Teil c: Automat, ein Kopf, Regel 110 (R110) und Kopierregel (KOP) ===
+   Parameter: nsub = 200 Stuetzpunkte je Zelle, Schwelle 0,5, 4000 Schritte, Kette 4Z = 14.5608756 Zellen
+   Fall | Start | Regel | verschiedene Bitfolgen | Durchlaeufe | Periode (Durchlaeufe) | waechst im letzten Viertel
+   Kette 4(4+c)  | S1 | R110 |    43 |  274 |    25 | ja
+   Kette 4(4+c)  | S1 | KOP  |     1 |  274 |     1 | nein
+   Ring 14       | S1 | R110 |    38 |  285 |    27 | nein
+   Ring 14       | S1 | KOP  |     1 |  285 |     1 | nein
+   Ring 15       | S1 | R110 |    40 |  266 |    28 | nein
+   Ring 15       | S1 | KOP  |     1 |  266 |     1 | nein
+   Spirale 14+n  | S1 | R110 |    76 |   76 | keine | ja
+   Spirale 14+n  | S1 | KOP  |    76 |   76 | keine | ja
+   Kette 4(4+c)  | S2 | R110 |    38 |  274 |     2 | ja
+   Kette 4(4+c)  | S2 | KOP  |     1 |  274 |     1 | nein
+   Ring 14       | S2 | R110 |    35 |  285 |    27 | nein
+   Ring 14       | S2 | KOP  |     1 |  285 |     1 | nein
+   Ring 15       | S2 | R110 |    37 |  266 |    28 | nein
+   Ring 15       | S2 | KOP  |     1 |  266 |     1 | nein
+   Spirale 14+n  | S2 | R110 |    76 |   76 | keine | ja
+   Spirale 14+n  | S2 | KOP  |    76 |   76 | keine | ja
+[PASS] c1 Ring 14, R110: periodisch (Periode vorhanden, Zahl <= 2^14) 
+[PASS] c2 Ring 15, R110: periodisch 
+[PASS] c3 Spirale: wachsende Bandlaenge liefert mehr Bitfolgen als Ring 14 (R110, S1) 
+[PASS] c4 Spirale waechst am Ende (R110, S1) 
+
+   Verlaengerter Zusatzlauf (nicht Teil der Vorab-Festlegung): 40000 Schritte, nsub 100, S1
+   Kette 4(4+c)  | S1 | R110 |    51 |  2747 |    25 | nein
+   Kette 4(4+c)  | S1 | KOP  |     1 |  2747 |     1 | nein
+   Ring 14       | S1 | R110 |    38 |  2857 |    27 | nein
+   Ring 14       | S1 | KOP  |     1 |  2857 |     1 | nein
+   Ring 15       | S1 | R110 |    40 |  2666 |    28 | nein
+   Ring 15       | S1 | KOP  |     1 |  2666 |     1 | nein
+   Spirale 14+n  | S1 | R110 |   269 |   269 | keine | ja
+   Spirale 14+n  | S1 | KOP  |   269 |   269 | keine | ja
+
+   Empfindlichkeit Kettenfall (S1): nsub in {100, 200, 400} x Schwelle {0.4, 0.5, 0.6}
+   nsub | Schwelle | Regel | verschiedene | Periode | waechst am Ende
+    100 | 0.4 | R110 |   13 |     3 | nein
+    100 | 0.4 | KOP  |    1 |     1 | nein
+    100 | 0.5 | R110 |   43 |    25 | ja
+    100 | 0.5 | KOP  |    1 |     1 | nein
+    100 | 0.6 | R110 |    1 |     1 | nein
+    100 | 0.6 | KOP  |    1 |     1 | nein
+    200 | 0.4 | R110 |   13 |     3 | nein
+    200 | 0.4 | KOP  |    1 |     1 | nein
+    200 | 0.5 | R110 |   43 |    25 | ja
+    200 | 0.5 | KOP  |    1 |     1 | nein
+    200 | 0.6 | R110 |    1 |     1 | nein
+    200 | 0.6 | KOP  |    1 |     1 | nein
+    400 | 0.4 | R110 |   13 |     3 | nein
+    400 | 0.4 | KOP  |    1 |     1 | nein
+    400 | 0.5 | R110 |   43 |    25 | ja
+    400 | 0.5 | KOP  |    1 |     1 | nein
+    400 | 0.6 | R110 |    1 |     1 | nein
+    400 | 0.6 | KOP  |    1 |     1 | nein
+[PASS] c5 Kontrolle: Wiederholung desselben Laufs ist deterministisch gleich 
+   Kette waechst am Ende (S1, nsub 200, Schwelle 0,5): R110 True, KOP False; Empfindlichkeit: Werte des Merkmals 'waechst' ueber alle 18 Faelle: [False, True]
+[KRITERIUM H563c (Kette waechst wie Spirale)] nicht erfuellt (sonst nicht erfuellt oder gemischt: Tabelle oben ist massgeblich, nicht geglaettet)
+
+=== Teil d (Bericht, kein Kriterium): a* = 4L/N = 4 pi (4+c)/N, N = 8..32, neben Bestandslaengen ===
+   N | a* | relative Abstaende |a*-r|/r zu: pi, pi/2, 2pi, 1, 1/2 ln3, 2pi/beta4, 4pi/beta4
+    8 | 5.7180425 | 0.82, 2.64, 0.0899, 4.72, 9.41, 0.5, 0.75
+    9 | 5.0827044 | 0.618, 2.24, 0.191, 4.08, 8.25, 0.556, 0.778
+   10 | 4.574434 | 0.456, 1.91, 0.272, 3.57, 7.33, 0.6, 0.8
+   11 | 4.1585763 | 0.324, 1.65, 0.338, 3.16, 6.57, 0.636, 0.818
+   12 | 3.8120283 | 0.213, 1.43, 0.393, 2.81, 5.94, 0.667, 0.833
+   13 | 3.5187954 | 0.12, 1.24, 0.44, 2.52, 5.41, 0.692, 0.846
+   14 | 3.2674528 | 0.0401, 1.08, 0.48, 2.27, 4.95, 0.714, 0.857
+   15 | 3.0496227 | 0.0293, 0.941, 0.515, 2.05, 4.55, 0.733, 0.867
+   16 | 2.8590212 | 0.0899, 0.82, 0.545, 1.86, 4.2, 0.75, 0.875
+   17 | 2.6908435 | 0.143, 0.713, 0.572, 1.69, 3.9, 0.765, 0.882
+   18 | 2.5413522 | 0.191, 0.618, 0.596, 1.54, 3.63, 0.778, 0.889
+   19 | 2.4075968 | 0.234, 0.533, 0.617, 1.41, 3.38, 0.789, 0.895
+   20 | 2.287217 | 0.272, 0.456, 0.636, 1.29, 3.16, 0.8, 0.9
+   21 | 2.1783019 | 0.307, 0.387, 0.653, 1.18, 2.97, 0.81, 0.905
+   22 | 2.0792882 | 0.338, 0.324, 0.669, 1.08, 2.79, 0.818, 0.909
+   23 | 1.9888843 | 0.367, 0.266, 0.683, 0.989, 2.62, 0.826, 0.913
+   24 | 1.9060142 | 0.393, 0.213, 0.697, 0.906, 2.47, 0.833, 0.917
+   25 | 1.8297736 | 0.418, 0.165, 0.709, 0.83, 2.33, 0.84, 0.92
+   26 | 1.7593977 | 0.44, 0.12, 0.72, 0.759, 2.2, 0.846, 0.923
+   27 | 1.6942348 | 0.461, 0.0786, 0.73, 0.694, 2.08, 0.852, 0.926
+   28 | 1.6337264 | 0.48, 0.0401, 0.74, 0.634, 1.97, 0.857, 0.929
+   29 | 1.577391 | 0.498, 0.0042, 0.749, 0.577, 1.87, 0.862, 0.931
+   30 | 1.5248113 | 0.515, 0.0293, 0.757, 0.525, 1.78, 0.867, 0.933
+   31 | 1.4756239 | 0.53, 0.0606, 0.765, 0.476, 1.69, 0.871, 0.935
+   32 | 1.4295106 | 0.545, 0.0899, 0.772, 0.43, 1.6, 0.875, 0.938
+   Naehen unter 1 % (nur genannt, keine Treffersuche): [(29, 'pi/2', '0.0042')]
+   Hinweis: N = 4 gaebe a* = pi(4+c) = 2pi/beta4 exakt (Ring in 4 Schritten) - Identitaet, kein Befund.
+[PASS] d1 N = 16 gibt a* = pi (4+c)/... Selbstkontrolle: a*(N=4) = 2pi/beta4 exakt 
+   Rueckkehr konjugierter Ring (4 - c) = 4.359781101: N <= 100, Versatz < 0.1 Zellen: 4 Faelle
+      N    m   m mod 4  m mod 2  Versatz (Zellen)
+       13    3   3        1      0.079343303
+       48   11   3        1      0.042407889
+       61   14   2        0      0.036935414
+       96   22   2        0      0.084815778
+
+# Zaehler: PASS 17, FAIL 0
