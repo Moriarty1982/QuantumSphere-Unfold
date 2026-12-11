@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · Seed-Liste: Bestandsaufnahme gegen das Register und Ordnung nach Art (k838) · Claude-Thread
+
+- **Modell:** Auswertung und Umordnung: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Auszüge (Register-Eingaben, Seed-Digest): Claude Sonnet (Subagenten). Tabelle: `llm/Modell-Einsatz.md`.
+- **Auftrag des Autors (11.12.2026):** Zahl der Input-Parameter und Setzungen auf ein Minimum bringen. **Erkundung ohne Vorab-Notiz**, Ordner `notes/research/seed_minimum_2026_12_11/` (PR #927 gemergt): frei stetig sind nur drei Messzahlen (φ, m_τ, Δm²₃₁; m_Z Einheit); Z1, Z2, Z4 sind feste Werte mit gesetzter Lesart; S10 benutzt keine Registerzeile; das Register hängt an 13 Prämissen ohne Seed-Nummer; k838: m_β mit den eigenen Winkeln des vollen Modells 8,826 statt 8,868 meV (keine Wolfram-Gegenprobe).
+- **Entscheidung des Autors (Karte, 11.12.2026): „Liste ganz neu ordnen“.** `Seed_Liste.md` hat oben den neuen Abschnitt „Ordnung nach Art“ (A Messzahlen, B Werte mit Lesart, C Bit, D Setzungen, P Prämissen P1–P13, Geltungsbereiche). Die alten Tabellen und das Änderungsprotokoll stehen unverändert darunter.
+- **Stand:** Kurzformel gleich (6 Zahlen, 1 Bit, 8 Setzungen), kein Eintrag gefallen, Register v5.13.0 unverändert, OP1 bis OP5 offen. Offen beim Autor: S10 aus dem Geltungsbereich nehmen; m_β und m_ββ im nächsten Register auf eigene Winkel umstellen. Vorgemerkt: Test H569 (k839) zur Anteils-Lesart hinter Z4 (Normierung der Ströme aus den Generationsfeldern, Vorwissen H255, H258, H261, H264, H293, H451). Vergeben: k838. Artikel nicht nachgezogen (kein neuer Befund zur Physik).
+
 ## 11.12.2026 · H565 (k834): Eine Viertelzelle je Umlauf bündelt OP2 und OP3, OP1 und φ nicht · Claude-Thread
 
 - **Modell:** Hypothese vor der Rechnung, Vorab-Notiz und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k834 und Notizen: Claude Sonnet (Subagenten). Tabelle: `llm/Modell-Einsatz.md`.
