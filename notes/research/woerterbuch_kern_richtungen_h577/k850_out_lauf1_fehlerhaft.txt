@@ -1,0 +1,71 @@
+# HINWEIS: fehlerhafter Lauf 1 (Abbruch): sympy-DomainMatrix konnte unvereinfachte Gauss-Zahlen (-294912*I*(2+2*I)) nicht umwandeln; behoben durch applyfunc(sp.expand) vor der Umwandlung.
+k850 - Test H577 (Woerterbuch von Kern und Richtungen zur Wand), numpy 2.5.3, sympy 1.14.0
+Freier Arbeitsspeicher (vor dem Lauf, /proc/meminfo): MemAvailable:   16038928 kB
+Seed: 850 (numpy default_rng, random)
+
+== Teil 0: Grunddaten ==
+   [PASS] 0.1 L8^2 = R8^2 = -1 (exakt, ganzzahlig)
+   [PASS] 0.2 [L8, R8] = 0
+   [PASS] 0.3 C^2 = 1; C antikommutiert mit L8 und mit R8
+   [PASS] 0.4 J_B^2 = X^2 = J_L^2 = 1; J_B, X, J_L paarweise vertauschbar; X = J_B J_L
+   [PASS] 0.5 J_L = -L8 R8 (da L8^-1 = -L8)
+   [PASS] 0.6 G = -L8/2 - R8 (halbzahlig), 2G ganzzahlig; G symmetrisch zu k840 numerisch gleich
+   Charakter-Sektoren (J_B, X) = (a,b): Rang {(1, 1): 1, (1, -1): 7, (-1, 1): 7, (-1, -1): 1}; Summe der Projektoren = 1: True
+   [PASS] 0.7 Charakter-Raenge {1, 1, 7, 7}
+   [PASS] 0.8 Kern span{e0,e8} ist invariant unter L8, R8, C, J_B, X, G (exakt)
+   [PASS] 0.9 Wand: i^2 = -1, j^2 = k^2 = +1, k = j i
+   [PASS] 0.10 L(x)^2, R(x)^2: L(i)^2 = R(i)^2 = -1, L(j)^2 = R(j)^2 = L(k)^2 = R(k)^2 = +1; Ad(x)^2 = 1; kappa^2 = 1; Ad(i) L(j) = -L(j) Ad(i); L(x)R(y) = R(y)L(x)
+   [PASS] 0.11 G_j hat Spektrum {-3/2, +3/2, -1/2, +1/2}; G_j e+ = -3/2 e+, e- = +3/2 e-, n+ = -1/2 n+, n- = +1/2 n-
+   [PASS] 0.12 Wand: kappa Ad(x) = Ad(x) kappa; Ad(i) Ad(j) = Ad(k) (Klein-Gruppe)
+   (L(j), R(j))-Eigenwerte: {'e+': (1, 1), 'e-': (-1, -1), 'n+': (-1, 1), 'n-': (1, -1)}
+   [PASS] 0.13 die vier Wandelemente e+, e-, n+, n- sind Eigenvektoren von L(j) und R(j) mit vier verschiedenen Paaren
+
+== Teil H577a (exakt, sympy) ==
+-- (1) Klein-aequivariante Woerterbuecher D J_B = L(j) D, D X = R(j) D --
+   komplexe Dimension: 16
+   [PASS] a1.1 Dimension 16 = 1 + 1 + 7 + 7
+   Sektor (J_B,X)=(a,b): Rang des Sektors -> Wandelement mit gleichen (L(j),R(j))-Eigenwerten
+   (+1,+1): Rang 1 -> e+  (Bild liegt in der Geraden e+: True)
+   (+1,-1): Rang 7 -> n-  (Bild liegt in der Geraden n-: True)
+   (-1,+1): Rang 7 -> n+  (Bild liegt in der Geraden n+: True)
+   (-1,-1): Rang 1 -> e-  (Bild liegt in der Geraden e-: True)
+   [PASS] a1.2 jeder Sektor wird in die Gerade des Wandelements mit gleichem Eigenwertpaar abgebildet (Sektoren -> e+, e-, n+, n-)
+   Rang der Kern-Einschraenkung (D(1), D(e8)): 2
+   [PASS] a1.3 Kern: D(1) in span{e+, e-}, D(e8) = L(j) D(1) = R(j) D(1); Einschraenkung hat Rang 2 (Parameter alpha, beta mit D(1) = alpha e+ + beta e-, D(e8) = alpha e+ - beta e-)
+   [PASS] a1.4 bei gleichen Gewichten (alpha = beta) ist die Kern-Einschraenkung D1: es gibt ein D in K1 mit D(1) = 1, D(e8) = j
+   [PASS] a1.5 W' auf der Kerngeraden alpha=beta: det m(c,s) = c^2 - s^2 (D1: Strahlen 45 und 135 Grad)
+
+-- (2) mit D C = A'' D dazu: Dimension fuer jedes A'' aus A (exakt) --
+   A'' = 1          komplexe Dimension  0, Kern-Rang 0
+   A'' = Ad(i)      komplexe Dimension  8, Kern-Rang 1
+   A'' = Ad(j)      komplexe Dimension  0, Kern-Rang 0
+   A'' = Ad(k)      komplexe Dimension  8, Kern-Rang 1
+   A'' = kap        komplexe Dimension  1, Kern-Rang 1
+   A'' = kap.Ad(i)  komplexe Dimension  7, Kern-Rang 0
+   A'' = kap.Ad(j)  komplexe Dimension  1, Kern-Rang 1
+   A'' = kap.Ad(k)  komplexe Dimension  7, Kern-Rang 0
+   Dimension 8 fuer A'' in: ['Ad(i)', 'Ad(k)']
+   [PASS] a2.1 Ad(k) gibt Dimension 8 (Handrechnung bestaetigt)
+   Abweichung/Zusatz zur Handrechnung: ausser Ad(k) gibt es auch ['Ad(i)'] mit Dimension 8 (j -> -j wird von Ad(i) und Ad(k) geleistet)
+   A'' = Ad(i) : D L8 = L(j) A'' D: True; D R8 = R(j) A'' D: True; D G = +G_j A'' D: True, = -G_j A'' D: False, = +A'' G_j D: False, = -A'' G_j D: True
+      (A'' G_j = - G_j A'' fuer A'' = Ad(i), Ad(k): True)
+   [PASS] a2.2[Ad(i)] D L8 = L(j) A'' D, D R8 = R(j) A'' D und D G = +G_j A'' D = -A'' G_j D gelten fuer alle D der Dimension 8
+   A'' = Ad(k) : D L8 = L(j) A'' D: True; D R8 = R(j) A'' D: True; D G = +G_j A'' D: True, = -G_j A'' D: False, = +A'' G_j D: False, = -A'' G_j D: True
+      (A'' G_j = - G_j A'' fuer A'' = Ad(i), Ad(k): True)
+   [PASS] a2.2[Ad(k)] D L8 = L(j) A'' D, D R8 = R(j) A'' D und D G = +G_j A'' D = -A'' G_j D gelten fuer alle D der Dimension 8
+   Aussage a2 (Dimension 8, D L8 = L(j) Ad(k) D, D G = +G_j Ad(k) D = -Ad(k) G_j D): bestaetigt: True
+
+-- (3) Blocksatz --
+   [PASS] a3.1 G, C, J_B (und L8, R8, X) erhalten Kern und Richtungen (vertauschen mit dem Kern-Projektor, exakt) [= 0.8]
+   [PASS] a3.2 die Kern-Einschraenkung jedes D der 8-dim. Raeume (A''=Ad(k)) erfuellt D|K J_K = L(j) D|K, D|K X_K = R(j) D|K, D|K C_K = Ad(k) D|K, D|K G_K = G_j Ad(k) D|K
+   einfache Gegenstuecke (H575): G_w in {+i_c G_j, -i_c G_j, +G_j, -G_j}; C_w = kappa (linear); J_w in {kappa, Ad(i), Ad(k)} (linear) oder J1: L(S), S = D(e8)
+   Raeume auf allen 16 Dimensionen (komplexe Dimension | Rang der Kern-Einschraenkung (D(1),D(e8)) | maximaler Rang von D):
+--- stderr ---
+  File "/usr/local/lib/python3.13/site-packages/sympy/polys/domains/domain.py", line 396, in convert_from
+    result = _convert(element, base)
+  File "/usr/local/lib/python3.13/site-packages/sympy/polys/domains/domain.py", line 664, in from_ExpressionDomain
+    return K1.from_sympy(a.ex)
+           ~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/sympy/polys/domains/gaussiandomains.py", line 272, in from_sympy
+    raise CoercionFailed("{} is not Gaussian".format(a))
+sympy.polys.polyerrors.CoercionFailed: -294912*I*(2 + 2*I) is not Gaussian

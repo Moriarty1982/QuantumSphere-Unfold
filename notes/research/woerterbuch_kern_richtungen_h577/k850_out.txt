@@ -1,0 +1,348 @@
+k850 - Test H577 (Woerterbuch von Kern und Richtungen zur Wand), numpy 2.5.3, sympy 1.14.0
+Freier Arbeitsspeicher (vor dem Lauf, /proc/meminfo): MemAvailable:   16054352 kB
+Seed: 850 (numpy default_rng, random)
+
+== Teil 0: Grunddaten ==
+   [PASS] 0.1 L8^2 = R8^2 = -1 (exakt, ganzzahlig)
+   [PASS] 0.2 [L8, R8] = 0
+   [PASS] 0.3 C^2 = 1; C antikommutiert mit L8 und mit R8
+   [PASS] 0.4 J_B^2 = X^2 = J_L^2 = 1; J_B, X, J_L paarweise vertauschbar; X = J_B J_L
+   [PASS] 0.5 J_L = -L8 R8 (da L8^-1 = -L8)
+   [PASS] 0.6 G = -L8/2 - R8 (halbzahlig), 2G ganzzahlig; G symmetrisch zu k840 numerisch gleich
+   Charakter-Sektoren (J_B, X) = (a,b): Rang {(1, 1): 1, (1, -1): 7, (-1, 1): 7, (-1, -1): 1}; Summe der Projektoren = 1: True
+   [PASS] 0.7 Charakter-Raenge {1, 1, 7, 7}
+   [PASS] 0.8 Kern span{e0,e8} ist invariant unter L8, R8, C, J_B, X, G (exakt)
+   [PASS] 0.9 Wand: i^2 = -1, j^2 = k^2 = +1, k = j i
+   [PASS] 0.10 L(x)^2, R(x)^2: L(i)^2 = R(i)^2 = -1, L(j)^2 = R(j)^2 = L(k)^2 = R(k)^2 = +1; Ad(x)^2 = 1; kappa^2 = 1; Ad(i) L(j) = -L(j) Ad(i); L(x)R(y) = R(y)L(x)
+   [PASS] 0.11 G_j hat Spektrum {-3/2, +3/2, -1/2, +1/2}; G_j e+ = -3/2 e+, e- = +3/2 e-, n+ = -1/2 n+, n- = +1/2 n-
+   [PASS] 0.12 Wand: kappa Ad(x) = Ad(x) kappa; Ad(i) Ad(j) = Ad(k) (Klein-Gruppe)
+   (L(j), R(j))-Eigenwerte: {'e+': (1, 1), 'e-': (-1, -1), 'n+': (-1, 1), 'n-': (1, -1)}
+   [PASS] 0.13 die vier Wandelemente e+, e-, n+, n- sind Eigenvektoren von L(j) und R(j) mit vier verschiedenen Paaren
+
+== Teil H577a (exakt, sympy) ==
+-- (1) Klein-aequivariante Woerterbuecher D J_B = L(j) D, D X = R(j) D --
+   komplexe Dimension: 16
+   [PASS] a1.1 Dimension 16 = 1 + 1 + 7 + 7
+   Sektor (J_B,X)=(a,b): Rang des Sektors -> Wandelement mit gleichen (L(j),R(j))-Eigenwerten
+   (+1,+1): Rang 1 -> e+  (Bild liegt in der Geraden e+: True)
+   (+1,-1): Rang 7 -> n-  (Bild liegt in der Geraden n-: True)
+   (-1,+1): Rang 7 -> n+  (Bild liegt in der Geraden n+: True)
+   (-1,-1): Rang 1 -> e-  (Bild liegt in der Geraden e-: True)
+   [PASS] a1.2 jeder Sektor wird in die Gerade des Wandelements mit gleichem Eigenwertpaar abgebildet (Sektoren -> e+, e-, n+, n-)
+   Rang der Kern-Einschraenkung (D(1), D(e8)): 2
+   [PASS] a1.3 Kern: D(1) in span{e+, e-}, D(e8) = L(j) D(1) = R(j) D(1); Einschraenkung hat Rang 2 (Parameter alpha, beta mit D(1) = alpha e+ + beta e-, D(e8) = alpha e+ - beta e-)
+   [PASS] a1.4 bei gleichen Gewichten (alpha = beta) ist die Kern-Einschraenkung D1: es gibt ein D in K1 mit D(1) = 1, D(e8) = j
+   [PASS] a1.5 W' auf der Kerngeraden alpha=beta: det m(c,s) = c^2 - s^2 (D1: Strahlen 45 und 135 Grad)
+
+-- (2) mit D C = A'' D dazu: Dimension fuer jedes A'' aus A (exakt) --
+   A'' = 1          komplexe Dimension  0, Kern-Rang 0
+   A'' = Ad(i)      komplexe Dimension  8, Kern-Rang 1
+   A'' = Ad(j)      komplexe Dimension  0, Kern-Rang 0
+   A'' = Ad(k)      komplexe Dimension  8, Kern-Rang 1
+   A'' = kap        komplexe Dimension  1, Kern-Rang 1
+   A'' = kap.Ad(i)  komplexe Dimension  7, Kern-Rang 0
+   A'' = kap.Ad(j)  komplexe Dimension  1, Kern-Rang 1
+   A'' = kap.Ad(k)  komplexe Dimension  7, Kern-Rang 0
+   Dimension 8 fuer A'' in: ['Ad(i)', 'Ad(k)']
+   [PASS] a2.1 Ad(k) gibt Dimension 8 (Handrechnung bestaetigt)
+   Abweichung/Zusatz zur Handrechnung: ausser Ad(k) gibt es auch ['Ad(i)'] mit Dimension 8 (j -> -j wird von Ad(i) und Ad(k) geleistet)
+   A'' = Ad(i) : D L8 = L(j) A'' D: True; D R8 = R(j) A'' D: True; D G = +G_j A'' D: True, = -G_j A'' D: False, = +A'' G_j D: False, = -A'' G_j D: True
+      (A'' G_j = - G_j A'' fuer A'' = Ad(i), Ad(k): True)
+   [PASS] a2.2[Ad(i)] D L8 = L(j) A'' D, D R8 = R(j) A'' D und D G = +G_j A'' D = -A'' G_j D gelten fuer alle D der Dimension 8
+   A'' = Ad(k) : D L8 = L(j) A'' D: True; D R8 = R(j) A'' D: True; D G = +G_j A'' D: True, = -G_j A'' D: False, = +A'' G_j D: False, = -A'' G_j D: True
+      (A'' G_j = - G_j A'' fuer A'' = Ad(i), Ad(k): True)
+   [PASS] a2.2[Ad(k)] D L8 = L(j) A'' D, D R8 = R(j) A'' D und D G = +G_j A'' D = -A'' G_j D gelten fuer alle D der Dimension 8
+   Aussage a2 (Dimension 8, D L8 = L(j) Ad(k) D, D G = +G_j Ad(k) D = -Ad(k) G_j D): bestaetigt: True
+
+-- (3) Blocksatz --
+   [PASS] a3.1 G, C, J_B (und L8, R8, X) erhalten Kern und Richtungen (vertauschen mit dem Kern-Projektor, exakt) [= 0.8]
+   [PASS] a3.2 die Kern-Einschraenkung jedes D der 8-dim. Raeume (A''=Ad(k)) erfuellt D|K J_K = L(j) D|K, D|K X_K = R(j) D|K, D|K C_K = Ad(k) D|K, D|K G_K = G_j Ad(k) D|K
+   einfache Gegenstuecke (H575): G_w in {+i_c G_j, -i_c G_j, +G_j, -G_j}; C_w = kappa (linear); J_w in {kappa, Ad(i), Ad(k)} (linear) oder J1: L(S), S = D(e8)
+   Raeume auf allen 16 Dimensionen (komplexe Dimension | Rang der Kern-Einschraenkung (D(1),D(e8)) | maximaler Rang von D):
+   G_w=+i_c G_j  C_w=kappa            (kein J): dim  1 | Kern-Rang 1 | Rang 2
+   G_w=+i_c G_j  C_w=kappa  J_w=kappa  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=+i_c G_j  C_w=kappa  J_w=Ad(i)  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=+i_c G_j  C_w=kappa  J_w=Ad(k)  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-i_c G_j  C_w=kappa            (kein J): dim  1 | Kern-Rang 1 | Rang 2
+   G_w=-i_c G_j  C_w=kappa  J_w=kappa  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-i_c G_j  C_w=kappa  J_w=Ad(i)  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-i_c G_j  C_w=kappa  J_w=Ad(k)  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=+G_j      C_w=kappa            (kein J): dim  0 | Kern-Rang 0 | Rang 0
+   G_w=+G_j      C_w=kappa  J_w=kappa  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=+G_j      C_w=kappa  J_w=Ad(i)  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=+G_j      C_w=kappa  J_w=Ad(k)  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-G_j      C_w=kappa            (kein J): dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-G_j      C_w=kappa  J_w=kappa  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-G_j      C_w=kappa  J_w=Ad(i)  : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-G_j      C_w=kappa  J_w=Ad(k)  : dim  0 | Kern-Rang 0 | Rang 0
+   Zusatz: G_w allein (kein C, kein J):
+   G_w=+i_c G_j : dim 16 | Kern-Rang 2 | Rang 4
+   G_w=-i_c G_j : dim 16 | Kern-Rang 2 | Rang 4
+   G_w=+G_j     : dim  0 | Kern-Rang 0 | Rang 0
+   G_w=-G_j     : dim  0 | Kern-Rang 0 | Rang 0
+   Zusatz: C_w ueber alle A'' (G_w = +-i_c G_j, J_w in {kappa, Ad(i), Ad(k)}), nur Raeume mit Dimension > 0:
+   (Anzahl Raeume mit Dimension > 0 in dieser Zusatztabelle: 0)
+   J1: D J_B = L(S) D mit S = D(e8) (nichtlinear):
+      G_w=+i_c G_j , C_w=kappa: lineare Dimension 1; Loesungen der Spalten-e0/e8-Gleichungen: [{p0: 0}]; S = D(e8) auf allen Loesungen = 0: True
+      G_w=-i_c G_j , C_w=kappa: lineare Dimension 1; Loesungen der Spalten-e0/e8-Gleichungen: [{p0: 0}]; S = D(e8) auf allen Loesungen = 0: True
+      G_w=+G_j     , C_w=kappa: linearer Raum = {0}; J1 gegenstandslos
+      G_w=-G_j     , C_w=kappa: linearer Raum = {0}; J1 gegenstandslos
+      Bei S = 0 gilt D J_B = 0, also D = 0 auf allen 16 Dimensionen (J_B invertierbar).
+   [PASS] a3.3 J1 mit G_w = +-i_c G_j (oder +-G_j) und C_w = kappa: nur D = 0 (S = 0 erzwungen)
+   Alle linearen Dreierkombinationen (G_w, C_w=kappa, J_w linear): Kern-Rang 0: True; Dimensionen: {('+i_c G_j', 'kappa', 'kappa'): 0, ('+i_c G_j', 'kappa', 'Ad(i)'): 0, ('+i_c G_j', 'kappa', 'Ad(k)'): 0, ('-i_c G_j', 'kappa', 'kappa'): 0, ('-i_c G_j', 'kappa', 'Ad(i)'): 0, ('-i_c G_j', 'kappa', 'Ad(k)'): 0, ('+G_j', 'kappa', 'kappa'): 0, ('+G_j', 'kappa', 'Ad(i)'): 0, ('+G_j', 'kappa', 'Ad(k)'): 0, ('-G_j', 'kappa', 'kappa'): 0, ('-G_j', 'kappa', 'Ad(i)'): 0, ('-G_j', 'kappa', 'Ad(k)'): 0}
+   (G_w, C_w=kappa) ohne J: Kern-Rang {'+i_c G_j': 1, '-i_c G_j': 1, '+G_j': 0, '-G_j': 0}
+   [PASS] a3.4 'mit einfachen Gegenstuecken bleibt D auf dem Kern null, auch mit Richtungen': alle (G_w, kappa, J_w linear) haben Kern-Rang 0
+   Dreierkombinationen mit Dimension > 0 (also nur auf Richtungen nichtnull): {}
+
+   H577a Teilaussagen: (1) erfuellt; (2) erfuellt; (3) erfuellt
+
+== Teil Raster: 73 728 Zuordnungen (l, r, c) ==
+   Laufzeit Eigenwerte: 20.4 s; groesster 'Null'-Eigenwert 8.88e-15 (Schwelle 1e-9), kleinster Nicht-Null-Eigenwert 0.5814
+   [PASS] R.1 saubere Trennung: groesster Null-Eigenwert < 1e-12 und kleinster Nicht-Null-Eigenwert > 1e-3
+   Zuordnungen mit komplexer Lösung != 0: 3072 von 73728; Verteilung der Dimensionen: {1: 1344, 2: 48, 7: 1344, 8: 288, 14: 48}
+   [PASS] R.2 reelle Lösungen nur bei sigma, sigma' in {+-1} (Beweis G5), und dort reelle Dimension = komplexe Dimension
+   Zuordnungen mit reeller Lösung != 0: 1488; mit i_c-Faktor und komplexer Lösung != 0: 1584
+   (Dimension, Rang, Kern-Rang) -> Anzahl Zuordnungen:
+      (1, 2, 2) -> 1344
+      (2, 2, 2) -> 48
+      (7, 2, 0) -> 1344
+      (8, 4, 2) -> 288
+      (14, 4, 0) -> 48
+   GESAMTZAHLEN: Lösung != 0: 3072; Rang 4: 336; Rang 4 und Kern-Rang 2: 288
+   [PASS] R.3 jede Zuordnung mit Rang 4 und Kern-Rang 2 hat Dimension 8 (und die Kern-Einschraenkung ist eindimensional, dK = 1)
+   [PASS] R.4 Kern-Einschraenkung in allen 288 Zuordnungen eindimensional (dK = 1)
+   [PASS] R.5 Kern-Typ innerhalb jedes Lösungsraums einheitlich (20 Zufallselemente je Zuordnung)
+   [PASS] R.6 bei reellen Zuordnungen stimmt der Typ des reellen Elements mit dem des komplexen ueberein und Rang 4/Kern-Rang 2 gilt reell
+
+== Klassen der Zuordnungen mit Rang 4 und Kern-Rang 2 (31 Klassen) ==
+   Spalten: Zahl der Zuordnungen | verschiedene Lösungsräume | Reell-Lösung | Kern-Typ | W'(Strahlen, Grad mod 180) | einfach: L8,R8,J_B,X,J_L,G | C -> | Rang auf 14 Richtungen
+  K01:  16 Zuordnungen | 16 Lösungsräume | reell: nein | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:nein | C -> Ad(i) | Rang Richtungen 2
+        Vertreter idx=13904: L8 -> +ic*L(j)*1, R8 -> +ic*R(k)*1, C -> Ad(i) | J_B -> +ic*L(j)*Ad(i), X -> +ic*R(k)*Ad(i), J_L -> 1*R(i)*Ad(j), G -> -l/2 - r
+  K02:  16 Zuordnungen | 16 Lösungsräume | reell: nein | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=18512: L8 -> 1*L(i)*1, R8 -> +ic*R(k)*1, C -> Ad(j) | J_B -> 1*L(i)*Ad(j), X -> +ic*L(k)*Ad(i), J_L -> -ic*R(j)*Ad(i), G -> -l/2 - r
+  K03:  16 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=27696: L8 -> 1*L(i)*1, R8 -> +ic*R(j)*1, C -> Ad(k) | J_B -> 1*R(i)*Ad(j), X -> +ic*L(j)*Ad(i), J_L -> +ic*R(k)*Ad(i), G -> -l/2 - r
+  K04:  16 Zuordnungen | 12 Lösungsräume | reell: nein | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:ja | C -> Ad(i) | Rang Richtungen 2
+        Vertreter idx=13872: L8 -> +ic*L(j)*1, R8 -> +ic*R(j)*1, C -> Ad(i) | J_B -> +ic*L(j)*Ad(i), X -> +ic*R(j)*Ad(i), J_L -> 1*Ad(j), G -> ic*(-0.5 L(j) + -1 R(j))
+  K05:   8 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:ja | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=26192: L8 -> +ic*L(k)*1, R8 -> +ic*R(k)*1, C -> Ad(j) | J_B -> +ic*R(k)*Ad(i), X -> +ic*L(k)*Ad(i), J_L -> 1*Ad(k), G -> ic*(-0.5 L(k) + -1 R(k))
+  K06:   8 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:ja | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=32304: L8 -> +ic*L(j)*1, R8 -> +ic*R(j)*1, C -> Ad(k) | J_B -> +ic*R(j)*Ad(i), X -> +ic*L(j)*Ad(i), J_L -> 1*Ad(j), G -> ic*(-0.5 L(j) + -1 R(j))
+  K07:  16 Zuordnungen | 12 Lösungsräume | reell: nein | Typ: Spiegel                            | W': nein [] | einfach L8:nein R8:nein J_B:ja X:ja J_L:nein G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=20178: L8 -> +ic*L(i)*Ad(j), R8 -> +ic*R(i)*Ad(j), C -> Ad(j) | J_B -> +ic*L(i)*1, X -> +ic*R(i)*1, J_L -> 1*Ad(i), G -> -l/2 - r
+  K08:   8 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: Spiegel                            | W': ja   [45.0, 135.0] | einfach L8:nein R8:nein J_B:ja X:ja J_L:nein G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=20321: L8 -> +ic*L(i)*Ad(k), R8 -> 1*R(k)*Ad(i), C -> Ad(j) | J_B -> +ic*R(i)*1, X -> 1*L(k)*1, J_L -> -ic*L(j)*Ad(i), G -> -l/2 - r
+  K09:  16 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: Spiegel                            | W': nein [] | einfach L8:nein R8:nein J_B:ja X:ja J_L:nein G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=29394: L8 -> +ic*L(i)*Ad(j), R8 -> +ic*R(i)*Ad(j), C -> Ad(k) | J_B -> +ic*R(i)*1, X -> +ic*L(i)*1, J_L -> 1*Ad(i), G -> -l/2 - r
+  K10:   8 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: Spiegel                            | W': ja   [45.0, 135.0] | einfach L8:nein R8:nein J_B:ja X:ja J_L:nein G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=29409: L8 -> +ic*L(i)*Ad(j), R8 -> 1*R(j)*Ad(i), C -> Ad(k) | J_B -> +ic*R(i)*1, X -> 1*L(j)*1, J_L -> +ic*L(k)*Ad(i), G -> -l/2 - r
+  K11:   8 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': nein [] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(i) | Rang Richtungen 2
+        Vertreter idx=12656: L8 -> 1*L(j)*Ad(k), R8 -> +ic*R(k)*1, C -> Ad(i) | J_B -> 1*R(j)*1, X -> +ic*R(k)*Ad(i), J_L -> -ic*L(i)*1, G -> -l/2 - r
+  K12:   8 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   [45.0, 135.0] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(i) | Rang Richtungen 2
+        Vertreter idx=12467: L8 -> 1*L(j)*Ad(i), R8 -> +ic*R(k)*Ad(k), C -> Ad(i) | J_B -> 1*L(j)*1, X -> +ic*L(k)*Ad(i), J_L -> +ic*R(i)*1, G -> -l/2 - r
+  K13:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=20336: L8 -> +ic*L(i)*Ad(k), R8 -> +ic*R(k)*1, C -> Ad(j) | J_B -> +ic*R(i)*1, X -> +ic*L(k)*Ad(i), J_L -> 1*L(j)*1, G -> -l/2 - r
+  K14:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   [0.0] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=20243: L8 -> +ic*L(i)*Ad(j), R8 -> +ic*R(k)*Ad(k), C -> Ad(j) | J_B -> +ic*L(i)*1, X -> +ic*R(k)*Ad(i), J_L -> -1*R(j)*1, G -> -l/2 - r
+  K15:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=29424: L8 -> +ic*L(i)*Ad(j), R8 -> +ic*R(j)*1, C -> Ad(k) | J_B -> +ic*R(i)*1, X -> +ic*L(j)*Ad(i), J_L -> -1*L(k)*1, G -> -l/2 - r
+  K16:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   [0.0] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=29522: L8 -> +ic*L(i)*Ad(k), R8 -> +ic*R(j)*Ad(j), C -> Ad(k) | J_B -> +ic*L(i)*1, X -> +ic*R(j)*Ad(i), J_L -> 1*R(k)*1, G -> -l/2 - r
+  K17:   8 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': nein [] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(i) | Rang Richtungen 2
+        Vertreter idx=14081: L8 -> +ic*L(j)*Ad(j), R8 -> 1*R(k)*Ad(i), C -> Ad(i) | J_B -> +ic*R(j)*Ad(i), X -> 1*R(k)*1, J_L -> +ic*L(i)*1, G -> -l/2 - r
+  K18:   8 Zuordnungen |  8 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   [45.0, 135.0] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(i) | Rang Richtungen 2
+        Vertreter idx=13890: L8 -> +ic*L(j)*1, R8 -> 1*R(k)*Ad(j), C -> Ad(i) | J_B -> +ic*L(j)*Ad(i), X -> 1*L(k)*1, J_L -> -ic*R(i)*1, G -> -l/2 - r
+  K19:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=26418: L8 -> +ic*L(k)*Ad(k), R8 -> +ic*R(i)*Ad(j), C -> Ad(j) | J_B -> +ic*L(k)*Ad(i), X -> +ic*R(i)*1, J_L -> 1*L(j)*1, G -> -l/2 - r
+  K20:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   [0.0] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=26131: L8 -> +ic*L(k)*1, R8 -> +ic*R(i)*Ad(k), C -> Ad(j) | J_B -> +ic*R(k)*Ad(i), X -> +ic*L(i)*1, J_L -> -1*R(j)*1, G -> -l/2 - r
+  K21:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=32467: L8 -> +ic*L(j)*Ad(j), R8 -> +ic*R(i)*Ad(k), C -> Ad(k) | J_B -> +ic*L(j)*Ad(i), X -> +ic*R(i)*1, J_L -> -1*L(k)*1, G -> -l/2 - r
+  K22:   4 Zuordnungen |  4 Lösungsräume | reell: nein | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   [0.0] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=32274: L8 -> +ic*L(j)*1, R8 -> +ic*R(i)*Ad(j), C -> Ad(k) | J_B -> +ic*R(j)*Ad(i), X -> +ic*L(i)*1, J_L -> 1*R(k)*1, G -> -l/2 - r
+  K23:   8 Zuordnungen |  4 Lösungsräume | reell: ja   | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:ja | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=18432: L8 -> 1*L(i)*1, R8 -> 1*R(i)*1, C -> Ad(j) | J_B -> 1*L(i)*Ad(j), X -> 1*R(i)*Ad(j), J_L -> 1*Ad(i), G -> 1*(-0.5 L(i) + -1 R(i))
+  K24:   8 Zuordnungen |  4 Lösungsräume | reell: ja   | Typ: Dreh                               | W': nein [] | einfach L8:ja R8:ja J_B:nein X:nein J_L:nein G:ja | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=27648: L8 -> 1*L(i)*1, R8 -> 1*R(i)*1, C -> Ad(k) | J_B -> 1*R(i)*Ad(j), X -> 1*L(i)*Ad(j), J_L -> 1*Ad(i), G -> 1*(-0.5 L(i) + -1 R(i))
+  K25:  32 Zuordnungen | 28 Lösungsräume | reell: ja   | Typ: Spiegel                            | W': ja   [45.0, 135.0] | einfach L8:nein R8:nein J_B:ja X:ja J_L:nein G:nein | C -> Ad(i) | Rang Richtungen 2
+        Vertreter idx=12417: L8 -> 1*L(j)*Ad(i), R8 -> 1*R(j)*Ad(i), C -> Ad(i) | J_B -> 1*L(j)*1, X -> 1*R(j)*1, J_L -> 1*Ad(j), G -> -l/2 - r
+  K26:   8 Zuordnungen |  8 Lösungsräume | reell: ja   | Typ: Spiegel                            | W': ja   [45.0, 135.0] | einfach L8:nein R8:nein J_B:ja X:ja J_L:nein G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=24737: L8 -> 1*L(k)*Ad(i), R8 -> 1*R(k)*Ad(i), C -> Ad(j) | J_B -> 1*R(k)*1, X -> 1*L(k)*1, J_L -> 1*Ad(k), G -> -l/2 - r
+  K27:   8 Zuordnungen |  4 Lösungsräume | reell: ja   | Typ: Spiegel                            | W': ja   [45.0, 135.0] | einfach L8:nein R8:nein J_B:ja X:ja J_L:nein G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=30849: L8 -> 1*L(j)*Ad(i), R8 -> 1*R(j)*Ad(i), C -> Ad(k) | J_B -> 1*R(j)*1, X -> 1*L(j)*1, J_L -> 1*Ad(j), G -> -l/2 - r
+  K28:   8 Zuordnungen |  8 Lösungsräume | reell: ja   | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=24672: L8 -> 1*L(k)*Ad(i), R8 -> 1*R(i)*1, C -> Ad(j) | J_B -> 1*R(k)*1, X -> 1*R(i)*Ad(j), J_L -> 1*L(j)*1, G -> -l/2 - r
+  K29:   8 Zuordnungen |  8 Lösungsräume | reell: ja   | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:nein R8:ja J_B:ja X:nein J_L:ja G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=30816: L8 -> 1*L(j)*Ad(i), R8 -> 1*R(i)*1, C -> Ad(k) | J_B -> 1*R(j)*1, X -> 1*L(i)*Ad(j), J_L -> -1*L(k)*1, G -> -l/2 - r
+  K30:   8 Zuordnungen |  8 Lösungsräume | reell: ja   | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(j) | Rang Richtungen 2
+        Vertreter idx=18497: L8 -> 1*L(i)*1, R8 -> 1*R(k)*Ad(i), C -> Ad(j) | J_B -> 1*L(i)*Ad(j), X -> 1*L(k)*1, J_L -> -1*R(j)*1, G -> -l/2 - r
+  K31:   8 Zuordnungen |  8 Lösungsräume | reell: ja   | Typ: nicht definiert (D(1) singulaer) [rk D(1)=1, rk D(e8)=1] | W': ja   ['alle'] | einfach L8:ja R8:nein J_B:nein X:ja J_L:ja G:nein | C -> Ad(k) | Rang Richtungen 2
+        Vertreter idx=27681: L8 -> 1*L(i)*1, R8 -> 1*R(j)*Ad(i), C -> Ad(k) | J_B -> 1*R(i)*Ad(j), X -> 1*L(j)*1, J_L -> 1*R(k)*1, G -> -l/2 - r
+
+   Zusammenfassung nach Kern-Typ (Rang 4, Kern-Rang 2):
+   ueber das ganze Raster: {'Spiegel': 96, 'nicht definiert (D(1) singulaer)': 96, 'Dreh': 96}; W' je Typ (Menge ueber Klassen): {'Spiegel': [False, True], 'nicht definiert (D(1) singulaer)': [False, True], 'Dreh': [False]}
+   nur Zuordnungen mit Reell-Lösung (Rang 4, Kern-Rang 2, sigma, sigma' = +-1): {'Spiegel': 48, 'Dreh': 16, 'nicht definiert (D(1) singulaer)': 32}; W' je Typ (Menge ueber Klassen): {'Spiegel': [True], 'Dreh': [False], 'nicht definiert (D(1) singulaer)': [True]}
+   ohne Reell-Lösung (mit i_c): {'nicht definiert (D(1) singulaer)': 64, 'Dreh': 80, 'Spiegel': 48}; W' je Typ (Menge ueber Klassen): {'nicht definiert (D(1) singulaer)': [False, True], 'Dreh': [False], 'Spiegel': [False, True]}
+   Reell-Lösung ja: Zuordnungen 1488; davon Rang 4/Kern-Rang 2: 96
+
+== Exakte Nachrechnung je Klasse (sympy, ein Vertreter) ==
+   K01 (idx 13904): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, -256*I, 0, 0], D(e8) = [0, 0, 256, 256]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K01 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K02 (idx 18512): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, -256, 0], D(e8) = [0, -256*I, 0, 256]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K02 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K03 (idx 27696): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, 0, 256], D(e8) = [0, -256*I, 256, 0]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K03 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K04 (idx 13872): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-16777216*I, 0, 0, 0], D(e8) = [0, 0, 16777216, 0]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K04 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K05 (idx 26192): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-16777216*I, 0, 0, 0], D(e8) = [0, 0, 0, 16777216]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K05 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K06 (idx 32304): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-16777216*I, 0, 0, 0], D(e8) = [0, 0, 16777216, 0]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K06 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K07 (idx 20178): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-16777216*I, 0, 0, 0], D(e8) = [0, 16777216, 0, 0]; Sh^2 = 1; W'-Strahlen exakt: []
+   [PASS] K07 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Spiegel, W' nein
+   K08 (idx 20321): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, 0, -256*I, 0], D(e8) = [0, 256*I, 0, 256]; Sh^2 = 1; W'-Strahlen exakt: ['135', '45']
+   [PASS] K08 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Spiegel, W' ja
+   K09 (idx 29394): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-16777216*I, 0, 0, 0], D(e8) = [0, 16777216, 0, 0]; Sh^2 = 1; W'-Strahlen exakt: []
+   [PASS] K09 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Spiegel, W' nein
+   K10 (idx 29409): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, 0, 0, 256*I], D(e8) = [0, 256*I, 256, 0]; Sh^2 = 1; W'-Strahlen exakt: ['135', '45']
+   [PASS] K10 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Spiegel, W' ja
+   K11 (idx 12656): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, -256, 0, 0], D(e8) = [0, 0, -256*I, 256]; det D(1) = 0; W'-Strahlen exakt: []
+   [PASS] K11 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' nein
+   K12 (idx 12467): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 256, 0, 0], D(e8) = [0, 0, -256*I, 256]; det D(1) = 0; W'-Strahlen exakt: ['135', '45']
+   [PASS] K12 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K13 (idx 20336): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, -256*I, 0], D(e8) = [0, 256, 0, 256]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K13 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K14 (idx 20243): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, 256*I, 0], D(e8) = [0, 256, 0, 256]; det D(1) = 0; W'-Strahlen exakt: ['0', '90']
+   [PASS] K14 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K15 (idx 29424): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, 0, 256*I], D(e8) = [0, 256, 256, 0]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K15 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K16 (idx 29522): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, 0, -256*I], D(e8) = [0, 256, 256, 0]; det D(1) = 0; W'-Strahlen exakt: ['0', '90']
+   [PASS] K16 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K17 (idx 14081): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, 256*I, 0, 0], D(e8) = [0, 0, 256*I, 256]; det D(1) = 0; W'-Strahlen exakt: []
+   [PASS] K17 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' nein
+   K18 (idx 13890): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, -256*I, 0, 0], D(e8) = [0, 0, 256*I, 256]; det D(1) = 0; W'-Strahlen exakt: ['135', '45']
+   [PASS] K18 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K19 (idx 26418): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, -256*I, 0], D(e8) = [0, 256, 0, 256]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K19 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K20 (idx 26131): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, 256*I, 0], D(e8) = [0, 256, 0, 256]; det D(1) = 0; W'-Strahlen exakt: ['0', '90']
+   [PASS] K20 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K21 (idx 32467): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, 0, 256*I], D(e8) = [0, 256, 256, 0]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K21 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K22 (idx 32274): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [-256*I, 0, 0, -256*I], D(e8) = [0, 256, 256, 0]; det D(1) = 0; W'-Strahlen exakt: ['0', '90']
+   [PASS] K22 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K23 (idx 18432): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [16777216, 0, 0, 0], D(e8) = [0, 16777216, 0, 0]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K23 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K24 (idx 27648): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [16777216, 0, 0, 0], D(e8) = [0, 16777216, 0, 0]; Sh^2 = -1; W'-Strahlen exakt: []
+   [PASS] K24 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Dreh, W' nein
+   K25 (idx 12417): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [16777216, 0, 0, 0], D(e8) = [0, 0, 16777216, 0]; Sh^2 = 1; W'-Strahlen exakt: ['135', '45']
+   [PASS] K25 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Spiegel, W' ja
+   K26 (idx 24737): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [16777216, 0, 0, 0], D(e8) = [0, 0, 0, 16777216]; Sh^2 = 1; W'-Strahlen exakt: ['135', '45']
+   [PASS] K26 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Spiegel, W' ja
+   K27 (idx 30849): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [16777216, 0, 0, 0], D(e8) = [0, 0, 16777216, 0]; Sh^2 = 1; W'-Strahlen exakt: ['135', '45']
+   [PASS] K27 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ Spiegel, W' ja
+   K28 (idx 24672): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, 0, 256, 0], D(e8) = [0, 256, 0, 256]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K28 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K29 (idx 30816): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, 0, 0, -256], D(e8) = [0, 256, 256, 0]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K29 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K30 (idx 18497): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, 0, -256, 0], D(e8) = [0, 256, 0, 256]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K30 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+   K31 (idx 27681): exakt Dimension 8, Rang 4, Kern-Rang 2, dK 1, Rang Richtungen 2; Kerngerade D(1) = [256, 0, 0, 256], D(e8) = [0, 256, 256, 0]; det D(1) = 0; W'-Strahlen exakt: alle
+   [PASS] K31 exakt = numerisch: Dimension 8, Rang 4, Kern-Rang 2, dK=1, Typ nicht definiert (D(1) singulaer), W' ja
+
+== H577d: Multiplikativitaet auf span{1, e_a, e8, e_a e8}, a = 1..7 ==
+   Produkte e_a e8 = +-e_(a+8): {1: '+1 e9', 2: '+1 e10', 3: '+1 e11', 4: '+1 e12', 5: '+1 e13', 6: '+1 e14', 7: '+1 e15'}
+   [PASS] d.0 span{1, e_a, e8, e_a e8} ist fuer a = 1..7 unter der Sedenionen-Multiplikation abgeschlossen
+   K01: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 16}
+   K02: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 16}
+   K03: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 16}
+   K04: notwendige Bedingungen (exakt aus der Kerngeraden): {'ok': 8, 'D(1) nicht ~ 1': 8}
+   K05: notwendige Bedingungen (exakt aus der Kerngeraden): {'ok': 4, 'D(1) nicht ~ 1': 4}
+   K06: notwendige Bedingungen (exakt aus der Kerngeraden): {'ok': 4, 'D(1) nicht ~ 1': 4}
+   K07: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(e8)^2 = +1 != -1': 4, 'D(1) nicht ~ 1': 12}
+   K08: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K09: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(e8)^2 = +1 != -1': 4, 'D(1) nicht ~ 1': 12}
+   K10: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K11: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K12: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K13: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K14: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K15: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K16: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K17: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K18: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K19: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K20: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K21: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K22: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 4}
+   K23: notwendige Bedingungen (exakt aus der Kerngeraden): {'ok': 4, 'D(1) nicht ~ 1': 4}
+   K24: notwendige Bedingungen (exakt aus der Kerngeraden): {'ok': 4, 'D(1) nicht ~ 1': 4}
+   K25: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(e8)^2 = +1 != -1': 8, 'D(1) nicht ~ 1': 24}
+   K26: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(e8)^2 = +1 != -1': 4, 'D(1) nicht ~ 1': 4}
+   K27: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(e8)^2 = +1 != -1': 4, 'D(1) nicht ~ 1': 4}
+   K28: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K29: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K30: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   K31: notwendige Bedingungen (exakt aus der Kerngeraden): {'D(1) nicht ~ 1': 8}
+   Laufzeit der Multiplikativitaetssuche: 207.7 s
+   K01: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K02: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K03: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K04: (getestet an 6 Zuordnungen) {1: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 2: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 3: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 4: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 5: 'ja (Kosten 6.4e-86, Rang Richtungen [2])', 6: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 7: 'ja (Kosten 0.0e+00, Rang Richtungen [2])'}; Rang Richtungen generisch: 2
+   K05: (getestet an 4 Zuordnungen) {1: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 2: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 3: 'ja (Kosten 2.5e-91, Rang Richtungen [2])', 4: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 5: 'ja (Kosten 1.6e-89, Rang Richtungen [2])', 6: 'ja (Kosten 6.7e-80, Rang Richtungen [2])', 7: 'ja (Kosten 2.6e-82, Rang Richtungen [2])'}; Rang Richtungen generisch: 2
+   K06: (getestet an 4 Zuordnungen) {1: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 2: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 3: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 4: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 5: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 6: 'ja (Kosten 2.5e-88, Rang Richtungen [2])', 7: 'ja (Kosten 0.0e+00, Rang Richtungen [2])'}; Rang Richtungen generisch: 2
+   K07: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K08: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K09: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K10: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K11: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K12: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K13: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K14: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K15: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K16: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K17: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K18: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K19: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K20: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K21: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K22: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K23: (getestet an 4 Zuordnungen) {1: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 2: 'ja (Kosten 4.0e-87, Rang Richtungen [2])', 3: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 4: 'ja (Kosten 1.2e-69, Rang Richtungen [2])', 5: 'ja (Kosten 2.7e-79, Rang Richtungen [2])', 6: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 7: 'ja (Kosten 0.0e+00, Rang Richtungen [2])'}; Rang Richtungen generisch: 2
+   K24: (getestet an 4 Zuordnungen) {1: 'ja (Kosten 1.6e-89, Rang Richtungen [2])', 2: 'ja (Kosten 9.8e-91, Rang Richtungen [2])', 3: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 4: 'ja (Kosten 4.4e-75, Rang Richtungen [2])', 5: 'ja (Kosten 6.9e-77, Rang Richtungen [2])', 6: 'ja (Kosten 0.0e+00, Rang Richtungen [2])', 7: 'ja (Kosten 1.5e-92, Rang Richtungen [2])'}; Rang Richtungen generisch: 2
+   K25: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K26: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K27: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K28: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K29: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K30: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+   K31: notwendige Bedingung verletzt (siehe oben) -> kein D mit D(1) = 1 und multiplikativ auf irgendeiner Quaternionen-Unteralgebra (exakt); Rang Richtungen generisch: 2
+
+== Stichprobe fuer die Wolfram-Gegenprobe (idx -> komplexe Dimension), jede 2411. Zuordnung ==
+   [(0, 0), (2411, 0), (4822, 0), (7233, 0), (9644, 0), (12055, 0), (14466, 0), (16877, 0), (19288, 8), (21699, 0), (24110, 0), (26521, 0), (28932, 0), (31343, 0), (33754, 1), (36165, 0), (38576, 0), (40987, 0), (43398, 0), (45809, 0), (48220, 0), (50631, 1), (53042, 0), (55453, 0), (57864, 0), (60275, 0), (62686, 0), (65097, 0), (67508, 0), (69919, 0), (72330, 0)]
+   Vertreter-Indizes der Klassen: [(1, 13904), (2, 18512), (3, 27696), (4, 13872), (5, 26192), (6, 32304), (7, 20178), (8, 20321), (9, 29394), (10, 29409), (11, 12656), (12, 12467), (13, 20336), (14, 20243), (15, 29424), (16, 29522), (17, 14081), (18, 13890), (19, 26418), (20, 26131), (21, 32467), (22, 32274), (23, 18432), (24, 27648), (25, 12417), (26, 24737), (27, 30849), (28, 24672), (29, 30816), (30, 18497), (31, 27681)]
+
+== Auswertung nach Wortlaut (kein Gesamturteil) ==
+H577a: Punkt 1 erfuellt, Punkt 2 erfuellt, Punkt 3 erfuellt  ->  H577a erfuellt
+H577b: Kern-Typen unter Rang 4 / Kern-Rang 2 im ganzen Raster: ['Dreh', 'Spiegel', 'nicht definiert (D(1) singulaer)'] (ohne 'nicht definiert': ['Dreh', 'Spiegel']) -> genau ein Typ: nicht erfuellt (mit), nicht erfuellt (nur definierte)
+H577c: Typen unter den reellen Zuordnungen (ohne i_c) mit Reell-Lösung, Rang 4, Kern-Rang 2: ['Dreh', 'Spiegel', 'nicht definiert (D(1) singulaer)'] (nur definierte: ['Dreh', 'Spiegel']); W' je Typ (ja=True): {'Spiegel': [True], 'nicht definiert (D(1) singulaer)': [True], 'Dreh': [False]}
+       -> genau ein Typ: nicht erfuellt (mit), nicht erfuellt (nur definierte); H577c insgesamt (genau ein Typ UND dieser hat W'): nicht erfuellt (mit), nicht erfuellt (nur definierte)
+H577d (Zusatz): Klassen, in denen D(1) = 1 und D(e8)^2 = -1 moeglich ist (notwendige Bedingung): [4, 5, 6, 23, 24]; Klassen mit gefundenem multiplikativem D: [4, 5, 6, 23, 24]
+   Rang auf den 14 Richtungen (generisch): {2: 288}
+
+== Detailentscheidungen (VOR dem ersten Lauf festgelegt) ==
+G1  Koordinaten (1,i,j,k) der Wandalgebra (reelle 2x2-Matrizen, komplexifiziert); D ist eine komplexe 4x16-Matrix, Spaltenvektor vec_col(D) (Spalten gestapelt); Bedingung D*P = Q*D als (P^T kron 1_4 - 1_16 kron Q) vec(D) = 0, also 64 komplexe Unbekannte.
+G2  Raster numerisch: Lösungsraum = Eigenraum der Summe H = M_l^H M_l + M_r^H M_r + M_c^H M_c (64x64, hermitesch) zu Eigenwerten < 1e-9; die Luecke zum kleinsten Eigenwert > 1e-9 wird ausgegeben (Beleg fuer saubere Trennung). Das Raster wird NICHT vorgefiltert (alle 73 728 Zuordnungen, ca. 25 s).
+G3  Rang und Kern-Rang eines Lösungsraums = Maximum ueber 4 Zufallselemente (komplexe Normalverteilung, Seed 850), SVD mit relativer Toleranz 1e-9. Rang 4 = Rang der 4x16-Matrix D, Kern-Rang = Rang der Spalten e0, e8.
+G4  Kern-Typ: Sh = D(e8) D(1)^-1 (Produkt in der komplexen Wandalgebra) fuer ein Zufallselement; Typ Spiegel bei Sh^2 = +1, Dreh bei Sh^2 = -1, sonst 'andere'. Einheitlichkeit mit 20 Zufallselementen geprueft. Ist D(1) singulaer (|det|/|D|^2 < 1e-9), dann ist der Kern-Typ nach Vorab-Wortlaut NICHT definiert; er wird als eigener Eintrag 'nicht definiert (D(1) singulaer)' gefuehrt (mit Zusatzdiagnose Rang D(1), Rang D(e8), Sh' = D(1) D(e8)^-1 falls D(e8) invertierbar). Fuer H577b/c werden beide Zaehlweisen ausgegeben (mit und ohne diesen Eintrag).
+G5  Reell-Lösung: D reell auf der reellen Basis, reelle Gleichungssysteme Re/Im (Eigenraum von M_re^T M_re + M_im^T M_im). Beweis: enthaelt l oder r einen Faktor i_c, folgt D*L8 = i_c*M*D mit reellem M, also D*L8 = 0 und D = 0; Reell-Lösungen gibt es nur fuer sigma, sigma' in {+1,-1}. Eine Zuordnung 'hat Reell-Lösung', wenn der reelle Lösungsraum ein Element mit Rang 4 und Kern-Rang 2 enthaelt (generisches reelles Element, Seed 850).
+G6  W': aequivalent zur Vorab-Definition (reeller Kern-Strahl v, reelles u != 0 mit u^2 = 0 und u D(v) = 0) ist: es gibt ein reelles v = (c,s) != 0 und eine reelle Zeile y != 0 mit y D(v) = 0 (u = w y mit w senkrecht zu y; u ist dann reell, spurfrei, nilpotent). Numerisch: zweiter Singulaerwert der 2x4-Matrix [Re m | Im m], m = D(v), ueber v(theta) auf [0, pi) (1441 Stuetzstellen, lokale Minima verfeinert, Schwelle 1e-8); exakt (sympy) ueber die 2x2-Minoren und deren ggT. Es werden die Strahlen theta (Grad, mod 180) mit ausgegeben.
+G7  'Irgendein Mitglied' gegen 'generisches Mitglied' fuer W': Die Einschränkung der Lösungsraeume auf den Kern ist in allen Klassen (Rang 4, Kern-Rang 2) eindimensional (dK = 1, je Zuordnung geprueft); D(1), D(e8) sind also bis auf einen Skalar festgelegt, W' haengt nur von dieser Geraden ab, und 'irgendein Mitglied mit Kern-Rang 2' = 'generisches Mitglied'. Bei reellen Zuordnungen wird die reelle Gerade benutzt.
+G8  Klasse = gleiche Kenndaten: (Reell ja/nein, Kern-Typ, einfache Gegenstuecke von L8, R8, J_B, X, J_L, G, Gegenstueck von C, W' ja/nein samt Strahlen, komplexe Dimension, Rang auf den 14 Richtungen). 'Gleiche Lösungsräume' werden zusaetzlich gezaehlt (Hash des Projektors, 6 Stellen).
+G9  einfach = das Gegenstueck stimmt (Toleranz 1e-9) mit einem Baustein sigma*L(x) oder sigma*R(x) (x in {i,j,k}, sigma in {1,-1,i_c,-i_c}) ueberein; fuer G: G_w = sigma*(a L(x) + b R(x)) mit reellen a, b und sigma in {1, i_c}. Gegenstuecke: J_B -> l c, X -> r c, J_L -> l^-1 r, G -> -l/2 - r. Ad-/kappa-Bausteine zaehlen NICHT als einfach (werden aber im Namen ausgegeben).
+G10 Namen der Gegenstuecke: Abgleich mit dem Woerterbuch aller sigma*L(x)*B, sigma*R(x)*B, sigma*B (B in der Menge A); sonst Produktdarstellung.
+G11 H577a(3): einfache Gegenstuecke = G_w in {+-i_c G_j, +-G_j}, C_w = kappa (linear), J_w in {kappa, Ad(i), Ad(k)} linear sowie J1: D J_B = L(S) D mit S = D(e8) (nichtlinear, wie k848); J1 wird exakt ueber die Spalten e0, e8 (D(1) = S^2, D(e8) = S D(1)) behandelt; S = 0 erzwingt D J_B = 0, also D = 0. Zusatz (ueber den Vorab-Wortlaut hinaus): C_w ueber alle 8 Elemente von A.
+G12 H577d: Multiplikativitaet auf span{1, e_a, e8, e_a e8}: D(1) = 1 verlangt, dass die Kerngerade (D(1), D(e8)) einen Vertreter mit D(1) = 1 hat (T0 proportional zu 1); dann ist D(e8)^2 = D(-1) = -1 noetig. Nur Zuordnungen, die diese notwendigen Bedingungen erfuellen, werden mit der quadratischen Gleichung D(x)D(y) = D(xy) (alle 16 Basispaare) numerisch geloest (scipy least_squares, 60 Zufallsstarts je a, Seed 850, Erfolg bei Kosten < 1e-24); das Ergebnis ist rein numerisch (Nachweis 'ja' durch Einsetzen, 'nein' nur als 'nicht gefunden'), die notwendigen Bedingungen sind exakt.
+G13 Kein Gesamturteil; Urteilsregel der Vorab-Notiz wird nicht angewandt.
+G14 Index einer Zuordnung: idx = (ic*96 + il)*96 + ir mit il, ir = 32*S_idx + 8*sigma_idx + A_idx (S: i,j,k; sigma: 1,-1,+i_c,-i_c; A: 1,Ad(i),Ad(j),Ad(k),kap,kap Ad(i),kap Ad(j),kap Ad(k)), ic = Index von A'' in A.
+
+Summe PASS: 63, FAIL: 0
+Freier Arbeitsspeicher (nach dem Lauf): MemAvailable:   16007340 kB

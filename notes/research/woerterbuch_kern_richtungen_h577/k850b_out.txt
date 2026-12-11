@@ -1,0 +1,51 @@
+k850b - Wolfram-Gegenprobe zu H577 (Wolfram Language 15.0.1 Linux x86 (64-bit), Werkzeug WolframLanguageEvaluator, zustandsloser Kernel, drei Aufrufe T1, T2, T3 mit je dem Vorspann aus k850b_gegenprobe.wl).
+Die folgenden Zeilen sind die tatsaechlichen Ausgaben (Print); die Warnung "Symbol::undefined2: Global symbols ... undefined" ist nur eine Namens-Warnung des Werkzeugs, kein Rechenfehler.
+Nicht mit Wolfram nachgerechnet: W'-Strahlen (nur Python/sympy), H577d (nur Python numerisch), Kern-Typ-Einheitlichkeit ueber Zufallselemente (in Wolfram nur ein festes ganzzahliges Gauss-Element).
+
+--- T1 (Grunddaten, H577a) ---
+T1 Grunddaten: L8.L8==-1: True; R8.R8==-1: True; [L8,R8]=0: True; C antikomm. L8,R8: True; JB^2=X^2=1: True; Rang Sektoren (JB,X)=(a,b): {{1, 7}, {7, 1}}
+T1 H577a(1): dim{D JB = L(j) D, D X = R(j) D} = 16
+T1 H577a(2): dim mit D C = A'' D fuer A'' = 1, Ad(i), Ad(j), Ad(k), kap, kap.Ad(i), kap.Ad(j), kap.Ad(k): {0, 8, 0, 8, 1, 7, 1, 7}
+T1 A''=Ad(i): D L8 = L(j)A''D: True; D R8 = R(j)A''D: True; D G = +Gj A'' D: True; D G = -Gj A'' D: False; D G = -A'' Gj D: True
+T1 A''=Ad(k): D L8 = L(j)A''D: True; D R8 = R(j)A''D: True; D G = +Gj A'' D: True; D G = -Gj A'' D: False; D G = -A'' Gj D: True
+T1 H577a(3): (G_w, C_w=kappa, J_w) auf 16 Dimensionen, G_w in {I Gj, -I Gj, Gj, -Gj}, J_w in {kappa, Ad(i), Ad(k)}: Dimensionen {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}}; ohne J: {1, 1, 0, 0}
+
+--- T2 (Stichprobe des Rasters: 55 Zuordnungen, idx -> Dimension; Python-Werte aus k850c_out.txt) ---
+T2 Stichprobe: 55 Zuordnungen
+T2 (idx, Python-Dimension, Wolfram-Dimension): {{0, 0, 0}, {2411, 0, 0}, {4822, 0, 0}, {7233, 0, 0}, {9644, 0, 0}, {12055, 0, 0}, {12417, 8, 8}, {13872, 8, 8}, {14466, 0, 0}, {15489, 8, 8}, {16877, 0, 0}, {16931, 8, 8}, {18432, 8, 8}, {19288, 8, 8}, {20178, 8, 8}, {21699, 0, 0}, {24110, 0, 0}, {24672, 8, 8}, {26112, 8, 8}, {26521, 0, 0}, {27648, 8, 8}, {28932, 0, 0}, {29394, 8, 8}, {30816, 8, 8}, {31343, 0, 0}, {32256, 8, 8}, {33754, 1, 1}, {36165, 0, 0}, {36864, 1, 1}, {38576, 0, 0}, {40065, 1, 1}, {40987, 0, 0}, {43169, 1, 1}, {43398, 0, 0}, {45809, 0, 0}, {46080, 1, 1}, {48220, 0, 0}, {49281, 7, 7}, {50631, 1, 1}, {52385, 7, 7}, {53042, 0, 0}, {55296, 7, 7}, {55453, 0, 0}, {57864, 0, 0}, {58497, 1, 1}, {60275, 0, 0}, {61601, 7, 7}, {62686, 0, 0}, {64512, 7, 7}, {65097, 0, 0}, {67508, 0, 0}, {67713, 7, 7}, {69919, 0, 0}, {70817, 1, 1}, {72330, 0, 0}}
+T2 Abweichungen: 0
+
+--- T3 (31 Klassen-Vertreter K01..K31: idx, Dim, Rang D, Kern-Rang, Rang Richtungen, dK, Sh^2 bzw. 'D(1) singulaer') ---
+T3 Vertreter (idx, Dim, Rang D, Kern-Rang, Rang Richtungen, dK, Sh^2 bzw. singulaer):
+{13904, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{18512, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{27696, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{13872, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{26192, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{32304, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{20178, 8, 4, 2, 2, 1, {{1, 0}, {0, 1}}}
+{20321, 8, 4, 2, 2, 1, {{1, 0}, {0, 1}}}
+{29394, 8, 4, 2, 2, 1, {{1, 0}, {0, 1}}}
+{29409, 8, 4, 2, 2, 1, {{1, 0}, {0, 1}}}
+{12656, 8, 4, 2, 2, 1, D(1) singulaer}
+{12467, 8, 4, 2, 2, 1, D(1) singulaer}
+{20336, 8, 4, 2, 2, 1, D(1) singulaer}
+{20243, 8, 4, 2, 2, 1, D(1) singulaer}
+{29424, 8, 4, 2, 2, 1, D(1) singulaer}
+{29522, 8, 4, 2, 2, 1, D(1) singulaer}
+{14081, 8, 4, 2, 2, 1, D(1) singulaer}
+{13890, 8, 4, 2, 2, 1, D(1) singulaer}
+{26418, 8, 4, 2, 2, 1, D(1) singulaer}
+{26131, 8, 4, 2, 2, 1, D(1) singulaer}
+{32467, 8, 4, 2, 2, 1, D(1) singulaer}
+{32274, 8, 4, 2, 2, 1, D(1) singulaer}
+{18432, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{27648, 8, 4, 2, 2, 1, {{-1, 0}, {0, -1}}}
+{12417, 8, 4, 2, 2, 1, {{1, 0}, {0, 1}}}
+{24737, 8, 4, 2, 2, 1, {{1, 0}, {0, 1}}}
+{30849, 8, 4, 2, 2, 1, {{1, 0}, {0, 1}}}
+{24672, 8, 4, 2, 2, 1, D(1) singulaer}
+{30816, 8, 4, 2, 2, 1, D(1) singulaer}
+{18497, 8, 4, 2, 2, 1, D(1) singulaer}
+{27681, 8, 4, 2, 2, 1, D(1) singulaer}
+Vergleich mit Python (k850_out.txt, Exakt-Teil und Klassenliste): alle 31 Vertreter stimmen ueberein (Dimension 8, Rang 4, Kern-Rang 2, Rang auf Richtungen 2, dK = 1, Typ Dreh/Spiegel/singulaer wie K01..K31).
