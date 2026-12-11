@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H554, H555 (k823, k824): „eine Rate“ aus der Feldgleichung, lichtartige Richtung und Lichtlinie · Claude-Thread
+
+- **Modell:** Vorwissen, Hypothesen, Kriterien, Wolfram-Gegenprobe und Urteile: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnungen k823, k824: Claude Sonnet (Subagenten). Tabelle: `llm/Modell-Einsatz.md`.
+- **H554 (Vorab 7a02b22b; widerlegt):** D_θ mit θ(x) linear in Tiefe, Ring und Meridian: det M exakt; lichtartiger Tiefenfluss (Jordan-Block) nur in Variante V1 bei K_ρ = 0 und K² + K_perp² = 4ω², in V2 nie. Die Wandbedingung K_ρ = ±2ω wird nicht reproduziert, (2, 2, 2) und (2, 2, 1) liegen nicht auf dem Ort. Die Feldgleichung kennt nur die Quadratsumme der Querraten; „eine Rate“ bleibt gesetzt. Nachträglich: Die Zahl 2 steht in H280/H552 längs der Tiefe, in H318/H554 quer dazu; beide Lesarten sind nicht zusammengeführt.
+- **H555 (Vorab 7a02b22b, überwiegend nicht blind; widerlegt):** Lichtartig auf der Schlauchfläche sind die Niveaulinien von θ; wegen c irrational schließt sich keine, die Lichtlinie (1, ±1) hat Δθ/2π = 4,64/2,64 (z = 1) bzw. 5,64/1,64 (z = 2); kein Längentreffer in 450 Vergleichen. Nachtrag aus H552 erledigt.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert, OP1 offen. H553 bis H555 noch in keiner Companion-Runde (v5-r80). Artikel unverändert auf Stand v5.13.0/v5-r78. Ordner `notes/research/wandkette_eine_rate_lichtrichtung_h554_h555/`.
+- **Nächster Schritt:** Entscheidung des Autors; offener Kandidat: Reihenfolge-Umkehr in k787/k788 (H546), dazu die zwei Lesarten der Zahl 2 (Tiefe gegen quer). Zuletzt vergeben H555, k824; frei: H556, k825, v5-r80, Punkt 132.
+
 ## 11.12.2026 · H553 (k822): Kern-Kanal des Ring-Operators (Folgetest zu H545) · Claude-Thread
 
 - **Modell:** Hypothese, Kriterium, Wolfram-Gegenprobe und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k822: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.

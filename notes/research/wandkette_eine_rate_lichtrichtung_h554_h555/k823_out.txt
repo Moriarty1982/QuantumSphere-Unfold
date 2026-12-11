@@ -1,0 +1,192 @@
+====================================================================================================
+k823 (Test H554): D_theta, Raten K_rho, K, K_perp
+====================================================================================================
+               total        used        free      shared  buff/cache   available
+Mem:           16087         384       15676          15         251       15702
+Swap:              0           0           0
+
+--- Teil 0: Kontrollen (Schranke 1e-12) ---
+PASS  S(th) L8 S(th)^T = L8: 6.883e-15
+PASS  S L(n) S^T = L(u_th(n)), 7 Basisrichtungen x 3 th: 2.665e-15
+PASS  S L(n) S^T = L(u_th(n)), 10 Zufallspaare (beide Vektoren): 2.554e-15
+PASS  S^T L(u_th(n)) S = L(n) (Rueckdrehung), 7 Basisrichtungen: 3.775e-15
+PASS  Clifford L(n_l),L(n_m),L8 paarweise antikomm., Quadrat -1, alle 42 geordneten Basispaare (l!=m): 0
+PASS  Clifford fuer 10 zufaellige orthonormale Paare: 4.441e-16
+PASS  Clifford auch mit L(u_th(n)) statt L(n), th=0.3,1.7 (Paare e1,e2 und Zufall): 4.441e-16
+PASS  d/dth S(th) = G S(th) (zentrale Differenz, Schranke 1e-8): 3.565e-10
+PASS  S^T d_a S = K_a G, K_a=1.3 (Differenz in x): 1.783e-10
+PASS  Produktregel V1: S^T D_th S phi = [d0+L(nl)dl+L(nm)dm+L8 d8+(K L(nl)+Kp L(nm)+Kr L8)G] phi (numerisch, 5 Zufallsfaelle, Schranke 1e-7): 7.510e-10
+   Hinweis: D_theta wirkt in V1 ueber S^T L(u_th(n)) S = L(n) und S^T L8 S = L8; beides in Teil 0 oben PASS, daher entspricht V1 der tatsaechlichen Konjugation.
+PASS  Vorzeichen: L8 M + [i w + K L(nl)G + Kp L(nm)G + Kr L8 G] = 0 (V1, w=1.0): 0.000e+00
+PASS  Vorzeichen: L8 M + [i w + K L(nl)G + Kp L(nm)G + Kr L8 G] = 0 (V1, w=0.7): 0.000e+00
+PASS  L8^{-1} = -L8: 0.000e+00
+
+--- Teil a: Exponential-Mode M_exp = -L8^{-1}(i w + k_l L(u_l) + k_m L(u_m)), M^2 = w^2 - k_l^2 - k_m^2 ---
+PASS  M_exp^2 = (w^2-k_l^2-k_m^2) 1 (468 Faelle: 42+10 Paare x 3 th x 3 Zufallswerte): 1.776e-14
+   Folgerung (nicht blind): Null-Bedingung w^2 = k_l^2 + k_m^2 (runder Kegel); unter K_a/2 <-> k_a/w: K_rho^2 = K^2 + K_perp^2 in dieser Lesart (Tiefe zaehlt als dritte Richtung nicht mit).
+
+--- Teil b: M_V1, M_V2, Gitter {0,.5,1,1.5,2,2.5,3,4}^3, w=1 ---
+  V1 Paar e1,e2: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 4; davon Jordan-Block (dim ker M^2 > dim ker M): 2
+      Nullpunkte (Kr,K,Kp,dim ker M,dim ker M^2,dim gen): [(0, 0, 2, 6, 12, 12), (0, 0.5, 2, 0, 0, 12), (0, 2, 0, 6, 12, 12), (0, 2, 0.5, 0, 0, 12)]
+      Jordanpunkte: [(0, 0, 2, 6, 12, 12), (0, 2, 0, 6, 12, 12)]
+  V1 Paar e3,e7: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 4; davon Jordan-Block (dim ker M^2 > dim ker M): 2
+      Nullpunkte (Kr,K,Kp,dim ker M,dim ker M^2,dim gen): [(0, 0, 2, 6, 12, 12), (0, 0.5, 2, 0, 0, 12), (0, 2, 0, 6, 12, 12), (0, 2, 0.5, 0, 0, 12)]
+      Jordanpunkte: [(0, 0, 2, 6, 12, 12), (0, 2, 0, 6, 12, 12)]
+  V1 Paar e2,e5: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 4; davon Jordan-Block (dim ker M^2 > dim ker M): 2
+      Nullpunkte (Kr,K,Kp,dim ker M,dim ker M^2,dim gen): [(0, 0, 2, 6, 12, 12), (0, 0.5, 2, 0, 0, 12), (0, 2, 0, 6, 12, 12), (0, 2, 0.5, 0, 0, 12)]
+      Jordanpunkte: [(0, 0, 2, 6, 12, 12), (0, 2, 0, 6, 12, 12)]
+  V1 Paar zufall: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 4; davon Jordan-Block (dim ker M^2 > dim ker M): 2
+      Nullpunkte (Kr,K,Kp,dim ker M,dim ker M^2,dim gen): [(0, 0, 2, 6, 12, 12), (0, 0.5, 2, 0, 0, 12), (0, 2, 0, 6, 12, 12), (0, 2, 0.5, 0, 0, 12)]
+      Jordanpunkte: [(0, 0, 2, 6, 12, 12), (0, 2, 0, 6, 12, 12)]
+  V2 Paar e1,e2: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 0; davon Jordan-Block (dim ker M^2 > dim ker M): 0
+  V2 Paar e3,e7: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 0; davon Jordan-Block (dim ker M^2 > dim ker M): 0
+  V2 Paar e2,e5: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 0; davon Jordan-Block (dim ker M^2 > dim ker M): 0
+  V2 Paar zufall: Gitterpunkte mit Eigenwert 0 (ker M oder gen. Eigenraum > 0): 0; davon Jordan-Block (dim ker M^2 > dim ker M): 0
+PASS  V1: Ort (Nullpunkte und Jordanpunkte auf dem Gitter) unabhaengig vom Richtungspaar (4 Paare): 0.000e+00
+PASS  V2: Ort (Nullpunkte und Jordanpunkte auf dem Gitter) unabhaengig vom Richtungspaar (4 Paare): 0.000e+00
+PASS  Gitter: ueberhaupt ein Punkt mit Eigenwert 0 (Information, FAIL = keiner): 0.000e+00
+
+  Verträglichkeit mit den Projektoren A, C (Kommutator [M, J], Stichproben):
+   V1: max |[M, J]| = 6.000e+00 -> M kommutiert NICHT mit J (keine Blocktrennung Kern/Richtungen)
+   V2: max |[M, J]| = 4.000e+00 -> M kommutiert NICHT mit J (keine Blocktrennung Kern/Richtungen)
+   Einzelteile: |[L8,J]| = 0.0e+00, |[G,J]| = 0.0e+00, |[L(e1),J]| = 2.0e+00
+   Rang A = 14, Rang C = 2
+   V1 (2,2,2): |A M C| = 3.000e+00, |C M A| = 1.000e+00
+   V2 (2,2,2): |A M C| = 2.000e+00, |C M A| = 2.000e+00
+
+--- Symbolisch (sympy, exakte rationale 16x16-Matrizen, Paar (e1,e2)) ---
+PASS  sympy-Matrizen exakt gleich den numerischen (G, L8): 0.000e+00
+  V1: det M = (-K**2 - Kp**2 - Kr**2 + 4*I*Kr*w + 4*w**2)**6*(3*K**2 + 3*Kp**2 + 3*Kr**2 - 4*I*Kr*w + 4*w**2)**2/65536
+  V1: det(2*raten, 2*w)/det = 65536  (2^16 => homogen in (w, Kr, K, Kp): Ort skaliert mit w)
+PASS  V1: det M homogen vom Grad 16 in (w,Kr,K,Kp): 0.000e+00
+  V1: volles charpoly in 5 Symbolen: Zeitueberschreitung (90 s) -> Spezialfaelle
+     V1 charpoly[K=Kp=0] (2.5s): (-3*I*Kr/2 - lam + w)*(-3*I*Kr/2 + lam + w)*(I*Kr/2 - lam + w)**7*(I*Kr/2 + lam + w)**7
+     V1 charpoly[Kp=0] (45.8s): (-K**2/4 - Kr**2/4 + I*Kr*w - lam**2 + w**2)**6*(3*K**2/4 + 3*Kr**2/4 - 2*I*Kr*lam - I*Kr*w - lam**2 + w**2)*(3*K**2/4 + 3*Kr**2/4 + 2*I*Kr*lam - I*Kr*w - lam**2 + w**2)
+     V1 charpoly[Kr=2w] (60.6s): (-768 + 1024*I)*(I*K**2/8 + I*Kp**2/8 + I*lam**2/2 + w**2)**6*(K**2*(3/20 + 3*I/40) + Kp**2*(3/20 + 3*I/40) + lam**2*(-1/5 - I/10) + lam*w*(-2/5 + 4*I/5) + w**2)*(K**2*(3/20 + 3*I/40) + Kp**2*(3/20 + 3*I/40) + lam**2*(-1/5 - I/10) + lam*w*(2/5 - 4*I/5) + w**2)
+     V1 charpoly[Kr=0] (3.9s): (-K**2/4 - Kp**2/4 - lam**2 + w**2)**6*(3*K**2/4 + 3*Kp**2/4 - lam**2 + w**2)**2
+     V1 charpoly[w=1,Kr=2,K=Kp (fest)] (8.0s): 9*(K**2 + Kp**2 + 4*lam**2 - 8*I)**6*(K**2 + Kp**2 - 4*lam**2/3 - 16*I*lam/3 + 16/3 - 8*I/3)*(K**2 + Kp**2 - 4*lam**2/3 + 16*I*lam/3 + 16/3 - 8*I/3)/65536
+  V2: det M = (I*Kr + 2*w)**12*(4*K**2 + 4*Kp**2 + 3*Kr**2 - 4*I*Kr*w + 4*w**2)**2/65536
+  V2: det(2*raten, 2*w)/det = 65536  (2^16 => homogen in (w, Kr, K, Kp): Ort skaliert mit w)
+PASS  V2: det M homogen vom Grad 16 in (w,Kr,K,Kp): 0.000e+00
+  V2: volles charpoly in 5 Symbolen: Zeitueberschreitung (90 s) -> Spezialfaelle
+     V2 charpoly[K=Kp=0] (2.3s): (-3*I*Kr/2 - lam + w)*(-3*I*Kr/2 + lam + w)*(I*Kr/2 - lam + w)**7*(I*Kr/2 + lam + w)**7
+     V2 charpoly[Kp=0] (28.7s): (I*Kr/2 - lam + w)**6*(I*Kr/2 + lam + w)**6*(K**2 + 3*Kr**2/4 - 2*I*Kr*lam - I*Kr*w - lam**2 + w**2)*(K**2 + 3*Kr**2/4 + 2*I*Kr*lam - I*Kr*w - lam**2 + w**2)
+     V2 charpoly[Kr=2w] (36.5s): (-768 + 1024*I)*(lam*(-1/2 + I/2) + w)**6*(lam*(1/2 - I/2) + w)**6*(K**2*(1/5 + I/10) + Kp**2*(1/5 + I/10) + lam**2*(-1/5 - I/10) + lam*w*(-2/5 + 4*I/5) + w**2)*(K**2*(1/5 + I/10) + Kp**2*(1/5 + I/10) + lam**2*(-1/5 - I/10) + lam*w*(2/5 - 4*I/5) + w**2)
+     V2 charpoly[Kr=0] (1.6s): (-lam + w)**6*(lam + w)**6*(K**2 + Kp**2 - lam**2 + w**2)**2
+     V2 charpoly[w=1,Kr=2,K=Kp (fest)] (1.4s): (lam - 1 - I)**6*(lam + 1 + I)**6*(K**2 + Kp**2 - lam**2 - 4*I*lam + 4 - 2*I)*(K**2 + Kp**2 - lam**2 + 4*I*lam + 4 - 2*I)
+
+  Reelle Nullstellen von det M (w reell, Raten reell):
+   V1 Faktor (Vielfachheit 2): 3*K**2 + 3*Kp**2 + 3*Kr**2 - 4*I*Kr*w + 4*w**2
+   V1 Faktor (Vielfachheit 6): -K**2 - Kp**2 - Kr**2 + 4*I*Kr*w + 4*w**2
+      Re = 3*Kpr**2 + 3*Kr2**2 + 3*Krr**2 + 4*wr**2 ; Im = -4*Krr*wr
+      Losung Re=Im=0 (nach Kr aufgeloest; w=1 reell): []
+      Re = -Kpr**2 - Kr2**2 - Krr**2 + 4*wr**2 ; Im = 4*Krr*wr
+      Losung Re=Im=0 (nach Kr aufgeloest; w=1 reell): [{Kpr: -sqrt(-(Kr2 - 2)*(Kr2 + 2)), Krr: 0}, {Kpr: sqrt(-(Kr2 - 2)*(Kr2 + 2)), Krr: 0}]
+   V2 Faktor (Vielfachheit 12): I*Kr + 2*w
+   V2 Faktor (Vielfachheit 2): 4*K**2 + 4*Kp**2 + 3*Kr**2 - 4*I*Kr*w + 4*w**2
+      Re = 2*wr ; Im = Krr
+      Losung Re=Im=0 (nach Kr aufgeloest; w=1 reell): []
+      Re = 4*Kpr**2 + 4*Kr2**2 + 3*Krr**2 + 4*wr**2 ; Im = -4*Krr*wr
+      Losung Re=Im=0 (nach Kr aufgeloest; w=1 reell): []
+
+--- Spezialfall-Bericht ---
+  Ort fuer K = Kperp = 0: aus der Faktorisierung (nur Kr bleibt):
+   V1: det M(K=Kp=0) = (-3*I*Kr + 2*w)**2*(I*Kr + 2*w)**14/65536; reelle Nullstellen Kr (w=1): [-2*I/3, 2*I]
+   V2: det M(K=Kp=0) = (-3*I*Kr + 2*w)**2*(I*Kr + 2*w)**14/65536; reelle Nullstellen Kr (w=1): [-2*I/3, 2*I]
+   V1 numerisch: min_Kr sigma_min(M(Kr,0,0)) = 1.000000 bei Kr = -0.00; Eigenwert 0 bei K=Kp=0: NEIN; Kr=+-2w liegt nicht darauf: sigma_min(Kr=2) = 1.4142
+   V2 numerisch: min_Kr sigma_min(M(Kr,0,0)) = 1.000000 bei Kr = -0.00; Eigenwert 0 bei K=Kp=0: NEIN; Kr=+-2w liegt nicht darauf: sigma_min(Kr=2) = 1.4142
+  Ort bei Kr = 2w in der (K, Kp)-Ebene (Raster 0..4 Schritt 0.05) und Nullstellensuche:
+   V1: min sigma_min auf dem Raster = 1.000000 bei (K, Kp) = (2.00, 0.00); Gitterpunkte mit sigma_min<1e-9: 0
+      Nullstellensuche (30 Starts, Nelder-Mead, K,Kp frei reell): kleinster sigma_min = 1.000000 -> Eigenwert 0 bei Kr=2w: NEIN
+      Jordan-Block an Rasterpunkten mit Eigenwert 0: 0
+   V2: min sigma_min auf dem Raster = 1.414214 bei (K, Kp) = (0.55, 0.30); Gitterpunkte mit sigma_min<1e-9: 0
+      Nullstellensuche (30 Starts, Nelder-Mead, K,Kp frei reell): kleinster sigma_min = 1.414214 -> Eigenwert 0 bei Kr=2w: NEIN
+      Jordan-Block an Rasterpunkten mit Eigenwert 0: 0
+  Auswertung des V1-Ortes (Kr = 0, K^2+Kp^2 = 4w^2): numerische Pruefung (Winkel 0..2pi, 8 Punkte) mit Jordan-Test, Paare:
+   V1 e1,e2: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 6, 12, 12, '2.6e-17'), (np.float64(1.414), np.float64(1.414), 6, 12, 12, '1.5e-17'), (np.float64(0.0), np.float64(2.0), 6, 12, 12, '1.2e-17'), (np.float64(-1.414), np.float64(1.414), 6, 12, 12, '3.2e-17'), (np.float64(-2.0), np.float64(0.0), 6, 12, 12, '1.6e-17'), (np.float64(-1.414), np.float64(-1.414), 6, 12, 12, '2.1e-17'), (np.float64(-0.0), np.float64(-2.0), 6, 12, 12, '2.2e-17'), (np.float64(1.414), np.float64(-1.414), 6, 12, 12, '1.4e-17')]
+   V1 e3,e7: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 6, 12, 12, '3.6e-17'), (np.float64(1.414), np.float64(1.414), 6, 12, 12, '1.8e-17'), (np.float64(0.0), np.float64(2.0), 6, 12, 12, '1.8e-17'), (np.float64(-1.414), np.float64(1.414), 6, 12, 12, '1.1e-17'), (np.float64(-2.0), np.float64(0.0), 6, 12, 12, '3.8e-17'), (np.float64(-1.414), np.float64(-1.414), 6, 12, 12, '6.0e-17'), (np.float64(-0.0), np.float64(-2.0), 6, 12, 12, '1.7e-17'), (np.float64(1.414), np.float64(-1.414), 6, 12, 12, '4.8e-17')]
+   V1 e2,e5: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 6, 12, 12, '1.1e-17'), (np.float64(1.414), np.float64(1.414), 6, 12, 12, '5.2e-17'), (np.float64(0.0), np.float64(2.0), 6, 12, 12, '3.5e-17'), (np.float64(-1.414), np.float64(1.414), 6, 12, 12, '2.0e-17'), (np.float64(-2.0), np.float64(0.0), 6, 12, 12, '2.7e-17'), (np.float64(-1.414), np.float64(-1.414), 6, 12, 12, '7.2e-17'), (np.float64(-0.0), np.float64(-2.0), 6, 12, 12, '1.1e-17'), (np.float64(1.414), np.float64(-1.414), 6, 12, 12, '3.8e-17')]
+   V1 zufall: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 6, 12, 12, '3.9e-17'), (np.float64(1.414), np.float64(1.414), 6, 12, 12, '2.5e-17'), (np.float64(0.0), np.float64(2.0), 6, 12, 12, '2.4e-17'), (np.float64(-1.414), np.float64(1.414), 6, 12, 12, '2.3e-17'), (np.float64(-2.0), np.float64(0.0), 6, 12, 12, '8.2e-17'), (np.float64(-1.414), np.float64(-1.414), 6, 12, 12, '3.7e-17'), (np.float64(-0.0), np.float64(-2.0), 6, 12, 12, '4.6e-17'), (np.float64(1.414), np.float64(-1.414), 6, 12, 12, '1.4e-17')]
+   V2 e1,e2: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(0.0), np.float64(2.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(-2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00'), (np.float64(-0.0), np.float64(-2.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00')]
+   V2 e3,e7: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(0.0), np.float64(2.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(-2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00'), (np.float64(-0.0), np.float64(-2.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00')]
+   V2 e2,e5: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(0.0), np.float64(2.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(-2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00'), (np.float64(-0.0), np.float64(-2.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00')]
+   V2 zufall: (K,Kp,dim ker M,dim ker M^2,dim gen,sigma_min) = [(np.float64(2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(0.0), np.float64(2.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(1.414), 0, 0, 0, '1.0e+00'), (np.float64(-2.0), np.float64(0.0), 0, 0, 0, '1.0e+00'), (np.float64(-1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00'), (np.float64(-0.0), np.float64(-2.0), 0, 0, 0, '1.0e+00'), (np.float64(1.414), np.float64(-1.414), 0, 0, 0, '1.0e+00')]
+  Skalierung: Ort K^2+Kp^2 = 4 w^2 bei w = 0.5, 2 (V1, Kr=0, K=2w, Kp=0):
+   w=0.5: dim ker M = 6, dim ker M^2 = 12, dim gen = 12, sigma_min = 1.3e-17
+   w=1.0: dim ker M = 6, dim ker M^2 = 12, dim gen = 12, sigma_min = 2.6e-17
+   w=2.0: dim ker M = 6, dim ker M^2 = 12, dim gen = 12, sigma_min = 5.2e-17
+
+--- Teil c: ausgewaehlte Punkte (Kr,K,Kp), w = 1, Paar (e1,e2) ---
+  (Kr,K,Kp)=(2, 2, 2) V1: Eigenwerte (Wert x Vielfachheit) = -2.482394-1.597163j x1; -2.482394+2.402837j x1; -0.643594-1.553774j x6; +0.643594+1.553774j x6; +2.482394-2.402837j x1; +2.482394+1.597163j x1
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.082e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+  (Kr,K,Kp)=(2, 2, 2) V2: Eigenwerte (Wert x Vielfachheit) = -2.850106-1.649136j x1; -2.850106+2.350864j x1; -1.000000-1.000000j x6; +1.000000+1.000000j x6; +2.850106-2.350864j x1; +2.850106+1.649136j x1
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.414e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+  (Kr,K,Kp)=(2, 2, 1) V1: Eigenwerte (Wert x Vielfachheit) = -2.000000-1.500000j x1; -2.000000+2.500000j x1; -0.744478-1.343223j x6; +0.744478+1.343223j x6; +2.000000-2.500000j x1; +2.000000+1.500000j x1
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.007e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+  (Kr,K,Kp)=(2, 2, 1) V2: Eigenwerte (Wert x Vielfachheit) = -2.278724-1.561158j x1; -2.278724+2.438842j x1; -1.000000-1.000000j x6; +1.000000+1.000000j x6; +2.278724-2.438842j x1; +2.278724+1.561158j x1
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.414e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+  (Kr,K,Kp)=(2, 0, 0) V1: Eigenwerte (Wert x Vielfachheit) = -1.000000-1.000000j x7; -1.000000+3.000000j x1; +1.000000-3.000000j x1; +1.000000+1.000000j x7
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.414e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+  (Kr,K,Kp)=(2, 0, 0) V2: Eigenwerte (Wert x Vielfachheit) = -1.000000-1.000000j x7; -1.000000+3.000000j x1; +1.000000-3.000000j x1; +1.000000+1.000000j x7
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.414e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+  (Kr,K,Kp)=(2, 2, 0) V1: Eigenwerte (Wert x Vielfachheit) = -1.817354-1.449749j x1; -1.817354+2.550251j x1; -0.786151-1.272020j x6; +0.786151+1.272020j x6; +1.817354-2.550251j x1; +1.817354+1.449749j x1
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.000e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+  (Kr,K,Kp)=(2, 2, 0) V2: Eigenwerte (Wert x Vielfachheit) = -2.058171-1.514132j x1; -2.058171+2.485868j x1; -1.000000-1.000000j x6; +1.000000+1.000000j x6; +2.058171-2.485868j x1; +2.058171+1.514132j x1
+      dim ker M = 0, dim ker M^2 = 0, sigma_min = 1.414e+00, Jordan-Block zu 0: nein; Eigenwert 0: nein
+
+--- Teil d (Bericht): phi ~ exp(i pl l + i pm m); M += L8 (i pl L(nl) + i pm L(nm)) ---
+  V1: det mit p symbolisch Zeitueberschreitung
+  V2: det mit p symbolisch Zeitueberschreitung
+  V1: Stichproben p=(pl,pm), kleinstes sigma_min ueber die Raten (Nelder-Mead, 40 Starts, w=1, Raten reell frei) und Nullraten-Test:
+   p=(0,0): min sigma_min = 1.324e-17 bei (Kr,K,Kp) = (+0.0000,-1.9851,-0.2440); Eigenwert 0: JA; sigma_min(0,0,0) = 1.000
+   p=(0.5,0): min sigma_min = 7.884e-16 bei (Kr,K,Kp) = (+0.9861,+0.3712,-1.9722); Eigenwert 0: JA; sigma_min(0,0,0) = 1.118
+   p=(0,0.5): min sigma_min = 1.857e-17 bei (Kr,K,Kp) = (-0.0000,-1.3185,+1.7307); Eigenwert 0: JA; sigma_min(0,0,0) = 1.118
+   p=(0.5,0.5): min sigma_min = 9.548e-18 bei (Kr,K,Kp) = (-1.4140,+1.3814,-1.4465); Eigenwert 0: JA; sigma_min(0,0,0) = 1.225
+   p=(1,0): min sigma_min = 2.286e-17 bei (Kr,K,Kp) = (+1.9845,-0.3511,+1.9845); Eigenwert 0: JA; sigma_min(0,0,0) = 1.414
+   p=(0,1): min sigma_min = 4.065e-16 bei (Kr,K,Kp) = (-0.0000,-1.1803,-1.9552); Eigenwert 0: JA; sigma_min(0,0,0) = 1.414
+   p=(1,1): min sigma_min = 7.394e-17 bei (Kr,K,Kp) = (+2.8071,-1.1036,+1.7036); Eigenwert 0: JA; sigma_min(0,0,0) = 1.732
+   p=(1,0.5): min sigma_min = 4.479e-17 bei (Kr,K,Kp) = (-0.2455,+2.7652,+1.1372); Eigenwert 0: JA; sigma_min(0,0,0) = 1.500
+   p=(0.5,1): min sigma_min = 2.360e-17 bei (Kr,K,Kp) = (-0.0000,+1.9124,+1.2680); Eigenwert 0: JA; sigma_min(0,0,0) = 1.500
+  V2: Stichproben p=(pl,pm), kleinstes sigma_min ueber die Raten (Nelder-Mead, 40 Starts, w=1, Raten reell frei) und Nullraten-Test:
+   p=(0,0): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (+0.0000,+5.1480,+3.2976); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.000
+   p=(0.5,0): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (-1.0000,-1.7387,-3.8846); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.118
+   p=(0,0.5): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (+1.0000,+3.8940,+1.0933); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.118
+   p=(0.5,0.5): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (+0.3620,-11.3267,+20.8315); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.225
+   p=(1,0): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (+2.0000,+0.0308,+2.5962); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.414
+   p=(0,1): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (+2.0000,+2.5090,+3.3012); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.414
+   p=(1,1): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (-2.8284,-0.8297,+3.1348); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.732
+   p=(1,0.5): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (-2.2361,-3.4497,-0.7844); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.500
+   p=(0.5,1): min sigma_min = 1.000e+00 bei (Kr,K,Kp) = (-2.2361,-3.0211,+2.0578); Eigenwert 0: NEIN; sigma_min(0,0,0) = 1.500
+  Kontrolle V1 mit p: Kr=0, (K,Kp)=(2,0), w=1, jeweils sigma_min:
+   p=(0,0): sigma_min = 2.591e-17
+   p=(0.5,0): sigma_min = 1.180e-01
+   p=(0,0.5): sigma_min = 6.942e-03
+   p=(0.5,0.5): sigma_min = 4.201e-02
+   p=(1,0): sigma_min = 4.142e-01
+   p=(0,1): sigma_min = 8.239e-02
+   p=(1,1): sigma_min = 6.866e-17
+   p=(1,0.5): sigma_min = 1.180e-01
+   p=(0.5,1): sigma_min = 6.942e-03
+
+====================================================================================================
+Auswertung gegen H554a, H554b, H554c (Wortlaut der Vorab-Notiz; kein Gesamturteil)
+====================================================================================================
+
+Variante V1:
+  Nichtleerer Ort mit Jordan-Block zum Eigenwert 0 auf dem Gitter: ja (2 Gitterpunkte); Gitterpunkte mit Eigenwert 0 ueberhaupt: 4
+  Symbolisch det M = (-K**2 - Kp**2 - Kr**2 + 4*I*Kr*w + 4*w**2)**6*(3*K**2 + 3*Kp**2 + 3*Kr**2 - 4*I*Kr*w + 4*w**2)**2/65536
+
+Variante V2:
+  Nichtleerer Ort mit Jordan-Block zum Eigenwert 0 auf dem Gitter: nein (0 Gitterpunkte); Gitterpunkte mit Eigenwert 0 ueberhaupt: 0
+  Symbolisch det M = (I*Kr + 2*w)**12*(4*K**2 + 4*Kp**2 + 3*Kr**2 - 4*I*Kr*w + 4*w**2)**2/65536
+
+(Bitte die Zeilen oben zu den Nullstellen lesen; die Kriterienauswertung unten ist aus den gedruckten Zahlen abgeleitet.)
+V1: H554a (Ort mit Jordan-Block nichtleer UND ((2,0,0) darauf ODER K_rho=+-2w bei K=Kp=0)): nicht erfuellt  [Jordanpunkte Gitter: 2; (2,0,0) auf Null-Ort: False; Null-Ort bei K=Kp=0: []]
+V1: H554b (auf dem Ort bei Kr=2w liegen (2,2,2) oder (2,2,1), K/Kr endlich viele Werte inkl. 1): nicht erfuellt  [Null-Ort-Punkte mit Kr=2: []; (2,2,2)/(2,2,1) darauf: []]
+V1: H554c (Ringrate allein auf dem Ort bei Kr=2w festgelegt): nicht erfuellt  [Null-Ort-Punkte mit Kr=2: []]
+V2: H554a (Ort mit Jordan-Block nichtleer UND ((2,0,0) darauf ODER K_rho=+-2w bei K=Kp=0)): nicht erfuellt  [Jordanpunkte Gitter: 0; (2,0,0) auf Null-Ort: False; Null-Ort bei K=Kp=0: []]
+V2: H554b (auf dem Ort bei Kr=2w liegen (2,2,2) oder (2,2,1), K/Kr endlich viele Werte inkl. 1): nicht erfuellt  [Null-Ort-Punkte mit Kr=2: []; (2,2,2)/(2,2,1) darauf: []]
+V2: H554c (Ringrate allein auf dem Ort bei Kr=2w festgelegt): nicht erfuellt  [Null-Ort-Punkte mit Kr=2: []]
+
+====================================================================================================
+PASS: 20   FAIL: 0

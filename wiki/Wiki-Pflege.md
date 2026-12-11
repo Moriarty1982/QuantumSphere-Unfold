@@ -1508,3 +1508,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, Companion-Runde v5-r79 (H545–H552):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme (OP1: H551, H552 nach dem Absatz zu H548–H550), Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt (Forschungsstand zusätzlich Artikelstand); Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
 
 **11.12.2026, H553 (Kern-Kanal der Wand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H551/H552 ergänzt; Urteil nur umbenannt, Register und Seed-Liste unverändert.
+
+**11.12.2026, H554 und H555 („eine Rate“, lichtartige Richtung):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H553 ergänzt; beide Urteile widerlegt, Register und Seed-Liste unverändert.
