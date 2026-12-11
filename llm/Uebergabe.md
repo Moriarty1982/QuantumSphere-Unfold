@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H553 (k822): Kern-Kanal des Ring-Operators (Folgetest zu H545) · Claude-Thread
+
+- **Modell:** Hypothese, Kriterium, Wolfram-Gegenprobe und Urteil: Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnung k822: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H553 (Vorab cd678643, überwiegend nicht blind; nur umbenannt, zählt als widerlegt):** Der volle Ring-Operator hat die Zweige ±|p| (je sechsfach), ±(p + 2), ±(p − 2) mit derselben Impulsmenge p = (m + d/2)·β für Kern und Richtungen. Die Kern-Lücke ist exakt |τ₀|/L (σ = +1) bzw. (π − |τ₀|)/L (σ = −1), also g/β = |c| = 0,3598 bzw. ½ − |c| = 0,1402 für jedes k; keine Nullmode, kein Formentreffer (44 Vergleiche), Schur-Komplement ohne Neues. Kriterium b war nach Wortlaut über die bekannte Parität σ = ε(−1)^k erfüllt (Mangel der Vorab-Formulierung, in der Ergebnis-Notiz offen gesagt), in der Sache keine Auswahl von k. Ordner `notes/research/kern_kanal_wand_h553/`.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert, OP1 und OP2 offen. H553 noch in keiner Companion-Runde (v5-r80). Artikel unverändert auf Stand v5.13.0/v5-r78 (v5-r79 und H553 ändern keine Aussage; Autor 11.12.: kein Nachzug nötig).
+- **Nächster Schritt:** Entscheidung des Autors; offen gebliebene Kandidaten: „eine Rate“ aus der Feldgleichung, lichtartige Richtung der Wand gegen die Lichtlinie (H552 nachträglich), Reihenfolge-Umkehr in k787/k788 (H546). Zuletzt vergeben H553, k822; frei: H554, k823, v5-r80, Punkt 132.
+
 ## 11.12.2026 · H551, H552 (k820, k821) und Runde v5-r79 (H545–H552): Wandkette hinter β, Anschlüsse an OP2–OP4, Restannahmen · Claude-Thread
 
 - **Modell:** Hypothese, Kriterium und Urteil (H551, H552): Claude Fable 5.2 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Rechnungen k820, k821 und Wolfram-Gegenprobe k820b/k821b: Claude Sonnet (Subagenten); Rundentext und Einbau v5-r79: Claude Sonnet (Subagent), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

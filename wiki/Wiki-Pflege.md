@@ -1506,3 +1506,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, Veröffentlichung v5.13.0:** Forschungsstand (Artikelstand v5-r78), Versionen-und-Quellen, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs und Home von „in Vorbereitung“ auf „veröffentlicht am 11.12.2026“ umgestellt (Companion v5.13.0 10.5281/zenodo.25072237, Preprint 0.12.0 10.5281/zenodo.25072236, OOTF 1.9.0 10.5281/zenodo.25072238, QAM-Paper 1.6.0 10.5281/zenodo.25072241); v5.12.0 als Vorgänger geführt. Register und Seed-Liste unverändert. Englische Seiten ohne Stand-Aussage zu v5.13.0, deshalb unverändert.
 
 **11.12.2026, Companion-Runde v5-r79 (H545–H552):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme (OP1: H551, H552 nach dem Absatz zu H548–H550), Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt (Forschungsstand zusätzlich Artikelstand); Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
+
+**11.12.2026, H553 (Kern-Kanal der Wand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H551/H552 ergänzt; Urteil nur umbenannt, Register und Seed-Liste unverändert.

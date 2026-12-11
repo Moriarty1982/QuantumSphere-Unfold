@@ -1,0 +1,264 @@
+====================================================================================================
+k822 (Test H553): Kern-Kanal des Ring-Operators (volle 16 Komponenten, Galerkin im psi-Rahmen)
+====================================================================================================
+Freier Arbeitsspeicher vor dem Lauf (free -m):
+               total        used        free      shared  buff/cache   available
+Mem:           16087         408       15668          15         240       15679
+Swap:              0           0           0
+
+K = 2.0, tau0 = -2.260571327580396, c = tau0/2pi = -0.359781100996228, Saat 822, Rcut = 5.0
+  beta_1 = 3.123931522659123
+  beta_2 = 1.219349442452315
+  beta_3 = 0.757512947413056
+  beta_4 = 0.549417509080936
+  beta_5 = 0.431014149015554
+  beta_6 = 0.354596166534114
+  beta_7 = 0.301194889870281
+  beta_8 = 0.261772604481370
+
+--- V0 Kontrollen ---
+  cliff      = 4.5e-17
+  anti       = 0.0e+00
+  J2         = 0.0e+00
+  Gam_S      = 2.7e-15
+  AS         = 0.0e+00
+  AG         = 0.0e+00
+  Gantisym   = 0.0e+00
+  herm       = 0.0e+00
+  A=PA PA^T  = 0.0e+00
+  C=PC PC^T  = 0.0e+00
+  Rang C, A = (2, 14)
+  [PASS] V0 Clifford/J^2/Antisymmetrie/Hermitizitaet/Projektoren < 1e-12 
+  [PASS] V0 beta_4 = 0.549417509080936 (Diff 1.1e-16)
+
+--- V0 Spektrum der 16x16-Matrix H(p,n) = p i Gam + (K/2){Gam,G}: Soll {+-|p| je 6, +-(p+K), +-(p-K)} ---
+  27 Richtungen x 13 Impulse: max Rest = 8.9e-15 bei ('r19', 5.0)
+  [PASS] H(p,n) Spektrum = {+-|p| 6x, +-(p+K), +-(p-K)} (Rest < 1e-10) (max Rest 8.9e-15)
+
+--- V0 Reproduktion des H_--Spektrums von k814 (Projektion Pr auf idx, Mt = 40) ---
+  16 Faelle (4 Richtungen x k=3..6 x eps=+-1): max Abweichung gegen +-|p_m| (je 6) = 1.2e-13
+  [PASS] V0 H_--Galerkin reproduziert k814 (< 1e-8) (1.2e-13)
+
+====================================================================================================
+TEIL a: volles Galerkin-Spektrum (16 Komponenten je Mode), Impulsmengen, Gewichte
+====================================================================================================
+Hypothesen je (dR, dK) in {0,1}^2: Richtungs-Zweige +-|p|, p = (m + dR/2) beta; Kern-Zweige +-(p+K), +-(p-K), p = (m + dK/2) beta.
+Vergleich: sortierte Eigenwerte 1e-7 < |ev| < Rcut = 5 (Multiplizitaeten, Zaehlung muss gleich sein); Abweichung = max |ev - Formel|.
+  n=e1 k=3 eps=+1 sigma=-1: |H herm| 5.3e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 1.7e-01, (1,1) 1.9e-14; beste Kombination (1, 1); Nullmoden gesamt 48
+  n=e1 k=3 eps=-1 sigma=+1: |H herm| 3.8e-15; Abw (dR,dK): (0,0) 6.9e-14, (0,1) 1.7e-01, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 60
+  n=e1 k=4 eps=+1 sigma=+1: |H herm| 3.7e-15; Abw (dR,dK): (0,0) 1.5e-14, (0,1) 1.2e-01, (1,0) 2.7e-01, (1,1) 2.7e-01; beste Kombination (0, 0); Nullmoden gesamt 76
+  n=e1 k=4 eps=-1 sigma=-1: |H herm| 3.7e-15; Abw (dR,dK): (0,0) 2.7e-01, (0,1) 2.7e-01, (1,0) 1.2e-01, (1,1) 1.8e-14; beste Kombination (1, 1); Nullmoden gesamt 64
+  n=e1 k=5 eps=+1 sigma=-1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 9.5e-02, (1,1) 1.1e-14; beste Kombination (1, 1); Nullmoden gesamt 80
+  n=e1 k=5 eps=-1 sigma=+1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) 1.2e-14, (0,1) 9.5e-02, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 92
+  n=e1 k=6 eps=+1 sigma=+1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) 1.3e-14, (0,1) 7.8e-02, (1,0) 1.8e-01, (1,1) 1.8e-01; beste Kombination (0, 0); Nullmoden gesamt 108
+  n=e1 k=6 eps=-1 sigma=-1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) 1.8e-01, (0,1) 1.8e-01, (1,0) 7.8e-02, (1,1) 1.2e-14; beste Kombination (1, 1); Nullmoden gesamt 96
+  n=e4 k=3 eps=+1 sigma=-1: |H herm| 5.3e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 1.7e-01, (1,1) 1.6e-14; beste Kombination (1, 1); Nullmoden gesamt 48
+  n=e4 k=3 eps=-1 sigma=+1: |H herm| 3.8e-15; Abw (dR,dK): (0,0) 1.4e-14, (0,1) 1.7e-01, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 60
+  n=e4 k=4 eps=+1 sigma=+1: |H herm| 3.7e-15; Abw (dR,dK): (0,0) 1.1e-14, (0,1) 1.2e-01, (1,0) 2.7e-01, (1,1) 2.7e-01; beste Kombination (0, 0); Nullmoden gesamt 76
+  n=e4 k=4 eps=-1 sigma=-1: |H herm| 3.7e-15; Abw (dR,dK): (0,0) 2.7e-01, (0,1) 2.7e-01, (1,0) 1.2e-01, (1,1) 9.8e-15; beste Kombination (1, 1); Nullmoden gesamt 64
+  n=e4 k=5 eps=+1 sigma=-1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 9.5e-02, (1,1) 3.4e-14; beste Kombination (1, 1); Nullmoden gesamt 80
+  n=e4 k=5 eps=-1 sigma=+1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) 1.1e-14, (0,1) 9.5e-02, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 92
+  n=e4 k=6 eps=+1 sigma=+1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) 1.7e-14, (0,1) 7.8e-02, (1,0) 1.8e-01, (1,1) 1.8e-01; beste Kombination (0, 0); Nullmoden gesamt 108
+  n=e4 k=6 eps=-1 sigma=-1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) 1.8e-01, (0,1) 1.8e-01, (1,0) 7.8e-02, (1,1) 4.2e-14; beste Kombination (1, 1); Nullmoden gesamt 96
+  n=r04 k=3 eps=+1 sigma=-1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 1.7e-01, (1,1) 6.3e-14; beste Kombination (1, 1); Nullmoden gesamt 48
+  n=r04 k=3 eps=-1 sigma=+1: |H herm| 3.6e-15; Abw (dR,dK): (0,0) 1.4e-14, (0,1) 1.7e-01, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 60
+  n=r04 k=4 eps=+1 sigma=+1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) 1.2e-14, (0,1) 1.2e-01, (1,0) 2.7e-01, (1,1) 2.7e-01; beste Kombination (0, 0); Nullmoden gesamt 76
+  n=r04 k=4 eps=-1 sigma=-1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) 2.7e-01, (0,1) 2.7e-01, (1,0) 1.2e-01, (1,1) 9.8e-15; beste Kombination (1, 1); Nullmoden gesamt 64
+  n=r04 k=5 eps=+1 sigma=-1: |H herm| 1.8e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 9.5e-02, (1,1) 1.7e-14; beste Kombination (1, 1); Nullmoden gesamt 80
+  n=r04 k=5 eps=-1 sigma=+1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) 9.3e-15, (0,1) 9.5e-02, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 92
+  n=r04 k=6 eps=+1 sigma=+1: |H herm| 1.8e-15; Abw (dR,dK): (0,0) 1.3e-14, (0,1) 7.8e-02, (1,0) 1.8e-01, (1,1) 1.8e-01; beste Kombination (0, 0); Nullmoden gesamt 108
+  n=r04 k=6 eps=-1 sigma=-1: |H herm| 1.8e-15; Abw (dR,dK): (0,0) 1.8e-01, (0,1) 1.8e-01, (1,0) 7.8e-02, (1,1) 1.3e-14; beste Kombination (1, 1); Nullmoden gesamt 96
+  n=r14 k=3 eps=+1 sigma=-1: |H herm| 5.3e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 1.7e-01, (1,1) 1.0e-14; beste Kombination (1, 1); Nullmoden gesamt 48
+  n=r14 k=3 eps=-1 sigma=+1: |H herm| 5.3e-15; Abw (dR,dK): (0,0) 1.3e-14, (0,1) 1.7e-01, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 60
+  n=r14 k=4 eps=+1 sigma=+1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) 1.5e-14, (0,1) 1.2e-01, (1,0) 2.7e-01, (1,1) 2.7e-01; beste Kombination (0, 0); Nullmoden gesamt 76
+  n=r14 k=4 eps=-1 sigma=-1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) 2.7e-01, (0,1) 2.7e-01, (1,0) 1.2e-01, (1,1) 1.6e-14; beste Kombination (1, 1); Nullmoden gesamt 64
+  n=r14 k=5 eps=+1 sigma=-1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) inf, (0,1) inf, (1,0) 9.5e-02, (1,1) 1.5e-14; beste Kombination (1, 1); Nullmoden gesamt 80
+  n=r14 k=5 eps=-1 sigma=+1: |H herm| 1.8e-15; Abw (dR,dK): (0,0) 1.2e-14, (0,1) 9.5e-02, (1,0) inf, (1,1) inf; beste Kombination (0, 0); Nullmoden gesamt 92
+  n=r14 k=6 eps=+1 sigma=+1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) 8.9e-15, (0,1) 7.8e-02, (1,0) 1.8e-01, (1,1) 1.8e-01; beste Kombination (0, 0); Nullmoden gesamt 108
+  n=r14 k=6 eps=-1 sigma=-1: |H herm| 2.7e-15; Abw (dR,dK): (0,0) 1.8e-01, (0,1) 1.8e-01, (1,0) 7.8e-02, (1,1) 1.7e-14; beste Kombination (1, 1); Nullmoden gesamt 96
+  [PASS] Teil a: Formel (dR = dK = d(sigma)) trifft Galerkin-Eigenwerte < 1e-8 in 32 Faellen (k=3..6, eps=+-1, 4 Richtungen) und die uebrigen Kombinationen verfehlen (>1e-3) 
+  d(sigma): sigma = eps (-1)^k, d = 0 fuer sigma = +1 (p = m beta), d = 1 fuer sigma = -1 (p = (m + 1/2) beta); gleiches d fuer Richtungen und Kern.
+
+  Konvergenz in Mt (40 vs 60), Richtungen e1 und r04:
+   n=e1 k=3 eps=+1: |Mt40 - Mt60| (|ev|<5) 2.4e-13; Mt60 gegen Formel 2.5e-13; Nullmoden Mt40 48, Mt60 48; Formel-Nullmoden (p=0): 0
+   n=e1 k=3 eps=-1: |Mt40 - Mt60| (|ev|<5) 2.6e-13; Mt60 gegen Formel 2.6e-13; Nullmoden Mt40 60, Mt60 60; Formel-Nullmoden (p=0): 12
+   n=e1 k=4 eps=+1: |Mt40 - Mt60| (|ev|<5) 1.7e-13; Mt60 gegen Formel 1.8e-13; Nullmoden Mt40 76, Mt60 76; Formel-Nullmoden (p=0): 12
+   n=e1 k=4 eps=-1: |Mt40 - Mt60| (|ev|<5) 2.2e-13; Mt60 gegen Formel 2.3e-13; Nullmoden Mt40 64, Mt60 64; Formel-Nullmoden (p=0): 0
+   n=e1 k=5 eps=+1: |Mt40 - Mt60| (|ev|<5) 1.6e-13; Mt60 gegen Formel 1.6e-13; Nullmoden Mt40 80, Mt60 80; Formel-Nullmoden (p=0): 0
+   n=e1 k=5 eps=-1: |Mt40 - Mt60| (|ev|<5) 1.3e-13; Mt60 gegen Formel 1.3e-13; Nullmoden Mt40 92, Mt60 92; Formel-Nullmoden (p=0): 12
+   n=e1 k=6 eps=+1: |Mt40 - Mt60| (|ev|<5) 1.1e-13; Mt60 gegen Formel 1.2e-13; Nullmoden Mt40 108, Mt60 108; Formel-Nullmoden (p=0): 12
+   n=e1 k=6 eps=-1: |Mt40 - Mt60| (|ev|<5) 1.3e-13; Mt60 gegen Formel 1.3e-13; Nullmoden Mt40 96, Mt60 96; Formel-Nullmoden (p=0): 0
+   n=r04 k=3 eps=+1: |Mt40 - Mt60| (|ev|<5) 1.9e-13; Mt60 gegen Formel 1.9e-13; Nullmoden Mt40 48, Mt60 48; Formel-Nullmoden (p=0): 0
+   n=r04 k=3 eps=-1: |Mt40 - Mt60| (|ev|<5) 3.0e-13; Mt60 gegen Formel 3.1e-13; Nullmoden Mt40 60, Mt60 60; Formel-Nullmoden (p=0): 12
+   n=r04 k=4 eps=+1: |Mt40 - Mt60| (|ev|<5) 1.6e-13; Mt60 gegen Formel 1.6e-13; Nullmoden Mt40 76, Mt60 76; Formel-Nullmoden (p=0): 12
+   n=r04 k=4 eps=-1: |Mt40 - Mt60| (|ev|<5) 1.8e-13; Mt60 gegen Formel 1.8e-13; Nullmoden Mt40 64, Mt60 64; Formel-Nullmoden (p=0): 0
+   n=r04 k=5 eps=+1: |Mt40 - Mt60| (|ev|<5) 1.4e-13; Mt60 gegen Formel 1.4e-13; Nullmoden Mt40 80, Mt60 80; Formel-Nullmoden (p=0): 0
+   n=r04 k=5 eps=-1: |Mt40 - Mt60| (|ev|<5) 1.6e-13; Mt60 gegen Formel 1.6e-13; Nullmoden Mt40 92, Mt60 92; Formel-Nullmoden (p=0): 12
+   n=r04 k=6 eps=+1: |Mt40 - Mt60| (|ev|<5) 1.2e-13; Mt60 gegen Formel 1.2e-13; Nullmoden Mt40 108, Mt60 108; Formel-Nullmoden (p=0): 12
+   n=r04 k=6 eps=-1: |Mt40 - Mt60| (|ev|<5) 1.1e-13; Mt60 gegen Formel 1.1e-13; Nullmoden Mt40 96, Mt60 96; Formel-Nullmoden (p=0): 0
+  [PASS] Teil a: Mt = 40 und Mt = 60 stimmen (< 1e-8) und Mt = 60 trifft die Formel (< 1e-8) 
+
+  Empirische Impulsmenge (aus Galerkin-Eigenwerten, Mt = 40): Richtungs-Test |ev|/beta in Z + d/2; Kern-Test p in {e-K, -e-K, e+K, -e+K}, p/beta in Z + d/2:
+   k=3 eps=+1 (d(sigma) = 1): Eigenwerte 220: Richtung d=0/d=1: 0/168; Kern d=0/d=1: 0/52; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-7.5, -6.5, -5.5, -4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5]
+   k=3 eps=-1 (d(sigma) = 0): Eigenwerte 196: Richtung d=0/d=1: 144/0; Kern d=0/d=1: 52/0; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-8.0, -7.0, -6.0, -5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+   k=4 eps=+1 (d(sigma) = 0): Eigenwerte 288: Richtung d=0/d=1: 216/0; Kern d=0/d=1: 72/0; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-8.0, -7.0, -6.0, -5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+   k=4 eps=-1 (d(sigma) = 1): Eigenwerte 288: Richtung d=0/d=1: 0/216; Kern d=0/d=1: 0/72; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-7.5, -6.5, -5.5, -4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5]
+   k=5 eps=+1 (d(sigma) = 1): Eigenwerte 380: Richtung d=0/d=1: 0/288; Kern d=0/d=1: 0/92; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-7.5, -6.5, -5.5, -4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5]
+   k=5 eps=-1 (d(sigma) = 0): Eigenwerte 356: Richtung d=0/d=1: 264/0; Kern d=0/d=1: 92/0; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-8.0, -7.0, -6.0, -5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+   k=6 eps=+1 (d(sigma) = 0): Eigenwerte 448: Richtung d=0/d=1: 336/0; Kern d=0/d=1: 112/0; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-8.0, -7.0, -6.0, -5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+   k=6 eps=-1 (d(sigma) = 1): Eigenwerte 448: Richtung d=0/d=1: 0/336; Kern d=0/d=1: 0/112; doppelt passend 0; ohne Gitter 0; Kern-Impulse p/beta (Auszug, |.|<=8): [-7.5, -6.5, -5.5, -4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5]
+  [PASS] Teil a (empirisch): jeder Galerkin-Eigenwert liegt auf dem Gitter Z + d(sigma)/2 (Richtung oder Kern), keiner auf dem anderen d, keiner ohne Gitter 
+
+  Gewichte der Eigenvektoren auf C (Kern) und A (H_-), Mt = 40; Cluster gleicher Eigenwerte (Abstand < 1e-7), Cluster ohne Richtungs-Beitrag = reiner Kern-Zweig, ohne Kern-Beitrag = reiner Richtungs-Zweig:
+   n=e1 k=3 eps=+1: reine Kern-Cluster 26 (Eigenwerte 52): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 14 (Eigenwerte 168): wC in [2.73e-32, 2.39e-25]
+   n=e1 k=3 eps=-1: reine Kern-Cluster 26 (Eigenwerte 52): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 12 (Eigenwerte 144): wC in [3.45e-32, 3.11e-25]
+   n=e1 k=4 eps=+1: reine Kern-Cluster 36 (Eigenwerte 72): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 18 (Eigenwerte 216): wC in [2.09e-32, 1.50e-25]
+   n=e1 k=4 eps=-1: reine Kern-Cluster 36 (Eigenwerte 72): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 18 (Eigenwerte 216): wC in [2.84e-32, 4.16e-26]
+   n=e1 k=5 eps=+1: reine Kern-Cluster 46 (Eigenwerte 92): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 24 (Eigenwerte 288): wC in [2.83e-32, 8.20e-26]
+   n=e1 k=5 eps=-1: reine Kern-Cluster 46 (Eigenwerte 92): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 22 (Eigenwerte 264): wC in [3.64e-32, 1.33e-25]
+   n=e1 k=6 eps=+1: reine Kern-Cluster 56 (Eigenwerte 112): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 28 (Eigenwerte 336): wC in [1.16e-32, 2.93e-26]
+   n=e1 k=6 eps=-1: reine Kern-Cluster 56 (Eigenwerte 112): wC in [0.500000, 0.500000], wA in [0.500000, 0.500000]; reine Richtungs-Cluster 28 (Eigenwerte 336): wC in [2.36e-32, 1.08e-25]
+   ueber alle 32 Faelle: Kern-Zweige wC in [0.500000, 0.500000] (Cluster-Mittel [0.500000, 0.500000]); Richtungs-Zweige wC in [1.16e-32, 3.11e-25]
+   Einzelner Fall (n=e1, k=4, eps=+1), Kern-Cluster (Wert, Multiplizitaet, mittleres wC):
+     ev = -0.19767004  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = +0.19767004  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = -0.35174747  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = +0.35174747  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = +0.74708755  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = -0.74708755  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = +0.90116498  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = -0.90116498  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = -1.29650505  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = +1.29650505  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = -1.45058249  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+     ev = +1.45058249  x2  wC(mittel) = 0.500000  [0.500000, 0.500000]
+   Vergleich mit der 16x16-Matrix H(p,n=e1): Gewicht auf C je Zweig:
+     p=0.3: wC Kern-Zweige {'+(p+K)': 0.5, '-(p+K)': 0.5, '(p-K)': 0.5, '-(p-K)': 0.5}; Richtungs-Zweige wC in [0.0e+00, 0.0e+00] (n=12)
+     p=0.7: wC Kern-Zweige {'+(p+K)': 0.5, '-(p+K)': 0.5, '(p-K)': 0.5, '-(p-K)': 0.5}; Richtungs-Zweige wC in [0.0e+00, 5.6e-32] (n=12)
+     p=1.1: wC Kern-Zweige {'+(p+K)': 0.5, '-(p+K)': 0.5, '(p-K)': 0.5, '-(p-K)': 0.5}; Richtungs-Zweige wC in [0.0e+00, 4.3e-31] (n=12)
+     p=1.9: wC Kern-Zweige {'+(p+K)': 0.5, '-(p+K)': 0.5, '(p-K)': 0.5, '-(p-K)': 0.5}; Richtungs-Zweige wC in [0.0e+00, 0.0e+00] (n=12)
+     p=2.5: wC Kern-Zweige {'+(p+K)': 0.5, '-(p+K)': 0.5, '(p-K)': 0.5, '-(p-K)': 0.5}; Richtungs-Zweige wC in [0.0e+00, 4.9e-32] (n=12)
+
+  Diagnose Nullmoden |ev| <= 1e-7 (n = e1, eps = +1): Anzahl, mittlere Fourier-Lage |m| (Mt = 40 bzw. 60), Gewicht auf C:
+   k=3, Mt=40: 48 Nullmoden (Formel: 0 bei p=0); mittleres |m| der Nullmoden 39.0 (Mt = 40), kleinstes 38.7; wC in [1.9e-28, 1.000000]
+   k=4, Mt=40: 76 Nullmoden (Formel: 12 bei p=0); mittleres |m| der Nullmoden 32.7 (Mt = 40), kleinstes 19.5; wC in [2.6e-29, 1.000000]
+   k=4, Mt=60: 76 Nullmoden (Formel: 12 bei p=0); mittleres |m| der Nullmoden 49.6 (Mt = 60), kleinstes 26.1; wC in [5.0e-29, 1.000000]
+   Lesart: Zahl der Nullmoden ueber der Formel (16 k) ist Mt-unabhaengig und sitzt am Rand des Fourier-Bandes (|m| ~ 0,8 Mt), also Trunkierungsrand, kein Bestandteil des Spektrums mit |ev| < 5.
+
+====================================================================================================
+TEIL b: Luecke des Kern-Kanals und Auswahl von k
+====================================================================================================
+g_Kern = min_m |(m + d/2) beta_k -+ K| (d = d(sigma), sigma = eps (-1)^k); g_Richt = kleinster Betrag != 0 der Richtungs-Zweige (beta bzw. beta/2).
+Form: g_Kern = |2 pi (m + d/2 - k) - tau0| / L (L = 2 pi / beta), d = 0 ('ganz') bzw. 1 ('Halbverschiebung'), gesucht ganzes m.
+   k eps d       beta_k        g_Kern  g_Kern/beta      g_Richt    g_K/g_R   m* Rest Form(d)
+   1  +1 1  3.123931523  0.4380342387  0.140218899  1.561965761   0.280438   -1      1.1e-16
+   1  -1 0  3.123931523  1.1239315227  0.359781101  3.123931523   0.359781   -1      2.2e-16
+   2  +1 0  1.219349442  0.4386988849  0.359781101  1.219349442   0.359781   -2      2.2e-16
+   2  -1 1  1.219349442  0.1709758363  0.140218899  0.609674721   0.280438   -2      1.9e-16
+   3  +1 1  0.757512947  0.1062176315  0.140218899  0.378756474   0.280438   -3      1.7e-16
+   3  -1 0  0.757512947  0.2725388422  0.359781101  0.757512947   0.359781   -3      3.3e-16
+   4  +1 0  0.549417509  0.1976700363  0.359781101  0.549417509   0.359781   -4      2.8e-17
+   4  -1 1  0.549417509  0.0770387182  0.140218899  0.274708755   0.280438   -4      2.8e-17
+   5  +1 1  0.431014149  0.0604363294  0.140218899  0.215507075   0.280438   -5      2.3e-16
+   5  -1 0  0.431014149  0.1550707451  0.359781101  0.431014149   0.359781   -5      8.3e-17
+   6  +1 0  0.354596167  0.1275769992  0.359781101  0.354596167   0.359781   -6      2.8e-17
+   6  -1 1  0.354596167  0.0497210841  0.140218899  0.177298083   0.280438   -6      4.9e-17
+   7  +1 1  0.301194890  0.0422332158  0.140218899  0.150597445   0.280438   -7      2.2e-16
+   7  -1 0  0.301194890  0.1083642291  0.359781101  0.301194890   0.359781   -7      3.6e-16
+   8  +1 0  0.261772604  0.0941808359  0.359781101  0.261772604   0.359781   -8      9.7e-17
+   8  -1 1  0.261772604  0.0367054664  0.140218899  0.130886302   0.280438   -8      1.9e-16
+  |c| = |tau0|/2pi = 0.359781100996; 1/2 - |c| = 0.140218899004
+  [PASS] Teil b: g_Kern = |2 pi (j + d/2 - k) - tau0| / L fuer ganzes j gilt fuer alle k = 1..8, eps = +-1 (Rest < 1e-10) (max Rest 3.6e-16)
+  Direkter Vergleich an k = 3..6 (Galerkin, n = e1, Mt = 40; Kern-Kanal = nach Abzug der Richtungs-Eigenwerte uebrig bleibende, kleinste |ev| > 1e-7):
+   k=3 eps=+1: g_Kern Galerkin 0.106217631467 vs Formel 0.106217631467 (Diff 2.2e-15); uebrig 52 Eigenwerte (Soll 52); kleinster |ev| ueberhaupt 0.106217631
+   k=3 eps=-1: g_Kern Galerkin 0.272538842239 vs Formel 0.272538842239 (Diff 1.1e-14); uebrig 52 Eigenwerte (Soll 52); kleinster |ev| ueberhaupt 0.272538842
+   k=4 eps=+1: g_Kern Galerkin 0.197670036324 vs Formel 0.197670036324 (Diff 2.9e-15); uebrig 72 Eigenwerte (Soll 72); kleinster |ev| ueberhaupt 0.197670036
+   k=4 eps=-1: g_Kern Galerkin 0.077038718217 vs Formel 0.077038718217 (Diff 2.2e-15); uebrig 72 Eigenwerte (Soll 72); kleinster |ev| ueberhaupt 0.077038718
+   k=5 eps=+1: g_Kern Galerkin 0.060436329430 vs Formel 0.060436329430 (Diff 2.1e-15); uebrig 92 Eigenwerte (Soll 92); kleinster |ev| ueberhaupt 0.060436329
+   k=5 eps=-1: g_Kern Galerkin 0.155070745078 vs Formel 0.155070745078 (Diff 8.0e-16); uebrig 92 Eigenwerte (Soll 92); kleinster |ev| ueberhaupt 0.155070745
+   k=6 eps=+1: g_Kern Galerkin 0.127576999205 vs Formel 0.127576999205 (Diff 1.3e-15); uebrig 112 Eigenwerte (Soll 112); kleinster |ev| ueberhaupt 0.127576999
+   k=6 eps=-1: g_Kern Galerkin 0.049721084062 vs Formel 0.049721084062 (Diff 4.8e-15); uebrig 112 Eigenwerte (Soll 112); kleinster |ev| ueberhaupt 0.049721084
+  [PASS] Teil b: g_Kern aus Galerkin (Kern-Rest) = Formel fuer k = 3..6, eps = +-1 (< 1e-8) 
+  Kleinstes g_Kern ueber k = 1..8, eps = +-1: 0.0367054664 bei k = 8, eps = -1; exakte Nullmode (g_Kern < 1e-10): []
+  Kleinstes g_Kern je k:
+    k=1: g_Kern = 0.4380342387 bei eps = +1 (d = 1), g_Kern/beta = 0.140218899
+    k=2: g_Kern = 0.1709758363 bei eps = -1 (d = 1), g_Kern/beta = 0.140218899
+    k=3: g_Kern = 0.1062176315 bei eps = +1 (d = 1), g_Kern/beta = 0.140218899
+    k=4: g_Kern = 0.0770387182 bei eps = -1 (d = 1), g_Kern/beta = 0.140218899
+    k=5: g_Kern = 0.0604363294 bei eps = +1 (d = 1), g_Kern/beta = 0.140218899
+    k=6: g_Kern = 0.0497210841 bei eps = -1 (d = 1), g_Kern/beta = 0.140218899
+    k=7: g_Kern = 0.0422332158 bei eps = +1 (d = 1), g_Kern/beta = 0.140218899
+    k=8: g_Kern = 0.0367054664 bei eps = -1 (d = 1), g_Kern/beta = 0.140218899
+  Abhaengigkeit von k:
+    eps=+1: verschiedene Werte g_Kern/beta_k ueber k=1..8: [np.float64(0.140218899), np.float64(0.359781101)]; g_Kern/g_Richt: [np.float64(0.280437798), np.float64(0.359781101)]
+    eps=-1: verschiedene Werte g_Kern/beta_k ueber k=1..8: [np.float64(0.140218899), np.float64(0.359781101)]; g_Kern/g_Richt: [np.float64(0.280437798), np.float64(0.359781101)]
+    nach sigma geordnet: g_Kern/beta_k = {sigma=+1: [np.float64(0.359781101)], sigma=-1: [np.float64(0.140218899)]} (je k-unabhaengig: True)
+    nach sigma geordnet: g_Kern/g_Richt = {sigma=+1: [np.float64(0.359781101)], sigma=-1: [np.float64(0.280437798)]}
+  Zusammenfassung: Abhaengigkeit von k bei festem eps: True; bei festem sigma: False; Nullmode fuer k: []
+  [PASS] Teil b: g_Kern/beta_k bei festem sigma unabhaengig von k (gerechnet) 
+  [PASS] Teil b: keine exakte Nullmode im Kern-Kanal fuer k <= 8 (gerechnet) 
+
+====================================================================================================
+TEIL c: Formenliste (11 Zahlen, 4 Groessen = g_Kern(4,eps) und g_Kern(4,eps)/beta_4 je eps, 44 Vergleiche, Treffer nur rel. Abstand < 1e-6)
+====================================================================================================
+  Formen: 1/2=0.500000000, 1/4=0.250000000, 1/3=0.333333333, 2/3=0.666666667, b4-1/2=0.049417509, 2b4-1=0.098835018, 1-b4=0.450582491, b4^2=0.301859599, b4/2=0.274708755, 1/2 ln3 - 1/2=0.049306144, 1/(2pi)=0.159154943
+             Groesse          Wert |           1/2           1/4           1/3           2/3        b4-1/2         2b4-1          1-b4          b4^2          b4/2 1/2 ln3 - 1/2       1/(2pi)
+        g_Kern(4,+1)   0.197670036 |     6.047e-01     2.093e-01     4.070e-01     7.035e-01     3.000e+00     1.000e+00     5.613e-01     3.452e-01     2.804e-01     3.009e+00     2.420e-01
+     g_Kern(4,+1)/b4   0.359781101 |     2.804e-01     4.391e-01     7.934e-02     4.603e-01     6.280e+00     2.640e+00     2.015e-01     1.919e-01     3.097e-01     6.297e+00     1.261e+00
+        g_Kern(4,-1)   0.077038718 |     8.459e-01     6.918e-01     7.689e-01     8.844e-01     5.589e-01     2.205e-01     8.290e-01     7.448e-01     7.196e-01     5.625e-01     5.160e-01
+     g_Kern(4,-1)/b4   0.140218899 |     7.196e-01     4.391e-01     5.793e-01     7.897e-01     1.837e+00     4.187e-01     6.888e-01     5.355e-01     4.896e-01     1.844e+00     1.190e-01
+  Bester relativer Abstand: 7.934e-02 (g_Kern(4,+1)/b4 gegen 1/3); Treffer < 1e-6: keine; Vergleiche: 44
+  [PASS] Teil c: kein Treffer < 1e-6 in 44 Vergleichen (gerechnet) (bester Abstand 7.934e-02)
+
+====================================================================================================
+TEIL d: Schur-Komplement D_eff(E) = AHA - AHC (CHC - E)^-1 CHA fuer festes p
+====================================================================================================
+  n=e1 p=+0.3: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.1e-15; Pole (CHC) [0.0, 0.0]
+  n=e1 p=+0.7: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.3e-15; Pole (CHC) [0.0, 0.0]
+  n=e1 p=+1.1: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.9e-15; Pole (CHC) [0.0, 0.0]
+  n=e1 p=+1.9: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.0e-14; Pole (CHC) [0.0, 0.0]
+  n=e1 p=+2.5: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 2.5e-15; Pole (CHC) [0.0, 0.0]
+  n=e1 p=-0.7: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.3e-15; Pole (CHC) [0.0, 0.0]
+  n=e4 p=+0.3: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.0e-15; Pole (CHC) [0.0, 0.0]
+  n=e4 p=+0.7: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 2.2e-15; Pole (CHC) [0.0, 0.0]
+  n=e4 p=+1.1: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 3.6e-15; Pole (CHC) [0.0, 0.0]
+  n=e4 p=+1.9: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 2.0e-14; Pole (CHC) [0.0, 0.0]
+  n=e4 p=+2.5: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 2.6e-15; Pole (CHC) [0.0, 0.0]
+  n=e4 p=-0.7: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 2.2e-15; Pole (CHC) [0.0, 0.0]
+  n=r04 p=+0.3: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 2.0e-15; Pole (CHC) [0.0, 0.0]
+  n=r04 p=+0.7: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.4e-15; Pole (CHC) [0.0, 0.0]
+  n=r04 p=+1.1: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.6e-15; Pole (CHC) [0.0, 0.0]
+  n=r04 p=+1.9: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 7.2e-15; Pole (CHC) [0.0, 0.0]
+  n=r04 p=+2.5: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 5.2e-15; Pole (CHC) [0.0, 0.0]
+  n=r04 p=-0.7: Schur-Wurzeln 16; volle Eigenwerte mit A-Gewicht (wA > 1e-9) 16, reine Kern-Moden (wA <= 1e-9) 0 []; fehlend im Schur-Bild (A-Gewicht) 0; Wurzeln ohne Partner 0; Wurzeln nicht im vollen Spektrum 0; max sigma_min(D_eff(E)-E) an vollen Eigenwerten 1.4e-15; Pole (CHC) [0.0, 0.0]
+  18 (Richtung, p)-Faelle: Faelle mit fehlenden A-Eigenwerten 0, Faelle mit Wurzeln nicht im vollen Spektrum 0
+  reine Kern-Moden (kein A-Gewicht) ueber alle Faelle: 0 (Mittel 0.00 je Fall)
+  Hinweis: Eigenwerte der vollen Matrix mit A-Gewicht = Schur-Wurzeln (det(H-E) = det(CHC-E) det(D_eff-E)); reine Kern-Moden wie Eigenwerte von CHC ohne Kopplung stehen nicht im Schur-Bild.
+  [PASS] Teil d: jede Schur-Wurzel steht im vollen Spektrum (< 1e-7) 
+  [PASS] Teil d: jeder volle Eigenwert mit A-Gewicht ist Schur-Wurzel (Multiplizitaet) 
+
+====================================================================================================
+ZUSAMMENFASSUNG
+====================================================================================================
+Kontrollen: 14 PASS, 0 FAIL von 14
+  PASS: V0 Clifford/J^2/Antisymmetrie/Hermitizitaet/Projektoren < 1e-12
+  PASS: V0 beta_4 = 0.549417509080936
+  PASS: H(p,n) Spektrum = {+-|p| 6x, +-(p+K), +-(p-K)} (Rest < 1e-10)
+  PASS: V0 H_--Galerkin reproduziert k814 (< 1e-8)
+  PASS: Teil a: Formel (dR = dK = d(sigma)) trifft Galerkin-Eigenwerte < 1e-8 in 32 Faellen (k=3..6, eps=+-1, 4 Richtungen) und die uebrigen Kombinationen verfehlen (>1e-3)
+  PASS: Teil a: Mt = 40 und Mt = 60 stimmen (< 1e-8) und Mt = 60 trifft die Formel (< 1e-8)
+  PASS: Teil a (empirisch): jeder Galerkin-Eigenwert liegt auf dem Gitter Z + d(sigma)/2 (Richtung oder Kern), keiner auf dem anderen d, keiner ohne Gitter
+  PASS: Teil b: g_Kern = |2 pi (j + d/2 - k) - tau0| / L fuer ganzes j gilt fuer alle k = 1..8, eps = +-1 (Rest < 1e-10)
+  PASS: Teil b: g_Kern aus Galerkin (Kern-Rest) = Formel fuer k = 3..6, eps = +-1 (< 1e-8)
+  PASS: Teil b: g_Kern/beta_k bei festem sigma unabhaengig von k (gerechnet)
+  PASS: Teil b: keine exakte Nullmode im Kern-Kanal fuer k <= 8 (gerechnet)
+  PASS: Teil c: kein Treffer < 1e-6 in 44 Vergleichen (gerechnet)
+  PASS: Teil d: jede Schur-Wurzel steht im vollen Spektrum (< 1e-7)
+  PASS: Teil d: jeder volle Eigenwert mit A-Gewicht ist Schur-Wurzel (Multiplizitaet)
+
+Kriterien nach Wortlaut der Vorab-Notiz (ohne Gesamturteil):
+  H553a (Zweige +-|p|, +-(p+K), +-(p-K) mit Impulsen aus der Nahtbedingung, Abw. < 1e-8): erfuellt
+  H553b (g_Kern/beta_k oder g_Kern/g_Richt haengt von k ab, oder exakte Nullmode fuer genau ein k <= 8): erfuellt  [Wortlaut: bei festem eps alterniert der Wert mit k (True), bei festem sigma = eps(-1)^k ist er k-unabhaengig (True); Nullmode: []]
+  H553c (ein Treffer der Formenliste < 1e-6): nicht erfuellt
+  H553d (Schur-Komplement liefert Eigenwerte, die nicht im vollen Spektrum stehen): nicht erfuellt
+Ende k822.
