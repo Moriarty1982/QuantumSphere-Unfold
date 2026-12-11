@@ -1546,6 +1546,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **11.12.2026, H573 (Der mitwachsende Automat auf dem Band):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H572 ergänzt; Urteil trägt teilweise nach Wortlaut der Vorab-Regel, für OP1 negativ, OP1 bis OP5 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
 
+**11.12.2026, H575 (Die Lage der Kern-Achse):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H573 ergänzt; Urteil nur umbenannt, OP1 bis OP3 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
 **11.12.2026, Companion-Runde v5-r81 (H558–H560):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H558 bis H560 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
 
 **11.12.2026, Companion-Runde v5-r82 (H561–H566):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H561 bis H566 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
@@ -1555,3 +1557,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, Companion-Runde v5-r84 (H567, H568):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H567 und H568 in Offene-Probleme (OP1 bis OP4) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
 
 **11.12.2026, Companion-Runde v5-r85 (H570, k841, k842, H571, H574):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; der Abschnitt „Z2: Heisenberg-Kompensator neu entworfen“ und die Absätze zu k841, k842, H571 und H574 im Forschungsstand waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
+
+**11.12.2026, Companion-Runde v5-r86 (H572, H573):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
