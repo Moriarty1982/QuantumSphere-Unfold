@@ -1,0 +1,22 @@
+# k834b: Ausgabe der Wolfram-Gegenprobe (k834b_gegenprobe.wl) fuer a, b, c, e.
+# VERMERK: von Hand aus dem Wolfram-MCP-Werkzeug (WolframLanguageEvaluator) kopiert; der ausgefuehrte Code ist die Variante des
+# Skripts k834b_gegenprobe.wl mit Union statt Sort bei cB/cC' und ausgeschriebenen Intervallpruefungen (Kern gleich). Zusatzmeldung
+# der Kernels: N::meprec bei FullSimplify von Cos (harmlos, Ergebnis True). Die Zeile "c: B-Zentren nahe Fenster" kam vom Kernel
+# nur als gekuerzte Anzeige {--} (29/8), die Zahl wurde nicht ausgegeben; B-Toleranzintervalle mit Fenster-Schnitt: leer.
+S cos(tau0)==-7/11: True  x0=3.6402188990037717411  beta=0.54941750908093610758
+Fenster x in [3.63781876386918, 3.64252281129911]  x0 im Fenster: True
+b: r_m(x0), m=1..4: {-0.359781100996, 0.280437798008, -0.0793433029887, -0.439124403985}
+b: C' alpha*|r_1| fuer alpha=Pi,2Pi: {1.130285664, 2.260571328}
+b: D rel. Abweichungen {m,alpha,q,rel}: {{1, Pi, 1, 27.5589}, {1, Pi, 3, 8.51965}, {1, 2 Pi, 1, 56.1179}, {1, 2 Pi, 3, 18.0393}, {2, Pi, 1, 21.2608}, {2, Pi, 3, 6.42026}, {2, 2 Pi, 1, 43.5215}, {2, 2 Pi, 3, 13.8405}, {3, Pi, 1, 5.29816}, {3, Pi, 3, 1.09939}, {3, 2 Pi, 1, 11.5963}, {3, 2 Pi, 3, 3.19878}, {4, Pi, 1, 33.8571}, {4, Pi, 3, 10.6190}, {4, 2 Pi, 1, 68.7142}, {4, 2 Pi, 3, 22.2381}}
+a: Anzahlen distinct B,C,C',D: {63, 7, 90, 720}   (Python: 63, 7, 108, 720; C' in Python mit 18 Doppelungen, da alpha=pi/pi-12 und alpha=2pi/pi-6 beide |r_1|=1/12 geben: 108-18=90)
+a: Einsetzprobe B: True
+a: Einsetzprobe D: True
+a: Dichte D = 80.
+c: C-Zentren nahe Fenster: {}
+c: C'-Zentren nahe Fenster: {}
+c: D-Zentren nahe Fenster (+-0.02): {3.66246738471, 3.65406882081, 3.66036774374}
+c: D-Toleranzintervalle, die das Fenster schneiden: {}
+c: B-Toleranzintervalle, die das Fenster schneiden: {}
+e: OP2 B: {3.62500000000000, 0.5517241379, 0.01521889900}
+e: OP3 C: {4.00000000000000, 0.5000000000, 0.3597811010}  C': {3.75000000000000, 0.5333333333, 0.1097811010}
+e: OP4 D: {3.65406882080820, 0.5473350662, 0.01384992180}
